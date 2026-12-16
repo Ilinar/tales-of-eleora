@@ -1,0 +1,47 @@
+---
+typ: typ
+nazwa: Elear
+archetyp: Kawalerzysta
+---
+## Poziom 1 – Na Wroga!
+
+Gdy wykonujesz Sterowanie, możesz położyć znaczniki Celowania na wybranym wrogu.
+
+## Poziom 2 – Kopiejnik
+
+Szansa na złamanie kopii spada – od tego momentu po ataku kopią rzuć kostką – tylko wyniki 1 i 2 powodują złamanie kopii.
+
+## Poziom 3 – Taranowanie
+
+> **Taranowanie** (akcja Ruchu)
+> Używając tej akcji ruchu, wjeżdżasz w pierwszego napotkanego przeciwnika. Porusz się o Podstawowy Ruch Wierzchowca i wykonaj test sporny Sterowania przeciw Obronie przeciwnika, obok którego zakończyłeś ruch. Jeśli test się powiedzie, przeciwnik zostanie powalony, a twoje Przebicia będą obrażeniami Ogłuszającymi.
+
+## Poziom 4 – Osłanianie
+
+Gdy używasz Zasłony, twój Wierzchowiec otrzymuje taką samą premię do Obrony jak ty.
+
+## Poziom 5 – Niepowstrzymana Szarża
+
+> **Niepowstrzymana Szarża** (akcja Ruchu)
+> Korzystając z tej akcji, musisz poruszać się w linii prostej; jeśli to zrobisz, możesz wykonać Atak Okazyjny przeciw jednemu z przeciwników, który znajdzie się na polach sąsiadujących z trasą twojego ruchu.
+
+## Poziom 6 – Wyparowanie
+
+Gdy twoje Parowanie się uda, możesz odrzucić przeciwnika o 1 metr za każde Przebicie.
+
+## Poziom 7 – Przygotowanie do Natarcia
+
+Po użyciu Przygotowania twój następny Atak Okazyjny będzie darmowy.
+
+## Poziom 8 – Przeszywające Pchnięcie
+
+> **Przeszywające Pchnięcie** (reakcja Ataku Okazyjnego)
+> Aby użyć tej reakcji, musisz używać broni kawaleryjskiej. Twoje Ataki zagrażają wszystkim w linii ataku w zasięgu twojej broni. Wykonaj test Ataku, a następnie porównaj wynik z wynikami testów Obrony przeciwników – jeśli twój wynik jest większy bądź równy, zadajesz pełne obrażenia trafionym przeciwnikom. Przebicia w tym teście są traktowane jako obrażenia.
+
+## Poziom 9 – Morderczy Impet
+
+Gdy atakujesz przeciwnika, na którym masz znacznik Celowania, twoja redukcja Pancerza zwiększa się o 1 za każdy przebyty w tej turze metr.
+
+## Poziom 10 – Ciężka Kawaleria
+
+Gdy dosiadasz Wierzchowca, wszystkie bronie kawaleryjskie mają o 1 metr większy zasięg.

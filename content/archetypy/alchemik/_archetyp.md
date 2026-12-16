@@ -1,0 +1,43 @@
+---
+typ: archetyp
+nazwa: Alchemik
+---
+## Poziom 1 – Receptura testowa
+
+Każdego dnia możesz z resztek przygotować jedną znaną sobie recepturę Pierwszego Poziomu – powstały w ten sposób przedmiot alchemiczny musi zostać użyty tego samego dnia. (Ta zdolność działa tylko w trakcie aktywnej gry – jeśli gracze mają przerwę między sesjami, postać może użyć jednej receptury raz na tydzień.)
+
+## Poziom 2 – Zawsze pod ręką
+
+Możesz użyć Preparatu w ramach reakcji (za wyjątkiem preparatów wymagających Ataku).
+
+## Poziom 3 – Czeladnicza Receptura
+
+Twoja Receptura Testowa może być Drugiego Poziomu.
+
+## Poziom 4 – Analiza
+
+Po wykonaniu Przygotowania możesz wybrać jednego przeciwnika – dodaj Intelekt do testów Obrony przeciwko niemu. Nie możesz wybrać dwukrotnie tego samego przeciwnika.
+
+## Poziom 5 – Druga Receptura
+
+Od tej pory, tworząc Receptury Testowe, możesz wykonać 2 zamiast jednej.
+
+## Poziom 6 – Mistrzowska Receptura
+
+Twoja Receptura Testowa może być Trzeciego Poziomu.
+
+## Poziom 7 – Wycofanie
+
+Zawsze po użyciu Preparatu Alchemicznego możesz poruszyć się o 2 metry. Ten ruch nie prowokuje Ataków Okazyjnych.
+
+## Poziom 8 – Ofensywna Analiza
+
+Gdy używasz Analizy, dodaj swój Intelekt do następnego ataku w tej turze. Każde kolejne użycie Przygotowania doda 1 kość do tego Ataku do końca rundy.
+
+## Poziom 9 – Eksperymentalna Receptura
+
+Twoja Receptura Testowa może być Czwartego Poziomu.
+
+## Poziom 10 – Arcyalchemia
+
+Zawsze gdy przygotowujesz preparat alchemiczny, zamiast jednej sztuki tworzysz dwie.

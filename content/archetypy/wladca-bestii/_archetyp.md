@@ -1,0 +1,74 @@
+---
+typ: archetyp
+nazwa: Władca Bestii
+---
+### Zwierzęcy Towarzysz
+
+Po wykupieniu Archetypu Władca Bestii jesteś w stanie połączyć się Więzią Empatyczną z jednym zwierzęciem bądź bestią.
+
+Aby wejść w Więź Empatyczną ze Zwierzęciem, wybierz Zwierzę z Księgi Bestii. Przy każdym zwierzęciu podana jest statystyka Trudność – aby wejść w Więź Empatyczną, musisz mieć umiejętność Zwierzęta na poziomie równym Trudności zwierzęcia lub wyższym.
+
+Kosztem wejścia w Więź Empatyczną jest Trudność Zwierzęcia x5 punktów doświadczenia.
+
+Zwierzę, z którym wejdziesz w Więź Empatyczną to twój Zwierzęcy Towarzysz.
+
+> Więź empatyczna to na poły magiczne zespolenie dusz i umysłów dwóch istot. Istoty połączone więzią empatyczną nawzajem odczuwają swoje emocje, dzięki czemu mogą się niemal porozumiewać bez słów. Dzielą swoje radości i smutki, wspólnie odczuwają strach i ból.
+
+Za każdym razem, gdy jedna ze stron więzi empatycznej otrzyma obrażenia, druga również odczuwa psychiczny ból – otrzymuje 1 punkt nieuniknionych obrażeń Ogłuszających. Śmierć jednej ze stron więzi empatycznej jest dla drugiej strony utratą części samego siebie, często trauma jest tak silna, że może zabić przeżywającą ją istotę. Po śmierci jednej ze stron druga otrzymuje 5 obrażeń, a ponadto musi zdać test Woli o trudności 3 lub traci 1 punkt Intuicji.
+
+## Poziom 1 – Komendy
+
+Na pierwszym poziomie Władca Bestii uczy się dwóch podstawowych Komend: Atakuj i Ruszaj. Kolejnych Komend możesz nauczyć się, zdobywając kolejne poziomy w tym Archetypie lub wykupując specjalne zdolności. Część Komend może być użyta tylko przez konkretny gatunek zwierząt.
+
+> **Atakuj **(akcja Komendy)
+> W ramach tej akcji możesz wykonać Atak Zwierzęcym Towarzyszem. Jeden Zwierzęcy Towarzysz może w ciągu jednej tury wykonać jeden Atak w wyniku użycia tej Komendy.
+
+> **Ruszaj **(akcja Komendy)
+> W ramach tej akcji możesz wykonać ruch Zwierzęcym Towarzyszem.
+
+> **Broń się **(akcja Komendy)
+> Gdy wydasz tę Komendę, twój zwierzęcy towarzysz przygotuje się do obrony – do początku twojej następnej tury dodaj jego Intuicję do jego Obrony.
+
+## Poziom 2 – Szybkie Komendy
+
+> **Przeczucie **(reakcja Uniku)
+> Tej reakcji możesz użyć tylko w momencie, gdy twój Zwierzęcy Towarzysz jest atakowany. Dodaj swoją Intuicję do Obrony swojego Zwierzęcego Towarzysza na czas tego jednego ataku.
+
+> **Teraz **(reakcja Ataku Okazyjnego)
+> Możesz wykonać Atak Okazyjny za pomocą swojego Zwierzęcego Towarzysza
+
+> **Znikaj **(reakcja Ucieczki)
+> Możesz natychmiast poruszyć swojego Zwierzęcego Towarzysza o połowę jego Podstawowego Ruchu (zaokrąglając w górę).
+
+## Poziom 3 – Trening Towarzysza
+
+Trenujesz swojego towarzysza. Możesz podnieść dwa wybrane przez siebie jego atrybuty.
+
+## Poziom 4 – Trening Obronny
+
+Pierwsza Szybka Komenda wydana danemu Zwierzęcemu Towarzyszowi w każdej turze jest darmowa.
+
+## Poziom 5 – Kleszcze
+
+> **Kleszcze **(akcja Ataku)
+> W ramach tej akcji Ataku ty i twój zwierzęcy towarzysz możecie zaatakować jednego przeciwnika w tym samym momencie. Atakowany przeciwnik musi znajdować się w zasięgu twoim i twojego zwierzęcego towarzysza.
+
+## Poziom 6 – Trening Towarzysza
+
+Trenujesz swojego towarzysza. Możesz podnieść dwa wybrane przez siebie jego atrybuty.
+
+## Poziom 7 – Zwierzęca Flanka
+
+Gdy twój towarzysz sąsiaduje z przeciwnikiem, twoje ataki traktowane są tak, jakbyś atakował z Pełnej Flanki.
+
+## Poziom 8 – Wyostrzone Zmysły
+
+Po użyciu akcji Przygotowania pierwsze użycie Przeczucia w tej rundzie nie zużywa reakcji.
+
+## Poziom 9 – Trening Towarzysza
+
+Trenujesz swojego towarzysza. Możesz podnieść dwa wybrane przez siebie jego atrybuty.
+
+## Poziom 10 – Bez Słów
+
+W każdej turze możesz wykonać jedną darmową Komendę.

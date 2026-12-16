@@ -11,6 +11,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
+import { markdown, podzielPoziomy } from "./markdown.mjs";
 import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW } from "../module/config.mjs";
 
@@ -20,7 +21,12 @@ const ZRODLA = path.join(KORZEN, "build", "packs-src");
 const PAKIETY = path.join(KORZEN, "packs");
 
 /** Folder w content/ → nazwa pakietu z system.json. */
-const PAKIET_FOLDERU = { bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", atuty: "atuty", zasady: "zasady", bestiariusz: "bestiariusz" };
+const PAKIET_FOLDERU = {
+  bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", atuty: "atuty", zasady: "zasady", bestiariusz: "bestiariusz",
+  archetypy: "archetypy", plemiona: "plemiona", stany: "plemiona"
+};
+/** Foldery w kompendium dla całych folderów treści (podfoldery archetypów dostają folder automatycznie). */
+const FOLDER_W_KOMPENDIUM = { plemiona: "Plemiona", stany: "Stany" };
 
 const liczba = { typ: "liczba" };
 const tekst = { typ: "tekst" };
@@ -41,6 +47,10 @@ const POLA = {
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst },
   cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, wymagania: tekst, efekty: { typ: "efekty" } },
+  archetyp: { wymagania: tekst },
+  typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst },
+  plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" } },
+  stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" } },
   dziennik: {},
   bestia: {} // pola bestii sprawdza dokumentBestii() niżej
 };
@@ -63,18 +73,7 @@ const SPRAWDZANE = {
 /** Stały identyfikator z nazwy pliku (ten sam przy każdym budowaniu, więc linki do pozycji nie pękają). */
 const id = s => crypto.createHash("sha1").update(s).digest("base64").replace(/[^a-zA-Z0-9]/g, "").slice(0, 16);
 
-/** Prosty Markdown → HTML: akapity, **pogrubienie**, *kursywa*, nagłówki #, listy „- ”. HTML przechodzi bez zmian. */
-export function markdown(md) {
-  const inline = s => s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*(?!\s)(.+?)\*/g, "$1<em>$2</em>");
-  return md.trim().split(/\n\s*\n/).filter(Boolean).map(blok => {
-    const linie = blok.split("\n");
-    if (linie.every(l => /^\s*[-*] /.test(l))) return `<ul>${linie.map(l => `<li>${inline(l.replace(/^\s*[-*] /, ""))}</li>`).join("")}</ul>`;
-    const h = /^(#{1,4}) (.*)$/.exec(blok);
-    if (h && linie.length === 1) return `<h${h[1].length + 1}>${inline(h[2])}</h${h[1].length + 1}>`;
-    if (/^\s*</.test(blok)) return blok;
-    return `<p>${inline(linie.join("<br>"))}</p>`;
-  }).join("\n");
-}
+export { markdown };
 
 function wczytaj(plik) {
   const tekstPliku = fs.readFileSync(plik, "utf8").replace(/^﻿/, "").replace(/\r\n/g, "\n");
@@ -100,6 +99,27 @@ function sprawdzPole(klucz, def, wartosc) {
       if (!def.opcje.includes(wartosc)) throw new Error(`pole „${klucz}”: nieznana wartość „${wartosc}”. Dozwolone: ${def.opcje.join(", ")}`);
       return wartosc;
     case "efekty": return sprawdzEfekty(wartosc);
+    case "umiejetnosci": {
+      // „umiejetnosci:” i pod spodem wcięte „  plywanie: 1” → [{ umiejetnosc, poziom }]
+      if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi mieć pod sobą wcięte wiersze, np. „  plywanie: 1”`);
+      return Object.entries(wartosc).map(([u, poziom]) => {
+        if (!UMIEJETNOSCI[u]) throw new Error(`${klucz}: nieznana umiejętność „${u}”. Dozwolone: ${Object.keys(UMIEJETNOSCI).join(", ")}`);
+        return { umiejetnosc: u, poziom: sprawdzPole(`${klucz}.${u}`, liczba, poziom) };
+      });
+    }
+    case "premie": {
+      // lista { umiejetnosc, nazwa, wartosc }: premie do zaznaczenia w oknie testu
+      if (!Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi być listą: każda pozycja zaczyna się od „- umiejetnosc: …”`);
+      return wartosc.map((p, i) => {
+        const gdzie = `${klucz}, pozycja ${i + 1}`;
+        if (!UMIEJETNOSCI[p?.umiejetnosc]) throw new Error(`${gdzie}: nieznana umiejętność „${p?.umiejetnosc}”. Dozwolone: ${Object.keys(UMIEJETNOSCI).join(", ")}`);
+        if (!p.nazwa) throw new Error(`${gdzie}: brak „nazwa”`);
+        return { umiejetnosc: p.umiejetnosc, nazwa: String(p.nazwa), wartosc: sprawdzPole(`${gdzie}: wartosc`, liczba, p.wartosc ?? 1) };
+      });
+    }
+    case "nazwy":
+      if (!Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi być listą w nawiasach [ ], np. ["Nóż", "Zestaw Podróżny"]`);
+      return wartosc.map(String);
     case "lista": {
       if (!Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi być listą w nawiasach [ ], np. [kolna, sieczna]`);
       const zle = wartosc.filter(v => !def.opcje.includes(v));
@@ -173,7 +193,7 @@ function dokumentBestii(_id, nazwa, img, reszta, html) {
   }
 
   const system = {
-    atrybuty, opis: { plemie: "", stan: "", archetypy: "", tekst: html },
+    atrybuty, opis: { tekst: html },
     zdrowie: { sposob: "bestia" }, ruch: { sposob: "krzepa", atrybut: "", bonusy: [] },
     pancerz: { mod: liczbaBestii("pancerz", reszta.pancerz) },
     odpornosc: { mod: liczbaBestii("odpornosc", reszta.odpornosc) },
@@ -257,29 +277,70 @@ function dokument(plik, { naglowek, opis }) {
     };
   }
   const system = { opis: html };
+  // Archetyp i typ: opis dzielony na poziomy („## Poziom 3 – Nazwa”) i drogi („## Droga – Nazwa”).
+  if (typ === "archetyp" || typ === "typ") {
+    const { opis: o, poziomy, drogi } = podzielPoziomy(opis);
+    Object.assign(system, { opis: o, poziomy });
+    if (typ === "typ") system.drogi = drogi;
+    else if (drogi.length) throw new Error("drogi („## Droga – …”) może mieć tylko typ, nie archetyp");
+  }
   for (const [k, v] of Object.entries(reszta)) {
     const def = POLA[typ][k];
     if (!def) throw new Error(`nieznane pole „${k}” dla typu „${typ}”. Dozwolone: ${Object.keys(POLA[typ]).join(", ")}`);
     system[def.pole ?? k] = sprawdzPole(k, def, v);
   }
+  for (const [k, def] of Object.entries(POLA[typ])) {
+    if (def.wymagane && !system[k]) throw new Error(`brak pola „${k}”`);
+  }
   return { _id, _key: `!items!${_id}`, name: nazwa, type: typ, img: img ?? "icons/svg/item-bag.svg", system };
+}
+
+/** Folder w kompendium (dokument Folder) o stałym identyfikatorze. */
+function folderKompendium(klucz, nazwa) {
+  const _id = id(`folder:${klucz}`);
+  return { _id, _key: `!folders!${_id}`, name: nazwa, type: "Item", sorting: "a", folder: null, sort: 0, color: null, flags: {} };
+}
+
+/** Pliki .md folderu treści razem z podfolderami: [{ plik, podfolder }]. */
+function plikiTresci(dir, podfolder = null) {
+  const wynik = [];
+  for (const w of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (w.isDirectory()) wynik.push(...plikiTresci(path.join(dir, w.name), w.name));
+    else if (w.name.endsWith(".md")) wynik.push({ plik: path.join(dir, w.name), podfolder });
+  }
+  return wynik;
 }
 
 async function main() {
   const bledy = [];
   const dokumenty = {};
+  const foldery = {};
   for (const folder of fs.readdirSync(TRESC, { withFileTypes: true }).filter(d => d.isDirectory())) {
     const pakiet = PAKIET_FOLDERU[folder.name];
     if (!pakiet) { bledy.push(`content/${folder.name}: nieznany folder. Dozwolone: ${Object.keys(PAKIET_FOLDERU).join(", ")}`); continue; }
-    for (const nazwa of fs.readdirSync(path.join(TRESC, folder.name)).filter(f => f.endsWith(".md"))) {
-      const plik = path.join(TRESC, folder.name, nazwa);
+    const glowny = FOLDER_W_KOMPENDIUM[folder.name] ? folderKompendium(folder.name, FOLDER_W_KOMPENDIUM[folder.name]) : null;
+    if (glowny) (foldery[pakiet] ??= new Map()).set(glowny._id, glowny);
+    for (const { plik, podfolder } of plikiTresci(path.join(TRESC, folder.name))) {
+      const wzgledna = path.relative(TRESC, plik).replace(/\\/g, "/");
       try {
-        (dokumenty[pakiet] ??= []).push(dokument(plik, wczytaj(plik)));
+        const tresc = wczytaj(plik);
+        const d = dokument(plik, tresc);
+        let f = glowny;
+        if (podfolder) {
+          // Podfolder (np. archetypy/mag) → folder w kompendium nazwany jak archetyp z „_archetyp.md”.
+          f = folderKompendium(`${folder.name}/${podfolder}`, podfolder);
+          const mapa = (foldery[pakiet] ??= new Map());
+          if (mapa.has(f._id)) f = mapa.get(f._id); else mapa.set(f._id, f);
+          if (d.type === "archetyp") f.name = d.name;
+        }
+        if (f) d.folder = f._id;
+        (dokumenty[pakiet] ??= []).push(d);
       } catch (e) {
-        bledy.push(`content/${folder.name}/${nazwa}: ${e.message}`);
+        bledy.push(`content/${wzgledna}: ${e.message}`);
       }
     }
   }
+  sprawdzTypy(dokumenty.archetypy ?? [], bledy);
   if (bledy.length) {
     console.error(`Znaleziono błędy (${bledy.length}), kompendia NIE zostały zbudowane:\n- ${bledy.join("\n- ")}`);
     process.exit(1);
@@ -289,10 +350,18 @@ async function main() {
   for (const [pakiet, lista] of Object.entries(dokumenty)) {
     const dir = path.join(ZRODLA, pakiet);
     fs.mkdirSync(dir, { recursive: true });
-    for (const d of lista) fs.writeFileSync(path.join(dir, `${d._id}.json`), JSON.stringify(d, null, 2));
+    for (const d of [...(foldery[pakiet]?.values() ?? []), ...lista]) fs.writeFileSync(path.join(dir, `${d._id}.json`), JSON.stringify(d, null, 2));
     fs.rmSync(path.join(PAKIETY, pakiet), { recursive: true, force: true });
     await compilePack(dir, path.join(PAKIETY, pakiet), { log: false });
     console.log(`${pakiet}: ${lista.length} pozycji`);
+  }
+}
+
+/** Każdy typ musi wskazywać archetyp, który istnieje w treści. */
+function sprawdzTypy(lista, bledy) {
+  const archetypy = new Set(lista.filter(d => d.type === "archetyp").map(d => d.name));
+  for (const d of lista.filter(d => d.type === "typ")) {
+    if (!archetypy.has(d.system.archetyp)) bledy.push(`typ „${d.name}”: nie ma archetypu „${d.system.archetyp}”. Archetypy: ${[...archetypy].join(", ")}`);
   }
 }
 

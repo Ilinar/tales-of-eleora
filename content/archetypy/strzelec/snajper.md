@@ -1,0 +1,44 @@
+---
+typ: typ
+nazwa: Snajper
+archetyp: Strzelec
+---
+## Poziom 1 – Snajperskie Przeładowanie
+
+Zawsze gdy Przeładowujesz, możesz położyć jeden znacznik Celowania na wybranym przeciwniku.
+
+## Poziom 2 – Znak Śmierci
+
+Gdy Oznaczasz przeciwnika, który jest Zaskoczony (bądź wyczerpał wszystkie reakcje w tej rundzie), możesz położyć na nim dwa znaczniki Celowania.
+
+## Poziom 3 – Seria
+
+Jeśli twój strzał powalił przeciwnika, otrzymujesz 2 kostki do następnego Ataku. Bonus do Ataku rośnie za każdego powalonego przeciwnika w Serii.
+
+## Poziom 4 – Zmiana Pozycji
+
+Gdy trafiasz przeciwnika z co najmniej 3 znacznikami Celowania, możesz natychmiast wykonać akcję Ruchu.
+
+## Poziom 5 – Idealny Moment
+
+Zawsze gdy położysz na przeciwniku trzeci znacznik Celowania, możesz natychmiast wykonać przeciw niemu darmowy Atak, jeśli jest w zasięgu twojej broni, a ona jest przeładowana.
+
+## Poziom 6 – Punkt Witalny
+
+Twoje ataki, które zadają co najmniej 4 punkty Obrażeń Fizycznych wywołują Krwawienie.
+
+## Poziom 7 – Odruch
+
+Gdy twój atak Powala przeciwnika, możesz natychmiast wykonać akcję Przeładowania.
+
+## Poziom 8 – Na Wylot
+
+Gdy twój Atak Dystansowy nie jest w żaden sposób Zasłonięty, możesz zadać połowę obrażeń następnej postaci na linii strzału – jeśli znajduje się nie dalej niż 2 metry od pierwszego trafionego.
+
+## Poziom 9 – Snajperska Precyzja
+
+Za każdy punkt Redukcji Pancerza powyżej Pancerza przeciwnika zadajesz dodatkowy punkt obrażeń.
+
+## Poziom 10 – Niespodziewany Strzał
+
+Zawsze gdy wykonujesz pierwszy atak na nowego przeciwnika, potraktuj go jako Zaskoczonego.

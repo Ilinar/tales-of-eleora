@@ -1,0 +1,44 @@
+---
+typ: typ
+nazwa: Fechmistrz
+archetyp: Wojownik
+---
+## Poziom 1 – Perfekcyjna Celność
+
+Za każde dwa znaczniki Celowania na przeciwnikach otrzymujesz premię 1 kostki do ataku bronią białą. Aby otrzymać ten bonus, musisz atakować przeciwnika z co najmniej jednym znacznikiem celowania.
+
+## Poziom 2 – Szermiercze Skupienie
+
+Po użyciu akcji Przygotowanie, do początku twojej następnej tury, każdy przeciwnik, który prowokuje Atak Okazyjny, natychmiast otrzymuje 1 poziom Celowania.
+
+## Poziom 3 – Finta
+
+Gdy twój atak na przeciwnika, na którym miałeś co najmniej 2 poziomy Celowania, spudłuje, możesz wykonać Atak Okazyjny przeciw temu przeciwnikowi.
+
+## Poziom 4 – Świadoma Zasłona
+
+Twoja Zasłona zwiększy twoją Obronę o 1 za każdego przeciwnika, na którym masz znacznik Celowania.
+
+## Poziom 5 – Wypad
+
+Zasięg twojego ataku zwiększa się o 1 za każde dwa znaczniki Celowania, jakie masz na atakowanym przeciwniku. Ta zdolność wpływa też na zasięg Wojskowego Przygotowania.
+
+## Poziom 6 – Podzielność Uwagi
+
+Zawsze gdy używasz akcji Celowania, możesz położyć znacznik Celowania na dwóch przeciwnikach.
+
+## Poziom 7 – Atak i Obrona
+
+Zawsze po trafieniu przeciwnika z co najmniej 3 poziomami Celowania jesteś traktowany tak, jakbyś wykonał Zasłonę.
+
+## Poziom 8 – Pojedynek
+
+Twój Bonus z Parowania rośnie o 2 za każdy poziom Celowania na atakującym cię przeciwniku.
+
+## Poziom 9 – Zakończenie
+
+Gdy przeciwnik, którego trafisz, traci przytomność, możesz wykonać darmowe Celowanie.
+
+## Poziom 10 – Mistrzowska Szermierka
+
+Każdy przeciwnik rozpoczyna walkę z 1 poziomem Celowania.

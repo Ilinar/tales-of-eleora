@@ -1,0 +1,43 @@
+---
+typ: plemie
+nazwa: Turianie
+jezyki: "Turiański, Panorski"
+umiejetnosci:
+  ukrywanie: 1
+  zastraszanie: 1
+  handel: 1
+premie:
+  - umiejetnosc: perswazja
+    nazwa: "Uparty jak byk: bronisz swojego zdania"
+    wartosc: 2
+  - umiejetnosc: blef
+    nazwa: "Uparty jak byk: bronisz swojego zdania"
+    wartosc: 2
+  - umiejetnosc: zastraszanie
+    nazwa: "Uparty jak byk: bronisz swojego zdania"
+    wartosc: 2
+  - umiejetnosc: handel
+    nazwa: "Uparty jak byk: bronisz swojego zdania"
+    wartosc: 2
+---
+Turianie to lud stepu, zamieszkujący wielki step na wschód od Mazaru i Leorii. Ich ziemie graniczą ze Skrajcem – dzikimi polami zamieszkanymi przez awanturników i renegatów, oddzielającymi Panleorię od Moskaru i stepów Ur. Ich miano pochodzi od turów, które hodują i z których żyją.
+
+Przez większość roku Turianie żyją w niewielkich, rozsianych po stepie społecznościach zwanych Stadami, wypasając bydło. Stada to wędrowne wioski, zwykle rządzone przez lokalną rodzinę szlachecką i przemieszczające się w obrębie jej dziedziny. Bardzo często rodzina szlachecka mieszka we dworze w centrum dziedziny, a tylko część jej członków towarzyszy któremuś ze Stad. Jako że miejsca wypasu bydła powtarzają się co roku, niektóre miejsca postoju Stad mają stałe punkty takie jak studnia, karczma, a czasem nawet część budynków.
+
+Turianie co roku spędzają całe bydło do Wełkowyi, stolicy Turii, by sprzedać je na Wielkim Targu – największym targu w całej Panleorii. Wielki Targ prócz czysto handlowej funkcji, jest również świeckim świętem.
+
+Podobnie jak Panorianie, Turianie są wspaniałymi jeźdźcami, choć jeżdżą na mniejszych, za to bardzo wytrzymałych konikach stepowych. Ich rozrywką nie są wyścigi, ani pojedynki, lecz wykonywanie sztuczek akrobatycznych na koniach, w trakcie których strzelają z krótkich łuków. Wyjątkową dla Turian jednostką wojskową są Turacy – konni strzelcy.
+
+Turianie są znani wśród innych ludów Panleorii ze swego uporu. Podjęcie jakiejś decyzji zajmuje im więcej czasu niż ludziom z innych plemion, za to gdy już ją podejmą, prawie niemożliwe jest przekonanie ich do zmiany zdania. Powszechne w Panleorii powiedzenie „Uparty jak tur” prawdopodobnie pochodzi właśnie od turiańskiego uporu.
+
+Ich symbolem jest brązowa głowa byka na żółtym tle. Ich charakterystyczną cechą są tak zwane Ogony, czyli pozostawione z tyłu lub z przodu głowy pojedyncze pasma włosów na wygolonej głowie.
+
+- **Mowa Stepu** – Turianie rozpoczynają grę z umiejętnością mówienia po Turiańsku i Panorsku.
+
+- **Dzieci Stepu** – Zaczynasz grę z umiejętnością Ukrywanie na 1 poziomie. Otrzymujesz premię 1 kostki do testów odnajdywania drogi.
+
+- **Uparty jak byk** – Żyjący w dziczy Turianie częściej sięgają po argument siły, niż próbują przekonać kogoś do swoich racji. Zaczynasz grę z umiejętnościami Zastraszanie i Handel na 1 poziomie. Otrzymujesz premię 2 kostek do wszystkich testów Charyzmy, gdy bronisz swojego zdania.
+
+- **Niespokojna dusza** – Jeśli żadna z twoich akcji okien się nie powtarza, otrzymujesz premię 1 kostki do ostatniej z nich.
+
+- **Dziki Ruch** – Raz podczas swojej tury możesz wykonać akcję w ramach reakcji. Po użyciu otrzymujesz znacznik Wyczerpania do końca następnej tury. Jeśli użyjesz tej zdolności ponownie, mając już znacznik Wyczerpania, dodaj kolejny. Gdy tracisz znacznik Wyczerpania, tracisz wszystkie.

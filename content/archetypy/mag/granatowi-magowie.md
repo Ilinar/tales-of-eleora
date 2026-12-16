@@ -1,0 +1,70 @@
+---
+typ: typ
+nazwa: Granatowi Magowie
+archetyp: Mag
+---
+Bractwo Magów założone przez Arcymaga Bryzara ma swoją siedzibę w Beregu. Granatowi specjalizują się w kilkukrotnych alokacjach czarów.
+
+## Poziom 1 – Dłoń Bryzara
+
+### Dłoń Bryzara (Słowo Projekcji)
+
+**Poziom: 2**
+
+Dłoń Bryzara to projekcja typowa dla Granatowych Magów. Jej nazwa pochodzi od imienia na poły legendarnego Arcymaga, który założył Granatowe Bractwo. Projekcja ta sprawia, że magia formuje się w kształt dłoni. Choć podstawowa forma ma wielkość zbliżoną do dłoni czarodzieja, zwiększanie trudności inkantacji pozwala znacznie powiększyć jej rozmiar.
+
+**Wzmocnienie:** Każde wzmocnienie zwiększa rozmiar dłoni o metr.
+
+## Poziom 2 – Telekineza
+
+Twoje intencje Zaklęć Kinetycznych zawsze otrzymują 2 darmowe wzmocnienia.
+
+## Poziom 3 – Formuła Bryzara
+
+Formuła Bryzara, według legend odkryta przez największego z Granatowych Magów, umożliwia jej użytkownikom podtrzymanie mocy zaklęcia, a następnie przemieszczanie go. Używając tej formuły, mag najpierw tworzy Projekcję, potem nadaje jej Intencję, by móc wielokrotnie ją Alokować.
+
+Nie da się Alokować jednego zaklęcia na ten sam obszar dwa razy w ciągu tej samej tury. Jeśli obszar się pokrywa, zaklęcie działa na nim tylko raz.
+
+Formułę kończy słowo Zamknięcia bądź Zerwanie zaklęcia.
+
+> **Projekcja > Intencja > Alokacja (+) > Zamknięcie**
+
+## Poziom 4 – Pchnięcie
+
+**Pchnięcie **(akcja Inkantacji)
+Potrafisz wyzwolić uproszczoną Intencję Pchnięcia bez Projekcji i Alokacji. Wykonaj test Magii o trudności 2 – za każde przebicie możesz Wymusić Ruch jednej sąsiadującej postaci bądź przedmiotu o 1 metr w wybranym przez siebie kierunku.
+
+## Poziom 5 – Chwyt
+
+### Chwyt (Słowo Intencji)
+
+**Poziom: 2**
+
+Trudność: 6
+
+Ta niezwykle potężna Intencja, będąca największą tajemnicą Granatowego Bractwa, na pierwszy rzut oka nie wydaje się niezwykła, lecz w połączeniu z Formułą Bryzara potrafi siać ogromne zniszczenie. Postacie znajdujące się w obszarze pierwszej Alokacji zaklęcia zostają Unieruchomione (podstawowa siła zaklęcia to 1). Następna Alokacja Chwytu Wymusza Poruszenie się wszystkich Schwytanych postaci do miejsca następnej Alokacji zaklęcia.
+
+Postać, która wyrwie się z Unieruchomienia, przestaje podlegać efektowi zaklęcia.
+
+**Wzmocnienie:** Każde wzmocnienie zwiększa siłę Unieruchomienia o 1.
+
+## Poziom 6 – Powalenie
+
+> **Powalenie** (Reakcja)
+> Tej reakcji możesz użyć tylko po Inkantacji jednej z następujących Intencji: Odrzucenie, Przyciągnięcie lub Przeniesienie. Gdy użyjesz tej reakcji, każdy trafiony zaklęciem zostanie również powalony.
+
+## Poziom 7 – Odrzucenie
+
+Jeśli w tej turze wykonałeś Przygotowanie, twoja reakcja Pchnięcia zadziała na wszystkich polach dookoła ciebie.
+
+## Poziom 8 – Mistrzostwo Przenoszenia
+
+Otrzymujesz premię 1 kostki do inkantacji za każdą Alokację, którą inkantowałeś w trakcie wypowiadania tej Formuły.
+
+## Poziom 9 – Druga Dłoń
+
+Możesz Inkantować Projekcję Dłoń Bryzara w ramach reakcji Magiczne Gesty.
+
+## Poziom 10 – Potęga Uderzenia
+
+Od tej pory twoje zaklęcia Wymuszające Poruszanie zadają 2 razy więcej obrażeń Ogłuszających.

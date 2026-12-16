@@ -1,0 +1,45 @@
+---
+typ: plemie
+nazwa: Beregowie
+jezyki: "Panorski, dialekt Beregu"
+umiejetnosci:
+  plywanie: 1
+  handel: 1
+  perswazja: 1
+premie:
+  - umiejetnosc: sterowanie
+    nazwa: "Dzieci Morza: sterowanie statkiem"
+    wartosc: 1
+  - umiejetnosc: perswazja
+    nazwa: "Portowe życie: rozmowa z nieznajomym"
+    wartosc: 1
+  - umiejetnosc: blef
+    nazwa: "Portowe życie: rozmowa z nieznajomym"
+    wartosc: 1
+---
+Beregowie to plemię zamieszkujące wybrzeże Bladego Morza, okalającego Panleorię od północy. Ich ziemie graniczą od południa z Luborem, Panorią i Mazarem. Jako lud morza Beregowie są najlepszymi żeglarzami i pływakami w Panleorii.
+
+Większość kmieci wywodzących się z tego ludu to rybacy i poszukiwacze bursztynów, lecz nawet pośród nich zdarzają się podróżnicy i morscy kupcy, choć to drugie zajęcie jest zdecydowanie zdominowane przez stan mieszczański. Szlachta Beregu to posiadacze większych i mniejszych flot, zarówno handlowych, jak i wojskowych.
+
+Porty Beregu, wraz ze stolicą tego nadmorskiego kraju – Galarem – to jedno z nielicznych miejsc w całej Panleorii, gdzie można spotkać przedstawicieli innych ras. Najczęściej są to zamaskowane Elfy z położonego na wyspach Illfaru, lecz zdarzają się również Półorkowie z Moskaru, a czasem, choć bardzo rzadko, do któregoś z portów zawitają Trolle z dalekiej północy.
+
+Dzięki obcowaniu z innymi rasami, a także handlowi – porty Beregu są centrum handlu całej Panleorii – Beregowie są najbardziej otwartym z jej ludów. O Beregach mówi się, że są jak morze: na co dzień spokojni i uśmiechnięci, lecz mają też drugą stronę – rozjuszeni wybuchają strasznym i niepowstrzymanym gniewem.
+
+Beregowie uwielbiają biżuterię, a zwłaszcza kamienie morza – bursztyny, które sami nazywają Łzami Svara lub Łzami Morza. Uważają, że przynoszą im one szczęście. Stan majątkowy Berega można rozpoznać po ilości noszonej biżuterii. Szlachta czy mieszczaństwo zwykle nosi pięknie obrobione kamienie w postaci naszyjników, kolczyków czy pierścieni, a także ozdobne zapony, szkofie czy guziki u stroju. Kmiecie również lubią obwieszać się bursztynami, choć w ich przypadku to często proste sznury bursztynu czy chałupniczo robione pierścionki.
+
+Symbolem Beregów jest dorsz na granatowym tle.
+
+- **Mowa Wybrzeża** – Beregowie rozpoczynają grę z umiejętnością mówienia po Panorsku i w dialekcie Beregu.
+
+- **Dzieci Morza** – Zaczynasz grę z umiejętnością Pływanie na 1 poziomie. Otrzymujesz premię 1 kostki do testów Sterowania statkiem.
+
+- **Portowe życie** – Zaczynasz grę z umiejętnościami Handel i Perswazja na 1 poziomie. Otrzymujesz premię 1 kostki do testów Perswazji i Blefu, gdy rozmawiasz z nieznajomymi.
+
+- **Krąg Walki** – Gdy wykonujesz okno Pracy, możesz w jego ramach wykonać też Plotkowanie. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
+
+- **Gniew Morza** – Rozgniewani wpadają w niepowstrzymany szał bojowy. Beregowie mogą użyć reakcji Gniew Morza.
+
+- **Łzy Svara** – Posiadane Bursztyny dają Beregom dużo pewności siebie. Za każdy posiadany bursztyn Bereg rozpoczyna przygodę z jedną kością Heroizmu. Zaczynasz grę z jedną Łzą Svara, następnie podczas gry możesz dokupić kolejne za 5 Gryfów każda. Łzy Svara odnawiają się co drugą akcję Odpoczynku.
+
+> **Gniew Morza** (reakcja)
+> W pierwszej turze każdej walki możesz zdecydować się użyć tej reakcji – jeśli jej użyjesz, wpadasz w Szał. Pod wpływem Gniewu Morza postać nie musi wykonywać akcji ataku, bądź ruchu na początku swojej tury, jednak jeśli przez całą rundę nie wykona akcji ataku, Gniew Morza się kończy.

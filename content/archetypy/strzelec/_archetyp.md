@@ -1,0 +1,44 @@
+---
+typ: archetyp
+nazwa: Strzelec
+---
+## Poziom 1 – Oznaczenie
+
+> **Oznaczenie** (akcja Celowania)
+> Używając tej akcji Celowania, oznaczasz Cel – postać wybrana na cel pozostaje nim do końca walki lub do ponownego użycia tej akcji. Oznaczenie nie znika po trafieniu przeciwnika – naraz możesz Oznaczyć tylko jedną postać; po ponownym użyciu Oznaczenia oznaczenie przechodzi na kolejną postać.
+
+## Poziom 2 – Dystans
+
+Zasięg twoich broni dystansowych (w tym miotanych) zwiększa się o 10 metrów.
+
+## Poziom 3 – Trening Bojowy
+
+Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
+
+## Poziom 4 – Nogi za pas
+
+Gdy przeciwnik stoi na polu sąsiadującym z tobą, otrzymujesz premię 2 kostek do testów Biegania w tej turze.
+
+## Poziom 5 – W ogniu bitwy
+
+Twoi towarzysze nie zasłaniają ci już Celu.
+
+## Poziom 6 – Trening Bojowy
+
+Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
+
+## Poziom 7 – Bezpieczne Ładowanie
+
+Twoje akcje Przeładowania nie prowokują Ataków Okazyjnych.
+
+## Poziom 8 – Na Przestrzał
+
+Twoje ataki zadają 1 punkt obrażeń wszystkim przeciwnikom na linii strzału. Pancerz może pochłonąć te obrażenia, lecz twoja redukcja Pancerza działa na wszystkich na linii strzału.
+
+## Poziom 9 – Trening Bojowy
+
+Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
+
+## Poziom 10 – Mordercze strzały
+
+Wszystkie twoje ataki dystansowe zadają jeden punkt obrażeń więcej.

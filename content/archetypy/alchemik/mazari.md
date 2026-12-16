@@ -1,0 +1,324 @@
+---
+typ: typ
+nazwa: Mazari
+archetyp: Alchemik
+---
+## Poziom 1 – Droga Mazari
+
+Na tym poziomie wybierasz pierwszy Tatuaż Mazari z poniższej listy – wybierając go, wybierasz też swoją Drogę Mazari; wraz z kolejnymi poziomami poznasz zdolności przypisane do tej właśnie drogi.
+
+## Poziom 2 – Szkolenie Mazari
+
+Zawsze gdy dobywasz Preparatu Alchemicznego, który aktywuje Tatuaż Mazari, możesz go natychmiast użyć.
+
+## Poziom 3 – Droga Mazari
+
+Poznajesz kolejną umiejętność Drogi Mazari
+
+## Poziom 4 – Nowy Tatuaż
+
+Wybierz kolejny Tatuaż Mazari. Każdy Tatuaż Mazari zwiększa twoją Wytrzymałość o 2.
+
+## Poziom 5 – Droga Mazari
+
+Poznajesz kolejną umiejętność Drogi Mazari.
+
+## Poziom 6 – Wyostrzone Zmysły
+
+Gdy pierwszy raz w turze aktywujesz Tatuaż Mazari, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
+
+## Poziom 7 – Droga Mazari
+
+Poznajesz kolejną umiejętność Drogi Mazari.
+
+## Poziom 8 – Nowy Tatuaż
+
+Wybierz kolejny Tatuaż Mazari. Gdy aktywujesz tatuaż za pomocą preparatu, otrzymujesz o 1 mniej zatrucia. Jeśli twój tatuaż aktywowany jest za pomocą trucizny, otrzymujesz o 1 mniej zatrucia od trucizn.
+
+## Poziom 9 – Alchemiczna Skóra
+
+Za każdy aktywowany Tatuaż Mazari otrzymujesz 1 punkt Pancerza.
+
+## Poziom 10 – Droga Mazari
+
+Poznajesz ostatnią umiejętność Drogi Mazari.
+
+## Droga – Baran
+
+### Poziom 1 – Tatuaż
+
+Zawsze gdy używasz maści bądź mikstury, możesz natychmiast wykonać darmową akcję Ruchu.
+
+### Poziom 3 – Barania Szarża
+
+Gdy używasz Szarży, możesz wykonać darmową Brudną Sztuczkę Odepchnięcia.
+
+### Poziom 5 – Z główki
+
+Raz na Turę gdy wykonasz Szarżę, możesz w jej ramach wykonać darmowy atak wręcz (głową).
+
+### Poziom 7 – Rogi
+
+Wykonujesz potężne uderzenie obiema dłońmi jednocześnie – ten atak może być wykonany tylko z Szarży. Zadaje obrażenia równe twojej podwojonej Sile.
+
+### Poziom 10 – Rozpędzony Baran
+
+Gdy działa na ciebie efekt mikstury lub maści, pierwsze użycie akcji Ruchu w każdej turze nie kosztuje cię akcji.
+
+## Droga – Czapla
+
+### Poziom 1 – Tatuaż
+
+Zawsze gdy używasz dowolnego preparatu alchemicznego, do końca tury twoje ataki omijają tyle punktów Pancerza przeciwnika, ile masz poziomów Intelektu.
+
+### Poziom 3 – Szyja Czapli
+
+Zawsze gdy aktywujesz Tatuaż Czapli, zasięg twoich Ataków i Ataków Okazyjnych rośnie o 1 metr – ten bonus utrzymuje się do momentu wykonania akcji Ruchu.
+
+### Poziom 5 – Jedno Kłucie
+
+> **Jedno Kłucie **(akcja Ataku)
+> Atak nie zadaje podstawowych obrażeń, za to jeśli omija cały Pancerz przeciwnika, twoje Przebicia zadają podwójne obrażenia.
+
+### Poziom 7 – Przyczajona Czapla
+
+Twoje Ataki na przeciwników, z którymi nie sąsiadujesz, są Atakami z Zaskoczenia
+
+### Poziom 10 – Majestat Czapli
+
+Gdy twój tatuaż jest aktywny, dodaj poziom swojego Intelektu do wszystkich wykonywanych Ataków.
+
+## Droga – Motyl
+
+Wybierając tę drogę Mazari, rozpoczynasz grę z przedmiotem Maska Pylarza.
+
+### Poziom 1 – Tatuaż
+
+Tatuaż Motyla przyciąga do siebie unoszące się w powietrzu drobiny Pyłu, aktywując się w ich pobliżu. Na polu, na którym stoisz, i na polach, po których przejdziesz, Pył utrzymuje się o jedną rundę dłużej.
+
+### Poziom 3 – Prószenie
+
+> **Prószenie **(akcja Ataku)
+> W ramach tego Ataku Wręcz prócz uderzenia przeciwnika bierzesz też garść Pyłu, którą rzucasz w twarz trafionemu przeciwnikowi – natychmiast wywołując na nim efekt pyłu i pokrywając Pyłem pole, na którym się znajduje. Pył używany w ten sposób starcza na 4 Prószenia. Tej akcji możesz użyć również, aby rzucić pył na jedno wybrane sąsiadujące z tobą pole, nawet jeśli nie ma na nim żadnego przeciwnika – w ten sposób zużywasz jedną ze wspomnianych wyżej dawek Pyłu.
+
+### Poziom 5 – Lot motyla
+
+Potrafisz poruszać się po polach zajmowanych przez przeciwników – jeśli twój tatuaż jest aktywny, przeciwnicy są natychmiast dotknięci efektem pyłu.
+
+### Poziom 7 – Taniec Motyla
+
+**Taniec Motyla **(akcja Ataku)
+W ramach tego Ataku Wręcz możesz zaatakować wszystkie pola pokryte Pyłem w twoim zasięgu. Wykonaj test Ataku, a następnie porównaj go z testami Obrony przeciwników, rozpatrując atak.
+
+### Poziom 10 – Efekt Motyla
+
+Gdy przeciwnik znajduje się pod wpływem Pyłu, efekt pyłu aktywuje się ponownie na początku następnej tury.
+
+## Droga – Rak
+
+### Poziom 1 – Tatuaż
+
+Po każdym użyciu maści twoje przedramiona utwardzają się. Póki jej działanie trwa, mogą być twoją Tarczą – gdy używasz Zasłony lub Parowania bez tarczy, dodaj 2 punkty więcej do Obrony (podstawowy bonus wynosi 1, z tą zdolnością wynosi 3).
+
+### Poziom 3 – Chwyt Raka
+
+Gdy użyjesz Brudnej Sztuczki Schwytania, zadajesz pełne Obrażenia od Ataku.
+
+### Poziom 5 – Uścisk Raka
+
+> **Uścisk raka** (akcja Ataku)
+> Tego Ataku możesz użyć w turze raz za każdy poziom Unieruchomienia, który nałożyłeś na wrogów. Wykonaj test Siły – za każdy sukces zadajesz jeden punkt obrażeń Ogłuszających.
+
+### Poziom 7 – Krok w Bok
+
+Zawsze gdy wykonasz Akcję Ataku, możesz poruszyć się po polach sąsiadujących z jej celem o 2 metry.
+
+### Poziom 10 – Rozerwanie
+
+> **Rozerwanie **(reakcja)
+> Gdy przeciwnik ma dwa poziomy Unieruchomienia, możesz użyć tej reakcji na początku swojej tury. Rozrywasz przeciwnika, zadając mu nieuniknione Obrażenia Fizyczne równe swojej Sile.
+
+## Droga – Salamandra
+
+### Poziom 1 – Tatuaż
+
+Potrafisz natrzeć swoje ciało Oliwą – na czas działania oliwy jej efekt wyzwala się zawsze, gdy ktoś cię zaatakuje bądź gdy ty kogoś zaatakujesz wręcz. Gdy twój Tatuaż jest aktywny, nie otrzymujesz obrażeń od Podpalenia.
+
+### Poziom 3 – Żywe Paliwo
+
+Gdy nacierasz swoje ciało Oliwą, czas jej działania jest podwojony.
+
+### Poziom 5 – Język Płomieni
+
+**Język Płomieni** (akcja Ataku)
+W ramach tego ataku strząsasz z siebie płonącą oliwę na przeciwników przed sobą. Wykonaj test Walki Wręcz – za każde dwa sukcesy w tym teście wyrzucasz Oliwę, którą jesteś natarty, o jeden metr dalej w linii prostej od siebie, wyzwalając jej efekt na wszystkich postaciach w tym obszarze.
+
+### Poziom 7 – Marsz Ognia
+
+Gdy twoje ciało jest natarte Oliwą, wyzwalasz efekt oliwy na każdym przeciwniku, obok którego się poruszasz.
+
+### Poziom 10 – Wybuch
+
+Gdy nacierasz swoje ciało Oliwą, możesz zdecydować, by efekt oliwy został wyzwolony w jej podstawowym obszarze.
+
+## Droga – Skorpion
+
+### Poziom 1 – Tatuaż
+
+Potrafisz nałożyć truciznę na gołe dłonie – jeśli to zrobisz, twoje ataki wręcz zadają Obrażenia Fizyczne.
+
+### Poziom 3 – Szczypce
+
+Twoje trafienia za pomocą gołych dłoni aktywują dwie dawki trucizny zamiast jednej.
+
+### Poziom 5 – Natura Skorpiona
+
+Gdy flankujesz przeciwnika (z Pełnej Flanki), twoje ataki zadają dodatkowe obrażenia równe liczbie dawek trucizny nałożonych na używaną broń lub dłoń.
+
+### Poziom 7 – Żądło
+
+> **Żądło** (akcja Ataku)
+> Ten atak, jeśli trafi, wyzwala wszystkie dawki Trucizny nałożone na użytą w nim dłoń.
+
+### Poziom 10 – Jednomierne nakładanie
+
+Gdy nakładasz Truciznę na jedną z dłoni, druga jest traktowana tak, jakbyś nałożył na nią tę samą liczbę dawek trucizny.
+
+## Droga – Sokół
+
+### Poziom 1 – Tatuaż
+
+Gdy jesteś pod wpływem mikstur, twój wzrok wyostrza się – nie otrzymujesz kary do ataków dystansowych, gdy twój przeciwnik jest zasłonięty.
+
+### Poziom 3 – Szybowanie
+
+Gdy wykonasz dwa ataki dystansowe w ciągu jednej tury, możesz wykonać Podstawowy Ruch.
+
+### Poziom 5 – Pikujący Sokół
+
+Jeśli wykonałeś w ciągu tury dwa ataki dystansowe, w ramach reakcji możesz wykonać Atak Wręcz na sąsiadującego przeciwnika.
+
+### Poziom 7 – Pióra
+
+Potrafisz wykorzystać pociski wbite w przeciwnika, by zwiększyć zadawane obrażenia. Za każdym razem, gdy trafisz przeciwnika atakiem dystansowym, zwiększasz obrażenia od kolejnych Ataków o 1.
+
+### Poziom 10 – Skrzydła
+
+Potrafisz wyrzucić kilka broni miotanych naraz w ramach jednego Ataku – za każdą dodatkową używaną broń otrzymujesz karę 2 kostek do testu Ataku. Możesz trzymać więcej niż jedną broń miotaną w jednej dłoni – każda musi być dobyta. Jeśli trafisz, zadajesz podstawowe obrażenia każdą użytą bronią, Przebicia traktuj jako dodatkowe obrażenia.
+
+## Droga – Tygrys
+
+### Poziom 1 – Tatuaż
+
+Podczas działania maści twoje palce utwardzają się – Ataki pięściami traktuj tak, jakby były atakami bronią Sieczną – jeśli taki atak zada przeciwnikowi co najmniej 5 punktów obrażeń, wywołuje Krwawienie.
+
+### Poziom 3 – Pazury
+
+Gdy walczysz wręcz, możesz użyć reakcji Potężny Atak:
+
+> **Potężny Atak** (reakcja)
+> W ramach tej reakcji możesz przygotować potężny atak. Następny atak w tej turze zada dodatkowe obrażenia równe połowie poziomu twojej Siły (zaokrąglając w górę).
+
+### Poziom 5 – Krwawy Skok
+
+> **Krwawy Skok** (akcja Ataku)
+> W ramach tego ataku możesz doskoczyć do przeciwnika odległego o liczbę metrów równą poziomowi Krwawienia, jaki ma na sobie.
+
+### Poziom 7 – Krwawy Zew
+
+Gdy wykonasz dwa Krwawe Skoki (na różnych przeciwników) w ciągu jednej tury, możesz w ramach reakcji wykonać kolejny skok na kolejnego przeciwnika.
+
+### Poziom 10 – Tygrysia Skóra
+
+Za każdą nałożoną na siebie maść twoje obrażenia od ataków pięściami rosną o 1.
+
+## Droga – Wąż
+
+**Tatuaż**
+
+Zawsze gdy używasz maści na innej postaci, twój tatuaż przesyca się nią, wyzwalając jej efekt również na tobie.
+
+### Poziom 3 – Pełna Pomoc
+
+Zawsze gdy podajesz postaci preparat alchemiczny, możesz wykonać Akcję Interakcji.
+
+### Poziom 5 – Bolesny Punkt
+
+Gdy twój tatuaż jest aktywny, dodaj swój Intelekt do Obrażeń od wszystkich Ataków.
+
+### Poziom 7 – Śliskie Nakładanie
+
+Gdy nakładasz na siebie Maść, wszyscy sąsiadujący z tobą sojusznicy otrzymują wynikające z niej bonusy na czas jednej tury.
+
+### Poziom 10 – Medycyna Węża
+
+Używane przez ciebie Maści i Mikstury nakładają o jeden mniej Zatrucia.
+
+## Droga – Żaba
+
+**Tatuaż**
+
+Zamiast nakładać truciznę, możesz wziąć ją do ust. Możesz wykonać trucizną tyle ataków dystansowych, ile dawek wziąłeś do ust. Te ataki są traktowane jak Ataki Wręcz, mają zasięg 10 metrów i gdy trafią zatruwają przeciwnika. Przebicia w tych atakach potraktuj jako obrażenia.
+
+### Poziom 3 – Oplucie
+
+> **Oplucie** (reakcja)
+> Tej reakcji możesz użyć w odpowiedzi na Atak przeciwnika. Spluwasz trzymaną w ustach trucizną w ramach Ataku Wręcz. Jeśli trafisz, aktywujesz truciznę, a Przebicia w tym ataku potraktuj jako obrażenia.
+
+### Poziom 5 – Żabi Skok
+
+> **Żabi Skok** (akcja Ataku)
+> Odbijasz się od przeciwnika obiema nogami, odskakując w wybranym przez siebie kierunku. Przebicia w tym Ataku nie zadają dodatkowych obrażeń, za to za każde przebicie możesz poruszyć się o 1 metr – nawet przez pola zajmowane przez inne postaci.
+
+### Poziom 7 – Żabie Wycofanie
+
+Zawsze gdy używasz Żabiego Skoku, możesz wykonać reakcję Oplucia na sąsiadującego przeciwnika.
+
+### Poziom 10 – Trujący Rzyg
+
+> **Trujący Rzyg** (akcja Ataku)
+> Tej akcji możesz użyć tylko wtedy, gdy wziąłeś truciznę do ust i nie zużyłeś jeszcze żadnej dawki. Ten atak ma kształt stożka – wykonaj test Alchemii; za każdy sukces w tym teście zasięg stożka zwiększa się o jeden metr. Wszyscy w zasięgu tego ataku zostają zatruci trucizną, którą miałeś w ustach.
+
+## Droga – Żmija
+
+### Poziom 1 – Tatuaż
+
+Zawsze gdy nakładasz Truciznę, możesz natychmiast wykonać Ugryzienie, czyli darmowy Atak Wręcz zębami. Przebicia w tym ataku potraktuj jako Obrażenia Fizyczne; jeśli uda ci się zadać choć jeden punkt obrażeń, aktywujesz nakładaną Truciznę.
+
+### Poziom 3 – Atak Żmii
+
+Raz na turę, gdy Atakujesz z Zaskoczenia, możesz w ramach Ataku wykonać Podstawowy Ruch.
+
+### Poziom 5 – Moment Słabości
+
+Zawsze gdy twój Atak zatruje przeciwnika, możesz wykonać przeciw niemu Atak Okazyjny.
+
+### Poziom 7 – Jad
+
+Gdy w jednej turze nałożysz jednemu przeciwnikowi dwie dawki tej samej Trucizny, jest on traktowany tak, jakby otrzymał też trzecią.
+
+### Poziom 10 – Gruczoły Jadowe
+
+Możesz użyć Ugryzienia na początku każdej Tury – twój tatuaż przechowuje pozostałość ostatniej użytej trucizny.
+
+## Droga – Żółw
+
+### Poziom 1 – Tatuaż
+
+Podczas działania maści otrzymujesz premię 1 kości do puli Obrony i 1 punkt Pancerza.
+
+### Poziom 3 – Skorupa
+
+Gdy używasz Zasłony bez Tarczy, twój bonus z Tatuażu podwaja się.
+
+### Poziom 5 – Twardy jak skała
+
+Twoje ataki Wręcz zadają jeden dodatkowy punkt obrażeń za każdy punkt Pancerza, jaki masz (nie wliczając punktów Pancerza ze zbroi).
+
+### Poziom 7 – Żółwie Tępo
+
+Jeśli nie wykonasz akcji Ruchu w trakcie tury, jesteś traktowany tak, jakbyś wykonał akcję Zasłony.
+
+### Poziom 10 – Żółwia Przewaga
+
+Zawsze gdy przeciwnik cię nie trafi, wykorzystujesz siłę jego ciosu, aby go uderzyć – zadaj mu obrażenia równe liczbie przebić w teście Obrony.
