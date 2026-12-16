@@ -13,6 +13,7 @@ import { EleoraCombat, licznikiWTrackerze, zarejestrujHookiWalki } from "./walka
 import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY } from "./rules/inicjatywa.mjs";
 import { inicjujSocket } from "./czat/socket.mjs";
 import { zarejestrujKarty, podepnijKarte } from "./czat/karty.mjs";
+import { podepnijRane } from "./czat/rana.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
 
@@ -60,6 +61,10 @@ Hooks.once("init", () => {
     name: "EL.Ustawienia.krytycznySukces", hint: "EL.Ustawienia.krytycznySukcesOpis",
     scope: "world", config: true, type: Boolean, default: true
   });
+  game.settings.register(SYSTEM_ID, "tabelaRan", {
+    name: "EL.Ustawienia.tabelaRan", hint: "EL.Ustawienia.tabelaRanOpis",
+    scope: "world", config: true, type: Boolean, default: true
+  });
   game.settings.register(SYSTEM_ID, "stanyNaKoniecTury", {
     name: "EL.Ustawienia.stanyNaKoniecTury", hint: "EL.Ustawienia.stanyNaKoniecTuryOpis",
     scope: "world", config: true, type: Boolean, default: true
@@ -91,6 +96,23 @@ function ustawInicjatywe(tryb) {
 }
 
 Hooks.on("renderChatMessageHTML", podepnijKarte);
+Hooks.on("renderChatMessageHTML", podepnijRane);
+
+/**
+ * Tabela ran: gdy z umierającej postaci zniknie Krwawienie (zatamowanie, HUD, karta), sprawdza się ranę.
+ * Wykonuje to użytkownik, który usunął efekt (ma uprawnienia do aktora).
+ */
+Hooks.on("deleteActiveEffect", (efekt, opcje, userId) => {
+  if (userId !== game.user.id || !efekt.statuses?.has("krwawienie")) return;
+  const aktor = efekt.parent;
+  if (aktor instanceof Actor && aktor.umierajacy) aktor.sprawdzRane();
+});
+
+/** Uleczenie umierającej postaci powyżej 0 Zdrowia kończy Krwawienie (a to uruchamia tabelę ran). */
+Hooks.on("updateActor", (aktor, zmiany, opcje, userId) => {
+  if (userId !== game.user.id || !aktor.umierajacy || !foundry.utils.hasProperty(zmiany, "system.zdrowie")) return;
+  if (aktor.system.zdrowie.value > 0 && aktor.maStan("krwawienie")) aktor.ustawStan("krwawienie", 0);
+});
 Hooks.on("renderCombatTracker", licznikiWTrackerze);
 zarejestrujHookiWalki();
 

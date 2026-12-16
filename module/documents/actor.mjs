@@ -2,6 +2,8 @@
 import { SYSTEM_ID, STANY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { zastosujObrazenia, wylecz } from "../rules/obrazenia.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { byloFizyczne, najnizszeZdrowie } from "../rules/rany.mjs";
+import { utworzKarteRany } from "../czat/rana.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -117,11 +119,13 @@ export class EleoraActor extends Actor {
 
   /**
    * Zadaj obrażenia (lista z rules/obrazenia.policzObrazenia). Fizyczne/Obuchowe → liczniki, Zatrucie → tor,
-   * Krwawienie/Podpalenie → poziomy stanów. Przy Zdrowiu ≤ 0 nakłada Nieprzytomność.
+   * Krwawienie/Podpalenie → poziomy stanów. Przy Zdrowiu ≤ 0 nakłada Nieprzytomność, a jeśli były Fizyczne,
+   * postać zaczyna umierać (rules/rany.mjs).
    * @param {{typDocelowy:string, wynik:number}[]} obrazenia
-   * @param {{stany?:string[], zrodlo?:string}} [opcje]  dodatkowe stany do nałożenia (np. z broni)
+   * @param {{stany?:string[], zrodlo?:string, miejsce?:number}} [opcje]  dodatkowe stany (np. z broni),
+   *        miejsce = wynik k6 trafionej części ciała z karty ataku (do tabeli ran)
    */
-  async zadajObrazenia(obrazenia, { stany = [], zrodlo = "" } = {}) {
+  async zadajObrazenia(obrazenia, { stany = [], zrodlo = "", miejsce = null } = {}) {
     const z = this.system.zdrowie;
     const w = zastosujObrazenia({ fizyczne: z.fizyczne, obuchowe: z.obuchowe, zatrucie: this.system.zatrucie.wartosc }, obrazenia);
     await this.update({
@@ -136,11 +140,56 @@ export class EleoraActor extends Actor {
       .map(o => `${o.wynik} ${game.i18n.localize(`EL.Obrazenia.${o.typDocelowy}`)}`).join(", ");
     let tekst = game.i18n.format("EL.Czat.otrzymal", { nazwa: this.name, opis: opis || "0" });
     if (zrodlo) tekst += ` (${zrodlo})`;
-    if (this.system.zdrowie.value <= 0 && !this.maStan("nieprzytomnosc")) {
+    const zdrowie = this.system.zdrowie.value;
+    if (zdrowie <= 0 && !this.maStan("nieprzytomnosc")) {
       await this.ustawStan("nieprzytomnosc", 1);
       tekst += `<br><strong>${game.i18n.format("EL.Czat.tracePrzytomnosc", { nazwa: this.name })}</strong>`;
     }
+    // Same Obuchowe: tylko utrata przytomności. Fizyczne przy Zdrowiu ≤ 0: krwawienie i umieranie.
+    if (zdrowie <= 0 && byloFizyczne(obrazenia)) {
+      const komunikat = await this.#umieraj(zdrowie, miejsce);
+      if (komunikat) tekst += `<br><strong>${komunikat}</strong>`;
+    }
     await naCzat(tekst, { aktor: this });
+  }
+
+  /* ---------- Umieranie i tabela ran ---------- */
+
+  /** Dane umierania (flaga): {miejsce, najnizsze} albo null. */
+  get umierajacy() {
+    return this.getFlag(SYSTEM_ID, "umierajacy") ?? null;
+  }
+
+  /**
+   * Postać spada do 0 Zdrowia od Fizycznych: krwawi, dopóki ktoś jej nie opatrzy albo nie uleczy
+   * (Krwawienie umierającego nie wygasa po 3 turach). Kolejne obrażenia tylko zapisują najniższe Zdrowie.
+   * Z wyłączoną tabelą ran (wariant dla początkujących) postać od razu ginie.
+   * @returns {Promise<string>} komunikat do czatu (pusty, gdy postać już umierała)
+   */
+  async #umieraj(zdrowie, miejsce) {
+    const um = this.umierajacy;
+    if (um) {
+      await this.setFlag(SYSTEM_ID, "umierajacy", { ...um, najnizsze: najnizszeZdrowie(um.najnizsze, zdrowie), miejsce: um.miejsce ?? miejsce });
+      return "";
+    }
+    if (!game.settings.get(SYSTEM_ID, "tabelaRan")) {
+      await this.toggleStatusEffect("martwy", { active: true, overlay: true });
+      return game.i18n.format("EL.Rana.umieraBezTabeli", { nazwa: this.name });
+    }
+    await this.setFlag(SYSTEM_ID, "umierajacy", { miejsce: miejsce ?? null, najnizsze: zdrowie });
+    if (!this.maStan("krwawienie")) await this.ustawStan("krwawienie", 1);
+    return game.i18n.format("EL.Rana.umiera", { nazwa: this.name });
+  }
+
+  /**
+   * Tabela ran: po zatamowaniu Krwawienia albo uleczeniu umierającej postaci (albo ręcznie przez MG).
+   * Część ciała z karty ataku, inaczej nowy rzut k6; wiersz z najniższego Zdrowia w czasie umierania.
+   */
+  async sprawdzRane() {
+    const um = this.umierajacy ?? {};
+    const najnizsze = najnizszeZdrowie(um.najnizsze, this.system.zdrowie.value);
+    if (this.umierajacy) await this.unsetFlag(SYSTEM_ID, "umierajacy");
+    return utworzKarteRany(this, { miejsce: um.miejsce, najnizsze });
   }
 
   /* ---------- Ekonomia akcji (śledzi, nie blokuje) ---------- */

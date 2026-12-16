@@ -48,7 +48,9 @@
       <div class="przyciski">
         <button type="button" data-action="akcja" data-akcja="odpoczynek" data-tooltip="EL.Odpoczynek.opis">{{localize "EL.Odpoczynek.tytul"}}</button>
         <button type="button" data-action="akcja" data-akcja="resetZdrowia">{{localize "EL.Zdrowie.reset"}}</button>
+        {{#if mg}}<button type="button" data-action="akcja" data-akcja="tabelaRan" data-tooltip="EL.Rana.sprawdzOpis">{{localize "EL.Rana.sprawdz"}}</button>{{/if}}
       </div>
+      {{#if umierajacy}}<p class="uwaga umierajacy"><i class="fa-solid fa-droplet"></i> {{localize "EL.Rana.umierajacy"}}</p>{{/if}}
       <div class="stat"><label>{{localize "EL.Pancerz.nazwa"}}</label><span class="wyliczone">{{s.pancerz.wartosc}}</span>
         <input class="mod" type="number" name="system.pancerz.mod" value="{{s.pancerz.mod}}" data-tooltip="EL.Arkusz.mod"></div>
       <div class="stat"><label>{{localize "EL.Odpornosc"}}</label><span class="wyliczone">{{s.odpornosc.wartosc}}</span>

@@ -201,6 +201,53 @@
     "Cialo": {
       "glowa": "Głowa", "tulow": "Tułów", "prawaReka": "Prawa ręka", "lewaReka": "Lewa ręka", "prawaNoga": "Prawa noga", "lewaNoga": "Lewa noga"
     },
+    "Rana": {
+      "tytul": "Rana",
+      "czesc": "Trafiona część ciała",
+      "wiersz": "Wiersz tabeli",
+      "wierszOpis": "Wiersz = ujemne Zdrowie w najgorszym momencie (0 i −1 → 1, −2 → 2 … −6 i niżej → 6). Założenie do potwierdzenia z autorem; MG może zmienić wiersz strzałkami.",
+      "zmien": "Zmień wiersz (MG)",
+      "zdrowie": "Najniższe Zdrowie",
+      "umiera": "{nazwa} krwawi i umiera. Krwawienie nie ustanie samo: trzeba je zatamować (Medycyna, Trudność 2) albo uleczyć postać. Dopiero potem sprawdza się tabelę ran.",
+      "umieraBezTabeli": "{nazwa} ginie (tabela ran jest wyłączona w ustawieniach).",
+      "smierc": "{nazwa} umiera.",
+      "sprawdz": "Tabela ran",
+      "sprawdzOpis": "Sprawdź tabelę ran teraz (MG). Normalnie dzieje się to samo, gdy z umierającej postaci zniknie Krwawienie.",
+      "umierajacy": "Umierający: krwawi do zatamowania albo uleczenia",
+      "grupa": { "glowa": "Głowa", "tulow": "Tułów", "rece": "Ręce", "nogi": "Nogi" },
+      "glowa": {
+        "1": { "nazwa": "Pęknięcie czaszki", "skutek": "−2 kości do testów Charyzmy, Intuicji i Intelektu przez 3 tygodnie." },
+        "2": { "nazwa": "Oszpecenie", "skutek": "Kalectwo: Oszpecenie." },
+        "3": { "nazwa": "Utrata Ucha", "skutek": "Kalectwo: Utrata Ucha." },
+        "4": { "nazwa": "Utrata Oka", "skutek": "Kalectwo: Utrata Oka." },
+        "5": { "nazwa": "Uszkodzenie Mózgu", "skutek": "Kalectwo: Uszkodzenie Mózgu." },
+        "6": { "nazwa": "Śmierć", "skutek": "Postać umiera." }
+      },
+      "tulow": {
+        "1": { "nazwa": "Obicie", "skutek": "−2 kości do testów Siły, Krzepy i Zręczności do wyzdrowienia." },
+        "2": { "nazwa": "Złamane Żebra", "skutek": "Kalectwo: Złamane Żebra." },
+        "3": { "nazwa": "Pęknięta Śledziona", "skutek": "Kalectwo: Pęknięta Śledziona." },
+        "4": { "nazwa": "Utrata Nerki", "skutek": "Kalectwo: Utrata Nerki." },
+        "5": { "nazwa": "Zapadnięte Płuco", "skutek": "Kalectwo: Zapadnięte Płuco." },
+        "6": { "nazwa": "Śmierć", "skutek": "Postać umiera." }
+      },
+      "rece": {
+        "1": { "nazwa": "Zwichnięcie", "skutek": "−2 kości do testów wymagających niesprawnej ręki albo obu rąk, do wyzdrowienia." },
+        "2": { "nazwa": "Złamanie", "skutek": "−2 kości do testów wymagających niesprawnej ręki albo obu rąk przez 3 tygodnie." },
+        "3": { "nazwa": "Utrata palców", "skutek": "Kalectwo: Utrata palców." },
+        "4": { "nazwa": "Niedowład Ręki", "skutek": "Kalectwo: Niedowład Ręki." },
+        "5": { "nazwa": "Utrata Ręki", "skutek": "Kalectwo: Utrata Ręki." },
+        "6": { "nazwa": "Śmierć", "skutek": "Postać umiera." }
+      },
+      "nogi": {
+        "1": { "nazwa": "Zwichnięcie", "skutek": "Podstawowy Ruch −2 do pełnego wyzdrowienia." },
+        "2": { "nazwa": "Złamanie", "skutek": "Podstawowy Ruch −2 przez 3 tygodnie." },
+        "3": { "nazwa": "Podcięta stopa", "skutek": "Skutek opisany w podręczniku." },
+        "4": { "nazwa": "Okulawienie", "skutek": "Skutek opisany w podręczniku." },
+        "5": { "nazwa": "Utrata Nogi", "skutek": "Skutek opisany w podręczniku." },
+        "6": { "nazwa": "Śmierć", "skutek": "Postać umiera." }
+      }
+    },
 
     "Akcje": {
       "nazwa": "Akcje",
@@ -439,7 +486,9 @@
       "krytycznySukces": "Krytyczny sukces",
       "krytycznySukcesOpis": "Opcjonalna zasada: sukces na wszystkich kościach jest krytycznym sukcesem.",
       "stanyNaKoniecTury": "Obrażenia ze stanów na koniec tury",
-      "stanyNaKoniecTuryOpis": "Krwawienie i Podpalenie zadają obrażenia automatycznie na koniec tury uczestnika walki."
+      "stanyNaKoniecTuryOpis": "Krwawienie i Podpalenie zadają obrażenia automatycznie na koniec tury uczestnika walki.",
+      "tabelaRan": "Tabela ran",
+      "tabelaRanOpis": "Włączone: postać, która spada do 0 Zdrowia od obrażeń Fizycznych, krwawi aż do zatamowania albo uleczenia, a potem sprawdza się tabelę ran. Wyłączone (wariant dla początkujących): taka postać od razu ginie."
     }
   }
 }

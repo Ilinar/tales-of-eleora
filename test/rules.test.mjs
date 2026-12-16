@@ -289,3 +289,18 @@ test("obrażenia: ochrona z atutu zmniejsza tylko swój typ, nieuniknione bez re
   assert.equal(policzObrazenia({ typ: "fizyczne", bazowe: 3, ochrona: { obuchowe: 1 } }).wynik, 3);
   assert.equal(policzObrazenia({ typ: "obuchowe", bazowe: 3, nieuniknione: true, ochrona: { obuchowe: 1 } }).wynik, 3);
 });
+
+/* ---------- Rany ---------- */
+import { wierszRany, grupaCiala, byloFizyczne, najnizszeZdrowie } from "../module/rules/rany.mjs";
+
+test("rany: wiersz z ujemnego Zdrowia (0 i −1 → 1, −6 i niżej → 6)", () => {
+  assert.deepEqual([0, -1, -2, -3, -5, -6, -9, 2].map(wierszRany), [1, 1, 2, 3, 5, 6, 6, 1]);
+});
+
+test("rany: części ciała, Fizyczne wśród obrażeń, najniższe Zdrowie", () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map(grupaCiala), ["glowa", "tulow", "rece", "rece", "nogi", "nogi"]);
+  assert.ok(byloFizyczne([{ typDocelowy: "obuchowe", wynik: 2 }, { typDocelowy: "fizyczne", wynik: 1 }]));
+  assert.ok(!byloFizyczne([{ typDocelowy: "obuchowe", wynik: 3 }, { typDocelowy: "fizyczne", wynik: 0 }]));
+  assert.equal(najnizszeZdrowie(-3, 2), -3);
+  assert.equal(najnizszeZdrowie(undefined, -1), -1);
+});

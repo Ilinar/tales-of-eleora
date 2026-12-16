@@ -87,6 +87,7 @@ export function zarejestrujHookiWalki() {
 
 /**
  * Krwawienie: 1 nieuniknione obrażenie Fizyczne za poziom; po 3 turach od ostatniego nałożenia znika.
+ * Wyjątek: postać umierająca (0 Zdrowia od Fizycznych) krwawi, dopóki ktoś jej nie opatrzy albo nie uleczy.
  * Podpalenie: nieuniknione Fizyczne równe poziomowi, potem poziom rośnie o 1.
  * (Krwawienie liczone za poziom to założenie do potwierdzenia z autorem.)
  */
@@ -98,9 +99,11 @@ export async function stanyNaKoniecTury(aktor) {
     obrazenia.push(policzObrazenia({ typ: "fizyczne", bazowe: stany.krwawienie, nieuniknione: true }));
     opisy.push(game.i18n.localize("EL.Stan.krwawienie.nazwa"));
     const efekt = aktor.efektStanu("krwawienie");
-    const tury = (Number(efekt.getFlag(SYSTEM_ID, "tury")) || TURY_KRWAWIENIA) - 1;
-    if (tury <= 0) await aktor.ustawStan("krwawienie", 0);
-    else await efekt.setFlag(SYSTEM_ID, "tury", tury);
+    if (!aktor.umierajacy) {
+      const tury = (Number(efekt.getFlag(SYSTEM_ID, "tury")) || TURY_KRWAWIENIA) - 1;
+      if (tury <= 0) await aktor.ustawStan("krwawienie", 0);
+      else await efekt.setFlag(SYSTEM_ID, "tury", tury);
+    }
   }
   if (stany.podpalenie) {
     obrazenia.push(policzObrazenia({ typ: "fizyczne", bazowe: stany.podpalenie, nieuniknione: true }));

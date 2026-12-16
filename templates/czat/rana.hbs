@@ -1,0 +1,16 @@
+<div class="eleora-karta eleora-rana {{#if smierc}}smierc{{/if}}">
+  <header>
+    <div>
+      <h3>{{localize "EL.Rana.tytul"}}: {{nazwa}}</h3>
+      <p class="podtytul">{{localize "EL.Rana.czesc"}}: {{czescNazwa}} ({{miejsce}}) · {{grupaNazwa}}</p>
+    </div>
+  </header>
+  <p class="wynik-rany"><strong>{{wiersz}}. {{nazwaRany}}</strong></p>
+  <p>{{skutek}}</p>
+  <p class="wskazowka" data-tooltip="EL.Rana.wierszOpis">{{localize "EL.Rana.zdrowie"}}: {{najnizsze}} → {{localize "EL.Rana.wiersz"}} {{wiersz}}</p>
+  <div class="przyciski" data-tylko-mg>
+    <span>{{localize "EL.Rana.zmien"}}</span>
+    {{#if mozeNizej}}<button type="button" data-zmiana-wiersza="-1"><i class="fa-solid fa-arrow-up"></i></button>{{/if}}
+    {{#if mozeWyzej}}<button type="button" data-zmiana-wiersza="1"><i class="fa-solid fa-arrow-down"></i></button>{{/if}}
+  </div>
+</div>

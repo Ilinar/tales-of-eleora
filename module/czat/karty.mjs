@@ -168,7 +168,7 @@ async function zadajZKarty({ wiadomosc, cel, stan = null }) {
   else {
     const wynik = wynikCelu(karta, c);
     if (!wynik?.trafienie) return;
-    await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa });
+    await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa, miejsce: karta.atak.miejsce });
   }
   await zmienKarte(message, { typ: "zastosowano", cel, klucz });
 }

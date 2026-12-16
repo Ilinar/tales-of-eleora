@@ -222,3 +222,10 @@
 .eleora .efekt-atutu textarea { width: 100%; }
 .eleora .przelacznik { opacity: 0.5; }
 .eleora .przelacznik.wlaczony { opacity: 1; }
+
+/* Tabela ran. */
+.eleora-rana .wynik-rany { font-size: 1.15em; margin: 0.3rem 0; }
+.eleora-rana.smierc .wynik-rany { color: #8b0000; }
+.eleora-rana .przyciski { display: flex; gap: 0.3rem; align-items: center; }
+.eleora-rana .przyciski button { flex: 0 0 2rem; }
+.eleora .umierajacy { color: #8b0000; font-weight: bold; }

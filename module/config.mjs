@@ -124,6 +124,9 @@ export const CZESCI_CIALA = {
   4: "EL.Cialo.lewaReka", 5: "EL.Cialo.prawaNoga", 6: "EL.Cialo.lewaNoga"
 };
 
+/** Grupa tabeli ran dla wyniku k6 trafionej części ciała (ręce i nogi mają wspólną tabelę). */
+export const GRUPY_CIALA = { 1: "glowa", 2: "tulow", 3: "rece", 4: "rece", 5: "nogi", 6: "nogi" };
+
 /** Sposoby naliczania Zdrowia z karty Roll20 (do Krzepy² dochodzi baza). */
 export const SPOSOBY_ZDROWIA = {
   czlowiek:     "EL.Zdrowie.sposob.czlowiek",

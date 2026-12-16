@@ -97,6 +97,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     return Object.assign(ctx, {
       aktor, s, system: s, zrodlo: aktor._source.system, zakladka: this.zakladka, zakladki: ZAKLADKI,
       bn: aktor.type === "bn",
+      mg: game.user.isGM,
+      umierajacy: !!aktor.umierajacy,
       edytowalny: this.isEditable,
       atrybuty, bronie, cechy, przedmioty, stany,
       reakcjeAtutow: reakcjeAtutow(s.atuty ?? []),
@@ -238,6 +240,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         return naCzat(`<h3>${foundry.utils.escapeHTML(r.nazwa)}</h3><p><em>${game.i18n.format("EL.Atut.reakcjaCzat", { nazwa: a.name, zrodlo: r.zrodlo })}</em></p>${opis}`, { aktor: a });
       }
       case "rzutObrony": return rzutObrony(a, el.dataset.reakcja, { szybki: ev.shiftKey });
+      case "tabelaRan": return a.sprawdzRane();
       case "resetZdrowia":
         await a.update({ "system.zdrowie.fizyczne": 0, "system.zdrowie.obuchowe": 0, "system.zdrowie.magia": 0, "system.zatrucie.wartosc": 0 });
         return naCzat(game.i18n.format("EL.Czat.resetZdrowia", { nazwa: a.name }), { aktor: a });
