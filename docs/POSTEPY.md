@@ -1,6 +1,6 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 16 grudnia 2026 · wersja 0.1.0 (etap 1a)
+Ostatnia aktualizacja: 16 grudnia 2026 · wersja 0.1.0 (etap 1: atuty, tabela ran, test sporny, Wspieranie)
 
 ## W skrócie
 
@@ -45,6 +45,13 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
 - Test samego atrybutu rzuca podwójną pulą.
 - Wynik w czacie pokazuje kości, sukcesy, Przebicie oraz krytyczny sukces albo porażkę.
 - Przycisk **„Kość Heroizmu”** pod wynikiem dodaje sukcesy równe Woli i zabiera 1 Heroizm.
+- **Test sporny poza walką:** zaznaczcie cel (T) i kliknijcie umiejętność. W oknie testu pojawi się „Test sporny z: …”
+  i wybór, czym rzuca przeciwnik (domyślnie tą samą umiejętnością). Właściciel celu dostaje pod wynikiem przycisk
+  **„Odpowiedz”**, a karta pokazuje zwycięzcę. Remis wygrywa ten, kto zaczął test (ale 0 : 0 nie). Żeby rzucić
+  zwykły test mimo zaznaczonego celu, odznaczcie pole sporu albo użyjcie Shift + klik.
+- **Wspieranie:** pod wynikiem testu jest przycisk **„Wesprzyj”**. Pomocnik zaznacza swój token (albo ma przypisaną
+  postać) i klika. Rzuca tą samą umiejętnością, a każdy jego sukces dorzuca 1 kość do testu. Krytyczna porażka
+  pomocnika oznacza porażkę całego testu. Domyślnie może pomóc jedna osoba, MG zmienia to w ustawieniach.
 
 ### Walka
 1. Zaznaczacie cel (klawisz T na tokenie) i klikacie broń na zakładce Bitwa.
@@ -58,7 +65,13 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
 Pozostałe zasady walki:
 - Obrażenia Fizyczne zmniejsza Pancerz, a Obuchowe Odporność. Broń Kolna i Palna przebija pancerz. Obuchowe zadane
   Oszołomionemu liczą się jako Fizyczne.
-- Gdy Zdrowie spadnie do 0, postać dostaje stan Nieprzytomność, a w czacie pojawia się wpis.
+- Gdy Zdrowie spadnie do 0, postać dostaje stan Nieprzytomność, a w czacie pojawia się wpis. Jeśli powodem były same
+  obrażenia Obuchowe, nic więcej się nie dzieje.
+- **Umieranie i tabela ran:** gdy do 0 Zdrowia doprowadziły obrażenia Fizyczne, postać krwawi i umiera. Takie Krwawienie
+  nie mija po 3 turach: trwa, dopóki ktoś go nie zdejmie (np. po udanym teście Medycyny) albo nie uleczy postaci
+  powyżej 0. Wtedy w czacie pojawia się **karta rany**: część ciała z rzutu przy ataku, wiersz tabeli z najniższego
+  Zdrowia, nazwa rany i skutek. MG może przesunąć wiersz strzałkami. Wiersz 6 to Śmierć (znacznik „Martwy”).
+  MG ma też na zakładce Bitwa przycisk „Tabela ran”, który sprawdza ranę od razu.
 - Akcje (2) i Reakcja (1) są widoczne na karcie i w trackerze walki. Wracają same na początku tury. System tylko
   podświetla przekroczenie limitu, niczego nie blokuje.
 - Na karcie są przyciski Przygotowanie, Zasłona, Celowanie, Odpoczynek i Nowa tura.
@@ -79,7 +92,21 @@ Inicjatywa i początek walki:
 
 **Ustawienia świata (dla MG):** Obrona jako rzut sporny (domyślnie, jak na Roll20) albo jako stały próg.
 Inicjatywa według podręcznika (domyślnie) albo jak w Roll20, czyli z remisami rozstrzyganymi przez części dziesiętne wyniku.
-Krytyczny sukces można włączyć lub wyłączyć, tak samo obrażenia ze stanów na koniec tury.
+Krytyczny sukces można włączyć lub wyłączyć, tak samo obrażenia ze stanów na koniec tury. „Limit wspierających”
+(domyślnie 1). „Tabela ran” (domyślnie włączona); wyłączona to wariant dla początkujących, w którym postać spadająca
+do 0 od obrażeń Fizycznych od razu ginie.
+
+### Atuty
+Cechy i zdolności to przedmioty, które przeciąga się na kartę (zakładka Postać, sekcja Cechy i zdolności). Atut może
+mieć **efekty**, które działają same:
+- kości do ataku, obrony albo testów (stałe albo do zaznaczenia w oknie rzutu, gdy zależą od sytuacji);
+- premie do Pancerza, Odporności, Zdrowia, Obrony i innych wartości na karcie;
+- więcej Akcji lub Reakcji na turę;
+- zmiana typu zadawanych obrażeń (Tatuaż Skorpiona: ataki bez broni zadają Fizyczne);
+- mniej otrzymanych obrażeń (Mocna Głowa: −1 Obuchowych);
+- nowa reakcja jako przycisk na zakładce Bitwa (Dowódca), który zużywa Reakcję i pisze w czacie.
+
+Atut z efektami ma na karcie przełącznik, który wyłącza go bez usuwania. Efekty edytuje się w oknie atutu.
 
 ### Stany
 20 stanów z karty Roll20 (Krwawienie, Oszołomienie, Zmęczenie, Inspiracja, Powalenie…), do tego znacznik „Martwy”.
@@ -107,8 +134,10 @@ wilka jest nazwaną premią +3 przy Percepcji, którą zaznacza się w oknie tes
 - Broń: 37 pozycji.
 - Pancerze i tarcze: 13 pozycji.
 - Przedmioty: 36 pozycji.
+- Atuty: 8 przykładowych (Tatuaż Skorpiona, Gruba Skóra, Z Innej Gliny, Mocna Głowa, Oburęczność, Dowódca,
+  Szczęściarz, Przekonujący). Resztę uzupełni autor.
 - Bestiariusz: na razie jedna bestia do testów, Wilk z Księgi Bestii.
-- Zasady: opisy stanów i rodzajów broni.
+- Zasady: opisy stanów, rodzajów broni oraz utraty przytomności i tabeli ran.
 
 Broń, pancerze i przedmioty pochodzą z karty Roll20.
 
@@ -122,6 +151,11 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - Remis w ataku wygrywa atakujący (trafienie z Przebiciem 0). Wyjątek: 0 sukcesów ataku na 0 obrony to chybienie.
 - Pula Obrony przytomnej postaci to zawsze co najmniej 2 kości, choćby modyfikatory i stany schodziły niżej
   (w trybie stałego progu: próg co najmniej 2). Nieprzytomny się nie broni: atak trafia automatycznie.
+- Wiersz tabeli ran to liczba ujemnych punktów Zdrowia w najgorszym momencie: 0 i −1 to wiersz 1, −2 to wiersz 2,
+  a −6 i niżej to wiersz 6 (Śmierć). Podręcznik nie mówi, jak to przeliczać.
+- Krwawienie umierającej postaci nie mija samo. Tabelę ran sprawdza się dopiero po zatamowaniu albo uleczeniu.
+- Test sporny: remis wygrywa inicjator, ale 0 : 0 nie (tak jak przy ataku).
+- Wspieranie: w zasadach najpierw rzuca pomocnik, u nas po teście głównym. Wynik liczy się tak samo.
 
 ## Co sprawdzić na pierwszej sesji
 
@@ -147,6 +181,19 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - [ ] Stany z poziomami w menu tokena.
 - [ ] Wilk z kompendium Bestiariusz: import, karta (Atak 6, Obrażenia 3, Obrona 5, Ruch 3, Życie 9), token na scenie,
       atak wilka na postać, obrona i „Zadaj obrażenia”, test Percepcji z zaznaczonym Tropieniem, Nowa tura.
+- [ ] Atuty z kompendium: Gruba Skóra podnosi Pancerz o 1, Z Innej Gliny dodaje 2 Zdrowia za poziom Krzepy.
+      Przełącznik na karcie wyłącza efekt.
+- [ ] Tatuaż Skorpiona: atak bez broni z zaznaczoną pozycją „Tatuaż Skorpiona” zadaje Fizyczne (Pancerz je zmniejsza).
+- [ ] Mocna Głowa: Obuchowe od ataku są o 1 mniejsze (na karcie ataku widać to w rozbiciu obrażeń).
+- [ ] Dowódca: przycisk „Okrzyk jako reakcja” na zakładce Bitwa zabiera Reakcję i pisze w czacie.
+- [ ] Umieranie: atak Fizyczny do 0 Zdrowia → Nieprzytomność, Krwawienie i wpis „krwawi i umiera”. Krwawienie
+      nie znika po 3 turach. Po zdjęciu Krwawienia (albo uleczeniu powyżej 0) pojawia się karta rany z częścią ciała
+      z ataku. MG zmienia wiersz strzałkami; wiersz 6 nakłada „Martwy”.
+- [ ] Same Obuchowe do 0 Zdrowia: tylko Nieprzytomność, bez krwawienia.
+- [ ] Test sporny: z zaznaczonym celem kliknijcie umiejętność, przeciwnik odpowiada przyciskiem. Remis wygrywa
+      inicjator. Kość Heroizmu przeciwnika na jego karcie poprawia wynik na karcie sporu.
+- [ ] Wspieranie: drugi gracz zaznacza swój token i klika „Wesprzyj”. Jego sukcesy dorzucają kości; drugi pomocnik
+      nie ma już przycisku (limit 1). Krytyczna porażka pomocnika oblewa test.
 
 **Zgłaszając błąd, napiszcie:** co klikaliście, czego się spodziewaliście i co się stało. Dołączcie zrzut ekranu.
 Jeśli pojawił się czerwony komunikat albo coś się nie otwiera, naciśnijcie F12, wybierzcie zakładkę „Console”
@@ -154,19 +201,17 @@ i zróbcie zrzut czerwonych linii.
 
 ## Czego jeszcze nie ma
 
-- Atutów jako działających mechanik. Na razie można je wpisać jako Cechy z opisem.
+- Atutów, których nie da się opisać dostępnymi efektami (znaczniki na celach, towarzysze zwierzęcy, efekty na początek
+  lub koniec tury). Na razie są opisem.
 - Magii: Arkanów, Wiary, Dzikiej Magii i Emanacji.
 - Alchemii i okrzyków.
 - Danych archetypów i kreatora tworzenia postaci.
-- Testu spornego poza walką oraz Wsparcia z osobnym rzutem pomocnika.
 - Reakcji „Oddanie inicjatywy”. Na razie MG może ręcznie przestawić kolejność w trackerze.
 - Skryptów z Roll20 (np. portretu na żeton). Pasek Zdrowia tokena bierze dane z karty.
 
 ## Plan
 
 1. **Teraz:** pierwsze testy przy stole, poprawki błędów i potwierdzenie zasad z autorem.
-2. **Dalej w etapie 1:** atuty jako mechaniki (premie do puli, zmiana typu obrażeń, dodatkowe reakcje), tabela ran
-   przy 0 Zdrowia.
-3. **Etap 2:** archetypy z poziomami, plemiona, pełniejsze cechy broni i pancerzy, tworzenie postaci.
-4. **Etap 3:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
-5. **Etap 4:** magia Wiary oraz Dzika Magia i Emanacje.
+2. **Etap 2:** archetypy z poziomami, plemiona, pełniejsze cechy broni i pancerzy, tworzenie postaci.
+3. **Etap 3:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
+4. **Etap 4:** magia Wiary oraz Dzika Magia i Emanacje.

@@ -14,7 +14,10 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
   - Test Trudności.
   - Test Sporny: przy remisie wygrywa inicjator.
   - Test Ciągły: sukcesy z kolejnych prób sumują się.
-- **Wsparcie**: każdy sukces pomagającego daje +1 kość. Krytyczna porażka pomagającego oznacza porażkę całego testu.
+- **Wspieranie** (zweryfikowane): najpierw testują wspierający; każdy sukces daje testującemu +1 kość. Krytyczna
+  porażka któregoś wspierającego oznacza porażkę całego testu. Zwykle pomaga najwyżej jedna osoba (MG może pozwolić
+  na więcej). W Foundry pomocnik rzuca po teście głównym (decyzja użytkownika), rachunek ten sam.
+- **Test Sporny** (zweryfikowane): inicjatorowi wystarczy tyle samo sukcesów co przeciwnikowi.
 - **Kości Heroizmu**: można mieć maksymalnie tyle, ile wynosi Wola. Każda daje darmowe sukcesy równe Woli.
 
 ## Atrybuty, umiejętności, PD
@@ -70,7 +73,12 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 - Magiczne leczenie zapisuje się osobno i leczy się w pierwszej kolejności.
 - Przy Zdrowiu ≤ 0 postać traci przytomność. Po obrażeniach Fizycznych krwawi i umiera.
 - Trafiona część ciała (k6): 1 głowa, 2 tułów, 3 prawa ręka, 4 lewa ręka, 5 prawa noga, 6 lewa noga.
-  Do tego tabele skutków (wynik 6 oznacza śmierć).
+- Zweryfikowane (/i-zasady/, „Utrata Przytomności, Okaleczenie i Śmierć”): przy 0 Zdrowia od Ogłuszających „nic więcej
+  się nie dzieje”. Od Fizycznych postać krwawi i umiera; „Umierająca postać powinna rzucić kostką, aby ustalić, gdzie
+  trafił ją atak” i „sprawdzić, ile ujemnych punktów życia ma postać”. Tabele (nogi, ręce, tułów, głowa) mają wiersze
+  1–6, a 6 to Śmierć. Wiersze 2/3–5 dają Kalectwo. Dla początkujących: bez rzutu, postać umiera.
+  **Decyzja użytkownika (16.12.2026):** krwawi do zatamowania albo uleczenia, dopiero wtedy tabela ran; wiersz =
+  ujemne Zdrowie (0 i −1 → 1, ≤ −6 → 6).
 
 ## Walka
 - Tura: 2 Akcje + 1 Reakcja. W Turze Zaskoczenia: 1 Akcja + 1 Reakcja.
@@ -159,9 +167,13 @@ Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprz
    (decyzja użytkownika), co przy stałym progu odbiega od brzmienia strony — zapytać autora.
 5. **Modyfikatory Inicjatywy**: zwiększają liczbę kości („z uwzględnieniem modyfikatorów”) czy wynik? Karta Roll20
    i system dodają je do wyniku (np. Mikstura z Szałwii Bojowej: „Zwiększa Inicjatywę o 5”).
+6. **Tabela ran**: jak liczba ujemnych punktów Zdrowia wyznacza wiersz tabeli? Przyjęte: 0 i −1 → 1, −2 → 2 … ≤ −6 → 6.
+   Czy Krwawienie umierającego trwa do zatamowania (przyjęte), czy 3 tury jak zwykle? Skutki dla nóg 3–5.
+7. **Test sporny 0 : 0**: przyjęte, że inicjator nie wygrywa bez żadnego sukcesu (jak przy ataku).
 
 ## Jeszcze nieprzeczytane dosłownie
 - Statystyki (wzory wyprowadzone): część stoi na streszczeniach.
 - Ekwipunek: cechy broni, pancerze, ceny, przelicznik Gryf/grosz.
 - Koniec rozdziału magii: reguły Wiary, Alokacje, Dzika Magia, pełne Emanacje.
-- Archetypy Łotr i Mag (luka w lekturze), Szkoły Fechtunku, Zdolności.
+- Archetypy Łotr i Mag (luka w lekturze), Szkoły Fechtunku, Zdolności (pełna lista; atuty w kompendium to
+  8 przykładów, pełne teksty Oburęczności i Szczęściarza do uzupełnienia).

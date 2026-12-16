@@ -1,6 +1,6 @@
 # Tales of Eleora — system dla Foundry VTT: plan
 
-Status: **etap 1a (wersja grywalna) zbudowany**, czeka na pierwsze testy w Foundry (robią je testerzy; postępy dla nich: `docs/POSTEPY.md`). Wzór karty z Roll20 (HTML z sheetworkerami, bez CSS) jest w `_ref/roll20/sheet.html`.
+Status: **etap 1 zbudowany** (etap 1a + atuty, tabela ran, test sporny, Wspieranie), czeka na pierwsze testy w Foundry (robią je testerzy; postępy dla nich: `docs/POSTEPY.md`). Wzór karty z Roll20 (HTML z sheetworkerami, bez CSS) jest w `_ref/roll20/sheet.html`.
 
 ## Cel
 
@@ -188,9 +188,39 @@ Wycinek etapu 1 do pierwszych testów przy stole, oparty na karcie z Roll20.
 - Tura Zaskoczenia: flaga walki i znacznik „nieprzygotowany” przy uczestniku (MG, w trackerze). W rundzie 1
   przygotowani mają 1 Akcję i 1 Reakcję, nieprzygotowani 0/0 i pozostają Zaskoczeni.
 
-**Poza etapem 1a** (dalsza część etapu 1 i etap 2): punkty zaczepienia atutów, magia, alchemia, okrzyki, dane
-archetypów (`DANE` z sheetworkera), tworzenie postaci, test sporny poza walką, Wsparcie z rzutem pomocnika,
-`CONTRIBUTING.md` dla autora.
+## Dokończenie etapu 1 (zbudowane 2026-12-16)
+
+**Atuty: punkty zaczepienia.** Atut to Item `cecha` z polami `koszt`, `wymagania`, `aktywna` i listą `efekty`
+(logika: `module/rules/atuty.mjs`, rodzaje: `config.EFEKTY_ATUTOW`, instrukcja dla autora: `CONTRIBUTING.md`):
+- `pula` (atak / obrona / test / atrybut / umiejętność; `zawsze: false` = do zaznaczenia w oknie);
+- `statystyka` (Pancerz, Odporność, Obrona, Zdrowie, Zasłona, Parowanie, Unik, Ruch, Zatrucie, limit Heroizmu;
+  `naPoziom` = razy pula atrybutu);
+- `limit` (Akcje / Reakcje na turę);
+- `obrazenia` (bez broni / wręcz / każdy atak → typ; wiersz w oknie ataku);
+- `ochrona` (−N otrzymanych Fizycznych / Obuchowych);
+- `reakcja` (przycisk na zakładce Bitwa).
+Odłożone, dopóki żaden atut tego nie potrzebuje: `poczatekTury` / `koniecTury`, znaczniki na celach, skrypty.
+Kompendium „Atuty”: 8 przykładów z /postac/ („Atuty”). Opisy Oburęczności i Szczęściarza są skrócone, do
+uzupełnienia przez autora.
+
+**Tabela ran** (`module/rules/rany.mjs`, `module/czat/rana.mjs`). Decyzje użytkownika (2026-12-16):
+- wiersz = ujemne Zdrowie (0 i −1 → 1 … ≤ −6 → 6 Śmierć), liczone z najniższego Zdrowia w czasie umierania;
+- 0 Zdrowia od Fizycznych: Nieprzytomność + Krwawienie, które nie wygasa po 3 turach (krwawi do zatamowania albo
+  uleczenia); tabelę sprawdza się dopiero po zdjęciu Krwawienia albo uleczeniu powyżej 0;
+- same Obuchowe: tylko Nieprzytomność. Ustawienie „Tabela ran” wyłączone = postać od razu ginie.
+
+**Test sporny poza walką** (`module/walka/spor.mjs`): wybór testu przeciwnika w oknie testu, przycisk „Odpowiedz”,
+remis dla inicjatora, 0 : 0 nie (założenie spójne z atakiem).
+
+**Wspieranie** (`module/walka/wsparcie.mjs`): przycisk „Wesprzyj” na karcie testu (decyzja użytkownika: pomocnik rzuca
+po teście, rachunek ten sam), sukcesy pomocnika → dodatkowe k6, jego krytyczna porażka oblewa test. Ustawienie
+„Limit wspierających” (domyślnie 1).
+
+**Dla autora:** `CONTRIBUTING.md` i workflow „Sprawdź treść” (`.github/workflows/sprawdz.yml`): testy i próbne
+budowanie kompendiów przy każdym pushu.
+
+**Poza etapem 1** (etap 2 i dalej): magia, alchemia, okrzyki, dane archetypów (`DANE` z sheetworkera), plemiona,
+tworzenie postaci.
 
 ## Weryfikacja (etap 1)
 

@@ -1,0 +1,22 @@
+name: Sprawdź treść
+
+# Przy każdej zmianie: testy zasad i próbne zbudowanie kompendiów z content/.
+# Błąd w pliku treści widać w zakładce Actions (czerwony krzyżyk) z nazwą pliku i opisem po polsku.
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  sprawdz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Testy zasad
+        run: npm test
+      - name: Kompendia z content/
+        run: npm run build-packs
