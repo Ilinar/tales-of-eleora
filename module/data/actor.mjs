@@ -1,0 +1,94 @@
+/**
+ * Model danych postaci (typy „postac” i „bn”). Pola odwzorowują kartę z Roll20.
+ * Wartości wyliczane (pule, Zdrowie, Obrona…) dopisuje rules/pochodne.mjs w prepareDerivedData.
+ */
+import { ATRYBUTY, UMIEJETNOSCI, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
+import { policzPochodne } from "../rules/pochodne.mjs";
+
+const f = foundry.data.fields;
+const liczba = (initial = 0, opcje = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...opcje });
+const ulamek = (initial = 0) => new f.NumberField({ required: true, nullable: false, initial });
+const tekst = (initial = "") => new f.StringField({ required: true, blank: true, initial });
+/** Lista nazwanych bonusów {nazwa, wartosc}, jak sloty „+ Dodaj bonus” w Roll20. */
+const bonusy = () => new f.ArrayField(new f.SchemaField({ nazwa: tekst(), wartosc: liczba() }));
+/** Lista kluczy atrybutów dodawanych do wartości (sloty „+ Dodaj atrybut” w Roll20). */
+const atrybutyBonusowe = () => new f.ArrayField(new f.StringField({ required: true, blank: true, initial: "" }));
+
+export class PostacData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    const atrybuty = {};
+    for (const k of Object.keys(ATRYBUTY)) {
+      atrybuty[k] = new f.SchemaField({ wartosc: liczba(1, { min: 0 }), mod: liczba() });
+    }
+    const umiejetnosci = {};
+    for (const k of Object.keys(UMIEJETNOSCI)) {
+      umiejetnosci[k] = new f.SchemaField({ poziom: liczba(0, { min: 0 }), bonus: liczba(), bonusy: bonusy() });
+    }
+    const wpisyPd = () => new f.ArrayField(new f.SchemaField({ nazwa: tekst(), wartosc: liczba(), opis: tekst() }));
+
+    return {
+      atrybuty: new f.SchemaField(atrybuty),
+      umiejetnosci: new f.SchemaField(umiejetnosci),
+      modyfikatory: new f.SchemaField({ fizyczny: liczba(), psychiczny: liczba(), globalny: liczba() }),
+      specjalneRzuty: new f.ArrayField(new f.SchemaField({ nazwa: tekst(), kosci: liczba(), prog: liczba(4, { min: 1, max: 6 }) })),
+
+      opis: new f.SchemaField({
+        plemie: tekst(), stan: tekst(), archetypy: tekst(),
+        tekst: new f.HTMLField({ required: true, blank: true, initial: "" })
+      }),
+      archetypy: new f.ArrayField(new f.SchemaField({
+        archetyp: tekst(), poziom: liczba(1, { min: 0, max: 10 }), typ: tekst(), typPoziom: liczba(0, { min: 0, max: 10 }), notatki: tekst()
+      })),
+      pd: new f.SchemaField({
+        start: liczba(), negatywne: liczba(), bonus: liczba(),
+        przychody: wpisyPd(), rozchody: wpisyPd()
+      }),
+
+      zdrowie: new f.SchemaField({
+        fizyczne: liczba(0, { min: 0 }), obuchowe: liczba(0, { min: 0 }), magia: liczba(0, { min: 0 }),
+        sposob: tekst("czlowiek"), atrybuty: atrybutyBonusowe(), bonusy: bonusy(),
+        mutacje1: liczba(0, { min: 0 }), mutacje2: liczba(0, { min: 0 })
+      }),
+      zatrucie: new f.SchemaField({ wartosc: liczba(0, { min: 0 }), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
+      pancerz: new f.SchemaField({ mod: liczba() }),
+      odpornosc: new f.SchemaField({ mod: liczba() }),
+      obrona: new f.SchemaField({ mod: liczba() }),
+      zaslona: new f.SchemaField({ uzyta: new f.BooleanField({ initial: false }), podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
+      parowanie: new f.SchemaField({ podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
+      unik: new f.SchemaField({ atrybut: tekst("zrecznosc"), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
+      ruch: new f.SchemaField({ sposob: tekst("podstawowy"), atrybut: tekst(), bonusy: bonusy() }),
+      ciezar: new f.SchemaField({ wlasny: ulamek(0), max: ulamek(2) }),
+      splendor: new f.SchemaField({ bazowy: liczba() }),
+      heroizm: new f.SchemaField({ wartosc: liczba(0, { min: 0 }) }),
+
+      akcje: new f.SchemaField({ wartosc: liczba(AKCJE_NA_TURE) }),
+      reakcje: new f.SchemaField({ wartosc: liczba(REAKCJE_NA_TURE) }),
+      walka: new f.SchemaField({
+        modAtaku: liczba(), celowanie: liczba(0, { min: 0, max: 3 }), oznaczenie: new f.BooleanField({ initial: false }),
+        polFlankaAtak: liczba(1), flankaAtak: liczba(2), polFlankaObr: liczba(0), flankaObr: liczba(0),
+        inicjatywaBonus: liczba(), biegMod: liczba()
+      }),
+
+      sakiewka: new f.SchemaField({ gryfy: liczba(), grosze: liczba() }),
+      notatki: new f.SchemaField({ ekwipunek: tekst(), schowek: tekst(), bn: tekst() })
+    };
+  }
+
+  /** Dane do formuł (inicjatywa itp.): system aktora z wartościami wyliczonymi. */
+  prepareDerivedData() {
+    const przedmioty = this.parent?.items ?? [];
+    const pancerze = [], tarcze = [];
+    let ciezar = 0, splendor = 0;
+    for (const i of przedmioty) {
+      const s = i.system;
+      if (i.type === "pancerz") { if (s.zalozony) { pancerze.push(s); ciezar += s.ciezar; } }
+      else if (i.type === "tarcza") { if (s.uzywana) { tarcze.push(s); ciezar += s.ciezar; } }
+      else if (i.type === "bron") ciezar += s.ciezar;
+      else if (i.type === "przedmiot") {
+        if (s.miejsce !== "schowek") ciezar += s.ciezar * Math.max(1, s.ilosc);
+        if (s.miejsce === "ubior" || s.miejsce === "ozdoba") splendor += s.splendor;
+      }
+    }
+    policzPochodne(this, { pancerze, tarcze, ciezar, splendor });
+  }
+}

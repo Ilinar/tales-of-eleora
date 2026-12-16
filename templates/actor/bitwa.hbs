@@ -1,0 +1,154 @@
+<section class="tab-czesc zakladka-bitwa {{#unless widoczna}}ukryta{{/unless}}">
+  <h2 class="tytul-zakladki">{{localize "EL.Zakladka.bitwa"}}</h2>
+  <div class="trzy-kolumny">
+    <section class="ramka">
+      <h3>{{localize "EL.Akcje.nazwa"}}</h3>
+      <div class="stat"><label>{{localize "EL.Inicjatywa.nazwa"}}</label>
+        <input type="number" name="system.walka.inicjatywaBonus" value="{{s.walka.inicjatywaBonus}}" data-tooltip="EL.Inicjatywa.bonus">
+        <button type="button" data-action="akcja" data-akcja="inicjatywa" data-tooltip="EL.Inicjatywa.opis"><i class="fa-solid fa-dice-d6"></i></button></div>
+      <div class="stat {{akcjeKlasa}}"><label>{{localize "EL.Akcje.akcje"}}</label>
+        <input type="number" name="system.akcje.wartosc" value="{{s.akcje.wartosc}}">
+        <button type="button" data-action="akcja" data-akcja="uzyjAkcji">{{localize "EL.Akcje.uzyj"}}</button></div>
+      <div class="stat {{reakcjeKlasa}}"><label>{{localize "EL.Akcje.reakcje"}}</label>
+        <input type="number" name="system.reakcje.wartosc" value="{{s.reakcje.wartosc}}">
+        <button type="button" data-action="akcja" data-akcja="uzyjReakcji">{{localize "EL.Akcje.uzyj"}}</button></div>
+      <div class="przyciski">
+        <button type="button" data-action="akcja" data-akcja="nowaTura">{{localize "EL.Akcje.nowaTura"}}</button>
+        <button type="button" data-action="akcja" data-akcja="przygotowanie" data-tooltip="EL.Akcje.przygotowanieOpis">{{localize "EL.Akcje.przygotowanie"}}</button>
+      </div>
+      <h3>{{localize "EL.Heroizm.nazwa"}}</h3>
+      <div class="stat"><label>{{localize "EL.Heroizm.kosci"}}</label>
+        <input type="number" name="system.heroizm.wartosc" value="{{s.heroizm.wartosc}}" min="0"> <span class="wyliczone">/ {{s.heroizm.max}}</span></div>
+      <p class="wskazowka">{{localize "EL.Heroizm.wskazowka"}}</p>
+    </section>
+
+    <section class="ramka zdrowie">
+      <h3>{{localize "EL.Zdrowie.nazwa"}}</h3>
+      <div class="stat duzy {{zdrowieKlasa}}"><label>{{localize "EL.Zdrowie.nazwa"}}</label><span class="wyliczone">{{s.zdrowie.value}} / {{s.zdrowie.max}}</span></div>
+      <div class="stat"><label>{{localize "EL.Obrazenia.fizyczne"}}</label><input type="number" name="system.zdrowie.fizyczne" value="{{s.zdrowie.fizyczne}}" min="0"></div>
+      <div class="stat"><label>{{localize "EL.Obrazenia.obuchowe"}}</label><input type="number" name="system.zdrowie.obuchowe" value="{{s.zdrowie.obuchowe}}" min="0"></div>
+      <details data-id="zdrowie"><summary>{{localize "EL.Szczegoly"}}</summary>
+        <div class="stat"><label>{{localize "EL.Zdrowie.magia"}}</label><input type="number" name="system.zdrowie.magia" value="{{s.zdrowie.magia}}" min="0"></div>
+        <div class="stat"><label>{{localize "EL.Zdrowie.sposobNazwa"}}</label><select name="system.zdrowie.sposob">{{selectOptions opcjeZdrowia selected=s.zdrowie.sposob}}</select></div>
+        <h4>{{localize "EL.Zdrowie.bonusAtrybut"}}</h4>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.zdrowie.atrybuty" lista=s.zdrowie.atrybuty opcje=opcjeAtrybutow}}
+        <h4>{{localize "EL.Zdrowie.bonusy"}}</h4>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.zdrowie.bonusy" lista=s.zdrowie.bonusy}}
+        <div class="stat"><label>{{localize "EL.Zdrowie.mutacje1"}}</label><input type="number" name="system.zdrowie.mutacje1" value="{{s.zdrowie.mutacje1}}" min="0"></div>
+        <div class="stat"><label>{{localize "EL.Zdrowie.mutacje2"}}</label><input type="number" name="system.zdrowie.mutacje2" value="{{s.zdrowie.mutacje2}}" min="0"></div>
+      </details>
+      <div class="przyciski">
+        <button type="button" data-action="akcja" data-akcja="odpoczynek" data-tooltip="EL.Odpoczynek.opis">{{localize "EL.Odpoczynek.tytul"}}</button>
+        <button type="button" data-action="akcja" data-akcja="resetZdrowia">{{localize "EL.Zdrowie.reset"}}</button>
+      </div>
+      <div class="stat"><label>{{localize "EL.Pancerz.nazwa"}}</label><span class="wyliczone">{{s.pancerz.wartosc}}</span>
+        <input class="mod" type="number" name="system.pancerz.mod" value="{{s.pancerz.mod}}" data-tooltip="EL.Arkusz.mod"></div>
+      <div class="stat"><label>{{localize "EL.Odpornosc"}}</label><span class="wyliczone">{{s.odpornosc.wartosc}}</span>
+        <input class="mod" type="number" name="system.odpornosc.mod" value="{{s.odpornosc.mod}}" data-tooltip="EL.Arkusz.mod"></div>
+      <div class="stat"><label>{{localize "EL.Zatrucie.nazwa"}}</label>
+        <input type="number" name="system.zatrucie.wartosc" value="{{s.zatrucie.wartosc}}" min="0"> <span class="wyliczone">/ {{s.zatrucie.max}}</span></div>
+      <details data-id="zatrucie"><summary>{{localize "EL.Szczegoly"}}</summary>
+        <h4>{{localize "EL.Zatrucie.bonusy"}}</h4>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.zatrucie.bonusy" lista=s.zatrucie.bonusy}}
+        {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.zatrucie.atrybuty" lista=s.zatrucie.atrybuty opcje=opcjeAtrybutow}}
+      </details>
+      <div class="stat"><label>{{localize "EL.Ruch.nazwa"}}</label><span class="wyliczone">{{s.ruch.wartosc}} m</span></div>
+      <details data-id="ruch"><summary>{{localize "EL.Szczegoly"}}</summary>
+        <div class="stat"><label>{{localize "EL.Ruch.sposob"}}</label><select name="system.ruch.sposob">{{selectOptions opcjeRuchu selected=s.ruch.sposob}}</select></div>
+        <div class="stat"><label>{{localize "EL.Ruch.bonusAtrybut"}}</label><select name="system.ruch.atrybut">{{selectOptions opcjeAtrybutowZBrakiem selected=s.ruch.atrybut}}</select></div>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.ruch.bonusy" lista=s.ruch.bonusy}}
+      </details>
+      <div class="stat {{#if s.ciezar.przeciazony}}przekroczone{{/if}}"><label>{{localize "EL.Ciezar.nazwa"}}</label>
+        <span class="wyliczone">{{s.ciezar.wartosc}}</span> /
+        <input type="number" step="0.1" name="system.ciezar.max" value="{{s.ciezar.max}}" data-tooltip="EL.Ciezar.max"></div>
+      <div class="stat"><label>{{localize "EL.Ciezar.wlasny"}}</label><input type="number" step="0.1" name="system.ciezar.wlasny" value="{{s.ciezar.wlasny}}"></div>
+    </section>
+
+    <section class="ramka obrona">
+      <h3>{{localize "EL.Obrona.nazwa"}}</h3>
+      <div class="stat duzy"><label>{{localize "EL.Obrona.nazwa"}}</label><span class="wyliczone">{{s.obrona.wartosc}}</span>
+        <input class="mod" type="number" name="system.obrona.mod" value="{{s.obrona.mod}}" data-tooltip="EL.Arkusz.mod"></div>
+      <div class="stat"><label>{{localize "EL.Zaslona.nazwa"}}</label>
+        <input type="checkbox" name="system.zaslona.uzyta" {{checked s.zaslona.uzyta}} data-tooltip="EL.Zaslona.uzyta">
+        <span class="wyliczone">{{s.zaslona.wartosc}}</span>
+        <input class="mod" type="number" name="system.zaslona.mod" value="{{s.zaslona.mod}}" data-tooltip="EL.Arkusz.mod">
+        <button type="button" data-action="akcja" data-akcja="zaslona" data-tooltip="EL.Zaslona.opis">{{localize "EL.Akcje.uzyj"}}</button></div>
+      <details data-id="zaslona"><summary>{{localize "EL.Szczegoly"}}</summary>
+        <div class="stat"><label>{{localize "EL.Podstawa"}}</label><input type="number" name="system.zaslona.podstawa" value="{{s.zaslona.podstawa}}"></div>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.zaslona.bonusy" lista=s.zaslona.bonusy}}
+        {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.zaslona.atrybuty" lista=s.zaslona.atrybuty opcje=opcjeAtrybutow}}
+      </details>
+      <div class="stat"><label>{{localize "EL.Reakcja.parowanie"}}</label><span class="wyliczone">{{s.parowanie.wartosc}}</span>
+        <input class="mod" type="number" name="system.parowanie.mod" value="{{s.parowanie.mod}}" data-tooltip="EL.Arkusz.mod"></div>
+      <details data-id="parowanie"><summary>{{localize "EL.Szczegoly"}}</summary>
+        <div class="stat"><label>{{localize "EL.Podstawa"}}</label><input type="number" name="system.parowanie.podstawa" value="{{s.parowanie.podstawa}}"></div>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.parowanie.bonusy" lista=s.parowanie.bonusy}}
+        {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.parowanie.atrybuty" lista=s.parowanie.atrybuty opcje=opcjeAtrybutow}}
+      </details>
+      <div class="stat"><label>{{localize "EL.Reakcja.unik"}}</label><span class="wyliczone">{{s.unik.wartosc}}</span>
+        <input class="mod" type="number" name="system.unik.mod" value="{{s.unik.mod}}" data-tooltip="EL.Arkusz.mod"></div>
+      <details data-id="unik"><summary>{{localize "EL.Szczegoly"}}</summary>
+        <div class="stat"><label>{{localize "EL.Unik.atrybut"}}</label><select name="system.unik.atrybut">{{selectOptions opcjeAtrybutow selected=s.unik.atrybut}}</select></div>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.unik.bonusy" lista=s.unik.bonusy}}
+        {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.unik.atrybuty" lista=s.unik.atrybuty opcje=opcjeAtrybutow}}
+      </details>
+      <p class="wskazowka">{{localize "EL.Obrona.wskazowka"}}</p>
+      <div class="przyciski"><button type="button" data-action="akcja" data-akcja="resetModyfikatorow">{{localize "EL.Mod.reset"}}</button></div>
+    </section>
+  </div>
+
+  <section class="ramka stany">
+    <h3>{{localize "EL.Stany"}}</h3>
+    <div class="siatka-stanow">
+      {{#each stany}}
+      <div class="stan {{#if poziom}}aktywny{{/if}}" data-tooltip="{{opis}}">
+        <img src="{{ikona}}" alt="">
+        <span class="nazwa">{{nazwa}}</span>
+        <span class="poziom">{{#if (gt max 1)}}{{poziom}}/{{max}}{{/if}}</span>
+        <a data-action="stan" data-stan="{{id}}" data-zmiana="-1"><i class="fa-solid fa-minus"></i></a>
+        <a data-action="stan" data-stan="{{id}}" data-zmiana="1"><i class="fa-solid fa-plus"></i></a>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="ramka ataki">
+    <h3>{{localize "EL.Ataki"}}</h3>
+    <div class="mody-grup">
+      <label>{{localize "EL.Walka.modAtaku"}} <input type="number" name="system.walka.modAtaku" value="{{s.walka.modAtaku}}"></label>
+      <label>{{localize "EL.Walka.celowanie"}} <input type="number" name="system.walka.celowanie" value="{{s.walka.celowanie}}" min="0" max="3"></label>
+      <label data-tooltip="EL.Walka.oznaczenieOpis"><input type="checkbox" name="system.walka.oznaczenie" {{checked s.walka.oznaczenie}}> {{localize "EL.Walka.oznaczenie"}}</label>
+      <button type="button" data-action="akcja" data-akcja="celowanie">{{localize "EL.Walka.dodajCelowanie"}}</button>
+    </div>
+    <details data-id="flanki"><summary>{{localize "EL.Szczegoly"}}</summary>
+      <div class="mody-grup">
+        <label>{{localize "EL.Walka.polFlanka"}} ({{localize "EL.Walka.kosci"}}) <input type="number" name="system.walka.polFlankaAtak" value="{{s.walka.polFlankaAtak}}"></label>
+        <label>{{localize "EL.Walka.flanka"}} ({{localize "EL.Walka.kosci"}}) <input type="number" name="system.walka.flankaAtak" value="{{s.walka.flankaAtak}}"></label>
+        <label>{{localize "EL.Walka.polFlanka"}} ({{localize "EL.Walka.obrazen"}}) <input type="number" name="system.walka.polFlankaObr" value="{{s.walka.polFlankaObr}}"></label>
+        <label>{{localize "EL.Walka.flanka"}} ({{localize "EL.Walka.obrazen"}}) <input type="number" name="system.walka.flankaObr" value="{{s.walka.flankaObr}}"></label>
+      </div>
+    </details>
+    <p class="wskazowka">{{localize "EL.Atak.wskazowka"}}</p>
+    <table class="tabela-atakow">
+      <thead><tr><th></th><th>{{localize "EL.Bron.nazwa"}}</th><th>{{localize "EL.Test.pula"}}</th><th>{{localize "EL.Bron.obrazenia"}}</th><th>{{localize "EL.Bron.zasieg"}}</th><th>{{localize "EL.Bron.amunicja"}}</th><th></th></tr></thead>
+      <tbody>
+        {{#each bronie}}
+        <tr class="draggable" data-item-id="{{item.id}}">
+          <td><img src="{{item.img}}" alt=""></td>
+          <td><a class="nazwa" data-action="itemEdytuj">{{item.name}}</a></td>
+          <td>{{pula}}k</td>
+          <td>{{item.system.obrazenia}} {{typNazwa}}</td>
+          <td>{{item.system.zasieg}}</td>
+          <td>{{#if item.system.amunicja}}{{item.system.amunicja}}{{/if}}</td>
+          <td><button type="button" class="rzut" data-action="atak" data-item-id="{{item.id}}"><i class="fa-solid fa-dice-d6"></i> {{localize "EL.Atak.tytul"}}</button></td>
+        </tr>
+        {{/each}}
+        <tr>
+          <td><img src="icons/skills/melee/unarmed-punch-fist-yellow-red.webp" alt=""></td>
+          <td>{{localize "EL.Bron.bezBroni"}}</td><td></td><td>{{localize "EL.Bron.bezBroniObrazenia"}}</td><td>1</td><td></td>
+          <td><button type="button" class="rzut" data-action="akcja" data-akcja="atakBezBroni"><i class="fa-solid fa-dice-d6"></i> {{localize "EL.Atak.tytul"}}</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</section>

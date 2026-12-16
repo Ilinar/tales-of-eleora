@@ -1,0 +1,239 @@
+/**
+ * Karty czatu testów, ataków i obrony. Dane karty leżą we flagach wiadomości (`flags.tales-of-eleora.karta`),
+ * a HTML jest z nich renderowany przy każdej zmianie. Zmiany idą jako „operacje” (op): wykonuje je właściciel
+ * wiadomości albo, przez socket, aktywny MG.
+ */
+import { SYSTEM_ID, CZESCI_CIALA } from "../config.mjs";
+import { ocenTest } from "../rules/wynik.mjs";
+import { rozstrzygnijAtak } from "../rules/starcie.mjs";
+import { policzObrazenia, stanyZBroni } from "../rules/obrazenia.mjs";
+import { wykonaj, zarejestruj } from "./socket.mjs";
+
+const SZABLON = `systems/${SYSTEM_ID}/templates/czat/karta.hbs`;
+
+export function kartaZWiadomosci(message) {
+  return foundry.utils.deepClone(message.getFlag(SYSTEM_ID, "karta") ?? null);
+}
+
+/* ---------- Wyliczenia na podstawie danych karty ---------- */
+
+export function ocenKarte(karta) {
+  return ocenTest({
+    wyniki: karta.wyniki, trudnosc: karta.trudnosc, dodatkowe: karta.dodatkowe, prog: karta.prog ?? 4,
+    krytycznySukces: karta.krytycznySukces
+  });
+}
+
+/**
+ * Wynik ataku dla jednego celu (po obronie): trafienie, Przebicie, obrażenia, stany z broni.
+ * @returns {null|{trafienie:boolean, przebicie:number, obrazenia?:object[], stany?:string[]}}
+ */
+export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
+  const o = cel.obrona;
+  if (!o) return null;
+  const r = rozstrzygnijAtak({ sukcesyAtaku: ocena.sukcesy, obrona: o.sukcesy, automatyczneTrafienie: o.automatyczne });
+  if (!r.trafienie) return r;
+  const b = karta.atak.bron;
+  const e = karta.atak.efekty ?? {};
+  const wspolne = { pancerz: o.pancerz, odpornosc: o.odpornosc, penetracja: b.penetracja, oszolomiony: o.oszolomiony };
+  const glowne = policzObrazenia({
+    ...wspolne,
+    typ: e.plaz ? "obuchowe" : b.typ,
+    bazowe: b.obrazenia + (e.premiaBroni ?? 0),
+    przebicie: r.przebicie,
+    premia: (e.premiaObrazen ?? 0) + (o.zaskoczony ? 1 : 0)
+  });
+  const obrazenia = [glowne];
+  if (b.drugiTyp && b.drugieObrazenia > 0) obrazenia.push(policzObrazenia({ ...wspolne, typ: b.drugiTyp, bazowe: b.drugieObrazenia }));
+  const stany = stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu);
+  return { ...r, obrazenia, stany };
+}
+
+/* ---------- Render ---------- */
+
+function kontekst(karta) {
+  const ocena = ocenKarte(karta);
+  const prog = karta.prog ?? 4;
+  const ctx = {
+    karta, ocena,
+    kosci: karta.wyniki.map(w => ({ w, sukces: w >= prog })),
+    pokazTrudnosc: karta.trudnosc > 0,
+    rodzajObrona: karta.rodzaj === "obrona",
+    trybProg: karta.trybProg
+  };
+  if (karta.atak) {
+    const b = karta.atak.bron;
+    ctx.atak = {
+      ...karta.atak,
+      miejsceNazwa: karta.atak.miejsce ? game.i18n.localize(CZESCI_CIALA[karta.atak.miejsce]) : "",
+      typNazwa: game.i18n.localize(`EL.Obrazenia.${karta.atak.efekty?.plaz ? "obuchowe" : b.typ}`),
+      rodzajeNazwy: b.rodzaje.map(r => game.i18n.localize(`EL.Rodzaj.${r}`)).join(", "),
+      zaciecie: b.zaciecie && ocena.sukcesy < b.zaciecie,
+      cele: karta.atak.cele.map((cel, i) => {
+        const wynik = wynikCelu(karta, cel, ocena);
+        return {
+          ...cel, i, wynik,
+          bezParowania: b.bezParowania,
+          obrazeniaOpis: wynik?.obrazenia?.map(o => ({
+            ...o,
+            nazwa: game.i18n.localize(`EL.Obrazenia.${o.typDocelowy}`),
+            redukcjaNazwa: o.typ === "fizyczne" ? "EL.Pancerz.nazwa" : "EL.Odpornosc"
+          })),
+          stanyOpis: wynik?.stany?.map(s => ({ id: s, nazwa: game.i18n.localize(`EL.Stan.${s}.nazwa`), zastosowano: cel.zastosowano?.[s] })),
+          reakcjaNazwa: cel.obrona ? game.i18n.localize(`EL.Reakcja.${cel.obrona.reakcja}`) : ""
+        };
+      })
+    };
+  }
+  return ctx;
+}
+
+export async function renderujKarte(karta) {
+  return foundry.applications.handlebars.renderTemplate(SZABLON, kontekst(karta));
+}
+
+/** Utwórz wiadomość z kartą. */
+export async function utworzKarte(karta, { aktor, rolls = [], rollMode } = {}) {
+  const dane = {
+    speaker: ChatMessage.implementation.getSpeaker({ actor: aktor }),
+    content: await renderujKarte(karta),
+    rolls: rolls.filter(Boolean),
+    flags: { [SYSTEM_ID]: { karta } }
+  };
+  if (dane.rolls.length) dane.sound = CONFIG.sounds.dice;
+  ChatMessage.implementation.applyRollMode(dane, rollMode ?? game.settings.get("core", "rollMode"));
+  return ChatMessage.implementation.create(dane);
+}
+
+/* ---------- Operacje na karcie ---------- */
+
+const OPERACJE = {
+  /** Kość Heroizmu: +sukcesy równe Woli. */
+  heroizm(karta, { sukcesy }) {
+    karta.dodatkowe = (karta.dodatkowe ?? 0) + sukcesy;
+    karta.heroizm = (karta.heroizm ?? 0) + 1;
+  },
+  /** Wynik obrony celu. */
+  obrona(karta, { cel, obrona }) {
+    karta.atak.cele[cel].obrona = obrona;
+  },
+  /** Heroizm obrońcy dopisany do obrony na karcie ataku. */
+  obronaPlus(karta, { cel, sukcesy }) {
+    const o = karta.atak.cele[cel]?.obrona;
+    if (o) o.sukcesy += sukcesy;
+  },
+  /** Oznacz zastosowanie obrażeń albo stanu, żeby nie klikać dwa razy. */
+  zastosowano(karta, { cel, klucz }) {
+    const c = karta.atak.cele[cel];
+    c.zastosowano = { ...(c.zastosowano ?? {}), [klucz]: true };
+  },
+  /** Odpoczynek: leczenie wykonane. */
+  wyleczono(karta) {
+    karta.wyleczono = true;
+  }
+};
+
+async function wykonajOperacje({ wiadomosc, op }) {
+  const message = game.messages.get(wiadomosc);
+  if (!message) return;
+  const karta = kartaZWiadomosci(message);
+  if (!karta || !OPERACJE[op.typ]) return;
+  OPERACJE[op.typ](karta, op);
+  await message.update({ content: await renderujKarte(karta), [`flags.${SYSTEM_ID}.karta`]: karta });
+}
+
+/** Zmień kartę: lokalnie, jeśli użytkownik jest właścicielem wiadomości, inaczej przez MG. */
+export async function zmienKarte(message, op) {
+  return wykonaj("karta", { wiadomosc: message.id, op }, message.isOwner);
+}
+
+/* ---------- Obrażenia i stany z karty ataku ---------- */
+
+async function zadajZKarty({ wiadomosc, cel, stan = null }) {
+  const message = game.messages.get(wiadomosc);
+  const karta = message && kartaZWiadomosci(message);
+  const c = karta?.atak?.cele[cel];
+  if (!c) return;
+  const klucz = stan ?? "obrazenia";
+  if (c.zastosowano?.[klucz]) return;
+  const aktor = await fromUuid(c.aktor);
+  if (!aktor) return;
+  if (stan) await aktor.zmienStan(stan, 1);
+  else {
+    const wynik = wynikCelu(karta, c);
+    if (!wynik?.trafienie) return;
+    await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa });
+  }
+  await zmienKarte(message, { typ: "zastosowano", cel, klucz });
+}
+
+/* ---------- Rejestracja ---------- */
+
+export function zarejestrujKarty() {
+  zarejestruj("karta", wykonajOperacje);
+  zarejestruj("zadaj", zadajZKarty);
+}
+
+/**
+ * Hook renderChatMessageHTML: ukryj przyciski, do których użytkownik nie ma prawa, i podepnij akcje.
+ * @param {ChatMessage} message
+ * @param {HTMLElement} html
+ */
+export function podepnijKarte(message, html) {
+  const karta = message.getFlag(SYSTEM_ID, "karta");
+  if (!karta) return;
+  for (const el of html.querySelectorAll("[data-wlasciciel]")) {
+    const doc = fromUuidSync(el.dataset.wlasciciel, { strict: false });
+    if (!game.user.isGM && !doc?.isOwner) el.remove();
+  }
+  html.querySelectorAll("[data-akcja]").forEach(el => el.addEventListener("click", ev => {
+    ev.preventDefault();
+    obsluzAkcje(message, el.dataset, ev).catch(err => {
+      console.error(err);
+      ui.notifications.error(err.message);
+    });
+  }));
+}
+
+async function obsluzAkcje(message, d, ev) {
+  const karta = kartaZWiadomosci(message);
+  switch (d.akcja) {
+    case "heroizm": {
+      const aktor = await fromUuid(karta.aktor);
+      if (!aktor?.isOwner) return;
+      if (aktor.system.heroizm.wartosc <= 0) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakHeroizmu"));
+      const sukcesy = aktor.system.atrybuty.wola.pula;
+      await aktor.update({ "system.heroizm.wartosc": aktor.system.heroizm.wartosc - 1 });
+      await zmienKarte(message, { typ: "heroizm", sukcesy });
+      // Heroizm na karcie obrony podnosi też obronę na karcie ataku.
+      if (karta.odpowiedz) {
+        const atak = game.messages.get(karta.odpowiedz.wiadomosc);
+        if (atak) await zmienKarte(atak, { typ: "obronaPlus", cel: karta.odpowiedz.cel, sukcesy });
+      }
+      return;
+    }
+    case "obrona": {
+      const { bronSie } = await import("../walka/atak.mjs");
+      return bronSie(message, Number(d.cel), d.reakcja, { szybki: ev.shiftKey });
+    }
+    case "obrazenia":
+    case "stan": {
+      const c = karta.atak.cele[Number(d.cel)];
+      const aktor = await fromUuid(c.aktor);
+      const dane = { wiadomosc: message.id, cel: Number(d.cel), stan: d.akcja === "stan" ? d.stan : null };
+      return wykonaj("zadaj", dane, !!aktor?.isOwner);
+    }
+    case "wylecz": {
+      const aktor = await fromUuid(karta.aktor);
+      if (!aktor?.isOwner || karta.wyleczono) return;
+      const ile = ocenKarte(karta).sukcesy;
+      await aktor.update({ "system.zdrowie.fizyczne": Math.max(0, aktor.system.zdrowie.fizyczne - ile) });
+      return zmienKarte(message, { typ: "wyleczono" });
+    }
+    case "cel": {
+      const token = fromUuidSync(d.token, { strict: false })?.object;
+      if (token) canvas.animatePan({ x: token.center.x, y: token.center.y });
+      return;
+    }
+  }
+}

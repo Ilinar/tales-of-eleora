@@ -1,0 +1,190 @@
+/* Tales of Eleora: style karty postaci, okien i kart czatu. */
+
+.eleora {
+  --el-tlo: #f4ecd8;
+  --el-ramka: #b9a27a;
+  --el-akcent: #7a2e1f;
+  --el-akcent-jasny: #a5432f;
+  --el-tekst: #2b2118;
+  --el-szary: #6f6252;
+  --el-sukces: #2f6b2f;
+  --el-porazka: #9b2a1c;
+  --el-fizyczny: #7a2e1f;
+  --el-psychiczny: #2e4a7a;
+}
+
+/* ---------- Arkusz postaci ---------- */
+
+.eleora.arkusz-postaci .window-content,
+.eleora.arkusz-przedmiotu .window-content {
+  background: var(--el-tlo);
+  color: var(--el-tekst);
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.eleora input[type="number"] { width: 3.2em; text-align: center; }
+.eleora input.mod { width: 2.8em; color: var(--el-szary); }
+.eleora a[data-action], .eleora .rzut { cursor: pointer; }
+.eleora .rzut:hover, .eleora a[data-action]:hover { color: var(--el-akcent-jasny); text-shadow: none; }
+.eleora .wskazowka { font-size: 0.8em; color: var(--el-szary); margin: 0.2rem 0; }
+.eleora .przekroczone { color: var(--el-porazka) !important; font-weight: bold; }
+.eleora .krytyczne .duza, .eleora .krytyczne .wyliczone { color: var(--el-porazka); }
+.eleora .ukryta { display: none !important; }
+.eleora .wyliczone { font-weight: bold; min-width: 2em; display: inline-block; text-align: center; }
+.eleora .dodaj { font-size: 0.85em; color: var(--el-akcent); margin-left: 0.3rem; }
+
+.eleora .naglowek { display: grid; grid-template-columns: 96px 1fr; gap: 0.6rem; align-items: start; }
+.eleora .naglowek .portret { width: 96px; height: 96px; object-fit: cover; border: 2px solid var(--el-ramka); border-radius: 4px; cursor: pointer; }
+.eleora .naglowek .imie { font-family: "Modesto Condensed", "Signika", serif; font-size: 1.8em; height: auto; border: none; border-bottom: 1px solid var(--el-ramka); background: transparent; width: 100%; }
+.eleora .naglowek .zakladki { grid-column: 1 / -1; }
+
+.eleora .szybkie { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.eleora .statystyka { flex: 1 1 0; min-width: 90px; border: 1px solid var(--el-ramka); border-radius: 4px; padding: 0.2rem 0.4rem; text-align: center; background: rgba(255,255,255,0.35); }
+.eleora .statystyka label { display: block; font-size: 0.75em; text-transform: uppercase; color: var(--el-szary); }
+.eleora .statystyka .duza { display: block; font-size: 1.3em; font-weight: bold; }
+.eleora .statystyka .male { display: block; font-size: 0.75em; color: var(--el-szary); }
+.eleora .statystyka .male a { margin: 0 0.2rem; }
+
+.eleora .zakladki { display: flex; gap: 0.2rem; border-bottom: 2px solid var(--el-akcent); }
+.eleora .zakladki a { padding: 0.25rem 0.7rem; border-radius: 4px 4px 0 0; color: var(--el-szary); }
+.eleora .zakladki a.aktywna { background: var(--el-akcent); color: #fff; }
+
+.eleora .tytul-zakladki { display: none; }
+.eleora.widok-wszystko .tytul-zakladki { display: block; border-bottom: 2px solid var(--el-akcent); margin-top: 0.8rem; }
+
+.eleora .ramka { border: 1px solid var(--el-ramka); border-radius: 4px; padding: 0.4rem 0.6rem; margin-bottom: 0.5rem; background: rgba(255,255,255,0.3); }
+.eleora .ramka h3 { border-bottom: 1px solid var(--el-ramka); margin: 0 0 0.3rem; font-size: 1.1em; color: var(--el-akcent); }
+.eleora .ramka h4 { margin: 0.4rem 0 0.2rem; font-size: 0.95em; }
+.eleora .dwie-kolumny { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.eleora .trzy-kolumny { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.eleora .pole { display: grid; grid-template-columns: 9em 1fr auto; align-items: center; gap: 0.3rem; margin-bottom: 0.2rem; }
+.eleora prose-mirror { min-height: 120px; background: rgba(255,255,255,0.5); }
+
+.eleora .mody-grup { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.3rem; font-size: 0.9em; }
+
+/* Atrybuty i umiejętności */
+.eleora .siatka-atrybutow { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.5rem; }
+.eleora .atrybut { border: 1px solid var(--el-ramka); border-radius: 4px; padding: 0.3rem; border-left: 4px solid var(--el-fizyczny); }
+.eleora .atrybut.grupa-psychiczny { border-left-color: var(--el-psychiczny); }
+.eleora .atrybut-wiersz, .eleora .umiejetnosci summary { display: grid; grid-template-columns: 1fr auto auto 3em; gap: 0.25rem; align-items: center; }
+.eleora .atrybut-wiersz .nazwa { font-weight: bold; font-size: 1.05em; }
+.eleora .pula { text-align: right; color: var(--el-szary); font-size: 0.85em; }
+.eleora .umiejetnosci { list-style: none; padding: 0 0 0 0.6rem; margin: 0.2rem 0 0; }
+.eleora .umiejetnosci summary { cursor: pointer; list-style: none; }
+.eleora .umiejetnosci summary::-webkit-details-marker { display: none; }
+.eleora .bonusy { padding: 0.2rem 0 0.3rem 0.6rem; }
+
+.eleora .wpis { display: flex; gap: 0.3rem; align-items: center; margin-bottom: 0.2rem; }
+.eleora .wpis input[type="text"] { flex: 1; }
+.eleora .wpis.naglowki { font-size: 0.75em; color: var(--el-szary); }
+.eleora .wpis.naglowki span:first-child { flex: 1; }
+
+/* Bitwa */
+.eleora .stat { display: flex; align-items: center; gap: 0.3rem; margin-bottom: 0.2rem; }
+.eleora .stat label { flex: 1; }
+.eleora .stat.duzy { font-size: 1.15em; }
+.eleora .stat button, .eleora .przyciski button { flex: 0 0 auto; width: auto; padding: 0 0.5rem; line-height: 1.6; }
+.eleora .przyciski { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; }
+.eleora details > summary { cursor: pointer; font-size: 0.85em; color: var(--el-szary); }
+
+.eleora .siatka-stanow { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.2rem 0.6rem; }
+.eleora .stan { display: grid; grid-template-columns: 20px 1fr auto auto auto; align-items: center; gap: 0.3rem; opacity: 0.55; }
+.eleora .stan.aktywny { opacity: 1; font-weight: bold; color: var(--el-akcent); }
+.eleora .stan img { width: 20px; height: 20px; border: none; filter: invert(0.2); }
+
+.eleora .tabela-atakow { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.eleora .tabela-atakow td, .eleora .tabela-atakow th { padding: 0.15rem 0.3rem; border-bottom: 1px solid rgba(0,0,0,0.1); }
+.eleora .tabela-atakow img { width: 28px; height: 28px; border: none; }
+.eleora .tabela-atakow button { width: auto; line-height: 1.6; padding: 0 0.5rem; }
+
+/* Listy przedmiotów */
+.eleora .lista-przedmiotow { list-style: none; padding: 0; margin: 0 0 0.4rem; }
+.eleora .lista-przedmiotow li { display: flex; align-items: center; gap: 0.35rem; padding: 0.1rem 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+.eleora .lista-przedmiotow li.nieaktywny { opacity: 0.5; }
+.eleora .lista-przedmiotow img { width: 24px; height: 24px; border: none; }
+.eleora .lista-przedmiotow .nazwa { flex: 1; cursor: pointer; }
+.eleora .lista-przedmiotow .info { font-size: 0.8em; color: var(--el-szary); }
+
+.eleora .archetyp { border-bottom: 1px dashed var(--el-ramka); padding-bottom: 0.3rem; margin-bottom: 0.4rem; }
+.eleora .archetyp textarea { width: 100%; }
+.eleora .wpis-pd { display: grid; grid-template-columns: 1fr 4em auto; gap: 0.2rem 0.3rem; margin-bottom: 0.4rem; }
+.eleora .wpis-pd .opis { grid-column: 1 / -1; font-size: 0.85em; }
+
+/* ---------- Arkusz przedmiotu ---------- */
+.eleora.arkusz-przedmiotu .naglowek { grid-template-columns: 64px 1fr; }
+.eleora.arkusz-przedmiotu .naglowek .portret { width: 64px; height: 64px; }
+.eleora.arkusz-przedmiotu .typ { margin: 0; color: var(--el-szary); }
+.eleora .siatka-pol { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.8rem; margin: 0.4rem 0; }
+.eleora .siatka-pol label { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+.eleora .siatka-pol select, .eleora .siatka-pol input[type="text"] { width: 60%; }
+.eleora multi-checkbox.rodzaje { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.1rem 0.5rem; font-size: 0.9em; }
+.eleora .pelny { display: block; margin-top: 0.4rem; }
+.eleora .pelny textarea { width: 100%; }
+
+/* ---------- Okno testu ---------- */
+.eleora-okno-testu .zrodla { width: 100%; border-collapse: collapse; margin: 0; }
+.eleora-okno-testu .zrodla td { padding: 0.1rem 0.2rem; border-bottom: 1px solid var(--color-border-light-tertiary, rgba(128,128,128,0.2)); }
+.eleora-okno-testu .zrodla td.cb { width: 1.6em; }
+.eleora-okno-testu .zrodla td.wartosc { width: 4em; }
+.eleora-okno-testu .zrodla td.wartosc input { width: 3.5em; text-align: center; }
+.eleora-okno-testu .zrodla .opis { font-size: 0.8em; opacity: 0.7; }
+.eleora-okno-testu .pola { display: flex; flex-direction: column; gap: 0.2rem; margin-top: 0.4rem; }
+.eleora-okno-testu .pola label { display: flex; justify-content: space-between; align-items: center; }
+.eleora-okno-testu .pola input { width: 4em; text-align: center; }
+.eleora-okno-testu .suma { text-align: right; font-size: 1.15em; margin: 0.4rem 0 0; }
+.eleora-okno-testu .uwaga { font-size: 0.85em; font-style: italic; }
+
+/* ---------- Karty czatu ---------- */
+.eleora-karta header { display: flex; gap: 0.4rem; align-items: center; border-bottom: 1px solid #b9a27a; margin-bottom: 0.3rem; }
+.eleora-karta header img { width: 36px; height: 36px; border: none; }
+.eleora-karta h3 { margin: 0; font-size: 1.1em; border: none; }
+.eleora-karta .podtytul { margin: 0; font-size: 0.8em; opacity: 0.75; }
+.eleora-karta .kosci { display: flex; flex-wrap: wrap; gap: 3px; margin: 0.3rem 0; }
+.eleora-karta .kosc { width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 4px; background: #ddd; color: #555; font-weight: bold; font-size: 0.9em; }
+.eleora-karta .kosc.sukces { background: #2f6b2f; color: #fff; }
+.eleora-karta .wynik { font-size: 1em; }
+.eleora-karta .wynik .liczba { font-size: 1.6em; font-weight: bold; }
+.eleora-karta .znacznik { display: inline-block; padding: 0 0.4rem; border-radius: 3px; color: #fff; font-size: 0.85em; margin-left: 0.3rem; }
+.eleora-karta .znacznik.zdany { background: #2f6b2f; }
+.eleora-karta .znacznik.oblany { background: #9b2a1c; }
+.eleora-karta .przebicie { margin-left: 0.4rem; font-weight: bold; }
+.eleora-karta .kryt { font-weight: bold; margin-top: 0.2rem; }
+.eleora-karta .kryt.porazka { color: #9b2a1c; }
+.eleora-karta .kryt.sukces { color: #2f6b2f; }
+.eleora-karta .dodatkowe { font-size: 0.85em; color: #7a5b00; }
+.eleora-karta details.zrodla { font-size: 0.85em; margin: 0.3rem 0; }
+.eleora-karta details.zrodla ul { list-style: none; padding: 0; margin: 0.2rem 0; }
+.eleora-karta details.zrodla li { display: flex; justify-content: space-between; }
+.eleora-karta .bron { font-size: 0.9em; border-top: 1px dashed #b9a27a; padding-top: 0.2rem; }
+.eleora-karta .bron p { margin: 0.1rem 0; }
+.eleora-karta .rodzaje { opacity: 0.75; font-style: italic; }
+.eleora-karta .ostrzezenie { color: #9b2a1c; font-weight: bold; }
+.eleora-karta .cele { list-style: none; padding: 0; margin: 0.3rem 0 0; }
+.eleora-karta .cel { border: 1px solid #b9a27a; border-radius: 4px; padding: 0.3rem; margin-bottom: 0.3rem; }
+.eleora-karta .cel-naglowek { display: flex; align-items: center; gap: 0.4rem; }
+.eleora-karta .cel-naglowek img { width: 28px; height: 28px; border: none; cursor: pointer; }
+.eleora-karta .obrona-info { margin-left: auto; font-size: 0.85em; }
+.eleora-karta .czekam { font-size: 0.8em; font-style: italic; opacity: 0.7; margin: 0.2rem 0 0; }
+.eleora-karta .przyciski { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.3rem; }
+.eleora-karta .przyciski button { flex: 1 1 auto; width: auto; line-height: 1.5; padding: 0 0.4rem; font-size: 0.9em; }
+.eleora-karta .przyciski button.glowny { font-weight: bold; }
+.eleora-karta .obrazenia { margin: 0.2rem 0; padding-left: 1.2rem; }
+.eleora-karta .rozbicie { font-size: 0.8em; opacity: 0.75; }
+.eleora-karta .zastosowano { font-size: 0.85em; color: #2f6b2f; font-style: italic; }
+.eleora-karta .brak-celu { font-size: 0.85em; font-style: italic; }
+.eleora-info { font-size: 0.95em; }
+
+/* ---------- Tracker walki i HUD ---------- */
+.eleora-liczniki { display: inline-flex; gap: 0.4rem; font-size: 0.8em; margin-left: 0.3rem; opacity: 0.85; }
+.eleora-liczniki .zero { opacity: 0.5; }
+.eleora-liczniki .przekroczone { color: #e0573f; font-weight: bold; }
+#token-hud .status-effects [data-poziom] { position: relative; }
+#token-hud .status-effects [data-poziom]::after {
+  content: attr(data-poziom);
+  position: absolute; right: -2px; bottom: -2px;
+  background: #7a2e1f; color: #fff; font-size: 10px; line-height: 12px; min-width: 12px;
+  border-radius: 6px; text-align: center; padding: 0 2px;
+}

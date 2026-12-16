@@ -1,0 +1,94 @@
+/**
+ * Tales of Eleora: system dla Foundry VTT (v13+). Punkt wejścia: konfiguracja, modele danych, arkusze,
+ * ustawienia, hooki czatu i walki. Działa bez dodatkowych modułów.
+ */
+import { SYSTEM_ID, STANY } from "./config.mjs";
+import { PostacData } from "./data/actor.mjs";
+import { BronData, PancerzData, TarczaData, PrzedmiotData, CechaData } from "./data/items.mjs";
+import { EleoraActor } from "./documents/actor.mjs";
+import { ArkuszPostaci } from "./apps/arkusz-postaci.mjs";
+import { ArkuszPrzedmiotu } from "./apps/arkusz-przedmiotu.mjs";
+import { EleoraCombat, licznikiWTrackerze } from "./walka/walka.mjs";
+import { inicjujSocket } from "./czat/socket.mjs";
+import { zarejestrujKarty, podepnijKarte } from "./czat/karty.mjs";
+import * as testy from "./walka/testy.mjs";
+import * as atak from "./walka/atak.mjs";
+
+Hooks.once("init", () => {
+  console.log(`${SYSTEM_ID} | Inicjalizacja systemu Tales of Eleora`);
+
+  CONFIG.Actor.documentClass = EleoraActor;
+  CONFIG.Actor.dataModels = { postac: PostacData, bn: PostacData };
+  CONFIG.Item.dataModels = { bron: BronData, pancerz: PancerzData, tarcza: TarczaData, przedmiot: PrzedmiotData, cecha: CechaData };
+  CONFIG.Combat.documentClass = EleoraCombat;
+  CONFIG.Actor.trackableAttributes = {
+    postac: { bar: ["zdrowie"], value: ["heroizm.wartosc", "akcje.wartosc", "reakcje.wartosc"] },
+    bn: { bar: ["zdrowie"], value: ["heroizm.wartosc", "akcje.wartosc", "reakcje.wartosc"] }
+  };
+
+  // Inicjatywa jak w Roll20: (Intuicja)k6 + bonus; remisy rozstrzyga Intuicja, potem Zręczność (części dziesiętne).
+  CONFIG.Combat.initiative = {
+    formula: "(@atrybuty.intuicja.pula)d6 + @walka.inicjatywaBonus + @atrybuty.intuicja.pula / 10 + @atrybuty.zrecznosc.pula / 100",
+    decimals: 2
+  };
+
+  // Stany (Przypadłości z karty Roll20) zamiast domyślnych stanów Foundry.
+  CONFIG.statusEffects = [
+    ...Object.entries(STANY).map(([id, def]) => ({ id, name: `EL.Stan.${id}.nazwa`, img: def.ikona })),
+    { id: "martwy", name: "EL.Stan.martwy.nazwa", img: "icons/svg/skull.svg" }
+  ];
+  CONFIG.specialStatusEffects.DEFEATED = "martwy";
+  CONFIG.specialStatusEffects.BLIND = "oslepienie";
+
+  const { DocumentSheetConfig } = foundry.applications.apps;
+  DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, ArkuszPostaci, { types: ["postac", "bn"], makeDefault: true, label: "EL.Arkusz.postac" });
+  DocumentSheetConfig.registerSheet(Item, SYSTEM_ID, ArkuszPrzedmiotu, { makeDefault: true, label: "EL.Arkusz.przedmiot" });
+
+  game.settings.register(SYSTEM_ID, "trybObrony", {
+    name: "EL.Ustawienia.trybObrony", hint: "EL.Ustawienia.trybObronyOpis",
+    scope: "world", config: true, type: String, default: "sporny",
+    choices: { sporny: "EL.Ustawienia.trybSporny", prog: "EL.Ustawienia.trybProg" }
+  });
+  game.settings.register(SYSTEM_ID, "krytycznySukces", {
+    name: "EL.Ustawienia.krytycznySukces", hint: "EL.Ustawienia.krytycznySukcesOpis",
+    scope: "world", config: true, type: Boolean, default: true
+  });
+  game.settings.register(SYSTEM_ID, "stanyNaKoniecTury", {
+    name: "EL.Ustawienia.stanyNaKoniecTury", hint: "EL.Ustawienia.stanyNaKoniecTuryOpis",
+    scope: "world", config: true, type: Boolean, default: true
+  });
+
+  foundry.applications.handlebars.loadTemplates([
+    `systems/${SYSTEM_ID}/templates/actor/czesci/bonusy.hbs`,
+    `systems/${SYSTEM_ID}/templates/actor/czesci/atrybuty.hbs`
+  ]);
+
+  zarejestrujKarty();
+
+  // API dla makr: game.eleora.testy.testUmiejetnosci(actor, "atletyka") itp.
+  game.eleora = { testy, atak };
+});
+
+Hooks.once("ready", () => {
+  inicjujSocket();
+});
+
+Hooks.on("renderChatMessageHTML", podepnijKarte);
+Hooks.on("renderCombatTracker", licznikiWTrackerze);
+
+/** Odśwież tracker, gdy zmieniają się liczniki akcji aktora w walce. */
+Hooks.on("updateActor", (aktor, zmiany) => {
+  if (foundry.utils.hasProperty(zmiany, "system.akcje") || foundry.utils.hasProperty(zmiany, "system.reakcje")) {
+    if (game.combat?.combatants.some(c => c.actor === aktor)) ui.combat?.render();
+  }
+});
+
+/** HUD tokena: poziom stanu jako liczba na ikonie. */
+Hooks.on("renderTokenHUD", (hud, html) => {
+  const root = html instanceof HTMLElement ? html : html[0];
+  const stany = hud.actor?.stany ?? {};
+  for (const el of root.querySelectorAll("[data-status-id]")) {
+    const p = stany[el.dataset.statusId];
+    if (p > 1) el.dataset.poziom = p;
+  }
+});

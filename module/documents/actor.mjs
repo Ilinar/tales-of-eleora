@@ -1,0 +1,171 @@
+/** Dokument aktora: stany z poziomami, pasek Zdrowia, liczniki akcji, obrażenia. */
+import { SYSTEM_ID, STANY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
+import { zastosujObrazenia, wylecz } from "../rules/obrazenia.mjs";
+import { naCzat } from "../czat/wiadomosci.mjs";
+
+export class EleoraActor extends Actor {
+
+  /* ---------- Stany ---------- */
+
+  /** Poziom stanu z efektu (1 dla stanów bez poziomów). */
+  static poziomEfektu(efekt) {
+    return Number(efekt.getFlag(SYSTEM_ID, "poziom")) || 1;
+  }
+
+  /** Aktywne stany: id → poziom. */
+  get stany() {
+    const wynik = {};
+    for (const e of this.effects) {
+      if (e.disabled) continue;
+      for (const id of e.statuses) if (id in STANY) wynik[id] = Math.max(wynik[id] ?? 0, EleoraActor.poziomEfektu(e));
+    }
+    return wynik;
+  }
+
+  maStan(id) {
+    return (this.stany[id] ?? 0) > 0;
+  }
+
+  /** Efekt stanu na aktorze (jeśli jest). */
+  efektStanu(id) {
+    return this.effects.find(e => e.statuses.has(id));
+  }
+
+  /**
+   * Ustaw poziom stanu. 0 usuwa efekt. Poziom jest ograniczony limitem stanu.
+   * @returns {Promise<number>} nowy poziom
+   */
+  async ustawStan(id, poziom) {
+    const def = STANY[id];
+    if (!def) return 0;
+    const p = Math.max(0, Math.min(def.max, Math.floor(poziom)));
+    const efekt = this.efektStanu(id);
+    if (p === 0) {
+      if (efekt) await efekt.delete();
+      return 0;
+    }
+    const flagi = { [`flags.${SYSTEM_ID}.poziom`]: p };
+    // Krwawienie trwa 3 tury od ostatniego nałożenia.
+    if (id === "krwawienie" && p > (this.stany[id] ?? 0)) flagi[`flags.${SYSTEM_ID}.tury`] = 3;
+    if (efekt) {
+      await efekt.update({ ...flagi, name: this.#nazwaStanu(id, p) });
+    } else {
+      const dane = await ActiveEffect.implementation.fromStatusEffect(id);
+      dane.updateSource({ name: this.#nazwaStanu(id, p), ...flagi });
+      await ActiveEffect.implementation.create(dane, { parent: this });
+    }
+    // Zmęczenie na 5. poziomie: utrata przytomności.
+    if (id === "zmeczenie" && p >= 5 && !this.maStan("nieprzytomnosc")) await this.ustawStan("nieprzytomnosc", 1);
+    return p;
+  }
+
+  /** Zmień poziom stanu o `zmiana` (np. +1 z HUD, −1 prawym klikiem). */
+  async zmienStan(id, zmiana) {
+    return this.ustawStan(id, (this.stany[id] ?? 0) + zmiana);
+  }
+
+  #nazwaStanu(id, poziom) {
+    const nazwa = game.i18n.localize(`EL.Stan.${id}.nazwa`);
+    return STANY[id].max > 1 ? `${nazwa} (${poziom})` : nazwa;
+  }
+
+  /**
+   * HUD tokena: lewy klik podnosi poziom stanu, prawy obniża (dla stanów z poziomami).
+   * Stany bez poziomów przełączają się normalnie.
+   */
+  async toggleStatusEffect(statusId, { active, overlay = false } = {}) {
+    const def = STANY[statusId];
+    if (!def) return super.toggleStatusEffect(statusId, { active, overlay });
+    if (def.max > 1) return this.zmienStan(statusId, overlay ? -1 : 1);
+    const jest = this.maStan(statusId);
+    const cel = active ?? !jest;
+    if (cel === jest) return;
+    return this.ustawStan(statusId, cel ? 1 : 0);
+  }
+
+  /* ---------- Zdrowie ---------- */
+
+  /**
+   * Zmiana paska Zdrowia z tokena: ubytek idzie do Obrażeń Fizycznych, przyrost leczy (najpierw Fizyczne),
+   * jak w karcie Roll20.
+   */
+  async modifyTokenAttribute(attribute, value, isDelta = false, isBar = true) {
+    if (attribute !== "zdrowie") return super.modifyTokenAttribute(attribute, value, isDelta, isBar);
+    const z = this.system.zdrowie;
+    const zmiana = isDelta ? value : value - z.value;
+    if (!zmiana) return this;
+    if (zmiana < 0) return this.update({ "system.zdrowie.fizyczne": z.fizyczne - zmiana });
+    const w = wylecz(z, zmiana);
+    return this.update({ "system.zdrowie.fizyczne": w.fizyczne, "system.zdrowie.obuchowe": w.obuchowe });
+  }
+
+  /**
+   * Zadaj obrażenia (lista z rules/obrazenia.policzObrazenia). Fizyczne/Obuchowe → liczniki, Zatrucie → tor,
+   * Krwawienie/Podpalenie → poziomy stanów. Przy Zdrowiu ≤ 0 nakłada Nieprzytomność.
+   * @param {{typDocelowy:string, wynik:number}[]} obrazenia
+   * @param {{stany?:string[], zrodlo?:string}} [opcje]  dodatkowe stany do nałożenia (np. z broni)
+   */
+  async zadajObrazenia(obrazenia, { stany = [], zrodlo = "" } = {}) {
+    const z = this.system.zdrowie;
+    const w = zastosujObrazenia({ fizyczne: z.fizyczne, obuchowe: z.obuchowe, zatrucie: this.system.zatrucie.wartosc }, obrazenia);
+    await this.update({
+      "system.zdrowie.fizyczne": w.fizyczne,
+      "system.zdrowie.obuchowe": w.obuchowe,
+      "system.zatrucie.wartosc": w.zatrucie
+    });
+    for (const [id, ile] of Object.entries(w.stany)) await this.zmienStan(id, ile);
+    for (const id of stany) await this.zmienStan(id, 1);
+
+    const opis = obrazenia.filter(o => o.wynik > 0)
+      .map(o => `${o.wynik} ${game.i18n.localize(`EL.Obrazenia.${o.typDocelowy}`)}`).join(", ");
+    let tekst = game.i18n.format("EL.Czat.otrzymal", { nazwa: this.name, opis: opis || "0" });
+    if (zrodlo) tekst += ` (${zrodlo})`;
+    if (this.system.zdrowie.value <= 0 && !this.maStan("nieprzytomnosc")) {
+      await this.ustawStan("nieprzytomnosc", 1);
+      tekst += `<br><strong>${game.i18n.format("EL.Czat.tracePrzytomnosc", { nazwa: this.name })}</strong>`;
+    }
+    await naCzat(tekst, { aktor: this });
+  }
+
+  /* ---------- Ekonomia akcji (śledzi, nie blokuje) ---------- */
+
+  async uzyjAkcji(ile = 1) {
+    return this.update({ "system.akcje.wartosc": this.system.akcje.wartosc - ile });
+  }
+
+  async uzyjReakcji(ile = 1) {
+    return this.update({ "system.reakcje.wartosc": this.system.reakcje.wartosc - ile });
+  }
+
+  /** Nowa tura: 2 Akcje (Oszołomienie: 1) + 1 Reakcja, Zasłona przestaje działać. */
+  async nowaTura({ komunikat = true } = {}) {
+    const akcje = this.maStan("oszolomienie") ? 1 : AKCJE_NA_TURE;
+    await this.update({
+      "system.akcje.wartosc": akcje,
+      "system.reakcje.wartosc": REAKCJE_NA_TURE,
+      "system.zaslona.uzyta": false
+    });
+    if (komunikat) await naCzat(game.i18n.format("EL.Czat.nowaTura", { nazwa: this.name, akcje }), { aktor: this });
+  }
+
+  /** Przygotowanie: zamienia Akcję na Reakcję. */
+  async przygotowanie() {
+    await this.update({
+      "system.akcje.wartosc": this.system.akcje.wartosc - 1,
+      "system.reakcje.wartosc": this.system.reakcje.wartosc + 1
+    });
+    await naCzat(game.i18n.format("EL.Czat.przygotowanie", { nazwa: this.name }), { aktor: this });
+  }
+
+  /** Zasłona: Akcja, do początku następnej tury dodaje Zasłonę do Obrony. */
+  async uzyjZaslony() {
+    await this.update({ "system.zaslona.uzyta": true, "system.akcje.wartosc": this.system.akcje.wartosc - 1 });
+    await naCzat(game.i18n.format("EL.Czat.zaslona", { nazwa: this.name, wartosc: this.system.zaslona.wartosc }), { aktor: this });
+  }
+
+  /* ---------- Dane do formuł ---------- */
+
+  getRollData() {
+    return { ...super.getRollData(), ...this.system };
+  }
+}

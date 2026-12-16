@@ -1,6 +1,6 @@
 # Tales of Eleora — system dla Foundry VTT: plan
 
-Status: **planowanie**. Etap 1 jeszcze nie rozpoczęty. Wzór karty z Roll20 (HTML z sheetworkerami, bez CSS) jest w `_ref/roll20/sheet.html`.
+Status: **etap 1a (wersja grywalna) zbudowany**, czeka na pierwsze testy w Foundry (robią je testerzy; postępy dla nich: `docs/POSTEPY.md`). Wzór karty z Roll20 (HTML z sheetworkerami, bez CSS) jest w `_ref/roll20/sheet.html`.
 
 ## Cel
 
@@ -142,6 +142,43 @@ Opis w zwykłym Markdown albo HTML…
 8. **Karta postaci** wg układu z Roll20 (`_ref/roll20/sheet.html`): zakładki jak w karcie, czyli Postać / Bitwa /
    Archetyp / Ekwipunek / Doświadczenie, plus widok „Wszystko”, po polsku.
 
+## Etap 1a: wersja grywalna (zbudowana 2026-12-16)
+
+Wycinek etapu 1 do pierwszych testów przy stole, oparty na karcie z Roll20.
+
+**Decyzje użytkownika:**
+- Obrona: przełącznik w ustawieniach świata. „Rzut sporny” (domyślnie, jak w Roll20: obrońca rzuca pulą Obrona +
+  reakcja) albo „stały próg” (Obrona to liczba). W obu trybach remis oznacza chybienie, a Przebicie to nadwyżka sukcesów.
+- Drugi typ obrażeń nazywa się **Obuchowe** (jak w Roll20, choć strona zasad mówi „Ogłuszające”).
+- Umiejętności to **stałe pola na aktorze** (25, z Obrządkami pod Charyzmą), a nie Itemy jak w WFRP. Lista jest
+  w `module/config.mjs`.
+
+**Zrobione:**
+- Karta postaci z zakładkami jak w Roll20 (Wszystko / Postać / Bitwa / Archetyp / Ekwipunek / Doświadczenie);
+  wzory Zdrowia, Obrony, Zasłony, Parowania, Uniku, Zatrucia, Prędkości, Ciężaru, Splendoru i PD z sheetworkerów.
+- Okno testu w stylu WFRP: każde źródło puli z nazwą, do odznaczenia lub zmiany; nazwane bonusy umiejętności;
+  Trudność, Wsparcie, dodatkowe kości. Shift+klik pomija okno. Karta czatu z przyciskiem Kości Heroizmu.
+- Atak z celem: modyfikatory walki w oknie (flanka, szarża, dystans, płaz, druga broń, rodzaje broni); na karcie
+  przyciski obrońcy (Obrona, Unik, Parowanie, Bez obrony); wynik z rozbiciem obrażeń, miejscem trafienia, przyciskiem
+  „Zadaj obrażenia” i propozycją stanu (Obuchowa → Oszołomienie, Sieczna → Krwawienie). Gracze bez uprawnień działają
+  przez socket systemu (wykonuje aktywny MG), bez socketlib.
+- Akcje i Reakcje na karcie i w trackerze walki, reset na początku tury, Przygotowanie, Zasłona, Celowanie.
+- 20 stanów z karty Roll20 (plus „Martwy”) z poziomami (HUD: lewy klik +1, prawy −1), kary do puli, Krwawienie i Podpalenie na koniec tury.
+- Kompendia: broń (37), pancerze i tarcze (13), przedmioty (36), zasady (stany, rodzaje broni), z `content/`
+  przez `tools/build-packs.mjs`. Dane wyciągnięte jednorazowo z sheetworkera karty Roll20.
+
+**Założenia** (zaznaczone też w kodzie), przyjęte przez użytkownika 2026-12-16; autor zasad może je jeszcze zmienić:
+1. Odpoczynek: każdy sukces testu Krzepy leczy 1 obrażenie Fizyczne.
+2. Krwawienie zadaje 1 obrażenie za poziom na koniec tury i znika 3 tury po ostatnim nałożeniu.
+3. Obuchowe zadane Oszołomionemu: najpierw redukcja Odpornością, potem liczą się jako Fizyczne.
+4. Zaskoczony cel dostaje +1 obrażenie (zasada „bez wolnej reakcji”), bez sprawdzania, czy reakcja była wolna.
+5. Typ obrażeń broni z kompendium: Obuchowe, gdy broń jest Obuchowa i nie jest Sieczna ani Kolna; inaczej Fizyczne.
+6. W trybie progu modyfikatory i stany obniżają próg Obrony tak samo, jak w trybie spornym obniżają pulę.
+
+**Poza etapem 1a** (dalsza część etapu 1 i etap 2): punkty zaczepienia atutów, magia, alchemia, okrzyki, dane
+archetypów (`DANE` z sheetworkera), tworzenie postaci, test sporny poza walką, Wsparcie z rzutem pomocnika,
+`CONTRIBUTING.md` dla autora.
+
 ## Weryfikacja (etap 1)
 
 - **Offline**:
@@ -164,7 +201,7 @@ Opis w zwykłym Markdown albo HTML…
 - [ ] Imię lub nick autora zasad do `authors` oraz jego login GitHub (collaborator).
 - [ ] Dokończyć lekturę: koniec rozdziału magii (Wiara, Alokacje, Dzika Magia, Emanacje), Statystyki dosłownie,
       Ekwipunek (cechy broni, pancerze).
-- [ ] Niejasności do wyjaśnienia z autorem: patrz `docs/ZASADY-NOTATKI.md`.
+- [ ] Niejasności do wyjaśnienia z autorem: patrz `docs/ZASADY-NOTATKI.md` i założenia etapu 1a powyżej.
 - [ ] Potwierdzić z autorem zgodę na publiczne repo z treścią zasad (README już ją deklaruje).
 - [ ] Hosting do testów: kto stawia serwer Foundry dla grupy (u siebie czy płatny hosting, np. The Forge).
       Licencję potrzebuje tylko MG (jednorazowo, ok. 50 USD), gracze grają za darmo.

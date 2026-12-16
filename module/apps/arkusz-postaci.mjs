@@ -1,0 +1,255 @@
+/**
+ * Karta postaci wg układu z Roll20: zakładki Wszystko / Postać / Bitwa / Archetyp / Ekwipunek / Doświadczenie.
+ * Każda zakładka to osobna część (PART); „Wszystko” pokazuje wszystkie naraz.
+ */
+import {
+  SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU
+} from "../config.mjs";
+import { testUmiejetnosci, testAtrybutu, testSpecjalny, odpoczynek } from "../walka/testy.mjs";
+import { atakuj } from "../walka/atak.mjs";
+import { naCzat } from "../czat/wiadomosci.mjs";
+
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+const { ActorSheetV2 } = foundry.applications.sheets;
+const T = `systems/${SYSTEM_ID}/templates/actor`;
+
+const ZAKLADKI = ["wszystko", "postac", "bitwa", "archetyp", "ekwipunek", "pd"];
+
+export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["eleora", "arkusz-postaci"],
+    position: { width: 860, height: 820 },
+    window: { resizable: true },
+    form: { submitOnChange: true },
+    actions: {
+      zakladka: ArkuszPostaci.#zakladka,
+      testUmiejetnosci: ArkuszPostaci.#testUmiejetnosci,
+      testAtrybutu: ArkuszPostaci.#testAtrybutu,
+      testSpecjalny: ArkuszPostaci.#testSpecjalny,
+      atak: ArkuszPostaci.#atak,
+      dodajWpis: ArkuszPostaci.#dodajWpis,
+      usunWpis: ArkuszPostaci.#usunWpis,
+      itemUtworz: ArkuszPostaci.#itemUtworz,
+      itemEdytuj: ArkuszPostaci.#itemEdytuj,
+      itemUsun: ArkuszPostaci.#itemUsun,
+      itemPostuj: ArkuszPostaci.#itemPostuj,
+      itemPrzelacz: ArkuszPostaci.#itemPrzelacz,
+      akcja: ArkuszPostaci.#akcja,
+      stan: ArkuszPostaci.#stan
+    }
+  };
+
+  static PARTS = {
+    naglowek: { template: `${T}/naglowek.hbs` },
+    postac: { template: `${T}/postac.hbs`, scrollable: [""] },
+    bitwa: { template: `${T}/bitwa.hbs`, scrollable: [""] },
+    archetyp: { template: `${T}/archetyp.hbs`, scrollable: [""] },
+    ekwipunek: { template: `${T}/ekwipunek.hbs`, scrollable: [""] },
+    pd: { template: `${T}/pd.hbs`, scrollable: [""] }
+  };
+
+  /** Aktywna zakładka (jak `attr_zakladka` w Roll20). */
+  zakladka = "postac";
+
+  /** Otwarte sekcje <details data-id> zachowane między odświeżeniami. */
+  #otwarte = new Set();
+
+  /* ---------- Kontekst ---------- */
+
+  async _prepareContext(options) {
+    const ctx = await super._prepareContext(options);
+    const aktor = this.document;
+    const s = aktor.system;
+    const L = k => game.i18n.localize(k);
+    const opcjeAtrybutow = Object.fromEntries(Object.entries(ATRYBUTY).map(([k, v]) => [k, L(v.etykieta)]));
+
+    const atrybuty = Object.entries(ATRYBUTY).map(([k, def]) => {
+      const a = s.atrybuty[k];
+      const mg = s.modyfikatory[def.grupa];
+      return {
+        klucz: k, nazwa: L(def.etykieta), ...a, grupa: def.grupa,
+        pulaTestu: a.pula * 2 + mg,
+        umiejetnosci: Object.entries(UMIEJETNOSCI).filter(([, u]) => u.atrybut === k).map(([uk, u]) => {
+          const d = s.umiejetnosci[uk];
+          return { klucz: uk, nazwa: L(u.etykieta), ...d, pula: a.pula + mg + d.poziom + d.bonus, otwarte: this.#otwarte.has(`u-${uk}`) };
+        })
+      };
+    });
+
+    const items = aktor.items.contents.sort((a, b) => (a.sort - b.sort) || a.name.localeCompare(b.name));
+    const typ = t => items.filter(i => i.type === t);
+    const cechy = Object.entries(RODZAJE_CECH).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("cecha").filter(i => i.system.rodzaj === k) }));
+    const przedmioty = Object.entries(MIEJSCA_PRZEDMIOTU).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("przedmiot").filter(i => i.system.miejsce === k) }));
+    const bronie = typ("bron").map(i => ({
+      item: i, typNazwa: L(TYPY_OBRAZEN[i.system.typ] ?? ""),
+      pula: (s.atrybuty[i.system.atrybut]?.pula ?? 0) + (s.umiejetnosci[i.system.umiejetnosc]?.poziom ?? 0)
+        + (s.umiejetnosci[i.system.umiejetnosc]?.bonus ?? 0) + s.walka.modAtaku + i.system.modStaly
+    }));
+
+    const aktywne = aktor.stany;
+    const stany = Object.entries(STANY).map(([id, def]) => ({
+      id, max: def.max, poziom: aktywne[id] ?? 0, nazwa: L(`EL.Stan.${id}.nazwa`), opis: L(`EL.Stan.${id}.opis`), ikona: def.ikona
+    }));
+
+    return Object.assign(ctx, {
+      aktor, s, system: s, zrodlo: aktor._source.system, zakladka: this.zakladka, zakladki: ZAKLADKI,
+      bn: aktor.type === "bn",
+      edytowalny: this.isEditable,
+      atrybuty, bronie, cechy, przedmioty, stany,
+      pancerze: typ("pancerz"), tarcze: typ("tarcza"),
+      opcjeAtrybutow,
+      opcjeAtrybutowZBrakiem: { "": L("EL.Brak"), ...opcjeAtrybutow },
+      opcjeRuchu: { podstawowy: L("EL.Ruch.podstawowy"), ...opcjeAtrybutow },
+      opcjeZdrowia: Object.fromEntries(Object.entries(SPOSOBY_ZDROWIA).map(([k, v]) => [k, L(v)])),
+      opisHTML: await foundry.applications.ux.TextEditor.implementation.enrichHTML(s.opis.tekst, { relativeTo: aktor, secrets: aktor.isOwner }),
+      akcjeKlasa: s.akcje.wartosc < 0 ? "przekroczone" : "",
+      reakcjeKlasa: s.reakcje.wartosc < 0 ? "przekroczone" : "",
+      zdrowieKlasa: s.zdrowie.value <= 0 ? "krytyczne" : ""
+    });
+  }
+
+  async _preparePartContext(partId, ctx, options) {
+    ctx = await super._preparePartContext(partId, ctx, options);
+    ctx.czesc = partId;
+    ctx.widoczna = this.zakladka === "wszystko" || this.zakladka === partId;
+    return ctx;
+  }
+
+  _onRender(ctx, options) {
+    super._onRender(ctx, options);
+    this.element.classList.toggle("widok-wszystko", this.zakladka === "wszystko");
+    // Zachowaj otwarte <details> między odświeżeniami.
+    for (const d of this.element.querySelectorAll("details[data-id]")) {
+      if (this.#otwarte.has(d.dataset.id)) d.open = true;
+      d.addEventListener("toggle", () => { d.open ? this.#otwarte.add(d.dataset.id) : this.#otwarte.delete(d.dataset.id); });
+    }
+    // Przeciąganie przedmiotów z karty.
+    for (const li of this.element.querySelectorAll("[data-item-id].draggable")) {
+      li.setAttribute("draggable", "true");
+    }
+  }
+
+  /* ---------- Akcje ---------- */
+
+  static #zakladka(ev, el) {
+    this.zakladka = el.dataset.zakladka;
+    this.render();
+  }
+
+  static #testUmiejetnosci(ev, el) {
+    return testUmiejetnosci(this.document, el.dataset.klucz, { szybki: ev.shiftKey });
+  }
+
+  static #testAtrybutu(ev, el) {
+    return testAtrybutu(this.document, el.dataset.klucz, { szybki: ev.shiftKey });
+  }
+
+  static #testSpecjalny(ev, el) {
+    return testSpecjalny(this.document, Number(el.dataset.indeks), { szybki: ev.shiftKey });
+  }
+
+  static #atak(ev, el) {
+    const item = el.dataset.itemId ? this.document.items.get(el.dataset.itemId) : null;
+    return atakuj(this.document, item, { szybki: ev.shiftKey });
+  }
+
+  /** Dodaj wpis do listy (bonusy, archetypy, PD…). Domyślny wpis bierze się ze schematu pola. */
+  static async #dodajWpis(ev, el) {
+    const sciezka = el.dataset.sciezka;
+    const pole = this.document.system.schema.getField(sciezka.replace(/^system\./, ""));
+    const lista = foundry.utils.deepClone(foundry.utils.getProperty(this.document._source, sciezka) ?? []);
+    lista.push(pole.element.getInitialValue());
+    if (sciezka.endsWith("atrybuty")) lista[lista.length - 1] = "sila";
+    await this.document.update({ [sciezka]: lista });
+  }
+
+  static async #usunWpis(ev, el) {
+    const sciezka = el.dataset.sciezka;
+    const lista = foundry.utils.deepClone(foundry.utils.getProperty(this.document._source, sciezka) ?? []);
+    lista.splice(Number(el.dataset.indeks), 1);
+    await this.document.update({ [sciezka]: lista });
+  }
+
+  static async #itemUtworz(ev, el) {
+    const { typ, rodzaj, miejsce } = el.dataset;
+    const system = {};
+    if (rodzaj) system.rodzaj = rodzaj;
+    if (miejsce) system.miejsce = miejsce;
+    const [item] = await this.document.createEmbeddedDocuments("Item", [{
+      name: game.i18n.localize(`TYPES.Item.${typ}`), type: typ, system
+    }]);
+    item?.sheet.render(true);
+  }
+
+  static #itemEdytuj(ev, el) {
+    this.document.items.get(el.closest("[data-item-id]").dataset.itemId)?.sheet.render(true);
+  }
+
+  static async #itemUsun(ev, el) {
+    const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
+    if (!item) return;
+    const ok = await foundry.applications.api.DialogV2.confirm({
+      window: { title: game.i18n.localize("EL.Usun") },
+      content: `<p>${game.i18n.format("EL.UsunPytanie", { nazwa: item.name })}</p>`
+    });
+    if (ok) await item.delete();
+  }
+
+  /** „Postuj” z Roll20: opis przedmiotu/cechy na czat. */
+  static async #itemPostuj(ev, el) {
+    const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
+    if (!item) return;
+    const opis = await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis ?? "", { relativeTo: item });
+    await naCzat(`<h3>${item.name}</h3>${opis}`, { aktor: this.document });
+  }
+
+  static async #itemPrzelacz(ev, el) {
+    const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
+    const pole = el.dataset.pole;
+    if (item) await item.update({ [`system.${pole}`]: !foundry.utils.getProperty(item.system, pole) });
+  }
+
+  /** Przyciski z sekcji Bitwa (akcje, Zasłona, Odpoczynek, resety…). */
+  static async #akcja(ev, el) {
+    const a = this.document;
+    const s = a.system;
+    switch (el.dataset.akcja) {
+      case "uzyjAkcji": return a.uzyjAkcji();
+      case "uzyjReakcji": return a.uzyjReakcji();
+      case "nowaTura": return a.nowaTura();
+      case "przygotowanie": return a.przygotowanie();
+      case "zaslona": return a.uzyjZaslony();
+      case "celowanie":
+        await a.update({ "system.walka.celowanie": Math.min(3, s.walka.celowanie + 1), "system.akcje.wartosc": s.akcje.wartosc - 1 });
+        return naCzat(game.i18n.format("EL.Czat.celowanie", { nazwa: a.name, poziom: Math.min(3, s.walka.celowanie + 1) }), { aktor: a });
+      case "odpoczynek": return odpoczynek(a);
+      case "inicjatywa": return a.rollInitiative({ createCombatants: true });
+      case "atakBezBroni": return atakuj(a, null, { szybki: ev.shiftKey });
+      case "resetZdrowia":
+        await a.update({ "system.zdrowie.fizyczne": 0, "system.zdrowie.obuchowe": 0, "system.zdrowie.magia": 0, "system.zatrucie.wartosc": 0 });
+        return naCzat(game.i18n.format("EL.Czat.resetZdrowia", { nazwa: a.name }), { aktor: a });
+      case "resetModyfikatorow": {
+        const zm = { "system.modyfikatory.fizyczny": 0, "system.modyfikatory.psychiczny": 0, "system.modyfikatory.globalny": 0 };
+        for (const k of Object.keys(ATRYBUTY)) zm[`system.atrybuty.${k}.mod`] = 0;
+        await a.update(zm);
+        await a.ustawStan("zmeczenie", 0);
+        return naCzat(game.i18n.format("EL.Czat.resetModyfikatorow", { nazwa: a.name }), { aktor: a });
+      }
+    }
+  }
+
+  /** Lewy klik: +1 poziom stanu, prawy (contextmenu) obsługiwany w _onRender przez data-action też. */
+  static async #stan(ev, el) {
+    const zmiana = Number(el.dataset.zmiana) || 1;
+    return this.document.zmienStan(el.dataset.stan, zmiana);
+  }
+
+  /* ---------- Przeciąganie ---------- */
+
+  async _onDragStart(event) {
+    const li = event.currentTarget.closest?.("[data-item-id]") ?? event.target.closest("[data-item-id]");
+    const item = li && this.document.items.get(li.dataset.itemId);
+    if (!item) return super._onDragStart(event);
+    event.dataTransfer.setData("text/plain", JSON.stringify(item.toDragData()));
+  }
+}

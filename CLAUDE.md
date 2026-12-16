@@ -4,9 +4,12 @@ Własny **system** Foundry (id `tales-of-eleora`, nie moduł) dla autorskiego RP
 Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
 
 ## Status
-- Etap 1 (rdzeń) **jeszcze nie rozpoczęty**. Użytkownik go odłożył: nie zaczynaj implementacji bez wyraźnej prośby.
-- Plan i zakres etapów są w `docs/PLAN.md`. Wyciąg zasad, niejasności i listę nieprzeczytanych fragmentów
-  zawiera `docs/ZASADY-NOTATKI.md`. Na otwarte sprawy odpowiada sekcja na końcu `docs/PLAN.md`.
+- Etap 1a (wersja grywalna na bazie karty Roll20) **zbudowany, jeszcze nie testowany w Foundry**. Zakres, decyzje
+  i założenia do potwierdzenia z autorem są w `docs/PLAN.md` (sekcja „Etap 1a”). Wyciąg zasad i niejasności:
+  `docs/ZASADY-NOTATKI.md`.
+- Komendy: `npm test` (testy zasad), `npm run build-packs` (content/ → packs/), `npm run deploy` (kopia do Foundry).
+- Claude **nie uruchamia Foundry**; testy w aplikacji robią użytkownik i testerzy. Dla testerów: `docs/POSTEPY.md`
+  (aktualizować przy każdej większej zmianie).
 
 ## Wymagania użytkownika (ustalone)
 - Działa na czystym Foundry: **zero zależności od modułów** (bez lib-wrapper, socketlib itp.).
@@ -24,7 +27,7 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
 - Język interfejsu i dokumentacji: polski.
 - Autor kodu: Ilinar. Nigdy nie wpisuj FoxLink ani maila konta. Licencja: kod MIT, treść zasad należy do autora.
 - Release jak w modułach WFRP4e użytkownika: tag `v*` → GitHub Action → manifest
-  `releases/latest/download/system.json`. Repo ma `core.autocrlf false`, a `packs/**` są binarne.
+  `releases/latest/download/system.json`. Repo ma `core.autocrlf false`. `packs/` nie są w repo: buduje je Action z `content/` przy wydaniu (lokalnie `npm run build-packs`).
 - Kopia robocza do testów: `C:\Users\luczy\AppData\Local\FoundryVTT\Data\systems\tales-of-eleora` (zwykła kopia).
   **Przed uruchomieniem serwera Foundry zapytaj o licencję.**
 - `gh` wywołuj pełną ścieżką: `C:\Program Files\GitHub CLI\gh.exe`.

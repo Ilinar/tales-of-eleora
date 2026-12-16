@@ -1,0 +1,10 @@
+<div class="lista-bonusow">
+  {{#each lista}}
+  <div class="wpis">
+    <input type="text" name="{{../sciezka}}.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Arkusz.nazwaBonusu'}}">
+    <input type="number" name="{{../sciezka}}.{{@index}}.wartosc" value="{{wartosc}}">
+    <a data-action="usunWpis" data-sciezka="{{../sciezka}}" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+  </div>
+  {{/each}}
+  <a class="dodaj" data-action="dodajWpis" data-sciezka="{{sciezka}}"><i class="fa-solid fa-plus"></i> {{localize "EL.Arkusz.dodajBonus"}}</a>
+</div>

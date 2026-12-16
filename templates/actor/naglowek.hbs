@@ -1,0 +1,31 @@
+<header class="naglowek">
+  <img class="portret" src="{{aktor.img}}" alt="" data-action="editImage" data-edit="img" data-tooltip="EL.Arkusz.zmienPortret">
+  <div class="naglowek-srodek">
+    <input class="imie" type="text" name="name" value="{{aktor.name}}" placeholder="{{localize 'EL.Arkusz.imie'}}">
+    <div class="szybkie">
+      <div class="statystyka {{zdrowieKlasa}}" data-tooltip="EL.Zdrowie.opis">
+        <label>{{localize "EL.Zdrowie.nazwa"}}</label>
+        <span class="duza">{{s.zdrowie.value}} / {{s.zdrowie.max}}</span>
+        <span class="male">{{localize "EL.Obrazenia.fizyczne"}} {{s.zdrowie.fizyczne}} · {{localize "EL.Obrazenia.obuchowe"}} {{s.zdrowie.obuchowe}}</span>
+      </div>
+      <div class="statystyka"><label>{{localize "EL.Obrona.nazwa"}}</label><span class="duza">{{s.obrona.wartosc}}</span>
+        <span class="male">{{#if s.zaslona.uzyta}}+{{s.zaslona.wartosc}} {{localize "EL.Zaslona.nazwa"}}{{else}}&nbsp;{{/if}}</span></div>
+      <div class="statystyka"><label>{{localize "EL.Pancerz.nazwa"}} / {{localize "EL.Odpornosc"}}</label><span class="duza">{{s.pancerz.wartosc}} / {{s.odpornosc.wartosc}}</span></div>
+      <div class="statystyka akcje">
+        <label>{{localize "EL.Akcje.tura"}}</label>
+        <span class="duza"><span class="{{akcjeKlasa}}" data-tooltip="EL.Akcje.akcje">A {{s.akcje.wartosc}}</span> · <span class="{{reakcjeKlasa}}" data-tooltip="EL.Akcje.reakcje">R {{s.reakcje.wartosc}}</span></span>
+        <span class="male">
+          <a data-action="akcja" data-akcja="uzyjAkcji" data-tooltip="EL.Akcje.uzyjAkcji"><i class="fa-solid fa-minus"></i>A</a>
+          <a data-action="akcja" data-akcja="uzyjReakcji" data-tooltip="EL.Akcje.uzyjReakcji"><i class="fa-solid fa-minus"></i>R</a>
+          <a data-action="akcja" data-akcja="nowaTura" data-tooltip="EL.Akcje.nowaTura"><i class="fa-solid fa-rotate"></i></a>
+        </span>
+      </div>
+      <div class="statystyka"><label>{{localize "EL.Heroizm.nazwa"}}</label><span class="duza">{{s.heroizm.wartosc}} / {{s.heroizm.max}}</span></div>
+    </div>
+  </div>
+  <nav class="zakladki">
+    {{#each zakladki}}
+    <a class="{{#if (eq this ../zakladka)}}aktywna{{/if}}" data-action="zakladka" data-zakladka="{{this}}">{{localize (concat "EL.Zakladka." this)}}</a>
+    {{/each}}
+  </nav>
+</header>

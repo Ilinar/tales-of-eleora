@@ -1,0 +1,33 @@
+/** Ocena testu: sukcesy (k6 ≥ 4), Trudność, Przebicie, krytyki. Bez globali Foundry. */
+
+export const PROG_SUKCESU = 4;
+
+export function policzSukcesy(wyniki, prog = PROG_SUKCESU) {
+  return wyniki.filter(w => w >= prog).length;
+}
+
+/**
+ * @param {object} a
+ * @param {number[]} a.wyniki            wyniki kości
+ * @param {number} [a.trudnosc=0]        wymagana liczba sukcesów (0 = bez Trudności)
+ * @param {number} [a.dodatkowe=0]       sukcesy spoza kości (Kość Heroizmu, automatyczne)
+ * @param {number} [a.prog=4]            najniższy wynik kości liczony jako sukces (Specjalne Rzuty z Roll20)
+ * @param {boolean} [a.krytycznySukces=true]  czy stosować opcjonalny krytyczny sukces
+ */
+export function ocenTest({ wyniki, trudnosc = 0, dodatkowe = 0, prog = PROG_SUKCESU, krytycznySukces = true }) {
+  const zKosci = policzSukcesy(wyniki, prog);
+  const dod = Number(dodatkowe) || 0;
+  const sukcesy = zKosci + dod;
+  const t = Math.max(0, Number(trudnosc) || 0);
+  return {
+    kosci: wyniki.length,
+    zKosci,
+    sukcesy,
+    trudnosc: t,
+    zdany: t > 0 ? sukcesy >= t : sukcesy > 0,
+    przebicie: Math.max(0, sukcesy - t),
+    // Krytyczna porażka: żadnego sukcesu (zasady: „żadnego sukcesu”).
+    krytycznaPorazka: sukcesy === 0,
+    krytycznySukces: krytycznySukces && wyniki.length > 0 && zKosci === wyniki.length
+  };
+}

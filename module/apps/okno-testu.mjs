@@ -1,0 +1,56 @@
+/**
+ * Okno testu (wzór WFRP4e): lista źródeł puli z nazwami, każde można odznaczyć albo zmienić,
+ * dodatkowe kości, Trudność i Wsparcie. Shift+klik na karcie pomija okno.
+ */
+import { SYSTEM_ID } from "../config.mjs";
+import { sumaPuli } from "../rules/pule.mjs";
+
+const { DialogV2 } = foundry.applications.api;
+
+/**
+ * @param {object} a
+ * @param {string} a.tytul
+ * @param {{etykieta:string, wartosc:number, aktywne?:boolean}[]} a.wiersze
+ * @param {boolean} [a.trudnosc=true]  pokaż pole Trudności
+ * @param {number} [a.domyslnaTrudnosc=0]
+ * @param {boolean} [a.wsparcie=true]  pokaż pole Wsparcia
+ * @param {string} [a.uwaga]           dodatkowa informacja pod listą
+ * @returns {Promise<{wiersze:object[], trudnosc:number, wsparcie:number, kosci:number}|null>}
+ */
+export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudnosc = 0, wsparcie = true, uwaga = "" }) {
+  const lista = wiersze.map(w => ({ ...w, aktywne: w.aktywne !== false, nazwa: game.i18n.localize(w.etykieta) }));
+  const content = await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/okna/test.hbs`, {
+    wiersze: lista, trudnosc, domyslnaTrudnosc, wsparcie, uwaga, suma: sumaPuli(lista)
+  });
+
+  const odczytaj = form => {
+    const dane = new foundry.applications.ux.FormDataExtended(form).object;
+    const w = lista.map((x, i) => ({ ...x, aktywne: !!dane[`w${i}a`], wartosc: Number(dane[`w${i}v`]) || 0 }));
+    const dodatkowe = Number(dane.dodatkowe) || 0;
+    const wsp = Number(dane.wsparcie) || 0;
+    if (dodatkowe) w.push({ etykieta: "EL.Test.dodatkoweKosci", nazwa: game.i18n.localize("EL.Test.dodatkoweKosci"), wartosc: dodatkowe, aktywne: true });
+    if (wsp) w.push({ etykieta: "EL.Test.wsparcie", nazwa: game.i18n.localize("EL.Test.wsparcie"), wartosc: wsp, aktywne: true });
+    return { wiersze: w, trudnosc: Number(dane.trudnosc) || 0, wsparcie: wsp, kosci: sumaPuli(w) };
+  };
+
+  return DialogV2.prompt({
+    window: { title: tytul },
+    classes: ["eleora", "eleora-okno-testu"],
+    position: { width: 380 },
+    content,
+    rejectClose: false,
+    ok: { label: game.i18n.localize("EL.Test.rzuc"), icon: "fa-solid fa-dice-d6", callback: (event, button) => odczytaj(button.form) },
+    render: (event, dialog) => {
+      const form = dialog.element.tagName === "FORM" ? dialog.element : dialog.element.querySelector("form");
+      const odswiez = () => { form.querySelector("[data-suma]").textContent = odczytaj(form).kosci; };
+      form.addEventListener("input", odswiez);
+      form.addEventListener("change", odswiez);
+    }
+  });
+}
+
+/** Wynik „bez okna” (Shift+klik): wszystkie źródła jak są. */
+export function bezOkna(wiersze, trudnosc = 0) {
+  const w = wiersze.map(x => ({ ...x, aktywne: x.aktywne !== false, nazwa: game.i18n.localize(x.etykieta) }));
+  return { wiersze: w, trudnosc, wsparcie: 0, kosci: sumaPuli(w) };
+}

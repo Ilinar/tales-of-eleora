@@ -1,0 +1,78 @@
+<div class="arkusz-przedmiotu-tresc">
+  <header class="naglowek">
+    <img class="portret" src="{{item.img}}" alt="" data-action="editImage" data-edit="img">
+    <div>
+      <input class="imie" type="text" name="name" value="{{item.name}}">
+      <p class="typ">{{localize (concat "TYPES.Item." typ)}}</p>
+    </div>
+  </header>
+  <div class="tresc">
+    {{#if typ_bron}}
+    <div class="siatka-pol">
+      <label>{{localize "EL.Bron.kategoria"}} <select name="system.kategoria">{{selectOptions opcjeKategorii selected=s.kategoria}}</select></label>
+      <label>{{localize "EL.Bron.atrybut"}} <select name="system.atrybut">{{selectOptions opcjeAtrybutow selected=s.atrybut}}</select></label>
+      <label>{{localize "EL.Bron.umiejetnosc"}} <select name="system.umiejetnosc">{{selectOptions opcjeUmiejetnosci selected=s.umiejetnosc}}</select></label>
+      <label>{{localize "EL.Bron.obrazenia"}} <input type="number" name="system.obrazenia" value="{{s.obrazenia}}" min="0"></label>
+      <label>{{localize "EL.Bron.typ"}} <select name="system.typ">{{selectOptions opcjeTypow selected=s.typ}}</select></label>
+      <label>{{localize "EL.Bron.drugiTyp"}} <select name="system.drugiTyp">{{selectOptions opcjeTypowZBrakiem selected=s.drugiTyp}}</select></label>
+      <label>{{localize "EL.Bron.drugieObrazenia"}} <input type="number" name="system.drugieObrazenia" value="{{s.drugieObrazenia}}" min="0"></label>
+      <label>{{localize "EL.Bron.zasieg"}} <input type="text" name="system.zasieg" value="{{s.zasieg}}"></label>
+      <label>{{localize "EL.Bron.amunicja"}} <input type="number" name="system.amunicja" value="{{s.amunicja}}" min="0" data-tooltip="EL.Bron.amunicjaOpis"></label>
+      <label>{{localize "EL.Bron.modStaly"}} <input type="number" name="system.modStaly" value="{{s.modStaly}}"></label>
+      <label data-tooltip="EL.Bron.progStanuOpis">{{localize "EL.Bron.progStanu"}} <input type="number" name="system.progStanu" value="{{s.progStanu}}" min="0"></label>
+      <label><input type="checkbox" name="system.improwizowana" {{checked s.improwizowana}}> {{localize "EL.Walka.improwizowana"}}</label>
+    </div>
+    <h4>{{localize "EL.Bron.rodzaje"}}</h4>
+    <multi-checkbox name="system.rodzaje" class="rodzaje">{{selectOptions opcjeRodzajow selected=s.rodzaje}}</multi-checkbox>
+    {{#if s.penetracja}}<p class="wskazowka">{{localize "EL.Karta.penetracja"}}: {{s.penetracja}}{{#if s.bezParowania}} · {{localize "EL.Bron.bezParowania"}}{{/if}}</p>{{/if}}
+    <h4>{{localize "EL.Bron.modyfikatory"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.modyfikatory"><i class="fa-solid fa-plus"></i></a></h4>
+    {{#each s.modyfikatory}}
+    <div class="wpis">
+      <input type="text" name="system.modyfikatory.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Bron.modyfikatorOpis'}}">
+      <input type="number" name="system.modyfikatory.{{@index}}.wartosc" value="{{wartosc}}">
+      <a data-action="usunWpis" data-sciezka="system.modyfikatory" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+    {{/each}}
+    <label class="pelny">{{localize "EL.Bron.reakcje"}} <textarea name="system.reakcje" rows="3">{{s.reakcje}}</textarea></label>
+    {{/if}}
+
+    {{#if typ_pancerz}}
+    <div class="siatka-pol">
+      <label>{{localize "EL.Obrona.nazwa"}} <input type="number" name="system.obrona" value="{{s.obrona}}"></label>
+      <label>{{localize "EL.Pancerz.nazwa"}} <input type="number" name="system.pancerz" value="{{s.pancerz}}"></label>
+      <label>{{localize "EL.Odpornosc"}} <input type="number" name="system.odpornosc" value="{{s.odpornosc}}"></label>
+      <label><input type="checkbox" name="system.zalozony" {{checked s.zalozony}}> {{localize "EL.Pancerz.zalozony"}}</label>
+    </div>
+    {{/if}}
+
+    {{#if typ_tarcza}}
+    <div class="siatka-pol">
+      <label>{{localize "EL.Zaslona.nazwa"}} <input type="number" name="system.zaslona" value="{{s.zaslona}}"></label>
+      <label>{{localize "EL.Reakcja.parowanie"}} <input type="number" name="system.parowanie" value="{{s.parowanie}}"></label>
+      <label><input type="checkbox" name="system.uzywana" {{checked s.uzywana}}> {{localize "EL.Tarcza.uzywana"}}</label>
+    </div>
+    {{/if}}
+
+    {{#if typ_przedmiot}}
+    <div class="siatka-pol">
+      <label>{{localize "EL.Przedmiot.miejsce"}} <select name="system.miejsce">{{selectOptions opcjeMiejsc selected=s.miejsce}}</select></label>
+      <label>{{localize "EL.Przedmiot.ilosc"}} <input type="number" name="system.ilosc" value="{{s.ilosc}}" min="0"></label>
+      <label>{{localize "EL.Splendor.nazwa"}} <input type="number" name="system.splendor" value="{{s.splendor}}"></label>
+    </div>
+    {{/if}}
+
+    {{#if typ_cecha}}
+    <div class="siatka-pol">
+      <label>{{localize "EL.Cecha.rodzaj"}} <select name="system.rodzaj">{{selectOptions opcjeCech selected=s.rodzaj}}</select></label>
+    </div>
+    {{else}}
+    <div class="siatka-pol">
+      <label>{{localize "EL.Ciezar.nazwa"}} <input type="number" step="0.1" name="system.ciezar" value="{{s.ciezar}}" min="0"></label>
+      <label>{{localize "EL.Cena"}} <input type="text" name="system.cena" value="{{s.cena}}"></label>
+    </div>
+    {{/if}}
+
+    <h4>{{localize "EL.Arkusz.opis"}}</h4>
+    <prose-mirror name="system.opis" data-document-uuid="{{item.uuid}}" value="{{s.opis}}" {{#unless edytowalny}}disabled{{/unless}}>{{{opisHTML}}}</prose-mirror>
+  </div>
+</div>

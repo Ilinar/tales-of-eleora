@@ -1,0 +1,374 @@
+{
+  "TYPES": {
+    "Actor": { "postac": "Postać", "bn": "Bohater niezależny" },
+    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / zdolność" }
+  },
+  "EL": {
+    "Brak": "Brak",
+    "Dodaj": "Dodaj",
+    "Usun": "Usuń",
+    "UsunPytanie": "Usunąć „{nazwa}”?",
+    "Postuj": "Pokaż na czacie",
+    "Szczegoly": "Szczegóły",
+    "Podstawa": "Podstawa",
+    "Cena": "Cena",
+    "Przebicie": "Przebicie",
+    "Odpornosc": "Odporność",
+    "Stany": "Stany (Przypadłości)",
+    "Ataki": "Ataki",
+
+    "Zakladka": {
+      "wszystko": "Wszystko", "postac": "Postać", "bitwa": "Bitwa", "archetyp": "Archetyp",
+      "ekwipunek": "Ekwipunek", "pd": "Doświadczenie"
+    },
+
+    "Atrybut": {
+      "sila": "Siła", "zrecznosc": "Zręczność", "krzepa": "Krzepa", "wola": "Wola",
+      "charyzma": "Charyzma", "intuicja": "Intuicja", "intelekt": "Intelekt"
+    },
+    "Umiejetnosc": {
+      "atletyka": "Atletyka", "bronCiezka": "Broń Ciężka", "walkaWrecz": "Walka Wręcz",
+      "akrobatyka": "Akrobatyka", "kradziez": "Kradzież", "ukrywanie": "Ukrywanie", "bronLekka": "Broń Lekka",
+      "bieganie": "Bieganie", "plywanie": "Pływanie", "sterowanie": "Sterowanie",
+      "perswazja": "Perswazja", "obrzadki": "Obrządki", "blef": "Blef", "zastraszanie": "Zastraszanie", "handel": "Handel",
+      "empatia": "Empatia", "percepcja": "Percepcja", "wystepy": "Występy", "zwierzeta": "Zwierzęta",
+      "alchemia": "Alchemia", "etykieta": "Etykieta", "wiedza": "Wiedza", "arkana": "Arkana", "medycyna": "Medycyna", "natura": "Natura"
+    },
+    "Mod": {
+      "fizyczny": "Modyfikator Fizyczny",
+      "psychiczny": "Modyfikator Psychiczny",
+      "globalny": "Modyfikator Globalny",
+      "reset": "Resetowanie Modyfikatorów"
+    },
+
+    "Arkusz": {
+      "postac": "Karta postaci Eleory",
+      "przedmiot": "Przedmiot Eleory",
+      "imie": "Imię postaci",
+      "zmienPortret": "Zmień portret",
+      "rysopis": "Rysopis",
+      "plemie": "Plemię / Gatunek",
+      "stan": "Stan",
+      "archetypy": "Archetypy",
+      "opis": "Opis",
+      "notatki": "Notatki",
+      "cechyIZdolnosci": "Cechy i zdolności",
+      "atrybutyIUmiejetnosci": "Atrybuty i Umiejętności",
+      "wskazowkaTestu": "Kliknij nazwę, aby rzucić (otwiera okno testu). Shift+klik rzuca od razu. Rozwiń umiejętność, aby dodać nazwane bonusy.",
+      "testAtrybutu": "Test samego atrybutu (pula × 2)",
+      "poziom": "Poziom",
+      "mod": "Modyfikator",
+      "pulaAtrybutu": "Pula testu samego atrybutu",
+      "bonusyNazwane": "Nazwane bonusy (np. „Wspinaczka +1”): do zaznaczenia w oknie testu.",
+      "nazwaBonusu": "Nazwa bonusu",
+      "dodajBonus": "Dodaj bonus",
+      "dodajAtrybut": "Dodaj atrybut"
+    },
+
+    "Test": {
+      "pula": "Pula",
+      "rzuc": "Rzuć",
+      "trudnosc": "Trudność",
+      "wsparcie": "Wsparcie (+kości)",
+      "dodatkoweKosci": "Dodatkowe kości",
+      "bonus": "Bonus",
+      "bonusUmiejetnosci": "Bonus umiejętności",
+      "samAtrybut": "Test atrybutu (× 2)",
+      "minimum": "Minimum puli"
+    },
+    "Specjalne": {
+      "nazwa": "Specjalne Rzuty",
+      "rzut": "Specjalny rzut",
+      "nazwaRzutu": "Nazwa",
+      "kosci": "Kości",
+      "progSukcesu": "Sukces od",
+      "prog": "sukces od {prog}"
+    },
+
+    "Karta": {
+      "sukcesy": "sukcesów",
+      "zdany": "Zdany",
+      "oblany": "Nieudany",
+      "krytycznaPorazka": "Krytyczna porażka",
+      "krytycznySukces": "Krytyczny sukces",
+      "brakKosci": "Brak kości",
+      "bezRzutu": "bez rzutu",
+      "progObrony": "próg Obrony",
+      "heroizmUzyty": "Kości Heroizmu: {ile} (+{sukcesy} sukcesów)",
+      "koscHeroizmu": "Kość Heroizmu",
+      "heroizmOpis": "Wydaj Kość Heroizmu: dodaje sukcesy równe Woli.",
+      "zuzyteStany": "Zużyte znaczniki",
+      "penetracja": "penetracja Pancerza",
+      "miejsce": "Miejsce trafienia",
+      "zaciecie": "Broń palna się zacięła (mniej niż 3 sukcesy): potrzebne dodatkowe przeładowanie.",
+      "amunicja": "Pozostała amunicja",
+      "brakCelu": "Brak celu. Zaznacz cel (T) przed atakiem, aby rozstrzygnąć obronę i obrażenia.",
+      "czekaNaObrone": "Czeka na reakcję obrońcy…",
+      "trafienie": "Trafienie",
+      "chybienie": "Chybienie",
+      "konwersja": "u Oszołomionego jako Fizyczne",
+      "zadajObrazenia": "Zadaj obrażenia",
+      "obrazeniaZadane": "Obrażenia zadane",
+      "nalozStan": "Nałóż: {stan}",
+      "wylecz": "Wylecz {ile} Fizycznych",
+      "wyleczono": "Wyleczono"
+    },
+
+    "Reakcja": {
+      "obrona": "Obrona",
+      "obronaOpis": "Obrona bez reakcji (Obrona + Zasłona, jeśli użyta).",
+      "unik": "Unik",
+      "unikOpis": "Reakcja: Obrona + Unik. Zużywa Reakcję.",
+      "parowanie": "Parowanie",
+      "parowanieOpis": "Reakcja: Obrona + Parowanie. Zużywa Reakcję.",
+      "brak": "Bez obrony",
+      "brakOpis": "Obrońca się nie broni (np. Nieprzytomny lub Sparaliżowany): atak trafia automatycznie."
+    },
+
+    "Atak": {
+      "tytul": "Atak",
+      "bezCeluUwaga": "Nie zaznaczono celu. Karta pokaże tylko sukcesy.",
+      "wskazowka": "Zaznacz cel (klawisz T na tokenie) i kliknij Atak. W oknie zaznacz modyfikatory sytuacyjne. Obrońca odpowiada przyciskiem na karcie czatu."
+    },
+    "Walka": {
+      "modAtaku": "Modyfikator Ataku",
+      "celowanie": "Celowanie",
+      "dodajCelowanie": "Dodaj Celowanie (akcja)",
+      "oznaczenie": "Oznaczenie",
+      "oznaczenieOpis": "Po ataku zostaje 1 poziom Celowania zamiast zerowania.",
+      "polFlanka": "Pół flanka",
+      "flanka": "Flanka",
+      "kosci": "kości",
+      "obrazen": "obrażenia",
+      "szarza": "Szarża",
+      "szarzaOpis": "+1 kość za każde 2 m (min. 4 m ruchu)",
+      "dystans": "Dystans",
+      "dystansOpis": "−1 kość za każde pełne 20 m",
+      "przeszkoda": "Przeszkoda",
+      "ciemnosc": "Ciemność",
+      "plaz": "Płaz",
+      "plazOpis": "obrażenia Obuchowe",
+      "drugaBron": "Druga broń",
+      "drugaBronOpis": "−3 ciężka, −2 lekka, −1 Krótka",
+      "improwizowana": "Broń improwizowana",
+      "pieszo": "Kawaleryjska walcząc pieszo",
+      "sasiedniePole": "Drzewcowa: cel na sąsiednim polu",
+      "oburacz": "Oburącz (Półtoraręczna)",
+      "oburaczOpis": "+1 obrażenie",
+      "szermierczaOpis": "tylko gdy nie używasz innej broni ani tarczy",
+      "uraza": "Uraza: cel inny niż źródło"
+    },
+
+    "Bron": {
+      "nazwa": "Broń",
+      "lista": "Broń",
+      "bezBroni": "Atak bez broni",
+      "bezBroniObrazenia": "Obuchowe = Przebicie",
+      "kategoria": "Kategoria",
+      "lekka": "Lekka", "ciezka": "Ciężka", "dystansowa": "Dystansowa",
+      "atrybut": "Atrybut",
+      "umiejetnosc": "Umiejętność",
+      "samAtrybut": "— sam atrybut —",
+      "obrazenia": "Obrażenia",
+      "typ": "Typ obrażeń",
+      "drugiTyp": "Drugi typ obrażeń",
+      "drugieObrazenia": "Drugie obrażenia",
+      "zasieg": "Zasięg",
+      "amunicja": "Amunicja",
+      "amunicjaOpis": "Każdy atak odejmuje 1. Zostaw 0, jeśli broń nie używa amunicji.",
+      "modStaly": "Stały modyfikator",
+      "progStanu": "Próg stanu",
+      "progStanuOpis": "Od ilu obrażeń Obuchowa/Sieczna wywołuje stan. 0 = domyślnie 4.",
+      "rodzaje": "Rodzaje broni",
+      "bezParowania": "przeciwnik nie może Parować",
+      "modyfikatory": "Warunkowe modyfikatory ataku",
+      "modyfikatorOpis": "Kiedy działa (np. „przeciw opancerzonym”)",
+      "reakcje": "Reakcje broni"
+    },
+    "Rodzaj": {
+      "drzewcowa": "Drzewcowa", "dwureczna": "Dwuręczna", "dystansowa": "Dystansowa", "kawaleryjska": "Kawaleryjska",
+      "kolna": "Kolna", "krotka": "Krótka", "miotana": "Miotana", "obuchowa": "Obuchowa", "palna": "Palna",
+      "poltorareczna": "Półtoraręczna", "rzemieniowa": "Rzemieniowa", "sieczna": "Sieczna", "szermiercza": "Szermiercza",
+      "uniwersalna": "Uniwersalna"
+    },
+    "Obrazenia": {
+      "fizyczne": "Fizyczne", "obuchowe": "Obuchowe", "podpalenie": "Podpalenie", "krwawienie": "Krwawienie", "zatrucie": "Zatrucie"
+    },
+    "Cialo": {
+      "glowa": "Głowa", "tulow": "Tułów", "prawaReka": "Prawa ręka", "lewaReka": "Lewa ręka", "prawaNoga": "Prawa noga", "lewaNoga": "Lewa noga"
+    },
+
+    "Akcje": {
+      "nazwa": "Akcje",
+      "tura": "Tura",
+      "akcje": "Akcje",
+      "reakcje": "Reakcje",
+      "uzyj": "Użyj",
+      "uzyjAkcji": "Użyj Akcji",
+      "uzyjReakcji": "Użyj Reakcji",
+      "nowaTura": "Nowa tura",
+      "przygotowanie": "Przygotowanie",
+      "przygotowanieOpis": "Zamienia Akcję na Reakcję."
+    },
+    "Inicjatywa": {
+      "nazwa": "Inicjatywa",
+      "bonus": "Bonus do inicjatywy",
+      "opis": "Rzut inicjatywy: (Intuicja)k6 + bonus. Dodaje postać do walki."
+    },
+    "Heroizm": {
+      "nazwa": "Heroizm",
+      "kosci": "Kości Heroizmu",
+      "wskazowka": "Maksymalnie tyle, ile Woli. Wydajesz je przyciskiem na karcie testu w czacie."
+    },
+    "Zdrowie": {
+      "nazwa": "Zdrowie",
+      "opis": "Zdrowie = Krzepa² + 9 (człowiek) + bonusy − obrażenia Fizyczne i Obuchowe.",
+      "magia": "Wyleczone magicznie",
+      "sposobNazwa": "Sposób naliczania Zdrowia",
+      "sposob": {
+        "czlowiek": "Człowiek (9)",
+        "bestia": "Bestia (0)",
+        "czlowiekSowa": "Człowiek Sowa (9 + Siła + Wola)",
+        "bestiaSowa": "Bestia Sowa (Siła + Wola)"
+      },
+      "bonusAtrybut": "Bonus do Zdrowia z atrybutu",
+      "bonusy": "Bonusy do Zdrowia",
+      "mutacje1": "Mutacje −1",
+      "mutacje2": "Mutacje −2",
+      "reset": "Reset Zdrowia"
+    },
+    "Odpoczynek": {
+      "tytul": "Odpoczynek",
+      "opis": "Kasuje obrażenia Obuchowe i rzuca test Krzepy. Każdy sukces może wyleczyć 1 obrażenie Fizyczne (założenie do potwierdzenia z autorem)."
+    },
+    "Zatrucie": {
+      "nazwa": "Zatrucie",
+      "bonusy": "Bonusy do Wytrzymałości"
+    },
+    "Ruch": {
+      "nazwa": "Prędkość",
+      "podstawowy": "Podstawowy (3 m)",
+      "sposob": "Sposób naliczania",
+      "bonusAtrybut": "Bonus z atrybutu"
+    },
+    "Ciezar": {
+      "nazwa": "Ciężar",
+      "max": "Udźwig",
+      "wlasny": "Ciężar własny"
+    },
+    "Obrona": {
+      "nazwa": "Obrona",
+      "wskazowka": "Obrona = Zręczność + Intuicja + Obrona pancerzy. Na ataki odpowiadasz przyciskami na karcie ataku w czacie."
+    },
+    "Zaslona": {
+      "nazwa": "Zasłona",
+      "opis": "Akcja: do początku następnej tury Zasłona dodaje się do Obrony.",
+      "uzyta": "Zasłona użyta (wlicza się do Obrony)"
+    },
+    "Unik": { "atrybut": "Atrybut Uniku" },
+    "Pancerz": {
+      "nazwa": "Pancerz",
+      "lista": "Pancerze",
+      "zalozony": "Założony"
+    },
+    "Tarcza": {
+      "lista": "Tarcze",
+      "uzywana": "W użyciu"
+    },
+    "Splendor": {
+      "nazwa": "Splendor",
+      "bazowy": "Splendor własny",
+      "razem": "Razem z ubiorem i ozdobami"
+    },
+    "Sakiewka": { "nazwa": "Sakiewka", "gryfy": "Gryfy", "grosze": "Grosze" },
+    "Przedmiot": {
+      "miejsce": "Miejsce",
+      "ilosc": "Ilość",
+      "podreczny": "Przedmioty podręczne",
+      "schowek": "Schowek (bez ciężaru)",
+      "ubior": "Ubiór",
+      "ozdoba": "Ozdoby"
+    },
+    "Cecha": {
+      "rodzaj": "Rodzaj",
+      "plemienna": "Cechy plemienne",
+      "pozytywna": "Cechy pozytywne",
+      "negatywna": "Cechy negatywne",
+      "uzytkowa": "Zdolności użytkowe",
+      "bojowa": "Zdolności bojowe"
+    },
+    "Archetyp": {
+      "tytul": "Archetyp i Typ",
+      "wskazowka": "Wpisz archetyp i typ z poziomami. Pełne dane archetypów dojdą w kolejnym etapie.",
+      "archetyp": "Archetyp",
+      "typ": "Typ",
+      "notatki": "Zdolności z poziomów, notatki…"
+    },
+    "PD": {
+      "dostepne": "Punkty Doświadczenia",
+      "poziom": "Poziom Doświadczenia",
+      "poziomOpis": "1 poziom za każde pełne 50 PD powyżej 250",
+      "start": "PD na start",
+      "negatywne": "PD z cech negatywnych",
+      "bonus": "PD ze zmarłej postaci (½ zdobytego)",
+      "zdobyte": "Zdobyte doświadczenie",
+      "wydane": "Wydane doświadczenie",
+      "zaCo": "Za co (np. sesja, zadanie)",
+      "naCo": "Na co (np. umiejętność, zdolność)",
+      "szczegoly": "Szczegóły"
+    },
+
+    "Stan": {
+      "inspiracja": { "nazwa": "Inspiracja", "opis": "+2 kostki do następnego testu. Do 3 znaczników, każdy do osobnego testu." },
+      "krwawienie": { "nazwa": "Krwawienie", "opis": "1 pkt obrażeń na końcu każdej z 3 kolejnych tur. Zatamowanie: test Medycyny (TR 2, +1 za każde kolejne krwawienie, maks. 3 nałożenia)." },
+      "nieprzytomnosc": { "nazwa": "Nieprzytomność", "opis": "Postać jest wyłączona z gry; każdy atak przeciw niej automatycznie trafia." },
+      "odsloniecie": { "nazwa": "Odsłonięcie", "opis": "Działa jak znacznik Celowania, ale zużywa go pierwszy atak dowolnej postaci. Do 3 nałożeń, wlicza się do limitu Celowania." },
+      "osaczenie": { "nazwa": "Osaczenie", "opis": "Gdy przy postaci stoi co najmniej 4 przeciwników: −2 do Obrony." },
+      "oslabienie": { "nazwa": "Osłabienie", "opis": "−2 kostki do następnego testu; przy teście zdejmuje się jeden znacznik. Do 3 znaczników." },
+      "oszolomienie": { "nazwa": "Oszołomienie", "opis": "W swojej turze postać może wykonać tylko jedną akcję zamiast dwóch. Obrażenia Obuchowe zamieniają się w Fizyczne." },
+      "oslepienie": { "nazwa": "Oślepienie", "opis": "−2 kostki do testów fizycznych, Percepcji, Ataku i Obrony (Obrona nie spada poniżej 2)." },
+      "paraliz": { "nazwa": "Paraliż", "opis": "Postać nie może wykonać żadnych akcji ani reakcji." },
+      "podpalenie": { "nazwa": "Podpalenie", "opis": "Na końcu tury nieuniknione obrażenia Fizyczne równe poziomowi Podpalenia; poziom rośnie o 1 co turę, akcja Interakcji zmniejsza go o 3." },
+      "powalenie": { "nazwa": "Powalenie", "opis": "Postać leży: −2 kostki do Obrony i testów fizycznych, ruch do 1 m. Wstanie wymaga akcji Ruchu." },
+      "przerazenie": { "nazwa": "Przerażenie", "opis": "Na początku tury postać ucieka w linii prostej od źródła (Bieganie). Kończy się po oddaleniu o 10 m lub Wyzwoleniu (Hart, TR 3)." },
+      "rozkojarzenie": { "nazwa": "Rozkojarzenie", "opis": "−2 kostki do testów opartych na atrybutach Psychicznych (Charyzma, Intelekt, Intuicja, Wola)." },
+      "rozproszenie": { "nazwa": "Rozproszenie", "opis": "Przy następnym ataku przeciw niej postać jest traktowana jak Zaskoczona." },
+      "szal": { "nazwa": "Szał", "opis": "+2 kostki do Ataku, odporność na Przerażenie. Na początku tury postać musi atakować; kończy się, gdy nie zaatakuje, lub po Wyzwoleniu (Hart, TR 3)." },
+      "unieruchomienie": { "nazwa": "Unieruchomienie", "opis": "−1 kostka do testów fizycznych i Obrony za nałożenie, brak ruchu. Do 3 nałożeń; wyrwanie się wymaga reakcji Wyzwolenia." },
+      "uraza": { "nazwa": "Uraza", "opis": "−2 kostki do ataków przeciw celom innym niż źródło Urazy." },
+      "zaskoczenie": { "nazwa": "Zaskoczenie", "opis": "Postać nie może wykonać reakcji Obronnej; bez wolnej reakcji ataki przeciw niej zadają +1 obrażenie." },
+      "zmrozenie": { "nazwa": "Zmrożenie", "opis": "−1 kostka do Obrony i −1 m ruchu za nałożenie. Do 3 nałożeń; akcja Interakcji usuwa wszystkie." },
+      "zmeczenie": { "nazwa": "Zmęczenie", "opis": "−1 kostka do wszystkich testów, w tym Obrony, za punkt. Maks. 5 punktów – przy 5 postać traci przytomność." },
+      "martwy": { "nazwa": "Martwy" }
+    },
+
+    "Czat": {
+      "nowaTura": "{nazwa} rozpoczyna nową turę ({akcje} Akcje, 1 Reakcja).",
+      "przygotowanie": "{nazwa} używa Przygotowania (Akcja → Reakcja).",
+      "zaslona": "{nazwa} używa Zasłony (+{wartosc} do Obrony do początku następnej tury).",
+      "celowanie": "{nazwa} celuje (Celowanie {poziom}).",
+      "otrzymal": "{nazwa} otrzymuje {opis}",
+      "tracePrzytomnosc": "{nazwa} traci przytomność!",
+      "bezObrony": "{nazwa} nie broni się.",
+      "resetZdrowia": "{nazwa}: reset Zdrowia.",
+      "resetModyfikatorow": "{nazwa}: reset modyfikatorów."
+    },
+    "Uwaga": {
+      "brakMG": "Ta akcja wymaga zalogowanego MG.",
+      "brakHeroizmu": "Brak Kości Heroizmu.",
+      "brakUprawnien": "Nie masz uprawnień do tej postaci.",
+      "juzObroniony": "Ten cel już się obronił.",
+      "zaskoczonyBezReakcji": "Zaskoczona postać nie może użyć reakcji obronnej."
+    },
+    "Ustawienia": {
+      "trybObrony": "Tryb Obrony",
+      "trybObronyOpis": "Rzut sporny: obrońca rzuca pulą Obrony (+ reakcja), trafienie gdy atak ma więcej sukcesów. Stały próg: Obrona to liczba, trafienie gdy sukcesy ataku ją przewyższą.",
+      "trybSporny": "Rzut sporny (jak w Roll20)",
+      "trybProg": "Stały próg",
+      "krytycznySukces": "Krytyczny sukces",
+      "krytycznySukcesOpis": "Opcjonalna zasada: sukces na wszystkich kościach jest krytycznym sukcesem.",
+      "stanyNaKoniecTury": "Obrażenia ze stanów na koniec tury",
+      "stanyNaKoniecTuryOpis": "Krwawienie i Podpalenie zadają obrażenia automatycznie na koniec tury uczestnika walki."
+    }
+  }
+}

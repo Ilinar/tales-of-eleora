@@ -1,0 +1,111 @@
+<div class="eleora-karta rodzaj-{{karta.rodzaj}}">
+  <header>
+    {{#if karta.img}}<img src="{{karta.img}}" alt="">{{/if}}
+    <div>
+      <h3>{{karta.tytul}}</h3>
+      {{#if karta.podtytul}}<p class="podtytul">{{karta.podtytul}}</p>{{/if}}
+    </div>
+  </header>
+
+  {{#unless trybProg}}
+  <div class="kosci">
+    {{#each kosci}}<span class="kosc {{#if sukces}}sukces{{/if}}">{{w}}</span>{{else}}<span class="brak">{{localize "EL.Karta.brakKosci"}}</span>{{/each}}
+  </div>
+  {{/unless}}
+
+  <div class="wynik">
+    {{#if trybProg}}
+      <span class="liczba">{{ocena.sukcesy}}</span> <span>{{localize "EL.Karta.progObrony"}}</span>
+    {{else}}
+      <span class="liczba">{{ocena.sukcesy}}</span> <span>{{localize "EL.Karta.sukcesy"}}</span>
+      {{#if pokazTrudnosc}}
+        <span class="trudnosc">/ {{localize "EL.Test.trudnosc"}} {{ocena.trudnosc}}</span>
+        {{#if ocena.zdany}}<span class="znacznik zdany">{{localize "EL.Karta.zdany"}}</span>{{else}}<span class="znacznik oblany">{{localize "EL.Karta.oblany"}}</span>{{/if}}
+        {{#if ocena.zdany}}<span class="przebicie">{{localize "EL.Przebicie"}}: {{ocena.przebicie}}</span>{{/if}}
+      {{/if}}
+    {{/if}}
+    {{#unless trybProg}}
+      {{#if ocena.krytycznaPorazka}}<div class="kryt porazka">{{localize "EL.Karta.krytycznaPorazka"}}</div>{{/if}}
+      {{#if ocena.krytycznySukces}}<div class="kryt sukces">{{localize "EL.Karta.krytycznySukces"}}</div>{{/if}}
+    {{/unless}}
+    {{#if karta.dodatkowe}}<div class="dodatkowe">{{localize "EL.Karta.heroizmUzyty" ile=karta.heroizm sukcesy=karta.dodatkowe}}</div>{{/if}}
+  </div>
+
+  <details class="zrodla">
+    <summary>{{localize "EL.Test.pula"}}: {{ocena.kosci}} k6{{#if trybProg}} ({{localize "EL.Karta.bezRzutu"}}){{/if}}</summary>
+    <ul>{{#each karta.wiersze}}<li><span>{{nazwa}}</span><span>{{#if (gt wartosc 0)}}+{{/if}}{{wartosc}}</span></li>{{/each}}</ul>
+    {{#if karta.zuzyte.length}}<p class="zuzyte">{{localize "EL.Karta.zuzyteStany"}}: {{karta.zuzyteNazwy}}</p>{{/if}}
+  </details>
+
+  {{#if atak}}
+  <div class="bron">
+    <p><strong>{{atak.bron.nazwa}}</strong> · {{atak.bron.obrazenia}}{{#if atak.efekty.premiaBroni}}+{{atak.efekty.premiaBroni}}{{/if}} {{atak.typNazwa}}
+      {{#if atak.bron.drugiTyp}} + {{atak.bron.drugieObrazenia}} {{localize (concat "EL.Obrazenia." atak.bron.drugiTyp)}}{{/if}}
+      {{#if atak.bron.penetracja}} · {{localize "EL.Karta.penetracja"}} {{atak.bron.penetracja}}{{/if}}</p>
+    {{#if atak.rodzajeNazwy}}<p class="rodzaje">{{atak.rodzajeNazwy}}</p>{{/if}}
+    {{#if atak.miejsceNazwa}}<p>{{localize "EL.Karta.miejsce"}}: <strong>{{atak.miejsce}} · {{atak.miejsceNazwa}}</strong></p>{{/if}}
+    {{#if atak.zaciecie}}<p class="ostrzezenie">{{localize "EL.Karta.zaciecie"}}</p>{{/if}}
+    {{#if atak.amunicja}}<p>{{localize "EL.Karta.amunicja"}}: {{atak.amunicja}}</p>{{/if}}
+  </div>
+
+  <ol class="cele">
+    {{#each atak.cele}}
+    <li class="cel">
+      <div class="cel-naglowek">
+        <img src="{{img}}" alt="" data-akcja="cel" data-token="{{token}}">
+        <strong>{{nazwa}}</strong>
+        {{#if obrona}}<span class="obrona-info">{{reakcjaNazwa}}: {{obrona.sukcesy}}</span>{{/if}}
+      </div>
+
+      {{#unless obrona}}
+      <div class="przyciski" data-wlasciciel="{{aktor}}">
+        <button type="button" data-akcja="obrona" data-cel="{{i}}" data-reakcja="obrona" data-tooltip="EL.Reakcja.obronaOpis">{{localize "EL.Reakcja.obrona"}}</button>
+        <button type="button" data-akcja="obrona" data-cel="{{i}}" data-reakcja="unik" data-tooltip="EL.Reakcja.unikOpis">{{localize "EL.Reakcja.unik"}}</button>
+        {{#unless bezParowania}}<button type="button" data-akcja="obrona" data-cel="{{i}}" data-reakcja="parowanie" data-tooltip="EL.Reakcja.parowanieOpis">{{localize "EL.Reakcja.parowanie"}}</button>{{/unless}}
+        <button type="button" data-akcja="obrona" data-cel="{{i}}" data-reakcja="brak" data-tooltip="EL.Reakcja.brakOpis">{{localize "EL.Reakcja.brak"}}</button>
+      </div>
+      <p class="czekam">{{localize "EL.Karta.czekaNaObrone"}}</p>
+      {{/unless}}
+
+      {{#if wynik}}
+        {{#if wynik.trafienie}}
+        <div class="trafienie">
+          <span class="znacznik zdany">{{localize "EL.Karta.trafienie"}}</span>
+          <span>{{localize "EL.Przebicie"}}: {{wynik.przebicie}}</span>
+          <ul class="obrazenia">
+            {{#each obrazeniaOpis}}
+            <li><strong>{{wynik}} {{nazwa}}</strong>
+              <span class="rozbicie">({{surowe}}{{#if redukcja}} − {{redukcja}} {{localize redukcjaNazwa}}{{/if}}{{#if konwersja}}, {{localize "EL.Karta.konwersja"}}{{/if}})</span></li>
+            {{/each}}
+          </ul>
+          <div class="przyciski" data-wlasciciel="{{aktor}}">
+            {{#if zastosowano.obrazenia}}
+              <span class="zastosowano">{{localize "EL.Karta.obrazeniaZadane"}}</span>
+            {{else}}
+              <button type="button" class="glowny" data-akcja="obrazenia" data-cel="{{i}}"><i class="fa-solid fa-heart-crack"></i> {{localize "EL.Karta.zadajObrazenia"}}</button>
+            {{/if}}
+            {{#each stanyOpis}}
+              {{#if zastosowano}}<span class="zastosowano">{{nazwa}} ✓</span>
+              {{else}}<button type="button" data-akcja="stan" data-cel="{{../i}}" data-stan="{{id}}">{{localize "EL.Karta.nalozStan" stan=nazwa}}</button>{{/if}}
+            {{/each}}
+          </div>
+        </div>
+        {{else}}
+        <div class="chybienie"><span class="znacznik oblany">{{localize "EL.Karta.chybienie"}}</span></div>
+        {{/if}}
+      {{/if}}
+    </li>
+    {{else}}
+    <li class="brak-celu">{{localize "EL.Karta.brakCelu"}}</li>
+    {{/each}}
+  </ol>
+  {{/if}}
+
+  <div class="przyciski stopka" data-wlasciciel="{{karta.aktor}}">
+    {{#unless trybProg}}<button type="button" data-akcja="heroizm" data-tooltip="EL.Karta.heroizmOpis"><i class="fa-solid fa-star"></i> {{localize "EL.Karta.koscHeroizmu"}}</button>{{/unless}}
+    {{#if karta.odpoczynek}}
+      {{#if karta.wyleczono}}<span class="zastosowano">{{localize "EL.Karta.wyleczono"}}</span>
+      {{else}}<button type="button" data-akcja="wylecz">{{localize "EL.Karta.wylecz" ile=ocena.sukcesy}}</button>{{/if}}
+    {{/if}}
+  </div>
+</div>

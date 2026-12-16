@@ -1,0 +1,38 @@
+<section class="tab-czesc zakladka-pd {{#unless widoczna}}ukryta{{/unless}}">
+  <h2 class="tytul-zakladki">{{localize "EL.Zakladka.pd"}}</h2>
+  <section class="ramka">
+    <div class="szybkie">
+      <div class="statystyka"><label>{{localize "EL.PD.dostepne"}}</label><span class="duza">{{s.pd.wartosc}} / {{s.pd.max}}</span></div>
+      <div class="statystyka"><label>{{localize "EL.PD.poziom"}}</label><span class="duza" data-tooltip="EL.PD.poziomOpis">{{s.pd.poziom}}</span></div>
+    </div>
+    <div class="mody-grup">
+      <label>{{localize "EL.PD.start"}} <input type="number" name="system.pd.start" value="{{s.pd.start}}"></label>
+      <label>{{localize "EL.PD.negatywne"}} <input type="number" name="system.pd.negatywne" value="{{s.pd.negatywne}}"></label>
+      <label>{{localize "EL.PD.bonus"}} <input type="number" name="system.pd.bonus" value="{{s.pd.bonus}}"></label>
+    </div>
+  </section>
+  <div class="dwie-kolumny">
+    <section class="ramka">
+      <h3>{{localize "EL.PD.zdobyte"}} ({{s.pd.zdobyte}}) <a class="dodaj" data-action="dodajWpis" data-sciezka="system.pd.przychody"><i class="fa-solid fa-plus"></i></a></h3>
+      {{#each s.pd.przychody}}
+      <div class="wpis-pd">
+        <input type="text" name="system.pd.przychody.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.PD.zaCo'}}">
+        <input type="number" name="system.pd.przychody.{{@index}}.wartosc" value="{{wartosc}}">
+        <a data-action="usunWpis" data-sciezka="system.pd.przychody" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+        <input class="opis" type="text" name="system.pd.przychody.{{@index}}.opis" value="{{opis}}" placeholder="{{localize 'EL.PD.szczegoly'}}">
+      </div>
+      {{/each}}
+    </section>
+    <section class="ramka">
+      <h3>{{localize "EL.PD.wydane"}} ({{s.pd.wydane}}) <a class="dodaj" data-action="dodajWpis" data-sciezka="system.pd.rozchody"><i class="fa-solid fa-plus"></i></a></h3>
+      {{#each s.pd.rozchody}}
+      <div class="wpis-pd">
+        <input type="text" name="system.pd.rozchody.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.PD.naCo'}}">
+        <input type="number" name="system.pd.rozchody.{{@index}}.wartosc" value="{{wartosc}}">
+        <a data-action="usunWpis" data-sciezka="system.pd.rozchody" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+        <input class="opis" type="text" name="system.pd.rozchody.{{@index}}.opis" value="{{opis}}" placeholder="{{localize 'EL.PD.szczegoly'}}">
+      </div>
+      {{/each}}
+    </section>
+  </div>
+</section>

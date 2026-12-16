@@ -1,0 +1,151 @@
+/**
+ * Stałe systemu Tales of Eleora. Jedno miejsce na listy atrybutów, umiejętności, stanów i rodzajów broni.
+ * Plik nie korzysta z globali Foundry, więc używają go też testy w Node.
+ * Etykiety są kluczami z lang/pl.json.
+ */
+
+export const SYSTEM_ID = "tales-of-eleora";
+
+/** Atrybuty w kolejności z karty Roll20. `grupa` decyduje, który modyfikator (Fizyczny/Psychiczny) dochodzi do puli. */
+export const ATRYBUTY = {
+  sila:      { etykieta: "EL.Atrybut.sila",      grupa: "fizyczny" },
+  zrecznosc: { etykieta: "EL.Atrybut.zrecznosc", grupa: "fizyczny" },
+  krzepa:    { etykieta: "EL.Atrybut.krzepa",    grupa: "fizyczny" },
+  wola:      { etykieta: "EL.Atrybut.wola",      grupa: "psychiczny" },
+  charyzma:  { etykieta: "EL.Atrybut.charyzma",  grupa: "psychiczny" },
+  intuicja:  { etykieta: "EL.Atrybut.intuicja",  grupa: "psychiczny" },
+  intelekt:  { etykieta: "EL.Atrybut.intelekt",  grupa: "psychiczny" }
+};
+
+/**
+ * 25 umiejętności jak na karcie Roll20 (z Obrządkami pod Charyzmą).
+ * Zmiana tej listy = zmiana danych postaci (pola w module/data/actor.mjs budują się z niej automatycznie).
+ */
+export const UMIEJETNOSCI = {
+  atletyka:     { atrybut: "sila",      etykieta: "EL.Umiejetnosc.atletyka" },
+  bronCiezka:   { atrybut: "sila",      etykieta: "EL.Umiejetnosc.bronCiezka" },
+  walkaWrecz:   { atrybut: "sila",      etykieta: "EL.Umiejetnosc.walkaWrecz" },
+  akrobatyka:   { atrybut: "zrecznosc", etykieta: "EL.Umiejetnosc.akrobatyka" },
+  kradziez:     { atrybut: "zrecznosc", etykieta: "EL.Umiejetnosc.kradziez" },
+  ukrywanie:    { atrybut: "zrecznosc", etykieta: "EL.Umiejetnosc.ukrywanie" },
+  bronLekka:    { atrybut: "zrecznosc", etykieta: "EL.Umiejetnosc.bronLekka" },
+  bieganie:     { atrybut: "krzepa",    etykieta: "EL.Umiejetnosc.bieganie" },
+  plywanie:     { atrybut: "krzepa",    etykieta: "EL.Umiejetnosc.plywanie" },
+  sterowanie:   { atrybut: "krzepa",    etykieta: "EL.Umiejetnosc.sterowanie" },
+  perswazja:    { atrybut: "charyzma",  etykieta: "EL.Umiejetnosc.perswazja" },
+  obrzadki:     { atrybut: "charyzma",  etykieta: "EL.Umiejetnosc.obrzadki" },
+  blef:         { atrybut: "charyzma",  etykieta: "EL.Umiejetnosc.blef" },
+  zastraszanie: { atrybut: "charyzma",  etykieta: "EL.Umiejetnosc.zastraszanie" },
+  handel:       { atrybut: "charyzma",  etykieta: "EL.Umiejetnosc.handel" },
+  empatia:      { atrybut: "intuicja",  etykieta: "EL.Umiejetnosc.empatia" },
+  percepcja:    { atrybut: "intuicja",  etykieta: "EL.Umiejetnosc.percepcja" },
+  wystepy:      { atrybut: "intuicja",  etykieta: "EL.Umiejetnosc.wystepy" },
+  zwierzeta:    { atrybut: "intuicja",  etykieta: "EL.Umiejetnosc.zwierzeta" },
+  alchemia:     { atrybut: "intelekt",  etykieta: "EL.Umiejetnosc.alchemia" },
+  etykieta:     { atrybut: "intelekt",  etykieta: "EL.Umiejetnosc.etykieta" },
+  wiedza:       { atrybut: "intelekt",  etykieta: "EL.Umiejetnosc.wiedza" },
+  arkana:       { atrybut: "intelekt",  etykieta: "EL.Umiejetnosc.arkana" },
+  medycyna:     { atrybut: "intelekt",  etykieta: "EL.Umiejetnosc.medycyna" },
+  natura:       { atrybut: "intelekt",  etykieta: "EL.Umiejetnosc.natura" }
+};
+
+/** Umiejętności, którymi można atakować (wybór w broni). */
+export const UMIEJETNOSCI_BOJOWE = ["bronLekka", "bronCiezka", "walkaWrecz"];
+
+/** Typy obrażeń jak na karcie Roll20. */
+export const TYPY_OBRAZEN = {
+  fizyczne:   "EL.Obrazenia.fizyczne",
+  obuchowe:   "EL.Obrazenia.obuchowe",
+  podpalenie: "EL.Obrazenia.podpalenie",
+  krwawienie: "EL.Obrazenia.krwawienie",
+  zatrucie:   "EL.Obrazenia.zatrucie"
+};
+
+/**
+ * Rodzaje (cechy) broni z karty Roll20. Pola liczbowe są używane przez automatykę:
+ * - penetracja: punkty Pancerza ignorowane przy obrażeniach Fizycznych,
+ * - stan + prog: po trafieniu za co najmniej `prog` obrażeń karta proponuje nałożenie stanu,
+ * - bezParowania: obrońca nie może Parować,
+ * - koscAtaku: domyślna premia/kara do puli ataku (do odznaczenia w oknie ataku).
+ */
+export const RODZAJE_BRONI = {
+  drzewcowa:      { etykieta: "EL.Rodzaj.drzewcowa" },
+  dwureczna:      { etykieta: "EL.Rodzaj.dwureczna" },
+  dystansowa:     { etykieta: "EL.Rodzaj.dystansowa" },
+  kawaleryjska:   { etykieta: "EL.Rodzaj.kawaleryjska" },
+  kolna:          { etykieta: "EL.Rodzaj.kolna", penetracja: 1 },
+  krotka:         { etykieta: "EL.Rodzaj.krotka" },
+  miotana:        { etykieta: "EL.Rodzaj.miotana" },
+  obuchowa:       { etykieta: "EL.Rodzaj.obuchowa", stan: "oszolomienie", prog: 4 },
+  palna:          { etykieta: "EL.Rodzaj.palna", penetracja: 2, zaciecie: 3 },
+  poltorareczna:  { etykieta: "EL.Rodzaj.poltorareczna" },
+  rzemieniowa:    { etykieta: "EL.Rodzaj.rzemieniowa", bezParowania: true },
+  sieczna:        { etykieta: "EL.Rodzaj.sieczna", stan: "krwawienie", prog: 4 },
+  szermiercza:    { etykieta: "EL.Rodzaj.szermiercza" },
+  uniwersalna:    { etykieta: "EL.Rodzaj.uniwersalna" }
+};
+
+/**
+ * Przypadłości (stany) z karty Roll20. `max` > 1 oznacza stan z poziomami.
+ * `kosci`: kara/premia do puli za poziom, `zakres`: do jakich testów (wszystkie, fizyczne, psychiczne, atak, obrona,
+ * percepcja). Opisy są w lang/pl.json (EL.Stan.<id>.opis).
+ */
+export const STANY = {
+  inspiracja:      { max: 3, ikona: "icons/svg/sun.svg", kosci: [{ zakres: "wszystkie", wartosc: 2, zuzywa: true }] },
+  krwawienie:      { max: 3, ikona: "icons/svg/blood.svg" },
+  nieprzytomnosc:  { max: 1, ikona: "icons/svg/unconscious.svg" },
+  odsloniecie:     { max: 3, ikona: "icons/svg/target.svg" },
+  osaczenie:       { max: 1, ikona: "icons/svg/net.svg", kosci: [{ zakres: "obrona", wartosc: -2 }] },
+  oslabienie:      { max: 3, ikona: "icons/svg/degen.svg", kosci: [{ zakres: "wszystkie", wartosc: -2, zuzywa: true }] },
+  oszolomienie:    { max: 1, ikona: "icons/svg/daze.svg" },
+  oslepienie:      { max: 1, ikona: "icons/svg/blind.svg", kosci: [
+    { zakres: "fizyczne", wartosc: -2 }, { zakres: "percepcja", wartosc: -2 },
+    { zakres: "atak", wartosc: -2 }, { zakres: "obrona", wartosc: -2, minimumObrony: 2 }] },
+  paraliz:         { max: 1, ikona: "icons/svg/paralysis.svg" },
+  podpalenie:      { max: 99, ikona: "icons/svg/fire.svg" },
+  powalenie:       { max: 1, ikona: "icons/svg/falling.svg", kosci: [{ zakres: "fizyczne", wartosc: -2 }, { zakres: "obrona", wartosc: -2 }] },
+  przerazenie:     { max: 1, ikona: "icons/svg/terror.svg" },
+  rozkojarzenie:   { max: 1, ikona: "icons/svg/stoned.svg", kosci: [{ zakres: "psychiczne", wartosc: -2 }] },
+  rozproszenie:    { max: 1, ikona: "icons/svg/sleep.svg" },
+  szal:            { max: 1, ikona: "icons/svg/explosion.svg", kosci: [{ zakres: "atak", wartosc: 2 }] },
+  unieruchomienie: { max: 3, ikona: "icons/svg/trap.svg", kosci: [{ zakres: "fizyczne", wartosc: -1 }, { zakres: "obrona", wartosc: -1 }] },
+  uraza:           { max: 1, ikona: "icons/svg/hazard.svg" },
+  zaskoczenie:     { max: 1, ikona: "icons/svg/mystery-man.svg" },
+  zmrozenie:       { max: 3, ikona: "icons/svg/frozen.svg", kosci: [{ zakres: "obrona", wartosc: -1 }] },
+  zmeczenie:       { max: 5, ikona: "icons/svg/downgrade.svg", kosci: [{ zakres: "wszystkie", wartosc: -1 }] }
+};
+
+/** Tabela trafionej części ciała (k6). */
+export const CZESCI_CIALA = {
+  1: "EL.Cialo.glowa", 2: "EL.Cialo.tulow", 3: "EL.Cialo.prawaReka",
+  4: "EL.Cialo.lewaReka", 5: "EL.Cialo.prawaNoga", 6: "EL.Cialo.lewaNoga"
+};
+
+/** Sposoby naliczania Zdrowia z karty Roll20 (do Krzepy² dochodzi baza). */
+export const SPOSOBY_ZDROWIA = {
+  czlowiek:     "EL.Zdrowie.sposob.czlowiek",
+  bestia:       "EL.Zdrowie.sposob.bestia",
+  czlowiekSowa: "EL.Zdrowie.sposob.czlowiekSowa",
+  bestiaSowa:   "EL.Zdrowie.sposob.bestiaSowa"
+};
+
+/** Rodzaje cech (Item „cecha”): sekcje Cechy i Zdolności z karty Roll20. */
+export const RODZAJE_CECH = {
+  plemienna:  "EL.Cecha.plemienna",
+  pozytywna:  "EL.Cecha.pozytywna",
+  negatywna:  "EL.Cecha.negatywna",
+  uzytkowa:   "EL.Cecha.uzytkowa",
+  bojowa:     "EL.Cecha.bojowa"
+};
+
+/** Miejsce przechowywania przedmiotu. Schowek nie wlicza się do ciężaru. */
+export const MIEJSCA_PRZEDMIOTU = {
+  podreczny: "EL.Przedmiot.podreczny",
+  schowek:   "EL.Przedmiot.schowek",
+  ubior:     "EL.Przedmiot.ubior",
+  ozdoba:    "EL.Przedmiot.ozdoba"
+};
+
+/** Limity ekonomii akcji. */
+export const AKCJE_NA_TURE = 2;
+export const REAKCJE_NA_TURE = 1;

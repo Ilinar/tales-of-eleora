@@ -1,0 +1,17 @@
+{
+  "name": "tales-of-eleora",
+  "private": true,
+  "type": "module",
+  "description": "System Tales of Eleora dla Foundry VTT",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "build-packs": "node tools/build-packs.mjs",
+    "deploy": "node tools/deploy-local.mjs",
+    "build": "npm run build-packs && npm run deploy"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^1.1.0",
+    "js-yaml": "^4.1.0"
+  }
+}

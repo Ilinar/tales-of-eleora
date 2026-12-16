@@ -1,0 +1,194 @@
+/**
+ * Atak → obrona (wzór WFRP4e). Atakujący zaznacza cele i rzuca; karta ataku ma przy każdym celu przyciski reakcji
+ * dla właściciela celu. Wynik obrony wraca na kartę ataku, która liczy trafienie, Przebicie i obrażenia.
+ */
+import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI } from "../config.mjs";
+import { sumaPuli } from "../rules/pule.mjs";
+import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
+import { przeprowadzTest, wierszeStanow, modGrupy } from "./testy.mjs";
+import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
+import { naCzat } from "../czat/wiadomosci.mjs";
+
+/** Dane broni zapisywane na karcie (kopia, żeby karta nie zależała od późniejszych zmian przedmiotu). */
+function daneBroni(item) {
+  if (!item) {
+    // Atak bez broni: Walka Wręcz, obrażenia Obuchowe równe Przebiciu.
+    return {
+      nazwa: game.i18n.localize("EL.Bron.bezBroni"), img: "icons/skills/melee/unarmed-punch-fist-yellow-red.webp",
+      obrazenia: 0, typ: "obuchowe", drugiTyp: "", drugieObrazenia: 0, rodzaje: [], penetracja: 0, progStanu: 0,
+      bezParowania: false, zaciecie: 0, umiejetnosc: "walkaWrecz", atrybut: "sila"
+    };
+  }
+  const s = item.system;
+  return {
+    nazwa: item.name, img: item.img, id: item.id,
+    obrazenia: s.obrazenia, typ: s.typ, drugiTyp: s.drugiTyp, drugieObrazenia: s.drugieObrazenia,
+    rodzaje: [...s.rodzaje], penetracja: s.penetracja, progStanu: s.progStanu, bezParowania: s.bezParowania,
+    zaciecie: s.rodzaje.includes("palna") ? RODZAJE_BRONI.palna.zaciecie : 0,
+    umiejetnosc: s.umiejetnosc, atrybut: s.atrybut
+  };
+}
+
+/** Wiersze puli ataku: atrybut + umiejętność + modyfikatory z karty + sytuacyjne (do zaznaczenia). */
+function wierszeAtaku(aktor, item, bron) {
+  const s = aktor.system;
+  const w = [];
+  const L = k => game.i18n.localize(k);
+  const atrybut = ATRYBUTY[bron.atrybut] ? bron.atrybut : "sila";
+  w.push({ etykieta: ATRYBUTY[atrybut].etykieta, wartosc: s.atrybuty[atrybut].pula });
+  const um = UMIEJETNOSCI[bron.umiejetnosc] ? bron.umiejetnosc : null;
+  if (um) {
+    w.push({ etykieta: UMIEJETNOSCI[um].etykieta, wartosc: s.umiejetnosci[um].poziom });
+    if (s.umiejetnosci[um].bonus) w.push({ etykieta: "EL.Test.bonusUmiejetnosci", wartosc: s.umiejetnosci[um].bonus });
+  }
+  const mg = modGrupy(aktor, atrybut);
+  if (mg.wartosc) w.push(mg);
+  if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
+  if (s.walka.modAtaku) w.push({ etykieta: "EL.Walka.modAtaku", wartosc: s.walka.modAtaku });
+  if (s.walka.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: s.walka.celowanie });
+  if (item?.system.modStaly) w.push({ etykieta: "EL.Bron.modStaly", wartosc: item.system.modStaly });
+  w.push(...wierszeStanow(aktor, ["wszystkie", "atak"]));
+
+  // Modyfikatory warunkowe broni i nazwane bonusy umiejętności.
+  for (const m of item?.system.modyfikatory ?? []) if (m.nazwa || m.wartosc) w.push({ etykieta: m.nazwa, wartosc: m.wartosc, aktywne: false });
+  for (const b of (um ? s.umiejetnosci[um].bonusy : [])) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa, wartosc: b.wartosc, aktywne: false });
+
+  // Sytuacyjne (zasady walki). `efekt` zmienia obrażenia, `premiaObrazen` dodaje do obrażeń.
+  const r = bron.rodzaje;
+  w.push(
+    { etykieta: "EL.Walka.polFlanka", wartosc: s.walka.polFlankaAtak, aktywne: false, premiaObrazen: s.walka.polFlankaObr },
+    { etykieta: "EL.Walka.flanka", wartosc: s.walka.flankaAtak, aktywne: false, premiaObrazen: s.walka.flankaObr },
+    { etykieta: "EL.Walka.szarza", wartosc: 2, aktywne: false, opis: L("EL.Walka.szarzaOpis") },
+    { etykieta: "EL.Walka.dystans", wartosc: -1, aktywne: false, opis: L("EL.Walka.dystansOpis") },
+    { etykieta: "EL.Walka.przeszkoda", wartosc: -3, aktywne: false },
+    { etykieta: "EL.Walka.ciemnosc", wartosc: -2, aktywne: false },
+    { etykieta: "EL.Walka.plaz", wartosc: -3, aktywne: false, efekt: "plaz", opis: L("EL.Walka.plazOpis") },
+    { etykieta: "EL.Walka.drugaBron", wartosc: -2, aktywne: false, opis: L("EL.Walka.drugaBronOpis") }
+  );
+  if (item?.system.improwizowana) w.push({ etykieta: "EL.Walka.improwizowana", wartosc: -2 });
+  if (r.includes("szermiercza")) w.push({ etykieta: "EL.Rodzaj.szermiercza", wartosc: 2, opis: L("EL.Walka.szermierczaOpis") });
+  if (r.includes("kawaleryjska")) w.push({ etykieta: "EL.Walka.pieszo", wartosc: -5 });
+  if (r.includes("drzewcowa")) w.push({ etykieta: "EL.Walka.sasiedniePole", wartosc: -2, aktywne: false });
+  if (r.includes("poltorareczna")) w.push({ etykieta: "EL.Walka.oburacz", wartosc: 0, aktywne: false, premiaBroni: 1, opis: L("EL.Walka.oburaczOpis") });
+  if (aktor.maStan("uraza")) w.push({ etykieta: "EL.Walka.uraza", wartosc: -2, aktywne: false });
+  return w;
+}
+
+/** Cele: zaznaczone tokeny użytkownika. */
+function zaznaczoneCele() {
+  return [...game.user.targets].map(t => ({
+    token: t.document.uuid, aktor: t.actor?.uuid, nazwa: t.name, img: t.document.texture.src,
+    obrona: null, zastosowano: {}
+  })).filter(c => c.aktor);
+}
+
+/**
+ * Atak bronią (albo bez broni, gdy `item` = null).
+ * @param {Actor} aktor
+ * @param {Item|null} item
+ */
+export async function atakuj(aktor, item = null, { szybki = false } = {}) {
+  const bron = daneBroni(item);
+  const cele = zaznaczoneCele();
+  const miejsce = await new Roll("1d6").evaluate();
+  const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0 };
+
+  const wynik = await przeprowadzTest(aktor, {
+    tytul: `${game.i18n.localize("EL.Atak.tytul")}: ${bron.nazwa}`,
+    podtytul: cele.length ? cele.map(c => c.nazwa).join(", ") : game.i18n.localize("EL.Karta.brakCelu"),
+    wiersze: wierszeAtaku(aktor, item, bron),
+    szybki, rodzaj: "atak", trudnosc: false,
+    uwaga: cele.length ? "" : game.i18n.localize("EL.Atak.bezCeluUwaga"),
+    przedRzutem: wybor => {
+      for (const w of wybor.wiersze.filter(x => x.aktywne)) {
+        if (w.efekt === "plaz") efekty.plaz = true;
+        efekty.premiaObrazen += w.premiaObrazen ?? 0;
+        efekty.premiaBroni += w.premiaBroni ?? 0;
+      }
+    },
+    dodatki: { img: bron.img, atak: { bron, efekty, cele, miejsce: miejsce.total,
+      amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null } },
+    dodatkoweRzuty: [miejsce]
+  });
+  if (!wynik) return null;
+
+  // Po ataku: Akcja, amunicja, Celowanie (z Oznaczeniem zostaje 1).
+  const zmiany = { "system.akcje.wartosc": aktor.system.akcje.wartosc - 1 };
+  const cel = aktor.system.walka.celowanie;
+  const zostaw = aktor.system.walka.oznaczenie ? Math.min(cel, 1) : 0;
+  if (cel !== zostaw) zmiany["system.walka.celowanie"] = zostaw;
+  await aktor.update(zmiany);
+  if (item && item.system.amunicja > 0) await item.update({ "system.amunicja": item.system.amunicja - 1 });
+  return wynik;
+}
+
+/* ---------- Obrona ---------- */
+
+/** Wiersze puli obrony: Obrona + Zasłona (jeśli użyta) + reakcja + mody Fizyczny i Psychiczny (jak w Roll20). */
+function wierszeObrony(aktor, reakcja) {
+  const s = aktor.system;
+  const w = [{ etykieta: "EL.Obrona.nazwa", wartosc: s.obrona.wartosc }];
+  if (s.zaslona.uzyta) w.push({ etykieta: "EL.Zaslona.nazwa", wartosc: s.zaslona.wartosc });
+  if (reakcja === "unik") w.push({ etykieta: "EL.Reakcja.unik", wartosc: s.unik.wartosc });
+  if (reakcja === "parowanie") w.push({ etykieta: "EL.Reakcja.parowanie", wartosc: s.parowanie.wartosc });
+  if (s.modyfikatory.fizyczny) w.push({ etykieta: "EL.Mod.fizyczny", wartosc: s.modyfikatory.fizyczny });
+  if (s.modyfikatory.psychiczny) w.push({ etykieta: "EL.Mod.psychiczny", wartosc: s.modyfikatory.psychiczny });
+  if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
+  w.push(...wierszeStanow(aktor, ["wszystkie", "obrona"]));
+  return w;
+}
+
+/**
+ * Obrońca reaguje na atak z karty `message` (cel nr `i`).
+ * @param {"obrona"|"unik"|"parowanie"|"brak"} reakcja   „brak” = bez obrony (np. Nieprzytomny), atak trafia
+ */
+export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
+  const karta = kartaZWiadomosci(message);
+  const cel = karta?.atak?.cele[i];
+  if (!cel) return;
+  if (cel.obrona) return ui.notifications.info(game.i18n.localize("EL.Uwaga.juzObroniony"));
+  const aktor = await fromUuid(cel.aktor);
+  if (!aktor?.isOwner) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
+
+  const zaskoczony = aktor.maStan("zaskoczenie");
+  if (zaskoczony && (reakcja === "unik" || reakcja === "parowanie")) {
+    return ui.notifications.warn(game.i18n.localize("EL.Uwaga.zaskoczonyBezReakcji"));
+  }
+  const migawka = {
+    reakcja, pancerz: aktor.system.pancerz.wartosc, odpornosc: aktor.system.odpornosc.wartosc,
+    oszolomiony: aktor.maStan("oszolomienie"), zaskoczony
+  };
+
+  let obrona;
+  if (reakcja === "brak") {
+    obrona = { ...migawka, sukcesy: 0, automatyczne: true };
+    await naCzat(game.i18n.format("EL.Czat.bezObrony", { nazwa: aktor.name }), { aktor });
+  } else {
+    const tytul = `${game.i18n.localize("EL.Reakcja." + reakcja)}: ${aktor.name}`;
+    const wiersze = wierszeObrony(aktor, reakcja);
+    const minimum = aktor.maStan("oslepienie") ? 2 : 0;
+    const tryb = game.settings.get(SYSTEM_ID, "trybObrony");
+    if (tryb === "prog") {
+      // Stały próg: bez rzutu, karta obrony pokazuje próg z rozbiciem.
+      const wybor = szybki ? bezOkna(wiersze) : await oknoTestu({ tytul, wiersze, trudnosc: false, wsparcie: false });
+      if (!wybor) return;
+      const prog = Math.max(minimum, sumaPuli(wybor.wiersze));
+      obrona = { ...migawka, sukcesy: prog };
+      const { utworzKarte } = await import("../czat/karty.mjs");
+      await utworzKarte({
+        rodzaj: "obrona", trybProg: true, aktor: aktor.uuid, img: aktor.img, tytul, podtytul: karta.atak.bron.nazwa,
+        wiersze: wybor.wiersze.filter(w => w.aktywne && w.wartosc).map(w => ({ nazwa: w.nazwa, wartosc: w.wartosc })),
+        wyniki: [], dodatkowe: prog, heroizm: 0, trudnosc: 0, krytycznySukces: false
+      }, { aktor });
+    } else {
+      const wynik = await przeprowadzTest(aktor, {
+        tytul, podtytul: karta.atak.bron.nazwa, wiersze, szybki, rodzaj: "obrona", trudnosc: false, minimum,
+        dodatki: { odpowiedz: { wiadomosc: message.id, cel: i } }
+      });
+      if (!wynik) return;
+      obrona = { ...migawka, sukcesy: wynik.ocena.sukcesy };
+    }
+    if (reakcja === "unik" || reakcja === "parowanie") await aktor.uzyjReakcji();
+  }
+  await zmienKarte(message, { typ: "obrona", cel: i, obrona });
+}

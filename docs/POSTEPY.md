@@ -1,0 +1,121 @@
+# Tales of Eleora w Foundry: postępy dla testerów
+
+Ostatnia aktualizacja: 16 grudnia 2026 · wersja 0.1.0 (etap 1a)
+
+## W skrócie
+
+Mamy pierwszą wersję systemu do gry w Foundry VTT. Zawiera kartę postaci przeniesioną z Roll20, rzuty z oknem
+modyfikatorów oraz walkę, w której obronę i obrażenia załatwia się przyciskami w czacie. Nie trzeba już liczyć
+pancerza ani Przebicia w pamięci.
+
+**Ta wersja nie była jeszcze uruchomiona w Foundry.** Zasady są sprawdzone testami automatycznymi, ale pierwsza sesja
+testowa będzie pierwszym prawdziwym uruchomieniem. Spodziewajcie się błędów, także takich, które blokują kartę albo
+przycisk. Właśnie po to są te testy.
+
+## Instalacja
+
+Instaluje tylko MG, w Foundry v13 lub v14:
+1. Na ekranie startowym Foundry otwórz **Systemy gry** i kliknij **Zainstaluj system**.
+2. Na dole okna, w polu **Adres URL manifestu**, wklej
+   `https://github.com/Ilinar/tales-of-eleora/releases/latest/download/system.json`
+3. Kliknij **Zainstaluj** i utwórz nowy świat z systemem **Tales of Eleora**.
+
+Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako aktualizację systemu.
+
+## Co już jest
+
+### Karta postaci
+- Zakładki jak na Roll20: **Postać, Bitwa, Archetyp, Ekwipunek, Doświadczenie**, a do tego „Wszystko” (cała karta
+  na jednej stronie).
+- 7 atrybutów i 25 umiejętności (z Obrządkami pod Charyzmą). Do każdej umiejętności można dopisać nazwane premie
+  sytuacyjne, np. „+1 w górach”.
+- Karta sama liczy Zdrowie, Zatrucie, Obronę, Zasłonę, Parowanie, Unik, Pancerz, Odporność, Prędkość, Ciężar, Splendor,
+  Heroizm i poziom z PD. Wzory pochodzą z karty Roll20.
+- Ekwipunek przeciąga się z kompendiów. Broń, pancerz i tarczę zakłada się przełącznikiem.
+- Sekcja „Specjalne Rzuty” mieści nietypowe rzuty postaci.
+- BN-i używają tej samej karty.
+
+### Rzuty
+- Kliknięcie umiejętności albo atrybutu otwiera **okno testu**. Widać w nim, z czego składa się pula: atrybut,
+  umiejętność, premie, modyfikatory i stany. Każdą pozycję można odznaczyć albo zmienić. Ustawiacie tam też Trudność,
+  Wsparcie i dodatkowe kości.
+- **Shift + klik** rzuca od razu, bez okna.
+- Test samego atrybutu rzuca podwójną pulą.
+- Wynik w czacie pokazuje kości, sukcesy, Przebicie oraz krytyczny sukces albo porażkę.
+- Przycisk **„Kość Heroizmu”** pod wynikiem dodaje sukcesy równe Woli i zabiera 1 Heroizm.
+
+### Walka
+1. Zaznaczacie cel (klawisz T na tokenie) i klikacie broń na zakładce Bitwa.
+2. W oknie ataku zaznaczacie okoliczności: flanka, szarża, dystans, płaz, druga broń, broń improwizowana i tak dalej.
+3. Pod wynikiem ataku właściciel celu (gracz albo MG) dostaje przyciski **Obrona, Unik, Parowanie, Bez obrony**.
+4. Po obronie w tej samej wiadomości widać trafienie albo chybienie, Przebicie, obrażenia z rozpisaniem (np. „5 − 2 Pancerz”)
+   i miejsce trafienia.
+5. Przycisk **„Zadaj obrażenia”** wpisuje obrażenia na kartę celu. Jeśli broń to wywołuje, pojawia się też
+   „Nałóż Oszołomienie” albo „Nałóż Krwawienie”.
+
+Pozostałe zasady walki:
+- Obrażenia Fizyczne zmniejsza Pancerz, a Obuchowe Odporność. Broń Kolna i Palna przebija pancerz. Obuchowe zadane
+  Oszołomionemu liczą się jako Fizyczne.
+- Gdy Zdrowie spadnie do 0, postać dostaje stan Nieprzytomność, a w czacie pojawia się wpis.
+- Akcje (2) i Reakcja (1) są widoczne na karcie i w trackerze walki. Wracają same na początku tury. System tylko
+  podświetla przekroczenie limitu, niczego nie blokuje.
+- Na karcie są przyciski Przygotowanie, Zasłona, Celowanie, Odpoczynek i Nowa tura.
+- Krwawienie i Podpalenie zadają obrażenia na koniec tury.
+
+**Ustawienia świata (dla MG):** Obrona jako rzut sporny (domyślnie, jak na Roll20) albo jako stały próg.
+Krytyczny sukces można włączyć lub wyłączyć, tak samo obrażenia ze stanów na koniec tury.
+
+### Stany
+20 stanów z karty Roll20 (Krwawienie, Oszołomienie, Zmęczenie, Inspiracja, Powalenie…), do tego znacznik „Martwy”.
+Stan nakłada się z menu tokena (prawy klik na tokenie, potem ikona stanu). **Lewy klik** na ikonie dodaje poziom,
+**prawy** go odejmuje. Kary ze stanów same wchodzą do rzutów. Inspiracja i Osłabienie zużywają się przy teście.
+
+### Kompendia
+- Broń: 37 pozycji.
+- Pancerze i tarcze: 13 pozycji.
+- Przedmioty: 36 pozycji.
+- Zasady: opisy stanów i rodzajów broni.
+
+Dane pochodzą z karty Roll20.
+
+## Jak przyjęliśmy niejasne zasady
+
+Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej, zgłoście to.
+- Odpoczynek kasuje obrażenia Obuchowe. Potem jest test Krzepy, w którym każdy sukces leczy 1 obrażenie Fizyczne.
+- Krwawienie zadaje 1 obrażenie za każdy poziom na koniec tury. Znika 3 tury po ostatnim nałożeniu.
+- Zaskoczony cel dostaje +1 do obrażeń.
+- Remis w ataku oznacza chybienie.
+
+## Co sprawdzić na pierwszej sesji
+
+- [ ] Karta: utworzenie postaci, wpisanie atrybutów, przełączanie zakładek. Czy Zdrowie i Obrona zgadzają się z Roll20?
+- [ ] Przeciągnięcie broni i pancerza z kompendium, założenie ich i sprawdzenie, czy zmienia się Pancerz i Obrona.
+- [ ] Test umiejętności z Trudnością, potem Kość Heroizmu.
+- [ ] Atak na BN-a: każda obrona (Obrona, Unik, Parowanie, Bez obrony), potem „Zadaj obrażenia”.
+- [ ] To samo zrobione przez gracza, który nie jest MG, na celu, którego nie jest właścicielem. Ten przypadek wymaga,
+      żeby MG był zalogowany.
+- [ ] Oba tryby Obrony w ustawieniach.
+- [ ] Walka w trackerze: liczniki akcji, ich powrót w nowej turze, Krwawienie i Podpalenie na koniec tury.
+- [ ] Stany z poziomami w menu tokena.
+
+**Zgłaszając błąd, napiszcie:** co klikaliście, czego się spodziewaliście i co się stało. Dołączcie zrzut ekranu.
+Jeśli pojawił się czerwony komunikat albo coś się nie otwiera, naciśnijcie F12, wybierzcie zakładkę „Console”
+i zróbcie zrzut czerwonych linii.
+
+## Czego jeszcze nie ma
+
+- Atutów jako działających mechanik. Na razie można je wpisać jako Cechy z opisem.
+- Magii: Arkanów, Wiary, Dzikiej Magii i Emanacji.
+- Alchemii i okrzyków.
+- Danych archetypów i kreatora tworzenia postaci.
+- Testu spornego poza walką oraz Wsparcia z osobnym rzutem pomocnika.
+- Skryptów z Roll20 (np. portretu na żeton). Pasek Zdrowia tokena bierze dane z karty.
+
+## Plan
+
+1. **Teraz:** pierwsze testy przy stole, poprawki błędów i potwierdzenie zasad z autorem.
+2. **Dalej w etapie 1:** atuty jako mechaniki (premie do puli, zmiana typu obrażeń, dodatkowe reakcje), tabela ran
+   przy 0 Zdrowia.
+3. **Etap 2:** archetypy z poziomami, plemiona, pełniejsze cechy broni i pancerzy, tworzenie postaci.
+4. **Etap 3:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
+5. **Etap 4:** magia Wiary oraz Dzika Magia i Emanacje.

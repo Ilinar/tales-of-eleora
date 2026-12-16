@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Wersja w system.json zgodna z tagiem
+        run: |
+          VERSION=$(jq -r .version system.json)
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Wersja w system.json ($VERSION) nie zgadza się z tagiem ($GITHUB_REF_NAME)"
+            exit 1
+          fi
+
+      - name: Zależności
+        run: npm ci
+
+      - name: Testy zasad
+        run: npm test
+
+      - name: Kompendia z content/
+        run: npm run build-packs
+
+      - name: Manifest i link pobierania tego wydania
+        run: |
+          jq --arg m "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/system.json" \
+             --arg d "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/system.zip" \
+             '.manifest = $m | .download = $d' system.json > system.json.tmp
+          mv system.json.tmp system.json
+
+      - name: system.zip
+        run: |
+          rm -f packs/*/LOCK packs/*/LOG packs/*/LOG.old
+          zip -r system.zip system.json module templates styles lang packs LICENSE README.md
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          body_path: docs/WYDANIE.md
+          files: |
+            system.json
+            system.zip

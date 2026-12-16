@@ -1,0 +1,20 @@
+<div class="eleora-test">
+  <table class="zrodla">
+    <tbody>
+      {{#each wiersze}}
+      <tr>
+        <td class="cb"><input type="checkbox" name="w{{@index}}a" {{checked aktywne}}></td>
+        <td class="nazwa">{{nazwa}}{{#if opis}} <span class="opis">{{opis}}</span>{{/if}}</td>
+        <td class="wartosc"><input type="number" name="w{{@index}}v" value="{{wartosc}}" step="1"></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  <div class="pola">
+    <label>{{localize "EL.Test.dodatkoweKosci"}} <input type="number" name="dodatkowe" value="0" step="1"></label>
+    {{#if wsparcie}}<label>{{localize "EL.Test.wsparcie"}} <input type="number" name="wsparcie" value="0" min="0" step="1"></label>{{/if}}
+    {{#if trudnosc}}<label>{{localize "EL.Test.trudnosc"}} <input type="number" name="trudnosc" value="{{domyslnaTrudnosc}}" min="0" step="1"></label>{{/if}}
+  </div>
+  {{#if uwaga}}<p class="uwaga">{{uwaga}}</p>{{/if}}
+  <p class="suma">{{localize "EL.Test.pula"}}: <strong data-suma>{{suma}}</strong> k6</p>
+</div>

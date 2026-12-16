@@ -1,0 +1,121 @@
+/** Testy: umiejętności, atrybutu, Specjalne Rzuty, Odpoczynek. Wspólny przebieg: okno → rzut → karta czatu. */
+import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
+import { zrodlaTestu, zrodlaZeStanow, zakresyTestu } from "../rules/pule.mjs";
+import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
+import { rzucPula } from "./rzut.mjs";
+import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
+
+/** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
+export function modGrupy(aktor, atrybut) {
+  const grupa = ATRYBUTY[atrybut].grupa;
+  return { etykieta: `EL.Mod.${grupa}`, wartosc: aktor.system.modyfikatory[grupa] };
+}
+
+/** Wiersze stanów dla zakresów (np. ["wszystkie", "fizyczne"]). Stany zużywalne są zaznaczone. */
+export function wierszeStanow(aktor, zakresy) {
+  return zrodlaZeStanow(aktor.stany, zakresy);
+}
+
+/** Nazwane bonusy umiejętności jako nieaktywne wiersze do zaznaczenia w oknie. */
+function wierszeBonusow(aktor, umiejetnosc) {
+  return (aktor.system.umiejetnosci[umiejetnosc]?.bonusy ?? [])
+    .filter(b => b.nazwa || b.wartosc)
+    .map(b => ({ etykieta: b.nazwa || game.i18n.localize("EL.Test.bonus"), wartosc: b.wartosc, aktywne: false }));
+}
+
+/** Wiersze testu umiejętności albo samego atrybutu. */
+export function wierszeTestu(aktor, { atrybut, umiejetnosc = null }) {
+  const s = aktor.system;
+  const wiersze = zrodlaTestu({
+    atrybut: { etykieta: ATRYBUTY[atrybut].etykieta, ...s.atrybuty[atrybut] },
+    umiejetnosc: umiejetnosc ? { etykieta: UMIEJETNOSCI[umiejetnosc].etykieta, ...s.umiejetnosci[umiejetnosc] } : null,
+    modGrupy: modGrupy(aktor, atrybut),
+    globalny: s.modyfikatory.globalny
+  });
+  wiersze.push(...wierszeStanow(aktor, zakresyTestu(ATRYBUTY[atrybut].grupa, umiejetnosc)));
+  if (umiejetnosc) wiersze.push(...wierszeBonusow(aktor, umiejetnosc));
+  return wiersze;
+}
+
+/**
+ * Wspólny przebieg testu.
+ * @param {Actor} aktor
+ * @param {object} o
+ * @param {string} o.tytul
+ * @param {object[]} o.wiersze
+ * @param {boolean} [o.szybki]        Shift: bez okna
+ * @param {string} [o.rodzaj="test"]  test | atak | obrona
+ * @param {number} [o.prog=4]
+ * @param {boolean} [o.trudnosc=true] czy pytać o Trudność
+ * @param {object} [o.dodatki]        pola dopisywane do danych karty (atak, odpowiedz, odpoczynek…)
+ * @param {Function} [o.przedRzutem]  (wybor) => void|false; może zmienić wybór albo przerwać
+ * @param {object[]} [o.dodatkoweRzuty]  np. rzut miejsca trafienia
+ * @returns {Promise<{message: ChatMessage, karta: object, ocena: object, wybor: object}|null>}
+ */
+export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, szybki = false, rodzaj = "test", prog = 4,
+  trudnosc = true, minimum = 0, dodatki = {}, przedRzutem = null, dodatkoweRzuty = [], uwaga = "" }) {
+  const wybor = szybki ? bezOkna(wiersze) : await oknoTestu({ tytul, wiersze, trudnosc, uwaga, wsparcie: rodzaj !== "obrona" });
+  if (!wybor) return null;
+  if (przedRzutem && (await przedRzutem(wybor)) === false) return null;
+
+  const kosci = Math.max(minimum, wybor.kosci);
+  const { roll, wyniki } = await rzucPula(kosci, prog);
+
+  // Inspiracja i Osłabienie: zużyj jeden znacznik za test.
+  const zuzyte = wybor.wiersze.filter(w => w.aktywne && w.zuzywa && w.stan).map(w => w.stan);
+  for (const id of zuzyte) await aktor.zmienStan(id, -1);
+
+  const karta = {
+    rodzaj, aktor: aktor.uuid, img: aktor.img, tytul, podtytul,
+    wiersze: wybor.wiersze.filter(w => w.aktywne && w.wartosc).map(w => ({ nazwa: w.nazwa, wartosc: w.wartosc })),
+    wyniki, prog, trudnosc: wybor.trudnosc, dodatkowe: 0, heroizm: 0,
+    krytycznySukces: game.settings.get(SYSTEM_ID, "krytycznySukces"),
+    zuzyte, zuzyteNazwy: zuzyte.map(id => game.i18n.localize(`EL.Stan.${id}.nazwa`)).join(", "),
+    ...dodatki
+  };
+  if (minimum > wybor.kosci) karta.wiersze.push({ nazwa: game.i18n.localize("EL.Test.minimum"), wartosc: minimum - wybor.kosci });
+  const message = await utworzKarte(karta, { aktor, rolls: [roll, ...dodatkoweRzuty] });
+  return { message, karta, ocena: ocenKarte(karta), wybor };
+}
+
+export async function testUmiejetnosci(aktor, umiejetnosc, { szybki = false } = {}) {
+  const atrybut = UMIEJETNOSCI[umiejetnosc].atrybut;
+  return przeprowadzTest(aktor, {
+    tytul: game.i18n.localize(UMIEJETNOSCI[umiejetnosc].etykieta),
+    podtytul: game.i18n.localize(ATRYBUTY[atrybut].etykieta),
+    wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc }),
+    szybki
+  });
+}
+
+export async function testAtrybutu(aktor, atrybut, { szybki = false, dodatki = {} } = {}) {
+  return przeprowadzTest(aktor, {
+    tytul: game.i18n.localize(ATRYBUTY[atrybut].etykieta),
+    podtytul: game.i18n.localize("EL.Test.samAtrybut"),
+    wiersze: wierszeTestu(aktor, { atrybut }),
+    szybki, dodatki
+  });
+}
+
+/** Specjalne Rzuty z Roll20: stała liczba kości i własny próg sukcesu. Zmęczenie i stany nadal działają. */
+export async function testSpecjalny(aktor, indeks, { szybki = false } = {}) {
+  const r = aktor.system.specjalneRzuty[indeks];
+  if (!r) return null;
+  const wiersze = [{ etykieta: r.nazwa || game.i18n.localize("EL.Specjalne.rzut"), wartosc: r.kosci }];
+  if (aktor.system.modyfikatory.globalny) wiersze.push({ etykieta: "EL.Mod.globalny", wartosc: aktor.system.modyfikatory.globalny });
+  wiersze.push(...wierszeStanow(aktor, ["wszystkie"]));
+  return przeprowadzTest(aktor, {
+    tytul: r.nazwa || game.i18n.localize("EL.Specjalne.rzut"),
+    podtytul: game.i18n.format("EL.Specjalne.prog", { prog: r.prog }),
+    wiersze, szybki, prog: r.prog
+  });
+}
+
+/**
+ * Odpoczynek: kasuje Obuchowe, test Krzepy; karta pokazuje przycisk „Wylecz N Fizycznych” (N = sukcesy).
+ * Założenie do potwierdzenia z autorem: każdy sukces leczy 1 obrażenie Fizyczne.
+ */
+export async function odpoczynek(aktor) {
+  await aktor.update({ "system.zdrowie.obuchowe": 0 });
+  return testAtrybutu(aktor, "krzepa", { dodatki: { odpoczynek: true, tytul: game.i18n.localize("EL.Odpoczynek.tytul") } });
+}

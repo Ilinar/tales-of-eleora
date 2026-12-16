@@ -1,0 +1,64 @@
+<section class="tab-czesc zakladka-ekwipunek {{#unless widoczna}}ukryta{{/unless}}">
+  <h2 class="tytul-zakladki">{{localize "EL.Zakladka.ekwipunek"}}</h2>
+  <div class="dwie-kolumny">
+    <section class="ramka">
+      <h3>{{localize "EL.Sakiewka.nazwa"}}</h3>
+      <div class="mody-grup">
+        <label>{{localize "EL.Sakiewka.gryfy"}} <input type="number" name="system.sakiewka.gryfy" value="{{s.sakiewka.gryfy}}"></label>
+        <label>{{localize "EL.Sakiewka.grosze"}} <input type="number" name="system.sakiewka.grosze" value="{{s.sakiewka.grosze}}"></label>
+      </div>
+      <h3>{{localize "EL.Bron.lista"}} <a class="dodaj" data-action="itemUtworz" data-typ="bron" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+      <ul class="lista-przedmiotow">
+        {{#each bronie}}
+        <li class="draggable" data-item-id="{{item.id}}">
+          <img src="{{item.img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{item.name}}</span>
+          <span class="info">{{item.system.obrazenia}} {{typNazwa}} · {{item.system.ciezar}} kg</span>
+          <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+          <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+        </li>
+        {{/each}}
+      </ul>
+      <h3>{{localize "EL.Pancerz.lista"}} <a class="dodaj" data-action="itemUtworz" data-typ="pancerz" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+      <ul class="lista-przedmiotow">
+        {{#each pancerze}}
+        <li class="draggable {{#unless system.zalozony}}nieaktywny{{/unless}}" data-item-id="{{id}}">
+          <a data-action="itemPrzelacz" data-pole="zalozony" data-tooltip="EL.Pancerz.zalozony"><i class="fa-solid {{#if system.zalozony}}fa-shirt{{else}}fa-box{{/if}}"></i></a>
+          <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+          <span class="info">{{localize "EL.Obrona.nazwa"}} {{system.obrona}} · {{localize "EL.Pancerz.nazwa"}} {{system.pancerz}} · {{localize "EL.Odpornosc"}} {{system.odpornosc}}</span>
+          <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+        </li>
+        {{/each}}
+      </ul>
+      <h3>{{localize "EL.Tarcza.lista"}} <a class="dodaj" data-action="itemUtworz" data-typ="tarcza" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+      <ul class="lista-przedmiotow">
+        {{#each tarcze}}
+        <li class="draggable {{#unless system.uzywana}}nieaktywny{{/unless}}" data-item-id="{{id}}">
+          <a data-action="itemPrzelacz" data-pole="uzywana" data-tooltip="EL.Tarcza.uzywana"><i class="fa-solid {{#if system.uzywana}}fa-shield-halved{{else}}fa-box{{/if}}"></i></a>
+          <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+          <span class="info">{{localize "EL.Zaslona.nazwa"}} {{system.zaslona}} · {{localize "EL.Reakcja.parowanie"}} {{system.parowanie}}</span>
+          <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+        </li>
+        {{/each}}
+      </ul>
+      <p class="podsumowanie {{#if s.ciezar.przeciazony}}przekroczone{{/if}}">{{localize "EL.Ciezar.nazwa"}}: {{s.ciezar.wartosc}} / {{s.ciezar.max}} · {{localize "EL.Splendor.nazwa"}}: {{s.splendor.wartosc}}</p>
+    </section>
+
+    <section class="ramka">
+      {{#each przedmioty}}
+      <h3>{{nazwa}} <a class="dodaj" data-action="itemUtworz" data-typ="przedmiot" data-miejsce="{{klucz}}" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+      <ul class="lista-przedmiotow">
+        {{#each lista}}
+        <li class="draggable" data-item-id="{{id}}">
+          <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}{{#if (gt system.ilosc 1)}} ×{{system.ilosc}}{{/if}}</span>
+          <span class="info">{{system.ciezar}} kg{{#if system.splendor}} · {{localize "EL.Splendor.nazwa"}} {{system.splendor}}{{/if}}</span>
+          <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+          <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+        </li>
+        {{/each}}
+      </ul>
+      {{/each}}
+      <h3>{{localize "EL.Arkusz.notatki"}}</h3>
+      <textarea name="system.notatki.ekwipunek" rows="4">{{s.notatki.ekwipunek}}</textarea>
+    </section>
+  </div>
+</section>

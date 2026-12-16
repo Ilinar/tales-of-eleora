@@ -1,0 +1,19 @@
+<section class="tab-czesc zakladka-archetyp {{#unless widoczna}}ukryta{{/unless}}">
+  <h2 class="tytul-zakladki">{{localize "EL.Zakladka.archetyp"}}</h2>
+  <section class="ramka">
+    <h3>{{localize "EL.Archetyp.tytul"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.archetypy" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+    <p class="wskazowka">{{localize "EL.Archetyp.wskazowka"}}</p>
+    {{#each s.archetypy}}
+    <div class="archetyp">
+      <div class="wpis">
+        <label>{{localize "EL.Archetyp.archetyp"}} <input type="text" name="system.archetypy.{{@index}}.archetyp" value="{{archetyp}}"></label>
+        <label>{{localize "EL.Arkusz.poziom"}} <input type="number" name="system.archetypy.{{@index}}.poziom" value="{{poziom}}" min="0" max="10"></label>
+        <label>{{localize "EL.Archetyp.typ"}} <input type="text" name="system.archetypy.{{@index}}.typ" value="{{typ}}"></label>
+        <label>{{localize "EL.Arkusz.poziom"}} <input type="number" name="system.archetypy.{{@index}}.typPoziom" value="{{typPoziom}}" min="0" max="10"></label>
+        <a data-action="usunWpis" data-sciezka="system.archetypy" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+      </div>
+      <textarea name="system.archetypy.{{@index}}.notatki" rows="4" placeholder="{{localize 'EL.Archetyp.notatki'}}">{{notatki}}</textarea>
+    </div>
+    {{/each}}
+  </section>
+</section>

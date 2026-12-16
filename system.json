@@ -1,0 +1,41 @@
+{
+  "id": "tales-of-eleora",
+  "title": "Tales of Eleora",
+  "description": "System do gry fabularnej Tales of Eleora (talesofeleora.com): pule k6, sukcesy i Przebicie, atak i obrona, dwa rodzaje obrażeń, stany, akcje w turze.",
+  "version": "0.1.0",
+  "authors": [{ "name": "Ilinar" }],
+  "compatibility": { "minimum": "13", "verified": "14" },
+  "esmodules": ["module/tales-of-eleora.mjs"],
+  "styles": ["styles/eleora.css"],
+  "languages": [{ "lang": "pl", "name": "Polski", "path": "lang/pl.json" }],
+  "socket": true,
+  "initiative": "(@atrybuty.intuicja.pula)d6 + @walka.inicjatywaBonus",
+  "grid": { "distance": 1, "units": "m" },
+  "primaryTokenAttribute": "zdrowie",
+  "documentTypes": {
+    "Actor": {
+      "postac": { "htmlFields": ["opis.tekst"] },
+      "bn": { "htmlFields": ["opis.tekst"] }
+    },
+    "Item": {
+      "bron": { "htmlFields": ["opis"] },
+      "pancerz": { "htmlFields": ["opis"] },
+      "tarcza": { "htmlFields": ["opis"] },
+      "przedmiot": { "htmlFields": ["opis"] },
+      "cecha": { "htmlFields": ["opis"] }
+    }
+  },
+  "packs": [
+    { "name": "bron", "label": "Broń", "path": "packs/bron", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "pancerze", "label": "Pancerze i tarcze", "path": "packs/pancerze", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "przedmioty", "label": "Przedmioty", "path": "packs/przedmioty", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "zasady", "label": "Zasady: stany i rodzaje broni", "path": "packs/zasady", "type": "JournalEntry", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } }
+  ],
+  "packFolders": [
+    { "name": "Tales of Eleora", "sorting": "m", "packs": ["bron", "pancerze", "przedmioty", "zasady"] }
+  ],
+  "url": "https://github.com/Ilinar/tales-of-eleora",
+  "manifest": "https://github.com/Ilinar/tales-of-eleora/releases/latest/download/system.json",
+  "download": "https://github.com/Ilinar/tales-of-eleora/releases/latest/download/system.zip",
+  "license": "LICENSE"
+}

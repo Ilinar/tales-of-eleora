@@ -1,0 +1,95 @@
+<section class="tab-czesc zakladka-postac {{#unless widoczna}}ukryta{{/unless}}">
+  <h2 class="tytul-zakladki">{{localize "EL.Zakladka.postac"}}</h2>
+  <div class="dwie-kolumny">
+    <section class="ramka rysopis">
+      <h3>{{localize "EL.Arkusz.rysopis"}}</h3>
+      <label class="pole">{{localize "EL.Arkusz.plemie"}} <input type="text" name="system.opis.plemie" value="{{s.opis.plemie}}"></label>
+      <label class="pole">{{localize "EL.Arkusz.stan"}} <input type="text" name="system.opis.stan" value="{{s.opis.stan}}"></label>
+      <label class="pole">{{localize "EL.Arkusz.archetypy"}} <input type="text" name="system.opis.archetypy" value="{{s.opis.archetypy}}"></label>
+      <label class="pole">{{localize "EL.Splendor.nazwa"}}
+        <input type="number" name="system.splendor.bazowy" value="{{s.splendor.bazowy}}" data-tooltip="EL.Splendor.bazowy">
+        <span class="wyliczone" data-tooltip="EL.Splendor.razem">= {{s.splendor.wartosc}}</span></label>
+      <h4>{{localize "EL.Arkusz.opis"}}</h4>
+      <prose-mirror name="system.opis.tekst" data-document-uuid="{{aktor.uuid}}" value="{{s.opis.tekst}}" {{#unless edytowalny}}disabled{{/unless}}>{{{opisHTML}}}</prose-mirror>
+    </section>
+
+    <section class="ramka cechy">
+      <h3>{{localize "EL.Arkusz.cechyIZdolnosci"}}</h3>
+      {{#each cechy}}
+      <h4>{{nazwa}} <a class="dodaj" data-action="itemUtworz" data-typ="cecha" data-rodzaj="{{klucz}}" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+      <ul class="lista-przedmiotow">
+        {{#each lista}}
+        <li class="draggable" data-item-id="{{id}}">
+          <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+          <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+          <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+        </li>
+        {{/each}}
+      </ul>
+      {{/each}}
+    </section>
+  </div>
+
+  <section class="ramka atrybuty">
+    <h3>{{localize "EL.Arkusz.atrybutyIUmiejetnosci"}}</h3>
+    <p class="wskazowka">{{localize "EL.Arkusz.wskazowkaTestu"}}</p>
+    <div class="mody-grup">
+      <label>{{localize "EL.Mod.fizyczny"}} <input type="number" name="system.modyfikatory.fizyczny" value="{{s.modyfikatory.fizyczny}}"></label>
+      <label>{{localize "EL.Mod.psychiczny"}} <input type="number" name="system.modyfikatory.psychiczny" value="{{s.modyfikatory.psychiczny}}"></label>
+      <label>{{localize "EL.Mod.globalny"}} <input type="number" name="system.modyfikatory.globalny" value="{{s.modyfikatory.globalny}}"></label>
+    </div>
+    <div class="siatka-atrybutow">
+      {{#each atrybuty}}
+      <div class="atrybut grupa-{{grupa}}">
+        <div class="atrybut-wiersz">
+          <a class="rzut nazwa" data-action="testAtrybutu" data-klucz="{{klucz}}" data-tooltip="EL.Arkusz.testAtrybutu"><i class="fa-solid fa-dice-d6"></i> {{nazwa}}</a>
+          <input type="number" name="system.atrybuty.{{klucz}}.wartosc" value="{{wartosc}}" min="0" data-tooltip="EL.Arkusz.poziom">
+          <input class="mod" type="number" name="system.atrybuty.{{klucz}}.mod" value="{{mod}}" data-tooltip="EL.Arkusz.mod">
+          <span class="pula" data-tooltip="EL.Arkusz.pulaAtrybutu">{{pulaTestu}}k</span>
+        </div>
+        <ul class="umiejetnosci">
+          {{#each umiejetnosci}}
+          <li>
+            <details data-id="u-{{klucz}}">
+              <summary>
+                <a class="rzut" data-action="testUmiejetnosci" data-klucz="{{klucz}}"><i class="fa-solid fa-dice-d6"></i> {{nazwa}}</a>
+                <input type="number" name="system.umiejetnosci.{{klucz}}.poziom" value="{{poziom}}" min="0" data-tooltip="EL.Arkusz.poziom">
+                <input class="mod" type="number" name="system.umiejetnosci.{{klucz}}.bonus" value="{{bonus}}" data-tooltip="EL.Test.bonusUmiejetnosci">
+                <span class="pula">{{pula}}k</span>
+              </summary>
+              <div class="bonusy">
+                <p class="wskazowka">{{localize "EL.Arkusz.bonusyNazwane"}}</p>
+                {{#each bonusy}}
+                <div class="wpis">
+                  <input type="text" name="system.umiejetnosci.{{../klucz}}.bonusy.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Arkusz.nazwaBonusu'}}">
+                  <input type="number" name="system.umiejetnosci.{{../klucz}}.bonusy.{{@index}}.wartosc" value="{{wartosc}}">
+                  <a data-action="usunWpis" data-sciezka="system.umiejetnosci.{{../klucz}}.bonusy" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+                </div>
+                {{/each}}
+                <a class="dodaj" data-action="dodajWpis" data-sciezka="system.umiejetnosci.{{klucz}}.bonusy"><i class="fa-solid fa-plus"></i> {{localize "EL.Arkusz.dodajBonus"}}</a>
+              </div>
+            </details>
+          </li>
+          {{/each}}
+        </ul>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="ramka specjalne">
+    <h3>{{localize "EL.Specjalne.nazwa"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.specjalneRzuty" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+    {{#if s.specjalneRzuty.length}}
+    <div class="wpis naglowki"><span>{{localize "EL.Specjalne.nazwaRzutu"}}</span><span>{{localize "EL.Specjalne.kosci"}}</span><span>{{localize "EL.Specjalne.progSukcesu"}}</span><span></span></div>
+    {{/if}}
+    {{#each s.specjalneRzuty}}
+    <div class="wpis">
+      <input type="text" name="system.specjalneRzuty.{{@index}}.nazwa" value="{{nazwa}}">
+      <input type="number" name="system.specjalneRzuty.{{@index}}.kosci" value="{{kosci}}">
+      <input type="number" name="system.specjalneRzuty.{{@index}}.prog" value="{{prog}}" min="1" max="6">
+      <a class="rzut" data-action="testSpecjalny" data-indeks="{{@index}}"><i class="fa-solid fa-dice-d6"></i></a>
+      <a data-action="usunWpis" data-sciezka="system.specjalneRzuty" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+    {{/each}}
+  </section>
+</section>
