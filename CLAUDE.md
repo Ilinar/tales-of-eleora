@@ -4,8 +4,8 @@ Własny **system** Foundry (id `tales-of-eleora`, nie moduł) dla autorskiego RP
 Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
 
 ## Status
-- Etap 1 (etap 1a na bazie karty Roll20 + atuty, tabela ran, test sporny, Wspieranie) **zbudowany, jeszcze nie
-  testowany w Foundry**. Zakres, decyzje i założenia do potwierdzenia z autorem są w `docs/PLAN.md` (sekcje „Etap 1a”
+- Etap 1 (etap 1a na bazie karty Roll20 + atuty, tabela ran, test sporny, Wspieranie) **zbudowany i przetestowany
+  automatycznie w Foundry v14** (16.12.2026, Playwright + Edge jako MG i dwóch graczy; wersja 0.2.1 z poprawkami). Zakres, decyzje i założenia do potwierdzenia z autorem są w `docs/PLAN.md` (sekcje „Etap 1a”
   i „Dokończenie etapu 1”). Wyciąg zasad i niejasności: `docs/ZASADY-NOTATKI.md`. Instrukcja dla autora treści:
   `CONTRIBUTING.md`. Następny jest etap 2 (archetypy, plemiona, tworzenie postaci).
 - Komendy: `npm test` (testy zasad), `npm run build-packs` (content/ → packs/), `npm run deploy` (kopia do Foundry).

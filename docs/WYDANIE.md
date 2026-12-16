@@ -1,13 +1,17 @@
-Dokończenie etapu 1. Nowości od wersji 0.1.0:
-- **Atuty:** cechy i zdolności przeciągane na kartę, z efektami działającymi same (kości, premie, Akcje/Reakcje,
-  typ i redukcja obrażeń, reakcje jako przyciski). Kompendium 8 przykładowych atutów.
-- **Tabela ran:** umieranie od obrażeń Fizycznych, Krwawienie do zatamowania, karta rany w czacie.
-- **Test sporny poza walką:** z zaznaczonym celem, przeciwnik odpowiada przyciskiem „Odpowiedz”.
-- **Wspieranie:** przycisk „Wesprzyj” pod wynikiem testu, limit wspierających w ustawieniach.
-- **Bestie:** osobna karta jak blok z Księgi Bestii, Wilk w kompendium Bestiariusz.
-- Inicjatywa według podręcznika, Tura Zaskoczenia, rzut obrony z karty, poprawione przewijanie karty.
+Poprawki po pierwszych testach w Foundry v14 (wersja 0.2.0 przeszła automatyczne testy wszystkich funkcji):
+- **Czytelna karta w ciemnym motywie Foundry:** nagłówki sekcji Cech, etykieta „Opis”, imię i ikony stanów były
+  prawie niewidoczne na jasnym tle.
+- **Udźwig liczony z Siły** (plus ręczna poprawka). Nowe efekty atutów: `ciezar` (zmniejsza ciężar wyposażenia)
+  i `udzwig` (podnosi limit).
+- Karta obrony w trybie „stały próg” nie pokazuje już „Kości Heroizmu: 0”.
+- Redukcja obrażeń z atutu (np. Mocna Głowa) jest opisana na karcie jako atut, a nie jako Odporność.
+- Atak bestii nazywa się na karcie „Atak naturalny”.
+- Zgodność z Foundry v14 i v16: tryb wiadomości ustawiany nowym sposobem.
 
-**To wersja testowa.** Spodziewajcie się błędów. Co jest, co sprawdzić i jak zgłaszać błędy:
+**Uwaga przy aktualizacji:** dawne pole „Udźwig” na karcie znika; limit liczy się teraz z Siły. Jeśli ktoś miał
+wpisany inny udźwig, wpiszcie różnicę w polu poprawki obok.
+
+**To wersja testowa.** Co jest, co sprawdzić i jak zgłaszać błędy:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
 
 ## Aktualizacja

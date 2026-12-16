@@ -1,6 +1,6 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 16 grudnia 2026 · wersja 0.2.0 (etap 1: atuty, tabela ran, test sporny, Wspieranie)
+Ostatnia aktualizacja: 16 grudnia 2026 · wersja 0.2.1 (etap 1 po pierwszych testach w Foundry)
 
 ## W skrócie
 
@@ -8,9 +8,10 @@ Mamy pierwszą wersję systemu do gry w Foundry VTT. Zawiera kartę postaci prze
 modyfikatorów oraz walkę, w której obronę i obrażenia załatwia się przyciskami w czacie. Nie trzeba już liczyć
 pancerza ani Przebicia w pamięci.
 
-**Ta wersja nie była jeszcze uruchomiona w Foundry.** Zasady są sprawdzone testami automatycznymi, ale pierwsza sesja
-testowa będzie pierwszym prawdziwym uruchomieniem. Spodziewajcie się błędów, także takich, które blokują kartę albo
-przycisk. Właśnie po to są te testy.
+**Wersja 0.2.1 przeszła pierwsze testy w Foundry v14** (16 grudnia 2026): kartę, rzuty, walkę z obroną gracza
+i MG, tracker walki, tabelę ran, test sporny, Wspieranie, atuty, bestie i HUD tokena sprawdził automat sterujący
+przeglądarką jako MG i dwóch graczy. Znalezione błędy są poprawione. Nadal to wersja testowa: automat nie zastąpi
+prawdziwej sesji, więc zgłaszajcie wszystko, co działa inaczej niż przy stole.
 
 ## Instalacja
 
@@ -31,6 +32,8 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
   sytuacyjne, np. „+1 w górach”.
 - Karta sama liczy Zdrowie, Zatrucie, Obronę, Zasłonę, Parowanie, Unik, Pancerz, Odporność, Prędkość, Ciężar, Splendor,
   Heroizm i poziom z PD. Wzory pochodzą z karty Roll20.
+- **Ciężar:** udźwig to Siła (plus poprawka w polu obok i atuty). Przekroczenie jest tylko podświetlone. Atut może
+  zmniejszyć ciężar wyposażenia.
 - Ekwipunek przeciąga się z kompendiów. Broń, pancerz i tarczę zakłada się przełącznikiem.
 - Sekcja „Specjalne Rzuty” mieści nietypowe rzuty postaci.
 - Długą zakładkę przewija się w dół, a nagłówek z zakładkami zostaje na górze. W widoku „Wszystko” przewija się
