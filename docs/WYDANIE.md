@@ -1,8 +1,17 @@
-Pierwsza wersja do testów przy stole: karta postaci z Roll20, okno testu, atak z obroną i „Zadaj obrażenia” z czatu,
-stany z poziomami, liczniki akcji, kompendia broni, pancerzy i przedmiotów.
+Dokończenie etapu 1. Nowości od wersji 0.1.0:
+- **Atuty:** cechy i zdolności przeciągane na kartę, z efektami działającymi same (kości, premie, Akcje/Reakcje,
+  typ i redukcja obrażeń, reakcje jako przyciski). Kompendium 8 przykładowych atutów.
+- **Tabela ran:** umieranie od obrażeń Fizycznych, Krwawienie do zatamowania, karta rany w czacie.
+- **Test sporny poza walką:** z zaznaczonym celem, przeciwnik odpowiada przyciskiem „Odpowiedz”.
+- **Wspieranie:** przycisk „Wesprzyj” pod wynikiem testu, limit wspierających w ustawieniach.
+- **Bestie:** osobna karta jak blok z Księgi Bestii, Wilk w kompendium Bestiariusz.
+- Inicjatywa według podręcznika, Tura Zaskoczenia, rzut obrony z karty, poprawione przewijanie karty.
 
 **To wersja testowa.** Spodziewajcie się błędów. Co jest, co sprawdzić i jak zgłaszać błędy:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
+
+## Aktualizacja
+Ekran startowy Foundry → **Systemy gry** → przy Tales of Eleora kliknij **Aktualizuj**.
 
 ## Instalacja (MG, w Foundry v13 lub v14)
 1. Ekran startowy Foundry → **Systemy gry** → **Zainstaluj system**.

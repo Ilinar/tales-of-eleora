@@ -1,6 +1,6 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 16 grudnia 2026 · wersja 0.1.0 (etap 1: atuty, tabela ran, test sporny, Wspieranie)
+Ostatnia aktualizacja: 16 grudnia 2026 · wersja 0.2.0 (etap 1: atuty, tabela ran, test sporny, Wspieranie)
 
 ## W skrócie
 
