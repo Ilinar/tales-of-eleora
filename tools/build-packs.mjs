@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
 import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
-import { ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU } from "../module/config.mjs";
+import { ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW } from "../module/config.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TRESC = path.join(KORZEN, "content");
@@ -20,7 +20,7 @@ const ZRODLA = path.join(KORZEN, "build", "packs-src");
 const PAKIETY = path.join(KORZEN, "packs");
 
 /** Folder w content/ → nazwa pakietu z system.json. */
-const PAKIET_FOLDERU = { bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", zasady: "zasady", bestiariusz: "bestiariusz" };
+const PAKIET_FOLDERU = { bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", atuty: "atuty", zasady: "zasady", bestiariusz: "bestiariusz" };
 
 const liczba = { typ: "liczba" };
 const tekst = { typ: "tekst" };
@@ -40,7 +40,7 @@ const POLA = {
   pancerz: { obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst },
-  cecha: { rodzaj: wybor(RODZAJE_CECH) },
+  cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, wymagania: tekst, efekty: { typ: "efekty" } },
   dziennik: {},
   bestia: {} // pola bestii sprawdza dokumentBestii() niżej
 };
@@ -99,6 +99,7 @@ function sprawdzPole(klucz, def, wartosc) {
       if (def.pusty && wartosc === "") return "";
       if (!def.opcje.includes(wartosc)) throw new Error(`pole „${klucz}”: nieznana wartość „${wartosc}”. Dozwolone: ${def.opcje.join(", ")}`);
       return wartosc;
+    case "efekty": return sprawdzEfekty(wartosc);
     case "lista": {
       if (!Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi być listą w nawiasach [ ], np. [kolna, sieczna]`);
       const zle = wartosc.filter(v => !def.opcje.includes(v));
@@ -106,6 +107,47 @@ function sprawdzPole(klucz, def, wartosc) {
       return wartosc;
     }
   }
+}
+
+/**
+ * Efekty atutu (punkty zaczepienia, config.EFEKTY_ATUTOW). Każda pozycja listy ma jeden klucz rodzaju z celem,
+ * np. „- statystyka: pancerz” + „wartosc: 1”. Reakcja: „- reakcja: Nazwa reakcji” + „opis: …”.
+ * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, tylko statystyka), typ (typ obrażeń, tylko obrazenia),
+ * zawsze (true/false: false = do zaznaczenia w oknie rzutu).
+ */
+const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "opis"];
+function sprawdzEfekty(lista) {
+  if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
+  return lista.map((e, i) => {
+    const gdzie = `efekty, pozycja ${i + 1}`;
+    if (!e || typeof e !== "object") throw new Error(`${gdzie}: zapis musi wyglądać np. tak: „- pula: atak” i pod spodem „  wartosc: 1”`);
+    const rodzaje = Object.keys(e).filter(k => k in EFEKTY_ATUTOW);
+    if (rodzaje.length !== 1) throw new Error(`${gdzie}: podaj dokładnie jeden rodzaj efektu: ${Object.keys(EFEKTY_ATUTOW).join(", ")}`);
+    const rodzaj = rodzaje[0];
+    const zle = Object.keys(e).filter(k => k !== rodzaj && !POLA_EFEKTU.includes(k));
+    if (zle.length) throw new Error(`${gdzie}: nieznane pole „${zle[0]}”. Dozwolone: ${POLA_EFEKTU.join(", ")}`);
+    const wynik = { rodzaj, cel: "", wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "" };
+    const cele = EFEKTY_ATUTOW[rodzaj].cele;
+    if (cele) {
+      if (!cele.includes(e[rodzaj])) throw new Error(`${gdzie}: „${rodzaj}: ${e[rodzaj]}” – nieznany cel. Dozwolone: ${cele.join(", ")}`);
+      wynik.cel = e[rodzaj];
+    } else {
+      if (!e[rodzaj]) throw new Error(`${gdzie}: podaj nazwę reakcji, np. „- reakcja: Okrzyk”`);
+      wynik.nazwa = String(e[rodzaj]);
+    }
+    if (e.wartosc !== undefined) wynik.wartosc = sprawdzPole(`${gdzie}: wartosc`, liczba, e.wartosc);
+    if (e.zawsze !== undefined) wynik.zawsze = sprawdzPole(`${gdzie}: zawsze`, { typ: "tak/nie" }, e.zawsze);
+    if (e.opis !== undefined) wynik.opis = String(e.opis);
+    if (e.naPoziom !== undefined) {
+      if (rodzaj !== "statystyka") throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka”`);
+      wynik.naPoziom = sprawdzPole(`${gdzie}: naPoziom`, wybor(ATRYBUTY), e.naPoziom);
+    }
+    if (rodzaj === "obrazenia") {
+      if (e.typ === undefined) throw new Error(`${gdzie}: przy „obrazenia” podaj „typ” (${Object.keys(TYPY_OBRAZEN).join(", ")})`);
+      wynik.typ = sprawdzPole(`${gdzie}: typ`, wybor(TYPY_OBRAZEN), e.typ);
+    } else if (e.typ !== undefined) throw new Error(`${gdzie}: „typ” działa tylko przy „obrazenia”`);
+    return wynik;
+  });
 }
 
 const liczbaBestii = (klucz, v, domyslna = 0) => v === undefined || v === null ? domyslna : sprawdzPole(klucz, liczba, v);

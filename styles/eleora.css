@@ -213,3 +213,12 @@
 .eleora.arkusz-bestii .umiejetnosci-bestii summary { display: flex; justify-content: space-between; list-style: none; font-size: 0.9em; color: inherit; }
 .eleora.arkusz-bestii .umiejetnosci-bestii summary::-webkit-details-marker { display: none; }
 .eleora.arkusz-bestii .umiejetnosci-bestii .fa-star { color: var(--el-akcent); font-size: 0.75em; }
+
+/* Atuty: edytor efektów w arkuszu cechy i przełącznik na karcie. */
+.eleora .efekt-atutu { border-left: 2px solid var(--color-border-light-tertiary, #999); padding-left: 0.4rem; margin-bottom: 0.4rem; }
+.eleora .efekt-atutu .wpis { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.eleora .efekt-atutu .wpis select, .eleora .efekt-atutu .wpis input[type="text"] { flex: 1 1 8rem; }
+.eleora .efekt-atutu .wpis input[type="number"] { width: 4rem; flex: 0 0 auto; }
+.eleora .efekt-atutu textarea { width: 100%; }
+.eleora .przelacznik { opacity: 0.5; }
+.eleora .przelacznik.wlaczony { opacity: 1; }

@@ -4,6 +4,7 @@
  */
 import { ATRYBUTY, UMIEJETNOSCI, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
+import { efektyAtutow } from "../rules/atuty.mjs";
 
 const f = foundry.data.fields;
 const liczba = (initial = 0, opcje = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...opcje });
@@ -77,11 +78,12 @@ export class PostacData extends foundry.abstract.TypeDataModel {
   /** Dane do formuł (inicjatywa itp.): system aktora z wartościami wyliczonymi. */
   prepareDerivedData() {
     const przedmioty = this.parent?.items ?? [];
-    const pancerze = [], tarcze = [];
+    const pancerze = [], tarcze = [], cechy = [];
     let ciezar = 0, splendor = 0;
     for (const i of przedmioty) {
       const s = i.system;
-      if (i.type === "pancerz") { if (s.zalozony) { pancerze.push(s); ciezar += s.ciezar; } }
+      if (i.type === "cecha") cechy.push(i);
+      else if (i.type === "pancerz") { if (s.zalozony) { pancerze.push(s); ciezar += s.ciezar; } }
       else if (i.type === "tarcza") { if (s.uzywana) { tarcze.push(s); ciezar += s.ciezar; } }
       else if (i.type === "bron") ciezar += s.ciezar;
       else if (i.type === "przedmiot") {
@@ -89,7 +91,9 @@ export class PostacData extends foundry.abstract.TypeDataModel {
         if (s.miejsce === "ubior" || s.miejsce === "ozdoba") splendor += s.splendor;
       }
     }
-    this._policz({ pancerze, tarcze, ciezar, splendor });
+    // Efekty atutów zostają w danych (wyliczone), korzystają z nich testy, atak i obrona.
+    this.atuty = efektyAtutow(cechy);
+    this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty });
   }
 
   /** Wyliczenia właściwe dla typu (postać/BN albo bestia). */

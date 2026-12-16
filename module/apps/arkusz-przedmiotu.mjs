@@ -1,10 +1,29 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha (jeden szablon z sekcjami zależnymi od typu). */
-import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW } from "../config.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
 
 const opcje = (obj, f = v => v) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, game.i18n.localize(f(v))]));
+
+/** Etykieta celu efektu atutu: atrybut, umiejętność albo EL.Atut.cel.<klucz>. */
+export const etykietaCelu = cel => ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
+
+/** Wiersze efektów atutu do edycji: opcje celu zależą od rodzaju, pola dodatkowe tylko tam, gdzie mają sens. */
+function efektyDoEdycji(efekty) {
+  return efekty.map(e => {
+    const def = EFEKTY_ATUTOW[e.rodzaj] ?? EFEKTY_ATUTOW.pula;
+    return {
+      ...e,
+      opcjeCelu: def.cele ? Object.fromEntries(def.cele.map(c => [c, game.i18n.localize(etykietaCelu(c))])) : null,
+      reakcja: e.rodzaj === "reakcja",
+      maWartosc: e.rodzaj !== "reakcja" && e.rodzaj !== "obrazenia",
+      maNaPoziom: e.rodzaj === "statystyka",
+      maTyp: e.rodzaj === "obrazenia",
+      maZawsze: e.rodzaj === "pula" || e.rodzaj === "obrazenia"
+    };
+  });
+}
 
 export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
   static DEFAULT_OPTIONS = {
@@ -34,9 +53,25 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeRodzajow: opcje(RODZAJE_BRONI, v => v.etykieta),
       opcjeKategorii: { lekka: game.i18n.localize("EL.Bron.lekka"), ciezka: game.i18n.localize("EL.Bron.ciezka"), dystansowa: game.i18n.localize("EL.Bron.dystansowa") },
       opcjeCech: opcje(RODZAJE_CECH),
+      opcjeEfektow: Object.fromEntries(Object.keys(EFEKTY_ATUTOW).map(k => [k, game.i18n.localize(`EL.Atut.rodzaj.${k}`)])),
+      opcjeAtrybutowZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta) },
+      efekty: item.type === "cecha" ? efektyDoEdycji(item.system.efekty) : [],
       opcjeMiejsc: opcje(MIEJSCA_PRZEDMIOTU),
       opisHTML: await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis, { relativeTo: item, secrets: item.isOwner })
     });
+  }
+
+  /** Po zmianie rodzaju efektu jego cel może nie pasować: ustaw wtedy pierwszy dozwolony. */
+  _prepareSubmitData(event, form, formData, updateData) {
+    const dane = super._prepareSubmitData(event, form, formData, updateData);
+    const efekty = dane.system?.efekty;
+    if (efekty && typeof efekty === "object") {
+      for (const e of Object.values(efekty)) {
+        const cele = EFEKTY_ATUTOW[e?.rodzaj]?.cele;
+        if (cele && !cele.includes(e.cel)) e.cel = cele[0];
+      }
+    }
+    return dane;
   }
 
   static async #dodajWpis(ev, el) {

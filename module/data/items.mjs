@@ -70,8 +70,21 @@ export class PrzedmiotData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/**
+ * Cecha, zdolność albo atut. `efekty` to punkty zaczepienia (rules/atuty.mjs, config.EFEKTY_ATUTOW);
+ * `aktywna: false` wyłącza wszystkie efekty atutu bez usuwania go z karty.
+ */
 export class CechaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
-    return { opis: html(), rodzaj: tekst("pozytywna") };
+    return {
+      opis: html(), rodzaj: tekst("pozytywna"),
+      koszt: liczba(0), wymagania: tekst(),
+      aktywna: new f.BooleanField({ initial: true }),
+      efekty: new f.ArrayField(new f.SchemaField({
+        rodzaj: tekst("pula"), cel: tekst("atak"), wartosc: liczba(1),
+        naPoziom: tekst(), typ: tekst(), zawsze: new f.BooleanField({ initial: true }),
+        nazwa: tekst(), opis: tekst()
+      }))
+    };
   }
 }

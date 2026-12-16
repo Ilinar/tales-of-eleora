@@ -303,6 +303,34 @@
       "bojowa": "Zdolności bojowe",
       "akcja": "Akcje dodatkowe"
     },
+    "Atut": {
+      "koszt": "Koszt (PD)",
+      "wymagania": "Wymagania",
+      "aktywna": "Atut działa",
+      "aktywnaOpis": "Włącz albo wyłącz działanie atutu (efekty) bez usuwania go z karty",
+      "efekty": "Efekty atutu",
+      "efektyWskazowka": "Efekty działają automatycznie na karcie, w testach, ataku i obronie. Atut bez efektów to sam opis.",
+      "wartosc": "Wartość (kości, punkty albo liczba)",
+      "naPoziomOpis": "Mnożnik: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy)",
+      "zawsze": "zawsze",
+      "zawszeOpis": "Zaznaczone: działa zawsze. Odznaczone: pojawia się w oknie rzutu do zaznaczenia (warunkowo).",
+      "nazwaReakcji": "Nazwa reakcji",
+      "opisReakcji": "Opis reakcji (pokazuje się w czacie)",
+      "reakcje": "Reakcje z atutów",
+      "reakcjaCzat": "{nazwa} używa reakcji ({zrodlo})",
+      "rodzaj": {
+        "pula": "Kości do puli", "statystyka": "Statystyka", "limit": "Limit na turę",
+        "obrazenia": "Typ zadawanych obrażeń", "ochrona": "Mniej otrzymanych obrażeń", "reakcja": "Nowa reakcja"
+      },
+      "cel": {
+        "atak": "Atak", "obrona": "Obrona", "test": "Każdy test",
+        "pancerz": "Pancerz", "odpornosc": "Odporność", "zdrowie": "Zdrowie", "zaslona": "Zasłona", "parowanie": "Parowanie",
+        "unik": "Unik", "ruch": "Ruch", "zatrucie": "Wytrzymałość (Zatrucie)", "heroizm": "Kości Heroizmu (limit)",
+        "akcje": "Akcje", "reakcje": "Reakcje",
+        "bezBroni": "Atak bez broni", "wrecz": "Atak wręcz", "wszystkie": "Każdy atak",
+        "fizyczne": "Fizyczne", "obuchowe": "Obuchowe"
+      }
+    },
     "Archetyp": {
       "tytul": "Archetyp i Typ",
       "wskazowka": "Wpisz archetyp i typ z poziomami. Pełne dane archetypów dojdą w kolejnym etapie.",

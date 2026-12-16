@@ -16,6 +16,14 @@
         <button type="button" data-action="akcja" data-akcja="nowaTura">{{localize "EL.Akcje.nowaTura"}}</button>
         <button type="button" data-action="akcja" data-akcja="przygotowanie" data-tooltip="EL.Akcje.przygotowanieOpis">{{localize "EL.Akcje.przygotowanie"}}</button>
       </div>
+      {{#if reakcjeAtutow.length}}
+      <h4>{{localize "EL.Atut.reakcje"}}</h4>
+      <div class="przyciski">
+        {{#each reakcjeAtutow}}
+        <button type="button" data-action="akcja" data-akcja="reakcjaAtutu" data-indeks="{{@index}}" data-tooltip="{{opis}}">{{nazwa}}</button>
+        {{/each}}
+      </div>
+      {{/if}}
       <h3>{{localize "EL.Heroizm.nazwa"}}</h3>
       <div class="stat"><label>{{localize "EL.Heroizm.kosci"}}</label>
         <input type="number" name="system.heroizm.wartosc" value="{{s.heroizm.wartosc}}" min="0"> <span class="wyliczone">/ {{s.heroizm.max}}</span></div>

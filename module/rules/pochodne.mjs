@@ -2,8 +2,9 @@
  * Wartości wyliczane postaci (wzory z karty Roll20). Funkcja dopisuje pola do obiektu `system`.
  * Bez globali Foundry (testy w Node).
  */
-import { ATRYBUTY } from "../config.mjs";
+import { ATRYBUTY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { kosciInicjatywy } from "./inicjatywa.mjs";
+import { premieStatystyk, premieLimitow } from "./atuty.mjs";
 
 const n = v => Number(v) || 0;
 const suma = lista => (lista ?? []).reduce((s, x) => s + n(typeof x === "object" ? x.wartosc : x), 0);
@@ -21,7 +22,8 @@ export function bazaZdrowia(sposob, pule) {
 /**
  * @param {object} s   system aktora (dane z DataModelu)
  * @param {object} [p] przedmioty: pancerze (założone), tarcze (używane), ciezar (suma ciężaru przedmiotów
- *                     liczonych do obciążenia), splendor (suma z ubioru i ozdób)
+ *                     liczonych do obciążenia), splendor (suma z ubioru i ozdób), atuty (efekty aktywnych
+ *                     atutów z rules/atuty.efektyAtutow)
  * @returns {object}   ten sam `s` z dopisanymi wartościami
  */
 export function policzPochodne(s, p = {}) {
@@ -36,35 +38,38 @@ export function policzPochodne(s, p = {}) {
     pule[k] = a.pula;
   }
   const zAtrybutow = lista => (lista ?? []).reduce((acc, k) => acc + (pule[k] ?? 0), 0);
+  // Premie z atutów (efekty „statystyka”), np. Gruba Skóra: Pancerz +1.
+  const atut = premieStatystyk(p.atuty ?? [], pule);
+  const za = k => n(atut[k]);
 
   // Zdrowie: Krzepa² + baza + atrybuty + bonusy − mutacje. Krzepa bez Moda, jak w Roll20.
   const z = s.zdrowie;
   z.max = n(s.atrybuty.krzepa.wartosc) ** 2 + bazaZdrowia(z.sposob, pule) + zAtrybutow(z.atrybuty)
-    + suma(z.bonusy) - n(z.mutacje1) - 2 * n(z.mutacje2);
+    + suma(z.bonusy) - n(z.mutacje1) - 2 * n(z.mutacje2) + za("zdrowie");
   z.value = z.max - n(z.fizyczne) - n(z.obuchowe);
 
   // Zatrucie (Wytrzymałość): 2 × Krzepa + bonusy.
-  s.zatrucie.max = 2 * n(s.atrybuty.krzepa.wartosc) + suma(s.zatrucie.bonusy) + zAtrybutow(s.zatrucie.atrybuty);
+  s.zatrucie.max = 2 * n(s.atrybuty.krzepa.wartosc) + suma(s.zatrucie.bonusy) + zAtrybutow(s.zatrucie.atrybuty) + za("zatrucie");
 
   // Pancerz i Odporność: suma z założonych pancerzy + modyfikator ręczny.
-  s.pancerz.wartosc = pancerze.reduce((a, x) => a + n(x.pancerz), 0) + n(s.pancerz.mod);
-  s.odpornosc.wartosc = pancerze.reduce((a, x) => a + n(x.odpornosc), 0) + n(s.odpornosc.mod);
+  s.pancerz.wartosc = pancerze.reduce((a, x) => a + n(x.pancerz), 0) + n(s.pancerz.mod) + za("pancerz");
+  s.odpornosc.wartosc = pancerze.reduce((a, x) => a + n(x.odpornosc), 0) + n(s.odpornosc.mod) + za("odpornosc");
 
   // Obrona = Zręczność + Intuicja + Obrona pancerzy + mod.
-  s.obrona.wartosc = pule.zrecznosc + pule.intuicja + pancerze.reduce((a, x) => a + n(x.obrona), 0) + n(s.obrona.mod);
+  s.obrona.wartosc = pule.zrecznosc + pule.intuicja + pancerze.reduce((a, x) => a + n(x.obrona), 0) + n(s.obrona.mod) + za("obrona");
 
   // Zasłona i Parowanie: podstawa (1) + tarcze + bonusy + atrybuty + mod.
   s.zaslona.wartosc = n(s.zaslona.podstawa) + tarcze.reduce((a, x) => a + n(x.zaslona), 0)
-    + suma(s.zaslona.bonusy) + zAtrybutow(s.zaslona.atrybuty) + n(s.zaslona.mod);
+    + suma(s.zaslona.bonusy) + zAtrybutow(s.zaslona.atrybuty) + n(s.zaslona.mod) + za("zaslona");
   s.parowanie.wartosc = n(s.parowanie.podstawa) + tarcze.reduce((a, x) => a + n(x.parowanie), 0)
-    + suma(s.parowanie.bonusy) + zAtrybutow(s.parowanie.atrybuty) + n(s.parowanie.mod);
+    + suma(s.parowanie.bonusy) + zAtrybutow(s.parowanie.atrybuty) + n(s.parowanie.mod) + za("parowanie");
 
   // Unik: atrybut (domyślnie Zręczność) + bonusy + atrybuty + mod.
-  s.unik.wartosc = (pule[s.unik.atrybut] ?? 0) + suma(s.unik.bonusy) + zAtrybutow(s.unik.atrybuty) + n(s.unik.mod);
+  s.unik.wartosc = (pule[s.unik.atrybut] ?? 0) + suma(s.unik.bonusy) + zAtrybutow(s.unik.atrybuty) + n(s.unik.mod) + za("unik");
 
   // Prędkość: 3 m albo atrybut, + atrybut bonusowy + bonusy.
   const bazaRuchu = s.ruch.sposob in pule ? pule[s.ruch.sposob] : 3;
-  s.ruch.wartosc = bazaRuchu + (pule[s.ruch.atrybut] ?? 0) + suma(s.ruch.bonusy);
+  s.ruch.wartosc = bazaRuchu + (pule[s.ruch.atrybut] ?? 0) + suma(s.ruch.bonusy) + za("ruch");
 
   // Ciężar: własny + przedmioty (bez schowka).
   s.ciezar.wartosc = Math.round((n(s.ciezar.wlasny) + n(p.ciezar)) * 100) / 100;
@@ -77,7 +82,13 @@ export function policzPochodne(s, p = {}) {
   s.inicjatywa = { kosci: kosciInicjatywy(pule.intuicja) };
 
   // Heroizm: maksymalnie tyle Kości, ile wynosi Wola.
-  s.heroizm.max = pule.wola;
+  s.heroizm.max = pule.wola + za("heroizm");
+
+  // Limity ekonomii akcji na turę (atuty mogą je podnieść).
+  const limity = premieLimitow(p.atuty ?? []);
+  s.akcje ??= {}; s.reakcje ??= {};
+  s.akcje.max = AKCJE_NA_TURE + limity.akcje;
+  s.reakcje.max = REAKCJE_NA_TURE + limity.reakcje;
 
   // Doświadczenie.
   const pd = s.pd;
@@ -108,8 +119,9 @@ export function policzPochodneBestii(s, p = {}) {
   b.obrazenia = pule.sila + n(b.modObrazen);
   b.poziomUmiejetnosci = Math.max(0, pule.intelekt);
   for (const u of Object.values(s.umiejetnosci ?? {})) u.poziom = b.poziomUmiejetnosci;
-  s.akcje.max = n(b.akcje);
-  s.reakcje.max = n(b.reakcje);
+  const limity = premieLimitow(p.atuty ?? []);
+  s.akcje.max = n(b.akcje) + limity.akcje;
+  s.reakcje.max = n(b.reakcje) + limity.reakcje;
   b.dzialaniaPoziom = Math.max(1, Math.min(3, pule.intelekt));
   return s;
 }

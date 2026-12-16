@@ -35,10 +35,10 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   if (!r.trafienie) return r;
   const b = karta.atak.bron;
   const e = karta.atak.efekty ?? {};
-  const wspolne = { pancerz: o.pancerz, odpornosc: o.odpornosc, penetracja: b.penetracja, oszolomiony: o.oszolomiony };
+  const wspolne = { pancerz: o.pancerz, odpornosc: o.odpornosc, penetracja: b.penetracja, oszolomiony: o.oszolomiony, ochrona: o.ochrona };
   const glowne = policzObrazenia({
     ...wspolne,
-    typ: e.plaz ? "obuchowe" : b.typ,
+    typ: typAtaku(karta),
     bazowe: b.obrazenia + (e.premiaBroni ?? 0),
     przebicie: r.przebicie,
     premia: (e.premiaObrazen ?? 0) + (o.zaskoczony ? 1 : 0)
@@ -47,6 +47,12 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   if (b.drugiTyp && b.drugieObrazenia > 0) obrazenia.push(policzObrazenia({ ...wspolne, typ: b.drugiTyp, bazowe: b.drugieObrazenia }));
   const stany = stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu);
   return { ...r, obrazenia, stany };
+}
+
+/** Typ głównych obrażeń ataku: płaz → Obuchowe, atut (np. Tatuaż Skorpiona) → jego typ, inaczej typ broni. */
+export function typAtaku(karta) {
+  const e = karta.atak.efekty ?? {};
+  return e.plaz ? "obuchowe" : (e.typ || karta.atak.bron.typ);
 }
 
 /* ---------- Render ---------- */
@@ -66,7 +72,7 @@ function kontekst(karta) {
     ctx.atak = {
       ...karta.atak,
       miejsceNazwa: karta.atak.miejsce ? game.i18n.localize(CZESCI_CIALA[karta.atak.miejsce]) : "",
-      typNazwa: game.i18n.localize(`EL.Obrazenia.${karta.atak.efekty?.plaz ? "obuchowe" : b.typ}`),
+      typNazwa: game.i18n.localize(`EL.Obrazenia.${typAtaku(karta)}`),
       rodzajeNazwy: b.rodzaje.map(r => game.i18n.localize(`EL.Rodzaj.${r}`)).join(", "),
       zaciecie: b.zaciecie && ocena.sukcesy < b.zaciecie,
       cele: karta.atak.cele.map((cel, i) => {

@@ -8,6 +8,7 @@ import {
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, odpoczynek } from "../walka/testy.mjs";
 import { atakuj, rzutObrony } from "../walka/atak.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { reakcjeAtutow } from "../rules/atuty.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -98,6 +99,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       bn: aktor.type === "bn",
       edytowalny: this.isEditable,
       atrybuty, bronie, cechy, przedmioty, stany,
+      reakcjeAtutow: reakcjeAtutow(s.atuty ?? []),
       pancerze: typ("pancerz"), tarcze: typ("tarcza"),
       opcjeAtrybutow,
       opcjeAtrybutowZBrakiem: { "": L("EL.Brak"), ...opcjeAtrybutow },
@@ -227,6 +229,14 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "odpoczynek": return odpoczynek(a);
       case "inicjatywa": return a.rollInitiative({ createCombatants: true });
       case "atakBezBroni": return atakuj(a, null, { szybki: ev.shiftKey });
+      case "reakcjaAtutu": {
+        // Reakcja z atutu: zużywa Reakcję (śledzi, nie blokuje) i pokazuje opis w czacie.
+        const r = reakcjeAtutow(s.atuty ?? [])[Number(el.dataset.indeks)];
+        if (!r) return;
+        await a.uzyjReakcji();
+        const opis = r.opis ? `<p>${foundry.utils.escapeHTML(r.opis)}</p>` : "";
+        return naCzat(`<h3>${foundry.utils.escapeHTML(r.nazwa)}</h3><p><em>${game.i18n.format("EL.Atut.reakcjaCzat", { nazwa: a.name, zrodlo: r.zrodlo })}</em></p>${opis}`, { aktor: a });
+      }
       case "rzutObrony": return rzutObrony(a, el.dataset.reakcja, { szybki: ev.shiftKey });
       case "resetZdrowia":
         await a.update({ "system.zdrowie.fizyczne": 0, "system.zdrowie.obuchowe": 0, "system.zdrowie.magia": 0, "system.zatrucie.wartosc": 0 });

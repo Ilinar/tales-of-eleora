@@ -7,6 +7,7 @@ import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
+import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow } from "../rules/atuty.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
@@ -87,6 +88,13 @@ function wierszeAtaku(aktor, item, bron) {
   if (r.includes("drzewcowa")) w.push({ etykieta: "EL.Walka.sasiedniePole", wartosc: -2, aktywne: false });
   if (r.includes("poltorareczna")) w.push({ etykieta: "EL.Walka.oburacz", wartosc: 0, aktywne: false, premiaBroni: 1, opis: L("EL.Walka.oburaczOpis") });
   if (aktor.maStan("uraza")) w.push({ etykieta: "EL.Walka.uraza", wartosc: -2, aktywne: false });
+
+  // Atuty: kości do ataku (cel „atak”, umiejętność albo atrybut ataku) i zmiana typu obrażeń (np. Tatuaż Skorpiona).
+  const atuty = s.atuty ?? [];
+  w.push(...wierszePuliZAtutow(atuty, ["atak", atrybut, um].filter(Boolean)));
+  const bezBroni = !item && !bron.bestia;
+  const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
+  w.push(...zmianyObrazen(atuty, { bezBroni, wrecz }).map(x => ({ ...x, opis: `→ ${L(`EL.Obrazenia.${x.typ}`)}` })));
   return w;
 }
 
@@ -107,7 +115,7 @@ export async function atakuj(aktor, item = null, { szybki = false } = {}) {
   const bron = daneBroni(item, aktor);
   const cele = zaznaczoneCele();
   const miejsce = await new Roll("1d6").evaluate();
-  const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0 };
+  const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "" };
 
   const wynik = await przeprowadzTest(aktor, {
     tytul: `${game.i18n.localize("EL.Atak.tytul")}: ${bron.nazwa}`,
@@ -118,6 +126,7 @@ export async function atakuj(aktor, item = null, { szybki = false } = {}) {
     przedRzutem: wybor => {
       for (const w of wybor.wiersze.filter(x => x.aktywne)) {
         if (w.efekt === "plaz") efekty.plaz = true;
+        if (w.efekt === "typObrazen") efekty.typ = w.typ;
         efekty.premiaObrazen += w.premiaObrazen ?? 0;
         efekty.premiaBroni += w.premiaBroni ?? 0;
       }
@@ -151,6 +160,7 @@ function wierszeObrony(aktor, reakcja) {
   if (s.modyfikatory.psychiczny) w.push({ etykieta: "EL.Mod.psychiczny", wartosc: s.modyfikatory.psychiczny });
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   w.push(...wierszeStanow(aktor, ["wszystkie", "obrona"]));
+  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["obrona"]));
   return w;
 }
 
@@ -200,7 +210,8 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
   }
   const migawka = {
     reakcja, pancerz: aktor.system.pancerz.wartosc, odpornosc: aktor.system.odpornosc.wartosc,
-    oszolomiony: aktor.maStan("oszolomienie"), zaskoczony
+    oszolomiony: aktor.maStan("oszolomienie"), zaskoczony,
+    ochrona: ochronaZAtutow(aktor.system.atuty ?? [])
   };
 
   let obrona;

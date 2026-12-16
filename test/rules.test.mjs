@@ -237,3 +237,55 @@ test("inicjatywa: los remisu stały dla id, różny dla różnych id", () => {
   const ids = ["Xk3mP0aQ9rT2vB7c", "a1b2c3d4e5f6g7h8", "ZZZZZZZZZZZZZZZZ", "0000000000000001"];
   assert.equal(new Set(ids.map(losRemisu)).size, ids.length);
 });
+
+/* ---------- Atuty ---------- */
+import { efektyAtutow, wierszePuliZAtutow, premieStatystyk, premieLimitow, ochronaZAtutow, zmianyObrazen, reakcjeAtutow } from "../module/rules/atuty.mjs";
+
+const atut = (name, efekty, aktywna = true) => ({ name, system: { aktywna, efekty } });
+const efekt = (rodzaj, cel, inne = {}) => ({ rodzaj, cel, wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "", ...inne });
+
+test("atuty: efekty tylko z aktywnych atutów, z nazwą źródła", () => {
+  const e = efektyAtutow([atut("Gruba Skóra", [efekt("statystyka", "pancerz")]), atut("Wyłączony", [efekt("statystyka", "pancerz")], false)]);
+  assert.equal(e.length, 1);
+  assert.equal(e[0].zrodlo, "Gruba Skóra");
+});
+
+test("atuty: wiersze puli pasują do celów, „zawsze: false” daje wiersz odznaczony", () => {
+  const e = efektyAtutow([atut("A", [efekt("pula", "atak", { wartosc: 2 }), efekt("pula", "atletyka", { zawsze: false }), efekt("pula", "obrona")])]);
+  assert.deepEqual(wierszePuliZAtutow(e, ["atak", "sila"]).map(w => [w.wartosc, w.aktywne]), [[2, true]]);
+  assert.deepEqual(wierszePuliZAtutow(e, ["test", "sila", "atletyka"]).map(w => [w.wartosc, w.aktywne]), [[1, false]]);
+  assert.equal(wierszePuliZAtutow(e, ["obrona"]).length, 1);
+});
+
+test("atuty: statystyki z mnożnikiem atrybutu, limity, ochrona", () => {
+  const e = efektyAtutow([atut("Z Innej Gliny", [efekt("statystyka", "zdrowie", { wartosc: 2, naPoziom: "krzepa" })]),
+    atut("X", [efekt("statystyka", "pancerz"), efekt("limit", "reakcje"), efekt("ochrona", "obuchowe")])]);
+  assert.deepEqual(premieStatystyk(e, { krzepa: 3 }), { zdrowie: 6, pancerz: 1 });
+  assert.deepEqual(premieLimitow(e), { akcje: 0, reakcje: 1 });
+  assert.deepEqual(ochronaZAtutow(e), { obuchowe: 1 });
+});
+
+test("atuty: Zdrowie, Pancerz i limity akcji w wyliczeniach postaci", () => {
+  const e = efektyAtutow([atut("Z Innej Gliny", [efekt("statystyka", "zdrowie", { wartosc: 2, naPoziom: "krzepa" })]),
+    atut("Gruba Skóra", [efekt("statystyka", "pancerz")]), atut("L", [efekt("limit", "akcje")])]);
+  const s = policzPochodne(postac({ krzepa: 3 }), { atuty: e });
+  assert.equal(s.zdrowie.max, 18 + 6);
+  assert.equal(s.pancerz.wartosc, 1);
+  assert.equal(s.akcje.max, 3);
+  assert.equal(s.reakcje.max, 1);
+});
+
+test("atuty: zmiana typu obrażeń tylko dla pasującego ataku, nowe reakcje", () => {
+  const e = efektyAtutow([atut("Skorpion", [efekt("obrazenia", "bezBroni", { typ: "fizyczne", zawsze: false })]),
+    atut("Dowódca", [efekt("reakcja", "", { nazwa: "Okrzyk", opis: "x" })])]);
+  assert.equal(zmianyObrazen(e, { bezBroni: true }).length, 1);
+  assert.equal(zmianyObrazen(e, { wrecz: true }).length, 0);
+  assert.equal(zmianyObrazen(e, { bezBroni: true })[0].typ, "fizyczne");
+  assert.deepEqual(reakcjeAtutow(e), [{ nazwa: "Okrzyk", opis: "x", zrodlo: "Dowódca" }]);
+});
+
+test("obrażenia: ochrona z atutu zmniejsza tylko swój typ, nieuniknione bez redukcji", () => {
+  assert.equal(policzObrazenia({ typ: "obuchowe", bazowe: 3, odpornosc: 1, ochrona: { obuchowe: 1 } }).wynik, 1);
+  assert.equal(policzObrazenia({ typ: "fizyczne", bazowe: 3, ochrona: { obuchowe: 1 } }).wynik, 3);
+  assert.equal(policzObrazenia({ typ: "obuchowe", bazowe: 3, nieuniknione: true, ochrona: { obuchowe: 1 } }).wynik, 3);
+});

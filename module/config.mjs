@@ -159,3 +159,16 @@ export const MIEJSCA_PRZEDMIOTU = {
 /** Limity ekonomii akcji. */
 export const AKCJE_NA_TURE = 2;
 export const REAKCJE_NA_TURE = 1;
+
+/**
+ * Efekty atutów (punkty zaczepienia). Atut (Item „cecha”) ma listę efektów {rodzaj, cel, wartosc, …};
+ * logika jest w rules/atuty.mjs. `cele` to dozwolone wartości pola `cel` (reakcja: cel = nazwa reakcji).
+ */
+export const EFEKTY_ATUTOW = {
+  pula:       { cele: ["atak", "obrona", "test", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
+  statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm"] },
+  limit:      { cele: ["akcje", "reakcje"] },
+  obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },
+  ochrona:    { cele: ["fizyczne", "obuchowe"] },
+  reakcja:    { cele: null }
+};

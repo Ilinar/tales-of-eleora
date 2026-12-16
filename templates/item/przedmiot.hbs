@@ -64,7 +64,27 @@
     {{#if typ_cecha}}
     <div class="siatka-pol">
       <label>{{localize "EL.Cecha.rodzaj"}} <select name="system.rodzaj">{{selectOptions opcjeCech selected=s.rodzaj}}</select></label>
+      <label>{{localize "EL.Atut.koszt"}} <input type="number" name="system.koszt" value="{{s.koszt}}"></label>
+      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+      <label><input type="checkbox" name="system.aktywna" {{checked s.aktywna}}> {{localize "EL.Atut.aktywna"}}</label>
     </div>
+    <h4>{{localize "EL.Atut.efekty"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.efekty" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+    <p class="wskazowka">{{localize "EL.Atut.efektyWskazowka"}}</p>
+    {{#each efekty}}
+    <div class="efekt-atutu">
+      <div class="wpis">
+        <select name="system.efekty.{{@index}}.rodzaj">{{selectOptions @root.opcjeEfektow selected=rodzaj}}</select>
+        {{#if opcjeCelu}}<select name="system.efekty.{{@index}}.cel">{{selectOptions opcjeCelu selected=cel}}</select>{{/if}}
+        {{#if reakcja}}<input type="text" name="system.efekty.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Atut.nazwaReakcji'}}">{{/if}}
+        {{#if maWartosc}}<input type="number" name="system.efekty.{{@index}}.wartosc" value="{{wartosc}}" data-tooltip="EL.Atut.wartosc">{{/if}}
+        {{#if maTyp}}<select name="system.efekty.{{@index}}.typ">{{selectOptions @root.opcjeTypowZBrakiem selected=typ}}</select>{{/if}}
+        {{#if maNaPoziom}}<label data-tooltip="EL.Atut.naPoziomOpis">× <select name="system.efekty.{{@index}}.naPoziom">{{selectOptions @root.opcjeAtrybutowZBrakiem selected=naPoziom}}</select></label>{{/if}}
+        {{#if maZawsze}}<label data-tooltip="EL.Atut.zawszeOpis"><input type="checkbox" name="system.efekty.{{@index}}.zawsze" {{checked zawsze}}> {{localize "EL.Atut.zawsze"}}</label>{{/if}}
+        <a data-action="usunWpis" data-sciezka="system.efekty" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+      </div>
+      {{#if reakcja}}<textarea name="system.efekty.{{@index}}.opis" rows="2" placeholder="{{localize 'EL.Atut.opisReakcji'}}">{{opis}}</textarea>{{/if}}
+    </div>
+    {{/each}}
     {{else}}
     <div class="siatka-pol">
       <label>{{localize "EL.Ciezar.nazwa"}} <input type="number" step="0.1" name="system.ciezar" value="{{s.ciezar}}" min="0"></label>

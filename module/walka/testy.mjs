@@ -4,6 +4,7 @@ import { zrodlaTestu, zrodlaZeStanow, zakresyTestu } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
 import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
+import { wierszePuliZAtutow } from "../rules/atuty.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
 export function modGrupy(aktor, atrybut) {
@@ -34,6 +35,7 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null }) {
   });
   wiersze.push(...wierszeStanow(aktor, zakresyTestu(ATRYBUTY[atrybut].grupa, umiejetnosc)));
   if (umiejetnosc) wiersze.push(...wierszeBonusow(aktor, umiejetnosc));
+  wiersze.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", atrybut, umiejetnosc].filter(Boolean)));
   return wiersze;
 }
 
