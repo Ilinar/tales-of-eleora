@@ -13,8 +13,10 @@ export function policzSukcesy(wyniki, prog = PROG_SUKCESU) {
  * @param {number} [a.dodatkowe=0]       sukcesy spoza kości (Kość Heroizmu, automatyczne)
  * @param {number} [a.prog=4]            najniższy wynik kości liczony jako sukces (Specjalne Rzuty z Roll20)
  * @param {boolean} [a.krytycznySukces=true]  czy stosować opcjonalny krytyczny sukces
+ * @param {boolean} [a.porazkaWsparcia=false] krytyczna porażka wspierającego: cały test kończy się porażką
+ *                                           (kości ze Wsparcia są już w `wyniki`)
  */
-export function ocenTest({ wyniki, trudnosc = 0, dodatkowe = 0, prog = PROG_SUKCESU, krytycznySukces = true }) {
+export function ocenTest({ wyniki, trudnosc = 0, dodatkowe = 0, prog = PROG_SUKCESU, krytycznySukces = true, porazkaWsparcia = false }) {
   const zKosci = policzSukcesy(wyniki, prog);
   const dod = Number(dodatkowe) || 0;
   const sukcesy = zKosci + dod;
@@ -24,8 +26,9 @@ export function ocenTest({ wyniki, trudnosc = 0, dodatkowe = 0, prog = PROG_SUKC
     zKosci,
     sukcesy,
     trudnosc: t,
-    zdany: t > 0 ? sukcesy >= t : sukcesy > 0,
-    przebicie: Math.max(0, sukcesy - t),
+    zdany: !porazkaWsparcia && (t > 0 ? sukcesy >= t : sukcesy > 0),
+    przebicie: porazkaWsparcia ? 0 : Math.max(0, sukcesy - t),
+    porazkaWsparcia: !!porazkaWsparcia,
     // Krytyczna porażka: żadnego sukcesu (zasady: „żadnego sukcesu”).
     krytycznaPorazka: sukcesy === 0,
     krytycznySukces: krytycznySukces && wyniki.length > 0 && zKosci === wyniki.length

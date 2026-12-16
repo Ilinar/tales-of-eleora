@@ -260,6 +260,18 @@
       "wygrywaPrzeciwnik": "Wygrywa {nazwa}",
       "przewaga": "Przewaga"
     },
+    "Wsparcie": {
+      "tytul": "Wsparcie",
+      "przycisk": "Wesprzyj",
+      "opis": "Pomóż w tym teście: zaznacz swój token (albo miej przypisaną postać) i kliknij. Rzucasz tą samą umiejętnością; każdy twój sukces daje testującemu 1 kość, a twoja krytyczna porażka oblewa cały test.",
+      "dla": "Wsparcie dla: {nazwa}",
+      "wiersz": "Wsparcie: {nazwa} ({sukcesy} sukc.)",
+      "kosci": "Kości ze Wsparcia ({ile}) do testu: {nazwa}",
+      "krytyczna": "Krytyczna porażka wspierającego ({nazwa}): cały test kończy się porażką.",
+      "niemozliwe": "Tego testu nie można już wesprzeć (limit wspierających albo rodzaj testu).",
+      "wybierzPostac": "Zaznacz token swojej postaci (albo przypisz postać do gracza), żeby wesprzeć test.",
+      "samSiebie": "Postać nie może wspierać własnego testu."
+    },
 
     "Akcje": {
       "nazwa": "Akcje",
@@ -499,6 +511,8 @@
       "krytycznySukcesOpis": "Opcjonalna zasada: sukces na wszystkich kościach jest krytycznym sukcesem.",
       "stanyNaKoniecTury": "Obrażenia ze stanów na koniec tury",
       "stanyNaKoniecTuryOpis": "Krwawienie i Podpalenie zadają obrażenia automatycznie na koniec tury uczestnika walki.",
+      "limitWsparcia": "Limit wspierających",
+      "limitWsparciaOpis": "Ile postaci może wesprzeć jeden test przyciskiem „Wesprzyj”. Zasady: zwykle jedna, MG może pozwolić na więcej.",
       "tabelaRan": "Tabela ran",
       "tabelaRanOpis": "Włączone: postać, która spada do 0 Zdrowia od obrażeń Fizycznych, krwawi aż do zatamowania albo uleczenia, a potem sprawdza się tabelę ran. Wyłączone (wariant dla początkujących): taka postać od razu ginie."
     }

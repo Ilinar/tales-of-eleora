@@ -17,11 +17,19 @@ export function kartaZWiadomosci(message) {
 
 /* ---------- Wyliczenia na podstawie danych karty ---------- */
 
+/** Ocena karty: kości testu razem z kośćmi ze Wsparcia; krytyczna porażka wspierającego oblewa test. */
 export function ocenKarte(karta) {
+  const wsparcie = karta.wsparcie ?? [];
   return ocenTest({
-    wyniki: karta.wyniki, trudnosc: karta.trudnosc, dodatkowe: karta.dodatkowe, prog: karta.prog ?? 4,
-    krytycznySukces: karta.krytycznySukces
+    wyniki: [...karta.wyniki, ...wsparcie.flatMap(w => w.wyniki)], trudnosc: karta.trudnosc, dodatkowe: karta.dodatkowe,
+    prog: karta.prog ?? 4, krytycznySukces: karta.krytycznySukces, porazkaWsparcia: wsparcie.some(w => w.krytyczna)
   });
+}
+
+/** Czy na kartę można jeszcze dać Wsparcie (zwykły test umiejętności lub atrybutu, limit pomocników). */
+export function moznaWesprzec(karta) {
+  return karta.rodzaj === "test" && !!karta.test && !karta.odpowiedz && !karta.wspiera && !karta.odpoczynek
+    && (karta.wsparcie?.length ?? 0) < game.settings.get(SYSTEM_ID, "limitWsparcia");
 }
 
 /**
@@ -63,6 +71,8 @@ function kontekst(karta) {
   const ctx = {
     karta, ocena,
     kosci: karta.wyniki.map(w => ({ w, sukces: w >= prog })),
+    wsparcie: (karta.wsparcie ?? []).map(w => ({ ...w, kosci: w.wyniki.map(x => ({ w: x, sukces: x >= prog })) })),
+    moznaWesprzec: moznaWesprzec(karta),
     pokazTrudnosc: karta.trudnosc > 0,
     rodzajObrona: karta.rodzaj === "obrona",
     trybProg: karta.trybProg
@@ -136,6 +146,10 @@ const OPERACJE = {
   obronaPlus(karta, { cel, sukcesy }) {
     const o = karta.atak.cele[cel]?.obrona;
     if (o) o.sukcesy += sukcesy;
+  },
+  /** Wsparcie: kości dorzucone za sukcesy pomocnika (albo jego krytyczna porażka). */
+  wsparcie(karta, { nazwa, sukcesy, wyniki, krytyczna }) {
+    (karta.wsparcie ??= []).push({ nazwa, sukcesy, wyniki, krytyczna });
   },
   /** Wynik odpowiedzi przeciwnika w teście spornym. */
   spor(karta, { cel, sukcesy, wiadomosc }) {
@@ -235,6 +249,10 @@ async function obsluzAkcje(message, d, ev) {
         if (atak) await zmienKarte(atak, { typ: karta.odpowiedz.spor ? "sporPlus" : "obronaPlus", cel: karta.odpowiedz.cel, sukcesy });
       }
       return;
+    }
+    case "wesprzyj": {
+      const { wesprzyj } = await import("../walka/wsparcie.mjs");
+      return wesprzyj(message, { szybki: ev.shiftKey });
     }
     case "spor": {
       const { odpowiedzNaSpor } = await import("../walka/spor.mjs");

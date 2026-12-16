@@ -28,6 +28,12 @@
       {{#if ocena.krytycznaPorazka}}<div class="kryt porazka">{{localize "EL.Karta.krytycznaPorazka"}}</div>{{/if}}
       {{#if ocena.krytycznySukces}}<div class="kryt sukces">{{localize "EL.Karta.krytycznySukces"}}</div>{{/if}}
     {{/unless}}
+    {{#each wsparcie}}
+    <div class="wsparcie">{{localize "EL.Wsparcie.wiersz" nazwa=nazwa sukcesy=sukcesy}}
+      {{#each kosci}}<span class="kosc mala {{#if sukces}}sukces{{/if}}">{{w}}</span>{{/each}}
+      {{#if krytyczna}}<div class="kryt porazka">{{localize "EL.Wsparcie.krytyczna" nazwa=nazwa}}</div>{{/if}}
+    </div>
+    {{/each}}
     {{#if karta.dodatkowe}}<div class="dodatkowe">{{localize "EL.Karta.heroizmUzyty" ile=karta.heroizm sukcesy=karta.dodatkowe}}</div>{{/if}}
   </div>
 
@@ -126,6 +132,12 @@
     <li class="brak-celu">{{localize "EL.Karta.brakCelu"}}</li>
     {{/each}}
   </ol>
+  {{/if}}
+
+  {{#if moznaWesprzec}}
+  <div class="przyciski">
+    <button type="button" data-akcja="wesprzyj" data-tooltip="EL.Wsparcie.opis"><i class="fa-solid fa-handshake-angle"></i> {{localize "EL.Wsparcie.przycisk"}}</button>
+  </div>
   {{/if}}
 
   <div class="przyciski stopka" data-wlasciciel="{{karta.aktor}}">

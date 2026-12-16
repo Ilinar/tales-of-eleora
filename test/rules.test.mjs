@@ -311,3 +311,10 @@ test("test sporny: remis wygrywa inicjator, ale 0:0 nie; przewaga to różnica",
   assert.deepEqual(rozstrzygnijSpor({ inicjator: 1, przeciwnik: 2 }), { wygrywa: "przeciwnik", przewaga: 1 });
   assert.equal(rozstrzygnijSpor({ inicjator: 0, przeciwnik: 0 }).wygrywa, "przeciwnik");
 });
+
+test("wsparcie: kości pomocnika liczą się do sukcesów, jego krytyczna porażka oblewa test", () => {
+  const z = ocenTest({ wyniki: [4, 1, 5, 6], trudnosc: 2 });
+  assert.ok(z.zdany); assert.equal(z.przebicie, 1);
+  const p = ocenTest({ wyniki: [4, 5, 6], trudnosc: 1, porazkaWsparcia: true });
+  assert.ok(!p.zdany); assert.equal(p.przebicie, 0); assert.ok(p.porazkaWsparcia);
+});

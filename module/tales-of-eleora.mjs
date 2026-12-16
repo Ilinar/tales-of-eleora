@@ -61,6 +61,10 @@ Hooks.once("init", () => {
     name: "EL.Ustawienia.krytycznySukces", hint: "EL.Ustawienia.krytycznySukcesOpis",
     scope: "world", config: true, type: Boolean, default: true
   });
+  game.settings.register(SYSTEM_ID, "limitWsparcia", {
+    name: "EL.Ustawienia.limitWsparcia", hint: "EL.Ustawienia.limitWsparciaOpis",
+    scope: "world", config: true, type: Number, default: 1, range: { min: 0, max: 5, step: 1 }
+  });
   game.settings.register(SYSTEM_ID, "tabelaRan", {
     name: "EL.Ustawienia.tabelaRan", hint: "EL.Ustawienia.tabelaRanOpis",
     scope: "world", config: true, type: Boolean, default: true
