@@ -1,6 +1,6 @@
 {
   "TYPES": {
-    "Actor": { "postac": "Postać", "bn": "Bohater niezależny" },
+    "Actor": { "postac": "Postać", "bn": "Bohater niezależny", "bestia": "Bestia" },
     "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / zdolność" }
   },
   "EL": {
@@ -42,6 +42,7 @@
     },
 
     "Arkusz": {
+      "bestia": "Karta bestii Eleory",
       "postac": "Karta postaci Eleory",
       "przedmiot": "Przedmiot Eleory",
       "imie": "Imię postaci",
@@ -295,7 +296,8 @@
       "pozytywna": "Cechy pozytywne",
       "negatywna": "Cechy negatywne",
       "uzytkowa": "Zdolności użytkowe",
-      "bojowa": "Zdolności bojowe"
+      "bojowa": "Zdolności bojowe",
+      "akcja": "Akcje dodatkowe"
     },
     "Archetyp": {
       "tytul": "Archetyp i Typ",
@@ -359,6 +361,37 @@
       "brakUprawnien": "Nie masz uprawnień do tej postaci.",
       "juzObroniony": "Ten cel już się obronił.",
       "zaskoczonyBezReakcji": "Zaskoczona postać nie może użyć reakcji obronnej."
+    },
+    "Bestia": {
+      "nazwa": "Nazwa bestii",
+      "typ": "Typ",
+      "wystepowanie": "Występowanie",
+      "trudnosc": "Trudność",
+      "trudnoscOpis": "Trudność z Bestiariusza: jak groźna jest bestia jako przeciwnik.",
+      "atrybuty": "Atrybuty",
+      "atrybutyWskazowka": "Bestiariusz podaje typowego przedstawiciela. MG może podnieść albo obniżyć atrybuty zależnie od wieku i historii bestii. Wola i Charyzma pojawiają się, gdy mają wartość większą od 0.",
+      "statystyki": "Statystyki",
+      "atak": "Atak",
+      "atakOpis": "Rzut ataku: pula Siła + Zręczność. Zaznacz cel (klawisz T) przed kliknięciem.",
+      "modAtaku": "Poprawka Ataku (MG)",
+      "obrazeniaOpis": "Obrażenia bestii są równe jej Sile. Do tego dochodzi Przebicie. Typ: Fizyczne.",
+      "modObrazen": "Poprawka Obrażeń (MG)",
+      "obronaOpis": "Obrona = Zręczność + Intuicja (+ pancerz naturalny).",
+      "ruchOpis": "Ruch w metrach = Krzepa.",
+      "zycie": "Życie",
+      "zycieOpis": "Życie bestii = Krzepa². Obrażenia Fizyczne i Obuchowe odejmują się od niego.",
+      "limity": "Limity na turę",
+      "poziomUmiejetnosci": "Poziom Umiejętności",
+      "poziomUmiejetnosciOpis": "Poziom Umiejętności bestii = Intelekt. Dodaje się do każdej umiejętności.",
+      "dzialania": "Dostępne działania",
+      "dzialania1": "Atak, Ruch i Atak Okazyjny (Intelekt 1).",
+      "dzialania2": "Atak, Ruch, Atak Okazyjny, Zasłona i Unik (Intelekt 2).",
+      "dzialania3": "Wszystkie podstawowe działania (Intelekt 3 i więcej).",
+      "cechy": "Cechy",
+      "umiejetnosci": "Umiejętności",
+      "umiejetnosciWskazowka": "Pula = atrybut umiejętności + Intelekt. Gwiazdka oznacza nazwane premie (np. Tropienie): zaznacza się je w oknie testu. Rozwiń umiejętność, żeby je zmienić.",
+      "maPremie": "Ma nazwane premie do zaznaczenia w oknie testu",
+      "bronIPancerz": "Naturalna broń i pancerz"
     },
     "Ustawienia": {
       "trybObrony": "Tryb Obrony",

@@ -1,0 +1,200 @@
+<section class="karta-bestii">
+  {{!-- Nagłówek: portret, nazwa, Typ, Występowanie, Trudność --}}
+  <header class="naglowek">
+    <img class="portret" src="{{aktor.img}}" alt="" data-action="editImage" data-edit="img" data-tooltip="EL.Arkusz.zmienPortret">
+    <div class="naglowek-srodek">
+      <input class="imie" type="text" name="name" value="{{aktor.name}}" placeholder="{{localize 'EL.Bestia.nazwa'}}">
+      <div class="dane-bestii">
+        <label>{{localize "EL.Bestia.typ"}} <input type="text" name="system.bestia.typ" value="{{s.bestia.typ}}"></label>
+        <label>{{localize "EL.Bestia.wystepowanie"}} <input type="text" name="system.bestia.wystepowanie" value="{{s.bestia.wystepowanie}}"></label>
+        <label data-tooltip="EL.Bestia.trudnoscOpis">{{localize "EL.Bestia.trudnosc"}} <input type="number" name="system.bestia.trudnosc" value="{{s.bestia.trudnosc}}" min="0"></label>
+      </div>
+    </div>
+  </header>
+
+  {{!-- Atrybuty --}}
+  <section class="ramka">
+    <h3>{{localize "EL.Bestia.atrybuty"}}</h3>
+    <div class="atrybuty-bestii">
+      {{#each atrybutyBestii}}
+      <div class="atrybut-bestii grupa-{{grupa}}">
+        <a class="rzut" data-action="testAtrybutu" data-klucz="{{klucz}}" data-tooltip="EL.Arkusz.testAtrybutu"><i class="fa-solid fa-dice-d6"></i> {{nazwa}}</a>
+        <div>
+          <input type="number" name="system.atrybuty.{{klucz}}.wartosc" value="{{wartosc}}" min="0" data-tooltip="EL.Arkusz.poziom">
+          <input class="mod" type="number" name="system.atrybuty.{{klucz}}.mod" value="{{mod}}" data-tooltip="EL.Arkusz.mod">
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <p class="wskazowka">{{localize "EL.Bestia.atrybutyWskazowka"}}</p>
+  </section>
+
+  {{!-- Blok statystyk --}}
+  <section class="ramka statystyki-bestii">
+    <h3>{{localize "EL.Bestia.statystyki"}}</h3>
+    <div class="szybkie">
+      <div class="statystyka" data-tooltip="{{wzorAtaku}}">
+        <label>{{localize "EL.Bestia.atak"}}</label>
+        <a class="duza rzut" data-action="atak" data-tooltip="EL.Bestia.atakOpis"><i class="fa-solid fa-dice-d6"></i> {{s.bestia.atak}}k</a>
+        <span class="male"><input class="mod" type="number" name="system.bestia.modAtaku" value="{{s.bestia.modAtaku}}" data-tooltip="EL.Bestia.modAtaku"></span>
+      </div>
+      <div class="statystyka" data-tooltip="EL.Bestia.obrazeniaOpis">
+        <label>{{localize "EL.Bron.obrazenia"}}</label>
+        <span class="duza">{{s.bestia.obrazenia}}</span>
+        <span class="male"><input class="mod" type="number" name="system.bestia.modObrazen" value="{{s.bestia.modObrazen}}" data-tooltip="EL.Bestia.modObrazen"></span>
+      </div>
+      <div class="statystyka" data-tooltip="EL.Bestia.obronaOpis">
+        <label>{{localize "EL.Obrona.nazwa"}}</label>
+        <span class="duza">{{s.obrona.wartosc}}</span>
+        <span class="male"><input class="mod" type="number" name="system.obrona.mod" value="{{s.obrona.mod}}" data-tooltip="EL.Arkusz.mod"></span>
+      </div>
+      <div class="statystyka">
+        <label>{{localize "EL.Pancerz.nazwa"}} / {{localize "EL.Odpornosc"}}</label>
+        <span class="duza">{{s.pancerz.wartosc}} / {{s.odpornosc.wartosc}}</span>
+        <span class="male">
+          <input class="mod" type="number" name="system.pancerz.mod" value="{{s.pancerz.mod}}" data-tooltip="EL.Pancerz.nazwa">
+          <input class="mod" type="number" name="system.odpornosc.mod" value="{{s.odpornosc.mod}}" data-tooltip="EL.Odpornosc">
+        </span>
+      </div>
+      <div class="statystyka" data-tooltip="EL.Bestia.ruchOpis">
+        <label>{{localize "EL.Ruch.nazwa"}}</label>
+        <span class="duza">{{s.ruch.wartosc}} m</span>
+      </div>
+    </div>
+
+    <div class="szybkie">
+      <div class="statystyka {{zdrowieKlasa}}" data-tooltip="EL.Bestia.zycieOpis">
+        <label>{{localize "EL.Bestia.zycie"}}</label>
+        <span class="duza">{{s.zdrowie.value}} / {{s.zdrowie.max}}</span>
+        <span class="male">
+          {{localize "EL.Obrazenia.fizyczne"}} <input type="number" name="system.zdrowie.fizyczne" value="{{s.zdrowie.fizyczne}}" min="0">
+          {{localize "EL.Obrazenia.obuchowe"}} <input type="number" name="system.zdrowie.obuchowe" value="{{s.zdrowie.obuchowe}}" min="0">
+        </span>
+      </div>
+      <div class="statystyka akcje">
+        <label>{{localize "EL.Akcje.tura"}}</label>
+        <span class="duza"><span class="{{akcjeKlasa}}" data-tooltip="EL.Akcje.akcje">A {{s.akcje.wartosc}}/{{s.akcje.max}}</span> · <span class="{{reakcjeKlasa}}" data-tooltip="EL.Akcje.reakcje">R {{s.reakcje.wartosc}}/{{s.reakcje.max}}</span></span>
+        <span class="male">
+          <a data-action="akcja" data-akcja="uzyjAkcji" data-tooltip="EL.Akcje.uzyjAkcji"><i class="fa-solid fa-minus"></i>A</a>
+          <a data-action="akcja" data-akcja="uzyjReakcji" data-tooltip="EL.Akcje.uzyjReakcji"><i class="fa-solid fa-minus"></i>R</a>
+          <a data-action="akcja" data-akcja="nowaTura" data-tooltip="EL.Akcje.nowaTura"><i class="fa-solid fa-rotate"></i></a>
+          <a data-action="akcja" data-akcja="inicjatywa" data-tooltip="EL.Inicjatywa.opis"><i class="fa-solid fa-flag-checkered"></i></a>
+        </span>
+      </div>
+      <div class="statystyka">
+        <label>{{localize "EL.Bestia.limity"}}</label>
+        <span class="male">
+          {{localize "EL.Akcje.akcje"}} <input type="number" name="system.bestia.akcje" value="{{s.bestia.akcje}}" min="0">
+          {{localize "EL.Akcje.reakcje"}} <input type="number" name="system.bestia.reakcje" value="{{s.bestia.reakcje}}" min="0">
+        </span>
+      </div>
+      <div class="statystyka" data-tooltip="EL.Bestia.poziomUmiejetnosciOpis">
+        <label>{{localize "EL.Bestia.poziomUmiejetnosci"}}</label>
+        <span class="duza">{{s.bestia.poziomUmiejetnosci}}</span>
+      </div>
+    </div>
+    <p class="wskazowka"><strong>{{localize "EL.Bestia.dzialania"}}:</strong> {{dzialania}}</p>
+  </section>
+
+  {{!-- Cechy i Akcje dodatkowe --}}
+  <div class="dwie-kolumny">
+    <section class="ramka">
+      <h3>{{localize "EL.Bestia.cechy"}} <a class="dodaj" data-action="itemUtworz" data-typ="cecha" data-rodzaj="bojowa" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+      <ul class="lista-przedmiotow">
+        {{#each cechyBestii}}
+        <li class="draggable" data-item-id="{{id}}" data-tooltip="{{system.opis}}">
+          <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+          <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+          <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
+    <section class="ramka">
+      <h3>{{localize "EL.Cecha.akcja"}} <a class="dodaj" data-action="itemUtworz" data-typ="cecha" data-rodzaj="akcja" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+      <ul class="lista-przedmiotow">
+        {{#each akcjeBestii}}
+        <li class="draggable" data-item-id="{{id}}" data-tooltip="{{system.opis}}">
+          <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+          <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+          <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
+  </div>
+
+  {{!-- Umiejętności: pula = atrybut + Intelekt --}}
+  <section class="ramka">
+    <h3>{{localize "EL.Bestia.umiejetnosci"}}</h3>
+    <p class="wskazowka">{{localize "EL.Bestia.umiejetnosciWskazowka"}}</p>
+    <div class="umiejetnosci-bestii">
+      {{#each umiejetnosciBestii}}
+      <details data-id="u-{{klucz}}">
+        <summary>
+          <a class="rzut" data-action="testUmiejetnosci" data-klucz="{{klucz}}" data-tooltip="{{atrybut}}"><i class="fa-solid fa-dice-d6"></i> {{nazwa}}</a>
+          <span class="pula">{{pula}}k{{#if bonusy.length}} <i class="fa-solid fa-star" data-tooltip="EL.Bestia.maPremie"></i>{{/if}}</span>
+        </summary>
+        <div class="bonusy">
+          <p class="wskazowka">{{localize "EL.Arkusz.bonusyNazwane"}}</p>
+          {{#each bonusy}}
+          <div class="wpis">
+            <input type="text" name="system.umiejetnosci.{{../klucz}}.bonusy.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Arkusz.nazwaBonusu'}}">
+            <input type="number" name="system.umiejetnosci.{{../klucz}}.bonusy.{{@index}}.wartosc" value="{{wartosc}}">
+            <a data-action="usunWpis" data-sciezka="system.umiejetnosci.{{../klucz}}.bonusy" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+          </div>
+          {{/each}}
+          <a class="dodaj" data-action="dodajWpis" data-sciezka="system.umiejetnosci.{{klucz}}.bonusy"><i class="fa-solid fa-plus"></i> {{localize "EL.Arkusz.dodajBonus"}}</a>
+        </div>
+      </details>
+      {{/each}}
+    </div>
+  </section>
+
+  {{!-- Naturalna broń i pancerz (opcjonalnie, np. Gruba Skóra) --}}
+  {{#if (or bronie.length pancerze.length)}}
+  <section class="ramka">
+    <h3>{{localize "EL.Bestia.bronIPancerz"}}</h3>
+    <ul class="lista-przedmiotow">
+      {{#each bronie}}
+      <li class="draggable" data-item-id="{{item.id}}">
+        <img src="{{item.img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{item.name}}</span>
+        <span class="info">{{pula}}k · {{item.system.obrazenia}} {{typNazwa}}</span>
+        <a class="rzut" data-action="atak" data-item-id="{{item.id}}" data-tooltip="EL.Atak.tytul"><i class="fa-solid fa-dice-d6"></i></a>
+        <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+      </li>
+      {{/each}}
+      {{#each pancerze}}
+      <li class="draggable {{#unless system.zalozony}}nieaktywny{{/unless}}" data-item-id="{{id}}">
+        <a data-action="itemPrzelacz" data-pole="zalozony" data-tooltip="EL.Pancerz.zalozony"><i class="fa-solid {{#if system.zalozony}}fa-shirt{{else}}fa-box{{/if}}"></i></a>
+        <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+        <span class="info">{{localize "EL.Pancerz.nazwa"}} {{system.pancerz}} · {{localize "EL.Odpornosc"}} {{system.odpornosc}}</span>
+        <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+      </li>
+      {{/each}}
+    </ul>
+  </section>
+  {{/if}}
+
+  {{!-- Stany --}}
+  <section class="ramka stany">
+    <h3>{{localize "EL.Stany"}}</h3>
+    <div class="siatka-stanow">
+      {{#each stany}}
+      <div class="stan {{#if poziom}}aktywny{{/if}}" data-tooltip="{{opis}}">
+        <img src="{{ikona}}" alt="">
+        <span class="nazwa">{{nazwa}}</span>
+        <span class="poziom">{{#if (gt max 1)}}{{poziom}}/{{max}}{{/if}}</span>
+        <a data-action="stan" data-stan="{{id}}" data-zmiana="-1"><i class="fa-solid fa-minus"></i></a>
+        <a data-action="stan" data-stan="{{id}}" data-zmiana="1"><i class="fa-solid fa-plus"></i></a>
+      </div>
+      {{/each}}
+    </div>
+  </section>
+
+  {{!-- Opis --}}
+  <section class="ramka">
+    <h3>{{localize "EL.Arkusz.opis"}}</h3>
+    <prose-mirror name="system.opis.tekst" data-document-uuid="{{aktor.uuid}}" value="{{s.opis.tekst}}" {{#unless edytowalny}}disabled{{/unless}}>{{{opisHTML}}}</prose-mirror>
+  </section>
+</section>

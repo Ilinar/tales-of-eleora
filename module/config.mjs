@@ -135,8 +135,15 @@ export const RODZAJE_CECH = {
   pozytywna:  "EL.Cecha.pozytywna",
   negatywna:  "EL.Cecha.negatywna",
   uzytkowa:   "EL.Cecha.uzytkowa",
-  bojowa:     "EL.Cecha.bojowa"
+  bojowa:     "EL.Cecha.bojowa",
+  akcja:      "EL.Cecha.akcja"      // Akcje dodatkowe bestii (Schwytanie, Rozszarpanie…)
 };
+
+/**
+ * Działania dostępne bestii zależnie od Intelektu (Księga Bestii, „Statystyki Bestii”).
+ * Klucz = najniższy Intelekt, od którego obowiązuje opis. Tylko informacja na karcie, niczego nie blokuje.
+ */
+export const DZIALANIA_BESTII = { 1: "EL.Bestia.dzialania1", 2: "EL.Bestia.dzialania2", 3: "EL.Bestia.dzialania3" };
 
 /** Miejsce przechowywania przedmiotu. Schowek nie wlicza się do ciężaru. */
 export const MIEJSCA_PRZEDMIOTU = {

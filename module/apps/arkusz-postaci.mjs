@@ -78,7 +78,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
 
     const items = aktor.items.contents.sort((a, b) => (a.sort - b.sort) || a.name.localeCompare(b.name));
     const typ = t => items.filter(i => i.type === t);
-    const cechy = Object.entries(RODZAJE_CECH).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("cecha").filter(i => i.system.rodzaj === k) }));
+    // „Akcje dodatkowe” należą do bestii: na karcie postaci pokazujemy je tylko wtedy, gdy coś w nich jest.
+    const cechy = Object.entries(RODZAJE_CECH).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("cecha").filter(i => i.system.rodzaj === k) }))
+      .filter(c => c.klucz !== "akcja" || c.lista.length);
     const przedmioty = Object.entries(MIEJSCA_PRZEDMIOTU).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("przedmiot").filter(i => i.system.miejsce === k) }));
     const bronie = typ("bron").map(i => ({
       item: i, typNazwa: L(TYPY_OBRAZEN[i.system.typ] ?? ""),

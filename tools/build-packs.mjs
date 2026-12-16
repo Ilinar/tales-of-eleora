@@ -11,6 +11,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
+import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU } from "../module/config.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -19,7 +20,7 @@ const ZRODLA = path.join(KORZEN, "build", "packs-src");
 const PAKIETY = path.join(KORZEN, "packs");
 
 /** Folder w content/ → nazwa pakietu z system.json. */
-const PAKIET_FOLDERU = { bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", zasady: "zasady" };
+const PAKIET_FOLDERU = { bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", zasady: "zasady", bestiariusz: "bestiariusz" };
 
 const liczba = { typ: "liczba" };
 const tekst = { typ: "tekst" };
@@ -40,7 +41,23 @@ const POLA = {
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst },
   cecha: { rodzaj: wybor(RODZAJE_CECH) },
-  dziennik: {}
+  dziennik: {},
+  bestia: {} // pola bestii sprawdza dokumentBestii() niżej
+};
+
+/**
+ * Pola nagłówka bestii (content/bestiariusz/*.md). Wzór: content/bestiariusz/wilk.md.
+ * - atrybuty: sila, zrecznosc, krzepa, wola, charyzma, intelekt, intuicja (brakujące = 0);
+ * - typBestii, wystepowanie (tekst), trudnosc, akcje, reakcje, pancerz, odpornosc (liczby);
+ * - premie: lista { umiejetnosc, nazwa, wartosc } – nazwane premie do zaznaczenia w oknie testu;
+ * - cechy: lista { nazwa, rodzaj, opis, img } – rodzaj „akcja” trafia do Akcji dodatkowych;
+ * - sprawdz: opcjonalne wartości z bloku w podręczniku (atak, obrazenia, obrona, ruch, zycie, poziomUmiejetnosci).
+ *   Budowanie liczy je samo i zgłasza błąd, gdy coś się nie zgadza (łapie literówki w atrybutach).
+ */
+const POLA_BESTII = ["typBestii", "wystepowanie", "trudnosc", "atrybuty", "akcje", "reakcje", "pancerz", "odpornosc", "premie", "cechy", "sprawdz"];
+const SPRAWDZANE = {
+  atak: s => s.bestia.atak, obrazenia: s => s.bestia.obrazenia, obrona: s => s.obrona.wartosc,
+  ruch: s => s.ruch.wartosc, zycie: s => s.zdrowie.max, poziomUmiejetnosci: s => s.bestia.poziomUmiejetnosci
 };
 
 /** Stały identyfikator z nazwy pliku (ten sam przy każdym budowaniu, więc linki do pozycji nie pękają). */
@@ -91,13 +108,103 @@ function sprawdzPole(klucz, def, wartosc) {
   }
 }
 
-/** Plik treści → dokument Foundry (Item albo JournalEntry). */
+const liczbaBestii = (klucz, v, domyslna = 0) => v === undefined || v === null ? domyslna : sprawdzPole(klucz, liczba, v);
+
+/** Nagłówek bestii → aktor typu „bestia” z cechami jako przedmiotami wbudowanymi. */
+function dokumentBestii(_id, nazwa, img, reszta, html) {
+  const nieznane = Object.keys(reszta).filter(k => !POLA_BESTII.includes(k));
+  if (nieznane.length) throw new Error(`nieznane pole „${nieznane[0]}” dla typu „bestia”. Dozwolone: ${POLA_BESTII.join(", ")}`);
+
+  const atr = reszta.atrybuty ?? {};
+  if (typeof atr !== "object" || Array.isArray(atr)) throw new Error("pole „atrybuty” musi mieć pod sobą wcięte wiersze, np. „  sila: 3”");
+  const zle = Object.keys(atr).filter(k => !(k in ATRYBUTY));
+  if (zle.length) throw new Error(`atrybuty: nieznany atrybut „${zle[0]}”. Dozwolone: ${Object.keys(ATRYBUTY).join(", ")}`);
+  const atrybuty = Object.fromEntries(Object.keys(ATRYBUTY).map(k => [k, { wartosc: liczbaBestii(`atrybuty.${k}`, atr[k]), mod: 0 }]));
+
+  const umiejetnosci = {};
+  for (const [i, p] of (reszta.premie ?? []).entries()) {
+    const gdzie = `premie, pozycja ${i + 1}`;
+    if (!UMIEJETNOSCI[p?.umiejetnosc]) throw new Error(`${gdzie}: nieznana umiejętność „${p?.umiejetnosc}”. Dozwolone: ${Object.keys(UMIEJETNOSCI).join(", ")}`);
+    if (!p.nazwa) throw new Error(`${gdzie}: brak „nazwa”`);
+    const u = umiejetnosci[p.umiejetnosc] ??= { poziom: 0, bonus: 0, bonusy: [] };
+    u.bonusy.push({ nazwa: String(p.nazwa), wartosc: liczbaBestii(`${gdzie}: wartosc`, p.wartosc) });
+  }
+
+  const system = {
+    atrybuty, opis: { plemie: "", stan: "", archetypy: "", tekst: html },
+    zdrowie: { sposob: "bestia" }, ruch: { sposob: "krzepa", atrybut: "", bonusy: [] },
+    pancerz: { mod: liczbaBestii("pancerz", reszta.pancerz) },
+    odpornosc: { mod: liczbaBestii("odpornosc", reszta.odpornosc) },
+    bestia: {
+      typ: String(reszta.typBestii ?? ""), wystepowanie: String(reszta.wystepowanie ?? ""),
+      trudnosc: liczbaBestii("trudnosc", reszta.trudnosc),
+      akcje: liczbaBestii("akcje", reszta.akcje, 2), reakcje: liczbaBestii("reakcje", reszta.reakcje, 1),
+      modAtaku: 0, modObrazen: 0
+    }
+  };
+  if (Object.keys(umiejetnosci).length) system.umiejetnosci = umiejetnosci;
+
+  // Kontrola z podręcznikiem: policz tak, jak policzy Foundry, i porównaj z blokiem.
+  if (reszta.sprawdz) {
+    const s = przykladowyStanBestii(system);
+    for (const [k, oczekiwane] of Object.entries(reszta.sprawdz)) {
+      if (!SPRAWDZANE[k]) throw new Error(`sprawdz: nieznane pole „${k}”. Dozwolone: ${Object.keys(SPRAWDZANE).join(", ")}`);
+      const wyliczone = SPRAWDZANE[k](s);
+      if (wyliczone !== oczekiwane) throw new Error(`sprawdz.${k}: w podręczniku ${oczekiwane}, a z atrybutów wychodzi ${wyliczone}. Sprawdź atrybuty, pancerz i wartość w podręczniku`);
+    }
+  }
+
+  const items = (reszta.cechy ?? []).map((c, i) => {
+    const gdzie = `cechy, pozycja ${i + 1}`;
+    if (!c?.nazwa) throw new Error(`${gdzie}: brak „nazwa”`);
+    const rodzaj = c.rodzaj ?? "bojowa";
+    if (!(rodzaj in RODZAJE_CECH)) throw new Error(`${gdzie} („${c.nazwa}”): nieznany rodzaj „${rodzaj}”. Dozwolone: ${Object.keys(RODZAJE_CECH).join(", ")}`);
+    const iid = id(`${_id}-cecha-${c.nazwa}`);
+    return {
+      _id: iid, _key: `!actors.items!${_id}.${iid}`, name: String(c.nazwa), type: "cecha",
+      img: c.img ?? "icons/svg/item-bag.svg", system: { opis: markdown(String(c.opis ?? "")), rodzaj }
+    };
+  });
+
+  return {
+    _id, _key: `!actors!${_id}`, name: nazwa, type: "bestia", img: img ?? "icons/svg/mystery-man.svg", system, items,
+    prototypeToken: {
+      name: nazwa, actorLink: false, disposition: -1, displayName: 20, displayBars: 20,
+      bar1: { attribute: "zdrowie" }, bar2: { attribute: null }, texture: { src: img ?? "icons/svg/mystery-man.svg" }
+    }
+  };
+}
+
+/** Pełny `system` bestii z wartościami domyślnymi, policzony jak w Foundry (do kontroli „sprawdz”). */
+function przykladowyStanBestii(system) {
+  const bonusy = () => [];
+  const s = {
+    atrybuty: structuredClone(system.atrybuty),
+    umiejetnosci: Object.fromEntries(Object.keys(UMIEJETNOSCI).map(k => [k, { poziom: 0, bonus: 0, bonusy: [] }])),
+    zdrowie: { fizyczne: 0, obuchowe: 0, sposob: "bestia", atrybuty: [], bonusy: bonusy(), mutacje1: 0, mutacje2: 0 },
+    zatrucie: { atrybuty: [], bonusy: bonusy() },
+    pancerz: { mod: system.pancerz.mod }, odpornosc: { mod: system.odpornosc.mod }, obrona: { mod: 0 },
+    zaslona: { podstawa: 1, mod: 0, atrybuty: [], bonusy: bonusy() },
+    parowanie: { podstawa: 1, mod: 0, atrybuty: [], bonusy: bonusy() },
+    unik: { atrybut: "zrecznosc", mod: 0, atrybuty: [], bonusy: bonusy() },
+    ruch: { sposob: "krzepa", atrybut: "", bonusy: bonusy() },
+    ciezar: { wlasny: 0, max: 2 }, splendor: { bazowy: 0 }, heroizm: { wartosc: 0 },
+    pd: { start: 0, negatywne: 0, bonus: 0, przychody: [], rozchody: [] },
+    akcje: { wartosc: 0 }, reakcje: { wartosc: 0 },
+    bestia: structuredClone(system.bestia)
+  };
+  return policzPochodneBestii(s);
+}
+
+/** Plik treści → dokument Foundry (Item, Actor albo JournalEntry). */
 function dokument(plik, { naglowek, opis }) {
   const { typ, nazwa, img, ...reszta } = naglowek;
   if (!typ || !(typ in POLA)) throw new Error(`pole „typ” musi być jednym z: ${Object.keys(POLA).join(", ")}`);
   if (!nazwa) throw new Error("brak pola „nazwa”");
   const _id = id(path.relative(TRESC, plik).replace(/\\/g, "/"));
   const html = markdown(opis);
+
+  if (typ === "bestia") return dokumentBestii(_id, nazwa, img, reszta, html);
 
   if (typ === "dziennik") {
     const pid = id(_id + "-strona");

@@ -3,7 +3,7 @@
  * Wartości wyliczane (pule, Zdrowie, Obrona…) dopisuje rules/pochodne.mjs w prepareDerivedData.
  */
 import { ATRYBUTY, UMIEJETNOSCI, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
-import { policzPochodne } from "../rules/pochodne.mjs";
+import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
 
 const f = foundry.data.fields;
 const liczba = (initial = 0, opcje = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...opcje });
@@ -89,6 +89,37 @@ export class PostacData extends foundry.abstract.TypeDataModel {
         if (s.miejsce === "ubior" || s.miejsce === "ozdoba") splendor += s.splendor;
       }
     }
-    policzPochodne(this, { pancerze, tarcze, ciezar, splendor });
+    this._policz({ pancerze, tarcze, ciezar, splendor });
+  }
+
+  /** Wyliczenia właściwe dla typu (postać/BN albo bestia). */
+  _policz(przedmioty) {
+    policzPochodne(this, przedmioty);
+  }
+}
+
+/**
+ * Bestia: ten sam schemat co postać (dzięki temu walka, obrona, obrażenia i stany działają bez zmian)
+ * plus blok z Bestiariusza. Inne wartości domyślne: Życie = Krzepa², Ruch = Krzepa, Wola i Charyzma 0.
+ */
+export class BestiaData extends PostacData {
+  static defineSchema() {
+    const schemat = super.defineSchema();
+    const zmienDomyslne = (sciezka, wartosc) => { sciezka.split(".").reduce((pole, k) => pole.fields[k], { fields: schemat }).initial = wartosc; };
+    zmienDomyslne("zdrowie.sposob", "bestia");
+    zmienDomyslne("ruch.sposob", "krzepa");
+    zmienDomyslne("atrybuty.wola.wartosc", 0);
+    zmienDomyslne("atrybuty.charyzma.wartosc", 0);
+    schemat.bestia = new f.SchemaField({
+      typ: tekst(), wystepowanie: tekst(),
+      trudnosc: liczba(0, { min: 0 }),
+      akcje: liczba(AKCJE_NA_TURE, { min: 0 }), reakcje: liczba(REAKCJE_NA_TURE, { min: 0 }),
+      modAtaku: liczba(), modObrazen: liczba()
+    });
+    return schemat;
+  }
+
+  _policz(przedmioty) {
+    policzPochodneBestii(this, przedmioty);
   }
 }

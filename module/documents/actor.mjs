@@ -137,12 +137,16 @@ export class EleoraActor extends Actor {
     return this.update({ "system.reakcje.wartosc": this.system.reakcje.wartosc - ile });
   }
 
-  /** Nowa tura: 2 Akcje (Oszołomienie: 1) + 1 Reakcja, Zasłona przestaje działać. */
+  /**
+   * Nowa tura: 2 Akcje (Oszołomienie: 1) + 1 Reakcja, Zasłona przestaje działać.
+   * Bestie mają własne limity z Bestiariusza (system.akcje.max / reakcje.max).
+   */
   async nowaTura({ komunikat = true } = {}) {
-    const akcje = this.maStan("oszolomienie") ? 1 : AKCJE_NA_TURE;
+    const max = this.system.akcje.max ?? AKCJE_NA_TURE;
+    const akcje = this.maStan("oszolomienie") ? Math.min(1, max) : max;
     await this.update({
       "system.akcje.wartosc": akcje,
-      "system.reakcje.wartosc": REAKCJE_NA_TURE,
+      "system.reakcje.wartosc": this.system.reakcje.max ?? REAKCJE_NA_TURE,
       "system.zaslona.uzyta": false
     });
     if (komunikat) await naCzat(game.i18n.format("EL.Czat.nowaTura", { nazwa: this.name, akcje }), { aktor: this });

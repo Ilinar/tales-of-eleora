@@ -85,3 +85,27 @@ export function policzPochodne(s, p = {}) {
 
   return s;
 }
+
+/**
+ * Wartości wyliczane bestii (Księga Bestii, „Statystyki Bestii”). Najpierw liczy się jak postać
+ * (Obrona = Zręczność + Intuicja, Pancerz, stany…), potem dochodzą zasady bestii:
+ * - Atak (pula) = Siła + Zręczność, Obrażenia = Siła;
+ * - Życie = Krzepa² (sposób naliczania „bestia”), Ruch = Krzepa (sposób ruchu „krzepa”) – ustawiane w danych;
+ * - Poziom Umiejętności = Intelekt, więc pula każdej umiejętności = atrybut + Intelekt;
+ * - limity Akcji i Reakcji z bloku bestii.
+ * @param {object} s   system bestii
+ * @param {object} [p] jak w policzPochodne
+ */
+export function policzPochodneBestii(s, p = {}) {
+  policzPochodne(s, p);
+  const b = s.bestia;
+  const pule = Object.fromEntries(Object.keys(ATRYBUTY).map(k => [k, s.atrybuty[k].pula]));
+  b.atak = pule.sila + pule.zrecznosc + n(b.modAtaku);
+  b.obrazenia = pule.sila + n(b.modObrazen);
+  b.poziomUmiejetnosci = Math.max(0, pule.intelekt);
+  for (const u of Object.values(s.umiejetnosci ?? {})) u.poziom = b.poziomUmiejetnosci;
+  s.akcje.max = n(b.akcje);
+  s.reakcje.max = n(b.reakcje);
+  b.dzialaniaPoziom = Math.max(1, Math.min(3, pule.intelekt));
+  return s;
+}

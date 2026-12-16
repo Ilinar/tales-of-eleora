@@ -3,10 +3,11 @@
  * ustawienia, hooki czatu i walki. Działa bez dodatkowych modułów.
  */
 import { SYSTEM_ID, STANY } from "./config.mjs";
-import { PostacData } from "./data/actor.mjs";
+import { PostacData, BestiaData } from "./data/actor.mjs";
 import { BronData, PancerzData, TarczaData, PrzedmiotData, CechaData } from "./data/items.mjs";
 import { EleoraActor } from "./documents/actor.mjs";
 import { ArkuszPostaci } from "./apps/arkusz-postaci.mjs";
+import { ArkuszBestii } from "./apps/arkusz-bestii.mjs";
 import { ArkuszPrzedmiotu } from "./apps/arkusz-przedmiotu.mjs";
 import { EleoraCombat, licznikiWTrackerze } from "./walka/walka.mjs";
 import { inicjujSocket } from "./czat/socket.mjs";
@@ -18,12 +19,13 @@ Hooks.once("init", () => {
   console.log(`${SYSTEM_ID} | Inicjalizacja systemu Tales of Eleora`);
 
   CONFIG.Actor.documentClass = EleoraActor;
-  CONFIG.Actor.dataModels = { postac: PostacData, bn: PostacData };
+  CONFIG.Actor.dataModels = { postac: PostacData, bn: PostacData, bestia: BestiaData };
   CONFIG.Item.dataModels = { bron: BronData, pancerz: PancerzData, tarcza: TarczaData, przedmiot: PrzedmiotData, cecha: CechaData };
   CONFIG.Combat.documentClass = EleoraCombat;
   CONFIG.Actor.trackableAttributes = {
     postac: { bar: ["zdrowie"], value: ["heroizm.wartosc", "akcje.wartosc", "reakcje.wartosc"] },
-    bn: { bar: ["zdrowie"], value: ["heroizm.wartosc", "akcje.wartosc", "reakcje.wartosc"] }
+    bn: { bar: ["zdrowie"], value: ["heroizm.wartosc", "akcje.wartosc", "reakcje.wartosc"] },
+    bestia: { bar: ["zdrowie"], value: ["akcje.wartosc", "reakcje.wartosc"] }
   };
 
   // Inicjatywa jak w Roll20: (Intuicja)k6 + bonus; remisy rozstrzyga Intuicja, potem Zręczność (części dziesiętne).
@@ -42,6 +44,7 @@ Hooks.once("init", () => {
 
   const { DocumentSheetConfig } = foundry.applications.apps;
   DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, ArkuszPostaci, { types: ["postac", "bn"], makeDefault: true, label: "EL.Arkusz.postac" });
+  DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, ArkuszBestii, { types: ["bestia"], makeDefault: true, label: "EL.Arkusz.bestia" });
   DocumentSheetConfig.registerSheet(Item, SYSTEM_ID, ArkuszPrzedmiotu, { makeDefault: true, label: "EL.Arkusz.przedmiot" });
 
   game.settings.register(SYSTEM_ID, "trybObrony", {

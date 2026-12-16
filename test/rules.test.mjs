@@ -5,7 +5,8 @@ import { zrodlaTestu, zrodlaZeStanow, sumaPuli, zakresyTestu } from "../module/r
 import { ocenTest, policzSukcesy } from "../module/rules/wynik.mjs";
 import { rozstrzygnijAtak, progObrony } from "../module/rules/starcie.mjs";
 import { policzObrazenia, penetracjaBroni, zastosujObrazenia, stanyZBroni, wylecz } from "../module/rules/obrazenia.mjs";
-import { policzPochodne } from "../module/rules/pochodne.mjs";
+import { policzPochodne, policzPochodneBestii } from "../module/rules/pochodne.mjs";
+import { UMIEJETNOSCI } from "../module/config.mjs";
 
 /** Minimalny `system` postaci, jak z DataModelu. */
 function postac(atr = {}) {
@@ -108,4 +109,60 @@ test("PD i poziom doświadczenia (1 poziom za każde pełne 50 PD powyżej 250)"
   const s = postac(); s.pd.start = 200; s.pd.przychody = [{ wartosc: 120 }]; s.pd.rozchody = [{ wartosc: 50 }];
   policzPochodne(s);
   assert.equal(s.pd.max, 320); assert.equal(s.pd.wartosc, 270); assert.equal(s.pd.poziom, 1);
+});
+
+/** Minimalny `system` bestii: jak postać, ale z ustawieniami bestii (Życie = Krzepa², Ruch = Krzepa). */
+function bestia(atr, { pancerz = 0, akcje = 2, reakcje = 1 } = {}) {
+  const s = postac({ wola: 0, charyzma: 0, ...atr });
+  s.zdrowie.sposob = "bestia";
+  s.ruch.sposob = "krzepa";
+  s.pancerz.mod = pancerz;
+  s.akcje = { wartosc: 0 }; s.reakcje = { wartosc: 0 };
+  s.umiejetnosci = Object.fromEntries(Object.keys(UMIEJETNOSCI).map(k => [k, { poziom: 0, bonus: 0, bonusy: [] }]));
+  s.bestia = { akcje, reakcje, modAtaku: 0, modObrazen: 0 };
+  return policzPochodneBestii(s);
+}
+
+// Bloki z Księgi Bestii, sekcja Psowate: atrybuty → Atak, Obrażenia, Obrona, Ruch, Życie, Pancerz, Poziom Umiejętności.
+const PSOWATE = [
+  ["Pies",      { sila: 2, zrecznosc: 1, krzepa: 2, intelekt: 1, intuicja: 2 }, 0, { atak: 3, obr: 2, obrona: 3, ruch: 2, zycie: 4,  pu: 1 }],
+  ["Wilk",      { sila: 3, zrecznosc: 3, krzepa: 3, intelekt: 1, intuicja: 2 }, 0, { atak: 6, obr: 3, obrona: 5, ruch: 3, zycie: 9,  pu: 1 }],
+  ["Wilk Alfa", { sila: 3, zrecznosc: 4, krzepa: 4, intelekt: 2, intuicja: 2 }, 0, { atak: 7, obr: 3, obrona: 6, ruch: 4, zycie: 16, pu: 2 }],
+  ["Hiena",     { sila: 4, zrecznosc: 2, krzepa: 4, intelekt: 1, intuicja: 2 }, 1, { atak: 6, obr: 4, obrona: 4, ruch: 4, zycie: 16, pu: 1 }],
+  ["Warg",      { sila: 5, zrecznosc: 4, krzepa: 6, wola: 2, intelekt: 3, intuicja: 2 }, 2, { atak: 9, obr: 5, obrona: 6, ruch: 6, zycie: 36, pu: 3 }]
+];
+
+for (const [nazwa, atr, pancerz, w] of PSOWATE) {
+  test(`bestia: ${nazwa} zgadza się z Bestiariuszem`, () => {
+    const s = bestia(atr, { pancerz });
+    assert.equal(s.bestia.atak, w.atak, "Atak");
+    assert.equal(s.bestia.obrazenia, w.obr, "Obrażenia");
+    assert.equal(s.obrona.wartosc, w.obrona, "Obrona");
+    assert.equal(s.ruch.wartosc, w.ruch, "Ruch");
+    assert.equal(s.zdrowie.max, w.zycie, "Życie");
+    assert.equal(s.pancerz.wartosc, pancerz, "Pancerz");
+    assert.equal(s.bestia.poziomUmiejetnosci, w.pu, "Poziom Umiejętności");
+  });
+}
+
+test("bestia: pula umiejętności = atrybut + Intelekt, limity akcji z bloku, poprawki MG", () => {
+  const s = bestia({ sila: 3, zrecznosc: 3, krzepa: 3, intelekt: 1, intuicja: 2 }, { akcje: 2, reakcje: 1 });
+  // Bieganie (Krzepa 3) + Intelekt 1 = 4; w podręczniku: Krzepa 3 i Intelekt 2 dają 5.
+  assert.equal(s.atrybuty.krzepa.pula + s.umiejetnosci.bieganie.poziom, 4);
+  assert.equal(s.akcje.max, 2); assert.equal(s.reakcje.max, 1);
+  assert.equal(s.bestia.dzialaniaPoziom, 1);
+  const p = bestia({ sila: 3, zrecznosc: 3, krzepa: 3, intelekt: 2, intuicja: 2 });
+  assert.equal(p.atrybuty.krzepa.pula + p.umiejetnosci.bieganie.poziom, 5);
+  const m = postac({ sila: 3, zrecznosc: 3 });
+  m.zdrowie.sposob = "bestia"; m.ruch.sposob = "krzepa"; m.akcje = {}; m.reakcje = {}; m.umiejetnosci = {};
+  m.bestia = { akcje: 2, reakcje: 1, modAtaku: 1, modObrazen: -1 };
+  policzPochodneBestii(m);
+  assert.equal(m.bestia.atak, 7); assert.equal(m.bestia.obrazenia, 2);
+});
+
+test("postać liczy się po staremu (Zdrowie 9 + Krzepa², Ruch 3 m)", () => {
+  const s = policzPochodne(postac({ krzepa: 3 }));
+  assert.equal(s.zdrowie.max, 18);
+  assert.equal(s.ruch.wartosc, 3);
+  assert.equal(s.bestia, undefined);
 });

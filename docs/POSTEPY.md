@@ -70,13 +70,31 @@ Krytyczny sukces można włączyć lub wyłączyć, tak samo obrażenia ze stan�
 Stan nakłada się z menu tokena (prawy klik na tokenie, potem ikona stanu). **Lewy klik** na ikonie dodaje poziom,
 **prawy** go odejmuje. Kary ze stanów same wchodzą do rzutów. Inspiracja i Osłabienie zużywają się przy teście.
 
+### Bestie
+Bestie mają osobny typ aktora („Bestia”) i własną kartę, ułożoną jak blok statystyk z Księgi Bestii. Karta sama liczy
+wartości z atrybutów według zasad z Bestiariusza:
+- Atak (pula kości) = Siła + Zręczność, Obrażenia = Siła (+ Przebicie), typ Fizyczne;
+- Obrona = Zręczność + Intuicja, Ruch = Krzepa (w metrach), Życie = Krzepa²;
+- Poziom Umiejętności = Intelekt, więc pula każdej umiejętności to atrybut + Intelekt;
+- Akcje i Reakcje na turę bierze z bloku bestii; „Nowa tura” przywraca właśnie te liczby.
+
+MG może poprawić Atak i Obrażenia małymi polami pod wartościami, gdy chce bestię silniejszą albo słabszą od typowej.
+Atak działa tak samo jak u postaci: zaznaczacie cel i klikacie wartość Ataku, a obrońca dostaje przyciski obrony.
+Na karcie jest linijka „Dostępne działania”, która przypomina, co bestia potrafi przy swoim Intelekcie. Nic nie jest
+blokowane.
+
+**Cechy i Akcje dodatkowe** bestii (np. Schwytanie, Rozszarpanie, Nocny Łowca) są na razie opisami. Ikona dymka
+wysyła opis do czatu, a stany (Unieruchomienie, Krwawienie) MG nakłada ręcznie z menu tokena. Wyjątek: Tropienie
+wilka jest nazwaną premią +3 przy Percepcji, którą zaznacza się w oknie testu.
+
 ### Kompendia
 - Broń: 37 pozycji.
 - Pancerze i tarcze: 13 pozycji.
 - Przedmioty: 36 pozycji.
+- Bestiariusz: na razie jedna bestia do testów, Wilk z Księgi Bestii.
 - Zasady: opisy stanów i rodzajów broni.
 
-Dane pochodzą z karty Roll20.
+Broń, pancerze i przedmioty pochodzą z karty Roll20.
 
 ## Jak przyjęliśmy niejasne zasady
 
@@ -97,6 +115,8 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - [ ] Oba tryby Obrony w ustawieniach.
 - [ ] Walka w trackerze: liczniki akcji, ich powrót w nowej turze, Krwawienie i Podpalenie na koniec tury.
 - [ ] Stany z poziomami w menu tokena.
+- [ ] Wilk z kompendium Bestiariusz: import, karta (Atak 6, Obrażenia 3, Obrona 5, Ruch 3, Życie 9), token na scenie,
+      atak wilka na postać, obrona i „Zadaj obrażenia”, test Percepcji z zaznaczonym Tropieniem, Nowa tura.
 
 **Zgłaszając błąd, napiszcie:** co klikaliście, czego się spodziewaliście i co się stało. Dołączcie zrzut ekranu.
 Jeśli pojawił się czerwony komunikat albo coś się nie otwiera, naciśnijcie F12, wybierzcie zakładkę „Console”

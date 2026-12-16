@@ -9,8 +9,19 @@ import { przeprowadzTest, wierszeStanow, modGrupy } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 
+/** Czy to naturalny atak bestii (bestia bez wybranej broni). */
+const atakBestii = (aktor, item) => !item && aktor.type === "bestia";
+
 /** Dane broni zapisywane na karcie (kopia, żeby karta nie zależała od późniejszych zmian przedmiotu). */
-function daneBroni(item) {
+function daneBroni(item, aktor) {
+  if (atakBestii(aktor, item)) {
+    // Atak bestii (Księga Bestii): obrażenia Fizyczne równe Sile (+ Przebicie), pula Siła + Zręczność.
+    return {
+      nazwa: game.i18n.localize("EL.Bestia.atak"), img: aktor.img,
+      obrazenia: aktor.system.bestia.obrazenia, typ: "fizyczne", drugiTyp: "", drugieObrazenia: 0, rodzaje: [],
+      penetracja: 0, progStanu: 0, bezParowania: false, zaciecie: 0, umiejetnosc: "", atrybut: "sila", bestia: true
+    };
+  }
   if (!item) {
     // Atak bez broni: Walka Wręcz, obrażenia Obuchowe równe Przebiciu.
     return {
@@ -36,6 +47,11 @@ function wierszeAtaku(aktor, item, bron) {
   const L = k => game.i18n.localize(k);
   const atrybut = ATRYBUTY[bron.atrybut] ? bron.atrybut : "sila";
   w.push({ etykieta: ATRYBUTY[atrybut].etykieta, wartosc: s.atrybuty[atrybut].pula });
+  if (bron.bestia) {
+    // Bestia: Atak = Siła + Zręczność (+ poprawka MG z bloku bestii).
+    w.push({ etykieta: ATRYBUTY.zrecznosc.etykieta, wartosc: s.atrybuty.zrecznosc.pula });
+    if (s.bestia.modAtaku) w.push({ etykieta: "EL.Bestia.modAtaku", wartosc: s.bestia.modAtaku });
+  }
   const um = UMIEJETNOSCI[bron.umiejetnosc] ? bron.umiejetnosc : null;
   if (um) {
     w.push({ etykieta: UMIEJETNOSCI[um].etykieta, wartosc: s.umiejetnosci[um].poziom });
@@ -88,7 +104,7 @@ function zaznaczoneCele() {
  * @param {Item|null} item
  */
 export async function atakuj(aktor, item = null, { szybki = false } = {}) {
-  const bron = daneBroni(item);
+  const bron = daneBroni(item, aktor);
   const cele = zaznaczoneCele();
   const miejsce = await new Roll("1d6").evaluate();
   const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0 };

@@ -15,7 +15,8 @@
   "documentTypes": {
     "Actor": {
       "postac": { "htmlFields": ["opis.tekst"] },
-      "bn": { "htmlFields": ["opis.tekst"] }
+      "bn": { "htmlFields": ["opis.tekst"] },
+      "bestia": { "htmlFields": ["opis.tekst"] }
     },
     "Item": {
       "bron": { "htmlFields": ["opis"] },
@@ -29,10 +30,11 @@
     { "name": "bron", "label": "Broń", "path": "packs/bron", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "pancerze", "label": "Pancerze i tarcze", "path": "packs/pancerze", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "przedmioty", "label": "Przedmioty", "path": "packs/przedmioty", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "bestiariusz", "label": "Bestiariusz", "path": "packs/bestiariusz", "type": "Actor", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "zasady", "label": "Zasady: stany i rodzaje broni", "path": "packs/zasady", "type": "JournalEntry", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } }
   ],
   "packFolders": [
-    { "name": "Tales of Eleora", "sorting": "m", "packs": ["bron", "pancerze", "przedmioty", "zasady"] }
+    { "name": "Tales of Eleora", "sorting": "m", "packs": ["bron", "pancerze", "przedmioty", "bestiariusz", "zasady"] }
   ],
   "url": "https://github.com/Ilinar/tales-of-eleora",
   "manifest": "https://github.com/Ilinar/tales-of-eleora/releases/latest/download/system.json",
