@@ -57,8 +57,10 @@ test("wynik: sukces od 4, Przebicie ponad Trudność, krytyki", () => {
   assert.equal(h.sukcesy, 3); assert.ok(h.zdany);
 });
 
-test("atak: remis chybia, Przebicie to nadwyżka (oba tryby to ta sama liczba)", () => {
-  assert.deepEqual(rozstrzygnijAtak({ sukcesyAtaku: 3, obrona: 3 }), { trafienie: false, przebicie: 0 });
+test("atak: remis wygrywa atakujący (ale 0:0 chybia), Przebicie to nadwyżka", () => {
+  assert.deepEqual(rozstrzygnijAtak({ sukcesyAtaku: 3, obrona: 3 }), { trafienie: true, przebicie: 0 });
+  assert.deepEqual(rozstrzygnijAtak({ sukcesyAtaku: 0, obrona: 0 }), { trafienie: false, przebicie: 0 });
+  assert.deepEqual(rozstrzygnijAtak({ sukcesyAtaku: 2, obrona: 3 }), { trafienie: false, przebicie: 0 });
   assert.deepEqual(rozstrzygnijAtak({ sukcesyAtaku: 5, obrona: 2 }), { trafienie: true, przebicie: 3 });
   assert.deepEqual(rozstrzygnijAtak({ sukcesyAtaku: 2, obrona: 9, automatyczneTrafienie: true }), { trafienie: true, przebicie: 2 });
   assert.equal(progObrony({ obrona: 4, zaslona: 2, reakcja: 3 }), 9);

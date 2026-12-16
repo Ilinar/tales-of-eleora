@@ -38,7 +38,7 @@ export function zrodlaTestu({ atrybut, umiejetnosc, modGrupy, globalny = 0 }) {
  * Kary i premie ze stanów dla danego testu.
  * @param {Record<string, number>} stany   id stanu → poziom
  * @param {string[]} zakresy               np. ["wszystkie", "fizyczne"] albo ["wszystkie", "atak"]
- * @returns {{etykieta:string, wartosc:number, stan:string, zuzywa?:boolean, minimumObrony?:number}[]}
+ * @returns {{etykieta:string, wartosc:number, stan:string, zuzywa?:boolean}[]}
  */
 export function zrodlaZeStanow(stany, zakresy) {
   const z = [];
@@ -49,7 +49,7 @@ export function zrodlaZeStanow(stany, zakresy) {
       if (!zakresy.includes(k.zakres)) continue;
       // Stany zużywane (Inspiracja, Osłabienie) działają jednym znacznikiem na test, reszta mnoży się przez poziom.
       const wartosc = k.zuzywa ? k.wartosc : k.wartosc * poziom;
-      z.push({ etykieta: `EL.Stan.${id}.nazwa`, wartosc, stan: id, zuzywa: !!k.zuzywa, minimumObrony: k.minimumObrony });
+      z.push({ etykieta: `EL.Stan.${id}.nazwa`, wartosc, stan: id, zuzywa: !!k.zuzywa });
     }
   }
   return z;

@@ -6,7 +6,7 @@ import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU
 } from "../config.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, odpoczynek } from "../walka/testy.mjs";
-import { atakuj } from "../walka/atak.mjs";
+import { atakuj, rzutObrony } from "../walka/atak.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -227,6 +227,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "odpoczynek": return odpoczynek(a);
       case "inicjatywa": return a.rollInitiative({ createCombatants: true });
       case "atakBezBroni": return atakuj(a, null, { szybki: ev.shiftKey });
+      case "rzutObrony": return rzutObrony(a, el.dataset.reakcja, { szybki: ev.shiftKey });
       case "resetZdrowia":
         await a.update({ "system.zdrowie.fizyczne": 0, "system.zdrowie.obuchowe": 0, "system.zdrowie.magia": 0, "system.zatrucie.wartosc": 0 });
         return naCzat(game.i18n.format("EL.Czat.resetZdrowia", { nazwa: a.name }), { aktor: a });

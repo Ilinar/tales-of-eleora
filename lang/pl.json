@@ -259,7 +259,8 @@
     },
     "Obrona": {
       "nazwa": "Obrona",
-      "wskazowka": "Obrona = Zręczność + Intuicja + Obrona pancerzy. Na ataki odpowiadasz przyciskami na karcie ataku w czacie."
+      "wskazowka": "Obrona = Zręczność + Intuicja + Obrona pancerzy, zawsze co najmniej 2 kości. Na ataki odpowiadasz przyciskami na karcie ataku w czacie; kostka przy Obronie, Uniku i Parowaniu to zwykły rzut bez ataku.",
+      "rzut": "Rzuć na obronę bez ataku (zwykły rzut, bez testu spornego). Shift: bez okna."
     },
     "Zaslona": {
       "nazwa": "Zasłona",
@@ -328,7 +329,7 @@
       "osaczenie": { "nazwa": "Osaczenie", "opis": "Gdy przy postaci stoi co najmniej 4 przeciwników: −2 do Obrony." },
       "oslabienie": { "nazwa": "Osłabienie", "opis": "−2 kostki do następnego testu; przy teście zdejmuje się jeden znacznik. Do 3 znaczników." },
       "oszolomienie": { "nazwa": "Oszołomienie", "opis": "W swojej turze postać może wykonać tylko jedną akcję zamiast dwóch. Obrażenia Obuchowe zamieniają się w Fizyczne." },
-      "oslepienie": { "nazwa": "Oślepienie", "opis": "−2 kostki do testów fizycznych, Percepcji, Ataku i Obrony (Obrona nie spada poniżej 2)." },
+      "oslepienie": { "nazwa": "Oślepienie", "opis": "−2 kostki do testów fizycznych, Percepcji, Ataku i Obrony." },
       "paraliz": { "nazwa": "Paraliż", "opis": "Postać nie może wykonać żadnych akcji ani reakcji." },
       "podpalenie": { "nazwa": "Podpalenie", "opis": "Na końcu tury nieuniknione obrażenia Fizyczne równe poziomowi Podpalenia; poziom rośnie o 1 co turę, akcja Interakcji zmniejsza go o 3." },
       "powalenie": { "nazwa": "Powalenie", "opis": "Postać leży: −2 kostki do Obrony i testów fizycznych, ruch do 1 m. Wstanie wymaga akcji Ruchu." },
@@ -352,6 +353,7 @@
       "otrzymal": "{nazwa} otrzymuje {opis}",
       "tracePrzytomnosc": "{nazwa} traci przytomność!",
       "bezObrony": "{nazwa} nie broni się.",
+      "nieprzytomnyBezObrony": "{nazwa}: Nieprzytomność, atak trafia automatycznie.",
       "resetZdrowia": "{nazwa}: reset Zdrowia.",
       "resetModyfikatorow": "{nazwa}: reset modyfikatorów."
     },
@@ -395,7 +397,7 @@
     },
     "Ustawienia": {
       "trybObrony": "Tryb Obrony",
-      "trybObronyOpis": "Rzut sporny: obrońca rzuca pulą Obrony (+ reakcja), trafienie gdy atak ma więcej sukcesów. Stały próg: Obrona to liczba, trafienie gdy sukcesy ataku ją przewyższą.",
+      "trybObronyOpis": "Rzut sporny: obrońca rzuca pulą Obrony (+ reakcja), trafienie gdy atak ma co najmniej tyle sukcesów. Stały próg: Obrona to liczba, trafienie gdy sukcesy ataku jej dorównają. Remis wygrywa atakujący (o ile ma choć 1 sukces). Obrona przytomnej postaci to zawsze co najmniej 2 kości.",
       "trybSporny": "Rzut sporny (jak w Roll20)",
       "trybProg": "Stały próg",
       "krytycznySukces": "Krytyczny sukces",

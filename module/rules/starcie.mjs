@@ -1,9 +1,10 @@
 /**
  * Rozstrzygnięcie ataku. Dwa tryby (ustawienie świata):
- * - "sporny": obrońca rzuca pulą Obrony (+ reakcja), trafienie gdy sukcesy ataku > sukcesy obrony;
- * - "prog":   Obrona to stały próg, trafienie gdy sukcesy ataku > Obrona (+ premia reakcji).
- * Remis zawsze oznacza chybienie („atak chybia, jeśli atakujący nie ma więcej sukcesów”).
- * Przebicie = nadwyżka sukcesów ataku nad obroną. Obie wartości liczy się tak samo, różni się tylko
+ * - "sporny": obrońca rzuca pulą Obrony (+ reakcja), trafienie gdy sukcesy ataku ≥ sukcesy obrony;
+ * - "prog":   Obrona to stały próg, trafienie gdy sukcesy ataku ≥ Obrona (+ premia reakcji).
+ * Remis wygrywa atakujący (jak w teście spornym: remis wygrywa inicjator), ale potrzebny jest co najmniej
+ * 1 sukces ataku — 0 : 0 to chybienie.
+ * Przebicie = nadwyżka sukcesów ataku nad obroną (przy remisie 0). Obie wartości liczy się tak samo, różni się tylko
  * pochodzenie liczby `obrona` (sukcesy z rzutu albo próg).
  * Automatyczne trafienie (np. cel Nieprzytomny): trafia zawsze, Przebicie = wszystkie sukcesy ataku.
  */
@@ -11,7 +12,8 @@ export function rozstrzygnijAtak({ sukcesyAtaku, obrona, automatyczneTrafienie =
   const a = Number(sukcesyAtaku) || 0;
   if (automatyczneTrafienie) return { trafienie: true, przebicie: a };
   const o = Number(obrona) || 0;
-  return { trafienie: a > o, przebicie: Math.max(0, a - o) };
+  const trafienie = a > 0 && a >= o;
+  return { trafienie, przebicie: trafienie ? a - o : 0 };
 }
 
 /** Próg Obrony w trybie „prog”: Obrona + Zasłona (jeśli użyta) + wartość reakcji. */

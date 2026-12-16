@@ -33,6 +33,8 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
   Heroizm i poziom z PD. Wzory pochodzą z karty Roll20.
 - Ekwipunek przeciąga się z kompendiów. Broń, pancerz i tarczę zakłada się przełącznikiem.
 - Sekcja „Specjalne Rzuty” mieści nietypowe rzuty postaci.
+- Długą zakładkę przewija się w dół, a nagłówek z zakładkami zostaje na górze. W widoku „Wszystko” przewija się
+  cała karta.
 - BN-i używają tej samej karty.
 
 ### Rzuty
@@ -61,6 +63,9 @@ Pozostałe zasady walki:
   podświetla przekroczenie limitu, niczego nie blokuje.
 - Na karcie są przyciski Przygotowanie, Zasłona, Celowanie, Odpoczynek i Nowa tura.
 - Krwawienie i Podpalenie zadają obrażenia na koniec tury.
+- Obronę można też rzucić prosto z karty, bez ataku: kostka przy Obronie, Uniku i Parowaniu na zakładce Bitwa albo
+  kliknięcie wartości Obrony w nagłówku. To zwykły rzut w czacie, nie podpina się pod żaden atak. Unik i Parowanie
+  zużywają Reakcję.
 
 **Ustawienia świata (dla MG):** Obrona jako rzut sporny (domyślnie, jak na Roll20) albo jako stały próg.
 Krytyczny sukces można włączyć lub wyłączyć, tak samo obrażenia ze stanów na koniec tury.
@@ -102,7 +107,9 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - Odpoczynek kasuje obrażenia Obuchowe. Potem jest test Krzepy, w którym każdy sukces leczy 1 obrażenie Fizyczne.
 - Krwawienie zadaje 1 obrażenie za każdy poziom na koniec tury. Znika 3 tury po ostatnim nałożeniu.
 - Zaskoczony cel dostaje +1 do obrażeń.
-- Remis w ataku oznacza chybienie.
+- Remis w ataku wygrywa atakujący (trafienie z Przebiciem 0). Wyjątek: 0 sukcesów ataku na 0 obrony to chybienie.
+- Pula Obrony przytomnej postaci to zawsze co najmniej 2 kości, choćby modyfikatory i stany schodziły niżej
+  (w trybie stałego progu: próg co najmniej 2). Nieprzytomny się nie broni: atak trafia automatycznie.
 
 ## Co sprawdzić na pierwszej sesji
 
@@ -113,6 +120,10 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - [ ] To samo zrobione przez gracza, który nie jest MG, na celu, którego nie jest właścicielem. Ten przypadek wymaga,
       żeby MG był zalogowany.
 - [ ] Oba tryby Obrony w ustawieniach.
+- [ ] Remis sukcesów w ataku: powinno być trafienie z Przebiciem 0.
+- [ ] Obrona postaci z dużymi karami (np. ujemny modyfikator Fizyczny): rzut 2 kośćmi, na karcie wiersz „Minimum puli”.
+- [ ] Rzut Obrony, Uniku i Parowania z karty (bez ataku); Unik i Parowanie zmniejszają Reakcje.
+- [ ] Przewijanie karty w każdej zakładce i w „Wszystko”; po zmianie pola na dole karta nie skacze na górę.
 - [ ] Walka w trackerze: liczniki akcji, ich powrót w nowej turze, Krwawienie i Podpalenie na koniec tury.
 - [ ] Stany z poziomami w menu tokena.
 - [ ] Wilk z kompendium Bestiariusz: import, karta (Atak 6, Obrażenia 3, Obrona 5, Ruch 3, Życie 9), token na scenie,

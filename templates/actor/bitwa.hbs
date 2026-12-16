@@ -67,7 +67,8 @@
     <section class="ramka obrona">
       <h3>{{localize "EL.Obrona.nazwa"}}</h3>
       <div class="stat duzy"><label>{{localize "EL.Obrona.nazwa"}}</label><span class="wyliczone">{{s.obrona.wartosc}}</span>
-        <input class="mod" type="number" name="system.obrona.mod" value="{{s.obrona.mod}}" data-tooltip="EL.Arkusz.mod"></div>
+        <input class="mod" type="number" name="system.obrona.mod" value="{{s.obrona.mod}}" data-tooltip="EL.Arkusz.mod">
+        <button type="button" data-action="akcja" data-akcja="rzutObrony" data-reakcja="obrona" data-tooltip="EL.Obrona.rzut"><i class="fa-solid fa-dice-d6"></i></button></div>
       <div class="stat"><label>{{localize "EL.Zaslona.nazwa"}}</label>
         <input type="checkbox" name="system.zaslona.uzyta" {{checked s.zaslona.uzyta}} data-tooltip="EL.Zaslona.uzyta">
         <span class="wyliczone">{{s.zaslona.wartosc}}</span>
@@ -79,14 +80,16 @@
         {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.zaslona.atrybuty" lista=s.zaslona.atrybuty opcje=opcjeAtrybutow}}
       </details>
       <div class="stat"><label>{{localize "EL.Reakcja.parowanie"}}</label><span class="wyliczone">{{s.parowanie.wartosc}}</span>
-        <input class="mod" type="number" name="system.parowanie.mod" value="{{s.parowanie.mod}}" data-tooltip="EL.Arkusz.mod"></div>
+        <input class="mod" type="number" name="system.parowanie.mod" value="{{s.parowanie.mod}}" data-tooltip="EL.Arkusz.mod">
+        <button type="button" data-action="akcja" data-akcja="rzutObrony" data-reakcja="parowanie" data-tooltip="EL.Obrona.rzut"><i class="fa-solid fa-dice-d6"></i></button></div>
       <details data-id="parowanie"><summary>{{localize "EL.Szczegoly"}}</summary>
         <div class="stat"><label>{{localize "EL.Podstawa"}}</label><input type="number" name="system.parowanie.podstawa" value="{{s.parowanie.podstawa}}"></div>
         {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.parowanie.bonusy" lista=s.parowanie.bonusy}}
         {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.parowanie.atrybuty" lista=s.parowanie.atrybuty opcje=opcjeAtrybutow}}
       </details>
       <div class="stat"><label>{{localize "EL.Reakcja.unik"}}</label><span class="wyliczone">{{s.unik.wartosc}}</span>
-        <input class="mod" type="number" name="system.unik.mod" value="{{s.unik.mod}}" data-tooltip="EL.Arkusz.mod"></div>
+        <input class="mod" type="number" name="system.unik.mod" value="{{s.unik.mod}}" data-tooltip="EL.Arkusz.mod">
+        <button type="button" data-action="akcja" data-akcja="rzutObrony" data-reakcja="unik" data-tooltip="EL.Obrona.rzut"><i class="fa-solid fa-dice-d6"></i></button></div>
       <details data-id="unik"><summary>{{localize "EL.Szczegoly"}}</summary>
         <div class="stat"><label>{{localize "EL.Unik.atrybut"}}</label><select name="system.unik.atrybut">{{selectOptions opcjeAtrybutow selected=s.unik.atrybut}}</select></div>
         {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.unik.bonusy" lista=s.unik.bonusy}}

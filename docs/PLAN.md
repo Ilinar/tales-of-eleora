@@ -148,7 +148,8 @@ Wycinek etapu 1 do pierwszych testów przy stole, oparty na karcie z Roll20.
 
 **Decyzje użytkownika:**
 - Obrona: przełącznik w ustawieniach świata. „Rzut sporny” (domyślnie, jak w Roll20: obrońca rzuca pulą Obrona +
-  reakcja) albo „stały próg” (Obrona to liczba). W obu trybach remis oznacza chybienie, a Przebicie to nadwyżka sukcesów.
+  reakcja) albo „stały próg” (Obrona to liczba). W obu trybach remis wygrywa atakujący (0 : 0 to chybienie), a Przebicie to nadwyżka sukcesów.
+- Pula Obrony przytomnej postaci to zawsze co najmniej 2 kości. Obronę można też rzucić z karty, bez ataku.
 - Drugi typ obrażeń nazywa się **Obuchowe** (jak w Roll20, choć strona zasad mówi „Ogłuszające”).
 - Umiejętności to **stałe pola na aktorze** (25, z Obrządkami pod Charyzmą), a nie Itemy jak w WFRP. Lista jest
   w `module/config.mjs`.

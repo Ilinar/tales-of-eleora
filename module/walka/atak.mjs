@@ -2,7 +2,7 @@
  * Atak → obrona (wzór WFRP4e). Atakujący zaznacza cele i rzuca; karta ataku ma przy każdym celu przyciski reakcji
  * dla właściciela celu. Wynik obrony wraca na kartę ataku, która liczy trafienie, Przebicie i obrażenia.
  */
-import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY } from "../config.mjs";
 import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy } from "./testy.mjs";
@@ -154,6 +154,31 @@ function wierszeObrony(aktor, reakcja) {
   return w;
 }
 
+/** Najmniejsza pula obrony: 2 kości, niezależnie od modyfikatorów; nieprzytomny się nie broni. */
+export function minimumObrony(aktor) {
+  return aktor.maStan("nieprzytomnosc") ? 0 : MIN_KOSCI_OBRONY;
+}
+
+/**
+ * Rzut obrony z karty postaci: zwykły test puli obrony, bez ataku i bez testu spornego
+ * (np. gdy MG rozstrzyga starcie ręcznie). Zawsze rzut, także w trybie „stały próg”.
+ * Unik i Parowanie zużywają Reakcję (śledzi, nie blokuje).
+ * @param {"obrona"|"unik"|"parowanie"} reakcja
+ */
+export async function rzutObrony(aktor, reakcja = "obrona", { szybki = false } = {}) {
+  if (!["obrona", "unik", "parowanie"].includes(reakcja)) reakcja = "obrona";
+  const reakcjaZuzywa = reakcja === "unik" || reakcja === "parowanie";
+  if (reakcjaZuzywa && aktor.maStan("zaskoczenie")) {
+    return ui.notifications.warn(game.i18n.localize("EL.Uwaga.zaskoczonyBezReakcji"));
+  }
+  const wynik = await przeprowadzTest(aktor, {
+    tytul: game.i18n.localize("EL.Reakcja." + reakcja), wiersze: wierszeObrony(aktor, reakcja), szybki,
+    rodzaj: "obrona", trudnosc: false, minimum: minimumObrony(aktor)
+  });
+  if (wynik && reakcjaZuzywa) await aktor.uzyjReakcji();
+  return wynik;
+}
+
 /**
  * Obrońca reaguje na atak z karty `message` (cel nr `i`).
  * @param {"obrona"|"unik"|"parowanie"|"brak"} reakcja   „brak” = bez obrony (np. Nieprzytomny), atak trafia
@@ -166,6 +191,9 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
   const aktor = await fromUuid(cel.aktor);
   if (!aktor?.isOwner) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
 
+  // Nieprzytomny się nie broni: każda reakcja działa jak „Bez obrony” (atak trafia automatycznie).
+  const nieprzytomny = aktor.maStan("nieprzytomnosc");
+  if (nieprzytomny) reakcja = "brak";
   const zaskoczony = aktor.maStan("zaskoczenie");
   if (zaskoczony && (reakcja === "unik" || reakcja === "parowanie")) {
     return ui.notifications.warn(game.i18n.localize("EL.Uwaga.zaskoczonyBezReakcji"));
@@ -178,22 +206,25 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
   let obrona;
   if (reakcja === "brak") {
     obrona = { ...migawka, sukcesy: 0, automatyczne: true };
-    await naCzat(game.i18n.format("EL.Czat.bezObrony", { nazwa: aktor.name }), { aktor });
+    await naCzat(game.i18n.format(nieprzytomny ? "EL.Czat.nieprzytomnyBezObrony" : "EL.Czat.bezObrony", { nazwa: aktor.name }), { aktor });
   } else {
     const tytul = `${game.i18n.localize("EL.Reakcja." + reakcja)}: ${aktor.name}`;
     const wiersze = wierszeObrony(aktor, reakcja);
-    const minimum = aktor.maStan("oslepienie") ? 2 : 0;
+    const minimum = minimumObrony(aktor);
     const tryb = game.settings.get(SYSTEM_ID, "trybObrony");
     if (tryb === "prog") {
       // Stały próg: bez rzutu, karta obrony pokazuje próg z rozbiciem.
       const wybor = szybki ? bezOkna(wiersze) : await oknoTestu({ tytul, wiersze, trudnosc: false, wsparcie: false });
       if (!wybor) return;
-      const prog = Math.max(minimum, sumaPuli(wybor.wiersze));
+      const suma = sumaPuli(wybor.wiersze);
+      const prog = Math.max(minimum, suma);
       obrona = { ...migawka, sukcesy: prog };
+      const wierszeKarty = wybor.wiersze.filter(w => w.aktywne && w.wartosc).map(w => ({ nazwa: w.nazwa, wartosc: w.wartosc }));
+      if (prog > suma) wierszeKarty.push({ nazwa: game.i18n.localize("EL.Test.minimum"), wartosc: prog - suma });
       const { utworzKarte } = await import("../czat/karty.mjs");
       await utworzKarte({
         rodzaj: "obrona", trybProg: true, aktor: aktor.uuid, img: aktor.img, tytul, podtytul: karta.atak.bron.nazwa,
-        wiersze: wybor.wiersze.filter(w => w.aktywne && w.wartosc).map(w => ({ nazwa: w.nazwa, wartosc: w.wartosc })),
+        wiersze: wierszeKarty,
         wyniki: [], dodatkowe: prog, heroizm: 0, trudnosc: 0, krytycznySukces: false
       }, { aktor });
     } else {

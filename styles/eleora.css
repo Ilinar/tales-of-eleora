@@ -25,6 +25,13 @@
   gap: 0.5rem;
 }
 
+/* Przewijanie: w pojedynczej zakładce nagłówek stoi, przewija się zakładka; w „Wszystko” przewija się całe okno. */
+.eleora.arkusz-postaci .window-content { overflow: hidden; }
+.eleora.arkusz-postaci .window-content > .naglowek { flex: 0 0 auto; }
+.eleora.arkusz-postaci .tab-czesc { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 0.25rem; }
+.eleora.arkusz-postaci.widok-wszystko .window-content { overflow-y: auto; }
+.eleora.arkusz-postaci.widok-wszystko .tab-czesc { flex: 0 0 auto; min-height: auto; overflow: visible; }
+
 .eleora input[type="number"] { width: 3.2em; text-align: center; }
 .eleora input.mod { width: 2.8em; color: var(--el-szary); }
 .eleora a[data-action], .eleora .rzut { cursor: pointer; }

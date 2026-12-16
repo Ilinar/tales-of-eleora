@@ -45,6 +45,9 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 ## Statystyki wyprowadzone
 - Zdrowie = 9 + Krzepa² (zweryfikowane: Krzepa 2 daje 13, Krzepa 3 daje 18).
 - Obrona = Zręczność + Intuicja + premia z Pancerza. Atak chybia, jeśli atakujący nie ma więcej sukcesów niż kości Obrony.
+  **Decyzja użytkownika (16.12.2026, do potwierdzenia z autorem):** remis wygrywa atakujący, jak w teście spornym
+  (w obu trybach Obrony), ale 0 : 0 to chybienie. Pula Obrony przytomnej postaci to zawsze co najmniej 2 kości,
+  niezależnie od modyfikatorów i stanów; nieprzytomny się nie broni (atak trafia automatycznie).
 - Koncentracja = Wola (zweryfikowane).
 - *Niezweryfikowane dosłownie*: Hart = Wola + Intelekt, Wytrzymałość = 2 × Krzepa, Unik = Zręczność,
   Parowanie/Zasłona = 1 + premia tarczy.
@@ -145,7 +148,8 @@ Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprz
 2. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).
 3. **Przebicie w Arkanach**: co dają sukcesy ponad Trudność słowa?
 4. **Atak a Obrona**: Obrona jest liczbą kości rzucanych przez obrońcę czy stałym progiem? Na stronie:
-   „atak chybia, gdy atakujący nie ma więcej sukcesów niż liczba kostek Obrony”.
+   „atak chybia, gdy atakujący nie ma więcej sukcesów niż liczba kostek Obrony”. Przyjęte na razie: remis trafia
+   (decyzja użytkownika), co przy stałym progu odbiega od brzmienia strony — zapytać autora.
 
 ## Jeszcze nieprzeczytane dosłownie
 - Statystyki (wzory wyprowadzone): część stoi na streszczeniach.

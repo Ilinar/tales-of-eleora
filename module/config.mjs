@@ -6,6 +6,9 @@
 
 export const SYSTEM_ID = "tales-of-eleora";
 
+/** Pula obrony przytomnej postaci nigdy nie spada poniżej tylu kości, niezależnie od modyfikatorów i stanów. */
+export const MIN_KOSCI_OBRONY = 2;
+
 /** Atrybuty w kolejności z karty Roll20. `grupa` decyduje, który modyfikator (Fizyczny/Psychiczny) dochodzi do puli. */
 export const ATRYBUTY = {
   sila:      { etykieta: "EL.Atrybut.sila",      grupa: "fizyczny" },
@@ -100,7 +103,7 @@ export const STANY = {
   oszolomienie:    { max: 1, ikona: "icons/svg/daze.svg" },
   oslepienie:      { max: 1, ikona: "icons/svg/blind.svg", kosci: [
     { zakres: "fizyczne", wartosc: -2 }, { zakres: "percepcja", wartosc: -2 },
-    { zakres: "atak", wartosc: -2 }, { zakres: "obrona", wartosc: -2, minimumObrony: 2 }] },
+    { zakres: "atak", wartosc: -2 }, { zakres: "obrona", wartosc: -2 }] },
   paraliz:         { max: 1, ikona: "icons/svg/paralysis.svg" },
   podpalenie:      { max: 99, ikona: "icons/svg/fire.svg" },
   powalenie:       { max: 1, ikona: "icons/svg/falling.svg", kosci: [{ zakres: "fizyczne", wartosc: -2 }, { zakres: "obrona", wartosc: -2 }] },
