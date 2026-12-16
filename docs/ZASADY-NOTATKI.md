@@ -1,0 +1,154 @@
+# Notatki z zasad (wyciąg do implementacji)
+
+Źródło: https://talesofeleora.com (rozdz. I „Zasady”, rozdz. II „Postać”). Wyciąg z 2026-12-16.
+Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąga dla implementacji.
+
+## Kości i testy
+- Wszystkie rzuty to k6. Sukces to wynik 4–6. Pula to liczba kości.
+- **Pula testu umiejętności** = poziom atrybutu + poziom umiejętności. Test samego atrybutu: 2 × atrybut.
+- **Trudność** to liczba wymaganych sukcesów. **Przebicie** to sukcesy ponad Trudność.
+- Krytyczna porażka: żadnego sukcesu. Opcjonalny krytyczny sukces: sukces na wszystkich kościach.
+- Tabela wyniku (przy Trudności): 0 kryt. porażka, 1 porażka, 2 niepełny sukces (kara), 3 o włos, 4 pełny sukces,
+  5+ bonus. *(Do sprawdzenia: tabela wygląda na liczoną dla konkretnej Trudności. Ustalić jej ogólną postać.)*
+- **Rodzaje testów**:
+  - Test Trudności.
+  - Test Sporny: przy remisie wygrywa inicjator.
+  - Test Ciągły: sukcesy z kolejnych prób sumują się.
+- **Wsparcie**: każdy sukces pomagającego daje +1 kość. Krytyczna porażka pomagającego oznacza porażkę całego testu.
+- **Kości Heroizmu**: można mieć maksymalnie tyle, ile wynosi Wola. Każda daje darmowe sukcesy równe Woli.
+
+## Atrybuty, umiejętności, PD
+- Siła, Zręczność, Krzepa, Wola, Charyzma, Intelekt, Intuicja. Zakres 1–6, przy tworzeniu postaci maksymalnie 3.
+- **Umiejętności** (24):
+
+  | Atrybut | Umiejętności |
+  |---|---|
+  | Siła | Atletyka, Broń ciężka, Walka wręcz |
+  | Zręczność | Akrobatyka, Kradzież, Ukrywanie, Broń lekka |
+  | Krzepa | Bieganie, Pływanie, Sterowanie |
+  | Charyzma | Perswazja, Blef, Zastraszanie, Handel |
+  | Intelekt | Alchemia, Arkana, Etykieta, Wiedza, Medycyna, Natura |
+  | Intuicja | Percepcja, Występy, Empatia, Zwierzęta |
+  | Wola | brak umiejętności |
+
+- **Koszty PD**:
+  - atrybut: nowy poziom × 10 (Wola: × 20);
+  - umiejętność: nowy poziom × 5;
+  - umiejętność może mieć najwyżej 2 × atrybut;
+  - atrybut można podnieść dopiero, gdy któraś powiązana umiejętność jest na maksimum.
+- **Tworzenie postaci**:
+  - 200 PD, na atuty maksymalnie 50 PD;
+  - Typ: poziom 2 kosztuje 20 PD, poziom 3 kosztuje 30 PD (ogólnie 10 × nowy poziom);
+  - każdy kolejny Archetyp kosztuje o 50 PD więcej niż poprzedni.
+- **Stan**: Kmieć 0, Mieszczanin 30, Szlachta 60. Jest 9 plemion: każde daje umiejętności startowe i cechę plemienną.
+
+## Statystyki wyprowadzone
+- Zdrowie = 9 + Krzepa² (zweryfikowane: Krzepa 2 daje 13, Krzepa 3 daje 18).
+- Obrona = Zręczność + Intuicja + premia z Pancerza. Atak chybia, jeśli atakujący nie ma więcej sukcesów niż kości Obrony.
+- Koncentracja = Wola (zweryfikowane).
+- *Niezweryfikowane dosłownie*: Hart = Wola + Intelekt, Wytrzymałość = 2 × Krzepa, Unik = Zręczność,
+  Parowanie/Zasłona = 1 + premia tarczy.
+- Inicjatywa: rzut tyloma kośćmi, ile wynosi poziom Inicjatywy. Remis rozstrzyga Intuicja, potem Zręczność, potem los.
+- Podstawowy Ruch: 3 m.
+- Splendor: dodaje się do obrony przed Wpływem. Poniżej 0 postać jest traktowana jak zwierzę, poniżej −3 jak bestia.
+
+## Obrażenia
+- **Fizyczne** są trwałe i leczą się przy Odpoczynku. **Ogłuszające** znikają po pierwszym Odpoczynku.
+- Ogłuszające zadane Oszołomionej postaci zamieniają się w Fizyczne.
+- Pancerz zmniejsza Fizyczne o 1 za punkt. Odporność zmniejsza Ogłuszające o 1 za punkt. Niektóre bronie mają Redukcję Pancerza.
+- Atak wręcz (bez broni) zadaje Ogłuszające równe Przebiciu. Atak bronią: obrażenia broni + Przebicie.
+- Magiczne leczenie zapisuje się osobno i leczy się w pierwszej kolejności.
+- Przy Zdrowiu ≤ 0 postać traci przytomność. Po obrażeniach Fizycznych krwawi i umiera.
+- Trafiona część ciała (k6): 1 głowa, 2 tułów, 3 prawa ręka, 4 lewa ręka, 5 prawa noga, 6 lewa noga.
+  Do tego tabele skutków (wynik 6 oznacza śmierć).
+
+## Walka
+- Tura: 2 Akcje + 1 Reakcja. W Turze Zaskoczenia: 1 Akcja + 1 Reakcja.
+- Atak to test sporny umiejętności bojowej (Walka wręcz / Broń lekka / Broń ciężka) przeciw Obronie.
+- **Modyfikatory ataku**:
+  - dystans: −1 kość za każde pełne 20 m;
+  - przeszkoda: −3 kości;
+  - płaz: −3 kości, obrażenia Ogłuszające;
+  - celowanie: +1 kość za każde użycie, maksymalnie +3;
+  - szarża: co najmniej 4 m ruchu, +1 kość za każde 2 m;
+  - flanka: pełna +2, półflanka +1;
+  - trudny teren: 1 m kosztuje 2 m;
+  - ciemność: −2 kości.
+- **Dwie bronie**: druga broń −3 kości (ciężka), −2 (lekka), −1 (cecha Krótka).
+- **Broń improwizowana**: −2 kości, rozpada się po 3 atakach. Obrażenia: 1 (wręcz), 2 (lekka), 3 (ciężka).
+- **Reakcje obronne**:
+  - Unik: +Zręczność kości do Obrony;
+  - Parowanie: +1 lub premia tarczy;
+  - Zasłona (Akcja): +1 lub premia tarczy.
+- **Nazwy akcji spotykane w tekście**: Ruch, Atak, Atak Okazyjny, Interakcja, Inkantacja, Przygotowanie, Zasłona,
+  Sterowanie, Okrzyk, Wyzwolenie, Odskok, Komenda, Przeładowanie, Dobycie, Praca.
+
+## Stany
+
+| Stan | Działanie | Limit |
+|---|---|---|
+| Krwawienie | 1 obrażenie na koniec każdej z 3 tur. Tamowanie: Medycyna, Trudność 2, +1 za każde kolejne nałożenie | 3 |
+| Osłabienie | −2 kości do następnego testu | 3 |
+| Osaczenie | 4 sąsiadujących przeciwników: −2 do Obrony | |
+| Oślepienie | −2 kości do testów fizycznych i Percepcji. Obrona nie spada poniżej 2 | |
+| Powalenie | −2 do Obrony i testów fizycznych, ruch 1 m. Wstanie kosztuje akcję Ruchu | |
+| Unieruchomienie | −1 do testów fizycznych i Obrony, +1 kary za każde kolejne nałożenie | 3 |
+| Zmrożenie | −1 do Obrony, −1 m ruchu | 3 |
+| Szał | +2 kości do Ataku, odporność na Przerażenie, musi atakować najbliższą postać | |
+| Podpalenie | 1 obrażenie Fiz. za poziom na koniec tury. Każda akcja Interakcji zmniejsza poziom o 3 | |
+| Zaskoczenie | brak reakcji obronnej | |
+| Inspiracja | +2 kości | 3 |
+| Oszołomienie | 1 akcja zamiast 2 | |
+| Zmęczenie | −1 kość do testów (także Obrony). Po 5. punkcie utrata przytomności | 5 |
+
+Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprzytomność, Przerażenie, Uraza.
+
+## Czas wolny (Okna)
+- Co tydzień przysługuje 1 Odpoczynek i 1 akcja Okna.
+- **Akcje Okna**:
+  - Trening: każdy sukces −1 PD kosztu rozwoju, najwyżej do połowy kosztu;
+  - Relacje: 1 Kość Heroizmu;
+  - Praca: 5 groszy za sukces (Rzemiosło ×2);
+  - Alchemia: 1 substancja za sukces;
+  - Walki: 10 groszy za sukces, 1 obrażenie Fiz. za każdą kość bez sukcesu;
+  - Kradzież: Trudność 1–4.
+- **Podróż**: 1 Zmęczenie za każde rozpoczęte 4 godziny. Wierzchowiec: pierwsze 4 godziny bez Zmęczenia. Pojazd: pierwsze 8 godzin.
+
+## Magia (formy)
+- **Arkana (Słowa Mocy)**:
+  - formuła = Intencja > Projekcja > Alokacja, zamykana Zamknięciem; kolejność zależy od zakonu, np.
+    Karmazynowi: Projekcja > Alokacja > Intencja (+) > Zamknięcie;
+  - każde słowo to osobna Inkantacja, test Zdolności Magicznych o Trudności = poziom słowa;
+  - każde Wzmocnienie zwiększa Trudność o poziom słowa;
+  - nauka słowa kosztuje 5 PD i wymaga Intelektu ≥ poziom słowa;
+  - Koncentracja: 1 punkt za akcję zaklęcia, 1 punkt za turę bez rzucania; poniżej 0 zaklęcie się zrywa;
+  - Zerwanie: 3 nieuniknione obrażenia Fiz.;
+  - około 130 słów w grupach: Formy, Iluzji, Pętające, Transformacji, Wzrostu, Destrukcji, Kinetyczne, Umysłu,
+    Wolne, Żywiołów, Kontroli, Alokacje, Rozkazu.
+- **Wiara**:
+  - Modlitwy (Błogosławieństwa, Przekleństwa);
+  - Litania = Inwokacja > Wezwania > Doksologia; Kapłan musi trzymać kolejność, Guślarz nie
+    (Trudność Wywołania = liczba Wezwań);
+  - Świętokradztwo: 1 Zmęczenia.
+- **Dzika Magia / Emanacje**:
+  - emocje: Gniew, Wstręt, Smutek, Zwątpienie, Strach, Oddanie, Radość, Entuzjazm;
+  - zasoby: Skupiona Moc dla każdej emocji, Przesycenie (3 Przesycenia dają 1 Wzmocnienie);
+  - akcje: Skupienie, Wyzwolenie, Wyładowanie; reakcje: Rozładowanie, Oczyszczenie;
+  - porażka wywołuje Wybuch Mocy z losowymi szkodami;
+  - u Czarownika umiejętnością magiczną jest Empatia, a Intuicja ogranicza poziom Emanacji.
+- **Bard**: pieśni oparte na Występach, każde Przebicie daje Wzmocnienie.
+
+## Niejasności (do wyjaśnienia z autorem)
+1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,
+   a słowo i tak działa. Inny mówi, że brak sukcesów zrywa zaklęcie, „za wyjątkiem zaklęć magii Arkanicznej”.
+   Do ujednolicenia.
+2. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).
+3. **Przebicie w Arkanach**: co dają sukcesy ponad Trudność słowa?
+4. **Atak a Obrona**: Obrona jest liczbą kości rzucanych przez obrońcę czy stałym progiem? Na stronie:
+   „atak chybia, gdy atakujący nie ma więcej sukcesów niż liczba kostek Obrony”.
+
+## Jeszcze nieprzeczytane dosłownie
+- Statystyki (wzory wyprowadzone): część stoi na streszczeniach.
+- Ekwipunek: cechy broni, pancerze, ceny, przelicznik Gryf/grosz.
+- Koniec rozdziału magii: reguły Wiary, Alokacje, Dzika Magia, pełne Emanacje.
+- Archetypy Łotr i Mag (luka w lekturze), Szkoły Fechtunku, Zdolności.

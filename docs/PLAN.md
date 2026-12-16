@@ -1,0 +1,165 @@
+# Tales of Eleora — system dla Foundry VTT: plan
+
+Status: **planowanie**. Etap 1 jeszcze nie rozpoczęty. Czeka na pliki karty postaci z Roll20 (`_ref/roll20/`).
+
+## Cel
+
+Własny **system** Foundry VTT (nie moduł). Działa na czystym Foundry, bez żadnych dodatkowych modułów.
+Ma odciążyć stół z liczenia w pamięci: pule kości, sukcesy, Przebicie, Obrona, pancerz, stany, akcje.
+
+Założenia:
+- **UX wzorowany na WFRP4e**: okno testu z modyfikatorami, karta wyniku w czacie, test sporny rozstrzygany
+  przyciskiem, „zadaj obrażenia” jednym kliknięciem, stany z poziomami w HUD tokena. Wzorujemy się na działaniu,
+  nie kopiujemy kodu.
+- Dopasowanie do Eleory i miejsce na dalsze dopracowywanie zasad przez autora.
+- **Teksty edytowalne przez autora strony** (zna HTML/WordPress, nie musi znać JS ani Foundry).
+- Wykorzystanie istniejącej **karty postaci z Roll20**: jej układu, nazw pól i wyliczeń.
+- Repo publiczne `github.com/Ilinar/tales-of-eleora`. Autor zasad ma dostęp jako collaborator, a później
+  ewentualnie transfer repo.
+- Treść: mieszana. Podstawy (umiejętności, broń, stany, tabele) wprowadza Ilinar/Claude, atuty i magię uzupełnia autor.
+
+## Ocena złożoności
+
+| Element | Trudność | Uwagi |
+|---|---|---|
+| Atrybuty, 24 umiejętności, pula = atrybut + umiejętność, koszty PD | łatwe | `Nd6cs>=4` liczy sukcesy natywnie |
+| Dwa rodzaje obrażeń (Fizyczne / Ogłuszające) | średnie | Pancerz działa na Fiz., Odporność na Ogł.; Ogł. zamieniają się w Fiz. u Oszołomionego; leczenie magiczne osobno; Odpoczynek |
+| 2 Akcje + 1 Reakcja + darmowe działania | średnie | Licznik przy uczestniku walki, log, reset na początku tury; **śledzi, nie blokuje** |
+| Atuty | **trudne** | Około 1/4–1/3 to proste premie (Active Effects). Reszta zmienia zasady: typ obrażeń, użyta umiejętność/atrybut, nowe reakcje, dodatkowe akcje, znaczniki na celach, Zwierzęcy Towarzysze |
+| Magia (3+ formy) | **najtrudniejsze** | Arkana: formuły ze Słów Mocy. Wiara: Litanie. Dzika Magia / Emanacje: zapasy mocy dla emocji, Przesycenie, Wybuch Mocy |
+
+### Atuty: punkty zaczepienia
+Zamiast pisać osobny kod dla każdego atutu, wzorem WFRP4e system udostępnia nazwane punkty zaczepienia, które atut
+może deklaratywnie zmieniać (w YAML):
+- `pula` (±kostki, warunkowo),
+- `umiejetnosc` / `atrybut` (zamiana użytej cechy),
+- `obrazenia` (typ, wartość),
+- `limity` (akcje, reakcje),
+- `poczatekTury` / `koniecTury`,
+- `reakcja` (nowa reakcja na liście).
+
+Najdziwniejsze atuty dostają krótki skrypt.
+
+### Magia: najważniejsze elementy
+- **Arkana**:
+  - formuła = Intencja > Projekcja > Alokacja (+ Zamknięcie), z wariantami kolejności zależnymi od zakonu;
+  - każde słowo to osobny test o Trudności = poziom słowa, a każde Wzmocnienie zwiększa Trudność o poziom;
+  - Koncentracja = Wola, spalana co turę; Zerwanie zadaje 3 nieuniknione Fiz.;
+  - około 130 słów.
+- **Wiara**:
+  - Litania = Inwokacja > Wezwania > Doksologia;
+  - Kapłan musi trzymać kolejność, Guślarz nie;
+  - efekty powtarzają się co turę;
+  - Świętokradztwo kosztuje 1 Zmęczenia.
+- **Dzika Magia / Emanacje**:
+  - Skupiona Moc dla każdej emocji (Gniew, Strach, Radość, Smutek…) i Przesycenie;
+  - akcje Skupienie, Wyzwolenie, Wyładowanie oraz Rozładowanie i Oczyszczenie jako reakcje;
+  - porażka wywołuje Wybuch Mocy z losowymi szkodami.
+- Wymaga: kreatora formuły, licznika Koncentracji na turę, szablonów obszaru (MeasuredTemplate), efektów trwałych.
+
+## Etapy
+
+1. **Rdzeń**: karta, testy, walka, dwa rodzaje obrażeń, licznik akcji, stany, szkielet atutów.
+2. **Ekwipunek + atuty**: cechy broni, pancerze, archetypy/typy z poziomami, plemiona, Cechy.
+3. **Magia Arkanów**.
+4. **Magia Wiary + Dzika Magia / Emanacje**.
+
+Testy przy stole są możliwe już po etapie 1.
+
+## Struktura repo (docelowa)
+
+```
+system.json
+module/            JS (ESM): DataModels, dokumenty, testy, karty czatu, ekonomia akcji
+templates/         Handlebars (.hbs): karta postaci, okna, karty czatu
+styles/            CSS
+lang/pl.json       teksty interfejsu
+content/           ŹRÓDŁO PRAWDY dla treści: Markdown + nagłówek YAML, jeden plik na pozycję
+  umiejetnosci/ stany/ bron/ pancerze/ atuty/ tabele/
+tools/build-packs.mjs   content/** -> packs/ (kompendia), przez @foundryvtt/foundryvtt-cli
+packs/             generowane
+_ref/roll20/       karta z Roll20 (materiał referencyjny, nie trafia do zipa)
+docs/              plan, notatki z zasad
+.github/workflows/release.yml
+```
+
+Przykład pliku treści (`content/umiejetnosci/bron-lekka.md`):
+
+```markdown
+---
+typ: umiejetnosc
+nazwa: Broń lekka
+atrybut: zrecznosc
+---
+Opis w zwykłym Markdown albo HTML…
+```
+
+- Autor może edytować `content/` w przeglądarce na GitHubie (ikona ołówka). Instrukcja w `CONTRIBUTING.md` po polsku.
+- `build-packs` waliduje pliki i zgłasza błędy po polsku, z nazwą pliku.
+- Release jak w modułach WFRP4e użytkownika:
+  - tag `v*` uruchamia Action: build packs → zip → GitHub Release;
+  - manifest: `https://github.com/Ilinar/tales-of-eleora/releases/latest/download/system.json`;
+  - testerzy instalują system przez link manifestu i dostają auto-aktualizacje.
+- Foundry: kompatybilność minimum v13, zweryfikowane v14.
+- Licencja: kod MIT (Ilinar); treść zasad © autor systemu.
+
+## Zakres etapu 1 (rdzeń)
+
+1. **DataModels**:
+   - Actor `postac` / `bn`: 7 atrybutów (1–6), 24 umiejętności, Splendor, Zmęczenie (0–5), Kości Heroizmu
+     (max = Wola), Pancerz / Odporność.
+   - Wyliczane: Zdrowie max = 9 + Krzepa², Obrona = Zręczność + Intuicja + Pancerz, Hart, Koncentracja = Wola, Inicjatywa.
+   - Itemy: `umiejetnosc`, `bron`, `pancerz`, `atut`.
+2. **Okno testu**:
+   - pula = atrybut + umiejętność (sam atrybut: ×2);
+   - ±kostki z modyfikatorów i stanów, każda pozycja z nazwą źródła;
+   - Trudność, Wsparcie;
+   - karta czatu: sukcesy, Przebicie, opis z tabeli wyników, krytyczna porażka/sukces;
+   - przycisk „Kość Heroizmu” (+Wola sukcesów).
+3. **Atak / test sporny**:
+   - atak vs Obrona celu;
+   - reakcje obrońcy jako przyciski (Unik, Parowanie, Zasłona);
+   - modyfikatory walki w oknie: dystans, celowanie, szarża, flanka, płaz, dwie bronie, broń improwizowana.
+4. **Obrażenia**:
+   - broń + Przebicie − Pancerz (Fiz.) / − Odporność (Ogł.);
+   - dwa liczniki na jednym pasku Zdrowia;
+   - konwersja przy Oszołomieniu, leczenie magiczne osobno;
+   - przycisk „zadaj obrażenia”;
+   - Odpoczynek: kasuje Ogł., test Krzepy leczy Fiz.;
+   - przy Zdrowiu ≤ 0: utrata przytomności i tabela ran k6 dla części ciała.
+5. **Ekonomia akcji**:
+   - licznik 2 Akcje + 1 Reakcja + darmowe działania w trackerze walki i na karcie;
+   - reset na początku tury, log w czacie;
+   - przekroczenie tylko podświetla, nic nie blokuje;
+   - limity modyfikowalne przez atuty.
+6. **Stany**:
+   - statusy tokena z poziomami i limitami: Krwawienie ×3, Osłabienie, Powalenie, Oślepienie, Unieruchomienie,
+     Zmrożenie, Oszołomienie, Podpalenie, Szał, Inspiracja, Zmęczenie…;
+   - kary wchodzą do puli automatycznie;
+   - Krwawienie i Podpalenie zadają obrażenia na koniec tury.
+7. **Szkielet atutów**: punkty zaczepienia (patrz wyżej), zademonstrowane na 3–5 atutach (np. tatuaż Skorpiona:
+   ataki wręcz zadają Fizyczne).
+8. **Karta postaci** wg układu z Roll20: zakładki postać / walka / ekwipunek / atuty / notatki, po polsku.
+
+## Weryfikacja (etap 1)
+
+- **Offline**:
+  - testy jednostkowe wyliczeń i rozstrzygania testu (vm + mocki, wzorem `Projekty\_bb-test`);
+  - `build-packs` na `content/`.
+- **Lokalny Foundry** (kopia do `AppData\Local\FoundryVTT\Data\systems\tales-of-eleora`), nowy świat testowy:
+  - postać + BN;
+  - test z Trudnością;
+  - atak z pancerzem;
+  - oba typy obrażeń;
+  - stany;
+  - licznik akcji w walce.
+  - **Przed startem serwera zapytać o licencję.** Opcjonalnie E2E Playwright (`Projekty\_e2e`).
+- **Release v0.1.0**: instalacja przez manifest na czystej instancji, zaproszenie autora jako collaborator.
+
+## Otwarte sprawy
+
+- [ ] Pliki karty z Roll20 → `_ref/roll20/`.
+- [ ] Imię lub nick autora zasad do `authors` oraz jego login GitHub (collaborator).
+- [ ] Dokończyć lekturę: koniec rozdziału magii (Wiara, Alokacje, Dzika Magia, Emanacje), Statystyki dosłownie,
+      Ekwipunek (cechy broni, pancerze).
+- [ ] Niejasności do wyjaśnienia z autorem: patrz `docs/ZASADY-NOTATKI.md`.
