@@ -40,7 +40,7 @@ Otrzymujesz 1 punkt Pancerza.
 - Tekst z dwukropkiem albo cudzysłowem bierz w cudzysłów: `reakcje: "Potężny Atak: …"`.
 - Linia zaczynająca się od `#` w nagłówku to komentarz i nie trafia do gry.
 - Opis to zwykły tekst. Pusta linia zaczyna nowy akapit. Działa `**pogrubienie**`, `*kursywa*`, nagłówki `#### Tytuł`,
-  listy z `- ` na początku linii, a także zwykły HTML.
+  listy z `- ` na początku linii, ramki (każda linia zaczyna się od `> `, np. opis reakcji), a także zwykły HTML.
 - `img` (obrazek) jest opcjonalne, to ścieżka do ikony Foundry, np. `icons/svg/shield.svg`.
 
 ## Foldery i typy
@@ -51,6 +51,9 @@ Otrzymujesz 1 punkt Pancerza.
 | `pancerze/` | `pancerz` albo `tarcza` | pancerze i tarcze |
 | `przedmioty/` | `przedmiot` | ekwipunek |
 | `atuty/` | `cecha` | cechy i zdolności (atuty) |
+| `archetypy/<archetyp>/` | `archetyp` (plik `_archetyp.md`) albo `typ` | archetypy i ich typy, folder na archetyp |
+| `plemiona/` | `plemie` | plemiona |
+| `stany/` | `stan` | Kmieć, Mieszczanin, Szlachta |
 | `bestiariusz/` | `bestia` | bestie z Księgi Bestii (wzór: `wilk.md`, z komentarzami) |
 | `zasady/` | `dziennik` | strony zasad (tylko `nazwa` i opis) |
 
@@ -67,6 +70,58 @@ Pancerz: `obrona`, `pancerz`, `odpornosc`, `ciezar`, `cena`. Tarcza: `zaslona`, 
 
 ### Przedmiot
 `miejsce` (podreczny, schowek, ubior, ozdoba), `ilosc`, `splendor`, `ciezar`, `cena`.
+
+## Archetypy i typy
+
+Każdy archetyp ma swój folder, np. `content/archetypy/mag/`. W nim jest `_archetyp.md` (sam archetyp) i po jednym
+pliku na typ (`wolni-magowie.md`). Poziomy zapisuje się w opisie nagłówkami `## Poziom N – Nazwa`:
+
+```markdown
+---
+typ: typ
+nazwa: Wolni Magowie
+archetyp: Mag
+---
+Opis typu (może go nie być).
+
+## Poziom 1 – Własna Droga
+
+Tekst zdolności.
+
+> **Nazwa reakcji** (reakcja)
+> Opis reakcji w ramce.
+
+## Poziom 2 – Wolne Słowa
+
+Tekst zdolności.
+```
+
+- `archetyp` w typie musi być dokładnie nazwą archetypu z `_archetyp.md` (np. „Władca Bestii”).
+- `wymagania` (opcjonalnie), np. `wymagania: Zdolność – Czytanie i Pisanie`.
+- Numer poziomu jest obowiązkowy (1–10) i nie może się powtórzyć. Poziom bez nazwy i opisu wolno pominąć.
+- Drogi (Mazari) to sekcje `## Droga – Baran` na końcu pliku typu, a w nich `### Poziom 3 – Barania Szarża`. Poziom
+  drogi zastępuje na karcie poziom typu o tym samym numerze, jeśli ten nazywa się „Droga …”.
+- Każdy inny nagłówek `## Tytuł` (np. `## Pieśni Barda`) trafia na koniec opisu.
+- Zdolności z poziomów są na razie tylko tekstem na karcie. Działanie mechaniczne dojdzie w ostatnim etapie, razem
+  z atutami.
+
+## Plemiona i stany
+
+Plemię (`plemie`): `jezyki` (tekst), `umiejetnosci` (umiejętności startowe z poziomem) i `premie` (premie do testów,
+które gracz zaznacza w oknie testu, gdy pasują do sytuacji). Cechy plemienne opisuje się w treści.
+
+```yaml
+umiejetnosci:
+  plywanie: 1
+  handel: 1
+premie:
+  - umiejetnosc: sterowanie
+    nazwa: "Dzieci Morza: sterowanie statkiem"
+    wartosc: 1
+```
+
+Stan (`stan`): `koszt` (PD), `gryfy` i `grosze` (sakiewka na start), `limitGryfow` (ile można wydać przy tworzeniu
+postaci) i `ekwipunek` (lista nazw z kompendiów, np. `["Nóż", "Zestaw Podróżny"]`).
 
 ## Atuty (`cecha`)
 

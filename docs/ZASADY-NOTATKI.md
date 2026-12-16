@@ -171,9 +171,20 @@ Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprz
    Czy Krwawienie umierającego trwa do zatamowania (przyjęte), czy 3 tury jak zwykle? Skutki dla nóg 3–5.
 7. **Test sporny 0 : 0**: przyjęte, że inicjator nie wygrywa bez żadnego sukcesu (jak przy ataku).
 
+## Do sprawdzenia przez autora: archetypy i typy na stronie (import 2026-12-16)
+- **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość
+  Kształtów”. Przyjęto, że pierwszy to poziom 6.
+- **Harcownik:** pierwszy poziom „Nabij i jedź!” nie ma numeru. Przyjęto poziom 1.
+- **Chorąży:** poziomy 8 i 9 są puste (sam nagłówek).
+- **Herold / Minstrel:** strona pisze „Minstrel”, karta Roll20 „Ministrel”. Przyjęto nazwę ze strony.
+- Nagłówki poziomów mają na stronie kilka zapisów (z pogrubieniem i bez, jako akapit zamiast nagłówka). Treść w repo
+  jest już ujednolicona.
+- Plemiona: część premii nie mówi, której umiejętności dotyczy („testy w czasie długich marszów”, „odnajdywanie
+  drogi”, „testy przeciwko zwierzętom”). W Foundry są tylko w opisie.
+
 ## Jeszcze nieprzeczytane dosłownie
 - Statystyki (wzory wyprowadzone): część stoi na streszczeniach.
 - Ekwipunek: cechy broni, pancerze, ceny, przelicznik Gryf/grosz.
 - Koniec rozdziału magii: reguły Wiary, Alokacje, Dzika Magia, pełne Emanacje.
-- Archetypy Łotr i Mag (luka w lekturze), Szkoły Fechtunku, Zdolności (pełna lista; atuty w kompendium to
+- Szkoły Fechtunku, Zdolności (pełna lista; atuty w kompendium to
   8 przykładów, pełne teksty Oburęczności i Szczęściarza do uzupełnienia).

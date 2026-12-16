@@ -1,6 +1,6 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 16 grudnia 2026 · wersja 0.2.1 (etap 1 po pierwszych testach w Foundry)
+Ostatnia aktualizacja: 16 grudnia 2026 · wersja 0.2.1 + etap 2 w przygotowaniu (archetypy, typy, plemiona, stany)
 
 ## W skrócie
 
@@ -99,6 +99,23 @@ Krytyczny sukces można włączyć lub wyłączyć, tak samo obrażenia ze stan�
 (domyślnie 1). „Tabela ran” (domyślnie włączona); wyłączona to wariant dla początkujących, w którym postać spadająca
 do 0 od obrażeń Fizycznych od razu ginie.
 
+### Archetypy, plemię i stan (etap 2, jeszcze nie testowane w Foundry)
+- Nowe kompendia **Archetypy i Typy** (11 archetypów, 56 typów, w folderach według archetypu) oraz **Plemiona i Stany**
+  (9 plemion, Kmieć, Mieszczanin, Szlachta). Tekst pochodzi z aktualnej strony zasad.
+- Na kartę przeciąga się **typ**: jego archetyp dochodzi sam. Zakładka Archetyp pokazuje obok siebie poziomy archetypu
+  i typu. Osiągnięte są wyraźne, następny przygaszony, a dalsze schowane pod „Dalsze poziomy”. Kliknięcie poziomu
+  rozwija opis, a dymek wysyła go na czat.
+- Poziom typu i archetypu jest wspólny i zmienia się w nagłówku bloku. Mazari mają wybór drogi: poziomy „Droga Mazari”
+  zamieniają się w zdolności wybranej drogi.
+- Drugi typ tego samego archetypu, drugie plemię albo drugi stan: system pyta, czy zastąpić stary.
+- Po dodaniu **plemienia** system proponuje umiejętności startowe (podnosi tylko niższe) i dopisuje premie plemienia
+  jako nazwane premie do zaznaczenia w oknie testu (np. „Dzieci Morza: sterowanie statkiem”).
+- Po dodaniu **stanu** system proponuje startowy ekwipunek z kompendiów i sakiewkę. Splendor wynika z ubioru,
+  Pieczęci Gildii i Sygnetu Rodowego.
+- Zakładka Doświadczenie pokazuje **koszt archetypów i stanu** w PD. Nic nie dopisuje się samo do wydanych PD.
+- Zdolności z poziomów są na razie tylko opisami. Działać same zaczną w ostatnim etapie, razem z atutami.
+- **Ustawienie świata „Koszt poziomu Typu”:** 10 × nowy poziom (podręcznik) albo 5 × nowy poziom (wariant).
+
 ### Atuty
 Cechy i zdolności to przedmioty, które przeciąga się na kartę (zakładka Postać, sekcja Cechy i zdolności). Atut może
 mieć **efekty**, które działają same:
@@ -136,7 +153,9 @@ wilka jest nazwaną premią +3 przy Percepcji, którą zaznacza się w oknie tes
 ### Kompendia
 - Broń: 37 pozycji.
 - Pancerze i tarcze: 13 pozycji.
-- Przedmioty: 36 pozycji.
+- Przedmioty: 38 pozycji (doszły Pieczęć Gildii i Sygnet Rodowy).
+- Archetypy i Typy: 11 archetypów, 56 typów (ze strony zasad).
+- Plemiona i Stany: 9 plemion, 3 stany.
 - Atuty: 8 przykładowych (Tatuaż Skorpiona, Gruba Skóra, Z Innej Gliny, Mocna Głowa, Oburęczność, Dowódca,
   Szczęściarz, Przekonujący). Resztę uzupełni autor.
 - Bestiariusz: na razie jedna bestia do testów, Wilk z Księgi Bestii.
@@ -195,6 +214,14 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - [ ] Same Obuchowe do 0 Zdrowia: tylko Nieprzytomność, bez krwawienia.
 - [ ] Test sporny: z zaznaczonym celem kliknijcie umiejętność, przeciwnik odpowiada przyciskiem. Remis wygrywa
       inicjator. Kość Heroizmu przeciwnika na jego karcie poprawia wynik na karcie sporu.
+- [ ] Archetypy: przeciągnijcie typ Wolni Magowie. Archetyp Mag pojawia się sam. Zmieńcie poziom na 3: poziomy 1–3
+      są wyraźne, 4 przygaszony, reszta pod „Dalsze poziomy”. Dymek przy poziomie wysyła opis na czat.
+- [ ] Mazari: wybór drogi (np. Baran) zamienia poziomy 1, 3, 5, 7 i 10 na zdolności drogi.
+- [ ] Drugi typ Maga (np. Biali Magowie): pytanie o zastąpienie, poziom zostaje.
+- [ ] Plemię (np. Beregowie): pytanie o umiejętności startowe, Pływanie/Handel/Perswazja na 1, premie widoczne
+      w oknie testu Sterowania i Perswazji (do zaznaczenia).
+- [ ] Stan Szlachta: ekwipunek (ubiór, sygnet, zestaw podróżny, nóż, szabla), sakiewka 1 G, Splendor rośnie o 4.
+- [ ] Zakładka Doświadczenie: koszt (np. Mag 3 + Wojownik 1 + Szlachta = 160 PD). Ustawienie ×5 zmienia koszt typów.
 - [ ] Wspieranie: drugi gracz zaznacza swój token i klika „Wesprzyj”. Jego sukcesy dorzucają kości; drugi pomocnik
       nie ma już przycisku (limit 1). Krytyczna porażka pomocnika oblewa test.
 

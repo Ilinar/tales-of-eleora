@@ -1,6 +1,6 @@
 # Tales of Eleora — system dla Foundry VTT: plan
 
-Status: **etap 1 zbudowany** (etap 1a + atuty, tabela ran, test sporny, Wspieranie), czeka na pierwsze testy w Foundry (robią je testerzy; postępy dla nich: `docs/POSTEPY.md`). Wzór karty z Roll20 (HTML z sheetworkerami, bez CSS) jest w `_ref/roll20/sheet.html`.
+Status: **etap 1 przetestowany** (wersja 0.2.1), **etap 2 zbudowany** (archetypy, typy, plemiona, stany), czeka na testy w Foundry (robią je testerzy; postępy dla nich: `docs/POSTEPY.md`). Wzór karty z Roll20 (HTML z sheetworkerami, bez CSS) jest w `_ref/roll20/sheet.html`.
 
 ## Cel
 
@@ -59,10 +59,16 @@ Najdziwniejsze atuty dostają krótki skrypt.
 
 ## Etapy
 
-1. **Rdzeń**: karta, testy, walka, dwa rodzaje obrażeń, licznik akcji, stany, szkielet atutów.
-2. **Ekwipunek + atuty**: cechy broni, pancerze, archetypy/typy z poziomami, plemiona, Cechy.
-3. **Magia Arkanów**.
-4. **Magia Wiary + Dzika Magia / Emanacje**.
+Kolejność ustalona z użytkownikiem 2026-12-16:
+1. **Rdzeń**: karta, testy, walka, dwa rodzaje obrażeń, licznik akcji, stany, szkielet atutów (zbudowany, 0.2.1).
+2. **Archetypy, Typy, Plemiona, Stan** (zbudowany, opis niżej).
+3. **Okrzyki i alchemia** (dane są w sheetworkerze karty Roll20: `OKRZYKI`, `RECEPTURY`).
+4. **Magia Arkanów**.
+5. **Magia Wiary + Dzika Magia / Emanacje**.
+6. **Kreator postaci** krok po kroku: plemię → stan → archetyp i typ → atuty → atrybuty i umiejętności, z limitami
+   tworzenia (200 PD, atrybut ≤ 3, atuty ≤ 50 PD, 1 poziom typu) i zapisem wydatków do PD.
+7. **Mechanika zdolności typów razem z atutami**: punkty zaczepienia `efekty` z `module/rules/atuty.mjs` także
+   w poziomach typów i archetypów oraz w plemionach (np. Wzrost Mocy, Przyzwyczajenie Smołyczy: +1 Wytrzymałości).
 
 Testy przy stole są możliwe już po etapie 1.
 
@@ -221,6 +227,33 @@ budowanie kompendiów przy każdym pushu.
 
 **Poza etapem 1** (etap 2 i dalej): magia, alchemia, okrzyki, dane archetypów (`DANE` z sheetworkera), plemiona,
 tworzenie postaci.
+
+## Etap 2: Archetypy, Typy, Plemiona, Stan (zbudowany 2026-12-16)
+
+**Decyzje użytkownika:** treść ze strony https://talesofeleora.com/postac/, nie z karty Roll20 (ma przestarzałe
+dane, np. Wolni Magowie); jeden plik Markdown na archetyp, typ, plemię i stan; zdolności z poziomów tylko jako tekst
+(mechanika w etapie 7); koszt poziomu typu ×10 z opcją ×5 w ustawieniach; stare pola tekstowe (plemię, stan,
+archetypy) usunięte bez migracji.
+
+**Zrobione:**
+- Itemy `archetyp`, `typ` (poziom 1–10, poziomy, drogi Mazari, wybrana droga), `plemie` (języki, umiejętności
+  startowe, premie), `stan` (koszt, sakiewka, limit Gryfów, ekwipunek). Modele: `module/data/items.mjs`.
+- Treść: `content/archetypy/<archetyp>/` (11 archetypów, 56 typów), `content/plemiona/` (9), `content/stany/` (3).
+  Parser poziomów i Markdown: `tools/markdown.mjs` (testy w `test/rozwoj.test.mjs`). Kompendia „Archetypy i Typy”
+  (foldery według archetypu) i „Plemiona i Stany”.
+- Karta: zakładka Archetyp (kolumny poziomów archetypu i typu, wspólny poziom, droga, poziom na czat), sloty Plemię
+  i Stan na zakładce Postać, koszt rozwoju na zakładce Doświadczenie.
+- Hook `createItem` (`module/postac/rozwoj.mjs`): zastąpienie drugiego plemienia, stanu albo typu tego samego
+  archetypu (poziom zostaje), archetyp dochodzi z kompendium do typu, umiejętności startowe i premie plemienia,
+  ekwipunek i sakiewka stanu.
+- Koszty (`module/rules/rozwoj.mjs`): poziom typu = mnożnik × nowy poziom, drugi archetyp 50 PD, każdy następny
+  o 50 więcej, stan według Itemu. Ustawienie świata „Koszt poziomu Typu”.
+
+**Założenia:**
+1. Poziom N archetypu i poziom N typu przychodzą razem (wspólny poziom, jak w Roll20 i na stronie).
+2. Premie plemion są przypisane tylko tam, gdzie strona wprost wymienia umiejętność. Reszta (np. „długie marsze”,
+   „odnajdywanie drogi”) zostaje w opisie.
+3. Zmiana typu w tym samym archetypie zachowuje poziom.
 
 ## Weryfikacja (etap 1)
 
