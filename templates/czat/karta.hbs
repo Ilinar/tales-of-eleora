@@ -37,6 +37,33 @@
     {{#if karta.zuzyte.length}}<p class="zuzyte">{{localize "EL.Karta.zuzyteStany"}}: {{karta.zuzyteNazwy}}</p>{{/if}}
   </details>
 
+  {{#if spor}}
+  <div class="spor">
+    <p>{{localize "EL.Spor.tytul"}} · {{localize "EL.Spor.przeciwnikRzuca"}} <strong>{{spor.testNazwa}}</strong></p>
+    <ol class="cele">
+      {{#each spor.cele}}
+      <li class="cel">
+        <div class="cel-naglowek">
+          <img src="{{img}}" alt="" data-akcja="cel" data-token="{{token}}">
+          <strong>{{nazwa}}</strong>
+          {{#if odpowiedz}}<span class="obrona-info">{{localize "EL.Karta.sukcesy"}}: {{odpowiedz.sukcesy}}</span>{{/if}}
+        </div>
+        {{#if wynik}}
+          {{#if wygralInicjator}}<span class="znacznik zdany">{{localize "EL.Spor.wygrywaInicjator" nazwa=@root.spor.inicjator}}</span>
+          {{else}}<span class="znacznik oblany">{{localize "EL.Spor.wygrywaPrzeciwnik" nazwa=nazwa}}</span>{{/if}}
+          <span>{{localize "EL.Spor.przewaga"}}: {{wynik.przewaga}}</span>
+        {{else}}
+        <div class="przyciski" data-wlasciciel="{{aktor}}">
+          <button type="button" data-akcja="spor" data-cel="{{i}}">{{localize "EL.Spor.odpowiedz"}}</button>
+        </div>
+        <p class="czekam">{{localize "EL.Spor.czeka"}}</p>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ol>
+  </div>
+  {{/if}}
+
   {{#if atak}}
   <div class="bron">
     <p><strong>{{atak.bron.nazwa}}</strong> · {{atak.bron.obrazenia}}{{#if atak.efekty.premiaBroni}}+{{atak.efekty.premiaBroni}}{{/if}} {{atak.typNazwa}}

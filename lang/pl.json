@@ -248,6 +248,18 @@
         "6": { "nazwa": "Śmierć", "skutek": "Postać umiera." }
       }
     },
+    "Spor": {
+      "tytul": "Test sporny",
+      "z": "Test sporny z",
+      "przeciwnikRzuca": "Przeciwnik rzuca:",
+      "odpowiedz": "Odpowiedz",
+      "czeka": "Czeka na odpowiedź przeciwnika.",
+      "odpowiedzNa": "Odpowiedź na: {nazwa}",
+      "juzOdpowiedzial": "Ten przeciwnik już odpowiedział.",
+      "wygrywaInicjator": "Wygrywa {nazwa}",
+      "wygrywaPrzeciwnik": "Wygrywa {nazwa}",
+      "przewaga": "Przewaga"
+    },
 
     "Akcje": {
       "nazwa": "Akcje",

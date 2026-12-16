@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { ATRYBUTY } from "../module/config.mjs";
 import { zrodlaTestu, zrodlaZeStanow, sumaPuli, zakresyTestu } from "../module/rules/pule.mjs";
 import { ocenTest, policzSukcesy } from "../module/rules/wynik.mjs";
-import { rozstrzygnijAtak, progObrony } from "../module/rules/starcie.mjs";
+import { rozstrzygnijAtak, progObrony, rozstrzygnijSpor } from "../module/rules/starcie.mjs";
 import { policzObrazenia, penetracjaBroni, zastosujObrazenia, stanyZBroni, wylecz } from "../module/rules/obrazenia.mjs";
 import { policzPochodne, policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { UMIEJETNOSCI } from "../module/config.mjs";
@@ -303,4 +303,11 @@ test("rany: części ciała, Fizyczne wśród obrażeń, najniższe Zdrowie", ()
   assert.ok(!byloFizyczne([{ typDocelowy: "obuchowe", wynik: 3 }, { typDocelowy: "fizyczne", wynik: 0 }]));
   assert.equal(najnizszeZdrowie(-3, 2), -3);
   assert.equal(najnizszeZdrowie(undefined, -1), -1);
+});
+
+test("test sporny: remis wygrywa inicjator, ale 0:0 nie; przewaga to różnica", () => {
+  assert.deepEqual(rozstrzygnijSpor({ inicjator: 3, przeciwnik: 3 }), { wygrywa: "inicjator", przewaga: 0 });
+  assert.deepEqual(rozstrzygnijSpor({ inicjator: 4, przeciwnik: 1 }), { wygrywa: "inicjator", przewaga: 3 });
+  assert.deepEqual(rozstrzygnijSpor({ inicjator: 1, przeciwnik: 2 }), { wygrywa: "przeciwnik", przewaga: 1 });
+  assert.equal(rozstrzygnijSpor({ inicjator: 0, przeciwnik: 0 }).wygrywa, "przeciwnik");
 });

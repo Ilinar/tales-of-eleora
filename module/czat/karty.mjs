@@ -5,7 +5,7 @@
  */
 import { SYSTEM_ID, CZESCI_CIALA } from "../config.mjs";
 import { ocenTest } from "../rules/wynik.mjs";
-import { rozstrzygnijAtak } from "../rules/starcie.mjs";
+import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni } from "../rules/obrazenia.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 
@@ -67,6 +67,15 @@ function kontekst(karta) {
     rodzajObrona: karta.rodzaj === "obrona",
     trybProg: karta.trybProg
   };
+  if (karta.spor) {
+    ctx.spor = {
+      ...karta.spor,
+      cele: karta.spor.cele.map((cel, i) => {
+        const wynik = cel.odpowiedz ? rozstrzygnijSpor({ inicjator: ocena.sukcesy, przeciwnik: cel.odpowiedz.sukcesy }) : null;
+        return { ...cel, i, wynik, wygralInicjator: wynik?.wygrywa === "inicjator" };
+      })
+    };
+  }
   if (karta.atak) {
     const b = karta.atak.bron;
     ctx.atak = {
@@ -126,6 +135,15 @@ const OPERACJE = {
   /** Heroizm obrońcy dopisany do obrony na karcie ataku. */
   obronaPlus(karta, { cel, sukcesy }) {
     const o = karta.atak.cele[cel]?.obrona;
+    if (o) o.sukcesy += sukcesy;
+  },
+  /** Wynik odpowiedzi przeciwnika w teście spornym. */
+  spor(karta, { cel, sukcesy, wiadomosc }) {
+    karta.spor.cele[cel].odpowiedz = { sukcesy, wiadomosc };
+  },
+  /** Heroizm przeciwnika dopisany do jego odpowiedzi na karcie sporu. */
+  sporPlus(karta, { cel, sukcesy }) {
+    const o = karta.spor?.cele[cel]?.odpowiedz;
     if (o) o.sukcesy += sukcesy;
   },
   /** Oznacz zastosowanie obrażeń albo stanu, żeby nie klikać dwa razy. */
@@ -214,9 +232,13 @@ async function obsluzAkcje(message, d, ev) {
       // Heroizm na karcie obrony podnosi też obronę na karcie ataku.
       if (karta.odpowiedz) {
         const atak = game.messages.get(karta.odpowiedz.wiadomosc);
-        if (atak) await zmienKarte(atak, { typ: "obronaPlus", cel: karta.odpowiedz.cel, sukcesy });
+        if (atak) await zmienKarte(atak, { typ: karta.odpowiedz.spor ? "sporPlus" : "obronaPlus", cel: karta.odpowiedz.cel, sukcesy });
       }
       return;
+    }
+    case "spor": {
+      const { odpowiedzNaSpor } = await import("../walka/spor.mjs");
+      return odpowiedzNaSpor(message, Number(d.cel), { szybki: ev.shiftKey });
     }
     case "obrona": {
       const { bronSie } = await import("../walka/atak.mjs");

@@ -20,3 +20,15 @@ export function rozstrzygnijAtak({ sukcesyAtaku, obrona, automatyczneTrafienie =
 export function progObrony({ obrona = 0, zaslona = 0, reakcja = 0, minimum = 0 }) {
   return Math.max(minimum, (Number(obrona) || 0) + (Number(zaslona) || 0) + (Number(reakcja) || 0));
 }
+
+/**
+ * Test sporny poza walką (podręcznik, „Rodzaje Testów”): inicjatorowi wystarczy tyle samo sukcesów co przeciwnik.
+ * Jak przy ataku, 0 : 0 nie daje wygranej inicjatorowi (założenie spójne z decyzją dla ataku, do potwierdzenia z autorem).
+ * @returns {{wygrywa:"inicjator"|"przeciwnik", przewaga:number}} przewaga = różnica sukcesów zwycięzcy (≥ 0)
+ */
+export function rozstrzygnijSpor({ inicjator, przeciwnik }) {
+  const a = Number(inicjator) || 0;
+  const b = Number(przeciwnik) || 0;
+  const wygrywaInicjator = a > 0 && a >= b;
+  return { wygrywa: wygrywaInicjator ? "inicjator" : "przeciwnik", przewaga: Math.abs(a - b) };
+}

@@ -15,12 +15,13 @@ const { DialogV2 } = foundry.applications.api;
  * @param {number} [a.domyslnaTrudnosc=0]
  * @param {boolean} [a.wsparcie=true]  pokaż pole Wsparcia
  * @param {string} [a.uwaga]           dodatkowa informacja pod listą
- * @returns {Promise<{wiersze:object[], trudnosc:number, wsparcie:number, kosci:number}|null>}
+ * @param {{cele:string, opcje:object, domyslny:string}} [a.spor]  propozycja testu spornego z zaznaczonymi celami
+ * @returns {Promise<{wiersze:object[], trudnosc:number, wsparcie:number, kosci:number, spor:string|null}|null>}
  */
-export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudnosc = 0, wsparcie = true, uwaga = "" }) {
+export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudnosc = 0, wsparcie = true, uwaga = "", spor = null }) {
   const lista = wiersze.map(w => ({ ...w, aktywne: w.aktywne !== false, nazwa: game.i18n.localize(w.etykieta) }));
   const content = await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/okna/test.hbs`, {
-    wiersze: lista, trudnosc, domyslnaTrudnosc, wsparcie, uwaga, suma: sumaPuli(lista)
+    wiersze: lista, trudnosc, domyslnaTrudnosc, wsparcie, uwaga, spor, suma: sumaPuli(lista)
   });
 
   const odczytaj = form => {
@@ -30,7 +31,7 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
     const wsp = Number(dane.wsparcie) || 0;
     if (dodatkowe) w.push({ etykieta: "EL.Test.dodatkoweKosci", nazwa: game.i18n.localize("EL.Test.dodatkoweKosci"), wartosc: dodatkowe, aktywne: true });
     if (wsp) w.push({ etykieta: "EL.Test.wsparcie", nazwa: game.i18n.localize("EL.Test.wsparcie"), wartosc: wsp, aktywne: true });
-    return { wiersze: w, trudnosc: Number(dane.trudnosc) || 0, wsparcie: wsp, kosci: sumaPuli(w) };
+    return { wiersze: w, trudnosc: Number(dane.trudnosc) || 0, wsparcie: wsp, kosci: sumaPuli(w), spor: spor && dane.spor ? dane.sporTest : null };
   };
 
   return DialogV2.prompt({
@@ -52,5 +53,5 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
 /** Wynik „bez okna” (Shift+klik): wszystkie źródła jak są. */
 export function bezOkna(wiersze, trudnosc = 0) {
   const w = wiersze.map(x => ({ ...x, aktywne: x.aktywne !== false, nazwa: game.i18n.localize(x.etykieta) }));
-  return { wiersze: w, trudnosc, wsparcie: 0, kosci: sumaPuli(w) };
+  return { wiersze: w, trudnosc, wsparcie: 0, kosci: sumaPuli(w), spor: null };
 }

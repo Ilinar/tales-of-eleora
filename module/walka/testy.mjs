@@ -5,6 +5,7 @@ import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
 import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow } from "../rules/atuty.mjs";
+import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
 export function modGrupy(aktor, atrybut) {
@@ -52,12 +53,17 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null }) {
  * @param {object} [o.dodatki]        pola dopisywane do danych karty (atak, odpowiedz, odpoczynek…)
  * @param {Function} [o.przedRzutem]  (wybor) => void|false; może zmienić wybór albo przerwać
  * @param {object[]} [o.dodatkoweRzuty]  np. rzut miejsca trafienia
+ * @param {string} [o.spor]          klucz testu (kluczTestu); gdy są zaznaczone cele, okno proponuje test sporny
  * @returns {Promise<{message: ChatMessage, karta: object, ocena: object, wybor: object}|null>}
  */
 export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, szybki = false, rodzaj = "test", prog = 4,
-  trudnosc = true, minimum = 0, dodatki = {}, przedRzutem = null, dodatkoweRzuty = [], uwaga = "" }) {
-  const wybor = szybki ? bezOkna(wiersze) : await oknoTestu({ tytul, wiersze, trudnosc, uwaga, wsparcie: rodzaj !== "obrona" });
+  trudnosc = true, minimum = 0, dodatki = {}, przedRzutem = null, dodatkoweRzuty = [], uwaga = "", spor = null }) {
+  // Test sporny: tylko z okna (Shift+klik rzuca zwykły test), gdy są zaznaczone cele inne niż testujący.
+  const cele = spor && !szybki ? celeSporu(aktor) : [];
+  const opcjeSporu = cele.length ? { cele: cele.map(c => c.nazwa).join(", "), opcje: opcjeTestow(), domyslny: spor } : null;
+  const wybor = szybki ? bezOkna(wiersze) : await oknoTestu({ tytul, wiersze, trudnosc, uwaga, wsparcie: rodzaj !== "obrona", spor: opcjeSporu });
   if (!wybor) return null;
+  if (wybor.spor) dodatki = { ...dodatki, spor: { test: wybor.spor, testNazwa: nazwaTestu(wybor.spor), inicjator: aktor.name, cele } };
   if (przedRzutem && (await przedRzutem(wybor)) === false) return null;
 
   const kosci = Math.max(minimum, wybor.kosci);
@@ -86,7 +92,8 @@ export async function testUmiejetnosci(aktor, umiejetnosc, { szybki = false } = 
     tytul: game.i18n.localize(UMIEJETNOSCI[umiejetnosc].etykieta),
     podtytul: game.i18n.localize(ATRYBUTY[atrybut].etykieta),
     wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc }),
-    szybki
+    szybki, spor: kluczTestu({ atrybut, umiejetnosc }),
+    dodatki: { test: { atrybut, umiejetnosc } }
   });
 }
 
@@ -95,7 +102,8 @@ export async function testAtrybutu(aktor, atrybut, { szybki = false, dodatki = {
     tytul: game.i18n.localize(ATRYBUTY[atrybut].etykieta),
     podtytul: game.i18n.localize("EL.Test.samAtrybut"),
     wiersze: wierszeTestu(aktor, { atrybut }),
-    szybki, dodatki
+    szybki, spor: dodatki.odpoczynek ? null : kluczTestu({ atrybut }),
+    dodatki: { test: { atrybut, umiejetnosc: null }, ...dodatki }
   });
 }
 

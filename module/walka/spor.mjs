@@ -1,0 +1,64 @@
+/**
+ * Test sporny poza walką. Inicjator rzuca test z zaznaczonymi celami i w oknie testu wybiera, czym odpowiadają
+ * przeciwnicy (domyślnie tą samą umiejętnością). Karta inicjatora ma przy każdym celu przycisk „Odpowiedz”
+ * dla właściciela celu; wynik odpowiedzi wraca na kartę (operacja „spor”), która pokazuje zwycięzcę.
+ */
+import { ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
+import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
+
+/** Klucz testu: „u:<umiejętność>” albo „a:<atrybut>” (sam atrybut). */
+export const kluczTestu = ({ atrybut, umiejetnosc }) => (umiejetnosc ? `u:${umiejetnosc}` : `a:${atrybut}`);
+
+/** Klucz → {atrybut, umiejetnosc}. */
+export function testZKlucza(klucz = "") {
+  const [rodzaj, k] = klucz.split(":");
+  if (rodzaj === "u" && UMIEJETNOSCI[k]) return { atrybut: UMIEJETNOSCI[k].atrybut, umiejetnosc: k };
+  if (rodzaj === "a" && ATRYBUTY[k]) return { atrybut: k, umiejetnosc: null };
+  return null;
+}
+
+/** Nazwa testu do wyświetlenia, np. „Atletyka” albo „Siła (sam atrybut)”. */
+export function nazwaTestu(klucz) {
+  const t = testZKlucza(klucz);
+  if (!t) return "";
+  const L = k => game.i18n.localize(k);
+  return t.umiejetnosc ? L(UMIEJETNOSCI[t.umiejetnosc].etykieta) : `${L(ATRYBUTY[t.atrybut].etykieta)} (${L("EL.Test.samAtrybut")})`;
+}
+
+/** Opcje wyboru testu przeciwnika: umiejętności, potem same atrybuty. */
+export function opcjeTestow() {
+  const o = {};
+  for (const k of Object.keys(UMIEJETNOSCI)) o[`u:${k}`] = nazwaTestu(`u:${k}`);
+  for (const k of Object.keys(ATRYBUTY)) o[`a:${k}`] = nazwaTestu(`a:${k}`);
+  return o;
+}
+
+/** Cele sporu: zaznaczone tokeny (bez własnego aktora). */
+export function celeSporu(aktor) {
+  return [...game.user.targets].filter(t => t.actor && t.actor !== aktor).map(t => ({
+    token: t.document.uuid, aktor: t.actor.uuid, nazwa: t.name, img: t.document.texture.src, odpowiedz: null
+  }));
+}
+
+/**
+ * Właściciel celu odpowiada na test sporny z karty `message` (cel nr `i`).
+ */
+export async function odpowiedzNaSpor(message, i, { szybki = false } = {}) {
+  const karta = kartaZWiadomosci(message);
+  const cel = karta?.spor?.cele[i];
+  if (!cel) return;
+  if (cel.odpowiedz) return ui.notifications.info(game.i18n.localize("EL.Spor.juzOdpowiedzial"));
+  const aktor = await fromUuid(cel.aktor);
+  if (!aktor?.isOwner) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
+  const test = testZKlucza(karta.spor.test);
+  if (!test) return;
+  const { przeprowadzTest, wierszeTestu } = await import("./testy.mjs");
+  const wynik = await przeprowadzTest(aktor, {
+    tytul: `${nazwaTestu(karta.spor.test)}: ${aktor.name}`,
+    podtytul: game.i18n.format("EL.Spor.odpowiedzNa", { nazwa: karta.tytul }),
+    wiersze: wierszeTestu(aktor, test), szybki, trudnosc: false,
+    dodatki: { test, odpowiedz: { wiadomosc: message.id, cel: i, spor: true } }
+  });
+  if (!wynik) return;
+  await zmienKarte(message, { typ: "spor", cel: i, sukcesy: wynik.ocena.sukcesy, wiadomosc: wynik.message.id });
+}

@@ -15,6 +15,12 @@
     {{#if wsparcie}}<label>{{localize "EL.Test.wsparcie"}} <input type="number" name="wsparcie" value="0" min="0" step="1"></label>{{/if}}
     {{#if trudnosc}}<label>{{localize "EL.Test.trudnosc"}} <input type="number" name="trudnosc" value="{{domyslnaTrudnosc}}" min="0" step="1"></label>{{/if}}
   </div>
+  {{#if spor}}
+  <fieldset class="spor">
+    <label><input type="checkbox" name="spor" checked> {{localize "EL.Spor.z"}}: <strong>{{spor.cele}}</strong></label>
+    <label>{{localize "EL.Spor.przeciwnikRzuca"}} <select name="sporTest">{{selectOptions spor.opcje selected=spor.domyslny}}</select></label>
+  </fieldset>
+  {{/if}}
   {{#if uwaga}}<p class="uwaga">{{uwaga}}</p>{{/if}}
   <p class="suma">{{localize "EL.Test.pula"}}: <strong data-suma>{{suma}}</strong> k6</p>
 </div>
