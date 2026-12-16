@@ -4,7 +4,8 @@
  */
 import { SYSTEM_ID, STANY } from "./config.mjs";
 import { PostacData, BestiaData } from "./data/actor.mjs";
-import { BronData, PancerzData, TarczaData, PrzedmiotData, CechaData } from "./data/items.mjs";
+import { BronData, PancerzData, TarczaData, PrzedmiotData, CechaData, ArchetypData, TypData, PlemieData, StanData } from "./data/items.mjs";
+import { zarejestrujRozwoj } from "./postac/rozwoj.mjs";
 import { EleoraActor } from "./documents/actor.mjs";
 import { ArkuszPostaci } from "./apps/arkusz-postaci.mjs";
 import { ArkuszBestii } from "./apps/arkusz-bestii.mjs";
@@ -22,7 +23,10 @@ Hooks.once("init", () => {
 
   CONFIG.Actor.documentClass = EleoraActor;
   CONFIG.Actor.dataModels = { postac: PostacData, bn: PostacData, bestia: BestiaData };
-  CONFIG.Item.dataModels = { bron: BronData, pancerz: PancerzData, tarcza: TarczaData, przedmiot: PrzedmiotData, cecha: CechaData };
+  CONFIG.Item.dataModels = {
+    bron: BronData, pancerz: PancerzData, tarcza: TarczaData, przedmiot: PrzedmiotData, cecha: CechaData,
+    archetyp: ArchetypData, typ: TypData, plemie: PlemieData, stan: StanData
+  };
   CONFIG.Combat.documentClass = EleoraCombat;
   CONFIG.Actor.trackableAttributes = {
     postac: { bar: ["zdrowie"], value: ["heroizm.wartosc", "akcje.wartosc", "reakcje.wartosc"] },
@@ -69,6 +73,12 @@ Hooks.once("init", () => {
     name: "EL.Ustawienia.tabelaRan", hint: "EL.Ustawienia.tabelaRanOpis",
     scope: "world", config: true, type: Boolean, default: true
   });
+  game.settings.register(SYSTEM_ID, "kosztPoziomuTypu", {
+    name: "EL.Ustawienia.kosztPoziomuTypu", hint: "EL.Ustawienia.kosztPoziomuTypuOpis",
+    scope: "world", config: true, type: Number, default: 10,
+    choices: { 10: "EL.Ustawienia.kosztTypu10", 5: "EL.Ustawienia.kosztTypu5" },
+    onChange: () => foundry.applications.instances.forEach(a => { if (a.document?.documentName === "Actor") a.render(); })
+  });
   game.settings.register(SYSTEM_ID, "stanyNaKoniecTury", {
     name: "EL.Ustawienia.stanyNaKoniecTury", hint: "EL.Ustawienia.stanyNaKoniecTuryOpis",
     scope: "world", config: true, type: Boolean, default: true
@@ -76,10 +86,12 @@ Hooks.once("init", () => {
 
   foundry.applications.handlebars.loadTemplates([
     `systems/${SYSTEM_ID}/templates/actor/czesci/bonusy.hbs`,
-    `systems/${SYSTEM_ID}/templates/actor/czesci/atrybuty.hbs`
+    `systems/${SYSTEM_ID}/templates/actor/czesci/atrybuty.hbs`,
+    `systems/${SYSTEM_ID}/templates/actor/czesci/poziom.hbs`
   ]);
 
   zarejestrujKarty();
+  zarejestrujRozwoj();
 
   // API dla makr: game.eleora.testy.testUmiejetnosci(actor, "atletyka") itp.
   game.eleora = { testy, atak };

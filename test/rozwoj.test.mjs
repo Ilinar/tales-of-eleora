@@ -1,0 +1,70 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { kosztPoziomuTypu, kosztTypu, kosztArchetypu, kosztRozwoju, stanPoziomu, poziomyTypu } from "../module/rules/rozwoj.mjs";
+import { podzielPoziomy, markdown } from "../tools/markdown.mjs";
+
+test("koszt typu: 10 × nowy poziom (poziom 1 darmowy), wariant ×5", () => {
+  assert.equal(kosztPoziomuTypu(1), 0);
+  assert.equal(kosztPoziomuTypu(2), 20);
+  assert.equal(kosztPoziomuTypu(3), 30);
+  assert.equal(kosztTypu(1), 0);
+  assert.equal(kosztTypu(3), 50);           // 20 + 30
+  assert.equal(kosztTypu(10), 540);         // 10 × (2 + … + 10)
+  assert.equal(kosztPoziomuTypu(3, 5), 15);
+  assert.equal(kosztTypu(3, 5), 25);        // 10 + 15
+});
+
+test("koszt archetypów: pierwszy darmowy, drugi 50 PD, każdy następny o 50 więcej", () => {
+  assert.deepEqual([0, 1, 2, 3].map(kosztArchetypu), [0, 50, 100, 150]);
+  assert.deepEqual(kosztRozwoju({ poziomyTypow: [1], kosztStanu: 0 }), { archetypy: 0, typy: 0, stan: 0, razem: 0 });
+  // Mag 3 + Wojownik 1 + Szlachta: 50 (drugi archetyp) + 50 (poziomy 2 i 3) + 60
+  assert.deepEqual(kosztRozwoju({ poziomyTypow: [3, 1], kosztStanu: 60 }), { archetypy: 50, typy: 50, stan: 60, razem: 160 });
+  assert.equal(kosztRozwoju({ poziomyTypow: [3, 1, 1], mnoznik: 5 }).razem, 150 + 25);
+});
+
+test("poziomy na karcie: osiągnięte, następny, dalsze", () => {
+  assert.deepEqual([1, 2, 3, 4].map(n => stanPoziomu(n, 2)), ["osiagniety", "osiagniety", "nastepny", "dalszy"]);
+});
+
+test("poziomy typu: „Droga Mazari” zastępuje poziom wybranej drogi o tym samym numerze", () => {
+  const typ = {
+    poziomy: [{ nazwa: "Droga Mazari", opis: "wybierz" }, { nazwa: "Szkolenie", opis: "a" }, { nazwa: "Droga Mazari", opis: "kolejna" }],
+    drogi: [{ nazwa: "Baran", opis: "", poziomy: [{ poziom: 1, nazwa: "Tatuaż", opis: "t" }, { poziom: 3, nazwa: "Barania Szarża", opis: "s" }] }]
+  };
+  assert.deepEqual(poziomyTypu(typ, "").map(p => p.nazwa), ["Droga Mazari", "Szkolenie", "Droga Mazari"]);
+  assert.deepEqual(poziomyTypu(typ, "Baran").map(p => p.nazwa), ["Tatuaż (Baran)", "Szkolenie", "Barania Szarża (Baran)"]);
+  assert.equal(poziomyTypu({ ...typ, droga: "Baran" })[2].opis, "s");
+});
+
+test("parser poziomów: opis, poziomy, drogi i dodatkowe sekcje", () => {
+  const w = podzielPoziomy([
+    "Opis typu.", "",
+    "## Poziom 1 – Pierwszy", "", "Tekst 1.", "",
+    "> **Reakcja** (reakcja)", "> Działa.", "",
+    "## Poziom 3 – Trzeci", "Tekst 3.", "",
+    "## Poziom 8 –", "",
+    "## Droga – Baran", "Opis drogi.", "### Poziom 1 – Tatuaż", "T.", "### Poziom 3 – Szarża", "S.",
+    "## Pieśni Barda", "#### Pieśń", "Treść."
+  ].join("\n"));
+  assert.equal(w.poziomy.length, 10);
+  assert.equal(w.poziomy[0].nazwa, "Pierwszy");
+  assert.match(w.poziomy[0].opis, /<blockquote>/);
+  assert.equal(w.poziomy[1].nazwa, "");
+  assert.equal(w.poziomy[2].opis, "<p>Tekst 3.</p>");
+  assert.equal(w.poziomy[7].nazwa, "");
+  assert.match(w.opis, /^<p>Opis typu\.<\/p>/);
+  assert.match(w.opis, /<h3>Pieśni Barda<\/h3>/);
+  assert.equal(w.drogi[0].nazwa, "Baran");
+  assert.deepEqual(w.drogi[0].poziomy.map(p => [p.poziom, p.nazwa]), [[1, "Tatuaż"], [3, "Szarża"]]);
+});
+
+test("parser poziomów: błąd przy braku numeru, powtórzeniu i numerze spoza 1–10", () => {
+  assert.throws(() => podzielPoziomy("## Poziom – Nabij"), /brak numeru/);
+  assert.throws(() => podzielPoziomy("## Poziom 2 – A\n## Poziom 2 – B"), /dwa razy/);
+  assert.throws(() => podzielPoziomy("## Poziom 11 – A"), /od 1 do 10/);
+  assert.throws(() => podzielPoziomy("## Droga – Rak\n### Poziom 3 – A\n### Poziom 3 – B"), /dwa razy/);
+});
+
+test("markdown: cytat jako ramka", () => {
+  assert.equal(markdown("> **A**\n> b"), "<blockquote><p><strong>A</strong><br>b</p></blockquote>");
+});

@@ -1,4 +1,4 @@
-/** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha (jeden szablon z sekcjami zależnymi od typu). */
+/** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW } from "../config.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -57,6 +57,12 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeAtrybutowZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta) },
       efekty: item.type === "cecha" ? efektyDoEdycji(item.system.efekty) : [],
       opcjeMiejsc: opcje(MIEJSCA_PRZEDMIOTU),
+      opcjeWszystkichUmiejetnosci: opcje(UMIEJETNOSCI, v => v.etykieta),
+      ekwipunekPrzedmiotu: ["bron", "pancerz", "tarcza", "przedmiot"].includes(item.type),
+      maPoziomy: item.type === "archetyp" || item.type === "typ",
+      poziomyEdycja: (item.system.poziomy ?? []).map((p, i) => ({ ...p, numer: i + 1 })),
+      opcjeDrog: item.type === "typ" && item.system.drogi.length
+        ? { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(item.system.drogi.map(d => [d.nazwa, d.nazwa])) } : null,
       opisHTML: await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis, { relativeTo: item, secrets: item.isOwner })
     });
   }

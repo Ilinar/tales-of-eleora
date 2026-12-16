@@ -1,19 +1,53 @@
 <section class="tab-czesc zakladka-archetyp {{#unless widoczna}}ukryta{{/unless}}">
   <h2 class="tytul-zakladki">{{localize "EL.Zakladka.archetyp"}}</h2>
-  <section class="ramka">
-    <h3>{{localize "EL.Archetyp.tytul"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.archetypy" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
-    <p class="wskazowka">{{localize "EL.Archetyp.wskazowka"}}</p>
-    {{#each s.archetypy}}
-    <div class="archetyp">
-      <div class="wpis">
-        <label>{{localize "EL.Archetyp.archetyp"}} <input type="text" name="system.archetypy.{{@index}}.archetyp" value="{{archetyp}}"></label>
-        <label>{{localize "EL.Arkusz.poziom"}} <input type="number" name="system.archetypy.{{@index}}.poziom" value="{{poziom}}" min="0" max="10"></label>
-        <label>{{localize "EL.Archetyp.typ"}} <input type="text" name="system.archetypy.{{@index}}.typ" value="{{typ}}"></label>
-        <label>{{localize "EL.Arkusz.poziom"}} <input type="number" name="system.archetypy.{{@index}}.typPoziom" value="{{typPoziom}}" min="0" max="10"></label>
-        <a data-action="usunWpis" data-sciezka="system.archetypy" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+  {{#unless archetypy.length}}
+  <section class="ramka"><p class="wskazowka">{{localize "EL.Archetyp.wskazowka"}}</p></section>
+  {{/unless}}
+  {{#each archetypy}}
+  <section class="ramka archetyp-blok">
+    <header class="archetyp-naglowek">
+      <div class="archetyp-nazwy">
+        {{#if archetyp}}<span class="draggable" data-item-id="{{archetyp.id}}"><a class="nazwa" data-action="itemEdytuj">{{archetyp.name}}</a></span>
+        {{else}}<span class="brak">{{localize "EL.Archetyp.brakArchetypu"}}</span>{{/if}}
+        <span class="separator">/</span>
+        {{#if typ}}<span class="draggable" data-item-id="{{typ.id}}"><a class="nazwa" data-action="itemEdytuj">{{typ.name}}</a></span>
+        {{else}}<span class="brak">{{localize "EL.Archetyp.brakTypu"}}</span>{{/if}}
       </div>
-      <textarea name="system.archetypy.{{@index}}.notatki" rows="4" placeholder="{{localize 'EL.Archetyp.notatki'}}">{{notatki}}</textarea>
+      {{#if typ}}
+      <label data-tooltip="EL.Archetyp.poziomOpis">{{localize "EL.Arkusz.poziom"}}
+        <input type="number" value="{{poziom}}" min="1" max="10" data-item-id="{{typ.id}}" data-pole-itemu="system.poziom" {{#unless @root.edytowalny}}disabled{{/unless}}></label>
+      {{#if drogi}}
+      <label>{{localize "EL.Archetyp.droga"}}
+        <select data-item-id="{{typ.id}}" data-pole-itemu="system.droga" {{#unless @root.edytowalny}}disabled{{/unless}}>{{selectOptions drogi selected=typ.system.droga}}</select></label>
+      {{/if}}
+      {{/if}}
+      <span class="przyciski">
+        {{#if typ}}<span data-item-id="{{typ.id}}"><a data-action="itemUsun" data-tooltip="EL.Archetyp.usunTyp"><i class="fa-solid fa-trash"></i></a></span>{{/if}}
+        {{#if archetyp}}<span data-item-id="{{archetyp.id}}"><a data-action="itemUsun" data-tooltip="EL.Archetyp.usunArchetyp"><i class="fa-solid fa-trash-can"></i></a></span>{{/if}}
+      </span>
+    </header>
+    {{#if archetyp.system.wymagania}}<p class="wskazowka">{{localize "EL.Atut.wymagania"}}: {{archetyp.system.wymagania}}</p>{{/if}}
+    {{#if typ.system.wymagania}}<p class="wskazowka">{{localize "EL.Atut.wymagania"}}: {{typ.system.wymagania}}</p>{{/if}}
+    <div class="poziomy-kolumny">
+      <div class="kolumna-poziomow">
+        <h4>{{#if archetyp}}{{archetyp.name}}{{else}}{{localize "EL.Archetyp.archetyp"}}{{/if}}</h4>
+        {{#each archetypPoziomy}}{{> "systems/tales-of-eleora/templates/actor/czesci/poziom.hbs"}}{{/each}}
+      </div>
+      <div class="kolumna-poziomow">
+        <h4>{{#if typ}}{{typ.name}}{{else}}{{localize "EL.Archetyp.typ"}}{{/if}}</h4>
+        {{#each typPoziomy}}{{> "systems/tales-of-eleora/templates/actor/czesci/poziom.hbs"}}{{/each}}
+      </div>
     </div>
-    {{/each}}
+    {{#if maDalsze}}
+    <details class="dalsze-poziomy" data-id="dalsze-{{id}}" {{#if otwarteDalsze}}open{{/if}}>
+      <summary>{{localize "EL.Archetyp.dalszePoziomy"}}</summary>
+      <div class="poziomy-kolumny">
+        <div class="kolumna-poziomow">{{#each archetypDalsze}}{{> "systems/tales-of-eleora/templates/actor/czesci/poziom.hbs"}}{{/each}}</div>
+        <div class="kolumna-poziomow">{{#each typDalsze}}{{> "systems/tales-of-eleora/templates/actor/czesci/poziom.hbs"}}{{/each}}</div>
+      </div>
+    </details>
+    {{/if}}
   </section>
+  {{/each}}
+  <p class="wskazowka">{{localize "EL.Archetyp.przeciagnij"}}</p>
 </section>

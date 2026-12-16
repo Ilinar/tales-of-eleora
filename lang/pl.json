@@ -1,7 +1,7 @@
 {
   "TYPES": {
     "Actor": { "postac": "Postać", "bn": "Bohater niezależny", "bestia": "Bestia" },
-    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / zdolność" }
+    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan" }
   },
   "EL": {
     "Brak": "Brak",
@@ -407,10 +407,42 @@
     },
     "Archetyp": {
       "tytul": "Archetyp i Typ",
-      "wskazowka": "Wpisz archetyp i typ z poziomami. Pełne dane archetypów dojdą w kolejnym etapie.",
+      "wskazowka": "Postać nie ma jeszcze archetypu. Przeciągnij typ z kompendium „Archetypy i Typy” (archetyp dojdzie sam).",
+      "przeciagnij": "Kolejny archetyp: przeciągnij jego typ z kompendium „Archetypy i Typy”. Każdy następny archetyp kosztuje o 50 PD więcej.",
       "archetyp": "Archetyp",
       "typ": "Typ",
-      "notatki": "Zdolności z poziomów, notatki…"
+      "brakArchetypu": "brak archetypu (przeciągnij)",
+      "brakTypu": "brak typu (przeciągnij)",
+      "poziomOpis": "Poziom typu i archetypu jest wspólny. Kolejny poziom kosztuje mnożnik × nowy poziom PD (ustawienia świata).",
+      "droga": "Droga", "drogi": "Drogi", "wybierzDroge": "— wybierz drogę —",
+      "dalszePoziomy": "Dalsze poziomy",
+      "poziomN": "Poziom {numer}",
+      "poziomy": "Poziomy",
+      "poziomyWskazowka": "Opisy poziomów są w HTML. Treść z kompendium najlepiej poprawiać w plikach content/archetypy (instrukcja: CONTRIBUTING.md).",
+      "usunTyp": "Usuń typ",
+      "usunArchetyp": "Usuń archetyp"
+    },
+    "Rozwoj": {
+      "zastapic": "Postać ma już: {stare}. Zastąpić to przez „{nowe}”?",
+      "umiejetnosciPlemienia": "Ustawić umiejętności startowe plemienia? {lista} (niższe zostaną podniesione, wyższe zostają).",
+      "premiePlemienia": "Premie plemienia (np. do Sterowania statkiem) trafią do umiejętności jako nazwane premie do zaznaczenia w oknie testu.",
+      "ekwipunekStanu": "Dodać startowy ekwipunek stanu ({lista}) i ustawić sakiewkę ({gryfy} G, {grosze} g)?",
+      "brakEkwipunku": "Nie znaleziono w kompendiach: {lista}. Dodaj ręcznie.",
+      "brakArchetypu": "Nie znaleziono archetypu „{nazwa}” w kompendium. Przeciągnij go ręcznie.",
+      "brakPlemienia": "przeciągnij plemię",
+      "przeciagnijPlemie": "Przeciągnij plemię z kompendium „Plemiona i Stany”.",
+      "brakStanu": "przeciągnij stan",
+      "przeciagnijStan": "Przeciągnij stan (Kmieć, Mieszczanin, Szlachta) z kompendium „Plemiona i Stany”.",
+      "brakArchetypow": "brak (zakładka Archetyp)",
+      "jezyki": "Języki",
+      "umiejetnosciStartowe": "Umiejętności startowe",
+      "premie": "Premie do testów",
+      "premieWskazowka": "Nazwane premie trafiają do umiejętności i zaznacza się je w oknie testu, gdy pasują do sytuacji.",
+      "gryfy": "Gryfy na start", "grosze": "Grosze na start", "limitGryfow": "Limit wydatków przy tworzeniu (Gryfy)",
+      "ekwipunekStartowy": "Ekwipunek startowy (nazwy z kompendiów)",
+      "koszt": "Koszt archetypów i stanu",
+      "kosztOpis": "Liczone z przedmiotów na karcie: drugi archetyp 50 PD, każdy następny o 50 PD więcej; poziom typu: mnożnik × nowy poziom; stan według kompendium. Nie dopisuje się do wydanych PD.",
+      "kosztArchetypy": "archetypy", "kosztTypy": "poziomy typów", "kosztStan": "stan"
     },
     "PD": {
       "dostepne": "Punkty Doświadczenia",
@@ -517,6 +549,10 @@
       "stanyNaKoniecTuryOpis": "Krwawienie i Podpalenie zadają obrażenia automatycznie na koniec tury uczestnika walki.",
       "limitWsparcia": "Limit wspierających",
       "limitWsparciaOpis": "Ile postaci może wesprzeć jeden test przyciskiem „Wesprzyj”. Zasady: zwykle jedna, MG może pozwolić na więcej.",
+      "kosztPoziomuTypu": "Koszt poziomu Typu",
+      "kosztPoziomuTypuOpis": "Ile PD kosztuje kolejny poziom typu: 10 × nowy poziom (podręcznik) albo 5 × nowy poziom (wariant opcjonalny).",
+      "kosztTypu10": "10 × nowy poziom (podręcznik)",
+      "kosztTypu5": "5 × nowy poziom (wariant)",
       "tabelaRan": "Tabela ran",
       "tabelaRanOpis": "Włączone: postać, która spada do 0 Zdrowia od obrażeń Fizycznych, krwawi aż do zatamowania albo uleczenia, a potem sprawdza się tabelę ran. Wyłączone (wariant dla początkujących): taka postać od razu ginie."
     }

@@ -85,7 +85,85 @@
       {{#if reakcja}}<textarea name="system.efekty.{{@index}}.opis" rows="2" placeholder="{{localize 'EL.Atut.opisReakcji'}}">{{opis}}</textarea>{{/if}}
     </div>
     {{/each}}
-    {{else}}
+    {{/if}}
+
+    {{#if typ_archetyp}}
+    <div class="siatka-pol">
+      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+    </div>
+    {{/if}}
+
+    {{#if typ_typ}}
+    <div class="siatka-pol">
+      <label>{{localize "EL.Archetyp.archetyp"}} <input type="text" name="system.archetyp" value="{{s.archetyp}}"></label>
+      <label>{{localize "EL.Arkusz.poziom"}} <input type="number" name="system.poziom" value="{{s.poziom}}" min="1" max="10"></label>
+      {{#if opcjeDrog}}<label>{{localize "EL.Archetyp.droga"}} <select name="system.droga">{{selectOptions opcjeDrog selected=s.droga}}</select></label>{{/if}}
+      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+    </div>
+    {{/if}}
+
+    {{#if maPoziomy}}
+    <h4>{{localize "EL.Archetyp.poziomy"}}</h4>
+    <p class="wskazowka">{{localize "EL.Archetyp.poziomyWskazowka"}}</p>
+    {{#each poziomyEdycja}}
+    <details class="poziom-edycja">
+      <summary><span class="numer">{{numer}}</span> <input type="text" name="system.poziomy.{{@index}}.nazwa" value="{{nazwa}}"></summary>
+      <textarea name="system.poziomy.{{@index}}.opis" rows="5">{{opis}}</textarea>
+    </details>
+    {{/each}}
+    {{#if s.drogi.length}}
+    <h4>{{localize "EL.Archetyp.drogi"}}</h4>
+    {{#each s.drogi}}
+    <details class="poziom-edycja">
+      <summary>{{nazwa}}</summary>
+      {{{opis}}}
+      {{#each poziomy}}<p><strong>{{localize "EL.Archetyp.poziomN" numer=poziom}} – {{nazwa}}</strong></p>{{{opis}}}{{/each}}
+    </details>
+    {{/each}}
+    {{/if}}
+    {{/if}}
+
+    {{#if typ_plemie}}
+    <div class="siatka-pol">
+      <label class="pelny">{{localize "EL.Rozwoj.jezyki"}} <input type="text" name="system.jezyki" value="{{s.jezyki}}"></label>
+    </div>
+    <h4>{{localize "EL.Rozwoj.umiejetnosciStartowe"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.umiejetnosci" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+    {{#each s.umiejetnosci}}
+    <div class="wpis">
+      <select name="system.umiejetnosci.{{@index}}.umiejetnosc">{{selectOptions @root.opcjeWszystkichUmiejetnosci selected=umiejetnosc}}</select>
+      <input type="number" name="system.umiejetnosci.{{@index}}.poziom" value="{{poziom}}" min="0">
+      <a data-action="usunWpis" data-sciezka="system.umiejetnosci" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+    {{/each}}
+    <h4>{{localize "EL.Rozwoj.premie"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.premie" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+    <p class="wskazowka">{{localize "EL.Rozwoj.premieWskazowka"}}</p>
+    {{#each s.premie}}
+    <div class="wpis">
+      <select name="system.premie.{{@index}}.umiejetnosc">{{selectOptions @root.opcjeWszystkichUmiejetnosci selected=umiejetnosc}}</select>
+      <input type="text" name="system.premie.{{@index}}.nazwa" value="{{nazwa}}">
+      <input type="number" name="system.premie.{{@index}}.wartosc" value="{{wartosc}}">
+      <a data-action="usunWpis" data-sciezka="system.premie" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+    {{/each}}
+    {{/if}}
+
+    {{#if typ_stan}}
+    <div class="siatka-pol">
+      <label>{{localize "EL.Atut.koszt"}} <input type="number" name="system.koszt" value="{{s.koszt}}" min="0"></label>
+      <label>{{localize "EL.Rozwoj.gryfy"}} <input type="number" name="system.gryfy" value="{{s.gryfy}}" min="0"></label>
+      <label>{{localize "EL.Rozwoj.grosze"}} <input type="number" name="system.grosze" value="{{s.grosze}}" min="0"></label>
+      <label>{{localize "EL.Rozwoj.limitGryfow"}} <input type="number" name="system.limitGryfow" value="{{s.limitGryfow}}" min="0"></label>
+    </div>
+    <h4>{{localize "EL.Rozwoj.ekwipunekStartowy"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.ekwipunek" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+    {{#each s.ekwipunek}}
+    <div class="wpis">
+      <input type="text" name="system.ekwipunek.{{@index}}" value="{{this}}">
+      <a data-action="usunWpis" data-sciezka="system.ekwipunek" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+    {{/each}}
+    {{/if}}
+
+    {{#if ekwipunekPrzedmiotu}}
     <div class="siatka-pol">
       <label>{{localize "EL.Ciezar.nazwa"}} <input type="number" step="0.1" name="system.ciezar" value="{{s.ciezar}}" min="0"></label>
       <label>{{localize "EL.Cena"}} <input type="text" name="system.cena" value="{{s.cena}}"></label>

@@ -33,13 +33,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       modyfikatory: new f.SchemaField({ fizyczny: liczba(), psychiczny: liczba(), globalny: liczba() }),
       specjalneRzuty: new f.ArrayField(new f.SchemaField({ nazwa: tekst(), kosci: liczba(), prog: liczba(4, { min: 1, max: 6 }) })),
 
-      opis: new f.SchemaField({
-        plemie: tekst(), stan: tekst(), archetypy: tekst(),
-        tekst: new f.HTMLField({ required: true, blank: true, initial: "" })
-      }),
-      archetypy: new f.ArrayField(new f.SchemaField({
-        archetyp: tekst(), poziom: liczba(1, { min: 0, max: 10 }), typ: tekst(), typPoziom: liczba(0, { min: 0, max: 10 }), notatki: tekst()
-      })),
+      // Plemię, Stan, Archetypy i Typy to przedmioty (Itemy) na aktorze, nie pola tekstowe.
+      opis: new f.SchemaField({ tekst: new f.HTMLField({ required: true, blank: true, initial: "" }) }),
       pd: new f.SchemaField({
         start: liczba(), negatywne: liczba(), bonus: liczba(),
         przychody: wpisyPd(), rozchody: wpisyPd()

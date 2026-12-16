@@ -88,3 +88,56 @@ export class CechaData extends foundry.abstract.TypeDataModel {
     };
   }
 }
+
+/** Poziom archetypu albo typu: nazwa zdolności i jej opis (HTML). */
+const poziomy = () => new f.ArrayField(new f.SchemaField({ nazwa: tekst(), opis: tekst() }), {
+  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "" }))
+});
+
+/** Archetyp (Alchemik, Mag…): 10 poziomów. Poziom na aktorze bierze się z typu tego archetypu. */
+export class ArchetypData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return { opis: html(), wymagania: tekst(), poziomy: poziomy() };
+  }
+}
+
+/**
+ * Typ archetypu (Wolni Magowie, Mazari…): poziom (wspólny z archetypem), 10 poziomów zdolności
+ * i opcjonalne drogi (Mazari), których poziomy zastępują poziomy „Droga Mazari”.
+ */
+export class TypData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), archetyp: tekst(), wymagania: tekst(),
+      poziom: liczba(1, { min: 1, max: 10 }),
+      poziomy: poziomy(),
+      droga: tekst(),
+      drogi: new f.ArrayField(new f.SchemaField({
+        nazwa: tekst(), opis: tekst(),
+        poziomy: new f.ArrayField(new f.SchemaField({ poziom: liczba(1, { min: 1, max: 10 }), nazwa: tekst(), opis: tekst() }))
+      }))
+    };
+  }
+}
+
+/** Plemię: języki, umiejętności startowe i premie do zaznaczenia w oknie testu. Cechy plemienne są w opisie. */
+export class PlemieData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), jezyki: tekst(),
+      umiejetnosci: new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), poziom: liczba(1, { min: 0 }) })),
+      premie: new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), nazwa: tekst(), wartosc: liczba(1) }))
+    };
+  }
+}
+
+/** Stan (Kmieć, Mieszczanin, Szlachta): koszt w PD, startowa sakiewka, limit wydatków i ekwipunek z kompendiów. */
+export class StanData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), koszt: liczba(0, { min: 0 }),
+      gryfy: liczba(0, { min: 0 }), grosze: liczba(0, { min: 0 }), limitGryfow: liczba(0, { min: 0 }),
+      ekwipunek: new f.ArrayField(new f.StringField({ required: true, blank: true, initial: "" }))
+    };
+  }
+}

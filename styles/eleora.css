@@ -120,8 +120,29 @@
 .eleora .lista-przedmiotow .nazwa { flex: 1; cursor: pointer; }
 .eleora .lista-przedmiotow .info { font-size: 0.8em; color: var(--el-szary); }
 
-.eleora .archetyp { border-bottom: 1px dashed var(--el-ramka); padding-bottom: 0.3rem; margin-bottom: 0.4rem; }
-.eleora .archetyp textarea { width: 100%; }
+/* Zakładka Archetyp: blok archetyp/typ z dwiema kolumnami poziomów. */
+.eleora .archetyp-naglowek { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+.eleora .archetyp-nazwy { font-weight: bold; font-size: 1.1em; flex: 1; }
+.eleora .archetyp-nazwy .separator { color: var(--el-szary); margin: 0 0.3rem; }
+.eleora .archetyp-naglowek input[type="number"] { width: 3em; }
+.eleora .archetyp-naglowek .przyciski { display: flex; gap: 0.4rem; }
+.eleora .brak { color: var(--el-szary); font-style: italic; font-weight: normal; }
+.eleora .poziomy-kolumny { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.eleora .kolumna-poziomow h4 { margin: 0.3rem 0; }
+.eleora .poziom-archetypu { border-bottom: 1px dotted var(--el-ramka); padding: 0.15rem 0; }
+.eleora .poziom-archetypu summary { display: flex; gap: 0.4rem; align-items: center; cursor: pointer; }
+.eleora .poziom-archetypu .numer { min-width: 1.4em; text-align: right; color: var(--el-akcent); font-weight: bold; }
+.eleora .poziom-archetypu .nazwa { flex: 1; }
+.eleora .poziom-archetypu.nastepny, .eleora .poziom-archetypu.dalszy { opacity: 0.55; }
+.eleora .poziom-archetypu .opis-poziomu { font-size: 0.9em; padding: 0.2rem 0 0.3rem 1.8em; }
+.eleora .dalsze-poziomy > summary { cursor: pointer; color: var(--el-szary); font-size: 0.9em; margin-top: 0.3rem; }
+.eleora blockquote { border-left: 3px solid var(--el-ramka); margin: 0.3rem 0; padding: 0.1rem 0.5rem; background: rgba(185, 162, 122, 0.12); }
+.eleora .slot-przedmiotu { display: flex; gap: 0.5rem; align-items: center; }
+.eleora .slot-przedmiotu > span { display: inline-flex; gap: 0.4rem; align-items: center; }
+.eleora .koszt-rozwoju { margin: 0.4rem 0 0; }
+.eleora .poziom-edycja summary { display: flex; gap: 0.4rem; align-items: center; cursor: pointer; }
+.eleora .poziom-edycja summary input { flex: 1; }
+.eleora .poziom-edycja textarea { width: 100%; }
 .eleora .wpis-pd { display: grid; grid-template-columns: 1fr 4em auto; gap: 0.2rem 0.3rem; margin-bottom: 0.4rem; }
 .eleora .wpis-pd .opis { grid-column: 1 / -1; font-size: 0.85em; }
 

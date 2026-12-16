@@ -9,6 +9,8 @@ import { testUmiejetnosci, testAtrybutu, testSpecjalny, odpoczynek } from "../wa
 import { atakuj, rzutObrony } from "../walka/atak.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { reakcjeAtutow } from "../rules/atuty.mjs";
+import { poziomyTypu, stanPoziomu } from "../rules/rozwoj.mjs";
+import { archetypyPostaci, kosztRozwojuPostaci } from "../postac/rozwoj.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -35,6 +37,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       itemUsun: ArkuszPostaci.#itemUsun,
       itemPostuj: ArkuszPostaci.#itemPostuj,
       itemPrzelacz: ArkuszPostaci.#itemPrzelacz,
+      poziomNaCzat: ArkuszPostaci.#poziomNaCzat,
       akcja: ArkuszPostaci.#akcja,
       stan: ArkuszPostaci.#stan
     }
@@ -94,7 +97,14 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       id, max: def.max, poziom: aktywne[id] ?? 0, nazwa: L(`EL.Stan.${id}.nazwa`), opis: L(`EL.Stan.${id}.opis`), ikona: def.ikona
     }));
 
+    const plemie = typ("plemie")[0] ?? null;
+    const stan = typ("stan")[0] ?? null;
+    const archetypy = archetypyPostaci(aktor).map(w => this.#blokArchetypu(w));
+    const archetypyKrotko = archetypy.filter(b => b.typ).map(b => `${b.typ.system.archetyp} ${b.poziom} (${b.typ.name})`).join(", ");
+
     return Object.assign(ctx, {
+      plemie, stan, archetypy, archetypyKrotko,
+      rozwoj: kosztRozwojuPostaci(aktor),
       aktor, s, system: s, zrodlo: aktor._source.system, zakladka: this.zakladka, zakladki: ZAKLADKI,
       bn: aktor.type === "bn",
       mg: game.user.isGM,
@@ -114,6 +124,26 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     });
   }
 
+  /** Blok zakładki Archetyp: kolumny poziomów archetypu i typu z oznaczeniem osiągniętych. */
+  #blokArchetypu({ typ, archetyp, poziom }) {
+    const id = typ?.id ?? archetyp.id;
+    const kolumna = (lista, item) => lista.map((p, i) => ({
+      numer: p.numer ?? i + 1, nazwa: p.nazwa, opis: p.opis, droga: p.droga,
+      stan: stanPoziomu(p.numer ?? i + 1, poziom), itemId: item?.id
+    })).filter(p => p.nazwa || p.opis);
+    const kolA = archetyp ? kolumna(archetyp.system.poziomy, archetyp) : [];
+    const kolT = typ ? kolumna(poziomyTypu(typ.system), typ) : [];
+    const dalsze = k => k.filter(p => p.stan === "dalszy");
+    return {
+      id, typ, archetyp, poziom,
+      drogi: typ?.system.drogi.length ? { "": game.i18n.localize("EL.Archetyp.wybierzDroge"), ...Object.fromEntries(typ.system.drogi.map(d => [d.nazwa, d.nazwa])) } : null,
+      archetypPoziomy: kolA.filter(p => p.stan !== "dalszy"), archetypDalsze: dalsze(kolA),
+      typPoziomy: kolT.filter(p => p.stan !== "dalszy"), typDalsze: dalsze(kolT),
+      maDalsze: dalsze(kolA).length + dalsze(kolT).length > 0,
+      otwarteDalsze: this.#otwarte.has(`dalsze-${id}`)
+    };
+  }
+
   async _preparePartContext(partId, ctx, options) {
     ctx = await super._preparePartContext(partId, ctx, options);
     ctx.czesc = partId;
@@ -128,6 +158,15 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     for (const d of this.element.querySelectorAll("details[data-id]")) {
       if (this.#otwarte.has(d.dataset.id)) d.open = true;
       d.addEventListener("toggle", () => { d.open ? this.#otwarte.add(d.dataset.id) : this.#otwarte.delete(d.dataset.id); });
+    }
+    // Pola przedmiotów (poziom typu, droga): zmiana zapisuje się w przedmiocie, nie w aktorze.
+    for (const el of this.element.querySelectorAll("[data-pole-itemu]")) {
+      el.addEventListener("change", ev => {
+        ev.stopPropagation();
+        const item = this.document.items.get(el.dataset.itemId);
+        const wartosc = el.type === "number" ? Math.max(1, Math.min(10, Number(el.value) || 1)) : el.value;
+        item?.update({ [el.dataset.poleItemu]: wartosc });
+      });
     }
     // Przeciąganie przedmiotów z karty.
     for (const li of this.element.querySelectorAll("[data-item-id].draggable")) {
@@ -207,6 +246,18 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!item) return;
     const opis = await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis ?? "", { relativeTo: item });
     await naCzat(`<h3>${item.name}</h3>${opis}`, { aktor: this.document });
+  }
+
+  /** Zdolność z poziomu archetypu albo typu na czat. */
+  static async #poziomNaCzat(ev, el) {
+    const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
+    if (!item) return;
+    const numer = Number(el.dataset.numer);
+    const p = item.type === "typ" ? poziomyTypu(item.system)[numer - 1] : item.system.poziomy[numer - 1];
+    if (!p) return;
+    const tytul = foundry.utils.escapeHTML(`${item.name}: ${game.i18n.format("EL.Archetyp.poziomN", { numer })} – ${p.nazwa}`);
+    const opis = await foundry.applications.ux.TextEditor.implementation.enrichHTML(p.opis ?? "", { relativeTo: item });
+    await naCzat(`<h3>${tytul}</h3>${opis}`, { aktor: this.document });
   }
 
   static async #itemPrzelacz(ev, el) {
