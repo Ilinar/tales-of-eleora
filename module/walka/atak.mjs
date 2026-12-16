@@ -18,7 +18,7 @@ function daneBroni(item, aktor) {
   if (atakBestii(aktor, item)) {
     // Atak bestii (Księga Bestii): obrażenia Fizyczne równe Sile (+ Przebicie), pula Siła + Zręczność.
     return {
-      nazwa: game.i18n.localize("EL.Bestia.atak"), img: aktor.img,
+      nazwa: game.i18n.localize("EL.Bestia.atakNaturalny"), img: aktor.img,
       obrazenia: aktor.system.bestia.obrazenia, typ: "fizyczne", drugiTyp: "", drugieObrazenia: 0, rodzaje: [],
       penetracja: 0, progStanu: 0, bezParowania: false, zaciecie: 0, umiejetnosc: "", atrybut: "sila", bestia: true
     };

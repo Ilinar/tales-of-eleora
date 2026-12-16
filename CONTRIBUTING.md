@@ -79,7 +79,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | Rodzaj | Cel | Co robi | Pola dodatkowe |
 |---|---|---|---|
 | `pula` | `atak`, `obrona`, `test` (każdy test) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze` |
-| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm` | stała premia na karcie | `wartosc`, `naPoziom` |
+| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig` | stała premia na karcie (`ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru) | `wartosc`, `naPoziom` |
 | `limit` | `akcje`, `reakcje` | więcej Akcji lub Reakcji na turę | `wartosc` |
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
 | `ochrona` | `fizyczne`, `obuchowe` | mniej otrzymanych obrażeń tego typu | `wartosc` |

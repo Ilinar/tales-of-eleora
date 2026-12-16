@@ -230,7 +230,7 @@ function przykladowyStanBestii(system) {
     parowanie: { podstawa: 1, mod: 0, atrybuty: [], bonusy: bonusy() },
     unik: { atrybut: "zrecznosc", mod: 0, atrybuty: [], bonusy: bonusy() },
     ruch: { sposob: "krzepa", atrybut: "", bonusy: bonusy() },
-    ciezar: { wlasny: 0, max: 2 }, splendor: { bazowy: 0 }, heroizm: { wartosc: 0 },
+    ciezar: { wlasny: 0, mod: 0 }, splendor: { bazowy: 0 }, heroizm: { wartosc: 0 },
     pd: { start: 0, negatywne: 0, bonus: 0, przychody: [], rozchody: [] },
     akcje: { wartosc: 0 }, reakcje: { wartosc: 0 },
     bestia: structuredClone(system.bestia)

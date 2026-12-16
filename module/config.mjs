@@ -169,7 +169,7 @@ export const REAKCJE_NA_TURE = 1;
  */
 export const EFEKTY_ATUTOW = {
   pula:       { cele: ["atak", "obrona", "test", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
-  statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm"] },
+  statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig"] },
   limit:      { cele: ["akcje", "reakcje"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },
   ochrona:    { cele: ["fizyczne", "obuchowe"] },

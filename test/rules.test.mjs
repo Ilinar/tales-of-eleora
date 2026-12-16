@@ -22,7 +22,7 @@ function postac(atr = {}) {
     parowanie: { podstawa: 1, mod: 0, atrybuty: [], bonusy: [] },
     unik: { atrybut: "zrecznosc", mod: 0, atrybuty: [], bonusy: [] },
     ruch: { sposob: "podstawowy", atrybut: "", bonusy: [] },
-    ciezar: { wlasny: 0, max: 2 }, splendor: { bazowy: 0 }, heroizm: { wartosc: 0 },
+    ciezar: { wlasny: 0, mod: 0 }, splendor: { bazowy: 0 }, heroizm: { wartosc: 0 },
     pd: { start: 0, negatywne: 0, bonus: 0, przychody: [], rozchody: [] }
   };
 }
@@ -317,4 +317,26 @@ test("wsparcie: kości pomocnika liczą się do sukcesów, jego krytyczna poraż
   assert.ok(z.zdany); assert.equal(z.przebicie, 1);
   const p = ocenTest({ wyniki: [4, 5, 6], trudnosc: 1, porazkaWsparcia: true });
   assert.ok(!p.zdany); assert.equal(p.przebicie, 0); assert.ok(p.porazkaWsparcia);
+});
+
+test("ciężar: udźwig = Siła + poprawka + atut, atut zmniejsza ciężar wyposażenia (nie poniżej 0)", () => {
+  const s = policzPochodne(postac({ sila: 3 }), { ciezar: 5 });
+  assert.equal(s.ciezar.max, 3);
+  assert.equal(s.ciezar.wartosc, 5);
+  assert.equal(s.ciezar.przeciazony, true);
+  const z = postac({ sila: 3 });
+  z.ciezar.mod = 1;
+  const atuty = [{ rodzaj: "statystyka", cel: "ciezar", wartosc: -2 }, { rodzaj: "statystyka", cel: "udzwig", wartosc: 1 }];
+  const w = policzPochodne(z, { ciezar: 5, atuty });
+  assert.equal(w.ciezar.max, 5);
+  assert.equal(w.ciezar.wartosc, 3);
+  assert.equal(w.ciezar.przeciazony, false);
+  assert.equal(policzPochodne(postac(), { ciezar: 1, atuty: [{ rodzaj: "statystyka", cel: "ciezar", wartosc: -4 }] }).ciezar.wartosc, 0);
+});
+
+test("obrażenia: redukcja rozbita na Pancerz/Odporność i atut (do opisu na karcie)", () => {
+  const o = policzObrazenia({ typ: "obuchowe", bazowe: 4, odpornosc: 0, ochrona: { obuchowe: 1 } });
+  assert.deepEqual([o.wynik, o.redukcja, o.redukcjaPancerza, o.redukcjaAtutu], [3, 1, 0, 1]);
+  const f = policzObrazenia({ typ: "fizyczne", bazowe: 2, pancerz: 2, ochrona: { fizyczne: 3 } });
+  assert.deepEqual([f.wynik, f.redukcjaPancerza, f.redukcjaAtutu], [0, 2, 0]);
 });

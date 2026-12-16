@@ -126,7 +126,10 @@ export async function utworzKarte(karta, { aktor, rolls = [], rollMode } = {}) {
     flags: { [SYSTEM_ID]: { karta } }
   };
   if (dane.rolls.length) dane.sound = CONFIG.sounds.dice;
-  ChatMessage.implementation.applyRollMode(dane, rollMode ?? game.settings.get("core", "rollMode"));
+  // v14: applyMode (applyRollMode jest przestarzałe i zniknie w v16); v13 ma tylko applyRollMode.
+  const CM = ChatMessage.implementation;
+  if (typeof CM.applyMode === "function") CM.applyMode(dane, ...(rollMode ? [rollMode] : []));
+  else CM.applyRollMode(dane, rollMode ?? game.settings.get("core", "rollMode"));
   return ChatMessage.implementation.create(dane);
 }
 

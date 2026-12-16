@@ -28,12 +28,13 @@ export function penetracjaBroni(rodzaje = [], dodatkowa = 0) {
 export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pancerz = 0, odpornosc = 0,
   penetracja = 0, oszolomiony = false, nieuniknione = false, ochrona = {} }) {
   const surowe = Math.max(0, (Number(bazowe) || 0) + (Number(przebicie) || 0) + (Number(premia) || 0));
-  let redukcja = 0;
+  let zPancerza = 0, zAtutu = 0;
   if (!nieuniknione) {
-    if (typ === "fizyczne") redukcja = Math.max(0, (Number(pancerz) || 0) - (Number(penetracja) || 0));
-    else if (typ === "obuchowe") redukcja = Math.max(0, Number(odpornosc) || 0);
-    redukcja += Math.max(0, Number(ochrona?.[typ]) || 0);
+    if (typ === "fizyczne") zPancerza = Math.max(0, (Number(pancerz) || 0) - (Number(penetracja) || 0));
+    else if (typ === "obuchowe") zPancerza = Math.max(0, Number(odpornosc) || 0);
+    zAtutu = Math.max(0, Number(ochrona?.[typ]) || 0);
   }
+  const redukcja = zPancerza + zAtutu;
   // Założenie (do potwierdzenia z autorem): Obuchowe u Oszołomionego redukuje Odporność, a potem liczą się jako Fizyczne.
   const konwersja = typ === "obuchowe" && oszolomiony;
   return {
@@ -42,6 +43,9 @@ export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pa
     konwersja,
     surowe,
     redukcja: Math.min(redukcja, surowe),
+    // Do opisu na karcie: ile zdjął Pancerz/Odporność, a ile atut (np. Mocna Głowa).
+    redukcjaPancerza: Math.min(zPancerza, surowe),
+    redukcjaAtutu: Math.min(zAtutu, Math.max(0, surowe - zPancerza)),
     wynik: Math.max(0, surowe - redukcja)
   };
 }

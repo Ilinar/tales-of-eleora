@@ -70,7 +70,8 @@
       </details>
       <div class="stat {{#if s.ciezar.przeciazony}}przekroczone{{/if}}"><label>{{localize "EL.Ciezar.nazwa"}}</label>
         <span class="wyliczone">{{s.ciezar.wartosc}}</span> /
-        <input type="number" step="0.1" name="system.ciezar.max" value="{{s.ciezar.max}}" data-tooltip="EL.Ciezar.max"></div>
+        <span class="wyliczone" data-tooltip="EL.Ciezar.max">{{s.ciezar.max}}</span>
+        <input class="mod" type="number" step="0.1" name="system.ciezar.mod" value="{{s.ciezar.mod}}" data-tooltip="EL.Ciezar.mod"></div>
       <div class="stat"><label>{{localize "EL.Ciezar.wlasny"}}</label><input type="number" step="0.1" name="system.ciezar.wlasny" value="{{s.ciezar.wlasny}}"></div>
     </section>
 

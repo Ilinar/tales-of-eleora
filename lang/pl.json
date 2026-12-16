@@ -108,6 +108,7 @@
       "trafienie": "Trafienie",
       "chybienie": "Chybienie",
       "konwersja": "u Oszołomionego jako Fizyczne",
+      "atut": "atut",
       "zadajObrazenia": "Zadaj obrażenia",
       "obrazeniaZadane": "Obrażenia zadane",
       "nalozStan": "Nałóż: {stan}",
@@ -328,7 +329,8 @@
     },
     "Ciezar": {
       "nazwa": "Ciężar",
-      "max": "Udźwig",
+      "max": "Udźwig: Siła + poprawka (pole obok) + atuty",
+      "mod": "Poprawka udźwigu (np. atut albo decyzja MG)",
       "wlasny": "Ciężar własny"
     },
     "Obrona": {
@@ -397,6 +399,7 @@
         "atak": "Atak", "obrona": "Obrona", "test": "Każdy test",
         "pancerz": "Pancerz", "odpornosc": "Odporność", "zdrowie": "Zdrowie", "zaslona": "Zasłona", "parowanie": "Parowanie",
         "unik": "Unik", "ruch": "Ruch", "zatrucie": "Wytrzymałość (Zatrucie)", "heroizm": "Kości Heroizmu (limit)",
+        "ciezar": "Ciężar wyposażenia (ujemna wartość zmniejsza)", "udzwig": "Udźwig (limit ciężaru)",
         "akcje": "Akcje", "reakcje": "Reakcje",
         "bezBroni": "Atak bez broni", "wrecz": "Atak wręcz", "wszystkie": "Każdy atak",
         "fizyczne": "Fizyczne", "obuchowe": "Obuchowe"
@@ -477,6 +480,7 @@
       "atrybutyWskazowka": "Bestiariusz podaje typowego przedstawiciela. MG może podnieść albo obniżyć atrybuty zależnie od wieku i historii bestii. Wola i Charyzma pojawiają się, gdy mają wartość większą od 0.",
       "statystyki": "Statystyki",
       "atak": "Atak",
+      "atakNaturalny": "Atak naturalny",
       "atakOpis": "Rzut ataku: pula Siła + Zręczność. Zaznacz cel (klawisz T) przed kliknięciem.",
       "modAtaku": "Poprawka Ataku (MG)",
       "obrazeniaOpis": "Obrażenia bestii są równe jej Sile. Do tego dochodzi Przebicie. Typ: Fizyczne.",

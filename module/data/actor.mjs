@@ -58,7 +58,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       parowanie: new f.SchemaField({ podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       unik: new f.SchemaField({ atrybut: tekst("zrecznosc"), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       ruch: new f.SchemaField({ sposob: tekst("podstawowy"), atrybut: tekst(), bonusy: bonusy() }),
-      ciezar: new f.SchemaField({ wlasny: ulamek(0), max: ulamek(2) }),
+      // Limit ciężaru (udźwig) = Siła + poprawka; `mod` to ręczna poprawka limitu.
+      ciezar: new f.SchemaField({ wlasny: ulamek(0), mod: ulamek(0) }),
       splendor: new f.SchemaField({ bazowy: liczba() }),
       heroizm: new f.SchemaField({ wartosc: liczba(0, { min: 0 }) }),
 

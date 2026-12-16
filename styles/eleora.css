@@ -32,6 +32,11 @@
 .eleora.arkusz-postaci.widok-wszystko .window-content { overflow-y: auto; }
 .eleora.arkusz-postaci.widok-wszystko .tab-czesc { flex: 0 0 auto; min-height: auto; overflow: visible; }
 
+/* Karta ma jasne tło niezależnie od motywu Foundry (ciemny motyw dawał jasny tekst na kremowym tle). */
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .window-content :is(label, h5) { color: var(--el-tekst); }
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .window-content :is(h3, h4) { color: var(--el-akcent); }
+.eleora .imie, .eleora .imie::placeholder { color: var(--el-akcent); }
+
 .eleora input[type="number"] { width: 3.2em; text-align: center; }
 .eleora input.mod { width: 2.8em; color: var(--el-szary); }
 .eleora a[data-action], .eleora .rzut { cursor: pointer; }
@@ -100,7 +105,7 @@
 .eleora .siatka-stanow { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.2rem 0.6rem; }
 .eleora .stan { display: grid; grid-template-columns: 20px 1fr auto auto auto; align-items: center; gap: 0.3rem; opacity: 0.55; }
 .eleora .stan.aktywny { opacity: 1; font-weight: bold; color: var(--el-akcent); }
-.eleora .stan img { width: 20px; height: 20px; border: none; filter: invert(0.2); }
+.eleora .stan img { width: 20px; height: 20px; border: none; filter: brightness(0) opacity(0.75); }
 
 .eleora .tabela-atakow { width: 100%; border-collapse: collapse; font-size: 0.9em; }
 .eleora .tabela-atakow td, .eleora .tabela-atakow th { padding: 0.15rem 0.3rem; border-bottom: 1px solid rgba(0,0,0,0.1); }

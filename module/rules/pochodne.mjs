@@ -72,8 +72,12 @@ export function policzPochodne(s, p = {}) {
   s.ruch.wartosc = bazaRuchu + (pule[s.ruch.atrybut] ?? 0) + suma(s.ruch.bonusy) + za("ruch");
 
   // Ciężar: własny + przedmioty (bez schowka).
-  s.ciezar.wartosc = Math.round((n(s.ciezar.wlasny) + n(p.ciezar)) * 100) / 100;
-  s.ciezar.przeciazony = s.ciezar.wartosc > n(s.ciezar.max);
+  // Atuty mogą zmniejszyć ciężar wyposażenia (statystyka „ciezar”, wartość ujemna), ale nie poniżej 0.
+  // Limit (udźwig) zależy od Siły (ustalenie z autorem, 2026-12-16) + poprawka ręczna + atuty („udzwig”).
+  const wyposazenie = Math.max(0, n(p.ciezar) + za("ciezar"));
+  s.ciezar.wartosc = Math.round((n(s.ciezar.wlasny) + wyposazenie) * 100) / 100;
+  s.ciezar.max = Math.round((pule.sila + n(s.ciezar.mod) + za("udzwig")) * 100) / 100;
+  s.ciezar.przeciazony = s.ciezar.wartosc > s.ciezar.max;
 
   // Splendor: bazowy + ubiór i ozdoby.
   s.splendor.wartosc = n(s.splendor.bazowy) + n(p.splendor);
