@@ -163,3 +163,6 @@ Opis w zwykłym Markdown albo HTML…
 - [ ] Dokończyć lekturę: koniec rozdziału magii (Wiara, Alokacje, Dzika Magia, Emanacje), Statystyki dosłownie,
       Ekwipunek (cechy broni, pancerze).
 - [ ] Niejasności do wyjaśnienia z autorem: patrz `docs/ZASADY-NOTATKI.md`.
+- [ ] Potwierdzić z autorem zgodę na publiczne repo z treścią zasad (README już ją deklaruje).
+- [ ] Hosting do testów: kto stawia serwer Foundry dla grupy (u siebie czy płatny hosting, np. The Forge).
+      Licencję potrzebuje tylko MG (jednorazowo, ok. 50 USD), gracze grają za darmo.
