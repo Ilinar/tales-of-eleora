@@ -67,7 +67,18 @@ Pozostałe zasady walki:
   kliknięcie wartości Obrony w nagłówku. To zwykły rzut w czacie, nie podpina się pod żaden atak. Unik i Parowanie
   zużywają Reakcję.
 
+Inicjatywa i początek walki:
+- Rzut na Inicjatywę (kostka przy Inicjatywie na zakładce Bitwa albo z trackera) to suma tylu k6, ile wynosi Intuicja,
+  plus bonus z karty. Remis rozstrzyga w trackerze wyższa Intuicja, potem Zręczność, a na końcu los.
+- Po kliknięciu „Rozpocznij walkę” wszyscy uczestnicy dostają stan Zaskoczenie. Każdy traci go na początku swojej
+  pierwszej tury (zasada: kto nie miał jeszcze tury, jest traktowany jak Zaskoczony). Zaskoczenie nałożone ręcznie
+  zostaje na miejscu.
+- **Tura Zaskoczenia:** MG włącza ją ikoną błyskawicy w trackerze przed startem walki i znacznikiem przy uczestniku
+  oznacza tych, którzy byli nieprzygotowani. Runda 1 jest wtedy Turą Zaskoczenia: przygotowani mają 1 Akcję
+  i 1 Reakcję, nieprzygotowani nic nie robią i zostają Zaskoczeni. Od rundy 2 walka toczy się normalnie.
+
 **Ustawienia świata (dla MG):** Obrona jako rzut sporny (domyślnie, jak na Roll20) albo jako stały próg.
+Inicjatywa według podręcznika (domyślnie) albo jak w Roll20, czyli z remisami rozstrzyganymi przez części dziesiętne wyniku.
 Krytyczny sukces można włączyć lub wyłączyć, tak samo obrażenia ze stanów na koniec tury.
 
 ### Stany
@@ -107,6 +118,7 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - Odpoczynek kasuje obrażenia Obuchowe. Potem jest test Krzepy, w którym każdy sukces leczy 1 obrażenie Fizyczne.
 - Krwawienie zadaje 1 obrażenie za każdy poziom na koniec tury. Znika 3 tury po ostatnim nałożeniu.
 - Zaskoczony cel dostaje +1 do obrażeń.
+- Bonus do Inicjatywy (np. z mikstury) dodaje się do wyniku rzutu, jak na Roll20, a nie do liczby kości.
 - Remis w ataku wygrywa atakujący (trafienie z Przebiciem 0). Wyjątek: 0 sukcesów ataku na 0 obrony to chybienie.
 - Pula Obrony przytomnej postaci to zawsze co najmniej 2 kości, choćby modyfikatory i stany schodziły niżej
   (w trybie stałego progu: próg co najmniej 2). Nieprzytomny się nie broni: atak trafia automatycznie.
@@ -125,6 +137,13 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - [ ] Rzut Obrony, Uniku i Parowania z karty (bez ataku); Unik i Parowanie zmniejszają Reakcje.
 - [ ] Przewijanie karty w każdej zakładce i w „Wszystko”; po zmianie pola na dole karta nie skacze na górę.
 - [ ] Walka w trackerze: liczniki akcji, ich powrót w nowej turze, Krwawienie i Podpalenie na koniec tury.
+- [ ] Inicjatywa: wynik jest liczbą całkowitą (suma k6 Intuicji + bonus). Przy remisie wyżej stoi postać
+      z większą Intuicją, a przy równej Intuicji ta z większą Zręcznością.
+- [ ] Start walki: wszyscy są Zaskoczeni, a stan znika na początku tury każdego z nich. Po zakończeniu walki
+      nie zostaje na nikim.
+- [ ] Tura Zaskoczenia (błyskawica w trackerze, znacznik „nieprzygotowany”): w rundzie 1 przygotowani mają A 1 / R 1,
+      nieprzygotowani A 0 / R 0. Od rundy 2 jest normalnie.
+- [ ] Ustawienie „Tryb Inicjatywy” przełączone na Roll20: wynik znów ma części dziesiętne.
 - [ ] Stany z poziomami w menu tokena.
 - [ ] Wilk z kompendium Bestiariusz: import, karta (Atak 6, Obrażenia 3, Obrona 5, Ruch 3, Życie 9), token na scenie,
       atak wilka na postać, obrona i „Zadaj obrażenia”, test Percepcji z zaznaczonym Tropieniem, Nowa tura.
@@ -140,6 +159,7 @@ i zróbcie zrzut czerwonych linii.
 - Alchemii i okrzyków.
 - Danych archetypów i kreatora tworzenia postaci.
 - Testu spornego poza walką oraz Wsparcia z osobnym rzutem pomocnika.
+- Reakcji „Oddanie inicjatywy”. Na razie MG może ręcznie przestawić kolejność w trackerze.
 - Skryptów z Roll20 (np. portretu na żeton). Pasek Zdrowia tokena bierze dane z karty.
 
 ## Plan

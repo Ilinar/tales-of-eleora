@@ -132,6 +132,9 @@
       "wskazowka": "Zaznacz cel (klawisz T na tokenie) i kliknij Atak. W oknie zaznacz modyfikatory sytuacyjne. Obrońca odpowiada przyciskiem na karcie czatu."
     },
     "Walka": {
+      "turaZaskoczenia": "Tura Zaskoczenia",
+      "turaZaskoczeniaOpis": "Tura Zaskoczenia: runda 1 to Tura Zaskoczenia. Przygotowane postacie mają w niej 1 Akcję i 1 Reakcję, nieprzygotowane nic nie robią i zostają Zaskoczone.",
+      "nieprzygotowanyOpis": "Nieprzygotowany na Turę Zaskoczenia: w rundzie 1 nie działa i zostaje Zaskoczony.",
       "modAtaku": "Modyfikator Ataku",
       "celowanie": "Celowanie",
       "dodajCelowanie": "Dodaj Celowanie (akcja)",
@@ -355,7 +358,8 @@
       "bezObrony": "{nazwa} nie broni się.",
       "nieprzytomnyBezObrony": "{nazwa}: Nieprzytomność, atak trafia automatycznie.",
       "resetZdrowia": "{nazwa}: reset Zdrowia.",
-      "resetModyfikatorow": "{nazwa}: reset modyfikatorów."
+      "resetModyfikatorow": "{nazwa}: reset modyfikatorów.",
+      "zaskoczonyWTurze": "{nazwa} jest nieprzygotowany: w Turze Zaskoczenia nie działa i pozostaje Zaskoczony."
     },
     "Uwaga": {
       "brakMG": "Ta akcja wymaga zalogowanego MG.",
@@ -400,6 +404,10 @@
       "trybObronyOpis": "Rzut sporny: obrońca rzuca pulą Obrony (+ reakcja), trafienie gdy atak ma co najmniej tyle sukcesów. Stały próg: Obrona to liczba, trafienie gdy sukcesy ataku jej dorównają. Remis wygrywa atakujący (o ile ma choć 1 sukces). Obrona przytomnej postaci to zawsze co najmniej 2 kości.",
       "trybSporny": "Rzut sporny (jak w Roll20)",
       "trybProg": "Stały próg",
+      "trybInicjatywy": "Tryb Inicjatywy",
+      "trybInicjatywyOpis": "Oba tryby: (Intuicja)k6 + bonus. Podręcznik: wynik bez części dziesiętnych, remis rozstrzyga w trackerze Intuicja, potem Zręczność, potem los. Roll20: remisy przez części dziesiętne wyniku (Intuicja/10, Zręczność/100), jak w karcie Roll20.",
+      "inicjatywaPodrecznik": "Według podręcznika",
+      "inicjatywaRoll20": "Jak w Roll20 (części dziesiętne)",
       "krytycznySukces": "Krytyczny sukces",
       "krytycznySukcesOpis": "Opcjonalna zasada: sukces na wszystkich kościach jest krytycznym sukcesem.",
       "stanyNaKoniecTury": "Obrażenia ze stanów na koniec tury",

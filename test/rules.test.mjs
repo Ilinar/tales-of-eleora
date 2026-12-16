@@ -7,6 +7,7 @@ import { rozstrzygnijAtak, progObrony } from "../module/rules/starcie.mjs";
 import { policzObrazenia, penetracjaBroni, zastosujObrazenia, stanyZBroni, wylecz } from "../module/rules/obrazenia.mjs";
 import { policzPochodne, policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { UMIEJETNOSCI } from "../module/config.mjs";
+import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY, kosciInicjatywy, losRemisu, porownajInicjatywe } from "../module/rules/inicjatywa.mjs";
 
 /** Minimalny `system` postaci, jak z DataModelu. */
 function postac(atr = {}) {
@@ -167,4 +168,72 @@ test("postać liczy się po staremu (Zdrowie 9 + Krzepa², Ruch 3 m)", () => {
   assert.equal(s.zdrowie.max, 18);
   assert.equal(s.ruch.wartosc, 3);
   assert.equal(s.bestia, undefined);
+});
+
+// Inicjatywa (talesofeleora.com, „Walka / Rozpoczęcie Walki”): suma (Intuicja)k6, remis: Intuicja, Zręczność, los.
+const kolejnosc = lista => [...lista].sort(porownajInicjatywe).map(x => x.n);
+
+test("inicjatywa: liczba kości = Intuicja, nigdy poniżej 0", () => {
+  assert.equal(kosciInicjatywy(3), 3);
+  assert.equal(kosciInicjatywy(0), 0);
+  assert.equal(kosciInicjatywy(-1), 0);
+  assert.equal(kosciInicjatywy(undefined), 0);
+  const s = postac({ intuicja: 2 });
+  s.atrybuty.intuicja.mod = -4;
+  assert.equal(policzPochodne(s).inicjatywa.kosci, 0);
+  assert.equal(policzPochodne(postac({ intuicja: 3 })).inicjatywa.kosci, 3);
+  assert.equal(bestia({ sila: 2, zrecznosc: 1, krzepa: 2, intelekt: 1, intuicja: 2 }).inicjatywa.kosci, 2);
+});
+
+test("inicjatywa: obie formuły rzucają kości z inicjatywa.kosci i dodają bonus", () => {
+  for (const tryb of ["podrecznik", "roll20"]) {
+    assert.match(FORMULY_INICJATYWY[tryb], /^\(@inicjatywa\.kosci\)d6 \+ @walka\.inicjatywaBonus/);
+    assert.ok(tryb in MIEJSCA_INICJATYWY);
+  }
+  assert.equal(MIEJSCA_INICJATYWY.podrecznik, 0);
+  assert.equal(FORMULY_INICJATYWY.podrecznik.includes("/"), false);
+});
+
+test("inicjatywa: wyższy wynik pierwszy, remis rozstrzyga Intuicja, potem Zręczność, potem los", () => {
+  assert.deepEqual(kolejnosc([
+    { n: "a", inicjatywa: 8, intuicja: 3, zrecznosc: 3, los: 1 },
+    { n: "b", inicjatywa: 11, intuicja: 1, zrecznosc: 1, los: 2 }
+  ]), ["b", "a"]);
+  assert.deepEqual(kolejnosc([
+    { n: "a", inicjatywa: 10, intuicja: 2, zrecznosc: 5, los: 1 },
+    { n: "b", inicjatywa: 10, intuicja: 3, zrecznosc: 1, los: 2 }
+  ]), ["b", "a"]);
+  assert.deepEqual(kolejnosc([
+    { n: "a", inicjatywa: 10, intuicja: 3, zrecznosc: 2, los: 1 },
+    { n: "b", inicjatywa: 10, intuicja: 3, zrecznosc: 4, los: 2 }
+  ]), ["b", "a"]);
+  assert.deepEqual(kolejnosc([
+    { n: "a", inicjatywa: 10, intuicja: 3, zrecznosc: 3, los: 9 },
+    { n: "b", inicjatywa: 10, intuicja: 3, zrecznosc: 3, los: 4 }
+  ]), ["b", "a"]);
+});
+
+test("inicjatywa: remisy działają też przy pulach od 10 w górę (tryb Roll20 by się tu mylił)", () => {
+  assert.deepEqual(kolejnosc([
+    { n: "a", inicjatywa: 30, intuicja: 9, zrecznosc: 12, los: 1 },
+    { n: "b", inicjatywa: 30, intuicja: 10, zrecznosc: 1, los: 2 }
+  ]), ["b", "a"]);
+});
+
+test("inicjatywa: uczestnicy bez rzutu idą na koniec", () => {
+  assert.deepEqual(kolejnosc([
+    { n: "a", inicjatywa: null, intuicja: 6, zrecznosc: 6, los: 1 },
+    { n: "b", inicjatywa: 2, intuicja: 1, zrecznosc: 1, los: 2 },
+    { n: "c", inicjatywa: undefined, intuicja: 1, zrecznosc: 1, los: 3 }
+  ]), ["b", "a", "c"]);
+  assert.deepEqual(kolejnosc([
+    { n: "a", inicjatywa: 0, intuicja: 1, zrecznosc: 1, los: 1 },
+    { n: "b", inicjatywa: null, intuicja: 6, zrecznosc: 6, los: 2 }
+  ]), ["a", "b"]);
+});
+
+test("inicjatywa: los remisu stały dla id, różny dla różnych id", () => {
+  assert.equal(losRemisu("abcDEF1234567890"), losRemisu("abcDEF1234567890"));
+  const ids = ["Xk3mP0aQ9rT2vB7c", "a1b2c3d4e5f6g7h8", "ZZZZZZZZZZZZZZZZ", "0000000000000001"];
+  assert.equal(new Set(ids.map(losRemisu)).size, ids.length);
 });

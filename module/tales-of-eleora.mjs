@@ -9,7 +9,8 @@ import { EleoraActor } from "./documents/actor.mjs";
 import { ArkuszPostaci } from "./apps/arkusz-postaci.mjs";
 import { ArkuszBestii } from "./apps/arkusz-bestii.mjs";
 import { ArkuszPrzedmiotu } from "./apps/arkusz-przedmiotu.mjs";
-import { EleoraCombat, licznikiWTrackerze } from "./walka/walka.mjs";
+import { EleoraCombat, licznikiWTrackerze, zarejestrujHookiWalki } from "./walka/walka.mjs";
+import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY } from "./rules/inicjatywa.mjs";
 import { inicjujSocket } from "./czat/socket.mjs";
 import { zarejestrujKarty, podepnijKarte } from "./czat/karty.mjs";
 import * as testy from "./walka/testy.mjs";
@@ -28,11 +29,8 @@ Hooks.once("init", () => {
     bestia: { bar: ["zdrowie"], value: ["akcje.wartosc", "reakcje.wartosc"] }
   };
 
-  // Inicjatywa jak w Roll20: (Intuicja)k6 + bonus; remisy rozstrzyga Intuicja, potem Zręczność (części dziesiętne).
-  CONFIG.Combat.initiative = {
-    formula: "(@atrybuty.intuicja.pula)d6 + @walka.inicjatywaBonus + @atrybuty.intuicja.pula / 10 + @atrybuty.zrecznosc.pula / 100",
-    decimals: 2
-  };
+  // Inicjatywa: (Intuicja)k6 + bonus. Formuła zależy od ustawienia „trybInicjatywy” (ustawiana w hooku setup).
+  ustawInicjatywe("podrecznik");
 
   // Stany (Przypadłości z karty Roll20) zamiast domyślnych stanów Foundry.
   CONFIG.statusEffects = [
@@ -51,6 +49,12 @@ Hooks.once("init", () => {
     name: "EL.Ustawienia.trybObrony", hint: "EL.Ustawienia.trybObronyOpis",
     scope: "world", config: true, type: String, default: "sporny",
     choices: { sporny: "EL.Ustawienia.trybSporny", prog: "EL.Ustawienia.trybProg" }
+  });
+  game.settings.register(SYSTEM_ID, "trybInicjatywy", {
+    name: "EL.Ustawienia.trybInicjatywy", hint: "EL.Ustawienia.trybInicjatywyOpis",
+    scope: "world", config: true, type: String, default: "podrecznik",
+    choices: { podrecznik: "EL.Ustawienia.inicjatywaPodrecznik", roll20: "EL.Ustawienia.inicjatywaRoll20" },
+    onChange: tryb => { ustawInicjatywe(tryb); game.combats?.forEach(c => c.setupTurns()); ui.combat?.render(); }
   });
   game.settings.register(SYSTEM_ID, "krytycznySukces", {
     name: "EL.Ustawienia.krytycznySukces", hint: "EL.Ustawienia.krytycznySukcesOpis",
@@ -72,12 +76,23 @@ Hooks.once("init", () => {
   game.eleora = { testy, atak };
 });
 
+Hooks.once("setup", () => {
+  ustawInicjatywe(game.settings.get(SYSTEM_ID, "trybInicjatywy"));
+});
+
 Hooks.once("ready", () => {
   inicjujSocket();
 });
 
+/** Formuła i zapis wyniku inicjatywy dla wybranego trybu („podrecznik” albo „roll20”). */
+function ustawInicjatywe(tryb) {
+  const t = tryb in FORMULY_INICJATYWY ? tryb : "podrecznik";
+  CONFIG.Combat.initiative = { formula: FORMULY_INICJATYWY[t], decimals: MIEJSCA_INICJATYWY[t] };
+}
+
 Hooks.on("renderChatMessageHTML", podepnijKarte);
 Hooks.on("renderCombatTracker", licznikiWTrackerze);
+zarejestrujHookiWalki();
 
 /** Odśwież tracker, gdy zmieniają się liczniki akcji aktora w walce. */
 Hooks.on("updateActor", (aktor, zmiany) => {

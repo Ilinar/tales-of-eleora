@@ -188,6 +188,8 @@
 .eleora-liczniki { display: inline-flex; gap: 0.4rem; font-size: 0.8em; margin-left: 0.3rem; opacity: 0.85; }
 .eleora-liczniki .zero { opacity: 0.5; }
 .eleora-liczniki .przekroczone { color: #e0573f; font-weight: bold; }
+.eleora-zaskoczenie { opacity: 0.45; }
+.eleora-zaskoczenie.aktywny { opacity: 1; color: #e0a83f; }
 #token-hud .status-effects [data-poziom] { position: relative; }
 #token-hud .status-effects [data-poziom]::after {
   content: attr(data-poziom);

@@ -51,7 +51,14 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 - Koncentracja = Wola (zweryfikowane).
 - *Niezweryfikowane dosłownie*: Hart = Wola + Intelekt, Wytrzymałość = 2 × Krzepa, Unik = Zręczność,
   Parowanie/Zasłona = 1 + premia tarczy.
-- Inicjatywa: rzut tyloma kośćmi, ile wynosi poziom Inicjatywy. Remis rozstrzyga Intuicja, potem Zręczność, potem los.
+- Inicjatywa (zweryfikowane, /postac/#statystyki i /i-zasady/#walka): „rzuć tyloma kostkami k6, ile wynosi twój
+  poziom Intuicji i dodaj do siebie ich wyniki” (suma, nie sukcesy). W rozdziale Walka: „tyloma kośćmi, ile wynosi
+  poziom Inicjatywy (z uwzględnieniem modyfikatorów)”. Remis: porównaj Intuicję, potem Zręczność, potem losowo.
+  Podręcznik nie mówi o ponownym rzucie co rundę (rzucamy raz na walkę).
+- Tura Zaskoczenia: „Gdy obie strony są przygotowane, po prostu wykonaj pierwszą turę, w przeciwnym razie wykonaj
+  Turę Zaskoczenia, w której każda przygotowana postać może wykonać jedną akcję i jedną reakcję.”
+- „Jeśli postać nie wykonała jeszcze w tej walce żadnej Tury, jest traktowana, jakby była Zaskoczona.”
+- *Niezweryfikowane dosłownie*: reakcja Oddanie inicjatywy (obniża Inicjatywę do końca rundy).
 - Podstawowy Ruch: 3 m.
 - Splendor: dodaje się do obrony przed Wpływem. Poniżej 0 postać jest traktowana jak zwierzę, poniżej −3 jak bestia.
 
@@ -150,6 +157,8 @@ Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprz
 4. **Atak a Obrona**: Obrona jest liczbą kości rzucanych przez obrońcę czy stałym progiem? Na stronie:
    „atak chybia, gdy atakujący nie ma więcej sukcesów niż liczba kostek Obrony”. Przyjęte na razie: remis trafia
    (decyzja użytkownika), co przy stałym progu odbiega od brzmienia strony — zapytać autora.
+5. **Modyfikatory Inicjatywy**: zwiększają liczbę kości („z uwzględnieniem modyfikatorów”) czy wynik? Karta Roll20
+   i system dodają je do wyniku (np. Mikstura z Szałwii Bojowej: „Zwiększa Inicjatywę o 5”).
 
 ## Jeszcze nieprzeczytane dosłownie
 - Statystyki (wzory wyprowadzone): część stoi na streszczeniach.

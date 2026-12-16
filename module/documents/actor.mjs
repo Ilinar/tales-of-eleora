@@ -35,7 +35,7 @@ export class EleoraActor extends Actor {
    * Ustaw poziom stanu. 0 usuwa efekt. Poziom jest ograniczony limitem stanu.
    * @returns {Promise<number>} nowy poziom
    */
-  async ustawStan(id, poziom) {
+  async ustawStan(id, poziom, { auto = false } = {}) {
     const def = STANY[id];
     if (!def) return 0;
     const p = Math.max(0, Math.min(def.max, Math.floor(poziom)));
@@ -45,6 +45,8 @@ export class EleoraActor extends Actor {
       return 0;
     }
     const flagi = { [`flags.${SYSTEM_ID}.poziom`]: p };
+    // Stan nałożony automatycznie przez walkę (np. Zaskoczenie przed pierwszą turą) walka też sama zdejmie.
+    if (auto && !efekt) flagi[`flags.${SYSTEM_ID}.auto`] = true;
     // Krwawienie trwa 3 tury od ostatniego nałożenia.
     if (id === "krwawienie" && p > (this.stany[id] ?? 0)) flagi[`flags.${SYSTEM_ID}.tury`] = 3;
     if (efekt) {
@@ -57,6 +59,20 @@ export class EleoraActor extends Actor {
     // Zmęczenie na 5. poziomie: utrata przytomności.
     if (id === "zmeczenie" && p >= 5 && !this.maStan("nieprzytomnosc")) await this.ustawStan("nieprzytomnosc", 1);
     return p;
+  }
+
+  /**
+   * Zaskoczenie przed pierwszą turą („Jeśli postać nie wykonała jeszcze w tej walce żadnej Tury, jest traktowana,
+   * jakby była Zaskoczona”). Ręcznie nałożonego Zaskoczenia nie dotyka.
+   */
+  async zaskoczPrzedTura() {
+    if (!this.maStan("zaskoczenie")) await this.ustawStan("zaskoczenie", 1, { auto: true });
+  }
+
+  /** Zdejmij Zaskoczenie, jeśli nałożyła je walka (ręczne zostaje). */
+  async zdejmijAutoZaskoczenie() {
+    const efekt = this.efektStanu("zaskoczenie");
+    if (efekt?.getFlag(SYSTEM_ID, "auto")) await efekt.delete();
   }
 
   /** Zmień poziom stanu o `zmiana` (np. +1 z HUD, −1 prawym klikiem). */
@@ -141,12 +157,13 @@ export class EleoraActor extends Actor {
    * Nowa tura: 2 Akcje (Oszołomienie: 1) + 1 Reakcja, Zasłona przestaje działać.
    * Bestie mają własne limity z Bestiariusza (system.akcje.max / reakcje.max).
    */
-  async nowaTura({ komunikat = true } = {}) {
-    const max = this.system.akcje.max ?? AKCJE_NA_TURE;
+  async nowaTura({ komunikat = true, limitAkcji = Infinity, limitReakcji = Infinity } = {}) {
+    const max = Math.min(this.system.akcje.max ?? AKCJE_NA_TURE, limitAkcji);
     const akcje = this.maStan("oszolomienie") ? Math.min(1, max) : max;
+    const reakcje = Math.min(this.system.reakcje.max ?? REAKCJE_NA_TURE, limitReakcji);
     await this.update({
       "system.akcje.wartosc": akcje,
-      "system.reakcje.wartosc": this.system.reakcje.max ?? REAKCJE_NA_TURE,
+      "system.reakcje.wartosc": reakcje,
       "system.zaslona.uzyta": false
     });
     if (komunikat) await naCzat(game.i18n.format("EL.Czat.nowaTura", { nazwa: this.name, akcje }), { aktor: this });

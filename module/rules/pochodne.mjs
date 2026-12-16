@@ -3,6 +3,7 @@
  * Bez globali Foundry (testy w Node).
  */
 import { ATRYBUTY } from "../config.mjs";
+import { kosciInicjatywy } from "./inicjatywa.mjs";
 
 const n = v => Number(v) || 0;
 const suma = lista => (lista ?? []).reduce((s, x) => s + n(typeof x === "object" ? x.wartosc : x), 0);
@@ -71,6 +72,9 @@ export function policzPochodne(s, p = {}) {
 
   // Splendor: bazowy + ubiór i ozdoby.
   s.splendor.wartosc = n(s.splendor.bazowy) + n(p.splendor);
+
+  // Inicjatywa: tyle k6, ile wynosi Intuicja (bonus dochodzi do wyniku w formule).
+  s.inicjatywa = { kosci: kosciInicjatywy(pule.intuicja) };
 
   // Heroizm: maksymalnie tyle Kości, ile wynosi Wola.
   s.heroizm.max = pule.wola;

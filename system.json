@@ -9,7 +9,7 @@
   "styles": ["styles/eleora.css"],
   "languages": [{ "lang": "pl", "name": "Polski", "path": "lang/pl.json" }],
   "socket": true,
-  "initiative": "(@atrybuty.intuicja.pula)d6 + @walka.inicjatywaBonus",
+  "initiative": "(@inicjatywa.kosci)d6 + @walka.inicjatywaBonus",
   "grid": { "distance": 1, "units": "m" },
   "primaryTokenAttribute": "zdrowie",
   "documentTypes": {

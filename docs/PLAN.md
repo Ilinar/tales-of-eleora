@@ -175,6 +175,18 @@ Wycinek etapu 1 do pierwszych testów przy stole, oparty na karcie z Roll20.
 4. Zaskoczony cel dostaje +1 obrażenie (zasada „bez wolnej reakcji”), bez sprawdzania, czy reakcja była wolna.
 5. Typ obrażeń broni z kompendium: Obuchowe, gdy broń jest Obuchowa i nie jest Sieczna ani Kolna; inaczej Fizyczne.
 6. W trybie progu modyfikatory i stany obniżają próg Obrony tak samo, jak w trybie spornym obniżają pulę.
+7. Bonus do Inicjatywy dodaje się do wyniku, jak w Roll20 (decyzja użytkownika 2026-12-16). Podręcznik mówi
+   „rzucamy tyloma kośćmi, ile wynosi poziom Inicjatywy (z uwzględnieniem modyfikatorów)”, co sugeruje kości.
+   Do zapytania autora.
+
+**Inicjatywa i Zaskoczenie** (dodane 2026-12-16, zgodnie z podręcznikiem, „Walka / Rozpoczęcie Walki”):
+- Rzut: suma (Intuicja)k6 + bonus, bez części dziesiętnych. Remisy rozstrzyga sortowanie w trackerze: Intuicja,
+  Zręczność, los (stały pseudolosowy skrót z id uczestnika). Logika jest w `module/rules/inicjatywa.mjs` i ma testy.
+- Ustawienie świata „Tryb Inicjatywy” przywraca wariant z Roll20 (części dziesiętne Intuicja/10 + Zręczność/100).
+- Od startu walki każdy uczestnik jest Zaskoczony do początku swojej pierwszej tury. Stan ma flagę `auto`,
+  więc walka zdejmuje tylko te Zaskoczenia, które sama nałożyła.
+- Tura Zaskoczenia: flaga walki i znacznik „nieprzygotowany” przy uczestniku (MG, w trackerze). W rundzie 1
+  przygotowani mają 1 Akcję i 1 Reakcję, nieprzygotowani 0/0 i pozostają Zaskoczeni.
 
 **Poza etapem 1a** (dalsza część etapu 1 i etap 2): punkty zaczepienia atutów, magia, alchemia, okrzyki, dane
 archetypów (`DANE` z sheetworkera), tworzenie postaci, test sporny poza walką, Wsparcie z rzutem pomocnika,
@@ -203,6 +215,8 @@ archetypów (`DANE` z sheetworkera), tworzenie postaci, test sporny poza walką,
 - [ ] Dokończyć lekturę: koniec rozdziału magii (Wiara, Alokacje, Dzika Magia, Emanacje), Statystyki dosłownie,
       Ekwipunek (cechy broni, pancerze).
 - [ ] Niejasności do wyjaśnienia z autorem: patrz `docs/ZASADY-NOTATKI.md` i założenia etapu 1a powyżej.
+- [ ] Reakcja „Oddanie inicjatywy” (obniża Inicjatywę do końca rundy, reszta tury za wybraną postacią):
+      najpierw przeczytać jej tekst dosłownie, potem wdrożyć.
 - [ ] Potwierdzić z autorem zgodę na publiczne repo z treścią zasad (README już ją deklaruje).
 - [ ] Hosting do testów: kto stawia serwer Foundry dla grupy (u siebie czy płatny hosting, np. The Forge).
       Licencję potrzebuje tylko MG (jednorazowo, ok. 50 USD), gracze grają za darmo.

@@ -2,18 +2,61 @@
  * Walka: początek tury resetuje Akcje/Reakcje, koniec tury zadaje obrażenia ze stanów (Krwawienie, Podpalenie).
  * Metody _onStartTurn/_onEndTurn wykonuje tylko aktywny MG (Foundry tak to wywołuje).
  * Tracker walki pokazuje liczniki Akcji i Reakcji; przekroczenie jest tylko podświetlone (śledzi, nie blokuje).
+ *
+ * Inicjatywa i Zaskoczenie (podręcznik, „Walka / Rozpoczęcie Walki”):
+ * - kolejność: wyższy wynik, potem Intuicja, Zręczność, los (w trybie „roll20” sortowanie domyślne Foundry);
+ * - kto nie wykonał jeszcze w walce żadnej Tury, jest Zaskoczony (stan nakładany przy starcie, zdejmowany w jego turze);
+ * - Tura Zaskoczenia (flaga walki, runda 1): przygotowani mają 1 Akcję i 1 Reakcję, nieprzygotowani nic nie robią.
  */
 import { SYSTEM_ID } from "../config.mjs";
 import { policzObrazenia } from "../rules/obrazenia.mjs";
+import { porownajInicjatywe, losRemisu } from "../rules/inicjatywa.mjs";
+import { naCzat } from "../czat/wiadomosci.mjs";
 
 /** Na ile tur działa Krwawienie od ostatniego nałożenia (zasady: „każdej z 3 kolejnych tur”). */
 export const TURY_KRWAWIENIA = 3;
 
+/** Uczestnik jako dane do porównania kolejności. */
+function doPorownania(c) {
+  const a = c.actor?.system?.atrybuty;
+  return { inicjatywa: c.initiative, intuicja: a?.intuicja?.pula ?? 0, zrecznosc: a?.zrecznosc?.pula ?? 0, los: losRemisu(c.id) };
+}
+
+/** Uczestnik nieprzygotowany na Turę Zaskoczenia (znacznik MG w trackerze). */
+const nieprzygotowany = c => !!c.getFlag(SYSTEM_ID, "nieprzygotowany");
+
 export class EleoraCombat extends Combat {
+  /** Foundry woła to bez `this` (sort(this._sortCombatants)), więc tylko argumenty. */
+  _sortCombatants(a, b) {
+    if (game.settings.get(SYSTEM_ID, "trybInicjatywy") === "roll20") return Combat.prototype._sortCombatants(a, b);
+    return porownajInicjatywe(doPorownania(a), doPorownania(b));
+  }
+
+  /** Przed startem: wszyscy uczestnicy są Zaskoczeni, dopóki nie zaczną swojej pierwszej Tury. */
+  async startCombat() {
+    if (game.user.isGM) {
+      for (const c of this.combatants) await c.actor?.zaskoczPrzedTura?.();
+    }
+    return super.startCombat();
+  }
+
   async _onStartTurn(combatant, context) {
     await super._onStartTurn(combatant, context);
     const aktor = combatant.actor;
-    if (aktor?.system?.akcje) await aktor.nowaTura({ komunikat: false });
+    if (!aktor?.system?.akcje) return;
+    // Tura Zaskoczenia to runda 1 walki z włączoną flagą.
+    if (this.getFlag(SYSTEM_ID, "turaZaskoczenia") && context?.round === 1) {
+      if (nieprzygotowany(combatant)) {
+        await aktor.nowaTura({ komunikat: false, limitAkcji: 0, limitReakcji: 0 });
+        await naCzat(game.i18n.format("EL.Czat.zaskoczonyWTurze", { nazwa: aktor.name }), { aktor });
+        return;
+      }
+      await aktor.zdejmijAutoZaskoczenie();
+      await aktor.nowaTura({ komunikat: false, limitAkcji: 1, limitReakcji: 1 });
+      return;
+    }
+    await aktor.zdejmijAutoZaskoczenie();
+    await aktor.nowaTura({ komunikat: false });
   }
 
   async _onEndTurn(combatant, context) {
@@ -22,6 +65,24 @@ export class EleoraCombat extends Combat {
     if (!aktor?.system?.akcje || !game.settings.get(SYSTEM_ID, "stanyNaKoniecTury")) return;
     await stanyNaKoniecTury(aktor);
   }
+}
+
+/**
+ * Hooki walki (tylko aktywny MG zmienia stany):
+ * - uczestnik dodany do trwającej walki jest Zaskoczony do swojej pierwszej Tury;
+ * - usunięcie uczestnika albo całej walki zdejmuje Zaskoczenie nałożone przez walkę.
+ */
+export function zarejestrujHookiWalki() {
+  Hooks.on("createCombatant", c => {
+    if (game.user.isActiveGM && c.parent?.started) c.actor?.zaskoczPrzedTura?.();
+  });
+  Hooks.on("deleteCombatant", c => {
+    if (game.user.isActiveGM) c.actor?.zdejmijAutoZaskoczenie?.();
+  });
+  Hooks.on("deleteCombat", walka => {
+    if (!game.user.isActiveGM) return;
+    for (const c of walka.combatants) c.actor?.zdejmijAutoZaskoczenie?.();
+  });
 }
 
 /**
@@ -49,21 +110,65 @@ export async function stanyNaKoniecTury(aktor) {
   if (obrazenia.length) await aktor.zadajObrazenia(obrazenia, { zrodlo: opisy.join(", ") });
 }
 
-/** Hook renderCombatTracker: liczniki Akcji/Reakcji przy uczestnikach. */
+/** Przycisk-ikona do trackera (kliknięcie nie zaznacza uczestnika). */
+function przycisk({ ikona, tooltip, aktywny, akcja }) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = `inline-control icon fa-solid ${ikona} eleora-zaskoczenie${aktywny ? " aktywny" : ""}`;
+  b.dataset.tooltip = game.i18n.localize(tooltip);
+  b.setAttribute("aria-label", b.dataset.tooltip);
+  b.setAttribute("aria-pressed", String(aktywny));
+  b.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); akcja(); });
+  return b;
+}
+
+/**
+ * Hook renderCombatTracker: liczniki Akcji/Reakcji przy uczestnikach oraz (dla MG) przełącznik Tury Zaskoczenia
+ * i znaczniki „Nieprzygotowany”, dostępne przed startem walki i w rundzie 1.
+ */
 export function licznikiWTrackerze(app, html) {
   const root = html instanceof HTMLElement ? html : html[0];
   const walka = app.viewed;
   if (!root || !walka) return;
+
+  const flagaTury = !!walka.getFlag(SYSTEM_ID, "turaZaskoczenia");
+  const edycjaZaskoczenia = game.user.isGM && walka.round <= 1;
+
+  if (flagaTury && walka.round === 1) {
+    const tytul = root.querySelector(".encounter-title");
+    if (tytul) tytul.textContent = game.i18n.localize("EL.Walka.turaZaskoczenia");
+  }
+  if (edycjaZaskoczenia) {
+    root.querySelector(".eleora-zaskoczenie[data-cel='walka']")?.remove();
+    const b = przycisk({
+      ikona: "fa-bolt", tooltip: "EL.Walka.turaZaskoczeniaOpis", aktywny: flagaTury,
+      akcja: () => walka.setFlag(SYSTEM_ID, "turaZaskoczenia", !flagaTury)
+    });
+    b.dataset.cel = "walka";
+    root.querySelector(".encounter-controls .control-buttons.left")?.append(b);
+  }
+
   for (const li of root.querySelectorAll("[data-combatant-id]")) {
     const c = walka.combatants.get(li.dataset.combatantId);
-    const s = c?.actor?.system;
-    if (!s?.akcje || !c.actor.testUserPermission(game.user, "OBSERVER")) continue;
-    li.querySelector(".eleora-liczniki")?.remove();
-    const el = document.createElement("div");
-    el.className = "eleora-liczniki";
-    const kl = v => (v < 0 ? "przekroczone" : v === 0 ? "zero" : "");
-    el.innerHTML = `<span class="${kl(s.akcje.wartosc)}" data-tooltip="${game.i18n.localize("EL.Akcje.akcje")}">A ${s.akcje.wartosc}</span>`
-      + `<span class="${kl(s.reakcje.wartosc)}" data-tooltip="${game.i18n.localize("EL.Akcje.reakcje")}">R ${s.reakcje.wartosc}</span>`;
-    (li.querySelector(".token-name") ?? li).append(el);
+    if (!c) continue;
+    const s = c.actor?.system;
+    if (s?.akcje && c.actor.testUserPermission(game.user, "OBSERVER")) {
+      li.querySelector(".eleora-liczniki")?.remove();
+      const el = document.createElement("div");
+      el.className = "eleora-liczniki";
+      const kl = v => (v < 0 ? "przekroczone" : v === 0 ? "zero" : "");
+      el.innerHTML = `<span class="${kl(s.akcje.wartosc)}" data-tooltip="${game.i18n.localize("EL.Akcje.akcje")}">A ${s.akcje.wartosc}</span>`
+        + `<span class="${kl(s.reakcje.wartosc)}" data-tooltip="${game.i18n.localize("EL.Akcje.reakcje")}">R ${s.reakcje.wartosc}</span>`;
+      (li.querySelector(".token-name") ?? li).append(el);
+    }
+    if (edycjaZaskoczenia && flagaTury) {
+      li.querySelector(".eleora-zaskoczenie")?.remove();
+      const np = nieprzygotowany(c);
+      const b = przycisk({
+        ikona: "fa-user-clock", tooltip: "EL.Walka.nieprzygotowanyOpis", aktywny: np,
+        akcja: () => c.setFlag(SYSTEM_ID, "nieprzygotowany", !np)
+      });
+      (li.querySelector(".combatant-controls") ?? li.querySelector(".token-name") ?? li).prepend(b);
+    }
   }
 }
