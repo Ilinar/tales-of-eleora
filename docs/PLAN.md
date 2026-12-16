@@ -1,6 +1,6 @@
 # Tales of Eleora — system dla Foundry VTT: plan
 
-Status: **planowanie**. Etap 1 jeszcze nie rozpoczęty. Czeka na pliki karty postaci z Roll20 (`_ref/roll20/`).
+Status: **planowanie**. Etap 1 jeszcze nie rozpoczęty. Wzór karty z Roll20 (HTML z sheetworkerami, bez CSS) jest w `_ref/roll20/sheet.html`.
 
 ## Cel
 
@@ -139,7 +139,8 @@ Opis w zwykłym Markdown albo HTML…
    - Krwawienie i Podpalenie zadają obrażenia na koniec tury.
 7. **Szkielet atutów**: punkty zaczepienia (patrz wyżej), zademonstrowane na 3–5 atutach (np. tatuaż Skorpiona:
    ataki wręcz zadają Fizyczne).
-8. **Karta postaci** wg układu z Roll20: zakładki postać / walka / ekwipunek / atuty / notatki, po polsku.
+8. **Karta postaci** wg układu z Roll20 (`_ref/roll20/sheet.html`): zakładki jak w karcie, czyli Postać / Bitwa /
+   Archetyp / Ekwipunek / Doświadczenie, plus widok „Wszystko”, po polsku.
 
 ## Weryfikacja (etap 1)
 
@@ -158,7 +159,8 @@ Opis w zwykłym Markdown albo HTML…
 
 ## Otwarte sprawy
 
-- [ ] Pliki karty z Roll20 → `_ref/roll20/`.
+- [x] HTML karty z Roll20 → `_ref/roll20/sheet.html`.
+- [ ] CSS karty z Roll20 (`sheet.css`) i 1–2 zrzuty wypełnionej karty → `_ref/roll20/` (opcjonalne, pomogą w wyglądzie).
 - [ ] Imię lub nick autora zasad do `authors` oraz jego login GitHub (collaborator).
 - [ ] Dokończyć lekturę: koniec rozdziału magii (Wiara, Alokacje, Dzika Magia, Emanacje), Statystyki dosłownie,
       Ekwipunek (cechy broni, pancerze).

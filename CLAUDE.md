@@ -14,7 +14,9 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
   Wzorujemy się na działaniu, nie kopiujemy kodu wfrp4e.
 - **Teksty edytowalne przez autora zasad.** Autor robi strony WWW, nie zna JS ani Foundry. Treść trzymamy w `content/`
   jako Markdown z nagłówkiem YAML i budujemy z niej kompendia. Interfejs jest w `lang/pl.json`, a karta w HBS/CSS.
-- Karta postaci ma się wzorować na istniejącej karcie z Roll20. Jej pliki trafią do `_ref/roll20/`.
+- Karta postaci ma się wzorować na istniejącej karcie z Roll20: wzór dla etapu 1 to `_ref/roll20/sheet.html`
+  (HTML z sheetworkerami, bez CSS). Układ zakładek bierzemy z tej karty (Postać / Bitwa / Archetyp / Ekwipunek /
+  Doświadczenie + „Wszystko”). Skrypty API z Roll20 (pasek hp, portret na żeton) celowo pominięte.
 - Ekonomia akcji (2 Akcje + 1 Reakcja + darmowe działania) **śledzi, nie blokuje** gracza.
 - Treść wprowadzamy mieszanie: podstawy robi Claude, atuty i magię uzupełnia autor.
 
