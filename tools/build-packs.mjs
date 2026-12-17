@@ -20,6 +20,14 @@ const TRESC = path.join(KORZEN, "content");
 const ZRODLA = path.join(KORZEN, "build", "packs-src");
 const PAKIETY = path.join(KORZEN, "packs");
 
+/**
+ * Wersja Foundry, w której schemacie zapisujemy dokumenty (_stats.coreVersion). Dokument bez tej metki Foundry uznaje
+ * za stary i przy pierwszym starcie świata przerabia go swoimi migracjami. Podbij przy przejściu na nową generację
+ * Foundry (razem z compatibility.verified w system.json), gdy sprawdzisz, że kompendia działają.
+ */
+const WERSJA_FOUNDRY = "14.368";
+const SYSTEM = JSON.parse(fs.readFileSync(path.join(KORZEN, "system.json"), "utf8"));
+
 /** Folder w content/ → nazwa pakietu z system.json. */
 const PAKIET_FOLDERU = {
   bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", atuty: "atuty", zasady: "zasady", bestiariusz: "bestiariusz",
@@ -301,6 +309,18 @@ function folderKompendium(klucz, nazwa) {
   return { _id, _key: `!folders!${_id}`, name: nazwa, type: "Item", sorting: "a", folder: null, sort: 0, color: null, flags: {} };
 }
 
+/**
+ * Metka wersji (_stats) dla dokumentu i jego dokumentów osadzonych (cechy bestii, strony dziennika), żeby Foundry
+ * nie migrował kompendium. Czasy puste, więc kolejne budowania dają te same pliki.
+ */
+function dopiszStaty(d) {
+  d._stats = {
+    coreVersion: WERSJA_FOUNDRY, systemId: SYSTEM.id, systemVersion: SYSTEM.version,
+    createdTime: null, modifiedTime: null, lastModifiedBy: null
+  };
+  for (const osadzone of [d.items, d.pages, d.effects]) for (const o of osadzone ?? []) dopiszStaty(o);
+}
+
 /** Pliki .md folderu treści razem z podfolderami: [{ plik, podfolder }]. */
 function plikiTresci(dir, podfolder = null) {
   const wynik = [];
@@ -350,6 +370,7 @@ async function main() {
   for (const [pakiet, lista] of Object.entries(dokumenty)) {
     const dir = path.join(ZRODLA, pakiet);
     fs.mkdirSync(dir, { recursive: true });
+    for (const d of [...(foldery[pakiet]?.values() ?? []), ...lista]) dopiszStaty(d);
     for (const d of [...(foldery[pakiet]?.values() ?? []), ...lista]) fs.writeFileSync(path.join(dir, `${d._id}.json`), JSON.stringify(d, null, 2));
     fs.rmSync(path.join(PAKIETY, pakiet), { recursive: true, force: true });
     await compilePack(dir, path.join(PAKIETY, pakiet), { log: false });
