@@ -43,16 +43,19 @@ może deklaratywnie zmieniać (w YAML):
 Najdziwniejsze atuty dostają krótki skrypt.
 
 ### Magia: najważniejsze elementy
+- **Wspólne dla wszystkich form**: Koncentracja = Wola; −1 za każdą akcję lub reakcję Inkantacji (już działa),
+  −1 za turę bez Inkantacji; po rzuceniu lub zerwaniu wraca do wartości wyjściowej; poniżej 0 bez Inkantacji
+  w turze zaklęcie zrywa się na końcu tury; ujemna Koncentracja zmniejsza Moc. Skutek porażki zależy od formy.
 - **Arkana**:
   - formuła = Intencja > Projekcja > Alokacja (+ Zamknięcie), z wariantami kolejności zależnymi od zakonu;
   - każde słowo to osobny test o Trudności = poziom słowa, a każde Wzmocnienie zwiększa Trudność o poziom;
-  - Koncentracja = Wola, spalana co turę; Zerwanie zadaje 3 nieuniknione Fiz.;
+  - Zerwanie zadaje 3 nieuniknione Fiz.;
   - około 130 słów.
 - **Wiara**:
   - Litania = Inwokacja > Wezwania > Doksologia;
   - Kapłan musi trzymać kolejność, Guślarz nie;
   - efekty powtarzają się co turę;
-  - Świętokradztwo kosztuje 1 Zmęczenia.
+  - Świętokradztwo (nieudana Inkantacja) zrywa zaklęcie i kosztuje 1 Zmęczenia.
 - **Dzika Magia / Emanacje**:
   - Skupiona Moc dla każdej emocji (Gniew, Strach, Radość, Smutek…) i Przesycenie;
   - akcje Skupienie, Wyzwolenie, Wyładowanie oraz Rozładowanie i Oczyszczenie jako reakcje;
@@ -68,7 +71,10 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
 3. ~~Okrzyki i alchemia~~: wchłonięte przez etap 2b. W to miejsce (decyzja użytkownika 2026-12-17):
    **Lista akcji i reakcji** na zakładce Bitwa (zbudowana, opis niżej).
 4. **Magia Arkanów** (na bazie przedmiotu `zaklecie` z etapu 2b).
-5. **Magia Wiary + Dzika Magia / Emanacje**.
+5. **Magia Wiary + Dzika Magia / Emanacje**. Wspólne dla form, czego kod jeszcze nie ma: spadek Koncentracji
+   w turze bez Inkantacji, kara do Mocy przy ujemnej Koncentracji, skutki nieudanej Inkantacji według typu magii
+   (Arkana: Fiz., Wiara: Zerwanie i Zmęczenie, Emanacje: Wybuch Mocy). Przed etapem przeczytać na stronie Emanacje,
+   Dziką Magię i Barda.
 6. **Kreator postaci** krok po kroku (wzór działania: kreator i „ABC” w systemie pf2e, github.com/foundryvtt/pf2e): plemię → stan → archetyp i typ → atuty → atrybuty i umiejętności, z limitami
    tworzenia (200 PD, atrybut ≤ 3, atuty ≤ 50 PD, 1 poziom typu) i zapisem wydatków do PD.
 7. **Mechanika zdolności typów razem z atutami**: punkty zaczepienia `efekty` z `module/rules/atuty.mjs` także

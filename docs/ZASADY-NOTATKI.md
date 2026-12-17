@@ -134,26 +134,34 @@ Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprz
 - **Podróż**: 1 Zmęczenie za każde rozpoczęte 4 godziny. Wierzchowiec: pierwsze 4 godziny bez Zmęczenia. Pojazd: pierwsze 8 godzin.
 
 ## Magia (formy)
+- **Wspólne dla wszystkich form** (strona: https://talesofeleora.com/postac/#vi-magia):
+  - Koncentracja = Wola (plus zdolności i archetyp); określa, ile akcji postać może skupić się na zaklęciu;
+  - −1 Koncentracji za każdą akcję lub reakcję Inkantacji, −1 za turę bez Inkantacji;
+  - po rzuceniu albo zerwaniu zaklęcia Koncentracja wraca do wartości wyjściowej;
+  - Koncentracja poniżej 0 i brak Inkantacji w turze: zaklęcie zrywa się na końcu tury;
+  - każdy ujemny punkt Koncentracji zmniejsza Moc o 1;
+  - nieudana Inkantacja (za mało sukcesów) i błędna formuła zrywają zaklęcie, poza Magią Arkanów.
 - **Arkana (Słowa Mocy)**:
   - formuła = Intencja > Projekcja > Alokacja, zamykana Zamknięciem; kolejność zależy od zakonu, np.
     Karmazynowi: Projekcja > Alokacja > Intencja (+) > Zamknięcie;
   - każde słowo to osobna Inkantacja, test Zdolności Magicznych o Trudności = poziom słowa;
   - każde Wzmocnienie zwiększa Trudność o poziom słowa;
   - nauka słowa kosztuje 5 PD i wymaga Intelektu ≥ poziom słowa;
-  - Koncentracja: 1 punkt za akcję zaklęcia, 1 punkt za turę bez rzucania; poniżej 0 zaklęcie się zrywa;
   - Zerwanie: 3 nieuniknione obrażenia Fiz.;
+  - wyjątek: Wolne Słowa Kontroli Karmazynowego Maga (poziom 5) nie zmniejszają Koncentracji;
   - około 130 słów w grupach: Formy, Iluzji, Pętające, Transformacji, Wzrostu, Destrukcji, Kinetyczne, Umysłu,
     Wolne, Żywiołów, Kontroli, Alokacje, Rozkazu.
 - **Wiara**:
   - Modlitwy (Błogosławieństwa, Przekleństwa);
   - Litania = Inwokacja > Wezwania > Doksologia; Kapłan musi trzymać kolejność, Guślarz nie
     (Trudność Wywołania = liczba Wezwań);
-  - Świętokradztwo: 1 Zmęczenia.
+  - Inwokacja jest akcją Inkantacji; Doksologia ma zawsze Trudność 3;
+  - Świętokradztwo (nieudana Inkantacja Wiary): zaklęcie zostaje Zerwane, a postać dostaje 1 Zmęczenia.
 - **Dzika Magia / Emanacje**:
   - emocje: Gniew, Wstręt, Smutek, Zwątpienie, Strach, Oddanie, Radość, Entuzjazm;
   - zasoby: Skupiona Moc dla każdej emocji, Przesycenie (3 Przesycenia dają 1 Wzmocnienie);
   - akcje: Skupienie, Wyzwolenie, Wyładowanie; reakcje: Rozładowanie, Oczyszczenie;
-  - porażka wywołuje Wybuch Mocy z losowymi szkodami;
+  - porażka wywołuje Wybuch Mocy z losowymi szkodami; Zerwanie Magii Emocji też wywołuje Wybuch Mocy;
   - u Czarownika umiejętnością magiczną jest Empatia, a Intuicja ogranicza poziom Emanacji.
 - **Bard**: pieśni oparte na Występach, każde Przebicie daje Wzmocnienie.
 
