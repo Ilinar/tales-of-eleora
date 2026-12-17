@@ -5,7 +5,7 @@
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU
 } from "../config.mjs";
-import { testUmiejetnosci, testAtrybutu, testSpecjalny, odpoczynek } from "../walka/testy.mjs";
+import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
 import { atakuj, rzutObrony } from "../walka/atak.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { reakcjeAtutow } from "../rules/atuty.mjs";
@@ -29,6 +29,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       testUmiejetnosci: ArkuszPostaci.#testUmiejetnosci,
       testAtrybutu: ArkuszPostaci.#testAtrybutu,
       testSpecjalny: ArkuszPostaci.#testSpecjalny,
+      testStatystyki: ArkuszPostaci.#testStatystyki,
       atak: ArkuszPostaci.#atak,
       dodajWpis: ArkuszPostaci.#dodajWpis,
       usunWpis: ArkuszPostaci.#usunWpis,
@@ -193,6 +194,10 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     return testSpecjalny(this.document, Number(el.dataset.indeks), { szybki: ev.shiftKey });
   }
 
+  static #testStatystyki(ev, el) {
+    return testStatystyki(this.document, el.dataset.klucz, { szybki: ev.shiftKey });
+  }
+
   static #atak(ev, el) {
     const item = el.dataset.itemId ? this.document.items.get(el.dataset.itemId) : null;
     return atakuj(this.document, item, { szybki: ev.shiftKey });
@@ -296,7 +301,11 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         await a.update({ "system.zdrowie.fizyczne": 0, "system.zdrowie.obuchowe": 0, "system.zdrowie.magia": 0, "system.zatrucie.wartosc": 0 });
         return naCzat(game.i18n.format("EL.Czat.resetZdrowia", { nazwa: a.name }), { aktor: a });
       case "resetModyfikatorow": {
+        // Jak „Resetowanie Modyfikatorów” w Roll20: modyfikatory grup, atrybutów, walki i statystyk.
         const zm = { "system.modyfikatory.fizyczny": 0, "system.modyfikatory.psychiczny": 0, "system.modyfikatory.globalny": 0 };
+        for (const k of ["obrona", "zaslona", "parowanie", "unik", "pancerz", "odpornosc", "hart", "zwinnosc", "odskok"]) zm[`system.${k}.mod`] = 0;
+        zm["system.walka.modAtaku"] = 0;
+        zm["system.walka.celowanie"] = 0;
         for (const k of Object.keys(ATRYBUTY)) zm[`system.atrybuty.${k}.mod`] = 0;
         await a.update(zm);
         await a.ustawStan("zmeczenie", 0);

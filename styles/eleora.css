@@ -263,3 +263,7 @@
 /* Wspieranie. */
 .eleora-karta .wsparcie { font-size: 0.9em; margin-top: 0.2rem; }
 .eleora-karta .kosc.mala { transform: scale(0.8); }
+
+/* Opis na karcie czatu (opis obrony, zaklęcia, okrzyku). */
+.eleora-karta .opis-karty { margin: 0.3rem 0; padding: 0.2rem 0.4rem; border-left: 3px solid rgba(128,128,128,0.4); font-size: 0.9em; }
+.eleora-karta .opis-karty p { margin: 0.2rem 0; }

@@ -364,3 +364,21 @@ test("Oślepiony atakowany z niesąsiedniego pola jest jak Zaskoczony", () => {
   assert.equal(zaskoczonyWObronie({ oslepienie: false, niesasiedni: true }), false);
   assert.equal(zaskoczonyWObronie({ zaskoczenie: true }), true);
 });
+
+test("Hart, Zwinność i Odskok: wzory z karty Roll20", () => {
+  const s = postac({ sila: 2, zrecznosc: 3, intelekt: 2, wola: 3 });
+  s.splendor.bazowy = 1;
+  s.hart = { mod: 1, atrybuty: ["krzepa"], bonusy: [{ nazwa: "x", wartosc: 2 }] };
+  s.zwinnosc = { mod: -1, atrybuty: [], bonusy: [] };
+  s.odskok = { mod: 2 };
+  policzPochodne(s);
+  assert.equal(s.hart.wartosc, 2 + 3 + 1 + 1 + 1 + 2);
+  assert.equal(s.zwinnosc.wartosc, 2 + 3 - 1);
+  assert.equal(s.odskok.wartosc, 4 + 2);
+});
+
+test("Hart i Zwinność liczą się bez pól na starych danych", () => {
+  const s = policzPochodne(postac({ intelekt: 2, wola: 2 }));
+  assert.equal(s.hart.wartosc, 4);
+  assert.equal(s.odskok.wartosc, s.zwinnosc.wartosc);
+});

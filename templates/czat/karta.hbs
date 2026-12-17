@@ -37,6 +37,8 @@
     {{#if karta.heroizm}}<div class="dodatkowe">{{localize "EL.Karta.heroizmUzyty" ile=karta.heroizm sukcesy=karta.dodatkowe}}</div>{{/if}}
   </div>
 
+  {{#if karta.opis}}<div class="opis-karty">{{{karta.opis}}}</div>{{/if}}
+
   <details class="zrodla">
     <summary>{{localize "EL.Test.pula"}}: {{ocena.kosci}} k6{{#if trybProg}} ({{localize "EL.Karta.bezRzutu"}}){{/if}}</summary>
     <ul>{{#each karta.wiersze}}<li><span>{{nazwa}}</span><span>{{#if (gt wartosc 0)}}+{{/if}}{{wartosc}}</span></li>{{/each}}</ul>

@@ -82,6 +82,14 @@ export function policzPochodne(s, p = {}) {
   // Splendor: bazowy + ubiór i ozdoby.
   s.splendor.wartosc = n(s.splendor.bazowy) + n(p.splendor);
 
+  // Hart = Intelekt + Wola + Splendor; Zwinność = Siła + Zręczność; Odskok = Zwinność (wzory z Roll20).
+  s.hart ??= {}; s.zwinnosc ??= {}; s.odskok ??= {};
+  s.hart.wartosc = pule.intelekt + pule.wola + s.splendor.wartosc + n(s.hart.mod)
+    + zAtrybutow(s.hart.atrybuty) + suma(s.hart.bonusy) + za("hart");
+  s.zwinnosc.wartosc = pule.sila + pule.zrecznosc + n(s.zwinnosc.mod)
+    + zAtrybutow(s.zwinnosc.atrybuty) + suma(s.zwinnosc.bonusy) + za("zwinnosc");
+  s.odskok.wartosc = s.zwinnosc.wartosc + n(s.odskok.mod) + za("odskok");
+
   // Inicjatywa: tyle k6, ile wynosi Intuicja (bonus dochodzi do wyniku w formule).
   s.inicjatywa = { kosci: kosciInicjatywy(pule.intuicja) };
 

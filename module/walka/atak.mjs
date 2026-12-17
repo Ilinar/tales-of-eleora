@@ -70,6 +70,8 @@ function wierszeAtaku(aktor, item, bron) {
   // Modyfikatory warunkowe broni i nazwane bonusy umiejętności.
   for (const m of item?.system.modyfikatory ?? []) if (m.nazwa || m.wartosc) w.push({ etykieta: m.nazwa, wartosc: m.wartosc, aktywne: false });
   for (const b of (um ? s.umiejetnosci[um].bonusy : [])) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa, wartosc: b.wartosc, aktywne: false });
+  // Specjalne właściwości ataku z karty (dla każdej broni), do zaznaczenia.
+  for (const b of s.walka.wlasciwosci ?? []) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa, wartosc: b.wartosc, aktywne: false });
 
   // Sytuacyjne (zasady walki). `efekt` zmienia obrażenia, `premiaObrazen` dodaje do obrażeń.
   const r = bron.rodzaje;
@@ -176,8 +178,16 @@ function wierszeObrony(aktor, reakcja) {
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   w.push(...wierszeStanow(aktor, ["wszystkie", "obrona"]));
   w.push(...wierszePuliZAtutow(s.atuty ?? [], ["obrona"]));
+  // Obrona warunkowa z karty (np. „przeciw strzałom +2”), do zaznaczenia.
+  for (const b of s.obrona.warunkowe ?? []) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa, wartosc: b.wartosc, aktywne: false });
   return w;
 }
+
+/** „Opis Obrony” z karty jako akapit na karcie czatu obrony. */
+const opisObrony = aktor => {
+  const t = aktor.system.obrona.opis?.trim();
+  return t ? `<p>${foundry.utils.escapeHTML(t)}</p>` : "";
+};
 
 /** Najmniejsza pula obrony: 2 kości, niezależnie od modyfikatorów; nieprzytomny się nie broni. */
 export function minimumObrony(aktor) {
@@ -198,7 +208,8 @@ export async function rzutObrony(aktor, reakcja = "obrona", { szybki = false } =
   }
   const wynik = await przeprowadzTest(aktor, {
     tytul: game.i18n.localize("EL.Reakcja." + reakcja), wiersze: wierszeObrony(aktor, reakcja), szybki,
-    rodzaj: "obrona", trudnosc: false, minimum: minimumObrony(aktor)
+    rodzaj: "obrona", trudnosc: false, minimum: minimumObrony(aktor),
+    dodatki: { opis: opisObrony(aktor) }
   });
   if (wynik && reakcjaZuzywa) await aktor.uzyjReakcji();
   return wynik;
@@ -254,12 +265,12 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
       await utworzKarte({
         rodzaj: "obrona", trybProg: true, aktor: aktor.uuid, img: aktor.img, tytul, podtytul: karta.atak.bron.nazwa,
         wiersze: wierszeKarty,
-        wyniki: [], dodatkowe: prog, heroizm: 0, trudnosc: 0, krytycznySukces: false
+        wyniki: [], dodatkowe: prog, heroizm: 0, trudnosc: 0, krytycznySukces: false, opis: opisObrony(aktor)
       }, { aktor });
     } else {
       const wynik = await przeprowadzTest(aktor, {
         tytul, podtytul: karta.atak.bron.nazwa, wiersze, szybki, rodzaj: "obrona", trudnosc: false, minimum,
-        dodatki: { odpowiedz: { wiadomosc: message.id, cel: i } }
+        dodatki: { odpowiedz: { wiadomosc: message.id, cel: i }, opis: opisObrony(aktor) }
       });
       if (!wynik) return;
       obrona = { ...migawka, sukcesy: wynik.ocena.sukcesy };

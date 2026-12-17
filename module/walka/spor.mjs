@@ -3,17 +3,19 @@
  * przeciwnicy (domyślnie tą samą umiejętnością). Karta inicjatora ma przy każdym celu przycisk „Odpowiedz”
  * dla właściciela celu; wynik odpowiedzi wraca na kartę (operacja „spor”), która pokazuje zwycięzcę.
  */
-import { ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
+import { ATRYBUTY, UMIEJETNOSCI, STATYSTYKI_TESTU } from "../config.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
 
-/** Klucz testu: „u:<umiejętność>” albo „a:<atrybut>” (sam atrybut). */
-export const kluczTestu = ({ atrybut, umiejetnosc }) => (umiejetnosc ? `u:${umiejetnosc}` : `a:${atrybut}`);
+/** Klucz testu: „u:<umiejętność>”, „a:<atrybut>” (sam atrybut) albo „s:<statystyka>” (Hart, Zwinność…). */
+export const kluczTestu = ({ atrybut, umiejetnosc, statystyka }) =>
+  (statystyka ? `s:${statystyka}` : umiejetnosc ? `u:${umiejetnosc}` : `a:${atrybut}`);
 
-/** Klucz → {atrybut, umiejetnosc}. */
+/** Klucz → {atrybut, umiejetnosc} albo {statystyka}. */
 export function testZKlucza(klucz = "") {
   const [rodzaj, k] = klucz.split(":");
   if (rodzaj === "u" && UMIEJETNOSCI[k]) return { atrybut: UMIEJETNOSCI[k].atrybut, umiejetnosc: k };
   if (rodzaj === "a" && ATRYBUTY[k]) return { atrybut: k, umiejetnosc: null };
+  if (rodzaj === "s" && STATYSTYKI_TESTU[k]) return { statystyka: k };
   return null;
 }
 
@@ -22,6 +24,7 @@ export function nazwaTestu(klucz) {
   const t = testZKlucza(klucz);
   if (!t) return "";
   const L = k => game.i18n.localize(k);
+  if (t.statystyka) return L(STATYSTYKI_TESTU[t.statystyka].etykieta);
   return t.umiejetnosc ? L(UMIEJETNOSCI[t.umiejetnosc].etykieta) : `${L(ATRYBUTY[t.atrybut].etykieta)} (${L("EL.Test.samAtrybut")})`;
 }
 
@@ -30,6 +33,7 @@ export function opcjeTestow() {
   const o = {};
   for (const k of Object.keys(UMIEJETNOSCI)) o[`u:${k}`] = nazwaTestu(`u:${k}`);
   for (const k of Object.keys(ATRYBUTY)) o[`a:${k}`] = nazwaTestu(`a:${k}`);
+  for (const k of Object.keys(STATYSTYKI_TESTU)) o[`s:${k}`] = nazwaTestu(`s:${k}`);
   return o;
 }
 

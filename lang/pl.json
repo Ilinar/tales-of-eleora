@@ -133,6 +133,8 @@
       "wskazowka": "Zaznacz cel (klawisz T na tokenie) i kliknij Atak. W oknie zaznacz modyfikatory sytuacyjne. Obrońca odpowiada przyciskiem na karcie czatu."
     },
     "Walka": {
+      "wlasciwosci": "Specjalne właściwości ataku",
+      "wlasciwosciOpis": "Dodatkowe kości do każdego ataku, np. „Atak z ukrycia +2”. W oknie ataku są do zaznaczenia.",
       "turaZaskoczenia": "Tura Zaskoczenia",
       "turaZaskoczeniaOpis": "Tura Zaskoczenia: runda 1 to Tura Zaskoczenia. Przygotowane postacie mają w niej 1 Akcję i 1 Reakcję, nieprzygotowane nic nie robią i zostają Zaskoczone.",
       "nieprzygotowanyOpis": "Nieprzygotowany na Turę Zaskoczenia: w rundzie 1 nie działa i zostaje Zaskoczony.",
@@ -292,6 +294,7 @@
     "Heroizm": {
       "nazwa": "Heroizm",
       "kosci": "Kości Heroizmu",
+      "brawura": "Brawura",
       "wskazowka": "Maksymalnie tyle, ile Woli. Wydajesz je przyciskiem na karcie testu w czacie."
     },
     "Zdrowie": {
@@ -334,7 +337,30 @@
     "Obrona": {
       "nazwa": "Obrona",
       "wskazowka": "Obrona = Zręczność + Intuicja + Obrona pancerzy, zawsze co najmniej 2 kości. Na ataki odpowiadasz przyciskami na karcie ataku w czacie; kostka przy Obronie, Uniku i Parowaniu to zwykły rzut bez ataku.",
-      "rzut": "Rzuć na obronę bez ataku (zwykły rzut, bez testu spornego). Shift: bez okna."
+      "rzut": "Rzuć na obronę bez ataku (zwykły rzut, bez testu spornego). Shift: bez okna.",
+      "ustawienia": "Ustawienia Obrony",
+      "warunkowe": "Obrona warunkowa",
+      "warunkoweOpis": "Dodatkowe kości obrony w szczególnych sytuacjach, np. „Przeciw strzałom +2”. W oknie obrony są do zaznaczenia.",
+      "opis": "Opis Obrony",
+      "opisPodpowiedz": "Właściwości obrony pokazywane na karcie obrony w czacie"
+    },
+    "Hart": {
+      "nazwa": "Hart",
+      "wyzwolenie": "Wyzwolenie",
+      "opis": "Hart = Intelekt + Wola + Splendor + bonusy. Rzut z Modyfikatorem Psychicznym. Shift: bez okna."
+    },
+    "Zwinnosc": {
+      "nazwa": "Zwinność",
+      "opis": "Zwinność = Siła + Zręczność + bonusy. Rzut z Modyfikatorem Fizycznym. Shift: bez okna."
+    },
+    "Odskok": {
+      "nazwa": "Odskok",
+      "opis": "Odskok = Zwinność + modyfikator. Reakcja: rzut zużywa Reakcję. Shift: bez okna."
+    },
+    "Bieg": {
+      "nazwa": "Bieg",
+      "mod": "Modyfikator Biegu",
+      "opis": "Test Krzepy z Bieganiem + modyfikator Biegu. Shift: bez okna."
     },
     "Zaslona": {
       "nazwa": "Zasłona",
@@ -398,6 +424,7 @@
         "pancerz": "Pancerz", "odpornosc": "Odporność", "zdrowie": "Zdrowie", "zaslona": "Zasłona", "parowanie": "Parowanie",
         "unik": "Unik", "ruch": "Ruch", "zatrucie": "Wytrzymałość (Zatrucie)", "heroizm": "Kości Heroizmu (limit)",
         "ciezar": "Ciężar wyposażenia (ujemna wartość zmniejsza)", "udzwig": "Udźwig (limit ciężaru)",
+        "hart": "Hart", "zwinnosc": "Zwinność", "odskok": "Odskok",
         "akcje": "Akcje", "reakcje": "Reakcje",
         "bezBroni": "Atak bez broni", "wrecz": "Atak wręcz", "wszystkie": "Każdy atak",
         "fizyczne": "Fizyczne", "obuchowe": "Obuchowe"

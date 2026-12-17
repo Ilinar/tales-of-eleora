@@ -48,22 +48,29 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       zatrucie: new f.SchemaField({ wartosc: liczba(0, { min: 0 }), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       pancerz: new f.SchemaField({ mod: liczba() }),
       odpornosc: new f.SchemaField({ mod: liczba() }),
-      obrona: new f.SchemaField({ mod: liczba() }),
+      // `warunkowe`: „Obrona Warunkowa” z Roll20 (kości do zaznaczenia w oknie obrony), `opis`: „Opis Obrony”.
+      obrona: new f.SchemaField({ mod: liczba(), warunkowe: bonusy(), opis: tekst() }),
       zaslona: new f.SchemaField({ uzyta: new f.BooleanField({ initial: false }), podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       parowanie: new f.SchemaField({ podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       unik: new f.SchemaField({ atrybut: tekst("zrecznosc"), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
+      // Sekcja „Wyzwolenie” z Roll20: Hart (Intelekt + Wola + Splendor), Zwinność (Siła + Zręczność), Odskok (Zwinność).
+      hart: new f.SchemaField({ mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
+      zwinnosc: new f.SchemaField({ mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
+      odskok: new f.SchemaField({ mod: liczba() }),
       ruch: new f.SchemaField({ sposob: tekst("podstawowy"), atrybut: tekst(), bonusy: bonusy() }),
       // Limit ciężaru (udźwig) = Siła + poprawka; `mod` to ręczna poprawka limitu.
       ciezar: new f.SchemaField({ wlasny: ulamek(0), mod: ulamek(0) }),
       splendor: new f.SchemaField({ bazowy: liczba() }),
-      heroizm: new f.SchemaField({ wartosc: liczba(0, { min: 0 }) }),
+      heroizm: new f.SchemaField({ wartosc: liczba(0, { min: 0 }), brawura: liczba() }),
 
       akcje: new f.SchemaField({ wartosc: liczba(AKCJE_NA_TURE) }),
       reakcje: new f.SchemaField({ wartosc: liczba(REAKCJE_NA_TURE) }),
       walka: new f.SchemaField({
         modAtaku: liczba(), celowanie: liczba(0, { min: 0, max: 3 }), oznaczenie: new f.BooleanField({ initial: false }),
         polFlankaAtak: liczba(1), flankaAtak: liczba(2), polFlankaObr: liczba(0), flankaObr: liczba(0),
-        inicjatywaBonus: liczba(), biegMod: liczba()
+        inicjatywaBonus: liczba(), biegMod: liczba(),
+        // „Specjalne Właściwości Ataku” z Roll20: kości do zaznaczenia w oknie każdego ataku.
+        wlasciwosci: bonusy()
       }),
 
       sakiewka: new f.SchemaField({ gryfy: liczba(), grosze: liczba() }),

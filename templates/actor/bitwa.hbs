@@ -6,6 +6,9 @@
       <div class="stat"><label>{{localize "EL.Inicjatywa.nazwa"}}</label>
         <input type="number" name="system.walka.inicjatywaBonus" value="{{s.walka.inicjatywaBonus}}" data-tooltip="EL.Inicjatywa.bonus">
         <button type="button" data-action="akcja" data-akcja="inicjatywa" data-tooltip="EL.Inicjatywa.opis"><i class="fa-solid fa-dice-d6"></i></button></div>
+      <div class="stat"><label>{{localize "EL.Bieg.nazwa"}}</label>
+        <input type="number" name="system.walka.biegMod" value="{{s.walka.biegMod}}" data-tooltip="EL.Bieg.mod">
+        <button type="button" data-action="testStatystyki" data-klucz="bieg" data-tooltip="EL.Bieg.opis"><i class="fa-solid fa-dice-d6"></i></button></div>
       <div class="stat {{akcjeKlasa}}"><label>{{localize "EL.Akcje.akcje"}}</label>
         <input type="number" name="system.akcje.wartosc" value="{{s.akcje.wartosc}}">
         <button type="button" data-action="akcja" data-akcja="uzyjAkcji">{{localize "EL.Akcje.uzyj"}}</button></div>
@@ -27,6 +30,8 @@
       <h3>{{localize "EL.Heroizm.nazwa"}}</h3>
       <div class="stat"><label>{{localize "EL.Heroizm.kosci"}}</label>
         <input type="number" name="system.heroizm.wartosc" value="{{s.heroizm.wartosc}}" min="0"> <span class="wyliczone">/ {{s.heroizm.max}}</span></div>
+      <div class="stat"><label>{{localize "EL.Heroizm.brawura"}}</label>
+        <input type="number" name="system.heroizm.brawura" value="{{s.heroizm.brawura}}"></div>
       <p class="wskazowka">{{localize "EL.Heroizm.wskazowka"}}</p>
     </section>
 
@@ -106,6 +111,32 @@
         {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.unik.bonusy" lista=s.unik.bonusy}}
         {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.unik.atrybuty" lista=s.unik.atrybuty opcje=opcjeAtrybutow}}
       </details>
+      <div class="stat"><label>{{localize "EL.Odskok.nazwa"}}</label><span class="wyliczone">{{s.odskok.wartosc}}</span>
+        <input class="mod" type="number" name="system.odskok.mod" value="{{s.odskok.mod}}" data-tooltip="EL.Arkusz.mod">
+        <button type="button" data-action="testStatystyki" data-klucz="odskok" data-tooltip="EL.Odskok.opis"><i class="fa-solid fa-dice-d6"></i></button></div>
+      <details data-id="obrona-ustawienia"><summary>{{localize "EL.Obrona.ustawienia"}}</summary>
+        <h4>{{localize "EL.Obrona.warunkowe"}}</h4>
+        <p class="wskazowka">{{localize "EL.Obrona.warunkoweOpis"}}</p>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.obrona.warunkowe" lista=s.obrona.warunkowe}}
+        <h4>{{localize "EL.Obrona.opis"}}</h4>
+        <textarea name="system.obrona.opis" rows="2" placeholder="{{localize 'EL.Obrona.opisPodpowiedz'}}">{{s.obrona.opis}}</textarea>
+      </details>
+
+      <h4>{{localize "EL.Hart.wyzwolenie"}}</h4>
+      <div class="stat"><label>{{localize "EL.Hart.nazwa"}}</label><span class="wyliczone">{{s.hart.wartosc}}</span>
+        <input class="mod" type="number" name="system.hart.mod" value="{{s.hart.mod}}" data-tooltip="EL.Arkusz.mod">
+        <button type="button" data-action="testStatystyki" data-klucz="hart" data-tooltip="EL.Hart.opis"><i class="fa-solid fa-dice-d6"></i></button></div>
+      <details data-id="hart"><summary>{{localize "EL.Szczegoly"}}</summary>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.hart.bonusy" lista=s.hart.bonusy}}
+        {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.hart.atrybuty" lista=s.hart.atrybuty opcje=opcjeAtrybutow}}
+      </details>
+      <div class="stat"><label>{{localize "EL.Zwinnosc.nazwa"}}</label><span class="wyliczone">{{s.zwinnosc.wartosc}}</span>
+        <input class="mod" type="number" name="system.zwinnosc.mod" value="{{s.zwinnosc.mod}}" data-tooltip="EL.Arkusz.mod">
+        <button type="button" data-action="testStatystyki" data-klucz="zwinnosc" data-tooltip="EL.Zwinnosc.opis"><i class="fa-solid fa-dice-d6"></i></button></div>
+      <details data-id="zwinnosc"><summary>{{localize "EL.Szczegoly"}}</summary>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.zwinnosc.bonusy" lista=s.zwinnosc.bonusy}}
+        {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.zwinnosc.atrybuty" lista=s.zwinnosc.atrybuty opcje=opcjeAtrybutow}}
+      </details>
       <p class="wskazowka">{{localize "EL.Obrona.wskazowka"}}</p>
       <div class="przyciski"><button type="button" data-action="akcja" data-akcja="resetModyfikatorow">{{localize "EL.Mod.reset"}}</button></div>
     </section>
@@ -141,6 +172,9 @@
         <label>{{localize "EL.Walka.polFlanka"}} ({{localize "EL.Walka.obrazen"}}) <input type="number" name="system.walka.polFlankaObr" value="{{s.walka.polFlankaObr}}"></label>
         <label>{{localize "EL.Walka.flanka"}} ({{localize "EL.Walka.obrazen"}}) <input type="number" name="system.walka.flankaObr" value="{{s.walka.flankaObr}}"></label>
       </div>
+      <h4>{{localize "EL.Walka.wlasciwosci"}}</h4>
+      <p class="wskazowka">{{localize "EL.Walka.wlasciwosciOpis"}}</p>
+      {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.walka.wlasciwosci" lista=s.walka.wlasciwosci}}
     </details>
     <p class="wskazowka">{{localize "EL.Atak.wskazowka"}}</p>
     <table class="tabela-atakow">

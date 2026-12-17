@@ -1,5 +1,5 @@
 /** Testy: umiejętności, atrybutu, Specjalne Rzuty, Odpoczynek. Wspólny przebieg: okno → rzut → karta czatu. */
-import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STATYSTYKI_TESTU } from "../config.mjs";
 import { zrodlaTestu, zrodlaZeStanow, zakresyTestu } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
@@ -25,8 +25,12 @@ function wierszeBonusow(aktor, umiejetnosc) {
     .map(b => ({ etykieta: b.nazwa || game.i18n.localize("EL.Test.bonus"), wartosc: b.wartosc, aktywne: false }));
 }
 
-/** Wiersze testu umiejętności albo samego atrybutu. */
-export function wierszeTestu(aktor, { atrybut, umiejetnosc = null }) {
+/**
+ * Wiersze testu umiejętności, samego atrybutu albo statystyki (`{statystyka}`: Hart, Zwinność, Odskok, Bieg).
+ * Ten sam opis testu trafia do Wsparcia i do odpowiedzi w teście spornym.
+ */
+export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = null }) {
+  if (statystyka) return wierszeStatystyki(aktor, statystyka);
   const s = aktor.system;
   const wiersze = zrodlaTestu({
     atrybut: { etykieta: ATRYBUTY[atrybut].etykieta, ...s.atrybuty[atrybut] },
@@ -105,6 +109,40 @@ export async function testAtrybutu(aktor, atrybut, { szybki = false, dodatki = {
     szybki, spor: dodatki.odpoczynek ? null : kluczTestu({ atrybut }),
     dodatki: { test: { atrybut, umiejetnosc: null }, ...dodatki }
   });
+}
+
+/**
+ * Wiersze statystyki: jej wartość (już z bonusami) + modyfikator grupy, globalny, stany i atuty „każdy test”.
+ * Bieg: test Krzepy z Bieganiem + modyfikator Biegu (jak w Roll20).
+ */
+export function wierszeStatystyki(aktor, klucz) {
+  const s = aktor.system;
+  const def = STATYSTYKI_TESTU[klucz];
+  if (klucz === "bieg") {
+    const w = wierszeTestu(aktor, { atrybut: "krzepa", umiejetnosc: "bieganie" });
+    if (s.walka.biegMod) w.push({ etykieta: "EL.Bieg.mod", wartosc: s.walka.biegMod });
+    return w;
+  }
+  const w = [{ etykieta: def.etykieta, wartosc: s[klucz].wartosc }];
+  if (s.modyfikatory[def.grupa]) w.push({ etykieta: `EL.Mod.${def.grupa}`, wartosc: s.modyfikatory[def.grupa] });
+  if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
+  w.push(...wierszeStanow(aktor, ["wszystkie", def.grupa === "fizyczny" ? "fizyczne" : "psychiczne"]));
+  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test"]));
+  return w;
+}
+
+/** Rzut statystyki z karty. Odskok zużywa Reakcję (śledzi, nie blokuje). */
+export async function testStatystyki(aktor, klucz, { szybki = false } = {}) {
+  const def = STATYSTYKI_TESTU[klucz];
+  if (!def) return null;
+  const wynik = await przeprowadzTest(aktor, {
+    tytul: game.i18n.localize(def.etykieta),
+    wiersze: wierszeStatystyki(aktor, klucz),
+    szybki, spor: kluczTestu({ statystyka: klucz }),
+    dodatki: { test: { statystyka: klucz } }
+  });
+  if (wynik && def.reakcja) await aktor.uzyjReakcji();
+  return wynik;
 }
 
 /** Specjalne Rzuty z Roll20: stała liczba kości i własny próg sukcesu. Zmęczenie i stany nadal działają. */

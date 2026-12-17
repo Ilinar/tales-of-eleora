@@ -133,6 +133,17 @@ export const SPOSOBY_ZDROWIA = {
   bestiaSowa:   "EL.Zdrowie.sposob.bestiaSowa"
 };
 
+/**
+ * Statystyki z własnym rzutem (karta Roll20: „Wyzwolenie” i Bieg). `grupa` wybiera modyfikator i stany
+ * (fizyczne/psychiczne), `reakcja`: rzut zużywa Reakcję. Bieg to test Krzepy z Bieganiem + modyfikator Biegu.
+ */
+export const STATYSTYKI_TESTU = {
+  hart:     { etykieta: "EL.Hart.nazwa",     grupa: "psychiczny" },
+  zwinnosc: { etykieta: "EL.Zwinnosc.nazwa", grupa: "fizyczny" },
+  odskok:   { etykieta: "EL.Odskok.nazwa",   grupa: "fizyczny", reakcja: true },
+  bieg:     { etykieta: "EL.Bieg.nazwa",     grupa: "fizyczny" }
+};
+
 /** Rodzaje cech (Item „cecha”): sekcje Cechy i Zdolności z karty Roll20. */
 export const RODZAJE_CECH = {
   plemienna:  "EL.Cecha.plemienna",
@@ -167,7 +178,7 @@ export const REAKCJE_NA_TURE = 1;
  */
 export const EFEKTY_ATUTOW = {
   pula:       { cele: ["atak", "obrona", "test", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
-  statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig"] },
+  statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok"] },
   limit:      { cele: ["akcje", "reakcje"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },
   ochrona:    { cele: ["fizyczne", "obuchowe"] },
