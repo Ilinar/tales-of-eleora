@@ -8,6 +8,11 @@ Nowe w tej wersji:
   rozładowuje. Broń palna przy zbyt małej liczbie sukcesów się zacina i wymaga dodatkowego Przeładowania. Na karcie
   zamiast „Atak” pojawia się wtedy przycisk „Naładuj”, a stan naładowania można ustawić ręcznie. Działa też akcja
   Przeładowanie z listy i Szybkie Przeładowanie łuków. Karta śledzi ładowanie, ale niczego nie blokuje.
+- **Nowe atuty i efekty archetypów.** W kompendium atutów jest 17 nowych pozycji (m.in. Wytrzymały, Żołnierski
+  Krok, Słaba Głowa, Przedsiębiorczy, Samotny Wilk, Pięściarz, Nożownik, Zręczny Pięściarz, Argument Siły). Premie
+  zależne od sytuacji pojawiają się w oknie rzutu do zaznaczenia. Archetypy i plemiona też mogą dawać premie:
+  Wojownik od poziomu 4 ma lepsze Parowanie i Zasłonę, Smołycze +1 Wytrzymałości. Postać, która ma już Wojownika
+  albo Smołyczy, dostanie te premie po ponownym przeciągnięciu archetypu albo plemienia z kompendium.
 
 Tych zmian automat jeszcze nie sprawdził w Foundry, więc zgłaszajcie wszystko, co działa inaczej niż przy stole.
 Co jest, co sprawdzić i jak zgłaszać błędy:

@@ -409,7 +409,7 @@ potwierdzenia z autorem. Kość Heroizmu, która podniesie wynik strzału do pro
 - [ ] Imię lub nick autora zasad do `authors` oraz jego login GitHub (collaborator).
 - [ ] Dokończyć lekturę: koniec rozdziału magii (Wiara, Alokacje, Dzika Magia, Emanacje), Statystyki dosłownie,
       Ekwipunek (cechy broni, pancerze).
-- [ ] Niejasności do wyjaśnienia z autorem: patrz `docs/ZASADY-NOTATKI.md` i założenia etapu 1a powyżej.
+- [ ] Niejasności do wyjaśnienia z autorem: `docs/PYTANIA-DO-AUTORA.md`.
 - [ ] Reakcja „Oddanie inicjatywy” (obniża Inicjatywę do końca rundy, reszta tury za wybraną postacią):
       najpierw przeczytać jej tekst dosłownie, potem wdrożyć.
 - [ ] Opisy podstawowych akcji (`content/akcje/`) są streszczeniem strony zasad: autor może wkleić tekst dosłowny.

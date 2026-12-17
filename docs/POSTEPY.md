@@ -1,6 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 17 grudnia 2026 · wersja 0.3.1: archetypy, typy, plemiona i stany, reszta starej karty
+Ostatnia aktualizacja: 17 grudnia 2026 · wersja 0.4.0: treść zasad w osobnym module, przeładowanie broni, nowe atuty
+i efekty archetypów; wcześniej: archetypy, typy, plemiona i stany, reszta starej karty
 z Roll20 (magia, alchemia, okrzyki, Hart, Zwinność, Odskok), lista akcji i reakcji, poprawki broni i Celowanie;
 w 0.3.1 stany na karcie i Wyzwolenie z rzutem Hartu albo Zwinności
 

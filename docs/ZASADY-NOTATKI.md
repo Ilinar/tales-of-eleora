@@ -183,46 +183,7 @@ Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprz
   - u Czarownika umiejętnością magiczną jest Empatia, a Intuicja ogranicza poziom Emanacji.
 - **Bard**: pieśni oparte na Występach, każde Przebicie daje Wzmocnienie.
 
-## Niejasności (do wyjaśnienia z autorem)
-1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,
-   a słowo i tak działa. Inny mówi, że brak sukcesów zrywa zaklęcie, „za wyjątkiem zaklęć magii Arkanicznej”.
-   Do ujednolicenia.
-2. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).
-3. **Przebicie w Arkanach**: co dają sukcesy ponad Trudność słowa?
-4. **Atak a Obrona**: Obrona jest liczbą kości rzucanych przez obrońcę czy stałym progiem? Na stronie:
-   „atak chybia, gdy atakujący nie ma więcej sukcesów niż liczba kostek Obrony”. Przyjęte na razie: remis trafia
-   (decyzja użytkownika), co przy stałym progu odbiega od brzmienia strony — zapytać autora.
-5. **Modyfikatory Inicjatywy**: zwiększają liczbę kości („z uwzględnieniem modyfikatorów”) czy wynik? Karta Roll20
-   i system dodają je do wyniku (np. Mikstura z Szałwii Bojowej: „Zwiększa Inicjatywę o 5”).
-6. **Tabela ran**: jak liczba ujemnych punktów Zdrowia wyznacza wiersz tabeli? Przyjęte: 0 i −1 → 1, −2 → 2 … ≤ −6 → 6.
-   Czy Krwawienie umierającego trwa do zatamowania (przyjęte), czy 3 tury jak zwykle? Skutki dla nóg 3–5.
-7. **Test sporny 0 : 0**: przyjęte, że inicjator nie wygrywa bez żadnego sukcesu (jak przy ataku).
-8. **Bronie, niespójności na stronie**: Obuchowa ma próg 4, ale Nahajka i Bola 5 (w systemie próg z broni).
-   Rzemieniowa: „nie może użyć reakcji Parowania” kontra Bat: „nie otrzymuje bonusów do obrony wynikających z Parowania”
-   (przyjęte: bez Parowania). Precyzja: w większości broni reakcja Celowania, przy Koncerzu „akcja Celowania”
-   (przyjęte: reakcja). Kolna: „penetruje”, „omija 1 punkt Pancerza”, a przy Koncerzu „omija 1 punkty redukcji
-   obrażeń” (przyjęte: tylko Pancerz, nie Odporność). Precyzja dotyczy tylko wybranego przeciwnika (przyjęte od 17.12.2026: lista celów Celowania,
-   przebicie przy ataku na ten cel).
-9. **Celowanie przy ataku na kilka celów**: pula ataku jest jedna, więc w systemie premię Celowania i Odsłonięcia
-   liczy pierwszy cel. Czy tak? Odsłonięcie zużywa „pierwszy atak dowolnej postaci”: w systemie znika, gdy cel
-   obroni się przed atakiem, który z niego skorzystał.
-
-## Do sprawdzenia przez autora: archetypy i typy na stronie (import 2026-12-16)
-- **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość
-  Kształtów”. Przyjęto, że pierwszy to poziom 6.
-- **Harcownik:** pierwszy poziom „Nabij i jedź!” nie ma numeru. Przyjęto poziom 1.
-- **Chorąży:** poziomy 8 i 9 są puste (sam nagłówek).
-- **Herold / Minstrel:** strona pisze „Minstrel”, karta Roll20 „Ministrel”. Przyjęto nazwę ze strony.
-- Nagłówki poziomów mają na stronie kilka zapisów (z pogrubieniem i bez, jako akapit zamiast nagłówka). Treść w repo
-  jest już ujednolicona.
-- Plemiona: część premii nie mówi, której umiejętności dotyczy („testy w czasie długich marszów”, „odnajdywanie
-  drogi”, „testy przeciwko zwierzętom”). W Foundry są tylko w opisie.
-
-## Do sprawdzenia przez autora: receptury i okrzyki ze starej karty (import 2026-12-17)
-- **Napar z Morskiej Rosy** nie ma opisu działania.
-- **Petarda Ogłuszająca** występuje dwa razy: na poziomie 2 i na poziomie 5 (w kompendium jako „Petarda Ogłuszająca
-  (poz. 5)”). Czy to dwie różne receptury?
-- Receptury i okrzyki pochodzą z karty Roll20, nie ze strony zasad. Warto porównać ze stroną (ceny, Zatrucie, opisy).
+Pytania do autora zasad i niejasności są w `docs/PYTANIA-DO-AUTORA.md`.
 
 ## Jeszcze nieprzeczytane dosłownie
 - Statystyki (wzory wyprowadzone): część stoi na streszczeniach.

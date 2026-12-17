@@ -148,9 +148,10 @@ Każde zadanie to: rodzaj albo cel w `config.mjs`, sprawdzanie, czysta funkcja z
    `module/rules/celowanie.mjs`. Podpowiedź: nowy cel (np. `limit: celowanie`), a funkcje `dodajCelowanie`
    i `premiaAtaku` niech biorą limit jako parametr z domyślną wartością 3.
 4. **Delikatny, Fajtłapa i podobne** („rozwijanie Krzepy kosztuje o 5 punktów więcej za poziom”): system nie liczy
-   dziś kosztu atrybutów w PD (`module/rules/rozwoj.mjs` liczy tylko archetypy, typy i stan). Najpierw ustal
-   z autorem wzór kosztu atrybutu i dodaj go w `rozwoj.mjs` z testem, potem rodzaj efektu `kosztRozwoju` z celem
-   atrybutu.
+   jeszcze kosztu atrybutów i umiejętności w PD (`module/rules/rozwoj.mjs` liczy tylko archetypy, typy i stan).
+   Wzór: poziom atrybutu kosztuje 10 × nowy poziom (Wola 20 × nowy poziom, `docs/ZASADY-NOTATKI.md`), poziom umiejętności 5 × nowy poziom (jak `kosztPoziomuTypu`).
+   Najpierw dodaj te koszty w `rozwoj.mjs` z testem, potem rodzaj efektu `kosztRozwoju` z celem atrybutu
+   (Delikatny: +5 za poziom Krzepy).
 
 5. **Pancerny** (Wojownik, poziom 7: „Pancerze mają o jeden mniejszy Ciężar”): nowy cel, np.
    `statystyka: ciezarPancerza`. Podpowiedź: w `prepareDerivedData` (`module/data/actor.mjs`) odejmij premię od

@@ -6,8 +6,8 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
 ## Status
 - Wydana wersja 0.3.1: etapy 1, 2, 2b (reszta karty Roll20), 3 (lista akcji i reakcji) i poprawki broni, sprawdzone
   automatem w Foundry v14. Zakres, decyzje i kolejność dalszych etapów (4 Arkana, 5 Wiara i Dzika Magia,
-  obie wstrzymane: autor przebudowuje magię, więc magii nie ruszamy poza poprawkami; 6 kreator postaci, 7 mechanika typów z atutami) są w `docs/PLAN.md`. Wyciąg zasad i niejasności:
-  `docs/ZASADY-NOTATKI.md`. Instrukcja dla autora treści: `CONTRIBUTING.md`.
+  obie wstrzymane: autor przebudowuje magię, więc magii nie ruszamy poza poprawkami; 6 kreator postaci, 7 mechanika typów z atutami) są w `docs/PLAN.md`. Wyciąg zasad:
+  `docs/ZASADY-NOTATKI.md`; pytania do autora zasad (dopisuj tam każde nowe): `docs/PYTANIA-DO-AUTORA.md`. Instrukcja dla autora treści: `CONTRIBUTING.md`.
 - Treść archetypów, typów i plemion pochodzi ze strony zasad (karta Roll20 ma w tym przestarzałe dane).
 - Dwa pakiety z jednego repo: system `tales-of-eleora` (kod, karta, kompendia `akcje` i `zasady`) i moduł z treścią
   zasad `tales-of-eleora-core` w `core/` (pozostałe kompendia, manifest `core/module.json`). Kompendium należy do tego
