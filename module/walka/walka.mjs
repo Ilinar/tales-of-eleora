@@ -12,6 +12,7 @@ import { SYSTEM_ID } from "../config.mjs";
 import { policzObrazenia } from "../rules/obrazenia.mjs";
 import { porownajInicjatywe, losRemisu } from "../rules/inicjatywa.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { bezCelu } from "../rules/celowanie.mjs";
 
 /** Na ile tur działa Krwawienie od ostatniego nałożenia (zasady: „każdej z 3 kolejnych tur”). */
 export const TURY_KRWAWIENIA = 3;
@@ -71,7 +72,7 @@ export class EleoraCombat extends Combat {
  * Hooki walki (tylko aktywny MG zmienia stany):
  * - uczestnik dodany do trwającej walki jest Zaskoczony do swojej pierwszej Tury;
  * - usunięcie uczestnika albo całej walki zdejmuje Zaskoczenie nałożone przez walkę;
- * - koniec walki czyści listy celów Celowania.
+ * - koniec walki czyści listy celów Celowania, usunięcie żetonu zdejmuje go z tych list.
  */
 export function zarejestrujHookiWalki() {
   Hooks.on("createCombatant", c => {
@@ -86,6 +87,23 @@ export function zarejestrujHookiWalki() {
       c.actor?.zdejmijAutoZaskoczenie?.();
       // Celowanie i Oznaczenie trwają do końca walki.
       c.actor?.wyczyscCele?.();
+    }
+  });
+  // Usunięty żeton znika z list Celowania (aktorzy ze świata i niepowiązane żetony na scenach)
+  // i z walki, jeśli rdzeń nie zdjął jego uczestnika.
+  Hooks.on("deleteToken", async tok => {
+    if (!game.user.isActiveGM) return;
+    const aktorzy = [...game.actors, ...game.scenes.contents.flatMap(s => s.tokens.contents)
+      .filter(t => !t.actorLink && t.actor).map(t => t.actor)];
+    for (const a of aktorzy) {
+      const cele = a.system?.walka?.cele;
+      if (!cele?.length) continue;
+      const po = bezCelu(cele, tok.uuid);
+      if (po !== cele) await a.update({ "system.walka.cele": po });
+    }
+    for (const walka of game.combats) {
+      const ids = walka.combatants.filter(c => c.sceneId === tok.parent?.id && c.tokenId === tok.id).map(c => c.id);
+      if (ids.length) await walka.deleteEmbeddedDocuments("Combatant", ids).catch(() => {});
     }
   });
 }

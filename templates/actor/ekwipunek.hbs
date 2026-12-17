@@ -13,7 +13,7 @@
         <li class="draggable {{#unless item.system.zalozona}}nieaktywny{{/unless}}" data-item-id="{{item.id}}">
           <a data-action="itemPrzelacz" data-pole="zalozona" data-tooltip="EL.Bron.zalozonaOpis"><i class="fa-solid {{#if item.system.zalozona}}fa-hand-fist{{else}}fa-box{{/if}}"></i></a>
           <img src="{{item.img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{item.name}}</span>
-          <span class="info">{{item.system.obrazenia}} {{typNazwa}} · {{item.system.ciezar}} kg</span>
+          <span class="info">{{obrazeniaTekst}} · {{item.system.ciezar}} kg</span>
           <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
           <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
         </li>

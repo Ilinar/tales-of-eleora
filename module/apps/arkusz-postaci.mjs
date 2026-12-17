@@ -114,8 +114,14 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const cechy = Object.entries(RODZAJE_CECH).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("cecha").filter(i => i.system.rodzaj === k) }))
       .filter(c => c.klucz !== "akcja" || c.lista.length);
     const przedmioty = Object.entries(MIEJSCA_PRZEDMIOTU).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("przedmiot").filter(i => i.system.miejsce === k) }));
+    // Jeden zapis obrażeń dla każdej broni: „3 + Przebicie Fizyczne”; drugi typ bez Przebicia („, 1 Podpalenie”).
+    const F = (k, d) => game.i18n.format(k, d);
+    const opisObrazen = b => [F("EL.Bron.obrazeniaOpis", { ile: b.obrazenia ?? 0, typ: L(TYPY_OBRAZEN[b.typ] ?? "") }),
+      ...(b.drugiTyp && b.drugieObrazenia > 0 ? [F("EL.Bron.obrazeniaDrugie", { ile: b.drugieObrazenia, typ: L(TYPY_OBRAZEN[b.drugiTyp] ?? "") })] : [])
+    ].join(", ");
+    const obrazeniaBezBroni = opisObrazen({ obrazenia: 0, typ: "obuchowe" });
     const bronie = typ("bron").map(i => ({
-      item: i, typNazwa: L(TYPY_OBRAZEN[i.system.typ] ?? ""),
+      item: i, typNazwa: L(TYPY_OBRAZEN[i.system.typ] ?? ""), obrazeniaTekst: opisObrazen(i.system),
       pula: (s.atrybuty[i.system.atrybut]?.pula ?? 0) + (s.umiejetnosci[i.system.umiejetnosc]?.poziom ?? 0)
         + (s.umiejetnosci[i.system.umiejetnosc]?.bonus ?? 0) + s.walka.modAtaku + i.system.modStaly
     }));
@@ -175,7 +181,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       mg: game.user.isGM,
       umierajacy: !!aktor.umierajacy,
       edytowalny: this.isEditable,
-      atrybuty, bronie, bronieZalozone,
+      atrybuty, bronie, bronieZalozone, obrazeniaBezBroni,
       brakZalozonej: bronie.length > 0 && !bronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, zaklecia, receptury,
       okrzyki,
       opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },

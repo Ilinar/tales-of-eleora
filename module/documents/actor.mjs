@@ -8,6 +8,16 @@ import { dodajCelowanie, znajdzWpis } from "../rules/celowanie.mjs";
 
 export class EleoraActor extends Actor {
 
+  /** Nowi BN-i i bestie: żetony niepowiązane i numerowane („Wilk (1)”, „Wilk (2)”), chyba że dane mówią inaczej. */
+  async _preCreate(data, options, user) {
+    if ((await super._preCreate(data, options, user)) === false) return false;
+    if (this.type === "postac") return;
+    const zmiany = {};
+    if (data.prototypeToken?.appendNumber === undefined) zmiany["prototypeToken.appendNumber"] = true;
+    if (data.prototypeToken?.actorLink === undefined) zmiany["prototypeToken.actorLink"] = false;
+    if (Object.keys(zmiany).length) this.updateSource(zmiany);
+  }
+
   /* ---------- Stany ---------- */
 
   /** Poziom stanu z efektu (1 dla stanów bez poziomów). */

@@ -160,7 +160,7 @@
       <li class="draggable {{#unless item.system.zalozona}}nieaktywny{{/unless}}" data-item-id="{{item.id}}">
         <a data-action="itemPrzelacz" data-pole="zalozona" data-tooltip="EL.Bron.zalozonaOpis"><i class="fa-solid {{#if item.system.zalozona}}fa-hand-fist{{else}}fa-box{{/if}}"></i></a>
         <img src="{{item.img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{item.name}}</span>
-        <span class="info">{{pula}}k · {{item.system.obrazenia}} {{typNazwa}}</span>
+        <span class="info">{{pula}}k · {{obrazeniaTekst}}</span>
         <a class="rzut" data-action="atak" data-item-id="{{item.id}}" data-tooltip="EL.Atak.tytul"><i class="fa-solid fa-dice-d6"></i></a>
         <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
       </li>

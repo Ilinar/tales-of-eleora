@@ -85,3 +85,9 @@ export function migrujCelowanie(walka) {
     : [];
   return walka;
 }
+
+/** Lista bez wpisów usuniętego żetonu (ta sama referencja, gdy nic nie usunięto). */
+export function bezCelu(lista, token) {
+  if (!token || !lista.some(w => w.token === token)) return lista;
+  return lista.filter(w => w.token !== token);
+}

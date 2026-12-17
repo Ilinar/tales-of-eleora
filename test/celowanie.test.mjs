@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dodajCelowanie, znajdzWpis, premiaAtaku, poAtaku, migrujCelowanie } from "../module/rules/celowanie.mjs";
+import { dodajCelowanie, znajdzWpis, premiaAtaku, poAtaku, migrujCelowanie, bezCelu } from "../module/rules/celowanie.mjs";
 
 const A = { token: "Scene.s.Token.a", aktor: "Actor.x", nazwa: "A" };
 const B = { token: "Scene.s.Token.b", aktor: "Actor.x", nazwa: "B" };
@@ -62,4 +62,12 @@ test("celowanie: migracja starego pola na wpis „dowolny cel”", () => {
   assert.deepEqual(migrujCelowanie({ celowanie: 0, precyzja: 0 }).cele, []);
   // Częściowa aktualizacja bez starych pól nie tworzy listy.
   assert.equal(migrujCelowanie({ modAtaku: 1 }).cele, undefined);
+});
+
+test("celowanie: usunięty żeton znika z listy, inne wpisy i „dowolny cel” zostają", () => {
+  const l = dodajCelowanie(dodajCelowanie(dodajCelowanie([], A), B), DOWOLNY);
+  const po = bezCelu(l, A.token);
+  assert.deepEqual(po.map(w => w.nazwa), ["B", ""]);
+  assert.equal(bezCelu(l, "Scene.s.Token.zzz"), l);
+  assert.equal(bezCelu(l, ""), l);
 });

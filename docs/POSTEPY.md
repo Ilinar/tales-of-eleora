@@ -267,8 +267,16 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
   1 Celowanie. Nowe Oznaczenie zdejmuje poprzednie; Łowca może zaznaczyć pole przy kilku przeciwnikach ręcznie.
 - **Odsłonięcie** celu liczy się w oknie ataku każdego atakującego (razem z Celowaniem najwyżej +3) i znika po
   pierwszym ataku, gdy cel się obroni.
-- Lista czyści się po zakończeniu walki w trackerze i przy „Resetowaniu Modyfikatorów”. Dawne pole Celowania
-  zamienia się samo we wpis „Dowolny cel”.
+- Lista czyści się po zakończeniu walki w trackerze i przy „Resetowaniu Modyfikatorów”. Usunięcie żetonu z mapy
+  zdejmuje go ze wszystkich list Celowania (i z walki). Dawne pole Celowania zamienia się samo we wpis „Dowolny cel”.
+
+### Drobne poprawki zakładki Bitwa (nie sprawdzone automatem)
+- Nagłówki tabel Ataki i Celowanie są czytelne (wcześniej ciemny tekst na ciemnym pasku).
+- Obrażenia broni zapisane jednakowo: „3 + Przebicie Fizyczne”, „0 + Przebicie Obuchowe” (bez broni). Drugi typ
+  obrażeń jest bez Przebicia, np. „…, 1 Podpalenie”.
+- Żetony bestii i BN-ów dostają kolejne numery („Wilk (1)”, „Wilk (2)”). Działa dla nowo stworzonych aktorów i
+  importu z Bestiariusza. Aktorzy stworzeni wcześniej: Konfiguracja prototypu żetonu → Tożsamość → „Dodaj kolejny
+  numer” (albo ponowny import z kompendium).
 
 ### Zakładka Bitwa: panel walki i przypięte akcje (sprawdzone automatem)
 - **Ataki, Magia, Alchemia i Okrzyki** są teraz na samej górze zakładki Bitwa, w jednej ramce z czterema
@@ -292,7 +300,8 @@ zgadzają się z tym, jak gracie przy stole.
 
 - [ ] Celowanie: dwa żetony wrogów, Celuj dwa razy w A i raz w B. Atak na A ma +2, po nim A znika z listy, B zostaje
       z +1. Oznaczenie na A: po ataku zostaje +1. Odsłonięcie 2 na A i Celowanie 2: w oknie ataku razem +3.
-      Zakończenie walki czyści listę.
+      Zakończenie walki czyści listę. Usunięcie żetonu B z mapy zdejmuje B z listy.
+- [ ] Dwa wilki z Bestiariusza na mapie mają nazwy „Wilk (1)” i „Wilk (2)”; nagłówki tabel na Bitwie są czytelne.
 
 - [ ] Karta: utworzenie postaci, wpisanie atrybutów, przełączanie zakładek. Czy Zdrowie i Obrona zgadzają się z Roll20?
 - [ ] Przeciągnięcie broni i pancerza z kompendium, założenie ich i sprawdzenie, czy zmienia się Pancerz i Obrona.

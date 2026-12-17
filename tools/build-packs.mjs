@@ -256,7 +256,7 @@ function dokumentBestii(_id, nazwa, img, reszta, html) {
   return {
     _id, _key: `!actors!${_id}`, name: nazwa, type: "bestia", img: img ?? "icons/svg/mystery-man.svg", system, items,
     prototypeToken: {
-      name: nazwa, actorLink: false, disposition: -1, displayName: 20, displayBars: 20,
+      name: nazwa, actorLink: false, appendNumber: true, disposition: -1, displayName: 20, displayBars: 20,
       bar1: { attribute: "zdrowie" }, bar2: { attribute: null }, texture: { src: img ?? "icons/svg/mystery-man.svg" }
     }
   };
