@@ -65,10 +65,11 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
 1. **Rdzeń**: karta, testy, walka, dwa rodzaje obrażeń, licznik akcji, stany, szkielet atutów (zbudowany, 0.2.1).
 2. **Archetypy, Typy, Plemiona, Stan** (zbudowany, opis niżej).
    **2b. Wszystkie funkcje starej karty z Roll20** (dodane 2026-12-17, zbudowane, opis niżej).
-3. ~~Okrzyki i alchemia~~: wchłonięte przez etap 2b.
+3. ~~Okrzyki i alchemia~~: wchłonięte przez etap 2b. W to miejsce (decyzja użytkownika 2026-12-17):
+   **Lista akcji i reakcji** na zakładce Bitwa (zbudowana, opis niżej).
 4. **Magia Arkanów** (na bazie przedmiotu `zaklecie` z etapu 2b).
 5. **Magia Wiary + Dzika Magia / Emanacje**.
-6. **Kreator postaci** krok po kroku: plemię → stan → archetyp i typ → atuty → atrybuty i umiejętności, z limitami
+6. **Kreator postaci** krok po kroku (wzór działania: kreator i „ABC” w systemie pf2e, github.com/foundryvtt/pf2e): plemię → stan → archetyp i typ → atuty → atrybuty i umiejętności, z limitami
    tworzenia (200 PD, atrybut ≤ 3, atuty ≤ 50 PD, 1 poziom typu) i zapisem wydatków do PD.
 7. **Mechanika zdolności typów razem z atutami**: punkty zaczepienia `efekty` z `module/rules/atuty.mjs` także
    w poziomach typów i archetypów oraz w plemionach (np. Wzrost Mocy, Przyzwyczajenie Smołyczy: +1 Wytrzymałości).
@@ -288,6 +289,42 @@ kreator z etapu 6). Okrzyki i receptury mają kompendia z danymi starej karty, w
 3. Okrzyk sporny liczy efekt z sukcesów okrzyku, a wynik sporu pokazuje przewagę (opis okrzyku mówi, kiedy liczą się
    „przebicia”).
 
+## Etap 3: lista akcji i reakcji (zbudowany 2026-12-17)
+
+Pomysł z pf2e i dnd5e w Foundry (podsunięty przez znajomego użytkownika): lista dostępnych akcji i reakcji zbierana
+z karty. Wzorujemy się na działaniu, kodu nie kopiujemy.
+
+**Decyzje użytkownika:**
+- Lista jest **żywa**: liczona przy każdym odświeżeniu karty z tego, co postać ma teraz. Dodanie albo usunięcie
+  broni, typu, archetypu, atutu, okrzyku, zaklęcia albo awans od razu zmienia listę. Nic nie jest zapisywane na aktorze.
+- Kliknięcie: karta czatu z opisem i zużycie Akcji albo Reakcji (śledzi, nie blokuje). Przy „akcja lub reakcja” okno
+  z pytaniem; darmowe nic nie zużywają.
+- Podstawowe akcje z zasad osobną grupą (jak „Basic Actions” w pf2e), edytowalne przez autora w `content/akcje/`.
+
+**Zrobione:**
+- `module/rules/zdolnosci.mjs`: zdolności czytane w locie z HTML opisów, wzór `> **Nazwa** (koszt)` (ramka albo
+  akapit). Koszty: akcja (z nazwą: Ataku, Ruchu…), reakcja (z nazwą), darmowa, „akcja lub reakcja” oraz „akcja Ataku
+  bądź Ataku Okazyjnego” (wybór). Źródła: archetyp i typ (opis + poziomy do osiągniętego, z drogą Mazari), plemię,
+  stan, atuty (ramki w opisie + efekty `reakcja`), broń (pole `reakcje` z Roll20 + opis), okrzyki (akcja Okrzyku),
+  zaklęcia (akcja Inkantacji), inne przedmioty (opis), własne przedmioty `akcja`. Test sprawdza, że wszystkie
+  ramki z treści archetypów są rozpoznane.
+- Typ przedmiotu `akcja` (`koszt`, `wywolanie`) i kompendium „Akcje i reakcje”: 22 podstawowe akcje i reakcje
+  ze strony zasad (rozdział Walka), opisy streszczone, do podmiany na dosłowne przez autora.
+- `module/walka/zdolnosci.mjs`: użycie. Zdolności ataku (koszt „Ataku…”) otwierają okno ataku z wyborem broni,
+  z tytułem i opisem zdolności na karcie; Atak Okazyjny zużywa Reakcję (`atakuj(…, { koszt })`). Wywołania
+  (`config.WYWOLANIA`) uruchamiają istniejący kod: Przygotowanie, Zasłona, Celowanie (`aktor.celuj()`), Unik
+  i Parowanie (rzut Obrony), Odskok i Bieg (rzuty statystyk), Magiczne Gesty. Okrzyk i zaklęcie otwierają swój rzut.
+- Karta: sekcja „Akcje i reakcje” na zakładce Bitwa w trzech kolumnach (Akcje / Reakcje / Darmowe), ikona kosztu,
+  źródło („Cień, poziom 4”), opis w podpowiedzi, filtr źródła, podstawowe akcje zwinięte. Zastępuje dawne przyciski
+  reakcji atutów i Magicznych Gestów.
+
+**Założenia:**
+1. Zdolność z opisu typu albo archetypu (przed „## Poziom 1”) jest dostępna od poziomu 1.
+2. Bestie nie mają jeszcze listy (ich cechy to opisy na karcie bestii).
+3. Receptury nie są na liście: to przepisy, nie gotowe preparaty. Wrócą, gdy będą preparaty w ekwipunku
+   (Alchemik: preparat w ramach reakcji).
+4. Podstawowe akcje wczytują się z kompendium przy starcie świata; zmiany w kompendium widać po przeładowaniu.
+
 ## Weryfikacja (etap 1)
 
 - **Offline**:
@@ -313,6 +350,8 @@ kreator z etapu 6). Okrzyki i receptury mają kompendia z danymi starej karty, w
 - [ ] Niejasności do wyjaśnienia z autorem: patrz `docs/ZASADY-NOTATKI.md` i założenia etapu 1a powyżej.
 - [ ] Reakcja „Oddanie inicjatywy” (obniża Inicjatywę do końca rundy, reszta tury za wybraną postacią):
       najpierw przeczytać jej tekst dosłownie, potem wdrożyć.
+- [ ] Opisy podstawowych akcji (`content/akcje/`) są streszczeniem strony zasad: autor może wkleić tekst dosłowny.
+- [ ] Moduł przygody do pf2e od znajomego użytkownika: wzór struktury przygody (Adventure + kompendia), jeśli go udostępni.
 - [ ] Potwierdzić z autorem zgodę na publiczne repo z treścią zasad (README już ją deklaruje).
 - [ ] Hosting do testów: kto stawia serwer Foundry dla grupy (u siebie czy płatny hosting, np. The Forge).
       Licencję potrzebuje tylko MG (jednorazowo, ok. 50 USD), gracze grają za darmo.

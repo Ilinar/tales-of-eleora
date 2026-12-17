@@ -146,6 +146,19 @@ ręcznie).
   Roll20, także modyfikatory Obrony, Zasłony, Parowania, Uniku, Pancerza, Odporności, Ataku, Celowania, Hartu,
   Zwinności, Odskoku, Mocy i Koncentracji.
 
+### Lista akcji i reakcji (jeszcze nie testowane w Foundry)
+Na zakładce Bitwa jest sekcja **Akcje i reakcje** w trzech kolumnach: Akcje, Reakcje, Darmowe. Lista bierze się z tego,
+co postać ma teraz: zdolności z archetypów i typów do osiągniętego poziomu (np. „Niosący Pył”, Cień poziom 4), reakcje
+z atutów (Dowódca: „Okrzyk jako reakcja”), reakcje broni (Potężny Atak, Precyzja…), okrzyki, zaklęcia i Magiczne Gesty.
+Dodanie broni, atutu albo awans od razu zmienia listę. Przy nazwie jest źródło, opis w podpowiedzi, a filtr w nagłówku
+zawęża listę do jednego źródła. Zwinięta grupa **Podstawowe akcje i reakcje** to akcje z zasad (Ruch, Atak,
+Przygotowanie, Zasłona, Celowanie, Atak Okazyjny, Unik, Dobycie, Wyzwolenie…, kompendium „Akcje i reakcje”).
+- Kliknięcie zużywa Akcję albo Reakcję i pokazuje opis w czacie. Zdolność „akcja lub reakcja” pyta, co wydać.
+- Zdolności ataku (np. „Jedno Kłucie”, Atak Okazyjny) otwierają okno ataku; przy kilku broniach okno pyta o broń.
+  Atak Okazyjny zużywa Reakcję, nie Akcję.
+- Przygotowanie, Zasłona, Celowanie, Unik, Parowanie, Odskok i Bieg z listy działają jak dotychczasowe przyciski.
+- Shift+klik: bez okien (Akcja, pierwsza broń).
+
 ### Atuty
 Cechy i zdolności to przedmioty, które przeciąga się na kartę (zakładka Postać, sekcja Cechy i zdolności). Atut może
 mieć **efekty**, które działają same:
@@ -221,6 +234,10 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 
 ## Co sprawdzić na pierwszej sesji
 
+- [ ] Lista akcji i reakcji: typ Cień na poziomie 3 nie ma „Niosący Pył”, po awansie na 4 ma. Dodanie Kuszy dodaje
+      „Precyzję” do Reakcji, usunięcie ją zabiera. Klik reakcji zmniejsza Reakcje (poniżej zera: podświetlenie).
+      „Przeklęty Dotyk” (Charakternik) pyta o Akcję albo Reakcję. Atak Okazyjny z listy zużywa Reakcję.
+
 - [ ] Karta: utworzenie postaci, wpisanie atrybutów, przełączanie zakładek. Czy Zdrowie i Obrona zgadzają się z Roll20?
 - [ ] Przeciągnięcie broni i pancerza z kompendium, założenie ich i sprawdzenie, czy zmienia się Pancerz i Obrona.
 - [ ] Test umiejętności z Trudnością, potem Kość Heroizmu.
@@ -294,8 +311,9 @@ i zróbcie zrzut czerwonych linii.
 
 ## Plan
 
-- **Teraz:** testy archetypów, plemion i stanów oraz reszty starej karty (magia, alchemia, okrzyki), poprawki błędów
-  i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem z resztą starej karty.
+- **Teraz:** testy archetypów, plemion i stanów, reszty starej karty (magia, alchemia, okrzyki) i listy akcji
+  i reakcji, poprawki błędów i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
+  z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
 - **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
 - **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.
 - **Etap 6:** kreator postaci krok po kroku.

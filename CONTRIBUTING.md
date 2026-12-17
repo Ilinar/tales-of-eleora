@@ -57,6 +57,7 @@ Otrzymujesz 1 punkt Pancerza.
 | `zaklecia/` | `zaklecie` | zaklęcia (folder na razie pusty) |
 | `receptury/<rodzaj>/` | `receptura` | receptury alchemiczne, podfolder na rodzaj (`mikstury`, `masci`, `oliwy`, `trucizny`, `pyly`, `petardy`, `zastrzyki`, `race`, `inne`) |
 | `okrzyki/` | `okrzyk` | okrzyki |
+| `akcje/` | `akcja` | podstawowe akcje i reakcje z zasad (lista na zakładce Bitwa) |
 | `bestiariusz/` | `bestia` | bestie z Księgi Bestii (wzór: `wilk.md`, z komentarzami) |
 | `zasady/` | `dziennik` | strony zasad (tylko `nazwa` i opis) |
 
@@ -99,6 +100,25 @@ Opis działania zaklęcia.
 za każde tyle sukcesów, zwykle 3), `auto` (sukcesy automatyczne), `przeciw: hart`, gdy okrzyk jest testem spornym
 przeciw Hartowi celu.
 
+### Akcja (`akcja`)
+`koszt` jak w nawiasie zdolności (patrz niżej, np. `akcja Ruchu`, `reakcja Dobycia`), opcjonalnie `wywolanie`:
+wbudowane działanie po kliknięciu (`atak`, `przygotowanie`, `zaslona`, `celowanie`, `unik`, `parowanie`,
+`odskok`, `bieg`). Bez `wywolanie` akcja zużywa koszt i pokazuje opis w czacie.
+
+## Zdolności z kosztem: lista akcji i reakcji
+
+Ramka z nazwą w pogrubieniu i kosztem w nawiasie trafia sama na listę akcji i reakcji na karcie (zakładka Bitwa),
+gdy postać ma przedmiot z tym opisem (archetyp i typ od danego poziomu, atut, broń, plemię…):
+
+```markdown
+> **Niosący Pył** (akcja Ruchu)
+> Opis, który pokaże się w czacie.
+```
+
+Rozpoznawane koszty: `akcja`, `akcja Ruchu` (albo innej: Ataku, Interakcji, Inkantacji, Komendy…), `reakcja`,
+`reakcja Ataku Okazyjnego` (albo innej), `akcja lub reakcja Ataku` (gracz wybiera), `darmowa akcja Ruchu`.
+Zdolność z kosztem „Ataku” otwiera okno ataku. Pogrubienie bez takiego nawiasu to zwykły tekst.
+
 ## Archetypy i typy
 
 Każdy archetyp ma swój folder, np. `content/archetypy/mag/`. W nim jest `_archetyp.md` (sam archetyp) i po jednym
@@ -130,8 +150,8 @@ Tekst zdolności.
 - Drogi (Mazari) to sekcje `## Droga – Baran` na końcu pliku typu, a w nich `### Poziom 3 – Barania Szarża`. Poziom
   drogi zastępuje na karcie poziom typu o tym samym numerze, jeśli ten nazywa się „Droga …”.
 - Każdy inny nagłówek `## Tytuł` (np. `## Pieśni Barda`) trafia na koniec opisu.
-- Zdolności z poziomów są na razie tylko tekstem na karcie. Działanie mechaniczne dojdzie w ostatnim etapie, razem
-  z atutami.
+- Zdolności z poziomów są na razie tekstem na karcie; te w ramkach z kosztem są też na liście akcji i reakcji.
+  Działanie mechaniczne (premie itp.) dojdzie w ostatnim etapie, razem z atutami.
 
 ## Plemiona i stany
 
