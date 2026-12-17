@@ -134,6 +134,10 @@ Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprz
 - **Podróż**: 1 Zmęczenie za każde rozpoczęte 4 godziny. Wierzchowiec: pierwsze 4 godziny bez Zmęczenia. Pojazd: pierwsze 8 godzin.
 
 ## Magia (formy)
+> **Przebudowa w toku (informacja od użytkownika, 2026-12-17):** autor zmienia magię. Zasady mają w większości
+> zostać, ale Wzmocnienie ma podnosić Trudność o 2, liczby w zaklęciach się zmienią, a Koncentracja ma wpływać
+> na Moc tylko wtedy, gdy jest ujemna. Liczby poniżej pochodzą ze strony sprzed przebudowy.
+
 - **Wspólne dla wszystkich form** (strona: https://talesofeleora.com/postac/#vi-magia):
   - Koncentracja = Wola (plus zdolności i archetyp); określa, ile akcji postać może skupić się na zaklęciu;
   - −1 Koncentracji za każdą akcję lub reakcję Inkantacji, −1 za turę bez Inkantacji;

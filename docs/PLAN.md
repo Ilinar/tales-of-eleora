@@ -43,6 +43,17 @@ może deklaratywnie zmieniać (w YAML):
 Najdziwniejsze atuty dostają krótki skrypt.
 
 ### Magia: najważniejsze elementy
+> **Zapowiedziana przebudowa magii (informacja od użytkownika, 2026-12-17).** Autor przebudowuje magię, dlatego
+> systemu magii nie ruszamy bardziej, niż to konieczne. Zasady mają w większości zostać. Zmiany, o których wiadomo
+> (nieoficjalnie, „podobno”):
+> - każde Wzmocnienie podnosi Trudność o **2**, a nie o Poziom zaklęcia;
+> - zmienią się liczby w zaklęciach (Poziomy, Trudności), więc nie wprowadzamy kompendium słów ani zaklęć
+>   ze starych danych;
+> - Koncentracja wpływa na Moc **tylko wtedy, gdy jest ujemna**. Obecny kod (`rules/magia.mjs`, wzór z Roll20)
+>   dolicza do Mocy całą Koncentrację, więc przy przebudowie trzeba to zmienić.
+>
+> Etapy 4 i 5 czekają na nowe zasady. Do tego czasu tylko poprawki błędów.
+
 - **Wspólne dla wszystkich form**: Koncentracja = Wola; −1 za każdą akcję lub reakcję Inkantacji (już działa),
   −1 za turę bez Inkantacji; po rzuceniu lub zerwaniu wraca do wartości wyjściowej; poniżej 0 bez Inkantacji
   w turze zaklęcie zrywa się na końcu tury; ujemna Koncentracja zmniejsza Moc. Skutek porażki zależy od formy.
@@ -70,8 +81,11 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    **2b. Wszystkie funkcje starej karty z Roll20** (dodane 2026-12-17, zbudowane, opis niżej).
 3. ~~Okrzyki i alchemia~~: wchłonięte przez etap 2b. W to miejsce (decyzja użytkownika 2026-12-17):
    **Lista akcji i reakcji** na zakładce Bitwa (zbudowana, opis niżej).
-4. **Magia Arkanów** (na bazie przedmiotu `zaklecie` z etapu 2b).
-5. **Magia Wiary + Dzika Magia / Emanacje**. Wspólne dla form, czego kod jeszcze nie ma: spadek Koncentracji
+4. **Magia Arkanów** (na bazie przedmiotu `zaklecie` z etapu 2b). **Wstrzymane do przebudowy magii u autora**
+   (zob. „Magia: najważniejsze elementy”). Gdy przyjdą nowe zasady, na start: Wzmocnienie = Trudność +2
+   (`trudnoscZaklecia` w `rules/magia.mjs`, test w `test/rules.test.mjs`, opis w `lang/pl.json` i `CONTRIBUTING.md`)
+   oraz Koncentracja w Mocy tylko poniżej 0.
+5. **Magia Wiary + Dzika Magia / Emanacje**. Też wstrzymane do przebudowy. Wspólne dla form, czego kod jeszcze nie ma: spadek Koncentracji
    w turze bez Inkantacji, kara do Mocy przy ujemnej Koncentracji, skutki nieudanej Inkantacji według typu magii
    (Arkana: Fiz., Wiara: Zerwanie i Zmęczenie, Emanacje: Wybuch Mocy). Przed etapem przeczytać na stronie Emanacje,
    Dziką Magię i Barda.
