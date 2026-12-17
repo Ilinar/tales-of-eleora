@@ -241,4 +241,26 @@
     <p class="wskazowka">{{localize "EL.Magia.brakZaklec"}}</p>
     {{/each}}
   </section>
+
+  <section class="ramka alchemia">
+    <h3>{{localize "EL.Receptura.alchemia"}} <a class="dodaj" data-action="itemUtworz" data-typ="receptura" data-tooltip="EL.Receptura.nowa"><i class="fa-solid fa-plus"></i></a></h3>
+    <div class="stat"><label>{{localize "EL.Receptura.poziomAlchemii"}}</label><span class="wyliczone" data-tooltip="EL.Receptura.poziomAlchemiiOpis">{{s.alchemia.poziom}}</span>
+      <input class="mod" type="number" name="system.alchemia.mod" value="{{s.alchemia.mod}}" data-tooltip="EL.Arkusz.mod"></div>
+    {{#each receptury}}
+    <h4>{{nazwa}}</h4>
+    <ul class="lista-przedmiotow">
+      {{#each lista}}
+      <li class="draggable" data-item-id="{{id}}">
+        <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+        <span class="info">{{localize "EL.Zaklecie.poziom"}} {{system.poziom}}{{#if system.zatrucie}} · {{localize "EL.Zatrucie.nazwa"}} {{system.zatrucie}}{{/if}}</span>
+        <input class="ilosc" type="number" value="{{system.ilosc}}" min="0" data-pole-itemu="system.ilosc" data-item-id="{{id}}" data-min="0" data-max="999" data-tooltip="EL.Przedmiot.ilosc">
+        <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+        <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+      </li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="wskazowka">{{localize "EL.Receptura.brak"}}</p>
+    {{/each}}
+  </section>
 </section>

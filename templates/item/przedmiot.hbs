@@ -97,6 +97,16 @@
     </div>
     {{/if}}
 
+    {{#if typ_receptura}}
+    <div class="siatka-pol">
+      <label>{{localize "EL.Receptura.rodzajNazwa"}} <select name="system.rodzaj">{{selectOptions opcjeReceptur selected=s.rodzaj}}</select></label>
+      <label>{{localize "EL.Zaklecie.poziom"}} <input type="number" name="system.poziom" value="{{s.poziom}}" min="0"></label>
+      <label>{{localize "EL.Zatrucie.nazwa"}} <input type="number" name="system.zatrucie" value="{{s.zatrucie}}" min="0"></label>
+      <label>{{localize "EL.Przedmiot.ilosc"}} <input type="number" name="system.ilosc" value="{{s.ilosc}}" min="0"></label>
+      <label>{{localize "EL.Cena"}} <input type="text" name="system.cena" value="{{s.cena}}"></label>
+    </div>
+    {{/if}}
+
     {{#if typ_archetyp}}
     <div class="siatka-pol">
       <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>

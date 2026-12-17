@@ -103,6 +103,16 @@ export class ZaklecieData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/** Receptura alchemiczna (karta Roll20: sekcja Alchemia). `ilosc`: ile sztuk postać ma przy sobie. */
+export class RecepturaData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), cena: tekst(), rodzaj: tekst("mikstura"),
+      poziom: liczba(1, { min: 0 }), zatrucie: liczba(0, { min: 0 }), ilosc: liczba(0, { min: 0 })
+    };
+  }
+}
+
 /** Poziom archetypu albo typu: nazwa zdolności i jej opis (HTML). */
 const poziomy = () => new f.ArrayField(new f.SchemaField({ nazwa: tekst(), opis: tekst() }), {
   initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "" }))

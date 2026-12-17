@@ -4,7 +4,7 @@
  */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU,
-  UMIEJETNOSCI_MAGII, IKONY_PRZEDMIOTOW
+  UMIEJETNOSCI_MAGII, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR
 } from "../config.mjs";
 import { rzutZaklecia } from "../walka/magia.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
@@ -19,6 +19,19 @@ const { ActorSheetV2 } = foundry.applications.sheets;
 const T = `systems/${SYSTEM_ID}/templates/actor`;
 
 const ZAKLADKI = ["wszystko", "postac", "bitwa", "archetyp", "ekwipunek", "pd"];
+
+/** Linia z danymi przedmiotu pod nazwą przy „Postuj” (receptura, zaklęcie, okrzyk). */
+function infoPrzedmiotu(item) {
+  const L = k => game.i18n.localize(k);
+  const s = item.system;
+  switch (item.type) {
+    case "receptura": return [L(RODZAJE_RECEPTUR[s.rodzaj]?.etykieta ?? "EL.Receptura.rodzaj.inne"),
+      `${L("EL.Zaklecie.poziom")} ${s.poziom}`, `${L("EL.Zatrucie.nazwa")} ${s.zatrucie}`,
+      `${L("EL.Przedmiot.ilosc")} ${s.ilosc}`, s.cena].filter(Boolean).join(" · ");
+    case "zaklecie": return [s.typMagii, `${L("EL.Zaklecie.poziom")} ${s.poziom}`, `${L("EL.Test.trudnosc")} ${s.trudnosc}`].filter(Boolean).join(" · ");
+    default: return "";
+  }
+}
 
 export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
@@ -109,6 +122,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       grupy.get(nazwa).push(z);
     }
     const zaklecia = [...grupy].map(([nazwa, lista]) => ({ nazwa, lista }));
+    const receptury = Object.entries(RODZAJE_RECEPTUR)
+      .map(([k, r]) => ({ nazwa: L(r.etykieta), lista: typ("receptura").filter(i => (RODZAJE_RECEPTUR[i.system.rodzaj] ? i.system.rodzaj : "inne") === k) }))
+      .filter(g => g.lista.length);
 
     const plemie = typ("plemie")[0] ?? null;
     const stan = typ("stan")[0] ?? null;
@@ -123,7 +139,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       mg: game.user.isGM,
       umierajacy: !!aktor.umierajacy,
       edytowalny: this.isEditable,
-      atrybuty, bronie, cechy, przedmioty, stany, zaklecia,
+      atrybuty, bronie, cechy, przedmioty, stany, zaklecia, receptury,
       opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },
       reakcjeAtutow: reakcjeAtutow(s.atuty ?? []),
       pancerze: typ("pancerz"), tarcze: typ("tarcza"),
@@ -178,7 +194,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       el.addEventListener("change", ev => {
         ev.stopPropagation();
         const item = this.document.items.get(el.dataset.itemId);
-        const wartosc = el.type === "number" ? Math.max(1, Math.min(10, Number(el.value) || 1)) : el.value;
+        // Liczby: zakres z data-min/data-max (domyślnie 1–10, poziom typu).
+        const min = Number(el.dataset.min ?? 1), max = Number(el.dataset.max ?? 10);
+        const wartosc = el.type === "number" ? Math.max(min, Math.min(max, Number(el.value) || min)) : el.value;
         item?.update({ [el.dataset.poleItemu]: wartosc });
       });
     }
@@ -270,7 +288,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
     if (!item) return;
     const opis = await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis ?? "", { relativeTo: item });
-    await naCzat(`<h3>${item.name}</h3>${opis}`, { aktor: this.document });
+    const info = infoPrzedmiotu(item);
+    await naCzat(`<h3>${foundry.utils.escapeHTML(item.name)}</h3>${info ? `<p><em>${foundry.utils.escapeHTML(info)}</em></p>` : ""}${opis}`, { aktor: this.document });
   }
 
   /** Zdolność z poziomu archetypu albo typu na czat. */

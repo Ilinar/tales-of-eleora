@@ -1,5 +1,8 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
-import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW } from "../config.mjs";
+import {
+  SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
+  RODZAJE_RECEPTUR
+} from "../config.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -57,6 +60,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeAtrybutowZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta) },
       efekty: item.type === "cecha" ? efektyDoEdycji(item.system.efekty) : [],
       opcjeMiejsc: opcje(MIEJSCA_PRZEDMIOTU),
+      opcjeReceptur: opcje(RODZAJE_RECEPTUR, v => v.etykieta),
       opcjeWszystkichUmiejetnosci: opcje(UMIEJETNOSCI, v => v.etykieta),
       ekwipunekPrzedmiotu: ["bron", "pancerz", "tarcza", "przedmiot"].includes(item.type),
       maPoziomy: item.type === "archetyp" || item.type === "typ",

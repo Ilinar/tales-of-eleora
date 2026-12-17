@@ -267,3 +267,6 @@
 /* Opis na karcie czatu (opis obrony, zaklęcia, okrzyku). */
 .eleora-karta .opis-karty { margin: 0.3rem 0; padding: 0.2rem 0.4rem; border-left: 3px solid rgba(128,128,128,0.4); font-size: 0.9em; }
 .eleora-karta .opis-karty p { margin: 0.2rem 0; }
+
+/* Alchemia: ilość receptury edytowana na liście. */
+.eleora .lista-przedmiotow input.ilosc { width: 3.2em; flex: 0 0 auto; text-align: center; }

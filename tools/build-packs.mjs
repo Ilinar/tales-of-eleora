@@ -14,7 +14,8 @@ import { compilePack } from "@foundryvtt/foundryvtt-cli";
 import { markdown, podzielPoziomy } from "./markdown.mjs";
 import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import {
-  ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW
+  ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
+  RODZAJE_RECEPTUR
 } from "../module/config.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -33,10 +34,13 @@ const SYSTEM = JSON.parse(fs.readFileSync(path.join(KORZEN, "system.json"), "utf
 /** Folder w content/ → nazwa pakietu z system.json. */
 const PAKIET_FOLDERU = {
   bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", atuty: "atuty", zasady: "zasady", bestiariusz: "bestiariusz",
-  archetypy: "archetypy", plemiona: "plemiona", stany: "plemiona", zaklecia: "zaklecia"
+  archetypy: "archetypy", plemiona: "plemiona", stany: "plemiona", zaklecia: "zaklecia",
+  receptury: "receptury"
 };
 /** Foldery w kompendium dla całych folderów treści (podfoldery archetypów dostają folder automatycznie). */
 const FOLDER_W_KOMPENDIUM = { plemiona: "Plemiona", stany: "Stany" };
+/** Nazwy folderów w kompendium dla podfolderów treści (domyślnie nazwa podfolderu). */
+const NAZWY_PODFOLDEROW = Object.fromEntries(Object.values(RODZAJE_RECEPTUR).map(r => [`receptury/${r.folder}`, r.nazwaFolderu]));
 
 const liczba = { typ: "liczba" };
 const tekst = { typ: "tekst" };
@@ -62,6 +66,7 @@ const POLA = {
   plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" } },
   stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" } },
   zaklecie: { typMagii: tekst, poziom: liczba, trudnosc: liczba, wzmocnienia: liczba, mod: liczba },
+  receptura: { rodzaj: wybor(RODZAJE_RECEPTUR), poziom: liczba, zatrucie: liczba, ilosc: liczba, cena: tekst },
   dziennik: {},
   bestia: {} // pola bestii sprawdza dokumentBestii() niżej
 };
@@ -351,7 +356,7 @@ async function main() {
         let f = glowny;
         if (podfolder) {
           // Podfolder (np. archetypy/mag) → folder w kompendium nazwany jak archetyp z „_archetyp.md”.
-          f = folderKompendium(`${folder.name}/${podfolder}`, podfolder);
+          f = folderKompendium(`${folder.name}/${podfolder}`, NAZWY_PODFOLDEROW[`${folder.name}/${podfolder}`] ?? podfolder);
           const mapa = (foldery[pakiet] ??= new Map());
           if (mapa.has(f._id)) f = mapa.get(f._id); else mapa.set(f._id, f);
           if (d.type === "archetyp") f.name = d.name;

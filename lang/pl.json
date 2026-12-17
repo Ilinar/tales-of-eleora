@@ -1,7 +1,7 @@
 {
   "TYPES": {
     "Actor": { "postac": "Postać", "bn": "Bohater niezależny", "bestia": "Bestia" },
-    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie" }
+    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "receptura": "Receptura" }
   },
   "EL": {
     "Brak": "Brak",
@@ -394,6 +394,18 @@
       "wzmocnieniaOpis": "Każde Wzmocnienie zwiększa Trudność o Poziom zaklęcia.",
       "mod": "Modyfikator",
       "modOpis": "Kości dodawane do Mocy przy tym zaklęciu"
+    },
+    "Receptura": {
+      "alchemia": "Alchemia",
+      "nowa": "Nowa receptura",
+      "poziomAlchemii": "Poziom Alchemii",
+      "poziomAlchemiiOpis": "Poziom Alchemii = Intelekt + Alchemia (z bonusem) + modyfikator.",
+      "rodzajNazwa": "Rodzaj",
+      "brak": "Brak receptur. Przeciągnij recepturę z kompendium „Receptury alchemiczne” albo utwórz własną przyciskiem +.",
+      "rodzaj": {
+        "mikstura": "Mikstury", "masc": "Maści", "oliwa": "Oliwy", "trucizna": "Trucizny", "pyl": "Pyły",
+        "zastrzyk": "Zastrzyki", "petarda": "Petardy", "raca": "Race", "inne": "Inne"
+      }
     },
     "Bieg": {
       "nazwa": "Bieg",

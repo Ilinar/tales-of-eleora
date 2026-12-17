@@ -147,6 +147,22 @@ export const STATYSTYKI_TESTU = {
 /** Umiejętności dodawane do Mocy (lista „Umiejętność dodawana do mocy magicznej” z Roll20). */
 export const UMIEJETNOSCI_MAGII = ["arkana", "obrzadki", "empatia", "wystepy", "alchemia"];
 
+/**
+ * Rodzaje receptur alchemicznych (lista „Typ receptury” z Roll20). `folder`: podfolder w content/receptury
+ * i nazwa folderu w kompendium „Receptury”.
+ */
+export const RODZAJE_RECEPTUR = {
+  mikstura: { etykieta: "EL.Receptura.rodzaj.mikstura", folder: "mikstury", nazwaFolderu: "Mikstury" },
+  masc:     { etykieta: "EL.Receptura.rodzaj.masc",     folder: "masci",    nazwaFolderu: "Maści" },
+  oliwa:    { etykieta: "EL.Receptura.rodzaj.oliwa",    folder: "oliwy",    nazwaFolderu: "Oliwy" },
+  trucizna: { etykieta: "EL.Receptura.rodzaj.trucizna", folder: "trucizny", nazwaFolderu: "Trucizny" },
+  pyl:      { etykieta: "EL.Receptura.rodzaj.pyl",      folder: "pyly",     nazwaFolderu: "Pyły" },
+  zastrzyk: { etykieta: "EL.Receptura.rodzaj.zastrzyk", folder: "zastrzyki", nazwaFolderu: "Zastrzyki" },
+  petarda:  { etykieta: "EL.Receptura.rodzaj.petarda",  folder: "petardy",  nazwaFolderu: "Petardy" },
+  raca:     { etykieta: "EL.Receptura.rodzaj.raca",     folder: "race",     nazwaFolderu: "Race" },
+  inne:     { etykieta: "EL.Receptura.rodzaj.inne",     folder: "inne",     nazwaFolderu: "Inne" }
+};
+
 /** Ikony nowych przedmiotów tworzonych z karty (pliki z rdzenia Foundry). */
 export const IKONY_PRZEDMIOTOW = {
   zaklecie: "icons/magic/symbols/rune-sigil-green-purple.webp",
