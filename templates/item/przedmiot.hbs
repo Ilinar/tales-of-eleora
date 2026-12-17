@@ -87,6 +87,16 @@
     {{/each}}
     {{/if}}
 
+    {{#if typ_zaklecie}}
+    <div class="siatka-pol">
+      <label class="pelny">{{localize "EL.Zaklecie.typMagii"}} <input type="text" name="system.typMagii" value="{{s.typMagii}}" placeholder="{{localize 'EL.Zaklecie.typMagiiPodpowiedz'}}"></label>
+      <label>{{localize "EL.Zaklecie.poziom"}} <input type="number" name="system.poziom" value="{{s.poziom}}" min="0"></label>
+      <label>{{localize "EL.Test.trudnosc"}} <input type="number" name="system.trudnosc" value="{{s.trudnosc}}" min="0"></label>
+      <label data-tooltip="EL.Zaklecie.wzmocnieniaOpis">{{localize "EL.Zaklecie.wzmocnienia"}} <input type="number" name="system.wzmocnienia" value="{{s.wzmocnienia}}" min="0"></label>
+      <label data-tooltip="EL.Zaklecie.modOpis">{{localize "EL.Zaklecie.mod"}} <input type="number" name="system.mod" value="{{s.mod}}"></label>
+    </div>
+    {{/if}}
+
     {{#if typ_archetyp}}
     <div class="siatka-pol">
       <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>

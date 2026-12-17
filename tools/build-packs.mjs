@@ -13,7 +13,9 @@ import yaml from "js-yaml";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
 import { markdown, podzielPoziomy } from "./markdown.mjs";
 import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
-import { ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW } from "../module/config.mjs";
+import {
+  ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW
+} from "../module/config.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TRESC = path.join(KORZEN, "content");
@@ -31,7 +33,7 @@ const SYSTEM = JSON.parse(fs.readFileSync(path.join(KORZEN, "system.json"), "utf
 /** Folder w content/ → nazwa pakietu z system.json. */
 const PAKIET_FOLDERU = {
   bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", atuty: "atuty", zasady: "zasady", bestiariusz: "bestiariusz",
-  archetypy: "archetypy", plemiona: "plemiona", stany: "plemiona"
+  archetypy: "archetypy", plemiona: "plemiona", stany: "plemiona", zaklecia: "zaklecia"
 };
 /** Foldery w kompendium dla całych folderów treści (podfoldery archetypów dostają folder automatycznie). */
 const FOLDER_W_KOMPENDIUM = { plemiona: "Plemiona", stany: "Stany" };
@@ -59,6 +61,7 @@ const POLA = {
   typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst },
   plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" } },
   stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" } },
+  zaklecie: { typMagii: tekst, poziom: liczba, trudnosc: liczba, wzmocnienia: liczba, mod: liczba },
   dziennik: {},
   bestia: {} // pola bestii sprawdza dokumentBestii() niżej
 };
@@ -300,7 +303,7 @@ function dokument(plik, { naglowek, opis }) {
   for (const [k, def] of Object.entries(POLA[typ])) {
     if (def.wymagane && !system[k]) throw new Error(`brak pola „${k}”`);
   }
-  return { _id, _key: `!items!${_id}`, name: nazwa, type: typ, img: img ?? "icons/svg/item-bag.svg", system };
+  return { _id, _key: `!items!${_id}`, name: nazwa, type: typ, img: img ?? IKONY_PRZEDMIOTOW[typ] ?? "icons/svg/item-bag.svg", system };
 }
 
 /** Folder w kompendium (dokument Folder) o stałym identyfikatorze. */
@@ -366,6 +369,8 @@ async function main() {
     process.exit(1);
   }
 
+  // Każdy pakiet z system.json powstaje, także pusty (np. Zaklęcia, zanim autor doda treść).
+  for (const p of SYSTEM.packs) dokumenty[p.name] ??= [];
   fs.rmSync(ZRODLA, { recursive: true, force: true });
   for (const [pakiet, lista] of Object.entries(dokumenty)) {
     const dir = path.join(ZRODLA, pakiet);

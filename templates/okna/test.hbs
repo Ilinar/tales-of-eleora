@@ -13,6 +13,7 @@
   <div class="pola">
     <label>{{localize "EL.Test.dodatkoweKosci"}} <input type="number" name="dodatkowe" value="0" step="1"></label>
     {{#if wsparcie}}<label>{{localize "EL.Test.wsparcie"}} <input type="number" name="wsparcie" value="0" min="0" step="1"></label>{{/if}}
+    {{#if wzmocnienia}}<label data-tooltip="EL.Zaklecie.wzmocnieniaOpis">{{localize "EL.Zaklecie.wzmocnienia"}} <input type="number" name="wzmocnienia" value="{{wzmocnienia.wartosc}}" min="0" step="1"></label>{{/if}}
     {{#if trudnosc}}<label>{{localize "EL.Test.trudnosc"}} <input type="number" name="trudnosc" value="{{domyslnaTrudnosc}}" min="0" step="1"></label>{{/if}}
   </div>
   {{#if spor}}

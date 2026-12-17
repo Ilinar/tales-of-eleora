@@ -199,4 +199,46 @@
       </tbody>
     </table>
   </section>
+
+  <section class="ramka magia">
+    <h3>{{localize "EL.Magia.nazwa"}} <a class="dodaj" data-action="itemUtworz" data-typ="zaklecie" data-tooltip="EL.Zaklecie.nowe"><i class="fa-solid fa-plus"></i></a></h3>
+    <div class="mody-grup">
+      <div class="stat"><label>{{localize "EL.Magia.moc"}}</label><span class="wyliczone" data-tooltip="EL.Magia.mocOpis">{{s.magia.moc}}</span>
+        <input class="mod" type="number" name="system.magia.mocMod" value="{{s.magia.mocMod}}" data-tooltip="EL.Magia.mocMod"></div>
+      <div class="stat"><label>{{localize "EL.Magia.koncentracja"}}</label><span class="wyliczone" data-tooltip="EL.Magia.koncentracjaOpis">{{s.magia.koncentracja}}</span>
+        <input class="mod" type="number" name="system.magia.koncentracjaMod" value="{{s.magia.koncentracjaMod}}" data-tooltip="EL.Magia.koncentracjaMod"></div>
+      <button type="button" data-action="akcja" data-akcja="resetKoncentracji" data-tooltip="EL.Magia.resetOpis">{{localize "EL.Magia.reset"}}</button>
+    </div>
+    <details data-id="magia-ustawienia"><summary>{{localize "EL.Magia.ustawienia"}}</summary>
+      <div class="stat"><label>{{localize "EL.Magia.atrybut"}}</label><select name="system.magia.atrybut">{{selectOptions opcjeAtrybutowZBrakiem selected=s.magia.atrybut}}</select></div>
+      <div class="stat"><label>{{localize "EL.Magia.umiejetnosc"}}</label><select name="system.magia.umiejetnosc">{{selectOptions opcjeUmiejetnosciMagii selected=s.magia.umiejetnosc}}</select></div>
+      <h4>{{localize "EL.Magia.atrybutyDodatkowe"}}</h4>
+      {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.magia.atrybuty" lista=s.magia.atrybuty opcje=opcjeAtrybutow}}
+      <h4>{{localize "EL.Magia.bonusyMocy"}}</h4>
+      {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.magia.bonusyMocy" lista=s.magia.bonusyMocy}}
+      <div class="stat"><label>{{localize "EL.Magia.atrybutKoncentracji"}}</label><select name="system.magia.atrybutKoncentracji">{{selectOptions opcjeAtrybutowZBrakiem selected=s.magia.atrybutKoncentracji}}</select></div>
+      <h4>{{localize "EL.Magia.bonusyKoncentracji"}}</h4>
+      {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.magia.bonusyKoncentracji" lista=s.magia.bonusyKoncentracji}}
+      <h4>{{localize "EL.Magia.gesty"}}</h4>
+      {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.magia.gesty" lista=s.magia.gesty}}
+      <h4>{{localize "EL.Magia.adnotacje"}}</h4>
+      <textarea name="system.magia.adnotacje" rows="3" placeholder="{{localize 'EL.Magia.adnotacjeOpis'}}">{{s.magia.adnotacje}}</textarea>
+    </details>
+    {{#each zaklecia}}
+    <h4>{{nazwa}}</h4>
+    <ul class="lista-przedmiotow">
+      {{#each lista}}
+      <li class="draggable" data-item-id="{{id}}">
+        <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+        <span class="info">{{localize "EL.Zaklecie.poziom"}} {{system.poziom}} · {{localize "EL.Test.trudnosc"}} {{system.trudnosc}}{{#if system.wzmocnienia}} · {{localize "EL.Zaklecie.wzmocnienia"}} {{system.wzmocnienia}}{{/if}}</span>
+        <a class="rzut" data-action="rzutZaklecia" data-tooltip="EL.Zaklecie.rzut"><i class="fa-solid fa-dice-d6"></i></a>
+        <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+        <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+      </li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="wskazowka">{{localize "EL.Magia.brakZaklec"}}</p>
+    {{/each}}
+  </section>
 </section>

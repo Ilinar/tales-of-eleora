@@ -73,6 +73,16 @@ export class PostacData extends foundry.abstract.TypeDataModel {
         wlasciwosci: bonusy()
       }),
 
+      // Ustawienia Magii z Roll20. Zaklęcia to Itemy „zaklecie”; Moc i Koncentrację liczy rules/magia.mjs.
+      magia: new f.SchemaField({
+        atrybut: tekst("wola"), umiejetnosc: tekst(""), atrybuty: atrybutyBonusowe(),
+        bonusyMocy: bonusy(), mocMod: liczba(),
+        atrybutKoncentracji: tekst("wola"), bonusyKoncentracji: bonusy(),
+        koncentracjaMod: liczba(),               // spada o 1 przy Inkantacji, zeruje go „Zamknięcie formuły”
+        gesty: bonusy(), adnotacje: tekst()
+      }),
+      alchemia: new f.SchemaField({ mod: liczba() }),
+
       sakiewka: new f.SchemaField({ gryfy: liczba(), grosze: liczba() }),
       notatki: new f.SchemaField({ ekwipunek: tekst(), schowek: tekst(), bn: tekst() })
     };

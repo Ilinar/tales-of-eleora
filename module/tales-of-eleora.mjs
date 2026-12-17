@@ -4,7 +4,9 @@
  */
 import { SYSTEM_ID, STANY } from "./config.mjs";
 import { PostacData, BestiaData } from "./data/actor.mjs";
-import { BronData, PancerzData, TarczaData, PrzedmiotData, CechaData, ArchetypData, TypData, PlemieData, StanData } from "./data/items.mjs";
+import {
+  BronData, PancerzData, TarczaData, PrzedmiotData, CechaData, ArchetypData, TypData, PlemieData, StanData, ZaklecieData
+} from "./data/items.mjs";
 import { zarejestrujRozwoj } from "./postac/rozwoj.mjs";
 import { EleoraActor } from "./documents/actor.mjs";
 import { ArkuszPostaci } from "./apps/arkusz-postaci.mjs";
@@ -25,7 +27,7 @@ Hooks.once("init", () => {
   CONFIG.Actor.dataModels = { postac: PostacData, bn: PostacData, bestia: BestiaData };
   CONFIG.Item.dataModels = {
     bron: BronData, pancerz: PancerzData, tarcza: TarczaData, przedmiot: PrzedmiotData, cecha: CechaData,
-    archetyp: ArchetypData, typ: TypData, plemie: PlemieData, stan: StanData
+    archetyp: ArchetypData, typ: TypData, plemie: PlemieData, stan: StanData, zaklecie: ZaklecieData
   };
   CONFIG.Combat.documentClass = EleoraCombat;
   CONFIG.Actor.trackableAttributes = {

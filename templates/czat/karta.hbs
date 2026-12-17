@@ -37,6 +37,7 @@
     {{#if karta.heroizm}}<div class="dodatkowe">{{localize "EL.Karta.heroizmUzyty" ile=karta.heroizm sukcesy=karta.dodatkowe}}</div>{{/if}}
   </div>
 
+  {{#if karta.zaklecie}}<p class="zaklecie-info">{{localize "EL.Zaklecie.wzmocnienia"}}: {{karta.zaklecie.wzmocnienia}}{{#if karta.zaklecie.gesty}} · {{localize "EL.Magia.gesty"}}{{/if}}{{#if karta.zaklecie.zachowaj}} · {{localize "EL.Magia.zachowaj"}}{{/if}}</p>{{/if}}
   {{#if karta.opis}}<div class="opis-karty">{{{karta.opis}}}</div>{{/if}}
 
   <details class="zrodla">

@@ -1,7 +1,7 @@
 {
   "TYPES": {
     "Actor": { "postac": "Postać", "bn": "Bohater niezależny", "bestia": "Bestia" },
-    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan" }
+    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie" }
   },
   "EL": {
     "Brak": "Brak",
@@ -357,6 +357,44 @@
       "nazwa": "Odskok",
       "opis": "Odskok = Zwinność + modyfikator. Reakcja: rzut zużywa Reakcję. Shift: bez okna."
     },
+    "Magia": {
+      "nazwa": "Magia",
+      "moc": "Moc",
+      "mocOpis": "Moc = atrybut magii + umiejętność magii + atrybuty dodatkowe + bonusy Mocy + modyfikator + Koncentracja. To pula Inkantacji.",
+      "mocMod": "Modyfikator Mocy",
+      "bonusMocy": "Bonus do Mocy",
+      "koncentracja": "Koncentracja",
+      "koncentracjaOpis": "Koncentracja = atrybut Koncentracji (zwykle Wola) + bonusy + modyfikator. Każda Inkantacja odejmuje 1.",
+      "koncentracjaMod": "Modyfikator Koncentracji (każda Inkantacja odejmuje 1)",
+      "reset": "Zamknięcie formuły",
+      "resetOpis": "Zamknięcie formuły i reset Koncentracji: zeruje modyfikator Koncentracji.",
+      "ustawienia": "Ustawienia magii",
+      "atrybut": "Atrybut magii z archetypu",
+      "umiejetnosc": "Umiejętność dodawana do Mocy",
+      "atrybutyDodatkowe": "Atrybuty dodatkowe",
+      "bonusyMocy": "Bonusy do Mocy",
+      "atrybutKoncentracji": "Atrybut Koncentracji (zwykle Wola)",
+      "bonusyKoncentracji": "Bonusy do Koncentracji",
+      "gesty": "Gesty",
+      "gestyOpis": "kości z ustawień magii, zużywa Reakcję",
+      "zachowaj": "Zachowaj Koncentrację",
+      "zachowajOpis": "Inkantacja nie odejmuje Koncentracji",
+      "adnotacje": "Adnotacje do inkantacji",
+      "adnotacjeOpis": "Pokazywane na karcie każdej Inkantacji",
+      "bezTypu": "Zaklęcia",
+      "brakZaklec": "Brak zaklęć. Przeciągnij zaklęcie z kompendium „Zaklęcia” albo utwórz własne przyciskiem +."
+    },
+    "Zaklecie": {
+      "nowe": "Nowe zaklęcie",
+      "rzut": "Inkantacja: okno testu z Mocą i Trudnością. Shift: bez okna.",
+      "typMagii": "Typ magii",
+      "typMagiiPodpowiedz": "np. Arkana, Wiara, Dzika Magia (grupuje listę na karcie)",
+      "poziom": "Poziom",
+      "wzmocnienia": "Wzmocnienia",
+      "wzmocnieniaOpis": "Każde Wzmocnienie zwiększa Trudność o Poziom zaklęcia.",
+      "mod": "Modyfikator",
+      "modOpis": "Kości dodawane do Mocy przy tym zaklęciu"
+    },
     "Bieg": {
       "nazwa": "Bieg",
       "mod": "Modyfikator Biegu",
@@ -518,6 +556,7 @@
       "nieprzytomnyBezObrony": "{nazwa}: Nieprzytomność, atak trafia automatycznie.",
       "resetZdrowia": "{nazwa}: reset Zdrowia.",
       "resetModyfikatorow": "{nazwa}: reset modyfikatorów.",
+      "resetKoncentracji": "{nazwa}: zamknięcie formuły, Koncentracja wraca do pełnej wartości.",
       "zaskoczonyWTurze": "{nazwa} jest nieprzygotowany: w Turze Zaskoczenia nie działa i pozostaje Zaskoczony."
     },
     "Uwaga": {

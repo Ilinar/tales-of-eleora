@@ -61,11 +61,13 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
  * @returns {Promise<{message: ChatMessage, karta: object, ocena: object, wybor: object}|null>}
  */
 export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, szybki = false, rodzaj = "test", prog = 4,
-  trudnosc = true, minimum = 0, dodatki = {}, przedRzutem = null, dodatkoweRzuty = [], uwaga = "", spor = null }) {
+  trudnosc = true, domyslnaTrudnosc = 0, wzmocnienia = null, minimum = 0, dodatki = {}, przedRzutem = null,
+  dodatkoweRzuty = [], uwaga = "", spor = null }) {
   // Test sporny: tylko z okna (Shift+klik rzuca zwykły test), gdy są zaznaczone cele inne niż testujący.
   const cele = spor && !szybki ? celeSporu(aktor) : [];
   const opcjeSporu = cele.length ? { cele: cele.map(c => c.nazwa).join(", "), opcje: opcjeTestow(), domyslny: spor } : null;
-  const wybor = szybki ? bezOkna(wiersze) : await oknoTestu({ tytul, wiersze, trudnosc, uwaga, wsparcie: rodzaj !== "obrona", spor: opcjeSporu });
+  const wybor = szybki ? bezOkna(wiersze, domyslnaTrudnosc, wzmocnienia)
+    : await oknoTestu({ tytul, wiersze, trudnosc, domyslnaTrudnosc, wzmocnienia, uwaga, wsparcie: rodzaj !== "obrona", spor: opcjeSporu });
   if (!wybor) return null;
   if (wybor.spor) dodatki = { ...dodatki, spor: { test: wybor.spor, testNazwa: nazwaTestu(wybor.spor), inicjator: aktor.name, cele } };
   if (przedRzutem && (await przedRzutem(wybor)) === false) return null;

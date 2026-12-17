@@ -3,8 +3,10 @@
  * Każda zakładka to osobna część (PART); „Wszystko” pokazuje wszystkie naraz.
  */
 import {
-  SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU
+  SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU,
+  UMIEJETNOSCI_MAGII, IKONY_PRZEDMIOTOW
 } from "../config.mjs";
+import { rzutZaklecia } from "../walka/magia.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
 import { atakuj, rzutObrony } from "../walka/atak.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -30,6 +32,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       testAtrybutu: ArkuszPostaci.#testAtrybutu,
       testSpecjalny: ArkuszPostaci.#testSpecjalny,
       testStatystyki: ArkuszPostaci.#testStatystyki,
+      rzutZaklecia: ArkuszPostaci.#rzutZaklecia,
       atak: ArkuszPostaci.#atak,
       dodajWpis: ArkuszPostaci.#dodajWpis,
       usunWpis: ArkuszPostaci.#usunWpis,
@@ -98,6 +101,15 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       id, max: def.max, poziom: aktywne[id] ?? 0, nazwa: L(`EL.Stan.${id}.nazwa`), opis: L(`EL.Stan.${id}.opis`), ikona: def.ikona
     }));
 
+    // Zaklęcia pogrupowane według typu magii (jak osobne listy „Typ Magii” w Roll20).
+    const grupy = new Map();
+    for (const z of typ("zaklecie")) {
+      const nazwa = z.system.typMagii.trim() || L("EL.Magia.bezTypu");
+      if (!grupy.has(nazwa)) grupy.set(nazwa, []);
+      grupy.get(nazwa).push(z);
+    }
+    const zaklecia = [...grupy].map(([nazwa, lista]) => ({ nazwa, lista }));
+
     const plemie = typ("plemie")[0] ?? null;
     const stan = typ("stan")[0] ?? null;
     const archetypy = archetypyPostaci(aktor).map(w => this.#blokArchetypu(w));
@@ -111,7 +123,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       mg: game.user.isGM,
       umierajacy: !!aktor.umierajacy,
       edytowalny: this.isEditable,
-      atrybuty, bronie, cechy, przedmioty, stany,
+      atrybuty, bronie, cechy, przedmioty, stany, zaklecia,
+      opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },
       reakcjeAtutow: reakcjeAtutow(s.atuty ?? []),
       pancerze: typ("pancerz"), tarcze: typ("tarcza"),
       opcjeAtrybutow,
@@ -198,6 +211,11 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     return testStatystyki(this.document, el.dataset.klucz, { szybki: ev.shiftKey });
   }
 
+  static #rzutZaklecia(ev, el) {
+    const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
+    return item && rzutZaklecia(this.document, item, { szybki: ev.shiftKey });
+  }
+
   static #atak(ev, el) {
     const item = el.dataset.itemId ? this.document.items.get(el.dataset.itemId) : null;
     return atakuj(this.document, item, { szybki: ev.shiftKey });
@@ -221,12 +239,14 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #itemUtworz(ev, el) {
-    const { typ, rodzaj, miejsce } = el.dataset;
+    const { typ, rodzaj, miejsce, typMagii } = el.dataset;
     const system = {};
     if (rodzaj) system.rodzaj = rodzaj;
     if (miejsce) system.miejsce = miejsce;
+    if (typMagii) system.typMagii = typMagii;
     const [item] = await this.document.createEmbeddedDocuments("Item", [{
-      name: game.i18n.localize(`TYPES.Item.${typ}`), type: typ, system
+      name: game.i18n.localize(`TYPES.Item.${typ}`), type: typ, system,
+      ...(IKONY_PRZEDMIOTOW[typ] ? { img: IKONY_PRZEDMIOTOW[typ] } : {})
     }]);
     item?.sheet.render(true);
   }
@@ -297,6 +317,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       }
       case "rzutObrony": return rzutObrony(a, el.dataset.reakcja, { szybki: ev.shiftKey });
       case "tabelaRan": return a.sprawdzRane();
+      case "resetKoncentracji":
+        await a.update({ "system.magia.koncentracjaMod": 0 });
+        return naCzat(game.i18n.format("EL.Czat.resetKoncentracji", { nazwa: a.name }), { aktor: a });
       case "resetZdrowia":
         await a.update({ "system.zdrowie.fizyczne": 0, "system.zdrowie.obuchowe": 0, "system.zdrowie.magia": 0, "system.zatrucie.wartosc": 0 });
         return naCzat(game.i18n.format("EL.Czat.resetZdrowia", { nazwa: a.name }), { aktor: a });
@@ -306,6 +329,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         for (const k of ["obrona", "zaslona", "parowanie", "unik", "pancerz", "odpornosc", "hart", "zwinnosc", "odskok"]) zm[`system.${k}.mod`] = 0;
         zm["system.walka.modAtaku"] = 0;
         zm["system.walka.celowanie"] = 0;
+        zm["system.magia.mocMod"] = 0;
+        zm["system.magia.koncentracjaMod"] = 0;
         for (const k of Object.keys(ATRYBUTY)) zm[`system.atrybuty.${k}.mod`] = 0;
         await a.update(zm);
         await a.ustawStan("zmeczenie", 0);

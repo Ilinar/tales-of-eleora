@@ -89,6 +89,20 @@ export class CechaData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/**
+ * Zaklęcie (karta Roll20: wiersz listy czarów). `typMagii` grupuje listę na karcie (Arkana, Wiara…).
+ * Trudność Inkantacji = `trudnosc` + `poziom` × Wzmocnienia (rules/magia.mjs).
+ */
+export class ZaklecieData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), typMagii: tekst(),
+      poziom: liczba(1, { min: 0 }), trudnosc: liczba(1, { min: 0 }),
+      wzmocnienia: liczba(0, { min: 0 }), mod: liczba()
+    };
+  }
+}
+
 /** Poziom archetypu albo typu: nazwa zdolności i jej opis (HTML). */
 const poziomy = () => new f.ArrayField(new f.SchemaField({ nazwa: tekst(), opis: tekst() }), {
   initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "" }))

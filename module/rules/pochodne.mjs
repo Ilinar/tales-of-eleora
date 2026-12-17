@@ -5,6 +5,7 @@
 import { ATRYBUTY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { kosciInicjatywy } from "./inicjatywa.mjs";
 import { premieStatystyk, premieLimitow } from "./atuty.mjs";
+import { policzMagie, poziomAlchemii } from "./magia.mjs";
 
 const n = v => Number(v) || 0;
 const suma = lista => (lista ?? []).reduce((s, x) => s + n(typeof x === "object" ? x.wartosc : x), 0);
@@ -89,6 +90,11 @@ export function policzPochodne(s, p = {}) {
   s.zwinnosc.wartosc = pule.sila + pule.zrecznosc + n(s.zwinnosc.mod)
     + zAtrybutow(s.zwinnosc.atrybuty) + suma(s.zwinnosc.bonusy) + za("zwinnosc");
   s.odskok.wartosc = s.zwinnosc.wartosc + n(s.odskok.mod) + za("odskok");
+
+  // Magia (Moc, Koncentracja) i Poziom Alchemii.
+  policzMagie(s);
+  s.alchemia ??= {};
+  s.alchemia.poziom = poziomAlchemii(s);
 
   // Inicjatywa: tyle k6, ile wynosi Intuicja (bonus dochodzi do wyniku w formule).
   s.inicjatywa = { kosci: kosciInicjatywy(pule.intuicja) };

@@ -382,3 +382,34 @@ test("Hart i Zwinność liczą się bez pól na starych danych", () => {
   assert.equal(s.hart.wartosc, 4);
   assert.equal(s.odskok.wartosc, s.zwinnosc.wartosc);
 });
+
+import { policzMagie, trudnoscZaklecia, poziomAlchemii, efektOkrzyku } from "../module/rules/magia.mjs";
+
+test("Magia: Koncentracja i Moc jak w Roll20", () => {
+  const s = postac({ wola: 3, intelekt: 2, intuicja: 2 });
+  s.umiejetnosci = { arkana: { poziom: 2, bonus: 1 } };
+  s.magia = {
+    atrybut: "intelekt", umiejetnosc: "arkana", atrybuty: ["intuicja"], bonusyMocy: [{ nazwa: "kostur", wartosc: 1 }], mocMod: 0,
+    atrybutKoncentracji: "wola", bonusyKoncentracji: [{ nazwa: "", wartosc: 1 }], koncentracjaMod: -2, gesty: [], adnotacje: ""
+  };
+  policzPochodne(s);
+  assert.equal(s.magia.koncentracja, 3 + 1 - 2);
+  assert.equal(s.magia.moc, 2 + 3 + 2 + 1 + 0 + 2);
+});
+
+test("Magia: Trudność = Trudność + Poziom × Wzmocnienia", () => {
+  assert.equal(trudnoscZaklecia({ trudnosc: 2, poziom: 2 }, 0), 2);
+  assert.equal(trudnoscZaklecia({ trudnosc: 2, poziom: 2 }, 2), 6);
+  assert.equal(trudnoscZaklecia({ trudnosc: 1, poziom: 3 }, -1), 1);
+});
+
+test("Poziom Alchemii i efekt okrzyku", () => {
+  const s = postac({ intelekt: 3 });
+  s.atrybuty.intelekt.pula = 3;
+  s.umiejetnosci = { alchemia: { poziom: 2, bonus: 1 } };
+  s.alchemia = { mod: 1 };
+  assert.equal(poziomAlchemii(s), 7);
+  assert.equal(efektOkrzyku(7, 3), 2);
+  assert.equal(efektOkrzyku(2, 3), 0);
+  assert.equal(efektOkrzyku(5, 0), 0);
+});

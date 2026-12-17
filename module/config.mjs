@@ -144,6 +144,16 @@ export const STATYSTYKI_TESTU = {
   bieg:     { etykieta: "EL.Bieg.nazwa",     grupa: "fizyczny" }
 };
 
+/** Umiejętności dodawane do Mocy (lista „Umiejętność dodawana do mocy magicznej” z Roll20). */
+export const UMIEJETNOSCI_MAGII = ["arkana", "obrzadki", "empatia", "wystepy", "alchemia"];
+
+/** Ikony nowych przedmiotów tworzonych z karty (pliki z rdzenia Foundry). */
+export const IKONY_PRZEDMIOTOW = {
+  zaklecie: "icons/magic/symbols/rune-sigil-green-purple.webp",
+  okrzyk: "icons/magic/sonic/scream-wail-shout-teal.webp",
+  receptura: "icons/consumables/potions/bottle-bulb-corked-green.webp"
+};
+
 /** Rodzaje cech (Item „cecha”): sekcje Cechy i Zdolności z karty Roll20. */
 export const RODZAJE_CECH = {
   plemienna:  "EL.Cecha.plemienna",
