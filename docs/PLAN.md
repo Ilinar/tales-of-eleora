@@ -370,6 +370,18 @@ Przeciwnik trafia na listę tylko przez zaznaczenie żetonu + Celuj albo przeci�
 **Założenia:** przy ataku na kilka celów premię liczy pierwszy cel (pula jest jedna). Zwiadowca („sojusznicy mają
 jedno Celowanie na Oznaczonym”) i Łowca („dowolnie wielu Oznaczonych”) nie są zautomatyzowane: ręcznie na liście.
 
+## Przeładowanie i zacięcie broni
+
+**Decyzje użytkownika:** broń śledzi stan naładowania (śledzi, nie blokuje). Nowa broń jest nienaładowana. Gracz
+ustawia stan klikiem na znaczku w ramce Ataki bez kosztu. Nienaładowana broń ma przycisk „Naładuj” zamiast „Atak”.
+
+**Jak działa:** pola broni `przeladowanie` (akcje), `naladowanie`, `zacieta`, `progZaciecia` (0 = 3), pochodne
+`ladowanie`; logika z testami w `module/rules/bron.mjs`. Strzał rozładowuje, palna zacina się poniżej progu.
+Zacięcie wymaga dodatkowego, pełnego Przeładowania (2×N akcji): tak czytamy „potrzebne dodatkowe przeładowanie”,
+bo zdolność Harcownika „Oczyszczenie” (wystarczy jedna akcja) ma sens tylko przy dłuższym oczyszczaniu; do
+potwierdzenia z autorem. Kość Heroizmu, która podniesie wynik strzału do progu, zdejmuje zacięcie. Bestie nie
+śledzą ładowania. Zdolności archetypów zmieniające ładowanie: etap 7.
+
 ## Weryfikacja (etap 1)
 
 - **Offline**:

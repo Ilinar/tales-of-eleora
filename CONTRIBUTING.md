@@ -67,7 +67,9 @@ Najprościej skopiować podobny istniejący plik i zmienić wartości.
 `kategoria` (lekka, ciezka, dystansowa), `umiejetnosc` (bronLekka, bronCiezka, walkaWrecz albo pusto = sam atrybut),
 `atrybut` (sila, zrecznosc…), `obrazenia` (liczba), `typObrazen` (fizyczne, obuchowe, podpalenie, krwawienie, zatrucie),
 `drugiTyp` i `drugieObrazenia` (opcjonalnie), `rodzaje` (lista w nawiasach, np. `["kolna", "sieczna"]`), `zasieg`,
-`amunicja`, `modStaly`, `progStanu`, `reakcje` (tekst), `cena`, `ciezar`, `improwizowana` (true/false).
+`amunicja`, `przeladowanie` (ile akcji trwa Przeładowanie; pomiń przy broni, której się nie ładuje), `progZaciecia`
+(broń palna; pomiń, gdy próg to 3), `modStaly`,
+`progStanu`, `reakcje` (tekst), `cena`, `ciezar`, `improwizowana` (true/false).
 
 Działanie rodzajów broni (opcjonalnie, domyślnie jak w zasadach):
 - `progStanu`: od ilu zadanych obrażeń Sieczna/Obuchowa wywołuje stan (domyślnie 4, np. Nahajka 5);
@@ -109,7 +111,7 @@ przeciw Hartowi celu.
 ### Akcja (`akcja`)
 `koszt` jak w nawiasie zdolności (patrz niżej, np. `akcja Ruchu`, `reakcja Dobycia`), opcjonalnie `wywolanie`:
 wbudowane działanie po kliknięciu (`atak`, `przygotowanie`, `zaslona`, `celowanie`, `unik`, `parowanie`,
-`odskok`, `bieg`). Bez `wywolanie` akcja zużywa koszt i pokazuje opis w czacie.
+`odskok`, `bieg`, `przeladowanie`). Bez `wywolanie` akcja zużywa koszt i pokazuje opis w czacie.
 
 ## Zdolności z kosztem: lista akcji i reakcji
 

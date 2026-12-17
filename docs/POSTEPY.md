@@ -291,6 +291,26 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
   **Przypięte** na górze listy. Ponowne kliknięcie gwiazdki ją odpina. Przypięte widać przy każdym filtrze i nie
   powtarzają się niżej. Akcja z usuniętego przedmiotu po prostu znika z Przypiętych.
 
+### Przeładowanie i zacięcie broni (jeszcze nie sprawdzone w Foundry)
+- Broń dystansowa ma w oknie broni pole **Przeładowanie (akcje)**: ile akcji trwa ładowanie (muszkiet, kusza, łuk
+  długi 2; łuk krótki i proca 1). Broń z kompendium ma je wpisane. **Broń dodaną wcześniej do postaci trzeba
+  przeciągnąć z kompendium jeszcze raz albo wpisać liczbę ręcznie.**
+- Nowa broń jest **nienaładowana**. W ramce Ataki przy nazwie broni widać jej stan: „0/2”, „1/2” albo
+  „naładowana”. Kliknięcie w ten znaczek dodaje jedną akcję ładowania, a prawy klik ją cofa. W ten sposób ustawia
+  się stan przed walką, bez wydawania Akcji.
+- Gdy broń nie jest naładowana, zamiast przycisku **Atak** jest **Naładuj (1/2)**. Kliknięcie zabiera Akcję
+  i pisze w czacie postęp ładowania. To samo robi Przeładowanie z listy akcji. **Szybkie Przeładowanie** łuków
+  ładuje za Reakcję.
+- Strzał rozładowuje broń. Atak z nienaładowanej broni (np. z listy akcji) jest możliwy, ale karta w czacie
+  pisze, że broń nie była naładowana.
+- **Zacięcie:** strzał z broni palnej z mniej niż 3 sukcesami zacina broń (Samoróbka: mniej niż 4). Znaczek
+  robi się czerwony („Zacięta 0/4” przy muszkiecie), bo zasady wymagają dodatkowego Przeładowania, czyli dwa razy
+  więcej akcji. Po pełnym naładowaniu broń jest czysta. Jeśli Kość Heroizmu podniesie wynik tego strzału do
+  3 sukcesów, karta sama zdejmuje zacięcie.
+- Zdolności archetypów, które zmieniają ładowanie (Harcownik, Łowca, Stalomiot, Strzelec Wyborowy…), nie działają
+  same. Na razie stan ustawia się klikiem na znaczku.
+- Karta bestii nie śledzi ładowania. Przy broni palnej bestii czat tylko ostrzega o zacięciu.
+
 ## Co sprawdzić na pierwszej sesji
 
 Automat przeszedł całą tę listę w Foundry v14. Na sesji sprawdźcie, czy działa to tak samo u was i czy wyniki

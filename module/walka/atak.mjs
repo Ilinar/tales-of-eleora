@@ -11,7 +11,7 @@ import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow 
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku } from "../rules/celowanie.mjs";
-import { karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ } from "../rules/bron.mjs";
+import { karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
 const atakBestii = (aktor, item) => !item && aktor.type === "bestia";
@@ -40,7 +40,9 @@ function daneBroni(item, aktor) {
     obrazenia: s.obrazenia, typ: s.typ, drugiTyp: s.drugiTyp, drugieObrazenia: s.drugieObrazenia,
     rodzaje: [...s.rodzaje], penetracja: s.penetracja, progStanu: s.progStanu, bezParowania: s.bezParowania,
     poziomStanu: s.poziomStanu, nadwyzka: s.nadwyzkaPenetracji,
-    zaciecie: s.rodzaje.includes("palna") ? RODZAJE_BRONI.palna.zaciecie : 0,
+    zaciecie: s.rodzaje.includes("palna") ? (s.progZaciecia || RODZAJE_BRONI.palna.zaciecie) : 0,
+    // Karta śledzi naładowanie i zacięcie tylko broni z Przeładowaniem u postaci (karta bestii go nie pokazuje).
+    sledziLadowanie: s.przeladowanie > 0 && aktor?.type !== "bestia",
     umiejetnosc: s.umiejetnosc, atrybut: s.atrybut
   };
 }
@@ -198,7 +200,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
       }
     },
     dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), atak: { bron, efekty, cele, miejsce: miejsce.total,
-      amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null } },
+      amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null,
+      nienaladowana: !!bron.sledziLadowanie && !item.system.ladowanie.naladowana } },
     dodatkoweRzuty: [miejsce]
   });
   if (!wynik) return null;
@@ -212,7 +215,12 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   if (celePo !== cele0) zmiany["system.walka.cele"] = celePo;
   if (aktor.system.walka.poteznyAtak) zmiany["system.walka.poteznyAtak"] = 0;
   await aktor.update(zmiany);
-  if (item && item.system.amunicja > 0) await item.update({ "system.amunicja": item.system.amunicja - 1 });
+  // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach.
+  const zmianyBroni = {};
+  if (item && item.system.amunicja > 0) zmianyBroni["system.amunicja"] = item.system.amunicja - 1;
+  const strzal = bron.sledziLadowanie ? poStrzale(item.system, wynik.ocena.sukcesy, bron.zaciecie) : null;
+  if (strzal) Object.assign(zmianyBroni, { "system.naladowanie": strzal.naladowanie, "system.zacieta": strzal.zacieta });
+  if (item && Object.keys(zmianyBroni).length) await item.update(zmianyBroni);
   // Broń improwizowana rozpada się po 3 atakach (śledzi, nie usuwa: decyduje gracz albo MG).
   if (item?.system.improwizowana) {
     const ataki = (item.system.ataki ?? 0) + 1;
@@ -220,6 +228,30 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
     if (ataki >= ATAKI_IMPROWIZOWANEJ) await naCzat(game.i18n.format("EL.Czat.improwizowanaRozpad", { bron: item.name }), { aktor });
   }
   return wynik;
+}
+
+/* ---------- Przeładowanie ---------- */
+
+/**
+ * Jedna akcja ładowania broni dystansowej: +1 do naładowania, zużyty koszt (śledzi, nie blokuje), karta w czacie.
+ * @param {Actor} aktor
+ * @param {Item} item                     broń z `przeladowanie` > 0
+ * @param {object} [o]
+ * @param {"akcja"|"reakcja"|"darmowa"} [o.koszt]  Szybkie Przeładowanie łuków: reakcja
+ */
+export async function przeladuj(aktor, item, { koszt = "akcja" } = {}) {
+  const przed = item.system.ladowanie;
+  const zmiana = poPrzeladowaniu(item.system, 1);
+  await item.update({ "system.naladowanie": zmiana.naladowanie, "system.zacieta": zmiana.zacieta });
+  if (koszt === "akcja") await aktor.uzyjAkcji();
+  else if (koszt === "reakcja") await aktor.uzyjReakcji();
+  const po = item.system.ladowanie;
+  const L = k => game.i18n.localize(k);
+  const stan = !po.naladowana ? game.i18n.format("EL.Bron.postepLadowania", { ile: po.ile, potrzeba: po.potrzeba })
+    : L(przed.zacieta ? "EL.Bron.oczyszczona" : "EL.Bron.gotowa");
+  const e = foundry.utils.escapeHTML;
+  return naCzat(`<h3>${e(game.i18n.format("EL.Bron.przeladowanieKarta", { bron: item.name }))}</h3>`
+    + `<p><em>${L(`EL.Zdolnosc.rodzaj.${koszt}`)}</em></p><p>${e(stan)}</p>`, { aktor });
 }
 
 /* ---------- Obrona ---------- */

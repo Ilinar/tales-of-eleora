@@ -10,6 +10,7 @@ typObrazen: "obuchowe"
 rodzaje: ["dystansowa", "obuchowa"]
 progStanu: 5
 zasieg: "20"
+przeladowanie: 1
 cena: "10 g"
 reakcje: "Potężny Cios: Następny atak w tej turze zadaje dodatkowe obrażenia równe połowie Siły (zaokrąglone w górę)."
 ---

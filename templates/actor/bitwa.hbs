@@ -31,12 +31,13 @@
           {{#each bronieZalozone}}
           <tr class="draggable" data-item-id="{{item.id}}">
             <td><img src="{{item.img}}" alt=""></td>
-            <td><a class="nazwa" data-action="itemEdytuj">{{item.name}}</a></td>
+            <td><a class="nazwa" data-action="itemEdytuj">{{item.name}}</a>
+              {{#with item.system.ladowanie}}{{#if laduje}}<a class="ladowanie{{#if zacieta}} zacieta{{/if}}{{#if naladowana}} gotowa{{/if}}" data-action="ladowanie" data-item-id="{{../item.id}}" data-tooltip="EL.Bron.stanLadowania">{{#if zacieta}}{{localize "EL.Bron.zacieta"}} {{/if}}{{#if naladowana}}{{localize "EL.Bron.naladowana"}}{{else}}{{ile}}/{{potrzeba}}{{/if}}</a>{{/if}}{{/with}}</td>
             <td>{{pula}}k</td>
             <td>{{obrazeniaTekst}}</td>
             <td>{{item.system.zasieg}}</td>
             <td>{{#if item.system.amunicja}}{{item.system.amunicja}}{{/if}}</td>
-            <td><button type="button" class="rzut" data-action="atak" data-item-id="{{item.id}}"><i class="fa-solid fa-dice-d6"></i> {{localize "EL.Atak.tytul"}}</button></td>
+            <td>{{#if item.system.ladowanie.naladowana}}<button type="button" class="rzut" data-action="atak" data-item-id="{{item.id}}"><i class="fa-solid fa-dice-d6"></i> {{localize "EL.Atak.tytul"}}</button>{{else}}<button type="button" class="rzut" data-action="naladuj" data-item-id="{{item.id}}"><i class="fa-solid fa-rotate"></i> {{localize "EL.Bron.naladuj"}} ({{item.system.ladowanie.ile}}/{{item.system.ladowanie.potrzeba}})</button>{{/if}}</td>
           </tr>
           {{/each}}
           <tr>

@@ -6,7 +6,7 @@
 import { SYSTEM_ID } from "../config.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { toAtak } from "../rules/zdolnosci.mjs";
-import { atakuj, rzutObrony } from "./atak.mjs";
+import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
 import { testStatystyki } from "./testy.mjs";
 import { rzutZaklecia, rzutOkrzyku } from "./magia.mjs";
 
@@ -32,11 +32,11 @@ export function etykietaZrodla(z) {
 }
 
 /** Okno wyboru: Akcja czy Reakcja (koszt „akcja lub reakcja”) i broń ataku (gdy jest kilka). */
-async function zapytaj(z, { wyborRodzaju, bronie }) {
+async function zapytaj(z, { wyborRodzaju, bronie, bezBroni = true }) {
   const L = k => game.i18n.localize(k);
   const e = foundry.utils.escapeHTML;
   const select = bronie
-    ? `<label>${L("EL.Zdolnosc.bron")} <select name="bron">${bronie.map(b => `<option value="${b.id}">${e(b.name)}</option>`).join("")}<option value="">${L("EL.Bron.bezBroni")}</option></select></label>`
+    ? `<label>${L("EL.Zdolnosc.bron")} <select name="bron">${bronie.map(b => `<option value="${b.id}">${e(b.name)}</option>`).join("")}${bezBroni ? `<option value="">${L("EL.Bron.bezBroni")}</option>` : ""}</select></label>`
     : "";
   const tekst = wyborRodzaju ? `<p>${game.i18n.format("EL.Zdolnosc.pytanie", { nazwa: e(z.nazwa) })}</p>` : "";
   const odczytaj = rodzaj => (ev, przycisk) => ({ rodzaj, bronId: przycisk.form?.elements.bron?.value ?? null });
@@ -47,6 +47,26 @@ async function zapytaj(z, { wyborRodzaju, bronie }) {
   return foundry.applications.api.DialogV2.wait({
     window: { title: z.nazwa }, content: `${tekst}${select}`, buttons, rejectClose: false
   });
+}
+
+/**
+ * Przeładowanie z listy: broń zdolności (Szybkie Przeładowanie łuku) albo wybór spośród broni w ręku, które
+ * czekają na ładowanie. Gdy żadna nie czeka, tylko komunikat, bez kosztu.
+ */
+async function przeladujZListy(aktor, z, item, { szybki }) {
+  const czeka = i => i.type === "bron" && i.system.ladowanie.laduje && !i.system.ladowanie.naladowana;
+  const bronie = item?.type === "bron" ? [item].filter(czeka)
+    : aktor.items.filter(i => czeka(i) && i.system.zalozona);
+  if (!bronie.length) return ui.notifications.info(game.i18n.localize("EL.Uwaga.nicDoPrzeladowania"));
+  let rodzaj = z.koszt.rodzaj === "wybor" ? "akcja" : z.koszt.rodzaj;
+  let bron = bronie[0];
+  if (!szybki && (z.koszt.rodzaj === "wybor" || bronie.length > 1)) {
+    const odp = await zapytaj(z, { wyborRodzaju: z.koszt.rodzaj === "wybor", bronie: bronie.length > 1 ? bronie : null, bezBroni: false });
+    if (!odp) return null;
+    rodzaj = odp.rodzaj;
+    if (odp.bronId) bron = aktor.items.get(odp.bronId) ?? bron;
+  }
+  return przeladuj(aktor, bron, { koszt: rodzaj });
 }
 
 /** Karta czatu zdolności: nazwa, koszt, źródło, opis. */
@@ -69,6 +89,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   const item = z.itemId ? aktor.items.get(z.itemId) : null;
   if (z.uzycie === "okrzyk") return item && rzutOkrzyku(aktor, item, { szybki });
   if (z.uzycie === "zaklecie") return item && rzutZaklecia(aktor, item, { szybki });
+
+  if (z.wywolanie === "przeladowanie") return przeladujZListy(aktor, z, item, { szybki });
 
   const atak = toAtak(z);
   // Zdolność broni atakuje tą bronią; inaczej wybór spośród założonych broni postaci.

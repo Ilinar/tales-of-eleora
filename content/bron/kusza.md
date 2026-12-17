@@ -9,6 +9,7 @@ obrazenia: 3
 typObrazen: "fizyczne"
 rodzaje: ["dwureczna", "dystansowa", "kolna"]
 zasieg: "50"
+przeladowanie: 2
 cena: "5 G"
 reakcje: "Precyzja: Reakcja Celowania: wybierz przeciwnika – następny atak penetruje 1 pkt Pancerza oprócz bonusu z Celowania."
 ---

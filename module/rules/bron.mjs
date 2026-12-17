@@ -34,3 +34,40 @@ export function zamianyUmiejetnosci(um, rodzaje = [], poziomy = {}) {
   }
   return w;
 }
+
+/**
+ * Ładowanie broni dystansowej (Przeładowanie: N akcji). Zacięta broń palna potrzebuje dodatkowego, pełnego
+ * Przeładowania (zasady: „potrzebne dodatkowe przeładowanie”), czyli 2×N akcji.
+ * @param {{przeladowanie?: number, naladowanie?: number, zacieta?: boolean}} s  pola broni
+ * @returns {{laduje: boolean, potrzeba: number, ile: number, naladowana: boolean, zacieta: boolean}}
+ *   `laduje` = broń w ogóle wymaga ładowania; `ile`/`potrzeba` = wykonane/potrzebne akcje ładowania
+ */
+export function stanLadowania({ przeladowanie = 0, naladowanie = 0, zacieta = false } = {}) {
+  const laduje = przeladowanie > 0;
+  const zablokowana = laduje && !!zacieta;
+  const potrzeba = laduje ? przeladowanie * (zablokowana ? 2 : 1) : 0;
+  const ile = Math.max(0, Math.min(naladowanie, potrzeba));
+  return { laduje, potrzeba, ile, naladowana: ile >= potrzeba, zacieta: zablokowana };
+}
+
+/**
+ * Pola broni po strzale: broń ładowana się rozładowuje, palna zacina się przy mniej niż `progZaciecia` sukcesach.
+ * Strzał z zaciętej broni (karta nie blokuje) zacięcia nie zdejmuje.
+ * @returns {{naladowanie: number, zacieta: boolean}|null}  null = broń bez ładowania (nic się nie zmienia)
+ */
+export function poStrzale(s, sukcesy, progZaciecia = 0) {
+  if (!stanLadowania(s).laduje) return null;
+  return { naladowanie: 0, zacieta: !!s.zacieta || (progZaciecia > 0 && sukcesy < progZaciecia) };
+}
+
+/**
+ * Pola broni po akcji ładowania (`zmiana` = +1) albo ręcznej poprawce na karcie (−1). Pełne naładowanie
+ * zaciętej broni ją oczyszcza (zostaje naładowana, bez zacięcia).
+ * @returns {{naladowanie: number, zacieta: boolean}}
+ */
+export function poPrzeladowaniu(s, zmiana = 1) {
+  const st = stanLadowania(s);
+  const ile = Math.max(0, Math.min(st.potrzeba, st.ile + zmiana));
+  if (st.zacieta && ile >= st.potrzeba) return { naladowanie: s.przeladowanie, zacieta: false };
+  return { naladowanie: ile, zacieta: st.zacieta };
+}

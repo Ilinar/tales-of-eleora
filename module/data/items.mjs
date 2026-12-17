@@ -1,5 +1,6 @@
 /** Modele danych przedmiotów: broń, pancerz, tarcza, przedmiot, cecha. */
 import { penetracjaBroni } from "../rules/obrazenia.mjs";
+import { stanLadowania } from "../rules/bron.mjs";
 import { RODZAJE_BRONI } from "../config.mjs";
 
 const f = foundry.data.fields;
@@ -29,6 +30,10 @@ export class BronData extends foundry.abstract.TypeDataModel {
       nadwyzkaPenetracji: liczba(0, { min: 0 }), // obrażenia za każdy punkt przebicia ponad Pancerz celu (0 = brak)
       zasieg: tekst("1"),
       amunicja: liczba(0, { min: 0 }),          // 0 = broń bez amunicji
+      przeladowanie: liczba(0, { min: 0 }),     // ile akcji trwa Przeładowanie (0 = broń się nie ładuje)
+      naladowanie: liczba(0, { min: 0 }),       // ile akcji ładowania już wykonano (nowa broń: 0, nienaładowana)
+      zacieta: new f.BooleanField({ initial: false }),  // broń palna zacięta: potrzebne dodatkowe Przeładowanie
+      progZaciecia: liczba(0, { min: 0 }),      // Palna zacina się poniżej tylu sukcesów (0 = 3, jak w zasadach)
       modStaly: liczba(),
       modyfikatory: new f.ArrayField(new f.SchemaField({ nazwa: tekst(), wartosc: liczba() })),
       reakcje: tekst(),                         // opis reakcji broni (Potężny Atak, Precyzja…)
@@ -41,6 +46,7 @@ export class BronData extends foundry.abstract.TypeDataModel {
   prepareDerivedData() {
     this.penetracja = Math.max(0, penetracjaBroni(this.rodzaje, this.penetracjaMod));
     this.bezParowania = this.rodzaje.some(r => RODZAJE_BRONI[r]?.bezParowania);
+    this.ladowanie = stanLadowania(this);
   }
 }
 

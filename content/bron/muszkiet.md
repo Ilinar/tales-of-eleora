@@ -9,6 +9,7 @@ obrazenia: 5
 typObrazen: "fizyczne"
 rodzaje: ["dwureczna", "dystansowa", "palna"]
 zasieg: "70"
+przeladowanie: 2
 cena: "10 G"
 reakcje: "Więcej Prochu: W odpowiedzi na Przeładowanie zwiększa obrażenia następnego strzału o 2."
 ---

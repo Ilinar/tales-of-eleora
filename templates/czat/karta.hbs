@@ -82,7 +82,8 @@
       {{#if atak.penetracja}} · {{localize "EL.Karta.penetracja"}} {{atak.penetracja}}{{/if}}</p>
     {{#if atak.rodzajeNazwy}}<p class="rodzaje">{{atak.rodzajeNazwy}}</p>{{/if}}
     {{#if atak.miejsceNazwa}}<p>{{localize "EL.Karta.miejsce"}}: <strong>{{atak.miejsce}} · {{atak.miejsceNazwa}}</strong></p>{{/if}}
-    {{#if atak.zaciecie}}<p class="ostrzezenie">{{localize "EL.Karta.zaciecie"}}</p>{{/if}}
+    {{#if atak.nienaladowana}}<p class="ostrzezenie">{{localize "EL.Karta.nienaladowana"}}</p>{{/if}}
+    {{#if atak.zaciecie}}<p class="ostrzezenie">{{localize (ifThen atak.zaciecieSledzone "EL.Karta.zaciecie" "EL.Karta.zaciecieBezSledzenia")}}</p>{{/if}}
     {{#if atak.amunicja}}<p>{{localize "EL.Karta.amunicja"}}: {{atak.amunicja}}</p>{{/if}}
   </div>
 

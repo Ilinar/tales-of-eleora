@@ -104,6 +104,7 @@ function kontekst(karta) {
       typNazwa: game.i18n.localize(`EL.Obrazenia.${typAtaku(karta)}`),
       rodzajeNazwy: b.rodzaje.map(r => game.i18n.localize(`EL.Rodzaj.${r}`)).join(", "),
       zaciecie: b.zaciecie && ocena.sukcesy < b.zaciecie,
+      zaciecieSledzone: !!b.sledziLadowanie,
       // Header penetration: weapon + attack window (Precyzja, talents), same as in damage.
       penetracja: (b.penetracja ?? 0) + (karta.atak.efekty?.premiaPenetracji ?? 0),
       cele: karta.atak.cele.map((cel, i) => {
@@ -195,8 +196,22 @@ async function wykonajOperacje({ wiadomosc, op }) {
   if (!message) return;
   const karta = kartaZWiadomosci(message);
   if (!karta || !OPERACJE[op.typ]) return;
+  const sukcesyPrzed = ocenKarte(karta).sukcesy;
   OPERACJE[op.typ](karta, op);
   await message.update({ content: await renderujKarte(karta), [`flags.${SYSTEM_ID}.karta`]: karta });
+  if (op.typ === "heroizm") await odblokujZaciecie(karta, sukcesyPrzed);
+}
+
+/**
+ * Kość Heroizmu po strzale podniosła sukcesy z poniżej progu zacięcia do progu: ten strzał jednak nie zaciął broni.
+ * Tylko karta, która przekroczyła próg (inna karta nie zdejmie zacięcia z późniejszego strzału).
+ * Działa u właściciela wiadomości albo u MG.
+ */
+async function odblokujZaciecie(karta, sukcesyPrzed) {
+  const b = karta.atak?.bron;
+  if (!b?.zaciecie || !b.id || sukcesyPrzed >= b.zaciecie || ocenKarte(karta).sukcesy < b.zaciecie) return;
+  const item = (await fromUuid(karta.aktor))?.items.get(b.id);
+  if (item?.isOwner && item.system.zacieta) await item.update({ "system.zacieta": false });
 }
 
 /** Zmień kartę: lokalnie, jeśli użytkownik jest właścicielem wiadomości, inaczej przez MG. */

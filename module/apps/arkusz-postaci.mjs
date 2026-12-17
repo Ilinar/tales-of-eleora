@@ -8,7 +8,8 @@ import {
 } from "../config.mjs";
 import { rzutZaklecia, rzutOkrzyku } from "../walka/magia.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
-import { atakuj, rzutObrony } from "../walka/atak.mjs";
+import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
+import { poPrzeladowaniu } from "../rules/bron.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
@@ -54,6 +55,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       rzutZaklecia: ArkuszPostaci.#rzutZaklecia,
       rzutOkrzyku: ArkuszPostaci.#rzutOkrzyku,
       atak: ArkuszPostaci.#atak,
+      naladuj: ArkuszPostaci.#naladuj,
+      ladowanie: ArkuszPostaci.#ladowanie,
       dodajWpis: ArkuszPostaci.#dodajWpis,
       usunWpis: ArkuszPostaci.#usunWpis,
       itemUtworz: ArkuszPostaci.#itemUtworz,
@@ -301,6 +304,13 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       this.filtrZdolnosci = ev.target.value;
       this.render();
     });
+    // Znaczek ładowania broni: prawy klik cofa jedną akcję ładowania.
+    for (const el of this.element.querySelectorAll("[data-action='ladowanie']")) {
+      el.addEventListener("contextmenu", ev => {
+        ev.preventDefault();
+        ArkuszPostaci.#ladowanie.call(this, ev, el, -1);
+      });
+    }
     // Przeciąganie przedmiotów z karty.
     for (const li of this.element.querySelectorAll("[data-item-id].draggable")) {
       li.setAttribute("draggable", "true");
@@ -343,6 +353,24 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   static #atak(ev, el) {
     const item = el.dataset.itemId ? this.document.items.get(el.dataset.itemId) : null;
     return atakuj(this.document, item, { szybki: ev.shiftKey });
+  }
+
+  /** Przycisk „Naładuj” w wierszu broni: akcja Przeładowania (zużywa Akcję, karta w czacie). */
+  static #naladuj(ev, el) {
+    const item = this.document.items.get(el.dataset.itemId);
+    return item && przeladuj(this.document, item);
+  }
+
+  /**
+   * Znaczek stanu ładowania: ręczne ustawienie bez kosztu. Lewy klik +1 (naładowana wraca do 0), prawy klik −1
+   * (podpięty w _onRender).
+   */
+  static async #ladowanie(ev, el, zmiana = 1) {
+    const item = this.document.items.get(el.dataset.itemId);
+    if (!item) return;
+    const s = item.system;
+    const nowe = zmiana > 0 && s.ladowanie.naladowana ? { naladowanie: 0, zacieta: false } : poPrzeladowaniu(s, zmiana);
+    return item.update({ "system.naladowanie": nowe.naladowanie, "system.zacieta": nowe.zacieta });
   }
 
   /** Dodaj wpis do listy (bonusy, archetypy, PD…). Domyślny wpis bierze się ze schematu pola. */

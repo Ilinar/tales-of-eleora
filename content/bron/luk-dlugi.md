@@ -9,6 +9,7 @@ obrazenia: 3
 typObrazen: "fizyczne"
 rodzaje: ["dwureczna", "dystansowa", "kolna"]
 zasieg: "70"
+przeladowanie: 2
 cena: "5 G"
 reakcje: "Szybkie Przeładowanie: Reakcja działająca jak akcja Przeładowania."
 ---

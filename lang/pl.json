@@ -107,7 +107,9 @@
       "przebicieUzyte": "przebicie {ile}",
       "zaPrzebicie": "za przebicie ponad Pancerz",
       "miejsce": "Miejsce trafienia",
-      "zaciecie": "Broń palna się zacięła (mniej niż 3 sukcesy): potrzebne dodatkowe przeładowanie.",
+      "zaciecie": "Broń palna się zacięła (za mało sukcesów). Karta doliczyła dodatkowe Przeładowanie.",
+      "zaciecieBezSledzenia": "Broń palna się zacięła (za mało sukcesów): potrzebne dodatkowe Przeładowanie.",
+      "nienaladowana": "Broń nie była naładowana.",
       "amunicja": "Pozostała amunicja",
       "brakCelu": "Brak celu. Zaznacz cel (T) przed atakiem, aby rozstrzygnąć obronę i obrażenia.",
       "czekaNaObrone": "Czeka na reakcję obrońcy…",
@@ -227,7 +229,22 @@
       "bezParowania": "przeciwnik nie może Parować",
       "modyfikatory": "Warunkowe modyfikatory ataku",
       "modyfikatorOpis": "Kiedy działa (np. „przeciw opancerzonym”)",
-      "reakcje": "Reakcje broni"
+      "reakcje": "Reakcje broni",
+      "przeladowanie": "Przeładowanie (akcje)",
+      "przeladowanieOpis": "Ile akcji trwa Przeładowanie. 0 = broń się nie ładuje (broń biała, miotana).",
+      "naladowanie": "Naładowanie",
+      "naladowanieOpis": "Ile akcji ładowania już wykonano. Nowa broń jest nienaładowana.",
+      "zacieta": "Zacięta",
+      "zacietaOpis": "Zacięta broń palna potrzebuje dodatkowego Przeładowania (dwa razy więcej akcji).",
+      "progZaciecia": "Próg zacięcia",
+      "progZacieciaOpis": "Broń palna zacina się przy mniej sukcesach niż ta liczba. 0 = 3, jak w zasadach (Samoróbka: 4).",
+      "naladowana": "naładowana",
+      "naladuj": "Naładuj",
+      "stanLadowania": "Klik: +1 akcja ładowania, prawy klik: −1. Ustawienie stanu bez zużywania Akcji.",
+      "przeladowanieKarta": "Przeładowanie: {bron}",
+      "postepLadowania": "Naładowanie {ile}/{potrzeba}",
+      "gotowa": "Broń naładowana.",
+      "oczyszczona": "Broń oczyszczona z zacięcia i naładowana."
     },
     "Rodzaj": {
       "drzewcowa": "Drzewcowa", "dwureczna": "Dwuręczna", "dystansowa": "Dystansowa", "kawaleryjska": "Kawaleryjska",
@@ -531,7 +548,7 @@
       "wywolanieOpis": "Wbudowane działanie uruchamiane kliknięciem. Brak: akcja tylko zużywa koszt i pokazuje opis w czacie.",
       "wywolanie": {
         "atak": "Okno ataku", "przygotowanie": "Przygotowanie (Akcja → Reakcja)", "zaslona": "Zasłona", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie (Celowanie z Oznaczeniem)",
-        "unik": "Rzut Obrony z Unikiem", "parowanie": "Rzut Obrony z Parowaniem", "odskok": "Rzut Odskoku", "bieg": "Rzut Biegu", "wyzwolenie": "Wyzwolenie (rzut Hartu albo Zwinności)",
+        "unik": "Rzut Obrony z Unikiem", "parowanie": "Rzut Obrony z Parowaniem", "odskok": "Rzut Odskoku", "bieg": "Rzut Biegu", "przeladowanie": "Przeładowanie broni (jedna akcja ładowania)", "wyzwolenie": "Wyzwolenie (rzut Hartu albo Zwinności)",
         "magiczneGesty": "Magiczne Gesty",
         "precyzja": "Precyzja (Celowanie i przebicie za Reakcję)", "poteznyAtak": "Potężny Atak (obrażenia za Reakcję)"
       }
@@ -667,6 +684,7 @@
     "Uwaga": {
       "brakMG": "Ta akcja wymaga zalogowanego MG.",
       "brakHeroizmu": "Brak Kości Heroizmu.",
+      "nicDoPrzeladowania": "Żadna broń w ręku nie czeka na Przeładowanie.",
       "brakUprawnien": "Nie masz uprawnień do tej postaci.",
       "juzObroniony": "Ten cel już się obronił.",
       "zaskoczonyBezReakcji": "Zaskoczona postać (także Oślepiona, atakowana z niesąsiedniego pola) nie może użyć reakcji obronnej.",

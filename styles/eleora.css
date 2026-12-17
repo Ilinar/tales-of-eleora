@@ -123,6 +123,9 @@
 .eleora .tabela-atakow td, .eleora .tabela-atakow th { padding: 0.15rem 0.3rem; border-bottom: 1px solid rgba(0,0,0,0.1); }
 .eleora .tabela-atakow img { width: 28px; height: 28px; border: none; }
 .eleora .tabela-atakow button { width: auto; line-height: 1.6; padding: 0 0.5rem; }
+.eleora .tabela-atakow .ladowanie { display: inline-block; margin-left: 0.4rem; padding: 0 0.35rem; border: 1px solid var(--el-ramka); border-radius: 3px; font-size: 0.85em; color: var(--el-szary); cursor: pointer; }
+.eleora .tabela-atakow .ladowanie.gotowa { color: var(--el-sukces); border-color: var(--el-sukces); }
+.eleora .tabela-atakow .ladowanie.zacieta { color: var(--el-porazka); border-color: var(--el-porazka); font-weight: bold; }
 /* Celowanie: lista przeciwników */
 .eleora .przyciski-celowania { display: flex; gap: 0.3rem; margin-bottom: 0.3rem; }
 .eleora .przyciski-celowania button { width: auto; flex: 0 0 auto; line-height: 1.6; padding: 0 0.5rem; }

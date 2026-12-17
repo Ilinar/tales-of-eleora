@@ -18,6 +18,10 @@
       <label>{{localize "EL.Bron.drugieObrazenia"}} <input type="number" name="system.drugieObrazenia" value="{{s.drugieObrazenia}}" min="0"></label>
       <label>{{localize "EL.Bron.zasieg"}} <input type="text" name="system.zasieg" value="{{s.zasieg}}"></label>
       <label>{{localize "EL.Bron.amunicja"}} <input type="number" name="system.amunicja" value="{{s.amunicja}}" min="0" data-tooltip="EL.Bron.amunicjaOpis"></label>
+      <label data-tooltip="EL.Bron.przeladowanieOpis">{{localize "EL.Bron.przeladowanie"}} <input type="number" name="system.przeladowanie" value="{{s.przeladowanie}}" min="0"></label>
+      {{#if s.przeladowanie}}<label data-tooltip="EL.Bron.naladowanieOpis">{{localize "EL.Bron.naladowanie"}} <input type="number" name="system.naladowanie" value="{{s.naladowanie}}" min="0"></label>
+      <label data-tooltip="EL.Bron.zacietaOpis"><input type="checkbox" name="system.zacieta" {{checked s.zacieta}}> {{localize "EL.Bron.zacieta"}}</label>
+      <label data-tooltip="EL.Bron.progZacieciaOpis">{{localize "EL.Bron.progZaciecia"}} <input type="number" name="system.progZaciecia" value="{{s.progZaciecia}}" min="0"></label>{{/if}}
       <label>{{localize "EL.Bron.modStaly"}} <input type="number" name="system.modStaly" value="{{s.modStaly}}"></label>
       <label data-tooltip="EL.Bron.progStanuOpis">{{localize "EL.Bron.progStanu"}} <input type="number" name="system.progStanu" value="{{s.progStanu}}" min="0"></label>
       <label data-tooltip="EL.Bron.poziomStanuOpis">{{localize "EL.Bron.poziomStanu"}} <input type="number" name="system.poziomStanu" value="{{s.poziomStanu}}" min="0"></label>
