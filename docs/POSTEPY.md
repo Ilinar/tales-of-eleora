@@ -157,7 +157,23 @@ Przygotowanie, Zasłona, Celowanie, Atak Okazyjny, Unik, Dobycie, Wyzwolenie…,
 - Zdolności ataku (np. „Jedno Kłucie”, Atak Okazyjny) otwierają okno ataku; przy kilku broniach okno pyta o broń.
   Atak Okazyjny zużywa Reakcję, nie Akcję.
 - Przygotowanie, Zasłona, Celowanie, Unik, Parowanie, Odskok i Bieg z listy działają jak dotychczasowe przyciski.
-- Shift+klik: bez okien (Akcja, pierwsza broń).
+- Shift+klik: bez okien (Akcja, pierwsza broń w ręku).
+
+### Bronie (poprawki z 17 grudnia, jeszcze nie testowane w Foundry)
+- **Broń w ręku:** w Ekwipunku przy broni jest przełącznik (pięść = w ręku, pudełko = w plecaku). Ramka Ataki na
+  zakładce Bitwa, reakcje broni na liście i wybór broni przy ataku z listy biorą tylko broń w ręku. Nowa broń
+  i broń na starych postaciach jest w ręku.
+- **Kolna i Palna** przebijały Pancerz już wcześniej, ale karta nie pokazywała tego wprost. Teraz rozbicie obrażeń
+  wygląda tak: „(5 − 2 Pancerz, przebicie 1)”.
+- **Precyzja** (reakcja broni, np. Szabla, Kusza): zabiera Reakcję, dodaje 1 Celowanie, a następny atak omija
+  1 punkt Pancerza więcej. **Potężny Atak**: zabiera Reakcję, a następny atak w tej turze zadaje +połowę Siły
+  (w górę). Oba widać w ramce Ataki (pola Precyzja i Potężny Atak) i w oknie ataku. Zerują się po ataku.
+- **Działanie broni da się zmieniać:** w oknie broni są pola Próg stanu, Poziomy stanu (np. 3 Krwawienia z Siecznej),
+  Dodatkowe przebicie i Obrażenia za przebicie (każdy punkt przebicia ponad Pancerz celu dodaje obrażenia; domyślnie 0).
+  Atut może robić to samo efektem „Działanie broni”. Przycisk w czacie pokazuje wtedy np. „Nałóż: Krwawienie (3)”.
+- **Okno ataku:** druga broń −3 (ciężka), −2 (lekka), −1 (Krótka); dystans liczy się sam z pozycji żetonów (−1 za
+  każde pełne 20 m), a bez żetonów zostaje pole do zaznaczenia; Uniwersalna (atak jako broń Ciężka albo Lekka)
+  i Krótka (test Walki Wręcz) do zaznaczenia; broń improwizowana liczy ataki i po 3. pisze w czacie, że się rozpada.
 
 ### Atuty
 Cechy i zdolności to przedmioty, które przeciąga się na kartę (zakładka Postać, sekcja Cechy i zdolności). Atut może
@@ -237,6 +253,9 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - [ ] Lista akcji i reakcji: typ Cień na poziomie 3 nie ma „Niosący Pył”, po awansie na 4 ma. Dodanie Kuszy dodaje
       „Precyzję” do Reakcji, usunięcie ją zabiera. Klik reakcji zmniejsza Reakcje (poniżej zera: podświetlenie).
       „Przeklęty Dotyk” (Charakternik) pyta o Akcję albo Reakcję. Atak Okazyjny z listy zużywa Reakcję.
+- [ ] Bronie: zdjęcie broni w Ekwipunku chowa ją z ramki Ataki i z listy reakcji. Sztylet w cel z Pancerzem 3:
+      karta pokazuje „przebicie 1”. Precyzja Kuszą, potem atak: przebicie 2 i Celowanie +1. Szabla z polem
+      „Poziomy stanu” = 3 przy 4+ obrażeniach: „Nałóż: Krwawienie (3)”.
 
 - [ ] Karta: utworzenie postaci, wpisanie atrybutów, przełączanie zakładek. Czy Zdrowie i Obrona zgadzają się z Roll20?
 - [ ] Przeciągnięcie broni i pancerza z kompendium, założenie ich i sprawdzenie, czy zmienia się Pancerz i Obrona.

@@ -102,6 +102,20 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 - **Nazwy akcji spotykane w tekście**: Ruch, Atak, Atak Okazyjny, Interakcja, Inkantacja, Przygotowanie, Zasłona,
   Sterowanie, Okrzyk, Wyzwolenie, Odskok, Komenda, Przeładowanie, Dobycie, Praca.
 
+## Rodzaje broni (talesofeleora.com/postac/, „Rodzaje broni”; sprawdzone 2026-12-17)
+- **Kolna**: „penetruje 1 punkt Pancerza”. **Palna**: penetruje 2 punkty; mniej niż 3 sukcesy w ataku = Zacięcie Broni
+  (dodatkowe przeładowanie).
+- **Sieczna**: co najmniej 4 obrażenia wywołują Krwawienie. **Obuchowa**: co najmniej 4 obrażenia wywołują Oszołomienie.
+- **Drzewcowa**: −2 kości przy ataku na sąsiednie pole. **Kawaleryjska**: −5 kości bez wierzchowca. **Szermiercza**: +2 kości,
+  gdy nie używasz innej broni ani tarczy. **Półtoraręczna**: oburącz +1 obrażenie. **Rzemieniowa**: przeciwnik nie może
+  Parować. **Uniwersalna**: może być używana jako broń Ciężka albo Lekka. **Krótka**: atak może być testem Walki Wręcz.
+  **Miotana**: zasięg 10 m. **Dystansowa**: zużywa naboje; nie wolno sąsiadować z celem.
+- Broń improwizowana (strona Walka): −2 kości, rozpada się po 3 atakach; obrażenia 1/2/3 według rodzaju.
+- Reakcje broni: **Precyzja** („wybierz przeciwnika – następny atak prócz bonusu z Celowania ominie 1 punkt Pancerza”),
+  **Potężny Atak** („następny atak w tej turze zada dodatkowe obrażenia równe połowie poziomu twojej Siły (zaokrąglając w górę)”).
+- W systemie liczba poziomów stanu z broni, dodatkowe przebicie i obrażenia za przebicie ponad Pancerz są
+  edytowalne (pola broni i efekt atutu `bron`), bo cechy postaci mogą to zmieniać (np. 3 poziomy Krwawienia).
+
 ## Stany
 
 | Stan | Działanie | Limit |
@@ -183,6 +197,12 @@ Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprz
 6. **Tabela ran**: jak liczba ujemnych punktów Zdrowia wyznacza wiersz tabeli? Przyjęte: 0 i −1 → 1, −2 → 2 … ≤ −6 → 6.
    Czy Krwawienie umierającego trwa do zatamowania (przyjęte), czy 3 tury jak zwykle? Skutki dla nóg 3–5.
 7. **Test sporny 0 : 0**: przyjęte, że inicjator nie wygrywa bez żadnego sukcesu (jak przy ataku).
+8. **Bronie, niespójności na stronie**: Obuchowa ma próg 4, ale Nahajka i Bola 5 (w systemie próg z broni).
+   Rzemieniowa: „nie może użyć reakcji Parowania” kontra Bat: „nie otrzymuje bonusów do obrony wynikających z Parowania”
+   (przyjęte: bez Parowania). Precyzja: w większości broni reakcja Celowania, przy Koncerzu „akcja Celowania”
+   (przyjęte: reakcja). Kolna: „penetruje”, „omija 1 punkt Pancerza”, a przy Koncerzu „omija 1 punkty redukcji
+   obrażeń” (przyjęte: tylko Pancerz, nie Odporność). Czy Precyzja dotyczy tylko wybranego przeciwnika (w systemie:
+   następny atak, bez sprawdzania celu)?
 
 ## Do sprawdzenia przez autora: archetypy i typy na stronie (import 2026-12-16)
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość
