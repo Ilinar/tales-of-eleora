@@ -7,7 +7,7 @@ Obronę, pancerz, dwa rodzaje obrażeń, stany i akcje w turze. Do działania wy
 **Status: wersja grywalna do pierwszych testów (0.1.0, przed testami w Foundry).** Plan prac jest w [docs/PLAN.md](docs/PLAN.md), a wyciąg zasad w [docs/ZASADY-NOTATKI.md](docs/ZASADY-NOTATKI.md).
 
 ## Instalacja
-W Foundry (v13 lub v14): **Systemy gry** → **Zainstaluj system** → pole **Adres URL manifestu**:
+W Foundry v14: **Systemy gry** → **Zainstaluj system** → pole **Adres URL manifestu**:
 
 ```
 https://github.com/Ilinar/tales-of-eleora/releases/latest/download/system.json

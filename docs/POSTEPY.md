@@ -15,7 +15,7 @@ prawdziwej sesji, więc zgłaszajcie wszystko, co działa inaczej niż przy stol
 
 ## Instalacja
 
-Instaluje tylko MG, w Foundry v13 lub v14:
+Instaluje tylko MG, w Foundry v14 (v13 obsługiwała tylko wersja 0.2.1):
 1. Na ekranie startowym Foundry otwórz **Systemy gry** i kliknij **Zainstaluj system**.
 2. Na dole okna, w polu **Adres URL manifestu**, wklej
    `https://github.com/Ilinar/tales-of-eleora/releases/latest/download/system.json`
