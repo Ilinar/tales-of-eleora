@@ -270,7 +270,7 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
 - Lista czyści się po zakończeniu walki w trackerze i przy „Resetowaniu Modyfikatorów”. Dawne pole Celowania
   zamienia się samo we wpis „Dowolny cel”.
 
-### Zakładka Bitwa: panel walki i przypięte akcje (nowe, jeszcze nie sprawdzone automatem)
+### Zakładka Bitwa: panel walki i przypięte akcje (sprawdzone automatem)
 - **Ataki, Magia, Alchemia i Okrzyki** są teraz na samej górze zakładki Bitwa, w jednej ramce z czterema
   przyciskami. Widać tylko wybraną listę, a przy nazwie jest liczba pozycji (np. „Magia 3”). Wybór zapamiętuje
   każda postać osobno: mag otworzy kartę na Magii, wojownik na Atakach.
