@@ -7,6 +7,7 @@
  * - stan → dodać startowy ekwipunek i sakiewkę?
  */
 import { SYSTEM_ID, UMIEJETNOSCI } from "../config.mjs";
+import { kompendium } from "../kompendia.mjs";
 import { kosztRozwoju, MNOZNIK_TYPU } from "../rules/rozwoj.mjs";
 
 const L = k => game.i18n.localize(k);
@@ -105,7 +106,7 @@ export async function zastosujStan(aktor, item) {
 
 async function znajdzWKompendiach(nazwa, kompendia = KOMPENDIA_EKWIPUNKU) {
   for (const k of kompendia) {
-    const pack = game.packs.get(`${SYSTEM_ID}.${k}`);
+    const pack = kompendium(k);
     const wpis = pack?.index.find(e => e.name.localeCompare(nazwa, "pl", { sensitivity: "base" }) === 0);
     if (wpis) return pack.getDocument(wpis._id);
   }

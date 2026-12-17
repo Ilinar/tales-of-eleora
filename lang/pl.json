@@ -603,6 +603,9 @@
       "usunTyp": "Usuń typ",
       "usunArchetyp": "Usuń archetyp"
     },
+    "Kompendia": {
+      "brakModulu": "Brak treści zasad. Zainstaluj moduł „Tales of Eleora: Podręcznik” i włącz go w tym świecie. Bez niego nie ma kompendiów atutów, archetypów, ekwipunku i bestiariusza."
+    },
     "Rozwoj": {
       "zastapic": "Postać ma już: {stare}. Zastąpić to przez „{nowe}”?",
       "umiejetnosciPlemienia": "Ustawić umiejętności startowe plemienia? {lista} (niższe zostaną podniesione, wyższe zostają).",

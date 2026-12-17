@@ -2,7 +2,7 @@
  * Tales of Eleora: system dla Foundry VTT (v13+). Punkt wejścia: konfiguracja, modele danych, arkusze,
  * ustawienia, hooki czatu i walki. Działa bez dodatkowych modułów.
  */
-import { SYSTEM_ID, STANY } from "./config.mjs";
+import { SYSTEM_ID, CORE_ID, STANY } from "./config.mjs";
 import { PostacData, BestiaData } from "./data/actor.mjs";
 import {
   BronData, PancerzData, TarczaData, PrzedmiotData, CechaData, ArchetypData, TypData, PlemieData, StanData, ZaklecieData,
@@ -111,6 +111,10 @@ Hooks.once("setup", () => {
 
 Hooks.once("ready", async () => {
   inicjujSocket();
+  // Bez modułu z treścią system działa, ale kompendia atutów, archetypów i ekwipunku są puste: mówimy o tym MG.
+  if (game.user.isGM && !game.modules.get(CORE_ID)?.active) {
+    ui.notifications.warn("EL.Kompendia.brakModulu", { localize: true, permanent: true });
+  }
   // Podstawowe akcje do listy akcji i reakcji na karcie; otwarte karty dostają je po odświeżeniu.
   await wczytajPodstawoweAkcje();
   for (const app of foundry.applications.instances.values()) if (app instanceof ArkuszPostaci && app.rendered) app.render();

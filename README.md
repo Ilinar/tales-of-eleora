@@ -13,13 +13,25 @@ W Foundry v14: **Systemy gry** → **Zainstaluj system** → pole **Adres URL ma
 https://github.com/Ilinar/tales-of-eleora/releases/latest/download/system.json
 ```
 
+Treść zasad jest w osobnym module **Tales of Eleora: Podręcznik**. Zainstaluj go w zakładce **Dodatki**
+z manifestu poniżej i włącz w świecie:
+
+```
+https://github.com/Ilinar/tales-of-eleora/releases/latest/download/module.json
+```
+
+System zawiera kod, kartę i tylko te kompendia, których potrzebuje kod (akcje i reakcje, dziennik zasad). Moduł zawiera
+resztę: atuty, archetypy i typy, plemiona i stany, zaklęcia, receptury, okrzyki, broń, pancerze, przedmioty
+i bestiariusz. Dzięki temu treść można kiedyś wydawać albo sprzedawać osobno bez kolejnej zmiany adresów pozycji w światach.
+
 Co już działa i co sprawdzać podczas testów: [docs/POSTEPY.md](docs/POSTEPY.md).
 
 ## Wydanie nowej wersji
 Podnieś `version` w `system.json`, zrób commit i wypchnij tag `v<wersja>` (np. `v0.1.1`). GitHub Action sprawdzi
-testy, zbuduje kompendia z `content/` i opublikuje wydanie.
+testy, zbuduje kompendia z `content/` i opublikuje wydanie z systemem i modułem w tej samej wersji
+(moduł wymaga co najmniej tej wersji systemu).
 
 ## Licencja
 - Kod systemu: MIT, © Ilinar (patrz [LICENSE](LICENSE)).
 - Zasady, opisy i inne treści gry Tales of Eleora należą do autora systemu i są tu użyte za jego zgodą.
-  Licencja MIT ich nie obejmuje.
+  Licencja MIT ich nie obejmuje, także modułu **Tales of Eleora: Podręcznik**.

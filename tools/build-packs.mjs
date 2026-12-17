@@ -1,5 +1,6 @@
 /**
- * Buduje kompendia z plików treści: content/<pakiet>/*.md → packs/<pakiet>.
+ * Buduje kompendia z plików treści: content/<folder>/*.md → packs/<kompendium> (kompendia systemu: akcje, zasady)
+ * albo core/packs/<kompendium> (kompendia modułu z treścią zasad, core/module.json).
  * Każdy plik to nagłówek YAML (między liniami „---”) i opis w Markdown.
  * Błędy są zgłaszane po polsku z nazwą pliku; przy błędzie nic nie jest budowane.
  *
@@ -22,7 +23,8 @@ import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TRESC = path.join(KORZEN, "content");
 const ZRODLA = path.join(KORZEN, "build", "packs-src");
-const PAKIETY = path.join(KORZEN, "packs");
+/** Moduł z treścią zasad: jego kompendia trafiają do core/packs, kompendia systemu do packs. */
+const MODUL = path.join(KORZEN, "core");
 
 /**
  * Wersja Foundry, w której schemacie zapisujemy dokumenty (_stats.coreVersion). Dokument bez tej metki Foundry uznaje
@@ -31,8 +33,20 @@ const PAKIETY = path.join(KORZEN, "packs");
  */
 const WERSJA_FOUNDRY = "14.368";
 const SYSTEM = JSON.parse(fs.readFileSync(path.join(KORZEN, "system.json"), "utf8"));
+const MANIFEST_MODULU = JSON.parse(fs.readFileSync(path.join(MODUL, "module.json"), "utf8"));
+/** Nazwa kompendium → katalog, do którego je budujemy (według tego, który manifest je deklaruje). */
+const KATALOG_KOMPENDIUM = Object.fromEntries([
+  ...SYSTEM.packs.map(p => [p.name, path.join(KORZEN, p.path)]),
+  ...MANIFEST_MODULU.packs.map(p => [p.name, path.join(MODUL, p.path)])
+]);
 
-/** Folder w content/ → nazwa pakietu z system.json. */
+const powtorzone = MANIFEST_MODULU.packs.filter(p => SYSTEM.packs.some(s => s.name === p.name)).map(p => p.name);
+if (powtorzone.length) {
+  console.error(`Kompendia zadeklarowane i w system.json, i w core/module.json: ${powtorzone.join(", ")}`);
+  process.exit(1);
+}
+
+/** Folder w content/ → nazwa kompendium z system.json albo core/module.json. */
 const PAKIET_FOLDERU = {
   bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", atuty: "atuty", zasady: "zasady", bestiariusz: "bestiariusz",
   archetypy: "archetypy", plemiona: "plemiona", stany: "plemiona", zaklecia: "zaklecia",
@@ -383,16 +397,22 @@ async function main() {
     process.exit(1);
   }
 
-  // Każdy pakiet z system.json powstaje, także pusty (np. Zaklęcia, zanim autor doda treść).
-  for (const p of SYSTEM.packs) dokumenty[p.name] ??= [];
+  // Każde zadeklarowane kompendium powstaje, także puste (np. Zaklęcia, zanim autor doda treść).
+  for (const nazwa of Object.keys(KATALOG_KOMPENDIUM)) dokumenty[nazwa] ??= [];
+  const bezManifestu = Object.keys(dokumenty).filter(n => !KATALOG_KOMPENDIUM[n]);
+  if (bezManifestu.length) {
+    console.error(`Kompendia bez wpisu w system.json ani core/module.json: ${bezManifestu.join(", ")}`);
+    process.exit(1);
+  }
   fs.rmSync(ZRODLA, { recursive: true, force: true });
+  // Całe katalogi od nowa, żeby nie zostały kompendia przeniesione do innego pakietu.
+  for (const dir of [path.join(KORZEN, "packs"), path.join(MODUL, "packs")]) fs.rmSync(dir, { recursive: true, force: true });
   for (const [pakiet, lista] of Object.entries(dokumenty)) {
     const dir = path.join(ZRODLA, pakiet);
     fs.mkdirSync(dir, { recursive: true });
     for (const d of [...(foldery[pakiet]?.values() ?? []), ...lista]) dopiszStaty(d);
     for (const d of [...(foldery[pakiet]?.values() ?? []), ...lista]) fs.writeFileSync(path.join(dir, `${d._id}.json`), JSON.stringify(d, null, 2));
-    fs.rmSync(path.join(PAKIETY, pakiet), { recursive: true, force: true });
-    await compilePack(dir, path.join(PAKIETY, pakiet), { log: false });
+    await compilePack(dir, KATALOG_KOMPENDIUM[pakiet], { log: false });
     console.log(`${pakiet}: ${lista.length} pozycji`);
   }
 }

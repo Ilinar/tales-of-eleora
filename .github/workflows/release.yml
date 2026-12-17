@@ -41,10 +41,22 @@ jobs:
              '.manifest = $m | .download = $d' system.json > system.json.tmp
           mv system.json.tmp system.json
 
-      - name: system.zip
+      # Moduł z treścią zasad wychodzi w tej samej wersji co system i wymaga co najmniej tej wersji systemu.
+      - name: Manifest modułu z treścią
         run: |
-          rm -f packs/*/LOCK packs/*/LOG packs/*/LOG.old
+          VERSION=$(jq -r .version system.json)
+          jq --arg v "$VERSION" \
+             --arg m "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/module.json" \
+             --arg d "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/module.zip" \
+             '.version = $v | .relationships.systems[0].compatibility.minimum = $v | .manifest = $m | .download = $d' \
+             core/module.json > module.json
+
+      - name: system.zip i module.zip
+        run: |
+          rm -f packs/*/LOCK packs/*/LOG packs/*/LOG.old core/packs/*/LOCK core/packs/*/LOG core/packs/*/LOG.old
           zip -r system.zip system.json module templates styles lang packs LICENSE README.md
+          cp module.json core/module.json
+          (cd core && zip -r ../module.zip module.json packs)
 
       - uses: softprops/action-gh-release@v2
         with:
@@ -53,3 +65,5 @@ jobs:
           files: |
             system.json
             system.zip
+            module.json
+            module.zip

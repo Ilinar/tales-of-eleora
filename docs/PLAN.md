@@ -110,8 +110,9 @@ styles/            CSS
 lang/pl.json       teksty interfejsu
 content/           ŹRÓDŁO PRAWDY dla treści: Markdown + nagłówek YAML, jeden plik na pozycję
   umiejetnosci/ stany/ bron/ pancerze/ atuty/ tabele/
-tools/build-packs.mjs   content/** -> packs/ (kompendia), przez @foundryvtt/foundryvtt-cli
-packs/             generowane
+tools/build-packs.mjs   content/** -> packs/ (kompendia systemu) i core/packs/ (kompendia modułu), przez @foundryvtt/foundryvtt-cli
+packs/             generowane: kompendia systemu (akcje, zasady)
+core/module.json   moduł tales-of-eleora-core z treścią zasad; core/packs/ generowane
 _ref/roll20/       karta z Roll20 (materiał referencyjny, nie trafia do zipa)
 docs/              plan, notatki z zasad
 .github/workflows/release.yml
@@ -131,8 +132,8 @@ Opis w zwykłym Markdown albo HTML…
 - Autor może edytować `content/` w przeglądarce na GitHubie (ikona ołówka). Instrukcja w `CONTRIBUTING.md` po polsku.
 - `build-packs` waliduje pliki i zgłasza błędy po polsku, z nazwą pliku.
 - Release jak w modułach WFRP4e użytkownika:
-  - tag `v*` uruchamia Action: build packs → zip → GitHub Release;
-  - manifest: `https://github.com/Ilinar/tales-of-eleora/releases/latest/download/system.json`;
+  - tag `v*` uruchamia Action: build packs → system.zip i module.zip → GitHub Release;
+  - manifesty: `https://github.com/Ilinar/tales-of-eleora/releases/latest/download/system.json` i `…/module.json`;
   - testerzy instalują system przez link manifestu i dostają auto-aktualizacje.
 - Foundry: kompatybilność minimum v13, zweryfikowane v14.
 - Licencja: kod MIT (Ilinar); treść zasad © autor systemu.

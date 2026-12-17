@@ -4,6 +4,7 @@
  * Pozostałe zużywają koszt (śledzi, nie blokuje) i pokazują opis w czacie.
  */
 import { SYSTEM_ID } from "../config.mjs";
+import { kompendium } from "../kompendia.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { toAtak } from "../rules/zdolnosci.mjs";
 import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
@@ -16,7 +17,7 @@ let podstawowe = [];
 export const podstawoweAkcje = () => podstawowe;
 
 export async function wczytajPodstawoweAkcje() {
-  const pakiet = game.packs.get(`${SYSTEM_ID}.akcje`);
+  const pakiet = kompendium("akcje");
   try {
     podstawowe = pakiet ? (await pakiet.getDocuments()).sort((a, b) => a.name.localeCompare(b.name, "pl")) : [];
   } catch (e) {

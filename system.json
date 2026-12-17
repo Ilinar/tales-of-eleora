@@ -34,22 +34,18 @@
       "akcja": { "htmlFields": ["opis"] }
     }
   },
+  "relationships": {
+    "recommends": [{
+      "id": "tales-of-eleora-core", "type": "module",
+      "manifest": "https://github.com/Ilinar/tales-of-eleora/releases/latest/download/module.json"
+    }]
+  },
   "packs": [
-    { "name": "bron", "label": "Broń", "path": "packs/bron", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "pancerze", "label": "Pancerze i tarcze", "path": "packs/pancerze", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "przedmioty", "label": "Przedmioty", "path": "packs/przedmioty", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "atuty", "label": "Atuty: cechy i zdolności", "path": "packs/atuty", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "archetypy", "label": "Archetypy i Typy", "path": "packs/archetypy", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "plemiona", "label": "Plemiona i Stany", "path": "packs/plemiona", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "zaklecia", "label": "Zaklęcia", "path": "packs/zaklecia", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "receptury", "label": "Receptury alchemiczne", "path": "packs/receptury", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "akcje", "label": "Akcje i reakcje", "path": "packs/akcje", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "okrzyki", "label": "Okrzyki", "path": "packs/okrzyki", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "bestiariusz", "label": "Bestiariusz", "path": "packs/bestiariusz", "type": "Actor", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "zasady", "label": "Zasady: stany i rodzaje broni", "path": "packs/zasady", "type": "JournalEntry", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } }
   ],
   "packFolders": [
-    { "name": "Tales of Eleora", "sorting": "m", "packs": ["akcje", "archetypy", "plemiona", "zaklecia", "receptury", "okrzyki", "bron", "pancerze", "przedmioty", "atuty", "bestiariusz", "zasady"] }
+    { "name": "Tales of Eleora", "sorting": "m", "packs": ["akcje", "zasady"] }
   ],
   "url": "https://github.com/Ilinar/tales-of-eleora",
   "manifest": "https://github.com/Ilinar/tales-of-eleora/releases/latest/download/system.json",

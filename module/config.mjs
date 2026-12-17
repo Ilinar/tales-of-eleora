@@ -5,6 +5,8 @@
  */
 
 export const SYSTEM_ID = "tales-of-eleora";
+/** Moduł z treścią zasad (kompendia atutów, archetypów, ekwipunku, bestiariusza…). */
+export const CORE_ID = "tales-of-eleora-core";
 
 /** Pula obrony przytomnej postaci nigdy nie spada poniżej tylu kości, niezależnie od modyfikatorów i stanów. */
 export const MIN_KOSCI_OBRONY = 2;

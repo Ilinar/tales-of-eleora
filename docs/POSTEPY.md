@@ -26,9 +26,16 @@ Instaluje tylko MG, w Foundry v14 (v13 obsługiwała tylko wersja 0.2.1):
 1. Na ekranie startowym Foundry otwórz **Systemy gry** i kliknij **Zainstaluj system**.
 2. Na dole okna, w polu **Adres URL manifestu**, wklej
    `https://github.com/Ilinar/tales-of-eleora/releases/latest/download/system.json`
-3. Kliknij **Zainstaluj** i utwórz nowy świat z systemem **Tales of Eleora**.
+3. Kliknij **Zainstaluj**.
+4. Treść zasad (atuty, archetypy i typy, plemiona i stany, ekwipunek, receptury, okrzyki, bestiariusz) jest w osobnym
+   module. Na ekranie startowym otwórz zakładkę z modułami (po angielsku „Add-on Modules”) i kliknij instalację
+   modułu („Install Module”). W polu **Adres URL manifestu** wklej
+   `https://github.com/Ilinar/tales-of-eleora/releases/latest/download/module.json`
+5. Utwórz nowy świat z systemem **Tales of Eleora**, wejdź do niego, otwórz zarządzanie modułami („Manage Modules”)
+   i włącz **Tales of Eleora: Podręcznik**. Bez tego modułu nie ma kompendiów z treścią, a Foundry pokazuje MG
+   ostrzeżenie. W świecie z wcześniejszej wersji też trzeba go włączyć.
 
-Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako aktualizację systemu.
+Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako aktualizację systemu i modułu.
 
 ## Co już jest
 

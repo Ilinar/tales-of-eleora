@@ -1,8 +1,9 @@
 # Jak edytować treść systemu
 
 Ta instrukcja jest dla autora zasad. Nie trzeba znać JavaScriptu ani Foundry: cała treść (broń, pancerze, przedmioty,
-atuty, bestie, strony zasad) leży w folderze `content/` jako zwykłe pliki tekstowe. Przy wydaniu nowej wersji system
-sam robi z nich kompendia w Foundry.
+atuty, bestie, strony zasad) leży w folderze `content/` jako zwykłe pliki tekstowe. Przy wydaniu nowej wersji GitHub
+sam robi z nich kompendia w Foundry. Akcje i strony zasad trafiają do systemu, a reszta do modułu
+**Tales of Eleora: Podręcznik**. Edytujesz wszystko tak samo, w `content/`.
 
 ## Edycja w przeglądarce
 
