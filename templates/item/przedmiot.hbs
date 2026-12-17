@@ -24,6 +24,7 @@
       <label data-tooltip="EL.Bron.penetracjaModOpis">{{localize "EL.Bron.penetracjaMod"}} <input type="number" name="system.penetracjaMod" value="{{s.penetracjaMod}}"></label>
       <label data-tooltip="EL.Bron.nadwyzkaOpis">{{localize "EL.Bron.nadwyzka"}} <input type="number" name="system.nadwyzkaPenetracji" value="{{s.nadwyzkaPenetracji}}" min="0"></label>
       <label><input type="checkbox" name="system.improwizowana" {{checked s.improwizowana}}> {{localize "EL.Walka.improwizowana"}}</label>
+      {{#if s.improwizowana}}<label data-tooltip="EL.Bron.atakiOpis">{{localize "EL.Bron.ataki"}} <input type="number" name="system.ataki" value="{{s.ataki}}" min="0"></label>{{/if}}
       <label data-tooltip="EL.Bron.zalozonaOpis"><input type="checkbox" name="system.zalozona" {{checked s.zalozona}}> {{localize "EL.Bron.zalozona"}}</label>
     </div>
     <h4>{{localize "EL.Bron.rodzaje"}}</h4>

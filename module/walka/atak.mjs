@@ -10,6 +10,7 @@ import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
 const atakBestii = (aktor, item) => !item && aktor.type === "bestia";
@@ -53,7 +54,7 @@ function opisDzialania(w) {
 }
 
 /** Wiersze puli ataku: atrybut + umiejętność + modyfikatory z karty + sytuacyjne (do zaznaczenia). */
-function wierszeAtaku(aktor, item, bron) {
+function wierszeAtaku(aktor, item, bron, cele = []) {
   const s = aktor.system;
   const w = [];
   const L = k => game.i18n.localize(k);
@@ -88,16 +89,29 @@ function wierszeAtaku(aktor, item, bron) {
   // Specjalne właściwości ataku z karty (dla każdej broni), do zaznaczenia.
   for (const b of s.walka.wlasciwosci ?? []) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa, wartosc: b.wartosc, aktywne: false });
 
-  // Sytuacyjne (zasady walki). `efekt` zmienia obrażenia, `premiaObrazen` dodaje do obrażeń.
+  // Uniwersalna (jako Lekka albo Ciężka) i Krótka (test Walki Wręcz): różnica poziomów umiejętności, do zaznaczenia.
   const r = bron.rodzaje;
+  const poziomy = Object.fromEntries(["bronLekka", "bronCiezka", "walkaWrecz"]
+    .map(k => [k, (s.umiejetnosci[k]?.poziom ?? 0) + (s.umiejetnosci[k]?.bonus ?? 0)]));
+  for (const z of zamianyUmiejetnosci(um, r, poziomy)) w.push({ etykieta: z.etykieta, wartosc: z.wartosc, aktywne: false });
+
+  // Dystans: −1 za każde pełne 20 m. Z pozycji żetonów (pierwszy cel), a bez nich do zaznaczenia ręcznie.
+  const odleglosc = cele[0]?.odleglosc ?? null;
+  const dystans = odleglosc === null
+    ? [{ etykieta: "EL.Walka.dystans", wartosc: -1, aktywne: false, opis: L("EL.Walka.dystansOpis") }]
+    : karaDystansu(odleglosc) ? [{ etykieta: "EL.Walka.dystans", wartosc: karaDystansu(odleglosc), opis: `${Math.round(odleglosc)} m` }] : [];
+  // Druga broń: kara zależy od broni ataku (bez broni walczysz każdą kończyną bez kar).
+  const drugaBron = item ? [{ etykieta: "EL.Walka.drugaBron", wartosc: karaDrugiejBroni(item.system.kategoria, r), aktywne: false, opis: L("EL.Walka.drugaBronOpis") }] : [];
+
+  // Sytuacyjne (zasady walki). `efekt` zmienia obrażenia, `premiaObrazen` dodaje do obrażeń.
   w.push(
     { etykieta: "EL.Walka.polFlanka", wartosc: s.walka.polFlankaAtak, aktywne: false, premiaObrazen: s.walka.polFlankaObr },
     { etykieta: "EL.Walka.flanka", wartosc: s.walka.flankaAtak, aktywne: false, premiaObrazen: s.walka.flankaObr },
-    { etykieta: "EL.Walka.dystans", wartosc: -1, aktywne: false, opis: L("EL.Walka.dystansOpis") },
+    ...dystans,
     { etykieta: "EL.Walka.przeszkoda", wartosc: -3, aktywne: false },
     { etykieta: "EL.Walka.ciemnosc", wartosc: -2, aktywne: false },
     { etykieta: "EL.Walka.plaz", wartosc: -3, aktywne: false, efekt: "plaz", opis: L("EL.Walka.plazOpis") },
-    { etykieta: "EL.Walka.drugaBron", wartosc: -2, aktywne: false, opis: L("EL.Walka.drugaBronOpis") }
+    ...drugaBron
   );
   if (item?.system.improwizowana) w.push({ etykieta: "EL.Walka.improwizowana", wartosc: -2 });
   if (r.includes("szermiercza")) w.push({ etykieta: "EL.Rodzaj.szermiercza", wartosc: 2, opis: L("EL.Walka.szermierczaOpis") });
@@ -131,6 +145,8 @@ function zaznaczoneCele(aktor) {
   return [...game.user.targets].map(t => ({
     token: t.document.uuid, aktor: t.actor?.uuid, nazwa: t.name, img: t.document.texture.src,
     niesasiedni: !!moj && !sasiedniePola(polaZetonu(moj), polaZetonu(t)),
+    // Odległość w jednostkach sceny (metry), do kary za dystans; null bez żetonu atakującego.
+    odleglosc: moj ? canvas.grid.measurePath([moj.center, t.center]).distance : null,
     obrona: null, zastosowano: {}
   })).filter(c => c.aktor);
 }
@@ -156,7 +172,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const wynik = await przeprowadzTest(aktor, {
     tytul: `${zdolnosc?.nazwa ?? game.i18n.localize("EL.Atak.tytul")}: ${bron.nazwa}`,
     podtytul: cele.length ? cele.map(c => c.nazwa).join(", ") : game.i18n.localize("EL.Karta.brakCelu"),
-    wiersze: wierszeAtaku(aktor, item, bron),
+    wiersze: wierszeAtaku(aktor, item, bron, cele),
     szybki, rodzaj: "atak", trudnosc: false,
     uwaga: cele.length ? "" : game.i18n.localize("EL.Atak.bezCeluUwaga"),
     przedRzutem: wybor => {
@@ -189,6 +205,12 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   if (aktor.system.walka.poteznyAtak) zmiany["system.walka.poteznyAtak"] = 0;
   await aktor.update(zmiany);
   if (item && item.system.amunicja > 0) await item.update({ "system.amunicja": item.system.amunicja - 1 });
+  // Broń improwizowana rozpada się po 3 atakach (śledzi, nie usuwa: decyduje gracz albo MG).
+  if (item?.system.improwizowana) {
+    const ataki = (item.system.ataki ?? 0) + 1;
+    await item.update({ "system.ataki": ataki });
+    if (ataki >= ATAKI_IMPROWIZOWANEJ) await naCzat(game.i18n.format("EL.Czat.improwizowanaRozpad", { bron: item.name }), { aktor });
+  }
   return wynik;
 }
 

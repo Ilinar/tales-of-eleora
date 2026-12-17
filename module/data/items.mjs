@@ -33,6 +33,7 @@ export class BronData extends foundry.abstract.TypeDataModel {
       modyfikatory: new f.ArrayField(new f.SchemaField({ nazwa: tekst(), wartosc: liczba() })),
       reakcje: tekst(),                         // opis reakcji broni (Potężny Atak, Precyzja…)
       improwizowana: new f.BooleanField({ initial: false }),
+      ataki: liczba(0, { min: 0 }),             // ataki bronią improwizowaną (rozpada się po 3)
       zalozona: new f.BooleanField({ initial: true })   // w ręku: tylko taką broń atakuje się z karty i listy akcji
     };
   }

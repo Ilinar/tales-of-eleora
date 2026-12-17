@@ -449,3 +449,18 @@ test("atut „Działanie broni”: wiersze okna ataku", () => {
   assert.equal(w[1].premiaPenetracji, 1); assert.equal(w[1].aktywne, false);
   assert.equal(w[2].nadwyzka, 1);
 });
+
+import { karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci } from "../module/rules/bron.mjs";
+
+test("druga broń, dystans, Uniwersalna i Krótka", () => {
+  assert.equal(karaDrugiejBroni("ciezka", []), -3);
+  assert.equal(karaDrugiejBroni("lekka", ["sieczna"]), -2);
+  assert.equal(karaDrugiejBroni("lekka", ["kolna", "krotka"]), -1);
+  assert.equal(karaDystansu(19), -0); assert.equal(karaDystansu(20), -1); assert.equal(karaDystansu(45), -2);
+  const p = { bronLekka: 3, bronCiezka: 1, walkaWrecz: 4 };
+  assert.deepEqual(zamianyUmiejetnosci("bronLekka", ["uniwersalna"], p),
+    [{ zamiana: "bronCiezka", etykieta: "EL.Walka.uniwersalna.bronCiezka", wartosc: -2 }]);
+  assert.deepEqual(zamianyUmiejetnosci("bronLekka", ["krotka"], p),
+    [{ zamiana: "walkaWrecz", etykieta: "EL.Walka.krotkaWrecz", wartosc: 1 }]);
+  assert.deepEqual(zamianyUmiejetnosci("walkaWrecz", ["krotka"], p), []);
+});
