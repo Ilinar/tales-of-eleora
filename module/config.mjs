@@ -67,7 +67,8 @@ export const TYPY_OBRAZEN = {
 /**
  * Rodzaje (cechy) broni z karty Roll20. Pola liczbowe są używane przez automatykę:
  * - penetracja: punkty Pancerza ignorowane przy obrażeniach Fizycznych,
- * - stan + prog: po trafieniu za co najmniej `prog` obrażeń karta proponuje nałożenie stanu,
+ * - stan + prog + poziom: po trafieniu za co najmniej `prog` obrażeń karta proponuje nałożenie `poziom` poziomów stanu
+ *   (broń i atuty mogą to zmienić: pole „poziomStanu”, efekt atutu „bron”),
  * - bezParowania: obrońca nie może Parować,
  * - koscAtaku: domyślna premia/kara do puli ataku (do odznaczenia w oknie ataku).
  */
@@ -79,11 +80,11 @@ export const RODZAJE_BRONI = {
   kolna:          { etykieta: "EL.Rodzaj.kolna", penetracja: 1 },
   krotka:         { etykieta: "EL.Rodzaj.krotka" },
   miotana:        { etykieta: "EL.Rodzaj.miotana" },
-  obuchowa:       { etykieta: "EL.Rodzaj.obuchowa", stan: "oszolomienie", prog: 4 },
+  obuchowa:       { etykieta: "EL.Rodzaj.obuchowa", stan: "oszolomienie", prog: 4, poziom: 1 },
   palna:          { etykieta: "EL.Rodzaj.palna", penetracja: 2, zaciecie: 3 },
   poltorareczna:  { etykieta: "EL.Rodzaj.poltorareczna" },
   rzemieniowa:    { etykieta: "EL.Rodzaj.rzemieniowa", bezParowania: true },
-  sieczna:        { etykieta: "EL.Rodzaj.sieczna", stan: "krwawienie", prog: 4 },
+  sieczna:        { etykieta: "EL.Rodzaj.sieczna", stan: "krwawienie", prog: 4, poziom: 1 },
   szermiercza:    { etykieta: "EL.Rodzaj.szermiercza" },
   uniwersalna:    { etykieta: "EL.Rodzaj.uniwersalna" }
 };
@@ -225,5 +226,7 @@ export const EFEKTY_ATUTOW = {
   limit:      { cele: ["akcje", "reakcje"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },
   ochrona:    { cele: ["fizyczne", "obuchowe"] },
+  // Działanie broni: dodatkowe przebicie Pancerza, poziomy stanu z broni, obrażenia za przebicie ponad Pancerz.
+  bron:       { cele: ["penetracja", "krwawienie", "oszolomienie", "nadwyzka"] },
   reakcja:    { cele: null }
 };

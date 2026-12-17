@@ -69,6 +69,12 @@ Najprościej skopiować podobny istniejący plik i zmienić wartości.
 `drugiTyp` i `drugieObrazenia` (opcjonalnie), `rodzaje` (lista w nawiasach, np. `["kolna", "sieczna"]`), `zasieg`,
 `amunicja`, `modStaly`, `progStanu`, `reakcje` (tekst), `cena`, `ciezar`, `improwizowana` (true/false).
 
+Działanie rodzajów broni (opcjonalnie, domyślnie jak w zasadach):
+- `progStanu`: od ilu zadanych obrażeń Sieczna/Obuchowa wywołuje stan (domyślnie 4, np. Nahajka 5);
+- `poziomStanu`: ile poziomów Krwawienia/Oszołomienia nakłada trafienie (domyślnie 1);
+- `penetracjaMod`: przebicie Pancerza ponad to, co daje rodzaj (Kolna 1, Palna 2);
+- `nadwyzkaPenetracji`: ile obrażeń dodaje każdy punkt przebicia ponad Pancerz celu (domyślnie 0, czyli nic).
+
 ### Pancerz i tarcza
 Pancerz: `obrona`, `pancerz`, `odpornosc`, `ciezar`, `cena`. Tarcza: `zaslona`, `parowanie`, `ciezar`, `cena`.
 
@@ -186,6 +192,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `limit` | `akcje`, `reakcje` | więcej Akcji lub Reakcji na turę | `wartosc` |
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
 | `ochrona` | `fizyczne`, `obuchowe` | mniej otrzymanych obrażeń tego typu | `wartosc` |
+| `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz | `wartosc`, `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
 
 - `wartosc`: liczba (domyślnie 1). Może być ujemna, np. kara za cechę negatywną.
@@ -213,6 +220,12 @@ efekty:
   - obrazenia: bezBroni          # Tatuaż Skorpiona: ataki bez broni zadają Fizyczne,
     typ: fizyczne                # gdy gracz zaznaczy to w oknie ataku
     zawsze: false
+```
+
+```yaml
+efekty:
+  - bron: krwawienie             # Sieczne bronie nakładają 3 poziomy Krwawienia zamiast 1
+    wartosc: 3
 ```
 
 ```yaml

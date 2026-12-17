@@ -24,7 +24,7 @@ function efektyDoEdycji(efekty) {
       maWartosc: e.rodzaj !== "reakcja" && e.rodzaj !== "obrazenia",
       maNaPoziom: e.rodzaj === "statystyka",
       maTyp: e.rodzaj === "obrazenia",
-      maZawsze: e.rodzaj === "pula" || e.rodzaj === "obrazenia"
+      maZawsze: e.rodzaj === "pula" || e.rodzaj === "obrazenia" || e.rodzaj === "bron"
     };
   });
 }

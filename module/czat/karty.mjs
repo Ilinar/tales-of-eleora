@@ -48,7 +48,11 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   if (!r.trafienie) return r;
   const b = karta.atak.bron;
   const e = karta.atak.efekty ?? {};
-  const wspolne = { pancerz: o.pancerz, odpornosc: o.odpornosc, penetracja: b.penetracja, oszolomiony: o.oszolomiony, ochrona: o.ochrona };
+  // Przebicie Pancerza: z broni (rodzaje + pole „penetracjaMod”) i z okna ataku (Precyzja, efekty atutów).
+  const wspolne = {
+    pancerz: o.pancerz, odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona,
+    penetracja: (b.penetracja ?? 0) + (e.premiaPenetracji ?? 0), nadwyzka: (b.nadwyzka ?? 0) + (e.nadwyzka ?? 0)
+  };
   const glowne = policzObrazenia({
     ...wspolne,
     typ: typAtaku(karta),
@@ -57,8 +61,8 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     premia: (e.premiaObrazen ?? 0) + (o.zaskoczony ? 1 : 0)
   });
   const obrazenia = [glowne];
-  if (b.drugiTyp && b.drugieObrazenia > 0) obrazenia.push(policzObrazenia({ ...wspolne, typ: b.drugiTyp, bazowe: b.drugieObrazenia }));
-  const stany = stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu);
+  if (b.drugiTyp && b.drugieObrazenia > 0) obrazenia.push(policzObrazenia({ ...wspolne, nadwyzka: 0, typ: b.drugiTyp, bazowe: b.drugieObrazenia }));
+  const stany = stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu, { wszystkie: b.poziomStanu ?? 0, ...(e.poziomyStanow ?? {}) });
   return { ...r, obrazenia, stany };
 }
 
@@ -108,9 +112,13 @@ function kontekst(karta) {
           obrazeniaOpis: wynik?.obrazenia?.map(o => ({
             ...o,
             nazwa: game.i18n.localize(`EL.Obrazenia.${o.typDocelowy}`),
+            bazoweOpis: o.surowe - (o.zNadwyzki ?? 0),
             redukcjaNazwa: o.typ === "fizyczne" ? "EL.Pancerz.nazwa" : "EL.Odpornosc"
           })),
-          stanyOpis: wynik?.stany?.map(s => ({ id: s, nazwa: game.i18n.localize(`EL.Stan.${s}.nazwa`), zastosowano: cel.zastosowano?.[s] })),
+          stanyOpis: wynik?.stany?.map(s => ({
+            id: s.id, poziom: s.poziom, zastosowano: cel.zastosowano?.[s.id],
+            nazwa: game.i18n.localize(`EL.Stan.${s.id}.nazwa`) + (s.poziom > 1 ? ` (${s.poziom})` : "")
+          })),
           reakcjaNazwa: cel.obrona ? game.i18n.localize(`EL.Reakcja.${cel.obrona.reakcja}`) : ""
         };
       })
@@ -205,10 +213,11 @@ async function zadajZKarty({ wiadomosc, cel, stan = null }) {
   if (c.zastosowano?.[klucz]) return;
   const aktor = await fromUuid(c.aktor);
   if (!aktor) return;
-  if (stan) await aktor.zmienStan(stan, 1);
+  const wynik = wynikCelu(karta, c);
+  if (!wynik?.trafienie) return;
+  // Stan z broni: tyle poziomów, ile wynika z broni i atutów (np. 3 Krwawienia).
+  if (stan) await aktor.zmienStan(stan, wynik.stany?.find(s => s.id === stan)?.poziom ?? 1);
   else {
-    const wynik = wynikCelu(karta, c);
-    if (!wynik?.trafienie) return;
     await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa, miejsce: karta.atak.miejsce });
   }
   await zmienKarte(message, { typ: "zastosowano", cel, klucz });

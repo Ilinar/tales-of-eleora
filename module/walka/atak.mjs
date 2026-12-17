@@ -7,7 +7,7 @@ import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
-import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 
@@ -37,9 +37,19 @@ function daneBroni(item, aktor) {
     nazwa: item.name, img: item.img, id: item.id,
     obrazenia: s.obrazenia, typ: s.typ, drugiTyp: s.drugiTyp, drugieObrazenia: s.drugieObrazenia,
     rodzaje: [...s.rodzaje], penetracja: s.penetracja, progStanu: s.progStanu, bezParowania: s.bezParowania,
+    poziomStanu: s.poziomStanu, nadwyzka: s.nadwyzkaPenetracji,
     zaciecie: s.rodzaje.includes("palna") ? RODZAJE_BRONI.palna.zaciecie : 0,
     umiejetnosc: s.umiejetnosc, atrybut: s.atrybut
   };
+}
+
+/** Opis wiersza okna ataku, który zmienia działanie broni (przebicie, poziomy stanu, nadwyżka). */
+function opisDzialania(w) {
+  const f = (k, d) => game.i18n.format(k, d);
+  if (w.premiaPenetracji) return f("EL.Walka.opisPrzebicia", { ile: w.premiaPenetracji });
+  if (w.nadwyzka) return f("EL.Walka.opisNadwyzki", { ile: w.nadwyzka });
+  const [stan, ile] = Object.entries(w.poziomStanu ?? {})[0] ?? [];
+  return stan ? f("EL.Walka.opisPoziomuStanu", { stan: game.i18n.localize(`EL.Stan.${stan}.nazwa`), ile }) : "";
 }
 
 /** Wiersze puli ataku: atrybut + umiejętność + modyfikatory z karty + sytuacyjne (do zaznaczenia). */
@@ -97,6 +107,7 @@ function wierszeAtaku(aktor, item, bron) {
   const bezBroni = !item && !bron.bestia;
   const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
   w.push(...zmianyObrazen(atuty, { bezBroni, wrecz }).map(x => ({ ...x, opis: `→ ${L(`EL.Obrazenia.${x.typ}`)}` })));
+  w.push(...wierszeBroniZAtutow(atuty).map(x => ({ ...x, opis: opisDzialania(x) })));
   return w;
 }
 
@@ -135,7 +146,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
     ui.notifications.warn(game.i18n.localize("EL.Uwaga.oslepionyNiesasiedni"));
   }
   const miejsce = await new Roll("1d6").evaluate();
-  const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "" };
+  const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "", premiaPenetracji: 0, nadwyzka: 0, poziomyStanow: {} };
 
   const wynik = await przeprowadzTest(aktor, {
     tytul: `${zdolnosc?.nazwa ?? game.i18n.localize("EL.Atak.tytul")}: ${bron.nazwa}`,
@@ -149,6 +160,11 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
         if (w.efekt === "typObrazen") efekty.typ = w.typ;
         efekty.premiaObrazen += w.premiaObrazen ?? 0;
         efekty.premiaBroni += w.premiaBroni ?? 0;
+        efekty.premiaPenetracji += w.premiaPenetracji ?? 0;
+        efekty.nadwyzka += w.nadwyzka ?? 0;
+        for (const [stan, ile] of Object.entries(w.poziomStanu ?? {})) {
+          efekty.poziomyStanow[stan] = Math.max(efekty.poziomyStanow[stan] ?? 0, ile);
+        }
       }
     },
     dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), atak: { bron, efekty, cele, miejsce: miejsce.total,

@@ -24,6 +24,9 @@ export class BronData extends foundry.abstract.TypeDataModel {
       drugieObrazenia: liczba(0, { min: 0 }),
       rodzaje: new f.ArrayField(new f.StringField({ required: true, blank: false })),
       progStanu: liczba(0, { min: 0 }),         // 0 = próg domyślny rodzaju (4)
+      poziomStanu: liczba(0, { min: 0 }),       // ile poziomów stanu nakłada trafienie (0 = z rodzaju, zwykle 1)
+      penetracjaMod: liczba(),                  // przebicie Pancerza ponad rodzaje (Kolna 1, Palna 2)
+      nadwyzkaPenetracji: liczba(0, { min: 0 }), // obrażenia za każdy punkt przebicia ponad Pancerz celu (0 = brak)
       zasieg: tekst("1"),
       amunicja: liczba(0, { min: 0 }),          // 0 = broń bez amunicji
       modStaly: liczba(),
@@ -34,7 +37,7 @@ export class BronData extends foundry.abstract.TypeDataModel {
   }
 
   prepareDerivedData() {
-    this.penetracja = penetracjaBroni(this.rodzaje);
+    this.penetracja = Math.max(0, penetracjaBroni(this.rodzaje, this.penetracjaMod));
     this.bezParowania = this.rodzaje.some(r => RODZAJE_BRONI[r]?.bezParowania);
   }
 }

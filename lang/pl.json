@@ -102,6 +102,8 @@
       "heroizmOpis": "Wydaj Kość Heroizmu: dodaje sukcesy równe Woli.",
       "zuzyteStany": "Zużyte znaczniki",
       "penetracja": "penetracja Pancerza",
+      "przebicieUzyte": "przebicie {ile}",
+      "zaPrzebicie": "za przebicie ponad Pancerz",
       "miejsce": "Miejsce trafienia",
       "zaciecie": "Broń palna się zacięła (mniej niż 3 sukcesy): potrzebne dodatkowe przeładowanie.",
       "amunicja": "Pozostała amunicja",
@@ -135,6 +137,9 @@
       "wskazowka": "Zaznacz cel (klawisz T na tokenie) i kliknij Atak. W oknie zaznacz modyfikatory sytuacyjne. Obrońca odpowiada przyciskiem na karcie czatu."
     },
     "Walka": {
+      "opisPrzebicia": "przebicie Pancerza +{ile}",
+      "opisNadwyzki": "+{ile} obrażeń za każdy punkt przebicia ponad Pancerz",
+      "opisPoziomuStanu": "{stan} z broni: {ile} poziomy",
       "wlasciwosci": "Specjalne właściwości ataku",
       "wlasciwosciOpis": "Dodatkowe kości do każdego ataku, np. „Atak z ukrycia +2”. W oknie ataku są do zaznaczenia.",
       "turaZaskoczenia": "Tura Zaskoczenia",
@@ -186,6 +191,12 @@
       "modStaly": "Stały modyfikator",
       "progStanu": "Próg stanu",
       "progStanuOpis": "Od ilu obrażeń Obuchowa/Sieczna wywołuje stan. 0 = domyślnie 4.",
+      "poziomStanu": "Poziomy stanu",
+      "poziomStanuOpis": "Ile poziomów stanu (Krwawienie, Oszołomienie) nakłada trafienie. 0 = 1, jak w zasadach. Atut z efektem „Działanie broni” może dać więcej.",
+      "penetracjaMod": "Dodatkowe przebicie",
+      "penetracjaModOpis": "Punkty Pancerza pomijane ponad to, co daje rodzaj broni (Kolna 1, Palna 2). Może być ujemne.",
+      "nadwyzka": "Obrażenia za przebicie",
+      "nadwyzkaOpis": "Ile obrażeń dodaje każdy punkt przebicia ponad Pancerz celu. 0 = nic (jak w zasadach).",
       "rodzaje": "Rodzaje broni",
       "bezParowania": "przeciwnik nie może Parować",
       "modyfikatory": "Warunkowe modyfikatory ataku",
@@ -511,7 +522,8 @@
       "reakcjaCzat": "{nazwa} używa reakcji ({zrodlo})",
       "rodzaj": {
         "pula": "Kości do puli", "statystyka": "Statystyka", "limit": "Limit na turę",
-        "obrazenia": "Typ zadawanych obrażeń", "ochrona": "Mniej otrzymanych obrażeń", "reakcja": "Nowa reakcja"
+        "obrazenia": "Typ zadawanych obrażeń", "ochrona": "Mniej otrzymanych obrażeń", "reakcja": "Nowa reakcja",
+        "bron": "Działanie broni"
       },
       "cel": {
         "atak": "Atak", "obrona": "Obrona", "test": "Każdy test",
@@ -521,7 +533,9 @@
         "hart": "Hart", "zwinnosc": "Zwinność", "odskok": "Odskok",
         "akcje": "Akcje", "reakcje": "Reakcje",
         "bezBroni": "Atak bez broni", "wrecz": "Atak wręcz", "wszystkie": "Każdy atak",
-        "fizyczne": "Fizyczne", "obuchowe": "Obuchowe"
+        "fizyczne": "Fizyczne", "obuchowe": "Obuchowe",
+        "penetracja": "Przebicie Pancerza (punkty)", "krwawienie": "Krwawienie z broni (poziomy)",
+        "oszolomienie": "Oszołomienie z broni (poziomy)", "nadwyzka": "Obrażenia za przebicie ponad Pancerz"
       }
     },
     "Archetyp": {

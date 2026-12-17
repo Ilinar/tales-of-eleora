@@ -83,7 +83,7 @@ test("zastosowanie obrażeń, stany z broni, leczenie", () => {
   const w = zastosujObrazenia({ fizyczne: 1, obuchowe: 0, zatrucie: 0 }, [
     { typDocelowy: "fizyczne", wynik: 3 }, { typDocelowy: "krwawienie", wynik: 1 }, { typDocelowy: "zatrucie", wynik: 2 }]);
   assert.deepEqual(w, { fizyczne: 4, obuchowe: 0, zatrucie: 2, stany: { krwawienie: 1 } });
-  assert.deepEqual(stanyZBroni(["sieczna", "obuchowa"], 4), ["krwawienie", "oszolomienie"]);
+  assert.deepEqual(stanyZBroni(["sieczna", "obuchowa"], 4), [{ id: "krwawienie", poziom: 1 }, { id: "oszolomienie", poziom: 1 }]);
   assert.deepEqual(stanyZBroni(["obuchowa"], 4, 5), []);
   assert.deepEqual(wylecz({ fizyczne: 2, obuchowe: 3 }, 4), { fizyczne: 0, obuchowe: 1 });
 });
@@ -239,7 +239,7 @@ test("inicjatywa: los remisu stały dla id, różny dla różnych id", () => {
 });
 
 /* ---------- Atuty ---------- */
-import { efektyAtutow, wierszePuliZAtutow, premieStatystyk, premieLimitow, ochronaZAtutow, zmianyObrazen, reakcjeAtutow } from "../module/rules/atuty.mjs";
+import { efektyAtutow, wierszePuliZAtutow, premieStatystyk, premieLimitow, ochronaZAtutow, zmianyObrazen, reakcjeAtutow, wierszeBroniZAtutow } from "../module/rules/atuty.mjs";
 
 const atut = (name, efekty, aktywna = true) => ({ name, system: { aktywna, efekty } });
 const efekt = (rodzaj, cel, inne = {}) => ({ rodzaj, cel, wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "", ...inne });
@@ -412,4 +412,40 @@ test("Poziom Alchemii i efekt okrzyku", () => {
   assert.equal(efektOkrzyku(7, 3), 2);
   assert.equal(efektOkrzyku(2, 3), 0);
   assert.equal(efektOkrzyku(5, 0), 0);
+});
+
+test("Kolna i Palna: przebicie Pancerza widoczne w wyniku, płaz bez przebicia, nadwyżka", () => {
+  // Sztylet (Kolna) 2 + Przebicie 1 przeciw Pancerzowi 3: Pancerz zdejmuje 2, przebicie 1.
+  const k = policzObrazenia({ typ: "fizyczne", bazowe: 2, przebicie: 1, pancerz: 3, penetracja: penetracjaBroni(["kolna"]) });
+  assert.equal(k.wynik, 1); assert.equal(k.redukcjaPancerza, 2); assert.equal(k.penetracjaUzyta, 1);
+  // Palna przeciw Pancerzowi 1: przebicie liczy się tylko do wysokości Pancerza, bez nadwyżki nic więcej.
+  const p = policzObrazenia({ typ: "fizyczne", bazowe: 3, pancerz: 1, penetracja: penetracjaBroni(["palna"]) });
+  assert.equal(p.wynik, 3); assert.equal(p.penetracjaUzyta, 1); assert.equal(p.zNadwyzki, 0);
+  // Nadwyżka: 2 obrażenia za każdy punkt przebicia ponad Pancerz.
+  const n = policzObrazenia({ typ: "fizyczne", bazowe: 3, pancerz: 1, penetracja: 2, nadwyzka: 2 });
+  assert.equal(n.zNadwyzki, 2); assert.equal(n.wynik, 5);
+  // Płaz (Obuchowe): Odporność, przebicie nie działa.
+  const o = policzObrazenia({ typ: "obuchowe", bazowe: 2, odpornosc: 2, penetracja: 1, nadwyzka: 1 });
+  assert.equal(o.wynik, 0); assert.equal(o.penetracjaUzyta, 0); assert.equal(o.zNadwyzki, 0);
+  // Dodatkowe przebicie z pola broni (Kolna + 1).
+  assert.equal(penetracjaBroni(["kolna"], 1), 2);
+});
+
+test("Sieczna/Obuchowa: poziomy stanu z broni i atutów (największy), próg", () => {
+  assert.deepEqual(stanyZBroni(["sieczna"], 3), []);
+  assert.deepEqual(stanyZBroni(["sieczna"], 4, 0, { wszystkie: 3 }), [{ id: "krwawienie", poziom: 3 }]);
+  assert.deepEqual(stanyZBroni(["sieczna", "obuchowa"], 5, 5, { krwawienie: 3 }),
+    [{ id: "krwawienie", poziom: 3 }, { id: "oszolomienie", poziom: 1 }]);
+  assert.deepEqual(stanyZBroni(["sieczna"], 4, 0, { wszystkie: 0, krwawienie: 2 }), [{ id: "krwawienie", poziom: 2 }]);
+});
+
+test("atut „Działanie broni”: wiersze okna ataku", () => {
+  const ef = efektyAtutow([{ name: "Rzeźnik", system: { efekty: [
+    { rodzaj: "bron", cel: "krwawienie", wartosc: 3 },
+    { rodzaj: "bron", cel: "penetracja", wartosc: 1, zawsze: false },
+    { rodzaj: "bron", cel: "nadwyzka", wartosc: 1 }] } }]);
+  const w = wierszeBroniZAtutow(ef);
+  assert.deepEqual(w[0], { etykieta: "Rzeźnik", wartosc: 0, aktywne: true, atut: true, poziomStanu: { krwawienie: 3 } });
+  assert.equal(w[1].premiaPenetracji, 1); assert.equal(w[1].aktywne, false);
+  assert.equal(w[2].nadwyzka, 1);
 });

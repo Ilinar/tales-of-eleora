@@ -55,7 +55,7 @@ const POLA = {
     umiejetnosc: { ...wybor(UMIEJETNOSCI), pusty: true }, atrybut: wybor(ATRYBUTY),
     obrazenia: liczba, typObrazen: { ...wybor(TYPY_OBRAZEN), pole: "typ" },
     drugiTyp: { ...wybor(TYPY_OBRAZEN), pusty: true }, drugieObrazenia: liczba,
-    rodzaje: lista(RODZAJE_BRONI), progStanu: liczba, zasieg: tekst, amunicja: liczba, modStaly: liczba,
+    rodzaje: lista(RODZAJE_BRONI), progStanu: liczba, poziomStanu: liczba, penetracjaMod: liczba, nadwyzkaPenetracji: liczba, zasieg: tekst, amunicja: liczba, modStaly: liczba,
     reakcje: tekst, cena: tekst, ciezar: liczba, improwizowana: { typ: "tak/nie" }
   },
   pancerz: { obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },

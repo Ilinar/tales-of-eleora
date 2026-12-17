@@ -20,18 +20,25 @@ export function penetracjaBroni(rodzaje = [], dodatkowa = 0) {
  * @param {number} [a.premia=0]          np. flanka, Zaskoczenie, Półtoraręczna
  * @param {number} [a.pancerz=0]
  * @param {number} [a.odpornosc=0]
- * @param {number} [a.penetracja=0]
+ * @param {number} [a.penetracja=0]     punkty Pancerza pomijane przy Fizycznych (Kolna, Palna, Precyzja…)
+ * @param {number} [a.nadwyzka=0]       obrażenia za każdy punkt przebicia ponad Pancerz celu
  * @param {boolean} [a.oszolomiony=false]  Obuchowe zadane Oszołomionemu zamieniają się w Fizyczne
  * @param {boolean} [a.nieuniknione=false] bez redukcji
  * @param {Record<string, number>} [a.ochrona] dodatkowa redukcja wg typu z atutów (np. Mocna Głowa: {obuchowe: 1})
  */
 export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pancerz = 0, odpornosc = 0,
-  penetracja = 0, oszolomiony = false, nieuniknione = false, ochrona = {} }) {
-  const surowe = Math.max(0, (Number(bazowe) || 0) + (Number(przebicie) || 0) + (Number(premia) || 0));
-  let zPancerza = 0, zAtutu = 0;
+  penetracja = 0, nadwyzka = 0, oszolomiony = false, nieuniknione = false, ochrona = {} }) {
+  let surowe = Math.max(0, (Number(bazowe) || 0) + (Number(przebicie) || 0) + (Number(premia) || 0));
+  let zPancerza = 0, zAtutu = 0, penetracjaUzyta = 0, zNadwyzki = 0;
   if (!nieuniknione) {
-    if (typ === "fizyczne") zPancerza = Math.max(0, (Number(pancerz) || 0) - (Number(penetracja) || 0));
-    else if (typ === "obuchowe") zPancerza = Math.max(0, Number(odpornosc) || 0);
+    if (typ === "fizyczne") {
+      const p = Math.max(0, Number(penetracja) || 0), pz = Math.max(0, Number(pancerz) || 0);
+      zPancerza = Math.max(0, pz - p);
+      penetracjaUzyta = Math.min(p, pz);
+      // Przebicie ponad Pancerz: `nadwyzka` obrażeń za każdy nadmiarowy punkt (pole broni albo efekt atutu).
+      zNadwyzki = Math.max(0, p - pz) * Math.max(0, Number(nadwyzka) || 0);
+      surowe += zNadwyzki;
+    } else if (typ === "obuchowe") zPancerza = Math.max(0, Number(odpornosc) || 0);
     zAtutu = Math.max(0, Number(ochrona?.[typ]) || 0);
   }
   const redukcja = zPancerza + zAtutu;
@@ -42,6 +49,8 @@ export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pa
     typDocelowy: konwersja ? "fizyczne" : typ,
     konwersja,
     surowe,
+    penetracjaUzyta,
+    zNadwyzki,
     redukcja: Math.min(redukcja, surowe),
     // Do opisu na karcie: ile zdjął Pancerz/Odporność, a ile atut (np. Mocna Głowa).
     redukcjaPancerza: Math.min(zPancerza, surowe),
@@ -71,15 +80,19 @@ export function zastosujObrazenia(stan, obrazenia) {
  * @param {string[]} rodzaje
  * @param {number} zadane      obrażenia zadane głównym typem (po redukcji)
  * @param {number} [prog=0]    próg z broni (0 = domyślny z rodzaju)
+ * @param {Record<string, number>} [poziomy]  ile poziomów stanu nakłada trafienie: `wszystkie` (pole broni
+ *   „poziomStanu”) albo klucz stanu (efekt atutu „bron”); liczy się największa wartość, domyślnie z rodzaju
+ * @returns {{id: string, poziom: number}[]}
  */
-export function stanyZBroni(rodzaje = [], zadane = 0, prog = 0) {
-  const wynik = [];
+export function stanyZBroni(rodzaje = [], zadane = 0, prog = 0, poziomy = {}) {
+  const wynik = new Map();
   for (const r of rodzaje) {
     const def = RODZAJE_BRONI[r];
-    if (!def?.stan) continue;
-    if (zadane >= (prog || def.prog)) wynik.push(def.stan);
+    if (!def?.stan || zadane < (prog || def.prog)) continue;
+    const poziom = Math.max(def.poziom ?? 1, Number(poziomy.wszystkie) || 0, Number(poziomy[def.stan]) || 0);
+    wynik.set(def.stan, Math.max(wynik.get(def.stan) ?? 0, poziom));
   }
-  return [...new Set(wynik)];
+  return [...wynik].map(([id, poziom]) => ({ id, poziom }));
 }
 
 /**

@@ -70,3 +70,17 @@ export function zmianyObrazen(efekty, { bezBroni = false, wrecz = false } = {}) 
 export function reakcjeAtutow(efekty) {
   return efekty.filter(e => e.rodzaj === "reakcja").map(e => ({ nazwa: e.nazwa || e.zrodlo, opis: e.opis ?? "", zrodlo: e.zrodlo }));
 }
+
+/**
+ * Działanie broni z atutów (efekt `bron`) jako wiersze okna ataku (0 kości): dodatkowe przebicie Pancerza, poziomy
+ * Krwawienia/Oszołomienia z broni, obrażenia za przebicie ponad Pancerz. `zawsze: false` = do zaznaczenia w oknie.
+ */
+export function wierszeBroniZAtutow(efekty) {
+  return efekty.filter(e => e.rodzaj === "bron" && n(e.wartosc)).map(e => {
+    const w = { etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true };
+    if (e.cel === "penetracja") w.premiaPenetracji = n(e.wartosc);
+    else if (e.cel === "nadwyzka") w.nadwyzka = n(e.wartosc);
+    else w.poziomStanu = { [e.cel]: n(e.wartosc) };
+    return w;
+  });
+}
