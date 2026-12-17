@@ -1,7 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 17 grudnia 2026 · wersja 0.2.1 + w przygotowaniu: etap 2 (archetypy, typy, plemiona, stany)
-i reszta starej karty z Roll20 (magia, alchemia, okrzyki, Hart, Zwinność, Odskok)
+Ostatnia aktualizacja: 17 grudnia 2026 · wersja 0.2.1 + przed wydaniem: archetypy, typy, plemiona i stany, reszta starej
+karty z Roll20 (magia, alchemia, okrzyki, Hart, Zwinność, Odskok), lista akcji i reakcji oraz poprawki broni
 
 ## W skrócie
 
@@ -13,6 +13,11 @@ pancerza ani Przebicia w pamięci.
 i MG, tracker walki, tabelę ran, test sporny, Wspieranie, atuty, bestie i HUD tokena sprawdził automat sterujący
 przeglądarką jako MG i dwóch graczy. Znalezione błędy są poprawione. Nadal to wersja testowa: automat nie zastąpi
 prawdziwej sesji, więc zgłaszajcie wszystko, co działa inaczej niż przy stole.
+
+**17 grudnia 2026 automat sprawdził też wszystko, co doszło po wersji 0.2.1:** archetypy, typy, plemiona i stany,
+koszt w PD, magię, alchemię, okrzyki, Hart, Zwinność, Odskok i Bieg, obronę warunkową i właściwości ataku, listę
+akcji i reakcji oraz poprawki broni (Precyzja, przebicie Kolnej, broń w ręku, druga broń, dystans, progi stanów).
+Przy okazji powtórzył testy z 16 grudnia. Wszystkie sprawdzenia przeszły i nie trzeba było niczego poprawiać.
 
 ## Instalacja
 
@@ -100,7 +105,7 @@ Krytyczny sukces można włączyć lub wyłączyć, tak samo obrażenia ze stan�
 (domyślnie 1). „Tabela ran” (domyślnie włączona); wyłączona to wariant dla początkujących, w którym postać spadająca
 do 0 od obrażeń Fizycznych od razu ginie.
 
-### Archetypy, plemię i stan (etap 2, jeszcze nie testowane w Foundry)
+### Archetypy, plemię i stan (etap 2, sprawdzone automatem)
 - Nowe kompendia **Archetypy i Typy** (11 archetypów, 56 typów, w folderach według archetypu) oraz **Plemiona i Stany**
   (9 plemion, Kmieć, Mieszczanin, Szlachta). Tekst pochodzi z aktualnej strony zasad.
 - Na kartę przeciąga się **typ**: jego archetyp dochodzi sam. Zakładka Archetyp pokazuje obok siebie poziomy archetypu
@@ -117,7 +122,7 @@ do 0 od obrażeń Fizycznych od razu ginie.
 - Zdolności z poziomów są na razie tylko opisami. Działać same zaczną w ostatnim etapie, razem z atutami.
 - **Ustawienie świata „Koszt poziomu Typu”:** 10 × nowy poziom (podręcznik) albo 5 × nowy poziom (wariant).
 
-### Reszta starej karty z Roll20 (jeszcze nie testowane w Foundry)
+### Reszta starej karty z Roll20 (sprawdzone automatem)
 Wszystko, co miała karta Roll20, jest już w Foundry. Zaklęcia, receptury i okrzyki to przedmioty: przeciąga się je
 z kompendium albo tworzy własne przyciskiem **+** w ramce na zakładce Bitwa (jak na Roll20, gdzie wpisywało się je
 ręcznie).
@@ -146,7 +151,7 @@ ręcznie).
   Roll20, także modyfikatory Obrony, Zasłony, Parowania, Uniku, Pancerza, Odporności, Ataku, Celowania, Hartu,
   Zwinności, Odskoku, Mocy i Koncentracji.
 
-### Lista akcji i reakcji (jeszcze nie testowane w Foundry)
+### Lista akcji i reakcji (sprawdzone automatem)
 Na zakładce Bitwa jest sekcja **Akcje i reakcje** w trzech kolumnach: Akcje, Reakcje, Darmowe. Lista bierze się z tego,
 co postać ma teraz: zdolności z archetypów i typów do osiągniętego poziomu (np. „Niosący Pył”, Cień poziom 4), reakcje
 z atutów (Dowódca: „Okrzyk jako reakcja”), reakcje broni (Potężny Atak, Precyzja…), okrzyki, zaklęcia i Magiczne Gesty.
@@ -159,7 +164,7 @@ Przygotowanie, Zasłona, Celowanie, Atak Okazyjny, Unik, Dobycie, Wyzwolenie…,
 - Przygotowanie, Zasłona, Celowanie, Unik, Parowanie, Odskok i Bieg z listy działają jak dotychczasowe przyciski.
 - Shift+klik: bez okien (Akcja, pierwsza broń w ręku).
 
-### Bronie (poprawki z 17 grudnia, jeszcze nie testowane w Foundry)
+### Bronie (poprawki z 17 grudnia, sprawdzone automatem)
 - **Broń w ręku:** w Ekwipunku przy broni jest przełącznik (pięść = w ręku, pudełko = w plecaku). Ramka Ataki na
   zakładce Bitwa, reakcje broni na liście i wybór broni przy ataku z listy biorą tylko broń w ręku. Nowa broń
   i broń na starych postaciach jest w ręku.
@@ -250,6 +255,9 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 
 ## Co sprawdzić na pierwszej sesji
 
+Automat przeszedł całą tę listę w Foundry v14. Na sesji sprawdźcie, czy działa to tak samo u was i czy wyniki
+zgadzają się z tym, jak gracie przy stole.
+
 - [ ] Lista akcji i reakcji: typ Cień na poziomie 3 nie ma „Niosący Pył”, po awansie na 4 ma. Dodanie Kuszy dodaje
       „Precyzję” do Reakcji, usunięcie ją zabiera. Klik reakcji zmniejsza Reakcje (poniżej zera: podświetlenie).
       „Przeklęty Dotyk” (Charakternik) pyta o Akcję albo Reakcję. Atak Okazyjny z listy zużywa Reakcję.
@@ -330,8 +338,8 @@ i zróbcie zrzut czerwonych linii.
 
 ## Plan
 
-- **Teraz:** testy archetypów, plemion i stanów, reszty starej karty (magia, alchemia, okrzyki) i listy akcji
-  i reakcji, poprawki błędów i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
+- **Teraz:** wydanie z archetypami, resztą starej karty, listą akcji i reakcji i poprawkami broni (automat sprawdził
+  je 17 grudnia), testy na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
   z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
 - **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
 - **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.

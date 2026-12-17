@@ -4,8 +4,8 @@ Własny **system** Foundry (id `tales-of-eleora`, nie moduł) dla autorskiego RP
 Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
 
 ## Status
-- Etap 1 przetestowany (wersja 0.2.1). **Etapy 2, 2b (reszta karty Roll20) i 3 (lista akcji i reakcji) zbudowane,
-  jeszcze nie testowane w Foundry.** Zakres, decyzje i kolejność dalszych etapów (4 Arkana, 5 Wiara i Dzika Magia,
+- Etap 1 przetestowany (wersja 0.2.1). **Etapy 2, 2b (reszta karty Roll20), 3 (lista akcji i reakcji) i poprawki broni
+  przeszły testy automatem w Foundry v14 (17.12.2026), czekają na wydanie.** Zakres, decyzje i kolejność dalszych etapów (4 Arkana, 5 Wiara i Dzika Magia,
   obie wstrzymane: autor przebudowuje magię, więc magii nie ruszamy poza poprawkami; 6 kreator postaci, 7 mechanika typów z atutami) są w `docs/PLAN.md`. Wyciąg zasad i niejasności:
   `docs/ZASADY-NOTATKI.md`. Instrukcja dla autora treści: `CONTRIBUTING.md`.
 - Treść archetypów, typów i plemion pochodzi ze strony zasad (karta Roll20 ma w tym przestarzałe dane).
