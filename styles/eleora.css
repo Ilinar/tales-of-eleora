@@ -37,7 +37,8 @@
 .eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .window-content :is(h3, h4) { color: var(--el-akcent); }
 .eleora .imie, .eleora .imie::placeholder { color: var(--el-akcent); }
 /* Tabele: rdzeń Foundry v14 daje nagłówkom ciemne tło i szare paski wierszom; u nas jasno, jak reszta karty. */
-.eleora :is(.tabela-atakow, .tabela-celow, table.zrodla) :is(thead, thead tr, tbody tr, tbody tr:nth-child(odd), tbody tr:nth-child(even)) { background: transparent; }
+.eleora :is(.tabela-atakow, .tabela-celow, table.zrodla) { background: transparent; margin: 0.25rem 0; }
+.eleora :is(.tabela-atakow, .tabela-celow, table.zrodla) :is(thead, thead tr, tbody tr, tbody tr:nth-child(odd), tbody tr:nth-child(even)) { background: transparent; border: none; }
 .eleora :is(.tabela-atakow, .tabela-celow, table.zrodla) th {
   background: transparent; color: var(--el-akcent); font-weight: bold; text-shadow: none;
   border-bottom: 1px solid var(--el-ramka);

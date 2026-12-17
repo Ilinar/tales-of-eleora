@@ -253,7 +253,7 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - Wspieranie: w zasadach najpierw rzuca pomocnik, u nas po teście głównym. Wynik liczy się tak samo.
 - Magiczne Gesty klika się przed Inkantacją. Niewykorzystane przepadają z nową turą.
 
-### Celowanie na przeciwnikach (nowe, jeszcze nie sprawdzone automatem)
+### Celowanie na przeciwnikach
 Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
 - Na zakładce Bitwa jest ramka **Celowanie** z listą przeciwników: portret, nazwa, poziom Celowania (+1 do +3),
   Oznaczenie, Precyzja. Kliknięcie nazwy pokazuje żeton na mapie.
@@ -270,7 +270,7 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
 - Lista czyści się po zakończeniu walki w trackerze i przy „Resetowaniu Modyfikatorów”. Usunięcie żetonu z mapy
   zdejmuje go ze wszystkich list Celowania (i z walki). Dawne pole Celowania zamienia się samo we wpis „Dowolny cel”.
 
-### Drobne poprawki zakładki Bitwa (nie sprawdzone automatem)
+### Drobne poprawki zakładki Bitwa (sprawdzone automatem)
 - Nagłówki tabel Ataki i Celowanie są czytelne (wcześniej ciemny tekst na ciemnym pasku).
 - Obrażenia broni zapisane jednakowo: „3 + Przebicie Fizyczne”, „0 + Przebicie Obuchowe” (bez broni). Drugi typ
   obrażeń jest bez Przebicia, np. „…, 1 Podpalenie”.
