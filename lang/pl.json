@@ -507,6 +507,10 @@
     },
     "Zdolnosc": {
       "lista": "Akcje i reakcje",
+      "przypiete": "Przypięte",
+      "przypieteWskazowka": "Kliknij gwiazdkę przy akcji, żeby przypiąć ją tutaj.",
+      "przypnij": "Przypnij na górze listy",
+      "odepnij": "Odepnij",
       "brak": "Brak zdolności z archetypów, atutów, broni ani magii. Pojawią się same po dodaniu przedmiotów albo awansie.",
       "podstawowe": "Podstawowe akcje i reakcje",
       "wskazowka": "Lista bierze się z tego, co postać ma teraz: archetypy do osiągniętego poziomu, atuty, broń, okrzyki, zaklęcia, przedmioty. Kliknięcie zużywa Akcję albo Reakcję i pokazuje opis w czacie. Shift: bez okien.",

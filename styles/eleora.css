@@ -299,3 +299,19 @@
 .eleora .zdolnosc .koszt-reakcja { background: #a5523a; }
 .eleora .zdolnosc .koszt-wybor { background: linear-gradient(90deg, #3a6ea5 50%, #a5523a 50%); }
 .eleora .zdolnosc .koszt-darmowa { background: #4a8a4a; }
+
+/* Panel Ataki / Magia / Alchemia / Okrzyki na górze Bitwy: widać jeden naraz. */
+.eleora .zakladki-panelu { display: flex; gap: 0.2rem; border-bottom: 1px solid var(--el-akcent); margin-bottom: 0.3rem; }
+.eleora .zakladki-panelu a { padding: 0.15rem 0.6rem; border-radius: 4px 4px 0 0; color: var(--el-szary); }
+.eleora .zakladki-panelu a.aktywna { background: var(--el-akcent); color: #fff; }
+.eleora .zakladki-panelu .liczba { font-size: 0.8em; opacity: 0.7; }
+.eleora .panel-walki .panel h3 { border-bottom: none; }
+
+/* Ulubione akcje: gwiazdka przy przycisku i sekcja „Przypięte”. */
+.eleora .zdolnosc { position: relative; }
+.eleora .zdolnosc .ulubiona { position: absolute; right: 0.3rem; top: 0.15rem; color: var(--el-szary); opacity: 0.5; font-size: 0.85em; }
+.eleora .zdolnosc:hover .ulubiona, .eleora .zdolnosc .ulubiona.przypieta { opacity: 1; }
+.eleora .zdolnosc .ulubiona.przypieta { color: var(--el-akcent); }
+.eleora .zdolnosc button { padding-right: 1.4rem; }
+.eleora .przypiete { border-bottom: 1px dashed var(--el-ramka); margin-bottom: 0.3rem; }
+.eleora .przypiete h4 { color: var(--el-akcent); }

@@ -170,3 +170,17 @@ export function grupujZdolnosci(lista) {
     darmowe: lista.filter(z => z.koszt.rodzaj === "darmowa")
   };
 }
+
+/**
+ * Rozdziela listę zdolności na przypięte (ulubione, w kolejności przypięcia) i resztę.
+ * Klucze, których nie ma na liście (np. usunięty przedmiot), są pomijane.
+ * @param {object[]} lista  zdolności z polem `klucz`
+ * @param {string[]} klucze klucze przypiętych
+ * @returns {{ ulubione: object[], reszta: object[] }}
+ */
+export function rozdzielUlubione(lista, klucze = []) {
+  const zbior = new Set(klucze);
+  const ulubione = klucze.map(k => lista.find(z => z.klucz === k)).filter(Boolean)
+    .filter((z, i, t) => t.indexOf(z) === i);
+  return { ulubione, reszta: lista.filter(z => !zbior.has(z.klucz)) };
+}

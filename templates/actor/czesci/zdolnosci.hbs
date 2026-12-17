@@ -5,6 +5,8 @@
   <div class="zdolnosc">
     <button type="button" class="{{#if wlaczona}}wlaczona{{/if}}" data-action="akcja" data-akcja="zdolnosc" data-indeks="{{indeks}}" data-tooltip="{{opisTekst}}">
       <span class="koszt koszt-{{koszt.rodzaj}}" data-tooltip="{{koszt.tekst}}">{{ikona}}</span> {{nazwa}}</button>
+    <a class="ulubiona {{#if ulubiona}}przypieta{{/if}}" data-action="ulubiona" data-klucz="{{klucz}}"
+      data-tooltip="{{#if ulubiona}}EL.Zdolnosc.odepnij{{else}}EL.Zdolnosc.przypnij{{/if}}"><i class="{{#if ulubiona}}fa-solid{{else}}fa-regular{{/if}} fa-star"></i></a>
     {{#if zrodloTekst}}<span class="zrodlo">{{zrodloTekst}}</span>{{/if}}
   </div>
   {{else}}<p class="wskazowka">—</p>

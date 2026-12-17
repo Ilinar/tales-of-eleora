@@ -270,6 +270,14 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
 - Lista czyści się po zakończeniu walki w trackerze i przy „Resetowaniu Modyfikatorów”. Dawne pole Celowania
   zamienia się samo we wpis „Dowolny cel”.
 
+### Zakładka Bitwa: panel walki i przypięte akcje (nowe, jeszcze nie sprawdzone automatem)
+- **Ataki, Magia, Alchemia i Okrzyki** są teraz na samej górze zakładki Bitwa, w jednej ramce z czterema
+  przyciskami. Widać tylko wybraną listę, a przy nazwie jest liczba pozycji (np. „Magia 3”). Wybór zapamiętuje
+  każda postać osobno: mag otworzy kartę na Magii, wojownik na Atakach.
+- **Przypięte akcje:** przy każdej pozycji listy Akcje i reakcje jest gwiazdka. Kliknięcie przenosi akcję do sekcji
+  **Przypięte** na górze listy. Ponowne kliknięcie gwiazdki ją odpina. Przypięte widać przy każdym filtrze i nie
+  powtarzają się niżej. Akcja z usuniętego przedmiotu po prostu znika z Przypiętych.
+
 ## Co sprawdzić na pierwszej sesji
 
 Automat przeszedł całą tę listę w Foundry v14. Na sesji sprawdźcie, czy działa to tak samo u was i czy wyniki

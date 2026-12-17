@@ -10,7 +10,7 @@ import { rzutZaklecia, rzutOkrzyku } from "../walka/magia.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
 import { atakuj, rzutObrony } from "../walka/atak.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { zdolnosciPostaci, grupujZdolnosci, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
+import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
 import { poziomyTypu, stanPoziomu } from "../rules/rozwoj.mjs";
 import { archetypyPostaci, kosztRozwojuPostaci } from "../postac/rozwoj.mjs";
@@ -20,6 +20,9 @@ const { ActorSheetV2 } = foundry.applications.sheets;
 const T = `systems/${SYSTEM_ID}/templates/actor`;
 
 const ZAKLADKI = ["wszystko", "postac", "bitwa", "archetyp", "ekwipunek", "pd"];
+
+/** Panele na górze zakładki Bitwa: widać jeden naraz. */
+const PANELE_WALKI = { ataki: "EL.Ataki", magia: "EL.Magia.nazwa", alchemia: "EL.Receptura.alchemia", okrzyki: "EL.Okrzyk.lista" };
 
 /** Linia z danymi przedmiotu pod nazwą przy „Postuj” (receptura, zaklęcie, okrzyk). */
 function infoPrzedmiotu(item) {
@@ -62,7 +65,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       akcja: ArkuszPostaci.#akcja,
       stan: ArkuszPostaci.#stan,
       celPoziom: ArkuszPostaci.#celPoziom,
-      celPokaz: ArkuszPostaci.#celPokaz
+      celPokaz: ArkuszPostaci.#celPokaz,
+      panelWalki: ArkuszPostaci.#panelWalki,
+      ulubiona: ArkuszPostaci.#ulubiona
     }
   };
 
@@ -151,7 +156,18 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       };
     });
 
+    const bronieZalozone = bronie.filter(b => b.item.system.zalozona);
+    const okrzyki = typ("okrzyk").map(i => ({
+      item: i, umiejetnosc: L(UMIEJETNOSCI[i.system.umiejetnosc]?.etykieta ?? ATRYBUTY[i.system.atrybut]?.etykieta ?? "")
+    }));
+    // Wybrany panel: najpierw stan arkusza (obserwator), potem flaga postaci.
+    let panelWalki = this.#panel ?? aktor.getFlag(SYSTEM_ID, "panelWalki");
+    if (!PANELE_WALKI[panelWalki]) panelWalki = "ataki";
+    const liczby = { ataki: bronieZalozone.length + 1, magia: typ("zaklecie").length, alchemia: typ("receptura").length, okrzyki: okrzyki.length };
+    const panele = Object.entries(PANELE_WALKI).map(([klucz, etykieta]) => ({ klucz, nazwa: L(etykieta), liczba: liczby[klucz], aktywny: klucz === panelWalki }));
+
     return Object.assign(ctx, {
+      panelWalki, panele,
       plemie, stan, archetypy, archetypyKrotko, cele,
       rozwoj: kosztRozwojuPostaci(aktor),
       aktor, s, system: s, zrodlo: aktor._source.system, zakladka: this.zakladka, zakladki: ZAKLADKI,
@@ -159,11 +175,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       mg: game.user.isGM,
       umierajacy: !!aktor.umierajacy,
       edytowalny: this.isEditable,
-      atrybuty, bronie, bronieZalozone: bronie.filter(b => b.item.system.zalozona),
+      atrybuty, bronie, bronieZalozone,
       brakZalozonej: bronie.length > 0 && !bronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, zaklecia, receptury,
-      okrzyki: typ("okrzyk").map(i => ({
-        item: i, umiejetnosc: L(UMIEJETNOSCI[i.system.umiejetnosc]?.etykieta ?? ATRYBUTY[i.system.atrybut]?.etykieta ?? "")
-      })),
+      okrzyki,
       opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },
       ...this.#listaZdolnosci(items),
       pancerze: typ("pancerz"), tarcze: typ("tarcza"),
@@ -195,11 +209,17 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     }
     this.#zdolnosci = lista;
     const filtr = this.filtrZdolnosci;
-    const widok = lista.map((z, indeks) => ({
+    const klucze = aktor.getFlag(SYSTEM_ID, "ulubione") ?? [];
+    const wszystkie = lista.map((z, indeks) => ({
       ...z, indeks, zrodloTekst: etykietaZrodla(z),
       ikona: { akcja: "A", reakcja: "R", darmowa: "◇", wybor: "A/R" }[z.koszt.rodzaj],
-      wlaczona: z.wywolanie === "magiczneGesty" && s.magia?.gestyGotowe
-    })).filter(z => !filtr || z.grupa === filtr || (filtr === "inne" && ["postac", "wlasne"].includes(z.grupa)));
+      wlaczona: z.wywolanie === "magiczneGesty" && s.magia?.gestyGotowe,
+      ulubiona: klucze.includes(z.klucz)
+    }));
+    // Przypięte stoją na górze bez filtra i nie powtarzają się niżej.
+    const { ulubione, reszta } = rozdzielUlubione(wszystkie, klucze);
+    const widok = reszta.filter(z => !filtr || z.grupa === filtr || (filtr === "inne" && ["postac", "wlasne"].includes(z.grupa)));
+    const grupyUlubionych = grupujZdolnosci(ulubione);
     const grupy = grupujZdolnosci(widok);
     const kolumny = podstawowe => ["akcje", "reakcje", "darmowe"].map(k => ({
       klucz: k, nazwa: L(`EL.Zdolnosc.grupa.${k}`), lista: grupy[k].filter(z => (z.grupa === "podstawowe") === podstawowe)
@@ -207,6 +227,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const grupyFiltra = ["podstawowe", "archetyp", "atut", "ekwipunek", "magia", "inne"];
     return {
       zdolnosci: kolumny(false), zdolnosciPodstawowe: kolumny(true),
+      zdolnosciUlubione: ["akcje", "reakcje", "darmowe"].map(k => ({ klucz: k, nazwa: L(`EL.Zdolnosc.grupa.${k}`), lista: grupyUlubionych[k] }))
+        .filter(k => k.lista.length),
+      maUlubione: ulubione.length > 0,
       maPodstawowe: widok.some(z => z.grupa === "podstawowe"),
       maZdolnosci: widok.some(z => z.grupa !== "podstawowe"),
       filtrZdolnosci: filtr,
@@ -425,6 +448,30 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         return naCzat(game.i18n.format("EL.Czat.resetModyfikatorow", { nazwa: a.name }), { aktor: a });
       }
     }
+  }
+
+  /** Przełącznik panelu Ataki / Magia / Alchemia / Okrzyki; wybór zapamiętuje postać. */
+  #panel = null;
+
+  static async #panelWalki(ev, el) {
+    const panel = el.dataset.panel;
+    if (!PANELE_WALKI[panel]) return;
+    if (this.isEditable) {
+      this.#panel = null;
+      return this.document.setFlag(SYSTEM_ID, "panelWalki", panel);
+    }
+    this.#panel = panel;
+    return this.render();
+  }
+
+  /** Gwiazdka przy akcji: przypnij na górze listy albo odepnij. */
+  static async #ulubiona(ev, el) {
+    if (!this.isEditable) return;
+    const klucz = el.dataset.klucz;
+    const klucze = [...(this.document.getFlag(SYSTEM_ID, "ulubione") ?? [])];
+    const i = klucze.indexOf(klucz);
+    if (i >= 0) klucze.splice(i, 1); else klucze.push(klucz);
+    return this.document.setFlag(SYSTEM_ID, "ulubione", klucze);
   }
 
   /** Lewy klik: +1 poziom stanu, prawy (contextmenu) obsługiwany w _onRender przez data-action też. */

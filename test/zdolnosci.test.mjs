@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parsujKoszt, zdolnosciZHtml, zdolnosciBroni, zdolnosciPostaci, grupujZdolnosci, toAtak } from "../module/rules/zdolnosci.mjs";
+import { parsujKoszt, zdolnosciZHtml, zdolnosciBroni, zdolnosciPostaci, grupujZdolnosci, toAtak, rozdzielUlubione } from "../module/rules/zdolnosci.mjs";
 import { markdown, podzielPoziomy } from "../tools/markdown.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -120,4 +120,12 @@ test("zdjęta broń (nie w ręku) nie daje reakcji na liście", () => {
   assert.equal(zdolnosciPostaci({ items: [bron(false)] }).length, 0);
   assert.equal(zdolnosciPostaci({ items: [bron(true)] }).length, 1);
   assert.equal(zdolnosciPostaci({ items: [bron(undefined)] }).length, 1); // stare dane bez pola
+});
+
+test("ulubione: kolejność przypięcia, pominięte nieistniejące, bez powtórzeń w reszcie", () => {
+  const lista = ["a", "b", "c", "d"].map(klucz => ({ klucz }));
+  const { ulubione, reszta } = rozdzielUlubione(lista, ["c", "zniknal", "a", "c"]);
+  assert.deepEqual(ulubione.map(z => z.klucz), ["c", "a"]);
+  assert.deepEqual(reszta.map(z => z.klucz), ["b", "d"]);
+  assert.deepEqual(rozdzielUlubione(lista).reszta.length, 4);
 });
