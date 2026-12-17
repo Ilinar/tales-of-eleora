@@ -54,6 +54,9 @@ Otrzymujesz 1 punkt Pancerza.
 | `archetypy/<archetyp>/` | `archetyp` (plik `_archetyp.md`) albo `typ` | archetypy i ich typy, folder na archetyp |
 | `plemiona/` | `plemie` | plemiona |
 | `stany/` | `stan` | Kmieć, Mieszczanin, Szlachta |
+| `zaklecia/` | `zaklecie` | zaklęcia (folder na razie pusty) |
+| `receptury/<rodzaj>/` | `receptura` | receptury alchemiczne, podfolder na rodzaj (`mikstury`, `masci`, `oliwy`, `trucizny`, `pyly`, `petardy`, `zastrzyki`, `race`, `inne`) |
+| `okrzyki/` | `okrzyk` | okrzyki |
 | `bestiariusz/` | `bestia` | bestie z Księgi Bestii (wzór: `wilk.md`, z komentarzami) |
 | `zasady/` | `dziennik` | strony zasad (tylko `nazwa` i opis) |
 
@@ -70,6 +73,31 @@ Pancerz: `obrona`, `pancerz`, `odpornosc`, `ciezar`, `cena`. Tarcza: `zaslona`, 
 
 ### Przedmiot
 `miejsce` (podreczny, schowek, ubior, ozdoba), `ilosc`, `splendor`, `ciezar`, `cena`.
+
+### Zaklęcie (`zaklecie`)
+`typMagii` (tekst, np. `Arkana` albo `Wiara`; grupuje zaklęcia na karcie), `poziom`, `trudnosc`, `wzmocnienia`
+(domyślna liczba Wzmocnień, zwykle 0), `mod` (dodatkowe kości przy tym zaklęciu). Trudność Inkantacji w grze to
+`trudnosc` + `poziom` × Wzmocnienia. Opis zaklęcia trafia na kartę rzutu w czacie.
+
+```markdown
+---
+typ: zaklecie
+nazwa: Kula Ognia
+typMagii: Arkana
+poziom: 2
+trudnosc: 2
+---
+Opis działania zaklęcia.
+```
+
+### Receptura (`receptura`)
+`rodzaj` (mikstura, masc, oliwa, trucizna, pyl, zastrzyk, petarda, raca, inne), `poziom`, `zatrucie`, `ilosc`
+(zwykle pomijane), `cena`. Plik kładzie się w podfolderze rodzaju, np. `receptury/mikstury/antidotum.md`.
+
+### Okrzyk (`okrzyk`)
+`atrybut` (zwykle `charyzma`), `umiejetnosc` (np. `perswazja`, `blef`, `zastraszanie`), `wymagane` (efekt liczy się
+za każde tyle sukcesów, zwykle 3), `auto` (sukcesy automatyczne), `przeciw: hart`, gdy okrzyk jest testem spornym
+przeciw Hartowi celu.
 
 ## Archetypy i typy
 

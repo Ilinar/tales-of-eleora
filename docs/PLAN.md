@@ -1,6 +1,8 @@
 # Tales of Eleora — system dla Foundry VTT: plan
 
-Status: **etap 1 przetestowany** (wersja 0.2.1), **etap 2 zbudowany** (archetypy, typy, plemiona, stany), czeka na testy w Foundry (robią je testerzy; postępy dla nich: `docs/POSTEPY.md`). Wzór karty z Roll20 (HTML z sheetworkerami, bez CSS) jest w `_ref/roll20/sheet.html`.
+Status: **etap 1 przetestowany** (wersja 0.2.1), **etap 2 i 2b zbudowane** (archetypy, typy, plemiona, stany; reszta
+starej karty z Roll20: magia, alchemia, okrzyki, Hart, Zwinność, Odskok), czekają na testy w Foundry (robią je
+testerzy; postępy dla nich: `docs/POSTEPY.md`). Wzór karty z Roll20 (HTML z sheetworkerami, bez CSS) jest w `_ref/roll20/sheet.html`.
 
 ## Cel
 
@@ -62,13 +64,16 @@ Najdziwniejsze atuty dostają krótki skrypt.
 Kolejność ustalona z użytkownikiem 2026-12-16:
 1. **Rdzeń**: karta, testy, walka, dwa rodzaje obrażeń, licznik akcji, stany, szkielet atutów (zbudowany, 0.2.1).
 2. **Archetypy, Typy, Plemiona, Stan** (zbudowany, opis niżej).
-3. **Okrzyki i alchemia** (dane są w sheetworkerze karty Roll20: `OKRZYKI`, `RECEPTURY`).
-4. **Magia Arkanów**.
+   **2b. Wszystkie funkcje starej karty z Roll20** (dodane 2026-12-17, zbudowane, opis niżej).
+3. ~~Okrzyki i alchemia~~: wchłonięte przez etap 2b.
+4. **Magia Arkanów** (na bazie przedmiotu `zaklecie` z etapu 2b).
 5. **Magia Wiary + Dzika Magia / Emanacje**.
 6. **Kreator postaci** krok po kroku: plemię → stan → archetyp i typ → atuty → atrybuty i umiejętności, z limitami
    tworzenia (200 PD, atrybut ≤ 3, atuty ≤ 50 PD, 1 poziom typu) i zapisem wydatków do PD.
 7. **Mechanika zdolności typów razem z atutami**: punkty zaczepienia `efekty` z `module/rules/atuty.mjs` także
    w poziomach typów i archetypów oraz w plemionach (np. Wzrost Mocy, Przyzwyczajenie Smołyczy: +1 Wytrzymałości).
+   Tu wraca **Eksperyment** z Roll20 (Inkantacja z dodatkowymi kośćmi równymi Wzmocnieniom) jako zdolność typu,
+   nie osobny przycisk (decyzja użytkownika 2026-12-17).
 
 Testy przy stole są możliwe już po etapie 1.
 
@@ -254,6 +259,32 @@ archetypy) usunięte bez migracji.
 2. Premie plemion są przypisane tylko tam, gdzie strona wprost wymienia umiejętność. Reszta (np. „długie marsze”,
    „odnajdywanie drogi”) zostaje w opisie.
 3. Zmiana typu w tym samym archetypie zachowuje poziom.
+
+## Etap 2b: wszystkie funkcje starej karty z Roll20 (zbudowany 2026-12-17)
+
+**Decyzje użytkownika:** przed etapem 4 przenieść wszystko, co miała karta Roll20. Zaklęcie, okrzyk i receptura to
+przedmioty (Itemy) przeciągane na kartę, jak zaklęcia i modlitwy w WFRP4e; gracz może też utworzyć własny przyciskiem
+„+”. Eksperyment nie dostaje przycisku (wraca w etapie 7). Tabeli „Tworzenie Postaci” nie odtwarzamy (zastąpi ją
+kreator z etapu 6). Okrzyki i receptury mają kompendia z danymi starej karty, więc etap 3 jest wchłonięty.
+
+**Zrobione:**
+- Hart (Intelekt + Wola + Splendor), Zwinność (Siła + Zręczność), Odskok (Zwinność, zużywa Reakcję) z rzutami i
+  bonusami, rzut Biegu, Brawura. Statystyki mają klucze `s:<statystyka>` w teście spornym i we Wsparciu
+  (`config.STATYSTYKI_TESTU`, `walka/testy.mjs`).
+- Obrona warunkowa i opis obrony, specjalne właściwości ataku (wiersze do zaznaczenia w oknach).
+- `zaklecie` (typ magii, poziom, Trudność, Wzmocnienia, mod) i ustawienia magii aktora (`system.magia`). Wzory w
+  `rules/magia.mjs`, rzut w `walka/magia.mjs`. Okno testu ma pole Wzmocnień, które przelicza Trudność.
+- `receptura` (rodzaj, poziom, Zatrucie, ilość, cena) i Poziom Alchemii; kompendium 108 receptur z `RECEPTURY`
+  (`content/receptury/<rodzaj>/`).
+- `okrzyk` (atrybut, umiejętność, wymagane sukcesy, sukcesy automatyczne, `przeciw: hart`); kompendium 9 okrzyków z
+  `OKRZYKI`. Karta czatu pokazuje „Efekt ×N”.
+- Reset modyfikatorów zeruje to samo co w Roll20. Notatki schowka.
+
+**Założenia:**
+1. Koncentracja spada o 1 przy każdej Inkantacji, także z Gestami (w Roll20 Gesty jej nie odejmowały).
+2. Obrona warunkowa dodaje kości do puli obrony (w Roll20 była rzucana osobnymi pulami obok wyniku).
+3. Okrzyk sporny liczy efekt z sukcesów okrzyku, a wynik sporu pokazuje przewagę (opis okrzyku mówi, kiedy liczą się
+   „przebicia”).
 
 ## Weryfikacja (etap 1)
 

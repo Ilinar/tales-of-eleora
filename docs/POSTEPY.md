@@ -1,6 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 17 grudnia 2026 · wersja 0.2.1 + etap 2 w przygotowaniu (archetypy, typy, plemiona, stany)
+Ostatnia aktualizacja: 17 grudnia 2026 · wersja 0.2.1 + w przygotowaniu: etap 2 (archetypy, typy, plemiona, stany)
+i reszta starej karty z Roll20 (magia, alchemia, okrzyki, Hart, Zwinność, Odskok)
 
 ## W skrócie
 
@@ -116,6 +117,31 @@ do 0 od obrażeń Fizycznych od razu ginie.
 - Zdolności z poziomów są na razie tylko opisami. Działać same zaczną w ostatnim etapie, razem z atutami.
 - **Ustawienie świata „Koszt poziomu Typu”:** 10 × nowy poziom (podręcznik) albo 5 × nowy poziom (wariant).
 
+### Reszta starej karty z Roll20 (jeszcze nie testowane w Foundry)
+Wszystko, co miała karta Roll20, jest już w Foundry. Zaklęcia, receptury i okrzyki to przedmioty: przeciąga się je
+z kompendium albo tworzy własne przyciskiem **+** w ramce na zakładce Bitwa (jak na Roll20, gdzie wpisywało się je
+ręcznie).
+- **Magia:** ramka Magia pokazuje Moc i Koncentrację. W „Ustawieniach magii” wybiera się atrybut magii, umiejętność
+  (Arkana, Obrządki, Empatia, Występy, Alchemia), dodatkowe atrybuty, bonusy Mocy i Koncentracji, Gesty i adnotacje.
+  Zaklęcie ma typ magii (grupuje listę, np. Arkana), Poziom, Trudność, Wzmocnienia i modyfikator. Rzut otwiera okno
+  testu: pole Wzmocnień przelicza Trudność (Trudność + Poziom × Wzmocnienia), do zaznaczenia są **Gesty**
+  (dodatkowe kości, zabierają Reakcję) i **Zachowaj Koncentrację**. Każda Inkantacja zabiera Akcję i 1 Koncentracji,
+  a „Zamknięcie formuły” przywraca Koncentrację. Eksperymentu nie ma: wróci jako zdolność typu. Kompendium
+  „Zaklęcia” jest na razie puste.
+- **Alchemia:** Poziom Alchemii (Intelekt + Alchemia + modyfikator) i lista receptur według rodzaju, z polem Ilość.
+  Kompendium „Receptury alchemiczne”: 108 receptur ze starej karty w folderach (Mikstury, Maści, Oliwy, Pyły,
+  Trucizny, Petardy).
+- **Okrzyki:** rzut liczy efekt „co 3 sukcesy” i doliczy sukcesy automatyczne. Okrzyki „przeciw Hartowi” (Obelga,
+  Groźba…) z zaznaczonym celem są testem spornym, a cel odpowiada Hartem. Kompendium „Okrzyki”: 9 okrzyków.
+- **Hart, Zwinność, Odskok, Bieg:** w ramce Obrona i Akcje, z rzutami. Hart = Intelekt + Wola + Splendor, Zwinność =
+  Siła + Zręczność, Odskok = Zwinność (zabiera Reakcję), Bieg = Krzepa + Bieganie + modyfikator Biegu. Hart i Zwinność
+  można też wybrać jako test przeciwnika w teście spornym.
+- **Obrona warunkowa** (Ustawienia Obrony) i **specjalne właściwości ataku** (Szczegóły w ramce Ataki): nazwane
+  dodatkowe kości do zaznaczenia w oknie obrony albo ataku. Opis Obrony pojawia się na karcie obrony w czacie.
+- Brawura w ramce Heroizm, notatki schowka na zakładce Ekwipunek. „Resetowanie modyfikatorów” zeruje teraz, jak na
+  Roll20, także modyfikatory Obrony, Zasłony, Parowania, Uniku, Pancerza, Odporności, Ataku, Celowania, Hartu,
+  Zwinności, Odskoku, Mocy i Koncentracji.
+
 ### Atuty
 Cechy i zdolności to przedmioty, które przeciąga się na kartę (zakładka Postać, sekcja Cechy i zdolności). Atut może
 mieć **efekty**, które działają same:
@@ -165,6 +191,9 @@ wilka jest nazwaną premią +3 przy Percepcji, którą zaznacza się w oknie tes
 - Atuty: 8 przykładowych (Tatuaż Skorpiona, Gruba Skóra, Z Innej Gliny, Mocna Głowa, Oburęczność, Dowódca,
   Szczęściarz, Przekonujący). Resztę uzupełni autor.
 - Bestiariusz: na razie jedna bestia do testów, Wilk z Księgi Bestii.
+- Receptury alchemiczne: 108 (ze starej karty Roll20).
+- Okrzyki: 9 (ze starej karty Roll20).
+- Zaklęcia: na razie puste (Słowa Mocy dojdą w etapie magii Arkanów).
 - Zasady: opisy stanów, rodzajów broni oraz utraty przytomności i tabeli ran.
 
 Broń, pancerze i przedmioty pochodzą z karty Roll20.
@@ -184,6 +213,7 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - Krwawienie umierającej postaci nie mija samo. Tabelę ran sprawdza się dopiero po zatamowaniu albo uleczeniu.
 - Test sporny: remis wygrywa inicjator, ale 0 : 0 nie (tak jak przy ataku).
 - Wspieranie: w zasadach najpierw rzuca pomocnik, u nas po teście głównym. Wynik liczy się tak samo.
+- Inkantacja zawsze zabiera 1 Koncentracji, także z Gestami (na Roll20 przycisk Gesty jej nie zabierał).
 
 ## Co sprawdzić na pierwszej sesji
 
@@ -233,6 +263,15 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - [ ] Wspieranie: drugi gracz zaznacza swój token i klika „Wesprzyj”. Jego sukcesy dorzucają kości; drugi pomocnik
       nie ma już przycisku (limit 1). Krytyczna porażka pomocnika oblewa test.
 
+- [ ] Magia: ustawcie atrybut i umiejętność magii, utwórzcie zaklęcie (typ Arkana, Poziom 2, Trudność 2) i rzućcie.
+      W oknie zmieńcie Wzmocnienia na 1: Trudność rośnie do 4. Po rzucie Koncentracja spada o 1, a Akcje o 1. Z Gestami
+      dochodzą kości i spada Reakcja. „Zachowaj Koncentrację” nie zabiera Koncentracji. „Zamknięcie formuły” ją przywraca.
+- [ ] Alchemia: przeciągnijcie Antidotum z kompendium; jest w grupie Mikstury, Ilość zmienia się na liście, dymek
+      wysyła recepturę z Poziomem i Zatruciem na czat. Poziom Alchemii = Intelekt + Alchemia.
+- [ ] Okrzyki: Otucha bez celu – na karcie „Efekt ×N”. Groźba z zaznaczonym celem – test sporny, cel odpowiada Hartem.
+- [ ] Hart, Zwinność, Odskok (zabiera Reakcję) i Bieg rzucają poprawną pulą.
+- [ ] Obrona warunkowa i właściwość ataku pojawiają się w oknie jako pozycje do zaznaczenia.
+
 **Zgłaszając błąd, napiszcie:** co klikaliście, czego się spodziewaliście i co się stało. Dołączcie zrzut ekranu.
 Jeśli pojawił się czerwony komunikat albo coś się nie otwiera, naciśnijcie F12, wybierzcie zakładkę „Console”
 i zróbcie zrzut czerwonych linii.
@@ -241,15 +280,17 @@ i zróbcie zrzut czerwonych linii.
 
 - Atutów, których nie da się opisać dostępnymi efektami (znaczniki na celach, towarzysze zwierzęcy, efekty na początek
   lub koniec tury). Na razie są opisem.
-- Magii: Arkanów, Wiary, Dzikiej Magii i Emanacji.
-- Alchemii i okrzyków.
-- Danych archetypów i kreatora tworzenia postaci.
+- Zasad magii Arkanów (składanie formuł ze Słów Mocy), Wiary, Dzikiej Magii i Emanacji. Zaklęcia można już
+  wpisywać i rzucać jak na Roll20.
+- Kreatora tworzenia postaci.
 - Reakcji „Oddanie inicjatywy”. Na razie MG może ręcznie przestawić kolejność w trackerze.
 - Skryptów z Roll20 (np. portretu na żeton). Pasek Zdrowia tokena bierze dane z karty.
 
 ## Plan
 
-1. **Teraz:** pierwsze testy przy stole, poprawki błędów i potwierdzenie zasad z autorem.
-2. **Etap 2:** archetypy z poziomami, plemiona, pełniejsze cechy broni i pancerzy, tworzenie postaci.
-3. **Etap 3:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
-4. **Etap 4:** magia Wiary oraz Dzika Magia i Emanacje.
+- **Teraz:** testy archetypów, plemion i stanów oraz reszty starej karty (magia, alchemia, okrzyki), poprawki błędów
+  i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem z resztą starej karty.
+- **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
+- **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.
+- **Etap 6:** kreator postaci krok po kroku.
+- **Etap 7:** działające zdolności typów i archetypów razem z atutami (m.in. Eksperyment w magii).

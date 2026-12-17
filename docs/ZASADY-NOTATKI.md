@@ -183,6 +183,12 @@ Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprz
 - Plemiona: część premii nie mówi, której umiejętności dotyczy („testy w czasie długich marszów”, „odnajdywanie
   drogi”, „testy przeciwko zwierzętom”). W Foundry są tylko w opisie.
 
+## Do sprawdzenia przez autora: receptury i okrzyki ze starej karty (import 2026-12-17)
+- **Napar z Morskiej Rosy** nie ma opisu działania.
+- **Petarda Ogłuszająca** występuje dwa razy: na poziomie 2 i na poziomie 5 (w kompendium jako „Petarda Ogłuszająca
+  (poz. 5)”). Czy to dwie różne receptury?
+- Receptury i okrzyki pochodzą z karty Roll20, nie ze strony zasad. Warto porównać ze stroną (ceny, Zatrucie, opisy).
+
 ## Jeszcze nieprzeczytane dosłownie
 - Statystyki (wzory wyprowadzone): część stoi na streszczeniach.
 - Ekwipunek: cechy broni, pancerze, ceny, przelicznik Gryf/grosz.
