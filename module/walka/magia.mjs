@@ -1,4 +1,6 @@
 /**
+ * Zaklęcia i okrzyki.
+ *
  * Inkantacja zaklęcia (karta Roll20: przycisk „Rzut” przy czarze). Pula = Moc (z rozbiciem na źródła), Trudność
  * = Trudność + Poziom × Wzmocnienia (pole Wzmocnień w oknie przelicza ją na bieżąco).
  * W oknie do zaznaczenia: Gesty (+kości z ustawień magii, zużywają Reakcję) i Zachowanie Koncentracji.
@@ -8,7 +10,7 @@
  * Eksperyment z Roll20 wróci w etapie 7 jako zdolność typu.
  */
 import { ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
-import { przeprowadzTest, wierszeStanow } from "./testy.mjs";
+import { przeprowadzTest, wierszeStanow, wierszeTestu } from "./testy.mjs";
 import { wierszePuliZAtutow } from "../rules/atuty.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
 
@@ -69,5 +71,27 @@ export async function rzutZaklecia(aktor, item, { szybki = false } = {}) {
   if (!opcje.zachowaj) zmiany["system.magia.koncentracjaMod"] = s.magia.koncentracjaMod - 1;
   await aktor.update(zmiany);
   if (opcje.gesty) await aktor.uzyjReakcji();
+  return wynik;
+}
+
+/**
+ * Okrzyk (karta Roll20: sekcja Okrzyki). Test atrybutu z umiejętnością, sukcesy automatyczne doliczane do wyniku,
+ * karta pokazuje „Efekt ×N” = ⌊sukcesy / wymagane⌋. Okrzyk „przeciw Hartowi” z zaznaczonym celem idzie jako test
+ * sporny, a cel odpowiada Hartem. Zużywa Akcję.
+ */
+export async function rzutOkrzyku(aktor, item, { szybki = false } = {}) {
+  const o = item.system;
+
+  const atrybut = ATRYBUTY[o.atrybut] ? o.atrybut : "charyzma";
+  const umiejetnosc = UMIEJETNOSCI[o.umiejetnosc] ? o.umiejetnosc : null;
+  const wynik = await przeprowadzTest(aktor, {
+    tytul: item.name,
+    podtytul: game.i18n.localize(umiejetnosc ? UMIEJETNOSCI[umiejetnosc].etykieta : ATRYBUTY[atrybut].etykieta),
+    wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc }),
+    szybki, trudnosc: false,
+    spor: o.przeciw === "hart" ? "s:hart" : null,
+    dodatki: { img: item.img, opis: await wzbogac(o.opis, item), auto: o.auto, okrzyk: { wymagane: o.wymagane, auto: o.auto } }
+  });
+  if (wynik) await aktor.update({ "system.akcje.wartosc": aktor.system.akcje.wartosc - 1 });
   return wynik;
 }

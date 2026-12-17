@@ -97,6 +97,16 @@
     </div>
     {{/if}}
 
+    {{#if typ_okrzyk}}
+    <div class="siatka-pol">
+      <label>{{localize "EL.Bron.atrybut"}} <select name="system.atrybut">{{selectOptions opcjeAtrybutow selected=s.atrybut}}</select></label>
+      <label>{{localize "EL.Okrzyk.umiejetnosc"}} <select name="system.umiejetnosc">{{selectOptions opcjeUmiejetnosciZBrakiem selected=s.umiejetnosc}}</select></label>
+      <label data-tooltip="EL.Okrzyk.wymaganeOpis">{{localize "EL.Okrzyk.wymagane"}} <input type="number" name="system.wymagane" value="{{s.wymagane}}" min="0"></label>
+      <label>{{localize "EL.Okrzyk.auto"}} <input type="number" name="system.auto" value="{{s.auto}}" min="0"></label>
+      <label data-tooltip="EL.Okrzyk.przeciwOpis">{{localize "EL.Okrzyk.przeciw"}} <select name="system.przeciw">{{selectOptions opcjePrzeciw selected=s.przeciw}}</select></label>
+    </div>
+    {{/if}}
+
     {{#if typ_receptura}}
     <div class="siatka-pol">
       <label>{{localize "EL.Receptura.rodzajNazwa"}} <select name="system.rodzaj">{{selectOptions opcjeReceptur selected=s.rodzaj}}</select></label>

@@ -113,6 +113,19 @@ export class RecepturaData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/**
+ * Okrzyk (karta Roll20: sekcja Okrzyki): test atrybutu z umiejętnością. `wymagane`: „za każde N sukcesów”,
+ * `auto`: sukcesy automatyczne, `przeciw: "hart"`: test sporny, cel odpowiada Hartem.
+ */
+export class OkrzykData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), atrybut: tekst("charyzma"), umiejetnosc: tekst("perswazja"),
+      wymagane: liczba(3, { min: 0 }), auto: liczba(0, { min: 0 }), przeciw: tekst("")
+    };
+  }
+}
+
 /** Poziom archetypu albo typu: nazwa zdolności i jej opis (HTML). */
 const poziomy = () => new f.ArrayField(new f.SchemaField({ nazwa: tekst(), opis: tekst() }), {
   initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "" }))

@@ -263,4 +263,21 @@
     <p class="wskazowka">{{localize "EL.Receptura.brak"}}</p>
     {{/each}}
   </section>
+
+  <section class="ramka okrzyki">
+    <h3>{{localize "EL.Okrzyk.lista"}} <a class="dodaj" data-action="itemUtworz" data-typ="okrzyk" data-tooltip="EL.Okrzyk.nowy"><i class="fa-solid fa-plus"></i></a></h3>
+    <ul class="lista-przedmiotow">
+      {{#each okrzyki}}
+      <li class="draggable" data-item-id="{{item.id}}">
+        <img src="{{item.img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{item.name}}</span>
+        <span class="info">{{umiejetnosc}}{{#if item.system.przeciw}} · {{localize "EL.Okrzyk.przeciwHart"}}{{/if}}</span>
+        <a class="rzut" data-action="rzutOkrzyku" data-tooltip="EL.Okrzyk.rzut"><i class="fa-solid fa-dice-d6"></i></a>
+        <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+        <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+      </li>
+      {{else}}
+      <li class="wskazowka">{{localize "EL.Okrzyk.brak"}}</li>
+      {{/each}}
+    </ul>
+  </section>
 </section>

@@ -61,6 +61,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       efekty: item.type === "cecha" ? efektyDoEdycji(item.system.efekty) : [],
       opcjeMiejsc: opcje(MIEJSCA_PRZEDMIOTU),
       opcjeReceptur: opcje(RODZAJE_RECEPTUR, v => v.etykieta),
+      opcjeUmiejetnosciZBrakiem: { "": game.i18n.localize("EL.Bron.samAtrybut"), ...opcje(UMIEJETNOSCI, v => v.etykieta) },
+      opcjePrzeciw: { "": game.i18n.localize("EL.Okrzyk.zwykly"), hart: game.i18n.localize("EL.Okrzyk.przeciwHart") },
       opcjeWszystkichUmiejetnosci: opcje(UMIEJETNOSCI, v => v.etykieta),
       ekwipunekPrzedmiotu: ["bron", "pancerz", "tarcza", "przedmiot"].includes(item.type),
       maPoziomy: item.type === "archetyp" || item.type === "typ",

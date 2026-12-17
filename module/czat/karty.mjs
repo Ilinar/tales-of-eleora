@@ -5,6 +5,7 @@
  */
 import { SYSTEM_ID, CZESCI_CIALA } from "../config.mjs";
 import { ocenTest } from "../rules/wynik.mjs";
+import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni } from "../rules/obrazenia.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
@@ -17,11 +18,15 @@ export function kartaZWiadomosci(message) {
 
 /* ---------- Wyliczenia na podstawie danych karty ---------- */
 
-/** Ocena karty: kości testu razem z kośćmi ze Wsparcia; krytyczna porażka wspierającego oblewa test. */
+/**
+ * Ocena karty: kości testu razem z kośćmi ze Wsparcia; krytyczna porażka wspierającego oblewa test.
+ * Sukcesy spoza kości: Heroizm (`dodatkowe`) i automatyczne (`auto`, np. okrzyk).
+ */
 export function ocenKarte(karta) {
   const wsparcie = karta.wsparcie ?? [];
   return ocenTest({
-    wyniki: [...karta.wyniki, ...wsparcie.flatMap(w => w.wyniki)], trudnosc: karta.trudnosc, dodatkowe: karta.dodatkowe,
+    wyniki: [...karta.wyniki, ...wsparcie.flatMap(w => w.wyniki)], trudnosc: karta.trudnosc,
+    dodatkowe: (Number(karta.dodatkowe) || 0) + (Number(karta.auto) || 0),
     prog: karta.prog ?? 4, krytycznySukces: karta.krytycznySukces, porazkaWsparcia: wsparcie.some(w => w.krytyczna)
   });
 }
@@ -77,6 +82,7 @@ function kontekst(karta) {
     rodzajObrona: karta.rodzaj === "obrona",
     trybProg: karta.trybProg
   };
+  if (karta.okrzyk) ctx.efektOkrzyku = efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane);
   if (karta.spor) {
     ctx.spor = {
       ...karta.spor,

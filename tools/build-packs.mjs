@@ -35,7 +35,7 @@ const SYSTEM = JSON.parse(fs.readFileSync(path.join(KORZEN, "system.json"), "utf
 const PAKIET_FOLDERU = {
   bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", atuty: "atuty", zasady: "zasady", bestiariusz: "bestiariusz",
   archetypy: "archetypy", plemiona: "plemiona", stany: "plemiona", zaklecia: "zaklecia",
-  receptury: "receptury"
+  receptury: "receptury", okrzyki: "okrzyki"
 };
 /** Foldery w kompendium dla całych folderów treści (podfoldery archetypów dostają folder automatycznie). */
 const FOLDER_W_KOMPENDIUM = { plemiona: "Plemiona", stany: "Stany" };
@@ -67,6 +67,10 @@ const POLA = {
   stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" } },
   zaklecie: { typMagii: tekst, poziom: liczba, trudnosc: liczba, wzmocnienia: liczba, mod: liczba },
   receptura: { rodzaj: wybor(RODZAJE_RECEPTUR), poziom: liczba, zatrucie: liczba, ilosc: liczba, cena: tekst },
+  okrzyk: {
+    atrybut: wybor(ATRYBUTY), umiejetnosc: { ...wybor(UMIEJETNOSCI), pusty: true },
+    wymagane: liczba, auto: liczba, przeciw: { typ: "wybor", opcje: ["hart"], pusty: true }
+  },
   dziennik: {},
   bestia: {} // pola bestii sprawdza dokumentBestii() niżej
 };

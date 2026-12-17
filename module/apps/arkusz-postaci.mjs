@@ -6,7 +6,7 @@ import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU,
   UMIEJETNOSCI_MAGII, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR
 } from "../config.mjs";
-import { rzutZaklecia } from "../walka/magia.mjs";
+import { rzutZaklecia, rzutOkrzyku } from "../walka/magia.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
 import { atakuj, rzutObrony } from "../walka/atak.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -28,6 +28,8 @@ function infoPrzedmiotu(item) {
     case "receptura": return [L(RODZAJE_RECEPTUR[s.rodzaj]?.etykieta ?? "EL.Receptura.rodzaj.inne"),
       `${L("EL.Zaklecie.poziom")} ${s.poziom}`, `${L("EL.Zatrucie.nazwa")} ${s.zatrucie}`,
       `${L("EL.Przedmiot.ilosc")} ${s.ilosc}`, s.cena].filter(Boolean).join(" · ");
+    case "okrzyk": return [L(UMIEJETNOSCI[s.umiejetnosc]?.etykieta ?? ATRYBUTY[s.atrybut]?.etykieta ?? ""),
+      game.i18n.format("EL.Okrzyk.co", { n: s.wymagane }), s.przeciw === "hart" ? L("EL.Okrzyk.przeciwHart") : ""].filter(Boolean).join(" · ");
     case "zaklecie": return [s.typMagii, `${L("EL.Zaklecie.poziom")} ${s.poziom}`, `${L("EL.Test.trudnosc")} ${s.trudnosc}`].filter(Boolean).join(" · ");
     default: return "";
   }
@@ -46,6 +48,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       testSpecjalny: ArkuszPostaci.#testSpecjalny,
       testStatystyki: ArkuszPostaci.#testStatystyki,
       rzutZaklecia: ArkuszPostaci.#rzutZaklecia,
+      rzutOkrzyku: ArkuszPostaci.#rzutOkrzyku,
       atak: ArkuszPostaci.#atak,
       dodajWpis: ArkuszPostaci.#dodajWpis,
       usunWpis: ArkuszPostaci.#usunWpis,
@@ -140,6 +143,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       umierajacy: !!aktor.umierajacy,
       edytowalny: this.isEditable,
       atrybuty, bronie, cechy, przedmioty, stany, zaklecia, receptury,
+      okrzyki: typ("okrzyk").map(i => ({
+        item: i, umiejetnosc: L(UMIEJETNOSCI[i.system.umiejetnosc]?.etykieta ?? ATRYBUTY[i.system.atrybut]?.etykieta ?? "")
+      })),
       opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },
       reakcjeAtutow: reakcjeAtutow(s.atuty ?? []),
       pancerze: typ("pancerz"), tarcze: typ("tarcza"),
@@ -232,6 +238,11 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   static #rzutZaklecia(ev, el) {
     const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
     return item && rzutZaklecia(this.document, item, { szybki: ev.shiftKey });
+  }
+
+  static #rzutOkrzyku(ev, el) {
+    const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
+    return item && rzutOkrzyku(this.document, item, { szybki: ev.shiftKey });
   }
 
   static #atak(ev, el) {

@@ -1,7 +1,7 @@
 {
   "TYPES": {
     "Actor": { "postac": "Postać", "bn": "Bohater niezależny", "bestia": "Bestia" },
-    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "receptura": "Receptura" }
+    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "receptura": "Receptura", "okrzyk": "Okrzyk" }
   },
   "EL": {
     "Brak": "Brak",
@@ -406,6 +406,22 @@
         "mikstura": "Mikstury", "masc": "Maści", "oliwa": "Oliwy", "trucizna": "Trucizny", "pyl": "Pyły",
         "zastrzyk": "Zastrzyki", "petarda": "Petardy", "raca": "Race", "inne": "Inne"
       }
+    },
+    "Okrzyk": {
+      "lista": "Okrzyki",
+      "nowy": "Nowy okrzyk",
+      "rzut": "Okrzyk: test, efekt co N sukcesów. Przeciw Hartowi z zaznaczonym celem: test sporny. Shift: bez okna.",
+      "brak": "Brak okrzyków. Przeciągnij okrzyk z kompendium „Okrzyki” albo utwórz własny przyciskiem +.",
+      "umiejetnosc": "Umiejętność",
+      "wymagane": "Wymagane sukcesy",
+      "wymaganeOpis": "Efekt liczy się za każde tyle sukcesów (0: bez liczenia).",
+      "auto": "Sukcesy automatyczne",
+      "przeciw": "Test",
+      "przeciwOpis": "Przeciw Hartowi: z zaznaczonym celem okrzyk jest testem spornym, cel odpowiada Hartem.",
+      "zwykly": "Zwykły test",
+      "przeciwHart": "przeciw Hartowi",
+      "efekt": "Efekt ×{ile}",
+      "co": "sukcesy na efekt: {n}"
     },
     "Bieg": {
       "nazwa": "Bieg",
