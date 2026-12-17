@@ -1,7 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 17 grudnia 2026 · wersja 0.2.1 + przed wydaniem: archetypy, typy, plemiona i stany, reszta starej
-karty z Roll20 (magia, alchemia, okrzyki, Hart, Zwinność, Odskok), lista akcji i reakcji oraz poprawki broni
+Ostatnia aktualizacja: 17 grudnia 2026 · wersja 0.3.0: archetypy, typy, plemiona i stany, reszta starej karty
+z Roll20 (magia, alchemia, okrzyki, Hart, Zwinność, Odskok), lista akcji i reakcji, poprawki broni i Celowanie
 
 ## W skrócie
 
@@ -14,7 +14,7 @@ i MG, tracker walki, tabelę ran, test sporny, Wspieranie, atuty, bestie i HUD t
 przeglądarką jako MG i dwóch graczy. Znalezione błędy są poprawione. Nadal to wersja testowa: automat nie zastąpi
 prawdziwej sesji, więc zgłaszajcie wszystko, co działa inaczej niż przy stole.
 
-**17 grudnia 2026 automat sprawdził też wszystko, co doszło po wersji 0.2.1:** archetypy, typy, plemiona i stany,
+**Wersja 0.3.0: 17 grudnia 2026 automat sprawdził wszystko, co doszło po wersji 0.2.1:** archetypy, typy, plemiona i stany,
 koszt w PD, magię, alchemię, okrzyki, Hart, Zwinność, Odskok i Bieg, obronę warunkową i właściwości ataku, listę
 akcji i reakcji oraz poprawki broni (Precyzja, przebicie Kolnej, broń w ręku, druga broń, dystans, progi stanów).
 Przy okazji powtórzył testy z 16 grudnia. Wszystkie sprawdzenia przeszły i nie trzeba było niczego poprawiać.
@@ -376,8 +376,7 @@ i zróbcie zrzut czerwonych linii.
 
 ## Plan
 
-- **Teraz:** wydanie z archetypami, resztą starej karty, listą akcji i reakcji i poprawkami broni (automat sprawdził
-  je 17 grudnia), testy na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
+- **Teraz:** testy wersji 0.3.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
   z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
 - **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
 - **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.
