@@ -104,6 +104,8 @@ function kontekst(karta) {
       typNazwa: game.i18n.localize(`EL.Obrazenia.${typAtaku(karta)}`),
       rodzajeNazwy: b.rodzaje.map(r => game.i18n.localize(`EL.Rodzaj.${r}`)).join(", "),
       zaciecie: b.zaciecie && ocena.sukcesy < b.zaciecie,
+      // Header penetration: weapon + attack window (Precyzja, talents), same as in damage.
+      penetracja: (b.penetracja ?? 0) + (karta.atak.efekty?.premiaPenetracji ?? 0),
       cele: karta.atak.cele.map((cel, i) => {
         const wynik = wynikCelu(karta, cel, ocena);
         return {

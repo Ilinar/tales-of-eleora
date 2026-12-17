@@ -79,7 +79,7 @@
   <div class="bron">
     <p><strong>{{atak.bron.nazwa}}</strong> · {{atak.bron.obrazenia}}{{#if atak.efekty.premiaBroni}}+{{atak.efekty.premiaBroni}}{{/if}} {{atak.typNazwa}}
       {{#if atak.bron.drugiTyp}} + {{atak.bron.drugieObrazenia}} {{localize (concat "EL.Obrazenia." atak.bron.drugiTyp)}}{{/if}}
-      {{#if atak.bron.penetracja}} · {{localize "EL.Karta.penetracja"}} {{atak.bron.penetracja}}{{/if}}</p>
+      {{#if atak.penetracja}} · {{localize "EL.Karta.penetracja"}} {{atak.penetracja}}{{/if}}</p>
     {{#if atak.rodzajeNazwy}}<p class="rodzaje">{{atak.rodzajeNazwy}}</p>{{/if}}
     {{#if atak.miejsceNazwa}}<p>{{localize "EL.Karta.miejsce"}}: <strong>{{atak.miejsce}} · {{atak.miejsceNazwa}}</strong></p>{{/if}}
     {{#if atak.zaciecie}}<p class="ostrzezenie">{{localize "EL.Karta.zaciecie"}}</p>{{/if}}
