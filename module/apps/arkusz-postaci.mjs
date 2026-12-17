@@ -143,7 +143,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       mg: game.user.isGM,
       umierajacy: !!aktor.umierajacy,
       edytowalny: this.isEditable,
-      atrybuty, bronie, cechy, przedmioty, stany, zaklecia, receptury,
+      atrybuty, bronie, bronieZalozone: bronie.filter(b => b.item.system.zalozona),
+      brakZalozonej: bronie.length > 0 && !bronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, zaklecia, receptury,
       okrzyki: typ("okrzyk").map(i => ({
         item: i, umiejetnosc: L(UMIEJETNOSCI[i.system.umiejetnosc]?.etykieta ?? ATRYBUTY[i.system.atrybut]?.etykieta ?? "")
       })),

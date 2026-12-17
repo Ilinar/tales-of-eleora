@@ -114,3 +114,10 @@ test("reakcje broni Precyzja i Potężny Atak mają wbudowane działanie", () =>
   assert.deepEqual(w, { "Pchnięcie": null, "Precyzja": "precyzja", "Potężny Atak": "poteznyAtak" });
   assert.ok(lista.every(z => z.koszt.rodzaj === "reakcja" && !toAtak(z)));
 });
+
+test("zdjęta broń (nie w ręku) nie daje reakcji na liście", () => {
+  const bron = zalozona => ({ id: "b", name: "Szabla", type: "bron", system: { opis: "", zalozona, reakcje: "Precyzja: opis" } });
+  assert.equal(zdolnosciPostaci({ items: [bron(false)] }).length, 0);
+  assert.equal(zdolnosciPostaci({ items: [bron(true)] }).length, 1);
+  assert.equal(zdolnosciPostaci({ items: [bron(undefined)] }).length, 1); // stare dane bez pola
+});

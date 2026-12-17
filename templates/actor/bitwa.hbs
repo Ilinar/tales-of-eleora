@@ -189,10 +189,11 @@
       {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.walka.wlasciwosci" lista=s.walka.wlasciwosci}}
     </details>
     <p class="wskazowka">{{localize "EL.Atak.wskazowka"}}</p>
+    {{#if brakZalozonej}}<p class="wskazowka">{{localize "EL.Bron.brakZalozonej"}}</p>{{/if}}
     <table class="tabela-atakow">
       <thead><tr><th></th><th>{{localize "EL.Bron.nazwa"}}</th><th>{{localize "EL.Test.pula"}}</th><th>{{localize "EL.Bron.obrazenia"}}</th><th>{{localize "EL.Bron.zasieg"}}</th><th>{{localize "EL.Bron.amunicja"}}</th><th></th></tr></thead>
       <tbody>
-        {{#each bronie}}
+        {{#each bronieZalozone}}
         <tr class="draggable" data-item-id="{{item.id}}">
           <td><img src="{{item.img}}" alt=""></td>
           <td><a class="nazwa" data-action="itemEdytuj">{{item.name}}</a></td>

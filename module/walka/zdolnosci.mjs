@@ -70,8 +70,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false } = {}) {
   if (z.uzycie === "zaklecie") return item && rzutZaklecia(aktor, item, { szybki });
 
   const atak = toAtak(z);
-  // Zdolność broni atakuje tą bronią; inaczej wybór spośród broni postaci.
-  const bronie = atak && item?.type !== "bron" ? aktor.items.filter(i => i.type === "bron") : [];
+  // Zdolność broni atakuje tą bronią; inaczej wybór spośród założonych broni postaci.
+  const bronie = atak && item?.type !== "bron" ? aktor.items.filter(i => i.type === "bron" && i.system.zalozona) : [];
   let rodzaj = z.koszt.rodzaj;
   let bron = item?.type === "bron" ? item : bronie[0] ?? null;
   const wyborRodzaju = rodzaj === "wybor";

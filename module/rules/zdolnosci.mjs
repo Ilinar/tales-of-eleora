@@ -131,6 +131,8 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [] }
         }
         break;
       case "bron":
+        // Zdolności i reakcje tylko broni w ręku (przełącznik w Ekwipunku).
+        if (s.zalozona === false) break;
         zdolnosciBroni(s.reakcje).forEach(z => dodaj(z, { zrodlo: item.name, grupa, itemId: item.id }));
         zOpisu(item, grupa);
         break;
