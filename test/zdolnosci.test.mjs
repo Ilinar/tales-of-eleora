@@ -105,3 +105,12 @@ test("cała treść archetypów: każda ramka „**Nazwa** (akcja/reakcja…)”
   assert.ok(w > 80, `za mało ramek w treści: ${w}`);
   assert.equal(rozpoznane, w);
 });
+
+test("reakcje broni Precyzja i Potężny Atak mają wbudowane działanie", () => {
+  const items = [{ id: "b", name: "Koncerz", type: "bron", system: { opis: "",
+    reakcje: "Pchnięcie: zasięg +1 m.\nPrecyzja: Reakcja Celowania: penetruje 1 pkt.\nPotężny Atak: połowa Siły." } }];
+  const lista = zdolnosciPostaci({ items });
+  const w = Object.fromEntries(lista.map(z => [z.nazwa, z.wywolanie]));
+  assert.deepEqual(w, { "Pchnięcie": null, "Precyzja": "precyzja", "Potężny Atak": "poteznyAtak" });
+  assert.ok(lista.every(z => z.koszt.rodzaj === "reakcja" && !toAtak(z)));
+});

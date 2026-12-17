@@ -150,6 +150,11 @@
       "dodajCelowanie": "Dodaj Celowanie (akcja)",
       "oznaczenie": "Oznaczenie",
       "oznaczenieOpis": "Po ataku zostaje 1 poziom Celowania zamiast zerowania.",
+      "precyzja": "Precyzja",
+      "precyzjaOpis": "Reakcja broni Precyzja: następny atak omija tyle punktów Pancerza więcej. Zeruje się po ataku.",
+      "poteznyAtak": "Potężny Atak",
+      "poteznyAtakOpis": "Reakcja broni Potężny Atak: tyle obrażeń więcej w następnym ataku tej tury (połowa Siły w górę). Zeruje się po ataku i z nową turą.",
+      "opisObrazen": "+{ile} obrażeń",
       "polFlanka": "Pół flanka",
       "flanka": "Flanka",
       "kosci": "kości",
@@ -502,7 +507,8 @@
       "wywolanie": {
         "atak": "Okno ataku", "przygotowanie": "Przygotowanie (Akcja → Reakcja)", "zaslona": "Zasłona", "celowanie": "Celowanie",
         "unik": "Rzut Obrony z Unikiem", "parowanie": "Rzut Obrony z Parowaniem", "odskok": "Rzut Odskoku", "bieg": "Rzut Biegu",
-        "magiczneGesty": "Magiczne Gesty"
+        "magiczneGesty": "Magiczne Gesty",
+        "precyzja": "Precyzja (Celowanie i przebicie za Reakcję)", "poteznyAtak": "Potężny Atak (obrażenia za Reakcję)"
       }
     },
     "Atut": {
@@ -620,6 +626,8 @@
       "przygotowanie": "{nazwa} używa Przygotowania (Akcja → Reakcja).",
       "zaslona": "{nazwa} używa Zasłony (+{wartosc} do Obrony do początku następnej tury).",
       "celowanie": "{nazwa} celuje (Celowanie {poziom}).",
+      "precyzja": "{nazwa} używa Precyzji: Celowanie {poziom}, następny atak omija 1 punkt Pancerza więcej.",
+      "poteznyAtak": "{nazwa} przygotowuje Potężny Atak: następny atak w tej turze zada +{premia} obrażeń.",
       "otrzymal": "{nazwa} otrzymuje {opis}",
       "tracePrzytomnosc": "{nazwa} traci przytomność!",
       "bezObrony": "{nazwa} nie broni się.",

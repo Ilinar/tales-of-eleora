@@ -67,6 +67,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       reakcje: new f.SchemaField({ wartosc: liczba(REAKCJE_NA_TURE) }),
       walka: new f.SchemaField({
         modAtaku: liczba(), celowanie: liczba(0, { min: 0, max: 3 }), oznaczenie: new f.BooleanField({ initial: false }),
+        // Reakcje broni do następnego ataku: Precyzja (przebicie Pancerza), Potężny Atak (obrażenia, do końca tury).
+        precyzja: liczba(0, { min: 0 }), poteznyAtak: liczba(0, { min: 0 }),
         polFlankaAtak: liczba(1), flankaAtak: liczba(2), polFlankaObr: liczba(0), flankaObr: liczba(0),
         inicjatywaBonus: liczba(), biegMod: liczba(),
         // „Specjalne Właściwości Ataku” z Roll20: kości do zaznaczenia w oknie każdego ataku.

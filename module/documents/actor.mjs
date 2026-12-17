@@ -214,6 +214,7 @@ export class EleoraActor extends Actor {
       "system.akcje.wartosc": akcje,
       "system.reakcje.wartosc": reakcje,
       "system.zaslona.uzyta": false,
+      "system.walka.poteznyAtak": 0,
       ...(this.system.magia ? { "system.magia.gestyGotowe": false } : {})
     });
     if (komunikat) await naCzat(game.i18n.format("EL.Czat.nowaTura", { nazwa: this.name, akcje }), { aktor: this });
@@ -246,6 +247,26 @@ export class EleoraActor extends Actor {
     const poziom = Math.min(3, this.system.walka.celowanie + 1);
     await this.update({ "system.walka.celowanie": poziom, "system.akcje.wartosc": this.system.akcje.wartosc - 1 });
     await naCzat(game.i18n.format("EL.Czat.celowanie", { nazwa: this.name, poziom }), { aktor: this });
+  }
+
+  /**
+   * Reakcja broni Precyzja (reakcja Celowania): Celowanie +1 (najwyżej 3) i następny atak omija 1 punkt Pancerza
+   * więcej. Zużywa Reakcję.
+   */
+  async precyzja() {
+    const poziom = Math.min(3, this.system.walka.celowanie + 1);
+    await this.update({
+      "system.walka.celowanie": poziom, "system.walka.precyzja": 1,
+      "system.reakcje.wartosc": this.system.reakcje.wartosc - 1
+    });
+    await naCzat(game.i18n.format("EL.Czat.precyzja", { nazwa: this.name, poziom }), { aktor: this });
+  }
+
+  /** Reakcja broni Potężny Atak: następny atak w tej turze +połowa Siły (w górę) obrażeń. Zużywa Reakcję. */
+  async poteznyAtak() {
+    const premia = Math.ceil((this.system.atrybuty.sila?.pula ?? 0) / 2);
+    await this.update({ "system.walka.poteznyAtak": premia, "system.reakcje.wartosc": this.system.reakcje.wartosc - 1 });
+    await naCzat(game.i18n.format("EL.Czat.poteznyAtak", { nazwa: this.name, premia }), { aktor: this });
   }
 
   /** Zasłona: Akcja, do początku następnej tury dodaje Zasłonę do Obrony. */

@@ -93,6 +93,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false } = {}) {
     case "zaslona": return aktor.uzyjZaslony();
     case "celowanie": return aktor.celuj();
     case "magiczneGesty": return aktor.magiczneGesty();
+    case "precyzja": return aktor.precyzja();
+    case "poteznyAtak": return aktor.poteznyAtak();
     case "unik": case "parowanie": return rzutObrony(aktor, z.wywolanie, { szybki });
     case "odskok": return testStatystyki(aktor, "odskok", { szybki });
     case "bieg": {

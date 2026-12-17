@@ -74,6 +74,11 @@ function wierszeAtaku(aktor, item, bron) {
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   if (s.walka.modAtaku) w.push({ etykieta: "EL.Walka.modAtaku", wartosc: s.walka.modAtaku });
   if (s.walka.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: s.walka.celowanie });
+  // Reakcje broni przygotowane przed atakiem (0 kości, zmieniają obrażenia).
+  if (s.walka.precyzja) w.push({ etykieta: "EL.Walka.precyzja", wartosc: 0, premiaPenetracji: s.walka.precyzja,
+    opis: game.i18n.format("EL.Walka.opisPrzebicia", { ile: s.walka.precyzja }) });
+  if (s.walka.poteznyAtak) w.push({ etykieta: "EL.Walka.poteznyAtak", wartosc: 0, premiaObrazen: s.walka.poteznyAtak,
+    opis: game.i18n.format("EL.Walka.opisObrazen", { ile: s.walka.poteznyAtak }) });
   if (item?.system.modStaly) w.push({ etykieta: "EL.Bron.modStaly", wartosc: item.system.modStaly });
   w.push(...wierszeStanow(aktor, ["wszystkie", "atak"]));
 
@@ -180,6 +185,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const cel = aktor.system.walka.celowanie;
   const zostaw = aktor.system.walka.oznaczenie ? Math.min(cel, 1) : 0;
   if (cel !== zostaw) zmiany["system.walka.celowanie"] = zostaw;
+  if (aktor.system.walka.precyzja) zmiany["system.walka.precyzja"] = 0;
+  if (aktor.system.walka.poteznyAtak) zmiany["system.walka.poteznyAtak"] = 0;
   await aktor.update(zmiany);
   if (item && item.system.amunicja > 0) await item.update({ "system.amunicja": item.system.amunicja - 1 });
   return wynik;

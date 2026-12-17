@@ -76,8 +76,8 @@ const GRUPA_TYPU = {
   zaklecie: "magia", okrzyk: "magia", receptura: "ekwipunek", akcja: "wlasne"
 };
 
-/** Zdolności wpisane na sztywno w kodzie (np. Magiczne Gesty mają własną obsługę w aktorze). */
-export const WYWOLANIA_ZDOLNOSCI = { "Magiczne Gesty": "magiczneGesty" };
+/** Zdolności wpisane na sztywno w kodzie (Magiczne Gesty, reakcje broni Precyzja i Potężny Atak: obsługa w aktorze). */
+export const WYWOLANIA_ZDOLNOSCI = { "Magiczne Gesty": "magiczneGesty", "Precyzja": "precyzja", "Potężny Atak": "poteznyAtak" };
 
 /**
  * Wszystkie zdolności postaci.

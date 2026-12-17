@@ -185,7 +185,9 @@ export const WYWOLANIA = {
   parowanie: "EL.Zdolnosc.wywolanie.parowanie",
   odskok: "EL.Zdolnosc.wywolanie.odskok",
   bieg: "EL.Zdolnosc.wywolanie.bieg",
-  magiczneGesty: "EL.Zdolnosc.wywolanie.magiczneGesty"
+  magiczneGesty: "EL.Zdolnosc.wywolanie.magiczneGesty",
+  precyzja: "EL.Zdolnosc.wywolanie.precyzja",
+  poteznyAtak: "EL.Zdolnosc.wywolanie.poteznyAtak"
 };
 
 /** Rodzaje cech (Item „cecha”): sekcje Cechy i Zdolności z karty Roll20. */
