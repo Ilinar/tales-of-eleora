@@ -1,31 +1,13 @@
-Duża aktualizacja: archetypy, reszta karty z Roll20, lista akcji i reakcji, poprawki broni i Celowanie na
-przeciwnikach. Nowości sprawdziły automatyczne testy w przeglądarce, w Foundry v14 (17 grudnia 2026), poza jednym
-wyjątkiem opisanym przy Celowaniu.
+Drobne poprawki po wersji 0.3.0: wygodniejsze stany na karcie, Wyzwolenie z rzutem i czytelniejsze okno testu.
+Tych zmian automat jeszcze nie sprawdził w Foundry, więc zgłaszajcie wszystko, co działa inaczej niż przy stole.
 
-- **Archetypy, typy, plemiona i stany** jako przedmioty z nowych kompendiów (11 archetypów, 56 typów, 9 plemion,
-  3 stany, tekst ze strony zasad). Przeciągasz typ, archetyp dochodzi sam. Zakładka Archetyp pokazuje poziomy,
-  plemię proponuje umiejętności i premie, stan proponuje ekwipunek i sakiewkę. Zakładka Doświadczenie liczy koszt
-  w PD, a ustawienie świata „Koszt poziomu Typu” pozwala wybrać 10 × albo 5 × nowy poziom. Zdolności z poziomów są na razie tylko opisami,
-  same działać zaczną w późniejszej wersji.
-- **Reszta starej karty z Roll20:** zaklęcia (Moc, Koncentracja, Wzmocnienia, Magiczne Gesty), alchemia (108 receptur),
-  okrzyki (9, także jako test sporny przeciw Hartowi), Hart, Zwinność, Odskok, Bieg, Brawura, obrona warunkowa
-  i specjalne właściwości ataku.
-- **Lista akcji i reakcji** na zakładce Bitwa: zdolności z archetypów, atutów, broni, okrzyków i zaklęć oraz
-  podstawowe akcje z zasad. Kliknięcie zużywa Akcję lub Reakcję i pisze w czacie. Gwiazdka przypina akcję na górze.
-- **Bronie:** przełącznik „broń w ręku”, Precyzja i Potężny Atak działają, druga broń i dystans z pozycji żetonów
-  w oknie ataku, Uniwersalna i Krótka, broń improwizowana rozpada się po 3 atakach, edytowalne działanie broni
-  (poziomy stanu, dodatkowe przebicie).
-- **Celowanie na przeciwnikach:** lista celów z poziomem Celowania, Oznaczeniem i Precyzją. Automat sprawdził
-  tylko listę celów i usuwanie żetonu; atak, Oznaczenie i Odsłonięcie czekają na testy przy stole.
-- Zakładka Bitwa: Ataki, Magia, Alchemia i Okrzyki w jednym panelu z przełącznikiem. Żetony nowych bestii i BN-ów dostają
-  kolejne numery (u dawnych aktorów: Konfiguracja prototypu żetonu → Tożsamość → „Dodaj kolejny numer”).
-
-**Uwaga przy aktualizacji:**
-- **Wymaga Foundry v14.** W v13 nowej wersji nie da się zainstalować; v13 obsługuje tylko wersja 0.2.1.
-- Dawne pola tekstowe Plemię, Stan i Archetypy (oraz tabela archetypów) znikają razem z tym, co w nich wpisano.
-  Jeśli to ważne, przepiszcie to przed aktualizacją. Potem przeciągnijcie na kartę typ, plemię i stan z kompendiów
-  i ustawcie poziom.
-- Dawne Celowanie przechodzi samo we wpis „Dowolny cel”, a broń na starych postaciach jest ustawiona jako „w ręku”.
+- **Stany na karcie** (zakładka Bitwa postaci i karta bestii): nałożone stany są zawsze na górze, z przyciskami
+  − i +. Pozostałe są w zwiniętej liście „Wszystkie stany”. Po kliknięciu + stan przechodzi na górę, a po zejściu
+  do zera wraca na listę.
+- **Wyzwolenie** na liście reakcji ma dwa przyciski: **Hart** (efekty na umysł) i **Zwinność** (Unieruchomienie).
+  Każdy rzuca test tej statystyki i zużywa Reakcję.
+- **Karta ataku** pokazuje w nagłówku przebicie Pancerza razem z Precyzją.
+- **Okno testu** w ciemnym motywie ma czytelne napisy.
 
 **To wersja testowa.** Co jest, co sprawdzić i jak zgłaszać błędy:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).

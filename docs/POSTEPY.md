@@ -1,7 +1,8 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 17 grudnia 2026 · wersja 0.3.0: archetypy, typy, plemiona i stany, reszta starej karty
-z Roll20 (magia, alchemia, okrzyki, Hart, Zwinność, Odskok), lista akcji i reakcji, poprawki broni i Celowanie
+Ostatnia aktualizacja: 17 grudnia 2026 · wersja 0.3.1: archetypy, typy, plemiona i stany, reszta starej karty
+z Roll20 (magia, alchemia, okrzyki, Hart, Zwinność, Odskok), lista akcji i reakcji, poprawki broni i Celowanie;
+w 0.3.1 stany na karcie i Wyzwolenie z rzutem Hartu albo Zwinności
 
 ## W skrócie
 
@@ -383,7 +384,7 @@ i zróbcie zrzut czerwonych linii.
 
 ## Plan
 
-- **Teraz:** testy wersji 0.3.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
+- **Teraz:** testy wersji 0.3.1 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
   z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
 - **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
 - **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.

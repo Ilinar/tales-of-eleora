@@ -1,6 +1,6 @@
 # Tales of Eleora — system dla Foundry VTT: plan
 
-Status: **etapy 1, 2, 2b i 3 wydane w wersji 0.3.0** (rdzeń; archetypy, typy, plemiona, stany; reszta starej karty
+Status: **etapy 1, 2, 2b i 3 wydane w wersji 0.3.1** (rdzeń; archetypy, typy, plemiona, stany; reszta starej karty
 z Roll20; lista akcji i reakcji; poprawki broni), sprawdzone automatem w Foundry v14, czekają na testy przy stole
 (postępy dla testerów: `docs/POSTEPY.md`). Wzór karty z Roll20 (HTML z sheetworkerami, bez CSS) jest w `_ref/roll20/sheet.html`.
 
