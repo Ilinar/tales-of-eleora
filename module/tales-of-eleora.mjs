@@ -6,7 +6,7 @@ import { SYSTEM_ID, STANY } from "./config.mjs";
 import { PostacData, BestiaData } from "./data/actor.mjs";
 import {
   BronData, PancerzData, TarczaData, PrzedmiotData, CechaData, ArchetypData, TypData, PlemieData, StanData, ZaklecieData,
-  RecepturaData, OkrzykData
+  RecepturaData, OkrzykData, AkcjaData
 } from "./data/items.mjs";
 import { zarejestrujRozwoj } from "./postac/rozwoj.mjs";
 import { EleoraActor } from "./documents/actor.mjs";
@@ -18,6 +18,7 @@ import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY } from "./rules/inicjatywa.mjs";
 import { inicjujSocket } from "./czat/socket.mjs";
 import { zarejestrujKarty, podepnijKarte } from "./czat/karty.mjs";
 import { podepnijRane } from "./czat/rana.mjs";
+import { wczytajPodstawoweAkcje } from "./walka/zdolnosci.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
 
@@ -29,7 +30,7 @@ Hooks.once("init", () => {
   CONFIG.Item.dataModels = {
     bron: BronData, pancerz: PancerzData, tarcza: TarczaData, przedmiot: PrzedmiotData, cecha: CechaData,
     archetyp: ArchetypData, typ: TypData, plemie: PlemieData, stan: StanData, zaklecie: ZaklecieData,
-    receptura: RecepturaData, okrzyk: OkrzykData
+    receptura: RecepturaData, okrzyk: OkrzykData, akcja: AkcjaData
   };
   CONFIG.Combat.documentClass = EleoraCombat;
   CONFIG.Actor.trackableAttributes = {
@@ -91,7 +92,8 @@ Hooks.once("init", () => {
   foundry.applications.handlebars.loadTemplates([
     `systems/${SYSTEM_ID}/templates/actor/czesci/bonusy.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/atrybuty.hbs`,
-    `systems/${SYSTEM_ID}/templates/actor/czesci/poziom.hbs`
+    `systems/${SYSTEM_ID}/templates/actor/czesci/poziom.hbs`,
+    `systems/${SYSTEM_ID}/templates/actor/czesci/zdolnosci.hbs`
   ]);
 
   zarejestrujKarty();
@@ -105,8 +107,11 @@ Hooks.once("setup", () => {
   ustawInicjatywe(game.settings.get(SYSTEM_ID, "trybInicjatywy"));
 });
 
-Hooks.once("ready", () => {
+Hooks.once("ready", async () => {
   inicjujSocket();
+  // Podstawowe akcje do listy akcji i reakcji na karcie; otwarte karty dostają je po odświeżeniu.
+  await wczytajPodstawoweAkcje();
+  for (const app of foundry.applications.instances.values()) if (app instanceof ArkuszPostaci && app.rendered) app.render();
 });
 
 /** Formuła i zapis wyniku inicjatywy dla wybranego trybu („podrecznik” albo „roll20”). */

@@ -1,0 +1,12 @@
+{{!-- Kolumna listy akcji i reakcji: Akcje / Reakcje / Darmowe. --}}
+<div class="kolumna-zdolnosci">
+  <h4>{{nazwa}}</h4>
+  {{#each lista}}
+  <div class="zdolnosc">
+    <button type="button" class="{{#if wlaczona}}wlaczona{{/if}}" data-action="akcja" data-akcja="zdolnosc" data-indeks="{{indeks}}" data-tooltip="{{opisTekst}}">
+      <span class="koszt koszt-{{koszt.rodzaj}}" data-tooltip="{{koszt.tekst}}">{{ikona}}</span> {{nazwa}}</button>
+    {{#if zrodloTekst}}<span class="zrodlo">{{zrodloTekst}}</span>{{/if}}
+  </div>
+  {{else}}<p class="wskazowka">—</p>
+  {{/each}}
+</div>

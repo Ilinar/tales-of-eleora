@@ -15,8 +15,9 @@ import { markdown, podzielPoziomy } from "./markdown.mjs";
 import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
-  RODZAJE_RECEPTUR
+  RODZAJE_RECEPTUR, WYWOLANIA
 } from "../module/config.mjs";
+import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TRESC = path.join(KORZEN, "content");
@@ -35,7 +36,7 @@ const SYSTEM = JSON.parse(fs.readFileSync(path.join(KORZEN, "system.json"), "utf
 const PAKIET_FOLDERU = {
   bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", atuty: "atuty", zasady: "zasady", bestiariusz: "bestiariusz",
   archetypy: "archetypy", plemiona: "plemiona", stany: "plemiona", zaklecia: "zaklecia",
-  receptury: "receptury", okrzyki: "okrzyki"
+  receptury: "receptury", okrzyki: "okrzyki", akcje: "akcje"
 };
 /** Foldery w kompendium dla całych folderów treści (podfoldery archetypów dostają folder automatycznie). */
 const FOLDER_W_KOMPENDIUM = { plemiona: "Plemiona", stany: "Stany" };
@@ -71,6 +72,7 @@ const POLA = {
     atrybut: wybor(ATRYBUTY), umiejetnosc: { ...wybor(UMIEJETNOSCI), pusty: true },
     wymagane: liczba, auto: liczba, przeciw: { typ: "wybor", opcje: ["hart"], pusty: true }
   },
+  akcja: { koszt: { typ: "koszt", wymagane: true }, wywolanie: { ...wybor(WYWOLANIA), pusty: true } },
   dziennik: {},
   bestia: {} // pola bestii sprawdza dokumentBestii() niżej
 };
@@ -111,6 +113,9 @@ function sprawdzPole(klucz, def, wartosc) {
       if (typeof wartosc !== "number" || !isFinite(wartosc)) throw new Error(`pole „${klucz}” musi być liczbą (jest: ${JSON.stringify(wartosc)})`);
       return wartosc;
     case "tekst": return String(wartosc);
+    case "koszt":
+      if (!parsujKoszt(wartosc)) throw new Error(`pole „${klucz}”: „${wartosc}” to nie koszt. Wzór: „akcja”, „akcja Ruchu”, „reakcja”, „reakcja Ataku Okazyjnego”, „akcja lub reakcja Ataku”, „darmowa akcja”`);
+      return String(wartosc);
     case "tak/nie":
       if (typeof wartosc !== "boolean") throw new Error(`pole „${klucz}” musi mieć wartość true albo false`);
       return wartosc;

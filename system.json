@@ -30,7 +30,8 @@
       "stan": { "htmlFields": ["opis"] },
       "zaklecie": { "htmlFields": ["opis"] },
       "receptura": { "htmlFields": ["opis"] },
-      "okrzyk": { "htmlFields": ["opis"] }
+      "okrzyk": { "htmlFields": ["opis"] },
+      "akcja": { "htmlFields": ["opis"] }
     }
   },
   "packs": [
@@ -42,12 +43,13 @@
     { "name": "plemiona", "label": "Plemiona i Stany", "path": "packs/plemiona", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "zaklecia", "label": "Zaklęcia", "path": "packs/zaklecia", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "receptury", "label": "Receptury alchemiczne", "path": "packs/receptury", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "akcje", "label": "Akcje i reakcje", "path": "packs/akcje", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "okrzyki", "label": "Okrzyki", "path": "packs/okrzyki", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "bestiariusz", "label": "Bestiariusz", "path": "packs/bestiariusz", "type": "Actor", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "zasady", "label": "Zasady: stany i rodzaje broni", "path": "packs/zasady", "type": "JournalEntry", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } }
   ],
   "packFolders": [
-    { "name": "Tales of Eleora", "sorting": "m", "packs": ["archetypy", "plemiona", "zaklecia", "receptury", "okrzyki", "bron", "pancerze", "przedmioty", "atuty", "bestiariusz", "zasady"] }
+    { "name": "Tales of Eleora", "sorting": "m", "packs": ["akcje", "archetypy", "plemiona", "zaklecia", "receptury", "okrzyki", "bron", "pancerze", "przedmioty", "atuty", "bestiariusz", "zasady"] }
   ],
   "url": "https://github.com/Ilinar/tales-of-eleora",
   "manifest": "https://github.com/Ilinar/tales-of-eleora/releases/latest/download/system.json",

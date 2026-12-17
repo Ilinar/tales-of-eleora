@@ -123,8 +123,11 @@ function zaznaczoneCele(aktor) {
  * Atak bronią (albo bez broni, gdy `item` = null).
  * @param {Actor} aktor
  * @param {Item|null} item
+ * @param {object} [o]
+ * @param {"akcja"|"reakcja"|"darmowa"} [o.koszt]  co zużywa atak (Atak Okazyjny: reakcja)
+ * @param {{nazwa: string, opis: string}|null} [o.zdolnosc]  zdolność z listy akcji (tytuł i opis na karcie)
  */
-export async function atakuj(aktor, item = null, { szybki = false } = {}) {
+export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcja", zdolnosc = null } = {}) {
   const bron = daneBroni(item, aktor);
   const cele = zaznaczoneCele(aktor);
   // Oślepiony atakuje tylko sąsiednie cele (śledzi, nie blokuje: samo ostrzeżenie).
@@ -135,7 +138,7 @@ export async function atakuj(aktor, item = null, { szybki = false } = {}) {
   const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "" };
 
   const wynik = await przeprowadzTest(aktor, {
-    tytul: `${game.i18n.localize("EL.Atak.tytul")}: ${bron.nazwa}`,
+    tytul: `${zdolnosc?.nazwa ?? game.i18n.localize("EL.Atak.tytul")}: ${bron.nazwa}`,
     podtytul: cele.length ? cele.map(c => c.nazwa).join(", ") : game.i18n.localize("EL.Karta.brakCelu"),
     wiersze: wierszeAtaku(aktor, item, bron),
     szybki, rodzaj: "atak", trudnosc: false,
@@ -148,14 +151,16 @@ export async function atakuj(aktor, item = null, { szybki = false } = {}) {
         efekty.premiaBroni += w.premiaBroni ?? 0;
       }
     },
-    dodatki: { img: bron.img, atak: { bron, efekty, cele, miejsce: miejsce.total,
+    dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), atak: { bron, efekty, cele, miejsce: miejsce.total,
       amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null } },
     dodatkoweRzuty: [miejsce]
   });
   if (!wynik) return null;
 
-  // Po ataku: Akcja, amunicja, Celowanie (z Oznaczeniem zostaje 1).
-  const zmiany = { "system.akcje.wartosc": aktor.system.akcje.wartosc - 1 };
+  // Po ataku: Akcja (albo Reakcja), amunicja, Celowanie (z Oznaczeniem zostaje 1).
+  const zmiany = {};
+  if (koszt === "akcja") zmiany["system.akcje.wartosc"] = aktor.system.akcje.wartosc - 1;
+  else if (koszt === "reakcja") zmiany["system.reakcje.wartosc"] = aktor.system.reakcje.wartosc - 1;
   const cel = aktor.system.walka.celowanie;
   const zostaw = aktor.system.walka.oznaczenie ? Math.min(cel, 1) : 0;
   if (cel !== zostaw) zmiany["system.walka.celowanie"] = zostaw;

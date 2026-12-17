@@ -126,6 +126,16 @@ export class OkrzykData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/**
+ * Akcja z listy akcji i reakcji (podstawowe akcje z zasad albo własna akcja postaci). `koszt` to tekst jak w ramce
+ * zdolności („akcja Ruchu”, „reakcja”, „akcja lub reakcja Ataku”), `wywolanie` to klucz z config.WYWOLANIA albo „”.
+ */
+export class AkcjaData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return { opis: html(), koszt: tekst("akcja"), wywolanie: tekst() };
+  }
+}
+
 /** Poziom archetypu albo typu: nazwa zdolności i jej opis (HTML). */
 const poziomy = () => new f.ArrayField(new f.SchemaField({ nazwa: tekst(), opis: tekst() }), {
   initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "" }))

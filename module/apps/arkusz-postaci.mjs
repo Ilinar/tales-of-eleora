@@ -10,7 +10,8 @@ import { rzutZaklecia, rzutOkrzyku } from "../walka/magia.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
 import { atakuj, rzutObrony } from "../walka/atak.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { reakcjeAtutow } from "../rules/atuty.mjs";
+import { zdolnosciPostaci, grupujZdolnosci, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
+import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
 import { poziomyTypu, stanPoziomu } from "../rules/rozwoj.mjs";
 import { archetypyPostaci, kosztRozwojuPostaci } from "../postac/rozwoj.mjs";
 
@@ -147,10 +148,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         item: i, umiejetnosc: L(UMIEJETNOSCI[i.system.umiejetnosc]?.etykieta ?? ATRYBUTY[i.system.atrybut]?.etykieta ?? "")
       })),
       opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },
-      reakcjeAtutow: reakcjeAtutow(s.atuty ?? []),
-      // Magiczne Gesty: Mag od poziomu 1 albo ustawione kości Gestów (etap 7 zrobi z tego zdolność typu).
-      magiczneGesty: (s.magia?.gesty?.length ?? 0) > 0
-        || archetypyPostaci(aktor).some(w => w.poziom >= 1 && (w.archetyp?.name ?? w.typ?.system.archetyp) === "Mag"),
+      ...this.#listaZdolnosci(items),
       pancerze: typ("pancerz"), tarcze: typ("tarcza"),
       opcjeAtrybutow,
       opcjeAtrybutowZBrakiem: { "": L("EL.Brak"), ...opcjeAtrybutow },
@@ -161,6 +159,42 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       reakcjeKlasa: s.reakcje.wartosc < 0 ? "przekroczone" : "",
       zdrowieKlasa: s.zdrowie.value <= 0 ? "krytyczne" : ""
     });
+  }
+
+  /** Zdolności z tej chwili (lista żywa) w grupach karty, po filtrze źródła. */
+  #zdolnosci = [];
+  filtrZdolnosci = "";
+
+  #listaZdolnosci(items) {
+    const aktor = this.document;
+    const s = aktor.system;
+    const L = k => game.i18n.localize(k);
+    const lista = zdolnosciPostaci({ archetypy: archetypyPostaci(aktor), items, podstawowe: podstawoweAkcje() });
+    // Magiczne Gesty także bez poziomu Maga, gdy w ustawieniach magii są kości Gestów.
+    if ((s.magia?.gesty?.length ?? 0) > 0 && !lista.some(z => z.wywolanie === "magiczneGesty")) {
+      const nazwa = Object.keys(WYWOLANIA_ZDOLNOSCI).find(k => WYWOLANIA_ZDOLNOSCI[k] === "magiczneGesty");
+      lista.push({ klucz: "gesty", nazwa, koszt: { rodzaj: "reakcja", nazwa: "", tekst: "reakcja" }, opis: "",
+        opisTekst: L("EL.Magia.gestyReakcjaOpis"), zrodlo: L("EL.Magia.nazwa"), grupa: "magia", wywolanie: "magiczneGesty" });
+    }
+    this.#zdolnosci = lista;
+    const filtr = this.filtrZdolnosci;
+    const widok = lista.map((z, indeks) => ({
+      ...z, indeks, zrodloTekst: etykietaZrodla(z),
+      ikona: { akcja: "A", reakcja: "R", darmowa: "◇", wybor: "A/R" }[z.koszt.rodzaj],
+      wlaczona: z.wywolanie === "magiczneGesty" && s.magia?.gestyGotowe
+    })).filter(z => !filtr || z.grupa === filtr || (filtr === "inne" && ["postac", "wlasne"].includes(z.grupa)));
+    const grupy = grupujZdolnosci(widok);
+    const kolumny = podstawowe => ["akcje", "reakcje", "darmowe"].map(k => ({
+      klucz: k, nazwa: L(`EL.Zdolnosc.grupa.${k}`), lista: grupy[k].filter(z => (z.grupa === "podstawowe") === podstawowe)
+    }));
+    const grupyFiltra = ["podstawowe", "archetyp", "atut", "ekwipunek", "magia", "inne"];
+    return {
+      zdolnosci: kolumny(false), zdolnosciPodstawowe: kolumny(true),
+      maPodstawowe: widok.some(z => z.grupa === "podstawowe"),
+      maZdolnosci: widok.some(z => z.grupa !== "podstawowe"),
+      filtrZdolnosci: filtr,
+      opcjeFiltruZdolnosci: { "": L("EL.Zdolnosc.filtr.wszystkie"), ...Object.fromEntries(grupyFiltra.map(g => [g, L(`EL.Zdolnosc.filtr.${g}`)])) }
+    };
   }
 
   /** Blok zakładki Archetyp: kolumny poziomów archetypu i typu z oznaczeniem osiągniętych. */
@@ -209,6 +243,12 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         item?.update({ [el.dataset.poleItemu]: wartosc });
       });
     }
+    // Filtr listy akcji i reakcji: stan arkusza, nie pole aktora.
+    this.element.querySelector(".filtr-zdolnosci")?.addEventListener("change", ev => {
+      ev.stopPropagation();
+      this.filtrZdolnosci = ev.target.value;
+      this.render();
+    });
     // Przeciąganie przedmiotów z karty.
     for (const li of this.element.querySelectorAll("[data-item-id].draggable")) {
       li.setAttribute("draggable", "true");
@@ -327,27 +367,21 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** Przyciski z sekcji Bitwa (akcje, Zasłona, Odpoczynek, resety…). */
   static async #akcja(ev, el) {
     const a = this.document;
-    const s = a.system;
     switch (el.dataset.akcja) {
       case "uzyjAkcji": return a.uzyjAkcji();
       case "uzyjReakcji": return a.uzyjReakcji();
       case "nowaTura": return a.nowaTura();
       case "przygotowanie": return a.przygotowanie();
       case "zaslona": return a.uzyjZaslony();
-      case "celowanie":
-        await a.update({ "system.walka.celowanie": Math.min(3, s.walka.celowanie + 1), "system.akcje.wartosc": s.akcje.wartosc - 1 });
-        return naCzat(game.i18n.format("EL.Czat.celowanie", { nazwa: a.name, poziom: Math.min(3, s.walka.celowanie + 1) }), { aktor: a });
+      case "celowanie": return a.celuj();
       case "odpoczynek": return odpoczynek(a);
       case "inicjatywa": return a.rollInitiative({ createCombatants: true });
       case "atakBezBroni": return atakuj(a, null, { szybki: ev.shiftKey });
       case "magiczneGesty": return a.magiczneGesty();
-      case "reakcjaAtutu": {
-        // Reakcja z atutu: zużywa Reakcję (śledzi, nie blokuje) i pokazuje opis w czacie.
-        const r = reakcjeAtutow(s.atuty ?? [])[Number(el.dataset.indeks)];
-        if (!r) return;
-        await a.uzyjReakcji();
-        const opis = r.opis ? `<p>${foundry.utils.escapeHTML(r.opis)}</p>` : "";
-        return naCzat(`<h3>${foundry.utils.escapeHTML(r.nazwa)}</h3><p><em>${game.i18n.format("EL.Atut.reakcjaCzat", { nazwa: a.name, zrodlo: r.zrodlo })}</em></p>${opis}`, { aktor: a });
+      case "zdolnosc": {
+        // Pozycja z listy akcji i reakcji (indeks z ostatniego renderu).
+        const z = this.#zdolnosci[Number(el.dataset.indeks)];
+        return z && uzyjZdolnosci(a, z, { szybki: ev.shiftKey });
       }
       case "rzutObrony": return rzutObrony(a, el.dataset.reakcja, { szybki: ev.shiftKey });
       case "tabelaRan": return a.sprawdzRane();

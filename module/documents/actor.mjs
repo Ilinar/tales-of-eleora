@@ -241,6 +241,13 @@ export class EleoraActor extends Actor {
     await naCzat(game.i18n.format("EL.Czat.przygotowanie", { nazwa: this.name }), { aktor: this });
   }
 
+  /** Celowanie: Akcja, +1 kość do następnego ataku (najwyżej 3). */
+  async celuj() {
+    const poziom = Math.min(3, this.system.walka.celowanie + 1);
+    await this.update({ "system.walka.celowanie": poziom, "system.akcje.wartosc": this.system.akcje.wartosc - 1 });
+    await naCzat(game.i18n.format("EL.Czat.celowanie", { nazwa: this.name, poziom }), { aktor: this });
+  }
+
   /** Zasłona: Akcja, do początku następnej tury dodaje Zasłonę do Obrony. */
   async uzyjZaslony() {
     await this.update({ "system.zaslona.uzyta": true, "system.akcje.wartosc": this.system.akcje.wartosc - 1 });

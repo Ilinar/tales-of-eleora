@@ -1,7 +1,7 @@
 {
   "TYPES": {
     "Actor": { "postac": "Postać", "bn": "Bohater niezależny", "bestia": "Bestia" },
-    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "receptura": "Receptura", "okrzyk": "Okrzyk" }
+    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "receptura": "Receptura", "okrzyk": "Okrzyk", "akcja": "Akcja / reakcja" }
   },
   "EL": {
     "Brak": "Brak",
@@ -470,6 +470,29 @@
       "uzytkowa": "Zdolności użytkowe",
       "bojowa": "Zdolności bojowe",
       "akcja": "Akcje dodatkowe"
+    },
+    "Zdolnosc": {
+      "lista": "Akcje i reakcje",
+      "brak": "Brak zdolności z archetypów, atutów, broni ani magii. Pojawią się same po dodaniu przedmiotów albo awansie.",
+      "podstawowe": "Podstawowe akcje i reakcje",
+      "wskazowka": "Lista bierze się z tego, co postać ma teraz: archetypy do osiągniętego poziomu, atuty, broń, okrzyki, zaklęcia, przedmioty. Kliknięcie zużywa Akcję albo Reakcję i pokazuje opis w czacie. Shift: bez okien.",
+      "filtrOpis": "Pokaż tylko zdolności z wybranego źródła",
+      "filtr": { "wszystkie": "Wszystkie", "podstawowe": "Podstawowe", "archetyp": "Archetypy", "atut": "Atuty", "ekwipunek": "Ekwipunek", "magia": "Magia i okrzyki", "inne": "Plemię, stan, własne" },
+      "grupa": { "akcje": "Akcje", "reakcje": "Reakcje", "darmowe": "Darmowe" },
+      "rodzaj": { "akcja": "Akcja", "reakcja": "Reakcja", "darmowa": "Darmowa", "wybor": "Akcja lub reakcja" },
+      "pytanie": "{nazwa}: wydajesz Akcję czy Reakcję?",
+      "bron": "Broń",
+      "uzyj": "Użyj",
+      "koszt": "Koszt",
+      "kosztOpis": "Jak w nawiasie zdolności: „akcja”, „akcja Ruchu”, „reakcja”, „reakcja Ataku Okazyjnego”, „akcja lub reakcja Ataku”, „darmowa akcja”.",
+      "zlyKoszt": "Nie rozpoznaję kosztu, więc akcja nie pojawi się na liście. Wzór: „akcja Ruchu”, „reakcja”, „akcja lub reakcja Ataku”, „darmowa akcja”.",
+      "wywolanieNazwa": "Działanie",
+      "wywolanieOpis": "Wbudowane działanie uruchamiane kliknięciem. Brak: akcja tylko zużywa koszt i pokazuje opis w czacie.",
+      "wywolanie": {
+        "atak": "Okno ataku", "przygotowanie": "Przygotowanie (Akcja → Reakcja)", "zaslona": "Zasłona", "celowanie": "Celowanie",
+        "unik": "Rzut Obrony z Unikiem", "parowanie": "Rzut Obrony z Parowaniem", "odskok": "Rzut Odskoku", "bieg": "Rzut Biegu",
+        "magiczneGesty": "Magiczne Gesty"
+      }
     },
     "Atut": {
       "koszt": "Koszt (PD)",

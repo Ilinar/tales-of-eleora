@@ -107,6 +107,14 @@
     </div>
     {{/if}}
 
+    {{#if typ_akcja}}
+    <div class="siatka-pol">
+      <label data-tooltip="EL.Zdolnosc.kosztOpis">{{localize "EL.Zdolnosc.koszt"}} <input type="text" name="system.koszt" value="{{s.koszt}}"></label>
+      <label data-tooltip="EL.Zdolnosc.wywolanieOpis">{{localize "EL.Zdolnosc.wywolanieNazwa"}} <select name="system.wywolanie">{{selectOptions opcjeWywolan selected=s.wywolanie}}</select></label>
+    </div>
+    {{#unless kosztPoprawny}}<p class="uwaga">{{localize "EL.Zdolnosc.zlyKoszt"}}</p>{{/unless}}
+    {{/if}}
+
     {{#if typ_receptura}}
     <div class="siatka-pol">
       <label>{{localize "EL.Receptura.rodzajNazwa"}} <select name="system.rodzaj">{{selectOptions opcjeReceptur selected=s.rodzaj}}</select></label>

@@ -167,7 +167,24 @@ export const RODZAJE_RECEPTUR = {
 export const IKONY_PRZEDMIOTOW = {
   zaklecie: "icons/magic/symbols/rune-sigil-green-purple.webp",
   okrzyk: "icons/magic/sonic/scream-wail-shout-teal.webp",
-  receptura: "icons/consumables/potions/bottle-bulb-corked-green.webp"
+  receptura: "icons/consumables/potions/bottle-bulb-corked-green.webp",
+  akcja: "icons/svg/clockwork.svg"
+};
+
+/**
+ * Wbudowane działania, które może uruchomić akcja z listy (pole „wywolanie” akcji z content/akcje/).
+ * Bez wywołania akcja tylko zużywa Akcję albo Reakcję i pokazuje opis w czacie.
+ */
+export const WYWOLANIA = {
+  atak: "EL.Zdolnosc.wywolanie.atak",
+  przygotowanie: "EL.Zdolnosc.wywolanie.przygotowanie",
+  zaslona: "EL.Zdolnosc.wywolanie.zaslona",
+  celowanie: "EL.Zdolnosc.wywolanie.celowanie",
+  unik: "EL.Zdolnosc.wywolanie.unik",
+  parowanie: "EL.Zdolnosc.wywolanie.parowanie",
+  odskok: "EL.Zdolnosc.wywolanie.odskok",
+  bieg: "EL.Zdolnosc.wywolanie.bieg",
+  magiczneGesty: "EL.Zdolnosc.wywolanie.magiczneGesty"
 };
 
 /** Rodzaje cech (Item „cecha”): sekcje Cechy i Zdolności z karty Roll20. */

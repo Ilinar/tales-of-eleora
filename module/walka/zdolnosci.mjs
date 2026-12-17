@@ -1,0 +1,108 @@
+/**
+ * Użycie pozycji z listy akcji i reakcji (zakładka Bitwa). Zdolność z wbudowanym działaniem (atak, Przygotowanie,
+ * Zasłona, rzut Obrony, okrzyk, zaklęcie…) uruchamia istniejący kod, który sam zużywa Akcję albo Reakcję.
+ * Pozostałe zużywają koszt (śledzi, nie blokuje) i pokazują opis w czacie.
+ */
+import { SYSTEM_ID } from "../config.mjs";
+import { naCzat } from "../czat/wiadomosci.mjs";
+import { toAtak } from "../rules/zdolnosci.mjs";
+import { atakuj, rzutObrony } from "./atak.mjs";
+import { testStatystyki } from "./testy.mjs";
+import { rzutZaklecia, rzutOkrzyku } from "./magia.mjs";
+
+let podstawowe = [];
+
+/** Podstawowe akcje z kompendium „Akcje i reakcje” (wczytywane raz, przy `ready`). */
+export const podstawoweAkcje = () => podstawowe;
+
+export async function wczytajPodstawoweAkcje() {
+  const pakiet = game.packs.get(`${SYSTEM_ID}.akcje`);
+  try {
+    podstawowe = pakiet ? (await pakiet.getDocuments()).sort((a, b) => a.name.localeCompare(b.name, "pl")) : [];
+  } catch (e) {
+    console.warn(`${SYSTEM_ID} | Nie udało się wczytać kompendium akcji`, e);
+    podstawowe = [];
+  }
+}
+
+/** „Cień, poziom 4”, „Kusza” albo „” (podstawowe akcje). */
+export function etykietaZrodla(z) {
+  const poziom = z.poziom ? game.i18n.format("EL.Archetyp.poziomN", { numer: z.poziom }).toLowerCase() : "";
+  return [z.zrodlo, poziom].filter(Boolean).join(", ");
+}
+
+/** Okno wyboru: Akcja czy Reakcja (koszt „akcja lub reakcja”) i broń ataku (gdy jest kilka). */
+async function zapytaj(z, { wyborRodzaju, bronie }) {
+  const L = k => game.i18n.localize(k);
+  const e = foundry.utils.escapeHTML;
+  const select = bronie
+    ? `<label>${L("EL.Zdolnosc.bron")} <select name="bron">${bronie.map(b => `<option value="${b.id}">${e(b.name)}</option>`).join("")}<option value="">${L("EL.Bron.bezBroni")}</option></select></label>`
+    : "";
+  const tekst = wyborRodzaju ? `<p>${game.i18n.format("EL.Zdolnosc.pytanie", { nazwa: e(z.nazwa) })}</p>` : "";
+  const odczytaj = rodzaj => (ev, przycisk) => ({ rodzaj, bronId: przycisk.form?.elements.bron?.value ?? null });
+  const buttons = wyborRodzaju
+    ? [{ action: "akcja", label: L("EL.Zdolnosc.rodzaj.akcja"), default: true, callback: odczytaj("akcja") },
+      { action: "reakcja", label: L("EL.Zdolnosc.rodzaj.reakcja"), callback: odczytaj("reakcja") }]
+    : [{ action: "ok", label: L("EL.Zdolnosc.uzyj"), default: true, callback: odczytaj(z.koszt.rodzaj) }];
+  return foundry.applications.api.DialogV2.wait({
+    window: { title: z.nazwa }, content: `${tekst}${select}`, buttons, rejectClose: false
+  });
+}
+
+/** Karta czatu zdolności: nazwa, koszt, źródło, opis. */
+export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj) {
+  const e = foundry.utils.escapeHTML;
+  const koszt = z.koszt.rodzaj === "wybor" ? game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) : z.koszt.tekst;
+  const info = [koszt, etykietaZrodla(z)].filter(Boolean).join(" · ");
+  const opis = z.opis ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(z.opis, { relativeTo: aktor }) : "";
+  return naCzat(`<h3>${e(z.nazwa)}</h3><p><em>${e(info)}</em></p>${opis}`, { aktor });
+}
+
+/**
+ * Użyj zdolności z listy.
+ * @param {Actor} aktor
+ * @param {object} z         pozycja z `zdolnosciPostaci` (rules/zdolnosci.mjs)
+ * @param {{szybki?: boolean}} [o]  Shift: bez okien (Akcja, pierwsza broń)
+ */
+export async function uzyjZdolnosci(aktor, z, { szybki = false } = {}) {
+  const item = z.itemId ? aktor.items.get(z.itemId) : null;
+  if (z.uzycie === "okrzyk") return item && rzutOkrzyku(aktor, item, { szybki });
+  if (z.uzycie === "zaklecie") return item && rzutZaklecia(aktor, item, { szybki });
+
+  const atak = toAtak(z);
+  // Zdolność broni atakuje tą bronią; inaczej wybór spośród broni postaci.
+  const bronie = atak && item?.type !== "bron" ? aktor.items.filter(i => i.type === "bron") : [];
+  let rodzaj = z.koszt.rodzaj;
+  let bron = item?.type === "bron" ? item : bronie[0] ?? null;
+  const wyborRodzaju = rodzaj === "wybor";
+  if (!szybki && (wyborRodzaju || bronie.length > 1)) {
+    const odp = await zapytaj(z, { wyborRodzaju, bronie: bronie.length > 1 ? bronie : null });
+    if (!odp) return null;
+    rodzaj = odp.rodzaj;
+    if (odp.bronId !== null) bron = aktor.items.get(odp.bronId) ?? null;
+  } else if (wyborRodzaju) rodzaj = "akcja";
+
+  if (atak) {
+    // Podstawowy Atak nie potrzebuje opisu na karcie; zdolność (Jedno Kłucie…) daje swój tytuł i opis.
+    const zdolnosc = z.grupa === "podstawowe" ? null : { nazwa: z.nazwa, opis: z.opis };
+    return atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc });
+  }
+
+  switch (z.wywolanie) {
+    case "przygotowanie": return aktor.przygotowanie();
+    case "zaslona": return aktor.uzyjZaslony();
+    case "celowanie": return aktor.celuj();
+    case "magiczneGesty": return aktor.magiczneGesty();
+    case "unik": case "parowanie": return rzutObrony(aktor, z.wywolanie, { szybki });
+    case "odskok": return testStatystyki(aktor, "odskok", { szybki });
+    case "bieg": {
+      const wynik = await testStatystyki(aktor, "bieg", { szybki });
+      if (wynik) await aktor.uzyjAkcji();
+      return wynik;
+    }
+  }
+
+  if (rodzaj === "akcja") await aktor.uzyjAkcji();
+  else if (rodzaj === "reakcja") await aktor.uzyjReakcji();
+  return kartaZdolnosci(aktor, z, rodzaj);
+}
