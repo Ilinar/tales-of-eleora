@@ -1,6 +1,6 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 16 grudnia 2026 · wersja 0.2.1 + etap 2 w przygotowaniu (archetypy, typy, plemiona, stany)
+Ostatnia aktualizacja: 17 grudnia 2026 · wersja 0.2.1 + etap 2 w przygotowaniu (archetypy, typy, plemiona, stany)
 
 ## W skrócie
 
@@ -58,7 +58,7 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
 
 ### Walka
 1. Zaznaczacie cel (klawisz T na tokenie) i klikacie broń na zakładce Bitwa.
-2. W oknie ataku zaznaczacie okoliczności: flanka, szarża, dystans, płaz, druga broń, broń improwizowana i tak dalej.
+2. W oknie ataku zaznaczacie okoliczności: flanka, dystans, płaz, druga broń, broń improwizowana i tak dalej.
 3. Pod wynikiem ataku właściciel celu (gracz albo MG) dostaje przyciski **Obrona, Unik, Parowanie, Bez obrony**.
 4. Po obronie w tej samej wiadomości widać trafienie albo chybienie, Przebicie, obrażenia z rozpisaniem (np. „5 − 2 Pancerz”)
    i miejsce trafienia.
@@ -133,6 +133,12 @@ Atut z efektami ma na karcie przełącznik, który wyłącza go bez usuwania. Ef
 Stan nakłada się z menu tokena (prawy klik na tokenie, potem ikona stanu). **Lewy klik** na ikonie dodaje poziom,
 **prawy** go odejmuje. Kary ze stanów same wchodzą do rzutów. Inspiracja i Osłabienie zużywają się przy teście.
 
+**Oślepienie według nowych zasad** (lista zmian z grudnia 2026): nie ma już kar do kości. Oślepiony broniący się
+przed atakiem z niesąsiedniego pola jest traktowany jak Zaskoczony: nie ma Uniku ani Parowania, a atak zadaje
++1 obrażenie. Oślepiony atakujący cel, z którym nie sąsiaduje, dostaje ostrzeżenie (atak się nie blokuje).
+Sąsiedztwo liczy się z pozycji żetonów w chwili ataku. Szarża nie daje już kości za przebyte metry, więc zniknęła
+z okna ataku.
+
 ### Bestie
 Bestie mają osobny typ aktora („Bestia”) i własną kartę, ułożoną jak blok statystyk z Księgi Bestii. Karta sama liczy
 wartości z atrybutów według zasad z Bestiariusza:
@@ -201,6 +207,8 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
       nieprzygotowani A 0 / R 0. Od rundy 2 jest normalnie.
 - [ ] Ustawienie „Tryb Inicjatywy” przełączone na Roll20: wynik znów ma części dziesiętne.
 - [ ] Stany z poziomami w menu tokena.
+- [ ] Oślepienie: atak na Oślepiony cel z sąsiedniego pola – zwykła obrona; z dalszego pola – Unik i Parowanie
+      zablokowane, obrażenia +1. Oślepiony atakuje cel 2 pola dalej – pojawia się ostrzeżenie.
 - [ ] Wilk z kompendium Bestiariusz: import, karta (Atak 6, Obrażenia 3, Obrona 5, Ruch 3, Życie 9), token na scenie,
       atak wilka na postać, obrona i „Zadaj obrażenia”, test Percepcji z zaznaczonym Tropieniem, Nowa tura.
 - [ ] Atuty z kompendium: Gruba Skóra podnosi Pancerz o 1, Z Innej Gliny dodaje 2 Zdrowia za poziom Krzepy.

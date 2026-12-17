@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { ATRYBUTY } from "../module/config.mjs";
 import { zrodlaTestu, zrodlaZeStanow, sumaPuli, zakresyTestu } from "../module/rules/pule.mjs";
 import { ocenTest, policzSukcesy } from "../module/rules/wynik.mjs";
-import { rozstrzygnijAtak, progObrony, rozstrzygnijSpor } from "../module/rules/starcie.mjs";
+import { rozstrzygnijAtak, progObrony, rozstrzygnijSpor, sasiedniePola, zaskoczonyWObronie } from "../module/rules/starcie.mjs";
 import { policzObrazenia, penetracjaBroni, zastosujObrazenia, stanyZBroni, wylecz } from "../module/rules/obrazenia.mjs";
 import { policzPochodne, policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { UMIEJETNOSCI } from "../module/config.mjs";
@@ -339,4 +339,28 @@ test("obrażenia: redukcja rozbita na Pancerz/Odporność i atut (do opisu na ka
   assert.deepEqual([o.wynik, o.redukcja, o.redukcjaPancerza, o.redukcjaAtutu], [3, 1, 0, 1]);
   const f = policzObrazenia({ typ: "fizyczne", bazowe: 2, pancerz: 2, ochrona: { fizyczne: 3 } });
   assert.deepEqual([f.wynik, f.redukcjaPancerza, f.redukcjaAtutu], [0, 2, 0]);
+});
+
+test("Oślepienie: bez kar do kości (zmiana zasad, grudzień 2026)", () => {
+  for (const zakres of [zakresyTestu("fizyczny", "atletyka"), ["wszystkie", "atak"], ["wszystkie", "obrona"]]) {
+    assert.deepEqual(zrodlaZeStanow({ oslepienie: 1 }, zakres), []);
+  }
+});
+
+test("sąsiednie pola: także po skosie i dla dużych żetonów", () => {
+  const a = { x: 5, y: 5, w: 1, h: 1 };
+  assert.equal(sasiedniePola(a, { x: 6, y: 5, w: 1, h: 1 }), true);
+  assert.equal(sasiedniePola(a, { x: 4, y: 4, w: 1, h: 1 }), true);    // skos
+  assert.equal(sasiedniePola(a, { x: 7, y: 5, w: 1, h: 1 }), false);
+  assert.equal(sasiedniePola(a, { x: 6, y: 7, w: 1, h: 1 }), false);
+  assert.equal(sasiedniePola(a, { x: 6, y: 6, w: 2, h: 2 }), true);    // duży żeton po skosie
+  assert.equal(sasiedniePola(a, { x: 3, y: 5, w: 2, h: 2 }), true);    // duży żeton z lewej
+  assert.equal(sasiedniePola(a, { x: 2, y: 5, w: 2, h: 2 }), false);
+});
+
+test("Oślepiony atakowany z niesąsiedniego pola jest jak Zaskoczony", () => {
+  assert.equal(zaskoczonyWObronie({ oslepienie: true, niesasiedni: true }), true);
+  assert.equal(zaskoczonyWObronie({ oslepienie: true, niesasiedni: false }), false);
+  assert.equal(zaskoczonyWObronie({ oslepienie: false, niesasiedni: true }), false);
+  assert.equal(zaskoczonyWObronie({ zaskoczenie: true }), true);
 });

@@ -88,7 +88,8 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
   - przeszkoda: −3 kości;
   - płaz: −3 kości, obrażenia Ogłuszające;
   - celowanie: +1 kość za każde użycie, maksymalnie +3;
-  - szarża: co najmniej 4 m ruchu, +1 kość za każde 2 m;
+  - szarża: zasady ruchu bez zmian (min. 4 m), ale bez premii za metry; po Szarży można wykonać Atak Okazyjny na
+    postać w zasięgu broni białej (lista zmian, grudzień 2026);
   - flanka: pełna +2, półflanka +1;
   - trudny teren: 1 m kosztuje 2 m;
   - ciemność: −2 kości.
@@ -108,7 +109,7 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 | Krwawienie | 1 obrażenie na koniec każdej z 3 tur. Tamowanie: Medycyna, Trudność 2, +1 za każde kolejne nałożenie | 3 |
 | Osłabienie | −2 kości do następnego testu | 3 |
 | Osaczenie | 4 sąsiadujących przeciwników: −2 do Obrony | |
-| Oślepienie | −2 kości do testów fizycznych i Percepcji. Obrona nie spada poniżej 2 | |
+| Oślepienie | Wyczuwa tylko sąsiednie pola; nie atakuje niesąsiadujących na początku rundy; ataki na nią z niesąsiednich pól jak z Zaskoczenia. Bez kar do kości (lista zmian, grudzień 2026). W systemie: sąsiedztwo z pozycji żetonów w chwili ataku, nie na początku rundy | |
 | Powalenie | −2 do Obrony i testów fizycznych, ruch 1 m. Wstanie kosztuje akcję Ruchu | |
 | Unieruchomienie | −1 do testów fizycznych i Obrony, +1 kary za każde kolejne nałożenie | 3 |
 | Zmrożenie | −1 do Obrony, −1 m ruchu | 3 |

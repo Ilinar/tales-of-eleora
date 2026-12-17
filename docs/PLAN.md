@@ -125,7 +125,7 @@ Opis w zwykłym Markdown albo HTML…
 3. **Atak / test sporny**:
    - atak vs Obrona celu;
    - reakcje obrońcy jako przyciski (Unik, Parowanie, Zasłona);
-   - modyfikatory walki w oknie: dystans, celowanie, szarża, flanka, płaz, dwie bronie, broń improwizowana.
+   - modyfikatory walki w oknie: dystans, celowanie, flanka, płaz, dwie bronie, broń improwizowana.
 4. **Obrażenia**:
    - broń + Przebicie − Pancerz (Fiz.) / − Odporność (Ogł.);
    - dwa liczniki na jednym pasku Zdrowia;
@@ -165,7 +165,7 @@ Wycinek etapu 1 do pierwszych testów przy stole, oparty na karcie z Roll20.
   wzory Zdrowia, Obrony, Zasłony, Parowania, Uniku, Zatrucia, Prędkości, Ciężaru, Splendoru i PD z sheetworkerów.
 - Okno testu w stylu WFRP: każde źródło puli z nazwą, do odznaczenia lub zmiany; nazwane bonusy umiejętności;
   Trudność, Wsparcie, dodatkowe kości. Shift+klik pomija okno. Karta czatu z przyciskiem Kości Heroizmu.
-- Atak z celem: modyfikatory walki w oknie (flanka, szarża, dystans, płaz, druga broń, rodzaje broni); na karcie
+- Atak z celem: modyfikatory walki w oknie (flanka, dystans, płaz, druga broń, rodzaje broni); na karcie
   przyciski obrońcy (Obrona, Unik, Parowanie, Bez obrony); wynik z rozbiciem obrażeń, miejscem trafienia, przyciskiem
   „Zadaj obrażenia” i propozycją stanu (Obuchowa → Oszołomienie, Sieczna → Krwawienie). Gracze bez uprawnień działają
   przez socket systemu (wykonuje aktywny MG), bez socketlib.

@@ -5,7 +5,7 @@ archetyp: Strzelec
 ---
 ## Poziom 1 – Zawsze w ruchu
 
-Za każde przebyte 2 metry otrzymujesz 1 kostkę do puli wszystkich następnych ataków Dystansowych w tej rundzie.
+Za każde przebyte 3 metry otrzymujesz 1 kostkę do puli wszystkich następnych ataków Dystansowych w tej rundzie.
 
 ## Poziom 2 – Wspólny Cel
 

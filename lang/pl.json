@@ -145,8 +145,6 @@
       "flanka": "Flanka",
       "kosci": "kości",
       "obrazen": "obrażenia",
-      "szarza": "Szarża",
-      "szarzaOpis": "+1 kość za każde 2 m (min. 4 m ruchu)",
       "dystans": "Dystans",
       "dystansOpis": "−1 kość za każde pełne 20 m",
       "przeszkoda": "Przeszkoda",
@@ -466,7 +464,7 @@
       "osaczenie": { "nazwa": "Osaczenie", "opis": "Gdy przy postaci stoi co najmniej 4 przeciwników: −2 do Obrony." },
       "oslabienie": { "nazwa": "Osłabienie", "opis": "−2 kostki do następnego testu; przy teście zdejmuje się jeden znacznik. Do 3 znaczników." },
       "oszolomienie": { "nazwa": "Oszołomienie", "opis": "W swojej turze postać może wykonać tylko jedną akcję zamiast dwóch. Obrażenia Obuchowe zamieniają się w Fizyczne." },
-      "oslepienie": { "nazwa": "Oślepienie", "opis": "−2 kostki do testów fizycznych, Percepcji, Ataku i Obrony." },
+      "oslepienie": { "nazwa": "Oślepienie", "opis": "Postać wyczuwa tylko sąsiednie pola i nie może atakować postaci, z którymi nie sąsiaduje na początku rundy. Ataki na nią z niesąsiednich pól są traktowane jak z Zaskoczenia." },
       "paraliz": { "nazwa": "Paraliż", "opis": "Postać nie może wykonać żadnych akcji ani reakcji." },
       "podpalenie": { "nazwa": "Podpalenie", "opis": "Na końcu tury nieuniknione obrażenia Fizyczne równe poziomowi Podpalenia; poziom rośnie o 1 co turę, akcja Interakcji zmniejsza go o 3." },
       "powalenie": { "nazwa": "Powalenie", "opis": "Postać leży: −2 kostki do Obrony i testów fizycznych, ruch do 1 m. Wstanie wymaga akcji Ruchu." },
@@ -500,7 +498,8 @@
       "brakHeroizmu": "Brak Kości Heroizmu.",
       "brakUprawnien": "Nie masz uprawnień do tej postaci.",
       "juzObroniony": "Ten cel już się obronił.",
-      "zaskoczonyBezReakcji": "Zaskoczona postać nie może użyć reakcji obronnej."
+      "zaskoczonyBezReakcji": "Zaskoczona postać (także Oślepiona, atakowana z niesąsiedniego pola) nie może użyć reakcji obronnej.",
+      "oslepionyNiesasiedni": "Oślepiona postać może atakować tylko przeciwników, z którymi sąsiaduje na początku rundy."
     },
     "Bestia": {
       "nazwa": "Nazwa bestii",

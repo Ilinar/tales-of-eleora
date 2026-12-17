@@ -32,3 +32,19 @@ export function rozstrzygnijSpor({ inicjator, przeciwnik }) {
   const wygrywaInicjator = a > 0 && a >= b;
   return { wygrywa: wygrywaInicjator ? "inicjator" : "przeciwnik", przewaga: Math.abs(a - b) };
 }
+
+/**
+ * Czy dwa żetony stoją na sąsiednich polach (siatka kwadratowa, także po skosie). Prostokąty w polach siatki:
+ * `{x, y, w, h}` – lewy górny róg i rozmiar. Nakładające się żetony też liczą się jako sąsiednie.
+ */
+export function sasiedniePola(a, b) {
+  const odstep = (p1, d1, p2, d2) => Math.max(0, p2 - (p1 + d1), p1 - (p2 + d2));
+  return Math.round(odstep(a.x, a.w, b.x, b.w)) === 0 && Math.round(odstep(a.y, a.h, b.y, b.h)) === 0;
+}
+
+/**
+ * Oślepiony cel atakowany z niesąsiedniego pola jest traktowany jak Zaskoczony (lista zmian zasad, grudzień 2026).
+ */
+export function zaskoczonyWObronie({ zaskoczenie = false, oslepienie = false, niesasiedni = false }) {
+  return zaskoczenie || (oslepienie && niesasiedni);
+}

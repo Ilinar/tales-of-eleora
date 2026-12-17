@@ -8,6 +8,7 @@ import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow } from "../rules/atuty.mjs";
+import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
@@ -75,7 +76,6 @@ function wierszeAtaku(aktor, item, bron) {
   w.push(
     { etykieta: "EL.Walka.polFlanka", wartosc: s.walka.polFlankaAtak, aktywne: false, premiaObrazen: s.walka.polFlankaObr },
     { etykieta: "EL.Walka.flanka", wartosc: s.walka.flankaAtak, aktywne: false, premiaObrazen: s.walka.flankaObr },
-    { etykieta: "EL.Walka.szarza", wartosc: 2, aktywne: false, opis: L("EL.Walka.szarzaOpis") },
     { etykieta: "EL.Walka.dystans", wartosc: -1, aktywne: false, opis: L("EL.Walka.dystansOpis") },
     { etykieta: "EL.Walka.przeszkoda", wartosc: -3, aktywne: false },
     { etykieta: "EL.Walka.ciemnosc", wartosc: -2, aktywne: false },
@@ -98,10 +98,21 @@ function wierszeAtaku(aktor, item, bron) {
   return w;
 }
 
-/** Cele: zaznaczone tokeny użytkownika. */
-function zaznaczoneCele() {
+/** Prostokąt żetonu w polach siatki (do sprawdzania sąsiedztwa). */
+function polaZetonu(t) {
+  const d = t.document, rozmiar = canvas.grid.size;
+  return { x: d.x / rozmiar, y: d.y / rozmiar, w: d.width, h: d.height };
+}
+
+/**
+ * Cele: zaznaczone tokeny użytkownika. `niesasiedni`: żeton atakującego nie stoi na polu sąsiednim z celem
+ * (bez żetonu atakującego na tej scenie = false). Potrzebne dla Oślepienia.
+ */
+function zaznaczoneCele(aktor) {
+  const moj = aktor.getActiveTokens(true).find(t => t.scene === canvas.scene) ?? null;
   return [...game.user.targets].map(t => ({
     token: t.document.uuid, aktor: t.actor?.uuid, nazwa: t.name, img: t.document.texture.src,
+    niesasiedni: !!moj && !sasiedniePola(polaZetonu(moj), polaZetonu(t)),
     obrona: null, zastosowano: {}
   })).filter(c => c.aktor);
 }
@@ -113,7 +124,11 @@ function zaznaczoneCele() {
  */
 export async function atakuj(aktor, item = null, { szybki = false } = {}) {
   const bron = daneBroni(item, aktor);
-  const cele = zaznaczoneCele();
+  const cele = zaznaczoneCele(aktor);
+  // Oślepiony atakuje tylko sąsiednie cele (śledzi, nie blokuje: samo ostrzeżenie).
+  if (aktor.maStan("oslepienie") && cele.some(c => c.niesasiedni)) {
+    ui.notifications.warn(game.i18n.localize("EL.Uwaga.oslepionyNiesasiedni"));
+  }
   const miejsce = await new Roll("1d6").evaluate();
   const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "" };
 
@@ -204,7 +219,10 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
   // Nieprzytomny się nie broni: każda reakcja działa jak „Bez obrony” (atak trafia automatycznie).
   const nieprzytomny = aktor.maStan("nieprzytomnosc");
   if (nieprzytomny) reakcja = "brak";
-  const zaskoczony = aktor.maStan("zaskoczenie");
+  // Oślepiony atakowany z niesąsiedniego pola: jak Zaskoczony (bez Uniku i Parowania, +1 obrażenie).
+  const zaskoczony = zaskoczonyWObronie({
+    zaskoczenie: aktor.maStan("zaskoczenie"), oslepienie: aktor.maStan("oslepienie"), niesasiedni: cel.niesasiedni
+  });
   if (zaskoczony && (reakcja === "unik" || reakcja === "parowanie")) {
     return ui.notifications.warn(game.i18n.localize("EL.Uwaga.zaskoczonyBezReakcji"));
   }

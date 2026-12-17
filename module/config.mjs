@@ -101,9 +101,7 @@ export const STANY = {
   osaczenie:       { max: 1, ikona: "icons/svg/net.svg", kosci: [{ zakres: "obrona", wartosc: -2 }] },
   oslabienie:      { max: 3, ikona: "icons/svg/degen.svg", kosci: [{ zakres: "wszystkie", wartosc: -2, zuzywa: true }] },
   oszolomienie:    { max: 1, ikona: "icons/svg/daze.svg" },
-  oslepienie:      { max: 1, ikona: "icons/svg/blind.svg", kosci: [
-    { zakres: "fizyczne", wartosc: -2 }, { zakres: "percepcja", wartosc: -2 },
-    { zakres: "atak", wartosc: -2 }, { zakres: "obrona", wartosc: -2 }] },
+  oslepienie:      { max: 1, ikona: "icons/svg/blind.svg" },
   paraliz:         { max: 1, ikona: "icons/svg/paralysis.svg" },
   podpalenie:      { max: 99, ikona: "icons/svg/fire.svg" },
   powalenie:       { max: 1, ikona: "icons/svg/falling.svg", kosci: [{ zakres: "fizyczne", wartosc: -2 }, { zakres: "obrona", wartosc: -2 }] },

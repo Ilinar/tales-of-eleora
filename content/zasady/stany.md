@@ -16,7 +16,7 @@ nazwa: Stany (Przypadłości)
 
 **Oszołomienie**: W swojej turze postać może wykonać tylko jedną akcję zamiast dwóch. Obrażenia Obuchowe zamieniają się w Fizyczne.
 
-**Oślepienie**: −2 kostki do testów fizycznych, Percepcji, Ataku i Obrony (Obrona nie spada poniżej 2).
+**Oślepienie**: Postać wyczuwa tylko sąsiednie pola i nie może atakować postaci, z którymi nie sąsiaduje na początku rundy. Ataki na nią z niesąsiednich pól są traktowane jak z Zaskoczenia.
 
 **Paraliż**: Postać nie może wykonać żadnych akcji ani reakcji.
 

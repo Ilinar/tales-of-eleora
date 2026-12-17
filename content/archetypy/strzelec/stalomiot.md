@@ -5,7 +5,7 @@ archetyp: Strzelec
 ---
 ## Poziom 1 – Żonglerka Żelazem
 
-Po każdym wykonanym Ataku możesz Dobyć broń miotaną bądź Przeładować broń dystansową.
+Po każdym wykonanym Ataku możesz Dobyć broń miotaną bądź Przeładować broń palną.
 
 ## Poziom 2 – Wybadany Grunt
 
