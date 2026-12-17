@@ -1,0 +1,107 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { parsujKoszt, zdolnosciZHtml, zdolnosciBroni, zdolnosciPostaci, grupujZdolnosci, toAtak } from "../module/rules/zdolnosci.mjs";
+import { markdown, podzielPoziomy } from "../tools/markdown.mjs";
+
+const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+test("koszt: rodzaj i nazwa akcji z nawiasu", () => {
+  const k = t => { const w = parsujKoszt(t); return w && [w.rodzaj, w.nazwa]; };
+  assert.deepEqual(k("akcja Ruchu"), ["akcja", "Ruchu"]);
+  assert.deepEqual(k("Akcja Interakcji"), ["akcja", "Interakcji"]);
+  assert.deepEqual(k("reakcja"), ["reakcja", ""]);
+  assert.deepEqual(k("Reakcja"), ["reakcja", ""]);
+  assert.deepEqual(k("reakcja Ataku Okazyjnego"), ["reakcja", "Ataku Okazyjnego"]);
+  assert.deepEqual(k("reakcja Guseł"), ["reakcja", "Guseł"]);
+  assert.deepEqual(k("akcja lub reakcja Ataku"), ["wybor", "Ataku"]);
+  assert.deepEqual(k("akcja Ataku bądź Ataku Okazyjnego"), ["wybor", "Ataku bądź Ataku Okazyjnego"]);
+  assert.deepEqual(k("darmowa akcja Ruchu"), ["darmowa", "Ruchu"]);
+  assert.equal(parsujKoszt("zaokrąglone w górę"), null);
+  assert.equal(parsujKoszt(""), null);
+});
+
+test("zdolności z HTML: ramka, bez ramki, spacja w pogrubieniu", () => {
+  const html = markdown([
+    "Wstęp z **pogrubieniem** (nie zdolność).",
+    "",
+    "> **Niosący Pył** (akcja Ruchu)",
+    "> Przesuń Pył o 3 m.",
+    "",
+    "**Taniec Motyla **(akcja Ataku)",
+    "Zaatakuj wszystkie pola.",
+    "",
+    "> **Magiczne Gesty **(reakcja)",
+    "> Inkantacja bez utraty Koncentracji."
+  ].join("\n"));
+  const z = zdolnosciZHtml(html);
+  assert.deepEqual(z.map(x => [x.nazwa, x.koszt.rodzaj, x.koszt.nazwa]), [
+    ["Niosący Pył", "akcja", "Ruchu"], ["Taniec Motyla", "akcja", "Ataku"], ["Magiczne Gesty", "reakcja", ""]
+  ]);
+  assert.equal(z[0].opis, "<p>Przesuń Pył o 3 m.</p>");
+});
+
+test("reakcje broni z pola „reakcje”, także kilka wierszy", () => {
+  const z = zdolnosciBroni("Pchnięcie: Zasięg rośnie o 1 m.\nPrecyzja: Reakcja Celowania: następny atak penetruje 1 pkt.");
+  assert.deepEqual(z.map(x => [x.nazwa, x.koszt.rodzaj]), [["Pchnięcie", "reakcja"], ["Precyzja", "reakcja"]]);
+  assert.equal(z[1].opis, "<p>Reakcja Celowania: następny atak penetruje 1 pkt.</p>");
+  assert.deepEqual(zdolnosciBroni(""), []);
+});
+
+test("lista postaci: poziomy do osiągniętego, droga Mazari, atuty, broń, okrzyki, podstawowe", () => {
+  const ramka = (n, k) => `<blockquote><p><strong>${n}</strong> (${k})<br>Opis ${n}.</p></blockquote>`;
+  const pusty = () => ({ nazwa: "", opis: "" });
+  const archetyp = { id: "a", name: "Alchemik", type: "archetyp", system: { opis: "", poziomy: Array.from({ length: 10 }, pusty) } };
+  archetyp.system.poziomy[1] = { nazwa: "Rzut", opis: ramka("Rzut Preparatem", "akcja Interakcji") };
+  const typ = {
+    id: "t", name: "Mazari", type: "typ",
+    system: { opis: "", droga: "Rak", poziomy: Array.from({ length: 10 }, pusty), drogi: [{ nazwa: "Rak", opis: "", poziomy: [{ poziom: 3, nazwa: "Uścisk", opis: ramka("Uścisk raka", "akcja Ataku") }] }] }
+  };
+  typ.system.poziomy[2] = { nazwa: "Droga Mazari", opis: "" };
+  typ.system.poziomy[3] = { nazwa: "Niosący", opis: ramka("Niosący Pył", "akcja Ruchu") };
+  const items = [
+    archetyp, typ,
+    { id: "c", name: "Dowódca", type: "cecha", system: { opis: "", aktywna: true, efekty: [{ rodzaj: "reakcja", nazwa: "Okrzyk jako reakcja", opis: "Okrzyk <w reakcji>." }] } },
+    { id: "c2", name: "Wyłączony", type: "cecha", system: { opis: ramka("Nic", "reakcja"), aktywna: false, efekty: [] } },
+    { id: "b", name: "Kusza", type: "bron", system: { opis: "", reakcje: "Precyzja: penetruje 1 pkt." } },
+    { id: "o", name: "Okrzyk Bojowy", type: "okrzyk", system: { opis: "" } }
+  ];
+  const podstawowe = [{ name: "Przygotowanie", system: { koszt: "akcja", opis: "<p>A → R</p>", wywolanie: "przygotowanie" } }];
+  const nazwy = poziom => zdolnosciPostaci({ archetypy: [{ archetyp, typ, poziom }], items, podstawowe }).map(z => z.nazwa);
+
+  assert.deepEqual(nazwy(1), ["Przygotowanie", "Okrzyk jako reakcja", "Precyzja", "Okrzyk Bojowy"]);
+  assert.deepEqual(nazwy(3), ["Przygotowanie", "Rzut Preparatem", "Uścisk raka", "Okrzyk jako reakcja", "Precyzja", "Okrzyk Bojowy"]);
+  assert.ok(nazwy(4).includes("Niosący Pył"));
+
+  const lista = zdolnosciPostaci({ archetypy: [{ archetyp, typ, poziom: 4 }], items, podstawowe });
+  const z = Object.fromEntries(lista.map(x => [x.nazwa, x]));
+  assert.equal(z["Uścisk raka"].poziom, 3);
+  assert.equal(z["Uścisk raka"].zrodlo, "Mazari");
+  assert.equal(z["Okrzyk jako reakcja"].opis, "<p>Okrzyk &lt;w reakcji&gt;.</p>");
+  assert.equal(z["Okrzyk Bojowy"].uzycie, "okrzyk");
+  assert.equal(z.Przygotowanie.wywolanie, "przygotowanie");
+  assert.ok(toAtak(z["Uścisk raka"]));
+  assert.ok(!toAtak(z["Niosący Pył"]));
+
+  const g = grupujZdolnosci([...lista, { ...z.Precyzja, klucz: "x", koszt: parsujKoszt("akcja lub reakcja Ataku") }]);
+  assert.equal(g.akcje.filter(x => x.klucz === "x").length, 1);
+  assert.equal(g.reakcje.filter(x => x.klucz === "x").length, 1);
+});
+
+test("cała treść archetypów: każda ramka „**Nazwa** (akcja/reakcja…)” jest rozpoznana", () => {
+  const dir = path.join(KORZEN, "content", "archetypy");
+  const pliki = fs.readdirSync(dir, { recursive: true }).filter(p => p.endsWith(".md")).map(p => path.join(dir, p));
+  let w = 0, rozpoznane = 0;
+  for (const plik of pliki) {
+    const md = fs.readFileSync(plik, "utf8").replace(/\r\n/g, "\n").replace(/^---\n[\s\S]*?\n---\n/, "");
+    w += (md.match(/\*\*[^*\n]+\*\*\s*\((akcj|reakcj|darmow)[^)]*\)/gi) ?? []).length;
+    const { opis, poziomy, drogi } = podzielPoziomy(md);
+    for (const html of [opis, ...poziomy.map(p => p.opis), ...drogi.flatMap(d => [d.opis, ...d.poziomy.map(p => p.opis)])]) {
+      rozpoznane += zdolnosciZHtml(html).length;
+    }
+  }
+  assert.ok(w > 80, `za mało ramek w treści: ${w}`);
+  assert.equal(rozpoznane, w);
+});

@@ -1,0 +1,170 @@
+/**
+ * Lista akcji i reakcji postaci (wzór: zakładka akcji w pf2e i dnd5e). Zdolności czytamy w locie z opisów przedmiotów,
+ * które postać ma teraz, więc lista zmienia się od razu po dodaniu broni, typu, atutu albo awansie.
+ *
+ * Wzór w treści (Markdown → HTML z tools/markdown.mjs):
+ *   > **Niosący Pył** (akcja Ruchu)
+ *   > opis…
+ * daje `<strong>Niosący Pył</strong> (akcja Ruchu)<br>opis…`. Ramka bez „>” też działa.
+ * Bez globali Foundry (testy w Node).
+ */
+import { poziomyTypu } from "./rozwoj.mjs";
+
+/**
+ * Koszt z nawiasu: „akcja Ruchu”, „reakcja”, „reakcja Ataku Okazyjnego”, „akcja lub reakcja Ataku”, „darmowa akcja”.
+ * @returns {{rodzaj: "akcja"|"reakcja"|"darmowa"|"wybor", nazwa: string, tekst: string}|null}
+ *   `wybor` = gracz wybiera przy użyciu, czy wydaje Akcję, czy Reakcję; `nazwa` = rodzaj akcji („Ataku”, „Ruchu”…).
+ */
+export function parsujKoszt(tekst) {
+  const t = String(tekst ?? "").replace(/\s+/g, " ").trim();
+  const l = t.toLowerCase();
+  if (/^darmow/.test(l)) return { rodzaj: "darmowa", nazwa: t.replace(/^darmow\S*\s*(akcj\S*|reakcj\S*)?\s*/i, ""), tekst: t };
+  const akcja = /^akcj/.test(l);
+  if (!akcja && !/^reakcj/.test(l)) return null;
+  const nazwa = t.replace(/^(akcj\S*|reakcj\S*)(\s+(lub|bądź|albo)\s+(akcj\S*|reakcj\S*))?\s*/i, "");
+  // „akcja lub reakcja …” albo „akcja Ataku bądź Ataku Okazyjnego” (Atak Okazyjny to reakcja).
+  const wybor = akcja && (/\sreakcj/.test(l) || /okazyjn/.test(l));
+  return { rodzaj: wybor ? "wybor" : akcja ? "akcja" : "reakcja", nazwa, tekst: t };
+}
+
+const bezZnacznikow = html => String(html ?? "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "")
+  .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"")
+  .replace(/[ \t]+/g, " ").replace(/\n\s*/g, "\n").trim();
+
+const escape = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/**
+ * Zdolności z HTML opisu: `<strong>Nazwa</strong> (koszt)` na początku akapitu, linii albo cytatu.
+ * Opis zdolności to reszta akapitu (do `</p>`). Ramki z kosztem, którego nie rozpoznaje `parsujKoszt`, są pomijane.
+ * @returns {{nazwa: string, koszt: object, opis: string}[]}  opis w HTML
+ */
+export function zdolnosciZHtml(html) {
+  const wynik = [];
+  const tekst = String(html ?? "");
+  const re = /(^|<p>|<br\s*\/?>|<blockquote>|\n)\s*<(strong|b)>([^<]+)<\/\2>\s*\(([^)<]+)\)\s*(?:<br\s*\/?>)?/gi;
+  let m;
+  while ((m = re.exec(tekst))) {
+    const koszt = parsujKoszt(m[4]);
+    if (!koszt) continue;
+    const reszta = tekst.slice(re.lastIndex);
+    const koniec = reszta.search(/<\/p>|<\/blockquote>/i);
+    const opis = (koniec < 0 ? reszta : reszta.slice(0, koniec)).replace(/^(\s*<br\s*\/?>)+/i, "").trim();
+    wynik.push({ nazwa: m[3].trim(), koszt, opis: opis ? `<p>${opis}</p>` : "" });
+  }
+  return wynik;
+}
+
+/**
+ * Reakcje broni z pola `reakcje` (dane z karty Roll20): wiersze „Potężny Atak: opis”. Wiersz bez dwukropka
+ * dopisuje się do poprzedniego.
+ */
+export function zdolnosciBroni(tekst) {
+  const wynik = [];
+  for (const linia of String(tekst ?? "").split(/\r?\n/).map(l => l.trim()).filter(Boolean)) {
+    const m = /^([^:]{1,60}):\s*(.*)$/.exec(linia);
+    if (m) wynik.push({ nazwa: m[1].trim(), koszt: { rodzaj: "reakcja", nazwa: "", tekst: "reakcja" }, opis: `<p>${escape(m[2])}</p>` });
+    else if (wynik.length) wynik.at(-1).opis = wynik.at(-1).opis.replace(/<\/p>$/, ` ${escape(linia)}</p>`);
+    else wynik.push({ nazwa: linia, koszt: { rodzaj: "reakcja", nazwa: "", tekst: "reakcja" }, opis: "" });
+  }
+  return wynik;
+}
+
+/** Grupa na liście (filtr na karcie) według typu przedmiotu. */
+const GRUPA_TYPU = {
+  archetyp: "archetyp", typ: "archetyp", plemie: "postac", stan: "postac", cecha: "atut",
+  bron: "ekwipunek", pancerz: "ekwipunek", tarcza: "ekwipunek", przedmiot: "ekwipunek",
+  zaklecie: "magia", okrzyk: "magia", receptura: "ekwipunek", akcja: "wlasne"
+};
+
+/** Zdolności wpisane na sztywno w kodzie (np. Magiczne Gesty mają własną obsługę w aktorze). */
+export const WYWOLANIA_ZDOLNOSCI = { "Magiczne Gesty": "magiczneGesty" };
+
+/**
+ * Wszystkie zdolności postaci.
+ * @param {object} o
+ * @param {{archetyp: object|null, typ: object|null, poziom: number}[]} o.archetypy  z `archetypyPostaci`
+ * @param {{id: string, name: string, type: string, system: object}[]} o.items        przedmioty aktora
+ * @param {{id?: string, name: string, system: {koszt: string, opis: string, wywolanie?: string}}[]} [o.podstawowe]
+ *   podstawowe akcje z kompendium
+ * @returns {object[]} [{ klucz, nazwa, koszt, opis, zrodlo, poziom, grupa, itemId, wywolanie, uzycie }]
+ */
+export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [] } = {}) {
+  const lista = [];
+  const dodaj = (z, { zrodlo, poziom = null, grupa, itemId = null, ...reszta }) => {
+    const klucz = `${itemId ?? grupa}:${poziom ?? ""}:${z.nazwa}`;
+    if (lista.some(x => x.klucz === klucz)) return;
+    lista.push({ ...z, klucz, zrodlo, poziom, grupa, itemId, wywolanie: WYWOLANIA_ZDOLNOSCI[z.nazwa] ?? null, uzycie: null, ...reszta });
+  };
+  const zOpisu = (item, grupa, poziom = null, html = item.system?.opis) =>
+    zdolnosciZHtml(html).forEach(z => dodaj(z, { zrodlo: item.name, poziom, grupa, itemId: item.id }));
+
+  for (const p of podstawowe) {
+    const koszt = parsujKoszt(p.system?.koszt);
+    if (koszt) dodaj({ nazwa: p.name, koszt, opis: p.system.opis ?? "" }, { zrodlo: "", grupa: "podstawowe", wywolanie: p.system.wywolanie || null });
+  }
+
+  // Archetypy i typy: opis od poziomu 1, poziomy do osiągniętego (typ z wybraną drogą Mazari).
+  for (const { archetyp, typ, poziom } of archetypy) {
+    if (!poziom) continue;
+    if (archetyp) {
+      zOpisu(archetyp, "archetyp");
+      archetyp.system.poziomy.forEach((p, i) => { if (i < poziom) zOpisu(archetyp, "archetyp", i + 1, p.opis); });
+    }
+    if (typ) {
+      zOpisu(typ, "archetyp");
+      for (const p of poziomyTypu(typ.system)) if (p.numer <= poziom) zOpisu(typ, "archetyp", p.numer, p.opis);
+    }
+  }
+
+  for (const item of items) {
+    const s = item.system ?? {};
+    const grupa = GRUPA_TYPU[item.type] ?? "wlasne";
+    switch (item.type) {
+      case "archetyp": case "typ": break;
+      case "cecha":
+        if (s.aktywna === false) break;
+        zOpisu(item, grupa);
+        for (const e of s.efekty ?? []) {
+          if (e.rodzaj !== "reakcja") continue;
+          dodaj({ nazwa: e.nazwa || item.name, koszt: { rodzaj: "reakcja", nazwa: "", tekst: "reakcja" }, opis: e.opis ? `<p>${escape(e.opis)}</p>` : "" },
+            { zrodlo: item.name, grupa, itemId: item.id });
+        }
+        break;
+      case "bron":
+        zdolnosciBroni(s.reakcje).forEach(z => dodaj(z, { zrodlo: item.name, grupa, itemId: item.id }));
+        zOpisu(item, grupa);
+        break;
+      case "okrzyk":
+        dodaj({ nazwa: item.name, koszt: parsujKoszt("akcja Okrzyku"), opis: "" }, { zrodlo: "", grupa, itemId: item.id, uzycie: "okrzyk" });
+        break;
+      case "zaklecie":
+        dodaj({ nazwa: item.name, koszt: parsujKoszt("akcja Inkantacji"), opis: "" }, { zrodlo: s.typMagii ?? "", grupa, itemId: item.id, uzycie: "zaklecie" });
+        break;
+      case "akcja": {
+        // Własna akcja przeciągnięta na kartę (np. z kompendium albo stworzona przez MG).
+        const koszt = parsujKoszt(s.koszt);
+        if (koszt) dodaj({ nazwa: item.name, koszt, opis: s.opis ?? "" }, { zrodlo: "", grupa, itemId: item.id, wywolanie: s.wywolanie || null });
+        break;
+      }
+      default:
+        zOpisu(item, grupa);
+    }
+  }
+  for (const z of lista) z.opisTekst = bezZnacznikow(z.opis);
+  return lista;
+}
+
+/** Czy zdolność to atak (akcja Ataku, reakcja Ataku Okazyjnego…): użycie prowadzi przez okno ataku. */
+export const toAtak = z => z.wywolanie === "atak" || (!z.wywolanie && !z.uzycie && /^atak/i.test(z.koszt?.nazwa ?? ""));
+
+/**
+ * Podział na grupy karty. Zdolność „akcja lub reakcja” jest w obu.
+ * @returns {{akcje: object[], reakcje: object[], darmowe: object[]}}
+ */
+export function grupujZdolnosci(lista) {
+  return {
+    akcje: lista.filter(z => z.koszt.rodzaj === "akcja" || z.koszt.rodzaj === "wybor"),
+    reakcje: lista.filter(z => z.koszt.rodzaj === "reakcja" || z.koszt.rodzaj === "wybor"),
+    darmowe: lista.filter(z => z.koszt.rodzaj === "darmowa")
+  };
+}
