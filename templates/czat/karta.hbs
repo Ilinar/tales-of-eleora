@@ -38,7 +38,8 @@
   </div>
 
   {{#if karta.okrzyk}}<p class="okrzyk-info"><strong>{{localize "EL.Okrzyk.efekt" ile=efektOkrzyku}}</strong> ({{localize "EL.Okrzyk.co" n=karta.okrzyk.wymagane}}){{#if karta.okrzyk.auto}} · {{localize "EL.Okrzyk.auto"}}: {{karta.okrzyk.auto}}{{/if}}</p>{{/if}}
-  {{#if karta.zaklecie}}<p class="zaklecie-info">{{localize "EL.Zaklecie.wzmocnienia"}}: {{karta.zaklecie.wzmocnienia}}{{#if karta.zaklecie.gesty}} · {{localize "EL.Magia.gesty"}}{{/if}}{{#if karta.zaklecie.zachowaj}} · {{localize "EL.Magia.zachowaj"}}{{/if}}</p>{{/if}}
+  {{#if karta.zaklecie}}<p class="zaklecie-info">{{localize "EL.Zaklecie.wzmocnienia"}}: {{karta.zaklecie.wzmocnienia}}{{#if karta.zaklecie.gesty}} · {{localize "EL.Magia.gestyReakcja"}}{{/if}}{{#if karta.zaklecie.zachowaj}} · {{localize "EL.Magia.zachowaj"}}{{/if}}</p>{{/if}}
+  {{#if karta.warunki.length}}<p class="warunki-karty"><strong>{{localize "EL.Karta.warunki"}}:</strong> {{#each karta.warunki}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</p>{{/if}}
   {{#if karta.opis}}<div class="opis-karty">{{{karta.opis}}}</div>{{/if}}
 
   <details class="zrodla">

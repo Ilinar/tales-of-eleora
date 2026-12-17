@@ -3,10 +3,9 @@
  *
  * Inkantacja zaklęcia (karta Roll20: przycisk „Rzut” przy czarze). Pula = Moc (z rozbiciem na źródła), Trudność
  * = Trudność + Poziom × Wzmocnienia (pole Wzmocnień w oknie przelicza ją na bieżąco).
- * W oknie do zaznaczenia: Gesty (+kości z ustawień magii, zużywają Reakcję) i Zachowanie Koncentracji.
- * Po rzucie: −1 Akcji i −1 Koncentracji (chyba że zaznaczono zachowanie).
- * Założenie (do potwierdzenia z autorem): Koncentracja spada przy każdej Inkantacji, także z Gestami
- * (w Roll20 przycisk Gesty jej nie odejmował; zasady: „1 punkt za akcję zaklęcia”).
+ * Po rzucie: −1 Akcji i −1 Koncentracji. Koncentracja nie spada, gdy przed Inkantacją użyto reakcji Magiczne Gesty
+ * (lista reakcji na zakładce Bitwa, Mag poziom 1; kości Gestów z ustawień magii dochodzą wtedy do puli) albo gdy
+ * w oknie zaznaczono „Zachowaj Koncentrację” (ręczne pominięcie, np. dla innych zdolności).
  * Eksperyment z Roll20 wróci w etapie 7 jako zdolność typu.
  */
 import { ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
@@ -16,7 +15,7 @@ import { trudnoscZaklecia } from "../rules/magia.mjs";
 
 const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
 
-/** Wiersze puli Inkantacji. Gesty i zachowanie Koncentracji są nieaktywne, do zaznaczenia. */
+/** Wiersze puli Inkantacji. Kości Gestów tylko po reakcji Magiczne Gesty; zachowanie Koncentracji do zaznaczenia. */
 export function wierszeZaklecia(aktor, item) {
   const s = aktor.system;
   const m = s.magia;
@@ -33,16 +32,17 @@ export function wierszeZaklecia(aktor, item) {
   w.push(...wierszeStanow(aktor, ["wszystkie", "psychiczne"]));
   w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test"]));
   const gesty = (m.gesty ?? []).reduce((a, b) => a + (Number(b.wartosc) || 0), 0);
-  w.push({ etykieta: "EL.Magia.gesty", wartosc: gesty, aktywne: false, gesty: true, opis: game.i18n.localize("EL.Magia.gestyOpis") });
-  w.push({ etykieta: "EL.Magia.zachowaj", wartosc: 0, aktywne: false, zachowaj: true, opis: game.i18n.localize("EL.Magia.zachowajOpis") });
+  if (m.gestyGotowe && gesty) w.push({ etykieta: "EL.Magia.gesty", wartosc: gesty });
+  if (!m.gestyGotowe) w.push({ etykieta: "EL.Magia.zachowaj", wartosc: 0, aktywne: false, zachowaj: true, bezWarunku: true, opis: game.i18n.localize("EL.Magia.zachowajOpis") });
   return w;
 }
 
 /** Rzut zaklęcia z karty. */
 export async function rzutZaklecia(aktor, item, { szybki = false } = {}) {
   const z = item.system;
-  const opcje = { gesty: false, zachowaj: false };
-  const info = { id: item.id, wzmocnienia: z.wzmocnienia };
+  const gesty = !!aktor.system.magia.gestyGotowe;
+  const opcje = { zachowaj: false };
+  const info = { id: item.id, wzmocnienia: z.wzmocnienia, gesty };
   const opis = [await wzbogac(z.opis, item)];
   const adnotacje = aktor.system.magia.adnotacje?.trim();
   if (adnotacje) opis.push(`<p><em>${foundry.utils.escapeHTML(adnotacje)}</em></p>`);
@@ -55,10 +55,8 @@ export async function rzutZaklecia(aktor, item, { szybki = false } = {}) {
     domyslnaTrudnosc: trudnoscZaklecia(z, z.wzmocnienia),
     wzmocnienia: { wartosc: z.wzmocnienia, poziom: z.poziom, trudnosc: z.trudnosc },
     przedRzutem: wybor => {
-      opcje.gesty = wybor.wiersze.some(w => w.gesty && w.aktywne);
       opcje.zachowaj = wybor.wiersze.some(w => w.zachowaj && w.aktywne);
       info.wzmocnienia = wybor.wzmocnienia ?? z.wzmocnienia;
-      info.gesty = opcje.gesty;
       info.zachowaj = opcje.zachowaj;
     },
     // `info` jest uzupełniane w przedRzutem, zanim karta powstanie.
@@ -68,9 +66,9 @@ export async function rzutZaklecia(aktor, item, { szybki = false } = {}) {
 
   const s = aktor.system;
   const zmiany = { "system.akcje.wartosc": s.akcje.wartosc - 1 };
-  if (!opcje.zachowaj) zmiany["system.magia.koncentracjaMod"] = s.magia.koncentracjaMod - 1;
+  if (gesty) zmiany["system.magia.gestyGotowe"] = false;
+  else if (!opcje.zachowaj) zmiany["system.magia.koncentracjaMod"] = s.magia.koncentracjaMod - 1;
   await aktor.update(zmiany);
-  if (opcje.gesty) await aktor.uzyjReakcji();
   return wynik;
 }
 

@@ -281,7 +281,9 @@ kreator z etapu 6). Okrzyki i receptury mają kompendia z danymi starej karty, w
 - Reset modyfikatorów zeruje to samo co w Roll20. Notatki schowka.
 
 **Założenia:**
-1. Koncentracja spada o 1 przy każdej Inkantacji, także z Gestami (w Roll20 Gesty jej nie odejmowały).
+1. Magiczne Gesty (Mag, poziom 1) to reakcja z listy reakcji na zakładce Bitwa, nie pole w oknie zaklęcia
+   (decyzja użytkownika 2026-12-17). Kliknięta przed Inkantacją sprawia, że ta nie zmniejsza Koncentracji, i dodaje
+   Kości Gestów z ustawień magii (jak na Roll20). Przepada z nową turą. Każda inna Inkantacja zabiera 1 Koncentracji.
 2. Obrona warunkowa dodaje kości do puli obrony (w Roll20 była rzucana osobnymi pulami obok wyniku).
 3. Okrzyk sporny liczy efekt z sukcesów okrzyku, a wynik sporu pokazuje przewagę (opis okrzyku mówi, kiedy liczą się
    „przebicia”).

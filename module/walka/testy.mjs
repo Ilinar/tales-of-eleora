@@ -69,6 +69,8 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   const wybor = szybki ? bezOkna(wiersze, domyslnaTrudnosc, wzmocnienia)
     : await oknoTestu({ tytul, wiersze, trudnosc, domyslnaTrudnosc, wzmocnienia, uwaga, wsparcie: rodzaj !== "obrona", spor: opcjeSporu });
   if (!wybor) return null;
+  // Warunki zaznaczone w oknie (obrona warunkowa, właściwości ataku, bonusy, atuty „nie zawsze”): na kartę czatu.
+  const warunki = wybor.wiersze.filter((w, i) => w.aktywne && wiersze[i]?.aktywne === false && !w.bezWarunku).map(w => w.nazwa);
   if (wybor.spor) dodatki = { ...dodatki, spor: { test: wybor.spor, testNazwa: nazwaTestu(wybor.spor), inicjator: aktor.name, cele } };
   if (przedRzutem && (await przedRzutem(wybor)) === false) return null;
 
@@ -82,7 +84,7 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   const karta = {
     rodzaj, aktor: aktor.uuid, img: aktor.img, tytul, podtytul,
     wiersze: wybor.wiersze.filter(w => w.aktywne && w.wartosc).map(w => ({ nazwa: w.nazwa, wartosc: w.wartosc })),
-    wyniki, prog, trudnosc: wybor.trudnosc, dodatkowe: 0, heroizm: 0,
+    wyniki, prog, trudnosc: wybor.trudnosc, dodatkowe: 0, heroizm: 0, warunki,
     krytycznySukces: game.settings.get(SYSTEM_ID, "krytycznySukces"),
     zuzyte, zuzyteNazwy: zuzyte.map(id => game.i18n.localize(`EL.Stan.${id}.nazwa`)).join(", "),
     ...dodatki

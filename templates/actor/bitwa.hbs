@@ -19,9 +19,12 @@
         <button type="button" data-action="akcja" data-akcja="nowaTura">{{localize "EL.Akcje.nowaTura"}}</button>
         <button type="button" data-action="akcja" data-akcja="przygotowanie" data-tooltip="EL.Akcje.przygotowanieOpis">{{localize "EL.Akcje.przygotowanie"}}</button>
       </div>
-      {{#if reakcjeAtutow.length}}
+      {{#if (or reakcjeAtutow.length magiczneGesty)}}
       <h4>{{localize "EL.Atut.reakcje"}}</h4>
       <div class="przyciski">
+        {{#if magiczneGesty}}
+        <button type="button" class="{{#if s.magia.gestyGotowe}}wlaczona{{/if}}" data-action="akcja" data-akcja="magiczneGesty" data-tooltip="EL.Magia.gestyReakcjaOpis">{{localize "EL.Magia.gestyReakcja"}}</button>
+        {{/if}}
         {{#each reakcjeAtutow}}
         <button type="button" data-action="akcja" data-akcja="reakcjaAtutu" data-indeks="{{@index}}" data-tooltip="{{opis}}">{{nazwa}}</button>
         {{/each}}

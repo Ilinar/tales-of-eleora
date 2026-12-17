@@ -148,6 +148,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       })),
       opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },
       reakcjeAtutow: reakcjeAtutow(s.atuty ?? []),
+      // Magiczne Gesty: Mag od poziomu 1 albo ustawione kości Gestów (etap 7 zrobi z tego zdolność typu).
+      magiczneGesty: (s.magia?.gesty?.length ?? 0) > 0
+        || archetypyPostaci(aktor).some(w => w.poziom >= 1 && (w.archetyp?.name ?? w.typ?.system.archetyp) === "Mag"),
       pancerze: typ("pancerz"), tarcze: typ("tarcza"),
       opcjeAtrybutow,
       opcjeAtrybutowZBrakiem: { "": L("EL.Brak"), ...opcjeAtrybutow },
@@ -337,6 +340,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "odpoczynek": return odpoczynek(a);
       case "inicjatywa": return a.rollInitiative({ createCombatants: true });
       case "atakBezBroni": return atakuj(a, null, { szybki: ev.shiftKey });
+      case "magiczneGesty": return a.magiczneGesty();
       case "reakcjaAtutu": {
         // Reakcja z atutu: zużywa Reakcję (śledzi, nie blokuje) i pokazuje opis w czacie.
         const r = reakcjeAtutow(s.atuty ?? [])[Number(el.dataset.indeks)];

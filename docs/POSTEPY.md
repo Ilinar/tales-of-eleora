@@ -122,11 +122,13 @@ Wszystko, co miała karta Roll20, jest już w Foundry. Zaklęcia, receptury i ok
 z kompendium albo tworzy własne przyciskiem **+** w ramce na zakładce Bitwa (jak na Roll20, gdzie wpisywało się je
 ręcznie).
 - **Magia:** ramka Magia pokazuje Moc i Koncentrację. W „Ustawieniach magii” wybiera się atrybut magii, umiejętność
-  (Arkana, Obrządki, Empatia, Występy, Alchemia), dodatkowe atrybuty, bonusy Mocy i Koncentracji, Gesty i adnotacje.
+  (Arkana, Obrządki, Empatia, Występy, Alchemia), dodatkowe atrybuty, bonusy Mocy i Koncentracji, Kości Gestów i adnotacje.
   Zaklęcie ma typ magii (grupuje listę, np. Arkana), Poziom, Trudność, Wzmocnienia i modyfikator. Rzut otwiera okno
-  testu: pole Wzmocnień przelicza Trudność (Trudność + Poziom × Wzmocnienia), do zaznaczenia są **Gesty**
-  (dodatkowe kości, zabierają Reakcję) i **Zachowaj Koncentrację**. Każda Inkantacja zabiera Akcję i 1 Koncentracji,
-  a „Zamknięcie formuły” przywraca Koncentrację. Eksperymentu nie ma: wróci jako zdolność typu. Kompendium
+  testu: pole Wzmocnień przelicza Trudność (Trudność + Poziom × Wzmocnienia). Każda Inkantacja zabiera Akcję
+  i 1 Koncentracji, a „Zamknięcie formuły” przywraca Koncentrację. **Magiczne Gesty** to reakcja na liście reakcji
+  (zakładka Bitwa, widać ją u Maga od poziomu 1 albo gdy są ustawione Kości Gestów): kliknięta przed Inkantacją
+  zabiera Reakcję, a najbliższa Inkantacja nie zmniejsza Koncentracji i dostaje Kości Gestów. Drugie kliknięcie
+  cofa reakcję. W oknie zostało pole **Zachowaj Koncentrację** do ręcznego pominięcia. Eksperymentu nie ma: wróci jako zdolność typu. Kompendium
   „Zaklęcia” jest na razie puste.
 - **Alchemia:** Poziom Alchemii (Intelekt + Alchemia + modyfikator) i lista receptur według rodzaju, z polem Ilość.
   Kompendium „Receptury alchemiczne”: 108 receptur ze starej karty w folderach (Mikstury, Maści, Oliwy, Pyły,
@@ -138,6 +140,8 @@ ręcznie).
   można też wybrać jako test przeciwnika w teście spornym.
 - **Obrona warunkowa** (Ustawienia Obrony) i **specjalne właściwości ataku** (Szczegóły w ramce Ataki): nazwane
   dodatkowe kości do zaznaczenia w oknie obrony albo ataku. Opis Obrony pojawia się na karcie obrony w czacie.
+  Każdy rzut wypisuje na karcie czatu wszystkie zaznaczone w oknie warunki (linia „Warunki”), także bonusy
+  umiejętności i atuty, które nie działają zawsze.
 - Brawura w ramce Heroizm, notatki schowka na zakładce Ekwipunek. „Resetowanie modyfikatorów” zeruje teraz, jak na
   Roll20, także modyfikatory Obrony, Zasłony, Parowania, Uniku, Pancerza, Odporności, Ataku, Celowania, Hartu,
   Zwinności, Odskoku, Mocy i Koncentracji.
@@ -213,7 +217,7 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - Krwawienie umierającej postaci nie mija samo. Tabelę ran sprawdza się dopiero po zatamowaniu albo uleczeniu.
 - Test sporny: remis wygrywa inicjator, ale 0 : 0 nie (tak jak przy ataku).
 - Wspieranie: w zasadach najpierw rzuca pomocnik, u nas po teście głównym. Wynik liczy się tak samo.
-- Inkantacja zawsze zabiera 1 Koncentracji, także z Gestami (na Roll20 przycisk Gesty jej nie zabierał).
+- Magiczne Gesty klika się przed Inkantacją. Niewykorzystane przepadają z nową turą.
 
 ## Co sprawdzić na pierwszej sesji
 
@@ -264,13 +268,15 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
       nie ma już przycisku (limit 1). Krytyczna porażka pomocnika oblewa test.
 
 - [ ] Magia: ustawcie atrybut i umiejętność magii, utwórzcie zaklęcie (typ Arkana, Poziom 2, Trudność 2) i rzućcie.
-      W oknie zmieńcie Wzmocnienia na 1: Trudność rośnie do 4. Po rzucie Koncentracja spada o 1, a Akcje o 1. Z Gestami
-      dochodzą kości i spada Reakcja. „Zachowaj Koncentrację” nie zabiera Koncentracji. „Zamknięcie formuły” ją przywraca.
+      W oknie zmieńcie Wzmocnienia na 1: Trudność rośnie do 4. Po rzucie Koncentracja spada o 1, a Akcje o 1. Kliknijcie
+      „Magiczne Gesty” na liście reakcji (Reakcja spada, przycisk się podświetla) i rzućcie jeszcze raz: Koncentracja
+      nie spada, a na karcie czatu jest „Magiczne Gesty”. „Zamknięcie formuły” przywraca Koncentrację.
 - [ ] Alchemia: przeciągnijcie Antidotum z kompendium; jest w grupie Mikstury, Ilość zmienia się na liście, dymek
       wysyła recepturę z Poziomem i Zatruciem na czat. Poziom Alchemii = Intelekt + Alchemia.
 - [ ] Okrzyki: Otucha bez celu – na karcie „Efekt ×N”. Groźba z zaznaczonym celem – test sporny, cel odpowiada Hartem.
 - [ ] Hart, Zwinność, Odskok (zabiera Reakcję) i Bieg rzucają poprawną pulą.
-- [ ] Obrona warunkowa i właściwość ataku pojawiają się w oknie jako pozycje do zaznaczenia.
+- [ ] Obrona warunkowa i właściwość ataku pojawiają się w oknie jako pozycje do zaznaczenia. Zaznaczone są
+      wypisane na karcie czatu w linii „Warunki”.
 
 **Zgłaszając błąd, napiszcie:** co klikaliście, czego się spodziewaliście i co się stało. Dołączcie zrzut ekranu.
 Jeśli pojawił się czerwony komunikat albo coś się nie otwiera, naciśnijcie F12, wybierzcie zakładkę „Console”

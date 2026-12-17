@@ -79,7 +79,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
         bonusyMocy: bonusy(), mocMod: liczba(),
         atrybutKoncentracji: tekst("wola"), bonusyKoncentracji: bonusy(),
         koncentracjaMod: liczba(),               // spada o 1 przy Inkantacji, zeruje go „Zamknięcie formuły”
-        gesty: bonusy(), adnotacje: tekst()
+        gesty: bonusy(), adnotacje: tekst(),
+        gestyGotowe: new f.BooleanField({ initial: false })  // użyto reakcji Magiczne Gesty przed Inkantacją
       }),
       alchemia: new f.SchemaField({ mod: liczba() }),
 

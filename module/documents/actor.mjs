@@ -213,9 +213,23 @@ export class EleoraActor extends Actor {
     await this.update({
       "system.akcje.wartosc": akcje,
       "system.reakcje.wartosc": reakcje,
-      "system.zaslona.uzyta": false
+      "system.zaslona.uzyta": false,
+      ...(this.system.magia ? { "system.magia.gestyGotowe": false } : {})
     });
     if (komunikat) await naCzat(game.i18n.format("EL.Czat.nowaTura", { nazwa: this.name, akcje }), { aktor: this });
+  }
+
+  /**
+   * Reakcja Magiczne Gesty (Mag, poziom 1): następna Inkantacja nie zmniejsza Koncentracji. Zużywa Reakcję.
+   * Drugie kliknięcie przed Inkantacją cofa reakcję (śledzi, nie blokuje).
+   */
+  async magiczneGesty() {
+    const gotowe = !this.system.magia.gestyGotowe;
+    await this.update({
+      "system.magia.gestyGotowe": gotowe,
+      "system.reakcje.wartosc": this.system.reakcje.wartosc + (gotowe ? -1 : 1)
+    });
+    await naCzat(game.i18n.format(gotowe ? "EL.Magia.gestyCzat" : "EL.Magia.gestyCofniete", { nazwa: this.name }), { aktor: this });
   }
 
   /** Przygotowanie: zamienia Akcję na Reakcję. */
