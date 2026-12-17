@@ -253,7 +253,7 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - Wspieranie: w zasadach najpierw rzuca pomocnik, u nas po teście głównym. Wynik liczy się tak samo.
 - Magiczne Gesty klika się przed Inkantacją. Niewykorzystane przepadają z nową turą.
 
-### Celowanie na przeciwnikach
+### Celowanie na przeciwnikach (lista i usuwanie żetonu sprawdzone automatem; atak, Oznaczenie i Odsłonięcie jeszcze nie)
 Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
 - Na zakładce Bitwa jest ramka **Celowanie** z listą przeciwników: portret, nazwa, poziom Celowania (+1 do +3),
   Oznaczenie, Precyzja. Kliknięcie nazwy pokazuje żeton na mapie.
