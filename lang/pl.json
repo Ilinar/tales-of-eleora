@@ -44,6 +44,8 @@
     "Arkusz": {
       "bestia": "Karta bestii Eleory",
       "postac": "Karta postaci Eleory",
+      "brakStanow": "Brak nałożonych stanów.",
+      "wszystkieStany": "Wszystkie stany",
       "przedmiot": "Przedmiot Eleory",
       "imie": "Imię postaci",
       "zmienPortret": "Zmień portret",

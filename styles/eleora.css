@@ -113,6 +113,8 @@
 .eleora details > summary { cursor: pointer; font-size: 0.85em; color: var(--el-szary); }
 
 .eleora .siatka-stanow { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.2rem 0.6rem; }
+.eleora .stany > .siatka-stanow { margin-bottom: 0.3rem; }
+.eleora .stany > details > .siatka-stanow { margin-top: 0.3rem; }
 .eleora .stan { display: grid; grid-template-columns: 20px 1fr auto auto auto; align-items: center; gap: 0.3rem; opacity: 0.55; }
 .eleora .stan.aktywny { opacity: 1; font-weight: bold; color: var(--el-akcent); }
 .eleora .stan img { width: 20px; height: 20px; border: none; filter: brightness(0) opacity(0.75); }

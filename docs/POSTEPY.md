@@ -198,6 +198,8 @@ Atut z efektami ma na karcie przełącznik, który wyłącza go bez usuwania. Ef
 20 stanów z karty Roll20 (Krwawienie, Oszołomienie, Zmęczenie, Inspiracja, Powalenie…), do tego znacznik „Martwy”.
 Stan nakłada się z menu tokena (prawy klik na tokenie, potem ikona stanu). **Lewy klik** na ikonie dodaje poziom,
 **prawy** go odejmuje. Kary ze stanów same wchodzą do rzutów. Inspiracja i Osłabienie zużywają się przy teście.
+Na karcie postaci (zakładka Bitwa) i bestii nałożone stany są zawsze na górze, z przyciskami − i +. Pozostałe
+są w zwiniętej liście „Wszystkie stany”: po kliknięciu + stan przechodzi na górę, a po zejściu do zera wraca na listę.
 
 **Oślepienie według nowych zasad** (lista zmian z grudnia 2026): nie ma już kar do kości. Oślepiony broniący się
 przed atakiem z niesąsiedniego pola jest traktowany jak Zaskoczony: nie ma Uniku ani Parowania, a atak zadaje
@@ -325,6 +327,9 @@ zgadzają się z tym, jak gracie przy stole.
       nieprzygotowani A 0 / R 0. Od rundy 2 jest normalnie.
 - [ ] Ustawienie „Tryb Inicjatywy” przełączone na Roll20: wynik znów ma części dziesiętne.
 - [ ] Stany z poziomami w menu tokena.
+- [ ] Karta postaci (Bitwa) i bestii: bez stanów widać napis „Brak nałożonych stanów”. Rozwiń „Wszystkie stany”,
+      kliknij + przy Krwawieniu: stan jest na górze, a lista zostaje rozwinięta. − do zera: Krwawienie wraca na listę.
+      Stan nałożony z menu tokena też pojawia się na górze. Sprawdźcie też w ciemnym motywie.
 - [ ] Oślepienie: atak na Oślepiony cel z sąsiedniego pola – zwykła obrona; z dalszego pola – Unik i Parowanie
       zablokowane, obrażenia +1. Oślepiony atakuje cel 2 pola dalej – pojawia się ostrzeżenie.
 - [ ] Wilk z kompendium Bestiariusz: import, karta (Atak 6, Obrażenia 3, Obrona 5, Ruch 3, Życie 9), token na scenie,

@@ -130,6 +130,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const stany = Object.entries(STANY).map(([id, def]) => ({
       id, max: def.max, poziom: aktywne[id] ?? 0, nazwa: L(`EL.Stan.${id}.nazwa`), opis: L(`EL.Stan.${id}.opis`), ikona: def.ikona
     }));
+    // Nałożone stany zawsze widoczne na górze, reszta w zwijanej liście.
+    const stanyAktywne = stany.filter(x => x.poziom > 0);
+    const stanyPozostale = stany.filter(x => !x.poziom);
 
     // Zaklęcia pogrupowane według typu magii (jak osobne listy „Typ Magii” w Roll20).
     const grupy = new Map();
@@ -182,7 +185,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       umierajacy: !!aktor.umierajacy,
       edytowalny: this.isEditable,
       atrybuty, bronie, bronieZalozone, obrazeniaBezBroni,
-      brakZalozonej: bronie.length > 0 && !bronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, zaklecia, receptury,
+      brakZalozonej: bronie.length > 0 && !bronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, stanyAktywne, stanyPozostale, zaklecia, receptury,
       okrzyki,
       opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },
       ...this.#listaZdolnosci(items),

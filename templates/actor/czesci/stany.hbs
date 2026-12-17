@@ -1,0 +1,14 @@
+{{!-- Stany (Przypadłości): nałożone zawsze widoczne, reszta po rozwinięciu. Wspólne dla postaci i bestii. --}}
+<section class="ramka stany">
+  <h3>{{localize "EL.Stany"}}</h3>
+  {{#if stanyAktywne.length}}
+  <div class="siatka-stanow">
+    {{#each stanyAktywne}}{{> "systems/tales-of-eleora/templates/actor/czesci/stan.hbs"}}{{/each}}
+  </div>
+  {{else}}<p class="wskazowka">{{localize "EL.Arkusz.brakStanow"}}</p>{{/if}}
+  <details data-id="stany"><summary>{{localize "EL.Arkusz.wszystkieStany"}}</summary>
+    <div class="siatka-stanow">
+      {{#each stanyPozostale}}{{> "systems/tales-of-eleora/templates/actor/czesci/stan.hbs"}}{{/each}}
+    </div>
+  </details>
+</section>

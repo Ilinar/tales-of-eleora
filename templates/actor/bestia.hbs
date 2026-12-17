@@ -178,20 +178,7 @@
   {{/if}}
 
   {{!-- Stany --}}
-  <section class="ramka stany">
-    <h3>{{localize "EL.Stany"}}</h3>
-    <div class="siatka-stanow">
-      {{#each stany}}
-      <div class="stan {{#if poziom}}aktywny{{/if}}" data-tooltip="{{opis}}">
-        <img src="{{ikona}}" alt="">
-        <span class="nazwa">{{nazwa}}</span>
-        <span class="poziom">{{#if (gt max 1)}}{{poziom}}/{{max}}{{/if}}</span>
-        <a data-action="stan" data-stan="{{id}}" data-zmiana="-1"><i class="fa-solid fa-minus"></i></a>
-        <a data-action="stan" data-stan="{{id}}" data-zmiana="1"><i class="fa-solid fa-plus"></i></a>
-      </div>
-      {{/each}}
-    </div>
-  </section>
+  {{> "systems/tales-of-eleora/templates/actor/czesci/stany.hbs"}}
 
   {{!-- Opis --}}
   <section class="ramka">

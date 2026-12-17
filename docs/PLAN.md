@@ -95,6 +95,8 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    w poziomach typów i archetypów oraz w plemionach (np. Wzrost Mocy, Przyzwyczajenie Smołyczy: +1 Wytrzymałości).
    Tu wraca **Eksperyment** z Roll20 (Inkantacja z dodatkowymi kośćmi równymi Wzmocnieniom) jako zdolność typu,
    nie osobny przycisk (decyzja użytkownika 2026-12-17).
+   **Stany przy trafieniu** z atutów, typów i magii (np. Powalenie, Zmrożenie) działają jednym wspólnym mechanizmem,
+   tak jak stany z rodzaju broni: na karcie ataku osobny przycisk „Nałóż: …” z poziomem, bez nakładania z automatu.
 
 Testy przy stole są możliwe już po etapie 1.
 

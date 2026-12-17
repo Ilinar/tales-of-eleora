@@ -93,7 +93,9 @@ Hooks.once("init", () => {
     `systems/${SYSTEM_ID}/templates/actor/czesci/bonusy.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/atrybuty.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/poziom.hbs`,
-    `systems/${SYSTEM_ID}/templates/actor/czesci/zdolnosci.hbs`
+    `systems/${SYSTEM_ID}/templates/actor/czesci/zdolnosci.hbs`,
+    `systems/${SYSTEM_ID}/templates/actor/czesci/stany.hbs`,
+    `systems/${SYSTEM_ID}/templates/actor/czesci/stan.hbs`
   ]);
 
   zarejestrujKarty();
