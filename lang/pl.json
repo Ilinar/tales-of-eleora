@@ -529,7 +529,7 @@
       "wywolanieOpis": "Wbudowane działanie uruchamiane kliknięciem. Brak: akcja tylko zużywa koszt i pokazuje opis w czacie.",
       "wywolanie": {
         "atak": "Okno ataku", "przygotowanie": "Przygotowanie (Akcja → Reakcja)", "zaslona": "Zasłona", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie (Celowanie z Oznaczeniem)",
-        "unik": "Rzut Obrony z Unikiem", "parowanie": "Rzut Obrony z Parowaniem", "odskok": "Rzut Odskoku", "bieg": "Rzut Biegu",
+        "unik": "Rzut Obrony z Unikiem", "parowanie": "Rzut Obrony z Parowaniem", "odskok": "Rzut Odskoku", "bieg": "Rzut Biegu", "wyzwolenie": "Wyzwolenie (rzut Hartu albo Zwinności)",
         "magiczneGesty": "Magiczne Gesty",
         "precyzja": "Precyzja (Celowanie i przebicie za Reakcję)", "poteznyAtak": "Potężny Atak (obrażenia za Reakcję)"
       }

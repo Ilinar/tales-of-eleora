@@ -129,3 +129,14 @@ test("ulubione: kolejność przypięcia, pominięte nieistniejące, bez powtórz
   assert.deepEqual(reszta.map(z => z.klucz), ["b", "d"]);
   assert.deepEqual(rozdzielUlubione(lista).reszta.length, 4);
 });
+
+test("podstawowe akcje: każde „wywolanie” jest znanym działaniem, Wyzwolenie rzuca Hart albo Zwinność", async () => {
+  const { WYWOLANIA } = await import("../module/config.mjs");
+  const dir = path.join(KORZEN, "content", "akcje");
+  const wywolania = Object.fromEntries(fs.readdirSync(dir).filter(p => p.endsWith(".md")).map(p => {
+    const md = fs.readFileSync(path.join(dir, p), "utf8");
+    return [p, md.match(/^wywolanie:\s*(\S+)/m)?.[1] ?? null];
+  }));
+  for (const [plik, w] of Object.entries(wywolania)) if (w) assert.ok(w in WYWOLANIA, `${plik}: nieznane wywołanie ${w}`);
+  assert.equal(wywolania["wyzwolenie.md"], "wyzwolenie");
+});

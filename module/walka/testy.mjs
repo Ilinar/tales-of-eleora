@@ -135,17 +135,20 @@ export function wierszeStatystyki(aktor, klucz) {
   return w;
 }
 
-/** Rzut statystyki z karty. Odskok zużywa Reakcję (śledzi, nie blokuje). */
-export async function testStatystyki(aktor, klucz, { szybki = false } = {}) {
+/**
+ * Rzut statystyki z karty. Odskok zużywa Reakcję (śledzi, nie blokuje).
+ * `reakcja` nadpisuje zużycie Reakcji (Wyzwolenie z listy), `podtytul` to klucz tłumaczenia.
+ */
+export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = null, podtytul = "" } = {}) {
   const def = STATYSTYKI_TESTU[klucz];
   if (!def) return null;
   const wynik = await przeprowadzTest(aktor, {
-    tytul: game.i18n.localize(def.etykieta),
+    tytul: game.i18n.localize(def.etykieta), podtytul: podtytul ? game.i18n.localize(podtytul) : "",
     wiersze: wierszeStatystyki(aktor, klucz),
     szybki, spor: kluczTestu({ statystyka: klucz }),
     dodatki: { test: { statystyka: klucz } }
   });
-  if (wynik && def.reakcja) await aktor.uzyjReakcji();
+  if (wynik && (reakcja ?? def.reakcja)) await aktor.uzyjReakcji();
   return wynik;
 }
 

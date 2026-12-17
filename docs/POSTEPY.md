@@ -162,6 +162,8 @@ Przygotowanie, Zasłona, Celowanie, Atak Okazyjny, Unik, Dobycie, Wyzwolenie…,
 - Zdolności ataku (np. „Jedno Kłucie”, Atak Okazyjny) otwierają okno ataku; przy kilku broniach okno pyta o broń.
   Atak Okazyjny zużywa Reakcję, nie Akcję.
 - Przygotowanie, Zasłona, Celowanie, Unik, Parowanie, Odskok i Bieg z listy działają jak dotychczasowe przyciski.
+- Wyzwolenie ma obok nazwy dwa przyciski: **Hart** (efekty na umysł) i **Zwinność** (Unieruchomienie). Każdy rzuca
+  test tej statystyki i zużywa Reakcję. Klik w samą nazwę pokazuje opis w czacie (np. przy Iluzji, test Percepcji).
 - Shift+klik: bez okien (Akcja, pierwsza broń w ręku).
 
 ### Bronie (poprawki z 17 grudnia, sprawdzone automatem)

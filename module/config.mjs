@@ -186,6 +186,7 @@ export const WYWOLANIA = {
   parowanie: "EL.Zdolnosc.wywolanie.parowanie",
   odskok: "EL.Zdolnosc.wywolanie.odskok",
   bieg: "EL.Zdolnosc.wywolanie.bieg",
+  wyzwolenie: "EL.Zdolnosc.wywolanie.wyzwolenie",
   magiczneGesty: "EL.Zdolnosc.wywolanie.magiczneGesty",
   precyzja: "EL.Zdolnosc.wywolanie.precyzja",
   poteznyAtak: "EL.Zdolnosc.wywolanie.poteznyAtak"

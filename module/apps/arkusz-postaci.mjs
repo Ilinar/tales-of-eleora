@@ -220,7 +220,10 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       ...z, indeks, zrodloTekst: etykietaZrodla(z),
       ikona: { akcja: "A", reakcja: "R", darmowa: "◇", wybor: "A/R" }[z.koszt.rodzaj],
       wlaczona: z.wywolanie === "magiczneGesty" && s.magia?.gestyGotowe,
-      ulubiona: klucze.includes(z.klucz)
+      ulubiona: klucze.includes(z.klucz),
+      // Wyzwolenie: osobne przyciski rzutu Hartu i Zwinności (zużywają Reakcję).
+      warianty: z.wywolanie === "wyzwolenie"
+        ? [{ klucz: "hart", nazwa: L("EL.Hart.nazwa") }, { klucz: "zwinnosc", nazwa: L("EL.Zwinnosc.nazwa") }] : null
     }));
     // Przypięte stoją na górze bez filtra i nie powtarzają się niżej.
     const { ulubione, reszta } = rozdzielUlubione(wszystkie, klucze);
@@ -429,7 +432,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "zdolnosc": {
         // Pozycja z listy akcji i reakcji (indeks z ostatniego renderu).
         const z = this.#zdolnosci[Number(el.dataset.indeks)];
-        return z && uzyjZdolnosci(a, z, { szybki: ev.shiftKey });
+        return z && uzyjZdolnosci(a, z, { szybki: ev.shiftKey, wariant: el.dataset.wariant ?? null });
       }
       case "rzutObrony": return rzutObrony(a, el.dataset.reakcja, { szybki: ev.shiftKey });
       case "tabelaRan": return a.sprawdzRane();

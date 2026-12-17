@@ -301,6 +301,9 @@
 .eleora .kolumna-zdolnosci h4 { margin: 0.2rem 0; }
 .eleora .zdolnosc { display: flex; flex-direction: column; margin-bottom: 0.25rem; }
 .eleora .zdolnosc button { width: 100%; text-align: left; line-height: 1.6; padding: 0 0.4rem; }
+.eleora .zdolnosc .z-wariantami { display: flex; gap: 0.25rem; }
+.eleora .zdolnosc .z-wariantami > button:first-child { flex: 1 1 auto; }
+.eleora .zdolnosc button.wariant { flex: 0 0 auto; width: auto; white-space: nowrap; font-size: 0.85em; }
 .eleora .zdolnosc button.wlaczona { background: rgba(120, 80, 200, 0.35); border-color: rgba(120, 80, 200, 0.8); }
 .eleora .zdolnosc .zrodlo { font-size: 0.75em; opacity: 0.7; padding-left: 0.4rem; }
 .eleora .zdolnosc .koszt { display: inline-block; min-width: 1.6em; text-align: center; font-weight: bold; font-size: 0.8em;

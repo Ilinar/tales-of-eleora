@@ -62,9 +62,10 @@ export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj) {
  * Użyj zdolności z listy.
  * @param {Actor} aktor
  * @param {object} z         pozycja z `zdolnosciPostaci` (rules/zdolnosci.mjs)
- * @param {{szybki?: boolean}} [o]  Shift: bez okien (Akcja, pierwsza broń)
+ * @param {{szybki?: boolean, wariant?: string|null}} [o]  Shift: bez okien (Akcja, pierwsza broń);
+ *   `wariant`: statystyka rzutu Wyzwolenia (hart | zwinnosc)
  */
-export async function uzyjZdolnosci(aktor, z, { szybki = false } = {}) {
+export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null } = {}) {
   const item = z.itemId ? aktor.items.get(z.itemId) : null;
   if (z.uzycie === "okrzyk") return item && rzutOkrzyku(aktor, item, { szybki });
   if (z.uzycie === "zaklecie") return item && rzutZaklecia(aktor, item, { szybki });
@@ -98,6 +99,10 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false } = {}) {
     case "poteznyAtak": return aktor.poteznyAtak();
     case "unik": case "parowanie": return rzutObrony(aktor, z.wywolanie, { szybki });
     case "odskok": return testStatystyki(aktor, "odskok", { szybki });
+    case "wyzwolenie":
+      // Przyciski Hart / Zwinność; klik w samą nazwę (np. Iluzja, test Percepcji) tylko pokazuje opis.
+      if (["hart", "zwinnosc"].includes(wariant)) return testStatystyki(aktor, wariant, { szybki, reakcja: true, podtytul: "EL.Hart.wyzwolenie" });
+      break;
     case "bieg": {
       const wynik = await testStatystyki(aktor, "bieg", { szybki });
       if (wynik) await aktor.uzyjAkcji();
