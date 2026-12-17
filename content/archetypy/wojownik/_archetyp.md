@@ -1,6 +1,22 @@
 ---
 typ: archetyp
 nazwa: Wojownik
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 4 i 8 – Pewne Parowanie: Parowanie i Zasłona dodają o 1 Obrony więcej.
+  - statystyka: parowanie
+    wartosc: 1
+    odPoziomu: 4
+  - statystyka: zaslona
+    wartosc: 1
+    odPoziomu: 4
+  # Poziom 7 – Pancerny nie ma jeszcze efektu: potrzebny cel „ciężar każdego pancerza” (docs/ATUTY-PROGRAMISTA.md).
+  - statystyka: parowanie
+    wartosc: 1
+    odPoziomu: 8
+  - statystyka: zaslona
+    wartosc: 1
+    odPoziomu: 8
 ---
 ## Poziom 1 – Zawsze przygotowany
 

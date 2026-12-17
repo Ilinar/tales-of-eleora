@@ -288,6 +288,10 @@ test("obrażenia: ochrona z atutu zmniejsza tylko swój typ, nieuniknione bez re
   assert.equal(policzObrazenia({ typ: "obuchowe", bazowe: 3, odpornosc: 1, ochrona: { obuchowe: 1 } }).wynik, 1);
   assert.equal(policzObrazenia({ typ: "fizyczne", bazowe: 3, ochrona: { obuchowe: 1 } }).wynik, 3);
   assert.equal(policzObrazenia({ typ: "obuchowe", bazowe: 3, nieuniknione: true, ochrona: { obuchowe: 1 } }).wynik, 3);
+  // Słaba głowa (ochrona −1): +1 obrażenie, ale tylko gdy coś przechodzi przez Odporność.
+  const slaba = policzObrazenia({ typ: "obuchowe", bazowe: 3, odpornosc: 1, ochrona: { obuchowe: -1 } });
+  assert.equal(slaba.wynik, 3); assert.equal(slaba.dodatekAtutu, 1); assert.equal(slaba.redukcjaAtutu, 0);
+  assert.equal(policzObrazenia({ typ: "obuchowe", bazowe: 1, odpornosc: 1, ochrona: { obuchowe: -1 } }).wynik, 0);
 });
 
 /* ---------- Rany ---------- */
@@ -448,6 +452,54 @@ test("atut „Działanie broni”: wiersze okna ataku", () => {
   assert.deepEqual(w[0], { etykieta: "Rzeźnik", wartosc: 0, aktywne: true, atut: true, poziomStanu: { krwawienie: 3 } });
   assert.equal(w[1].premiaPenetracji, 1); assert.equal(w[1].aktywne, false);
   assert.equal(w[2].nadwyzka, 1);
+});
+
+import { efektyZPoziomow, zamianyAtrybutu, puleAtrybutow, pasujeDoAtaku } from "../module/rules/atuty.mjs";
+
+test("efekty z poziomów: archetyp ma poziom swojego typu, odPoziomu, plemię bez poziomu", () => {
+  const items = [
+    { name: "Wojownik", type: "archetyp", system: { efekty: [
+      efekt("statystyka", "parowanie", { odPoziomu: 4 }), efekt("statystyka", "parowanie", { odPoziomu: 8 })] } },
+    { name: "Zbrojny", type: "typ", system: { archetyp: "Wojownik", poziom: 5, efekty: [efekt("pula", "atak", { odPoziomu: 6 })] } },
+    { name: "Mag", type: "archetyp", system: { efekty: [efekt("statystyka", "zdrowie", { odPoziomu: 1 })] } },  // bez typu: poziom 0
+    { name: "Smołycze", type: "plemie", system: { efekty: [efekt("statystyka", "zatrucie")] } },
+    { name: "Gruba Skóra", type: "cecha", system: { efekty: [efekt("statystyka", "pancerz")] } }  // atuty liczy efektyAtutow
+  ];
+  const e = efektyZPoziomow(items);
+  assert.deepEqual(e.map(x => [x.zrodlo, x.cel]), [["Wojownik, poziom 4", "parowanie"], ["Smołycze", "zatrucie"]]);
+  items[1].system.poziom = 8;
+  assert.deepEqual(premieStatystyk(efektyZPoziomow(items)), { parowanie: 2, zatrucie: 1 });
+  assert.equal(wierszePuliZAtutow(efektyZPoziomow(items), ["atak"])[0].etykieta, "Zbrojny, poziom 6");
+});
+
+test("atut „zamiana”: test umiejętności innym atrybutem jako różnica pul", () => {
+  const pule = puleAtrybutow({ atrybuty: { sila: { pula: 2 }, zrecznosc: { pula: 4 }, charyzma: { wartosc: 1, mod: 1 } } });
+  assert.deepEqual(pule, { sila: 2, zrecznosc: 4, charyzma: 2 });
+  const e = efektyAtutow([atut("Zręczny Pięściarz", [efekt("zamiana", "walkaWrecz", { atrybut: "zrecznosc" })]),
+    atut("Inny", [efekt("zamiana", "wystepy", { atrybut: "charyzma", zawsze: false })])]);
+  assert.deepEqual(zamianyAtrybutu(e, { umiejetnosc: "walkaWrecz", atrybut: "sila", pule }),
+    [{ etykieta: "Zręczny Pięściarz", wartosc: 2, aktywne: true, atut: true, atrybut: "zrecznosc", zamiast: "sila" }]);
+  assert.equal(zamianyAtrybutu(e, { umiejetnosc: "wystepy", atrybut: "intuicja", pule: { ...pule, intuicja: 3 } })[0].wartosc, -1);
+  assert.equal(zamianyAtrybutu(e, { umiejetnosc: "wystepy", atrybut: "intuicja", pule })[0].aktywne, false);
+  // Broń, która już używa Zręczności, nie dostaje wiersza.
+  assert.deepEqual(zamianyAtrybutu(e, { umiejetnosc: "walkaWrecz", atrybut: "zrecznosc", pule }), []);
+});
+
+test("atut „pula” z naPoziom: dodaj pulę atrybutu (Argument Siły)", () => {
+  const e = efektyAtutow([atut("Argument Siły", [efekt("pula", "zastraszanie", { naPoziom: "sila", zawsze: false })])]);
+  assert.deepEqual(wierszePuliZAtutow(e, ["test", "charyzma", "zastraszanie"], { sila: 3 }).map(w => [w.wartosc, w.aktywne]), [[3, false]]);
+  assert.deepEqual(wierszePuliZAtutow(e, ["zastraszanie"], { sila: 0 }), []);
+});
+
+test("atut „bron: obrazenia”: +obrażenia, warunek rodzaju ataku", () => {
+  const e = efektyAtutow([atut("Pięściarz", [efekt("bron", "obrazenia", { atak: "bezBroni" })]),
+    atut("Nieruchomy Cel", [efekt("bron", "obrazenia", { zawsze: false })])]);
+  assert.deepEqual(wierszeBroniZAtutow(e, { bezBroni: true, wrecz: true }).map(w => [w.etykieta, w.premiaObrazen, w.aktywne]),
+    [["Pięściarz", 1, true], ["Nieruchomy Cel", 1, false]]);
+  assert.deepEqual(wierszeBroniZAtutow(e, { wrecz: true }).map(w => w.etykieta), ["Nieruchomy Cel"]);
+  assert.equal(pasujeDoAtaku("wrecz", { bezBroni: true }), true);
+  assert.equal(pasujeDoAtaku("dystans", { wrecz: true }), false);
+  assert.equal(pasujeDoAtaku("dystans", {}), true);
 });
 
 import { karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci } from "../module/rules/bron.mjs";

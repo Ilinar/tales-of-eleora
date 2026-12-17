@@ -5,9 +5,9 @@
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY } from "../config.mjs";
 import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
-import { przeprowadzTest, wierszeStanow, modGrupy } from "./testy.mjs";
+import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
-import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, puleAtrybutow } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku } from "../rules/celowanie.mjs";
@@ -52,6 +52,7 @@ function opisDzialania(w) {
   const f = (k, d) => game.i18n.format(k, d);
   if (w.premiaPenetracji) return f("EL.Walka.opisPrzebicia", { ile: w.premiaPenetracji });
   if (w.nadwyzka) return f("EL.Walka.opisNadwyzki", { ile: w.nadwyzka });
+  if (w.premiaObrazen) return f("EL.Walka.opisObrazen", { ile: w.premiaObrazen });
   const [stan, ile] = Object.entries(w.poziomStanu ?? {})[0] ?? [];
   return stan ? f("EL.Walka.opisPoziomuStanu", { stan: game.i18n.localize(`EL.Stan.${stan}.nazwa`), ile }) : "";
 }
@@ -129,13 +130,16 @@ function wierszeAtaku(aktor, item, bron, cele = []) {
   if (r.includes("poltorareczna")) w.push({ etykieta: "EL.Walka.oburacz", wartosc: 0, aktywne: false, premiaBroni: 1, opis: L("EL.Walka.oburaczOpis") });
   if (aktor.maStan("uraza")) w.push({ etykieta: "EL.Walka.uraza", wartosc: -2, aktywne: false });
 
-  // Atuty: kości do ataku (cel „atak”, umiejętność albo atrybut ataku) i zmiana typu obrażeń (np. Tatuaż Skorpiona).
+  // Atuty: kości do ataku (cel „atak”, umiejętność albo atrybut ataku), zamiana atrybutu umiejętności (Zręczny
+  // Pięściarz), zmiana typu obrażeń (np. Tatuaż Skorpiona) i działanie broni (przebicie, stany, +obrażenia).
   const atuty = s.atuty ?? [];
-  w.push(...wierszePuliZAtutow(atuty, ["atak", atrybut, um].filter(Boolean)));
+  const pule = puleAtrybutow(s);
+  w.push(...wierszePuliZAtutow(atuty, ["atak", atrybut, um].filter(Boolean), pule));
+  if (um) w.push(...wierszeZamianyAtrybutu(atuty, { umiejetnosc: um, atrybut, pule }));
   const bezBroni = !item && !bron.bestia;
   const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
   w.push(...zmianyObrazen(atuty, { bezBroni, wrecz }).map(x => ({ ...x, opis: `→ ${L(`EL.Obrazenia.${x.typ}`)}` })));
-  w.push(...wierszeBroniZAtutow(atuty).map(x => ({ ...x, opis: opisDzialania(x) })));
+  w.push(...wierszeBroniZAtutow(atuty, { bezBroni, wrecz }).map(x => ({ ...x, opis: opisDzialania(x) })));
   return w;
 }
 
@@ -267,7 +271,7 @@ function wierszeObrony(aktor, reakcja) {
   if (s.modyfikatory.psychiczny) w.push({ etykieta: "EL.Mod.psychiczny", wartosc: s.modyfikatory.psychiczny });
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   w.push(...wierszeStanow(aktor, ["wszystkie", "obrona"]));
-  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["obrona"]));
+  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["obrona"], puleAtrybutow(s)));
   // Obrona warunkowa z karty (np. „przeciw strzałom +2”), do zaznaczenia.
   for (const b of s.obrona.warunkowe ?? []) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa, wartosc: b.wartosc, aktywne: false });
   return w;

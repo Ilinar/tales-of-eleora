@@ -1,6 +1,7 @@
 # Jak edytować treść systemu
 
-Ta instrukcja jest dla autora zasad. Nie trzeba znać JavaScriptu ani Foundry: cała treść (broń, pancerze, przedmioty,
+Ta instrukcja jest dla autora zasad (programista znajdzie opis kodu efektów w
+[docs/ATUTY-PROGRAMISTA.md](docs/ATUTY-PROGRAMISTA.md)). Nie trzeba znać JavaScriptu ani Foundry: cała treść (broń, pancerze, przedmioty,
 atuty, bestie, strony zasad) leży w folderze `content/` jako zwykłe pliki tekstowe. Przy wydaniu nowej wersji GitHub
 sam robi z nich kompendia w Foundry. Akcje i strony zasad trafiają do systemu, a reszta do modułu
 **Tales of Eleora: Podręcznik**. Edytujesz wszystko tak samo, w `content/`.
@@ -159,8 +160,20 @@ Tekst zdolności.
 - Drogi (Mazari) to sekcje `## Droga – Baran` na końcu pliku typu, a w nich `### Poziom 3 – Barania Szarża`. Poziom
   drogi zastępuje na karcie poziom typu o tym samym numerze, jeśli ten nazywa się „Droga …”.
 - Każdy inny nagłówek `## Tytuł` (np. `## Pieśni Barda`) trafia na koniec opisu.
-- Zdolności z poziomów są na razie tekstem na karcie; te w ramkach z kosztem są też na liście akcji i reakcji.
-  Działanie mechaniczne (premie itp.) dojdzie w ostatnim etapie, razem z atutami.
+- Zdolności z poziomów są tekstem na karcie; te w ramkach z kosztem są też na liście akcji i reakcji.
+- Stałe premie z poziomów zapisuje się w nagłówku jako `efekty`, tak samo jak w atutach (rodzaje w tabeli niżej,
+  w części „Atuty”), z dodatkowym polem `odPoziomu`: efekt działa od tego poziomu (1–10). Efekt bez `odPoziomu`
+  działa od początku. Archetyp ma poziom swojego typu. Reakcji nie zapisuje się w `efekty`, tylko ramką w treści.
+
+```yaml
+efekty:
+  - statystyka: parowanie   # Wojownik, poziom 4: Pewne Parowanie
+    wartosc: 1
+    odPoziomu: 4
+  - statystyka: zaslona
+    wartosc: 1
+    odPoziomu: 4
+```
 
 ## Plemiona i stany
 
@@ -180,6 +193,9 @@ premie:
 Stan (`stan`): `koszt` (PD), `gryfy` i `grosze` (sakiewka na start), `limitGryfow` (ile można wydać przy tworzeniu
 postaci) i `ekwipunek` (lista nazw z kompendiów, np. `["Nóż", "Zestaw Podróżny"]`).
 
+Plemię może mieć też `efekty` dla stałych premii z cech plemiennych, jak atut, bez `odPoziomu` (wzór:
+`plemiona/smolycze.md`, Przyzwyczajenie: `statystyka: zatrucie`).
+
 ## Atuty (`cecha`)
 
 Pola: `rodzaj` (plemienna, pozytywna, negatywna, uzytkowa, bojowa), `koszt` (PD), `wymagania` (tekst) i opcjonalnie
@@ -190,18 +206,25 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 
 | Rodzaj | Cel | Co robi | Pola dodatkowe |
 |---|---|---|---|
-| `pula` | `atak`, `obrona`, `test` (każdy test) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze` |
-| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig` | stała premia na karcie (`ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru) | `wartosc`, `naPoziom` |
+| `pula` | `atak`, `obrona`, `test` (każdy test) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze`, `naPoziom` |
+| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok` | stała premia na karcie (`ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru) | `wartosc`, `naPoziom` |
 | `limit` | `akcje`, `reakcje` | więcej Akcji lub Reakcji na turę | `wartosc` |
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
-| `ochrona` | `fizyczne`, `obuchowe` | mniej otrzymanych obrażeń tego typu | `wartosc` |
-| `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz | `wartosc`, `zawsze` |
+| `ochrona` | `fizyczne`, `obuchowe` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń) | `wartosc` |
+| `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia | `wartosc`, `zawsze`, `atak` |
+| `zamiana` | umiejętność, np. `walkaWrecz` | test tej umiejętności innym atrybutem | `atrybut` (wymagany), `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
 
 - `wartosc`: liczba (domyślnie 1). Może być ujemna, np. kara za cechę negatywną.
 - `zawsze: false`: efekt nie działa sam, tylko pojawia się w oknie rzutu do zaznaczenia (dla warunków typu „gdy
   walczysz dwiema broniami”). Bez tego pola efekt działa zawsze.
-- `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy).
+- `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy). Działa przy `statystyka`
+  i `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”).
+- `atak` (tylko przy `bron`): efekt działa tylko przy takim ataku: `bezBroni`, `wrecz` (także bez broni) albo
+  `dystans`. Bez tego pola działa przy każdym ataku.
+- `atrybut` (tylko przy `zamiana`): atrybut, którym od teraz testujesz umiejętność, np. `zrecznosc`. W oknie rzutu
+  pojawia się pozycja z różnicą między nowym a starym atrybutem.
+- `odPoziomu` (tylko w archetypie i typie): od którego poziomu działa efekt.
 
 Przykłady:
 
@@ -229,6 +252,26 @@ efekty:
 efekty:
   - bron: krwawienie             # Sieczne bronie nakładają 3 poziomy Krwawienia zamiast 1
     wartosc: 3
+```
+
+```yaml
+efekty:
+  - bron: obrazenia              # Pięściarz: +1 obrażenie przy ataku bez broni
+    wartosc: 1
+    atak: bezBroni
+```
+
+```yaml
+efekty:
+  - zamiana: walkaWrecz          # Zręczny Pięściarz: Walka Wręcz Zręcznością zamiast Siłą
+    atrybut: zrecznosc
+```
+
+```yaml
+efekty:
+  - pula: zastraszanie           # Argument Siły: tyle kości, ile masz Siły, do zaznaczenia w oknie
+    naPoziom: sila
+    zawsze: false
 ```
 
 ```yaml

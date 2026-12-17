@@ -16,7 +16,7 @@ import { markdown, podzielPoziomy } from "./markdown.mjs";
 import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -76,9 +76,9 @@ const POLA = {
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst },
   cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, wymagania: tekst, efekty: { typ: "efekty" } },
-  archetyp: { wymagania: tekst },
-  typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst },
-  plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" } },
+  archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
+  typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
+  plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" }, efekty: { typ: "efekty", plemie: true } },
   stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" } },
   zaklecie: { typMagii: tekst, poziom: liczba, trudnosc: liczba, wzmocnienia: liczba, mod: liczba },
   receptura: { rodzaj: wybor(RODZAJE_RECEPTUR), poziom: liczba, zatrucie: liczba, ilosc: liczba, cena: tekst },
@@ -137,7 +137,7 @@ function sprawdzPole(klucz, def, wartosc) {
       if (def.pusty && wartosc === "") return "";
       if (!def.opcje.includes(wartosc)) throw new Error(`pole „${klucz}”: nieznana wartość „${wartosc}”. Dozwolone: ${def.opcje.join(", ")}`);
       return wartosc;
-    case "efekty": return sprawdzEfekty(wartosc);
+    case "efekty": return sprawdzEfekty(wartosc, def);
     case "umiejetnosci": {
       // „umiejetnosci:” i pod spodem wcięte „  plywanie: 1” → [{ umiejetnosc, poziom }]
       if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi mieć pod sobą wcięte wiersze, np. „  plywanie: 1”`);
@@ -169,13 +169,17 @@ function sprawdzPole(klucz, def, wartosc) {
 }
 
 /**
- * Efekty atutu (punkty zaczepienia, config.EFEKTY_ATUTOW). Każda pozycja listy ma jeden klucz rodzaju z celem,
- * np. „- statystyka: pancerz” + „wartosc: 1”. Reakcja: „- reakcja: Nazwa reakcji” + „opis: …”.
- * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, tylko statystyka), typ (typ obrażeń, tylko obrazenia),
- * zawsze (true/false: false = do zaznaczenia w oknie rzutu).
+ * Efekty atutu, archetypu, typu albo plemienia (punkty zaczepienia, config.EFEKTY_ATUTOW). Każda pozycja listy ma
+ * jeden klucz rodzaju z celem, np. „- statystyka: pancerz” + „wartosc: 1”. Reakcja: „- reakcja: Nazwa reakcji” + „opis: …”.
+ * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, tylko obrazenia),
+ * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
+ * atak (rodzaj ataku, tylko bron), odPoziomu (1–10, tylko archetyp i typ).
+ * @param {object[]} lista
+ * @param {{poziomy?: boolean, plemie?: boolean}} [def]  poziomy: archetyp albo typ (wolno „odPoziomu”);
+ *   poziomy albo plemie: bez „reakcja” (reakcję opisuje się ramką w treści, trafia sama na listę akcji)
  */
-const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "opis"];
-function sprawdzEfekty(lista) {
+const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "opis", "atrybut", "atak", "odPoziomu"];
+function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
     const gdzie = `efekty, pozycja ${i + 1}`;
@@ -185,7 +189,10 @@ function sprawdzEfekty(lista) {
     const rodzaj = rodzaje[0];
     const zle = Object.keys(e).filter(k => k !== rodzaj && !POLA_EFEKTU.includes(k));
     if (zle.length) throw new Error(`${gdzie}: nieznane pole „${zle[0]}”. Dozwolone: ${POLA_EFEKTU.join(", ")}`);
-    const wynik = { rodzaj, cel: "", wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "" };
+    const wynik = { rodzaj, cel: "", wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "", atrybut: "", atak: "", odPoziomu: 0 };
+    if (rodzaj === "reakcja" && (def.poziomy || def.plemie)) {
+      throw new Error(`${gdzie}: „reakcja” działa tylko w atucie. Tu opisz reakcję w treści ramką „> **Nazwa** (reakcja)”, a sama trafi na listę akcji`);
+    }
     const cele = EFEKTY_ATUTOW[rodzaj].cele;
     if (cele) {
       if (!cele.includes(e[rodzaj])) throw new Error(`${gdzie}: „${rodzaj}: ${e[rodzaj]}” – nieznany cel. Dozwolone: ${cele.join(", ")}`);
@@ -198,13 +205,33 @@ function sprawdzEfekty(lista) {
     if (e.zawsze !== undefined) wynik.zawsze = sprawdzPole(`${gdzie}: zawsze`, { typ: "tak/nie" }, e.zawsze);
     if (e.opis !== undefined) wynik.opis = String(e.opis);
     if (e.naPoziom !== undefined) {
-      if (rodzaj !== "statystyka") throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka”`);
+      if (rodzaj !== "statystyka" && rodzaj !== "pula") throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka” i „pula”`);
       wynik.naPoziom = sprawdzPole(`${gdzie}: naPoziom`, wybor(ATRYBUTY), e.naPoziom);
     }
     if (rodzaj === "obrazenia") {
       if (e.typ === undefined) throw new Error(`${gdzie}: przy „obrazenia” podaj „typ” (${Object.keys(TYPY_OBRAZEN).join(", ")})`);
       wynik.typ = sprawdzPole(`${gdzie}: typ`, wybor(TYPY_OBRAZEN), e.typ);
     } else if (e.typ !== undefined) throw new Error(`${gdzie}: „typ” działa tylko przy „obrazenia”`);
+    if (rodzaj === "zamiana") {
+      // Zamiana atrybutu: „- zamiana: walkaWrecz” + „atrybut: zrecznosc”.
+      if (e.atrybut === undefined) throw new Error(`${gdzie}: przy „zamiana” podaj „atrybut”, którym testujesz umiejętność (${Object.keys(ATRYBUTY).join(", ")})`);
+      wynik.atrybut = sprawdzPole(`${gdzie}: atrybut`, wybor(ATRYBUTY), e.atrybut);
+      if (UMIEJETNOSCI[wynik.cel]?.atrybut === wynik.atrybut) throw new Error(`${gdzie}: „${wynik.cel}” już jest testowana atrybutem „${wynik.atrybut}”. Podaj inny atrybut`);
+      // Okno rzutu dolicza tylko różnicę pul, a modyfikator grupy i kary stanów zostają ze starego atrybutu.
+      // Dlatego na razie zamiana tylko w tej samej grupie (fizyczny albo psychiczny).
+      const stary = UMIEJETNOSCI[wynik.cel]?.atrybut;
+      if (stary && ATRYBUTY[stary].grupa !== ATRYBUTY[wynik.atrybut].grupa) throw new Error(`${gdzie}: zamiana „${stary}” na „${wynik.atrybut}” zmienia grupę atrybutu (fizyczny/psychiczny); system obsługuje na razie tylko zamianę w tej samej grupie`);
+    } else if (e.atrybut !== undefined) throw new Error(`${gdzie}: „atrybut” działa tylko przy „zamiana”`);
+    if (e.atak !== undefined) {
+      if (rodzaj !== "bron") throw new Error(`${gdzie}: „atak” działa tylko przy „bron”`);
+      wynik.atak = sprawdzPole(`${gdzie}: atak`, { typ: "wybor", opcje: WARUNKI_ATAKU }, e.atak);
+    }
+    if (e.odPoziomu !== undefined) {
+      if (!def.poziomy) throw new Error(`${gdzie}: „odPoziomu” działa tylko w archetypie i typie (atut i plemię nie mają poziomów)`);
+      const od = e.odPoziomu;
+      if (!Number.isInteger(od) || od < 1 || od > 10) throw new Error(`${gdzie}: „odPoziomu” musi być liczbą całkowitą od 1 do 10 (jest: ${JSON.stringify(od)})`);
+      wynik.odPoziomu = od;
+    }
     return wynik;
   });
 }

@@ -115,7 +115,7 @@ function kontekst(karta) {
           obrazeniaOpis: wynik?.obrazenia?.map(o => ({
             ...o,
             nazwa: game.i18n.localize(`EL.Obrazenia.${o.typDocelowy}`),
-            bazoweOpis: o.surowe - (o.zNadwyzki ?? 0),
+            bazoweOpis: o.surowe - (o.zNadwyzki ?? 0) - (o.dodatekAtutu ?? 0),
             redukcjaNazwa: o.typ === "fizyczne" ? "EL.Pancerz.nazwa" : "EL.Odpornosc"
           })),
           stanyOpis: wynik?.stany?.map(s => ({

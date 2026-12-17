@@ -24,12 +24,13 @@ export function penetracjaBroni(rodzaje = [], dodatkowa = 0) {
  * @param {number} [a.nadwyzka=0]       obrażenia za każdy punkt przebicia ponad Pancerz celu
  * @param {boolean} [a.oszolomiony=false]  Obuchowe zadane Oszołomionemu zamieniają się w Fizyczne
  * @param {boolean} [a.nieuniknione=false] bez redukcji
- * @param {Record<string, number>} [a.ochrona] dodatkowa redukcja wg typu z atutów (np. Mocna Głowa: {obuchowe: 1})
+ * @param {Record<string, number>} [a.ochrona] dodatkowa redukcja wg typu z atutów (np. Mocna Głowa: {obuchowe: 1});
+ *   wartość ujemna dodaje obrażenia, gdy coś przechodzi przez Pancerz/Odporność (Słaba głowa: {obuchowe: -1})
  */
 export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pancerz = 0, odpornosc = 0,
   penetracja = 0, nadwyzka = 0, oszolomiony = false, nieuniknione = false, ochrona = {} }) {
   let surowe = Math.max(0, (Number(bazowe) || 0) + (Number(przebicie) || 0) + (Number(premia) || 0));
-  let zPancerza = 0, zAtutu = 0, penetracjaUzyta = 0, zNadwyzki = 0;
+  let zPancerza = 0, zAtutu = 0, penetracjaUzyta = 0, zNadwyzki = 0, dodatekAtutu = 0;
   if (!nieuniknione) {
     if (typ === "fizyczne") {
       const p = Math.max(0, Number(penetracja) || 0), pz = Math.max(0, Number(pancerz) || 0);
@@ -41,6 +42,8 @@ export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pa
     } else if (typ === "obuchowe") zPancerza = Math.max(0, Number(odpornosc) || 0);
     zAtutu = Math.max(0, Number(ochrona?.[typ]) || 0);
   }
+  const kara = -Math.min(0, Number(ochrona?.[typ]) || 0);
+  if (kara && surowe > zPancerza) { dodatekAtutu = kara; surowe += kara; }
   const redukcja = zPancerza + zAtutu;
   // Założenie (do potwierdzenia z autorem): Obuchowe u Oszołomionego redukuje Odporność, a potem liczą się jako Fizyczne.
   const konwersja = typ === "obuchowe" && oszolomiony;
@@ -51,6 +54,7 @@ export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pa
     surowe,
     penetracjaUzyta,
     zNadwyzki,
+    dodatekAtutu,
     redukcja: Math.min(redukcja, surowe),
     // Do opisu na karcie: ile zdjął Pancerz/Odporność, a ile atut (np. Mocna Głowa).
     redukcjaPancerza: Math.min(zPancerza, surowe),

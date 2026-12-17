@@ -202,6 +202,21 @@ mieć **efekty**, które działają same:
 
 Atut z efektami ma na karcie przełącznik, który wyłącza go bez usuwania. Efekty edytuje się w oknie atutu.
 
+### Nowe przykładowe atuty i efekty poziomów (jeszcze nie sprawdzone w Foundry)
+- W kompendium atutów jest 17 nowych pozycji, m.in. Wytrzymały, Żołnierski Krok, Strachliwy, Słaba Głowa,
+  Przedsiębiorczy, Skory do bitki, Samotny Wilk, Prowokacja, Pięściarz, Nożownik, Zręczny Pięściarz. Premie zależne
+  od sytuacji (np. „w Szale”, „przeciw Unieruchomionemu”) pojawiają się w oknie rzutu do zaznaczenia.
+- **Argument Siły** i **Siła Argumentu**: w oknie testu Zastraszania albo Perswazji pozycja z tyloma kośćmi, ile
+  postać ma Siły albo Intelektu.
+- **Zręczny Pięściarz** i **Charyzmatyczny Występ**: w oknie rzutu pozycja „Zręczność zamiast Siły” (albo „Charyzma
+  zamiast Intuicji”), która zmienia liczbę kości.
+- **Pięściarz** (ataki bez broni) i **Nożownik**: +1 obrażenie, widoczne w rozbiciu obrażeń na karcie w czacie.
+- **Słaba Głowa**: +1 otrzymane obrażenie Obuchowe, gdy cokolwiek przejdzie przez Odporność.
+- Archetypy i plemiona też mogą mieć efekty. Na razie ma je **Wojownik** (Pewne Parowanie: od poziomu 4 +1 do
+  Parowania i Zasłony, od poziomu 8 kolejne +1) i **Smołycze** (+1 Wytrzymałości). **Postać, która ma już
+  Wojownika albo plemię Smołyczy, dostanie te premie dopiero po ponownym przeciągnięciu archetypu albo plemienia
+  z kompendium.** Kto wpisał je wcześniej ręcznie w bonusach, niech je usunie, żeby nie liczyły się dwa razy.
+
 ### Stany
 20 stanów z karty Roll20 (Krwawienie, Oszołomienie, Zmęczenie, Inspiracja, Powalenie…), do tego znacznik „Martwy”.
 Stan nakłada się z menu tokena (prawy klik na tokenie, potem ikona stanu). **Lewy klik** na ikonie dodaje poziom,

@@ -4,7 +4,7 @@ import { zrodlaTestu, zrodlaZeStanow, zakresyTestu } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
 import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
-import { wierszePuliZAtutow } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow } from "../rules/atuty.mjs";
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
@@ -40,8 +40,21 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
   });
   wiersze.push(...wierszeStanow(aktor, zakresyTestu(ATRYBUTY[atrybut].grupa, umiejetnosc)));
   if (umiejetnosc) wiersze.push(...wierszeBonusow(aktor, umiejetnosc));
-  wiersze.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", atrybut, umiejetnosc].filter(Boolean)));
+  const pule = puleAtrybutow(s);
+  wiersze.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", atrybut, umiejetnosc].filter(Boolean), pule));
+  if (umiejetnosc) wiersze.push(...wierszeZamianyAtrybutu(s.atuty ?? [], { umiejetnosc, atrybut, pule }));
   return wiersze;
+}
+
+/**
+ * Zamiana atrybutu z atutów (efekt „zamiana”) jako wiersze okna: różnica pul z opisem „Siła zamiast Charyzmy”.
+ * Używa jej też okno ataku (walka/atak.mjs).
+ */
+export function wierszeZamianyAtrybutu(efekty, test) {
+  const L = k => game.i18n.localize(k);
+  return zamianyAtrybutu(efekty, test).map(w => ({
+    ...w, opis: game.i18n.format("EL.Atut.zamianaOpis", { nowy: L(ATRYBUTY[w.atrybut]?.etykieta ?? w.atrybut), stary: L(ATRYBUTY[w.zamiast]?.etykieta ?? w.zamiast) })
+  }));
 }
 
 /**
@@ -131,7 +144,7 @@ export function wierszeStatystyki(aktor, klucz) {
   if (s.modyfikatory[def.grupa]) w.push({ etykieta: `EL.Mod.${def.grupa}`, wartosc: s.modyfikatory[def.grupa] });
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   w.push(...wierszeStanow(aktor, ["wszystkie", def.grupa === "fizyczny" ? "fizyczne" : "psychiczne"]));
-  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test"]));
+  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test"], puleAtrybutow(s)));
   return w;
 }
 

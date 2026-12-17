@@ -233,7 +233,13 @@ export const EFEKTY_ATUTOW = {
   limit:      { cele: ["akcje", "reakcje"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },
   ochrona:    { cele: ["fizyczne", "obuchowe"] },
-  // Działanie broni: dodatkowe przebicie Pancerza, poziomy stanu z broni, obrażenia za przebicie ponad Pancerz.
-  bron:       { cele: ["penetracja", "krwawienie", "oszolomienie", "nadwyzka"] },
-  reakcja:    { cele: null }
+  // Działanie broni: dodatkowe przebicie Pancerza, poziomy stanu z broni, obrażenia za przebicie ponad Pancerz,
+  // dodatkowe obrażenia. Pole `atak` (WARUNKI_ATAKU) zawęża efekt do rodzaju ataku.
+  bron:       { cele: ["penetracja", "krwawienie", "oszolomienie", "nadwyzka", "obrazenia"] },
+  reakcja:    { cele: null },
+  // Test umiejętności (cel) innym atrybutem (pole `atrybut`), np. Zręczny Pięściarz: Walka Wręcz Zręcznością.
+  zamiana:    { cele: Object.keys(UMIEJETNOSCI) }
 };
+
+/** Rodzaje ataku dla pola `atak` w efekcie „bron” (rules/atuty.mjs, pasujeDoAtaku). */
+export const WARUNKI_ATAKU = ["bezBroni", "wrecz", "dystans"];

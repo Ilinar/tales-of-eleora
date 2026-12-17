@@ -91,8 +91,12 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    Dziką Magię i Barda.
 6. **Kreator postaci** krok po kroku (wzór działania: kreator i „ABC” w systemie pf2e, github.com/foundryvtt/pf2e): plemię → stan → archetyp i typ → atuty → atrybuty i umiejętności, z limitami
    tworzenia (200 PD, atrybut ≤ 3, atuty ≤ 50 PD, 1 poziom typu) i zapisem wydatków do PD.
-7. **Mechanika zdolności typów razem z atutami**: punkty zaczepienia `efekty` z `module/rules/atuty.mjs` także
-   w poziomach typów i archetypów oraz w plemionach (np. Wzrost Mocy, Przyzwyczajenie Smołyczy: +1 Wytrzymałości).
+7. **Mechanika zdolności typów razem z atutami**: punkty zaczepienia `efekty` z `module/rules/atuty.mjs` działają
+   też w archetypach, typach (pole `odPoziomu`) i plemionach; przykłady: Wojownik, Smołycze i 25 atutów
+   w `content/atuty/`. Do zrobienia: efekty pozostałych atutów i zdolności. Jak dodawać: `docs/ATUTY-PROGRAMISTA.md`;
+   co ile kosztuje i w jakiej kolejności: `docs/ATUTY-OCENA.md`. Premie zależne od sytuacji na start jako pozycja
+   do zaznaczenia w oknie rzutu (`zawsze: false`), automatyczny warunek tylko dla częstych przypadków (decyzja
+   użytkownika).
    Tu wraca **Eksperyment** z Roll20 (Inkantacja z dodatkowymi kośćmi równymi Wzmocnieniom) jako zdolność typu,
    nie osobny przycisk (decyzja użytkownika 2026-12-17).
    **Stany przy trafieniu** z atutów, typów i magii (np. Powalenie, Zmrożenie) działają jednym wspólnym mechanizmem,

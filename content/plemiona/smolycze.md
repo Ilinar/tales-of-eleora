@@ -13,6 +13,10 @@ premie:
   - umiejetnosc: perswazja
     nazwa: "Maski Smołyczy: rozmówca nie widzi twarzy"
     wartosc: 1
+efekty:
+  # Przyzwyczajenie: Wytrzymałość wyższa o 1.
+  - statystyka: zatrucie
+    wartosc: 1
 ---
 Smołycze to lud zamieszkujący Czarne Klify – brzeg Spalonego Morza – i to właśnie smolistej wodzie tego wypalonego magią morza zawdzięczają swoje miano. To najbardziej tajemniczy i skryty ze wszystkich ludów zamieszkujących Panleorię, a właściwie jej najbardziej nieprzystępne tereny, spowite trującym dymem – Oddechem – unoszącym się znad śmiertelnie niebezpiecznego, pożerającego każdą żywą istotę morza. Większość Smołyczy nigdy nie zdejmuje z twarzy charakterystycznych, niepokojących masek, dzięki którym mogą oddychać nawet pośród zatrutych oparów Spalonego Morza.
 

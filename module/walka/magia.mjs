@@ -10,7 +10,7 @@
  */
 import { ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
 import { przeprowadzTest, wierszeStanow, wierszeTestu } from "./testy.mjs";
-import { wierszePuliZAtutow } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, puleAtrybutow } from "../rules/atuty.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
 
 const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
@@ -30,7 +30,7 @@ export function wierszeZaklecia(aktor, item) {
   if (s.modyfikatory.psychiczny) w.push({ etykieta: "EL.Mod.psychiczny", wartosc: s.modyfikatory.psychiczny });
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   w.push(...wierszeStanow(aktor, ["wszystkie", "psychiczne"]));
-  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test"]));
+  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test"], puleAtrybutow(s)));
   const gesty = (m.gesty ?? []).reduce((a, b) => a + (Number(b.wartosc) || 0), 0);
   if (m.gestyGotowe && gesty) w.push({ etykieta: "EL.Magia.gesty", wartosc: gesty });
   if (!m.gestyGotowe) w.push({ etykieta: "EL.Magia.zachowaj", wartosc: 0, aktywne: false, zachowaj: true, bezWarunku: true, opis: game.i18n.localize("EL.Magia.zachowajOpis") });

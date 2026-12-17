@@ -571,8 +571,12 @@
       "rodzaj": {
         "pula": "Kości do puli", "statystyka": "Statystyka", "limit": "Limit na turę",
         "obrazenia": "Typ zadawanych obrażeń", "ochrona": "Mniej otrzymanych obrażeń", "reakcja": "Nowa reakcja",
-        "bron": "Działanie broni"
+        "bron": "Działanie broni", "zamiana": "Umiejętność innym atrybutem"
       },
+      "zamianaOpis": "{nowy} zamiast {stary}",
+      "atrybutZamiany": "Nowy atrybut testu tej umiejętności",
+      "atakOpis": "Przy jakim ataku działa efekt",
+      "atak": { "kazdy": "każdy atak", "bezBroni": "bez broni", "wrecz": "wręcz", "dystans": "dystansowy" },
       "cel": {
         "atak": "Atak", "obrona": "Obrona", "test": "Każdy test",
         "pancerz": "Pancerz", "odpornosc": "Odporność", "zdrowie": "Zdrowie", "zaslona": "Zasłona", "parowanie": "Parowanie",
@@ -583,7 +587,8 @@
         "bezBroni": "Atak bez broni", "wrecz": "Atak wręcz", "wszystkie": "Każdy atak",
         "fizyczne": "Fizyczne", "obuchowe": "Obuchowe",
         "penetracja": "Przebicie Pancerza (punkty)", "krwawienie": "Krwawienie z broni (poziomy)",
-        "oszolomienie": "Oszołomienie z broni (poziomy)", "nadwyzka": "Obrażenia za przebicie ponad Pancerz"
+        "oszolomienie": "Oszołomienie z broni (poziomy)", "nadwyzka": "Obrażenia za przebicie ponad Pancerz",
+        "obrazenia": "Dodatkowe obrażenia"
       }
     },
     "Archetyp": {

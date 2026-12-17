@@ -114,7 +114,7 @@
           <ul class="obrazenia">
             {{#each obrazeniaOpis}}
             <li><strong>{{wynik}} {{nazwa}}</strong>
-              <span class="rozbicie">({{bazoweOpis}}{{#if zNadwyzki}} + {{zNadwyzki}} {{localize "EL.Karta.zaPrzebicie"}}{{/if}}{{#if redukcjaPancerza}} − {{redukcjaPancerza}} {{localize redukcjaNazwa}}{{/if}}{{#if penetracjaUzyta}}, {{localize "EL.Karta.przebicieUzyte" ile=penetracjaUzyta}}{{/if}}{{#if redukcjaAtutu}} − {{redukcjaAtutu}} {{localize "EL.Karta.atut"}}{{/if}}{{#if konwersja}}, {{localize "EL.Karta.konwersja"}}{{/if}})</span></li>
+              <span class="rozbicie">({{bazoweOpis}}{{#if zNadwyzki}} + {{zNadwyzki}} {{localize "EL.Karta.zaPrzebicie"}}{{/if}}{{#if dodatekAtutu}} + {{dodatekAtutu}} {{localize "EL.Karta.atut"}}{{/if}}{{#if redukcjaPancerza}} − {{redukcjaPancerza}} {{localize redukcjaNazwa}}{{/if}}{{#if penetracjaUzyta}}, {{localize "EL.Karta.przebicieUzyte" ile=penetracjaUzyta}}{{/if}}{{#if redukcjaAtutu}} − {{redukcjaAtutu}} {{localize "EL.Karta.atut"}}{{/if}}{{#if konwersja}}, {{localize "EL.Karta.konwersja"}}{{/if}})</span></li>
             {{/each}}
           </ul>
           <div class="przyciski" data-wlasciciel="{{aktor}}">

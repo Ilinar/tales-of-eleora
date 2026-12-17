@@ -9,6 +9,18 @@ const ulamek = (initial = 0) => new f.NumberField({ required: true, nullable: fa
 const tekst = (initial = "") => new f.StringField({ required: true, blank: true, initial });
 const html = () => new f.HTMLField({ required: true, blank: true, initial: "" });
 
+/**
+ * Efekty (punkty zaczepienia, rules/atuty.mjs, config.EFEKTY_ATUTOW): wspólne dla atutu, archetypu, typu i plemienia.
+ * `atrybut`: nowy atrybut przy „zamiana”; `atak`: rodzaj ataku przy „bron” (config.WARUNKI_ATAKU, „” = każdy);
+ * `odPoziomu`: od którego poziomu działa efekt archetypu albo typu (0 = od początku).
+ */
+const efekty = () => new f.ArrayField(new f.SchemaField({
+  rodzaj: tekst("pula"), cel: tekst("atak"), wartosc: liczba(1),
+  naPoziom: tekst(), typ: tekst(), zawsze: new f.BooleanField({ initial: true }),
+  nazwa: tekst(), opis: tekst(), atrybut: tekst(), atak: tekst(),
+  odPoziomu: liczba(0, { min: 0, max: 10 })
+}));
+
 /** Wspólne pola ekwipunku. */
 const ekwipunek = () => ({ opis: html(), cena: tekst(), ciezar: ulamek(0) });
 
@@ -91,11 +103,7 @@ export class CechaData extends foundry.abstract.TypeDataModel {
       opis: html(), rodzaj: tekst("pozytywna"),
       koszt: liczba(0), wymagania: tekst(),
       aktywna: new f.BooleanField({ initial: true }),
-      efekty: new f.ArrayField(new f.SchemaField({
-        rodzaj: tekst("pula"), cel: tekst("atak"), wartosc: liczba(1),
-        naPoziom: tekst(), typ: tekst(), zawsze: new f.BooleanField({ initial: true }),
-        nazwa: tekst(), opis: tekst()
-      }))
+      efekty: efekty()
     };
   }
 }
@@ -152,10 +160,13 @@ const poziomy = () => new f.ArrayField(new f.SchemaField({ nazwa: tekst(), opis:
   initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "" }))
 });
 
-/** Archetyp (Alchemik, Mag…): 10 poziomów. Poziom na aktorze bierze się z typu tego archetypu. */
+/**
+ * Archetyp (Alchemik, Mag…): 10 poziomów. Poziom na aktorze bierze się z typu tego archetypu.
+ * `efekty` z `odPoziomu` działają od osiągniętego poziomu (rules/atuty.mjs → efektyZPoziomow).
+ */
 export class ArchetypData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
-    return { opis: html(), wymagania: tekst(), poziomy: poziomy() };
+    return { opis: html(), wymagania: tekst(), poziomy: poziomy(), efekty: efekty() };
   }
 }
 
@@ -169,6 +180,7 @@ export class TypData extends foundry.abstract.TypeDataModel {
       opis: html(), archetyp: tekst(), wymagania: tekst(),
       poziom: liczba(1, { min: 1, max: 10 }),
       poziomy: poziomy(),
+      efekty: efekty(),
       droga: tekst(),
       drogi: new f.ArrayField(new f.SchemaField({
         nazwa: tekst(), opis: tekst(),
@@ -178,13 +190,17 @@ export class TypData extends foundry.abstract.TypeDataModel {
   }
 }
 
-/** Plemię: języki, umiejętności startowe i premie do zaznaczenia w oknie testu. Cechy plemienne są w opisie. */
+/**
+ * Plemię: języki, umiejętności startowe i premie do zaznaczenia w oknie testu. Cechy plemienne są w opisie,
+ * a ich działanie w `efekty` (bez poziomów).
+ */
 export class PlemieData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), jezyki: tekst(),
       umiejetnosci: new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), poziom: liczba(1, { min: 0 }) })),
-      premie: new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), nazwa: tekst(), wartosc: liczba(1) }))
+      premie: new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), nazwa: tekst(), wartosc: liczba(1) })),
+      efekty: efekty()
     };
   }
 }

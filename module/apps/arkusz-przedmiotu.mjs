@@ -1,7 +1,7 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU
 } from "../config.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
 
@@ -21,10 +21,12 @@ function efektyDoEdycji(efekty) {
       ...e,
       opcjeCelu: def.cele ? Object.fromEntries(def.cele.map(c => [c, game.i18n.localize(etykietaCelu(c))])) : null,
       reakcja: e.rodzaj === "reakcja",
-      maWartosc: e.rodzaj !== "reakcja" && e.rodzaj !== "obrazenia",
-      maNaPoziom: e.rodzaj === "statystyka",
+      maWartosc: !["reakcja", "obrazenia", "zamiana"].includes(e.rodzaj),
+      maNaPoziom: e.rodzaj === "statystyka" || e.rodzaj === "pula",
       maTyp: e.rodzaj === "obrazenia",
-      maZawsze: e.rodzaj === "pula" || e.rodzaj === "obrazenia" || e.rodzaj === "bron"
+      maAtrybut: e.rodzaj === "zamiana",
+      maAtak: e.rodzaj === "bron",
+      maZawsze: ["pula", "obrazenia", "bron", "zamiana"].includes(e.rodzaj)
     };
   });
 }
@@ -58,6 +60,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeKategorii: { lekka: game.i18n.localize("EL.Bron.lekka"), ciezka: game.i18n.localize("EL.Bron.ciezka"), dystansowa: game.i18n.localize("EL.Bron.dystansowa") },
       opcjeCech: opcje(RODZAJE_CECH),
       opcjeEfektow: Object.fromEntries(Object.keys(EFEKTY_ATUTOW).map(k => [k, game.i18n.localize(`EL.Atut.rodzaj.${k}`)])),
+      opcjeAtakuEfektu: Object.fromEntries(["", ...WARUNKI_ATAKU].map(k => [k, game.i18n.localize(`EL.Atut.atak.${k || "kazdy"}`)])),
       opcjeAtrybutowZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta) },
       efekty: item.type === "cecha" ? efektyDoEdycji(item.system.efekty) : [],
       opcjeMiejsc: opcje(MIEJSCA_PRZEDMIOTU),
