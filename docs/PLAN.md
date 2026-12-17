@@ -345,6 +345,29 @@ z karty. Wzorujemy się na działaniu, kodu nie kopiujemy.
    (Alchemik: preparat w ramach reakcji).
 4. Podstawowe akcje wczytują się z kompendium przy starcie świata; zmiany w kompendium widać po przeładowaniu.
 
+## Celowanie na wybranych przeciwnikach (zbudowane 2026-12-17)
+
+Pomysł kolegi (jak w WFRP4e: karta pokazuje, kogo postać atakuje). Celowanie daje +1 kość „do ataku na wybranego
+przeciwnika”, a postać może celować w kilku naraz.
+
+**Decyzje użytkownika:** ramka „Celowanie” w zakładce Bitwa (nie osobna zakładka); Celowanie przepada tylko przy
+ataku na ten cel; Oznaczenie i Precyzja per cel; Odsłonięcie celu liczone w ataku; lista czyści się po końcu walki.
+Przeciwnik trafia na listę tylko przez zaznaczenie żetonu + Celuj albo przeciągnięcie aktora na kartę.
+
+**Zrobione:**
+- `system.walka.cele` (token, aktor, nazwa, img, poziom 0–3, oznaczenie, precyzja) zamiast pól `celowanie`,
+  `oznaczenie`, `precyzja`; `migrateData` zamienia stare pola na wpis „dowolny cel” (pusty token i aktor).
+- `module/rules/celowanie.mjs` (z testami): dopasowanie wpisu do celu ataku, dodawanie z limitem 3, Oznaczenie
+  (jedno albo wiele), premia z Odsłonięciem w limicie 3, zużycie po ataku.
+- `aktor.celuj({ oznaczenie, koszt })`, `aktor.precyzja()`: cel z zaznaczonych żetonów (kilka: okno wyboru).
+  Wywołanie `oznaczenie` dla zdolności „Oznaczenie” Strzelca (Łowca w ramach reakcji: koszt z listy).
+- Okno ataku: Celowanie, Odsłonięcie i Precyzja z wpisu pierwszego celu. Odsłonięcie zdejmuje właściciel celu
+  przy obronie.
+- Hook `deleteCombat` czyści listy uczestników.
+
+**Założenia:** przy ataku na kilka celów premię liczy pierwszy cel (pula jest jedna). Zwiadowca („sojusznicy mają
+jedno Celowanie na Oznaczonym”) i Łowca („dowolnie wielu Oznaczonych”) nie są zautomatyzowane: ręcznie na liście.
+
 ## Weryfikacja (etap 1)
 
 - **Offline**:

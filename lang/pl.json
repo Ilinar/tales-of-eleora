@@ -136,6 +136,18 @@
       "bezCeluUwaga": "Nie zaznaczono celu. Karta pokaże tylko sukcesy.",
       "wskazowka": "Zaznacz cel (klawisz T na tokenie) i kliknij Atak. W oknie zaznacz modyfikatory sytuacyjne. Obrońca odpowiada przyciskiem na karcie czatu."
     },
+    "Celowanie": {
+      "nazwa": "Celowanie",
+      "celuj": "Celuj",
+      "celujOpis": "Akcja Celowania: +1 kość do ataku na zaznaczonego przeciwnika (najwyżej +3).",
+      "wyczysc": "Wyczyść",
+      "cel": "Przeciwnik",
+      "dowolnyCel": "Dowolny cel",
+      "wybierzCel": "Celowanie: wybierz przeciwnika",
+      "wybierzCelOpis": "Zaznaczono kilku przeciwników. Jedna akcja Celowania dotyczy jednego z nich:",
+      "wskazowka": "Zaznacz przeciwnika na mapie (klawisz T), potem Celuj. Bez zaznaczenia Celowanie działa na dowolny cel. Aktora można też przeciągnąć na kartę. Atak bierze premię z wpisu atakowanego (pierwszego) celu i zużywa tylko jego. Lista czyści się po zakończeniu walki."
+    },
+
     "Walka": {
       "opisPrzebicia": "przebicie Pancerza +{ile}",
       "opisNadwyzki": "+{ile} obrażeń za każdy punkt przebicia ponad Pancerz",
@@ -147,11 +159,10 @@
       "nieprzygotowanyOpis": "Nieprzygotowany na Turę Zaskoczenia: w rundzie 1 nie działa i zostaje Zaskoczony.",
       "modAtaku": "Modyfikator Ataku",
       "celowanie": "Celowanie",
-      "dodajCelowanie": "Dodaj Celowanie (akcja)",
       "oznaczenie": "Oznaczenie",
-      "oznaczenieOpis": "Po ataku zostaje 1 poziom Celowania zamiast zerowania.",
+      "oznaczenieOpis": "Oznaczenie (Strzelec, akcja Celowania): Celowanie +1 na zaznaczonym przeciwniku; po ataku na niego zostaje 1 poziom. Naraz jeden Oznaczony cel (zaznaczenie ręczne pozwala na więcej, np. Łowca).",
       "precyzja": "Precyzja",
-      "precyzjaOpis": "Reakcja broni Precyzja: następny atak omija tyle punktów Pancerza więcej. Zeruje się po ataku.",
+      "precyzjaOpis": "Reakcja broni Precyzja: następny atak na tego przeciwnika omija tyle punktów Pancerza więcej. Zeruje się po ataku na niego.",
       "poteznyAtak": "Potężny Atak",
       "poteznyAtakOpis": "Reakcja broni Potężny Atak: tyle obrażeń więcej w następnym ataku tej tury (połowa Siły w górę). Zeruje się po ataku i z nową turą.",
       "opisObrazen": "+{ile} obrażeń",
@@ -512,7 +523,7 @@
       "wywolanieNazwa": "Działanie",
       "wywolanieOpis": "Wbudowane działanie uruchamiane kliknięciem. Brak: akcja tylko zużywa koszt i pokazuje opis w czacie.",
       "wywolanie": {
-        "atak": "Okno ataku", "przygotowanie": "Przygotowanie (Akcja → Reakcja)", "zaslona": "Zasłona", "celowanie": "Celowanie",
+        "atak": "Okno ataku", "przygotowanie": "Przygotowanie (Akcja → Reakcja)", "zaslona": "Zasłona", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie (Celowanie z Oznaczeniem)",
         "unik": "Rzut Obrony z Unikiem", "parowanie": "Rzut Obrony z Parowaniem", "odskok": "Rzut Odskoku", "bieg": "Rzut Biegu",
         "magiczneGesty": "Magiczne Gesty",
         "precyzja": "Precyzja (Celowanie i przebicie za Reakcję)", "poteznyAtak": "Potężny Atak (obrażenia za Reakcję)"
@@ -632,9 +643,10 @@
       "nowaTura": "{nazwa} rozpoczyna nową turę ({akcje} Akcje, 1 Reakcja).",
       "przygotowanie": "{nazwa} używa Przygotowania (Akcja → Reakcja).",
       "zaslona": "{nazwa} używa Zasłony (+{wartosc} do Obrony do początku następnej tury).",
-      "celowanie": "{nazwa} celuje (Celowanie {poziom}).",
+      "celowanie": "{nazwa} celuje w: {cel} (Celowanie {poziom}).",
+      "oznaczenie": "{nazwa} Oznacza cel: {cel} (Celowanie {poziom}).",
       "improwizowanaRozpad": "{bron}: broń improwizowana rozpada się po 3 atakach.",
-      "precyzja": "{nazwa} używa Precyzji: Celowanie {poziom}, następny atak omija 1 punkt Pancerza więcej.",
+      "precyzja": "{nazwa} używa Precyzji na: {cel}. Celowanie {poziom}, następny atak na ten cel omija 1 punkt Pancerza więcej.",
       "poteznyAtak": "{nazwa} przygotowuje Potężny Atak: następny atak w tej turze zada +{premia} obrażeń.",
       "otrzymal": "{nazwa} otrzymuje {opis}",
       "tracePrzytomnosc": "{nazwa} traci przytomność!",

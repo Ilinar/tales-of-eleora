@@ -181,6 +181,7 @@ export const WYWOLANIA = {
   przygotowanie: "EL.Zdolnosc.wywolanie.przygotowanie",
   zaslona: "EL.Zdolnosc.wywolanie.zaslona",
   celowanie: "EL.Zdolnosc.wywolanie.celowanie",
+  oznaczenie: "EL.Zdolnosc.wywolanie.oznaczenie",
   unik: "EL.Zdolnosc.wywolanie.unik",
   parowanie: "EL.Zdolnosc.wywolanie.parowanie",
   odskok: "EL.Zdolnosc.wywolanie.odskok",

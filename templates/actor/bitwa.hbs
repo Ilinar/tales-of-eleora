@@ -167,15 +167,52 @@
     </div>
   </section>
 
+  <section class="ramka celowanie">
+    <h3>{{localize "EL.Celowanie.nazwa"}}</h3>
+    <div class="przyciski-celowania">
+      <button type="button" data-action="akcja" data-akcja="celowanie" data-tooltip="EL.Celowanie.celujOpis"><i class="fa-solid fa-crosshairs"></i> {{localize "EL.Celowanie.celuj"}}</button>
+      <button type="button" data-action="akcja" data-akcja="oznaczenie" data-tooltip="EL.Walka.oznaczenieOpis"><i class="fa-solid fa-bullseye"></i> {{localize "EL.Walka.oznaczenie"}}</button>
+      {{#if cele.length}}<button type="button" data-action="akcja" data-akcja="wyczyscCele"><i class="fa-solid fa-broom"></i> {{localize "EL.Celowanie.wyczysc"}}</button>{{/if}}
+    </div>
+    {{#if cele.length}}
+    <table class="tabela-celow">
+      <thead><tr><th></th><th>{{localize "EL.Celowanie.cel"}}</th><th>{{localize "EL.Walka.celowanie"}}</th>
+        <th data-tooltip="EL.Walka.oznaczenieOpis">{{localize "EL.Walka.oznaczenie"}}</th>
+        <th data-tooltip="EL.Walka.precyzjaOpis">{{localize "EL.Walka.precyzja"}}</th><th></th></tr></thead>
+      <tbody>
+        {{#each cele}}
+        <tr data-indeks="{{indeks}}" class="{{#if brak}}brak-celu{{/if}}">
+          <td><img src="{{imgWidok}}" alt=""></td>
+          <td>
+            {{#if naScenie}}<a class="nazwa" data-action="celPokaz">{{nazwaWidok}}</a>{{else}}<span class="nazwa">{{nazwaWidok}}</span>{{/if}}
+            {{#if odsloniecie}}<span class="odsloniecie" data-tooltip="EL.Stan.odsloniecie.opis">{{localize "EL.Stan.odsloniecie.nazwa"}} {{odsloniecie}}</span>{{/if}}
+            <input type="hidden" name="system.walka.cele.{{indeks}}.token" value="{{token}}">
+            <input type="hidden" name="system.walka.cele.{{indeks}}.aktor" value="{{aktor}}">
+            <input type="hidden" name="system.walka.cele.{{indeks}}.nazwa" value="{{nazwa}}">
+            <input type="hidden" name="system.walka.cele.{{indeks}}.img" value="{{img}}">
+            <input type="hidden" name="system.walka.cele.{{indeks}}.poziom" value="{{poziom}}">
+          </td>
+          <td class="poziom-celu">
+            <a data-action="celPoziom" data-zmiana="-1"><i class="fa-solid fa-minus"></i></a>
+            <span>+{{poziom}}</span>
+            <a data-action="celPoziom" data-zmiana="1"><i class="fa-solid fa-plus"></i></a>
+          </td>
+          <td><input type="checkbox" name="system.walka.cele.{{indeks}}.oznaczenie" {{checked oznaczenie}}></td>
+          <td><input type="number" name="system.walka.cele.{{indeks}}.precyzja" value="{{precyzja}}" min="0"></td>
+          <td><a data-action="usunWpis" data-sciezka="system.walka.cele" data-indeks="{{indeks}}"><i class="fa-solid fa-trash"></i></a></td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{/if}}
+    <p class="wskazowka">{{localize "EL.Celowanie.wskazowka"}}</p>
+  </section>
+
   <section class="ramka ataki">
     <h3>{{localize "EL.Ataki"}}</h3>
     <div class="mody-grup">
       <label>{{localize "EL.Walka.modAtaku"}} <input type="number" name="system.walka.modAtaku" value="{{s.walka.modAtaku}}"></label>
-      <label>{{localize "EL.Walka.celowanie"}} <input type="number" name="system.walka.celowanie" value="{{s.walka.celowanie}}" min="0" max="3"></label>
-      <label data-tooltip="EL.Walka.precyzjaOpis">{{localize "EL.Walka.precyzja"}} <input type="number" name="system.walka.precyzja" value="{{s.walka.precyzja}}" min="0"></label>
       <label data-tooltip="EL.Walka.poteznyAtakOpis">{{localize "EL.Walka.poteznyAtak"}} <input type="number" name="system.walka.poteznyAtak" value="{{s.walka.poteznyAtak}}" min="0"></label>
-      <label data-tooltip="EL.Walka.oznaczenieOpis"><input type="checkbox" name="system.walka.oznaczenie" {{checked s.walka.oznaczenie}}> {{localize "EL.Walka.oznaczenie"}}</label>
-      <button type="button" data-action="akcja" data-akcja="celowanie">{{localize "EL.Walka.dodajCelowanie"}}</button>
     </div>
     <details data-id="flanki"><summary>{{localize "EL.Szczegoly"}}</summary>
       <div class="mody-grup">

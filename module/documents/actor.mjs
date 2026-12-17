@@ -4,6 +4,7 @@ import { zastosujObrazenia, wylecz } from "../rules/obrazenia.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { byloFizyczne, najnizszeZdrowie } from "../rules/rany.mjs";
 import { utworzKarteRany } from "../czat/rana.mjs";
+import { dodajCelowanie, znajdzWpis } from "../rules/celowanie.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -242,24 +243,72 @@ export class EleoraActor extends Actor {
     await naCzat(game.i18n.format("EL.Czat.przygotowanie", { nazwa: this.name }), { aktor: this });
   }
 
-  /** Celowanie: Akcja, +1 kość do następnego ataku (najwyżej 3). */
-  async celuj() {
-    const poziom = Math.min(3, this.system.walka.celowanie + 1);
-    await this.update({ "system.walka.celowanie": poziom, "system.akcje.wartosc": this.system.akcje.wartosc - 1 });
-    await naCzat(game.i18n.format("EL.Czat.celowanie", { nazwa: this.name, poziom }), { aktor: this });
+  /* ---------- Celowanie (lista celów, rules/celowanie.mjs) ---------- */
+
+  /**
+   * Cel Celowania z zaznaczonych żetonów: brak → „dowolny cel”, jeden → ten, kilka → okno wyboru
+   * (jedna akcja Celowania = jeden przeciwnik). null = anulowano.
+   */
+  async wybierzCelCelowania() {
+    const zetony = [...game.user.targets].filter(t => t.actor && t.actor !== this);
+    const cel = t => ({ token: t.document.uuid, aktor: t.actor.uuid, nazwa: t.name, img: t.document.texture.src });
+    if (!zetony.length) return { token: "", aktor: "", nazwa: "", img: "" };
+    if (zetony.length === 1) return cel(zetony[0]);
+    const e = foundry.utils.escapeHTML;
+    const opcje = zetony.map((t, i) => `<option value="${i}">${e(t.name)}</option>`).join("");
+    const i = await foundry.applications.api.DialogV2.prompt({
+      window: { title: game.i18n.localize("EL.Celowanie.wybierzCel") },
+      content: `<p>${game.i18n.localize("EL.Celowanie.wybierzCelOpis")}</p><select name="cel">${opcje}</select>`,
+      ok: { label: game.i18n.localize("EL.Celowanie.celuj"), callback: (ev, przycisk) => Number(przycisk.form.elements.cel.value) },
+      rejectClose: false
+    });
+    return i === null || i === undefined ? null : cel(zetony[i]);
+  }
+
+  /** Nazwa celu do komunikatów („dowolny cel” dla wpisu bez żetonu). */
+  static nazwaCelu(cel) {
+    return cel.nazwa || game.i18n.localize("EL.Celowanie.dowolnyCel");
   }
 
   /**
-   * Reakcja broni Precyzja (reakcja Celowania): Celowanie +1 (najwyżej 3) i następny atak omija 1 punkt Pancerza
-   * więcej. Zużywa Reakcję.
+   * Celowanie: Akcja, +1 kość do ataku na wybranego przeciwnika (najwyżej 3).
+   * `oznaczenie`: Oznaczenie Strzelca (akcja Celowania, po ataku zostaje 1).
+   * `koszt`: co zużywa (Łowca robi Oznaczenie w ramach reakcji).
+   */
+  async celuj({ oznaczenie = false, koszt = "akcja" } = {}) {
+    const cel = await this.wybierzCelCelowania();
+    if (!cel) return;
+    const cele = dodajCelowanie(this.system.walka.cele, cel, { oznaczenie });
+    const poziom = znajdzWpis(cele, cel).poziom;
+    const zuzycie = koszt === "reakcja" ? { "system.reakcje.wartosc": this.system.reakcje.wartosc - 1 }
+      : koszt === "akcja" ? { "system.akcje.wartosc": this.system.akcje.wartosc - 1 } : {};
+    await this.update({ "system.walka.cele": cele, ...zuzycie });
+    const klucz = oznaczenie ? "EL.Czat.oznaczenie" : "EL.Czat.celowanie";
+    await naCzat(game.i18n.format(klucz, { nazwa: this.name, cel: EleoraActor.nazwaCelu(cel), poziom }), { aktor: this });
+  }
+
+  /**
+   * Reakcja broni Precyzja (reakcja Celowania): na wybranym przeciwniku Celowanie +1 (najwyżej 3) i następny atak
+   * na niego omija 1 punkt Pancerza więcej. Zużywa Reakcję.
    */
   async precyzja() {
-    const poziom = Math.min(3, this.system.walka.celowanie + 1);
-    await this.update({
-      "system.walka.celowanie": poziom, "system.walka.precyzja": 1,
-      "system.reakcje.wartosc": this.system.reakcje.wartosc - 1
-    });
-    await naCzat(game.i18n.format("EL.Czat.precyzja", { nazwa: this.name, poziom }), { aktor: this });
+    const cel = await this.wybierzCelCelowania();
+    if (!cel) return;
+    const cele = dodajCelowanie(this.system.walka.cele, cel, { precyzja: 1 });
+    const poziom = znajdzWpis(cele, cel).poziom;
+    await this.update({ "system.walka.cele": cele, "system.reakcje.wartosc": this.system.reakcje.wartosc - 1 });
+    await naCzat(game.i18n.format("EL.Czat.precyzja", { nazwa: this.name, cel: EleoraActor.nazwaCelu(cel), poziom }), { aktor: this });
+  }
+
+  /** Dodaje przeciwnika na listę bez Celowania (przeciągnięcie aktora na kartę). */
+  async dodajCel(cel) {
+    // Wpis, który już jest, zostaje bez zmian (dodanie 0 poziomów).
+    return this.update({ "system.walka.cele": dodajCelowanie(this.system.walka.cele, cel, { ile: 0 }) });
+  }
+
+  /** Czyści listę celów (koniec walki, reset). */
+  async wyczyscCele() {
+    if (this.system.walka?.cele?.length) await this.update({ "system.walka.cele": [] });
   }
 
   /** Reakcja broni Potężny Atak: następny atak w tej turze +połowa Siły (w górę) obrażeń. Zużywa Reakcję. */

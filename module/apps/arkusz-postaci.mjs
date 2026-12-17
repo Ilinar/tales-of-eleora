@@ -60,7 +60,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       itemPrzelacz: ArkuszPostaci.#itemPrzelacz,
       poziomNaCzat: ArkuszPostaci.#poziomNaCzat,
       akcja: ArkuszPostaci.#akcja,
-      stan: ArkuszPostaci.#stan
+      stan: ArkuszPostaci.#stan,
+      celPoziom: ArkuszPostaci.#celPoziom,
+      celPokaz: ArkuszPostaci.#celPokaz
     }
   };
 
@@ -135,8 +137,22 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const archetypy = archetypyPostaci(aktor).map(w => this.#blokArchetypu(w));
     const archetypyKrotko = archetypy.filter(b => b.typ).map(b => `${b.typ.system.archetyp} ${b.poziom} (${b.typ.name})`).join(", ");
 
+    // Lista celów Celowania: żeton (jeśli jest) daje aktualną nazwę i Odsłonięcie; „dowolny cel” z celownikiem.
+    const cele = (s.walka.cele ?? []).map((w, indeks) => {
+      const zeton = w.token ? fromUuidSync(w.token) : null;
+      const cel = zeton?.actor ?? (w.aktor ? fromUuidSync(w.aktor) : null);
+      return {
+        ...w, indeks,
+        nazwaWidok: zeton?.name || w.nazwa || L("EL.Celowanie.dowolnyCel"),
+        imgWidok: w.img || "icons/svg/target.svg",
+        naScenie: !!zeton && zeton.parent === canvas.scene,
+        brak: !!(w.token || w.aktor) && !cel,
+        odsloniecie: cel?.stany?.odsloniecie ?? 0
+      };
+    });
+
     return Object.assign(ctx, {
-      plemie, stan, archetypy, archetypyKrotko,
+      plemie, stan, archetypy, archetypyKrotko, cele,
       rozwoj: kosztRozwojuPostaci(aktor),
       aktor, s, system: s, zrodlo: aktor._source.system, zakladka: this.zakladka, zakladki: ZAKLADKI,
       bn: aktor.type === "bn",
@@ -375,6 +391,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "przygotowanie": return a.przygotowanie();
       case "zaslona": return a.uzyjZaslony();
       case "celowanie": return a.celuj();
+      case "oznaczenie": return a.celuj({ oznaczenie: true });
+      case "wyczyscCele": return a.wyczyscCele();
       case "odpoczynek": return odpoczynek(a);
       case "inicjatywa": return a.rollInitiative({ createCombatants: true });
       case "atakBezBroni": return atakuj(a, null, { szybki: ev.shiftKey });
@@ -397,8 +415,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         const zm = { "system.modyfikatory.fizyczny": 0, "system.modyfikatory.psychiczny": 0, "system.modyfikatory.globalny": 0 };
         for (const k of ["obrona", "zaslona", "parowanie", "unik", "pancerz", "odpornosc", "hart", "zwinnosc", "odskok"]) zm[`system.${k}.mod`] = 0;
         zm["system.walka.modAtaku"] = 0;
-        zm["system.walka.celowanie"] = 0;
-        zm["system.walka.precyzja"] = 0;
+        zm["system.walka.cele"] = [];
         zm["system.walka.poteznyAtak"] = 0;
         zm["system.magia.mocMod"] = 0;
         zm["system.magia.koncentracjaMod"] = 0;
@@ -416,7 +433,34 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     return this.document.zmienStan(el.dataset.stan, zmiana);
   }
 
+  /** Ręczna zmiana poziomu Celowania na wpisie listy celów (0–3, bez kosztu akcji). */
+  static async #celPoziom(ev, el) {
+    const cele = foundry.utils.deepClone(this.document._source.system.walka.cele ?? []);
+    const w = cele[Number(el.closest("[data-indeks]").dataset.indeks)];
+    if (!w) return;
+    w.poziom = Math.max(0, Math.min(3, w.poziom + Number(el.dataset.zmiana)));
+    await this.document.update({ "system.walka.cele": cele });
+  }
+
+  /** Klik w nazwę celu: pokaż jego żeton na scenie (przesunięcie widoku i ping). */
+  static async #celPokaz(ev, el) {
+    const w = this.document.system.walka.cele[Number(el.closest("[data-indeks]").dataset.indeks)];
+    const zeton = w?.token ? fromUuidSync(w.token)?.object : null;
+    if (!zeton || zeton.scene !== canvas.scene) return;
+    await canvas.animatePan({ x: zeton.center.x, y: zeton.center.y });
+    canvas.ping(zeton.center);
+  }
+
   /* ---------- Przeciąganie ---------- */
+
+  /** Aktor upuszczony na kartę trafia na listę celów Celowania (z poziomem 0). */
+  async _onDropActor(event, actor) {
+    if (!this.isEditable || !actor || actor === this.document) return null;
+    return this.document.dodajCel({
+      token: actor.isToken ? actor.token.uuid : "", aktor: actor.uuid,
+      nazwa: actor.isToken ? actor.token.name : actor.name, img: actor.isToken ? actor.token.texture.src : actor.img
+    });
+  }
 
   async _onDragStart(event) {
     const li = event.currentTarget.closest?.("[data-item-id]") ?? event.target.closest("[data-item-id]");

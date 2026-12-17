@@ -111,6 +111,18 @@
 .eleora .tabela-atakow td, .eleora .tabela-atakow th { padding: 0.15rem 0.3rem; border-bottom: 1px solid rgba(0,0,0,0.1); }
 .eleora .tabela-atakow img { width: 28px; height: 28px; border: none; }
 .eleora .tabela-atakow button { width: auto; line-height: 1.6; padding: 0 0.5rem; }
+/* Celowanie: lista przeciwników */
+.eleora .przyciski-celowania { display: flex; gap: 0.3rem; margin-bottom: 0.3rem; }
+.eleora .przyciski-celowania button { width: auto; flex: 0 0 auto; line-height: 1.6; padding: 0 0.5rem; }
+.eleora .tabela-celow { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.eleora .tabela-celow td, .eleora .tabela-celow th { padding: 0.15rem 0.3rem; border-bottom: 1px solid rgba(0,0,0,0.1); text-align: center; }
+.eleora .tabela-celow td:nth-child(2), .eleora .tabela-celow th:nth-child(2) { text-align: left; width: 100%; }
+.eleora .tabela-celow img { width: 28px; height: 28px; border: none; object-fit: cover; }
+.eleora .tabela-celow input[type="number"] { width: 3em; text-align: center; }
+.eleora .tabela-celow .poziom-celu { white-space: nowrap; }
+.eleora .tabela-celow .poziom-celu span { display: inline-block; min-width: 1.6em; font-weight: bold; }
+.eleora .tabela-celow .odsloniecie { display: block; font-size: 0.85em; color: #8a3b12; }
+.eleora .tabela-celow tr.brak-celu .nazwa { text-decoration: line-through; opacity: 0.6; }
 
 /* Listy przedmiotów */
 .eleora .lista-przedmiotow { list-style: none; padding: 0; margin: 0 0 0.4rem; }

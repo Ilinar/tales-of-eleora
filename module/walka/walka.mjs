@@ -70,7 +70,8 @@ export class EleoraCombat extends Combat {
 /**
  * Hooki walki (tylko aktywny MG zmienia stany):
  * - uczestnik dodany do trwającej walki jest Zaskoczony do swojej pierwszej Tury;
- * - usunięcie uczestnika albo całej walki zdejmuje Zaskoczenie nałożone przez walkę.
+ * - usunięcie uczestnika albo całej walki zdejmuje Zaskoczenie nałożone przez walkę;
+ * - koniec walki czyści listy celów Celowania.
  */
 export function zarejestrujHookiWalki() {
   Hooks.on("createCombatant", c => {
@@ -81,7 +82,11 @@ export function zarejestrujHookiWalki() {
   });
   Hooks.on("deleteCombat", walka => {
     if (!game.user.isActiveGM) return;
-    for (const c of walka.combatants) c.actor?.zdejmijAutoZaskoczenie?.();
+    for (const c of walka.combatants) {
+      c.actor?.zdejmijAutoZaskoczenie?.();
+      // Celowanie i Oznaczenie trwają do końca walki.
+      c.actor?.wyczyscCele?.();
+    }
   });
 }
 

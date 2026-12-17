@@ -170,9 +170,9 @@ Przygotowanie, Zasłona, Celowanie, Atak Okazyjny, Unik, Dobycie, Wyzwolenie…,
   i broń na starych postaciach jest w ręku.
 - **Kolna i Palna** przebijały Pancerz już wcześniej, ale karta nie pokazywała tego wprost. Teraz rozbicie obrażeń
   wygląda tak: „(5 − 2 Pancerz, przebicie 1)”.
-- **Precyzja** (reakcja broni, np. Szabla, Kusza): zabiera Reakcję, dodaje 1 Celowanie, a następny atak omija
-  1 punkt Pancerza więcej. **Potężny Atak**: zabiera Reakcję, a następny atak w tej turze zadaje +połowę Siły
-  (w górę). Oba widać w ramce Ataki (pola Precyzja i Potężny Atak) i w oknie ataku. Zerują się po ataku.
+- **Precyzja** (reakcja broni, np. Szabla, Kusza): zabiera Reakcję, dodaje 1 Celowanie na wybranym przeciwniku,
+  a następny atak na niego omija 1 punkt Pancerza więcej (widać w ramce Celowanie). **Potężny Atak**: zabiera
+  Reakcję, a następny atak w tej turze zadaje +połowę Siły (w górę); pole w ramce Ataki. Oba widać w oknie ataku.
 - **Działanie broni da się zmieniać:** w oknie broni są pola Próg stanu, Poziomy stanu (np. 3 Krwawienia z Siecznej),
   Dodatkowe przebicie i Obrażenia za przebicie (każdy punkt przebicia ponad Pancerz celu dodaje obrażenia; domyślnie 0).
   Atut może robić to samo efektem „Działanie broni”. Przycisk w czacie pokazuje wtedy np. „Nałóż: Krwawienie (3)”.
@@ -253,6 +253,23 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - Wspieranie: w zasadach najpierw rzuca pomocnik, u nas po teście głównym. Wynik liczy się tak samo.
 - Magiczne Gesty klika się przed Inkantacją. Niewykorzystane przepadają z nową turą.
 
+### Celowanie na przeciwnikach (nowe, jeszcze nie sprawdzone automatem)
+Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
+- Na zakładce Bitwa jest ramka **Celowanie** z listą przeciwników: portret, nazwa, poziom Celowania (+1 do +3),
+  Oznaczenie, Precyzja. Kliknięcie nazwy pokazuje żeton na mapie.
+- **Jak dodać przeciwnika:** zaznaczcie jego żeton (klawisz T) i kliknijcie **Celuj** (albo Celowanie na liście
+  akcji). Przeciwnik trafia na listę z +1, schodzi Akcja. Przy kilku zaznaczonych żetonach system pyta, w kogo
+  celujecie. Bez zaznaczenia powstaje wpis **„Dowolny cel”** (gra bez mapy). Można też przeciągnąć aktora
+  z panelu Aktorzy na kartę: wpis z +0, poziom ustawia się strzałkami.
+- **Atak** bierze premię tylko z wpisu atakowanego celu (przy kilku celach: pierwszego) i zużywa tylko jego.
+  Celowanie na innych przeciwnikach zostaje.
+- **Oznaczenie** (Strzelec): przycisk Oznacz albo „Oznaczenie” na liście akcji. Po ataku na Oznaczony cel zostaje
+  1 Celowanie. Nowe Oznaczenie zdejmuje poprzednie; Łowca może zaznaczyć pole przy kilku przeciwnikach ręcznie.
+- **Odsłonięcie** celu liczy się w oknie ataku każdego atakującego (razem z Celowaniem najwyżej +3) i znika po
+  pierwszym ataku, gdy cel się obroni.
+- Lista czyści się po zakończeniu walki w trackerze i przy „Resetowaniu Modyfikatorów”. Dawne pole Celowania
+  zamienia się samo we wpis „Dowolny cel”.
+
 ## Co sprawdzić na pierwszej sesji
 
 Automat przeszedł całą tę listę w Foundry v14. Na sesji sprawdźcie, czy działa to tak samo u was i czy wyniki
@@ -264,6 +281,10 @@ zgadzają się z tym, jak gracie przy stole.
 - [ ] Bronie: zdjęcie broni w Ekwipunku chowa ją z ramki Ataki i z listy reakcji. Sztylet w cel z Pancerzem 3:
       karta pokazuje „przebicie 1”. Precyzja Kuszą, potem atak: przebicie 2 i Celowanie +1. Szabla z polem
       „Poziomy stanu” = 3 przy 4+ obrażeniach: „Nałóż: Krwawienie (3)”.
+
+- [ ] Celowanie: dwa żetony wrogów, Celuj dwa razy w A i raz w B. Atak na A ma +2, po nim A znika z listy, B zostaje
+      z +1. Oznaczenie na A: po ataku zostaje +1. Odsłonięcie 2 na A i Celowanie 2: w oknie ataku razem +3.
+      Zakończenie walki czyści listę.
 
 - [ ] Karta: utworzenie postaci, wpisanie atrybutów, przełączanie zakładek. Czy Zdrowie i Obrona zgadzają się z Roll20?
 - [ ] Przeciągnięcie broni i pancerza z kompendium, założenie ich i sprawdzenie, czy zmienia się Pancerz i Obrona.

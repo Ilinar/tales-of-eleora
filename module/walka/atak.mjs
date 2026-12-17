@@ -10,6 +10,7 @@ import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { znajdzWpis, premiaAtaku, poAtaku } from "../rules/celowanie.mjs";
 import { karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
@@ -74,10 +75,16 @@ function wierszeAtaku(aktor, item, bron, cele = []) {
   if (mg.wartosc) w.push(mg);
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   if (s.walka.modAtaku) w.push({ etykieta: "EL.Walka.modAtaku", wartosc: s.walka.modAtaku });
-  if (s.walka.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: s.walka.celowanie });
+  // Celowanie, Precyzja i Odsłonięcie z wpisu pierwszego celu (pula ataku jest jedna dla wszystkich celów).
+  const cel = cele[0] ?? { token: "", aktor: "" };
+  const wpis = znajdzWpis(s.walka.cele ?? [], cel);
+  const p = premiaAtaku(wpis, cel.odsloniecie ?? 0);
+  const naKogo = wpis?.nazwa || (wpis ? L("EL.Celowanie.dowolnyCel") : "");
+  if (p.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: p.celowanie, opis: naKogo });
+  if (p.odsloniecie) w.push({ etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: p.odsloniecie, opis: cel.nazwa ?? "" });
   // Reakcje broni przygotowane przed atakiem (0 kości, zmieniają obrażenia).
-  if (s.walka.precyzja) w.push({ etykieta: "EL.Walka.precyzja", wartosc: 0, premiaPenetracji: s.walka.precyzja,
-    opis: game.i18n.format("EL.Walka.opisPrzebicia", { ile: s.walka.precyzja }) });
+  if (p.precyzja) w.push({ etykieta: "EL.Walka.precyzja", wartosc: 0, premiaPenetracji: p.precyzja,
+    opis: game.i18n.format("EL.Walka.opisPrzebicia", { ile: p.precyzja }) });
   if (s.walka.poteznyAtak) w.push({ etykieta: "EL.Walka.poteznyAtak", wartosc: 0, premiaObrazen: s.walka.poteznyAtak,
     opis: game.i18n.format("EL.Walka.opisObrazen", { ile: s.walka.poteznyAtak }) });
   if (item?.system.modStaly) w.push({ etykieta: "EL.Bron.modStaly", wartosc: item.system.modStaly });
@@ -147,6 +154,8 @@ function zaznaczoneCele(aktor) {
     niesasiedni: !!moj && !sasiedniePola(polaZetonu(moj), polaZetonu(t)),
     // Odległość w jednostkach sceny (metry), do kary za dystans; null bez żetonu atakującego.
     odleglosc: moj ? canvas.grid.measurePath([moj.center, t.center]).distance : null,
+    // Odsłonięcie celu działa jak Celowanie każdego atakującego (wlicza się do limitu 3).
+    odsloniecie: t.actor?.stany?.odsloniecie ?? 0,
     obrona: null, zastosowano: {}
   })).filter(c => c.aktor);
 }
@@ -194,14 +203,13 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   });
   if (!wynik) return null;
 
-  // Po ataku: Akcja (albo Reakcja), amunicja, Celowanie (z Oznaczeniem zostaje 1).
+  // Po ataku: Akcja (albo Reakcja), amunicja, Celowanie na atakowanym celu (z Oznaczeniem zostaje 1).
   const zmiany = {};
   if (koszt === "akcja") zmiany["system.akcje.wartosc"] = aktor.system.akcje.wartosc - 1;
   else if (koszt === "reakcja") zmiany["system.reakcje.wartosc"] = aktor.system.reakcje.wartosc - 1;
-  const cel = aktor.system.walka.celowanie;
-  const zostaw = aktor.system.walka.oznaczenie ? Math.min(cel, 1) : 0;
-  if (cel !== zostaw) zmiany["system.walka.celowanie"] = zostaw;
-  if (aktor.system.walka.precyzja) zmiany["system.walka.precyzja"] = 0;
+  const cele0 = aktor.system.walka.cele ?? [];
+  const celePo = poAtaku(cele0, cele[0] ?? { token: "", aktor: "" });
+  if (celePo !== cele0) zmiany["system.walka.cele"] = celePo;
   if (aktor.system.walka.poteznyAtak) zmiany["system.walka.poteznyAtak"] = 0;
   await aktor.update(zmiany);
   if (item && item.system.amunicja > 0) await item.update({ "system.amunicja": item.system.amunicja - 1 });
@@ -328,4 +336,7 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
     if (reakcja === "unik" || reakcja === "parowanie") await aktor.uzyjReakcji();
   }
   await zmienKarte(message, { typ: "obrona", cel: i, obrona });
+  // Odsłonięcie zużywa pierwszy atak, który z niego skorzystał (premia liczy się dla pierwszego celu ataku).
+  // Zdejmuje je właściciel celu, bo to on odpowiada na atak.
+  if (i === 0 && cel.odsloniecie && aktor.maStan("odsloniecie")) await aktor.ustawStan("odsloniecie", 0);
 }

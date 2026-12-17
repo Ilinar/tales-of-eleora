@@ -77,7 +77,7 @@ const GRUPA_TYPU = {
 };
 
 /** Zdolności wpisane na sztywno w kodzie (Magiczne Gesty, reakcje broni Precyzja i Potężny Atak: obsługa w aktorze). */
-export const WYWOLANIA_ZDOLNOSCI = { "Magiczne Gesty": "magiczneGesty", "Precyzja": "precyzja", "Potężny Atak": "poteznyAtak" };
+export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty": "magiczneGesty", "Precyzja": "precyzja", "Potężny Atak": "poteznyAtak" };
 
 /**
  * Wszystkie zdolności postaci.

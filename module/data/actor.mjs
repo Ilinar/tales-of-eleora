@@ -5,6 +5,7 @@
 import { ATRYBUTY, UMIEJETNOSCI, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
 import { efektyAtutow } from "../rules/atuty.mjs";
+import { migrujCelowanie } from "../rules/celowanie.mjs";
 
 const f = foundry.data.fields;
 const liczba = (initial = 0, opcje = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...opcje });
@@ -66,9 +67,16 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       akcje: new f.SchemaField({ wartosc: liczba(AKCJE_NA_TURE) }),
       reakcje: new f.SchemaField({ wartosc: liczba(REAKCJE_NA_TURE) }),
       walka: new f.SchemaField({
-        modAtaku: liczba(), celowanie: liczba(0, { min: 0, max: 3 }), oznaczenie: new f.BooleanField({ initial: false }),
-        // Reakcje broni do następnego ataku: Precyzja (przebicie Pancerza), Potężny Atak (obrażenia, do końca tury).
-        precyzja: liczba(0, { min: 0 }), poteznyAtak: liczba(0, { min: 0 }),
+        modAtaku: liczba(),
+        // Celowanie na wybranych przeciwnikach (rules/celowanie.mjs). Pusty token i aktor = „dowolny cel”.
+        // Oznaczenie (Strzelec) i Precyzja (reakcja broni, przebicie Pancerza) dotyczą wpisu, nie każdego ataku.
+        cele: new f.ArrayField(new f.SchemaField({
+          token: tekst(), aktor: tekst(), nazwa: tekst(), img: tekst(),
+          poziom: liczba(0, { min: 0, max: 3 }), oznaczenie: new f.BooleanField({ initial: false }),
+          precyzja: liczba(0, { min: 0 })
+        })),
+        // Reakcja broni Potężny Atak: obrażenia do następnego ataku w tej turze.
+        poteznyAtak: liczba(0, { min: 0 }),
         polFlankaAtak: liczba(1), flankaAtak: liczba(2), polFlankaObr: liczba(0), flankaObr: liczba(0),
         inicjatywaBonus: liczba(), biegMod: liczba(),
         // „Specjalne Właściwości Ataku” z Roll20: kości do zaznaczenia w oknie każdego ataku.
@@ -89,6 +97,12 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       sakiewka: new f.SchemaField({ gryfy: liczba(), grosze: liczba() }),
       notatki: new f.SchemaField({ ekwipunek: tekst(), schowek: tekst(), bn: tekst() })
     };
+  }
+
+  /** Stare pola Celowania (jedna liczba na każdy atak) → lista celów. */
+  static migrateData(dane) {
+    migrujCelowanie(dane?.walka);
+    return super.migrateData(dane);
   }
 
   /** Dane do formuł (inicjatywa itp.): system aktora z wartościami wyliczonymi. */

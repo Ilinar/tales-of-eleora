@@ -201,8 +201,11 @@ Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprz
    Rzemieniowa: „nie może użyć reakcji Parowania” kontra Bat: „nie otrzymuje bonusów do obrony wynikających z Parowania”
    (przyjęte: bez Parowania). Precyzja: w większości broni reakcja Celowania, przy Koncerzu „akcja Celowania”
    (przyjęte: reakcja). Kolna: „penetruje”, „omija 1 punkt Pancerza”, a przy Koncerzu „omija 1 punkty redukcji
-   obrażeń” (przyjęte: tylko Pancerz, nie Odporność). Czy Precyzja dotyczy tylko wybranego przeciwnika (w systemie:
-   następny atak, bez sprawdzania celu)?
+   obrażeń” (przyjęte: tylko Pancerz, nie Odporność). Precyzja dotyczy tylko wybranego przeciwnika (przyjęte od 17.12.2026: lista celów Celowania,
+   przebicie przy ataku na ten cel).
+9. **Celowanie przy ataku na kilka celów**: pula ataku jest jedna, więc w systemie premię Celowania i Odsłonięcia
+   liczy pierwszy cel. Czy tak? Odsłonięcie zużywa „pierwszy atak dowolnej postaci”: w systemie znika, gdy cel
+   obroni się przed atakiem, który z niego skorzystał.
 
 ## Do sprawdzenia przez autora: archetypy i typy na stronie (import 2026-12-16)
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość
