@@ -6,7 +6,7 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
 ## Status
 - Etap 1 przetestowany (wersja 0.2.1). **Etapy 2, 2b (reszta karty Roll20) i 3 (lista akcji i reakcji) zbudowane,
   jeszcze nie testowane w Foundry.** Zakres, decyzje i kolejność dalszych etapów (4 Arkana, 5 Wiara i Dzika Magia,
-  6 kreator postaci, 7 mechanika typów z atutami) są w `docs/PLAN.md`. Wyciąg zasad i niejasności:
+  obie wstrzymane: autor przebudowuje magię, więc magii nie ruszamy poza poprawkami; 6 kreator postaci, 7 mechanika typów z atutami) są w `docs/PLAN.md`. Wyciąg zasad i niejasności:
   `docs/ZASADY-NOTATKI.md`. Instrukcja dla autora treści: `CONTRIBUTING.md`.
 - Treść archetypów, typów i plemion pochodzi ze strony zasad (karta Roll20 ma w tym przestarzałe dane).
 - Komendy: `npm test` (testy zasad), `npm run build-packs` (content/ → packs/), `npm run deploy` (kopia do Foundry).
