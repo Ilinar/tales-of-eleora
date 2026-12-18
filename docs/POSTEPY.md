@@ -56,7 +56,8 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
   średni albo ciężki. Założone pancerze się sumują, a które wolno nosić razem, pilnuje gracz.
 - Sekcja „Specjalne Rzuty” mieści nietypowe rzuty postaci.
 - Długą zakładkę przewija się w dół, a nagłówek z zakładkami zostaje na górze. W widoku „Wszystko” przewija się
-  cała karta.
+  cała karta, a u góry zostaje sam pasek zakładek.
+- Opis postaci, bestii i przedmiotu widać jako zwykły tekst. Ołówek w rogu otwiera edycję, a zapisanie ją zamyka.
 - BN-i używają tej samej karty.
 
 ### Rzuty
@@ -154,7 +155,7 @@ ręcznie).
 - **Alchemia:** Poziom Alchemii (Intelekt + Alchemia + modyfikator) i lista receptur według rodzaju, z polem Ilość.
   Kompendium „Receptury alchemiczne”: 108 receptur ze starej karty w folderach (Mikstury, Maści, Oliwy, Pyły,
   Trucizny, Petardy).
-- **Okrzyki:** rzut liczy efekt „co 3 sukcesy” i doliczy sukcesy automatyczne. Okrzyki „przeciw Hartowi” (Obelga,
+- **Okrzyki:** rzut liczy Zaliczenia (jedno za każde 3 sukcesy) i doliczy sukcesy automatyczne. Okrzyki „przeciw Hartowi” (Obelga,
   Groźba…) z zaznaczonym celem są testem spornym, a cel odpowiada Hartem. Kompendium „Okrzyki”: 9 okrzyków.
 - **Hart, Zwinność, Odskok, Bieg:** w ramce Obrona i Akcje, z rzutami. Hart = Intelekt + Wola + Splendor, Zwinność =
   Siła + Zręczność, Odskok = Zwinność (zabiera Reakcję), Bieg = Krzepa + Bieganie + modyfikator Biegu. Hart i Zwinność
@@ -245,6 +246,9 @@ wartości z atrybutów według zasad z Bestiariusza:
 - Obrona = Zręczność + Intuicja, Ruch = Krzepa (w metrach), Życie = Krzepa²;
 - Poziom Umiejętności = Intelekt, więc pula każdej umiejętności to atrybut + Intelekt;
 - Akcje i Reakcje na turę bierze z bloku bestii; „Nowa tura” przywraca właśnie te liczby.
+
+Na karcie są też rzuty Hartu, Zwinności, Odskoku (zabiera Reakcję) i Biegu (przycisk przy Prędkości). Wolę i Charyzmę
+widać zawsze; bestia, która ich nie ma, ma tam 0.
 
 MG może poprawić Atak i Obrażenia małymi polami pod wartościami, gdy chce bestię silniejszą albo słabszą od typowej.
 Atak działa tak samo jak u postaci: zaznaczacie cel i klikacie wartość Ataku, a obrońca dostaje przyciski obrony.
@@ -391,6 +395,9 @@ zgadzają się z tym, jak gracie przy stole.
       zablokowane, obrażenia +1. Oślepiony atakuje cel 2 pola dalej – pojawia się ostrzeżenie.
 - [ ] Wilk z kompendium Bestiariusz: import, karta (Atak 6, Obrażenia 3, Obrona 5, Ruch 3, Życie 9), token na scenie,
       atak wilka na postać, obrona i „Zadaj obrażenia”, test Percepcji z zaznaczonym Tropieniem, Nowa tura.
+- [ ] Karta bestii: wpiszcie Wolę i Charyzmę, rzućcie Hart, Zwinność, Odskok (zabiera Reakcję) i Bieg przy Prędkości.
+- [ ] Widok „Wszystko”: po przewinięciu w dół pasek zakładek zostaje u góry.
+- [ ] Opis: ołówek otwiera edycję, zapisanie ją zamyka. Gdy w trakcie pisania postać dostanie obrażenia, tekst zostaje.
 - [ ] Atuty z kompendium: Gruba Skóra podnosi Pancerz o 1, Z Innej Gliny dodaje 2 Zdrowia za poziom Krzepy.
       Przełącznik na karcie wyłącza efekt.
 - [ ] Tatuaż Skorpiona: atak bez broni z zaznaczoną pozycją „Tatuaż Skorpiona” zadaje Fizyczne (Pancerz je zmniejsza).
@@ -419,7 +426,7 @@ zgadzają się z tym, jak gracie przy stole.
       nie spada, a na karcie czatu jest „Magiczne Gesty”. „Zamknięcie formuły” przywraca Koncentrację.
 - [ ] Alchemia: przeciągnijcie Antidotum z kompendium; jest w grupie Mikstury, Ilość zmienia się na liście, dymek
       wysyła recepturę z Poziomem i Zatruciem na czat. Poziom Alchemii = Intelekt + Alchemia.
-- [ ] Okrzyki: Otucha bez celu – na karcie „Efekt ×N”. Groźba z zaznaczonym celem – test sporny, cel odpowiada Hartem.
+- [ ] Okrzyki: Otucha bez celu – na karcie „Zaliczenia: N” (jedno za każde 3 sukcesy). Groźba z zaznaczonym celem – test sporny, cel odpowiada Hartem.
 - [ ] Hart, Zwinność, Odskok (zabiera Reakcję) i Bieg rzucają poprawną pulą.
 - [ ] Obrona warunkowa i właściwość ataku pojawiają się w oknie jako pozycje do zaznaczenia. Zaznaczone są
       wypisane na karcie czatu w linii „Warunki”.

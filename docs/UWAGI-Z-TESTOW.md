@@ -13,8 +13,6 @@ Jak czytać wpisy:
 
 Numery to wpisy z listy poniżej. Jedna partia to jedna praca: zmiany, testy, sprawdzenie i commit.
 
-2. **Wygoda kart:** Wola, Hart, Zwinność, Odskok i Bieg u bestii (5, 6, 7), napis na karcie okrzyku (14), przypięty
-   pasek zakładek (15), opis otwierany do edycji (16). Drobne zmiany wyglądu, bez nowych zasad.
 3. **Archetypy:** zdolności jako osobne przedmioty i archetyp dodawany ręcznie (10), wybór plemienia i stanu z listy (17).
    Największa partia.
 4. **Efekty zaklęć:** pole efektów w zaklęciu i nakładanie stanów na cel (11, 12).
@@ -24,15 +22,6 @@ Poza partiami: limity bestii z Intuicją (8) przy spisywaniu bestii, formuły za
 
 ## C. Karta bestii (`templates/actor/bestia.hbs`)
 
-5. **Brakuje Woli.**
-   - Stan w kodzie: Wola i Charyzma są ukryte, dopóki mają 0 (`module/apps/arkusz-bestii.mjs`), więc na karcie nie da
-     się ich wpisać. Trzeba je pokazać zawsze albo dać przycisk, który je odsłania.
-6. **Brakuje przycisków rzutu na Hart oraz Zwinność / Odskok.**
-   - Stan w kodzie: wartości są liczone także dla bestii, brakuje samych przycisków. Na karcie postaci robi to
-     `testStatystyki`.
-7. **Przycisk Biegu przy Prędkości.**
-   - Zrzut: ramka „PRĘDKOŚĆ 3 m” w bloku statystyk bestii, pod liczbą jest puste miejsce.
-   - Stan w kodzie: rzut Biegu jest na karcie postaci (Bitwa), na karcie bestii go nie ma.
 8. **Limity na turę rosnące z Intuicją.**
    - Zrzut 1: linia „Dostępne działania: Atak, Ruch i Atak Okazyjny (Intelekt 1).” Zgłaszającemu podoba się, że lista
      zmienia się ze wzrostem Intelektu.
@@ -84,19 +73,6 @@ Poza partiami: limity bestii z Intuicją (8) przy spisywaniu bestii, formuły za
 
 ## E. Czytelność i wygoda karty
 
-14. **Karta okrzyku w czacie: „(sukcesy na efekt: 3)” jest niejasne.**
-    - Zrzut: okrzyk „Otucha” (Perswazja), kości 4 3 5 3 4 6 1, „4 sukcesów”, „Efekt ×1 (sukcesy na efekt: 3)”, opis
-      „Za każde 3 sukcesy dodaj jedną kostkę do testów Hartu wybranemu sojusznikowi”, Pula: 7 k6, przycisk „Kość Heroizmu”.
-    - Propozycje zgłaszającego: usunąć; „ilość wymaganych sukcesów na efekt”; „Sukcesy wymagane na efekt”. Na Roll20
-      było „Zaliczenia” (liczba uzyskanych efektów).
-    - Gdzie: `lang/pl.json`, klucz `co` obok `"efekt": "Efekt ×{ile}"`.
-    - Zauważone przy okazji: „4 sukcesów” powinno brzmieć „4 sukcesy”.
-15. **Pasek zakładek (Wszystko, Postać, …) zawsze przypięty u góry karty**, żeby szybciej się przełączać.
-    - Stan w kodzie: w widoku „Wszystko” przewija się całe okno razem z nagłówkiem i paskiem; w pozostałych zakładkach
-      przewija się tylko treść (`styles/eleora.css`).
-16. **Opis z paskiem edycji tekstu jest zawsze otwarty.** Ma działać jak notatki w WFRP4e: klikasz edycję, wpisujesz,
-    zapisujesz.
-    - Gdzie: `<prose-mirror>` w `templates/actor/postac.hbs` i `bestia.hbs`; sprawdzić też okna przedmiotów.
 17. **Rysopis: wybór plemienia z listy**, jak w Pathfinderze: klikasz plemię i wybierasz z pozycji w kompendium.
     - Stan w kodzie: plemię trzeba przeciągnąć na kartę. Tak samo działa Stan, więc warto zmienić oba.
 

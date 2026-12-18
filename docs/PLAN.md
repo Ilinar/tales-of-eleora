@@ -310,7 +310,7 @@ kreator z etapu 6). Okrzyki i receptury mają kompendia z danymi starej karty, w
 - `receptura` (rodzaj, poziom, Zatrucie, ilość, cena) i Poziom Alchemii; kompendium 108 receptur z `RECEPTURY`
   (`content/receptury/<rodzaj>/`).
 - `okrzyk` (atrybut, umiejętność, wymagane sukcesy, sukcesy automatyczne, `przeciw: hart`); kompendium 9 okrzyków z
-  `OKRZYKI`. Karta czatu pokazuje „Efekt ×N”.
+  `OKRZYKI`. Karta czatu pokazuje „Zaliczenia: N”.
 - Reset modyfikatorów zeruje to samo co w Roll20. Notatki schowka.
 
 **Założenia:**
