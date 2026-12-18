@@ -48,6 +48,10 @@
       "sila": "Siła", "zrecznosc": "Zręczność", "krzepa": "Krzepa", "wola": "Wola",
       "charyzma": "Charyzma", "intuicja": "Intuicja", "intelekt": "Intelekt"
     },
+    "AtrybutDopelniacz": {
+      "sila": "Siły", "zrecznosc": "Zręczności", "krzepa": "Krzepy", "wola": "Woli",
+      "charyzma": "Charyzmy", "intuicja": "Intuicji", "intelekt": "Intelektu"
+    },
     "Umiejetnosc": {
       "atletyka": "Atletyka", "bronCiezka": "Broń Ciężka", "walkaWrecz": "Walka Wręcz",
       "akrobatyka": "Akrobatyka", "kradziez": "Kradzież", "ukrywanie": "Ukrywanie", "bronLekka": "Broń Lekka",

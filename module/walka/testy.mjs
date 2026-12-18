@@ -55,7 +55,7 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
 export function wierszeZamianyAtrybutu(efekty, test) {
   const L = k => game.i18n.localize(k);
   return zamianyAtrybutu(efekty, test).map(w => ({
-    ...w, opis: game.i18n.format("EL.Atut.zamianaOpis", { nowy: L(ATRYBUTY[w.atrybut]?.etykieta ?? w.atrybut), stary: L(ATRYBUTY[w.zamiast]?.etykieta ?? w.zamiast) })
+    ...w, opis: game.i18n.format("EL.Atut.zamianaOpis", { nowy: L(ATRYBUTY[w.atrybut]?.etykieta ?? w.atrybut), stary: L(`EL.AtrybutDopelniacz.${w.zamiast}`) })
   }));
 }
 

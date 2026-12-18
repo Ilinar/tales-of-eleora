@@ -244,6 +244,7 @@
 
 /* ---------- Arkusz przedmiotu ---------- */
 /* Nagłówek stoi, reszta się przewija: Foundry ucina to, co nie mieści się w oknie. */
+.eleora.arkusz-przedmiotu { max-height: 100vh; }
 .eleora .arkusz-przedmiotu-tresc { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
 .eleora .arkusz-przedmiotu-tresc > .naglowek { flex: 0 0 auto; }
 .eleora .arkusz-przedmiotu-tresc > .tresc { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 0.25rem; }
@@ -252,6 +253,7 @@
 .eleora.arkusz-przedmiotu .typ { margin: 0; color: var(--el-szary); }
 .eleora .siatka-pol { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0.8rem; margin: 0.4rem 0; }
 .eleora .siatka-pol label { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+.eleora .siatka-pol label:has(> input[type="checkbox"]) { justify-content: flex-start; }
 .eleora .siatka-pol select, .eleora .siatka-pol input[type="text"] { width: 60%; }
 .eleora multi-checkbox.rodzaje { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.1rem 0.5rem; font-size: 0.9em; }
 .eleora .pelny { display: block; margin-top: 0.4rem; }
@@ -268,6 +270,8 @@
 .eleora-okno-testu .pola label { display: flex; justify-content: space-between; align-items: center; }
 .eleora-okno-testu .pola input { width: 4em; text-align: center; }
 .eleora-okno-testu .suma { text-align: right; font-size: 1.15em; margin: 0.4rem 0 0; }
+/* Pusta kratka ma w ciemnym motywie kolor co drugiego wiersza: bez obrysu jej nie widać. */
+.eleora-okno-testu input[type="checkbox"]:not(:checked)::before { -webkit-text-stroke: 1px #8d8478; }
 .eleora-okno-testu .uwaga { font-size: 0.85em; font-style: italic; }
 
 /* ---------- Karty czatu ---------- */
@@ -326,7 +330,7 @@
 .eleora.arkusz-bestii .dane-bestii { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.3rem 0.6rem; margin-top: 0.3rem; font-size: 0.9em; }
 .eleora.arkusz-bestii .dane-bestii label { display: flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
 .eleora.arkusz-bestii .dane-bestii input[type="text"] { flex: 1; min-width: 0; }
-.eleora.arkusz-bestii .atrybuty-bestii { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.3rem; }
+.eleora.arkusz-bestii .atrybuty-bestii { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 0.3rem; }
 .eleora.arkusz-bestii .atrybut-bestii { display: flex; justify-content: space-between; align-items: center; gap: 0.2rem; border: 1px solid var(--el-ramka); border-left: 4px solid var(--el-fizyczny); border-radius: 4px; padding: 0.15rem 0.3rem; }
 .eleora.arkusz-bestii .atrybut-bestii.grupa-psychiczny { border-left-color: var(--el-psychiczny); }
 .eleora.arkusz-bestii .atrybut-bestii .rzut { font-weight: bold; }

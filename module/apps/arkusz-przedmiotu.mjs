@@ -60,6 +60,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
 
   /** Rozwinięte poziomy (<details data-id>) zachowane między odświeżeniami. */
   #otwarte = new Set();
+  #sizeObserver = null;
 
   /** Otwórz arkusz archetypu albo typu na podanym poziomie (bez numeru: na pierwszym pustym). */
   async pokazPoziom(numer = null) {
@@ -137,6 +138,20 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
   _attachPartListeners(partId, html, options) {
     super._attachPartListeners(partId, html, options);
     przewijajDoEdytora(html);
+  }
+
+  /** The window grows with its content (opened section, editor): move it back when its bottom leaves the screen. */
+  async _onFirstRender(ctx, options) {
+    await super._onFirstRender(ctx, options);
+    this.#sizeObserver = new ResizeObserver(() => {
+      if (this.rendered && !this.minimized && this.element.getBoundingClientRect().bottom > window.innerHeight + 1) this.setPosition();
+    });
+    this.#sizeObserver.observe(this.element);
+  }
+
+  _onClose(options) {
+    this.#sizeObserver?.disconnect();
+    super._onClose(options);
   }
 
   _onRender(ctx, options) {
