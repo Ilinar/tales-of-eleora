@@ -1,6 +1,6 @@
 # Tales of Eleora — system dla Foundry VTT: plan
 
-Status: **etapy 1, 2, 2b i 3 wydane** (rdzeń; archetypy, typy, plemiona, stany; reszta starej karty
+Status: **etapy 1, 2, 2b, 3 i 6 wydane** (rdzeń; kreator postaci; archetypy, typy, plemiona, stany; reszta starej karty
 z Roll20; lista akcji i reakcji; poprawki broni), sprawdzone automatem w Foundry v14, czekają na testy przy stole
 (postępy dla testerów: `docs/POSTEPY.md`). Wzór karty z Roll20 (HTML z sheetworkerami, bez CSS) jest w `_ref/roll20/sheet.html`.
 
@@ -93,7 +93,7 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    w turze bez Inkantacji, kara do Mocy przy ujemnej Koncentracji, skutki nieudanej Inkantacji według typu magii
    (Arkana: Fiz., Wiara: Zerwanie i Zmęczenie, Emanacje: Wybuch Mocy). Przed etapem przeczytać na stronie Emanacje,
    Dziką Magię i Barda.
-6. **Kreator postaci** (zbudowany): okno z siedmioma krokami (punkty i limity → plemię → stan → archetyp i typ → atuty →
+6. **Kreator postaci** (wydany): okno z siedmioma krokami (punkty i limity → plemię → stan → archetyp i typ → atuty →
    atrybuty i umiejętności → podsumowanie). Okno: `module/apps/kreator-postaci.mjs`, zasady: `module/rules/tworzenie.mjs`.
    Decyzje użytkownika:
    - trzy limity PD: Cechy (plemienne i pozytywne), Zdolności (użytkowe i bojowe) i wspólny, na start po 50;

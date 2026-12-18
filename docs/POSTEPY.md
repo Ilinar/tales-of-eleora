@@ -1,6 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 18 grudnia 2026 · wersja 0.5.0: PD liczone z karty, plemię i stan z listy, zdolności jako osobne
+Ostatnia aktualizacja: 19 grudnia 2026 · wersja 0.6.0: kreator postaci, nowy wygląd karty i czatu, efekty czasowe ze stanami,
+test sporny z dwóch gotowych rzutów, obrona przed testem umiejętności; w 0.5.0 PD liczone z karty, plemię i stan z listy, zdolności jako osobne
 przedmioty, efekty czasowe, Krwawienie z poziomem i czasem, przyciski A i R, Pięści do edycji; w 0.4.0 treść zasad
 w osobnym module, przeładowanie broni, nowe atuty i efekty archetypów; wcześniej: archetypy, typy, plemiona i stany, reszta starej karty
 z Roll20 (magia, alchemia, okrzyki, Hart, Zwinność, Odskok), lista akcji i reakcji, poprawki broni i Celowanie;
@@ -25,8 +26,12 @@ Przy okazji powtórzył testy z 16 grudnia. Wszystkie sprawdzenia przeszły i ni
 **Wersja 0.5.0, sprawdzone automatem w Foundry:** Krwawienie znikające po 3 turach z żetonu i karty,
 Zaskoczenie na starcie walki jako zasada domowa, bonusy i atrybuty do Obrony i Odskoku, Zatrucie ponad limit, typ pancerza.
 
-**Wersja 0.5.0, jeszcze nie sprawdzone w Foundry**, tylko testami zasad: Krwawienie z poziomem i czasem, wybór plemienia
-i stanu z listy, liczenie wydanych PD, przyciski A i R, Pięści do edycji i dymki cech broni w czacie.
+**Wersja 0.6.0, sprawdzona automatem w Foundry 19 grudnia 2026:** kreator postaci, nowy wygląd karty i czatu w jasnym
+i ciemnym motywie, efekty czasowe ze stanami, samoczynne nakładanie efektów, obrona przed testem umiejętności, test sporny
+z dwóch gotowych rzutów, kości z Precyzji, a także to, co w wersji 0.5.0 było niesprawdzone: Krwawienie z poziomem
+i czasem, wybór plemienia i stanu z listy, liczenie PD, przyciski A i R, Pięści, ładowanie i zacięcie broni, dymki cech.
+Przy okazji poprawione: pola atrybutów na karcie bestii nachodziły na siebie, rozwinięte okno zaklęcia wychodziło poza
+ekran, a w ciemnym motywie nie było widać części pustych kratek w oknie testu.
 
 ## Instalacja
 
@@ -81,11 +86,11 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
   i wybór, czym rzuca przeciwnik (domyślnie tą samą umiejętnością). Właściciel celu dostaje pod wynikiem przycisk
   **„Odpowiedz”**, a karta pokazuje zwycięzcę. Remis wygrywa ten, kto zaczął test (ale 0 : 0 nie). Żeby rzucić
   zwykły test mimo zaznaczonego celu, odznaczcie pole sporu albo użyjcie Shift + klik.
-- **Obrona przed testem umiejętności** (po wersji 0.5.0, jeszcze nie sprawdzona w Foundry): gdy ktoś rzuca na cel np.
+- **Obrona przed testem umiejętności** (sprawdzona automatem): gdy ktoś rzuca na cel np.
   Alchemią, cel ma obok „Odpowiedz” także przyciski **„Obrona”, „Unik”, „Parowanie”** i **„Bez obrony”**, jak przy
   ataku. Unik i Parowanie zabierają Reakcję. Karta pokazuje, kto wygrał, ale nie liczy obrażeń. Przy okrzykach tych
   przycisków nie ma, bo tam cel odpowiada Hartem.
-- **Test sporny z dwóch gotowych rzutów** (po wersji 0.5.0, jeszcze nie sprawdzony w Foundry): kliknijcie prawym
+- **Test sporny z dwóch gotowych rzutów** (sprawdzony automatem): kliknijcie prawym
   przyciskiem pierwszy test na czacie i wybierzcie **„Rozpocznij test sporny”**, a potem prawym przyciskiem test
   przeciwnika i **„Broń się tym testem”**. Wynik pokaże karta pierwszego testu. Tak samo można połączyć atak z rzutem
   Obrony, Uniku albo Parowania z karty postaci: karta ataku policzy wtedy trafienie i obrażenia. Połączyć rzuty może MG
@@ -232,7 +237,7 @@ Przygotowanie, Zasłona, Celowanie, Atak Okazyjny, Unik, Dobycie, Wyzwolenie…,
 - **Precyzja** (reakcja broni, np. Szabla, Kusza): zabiera Reakcję, dodaje 1 Celowanie na wybranym przeciwniku,
   a następny atak na niego omija 1 punkt Pancerza więcej (widać w ramce Celowanie). **Potężny Atak**: zabiera
   Reakcję, a następny atak w tej turze zadaje +połowę Siły (w górę); pole w ramce Ataki. Oba widać w oknie ataku.
-  **Więcej kości z Precyzji** (po wersji 0.5.0, jeszcze nie sprawdzone w Foundry): na zakładce Ustawienia jest pole
+  **Więcej kości z Precyzji** (sprawdzone automatem): na zakładce Ustawienia jest pole
   „Precyzja, kości za użycie”. Pierwsza kość to zwykłe Celowanie (najwyżej +3), następne dochodzą ponad ten limit.
 - **Działanie broni da się zmieniać:** w oknie broni są pola Próg stanu, Poziomy stanu (np. 3 Krwawienia z Siecznej),
   Dodatkowe przebicie i Obrażenia za przebicie (każdy punkt przebicia ponad Pancerz celu dodaje obrażenia; domyślnie 0).
@@ -253,7 +258,9 @@ mieć **efekty**, które działają same:
 
 Atut z efektami ma na karcie przełącznik, który wyłącza go bez usuwania. Efekty edytuje się w oknie atutu.
 
-### Nowe przykładowe atuty i efekty poziomów (jeszcze nie sprawdzone w Foundry)
+### Nowe przykładowe atuty i efekty poziomów (część sprawdzona automatem)
+Automat sprawdził Argument Siły, Siłę Argumentu, Zręcznego Pięściarza, Charyzmatyczny Występ, Pięściarza, Słabą Głowę
+i Pewne Parowanie Wojownika. Pozostałe sprawdźcie przy stole.
 - W kompendium atutów jest 17 nowych pozycji, m.in. Wytrzymały, Żołnierski Krok, Strachliwy, Słaba Głowa,
   Przedsiębiorczy, Skory do bitki, Samotny Wilk, Prowokacja, Pięściarz, Nożownik, Zręczny Pięściarz. Premie zależne
   od sytuacji (np. „w Szale”, „przeciw Unieruchomionemu”) pojawiają się w oknie rzutu do zaznaczenia.
@@ -279,7 +286,7 @@ Atut z efektami ma na karcie przełącznik, który wyłącza go bez usuwania. Ef
 - W walce tury odliczają się same na końcu tury postaci, która ma efekt. Po ostatniej efekt znika, a w czacie pojawia się
   wiadomość. To samo zaklęcie rzucone drugi raz odnawia czas, a nie sumuje się.
 
-**Nowe po wersji 0.5.0, jeszcze nie sprawdzone w Foundry:**
+**Nowe w wersji 0.6.0, sprawdzone automatem:**
 - **Efekt czasowy może dawać stany.** W oknie efektu wybierz z listy stan i jego poziom. Postać ma go, dopóki trwa efekt:
   stan znika po ostatniej turze, po usunięciu efektu i na czas jego wyłączenia.
 - **Stan z zaklęcia, okrzyku, receptury, atutu i zdolności też znika razem z efektem.** Wcześniej zostawał na postaci.
@@ -359,7 +366,7 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - Wspieranie: w zasadach najpierw rzuca pomocnik, u nas po teście głównym. Wynik liczy się tak samo.
 - Magiczne Gesty klika się przed Inkantacją. Niewykorzystane przepadają z nową turą.
 
-### Celowanie na przeciwnikach (lista i usuwanie żetonu sprawdzone automatem; atak, Oznaczenie i Odsłonięcie jeszcze nie)
+### Celowanie na przeciwnikach (sprawdzone automatem)
 Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
 - Na zakładce Bitwa jest ramka **Celowanie** z listą przeciwników: portret, nazwa, poziom Celowania (+1 do +3),
   Oznaczenie, Precyzja. Kliknięcie nazwy pokazuje żeton na mapie.
@@ -376,7 +383,7 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
 - Lista czyści się po zakończeniu walki w trackerze i przy „Resetowaniu Modyfikatorów”. Usunięcie żetonu z mapy
   zdejmuje go ze wszystkich list Celowania (i z walki). Dawne pole Celowania zamienia się samo we wpis „Dowolny cel”.
 
-### Nowy wygląd karty i czatu (po wersji 0.5.0, jeszcze nie sprawdzony w Foundry)
+### Nowy wygląd karty i czatu (wersja 0.6.0, sprawdzony automatem)
 
 - Karta postaci, bestii i przedmiotu wygląda jak karta z Roll20: pergamin, burgundowe tytuły, ozdobne ramki
   i czerwone przyciski. Pola i przyciski są tam, gdzie były.
@@ -402,13 +409,13 @@ Sprawdźcie, czy wszystkie napisy da się wygodnie przeczytać, w jasnym i w cie
   **Przypięte** na górze listy. Ponowne kliknięcie gwiazdki ją odpina. Przypięte widać przy każdym filtrze i nie
   powtarzają się niżej. Akcja z usuniętego przedmiotu po prostu znika z Przypiętych.
 
-### Atak i Przeładowanie za Reakcję (jeszcze nie sprawdzone w Foundry)
+### Atak i Przeładowanie za Reakcję (sprawdzone automatem)
 - W ramce Ataki przy każdej broni i przy ataku bez broni są dwa przyciski: **A** (Atak, zabiera Akcję) i **R** (Atak
   Okazyjny, zabiera Reakcję). Po najechaniu widać opis. Okno i karta w czacie po kliknięciu R mają tytuł „Atak Okazyjny”.
 - Nienaładowana broń ma zamiast nich przyciski ładowania, też **A** i **R**. Karta nie sprawdza, czy postać może
   użyć Reakcji: pilnują tego gracz i MG.
 
-### Pięści do edycji (jeszcze nie sprawdzone w Foundry)
+### Pięści do edycji (sprawdzone automatem)
 - W ramce Ataki kliknijcie nazwę „Atak bez broni”. Na karcie pojawi się broń **Pięści** z wartościami z zasad i otworzy
   się jej okno: można zmienić obrażenia, typ, cechy, premie, reakcje, nazwę i obrazek.
 - Pięści zastępują wiersz „Atak bez broni” i są też w Ekwipunku. Zawsze są pod ręką. Po usunięciu wraca wiersz
@@ -417,7 +424,7 @@ Sprawdźcie, czy wszystkie napisy da się wygodnie przeczytać, w jasnym i w cie
   nie atuty do ataków bez broni (np. Pięściarz) i nie ma kary za drugą broń.
 - Przy ataku bez broni widać teraz pulę kości.
 
-### Przeładowanie i zacięcie broni (jeszcze nie sprawdzone w Foundry)
+### Przeładowanie i zacięcie broni (sprawdzone automatem)
 - Broń dystansowa ma w oknie broni pole **Przeładowanie (akcje)**: ile akcji trwa ładowanie (muszkiet, kusza, łuk
   długi 2; łuk krótki i proca 1). Broń z kompendium ma je wpisane. **Broń dodaną wcześniej do postaci trzeba
   przeciągnąć z kompendium jeszcze raz albo wpisać liczbę ręcznie.**
@@ -558,7 +565,7 @@ zgadzają się z tym, jak gracie przy stole.
 - [ ] Obrona warunkowa i właściwość ataku pojawiają się w oknie jako pozycje do zaznaczenia. Zaznaczone są
       wypisane na karcie czatu w linii „Warunki”.
 
-- [ ] Przyciski A i R w ramce Ataki (nowe, jeszcze nie sprawdzone w Foundry): przy mieczu i bez broni A zmniejsza Akcje
+- [ ] Przyciski A i R w ramce Ataki (nowe): przy mieczu i bez broni A zmniejsza Akcje
       o 1, R zmniejsza Reakcje o 1, a tytuł okna i karty po R to „Atak Okazyjny”. Zamknięcie okna niczego nie zabiera.
 - [ ] Pięści: kliknijcie „Atak bez broni”, ustawcie 2 obrażenia Fizyczne i cechę Sieczna. Tabela i karta ataku w czacie
       pokazują nowe wartości, a w oknie ataku nie ma pozycji „Druga broń”. Reakcja wpisana w Pięściach jest na liście reakcji.
@@ -583,7 +590,7 @@ zgadzają się z tym, jak gracie przy stole.
 Jeśli pojawił się czerwony komunikat albo coś się nie otwiera, naciśnijcie F12, wybierzcie zakładkę „Console”
 i zróbcie zrzut czerwonych linii.
 
-## Kreator postaci (po wersji 0.5.0, jeszcze nie sprawdzony w Foundry)
+## Kreator postaci (wersja 0.6.0, sprawdzony automatem)
 
 Przycisk „Kreator postaci” jest na zakładkach Postać i Doświadczenie. Okno prowadzi przez plemię, stan, archetyp i typ,
 atuty oraz atrybuty i umiejętności. Z boku cały czas widać, skąd postać ma PD, na co je wydała i ile zostało. Cechy
@@ -601,7 +608,7 @@ zamknąć i wrócić do niego później.
 
 ## Plan
 
-- **Teraz:** testy wersji 0.5.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
+- **Teraz:** testy wersji 0.6.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
   z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
 - **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
 - **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.
