@@ -4,10 +4,10 @@ import { ATRYBUTY } from "../module/config.mjs";
 import { zrodlaTestu, zrodlaZeStanow, sumaPuli, zakresyTestu } from "../module/rules/pule.mjs";
 import { ocenTest, policzSukcesy } from "../module/rules/wynik.mjs";
 import { rozstrzygnijAtak, progObrony, rozstrzygnijSpor, sasiedniePola, zaskoczonyWObronie } from "../module/rules/starcie.mjs";
-import { policzObrazenia, penetracjaBroni, zastosujObrazenia, stanyZBroni, wylecz } from "../module/rules/obrazenia.mjs";
+import { policzObrazenia, penetracjaBroni, zastosujObrazenia, rozdzielZatrucie, stanyZBroni, wylecz } from "../module/rules/obrazenia.mjs";
 import { policzPochodne, policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { UMIEJETNOSCI } from "../module/config.mjs";
-import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY, kosciInicjatywy, losRemisu, porownajInicjatywe } from "../module/rules/inicjatywa.mjs";
+import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY, kosciInicjatywy, losRemisu, porownajInicjatywe, czyZaskoczony } from "../module/rules/inicjatywa.mjs";
 
 /** Minimalny `system` postaci, jak z DataModelu. */
 function postac(atr = {}) {
@@ -515,4 +515,42 @@ test("druga broń, dystans, Uniwersalna i Krótka", () => {
   assert.deepEqual(zamianyUmiejetnosci("bronLekka", ["krotka"], p),
     [{ zamiana: "walkaWrecz", etykieta: "EL.Walka.krotkaWrecz", wartosc: 1 }]);
   assert.deepEqual(zamianyUmiejetnosci("walkaWrecz", ["krotka"], p), []);
+});
+
+test("Obrona i Odskok: nazwane bonusy i atrybuty obok moda i atutów", () => {
+  const s = postac({ sila: 2, zrecznosc: 3, intuicja: 2, wola: 4 });
+  s.obrona = { mod: 1, atrybuty: ["wola"], bonusy: [{ nazwa: "Tarcza duchów", wartosc: 2 }, { nazwa: "Klątwa", wartosc: -1 }] };
+  s.odskok = { mod: 1, atrybuty: ["intuicja", ""], bonusy: [{ nazwa: "Lekkie buty", wartosc: 2 }] };
+  const atuty = [{ rodzaj: "statystyka", cel: "obrona", wartosc: 1 }, { rodzaj: "statystyka", cel: "odskok", wartosc: 1 }];
+  policzPochodne(s, { pancerze: [{ obrona: 2 }], atuty });
+  assert.equal(s.obrona.wartosc, 3 + 2 + 2 + 1 + 4 + 2 - 1 + 1);
+  assert.equal(s.zwinnosc.wartosc, 5);
+  assert.equal(s.odskok.wartosc, 5 + 1 + 2 + 2 + 1);
+});
+
+test("Zatrucie ponad limit: licznik staje na limicie, nadmiar to Fizyczne 1 za 1", () => {
+  const zadaj = (wynik, wartosc, max = 4) => {
+    const l = rozdzielZatrucie([{ typDocelowy: "zatrucie", wynik }], { wartosc, max });
+    const { fizyczne, zatrucie } = zastosujObrazenia({ fizyczne: 0, obuchowe: 0, zatrucie: wartosc }, l);
+    return [zatrucie, fizyczne];
+  };
+  assert.deepEqual(zadaj(2, 1), [3, 0]);
+  assert.deepEqual(zadaj(3, 1), [4, 0]);
+  assert.deepEqual(zadaj(3, 3), [4, 2]);
+  assert.deepEqual(zadaj(1, 4), [4, 1]);
+  // Limit spadł poniżej licznika: licznik zostaje, liczą się tylko nowe punkty.
+  assert.deepEqual(zadaj(1, 6), [6, 1]);
+  // Kilka porcji naraz i inne typy bez zmian.
+  const l = rozdzielZatrucie([{ typDocelowy: "zatrucie", wynik: 3 }, { typDocelowy: "obuchowe", wynik: 2 }, { typDocelowy: "zatrucie", wynik: 2 }], { wartosc: 0, max: 4 });
+  assert.deepEqual(l.map(o => [o.typDocelowy, o.wynik]), [["zatrucie", 3], ["obuchowe", 2], ["zatrucie", 1], ["fizyczne", 1]]);
+});
+
+test("Zaskoczenie na starcie: zasada domowa obejmuje wszystkich, Tura Zaskoczenia tylko nieprzygotowanych", () => {
+  assert.equal(czyZaskoczony({}), false);
+  assert.equal(czyZaskoczony({ domowa: true, runda: 3 }), true);
+  assert.equal(czyZaskoczony({ turaZaskoczenia: true }), false);
+  assert.equal(czyZaskoczony({ turaZaskoczenia: true, nieprzygotowany: true, runda: 0 }), true);
+  assert.equal(czyZaskoczony({ turaZaskoczenia: true, nieprzygotowany: true, runda: 1 }), true);
+  assert.equal(czyZaskoczony({ turaZaskoczenia: true, nieprzygotowany: true, runda: 2 }), false);
+  assert.equal(czyZaskoczony({ nieprzygotowany: true, runda: 1 }), false);
 });

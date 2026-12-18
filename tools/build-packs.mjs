@@ -16,7 +16,7 @@ import { markdown, podzielPoziomy } from "./markdown.mjs";
 import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -72,7 +72,7 @@ const POLA = {
     rodzaje: lista(RODZAJE_BRONI), progStanu: liczba, poziomStanu: liczba, penetracjaMod: liczba, nadwyzkaPenetracji: liczba, zasieg: tekst, amunicja: liczba, przeladowanie: liczba, progZaciecia: liczba, modStaly: liczba,
     reakcje: tekst, cena: tekst, ciezar: liczba, improwizowana: { typ: "tak/nie" }
   },
-  pancerz: { obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
+  pancerz: { kategoria: { ...wybor(KATEGORIE_PANCERZA), pusty: true }, obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst },
   cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, wymagania: tekst, efekty: { typ: "efekty" } },

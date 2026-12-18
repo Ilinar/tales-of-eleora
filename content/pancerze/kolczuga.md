@@ -2,6 +2,7 @@
 typ: "pancerz"
 nazwa: "Kolczuga"
 img: "icons/equipment/chest/breastplate-banded-blue.webp"
+kategoria: "sredni"
 obrona: 2
 pancerz: 2
 odpornosc: 0

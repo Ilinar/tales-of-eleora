@@ -80,7 +80,7 @@ Działanie rodzajów broni (opcjonalnie, domyślnie jak w zasadach):
 - `nadwyzkaPenetracji`: ile obrażeń dodaje każdy punkt przebicia ponad Pancerz celu (domyślnie 0, czyli nic).
 
 ### Pancerz i tarcza
-Pancerz: `obrona`, `pancerz`, `odpornosc`, `ciezar`, `cena`. Tarcza: `zaslona`, `parowanie`, `ciezar`, `cena`.
+Pancerz: `kategoria` (typ pancerza: `lekki`, `sredni`, `ciezki`), `obrona`, `pancerz`, `odpornosc`, `ciezar`, `cena`. Tarcza: `zaslona`, `parowanie`, `ciezar`, `cena`.
 
 ### Przedmiot
 `miejsce` (podreczny, schowek, ubior, ozdoba), `ilosc`, `splendor`, `ciezar`, `cena`.

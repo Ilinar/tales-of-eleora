@@ -226,10 +226,11 @@ Wycinek etapu 1 do pierwszych testów przy stole, oparty na karcie z Roll20.
 - Rzut: suma (Intuicja)k6 + bonus, bez części dziesiętnych. Remisy rozstrzyga sortowanie w trackerze: Intuicja,
   Zręczność, los (stały pseudolosowy skrót z id uczestnika). Logika jest w `module/rules/inicjatywa.mjs` i ma testy.
 - Ustawienie świata „Tryb Inicjatywy” przywraca wariant z Roll20 (części dziesiętne Intuicja/10 + Zręczność/100).
-- Od startu walki każdy uczestnik jest Zaskoczony do początku swojej pierwszej tury. Stan ma flagę `auto`,
+- Zasada domowa (ustawienie `zaskoczenieNaStart`, domyślnie wyłączone, decyzja użytkownika): od startu walki każdy
+  uczestnik jest Zaskoczony do początku swojej pierwszej tury. Stan ma flagę `auto`,
   więc walka zdejmuje tylko te Zaskoczenia, które sama nałożyła.
 - Tura Zaskoczenia: flaga walki i znacznik „nieprzygotowany” przy uczestniku (MG, w trackerze). W rundzie 1
-  przygotowani mają 1 Akcję i 1 Reakcję, nieprzygotowani 0/0 i pozostają Zaskoczeni.
+  przygotowani mają 1 Akcję i 1 Reakcję, nieprzygotowani 0/0 i są Zaskoczeni, niezależnie od zasady domowej.
 
 ## Dokończenie etapu 1 (zbudowane 2026-12-16)
 

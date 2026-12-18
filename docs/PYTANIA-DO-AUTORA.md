@@ -40,8 +40,9 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    liczy pierwszy cel. Czy tak? Odsłonięcie zużywa „pierwszy atak dowolnej postaci”: w systemie znika, gdy cel
    obroni się przed atakiem, który z niego skorzystał.
 10. **Zaskoczenie na początku walki**: „Jeśli postać nie wykonała jeszcze w tej walce żadnej Tury, jest traktowana,
-    jakby była Zaskoczona”. Czy dotyczy to każdej walki, czy tylko walki z Turą Zaskoczenia? W systemie na razie każdej:
-    wszyscy są Zaskoczeni do swojej pierwszej tury. Ma to zostać zasadą domową do włączenia (decyzja użytkownika).
+    jakby była Zaskoczona”. Czy dotyczy to każdej walki, czy tylko walki z Turą Zaskoczenia? W systemie domyślnie tylko
+    z Turą Zaskoczenia: Zaskoczeni są nieprzygotowani. Zaskoczenie wszystkich do ich pierwszej tury to zasada domowa,
+    którą MG włącza w ustawieniach.
 11. **Pancerz pod innym pancerzem**: Przeszywanica i Żupan Bojowy mają w tabeli premie z plusem, które działają pod innym
     pancerzem, ale ich Odporność 1 jest bez plusa. Czy ta Odporność też się wtedy liczy? Przyjęte: tak.
 

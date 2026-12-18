@@ -208,6 +208,10 @@
       <div class="stat duzy"><label>{{localize "EL.Obrona.nazwa"}}</label><span class="wyliczone">{{s.obrona.wartosc}}</span>
         <input class="mod" type="number" name="system.obrona.mod" value="{{s.obrona.mod}}" data-tooltip="EL.Arkusz.mod">
         <button type="button" data-action="akcja" data-akcja="rzutObrony" data-reakcja="obrona" data-tooltip="EL.Obrona.rzut"><i class="fa-solid fa-dice-d6"></i></button></div>
+      <details data-id="obrona"><summary>{{localize "EL.Szczegoly"}}</summary>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.obrona.bonusy" lista=s.obrona.bonusy}}
+        {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.obrona.atrybuty" lista=s.obrona.atrybuty opcje=opcjeAtrybutow}}
+      </details>
       <div class="stat"><label>{{localize "EL.Zaslona.nazwa"}}</label>
         <input type="checkbox" name="system.zaslona.uzyta" {{checked s.zaslona.uzyta}} data-tooltip="EL.Zaslona.uzyta">
         <span class="wyliczone">{{s.zaslona.wartosc}}</span>
@@ -237,6 +241,10 @@
       <div class="stat"><label>{{localize "EL.Odskok.nazwa"}}</label><span class="wyliczone">{{s.odskok.wartosc}}</span>
         <input class="mod" type="number" name="system.odskok.mod" value="{{s.odskok.mod}}" data-tooltip="EL.Arkusz.mod">
         <button type="button" data-action="testStatystyki" data-klucz="odskok" data-tooltip="EL.Odskok.opis"><i class="fa-solid fa-dice-d6"></i></button></div>
+      <details data-id="odskok"><summary>{{localize "EL.Szczegoly"}}</summary>
+        {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.odskok.bonusy" lista=s.odskok.bonusy}}
+        {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.odskok.atrybuty" lista=s.odskok.atrybuty opcje=opcjeAtrybutow}}
+      </details>
       <details data-id="obrona-ustawienia"><summary>{{localize "EL.Obrona.ustawienia"}}</summary>
         <h4>{{localize "EL.Obrona.warunkowe"}}</h4>
         <p class="wskazowka">{{localize "EL.Obrona.warunkoweOpis"}}</p>

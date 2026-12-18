@@ -47,6 +47,7 @@
 
     {{#if typ_pancerz}}
     <div class="siatka-pol">
+      <label>{{localize "EL.Pancerz.kategoria"}} <select name="system.kategoria">{{selectOptions opcjePancerza selected=s.kategoria}}</select></label>
       <label>{{localize "EL.Obrona.nazwa"}} <input type="number" name="system.obrona" value="{{s.obrona}}"></label>
       <label>{{localize "EL.Pancerz.nazwa"}} <input type="number" name="system.pancerz" value="{{s.pancerz}}"></label>
       <label>{{localize "EL.Odpornosc"}} <input type="number" name="system.odpornosc" value="{{s.odpornosc}}"></label>

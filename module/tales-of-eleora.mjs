@@ -66,6 +66,10 @@ Hooks.once("init", () => {
     choices: { podrecznik: "EL.Ustawienia.inicjatywaPodrecznik", roll20: "EL.Ustawienia.inicjatywaRoll20" },
     onChange: tryb => { ustawInicjatywe(tryb); game.combats?.forEach(c => c.setupTurns()); ui.combat?.render(); }
   });
+  game.settings.register(SYSTEM_ID, "zaskoczenieNaStart", {
+    name: "EL.Ustawienia.zaskoczenieNaStart", hint: "EL.Ustawienia.zaskoczenieNaStartOpis",
+    scope: "world", config: true, type: Boolean, default: false
+  });
   game.settings.register(SYSTEM_ID, "krytycznySukces", {
     name: "EL.Ustawienia.krytycznySukces", hint: "EL.Ustawienia.krytycznySukcesOpis",
     scope: "world", config: true, type: Boolean, default: true

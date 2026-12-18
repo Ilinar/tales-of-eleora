@@ -66,6 +66,7 @@ export class PancerzData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       ...ekwipunek(),
+      kategoria: tekst(),                       // lekki | sredni | ciezki (config.KATEGORIE_PANCERZA), „” = nie podano
       obrona: liczba(0), pancerz: liczba(0), odpornosc: liczba(0),
       zalozony: new f.BooleanField({ initial: true })
     };

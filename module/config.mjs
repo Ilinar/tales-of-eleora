@@ -219,6 +219,13 @@ export const MIEJSCA_PRZEDMIOTU = {
   ozdoba:    "EL.Przedmiot.ozdoba"
 };
 
+/** Typ pancerza z tabeli w podręczniku. Sama informacja; mogą się do niej odwoływać atuty. */
+export const KATEGORIE_PANCERZA = {
+  lekki:  "EL.Pancerz.lekki",
+  sredni: "EL.Pancerz.sredni",
+  ciezki: "EL.Pancerz.ciezki"
+};
+
 /** Limity ekonomii akcji. */
 export const AKCJE_NA_TURE = 2;
 export const REAKCJE_NA_TURE = 1;

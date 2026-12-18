@@ -64,6 +64,27 @@ export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pa
 }
 
 /**
+ * Zatrucie ponad limit: licznik staje na limicie, a każdy kolejny punkt to 1 nieuniknione obrażenie Fizyczne.
+ * Licznik, który już jest ponad limitem (np. limit spadł), zostaje bez zmian i sam niczego nie zadaje.
+ * @param {{typDocelowy:string, wynik:number}[]} obrazenia
+ * @param {{wartosc:number, max:number}} licznik  stan licznika przed obrażeniami i jego limit
+ * @returns {object[]} nowa lista; nadmiar ma `nadmiarZatrucia: true`
+ */
+export function rozdzielZatrucie(obrazenia, { wartosc = 0, max = 0 }) {
+  let teraz = Number(wartosc) || 0;
+  const wynik = [];
+  for (const o of obrazenia) {
+    if (o.typDocelowy !== "zatrucie" || !(o.wynik > 0)) { wynik.push(o); continue; }
+    const doLicznika = Math.min(o.wynik, Math.max(0, max - teraz));
+    teraz += doLicznika;
+    if (doLicznika) wynik.push({ ...o, wynik: doLicznika });
+    const nadmiar = o.wynik - doLicznika;
+    if (nadmiar) wynik.push({ typ: "fizyczne", typDocelowy: "fizyczne", wynik: nadmiar, nadmiarZatrucia: true });
+  }
+  return wynik;
+}
+
+/**
  * Zastosuj listę obrażeń do stanu postaci.
  * @param {{fizyczne:number, obuchowe:number, zatrucie:number}} stan
  * @param {{typDocelowy:string, wynik:number}[]} obrazenia

@@ -1,7 +1,7 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA
 } from "../config.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
 
@@ -58,6 +58,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeTypowZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(TYPY_OBRAZEN) },
       opcjeRodzajow: opcje(RODZAJE_BRONI, v => v.etykieta),
       opcjeKategorii: { lekka: game.i18n.localize("EL.Bron.lekka"), ciezka: game.i18n.localize("EL.Bron.ciezka"), dystansowa: game.i18n.localize("EL.Bron.dystansowa") },
+      opcjePancerza: { "": game.i18n.localize("EL.Brak"), ...opcje(KATEGORIE_PANCERZA) },
       opcjeCech: opcje(RODZAJE_CECH),
       opcjeEfektow: Object.fromEntries(Object.keys(EFEKTY_ATUTOW).map(k => [k, game.i18n.localize(`EL.Atut.rodzaj.${k}`)])),
       opcjeAtakuEfektu: Object.fromEntries(["", ...WARUNKI_ATAKU].map(k => [k, game.i18n.localize(`EL.Atut.atak.${k || "kazdy"}`)])),

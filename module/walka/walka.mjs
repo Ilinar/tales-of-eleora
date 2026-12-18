@@ -5,12 +5,14 @@
  *
  * Inicjatywa i Zaskoczenie (podręcznik, „Walka / Rozpoczęcie Walki”):
  * - kolejność: wyższy wynik, potem Intuicja, Zręczność, los (w trybie „roll20” sortowanie domyślne Foundry);
- * - kto nie wykonał jeszcze w walce żadnej Tury, jest Zaskoczony (stan nakładany przy starcie, zdejmowany w jego turze);
- * - Tura Zaskoczenia (flaga walki, runda 1): przygotowani mają 1 Akcję i 1 Reakcję, nieprzygotowani nic nie robią.
+ * - zasada domowa (ustawienie „zaskoczenieNaStart”, domyślnie wyłączone): kto nie wykonał jeszcze w walce żadnej Tury,
+ *   jest Zaskoczony (stan nakładany przy starcie, zdejmowany w jego turze);
+ * - Tura Zaskoczenia (flaga walki, runda 1): przygotowani mają 1 Akcję i 1 Reakcję, nieprzygotowani nic nie robią
+ *   i są Zaskoczeni do swojej następnej tury, niezależnie od zasady domowej.
  */
 import { SYSTEM_ID } from "../config.mjs";
 import { policzObrazenia } from "../rules/obrazenia.mjs";
-import { porownajInicjatywe, losRemisu } from "../rules/inicjatywa.mjs";
+import { porownajInicjatywe, losRemisu, czyZaskoczony } from "../rules/inicjatywa.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { bezCelu } from "../rules/celowanie.mjs";
 
@@ -26,6 +28,27 @@ function doPorownania(c) {
 /** Uczestnik nieprzygotowany na Turę Zaskoczenia (znacznik MG w trackerze). */
 const nieprzygotowany = c => !!c.getFlag(SYSTEM_ID, "nieprzygotowany");
 
+/** Czy walka nakłada teraz uczestnikowi Zaskoczenie. `domowa` domyślnie z ustawienia świata. */
+function zaskakuje(c, domowa = game.settings.get(SYSTEM_ID, "zaskoczenieNaStart")) {
+  const walka = c.parent;
+  return czyZaskoczony({
+    domowa, turaZaskoczenia: walka.getFlag(SYSTEM_ID, "turaZaskoczenia"), nieprzygotowany: nieprzygotowany(c), runda: walka.round
+  });
+}
+
+/**
+ * MG zmienił Turę Zaskoczenia (wszyscy uczestnicy) albo znacznik „nieprzygotowany” (jeden) już w rundzie 1.
+ * Zasada domowa zostawia Zaskoczenie tylko tym, którzy nie zaczęli jeszcze swojej pierwszej tury.
+ */
+async function odswiezZaskoczenie(walka, uczestnicy = walka.combatants) {
+  if (!walka.started) return;
+  for (const c of uczestnicy) {
+    const domowa = game.settings.get(SYSTEM_ID, "zaskoczenieNaStart") && walka.turns.indexOf(c) > walka.turn;
+    if (zaskakuje(c, false)) await c.actor?.zaskoczPrzedTura?.();
+    else if (!zaskakuje(c, domowa)) await c.actor?.zdejmijAutoZaskoczenie?.();
+  }
+}
+
 export class EleoraCombat extends Combat {
   /** Foundry woła to bez `this` (sort(this._sortCombatants)), więc tylko argumenty. */
   _sortCombatants(a, b) {
@@ -33,10 +56,10 @@ export class EleoraCombat extends Combat {
     return porownajInicjatywe(doPorownania(a), doPorownania(b));
   }
 
-  /** Przed startem: wszyscy uczestnicy są Zaskoczeni, dopóki nie zaczną swojej pierwszej Tury. */
+  /** Przed startem: Zaskoczenie do pierwszej Tury (wszyscy albo tylko nieprzygotowani, rules/inicjatywa.czyZaskoczony). */
   async startCombat() {
     if (game.user.isGM) {
-      for (const c of this.combatants) await c.actor?.zaskoczPrzedTura?.();
+      for (const c of this.combatants) if (zaskakuje(c)) await c.actor?.zaskoczPrzedTura?.();
     }
     return super.startCombat();
   }
@@ -70,13 +93,13 @@ export class EleoraCombat extends Combat {
 
 /**
  * Hooki walki (tylko aktywny MG zmienia stany):
- * - uczestnik dodany do trwającej walki jest Zaskoczony do swojej pierwszej Tury;
+ * - uczestnik dodany do trwającej walki jest Zaskoczony do swojej pierwszej Tury (zasada domowa);
  * - usunięcie uczestnika albo całej walki zdejmuje Zaskoczenie nałożone przez walkę;
  * - koniec walki czyści listy celów Celowania, usunięcie żetonu zdejmuje go z tych list.
  */
 export function zarejestrujHookiWalki() {
   Hooks.on("createCombatant", c => {
-    if (game.user.isActiveGM && c.parent?.started) c.actor?.zaskoczPrzedTura?.();
+    if (game.user.isActiveGM && c.parent?.started && zaskakuje(c)) c.actor?.zaskoczPrzedTura?.();
   });
   Hooks.on("deleteCombatant", c => {
     if (game.user.isActiveGM) c.actor?.zdejmijAutoZaskoczenie?.();
@@ -168,7 +191,7 @@ export function licznikiWTrackerze(app, html) {
     root.querySelector(".eleora-zaskoczenie[data-cel='walka']")?.remove();
     const b = przycisk({
       ikona: "fa-bolt", tooltip: "EL.Walka.turaZaskoczeniaOpis", aktywny: flagaTury,
-      akcja: () => walka.setFlag(SYSTEM_ID, "turaZaskoczenia", !flagaTury)
+      akcja: async () => { await walka.setFlag(SYSTEM_ID, "turaZaskoczenia", !flagaTury); await odswiezZaskoczenie(walka); }
     });
     b.dataset.cel = "walka";
     root.querySelector(".encounter-controls .control-buttons.left")?.append(b);
@@ -192,7 +215,7 @@ export function licznikiWTrackerze(app, html) {
       const np = nieprzygotowany(c);
       const b = przycisk({
         ikona: "fa-user-clock", tooltip: "EL.Walka.nieprzygotowanyOpis", aktywny: np,
-        akcja: () => c.setFlag(SYSTEM_ID, "nieprzygotowany", !np)
+        akcja: async () => { await c.setFlag(SYSTEM_ID, "nieprzygotowany", !np); await odswiezZaskoczenie(walka, [c]); }
       });
       (li.querySelector(".combatant-controls") ?? li.querySelector(".token-name") ?? li).prepend(b);
     }

@@ -317,6 +317,36 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     }
   }
 
+  /** Zmiany pola Zatrucia zapisują się po kolei: strzałki w polu wysyłają je szybciej, niż odpowiada serwer. */
+  #zapisZatrucia = Promise.resolve();
+
+  /** Pole Zatrucia zapisuje się osobno (#zmienZatrucie), reszta formularza zwyczajnie. */
+  async _processSubmitData(event, form, submitData, options) {
+    const wpisane = submitData.system?.zatrucie?.wartosc;
+    if (wpisane === undefined) return super._processSubmitData(event, form, submitData, options);
+    delete submitData.system.zatrucie.wartosc;
+    if (event?.target?.name !== "system.zatrucie.wartosc") return super._processSubmitData(event, form, submitData, options);
+    const { wartosc, max } = this.document.system.zatrucie;
+    // Od razu pokaż licznik po zmianie, żeby następny krok w górę był znów jednym punktem ponad limit.
+    event.target.value = Math.min(wpisane, Math.max(wartosc, max));
+    const zapis = this.#zapisZatrucia.then(() => this.#zmienZatrucie(wpisane));
+    this.#zapisZatrucia = zapis.catch(() => {});
+    await zapis;
+    return {};
+  }
+
+  /**
+   * Zatrucie wpisane na karcie. Ponad limit (np. po wypiciu mikstury) przybyłe punkty idą przez zadajObrazenia,
+   * które nadmiar zamienia w obrażenia Fizyczne.
+   */
+  async #zmienZatrucie(wpisane) {
+    const { wartosc, max } = this.document.system.zatrucie;
+    if (wpisane > max && wpisane > wartosc) {
+      return this.document.zadajObrazenia([{ typ: "zatrucie", typDocelowy: "zatrucie", wynik: wpisane - wartosc }]);
+    }
+    return this.document.update({ "system.zatrucie.wartosc": wpisane });
+  }
+
   /* ---------- Akcje ---------- */
 
   static #zakladka(ev, el) {

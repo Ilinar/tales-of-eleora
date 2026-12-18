@@ -1,6 +1,6 @@
 /** Dokument aktora: stany z poziomami, pasek Zdrowia, liczniki akcji, obrażenia. */
 import { SYSTEM_ID, STANY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
-import { zastosujObrazenia, wylecz } from "../rules/obrazenia.mjs";
+import { zastosujObrazenia, rozdzielZatrucie, wylecz } from "../rules/obrazenia.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { byloFizyczne, najnizszeZdrowie } from "../rules/rany.mjs";
 import { utworzKarteRany } from "../czat/rana.mjs";
@@ -8,10 +8,16 @@ import { dodajCelowanie, znajdzWpis } from "../rules/celowanie.mjs";
 
 export class EleoraActor extends Actor {
 
-  /** Nowi BN-i i bestie: żetony niepowiązane i numerowane („Wilk (1)”, „Wilk (2)”), chyba że dane mówią inaczej. */
+  /**
+   * Żetony nowych aktorów, chyba że dane mówią inaczej. Postać gracza: żeton połączony z kartą (inaczej walka zmienia
+   * stany i Zdrowie kopii na scenie, a karta ich nie pokazuje). BN-i i bestie: niepowiązane i numerowane („Wilk (1)”).
+   */
   async _preCreate(data, options, user) {
     if ((await super._preCreate(data, options, user)) === false) return false;
-    if (this.type === "postac") return;
+    if (this.type === "postac") {
+      if (data.prototypeToken?.actorLink === undefined) this.updateSource({ "prototypeToken.actorLink": true });
+      return;
+    }
     const zmiany = {};
     if (data.prototypeToken?.appendNumber === undefined) zmiany["prototypeToken.appendNumber"] = true;
     if (data.prototypeToken?.actorLink === undefined) zmiany["prototypeToken.actorLink"] = false;
@@ -46,9 +52,10 @@ export class EleoraActor extends Actor {
 
   /**
    * Ustaw poziom stanu. 0 usuwa efekt. Poziom jest ograniczony limitem stanu.
+   * `odnow`: stan nałożono ponownie, więc Krwawienie liczy tury od nowa także na najwyższym poziomie.
    * @returns {Promise<number>} nowy poziom
    */
-  async ustawStan(id, poziom, { auto = false } = {}) {
+  async ustawStan(id, poziom, { auto = false, odnow = false } = {}) {
     const def = STANY[id];
     if (!def) return 0;
     const p = Math.max(0, Math.min(def.max, Math.floor(poziom)));
@@ -61,7 +68,7 @@ export class EleoraActor extends Actor {
     // Stan nałożony automatycznie przez walkę (np. Zaskoczenie przed pierwszą turą) walka też sama zdejmie.
     if (auto && !efekt) flagi[`flags.${SYSTEM_ID}.auto`] = true;
     // Krwawienie trwa 3 tury od ostatniego nałożenia.
-    if (id === "krwawienie" && p > (this.stany[id] ?? 0)) flagi[`flags.${SYSTEM_ID}.tury`] = 3;
+    if (id === "krwawienie" && (odnow || p > (this.stany[id] ?? 0))) flagi[`flags.${SYSTEM_ID}.tury`] = 3;
     if (efekt) {
       await efekt.update({ ...flagi, name: this.#nazwaStanu(id, p) });
     } else {
@@ -84,13 +91,13 @@ export class EleoraActor extends Actor {
 
   /** Zdejmij Zaskoczenie, jeśli nałożyła je walka (ręczne zostaje). */
   async zdejmijAutoZaskoczenie() {
-    const efekt = this.efektStanu("zaskoczenie");
-    if (efekt?.getFlag(SYSTEM_ID, "auto")) await efekt.delete();
+    const ids = this.effects.filter(e => e.statuses.has("zaskoczenie") && e.getFlag(SYSTEM_ID, "auto")).map(e => e.id);
+    if (ids.length) await this.deleteEmbeddedDocuments("ActiveEffect", ids);
   }
 
   /** Zmień poziom stanu o `zmiana` (np. +1 z HUD, −1 prawym klikiem). */
   async zmienStan(id, zmiana) {
-    return this.ustawStan(id, (this.stany[id] ?? 0) + zmiana);
+    return this.ustawStan(id, (this.stany[id] ?? 0) + zmiana, { odnow: zmiana > 0 });
   }
 
   #nazwaStanu(id, poziom) {
@@ -130,14 +137,15 @@ export class EleoraActor extends Actor {
 
   /**
    * Zadaj obrażenia (lista z rules/obrazenia.policzObrazenia). Fizyczne/Obuchowe → liczniki, Zatrucie → tor,
-   * Krwawienie/Podpalenie → poziomy stanów. Przy Zdrowiu ≤ 0 nakłada Nieprzytomność, a jeśli były Fizyczne,
-   * postać zaczyna umierać (rules/rany.mjs).
+   * Krwawienie/Podpalenie → poziomy stanów. Zatrucie ponad limit zamienia się w Fizyczne.
+   * Przy Zdrowiu ≤ 0 nakłada Nieprzytomność, a jeśli były Fizyczne, postać zaczyna umierać (rules/rany.mjs).
    * @param {{typDocelowy:string, wynik:number}[]} obrazenia
    * @param {{stany?:string[], zrodlo?:string, miejsce?:number}} [opcje]  dodatkowe stany (np. z broni),
    *        miejsce = wynik k6 trafionej części ciała z karty ataku (do tabeli ran)
    */
   async zadajObrazenia(obrazenia, { stany = [], zrodlo = "", miejsce = null } = {}) {
     const z = this.system.zdrowie;
+    obrazenia = rozdzielZatrucie(obrazenia, this.system.zatrucie);
     const w = zastosujObrazenia({ fizyczne: z.fizyczne, obuchowe: z.obuchowe, zatrucie: this.system.zatrucie.wartosc }, obrazenia);
     await this.update({
       "system.zdrowie.fizyczne": w.fizyczne,
@@ -148,7 +156,7 @@ export class EleoraActor extends Actor {
     for (const id of stany) await this.zmienStan(id, 1);
 
     const opis = obrazenia.filter(o => o.wynik > 0)
-      .map(o => `${o.wynik} ${game.i18n.localize(`EL.Obrazenia.${o.typDocelowy}`)}`).join(", ");
+      .map(o => `${o.wynik} ${game.i18n.localize(`EL.Obrazenia.${o.typDocelowy}`)}${o.nadmiarZatrucia ? ` (${game.i18n.localize("EL.Zatrucie.nadmiar")})` : ""}`).join(", ");
     let tekst = game.i18n.format("EL.Czat.otrzymal", { nazwa: this.name, opis: opis || "0" });
     if (zrodlo) tekst += ` (${zrodlo})`;
     const zdrowie = this.system.zdrowie.value;

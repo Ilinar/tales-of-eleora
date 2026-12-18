@@ -56,8 +56,9 @@ export function policzPochodne(s, p = {}) {
   s.pancerz.wartosc = pancerze.reduce((a, x) => a + n(x.pancerz), 0) + n(s.pancerz.mod) + za("pancerz");
   s.odpornosc.wartosc = pancerze.reduce((a, x) => a + n(x.odpornosc), 0) + n(s.odpornosc.mod) + za("odpornosc");
 
-  // Obrona = Zręczność + Intuicja + Obrona pancerzy + mod.
-  s.obrona.wartosc = pule.zrecznosc + pule.intuicja + pancerze.reduce((a, x) => a + n(x.obrona), 0) + n(s.obrona.mod) + za("obrona");
+  // Obrona = Zręczność + Intuicja + Obrona pancerzy + bonusy + atrybuty + mod.
+  s.obrona.wartosc = pule.zrecznosc + pule.intuicja + pancerze.reduce((a, x) => a + n(x.obrona), 0)
+    + suma(s.obrona.bonusy) + zAtrybutow(s.obrona.atrybuty) + n(s.obrona.mod) + za("obrona");
 
   // Zasłona i Parowanie: podstawa (1) + tarcze + bonusy + atrybuty + mod.
   s.zaslona.wartosc = n(s.zaslona.podstawa) + tarcze.reduce((a, x) => a + n(x.zaslona), 0)
@@ -83,13 +84,15 @@ export function policzPochodne(s, p = {}) {
   // Splendor: bazowy + ubiór i ozdoby.
   s.splendor.wartosc = n(s.splendor.bazowy) + n(p.splendor);
 
-  // Hart = Intelekt + Wola + Splendor; Zwinność = Siła + Zręczność; Odskok = Zwinność (wzory z Roll20).
+  // Hart = Intelekt + Wola + Splendor; Zwinność = Siła + Zręczność; Odskok = Zwinność (wzory z Roll20),
+  // do każdej dochodzą bonusy, atrybuty i mod.
   s.hart ??= {}; s.zwinnosc ??= {}; s.odskok ??= {};
   s.hart.wartosc = pule.intelekt + pule.wola + s.splendor.wartosc + n(s.hart.mod)
     + zAtrybutow(s.hart.atrybuty) + suma(s.hart.bonusy) + za("hart");
   s.zwinnosc.wartosc = pule.sila + pule.zrecznosc + n(s.zwinnosc.mod)
     + zAtrybutow(s.zwinnosc.atrybuty) + suma(s.zwinnosc.bonusy) + za("zwinnosc");
-  s.odskok.wartosc = s.zwinnosc.wartosc + n(s.odskok.mod) + za("odskok");
+  s.odskok.wartosc = s.zwinnosc.wartosc + n(s.odskok.mod)
+    + zAtrybutow(s.odskok.atrybuty) + suma(s.odskok.bonusy) + za("odskok");
 
   // Magia (Moc, Koncentracja) i Poziom Alchemii.
   policzMagie(s);

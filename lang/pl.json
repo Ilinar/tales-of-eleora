@@ -376,7 +376,8 @@
     },
     "Zatrucie": {
       "nazwa": "Zatrucie",
-      "bonusy": "Bonusy do Wytrzymałości"
+      "bonusy": "Bonusy do Wytrzymałości",
+      "nadmiar": "Zatrucie ponad limit"
     },
     "Ruch": {
       "nazwa": "Prędkość",
@@ -496,6 +497,8 @@
     "Pancerz": {
       "nazwa": "Pancerz",
       "lista": "Pancerze",
+      "kategoria": "Typ pancerza",
+      "lekki": "Lekki", "sredni": "Średni", "ciezki": "Ciężki",
       "zalozony": "Założony"
     },
     "Tarcza": {
@@ -739,6 +742,8 @@
       "trybInicjatywyOpis": "Oba tryby: (Intuicja)k6 + bonus. Podręcznik: wynik bez części dziesiętnych, remis rozstrzyga w trackerze Intuicja, potem Zręczność, potem los. Roll20: remisy przez części dziesiętne wyniku (Intuicja/10, Zręczność/100), jak w karcie Roll20.",
       "inicjatywaPodrecznik": "Według podręcznika",
       "inicjatywaRoll20": "Jak w Roll20 (części dziesiętne)",
+      "zaskoczenieNaStart": "Zasada domowa: Zaskoczenie na początku walki",
+      "zaskoczenieNaStartOpis": "Włączone: po rozpoczęciu walki każdy jest Zaskoczony do swojej pierwszej tury, więc szybsi atakują go bez reakcji obronnej i z +1 obrażeniem. Wyłączone: nikt nie jest Zaskoczony od samego startu. Tura Zaskoczenia, którą MG włącza w trackerze, działa w obu przypadkach.",
       "krytycznySukces": "Krytyczny sukces",
       "krytycznySukcesOpis": "Opcjonalna zasada: sukces na wszystkich kościach jest krytycznym sukcesem.",
       "stanyNaKoniecTury": "Obrażenia ze stanów na koniec tury",

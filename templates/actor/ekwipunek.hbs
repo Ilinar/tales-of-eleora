@@ -25,7 +25,7 @@
         <li class="draggable {{#unless system.zalozony}}nieaktywny{{/unless}}" data-item-id="{{id}}">
           <a data-action="itemPrzelacz" data-pole="zalozony" data-tooltip="EL.Pancerz.zalozony"><i class="fa-solid {{#if system.zalozony}}fa-shirt{{else}}fa-box{{/if}}"></i></a>
           <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
-          <span class="info">{{localize "EL.Obrona.nazwa"}} {{system.obrona}} · {{localize "EL.Pancerz.nazwa"}} {{system.pancerz}} · {{localize "EL.Odpornosc"}} {{system.odpornosc}}</span>
+          <span class="info">{{#if system.kategoria}}{{localize (concat "EL.Pancerz." system.kategoria)}} · {{/if}}{{localize "EL.Obrona.nazwa"}} {{system.obrona}} · {{localize "EL.Pancerz.nazwa"}} {{system.pancerz}} · {{localize "EL.Odpornosc"}} {{system.odpornosc}}</span>
           <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
         </li>
         {{/each}}

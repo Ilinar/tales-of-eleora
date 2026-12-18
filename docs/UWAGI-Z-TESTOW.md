@@ -13,9 +13,7 @@ Jak czytać wpisy:
 
 Numery to wpisy z listy poniżej. Jedna partia to jedna praca: zmiany, testy, sprawdzenie i commit.
 
-1. **Walka i pancerze:** Krwawienie (1), Zaskoczenie jako zasada domowa (2), bonusy do Obrony i Odskoku (3), nadmiar
-   Zatrucia (4), typ pancerza i noszenie dwóch pancerzy (9). Na początku, bo jest tu błąd, a reszta zmienia te same
-   wyliczenia.
+1. **Krwawienie (1):** potwierdzić poprawkę w Foundry.
 2. **Wygoda kart:** Wola, Hart, Zwinność, Odskok i Bieg u bestii (5, 6, 7), napis na karcie okrzyku (14), przypięty
    pasek zakładek (15), opis otwierany do edycji (16). Drobne zmiany wyglądu, bez nowych zasad.
 3. **Archetypy:** zdolności jako osobne przedmioty i archetyp dodawany ręcznie (10), wybór plemienia i stanu z listy (17).
@@ -32,38 +30,11 @@ Poza partiami: limity bestii z Intuicją (8) przy spisywaniu bestii, formuły za
      i tak jest dobrze.
    - Stan w kodzie: zwykłe Krwawienie ma zniknąć po 3 turach od ostatniego nałożenia. U umierającego (0 Zdrowia od
      Fizycznych) celowo trwa do zatamowania albo uleczenia (`module/walka/walka.mjs`, `stanyNaKoniecTury`).
-   - **To błąd:** postać z testu żyła, nie była umierająca. Zacząć od odtworzenia. Do sprawdzenia najpierw: czy nie
-     został jej znacznik umierania (`umierajacy`) po wcześniejszym spadku do 0 Zdrowia, bo wtedy tury się nie odliczają.
-2. **Zaskoczenie na początku walki**: kto ma najwyższą Inicjatywę, zaskakuje pozostałych.
-   - To dwie różne rzeczy: **Tura Zaskoczenia** (runda przed walką, gdy ktoś jest nieprzygotowany) i **stan
-     Zaskoczenie** (bez reakcji obronnej, +1 obrażenie). Nie mieszać ich w kodzie ani w opisach.
-   - Stan w kodzie: po rozpoczęciu każdej walki wszyscy dostają stan Zaskoczenie aż do swojej pierwszej tury
-     (`zaskoczPrzedTura` w `module/documents/actor.mjs`, `module/walka/walka.mjs`). Turę Zaskoczenia MG włącza osobno
-     w trackerze walki.
-   - **Decyzja użytkownika:** nadawanie stanu Zaskoczenie wszystkim na starcie walki zostaje jako zasada domowa
-     do włączenia, czyli ustawienie świata, domyślnie wyłączone. Tura Zaskoczenia działa dalej niezależnie od niego.
-   - Do pytań do autora: w notatkach ze strony jest zdanie „Jeśli postać nie wykonała jeszcze w tej walce żadnej Tury,
-     jest traktowana, jakby była Zaskoczona”. Czy dotyczy każdej walki, czy tylko Tury Zaskoczenia?
-
-## B. Karta postaci: walka
-
-3. **Obrona i Odskok: możliwość dodania atrybutu i nazwanych bonusów.** Nie wszystko pochodzi z pancerza. Atuty będą
-   dodawać się same, ale są też inne źródła, zasady domowe i osoby bez modułu z treścią zasad (core), które wpiszą
-   bonusy ręcznie. Zgłoszone dwa razy.
-   - Gdzie: zakładka Bitwa, `templates/actor/bitwa.hbs`.
-   - **Decyzja użytkownika:** ręczne wpisywanie w „Szczegółach”, jak na karcie Roll20, zostaje obok automatycznego
-     doliczania z atutów. Jedno nie zastępuje drugiego.
-   - Wzór z Roll20 (`_ref/roll20/sheet.html`): w „Szczegółach” Uniku, Parowania, Zasłony, Hartu i Zwinności można dodać
-     bonus (nazwa i liczba) oraz atrybut z listy. Sama Obrona miała tam tylko modyfikator, więc robimy ją tak samo
-     jak pozostałe.
-   - Stan w kodzie: Obrona i Odskok mają tylko jeden modyfikator liczbowy; Obrona ma jeszcze bonusy warunkowe,
-     zaznaczane w oknie obrony. Gotowy wzór to Hart (`czesci/bonusy.hbs`, `czesci/atrybuty.hbs`). Zmiana obejmie też
-     `module/data/actor.mjs` i `module/rules/pochodne.mjs`.
-4. **Zatrucie ponad limit**: system powinien zadać obrażenia albo pokazać komunikat, że limit jest przekroczony.
-   - Stan w kodzie: limit (2 × Krzepa + bonusy) tylko się wyświetla, a jego przekroczenie nic nie robi.
-   - **Zasada (od użytkownika):** gdy licznik Zatrucia jest pełny, każdy kolejny 1 punkt Zatrucia zadaje 1 obrażenie
-     Fizyczne.
-   - **Decyzja użytkownika:** Pancerz nie zmniejsza tych obrażeń.
+   - **To błąd:** postać z testu żyła, nie była umierająca.
+   - Poprawiona możliwa przyczyna: żeton nowej postaci nie był połączony z jej kartą, więc stan znikał z żetonu,
+     a zostawał na karcie. Znacznik umierania (`umierajacy`) wykluczony: przy Zdrowiu powyżej 0 stan i tak znika.
+   - **Do sprawdzenia w Foundry:** czy to dawało zgłoszony objaw. Postać utworzona przed poprawką ma nadal
+     żeton niepołączony z kartą.
 
 ## C. Karta bestii (`templates/actor/bestia.hbs`)
 
@@ -87,23 +58,6 @@ Poza partiami: limity bestii z Intuicją (8) przy spisywaniu bestii, formuły za
 
 ## D. Przedmioty i efekty
 
-9. **Pancerz: wybór typu lekki, średni, ciężki.**
-   - Stan w kodzie: pancerz nie ma takiego pola (`PancerzData` w `module/data/items.mjs`,
-     `templates/item/przedmiot.hbs`); trzeba by też uzupełnić pliki w `content/pancerze/`.
-   - **Decyzja użytkownika:** typ ma być osobnym polem, które kod potrafi odczytać, bo później mogą od niego zależeć
-     niektóre atuty.
-   - Typy z tabeli w podręczniku:
-     - lekki: Przeszywanica, Skórznia, Żupan Bojowy;
-     - średni: Kolczuga, Lamelka, Karacena;
-     - ciężki: Półpłyta Elearów, Anima, Płyta Elearów.
-   - Obrona, Pancerz, Odporność, Ciężar i cena w `content/pancerze/` zgadzają się z tą tabelą.
-   - **Zasada (od użytkownika):** liczba z plusem w tabeli to premia, gdy pancerz nosi się pod innym. Przeszywanica:
-     Obrona +1, Ciężar +1. Żupan Bojowy: Obrona +2, Pancerz +1, Ciężar +1. Pozostałe pancerze takiej premii nie mają.
-   - Stan w kodzie: system sumuje wszystkie założone pancerze. Dla Przeszywanicy i Żupana pod innym pancerzem wynik
-     jest zgodny z tabelą, bo premie są równe zwykłym wartościom. System pozwala jednak zsumować też dwa pancerze bez
-     takiej premii, np. Kolczugę i Karacenę.
-   - Czy Odporność 1 Przeszywanicy i Żupana (w tabeli bez plusa) liczy się pod innym pancerzem: pytanie do autora
-     w `docs/PYTANIA-DO-AUTORA.md`. Do odpowiedzi zostaje tak, jak jest, czyli się liczy.
 10. **Archetypy i typy: zdolności jako osobne przedmioty oraz archetyp dodany ręcznie.**
     - **Zdolności jako osobne przedmioty (decyzja użytkownika).** Gdy dodajesz archetyp albo typ, na kartę wpadają też
       jego zdolności, tak jak talenty w WFRP4e. Każda jest osobnym przedmiotem z własnym opisem i efektami, które można

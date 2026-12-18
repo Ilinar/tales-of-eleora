@@ -37,6 +37,15 @@ export function losRemisu(id) {
   return h;
 }
 
+/**
+ * Czy uczestnik jest Zaskoczony, dopóki nie zacznie swojej pierwszej Tury. Dwa niezależne powody: zasada domowa
+ * (ustawienie „zaskoczenieNaStart”: każdy) albo Tura Zaskoczenia (runda 1: tylko nieprzygotowani).
+ * @param {{domowa?:boolean, turaZaskoczenia?:boolean, nieprzygotowany?:boolean, runda?:number}} a
+ */
+export function czyZaskoczony({ domowa = false, turaZaskoczenia = false, nieprzygotowany = false, runda = 0 }) {
+  return !!domowa || (!!turaZaskoczenia && !!nieprzygotowany && runda <= 1);
+}
+
 const liczba = v => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
 
 /**

@@ -49,7 +49,8 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
   Heroizm i poziom z PD. Wzory pochodzą z karty Roll20.
 - **Ciężar:** udźwig to Siła (plus poprawka w polu obok i atuty). Przekroczenie jest tylko podświetlone. Atut może
   zmniejszyć ciężar wyposażenia.
-- Ekwipunek przeciąga się z kompendiów. Broń, pancerz i tarczę zakłada się przełącznikiem.
+- Ekwipunek przeciąga się z kompendiów. Broń, pancerz i tarczę zakłada się przełącznikiem. Pancerz ma typ: lekki,
+  średni albo ciężki. Założone pancerze się sumują, a które wolno nosić razem, pilnuje gracz.
 - Sekcja „Specjalne Rzuty” mieści nietypowe rzuty postaci.
 - Długą zakładkę przewija się w dół, a nagłówek z zakładkami zostaje na górze. W widoku „Wszystko” przewija się
   cała karta.
@@ -81,6 +82,8 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
    „Nałóż Oszołomienie” albo „Nałóż Krwawienie”.
 
 Pozostałe zasady walki:
+- Gdy licznik Zatrucia jest pełny, każdy kolejny punkt zadaje 1 obrażenie Fizyczne, którego Pancerz nie zmniejsza.
+  Działa przy ataku i przy wpisaniu na karcie liczby ponad limit (np. po wypiciu mikstury).
 - Obrażenia Fizyczne zmniejsza Pancerz, a Obuchowe Odporność. Broń Kolna i Palna przebija pancerz. Obuchowe zadane
   Oszołomionemu liczą się jako Fizyczne.
 - Gdy Zdrowie spadnie do 0, postać dostaje stan Nieprzytomność, a w czacie pojawia się wpis. Jeśli powodem były same
@@ -101,12 +104,13 @@ Pozostałe zasady walki:
 Inicjatywa i początek walki:
 - Rzut na Inicjatywę (kostka przy Inicjatywie na zakładce Bitwa albo z trackera) to suma tylu k6, ile wynosi Intuicja,
   plus bonus z karty. Remis rozstrzyga w trackerze wyższa Intuicja, potem Zręczność, a na końcu los.
-- Po kliknięciu „Rozpocznij walkę” wszyscy uczestnicy dostają stan Zaskoczenie. Każdy traci go na początku swojej
-  pierwszej tury (zasada: kto nie miał jeszcze tury, jest traktowany jak Zaskoczony). Zaskoczenie nałożone ręcznie
-  zostaje na miejscu.
+- **Zasada domowa „Zaskoczenie na początku walki”** (ustawienie świata, domyślnie wyłączone): po kliknięciu „Rozpocznij
+  walkę” wszyscy uczestnicy dostają stan Zaskoczenie i tracą go na początku swojej pierwszej tury. Zaskoczenie nałożone
+  ręcznie zostaje na miejscu. Przy wyłączonym ustawieniu start walki nikogo nie zaskakuje.
 - **Tura Zaskoczenia:** MG włącza ją ikoną błyskawicy w trackerze przed startem walki i znacznikiem przy uczestniku
   oznacza tych, którzy byli nieprzygotowani. Runda 1 jest wtedy Turą Zaskoczenia: przygotowani mają 1 Akcję
-  i 1 Reakcję, nieprzygotowani nic nie robią i zostają Zaskoczeni. Od rundy 2 walka toczy się normalnie.
+  i 1 Reakcję, nieprzygotowani nic nie robią i są Zaskoczeni do swojej tury w rundzie 2. Działa tak samo
+  przy włączonej i wyłączonej zasadzie domowej.
 
 **Ustawienia świata (dla MG):** Obrona jako rzut sporny (domyślnie, jak na Roll20) albo jako stały próg.
 Inicjatywa według podręcznika (domyślnie) albo jak w Roll20, czyli z remisami rozstrzyganymi przez części dziesiętne wyniku.
@@ -365,8 +369,14 @@ zgadzają się z tym, jak gracie przy stole.
 - [ ] Walka w trackerze: liczniki akcji, ich powrót w nowej turze, Krwawienie i Podpalenie na koniec tury.
 - [ ] Inicjatywa: wynik jest liczbą całkowitą (suma k6 Intuicji + bonus). Przy remisie wyżej stoi postać
       z większą Intuicją, a przy równej Intuicji ta z większą Zręcznością.
-- [ ] Start walki: wszyscy są Zaskoczeni, a stan znika na początku tury każdego z nich. Po zakończeniu walki
-      nie zostaje na nikim.
+- [ ] Krwawienie żywej postaci: po 3 jej turach stan znika z żetonu i z karty. Używajcie nowo utworzonej postaci, bo starsza
+      ma żeton niepołączony z kartą (zmienia się to w ustawieniach żetonu: po angielsku „Link Actor Data”).
+- [ ] Start walki: nikt nie jest Zaskoczony. Po włączeniu zasady domowej w ustawieniach wszyscy są Zaskoczeni, a stan
+      znika na początku tury każdego z nich. Po zakończeniu walki nie zostaje na nikim.
+- [ ] Zatrucie: przy limicie 4 i liczniku 3 wpiszcie na karcie 6. Licznik pokazuje 4, dochodzą 2 obrażenia Fizyczne,
+      a wpis w czacie mówi skąd.
+- [ ] Obrona i Odskok: w „Szczegółach” dodajcie bonus i atrybut; wartość i pula rzutu rosną.
+- [ ] Pancerz z kompendium ma na liście w Ekwipunku typ (lekki, średni, ciężki), a w oknie pancerza da się go zmienić.
 - [ ] Tura Zaskoczenia (błyskawica w trackerze, znacznik „nieprzygotowany”): w rundzie 1 przygotowani mają A 1 / R 1,
       nieprzygotowani A 0 / R 0. Od rundy 2 jest normalnie.
 - [ ] Ustawienie „Tryb Inicjatywy” przełączone na Roll20: wynik znów ma części dziesiętne.

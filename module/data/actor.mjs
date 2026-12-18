@@ -50,14 +50,14 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       pancerz: new f.SchemaField({ mod: liczba() }),
       odpornosc: new f.SchemaField({ mod: liczba() }),
       // `warunkowe`: „Obrona Warunkowa” z Roll20 (kości do zaznaczenia w oknie obrony), `opis`: „Opis Obrony”.
-      obrona: new f.SchemaField({ mod: liczba(), warunkowe: bonusy(), opis: tekst() }),
+      obrona: new f.SchemaField({ mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy(), warunkowe: bonusy(), opis: tekst() }),
       zaslona: new f.SchemaField({ uzyta: new f.BooleanField({ initial: false }), podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       parowanie: new f.SchemaField({ podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       unik: new f.SchemaField({ atrybut: tekst("zrecznosc"), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       // Sekcja „Wyzwolenie” z Roll20: Hart (Intelekt + Wola + Splendor), Zwinność (Siła + Zręczność), Odskok (Zwinność).
       hart: new f.SchemaField({ mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       zwinnosc: new f.SchemaField({ mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
-      odskok: new f.SchemaField({ mod: liczba() }),
+      odskok: new f.SchemaField({ mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       ruch: new f.SchemaField({ sposob: tekst("podstawowy"), atrybut: tekst(), bonusy: bonusy() }),
       // Limit ciężaru (udźwig) = Siła + poprawka; `mod` to ręczna poprawka limitu.
       ciezar: new f.SchemaField({ wlasny: ulamek(0), mod: ulamek(0) }),
