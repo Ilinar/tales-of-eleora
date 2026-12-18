@@ -1,6 +1,7 @@
 /** Modele danych przedmiotów: broń, pancerz, tarcza, przedmiot, cecha. */
 import { penetracjaBroni } from "../rules/obrazenia.mjs";
 import { stanLadowania } from "../rules/bron.mjs";
+import { TURY_KRWAWIENIA } from "../rules/krwawienie.mjs";
 import { RODZAJE_BRONI } from "../config.mjs";
 
 const f = foundry.data.fields;
@@ -21,11 +22,11 @@ const efekty = () => new f.ArrayField(new f.SchemaField({
 
 /**
  * Efekt czasowy, który przedmiot nakłada na cel przyciskiem w czacie (rules/efekty-czasowe.mjs): efekty na tyle tur
- * i stany. `tury: 0` = do usunięcia ręcznie, pusta nazwa = nazwa przedmiotu.
+ * i stany. `tury: 0` = do usunięcia ręcznie, pusta nazwa = nazwa przedmiotu. `stany[].tury` dotyczy tylko Krwawienia.
  */
 const czasowy = () => new f.SchemaField({
   nazwa: tekst(), tury: liczba(1, { min: 0 }), efekty: efekty(),
-  stany: new f.ArrayField(new f.SchemaField({ stan: tekst("krwawienie"), poziom: liczba(1, { min: 1 }) }))
+  stany: new f.ArrayField(new f.SchemaField({ stan: tekst("krwawienie"), poziom: liczba(1, { min: 1 }), tury: liczba(TURY_KRWAWIENIA, { min: 1 }) }))
 });
 
 /** Wspólne pola ekwipunku. */

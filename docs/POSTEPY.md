@@ -24,6 +24,8 @@ Przy okazji powtórzył testy z 16 grudnia. Wszystkie sprawdzenia przeszły i ni
 **Po wersji 0.4.0 (jeszcze niewydane), sprawdzone automatem w Foundry:** Krwawienie znikające po 3 turach z żetonu i karty,
 Zaskoczenie na starcie walki jako zasada domowa, bonusy i atrybuty do Obrony i Odskoku, Zatrucie ponad limit, typ pancerza.
 
+**Krwawienie z poziomem i czasem (18 grudnia 2026) nie było jeszcze sprawdzone w Foundry**, tylko testami zasad.
+
 ## Instalacja
 
 Instaluje tylko MG, w Foundry v14 (v13 obsługiwała tylko wersja 0.2.1):
@@ -105,6 +107,10 @@ Pozostałe zasady walki:
   podświetla przekroczenie limitu, niczego nie blokuje.
 - Na karcie są przyciski Przygotowanie, Zasłona, Celowanie, Odpoczynek i Nowa tura.
 - Krwawienie i Podpalenie zadają obrażenia na koniec tury.
+- **Krwawienie ma poziom i czas.** Każde nałożone Krwawienie to osobny wpis w ramce „Efekty czasowe” (zakładka Bitwa,
+  u bestii też). Plusy i minusy zmieniają jego poziom i liczbę tur, kosz je usuwa, a kropla w nagłówku ramki dodaje nowe.
+  Pod wpisami widać trudność tamowania. W zaklęciu, okrzyku, recepturze, atucie i zdolności można wpisać, jaki poziom
+  ma nakładane Krwawienie i ile tur trwa. Krwawienie z broni trwa 3 tury.
 - Obronę można też rzucić prosto z karty, bez ataku: kostka przy Obronie, Uniku i Parowaniu na zakładce Bitwa albo
   kliknięcie wartości Obrony w nagłówku. To zwykły rzut w czacie, nie podpina się pod żaden atak. Unik i Parowanie
   zużywają Reakcję.
@@ -309,7 +315,9 @@ Broń, pancerze i przedmioty pochodzą z karty Roll20.
 
 Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej, zgłoście to.
 - Odpoczynek kasuje obrażenia Obuchowe. Potem jest test Krzepy, w którym każdy sukces leczy 1 obrażenie Fizyczne.
-- Krwawienie zadaje 1 obrażenie za każdy poziom na koniec tury. Znika 3 tury po ostatnim nałożeniu.
+- Postać może mieć najwyżej 3 Krwawienia, każde z własnym poziomem (1–3) i czasem. Na koniec tury zadają razem tyle
+  obrażeń, ile wynosi suma poziomów, ale najwyżej 3. Czwarte Krwawienie się nie nakłada i nie odnawia czasu poprzednich.
+- Tamowanie Krwawienia: Trudność 2, +1 za każde kolejne Krwawienie. Wpisy po udanym teście usuwa się ręcznie.
 - Zaskoczony cel dostaje +1 do obrażeń.
 - Bonus do Inicjatywy (np. z mikstury) dodaje się do wyniku rzutu, jak na Roll20, a nie do liczby kości.
 - Remis w ataku wygrywa atakujący (trafienie z Przebiciem 0). Wyjątek: 0 sukcesów ataku na 0 obrony to chybienie.
@@ -412,7 +420,13 @@ zgadzają się z tym, jak gracie przy stole.
 - [ ] Walka w trackerze: liczniki akcji, ich powrót w nowej turze, Krwawienie i Podpalenie na koniec tury.
 - [ ] Inicjatywa: wynik jest liczbą całkowitą (suma k6 Intuicji + bonus). Przy remisie wyżej stoi postać
       z większą Intuicją, a przy równej Intuicji ta z większą Zręcznością.
-- [ ] Krwawienie żywej postaci: po 3 jej turach stan znika z żetonu i z karty. Używajcie nowo utworzonej postaci, bo starsza
+- [ ] Dwa Krwawienia: dodajcie jedno na karcie (kropla), zakończcie turę postaci i dodajcie drugie. Każde odlicza własne
+      tury i znika osobno. Trzy Krwawienia poziomu 2 zadają 3 obrażenia. Przy trzech kropla jest wyszarzona, a kolejne
+      z menu tokena albo z broni się nie nakłada i pisze o tym czat. Sprawdźcie też kartę bestii i ciemny motyw.
+- [ ] Zaklęcie z „Nakładane stany”: Krwawienie, poziom 2, 5 tur. Po „Nałóż” cel ma wpis z poziomem 2 na 5 tur.
+- [ ] Umierający z dwoma Krwawieniami: czas stoi („do zatamowania”). Po usunięciu jednego nic się nie dzieje,
+      po usunięciu ostatniego pojawia się jedna karta rany. Uleczenie powyżej 0 usuwa oba i też daje jedną kartę.
+- [ ] Krwawienie żywej postaci: po 3 jej turach znika z żetonu i z karty. Używajcie nowo utworzonej postaci, bo starsza
       ma żeton niepołączony z kartą (zmienia się to w ustawieniach żetonu: po angielsku „Link Actor Data”).
 - [ ] Start walki: nikt nie jest Zaskoczony. Po włączeniu zasady domowej w ustawieniach wszyscy są Zaskoczeni, a stan
       znika na początku tury każdego z nich. Po zakończeniu walki nie zostaje na nikim.
@@ -425,7 +439,7 @@ zgadzają się z tym, jak gracie przy stole.
 - [ ] Ustawienie „Tryb Inicjatywy” przełączone na Roll20: wynik znów ma części dziesiętne.
 - [ ] Stany z poziomami w menu tokena.
 - [ ] Karta postaci (Bitwa) i bestii: bez stanów widać napis „Brak nałożonych stanów”. Rozwiń „Wszystkie stany”,
-      kliknij + przy Krwawieniu: stan jest na górze, a lista zostaje rozwinięta. − do zera: Krwawienie wraca na listę.
+      kliknij + przy Osłabieniu: stan jest na górze, a lista zostaje rozwinięta. − do zera: Osłabienie wraca na listę.
       Stan nałożony z menu tokena też pojawia się na górze. Sprawdźcie też w ciemnym motywie.
 - [ ] Oślepienie: atak na Oślepiony cel z sąsiedniego pola – zwykła obrona; z dalszego pola – Unik i Parowanie
       zablokowane, obrażenia +1. Oślepiony atakuje cel 2 pola dalej – pojawia się ostrzeżenie.

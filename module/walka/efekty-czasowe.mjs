@@ -4,6 +4,7 @@
  */
 import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, TYPY_OBRAZEN } from "../config.mjs";
 import { maCzasowy, poTurze, celeNakladania, efektyRzucajacego } from "../rules/efekty-czasowe.mjs";
+import { daneKrwawienia } from "../rules/krwawienie.mjs";
 import { puleAtrybutow } from "../rules/atuty.mjs";
 import { rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
@@ -49,6 +50,18 @@ export function daneNakladania(aktor, item) {
   };
 }
 
+/** Nakładany stan słowami. Krwawienie ma poziom i czas, inne stany sam poziom (przy 1 pominięty). */
+function opisStanu({ stan, poziom, tury }) {
+  const nazwa = L(`EL.Stan.${stan}.nazwa`);
+  if (stan !== "krwawienie") return poziom > 1 ? `${nazwa} (${poziom})` : nazwa;
+  const k = daneKrwawienia({ poziom, tury });
+  return `${nazwa} (${k.poziom}), ${opisTur(k.tury)}`;
+}
+
+/** Co nakłada przedmiot, słowami: efekty ze wspólnym czasem, potem stany. */
+const opisNakladania = (d, stany = d.stany) =>
+  [d.efekty.length ? `${opisEfektow(d.efekty)}, ${opisTur(d.tury)}` : "", ...stany.map(opisStanu)].filter(Boolean).join("; ");
+
 const daneZWiadomosci = message => message?.getFlag(SYSTEM_ID, "karta")?.nakladanie ?? message?.getFlag(SYSTEM_ID, "nakladanie") ?? null;
 
 /** Prośby idą po kolei, a jedna wiadomość nakłada efekt na dany cel tylko raz (dwuklik nie podwaja stanów). */
@@ -80,10 +93,15 @@ async function nalozNaAktora({ wiadomosc, cel }) {
     if (stary) await stary.update({ name: d.nazwa, system });
     else await aktor.createEmbeddedDocuments("Item", [{ name: d.nazwa, type: "efekt", img: d.img || IKONY_PRZEDMIOTOW.efekt, system }]);
   }
-  for (const s of d.stany) await aktor.zmienStan(s.stan, s.poziom);
-  const opis = [opisEfektow(d.efekty), ...d.stany.map(s => L(`EL.Stan.${s.stan}.nazwa`))].filter(Boolean).join(", ");
+  // Stan, którego nie dało się nałożyć (czwarte Krwawienie), nie trafia do opisu; gdy nic nie weszło, przycisk zostaje.
+  const nalozone = [];
+  for (const s of d.stany) {
+    const weszlo = s.stan === "krwawienie" ? await aktor.nalozKrwawienie(s) : await aktor.zmienStan(s.stan, s.poziom);
+    if (weszlo) nalozone.push(s);
+  }
+  if (!d.efekty.length && !nalozone.length) return false;
   const e = foundry.utils.escapeHTML;
-  await naCzat(F("EL.Efekt.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), opis: e(opis), tury: d.efekty.length ? `, ${opisTur(d.tury)}` : "" }), { aktor });
+  await naCzat(F("EL.Efekt.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), opis: e(opisNakladania(d, nalozone)) }), { aktor });
   await wykonaj("nalozono", { wiadomosc, cel }, message.isOwner);
   return true;
 }
@@ -130,8 +148,7 @@ export function podepnijNakladanie(message, html) {
   const opis = document.createElement("p");
   const nazwa = document.createElement("strong");
   nazwa.textContent = d.nazwa;
-  const stany = d.stany.map(s => `${L(`EL.Stan.${s.stan}.nazwa`)}${s.poziom > 1 ? ` (${s.poziom})` : ""}`);
-  opis.append(nazwa, `: ${[opisEfektow(d.efekty), ...stany].filter(Boolean).join(", ")}${d.efekty.length ? ` · ${opisTur(d.tury)}` : ""}`);
+  opis.append(nazwa, `: ${opisNakladania(d)}`);
   const przyciski = document.createElement("div");
   przyciski.className = "przyciski";
   div.append(opis, przyciski);

@@ -242,8 +242,10 @@ async function zadajZKarty({ wiadomosc, cel, stan = null }) {
   const wynik = wynikCelu(karta, c);
   if (!wynik?.trafienie) return;
   // Stan z broni: tyle poziomów, ile wynika z broni i atutów (np. 3 Krwawienia).
-  if (stan) await aktor.zmienStan(stan, wynik.stany?.find(s => s.id === stan)?.poziom ?? 1);
-  else {
+  if (stan) {
+    // Czwarte Krwawienie się nie nakłada: przycisk zostaje do użycia.
+    if (!await aktor.zmienStan(stan, wynik.stany?.find(s => s.id === stan)?.poziom ?? 1)) return;
+  } else {
     await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa, miejsce: karta.atak.miejsce });
   }
   await zmienKarte(message, { typ: "zastosowano", cel, klucz });

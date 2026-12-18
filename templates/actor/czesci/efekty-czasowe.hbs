@@ -1,6 +1,29 @@
 {{!-- Efekty czasowe (zaklęcia, zdolności, mikstury): osobne wpisy z liczbą pozostałych tur. Wspólne dla postaci i bestii. --}}
 <section class="ramka efekty-czasowe">
-  <h3>{{localize "EL.Efekt.lista"}} {{#if edytowalny}}<a class="dodaj" data-action="itemUtworz" data-typ="efekt" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+  <h3>{{localize "EL.Efekt.lista"}} {{#if edytowalny}}<a class="dodaj" data-action="itemUtworz" data-typ="efekt" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a>
+    {{#if mozeKrwawic}}<a class="dodaj" data-action="krwawienieDodaj" data-tooltip="EL.Krwawienie.dodaj"><i class="fa-solid fa-droplet"></i></a>{{else}}<span class="dodaj nieaktywny" data-tooltip="EL.Krwawienie.limit"><i class="fa-solid fa-droplet"></i></span>{{/if}}{{/if}}</h3>
+  {{#if krwawienia.length}}
+  <ul class="lista-przedmiotow krwawienia">
+    {{#each krwawienia}}
+    <li data-krwawienie="{{id}}">
+      <img src="{{@root.ikonaKrwawienia}}" alt=""><span class="nazwa" data-tooltip="EL.Stan.krwawienie.opis">{{localize "EL.Stan.krwawienie.nazwa"}}</span>
+      <span class="tury">
+        <a data-action="krwawienieZmien" data-pole="poziom" data-zmiana="-1"><i class="fa-solid fa-minus"></i></a>
+        {{localize "EL.Krwawienie.poziom" ile=poziom}}
+        <a data-action="krwawienieZmien" data-pole="poziom" data-zmiana="1"><i class="fa-solid fa-plus"></i></a>
+      </span>
+      {{#if @root.umierajacy}}<span class="tury" data-tooltip="EL.Rana.umierajacy">{{localize "EL.Krwawienie.doZatamowania"}}</span>{{else}}
+      <span class="tury" data-tooltip="EL.Krwawienie.turyOpis">
+        <a data-action="krwawienieZmien" data-pole="tury" data-zmiana="-1"><i class="fa-solid fa-minus"></i></a>
+        {{localize "EL.Efekt.ileTur" ile=tury}}
+        <a data-action="krwawienieZmien" data-pole="tury" data-zmiana="1"><i class="fa-solid fa-plus"></i></a>
+      </span>{{/if}}
+      <a data-action="krwawienieUsun" data-tooltip="EL.Krwawienie.usun"><i class="fa-solid fa-trash"></i></a>
+    </li>
+    {{/each}}
+  </ul>
+  <p class="wskazowka">{{tamowanie}}</p>
+  {{/if}}
   <ul class="lista-przedmiotow">
     {{#each efektyCzasowe}}
     <li class="draggable {{#unless item.system.aktywna}}nieaktywny{{/unless}}" data-item-id="{{item.id}}">
@@ -14,7 +37,7 @@
       <a data-action="itemPrzelacz" data-pole="aktywna" class="przelacznik {{#if item.system.aktywna}}wlaczony{{/if}}" data-tooltip="EL.Efekt.przelacz"><i class="fa-solid {{#if item.system.aktywna}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>
       <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
     </li>
-    {{else}}<li class="wskazowka">{{localize "EL.Efekt.brak"}}</li>
+    {{else}}{{#unless @root.krwawienia.length}}<li class="wskazowka">{{localize "EL.Efekt.brak"}}</li>{{/unless}}
     {{/each}}
   </ul>
 </section>

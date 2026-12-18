@@ -4,7 +4,7 @@ nazwa: Stany (Przypadłości)
 ---
 **Inspiracja**: +2 kostki do następnego testu. Do 3 znaczników, każdy do osobnego testu.
 
-**Krwawienie**: 1 pkt obrażeń na końcu każdej z 3 kolejnych tur. Zatamowanie: test Medycyny (TR 2, +1 za każde kolejne krwawienie, maks. 3 nałożenia).
+**Krwawienie**: 1 pkt obrażeń za poziom na końcu każdej z 3 kolejnych tur. Postać może mieć najwyżej 3 Krwawienia naraz. Każde liczy swój czas osobno, a razem zadają najwyżej 3 obrażenia na turę. Zatamowanie: test Medycyny (TR 2, +1 za każde kolejne Krwawienie).
 
 **Nieprzytomność**: Postać jest wyłączona z gry; każdy atak przeciw niej automatycznie trafia.
 

@@ -12,13 +12,11 @@
  */
 import { SYSTEM_ID } from "../config.mjs";
 import { policzObrazenia } from "../rules/obrazenia.mjs";
+import { krwawieniePoTurze } from "../rules/krwawienie.mjs";
 import { porownajInicjatywe, losRemisu, czyZaskoczony } from "../rules/inicjatywa.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { bezCelu } from "../rules/celowanie.mjs";
 import { efektyNaKoniecTury } from "./efekty-czasowe.mjs";
-
-/** Na ile tur działa Krwawienie od ostatniego nałożenia (zasady: „każdej z 3 kolejnych tur”). */
-export const TURY_KRWAWIENIA = 3;
 
 /** Uczestnik jako dane do porównania kolejności. */
 function doPorownania(c) {
@@ -134,24 +132,20 @@ export function zarejestrujHookiWalki() {
 }
 
 /**
- * Krwawienie: 1 nieuniknione obrażenie Fizyczne za poziom; po 3 turach od ostatniego nałożenia znika.
+ * Krwawienie: nieuniknione Fizyczne równe sumie poziomów wszystkich Krwawień, najwyżej 3; każde odlicza własne tury.
  * Wyjątek: postać umierająca (0 Zdrowia od Fizycznych) krwawi, dopóki ktoś jej nie opatrzy albo nie uleczy.
  * Podpalenie: nieuniknione Fizyczne równe poziomowi, potem poziom rośnie o 1.
- * (Krwawienie liczone za poziom to założenie do potwierdzenia z autorem.)
  */
 export async function stanyNaKoniecTury(aktor) {
   const stany = aktor.stany;
   const obrazenia = [];
   const opisy = [];
   if (stany.krwawienie) {
-    obrazenia.push(policzObrazenia({ typ: "fizyczne", bazowe: stany.krwawienie, nieuniknione: true }));
+    const po = krwawieniePoTurze(aktor.krwawienia, { umiera: !!aktor.umierajacy });
+    obrazenia.push(policzObrazenia({ typ: "fizyczne", bazowe: po.obrazenia, nieuniknione: true }));
     opisy.push(game.i18n.localize("EL.Stan.krwawienie.nazwa"));
-    const efekt = aktor.efektStanu("krwawienie");
-    if (!aktor.umierajacy) {
-      const tury = (Number(efekt.getFlag(SYSTEM_ID, "tury")) || TURY_KRWAWIENIA) - 1;
-      if (tury <= 0) await aktor.ustawStan("krwawienie", 0);
-      else await efekt.setFlag(SYSTEM_ID, "tury", tury);
-    }
+    for (const { id, tury } of po.zmiany) await aktor.zmienKrwawienie(id, { tury });
+    if (po.minely.length) await aktor.deleteEmbeddedDocuments("ActiveEffect", po.minely);
   }
   if (stany.podpalenie) {
     obrazenia.push(policzObrazenia({ typ: "fizyczne", bazowe: stany.podpalenie, nieuniknione: true }));

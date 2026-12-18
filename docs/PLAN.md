@@ -213,7 +213,8 @@ Wycinek etapu 1 do pierwszych testów przy stole, oparty na karcie z Roll20.
 
 **Założenia** (zaznaczone też w kodzie), przyjęte przez użytkownika 2026-12-16; autor zasad może je jeszcze zmienić:
 1. Odpoczynek: każdy sukces testu Krzepy leczy 1 obrażenie Fizyczne.
-2. Krwawienie zadaje 1 obrażenie za poziom na koniec tury i znika 3 tury po ostatnim nałożeniu.
+2. Krwawienie: najwyżej 3 nałożenia, każde z własnym poziomem i czasem (zwykle 3 tury); razem zadają na koniec tury
+   sumę poziomów, najwyżej 3 obrażenia (decyzja użytkownika 2026-12-18). Czwarte się nie nakłada.
 3. Obuchowe zadane Oszołomionemu: najpierw redukcja Odpornością, potem liczą się jako Fizyczne.
 4. Zaskoczony cel dostaje +1 obrażenie (zasada „bez wolnej reakcji”), bez sprawdzania, czy reakcja była wolna.
 5. Typ obrażeń broni z kompendium: Obuchowe, gdy broń jest Obuchowa i nie jest Sieczna ani Kolna; inaczej Fizyczne.

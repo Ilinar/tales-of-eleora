@@ -307,7 +307,7 @@
       "wierszOpis": "Wiersz = ujemne Zdrowie w najgorszym momencie (0 i −1 → 1, −2 → 2 … −6 i niżej → 6). Założenie do potwierdzenia z autorem; MG może zmienić wiersz strzałkami.",
       "zmien": "Zmień wiersz (MG)",
       "zdrowie": "Najniższe Zdrowie",
-      "umiera": "{nazwa} krwawi i umiera. Krwawienie nie ustanie samo: trzeba je zatamować (Medycyna, Trudność 2) albo uleczyć postać. Dopiero potem sprawdza się tabelę ran.",
+      "umiera": "{nazwa} krwawi i umiera. Krwawienie nie ustanie samo: trzeba je zatamować (Medycyna, Trudność {trudnosc}) albo uleczyć postać. Dopiero potem sprawdza się tabelę ran.",
       "umieraBezTabeli": "{nazwa} ginie (tabela ran jest wyłączona w ustawieniach).",
       "smierc": "{nazwa} umiera.",
       "sprawdz": "Tabela ran",
@@ -649,8 +649,16 @@
       "od": "Nałożone przez: {zrodlo}",
       "nalozNa": "Nałóż: {nazwa}", "nalozNaSiebie": "Nałóż na siebie", "nalozZaznaczone": "Nałóż na zaznaczone cele",
       "brakCelu": "Najpierw zaznacz cel (klawisz T nad żetonem).",
-      "czat": "{nazwa} ma teraz efekt „{efekt}”: {opis}{tury}.",
+      "czat": "{nazwa} ma teraz efekt „{efekt}”: {opis}.",
       "minal": "{nazwa}: koniec działania ({efekty})."
+    },
+    "Krwawienie": {
+      "dodaj": "Dodaj Krwawienie (poziom 1, 3 tury)", "limit": "Postać ma już 3 Krwawienia. Kolejne się nie nałoży.",
+      "zaDuzo": "{nazwa} ma już 3 Krwawienia. Kolejne się nie nakłada.",
+      "poziom": "poziom: {ile}", "poziomOpis": "Poziom Krwawienia (1–3)", "tury": "tury",
+      "turyOpis": "Ile razy na koniec swojej tury postać dostanie jeszcze obrażenia. Tura, w której zaczęła krwawić, też się liczy.",
+      "doZatamowania": "do zatamowania", "usun": "Usuń Krwawienie",
+      "tamowanie": "Zatamowanie: test Medycyny, Trudność {trudnosc}."
     },
     "Archetyp": {
       "tytul": "Archetyp i Typ",
@@ -733,7 +741,7 @@
 
     "Stan": {
       "inspiracja": { "nazwa": "Inspiracja", "opis": "+2 kostki do następnego testu. Do 3 znaczników, każdy do osobnego testu." },
-      "krwawienie": { "nazwa": "Krwawienie", "opis": "1 pkt obrażeń na końcu każdej z 3 kolejnych tur. Zatamowanie: test Medycyny (TR 2, +1 za każde kolejne krwawienie, maks. 3 nałożenia)." },
+      "krwawienie": { "nazwa": "Krwawienie", "opis": "Na końcu tury tyle obrażeń, ile wynosi suma poziomów wszystkich Krwawień, najwyżej 3. Zwykle trwa 3 tury, a każde Krwawienie liczy czas osobno. Postać może mieć najwyżej 3. Zatamowanie: test Medycyny (TR 2, +1 za każde kolejne Krwawienie)." },
       "nieprzytomnosc": { "nazwa": "Nieprzytomność", "opis": "Postać jest wyłączona z gry; każdy atak przeciw niej automatycznie trafia." },
       "odsloniecie": { "nazwa": "Odsłonięcie", "opis": "Działa jak znacznik Celowania, ale zużywa go pierwszy atak dowolnej postaci. Do 3 nałożeń, wlicza się do limitu Celowania." },
       "osaczenie": { "nazwa": "Osaczenie", "opis": "Gdy przy postaci stoi co najmniej 4 przeciwników: −2 do Obrony." },

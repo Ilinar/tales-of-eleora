@@ -155,13 +155,17 @@ Hooks.on("renderChatMessageHTML", podepnijRane);
 Hooks.on("renderChatMessageHTML", podepnijNakladanie);
 
 /**
- * Tabela ran: gdy z umierającej postaci zniknie Krwawienie (zatamowanie, HUD, karta), sprawdza się ranę.
+ * Tabela ran: gdy z umierającej postaci zniknie ostatnie Krwawienie (zatamowanie, HUD, karta), sprawdza się ranę.
+ * Kilka Krwawień usuniętych naraz wywołuje hook kilka razy, a rana ma być jedna.
  * Wykonuje to użytkownik, który usunął efekt (ma uprawnienia do aktora).
  */
-Hooks.on("deleteActiveEffect", (efekt, opcje, userId) => {
+const sprawdzane = new Set();
+Hooks.on("deleteActiveEffect", async (efekt, opcje, userId) => {
   if (userId !== game.user.id || !efekt.statuses?.has("krwawienie")) return;
   const aktor = efekt.parent;
-  if (aktor instanceof Actor && aktor.umierajacy) aktor.sprawdzRane();
+  if (!(aktor instanceof Actor) || !aktor.umierajacy || aktor.maStan("krwawienie") || sprawdzane.has(aktor.uuid)) return;
+  sprawdzane.add(aktor.uuid);
+  try { await aktor.sprawdzRane(); } finally { sprawdzane.delete(aktor.uuid); }
 });
 
 /** Uleczenie umierającej postaci powyżej 0 Zdrowia kończy Krwawienie (a to uruchamia tabelę ran). */

@@ -4,6 +4,7 @@ import { zastosujObrazenia, rozdzielZatrucie, wylecz } from "../rules/obrazenia.
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { byloFizyczne, najnizszeZdrowie } from "../rules/rany.mjs";
 import { utworzKarteRany } from "../czat/rana.mjs";
+import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { dodajCelowanie, znajdzWpis } from "../rules/celowanie.mjs";
 
 export class EleoraActor extends Actor {
@@ -31,14 +32,21 @@ export class EleoraActor extends Actor {
     return Number(efekt.getFlag(SYSTEM_ID, "poziom")) || 1;
   }
 
-  /** Aktywne stany: id → poziom. */
+  /** Aktywne stany: id → poziom. Krwawienie: suma poziomów wszystkich Krwawień, najwyżej 3. */
   get stany() {
     const wynik = {};
     for (const e of this.effects) {
       if (e.disabled) continue;
       for (const id of e.statuses) if (id in STANY) wynik[id] = Math.max(wynik[id] ?? 0, EleoraActor.poziomEfektu(e));
     }
+    if (wynik.krwawienie) wynik.krwawienie = obrazeniaKrwawienia(this.krwawienia);
     return wynik;
+  }
+
+  /** Krwawienia postaci: każde to osobny efekt z własnym poziomem i czasem (rules/krwawienie.mjs). */
+  get krwawienia() {
+    return this.effects.filter(e => !e.disabled && e.statuses.has("krwawienie"))
+      .map(e => ({ id: e.id, ...daneKrwawienia({ poziom: e.getFlag(SYSTEM_ID, "poziom"), tury: e.getFlag(SYSTEM_ID, "tury") }) }));
   }
 
   maStan(id) {
@@ -52,12 +60,18 @@ export class EleoraActor extends Actor {
 
   /**
    * Ustaw poziom stanu. 0 usuwa efekt. Poziom jest ograniczony limitem stanu.
-   * `odnow`: stan nałożono ponownie, więc Krwawienie liczy tury od nowa także na najwyższym poziomie.
+   * Krwawienie: 0 usuwa wszystkie, inna wartość dokłada albo odejmuje różnicę.
    * @returns {Promise<number>} nowy poziom
    */
-  async ustawStan(id, poziom, { auto = false, odnow = false } = {}) {
+  async ustawStan(id, poziom, { auto = false } = {}) {
     const def = STANY[id];
     if (!def) return 0;
+    if (id === "krwawienie") {
+      if (poziom > 0) return this.zmienStan(id, poziom - (this.stany[id] ?? 0));
+      const ids = this.effects.filter(e => e.statuses.has(id)).map(e => e.id);
+      if (ids.length) await this.deleteEmbeddedDocuments("ActiveEffect", ids);
+      return 0;
+    }
     const p = Math.max(0, Math.min(def.max, Math.floor(poziom)));
     const efekt = this.efektStanu(id);
     if (p === 0) {
@@ -67,8 +81,6 @@ export class EleoraActor extends Actor {
     const flagi = { [`flags.${SYSTEM_ID}.poziom`]: p };
     // Stan nałożony automatycznie przez walkę (np. Zaskoczenie przed pierwszą turą) walka też sama zdejmie.
     if (auto && !efekt) flagi[`flags.${SYSTEM_ID}.auto`] = true;
-    // Krwawienie trwa 3 tury od ostatniego nałożenia.
-    if (id === "krwawienie" && (odnow || p > (this.stany[id] ?? 0))) flagi[`flags.${SYSTEM_ID}.tury`] = 3;
     if (efekt) {
       await efekt.update({ ...flagi, name: this.#nazwaStanu(id, p) });
     } else {
@@ -95,9 +107,55 @@ export class EleoraActor extends Actor {
     if (ids.length) await this.deleteEmbeddedDocuments("ActiveEffect", ids);
   }
 
-  /** Zmień poziom stanu o `zmiana` (np. +1 z HUD, −1 prawym klikiem). */
+  /**
+   * Zmień poziom stanu o `zmiana` (np. +1 z HUD, −1 prawym klikiem). Krwawienie: plus nakłada jedno nowe o takim
+   * poziomie, minus odejmuje poziomy od tych, które skończą się najwcześniej.
+   * @returns {Promise<number>} nowy poziom; 0 także wtedy, gdy Krwawienia nie da się już nałożyć
+   */
   async zmienStan(id, zmiana) {
-    return this.ustawStan(id, (this.stany[id] ?? 0) + zmiana, { odnow: zmiana > 0 });
+    if (id !== "krwawienie") return this.ustawStan(id, (this.stany[id] ?? 0) + zmiana);
+    if (zmiana > 0) return await this.nalozKrwawienie({ poziom: zmiana }) ? this.stany[id] ?? 0 : 0;
+    for (let i = 0; i < -zmiana; i++) {
+      const po = odejmijPoziom(this.krwawienia);
+      if (!po) break;
+      await this.zmienKrwawienie(po.id, { poziom: po.poziom });
+    }
+    return this.stany[id] ?? 0;
+  }
+
+  /** Krwawienia nakładają się po kolei: szybki dwuklik nie ominie limitu. */
+  #kolejkaKrwawien = Promise.resolve();
+
+  /**
+   * Nałóż jedno Krwawienie (domyślnie poziom 1 na 3 tury). Czwarte się nie nakłada.
+   * @returns {Promise<boolean>} czy nałożono
+   */
+  nalozKrwawienie(dane = {}) {
+    const praca = this.#kolejkaKrwawien.then(() => this.#nalozKrwawienie(dane));
+    this.#kolejkaKrwawien = praca.catch(() => {});
+    return praca;
+  }
+
+  async #nalozKrwawienie(dane) {
+    if (!moznaNalozyc(this.krwawienia)) {
+      await naCzat(game.i18n.format("EL.Krwawienie.zaDuzo", { nazwa: foundry.utils.escapeHTML(this.name) }), { aktor: this });
+      return false;
+    }
+    const { poziom, tury } = daneKrwawienia(dane);
+    const efekt = await ActiveEffect.implementation.fromStatusEffect("krwawienie");
+    efekt.updateSource({ name: this.#nazwaStanu("krwawienie", poziom), flags: { [SYSTEM_ID]: { poziom, tury } } });
+    await ActiveEffect.implementation.create(efekt, { parent: this });
+    return true;
+  }
+
+  /** Zmień poziom albo czas jednego Krwawienia. Zejście do zera je kończy. */
+  async zmienKrwawienie(id, zmiany) {
+    const jest = this.krwawienia.find(k => k.id === id);
+    if (!jest) return;
+    const nowe = { poziom: jest.poziom, tury: jest.tury, ...zmiany };
+    if (nowe.poziom < 1 || nowe.tury < 1) return this.deleteEmbeddedDocuments("ActiveEffect", [id]);
+    const { poziom, tury } = daneKrwawienia(nowe);
+    return this.updateEmbeddedDocuments("ActiveEffect", [{ _id: id, name: this.#nazwaStanu("krwawienie", poziom), flags: { [SYSTEM_ID]: { poziom, tury } } }]);
   }
 
   #nazwaStanu(id, poziom) {
@@ -137,7 +195,7 @@ export class EleoraActor extends Actor {
 
   /**
    * Zadaj obrażenia (lista z rules/obrazenia.policzObrazenia). Fizyczne/Obuchowe → liczniki, Zatrucie → tor,
-   * Krwawienie/Podpalenie → poziomy stanów. Zatrucie ponad limit zamienia się w Fizyczne.
+   * Podpalenie → poziom stanu, Krwawienie → jedno nowe o takim poziomie. Zatrucie ponad limit zamienia się w Fizyczne.
    * Przy Zdrowiu ≤ 0 nakłada Nieprzytomność, a jeśli były Fizyczne, postać zaczyna umierać (rules/rany.mjs).
    * @param {{typDocelowy:string, wynik:number}[]} obrazenia
    * @param {{stany?:string[], zrodlo?:string, miejsce?:number}} [opcje]  dodatkowe stany (np. z broni),
@@ -181,7 +239,7 @@ export class EleoraActor extends Actor {
 
   /**
    * Postać spada do 0 Zdrowia od Fizycznych: krwawi, dopóki ktoś jej nie opatrzy albo nie uleczy
-   * (Krwawienie umierającego nie wygasa po 3 turach). Kolejne obrażenia tylko zapisują najniższe Zdrowie.
+   * (czas Krwawień umierającego stoi). Kolejne obrażenia tylko zapisują najniższe Zdrowie.
    * Z wyłączoną tabelą ran (wariant dla początkujących) postać od razu ginie.
    * @returns {Promise<string>} komunikat do czatu (pusty, gdy postać już umierała)
    */
@@ -197,7 +255,7 @@ export class EleoraActor extends Actor {
     }
     await this.setFlag(SYSTEM_ID, "umierajacy", { miejsce: miejsce ?? null, najnizsze: zdrowie });
     if (!this.maStan("krwawienie")) await this.ustawStan("krwawienie", 1);
-    return game.i18n.format("EL.Rana.umiera", { nazwa: this.name });
+    return game.i18n.format("EL.Rana.umiera", { nazwa: this.name, trudnosc: trudnoscTamowania(this.krwawienia) });
   }
 
   /**

@@ -120,7 +120,7 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 
 | Stan | Działanie | Limit |
 |---|---|---|
-| Krwawienie | 1 obrażenie na koniec każdej z 3 tur. Tamowanie: Medycyna, Trudność 2, +1 za każde kolejne nałożenie | 3 |
+| Krwawienie | 1 obrażenie na koniec każdej z 3 tur. Tamowanie: Medycyna, Trudność 2, +1 za każde kolejne nałożenie. W systemie każde nałożenie ma własny poziom i czas, a razem zadają najwyżej 3 obrażenia na turę | 3 |
 | Osłabienie | −2 kości do następnego testu | 3 |
 | Osaczenie | 4 sąsiadujących przeciwników: −2 do Obrony | |
 | Oślepienie | Wyczuwa tylko sąsiednie pola; nie atakuje niesąsiadujących na początku rundy; ataki na nią z niesąsiednich pól jak z Zaskoczenia. Bez kar do kości (lista zmian, grudzień 2026). W systemie: sąsiedztwo z pozycji żetonów w chwili ataku, nie na początku rundy | |

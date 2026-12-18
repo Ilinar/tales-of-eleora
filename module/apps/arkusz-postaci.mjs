@@ -17,6 +17,7 @@ import { opisaneCechy } from "../czat/karty.mjs";
 import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
 import { poziomyTypu, stanPoziomu, maZdolnosc } from "../rules/rozwoj.mjs";
+import { moznaNalozyc, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { daneNakladania, opisEfektow } from "../walka/efekty-czasowe.mjs";
 import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy } from "../postac/rozwoj.mjs";
 
@@ -89,6 +90,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       poziomNaCzat: ArkuszPostaci.#poziomNaCzat,
       poziomEdytuj: ArkuszPostaci.#poziomEdytuj,
       efektTury: ArkuszPostaci.#efektTury,
+      krwawienieDodaj: ArkuszPostaci.#krwawienieDodaj,
+      krwawienieZmien: ArkuszPostaci.#krwawienieZmien,
+      krwawienieUsun: ArkuszPostaci.#krwawienieUsun,
       akcja: ArkuszPostaci.#akcja,
       stan: ArkuszPostaci.#stan,
       celPoziom: ArkuszPostaci.#celPoziom,
@@ -156,7 +160,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     }));
 
     const aktywne = aktor.stany;
-    const stany = Object.entries(STANY).map(([id, def]) => ({
+    // Krwawienia mają własne wpisy z poziomem i czasem w ramce „Efekty czasowe”.
+    const stany = Object.entries(STANY).filter(([id]) => id !== "krwawienie").map(([id, def]) => ({
       id, max: def.max, poziom: aktywne[id] ?? 0, nazwa: L(`EL.Stan.${id}.nazwa`), opis: L(`EL.Stan.${id}.opis`), ikona: def.ikona
     }));
     // Nałożone stany zawsze widoczne na górze, reszta w zwijanej liście.
@@ -217,6 +222,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       ustawienia,
       panelWalki, panele,
       plemie, stan, archetypy, archetypyKrotko, cele,
+      krwawienia: aktor.krwawienia, ikonaKrwawienia: STANY.krwawienie.ikona,
+      mozeKrwawic: moznaNalozyc(aktor.krwawienia),
+      tamowanie: game.i18n.format("EL.Krwawienie.tamowanie", { trudnosc: trudnoscTamowania(aktor.krwawienia) }),
       efektyCzasowe: typ("efekt").map(i => ({ item: i, opis: opisEfektow(i.system.efekty) })),
       zdolnosciLuzem: typ("zdolnosc").filter(i => !i.system.zrodlo),
       pdKoszty: this.#kosztyPd(),
@@ -572,6 +580,21 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!item) return;
     const tury = item.system.tury + Number(el.dataset.zmiana);
     return tury > 0 ? item.update({ "system.tury": tury }) : item.delete();
+  }
+
+  static async #krwawienieDodaj() {
+    return this.document.nalozKrwawienie();
+  }
+
+  /** Plus i minus przy poziomie albo czasie jednego Krwawienia (data-pole: poziom albo tury). */
+  static async #krwawienieZmien(ev, el) {
+    const k = this.document.krwawienia.find(x => x.id === el.closest("[data-krwawienie]").dataset.krwawienie);
+    const { pole, zmiana } = el.dataset;
+    if (k) return this.document.zmienKrwawienie(k.id, { [pole]: k[pole] + Number(zmiana) });
+  }
+
+  static async #krwawienieUsun(ev, el) {
+    return this.document.zmienKrwawienie(el.closest("[data-krwawienie]").dataset.krwawienie, { poziom: 0 });
   }
 
   static async #itemPrzelacz(ev, el) {

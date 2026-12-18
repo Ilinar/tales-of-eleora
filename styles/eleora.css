@@ -116,6 +116,8 @@
 
 .eleora .wpis { display: flex; gap: 0.3rem; align-items: center; margin-bottom: 0.2rem; }
 .eleora .wpis input[type="text"] { flex: 1; }
+.eleora .efekt-nakladany .wpis label { display: flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+.eleora .efekt-nakladany .wpis label input { width: 4rem; }
 .eleora .wpis.naglowki { font-size: 0.75em; color: var(--el-szary); }
 .eleora .wpis.naglowki span:first-child { flex: 1; }
 
@@ -164,6 +166,8 @@
 .eleora .lista-przedmiotow .nazwa { flex: 1; cursor: pointer; }
 .eleora .lista-przedmiotow .info { font-size: 0.8em; color: var(--el-szary); }
 
+.eleora .dodaj.nieaktywny { opacity: 0.4; }
+.eleora .krwawienia img { filter: brightness(0) opacity(0.75); border: none; }
 .eleora .lista-przedmiotow .tury { display: inline-flex; gap: 0.25rem; align-items: center; white-space: nowrap; font-size: 0.85em; }
 .eleora .efekt-nakladany { margin: 0.4rem 0; }
 .eleora .efekt-nakladany > summary { cursor: pointer; }

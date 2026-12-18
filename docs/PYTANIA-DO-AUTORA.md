@@ -45,6 +45,9 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
     którą MG włącza w ustawieniach.
 11. **Pancerz pod innym pancerzem**: Przeszywanica i Żupan Bojowy mają w tabeli premie z plusem, które działają pod innym
     pancerzem, ale ich Odporność 1 jest bez plusa. Czy ta Odporność też się wtedy liczy? Przyjęte: tak.
+12. **Kilka Krwawień naraz**: czy jeden udany test Medycyny tamuje wszystkie Krwawienia, czy każde trzeba tamować osobno?
+    W systemie gracz albo MG sam usuwa wpisy po teście. Czy czwarte Krwawienie nic nie robi (przyjęte), czy odnawia czas
+    poprzednich? Czy razem zadają najwyżej 3 obrażenia na turę (przyjęte)?
 
 ## Archetypy, typy i plemiona na stronie
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość
