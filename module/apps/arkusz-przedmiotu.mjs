@@ -77,6 +77,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
   async _prepareContext(options) {
     const ctx = await super._prepareContext(options);
     const item = this.document;
+    const czysty = html => foundry.utils.cleanHTML(html ?? "");
     const bojowe = Object.fromEntries(UMIEJETNOSCI_BOJOWE.map(k => [k, UMIEJETNOSCI[k]]));
     return Object.assign(ctx, {
       item, s: item.system, typ: item.type, edytowalny: this.isEditable,
@@ -108,9 +109,10 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       ekwipunekPrzedmiotu: ["bron", "pancerz", "tarcza", "przedmiot"].includes(item.type),
       maPoziomy: item.type === "archetyp" || item.type === "typ",
       poziomyEdycja: (item.system.poziomy ?? []).map((p, i) => ({
-        ...p, numer: i + 1, podglad: foundry.utils.cleanHTML(p.opis), efekty: efektyDoEdycji(p.efekty), sciezka: `system.poziomy.${i}`,
+        ...p, numer: i + 1, podglad: czysty(p.opis), efekty: efektyDoEdycji(p.efekty), sciezka: `system.poziomy.${i}`,
         czasowy: czasowyDoEdycji(p.czasowy, `system.poziomy.${i}`, p.nazwa)
       })),
+      drogi: (item.system.drogi ?? []).map(d => ({ ...d, opis: czysty(d.opis), poziomy: d.poziomy.map(p => ({ ...p, opis: czysty(p.opis) })) })),
       opcjeDrog: item.type === "typ" && item.system.drogi.length
         ? { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(item.system.drogi.map(d => [d.nazwa, d.nazwa])) } : null,
       opisHTML: await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis, { relativeTo: item, secrets: item.isOwner })
@@ -151,7 +153,9 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
     return dane;
   }
 
+  /** Najpierw zapis formularza: lista idzie do bazy w całości, więc zmiana sprzed chwili mogłaby zginąć. */
   static async #dodajWpis(ev, el) {
+    await this.submit();
     const sciezka = el.dataset.sciezka;
     const pole = this.document.system.schema.getField(sciezka.replace(/^system\./, "").replace(/\.\d+(?=\.)/g, ".element"));
     const lista = foundry.utils.deepClone(foundry.utils.getProperty(this.document._source, sciezka) ?? []);
@@ -160,6 +164,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   static async #usunWpis(ev, el) {
+    await this.submit();
     const sciezka = el.dataset.sciezka;
     const lista = foundry.utils.deepClone(foundry.utils.getProperty(this.document._source, sciezka) ?? []);
     lista.splice(Number(el.dataset.indeks), 1);

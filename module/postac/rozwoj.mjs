@@ -47,7 +47,9 @@ export function zarejestrujRozwoj() {
   });
   // Typ wskazuje archetyp nazwą, więc zmiana nazwy archetypu musi przejść na jego typy.
   Hooks.on("preUpdateItem", (item, zmiany, opcje) => {
-    if (item.type === "archetyp" && zmiany.name && zmiany.name !== item.name) opcje.eleoraStaraNazwa = item.name;
+    if (item.type !== "archetyp" || !zmiany.name || zmiany.name === item.name) return;
+    if (item.parent instanceof Actor) zmiany.name = wolnaNazwaArchetypu(item.parent, zmiany.name, item.id);
+    opcje.eleoraStaraNazwa = item.name;
   });
   Hooks.on("updateItem", async (item, zmiany, opcje, userId) => {
     if (!mojaZmiana(item, opcje, userId)) return;
@@ -76,6 +78,21 @@ function poDodaniu(aktor, item) {
   }
 }
 
+/** Nazwa łączy archetyp z typem, więc na jednej postaci nie może się powtarzać: zajęta dostaje numer. */
+export function wolnaNazwaArchetypu(aktor, podstawa, pominId = null) {
+  const zajete = aktor.items.filter(i => i.type === "archetyp" && i.id !== pominId).map(i => i.name);
+  let nazwa = podstawa;
+  for (let n = 2; zajete.includes(nazwa); n++) nazwa = `${podstawa} ${n}`;
+  return nazwa;
+}
+
+/** Opis zapisany bez synchronizacji (edytor otwarty w czasie odświeżenia): przenieś go po zamknięciu edytora. */
+export function poZapisieOpisu(item) {
+  if (!(item.parent instanceof Actor) || item.parent.type === "bestia") return;
+  if (item.type === "zdolnosc") zapiszWArchetypie(item.parent, item, { system: { opis: true } });
+  else if (zPoziomami(item)) uzgodnijZdolnosci(item.parent);
+}
+
 /** Uzgadnianie jednej postaci idzie po kolei: dwa naraz dodałyby tę samą zdolność dwa razy. */
 const kolejki = new WeakMap();
 function poKolei(aktor, praca) {
@@ -85,9 +102,14 @@ function poKolei(aktor, praca) {
   return wynik;
 }
 
-/** Zdolności na karcie zgodne z archetypami, typami i ich poziomem. */
-export function uzgodnijZdolnosci(aktor) {
-  return aktor.type === "bestia" ? Promise.resolve() : poKolei(aktor, () => uzgodnij(aktor));
+/** Zdolności na karcie zgodne z archetypami, typami i ich poziomem, także na niepowiązanych żetonach tej postaci. */
+export async function uzgodnijZdolnosci(aktor) {
+  if (aktor.type === "bestia") return;
+  await poKolei(aktor, () => uzgodnij(aktor));
+  if (aktor.isToken) return;
+  for (const t of aktor.getDependentTokens()) {
+    if (!t.actorLink && t.actor?.isOwner) await poKolei(t.actor, () => uzgodnij(t.actor));
+  }
 }
 
 async function uzgodnij(aktor) {

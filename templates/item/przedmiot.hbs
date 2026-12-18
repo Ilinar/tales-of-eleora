@@ -161,9 +161,9 @@
       {{#with czasowy}}{{> "systems/tales-of-eleora/templates/item/nakladany.hbs"}}{{/with}}
     </details>
     {{/each}}
-    {{#if s.drogi.length}}
+    {{#if drogi.length}}
     <h4>{{localize "EL.Archetyp.drogi"}}</h4>
-    {{#each s.drogi}}
+    {{#each drogi}}
     <details class="poziom-edycja">
       <summary>{{nazwa}}</summary>
       {{{opis}}}

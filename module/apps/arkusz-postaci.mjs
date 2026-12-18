@@ -16,7 +16,7 @@ import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSC
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
 import { poziomyTypu, stanPoziomu, maZdolnosc } from "../rules/rozwoj.mjs";
 import { daneNakladania, opisEfektow } from "../walka/efekty-czasowe.mjs";
-import { archetypyPostaci, kosztRozwojuPostaci } from "../postac/rozwoj.mjs";
+import { archetypyPostaci, kosztRozwojuPostaci, wolnaNazwaArchetypu } from "../postac/rozwoj.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -265,6 +265,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     // Osiągnięty poziom ma na karcie osobny przedmiot „zdolnosc”; dalsze są tylko wpisem w archetypie albo typie.
     const kolumna = item => poziomyTypu(item.system).filter(maZdolnosc).map(p => ({
       numer: p.numer, nazwa: p.nazwa, opis: foundry.utils.cleanHTML(p.opis), stan: stanPoziomu(p.numer, poziom), itemId: item.id,
+      bezEdycji: p.droga && p.numer > poziom,
       zdolnosc: this.document.items.find(i => i.type === "zdolnosc" && i.system.zrodlo === item.id && i.system.poziom === p.numer) ?? null
     }));
     const kolA = archetyp ? kolumna(archetyp) : [];
@@ -446,13 +447,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (typMagii) system.typMagii = typMagii;
     if (typ === "typ") system.archetyp = archetyp;
     let name = game.i18n.localize(`TYPES.Item.${typ}`);
-    if (typ === "archetyp") {
-      // Nazwa łączy archetyp z typem, więc nie może się powtarzać. Archetyp brakujący typowi bierze nazwę z typu.
-      const podstawa = archetyp || game.i18n.localize("EL.Archetyp.nowyArchetyp");
-      const zajete = this.document.items.filter(i => i.type === "archetyp").map(i => i.name);
-      name = podstawa;
-      for (let n = 2; zajete.includes(name); n++) name = `${podstawa} ${n}`;
-    } else if (typ === "typ") name = game.i18n.localize("EL.Archetyp.nowyTyp");
+    // Archetyp, którego brakuje typowi, bierze nazwę z typu.
+    if (typ === "archetyp") name = wolnaNazwaArchetypu(this.document, archetyp || game.i18n.localize("EL.Archetyp.nowyArchetyp"));
+    else if (typ === "typ") name = game.i18n.localize("EL.Archetyp.nowyTyp");
     const [item] = await this.document.createEmbeddedDocuments("Item", [{
       name, type: typ, system,
       ...(IKONY_PRZEDMIOTOW[typ] ? { img: IKONY_PRZEDMIOTOW[typ] } : {})

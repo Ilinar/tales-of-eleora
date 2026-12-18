@@ -5,6 +5,7 @@
 import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, TYPY_OBRAZEN } from "../config.mjs";
 import { maCzasowy, poTurze, celeNakladania } from "../rules/efekty-czasowe.mjs";
 import { rozstrzygnijSpor } from "../rules/starcie.mjs";
+import { efektOkrzyku } from "../rules/magia.mjs";
 import { etykietaCelu } from "../apps/arkusz-przedmiotu.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { ocenKarte, wynikCelu } from "../czat/karty.mjs";
@@ -49,12 +50,26 @@ export function daneNakladania(aktor, item) {
 
 const daneZWiadomosci = message => message?.getFlag(SYSTEM_ID, "karta")?.nakladanie ?? message?.getFlag(SYSTEM_ID, "nakladanie") ?? null;
 
+/** Prośby idą po kolei, a jedna wiadomość nakłada efekt na dany cel tylko raz (dwuklik nie podwaja stanów). */
+let kolejka = Promise.resolve();
+const wykonane = new Set();
+function naloz(dane) {
+  const klucz = `${dane.wiadomosc}|${dane.cel}`;
+  const praca = kolejka.then(async () => {
+    const nalozono = game.messages.get(dane.wiadomosc)?.getFlag(SYSTEM_ID, "nalozono") ?? [];
+    if (wykonane.has(klucz) || nalozono.includes(dane.cel)) return;
+    if (await nalozNaAktora(dane)) wykonane.add(klucz);
+  });
+  kolejka = praca.catch(() => {});
+  return praca;
+}
+
 /** Nałóż efekt z wiadomości na aktora. Działa u właściciela celu albo u MG. */
-async function naloz({ wiadomosc, cel }) {
+async function nalozNaAktora({ wiadomosc, cel }) {
   const message = game.messages.get(wiadomosc);
   const d = daneZWiadomosci(message);
   const aktor = d && await fromUuid(cel);
-  if (!aktor?.system?.zdrowie) return;
+  if (!aktor?.system?.zdrowie) return false;
   if (d.efekty.length) {
     // Nałożony w turze tego aktora: ta tura się nie liczy.
     const swiezy = d.tury > 0 && game.combats.some(c => c.started && c.combatant?.actor?.uuid === aktor.uuid);
@@ -69,6 +84,7 @@ async function naloz({ wiadomosc, cel }) {
   const e = foundry.utils.escapeHTML;
   await naCzat(F("EL.Efekt.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), opis: e(opis), tury: d.efekty.length ? `, ${opisTur(d.tury)}` : "" }), { aktor });
   await wykonaj("nalozono", { wiadomosc, cel }, message.isOwner);
+  return true;
 }
 
 /** Zapamiętaj na wiadomości, kto już dostał efekt (przycisk się wyłącza). */
@@ -87,7 +103,9 @@ function stanKarty(message, d) {
   const karta = message.getFlag(SYSTEM_ID, "karta");
   if (!karta) return { zdany: true, cele: d.cele };
   const ocena = ocenKarte(karta);
-  const zdany = karta.atak ? true : ocena.zdany;
+  // Okrzyk „za każde N sukcesów”: bez choćby jednego Zaliczenia nic nie działa.
+  const bezZaliczen = karta.okrzyk?.wymagane > 0 && !efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane);
+  const zdany = karta.atak ? true : ocena.zdany && !bezZaliczen;
   const spor = karta.spor?.cele.map(c => ({
     aktor: c.aktor, wygrany: !!c.odpowiedz && rozstrzygnijSpor({ inicjator: ocena.sukcesy, przeciwnik: c.odpowiedz.sukcesy }).wygrywa === "inicjator"
   }));
@@ -98,7 +116,8 @@ function stanKarty(message, d) {
 /** Hook renderChatMessageHTML: opis efektu i przyciski „Nałóż” pod kartą. */
 export function podepnijNakladanie(message, html) {
   const d = daneZWiadomosci(message);
-  if (!d) return;
+  // Rzut ukryty przed tym użytkownikiem: ramka zdradziłaby efekt i wynik.
+  if (!d || !message.isContentVisible) return;
   const { zdany, cele } = stanKarty(message, d);
   if (!zdany) return;
   const wlasciciel = uuid => !!fromUuidSync(uuid, { strict: false })?.isOwner;

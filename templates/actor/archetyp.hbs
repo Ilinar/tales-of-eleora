@@ -51,20 +51,6 @@
     {{/if}}
   </section>
   {{/each}}
-  {{#if zdolnosciLuzem.length}}
-  <section class="ramka">
-    <h4>{{localize "EL.Archetyp.zdolnosciLuzem"}}</h4>
-    <ul class="lista-przedmiotow">
-      {{#each zdolnosciLuzem}}
-      <li class="draggable" data-item-id="{{id}}">
-        <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
-        {{#if system.efekty.length}}<a data-action="itemPrzelacz" data-pole="aktywna" class="przelacznik {{#if system.aktywna}}wlaczony{{/if}}" data-tooltip="EL.Archetyp.zdolnoscWlacz"><i class="fa-solid {{#if system.aktywna}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>{{/if}}
-        <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
-        <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
-      </li>
-      {{/each}}
-    </ul>
-  </section>
-  {{/if}}
+  {{> "systems/tales-of-eleora/templates/actor/czesci/zdolnosci-luzem.hbs"}}
   {{#if archetypy.length}}<p class="wskazowka">{{localize "EL.Archetyp.przeciagnij"}}</p>{{/if}}
 </section>
