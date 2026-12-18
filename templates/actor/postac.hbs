@@ -24,7 +24,7 @@
         <input type="number" name="system.splendor.bazowy" value="{{s.splendor.bazowy}}" data-tooltip="EL.Splendor.bazowy">
         <span class="wyliczone" data-tooltip="EL.Splendor.razem">= {{s.splendor.wartosc}}</span></label>
       <h4>{{localize "EL.Arkusz.opis"}}</h4>
-      <prose-mirror name="system.opis.tekst" data-document-uuid="{{aktor.uuid}}" value="{{s.opis.tekst}}" {{#unless edytowalny}}disabled{{/unless}}>{{{opisHTML}}}</prose-mirror>
+      <prose-mirror toggled name="system.opis.tekst" data-document-uuid="{{aktor.uuid}}" value="{{s.opis.tekst}}" {{#unless edytowalny}}disabled{{/unless}}>{{{opisHTML}}}</prose-mirror>
     </section>
 
     <section class="ramka cechy">

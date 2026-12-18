@@ -87,7 +87,12 @@
 .eleora .dwie-kolumny { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 .eleora .trzy-kolumny { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
 .eleora .pole { display: grid; grid-template-columns: 9em 1fr auto; align-items: center; gap: 0.3rem; margin-bottom: 0.2rem; }
-.eleora prose-mirror { min-height: 120px; background: rgba(255,255,255,0.5); }
+.eleora prose-mirror { min-height: 220px; background: rgba(255,255,255,0.5); }
+/* Opis zamknięty: gotowy tekst na całą wysokość i ołówek widoczny stale (Foundry pokazuje go dopiero po najechaniu). */
+.eleora prose-mirror.inactive { min-height: 2.4rem; }
+.eleora prose-mirror.inactive .editor-content { position: static; padding: 0.2rem 2.4rem 0.2rem 0.4rem; cursor: auto; }
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) prose-mirror button.toggle:enabled { display: block; color: var(--el-akcent); background: transparent; border: none; }
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) prose-mirror button.toggle:enabled:hover { color: var(--el-akcent-jasny); }
 
 .eleora .mody-grup { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.3rem; font-size: 0.9em; }
 

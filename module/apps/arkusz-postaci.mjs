@@ -6,6 +6,7 @@ import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU,
   UMIEJETNOSCI_MAGII, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR
 } from "../config.mjs";
+import { zapamietajEdytory, przywrocEdytory } from "./edytor-opisu.mjs";
 import { rzutZaklecia, rzutOkrzyku } from "../walka/magia.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
@@ -278,6 +279,16 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     ctx.czesc = partId;
     ctx.widoczna = this.zakladka === "wszystko" || this.zakladka === partId;
     return ctx;
+  }
+
+  _preSyncPartState(partId, nowy, poprzedni, stan) {
+    super._preSyncPartState(partId, nowy, poprzedni, stan);
+    zapamietajEdytory(poprzedni, stan);
+  }
+
+  _syncPartState(partId, nowy, poprzedni, stan) {
+    super._syncPartState(partId, nowy, poprzedni, stan);
+    przywrocEdytory(this, nowy, stan);
   }
 
   _onRender(ctx, options) {

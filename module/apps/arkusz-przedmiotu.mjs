@@ -3,6 +3,7 @@ import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA
 } from "../config.mjs";
+import { zapamietajEdytory, przywrocEdytory } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -78,6 +79,16 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
         ? { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(item.system.drogi.map(d => [d.nazwa, d.nazwa])) } : null,
       opisHTML: await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis, { relativeTo: item, secrets: item.isOwner })
     });
+  }
+
+  _preSyncPartState(partId, nowy, poprzedni, stan) {
+    super._preSyncPartState(partId, nowy, poprzedni, stan);
+    zapamietajEdytory(poprzedni, stan);
+  }
+
+  _syncPartState(partId, nowy, poprzedni, stan) {
+    super._syncPartState(partId, nowy, poprzedni, stan);
+    przywrocEdytory(this, nowy, stan);
   }
 
   /** Po zmianie rodzaju efektu jego cel może nie pasować: ustaw wtedy pierwszy dozwolony. */
