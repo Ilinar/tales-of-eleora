@@ -9,6 +9,22 @@ Jak czytać wpisy:
 - **Decyzja użytkownika**: tak robimy;
 - **Do ustalenia**: o to trzeba zapytać albo to sprawdzić przed zmianą.
 
+## Kolejność prac
+
+Numery to wpisy z listy poniżej. Jedna partia to jedna praca: zmiany, testy, sprawdzenie i commit.
+
+1. **Walka i pancerze:** Krwawienie (1), Zaskoczenie jako zasada domowa (2), bonusy do Obrony i Odskoku (3), nadmiar
+   Zatrucia (4), typ pancerza i noszenie dwóch pancerzy (9). Na początku, bo jest tu błąd, a reszta zmienia te same
+   wyliczenia.
+2. **Wygoda kart:** Wola, Hart, Zwinność, Odskok i Bieg u bestii (5, 6, 7), napis na karcie okrzyku (14), przypięty
+   pasek zakładek (15), opis otwierany do edycji (16). Drobne zmiany wyglądu, bez nowych zasad.
+3. **Archetypy:** zdolności jako osobne przedmioty i archetyp dodawany ręcznie (10), wybór plemienia i stanu z listy (17).
+   Największa partia.
+4. **Efekty zaklęć:** pole efektów w zaklęciu i nakładanie stanów na cel (11, 12).
+5. **Doświadczenie:** automatyczne naliczanie kosztu PD (18). Po archetypach, bo liczy też ich koszt.
+
+Poza partiami: limity bestii z Intuicją (8) przy spisywaniu bestii, formuły zaklęć (13) jako osobna praca po poprawkach.
+
 ## A. Możliwe błędy, do sprawdzenia
 
 1. **Krwawienie nie znika po 3 turach**, choć zadaje obrażenia.
@@ -86,8 +102,8 @@ Jak czytać wpisy:
    - Stan w kodzie: system sumuje wszystkie założone pancerze. Dla Przeszywanicy i Żupana pod innym pancerzem wynik
      jest zgodny z tabelą, bo premie są równe zwykłym wartościom. System pozwala jednak zsumować też dwa pancerze bez
      takiej premii, np. Kolczugę i Karacenę.
-   - Do ustalenia: czy Odporność 1 Przeszywanicy i Żupana (w tabeli bez plusa) liczy się pod innym pancerzem. Teraz się
-     liczy.
+   - Czy Odporność 1 Przeszywanicy i Żupana (w tabeli bez plusa) liczy się pod innym pancerzem: pytanie do autora
+     w `docs/PYTANIA-DO-AUTORA.md`. Do odpowiedzi zostaje tak, jak jest, czyli się liczy.
 10. **Archetypy i typy: zdolności jako osobne przedmioty oraz archetyp dodany ręcznie.**
     - **Zdolności jako osobne przedmioty (decyzja użytkownika).** Gdy dodajesz archetyp albo typ, na kartę wpadają też
       jego zdolności, tak jak talenty w WFRP4e. Każda jest osobnym przedmiotem z własnym opisem i efektami, które można

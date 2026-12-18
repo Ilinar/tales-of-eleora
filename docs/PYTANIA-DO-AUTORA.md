@@ -42,6 +42,8 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
 10. **Zaskoczenie na początku walki**: „Jeśli postać nie wykonała jeszcze w tej walce żadnej Tury, jest traktowana,
     jakby była Zaskoczona”. Czy dotyczy to każdej walki, czy tylko walki z Turą Zaskoczenia? W systemie na razie każdej:
     wszyscy są Zaskoczeni do swojej pierwszej tury. Ma to zostać zasadą domową do włączenia (decyzja użytkownika).
+11. **Pancerz pod innym pancerzem**: Przeszywanica i Żupan Bojowy mają w tabeli premie z plusem, które działają pod innym
+    pancerzem, ale ich Odporność 1 jest bez plusa. Czy ta Odporność też się wtedy liczy? Przyjęte: tak.
 
 ## Archetypy, typy i plemiona na stronie
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość
