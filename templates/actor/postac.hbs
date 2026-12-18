@@ -1,5 +1,6 @@
 <section class="tab-czesc zakladka-postac {{#unless widoczna}}ukryta{{/unless}}">
   <h2 class="tytul-zakladki">{{localize "EL.Zakladka.postac"}}</h2>
+  {{#if kreatorNaPostaci}}<button type="button" class="otworz-kreator" data-action="kreator"><i class="fa-solid fa-hat-wizard"></i> {{localize "EL.Kreator.otworz"}}</button>{{/if}}
   <div class="dwie-kolumny">
     <section class="ramka rysopis">
       <h3>{{localize "EL.Arkusz.rysopis"}}</h3>

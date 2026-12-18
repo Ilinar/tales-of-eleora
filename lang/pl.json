@@ -721,6 +721,96 @@
       "gryfy": "Gryfy na start", "grosze": "Grosze na start", "limitGryfow": "Limit wydatków przy tworzeniu (Gryfy)",
       "ekwipunekStartowy": "Ekwipunek startowy (nazwy z kompendiów)"
     },
+    "Kreator": {
+      "tytul": "Kreator postaci: {nazwa}",
+      "otworz": "Kreator postaci",
+      "krok": {
+        "punkty": "Punkty i limity",
+        "plemie": "Plemię",
+        "stan": "Stan",
+        "typ": "Archetyp i Typ",
+        "atuty": "Atuty",
+        "atrybuty": "Atrybuty i umiejętności",
+        "koniec": "Podsumowanie"
+      },
+      "opis": {
+        "punkty": "Sprawdź, ile PD ma postać na start i ile z nich może wydać na atuty. Jeśli chcesz coś zmienić, uzgodnij to z MG.",
+        "plemie": "Wybierz plemię. Kliknij nazwę, żeby przeczytać opis. Postać dostanie umiejętności startowe i premie plemienia.",
+        "stan": "Wybierz stan. Wyższy stan kosztuje PD, ale daje inne umiejętności i lepszy ekwipunek na start.",
+        "typ": "Wybierz archetyp, a w nim typ. Pierwszy archetyp jest za darmo, drugi kosztuje 50 PD, a każdy następny o 50 PD więcej.",
+        "atuty": "Wybierz Cechy i Zdolności. Cechy negatywne dają dodatkowe PD, łącznie najwyżej 50.",
+        "atrybuty": "Rozdaj pozostałe PD. Przy tworzeniu postaci atrybut może mieć najwyżej poziom 3, a umiejętność najwyżej dwa razy wyższy poziom niż jej atrybut. Żeby podnieść atrybut, najpierw podnieś jedną z jego umiejętności do najwyższego możliwego poziomu. Woli to nie dotyczy, bo nie ma umiejętności.",
+        "koniec": "Sprawdź uwagi i zakończ tworzenie postaci."
+      },
+      "limitCech": "Limit PD na Cechy",
+      "limitZdolnosci": "Limit PD na Zdolności",
+      "limitAtutow": "Wspólny limit PD na Cechy i Zdolności",
+      "limityWskazowka": "Do Cech należą cechy plemienne i pozytywne, a do Zdolności użytkowe i bojowe. Zmiana dotyczy tylko tej postaci. Wartości dla nowych postaci MG ustawia w ustawieniach gry.",
+      "punkty": "Punkty Doświadczenia",
+      "wydatki": "Wydatki",
+      "dostepne": "Razem",
+      "wydane": "Wydane",
+      "zostalo": "Zostało",
+      "zrodlo": {
+        "start": "Na start",
+        "negatywne": "Z cech negatywnych",
+        "bonus": "Ze zmarłej postaci",
+        "zdobyte": "Zdobyte na sesjach"
+      },
+      "suma": {
+        "cechy": "Cechy",
+        "zdolnosci": "Zdolności",
+        "atuty": "Cechy i Zdolności razem"
+      },
+      "atuty": {
+        "cechy": "Cechy plemienne i pozytywne",
+        "zdolnosci": "Zdolności użytkowe i bojowe",
+        "negatywne": "Cechy negatywne"
+      },
+      "doWyboru": "Do wyboru",
+      "zmienNa": "Zmień na",
+      "zamien": "Zamień",
+      "dodajZa": "Dodaj za {koszt} PD",
+      "wymaga": "Wymaga",
+      "wlasnyAtut": "Dodaj własny atut, którego nie ma na liście",
+      "nowyAtut": "Nowy atut",
+      "brakTypu": "brak typu",
+      "bezArchetypu": "Bez archetypu",
+      "usunTyp": "Usuń typ razem z archetypem",
+      "podnies": "Podnieś poziom",
+      "obniz": "Obniż poziom",
+      "kosztNastepnego": "Koszt następnego poziomu",
+      "startowy": "startowy",
+      "startowyOpis": "Darmowy poziom z plemienia albo stanu",
+      "uwagi": "Uwagi",
+      "bezUwag": "Postać jest zgodna z zasadami tworzenia.",
+      "uwagiOpis": "Mimo uwag możesz zakończyć tworzenie postaci, jeśli MG się na to zgadza.",
+      "uwaga": {
+        "brak": {
+          "plemie": "Postać nie ma plemienia.",
+          "stan": "Postać nie ma stanu.",
+          "typ": "Postać nie ma typu."
+        },
+        "pd": "Brakuje {ile} PD: postać wydała więcej, niż ma.",
+        "limit": "{grupa}: wydane {suma} PD, a limit to {limit} PD.",
+        "atrybut": "{nazwa}: poziom {poziom}. Przy tworzeniu postaci atrybut może mieć najwyżej poziom {limit}.",
+        "podniesienie": "{nazwa}: żeby mieć poziom {poziom}, postać musi mieć jedną z umiejętności tego atrybutu co najmniej na poziomie {potrzebny}.",
+        "umiejetnosc": "{nazwa}: poziom {poziom}. Przy takim atrybucie umiejętność może mieć najwyżej poziom {limit}.",
+        "typ": "{nazwa}: poziom {poziom}. Przy tworzeniu postaci typ może mieć najwyżej poziom {limit}."
+      },
+      "zostaje": "Do zrobienia na karcie",
+      "zakupy": "Ekwipunek: przy tworzeniu postaci możesz wydać na zakupy do {gryfy} Złotych Gryfów.",
+      "zaklecia": "Zaklęcia, receptury i okrzyki: przeciągnij je z kompendiów na kartę albo dodaj własne.",
+      "rysopis": "Imię, portret i opis postaci.",
+      "niewydane": "Niewydane PD ({ile}) przepadają. Trafią do „Ręcznych poprawek” na zakładce Doświadczenie.",
+      "wpisNiewydane": "Niewydane PD z tworzenia postaci",
+      "zakonczone": "Tworzenie tej postaci jest zakończone.",
+      "wstecz": "Wstecz",
+      "dalej": "Dalej",
+      "zakoncz": "Zakończ tworzenie",
+      "wznow": "Wróć do tworzenia",
+      "blad": "Nie udało się zapisać zmiany w kreatorze. Spróbuj jeszcze raz."
+    },
     "PD": {
       "dostepne": "Punkty Doświadczenia",
       "poziom": "Poziom Doświadczenia",

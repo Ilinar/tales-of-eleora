@@ -1,0 +1,7 @@
+<footer class="kreator-stopka">
+  {{#if poprzedni}}<button type="button" data-action="krok" data-krok="{{poprzedni}}"><i class="fa-solid fa-arrow-left"></i> {{localize "EL.Kreator.wstecz"}}</button>{{/if}}
+  <span class="odstep"></span>
+  {{#if nastepny}}<button type="button" data-action="krok" data-krok="{{nastepny}}">{{localize "EL.Kreator.dalej"}} <i class="fa-solid fa-arrow-right"></i></button>
+  {{else if zakonczone}}<button type="button" data-action="wznow"><i class="fa-solid fa-rotate-left"></i> {{localize "EL.Kreator.wznow"}}</button>
+  {{else}}<button type="button" data-action="zakoncz"><i class="fa-solid fa-check"></i> {{localize "EL.Kreator.zakoncz"}}</button>{{/if}}
+</footer>

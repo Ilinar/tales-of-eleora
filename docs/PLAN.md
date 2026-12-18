@@ -93,8 +93,15 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    w turze bez Inkantacji, kara do Mocy przy ujemnej Koncentracji, skutki nieudanej Inkantacji według typu magii
    (Arkana: Fiz., Wiara: Zerwanie i Zmęczenie, Emanacje: Wybuch Mocy). Przed etapem przeczytać na stronie Emanacje,
    Dziką Magię i Barda.
-6. **Kreator postaci** krok po kroku (wzór działania: kreator i „ABC” w systemie pf2e, github.com/foundryvtt/pf2e): plemię → stan → archetyp i typ → atuty → atrybuty i umiejętności, z limitami
-   tworzenia (200 PD, atrybut ≤ 3, atuty ≤ 50 PD, 1 poziom typu). Wydane PD karta już liczy sama.
+6. **Kreator postaci** (zbudowany): okno z siedmioma krokami (punkty i limity → plemię → stan → archetyp i typ → atuty →
+   atrybuty i umiejętności → podsumowanie). Okno: `module/apps/kreator-postaci.mjs`, zasady: `module/rules/tworzenie.mjs`.
+   Decyzje użytkownika:
+   - trzy limity PD: Cechy (plemienne i pozytywne), Zdolności (użytkowe i bojowe) i wspólny, na start po 50;
+   - PD na start i limity MG ustawia dla świata, nowa postać je dostaje, a w kreatorze można je zmienić dla niej jednej;
+   - przekroczenie limitu tylko ostrzega.
+
+   Każdy wybór zapisuje się od razu na karcie. Niewydane PD przepadają po zakończeniu tworzenia (wpis w „Ręcznych poprawkach”,
+   pole do odznaczenia). Zaklęcia, receptury i zakupy robi się na karcie.
 7. **Mechanika zdolności typów razem z atutami**: punkty zaczepienia `efekty` z `module/rules/atuty.mjs` działają
    też w zdolnościach archetypów i typów (w plikach pole `odPoziomu`) i plemionach; przykłady: Wojownik, Smołycze i 25 atutów
    w `content/atuty/`. Do zrobienia: efekty pozostałych atutów i zdolności. Jak dodawać: `docs/ATUTY-PROGRAMISTA.md`;

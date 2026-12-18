@@ -1,0 +1,15 @@
+<aside class="kreator-budzet">
+  <h4>{{localize "EL.Kreator.punkty"}}</h4>
+  <ul>
+    {{#each budzet.zrodla}}<li><span>{{nazwa}}</span> <span>{{ile}}</span></li>{{/each}}
+    <li class="razem"><span>{{localize "EL.Kreator.dostepne"}}</span> <span data-suma="dostepne">{{budzet.dostepne}}</span></li>
+  </ul>
+  <h4>{{localize "EL.Kreator.wydatki"}}</h4>
+  <ul>
+    {{#each budzet.wydatki}}
+    <li class="{{#if wspolny}}wspolny{{/if}} {{#if przekroczony}}przekroczone{{/if}}"><span>{{nazwa}}</span> <span>{{suma}}{{#if zLimitem}} / {{limit}}{{/if}}</span></li>
+    {{/each}}
+    <li class="razem"><span>{{localize "EL.Kreator.wydane"}}</span> <span data-suma="wydane">{{budzet.wydane}}</span></li>
+  </ul>
+  <p class="zostalo {{#if budzet.brakuje}}przekroczone{{/if}}">{{localize "EL.Kreator.zostalo"}} <strong data-suma="zostalo">{{budzet.zostalo}}</strong></p>
+</aside>

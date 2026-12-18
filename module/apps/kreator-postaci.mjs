@@ -1,0 +1,341 @@
+/**
+ * Kreator postaci: prowadzi krok po kroku przez tworzenie (kolejność z podręcznika) i na bieżąco liczy PD.
+ * Każdy wybór zapisuje się od razu na karcie, więc kreator można zamknąć i wrócić do niego później.
+ * Przekroczone limity tylko ostrzegają. Sumy i uwagi liczy rules/tworzenie.mjs.
+ */
+import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_CECH } from "../config.mjs";
+import { kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, poziomyStartowe, grupaCechy } from "../rules/rozwoj.mjs";
+import { sumyAtutow, uwagiTworzenia, niewydanePd, dopiszNiewydane, MAX_ATRYBUT_TWORZENIA } from "../rules/tworzenie.mjs";
+import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy } from "../postac/rozwoj.mjs";
+
+const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api;
+const T = `systems/${SYSTEM_ID}/templates/kreator`;
+const L = k => game.i18n.localize(k);
+const F = (k, d) => game.i18n.format(k, d);
+
+const KROKI = ["punkty", "plemie", "stan", "typ", "atuty", "atrybuty", "koniec"];
+
+/** Grupy kroku „Atuty” i rodzaj, z którym powstaje własny atut. */
+const GRUPY_ATUTOW = { cechy: "pozytywna", zdolnosci: "bojowa", negatywne: "negatywna" };
+
+export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["eleora", "arkusz-postaci", "kreator-postaci"],
+    position: { width: 860, height: 720 },
+    window: { resizable: true, icon: "fa-solid fa-hat-wizard" },
+    sheetConfig: false, ownershipConfig: false, canImport: false,
+    form: { submitOnChange: true },
+    actions: {
+      krok: KreatorPostaci.#zmienKrok,
+      opis: KreatorPostaci.#opis,
+      wybierz: KreatorPostaci.#wybierz,
+      dodajAtut: KreatorPostaci.#dodajAtut,
+      wlasnyAtut: KreatorPostaci.#wlasnyAtut,
+      usun: KreatorPostaci.#usun,
+      poziom: KreatorPostaci.#poziom,
+      zakoncz: KreatorPostaci.#zakoncz,
+      wznow: KreatorPostaci.#wznow
+    }
+  };
+
+  static PARTS = {
+    kroki: { template: `${T}/kroki.hbs` },
+    tresc: { template: `${T}/tresc.hbs`, scrollable: [""] },
+    budzet: { template: `${T}/budzet.hbs`, scrollable: [""] },
+    stopka: { template: `${T}/stopka.hbs` }
+  };
+
+  #krok = KROKI[0];
+
+  /** Listy z kompendiów, wczytane dla bieżącego kroku. */
+  #listy = null;
+
+  /** Otwarte sekcje <details data-id>, zachowane między odświeżeniami. */
+  #otwarte = new Set();
+
+  /** Pole „Niewydane PD przepadają”; null = jeszcze nieruszone (domyślnie tak, gdy postać nie zdobyła PD na sesjach). */
+  #przepadaja = null;
+
+  /** Zmiany idą po kolei: szybkie kliknięcia nie czytają poziomu sprzed poprzedniego zapisu. */
+  #kolejka = Promise.resolve();
+
+  /** Otwórz kreator postaci (jeden na postać). */
+  static otworz(aktor) {
+    const otwarty = Object.values(aktor.apps).find(a => a instanceof KreatorPostaci);
+    return (otwarty ?? new KreatorPostaci({ document: aktor })).render({ force: true });
+  }
+
+  get title() {
+    return F("EL.Kreator.tytul", { nazwa: this.document.name });
+  }
+
+  #poKolei(praca) {
+    this.#kolejka = this.#kolejka.then(() => this.isEditable ? praca() : null)
+      .catch(e => { console.error(`${SYSTEM_ID} | kreator postaci`, e); ui.notifications.error(L("EL.Kreator.blad")); });
+    return this.#kolejka;
+  }
+
+  /* ---------- Kontekst ---------- */
+
+  async _prepareContext(options) {
+    const ctx = await super._prepareContext(options);
+    const numer = KROKI.indexOf(this.#krok);
+    Object.assign(ctx, {
+      s: this.document.system,
+      krok: this.#krok,
+      kroki: KROKI.map((klucz, i) => ({ klucz, numer: i + 1, nazwa: L(`EL.Kreator.krok.${klucz}`), aktywny: klucz === this.#krok })),
+      opisKroku: L(`EL.Kreator.opis.${this.#krok}`),
+      poprzedni: KROKI[numer - 1], nastepny: KROKI[numer + 1],
+      budzet: this.#budzet()
+    });
+    return Object.assign(ctx, await this.#kontekstKroku());
+  }
+
+  #kontekstKroku() {
+    switch (this.#krok) {
+      case "plemie": case "stan": return this.#poczatek(this.#krok);
+      case "typ": return this.#typy();
+      case "atuty": return this.#atuty();
+      case "atrybuty": return { atrybuty: this.#atrybuty() };
+      case "koniec": return this.#koniec();
+      default: return {};
+    }
+  }
+
+  /** PD w podziale jak na karcie z Roll20 (skąd się wzięły) i wydatki według grup, atuty z limitami. */
+  #budzet() {
+    const { pd, tworzenie } = this.document.system;
+    const grupa = klucz => ({ nazwa: L(`EL.PD.grupa.${klucz}`), suma: pd.koszty.find(g => g.klucz === klucz)?.razem ?? 0 });
+    return {
+      zrodla: [["start", pd.start], ["negatywne", pd.negatywne], ["bonus", pd.bonus], ["zdobyte", pd.zdobyte]]
+        .map(([k, ile]) => ({ nazwa: L(`EL.Kreator.zrodlo.${k}`), ile })),
+      wydatki: [
+        ...["stan", "archetypy", "typy"].map(grupa),
+        ...sumyAtutow(pd.koszty, tworzenie).map(x => ({
+          nazwa: L(`EL.Kreator.suma.${x.klucz}`), suma: x.suma, limit: x.limit, zLimitem: true, przekroczony: x.przekroczony, wspolny: x.klucz === "atuty"
+        })),
+        ...["atrybuty", "umiejetnosci"].map(grupa),
+        ...(pd.poprawki ? [{ nazwa: L("EL.PD.poprawki"), suma: pd.poprawki }] : [])
+      ],
+      dostepne: pd.max, wydane: pd.wydane, zostalo: pd.wartosc, brakuje: pd.wartosc < 0
+    };
+  }
+
+  #posiadane(typ) {
+    return this.document.items.filter(i => i.type === typ);
+  }
+
+  async #poczatek(typ) {
+    this.#listy ??= await listaPoczatku(typ);
+    const wybrany = this.#posiadane(typ)[0] ?? null;
+    return {
+      poczatek: typ, wybrany, zKosztem: typ === "stan", pustaLista: !this.#listy.length,
+      lista: this.#listy.filter(x => x.nazwa !== wybrany?.name),
+      opisWybranego: wybrany ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(wybrany.system.opis, { relativeTo: wybrany }) : ""
+    };
+  }
+
+  async #typy() {
+    this.#listy ??= await listaWyboru("archetypy", "typ", ["archetyp"]);
+    const posiadane = archetypyPostaci(this.document).map(w => ({ ...w, nazwa: w.typ?.system.archetyp || w.archetyp?.name || "" }));
+    const nastepnyKoszt = kosztArchetypu(posiadane.length);
+    const grupy = new Map();
+    for (const x of this.#listy) {
+      const archetyp = x.system.archetyp || "";
+      if (!grupy.has(archetyp)) grupy.set(archetyp, []);
+      grupy.get(archetyp).push(x);
+    }
+    const porownaj = (a, b) => a.localeCompare(b, "pl");
+    return {
+      pustaLista: !this.#listy.length,
+      wybrane: posiadane.map(w => ({ id: (w.typ ?? w.archetyp).id, nazwa: w.typ?.name ?? L("EL.Kreator.brakTypu"), archetyp: w.nazwa })),
+      grupy: [...grupy].sort(([a], [b]) => porownaj(a, b)).map(([archetyp, lista]) => {
+        const moj = posiadane.find(w => w.nazwa === archetyp);
+        const przycisk = moj?.typ ? L("EL.Kreator.zamien")
+          : moj || !posiadane.length ? L("EL.Rozwoj.wybierz.ok") : F("EL.Kreator.dodajZa", { koszt: nastepnyKoszt });
+        return {
+          archetyp, przycisk,
+          lista: lista.filter(x => x.nazwa !== moj?.typ?.name).sort((a, b) => porownaj(a.nazwa, b.nazwa))
+        };
+      }).filter(g => g.lista.length)
+    };
+  }
+
+  async #atuty() {
+    this.#listy ??= await listaWyboru("atuty", "cecha", ["rodzaj", "koszt", "wymagania"]);
+    const opisz = (system, reszta) => ({
+      ...reszta, koszt: Math.abs(system.koszt ?? 0), wymagania: system.wymagania, rodzaj: L(RODZAJE_CECH[system.rodzaj] ?? RODZAJE_CECH.pozytywna)
+    });
+    const posiadane = this.#posiadane("cecha").filter(i => i.system.rodzaj !== "akcja");
+    const nazwy = new Set(posiadane.map(i => i.name));
+    const wolne = this.#listy.filter(x => x.system.rodzaj !== "akcja" && !nazwy.has(x.nazwa));
+    const porownaj = (a, b) => a.nazwa.localeCompare(b.nazwa, "pl");
+    return {
+      grupyAtutow: Object.keys(GRUPY_ATUTOW).map(klucz => ({
+        klucz, nazwa: L(`EL.Kreator.atuty.${klucz}`), negatywne: klucz === "negatywne",
+        posiadane: posiadane.filter(i => grupaCechy(i.system.rodzaj) === klucz)
+          .map(i => opisz(i.system, { id: i.id, nazwa: i.name, img: i.img })).sort(porownaj),
+        lista: wolne.filter(x => grupaCechy(x.system.rodzaj) === klucz).map(x => opisz(x.system, x)).sort(porownaj)
+      }))
+    };
+  }
+
+  #atrybuty() {
+    const s = this.document.system;
+    const startowe = poziomyStartowe(this.document.items);
+    return Object.entries(ATRYBUTY).map(([klucz, def]) => {
+      const { wartosc } = s.atrybuty[klucz];
+      return {
+        klucz, nazwa: L(def.etykieta), poziom: wartosc, minimum: wartosc <= 1, ponad: wartosc > MAX_ATRYBUT_TWORZENIA,
+        koszt: kosztAtrybutu(klucz, wartosc + 1) - kosztAtrybutu(klucz, wartosc),
+        umiejetnosci: Object.entries(UMIEJETNOSCI).filter(([, u]) => u.atrybut === klucz).map(([k, u]) => {
+          const { poziom } = s.umiejetnosci[k], start = startowe[k] ?? 0;
+          return {
+            klucz: k, nazwa: L(u.etykieta), poziom, start, minimum: poziom <= start, ponad: poziom > 2 * wartosc,
+            koszt: kosztUmiejetnosci(poziom + 1, start) - kosztUmiejetnosci(poziom, start)
+          };
+        })
+      };
+    });
+  }
+
+  #koniec() {
+    const s = this.document.system;
+    const opisy = {
+      brak: u => L(`EL.Kreator.uwaga.brak.${u.typ}`),
+      pd: u => F("EL.Kreator.uwaga.pd", u),
+      limit: u => F("EL.Kreator.uwaga.limit", { ...u, grupa: L(`EL.Kreator.suma.${u.grupa}`) }),
+      atrybut: u => F("EL.Kreator.uwaga.atrybut", { ...u, nazwa: L(ATRYBUTY[u.atrybut].etykieta) }),
+      podniesienie: u => F("EL.Kreator.uwaga.podniesienie", { ...u, nazwa: L(ATRYBUTY[u.atrybut].etykieta) }),
+      umiejetnosc: u => F("EL.Kreator.uwaga.umiejetnosc", { ...u, nazwa: L(UMIEJETNOSCI[u.umiejetnosc].etykieta) }),
+      typ: u => F("EL.Kreator.uwaga.typ", u)
+    };
+    const niewydane = niewydanePd(s.pd);
+    const gryfy = this.#posiadane("stan")[0]?.system.limitGryfow;
+    return {
+      zakonczone: s.tworzenie.zakonczone,
+      uwagi: uwagiTworzenia({
+        pd: s.pd, limity: s.tworzenie, atrybuty: s.atrybuty, umiejetnosci: s.umiejetnosci, definicje: UMIEJETNOSCI, przedmioty: this.document.items
+      }).map(u => opisy[u.klucz](u)),
+      niewydane, przepadaja: this.#przepadajaPd,
+      niewydaneOpis: F("EL.Kreator.niewydane", { ile: niewydane }),
+      zakupy: gryfy ? F("EL.Kreator.zakupy", { gryfy }) : ""
+    };
+  }
+
+  get #przepadajaPd() {
+    return this.#przepadaja ?? this.document.system.pd.zdobyte <= 0;
+  }
+
+  /* ---------- Okno ---------- */
+
+  async _onRender(ctx, options) {
+    await super._onRender(ctx, options);
+    for (const d of this.element.querySelectorAll("details[data-id]")) {
+      d.open = this.#otwarte.has(d.dataset.id);
+      d.addEventListener("toggle", () => { d.open ? this.#otwarte.add(d.dataset.id) : this.#otwarte.delete(d.dataset.id); });
+    }
+    // Wyczyszczone pole znaczy 0. Bez tego schemat wstawiłby po cichu wartość z zasad.
+    for (const el of this.element.querySelectorAll(".pola-punktow input")) {
+      el.addEventListener("change", () => { if (el.value === "") el.value = "0"; });
+    }
+    // To pole należy do okna, nie do postaci.
+    this.element.querySelector(".przepadaja")?.addEventListener("change", ev => {
+      ev.stopPropagation();
+      this.#przepadaja = ev.target.checked;
+    });
+  }
+
+  /* ---------- Akcje ---------- */
+
+  static async #zmienKrok(ev, el) {
+    if (!KROKI.includes(el.dataset.krok)) return;
+    this.#krok = el.dataset.krok;
+    this.#listy = null;
+    await this.render();
+    const tresc = this.element?.querySelector(".kreator-tresc");
+    if (tresc) tresc.scrollTop = 0;
+  }
+
+  /** Klik w nazwę: opis przedmiotu z listy (uuid) albo z karty (id). */
+  static async #opis(ev, el) {
+    const item = el.dataset.uuid ? await fromUuid(el.dataset.uuid) : this.document.items.get(el.dataset.itemId);
+    item?.sheet.render(true);
+  }
+
+  static #wybierz(ev, el) {
+    return this.#poKolei(() => dodajZListy(this.document, el.dataset.uuid));
+  }
+
+  /** Atut z listy; drugi klik w ten sam atut niczego nie dodaje. */
+  static #dodajAtut(ev, el) {
+    return this.#poKolei(async () => {
+      const item = await fromUuid(el.dataset.uuid);
+      if (!item || this.#posiadane("cecha").some(i => i.name === item.name)) return;
+      await this.document.createEmbeddedDocuments("Item", [game.items.fromCompendium(item)]);
+    });
+  }
+
+  static #wlasnyAtut(ev, el) {
+    return this.#poKolei(async () => {
+      const [item] = await this.document.createEmbeddedDocuments("Item", [{
+        name: L("EL.Kreator.nowyAtut"), type: "cecha", system: { rodzaj: GRUPY_ATUTOW[el.dataset.grupa] }
+      }]);
+      item?.sheet.render(true);
+    });
+  }
+
+  /** Usuń przedmiot z karty. Typ znika razem ze swoim archetypem, bo archetyp bez typu dalej liczyłby się do kosztu. */
+  static #usun(ev, el) {
+    return this.#poKolei(async () => {
+      const item = this.document.items.get(el.dataset.itemId);
+      if (!item) return;
+      const ids = [item.id];
+      if (item.type === "typ") {
+        const archetyp = archetypyPostaci(this.document).find(w => w.typ === item)?.archetyp;
+        if (archetyp) ids.push(archetyp.id);
+      }
+      await this.document.deleteEmbeddedDocuments("Item", ids);
+    });
+  }
+
+  /** Plus i minus przy atrybucie (nie niżej niż 1) i umiejętności (nie niżej niż poziom startowy). */
+  static #poziom(ev, el) {
+    const { atrybut, umiejetnosc } = el.dataset;
+    const zmiana = Number(el.dataset.zmiana);
+    return this.#poKolei(() => {
+      const zrodlo = this.document._source.system;
+      const teraz = atrybut ? zrodlo.atrybuty[atrybut].wartosc : zrodlo.umiejetnosci[umiejetnosc].poziom;
+      const minimum = atrybut ? 1 : poziomyStartowe(this.document.items)[umiejetnosc] ?? 0;
+      if (zmiana < 0 && teraz <= minimum) return;
+      const pole = atrybut ? `system.atrybuty.${atrybut}.wartosc` : `system.umiejetnosci.${umiejetnosc}.poziom`;
+      return this.document.update({ [pole]: teraz + zmiana });
+    });
+  }
+
+  static #zakoncz() {
+    return this.#poKolei(async () => {
+      const { pd, tworzenie } = this.document.system;
+      if (tworzenie.zakonczone) return; // drugi klik nie może zabrać PD ponownie
+      const zmiany = { "system.tworzenie.zakonczone": true };
+      if (this.#przepadajaPd) {
+        const rozchody = foundry.utils.deepClone(this.document._source.system.pd.rozchody);
+        zmiany["system.pd.rozchody"] = dopiszNiewydane(rozchody, L("EL.Kreator.wpisNiewydane"), niewydanePd(pd));
+      }
+      await this.document.update(zmiany);
+      await this.close();
+      this.document.sheet.render(true);
+    });
+  }
+
+  /** Powrót do tworzenia. Przepadłe PD wracają, dopóki postać nie zdobyła niczego na sesjach. */
+  static #wznow() {
+    return this.#poKolei(() => {
+      const zmiany = { "system.tworzenie.zakonczone": false };
+      if (this.document.system.pd.zdobyte <= 0) {
+        zmiany["system.pd.rozchody"] = this.document._source.system.pd.rozchody.filter(r => r.nazwa !== L("EL.Kreator.wpisNiewydane"));
+      }
+      return this.document.update(zmiany);
+    });
+  }
+}

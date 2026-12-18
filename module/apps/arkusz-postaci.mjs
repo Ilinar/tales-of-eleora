@@ -19,6 +19,7 @@ import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnos
 import { poziomyTypu, stanPoziomu, maZdolnosc } from "../rules/rozwoj.mjs";
 import { moznaNalozyc, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { daneNakladania, opisEfektow } from "../walka/efekty-czasowe.mjs";
+import { KreatorPostaci } from "./kreator-postaci.mjs";
 import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy } from "../postac/rozwoj.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -81,6 +82,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       ladowanie: ArkuszPostaci.#ladowanie,
       piesciEdytuj: ArkuszPostaci.#piesciEdytuj,
       zapiszOpis,
+      kreator: ArkuszPostaci.#kreator,
       dodajWpis: ArkuszPostaci.#dodajWpis,
       usunWpis: ArkuszPostaci.#usunWpis,
       itemUtworz: ArkuszPostaci.#itemUtworz,
@@ -241,6 +243,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       mg: game.user.isGM,
       umierajacy: !!aktor.umierajacy,
       edytowalny: this.isEditable,
+      // Na zakładce Postać tylko w trakcie tworzenia; postać z PD z sesji jest już w grze.
+      kreatorNaPostaci: this.isEditable && !s.tworzenie.zakonczone && s.pd.zdobyte <= 0,
       atrybuty, bronie, bronieZalozone, bezBroni,
       brakZalozonej: zwykleBronie.length > 0 && !zwykleBronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, stanyAktywne, stanyPozostale, zaklecia, receptury,
       okrzyki,
@@ -437,6 +441,10 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   static #zakladka(ev, el) {
     this.zakladka = el.dataset.zakladka;
     this.render();
+  }
+
+  static #kreator() {
+    return KreatorPostaci.otworz(this.document);
   }
 
   static #testUmiejetnosci(ev, el) {

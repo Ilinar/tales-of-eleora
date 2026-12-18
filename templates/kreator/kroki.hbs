@@ -1,0 +1,5 @@
+<nav class="zakladki kreator-kroki">
+  {{#each kroki}}
+  <a class="{{#if aktywny}}aktywna{{/if}}" data-action="krok" data-krok="{{klucz}}">{{numer}}. {{nazwa}}</a>
+  {{/each}}
+</nav>

@@ -6,7 +6,7 @@
   "authors": [{ "name": "Ilinar" }],
   "compatibility": { "minimum": "14", "verified": "14" },
   "esmodules": ["module/tales-of-eleora.mjs"],
-  "styles": ["styles/eleora.css"],
+  "styles": ["styles/eleora.css", "styles/kreator.css"],
   "languages": [{ "lang": "pl", "name": "Polski", "path": "lang/pl.json" }],
   "socket": true,
   "initiative": "(@inicjatywa.kosci)d6 + @walka.inicjatywaBonus",

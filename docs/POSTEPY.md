@@ -520,9 +520,25 @@ zgadzają się z tym, jak gracie przy stole.
 - [ ] Ustawienia: wpiszcie Przeszkodę −1 i Ciemność 0. Okno ataku pokazuje −1 i 0, okno Percepcji też 0. Zmęczenie
       zmienione na −2 odejmuje po 2 kości za poziom w testach i Obronie. „Przywróć wartości z zasad” cofa zmiany.
 
+- [ ] Kreator, ustawienia MG: w ustawieniach systemu zmieńcie PD na start na 250 i limit Cech na 30. Nowa postać ma te
+      wartości, a stara zostaje przy swoich.
+- [ ] Kreator, przebieg: na zakładce Postać kliknijcie „Kreator postaci” i przejdźcie siedem kroków. Suma „Zostało”
+      zgadza się z Punktami Doświadczenia na zakładce Doświadczenie.
+- [ ] Kreator, limity: dodajcie Cechy i Zdolności ponad limit. Przekroczona suma jest czerwona, a w podsumowaniu jest uwaga.
+      Tworzenie da się mimo to zakończyć.
+- [ ] Kreator, zakończenie: niewydane PD trafiają do „Ręcznych poprawek”. „Wróć do tworzenia” w kreatorze (zakładka
+      Doświadczenie) oddaje te PD.
+
 **Zgłaszając błąd, napiszcie:** co klikaliście, czego się spodziewaliście i co się stało. Dołączcie zrzut ekranu.
 Jeśli pojawił się czerwony komunikat albo coś się nie otwiera, naciśnijcie F12, wybierzcie zakładkę „Console”
 i zróbcie zrzut czerwonych linii.
+
+## Kreator postaci (po wersji 0.5.0, jeszcze nie sprawdzony w Foundry)
+
+Przycisk „Kreator postaci” jest na zakładkach Postać i Doświadczenie. Okno prowadzi przez plemię, stan, archetyp i typ,
+atuty oraz atrybuty i umiejętności. Z boku cały czas widać, skąd postać ma PD, na co je wydała i ile zostało. Cechy
+i Zdolności mają osobne sumy i limity, a do tego jeden wspólny. Wybory od razu trafiają na kartę, więc okno można
+zamknąć i wrócić do niego później.
 
 ## Czego jeszcze nie ma
 
@@ -530,7 +546,6 @@ i zróbcie zrzut czerwonych linii.
   lub koniec tury). Na razie są opisem.
 - Zasad magii Arkanów (składanie formuł ze Słów Mocy), Wiary, Dzikiej Magii i Emanacji. Zaklęcia można już
   wpisywać i rzucać jak na Roll20.
-- Kreatora tworzenia postaci.
 - Reakcji „Oddanie inicjatywy”. Na razie MG może ręcznie przestawić kolejność w trackerze.
 - Skryptów z Roll20 (np. portretu na żeton). Pasek Zdrowia tokena bierze dane z karty.
 
@@ -540,5 +555,4 @@ i zróbcie zrzut czerwonych linii.
   z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
 - **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
 - **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.
-- **Etap 6:** kreator postaci krok po kroku.
 - **Etap 7:** działające zdolności typów i archetypów razem z atutami (m.in. Eksperyment w magii).

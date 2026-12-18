@@ -1,5 +1,6 @@
 <section class="tab-czesc zakladka-pd {{#unless widoczna}}ukryta{{/unless}}">
   <h2 class="tytul-zakladki">{{localize "EL.Zakladka.pd"}}</h2>
+  {{#if edytowalny}}<button type="button" class="otworz-kreator" data-action="kreator"><i class="fa-solid fa-hat-wizard"></i> {{localize "EL.Kreator.otworz"}}</button>{{/if}}
   <section class="ramka">
     <div class="szybkie">
       <div class="statystyka"><label>{{localize "EL.PD.dostepne"}}</label><span class="duza {{pdKlasa}}">{{s.pd.wartosc}} / {{s.pd.max}}</span></div>

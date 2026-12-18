@@ -65,6 +65,11 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
 - **Szlachta, Trening Rycerski:** czy Sterowanie i Etykieta też są na 2 poziomie, czy tylko umiejętność bojowa?
   Przyjęte: wszystkie trzy na 2.
 
+- **Podnoszenie atrybutu**: czy wystarczy umiejętność, która ma najwyższy możliwy poziom dzięki plemieniu albo stanowi?
+  Przyjęte: tak.
+- **Limit PD na Atuty przy tworzeniu**: na stronie jest jeden, wspólny (50 PD). System ma też osobne limity na Cechy
+  i na Zdolności (domyślnie po 50). Czy takie osobne limity pasują do zasad i ile powinny wynosić?
+
 ## Receptury i okrzyki ze starej karty
 - **Napar z Morskiej Rosy** nie ma opisu działania.
 - **Petarda Ogłuszająca** występuje dwa razy: na poziomie 2 i na poziomie 5 (w kompendium jako „Petarda Ogłuszająca

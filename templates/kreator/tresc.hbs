@@ -1,0 +1,115 @@
+<section class="kreator-tresc" data-krok="{{krok}}">
+  <p class="opis-kroku">{{opisKroku}}</p>
+  {{#if pustaLista}}<p class="wskazowka">{{localize "EL.Rozwoj.pustaLista"}}</p>{{/if}}
+
+  {{#if (eq krok "punkty")}}
+  <div class="pola-punktow">
+    <label>{{localize "EL.PD.start"}} <input type="number" name="system.pd.start" value="{{s.pd.start}}"></label>
+    <label>{{localize "EL.PD.bonus"}} <input type="number" name="system.pd.bonus" value="{{s.pd.bonus}}"></label>
+    <label>{{localize "EL.Kreator.limitCech"}} <input type="number" name="system.tworzenie.limitCech" value="{{s.tworzenie.limitCech}}" min="0"></label>
+    <label>{{localize "EL.Kreator.limitZdolnosci"}} <input type="number" name="system.tworzenie.limitZdolnosci" value="{{s.tworzenie.limitZdolnosci}}" min="0"></label>
+    <label>{{localize "EL.Kreator.limitAtutow"}} <input type="number" name="system.tworzenie.limitAtutow" value="{{s.tworzenie.limitAtutow}}" min="0"></label>
+  </div>
+  <p class="wskazowka">{{localize "EL.Kreator.limityWskazowka"}}</p>
+  {{/if}}
+
+  {{#if poczatek}}
+    {{#if wybrany}}
+    <ul class="lista-przedmiotow wybrane">
+      <li><img src="{{wybrany.img}}" alt=""><span class="nazwa" data-action="opis" data-item-id="{{wybrany.id}}">{{wybrany.name}}</span>
+        {{#if zKosztem}}<span class="info">{{wybrany.system.koszt}} PD</span>{{/if}}
+        <a data-action="usun" data-item-id="{{wybrany.id}}" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a></li>
+    </ul>
+    <details data-id="opis-{{poczatek}}"><summary>{{localize "EL.Rozwoj.wybierz.opis"}}</summary><div class="opis-wybranego">{{{opisWybranego}}}</div></details>
+    {{#if lista.length}}<h4>{{localize "EL.Kreator.zmienNa"}}</h4>{{/if}}
+    {{/if}}
+    <ul class="lista-przedmiotow">
+      {{#each lista}}
+      <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-uuid="{{uuid}}" data-tooltip="EL.Rozwoj.wybierz.opis">{{nazwa}}{{#if swiat}} ({{localize "EL.Rozwoj.wybierz.swiat"}}){{/if}}</span>
+        {{#if @root.zKosztem}}<span class="info">{{koszt}} PD</span>{{/if}}
+        <button type="button" data-action="wybierz" data-uuid="{{uuid}}">{{localize "EL.Rozwoj.wybierz.ok"}}</button></li>
+      {{/each}}
+    </ul>
+  {{/if}}
+
+  {{#if (eq krok "typ")}}
+    <ul class="lista-przedmiotow wybrane">
+      {{#each wybrane}}
+      <li><span class="nazwa" data-action="opis" data-item-id="{{id}}">{{archetyp}}: {{nazwa}}</span>
+        <a data-action="usun" data-item-id="{{id}}" data-tooltip="EL.Kreator.usunTyp"><i class="fa-solid fa-trash"></i></a></li>
+      {{/each}}
+    </ul>
+    {{#each grupy}}
+    <details data-id="typ-{{archetyp}}"><summary>{{#if archetyp}}{{archetyp}}{{else}}{{localize "EL.Kreator.bezArchetypu"}}{{/if}} ({{lista.length}})</summary>
+      <ul class="lista-przedmiotow">
+        {{#each lista}}
+        <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-uuid="{{uuid}}" data-tooltip="EL.Rozwoj.wybierz.opis">{{nazwa}}{{#if swiat}} ({{localize "EL.Rozwoj.wybierz.swiat"}}){{/if}}</span>
+          <button type="button" data-action="wybierz" data-uuid="{{uuid}}">{{../przycisk}}</button></li>
+        {{/each}}
+      </ul>
+    </details>
+    {{/each}}
+  {{/if}}
+
+  {{#each grupyAtutow}}
+  <section class="grupa-atutow" data-grupa="{{klucz}}">
+    <h4>{{nazwa}} <a class="dodaj" data-action="wlasnyAtut" data-grupa="{{klucz}}" data-tooltip="EL.Kreator.wlasnyAtut"><i class="fa-solid fa-plus"></i></a></h4>
+    <ul class="lista-przedmiotow wybrane">
+      {{#each posiadane}}
+      <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-item-id="{{id}}">{{nazwa}}</span>
+        <span class="info">{{rodzaj}} · {{#if ../negatywne}}+{{/if}}{{koszt}} PD</span>
+        <a data-action="usun" data-item-id="{{id}}" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a></li>
+      {{/each}}
+    </ul>
+    {{#if lista.length}}
+    <details data-id="atuty-{{klucz}}"><summary>{{localize "EL.Kreator.doWyboru"}} ({{lista.length}})</summary>
+      <ul class="lista-przedmiotow">
+        {{#each lista}}
+        <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-uuid="{{uuid}}" data-tooltip="EL.Rozwoj.wybierz.opis">{{nazwa}}{{#if swiat}} ({{localize "EL.Rozwoj.wybierz.swiat"}}){{/if}}
+          {{#if wymagania}}<span class="info">{{localize "EL.Kreator.wymaga"}}: {{wymagania}}</span>{{/if}}</span>
+          <span class="info">{{rodzaj}} · {{#if ../negatywne}}+{{/if}}{{koszt}} PD</span>
+          <button type="button" data-action="dodajAtut" data-uuid="{{uuid}}">{{localize "EL.Dodaj"}}</button></li>
+        {{/each}}
+      </ul>
+    </details>
+    {{/if}}
+  </section>
+  {{/each}}
+
+  {{#if atrybuty}}
+  <div class="kreator-atrybuty">
+    {{#each atrybuty}}
+    <section>
+      <div class="wiersz-poziomu glowny {{#if ponad}}przekroczone{{/if}}"><span class="nazwa">{{nazwa}}</span>
+        <button type="button" data-action="poziom" data-atrybut="{{klucz}}" data-zmiana="-1" {{#if minimum}}disabled{{/if}} aria-label="{{localize 'EL.Kreator.obniz'}}"><i class="fa-solid fa-minus"></i></button>
+        <strong class="poziom">{{poziom}}</strong>
+        <button type="button" data-action="poziom" data-atrybut="{{klucz}}" data-zmiana="1" aria-label="{{localize 'EL.Kreator.podnies'}}"><i class="fa-solid fa-plus"></i></button>
+        <span class="info" data-tooltip="EL.Kreator.kosztNastepnego">{{koszt}} PD</span></div>
+      {{#each umiejetnosci}}
+      <div class="wiersz-poziomu {{#if ponad}}przekroczone{{/if}}"><span class="nazwa">{{nazwa}}{{#if start}} <span class="info" data-tooltip="EL.Kreator.startowyOpis">({{localize "EL.Kreator.startowy"}} {{start}})</span>{{/if}}</span>
+        <button type="button" data-action="poziom" data-umiejetnosc="{{klucz}}" data-zmiana="-1" {{#if minimum}}disabled{{/if}} aria-label="{{localize 'EL.Kreator.obniz'}}"><i class="fa-solid fa-minus"></i></button>
+        <strong class="poziom">{{poziom}}</strong>
+        <button type="button" data-action="poziom" data-umiejetnosc="{{klucz}}" data-zmiana="1" aria-label="{{localize 'EL.Kreator.podnies'}}"><i class="fa-solid fa-plus"></i></button>
+        <span class="info" data-tooltip="EL.Kreator.kosztNastepnego">{{koszt}} PD</span></div>
+      {{/each}}
+    </section>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if (eq krok "koniec")}}
+    <h4>{{localize "EL.Kreator.uwagi"}}</h4>
+    {{#if uwagi.length}}
+    <ul class="uwagi">{{#each uwagi}}<li class="przekroczone">{{this}}</li>{{/each}}</ul>
+    <p class="wskazowka">{{localize "EL.Kreator.uwagiOpis"}}</p>
+    {{else}}<p>{{localize "EL.Kreator.bezUwag"}}</p>{{/if}}
+    <h4>{{localize "EL.Kreator.zostaje"}}</h4>
+    <ul class="przypomnienia">
+      {{#if zakupy}}<li>{{zakupy}}</li>{{/if}}
+      <li>{{localize "EL.Kreator.zaklecia"}}</li>
+      <li>{{localize "EL.Kreator.rysopis"}}</li>
+    </ul>
+    {{#if zakonczone}}<p>{{localize "EL.Kreator.zakonczone"}}</p>
+    {{else if niewydane}}<label class="niewydane"><input type="checkbox" class="przepadaja" {{checked przepadaja}}> {{niewydaneOpis}}</label>{{/if}}
+  {{/if}}
+</section>
