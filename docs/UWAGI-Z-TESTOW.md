@@ -47,7 +47,7 @@ Jak czytać wpisy:
    - Stan w kodzie: limit (2 × Krzepa + bonusy) tylko się wyświetla, a jego przekroczenie nic nie robi.
    - **Zasada (od użytkownika):** gdy licznik Zatrucia jest pełny, każdy kolejny 1 punkt Zatrucia zadaje 1 obrażenie
      Fizyczne.
-   - Do ustalenia: czy Pancerz zmniejsza te obrażenia.
+   - **Decyzja użytkownika:** Pancerz nie zmniejsza tych obrażeń.
 
 ## C. Karta bestii (`templates/actor/bestia.hbs`)
 
@@ -81,9 +81,13 @@ Jak czytać wpisy:
      - średni: Kolczuga, Lamelka, Karacena;
      - ciężki: Półpłyta Elearów, Anima, Płyta Elearów.
    - Obrona, Pancerz, Odporność, Ciężar i cena w `content/pancerze/` zgadzają się z tą tabelą.
-   - Do ustalenia: tabela podaje przy Przeszywanicy Obronę i Ciężar „1/+1”, a przy Żupanie Bojowym Obronę „2/+2”,
-     Pancerz „1/+1” i Ciężar „1/+1”. Czy liczba z plusem to premia, gdy nosi się je pod innym pancerzem? System zna
-     tylko pierwszą liczbę i dodaje ją zawsze.
+   - **Zasada (od użytkownika):** liczba z plusem w tabeli to premia, gdy pancerz nosi się pod innym. Przeszywanica:
+     Obrona +1, Ciężar +1. Żupan Bojowy: Obrona +2, Pancerz +1, Ciężar +1. Pozostałe pancerze takiej premii nie mają.
+   - Stan w kodzie: system sumuje wszystkie założone pancerze. Dla Przeszywanicy i Żupana pod innym pancerzem wynik
+     jest zgodny z tabelą, bo premie są równe zwykłym wartościom. System pozwala jednak zsumować też dwa pancerze bez
+     takiej premii, np. Kolczugę i Karacenę.
+   - Do ustalenia: czy Odporność 1 Przeszywanicy i Żupana (w tabeli bez plusa) liczy się pod innym pancerzem. Teraz się
+     liczy.
 10. **Archetypy i typy: zdolności jako osobne przedmioty oraz archetyp dodany ręcznie.**
     - **Zdolności jako osobne przedmioty (decyzja użytkownika).** Gdy dodajesz archetyp albo typ, na kartę wpadają też
       jego zdolności, tak jak talenty w WFRP4e. Każda jest osobnym przedmiotem z własnym opisem i efektami, które można
