@@ -140,7 +140,7 @@ do 0 od obrażeń Fizycznych od razu ginie.
   z opisem i efektami. Na zakładce Archetyp nadal widać ją przy jej poziomie; ołówek otwiera ją do edycji, a przełącznik
   wyłącza jej efekty. Gdy poziom spadnie, zdolność znika z karty, a zmiany zostają w archetypie. Usunięcie archetypu albo
   typu usuwa też jego zdolności.
-- **Własny archetyp bez kompendium.** „+” na górze zakładki Archetyp dodaje pusty archetyp, „+” przy „brak typu” dodaje
+- **Własny archetyp bez kompendium.** Przycisk „Dodaj pusty archetyp” na zakładce Archetyp tworzy nowy archetyp, „+” przy „brak typu” dodaje
   pusty typ, a „+” nad kolumną otwiera pierwszy pusty poziom, w którym wpisuje się nazwę, opis i efekty zdolności.
 - Z gotowych zdolności efekty ma na razie Pewne Parowanie Wojownika. Pozostałe to same opisy.
 - **Ustawienie świata „Koszt poziomu Typu”:** 10 × nowy poziom (podręcznik) albo 5 × nowy poziom (wariant).
@@ -234,7 +234,7 @@ Atut z efektami ma na karcie przełącznik, który wyłącza go bez usuwania. Ef
 
 ### Efekty czasowe (zaklęcia, zdolności, mikstury)
 - Zaklęcie, okrzyk, receptura, atut i zdolność mają w arkuszu część **„Efekt nakładany na cel”**: nazwa, ile tur trwa,
-  efekty (np. Obrona −4) i stany.
+  efekty (np. Obrona −4) i stany. Gdy siła efektu zależy od atrybutu, liczy się atrybut rzucającego.
 - Po użyciu albo wysłaniu na czat pod kartą są przyciski: „Nałóż: <cel>” dla celów zaznaczonych przed rzutem, „Nałóż na
   siebie”, a bez zaznaczonych celów „Nałóż na zaznaczone cele”. Przy oblanym teście przycisków nie ma. Przy ataku
   i teście spornym cel dostaje przycisk dopiero po trafieniu albo wygranej.
@@ -428,7 +428,7 @@ zgadzają się z tym, jak gracie przy stole.
       inicjator. Kość Heroizmu przeciwnika na jego karcie poprawia wynik na karcie sporu.
 - [ ] Archetypy: przeciągnijcie typ Wolni Magowie. Archetyp Mag pojawia się sam. Zmieńcie poziom na 3: poziomy 1–3
       są wyraźne, 4 przygaszony, reszta pod „Dalsze poziomy”. Dymek przy poziomie wysyła opis na czat.
-- [ ] Własny archetyp: „+” na zakładce Archetyp, potem „+” przy „brak typu”. Na poziomie 1 archetypu wpiszcie nazwę i efekt
+- [ ] Własny archetyp: „Dodaj pusty archetyp” na zakładce Archetyp, potem „+” przy „brak typu”. Na poziomie 1 archetypu wpiszcie nazwę i efekt
       Obrona +1: zdolność pojawia się przy poziomie, a Obrona rośnie. Zmieńcie nazwę archetypu: typ zostaje z nim połączony.
 - [ ] Wojownik na poziomie 4: Parowanie i Zasłona rosną o 1. Po zejściu na poziom 3 premia znika, po powrocie wraca.
 - [ ] Efekt czasowy: zaklęcie z efektem Obrona −4 na 2 tury, rzućcie je na zaznaczonego przeciwnika i kliknijcie „Nałóż”.

@@ -79,7 +79,7 @@
 .eleora .zakladki a.aktywna { background: var(--el-akcent); color: #fff; }
 
 .eleora .tytul-zakladki { display: none; }
-.eleora.widok-wszystko .tytul-zakladki { display: block; border-bottom: 2px solid var(--el-akcent); margin-top: 0.8rem; }
+.eleora.widok-wszystko .tytul-zakladki { display: block; color: var(--el-akcent); border-bottom: 2px solid var(--el-akcent); margin-top: 0.8rem; }
 
 .eleora .ramka { border: 1px solid var(--el-ramka); border-radius: 4px; padding: 0.4rem 0.6rem; margin-bottom: 0.5rem; background: rgba(255,255,255,0.3); }
 .eleora .ramka h3 { border-bottom: 1px solid var(--el-ramka); margin: 0 0 0.3rem; font-size: 1.1em; color: var(--el-akcent); }
@@ -169,6 +169,7 @@
 .eleora .archetyp-nazwy .separator { color: var(--el-szary); margin: 0 0.3rem; }
 .eleora .archetyp-naglowek input[type="number"] { width: 3em; }
 .eleora .archetyp-naglowek .przyciski { display: flex; gap: 0.4rem; }
+.eleora .dodaj-archetyp { width: auto; line-height: 1.6; padding: 0 0.6rem; }
 .eleora .brak { color: var(--el-szary); font-style: italic; font-weight: normal; }
 .eleora .poziomy-kolumny { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
 .eleora .kolumna-poziomow h4 { margin: 0.3rem 0; }
@@ -183,8 +184,11 @@
 .eleora .slot-przedmiotu { display: flex; gap: 0.5rem; align-items: center; }
 .eleora .slot-przedmiotu > span { display: inline-flex; gap: 0.4rem; align-items: center; }
 .eleora .koszt-rozwoju { margin: 0.4rem 0 0; }
-.eleora .poziom-edycja summary { display: flex; gap: 0.4rem; align-items: center; cursor: pointer; }
-.eleora .poziom-edycja summary input { flex: 1; }
+.eleora .poziom-edycja > summary { display: flex; gap: 0.4rem; align-items: center; cursor: pointer; }
+.eleora .poziom-edycja > summary::before { content: "\25B8"; font-size: 1.3em; width: 1em; text-align: center; color: var(--el-akcent); }
+.eleora .poziom-edycja[open] > summary::before { content: "\25BE"; }
+.eleora .poziom-edycja > summary .numer { min-width: 1.4em; text-align: right; }
+.eleora .poziom-edycja > summary input { flex: 1; }
 .eleora .poziom-edycja textarea { width: 100%; }
 .eleora .wpis-pd { display: grid; grid-template-columns: 1fr 4em auto; gap: 0.2rem 0.3rem; margin-bottom: 0.4rem; }
 .eleora .wpis-pd .opis { grid-column: 1 / -1; font-size: 0.85em; }

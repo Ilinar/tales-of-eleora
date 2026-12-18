@@ -8,6 +8,17 @@
 export const maCzasowy = czasowy => !!(czasowy?.efekty?.length || czasowy?.stany?.length);
 
 /**
+ * Efekty z mnożnikiem `naPoziom` przeliczone na stałą wartość: liczy się atrybut rzucającego, nie celu.
+ * Efekt, który wychodzi 0 (atrybut 0), odpada.
+ * @param {object[]} efekty
+ * @param {Record<string, number>} pule  pule atrybutów rzucającego (rules/atuty.mjs → puleAtrybutow)
+ */
+export function efektyRzucajacego(efekty = [], pule = {}) {
+  return efekty.map(e => e.naPoziom ? { ...e, wartosc: e.wartosc * (Number(pule[e.naPoziom]) || 0), naPoziom: "", przeliczony: true } : e)
+    .filter(e => !e.przeliczony || e.wartosc).map(({ przeliczony, ...e }) => e);
+}
+
+/**
  * Efekt po zakończonej turze postaci, która go ma. `tury: 0` to efekt bez limitu. `swiezy`: nałożony w trakcie
  * tury tej postaci, więc ta tura się jeszcze nie liczy (inaczej premia „na 1 turę” rzucona na siebie od razu by znikła).
  * @returns {"bezZmian"|"minal"|{tury: number, swiezy: boolean}}

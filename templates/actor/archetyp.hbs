@@ -1,5 +1,5 @@
 <section class="tab-czesc zakladka-archetyp {{#unless widoczna}}ukryta{{/unless}}">
-  <h2 class="tytul-zakladki">{{localize "EL.Zakladka.archetyp"}} {{#if edytowalny}}<a class="dodaj" data-action="itemUtworz" data-typ="archetyp" data-tooltip="EL.Archetyp.dodajArchetyp"><i class="fa-solid fa-plus"></i></a>{{/if}}</h2>
+  <h2 class="tytul-zakladki">{{localize "EL.Zakladka.archetyp"}}</h2>
   {{#unless archetypy.length}}
   <section class="ramka"><p class="wskazowka">{{localize "EL.Archetyp.wskazowka"}}</p></section>
   {{/unless}}
@@ -52,5 +52,6 @@
   </section>
   {{/each}}
   {{> "systems/tales-of-eleora/templates/actor/czesci/zdolnosci-luzem.hbs"}}
+  {{#if edytowalny}}<button type="button" class="dodaj-archetyp" data-action="itemUtworz" data-typ="archetyp"><i class="fa-solid fa-plus"></i> {{localize "EL.Archetyp.dodajArchetyp"}}</button>{{/if}}
   {{#if archetypy.length}}<p class="wskazowka">{{localize "EL.Archetyp.przeciagnij"}}</p>{{/if}}
 </section>

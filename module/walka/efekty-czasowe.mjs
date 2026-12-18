@@ -3,7 +3,8 @@
  * i odliczanie na końcu tury postaci, która ma efekt. Zasady odliczania: rules/efekty-czasowe.mjs.
  */
 import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, TYPY_OBRAZEN } from "../config.mjs";
-import { maCzasowy, poTurze, celeNakladania } from "../rules/efekty-czasowe.mjs";
+import { maCzasowy, poTurze, celeNakladania, efektyRzucajacego } from "../rules/efekty-czasowe.mjs";
+import { puleAtrybutow } from "../rules/atuty.mjs";
 import { rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
 import { etykietaCelu } from "../apps/arkusz-przedmiotu.mjs";
@@ -43,7 +44,7 @@ export function daneNakladania(aktor, item) {
   if (!maCzasowy(czasowy)) return null;
   return {
     nazwa: czasowy.nazwa || item.name, img: item.img, klucz: item.uuid, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${item.name}`,
-    tury: czasowy.tury, efekty: foundry.utils.deepClone(czasowy.efekty), stany: foundry.utils.deepClone(czasowy.stany),
+    tury: czasowy.tury, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy.efekty), puleAtrybutow(aktor.system)), stany: foundry.utils.deepClone(czasowy.stany),
     cele: [...game.user.targets].filter(t => t.actor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }))
   };
 }

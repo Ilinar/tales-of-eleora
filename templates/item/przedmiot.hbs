@@ -94,7 +94,6 @@
     </div>
     {{/if}}
     {{#if maEfekty}}{{> "systems/tales-of-eleora/templates/item/efekty.hbs" sciezka="system"}}{{/if}}
-    {{#with czasowy}}{{> "systems/tales-of-eleora/templates/item/nakladany.hbs"}}{{/with}}
 
     {{#if typ_zaklecie}}
     <div class="siatka-pol">
@@ -219,6 +218,8 @@
       <label>{{localize "EL.Cena"}} <input type="text" name="system.cena" value="{{s.cena}}"></label>
     </div>
     {{/if}}
+
+    {{#with czasowy}}{{> "systems/tales-of-eleora/templates/item/nakladany.hbs"}}{{/with}}
 
     <h4>{{localize "EL.Arkusz.opis"}}</h4>
     <prose-mirror toggled name="system.opis" data-document-uuid="{{item.uuid}}" value="{{s.opis}}" {{#unless edytowalny}}disabled{{/unless}}>{{{opisHTML}}}</prose-mirror>

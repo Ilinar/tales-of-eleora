@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { maCzasowy, poTurze, celeNakladania } from "../module/rules/efekty-czasowe.mjs";
+import { maCzasowy, poTurze, celeNakladania, efektyRzucajacego } from "../module/rules/efekty-czasowe.mjs";
 import { efektyAtutow, premieStatystyk } from "../module/rules/atuty.mjs";
 
 test("efekt na 2 tury: znika po drugiej turze celu", () => {
@@ -30,4 +30,9 @@ test("efekt −4 Obrony liczy się jak atut, wyłączony nie działa", () => {
   assert.equal(maCzasowy({ efekty: [], stany: [] }), false);
   assert.equal(maCzasowy({ efekty: [], stany: [{ stan: "krwawienie", poziom: 1 }] }), true);
   assert.equal(maCzasowy(undefined), false);
+});
+
+test("mnożnik atrybutu liczy się z rzucającego i zapisuje jako stała wartość", () => {
+  const e = (wartosc, naPoziom = "") => ({ rodzaj: "statystyka", cel: "obrona", wartosc, naPoziom });
+  assert.deepEqual(efektyRzucajacego([e(-1, "charyzma"), e(-4), e(2, "sila")], { charyzma: 3, sila: 0 }), [e(-3), e(-4)]);
 });
