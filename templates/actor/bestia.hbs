@@ -59,7 +59,21 @@
       <div class="statystyka" data-tooltip="EL.Bestia.ruchOpis">
         <label>{{localize "EL.Ruch.nazwa"}}</label>
         <span class="duza">{{s.ruch.wartosc}} m</span>
+        <span class="male">
+          <a class="rzut" data-action="testStatystyki" data-klucz="bieg" data-tooltip="EL.Bieg.opis"><i class="fa-solid fa-dice-d6"></i> {{localize "EL.Bieg.nazwa"}}</a>
+          <input class="mod" type="number" name="system.walka.biegMod" value="{{s.walka.biegMod}}" data-tooltip="EL.Bieg.mod">
+        </span>
       </div>
+    </div>
+
+    <div class="szybkie">
+      {{#each rzutyStatystyk}}
+      <div class="statystyka">
+        <label>{{localize etykieta}}</label>
+        <a class="duza rzut" data-action="testStatystyki" data-klucz="{{klucz}}" data-tooltip="{{opis}}"><i class="fa-solid fa-dice-d6"></i> {{wartosc}}k</a>
+        <span class="male"><input class="mod" type="number" name="system.{{klucz}}.mod" value="{{mod}}" data-tooltip="EL.Arkusz.mod"></span>
+      </div>
+      {{/each}}
     </div>
 
     <div class="szybkie">

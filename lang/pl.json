@@ -708,7 +708,7 @@
       "trudnosc": "Trudność",
       "trudnoscOpis": "Trudność z Bestiariusza: jak groźna jest bestia jako przeciwnik.",
       "atrybuty": "Atrybuty",
-      "atrybutyWskazowka": "Bestiariusz podaje typowego przedstawiciela. MG może podnieść albo obniżyć atrybuty zależnie od wieku i historii bestii. Wola i Charyzma pojawiają się, gdy mają wartość większą od 0.",
+      "atrybutyWskazowka": "Bestiariusz podaje typowego przedstawiciela. MG może podnieść albo obniżyć atrybuty zależnie od wieku i historii bestii. Jeśli bestia nie ma w bloku Woli albo Charyzmy, zostaw 0.",
       "statystyki": "Statystyki",
       "atak": "Atak",
       "atakNaturalny": "Atak naturalny",

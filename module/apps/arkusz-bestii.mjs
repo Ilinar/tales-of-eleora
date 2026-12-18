@@ -3,7 +3,7 @@
  * Dziedziczy po karcie postaci wszystkie akcje (testy, atak, stany, przedmioty, Nowa tura…),
  * ma tylko własny szablon i kontekst.
  */
-import { SYSTEM_ID, ATRYBUTY, DZIALANIA_BESTII } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, DZIALANIA_BESTII, STATYSTYKI_TESTU } from "../config.mjs";
 import { ArkuszPostaci } from "./arkusz-postaci.mjs";
 
 const T = `systems/${SYSTEM_ID}/templates/actor`;
@@ -26,15 +26,17 @@ export class ArkuszBestii extends ArkuszPostaci {
     const s = ctx.s;
     const L = k => game.i18n.localize(k);
 
-    // Atrybuty: Woli i Charyzmy zwykle nie ma w bloku bestii – pokazujemy je tylko, gdy MG coś wpisał.
-    const atrybuty = ctx.atrybuty.filter(a => a.wartosc > 0 || a.mod || !["wola", "charyzma"].includes(a.klucz));
     const umiejetnosci = ctx.atrybuty.flatMap(a => a.umiejetnosci.map(u => ({ ...u, atrybut: a.nazwa })))
       .sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"));
     const wszystkieCechy = ctx.cechy.flatMap(c => c.lista);
 
     return Object.assign(ctx, {
-      atrybutyBestii: atrybuty,
+      atrybutyBestii: ctx.atrybuty,
       umiejetnosciBestii: umiejetnosci,
+      rzutyStatystyk: ["hart", "zwinnosc", "odskok"].map(klucz => {
+        const etykieta = STATYSTYKI_TESTU[klucz].etykieta;
+        return { klucz, etykieta, opis: etykieta.replace(/nazwa$/, "opis"), wartosc: s[klucz].wartosc, mod: s[klucz].mod };
+      }),
       cechyBestii: wszystkieCechy.filter(i => i.system.rodzaj !== "akcja"),
       akcjeBestii: wszystkieCechy.filter(i => i.system.rodzaj === "akcja"),
       dzialania: L(DZIALANIA_BESTII[s.bestia.dzialaniaPoziom]),
