@@ -7,7 +7,7 @@ import { byloFizyczne, najnizszeZdrowie } from "../rules/rany.mjs";
 import { utworzKarteRany } from "../czat/rana.mjs";
 import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
-import { dodajCelowanie, znajdzWpis } from "../rules/celowanie.mjs";
+import { dodajCelowanie, znajdzWpis, kosciPrecyzji } from "../rules/celowanie.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -487,15 +487,18 @@ export class EleoraActor extends Actor {
 
   /**
    * Reakcja broni Precyzja (reakcja Celowania): na wybranym przeciwniku Celowanie +1 (najwyżej 3) i następny atak
-   * na niego omija 1 punkt Pancerza więcej. Zużywa Reakcję.
+   * na niego omija 1 punkt Pancerza więcej. Zużywa Reakcję. Liczba kości jest w ustawieniach postaci; kości ponad
+   * pierwszą dolicza okno ataku.
    */
   async precyzja() {
     const cel = await this.wybierzCelCelowania();
     if (!cel) return;
-    const cele = dodajCelowanie(this.system.walka.cele, cel, { precyzja: 1 });
+    const { celowanie, ponadLimit } = kosciPrecyzji(this.system.modDomyslne.precyzja);
+    const cele = dodajCelowanie(this.system.walka.cele, cel, { ile: celowanie, precyzja: 1 });
     const poziom = znajdzWpis(cele, cel).poziom;
     await this.update({ "system.walka.cele": cele, "system.reakcje.wartosc": this.system.reakcje.wartosc - 1 });
-    await naCzat(game.i18n.format("EL.Czat.precyzja", { nazwa: this.name, cel: EleoraActor.nazwaCelu(cel), poziom }), { aktor: this });
+    await naCzat(game.i18n.format(ponadLimit ? "EL.Czat.precyzjaKosci" : "EL.Czat.precyzja",
+      { nazwa: this.name, cel: EleoraActor.nazwaCelu(cel), poziom, ile: ponadLimit }), { aktor: this });
   }
 
   /** Dodaje przeciwnika na listę bez Celowania (przeciągnięcie aktora na kartę). */

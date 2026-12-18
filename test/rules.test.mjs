@@ -586,7 +586,7 @@ import { MODYFIKATORY_DOMYSLNE, STANY } from "../module/config.mjs";
 test("domyślne modyfikatory: wartości z zasad i własne wartości postaci", () => {
   const zZasad = Object.fromEntries(Object.entries(MODYFIKATORY_DOMYSLNE).map(([k, d]) => [k, d.wartosc]));
   assert.deepEqual(zZasad, {
-    ciemnosc: -2, przeszkoda: -3, plaz: -3, dystans: -1, celowanie: 1, drugaBronCiezka: -3, drugaBronLekka: -2,
+    ciemnosc: -2, przeszkoda: -3, plaz: -3, dystans: -1, celowanie: 1, precyzja: 1, drugaBronCiezka: -3, drugaBronLekka: -2,
     drugaBronKrotka: -1, improwizowana: -2, szermiercza: 2, kawaleryjska: -5, drzewcowa: -2, poltorareczna: 1, uraza: -2
   });
   const mody = { drugaBronCiezka: 0, drugaBronKrotka: 1 };

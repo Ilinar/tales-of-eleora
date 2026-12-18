@@ -48,6 +48,8 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
 12. **Kilka Krwawień naraz**: czy jeden udany test Medycyny tamuje wszystkie Krwawienia, czy każde trzeba tamować osobno?
     W systemie gracz albo MG sam usuwa wpisy po teście. Czy czwarte Krwawienie nic nie robi (przyjęte), czy odnawia czas
     poprzednich? Czy razem zadają najwyżej 3 obrażenia na turę (przyjęte)?
+13. **Obrona przed testem umiejętności** (np. rzut Alchemią w przeciwnika): czy cel może bronić się Obroną, Unikiem albo
+    Parowaniem, tak jak przed atakiem? Przyjęte: tak, wybiera gracz, remis wygrywa rzucający.
 
 ## Archetypy, typy i plemiona na stronie
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość

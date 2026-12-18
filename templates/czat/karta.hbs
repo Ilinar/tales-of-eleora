@@ -69,6 +69,12 @@
         {{else}}
         <div class="przyciski" data-wlasciciel="{{aktor}}">
           <button type="button" data-akcja="spor" data-cel="{{i}}">{{localize "EL.Spor.odpowiedz"}}</button>
+          {{#unless @root.karta.okrzyk}}
+          <button type="button" data-akcja="sporObrona" data-cel="{{i}}" data-reakcja="obrona" data-tooltip="EL.Reakcja.obronaOpis">{{localize "EL.Reakcja.obrona"}}</button>
+          <button type="button" data-akcja="sporObrona" data-cel="{{i}}" data-reakcja="unik" data-tooltip="EL.Reakcja.unikOpis">{{localize "EL.Reakcja.unik"}}</button>
+          <button type="button" data-akcja="sporObrona" data-cel="{{i}}" data-reakcja="parowanie" data-tooltip="EL.Reakcja.parowanieOpis">{{localize "EL.Reakcja.parowanie"}}</button>
+          <button type="button" data-akcja="sporObrona" data-cel="{{i}}" data-reakcja="brak" data-tooltip="EL.Spor.brakOpis">{{localize "EL.Reakcja.brak"}}</button>
+          {{/unless}}
         </div>
         <p class="czekam">{{localize "EL.Spor.czeka"}}</p>
         {{/if}}

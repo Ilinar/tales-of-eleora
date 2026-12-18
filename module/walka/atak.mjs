@@ -11,7 +11,7 @@ import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow,
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { znajdzWpis, premiaAtaku, poAtaku } from "../rules/celowanie.mjs";
+import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji } from "../rules/celowanie.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
@@ -88,8 +88,9 @@ function wierszeAtaku(aktor, item, bron, cele = []) {
   const naKogo = wpis?.nazwa || (wpis ? L("EL.Celowanie.dowolnyCel") : "");
   if (p.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: p.celowanie * mody.celowanie, opis: naKogo });
   if (p.odsloniecie) w.push({ etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: p.odsloniecie * mody.celowanie, opis: cel.nazwa ?? "" });
-  // Reakcje broni przygotowane przed atakiem (0 kości, zmieniają obrażenia).
-  if (p.precyzja) w.push({ etykieta: "EL.Walka.precyzja", wartosc: 0, premiaPenetracji: p.precyzja,
+  // Reakcje broni przygotowane przed atakiem: zmieniają obrażenia. Precyzja daje też kości ponad limit Celowania,
+  // jeśli postać ma ich więcej niż 1 (zakładka „Ustawienia”).
+  if (p.precyzja) w.push({ etykieta: "EL.Walka.precyzja", wartosc: p.precyzja * kosciPrecyzji(mody.precyzja).ponadLimit, premiaPenetracji: p.precyzja,
     opis: game.i18n.format("EL.Walka.opisPrzebicia", { ile: p.precyzja }) });
   if (s.walka.poteznyAtak) w.push({ etykieta: "EL.Walka.poteznyAtak", wartosc: 0, premiaObrazen: s.walka.poteznyAtak,
     opis: game.i18n.format("EL.Walka.opisObrazen", { ile: s.walka.poteznyAtak }) });
@@ -345,6 +346,65 @@ export async function rzutObrony(aktor, reakcja = "obrona", { szybki = false } =
 }
 
 /**
+ * Obrońca odpowiada Obroną, Unikiem albo Parowaniem: rzut (albo stały próg) i zużyta Reakcja. Wspólne dla ataku
+ * i testu spornego (walka/spor.mjs); wynik zapisuje na karcie ten, kto woła.
+ * @param {Actor} aktor
+ * @param {"obrona"|"unik"|"parowanie"|"brak"} reakcja   „brak” = bez obrony (tak samo Nieprzytomny)
+ * @param {object} o
+ * @param {string} o.podtytul        przed czym się broni (podtytuł karty obrony)
+ * @param {object} o.odpowiedz       {wiadomosc, cel, spor?}: gdzie Kość Heroizmu obrońcy poprawi wynik
+ * @param {boolean} [o.niesasiedni]  atak z niesąsiedniego pola (Oślepienie)
+ * @returns {Promise<object|null>} migawka obrony z sukcesami; null = zamknięte okno albo niedozwolona reakcja
+ */
+export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, niesasiedni = false, szybki = false }) {
+  // Nieprzytomny się nie broni: każda reakcja działa jak „Bez obrony”.
+  const nieprzytomny = aktor.maStan("nieprzytomnosc");
+  if (nieprzytomny) reakcja = "brak";
+  const migawka = migawkaObrony(aktor, reakcja, niesasiedni);
+  const zuzywaReakcje = reakcja === "unik" || reakcja === "parowanie";
+  if (migawka.zaskoczony && zuzywaReakcje) {
+    ui.notifications.warn(game.i18n.localize("EL.Uwaga.zaskoczonyBezReakcji"));
+    return null;
+  }
+  if (reakcja === "brak") {
+    // „Trafia automatycznie” dotyczy tylko ataku; w teście spornym brak obrony to 0 sukcesów.
+    const klucz = nieprzytomny && !odpowiedz.spor ? "EL.Czat.nieprzytomnyBezObrony" : "EL.Czat.bezObrony";
+    await naCzat(game.i18n.format(klucz, { nazwa: aktor.name }), { aktor });
+    return { ...migawka, sukcesy: 0, automatyczne: true };
+  }
+
+  let obrona;
+  const tytul = `${game.i18n.localize("EL.Reakcja." + reakcja)}: ${aktor.name}`;
+  const wiersze = wierszeObrony(aktor, reakcja);
+  const minimum = minimumObrony(aktor);
+  if (game.settings.get(SYSTEM_ID, "trybObrony") === "prog") {
+    // Stały próg: bez rzutu, karta obrony pokazuje próg z rozbiciem.
+    const wybor = szybki ? bezOkna(wiersze) : await oknoTestu({ tytul, wiersze, trudnosc: false, wsparcie: false });
+    if (!wybor) return null;
+    const suma = sumaPuli(wybor.wiersze);
+    const prog = Math.max(minimum, suma);
+    obrona = { ...migawka, sukcesy: prog };
+    const wierszeKarty = wybor.wiersze.filter(w => w.aktywne && w.wartosc).map(w => ({ nazwa: w.nazwa, wartosc: w.wartosc }));
+    if (prog > suma) wierszeKarty.push({ nazwa: game.i18n.localize("EL.Test.minimum"), wartosc: prog - suma });
+    const { utworzKarte } = await import("../czat/karty.mjs");
+    await utworzKarte({
+      rodzaj: "obrona", trybProg: true, aktor: aktor.uuid, img: aktor.img, tytul, podtytul,
+      wiersze: wierszeKarty,
+      wyniki: [], dodatkowe: prog, heroizm: 0, trudnosc: 0, krytycznySukces: false, opis: opisObrony(aktor)
+    }, { aktor });
+  } else {
+    const wynik = await przeprowadzTest(aktor, {
+      tytul, podtytul, wiersze, szybki, rodzaj: "obrona", trudnosc: false, minimum,
+      dodatki: { odpowiedz, opis: opisObrony(aktor) }
+    });
+    if (!wynik) return null;
+    obrona = { ...migawka, sukcesy: wynik.ocena.sukcesy, wiadomosc: wynik.message.id };
+  }
+  if (zuzywaReakcje) await aktor.uzyjReakcji();
+  return obrona;
+}
+
+/**
  * Obrońca reaguje na atak z karty `message` (cel nr `i`).
  * @param {"obrona"|"unik"|"parowanie"|"brak"} reakcja   „brak” = bez obrony (np. Nieprzytomny), atak trafia
  */
@@ -355,49 +415,10 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
   if (cel.obrona) return ui.notifications.info(game.i18n.localize("EL.Uwaga.juzObroniony"));
   const aktor = await fromUuid(cel.aktor);
   if (!aktor?.isOwner) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
-
-  // Nieprzytomny się nie broni: każda reakcja działa jak „Bez obrony” (atak trafia automatycznie).
-  const nieprzytomny = aktor.maStan("nieprzytomnosc");
-  if (nieprzytomny) reakcja = "brak";
-  const migawka = migawkaObrony(aktor, reakcja, cel.niesasiedni);
-  if (migawka.zaskoczony && (reakcja === "unik" || reakcja === "parowanie")) {
-    return ui.notifications.warn(game.i18n.localize("EL.Uwaga.zaskoczonyBezReakcji"));
-  }
-
-  let obrona;
-  if (reakcja === "brak") {
-    obrona = { ...migawka, sukcesy: 0, automatyczne: true };
-    await naCzat(game.i18n.format(nieprzytomny ? "EL.Czat.nieprzytomnyBezObrony" : "EL.Czat.bezObrony", { nazwa: aktor.name }), { aktor });
-  } else {
-    const tytul = `${game.i18n.localize("EL.Reakcja." + reakcja)}: ${aktor.name}`;
-    const wiersze = wierszeObrony(aktor, reakcja);
-    const minimum = minimumObrony(aktor);
-    const tryb = game.settings.get(SYSTEM_ID, "trybObrony");
-    if (tryb === "prog") {
-      // Stały próg: bez rzutu, karta obrony pokazuje próg z rozbiciem.
-      const wybor = szybki ? bezOkna(wiersze) : await oknoTestu({ tytul, wiersze, trudnosc: false, wsparcie: false });
-      if (!wybor) return;
-      const suma = sumaPuli(wybor.wiersze);
-      const prog = Math.max(minimum, suma);
-      obrona = { ...migawka, sukcesy: prog };
-      const wierszeKarty = wybor.wiersze.filter(w => w.aktywne && w.wartosc).map(w => ({ nazwa: w.nazwa, wartosc: w.wartosc }));
-      if (prog > suma) wierszeKarty.push({ nazwa: game.i18n.localize("EL.Test.minimum"), wartosc: prog - suma });
-      const { utworzKarte } = await import("../czat/karty.mjs");
-      await utworzKarte({
-        rodzaj: "obrona", trybProg: true, aktor: aktor.uuid, img: aktor.img, tytul, podtytul: karta.atak.bron.nazwa,
-        wiersze: wierszeKarty,
-        wyniki: [], dodatkowe: prog, heroizm: 0, trudnosc: 0, krytycznySukces: false, opis: opisObrony(aktor)
-      }, { aktor });
-    } else {
-      const wynik = await przeprowadzTest(aktor, {
-        tytul, podtytul: karta.atak.bron.nazwa, wiersze, szybki, rodzaj: "obrona", trudnosc: false, minimum,
-        dodatki: { odpowiedz: { wiadomosc: message.id, cel: i }, opis: opisObrony(aktor) }
-      });
-      if (!wynik) return;
-      obrona = { ...migawka, sukcesy: wynik.ocena.sukcesy, wiadomosc: wynik.message.id };
-    }
-    if (reakcja === "unik" || reakcja === "parowanie") await aktor.uzyjReakcji();
-  }
+  const obrona = await odpowiedzObrona(aktor, reakcja, {
+    podtytul: karta.atak.bron.nazwa, odpowiedz: { wiadomosc: message.id, cel: i }, niesasiedni: cel.niesasiedni, szybki
+  });
+  if (!obrona) return;
   // Odsłonięcie zdejmuje właściciel celu, bo to on odpowiada na atak.
   await zuzyjOdsloniecie(aktor, cel, i);
   await zmienKarte(message, { typ: "obrona", cel: i, obrona });

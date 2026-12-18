@@ -185,9 +185,9 @@ const OPERACJE = {
     if (karta.odpowiedz) return;
     (karta.wsparcie ??= []).push({ nazwa, sukcesy, wyniki, krytyczna });
   },
-  /** Wynik odpowiedzi przeciwnika w teście spornym. */
-  spor(karta, { cel, sukcesy, wiadomosc }) {
-    karta.spor.cele[cel].odpowiedz ??= { sukcesy, wiadomosc };
+  /** Wynik odpowiedzi przeciwnika w teście spornym. `test`: czym odpowiedział, gdy nie testem z karty (np. Unik). */
+  spor(karta, { cel, sukcesy, wiadomosc, test }) {
+    karta.spor.cele[cel].odpowiedz ??= { sukcesy, wiadomosc, test };
   },
   /** Heroizm przeciwnika dopisany do jego odpowiedzi na karcie sporu. */
   sporPlus(karta, { cel, sukcesy, z }) {
@@ -322,6 +322,10 @@ async function obsluzAkcje(message, d, ev) {
     case "spor": {
       const { odpowiedzNaSpor } = await import("../walka/spor.mjs");
       return odpowiedzNaSpor(message, Number(d.cel), { szybki: ev.shiftKey });
+    }
+    case "sporObrona": {
+      const { bronSieWSporze } = await import("../walka/spor.mjs");
+      return bronSieWSporze(message, Number(d.cel), d.reakcja, { szybki: ev.shiftKey });
     }
     case "obrona": {
       const { bronSie } = await import("../walka/atak.mjs");

@@ -54,6 +54,14 @@ export function dodajCelowanie(lista, cel, { ile = 1, oznaczenie = false, precyz
 }
 
 /**
+ * Kości z jednej Precyzji (ustawienie postaci, z zasad 1): pierwsza to zwykłe Celowanie (limit 3), następne
+ * dochodzą do ataku ponad ten limit. 0 = samo przebicie Pancerza.
+ */
+export function kosciPrecyzji(ile = 1) {
+  return { celowanie: ile > 0 ? 1 : 0, ponadLimit: Math.max(0, ile - 1) };
+}
+
+/**
  * Premia do ataku z wpisu i Odsłonięcia celu. Odsłonięcie wlicza się do limitu Celowania (razem najwyżej 3).
  * @returns {{celowanie: number, odsloniecie: number, precyzja: number}}
  */

@@ -81,6 +81,10 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
   i wybór, czym rzuca przeciwnik (domyślnie tą samą umiejętnością). Właściciel celu dostaje pod wynikiem przycisk
   **„Odpowiedz”**, a karta pokazuje zwycięzcę. Remis wygrywa ten, kto zaczął test (ale 0 : 0 nie). Żeby rzucić
   zwykły test mimo zaznaczonego celu, odznaczcie pole sporu albo użyjcie Shift + klik.
+- **Obrona przed testem umiejętności** (po wersji 0.5.0, jeszcze nie sprawdzona w Foundry): gdy ktoś rzuca na cel np.
+  Alchemią, cel ma obok „Odpowiedz” także przyciski **„Obrona”, „Unik”, „Parowanie”** i **„Bez obrony”**, jak przy
+  ataku. Unik i Parowanie zabierają Reakcję. Karta pokazuje, kto wygrał, ale nie liczy obrażeń. Przy okrzykach tych
+  przycisków nie ma, bo tam cel odpowiada Hartem.
 - **Test sporny z dwóch gotowych rzutów** (po wersji 0.5.0, jeszcze nie sprawdzony w Foundry): kliknijcie prawym
   przyciskiem pierwszy test na czacie i wybierzcie **„Rozpocznij test sporny”**, a potem prawym przyciskiem test
   przeciwnika i **„Broń się tym testem”**. Wynik pokaże karta pierwszego testu. Tak samo można połączyć atak z rzutem
@@ -228,6 +232,8 @@ Przygotowanie, Zasłona, Celowanie, Atak Okazyjny, Unik, Dobycie, Wyzwolenie…,
 - **Precyzja** (reakcja broni, np. Szabla, Kusza): zabiera Reakcję, dodaje 1 Celowanie na wybranym przeciwniku,
   a następny atak na niego omija 1 punkt Pancerza więcej (widać w ramce Celowanie). **Potężny Atak**: zabiera
   Reakcję, a następny atak w tej turze zadaje +połowę Siły (w górę); pole w ramce Ataki. Oba widać w oknie ataku.
+  **Więcej kości z Precyzji** (po wersji 0.5.0, jeszcze nie sprawdzone w Foundry): na zakładce Ustawienia jest pole
+  „Precyzja, kości za użycie”. Pierwsza kość to zwykłe Celowanie (najwyżej +3), następne dochodzą ponad ten limit.
 - **Działanie broni da się zmieniać:** w oknie broni są pola Próg stanu, Poziomy stanu (np. 3 Krwawienia z Siecznej),
   Dodatkowe przebicie i Obrażenia za przebicie (każdy punkt przebicia ponad Pancerz celu dodaje obrażenia; domyślnie 0).
   Atut może robić to samo efektem „Działanie broni”. Przycisk w czacie pokazuje wtedy np. „Nałóż: Krwawienie (3)”.
@@ -494,6 +500,12 @@ zgadzają się z tym, jak gracie przy stole.
       nie znika po 3 turach. Po zdjęciu Krwawienia (albo uleczeniu powyżej 0) pojawia się karta rany z częścią ciała
       z ataku. MG zmienia wiersz strzałkami; wiersz 6 nakłada „Martwy”.
 - [ ] Same Obuchowe do 0 Zdrowia: tylko Nieprzytomność, bez krwawienia.
+- [ ] Obrona przed testem (nowe): zaznaczcie cel i rzućcie Alchemią. Cel wybiera Obronę, Unik, Parowanie albo „Bez
+      obrony”, a karta pokazuje, czym się bronił i kto wygrał. Unik i Parowanie zabierają Reakcję, Zaskoczony nie może
+      ich użyć, a Kość Heroizmu obrońcy zmienia wynik. Powtórzcie przy Obronie jako stałym progu. Zwykły atak
+      z Unikiem ma działać jak dotąd.
+- [ ] Kości z Precyzji (nowe): ustawcie 3 na zakładce Ustawienia i użyjcie Precyzji. Okno ataku ma Celowanie +1
+      i Precyzję +2, a po ataku oba wiersze znikają.
 - [ ] Test sporny z dwóch rzutów (nowe): dwie postacie rzucają bez zaznaczonych celów. Prawy przycisk na pierwszym teście →
       „Rozpocznij test sporny”, na drugim → „Broń się tym testem”. Potem atak bez celu i Unik z karty przeciwnika: karta
       ataku pokazuje obrażenia, a Reakcja znika tylko raz. Kość Heroizmu na każdej z kart poprawia wynik.

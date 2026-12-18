@@ -386,6 +386,8 @@ Przeciwnik trafia na listę tylko przez zaznaczenie żetonu + Celuj albo przeci�
 - Okno ataku: Celowanie, Odsłonięcie i Precyzja z wpisu pierwszego celu. Odsłonięcie zdejmuje właściciel celu
   przy obronie.
 - Hook `deleteCombat` czyści listy uczestników.
+- Kości z Precyzji (`modDomyslne.precyzja`, z zasad 1) ustawia się na karcie postaci, bez ustawienia świata (decyzja
+  użytkownika). Pierwsza to zwykłe Celowanie w limicie 3, następne dolicza okno ataku ponad limit (`kosciPrecyzji`).
 
 **Założenia:** przy ataku na kilka celów premię liczy pierwszy cel (pula jest jedna). Zwiadowca („sojusznicy mają
 jedno Celowanie na Oznaczonym”) i Łowca („dowolnie wielu Oznaczonych”) nie są zautomatyzowane: ręcznie na liście.

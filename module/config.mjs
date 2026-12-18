@@ -129,6 +129,7 @@ export const MODYFIKATORY_DOMYSLNE = {
   plaz:             { grupa: "okolicznosci", wartosc: -3, etykieta: "EL.Walka.plaz" },
   dystans:          { grupa: "okolicznosci", wartosc: -1, etykieta: "EL.ModDomyslne.dystans" },
   celowanie:        { grupa: "okolicznosci", wartosc: 1,  etykieta: "EL.ModDomyslne.celowanie" },
+  precyzja:         { grupa: "okolicznosci", wartosc: 1,  etykieta: "EL.ModDomyslne.precyzja" },
   drugaBronCiezka:  { grupa: "bron", wartosc: -3, etykieta: "EL.ModDomyslne.drugaBronCiezka" },
   drugaBronLekka:   { grupa: "bron", wartosc: -2, etykieta: "EL.ModDomyslne.drugaBronLekka" },
   drugaBronKrotka:  { grupa: "bron", wartosc: -1, etykieta: "EL.ModDomyslne.drugaBronKrotka" },

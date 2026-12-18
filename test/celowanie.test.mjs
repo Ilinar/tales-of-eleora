@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dodajCelowanie, znajdzWpis, premiaAtaku, poAtaku, migrujCelowanie, bezCelu } from "../module/rules/celowanie.mjs";
+import { dodajCelowanie, znajdzWpis, premiaAtaku, poAtaku, migrujCelowanie, bezCelu, kosciPrecyzji } from "../module/rules/celowanie.mjs";
 
 const A = { token: "Scene.s.Token.a", aktor: "Actor.x", nazwa: "A" };
 const B = { token: "Scene.s.Token.b", aktor: "Actor.x", nazwa: "B" };
@@ -38,6 +38,18 @@ test("celowanie: Precyzja per cel, zerowana po ataku", () => {
   let l = dodajCelowanie([], A, { precyzja: 1 });
   assert.deepEqual(premiaAtaku(znajdzWpis(l, A)), { celowanie: 1, odsloniecie: 0, precyzja: 1 });
   assert.equal(premiaAtaku(znajdzWpis(l, B)).precyzja, 0);
+});
+
+test("celowanie: kości Precyzji, pierwsza w limicie 3, następne ponad limit", () => {
+  assert.deepEqual(kosciPrecyzji(), { celowanie: 1, ponadLimit: 0 });
+  assert.deepEqual(kosciPrecyzji(3), { celowanie: 1, ponadLimit: 2 });
+  assert.deepEqual(kosciPrecyzji(0), { celowanie: 0, ponadLimit: 0 });
+  let l = dodajCelowanie([], A, { ile: 3 });
+  l = dodajCelowanie(l, A, { ile: kosciPrecyzji(3).celowanie, precyzja: 1 });
+  const p = premiaAtaku(znajdzWpis(l, A));
+  assert.equal(p.celowanie + p.precyzja * kosciPrecyzji(3).ponadLimit, 5);
+  // 0 kości: wpis powstaje z samym przebiciem.
+  assert.deepEqual(premiaAtaku(dodajCelowanie([], A, { ile: 0, precyzja: 1 })[0]), { celowanie: 0, odsloniecie: 0, precyzja: 1 });
 });
 
 test("celowanie: dowolny cel działa przy ataku na kogokolwiek, wpis celu ma pierwszeństwo", () => {

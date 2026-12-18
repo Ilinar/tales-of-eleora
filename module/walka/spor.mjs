@@ -1,7 +1,7 @@
 /**
  * Test sporny poza walką. Inicjator rzuca test z zaznaczonymi celami i w oknie testu wybiera, czym odpowiadają
  * przeciwnicy (domyślnie tą samą umiejętnością). Karta inicjatora ma przy każdym celu przycisk „Odpowiedz”
- * dla właściciela celu; wynik odpowiedzi wraca na kartę (operacja „spor”), która pokazuje zwycięzcę.
+ * i przyciski obrony dla właściciela celu; wynik odpowiedzi wraca na kartę (operacja „spor”), która pokazuje zwycięzcę.
  */
 import { ATRYBUTY, UMIEJETNOSCI, STATYSTYKI_TESTU } from "../config.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
@@ -44,16 +44,29 @@ export function celeSporu(aktor) {
   }));
 }
 
+/** Cel nr `i`, który jeszcze czeka, i jego postać; null (z komunikatem), gdy nie wolno za niego odpowiedzieć. */
+async function czekajacyCel(message, i) {
+  const karta = kartaZWiadomosci(message);
+  const cel = karta?.spor?.cele[i];
+  if (!cel) return null;
+  if (cel.odpowiedz) {
+    ui.notifications.info(game.i18n.localize("EL.Spor.juzOdpowiedzial"));
+    return null;
+  }
+  const aktor = await fromUuid(cel.aktor);
+  if (!aktor?.isOwner) {
+    ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
+    return null;
+  }
+  return { karta, aktor };
+}
+
 /**
  * Właściciel celu odpowiada na test sporny z karty `message` (cel nr `i`).
  */
 export async function odpowiedzNaSpor(message, i, { szybki = false } = {}) {
-  const karta = kartaZWiadomosci(message);
-  const cel = karta?.spor?.cele[i];
-  if (!cel) return;
-  if (cel.odpowiedz) return ui.notifications.info(game.i18n.localize("EL.Spor.juzOdpowiedzial"));
-  const aktor = await fromUuid(cel.aktor);
-  if (!aktor?.isOwner) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
+  const { karta, aktor } = await czekajacyCel(message, i) ?? {};
+  if (!aktor) return;
   const test = testZKlucza(karta.spor.test);
   if (!test) return;
   const { przeprowadzTest, wierszeTestu } = await import("./testy.mjs");
@@ -65,4 +78,24 @@ export async function odpowiedzNaSpor(message, i, { szybki = false } = {}) {
   });
   if (!wynik) return;
   await zmienKarte(message, { typ: "spor", cel: i, sukcesy: wynik.ocena.sukcesy, wiadomosc: wynik.message.id });
+}
+
+/**
+ * Cel nr `i` broni się przed testem z karty `message` (np. Alchemia) tak jak przed atakiem: Obroną, Unikiem albo
+ * Parowaniem. „brak” = 0 sukcesów.
+ */
+export async function bronSieWSporze(message, i, reakcja, { szybki = false } = {}) {
+  const { karta, aktor } = await czekajacyCel(message, i) ?? {};
+  if (!aktor) return;
+  const { odpowiedzObrona } = await import("./atak.mjs");
+  const obrona = await odpowiedzObrona(aktor, reakcja, {
+    podtytul: game.i18n.format("EL.Spor.odpowiedzNa", { nazwa: karta.tytul }),
+    odpowiedz: { wiadomosc: message.id, cel: i, spor: true }, szybki
+  });
+  if (!obrona) return;
+  // Bez rzutu (brak obrony, stały próg) też trzeba coś wpisać: inaczej Kość Heroizmu z porzuconego rzutu zmieniłaby wynik.
+  await zmienKarte(message, {
+    typ: "spor", cel: i, sukcesy: obrona.sukcesy, wiadomosc: obrona.wiadomosc ?? "bezRzutu",
+    test: game.i18n.localize(`EL.Reakcja.${obrona.reakcja}`)
+  });
 }
