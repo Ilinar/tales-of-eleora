@@ -3,7 +3,7 @@ import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA, STANY
 } from "../config.mjs";
-import { zapamietajEdytory, przywrocEdytory } from "./edytor-opisu.mjs";
+import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
 import { maZdolnosc } from "../rules/rozwoj.mjs";
 import { maCzasowy } from "../rules/efekty-czasowe.mjs";
@@ -48,6 +48,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
+      zapiszOpis,
       dodajWpis: ArkuszPrzedmiotu.#dodajWpis,
       usunWpis: ArkuszPrzedmiotu.#usunWpis
     }
@@ -127,6 +128,11 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
   _syncPartState(partId, nowy, poprzedni, stan) {
     super._syncPartState(partId, nowy, poprzedni, stan);
     przywrocEdytory(this, nowy, stan);
+  }
+
+  _attachPartListeners(partId, html, options) {
+    super._attachPartListeners(partId, html, options);
+    przewijajDoEdytora(html);
   }
 
   _onRender(ctx, options) {

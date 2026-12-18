@@ -157,6 +157,7 @@
     <details class="poziom-edycja" data-id="poziom-{{numer}}">
       <summary><span class="numer">{{numer}}</span> <input type="text" name="{{sciezka}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Archetyp.nazwaZdolnosci'}}"></summary>
       <prose-mirror toggled name="{{sciezka}}.opis" value="{{opis}}" {{#unless @root.edytowalny}}disabled{{/unless}}>{{{podglad}}}</prose-mirror>
+      <button type="button" class="zapisz-opis" data-action="zapiszOpis"><i class="fa-solid fa-floppy-disk"></i> {{localize "EL.Arkusz.zapiszOpis"}}</button>
       {{> "systems/tales-of-eleora/templates/item/efekty.hbs"}}
       {{#with czasowy}}{{> "systems/tales-of-eleora/templates/item/nakladany.hbs"}}{{/with}}
     </details>
@@ -239,5 +240,6 @@
 
     <h4>{{localize "EL.Arkusz.opis"}}</h4>
     <prose-mirror toggled name="system.opis" data-document-uuid="{{item.uuid}}" value="{{s.opis}}" {{#unless edytowalny}}disabled{{/unless}}>{{{opisHTML}}}</prose-mirror>
+    <button type="button" class="zapisz-opis" data-action="zapiszOpis"><i class="fa-solid fa-floppy-disk"></i> {{localize "EL.Arkusz.zapiszOpis"}}</button>
   </div>
 </div>

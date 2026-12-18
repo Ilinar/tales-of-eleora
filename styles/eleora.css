@@ -94,6 +94,10 @@
 .eleora:is(.arkusz-postaci, .arkusz-przedmiotu) prose-mirror button.toggle:enabled { display: block; color: var(--el-akcent); background: transparent; border: none; }
 .eleora:is(.arkusz-postaci, .arkusz-przedmiotu) prose-mirror button.toggle:enabled:hover { color: var(--el-akcent-jasny); }
 
+/* „Zapisz opis”: widoczny tylko pod otwartym edytorem. */
+.eleora .zapisz-opis { display: none; width: auto; margin: 0.3rem 0 0 auto; padding: 0 0.8rem; }
+.eleora prose-mirror[open] + .zapisz-opis { display: block; }
+
 .eleora .mody-grup { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.3rem; font-size: 0.9em; }
 
 /* Zakładka Ustawienia: domyślne modyfikatory */
@@ -217,6 +221,10 @@
 .eleora .wpis-pd .opis { grid-column: 1 / -1; font-size: 0.85em; }
 
 /* ---------- Arkusz przedmiotu ---------- */
+/* Nagłówek stoi, reszta się przewija: Foundry ucina to, co nie mieści się w oknie. */
+.eleora .arkusz-przedmiotu-tresc { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.eleora .arkusz-przedmiotu-tresc > .naglowek { flex: 0 0 auto; }
+.eleora .arkusz-przedmiotu-tresc > .tresc { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 0.25rem; }
 .eleora.arkusz-przedmiotu .naglowek { grid-template-columns: 64px 1fr; }
 .eleora.arkusz-przedmiotu .naglowek .portret { width: 64px; height: 64px; }
 .eleora.arkusz-przedmiotu .typ { margin: 0; color: var(--el-szary); }

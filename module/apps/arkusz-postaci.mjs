@@ -7,7 +7,7 @@ import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU,
   UMIEJETNOSCI_MAGII, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR
 } from "../config.mjs";
-import { zapamietajEdytory, przywrocEdytory } from "./edytor-opisu.mjs";
+import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { rzutZaklecia, rzutOkrzyku } from "../walka/magia.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
@@ -80,6 +80,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       naladuj: ArkuszPostaci.#naladuj,
       ladowanie: ArkuszPostaci.#ladowanie,
       piesciEdytuj: ArkuszPostaci.#piesciEdytuj,
+      zapiszOpis,
       dodajWpis: ArkuszPostaci.#dodajWpis,
       usunWpis: ArkuszPostaci.#usunWpis,
       itemUtworz: ArkuszPostaci.#itemUtworz,
@@ -352,6 +353,11 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   _syncPartState(partId, nowy, poprzedni, stan) {
     super._syncPartState(partId, nowy, poprzedni, stan);
     przywrocEdytory(this, nowy, stan);
+  }
+
+  _attachPartListeners(partId, html, options) {
+    super._attachPartListeners(partId, html, options);
+    przewijajDoEdytora(html);
   }
 
   _onRender(ctx, options) {

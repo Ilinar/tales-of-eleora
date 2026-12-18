@@ -61,7 +61,8 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
 - Sekcja „Specjalne Rzuty” mieści nietypowe rzuty postaci.
 - Długą zakładkę przewija się w dół, a nagłówek z zakładkami zostaje na górze. W widoku „Wszystko” przewija się
   cała karta, a u góry zostaje sam pasek zakładek.
-- Opis postaci, bestii i przedmiotu widać jako zwykły tekst. Ołówek w rogu otwiera edycję, a zapisanie ją zamyka.
+- Opis postaci, bestii i przedmiotu widać jako zwykły tekst. Ołówek w rogu otwiera edycję, a przycisk
+  „Zapisz opis” pod tekstem (albo dyskietka w pasku) zapisuje ją i zamyka. Okno przedmiotu i zaklęcia można przewijać.
 - BN-i używają tej samej karty.
 - Zakładka **Ustawienia**: stałe kary i premie tej postaci, np. przeszkoda −3, ciemność −2, druga broń, flanka, kości
   ze stanów. Po zmianie okna rzutów od razu podpowiadają nową wartość, a przy polu widać, ile jest w zasadach. Przycisk
@@ -458,6 +459,8 @@ zgadzają się z tym, jak gracie przy stole.
       atak wilka na postać, obrona i „Zadaj obrażenia”, test Percepcji z zaznaczonym Tropieniem, Nowa tura.
 - [ ] Karta bestii: wpiszcie Wolę i Charyzmę, rzućcie Hart, Zwinność, Odskok (zabiera Reakcję) i Bieg przy Prędkości.
 - [ ] Widok „Wszystko”: po przewinięciu w dół pasek zakładek zostaje u góry.
+- [ ] Zaklęcie: zmniejszcie okno i rozwińcie „Efekt nakładany na cel”. Da się przewinąć do opisu, a „Zapisz opis” go
+      zapisuje.
 - [ ] Opis: ołówek otwiera edycję, zapisanie ją zamyka. Gdy w trakcie pisania postać dostanie obrażenia, tekst zostaje.
 - [ ] Atuty z kompendium: Gruba Skóra podnosi Pancerz o 1, Z Innej Gliny dodaje 2 Zdrowia za poziom Krzepy.
       Przełącznik na karcie wyłącza efekt.

@@ -200,5 +200,6 @@
   <section class="ramka">
     <h3>{{localize "EL.Arkusz.opis"}}</h3>
     <prose-mirror toggled name="system.opis.tekst" data-document-uuid="{{aktor.uuid}}" value="{{s.opis.tekst}}" {{#unless edytowalny}}disabled{{/unless}}>{{{opisHTML}}}</prose-mirror>
+    <button type="button" class="zapisz-opis" data-action="zapiszOpis"><i class="fa-solid fa-floppy-disk"></i> {{localize "EL.Arkusz.zapiszOpis"}}</button>
   </section>
 </section>

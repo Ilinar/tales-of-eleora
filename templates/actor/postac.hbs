@@ -29,6 +29,7 @@
         <span class="wyliczone" data-tooltip="EL.Splendor.razem">= {{s.splendor.wartosc}}</span></label>
       <h4>{{localize "EL.Arkusz.opis"}}</h4>
       <prose-mirror toggled name="system.opis.tekst" data-document-uuid="{{aktor.uuid}}" value="{{s.opis.tekst}}" {{#unless edytowalny}}disabled{{/unless}}>{{{opisHTML}}}</prose-mirror>
+      <button type="button" class="zapisz-opis" data-action="zapiszOpis"><i class="fa-solid fa-floppy-disk"></i> {{localize "EL.Arkusz.zapiszOpis"}}</button>
     </section>
 
     <section class="ramka cechy">

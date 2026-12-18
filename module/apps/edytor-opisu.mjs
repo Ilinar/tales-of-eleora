@@ -6,6 +6,22 @@
 import { zmianaPola } from "../rules/sciezki.mjs";
 import { poZapisieOpisu } from "../postac/rozwoj.mjs";
 
+/** Akcja przycisku „Zapisz opis” pod otwartym edytorem: to samo co dyskietka w jego pasku. */
+export function zapiszOpis(ev, el) {
+  const edytor = el.previousElementSibling;
+  if (edytor?.open) edytor.save();
+}
+
+/** Po kliknięciu ołówka przewiń okno do edytora. Ponowne otwarcie po odświeżeniu nie przewija (nie ma kliknięcia). */
+export function przewijajDoEdytora(html) {
+  for (const el of html.querySelectorAll("prose-mirror[toggled]")) {
+    el.addEventListener("click", ev => {
+      if (!ev.target.closest("button.toggle")) return;
+      el.addEventListener("open", () => (el.nextElementSibling ?? el).scrollIntoView({ block: "nearest" }), { once: true });
+    }, { capture: true });
+  }
+}
+
 /** Przed podmianą HTML: zapamiętaj tekst otwartych edytorów (`_value`: tekst sprzed pisania). */
 export function zapamietajEdytory(poprzedni, stan) {
   stan.edytory = Array.from(poprzedni.querySelectorAll("prose-mirror[open]"), el => ({ nazwa: el.name, tekst: el.value, zmieniony: el.value !== el._value }));
