@@ -39,6 +39,9 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
 9. **Celowanie przy ataku na kilka celów**: pula ataku jest jedna, więc w systemie premię Celowania i Odsłonięcia
    liczy pierwszy cel. Czy tak? Odsłonięcie zużywa „pierwszy atak dowolnej postaci”: w systemie znika, gdy cel
    obroni się przed atakiem, który z niego skorzystał.
+10. **Zaskoczenie na początku walki**: „Jeśli postać nie wykonała jeszcze w tej walce żadnej Tury, jest traktowana,
+    jakby była Zaskoczona”. Czy dotyczy to każdej walki, czy tylko walki z Turą Zaskoczenia? W systemie na razie każdej:
+    wszyscy są Zaskoczeni do swojej pierwszej tury. Ma to zostać zasadą domową do włączenia (decyzja użytkownika).
 
 ## Archetypy, typy i plemiona na stronie
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość

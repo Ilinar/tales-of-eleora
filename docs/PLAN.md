@@ -75,6 +75,8 @@ Najdziwniejsze atuty dostają krótki skrypt.
 
 ## Etapy
 
+Przed kolejnymi etapami: poprawki i życzenia z testów, spisane w `docs/UWAGI-Z-TESTOW.md`.
+
 Kolejność ustalona z użytkownikiem 2026-12-16:
 1. **Rdzeń**: karta, testy, walka, dwa rodzaje obrażeń, licznik akcji, stany, szkielet atutów (zbudowany, 0.2.1).
 2. **Archetypy, Typy, Plemiona, Stan** (zbudowany, opis niżej).
@@ -85,6 +87,8 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    (zob. „Magia: najważniejsze elementy”). Gdy przyjdą nowe zasady, na start: Wzmocnienie = Trudność +2
    (`trudnoscZaklecia` w `rules/magia.mjs`, test w `test/rules.test.mjs`, opis w `lang/pl.json` i `CONTRIBUTING.md`)
    oraz Koncentracja w Mocy tylko poniżej 0.
+   Bez czekania na nowe zasady można przygotować samo **składanie formuł**, jako osobną pracę po poprawkach z testów
+   (decyzja użytkownika). Poziomy i Trudności muszą dać się łatwo podmienić; kompendium słów i zaklęć dalej czeka.
 5. **Magia Wiary + Dzika Magia / Emanacje**. Też wstrzymane do przebudowy. Wspólne dla form, czego kod jeszcze nie ma: spadek Koncentracji
    w turze bez Inkantacji, kara do Mocy przy ujemnej Koncentracji, skutki nieudanej Inkantacji według typu magii
    (Arkana: Fiz., Wiara: Zerwanie i Zmęczenie, Emanacje: Wybuch Mocy). Przed etapem przeczytać na stronie Emanacje,
