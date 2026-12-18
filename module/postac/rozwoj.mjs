@@ -4,7 +4,8 @@
  * - drugie plemię albo stan, drugi typ tego samego archetypu, ten sam archetyp → zastąpić stary?
  * - typ bez swojego archetypu → archetyp dochodzi sam z kompendium „Archetypy i Typy”;
  * - plemię → ustawić umiejętności startowe i premie?
- * - stan → dodać startowy ekwipunek i sakiewkę?
+ * - stan → ustawić umiejętności startowe (w tym jedną do wyboru), dodać startowy ekwipunek i sakiewkę?
+ * Usunięcie albo zamiana plemienia i stanu cofa ich umiejętności startowe i premie, bo bez nich kosztowałyby PD.
  *
  * Zdolności z osiągniętych poziomów archetypu i typu są na postaci osobnymi przedmiotami (Item „zdolnosc”). Po każdej
  * zmianie archetypu albo typu `uzgodnijZdolnosci` dodaje brakujące, poprawia zmienione i usuwa zbędne. Zmiana
@@ -12,7 +13,7 @@
  */
 import { SYSTEM_ID, UMIEJETNOSCI, IKONY_PRZEDMIOTOW } from "../config.mjs";
 import { kompendium } from "../kompendia.mjs";
-import { kosztRozwoju, MNOZNIK_TYPU, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie } from "../rules/rozwoj.mjs";
+import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie } from "../rules/rozwoj.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -39,7 +40,7 @@ export function zarejestrujRozwoj() {
     if (!mojaZmiana(item, opcje, userId)) return;
     const aktor = item.parent;
     try {
-      if (!opcje?.eleoraBezPytan) await poDodaniu(aktor, item);
+      if (!opcje?.eleoraBezPytan) await poDodaniu(aktor, item, opcje);
       if (zPoziomami(item)) await uzgodnijZdolnosci(aktor);
     } catch (e) {
       console.error(`${SYSTEM_ID} | rozwój postaci`, e);
@@ -65,14 +66,18 @@ export function zarejestrujRozwoj() {
     }
   });
   Hooks.on("deleteItem", (item, opcje, userId) => {
-    if (mojaZmiana(item, opcje, userId) && zPoziomami(item)) uzgodnijZdolnosci(item.parent);
+    if (!mojaZmiana(item, opcje, userId)) return;
+    if (zPoziomami(item)) uzgodnijZdolnosci(item.parent);
+    else if (item.type === "plemie" || item.type === "stan") {
+      cofnijPoczatek(item.parent, item).catch(e => console.error(`${SYSTEM_ID} | rozwój postaci`, e));
+    }
   });
 }
 
-function poDodaniu(aktor, item) {
+function poDodaniu(aktor, item, opcje) {
   switch (item.type) {
-    case "plemie": return poPlemieniu(aktor, item);
-    case "stan": return poStanie(aktor, item);
+    case "plemie": return poPlemieniu(aktor, item, opcje);
+    case "stan": return poStanie(aktor, item, opcje);
     case "typ": return poTypie(aktor, item);
     case "archetyp": return jedenNaAktorze(aktor, item, i => i.type === "archetyp" && i.name === item.name);
   }
@@ -138,15 +143,16 @@ function zapiszWArchetypie(aktor, item, zmiany) {
   });
 }
 
+const zapytajOZamiane = (stare, item) => DialogV2.confirm({
+  window: { title: L(`TYPES.Item.${item.type}`) }, rejectClose: false,
+  content: `<p>${F("EL.Rozwoj.zastapic", { stare: foundry.utils.escapeHTML(stare.map(i => i.name).join(", ")), nowe: foundry.utils.escapeHTML(item.name) })}</p>`
+});
+
 /** Gdy aktor ma już taki przedmiot: zapytaj, czy zastąpić. Tak → usuń stare; nie → usuń nowy. */
 async function jedenNaAktorze(aktor, item, pasuje) {
   const stare = aktor.items.filter(i => i.id !== item.id && pasuje(i));
   if (!stare.length) return true;
-  const zastap = await DialogV2.confirm({
-    window: { title: L(`TYPES.Item.${item.type}`) },
-    content: `<p>${F("EL.Rozwoj.zastapic", { stare: stare.map(i => i.name).join(", "), nowe: item.name })}</p>`
-  });
-  if (zastap) {
+  if (await zapytajOZamiane(stare, item)) {
     await aktor.deleteEmbeddedDocuments("Item", stare.map(i => i.id));
     return { stare };
   }
@@ -154,25 +160,68 @@ async function jedenNaAktorze(aktor, item, pasuje) {
   return false;
 }
 
-async function poPlemieniu(aktor, item) {
-  if (!await jedenNaAktorze(aktor, item, i => i.type === "plemie")) return;
+/**
+ * Drugie plemię albo stan: zostaje jedno, a to, co dało stare, jest cofnięte. Zwraca „nowy”, „zamieniony” albo
+ * false, gdy nowe odpadło. Okna nie blokują karty, więc po każdej odpowiedzi trzeba sprawdzić, co na niej zostało.
+ * Opcja `eleoraZastap`: gracz wybrał nowe z listy, więc już zdecydował.
+ */
+async function zamienPoczatek(aktor, item, opcje) {
+  const inneTegoTypu = () => aktor.items.filter(i => i.type === item.type && i.id !== item.id);
+  if (!inneTegoTypu().length) return "nowy";
+  const zastap = opcje?.eleoraZastap || await zapytajOZamiane(inneTegoTypu(), item);
+  if (!aktor.items.has(item.id)) return false;
+  if (!zastap) {
+    await item.delete(synchronizacja());
+    return false;
+  }
+  const stare = inneTegoTypu();
+  await aktor.deleteEmbeddedDocuments("Item", stare.map(i => i.id), synchronizacja());
+  for (const s of stare) await cofnijPoczatek(aktor, s);
+  return "zamieniony";
+}
+
+/** Cofnij umiejętności startowe (jeśli nadal są na poziomie startowym) i premie usuniętego plemienia albo stanu. */
+async function cofnijPoczatek(aktor, item) {
+  const inne = poziomyStartowe(aktor.items.filter(i => i.type !== item.type));
+  const um = aktor._source.system.umiejetnosci;
+  const zmiany = {};
+  for (const [k, poziom] of Object.entries(cofnijStartowe(um, item.system.umiejetnosci, inne))) zmiany[`system.umiejetnosci.${k}.poziom`] = poziom;
+  // Premia bez nazwy albo ze zmienioną wartością może być własnym bonusem gracza, więc zostaje.
+  const premie = (item.system.premie ?? []).filter(p => p.nazwa);
+  for (const k of new Set(premie.map(p => p.umiejetnosc))) {
+    const bonusy = um[k]?.bonusy ?? [];
+    const reszta = bonusy.filter(b => !premie.some(p => p.umiejetnosc === k && p.nazwa === b.nazwa && p.wartosc === b.wartosc));
+    if (reszta.length < bonusy.length) zmiany[`system.umiejetnosci.${k}.bonusy`] = reszta;
+  }
+  if (Object.keys(zmiany).length) await aktor.update(zmiany);
+}
+
+const nazwaUmiejetnosci = k => L(UMIEJETNOSCI[k]?.etykieta ?? k);
+const opisUmiejetnosci = lista => lista.map(u => `${nazwaUmiejetnosci(u.umiejetnosc)} ${u.poziom}`).join(", ");
+
+async function poPlemieniu(aktor, item, opcje) {
+  if (!await zamienPoczatek(aktor, item, opcje)) return;
   const s = item.system;
   if (!s.umiejetnosci.length && !s.premie.length) return;
-  const lista = s.umiejetnosci.map(u => `${L(UMIEJETNOSCI[u.umiejetnosc]?.etykieta ?? u.umiejetnosc)} ${u.poziom}`).join(", ");
+  const lista = opisUmiejetnosci(s.umiejetnosci);
   const ok = await DialogV2.confirm({
     window: { title: item.name },
     content: `<p>${F("EL.Rozwoj.umiejetnosciPlemienia", { lista: lista || "—" })}</p><p class="wskazowka">${L("EL.Rozwoj.premiePlemienia")}</p>`
   });
-  if (ok) await zastosujPlemie(aktor, item);
+  if (ok && aktor.items.has(item.id)) await zastosujPlemie(aktor, item);
 }
 
-/** Umiejętności startowe (podnosi do poziomu z plemienia, nie obniża) i nazwane premie bez powtórzeń. */
-export async function zastosujPlemie(aktor, item) {
-  const zmiany = {};
+/** Podniesienie umiejętności do poziomów startowych (nie obniża). Zwraca zmiany do zapisania w aktorze. */
+function podniesUmiejetnosci(aktor, lista) {
   const um = aktor.system.umiejetnosci;
-  for (const u of item.system.umiejetnosci) {
-    if (um[u.umiejetnosc] && um[u.umiejetnosc].poziom < u.poziom) zmiany[`system.umiejetnosci.${u.umiejetnosc}.poziom`] = u.poziom;
-  }
+  return Object.fromEntries(lista.filter(u => um[u.umiejetnosc]?.poziom < u.poziom)
+    .map(u => [`system.umiejetnosci.${u.umiejetnosc}.poziom`, u.poziom]));
+}
+
+/** Umiejętności startowe plemienia i nazwane premie bez powtórzeń. */
+export async function zastosujPlemie(aktor, item) {
+  const um = aktor.system.umiejetnosci;
+  const zmiany = podniesUmiejetnosci(aktor, item.system.umiejetnosci);
   const premie = {};
   for (const p of item.system.premie) {
     if (!um[p.umiejetnosc]) continue;
@@ -183,20 +232,50 @@ export async function zastosujPlemie(aktor, item) {
   if (Object.keys(zmiany).length) await aktor.update(zmiany);
 }
 
-async function poStanie(aktor, item) {
-  if (!await jedenNaAktorze(aktor, item, i => i.type === "stan")) return;
+async function poStanie(aktor, item, opcje) {
+  const wynik = await zamienPoczatek(aktor, item, opcje);
+  if (!wynik) return;
   const s = item.system;
-  if (!s.ekwipunek.length && !s.gryfy && !s.grosze) return;
-  const ok = await DialogV2.confirm({
-    window: { title: item.name },
-    content: `<p>${F("EL.Rozwoj.ekwipunekStanu", { lista: s.ekwipunek.join(", ") || "—", gryfy: s.gryfy, grosze: s.grosze })}</p>`
+  const maEkwipunek = s.ekwipunek.length || s.gryfy || s.grosze;
+  if (!maEkwipunek && !s.umiejetnosci.length && !s.wyborPoziom) return;
+  const E = foundry.utils.escapeHTML;
+  const czesci = [`<p>${L("EL.Rozwoj.poczatekStanu")}</p>`];
+  if (s.umiejetnosci.length) czesci.push(`<p>${F("EL.Rozwoj.umiejetnosciStanu", { lista: E(opisUmiejetnosci(s.umiejetnosci)) })}</p>`);
+  if (s.wyborPoziom) {
+    const doWyboru = (s.wyborUmiejetnosci.length ? s.wyborUmiejetnosci : Object.keys(UMIEJETNOSCI))
+      .filter(k => UMIEJETNOSCI[k] && !s.umiejetnosci.some(u => u.umiejetnosc === k))
+      .map(k => ({ k, nazwa: nazwaUmiejetnosci(k) })).sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"));
+    const pozycje = doWyboru.map(o => `<option value="${o.k}">${E(o.nazwa)}</option>`).join("");
+    czesci.push(`<p><label>${F("EL.Rozwoj.wybierzUmiejetnosc", { poziom: s.wyborPoziom })} <select name="umiejetnosc">${pozycje}</select></label></p>`);
+  }
+  if (maEkwipunek) {
+    // Przy zmianie stanu postać ma już rzeczy i pieniądze: domyślnie ich nie ruszamy.
+    czesci.push(`<p><label><input type="checkbox" name="ekwipunek" ${wynik === "nowy" ? "checked" : ""}> ${
+      F("EL.Rozwoj.ekwipunekStanu", { lista: E(s.ekwipunek.join(", ")) || "—", gryfy: s.gryfy, grosze: s.grosze })}</label></p>`);
+  }
+  const odp = await DialogV2.confirm({
+    window: { title: item.name }, content: czesci.join(""), rejectClose: false,
+    yes: { callback: (ev, przycisk) => ({
+      wybrana: przycisk.form.elements.umiejetnosc?.value ?? "", ekwipunek: !!przycisk.form.elements.ekwipunek?.checked
+    }) }
   });
-  if (ok) await zastosujStan(aktor, item);
+  if (odp && aktor.items.has(item.id)) await zastosujStan(aktor, item, odp);
 }
 
-/** Startowy ekwipunek z kompendiów (po nazwie) i sakiewka. Brakujące pozycje zgłasza ostrzeżeniem. */
-export async function zastosujStan(aktor, item) {
+/**
+ * Umiejętności startowe stanu, startowy ekwipunek z kompendiów (po nazwie) i sakiewka. Brakujące pozycje zgłasza
+ * ostrzeżeniem. `wybrana` to umiejętność wybrana przez gracza: zapisuje się w stanie, żeby nie kosztowała PD,
+ * a wybór jest wtedy wykorzystany (`wyborPoziom: 0`). `ekwipunek: false` nie rusza rzeczy ani sakiewki.
+ */
+export async function zastosujStan(aktor, item, { wybrana = "", ekwipunek = true } = {}) {
+  if (wybrana) {
+    const umiejetnosci = [...item.toObject().system.umiejetnosci, { umiejetnosc: wybrana, poziom: item.system.wyborPoziom }];
+    await item.update({ "system.umiejetnosci": umiejetnosci, "system.wyborPoziom": 0 });
+  }
   const s = item.system;
+  const zmiany = podniesUmiejetnosci(aktor, s.umiejetnosci);
+  if (Object.keys(zmiany).length) await aktor.update(zmiany);
+  if (!ekwipunek || (!s.ekwipunek.length && !s.gryfy && !s.grosze)) return;
   const znalezione = [], brak = [];
   for (const nazwa of s.ekwipunek.filter(Boolean)) {
     const doc = await znajdzWKompendiach(nazwa);
@@ -242,10 +321,39 @@ export function archetypyPostaci(aktor) {
   return wynik;
 }
 
-/** Koszt rozwoju postaci w PD (archetypy, poziomy typów, stan) według ustawienia mnożnika. */
-export function kosztRozwojuPostaci(aktor) {
-  const mnoznik = Number(game.settings.get(SYSTEM_ID, "kosztPoziomuTypu")) || MNOZNIK_TYPU;
-  const poziomyTypow = aktor.items.filter(i => i.type === "typ").map(i => i.system.poziom);
-  const kosztStanu = aktor.items.find(i => i.type === "stan")?.system.koszt ?? 0;
-  return { ...kosztRozwoju({ poziomyTypow, kosztStanu, mnoznik }), mnoznik };
+/**
+ * Okno z listą plemion albo stanów: z kompendium „Plemiona i Stany” i z przedmiotów świata, które gracz widzi.
+ * Wybrany przedmiot trafia na kartę i zastępuje poprzedni; resztą zajmuje się hook createItem.
+ * @param {Actor} aktor
+ * @param {"plemie"|"stan"} typ
+ */
+export async function wybierzZListy(aktor, typ) {
+  const pack = kompendium("plemiona");
+  const indeks = pack ? await pack.getIndex({ fields: ["system.koszt"] }) : [];
+  const lista = [
+    ...[...indeks].filter(e => e.type === typ).map(e => ({ uuid: e.uuid, nazwa: e.name, img: e.img, koszt: e.system?.koszt ?? 0 })),
+    ...game.items.filter(i => i.type === typ && i.visible).map(i => ({ uuid: i.uuid, nazwa: i.name, img: i.img, koszt: i.system.koszt ?? 0, swiat: true }))
+  ];
+  if (!lista.length) return ui.notifications.warn(L("EL.Rozwoj.pustaLista"));
+  // Stany od najtańszego, plemiona alfabetycznie.
+  lista.sort((a, b) => (a.koszt - b.koszt) || a.nazwa.localeCompare(b.nazwa, "pl"));
+  const uuid = await DialogV2.prompt({
+    window: { title: L(`EL.Rozwoj.wybierz.${typ}`) },
+    classes: ["eleora", "eleora-okno-wyboru"],
+    position: { width: 380 },
+    content: await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/okna/wybor.hbs`, { lista, zKosztem: typ === "stan" }),
+    rejectClose: false,
+    ok: { label: L("EL.Rozwoj.wybierz.ok"), icon: "fa-solid fa-check", callback: (ev, przycisk) => przycisk.form.elements.wybor.value },
+    render: (ev, okno) => {
+      for (const a of okno.element.querySelectorAll("[data-opis]")) {
+        a.addEventListener("click", async e => {
+          e.preventDefault(); // klik w ikonę nie zaznacza pozycji
+          (await fromUuid(a.dataset.opis))?.sheet.render(true);
+        });
+      }
+    }
+  });
+  const item = uuid ? await fromUuid(uuid) : null;
+  if (!item) return;
+  await aktor.createEmbeddedDocuments("Item", [game.items.fromCompendium(item)], { eleoraZastap: true });
 }

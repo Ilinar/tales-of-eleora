@@ -23,7 +23,7 @@ function postac(atr = {}) {
     unik: { atrybut: "zrecznosc", mod: 0, atrybuty: [], bonusy: [] },
     ruch: { sposob: "podstawowy", atrybut: "", bonusy: [] },
     ciezar: { wlasny: 0, mod: 0 }, splendor: { bazowy: 0 }, heroizm: { wartosc: 0 },
-    pd: { start: 0, negatywne: 0, bonus: 0, przychody: [], rozchody: [] }
+    pd: { start: 0, bonus: 0, przychody: [], rozchody: [] }
   };
 }
 
@@ -117,6 +117,10 @@ test("PD i poziom doświadczenia (1 poziom za każde pełne 50 PD powyżej 250)"
   const s = postac(); s.pd.start = 200; s.pd.przychody = [{ wartosc: 120 }]; s.pd.rozchody = [{ wartosc: 50 }];
   policzPochodne(s);
   assert.equal(s.pd.max, 320); assert.equal(s.pd.wartosc, 270); assert.equal(s.pd.poziom, 1);
+  // Koszt z karty + poprawka −20 („trening z mistrzem”), cechy negatywne powiększają pulę.
+  s.pd.rozchody = [{ wartosc: -20 }];
+  policzPochodne(s, { rozwoj: { grupy: [], razem: 100, negatywne: 30 } });
+  assert.equal(s.pd.wydane, 80); assert.equal(s.pd.max, 350); assert.equal(s.pd.wartosc, 270);
 });
 
 /** Minimalny `system` bestii: jak postać, ale z ustawieniami bestii (Życie = Krzepa², Ruch = Krzepa). */

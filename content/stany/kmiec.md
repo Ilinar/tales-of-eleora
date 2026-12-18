@@ -6,6 +6,11 @@ gryfy: 0
 grosze: 20
 limitGryfow: 5
 ekwipunek: ["Ubiór Kmiecia","Zestaw Podróżny","Nóż"]
+umiejetnosci:
+  natura: 2
+  zwierzeta: 2
+# Wolny Kmieć: jedna dowolna umiejętność na 2 poziomie.
+wyborPoziom: 2
 ---
 Kmiecie stanowią zdecydowaną większość społeczeństwa i są najbardziej zróżnicowanym stanem. Wśród kmieci można spotkać bardzo bogatych gospodarzy czy kupców, przeciętnych rolników, najemnych robotników czy zbrojnych. Oczywiście stanowią też w dużej mierze najbiedniejszą warstwę społeczną, ale można wśród nich spotkać ludzi z całego przekroju bogactwa.
 

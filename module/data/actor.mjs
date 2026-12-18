@@ -2,9 +2,10 @@
  * Model danych postaci (typy „postac” i „bn”). Pola odwzorowują kartę z Roll20.
  * Wartości wyliczane (pule, Zdrowie, Obrona…) dopisuje rules/pochodne.mjs w prepareDerivedData.
  */
-import { ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
 import { efektyAtutow } from "../rules/atuty.mjs";
+import { kosztPostaci, MNOZNIK_TYPU } from "../rules/rozwoj.mjs";
 import { migrujCelowanie } from "../rules/celowanie.mjs";
 
 const f = foundry.data.fields;
@@ -48,7 +49,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       // Plemię, Stan, Archetypy i Typy to przedmioty (Itemy) na aktorze, nie pola tekstowe.
       opis: new f.SchemaField({ tekst: new f.HTMLField({ required: true, blank: true, initial: "" }) }),
       pd: new f.SchemaField({
-        start: liczba(), negatywne: liczba(), bonus: liczba(),
+        // PD z cech negatywnych i wydane PD liczą się z karty; `rozchody` to ręczne poprawki wydanych PD.
+        start: liczba(200), bonus: liczba(),
         przychody: wpisyPd(), rozchody: wpisyPd()
       }),
 
@@ -140,7 +142,11 @@ export class PostacData extends foundry.abstract.TypeDataModel {
 
   /** Wyliczenia właściwe dla typu (postać/BN albo bestia). */
   _policz(przedmioty) {
-    policzPochodne(this, przedmioty);
+    const rozwoj = kosztPostaci({
+      atrybuty: this.atrybuty, umiejetnosci: this.umiejetnosci, przedmioty: this.parent?.items ?? [],
+      mnoznik: Number(game.settings.get(SYSTEM_ID, "kosztPoziomuTypu")) || MNOZNIK_TYPU
+    });
+    policzPochodne(this, { ...przedmioty, rozwoj });
   }
 }
 
@@ -154,6 +160,7 @@ export class BestiaData extends PostacData {
     const zmienDomyslne = (sciezka, wartosc) => { sciezka.split(".").reduce((pole, k) => pole.fields[k], { fields: schemat }).initial = wartosc; };
     zmienDomyslne("zdrowie.sposob", "bestia");
     zmienDomyslne("ruch.sposob", "krzepa");
+    zmienDomyslne("pd.start", 0);
     zmienDomyslne("atrybuty.wola.wartosc", 0);
     zmienDomyslne("atrybuty.charyzma.wartosc", 0);
     schemat.bestia = new f.SchemaField({

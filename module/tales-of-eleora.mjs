@@ -87,7 +87,18 @@ Hooks.once("init", () => {
     name: "EL.Ustawienia.kosztPoziomuTypu", hint: "EL.Ustawienia.kosztPoziomuTypuOpis",
     scope: "world", config: true, type: Number, default: 10,
     choices: { 10: "EL.Ustawienia.kosztTypu10", 5: "EL.Ustawienia.kosztTypu5" },
-    onChange: () => foundry.applications.instances.forEach(a => { if (a.document?.documentName === "Actor") a.render(); })
+    // Koszt jest w danych wyliczonych postaci, więc trzeba je przeliczyć, a potem odświeżyć otwarte karty.
+    onChange: () => {
+      for (const a of game.actors) {
+        a.reset();
+        for (const t of a.getDependentTokens()) if (!t.actorLink) t.actor?.reset();
+      }
+      foundry.applications.instances.forEach(a => {
+        if (a.document?.documentName !== "Actor") return;
+        if (a.document.pack) a.document.reset();
+        a.render();
+      });
+    }
   });
   game.settings.register(SYSTEM_ID, "stanyNaKoniecTury", {
     name: "EL.Ustawienia.stanyNaKoniecTury", hint: "EL.Ustawienia.stanyNaKoniecTuryOpis",

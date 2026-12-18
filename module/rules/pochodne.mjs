@@ -24,7 +24,7 @@ export function bazaZdrowia(sposob, pule) {
  * @param {object} s   system aktora (dane z DataModelu)
  * @param {object} [p] przedmioty: pancerze (założone), tarcze (używane), ciezar (suma ciężaru przedmiotów
  *                     liczonych do obciążenia), splendor (suma z ubioru i ozdób), atuty (efekty aktywnych
- *                     atutów z rules/atuty.efektyAtutow)
+ *                     atutów z rules/atuty.efektyAtutow), rozwoj (wynik rules/rozwoj.kosztPostaci)
  * @returns {object}   ten sam `s` z dopisanymi wartościami
  */
 export function policzPochodne(s, p = {}) {
@@ -111,11 +111,14 @@ export function policzPochodne(s, p = {}) {
   s.akcje.max = AKCJE_NA_TURE + limity.akcje;
   s.reakcje.max = REAKCJE_NA_TURE + limity.reakcje;
 
-  // Doświadczenie.
+  // Doświadczenie. Wydane PD = koszt tego, co jest na karcie + ręczne poprawki (ujemna zmniejsza wydatki).
   const pd = s.pd;
   pd.zdobyte = suma(pd.przychody);
-  pd.wydane = (pd.rozchody ?? []).reduce((a, x) => a + Math.abs(n(x.wartosc)), 0);
-  pd.max = n(pd.start) + n(pd.negatywne) + n(pd.bonus) + pd.zdobyte;
+  pd.koszty = p.rozwoj?.grupy ?? [];
+  pd.poprawki = suma(pd.rozchody);
+  pd.wydane = n(p.rozwoj?.razem) + pd.poprawki;
+  pd.negatywne = n(p.rozwoj?.negatywne);
+  pd.max = n(pd.start) + pd.negatywne + n(pd.bonus) + pd.zdobyte;
   pd.wartosc = pd.max - pd.wydane;
   pd.poziom = Math.max(0, Math.floor((pd.max - 250) / 50));
 

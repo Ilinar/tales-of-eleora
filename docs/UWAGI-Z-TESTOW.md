@@ -11,12 +11,7 @@ Jak czytać wpisy:
 
 ## Kolejność prac
 
-Numery to wpisy z listy poniżej. Jedna partia to jedna praca: zmiany, testy, sprawdzenie i commit.
-
-3. **Plemię i stan:** wybór z listy (17).
-4. **Doświadczenie:** automatyczne naliczanie kosztu PD (18). Po archetypach, bo liczy też ich koszt.
-
-Poza partiami: limity bestii z Intuicją (8) przy spisywaniu bestii, formuły zaklęć (13) jako osobna praca po poprawkach.
+Limity bestii z Intuicją (8) robimy przy spisywaniu bestii. Formuły zaklęć (13) to osobna praca.
 
 ## C. Karta bestii (`templates/actor/bestia.hbs`)
 
@@ -35,18 +30,3 @@ Poza partiami: limity bestii z Intuicją (8) przy spisywaniu bestii, formuły za
     poprzednich elementów formuły, więc system musi umieć je odczytać.
     - **Decyzja użytkownika:** składanie formuł można przygotować niezależnie od zmian, które autor wprowadza w magii.
       Liczby (Poziomy, Trudności) muszą dać się łatwo podmienić, gdy przyjdą nowe zasady.
-
-## E. Czytelność i wygoda karty
-
-17. **Rysopis: wybór plemienia z listy**, jak w Pathfinderze: klikasz plemię i wybierasz z pozycji w kompendium.
-    - Stan w kodzie: plemię trzeba przeciągnąć na kartę. Tak samo działa Stan, więc warto zmienić oba.
-
-## F. Doświadczenie (PD)
-
-18. **Automatyczne naliczanie kosztu**, jak w systemie Imperium Maledictum: przy tworzeniu i rozwijaniu postaci karta
-    od razu dolicza koszt każdej umiejętności, jej poziomu i talentu. Obok jest zakładka na ręczne poprawki, np.
-    „trening z mistrzem Intuicji −20”, które zmieniają tylko liczbę wydanych PD.
-    - Stan w kodzie: wydatki wpisuje się ręcznie; karta pokazuje wyliczony koszt archetypów, typów i stanu, ale nie
-      odejmuje go od dostępnych PD (`templates/actor/pd.hbs`, `module/rules/pochodne.mjs`).
-    - Wiąże się z kreatorem postaci (etap 6).
-    - Wydatków wpisanych wcześniej ręcznie nie trzeba przenosić, bo nie ma jeszcze istniejących postaci.

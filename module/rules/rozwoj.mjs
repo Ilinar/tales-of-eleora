@@ -1,5 +1,5 @@
 /**
- * Rozwój postaci: koszty archetypów, typów i stanu w PD oraz poziomy typu do pokazania na karcie.
+ * Rozwój postaci: koszty w PD, umiejętności startowe oraz poziomy typu do pokazania na karcie.
  * Zasady: rozdz. II „Postać”, „Archetyp i Typ” (https://talesofeleora.com/postac/).
  * Bez globali Foundry (używają tego testy w Node).
  */
@@ -29,15 +29,89 @@ export function kosztArchetypu(indeks) {
   return Math.max(0, indeks) * KOSZT_ARCHETYPU;
 }
 
+/** Koszt podnoszenia o kolejne poziomy od `od` + 1 do `poziom`: suma mnożnik × nowy poziom. */
+function kosztPoziomow(od, poziom, mnoznik) {
+  let suma = 0;
+  for (let p = Math.max(0, od) + 1; p <= poziom; p++) suma += mnoznik * p;
+  return suma;
+}
+
+/** Łączny koszt atrybutu: 10 × każdy nowy poziom, Wola 20 ×. Poziom 1 postać ma za darmo. */
+export function kosztAtrybutu(klucz, poziom) {
+  return kosztPoziomow(1, poziom, klucz === "wola" ? 20 : 10);
+}
+
+/** Łączny koszt umiejętności: 5 × każdy nowy poziom ponad poziom startowy (z plemienia albo stanu). */
+export function kosztUmiejetnosci(poziom, startowy = 0) {
+  return kosztPoziomow(startowy, poziom, 5);
+}
+
+/** Cechy negatywne dają przy tworzeniu postaci łącznie najwyżej tyle PD. */
+export const LIMIT_PD_NEGATYWNYCH = 50;
+
 /**
- * Koszt rozwoju w PD: archetypy (po jednym na typ), poziomy typów i stan.
- * @param {number[]} poziomyTypow  poziomy typów postaci (jeden typ = jeden archetyp)
- * @param {number} kosztStanu      koszt stanu (Kmieć 0, Mieszczanin 30, Szlachta 60)
+ * Darmowe poziomy umiejętności z plemienia i stanu. Gdy oba dają tę samą umiejętność, liczy się wyższy poziom.
+ * @param {Iterable<{type: string, system: object}>} przedmioty
+ * @returns {Record<string, number>} umiejętność → poziom
  */
-export function kosztRozwoju({ poziomyTypow = [], kosztStanu = 0, mnoznik = MNOZNIK_TYPU } = {}) {
-  const archetypy = poziomyTypow.reduce((s, _, i) => s + kosztArchetypu(i), 0);
-  const typy = poziomyTypow.reduce((s, p) => s + kosztTypu(p, mnoznik), 0);
-  return { archetypy, typy, stan: kosztStanu, razem: archetypy + typy + kosztStanu };
+export function poziomyStartowe(przedmioty) {
+  const wynik = {};
+  for (const i of przedmioty) {
+    if (i.type !== "plemie" && i.type !== "stan") continue;
+    for (const u of i.system.umiejetnosci ?? []) wynik[u.umiejetnosc] = Math.max(wynik[u.umiejetnosc] ?? 0, u.poziom);
+  }
+  return wynik;
+}
+
+/**
+ * Umiejętności startowe do cofnięcia po usunięciu plemienia albo stanu: tylko te, które nadal są na poziomie
+ * startowym. Wracają do poziomu z drugiego źródła (stanu albo plemienia), a bez niego do 0.
+ * @param {Record<string, {poziom: number}>} umiejetnosci  umiejętności postaci
+ * @param {{umiejetnosc: string, poziom: number}[]} stare  umiejętności startowe usuniętego przedmiotu
+ * @param {Record<string, number>} [inne]                  poziomy startowe z pozostałych przedmiotów
+ * @returns {Record<string, number>} umiejętność → nowy poziom
+ */
+export function cofnijStartowe(umiejetnosci, stare, inne = {}) {
+  const wynik = {};
+  for (const { umiejetnosc: k, poziom } of stare) {
+    const nowy = inne[k] ?? 0;
+    if (umiejetnosci[k]?.poziom === poziom && nowy < poziom) wynik[k] = nowy;
+  }
+  return wynik;
+}
+
+/**
+ * Wszystko, na co postać wydała PD, policzone z jej karty.
+ * Pozycja ma `klucz` (atrybut, umiejętność) albo `nazwa` (przedmiot), czasem `poziom`. Pozycje bez kosztu pomijamy.
+ * @param {object} o
+ * @param {Record<string, {wartosc: number}>} [o.atrybuty]
+ * @param {Record<string, {poziom: number}>} [o.umiejetnosci]
+ * @param {Iterable<{type: string, name: string, system: object}>} [o.przedmioty]
+ * @param {number} [o.mnoznik]  mnożnik kosztu poziomu typu
+ * @returns {{grupy: {klucz: string, razem: number, pozycje: object[]}[], razem: number, negatywne: number}}
+ *   `negatywne`: PD, które dodają cechy negatywne (z limitem)
+ */
+export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = [], mnoznik = MNOZNIK_TYPU } = {}) {
+  const lista = [...przedmioty];
+  const startowe = poziomyStartowe(lista);
+  const typy = lista.filter(i => i.type === "typ");
+  // Jeden typ = jeden archetyp; archetyp, który nie ma jeszcze typu, też jest kolejnym archetypem.
+  const archetypy = [...typy.map(t => t.system.archetyp || t.name),
+    ...lista.filter(i => i.type === "archetyp" && !typy.some(t => t.system.archetyp === i.name)).map(a => a.name)];
+  const cechy = lista.filter(i => i.type === "cecha" && i.system.rodzaj !== "akcja");
+  const pozycje = {
+    atrybuty: Object.entries(atrybuty).map(([klucz, a]) => ({ klucz, poziom: a.wartosc, koszt: kosztAtrybutu(klucz, a.wartosc) })),
+    umiejetnosci: Object.entries(umiejetnosci).map(([klucz, u]) => ({ klucz, poziom: u.poziom, koszt: kosztUmiejetnosci(u.poziom, startowe[klucz]) })),
+    atuty: cechy.filter(i => i.system.rodzaj !== "negatywna").map(i => ({ nazwa: i.name, koszt: i.system.koszt })),
+    archetypy: archetypy.map((nazwa, i) => ({ nazwa, koszt: kosztArchetypu(i) })),
+    typy: typy.map(t => ({ nazwa: t.name, poziom: t.system.poziom, koszt: kosztTypu(t.system.poziom, mnoznik) })),
+    stan: lista.filter(i => i.type === "stan").map(i => ({ nazwa: i.name, koszt: i.system.koszt }))
+  };
+  const grupy = Object.entries(pozycje).map(([klucz, p]) => ({
+    klucz, razem: p.reduce((s, x) => s + x.koszt, 0), pozycje: p.filter(x => x.koszt)
+  }));
+  const negatywne = cechy.filter(i => i.system.rodzaj === "negatywna").reduce((s, i) => s + Math.abs(i.system.koszt), 0);
+  return { grupy, razem: grupy.reduce((s, g) => s + g.razem, 0), negatywne: Math.min(LIMIT_PD_NEGATYWNYCH, negatywne) };
 }
 
 /** Stan poziomu na karcie: osiągnięty, następny (do kupienia) albo dalszy. */

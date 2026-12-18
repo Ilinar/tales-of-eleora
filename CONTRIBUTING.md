@@ -193,14 +193,17 @@ premie:
 ```
 
 Stan (`stan`): `koszt` (PD), `gryfy` i `grosze` (sakiewka na start), `limitGryfow` (ile można wydać przy tworzeniu
-postaci) i `ekwipunek` (lista nazw z kompendiów, np. `["Nóż", "Zestaw Podróżny"]`).
+postaci) i `ekwipunek` (lista nazw z kompendiów, np. `["Nóż", "Zestaw Podróżny"]`). Umiejętności startowe wpisuje się
+w `umiejetnosci`, jak w plemieniu. Jeśli gracz wybiera jeszcze jedną, `wyborPoziom` podaje jej poziom,
+a `wyborUmiejetnosci` listę do wyboru, np. `[perswazja, blef]` (bez tego pola może wybrać dowolną).
+Umiejętności startowe plemienia i stanu nie kosztują PD.
 
 Plemię może mieć też `efekty` dla stałych premii z cech plemiennych, jak atut, bez `odPoziomu` (wzór:
 `plemiona/smolycze.md`, Przyzwyczajenie: `statystyka: zatrucie`).
 
 ## Atuty (`cecha`)
 
-Pola: `rodzaj` (plemienna, pozytywna, negatywna, uzytkowa, bojowa), `koszt` (PD), `wymagania` (tekst) i opcjonalnie
+Pola: `rodzaj` (plemienna, pozytywna, negatywna, uzytkowa, bojowa), `koszt` (PD; w cesze negatywnej tyle PD postać dostaje), `wymagania` (tekst) i opcjonalnie
 `efekty`. Atut bez efektów to sam opis: gracz czyta go na karcie, a resztę liczy przy stole.
 
 **Efekty** sprawiają, że Foundry liczy atut samo. To lista: każda pozycja zaczyna się od `- `, potem rodzaj efektu

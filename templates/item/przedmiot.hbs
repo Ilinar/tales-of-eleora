@@ -203,6 +203,21 @@
       <label>{{localize "EL.Rozwoj.grosze"}} <input type="number" name="system.grosze" value="{{s.grosze}}" min="0"></label>
       <label>{{localize "EL.Rozwoj.limitGryfow"}} <input type="number" name="system.limitGryfow" value="{{s.limitGryfow}}" min="0"></label>
     </div>
+    <h4>{{localize "EL.Rozwoj.umiejetnosciStartowe"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.umiejetnosci" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+    {{#each s.umiejetnosci}}
+    <div class="wpis">
+      <select name="system.umiejetnosci.{{@index}}.umiejetnosc">{{selectOptions @root.opcjeWszystkichUmiejetnosci selected=umiejetnosc}}</select>
+      <input type="number" name="system.umiejetnosci.{{@index}}.poziom" value="{{poziom}}" min="0">
+      <a data-action="usunWpis" data-sciezka="system.umiejetnosci" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+    {{/each}}
+    <div class="siatka-pol">
+      <label>{{localize "EL.Rozwoj.wyborPoziom"}} <input type="number" name="system.wyborPoziom" value="{{s.wyborPoziom}}" min="0"></label>
+    </div>
+    <p class="wskazowka">{{localize "EL.Rozwoj.wyborOpis"}}</p>
+    {{#if s.wyborPoziom}}
+    <multi-checkbox class="rodzaje" name="system.wyborUmiejetnosci">{{selectOptions opcjeWszystkichUmiejetnosci selected=s.wyborUmiejetnosci}}</multi-checkbox>
+    {{/if}}
     <h4>{{localize "EL.Rozwoj.ekwipunekStartowy"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.ekwipunek" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
     {{#each s.ekwipunek}}
     <div class="wpis">

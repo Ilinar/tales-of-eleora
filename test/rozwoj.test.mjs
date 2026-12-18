@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { kosztPoziomuTypu, kosztTypu, kosztArchetypu, kosztRozwoju, stanPoziomu, poziomyTypu,
+import { kosztPoziomuTypu, kosztTypu, kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, kosztPostaci, poziomyStartowe,
+  cofnijStartowe, stanPoziomu, poziomyTypu,
   oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie } from "../module/rules/rozwoj.mjs";
 import { scal, zmianaPola } from "../module/rules/sciezki.mjs";
 import { podzielPoziomy, markdown } from "../tools/markdown.mjs";
@@ -18,10 +19,55 @@ test("koszt typu: 10 × nowy poziom (poziom 1 darmowy), wariant ×5", () => {
 
 test("koszt archetypów: pierwszy darmowy, drugi 50 PD, każdy następny o 50 więcej", () => {
   assert.deepEqual([0, 1, 2, 3].map(kosztArchetypu), [0, 50, 100, 150]);
-  assert.deepEqual(kosztRozwoju({ poziomyTypow: [1], kosztStanu: 0 }), { archetypy: 0, typy: 0, stan: 0, razem: 0 });
+});
+
+test("koszt atrybutów i umiejętności: poziom 1 atrybutu darmowy, Wola podwójnie, poziomy startowe darmowe", () => {
+  assert.deepEqual([0, 1, 2, 3].map(p => kosztAtrybutu("sila", p)), [0, 0, 20, 50]);
+  assert.equal(kosztAtrybutu("wola", 3), 100);
+  assert.deepEqual([0, 1, 2, 3].map(p => kosztUmiejetnosci(p)), [0, 5, 15, 30]);
+  assert.equal(kosztUmiejetnosci(3, 1), 25);
+  assert.equal(kosztUmiejetnosci(1, 2), 0);
+});
+
+const przedmiot = (type, name, system = {}) => ({ type, name, system });
+const razem = (w, klucz) => w.grupy.find(g => g.klucz === klucz).razem;
+
+test("koszt postaci: archetypy, typy i stan", () => {
   // Mag 3 + Wojownik 1 + Szlachta: 50 (drugi archetyp) + 50 (poziomy 2 i 3) + 60
-  assert.deepEqual(kosztRozwoju({ poziomyTypow: [3, 1], kosztStanu: 60 }), { archetypy: 50, typy: 50, stan: 60, razem: 160 });
-  assert.equal(kosztRozwoju({ poziomyTypow: [3, 1, 1], mnoznik: 5 }).razem, 150 + 25);
+  const typy = [przedmiot("typ", "Wolni Magowie", { archetyp: "Mag", poziom: 3 }), przedmiot("typ", "Fechmistrz", { archetyp: "Wojownik", poziom: 1 })];
+  const oba = [...typy, przedmiot("archetyp", "Mag"), przedmiot("archetyp", "Wojownik")];
+  const w = kosztPostaci({ przedmioty: [...oba, przedmiot("stan", "Szlachta", { koszt: 60 })] });
+  assert.deepEqual(["archetypy", "typy", "stan"].map(k => razem(w, k)), [50, 50, 60]);
+  assert.equal(w.razem, 160);
+  assert.equal(kosztPostaci({ przedmioty: oba, mnoznik: 5 }).razem, 75);
+  // Archetyp bez typu to też kolejny archetyp; pierwszy zawsze darmowy.
+  assert.equal(kosztPostaci({ przedmioty: [...oba, przedmiot("archetyp", "Bard")] }).razem, 100 + 100);
+  assert.equal(kosztPostaci({ przedmioty: [przedmiot("archetyp", "Bard")] }).razem, 0);
+});
+
+test("koszt postaci: umiejętności startowe, atuty, cechy negatywne z limitem 50", () => {
+  const w = kosztPostaci({
+    atrybuty: { sila: { wartosc: 3 }, wola: { wartosc: 1 } },
+    umiejetnosci: { plywanie: { poziom: 2 }, natura: { poziom: 2 }, blef: { poziom: 1 } },
+    przedmioty: [
+      przedmiot("plemie", "Beregowie", { umiejetnosci: [{ umiejetnosc: "plywanie", poziom: 1 }, { umiejetnosc: "natura", poziom: 1 }] }),
+      przedmiot("stan", "Kmieć", { koszt: 0, umiejetnosci: [{ umiejetnosc: "natura", poziom: 2 }] }),
+      przedmiot("cecha", "Gruba Skóra", { rodzaj: "pozytywna", koszt: 30 }),
+      przedmiot("cecha", "Schwytanie", { rodzaj: "akcja", koszt: 99 }),
+      ...["A", "B", "C"].map(n => przedmiot("cecha", n, { rodzaj: "negatywna", koszt: 20 }))
+    ]
+  });
+  assert.deepEqual(w.grupy[0].pozycje, [{ klucz: "sila", poziom: 3, koszt: 50 }]);
+  assert.deepEqual(w.grupy[1].pozycje.map(p => [p.klucz, p.koszt]), [["plywanie", 10], ["blef", 5]]);
+  assert.equal(w.razem, 50 + 15 + 30);
+  assert.equal(w.negatywne, 50);
+});
+
+test("cofnięcie umiejętności startowych: tylko na poziomie startowym i nie niżej niż z drugiego źródła", () => {
+  const um = { plywanie: { poziom: 1 }, handel: { poziom: 2 }, natura: { poziom: 2 }, blef: { poziom: 1 } };
+  const stare = [["plywanie", 1], ["handel", 1], ["natura", 2], ["blef", 1]].map(([umiejetnosc, poziom]) => ({ umiejetnosc, poziom }));
+  const inne = poziomyStartowe([przedmiot("stan", "Kmieć", { umiejetnosci: [{ umiejetnosc: "natura", poziom: 1 }, { umiejetnosc: "blef", poziom: 1 }] })]);
+  assert.deepEqual(cofnijStartowe(um, stare, inne), { plywanie: 0, natura: 1 });
 });
 
 test("poziomy na karcie: osiągnięte, następny, dalsze", () => {

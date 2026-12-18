@@ -6,15 +6,19 @@
       <div class="pole slot-przedmiotu">{{localize "EL.Arkusz.plemie"}}
         {{#if plemie}}<span class="draggable" data-item-id="{{plemie.id}}"><a class="nazwa" data-action="itemEdytuj">{{plemie.name}}</a>
           <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+          {{#if @root.edytowalny}}<a data-action="itemWybierz" data-typ="plemie" data-tooltip="EL.Rozwoj.wybierz.zmien"><i class="fa-solid fa-list"></i></a>{{/if}}
           <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a></span>
-        {{else}}<span class="brak" data-tooltip="EL.Rozwoj.przeciagnijPlemie">{{localize "EL.Rozwoj.brakPlemienia"}}</span>{{/if}}
+        {{else if edytowalny}}<a class="brak" data-action="itemWybierz" data-typ="plemie" data-tooltip="EL.Rozwoj.przeciagnijPlemie"><i class="fa-solid fa-list"></i> {{localize "EL.Rozwoj.wybierz.plemie"}}</a>
+        {{else}}<span class="brak">{{localize "EL.Brak"}}</span>{{/if}}
       </div>
       {{#if plemie.system.jezyki}}<p class="wskazowka">{{localize "EL.Rozwoj.jezyki"}}: {{plemie.system.jezyki}}</p>{{/if}}
       <div class="pole slot-przedmiotu">{{localize "EL.Arkusz.stan"}}
         {{#if stan}}<span class="draggable" data-item-id="{{stan.id}}"><a class="nazwa" data-action="itemEdytuj">{{stan.name}}</a>
           <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+          {{#if @root.edytowalny}}<a data-action="itemWybierz" data-typ="stan" data-tooltip="EL.Rozwoj.wybierz.zmien"><i class="fa-solid fa-list"></i></a>{{/if}}
           <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a></span>
-        {{else}}<span class="brak" data-tooltip="EL.Rozwoj.przeciagnijStan">{{localize "EL.Rozwoj.brakStanu"}}</span>{{/if}}
+        {{else if edytowalny}}<a class="brak" data-action="itemWybierz" data-typ="stan" data-tooltip="EL.Rozwoj.przeciagnijStan"><i class="fa-solid fa-list"></i> {{localize "EL.Rozwoj.wybierz.stan"}}</a>
+        {{else}}<span class="brak">{{localize "EL.Brak"}}</span>{{/if}}
       </div>
       <div class="pole slot-przedmiotu">{{localize "EL.Arkusz.archetypy"}}
         {{#if archetypyKrotko}}<a class="nazwa" data-action="zakladka" data-zakladka="archetyp">{{archetypyKrotko}}</a>

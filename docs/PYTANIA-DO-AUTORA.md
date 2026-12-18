@@ -14,7 +14,7 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    obrażenia? Przyjęte: nie, +1 tylko gdy coś przeszło przez Odporność. Czy u Oszołomionego dolicza się przed
    zamianą Ogłuszających na Fizyczne? Przyjęte: tak, tak samo jak Mocna Głowa.
 4. **Cechy negatywne** („Bonus: +20 PD”): czy bonus dopisuje się do PD przy tworzeniu postaci (do limitu +50)?
-   W systemie cecha ma na razie zwykłe pole kosztu, a bonus wpisuje się ręcznie w PD z cech negatywnych.
+   Przyjęte: tak, karta sama dodaje bonusy z cech negatywnych, łącznie najwyżej 50 PD.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,
@@ -56,6 +56,11 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
   jest już ujednolicona.
 - Plemiona: część premii nie mówi, której umiejętności dotyczy („testy w czasie długich marszów”, „odnajdywanie
   drogi”, „testy przeciwko zwierzętom”). W Foundry są tylko w opisie.
+
+- **Umiejętności startowe** z plemienia i stanu („Zaczynasz grę z umiejętnością…”): czy są darmowe? Przyjęte: tak, a każdy
+  następny poziom kosztuje zwykłą cenę. Gdy plemię i stan dają tę samą umiejętność, liczy się wyższy poziom. Czy tak?
+- **Szlachta, Trening Rycerski:** czy Sterowanie i Etykieta też są na 2 poziomie, czy tylko umiejętność bojowa?
+  Przyjęte: wszystkie trzy na 2.
 
 ## Receptury i okrzyki ze starej karty
 - **Napar z Morskiej Rosy** nie ma opisu działania.

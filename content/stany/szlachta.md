@@ -6,6 +6,12 @@ gryfy: 1
 grosze: 0
 limitGryfow: 20
 ekwipunek: ["Ubiór Szlachcica","Sygnet Rodowy","Zestaw Podróżny","Nóż","Szabla"]
+umiejetnosci:
+  sterowanie: 2
+  etykieta: 2
+# Trening Rycerski: jedna umiejętność bojowa na 2 poziomie.
+wyborPoziom: 2
+wyborUmiejetnosci: [bronLekka, bronCiezka, walkaWrecz, alchemia]
 ---
 Szlachta Panleorii to zdecydowanie najbogatsza i najlepiej wykształcona grupa społeczna. Na Panów wybierani są tylko najlepsi i najbardziej oddani rycerze, dlatego wśród Szlachty, której los zależy od tego, czy któryś z członków rodu otrzyma tytuł Pana, toczy się nieustająca rywalizacja o miano najwspanialszego rycerza. Młodzi szlachcice spędzają życie na nauce ogólnej wiedzy i etyki, a może przede wszystkim sztuki wojny.
 

@@ -225,6 +225,9 @@ export class TypData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/** Umiejętności, z którymi postać zaczyna grę (darmowe w PD). */
+const umiejetnosciStartowe = () => new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), poziom: liczba(1, { min: 0 }) }));
+
 /**
  * Plemię: języki, umiejętności startowe i premie do zaznaczenia w oknie testu. Cechy plemienne są w opisie,
  * a ich działanie w `efekty`.
@@ -233,19 +236,25 @@ export class PlemieData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), jezyki: tekst(),
-      umiejetnosci: new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), poziom: liczba(1, { min: 0 }) })),
+      umiejetnosci: umiejetnosciStartowe(),
       premie: new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), nazwa: tekst(), wartosc: liczba(1) })),
       efekty: efekty()
     };
   }
 }
 
-/** Stan (Kmieć, Mieszczanin, Szlachta): koszt w PD, startowa sakiewka, limit wydatków i ekwipunek z kompendiów. */
+/**
+ * Stan (Kmieć, Mieszczanin, Szlachta): koszt w PD, startowa sakiewka, limit wydatków, ekwipunek z kompendiów
+ * i umiejętności startowe. `wyborPoziom` > 0: gracz wybiera jeszcze jedną umiejętność na tym poziomie spośród
+ * `wyborUmiejetnosci` (pusta lista = dowolna). Wybrana dopisuje się do `umiejetnosci` stanu na karcie postaci.
+ */
 export class StanData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), koszt: liczba(0, { min: 0 }),
       gryfy: liczba(0, { min: 0 }), grosze: liczba(0, { min: 0 }), limitGryfow: liczba(0, { min: 0 }),
+      umiejetnosci: umiejetnosciStartowe(), wyborPoziom: liczba(0, { min: 0 }),
+      wyborUmiejetnosci: new f.ArrayField(new f.StringField({ required: true, blank: false })),
       ekwipunek: new f.ArrayField(new f.StringField({ required: true, blank: true, initial: "" }))
     };
   }

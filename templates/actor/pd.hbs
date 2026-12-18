@@ -2,16 +2,14 @@
   <h2 class="tytul-zakladki">{{localize "EL.Zakladka.pd"}}</h2>
   <section class="ramka">
     <div class="szybkie">
-      <div class="statystyka"><label>{{localize "EL.PD.dostepne"}}</label><span class="duza">{{s.pd.wartosc}} / {{s.pd.max}}</span></div>
+      <div class="statystyka"><label>{{localize "EL.PD.dostepne"}}</label><span class="duza {{pdKlasa}}">{{s.pd.wartosc}} / {{s.pd.max}}</span></div>
       <div class="statystyka"><label>{{localize "EL.PD.poziom"}}</label><span class="duza" data-tooltip="EL.PD.poziomOpis">{{s.pd.poziom}}</span></div>
     </div>
     <div class="mody-grup">
       <label>{{localize "EL.PD.start"}} <input type="number" name="system.pd.start" value="{{s.pd.start}}"></label>
-      <label>{{localize "EL.PD.negatywne"}} <input type="number" name="system.pd.negatywne" value="{{s.pd.negatywne}}"></label>
       <label>{{localize "EL.PD.bonus"}} <input type="number" name="system.pd.bonus" value="{{s.pd.bonus}}"></label>
+      <span data-tooltip="EL.PD.negatywneOpis">{{localize "EL.PD.negatywne"}}: <strong>{{s.pd.negatywne}}</strong></span>
     </div>
-    <p class="koszt-rozwoju" data-tooltip="EL.Rozwoj.kosztOpis">{{localize "EL.Rozwoj.koszt"}}: <strong>{{rozwoj.razem}} PD</strong>
-      ({{localize "EL.Rozwoj.kosztArchetypy"}} {{rozwoj.archetypy}}, {{localize "EL.Rozwoj.kosztTypy"}} {{rozwoj.typy}} (×{{rozwoj.mnoznik}}), {{localize "EL.Rozwoj.kosztStan"}} {{rozwoj.stan}})</p>
   </section>
   <div class="dwie-kolumny">
     <section class="ramka">
@@ -26,7 +24,16 @@
       {{/each}}
     </section>
     <section class="ramka">
-      <h3>{{localize "EL.PD.wydane"}} ({{s.pd.wydane}}) <a class="dodaj" data-action="dodajWpis" data-sciezka="system.pd.rozchody"><i class="fa-solid fa-plus"></i></a></h3>
+      <h3>{{localize "EL.PD.wydane"}} ({{s.pd.wydane}})</h3>
+      <p class="wskazowka">{{localize "EL.PD.wydaneOpis"}}</p>
+      {{#each pdKoszty}}
+      <details class="koszty-pd" data-id="pd-{{klucz}}">
+        <summary><span>{{nazwa}}</span> <strong>{{razem}}</strong></summary>
+        <ul>{{#each pozycje}}<li><span>{{nazwa}}</span> <span>{{koszt}}</span></li>{{/each}}</ul>
+      </details>
+      {{/each}}
+      <h4>{{localize "EL.PD.poprawki"}} ({{s.pd.poprawki}}) <a class="dodaj" data-action="dodajWpis" data-sciezka="system.pd.rozchody" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+      <p class="wskazowka">{{localize "EL.PD.poprawkiOpis"}}</p>
       {{#each s.pd.rozchody}}
       <div class="wpis-pd">
         <input type="text" name="system.pd.rozchody.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.PD.naCo'}}">

@@ -6,6 +6,9 @@ gryfy: 0
 grosze: 50
 limitGryfow: 10
 ekwipunek: ["Ubiór Mieszczanina","Pieczęć Gildii","Zestaw Podróżny","Nóż"]
+# Żyłka do interesów: jedna umiejętność przypisana do Charyzmy na 2 poziomie.
+wyborPoziom: 2
+wyborUmiejetnosci: [perswazja, obrzadki, blef, zastraszanie, handel]
 ---
 Życie mieszczan skupia się przede wszystkim wokół handlu. Przedstawiciele tego stanu zajmują się głównie szeroko rozumianym rzemiosłem i sprzedażą wytworów swoich rąk. Oczywiście nie wszyscy Mieszczanie to rzemieślnicy – często zdarza się, że mieszczanami są naukowcy, magowie czy bogaci kmiecie lub weterani wojenni.
 

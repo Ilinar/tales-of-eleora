@@ -79,7 +79,8 @@ const POLA = {
   archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
   typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
   plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" }, efekty: { typ: "efekty", plemie: true } },
-  stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" } },
+  stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" },
+    umiejetnosci: { typ: "umiejetnosci" }, wyborPoziom: liczba, wyborUmiejetnosci: lista(UMIEJETNOSCI) },
   zaklecie: { typMagii: tekst, poziom: liczba, trudnosc: liczba, wzmocnienia: liczba, mod: liczba },
   receptura: { rodzaj: wybor(RODZAJE_RECEPTUR), poziom: liczba, zatrucie: liczba, ilosc: liczba, cena: tekst },
   okrzyk: {
@@ -326,7 +327,7 @@ function przykladowyStanBestii(system) {
     unik: { atrybut: "zrecznosc", mod: 0, atrybuty: [], bonusy: bonusy() },
     ruch: { sposob: "krzepa", atrybut: "", bonusy: bonusy() },
     ciezar: { wlasny: 0, mod: 0 }, splendor: { bazowy: 0 }, heroizm: { wartosc: 0 },
-    pd: { start: 0, negatywne: 0, bonus: 0, przychody: [], rozchody: [] },
+    pd: { start: 0, bonus: 0, przychody: [], rozchody: [] },
     akcje: { wartosc: 0 }, reakcje: { wartosc: 0 },
     bestia: structuredClone(system.bestia)
   };

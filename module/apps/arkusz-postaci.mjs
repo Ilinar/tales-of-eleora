@@ -18,7 +18,7 @@ import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSC
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
 import { poziomyTypu, stanPoziomu, maZdolnosc } from "../rules/rozwoj.mjs";
 import { daneNakladania, opisEfektow } from "../walka/efekty-czasowe.mjs";
-import { archetypyPostaci, kosztRozwojuPostaci, wolnaNazwaArchetypu } from "../postac/rozwoj.mjs";
+import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy } from "../postac/rozwoj.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -81,6 +81,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       dodajWpis: ArkuszPostaci.#dodajWpis,
       usunWpis: ArkuszPostaci.#usunWpis,
       itemUtworz: ArkuszPostaci.#itemUtworz,
+      itemWybierz: ArkuszPostaci.#itemWybierz,
       itemEdytuj: ArkuszPostaci.#itemEdytuj,
       itemUsun: ArkuszPostaci.#itemUsun,
       itemPostuj: ArkuszPostaci.#itemPostuj,
@@ -218,7 +219,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       plemie, stan, archetypy, archetypyKrotko, cele,
       efektyCzasowe: typ("efekt").map(i => ({ item: i, opis: opisEfektow(i.system.efekty) })),
       zdolnosciLuzem: typ("zdolnosc").filter(i => !i.system.zrodlo),
-      rozwoj: kosztRozwojuPostaci(aktor),
+      pdKoszty: this.#kosztyPd(),
+      pdKlasa: aktor.type === "postac" && s.pd.wartosc < 0 ? "przekroczone" : "",
       aktor, s, system: s, zrodlo: aktor._source.system, zakladka: this.zakladka, zakladki: ZAKLADKI,
       bn: aktor.type === "bn",
       mg: game.user.isGM,
@@ -239,6 +241,16 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       reakcjeKlasa: s.reakcje.wartosc < 0 ? "przekroczone" : "",
       zdrowieKlasa: s.zdrowie.value <= 0 ? "krytyczne" : ""
     });
+  }
+
+  /** Wydane PD w rozwijanych grupach (Atrybuty, Umiejętności…); puste grupy odpadają. */
+  #kosztyPd() {
+    const L = k => game.i18n.localize(k);
+    const nazwy = { atrybuty: ATRYBUTY, umiejetnosci: UMIEJETNOSCI };
+    return this.document.system.pd.koszty.filter(g => g.pozycje.length).map(g => ({
+      klucz: g.klucz, nazwa: L(`EL.PD.grupa.${g.klucz}`), razem: g.razem,
+      pozycje: g.pozycje.map(p => ({ nazwa: `${p.nazwa ?? L(nazwy[g.klucz][p.klucz].etykieta)} ${p.poziom ?? ""}`.trim(), koszt: p.koszt }))
+    }));
   }
 
   /** Zdolności z tej chwili (lista żywa) w grupach karty, po filtrze źródła. */
@@ -493,6 +505,11 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     item?.sheet.render(true);
   }
 
+  /** Plemię albo stan z listy. */
+  static #itemWybierz(ev, el) {
+    return this.isEditable && wybierzZListy(this.document, el.dataset.typ);
+  }
+
   static #itemEdytuj(ev, el) {
     this.document.items.get(el.closest("[data-item-id]").dataset.itemId)?.sheet.render(true);
   }
@@ -504,6 +521,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       window: { title: game.i18n.localize("EL.Usun") },
       content: `<p>${game.i18n.format("EL.UsunPytanie", { nazwa: foundry.utils.escapeHTML(item.name) })}</p>`
         + (["archetyp", "typ"].includes(item.type) ? `<p class="wskazowka">${game.i18n.localize("EL.Archetyp.usunZdolnosci")}</p>` : "")
+        + (["plemie", "stan"].includes(item.type) ? `<p class="wskazowka">${game.i18n.localize("EL.Rozwoj.usunPoczatek")}</p>` : "")
     });
     if (ok) await item.delete();
   }

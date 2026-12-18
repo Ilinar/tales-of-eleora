@@ -134,12 +134,21 @@ do 0 od obrażeń Fizycznych od razu ginie.
   rozwija opis, a dymek wysyła go na czat.
 - Poziom typu i archetypu jest wspólny i zmienia się w nagłówku bloku. Mazari mają wybór drogi: poziomy „Droga Mazari”
   zamieniają się w zdolności wybranej drogi.
-- Drugi typ tego samego archetypu, drugie plemię albo drugi stan: system pyta, czy zastąpić stary.
+- **Plemię i stan wybiera się z listy:** kliknijcie „Wybierz plemię” albo „Wybierz stan” na zakładce Postać. Ikona listy
+  przy wybranym wpisie pozwala go zmienić. Przeciąganie z kompendium też działa.
+- Drugi typ tego samego archetypu albo drugie plemię lub stan przeciągnięte na kartę: system pyta, czy zastąpić stary.
+  Po zamianie albo usunięciu plemienia i stanu znikają ich premie i umiejętności startowe, jeśli nikt ich nie rozwinął.
 - Po dodaniu **plemienia** system proponuje umiejętności startowe (podnosi tylko niższe) i dopisuje premie plemienia
   jako nazwane premie do zaznaczenia w oknie testu (np. „Dzieci Morza: sterowanie statkiem”).
-- Po dodaniu **stanu** system proponuje startowy ekwipunek z kompendiów i sakiewkę. Splendor wynika z ubioru,
+- Po dodaniu **stanu** system proponuje umiejętności startowe (jedną wybiera gracz), startowy ekwipunek z kompendiów
+  i sakiewkę. Przy zmianie stanu ekwipunek i sakiewka zostają bez zmian, chyba że zaznaczycie to pole w oknie. Splendor wynika z ubioru,
   Pieczęci Gildii i Sygnetu Rodowego.
-- Zakładka Doświadczenie pokazuje **koszt archetypów i stanu** w PD. Nic nie dopisuje się samo do wydanych PD.
+- **Wydane PD liczą się same** z tego, co jest na karcie: atrybuty, umiejętności, atuty i cechy, archetypy, poziomy typów
+  i stan. Każdą grupę na zakładce Doświadczenie można rozwinąć. Umiejętności startowe z plemienia i stanu są darmowe.
+- **Ręczne poprawki** obok zmieniają tylko liczbę wydanych PD, np. „trening z mistrzem” −20. Tak samo wpisuje się na razie
+  naukę słów magii i atuty, które zmieniają koszt rozwoju.
+- Cechy negatywne same dodają PD, łącznie najwyżej 50. Atut, który postać dostała za darmo (np. Rzemiosło Mieszczanina),
+  powinien mieć wpisany koszt 0. Nowa postać ma 200 PD na start. Karta nie blokuje wydania większej liczby PD.
 - **Archetyp i typ zawierają zdolności.** Każda zdolność z osiągniętego poziomu jest na postaci osobnym przedmiotem
   z opisem i efektami. Na zakładce Archetyp nadal widać ją przy jej poziomie; ołówek otwiera ją do edycji, a przełącznik
   wyłącza jej efekty. Gdy poziom spadnie, zdolność znika z karty, a zmiany zostają w archetypie. Usunięcie archetypu albo
@@ -450,8 +459,13 @@ zgadzają się z tym, jak gracie przy stole.
 - [ ] Drugi typ Maga (np. Biali Magowie): pytanie o zastąpienie, poziom zostaje.
 - [ ] Plemię (np. Beregowie): pytanie o umiejętności startowe, Pływanie/Handel/Perswazja na 1, premie widoczne
       w oknie testu Sterowania i Perswazji (do zaznaczenia).
+- [ ] „Wybierz plemię”: okno z listą, ikona książki otwiera opis. Zmiana Beregów na Kharów: Pływanie i Handel wracają
+      do 0, a premie Beregów znikają. Umiejętność rozwinięta wyżej zostaje.
+- [ ] „Wybierz stan” → Kmieć: pytanie o umiejętność do wyboru. Natura, Zwierzęta i wybrana mają poziom 2, a wydane PD się
+      nie zmieniają.
 - [ ] Stan Szlachta: ekwipunek (ubiór, sygnet, zestaw podróżny, nóż, szabla), sakiewka 1 G, Splendor rośnie o 4.
-- [ ] Zakładka Doświadczenie: koszt (np. Mag 3 + Wojownik 1 + Szlachta = 160 PD). Ustawienie ×5 zmienia koszt typów.
+- [ ] Zakładka Doświadczenie: Mag 3 + Wojownik 1 + Szlachta = 160 wydanych PD. Siła 3 dodaje 50, Wola 2 dodaje 40.
+      Ustawienie ×5 zmienia koszt typów. Poprawka −20 zmniejsza wydane PD o 20. Gdy PD zabraknie, liczba jest czerwona.
 - [ ] Wspieranie: drugi gracz zaznacza swój token i klika „Wesprzyj”. Jego sukcesy dorzucają kości; drugi pomocnik
       nie ma już przycisku (limit 1). Krytyczna porażka pomocnika oblewa test.
 

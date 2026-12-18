@@ -1,0 +1,11 @@
+<div class="eleora-wybor">
+  {{#each lista}}
+  <label>
+    <input type="radio" name="wybor" value="{{uuid}}" {{#if @first}}checked{{/if}}>
+    <img src="{{img}}" alt="">
+    <span class="nazwa">{{nazwa}}{{#if swiat}} <span class="dopisek">({{localize "EL.Rozwoj.wybierz.swiat"}})</span>{{/if}}</span>
+    {{#if @root.zKosztem}}<span class="dopisek">{{koszt}} PD</span>{{/if}}
+    <a data-opis="{{uuid}}" data-tooltip="EL.Rozwoj.wybierz.opis"><i class="fa-solid fa-book-open"></i></a>
+  </label>
+  {{/each}}
+</div>

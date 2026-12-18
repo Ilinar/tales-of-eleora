@@ -94,7 +94,7 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    (Arkana: Fiz., Wiara: Zerwanie i Zmęczenie, Emanacje: Wybuch Mocy). Przed etapem przeczytać na stronie Emanacje,
    Dziką Magię i Barda.
 6. **Kreator postaci** krok po kroku (wzór działania: kreator i „ABC” w systemie pf2e, github.com/foundryvtt/pf2e): plemię → stan → archetyp i typ → atuty → atrybuty i umiejętności, z limitami
-   tworzenia (200 PD, atrybut ≤ 3, atuty ≤ 50 PD, 1 poziom typu) i zapisem wydatków do PD.
+   tworzenia (200 PD, atrybut ≤ 3, atuty ≤ 50 PD, 1 poziom typu). Wydane PD karta już liczy sama.
 7. **Mechanika zdolności typów razem z atutami**: punkty zaczepienia `efekty` z `module/rules/atuty.mjs` działają
    też w zdolnościach archetypów i typów (w plikach pole `odPoziomu`) i plemionach; przykłady: Wojownik, Smołycze i 25 atutów
    w `content/atuty/`. Do zrobienia: efekty pozostałych atutów i zdolności. Jak dodawać: `docs/ATUTY-PROGRAMISTA.md`;
@@ -280,7 +280,7 @@ archetypy) usunięte bez migracji.
   Parser poziomów i Markdown: `tools/markdown.mjs` (testy w `test/rozwoj.test.mjs`). Kompendia „Archetypy i Typy”
   (foldery według archetypu) i „Plemiona i Stany”.
 - Karta: zakładka Archetyp (kolumny poziomów archetypu i typu, wspólny poziom, droga, poziom na czat), sloty Plemię
-  i Stan na zakładce Postać, koszt rozwoju na zakładce Doświadczenie.
+  i Stan na zakładce Postać (wybór z listy), wydane PD liczone z karty na zakładce Doświadczenie.
 - Hook `createItem` (`module/postac/rozwoj.mjs`): zastąpienie drugiego plemienia, stanu albo typu tego samego
   archetypu (poziom zostaje), archetyp dochodzi z kompendium do typu, umiejętności startowe i premie plemienia,
   ekwipunek i sakiewka stanu.
