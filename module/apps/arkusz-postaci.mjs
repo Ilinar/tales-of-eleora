@@ -13,6 +13,7 @@ import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczyn
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
 import { poPrzeladowaniu } from "../rules/bron.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { opisaneCechy } from "../czat/karty.mjs";
 import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
 import { poziomyTypu, stanPoziomu, maZdolnosc } from "../rules/rozwoj.mjs";
@@ -513,7 +514,11 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!item) return;
     const opis = await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis ?? "", { relativeTo: item });
     const info = infoPrzedmiotu(item);
-    await naCzat(`<h3>${foundry.utils.escapeHTML(item.name)}</h3>${info ? `<p><em>${foundry.utils.escapeHTML(info)}</em></p>` : ""}${opis}`,
+    const cechy = item.type === "bron" ? await foundry.applications.handlebars.renderTemplate(
+      `systems/${SYSTEM_ID}/templates/czat/cechy-broni.hbs`,
+      { cechy: opisaneCechy({ rodzaje: item.system.rodzaje, progStanu: item.system.progStanu, zaciecie: item.system.progZaciecia }) }
+    ) : "";
+    await naCzat(`<h3>${foundry.utils.escapeHTML(item.name)}</h3>${info ? `<p><em>${foundry.utils.escapeHTML(info)}</em></p>` : ""}${cechy}${opis}`,
       { aktor: this.document, nakladanie: daneNakladania(this.document, item) });
   }
 

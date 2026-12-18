@@ -16,7 +16,7 @@ nazwa: Rodzaje broni
 
 **Miotana**: można nią cisnąć w przeciwnika, zasięg 10 metrów.
 
-**Obuchowa**: zadaje obrażenia Obuchowe; trafienie za co najmniej 4 obrażenia wywołuje Oszołomienie.
+**Obuchowa**: zadaje obrażenia Obuchowe; trafienie za 4 lub więcej obrażeń wywołuje Oszołomienie.
 
 **Palna**: rzadka, droga i zawodna. Penetruje 2 punkty Pancerza; atak z mniej niż 3 sukcesami zacina broń, potrzebne dodatkowe przeładowanie.
 
@@ -24,7 +24,7 @@ nazwa: Rodzaje broni
 
 **Rzemieniowa**: rzemień lub łańcuch omija tarczę przeciwnika, cel nie może użyć reakcji Parowania.
 
-**Sieczna**: zadaje potężne rany; trafienie za co najmniej 4 obrażenia wywołuje Krwawienie.
+**Sieczna**: zadaje potężne rany; trafienie za 4 lub więcej obrażeń wywołuje Krwawienie.
 
 **Szermiercza**: gdy nie używasz żadnej innej broni ani tarczy (również zawieszonego kałkana): +2 kostki do ataku.
 

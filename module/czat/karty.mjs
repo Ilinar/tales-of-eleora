@@ -8,6 +8,7 @@ import { ocenTest, odmianaSukcesow } from "../rules/wynik.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni } from "../rules/obrazenia.mjs";
+import { cechyBroni } from "../rules/bron.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 
 const SZABLON = `systems/${SYSTEM_ID}/templates/czat/karta.hbs`;
@@ -74,6 +75,11 @@ export function typAtaku(karta) {
 
 /* ---------- Render ---------- */
 
+/** Cechy broni z nazwą i opisem do dymka (szablon czat/cechy-broni.hbs). */
+export const opisaneCechy = bron => cechyBroni(bron).map(c => ({
+  nazwa: game.i18n.localize(c.etykieta), opis: game.i18n.format(c.opis, c.dane)
+}));
+
 const slowoSukces = ile => game.i18n.localize(`EL.Karta.sukces.${odmianaSukcesow(ile)}`);
 
 function kontekst(karta) {
@@ -105,7 +111,7 @@ function kontekst(karta) {
       ...karta.atak,
       miejsceNazwa: karta.atak.miejsce ? game.i18n.localize(CZESCI_CIALA[karta.atak.miejsce]) : "",
       typNazwa: game.i18n.localize(`EL.Obrazenia.${typAtaku(karta)}`),
-      rodzajeNazwy: b.rodzaje.map(r => game.i18n.localize(`EL.Rodzaj.${r}`)).join(", "),
+      cechy: opisaneCechy(b),
       zaciecie: b.zaciecie && ocena.sukcesy < b.zaciecie,
       zaciecieSledzone: !!b.sledziLadowanie,
       // Header penetration: weapon + attack window (Precyzja, talents), same as in damage.

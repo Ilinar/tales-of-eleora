@@ -2,7 +2,7 @@
  * Zasady broni z okna ataku (talesofeleora.com, „Rodzaje broni” i „Walka”). Bez globali Foundry.
  */
 
-import { MODYFIKATORY_DOMYSLNE } from "../config.mjs";
+import { MODYFIKATORY_DOMYSLNE, RODZAJE_BRONI } from "../config.mjs";
 
 /**
  * Walka dwiema broniami: kara do ataku drugą bronią (z zasad: 3 ciężka, 2 lekka, 1 z cechą Krótka).
@@ -16,6 +16,21 @@ export function karaDrugiejBroni(kategoria = "lekka", rodzaje = [], mody = {}) {
 /** Dystans: `za20m` kości (z zasad −1) za każde pełne 20 m między postacią a celem. */
 export const karaDystansu = (metry, za20m = MODYFIKATORY_DOMYSLNE.dystans.wartosc) =>
   Math.floor(Math.max(0, Number(metry) || 0) / 20) * za20m;
+
+/**
+ * Cechy broni do pokazania z opisem w dymku: klucze tekstów i liczby tej broni (0 = wartość z rodzaju).
+ * @param {{rodzaje?: string[], progStanu?: number, zaciecie?: number}} bron
+ * @returns {{etykieta: string, opis: string, dane: {prog: number, zaciecie: number}}[]}
+ */
+export function cechyBroni({ rodzaje = [], progStanu = 0, zaciecie = 0 } = {}) {
+  return rodzaje.filter(r => Object.hasOwn(RODZAJE_BRONI, r)).map(r => {
+    const def = RODZAJE_BRONI[r];
+    return {
+      etykieta: def.etykieta, opis: `EL.RodzajOpis.${r}`,
+      dane: { prog: progStanu || def.prog || 0, zaciecie: zaciecie || def.zaciecie || 0 }
+    };
+  });
+}
 
 /** Broń improwizowana rozpada się po 3 atakach. */
 export const ATAKI_IMPROWIZOWANEJ = 3;

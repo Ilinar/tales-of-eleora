@@ -428,6 +428,9 @@ zgadzają się z tym, jak gracie przy stole.
 - [ ] Atuty z kompendium: Gruba Skóra podnosi Pancerz o 1, Z Innej Gliny dodaje 2 Zdrowia za poziom Krzepy.
       Przełącznik na karcie wyłącza efekt.
 - [ ] Tatuaż Skorpiona: atak bez broni z zaznaczoną pozycją „Tatuaż Skorpiona” zadaje Fizyczne (Pancerz je zmniejsza).
+- [ ] Cechy broni na czacie: zaatakujcie Bolą i Halabardą, najedźcie kursorem na każdą cechę na karcie ataku. Pojawia się
+      dymek z opisem; przy Boli próg Oszołomienia to 5. Wyślijcie broń na czat z karty postaci: cechy też mają dymki.
+      Sprawdźcie jasny i ciemny motyw.
 - [ ] Mocna Głowa: Obuchowe od ataku są o 1 mniejsze (na karcie ataku widać to w rozbiciu obrażeń).
 - [ ] Dowódca: przycisk „Okrzyk jako reakcja” na zakładce Bitwa zabiera Reakcję i pisze w czacie.
 - [ ] Umieranie: atak Fizyczny do 0 Zdrowia → Nieprzytomność, Krwawienie i wpis „krwawi i umiera”. Krwawienie

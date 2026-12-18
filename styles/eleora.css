@@ -248,7 +248,8 @@
 .eleora-karta details.zrodla li { display: flex; justify-content: space-between; }
 .eleora-karta .bron { font-size: 0.9em; border-top: 1px dashed #b9a27a; padding-top: 0.2rem; }
 .eleora-karta .bron p { margin: 0.1rem 0; }
-.eleora-karta .rodzaje { opacity: 0.75; font-style: italic; }
+.eleora-karta .rodzaje, .eleora-info .rodzaje { opacity: 0.75; font-style: italic; }
+.cecha-broni { cursor: help; text-decoration: underline dotted; text-underline-offset: 2px; }
 .eleora-karta .ostrzezenie { color: #9b2a1c; font-weight: bold; }
 .eleora-karta .cele { list-style: none; padding: 0; margin: 0.3rem 0 0; }
 .eleora-karta .cel { border: 1px solid #b9a27a; border-radius: 4px; padding: 0.3rem; margin-bottom: 0.3rem; }

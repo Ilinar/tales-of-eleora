@@ -83,7 +83,7 @@
     <p><strong>{{atak.bron.nazwa}}</strong> · {{atak.bron.obrazenia}}{{#if atak.efekty.premiaBroni}}{{numberFormat atak.efekty.premiaBroni sign=true}}{{/if}} {{atak.typNazwa}}
       {{#if atak.bron.drugiTyp}} + {{atak.bron.drugieObrazenia}} {{localize (concat "EL.Obrazenia." atak.bron.drugiTyp)}}{{/if}}
       {{#if atak.penetracja}} · {{localize "EL.Karta.penetracja"}} {{atak.penetracja}}{{/if}}</p>
-    {{#if atak.rodzajeNazwy}}<p class="rodzaje">{{atak.rodzajeNazwy}}</p>{{/if}}
+    {{> "systems/tales-of-eleora/templates/czat/cechy-broni.hbs" cechy=atak.cechy}}
     {{#if atak.miejsceNazwa}}<p>{{localize "EL.Karta.miejsce"}}: <strong>{{atak.miejsce}} · {{atak.miejsceNazwa}}</strong></p>{{/if}}
     {{#if atak.nienaladowana}}<p class="ostrzezenie">{{localize "EL.Karta.nienaladowana"}}</p>{{/if}}
     {{#if atak.zaciecie}}<p class="ostrzezenie">{{localize (ifThen atak.zaciecieSledzone "EL.Karta.zaciecie" "EL.Karta.zaciecieBezSledzenia")}}</p>{{/if}}

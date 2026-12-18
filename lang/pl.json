@@ -278,6 +278,22 @@
       "poltorareczna": "Półtoraręczna", "rzemieniowa": "Rzemieniowa", "sieczna": "Sieczna", "szermiercza": "Szermiercza",
       "uniwersalna": "Uniwersalna"
     },
+    "RodzajOpis": {
+      "drzewcowa": "broń na długim drzewcu. Sięga celów bez kary za osłonę; ataki na przeciwników na sąsiednich polach: −2 kostki.",
+      "dwureczna": "aby korzystać z tej broni, trzeba trzymać ją w obu dłoniach.",
+      "dystansowa": "broń dalekiego zasięgu, każdy strzał zużywa amunicję.",
+      "kawaleryjska": "skonstruowana do walki z grzbietu wierzchowca. Walcząc pieszo: −5 kostek do testów ataku.",
+      "kolna": "przystosowana do walki z opancerzonymi przeciwnikami, penetruje 1 punkt Pancerza.",
+      "krotka": "w czasie Ataku możesz wykonywać testy Walki Wręcz.",
+      "miotana": "można nią cisnąć w przeciwnika, zasięg 10 metrów.",
+      "obuchowa": "zadaje obrażenia Obuchowe; trafienie za {prog} lub więcej obrażeń wywołuje Oszołomienie.",
+      "palna": "rzadka, droga i zawodna. Penetruje 2 punkty Pancerza; atak z mniej niż {zaciecie} sukcesami zacina broń, potrzebne dodatkowe przeładowanie.",
+      "poltorareczna": "chwycona w obie dłonie zadaje +1 obrażenie.",
+      "rzemieniowa": "rzemień lub łańcuch omija tarczę przeciwnika, cel nie może użyć reakcji Parowania.",
+      "sieczna": "zadaje potężne rany; trafienie za {prog} lub więcej obrażeń wywołuje Krwawienie.",
+      "szermiercza": "gdy nie używasz żadnej innej broni ani tarczy (również zawieszonego kałkana): +2 kostki do ataku.",
+      "uniwersalna": "może być używana zarówno jako broń Ciężka, jak i Lekka."
+    },
     "Obrazenia": {
       "fizyczne": "Fizyczne", "obuchowe": "Obuchowe", "podpalenie": "Podpalenie", "krwawienie": "Krwawienie", "zatrucie": "Zatrucie"
     },
