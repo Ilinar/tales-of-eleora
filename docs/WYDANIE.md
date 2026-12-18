@@ -1,27 +1,48 @@
-**Ważne: treść zasad jest teraz w osobnym module „Tales of Eleora: Podręcznik”.** Po aktualizacji samego systemu
-w świecie zostają tylko kompendia Akcje i reakcje oraz Zasady. Atuty, archetypy i typy, plemiona i stany, broń,
-pancerze, przedmioty, receptury, okrzyki i bestiariusz są w module. Zainstaluj go i włącz w świecie (instrukcja niżej).
-Postacie i przedmioty już dodane do świata zostają bez zmian.
+**Przed aktualizacją zrób kopię świata.** Karta sama liczy teraz wydane PD, więc postacie z wcześniejszej wersji
+trzeba po aktualizacji przejrzeć (lista niżej).
 
 Nowe w tej wersji:
-- **Przeładowanie i zacięcie broni.** Broń z Przeładowaniem pamięta, ile akcji ładowania wykonano, a strzał ją
-  rozładowuje. Broń palna przy zbyt małej liczbie sukcesów się zacina i wymaga dodatkowego Przeładowania. Na karcie
-  zamiast „Atak” pojawia się wtedy przycisk „Naładuj”, a stan naładowania można ustawić ręcznie. Działa też akcja
-  Przeładowanie z listy i Szybkie Przeładowanie łuków. Karta śledzi ładowanie, ale niczego nie blokuje.
-- **Nowe atuty i efekty archetypów.** W kompendium atutów jest 17 nowych pozycji (m.in. Wytrzymały, Żołnierski
-  Krok, Słaba Głowa, Przedsiębiorczy, Samotny Wilk, Pięściarz, Nożownik, Zręczny Pięściarz, Argument Siły). Premie
-  zależne od sytuacji pojawiają się w oknie rzutu do zaznaczenia. Archetypy i plemiona też mogą dawać premie:
-  Wojownik od poziomu 4 ma lepsze Parowanie i Zasłonę, Smołycze +1 Wytrzymałości. Postać, która ma już Wojownika
-  albo Smołyczy, dostanie te premie po ponownym przeciągnięciu archetypu albo plemienia z kompendium.
+- **Wydane PD liczą się same** z atrybutów, umiejętności, atutów, archetypów, typów i stanu. Ręczne poprawki wpisuje się
+  obok. Nowa postać ma 200 PD na start.
+- **Plemię i stan wybiera się z listy** na zakładce Postać. Po zmianie znikają premie i umiejętności startowe
+  poprzedniego wyboru. Stan też daje umiejętności startowe.
+- **Zdolności archetypów i typów** są na postaci osobnymi przedmiotami, które można edytować i wyłączać. Można też
+  stworzyć własny archetyp i typ bez kompendium.
+- **Efekty czasowe.** Zaklęcie, okrzyk, receptura, atut i zdolność mogą nałożyć na cel efekt na kilka tur. W walce tury
+  odliczają się same.
+- **Krwawienie ma poziom i czas.** Postać może mieć do 3 osobnych Krwawień, które razem zadają najwyżej 3 obrażenia
+  na turę.
+- **Ramka Ataki.** Przycisk A atakuje za Akcję, a R za Reakcję (Atak Okazyjny). Nienaładowana broń ma w tym miejscu
+  przyciski ładowania, też za Akcję albo Reakcję.
+- **Pięści do edycji.** Kliknięcie nazwy „Atak bez broni” tworzy na karcie Pięści, w których można zmienić obrażenia,
+  cechy i premie.
+- **Zakładka Ustawienia** na karcie postaci: własne wartości stałych kar i premii, np. za przeszkodę, ciemność albo
+  drugą broń.
+- **Zasady walki.** Zatrucie ponad limit zadaje obrażenia Fizyczne. Zaskoczenie wszystkich na początku walki jest teraz
+  zasadą domową, domyślnie wyłączoną. Do Obrony i Odskoku można dodać własne premie i atrybuty.
+- **Wygoda.** Opisy otwiera się do edycji ołówkiem, pasek zakładek zostaje u góry, cechy broni w czacie mają dymki
+  z opisem, a pancerze mają typ: lekki, średni albo ciężki. Karta bestii ma rzuty Hartu, Zwinności, Odskoku i Biegu.
 
-Tych zmian automat jeszcze nie sprawdził w Foundry, więc zgłaszajcie wszystko, co działa inaczej niż przy stole.
+**Jeszcze nie sprawdzone w Foundry:** wybór plemienia i stanu z listy, liczenie PD, Krwawienie z poziomem i czasem,
+przyciski A i R, Pięści oraz dymki cech broni. Zgłaszajcie wszystko, co działa inaczej niż przy stole.
 Co jest, co sprawdzić i jak zgłaszać błędy:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
 
 ## Aktualizacja
 1. Ekran startowy Foundry → **Systemy gry** → przy Tales of Eleora kliknij **Aktualizuj**.
-2. Zainstaluj moduł z treścią, tak jak w kroku 4 instalacji niżej, i włącz go w każdym świecie z Tales of Eleora
-   (krok 5). Później moduł aktualizuje się na zakładce z modułami, osobno od systemu.
+2. Na zakładce z modułami zaktualizuj też **Tales of Eleora: Podręcznik**. Jeśli go jeszcze nie masz (wersja 0.3.1
+   i starsze), zainstaluj go i włącz w świecie (kroki 4 i 5 niżej).
+
+Potem przejrzyj postacie z wcześniejszej wersji:
+- **PD:** na zakładce Doświadczenie usuń ręczne wpisy wydanych PD za to, co karta liczy już sama, bo policzą się dwa
+  razy. Jeśli PD na start wynoszą 0, wpisz 200.
+- **Stan:** wybierz go jeszcze raz z listy, żeby jego umiejętności startowe były darmowe. Pole z ekwipunkiem
+  i sakiewką zostaw wtedy odznaczone.
+- **Wojownik:** przeciągnij archetyp jeszcze raz z kompendium i zgódź się na zastąpienie starego, żeby wróciły premie
+  do Parowania i Zasłony. Własne premie wpisane dotąd w archetypie albo typie wpisz na nowo w jego zdolnościach.
+- **Pancerz:** w oknie pancerza, który postać już ma, wybierz typ (lekki, średni albo ciężki).
+- **Żeton:** jeśli stany z żetonu nie pokazują się na karcie, połącz żeton z kartą w ustawieniach żetonu
+  (po angielsku „Link Actor Data”).
 
 ## Instalacja (MG, w Foundry v14)
 1. Ekran startowy Foundry → **Systemy gry** → **Zainstaluj system**.

@@ -1,7 +1,8 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 17 grudnia 2026 · wersja 0.4.0: treść zasad w osobnym module, przeładowanie broni, nowe atuty
-i efekty archetypów; wcześniej: archetypy, typy, plemiona i stany, reszta starej karty
+Ostatnia aktualizacja: 18 grudnia 2026 · wersja 0.5.0: PD liczone z karty, plemię i stan z listy, zdolności jako osobne
+przedmioty, efekty czasowe, Krwawienie z poziomem i czasem, przyciski A i R, Pięści do edycji; w 0.4.0 treść zasad
+w osobnym module, przeładowanie broni, nowe atuty i efekty archetypów; wcześniej: archetypy, typy, plemiona i stany, reszta starej karty
 z Roll20 (magia, alchemia, okrzyki, Hart, Zwinność, Odskok), lista akcji i reakcji, poprawki broni i Celowanie;
 w 0.3.1 stany na karcie i Wyzwolenie z rzutem Hartu albo Zwinności
 
@@ -21,10 +22,11 @@ koszt w PD, magię, alchemię, okrzyki, Hart, Zwinność, Odskok i Bieg, obronę
 akcji i reakcji oraz poprawki broni (Precyzja, przebicie Kolnej, broń w ręku, druga broń, dystans, progi stanów).
 Przy okazji powtórzył testy z 16 grudnia. Wszystkie sprawdzenia przeszły i nie trzeba było niczego poprawiać.
 
-**Po wersji 0.4.0 (jeszcze niewydane), sprawdzone automatem w Foundry:** Krwawienie znikające po 3 turach z żetonu i karty,
+**Wersja 0.5.0, sprawdzone automatem w Foundry:** Krwawienie znikające po 3 turach z żetonu i karty,
 Zaskoczenie na starcie walki jako zasada domowa, bonusy i atrybuty do Obrony i Odskoku, Zatrucie ponad limit, typ pancerza.
 
-**Krwawienie z poziomem i czasem (18 grudnia 2026) nie było jeszcze sprawdzone w Foundry**, tylko testami zasad.
+**Wersja 0.5.0, jeszcze nie sprawdzone w Foundry**, tylko testami zasad: Krwawienie z poziomem i czasem, wybór plemienia
+i stanu z listy, liczenie wydanych PD, przyciski A i R, Pięści do edycji i dymki cech broni w czacie.
 
 ## Instalacja
 
@@ -531,7 +533,7 @@ i zróbcie zrzut czerwonych linii.
 
 ## Plan
 
-- **Teraz:** testy wersji 0.3.1 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
+- **Teraz:** testy wersji 0.5.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
   z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
 - **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
 - **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.
