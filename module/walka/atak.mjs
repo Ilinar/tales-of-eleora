@@ -60,6 +60,8 @@ function opisDzialania(w) {
 /** Wiersze puli ataku: atrybut + umiejętność + modyfikatory z karty + sytuacyjne (do zaznaczenia). */
 function wierszeAtaku(aktor, item, bron, cele = []) {
   const s = aktor.system;
+  const mody = s.modDomyslne; // stałe kary i premie z zakładki „Ustawienia”
+  const zeZnakiem = n => n < 0 ? `−${-n}` : n > 0 ? `+${n}` : "0";
   const w = [];
   const L = k => game.i18n.localize(k);
   const atrybut = ATRYBUTY[bron.atrybut] ? bron.atrybut : "sila";
@@ -83,8 +85,8 @@ function wierszeAtaku(aktor, item, bron, cele = []) {
   const wpis = znajdzWpis(s.walka.cele ?? [], cel);
   const p = premiaAtaku(wpis, cel.odsloniecie ?? 0);
   const naKogo = wpis?.nazwa || (wpis ? L("EL.Celowanie.dowolnyCel") : "");
-  if (p.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: p.celowanie, opis: naKogo });
-  if (p.odsloniecie) w.push({ etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: p.odsloniecie, opis: cel.nazwa ?? "" });
+  if (p.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: p.celowanie * mody.celowanie, opis: naKogo });
+  if (p.odsloniecie) w.push({ etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: p.odsloniecie * mody.celowanie, opis: cel.nazwa ?? "" });
   // Reakcje broni przygotowane przed atakiem (0 kości, zmieniają obrażenia).
   if (p.precyzja) w.push({ etykieta: "EL.Walka.precyzja", wartosc: 0, premiaPenetracji: p.precyzja,
     opis: game.i18n.format("EL.Walka.opisPrzebicia", { ile: p.precyzja }) });
@@ -105,30 +107,33 @@ function wierszeAtaku(aktor, item, bron, cele = []) {
     .map(k => [k, (s.umiejetnosci[k]?.poziom ?? 0) + (s.umiejetnosci[k]?.bonus ?? 0)]));
   for (const z of zamianyUmiejetnosci(um, r, poziomy)) w.push({ etykieta: z.etykieta, wartosc: z.wartosc, aktywne: false });
 
-  // Dystans: −1 za każde pełne 20 m. Z pozycji żetonów (pierwszy cel), a bez nich do zaznaczenia ręcznie.
+  // Dystans: kara za każde pełne 20 m. Z pozycji żetonów (pierwszy cel), a bez nich do zaznaczenia ręcznie.
   const odleglosc = cele[0]?.odleglosc ?? null;
   const dystans = odleglosc === null
-    ? [{ etykieta: "EL.Walka.dystans", wartosc: -1, aktywne: false, opis: L("EL.Walka.dystansOpis") }]
-    : karaDystansu(odleglosc) ? [{ etykieta: "EL.Walka.dystans", wartosc: karaDystansu(odleglosc), opis: `${Math.round(odleglosc)} m` }] : [];
+    ? [{ etykieta: "EL.Walka.dystans", wartosc: mody.dystans, aktywne: false, opis: game.i18n.format("EL.Walka.dystansOpis", { ile: zeZnakiem(mody.dystans) }) }]
+    : karaDystansu(odleglosc, mody.dystans) ? [{ etykieta: "EL.Walka.dystans", wartosc: karaDystansu(odleglosc, mody.dystans), opis: `${Math.round(odleglosc)} m` }] : [];
   // Druga broń: kara zależy od broni ataku (bez broni walczysz każdą kończyną bez kar).
-  const drugaBron = item ? [{ etykieta: "EL.Walka.drugaBron", wartosc: karaDrugiejBroni(item.system.kategoria, r), aktywne: false, opis: L("EL.Walka.drugaBronOpis") }] : [];
+  const drugaBron = item ? [{ etykieta: "EL.Walka.drugaBron", wartosc: karaDrugiejBroni(item.system.kategoria, r, mody), aktywne: false,
+    opis: game.i18n.format("EL.Walka.drugaBronOpis", {
+      ciezka: zeZnakiem(mody.drugaBronCiezka), lekka: zeZnakiem(mody.drugaBronLekka), krotka: zeZnakiem(mody.drugaBronKrotka)
+    }) }] : [];
 
   // Sytuacyjne (zasady walki). `efekt` zmienia obrażenia, `premiaObrazen` dodaje do obrażeń.
   w.push(
     { etykieta: "EL.Walka.polFlanka", wartosc: s.walka.polFlankaAtak, aktywne: false, premiaObrazen: s.walka.polFlankaObr },
     { etykieta: "EL.Walka.flanka", wartosc: s.walka.flankaAtak, aktywne: false, premiaObrazen: s.walka.flankaObr },
     ...dystans,
-    { etykieta: "EL.Walka.przeszkoda", wartosc: -3, aktywne: false },
-    { etykieta: "EL.Walka.ciemnosc", wartosc: -2, aktywne: false },
-    { etykieta: "EL.Walka.plaz", wartosc: -3, aktywne: false, efekt: "plaz", opis: L("EL.Walka.plazOpis") },
+    { etykieta: "EL.Walka.przeszkoda", wartosc: mody.przeszkoda, aktywne: false },
+    { etykieta: "EL.Walka.ciemnosc", wartosc: mody.ciemnosc, aktywne: false },
+    { etykieta: "EL.Walka.plaz", wartosc: mody.plaz, aktywne: false, efekt: "plaz", opis: L("EL.Walka.plazOpis") },
     ...drugaBron
   );
-  if (item?.system.improwizowana) w.push({ etykieta: "EL.Walka.improwizowana", wartosc: -2 });
-  if (r.includes("szermiercza")) w.push({ etykieta: "EL.Rodzaj.szermiercza", wartosc: 2, opis: L("EL.Walka.szermierczaOpis") });
-  if (r.includes("kawaleryjska")) w.push({ etykieta: "EL.Walka.pieszo", wartosc: -5 });
-  if (r.includes("drzewcowa")) w.push({ etykieta: "EL.Walka.sasiedniePole", wartosc: -2, aktywne: false });
-  if (r.includes("poltorareczna")) w.push({ etykieta: "EL.Walka.oburacz", wartosc: 0, aktywne: false, premiaBroni: 1, opis: L("EL.Walka.oburaczOpis") });
-  if (aktor.maStan("uraza")) w.push({ etykieta: "EL.Walka.uraza", wartosc: -2, aktywne: false });
+  if (item?.system.improwizowana) w.push({ etykieta: "EL.Walka.improwizowana", wartosc: mody.improwizowana });
+  if (r.includes("szermiercza")) w.push({ etykieta: "EL.Rodzaj.szermiercza", wartosc: mody.szermiercza, opis: L("EL.Walka.szermierczaOpis") });
+  if (r.includes("kawaleryjska")) w.push({ etykieta: "EL.Walka.pieszo", wartosc: mody.kawaleryjska });
+  if (r.includes("drzewcowa")) w.push({ etykieta: "EL.Walka.sasiedniePole", wartosc: mody.drzewcowa, aktywne: false });
+  if (r.includes("poltorareczna")) w.push({ etykieta: "EL.Walka.oburacz", wartosc: 0, aktywne: false, premiaBroni: mody.poltorareczna, opis: game.i18n.format("EL.Walka.oburaczOpis", { ile: zeZnakiem(mody.poltorareczna) }) });
+  if (aktor.maStan("uraza")) w.push({ etykieta: "EL.Walka.uraza", wartosc: mody.uraza, aktywne: false });
 
   // Atuty: kości do ataku (cel „atak”, umiejętność albo atrybut ataku), zamiana atrybutu umiejętności (Zręczny
   // Pięściarz), zmiana typu obrażeń (np. Tatuaż Skorpiona) i działanie broni (przebicie, stany, +obrażenia).

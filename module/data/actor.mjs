@@ -2,7 +2,7 @@
  * Model danych postaci (typy „postac” i „bn”). Pola odwzorowują kartę z Roll20.
  * Wartości wyliczane (pule, Zdrowie, Obrona…) dopisuje rules/pochodne.mjs w prepareDerivedData.
  */
-import { ATRYBUTY, UMIEJETNOSCI, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
+import { ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
 import { efektyAtutow } from "../rules/atuty.mjs";
 import { migrujCelowanie } from "../rules/celowanie.mjs";
@@ -15,6 +15,16 @@ const tekst = (initial = "") => new f.StringField({ required: true, blank: true,
 const bonusy = () => new f.ArrayField(new f.SchemaField({ nazwa: tekst(), wartosc: liczba() }));
 /** Lista kluczy atrybutów dodawanych do wartości (sloty „+ Dodaj atrybut” w Roll20). */
 const atrybutyBonusowe = () => new f.ArrayField(new f.StringField({ required: true, blank: true, initial: "" }));
+
+/** Stałe modyfikatory postaci (zakładka „Ustawienia”): wartości początkowe z zasad, stany osobno dla każdego zakresu. */
+function modDomyslne() {
+  const pola = {}, stany = {};
+  for (const [k, def] of Object.entries(MODYFIKATORY_DOMYSLNE)) pola[k] = liczba(def.wartosc);
+  for (const [id, def] of Object.entries(STANY)) {
+    if (def.kosci) stany[id] = new f.SchemaField(Object.fromEntries(def.kosci.map(k => [k.zakres, liczba(k.wartosc)])));
+  }
+  return new f.SchemaField({ ...pola, stany: new f.SchemaField(stany) });
+}
 
 export class PostacData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
@@ -32,6 +42,7 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       atrybuty: new f.SchemaField(atrybuty),
       umiejetnosci: new f.SchemaField(umiejetnosci),
       modyfikatory: new f.SchemaField({ fizyczny: liczba(), psychiczny: liczba(), globalny: liczba() }),
+      modDomyslne: modDomyslne(),
       specjalneRzuty: new f.ArrayField(new f.SchemaField({ nazwa: tekst(), kosci: liczba(), prog: liczba(4, { min: 1, max: 6 }) })),
 
       // Plemię, Stan, Archetypy i Typy to przedmioty (Itemy) na aktorze, nie pola tekstowe.

@@ -1,9 +1,10 @@
 /**
- * Karta postaci wg układu z Roll20: zakładki Wszystko / Postać / Bitwa / Archetyp / Ekwipunek / Doświadczenie.
+ * Karta postaci wg układu z Roll20: zakładki Wszystko / Postać / Bitwa / Archetyp / Ekwipunek / Doświadczenie
+ * i nasza zakładka Ustawienia.
  * Każda zakładka to osobna część (PART); „Wszystko” pokazuje wszystkie naraz.
  */
 import {
-  SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU,
+  SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU,
   UMIEJETNOSCI_MAGII, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory } from "./edytor-opisu.mjs";
@@ -22,10 +23,27 @@ const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 const T = `systems/${SYSTEM_ID}/templates/actor`;
 
-const ZAKLADKI = ["wszystko", "postac", "bitwa", "archetyp", "ekwipunek", "pd"];
+const ZAKLADKI = ["wszystko", "postac", "bitwa", "archetyp", "ekwipunek", "pd", "ustawienia"];
 
 /** Panele na górze zakładki Bitwa: widać jeden naraz. */
 const PANELE_WALKI = { ataki: "EL.Ataki", magia: "EL.Magia.nazwa", alchemia: "EL.Receptura.alchemia", okrzyki: "EL.Okrzyk.lista" };
+
+/** Pola zakładki „Ustawienia” w ramkach: ścieżka pola w `system` i nazwa. Wartości z zasad bierze się ze schematu. */
+function ramkiUstawien() {
+  const L = k => game.i18n.localize(k);
+  const zGrupy = g => Object.entries(MODYFIKATORY_DOMYSLNE).filter(([, d]) => d.grupa === g)
+    .map(([k, d]) => ({ pole: `modDomyslne.${k}`, nazwa: L(d.etykieta) }));
+  const flanki = [["polFlankaAtak", "polFlanka", "kosci"], ["flankaAtak", "flanka", "kosci"], ["polFlankaObr", "polFlanka", "obrazen"], ["flankaObr", "flanka", "obrazen"]]
+    .map(([k, nazwa, co]) => ({ pole: `walka.${k}`, nazwa: `${L(`EL.Walka.${nazwa}`)} (${L(`EL.Walka.${co}`)})` }));
+  const stany = Object.entries(STANY).flatMap(([id, d]) => (d.kosci ?? []).map(k => ({
+    pole: `modDomyslne.stany.${id}.${k.zakres}`, nazwa: `${L(`EL.Stan.${id}.nazwa`)} (${L(`EL.ModDomyslne.zakres.${k.zakres}`)})`
+  })));
+  return [
+    { klucz: "okolicznosci", pola: [...zGrupy("okolicznosci"), ...flanki] },
+    { klucz: "bron", pola: zGrupy("bron") },
+    { klucz: "stany", pola: [...stany, ...zGrupy("stany")] }
+  ];
+}
 
 /** Linia z danymi przedmiotu pod nazwą przy „Postuj” (receptura, zaklęcie, okrzyk). */
 function infoPrzedmiotu(item) {
@@ -85,7 +103,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     bitwa: { template: `${T}/bitwa.hbs`, scrollable: [""] },
     archetyp: { template: `${T}/archetyp.hbs`, scrollable: [""] },
     ekwipunek: { template: `${T}/ekwipunek.hbs`, scrollable: [""] },
-    pd: { template: `${T}/pd.hbs`, scrollable: [""] }
+    pd: { template: `${T}/pd.hbs`, scrollable: [""] },
+    ustawienia: { template: `${T}/ustawienia.hbs`, scrollable: [""] }
   };
 
   /** Aktywna zakładka (jak `attr_zakladka` w Roll20). */
@@ -183,7 +202,17 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const liczby = { ataki: bronieZalozone.length + 1, magia: typ("zaklecie").length, alchemia: typ("receptura").length, okrzyki: okrzyki.length };
     const panele = Object.entries(PANELE_WALKI).map(([klucz, etykieta]) => ({ klucz, nazwa: L(etykieta), liczba: liczby[klucz], aktywny: klucz === panelWalki }));
 
+    const zZasad = pole => s.schema.getField(pole).getInitialValue({});
+    const ustawienia = ramkiUstawien().map(r => ({
+      nazwa: L(`EL.ModDomyslne.grupa.${r.klucz}`), opis: L(`EL.ModDomyslne.grupaOpis.${r.klucz}`),
+      pola: r.pola.map(p => {
+        const wartosc = foundry.utils.getProperty(s, p.pole), domyslna = zZasad(p.pole);
+        return { ...p, wartosc, domyslna: String(domyslna).replace("-", "−"), zmienione: wartosc !== domyslna };
+      })
+    }));
+
     return Object.assign(ctx, {
+      ustawienia,
       panelWalki, panele,
       plemie, stan, archetypy, archetypyKrotko, cele,
       efektyCzasowe: typ("efekt").map(i => ({ item: i, opis: opisEfektow(i.system.efekty) })),
@@ -316,6 +345,10 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         const wartosc = el.type === "number" ? Math.max(min, Math.min(max, Number(el.value) || min)) : el.value;
         item?.update({ [el.dataset.poleItemu]: wartosc });
       });
+    }
+    // Wyczyszczone pole ustawień znaczy 0. Bez tego schemat wstawiłby po cichu wartość z zasad.
+    for (const el of this.element.querySelectorAll(".siatka-ustawien input")) {
+      el.addEventListener("change", () => { if (el.value === "") el.value = "0"; });
     }
     // Filtr listy akcji i reakcji: stan arkusza, nie pole aktora.
     this.element.querySelector(".filtr-zdolnosci")?.addEventListener("change", ev => {
@@ -553,6 +586,15 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "resetZdrowia":
         await a.update({ "system.zdrowie.fizyczne": 0, "system.zdrowie.obuchowe": 0, "system.zdrowie.magia": 0, "system.zatrucie.wartosc": 0 });
         return naCzat(game.i18n.format("EL.Czat.resetZdrowia", { nazwa: a.name }), { aktor: a });
+      case "przywrocUstawienia": {
+        const ok = await foundry.applications.api.DialogV2.confirm({
+          window: { title: game.i18n.localize("EL.ModDomyslne.przywroc") },
+          content: `<p>${game.i18n.localize("EL.ModDomyslne.przywrocPytanie")}</p>`
+        });
+        if (!ok) return;
+        const pola = ramkiUstawien().flatMap(r => r.pola);
+        return a.update(Object.fromEntries(pola.map(p => [`system.${p.pole}`, a.system.schema.getField(p.pole).getInitialValue({})])));
+      }
       case "resetModyfikatorow": {
         // Jak „Resetowanie Modyfikatorów” w Roll20: modyfikatory grup, atrybutów, walki i statystyk.
         const zm = { "system.modyfikatory.fizyczny": 0, "system.modyfikatory.psychiczny": 0, "system.modyfikatory.globalny": 0 };

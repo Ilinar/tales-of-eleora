@@ -12,13 +12,7 @@
         <label>{{localize "EL.Walka.modAtaku"}} <input type="number" name="system.walka.modAtaku" value="{{s.walka.modAtaku}}"></label>
         <label data-tooltip="EL.Walka.poteznyAtakOpis">{{localize "EL.Walka.poteznyAtak"}} <input type="number" name="system.walka.poteznyAtak" value="{{s.walka.poteznyAtak}}" min="0"></label>
       </div>
-      <details data-id="flanki"><summary>{{localize "EL.Szczegoly"}}</summary>
-        <div class="mody-grup">
-          <label>{{localize "EL.Walka.polFlanka"}} ({{localize "EL.Walka.kosci"}}) <input type="number" name="system.walka.polFlankaAtak" value="{{s.walka.polFlankaAtak}}"></label>
-          <label>{{localize "EL.Walka.flanka"}} ({{localize "EL.Walka.kosci"}}) <input type="number" name="system.walka.flankaAtak" value="{{s.walka.flankaAtak}}"></label>
-          <label>{{localize "EL.Walka.polFlanka"}} ({{localize "EL.Walka.obrazen"}}) <input type="number" name="system.walka.polFlankaObr" value="{{s.walka.polFlankaObr}}"></label>
-          <label>{{localize "EL.Walka.flanka"}} ({{localize "EL.Walka.obrazen"}}) <input type="number" name="system.walka.flankaObr" value="{{s.walka.flankaObr}}"></label>
-        </div>
+      <details data-id="wlasciwosci-ataku"><summary>{{localize "EL.Szczegoly"}}</summary>
         <h4>{{localize "EL.Walka.wlasciwosci"}}</h4>
         <p class="wskazowka">{{localize "EL.Walka.wlasciwosciOpis"}}</p>
         {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.walka.wlasciwosci" lista=s.walka.wlasciwosci}}

@@ -552,3 +552,36 @@ test("Zaskoczenie na starcie: zasada domowa obejmuje wszystkich, Tura Zaskoczeni
   assert.equal(czyZaskoczony({ turaZaskoczenia: true, nieprzygotowany: true, runda: 2 }), false);
   assert.equal(czyZaskoczony({ nieprzygotowany: true, runda: 1 }), false);
 });
+
+import { MODYFIKATORY_DOMYSLNE, STANY } from "../module/config.mjs";
+
+test("domyślne modyfikatory: wartości z zasad i własne wartości postaci", () => {
+  const zZasad = Object.fromEntries(Object.entries(MODYFIKATORY_DOMYSLNE).map(([k, d]) => [k, d.wartosc]));
+  assert.deepEqual(zZasad, {
+    ciemnosc: -2, przeszkoda: -3, plaz: -3, dystans: -1, celowanie: 1, drugaBronCiezka: -3, drugaBronLekka: -2,
+    drugaBronKrotka: -1, improwizowana: -2, szermiercza: 2, kawaleryjska: -5, drzewcowa: -2, poltorareczna: 1, uraza: -2
+  });
+  const mody = { drugaBronCiezka: 0, drugaBronKrotka: 1 };
+  assert.equal(karaDrugiejBroni("ciezka", [], mody), 0, "zero postaci nie wraca do wartości z zasad");
+  assert.equal(karaDrugiejBroni("ciezka", ["krotka"], mody), 1);
+  assert.equal(karaDrugiejBroni("lekka", [], mody), -2);
+  assert.equal(karaDystansu(45, -2), -4);
+  assert.ok(!karaDystansu(45, 0));
+});
+
+test("własne kości stanów: osobno dla zakresu, mnożone przez poziom, znacznik bez mnożenia", () => {
+  const wlasne = { powalenie: { fizyczne: 0, obrona: -4 }, zmeczenie: { wszystkie: -2 }, inspiracja: { wszystkie: 3 } };
+  const kosci = (stany, zakresy) => zrodlaZeStanow(stany, zakresy, wlasne).map(z => z.wartosc);
+  assert.deepEqual(kosci({ powalenie: 1 }, ["wszystkie", "fizyczne"]), [0]);
+  assert.deepEqual(kosci({ powalenie: 1 }, ["wszystkie", "obrona"]), [-4]);
+  assert.deepEqual(kosci({ zmeczenie: 3 }, ["wszystkie"]), [-6]);
+  assert.deepEqual(kosci({ inspiracja: 3 }, ["wszystkie"]), [3]);
+  assert.deepEqual(kosci({ osaczenie: 1 }, ["obrona"]), [-2], "bez własnej wartości: z zasad");
+});
+
+test("każdy stan z kośćmi ma najwyżej jeden wpis na zakres (pole w ustawieniach postaci)", () => {
+  for (const [id, def] of Object.entries(STANY)) {
+    const zakresy = (def.kosci ?? []).map(k => k.zakres);
+    assert.equal(new Set(zakresy).size, zakresy.length, id);
+  }
+});

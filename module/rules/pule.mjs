@@ -38,9 +38,10 @@ export function zrodlaTestu({ atrybut, umiejetnosc, modGrupy, globalny = 0 }) {
  * Kary i premie ze stanów dla danego testu.
  * @param {Record<string, number>} stany   id stanu → poziom
  * @param {string[]} zakresy               np. ["wszystkie", "fizyczne"] albo ["wszystkie", "atak"]
+ * @param {Record<string, Record<string, number>>} [wartosci]  kości postaci: stan → zakres → wartość (brak = z zasad)
  * @returns {{etykieta:string, wartosc:number, stan:string, zuzywa?:boolean}[]}
  */
-export function zrodlaZeStanow(stany, zakresy) {
+export function zrodlaZeStanow(stany, zakresy, wartosci = {}) {
   const z = [];
   for (const [id, poziom] of Object.entries(stany ?? {})) {
     const def = STANY[id];
@@ -48,7 +49,8 @@ export function zrodlaZeStanow(stany, zakresy) {
     for (const k of def.kosci) {
       if (!zakresy.includes(k.zakres)) continue;
       // Stany zużywane (Inspiracja, Osłabienie) działają jednym znacznikiem na test, reszta mnoży się przez poziom.
-      const wartosc = k.zuzywa ? k.wartosc : k.wartosc * poziom;
+      const kosci = wartosci[id]?.[k.zakres] ?? k.wartosc;
+      const wartosc = k.zuzywa ? kosci : kosci * poziom;
       z.push({ etykieta: `EL.Stan.${id}.nazwa`, wartosc, stan: id, zuzywa: !!k.zuzywa });
     }
   }

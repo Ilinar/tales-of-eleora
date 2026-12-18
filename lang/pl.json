@@ -19,7 +19,28 @@
 
     "Zakladka": {
       "wszystko": "Wszystko", "postac": "Postać", "bitwa": "Bitwa", "archetyp": "Archetyp",
-      "ekwipunek": "Ekwipunek", "pd": "Doświadczenie"
+      "ekwipunek": "Ekwipunek", "pd": "Doświadczenie", "ustawienia": "Ustawienia"
+    },
+
+    "ModDomyslne": {
+      "wskazowka": "Stałe kary i premie tej postaci. Okna rzutów podpowiadają te wartości, a przed samym rzutem nadal można je poprawić. Opisy stanów i Celowania na karcie podają liczby z zasad.",
+      "zZasad": "z zasad",
+      "przywroc": "Przywróć wartości z zasad",
+      "przywrocPytanie": "Wszystkie pola na zakładce Ustawienia wrócą do wartości z zasad. Kontynuować?",
+      "grupa": { "okolicznosci": "Okoliczności", "bron": "Broń", "stany": "Stany" },
+      "grupaOpis": {
+        "okolicznosci": "Kości dodawane do puli, a przy flance także obrażenia. Kary wpisuj z minusem.",
+        "bron": "Kości do ataku bronią danego rodzaju. Półtoraręczna zmienia obrażenia.",
+        "stany": "Kości za każdy poziom stanu. Inspiracja i Osłabienie działają jednym znacznikiem na test."
+      },
+      "zakres": { "wszystkie": "wszystkie testy", "fizyczne": "testy fizyczne", "psychiczne": "testy psychiczne", "atak": "atak", "obrona": "Obrona" },
+      "ciemnosc": "Ciemność (atak i Percepcja)",
+      "dystans": "Dystans, za każde pełne 20 m",
+      "celowanie": "Celowanie i Odsłonięcie, za poziom",
+      "drugaBronCiezka": "Druga broń: ciężka",
+      "drugaBronLekka": "Druga broń: lekka",
+      "drugaBronKrotka": "Druga broń: Krótka",
+      "poltorareczna": "Półtoraręczna oburącz (obrażenia)"
     },
 
     "Atrybut": {
@@ -176,7 +197,7 @@
       "kosci": "kości",
       "obrazen": "obrażenia",
       "dystans": "Dystans",
-      "dystansOpis": "−1 kość za każde pełne 20 m",
+      "dystansOpis": "za każde pełne 20 m: {ile}",
       "przeszkoda": "Przeszkoda",
       "ciemnosc": "Ciemność",
       "plaz": "Płaz",
@@ -184,12 +205,12 @@
       "drugaBron": "Druga broń",
       "uniwersalna": { "bronCiezka": "Uniwersalna: jako broń Ciężka", "bronLekka": "Uniwersalna: jako broń Lekka" },
       "krotkaWrecz": "Krótka: test Walki Wręcz",
-      "drugaBronOpis": "−3 ciężka, −2 lekka, −1 Krótka",
+      "drugaBronOpis": "ciężka {ciezka}, lekka {lekka}, Krótka {krotka}",
       "improwizowana": "Broń improwizowana",
       "pieszo": "Kawaleryjska walcząc pieszo",
       "sasiedniePole": "Drzewcowa: cel na sąsiednim polu",
       "oburacz": "Oburącz (Półtoraręczna)",
-      "oburaczOpis": "+1 obrażenie",
+      "oburaczOpis": "obrażenia {ile}",
       "szermierczaOpis": "tylko gdy nie używasz innej broni ani tarczy",
       "uraza": "Uraza: cel inny niż źródło"
     },

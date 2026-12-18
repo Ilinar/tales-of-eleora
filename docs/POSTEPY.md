@@ -59,6 +59,10 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
   cała karta, a u góry zostaje sam pasek zakładek.
 - Opis postaci, bestii i przedmiotu widać jako zwykły tekst. Ołówek w rogu otwiera edycję, a zapisanie ją zamyka.
 - BN-i używają tej samej karty.
+- Zakładka **Ustawienia**: stałe kary i premie tej postaci, np. przeszkoda −3, ciemność −2, druga broń, flanka, kości
+  ze stanów. Po zmianie okna rzutów od razu podpowiadają nową wartość, a przy polu widać, ile jest w zasadach. Przycisk
+  na dole przywraca wszystkie wartości z zasad. Bestie liczą się zawsze według zasad.
+- Okno testu Percepcji ma pozycję „Ciemność” do zaznaczenia, gdy szukany cel jest w ciemności.
 
 ### Rzuty
 - Kliknięcie umiejętności albo atrybutu otwiera **okno testu**. Widać w nim, z czego składa się pula: atrybut,
@@ -452,6 +456,9 @@ zgadzają się z tym, jak gracie przy stole.
 - [ ] Hart, Zwinność, Odskok (zabiera Reakcję) i Bieg rzucają poprawną pulą.
 - [ ] Obrona warunkowa i właściwość ataku pojawiają się w oknie jako pozycje do zaznaczenia. Zaznaczone są
       wypisane na karcie czatu w linii „Warunki”.
+
+- [ ] Ustawienia: wpiszcie Przeszkodę −1 i Ciemność 0. Okno ataku pokazuje −1 i 0, okno Percepcji też 0. Zmęczenie
+      zmienione na −2 odejmuje po 2 kości za poziom w testach i Obronie. „Przywróć wartości z zasad” cofa zmiany.
 
 **Zgłaszając błąd, napiszcie:** co klikaliście, czego się spodziewaliście i co się stało. Dołączcie zrzut ekranu.
 Jeśli pojawił się czerwony komunikat albo coś się nie otwiera, naciśnijcie F12, wybierzcie zakładkę „Console”

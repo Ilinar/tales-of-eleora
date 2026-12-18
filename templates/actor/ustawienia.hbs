@@ -1,0 +1,21 @@
+<section class="tab-czesc zakladka-ustawienia {{#unless widoczna}}ukryta{{/unless}}">
+  <h2 class="tytul-zakladki">{{localize "EL.Zakladka.ustawienia"}}</h2>
+  <p class="wskazowka">{{localize "EL.ModDomyslne.wskazowka"}}</p>
+  {{#each ustawienia}}
+  <section class="ramka">
+    <h3>{{nazwa}}</h3>
+    <p class="wskazowka">{{opis}}</p>
+    <div class="siatka-ustawien">
+      {{#each pola}}
+      <label class="{{#if zmienione}}zmienione{{/if}}">
+        <span>{{nazwa}}{{#if zmienione}} <span class="z-zasad">{{localize "EL.ModDomyslne.zZasad"}}: {{domyslna}}</span>{{/if}}</span>
+        <input type="number" name="system.{{pole}}" value="{{wartosc}}" step="1">
+      </label>
+      {{/each}}
+    </div>
+  </section>
+  {{/each}}
+  {{#if edytowalny}}
+  <button type="button" data-action="akcja" data-akcja="przywrocUstawienia"><i class="fa-solid fa-rotate-left"></i> {{localize "EL.ModDomyslne.przywroc"}}</button>
+  {{/if}}
+</section>

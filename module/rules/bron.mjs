@@ -2,14 +2,20 @@
  * Zasady broni z okna ataku (talesofeleora.com, „Rodzaje broni” i „Walka”). Bez globali Foundry.
  */
 
-/** Walka dwiema broniami: kara do ataku drugą bronią: 3 ciężka, 2 lekka, 1 z cechą Krótka. */
-export function karaDrugiejBroni(kategoria = "lekka", rodzaje = []) {
-  if (rodzaje.includes("krotka")) return -1;
-  return kategoria === "ciezka" ? -3 : -2;
+import { MODYFIKATORY_DOMYSLNE } from "../config.mjs";
+
+/**
+ * Walka dwiema broniami: kara do ataku drugą bronią (z zasad: 3 ciężka, 2 lekka, 1 z cechą Krótka).
+ * @param {Record<string, number>} [mody]  wartości postaci (system.modDomyslne); brak = z zasad
+ */
+export function karaDrugiejBroni(kategoria = "lekka", rodzaje = [], mody = {}) {
+  const klucz = rodzaje.includes("krotka") ? "drugaBronKrotka" : kategoria === "ciezka" ? "drugaBronCiezka" : "drugaBronLekka";
+  return mody[klucz] ?? MODYFIKATORY_DOMYSLNE[klucz].wartosc;
 }
 
-/** Dystans: jedna kość kary za każde pełne 20 m między postacią a celem. */
-export const karaDystansu = metry => -Math.floor(Math.max(0, Number(metry) || 0) / 20);
+/** Dystans: `za20m` kości (z zasad −1) za każde pełne 20 m między postacią a celem. */
+export const karaDystansu = (metry, za20m = MODYFIKATORY_DOMYSLNE.dystans.wartosc) =>
+  Math.floor(Math.max(0, Number(metry) || 0) / 20) * za20m;
 
 /** Broń improwizowana rozpada się po 3 atakach. */
 export const ATAKI_IMPROWIZOWANEJ = 3;

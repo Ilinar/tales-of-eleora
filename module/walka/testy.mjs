@@ -15,7 +15,7 @@ export function modGrupy(aktor, atrybut) {
 
 /** Wiersze stanów dla zakresów (np. ["wszystkie", "fizyczne"]). Stany zużywalne są zaznaczone. */
 export function wierszeStanow(aktor, zakresy) {
-  return zrodlaZeStanow(aktor.stany, zakresy);
+  return zrodlaZeStanow(aktor.stany, zakresy, aktor.system.modDomyslne.stany);
 }
 
 /** Nazwane bonusy umiejętności jako nieaktywne wiersze do zaznaczenia w oknie. */
@@ -40,6 +40,8 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
   });
   wiersze.push(...wierszeStanow(aktor, zakresyTestu(ATRYBUTY[atrybut].grupa, umiejetnosc)));
   if (umiejetnosc) wiersze.push(...wierszeBonusow(aktor, umiejetnosc));
+  // Ciemność utrudnia też wypatrywanie (zasady, „Ciemność”), gdy szukany cel jest w ciemności: do zaznaczenia.
+  if (umiejetnosc === "percepcja") wiersze.push({ etykieta: "EL.Walka.ciemnosc", wartosc: s.modDomyslne.ciemnosc, aktywne: false });
   const pule = puleAtrybutow(s);
   wiersze.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", atrybut, umiejetnosc].filter(Boolean), pule));
   if (umiejetnosc) wiersze.push(...wierszeZamianyAtrybutu(s.atuty ?? [], { umiejetnosc, atrybut, pule }));
