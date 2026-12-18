@@ -16,7 +16,8 @@ Jak czytać wpisy:
      i tak jest dobrze.
    - Stan w kodzie: zwykłe Krwawienie ma zniknąć po 3 turach od ostatniego nałożenia. U umierającego (0 Zdrowia od
      Fizycznych) celowo trwa do zatamowania albo uleczenia (`module/walka/walka.mjs`, `stanyNaKoniecTury`).
-   - Do ustalenia: czy postać z testu była umierająca. Jeśli nie, to błąd. Odtworzyć oba przypadki.
+   - **To błąd:** postać z testu żyła, nie była umierająca. Zacząć od odtworzenia. Do sprawdzenia najpierw: czy nie
+     został jej znacznik umierania (`umierajacy`) po wcześniejszym spadku do 0 Zdrowia, bo wtedy tury się nie odliczają.
 2. **Zaskoczenie na początku walki**: kto ma najwyższą Inicjatywę, zaskakuje pozostałych.
    - To dwie różne rzeczy: **Tura Zaskoczenia** (runda przed walką, gdy ktoś jest nieprzygotowany) i **stan
      Zaskoczenie** (bez reakcji obronnej, +1 obrażenie). Nie mieszać ich w kodzie ani w opisach.
@@ -43,9 +44,10 @@ Jak czytać wpisy:
      zaznaczane w oknie obrony. Gotowy wzór to Hart (`czesci/bonusy.hbs`, `czesci/atrybuty.hbs`). Zmiana obejmie też
      `module/data/actor.mjs` i `module/rules/pochodne.mjs`.
 4. **Zatrucie ponad limit**: system powinien zadać obrażenia albo pokazać komunikat, że limit jest przekroczony.
-   Zgłoszone jako rzecz na później.
    - Stan w kodzie: limit (2 × Krzepa + bonusy) tylko się wyświetla, a jego przekroczenie nic nie robi.
-   - Do ustalenia: co mówią zasady o skutku przekroczenia (strona zasad albo autor).
+   - **Zasada (od użytkownika):** gdy licznik Zatrucia jest pełny, każdy kolejny 1 punkt Zatrucia zadaje 1 obrażenie
+     Fizyczne.
+   - Do ustalenia: czy Pancerz zmniejsza te obrażenia.
 
 ## C. Karta bestii (`templates/actor/bestia.hbs`)
 
@@ -64,7 +66,8 @@ Jak czytać wpisy:
    - Zrzut 2: ramka „LIMITY NA TURĘ” z polami Akcje 2 i Reakcje 1. Pomysł: niech ona rośnie z Intuicją, tak jak
      działania z Intelektem.
    - Stan w kodzie: oba limity MG wpisuje ręcznie.
-   - Do ustalenia: czy rosną Akcje, Reakcje czy oba i od jakich progów Intuicji. To nowa zasada, więc decyduje autor.
+   - **Decyzja użytkownika:** odłożone do czasu spisywania bestii. To nowa zasada; powinna być w podręczniku, ale bestie
+     nie są tam jeszcze przepisane.
 
 ## D. Przedmioty i efekty
 
@@ -73,7 +76,14 @@ Jak czytać wpisy:
      `templates/item/przedmiot.hbs`); trzeba by też uzupełnić pliki w `content/pancerze/`.
    - **Decyzja użytkownika:** typ ma być osobnym polem, które kod potrafi odczytać, bo później mogą od niego zależeć
      niektóre atuty.
-   - Do ustalenia: który pancerz z kompendium ma jaki typ.
+   - Typy z tabeli w podręczniku:
+     - lekki: Przeszywanica, Skórznia, Żupan Bojowy;
+     - średni: Kolczuga, Lamelka, Karacena;
+     - ciężki: Półpłyta Elearów, Anima, Płyta Elearów.
+   - Obrona, Pancerz, Odporność, Ciężar i cena w `content/pancerze/` zgadzają się z tą tabelą.
+   - Do ustalenia: tabela podaje przy Przeszywanicy Obronę i Ciężar „1/+1”, a przy Żupanie Bojowym Obronę „2/+2”,
+     Pancerz „1/+1” i Ciężar „1/+1”. Czy liczba z plusem to premia, gdy nosi się je pod innym pancerzem? System zna
+     tylko pierwszą liczbę i dodaje ją zawsze.
 10. **Archetypy i typy: zdolności jako osobne przedmioty oraz archetyp dodany ręcznie.**
     - **Zdolności jako osobne przedmioty (decyzja użytkownika).** Gdy dodajesz archetyp albo typ, na kartę wpadają też
       jego zdolności, tak jak talenty w WFRP4e. Każda jest osobnym przedmiotem z własnym opisem i efektami, które można
@@ -88,8 +98,9 @@ Jak czytać wpisy:
         (`CechaData`), więc to dobry wzór dla zdolności.
       - Przy zmianie trzeba przenieść obecne efekty archetypów i typów (pliki w `content/`) do zdolności, żeby nie
         policzyły się dwa razy. **Decyzja użytkownika:** istniejących postaci nie przenosimy, bo na razie ich nie ma.
-      - Do ustalenia: czy na kartę wpadają od razu wszystkie zdolności (wyższe nieaktywne), czy każda dopiero po
-        osiągnięciu jej poziomu. Co z ręcznie zmienionymi zdolnościami po usunięciu albo zamianie archetypu.
+      - **Decyzja użytkownika:** zdolność wpada na kartę dopiero po osiągnięciu jej poziomu.
+      - **Decyzja użytkownika:** usunięcie albo zamiana archetypu usuwa też jego zdolności, także zmienione ręcznie.
+        Trwałe zmiany robi się raczej w kompendium albo u BN.
     - **Archetyp i typ dodany ręcznie na karcie (decyzja użytkownika)**, tak jak dziś zwykły przedmiot: klikasz „+”
       i wypełniasz. Dla osób, które mają podręcznik papierowy zamiast modułu z treścią, i dla archetypów domowych.
       Do własnego archetypu też dodaje się własne zdolności z efektami. Zgłoszone jako rzecz na przyszłość, ale potrzebna.
