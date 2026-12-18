@@ -46,9 +46,11 @@
             </td>
           </tr>
           {{/each}}
+          {{#if bezBroni}}
           <tr>
-            <td><img src="icons/skills/melee/unarmed-punch-fist-yellow-red.webp" alt=""></td>
-            <td>{{localize "EL.Bron.bezBroni"}}</td><td></td><td>{{obrazeniaBezBroni}}</td><td>1</td><td></td>
+            <td><img src="{{bezBroni.img}}" alt=""></td>
+            <td>{{#if edytowalny}}<a class="nazwa" data-action="piesciEdytuj" data-tooltip="EL.Bron.piesciEdytuj">{{localize "EL.Bron.bezBroni"}}</a>{{else}}{{localize "EL.Bron.bezBroni"}}{{/if}}</td>
+            <td>{{bezBroni.pula}}k</td><td>{{bezBroni.obrazenia}}</td><td>{{bezBroni.zasieg}}</td><td></td>
             <td>
               <div class="akcja-reakcja">
                 <button type="button" class="rzut" data-action="akcja" data-akcja="atakBezBroni" data-koszt="akcja" data-tooltip="EL.Atak.akcjaOpis" aria-label="{{localize 'EL.Atak.akcjaOpis'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-akcja">A</span></button>
@@ -56,6 +58,7 @@
               </div>
             </td>
           </tr>
+          {{/if}}
         </tbody>
       </table>
     </div>

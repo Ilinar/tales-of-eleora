@@ -7,6 +7,7 @@ import { SYSTEM_ID } from "../config.mjs";
 import { kompendium } from "../kompendia.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { toAtak } from "../rules/zdolnosci.mjs";
+import { bronieDoAtaku } from "../rules/bron.mjs";
 import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
 import { testStatystyki } from "./testy.mjs";
 import { rzutZaklecia, rzutOkrzyku } from "./magia.mjs";
@@ -96,12 +97,12 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
 
   const atak = toAtak(z);
   // Zdolność broni atakuje tą bronią; inaczej wybór spośród założonych broni postaci.
-  const bronie = atak && item?.type !== "bron" ? aktor.items.filter(i => i.type === "bron" && i.system.zalozona) : [];
+  const { bronie, pytaj, wbudowane } = bronieDoAtaku(atak && item?.type !== "bron" ? aktor.items.filter(i => i.type === "bron") : []);
   let rodzaj = z.koszt.rodzaj;
   let bron = item?.type === "bron" ? item : bronie[0] ?? null;
   const wyborRodzaju = rodzaj === "wybor";
-  if (!szybki && (wyborRodzaju || bronie.length > 1)) {
-    const odp = await zapytaj(z, { wyborRodzaju, bronie: bronie.length > 1 ? bronie : null });
+  if (!szybki && (wyborRodzaju || pytaj)) {
+    const odp = await zapytaj(z, { wyborRodzaju, bronie: pytaj ? bronie : null, bezBroni: wbudowane });
     if (!odp) return null;
     rodzaj = odp.rodzaj;
     if (odp.bronId !== null) bron = aktor.items.get(odp.bronId) ?? null;

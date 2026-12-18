@@ -5,6 +5,32 @@
 import { MODYFIKATORY_DOMYSLNE, RODZAJE_BRONI } from "../config.mjs";
 
 /**
+ * Atak bez broni z zasad: Walka Wręcz, obrażenia Obuchowe równe Przebiciu. Używa go wbudowany wiersz na karcie,
+ * a „Pięści” stworzone do edycji zaczynają od tych samych wartości (pola jak w BronData).
+ */
+export const PIESCI = {
+  img: "icons/skills/melee/unarmed-punch-fist-yellow-red.webp",
+  system: { bezBroni: true, atrybut: "sila", umiejetnosc: "walkaWrecz", obrazenia: 0, typ: "obuchowe", zasieg: "1" }
+};
+
+/**
+ * Bronie do ataku z listy akcji: zwykła broń w ręku, potem ataki bez broni (zawsze pod ręką).
+ * @template {{system: {zalozona?: boolean, bezBroni?: boolean}}} T
+ * @param {T[]} bronie  broń postaci
+ * @returns {{bronie: T[], pytaj: boolean, wbudowane: boolean}}  `pytaj`: jest z czego wybierać (jedna zwykła broń
+ *   atakuje bez pytania); `wbudowane`: postać nie ma własnych Pięści, więc zostaje atak bez broni z zasad
+ */
+export function bronieDoAtaku(bronie) {
+  const bezBroni = bronie.filter(b => b.system.bezBroni);
+  const zwykle = bronie.filter(b => !b.system.bezBroni && b.system.zalozona);
+  return {
+    bronie: [...zwykle, ...bezBroni],
+    pytaj: (zwykle.length || bezBroni.length) > 1,
+    wbudowane: !bezBroni.length
+  };
+}
+
+/**
  * Walka dwiema broniami: kara do ataku drugą bronią (z zasad: 3 ciężka, 2 lekka, 1 z cechą Krótka).
  * @param {Record<string, number>} [mody]  wartości postaci (system.modDomyslne); brak = z zasad
  */

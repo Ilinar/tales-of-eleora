@@ -369,6 +369,15 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
 - Nienaładowana broń ma zamiast nich przyciski ładowania, też **A** i **R**. Karta nie sprawdza, czy postać może
   użyć Reakcji: pilnują tego gracz i MG.
 
+### Pięści do edycji (jeszcze nie sprawdzone w Foundry)
+- W ramce Ataki kliknijcie nazwę „Atak bez broni”. Na karcie pojawi się broń **Pięści** z wartościami z zasad i otworzy
+  się jej okno: można zmienić obrażenia, typ, cechy, premie, reakcje, nazwę i obrazek.
+- Pięści zastępują wiersz „Atak bez broni” i są też w Ekwipunku. Zawsze są pod ręką. Po usunięciu wraca wiersz
+  z wartościami z zasad. Kto niczego nie kliknie, atakuje bez broni tak jak dotąd.
+- Pole **Atak bez broni** jest w oknie każdej broni, więc tak samo można dodać kopniaka albo ugryzienie. Działają na
+  nie atuty do ataków bez broni (np. Pięściarz) i nie ma kary za drugą broń.
+- Przy ataku bez broni widać teraz pulę kości.
+
 ### Przeładowanie i zacięcie broni (jeszcze nie sprawdzone w Foundry)
 - Broń dystansowa ma w oknie broni pole **Przeładowanie (akcje)**: ile akcji trwa ładowanie (muszkiet, kusza, łuk
   długi 2; łuk krótki i proca 1). Broń z kompendium ma je wpisane. **Broń dodaną wcześniej do postaci trzeba
@@ -496,6 +505,10 @@ zgadzają się z tym, jak gracie przy stole.
 
 - [ ] Przyciski A i R w ramce Ataki (nowe, jeszcze nie sprawdzone w Foundry): przy mieczu i bez broni A zmniejsza Akcje
       o 1, R zmniejsza Reakcje o 1, a tytuł okna i karty po R to „Atak Okazyjny”. Zamknięcie okna niczego nie zabiera.
+- [ ] Pięści: kliknijcie „Atak bez broni”, ustawcie 2 obrażenia Fizyczne i cechę Sieczna. Tabela i karta ataku w czacie
+      pokazują nowe wartości, a w oknie ataku nie ma pozycji „Druga broń”. Reakcja wpisana w Pięściach jest na liście reakcji.
+- [ ] Atak z listy akcji: z jednym mieczem w ręku i Pięściami atakuje mieczem bez pytania, z dwiema broniami pyta
+      i pokazuje też Pięści. Po usunięciu Pięści wraca „Atak bez broni”.
 - [ ] Łuk długi „0/2”: kliknijcie R, potem A. Reakcje i Akcje spadają o 1, łuk jest naładowany i pojawiają się
       przyciski ataku. Atak z karty bestii nadal zabiera Akcję.
 - [ ] Przyciski A i R są czytelne i mieszczą się obok siebie w jasnym i ciemnym motywie oraz na wąskiej karcie.

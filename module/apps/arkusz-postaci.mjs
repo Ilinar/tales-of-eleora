@@ -11,7 +11,7 @@ import { zapamietajEdytory, przywrocEdytory } from "./edytor-opisu.mjs";
 import { rzutZaklecia, rzutOkrzyku } from "../walka/magia.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
-import { poPrzeladowaniu } from "../rules/bron.mjs";
+import { PIESCI, bronieDoAtaku, poPrzeladowaniu } from "../rules/bron.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { opisaneCechy } from "../czat/karty.mjs";
 import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
@@ -79,6 +79,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       atak: ArkuszPostaci.#atak,
       naladuj: ArkuszPostaci.#naladuj,
       ladowanie: ArkuszPostaci.#ladowanie,
+      piesciEdytuj: ArkuszPostaci.#piesciEdytuj,
       dodajWpis: ArkuszPostaci.#dodajWpis,
       usunWpis: ArkuszPostaci.#usunWpis,
       itemUtworz: ArkuszPostaci.#itemUtworz,
@@ -152,11 +153,11 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const opisObrazen = b => [F("EL.Bron.obrazeniaOpis", { ile: b.obrazenia ?? 0, typ: L(TYPY_OBRAZEN[b.typ] ?? "") }),
       ...(b.drugiTyp && b.drugieObrazenia > 0 ? [F("EL.Bron.obrazeniaDrugie", { ile: b.drugieObrazenia, typ: L(TYPY_OBRAZEN[b.drugiTyp] ?? "") })] : [])
     ].join(", ");
-    const obrazeniaBezBroni = opisObrazen({ obrazenia: 0, typ: "obuchowe" });
+    const pulaBroni = b => (s.atrybuty[b.atrybut]?.pula ?? 0) + (s.umiejetnosci[b.umiejetnosc]?.poziom ?? 0)
+      + (s.umiejetnosci[b.umiejetnosc]?.bonus ?? 0) + s.walka.modAtaku + (b.modStaly ?? 0);
     const bronie = typ("bron").map(i => ({
       item: i, typNazwa: L(TYPY_OBRAZEN[i.system.typ] ?? ""), obrazeniaTekst: opisObrazen(i.system),
-      pula: (s.atrybuty[i.system.atrybut]?.pula ?? 0) + (s.umiejetnosci[i.system.umiejetnosc]?.poziom ?? 0)
-        + (s.umiejetnosci[i.system.umiejetnosc]?.bonus ?? 0) + s.walka.modAtaku + i.system.modStaly
+      pula: pulaBroni(i.system)
     }));
 
     const aktywne = aktor.stany;
@@ -199,14 +200,19 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       };
     });
 
-    const bronieZalozone = bronie.filter(b => b.item.system.zalozona);
+    // Ramka Ataki: broń w ręku, na końcu ataki bez broni (własne Pięści albo wbudowany wiersz z zasad).
+    const doAtaku = bronieDoAtaku(bronie.map(b => b.item));
+    const bronieZalozone = doAtaku.bronie.map(i => bronie.find(b => b.item === i));
+    const bezBroni = doAtaku.wbudowane
+      ? { img: PIESCI.img, zasieg: PIESCI.system.zasieg, pula: pulaBroni(PIESCI.system), obrazenia: opisObrazen(PIESCI.system) } : null;
+    const zwykleBronie = bronie.filter(b => !b.item.system.bezBroni);
     const okrzyki = typ("okrzyk").map(i => ({
       item: i, umiejetnosc: L(UMIEJETNOSCI[i.system.umiejetnosc]?.etykieta ?? ATRYBUTY[i.system.atrybut]?.etykieta ?? "")
     }));
     // Wybrany panel: najpierw stan arkusza (obserwator), potem flaga postaci.
     let panelWalki = this.#panel ?? aktor.getFlag(SYSTEM_ID, "panelWalki");
     if (!PANELE_WALKI[panelWalki]) panelWalki = "ataki";
-    const liczby = { ataki: bronieZalozone.length + 1, magia: typ("zaklecie").length, alchemia: typ("receptura").length, okrzyki: okrzyki.length };
+    const liczby = { ataki: bronieZalozone.length + (bezBroni ? 1 : 0), magia: typ("zaklecie").length, alchemia: typ("receptura").length, okrzyki: okrzyki.length };
     const panele = Object.entries(PANELE_WALKI).map(([klucz, etykieta]) => ({ klucz, nazwa: L(etykieta), liczba: liczby[klucz], aktywny: klucz === panelWalki }));
 
     const zZasad = pole => s.schema.getField(pole).getInitialValue({});
@@ -234,8 +240,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       mg: game.user.isGM,
       umierajacy: !!aktor.umierajacy,
       edytowalny: this.isEditable,
-      atrybuty, bronie, bronieZalozone, obrazeniaBezBroni,
-      brakZalozonej: bronie.length > 0 && !bronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, stanyAktywne, stanyPozostale, zaklecia, receptury,
+      atrybuty, bronie, bronieZalozone, bezBroni,
+      brakZalozonej: zwykleBronie.length > 0 && !zwykleBronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, stanyAktywne, stanyPozostale, zaklecia, receptury,
       okrzyki,
       opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },
       ...this.#listaZdolnosci(items),
@@ -475,6 +481,24 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const s = item.system;
     const nowe = zmiana > 0 && s.ladowanie.naladowana ? { naladowanie: 0, zacieta: false } : poPrzeladowaniu(s, zmiana);
     return item.update({ "system.naladowanie": nowe.naladowanie, "system.zacieta": nowe.zacieta });
+  }
+
+  /** Trwa tworzenie Pięści (drugi klik nie tworzy drugich). */
+  #tworzyPiesci = false;
+
+  /** Nazwa „Atak bez broni”: tworzy na karcie Pięści z wartościami z zasad i otwiera je do edycji. */
+  static async #piesciEdytuj() {
+    if (!this.isEditable || this.#tworzyPiesci) return;
+    this.#tworzyPiesci = true;
+    try {
+      const jest = this.document.items.find(i => i.type === "bron" && i.system.bezBroni);
+      const piesci = jest ?? (await this.document.createEmbeddedDocuments("Item", [{
+        name: game.i18n.localize("EL.Bron.piesci"), type: "bron", img: PIESCI.img, system: { ...PIESCI.system }
+      }]))[0];
+      piesci?.sheet.render(true);
+    } finally {
+      this.#tworzyPiesci = false;
+    }
   }
 
   /** Dodaj wpis do listy (bonusy, archetypy, PD…). Domyślny wpis bierze się ze schematu pola. */

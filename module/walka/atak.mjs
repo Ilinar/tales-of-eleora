@@ -11,7 +11,7 @@ import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow,
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku } from "../rules/celowanie.mjs";
-import { karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
+import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
 const atakBestii = (aktor, item) => !item && aktor.type === "bestia";
@@ -27,11 +27,11 @@ function daneBroni(item, aktor) {
     };
   }
   if (!item) {
-    // Atak bez broni: Walka Wręcz, obrażenia Obuchowe równe Przebiciu.
+    const p = PIESCI.system;
     return {
-      nazwa: game.i18n.localize("EL.Bron.bezBroni"), img: "icons/skills/melee/unarmed-punch-fist-yellow-red.webp",
-      obrazenia: 0, typ: "obuchowe", drugiTyp: "", drugieObrazenia: 0, rodzaje: [], penetracja: 0, progStanu: 0,
-      bezParowania: false, zaciecie: 0, umiejetnosc: "walkaWrecz", atrybut: "sila"
+      nazwa: game.i18n.localize("EL.Bron.bezBroni"), img: PIESCI.img,
+      obrazenia: p.obrazenia, typ: p.typ, drugiTyp: "", drugieObrazenia: 0, rodzaje: [], penetracja: 0, progStanu: 0,
+      bezParowania: false, zaciecie: 0, umiejetnosc: p.umiejetnosc, atrybut: p.atrybut
     };
   }
   const s = item.system;
@@ -113,7 +113,8 @@ function wierszeAtaku(aktor, item, bron, cele = []) {
     ? [{ etykieta: "EL.Walka.dystans", wartosc: mody.dystans, aktywne: false, opis: game.i18n.format("EL.Walka.dystansOpis", { ile: zeZnakiem(mody.dystans) }) }]
     : karaDystansu(odleglosc, mody.dystans) ? [{ etykieta: "EL.Walka.dystans", wartosc: karaDystansu(odleglosc, mody.dystans), opis: `${Math.round(odleglosc)} m` }] : [];
   // Druga broń: kara zależy od broni ataku (bez broni walczysz każdą kończyną bez kar).
-  const drugaBron = item ? [{ etykieta: "EL.Walka.drugaBron", wartosc: karaDrugiejBroni(item.system.kategoria, r, mody), aktywne: false,
+  const bezBroni = item ? item.system.bezBroni : !bron.bestia;
+  const drugaBron = item && !bezBroni ? [{ etykieta: "EL.Walka.drugaBron", wartosc: karaDrugiejBroni(item.system.kategoria, r, mody), aktywne: false,
     opis: game.i18n.format("EL.Walka.drugaBronOpis", {
       ciezka: zeZnakiem(mody.drugaBronCiezka), lekka: zeZnakiem(mody.drugaBronLekka), krotka: zeZnakiem(mody.drugaBronKrotka)
     }) }] : [];
@@ -141,7 +142,6 @@ function wierszeAtaku(aktor, item, bron, cele = []) {
   const pule = puleAtrybutow(s);
   w.push(...wierszePuliZAtutow(atuty, ["atak", atrybut, um].filter(Boolean), pule));
   if (um) w.push(...wierszeZamianyAtrybutu(atuty, { umiejetnosc: um, atrybut, pule }));
-  const bezBroni = !item && !bron.bestia;
   const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
   w.push(...zmianyObrazen(atuty, { bezBroni, wrecz }).map(x => ({ ...x, opis: `→ ${L(`EL.Obrazenia.${x.typ}`)}` })));
   w.push(...wierszeBroniZAtutow(atuty, { bezBroni, wrecz }).map(x => ({ ...x, opis: opisDzialania(x) })));

@@ -59,7 +59,8 @@ export class BronData extends foundry.abstract.TypeDataModel {
       reakcje: tekst(),                         // opis reakcji broni (Potężny Atak, Precyzja…)
       improwizowana: new f.BooleanField({ initial: false }),
       ataki: liczba(0, { min: 0 }),             // ataki bronią improwizowaną (rozpada się po 3)
-      zalozona: new f.BooleanField({ initial: true })   // w ręku: tylko taką broń atakuje się z karty i listy akcji
+      zalozona: new f.BooleanField({ initial: true }),  // w ręku: tylko taką broń atakuje się z karty i listy akcji
+      bezBroni: new f.BooleanField({ initial: false })  // atak bez broni (Pięści, kopniak): działa jak atak bez broni z zasad
     };
   }
 
@@ -67,6 +68,7 @@ export class BronData extends foundry.abstract.TypeDataModel {
     this.penetracja = Math.max(0, penetracjaBroni(this.rodzaje, this.penetracjaMod));
     this.bezParowania = this.rodzaje.some(r => RODZAJE_BRONI[r]?.bezParowania);
     this.ladowanie = stanLadowania(this);
+    if (this.bezBroni) this.zalozona = true; // pięści nie da się odłożyć do plecaka
   }
 }
 
