@@ -100,7 +100,7 @@
 .eleora .siatka-ustawien { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.25rem 1rem; }
 .eleora .siatka-ustawien label { display: grid; grid-template-columns: 1fr 4em; gap: 0.4rem; align-items: center; font-size: 0.9em; }
 .eleora .siatka-ustawien .zmienione { font-weight: bold; }
-.eleora .siatka-ustawien .z-zasad { font-weight: normal; font-size: 0.9em; color: var(--el-szary); }
+.eleora .siatka-ustawien .z-zasad { white-space: nowrap; font-weight: normal; font-size: 0.9em; color: var(--el-szary); }
 
 /* Atrybuty i umiejętności */
 .eleora .siatka-atrybutow { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.5rem; }
