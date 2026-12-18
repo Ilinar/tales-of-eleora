@@ -33,6 +33,18 @@ export function rozstrzygnijSpor({ inicjator, przeciwnik }) {
   return { wygrywa: wygrywaInicjator ? "inicjator" : "przeciwnik", przewaga: Math.abs(a - b) };
 }
 
+/** Rzut, którego nie można zestawić z innym: Wsparcie, Odpoczynek, użyty już jako odpowiedź, stały próg bez rzutu. */
+const poZaSporem = karta => !!(karta.trybProg || karta.wspiera || karta.odpoczynek || karta.odpowiedz);
+
+/** Czy od karty czatu można rozpocząć test sporny (zwykły test albo atak). */
+export const moznaRozpoczacSpor = karta => !!karta && !poZaSporem(karta) && ["test", "atak"].includes(karta.rodzaj);
+
+/** Czy rzutem z karty `odpowiedz` można odpowiedzieć na test z `karta`. Na atak odpowiada tylko rzut obrony. */
+export function moznaBronicSie(karta, odpowiedz) {
+  if (!moznaRozpoczacSpor(karta) || !odpowiedz || poZaSporem(odpowiedz) || odpowiedz.aktor === karta.aktor) return false;
+  return odpowiedz.rodzaj === "obrona" || (odpowiedz.rodzaj === "test" && karta.rodzaj === "test");
+}
+
 /**
  * Czy dwa żetony stoją na sąsiednich polach (siatka kwadratowa, także po skosie). Prostokąty w polach siatki:
  * `{x, y, w, h}` – lewy górny róg i rozmiar. Nakładające się żetony też liczą się jako sąsiednie.

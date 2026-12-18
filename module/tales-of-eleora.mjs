@@ -17,6 +17,7 @@ import { EleoraCombat, licznikiWTrackerze, zarejestrujHookiWalki } from "./walka
 import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY } from "./rules/inicjatywa.mjs";
 import { inicjujSocket } from "./czat/socket.mjs";
 import { zarejestrujKarty, podepnijKarte } from "./czat/karty.mjs";
+import { zarejestrujMenuSporu } from "./czat/menu-sporu.mjs";
 import { podepnijRane } from "./czat/rana.mjs";
 import { wczytajPodstawoweAkcje } from "./walka/zdolnosci.mjs";
 import { zarejestrujEfektyCzasowe, podepnijNakladanie, zarejestrujHookiEfektow } from "./walka/efekty-czasowe.mjs";
@@ -136,6 +137,7 @@ Hooks.once("init", () => {
   ]);
 
   zarejestrujKarty();
+  zarejestrujMenuSporu();
   zarejestrujRozwoj();
   zarejestrujEfektyCzasowe();
 

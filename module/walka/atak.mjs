@@ -296,8 +296,36 @@ export function minimumObrony(aktor) {
 }
 
 /**
+ * Stan obrońcy potrzebny do policzenia obrażeń, zapisywany na karcie ataku razem z wynikiem obrony.
+ * Oślepiony atakowany z niesąsiedniego pola: jak Zaskoczony (bez Uniku i Parowania, +1 obrażenie).
+ */
+export function migawkaObrony(aktor, reakcja, niesasiedni = false) {
+  return {
+    reakcja, pancerz: aktor.system.pancerz.wartosc, odpornosc: aktor.system.odpornosc.wartosc,
+    oszolomiony: aktor.maStan("oszolomienie"),
+    zaskoczony: zaskoczonyWObronie({
+      zaskoczenie: aktor.maStan("zaskoczenie"), oslepienie: aktor.maStan("oslepienie"), niesasiedni
+    }),
+    ochrona: ochronaZAtutow(aktor.system.atuty ?? [])
+  };
+}
+
+/** Stan obrońcy z chwili rzutu obrony z karty postaci: rzut można połączyć z atakiem później (czat/menu-sporu.mjs). */
+export const stanObroncy = (aktor, reakcja) => ({
+  migawka: migawkaObrony(aktor, reakcja), nieprzytomny: aktor.maStan("nieprzytomnosc"), oslepiony: aktor.maStan("oslepienie")
+});
+
+/**
+ * Odsłonięcie zużywa pierwszy atak, który z niego skorzystał (premia liczy się dla pierwszego celu ataku).
+ * Wywołuj przed zmianą karty ataku, bo po niej ten sam atak może od razu nałożyć nowe Odsłonięcie.
+ */
+export async function zuzyjOdsloniecie(aktor, cel, i) {
+  if (i === 0 && cel.odsloniecie && aktor.maStan("odsloniecie")) await aktor.ustawStan("odsloniecie", 0);
+}
+
+/**
  * Rzut obrony z karty postaci: zwykły test puli obrony, bez ataku i bez testu spornego
- * (np. gdy MG rozstrzyga starcie ręcznie). Zawsze rzut, także w trybie „stały próg”.
+ * (z atakiem można go połączyć z menu czatu, czat/menu-sporu.mjs). Zawsze rzut, także w trybie „stały próg”.
  * Unik i Parowanie zużywają Reakcję (śledzi, nie blokuje).
  * @param {"obrona"|"unik"|"parowanie"} reakcja
  */
@@ -310,7 +338,7 @@ export async function rzutObrony(aktor, reakcja = "obrona", { szybki = false } =
   const wynik = await przeprowadzTest(aktor, {
     tytul: game.i18n.localize("EL.Reakcja." + reakcja), wiersze: wierszeObrony(aktor, reakcja), szybki,
     rodzaj: "obrona", trudnosc: false, minimum: minimumObrony(aktor),
-    dodatki: { opis: opisObrony(aktor) }
+    dodatki: { opis: opisObrony(aktor), reakcja, obronca: stanObroncy(aktor, reakcja) }
   });
   if (wynik && reakcjaZuzywa) await aktor.uzyjReakcji();
   return wynik;
@@ -331,18 +359,10 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
   // Nieprzytomny się nie broni: każda reakcja działa jak „Bez obrony” (atak trafia automatycznie).
   const nieprzytomny = aktor.maStan("nieprzytomnosc");
   if (nieprzytomny) reakcja = "brak";
-  // Oślepiony atakowany z niesąsiedniego pola: jak Zaskoczony (bez Uniku i Parowania, +1 obrażenie).
-  const zaskoczony = zaskoczonyWObronie({
-    zaskoczenie: aktor.maStan("zaskoczenie"), oslepienie: aktor.maStan("oslepienie"), niesasiedni: cel.niesasiedni
-  });
-  if (zaskoczony && (reakcja === "unik" || reakcja === "parowanie")) {
+  const migawka = migawkaObrony(aktor, reakcja, cel.niesasiedni);
+  if (migawka.zaskoczony && (reakcja === "unik" || reakcja === "parowanie")) {
     return ui.notifications.warn(game.i18n.localize("EL.Uwaga.zaskoczonyBezReakcji"));
   }
-  const migawka = {
-    reakcja, pancerz: aktor.system.pancerz.wartosc, odpornosc: aktor.system.odpornosc.wartosc,
-    oszolomiony: aktor.maStan("oszolomienie"), zaskoczony,
-    ochrona: ochronaZAtutow(aktor.system.atuty ?? [])
-  };
 
   let obrona;
   if (reakcja === "brak") {
@@ -374,13 +394,11 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
         dodatki: { odpowiedz: { wiadomosc: message.id, cel: i }, opis: opisObrony(aktor) }
       });
       if (!wynik) return;
-      obrona = { ...migawka, sukcesy: wynik.ocena.sukcesy };
+      obrona = { ...migawka, sukcesy: wynik.ocena.sukcesy, wiadomosc: wynik.message.id };
     }
     if (reakcja === "unik" || reakcja === "parowanie") await aktor.uzyjReakcji();
   }
-  // Odsłonięcie zużywa pierwszy atak, który z niego skorzystał (premia liczy się dla pierwszego celu ataku).
-  // Zdejmuje je właściciel celu, bo to on odpowiada na atak. Przed zmianą karty, bo po niej
-  // ten sam atak może od razu nałożyć nowe Odsłonięcie.
-  if (i === 0 && cel.odsloniecie && aktor.maStan("odsloniecie")) await aktor.ustawStan("odsloniecie", 0);
+  // Odsłonięcie zdejmuje właściciel celu, bo to on odpowiada na atak.
+  await zuzyjOdsloniecie(aktor, cel, i);
   await zmienKarte(message, { typ: "obrona", cel: i, obrona });
 }

@@ -161,33 +161,38 @@ export async function utworzKarte(karta, { aktor, rolls = [], rollMode } = {}) {
 
 /* ---------- Operacje na karcie ---------- */
 
+/** Czy wynik obrony albo odpowiedzi pochodzi z karty `z` (starsze karty tego nie zapisują). */
+const zTejKarty = (wynik, z) => !wynik.wiadomosc || !z || wynik.wiadomosc === z;
+
 const OPERACJE = {
   /** Kość Heroizmu: +sukcesy równe Woli. */
   heroizm(karta, { sukcesy }) {
     karta.dodatkowe = (karta.dodatkowe ?? 0) + sukcesy;
     karta.heroizm = (karta.heroizm ?? 0) + 1;
   },
-  /** Wynik obrony celu. */
+  /** Wynik obrony celu. Liczy się pierwsza obrona (druga mogła czekać w otwartym oknie). */
   obrona(karta, { cel, obrona }) {
-    karta.atak.cele[cel].obrona = obrona;
+    karta.atak.cele[cel].obrona ??= obrona;
   },
   /** Heroizm obrońcy dopisany do obrony na karcie ataku. */
-  obronaPlus(karta, { cel, sukcesy }) {
+  obronaPlus(karta, { cel, sukcesy, z }) {
     const o = karta.atak.cele[cel]?.obrona;
-    if (o) o.sukcesy += sukcesy;
+    if (o && zTejKarty(o, z)) o.sukcesy += sukcesy;
   },
   /** Wsparcie: kości dorzucone za sukcesy pomocnika (albo jego krytyczna porażka). */
   wsparcie(karta, { nazwa, sukcesy, wyniki, krytyczna }) {
+    // Rzut połączony w międzyczasie z innym testem: jego wynik jest już na tamtej karcie.
+    if (karta.odpowiedz) return;
     (karta.wsparcie ??= []).push({ nazwa, sukcesy, wyniki, krytyczna });
   },
   /** Wynik odpowiedzi przeciwnika w teście spornym. */
   spor(karta, { cel, sukcesy, wiadomosc }) {
-    karta.spor.cele[cel].odpowiedz = { sukcesy, wiadomosc };
+    karta.spor.cele[cel].odpowiedz ??= { sukcesy, wiadomosc };
   },
   /** Heroizm przeciwnika dopisany do jego odpowiedzi na karcie sporu. */
-  sporPlus(karta, { cel, sukcesy }) {
+  sporPlus(karta, { cel, sukcesy, z }) {
     const o = karta.spor?.cele[cel]?.odpowiedz;
-    if (o) o.sukcesy += sukcesy;
+    if (o && zTejKarty(o, z)) o.sukcesy += sukcesy;
   },
   /** Oznacz zastosowanie obrażeń albo stanu, żeby nie klikać dwa razy. */
   zastosowano(karta, { cel, klucz }) {
@@ -202,10 +207,16 @@ const OPERACJE = {
 
 /** Zmiany kart idą po kolei: dwie naraz (obrona i samoczynnie nałożony stan) nie skasują sobie wyników. */
 let kolejkaKart = Promise.resolve();
-function wykonajOperacje(dane) {
-  const praca = kolejkaKart.then(() => zapiszOperacje(dane));
+export function wKolejceKart(fn) {
+  const praca = kolejkaKart.then(fn);
   kolejkaKart = praca.catch(() => {});
   return praca;
+}
+const wykonajOperacje = dane => wKolejceKart(() => zapiszOperacje(dane));
+
+/** Zapisz dane karty i jej HTML na wiadomości. */
+export async function zapiszKarte(message, karta) {
+  return message.update({ content: await renderujKarte(karta), [`flags.${SYSTEM_ID}.karta`]: karta });
 }
 
 async function zapiszOperacje({ wiadomosc, op }) {
@@ -215,7 +226,7 @@ async function zapiszOperacje({ wiadomosc, op }) {
   if (!karta || !OPERACJE[op.typ]) return;
   const sukcesyPrzed = ocenKarte(karta).sukcesy;
   OPERACJE[op.typ](karta, op);
-  await message.update({ content: await renderujKarte(karta), [`flags.${SYSTEM_ID}.karta`]: karta });
+  await zapiszKarte(message, karta);
   if (op.typ === "heroizm") await odblokujZaciecie(karta, sukcesyPrzed);
 }
 
@@ -300,7 +311,7 @@ async function obsluzAkcje(message, d, ev) {
       // Heroizm na karcie obrony podnosi też obronę na karcie ataku.
       if (karta.odpowiedz) {
         const atak = game.messages.get(karta.odpowiedz.wiadomosc);
-        if (atak) await zmienKarte(atak, { typ: karta.odpowiedz.spor ? "sporPlus" : "obronaPlus", cel: karta.odpowiedz.cel, sukcesy });
+        if (atak) await zmienKarte(atak, { typ: karta.odpowiedz.spor ? "sporPlus" : "obronaPlus", cel: karta.odpowiedz.cel, sukcesy, z: message.id });
       }
       return;
     }

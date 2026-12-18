@@ -32,13 +32,14 @@ export function poTurze({ tury = 0, swiezy = false } = {}) {
 /**
  * Na kogo wolno nałożyć efekt z karty testu: oblany test na nikogo, przegrany test sporny i chybiony atak nie na ten cel.
  * `prog`: atak musi zadać co najmniej tyle obrażeń (0 = wystarczy trafienie).
- * @param {{zdany: boolean, spor?: {aktor: string, wygrany: boolean}[]|null,
+ * `sporZMenu`: spór dołączony po rzucie (czat/menu-sporu.mjs) dotyczy tylko tych, którzy odpowiedzieli.
+ * @param {{zdany: boolean, spor?: {aktor: string, wygrany: boolean}[]|null, sporZMenu?: boolean,
  *   atak?: {aktor: string, trafiony: boolean, obrazenia?: number}[]|null, prog?: number}} o
  * @param {{aktor: string, nazwa: string}[]} cele  cele zaznaczone przy użyciu
  */
-export function celeNakladania({ zdany, spor = null, atak = null, prog = 0 }, cele = []) {
+export function celeNakladania({ zdany, spor = null, sporZMenu = false, atak = null, prog = 0 }, cele = []) {
   if (atak) return cele.filter(c => atak.some(a => a.aktor === c.aktor && a.trafiony && (a.obrazenia ?? 0) >= prog));
-  if (spor) return cele.filter(c => spor.some(s => s.aktor === c.aktor && s.wygrany));
+  if (spor) return cele.filter(c => spor.find(s => s.aktor === c.aktor)?.wygrany ?? (sporZMenu && zdany));
   return zdany ? cele : [];
 }
 

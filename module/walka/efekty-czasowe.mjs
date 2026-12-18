@@ -151,7 +151,7 @@ function stanKarty(message, d) {
     const wynik = wynikCelu(karta, c, ocena);
     return { aktor: c.aktor, trafiony: !!wynik?.trafienie, obrazenia: wynik?.obrazenia?.[0].wynik ?? 0 };
   });
-  return { zdany, cele: celeNakladania({ zdany, spor, atak, prog: d.prog }, d.cele) };
+  return { zdany, cele: celeNakladania({ zdany, spor, sporZMenu: !!karta.spor?.zMenu, atak, prog: d.prog }, d.cele) };
 }
 
 /* ---------- Samoczynne nakładanie (ustawienie świata „nakladanieEfektow”) ---------- */

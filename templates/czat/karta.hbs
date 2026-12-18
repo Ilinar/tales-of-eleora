@@ -53,14 +53,14 @@
 
   {{#if spor}}
   <div class="spor">
-    <p>{{localize "EL.Spor.tytul"}} · {{localize "EL.Spor.przeciwnikRzuca"}} <strong>{{spor.testNazwa}}</strong></p>
+    <p>{{localize "EL.Spor.tytul"}}{{#if spor.testNazwa}} · {{localize "EL.Spor.przeciwnikRzuca"}} <strong>{{spor.testNazwa}}</strong>{{/if}}</p>
     <ol class="cele">
       {{#each spor.cele}}
       <li class="cel">
         <div class="cel-naglowek">
-          <img src="{{img}}" alt="" data-akcja="cel" data-token="{{token}}">
+          <img src="{{img}}" alt="" {{#if token}}data-akcja="cel" data-token="{{token}}"{{/if}}>
           <strong>{{nazwa}}</strong>
-          {{#if odpowiedz}}<span class="obrona-info">{{localize "EL.Karta.sukcesy"}}: {{odpowiedz.sukcesy}}</span>{{/if}}
+          {{#if odpowiedz}}<span class="obrona-info">{{#if odpowiedz.test}}{{odpowiedz.test}} · {{/if}}{{localize "EL.Karta.sukcesy"}}: {{odpowiedz.sukcesy}}</span>{{/if}}
         </div>
         {{#if wynik}}
           {{#if wygralInicjator}}<span class="znacznik zdany">{{localize "EL.Spor.wygrywaInicjator" nazwa=@root.spor.inicjator}}</span>
@@ -94,7 +94,7 @@
     {{#each atak.cele}}
     <li class="cel">
       <div class="cel-naglowek">
-        <img src="{{img}}" alt="" data-akcja="cel" data-token="{{token}}">
+        <img src="{{img}}" alt="" {{#if token}}data-akcja="cel" data-token="{{token}}"{{/if}}>
         <strong>{{nazwa}}</strong>
         {{#if obrona}}<span class="obrona-info">{{reakcjaNazwa}}: {{obrona.sukcesy}}</span>{{/if}}
       </div>

@@ -262,7 +262,9 @@ uzupełnienia przez autora.
 - same Obuchowe: tylko Nieprzytomność. Ustawienie „Tabela ran” wyłączone = postać od razu ginie.
 
 **Test sporny poza walką** (`module/walka/spor.mjs`): wybór testu przeciwnika w oknie testu, przycisk „Odpowiedz”,
-remis dla inicjatora, 0 : 0 nie (założenie spójne z atakiem).
+remis dla inicjatora, 0 : 0 nie (założenie spójne z atakiem). Dwa gotowe rzuty, także atak z rzutem obrony, łączy menu
+pod prawym przyciskiem na czacie (`module/czat/menu-sporu.mjs`, wzór WFRP4e); wynik jest na karcie pierwszego rzutu
+(decyzja użytkownika).
 
 **Wspieranie** (`module/walka/wsparcie.mjs`): przycisk „Wesprzyj” na karcie testu (decyzja użytkownika: pomocnik rzuca
 po teście, rachunek ten sam), sukcesy pomocnika → dodatkowe k6, jego krytyczna porażka oblewa test. Ustawienie

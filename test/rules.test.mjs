@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { ATRYBUTY } from "../module/config.mjs";
 import { zrodlaTestu, zrodlaZeStanow, sumaPuli, zakresyTestu } from "../module/rules/pule.mjs";
 import { ocenTest, policzSukcesy, odmianaSukcesow } from "../module/rules/wynik.mjs";
-import { rozstrzygnijAtak, progObrony, rozstrzygnijSpor, sasiedniePola, zaskoczonyWObronie } from "../module/rules/starcie.mjs";
+import { rozstrzygnijAtak, progObrony, rozstrzygnijSpor, moznaRozpoczacSpor, moznaBronicSie, sasiedniePola, zaskoczonyWObronie } from "../module/rules/starcie.mjs";
+import { celeNakladania } from "../module/rules/efekty-czasowe.mjs";
 import { policzObrazenia, penetracjaBroni, zastosujObrazenia, rozdzielZatrucie, stanyZBroni, wylecz } from "../module/rules/obrazenia.mjs";
 import { policzPochodne, policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { UMIEJETNOSCI } from "../module/config.mjs";
@@ -323,6 +324,29 @@ test("test sporny: remis wygrywa inicjator, ale 0:0 nie; przewaga to różnica",
   assert.deepEqual(rozstrzygnijSpor({ inicjator: 4, przeciwnik: 1 }), { wygrywa: "inicjator", przewaga: 3 });
   assert.deepEqual(rozstrzygnijSpor({ inicjator: 1, przeciwnik: 2 }), { wygrywa: "przeciwnik", przewaga: 1 });
   assert.equal(rozstrzygnijSpor({ inicjator: 0, przeciwnik: 0 }).wygrywa, "przeciwnik");
+});
+
+test("nakładanie efektów: spór dołączony po rzucie dotyczy tylko tych, którzy odpowiedzieli", () => {
+  const cele = [{ aktor: "E" }, { aktor: "F" }];
+  const spor = [{ aktor: "E", wygrany: false }];
+  assert.deepEqual(celeNakladania({ zdany: true, spor, sporZMenu: true }, cele), [{ aktor: "F" }]);
+  assert.deepEqual(celeNakladania({ zdany: false, spor, sporZMenu: true }, cele), []);
+  assert.deepEqual(celeNakladania({ zdany: true, spor }, cele), []);
+});
+
+test("test sporny z dwóch rzutów: które karty można połączyć", () => {
+  const t = { rodzaj: "test", aktor: "A" }, atak = { rodzaj: "atak", aktor: "A" };
+  const testB = { rodzaj: "test", aktor: "B" }, obronaB = { rodzaj: "obrona", aktor: "B" };
+  assert.ok(moznaRozpoczacSpor(t) && moznaRozpoczacSpor(atak));
+  assert.ok(!moznaRozpoczacSpor(null) && !moznaRozpoczacSpor(obronaB));
+  assert.ok(moznaBronicSie(t, testB) && moznaBronicSie(t, obronaB) && moznaBronicSie(atak, obronaB));
+  assert.ok(!moznaBronicSie(atak, testB) && !moznaBronicSie(t, { ...atak, aktor: "B" }));
+  assert.ok(!moznaBronicSie(t, { ...testB, aktor: "A" }) && !moznaBronicSie(null, testB) && !moznaBronicSie(t, null));
+  for (const pole of ["trybProg", "wspiera", "odpoczynek", "odpowiedz"]) {
+    assert.ok(!moznaRozpoczacSpor({ ...t, [pole]: true }), pole);
+    assert.ok(!moznaBronicSie(t, { ...testB, [pole]: true }), pole);
+    assert.ok(!moznaBronicSie({ ...t, [pole]: true }, testB), pole);
+  }
 });
 
 test("wsparcie: kości pomocnika liczą się do sukcesów, jego krytyczna porażka oblewa test", () => {

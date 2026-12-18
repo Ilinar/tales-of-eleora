@@ -81,6 +81,14 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
   i wybór, czym rzuca przeciwnik (domyślnie tą samą umiejętnością). Właściciel celu dostaje pod wynikiem przycisk
   **„Odpowiedz”**, a karta pokazuje zwycięzcę. Remis wygrywa ten, kto zaczął test (ale 0 : 0 nie). Żeby rzucić
   zwykły test mimo zaznaczonego celu, odznaczcie pole sporu albo użyjcie Shift + klik.
+- **Test sporny z dwóch gotowych rzutów** (po wersji 0.5.0, jeszcze nie sprawdzony w Foundry): kliknijcie prawym
+  przyciskiem pierwszy test na czacie i wybierzcie **„Rozpocznij test sporny”**, a potem prawym przyciskiem test
+  przeciwnika i **„Broń się tym testem”**. Wynik pokaże karta pierwszego testu. Tak samo można połączyć atak z rzutem
+  Obrony, Uniku albo Parowania z karty postaci: karta ataku policzy wtedy trafienie i obrażenia. Połączyć rzuty może MG
+  albo właściciel jednej z dwóch postaci. **„Przerwij test sporny”** cofa pierwszy krok.
+  Menu działa w otwartej zakładce czatu. Za bestie rzucajcie z karty otwartej z żetonu. Gdy MG połączy swój ukryty rzut
+  z jawnym, jego sukcesy staną się widoczne. Przy ustawieniu, w którym system sam nakłada efekty, zaklęcie lub okrzyk
+  działa na zaznaczony cel od razu po rzucie, więc późniejsze połączenie z rzutem tego celu efektu nie cofnie.
 - **Wspieranie:** pod wynikiem testu jest przycisk **„Wesprzyj”**. Pomocnik zaznacza swój token (albo ma przypisaną
   postać) i klika. Rzuca tą samą umiejętnością, a każdy jego sukces dorzuca 1 kość do testu. Krytyczna porażka
   pomocnika oznacza porażkę całego testu. Domyślnie może pomóc jedna osoba, MG zmienia to w ustawieniach.
@@ -486,6 +494,9 @@ zgadzają się z tym, jak gracie przy stole.
       nie znika po 3 turach. Po zdjęciu Krwawienia (albo uleczeniu powyżej 0) pojawia się karta rany z częścią ciała
       z ataku. MG zmienia wiersz strzałkami; wiersz 6 nakłada „Martwy”.
 - [ ] Same Obuchowe do 0 Zdrowia: tylko Nieprzytomność, bez krwawienia.
+- [ ] Test sporny z dwóch rzutów (nowe): dwie postacie rzucają bez zaznaczonych celów. Prawy przycisk na pierwszym teście →
+      „Rozpocznij test sporny”, na drugim → „Broń się tym testem”. Potem atak bez celu i Unik z karty przeciwnika: karta
+      ataku pokazuje obrażenia, a Reakcja znika tylko raz. Kość Heroizmu na każdej z kart poprawia wynik.
 - [ ] Test sporny: z zaznaczonym celem kliknijcie umiejętność, przeciwnik odpowiada przyciskiem. Remis wygrywa
       inicjator. Kość Heroizmu przeciwnika na jego karcie poprawia wynik na karcie sporu.
 - [ ] Archetypy: przeciągnijcie typ Wolni Magowie. Archetyp Mag pojawia się sam. Zmieńcie poziom na 3: poziomy 1–3
