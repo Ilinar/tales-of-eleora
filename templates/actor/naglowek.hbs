@@ -23,9 +23,4 @@
       <div class="statystyka"><label>{{localize "EL.Heroizm.nazwa"}}</label><span class="duza">{{s.heroizm.wartosc}} / {{s.heroizm.max}}</span></div>
     </div>
   </div>
-  <nav class="zakladki">
-    {{#each zakladki}}
-    <a class="{{#if (eq this ../zakladka)}}aktywna{{/if}}" data-action="zakladka" data-zakladka="{{this}}">{{localize (concat "EL.Zakladka." this)}}</a>
-    {{/each}}
-  </nav>
 </header>

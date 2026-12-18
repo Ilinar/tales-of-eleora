@@ -25,12 +25,17 @@
   gap: 0.5rem;
 }
 
-/* Przewijanie: w pojedynczej zakładce nagłówek stoi, przewija się zakładka; w „Wszystko” przewija się całe okno. */
+/* Przewijanie: w pojedynczej zakładce nagłówek stoi, przewija się zakładka; w „Wszystko” przewija się całe okno,
+   a pasek zakładek zostaje przypięty u góry. */
 .eleora.arkusz-postaci .window-content { overflow: hidden; }
-.eleora.arkusz-postaci .window-content > .naglowek { flex: 0 0 auto; }
+.eleora.arkusz-postaci .window-content > :is(.naglowek, .zakladki) { flex: 0 0 auto; }
 .eleora.arkusz-postaci .tab-czesc { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 0.25rem; }
 .eleora.arkusz-postaci.widok-wszystko .window-content { overflow-y: auto; }
 .eleora.arkusz-postaci.widok-wszystko .tab-czesc { flex: 0 0 auto; min-height: auto; overflow: visible; }
+/* Ujemne top i równy mu padding: pasek zasłania też górny odstęp okna, więc nic nad nim nie prześwituje. */
+.eleora.arkusz-postaci.widok-wszystko .window-content > .zakladki {
+  position: sticky; top: -0.5rem; z-index: 2; margin-top: -0.5rem; padding-top: 0.5rem; background: var(--el-tlo);
+}
 
 /* Karta ma jasne tło niezależnie od motywu Foundry (ciemny motyw dawał jasny tekst na kremowym tle). */
 .eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .window-content :is(label, h5) { color: var(--el-tekst); }
@@ -61,7 +66,6 @@
 .eleora .naglowek { display: grid; grid-template-columns: 96px 1fr; gap: 0.6rem; align-items: start; }
 .eleora .naglowek .portret { width: 96px; height: 96px; object-fit: cover; border: 2px solid var(--el-ramka); border-radius: 4px; cursor: pointer; }
 .eleora .naglowek .imie { font-family: "Modesto Condensed", "Signika", serif; font-size: 1.8em; height: auto; border: none; border-bottom: 1px solid var(--el-ramka); background: transparent; width: 100%; }
-.eleora .naglowek .zakladki { grid-column: 1 / -1; }
 
 .eleora .szybkie { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
 .eleora .statystyka { flex: 1 1 0; min-width: 90px; border: 1px solid var(--el-ramka); border-radius: 4px; padding: 0.2rem 0.4rem; text-align: center; background: rgba(255,255,255,0.35); }

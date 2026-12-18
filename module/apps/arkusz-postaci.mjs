@@ -76,6 +76,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static PARTS = {
     naglowek: { template: `${T}/naglowek.hbs` },
+    zakladki: { template: `${T}/zakladki.hbs` },
     postac: { template: `${T}/postac.hbs`, scrollable: [""] },
     bitwa: { template: `${T}/bitwa.hbs`, scrollable: [""] },
     archetyp: { template: `${T}/archetyp.hbs`, scrollable: [""] },

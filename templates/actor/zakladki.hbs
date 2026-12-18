@@ -1,0 +1,5 @@
+<nav class="zakladki">
+  {{#each zakladki}}
+  <a class="{{#if (eq this ../zakladka)}}aktywna{{/if}}" data-action="zakladka" data-zakladka="{{this}}">{{localize (concat "EL.Zakladka." this)}}</a>
+  {{/each}}
+</nav>
