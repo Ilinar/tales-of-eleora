@@ -72,13 +72,18 @@ async function przeladujZListy(aktor, z, item, { szybki }) {
   return przeladuj(aktor, bron, { koszt: rodzaj });
 }
 
+/** Efekt nakładany przez zdolność. Efekt broni dokłada sam atak, więc tu go nie ma. */
+const nakladanieZdolnosci = (aktor, item) => item?.type === "bron" ? null : daneNakladania(aktor, item);
+
 /** Karta czatu zdolności: nazwa, koszt, źródło, opis. */
 export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj) {
   const e = foundry.utils.escapeHTML;
   const koszt = z.koszt.rodzaj === "wybor" ? game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) : z.koszt.tekst;
   const info = [koszt, etykietaZrodla(z)].filter(Boolean).join(" · ");
   const opis = z.opis ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(z.opis, { relativeTo: aktor }) : "";
-  return naCzat(`<h3>${e(z.nazwa)}</h3><p><em>${e(info)}</em></p>${opis}`, { aktor, nakladanie: daneNakladania(aktor, aktor.items.get(z.itemId)) });
+  const nakladanie = nakladanieZdolnosci(aktor, aktor.items.get(z.itemId));
+  // `uzycie`: to użycie zdolności, a nie sam opis wysłany na czat (liczy się przy samoczynnym nakładaniu).
+  return naCzat(`<h3>${e(z.nazwa)}</h3><p><em>${e(info)}</em></p>${opis}`, { aktor, nakladanie: nakladanie && { ...nakladanie, uzycie: true } });
 }
 
 /**
@@ -110,7 +115,7 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
 
   if (atak) {
     // Podstawowy Atak nie potrzebuje opisu na karcie; zdolność (Jedno Kłucie…) daje swój tytuł i opis.
-    const zdolnosc = z.grupa === "podstawowe" ? null : { nazwa: z.nazwa, opis: z.opis, nakladanie: daneNakladania(aktor, item) };
+    const zdolnosc = z.grupa === "podstawowe" ? null : { nazwa: z.nazwa, opis: z.opis, nakladanie: nakladanieZdolnosci(aktor, item) };
     return atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc });
   }
 

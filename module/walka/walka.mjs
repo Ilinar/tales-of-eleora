@@ -150,7 +150,7 @@ export async function stanyNaKoniecTury(aktor) {
   if (stany.podpalenie) {
     obrazenia.push(policzObrazenia({ typ: "fizyczne", bazowe: stany.podpalenie, nieuniknione: true }));
     opisy.push(game.i18n.localize("EL.Stan.podpalenie.nazwa"));
-    await aktor.zmienStan("podpalenie", 1);
+    await aktor.podsycPodpalenie();
   }
   if (obrazenia.length) await aktor.zadajObrazenia(obrazenia, { zrodlo: opisy.join(", ") });
 }

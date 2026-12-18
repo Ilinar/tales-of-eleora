@@ -94,6 +94,10 @@
       <label><input type="checkbox" name="system.aktywna" {{checked s.aktywna}}> {{localize "EL.Efekt.dziala"}}</label>
     </div>
     {{/if}}
+    {{#if typ_efekt}}
+    {{> "systems/tales-of-eleora/templates/item/stany.hbs" sciezka="system" stany=s.stany opcje=opcjeStanowEfektu}}
+    <p class="wskazowka">{{localize "EL.Efekt.stanyWskazowka"}}</p>
+    {{/if}}
     {{#if maEfekty}}{{> "systems/tales-of-eleora/templates/item/efekty.hbs" sciezka="system"}}{{/if}}
 
     {{#if typ_zaklecie}}

@@ -6,6 +6,7 @@ import { naCzat } from "../czat/wiadomosci.mjs";
 import { byloFizyczne, najnizszeZdrowie } from "../rules/rany.mjs";
 import { utworzKarteRany } from "../czat/rana.mjs";
 import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudnoscTamowania } from "../rules/krwawienie.mjs";
+import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
 import { dodajCelowanie, znajdzWpis } from "../rules/celowanie.mjs";
 
 export class EleoraActor extends Actor {
@@ -44,12 +45,19 @@ export class EleoraActor extends Actor {
     return Number(efekt.getFlag(SYSTEM_ID, "poziom")) || 1;
   }
 
-  /** Aktywne stany: id → poziom. Krwawienie: suma poziomów wszystkich Krwawień, najwyżej 3. */
+  /**
+   * Aktywne stany: id → poziom, razem nałożone osobno i z efektów czasowych, najwyżej do limitu stanu.
+   * Krwawienie: suma poziomów wszystkich Krwawień, najwyżej 3.
+   */
   get stany() {
     const wynik = {};
     for (const e of this.effects) {
-      if (e.disabled) continue;
+      if (e.disabled || e.getFlag(SYSTEM_ID, "efekt")) continue;
       for (const id of e.statuses) if (id in STANY) wynik[id] = Math.max(wynik[id] ?? 0, EleoraActor.poziomEfektu(e));
+    }
+    for (const i of this.items) {
+      if (i.type !== "efekt") continue;
+      for (const [id, p] of Object.entries(stanyEfektu(i.system, STANY))) wynik[id] = Math.min(STANY[id].max, (wynik[id] ?? 0) + p);
     }
     if (wynik.krwawienie) wynik.krwawienie = obrazeniaKrwawienia(this.krwawienia);
     return wynik;
@@ -65,13 +73,19 @@ export class EleoraActor extends Actor {
     return (this.stany[id] ?? 0) > 0;
   }
 
-  /** Efekt stanu na aktorze (jeśli jest). */
+  /** Stan nałożony osobno, nie przez efekt czasowy (jeśli jest). */
   efektStanu(id) {
-    return this.effects.find(e => e.statuses.has(id));
+    return this.effects.find(e => e.statuses.has(id) && !e.getFlag(SYSTEM_ID, "efekt"));
+  }
+
+  /** Efekty czasowe, które dają ten stan: { id przedmiotu, poziom, tury }. */
+  #stanZEfektow(id) {
+    return this.items.filter(i => i.type === "efekt")
+      .map(i => ({ id: i.id, poziom: stanyEfektu(i.system, STANY)[id] ?? 0, tury: i.system.tury })).filter(e => e.poziom);
   }
 
   /**
-   * Ustaw poziom stanu. 0 usuwa efekt. Poziom jest ograniczony limitem stanu.
+   * Ustaw poziom stanu. 0 usuwa go w całości, także z efektów czasowych. Poziom jest ograniczony limitem stanu.
    * Krwawienie: 0 usuwa wszystkie, inna wartość dokłada albo odejmuje różnicę.
    * @returns {Promise<number>} nowy poziom
    */
@@ -85,11 +99,23 @@ export class EleoraActor extends Actor {
       return 0;
     }
     const p = Math.max(0, Math.min(def.max, Math.floor(poziom)));
-    const efekt = this.efektStanu(id);
-    if (p === 0) {
-      if (efekt) await efekt.delete();
-      return 0;
+    if (p === 0) await this.#usunOsieroconeIkony(id);
+    // Na limicie suma źródeł może być większa niż poziom stanu: ten sam poziom niczego nie zmienia.
+    if (p !== (this.stany[id] ?? 0)) {
+      const efekt = this.efektStanu(id);
+      const reczny = efekt ? EleoraActor.poziomEfektu(efekt) : 0;
+      const nowe = rozlozPoziom({ reczny, zEfektow: this.#stanZEfektow(id) }, p);
+      if (nowe.reczny !== reczny) await this.#ustawOsobny(id, nowe.reczny, { auto });
+      for (const z of nowe.zEfektow) await this.#zmienStanEfektu(this.items.get(z.id), id, z.poziom);
     }
+    if (id === "zmeczenie" && p >= 5) await this.#omdlejZeZmeczenia();
+    return p;
+  }
+
+  /** Stan nałożony osobno (ręcznie, przez walkę albo obrażenia): ustaw poziom, 0 usuwa. */
+  async #ustawOsobny(id, p, { auto = false } = {}) {
+    const efekt = this.efektStanu(id);
+    if (p <= 0) return efekt?.delete();
     const flagi = { [`flags.${SYSTEM_ID}.poziom`]: p };
     // Stan nałożony automatycznie przez walkę (np. Zaskoczenie przed pierwszą turą) walka też sama zdejmie.
     if (auto && !efekt) flagi[`flags.${SYSTEM_ID}.auto`] = true;
@@ -100,9 +126,82 @@ export class EleoraActor extends Actor {
       dane.updateSource({ name: this.#nazwaStanu(id, p), ...flagi });
       await ActiveEffect.implementation.create(dane, { parent: this });
     }
-    // Zmęczenie na 5. poziomie: utrata przytomności.
-    if (id === "zmeczenie" && p >= 5 && !this.maStan("nieprzytomnosc")) await this.ustawStan("nieprzytomnosc", 1);
-    return p;
+  }
+
+  /** Zmęczenie na 5. poziomie: utrata przytomności. Osobna, więc nie minie z efektem, który też ją daje. */
+  async #omdlejZeZmeczenia() {
+    if (!this.efektStanu("nieprzytomnosc")) await this.#ustawOsobny("nieprzytomnosc", 1);
+  }
+
+  /** Zmień poziom stanu w efekcie czasowym. Efekt, w którym nic nie zostało, znika. */
+  async #zmienStanEfektu(item, id, poziom) {
+    if (!item) return;
+    const stany = zmienListeStanow(item.system.toObject().stany, id, poziom);
+    if (!stany.length && !item.system.efekty.length) return item.delete();
+    return item.update({ "system.stany": stany });
+  }
+
+  /** Podpalenie rośnie o 1 na koniec tury. Pochodzące z efektu czasowego rośnie w nim i razem z nim znika. */
+  async podsycPodpalenie() {
+    const [z] = this.efektStanu("podpalenie") ? [] : this.#stanZEfektow("podpalenie");
+    return z ? this.#zmienStanEfektu(this.items.get(z.id), "podpalenie", z.poziom + 1) : this.zmienStan("podpalenie", 1);
+  }
+
+  /** Ikony stanów z efektów czasowych wyrównują się po kolei: szybkie zmiany nie zrobią dwóch takich samych. */
+  #kolejkaIkon = Promise.resolve();
+
+  /**
+   * Ikony na żetonie (ActiveEffect z flagą `efekt`) zgodne z listą stanów efektu czasowego. O samych stanach decyduje
+   * przedmiot „efekt” (getter `stany`). Wołają to hooki przedmiotu u użytkownika, który go zmienił.
+   */
+  wyrownajIkonyEfektu(itemId) {
+    const praca = this.#kolejkaIkon.then(() => this.#wyrownajIkony(itemId));
+    this.#kolejkaIkon = praca.catch(() => {});
+    return praca;
+  }
+
+  async #wyrownajIkony(itemId) {
+    const trzeba = stanyEfektu(this.items.get(itemId)?.system ?? {}, STANY);
+    const zbedne = [], zmiany = [], nowe = [];
+    let wzrostZmeczenia = !!trzeba.zmeczenie;
+    for (const e of this.effects) {
+      if (e.getFlag(SYSTEM_ID, "efekt") !== itemId) continue;
+      const id = [...e.statuses].find(s => s in STANY);
+      const poziom = trzeba[id];
+      if (!poziom) { zbedne.push(e.id); continue; }
+      const stary = EleoraActor.poziomEfektu(e);
+      if (id === "zmeczenie") wzrostZmeczenia = poziom > stary;
+      if (poziom !== stary) zmiany.push({ _id: e.id, name: this.#nazwaStanu(id, poziom), flags: { [SYSTEM_ID]: { poziom } } });
+      delete trzeba[id];
+    }
+    for (const [id, poziom] of Object.entries(trzeba)) {
+      const efekt = await ActiveEffect.implementation.fromStatusEffect(id);
+      efekt.updateSource({ name: this.#nazwaStanu(id, poziom), flags: { [SYSTEM_ID]: { poziom, efekt: itemId } } });
+      nowe.push(efekt.toObject());
+    }
+    if (zbedne.length) await this.deleteEmbeddedDocuments("ActiveEffect", zbedne, { eleoraWyrownanie: true });
+    if (zmiany.length) await this.updateEmbeddedDocuments("ActiveEffect", zmiany);
+    if (nowe.length) await this.createEmbeddedDocuments("ActiveEffect", nowe);
+    if (wzrostZmeczenia && this.stany.zmeczenie >= 5) await this.#omdlejZeZmeczenia();
+  }
+
+  /** Ikona stanu usunięta ręcznie: efekt czasowy też traci ten stan. Po kolei, bo ikony mogą zniknąć kilka naraz. */
+  usunStanEfektu(itemId, id) {
+    const praca = this.#kolejkaIkon.then(async () => {
+      const item = this.items.get(itemId);
+      if (item && stanyEfektu(item.system, STANY)[id]) await this.#zmienStanEfektu(item, id, 0);
+    });
+    this.#kolejkaIkon = praca.catch(() => {});
+    return praca;
+  }
+
+  /** Ikony, których efektu czasowego już nie ma (np. ktoś stracił połączenie w trakcie usuwania). */
+  async #usunOsieroconeIkony(id) {
+    const ids = this.effects.filter(e => {
+      const itemId = e.getFlag(SYSTEM_ID, "efekt");
+      return itemId && e.statuses.has(id) && !this.items.has(itemId);
+    }).map(e => e.id);
+    if (ids.length) await this.deleteEmbeddedDocuments("ActiveEffect", ids, { eleoraWyrownanie: true });
   }
 
   /**
@@ -125,6 +224,14 @@ export class EleoraActor extends Actor {
    * @returns {Promise<number>} nowy poziom; 0 także wtedy, gdy Krwawienia nie da się już nałożyć
    */
   async zmienStan(id, zmiana) {
+    if (id !== "krwawienie" && zmiana > 0) {
+      // Nowy stan nakłada się osobno, nawet gdy taki sam daje już efekt czasowy: zostaje, kiedy tamten minie.
+      if (!STANY[id]) return 0;
+      const efekt = this.efektStanu(id);
+      await this.#ustawOsobny(id, Math.min(STANY[id].max, (efekt ? EleoraActor.poziomEfektu(efekt) : 0) + zmiana));
+      if (id === "zmeczenie" && this.stany.zmeczenie >= 5) await this.#omdlejZeZmeczenia();
+      return this.stany[id] ?? 0;
+    }
     if (id !== "krwawienie") return this.ustawStan(id, (this.stany[id] ?? 0) + zmiana);
     if (zmiana > 0) return await this.nalozKrwawienie({ poziom: zmiana }) ? this.stany[id] ?? 0 : 0;
     for (let i = 0; i < -zmiana; i++) {
@@ -183,6 +290,7 @@ export class EleoraActor extends Actor {
     const def = STANY[statusId];
     if (!def) return super.toggleStatusEffect(statusId, { active, overlay });
     if (def.max > 1) return this.zmienStan(statusId, overlay ? -1 : 1);
+    await this.#usunOsieroconeIkony(statusId);
     const jest = this.maStan(statusId);
     const cel = active ?? !jest;
     if (cel === jest) return;
@@ -230,9 +338,11 @@ export class EleoraActor extends Actor {
     let tekst = game.i18n.format("EL.Czat.otrzymal", { nazwa: this.name, opis: opis || "0" });
     if (zrodlo) tekst += ` (${zrodlo})`;
     const zdrowie = this.system.zdrowie.value;
-    if (zdrowie <= 0 && !this.maStan("nieprzytomnosc")) {
-      await this.ustawStan("nieprzytomnosc", 1);
-      tekst += `<br><strong>${game.i18n.format("EL.Czat.tracePrzytomnosc", { nazwa: this.name })}</strong>`;
+    // Osobno od Nieprzytomności z efektu czasowego, żeby postać nie ocknęła się, gdy efekt minie.
+    if (zdrowie <= 0 && !this.efektStanu("nieprzytomnosc")) {
+      const byla = this.maStan("nieprzytomnosc");
+      await this.#ustawOsobny("nieprzytomnosc", 1);
+      if (!byla) tekst += `<br><strong>${game.i18n.format("EL.Czat.tracePrzytomnosc", { nazwa: this.name })}</strong>`;
     }
     // Same Obuchowe: tylko utrata przytomności. Fizyczne przy Zdrowiu ≤ 0: krwawienie i umieranie.
     if (zdrowie <= 0 && byloFizyczne(obrazenia)) {

@@ -19,7 +19,7 @@ import { inicjujSocket } from "./czat/socket.mjs";
 import { zarejestrujKarty, podepnijKarte } from "./czat/karty.mjs";
 import { podepnijRane } from "./czat/rana.mjs";
 import { wczytajPodstawoweAkcje } from "./walka/zdolnosci.mjs";
-import { zarejestrujEfektyCzasowe, podepnijNakladanie } from "./walka/efekty-czasowe.mjs";
+import { zarejestrujEfektyCzasowe, podepnijNakladanie, zarejestrujHookiEfektow } from "./walka/efekty-czasowe.mjs";
 import { TWORZENIE_DOMYSLNE } from "./rules/tworzenie.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
@@ -114,6 +114,12 @@ Hooks.once("init", () => {
     scope: "world", config: true, type: Boolean, default: true
   });
 
+  game.settings.register(SYSTEM_ID, "nakladanieEfektow", {
+    name: "EL.Ustawienia.nakladanieEfektow", hint: "EL.Ustawienia.nakladanieEfektowOpis",
+    scope: "world", config: true, type: String, default: "recznie",
+    choices: { recznie: "EL.Ustawienia.nakladanieRecznie", samo: "EL.Ustawienia.nakladanieSamo" }
+  });
+
   foundry.applications.handlebars.loadTemplates([
     `systems/${SYSTEM_ID}/templates/actor/czesci/bonusy.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/atrybuty.hbs`,
@@ -125,6 +131,7 @@ Hooks.once("init", () => {
     `systems/${SYSTEM_ID}/templates/actor/czesci/zdolnosci-luzem.hbs`,
     `systems/${SYSTEM_ID}/templates/item/efekty.hbs`,
     `systems/${SYSTEM_ID}/templates/item/nakladany.hbs`,
+    `systems/${SYSTEM_ID}/templates/item/stany.hbs`,
     `systems/${SYSTEM_ID}/templates/czat/cechy-broni.hbs`
   ]);
 
@@ -184,6 +191,7 @@ Hooks.on("updateActor", (aktor, zmiany, opcje, userId) => {
 });
 Hooks.on("renderCombatTracker", licznikiWTrackerze);
 zarejestrujHookiWalki();
+zarejestrujHookiEfektow();
 
 /** Odśwież tracker, gdy zmieniają się liczniki akcji aktora w walce. */
 Hooks.on("updateActor", (aktor, zmiany) => {

@@ -255,7 +255,7 @@ Atut z efektami ma na karcie przełącznik, który wyłącza go bez usuwania. Ef
   usunie, żeby nie liczyły się dwa razy.
 
 ### Efekty czasowe (zaklęcia, zdolności, mikstury)
-- Zaklęcie, okrzyk, receptura, atut i zdolność mają w arkuszu część **„Efekt nakładany na cel”**: nazwa, ile tur trwa,
+- Zaklęcie, okrzyk, receptura, atut, zdolność i broń mają w arkuszu część **„Efekt nakładany na cel”**: nazwa, ile tur trwa,
   efekty (np. Obrona −4) i stany. Gdy siła efektu zależy od atrybutu, liczy się atrybut rzucającego.
 - Po użyciu albo wysłaniu na czat pod kartą są przyciski: „Nałóż: <cel>” dla celów zaznaczonych przed rzutem, „Nałóż na
   siebie”, a bez zaznaczonych celów „Nałóż na zaznaczone cele”. Przy oblanym teście przycisków nie ma. Przy ataku
@@ -264,6 +264,18 @@ Atut z efektami ma na karcie przełącznik, który wyłącza go bez usuwania. Ef
   efekt i ile tur zostało. Plus i minus zmieniają liczbę tur, a „+” w nagłówku dodaje efekt ręcznie.
 - W walce tury odliczają się same na końcu tury postaci, która ma efekt. Po ostatniej efekt znika, a w czacie pojawia się
   wiadomość. To samo zaklęcie rzucone drugi raz odnawia czas, a nie sumuje się.
+
+**Nowe po wersji 0.5.0, jeszcze nie sprawdzone w Foundry:**
+- **Efekt czasowy może dawać stany.** W oknie efektu wybierz z listy stan i jego poziom. Postać ma go, dopóki trwa efekt:
+  stan znika po ostatniej turze, po usunięciu efektu i na czas jego wyłączenia.
+- **Stan z zaklęcia, okrzyku, receptury, atutu i zdolności też znika razem z efektem.** Wcześniej zostawał na postaci.
+  Sprawdźcie liczbę tur tam, gdzie wpisaliście już stan: zwykle jest to 1. Wpiszcie 0, jeśli stan ma trwać, dopóki ktoś
+  go nie zdejmie. Krwawienie dalej ma własną liczbę tur.
+- **Broń też może nakładać efekt i stan.** Pole „Od ilu obrażeń” mówi, ile obrażeń musi zadać atak; 0 oznacza każde
+  trafienie. Przycisk pojawia się pod kartą ataku, gdy warunek jest spełniony.
+- **Ustawienie świata „Nakładanie efektów i stanów”.** Domyślnie system tylko podpowiada przyciskiem, a nakłada gracz
+  albo MG. Można włączyć, żeby system nakładał sam na cele zaznaczone przed rzutem. Nałożonego efektu nie cofa, np. gdy
+  obrońca użyje potem Kości Heroizmu: wtedy usuńcie go z karty.
 
 ### Stany
 20 stanów z karty Roll20 (Krwawienie, Oszołomienie, Zmęczenie, Inspiracja, Powalenie…), do tego znacznik „Martwy”.
@@ -483,6 +495,11 @@ zgadzają się z tym, jak gracie przy stole.
 - [ ] Wojownik na poziomie 4: Parowanie i Zasłona rosną o 1. Po zejściu na poziom 3 premia znika, po powrocie wraca.
 - [ ] Efekt czasowy: zaklęcie z efektem Obrona −4 na 2 tury, rzućcie je na zaznaczonego przeciwnika i kliknijcie „Nałóż”.
       Wpis jest na jego karcie, Obrona spada o 4, a po dwóch jego turach wraca.
+- [ ] Efekt czasowy ze stanem: „+” w ramce „Efekty czasowe”, w oknie efektu dodajcie Oślepienie i 2 tury. Ikona jest
+      na żetonie i znika po dwóch turach postaci. Wyłączenie i usunięcie efektu też ją zdejmuje.
+- [ ] Okrzyk z Przerażeniem i zaklęcie ze Zmrożeniem 2 na zaznaczony cel: „Nałóż” daje stan na podaną liczbę tur.
+- [ ] Broń z Powaleniem: przy 0 w polu „Od ilu obrażeń” przycisk jest po każdym trafieniu, przy 4 dopiero od 4 obrażeń.
+- [ ] Ustawienie „System nakłada sam”: ten sam atak i okrzyk nakładają stan bez klikania, a przycisk jest wyszarzony.
 - [ ] Mazari: wybór drogi (np. Baran) zamienia poziomy 1, 3, 5, 7 i 10 na zdolności drogi.
 - [ ] Drugi typ Maga (np. Biali Magowie): pytanie o zastąpienie, poziom zostaje.
 - [ ] Plemię (np. Beregowie): pytanie o umiejętności startowe, Pływanie/Handel/Perswazja na 1, premie widoczne

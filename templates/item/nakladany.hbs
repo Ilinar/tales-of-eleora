@@ -5,15 +5,8 @@
   <div class="siatka-pol">
     <label>{{localize "EL.Efekt.nazwa"}} <input type="text" name="{{sciezka}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Efekt.nazwaPodpowiedz'}}"></label>
     <label data-tooltip="EL.Efekt.turyOpis">{{localize "EL.Efekt.tury"}} <input type="number" name="{{sciezka}}.tury" value="{{tury}}" min="0"></label>
+    {{#if @root.typ_bron}}<label data-tooltip="EL.Efekt.progOpis">{{localize "EL.Efekt.prog"}} <input type="number" name="system.progEfektu" value="{{@root.s.progEfektu}}" min="0"></label>{{/if}}
   </div>
   {{> "systems/tales-of-eleora/templates/item/efekty.hbs"}}
-  <h4>{{localize "EL.Efekt.stany"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="{{sciezka}}.stany" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
-  {{#each stany}}
-  <div class="wpis">
-    <select name="{{../sciezka}}.stany.{{@index}}.stan">{{selectOptions @root.opcjeStanow selected=stan}}</select>
-    <input type="number" name="{{../sciezka}}.stany.{{@index}}.poziom" value="{{poziom}}" min="1" data-tooltip="{{#if (eq stan 'krwawienie')}}EL.Krwawienie.poziomOpis{{else}}EL.Efekt.poziomStanu{{/if}}"{{#if (eq stan "krwawienie")}} max="3"{{/if}}>
-    {{#if (eq stan "krwawienie")}}<label data-tooltip="EL.Krwawienie.turyOpis">{{localize "EL.Krwawienie.tury"}} <input type="number" name="{{../sciezka}}.stany.{{@index}}.tury" value="{{tury}}" min="1"></label>{{/if}}
-    <a data-action="usunWpis" data-sciezka="{{../sciezka}}.stany" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
-  </div>
-  {{/each}}
+  {{> "systems/tales-of-eleora/templates/item/stany.hbs" opcje=@root.opcjeStanow}}
 </details>

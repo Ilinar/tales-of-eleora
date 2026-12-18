@@ -1,0 +1,10 @@
+{{!-- Lista stanów do wyboru (stan, poziom; Krwawienie także tury). sciezka: gdzie leży pole „stany”, opcje: stany do wyboru. --}}
+<h4>{{localize "EL.Efekt.stany"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="{{sciezka}}.stany" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+{{#each stany}}
+<div class="wpis">
+  <select name="{{../sciezka}}.stany.{{@index}}.stan">{{selectOptions ../opcje selected=stan}}</select>
+  <input type="number" name="{{../sciezka}}.stany.{{@index}}.poziom" value="{{poziom}}" min="1" data-tooltip="{{#if (eq stan 'krwawienie')}}EL.Krwawienie.poziomOpis{{else}}EL.Efekt.poziomStanu{{/if}}"{{#if (eq stan "krwawienie")}} max="3"{{/if}}>
+  {{#if (eq stan "krwawienie")}}<label data-tooltip="EL.Krwawienie.turyOpis">{{localize "EL.Krwawienie.tury"}} <input type="number" name="{{../sciezka}}.stany.{{@index}}.tury" value="{{tury}}" min="1"></label>{{/if}}
+  <a data-action="usunWpis" data-sciezka="{{../sciezka}}.stany" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+</div>
+{{/each}}

@@ -22,7 +22,8 @@ const efekty = () => new f.ArrayField(new f.SchemaField({
 
 /**
  * Efekt czasowy, który przedmiot nakłada na cel przyciskiem w czacie (rules/efekty-czasowe.mjs): efekty na tyle tur
- * i stany. `tury: 0` = do usunięcia ręcznie, pusta nazwa = nazwa przedmiotu. `stany[].tury` dotyczy tylko Krwawienia.
+ * i stany. `tury: 0` = do usunięcia ręcznie, pusta nazwa = nazwa przedmiotu. Stany znikają razem z efektem;
+ * tylko Krwawienie ma własny czas (`stany[].tury`).
  */
 const czasowy = () => new f.SchemaField({
   nazwa: tekst(), tury: liczba(1, { min: 0 }), efekty: efekty(),
@@ -60,7 +61,9 @@ export class BronData extends foundry.abstract.TypeDataModel {
       improwizowana: new f.BooleanField({ initial: false }),
       ataki: liczba(0, { min: 0 }),             // ataki bronią improwizowaną (rozpada się po 3)
       zalozona: new f.BooleanField({ initial: true }),  // w ręku: tylko taką broń atakuje się z karty i listy akcji
-      bezBroni: new f.BooleanField({ initial: false })  // atak bez broni (Pięści, kopniak): działa jak atak bez broni z zasad
+      bezBroni: new f.BooleanField({ initial: false }), // atak bez broni (Pięści, kopniak): działa jak atak bez broni z zasad
+      czasowy: czasowy(),                       // efekt nakładany na trafiony cel
+      progEfektu: liczba(0, { min: 0 })         // od ilu zadanych obrażeń (0 = po każdym trafieniu)
     };
   }
 
@@ -182,11 +185,13 @@ export class ZdolnoscData extends foundry.abstract.TypeDataModel {
 /**
  * Efekt czasowy na postaci: działa jak atut, ale znika po `tury` turach jej właściciela (0 = do usunięcia ręcznie).
  * `klucz` to uuid przedmiotu, który go nałożył: to samo zaklęcie drugi raz odnawia efekt, zamiast go sumować.
+ * `stany`: postać ma je, dopóki efekt działa (documents/actor.mjs); Krwawienia tu nie ma, bo liczy własne tury.
  */
 export class EfektData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(),
+      stany: new f.ArrayField(new f.SchemaField({ stan: tekst("oszolomienie"), poziom: liczba(1, { min: 1 }) })),
       tury: liczba(1, { min: 0 }), swiezy: new f.BooleanField({ initial: false }), zrodlo: tekst(), klucz: tekst()
     };
   }

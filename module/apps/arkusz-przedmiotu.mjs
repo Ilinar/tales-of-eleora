@@ -14,6 +14,8 @@ const { ItemSheetV2 } = foundry.applications.sheets;
 
 const opcje = (obj, f = v => v) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, game.i18n.localize(f(v))]));
 
+const opcjeStanow = klucze => Object.fromEntries(klucze.map(k => [k, game.i18n.localize(`EL.Stan.${k}.nazwa`)]));
+
 /** Etykieta celu efektu atutu: atrybut, umiejętność albo EL.Atut.cel.<klucz>. */
 export const etykietaCelu = cel => ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
 
@@ -97,7 +99,9 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       maEfekty: ["cecha", "zdolnosc", "efekt"].includes(item.type),
       efekty: ["cecha", "zdolnosc", "efekt"].includes(item.type) ? efektyDoEdycji(item.system.efekty) : [],
       czasowy: czasowyDoEdycji(item.system.czasowy, "system", item.name),
-      opcjeStanow: Object.fromEntries(Object.keys(STANY).map(k => [k, game.i18n.localize(`EL.Stan.${k}.nazwa`)])),
+      opcjeStanow: opcjeStanow(Object.keys(STANY)),
+      // Krwawienie liczy własne tury i ma osobne wpisy, więc nie należy do efektu czasowego.
+      opcjeStanowEfektu: opcjeStanow(Object.keys(STANY).filter(k => k !== "krwawienie")),
       zrodloZdolnosci: item.type === "zdolnosc" ? item.actor?.items.get(item.system.zrodlo)?.name : null,
       opcjeArchetypow: this.#opcjeArchetypow(),
       opcjeMiejsc: opcje(MIEJSCA_PRZEDMIOTU),

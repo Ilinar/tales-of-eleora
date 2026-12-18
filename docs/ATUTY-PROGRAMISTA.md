@@ -49,10 +49,11 @@ albo z innego modułu działa tak samo jak atut z Podręcznika.
 
 ## Efekt czasowy
 
-Zaklęcie, okrzyk, receptura, atut i zdolność mają pole `czasowy`: nazwa, liczba tur, efekty i stany. Po użyciu karta
+Zaklęcie, okrzyk, receptura, atut, zdolność i broń mają pole `czasowy`: nazwa, liczba tur, efekty i stany. Po użyciu karta
 w czacie pokazuje przyciski „Nałóż” (`module/walka/efekty-czasowe.mjs`), a cel dostaje przedmiot typu „efekt”, który
 liczy się jak atut. Tury odlicza `efektyNaKoniecTury` na końcu tury celu; zasady odliczania są
-w `module/rules/efekty-czasowe.mjs`. Pliki w `content/` nie mają jeszcze tego pola: wypełnia się je w arkuszu w Foundry.
+w `module/rules/efekty-czasowe.mjs`. Stany z efektu leżą w polu `stany` przedmiotu „efekt” i znikają razem z nim; ikona
+na żetonie to tylko ich odbicie (`wyrownajIkonyEfektu` w `module/documents/actor.mjs`). Krwawienie ma własne tury. Pliki w `content/` nie mają jeszcze tego pola: wypełnia się je w arkuszu w Foundry.
 
 ## System i moduł z treścią
 

@@ -9,6 +9,7 @@ import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu } from
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, puleAtrybutow } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
+import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku } from "../rules/celowanie.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
@@ -209,7 +210,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
         }
       }
     },
-    dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), nakladanie: zdolnosc?.nakladanie ?? null, atak: { bron, efekty, cele, miejsce: miejsce.total,
+    dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), nakladanie: [zdolnosc?.nakladanie, daneNakladania(aktor, item)].filter(Boolean), atak: { bron, efekty, cele, miejsce: miejsce.total,
       amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null,
       nienaladowana: !!bron.sledziLadowanie && !item.system.ladowanie.naladowana } },
     dodatkoweRzuty: [miejsce]
@@ -377,8 +378,9 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
     }
     if (reakcja === "unik" || reakcja === "parowanie") await aktor.uzyjReakcji();
   }
-  await zmienKarte(message, { typ: "obrona", cel: i, obrona });
   // Odsłonięcie zużywa pierwszy atak, który z niego skorzystał (premia liczy się dla pierwszego celu ataku).
-  // Zdejmuje je właściciel celu, bo to on odpowiada na atak.
+  // Zdejmuje je właściciel celu, bo to on odpowiada na atak. Przed zmianą karty, bo po niej
+  // ten sam atak może od razu nałożyć nowe Odsłonięcie.
   if (i === 0 && cel.odsloniecie && aktor.maStan("odsloniecie")) await aktor.ustawStan("odsloniecie", 0);
+  await zmienKarte(message, { typ: "obrona", cel: i, obrona });
 }

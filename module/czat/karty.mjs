@@ -200,7 +200,15 @@ const OPERACJE = {
   }
 };
 
-async function wykonajOperacje({ wiadomosc, op }) {
+/** Zmiany kart idą po kolei: dwie naraz (obrona i samoczynnie nałożony stan) nie skasują sobie wyników. */
+let kolejkaKart = Promise.resolve();
+function wykonajOperacje(dane) {
+  const praca = kolejkaKart.then(() => zapiszOperacje(dane));
+  kolejkaKart = praca.catch(() => {});
+  return praca;
+}
+
+async function zapiszOperacje({ wiadomosc, op }) {
   const message = game.messages.get(wiadomosc);
   if (!message) return;
   const karta = kartaZWiadomosci(message);
@@ -230,7 +238,7 @@ export async function zmienKarte(message, op) {
 
 /* ---------- Obrażenia i stany z karty ataku ---------- */
 
-async function zadajZKarty({ wiadomosc, cel, stan = null }) {
+export async function zadajZKarty({ wiadomosc, cel, stan = null }) {
   const message = game.messages.get(wiadomosc);
   const karta = message && kartaZWiadomosci(message);
   const c = karta?.atak?.cele[cel];
