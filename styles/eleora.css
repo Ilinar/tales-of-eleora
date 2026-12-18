@@ -156,6 +156,13 @@
 .eleora .lista-przedmiotow .nazwa { flex: 1; cursor: pointer; }
 .eleora .lista-przedmiotow .info { font-size: 0.8em; color: var(--el-szary); }
 
+.eleora .lista-przedmiotow .tury { display: inline-flex; gap: 0.25rem; align-items: center; white-space: nowrap; font-size: 0.85em; }
+.eleora .efekt-nakladany { margin: 0.4rem 0; }
+.eleora .efekt-nakladany > summary { cursor: pointer; }
+.eleora-nakladanie { margin-top: 0.4rem; }
+.eleora-nakladanie p { margin: 0 0 0.2rem; }
+.eleora-nakladanie .przyciski { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
 /* Zakładka Archetyp: blok archetyp/typ z dwiema kolumnami poziomów. */
 .eleora .archetyp-naglowek { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
 .eleora .archetyp-nazwy { font-weight: bold; font-size: 1.1em; flex: 1; }

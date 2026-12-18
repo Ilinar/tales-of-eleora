@@ -32,7 +32,8 @@
       "zaklecie": { "htmlFields": ["opis"] },
       "receptura": { "htmlFields": ["opis"] },
       "okrzyk": { "htmlFields": ["opis"] },
-      "akcja": { "htmlFields": ["opis"] }
+      "akcja": { "htmlFields": ["opis"] },
+      "efekt": { "htmlFields": ["opis"] }
     }
   },
   "relationships": {

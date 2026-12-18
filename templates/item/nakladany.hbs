@@ -1,0 +1,18 @@
+{{!-- Efekt nakładany na cel: nazwa, czas, efekty, stany. Kontekst: pole „czasowy” z listami do edycji; sciezka: gdzie leży. --}}
+<details class="efekt-nakladany" data-id="{{sciezka}}">
+  <summary>{{localize "EL.Efekt.nakladany"}}{{#if ma}}: <strong>{{opis}}</strong>{{/if}}</summary>
+  <p class="wskazowka">{{localize "EL.Efekt.nakladanyOpis"}}</p>
+  <div class="siatka-pol">
+    <label>{{localize "EL.Efekt.nazwa"}} <input type="text" name="{{sciezka}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Efekt.nazwaPodpowiedz'}}"></label>
+    <label data-tooltip="EL.Efekt.turyOpis">{{localize "EL.Efekt.tury"}} <input type="number" name="{{sciezka}}.tury" value="{{tury}}" min="0"></label>
+  </div>
+  {{> "systems/tales-of-eleora/templates/item/efekty.hbs"}}
+  <h4>{{localize "EL.Efekt.stany"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="{{sciezka}}.stany" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+  {{#each stany}}
+  <div class="wpis">
+    <select name="{{../sciezka}}.stany.{{@index}}.stan">{{selectOptions @root.opcjeStanow selected=stan}}</select>
+    <input type="number" name="{{../sciezka}}.stany.{{@index}}.poziom" value="{{poziom}}" min="1" data-tooltip="EL.Efekt.poziomStanu">
+    <a data-action="usunWpis" data-sciezka="{{../sciezka}}.stany" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+  </div>
+  {{/each}}
+</details>

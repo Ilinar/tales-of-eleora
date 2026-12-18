@@ -15,6 +15,7 @@ import { policzObrazenia } from "../rules/obrazenia.mjs";
 import { porownajInicjatywe, losRemisu, czyZaskoczony } from "../rules/inicjatywa.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { bezCelu } from "../rules/celowanie.mjs";
+import { efektyNaKoniecTury } from "./efekty-czasowe.mjs";
 
 /** Na ile tur działa Krwawienie od ostatniego nałożenia (zasady: „każdej z 3 kolejnych tur”). */
 export const TURY_KRWAWIENIA = 3;
@@ -86,8 +87,9 @@ export class EleoraCombat extends Combat {
   async _onEndTurn(combatant, context) {
     await super._onEndTurn(combatant, context);
     const aktor = combatant.actor;
-    if (!aktor?.system?.akcje || !game.settings.get(SYSTEM_ID, "stanyNaKoniecTury")) return;
-    await stanyNaKoniecTury(aktor);
+    if (!aktor?.system?.akcje) return;
+    if (game.settings.get(SYSTEM_ID, "stanyNaKoniecTury")) await stanyNaKoniecTury(aktor);
+    await efektyNaKoniecTury(aktor);
   }
 }
 

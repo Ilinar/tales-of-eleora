@@ -172,7 +172,8 @@ function zaznaczoneCele(aktor) {
  * @param {Item|null} item
  * @param {object} [o]
  * @param {"akcja"|"reakcja"|"darmowa"} [o.koszt]  co zużywa atak (Atak Okazyjny: reakcja)
- * @param {{nazwa: string, opis: string}|null} [o.zdolnosc]  zdolność z listy akcji (tytuł i opis na karcie)
+ * @param {{nazwa: string, opis: string, nakladanie?: object}|null} [o.zdolnosc]  zdolność z listy akcji (tytuł, opis
+ *   i efekt nakładany na trafiony cel)
  */
 export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcja", zdolnosc = null } = {}) {
   const bron = daneBroni(item, aktor);
@@ -203,7 +204,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
         }
       }
     },
-    dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), atak: { bron, efekty, cele, miejsce: miejsce.total,
+    dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), nakladanie: zdolnosc?.nakladanie ?? null, atak: { bron, efekty, cele, miejsce: miejsce.total,
       amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null,
       nienaladowana: !!bron.sledziLadowanie && !item.system.ladowanie.naladowana } },
     dodatkoweRzuty: [miejsce]

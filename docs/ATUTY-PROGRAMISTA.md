@@ -23,12 +23,14 @@ się pod spodem.
    Efekty sprawdza funkcja `sprawdzEfekty`. Błąd jest po polsku i podaje plik i pozycję, a przy błędzie nic się
    nie buduje.
 3. **Model danych** `module/data/items.mjs`: funkcja `efekty()` opisuje pola jednego efektu. Ten sam schemat mają
-   atut (`CechaData`), archetyp, typ i plemię. Foundry odrzuca pola spoza schematu, więc nowe pole efektu trzeba tu
+   atut (`CechaData`), zdolność (`ZdolnoscData` i każdy poziom archetypu albo typu), plemię i efekt czasowy (`EfektData`). Foundry odrzuca pola spoza schematu, więc nowe pole efektu trzeba tu
    dopisać.
 4. **Zbieranie na postaci** `module/data/actor.mjs`, metoda `prepareDerivedData`: Foundry woła ją przy każdej zmianie
    postaci. Zbiera efekty z przedmiotów na postaci do jednej listy `system.atuty`:
-   - atuty przez `efektyAtutow` (pomija atuty wyłączone na karcie),
-   - archetypy, typy i plemię przez `efektyZPoziomow` (tylko efekty od osiągniętego poziomu).
+   funkcja `efektyAtutow` bierze atuty, zdolności, plemię i efekty czasowe, a pomija wyłączone na karcie.
+   Archetyp i typ same niczego nie liczą. Zawierają zdolności, a `module/postac/rozwoj.mjs` (`uzgodnijZdolnosci`)
+   dodaje na kartę osobny przedmiot „zdolnosc” za każdy osiągnięty poziom i usuwa go, gdy poziom spadnie albo archetyp
+   zniknie. Zmiana w zdolności zapisuje się też w archetypie albo typie.
 5. **Liczenie** `module/rules/atuty.mjs`: czyste funkcje (bez Foundry, łatwe do testów), które z listy efektów robią
    premie: `premieStatystyk`, `wierszePuliZAtutow`, `zamianyAtrybutu`, `wierszeBroniZAtutow` i inne.
 6. **Użycie**:
@@ -39,11 +41,18 @@ się pod spodem.
    - otrzymywane obrażenia: `module/rules/obrazenia.mjs` (`policzObrazenia`, pole `ochrona`).
 7. **Edycja w Foundry**: arkusz atutu (`module/apps/arkusz-przedmiotu.mjs`, `efektyDoEdycji`,
    szablon `templates/item/przedmiot.hbs`) pokazuje przy każdym rodzaju tylko pasujące pola. Arkusz archetypu,
-   typu i plemienia efektów nie pokazuje: te efekty pochodzą tylko z plików w `content/`. Postać, która dostała
+   i typu ma je przy każdym poziomie. Arkusz plemienia efektów nie pokazuje: pochodzą tylko z plików w `content/`. Postać, która dostała
    archetyp albo plemię przed dopisaniem efektu, dostanie go dopiero po ponownym przeciągnięciu z kompendium.
 
 Kod czyta efekty zawsze z przedmiotów na postaci, nigdy z kompendium. Dzięki temu atut zrobiony ręcznie w świecie
 albo z innego modułu działa tak samo jak atut z Podręcznika.
+
+## Efekt czasowy
+
+Zaklęcie, okrzyk, receptura, atut i zdolność mają pole `czasowy`: nazwa, liczba tur, efekty i stany. Po użyciu karta
+w czacie pokazuje przyciski „Nałóż” (`module/walka/efekty-czasowe.mjs`), a cel dostaje przedmiot typu „efekt”, który
+liczy się jak atut. Tury odlicza `efektyNaKoniecTury` na końcu tury celu; zasady odliczania są
+w `module/rules/efekty-czasowe.mjs`. Pliki w `content/` nie mają jeszcze tego pola: wypełnia się je w arkuszu w Foundry.
 
 ## System i moduł z treścią
 

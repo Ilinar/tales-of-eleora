@@ -1,11 +1,12 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA, STANY
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
 import { maZdolnosc } from "../rules/rozwoj.mjs";
+import { maCzasowy } from "../rules/efekty-czasowe.mjs";
 import { scal, zmianaPola } from "../rules/sciezki.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -32,6 +33,12 @@ function efektyDoEdycji(efekty) {
       maZawsze: ["pula", "obrazenia", "bron", "zamiana"].includes(e.rodzaj)
     };
   });
+}
+
+/** Pole „czasowy” (efekt nakładany na cel) do edycji; null, gdy przedmiot go nie ma. */
+function czasowyDoEdycji(czasowy, sciezka, nazwaPrzedmiotu) {
+  if (!czasowy) return null;
+  return { ...czasowy, sciezka: `${sciezka}.czasowy`, efekty: efektyDoEdycji(czasowy.efekty), ma: maCzasowy(czasowy), opis: czasowy.nazwa || nazwaPrzedmiotu };
 }
 
 export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
@@ -85,8 +92,10 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeEfektow: Object.fromEntries(Object.keys(EFEKTY_ATUTOW).map(k => [k, game.i18n.localize(`EL.Atut.rodzaj.${k}`)])),
       opcjeAtakuEfektu: Object.fromEntries(["", ...WARUNKI_ATAKU].map(k => [k, game.i18n.localize(`EL.Atut.atak.${k || "kazdy"}`)])),
       opcjeAtrybutowZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta) },
-      maEfekty: item.type === "cecha" || item.type === "zdolnosc",
-      efekty: ["cecha", "zdolnosc"].includes(item.type) ? efektyDoEdycji(item.system.efekty) : [],
+      maEfekty: ["cecha", "zdolnosc", "efekt"].includes(item.type),
+      efekty: ["cecha", "zdolnosc", "efekt"].includes(item.type) ? efektyDoEdycji(item.system.efekty) : [],
+      czasowy: czasowyDoEdycji(item.system.czasowy, "system", item.name),
+      opcjeStanow: Object.fromEntries(Object.keys(STANY).map(k => [k, game.i18n.localize(`EL.Stan.${k}.nazwa`)])),
       zrodloZdolnosci: item.type === "zdolnosc" ? item.actor?.items.get(item.system.zrodlo)?.name : null,
       opcjeArchetypow: this.#opcjeArchetypow(),
       opcjeMiejsc: opcje(MIEJSCA_PRZEDMIOTU),
@@ -99,7 +108,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       ekwipunekPrzedmiotu: ["bron", "pancerz", "tarcza", "przedmiot"].includes(item.type),
       maPoziomy: item.type === "archetyp" || item.type === "typ",
       poziomyEdycja: (item.system.poziomy ?? []).map((p, i) => ({
-        ...p, numer: i + 1, podglad: foundry.utils.cleanHTML(p.opis), efekty: efektyDoEdycji(p.efekty), sciezka: `system.poziomy.${i}`
+        ...p, numer: i + 1, podglad: foundry.utils.cleanHTML(p.opis), efekty: efektyDoEdycji(p.efekty), sciezka: `system.poziomy.${i}`,
+        czasowy: czasowyDoEdycji(p.czasowy, `system.poziomy.${i}`, p.nazwa)
       })),
       opcjeDrog: item.type === "typ" && item.system.drogi.length
         ? { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(item.system.drogi.map(d => [d.nazwa, d.nazwa])) } : null,
@@ -132,9 +142,9 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
   _processFormData(event, form, formData) {
     const dane = super._processFormData(event, form, formData);
     const zrodlo = this.document.toObject().system;
-    for (const [k, v] of Object.entries(dane.system ?? {})) if (Array.isArray(zrodlo[k])) dane.system[k] = scal(zrodlo[k], v);
+    for (const [k, v] of Object.entries(dane.system ?? {})) dane.system[k] = scal(zrodlo[k], v);
     const s = dane.system ?? {};
-    for (const e of [s.efekty, ...(s.poziomy ?? []).map(p => p.efekty)].flatMap(lista => lista ?? [])) {
+    for (const e of [s, ...(s.poziomy ?? [])].flatMap(x => [...(x.efekty ?? []), ...(x.czasowy?.efekty ?? [])])) {
       const cele = EFEKTY_ATUTOW[e.rodzaj]?.cele;
       if (cele && !cele.includes(e.cel)) e.cel = cele[0];
     }

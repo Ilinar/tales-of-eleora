@@ -1,0 +1,20 @@
+{{!-- Efekty czasowe (zaklęcia, zdolności, mikstury): osobne wpisy z liczbą pozostałych tur. Wspólne dla postaci i bestii. --}}
+<section class="ramka efekty-czasowe">
+  <h3>{{localize "EL.Efekt.lista"}} {{#if edytowalny}}<a class="dodaj" data-action="itemUtworz" data-typ="efekt" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a>{{/if}}</h3>
+  <ul class="lista-przedmiotow">
+    {{#each efektyCzasowe}}
+    <li class="draggable {{#unless item.system.aktywna}}nieaktywny{{/unless}}" data-item-id="{{item.id}}">
+      <img src="{{item.img}}" alt=""><span class="nazwa" data-action="itemEdytuj" data-tooltip="{{item.system.zrodlo}}">{{item.name}}</span>
+      <span class="info">{{opis}}</span>
+      <span class="tury" data-tooltip="EL.Efekt.turyOpis">
+        {{#if item.system.tury}}<a data-action="efektTury" data-zmiana="-1"><i class="fa-solid fa-minus"></i></a>{{/if}}
+        {{#if item.system.tury}}{{localize "EL.Efekt.ileTur" ile=item.system.tury}}{{else}}{{localize "EL.Efekt.bezLimitu"}}{{/if}}
+        <a data-action="efektTury" data-zmiana="1"><i class="fa-solid fa-plus"></i></a>
+      </span>
+      <a data-action="itemPrzelacz" data-pole="aktywna" class="przelacznik {{#if item.system.aktywna}}wlaczony{{/if}}" data-tooltip="EL.Efekt.przelacz"><i class="fa-solid {{#if item.system.aktywna}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>
+      <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+    </li>
+    {{else}}<li class="wskazowka">{{localize "EL.Efekt.brak"}}</li>
+    {{/each}}
+  </ul>
+</section>

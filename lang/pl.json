@@ -1,7 +1,7 @@
 {
   "TYPES": {
     "Actor": { "postac": "Postać", "bn": "Bohater niezależny", "bestia": "Bestia" },
-    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / atut", "zdolnosc": "Zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "receptura": "Receptura", "okrzyk": "Okrzyk", "akcja": "Akcja / reakcja" }
+    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / atut", "zdolnosc": "Zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "receptura": "Receptura", "okrzyk": "Okrzyk", "akcja": "Akcja / reakcja", "efekt": "Efekt czasowy" }
   },
   "EL": {
     "Brak": "Brak",
@@ -593,6 +593,23 @@
         "oszolomienie": "Oszołomienie z broni (poziomy)", "nadwyzka": "Obrażenia za przebicie ponad Pancerz",
         "obrazenia": "Dodatkowe obrażenia"
       }
+    },
+    "Efekt": {
+      "lista": "Efekty czasowe",
+      "brak": "Nic teraz nie działa. Efekty zaklęć i zdolności pojawiają się tu po kliknięciu „Nałóż” w czacie.",
+      "nakladany": "Efekt nakładany na cel",
+      "nakladanyOpis": "Po użyciu w czacie pojawi się przycisk „Nałóż”. Cel dostanie na karcie osobny wpis, który sam zniknie po podanej liczbie tur.",
+      "nazwa": "Nazwa efektu", "nazwaPodpowiedz": "jak przedmiot",
+      "tury": "Ile tur trwa",
+      "turyOpis": "Liczą się zakończone tury postaci, która ma efekt. Tura, w której go dostała, się nie liczy, jeśli była to jej własna tura. 0: bez limitu, do usunięcia ręcznie.",
+      "stany": "Nakładane stany", "poziomStanu": "O ile podnieść poziom stanu",
+      "ileTur": "tury: {ile}", "bezLimitu": "bez limitu tur",
+      "dziala": "Efekt działa", "przelacz": "Włącz albo wyłącz efekt bez usuwania go z karty",
+      "od": "Nałożone przez: {zrodlo}",
+      "nalozNa": "Nałóż: {nazwa}", "nalozNaSiebie": "Nałóż na siebie", "nalozZaznaczone": "Nałóż na zaznaczone cele",
+      "brakCelu": "Najpierw zaznacz cel (klawisz T nad żetonem).",
+      "czat": "{nazwa} ma teraz efekt „{efekt}”: {opis}{tury}.",
+      "minal": "{nazwa}: koniec działania ({efekty})."
     },
     "Archetyp": {
       "tytul": "Archetyp i Typ",

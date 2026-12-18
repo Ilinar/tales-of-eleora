@@ -136,7 +136,13 @@ do 0 od obrażeń Fizycznych od razu ginie.
 - Po dodaniu **stanu** system proponuje startowy ekwipunek z kompendiów i sakiewkę. Splendor wynika z ubioru,
   Pieczęci Gildii i Sygnetu Rodowego.
 - Zakładka Doświadczenie pokazuje **koszt archetypów i stanu** w PD. Nic nie dopisuje się samo do wydanych PD.
-- Zdolności z poziomów są na razie tylko opisami. Działać same zaczną w ostatnim etapie, razem z atutami.
+- **Archetyp i typ zawierają zdolności.** Każda zdolność z osiągniętego poziomu jest na postaci osobnym przedmiotem
+  z opisem i efektami. Na zakładce Archetyp nadal widać ją przy jej poziomie; ołówek otwiera ją do edycji, a przełącznik
+  wyłącza jej efekty. Gdy poziom spadnie, zdolność znika z karty, a zmiany zostają w archetypie. Usunięcie archetypu albo
+  typu usuwa też jego zdolności.
+- **Własny archetyp bez kompendium.** „+” na górze zakładki Archetyp dodaje pusty archetyp, „+” przy „brak typu” dodaje
+  pusty typ, a „+” nad kolumną otwiera pierwszy pusty poziom, w którym wpisuje się nazwę, opis i efekty zdolności.
+- Z gotowych zdolności efekty ma na razie Pewne Parowanie Wojownika. Pozostałe to same opisy.
 - **Ustawienie świata „Koszt poziomu Typu”:** 10 × nowy poziom (podręcznik) albo 5 × nowy poziom (wariant).
 
 ### Reszta starej karty z Roll20 (sprawdzone automatem)
@@ -221,10 +227,21 @@ Atut z efektami ma na karcie przełącznik, który wyłącza go bez usuwania. Ef
   zamiast Intuicji”), która zmienia liczbę kości.
 - **Pięściarz** (ataki bez broni) i **Nożownik**: +1 obrażenie, widoczne w rozbiciu obrażeń na karcie w czacie.
 - **Słaba Głowa**: +1 otrzymane obrażenie Obuchowe, gdy cokolwiek przejdzie przez Odporność.
-- Archetypy i plemiona też mogą mieć efekty. Na razie ma je **Wojownik** (Pewne Parowanie: od poziomu 4 +1 do
-  Parowania i Zasłony, od poziomu 8 kolejne +1) i **Smołycze** (+1 Wytrzymałości). **Postać, która ma już
-  Wojownika albo plemię Smołyczy, dostanie te premie dopiero po ponownym przeciągnięciu archetypu albo plemienia
-  z kompendium.** Kto wpisał je wcześniej ręcznie w bonusach, niech je usunie, żeby nie liczyły się dwa razy.
+- Zdolności i plemiona też mogą mieć efekty. Na razie mają je **Wojownik** (Pewne Parowanie na poziomach 4 i 8: po +1 do
+  Parowania i Zasłony) i **Smołycze** (+1 Wytrzymałości). Postać, która ma już Wojownika albo Smołyczy, dostanie te premie
+  po ponownym przeciągnięciu archetypu albo plemienia z kompendium. Kto wpisał je wcześniej ręcznie w bonusach, niech je
+  usunie, żeby nie liczyły się dwa razy.
+
+### Efekty czasowe (zaklęcia, zdolności, mikstury)
+- Zaklęcie, okrzyk, receptura, atut i zdolność mają w arkuszu część **„Efekt nakładany na cel”**: nazwa, ile tur trwa,
+  efekty (np. Obrona −4) i stany.
+- Po użyciu albo wysłaniu na czat pod kartą są przyciski: „Nałóż: <cel>” dla celów zaznaczonych przed rzutem, „Nałóż na
+  siebie”, a bez zaznaczonych celów „Nałóż na zaznaczone cele”. Przy oblanym teście przycisków nie ma. Przy ataku
+  i teście spornym cel dostaje przycisk dopiero po trafieniu albo wygranej.
+- Cel ma wtedy osobny wpis w ramce **„Efekty czasowe”** (zakładka Bitwa, pod stanami; u bestii też). Widać tam, co robi
+  efekt i ile tur zostało. Plus i minus zmieniają liczbę tur, a „+” w nagłówku dodaje efekt ręcznie.
+- W walce tury odliczają się same na końcu tury postaci, która ma efekt. Po ostatniej efekt znika, a w czacie pojawia się
+  wiadomość. To samo zaklęcie rzucone drugi raz odnawia czas, a nie sumuje się.
 
 ### Stany
 20 stanów z karty Roll20 (Krwawienie, Oszołomienie, Zmęczenie, Inspiracja, Powalenie…), do tego znacznik „Martwy”.
@@ -411,6 +428,11 @@ zgadzają się z tym, jak gracie przy stole.
       inicjator. Kość Heroizmu przeciwnika na jego karcie poprawia wynik na karcie sporu.
 - [ ] Archetypy: przeciągnijcie typ Wolni Magowie. Archetyp Mag pojawia się sam. Zmieńcie poziom na 3: poziomy 1–3
       są wyraźne, 4 przygaszony, reszta pod „Dalsze poziomy”. Dymek przy poziomie wysyła opis na czat.
+- [ ] Własny archetyp: „+” na zakładce Archetyp, potem „+” przy „brak typu”. Na poziomie 1 archetypu wpiszcie nazwę i efekt
+      Obrona +1: zdolność pojawia się przy poziomie, a Obrona rośnie. Zmieńcie nazwę archetypu: typ zostaje z nim połączony.
+- [ ] Wojownik na poziomie 4: Parowanie i Zasłona rosną o 1. Po zejściu na poziom 3 premia znika, po powrocie wraca.
+- [ ] Efekt czasowy: zaklęcie z efektem Obrona −4 na 2 tury, rzućcie je na zaznaczonego przeciwnika i kliknijcie „Nałóż”.
+      Wpis jest na jego karcie, Obrona spada o 4, a po dwóch jego turach wraca.
 - [ ] Mazari: wybór drogi (np. Baran) zamienia poziomy 1, 3, 5, 7 i 10 na zdolności drogi.
 - [ ] Drugi typ Maga (np. Biali Magowie): pytanie o zastąpienie, poziom zostaje.
 - [ ] Plemię (np. Beregowie): pytanie o umiejętności startowe, Pływanie/Handel/Perswazja na 1, premie widoczne

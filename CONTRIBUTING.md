@@ -160,10 +160,12 @@ Tekst zdolności.
 - Drogi (Mazari) to sekcje `## Droga – Baran` na końcu pliku typu, a w nich `### Poziom 3 – Barania Szarża`. Poziom
   drogi zastępuje na karcie poziom typu o tym samym numerze, jeśli ten nazywa się „Droga …”.
 - Każdy inny nagłówek `## Tytuł` (np. `## Pieśni Barda`) trafia na koniec opisu.
-- Zdolności z poziomów są tekstem na karcie; te w ramkach z kosztem są też na liście akcji i reakcji.
+- Każdy poziom to jedna zdolność. Gdy postać osiągnie ten poziom, zdolność pojawia się na karcie jako osobny przedmiot,
+  a jeśli ma ramkę z kosztem, także na liście akcji i reakcji.
 - Stałe premie z poziomów zapisuje się w nagłówku jako `efekty`, tak samo jak w atutach (rodzaje w tabeli niżej,
   w części „Atuty”), z dodatkowym polem `odPoziomu`: efekt działa od tego poziomu (1–10). Efekt bez `odPoziomu`
-  działa od początku. Archetyp ma poziom swojego typu. Reakcji nie zapisuje się w `efekty`, tylko ramką w treści.
+  trafia do zdolności z poziomu 1. Efekt staje się częścią zdolności z podanego poziomu, więc ten poziom musi mieć nazwę.
+  Archetyp ma poziom swojego typu. Reakcji nie zapisuje się w `efekty`, tylko ramką w treści.
 
 ```yaml
 efekty:
@@ -224,7 +226,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   `dystans`. Bez tego pola działa przy każdym ataku.
 - `atrybut` (tylko przy `zamiana`): atrybut, którym od teraz testujesz umiejętność, np. `zrecznosc`. W oknie rzutu
   pojawia się pozycja z różnicą między nowym a starym atrybutem.
-- `odPoziomu` (tylko w archetypie i typie): od którego poziomu działa efekt.
+- `odPoziomu` (tylko w archetypie i typie): do zdolności z którego poziomu należy efekt.
 
 Przykłady:
 

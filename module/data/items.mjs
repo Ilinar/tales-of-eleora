@@ -19,6 +19,15 @@ const efekty = () => new f.ArrayField(new f.SchemaField({
   nazwa: tekst(), opis: tekst(), atrybut: tekst(), atak: tekst()
 }));
 
+/**
+ * Efekt czasowy, który przedmiot nakłada na cel przyciskiem w czacie (rules/efekty-czasowe.mjs): efekty na tyle tur
+ * i stany. `tury: 0` = do usunięcia ręcznie, pusta nazwa = nazwa przedmiotu.
+ */
+const czasowy = () => new f.SchemaField({
+  nazwa: tekst(), tury: liczba(1, { min: 0 }), efekty: efekty(),
+  stany: new f.ArrayField(new f.SchemaField({ stan: tekst("krwawienie"), poziom: liczba(1, { min: 1 }) }))
+});
+
 /** Wspólne pola ekwipunku. */
 const ekwipunek = () => ({ opis: html(), cena: tekst(), ciezar: ulamek(0) });
 
@@ -102,7 +111,7 @@ export class CechaData extends foundry.abstract.TypeDataModel {
       opis: html(), rodzaj: tekst("pozytywna"),
       koszt: liczba(0), wymagania: tekst(),
       aktywna: new f.BooleanField({ initial: true }),
-      efekty: efekty()
+      efekty: efekty(), czasowy: czasowy()
     };
   }
 }
@@ -116,7 +125,7 @@ export class ZaklecieData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), typMagii: tekst(),
       poziom: liczba(1, { min: 0 }), trudnosc: liczba(1, { min: 0 }),
-      wzmocnienia: liczba(0, { min: 0 }), mod: liczba()
+      wzmocnienia: liczba(0, { min: 0 }), mod: liczba(), czasowy: czasowy()
     };
   }
 }
@@ -126,7 +135,7 @@ export class RecepturaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), cena: tekst(), rodzaj: tekst("mikstura"),
-      poziom: liczba(1, { min: 0 }), zatrucie: liczba(0, { min: 0 }), ilosc: liczba(0, { min: 0 })
+      poziom: liczba(1, { min: 0 }), zatrucie: liczba(0, { min: 0 }), ilosc: liczba(0, { min: 0 }), czasowy: czasowy()
     };
   }
 }
@@ -139,7 +148,7 @@ export class OkrzykData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), atrybut: tekst("charyzma"), umiejetnosc: tekst("perswazja"),
-      wymagane: liczba(3, { min: 0 }), auto: liczba(0, { min: 0 }), przeciw: tekst("")
+      wymagane: liczba(3, { min: 0 }), auto: liczba(0, { min: 0 }), przeciw: tekst(""), czasowy: czasowy()
     };
   }
 }
@@ -161,17 +170,30 @@ export class AkcjaData extends foundry.abstract.TypeDataModel {
 export class ZdolnoscData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(),
+      opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(), czasowy: czasowy(),
       zrodlo: tekst(), poziom: liczba(0, { min: 0, max: 10 })
     };
   }
 }
 
-/** Zdolność wpisana w poziom archetypu, typu albo drogi: nazwa, opis (HTML) i efekty. */
-const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty() });
+/**
+ * Efekt czasowy na postaci: działa jak atut, ale znika po `tury` turach jej właściciela (0 = do usunięcia ręcznie).
+ * `klucz` to uuid przedmiotu, który go nałożył: to samo zaklęcie drugi raz odnawia efekt, zamiast go sumować.
+ */
+export class EfektData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(),
+      tury: liczba(1, { min: 0 }), swiezy: new f.BooleanField({ initial: false }), zrodlo: tekst(), klucz: tekst()
+    };
+  }
+}
+
+/** Zdolność wpisana w poziom archetypu, typu albo drogi: nazwa, opis (HTML), efekty i efekt nakładany na cel. */
+const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czasowy: czasowy() });
 
 const poziomy = () => new f.ArrayField(new f.SchemaField(zdolnosc()), {
-  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [] }))
+  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, efekty: [], stany: [] } }))
 });
 
 /**

@@ -13,10 +13,8 @@ Jak czytać wpisy:
 
 Numery to wpisy z listy poniżej. Jedna partia to jedna praca: zmiany, testy, sprawdzenie i commit.
 
-3. **Archetypy:** zdolności jako osobne przedmioty i archetyp dodawany ręcznie (10), wybór plemienia i stanu z listy (17).
-   Największa partia.
-4. **Efekty zaklęć:** pole efektów w zaklęciu i nakładanie stanów na cel (11, 12).
-5. **Doświadczenie:** automatyczne naliczanie kosztu PD (18). Po archetypach, bo liczy też ich koszt.
+3. **Plemię i stan:** wybór z listy (17).
+4. **Doświadczenie:** automatyczne naliczanie kosztu PD (18). Po archetypach, bo liczy też ich koszt.
 
 Poza partiami: limity bestii z Intuicją (8) przy spisywaniu bestii, formuły zaklęć (13) jako osobna praca po poprawkach.
 
@@ -33,39 +31,6 @@ Poza partiami: limity bestii z Intuicją (8) przy spisywaniu bestii, formuły za
 
 ## D. Przedmioty i efekty
 
-10. **Archetypy i typy: zdolności jako osobne przedmioty oraz archetyp dodany ręcznie.**
-    - **Zdolności jako osobne przedmioty (decyzja użytkownika).** Gdy dodajesz archetyp albo typ, na kartę wpadają też
-      jego zdolności, tak jak talenty w WFRP4e. Każda jest osobnym przedmiotem z własnym opisem i efektami, które można
-      edytować. Przykład: archetyp daje +1 do ataku, więc „+1 do ataku” jest osobną zdolnością. Inne przykłady
-      efektów: drugi atak w turze, +2 kostki.
-      - **Wpis przy typie zostaje (decyzja użytkownika):** na zakładce Archetyp zdolności nadal widać przy ich typie
-        i poziomie, tak jak teraz. Rozdzielamy je w kodzie, żeby każdą dało się później osobno zmieniać. Wpis przy typie
-        powinien otwierać tę zdolność, a efekt ma być zapisany tylko w niej, żeby nie było dwóch różnych wersji.
-      - Stan w kodzie: zdolności są tylko tekstem poziomów (nazwa i opis) w archetypie i typie, a efekty siedzą w jednej
-        wspólnej liście archetypu albo typu z polem „od poziomu” (`ArchetypData`, `TypData` w `module/data/items.mjs`,
-        `efektyZPoziomow` w `module/rules/atuty.mjs`). Osobnym przedmiotem z efektami jest dziś cecha / atut
-        (`CechaData`), więc to dobry wzór dla zdolności.
-      - Przy zmianie trzeba przenieść obecne efekty archetypów i typów (pliki w `content/`) do zdolności, żeby nie
-        policzyły się dwa razy. **Decyzja użytkownika:** istniejących postaci nie przenosimy, bo na razie ich nie ma.
-      - **Decyzja użytkownika:** zdolność wpada na kartę dopiero po osiągnięciu jej poziomu.
-      - **Decyzja użytkownika:** usunięcie albo zamiana archetypu usuwa też jego zdolności, także zmienione ręcznie.
-        Trwałe zmiany robi się raczej w kompendium albo u BN.
-    - **Archetyp i typ dodany ręcznie na karcie (decyzja użytkownika)**, tak jak dziś zwykły przedmiot: klikasz „+”
-      i wypełniasz. Dla osób, które mają podręcznik papierowy zamiast modułu z treścią, i dla archetypów domowych.
-      Do własnego archetypu też dodaje się własne zdolności z efektami. Zgłoszone jako rzecz na przyszłość, ale potrzebna.
-      - Gdzie: zakładka Archetyp (`templates/actor/archetyp.hbs`).
-      - Stan w kodzie: na zakładce nie ma przycisku „+”, archetyp i typ trzeba przeciągnąć. Typ łączy się z archetypem
-        po nazwie wpisanej w polu „archetyp”, więc literówka rozłącza tę parę; przy ręcznym dodawaniu lepiej wybierać
-        archetyp z listy.
-11. **Zaklęcie ma mieć pole efektów, które może wywołać**, tak jak czar w WFRP4e.
-    - Chodzi o pole w samym przedmiocie „zaklęcie”: wpisuje się w nim efekty, a rzucone zaklęcie może je nałożyć na cel.
-    - Stan w kodzie: zaklęcie nie ma takiego pola (`ZaklecieData` w `module/data/items.mjs`).
-    - Zgodnie z planem stany przy trafieniu nakłada przycisk „Nałóż: …” na karcie czatu (`docs/PLAN.md`, etap 7).
-      Zaklęcia powinny użyć tego samego.
-12. **Miejsce na karcie postaci na efekty wywołane przez zaklęcia.**
-    - Wyjaśnienie użytkownika: zaklęcia wywołują stany, które karta już pokazuje.
-    - Wniosek (mój): stany z zaklęć trafią do obecnej sekcji „Stany”. Osobne miejsce byłoby potrzebne tylko dla efektów,
-      które nie są stanem, np. +2 kości do testu na kilka tur.
 13. **Formuły zaklęć: osobna praca, po poprawkach z tej listy.** W magii arkanicznej i podobnych efekt zależy od
     poprzednich elementów formuły, więc system musi umieć je odczytać.
     - **Decyzja użytkownika:** składanie formuł można przygotować niezależnie od zmian, które autor wprowadza w magii.

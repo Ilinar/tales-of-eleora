@@ -10,6 +10,7 @@ import { toAtak } from "../rules/zdolnosci.mjs";
 import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
 import { testStatystyki } from "./testy.mjs";
 import { rzutZaklecia, rzutOkrzyku } from "./magia.mjs";
+import { daneNakladania } from "./efekty-czasowe.mjs";
 
 let podstawowe = [];
 
@@ -76,7 +77,7 @@ export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj) {
   const koszt = z.koszt.rodzaj === "wybor" ? game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) : z.koszt.tekst;
   const info = [koszt, etykietaZrodla(z)].filter(Boolean).join(" · ");
   const opis = z.opis ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(z.opis, { relativeTo: aktor }) : "";
-  return naCzat(`<h3>${e(z.nazwa)}</h3><p><em>${e(info)}</em></p>${opis}`, { aktor });
+  return naCzat(`<h3>${e(z.nazwa)}</h3><p><em>${e(info)}</em></p>${opis}`, { aktor, nakladanie: daneNakladania(aktor, aktor.items.get(z.itemId)) });
 }
 
 /**
@@ -108,7 +109,7 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
 
   if (atak) {
     // Podstawowy Atak nie potrzebuje opisu na karcie; zdolność (Jedno Kłucie…) daje swój tytuł i opis.
-    const zdolnosc = z.grupa === "podstawowe" ? null : { nazwa: z.nazwa, opis: z.opis };
+    const zdolnosc = z.grupa === "podstawowe" ? null : { nazwa: z.nazwa, opis: z.opis, nakladanie: daneNakladania(aktor, item) };
     return atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc });
   }
 

@@ -72,7 +72,7 @@ export function zdolnosciBroni(tekst) {
 const GRUPA_TYPU = {
   archetyp: "archetyp", typ: "archetyp", zdolnosc: "archetyp", plemie: "postac", stan: "postac", cecha: "atut",
   bron: "ekwipunek", pancerz: "ekwipunek", tarcza: "ekwipunek", przedmiot: "ekwipunek",
-  zaklecie: "magia", okrzyk: "magia", receptura: "ekwipunek", akcja: "wlasne"
+  zaklecie: "magia", okrzyk: "magia", receptura: "ekwipunek", akcja: "wlasne", efekt: "wlasne"
 };
 
 /** Zdolności wpisane na sztywno w kodzie (Magiczne Gesty, reakcje broni Precyzja i Potężny Atak: obsługa w aktorze). */
@@ -132,7 +132,7 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [] }
     const grupa = GRUPA_TYPU[item.type] ?? "wlasne";
     switch (item.type) {
       case "archetyp": case "typ": case "zdolnosc": break;
-      case "cecha":
+      case "cecha": case "efekt":
         zEfektow(item, grupa);
         break;
       case "bron":

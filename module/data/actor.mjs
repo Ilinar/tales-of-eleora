@@ -112,7 +112,7 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     let ciezar = 0, splendor = 0;
     for (const i of przedmioty) {
       const s = i.system;
-      if (i.type === "cecha" || i.type === "zdolnosc" || i.type === "plemie") zEfektami.push(i);
+      if (["cecha", "zdolnosc", "plemie", "efekt"].includes(i.type)) zEfektami.push(i);
       else if (i.type === "pancerz") { if (s.zalozony) { pancerze.push(s); ciezar += s.ciezar; } }
       else if (i.type === "tarcza") { if (s.uzywana) { tarcze.push(s); ciezar += s.ciezar; } }
       else if (i.type === "bron") ciezar += s.ciezar;
@@ -121,7 +121,7 @@ export class PostacData extends foundry.abstract.TypeDataModel {
         if (s.miejsce === "ubior" || s.miejsce === "ozdoba") splendor += s.splendor;
       }
     }
-    // Efekty atutów, zdolności i plemienia zostają w danych (wyliczone), korzystają z nich testy, atak i obrona.
+    // Efekty atutów, zdolności, plemienia i efekty czasowe zostają w danych (wyliczone), korzystają z nich testy, atak i obrona.
     // Czytamy je z przedmiotów na aktorze, nie z kompendium.
     this.atuty = efektyAtutow(zEfektami);
     this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty });

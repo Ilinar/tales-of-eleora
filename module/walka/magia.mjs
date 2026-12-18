@@ -12,6 +12,7 @@ import { ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
 import { przeprowadzTest, wierszeStanow, wierszeTestu } from "./testy.mjs";
 import { wierszePuliZAtutow, puleAtrybutow } from "../rules/atuty.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
+import { daneNakladania } from "./efekty-czasowe.mjs";
 
 const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
 
@@ -60,7 +61,7 @@ export async function rzutZaklecia(aktor, item, { szybki = false } = {}) {
       info.zachowaj = opcje.zachowaj;
     },
     // `info` jest uzupełniane w przedRzutem, zanim karta powstanie.
-    dodatki: { img: item.img, opis: opis.join(""), zaklecie: info }
+    dodatki: { img: item.img, opis: opis.join(""), zaklecie: info, nakladanie: daneNakladania(aktor, item) }
   });
   if (!wynik) return null;
 
@@ -88,7 +89,8 @@ export async function rzutOkrzyku(aktor, item, { szybki = false } = {}) {
     wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc }),
     szybki, trudnosc: false,
     spor: o.przeciw === "hart" ? "s:hart" : null,
-    dodatki: { img: item.img, opis: await wzbogac(o.opis, item), auto: o.auto, okrzyk: { wymagane: o.wymagane, auto: o.auto } }
+    dodatki: { img: item.img, opis: await wzbogac(o.opis, item), auto: o.auto, okrzyk: { wymagane: o.wymagane, auto: o.auto },
+      nakladanie: daneNakladania(aktor, item) }
   });
   if (wynik) await aktor.update({ "system.akcje.wartosc": aktor.system.akcje.wartosc - 1 });
   return wynik;

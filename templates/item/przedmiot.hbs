@@ -86,7 +86,15 @@
       <label><input type="checkbox" name="system.aktywna" {{checked s.aktywna}}> {{localize "EL.Archetyp.zdolnoscDziala"}}</label>
     </div>
     {{/if}}
+    {{#if typ_efekt}}
+    {{#if s.zrodlo}}<p class="wskazowka">{{localize "EL.Efekt.od" zrodlo=s.zrodlo}}</p>{{/if}}
+    <div class="siatka-pol">
+      <label data-tooltip="EL.Efekt.turyOpis">{{localize "EL.Efekt.tury"}} <input type="number" name="system.tury" value="{{s.tury}}" min="0"></label>
+      <label><input type="checkbox" name="system.aktywna" {{checked s.aktywna}}> {{localize "EL.Efekt.dziala"}}</label>
+    </div>
+    {{/if}}
     {{#if maEfekty}}{{> "systems/tales-of-eleora/templates/item/efekty.hbs" sciezka="system"}}{{/if}}
+    {{#with czasowy}}{{> "systems/tales-of-eleora/templates/item/nakladany.hbs"}}{{/with}}
 
     {{#if typ_zaklecie}}
     <div class="siatka-pol">
@@ -150,6 +158,7 @@
       <summary><span class="numer">{{numer}}</span> <input type="text" name="{{sciezka}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Archetyp.nazwaZdolnosci'}}"></summary>
       <prose-mirror toggled name="{{sciezka}}.opis" value="{{opis}}" {{#unless @root.edytowalny}}disabled{{/unless}}>{{{podglad}}}</prose-mirror>
       {{> "systems/tales-of-eleora/templates/item/efekty.hbs"}}
+      {{#with czasowy}}{{> "systems/tales-of-eleora/templates/item/nakladany.hbs"}}{{/with}}
     </details>
     {{/each}}
     {{#if s.drogi.length}}

@@ -15,6 +15,7 @@ import { naCzat } from "../czat/wiadomosci.mjs";
 import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
 import { poziomyTypu, stanPoziomu, maZdolnosc } from "../rules/rozwoj.mjs";
+import { daneNakladania, opisEfektow } from "../walka/efekty-czasowe.mjs";
 import { archetypyPostaci, kosztRozwojuPostaci } from "../postac/rozwoj.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -67,6 +68,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       itemPrzelacz: ArkuszPostaci.#itemPrzelacz,
       poziomNaCzat: ArkuszPostaci.#poziomNaCzat,
       poziomEdytuj: ArkuszPostaci.#poziomEdytuj,
+      efektTury: ArkuszPostaci.#efektTury,
       akcja: ArkuszPostaci.#akcja,
       stan: ArkuszPostaci.#stan,
       celPoziom: ArkuszPostaci.#celPoziom,
@@ -184,6 +186,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     return Object.assign(ctx, {
       panelWalki, panele,
       plemie, stan, archetypy, archetypyKrotko, cele,
+      efektyCzasowe: typ("efekt").map(i => ({ item: i, opis: opisEfektow(i.system.efekty) })),
       zdolnosciLuzem: typ("zdolnosc").filter(i => !i.system.zrodlo),
       rozwoj: kosztRozwojuPostaci(aktor),
       aktor, s, system: s, zrodlo: aktor._source.system, zakladka: this.zakladka, zakladki: ZAKLADKI,
@@ -479,7 +482,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!item) return;
     const opis = await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis ?? "", { relativeTo: item });
     const info = infoPrzedmiotu(item);
-    await naCzat(`<h3>${foundry.utils.escapeHTML(item.name)}</h3>${info ? `<p><em>${foundry.utils.escapeHTML(info)}</em></p>` : ""}${opis}`, { aktor: this.document });
+    await naCzat(`<h3>${foundry.utils.escapeHTML(item.name)}</h3>${info ? `<p><em>${foundry.utils.escapeHTML(info)}</em></p>` : ""}${opis}`,
+      { aktor: this.document, nakladanie: daneNakladania(this.document, item) });
   }
 
   /** Zdolność z poziomu archetypu albo typu na czat. */
@@ -492,7 +496,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!p) return;
     const tytul = foundry.utils.escapeHTML(`${item.name}: ${game.i18n.format("EL.Archetyp.poziomN", { numer })} – ${p.nazwa}`);
     const opis = await foundry.applications.ux.TextEditor.implementation.enrichHTML(p.opis ?? "", { relativeTo: item });
-    await naCzat(`<h3>${tytul}</h3>${opis}`, { aktor: this.document });
+    const zdolnosc = this.document.items.find(i => i.type === "zdolnosc" && i.system.zrodlo === item.id && i.system.poziom === numer);
+    await naCzat(`<h3>${tytul}</h3>${opis}`, { aktor: this.document, nakladanie: daneNakladania(this.document, zdolnosc) });
   }
 
   /**
@@ -505,6 +510,14 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const zdolnosc = items.get(el.dataset.zdolnosc);
     if (zdolnosc) return zdolnosc.sheet.render(true);
     return items.get(el.closest("[data-item-id]").dataset.itemId)?.sheet.pokazPoziom(Number(el.dataset.numer) || null);
+  }
+
+  /** Plus i minus przy efekcie czasowym. Zejście poniżej jednej tury kończy efekt. */
+  static async #efektTury(ev, el) {
+    const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
+    if (!item) return;
+    const tury = item.system.tury + Number(el.dataset.zmiana);
+    return tury > 0 ? item.update({ "system.tury": tury }) : item.delete();
   }
 
   static async #itemPrzelacz(ev, el) {

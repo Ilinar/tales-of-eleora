@@ -5,7 +5,7 @@
 import { SYSTEM_ID, CORE_ID, STANY } from "./config.mjs";
 import { PostacData, BestiaData } from "./data/actor.mjs";
 import {
-  BronData, PancerzData, TarczaData, PrzedmiotData, CechaData, ZdolnoscData, ArchetypData, TypData, PlemieData, StanData, ZaklecieData,
+  BronData, PancerzData, TarczaData, PrzedmiotData, CechaData, ZdolnoscData, EfektData, ArchetypData, TypData, PlemieData, StanData, ZaklecieData,
   RecepturaData, OkrzykData, AkcjaData
 } from "./data/items.mjs";
 import { zarejestrujRozwoj, uzgodnijZdolnosci } from "./postac/rozwoj.mjs";
@@ -19,6 +19,7 @@ import { inicjujSocket } from "./czat/socket.mjs";
 import { zarejestrujKarty, podepnijKarte } from "./czat/karty.mjs";
 import { podepnijRane } from "./czat/rana.mjs";
 import { wczytajPodstawoweAkcje } from "./walka/zdolnosci.mjs";
+import { zarejestrujEfektyCzasowe, podepnijNakladanie } from "./walka/efekty-czasowe.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
 
@@ -30,7 +31,7 @@ Hooks.once("init", () => {
   CONFIG.Item.dataModels = {
     bron: BronData, pancerz: PancerzData, tarcza: TarczaData, przedmiot: PrzedmiotData, cecha: CechaData, zdolnosc: ZdolnoscData,
     archetyp: ArchetypData, typ: TypData, plemie: PlemieData, stan: StanData, zaklecie: ZaklecieData,
-    receptura: RecepturaData, okrzyk: OkrzykData, akcja: AkcjaData
+    receptura: RecepturaData, okrzyk: OkrzykData, akcja: AkcjaData, efekt: EfektData
   };
   CONFIG.Combat.documentClass = EleoraCombat;
   CONFIG.Actor.trackableAttributes = {
@@ -100,11 +101,14 @@ Hooks.once("init", () => {
     `systems/${SYSTEM_ID}/templates/actor/czesci/zdolnosci.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/stany.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/stan.hbs`,
-    `systems/${SYSTEM_ID}/templates/item/efekty.hbs`
+    `systems/${SYSTEM_ID}/templates/actor/czesci/efekty-czasowe.hbs`,
+    `systems/${SYSTEM_ID}/templates/item/efekty.hbs`,
+    `systems/${SYSTEM_ID}/templates/item/nakladany.hbs`
   ]);
 
   zarejestrujKarty();
   zarejestrujRozwoj();
+  zarejestrujEfektyCzasowe();
 
   // API dla makr: game.eleora.testy.testUmiejetnosci(actor, "atletyka") itp.
   game.eleora = { testy, atak };
@@ -135,6 +139,7 @@ function ustawInicjatywe(tryb) {
 
 Hooks.on("renderChatMessageHTML", podepnijKarte);
 Hooks.on("renderChatMessageHTML", podepnijRane);
+Hooks.on("renderChatMessageHTML", podepnijNakladanie);
 
 /**
  * Tabela ran: gdy z umierającej postaci zniknie Krwawienie (zatamowanie, HUD, karta), sprawdza się ranę.
