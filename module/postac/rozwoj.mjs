@@ -78,7 +78,7 @@ function poDodaniu(aktor, item, opcje) {
   switch (item.type) {
     case "plemie": return poPlemieniu(aktor, item, opcje);
     case "stan": return poStanie(aktor, item, opcje);
-    case "typ": return poTypie(aktor, item);
+    case "typ": return poTypie(aktor, item, opcje);
     case "archetyp": return jedenNaAktorze(aktor, item, i => i.type === "archetyp" && i.name === item.name);
   }
 }
@@ -148,11 +148,14 @@ const zapytajOZamiane = (stare, item) => DialogV2.confirm({
   content: `<p>${F("EL.Rozwoj.zastapic", { stare: foundry.utils.escapeHTML(stare.map(i => i.name).join(", ")), nowe: foundry.utils.escapeHTML(item.name) })}</p>`
 });
 
-/** Gdy aktor ma już taki przedmiot: zapytaj, czy zastąpić. Tak → usuń stare; nie → usuń nowy. */
-async function jedenNaAktorze(aktor, item, pasuje) {
+/**
+ * Gdy aktor ma już taki przedmiot: zapytaj, czy zastąpić. Tak → usuń stare; nie → usuń nowy.
+ * `zastap`: gracz już zdecydował (zamiana typu w kreatorze).
+ */
+async function jedenNaAktorze(aktor, item, pasuje, zastap = false) {
   const stare = aktor.items.filter(i => i.id !== item.id && pasuje(i));
   if (!stare.length) return true;
-  if (await zapytajOZamiane(stare, item)) {
+  if (zastap || await zapytajOZamiane(stare, item)) {
     await aktor.deleteEmbeddedDocuments("Item", stare.map(i => i.id));
     return { stare };
   }
@@ -295,8 +298,9 @@ async function znajdzWKompendiach(nazwa, kompendia = KOMPENDIA_EKWIPUNKU) {
   return null;
 }
 
-async function poTypie(aktor, item) {
-  const wynik = await jedenNaAktorze(aktor, item, i => i.type === "typ" && i.system.archetyp === item.system.archetyp);
+async function poTypie(aktor, item, opcje) {
+  const wynik = await jedenNaAktorze(aktor, item, i => i.type === "typ" && i.system.archetyp === item.system.archetyp,
+    opcje?.eleoraZastap);
   if (!wynik) return;
   // Zmiana typu w tym samym archetypie: poziom zostaje (poziom archetypu i typu jest wspólny).
   const stary = wynik.stare?.[0];
@@ -322,21 +326,42 @@ export function archetypyPostaci(aktor) {
 }
 
 /**
+ * Przedmioty do wyboru: z kompendium i z przedmiotów świata, które użytkownik widzi.
+ * @param {string} nazwa    kompendium (bez nazwy pakietu)
+ * @param {string} typ      typ przedmiotu
+ * @param {string[]} pola   potrzebne pola `system`, np. ["koszt"]
+ * @returns {Promise<{uuid: string, nazwa: string, img: string, system: object, swiat?: boolean}[]>}
+ */
+export async function listaWyboru(nazwa, typ, pola = []) {
+  const pack = kompendium(nazwa);
+  const indeks = pack ? await pack.getIndex({ fields: pola.map(p => `system.${p}`) }) : [];
+  return [
+    ...[...indeks].filter(e => e.type === typ).map(e => ({ uuid: e.uuid, nazwa: e.name, img: e.img, system: e.system ?? {} })),
+    ...game.items.filter(i => i.type === typ && i.visible).map(i => ({ uuid: i.uuid, nazwa: i.name, img: i.img, system: i.system, swiat: true }))
+  ];
+}
+
+/** Plemiona albo stany do wyboru: stany od najtańszego, plemiona alfabetycznie. */
+export async function listaPoczatku(typ) {
+  const lista = (await listaWyboru("plemiona", typ, ["koszt"])).map(x => ({ ...x, koszt: x.system.koszt ?? 0 }));
+  return lista.sort((a, b) => (a.koszt - b.koszt) || a.nazwa.localeCompare(b.nazwa, "pl"));
+}
+
+/** Przedmiot wybrany z listy trafia na kartę. Zastępuje poprzedni bez pytania; resztą zajmuje się hook createItem. */
+export async function dodajZListy(aktor, uuid) {
+  const item = uuid ? await fromUuid(uuid) : null;
+  if (item) await aktor.createEmbeddedDocuments("Item", [game.items.fromCompendium(item)], { eleoraZastap: true });
+}
+
+/**
  * Okno z listą plemion albo stanów: z kompendium „Plemiona i Stany” i z przedmiotów świata, które gracz widzi.
  * Wybrany przedmiot trafia na kartę i zastępuje poprzedni; resztą zajmuje się hook createItem.
  * @param {Actor} aktor
  * @param {"plemie"|"stan"} typ
  */
 export async function wybierzZListy(aktor, typ) {
-  const pack = kompendium("plemiona");
-  const indeks = pack ? await pack.getIndex({ fields: ["system.koszt"] }) : [];
-  const lista = [
-    ...[...indeks].filter(e => e.type === typ).map(e => ({ uuid: e.uuid, nazwa: e.name, img: e.img, koszt: e.system?.koszt ?? 0 })),
-    ...game.items.filter(i => i.type === typ && i.visible).map(i => ({ uuid: i.uuid, nazwa: i.name, img: i.img, koszt: i.system.koszt ?? 0, swiat: true }))
-  ];
+  const lista = await listaPoczatku(typ);
   if (!lista.length) return ui.notifications.warn(L("EL.Rozwoj.pustaLista"));
-  // Stany od najtańszego, plemiona alfabetycznie.
-  lista.sort((a, b) => (a.koszt - b.koszt) || a.nazwa.localeCompare(b.nazwa, "pl"));
   const uuid = await DialogV2.prompt({
     window: { title: L(`EL.Rozwoj.wybierz.${typ}`) },
     classes: ["eleora", "eleora-okno-wyboru"],
@@ -353,7 +378,5 @@ export async function wybierzZListy(aktor, typ) {
       }
     }
   });
-  const item = uuid ? await fromUuid(uuid) : null;
-  if (!item) return;
-  await aktor.createEmbeddedDocuments("Item", [game.items.fromCompendium(item)], { eleoraZastap: true });
+  return dodajZListy(aktor, uuid);
 }

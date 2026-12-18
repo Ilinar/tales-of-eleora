@@ -20,6 +20,7 @@ import { zarejestrujKarty, podepnijKarte } from "./czat/karty.mjs";
 import { podepnijRane } from "./czat/rana.mjs";
 import { wczytajPodstawoweAkcje } from "./walka/zdolnosci.mjs";
 import { zarejestrujEfektyCzasowe, podepnijNakladanie } from "./walka/efekty-czasowe.mjs";
+import { TWORZENIE_DOMYSLNE } from "./rules/tworzenie.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
 
@@ -100,6 +101,14 @@ Hooks.once("init", () => {
       });
     }
   });
+  // Tworzenie postaci: wartości dla nowych postaci i BN-ów; na każdej z nich można je potem zmienić w kreatorze.
+  for (const [klucz, wartosc] of Object.entries(TWORZENIE_DOMYSLNE)) {
+    game.settings.register(SYSTEM_ID, klucz, {
+      name: `EL.Ustawienia.${klucz}`, hint: `EL.Ustawienia.${klucz}Opis`,
+      scope: "world", config: true, default: wartosc,
+      type: new foundry.data.fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: wartosc })
+    });
+  }
   game.settings.register(SYSTEM_ID, "stanyNaKoniecTury", {
     name: "EL.Ustawienia.stanyNaKoniecTury", hint: "EL.Ustawienia.stanyNaKoniecTuryOpis",
     scope: "world", config: true, type: Boolean, default: true

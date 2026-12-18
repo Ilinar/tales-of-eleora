@@ -53,13 +53,18 @@ test("koszt postaci: umiejętności startowe, atuty, cechy negatywne z limitem 5
       przedmiot("plemie", "Beregowie", { umiejetnosci: [{ umiejetnosc: "plywanie", poziom: 1 }, { umiejetnosc: "natura", poziom: 1 }] }),
       przedmiot("stan", "Kmieć", { koszt: 0, umiejetnosci: [{ umiejetnosc: "natura", poziom: 2 }] }),
       przedmiot("cecha", "Gruba Skóra", { rodzaj: "pozytywna", koszt: 30 }),
+      przedmiot("cecha", "Tatuaż", { rodzaj: "plemienna", koszt: 10 }),
+      przedmiot("cecha", "Dowódca", { rodzaj: "bojowa", koszt: 30 }),
+      przedmiot("cecha", "Występ", { rodzaj: "uzytkowa", koszt: 5 }),
       przedmiot("cecha", "Schwytanie", { rodzaj: "akcja", koszt: 99 }),
       ...["A", "B", "C"].map(n => przedmiot("cecha", n, { rodzaj: "negatywna", koszt: 20 }))
     ]
   });
   assert.deepEqual(w.grupy[0].pozycje, [{ klucz: "sila", poziom: 3, koszt: 50 }]);
   assert.deepEqual(w.grupy[1].pozycje.map(p => [p.klucz, p.koszt]), [["plywanie", 10], ["blef", 5]]);
-  assert.equal(w.razem, 50 + 15 + 30);
+  const razem = k => w.grupy.find(g => g.klucz === k).razem;
+  assert.deepEqual([razem("cechy"), razem("zdolnosci")], [40, 35]);
+  assert.equal(w.razem, 50 + 15 + 40 + 35);
   assert.equal(w.negatywne, 50);
 });
 

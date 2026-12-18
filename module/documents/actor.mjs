@@ -1,6 +1,7 @@
 /** Dokument aktora: stany z poziomami, pasek Zdrowia, liczniki akcji, obrażenia. */
 import { SYSTEM_ID, STANY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { zastosujObrazenia, rozdzielZatrucie, wylecz } from "../rules/obrazenia.mjs";
+import { USTAWIENIA_TWORZENIA } from "../rules/tworzenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { byloFizyczne, najnizszeZdrowie } from "../rules/rany.mjs";
 import { utworzKarteRany } from "../czat/rana.mjs";
@@ -15,6 +16,7 @@ export class EleoraActor extends Actor {
    */
   async _preCreate(data, options, user) {
     if ((await super._preCreate(data, options, user)) === false) return false;
+    if (this.type !== "bestia") this.#ustawTworzenie(data);
     if (this.type === "postac") {
       if (data.prototypeToken?.actorLink === undefined) this.updateSource({ "prototypeToken.actorLink": true });
       return;
@@ -22,6 +24,16 @@ export class EleoraActor extends Actor {
     const zmiany = {};
     if (data.prototypeToken?.appendNumber === undefined) zmiany["prototypeToken.appendNumber"] = true;
     if (data.prototypeToken?.actorLink === undefined) zmiany["prototypeToken.actorLink"] = false;
+    if (Object.keys(zmiany).length) this.updateSource(zmiany);
+  }
+
+  /** PD na start i limity atutów z ustawień świata. Wartości podane w danych (import, kopia postaci) zostają. */
+  #ustawTworzenie(data) {
+    const zmiany = {};
+    for (const [pole, ustawienie] of Object.entries(USTAWIENIA_TWORZENIA)) {
+      const podane = foundry.utils.getProperty(data, `system.${pole}`) ?? data[`system.${pole}`];
+      if (podane === undefined) zmiany[`system.${pole}`] = game.settings.get(SYSTEM_ID, ustawienie);
+    }
     if (Object.keys(zmiany).length) this.updateSource(zmiany);
   }
 

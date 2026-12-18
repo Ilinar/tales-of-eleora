@@ -6,6 +6,7 @@ import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, AKCJE_
 import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
 import { efektyAtutow } from "../rules/atuty.mjs";
 import { kosztPostaci, MNOZNIK_TYPU } from "../rules/rozwoj.mjs";
+import { TWORZENIE_DOMYSLNE } from "../rules/tworzenie.mjs";
 import { migrujCelowanie } from "../rules/celowanie.mjs";
 
 const f = foundry.data.fields;
@@ -50,8 +51,15 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       opis: new f.SchemaField({ tekst: new f.HTMLField({ required: true, blank: true, initial: "" }) }),
       pd: new f.SchemaField({
         // PD z cech negatywnych i wydane PD liczą się z karty; `rozchody` to ręczne poprawki wydanych PD.
-        start: liczba(200), bonus: liczba(),
+        start: liczba(TWORZENIE_DOMYSLNE.pdStart), bonus: liczba(),
         przychody: wpisyPd(), rozchody: wpisyPd()
+      }),
+      // Limity PD na atuty w kreatorze; nowa postać bierze je (i PD na start) z ustawień świata (documents/actor.mjs).
+      tworzenie: new f.SchemaField({
+        limitCech: liczba(TWORZENIE_DOMYSLNE.limitCech, { min: 0 }),
+        limitZdolnosci: liczba(TWORZENIE_DOMYSLNE.limitZdolnosci, { min: 0 }),
+        limitAtutow: liczba(TWORZENIE_DOMYSLNE.limitAtutow, { min: 0 }),
+        zakonczone: new f.BooleanField({ initial: false })
       }),
 
       zdrowie: new f.SchemaField({

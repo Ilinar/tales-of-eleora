@@ -49,6 +49,15 @@ export function kosztUmiejetnosci(poziom, startowy = 0) {
 /** Cechy negatywne dają przy tworzeniu postaci łącznie najwyżej tyle PD. */
 export const LIMIT_PD_NEGATYWNYCH = 50;
 
+/** Rodzaje cech liczone jako Zdolności; każdy inny (plemienna, pozytywna, nieznany) to Cecha. */
+export const RODZAJE_ZDOLNOSCI = ["uzytkowa", "bojowa"];
+
+/** Grupa PD, do której należy cecha: cechy | zdolnosci | negatywne. */
+export function grupaCechy(rodzaj) {
+  if (rodzaj === "negatywna") return "negatywne";
+  return RODZAJE_ZDOLNOSCI.includes(rodzaj) ? "zdolnosci" : "cechy";
+}
+
 /**
  * Darmowe poziomy umiejętności z plemienia i stanu. Gdy oba dają tę samą umiejętność, liczy się wyższy poziom.
  * @param {Iterable<{type: string, system: object}>} przedmioty
@@ -99,10 +108,12 @@ export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = []
   const archetypy = [...typy.map(t => t.system.archetyp || t.name),
     ...lista.filter(i => i.type === "archetyp" && !typy.some(t => t.system.archetyp === i.name)).map(a => a.name)];
   const cechy = lista.filter(i => i.type === "cecha" && i.system.rodzaj !== "akcja");
+  const atuty = grupa => cechy.filter(i => grupaCechy(i.system.rodzaj) === grupa).map(i => ({ nazwa: i.name, koszt: i.system.koszt }));
   const pozycje = {
     atrybuty: Object.entries(atrybuty).map(([klucz, a]) => ({ klucz, poziom: a.wartosc, koszt: kosztAtrybutu(klucz, a.wartosc) })),
     umiejetnosci: Object.entries(umiejetnosci).map(([klucz, u]) => ({ klucz, poziom: u.poziom, koszt: kosztUmiejetnosci(u.poziom, startowe[klucz]) })),
-    atuty: cechy.filter(i => i.system.rodzaj !== "negatywna").map(i => ({ nazwa: i.name, koszt: i.system.koszt })),
+    cechy: atuty("cechy"),
+    zdolnosci: atuty("zdolnosci"),
     archetypy: archetypy.map((nazwa, i) => ({ nazwa, koszt: kosztArchetypu(i) })),
     typy: typy.map(t => ({ nazwa: t.name, poziom: t.system.poziom, koszt: kosztTypu(t.system.poziom, mnoznik) })),
     stan: lista.filter(i => i.type === "stan").map(i => ({ nazwa: i.name, koszt: i.system.koszt }))

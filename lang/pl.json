@@ -735,7 +735,7 @@
       "poprawki": "Ręczne poprawki",
       "poprawkiOpis": "Liczba ujemna zmniejsza wydane PD (np. trening z mistrzem −20), dodatnia je zwiększa.",
       "grupa": {
-        "atrybuty": "Atrybuty", "umiejetnosci": "Umiejętności", "atuty": "Atuty i cechy", "archetypy": "Archetypy",
+        "atrybuty": "Atrybuty", "umiejetnosci": "Umiejętności", "cechy": "Cechy", "zdolnosci": "Zdolności", "archetypy": "Archetypy",
         "typy": "Poziomy typów", "stan": "Stan"
       },
       "zaCo": "Za co (np. sesja, zadanie)",
@@ -847,6 +847,14 @@
       "kosztPoziomuTypuOpis": "Ile PD kosztuje kolejny poziom typu: 10 × nowy poziom (podręcznik) albo 5 × nowy poziom (wariant opcjonalny).",
       "kosztTypu10": "10 × nowy poziom (podręcznik)",
       "kosztTypu5": "5 × nowy poziom (wariant)",
+      "pdStart": "Tworzenie postaci: PD na start",
+      "pdStartOpis": "Tyle PD dostaje każda nowa postać (podręcznik: 200). Postaci, które już są, to nie zmienia. W kreatorze można wpisać inną liczbę dla jednej postaci.",
+      "limitCech": "Tworzenie postaci: limit PD na Cechy",
+      "limitCechOpis": "Cechy plemienne i pozytywne. Dotyczy nowych postaci, a w kreatorze można go zmienić dla jednej z nich. Po przekroczeniu kreator ostrzega, ale nie blokuje.",
+      "limitZdolnosci": "Tworzenie postaci: limit PD na Zdolności",
+      "limitZdolnosciOpis": "Zdolności użytkowe i bojowe. Działa tak samo jak limit Cech.",
+      "limitAtutow": "Tworzenie postaci: wspólny limit PD na Cechy i Zdolności",
+      "limitAtutowOpis": "Cechy i Zdolności razem (podręcznik: 50). Działa tak samo jak limit Cech.",
       "tabelaRan": "Tabela ran",
       "tabelaRanOpis": "Włączone: postać, która spada do 0 Zdrowia od obrażeń Fizycznych, krwawi aż do zatamowania albo uleczenia, a potem sprawdza się tabelę ran. Wyłączone (wariant dla początkujących): taka postać od razu ginie."
     }
