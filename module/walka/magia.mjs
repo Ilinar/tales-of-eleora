@@ -74,7 +74,7 @@ export async function rzutZaklecia(aktor, item, { szybki = false } = {}) {
 
 /**
  * Okrzyk (karta Roll20: sekcja Okrzyki). Test atrybutu z umiejętnością, sukcesy automatyczne doliczane do wyniku,
- * karta pokazuje „Efekt ×N” = ⌊sukcesy / wymagane⌋. Okrzyk „przeciw Hartowi” z zaznaczonym celem idzie jako test
+ * karta pokazuje „Zaliczenia: N” = ⌊sukcesy / wymagane⌋. Okrzyk „przeciw Hartowi” z zaznaczonym celem idzie jako test
  * sporny, a cel odpowiada Hartem. Zużywa Akcję.
  */
 export async function rzutOkrzyku(aktor, item, { szybki = false } = {}) {

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ATRYBUTY } from "../module/config.mjs";
 import { zrodlaTestu, zrodlaZeStanow, sumaPuli, zakresyTestu } from "../module/rules/pule.mjs";
-import { ocenTest, policzSukcesy } from "../module/rules/wynik.mjs";
+import { ocenTest, policzSukcesy, odmianaSukcesow } from "../module/rules/wynik.mjs";
 import { rozstrzygnijAtak, progObrony, rozstrzygnijSpor, sasiedniePola, zaskoczonyWObronie } from "../module/rules/starcie.mjs";
 import { policzObrazenia, penetracjaBroni, zastosujObrazenia, rozdzielZatrucie, stanyZBroni, wylecz } from "../module/rules/obrazenia.mjs";
 import { policzPochodne, policzPochodneBestii } from "../module/rules/pochodne.mjs";
@@ -45,6 +45,11 @@ test("stany: Zmęczenie × poziom, Osłabienie jednym znacznikiem, zakresy", () 
   const w = Object.fromEntries(z.map(x => [x.stan, x.wartosc]));
   assert.deepEqual(w, { zmeczenie: -2, oslabienie: -2, powalenie: -2 });
   assert.ok(zakresyTestu("psychiczny", "percepcja").includes("percepcja"));
+});
+
+test("odmiana słowa „sukces” po liczbie", () => {
+  const formy = [0, 1, 2, 4, 5, 12, 22].map(odmianaSukcesow);
+  assert.deepEqual(formy, ["many", "one", "few", "few", "many", "many", "few"]);
 });
 
 test("wynik: sukces od 4, Przebicie ponad Trudność, krytyki", () => {

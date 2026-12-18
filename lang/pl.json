@@ -90,7 +90,8 @@
     },
 
     "Karta": {
-      "sukcesy": "sukcesów",
+      "sukcesy": "Sukcesy",
+      "sukces": { "one": "sukces", "few": "sukcesy", "many": "sukcesów", "other": "sukcesu" },
       "zdany": "Zdany",
       "oblany": "Nieudany",
       "krytycznaPorazka": "Krytyczna porażka",
@@ -99,7 +100,7 @@
       "warunki": "Warunki",
       "bezRzutu": "bez rzutu",
       "progObrony": "próg Obrony",
-      "heroizmUzyty": "Kości Heroizmu: {ile} (+{sukcesy} sukcesów)",
+      "heroizmUzyty": "Kości Heroizmu: {ile} (+{sukcesy} {slowo})",
       "koscHeroizmu": "Kość Heroizmu",
       "heroizmOpis": "Wydaj Kość Heroizmu: dodaje sukcesy równe Woli.",
       "zuzyteStany": "Zużyte znaczniki",
@@ -470,18 +471,17 @@
     "Okrzyk": {
       "lista": "Okrzyki",
       "nowy": "Nowy okrzyk",
-      "rzut": "Okrzyk: test, efekt co N sukcesów. Przeciw Hartowi z zaznaczonym celem: test sporny. Shift: bez okna.",
+      "rzut": "Okrzyk: test. Karta w czacie pokazuje Zaliczenia, czyli ile razy działa efekt. Przeciw Hartowi z zaznaczonym celem: test sporny. Shift: bez okna.",
       "brak": "Brak okrzyków. Przeciągnij okrzyk z kompendium „Okrzyki” albo utwórz własny przyciskiem +.",
       "umiejetnosc": "Umiejętność",
       "wymagane": "Wymagane sukcesy",
-      "wymaganeOpis": "Efekt liczy się za każde tyle sukcesów (0: bez liczenia).",
+      "wymaganeOpis": "Każde tyle sukcesów to jedno Zaliczenie, czyli jeden efekt okrzyku (0: bez liczenia).",
       "auto": "Sukcesy automatyczne",
       "przeciw": "Test",
       "przeciwOpis": "Przeciw Hartowi: z zaznaczonym celem okrzyk jest testem spornym, cel odpowiada Hartem.",
       "zwykly": "Zwykły test",
       "przeciwHart": "przeciw Hartowi",
-      "efekt": "Efekt ×{ile}",
-      "co": "sukcesy na efekt: {n}"
+      "zaliczenia": "Zaliczenia"
     },
     "Bieg": {
       "nazwa": "Bieg",

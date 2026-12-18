@@ -34,7 +34,7 @@ function infoPrzedmiotu(item) {
       `${L("EL.Zaklecie.poziom")} ${s.poziom}`, `${L("EL.Zatrucie.nazwa")} ${s.zatrucie}`,
       `${L("EL.Przedmiot.ilosc")} ${s.ilosc}`, s.cena].filter(Boolean).join(" · ");
     case "okrzyk": return [L(UMIEJETNOSCI[s.umiejetnosc]?.etykieta ?? ATRYBUTY[s.atrybut]?.etykieta ?? ""),
-      game.i18n.format("EL.Okrzyk.co", { n: s.wymagane }), s.przeciw === "hart" ? L("EL.Okrzyk.przeciwHart") : ""].filter(Boolean).join(" · ");
+      s.wymagane > 0 ? `${L("EL.Okrzyk.wymagane")}: ${s.wymagane}` : "", s.przeciw === "hart" ? L("EL.Okrzyk.przeciwHart") : ""].filter(Boolean).join(" · ");
     case "zaklecie": return [s.typMagii, `${L("EL.Zaklecie.poziom")} ${s.poziom}`, `${L("EL.Test.trudnosc")} ${s.trudnosc}`].filter(Boolean).join(" · ");
     default: return "";
   }

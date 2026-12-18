@@ -2,6 +2,11 @@
 
 export const PROG_SUKCESU = 4;
 
+const REGULY_LICZBY = new Intl.PluralRules("pl");
+
+/** Forma słowa „sukces” po liczbie: one (1 sukces), few (3 sukcesy), many (5 sukcesów). Klucz EL.Karta.sukces.<forma>. */
+export const odmianaSukcesow = ile => REGULY_LICZBY.select(Math.abs(ile));
+
 export function policzSukcesy(wyniki, prog = PROG_SUKCESU) {
   return wyniki.filter(w => w >= prog).length;
 }

@@ -17,7 +17,7 @@
     {{#if trybProg}}
       <span class="liczba">{{ocena.sukcesy}}</span> <span>{{localize "EL.Karta.progObrony"}}</span>
     {{else}}
-      <span class="liczba">{{ocena.sukcesy}}</span> <span>{{localize "EL.Karta.sukcesy"}}</span>
+      <span class="liczba">{{ocena.sukcesy}}</span> <span>{{sukcesySlowo}}</span>
       {{#if pokazTrudnosc}}
         <span class="trudnosc">/ {{localize "EL.Test.trudnosc"}} {{ocena.trudnosc}}</span>
         {{#if ocena.zdany}}<span class="znacznik zdany">{{localize "EL.Karta.zdany"}}</span>{{else}}<span class="znacznik oblany">{{localize "EL.Karta.oblany"}}</span>{{/if}}
@@ -34,10 +34,13 @@
       {{#if krytyczna}}<div class="kryt porazka">{{localize "EL.Wsparcie.krytyczna" nazwa=nazwa}}</div>{{/if}}
     </div>
     {{/each}}
-    {{#if karta.heroizm}}<div class="dodatkowe">{{localize "EL.Karta.heroizmUzyty" ile=karta.heroizm sukcesy=karta.dodatkowe}}</div>{{/if}}
+    {{#if karta.heroizm}}<div class="dodatkowe">{{localize "EL.Karta.heroizmUzyty" ile=karta.heroizm sukcesy=karta.dodatkowe slowo=heroizmSlowo}}</div>{{/if}}
   </div>
 
-  {{#if karta.okrzyk}}<p class="okrzyk-info"><strong>{{localize "EL.Okrzyk.efekt" ile=efektOkrzyku}}</strong> ({{localize "EL.Okrzyk.co" n=karta.okrzyk.wymagane}}){{#if karta.okrzyk.auto}} · {{localize "EL.Okrzyk.auto"}}: {{karta.okrzyk.auto}}{{/if}}</p>{{/if}}
+  {{#if karta.okrzyk}}
+  {{#if (ne zaliczenia undefined)}}<p class="okrzyk-info"><strong>{{localize "EL.Okrzyk.zaliczenia"}}: {{zaliczenia}}</strong></p>{{/if}}
+  {{#if karta.okrzyk.auto}}<p class="okrzyk-info">{{localize "EL.Okrzyk.auto"}}: {{karta.okrzyk.auto}}</p>{{/if}}
+  {{/if}}
   {{#if karta.zaklecie}}<p class="zaklecie-info">{{localize "EL.Zaklecie.wzmocnienia"}}: {{karta.zaklecie.wzmocnienia}}{{#if karta.zaklecie.gesty}} · {{localize "EL.Magia.gestyReakcja"}}{{/if}}{{#if karta.zaklecie.zachowaj}} · {{localize "EL.Magia.zachowaj"}}{{/if}}</p>{{/if}}
   {{#if karta.warunki.length}}<p class="warunki-karty"><strong>{{localize "EL.Karta.warunki"}}:</strong> {{#each karta.warunki}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</p>{{/if}}
   {{#if karta.opis}}<div class="opis-karty">{{{karta.opis}}}</div>{{/if}}

@@ -4,7 +4,7 @@
  * wiadomości albo, przez socket, aktywny MG.
  */
 import { SYSTEM_ID, CZESCI_CIALA } from "../config.mjs";
-import { ocenTest } from "../rules/wynik.mjs";
+import { ocenTest, odmianaSukcesow } from "../rules/wynik.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni } from "../rules/obrazenia.mjs";
@@ -74,11 +74,14 @@ export function typAtaku(karta) {
 
 /* ---------- Render ---------- */
 
+const slowoSukces = ile => game.i18n.localize(`EL.Karta.sukces.${odmianaSukcesow(ile)}`);
+
 function kontekst(karta) {
   const ocena = ocenKarte(karta);
   const prog = karta.prog ?? 4;
   const ctx = {
     karta, ocena,
+    sukcesySlowo: slowoSukces(ocena.sukcesy), heroizmSlowo: slowoSukces(karta.dodatkowe ?? 0),
     kosci: karta.wyniki.map(w => ({ w, sukces: w >= prog })),
     wsparcie: (karta.wsparcie ?? []).map(w => ({ ...w, kosci: w.wyniki.map(x => ({ w: x, sukces: x >= prog })) })),
     moznaWesprzec: moznaWesprzec(karta),
@@ -86,7 +89,7 @@ function kontekst(karta) {
     rodzajObrona: karta.rodzaj === "obrona",
     trybProg: karta.trybProg
   };
-  if (karta.okrzyk) ctx.efektOkrzyku = efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane);
+  if (karta.okrzyk?.wymagane > 0) ctx.zaliczenia = efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane);
   if (karta.spor) {
     ctx.spor = {
       ...karta.spor,
