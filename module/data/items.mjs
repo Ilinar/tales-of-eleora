@@ -10,15 +10,13 @@ const tekst = (initial = "") => new f.StringField({ required: true, blank: true,
 const html = () => new f.HTMLField({ required: true, blank: true, initial: "" });
 
 /**
- * Efekty (punkty zaczepienia, rules/atuty.mjs, config.EFEKTY_ATUTOW): wspólne dla atutu, archetypu, typu i plemienia.
- * `atrybut`: nowy atrybut przy „zamiana”; `atak`: rodzaj ataku przy „bron” (config.WARUNKI_ATAKU, „” = każdy);
- * `odPoziomu`: od którego poziomu działa efekt archetypu albo typu (0 = od początku).
+ * Efekty (punkty zaczepienia, rules/atuty.mjs, config.EFEKTY_ATUTOW): wspólne dla atutu, zdolności i plemienia.
+ * `atrybut`: nowy atrybut przy „zamiana”; `atak`: rodzaj ataku przy „bron” (config.WARUNKI_ATAKU, „” = każdy).
  */
 const efekty = () => new f.ArrayField(new f.SchemaField({
   rodzaj: tekst("pula"), cel: tekst("atak"), wartosc: liczba(1),
   naPoziom: tekst(), typ: tekst(), zawsze: new f.BooleanField({ initial: true }),
-  nazwa: tekst(), opis: tekst(), atrybut: tekst(), atak: tekst(),
-  odPoziomu: liczba(0, { min: 0, max: 10 })
+  nazwa: tekst(), opis: tekst(), atrybut: tekst(), atak: tekst()
 }));
 
 /** Wspólne pola ekwipunku. */
@@ -156,18 +154,33 @@ export class AkcjaData extends foundry.abstract.TypeDataModel {
   }
 }
 
-/** Poziom archetypu albo typu: nazwa zdolności i jej opis (HTML). */
-const poziomy = () => new f.ArrayField(new f.SchemaField({ nazwa: tekst(), opis: tekst() }), {
-  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "" }))
+/**
+ * Zdolność z archetypu albo typu jako osobny przedmiot. `zrodlo` to id archetypu albo typu na tej samej postaci,
+ * a `poziom` to numer jego poziomu; obu pilnuje postac/rozwoj.mjs. Puste `zrodlo`: zdolność dodana osobno.
+ */
+export class ZdolnoscData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(),
+      zrodlo: tekst(), poziom: liczba(0, { min: 0, max: 10 })
+    };
+  }
+}
+
+/** Zdolność wpisana w poziom archetypu, typu albo drogi: nazwa, opis (HTML) i efekty. */
+const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty() });
+
+const poziomy = () => new f.ArrayField(new f.SchemaField(zdolnosc()), {
+  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [] }))
 });
 
 /**
- * Archetyp (Alchemik, Mag…): 10 poziomów. Poziom na aktorze bierze się z typu tego archetypu.
- * `efekty` z `odPoziomu` działają od osiągniętego poziomu (rules/atuty.mjs → efektyZPoziomow).
+ * Archetyp (Alchemik, Mag…): 10 poziomów, w każdym zdolność. Poziom na aktorze bierze się z typu tego archetypu.
+ * Archetyp i typ same nic nie liczą: zdolność z osiągniętego poziomu wpada na kartę jako osobny przedmiot.
  */
 export class ArchetypData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
-    return { opis: html(), wymagania: tekst(), poziomy: poziomy(), efekty: efekty() };
+    return { opis: html(), wymagania: tekst(), poziomy: poziomy() };
   }
 }
 
@@ -181,11 +194,10 @@ export class TypData extends foundry.abstract.TypeDataModel {
       opis: html(), archetyp: tekst(), wymagania: tekst(),
       poziom: liczba(1, { min: 1, max: 10 }),
       poziomy: poziomy(),
-      efekty: efekty(),
       droga: tekst(),
       drogi: new f.ArrayField(new f.SchemaField({
         nazwa: tekst(), opis: tekst(),
-        poziomy: new f.ArrayField(new f.SchemaField({ poziom: liczba(1, { min: 1, max: 10 }), nazwa: tekst(), opis: tekst() }))
+        poziomy: new f.ArrayField(new f.SchemaField({ poziom: liczba(1, { min: 1, max: 10 }), ...zdolnosc() }))
       }))
     };
   }
@@ -193,7 +205,7 @@ export class TypData extends foundry.abstract.TypeDataModel {
 
 /**
  * Plemię: języki, umiejętności startowe i premie do zaznaczenia w oknie testu. Cechy plemienne są w opisie,
- * a ich działanie w `efekty` (bez poziomów).
+ * a ich działanie w `efekty`.
  */
 export class PlemieData extends foundry.abstract.TypeDataModel {
   static defineSchema() {

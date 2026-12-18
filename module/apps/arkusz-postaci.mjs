@@ -14,7 +14,7 @@ import { poPrzeladowaniu } from "../rules/bron.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
-import { poziomyTypu, stanPoziomu } from "../rules/rozwoj.mjs";
+import { poziomyTypu, stanPoziomu, maZdolnosc } from "../rules/rozwoj.mjs";
 import { archetypyPostaci, kosztRozwojuPostaci } from "../postac/rozwoj.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -66,6 +66,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       itemPostuj: ArkuszPostaci.#itemPostuj,
       itemPrzelacz: ArkuszPostaci.#itemPrzelacz,
       poziomNaCzat: ArkuszPostaci.#poziomNaCzat,
+      poziomEdytuj: ArkuszPostaci.#poziomEdytuj,
       akcja: ArkuszPostaci.#akcja,
       stan: ArkuszPostaci.#stan,
       celPoziom: ArkuszPostaci.#celPoziom,
@@ -183,6 +184,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     return Object.assign(ctx, {
       panelWalki, panele,
       plemie, stan, archetypy, archetypyKrotko, cele,
+      zdolnosciLuzem: typ("zdolnosc").filter(i => !i.system.zrodlo),
       rozwoj: kosztRozwojuPostaci(aktor),
       aktor, s, system: s, zrodlo: aktor._source.system, zakladka: this.zakladka, zakladki: ZAKLADKI,
       bn: aktor.type === "bn",
@@ -257,12 +259,13 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** Blok zakładki Archetyp: kolumny poziomów archetypu i typu z oznaczeniem osiągniętych. */
   #blokArchetypu({ typ, archetyp, poziom }) {
     const id = typ?.id ?? archetyp.id;
-    const kolumna = (lista, item) => lista.map((p, i) => ({
-      numer: p.numer ?? i + 1, nazwa: p.nazwa, opis: p.opis, droga: p.droga,
-      stan: stanPoziomu(p.numer ?? i + 1, poziom), itemId: item?.id
-    })).filter(p => p.nazwa || p.opis);
-    const kolA = archetyp ? kolumna(archetyp.system.poziomy, archetyp) : [];
-    const kolT = typ ? kolumna(poziomyTypu(typ.system), typ) : [];
+    // Osiągnięty poziom ma na karcie osobny przedmiot „zdolnosc”; dalsze są tylko wpisem w archetypie albo typie.
+    const kolumna = item => poziomyTypu(item.system).filter(maZdolnosc).map(p => ({
+      numer: p.numer, nazwa: p.nazwa, opis: foundry.utils.cleanHTML(p.opis), stan: stanPoziomu(p.numer, poziom), itemId: item.id,
+      zdolnosc: this.document.items.find(i => i.type === "zdolnosc" && i.system.zrodlo === item.id && i.system.poziom === p.numer) ?? null
+    }));
+    const kolA = archetyp ? kolumna(archetyp) : [];
+    const kolT = typ ? kolumna(typ) : [];
     const dalsze = k => k.filter(p => p.stan === "dalszy");
     return {
       id, typ, archetyp, poziom,
@@ -433,15 +436,25 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #itemUtworz(ev, el) {
-    const { typ, rodzaj, miejsce, typMagii } = el.dataset;
+    const { typ, rodzaj, miejsce, typMagii, archetyp, typId } = el.dataset;
     const system = {};
     if (rodzaj) system.rodzaj = rodzaj;
     if (miejsce) system.miejsce = miejsce;
     if (typMagii) system.typMagii = typMagii;
+    if (typ === "typ") system.archetyp = archetyp;
+    let name = game.i18n.localize(`TYPES.Item.${typ}`);
+    if (typ === "archetyp") {
+      // Nazwa łączy archetyp z typem, więc nie może się powtarzać. Archetyp brakujący typowi bierze nazwę z typu.
+      const podstawa = archetyp || game.i18n.localize("EL.Archetyp.nowyArchetyp");
+      const zajete = this.document.items.filter(i => i.type === "archetyp").map(i => i.name);
+      name = podstawa;
+      for (let n = 2; zajete.includes(name); n++) name = `${podstawa} ${n}`;
+    } else if (typ === "typ") name = game.i18n.localize("EL.Archetyp.nowyTyp");
     const [item] = await this.document.createEmbeddedDocuments("Item", [{
-      name: game.i18n.localize(`TYPES.Item.${typ}`), type: typ, system,
+      name, type: typ, system,
       ...(IKONY_PRZEDMIOTOW[typ] ? { img: IKONY_PRZEDMIOTOW[typ] } : {})
     }]);
+    if (typId && item) await this.document.items.get(typId)?.update({ "system.archetyp": item.name });
     item?.sheet.render(true);
   }
 
@@ -454,7 +467,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!item) return;
     const ok = await foundry.applications.api.DialogV2.confirm({
       window: { title: game.i18n.localize("EL.Usun") },
-      content: `<p>${game.i18n.format("EL.UsunPytanie", { nazwa: item.name })}</p>`
+      content: `<p>${game.i18n.format("EL.UsunPytanie", { nazwa: foundry.utils.escapeHTML(item.name) })}</p>`
+        + (["archetyp", "typ"].includes(item.type) ? `<p class="wskazowka">${game.i18n.localize("EL.Archetyp.usunZdolnosci")}</p>` : "")
     });
     if (ok) await item.delete();
   }
@@ -470,17 +484,31 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   /** Zdolność z poziomu archetypu albo typu na czat. */
   static async #poziomNaCzat(ev, el) {
+    ev.preventDefault(); // klik w ikonę nie rozwija opisu
     const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
     if (!item) return;
     const numer = Number(el.dataset.numer);
-    const p = item.type === "typ" ? poziomyTypu(item.system)[numer - 1] : item.system.poziomy[numer - 1];
+    const p = poziomyTypu(item.system)[numer - 1];
     if (!p) return;
     const tytul = foundry.utils.escapeHTML(`${item.name}: ${game.i18n.format("EL.Archetyp.poziomN", { numer })} – ${p.nazwa}`);
     const opis = await foundry.applications.ux.TextEditor.implementation.enrichHTML(p.opis ?? "", { relativeTo: item });
     await naCzat(`<h3>${tytul}</h3>${opis}`, { aktor: this.document });
   }
 
+  /**
+   * Ołówek przy poziomie: osiągnięty otwiera zdolność z karty, dalszy otwiera arkusz archetypu albo typu na tym poziomie.
+   * Bez numeru („+” nad kolumną): pierwszy pusty poziom.
+   */
+  static #poziomEdytuj(ev, el) {
+    ev.preventDefault();
+    const items = this.document.items;
+    const zdolnosc = items.get(el.dataset.zdolnosc);
+    if (zdolnosc) return zdolnosc.sheet.render(true);
+    return items.get(el.closest("[data-item-id]").dataset.itemId)?.sheet.pokazPoziom(Number(el.dataset.numer) || null);
+  }
+
   static async #itemPrzelacz(ev, el) {
+    ev.preventDefault();
     const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
     const pole = el.dataset.pole;
     if (item) await item.update({ [`system.${pole}`]: !foundry.utils.getProperty(item.system, pole) });

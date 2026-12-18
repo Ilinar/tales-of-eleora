@@ -3,6 +3,7 @@
  * (np. postać dostaje obrażenia), Foundry zamyka edytor i gubi niezapisany tekst. Te dwie funkcje, wołane
  * z _preSyncPartState i _syncPartState arkusza, przenoszą tekst do nowego edytora i otwierają go ponownie.
  */
+import { zmianaPola } from "../rules/sciezki.mjs";
 
 /** Przed podmianą HTML: zapamiętaj tekst otwartych edytorów. */
 export function zapamietajEdytory(poprzedni, stan) {
@@ -16,7 +17,7 @@ export function przywrocEdytory(arkusz, nowy, stan) {
     const el = nowy.querySelector(`prose-mirror[name="${nazwa}"]`);
     if (!el) continue;
     const dokument = arkusz.document;
-    if (foundry.utils.getProperty(dokument._source, nazwa) !== tekst) dokument.update({ [nazwa]: tekst }, { render: false });
+    if (foundry.utils.getProperty(dokument._source, nazwa) !== tekst) dokument.update(zmianaPola(dokument._source, nazwa, tekst), { render: false });
     el._setValue(tekst);
     el.open = true;
     // Tekst jest już zapisany, więc samo zamknięcie edytora nie odświeży arkusza, a podgląd pochodzi sprzed zmian.

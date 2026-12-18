@@ -78,26 +78,15 @@
       <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
       <label><input type="checkbox" name="system.aktywna" {{checked s.aktywna}}> {{localize "EL.Atut.aktywna"}}</label>
     </div>
-    <h4>{{localize "EL.Atut.efekty"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.efekty" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
-    <p class="wskazowka">{{localize "EL.Atut.efektyWskazowka"}}</p>
-    {{#each efekty}}
-    <div class="efekt-atutu">
-      <div class="wpis">
-        <select name="system.efekty.{{@index}}.rodzaj">{{selectOptions @root.opcjeEfektow selected=rodzaj}}</select>
-        {{#if opcjeCelu}}<select name="system.efekty.{{@index}}.cel">{{selectOptions opcjeCelu selected=cel}}</select>{{/if}}
-        {{#if reakcja}}<input type="text" name="system.efekty.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Atut.nazwaReakcji'}}">{{/if}}
-        {{#if maWartosc}}<input type="number" name="system.efekty.{{@index}}.wartosc" value="{{wartosc}}" data-tooltip="EL.Atut.wartosc">{{/if}}
-        {{#if maTyp}}<select name="system.efekty.{{@index}}.typ">{{selectOptions @root.opcjeTypowZBrakiem selected=typ}}</select>{{/if}}
-        {{#if maAtrybut}}<select name="system.efekty.{{@index}}.atrybut" data-tooltip="EL.Atut.atrybutZamiany">{{selectOptions @root.opcjeAtrybutowZBrakiem selected=atrybut}}</select>{{/if}}
-        {{#if maAtak}}<select name="system.efekty.{{@index}}.atak" data-tooltip="EL.Atut.atakOpis">{{selectOptions @root.opcjeAtakuEfektu selected=atak}}</select>{{/if}}
-        {{#if maNaPoziom}}<label data-tooltip="EL.Atut.naPoziomOpis">× <select name="system.efekty.{{@index}}.naPoziom">{{selectOptions @root.opcjeAtrybutowZBrakiem selected=naPoziom}}</select></label>{{/if}}
-        {{#if maZawsze}}<label data-tooltip="EL.Atut.zawszeOpis"><input type="checkbox" name="system.efekty.{{@index}}.zawsze" {{checked zawsze}}> {{localize "EL.Atut.zawsze"}}</label>{{/if}}
-        <a data-action="usunWpis" data-sciezka="system.efekty" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
-      </div>
-      {{#if reakcja}}<textarea name="system.efekty.{{@index}}.opis" rows="2" placeholder="{{localize 'EL.Atut.opisReakcji'}}">{{opis}}</textarea>{{/if}}
-    </div>
-    {{/each}}
     {{/if}}
+
+    {{#if typ_zdolnosc}}
+    {{#if zrodloZdolnosci}}<p class="wskazowka">{{localize "EL.Archetyp.zdolnoscZ" zrodlo=zrodloZdolnosci numer=s.poziom}}</p>{{/if}}
+    <div class="siatka-pol">
+      <label><input type="checkbox" name="system.aktywna" {{checked s.aktywna}}> {{localize "EL.Archetyp.zdolnoscDziala"}}</label>
+    </div>
+    {{/if}}
+    {{#if maEfekty}}{{> "systems/tales-of-eleora/templates/item/efekty.hbs" sciezka="system"}}{{/if}}
 
     {{#if typ_zaklecie}}
     <div class="siatka-pol">
@@ -145,7 +134,8 @@
 
     {{#if typ_typ}}
     <div class="siatka-pol">
-      <label>{{localize "EL.Archetyp.archetyp"}} <input type="text" name="system.archetyp" value="{{s.archetyp}}"></label>
+      <label>{{localize "EL.Archetyp.archetyp"}} {{#if opcjeArchetypow}}<select name="system.archetyp">{{selectOptions opcjeArchetypow selected=s.archetyp}}</select>
+        {{else}}<input type="text" name="system.archetyp" value="{{s.archetyp}}">{{/if}}</label>
       <label>{{localize "EL.Arkusz.poziom"}} <input type="number" name="system.poziom" value="{{s.poziom}}" min="1" max="10"></label>
       {{#if opcjeDrog}}<label>{{localize "EL.Archetyp.droga"}} <select name="system.droga">{{selectOptions opcjeDrog selected=s.droga}}</select></label>{{/if}}
       <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
@@ -156,9 +146,10 @@
     <h4>{{localize "EL.Archetyp.poziomy"}}</h4>
     <p class="wskazowka">{{localize "EL.Archetyp.poziomyWskazowka"}}</p>
     {{#each poziomyEdycja}}
-    <details class="poziom-edycja">
-      <summary><span class="numer">{{numer}}</span> <input type="text" name="system.poziomy.{{@index}}.nazwa" value="{{nazwa}}"></summary>
-      <textarea name="system.poziomy.{{@index}}.opis" rows="5">{{opis}}</textarea>
+    <details class="poziom-edycja" data-id="poziom-{{numer}}">
+      <summary><span class="numer">{{numer}}</span> <input type="text" name="{{sciezka}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Archetyp.nazwaZdolnosci'}}"></summary>
+      <prose-mirror toggled name="{{sciezka}}.opis" value="{{opis}}" {{#unless @root.edytowalny}}disabled{{/unless}}>{{{podglad}}}</prose-mirror>
+      {{> "systems/tales-of-eleora/templates/item/efekty.hbs"}}
     </details>
     {{/each}}
     {{#if s.drogi.length}}

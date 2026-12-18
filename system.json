@@ -26,6 +26,7 @@
       "cecha": { "htmlFields": ["opis"] },
       "archetyp": { "htmlFields": ["opis"] },
       "typ": { "htmlFields": ["opis"] },
+      "zdolnosc": { "htmlFields": ["opis"] },
       "plemie": { "htmlFields": ["opis"] },
       "stan": { "htmlFields": ["opis"] },
       "zaklecie": { "htmlFields": ["opis"] },

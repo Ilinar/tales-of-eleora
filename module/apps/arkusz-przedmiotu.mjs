@@ -1,10 +1,12 @@
-/** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
+/** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
+import { maZdolnosc } from "../rules/rozwoj.mjs";
+import { scal, zmianaPola } from "../rules/sciezki.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -46,6 +48,25 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
 
   static PARTS = { arkusz: { template: `systems/${SYSTEM_ID}/templates/item/przedmiot.hbs`, scrollable: [".tresc"] } };
 
+  /** Rozwinięte poziomy (<details data-id>) zachowane między odświeżeniami. */
+  #otwarte = new Set();
+
+  /** Otwórz arkusz archetypu albo typu na podanym poziomie (bez numeru: na pierwszym pustym). */
+  async pokazPoziom(numer = null) {
+    const n = numer ?? this.document.system.poziomy.findIndex(p => !maZdolnosc(p)) + 1;
+    if (n) this.#otwarte.add(`poziom-${n}`);
+    await this.render({ force: true });
+    this.element.querySelector(`details[data-id="poziom-${n}"]`)?.scrollIntoView({ block: "center" });
+  }
+
+  /** Archetypy postaci do wyboru w typie: typ wskazuje archetyp nazwą, więc lista chroni przed literówką. */
+  #opcjeArchetypow() {
+    const item = this.document;
+    if (item.type !== "typ" || !item.actor) return null;
+    const nazwy = item.actor.items.filter(i => i.type === "archetyp").map(i => i.name);
+    return Object.fromEntries([...new Set([item.system.archetyp, ...nazwy])].map(n => [n, n || game.i18n.localize("EL.Brak")]));
+  }
+
   async _prepareContext(options) {
     const ctx = await super._prepareContext(options);
     const item = this.document;
@@ -64,7 +85,10 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeEfektow: Object.fromEntries(Object.keys(EFEKTY_ATUTOW).map(k => [k, game.i18n.localize(`EL.Atut.rodzaj.${k}`)])),
       opcjeAtakuEfektu: Object.fromEntries(["", ...WARUNKI_ATAKU].map(k => [k, game.i18n.localize(`EL.Atut.atak.${k || "kazdy"}`)])),
       opcjeAtrybutowZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta) },
-      efekty: item.type === "cecha" ? efektyDoEdycji(item.system.efekty) : [],
+      maEfekty: item.type === "cecha" || item.type === "zdolnosc",
+      efekty: ["cecha", "zdolnosc"].includes(item.type) ? efektyDoEdycji(item.system.efekty) : [],
+      zrodloZdolnosci: item.type === "zdolnosc" ? item.actor?.items.get(item.system.zrodlo)?.name : null,
+      opcjeArchetypow: this.#opcjeArchetypow(),
       opcjeMiejsc: opcje(MIEJSCA_PRZEDMIOTU),
       opcjeReceptur: opcje(RODZAJE_RECEPTUR, v => v.etykieta),
       opcjeUmiejetnosciZBrakiem: { "": game.i18n.localize("EL.Bron.samAtrybut"), ...opcje(UMIEJETNOSCI, v => v.etykieta) },
@@ -74,7 +98,9 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeWszystkichUmiejetnosci: opcje(UMIEJETNOSCI, v => v.etykieta),
       ekwipunekPrzedmiotu: ["bron", "pancerz", "tarcza", "przedmiot"].includes(item.type),
       maPoziomy: item.type === "archetyp" || item.type === "typ",
-      poziomyEdycja: (item.system.poziomy ?? []).map((p, i) => ({ ...p, numer: i + 1 })),
+      poziomyEdycja: (item.system.poziomy ?? []).map((p, i) => ({
+        ...p, numer: i + 1, podglad: foundry.utils.cleanHTML(p.opis), efekty: efektyDoEdycji(p.efekty), sciezka: `system.poziomy.${i}`
+      })),
       opcjeDrog: item.type === "typ" && item.system.drogi.length
         ? { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(item.system.drogi.map(d => [d.nazwa, d.nazwa])) } : null,
       opisHTML: await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis, { relativeTo: item, secrets: item.isOwner })
@@ -91,31 +117,42 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
     przywrocEdytory(this, nowy, stan);
   }
 
-  /** Po zmianie rodzaju efektu jego cel może nie pasować: ustaw wtedy pierwszy dozwolony. */
-  _prepareSubmitData(event, form, formData, updateData) {
-    const dane = super._prepareSubmitData(event, form, formData, updateData);
-    const efekty = dane.system?.efekty;
-    if (efekty && typeof efekty === "object") {
-      for (const e of Object.values(efekty)) {
-        const cele = EFEKTY_ATUTOW[e?.rodzaj]?.cele;
-        if (cele && !cele.includes(e.cel)) e.cel = cele[0];
-      }
+  _onRender(ctx, options) {
+    super._onRender(ctx, options);
+    for (const d of this.element.querySelectorAll("details[data-id]")) {
+      if (this.#otwarte.has(d.dataset.id)) d.open = true;
+      d.addEventListener("toggle", () => { d.open ? this.#otwarte.add(d.dataset.id) : this.#otwarte.delete(d.dataset.id); });
+    }
+  }
+
+  /**
+   * Listy z formularza złożone z zapisanymi danymi (pola, których formularz nie pokazuje, zostają).
+   * Po zmianie rodzaju efektu jego cel może nie pasować: wtedy pierwszy dozwolony.
+   */
+  _processFormData(event, form, formData) {
+    const dane = super._processFormData(event, form, formData);
+    const zrodlo = this.document.toObject().system;
+    for (const [k, v] of Object.entries(dane.system ?? {})) if (Array.isArray(zrodlo[k])) dane.system[k] = scal(zrodlo[k], v);
+    const s = dane.system ?? {};
+    for (const e of [s.efekty, ...(s.poziomy ?? []).map(p => p.efekty)].flatMap(lista => lista ?? [])) {
+      const cele = EFEKTY_ATUTOW[e.rodzaj]?.cele;
+      if (cele && !cele.includes(e.cel)) e.cel = cele[0];
     }
     return dane;
   }
 
   static async #dodajWpis(ev, el) {
     const sciezka = el.dataset.sciezka;
-    const pole = this.document.system.schema.getField(sciezka.replace(/^system\./, ""));
+    const pole = this.document.system.schema.getField(sciezka.replace(/^system\./, "").replace(/\.\d+(?=\.)/g, ".element"));
     const lista = foundry.utils.deepClone(foundry.utils.getProperty(this.document._source, sciezka) ?? []);
     lista.push(pole.element.getInitialValue());
-    await this.document.update({ [sciezka]: lista });
+    await this.document.update(zmianaPola(this.document.toObject(), sciezka, lista));
   }
 
   static async #usunWpis(ev, el) {
     const sciezka = el.dataset.sciezka;
     const lista = foundry.utils.deepClone(foundry.utils.getProperty(this.document._source, sciezka) ?? []);
     lista.splice(Number(el.dataset.indeks), 1);
-    await this.document.update({ [sciezka]: lista });
+    await this.document.update(zmianaPola(this.document.toObject(), sciezka, lista));
   }
 }

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parsujKoszt, zdolnosciZHtml, zdolnosciBroni, zdolnosciPostaci, grupujZdolnosci, toAtak, rozdzielUlubione } from "../module/rules/zdolnosci.mjs";
+import { oczekiwaneZdolnosci } from "../module/rules/rozwoj.mjs";
 import { markdown, podzielPoziomy } from "../tools/markdown.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -69,13 +70,19 @@ test("lista postaci: poziomy do osiągniętego, droga Mazari, atuty, broń, okrz
     { id: "o", name: "Okrzyk Bojowy", type: "okrzyk", system: { opis: "" } }
   ];
   const podstawowe = [{ name: "Przygotowanie", system: { koszt: "akcja", opis: "<p>A → R</p>", wywolanie: "przygotowanie" } }];
-  const nazwy = poziom => zdolnosciPostaci({ archetypy: [{ archetyp, typ, poziom }], items, podstawowe }).map(z => z.nazwa);
+  // Zdolności z osiągniętych poziomów są na postaci osobnymi przedmiotami.
+  const dane = poziom => {
+    const archetypy = [{ archetyp, typ, poziom }];
+    const zdolnosci = oczekiwaneZdolnosci(archetypy).map((o, i) => ({ id: `z${i}`, name: o.nazwa, type: "zdolnosc", system: { ...o, aktywna: true } }));
+    return { archetypy, items: [...items, ...zdolnosci], podstawowe };
+  };
+  const nazwy = poziom => zdolnosciPostaci(dane(poziom)).map(z => z.nazwa);
 
   assert.deepEqual(nazwy(1), ["Przygotowanie", "Okrzyk jako reakcja", "Precyzja", "Okrzyk Bojowy"]);
   assert.deepEqual(nazwy(3), ["Przygotowanie", "Rzut Preparatem", "Uścisk raka", "Okrzyk jako reakcja", "Precyzja", "Okrzyk Bojowy"]);
   assert.ok(nazwy(4).includes("Niosący Pył"));
 
-  const lista = zdolnosciPostaci({ archetypy: [{ archetyp, typ, poziom: 4 }], items, podstawowe });
+  const lista = zdolnosciPostaci(dane(4));
   const z = Object.fromEntries(lista.map(x => [x.nazwa, x]));
   assert.equal(z["Uścisk raka"].poziom, 3);
   assert.equal(z["Uścisk raka"].zrodlo, "Mazari");

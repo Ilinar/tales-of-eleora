@@ -459,22 +459,15 @@ test("atut „Działanie broni”: wiersze okna ataku", () => {
   assert.equal(w[2].nadwyzka, 1);
 });
 
-import { efektyZPoziomow, zamianyAtrybutu, puleAtrybutow, pasujeDoAtaku } from "../module/rules/atuty.mjs";
+import { zamianyAtrybutu, puleAtrybutow, pasujeDoAtaku } from "../module/rules/atuty.mjs";
 
-test("efekty z poziomów: archetyp ma poziom swojego typu, odPoziomu, plemię bez poziomu", () => {
-  const items = [
-    { name: "Wojownik", type: "archetyp", system: { efekty: [
-      efekt("statystyka", "parowanie", { odPoziomu: 4 }), efekt("statystyka", "parowanie", { odPoziomu: 8 })] } },
-    { name: "Zbrojny", type: "typ", system: { archetyp: "Wojownik", poziom: 5, efekty: [efekt("pula", "atak", { odPoziomu: 6 })] } },
-    { name: "Mag", type: "archetyp", system: { efekty: [efekt("statystyka", "zdrowie", { odPoziomu: 1 })] } },  // bez typu: poziom 0
-    { name: "Smołycze", type: "plemie", system: { efekty: [efekt("statystyka", "zatrucie")] } },
-    { name: "Gruba Skóra", type: "cecha", system: { efekty: [efekt("statystyka", "pancerz")] } }  // atuty liczy efektyAtutow
-  ];
-  const e = efektyZPoziomow(items);
-  assert.deepEqual(e.map(x => [x.zrodlo, x.cel]), [["Wojownik, poziom 4", "parowanie"], ["Smołycze", "zatrucie"]]);
-  items[1].system.poziom = 8;
-  assert.deepEqual(premieStatystyk(efektyZPoziomow(items)), { parowanie: 2, zatrucie: 1 });
-  assert.equal(wierszePuliZAtutow(efektyZPoziomow(items), ["atak"])[0].etykieta, "Zbrojny, poziom 6");
+test("efekty zdolności i plemienia liczą się jak atuty; wyłączona zdolność nic nie daje", () => {
+  const zdolnosc = (name, aktywna = true) => ({ name, type: "zdolnosc", system: { aktywna, efekty: [efekt("statystyka", "parowanie")] } });
+  const items = [zdolnosc("Pewne Parowanie"), zdolnosc("Wyłączona", false),
+    { name: "Smołycze", type: "plemie", system: { efekty: [efekt("statystyka", "zatrucie")] } }];
+  const e = efektyAtutow(items);
+  assert.deepEqual(e.map(x => [x.zrodlo, x.cel]), [["Pewne Parowanie", "parowanie"], ["Smołycze", "zatrucie"]]);
+  assert.deepEqual(premieStatystyk(e), { parowanie: 1, zatrucie: 1 });
 });
 
 test("atut „zamiana”: test umiejętności innym atrybutem jako różnica pul", () => {

@@ -1,7 +1,7 @@
 {
   "TYPES": {
     "Actor": { "postac": "Postać", "bn": "Bohater niezależny", "bestia": "Bestia" },
-    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "receptura": "Receptura", "okrzyk": "Okrzyk", "akcja": "Akcja / reakcja" }
+    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / atut", "zdolnosc": "Zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "receptura": "Receptura", "okrzyk": "Okrzyk", "akcja": "Akcja / reakcja" }
   },
   "EL": {
     "Brak": "Brak",
@@ -561,8 +561,8 @@
       "wymagania": "Wymagania",
       "aktywna": "Atut działa",
       "aktywnaOpis": "Włącz albo wyłącz działanie atutu (efekty) bez usuwania go z karty",
-      "efekty": "Efekty atutu",
-      "efektyWskazowka": "Efekty działają automatycznie na karcie, w testach, ataku i obronie. Atut bez efektów to sam opis.",
+      "efekty": "Efekty",
+      "efektyWskazowka": "Efekty działają automatycznie na karcie, w testach, ataku i obronie. Bez efektów zostaje sam opis.",
       "wartosc": "Wartość (kości, punkty albo liczba)",
       "naPoziomOpis": "Mnożnik: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy)",
       "zawsze": "zawsze",
@@ -596,20 +596,29 @@
     },
     "Archetyp": {
       "tytul": "Archetyp i Typ",
-      "wskazowka": "Postać nie ma jeszcze archetypu. Przeciągnij typ z kompendium „Archetypy i Typy” (archetyp dojdzie sam).",
-      "przeciagnij": "Kolejny archetyp: przeciągnij jego typ z kompendium „Archetypy i Typy”. Każdy następny archetyp kosztuje o 50 PD więcej.",
+      "wskazowka": "Postać nie ma jeszcze archetypu. Kliknij „+”, żeby dodać pusty archetyp i wypełnić go samodzielnie, albo przeciągnij typ z kompendium „Archetypy i Typy” (archetyp dojdzie sam).",
+      "przeciagnij": "Kolejny archetyp: kliknij „+” na górze zakładki albo przeciągnij jego typ z kompendium „Archetypy i Typy”. Każdy następny archetyp kosztuje o 50 PD więcej.",
       "archetyp": "Archetyp",
       "typ": "Typ",
-      "brakArchetypu": "brak archetypu (przeciągnij)",
-      "brakTypu": "brak typu (przeciągnij)",
+      "brakArchetypu": "brak archetypu",
+      "brakTypu": "brak typu",
       "poziomOpis": "Poziom typu i archetypu jest wspólny. Kolejny poziom kosztuje mnożnik × nowy poziom PD (ustawienia świata).",
       "droga": "Droga", "drogi": "Drogi", "wybierzDroge": "— wybierz drogę —",
       "dalszePoziomy": "Dalsze poziomy",
       "poziomN": "Poziom {numer}",
-      "poziomy": "Poziomy",
-      "poziomyWskazowka": "Opisy poziomów są w HTML. Treść z kompendium najlepiej poprawiać w plikach content/archetypy (instrukcja: CONTRIBUTING.md).",
+      "poziomy": "Zdolności na poziomach",
+      "poziomyWskazowka": "Każdy poziom zawiera jedną zdolność: nazwę, opis i efekty. Rozwiń poziom, żeby ją uzupełnić. Gdy postać osiągnie ten poziom, zdolność pojawi się na jej karcie.",
       "usunTyp": "Usuń typ",
-      "usunArchetyp": "Usuń archetyp"
+      "usunArchetyp": "Usuń archetyp",
+      "usunZdolnosci": "Z karty znikną też jego zdolności razem ze wszystkimi zmianami.",
+      "dodajArchetyp": "Dodaj pusty archetyp", "dodajTyp": "Dodaj pusty typ", "dodajZdolnosc": "Dodaj zdolność na pierwszym pustym poziomie",
+      "nowyArchetyp": "Nowy archetyp", "nowyTyp": "Nowy typ",
+      "nazwaZdolnosci": "nazwa zdolności",
+      "edytujZdolnosc": "Edytuj zdolność",
+      "zdolnoscZ": "Zdolność z: {zrodlo}, poziom {numer}. Zmiany zapisują się też tam.",
+      "zdolnoscDziala": "Zdolność działa",
+      "zdolnoscWlacz": "Włącz albo wyłącz działanie zdolności (efekty)",
+      "zdolnosciLuzem": "Inne zdolności"
     },
     "Kompendia": {
       "brakModulu": "Brak treści zasad. Zainstaluj moduł „Tales of Eleora: Podręcznik” i włącz go w tym świecie. Bez niego nie ma kompendiów atutów, archetypów, ekwipunku i bestiariusza."
@@ -620,7 +629,7 @@
       "premiePlemienia": "Premie plemienia (np. do Sterowania statkiem) trafią do umiejętności jako nazwane premie do zaznaczenia w oknie testu.",
       "ekwipunekStanu": "Dodać startowy ekwipunek stanu ({lista}) i ustawić sakiewkę ({gryfy} G, {grosze} g)?",
       "brakEkwipunku": "Nie znaleziono w kompendiach: {lista}. Dodaj ręcznie.",
-      "brakArchetypu": "Nie znaleziono archetypu „{nazwa}” w kompendium. Przeciągnij go ręcznie.",
+      "brakArchetypu": "Nie znaleziono archetypu „{nazwa}” w kompendium. Dodaj go znakiem „+” na zakładce Archetyp.",
       "brakPlemienia": "przeciągnij plemię",
       "przeciagnijPlemie": "Przeciągnij plemię z kompendium „Plemiona i Stany”.",
       "brakStanu": "przeciągnij stan",

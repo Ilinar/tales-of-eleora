@@ -8,7 +8,6 @@
  * daje `<strong>Niosący Pył</strong> (akcja Ruchu)<br>opis…`. Ramka bez „>” też działa.
  * Bez globali Foundry (testy w Node).
  */
-import { poziomyTypu } from "./rozwoj.mjs";
 
 /**
  * Koszt z nawiasu: „akcja Ruchu”, „reakcja”, „reakcja Ataku Okazyjnego”, „akcja lub reakcja Ataku”, „darmowa akcja”.
@@ -71,7 +70,7 @@ export function zdolnosciBroni(tekst) {
 
 /** Grupa na liście (filtr na karcie) według typu przedmiotu. */
 const GRUPA_TYPU = {
-  archetyp: "archetyp", typ: "archetyp", plemie: "postac", stan: "postac", cecha: "atut",
+  archetyp: "archetyp", typ: "archetyp", zdolnosc: "archetyp", plemie: "postac", stan: "postac", cecha: "atut",
   bron: "ekwipunek", pancerz: "ekwipunek", tarcza: "ekwipunek", przedmiot: "ekwipunek",
   zaklecie: "magia", okrzyk: "magia", receptura: "ekwipunek", akcja: "wlasne"
 };
@@ -91,45 +90,50 @@ export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty
  */
 export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [] } = {}) {
   const lista = [];
-  const dodaj = (z, { zrodlo, poziom = null, grupa, itemId = null, ...reszta }) => {
-    const klucz = `${itemId ?? grupa}:${poziom ?? ""}:${z.nazwa}`;
+  const dodaj = (z, { zrodlo, poziom = null, grupa, itemId = null, kluczId = itemId, ...reszta }) => {
+    const klucz = `${kluczId ?? grupa}:${poziom ?? ""}:${z.nazwa}`;
     if (lista.some(x => x.klucz === klucz)) return;
     lista.push({ ...z, klucz, zrodlo, poziom, grupa, itemId, wywolanie: WYWOLANIA_ZDOLNOSCI[z.nazwa] ?? null, uzycie: null, ...reszta });
   };
-  const zOpisu = (item, grupa, poziom = null, html = item.system?.opis) =>
-    zdolnosciZHtml(html).forEach(z => dodaj(z, { zrodlo: item.name, poziom, grupa, itemId: item.id }));
+  const zOpisu = (item, grupa, opcje = {}) =>
+    zdolnosciZHtml(item.system?.opis).forEach(z => dodaj(z, { zrodlo: item.name, grupa, itemId: item.id, ...opcje }));
+  /** Atut albo zdolność: ramki z kosztem w opisie i efekty „reakcja”. */
+  const zEfektow = (item, grupa, opcje = {}) => {
+    if (item.system?.aktywna === false) return;
+    zOpisu(item, grupa, opcje);
+    for (const e of item.system?.efekty ?? []) {
+      if (e.rodzaj !== "reakcja") continue;
+      dodaj({ nazwa: e.nazwa || item.name, koszt: { rodzaj: "reakcja", nazwa: "", tekst: "reakcja" }, opis: e.opis ? `<p>${escape(e.opis)}</p>` : "" },
+        { zrodlo: item.name, grupa, itemId: item.id, ...opcje });
+    }
+  };
 
   for (const p of podstawowe) {
     const koszt = parsujKoszt(p.system?.koszt);
     if (koszt) dodaj({ nazwa: p.name, koszt, opis: p.system.opis ?? "" }, { zrodlo: "", grupa: "podstawowe", wywolanie: p.system.wywolanie || null });
   }
 
-  // Archetypy i typy: opis od poziomu 1, poziomy do osiągniętego (typ z wybraną drogą Mazari).
+  // Archetypy i typy: ich własny opis od poziomu 1, a zdolności z osiągniętych poziomów to osobne przedmioty.
+  const zdolnosci = items.filter(i => i.type === "zdolnosc").sort((a, b) => a.system.poziom - b.system.poziom);
   for (const { archetyp, typ, poziom } of archetypy) {
-    if (!poziom) continue;
-    if (archetyp) {
-      zOpisu(archetyp, "archetyp");
-      archetyp.system.poziomy.forEach((p, i) => { if (i < poziom) zOpisu(archetyp, "archetyp", i + 1, p.opis); });
-    }
-    if (typ) {
-      zOpisu(typ, "archetyp");
-      for (const p of poziomyTypu(typ.system)) if (p.numer <= poziom) zOpisu(typ, "archetyp", p.numer, p.opis);
+    for (const rodzic of [archetyp, typ]) {
+      if (!rodzic || !poziom) continue;
+      zOpisu(rodzic, "archetyp");
+      for (const z of zdolnosci) {
+        // Klucz (przypięcie gwiazdką) z id archetypu: zdolność po zmianie poziomu bywa nowym przedmiotem.
+        if (z.system.zrodlo === rodzic.id) zEfektow(z, "archetyp", { zrodlo: rodzic.name, poziom: z.system.poziom, kluczId: rodzic.id });
+      }
     }
   }
+  for (const z of zdolnosci) if (!z.system.zrodlo) zEfektow(z, "archetyp");
 
   for (const item of items) {
     const s = item.system ?? {};
     const grupa = GRUPA_TYPU[item.type] ?? "wlasne";
     switch (item.type) {
-      case "archetyp": case "typ": break;
+      case "archetyp": case "typ": case "zdolnosc": break;
       case "cecha":
-        if (s.aktywna === false) break;
-        zOpisu(item, grupa);
-        for (const e of s.efekty ?? []) {
-          if (e.rodzaj !== "reakcja") continue;
-          dodaj({ nazwa: e.nazwa || item.name, koszt: { rodzaj: "reakcja", nazwa: "", tekst: "reakcja" }, opis: e.opis ? `<p>${escape(e.opis)}</p>` : "" },
-            { zrodlo: item.name, grupa, itemId: item.id });
-        }
+        zEfektow(item, grupa);
         break;
       case "bron":
         // Zdolności i reakcje tylko broni w ręku (przełącznik w Ekwipunku).

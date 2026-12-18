@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { kosztPoziomuTypu, kosztTypu, kosztArchetypu, kosztRozwoju, stanPoziomu, poziomyTypu } from "../module/rules/rozwoj.mjs";
+import { kosztPoziomuTypu, kosztTypu, kosztArchetypu, kosztRozwoju, stanPoziomu, poziomyTypu,
+  oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie } from "../module/rules/rozwoj.mjs";
+import { scal, zmianaPola } from "../module/rules/sciezki.mjs";
 import { podzielPoziomy, markdown } from "../tools/markdown.mjs";
 
 test("koszt typu: 10 × nowy poziom (poziom 1 darmowy), wariant ×5", () => {
@@ -67,4 +69,46 @@ test("parser poziomów: błąd przy braku numeru, powtórzeniu i numerze spoza 1
 
 test("markdown: cytat jako ramka", () => {
   assert.equal(markdown("> **A**\n> b"), "<blockquote><p><strong>A</strong><br>b</p></blockquote>");
+});
+
+const pusty = () => ({ nazwa: "", opis: "", efekty: [] });
+const poziomy = wpisy => Array.from({ length: 10 }, (_, i) => ({ ...pusty(), ...(wpisy[i + 1] ?? {}) }));
+const jakoPrzedmiot = (o, i) => ({ id: `z${i}`, name: o.nazwa, system: { zrodlo: o.zrodlo, poziom: o.poziom, opis: o.opis, efekty: structuredClone(o.efekty) } });
+
+test("zdolności wpadają na kartę od osiągniętego poziomu i znikają razem z archetypem", () => {
+  const efekt = { rodzaj: "statystyka", cel: "parowanie", wartosc: 1 };
+  const archetyp = { id: "a", system: { poziomy: poziomy({ 1: { nazwa: "Pierwsza" }, 4: { nazwa: "Pewne Parowanie", efekty: [efekt] } }) } };
+  const typ = { id: "t", system: { poziomy: poziomy({ 2: { opis: "<p>bez nazwy</p>" } }), drogi: [] } };
+  const maja = poziom => oczekiwaneZdolnosci([{ archetyp, typ, poziom }]);
+  assert.deepEqual(maja(1).map(z => z.nazwa), ["Pierwsza"]);
+  assert.deepEqual(maja(4).map(z => [z.zrodlo, z.poziom, z.nazwa]), [["a", 1, "Pierwsza"], ["a", 4, "Pewne Parowanie"], ["t", 2, "Poziom 2"]]);
+  assert.deepEqual(oczekiwaneZdolnosci([{ archetyp, typ: null, poziom: 0 }]), [], "archetyp bez typu nie ma poziomu");
+
+  const obecne = maja(4).map(jakoPrzedmiot);
+  assert.deepEqual(roznicaZdolnosci(maja(4), obecne), { dodaj: [], zmien: [], usun: [] });
+  assert.deepEqual(roznicaZdolnosci(maja(1), obecne).usun, ["z1", "z2"]);
+  assert.deepEqual(roznicaZdolnosci([], [...obecne, { id: "luzem", name: "X", system: { zrodlo: "" } }]).usun, ["z0", "z1", "z2"]);
+  obecne[1].system.efekty[0].wartosc = 2;
+  assert.deepEqual(roznicaZdolnosci(maja(4), obecne).zmien.map(z => z.id), ["z1"]);
+});
+
+test("zmiana zdolności zapisuje się w poziomie archetypu albo w wybranej drodze", () => {
+  const s = { poziomy: poziomy({ 1: { nazwa: "Droga Mazari" }, 2: { nazwa: "Szkolenie", opis: "a" } }), droga: "Baran",
+    drogi: [{ nazwa: "Baran", opis: "", poziomy: [{ poziom: 1, nazwa: "Tatuaż", opis: "t", efekty: [] }] }] };
+  const p = zapiszWPoziomie(s, 2, { opis: "b" });
+  assert.deepEqual([p.poziomy[1].nazwa, p.poziomy[1].opis, p.poziomy.length], ["Szkolenie", "b", 10]);
+  const d = zapiszWPoziomie(s, 1, { nazwa: "Nowy Tatuaż (Baran)" });
+  assert.equal(d.drogi[0].poziomy[0].nazwa, "Nowy Tatuaż");
+  assert.equal(d.drogi[0].poziomy[0].opis, "t");
+  assert.equal(zapiszWPoziomie(s, 11, {}), null);
+});
+
+test("zmiana pola w tablicy zapisuje całą tablicę i nie gubi reszty", () => {
+  const dane = { system: { opis: "x", poziomy: [{ nazwa: "a", opis: "1", efekty: [{ cel: "atak", wartosc: 1 }] }, { nazwa: "b", opis: "2", efekty: [] }] } };
+  assert.deepEqual(zmianaPola(dane, "system.opis", "y"), { "system.opis": "y" });
+  const z = zmianaPola(dane, "system.poziomy.1.opis", "nowy")["system.poziomy"];
+  assert.deepEqual(z, [dane.system.poziomy[0], { nazwa: "b", opis: "nowy", efekty: [] }]);
+  assert.deepEqual(zmianaPola(dane, "system.poziomy.0.efekty", [])["system.poziomy"][0].efekty, []);
+  assert.equal(dane.system.poziomy[0].efekty.length, 1, "dane wejściowe bez zmian");
+  assert.deepEqual(scal(dane.system.poziomy, { 0: { efekty: { 0: { wartosc: 3 } } } })[0], { nazwa: "a", opis: "1", efekty: [{ cel: "atak", wartosc: 3 }] });
 });

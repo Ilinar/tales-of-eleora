@@ -2,6 +2,8 @@
   <summary>
     <span class="numer">{{numer}}</span>
     <span class="nazwa">{{nazwa}}</span>
+    {{#if zdolnosc.system.efekty.length}}<span data-item-id="{{zdolnosc.id}}"><a data-action="itemPrzelacz" data-pole="aktywna" class="przelacznik {{#if zdolnosc.system.aktywna}}wlaczony{{/if}}" data-tooltip="EL.Archetyp.zdolnoscWlacz"><i class="fa-solid {{#if zdolnosc.system.aktywna}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a></span>{{/if}}
+    <a data-action="poziomEdytuj" data-numer="{{numer}}" data-zdolnosc="{{zdolnosc.id}}" data-tooltip="EL.Archetyp.edytujZdolnosc"><i class="fa-solid fa-pen"></i></a>
     <a data-action="poziomNaCzat" data-numer="{{numer}}" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
   </summary>
   <div class="opis-poziomu">{{{opis}}}</div>

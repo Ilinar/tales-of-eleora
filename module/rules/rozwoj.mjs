@@ -44,16 +44,96 @@ export function stanPoziomu(numer, poziom) {
   return numer === poziom + 1 ? "nastepny" : "dalszy";
 }
 
+/** Położenie poziomu wybranej drogi, który zastępuje poziom typu o nazwie „Droga …” (Mazari); null, gdy nie zastępuje. */
+function poziomDrogi(typ, numer, nazwaDrogi = typ.droga) {
+  if (!/^Droga\b/i.test(typ.poziomy?.[numer - 1]?.nazwa ?? "")) return null;
+  const d = (typ.drogi ?? []).findIndex(x => x.nazwa === nazwaDrogi);
+  const p = d < 0 ? -1 : typ.drogi[d].poziomy.findIndex(x => x.poziom === numer);
+  return p < 0 ? null : { d, p };
+}
+
 /**
- * Poziomy typu do pokazania: poziomy o nazwie „Droga …” (Mazari) zastępuje poziom wybranej drogi
- * o tym samym numerze. Zwraca [{ numer, nazwa, opis, droga }].
+ * Poziomy archetypu albo typu do pokazania: poziomy o nazwie „Droga …” (Mazari) zastępuje poziom wybranej drogi
+ * o tym samym numerze. Zwraca [{ numer, nazwa, opis, efekty, droga }].
  */
 export function poziomyTypu(typ, nazwaDrogi = typ.droga) {
-  const droga = (typ.drogi ?? []).find(d => d.nazwa === nazwaDrogi);
   return (typ.poziomy ?? []).map((p, i) => {
     const numer = i + 1;
-    const zDrogi = droga && /^Droga\b/i.test(p.nazwa) ? droga.poziomy.find(dp => dp.poziom === numer) : null;
-    if (zDrogi) return { numer, nazwa: `${zDrogi.nazwa} (${droga.nazwa})`, opis: zDrogi.opis, droga: true };
-    return { numer, nazwa: p.nazwa, opis: p.opis, droga: false };
+    const gdzie = poziomDrogi(typ, numer, nazwaDrogi);
+    if (!gdzie) return { numer, nazwa: p.nazwa, opis: p.opis, efekty: p.efekty ?? [], droga: false };
+    const droga = typ.drogi[gdzie.d], z = droga.poziomy[gdzie.p];
+    return { numer, nazwa: `${z.nazwa} (${droga.nazwa})`, opis: z.opis, efekty: z.efekty ?? [], droga: true };
   });
+}
+
+/** Czy poziom zawiera zdolność (ma nazwę, opis albo efekty). */
+export const maZdolnosc = p => !!(p.nazwa || p.opis || p.efekty?.length);
+
+/**
+ * Zdolności, które postać powinna mieć jako osobne przedmioty: po jednej z każdego osiągniętego poziomu.
+ * @param {{archetyp: object|null, typ: object|null, poziom: number}[]} archetypy  z `archetypyPostaci`
+ * @param {(numer: number) => string} [bezNazwy]  nazwa zdolności z poziomu, który nazwy nie ma
+ * @returns {{zrodlo: string, poziom: number, nazwa: string, opis: string, efekty: object[]}[]}
+ */
+export function oczekiwaneZdolnosci(archetypy, bezNazwy = numer => `Poziom ${numer}`) {
+  const wynik = new Map();
+  for (const { archetyp, typ, poziom } of archetypy) {
+    for (const item of [archetyp, typ]) {
+      if (!item) continue;
+      for (const p of poziomyTypu(item.system)) {
+        if (p.numer > poziom || !maZdolnosc(p)) continue;
+        const zrodlo = item.id;
+        wynik.set(`${zrodlo}:${p.numer}`, { zrodlo, poziom: p.numer, nazwa: p.nazwa || bezNazwy(p.numer), opis: p.opis ?? "", efekty: p.efekty });
+      }
+    }
+  }
+  return [...wynik.values()];
+}
+
+/** Równość danych bez względu na kolejność pól w obiektach. */
+function rowne(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== "object" || typeof b !== "object" || Array.isArray(a) !== Array.isArray(b)) return false;
+  const ka = Object.keys(a);
+  return ka.length === Object.keys(b).length && ka.every(k => k in b && rowne(a[k], b[k]));
+}
+
+/**
+ * Co zmienić na karcie, żeby zdolności zgadzały się z archetypami i typami.
+ * @param {object[]} oczekiwane  z `oczekiwaneZdolnosci`
+ * @param {{id: string, name: string, system: object}[]} obecne  przedmioty „zdolnosc” postaci. Zdolność bez `zrodlo`
+ *   (dodana osobno) zostaje nietknięta.
+ * @returns {{dodaj: object[], zmien: {id: string, zdolnosc: object}[], usun: string[]}}
+ */
+export function roznicaZdolnosci(oczekiwane, obecne) {
+  const brakuje = new Map(oczekiwane.map(o => [`${o.zrodlo}:${o.poziom}`, o]));
+  const zmien = [], usun = [];
+  for (const i of obecne) {
+    if (!i.system.zrodlo) continue;
+    const klucz = `${i.system.zrodlo}:${i.system.poziom}`;
+    const o = brakuje.get(klucz);
+    if (!o) { usun.push(i.id); continue; }
+    brakuje.delete(klucz);
+    if (i.name !== o.nazwa || i.system.opis !== o.opis || !rowne(i.system.efekty, o.efekty)) zmien.push({ id: i.id, zdolnosc: o });
+  }
+  return { dodaj: [...brakuje.values()], zmien, usun };
+}
+
+/**
+ * Zdolność zmieniona na karcie → ten sam zapis w jej archetypie albo typie (w poziomie albo w wybranej drodze).
+ * Dzięki temu poprawki nie giną, gdy poziom spadnie i znowu wzrośnie.
+ * @param {object} system  dane archetypu albo typu
+ * @param {number} numer   poziom zdolności
+ * @param {{nazwa?: string, opis?: string, efekty?: object[]}} zmiany
+ * @returns {object|null} `{ poziomy }` albo `{ drogi }`
+ */
+export function zapiszWPoziomie(system, numer, zmiany) {
+  if (!system.poziomy?.[numer - 1]) return null;
+  const gdzie = poziomDrogi(system, numer);
+  if (!gdzie) return { poziomy: system.poziomy.map((p, i) => i === numer - 1 ? { ...p, ...zmiany } : p) };
+  const z = { ...zmiany };
+  const dopisek = ` (${system.drogi[gdzie.d].nazwa})`;
+  if (z.nazwa?.endsWith(dopisek)) z.nazwa = z.nazwa.slice(0, -dopisek.length);
+  return { drogi: system.drogi.map((d, i) => i !== gdzie.d ? d
+    : { ...d, poziomy: d.poziomy.map((p, j) => j === gdzie.p ? { ...p, ...z } : p) }) };
 }

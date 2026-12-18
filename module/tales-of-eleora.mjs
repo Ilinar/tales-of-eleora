@@ -5,10 +5,10 @@
 import { SYSTEM_ID, CORE_ID, STANY } from "./config.mjs";
 import { PostacData, BestiaData } from "./data/actor.mjs";
 import {
-  BronData, PancerzData, TarczaData, PrzedmiotData, CechaData, ArchetypData, TypData, PlemieData, StanData, ZaklecieData,
+  BronData, PancerzData, TarczaData, PrzedmiotData, CechaData, ZdolnoscData, ArchetypData, TypData, PlemieData, StanData, ZaklecieData,
   RecepturaData, OkrzykData, AkcjaData
 } from "./data/items.mjs";
-import { zarejestrujRozwoj } from "./postac/rozwoj.mjs";
+import { zarejestrujRozwoj, uzgodnijZdolnosci } from "./postac/rozwoj.mjs";
 import { EleoraActor } from "./documents/actor.mjs";
 import { ArkuszPostaci } from "./apps/arkusz-postaci.mjs";
 import { ArkuszBestii } from "./apps/arkusz-bestii.mjs";
@@ -28,7 +28,7 @@ Hooks.once("init", () => {
   CONFIG.Actor.documentClass = EleoraActor;
   CONFIG.Actor.dataModels = { postac: PostacData, bn: PostacData, bestia: BestiaData };
   CONFIG.Item.dataModels = {
-    bron: BronData, pancerz: PancerzData, tarcza: TarczaData, przedmiot: PrzedmiotData, cecha: CechaData,
+    bron: BronData, pancerz: PancerzData, tarcza: TarczaData, przedmiot: PrzedmiotData, cecha: CechaData, zdolnosc: ZdolnoscData,
     archetyp: ArchetypData, typ: TypData, plemie: PlemieData, stan: StanData, zaklecie: ZaklecieData,
     receptura: RecepturaData, okrzyk: OkrzykData, akcja: AkcjaData
   };
@@ -99,7 +99,8 @@ Hooks.once("init", () => {
     `systems/${SYSTEM_ID}/templates/actor/czesci/poziom.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/zdolnosci.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/stany.hbs`,
-    `systems/${SYSTEM_ID}/templates/actor/czesci/stan.hbs`
+    `systems/${SYSTEM_ID}/templates/actor/czesci/stan.hbs`,
+    `systems/${SYSTEM_ID}/templates/item/efekty.hbs`
   ]);
 
   zarejestrujKarty();
@@ -119,6 +120,8 @@ Hooks.once("ready", async () => {
   if (game.user.isGM && !game.modules.get(CORE_ID)?.active) {
     ui.notifications.warn("EL.Kompendia.brakModulu", { localize: true, permanent: true });
   }
+  // Postacie, których archetypy nie mają jeszcze zdolności jako osobnych przedmiotów.
+  if (game.users.activeGM?.isSelf) for (const a of game.actors) uzgodnijZdolnosci(a);
   // Podstawowe akcje do listy akcji i reakcji na karcie; otwarte karty dostają je po odświeżeniu.
   await wczytajPodstawoweAkcje();
   for (const app of foundry.applications.instances.values()) if (app instanceof ArkuszPostaci && app.rendered) app.render();

@@ -4,7 +4,7 @@
  */
 import { ATRYBUTY, UMIEJETNOSCI, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
-import { efektyAtutow, efektyZPoziomow } from "../rules/atuty.mjs";
+import { efektyAtutow } from "../rules/atuty.mjs";
 import { migrujCelowanie } from "../rules/celowanie.mjs";
 
 const f = foundry.data.fields;
@@ -108,12 +108,11 @@ export class PostacData extends foundry.abstract.TypeDataModel {
   /** Dane do formuł (inicjatywa itp.): system aktora z wartościami wyliczonymi. */
   prepareDerivedData() {
     const przedmioty = this.parent?.items ?? [];
-    const pancerze = [], tarcze = [], cechy = [], zPoziomami = [];
+    const pancerze = [], tarcze = [], zEfektami = [];
     let ciezar = 0, splendor = 0;
     for (const i of przedmioty) {
       const s = i.system;
-      if (i.type === "cecha") cechy.push(i);
-      else if (i.type === "archetyp" || i.type === "typ" || i.type === "plemie") zPoziomami.push(i);
+      if (i.type === "cecha" || i.type === "zdolnosc" || i.type === "plemie") zEfektami.push(i);
       else if (i.type === "pancerz") { if (s.zalozony) { pancerze.push(s); ciezar += s.ciezar; } }
       else if (i.type === "tarcza") { if (s.uzywana) { tarcze.push(s); ciezar += s.ciezar; } }
       else if (i.type === "bron") ciezar += s.ciezar;
@@ -122,9 +121,9 @@ export class PostacData extends foundry.abstract.TypeDataModel {
         if (s.miejsce === "ubior" || s.miejsce === "ozdoba") splendor += s.splendor;
       }
     }
-    // Efekty atutów oraz archetypów, typów i plemienia (od osiągniętego poziomu) zostają w danych (wyliczone),
-    // korzystają z nich testy, atak i obrona. Czytamy je z przedmiotów na aktorze, nie z kompendium.
-    this.atuty = [...efektyAtutow(cechy), ...efektyZPoziomow(zPoziomami)];
+    // Efekty atutów, zdolności i plemienia zostają w danych (wyliczone), korzystają z nich testy, atak i obrona.
+    // Czytamy je z przedmiotów na aktorze, nie z kompendium.
+    this.atuty = efektyAtutow(zEfektami);
     this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty });
   }
 

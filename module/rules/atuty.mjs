@@ -1,52 +1,21 @@
 /**
  * Atuty: punkty zaczepienia. Atut to Item „cecha” z listą efektów; tu są czyste funkcje, które zamieniają efekty
  * wszystkich aktywnych atutów postaci na premie do puli, statystyk, limitów akcji i obrażeń. Bez globali Foundry.
- * Te same efekty mogą mieć archetyp, typ i plemię (efektyZPoziomow), więc reszta funkcji nie rozróżnia źródeł.
+ * Te same efekty mogą mieć zdolność z archetypu albo typu (Item „zdolnosc”) i plemię; funkcje nie rozróżniają źródeł.
  *
- * Efekt: { rodzaj, cel, wartosc, naPoziom, typ, zawsze, nazwa, opis, atrybut, atak, odPoziomu }
+ * Efekt: { rodzaj, cel, wartosc, naPoziom, typ, zawsze, nazwa, opis, atrybut, atak }
  * (rodzaje w config.EFEKTY_ATUTOW, sprawdzanie plików treści w tools/build-packs.mjs → sprawdzEfekty).
  */
 const n = v => Number(v) || 0;
 
 /**
- * Efekty ze wszystkich aktywnych atutów.
+ * Efekty ze wszystkich aktywnych atutów, zdolności i plemienia.
  * @param {{name:string, system:{aktywna?:boolean, efekty?:object[]}}[]} cechy
- * @returns {object[]} efekty z polem `zrodlo` (nazwa atutu)
+ * @returns {object[]} efekty z polem `zrodlo` (nazwa atutu albo zdolności)
  */
 export function efektyAtutow(cechy = []) {
   return cechy.filter(c => c.system?.aktywna !== false)
     .flatMap(c => (c.system?.efekty ?? []).map(e => ({ ...e, zrodlo: c.name })));
-}
-
-/**
- * Efekty archetypów, typów i plemienia. Efekt z `odPoziomu: N` działa od osiągniętego poziomu N; bez niego (0) działa
- * od początku. Poziom typu jest w typie, a archetyp ma poziom swojego typu (typ wskazuje archetyp nazwą, tak jak na
- * zakładce Archetyp: postac/rozwoj.mjs → archetypyPostaci). Archetyp bez typu ma poziom 0. Plemię nie ma poziomu.
- * @param {{name:string, type:string, system:object}[]} items  przedmioty aktora (inne typy są pomijane)
- * @param {(nazwa:string, poziom:number) => string} [etykieta]  źródło w oknie rzutu, np. „Wojownik, poziom 4”
- * @returns {object[]} efekty z polem `zrodlo`
- */
-export function efektyZPoziomow(items = [], etykieta = (nazwa, poziom) => `${nazwa}, poziom ${poziom}`) {
-  const poziomArchetypu = {};
-  for (const i of items) {
-    if (i.type !== "typ") continue;
-    const a = i.system?.archetyp;
-    poziomArchetypu[a] = Math.max(poziomArchetypu[a] ?? 0, n(i.system?.poziom));
-  }
-  const wynik = [];
-  for (const i of items) {
-    let poziom;
-    if (i.type === "typ") poziom = n(i.system?.poziom);
-    else if (i.type === "archetyp") poziom = poziomArchetypu[i.name] ?? 0;
-    else if (i.type === "plemie") poziom = Infinity;
-    else continue;
-    for (const e of i.system?.efekty ?? []) {
-      const od = n(e.odPoziomu);
-      if (od > poziom) continue;
-      wynik.push({ ...e, zrodlo: od ? etykieta(i.name, od) : i.name });
-    }
-  }
-  return wynik;
 }
 
 /** Pule atrybutów postaci (wartość + poprawka) z `system` aktora: { sila: 3, … }. */

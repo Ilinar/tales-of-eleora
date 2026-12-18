@@ -5,10 +5,14 @@
  * - typ bez swojego archetypu → archetyp dochodzi sam z kompendium „Archetypy i Typy”;
  * - plemię → ustawić umiejętności startowe i premie?
  * - stan → dodać startowy ekwipunek i sakiewkę?
+ *
+ * Zdolności z osiągniętych poziomów archetypu i typu są na postaci osobnymi przedmiotami (Item „zdolnosc”). Po każdej
+ * zmianie archetypu albo typu `uzgodnijZdolnosci` dodaje brakujące, poprawia zmienione i usuwa zbędne. Zmiana
+ * zrobiona w samej zdolności zapisuje się też w jej archetypie albo typie, więc obie wersje są zawsze takie same.
  */
-import { SYSTEM_ID, UMIEJETNOSCI } from "../config.mjs";
+import { SYSTEM_ID, UMIEJETNOSCI, IKONY_PRZEDMIOTOW } from "../config.mjs";
 import { kompendium } from "../kompendia.mjs";
-import { kosztRozwoju, MNOZNIK_TYPU } from "../rules/rozwoj.mjs";
+import { kosztRozwoju, MNOZNIK_TYPU, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie } from "../rules/rozwoj.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -17,21 +21,98 @@ const { DialogV2 } = foundry.applications.api;
 /** Kompendia, w których szukamy startowego ekwipunku stanu (po nazwie). */
 const KOMPENDIA_EKWIPUNKU = ["przedmioty", "bron", "pancerze"];
 
+/** Zmiany robione przez uzgadnianie: hooki ich nie obsługują, żeby nie powstała pętla. */
+const synchronizacja = () => ({ eleoraSynchronizacja: true });
+
+const zPoziomami = item => item.type === "archetyp" || item.type === "typ";
+
+/** Czy zmianę przedmiotu ma obsłużyć ten klient: zrobił ją ten użytkownik na postaci albo BN-ie. */
+const mojaZmiana = (item, opcje, userId) => userId === game.user.id && !opcje?.eleoraSynchronizacja
+  && item.parent instanceof Actor && item.parent.type !== "bestia";
+
 export function zarejestrujRozwoj() {
+  // Zdolność przeciągnięta z innej postaci nie należy do żadnego archetypu tej postaci.
+  Hooks.on("preCreateItem", (item, dane, opcje) => {
+    if (item.type === "zdolnosc" && !opcje.eleoraSynchronizacja) item.updateSource({ "system.zrodlo": "", "system.poziom": 0 });
+  });
   Hooks.on("createItem", async (item, opcje, userId) => {
+    if (!mojaZmiana(item, opcje, userId)) return;
     const aktor = item.parent;
-    if (userId !== game.user.id || !(aktor instanceof Actor) || aktor.type === "bestia") return;
-    if (opcje?.eleoraBezPytan) return;
     try {
-      switch (item.type) {
-        case "plemie": return await poPlemieniu(aktor, item);
-        case "stan": return await poStanie(aktor, item);
-        case "typ": return await poTypie(aktor, item);
-        case "archetyp": return await jedenNaAktorze(aktor, item, i => i.type === "archetyp" && i.name === item.name);
-      }
+      if (!opcje?.eleoraBezPytan) await poDodaniu(aktor, item);
+      if (zPoziomami(item)) await uzgodnijZdolnosci(aktor);
     } catch (e) {
       console.error(`${SYSTEM_ID} | rozwój postaci`, e);
     }
+  });
+  // Typ wskazuje archetyp nazwą, więc zmiana nazwy archetypu musi przejść na jego typy.
+  Hooks.on("preUpdateItem", (item, zmiany, opcje) => {
+    if (item.type === "archetyp" && zmiany.name && zmiany.name !== item.name) opcje.eleoraStaraNazwa = item.name;
+  });
+  Hooks.on("updateItem", async (item, zmiany, opcje, userId) => {
+    if (!mojaZmiana(item, opcje, userId)) return;
+    const aktor = item.parent;
+    try {
+      if (item.type === "zdolnosc") return await zapiszWArchetypie(aktor, item, zmiany);
+      if (!zPoziomami(item)) return;
+      const typy = opcje.eleoraStaraNazwa ? aktor.items.filter(i => i.type === "typ" && i.system.archetyp === opcje.eleoraStaraNazwa) : [];
+      if (typy.length) await aktor.updateEmbeddedDocuments("Item", typy.map(t => ({ _id: t.id, "system.archetyp": item.name })), synchronizacja());
+      await uzgodnijZdolnosci(aktor);
+    } catch (e) {
+      console.error(`${SYSTEM_ID} | rozwój postaci`, e);
+    }
+  });
+  Hooks.on("deleteItem", (item, opcje, userId) => {
+    if (mojaZmiana(item, opcje, userId) && zPoziomami(item)) uzgodnijZdolnosci(item.parent);
+  });
+}
+
+function poDodaniu(aktor, item) {
+  switch (item.type) {
+    case "plemie": return poPlemieniu(aktor, item);
+    case "stan": return poStanie(aktor, item);
+    case "typ": return poTypie(aktor, item);
+    case "archetyp": return jedenNaAktorze(aktor, item, i => i.type === "archetyp" && i.name === item.name);
+  }
+}
+
+/** Uzgadnianie jednej postaci idzie po kolei: dwa naraz dodałyby tę samą zdolność dwa razy. */
+const kolejki = new WeakMap();
+function poKolei(aktor, praca) {
+  const wynik = (kolejki.get(aktor) ?? Promise.resolve()).then(praca)
+    .catch(e => console.error(`${SYSTEM_ID} | zdolności postaci`, e));
+  kolejki.set(aktor, wynik);
+  return wynik;
+}
+
+/** Zdolności na karcie zgodne z archetypami, typami i ich poziomem. */
+export function uzgodnijZdolnosci(aktor) {
+  return aktor.type === "bestia" ? Promise.resolve() : poKolei(aktor, () => uzgodnij(aktor));
+}
+
+async function uzgodnij(aktor) {
+  const oczekiwane = oczekiwaneZdolnosci(archetypyPostaci(aktor), numer => F("EL.Archetyp.poziomN", { numer }));
+  const { dodaj, zmien, usun } = roznicaZdolnosci(oczekiwane, aktor.items.filter(i => i.type === "zdolnosc"));
+  const dane = z => ({ name: z.nazwa, system: { opis: z.opis, efekty: foundry.utils.deepClone(z.efekty) } });
+  if (usun.length) await aktor.deleteEmbeddedDocuments("Item", usun, synchronizacja());
+  if (zmien.length) await aktor.updateEmbeddedDocuments("Item", zmien.map(({ id, zdolnosc }) => ({ _id: id, ...dane(zdolnosc) })), synchronizacja());
+  if (dodaj.length) {
+    await aktor.createEmbeddedDocuments("Item", dodaj.map(z => foundry.utils.mergeObject(dane(z), {
+      type: "zdolnosc", img: IKONY_PRZEDMIOTOW.zdolnosc, system: { zrodlo: z.zrodlo, poziom: z.poziom }
+    })), synchronizacja());
+  }
+}
+
+/** Zdolność zmieniona na karcie: zapisz to samo w poziomie jej archetypu albo typu. */
+function zapiszWArchetypie(aktor, item, zmiany) {
+  return poKolei(aktor, async () => {
+    const rodzic = aktor.items.get(item.system.zrodlo);
+    if (!rodzic) return;
+    const z = {};
+    if ("name" in zmiany) z.nazwa = item.name;
+    for (const pole of ["opis", "efekty"]) if (pole in (zmiany.system ?? {})) z[pole] = foundry.utils.deepClone(item._source.system[pole]);
+    const zapis = Object.keys(z).length ? zapiszWPoziomie(rodzic.toObject().system, item.system.poziom, z) : null;
+    if (zapis) await rodzic.update({ system: zapis }, synchronizacja());
   });
 }
 

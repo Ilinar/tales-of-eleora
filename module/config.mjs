@@ -171,7 +171,8 @@ export const IKONY_PRZEDMIOTOW = {
   zaklecie: "icons/magic/symbols/rune-sigil-green-purple.webp",
   okrzyk: "icons/magic/sonic/scream-wail-shout-teal.webp",
   receptura: "icons/consumables/potions/bottle-bulb-corked-green.webp",
-  akcja: "icons/svg/clockwork.svg"
+  akcja: "icons/svg/clockwork.svg",
+  zdolnosc: "icons/svg/upgrade.svg"
 };
 
 /**

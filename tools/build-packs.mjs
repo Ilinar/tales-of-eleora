@@ -189,7 +189,7 @@ function sprawdzEfekty(lista, def = {}) {
     const rodzaj = rodzaje[0];
     const zle = Object.keys(e).filter(k => k !== rodzaj && !POLA_EFEKTU.includes(k));
     if (zle.length) throw new Error(`${gdzie}: nieznane pole „${zle[0]}”. Dozwolone: ${POLA_EFEKTU.join(", ")}`);
-    const wynik = { rodzaj, cel: "", wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "", atrybut: "", atak: "", odPoziomu: 0 };
+    const wynik = { rodzaj, cel: "", wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "", atrybut: "", atak: "" };
     if (rodzaj === "reakcja" && (def.poziomy || def.plemie)) {
       throw new Error(`${gdzie}: „reakcja” działa tylko w atucie. Tu opisz reakcję w treści ramką „> **Nazwa** (reakcja)”, a sama trafi na listę akcji`);
     }
@@ -234,6 +234,15 @@ function sprawdzEfekty(lista, def = {}) {
     }
     return wynik;
   });
+}
+
+/** Efekty archetypu i typu trafiają do zdolności na poziomie „odPoziomu” (bez niego: na poziomie 1). */
+function efektyDoPoziomow(system) {
+  for (const { odPoziomu = 1, ...efekt } of system.efekty ?? []) system.poziomy[odPoziomu - 1].efekty.push(efekt);
+  delete system.efekty;
+  for (const [i, p] of system.poziomy.entries()) {
+    if (p.efekty.length && !p.nazwa) throw new Error(`efekt na poziomie ${i + 1}, ale w treści nie ma zdolności z tego poziomu („## Poziom ${i + 1} – Nazwa”)`);
+  }
 }
 
 const liczbaBestii = (klucz, v, domyslna = 0) => v === undefined || v === null ? domyslna : sprawdzPole(klucz, liczba, v);
@@ -346,7 +355,7 @@ function dokument(plik, { naglowek, opis }) {
   // Archetyp i typ: opis dzielony na poziomy („## Poziom 3 – Nazwa”) i drogi („## Droga – Nazwa”).
   if (typ === "archetyp" || typ === "typ") {
     const { opis: o, poziomy, drogi } = podzielPoziomy(opis);
-    Object.assign(system, { opis: o, poziomy });
+    Object.assign(system, { opis: o, poziomy: poziomy.map(p => ({ ...p, efekty: [] })) });
     if (typ === "typ") system.drogi = drogi;
     else if (drogi.length) throw new Error("drogi („## Droga – …”) może mieć tylko typ, nie archetyp");
   }
@@ -358,6 +367,7 @@ function dokument(plik, { naglowek, opis }) {
   for (const [k, def] of Object.entries(POLA[typ])) {
     if (def.wymagane && !system[k]) throw new Error(`brak pola „${k}”`);
   }
+  if (typ === "archetyp" || typ === "typ") efektyDoPoziomow(system);
   return { _id, _key: `!items!${_id}`, name: nazwa, type: typ, img: img ?? IKONY_PRZEDMIOTOW[typ] ?? "icons/svg/item-bag.svg", system };
 }
 
