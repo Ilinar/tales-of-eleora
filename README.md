@@ -35,3 +35,5 @@ testy, zbuduje kompendia z `content/` i opublikuje wydanie z systemem i modułem
 - Kod systemu: MIT, © Ilinar (patrz [LICENSE](LICENSE)).
 - Zasady, opisy i inne treści gry Tales of Eleora należą do autora systemu i są tu użyte za jego zgodą.
   Licencja MIT ich nie obejmuje, także modułu **Tales of Eleora: Podręcznik**.
+- Czcionki [Cinzel](https://github.com/NDISCOVER/Cinzel) i [EB Garamond](https://github.com/octaviopardo/EBGaramond12)
+  są na licencji SIL Open Font License 1.1. Pliki i teksty licencji leżą w [styles/fonts/](styles/fonts/).

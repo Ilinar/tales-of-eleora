@@ -376,6 +376,16 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
 - Lista czyści się po zakończeniu walki w trackerze i przy „Resetowaniu Modyfikatorów”. Usunięcie żetonu z mapy
   zdejmuje go ze wszystkich list Celowania (i z walki). Dawne pole Celowania zamienia się samo we wpis „Dowolny cel”.
 
+### Nowy wygląd karty i czatu (po wersji 0.5.0, jeszcze nie sprawdzony w Foundry)
+
+- Karta postaci, bestii i przedmiotu wygląda jak karta z Roll20: pergamin, burgundowe tytuły, ozdobne ramki
+  i czerwone przyciski. Pola i przyciski są tam, gdzie były.
+- W wąskim oknie kolumny na zakładce Bitwa przechodzą jedna pod drugą.
+- Karty na czacie mają jasne tło i burgundowy nagłówek także wtedy, gdy Foundry działa w ciemnym motywie.
+- Okno testu zostało w kolorach Foundry.
+
+Sprawdźcie, czy wszystkie napisy da się wygodnie przeczytać, w jasnym i w ciemnym motywie.
+
 ### Drobne poprawki zakładki Bitwa (sprawdzone automatem)
 - Nagłówki tabel Ataki i Celowanie są czytelne (wcześniej ciemny tekst na ciemnym pasku).
 - Obrażenia broni zapisane jednakowo: „3 + Przebicie Fizyczne”, „0 + Przebicie Obuchowe” (bez broni). Drugi typ

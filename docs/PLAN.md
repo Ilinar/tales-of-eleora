@@ -425,7 +425,7 @@ potwierdzenia z autorem. Kość Heroizmu, która podniesie wynik strzału do pro
 ## Otwarte sprawy
 
 - [x] HTML karty z Roll20 → `_ref/roll20/sheet.html`.
-- [ ] CSS karty z Roll20 (`sheet.css`) i 1–2 zrzuty wypełnionej karty → `_ref/roll20/` (opcjonalne, pomogą w wyglądzie).
+- [x] CSS karty z Roll20 → `_ref/roll20/sheet.css`. Wygląd karty i czatu jest na nim wzorowany.
 - [ ] Imię lub nick autora zasad do `authors` oraz jego login GitHub (collaborator).
 - [ ] Dokończyć lekturę: koniec rozdziału magii (Wiara, Alokacje, Dzika Magia, Emanacje), Statystyki dosłownie,
       Ekwipunek (cechy broni, pancerze).

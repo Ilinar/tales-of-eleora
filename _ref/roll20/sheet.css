@@ -1,0 +1,2136 @@
+/* ==========================================================
+   OPOWIEŚCI ELEORY – styl karty postaci (Roll20 Custom Sheet)
+   Motyw: pergamin + atrament + burgund + złoto
+   Kolory i czcionki zmienisz w sekcji :root poniżej.
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css?family=Cinzel:500,700|EB+Garamond:400,500,700');
+
+/* ==========================================================
+   SZABLON RZUTÓW NA CZACIE  (rolltemplate "rolls")
+   Uwaga: w szablonach rzutów klasy MUSZĄ mieć prefiks sheet-
+   ========================================================== */
+.sheet-rolltemplate-rolls .sheet-container {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 14px;
+  color: #2b2118;
+  background: #f3ead6;
+  border: 2px solid #b8893b;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 2px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.sheet-rolltemplate-rolls .sheet-header {
+  background: linear-gradient(180deg, #9b2f2f, #7a1f1f);
+  color: #fbf1d6;
+  padding: 5px 10px;
+  text-align: center;
+  border-bottom: 2px solid #b8893b;
+}
+
+.sheet-rolltemplate-rolls .sheet-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sheet-rolltemplate-rolls .sheet-name {
+  font-size: 13px;
+}
+
+.sheet-rolltemplate-rolls .sheet-subtitle {
+  font-size: 12px;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.sheet-rolltemplate-rolls .sheet-content {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  row-gap: 2px;
+  padding: 6px 10px;
+}
+
+.sheet-rolltemplate-rolls .sheet-key {
+  font-weight: 700;
+  color: #7a1f1f;
+  border-bottom: 1px dotted rgba(139, 107, 61, 0.5);
+  padding: 1px 0;
+}
+
+.sheet-rolltemplate-rolls .sheet-value {
+  text-align: right;
+  border-bottom: 1px dotted rgba(139, 107, 61, 0.5);
+  padding: 1px 0;
+  font-weight: 500;
+}
+
+.sheet-rolltemplate-rolls .sheet-desc {
+  grid-column: 1 / -1;
+  font-style: italic;
+  padding-top: 4px;
+}
+
+/* rodzaje broni w oknie rzutu – opis po najechaniu */
+.sheet-rolltemplate-rolls .sheet-container { position: relative; }
+.sheet-rolltemplate-rolls .sheet-rodzaje { position: relative; padding: 4px 10px 6px; border-top: 1px dotted rgba(139, 107, 61, 0.5); font-size: 13px; }
+.sheet-rolltemplate-rolls .sheet-rodzaje-et { font-weight: 700; color: #7a1f1f; margin-right: 4px; }
+.sheet-rolltemplate-rolls .sheet-rodzaj {
+  display: inline-block; margin: 2px 3px 0 0; padding: 0 7px; line-height: 18px;
+  border: 1px solid #b8893b; border-radius: 9px; background: #e9dcbc; color: #2b2118; cursor: help;
+}
+.sheet-rolltemplate-rolls .sheet-rodzaj:hover { background: #7a1f1f; color: #fbf1d6; }
+.sheet-rolltemplate-rolls .sheet-rodzaj-opis {
+  display: none; position: absolute; left: 6px; right: 6px; bottom: 100%; z-index: 5;
+  padding: 5px 8px; border: 1px solid #b8893b; border-radius: 4px;
+  background: #2b2118; color: #fbf1d6; font-size: 13px; line-height: 1.3; text-align: left; white-space: normal;
+}
+.sheet-rolltemplate-rolls .sheet-rodzaj:hover .sheet-rodzaj-opis { display: block; }
+
+/* opis (reakcje broni, opis czaru, okrzyku, receptury) pod spodem, na całą szerokość; puste się nie pokazują */
+.sheet-rolltemplate-rolls .sheet-opis-tekst {
+  padding: 4px 10px 7px; border-top: 1px dotted rgba(139, 107, 61, 0.5);
+  white-space: normal; font-size: 13px; line-height: 1.3; text-align: left;
+}
+.sheet-rolltemplate-rolls .sheet-opis-tekst::before {
+  content: "Opis"; display: block; margin-bottom: 2px; font-size: 14px; font-weight: 700; color: #7a1f1f; white-space: normal;
+}
+.sheet-rolltemplate-rolls .sheet-uwagi::before { content: "Adnotacje"; }
+.sheet-rolltemplate-rolls .sheet-opis-tekst:empty { display: none; }
+
+
+
+.charsheet {
+  --tlo: #f3ead6;
+  --tlo-2: #e9dcbc;
+  --tlo-3: #fbf6e8;
+  --atrament: #2b2118;
+  --atrament-jasny: #5b4a38;
+  --akcent: #7a1f1f;
+  --akcent-jasny: #9b2f2f;
+  --zloto: #b8893b;
+  --ramka: #8b6b3d;
+  --wyliczone: #e2d3ad;
+  --cien: rgba(43, 33, 24, 0.25);
+
+  --font-naglowki: 'Cinzel', Georgia, serif;
+  --font-tekst: 'EB Garamond', Georgia, serif;
+
+  font-family: var(--font-tekst);
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--atrament);
+  background: var(--tlo);
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.charsheet *,
+.charsheet *::before,
+.charsheet *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Pomocnicze klasy układu ---------- */
+.charsheet .f-center { text-align: center; align-items: center; }
+.charsheet .f-col    { display: flex; flex-direction: column; gap: 6px; }
+.charsheet .f-row    { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; }
+.charsheet .f-row.nowrap { flex-wrap: nowrap; }
+.charsheet .f-row > label:first-child { min-width: 110px; font-weight: 700; }
+
+/* ---------- Układ: wiersze ----------
+   1. dane postaci (2/3) | doświadczenie (1/3)
+   2. atrybuty | cechy plemienne, cechy, zdolności | alchemia, magia, okrzyki
+   3. BITWA: statystyki | ataki | obrona
+   4. archetypy | typy
+   5. sakiewka | ekwipunek | schowek
+   Sekcje w jednym wierszu mają zawsze tę samą wysokość.      */
+.charsheet main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.charsheet .wiersz {
+  display: grid;
+  gap: 10px;
+  align-items: stretch;          /* równa wysokość sekcji w wierszu */
+}
+.charsheet .wiersz.w-postac { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.charsheet .wiersz.w-3      { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.charsheet .wiersz.w-2      { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.charsheet section { margin: 0; min-width: 0; }
+.charsheet section section { margin-top: 8px; }
+
+/* każda sekcja w wierszu to karta */
+.charsheet .wiersz > section {
+  background: var(--tlo-3);
+  border: 1px solid var(--ramka);
+  border-radius: 6px;
+  padding: 8px 10px;
+  box-shadow: 0 1px 4px var(--cien), inset 0 0 0 3px rgba(184, 137, 59, 0.12);
+}
+/* pierwszy nagłówek w karcie bez górnego marginesu */
+.charsheet .wiersz > section > h2:first-child,
+.charsheet .wiersz > section > h3:first-child { margin-top: 2px; }
+
+/* nagłówek wiersza "Bitwa" */
+.charsheet .naglowek-wiersza {
+  margin: 6px 0 -2px;
+  padding: 4px 0;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 4px;
+  border-top: 3px double var(--zloto);
+  border-bottom: 3px double var(--zloto);
+  background: linear-gradient(90deg, transparent, var(--tlo-2), transparent);
+}
+
+/* pola i wiersze nie mogą rozpychać kolumn */
+.charsheet .wiersz input[type="text"],
+.charsheet .wiersz select { max-width: 100%; }
+.charsheet .wiersz label,
+.charsheet .wiersz span { overflow-wrap: normal; word-break: normal; }
+
+/* zagnieżdżone sekcje nie dostają podwójnej ramki */
+.charsheet section section {
+  box-shadow: none;
+  border-radius: 4px;
+}
+
+/* ---------- Nagłówek karty ---------- */
+.charsheet .header {
+  text-align: center;
+  padding: 12px 10px 14px;
+  background: linear-gradient(180deg, var(--tlo-2), var(--tlo));
+  border-top: 3px double var(--zloto);
+  border-bottom: 3px double var(--zloto);
+  border-radius: 4px;
+}
+
+.charsheet .header h1 {
+  margin: 0;
+  font-family: var(--font-naglowki);
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: var(--akcent);
+  text-shadow: 1px 1px 0 rgba(184, 137, 59, 0.35);
+}
+
+.charsheet .header > span {
+  font-style: italic;
+  color: var(--atrament-jasny);
+}
+
+/* ---------- Nagłówki ---------- */
+.charsheet h2,
+.charsheet h3 {
+  font-family: var(--font-naglowki);
+  color: var(--akcent);
+  margin: 10px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--zloto);
+  letter-spacing: 1px;
+}
+.charsheet h2 { font-size: 20px; text-transform: uppercase; }
+.charsheet h3 { font-size: 17px; }
+
+.charsheet h4 {
+  font-family: var(--font-naglowki);
+  font-size: 14px;
+  margin: 8px 0 4px;
+  color: var(--atrament);
+}
+
+.charsheet h5 {
+  margin: 2px 0;
+  font-size: 12px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--atrament-jasny);
+}
+
+/* ---------- Pola formularza ---------- */
+.charsheet input[type="text"],
+.charsheet input[type="number"],
+.charsheet select,
+.charsheet textarea {
+  font-family: var(--font-tekst);
+  font-size: 14px;
+  color: var(--atrament);
+  background: #fffdf6;
+  border: 1px solid var(--ramka);
+  border-radius: 3px;
+  padding: 2px 6px;
+  height: 26px;
+  margin: 1px 2px;
+  box-shadow: inset 0 1px 2px rgba(43, 33, 24, 0.12);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.charsheet input[type="number"] { text-align: center; }
+
+.charsheet input[type="number"]::-webkit-inner-spin-button,
+.charsheet input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.charsheet input[type="number"] { -moz-appearance: textfield; }
+
+.charsheet input:focus,
+.charsheet select:focus,
+.charsheet textarea:focus {
+  outline: none;
+  border-color: var(--akcent);
+  box-shadow: 0 0 0 2px rgba(122, 31, 31, 0.2);
+}
+
+.charsheet input::placeholder,
+.charsheet textarea::placeholder {
+  color: #a39379;
+  font-style: italic;
+}
+
+/* pola wyliczane automatycznie (disabled) */
+.charsheet input[disabled] {
+  background: var(--wyliczone);
+  font-weight: 700;
+  color: var(--akcent);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.charsheet select {
+  height: 28px;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.charsheet textarea {
+  width: 100%;
+  min-height: 52px;
+  height: auto;
+  padding: 5px 7px;
+  resize: vertical;
+  display: block;
+  line-height: 1.3;
+}
+
+/* ---------- Etykiety ---------- */
+.charsheet label {
+  font-weight: 500;
+}
+
+/* ---------- Przyciski rzutów ---------- */
+.charsheet button[type="roll"] {
+  font-family: var(--font-naglowki) !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  white-space: normal;
+  max-width: 100%;
+  text-transform: none;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fbf1d6;
+  background: linear-gradient(180deg, var(--akcent-jasny), var(--akcent));
+  border: 1px solid var(--zloto);
+  border-radius: 14px;
+  padding: 2px 8px !important;
+  min-height: 22px;
+  margin: 1px 3px;
+  cursor: pointer;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 2px var(--cien);
+  transition: transform 0.1s, filter 0.15s;
+}
+
+.charsheet button[type="roll"]::before {
+  color: var(--zloto);
+  margin-right: 3px;
+  font-size: 12px !important;
+}
+
+.charsheet button[type="roll"]:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.charsheet button[type="roll"]:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+/* ---------- Sekcje rozwijane (details/summary) ---------- */
+.charsheet details {
+  margin: 4px 0;
+}
+
+.charsheet summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.charsheet summary::-webkit-details-marker { display: none; }
+
+.charsheet summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 14px;
+  color: var(--zloto);
+  font-size: 13px;
+  transition: transform 0.15s;
+}
+
+.charsheet details[open] > summary::before {
+  content: "▾";
+}
+
+.charsheet summary:hover {
+  background: rgba(184, 137, 59, 0.16);
+}
+
+/* zagnieżdżenia: atrybut > umiejętność > bonusy */
+.charsheet details details {
+  margin-left: 12px;
+  padding-left: 8px;
+  border-left: 2px solid var(--zloto);
+}
+
+/* atrybuty główne (pierwszy poziom w kolumnie "lewa") */
+.charsheet .f-row.nowrap > details > summary {
+  font-family: var(--font-naglowki);
+  font-size: 15px;
+  background: linear-gradient(90deg, var(--tlo-2), transparent);
+  border-bottom: 1px solid rgba(139, 107, 61, 0.4);
+}
+
+.charsheet .f-row.nowrap > details {
+  width: 100%;
+}
+
+/* ---------- Powtarzalne sekcje Roll20 ---------- */
+.charsheet .repcontainer {
+  margin-top: 4px;
+}
+
+.charsheet .repitem {
+  background: rgba(233, 220, 188, 0.45);
+  border: 1px solid rgba(139, 107, 61, 0.45);
+  border-radius: 4px;
+  padding: 4px 6px;
+  margin: 4px 0;
+}
+
+.charsheet .itemcontrol {
+  opacity: 0.75;
+}
+.charsheet .itemcontrol:hover { opacity: 1; }
+
+.charsheet .itemcontrol button,
+.charsheet .repcontrol button {
+  font-family: var(--font-naglowki);
+  font-size: 11px;
+  color: var(--atrament);
+  background: var(--tlo-2);
+  border: 1px solid var(--ramka);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.charsheet .repcontrol button:hover,
+.charsheet .itemcontrol button:hover {
+  background: var(--zloto);
+  color: #fff;
+}
+
+.charsheet fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------- Linie poziome (nadpisują style inline) ---------- */
+.charsheet hr {
+  border: 0 !important;
+  height: 2px !important;
+  margin: 10px 0 !important;
+  background: linear-gradient(90deg, transparent, var(--zloto), transparent) !important;
+}
+
+/* ---------- Tabele (używane w opisach ataków/receptur) ---------- */
+.charsheet table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.charsheet td { padding: 2px 4px; vertical-align: middle; }
+
+/* ---------- Stopka ---------- */
+.charsheet footer {
+  margin-top: 12px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(139, 107, 61, 0.4);
+  font-size: 11px;
+  text-align: center;
+}
+
+
+
+/* ---------- Zwarte wiersze w węższych kolumnach ---------- */
+.charsheet div[style*="display: flex"][style*="gap: 10px"] { gap: 4px !important; }
+.charsheet div[style*="flex-direction: column"] {
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.15;
+}
+.charsheet input[style*="min-width: 100px"] { min-width: 60px !important; }
+.charsheet input[style*="min-width: 110px"] { min-width: 70px !important; }
+.charsheet td input[type="number"] { max-width: 70px; }
+
+/* wiersz atrybutu bez umiejętności (np. Wola) – wygląda jak pozostałe */
+.charsheet .naglowek {
+  font-family: var(--font-naglowki);
+  font-weight: 700;
+  padding: 4px 6px 4px 20px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--tlo-2), transparent);
+  border-bottom: 1px solid rgba(139, 107, 61, 0.4);
+  border-radius: 4px;
+}
+
+/* ---------- Wiersze w kolumnach zawijają się zamiast wychodzić poza ramkę ---------- */
+.charsheet .wiersz .f-row.nowrap { flex-wrap: wrap; }
+.charsheet .wiersz .f-row > label:first-child { min-width: 80px; flex: 0 1 auto; }
+.charsheet .wiersz .f-row > input,
+.charsheet .wiersz .f-row > select { flex: 1 1 50px; min-width: 0; }
+.charsheet .wiersz label[style*="display: flex"],
+.charsheet .wiersz div[style*="display: flex"]:not([style*="flex-direction: column"]) { flex-wrap: wrap; }
+.charsheet .wiersz input { min-width: 0; }
+.charsheet .wiersz summary[style*="display: flex"] { flex-wrap: wrap; }
+.charsheet .wiersz textarea { max-width: 100%; }
+.charsheet .wiersz details > select { max-width: 45%; }
+.charsheet .wiersz label[style*="flex-direction: column"] { max-width: 100%; }
+
+/* wiersz atrybutu w jednej linii: nazwa | wartość | Mod | przycisk */
+.charsheet .f-row > details > summary,
+.charsheet .f-row > .naglowek {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+.charsheet .f-row > details > summary > input[type="number"],
+.charsheet .f-row > .naglowek > input[type="number"] {
+  width: 42px !important;
+  flex: 0 0 42px;
+}
+.charsheet .f-row > details > summary > input[type="number"]:first-of-type,
+.charsheet .f-row > .naglowek > input[type="number"]:first-of-type { margin-left: auto !important; }
+.charsheet .f-row > details > summary > button[type="roll"],
+.charsheet .f-row > .naglowek > button[type="roll"] { flex: 0 0 auto; }
+.charsheet .f-row > details > summary > button[type="roll"],
+.charsheet .f-row > .naglowek > button[type="roll"] { min-width: 82px; }
+
+/* ---------- Dane postaci: pełna szerokość, pola w jednej linii ---------- */
+.charsheet .w-postac > .postac {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 14px;
+}
+.charsheet .postac .pole {
+  flex: 1 1 0;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+}
+.charsheet .postac .pole > label {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch !important;
+  gap: 2px !important;
+}
+.charsheet .postac .pole > label > span {
+  width: auto !important;
+  font-family: var(--font-naglowki);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--akcent);
+  letter-spacing: 0.5px;
+}
+.charsheet .postac .pole > label > input[type="text"] {
+  max-width: none !important;
+  min-width: 0 !important;
+  width: 100%;
+}
+/* Poziom Doświadczenia: dwa pola obok siebie */
+.charsheet .doswiadczenie .pole > label {
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center !important;
+}
+.charsheet .doswiadczenie .pole > label > span { grid-column: 1 / -1; }
+.charsheet .postac .pole > label > input[type="number"] { width: 100% !important; margin: 1px 0; }
+.charsheet .postac details { margin: 2px 0 0; }
+.charsheet .postac details > summary { font-size: 12px; padding: 2px 4px; }
+.charsheet .postac details input[type="text"] { min-width: 0 !important; max-width: 100% !important; }
+
+/* ---------- Sekcje zwijane (Magia) ---------- */
+.charsheet details.zwijana > summary { font-size: 14px; }
+
+/* ---------- Sakiewka ---------- */
+.charsheet .sakiewka .pole-waluty {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: center;
+  margin: 3px 0;
+}
+.charsheet .sakiewka .pole-waluty > span { font-weight: 700; }
+.charsheet .sakiewka .pole-waluty > input { width: 100%; }
+.charsheet .ekwipunek textarea,
+.charsheet .schowek textarea { min-height: 90px; }
+
+/* przycisk "Postuj" na dole karty sakiewki/ekwipunku/schowka */
+.charsheet .sakiewka,
+.charsheet .ekwipunek,
+.charsheet .schowek { display: flex; flex-direction: column; }
+.charsheet .sakiewka > button[type="roll"],
+.charsheet .ekwipunek > button[type="roll"],
+.charsheet .schowek > button[type="roll"] { align-self: flex-start; margin-top: 6px; }
+.charsheet .ekwipunek > textarea,
+.charsheet .schowek > textarea { flex: 1; }
+
+/* nagłówki sekcji w wierszach – jednolity rozmiar */
+.charsheet .wiersz > section > h2 {
+  font-size: 17px;
+  text-transform: none;
+}
+
+/* przyciski przy atrybutach – węższe, żeby wiersz mieścił się w 1/3 szerokości */
+.charsheet .f-row > details > summary > button[type="roll"],
+.charsheet .f-row > .naglowek > button[type="roll"] {
+  min-width: 52px;
+  max-width: 78px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 2px 6px !important;
+  font-size: 10px !important;
+}
+.charsheet .f-row > details > summary > input[type="number"],
+.charsheet .f-row > .naglowek > input[type="number"] {
+  width: 36px !important;
+  flex: 0 0 36px;
+  padding: 2px 2px;
+}
+.charsheet .f-row > details > summary,
+.charsheet .f-row > .naglowek { gap: 3px; padding-left: 4px; padding-right: 2px; }
+
+.charsheet .f-row > .naglowek { padding-left: 21px; }
+
+/* =====================================================================
+   ARCHETYP I TYP – formularz wyboru
+   ===================================================================== */
+.charsheet .wiersz.w-1 { grid-template-columns: minmax(0, 1fr); }
+
+.charsheet .archetyp-typ .repitem,
+.charsheet .archetyp-typ fieldset > .at-wiersz { padding: 8px; }
+
+.charsheet .at-wiersz {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.charsheet .at-kol {
+  min-width: 0;
+  padding: 8px 10px;
+  background: var(--tlo-3);
+  border: 1px solid rgba(139, 107, 61, 0.45);
+  border-radius: 6px;
+}
+
+.charsheet .at-wybor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px 10px;
+  margin-bottom: 6px;
+}
+
+.charsheet .at-pole,
+.charsheet .typ-wybor {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.charsheet .at-pole > span,
+.charsheet .typ-wybor > span {
+  font-family: var(--font-naglowki);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--akcent);
+  letter-spacing: 0.5px;
+}
+.charsheet .at-wybor select { min-width: 170px; height: 30px; font-size: 15px; }
+.charsheet .at-poziom input[type="number"] { width: 56px; }
+.charsheet .at-opis { margin: 4px 0 8px; }
+
+/* ---------- pokazywanie / ukrywanie ---------- */
+/* kolumna archetypu: poziomy dopiero po wyborze archetypu */
+.charsheet .at-archetyp > .flaga-archetyp[value=""] ~ .poziomy,
+.charsheet .at-archetyp > .flaga-archetyp[value=""] ~ .at-opis { display: none; }
+
+/* kolumna typu: najpierw komunikat, po wyborze archetypu – lista typów tego archetypu */
+.charsheet .typ-panel,
+.charsheet .typ-wybor { display: none; }
+.charsheet .typ-brak {
+  font-style: italic;
+  color: var(--atrament-jasny);
+  padding: 18px 8px;
+  text-align: center;
+  border: 1px dashed var(--ramka);
+  border-radius: 4px;
+}
+.charsheet .at-typ > .flaga-archetyp:not([value=""]) ~ .typ-brak { display: none; }
+.charsheet .at-typ > .flaga-archetyp:not([value=""]) ~ .typ-panel { display: flex; }
+.charsheet .at-typ > .flaga-archetyp[value="Alchemik"] ~ .typ-panel .typ-alchemik,
+.charsheet .at-typ > .flaga-archetyp[value="Czarownik"] ~ .typ-panel .typ-czarownik,
+.charsheet .at-typ > .flaga-archetyp[value="Guślarz"] ~ .typ-panel .typ-guslarz,
+.charsheet .at-typ > .flaga-archetyp[value="Herold"] ~ .typ-panel .typ-herold,
+.charsheet .at-typ > .flaga-archetyp[value="Kapłan"] ~ .typ-panel .typ-kaplan,
+.charsheet .at-typ > .flaga-archetyp[value="Kawalerzysta"] ~ .typ-panel .typ-kawalerzysta,
+.charsheet .at-typ > .flaga-archetyp[value="Łotr"] ~ .typ-panel .typ-lotr,
+.charsheet .at-typ > .flaga-archetyp[value="Mag"] ~ .typ-panel .typ-mag,
+.charsheet .at-typ > .flaga-archetyp[value="Strzelec"] ~ .typ-panel .typ-strzelec,
+.charsheet .at-typ > .flaga-archetyp[value="Władca Bestii"] ~ .typ-panel .typ-wladcabestii,
+.charsheet .at-typ > .flaga-archetyp[value="Wojownik"] ~ .typ-panel .typ-wojownik { display: flex; }
+
+/* szczegóły typu dopiero po wyborze typu */
+.charsheet .at-typ > .flaga-typ[value=""] ~ .typ-szczegoly { display: none; }
+.charsheet .at-typ > .flaga-archetyp[value=""] ~ .typ-szczegoly { display: none; }
+
+/* ---------- lista poziomów ---------- */
+.charsheet .poziomy { display: flex; flex-direction: column; gap: 4px; }
+.charsheet .poziom-blok {
+  border-left: 3px solid var(--zloto);
+  background: rgba(233, 220, 188, 0.35);
+  border-radius: 0 4px 4px 0;
+  padding: 3px 6px 4px;
+  transition: opacity 0.15s;
+}
+.charsheet .poziom-naglowek {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.charsheet .poziom-nr {
+  flex: 0 0 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--akcent);
+  color: #fbf1d6;
+  font-family: var(--font-naglowki);
+  font-size: 11px;
+  font-weight: 700;
+}
+.charsheet .poziom-naglowek > input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+}
+.charsheet .poziom-blok textarea { min-height: 66px; margin-top: 3px; }
+
+/* poziomy jeszcze nieosiągnięte – przygaszone */
+.charsheet .odbl[value="0"] + .poziom-blok { opacity: 0.45; border-left-color: rgba(139, 107, 61, 0.35); }
+.charsheet .odbl[value="0"] + .poziom-blok .poziom-nr { background: var(--ramka); }
+
+/* ---------- Droga Mazari (3. poziom wyboru – tylko dla typu Mazari, tuż pod typem) ---------- */
+.charsheet .droga-panel {
+  display: none;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 10px;
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  background: rgba(184, 137, 59, 0.12);
+  border-left: 3px solid var(--akcent);
+  border-radius: 0 4px 4px 0;
+}
+.charsheet .at-typ > .flaga-typ[value="Mazari"] ~ .droga-panel { display: flex; }
+.charsheet .droga-panel select { min-width: 170px; height: 30px; font-size: 15px; }
+.charsheet .droga-info { font-size: 11px; font-style: italic; color: var(--atrament-jasny); flex: 1 1 160px; }
+
+/* =====================================================================
+   Obrona – Ustawienia Obrony / Dodaj Pancerz
+   ===================================================================== */
+.charsheet .ustawienia-obrony { margin-top: 14px; font-size: 17px; }
+.charsheet details.dodaj-pancerz > summary {
+  display: inline-block;
+  font-family: var(--font-naglowki);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fbf1d6;
+  background: linear-gradient(180deg, var(--akcent-jasny), var(--akcent));
+  border: 1px solid var(--zloto);
+  border-radius: 14px;
+  padding: 3px 12px;
+  box-shadow: 0 1px 2px var(--cien);
+}
+.charsheet details.dodaj-pancerz > summary::before { content: "+"; color: var(--zloto); width: auto; margin-right: 5px; font-size: 14px; }
+.charsheet details.dodaj-pancerz[open] > summary::before { content: "−"; }
+.charsheet details.dodaj-pancerz > summary:hover { filter: brightness(1.15); background: linear-gradient(180deg, var(--akcent-jasny), var(--akcent)); }
+
+/* =====================================================================
+   Punkty Doświadczenia / Splendor / Poziom Doświadczenia
+   ===================================================================== */
+.charsheet .pd-wiersz {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+.charsheet .pd-pole { display: flex; flex-direction: column; gap: 2px; }
+.charsheet .pd-pole > span {
+  font-family: var(--font-naglowki);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--akcent);
+  letter-spacing: 0.5px;
+}
+.charsheet .pd-pole > input { width: 100%; margin: 1px 0; }
+.charsheet input.liczone {
+  background: var(--wyliczone);
+  font-weight: 700;
+  color: var(--akcent);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+/* =====================================================================
+   Listy przedmiotów (Przedmioty Podręczne, Schowek)
+   ===================================================================== */
+.charsheet .ekwipunek > fieldset,
+.charsheet .schowek > fieldset { margin-bottom: 4px; }
+.charsheet .ekwipunek .repitem,
+.charsheet .schowek .repitem,
+.charsheet .pd-lista .repitem { padding: 2px 4px; margin: 3px 0; }
+.charsheet details.przedmiot { margin: 0; }
+.charsheet details.przedmiot > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+}
+.charsheet details.przedmiot > summary > input[type="text"] { flex: 1 1 auto; min-width: 0; font-weight: 600; }
+.charsheet .przedmiot-ciezar-pokaz { display: flex; align-items: center; gap: 2px; font-size: 12px; color: var(--atrament-jasny); white-space: nowrap; }
+.charsheet .przedmiot-ciezar-pokaz > input {
+  width: 44px; height: 22px; padding: 0 2px; font-size: 12px;
+  background: transparent; border: 0; box-shadow: none; text-align: right; pointer-events: none;
+}
+.charsheet .przedmiot-szczegoly { padding: 4px 4px 2px 20px; }
+.charsheet .przedmiot-dol { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.charsheet .przedmiot-dol .pd-pole { width: 90px; }
+.charsheet .przedmioty-suma {
+  display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+  margin-top: 4px; font-size: 13px; font-weight: 700;
+}
+.charsheet .przedmioty-suma > input { width: 64px; background: var(--wyliczone); border-style: dashed; font-weight: 700; color: var(--akcent); box-shadow: none; }
+.charsheet details.notatki { margin-top: 8px; border-top: 1px solid rgba(139, 107, 61, 0.4); padding-top: 4px; }
+.charsheet details.notatki > summary { font-size: 13px; }
+.charsheet details.notatki textarea { min-height: 60px; }
+.charsheet .ekwipunek > textarea,
+.charsheet .schowek > textarea { flex: none; }
+
+/* =====================================================================
+   Wiersz "Doświadczenie" – Zdobyte / Wydane
+   ===================================================================== */
+.charsheet .pd-linia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 70px;
+  align-items: end;
+  gap: 8px;
+}
+.charsheet .pd-linia > input[type="text"] { width: 100%; }
+.charsheet .pd-wartosc > input { text-align: center; }
+.charsheet .przedmiot-szczegoly { padding: 4px 2px 2px 8px; }
+.charsheet .przedmiot-szczegoly textarea { margin: 0; width: 100%; }
+.charsheet details.przedmiot { min-width: 0; }
+.charsheet fieldset { min-width: 0; max-width: 100%; }
+
+/* =====================================================================
+   Bonusy umiejętności – zawsze w jednym wierszu z polem wartości
+   ===================================================================== */
+.charsheet .atrybuty-sekcja fieldset > div[style*="display: flex"] {
+  flex-wrap: nowrap !important;
+  gap: 4px !important;
+}
+.charsheet .atrybuty-sekcja fieldset > div[style*="display: flex"] > input[type="text"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+.charsheet .atrybuty-sekcja fieldset > div[style*="display: flex"] > input[type="number"] {
+  flex: 0 0 42px;
+  width: 42px !important;
+}
+.charsheet .atrybuty-sekcja fieldset > div[style*="display: flex"] > button[type="roll"] { flex: 0 0 auto; }
+
+/* Umiejętności Specjalne w kolumnie atrybutów */
+.charsheet .atrybuty-sekcja .umiejetnosci-specjalne { margin-top: 14px; }
+
+/* =====================================================================
+   Cechy (Plemię / pozytywne / negatywne) i Zdolności – listy
+   ===================================================================== */
+.charsheet .cechy-sekcja h4.kategoria {
+  margin: 8px 0 2px;
+  font-size: 13px;
+  color: var(--akcent);
+  border-bottom: 1px dotted rgba(139, 107, 61, 0.5);
+}
+.charsheet .cechy-sekcja h4.kategoria:first-of-type { margin-top: 2px; }
+.charsheet .cechy-sekcja details.przedmiot > summary > button[type="roll"] { flex: 0 0 auto; }
+.charsheet .cechy-sekcja .repitem { padding: 2px 4px; margin: 3px 0; }
+.charsheet .cechy-sekcja h3 + h4.kategoria { margin-top: 2px; }
+
+/* wiersz umiejętności: nazwa | wartość | Rzut | Bonus [pole] – Bonus nigdy nie odrywa się od pola */
+.charsheet summary.umiejetnosc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 4px;
+}
+.charsheet summary.umiejetnosc > input[type="number"],
+.charsheet .bonus-umiejetnosci > input[type="number"] {
+  width: 38px !important;
+  margin: 1px 0 !important;
+  padding: 2px 2px;
+}
+.charsheet summary.umiejetnosc > button[type="roll"] { margin-left: 0 !important; }
+.charsheet .bonus-umiejetnosci {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--atrament-jasny);
+}
+
+/* wiersz umiejętności zawsze w jednej linii: nazwa | wartość | Rzut | Bonus [pole]
+   (długa nazwa łamie się w dwie linijki zamiast spychać Bonus niżej) */
+.charsheet summary.umiejetnosc { flex-wrap: nowrap; gap: 3px; padding-right: 2px; }
+.charsheet summary.umiejetnosc > input[type="number"],
+.charsheet .bonus-umiejetnosci > input[type="number"] { width: 34px !important; flex: 0 0 34px; }
+.charsheet summary.umiejetnosc > button[type="roll"] { flex: 0 0 auto; padding: 2px 5px !important; }
+.charsheet summary.umiejetnosc > button[type="roll"]::before { display: none; }
+.charsheet .bonus-umiejetnosci { flex: 0 0 auto; font-size: 11px; gap: 2px; }
+
+/* =====================================================================
+   PRZYCIEMNIENIE I OZDOBNIKI
+   Ozdobniki to obrazki PNG z zewnętrznymi adresami (https). Grafik wpisanych
+   bezpośrednio w CSS Roll20 nie akceptuje – wyłącza wtedy styl okienek rzutów.
+   ===================================================================== */
+.charsheet {
+  /* delikatnie ciemniejszy pergamin */
+  --tlo: #e4d5b3;
+  --tlo-2: #d6c294;
+  --tlo-3: #ecdfbf;
+  --wyliczone: #d7c49a;
+  --pole: #f6eedb;
+  --cien: rgba(43, 33, 24, 0.32);
+  --ozd-ramie-l: none;
+  --ozd-ramie-p: none;
+  --ozd-tytul: none;
+  --ozd-koniec: none;
+  --ozd-koniec-l: none;
+  --ozd-rog: none;
+  --ozd-rog-dp: none;
+  --ozd-rog-pg: none;
+  --ozd-rog-ld: none;
+}
+
+.charsheet input[type="text"],
+.charsheet input[type="number"],
+.charsheet select,
+.charsheet textarea { background-color: var(--pole); }
+.charsheet input[disabled],
+.charsheet input.liczone,
+.charsheet .przedmioty-suma > input { background-color: var(--wyliczone); }
+
+/* ---------- tytuł karty: zawijas pod nazwą ---------- */
+.charsheet .header h1::after {
+  content: "";
+  display: block;
+  width: 300px;
+  max-width: 90%;
+  height: 32px;
+  margin: 4px auto 2px;
+  background: var(--ozd-tytul) center / contain no-repeat;
+}
+
+/* ---------- nagłówki wierszy (POSTAĆ, BITWA, EKWIPUNEK, DOŚWIADCZENIE) ---------- */
+.charsheet .naglowek-wiersza {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  margin: 10px 0 2px;
+}
+.charsheet .naglowek-wiersza::before,
+.charsheet .naglowek-wiersza::after {
+  content: "";
+  flex: 0 1 240px;
+  height: 40px;
+  background: var(--ozd-ramie-l) right center / contain no-repeat;
+}
+.charsheet .naglowek-wiersza::after { background-image: var(--ozd-ramie-p); background-position: left center; }
+
+/* ---------- nagłówki sekcji: podkreślenie z zawijasem ----------
+   kolumna lewa  -> zawijas po lewej
+   kolumna prawa -> zawijas po prawej
+   kolumna środkowa / sekcja na całą szerokość -> zawijasy po obu stronach */
+.charsheet .wiersz section > h2,
+.charsheet .wiersz section > h3 {
+  --linia: linear-gradient(#8a6a32, #8a6a32);
+  border-bottom: 0;
+  padding-bottom: 12px;
+  background-repeat: no-repeat;
+}
+/* lewa */
+.charsheet .wiersz > section:first-child h2,
+.charsheet .wiersz > section:first-child h3 {
+  background-image: var(--ozd-koniec-l), var(--linia);
+  background-position: left bottom, right bottom 8px;
+  background-size: 60px 18px, calc(100% - 56px) 1.6px;
+}
+/* prawa */
+.charsheet .wiersz > section:last-child h2,
+.charsheet .wiersz > section:last-child h3 {
+  background-image: var(--ozd-koniec), var(--linia);
+  background-position: right bottom, left bottom 8px;
+  background-size: 60px 18px, calc(100% - 56px) 1.6px;
+}
+/* środek i sekcje na całą szerokość: symetrycznie */
+.charsheet .wiersz.w-3 > section:nth-child(2) h2,
+.charsheet .wiersz.w-3 > section:nth-child(2) h3,
+.charsheet .wiersz.w-1 > section h2,
+.charsheet .wiersz.w-1 > section h3 {
+  text-align: center;
+  background-image: var(--ozd-koniec-l), var(--ozd-koniec), var(--linia);
+  background-position: left bottom, right bottom, center bottom 8px;
+  background-size: 60px 18px, 60px 18px, calc(100% - 112px) 1.6px;
+}
+
+/* ---------- narożniki kart: po zewnętrznej stronie kolumny ---------- */
+.charsheet .wiersz > section {
+  background-repeat: no-repeat;
+  background-size: 40px 40px, 40px 40px;
+}
+/* lewa kolumna – narożniki po lewej (górny nad tytułem, więc tytuł lekko odsunięty) */
+.charsheet .wiersz > section:first-child {
+  background-image: var(--ozd-rog), var(--ozd-rog-ld);
+  background-position: left 3px top 3px, left 3px bottom 3px;
+}
+/* prawa kolumna – narożniki po prawej */
+.charsheet .wiersz > section:last-child {
+  background-image: var(--ozd-rog-pg), var(--ozd-rog-dp);
+  background-position: right 3px top 3px, right 3px bottom 3px;
+}
+/* środek i całe szerokości – symetrycznie na dole */
+.charsheet .wiersz.w-3 > section:nth-child(2),
+.charsheet .wiersz.w-1 > section {
+  background-image: var(--ozd-rog-ld), var(--ozd-rog-dp);
+  background-position: left 3px bottom 3px, right 3px bottom 3px;
+}
+/* odsunięcie tytułu w lewej kolumnie, żeby nie nachodził na narożnik */
+.charsheet .wiersz > section:first-child > h2:first-child,
+.charsheet .wiersz > section:first-child > h3:first-child,
+.charsheet .w-postac > section:first-child { padding-left: 30px; }
+.charsheet .w-postac > section:first-child { padding-left: 34px; }
+
+/* ---------- stopka ---------- */
+.charsheet footer { border-top: 0; }
+.charsheet footer::before {
+  content: "";
+  display: block;
+  width: 300px;
+  max-width: 90%;
+  height: 32px;
+  margin: 0 auto 4px;
+  background: var(--ozd-tytul) center / contain no-repeat;
+  opacity: 0.8;
+}
+
+/* =====================================================================
+   ZDROWIE (statystyki w BITWIE) – wiersze i akapity
+   ===================================================================== */
+.charsheet .zdrowie-sekcja .stat {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  margin: 3px 0;
+}
+.charsheet .zdrowie-sekcja .stat-nazwa { font-weight: 600; line-height: 1.15; }
+.charsheet .zdrowie-sekcja .stat-wartosci { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.charsheet .zdrowie-sekcja .stat-wartosci > input[type="number"] { width: 56px; margin: 1px 0; }
+.charsheet .zdrowie-sekcja .stat-wartosci > button[type="roll"] { margin-left: 4px; }
+.charsheet .zdrowie-sekcja .stat-sep { color: var(--atrament-jasny); }
+.charsheet .zdrowie-sekcja > details { margin: 0 0 6px 4px; }
+
+/* akapity: Heroizm / Akcje / Zmęczenie */
+.charsheet .zdrowie-sekcja h4.akapit {
+  margin: 14px 0 6px;
+  padding-bottom: 3px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--akcent);
+  border-bottom: 1px solid rgba(139, 107, 61, 0.55);
+}
+
+/* miejsce na dolne narożniki */
+.charsheet .wiersz > section { padding-bottom: 34px; }
+/* odstęp od górnych narożników (kolumny lewe i prawe) */
+.charsheet .wiersz > section:first-child,
+.charsheet .wiersz > section:last-child { padding-top: 26px; }
+.charsheet .wiersz.w-3 > section:nth-child(2),
+.charsheet .wiersz.w-1 > section { padding-top: 26px; }
+
+/* ---------- mniejszy nagłówek karty ---------- */
+.charsheet .header { padding: 6px 10px 8px; }
+.charsheet .header h1 { font-size: 22px; letter-spacing: 1.5px; }
+.charsheet .header h1::after { width: 220px; height: 22px; margin: 2px auto 0; }
+.charsheet .header > span { font-size: 13px; }
+
+/* ---------- przyciski resetów w sekcji Zdrowie ---------- */
+.charsheet .zdrowie-sekcja .reset { margin: 4px 0 8px; }
+.charsheet .zdrowie-sekcja .reset button[type="roll"] { margin-left: 0; }
+
+/* poziomy archetypu/typu: widoczny tylko jeden poziom ponad aktualny */
+.charsheet .odbl[value="2"] + .poziom-blok { display: none; }
+
+/* =====================================================================
+   Wiersz Ubiór / Broń / Pancerz
+   ===================================================================== */
+.charsheet .ubior-linia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px 58px;
+  align-items: end;
+  gap: 6px;
+}
+.charsheet .ubior-linia > input[type="text"] { width: 100%; margin: 1px 0; }
+.charsheet .ubior-linia .pd-pole > input { text-align: center; }
+.charsheet .ubior .repitem { padding: 2px 4px; margin: 3px 0; }
+.charsheet .ubior h4.akapit,
+.charsheet .pancerze h4.akapit {
+  margin: 14px 0 6px; padding-bottom: 3px; font-size: 15px; letter-spacing: 1px;
+  color: var(--akcent); border-bottom: 1px solid rgba(139, 107, 61, 0.55);
+}
+
+/* Broń */
+.charsheet .bronie .repitem { padding: 2px 4px; margin: 3px 0; }
+.charsheet .bron-kat > input {
+  width: 58px; height: 22px; padding: 0 4px; font-size: 11px; text-align: center;
+  background: var(--tlo-2); border: 1px solid rgba(139, 107, 61, 0.5); border-radius: 10px;
+  box-shadow: none; pointer-events: none; color: var(--atrament);
+}
+.charsheet .bron .przedmiot-szczegoly { display: flex; flex-direction: column; gap: 6px; }
+.charsheet .bron .przedmiot-szczegoly select { width: 100%; }
+.charsheet .bron-pola {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr);
+  gap: 6px;
+}
+.charsheet .bron-pola .pd-pole > input,
+.charsheet .bron-pola .pd-pole > select { width: 100%; }
+.charsheet .bron .przedmiot-szczegoly .pd-pole > input[type="text"] { width: 100%; }
+
+/* Pancerz */
+.charsheet .zbroja-slot {
+  margin: 4px 0 8px;
+  padding: 4px 6px 6px;
+  border-left: 3px solid var(--zloto);
+  background: rgba(233, 220, 188, 0.35);
+  border-radius: 0 4px 4px 0;
+}
+.charsheet .zbroja-slot > input[type="text"] { width: 100%; font-weight: 600; margin: 1px 0 3px; }
+.charsheet .zbroja-staty { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.charsheet .pancerze > div.zbroja-slot:last-of-type .zbroja-staty { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.charsheet .zbroja-staty .pd-pole > span { font-size: 10px; letter-spacing: 0; }
+.charsheet .zbroja-staty .pd-pole > input { width: 100%; text-align: center; padding: 2px; }
+.charsheet details.dodaj-kolejny { margin: 4px 0 6px; }
+.charsheet details.dodaj-kolejny[open] > summary { margin-bottom: 4px; }
+
+/* =====================================================================
+   Rysopis + Opis Postaci
+   ===================================================================== */
+.charsheet .w-postac > .postac.dane > h3 { flex: 1 1 100%; margin: 0 0 2px; }
+.charsheet .w-postac > .postac.dane > .opis-postaci { flex: 1 1 100%; }
+.charsheet .opis-postaci textarea { width: 100%; min-height: 110px; }
+.charsheet h4.akapit {
+  margin: 14px 0 6px;
+  padding-bottom: 3px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--akcent);
+  border-bottom: 1px solid rgba(139, 107, 61, 0.55);
+}
+.charsheet .opis-postaci h4.akapit { margin-top: 8px; }
+
+/* Splendor własny | Splendor | Poziom Doświadczenia */
+.charsheet .pd-wiersz.pd-wiersz-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.charsheet .pd-wiersz-3 .pd-pole > span { font-size: 11px; letter-spacing: 0; }
+.charsheet .zdrowie-sekcja .stat-info { font-size: 11px; font-style: italic; }
+
+/* Celowanie – jeden przycisk */
+.charsheet .dodaj-celowanie { margin: 2px 0 8px; }
+
+/* Pancerz / Tarcza – wybór z listy */
+.charsheet .wybor-z-listy { margin-bottom: 4px; }
+.charsheet .wybor-z-listy select { width: 100%; height: 28px; }
+
+/* Ozdoby / Tarcza jako tytuły */
+.charsheet .wiersz section > h3.podtytul { margin-top: 16px; }
+
+/* =====================================================================
+   Obrona: Modyfikator w jednej linii, Zasłona z ptaszkiem, Odskok
+   ===================================================================== */
+.charsheet .wiersz .f-row.nowrap.mod-obrony { flex-wrap: nowrap; }
+.charsheet .f-row.mod-obrony > input[type="number"] { flex: 1 1 0; min-width: 0; width: auto; }
+.charsheet .zaslona-uzyta {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 12px; color: var(--atrament-jasny); cursor: pointer; white-space: nowrap;
+}
+.charsheet .zaslona-uzyta > input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--akcent); cursor: pointer; }
+
+/* Pancerz i Odporność w sekcji Zdrowie – małe okienka */
+.charsheet .zdrowie-sekcja .stat-male .stat-wartosci > input[type="number"] { width: 44px; }
+
+/* =====================================================================
+   Portret (Postać, prawa kolumna – górna część)
+   ===================================================================== */
+.charsheet .w-postac > .postac.doswiadczenie { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.charsheet .portret-blok > h3 { margin-top: 0; }
+.charsheet .portret {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  border: 1px solid var(--ramka);
+  border-radius: 4px;
+  background: var(--tlo-2);
+  box-shadow: inset 0 0 0 3px var(--tlo-3), inset 0 0 12px rgba(43, 33, 24, 0.25);
+  overflow: hidden;
+}
+.charsheet .portret > img {
+  position: absolute; inset: 4px;
+  width: calc(100% - 8px); height: calc(100% - 8px);
+  object-fit: contain;
+}
+.charsheet .portret-pusty {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-naglowki); font-size: 13px; color: var(--atrament-jasny); opacity: 0.7;
+}
+/* jest adres -> pokaż obrazek z adresu, ukryj awatar; brak adresu -> awatar */
+.charsheet .portret > .flaga-portret[value=""] ~ .portret-url { display: none; }
+.charsheet .portret > .flaga-portret:not([value=""]) ~ .portret-awatar { display: none; }
+.charsheet .portret-adres > input { width: 100%; }
+.charsheet .pd-blok { border-top: 1px solid rgba(139, 107, 61, 0.45); padding-top: 8px; margin-top: 4px; }
+
+/* =====================================================================
+   Kolumna środkowa BITWY: Akcje (góra) + Ataki (dół)
+   ===================================================================== */
+.charsheet .kolumna-stos { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.charsheet .kolumna-stos > section {
+  background-color: var(--tlo-3);
+  border: 1px solid var(--ramka);
+  border-radius: 6px;
+  padding: 26px 10px 34px;
+  box-shadow: 0 1px 4px var(--cien), inset 0 0 0 3px rgba(184, 137, 59, 0.12);
+  background-image: var(--ozd-rog-ld), var(--ozd-rog-dp);
+  background-position: left 3px bottom 3px, right 3px bottom 3px;
+  background-size: 40px 40px, 40px 40px;
+  background-repeat: no-repeat;
+}
+.charsheet .kolumna-stos > section.ataki { flex: 1 1 auto; }
+.charsheet .kolumna-stos > section > h3 {
+  text-align: center;
+  border-bottom: 0;
+  padding-bottom: 12px;
+  background-image: var(--ozd-koniec-l), var(--ozd-koniec), linear-gradient(#8a6a32, #8a6a32);
+  background-position: left bottom, right bottom, center bottom 8px;
+  background-size: 60px 18px, 60px 18px, calc(100% - 112px) 1.6px;
+  background-repeat: no-repeat;
+}
+.charsheet .kolumna-stos > section.ataki h3 {
+  text-align: center;
+  border-bottom: 0;
+  padding-bottom: 12px;
+  background-image: var(--ozd-koniec-l), var(--ozd-koniec), linear-gradient(#8a6a32, #8a6a32);
+  background-position: left bottom, right bottom, center bottom 8px;
+  background-size: 60px 18px, 60px 18px, calc(100% - 112px) 1.6px;
+  background-repeat: no-repeat;
+}
+
+/* przyciski akcji (Użyj, Nowa tura, Przygotowanie) – wygląd jak przyciski rzutów */
+.charsheet button[type="action"].przycisk-akcji {
+  font-family: var(--font-naglowki) !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  color: #fbf1d6;
+  background: linear-gradient(180deg, #4f6b3a, #3b5229);
+  border: 1px solid var(--zloto);
+  border-radius: 14px;
+  padding: 2px 10px !important;
+  min-height: 22px;
+  margin: 1px 3px;
+  cursor: pointer;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 2px var(--cien);
+}
+.charsheet button[type="action"].przycisk-akcji:hover { filter: brightness(1.15); }
+.charsheet .akcje-przyciski { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+.charsheet .w-postac > .postac.dane { align-content: flex-start; }
+.charsheet .w-postac > .postac.dane .opis-postaci textarea { min-height: 200px; }
+
+/* ---------- Portret i Doświadczenie jako dwa okienka ---------- */
+.charsheet .stos-postac > section.portret-sekcja { flex: 1 1 auto; }
+.charsheet .stos-postac .portret { height: 210px; }
+.charsheet .stos-postac > section.portret-sekcja > h3 { margin-top: 0; }
+.charsheet .stos-postac > section.postac.doswiadczenie > h3 { margin-top: 0; }
+.charsheet .pd-wiersz.pd-wiersz-1 { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- przyciski akcji w tym samym kolorze co pozostałe ---------- */
+.charsheet button[type="action"].przycisk-akcji {
+  background: linear-gradient(180deg, var(--akcent-jasny), var(--akcent));
+}
+
+/* ---------- Splendor w Obronie ---------- */
+.charsheet .obrona .stat-info { font-size: 11px; font-style: italic; color: var(--atrament-jasny); }
+
+/* ---------- stosy w kolumnach skrajnych: zdobienia po zewnętrznej stronie ---------- */
+.charsheet .wiersz > .kolumna-stos:first-child > section {
+  background-image: var(--ozd-rog), var(--ozd-rog-ld);
+  background-position: left 3px top 3px, left 3px bottom 3px;
+}
+.charsheet .wiersz > .kolumna-stos:first-child > section > h3 {
+  text-align: left;
+  padding-left: 22px;
+  background-image: var(--ozd-koniec-l), linear-gradient(#8a6a32, #8a6a32);
+  background-position: left bottom, right bottom 8px;
+  background-size: 60px 18px, calc(100% - 56px) 1.6px;
+}
+.charsheet .wiersz > .kolumna-stos:last-child > section {
+  background-image: var(--ozd-rog-pg), var(--ozd-rog-dp);
+  background-position: right 3px top 3px, right 3px bottom 3px;
+}
+.charsheet .wiersz > .kolumna-stos:last-child > section > h3 {
+  text-align: left;
+  background-image: var(--ozd-koniec), linear-gradient(#8a6a32, #8a6a32);
+  background-position: right bottom, left bottom 8px;
+  background-size: 60px 18px, calc(100% - 56px) 1.6px;
+}
+.charsheet .wiersz > .kolumna-stos:first-child > section.zdrowie-sekcja:not(.akcje-sekcja) { flex: 1 1 auto; }
+
+/* =====================================================================
+   OZDOBNIKI BEZ GRAFIK (same znaki i linie CSS – akceptowane przez Roll20)
+   ===================================================================== */
+.charsheet { --zl: #8a6a32; }
+
+/* ---------- tytuł karty ---------- */
+.charsheet .header h1::after {
+  content: "❖";
+  display: block;
+  width: 240px;
+  max-width: 90%;
+  height: auto;
+  margin: 0 auto;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--zl);
+  text-shadow: none;
+  letter-spacing: 0;
+  background: linear-gradient(90deg, transparent, var(--zl) 20%, var(--zl) 44%, transparent 44%, transparent 56%, var(--zl) 56%, var(--zl) 80%, transparent) center / 100% 1.4px no-repeat;
+}
+
+/* ---------- nagłówki wierszy ---------- */
+.charsheet .naglowek-wiersza::before,
+.charsheet .naglowek-wiersza::after {
+  flex: 0 1 230px;
+  height: 20px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--zl);
+  letter-spacing: 0;
+  background-repeat: no-repeat;
+}
+.charsheet .naglowek-wiersza::before {
+  content: "❧  ◆";
+  text-align: right;
+  background-image:
+    linear-gradient(90deg, transparent, var(--zl)),
+    linear-gradient(90deg, transparent, var(--zl));
+  background-position: left calc(50% - 3px), left calc(50% + 3px);
+  background-size: calc(100% - 44px) 1.4px, calc(100% - 70px) 1px;
+}
+.charsheet .naglowek-wiersza::after {
+  content: "◆  ☙";
+  text-align: left;
+  background-image:
+    linear-gradient(90deg, var(--zl), transparent),
+    linear-gradient(90deg, var(--zl), transparent);
+  background-position: right calc(50% - 3px), right calc(50% + 3px);
+  background-size: calc(100% - 44px) 1.4px, calc(100% - 70px) 1px;
+}
+
+/* ---------- podkreślenia tytułów sekcji ---------- */
+.charsheet .wiersz section > h2,
+.charsheet .wiersz section > h3 {
+  position: relative;
+  padding-bottom: 10px;
+  background-image: linear-gradient(var(--zl), var(--zl)) !important;
+  background-repeat: no-repeat !important;
+  background-size: calc(100% - 20px) 1.6px !important;
+  background-position: right bottom 5px !important;
+}
+.charsheet .wiersz section > h2::after,
+.charsheet .wiersz section > h3::after {
+  content: "❧";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  font-size: 14px;
+  line-height: 14px;
+  color: var(--zl);
+  transform: scaleX(-1);
+  letter-spacing: 0;
+}
+/* prawa kolumna: ozdobnik po prawej */
+.charsheet .wiersz > section:last-child h2,
+.charsheet .wiersz > section:last-child h3,
+.charsheet .wiersz > .kolumna-stos:last-child > section h3 { background-position: left bottom 5px !important; }
+.charsheet .wiersz > section:last-child h2::after,
+.charsheet .wiersz > section:last-child h3::after,
+.charsheet .wiersz > .kolumna-stos:last-child > section h3::after { left: auto; right: 0; transform: none; }
+/* lewa kolumna: ozdobnik po lewej (domyślnie) */
+.charsheet .wiersz > section:first-child h2,
+.charsheet .wiersz > section:first-child h3,
+.charsheet .wiersz > .kolumna-stos:first-child > section h3 { background-position: right bottom 5px !important; }
+.charsheet .wiersz > section:first-child h2::after,
+.charsheet .wiersz > section:first-child h3::after,
+.charsheet .wiersz > .kolumna-stos:first-child > section h3::after { left: 0; right: auto; transform: scaleX(-1); }
+/* środek i całe szerokości: symetrycznie */
+.charsheet .wiersz.w-3 > section:nth-child(2) h2,
+.charsheet .wiersz.w-3 > section:nth-child(2) h3,
+.charsheet .wiersz.w-1 > section h2,
+.charsheet .wiersz.w-1 > section h3 {
+  background-size: calc(100% - 40px) 1.6px !important;
+  background-position: center bottom 5px !important;
+}
+.charsheet .wiersz.w-3 > section:nth-child(2) h2::after,
+.charsheet .wiersz.w-3 > section:nth-child(2) h3::after,
+.charsheet .wiersz.w-1 > section h2::after,
+.charsheet .wiersz.w-1 > section h3::after { left: auto; right: 0; transform: none; }
+.charsheet .wiersz.w-3 > section:nth-child(2) h2::before,
+.charsheet .wiersz.w-3 > section:nth-child(2) h3::before,
+.charsheet .wiersz.w-1 > section h2::before,
+.charsheet .wiersz.w-1 > section h3::before {
+  content: "❧";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  font-size: 14px;
+  line-height: 14px;
+  color: var(--zl);
+  transform: scaleX(-1);
+}
+
+/* ---------- narożniki kart: podwójna linia + romb ---------- */
+.charsheet .wiersz > section,
+.charsheet .kolumna-stos > section { position: relative; background-image: none !important; }
+.charsheet .wiersz > section::before,
+.charsheet .wiersz > section::after,
+.charsheet .kolumna-stos > section::before,
+.charsheet .kolumna-stos > section::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0 double var(--zl);
+  pointer-events: none;
+}
+/* lewe kolumny: lewy górny i lewy dolny */
+.charsheet .wiersz > section:first-child::before,
+.charsheet .wiersz > .kolumna-stos:first-child > section::before { top: 4px; left: 4px; border-top-width: 4px; border-left-width: 4px; border-top-left-radius: 3px; }
+.charsheet .wiersz > section:first-child::after,
+.charsheet .wiersz > .kolumna-stos:first-child > section::after { bottom: 4px; left: 4px; border-bottom-width: 4px; border-left-width: 4px; border-bottom-left-radius: 3px; }
+/* prawe kolumny: prawy górny i prawy dolny */
+.charsheet .wiersz > section:last-child::before,
+.charsheet .wiersz > .kolumna-stos:last-child > section::before { top: 4px; right: 4px; left: auto; border-top-width: 4px; border-right-width: 4px; border-left-width: 0; border-top-right-radius: 3px; }
+.charsheet .wiersz > section:last-child::after,
+.charsheet .wiersz > .kolumna-stos:last-child > section::after { bottom: 4px; right: 4px; left: auto; border-bottom-width: 4px; border-right-width: 4px; border-left-width: 0; border-bottom-right-radius: 3px; }
+/* środek i całe szerokości: oba dolne */
+.charsheet .wiersz.w-3 > section:nth-child(2)::before,
+.charsheet .wiersz.w-1 > section::before { top: auto; bottom: 4px; left: 4px; right: auto; border-width: 0 0 4px 4px; border-radius: 0 0 0 3px; }
+.charsheet .wiersz.w-3 > section:nth-child(2)::after,
+.charsheet .wiersz.w-1 > section::after { bottom: 4px; right: 4px; left: auto; border-width: 0 4px 4px 0; border-radius: 0 0 3px 0; }
+
+/* stopka */
+.charsheet footer::before {
+  content: "◆";
+  height: auto;
+  width: 240px;
+  font-size: 10px;
+  line-height: 12px;
+  color: var(--zl);
+  background: linear-gradient(90deg, transparent, var(--zl) 30%, var(--zl) 46%, transparent 46%, transparent 54%, var(--zl) 54%, var(--zl) 70%, transparent) center / 100% 1.2px no-repeat;
+}
+
+/* pusty awatar nie pokazuje ramki obrazka */
+.charsheet .portret > img:not([src]), .charsheet .portret > img[src=""] { display: none; }
+
+/* =====================================================================
+   OZDOBNIKI Z OBRAZKA (jeden plik PNG pod adresem https)
+   Adres wpisz w --ozd-sprite. Bez adresu ozdobniki są niewidoczne.
+   ===================================================================== */
+.charsheet { --ozd-sprite: url("https://imagur.org/wp-content/uploads/2026/11/ozdobniki_eleora_ramka.png"); }
+
+/* tytuł karty i stopka */
+.charsheet .header h1::after,
+.charsheet footer::before {
+  content: "" !important; display: block; margin: 2px auto 0; font-size: 0; line-height: 0;
+  background: var(--ozd-sprite) no-repeat; background-size: 500px 128px; background-position: -0px -44px; width: 240px; height: 26px;
+}
+.charsheet footer::before { margin: 0 auto 4px; opacity: 0.85; }
+
+/* nagłówki wierszy */
+.charsheet .naglowek-wiersza::before { content: "" !important; flex: 0 1 240px !important; background: var(--ozd-sprite) no-repeat; background-size: 500px 128px; background-position: -0px -0px; width: 240px; height: 40px; background-position: -0px -0px !important; }
+.charsheet .naglowek-wiersza::after { content: "" !important; flex: 0 1 240px !important; background: var(--ozd-sprite) no-repeat; background-size: 500px 128px; background-position: -244px -0px; width: 240px; height: 40px; background-position: -244px -0px !important; }
+
+/* tytuły sekcji: linia + zawijas (lewa kolumna – zawijas po lewej) */
+.charsheet .wiersz section > h2, .charsheet .wiersz section > h3 {
+  padding-bottom: 14px !important;
+  background-size: calc(100% - 56px) 1.6px !important;
+  background-position: right bottom 8px !important;
+}
+.charsheet .wiersz section > h2::after, .charsheet .wiersz section > h3::after {
+  content: "" !important; position: absolute; bottom: 0 !important; left: 0; right: auto; transform: none !important; font-size: 0;
+  background: var(--ozd-sprite) no-repeat; background-size: 500px 128px; background-position: -308px -44px; width: 60px; height: 18px;
+}
+/* prawa kolumna – zawijas po prawej */
+.charsheet .wiersz > section:last-child h2, .charsheet .wiersz > section:last-child h3,
+.charsheet .wiersz > .kolumna-stos:last-child > section h3 { background-position: left bottom 8px !important; }
+.charsheet .wiersz > section:last-child h2::after, .charsheet .wiersz > section:last-child h3::after,
+.charsheet .wiersz > .kolumna-stos:last-child > section h3::after {
+  left: auto !important; right: 0 !important; background-position: -244px -44px !important;
+}
+/* lewa kolumna (także gdy jest jedyną z lewej) */
+.charsheet .wiersz > section:first-child h2, .charsheet .wiersz > section:first-child h3,
+.charsheet .wiersz > .kolumna-stos:first-child > section h3 { background-position: right bottom 8px !important; }
+.charsheet .wiersz > section:first-child h2::after, .charsheet .wiersz > section:first-child h3::after,
+.charsheet .wiersz > .kolumna-stos:first-child > section h3::after {
+  left: 0 !important; right: auto !important; background-position: -308px -44px !important;
+}
+/* środek i całe szerokości – zawijasy po obu stronach */
+.charsheet .wiersz.w-3 > section:nth-child(2) h2, .charsheet .wiersz.w-3 > section:nth-child(2) h3,
+.charsheet .wiersz.w-1 > section h2, .charsheet .wiersz.w-1 > section h3 {
+  background-size: calc(100% - 112px) 1.6px !important; background-position: center bottom 8px !important;
+}
+.charsheet .wiersz.w-3 > section:nth-child(2) h2::after, .charsheet .wiersz.w-3 > section:nth-child(2) h3::after,
+.charsheet .wiersz.w-1 > section h2::after, .charsheet .wiersz.w-1 > section h3::after {
+  left: auto !important; right: 0 !important; background-position: -244px -44px !important;
+}
+.charsheet .wiersz.w-3 > section:nth-child(2) h2::before, .charsheet .wiersz.w-3 > section:nth-child(2) h3::before,
+.charsheet .wiersz.w-1 > section h2::before, .charsheet .wiersz.w-1 > section h3::before {
+  content: "" !important; position: absolute; bottom: 0; left: 0; transform: none !important; font-size: 0;
+  background: var(--ozd-sprite) no-repeat; background-size: 500px 128px; background-position: -308px -44px; width: 60px; height: 18px;
+}
+
+/* narożniki kart */
+.charsheet .wiersz > section::before, .charsheet .wiersz > section::after,
+.charsheet .kolumna-stos > section::before, .charsheet .kolumna-stos > section::after {
+  border: 0 !important; border-radius: 0 !important;
+  background: var(--ozd-sprite) no-repeat; background-size: 500px 128px; background-position: -372px -44px; width: 40px; height: 40px;
+}
+.charsheet .wiersz > section:first-child::before, .charsheet .wiersz > .kolumna-stos:first-child > section::before { top: 3px; left: 3px; background-position: -372px -44px; }
+.charsheet .wiersz > section:first-child::after, .charsheet .wiersz > .kolumna-stos:first-child > section::after { bottom: 3px; left: 3px; background-position: -460px -44px; }
+.charsheet .wiersz > section:last-child::before, .charsheet .wiersz > .kolumna-stos:last-child > section::before { top: 3px; right: 3px; left: auto; background-position: -416px -44px; }
+.charsheet .wiersz > section:last-child::after, .charsheet .wiersz > .kolumna-stos:last-child > section::after { bottom: 3px; right: 3px; left: auto; background-position: -0px -88px; }
+.charsheet .wiersz.w-3 > section:nth-child(2)::before, .charsheet .wiersz.w-1 > section::before { top: auto; bottom: 3px; left: 3px; right: auto; background-position: -460px -44px; }
+.charsheet .wiersz.w-3 > section:nth-child(2)::after, .charsheet .wiersz.w-1 > section::after { bottom: 3px; right: 3px; left: auto; background-position: -0px -88px; }
+
+/* =====================================================================
+   RAMKI KART (wzór: cienka podwójna ramka, pętelki w rogach,
+   ozdobnik pośrodku górnej i dolnej krawędzi)
+   ===================================================================== */
+.charsheet .wiersz > section,
+.charsheet .kolumna-stos > section {
+  outline: 1px solid rgba(138, 106, 50, 0.85);
+  box-shadow: 0 1px 4px var(--cien), inset 0 0 0 9px var(--tlo-3), inset 0 0 0 10px rgba(138, 106, 50, 0.55) !important;
+  background-image: radial-gradient(circle, transparent 2.6px, #8a6a32 2.8px, #8a6a32 3.9px, transparent 4.2px), radial-gradient(circle, transparent 2.6px, #8a6a32 2.8px, #8a6a32 3.9px, transparent 4.2px), radial-gradient(circle, transparent 2.6px, #8a6a32 2.8px, #8a6a32 3.9px, transparent 4.2px), radial-gradient(circle, transparent 2.6px, #8a6a32 2.8px, #8a6a32 3.9px, transparent 4.2px) !important;
+  background-size: 12px 12px !important;
+  background-repeat: no-repeat !important;
+  background-position: left 0 top 0, right 0 top 0, left 0 bottom 0, right 0 bottom 0 !important;
+}
+/* ozdobnik pośrodku górnej (::before) i dolnej (::after) krawędzi – z tego samego obrazka */
+.charsheet .wiersz > section::before, .charsheet .wiersz > section::after,
+.charsheet .kolumna-stos > section::before, .charsheet .kolumna-stos > section::after {
+  border: 0 !important; border-radius: 0 !important; filter: none !important;
+  left: 50% !important; right: auto !important;
+  width: 90px !important; height: 22px !important;
+  margin-left: -45px;
+  background-color: var(--tlo-3) !important;
+  background-image: var(--ozd-sprite) !important;
+  background-repeat: no-repeat !important;
+  background-size: 500px 128px !important;
+}
+.charsheet .wiersz > section::before, .charsheet .kolumna-stos > section::before {
+  top: 0 !important; bottom: auto !important;
+  background-position: -44px -88px !important;
+}
+.charsheet .wiersz > section::after, .charsheet .kolumna-stos > section::after {
+  bottom: 0 !important; top: auto !important;
+  background-position: -138px -88px !important;
+}
+
+/* odstęp treści od podwójnej ramki */
+.charsheet .wiersz > section, .charsheet .kolumna-stos > section { padding-left: 16px !important; padding-right: 16px !important; }
+
+/* tylko jedna ramka: linia z ozdobnikami (bez zewnętrznej krawędzi i drugiej linii) */
+.charsheet .wiersz > section,
+.charsheet .kolumna-stos > section {
+  border-color: transparent !important;
+  box-shadow: 0 1px 5px var(--cien) !important;
+  outline: 1.2px solid rgba(138, 106, 50, 0.9);
+}
+
+/* =====================================================================
+   RAMKA: jedna linia rysowana tłem, wklęsłe narożniki, okienka bez tła
+   ===================================================================== */
+.charsheet .wiersz > section,
+.charsheet .kolumna-stos > section {
+  --rk: #8a6a32;   /* kolor ramki */
+  --r: 11px;                       /* promień wklęsłego narożnika */
+  outline: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(var(--rk), var(--rk)), linear-gradient(var(--rk), var(--rk)),
+    linear-gradient(var(--rk), var(--rk)), linear-gradient(var(--rk), var(--rk)),
+    radial-gradient(circle at 0.5px 0.5px, transparent 10.5px, var(--rk) 10.5px, var(--rk) 11.5px, transparent 11.6px),
+    radial-gradient(circle at 12.5px 0.5px, transparent 10.5px, var(--rk) 10.5px, var(--rk) 11.5px, transparent 11.6px),
+    radial-gradient(circle at 0.5px 12.5px, transparent 10.5px, var(--rk) 10.5px, var(--rk) 11.5px, transparent 11.6px),
+    radial-gradient(circle at 12.5px 12.5px, transparent 10.5px, var(--rk) 10.5px, var(--rk) 11.5px, transparent 11.6px) !important;
+  background-size:
+    calc(100% - 32px) 1px, calc(100% - 32px) 1px,
+    1px calc(100% - 32px), 1px calc(100% - 32px),
+    13px 13px, 13px 13px,
+    13px 13px, 13px 13px !important;
+  background-position:
+    center top 5px, center bottom 5px,
+    left 5px center, right 5px center,
+    left 5px top 5px, right 5px top 5px,
+    left 5px bottom 5px, right 5px bottom 5px !important;
+  background-repeat: no-repeat !important;
+}
+/* ozdobnik zasłania ramkę tłem karty – tło okienka = tło strony */
+.charsheet .wiersz > section::before, .charsheet .wiersz > section::after,
+.charsheet .kolumna-stos > section::before, .charsheet .kolumna-stos > section::after {
+  background-color: var(--tlo) !important;
+}
+
+/* ---------- ozdobnik pośrodku ramki: 3 pętle, komórka 90x28, linia ramki w komórce na 11.5px ---------- */
+.charsheet .wiersz > section::before, .charsheet .wiersz > section::after,
+.charsheet .kolumna-stos > section::before, .charsheet .kolumna-stos > section::after {
+  height: 28px !important; z-index: 1;
+}
+.charsheet .wiersz > section::before, .charsheet .kolumna-stos > section::before { top: -6px !important; background-position: -44px -88px !important; }
+.charsheet .wiersz > section::after, .charsheet .kolumna-stos > section::after { bottom: -6px !important; background-position: -138px -88px !important; }
+
+/* ---------- podkreślenie tytułów: wyśrodkowane, linia z pętlą pośrodku ---------- */
+.charsheet.charsheet.charsheet .wiersz section > h2,
+.charsheet.charsheet.charsheet .wiersz section > h3,
+.charsheet.charsheet.charsheet .kolumna-stos > section h3 { background: none !important; padding-left: 0 !important; padding-right: 0 !important; position: relative !important; }
+.charsheet.charsheet.charsheet .wiersz section > h2::before,
+.charsheet.charsheet.charsheet .wiersz section > h3::before,
+.charsheet.charsheet.charsheet .kolumna-stos > section h3::before { content: none !important; background: none !important; }
+.charsheet.charsheet.charsheet .wiersz section > h2::after,
+.charsheet.charsheet.charsheet .wiersz section > h3::after,
+.charsheet.charsheet.charsheet .kolumna-stos > section h3::after { content: "" !important; position: absolute !important; transform: none !important; font-size: 0 !important; margin: 0 !important; box-shadow: none !important; }
+.charsheet.charsheet.charsheet .wiersz section > h2,
+.charsheet.charsheet.charsheet .wiersz section > h3,
+.charsheet.charsheet.charsheet .kolumna-stos > section h3 { text-align: center !important; padding-bottom: 20px !important; }
+.charsheet.charsheet.charsheet .wiersz section > h2::before,
+.charsheet.charsheet.charsheet .wiersz section > h3::before,
+.charsheet.charsheet.charsheet .kolumna-stos > section h3::before {
+  content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+  width: auto !important; height: 20px !important; margin: 0 !important; transform: none !important;
+  background: none !important;
+  background-image:
+    linear-gradient(90deg, transparent, #8a6a32 15%, #8a6a32 calc(50% - 28px), transparent calc(50% - 28px), transparent calc(50% + 28px), #8a6a32 calc(50% + 28px), #8a6a32 85%, transparent),
+    linear-gradient(90deg, transparent 10%, rgba(138, 106, 50, 0.5) 30%, rgba(138, 106, 50, 0.5) calc(50% - 11px), transparent calc(50% - 11px), transparent calc(50% + 11px), rgba(138, 106, 50, 0.5) calc(50% + 11px), rgba(138, 106, 50, 0.5) 70%, transparent 90%) !important;
+  background-size: 100% 1px, 100% 1px !important;
+  background-position: 0 4px, 0 8px !important;
+  background-repeat: no-repeat !important;
+}
+.charsheet.charsheet.charsheet .wiersz section > h2::after,
+.charsheet.charsheet.charsheet .wiersz section > h3::after,
+.charsheet.charsheet.charsheet .kolumna-stos > section h3::after {
+  left: 50% !important; right: auto !important; bottom: 0 !important; margin-left: -32px !important;
+  background: var(--ozd-sprite) no-repeat !important; background-size: 500px 128px !important;
+  background-position: -232px -88px !important; width: 64px !important; height: 20px !important;
+}
+
+/* ---------- przyciski Rozwiń / Zwiń (Ataki, Alchemia, Magia, Okrzyki) ---------- */
+.charsheet details.rozwijana { margin: 0 0 6px; padding: 0; border: 0; }
+.charsheet details.rozwijana > summary.rozwin {
+  display: table; width: auto; margin: -6px auto 10px; padding: 3px 14px 3px 11px;
+  font-family: var(--font-naglowki); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: #fbf1d6; background: linear-gradient(180deg, var(--akcent-jasny), var(--akcent));
+  border: 1px solid var(--zloto); border-radius: 14px; box-shadow: 0 1px 2px var(--cien);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); line-height: 16px;
+}
+.charsheet details.rozwijana > summary.rozwin::before { content: "▾"; width: auto; margin-right: 6px; color: var(--zloto); font-size: 12px; }
+.charsheet details.rozwijana[open] > summary.rozwin::before { content: "▴"; }
+.charsheet details.rozwijana > summary.rozwin:hover { filter: brightness(1.15); background: linear-gradient(180deg, var(--akcent-jasny), var(--akcent)); }
+.charsheet details.rozwijana > summary.rozwin .r-zwin { display: none; }
+.charsheet details.rozwijana[open] > summary.rozwin .r-otworz { display: none; }
+.charsheet details.rozwijana[open] > summary.rozwin .r-zwin { display: inline; }
+/* treść w środku nie dostaje wcięcia jak zagnieżdżone "Szczegóły" */
+.charsheet details.rozwijana > details,
+.charsheet details.rozwijana > fieldset details { margin-left: 0; padding-left: 0; border-left: 0; }
+
+/* ---------- wiersz ataku: nazwa + Rzut / Pół Flanka / Flanka w jednej linii ---------- */
+.charsheet button[name="act_atak1"], .charsheet button[name="act_atak2"], .charsheet button[name="act_atak3"] {
+  padding: 2px 7px !important; margin: 1px 1px !important; letter-spacing: 0.2px !important;
+}
+
+
+/* =====================================================================
+   SKRÓTY Z PODPOWIEDZIĄ (najedź na skrót – pokaże się pełna nazwa)
+   ===================================================================== */
+.charsheet .skrot {
+  position: relative; cursor: help;
+  border-bottom: 1px dotted rgba(122, 31, 31, 0.55);
+}
+.charsheet .skrot .skrot-pelne {
+  display: none; position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+  z-index: 100; white-space: nowrap; pointer-events: none;
+  padding: 3px 8px; border-radius: 4px; border: 1px solid var(--zloto);
+  background: #2b2118; color: #fbf1d6; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-tekst); font-size: 13px; font-weight: 500; line-height: 1.2;
+  letter-spacing: 0; text-transform: none; text-decoration: none;
+}
+.charsheet .skrot .skrot-pelne::after {
+  content: ""; position: absolute; left: 50%; top: 100%; margin-left: -5px;
+  border: 5px solid transparent; border-top-color: #2b2118;
+}
+.charsheet .skrot:hover .skrot-pelne { display: block; }
+
+/* ---------- Alchemia: wiersz receptury ---------- */
+.charsheet .receptura-glowna {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 5px; align-items: center; margin-top: 6px;
+}
+.charsheet .receptura-glowna > select,
+.charsheet .receptura-glowna > input { width: 100%; min-width: 0; margin: 0; }
+.charsheet .receptura-glowna > button[type="roll"] { margin: 0; }
+.charsheet .receptura-staty { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 4px 0 2px; }
+.charsheet .receptura-staty .pd-pole { flex-direction: row; align-items: center; gap: 5px; }
+.charsheet .receptura-staty .pd-pole > span { font-size: 11px; letter-spacing: 0; white-space: nowrap; }
+.charsheet .receptura-staty .pd-pole > input { width: 100%; min-width: 0; text-align: center; padding: 2px; }
+
+/* ---------- Magia: tabelka czarów (nagłówek i wiersz w tej samej siatce) ---------- */
+.charsheet .tab-czary {
+  display: grid; grid-template-columns: minmax(0, 1fr) 40px 40px 40px 28px; gap: 4px; align-items: center; margin-top: 4px;
+}
+.charsheet .tab-czary > div { display: flex; justify-content: center; }
+.charsheet .tab-czary input { width: 100%; min-width: 0; margin: 0; padding: 2px 3px; text-align: center; }
+.charsheet .tab-czary > input[type="text"] { text-align: left; padding: 2px 6px; }
+.charsheet .tab-czary button[type="roll"] { margin: 0; }
+.charsheet .tab-naglowek {
+  margin-top: 8px; margin-bottom: -2px;
+  font-family: var(--font-naglowki); font-size: 11px; font-weight: 700; color: var(--akcent); text-align: center;
+}
+.charsheet .tab-naglowek > span:first-child { text-align: left; padding-left: 6px; }
+
+/* ---------- Tarcze i broń (Obrona): krótkie podpisy nad polami ---------- */
+.charsheet .podpis { font-size: 11px; font-weight: 700; color: var(--akcent); white-space: nowrap; }
+
+/* ---------- etykieta + pola w równych wierszach (zamiast tekstu wpadającego między pola) ---------- */
+.charsheet .pw {
+  display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, auto); align-items: center; gap: 2px 8px; margin: 3px 0;
+}
+.charsheet .pw-et { line-height: 1.2; }
+.charsheet .pw-pola { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px; min-width: 0; }
+.charsheet .pw-pola > select { max-width: 118px; margin: 0; }
+.charsheet .pw-pola > input[type="number"] { width: 56px; margin: 0; }
+.charsheet .pw-pola > input[type="text"] { width: 130px; max-width: 100%; margin: 0; }
+
+/* ---------- przyciski ataku (przyciski akcji – wygląd jak rzuty) ---------- */
+.charsheet button[type="action"].przycisk-ataku {
+  font-family: var(--font-naglowki); font-size: 12px; font-weight: 700; color: #fbf1d6; cursor: pointer;
+  background: linear-gradient(180deg, var(--akcent-jasny), var(--akcent));
+  border: 1px solid var(--zloto); border-radius: 14px; min-height: 24px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); box-shadow: 0 1px 2px var(--cien);
+}
+.charsheet button[type="action"].przycisk-ataku:hover { filter: brightness(1.15); }
+.charsheet .pw.amunicja { margin: 2px 0 6px; }
+.charsheet .pw-uwaga { font-size: 12px; font-style: italic; color: var(--atrament-jasny); }
+/* ---------- Alchemia: Postuj pod opisem receptury ---------- */
+.charsheet .receptura-postuj { margin: 4px 0 2px; }
+
+/* ---------- Magia: w wierszu tylko Nazwa, Wzmocnienia i Rzut ---------- */
+.charsheet .tab-czary.tab-czary-3 { grid-template-columns: minmax(0, 1fr) 44px auto; }
+.charsheet .tab-czary.tab-czary-3 > div { justify-content: center; }
+.charsheet .tab-naglowek.tab-czary-3 > span:last-child { min-width: 44px; }
+
+/* ---------- Atak – Szczegóły: drugi typ obrażeń i modyfikatory warunkowe (pokazywane przyciskami) ---------- */
+.charsheet .flaga-typ2[value="0"] ~ .typ2-blok { display: none; }
+.charsheet .flaga-typ2[value="1"] ~ .dodaj-typ2 { display: none; }
+.charsheet .flaga-mod[value="0"] ~ .mod-slot,
+.charsheet .flaga-mod[value="1"] ~ .mod-slot.m2, .charsheet .flaga-mod[value="1"] ~ .mod-slot.m3, .charsheet .flaga-mod[value="1"] ~ .mod-slot.m4,
+.charsheet .flaga-mod[value="2"] ~ .mod-slot.m3, .charsheet .flaga-mod[value="2"] ~ .mod-slot.m4,
+.charsheet .flaga-mod[value="3"] ~ .mod-slot.m4 { display: none; }
+.charsheet .flaga-mod[value="4"] ~ .mod-przyciski .dodaj,
+.charsheet .flaga-mod[value="0"] ~ .mod-przyciski .usun { display: none; }
+.charsheet .typ2-blok { border-left: 2px solid rgba(184, 137, 59, 0.6); padding-left: 6px; margin: 2px 0 4px; }
+.charsheet .male-przyciski { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.charsheet button[type="action"].przycisk-maly {
+  font-family: var(--font-naglowki); font-size: 11px; font-weight: 700; letter-spacing: 0.3px; cursor: pointer;
+  color: var(--akcent); background: rgba(184, 137, 59, 0.14); border: 1px solid var(--zloto); border-radius: 12px; padding: 2px 10px; min-height: 22px;
+}
+.charsheet button[type="action"].przycisk-maly:hover { background: var(--akcent); color: #fbf1d6; }
+.charsheet .pod-naglowek { margin: 8px 0 4px; font-family: var(--font-naglowki); font-size: 12px; font-weight: 700; font-style: normal; color: var(--akcent); }
+.charsheet .mod-slot { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 6px; align-items: start; margin: 4px 0; }
+.charsheet .mod-slot > input { width: 100%; margin: 0; }
+.charsheet .mod-slot > textarea { width: 100%; min-height: 40px; margin: 0; }
+.charsheet .opis-broni { margin-top: 6px; }
+.charsheet .opis-broni > h4 { margin: 0 0 3px; }
+.charsheet .opis-broni > textarea { width: 100%; margin: 0; }
+
+/* ---------- nic nie wychodzi poza obrys sekcji ---------- */
+.charsheet .wiersz > section, .charsheet .kolumna-stos > section, .charsheet .kolumna-stos { min-width: 0; }
+.charsheet section input, .charsheet section select, .charsheet section textarea { max-width: 100%; }
+.charsheet .pw-pola { max-width: 100%; }
+.charsheet .pw-pola > select, .charsheet .pw-pola > input, .charsheet .pw-pola > textarea { min-width: 0; }
+.charsheet .pw-pola > textarea { width: 100%; }
+
+/* ---------- Atak: nazwa + Mod. w pierwszej linii, przyciski rzutów w drugiej ---------- */
+.charsheet .atak-linia { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.charsheet .atak-linia > input[name="attr_atak"] { width: 100% !important; min-width: 0; margin: 0; }
+.charsheet .atak-mod { display: flex; align-items: center; gap: 4px; margin: 0; font-family: var(--font-naglowki); font-size: 11px; font-weight: 700; color: var(--akcent); }
+.charsheet .atak-mod > input { width: 46px !important; margin: 0; }
+.charsheet .atak-przyciski { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 2px; }
+.charsheet .atak-przyciski > button { margin: 0 !important; }
+
+/* ---------- szerokości pól odporne na domyślne style Roll20 ---------- */
+.charsheet select, .charsheet textarea, .charsheet input[type="text"], .charsheet input[type="number"] { max-width: 100% !important; }
+.charsheet .pw-pola > select { width: 132px !important; }
+.charsheet .pw-pola > input[type="number"] { width: 56px !important; }
+.charsheet .pw-pola > input[type="text"] { width: 130px !important; }
+.charsheet .pw-pola > textarea, .charsheet .mod-slot > textarea, .charsheet .opis-broni > textarea { width: 100% !important; }
+.charsheet details.przedmiot > summary > input[type="text"] { width: 10px !important; flex: 1 1 0; }
+.charsheet details.przedmiot > summary { min-width: 0; }
+.charsheet .bron-kat > input { width: 58px !important; }
+.charsheet details.przedmiot > summary > input[type="text"] { width: 10px !important; }
+.charsheet .zdrowie-sekcja .stat { grid-template-columns: minmax(70px, 118px) minmax(0, 1fr); }
+.charsheet .zdrowie-sekcja .stat-wartosci { flex-wrap: wrap; }
+.charsheet .zdrowie-sekcja .stat-wartosci > input[type="number"] { width: 56px !important; }
+.charsheet .pw.rodzaj-broni .pw-pola > input[type="text"] { width: 150px !important; }
+.charsheet .pw.zasieg-ataku .pw-pola > input[type="text"] { width: 150px !important; }
+
+/* ---------- ozdobnik tylko u góry okna; bez prostych odcinków (linię daje sama ramka) ---------- */
+.charsheet .wiersz > section::after, .charsheet .kolumna-stos > section::after { content: none !important; display: none !important; }
+.charsheet .wiersz > section::before, .charsheet .kolumna-stos > section::before {
+  width: 46px !important; margin-left: -23px !important; background-position: -66px -88px !important;
+}
+
+/* ---------- Obrona: wiersze nie łamią się w wąskim oknie, pola mają stałą szerokość ---------- */
+.charsheet section.obrona .f-row { display: flex !important; flex-wrap: wrap !important; align-items: center; gap: 4px 5px; }
+.charsheet section.obrona .f-row > label:first-child { flex: 1 1 auto; min-width: 60px !important; line-height: 1.15; }
+.charsheet section.obrona .f-row > input[type="number"],
+.charsheet section.obrona .f-row > input[type="text"] { flex: 0 0 46px; width: 46px !important; min-width: 0; margin: 1px 0; padding: 2px; }
+.charsheet section.obrona .f-row > button { flex: 0 0 auto; margin: 0 !important; }
+.charsheet section.obrona .f-row.mod-obrony > input { flex: 0 0 40px; width: 40px !important; }
+
+/* ---------- wąskie okno karty: kolumny same przechodzą pod siebie zamiast się ściskać ---------- */
+.charsheet .wiersz.w-3, .charsheet .wiersz.w-2 { display: flex; flex-wrap: wrap; align-items: stretch; }
+.charsheet .wiersz.w-3 > * { flex: 1 1 262px; }
+.charsheet .wiersz.w-2 > * { flex: 1 1 300px; }
+.charsheet section.obrona .f-row > button:last-child { margin-left: auto !important; }
+.charsheet .zdrowie-sekcja .stat { grid-template-columns: minmax(80px, 1fr) auto !important; }
+.charsheet .zdrowie-sekcja .stat-wartosci { flex-wrap: nowrap !important; justify-content: flex-end; }
+.charsheet .zdrowie-sekcja .stat-wartosci > input[type="number"] { width: 52px !important; }
+
+/* Magia: nagłówek i wiersz czaru mają identyczne kolumny (stała szerokość kolumny Rzut) */
+.charsheet .tab-czary.tab-czary-3 { grid-template-columns: minmax(0, 1fr) 46px 68px !important; }
+.charsheet .tab-czary.tab-czary-3 > div:last-child { justify-content: flex-start; }
+.charsheet .tab-czary.tab-czary-3 > div:last-child > button { max-width: 68px; }
+.charsheet .tab-naglowek.tab-czary-3 > span:nth-child(2) { text-align: center; }
+.charsheet .tab-naglowek.tab-czary-3 > span:last-child { min-width: 0 !important; }
+
+/* ---------- Okrzyki ---------- */
+.charsheet details > summary.okrzyk-linia { display: flex; align-items: center; gap: 6px; }
+.charsheet summary.okrzyk-linia > input[name="attr_okrzyk"] { flex: 1 1 0; width: 10px !important; min-width: 0; margin: 0; }
+.charsheet summary.okrzyk-linia > button { flex: 0 0 auto; margin: 0 !important; }
+
+/* ---------- powtarzane bonusy: widoczne tylko dodane ("+ Dodaj bonus") ---------- */
+.charsheet .flaga-bon[value="0"] ~ .bon-slot.b1, .charsheet .flaga-bon[value="0"] ~ .bon-slot.b2, .charsheet .flaga-bon[value="0"] ~ .bon-slot.b3, .charsheet .flaga-bon[value="0"] ~ .bon-slot.b4, .charsheet .flaga-bon[value="0"] ~ .bon-slot.b5, .charsheet .flaga-bon[value="0"] ~ .bon-slot.b6, .charsheet .flaga-bon[value="0"] ~ .bon-slot.b7, .charsheet .flaga-bon[value="0"] ~ .bon-slot.b8, .charsheet .flaga-bon[value="0"] ~ .bon-slot.b9, .charsheet .flaga-bon[value="0"] ~ .bon-slot.b10,
+.charsheet .flaga-bon[value="1"] ~ .bon-slot.b2, .charsheet .flaga-bon[value="1"] ~ .bon-slot.b3, .charsheet .flaga-bon[value="1"] ~ .bon-slot.b4, .charsheet .flaga-bon[value="1"] ~ .bon-slot.b5, .charsheet .flaga-bon[value="1"] ~ .bon-slot.b6, .charsheet .flaga-bon[value="1"] ~ .bon-slot.b7, .charsheet .flaga-bon[value="1"] ~ .bon-slot.b8, .charsheet .flaga-bon[value="1"] ~ .bon-slot.b9, .charsheet .flaga-bon[value="1"] ~ .bon-slot.b10,
+.charsheet .flaga-bon[value="2"] ~ .bon-slot.b3, .charsheet .flaga-bon[value="2"] ~ .bon-slot.b4, .charsheet .flaga-bon[value="2"] ~ .bon-slot.b5, .charsheet .flaga-bon[value="2"] ~ .bon-slot.b6, .charsheet .flaga-bon[value="2"] ~ .bon-slot.b7, .charsheet .flaga-bon[value="2"] ~ .bon-slot.b8, .charsheet .flaga-bon[value="2"] ~ .bon-slot.b9, .charsheet .flaga-bon[value="2"] ~ .bon-slot.b10,
+.charsheet .flaga-bon[value="3"] ~ .bon-slot.b4, .charsheet .flaga-bon[value="3"] ~ .bon-slot.b5, .charsheet .flaga-bon[value="3"] ~ .bon-slot.b6, .charsheet .flaga-bon[value="3"] ~ .bon-slot.b7, .charsheet .flaga-bon[value="3"] ~ .bon-slot.b8, .charsheet .flaga-bon[value="3"] ~ .bon-slot.b9, .charsheet .flaga-bon[value="3"] ~ .bon-slot.b10,
+.charsheet .flaga-bon[value="4"] ~ .bon-slot.b5, .charsheet .flaga-bon[value="4"] ~ .bon-slot.b6, .charsheet .flaga-bon[value="4"] ~ .bon-slot.b7, .charsheet .flaga-bon[value="4"] ~ .bon-slot.b8, .charsheet .flaga-bon[value="4"] ~ .bon-slot.b9, .charsheet .flaga-bon[value="4"] ~ .bon-slot.b10,
+.charsheet .flaga-bon[value="5"] ~ .bon-slot.b6, .charsheet .flaga-bon[value="5"] ~ .bon-slot.b7, .charsheet .flaga-bon[value="5"] ~ .bon-slot.b8, .charsheet .flaga-bon[value="5"] ~ .bon-slot.b9, .charsheet .flaga-bon[value="5"] ~ .bon-slot.b10,
+.charsheet .flaga-bon[value="6"] ~ .bon-slot.b7, .charsheet .flaga-bon[value="6"] ~ .bon-slot.b8, .charsheet .flaga-bon[value="6"] ~ .bon-slot.b9, .charsheet .flaga-bon[value="6"] ~ .bon-slot.b10,
+.charsheet .flaga-bon[value="7"] ~ .bon-slot.b8, .charsheet .flaga-bon[value="7"] ~ .bon-slot.b9, .charsheet .flaga-bon[value="7"] ~ .bon-slot.b10,
+.charsheet .flaga-bon[value="8"] ~ .bon-slot.b9, .charsheet .flaga-bon[value="8"] ~ .bon-slot.b10,
+.charsheet .flaga-bon[value="9"] ~ .bon-slot.b10 { display: none; }
+.charsheet .bon-max-1 > .flaga-bon[value="1"] ~ .bon-przyciski .dodaj,
+.charsheet .bon-max-2 > .flaga-bon[value="2"] ~ .bon-przyciski .dodaj,
+.charsheet .bon-max-3 > .flaga-bon[value="3"] ~ .bon-przyciski .dodaj,
+.charsheet .bon-max-4 > .flaga-bon[value="4"] ~ .bon-przyciski .dodaj,
+.charsheet .bon-max-5 > .flaga-bon[value="5"] ~ .bon-przyciski .dodaj,
+.charsheet .bon-max-6 > .flaga-bon[value="6"] ~ .bon-przyciski .dodaj,
+.charsheet .bon-max-7 > .flaga-bon[value="7"] ~ .bon-przyciski .dodaj,
+.charsheet .bon-max-8 > .flaga-bon[value="8"] ~ .bon-przyciski .dodaj,
+.charsheet .bon-max-9 > .flaga-bon[value="9"] ~ .bon-przyciski .dodaj,
+.charsheet .bon-max-10 > .flaga-bon[value="10"] ~ .bon-przyciski .dodaj { display: none; }
+.charsheet .bon-grupa { margin: 2px 0 6px; }
+.charsheet .bon-et { margin: 6px 0 2px; }
+.charsheet .bon-slot { display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: 6px; align-items: center; margin: 3px 0; }
+.charsheet .bon-slot > input { width: 100% !important; max-width: none !important; min-width: 0; margin: 0; }
+.charsheet .bon-przyciski { margin: 3px 0 4px; }
+
+/* ---------- PD: rozwijany opis pozycji ---------- */
+.charsheet details.pd-opis { margin: 2px 0 0; }
+.charsheet details.pd-opis > summary { font-size: 13px; padding: 1px 4px; color: var(--atrament-jasny); }
+.charsheet details.pd-opis > textarea { width: 100% !important; min-height: 44px; margin: 3px 0 2px; }
+
+/* Akcje: przyciski w wierszach tej samej szerokości, pola w jednej linii */
+.charsheet .akcje-sekcja .stat-wartosci > button { min-width: 60px; justify-content: center; text-align: center; }
+
+/* ---------- przyciski czarów (przyciski akcji – wygląd jak rzuty) ---------- */
+.charsheet button[type="action"].przycisk-czaru {
+  font-family: var(--font-naglowki); font-size: 12px; font-weight: 700; color: #fbf1d6; cursor: pointer;
+  background: linear-gradient(180deg, var(--akcent-jasny), var(--akcent));
+  border: 1px solid var(--zloto); border-radius: 14px; min-height: 24px; padding: 2px 10px; margin: 1px 3px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); box-shadow: 0 1px 2px var(--cien);
+}
+.charsheet button[type="action"].przycisk-czaru:hover { filter: brightness(1.15); }
+/* ---------- Heroizm i Zmęczenie jako osobne okna ---------- */
+.charsheet .heroizm-sekcja .stat-wartosci > button { min-width: 60px; justify-content: center; text-align: center; }
+/* ---------- Ubiór: wybór z listy nad wierszem, cena w wierszu ---------- */
+.charsheet .ubior-wybor { display: block; margin: 2px 0 3px; }
+.charsheet .ubior-wybor > select, .charsheet .wybor-z-listy > select { width: 100% !important; }
+.charsheet .ubior-linia.ubior-4 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.charsheet .ubior-linia.ubior-4 > input[type="text"] { grid-column: 1 / -1; }
+/* ---------- Przedmioty: Ciężar, Cena i Postuj w jednej linii ---------- */
+.charsheet .przedmiot-dol { flex-wrap: wrap; justify-content: flex-start; }
+.charsheet .przedmiot-dol > button { margin-left: auto !important; }
+/* ---------- Pancerz: 5 pól (z ceną), tarcza 4 pola ---------- */
+.charsheet section.pancerze .zbroja-staty { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+.charsheet section.pancerze > div.zbroja-slot:last-of-type .zbroja-staty { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+.charsheet section.pancerze .zbroja-staty .pd-pole > span { font-size: 10px; letter-spacing: 0; }
+
+/* ---------- Alchemia: wybór receptury z listy, 4 pola statystyk (z ceną) ---------- */
+.charsheet .receptura-wybor { display: block; margin: 6px 0 2px; }
+.charsheet .receptura-staty { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+
+/* ---------- Roll20 nadaje etykietom pełną szerokość – w wierszach Obrony etykieta ma stać obok pól ---------- */
+.charsheet .f-row > label, .charsheet section.obrona .f-row > label:first-child {
+  width: auto !important; max-width: none; display: block; margin: 0 !important; padding: 0;
+}
+.charsheet section.obrona .f-row > label:first-child { flex: 1 1 64px !important; }
+.charsheet .f-row > label.zaslona-uzyta, .charsheet .f-row > label.celowanie-stale {
+  display: flex !important; flex: 0 0 auto !important; width: auto !important;
+}
+.charsheet label.bonus-umiejetnosci { width: auto !important; margin: 0 !important; }
+
+/* ---------- Obrona: Mod. w wierszu Obrony, Użyj przy Zasłonie w miejscu rzutu ---------- */
+.charsheet section.obrona .f-row > .mod-et { flex: 0 0 auto; font-family: var(--font-naglowki); font-size: 11px; font-weight: 700; color: var(--akcent); }
+.charsheet section.obrona .f-row > input.mod-obr { flex: 0 0 34px !important; width: 34px !important; padding: 2px 1px; }
+.charsheet section.obrona .f-row > button.przycisk-uzyj { margin-left: auto !important; min-width: 58px; }
+.charsheet section.obrona .f-row { gap: 4px 4px !important; }
+.charsheet section.obrona .f-row > input[type="number"], .charsheet section.obrona .f-row > input[type="text"] { flex: 0 0 40px !important; width: 40px !important; }
+.charsheet section.obrona .f-row > input.mod-obr { flex: 0 0 30px !important; width: 30px !important; }
+.charsheet section.obrona .f-row > label:first-child { flex: 1 1 56px !important; min-width: 56px !important; }
+.charsheet section.obrona .f-row > .zaslona-uzyta > span { font-size: 11px; }
+.charsheet section.obrona .f-row > input.mod-obr { flex: 0 0 40px !important; width: 40px !important; }
+.charsheet section.obrona .f-row > label.zaslona-uzyta { gap: 0; }
+
+/* ---------- Magia: widoczne tylko dodane typy magii ---------- */
+.charsheet .flaga-typmagii[value="1"] ~ details.tm2, .charsheet .flaga-typmagii[value="1"] ~ details.tm3, .charsheet .flaga-typmagii[value="1"] ~ details.tm4, .charsheet .flaga-typmagii[value="1"] ~ details.tm5, .charsheet .flaga-typmagii[value="1"] ~ details.tm6, .charsheet .flaga-typmagii[value="1"] ~ details.tm7,
+.charsheet .flaga-typmagii[value="2"] ~ details.tm3, .charsheet .flaga-typmagii[value="2"] ~ details.tm4, .charsheet .flaga-typmagii[value="2"] ~ details.tm5, .charsheet .flaga-typmagii[value="2"] ~ details.tm6, .charsheet .flaga-typmagii[value="2"] ~ details.tm7,
+.charsheet .flaga-typmagii[value="3"] ~ details.tm4, .charsheet .flaga-typmagii[value="3"] ~ details.tm5, .charsheet .flaga-typmagii[value="3"] ~ details.tm6, .charsheet .flaga-typmagii[value="3"] ~ details.tm7,
+.charsheet .flaga-typmagii[value="4"] ~ details.tm5, .charsheet .flaga-typmagii[value="4"] ~ details.tm6, .charsheet .flaga-typmagii[value="4"] ~ details.tm7,
+.charsheet .flaga-typmagii[value="5"] ~ details.tm6, .charsheet .flaga-typmagii[value="5"] ~ details.tm7,
+.charsheet .flaga-typmagii[value="6"] ~ details.tm7 { display: none; }
+.charsheet .flaga-typmagii[value="7"] ~ .typmagii-przyciski { display: none; }
+/* ---------- Alchemia: statystyki receptury w 2 liniach (2 × 2) ---------- */
+.charsheet .receptura-staty { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 4px 10px !important; }
+.charsheet .receptura-staty .pd-pole { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; gap: 6px; width: auto !important; margin: 0 !important; }
+.charsheet .receptura-staty .pd-pole > span { font-size: 12px !important; white-space: nowrap; }
+.charsheet .receptura-staty .pd-pole > input { flex: 0 0 64px; width: 64px !important; }
+
+/* ---------- Alchemia: pola statystyk dopasowują się do szerokości kolumny ---------- */
+.charsheet .receptura-staty .pd-pole {
+  display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; align-items: center; gap: 6px; min-width: 0;
+}
+.charsheet .receptura-staty .pd-pole > input { width: 100% !important; max-width: 70px; min-width: 0; justify-self: end; flex: none !important; }
+
+/* ---------- Magia: przycisk Roll20 "+Add" w typie magii jako czerwone "Dodaj Zaklęcie" ---------- */
+.charsheet .repcontrol[data-groupname^="repeating_czary"] .repcontrol_add {
+  font-size: 0 !important; color: transparent !important;
+  background: linear-gradient(180deg, var(--akcent-jasny), var(--akcent)) !important;
+  border: 1px solid var(--zloto) !important; border-radius: 14px !important; padding: 3px 12px !important;
+  box-shadow: 0 1px 2px var(--cien); cursor: pointer;
+}
+.charsheet .repcontrol[data-groupname^="repeating_czary"] .repcontrol_add::after {
+  content: "+ Dodaj Zaklęcie"; font-family: var(--font-naglowki); font-size: 12px; font-weight: 700; letter-spacing: 0.3px;
+  color: #fbf1d6; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+.charsheet .repcontrol[data-groupname^="repeating_czary"] .repcontrol_add:hover { filter: brightness(1.15); }
+
+/* =====================================================================
+   ZAKŁADKI na górze karty (pokazują wybraną część karty)
+   ===================================================================== */
+.charsheet .zakladki {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px;
+  margin: 0 0 10px; padding: 6px 4px 7px;
+  background: var(--tlo); border-bottom: 1px solid #8a6a32;
+}
+.charsheet .zakladki > button[type="action"].zakladka {
+  font-family: var(--font-naglowki); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; cursor: pointer;
+  color: var(--akcent); background: rgba(184, 137, 59, 0.14);
+  border: 1px solid var(--zloto); border-radius: 14px; padding: 3px 12px; margin: 0; min-height: 24px;
+}
+.charsheet .zakladki > button[type="action"].zakladka:hover { background: rgba(184, 137, 59, 0.3); }
+.charsheet .zakladka-flaga[value="postac"] ~ .zakladki .z-postac,
+.charsheet .zakladka-flaga[value="bitwa"] ~ .zakladki .z-bitwa,
+.charsheet .zakladka-flaga[value="archetyp"] ~ .zakladki .z-archetyp,
+.charsheet .zakladka-flaga[value="ekwipunek"] ~ .zakladki .z-ekwipunek,
+.charsheet .zakladka-flaga[value="pd"] ~ .zakladki .z-pd,
+.charsheet .zakladka-flaga[value="wszystko"] ~ .zakladki .z-wszystko {
+  color: #fbf1d6 !important; background: linear-gradient(180deg, var(--akcent-jasny), var(--akcent)) !important;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); box-shadow: 0 1px 2px var(--cien);
+}
+.charsheet .zakladka-flaga[value="postac"] ~ .grp:not(.grp-postac),
+.charsheet .zakladka-flaga[value="bitwa"] ~ .grp:not(.grp-bitwa),
+.charsheet .zakladka-flaga[value="archetyp"] ~ .grp:not(.grp-archetyp),
+.charsheet .zakladka-flaga[value="ekwipunek"] ~ .grp:not(.grp-ekwipunek),
+.charsheet .zakladka-flaga[value="pd"] ~ .grp:not(.grp-pd) { display: none !important; }
+
+/* =====================================================================
+   TWORZENIE POSTACI (zakładka Doświadczenie)
+   ===================================================================== */
+.charsheet .tp-siatka { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px 22px; }
+.charsheet .tp-blok { min-width: 0; }
+.charsheet h4.tp-podzial { margin: 8px 0 2px; padding-bottom: 2px; border-bottom: 1px solid rgba(138, 106, 50, 0.45); color: var(--akcent); font-size: 13px; letter-spacing: 0.5px; }
+.charsheet .tp-wiersz { display: grid; grid-template-columns: minmax(0, 1fr) 52px 22px; gap: 4px; align-items: center; margin: 3px 0; }
+.charsheet .tp-wiersz.tp-z-poziomem { grid-template-columns: minmax(0, 1fr) 46px 52px 22px; }
+.charsheet .tp-wiersz > input { width: 100% !important; min-width: 0; margin: 0 !important; }
+.charsheet .tp-wiersz > .tp-nazwa { font-weight: 600; }
+.charsheet .tp-kolumny { margin: 0; }
+.charsheet .tp-kolumny > span { font-family: var(--font-naglowki); font-size: 10px; font-weight: 700; color: var(--atrament-jasny); text-align: center; }
+.charsheet .tp-suma { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: 10px 0 2px; padding-top: 6px; border-top: 1px solid rgba(138, 106, 50, 0.45); font-family: var(--font-naglowki); font-weight: 700; color: var(--akcent); }
+.charsheet .tp-suma > input { width: 70px !important; }
+.charsheet .repcontrol[data-groupname^="repeating_tp"] .repcontrol_add {
+  font-size: 0 !important; color: transparent !important; background: rgba(184, 137, 59, 0.14) !important;
+  border: 1px solid var(--zloto) !important; border-radius: 12px !important; padding: 2px 10px !important; cursor: pointer;
+}
+.charsheet .repcontrol[data-groupname^="repeating_tp"] .repcontrol_add::after {
+  content: "+ Dodaj"; font-family: var(--font-naglowki); font-size: 11px; font-weight: 700; color: var(--akcent);
+}
+/* ---------- krzyżyk usuwania wpisu ---------- */
+.charsheet button[type="action"].usun-wiersz {
+  width: 22px; height: 22px; min-height: 0; padding: 0; margin: 0; line-height: 20px; text-align: center; cursor: pointer;
+  font-size: 15px; font-weight: 700; color: var(--akcent); background: transparent; border: 1px solid transparent; border-radius: 50%;
+}
+.charsheet button[type="action"].usun-wiersz:hover { background: var(--akcent); color: #fbf1d6; border-color: var(--zloto); }
+.charsheet .pd-linia { grid-template-columns: minmax(0, 1fr) 70px 22px !important; }
+.charsheet .pd-linia > button.usun-wiersz { align-self: end; margin-bottom: 3px; }
+
+/* =====================================================================
+   Krzyżyki usuwania – listy "+ Dodaj" i wiersze sekcji powtarzalnych
+   ===================================================================== */
+/* zwykłe bonusy: nazwa | wartość | × */
+.charsheet .bon-slot { grid-template-columns: minmax(0, 1fr) 52px 22px; }
+.charsheet .bon-slot > button.usun-wiersz { justify-self: center; }
+/* pozycje o innym układzie */
+.charsheet .bon-slot.luzny { display: block; position: relative; }
+.charsheet .atr-lista > .bon-slot.luzny { display: flex; align-items: center; gap: 2px; }
+.charsheet .atr-lista > .bon-slot.luzny > .pw { flex: 1 1 auto; min-width: 0; margin: 0; }
+.charsheet .atr-lista > .bon-slot.luzny > button.usun-wiersz { flex: 0 0 22px; }
+.charsheet .bon-slot.luzny.mod-wiersz { display: grid; grid-template-columns: 48px minmax(0, 1fr) 22px; gap: 6px; align-items: start; }
+.charsheet .bon-slot.mod-wiersz > input { width: 100% !important; margin: 0; }
+.charsheet .bon-slot.mod-wiersz > textarea { width: 100% !important; min-height: 40px; margin: 0; }
+.charsheet .bon-slot.luzny.zbroja-wiersz { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 22px; gap: 2px 4px; align-items: end;
+  padding: 3px 4px 4px 6px; border-left: 3px solid var(--zloto); background: rgba(233, 220, 188, 0.35); border-radius: 0 4px 4px 0; margin: 4px 0; }
+.charsheet .zbroja-wiersz > input[type="text"] { grid-column: 1 / 5; grid-row: 1; width: 100% !important; max-width: none !important; font-weight: 600; margin: 0; }
+.charsheet .zbroja-wiersz > button.usun-wiersz { grid-column: 5; grid-row: 1; align-self: center; }
+.charsheet .zbroja-wiersz > .pd-pole { grid-row: 2; min-width: 0; }
+.charsheet .zbroja-wiersz > .pd-pole > span { font-size: 10px; letter-spacing: 0; }
+.charsheet .zbroja-wiersz > .pd-pole > input { width: 100% !important; text-align: center; padding: 2px; margin: 0; }
+.charsheet .bon-slot.luzny.obrwar-wiersz { display: grid; grid-template-columns: minmax(0, 1fr) 52px 22px; gap: 4px; align-items: end; margin: 3px 0; }
+.charsheet .obrwar-wiersz > input[type="text"] { width: 100% !important; max-width: none !important; margin: 0; }
+.charsheet .obrwar-wiersz > .pd-pole > input { width: 100% !important; text-align: center; margin: 0; }
+.charsheet .obrwar-wiersz > button.usun-wiersz { margin-bottom: 3px; }
+/* pancerz w Ekwipunku: krzyżyk w prawym górnym rogu */
+.charsheet .zbroja-slot.bon-slot.luzny > button.usun-wiersz { position: absolute; top: 3px; right: 3px; }
+.charsheet .zbroja-slot.bon-slot.luzny > .wybor-z-listy { margin-right: 24px; }
+/* atak: modyfikatory warunkowe i drugi typ */
+.charsheet .mod-slot { grid-template-columns: 48px minmax(0, 1fr) 22px; }
+.charsheet .typ2-blok .pw-pola > button.usun-wiersz { flex: 0 0 22px; }
+/* typy magii */
+.charsheet details.typ-magii > summary > button.usun-wiersz { flex: 0 0 22px; margin-left: auto; }
+/* sekcje powtarzalne: krzyżyk w prawym górnym rogu wiersza */
+.charsheet .repitem { position: relative; padding-right: 28px !important; }
+.charsheet button[type="action"].usun-rog { position: absolute; top: 5px; right: 3px; }
+.charsheet .repcontainer[data-groupname="repeating_przychody"] > .repitem,
+.charsheet .repcontainer[data-groupname="repeating_rozchody"] > .repitem,
+.charsheet .repcontainer[data-groupname^="repeating_tp"] > .repitem { padding-right: 4px !important; }
+.charsheet .repcontainer.editmode button.usun-rog { display: none; }
+.charsheet .typ2-blok .pw-pola { flex-wrap: nowrap; }
+.charsheet .typ2-blok .pw-pola > select { flex: 0 0 auto; width: 96px !important; }
+
+/* =====================================================================
+   Przyciski Roll20 pod listami: "+Add" -> "+ Dodaj", "Modify" -> "Kolejność" (ten sam wygląd)
+   ===================================================================== */
+.charsheet .repcontrol { display: flex; flex-wrap: wrap; gap: 6px; margin: 3px 0 6px; }
+.charsheet .repcontrol .repcontrol_add,
+.charsheet .repcontrol .repcontrol_edit {
+  font-size: 0 !important; color: transparent !important; line-height: 1 !important; float: none !important; margin: 0 !important;
+  background: rgba(184, 137, 59, 0.14) !important; border: 1px solid var(--zloto) !important; border-radius: 12px !important;
+  padding: 4px 10px !important; min-height: 22px; box-shadow: none !important; cursor: pointer;
+}
+.charsheet .repcontrol .repcontrol_add::after,
+.charsheet .repcontrol .repcontrol_edit::after {
+  font-family: var(--font-naglowki); font-size: 11px; font-weight: 700; letter-spacing: 0.3px; color: var(--akcent);
+}
+.charsheet .repcontrol .repcontrol_add::after { content: "+ Dodaj"; }
+.charsheet .repcontrol .repcontrol_edit::after { content: "Kolejność"; }
+.charsheet .repcontainer.editmode ~ .repcontrol .repcontrol_edit::after { content: "Gotowe"; }
+.charsheet .repcontrol .repcontrol_add:hover,
+.charsheet .repcontrol .repcontrol_edit:hover { background: var(--akcent) !important; }
+.charsheet .repcontrol .repcontrol_add:hover::after,
+.charsheet .repcontrol .repcontrol_edit:hover::after { color: #fbf1d6; }
+/* Magia: "Dodaj Zaklęcie" zostaje czerwone */
+.charsheet .repcontrol[data-groupname^="repeating_czary"] .repcontrol_add:hover::after { color: #fbf1d6; }
+.charsheet .repcontrol .repcontrol_edit { order: 2; }

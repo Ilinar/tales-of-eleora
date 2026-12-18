@@ -1,5 +1,37 @@
 /* Tales of Eleora: style karty postaci, okien i kart czatu. */
 
+/* Czcionki w plikach systemu (licencja OFL, styles/fonts/): karta działa bez internetu i bez Google. */
+@font-face {
+  font-family: "Eleora Cinzel"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url("fonts/cinzel-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Eleora Cinzel"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url("fonts/cinzel-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Eleora Garamond"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url("fonts/eb-garamond-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Eleora Garamond"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url("fonts/eb-garamond-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Eleora Garamond"; font-style: italic; font-weight: 400 800; font-display: swap;
+  src: url("fonts/eb-garamond-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Eleora Garamond"; font-style: italic; font-weight: 400 800; font-display: swap;
+  src: url("fonts/eb-garamond-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 .eleora {
   --el-tlo: #f4ecd8;
   --el-ramka: #b9a27a;
@@ -11,6 +43,8 @@
   --el-porazka: #9b2a1c;
   --el-fizyczny: #7a2e1f;
   --el-psychiczny: #2e4a7a;
+  --el-naglowki: "Eleora Cinzel", Georgia, serif;
+  --el-pismo: "Eleora Garamond", Georgia, serif;
 }
 
 /* ---------- Arkusz postaci ---------- */
@@ -60,32 +94,22 @@
 .eleora .przekroczone { color: var(--el-porazka) !important; font-weight: bold; }
 .eleora .krytyczne .duza, .eleora .krytyczne .wyliczone { color: var(--el-porazka); }
 .eleora .ukryta { display: none !important; }
-.eleora .wyliczone { font-weight: bold; min-width: 2em; display: inline-block; text-align: center; }
 .eleora .dodaj { font-size: 0.85em; color: var(--el-akcent); margin-left: 0.3rem; }
 
 .eleora .naglowek { display: grid; grid-template-columns: 96px 1fr; gap: 0.6rem; align-items: start; }
 .eleora .naglowek .portret { width: 96px; height: 96px; object-fit: cover; border: 2px solid var(--el-ramka); border-radius: 4px; cursor: pointer; }
-.eleora .naglowek .imie { font-family: "Modesto Condensed", "Signika", serif; font-size: 1.8em; height: auto; border: none; border-bottom: 1px solid var(--el-ramka); background: transparent; width: 100%; }
+.eleora .naglowek .imie { font-family: var(--el-naglowki); font-weight: 700; font-size: 1.6em; height: auto; border: none; border-bottom: 1px solid var(--el-ramka); background: transparent; width: 100%; }
 
 .eleora .szybkie { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
-.eleora .statystyka { flex: 1 1 0; min-width: 90px; border: 1px solid var(--el-ramka); border-radius: 4px; padding: 0.2rem 0.4rem; text-align: center; background: rgba(255,255,255,0.35); }
 .eleora .statystyka label { display: block; font-size: 0.75em; text-transform: uppercase; color: var(--el-szary); }
 .eleora .statystyka .duza { display: block; font-size: 1.3em; font-weight: bold; }
 .eleora .statystyka .male { display: block; font-size: 0.75em; color: var(--el-szary); }
 .eleora .statystyka .male a { margin: 0 0.2rem; }
 
-.eleora .zakladki { display: flex; gap: 0.2rem; border-bottom: 2px solid var(--el-akcent); }
-.eleora .zakladki a { padding: 0.25rem 0.7rem; border-radius: 4px 4px 0 0; color: var(--el-szary); }
-.eleora .zakladki a.aktywna { background: var(--el-akcent); color: #fff; }
 
-.eleora .tytul-zakladki { display: none; }
-.eleora.widok-wszystko .tytul-zakladki { display: block; color: var(--el-akcent); border-bottom: 2px solid var(--el-akcent); margin-top: 0.8rem; }
 
-.eleora .ramka { border: 1px solid var(--el-ramka); border-radius: 4px; padding: 0.4rem 0.6rem; margin-bottom: 0.5rem; background: rgba(255,255,255,0.3); }
-.eleora .ramka h3 { border-bottom: 1px solid var(--el-ramka); margin: 0 0 0.3rem; font-size: 1.1em; color: var(--el-akcent); }
-.eleora .ramka h4 { margin: 0.4rem 0 0.2rem; font-size: 0.95em; }
 .eleora .dwie-kolumny { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-.eleora .trzy-kolumny { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.eleora .trzy-kolumny { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(225px, 100%), 1fr)); gap: 0.5rem; }
 .eleora .pole { display: grid; grid-template-columns: 9em 1fr auto; align-items: center; gap: 0.3rem; margin-bottom: 0.2rem; }
 .eleora prose-mirror { min-height: 220px; background: rgba(255,255,255,0.5); }
 /* Opis zamknięty: gotowy tekst na całą wysokość i ołówek widoczny stale (Foundry pokazuje go dopiero po najechaniu). */
@@ -108,7 +132,6 @@
 
 /* Atrybuty i umiejętności */
 .eleora .siatka-atrybutow { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.5rem; }
-.eleora .atrybut { border: 1px solid var(--el-ramka); border-radius: 4px; padding: 0.3rem; border-left: 4px solid var(--el-fizyczny); }
 .eleora .atrybut.grupa-psychiczny { border-left-color: var(--el-psychiczny); }
 .eleora .atrybut-wiersz, .eleora .umiejetnosci summary { display: grid; grid-template-columns: 1fr auto auto 3em; gap: 0.25rem; align-items: center; }
 .eleora .atrybut-wiersz .nazwa { font-weight: bold; font-size: 1.05em; }
@@ -164,7 +187,6 @@
 
 /* Listy przedmiotów */
 .eleora .lista-przedmiotow { list-style: none; padding: 0; margin: 0 0 0.4rem; }
-.eleora .lista-przedmiotow li { display: flex; align-items: center; gap: 0.35rem; padding: 0.1rem 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
 .eleora .lista-przedmiotow li.nieaktywny { opacity: 0.5; }
 .eleora .lista-przedmiotow img { width: 24px; height: 24px; border: none; }
 .eleora .lista-przedmiotow .nazwa { flex: 1; cursor: pointer; }
@@ -249,12 +271,9 @@
 .eleora-okno-testu .uwaga { font-size: 0.85em; font-style: italic; }
 
 /* ---------- Karty czatu ---------- */
-.eleora-karta header { display: flex; gap: 0.4rem; align-items: center; border-bottom: 1px solid #b9a27a; margin-bottom: 0.3rem; }
 .eleora-karta header img { width: 36px; height: 36px; border: none; }
-.eleora-karta h3 { margin: 0; font-size: 1.1em; border: none; }
 .eleora-karta .podtytul { margin: 0; font-size: 0.8em; opacity: 0.75; }
 .eleora-karta .kosci { display: flex; flex-wrap: wrap; gap: 3px; margin: 0.3rem 0; }
-.eleora-karta .kosc { width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 4px; background: #ddd; color: #555; font-weight: bold; font-size: 0.9em; }
 .eleora-karta .kosc.sukces { background: #2f6b2f; color: #fff; }
 .eleora-karta .wynik { font-size: 1em; }
 .eleora-karta .wynik .liczba { font-size: 1.6em; font-weight: bold; }
@@ -372,11 +391,7 @@
 .eleora .zdolnosc .koszt-darmowa { background: #4a8a4a; }
 
 /* Panel Ataki / Magia / Alchemia / Okrzyki na górze Bitwy: widać jeden naraz. */
-.eleora .zakladki-panelu { display: flex; gap: 0.2rem; border-bottom: 1px solid var(--el-akcent); margin-bottom: 0.3rem; }
-.eleora .zakladki-panelu a { padding: 0.15rem 0.6rem; border-radius: 4px 4px 0 0; color: var(--el-szary); }
-.eleora .zakladki-panelu a.aktywna { background: var(--el-akcent); color: #fff; }
 .eleora .zakladki-panelu .liczba { font-size: 0.8em; opacity: 0.7; }
-.eleora .panel-walki .panel h3 { border-bottom: none; }
 
 /* Ulubione akcje: gwiazdka przy przycisku i sekcja „Przypięte”. */
 .eleora .zdolnosc { position: relative; }
@@ -386,3 +401,369 @@
 .eleora .zdolnosc button { padding-right: 1.4rem; }
 .eleora .przypiete { border-bottom: 1px dashed var(--el-ramka); margin-bottom: 0.3rem; }
 .eleora .przypiete h4 { color: var(--el-akcent); }
+
+/* ==========================================================
+   WYGLĄD ARKUSZY (wzór: karta z Roll20)
+   Pergamin, burgund i złoto. Kolory zmienisz w pierwszym bloku poniżej.
+   Wszystko jest zawężone do arkuszy, bo okna z klasą .eleora mają tło z motywu Foundry, zwykle ciemne.
+   ========================================================== */
+
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) {
+  --el-tlo: #e4d5b3;
+  --el-tlo-2: #d6c294;
+  --el-pole: #f6eedb;
+  --el-wyliczone: #d7c49a;
+  --el-ramka: #8a6a32;
+  --el-zloto: #b8893b;
+  --el-akcent: #7a1f1f;
+  --el-akcent-jasny: #9b2f2f;
+  --el-szary: #5b4a38;
+  --el-fizyczny: #7a1f1f;
+  --el-na-akcencie: #fbf1d6;
+  --el-cien: rgba(43, 33, 24, 0.32);
+  --el-linia: rgba(138, 106, 50, 0.45);
+  --el-guzik: linear-gradient(180deg, var(--el-akcent-jasny), var(--el-akcent));
+}
+
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .window-content {
+  font-family: var(--el-pismo);
+  font-size: 15px;
+  line-height: 1.3;
+  /* Kolory rdzenia Foundry dla części, których sami nie stylujemy (edytor opisu, listy pól wyboru). */
+  --color-text-primary: var(--el-tekst);
+  --color-text-secondary: var(--el-szary);
+  --color-text-emphatic: var(--el-tekst);
+  --color-form-label: var(--el-tekst);
+
+  & :is(h1, h2, h3, h4) { font-family: var(--el-naglowki); font-weight: 700; letter-spacing: 0.03em; }
+  & h4 { margin: 0.5rem 0 0.25rem; padding-bottom: 2px; font-size: 13px; border-bottom: 1px dotted var(--el-linia); }
+
+  /* ---------- Pola ---------- */
+  & :is(input[type="text"], input[type="number"], select, textarea) {
+    background: var(--el-pole);
+    color: var(--el-tekst);
+    border: 1px solid var(--el-ramka);
+    border-radius: 3px;
+    box-shadow: inset 0 1px 2px rgba(43, 33, 24, 0.12);
+    font-family: var(--el-pismo);
+    font-size: 15px;
+  }
+  & textarea { width: 100%; }
+  & :is(input[type="text"], input[type="number"], select) { height: 26px; line-height: 24px; padding: 0 0.35rem; }
+  & input[type="number"] { padding: 0 2px; }
+  & input.mod { color: var(--el-szary); }
+  & :is(input, select, textarea):focus { outline: none; border-color: var(--el-akcent); box-shadow: 0 0 0 2px rgba(122, 31, 31, 0.25); }
+  & ::placeholder { color: #85735a; font-style: italic; }
+  & select :is(option, optgroup) { background: var(--el-pole); color: var(--el-tekst); }
+  & :is(input[type="checkbox"], input[type="radio"]) {
+    --checkbox-background-color: var(--el-pole);
+    --checkbox-checked-color: var(--el-akcent);
+    --checkbox-checkmark-color: var(--el-na-akcencie);
+  }
+  & :is(input[type="checkbox"], input[type="radio"]):not(:checked)::before { -webkit-text-stroke: 1px var(--el-ramka); }
+  & :is(input[type="text"], input[type="number"], select, textarea):disabled { background: var(--el-wyliczone); border-style: dashed; }
+
+  /* ---------- Przyciski ---------- */
+  & button:not(prose-mirror button) {
+    min-height: 24px;
+    height: auto;
+    padding: 2px 10px;
+    font-family: var(--el-naglowki);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.03em;
+    color: var(--el-na-akcencie);
+    background: var(--el-guzik);
+    border: 1px solid var(--el-zloto);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px var(--el-cien);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+  }
+  & button:not(prose-mirror button):hover { filter: brightness(1.15); color: var(--el-na-akcencie); }
+  & button:not(prose-mirror button):focus-visible { outline: 2px solid var(--el-zloto); outline-offset: 1px; }
+  & button:not(prose-mirror button):disabled { filter: grayscale(0.7); opacity: 0.7; }
+  & button:not(prose-mirror button) > i { color: #e3b765; }
+  & button.wlaczona:not(prose-mirror button) { background: linear-gradient(180deg, #7450a8, #553488); }
+
+  /* Lista akcji i reakcji: jaśniejsze przyciski, bo jest ich dużo, a kolory kosztów A i R mają być widoczne. */
+  & .zdolnosc button {
+    justify-content: flex-start;
+    padding: 2px 1.6rem 2px 6px;
+    font-family: var(--el-pismo);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--el-tekst);
+    background: rgba(246, 238, 219, 0.6);
+    border-color: var(--el-linia);
+    border-radius: 4px;
+    box-shadow: none;
+    text-shadow: none;
+  }
+  & .zdolnosc button:hover { color: var(--el-akcent); background: var(--el-pole); border-color: var(--el-zloto); filter: none; }
+  & .zdolnosc button > i { color: var(--el-akcent); }
+  & .zdolnosc button.wlaczona { background: rgba(120, 80, 200, 0.28); border-color: rgba(120, 80, 200, 0.8); }
+
+  /* ---------- Zakładki ---------- */
+  & :is(.zakladki, .zakladki-panelu) { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; }
+  & .zakladki { padding: 2px 4px 7px; border-bottom: 1px solid var(--el-ramka); }
+  & .zakladki-panelu { margin: 4px 0 8px; }
+  & :is(.zakladki, .zakladki-panelu) a {
+    padding: 3px 12px;
+    font-family: var(--el-naglowki);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.04em;
+    color: var(--el-akcent);
+    background: rgba(184, 137, 59, 0.14);
+    border: 1px solid var(--el-zloto);
+    border-radius: 14px;
+  }
+  & :is(.zakladki, .zakladki-panelu) a:hover { background: rgba(184, 137, 59, 0.3); }
+  & :is(.zakladki, .zakladki-panelu) a.aktywna {
+    color: var(--el-na-akcencie);
+    background: var(--el-guzik);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+    box-shadow: 0 1px 2px var(--el-cien);
+  }
+  & .zakladki-panelu .liczba { opacity: 0.85; }
+
+  /* Tytuł części w widoku „Wszystko”, widoczny tylko tam (reguła niżej). */
+  & .tytul-zakladki { display: none; }
+
+  /* ---------- Sekcje w ozdobnej ramce ---------- */
+  & .ramka {
+    --linia: linear-gradient(var(--el-ramka), var(--el-ramka));
+    position: relative;
+    min-width: 0;
+    margin: 6px 0 10px;
+    padding: 24px 16px 14px;
+    background-color: transparent;
+    /* cztery boki i cztery wklęsłe rogi */
+    background-image:
+      var(--linia), var(--linia), var(--linia), var(--linia),
+      radial-gradient(circle at 0.5px 0.5px, transparent 10.5px, var(--el-ramka) 10.5px 11.5px, transparent 11.6px),
+      radial-gradient(circle at 12.5px 0.5px, transparent 10.5px, var(--el-ramka) 10.5px 11.5px, transparent 11.6px),
+      radial-gradient(circle at 0.5px 12.5px, transparent 10.5px, var(--el-ramka) 10.5px 11.5px, transparent 11.6px),
+      radial-gradient(circle at 12.5px 12.5px, transparent 10.5px, var(--el-ramka) 10.5px 11.5px, transparent 11.6px);
+    background-size:
+      calc(100% - 32px) 1px, calc(100% - 32px) 1px, 1px calc(100% - 32px), 1px calc(100% - 32px),
+      13px 13px, 13px 13px, 13px 13px, 13px 13px;
+    background-position:
+      center top 5px, center bottom 5px, left 5px center, right 5px center,
+      left 5px top 5px, right 5px top 5px, left 5px bottom 5px, right 5px bottom 5px;
+    background-repeat: no-repeat;
+  }
+  & .ramka::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: calc(50% - 23px);
+    width: 46px;
+    height: 28px;
+    background: var(--el-tlo) url("ozdobniki/ramka.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+  & .ramka h3 {
+    position: relative;
+    margin: 0 0 6px;
+    padding-bottom: 20px;
+    font-size: 17px;
+    text-align: center;
+    border: none;
+  }
+  & .ramka ul + h3, & .ramka div + h3, & .ramka textarea + h3 { margin-top: 14px; }
+  /* linia pod tytułem z pętelką pośrodku */
+  & .ramka h3::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 20px;
+    background:
+      linear-gradient(90deg, transparent, var(--el-ramka) 15%, var(--el-ramka) calc(50% - 30px), transparent calc(50% - 30px) calc(50% + 30px), var(--el-ramka) calc(50% + 30px), var(--el-ramka) 85%, transparent) 0 4px / 100% 1px no-repeat,
+      linear-gradient(90deg, transparent 10%, var(--el-linia) 30%, var(--el-linia) calc(50% - 11px), transparent calc(50% - 11px) calc(50% + 11px), var(--el-linia) calc(50% + 11px), var(--el-linia) 70%, transparent 90%) 0 8px / 100% 1px no-repeat;
+    pointer-events: none;
+  }
+  & .ramka h3::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 32px);
+    bottom: 0;
+    width: 64px;
+    height: 20px;
+    background: url("ozdobniki/petla.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  /* ---------- Nagłówek karty ---------- */
+  & .naglowek .portret { border: 1px solid var(--el-ramka); box-shadow: inset 0 0 0 3px var(--el-tlo), 0 1px 3px var(--el-cien); background: var(--el-tlo-2); }
+  & .naglowek .imie { height: 34px; font-family: var(--el-naglowki); font-size: 22px; background: transparent; border: none; border-bottom: 1px solid var(--el-ramka); border-radius: 0; box-shadow: none; color: var(--el-akcent); }
+  & .statystyka {
+    flex: 1 1 0;
+    min-width: 90px;
+    padding: 3px 6px;
+    text-align: center;
+    background: rgba(246, 238, 219, 0.55);
+    border: 1px solid var(--el-linia);
+    border-radius: 4px;
+  }
+  & .statystyka label { font-family: var(--el-naglowki); font-size: 10px; font-weight: 700; letter-spacing: 0.02em; text-transform: none; color: var(--el-akcent); }
+  & .statystyka .duza { font-size: 19px; }
+  & .statystyka .male { font-size: 12px; }
+
+  /* ---------- Wartości liczone przez system ---------- */
+  & .wyliczone {
+    display: inline-block;
+    min-width: 2.4em;
+    padding: 0 6px;
+    line-height: 24px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--el-akcent);
+    background: var(--el-wyliczone);
+    border: 1px dashed var(--el-ramka);
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  & .stat label { font-weight: 600; }
+
+  /* ---------- Atrybuty i umiejętności ---------- */
+  & .atrybut { padding: 0 0 4px; border-left: 4px solid var(--el-fizyczny); border-radius: 4px; }
+  & .atrybut.grupa-psychiczny { border-left-color: var(--el-psychiczny); }
+  & .atrybut-wiersz {
+    padding: 3px 4px 3px 6px;
+    background: linear-gradient(90deg, var(--el-tlo-2), transparent);
+    border-bottom: 1px solid var(--el-linia);
+    border-radius: 0 4px 4px 0;
+  }
+  & .atrybut-wiersz .nazwa { font-family: var(--el-naglowki); font-size: 13px; white-space: nowrap; }
+  & :is(.atrybut-wiersz, .umiejetnosci summary) input[type="number"] { width: 38px; }
+  & .umiejetnosci summary { font-size: 15px; color: var(--el-tekst); padding: 1px 4px 1px 0; }
+  & .rzut > .fa-dice-d6 { color: var(--el-zloto); }
+  & button:not(.wariant) > .fa-dice-d6 { color: #e3b765; }
+
+  & .atrybut-bestii > div { display: flex; gap: 2px; }
+  & .atrybut-bestii input[type="number"] { width: 32px; }
+  & .atrybut-bestii .rzut { white-space: nowrap; }
+
+  /* ---------- Listy ---------- */
+  & .lista-przedmiotow li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 3px 0;
+    padding: 2px 6px;
+    background: rgba(214, 194, 148, 0.45);
+    border: 1px solid var(--el-linia);
+    border-radius: 4px;
+  }
+  & .lista-przedmiotow li.wskazowka { background: none; border: none; }
+  & .lista-przedmiotow .nazwa { font-weight: 600; }
+  & .stan img { filter: brightness(0) opacity(0.75); }
+
+  & details > summary { font-size: 14px; }
+  & prose-mirror { background: rgba(246, 238, 219, 0.6); border: 1px solid var(--el-linia); border-radius: 3px; }
+  & prose-mirror menu { background: var(--el-tlo-2); border-color: var(--el-linia); }
+  & prose-mirror menu :is(button, button i) { color: var(--el-tekst); }
+  & prose-mirror button.toggle:enabled { background: transparent; box-shadow: none; }
+  & :is(a.content-link, a.inline-roll) { color: var(--el-tekst); background: var(--el-pole); border: 1px solid var(--el-ramka); }
+  & :is(a.content-link, a.inline-roll) i { color: var(--el-akcent); }
+}
+
+.eleora.arkusz-postaci.widok-wszystko .window-content .tytul-zakladki {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px 0 6px;
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--el-akcent);
+  border: none;
+}
+.eleora.arkusz-postaci.widok-wszystko .window-content .tytul-zakladki::before,
+.eleora.arkusz-postaci.widok-wszystko .window-content .tytul-zakladki::after {
+  content: "";
+  flex: 0 1 220px;
+  height: 32px;
+  background: url("ozdobniki/zawijas.svg") right center / contain no-repeat;
+}
+.eleora.arkusz-postaci.widok-wszystko .window-content .tytul-zakladki::after { transform: scaleX(-1); }
+
+/* ==========================================================
+   WYGLĄD CZATU (wzór: okienko rzutu z Roll20)
+   Jasne tło zawsze razem z ciemnym tekstem, żeby było czytelnie także w ciemnym motywie Foundry.
+   ========================================================== */
+
+:is(.eleora-karta, .eleora-info, .eleora-nakladanie) {
+  padding: 6px 9px;
+  font-family: "Eleora Garamond", Georgia, serif;
+  font-size: 15px;
+  line-height: 1.3;
+  color: #2b2118;
+  background: #f3ead6;
+  border: 1px solid #b8893b;
+  border-radius: 5px;
+
+  & :is(h1, h2, h3, h4, h5, h6) { font-family: "Eleora Cinzel", Georgia, serif; font-weight: 700; color: #7a1f1f; border-color: #b8893b; }
+  & :is(p, li, summary, label, blockquote, figcaption, td) { color: inherit; }
+  & :is(h1, h2, h3, h4, h5, h6) { margin: 0.3rem 0 0.2rem; font-size: 15px; }
+  & table { background: transparent; }
+  & :is(thead, tbody, tr, th) { color: #2b2118; background: transparent; text-shadow: none; }
+  & hr { border-color: #b8893b; }
+  & :is(a.content-link, a.inline-roll) { color: #2b2118; background: #e9dcbc; border: 1px solid #b8893b; }
+  & :is(a.content-link, a.inline-roll) i { color: #7a1f1f; }
+
+  & button {
+    min-height: 24px;
+    height: auto;
+    font-family: "Eleora Cinzel", Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    color: #fbf1d6;
+    background: linear-gradient(180deg, #9b2f2f, #7a1f1f);
+    border: 1px solid #b8893b;
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(43, 33, 24, 0.32);
+  }
+  & button:hover { filter: brightness(1.15); color: #fbf1d6; }
+  & button:disabled { filter: grayscale(0.7); opacity: 0.75; }
+  & button > i { color: #e3b765; }
+}
+
+.eleora-karta {
+  padding: 0 9px 7px;
+  border-width: 2px;
+
+  & > header {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 -9px 6px;
+    padding: 5px 9px;
+    color: #fbf1d6;
+    background: linear-gradient(180deg, #9b2f2f, #7a1f1f);
+    border-bottom: 2px solid #b8893b;
+    border-radius: 3px 3px 0 0;
+  }
+  & > header :is(h3, .podtytul) { color: #fbf1d6; }
+  & > header h3 { margin: 0; font-size: 15px; letter-spacing: 0.03em; border: none; }
+  & .podtytul { opacity: 0.9; }
+  & .kosc {
+    width: 22px;
+    height: 22px;
+    line-height: 20px;
+    text-align: center;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #5b4a38;
+    background: #e2d3ad;
+    border: 1px solid #b8893b;
+    border-radius: 4px;
+  }
+  & .cel { background: rgba(233, 220, 188, 0.5); border-color: #b8893b; }
+}
