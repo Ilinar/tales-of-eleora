@@ -13,7 +13,6 @@ Jak czytać wpisy:
 
 Numery to wpisy z listy poniżej. Jedna partia to jedna praca: zmiany, testy, sprawdzenie i commit.
 
-1. **Krwawienie (1):** potwierdzić poprawkę w Foundry.
 2. **Wygoda kart:** Wola, Hart, Zwinność, Odskok i Bieg u bestii (5, 6, 7), napis na karcie okrzyku (14), przypięty
    pasek zakładek (15), opis otwierany do edycji (16). Drobne zmiany wyglądu, bez nowych zasad.
 3. **Archetypy:** zdolności jako osobne przedmioty i archetyp dodawany ręcznie (10), wybór plemienia i stanu z listy (17).
@@ -22,19 +21,6 @@ Numery to wpisy z listy poniżej. Jedna partia to jedna praca: zmiany, testy, sp
 5. **Doświadczenie:** automatyczne naliczanie kosztu PD (18). Po archetypach, bo liczy też ich koszt.
 
 Poza partiami: limity bestii z Intuicją (8) przy spisywaniu bestii, formuły zaklęć (13) jako osobna praca po poprawkach.
-
-## A. Możliwe błędy, do sprawdzenia
-
-1. **Krwawienie nie znika po 3 turach**, choć zadaje obrażenia.
-   - Uwaga mówi też o spadku do 0 Zdrowia: po obrażeniach Fizycznych Krwawienie jest, po Obuchowych go nie ma
-     i tak jest dobrze.
-   - Stan w kodzie: zwykłe Krwawienie ma zniknąć po 3 turach od ostatniego nałożenia. U umierającego (0 Zdrowia od
-     Fizycznych) celowo trwa do zatamowania albo uleczenia (`module/walka/walka.mjs`, `stanyNaKoniecTury`).
-   - **To błąd:** postać z testu żyła, nie była umierająca.
-   - Poprawiona możliwa przyczyna: żeton nowej postaci nie był połączony z jej kartą, więc stan znikał z żetonu,
-     a zostawał na karcie. Znacznik umierania (`umierajacy`) wykluczony: przy Zdrowiu powyżej 0 stan i tak znika.
-   - **Do sprawdzenia w Foundry:** czy to dawało zgłoszony objaw. Postać utworzona przed poprawką ma nadal
-     żeton niepołączony z kartą.
 
 ## C. Karta bestii (`templates/actor/bestia.hbs`)
 

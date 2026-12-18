@@ -21,6 +21,9 @@ koszt w PD, magię, alchemię, okrzyki, Hart, Zwinność, Odskok i Bieg, obronę
 akcji i reakcji oraz poprawki broni (Precyzja, przebicie Kolnej, broń w ręku, druga broń, dystans, progi stanów).
 Przy okazji powtórzył testy z 16 grudnia. Wszystkie sprawdzenia przeszły i nie trzeba było niczego poprawiać.
 
+**Po wersji 0.4.0 (jeszcze niewydane), sprawdzone automatem w Foundry:** Krwawienie znikające po 3 turach z żetonu i karty,
+Zaskoczenie na starcie walki jako zasada domowa, bonusy i atrybuty do Obrony i Odskoku, Zatrucie ponad limit, typ pancerza.
+
 ## Instalacja
 
 Instaluje tylko MG, w Foundry v14 (v13 obsługiwała tylko wersja 0.2.1):
