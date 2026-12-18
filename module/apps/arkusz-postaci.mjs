@@ -432,15 +432,16 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     return item && rzutOkrzyku(this.document, item, { szybki: ev.shiftKey });
   }
 
+  /** Przyciski ataku: A zużywa Akcję, R (Atak Okazyjny) Reakcję. Karta bestii nie podaje kosztu: Akcja. */
   static #atak(ev, el) {
     const item = el.dataset.itemId ? this.document.items.get(el.dataset.itemId) : null;
-    return atakuj(this.document, item, { szybki: ev.shiftKey });
+    return atakuj(this.document, item, { szybki: ev.shiftKey, koszt: el.dataset.koszt ?? "akcja" });
   }
 
-  /** Przycisk „Naładuj” w wierszu broni: akcja Przeładowania (zużywa Akcję, karta w czacie). */
+  /** Przyciski ładowania w wierszu broni: jeden krok Przeładowania za Akcję (A) albo Reakcję (R), karta w czacie. */
   static #naladuj(ev, el) {
     const item = this.document.items.get(el.dataset.itemId);
-    return item && przeladuj(this.document, item);
+    return item && przeladuj(this.document, item, { koszt: el.dataset.koszt ?? "akcja" });
   }
 
   /**
@@ -571,7 +572,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "wyczyscCele": return a.wyczyscCele();
       case "odpoczynek": return odpoczynek(a);
       case "inicjatywa": return a.rollInitiative({ createCombatants: true });
-      case "atakBezBroni": return atakuj(a, null, { szybki: ev.shiftKey });
+      case "atakBezBroni": return atakuj(a, null, { szybki: ev.shiftKey, koszt: el.dataset.koszt ?? "akcja" });
       case "magiczneGesty": return a.magiczneGesty();
       case "zdolnosc": {
         // Pozycja z listy akcji i reakcji (indeks z ostatniego renderu).

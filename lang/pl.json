@@ -159,8 +159,11 @@
 
     "Atak": {
       "tytul": "Atak",
+      "okazyjny": "Atak Okazyjny",
+      "akcjaOpis": "Atak: zużywa Akcję.",
+      "reakcjaOpis": "Atak Okazyjny: zużywa Reakcję.",
       "bezCeluUwaga": "Nie zaznaczono celu. Karta pokaże tylko sukcesy.",
-      "wskazowka": "Zaznacz cel (klawisz T na tokenie) i kliknij Atak. W oknie zaznacz modyfikatory sytuacyjne. Obrońca odpowiada przyciskiem na karcie czatu."
+      "wskazowka": "Zaznacz cel (klawisz T na tokenie) i kliknij A (Atak, zużywa Akcję) albo R (Atak Okazyjny, zużywa Reakcję). W oknie zaznacz modyfikatory sytuacyjne. Obrońca odpowiada przyciskiem na karcie czatu."
     },
     "Celowanie": {
       "nazwa": "Celowanie",
@@ -261,7 +264,8 @@
       "progZaciecia": "Próg zacięcia",
       "progZacieciaOpis": "Broń palna zacina się przy mniej sukcesach niż ta liczba. 0 = 3, jak w zasadach (Samoróbka: 4).",
       "naladowana": "naładowana",
-      "naladuj": "Naładuj",
+      "naladujAkcjaOpis": "Przeładowanie: jeden krok ładowania, zużywa Akcję.",
+      "naladujReakcjaOpis": "Przeładowanie: jeden krok ładowania, zużywa Reakcję (np. Szybkie Przeładowanie łuku).",
       "stanLadowania": "Klik: +1 akcja ładowania, prawy klik: −1. Ustawienie stanu bez zużywania Akcji.",
       "przeladowanieKarta": "Przeładowanie: {bron}",
       "postepLadowania": "Naładowanie {ile}/{potrzeba}",

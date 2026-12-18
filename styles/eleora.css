@@ -138,6 +138,8 @@
 .eleora .tabela-atakow td, .eleora .tabela-atakow th { padding: 0.15rem 0.3rem; border-bottom: 1px solid rgba(0,0,0,0.1); }
 .eleora .tabela-atakow img { width: 28px; height: 28px; border: none; }
 .eleora .tabela-atakow button { width: auto; line-height: 1.6; padding: 0 0.5rem; }
+.eleora .tabela-atakow .akcja-reakcja { display: flex; gap: 0.25rem; }
+.eleora .tabela-atakow .akcja-reakcja button { flex: 0 0 auto; white-space: nowrap; }
 .eleora .tabela-atakow .ladowanie { display: inline-block; margin-left: 0.4rem; padding: 0 0.35rem; border: 1px solid var(--el-ramka); border-radius: 3px; font-size: 0.85em; color: var(--el-szary); cursor: pointer; }
 .eleora .tabela-atakow .ladowanie.gotowa { color: var(--el-sukces); border-color: var(--el-sukces); }
 .eleora .tabela-atakow .ladowanie.zacieta { color: var(--el-porazka); border-color: var(--el-porazka); font-weight: bold; }
@@ -337,10 +339,10 @@
 .eleora .zdolnosc button.wariant { flex: 0 0 auto; width: auto; white-space: nowrap; font-size: 0.85em; }
 .eleora .zdolnosc button.wlaczona { background: rgba(120, 80, 200, 0.35); border-color: rgba(120, 80, 200, 0.8); }
 .eleora .zdolnosc .zrodlo { font-size: 0.75em; opacity: 0.7; padding-left: 0.4rem; }
-.eleora .zdolnosc .koszt { display: inline-block; min-width: 1.6em; text-align: center; font-weight: bold; font-size: 0.8em;
+.eleora :is(.zdolnosc, .akcja-reakcja) .koszt { display: inline-block; min-width: 1.6em; text-align: center; font-weight: bold; font-size: 0.8em;
   border-radius: 3px; padding: 0 0.2em; margin-right: 0.2em; color: #fff; background: #666; }
-.eleora .zdolnosc .koszt-akcja { background: #3a6ea5; }
-.eleora .zdolnosc .koszt-reakcja { background: #a5523a; }
+.eleora :is(.zdolnosc, .akcja-reakcja) .koszt-akcja { background: #3a6ea5; }
+.eleora :is(.zdolnosc, .akcja-reakcja) .koszt-reakcja { background: #a5523a; }
 .eleora .zdolnosc .koszt-wybor { background: linear-gradient(90deg, #3a6ea5 50%, #a5523a 50%); }
 .eleora .zdolnosc .koszt-darmowa { background: #4a8a4a; }
 

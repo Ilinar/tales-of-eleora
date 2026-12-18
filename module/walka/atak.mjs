@@ -191,7 +191,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "", premiaPenetracji: 0, nadwyzka: 0, poziomyStanow: {} };
 
   const wynik = await przeprowadzTest(aktor, {
-    tytul: `${zdolnosc?.nazwa ?? game.i18n.localize("EL.Atak.tytul")}: ${bron.nazwa}`,
+    tytul: `${zdolnosc?.nazwa ?? game.i18n.localize(koszt === "reakcja" ? "EL.Atak.okazyjny" : "EL.Atak.tytul")}: ${bron.nazwa}`,
     podtytul: cele.length ? cele.map(c => c.nazwa).join(", ") : game.i18n.localize("EL.Karta.brakCelu"),
     wiersze: wierszeAtaku(aktor, item, bron, cele),
     szybki, rodzaj: "atak", trudnosc: false,
@@ -247,7 +247,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
  * @param {Actor} aktor
  * @param {Item} item                     broń z `przeladowanie` > 0
  * @param {object} [o]
- * @param {"akcja"|"reakcja"|"darmowa"} [o.koszt]  Szybkie Przeładowanie łuków: reakcja
+ * @param {"akcja"|"reakcja"|"darmowa"} [o.koszt]  co zużywa (np. Szybkie Przeładowanie łuków: reakcja)
  */
 export async function przeladuj(aktor, item, { koszt = "akcja" } = {}) {
   const przed = item.system.ladowanie;

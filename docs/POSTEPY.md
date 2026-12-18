@@ -346,6 +346,12 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
   **Przypięte** na górze listy. Ponowne kliknięcie gwiazdki ją odpina. Przypięte widać przy każdym filtrze i nie
   powtarzają się niżej. Akcja z usuniętego przedmiotu po prostu znika z Przypiętych.
 
+### Atak i Przeładowanie za Reakcję (jeszcze nie sprawdzone w Foundry)
+- W ramce Ataki przy każdej broni i przy ataku bez broni są dwa przyciski: **A** (Atak, zabiera Akcję) i **R** (Atak
+  Okazyjny, zabiera Reakcję). Po najechaniu widać opis. Okno i karta w czacie po kliknięciu R mają tytuł „Atak Okazyjny”.
+- Nienaładowana broń ma zamiast nich przyciski ładowania, też **A** i **R**. Karta nie sprawdza, czy postać może
+  użyć Reakcji: pilnują tego gracz i MG.
+
 ### Przeładowanie i zacięcie broni (jeszcze nie sprawdzone w Foundry)
 - Broń dystansowa ma w oknie broni pole **Przeładowanie (akcje)**: ile akcji trwa ładowanie (muszkiet, kusza, łuk
   długi 2; łuk krótki i proca 1). Broń z kompendium ma je wpisane. **Broń dodaną wcześniej do postaci trzeba
@@ -353,8 +359,8 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
 - Nowa broń jest **nienaładowana**. W ramce Ataki przy nazwie broni widać jej stan: „0/2”, „1/2” albo
   „naładowana”. Kliknięcie w ten znaczek dodaje jedną akcję ładowania, a prawy klik ją cofa. W ten sposób ustawia
   się stan przed walką, bez wydawania Akcji.
-- Gdy broń nie jest naładowana, zamiast przycisku **Atak** jest **Naładuj (1/2)**. Kliknięcie zabiera Akcję
-  i pisze w czacie postęp ładowania. To samo robi Przeładowanie z listy akcji. **Szybkie Przeładowanie** łuków
+- Gdy broń nie jest naładowana, zamiast przycisków ataku są przyciski ładowania (ikona ze strzałkami): **A** zabiera
+  Akcję, **R** Reakcję. Każde kliknięcie to jeden krok ładowania, a czat pisze postęp. To samo robi Przeładowanie z listy akcji. **Szybkie Przeładowanie** łuków
   ładuje za Reakcję.
 - Strzał rozładowuje broń. Atak z nienaładowanej broni (np. z listy akcji) jest możliwy, ale karta w czacie
   pisze, że broń nie była naładowana.
@@ -457,6 +463,11 @@ zgadzają się z tym, jak gracie przy stole.
 - [ ] Obrona warunkowa i właściwość ataku pojawiają się w oknie jako pozycje do zaznaczenia. Zaznaczone są
       wypisane na karcie czatu w linii „Warunki”.
 
+- [ ] Przyciski A i R w ramce Ataki (nowe, jeszcze nie sprawdzone w Foundry): przy mieczu i bez broni A zmniejsza Akcje
+      o 1, R zmniejsza Reakcje o 1, a tytuł okna i karty po R to „Atak Okazyjny”. Zamknięcie okna niczego nie zabiera.
+- [ ] Łuk długi „0/2”: kliknijcie R, potem A. Reakcje i Akcje spadają o 1, łuk jest naładowany i pojawiają się
+      przyciski ataku. Atak z karty bestii nadal zabiera Akcję.
+- [ ] Przyciski A i R są czytelne i mieszczą się obok siebie w jasnym i ciemnym motywie oraz na wąskiej karcie.
 - [ ] Ustawienia: wpiszcie Przeszkodę −1 i Ciemność 0. Okno ataku pokazuje −1 i 0, okno Percepcji też 0. Zmęczenie
       zmienione na −2 odejmuje po 2 kości za poziom w testach i Obronie. „Przywróć wartości z zasad” cofa zmiany.
 

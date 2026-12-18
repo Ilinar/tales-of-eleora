@@ -383,7 +383,9 @@ jedno Celowanie na Oznaczonym”) i Łowca („dowolnie wielu Oznaczonych”) ni
 ## Przeładowanie i zacięcie broni
 
 **Decyzje użytkownika:** broń śledzi stan naładowania (śledzi, nie blokuje). Nowa broń jest nienaładowana. Gracz
-ustawia stan klikiem na znaczku w ramce Ataki bez kosztu. Nienaładowana broń ma przycisk „Naładuj” zamiast „Atak”.
+ustawia stan klikiem na znaczku w ramce Ataki bez kosztu. Atak i ładowanie
+mają w ramce Ataki po dwa przyciski: A zużywa Akcję, R Reakcję (Atak Okazyjny, Przeładowanie za Reakcję). R jest przy
+każdej broni, bez sprawdzania uprawnień. Nienaładowana broń ma przyciski ładowania zamiast ataku.
 
 **Jak działa:** pola broni `przeladowanie` (akcje), `naladowanie`, `zacieta`, `progZaciecia` (0 = 3), pochodne
 `ladowanie`; logika z testami w `module/rules/bron.mjs`. Strzał rozładowuje, palna zacina się poniżej progu.

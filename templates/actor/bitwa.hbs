@@ -31,13 +31,30 @@
             <td>{{obrazeniaTekst}}</td>
             <td>{{item.system.zasieg}}</td>
             <td>{{#if item.system.amunicja}}{{item.system.amunicja}}{{/if}}</td>
-            <td>{{#if item.system.ladowanie.naladowana}}<button type="button" class="rzut" data-action="atak" data-item-id="{{item.id}}"><i class="fa-solid fa-dice-d6"></i> {{localize "EL.Atak.tytul"}}</button>{{else}}<button type="button" class="rzut" data-action="naladuj" data-item-id="{{item.id}}"><i class="fa-solid fa-rotate"></i> {{localize "EL.Bron.naladuj"}} ({{item.system.ladowanie.ile}}/{{item.system.ladowanie.potrzeba}})</button>{{/if}}</td>
+            <td>
+              {{#if item.system.ladowanie.naladowana}}
+              <div class="akcja-reakcja">
+                <button type="button" class="rzut" data-action="atak" data-item-id="{{item.id}}" data-koszt="akcja" data-tooltip="EL.Atak.akcjaOpis" aria-label="{{localize 'EL.Atak.akcjaOpis'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-akcja">A</span></button>
+                <button type="button" class="rzut" data-action="atak" data-item-id="{{item.id}}" data-koszt="reakcja" data-tooltip="EL.Atak.reakcjaOpis" aria-label="{{localize 'EL.Atak.reakcjaOpis'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-reakcja">R</span></button>
+              </div>
+              {{else}}
+              <div class="akcja-reakcja">
+                <button type="button" class="rzut" data-action="naladuj" data-item-id="{{item.id}}" data-koszt="akcja" data-tooltip="EL.Bron.naladujAkcjaOpis" aria-label="{{localize 'EL.Bron.naladujAkcjaOpis'}}"><i class="fa-solid fa-rotate"></i> <span class="koszt koszt-akcja">A</span></button>
+                <button type="button" class="rzut" data-action="naladuj" data-item-id="{{item.id}}" data-koszt="reakcja" data-tooltip="EL.Bron.naladujReakcjaOpis" aria-label="{{localize 'EL.Bron.naladujReakcjaOpis'}}"><i class="fa-solid fa-rotate"></i> <span class="koszt koszt-reakcja">R</span></button>
+              </div>
+              {{/if}}
+            </td>
           </tr>
           {{/each}}
           <tr>
             <td><img src="icons/skills/melee/unarmed-punch-fist-yellow-red.webp" alt=""></td>
             <td>{{localize "EL.Bron.bezBroni"}}</td><td></td><td>{{obrazeniaBezBroni}}</td><td>1</td><td></td>
-            <td><button type="button" class="rzut" data-action="akcja" data-akcja="atakBezBroni"><i class="fa-solid fa-dice-d6"></i> {{localize "EL.Atak.tytul"}}</button></td>
+            <td>
+              <div class="akcja-reakcja">
+                <button type="button" class="rzut" data-action="akcja" data-akcja="atakBezBroni" data-koszt="akcja" data-tooltip="EL.Atak.akcjaOpis" aria-label="{{localize 'EL.Atak.akcjaOpis'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-akcja">A</span></button>
+                <button type="button" class="rzut" data-action="akcja" data-akcja="atakBezBroni" data-koszt="reakcja" data-tooltip="EL.Atak.reakcjaOpis" aria-label="{{localize 'EL.Atak.reakcjaOpis'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-reakcja">R</span></button>
+              </div>
+            </td>
           </tr>
         </tbody>
       </table>
