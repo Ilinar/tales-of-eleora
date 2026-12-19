@@ -6,7 +6,7 @@
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_CECH } from "../config.mjs";
 import { kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, poziomyStartowe, grupaCechy } from "../rules/rozwoj.mjs";
 import { sumyAtutow, uwagiTworzenia, niewydanePd, dopiszNiewydane, MAX_ATRYBUT_TWORZENIA } from "../rules/tworzenie.mjs";
-import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy } from "../postac/rozwoj.mjs";
+import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy, opisUmiejetnosci, zapytajOPoczatekStanu, bezRzeczyStanu } from "../postac/rozwoj.mjs";
 
 const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api;
 const T = `systems/${SYSTEM_ID}/templates/kreator`;
@@ -21,7 +21,7 @@ const GRUPY_ATUTOW = { cechy: "pozytywna", zdolnosci: "bojowa", negatywne: "nega
 export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["eleora", "arkusz-postaci", "kreator-postaci"],
-    position: { width: 860, height: 720 },
+    position: { width: 960, height: 720 },
     window: { resizable: true, icon: "fa-solid fa-hat-wizard" },
     sheetConfig: false, ownershipConfig: false, canImport: false,
     form: { submitOnChange: true },
@@ -29,6 +29,7 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       krok: KreatorPostaci.#zmienKrok,
       opis: KreatorPostaci.#opis,
       wybierz: KreatorPostaci.#wybierz,
+      poczatekStanu: KreatorPostaci.#poczatekStanu,
       dodajAtut: KreatorPostaci.#dodajAtut,
       wlasnyAtut: KreatorPostaci.#wlasnyAtut,
       usun: KreatorPostaci.#usun,
@@ -47,8 +48,11 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
 
   #krok = KROKI[0];
 
-  /** Listy z kompendiów, wczytane dla bieżącego kroku. */
-  #listy = null;
+  /** Listy z kompendiów (krok → lista), wczytywane od nowa po każdej zmianie kroku. */
+  #listy = {};
+
+  /** Stan nawigacji z ostatniego rysowania (zob. _configureRenderOptions). */
+  #nawigacja = null;
 
   /** Otwarte sekcje <details data-id>, zachowane między odświeżeniami. */
   #otwarte = new Set();
@@ -75,13 +79,20 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     return this.#kolejka;
   }
 
+  /** Lista kroku. Krok może się zmienić w trakcie wczytywania, dlatego każda lista ma własny klucz. */
+  async #lista(krok, wczytaj) {
+    const listy = this.#listy;
+    return listy[krok] ??= await wczytaj();
+  }
+
   /* ---------- Kontekst ---------- */
 
   async _prepareContext(options) {
     const ctx = await super._prepareContext(options);
     const numer = KROKI.indexOf(this.#krok);
     Object.assign(ctx, {
-      s: this.document.system,
+      s: this.document.system, aktor: this.document, edytowalny: this.isEditable,
+      portretDoZmiany: this.isEditable && game.user.can("FILES_BROWSE"),
       krok: this.#krok,
       kroki: KROKI.map((klucz, i) => ({ klucz, numer: i + 1, nazwa: L(`EL.Kreator.krok.${klucz}`), aktywny: klucz === this.#krok })),
       opisKroku: L(`EL.Kreator.opis.${this.#krok}`),
@@ -126,28 +137,38 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
   }
 
   async #poczatek(typ) {
-    this.#listy ??= await listaPoczatku(typ);
+    const lista = await this.#lista(typ, () => listaPoczatku(typ));
     const wybrany = this.#posiadane(typ)[0] ?? null;
     return {
-      poczatek: typ, wybrany, zKosztem: typ === "stan", pustaLista: !this.#listy.length,
-      lista: this.#listy.filter(x => x.nazwa !== wybrany?.name),
+      poczatek: typ, wybrany, zKosztem: typ === "stan", pustaLista: !lista.length,
+      doWyboruZeStanu: typ === "stan" && this.isEditable && wybrany?.system.wyborPoziom > 0,
+      lista: lista.filter(x => x.nazwa !== wybrany?.name).map(x => ({ ...x, daje: this.#coDaje(x.system) })),
       opisWybranego: wybrany ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(wybrany.system.opis, { relativeTo: wybrany }) : ""
     };
   }
 
+  /** Krótko, co daje plemię albo stan: umiejętności startowe, umiejętność do wyboru, limit zakupów. */
+  #coDaje({ umiejetnosci = [], wyborPoziom = 0, limitGryfow = 0 }) {
+    return [
+      opisUmiejetnosci(umiejetnosci),
+      wyborPoziom ? F("EL.Kreator.daje.wybor", { poziom: wyborPoziom }) : "",
+      limitGryfow ? F("EL.Kreator.daje.zakupy", { gryfy: limitGryfow }) : ""
+    ].filter(Boolean).join(" · ");
+  }
+
   async #typy() {
-    this.#listy ??= await listaWyboru("archetypy", "typ", ["archetyp"]);
+    const lista = await this.#lista("typ", () => listaWyboru("archetypy", "typ", ["archetyp"]));
     const posiadane = archetypyPostaci(this.document).map(w => ({ ...w, nazwa: w.typ?.system.archetyp || w.archetyp?.name || "" }));
     const nastepnyKoszt = kosztArchetypu(posiadane.length);
     const grupy = new Map();
-    for (const x of this.#listy) {
+    for (const x of lista) {
       const archetyp = x.system.archetyp || "";
       if (!grupy.has(archetyp)) grupy.set(archetyp, []);
       grupy.get(archetyp).push(x);
     }
     const porownaj = (a, b) => a.localeCompare(b, "pl");
     return {
-      pustaLista: !this.#listy.length,
+      pustaLista: !lista.length,
       wybrane: posiadane.map(w => ({ id: (w.typ ?? w.archetyp).id, nazwa: w.typ?.name ?? L("EL.Kreator.brakTypu"), archetyp: w.nazwa })),
       grupy: [...grupy].sort(([a], [b]) => porownaj(a, b)).map(([archetyp, lista]) => {
         const moj = posiadane.find(w => w.nazwa === archetyp);
@@ -162,13 +183,13 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
   }
 
   async #atuty() {
-    this.#listy ??= await listaWyboru("atuty", "cecha", ["rodzaj", "koszt", "wymagania"]);
+    const lista = await this.#lista("atuty", () => listaWyboru("atuty", "cecha", ["rodzaj", "koszt", "wymagania"]));
     const opisz = (system, reszta) => ({
       ...reszta, koszt: Math.abs(system.koszt ?? 0), wymagania: system.wymagania, rodzaj: L(RODZAJE_CECH[system.rodzaj] ?? RODZAJE_CECH.pozytywna)
     });
     const posiadane = this.#posiadane("cecha").filter(i => i.system.rodzaj !== "akcja");
     const nazwy = new Set(posiadane.map(i => i.name));
-    const wolne = this.#listy.filter(x => x.system.rodzaj !== "akcja" && !nazwy.has(x.nazwa));
+    const wolne = lista.filter(x => x.system.rodzaj !== "akcja" && !nazwy.has(x.nazwa));
     const porownaj = (a, b) => a.nazwa.localeCompare(b.nazwa, "pl");
     return {
       grupyAtutow: Object.keys(GRUPY_ATUTOW).map(klucz => ({
@@ -203,6 +224,7 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     const s = this.document.system;
     const opisy = {
       brak: u => L(`EL.Kreator.uwaga.brak.${u.typ}`),
+      wybor: u => F("EL.Kreator.uwaga.wybor", u),
       pd: u => F("EL.Kreator.uwaga.pd", u),
       limit: u => F("EL.Kreator.uwaga.limit", { ...u, grupa: L(`EL.Kreator.suma.${u.grupa}`) }),
       atrybut: u => F("EL.Kreator.uwaga.atrybut", { ...u, nazwa: L(ATRYBUTY[u.atrybut].etykieta) }),
@@ -229,8 +251,23 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
 
   /* ---------- Okno ---------- */
 
+  /** Co pokazują pasek kroków i stopka: zależą tylko od kroku i zakończenia tworzenia. */
+  get #stanNawigacji() {
+    return `${this.#krok}|${this.document.system.tworzenie.zakonczone}`;
+  }
+
+  /**
+   * Zapis pola odświeża okno w chwili, gdy gracz wciska już „Dalej”. Podmieniony przycisk nie dostałby kliknięcia,
+   * więc pasek kroków i stopkę rysujemy tylko wtedy, gdy mają się zmienić.
+   */
+  _configureRenderOptions(options) {
+    super._configureRenderOptions(options);
+    if (this.rendered && this.#nawigacja === this.#stanNawigacji) options.parts = options.parts.filter(p => p !== "kroki" && p !== "stopka");
+  }
+
   async _onRender(ctx, options) {
     await super._onRender(ctx, options);
+    if (options.parts.includes("stopka")) this.#nawigacja = `${ctx.krok}|${ctx.s.tworzenie.zakonczone}`;
     for (const d of this.element.querySelectorAll("details[data-id]")) {
       d.open = this.#otwarte.has(d.dataset.id);
       d.addEventListener("toggle", () => { d.open ? this.#otwarte.add(d.dataset.id) : this.#otwarte.delete(d.dataset.id); });
@@ -239,6 +276,9 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     for (const el of this.element.querySelectorAll(".pola-punktow input")) {
       el.addEventListener("change", () => { if (el.value === "") el.value = "0"; });
     }
+    // Postać musi mieć imię: puste pole wraca do poprzedniego.
+    const imie = this.element.querySelector("input[name=name]");
+    imie?.addEventListener("change", () => { if (!imie.value.trim()) imie.value = this.document.name; });
     // To pole należy do okna, nie do postaci.
     this.element.querySelector(".przepadaja")?.addEventListener("change", ev => {
       ev.stopPropagation();
@@ -251,7 +291,7 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
   static async #zmienKrok(ev, el) {
     if (!KROKI.includes(el.dataset.krok)) return;
     this.#krok = el.dataset.krok;
-    this.#listy = null;
+    this.#listy = {};
     await this.render();
     const tresc = this.element?.querySelector(".kreator-tresc");
     if (tresc) tresc.scrollTop = 0;
@@ -263,8 +303,20 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     item?.sheet.render(true);
   }
 
+  /** Plemię, stan albo typ z listy; drugi klik w ten sam niczego nie dodaje. */
   static #wybierz(ev, el) {
-    return this.#poKolei(() => dodajZListy(this.document, el.dataset.uuid));
+    return this.#poKolei(async () => {
+      const item = await fromUuid(el.dataset.uuid);
+      if (!item || this.#posiadane(item.type).some(i => i.name === item.name && i.system.archetyp === item.system.archetyp)) return;
+      await dodajZListy(this.document, el.dataset.uuid, { eleoraKreator: true });
+    });
+  }
+
+  /** Jeszcze raz okno z tym, co daje stan. */
+  static #poczatekStanu() {
+    const stan = this.#posiadane("stan")[0];
+    if (!this.isEditable || !stan) return;
+    return zapytajOPoczatekStanu(this.document, stan, bezRzeczyStanu(this.document, [stan]));
   }
 
   /** Atut z listy; drugi klik w ten sam atut niczego nie dodaje. */

@@ -93,12 +93,15 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    w turze bez Inkantacji, kara do Mocy przy ujemnej Koncentracji, skutki nieudanej Inkantacji według typu magii
    (Arkana: Fiz., Wiara: Zerwanie i Zmęczenie, Emanacje: Wybuch Mocy). Przed etapem przeczytać na stronie Emanacje,
    Dziką Magię i Barda.
-6. **Kreator postaci** (wydany): okno z siedmioma krokami (punkty i limity → plemię → stan → archetyp i typ → atuty →
+6. **Kreator postaci** (wydany): okno z siedmioma krokami (imię, punkty i limity → plemię → stan → archetyp i typ → atuty →
    atrybuty i umiejętności → podsumowanie). Okno: `module/apps/kreator-postaci.mjs`, zasady: `module/rules/tworzenie.mjs`.
    Decyzje użytkownika:
    - trzy limity PD: Cechy (plemienne i pozytywne), Zdolności (użytkowe i bojowe) i wspólny, na start po 50;
    - PD na start i limity MG ustawia dla świata, nowa postać je dostaje, a w kreatorze można je zmienić dla niej jednej;
-   - przekroczenie limitu tylko ostrzega.
+   - przekroczenie limitu tylko ostrzega;
+   - przycisk „Stwórz postać” na liście aktorów (`module/postac/nowa-postac.mjs`) tworzy własną postać i otwiera kreator.
+     Za gracza bez uprawnienia tworzy ją aktywny MG. Zwykłe „Utwórz aktora” otwiera kartę bez kreatora;
+   - PD na start i limity może w kreatorze zmienić i gracz, i MG.
 
    Każdy wybór zapisuje się od razu na karcie. Niewydane PD przepadają po zakończeniu tworzenia (wpis w „Ręcznych poprawkach”,
    pole do odznaczenia). Zaklęcia, receptury i zakupy robi się na karcie.

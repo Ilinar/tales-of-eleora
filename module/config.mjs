@@ -190,6 +190,10 @@ export const RODZAJE_RECEPTUR = {
 
 /** Ikony nowych przedmiotów tworzonych z karty (pliki z rdzenia Foundry). */
 export const IKONY_PRZEDMIOTOW = {
+  plemie: "icons/environment/people/group.webp",
+  stan: "icons/commodities/treasure/crown-gold-satin-gems-red.webp",
+  archetyp: "icons/sundries/flags/banner-standard-blue.webp",
+  typ: "icons/commodities/treasure/medal-ribbon-gold-blue.webp",
   zaklecie: "icons/magic/symbols/rune-sigil-green-purple.webp",
   okrzyk: "icons/magic/sonic/scream-wail-shout-teal.webp",
   receptura: "icons/consumables/potions/bottle-bulb-corked-green.webp",

@@ -15,6 +15,9 @@ const L = k => game.i18n.localize(k);
 /** Postać jest już tworzona: następny klik nie może utworzyć drugiej. */
 let trwa = false;
 
+/** Użytkownicy, których postać właśnie powstaje: seria próśb nie może utworzyć kilku. */
+const tworzone = new Set();
+
 export function zarejestrujNowaPostac() {
   zarejestruj(PROSBA, utworz);
   Hooks.on("renderActorDirectory", (lista, html) => dodajPrzycisk(html));
@@ -84,10 +87,16 @@ async function utworz({ id }, nadawca) {
   const user = game.users.get(nadawca);
   if (!user || !foundry.data.validators.isValidId(id) || game.actors.has(id)) return null;
   if (!user.isGM && niedokonczona(user)) return null;
-  return Actor.implementation.create({
-    _id: id, type: "postac",
-    name: user.isGM ? L("EL.NowaPostac.nazwa") : game.i18n.format("EL.NowaPostac.nazwaGracza", { gracz: user.name }),
-    ownership: { default: CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE, [user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER },
-    flags: { [SYSTEM_ID]: { [FLAGA]: user.id } }
-  }, { keepId: true });
+  if (tworzone.has(user.id)) return null;
+  tworzone.add(user.id);
+  try {
+    return await Actor.implementation.create({
+      _id: id, type: "postac",
+      name: user.isGM ? L("EL.NowaPostac.nazwa") : game.i18n.format("EL.NowaPostac.nazwaGracza", { gracz: user.name }),
+      ownership: { default: CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE, [user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER },
+      flags: { [SYSTEM_ID]: { [FLAGA]: user.id } }
+    }, { keepId: true });
+  } finally {
+    tworzone.delete(user.id);
+  }
 }

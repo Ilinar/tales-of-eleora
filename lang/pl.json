@@ -749,7 +749,7 @@
       "tytul": "Kreator postaci: {nazwa}",
       "otworz": "Kreator postaci",
       "krok": {
-        "punkty": "Punkty i limity",
+        "punkty": "Postać i punkty",
         "plemie": "Plemię",
         "stan": "Stan",
         "typ": "Archetyp i Typ",
@@ -758,8 +758,8 @@
         "koniec": "Podsumowanie"
       },
       "opis": {
-        "punkty": "Sprawdź, ile PD ma postać na start i ile z nich może wydać na atuty. Jeśli chcesz coś zmienić, uzgodnij to z MG.",
-        "plemie": "Wybierz plemię. Kliknij nazwę, żeby przeczytać opis. Postać dostanie umiejętności startowe i premie plemienia.",
+        "punkty": "Wpisz imię postaci. Potem sprawdź, ile PD ma postać na start i ile z nich może wydać na atuty. Jeśli chcesz coś zmienić, uzgodnij to z MG.",
+        "plemie": "Wybierz plemię. Kliknij nazwę, żeby przeczytać opis. Postać od razu dostanie umiejętności startowe i premie plemienia.",
         "stan": "Wybierz stan. Wyższy stan kosztuje PD, ale daje inne umiejętności i lepszy ekwipunek na start.",
         "typ": "Wybierz archetyp, a w nim typ. Pierwszy archetyp jest za darmo, drugi kosztuje 50 PD, a każdy następny o 50 PD więcej.",
         "atuty": "Wybierz Cechy i Zdolności. Cechy negatywne dają dodatkowe PD, łącznie najwyżej 50.",
@@ -796,6 +796,11 @@
       "zamien": "Zamień",
       "dodajZa": "Dodaj za {koszt} PD",
       "wymaga": "Wymaga",
+      "daje": {
+        "wybor": "jedna umiejętność do wyboru na poziomie {poziom}",
+        "zakupy": "zakupy do {gryfy} Złotych Gryfów"
+      },
+      "poczatekStanu": "Dodaj to, co daje stan",
       "wlasnyAtut": "Dodaj własny atut, którego nie ma na liście",
       "nowyAtut": "Nowy atut",
       "brakTypu": "brak typu",
@@ -815,6 +820,7 @@
           "stan": "Postać nie ma stanu.",
           "typ": "Postać nie ma typu."
         },
+        "wybor": "{nazwa}: nie wybrano umiejętności na poziomie {poziom}. W kroku „Stan” kliknij „Dodaj to, co daje stan”.",
         "pd": "Brakuje {ile} PD: postać wydała więcej, niż ma.",
         "limit": "{grupa}: wydane {suma} PD, a limit to {limit} PD.",
         "atrybut": "{nazwa}: poziom {poziom}. Przy tworzeniu postaci atrybut może mieć najwyżej poziom {limit}.",
@@ -825,7 +831,7 @@
       "zostaje": "Do zrobienia na karcie",
       "zakupy": "Ekwipunek: przy tworzeniu postaci możesz wydać na zakupy do {gryfy} Złotych Gryfów.",
       "zaklecia": "Zaklęcia, receptury i okrzyki: przeciągnij je z kompendiów na kartę albo dodaj własne.",
-      "rysopis": "Imię, portret i opis postaci.",
+      "rysopis": "Opis postaci i portret, jeśli jeszcze go nie ma.",
       "niewydane": "Niewydane PD ({ile}) przepadają. Trafią do „Ręcznych poprawek” na zakładce Doświadczenie.",
       "wpisNiewydane": "Niewydane PD z tworzenia postaci",
       "zakonczone": "Tworzenie tej postaci jest zakończone.",

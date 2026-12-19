@@ -1,6 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 19 grudnia 2026 · wersja 0.6.0: kreator postaci, nowy wygląd karty i czatu, efekty czasowe ze stanami,
+Ostatnia aktualizacja: 19 grudnia 2026 · wersja 0.7.0: przycisk „Stwórz postać” dla graczy, imię i portret w kreatorze;
+w 0.6.0 kreator postaci, nowy wygląd karty i czatu, efekty czasowe ze stanami,
 test sporny z dwóch gotowych rzutów, obrona przed testem umiejętności; w 0.5.0 PD liczone z karty, plemię i stan z listy, zdolności jako osobne
 przedmioty, efekty czasowe, Krwawienie z poziomem i czasem, przyciski A i R, Pięści do edycji; w 0.4.0 treść zasad
 w osobnym module, przeładowanie broni, nowe atuty i efekty archetypów; wcześniej: archetypy, typy, plemiona i stany, reszta starej karty
@@ -32,6 +33,9 @@ z dwóch gotowych rzutów, kości z Precyzji, a także to, co w wersji 0.5.0 by�
 i czasem, wybór plemienia i stanu z listy, liczenie PD, przyciski A i R, Pięści, ładowanie i zacięcie broni, dymki cech.
 Przy okazji poprawione: pola atrybutów na karcie bestii nachodziły na siebie, rozwinięte okno zaklęcia wychodziło poza
 ekran, a w ciemnym motywie nie było widać części pustych kratek w oknie testu.
+
+**Wersja 0.7.0, sprawdzona automatem w Foundry 19 grudnia 2026:** przycisk „Stwórz postać” dla gracza i MG, imię i portret
+w kreatorze, krótkie opisy plemion i stanów, powrót do okna stanu oraz cały kreator od początku do końca.
 
 ## Instalacja
 
@@ -579,6 +583,11 @@ zgadzają się z tym, jak gracie przy stole.
 
 - [ ] Kreator, ustawienia MG: w ustawieniach systemu zmieńcie PD na start na 250 i limit Cech na 30. Nowa postać ma te
       wartości, a stara zostaje przy swoich.
+- [ ] Nowa postać gracza: zalogujcie się jako gracz i na liście aktorów kliknijcie „Stwórz postać”. Gdy MG jest w grze, od razu otwiera się
+      kreator, a postać należy do gracza. Zamknijcie kreator i kliknijcie jeszcze raz: otwiera się ta sama postać, nie druga.
+- [ ] Nowa postać, imię: wpiszcie imię w pierwszym kroku kreatora. Tak samo nazywa się postać na liście i jej żeton.
+- [ ] Kreator, stan: zamknijcie okno, które pokazuje się po wyborze stanu. W podsumowaniu jest uwaga, a w kroku „Stan” przycisk
+      „Dodaj to, co daje stan” otwiera to okno ponownie.
 - [ ] Kreator, przebieg: na zakładce Postać kliknijcie „Kreator postaci” i przejdźcie siedem kroków. Suma „Zostało”
       zgadza się z Punktami Doświadczenia na zakładce Doświadczenie.
 - [ ] Kreator, limity: dodajcie Cechy i Zdolności ponad limit. Przekroczona suma jest czerwona, a w podsumowaniu jest uwaga.
@@ -590,7 +599,11 @@ zgadzają się z tym, jak gracie przy stole.
 Jeśli pojawił się czerwony komunikat albo coś się nie otwiera, naciśnijcie F12, wybierzcie zakładkę „Console”
 i zróbcie zrzut czerwonych linii.
 
-## Kreator postaci (wersja 0.6.0, sprawdzony automatem)
+## Kreator postaci (wersja 0.7.0, sprawdzony automatem)
+
+Gracz sam zakłada postać: na liście aktorów klika „Stwórz postać” i od razu widzi kreator. Postać należy do niego. Gracz bez
+uprawnienia do tworzenia aktorów potrzebuje MG w grze. Dopóki gracz nie zakończy tworzenia, ten sam przycisk otwiera zaczętą
+postać. MG za każdym razem dostaje nową.
 
 Przycisk „Kreator postaci” jest na zakładkach Postać i Doświadczenie. Okno prowadzi przez plemię, stan, archetyp i typ,
 atuty oraz atrybuty i umiejętności. Z boku cały czas widać, skąd postać ma PD, na co je wydała i ile zostało. Cechy
@@ -608,7 +621,7 @@ zamknąć i wrócić do niego później.
 
 ## Plan
 
-- **Teraz:** testy wersji 0.6.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
+- **Teraz:** testy wersji 0.7.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
   z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
 - **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
 - **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.

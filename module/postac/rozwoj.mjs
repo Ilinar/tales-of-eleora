@@ -164,13 +164,13 @@ async function jedenNaAktorze(aktor, item, pasuje, zastap = false) {
 }
 
 /**
- * Drugie plemię albo stan: zostaje jedno, a to, co dało stare, jest cofnięte. Zwraca „nowy”, „zamieniony” albo
- * false, gdy nowe odpadło. Okna nie blokują karty, więc po każdej odpowiedzi trzeba sprawdzić, co na niej zostało.
+ * Drugie plemię albo stan: zostaje jedno, a to, co dało stare, jest cofnięte. Zwraca listę usuniętych (pustą,
+ * gdy to pierwsze) albo false, gdy nowe odpadło. Okna nie blokują karty, więc po każdej odpowiedzi trzeba sprawdzić, co na niej zostało.
  * Opcja `eleoraZastap`: gracz wybrał nowe z listy, więc już zdecydował.
  */
 async function zamienPoczatek(aktor, item, opcje) {
   const inneTegoTypu = () => aktor.items.filter(i => i.type === item.type && i.id !== item.id);
-  if (!inneTegoTypu().length) return "nowy";
+  if (!inneTegoTypu().length) return [];
   const zastap = opcje?.eleoraZastap || await zapytajOZamiane(inneTegoTypu(), item);
   if (!aktor.items.has(item.id)) return false;
   if (!zastap) {
@@ -180,11 +180,12 @@ async function zamienPoczatek(aktor, item, opcje) {
   const stare = inneTegoTypu();
   await aktor.deleteEmbeddedDocuments("Item", stare.map(i => i.id), synchronizacja());
   for (const s of stare) await cofnijPoczatek(aktor, s);
-  return "zamieniony";
+  return stare;
 }
 
 /** Cofnij umiejętności startowe (jeśli nadal są na poziomie startowym) i premie usuniętego plemienia albo stanu. */
 async function cofnijPoczatek(aktor, item) {
+  oknaStanow.get(item.uuid)?.close(); // pytanie o usunięty stan nie ma już sensu
   const inne = poziomyStartowe(aktor.items.filter(i => i.type !== item.type));
   const um = aktor._source.system.umiejetnosci;
   const zmiany = {};
@@ -200,12 +201,13 @@ async function cofnijPoczatek(aktor, item) {
 }
 
 const nazwaUmiejetnosci = k => L(UMIEJETNOSCI[k]?.etykieta ?? k);
-const opisUmiejetnosci = lista => lista.map(u => `${nazwaUmiejetnosci(u.umiejetnosc)} ${u.poziom}`).join(", ");
+export const opisUmiejetnosci = lista => lista.map(u => `${nazwaUmiejetnosci(u.umiejetnosc)} ${u.poziom}`).join(", ");
 
 async function poPlemieniu(aktor, item, opcje) {
   if (!await zamienPoczatek(aktor, item, opcje)) return;
   const s = item.system;
   if (!s.umiejetnosci.length && !s.premie.length) return;
+  if (opcje?.eleoraKreator) return aktor.items.has(item.id) && zastosujPlemie(aktor, item); // krok kreatora już to zapowiedział
   const lista = opisUmiejetnosci(s.umiejetnosci);
   const ok = await DialogV2.confirm({
     window: { title: item.name },
@@ -236,9 +238,31 @@ export async function zastosujPlemie(aktor, item) {
 }
 
 async function poStanie(aktor, item, opcje) {
-  const wynik = await zamienPoczatek(aktor, item, opcje);
-  if (!wynik) return;
-  const s = item.system;
+  const stare = await zamienPoczatek(aktor, item, opcje);
+  if (stare) await zapytajOPoczatekStanu(aktor, item, !stare.length || bezRzeczyStanu(aktor, [item, ...stare]));
+}
+
+/** Postać ma pustą sakiewkę i żadnej rzeczy z ekwipunku tych stanów, więc nic od nich jeszcze nie dostała. */
+export function bezRzeczyStanu(aktor, stany) {
+  const { gryfy, grosze } = aktor.system.sakiewka;
+  return !gryfy && !grosze && !aktor.items.some(i => stany.some(s => s.system.ekwipunek.includes(i.name)));
+}
+
+/** Otwarte pytania o stany (uuid stanu → okno): drugie okno dodałoby to samo jeszcze raz. */
+const oknaStanow = new Map();
+
+/**
+ * Okno z tym, co daje stan: umiejętności (w tym jedna do wyboru), ekwipunek i sakiewka.
+ * `zEkwipunkiem`: czy pole z ekwipunkiem i sakiewką jest na początku zaznaczone.
+ */
+export async function zapytajOPoczatekStanu(aktor, item, zEkwipunkiem) {
+  if (oknaStanow.has(item.uuid)) return oknaStanow.get(item.uuid)?.bringToFront();
+  oknaStanow.set(item.uuid, null);
+  try { await pytajOPoczatekStanu(aktor, item, zEkwipunkiem); } finally { oknaStanow.delete(item.uuid); }
+}
+
+async function pytajOPoczatekStanu(aktor, item, zEkwipunkiem) {
+  const s = item.system, { wyborPoziom } = s;
   const maEkwipunek = s.ekwipunek.length || s.gryfy || s.grosze;
   if (!maEkwipunek && !s.umiejetnosci.length && !s.wyborPoziom) return;
   const E = foundry.utils.escapeHTML;
@@ -253,16 +277,18 @@ async function poStanie(aktor, item, opcje) {
   }
   if (maEkwipunek) {
     // Przy zmianie stanu postać ma już rzeczy i pieniądze: domyślnie ich nie ruszamy.
-    czesci.push(`<p><label><input type="checkbox" name="ekwipunek" ${wynik === "nowy" ? "checked" : ""}> ${
+    czesci.push(`<p><label><input type="checkbox" name="ekwipunek" ${zEkwipunkiem ? "checked" : ""}> ${
       F("EL.Rozwoj.ekwipunekStanu", { lista: E(s.ekwipunek.join(", ")) || "—", gryfy: s.gryfy, grosze: s.grosze })}</label></p>`);
   }
   const odp = await DialogV2.confirm({
     window: { title: item.name }, content: czesci.join(""), rejectClose: false,
+    render: (ev, okno) => { oknaStanow.set(item.uuid, okno); },
     yes: { callback: (ev, przycisk) => ({
       wybrana: przycisk.form.elements.umiejetnosc?.value ?? "", ekwipunek: !!przycisk.form.elements.ekwipunek?.checked
     }) }
   });
-  if (odp && aktor.items.has(item.id)) await zastosujStan(aktor, item, odp);
+  // Inna osoba mogła w tym czasie dodać to samo: wybór umiejętności jest już wtedy wykorzystany.
+  if (odp && aktor.items.has(item.id) && item.system.wyborPoziom === wyborPoziom) await zastosujStan(aktor, item, odp);
 }
 
 /**
@@ -343,14 +369,17 @@ export async function listaWyboru(nazwa, typ, pola = []) {
 
 /** Plemiona albo stany do wyboru: stany od najtańszego, plemiona alfabetycznie. */
 export async function listaPoczatku(typ) {
-  const lista = (await listaWyboru("plemiona", typ, ["koszt"])).map(x => ({ ...x, koszt: x.system.koszt ?? 0 }));
+  const lista = (await listaWyboru("plemiona", typ, ["koszt", "umiejetnosci", "wyborPoziom", "limitGryfow"])).map(x => ({ ...x, koszt: x.system.koszt ?? 0 }));
   return lista.sort((a, b) => (a.koszt - b.koszt) || a.nazwa.localeCompare(b.nazwa, "pl"));
 }
 
-/** Przedmiot wybrany z listy trafia na kartę. Zastępuje poprzedni bez pytania; resztą zajmuje się hook createItem. */
-export async function dodajZListy(aktor, uuid) {
+/**
+ * Przedmiot wybrany z listy trafia na kartę. Zastępuje poprzedni bez pytania; resztą zajmuje się hook createItem.
+ * Opcja `eleoraKreator`: wybór w kreatorze, plemię ustawia umiejętności i premie bez pytania.
+ */
+export async function dodajZListy(aktor, uuid, opcje = {}) {
   const item = uuid ? await fromUuid(uuid) : null;
-  if (item) await aktor.createEmbeddedDocuments("Item", [game.items.fromCompendium(item)], { eleoraZastap: true });
+  if (item) await aktor.createEmbeddedDocuments("Item", [game.items.fromCompendium(item)], { ...opcje, eleoraZastap: true });
 }
 
 /**

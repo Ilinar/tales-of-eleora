@@ -44,6 +44,8 @@ export function uwagiTworzenia({ pd, limity, atrybuty, umiejetnosci, definicje, 
   const uwagi = [];
   const lista = [...przedmioty];
   for (const typ of ["plemie", "stan", "typ"]) if (!lista.some(i => i.type === typ)) uwagi.push({ klucz: "brak", typ });
+  // Wybór wykorzystany zeruje `wyborPoziom` (postac/rozwoj.mjs).
+  for (const i of lista) if (i.type === "stan" && i.system.wyborPoziom > 0) uwagi.push({ klucz: "wybor", nazwa: i.name, poziom: i.system.wyborPoziom });
   if (pd.wartosc < 0) uwagi.push({ klucz: "pd", ile: -pd.wartosc });
   for (const { klucz, suma, limit, przekroczony } of sumyAtutow(pd.koszty, limity)) {
     if (przekroczony) uwagi.push({ klucz: "limit", grupa: klucz, suma, limit });

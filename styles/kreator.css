@@ -16,6 +16,10 @@
 .eleora.kreator-postaci .zostalo { display: flex; justify-content: space-between; align-items: baseline; margin: 0; }
 .eleora.kreator-postaci .zostalo strong { font-size: 1.5em; }
 
+.eleora.kreator-postaci .tozsamosc { display: flex; gap: 0.8rem; align-items: center; max-width: 420px; margin-bottom: 0.6rem; }
+.eleora.kreator-postaci .tozsamosc .portret { width: 64px; height: 64px; flex: 0 0 auto; object-fit: cover; border: 1px solid var(--el-ramka); }
+.eleora.kreator-postaci .tozsamosc [data-action] { cursor: pointer; }
+.eleora.kreator-postaci .tozsamosc label { flex: 1; }
 .eleora.kreator-postaci .pola-punktow label { display: flex; justify-content: space-between; align-items: center; gap: 1rem; max-width: 420px; margin-bottom: 0.3rem; }
 .eleora.kreator-postaci .pola-punktow input { width: 4.5em; flex: 0 0 auto; }
 .eleora.kreator-postaci .info { font-size: 0.85em; font-weight: normal; color: var(--el-szary); }

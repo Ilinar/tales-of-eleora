@@ -3,6 +3,10 @@
   {{#if pustaLista}}<p class="wskazowka">{{localize "EL.Rozwoj.pustaLista"}}</p>{{/if}}
 
   {{#if (eq krok "punkty")}}
+  <div class="tozsamosc">
+    <img class="portret" src="{{aktor.img}}" alt="" {{#if portretDoZmiany}}data-action="editImage" data-edit="img" data-tooltip="EL.Arkusz.zmienPortret"{{/if}}>
+    <label>{{localize "EL.Arkusz.imie"}} <input type="text" name="name" value="{{aktor.name}}"></label>
+  </div>
   <div class="pola-punktow">
     <label>{{localize "EL.PD.start"}} <input type="number" name="system.pd.start" value="{{s.pd.start}}"></label>
     <label>{{localize "EL.PD.bonus"}} <input type="number" name="system.pd.bonus" value="{{s.pd.bonus}}"></label>
@@ -20,12 +24,13 @@
         {{#if zKosztem}}<span class="info">{{wybrany.system.koszt}} PD</span>{{/if}}
         <a data-action="usun" data-item-id="{{wybrany.id}}" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a></li>
     </ul>
+    {{#if doWyboruZeStanu}}<p><button type="button" data-action="poczatekStanu">{{localize "EL.Kreator.poczatekStanu"}}</button></p>{{/if}}
     <details data-id="opis-{{poczatek}}"><summary>{{localize "EL.Rozwoj.wybierz.opis"}}</summary><div class="opis-wybranego">{{{opisWybranego}}}</div></details>
     {{#if lista.length}}<h4>{{localize "EL.Kreator.zmienNa"}}</h4>{{/if}}
     {{/if}}
     <ul class="lista-przedmiotow">
       {{#each lista}}
-      <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-uuid="{{uuid}}" data-tooltip="EL.Rozwoj.wybierz.opis">{{nazwa}}{{#if swiat}} ({{localize "EL.Rozwoj.wybierz.swiat"}}){{/if}}</span>
+      <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-uuid="{{uuid}}" data-tooltip="EL.Rozwoj.wybierz.opis">{{nazwa}}{{#if swiat}} ({{localize "EL.Rozwoj.wybierz.swiat"}}){{/if}}{{#if daje}}<span class="info">{{daje}}</span>{{/if}}</span>
         {{#if @root.zKosztem}}<span class="info">{{koszt}} PD</span>{{/if}}
         <button type="button" data-action="wybierz" data-uuid="{{uuid}}">{{localize "EL.Rozwoj.wybierz.ok"}}</button></li>
       {{/each}}

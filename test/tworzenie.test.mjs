@@ -28,6 +28,12 @@ test("limity: pod limitem i równo nie ma uwagi, ponad nim każdy limit liczy si
   assert.deepEqual(limity(cecha("negatywna", 99), cecha("akcja", 99)), []);
 });
 
+test("uwaga, gdy umiejętność do wyboru ze stanu nie jest wybrana", () => {
+  const stan = wyborPoziom => komplet.map(i => i.type === "stan" ? { ...i, system: { koszt: 0, wyborPoziom } } : i);
+  assert.deepEqual(uwagi({ przedmioty: stan(2) }), [{ klucz: "wybor", nazwa: "S", poziom: 2 }]);
+  assert.deepEqual(uwagi({ przedmioty: stan(0) }), []);
+});
+
 test("limity zmienione na postaci", () => {
   const koszty = kosztPostaci({ przedmioty: [cecha("pozytywna", 30), cecha("bojowa", 30)] }).grupy;
   assert.deepEqual(sumyAtutow(koszty, { limitCech: 20, limitZdolnosci: 30, limitAtutow: 100 }).map(x => [x.suma, x.przekroczony]),
