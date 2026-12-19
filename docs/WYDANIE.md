@@ -1,24 +1,18 @@
 **Przed aktualizacją zrób kopię świata.**
 
 Nowe w tej wersji:
-- **Kreator postaci.** Przycisk na zakładkach Postać i Doświadczenie otwiera okno z siedmioma krokami: punkty, plemię, stan,
-  archetyp i typ, atuty, atrybuty i umiejętności, podsumowanie. Z boku cały czas widać, ile PD zostało. MG ustala w ustawieniach
-  świata, ile PD dostaje nowa postać i ile może wydać na Cechy i Zdolności.
-- **Nowy wygląd karty i czatu**, wzorowany na karcie z Roll20: pergamin, burgundowe tytuły i ozdobne ramki. Pola i przyciski
-  są tam, gdzie były.
-- **Efekt czasowy może dawać stany.** Stan, np. Oślepienie, trwa tyle tur co efekt i znika razem z nim. Broń też może
-  nałożyć efekt i stan po trafieniu.
-- **Samoczynne nakładanie efektów.** Domyślnie efekt nakłada się przyciskiem w czacie. W ustawieniach świata MG może włączyć,
-  żeby system nakładał efekty sam.
-- **Test sporny z dwóch gotowych rzutów.** Kliknij prawym przyciskiem pierwszy rzut w czacie, potem rzut przeciwnika. Tak samo
-  połączysz atak z rzutem obrony.
-- **Obrona przed testem umiejętności.** Gdy ktoś rzuca na cel np. Alchemią, cel może bronić się Obroną, Unikiem albo
-  Parowaniem.
-- **Precyzja.** Na zakładce Ustawienia można wpisać, ile kości daje.
-- **Opisy.** Pod otwartym opisem jest przycisk „Zapisz opis”, a długie okno przedmiotu można przewijać.
+- **Przycisk „Stwórz postać” na liście aktorów.** Gracz klika i od razu dostaje własną postać z otwartym kreatorem. MG nie musi
+  niczego zakładać ani ustawiać, wystarczy, że jest w grze. Dopóki gracz nie zakończy tworzenia, ten sam przycisk otwiera
+  zaczętą postać. MG za każdym razem dostaje nową.
+- **Imię i portret w kreatorze.** Pola są w pierwszym kroku. Żeton nazywa się tak samo jak postać.
+- **Plemiona i stany z krótkim opisem.** Na liście od razu widać umiejętności, które dają.
+- **Plemię bez dodatkowego pytania.** Po wyborze w kreatorze postać od razu ma jego umiejętności i premie.
+- **Stan można dokończyć później.** Jeśli gracz zamknie okno z umiejętnością do wyboru i ekwipunkiem, podsumowanie o tym
+  przypomni, a w kroku „Stan” jest przycisk „Dodaj to, co daje stan”.
+- **Poprawki kreatora.** Podwójne kliknięcie „Wybierz” nie dodaje niczego dwa razy, a szybkie przejście do następnego kroku
+  nie pokazuje listy z poprzedniego.
 
-Nowości z tej wersji i z wersji 0.5.0 sprawdził w Foundry automat. Nadal zgłaszajcie wszystko, co działa inaczej niż przy
-stole.
+Nowości z tej wersji sprawdził w Foundry automat. Nadal zgłaszajcie wszystko, co działa inaczej niż przy stole.
 Co jest, co sprawdzić i jak zgłaszać błędy:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
 
@@ -27,8 +21,8 @@ Co jest, co sprawdzić i jak zgłaszać błędy:
 2. Na zakładce z modułami zaktualizuj też **Tales of Eleora: Podręcznik**. Jeśli go jeszcze nie masz (wersja 0.3.1
    i starsze), zainstaluj go i włącz w świecie (kroki 4 i 5 niżej).
 
-Jeśli w zaklęciu, okrzyku, recepturze, atucie albo zdolności masz wpisany stan, sprawdź tam liczbę tur: stan znika teraz
-razem z efektem. Wpisz 0, jeśli ma trwać, dopóki ktoś go nie zdejmie. Krwawienie ma własną liczbę tur.
+Jeśli aktualizujesz z wersji 0.5.0 albo starszej, a w zaklęciu, okrzyku, recepturze, atucie albo zdolności masz wpisany
+stan, sprawdź tam liczbę tur: stan znika teraz razem z efektem. Wpisz 0, jeśli ma trwać, dopóki ktoś go nie zdejmie. Krwawienie ma własną liczbę tur.
 
 Jeśli aktualizujesz z wersji 0.4.0 albo starszej, przejrzyj też postacie:
 - **PD:** na zakładce Doświadczenie usuń ręczne wpisy wydanych PD za to, co karta liczy już sama, bo policzą się dwa
