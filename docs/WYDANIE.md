@@ -1,18 +1,14 @@
 **Przed aktualizacją zrób kopię świata.**
 
 Nowe w tej wersji:
-- **Przycisk „Stwórz postać” na liście aktorów.** Gracz klika i od razu dostaje własną postać z otwartym kreatorem. MG nie musi
-  niczego zakładać ani ustawiać, wystarczy, że jest w grze. Dopóki gracz nie zakończy tworzenia, ten sam przycisk otwiera
-  zaczętą postać. MG za każdym razem dostaje nową.
-- **Imię i portret w kreatorze.** Pola są w pierwszym kroku. Żeton nazywa się tak samo jak postać.
-- **Plemiona i stany z krótkim opisem.** Na liście od razu widać umiejętności, które dają.
-- **Plemię bez dodatkowego pytania.** Po wyborze w kreatorze postać od razu ma jego umiejętności i premie.
-- **Stan można dokończyć później.** Jeśli gracz zamknie okno z umiejętnością do wyboru i ekwipunkiem, podsumowanie o tym
-  przypomni, a w kroku „Stan” jest przycisk „Dodaj to, co daje stan”.
-- **Poprawki kreatora.** Podwójne kliknięcie „Wybierz” nie dodaje niczego dwa razy, a szybkie przejście do następnego kroku
-  nie pokazuje listy z poprzedniego.
+- **Plemię daje cechy i przedmioty.** Po wybraniu plemienia postać od razu ma jego cechy plemienne. Bereg dostaje Łzę Svara,
+  Khar Czekotę, Leorianin fajkę, Smołycz Maskę Pylarza, a Maz wszystkie receptury 1 poziomu. Luborianin wybiera łuk i trofeum,
+  a Rzeczniak swoje pochodzenie.
+- **Krok „Ekwipunek” w kreatorze.** Gracz dodaje rzeczy z listy i widzi, ile wydał i na ile pozwala jego stan.
+- **Ubiór i ozdoby można zdjąć.** Zdjęta rzecz nie daje Splendoru ani efektów. Przedmioty mogą mieć efekty tak jak atuty.
+- **Własne wpisy do Podręcznika.** MG może zapisać kompendium do pliku i wysłać go osobie, która wydaje system.
 
-Nowości z tej wersji sprawdził w Foundry automat. Nadal zgłaszajcie wszystko, co działa inaczej niż przy stole.
+Zgłaszajcie wszystko, co działa inaczej niż przy stole.
 Co jest, co sprawdzić i jak zgłaszać błędy:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
 
@@ -20,6 +16,9 @@ Co jest, co sprawdzić i jak zgłaszać błędy:
 1. Ekran startowy Foundry → **Systemy gry** → przy Tales of Eleora kliknij **Aktualizuj**.
 2. Na zakładce z modułami zaktualizuj też **Tales of Eleora: Podręcznik**. Jeśli go jeszcze nie masz (wersja 0.3.1
    i starsze), zainstaluj go i włącz w świecie (kroki 4 i 5 niżej).
+
+Postać, która ma już plemię, nie dostanie sama cech i przedmiotów. Żeby je dodać, usuń plemię z karty i wybierz je jeszcze raz.
+Khar i Luborianin dostaną wtedy też swoją broń. Jeśli już ją mają, usuń zbędną sztukę.
 
 Jeśli aktualizujesz z wersji 0.5.0 albo starszej, a w zaklęciu, okrzyku, recepturze, atucie albo zdolności masz wpisany
 stan, sprawdź tam liczbę tur: stan znika teraz razem z efektem. Wpisz 0, jeśli ma trwać, dopóki ktoś go nie zdejmie. Krwawienie ma własną liczbę tur.

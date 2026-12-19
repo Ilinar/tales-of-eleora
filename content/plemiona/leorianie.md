@@ -13,6 +13,7 @@ premie:
   - umiejetnosc: perswazja
     nazwa: "Leorskie Fajki: zapalona fajka"
     wartosc: 2
+ekwipunek: ["Leorska Fajka"]
 ---
 Od Leorian pochodzi drugi człon nazwy Panleoria. Leorianie zamieszkują wyżyny na południe od Wesali, a ich ziemie przecina rzeka Svaran. Ich kraj na południu graniczy ze Spalonym Morzem, a od wschodu z ziemiami Turian.
 
@@ -26,10 +27,18 @@ Symbolem Leorian jest złoty lew na czerwonym tle. Lwy zamieszkujące leorskie w
 
 - **Mowa Lwów** – Leorianie rozpoczynają grę z umiejętnością mówienia po Leorsku i Panorsku.
 
-- **Marsz Legionów** – Zaczynasz grę z umiejętnością Bieganie na 1 poziomie. Otrzymujesz premię 1 kostki do testów w czasie długich marszów.
+## Cecha – Marsz Legionów
 
-- **Leorskie Fajki** – Zaczynasz grę z umiejętnościami Blef i Etykieta na 1 poziomie oraz z ręcznie robioną fajką. Gdy możesz zapalić fajkę (rozpalenie fajki zajmuje chwilę), otrzymujesz premię 2 kostek do testów Blefu i Perswazji.
+Zaczynasz grę z umiejętnością Bieganie na 1 poziomie. Otrzymujesz premię 1 kostki do testów w czasie długich marszów.
 
-- **Współpraca** – Zawsze gdy wykonujesz tę samą akcję Okien (za wyjątkiem Odpoczynku) co twój sojusznik bądź sojusznicy, otrzymujesz premię 1 kostki.
+## Cecha – Leorskie Fajki
 
-- **Lwia Brawura** – Leorska pogoń za sławą pcha ich do brawurowych czynów. Leorianie rozpoczynają każdy tydzień z trzema Kośćmi Brawury, które działają tak jak Kości Heroizmu, z tym że niewykorzystane przepadają. Kości Brawury odnawiają się po każdej akcji Odpoczynku. Leorianin otrzymuje dodatkową Kość Brawury zawsze, gdy broni swojego dobrego imienia. Zaczynasz grę z jednym darmowym Brawurowym Popisem – jego opis znajdziesz w Cechach.
+Zaczynasz grę z umiejętnościami Blef i Etykieta na 1 poziomie oraz z ręcznie robioną fajką. Gdy możesz zapalić fajkę (rozpalenie fajki zajmuje chwilę), otrzymujesz premię 2 kostek do testów Blefu i Perswazji.
+
+## Cecha – Współpraca
+
+Zawsze gdy wykonujesz tę samą akcję Okien (za wyjątkiem Odpoczynku) co twój sojusznik bądź sojusznicy, otrzymujesz premię 1 kostki.
+
+## Cecha – Lwia Brawura
+
+Leorska pogoń za sławą pcha ich do brawurowych czynów. Leorianie rozpoczynają każdy tydzień z trzema Kośćmi Brawury, które działają tak jak Kości Heroizmu, z tym że niewykorzystane przepadają. Kości Brawury odnawiają się po każdej akcji Odpoczynku. Leorianin otrzymuje dodatkową Kość Brawury zawsze, gdy broni swojego dobrego imienia. Zaczynasz grę z jednym darmowym Brawurowym Popisem – jego opis znajdziesz w Cechach.

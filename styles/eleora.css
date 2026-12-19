@@ -232,6 +232,8 @@
 .eleora-wybor label { display: flex; gap: 0.5rem; align-items: center; cursor: pointer; }
 .eleora-wybor img { width: 32px; height: 32px; object-fit: cover; border: none; }
 .eleora-wybor .nazwa { flex: 1; }
+.eleora-wybor.z-opisami label { align-items: flex-start; padding: 0.3rem 0; }
+.eleora-wybor.z-opisami .nazwa p { margin: 0.15rem 0; }
 .eleora-wybor .dopisek { opacity: 0.75; font-size: 0.9em; }
 .eleora .poziom-edycja > summary { display: flex; gap: 0.4rem; align-items: center; cursor: pointer; }
 .eleora .poziom-edycja > summary::before { content: "\25B8"; font-size: 1.3em; width: 1em; text-align: center; color: var(--el-akcent); }

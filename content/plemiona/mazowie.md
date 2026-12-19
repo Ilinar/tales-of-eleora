@@ -19,6 +19,8 @@ premie:
   - umiejetnosc: perswazja
     nazwa: "Żabia Wredota: pozbycie się kogoś"
     wartosc: 2
+# Bagienna Alchemia: znajomość wszystkich receptur 1 poziomu.
+recepturyPoziom: 1
 ---
 Mazowie to lud zamieszkujący Mazar – krainę jezior i bagien na wschodnim brzegu Wesali, na wschód od Panorii. Ich ziemie od Leorii oddziela rzeka Batog. Choć ziemie Mazów graniczą ze Skrajcem, oddzielają je od niego nieprzebyte moczary, więc zagrożenia płynące z Moskaru czy ze Stepów Ur nie stanowią dla Mazów problemu.
 
@@ -34,10 +36,18 @@ Symbolem Mazów jest zielona ropucha na brązowym tle.
 
 - **Mazarska Gwara** – Mazowie rozpoczynają grę z umiejętnością mówienia po Mazarsku i Panorsku.
 
-- **Znawcy Trzęsawisk** – Zaczynasz grę z umiejętnością Alchemia na 1 poziomie. W czasie wędrówki przez bagna potrafisz wybierać bezpieczne ścieżki – otrzymujesz premię 1 kostki do Wiedzy i Natury na terenach bagiennych.
+## Cecha – Znawcy Trzęsawisk
 
-- **Żabia Wredota** – Znani z opryskliwości Mazowie już od dziecka ćwiczą język we wzajemnych docinkach. Zaczynasz grę z umiejętnościami Zastraszanie i Perswazja na 1 poziomie. Otrzymujesz premię 2 kostek do testów Zastraszania i Perswazji, gdy chcesz się kogoś pozbyć lub zakończyć relację.
+Zaczynasz grę z umiejętnością Alchemia na 1 poziomie. W czasie wędrówki przez bagna potrafisz wybierać bezpieczne ścieżki – otrzymujesz premię 1 kostki do Wiedzy i Natury na terenach bagiennych.
 
-- **Bagienna Alchemia** – Wieki pracy z ziołami i trującymi stworzeniami zamieszkującymi bagna Mazaru sprawiły, że Mazowie doskonale znają się na warzeniu wszelkiego rodzaju mikstur i trucizn. Zaczynasz grę ze znajomością wszystkich receptur 1 poziomu. Zawsze gdy wykonujesz okno Alchemii, otrzymujesz 1 darmowy sukces.
+## Cecha – Żabia Wredota
 
-- **Odruch** – Na początku walki możesz za darmo użyć jednego z posiadanych preparatów alchemicznych. Raz na walkę możesz użyć tej zdolności ponownie, gdy po twoim ataku przeciwnik straci przytomność.
+Znani z opryskliwości Mazowie już od dziecka ćwiczą język we wzajemnych docinkach. Zaczynasz grę z umiejętnościami Zastraszanie i Perswazja na 1 poziomie. Otrzymujesz premię 2 kostek do testów Zastraszania i Perswazji, gdy chcesz się kogoś pozbyć lub zakończyć relację.
+
+## Cecha – Bagienna Alchemia
+
+Wieki pracy z ziołami i trującymi stworzeniami zamieszkującymi bagna Mazaru sprawiły, że Mazowie doskonale znają się na warzeniu wszelkiego rodzaju mikstur i trucizn. Zaczynasz grę ze znajomością wszystkich receptur 1 poziomu. Zawsze gdy wykonujesz okno Alchemii, otrzymujesz 1 darmowy sukces.
+
+## Cecha – Odruch
+
+Na początku walki możesz za darmo użyć jednego z posiadanych preparatów alchemicznych. Raz na walkę możesz użyć tej zdolności ponownie, gdy po twoim ataku przeciwnik straci przytomność.

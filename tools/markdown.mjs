@@ -78,6 +78,49 @@ export function podzielPoziomy(md) {
   return { opis, poziomy, drogi };
 }
 
+/** Dzieli tekst na części według nagłówków danego poziomu („## ” albo „### ”); pierwsza część to tekst przed nimi. */
+function podzielNaglowki(md, znaki) {
+  const czesci = [{ naglowek: null, linie: [] }];
+  for (const l of md.replace(/\r\n/g, "\n").split("\n")) {
+    if (l.startsWith(`${znaki} `)) czesci.push({ naglowek: l.slice(znaki.length).trim(), linie: [] });
+    else czesci.at(-1).linie.push(l);
+  }
+  return czesci.map(c => ({ naglowek: c.naglowek, html: () => markdown(c.linie.join("\n")), tekst: c.linie.join("\n") }));
+}
+
+/**
+ * Dzieli treść plemienia na części:
+ * - tekst przed pierwszym „## ” → opis;
+ * - „## Cecha – Nazwa” → cecha, którą postać dostaje zawsze;
+ * - „## Wybór – Nazwa” z nagłówkami „### Nazwa cechy” → gracz wybiera jedną z tych cech.
+ * Zwraca HTML: { opis, cechy: [{nazwa, opis}], wybory: [{nazwa, opis, opcje: [{nazwa, opis}]}] }.
+ */
+export function podzielPlemie(md) {
+  const [wstep, ...sekcje] = podzielNaglowki(md, "##");
+  const cechy = [], wybory = [];
+  const unikalna = (lista, nazwa) => { if (lista.some(x => x.nazwa === nazwa)) throw new Error(`„${nazwa}” występuje dwa razy`); };
+  for (const s of sekcje) {
+    const m = /^(Cecha|Wybór)\s*[–—-]\s*(.+)$/.exec(s.naglowek);
+    if (!m) throw new Error(`nagłówek „${s.naglowek}”: w plemieniu może być „## Cecha – Nazwa” albo „## Wybór – Nazwa”`);
+    const nazwa = m[2].trim();
+    if (m[1] === "Cecha") {
+      unikalna(cechy, nazwa);
+      cechy.push({ nazwa, opis: s.html() });
+      continue;
+    }
+    unikalna(wybory, nazwa);
+    const [przed, ...reszta] = podzielNaglowki(s.tekst, "###");
+    if (!reszta.length) throw new Error(`wybór „${nazwa}” nie ma opcji. Każda zaczyna się od „### Nazwa cechy”`);
+    const opcje = [];
+    for (const o of reszta) {
+      unikalna(opcje, o.naglowek);
+      opcje.push({ nazwa: o.naglowek, opis: o.html() });
+    }
+    wybory.push({ nazwa, opis: przed.html(), opcje });
+  }
+  return { opis: wstep.html(), cechy, wybory };
+}
+
 /** Droga (Mazari): tekst przed „### Poziom” to opis, dalej poziomy drogi z numerami poziomu typu. */
 function podzielDroge(nazwa, md) {
   const czesci = [{ naglowek: null, linie: [] }];

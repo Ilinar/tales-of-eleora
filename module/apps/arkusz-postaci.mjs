@@ -150,7 +150,11 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     // „Akcje dodatkowe” należą do bestii: na karcie postaci pokazujemy je tylko wtedy, gdy coś w nich jest.
     const cechy = Object.entries(RODZAJE_CECH).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("cecha").filter(i => i.system.rodzaj === k) }))
       .filter(c => c.klucz !== "akcja" || c.lista.length);
-    const przedmioty = Object.entries(MIEJSCA_PRZEDMIOTU).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("przedmiot").filter(i => i.system.miejsce === k) }));
+    const przedmioty = Object.entries(MIEJSCA_PRZEDMIOTU).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("przedmiot").filter(i => i.system.miejsce === k).map(i => {
+      // Przełącznik „noszone” tam, gdzie coś zmienia: ubiór i ozdoby (Splendor, trofea) oraz przedmioty z efektami.
+      const przelacznik = k !== "schowek" && !i.system.stale && (k === "ubior" || k === "ozdoba" || i.system.efekty.length > 0);
+      return { id: i.id, name: i.name, img: i.img, system: i.system, przelacznik, zdjety: przelacznik && !i.system.aktywna };
+    }) }));
     // Jeden zapis obrażeń dla każdej broni: „3 + Przebicie Fizyczne”; drugi typ bez Przebicia („, 1 Podpalenie”).
     const F = (k, d) => game.i18n.format(k, d);
     const opisObrazen = b => [F("EL.Bron.obrazeniaOpis", { ile: b.obrazenia ?? 0, typ: L(TYPY_OBRAZEN[b.typ] ?? "") }),
@@ -567,7 +571,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       window: { title: game.i18n.localize("EL.Usun") },
       content: `<p>${game.i18n.format("EL.UsunPytanie", { nazwa: foundry.utils.escapeHTML(item.name) })}</p>`
         + (["archetyp", "typ"].includes(item.type) ? `<p class="wskazowka">${game.i18n.localize("EL.Archetyp.usunZdolnosci")}</p>` : "")
-        + (["plemie", "stan"].includes(item.type) ? `<p class="wskazowka">${game.i18n.localize("EL.Rozwoj.usunPoczatek")}</p>` : "")
+        + (["plemie", "stan"].includes(item.type) ? `<p class="wskazowka">${game.i18n.localize(`EL.Rozwoj.usunPoczatek.${item.type}`)}</p>` : "")
     });
     if (ok) await item.delete();
   }

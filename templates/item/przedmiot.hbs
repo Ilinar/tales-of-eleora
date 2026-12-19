@@ -69,6 +69,8 @@
       <label>{{localize "EL.Przedmiot.miejsce"}} <select name="system.miejsce">{{selectOptions opcjeMiejsc selected=s.miejsce}}</select></label>
       <label>{{localize "EL.Przedmiot.ilosc"}} <input type="number" name="system.ilosc" value="{{s.ilosc}}" min="0"></label>
       <label>{{localize "EL.Splendor.nazwa"}} <input type="number" name="system.splendor" value="{{s.splendor}}"></label>
+      {{#unless s.stale}}<label data-tooltip="EL.Przedmiot.noszonyOpis"><input type="checkbox" name="system.aktywna" {{checked s.aktywna}}> {{localize "EL.Przedmiot.noszony"}}</label>{{/unless}}
+      <label data-tooltip="EL.Przedmiot.staleOpis"><input type="checkbox" name="system.stale" {{checked s.stale}}> {{localize "EL.Przedmiot.stale"}}</label>
     </div>
     {{/if}}
 
@@ -200,6 +202,38 @@
       <a data-action="usunWpis" data-sciezka="system.premie" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
     </div>
     {{/each}}
+    <h4>{{localize "EL.Rozwoj.cechyPlemienne"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.cechy" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+    <p class="wskazowka">{{localize "EL.Rozwoj.cechyWskazowka"}}</p>
+    {{#each cechyPlemienia}}
+    <details class="poziom-edycja" data-id="cecha-{{@index}}">
+      <summary><input type="text" name="{{sciezka}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Archetyp.nazwaZdolnosci'}}">
+        <a data-action="usunWpis" data-sciezka="system.cechy" data-indeks="{{@index}}" data-tooltip="EL.Usun"><i class="fa-solid fa-xmark"></i></a></summary>
+      <prose-mirror toggled name="{{sciezka}}.opis" value="{{opis}}" {{#unless @root.edytowalny}}disabled{{/unless}}>{{{podglad}}}</prose-mirror>
+      <button type="button" class="zapisz-opis" data-action="zapiszOpis"><i class="fa-solid fa-floppy-disk"></i> {{localize "EL.Arkusz.zapiszOpis"}}</button>
+    </details>
+    {{/each}}
+    {{#if wyboryPlemienia.length}}
+    <h4>{{localize "EL.Rozwoj.cechyDoWyboru"}}</h4>
+    {{#each wyboryPlemienia}}
+    <details class="poziom-edycja">
+      <summary>{{nazwa}}</summary>
+      {{{opis}}}
+      {{#each opcje}}<p><strong>{{nazwa}}</strong></p>{{{opis}}}{{/each}}
+    </details>
+    {{/each}}
+    {{/if}}
+    <h4>{{localize "EL.Rozwoj.ekwipunekStartowy"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.ekwipunek" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+    {{#each s.ekwipunek}}
+    <div class="wpis">
+      <input type="text" name="system.ekwipunek.{{@index}}" value="{{this}}">
+      <a data-action="usunWpis" data-sciezka="system.ekwipunek" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+    {{/each}}
+
+    {{#each s.wyborEkwipunku}}<p>{{localize "EL.Rozwoj.przedmiotDoWyboru" nazwa=nazwa}}: {{#each opcje}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/each}}
+    <div class="siatka-pol">
+      <label data-tooltip="EL.Rozwoj.recepturyPoziomOpis">{{localize "EL.Rozwoj.recepturyPoziom"}} <input type="number" name="system.recepturyPoziom" value="{{s.recepturyPoziom}}" min="0"></label>
+    </div>
     {{/if}}
 
     {{#if typ_stan}}

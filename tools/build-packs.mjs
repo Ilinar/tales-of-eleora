@@ -107,6 +107,7 @@ async function main() {
     }
   }
   sprawdzTypy(dokumenty.archetypy ?? [], bledy);
+  sprawdzEkwipunek(dokumenty, bledy);
   if (bledy.length) {
     console.error(`Znaleziono błędy (${bledy.length}), kompendia NIE zostały zbudowane:\n- ${bledy.join("\n- ")}`);
     process.exit(1);
@@ -137,6 +138,17 @@ function sprawdzTypy(lista, bledy) {
   const archetypy = new Set(lista.filter(d => d.type === "archetyp").map(d => d.name));
   for (const d of lista.filter(d => d.type === "typ")) {
     if (!archetypy.has(d.system.archetyp)) bledy.push(`typ „${d.name}”: nie ma archetypu „${d.system.archetyp}”. Archetypy: ${[...archetypy].join(", ")}`);
+  }
+}
+
+/** Ekwipunek plemienia i stanu trafia na postać po nazwie, więc każda nazwa musi być w treści. */
+function sprawdzEkwipunek(dokumenty, bledy) {
+  const nazwy = new Set(["przedmioty", "bron", "pancerze"].flatMap(p => (dokumenty[p] ?? []).map(d => d.name)));
+  for (const d of dokumenty.plemiona ?? []) {
+    const { ekwipunek = [], wyborEkwipunku = [] } = d.system;
+    for (const n of [...ekwipunek, ...wyborEkwipunku.flatMap(w => w.opcje)]) {
+      if (!nazwy.has(n)) bledy.push(`„${d.name}”: nie ma przedmiotu, broni ani pancerza o nazwie „${n}”`);
+    }
   }
 }
 

@@ -109,7 +109,12 @@ Działanie rodzajów broni (opcjonalnie, domyślnie jak w zasadach):
 Pancerz: `kategoria` (typ pancerza: `lekki`, `sredni`, `ciezki`), `obrona`, `pancerz`, `odpornosc`, `ciezar`, `cena`. Tarcza: `zaslona`, `parowanie`, `ciezar`, `cena`.
 
 ### Przedmiot
-`miejsce` (podreczny, schowek, ubior, ozdoba), `ilosc`, `splendor`, `ciezar`, `cena`.
+`miejsce` (podreczny, schowek, ubior, ozdoba), `ilosc`, `splendor`, `ciezar`, `cena` (np. `1 G 50 g`: duże G to Gryfy, małe g to grosze).
+Kreator liczy z ceny zakupy, a przedmiotu bez ceny nie pokazuje na liście.
+
+Przedmiot może mieć `efekty`, tak samo jak atut (część „Atuty”). Działają, gdy postać go nosi, a w schowku
+nie (wzór: `przedmioty/trofeum-z-zubra.md`). Przy `stale: true` działają zawsze, a na karcie nie ma przełącznika „Noszony”. Przedmiot,
+który gracz wybrał w plemieniu, dostaje to sam.
 
 ### Zaklęcie (`zaklecie`)
 `typMagii` (tekst, np. `Arkana` albo `Wiara`; grupuje zaklęcia na karcie), `poziom`, `trudnosc`, `wzmocnienia`
@@ -229,7 +234,7 @@ efekty:
 ## Plemiona i stany
 
 Plemię (`plemie`): `jezyki` (tekst), `umiejetnosci` (umiejętności startowe z poziomem) i `premie` (premie do testów,
-które gracz zaznacza w oknie testu, gdy pasują do sytuacji). Cechy plemienne opisuje się w treści.
+które gracz zaznacza w oknie testu, gdy pasują do sytuacji).
 
 ```yaml
 umiejetnosci:
@@ -240,6 +245,40 @@ premie:
     nazwa: "Dzieci Morza: sterowanie statkiem"
     wartosc: 1
 ```
+
+Cechy plemienne zapisuje się w treści nagłówkami. Postać dostaje je na kartę razem z plemieniem, bez kosztu PD:
+
+```markdown
+Opis plemienia.
+
+## Cecha – Dzieci Morza
+
+Tekst cechy, którą ma każdy z tego plemienia.
+
+## Wybór – Pochodzenie
+
+Gracz wybiera jedną z cech poniżej.
+
+### Napad (Khar)
+
+Tekst cechy.
+```
+
+Plemię może też dać przedmioty i receptury:
+- `ekwipunek`: lista nazw z kompendiów, np. `["Maska Pylarza"]`;
+- `wyborEkwipunku`: gracz wybiera jeden przedmiot z `opcje`. Z polem `gdy` pytanie pojawia się dopiero po wybraniu podanej cechy;
+- `recepturyPoziom`: postać zna wszystkie receptury tego poziomu.
+
+```yaml
+wyborEkwipunku:
+  - nazwa: Łuk
+    opcje: ["Łuk Krótki", "Łuk Długi"]
+  - nazwa: Trofeum Przewodnika
+    gdy: "Trofeum Przewodnika (Luborianin)"
+    opcje: ["Trofeum z Rysia", "Trofeum z Wilka"]
+```
+
+Nazwy przedmiotów muszą być takie same jak w `przedmioty/`, `bron/` albo `pancerze/`. Budowanie zgłosi nazwę, której tam nie ma.
 
 Stan (`stan`): `koszt` (PD), `gryfy` i `grosze` (sakiewka na start), `limitGryfow` (ile można wydać przy tworzeniu
 postaci) i `ekwipunek` (lista nazw z kompendiów, np. `["Nóż", "Zestaw Podróżny"]`). Umiejętności startowe wpisuje się

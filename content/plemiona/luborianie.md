@@ -19,6 +19,11 @@ premie:
   - umiejetnosc: handel
     nazwa: "W punkt: pierwsze zdanie w rozmowie"
     wartosc: 1
+wyborEkwipunku:
+  - nazwa: Łuk
+    opcje: ["Łuk Krótki", "Łuk Długi"]
+  - nazwa: Trofeum Przewodnika
+    opcje: ["Trofeum z Rysia", "Trofeum z Wilka", "Trofeum z Niedźwiedzia", "Trofeum z Jelenia", "Trofeum z Dzika", "Trofeum z Żubra"]
 ---
 Luborianie to ludzie lasu, zamieszkujący najdalej wysunięte na zachód ziemie Panleorii. Lubor – Wielki Las – od północy graniczy z ziemiami Beregów, na wschodzie z Panorią, na południu z Kharem, a na zachodzie z Zębami – Złamanymi Górami niegdyś zamieszkiwanymi przez Krasnoludy, a teraz przez Gobliny.
 
@@ -32,22 +37,18 @@ Symbolem Luborian jest brązowy jeleń o srebrnych rogach na zielonym tle. Więk
 
 - **Mowa Puszczy** – Luborianie zaczynają grę z umiejętnością mówienia po Luborsku i Panorsku.
 
-- **Wieczne Łowy** – Luborianie są najlepszymi myśliwymi w Panleorii. Zaczynasz grę z umiejętnością Percepcja na 1 poziomie. Poza walką otrzymujesz premię 1 kostki do testów przeciwko zwierzętom i Bestiom.
+## Cecha – Wieczne Łowy
 
-- **W punkt** – Luborianie znani są ze swych trafiających w punkt puent. Czasem wystarczy jedno słowo w odpowiednim momencie, by przekonać kogoś do zmiany zdania. Zaczynasz grę z umiejętnościami Perswazja i Empatia na 1 poziomie. Gdy wypowiadasz swoje pierwsze zdanie w czasie rozmowy, otrzymujesz premię 1 kostki do wszystkich testów Charyzmy.
+Luborianie są najlepszymi myśliwymi w Panleorii. Zaczynasz grę z umiejętnością Percepcja na 1 poziomie. Poza walką otrzymujesz premię 1 kostki do testów przeciwko zwierzętom i Bestiom.
 
-- **Polowanie** – Gdy znajdujesz się poza obszarami miejskimi, raz w tygodniu możesz wykonać darmową akcję Pracy – Polowanie, opartą na Percepcji lub Zwierzętach.
+## Cecha – W punkt
 
-- **Trofeum Przewodnika** – Po narodzinach dziecka rodzice młodego Luborianina udają się na łowy – upolowane przez nich zwierzę ma być jego duchowym przewodnikiem. Wybierz jedno z poniższych trofeów:
+Luborianie znani są ze swych trafiających w punkt puent. Czasem wystarczy jedno słowo w odpowiednim momencie, by przekonać kogoś do zmiany zdania. Zaczynasz grę z umiejętnościami Perswazja i Empatia na 1 poziomie. Gdy wypowiadasz swoje pierwsze zdanie w czasie rozmowy, otrzymujesz premię 1 kostki do wszystkich testów Charyzmy.
 
-> **Trofeum z Rysia** – Na początku walki możesz położyć do 3 znaczników Celowania na dowolnych celach.
+## Cecha – Polowanie
 
-**Trofeum z Wilka** – Gdy atakujesz z Półflanki, jesteś traktowany tak, jakbyś atakował z Pełnej Flanki.
+Gdy znajdujesz się poza obszarami miejskimi, raz w tygodniu możesz wykonać darmową akcję Pracy – Polowanie, opartą na Percepcji lub Zwierzętach.
 
-**Trofeum z Niedźwiedzia** – Zawsze gdy wykonujesz reakcję bojową, dodaj 1 do obrażeń następnego ataku w tej rundzie.
+## Cecha – Trofeum Przewodnika
 
-**Trofeum z Jelenia** – Możesz wykonać Odskok w dowolnym momencie rundy. Raz na walkę możesz wykonać darmowy Odskok.
-
-**Trofeum z Dzika** – Twoja szarża nie ma wymaganej minimalnej długości.
-
-**Trofeum z Żubra** – Możesz nosić o jeden więcej Ciężaru.
+Po narodzinach dziecka rodzice młodego Luborianina udają się na łowy – upolowane przez nich zwierzę ma być jego duchowym przewodnikiem. Wybierasz jedno trofeum, które działa zawsze.

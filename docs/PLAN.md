@@ -93,18 +93,22 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    w turze bez Inkantacji, kara do Mocy przy ujemnej Koncentracji, skutki nieudanej Inkantacji według typu magii
    (Arkana: Fiz., Wiara: Zerwanie i Zmęczenie, Emanacje: Wybuch Mocy). Przed etapem przeczytać na stronie Emanacje,
    Dziką Magię i Barda.
-6. **Kreator postaci** (wydany): okno z siedmioma krokami (imię, punkty i limity → plemię → stan → archetyp i typ → atuty →
-   atrybuty i umiejętności → podsumowanie). Okno: `module/apps/kreator-postaci.mjs`, zasady: `module/rules/tworzenie.mjs`.
+6. **Kreator postaci** (wydany): okno z ośmioma krokami (imię, punkty i limity → plemię → stan → archetyp i typ → atuty →
+   atrybuty i umiejętności → ekwipunek → podsumowanie). Okno: `module/apps/kreator-postaci.mjs`, zasady: `module/rules/tworzenie.mjs`.
    Decyzje użytkownika:
    - trzy limity PD: Cechy (plemienne i pozytywne), Zdolności (użytkowe i bojowe) i wspólny, na start po 50;
    - PD na start i limity MG ustawia dla świata, nowa postać je dostaje, a w kreatorze można je zmienić dla niej jednej;
    - przekroczenie limitu tylko ostrzega;
    - przycisk „Stwórz postać” na liście aktorów (`module/postac/nowa-postac.mjs`) tworzy własną postać i otwiera kreator.
      Za gracza bez uprawnienia tworzy ją aktywny MG. Zwykłe „Utwórz aktora” otwiera kartę bez kreatora;
-   - PD na start i limity może w kreatorze zmienić i gracz, i MG.
+   - PD na start i limity może w kreatorze zmienić i gracz, i MG;
+   - plemię daje cechy plemienne i przedmioty: Khar ma Czekotę, Luborianin wybiera łuk, Maz zna wszystkie receptury 1 poziomu;
+   - trofeum to przedmiot z efektem. Trofeum z narodzin działa zawsze i nie wlicza się do trzech noszonych;
+   - zakupy liczą się do limitu ze stanu, także rzeczy dodane ręcznie na kartę; sakiewka jest osobno
+     (`module/rules/plemie.mjs`, `module/rules/zakupy.mjs`).
 
    Każdy wybór zapisuje się od razu na karcie. Niewydane PD przepadają po zakończeniu tworzenia (wpis w „Ręcznych poprawkach”,
-   pole do odznaczenia). Zaklęcia, receptury i zakupy robi się na karcie.
+   pole do odznaczenia). Zaklęcia i receptury dodaje się na karcie.
 7. **Mechanika zdolności typów razem z atutami**: punkty zaczepienia `efekty` z `module/rules/atuty.mjs` działają
    też w zdolnościach archetypów i typów (w plikach pole `odPoziomu`) i plemionach; przykłady: Wojownik, Smołycze i 25 atutów
    w `content/atuty/`. Do zrobienia: efekty pozostałych atutów i zdolności. Jak dodawać: `docs/ATUTY-PROGRAMISTA.md`;

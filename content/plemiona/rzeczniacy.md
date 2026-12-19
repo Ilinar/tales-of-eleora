@@ -10,6 +10,10 @@ premie:
   - umiejetnosc: akrobatyka
     nazwa: "Pewna Noga: Trudny Teren"
     wartosc: 1
+wyborEkwipunku:
+  - nazwa: Trofeum Przewodnika
+    gdy: "Trofeum Przewodnika (Luborianin)"
+    opcje: ["Trofeum z Rysia", "Trofeum z Wilka", "Trofeum z Niedźwiedzia", "Trofeum z Jelenia", "Trofeum z Dzika", "Trofeum z Żubra"]
 ---
 Rzeczniacy są najmłodszym z ludów Panleorii, powstałym z mieszaniny innych plemion. Nie mają własnej ziemi ani dialektu, za to – jako że ich przodkowie pochodzili z różnych plemion – potrafią dogadać się z każdym i mają wrodzoną łatwość do języków.
 
@@ -23,48 +27,57 @@ Symbolem Rzeczniaków jest złoty sum na jasnozielonym tle.
 
 - **Język Rzeczniaków** – Rzeczniacy nie mają własnego dialektu i zwykle posługują się językiem panorskim, wtrącając do niego słowa z różnych języków. Życie Rzeczniaków jest skupione na wielkich rzekach, którymi poruszają się ludzie z wszystkich plemion Panleorii. Rzeczniackie dzieci od urodzenia uczą się wielu dialektów i w naturalny sposób je rozumieją. Rzeczniacy rozpoczynają grę z umiejętnością mówienia po Panorsku i ze wstępną umiejętnością mówienia we wszystkich dialektach Panleorii.
 
-- **Pewna Noga** – Zaczynasz grę z umiejętnością Akrobatyka na 1 poziomie. Otrzymujesz premię 1 kostki do testów na Trudnym Terenie.
+## Cecha – Pewna Noga
 
-- **Rzeczniackim Targiem** – Rzeczniacy są znani ze swojego zamiłowania do targowania, które można nazwać tradycją ludzi rzek. Zaczynasz grę z umiejętnościami Handel i Blef na 1 poziomie. Gdy się targujesz, możesz przyjąć karę 1 kostki i ponownie wykonać rzut na Handel. Gdy targujesz się z innym Rzeczniakiem, przy pierwszym przerzucie nie otrzymujesz tej kary.
+Zaczynasz grę z umiejętnością Akrobatyka na 1 poziomie. Otrzymujesz premię 1 kostki do testów na Trudnym Terenie.
 
-- **A co u ciebie?** – Raz na okno w czasie Odpoczynku możesz wykonać Plotkowanie. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
+## Cecha – Rzeczniackim Targiem
 
-- **Pochodzenie** – Niemal każdy Rzeczniak wywodzi się z któregoś z pozostałych Plemion – wybierając to plemię, wybierz jedno z poniższych pochodzeń. Otrzymujesz cechę bojową plemienia, z którego się wywodzisz.
+Rzeczniacy są znani ze swojego zamiłowania do targowania, które można nazwać tradycją ludzi rzek. Zaczynasz grę z umiejętnościami Handel i Blef na 1 poziomie. Gdy się targujesz, możesz przyjąć karę 1 kostki i ponownie wykonać rzut na Handel. Gdy targujesz się z innym Rzeczniakiem, przy pierwszym przerzucie nie otrzymujesz tej kary.
 
-### Pochodzenie
+## Cecha – A co u ciebie?
 
-**Bereg**
+Raz na okno w czasie Odpoczynku możesz wykonać Plotkowanie. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
 
-Gniew Rzeki – Rozgniewani wpadają w niepowstrzymany szał bojowy. Rzeczniacy pochodzący z Beregu mogą użyć reakcji Gniew Morza. Możesz wykupić Łzy Svara tak jak Bereg.
+## Wybór – Pochodzenie
 
-**Khar**
+Niemal każdy Rzeczniak wywodzi się z któregoś z pozostałych Plemion – wybierając to plemię, wybierz jedno z poniższych pochodzeń. Otrzymujesz cechę bojową plemienia, z którego się wywodzisz.
 
-Napad – Wiesz, kiedy wejść do Walki i kiedy z niej wyjść. Pierwsza akcja Ruchu w każdej walce nie zużywa akcji. Raz na walkę możesz aktywować tę zdolność ponownie (znów możesz wykonać darmową akcję Ruchu), gdy po twoim ataku przeciwnik straci przytomność.
+### Gniew Rzeki (Bereg)
 
-**Leorianin**
+Rozgniewani wpadają w niepowstrzymany szał bojowy. Rzeczniacy pochodzący z Beregu mogą użyć reakcji Gniew Morza. Możesz wykupić Łzy Svara tak jak Bereg.
 
-Lwia Brawura – Leorska pogoń za sławą pcha ich do brawurowych akcji. Rzeczniacy leorskiego pochodzenia rozpoczynają każdy tydzień z trzema Kośćmi Brawury, które działają tak jak Kości Heroizmu, z tym że niewykorzystane przepadają. Kości Brawury odnawiają się po każdej akcji Odpoczynku. Rzeczniak leorskiego pochodzenia otrzymuje dodatkową Kość Brawury zawsze, gdy broni swojego dobrego imienia. Zaczynasz grę z jednym darmowym Brawurowym Popisem – jego opis znajdziesz w Cechach.
+> **Gniew Morza** (reakcja)
+> W pierwszej turze każdej walki możesz zdecydować się użyć tej reakcji – jeśli jej użyjesz, wpadasz w Szał. Pod wpływem Gniewu Morza postać nie musi wykonywać akcji ataku, bądź ruchu na początku swojej tury, jednak jeśli przez całą rundę nie wykona akcji ataku, Gniew Morza się kończy.
 
-**Luborianin**
+### Napad (Khar)
 
-Trofeum Przewodnika – Otrzymujesz jedno z Luborskich Trofeów Przewodnika. Możesz wykupować Trofea.
+Wiesz, kiedy wejść do Walki i kiedy z niej wyjść. Pierwsza akcja Ruchu w każdej walce nie zużywa akcji. Raz na walkę możesz aktywować tę zdolność ponownie (znów możesz wykonać darmową akcję Ruchu), gdy po twoim ataku przeciwnik straci przytomność.
 
-**Mazar**
+### Lwia Brawura (Leorianin)
 
-Odruch – Na początku walki możesz za darmo użyć jednego z posiadanych preparatów alchemicznych. Raz na walkę możesz użyć tej zdolności ponownie, gdy po twoim ataku przeciwnik straci przytomność.
+Leorska pogoń za sławą pcha ich do brawurowych akcji. Rzeczniacy leorskiego pochodzenia rozpoczynają każdy tydzień z trzema Kośćmi Brawury, które działają tak jak Kości Heroizmu, z tym że niewykorzystane przepadają. Kości Brawury odnawiają się po każdej akcji Odpoczynku. Rzeczniak leorskiego pochodzenia otrzymuje dodatkową Kość Brawury zawsze, gdy broni swojego dobrego imienia. Zaczynasz grę z jednym darmowym Brawurowym Popisem – jego opis znajdziesz w Cechach.
 
-**Panorianin **
+### Trofeum Przewodnika (Luborianin)
 
-Krwią i Blizną – Rzeczniacy panorskiego pochodzenia walczą do końca, a z każdą raną ich determinacja rośnie – za każde stracone 4 punkty życia otrzymujesz premię jednej kości do testów Ataku i Obrony. Możesz wykupować Zaszczytne Blizny.
+Otrzymujesz jedno z Luborskich Trofeów Przewodnika. Możesz wykupować Trofea.
 
-**Smołycz**
+### Odruch (Mazar)
 
-Najwierniejsi – Raz na rundę, gdy masz otrzymać Przypadłość, możesz wykonać test Hartu o trudności 2 – jeśli go zdasz, unikasz jej. Po każdym użyciu tej zdolności otrzymujesz karę 1 kostki do Hartu do końca walki.
+Na początku walki możesz za darmo użyć jednego z posiadanych preparatów alchemicznych. Raz na walkę możesz użyć tej zdolności ponownie, gdy po twoim ataku przeciwnik straci przytomność.
 
-**Starorzeczny**
+### Krwią i Blizną (Panorianin)
 
-Ławica – Otrzymujesz premię jednej kostki do Ataku i Obrony za każdego sąsiadującego sojusznika.
+Rzeczniacy panorskiego pochodzenia walczą do końca, a z każdą raną ich determinacja rośnie – za każde stracone 4 punkty życia otrzymujesz premię jednej kości do testów Ataku i Obrony. Możesz wykupować Zaszczytne Blizny.
 
-**Turianin**
+### Najwierniejsi (Smołycz)
 
-Dziki Ruch – Raz podczas swojej tury możesz wykonać akcję w ramach reakcji. Po użyciu otrzymujesz znacznik Wyczerpania do końca następnej tury. Jeśli użyjesz tej zdolności ponownie, mając już znacznik Wyczerpania, dodaj kolejny. Gdy tracisz znacznik Wyczerpania, tracisz wszystkie.
+Raz na rundę, gdy masz otrzymać Przypadłość, możesz wykonać test Hartu o trudności 2 – jeśli go zdasz, unikasz jej. Po każdym użyciu tej zdolności otrzymujesz karę 1 kostki do Hartu do końca walki.
+
+### Ławica (Starorzeczny)
+
+Otrzymujesz premię jednej kostki do Ataku i Obrony za każdego sąsiadującego sojusznika.
+
+### Dziki Ruch (Turianin)
+
+Raz podczas swojej tury możesz wykonać akcję w ramach reakcji. Po użyciu otrzymujesz znacznik Wyczerpania do końca następnej tury. Jeśli użyjesz tej zdolności ponownie, mając już znacznik Wyczerpania, dodaj kolejny. Gdy tracisz znacznik Wyczerpania, tracisz wszystkie.

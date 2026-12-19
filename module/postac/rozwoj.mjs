@@ -3,9 +3,10 @@
  * (karta, kompendium, makro). Pyta tylko użytkownika, który go dodał:
  * - drugie plemię albo stan, drugi typ tego samego archetypu, ten sam archetyp → zastąpić stary?
  * - typ bez swojego archetypu → archetyp dochodzi sam z kompendium „Archetypy i Typy”;
- * - plemię → ustawić umiejętności startowe i premie?
+ * - plemię → od razu umiejętności startowe, premie, cechy plemienne i przedmioty, potem pytania o to, co gracz wybiera;
  * - stan → ustawić umiejętności startowe (w tym jedną do wyboru), dodać startowy ekwipunek i sakiewkę?
  * Usunięcie albo zamiana plemienia i stanu cofa ich umiejętności startowe i premie, bo bez nich kosztowałyby PD.
+ * Z plemieniem znikają też jego cechy, a w trakcie tworzenia postaci także przedmioty i receptury, a ze stanem ekwipunek i sakiewka.
  *
  * Zdolności z osiągniętych poziomów archetypu i typu są na postaci osobnymi przedmiotami (Item „zdolnosc”). Po każdej
  * zmianie archetypu albo typu `uzgodnijZdolnosci` dodaje brakujące, poprawia zmienione i usuwa zbędne. Zmiana
@@ -14,6 +15,7 @@
 import { SYSTEM_ID, UMIEJETNOSCI, IKONY_PRZEDMIOTOW } from "../config.mjs";
 import { kompendium } from "../kompendia.mjs";
 import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie } from "../rules/rozwoj.mjs";
+import { czekajaceWybory, kluczWyboru, znacznikPoczatku, flagaPoczatku } from "../rules/plemie.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -69,6 +71,7 @@ export function zarejestrujRozwoj() {
   Hooks.on("deleteItem", (item, opcje, userId) => {
     if (!mojaZmiana(item, opcje, userId)) return;
     if (zPoziomami(item)) uzgodnijZdolnosci(item.parent);
+    else if (item.type === "cecha") usunZalezne(item.parent, item);
     else if (item.type === "plemie" || item.type === "stan") {
       cofnijPoczatek(item.parent, item).catch(e => console.error(`${SYSTEM_ID} | rozwój postaci`, e));
     }
@@ -184,12 +187,41 @@ async function zamienPoczatek(aktor, item, opcje) {
   return stare;
 }
 
-/** Cofnij umiejętności startowe (jeśli nadal są na poziomie startowym) i premie usuniętego plemienia albo stanu. */
-async function cofnijPoczatek(aktor, item) {
-  oknaStanow.get(item.uuid)?.close(); // pytanie o usunięty stan nie ma już sensu
+/** Usunięta cecha z wyboru (luborskie pochodzenie Rzeczniaka): w trakcie tworzenia znika też przedmiot wybrany dzięki niej. */
+function usunZalezne(aktor, cecha) {
+  const z = znacznikPoczatku(cecha);
+  return poKolei(aktor, async () => {
+    const plemie = z?.opcja && wTworzeniu(aktor) ? aktor.items.get(z.zrodlo) : null;
+    const klucze = (plemie?.system.wyborEkwipunku ?? []).filter(w => w.gdy === z.opcja).map(w => kluczWyboru({ rodzaj: "przedmiot", nazwa: w.nazwa }));
+    const zalezne = aktor.items.filter(i => znacznikPoczatku(i)?.zrodlo === z?.zrodlo && klucze.includes(znacznikPoczatku(i)?.wybor));
+    if (zalezne.length) await aktor.deleteEmbeddedDocuments("Item", zalezne.map(i => i.id));
+  });
+}
+
+/** Czy postać jest jeszcze tworzona: gracz nie zakończył kreatora i nie zdobył PD na sesjach. */
+const wTworzeniu = aktor => !aktor.system.tworzenie.zakonczone && aktor.system.pd.zdobyte <= 0;
+
+/**
+ * Cofnij to, co dało usunięte plemię albo stan: umiejętności startowe (jeśli nadal są na poziomie startowym), premie
+ * i cechy plemienne. Przedmioty, receptury i sakiewkę tylko w trakcie tworzenia: potem to już używane rzeczy.
+ */
+function cofnijPoczatek(aktor, item) {
+  oknaPoczatku.get(item.uuid)?.close(); // pytanie o usunięte plemię albo stan nie ma już sensu
+  return poKolei(aktor, () => cofnij(aktor, item));
+}
+
+async function cofnij(aktor, item) {
+  const tworzona = wTworzeniu(aktor);
+  const rzeczy = aktor.items.filter(i => znacznikPoczatku(i)?.zrodlo === item.id && (i.type === "cecha" || tworzona));
+  if (rzeczy.length) await aktor.deleteEmbeddedDocuments("Item", rzeczy.map(i => i.id));
   const inne = poziomyStartowe(aktor.items.filter(i => i.type !== item.type));
   const um = aktor._source.system.umiejetnosci;
   const zmiany = {};
+  // Sakiewka od stanu wraca do zera, jeśli gracz jej nie zmienił.
+  const { sakiewka } = aktor._source.system;
+  if (item.type === "stan" && tworzona && rzeczy.length && sakiewka.gryfy === item.system.gryfy && sakiewka.grosze === item.system.grosze) {
+    Object.assign(zmiany, { "system.sakiewka.gryfy": 0, "system.sakiewka.grosze": 0 });
+  }
   for (const [k, poziom] of Object.entries(cofnijStartowe(um, item.system.umiejetnosci, inne))) zmiany[`system.umiejetnosci.${k}.poziom`] = poziom;
   // Premia bez nazwy albo ze zmienioną wartością może być własnym bonusem gracza, więc zostaje.
   const premie = (item.system.premie ?? []).filter(p => p.nazwa);
@@ -206,15 +238,8 @@ export const opisUmiejetnosci = lista => lista.map(u => `${nazwaUmiejetnosci(u.u
 
 async function poPlemieniu(aktor, item, opcje) {
   if (!await zamienPoczatek(aktor, item, opcje)) return;
-  const s = item.system;
-  if (!s.umiejetnosci.length && !s.premie.length) return;
-  if (opcje?.eleoraKreator) return aktor.items.has(item.id) && zastosujPlemie(aktor, item); // krok kreatora już to zapowiedział
-  const lista = opisUmiejetnosci(s.umiejetnosci);
-  const ok = await DialogV2.confirm({
-    window: { title: item.name },
-    content: `<p>${F("EL.Rozwoj.umiejetnosciPlemienia", { lista: lista || "—" })}</p><p class="wskazowka">${L("EL.Rozwoj.premiePlemienia")}</p>`
-  });
-  if (ok && aktor.items.has(item.id)) await zastosujPlemie(aktor, item);
+  await zastosujPlemie(aktor, item);
+  await dokonczWyborPlemienia(aktor, item);
 }
 
 /** Podniesienie umiejętności do poziomów startowych (nie obniża). Zwraca zmiany do zapisania w aktorze. */
@@ -224,8 +249,105 @@ function podniesUmiejetnosci(aktor, lista) {
     .map(u => [`system.umiejetnosci.${u.umiejetnosc}.poziom`, u.poziom]));
 }
 
-/** Umiejętności startowe plemienia i nazwane premie bez powtórzeń. */
-export async function zastosujPlemie(aktor, item) {
+/** Umiejętności startowe plemienia, nazwane premie bez powtórzeń, cechy plemienne, przedmioty i receptury. */
+export function zastosujPlemie(aktor, item) {
+  return poKolei(aktor, async () => {
+    if (!aktor.items.has(item.id)) return;
+    await ustawUmiejetnosciPlemienia(aktor, item);
+    const { cechy, ekwipunek, recepturyPoziom } = item.system;
+    const { znalezione, brak } = await przedmiotyPoNazwie(ekwipunek, flagaPoczatku(item.id));
+    const receptury = recepturyPoziom ? await recepturyPoziomu(aktor, recepturyPoziom, flagaPoczatku(item.id)) : [];
+    const nowe = [...cechy.filter(c => c.nazwa).map(c => cechaPlemienna(c, flagaPoczatku(item.id))), ...znalezione, ...receptury];
+    if (nowe.length) await aktor.createEmbeddedDocuments("Item", nowe, { eleoraBezPytan: true });
+    if (brak.length) ui.notifications.warn(F("EL.Rozwoj.brakEkwipunku", { lista: brak.join(", ") }));
+  });
+}
+
+/** Cecha plemienna na kartę; nie kosztuje PD. */
+const cechaPlemienna = ({ nazwa, opis }, flags) => ({
+  name: nazwa, type: "cecha", img: IKONY_PRZEDMIOTOW.plemie, system: { opis, rodzaj: "plemienna", koszt: 0 }, flags
+});
+
+/** Kopia przedmiotu z kompendium ze znacznikiem, od czego postać ją ma. */
+const zFlaga = (doc, flags) => foundry.utils.mergeObject(doc.toObject(), { flags });
+
+async function przedmiotyPoNazwie(nazwy, flags) {
+  const znalezione = [], brak = [];
+  for (const nazwa of nazwy.filter(Boolean)) {
+    const doc = await znajdzWKompendiach(nazwa);
+    if (doc) znalezione.push(zFlaga(doc, flags)); else brak.push(nazwa);
+  }
+  return { znalezione, brak };
+}
+
+/** Receptury z kompendium na tym poziomie, bez tych, które postać już ma. `ilosc: 0`: zna je, ale nie ma gotowych sztuk. */
+async function recepturyPoziomu(aktor, poziom, flags) {
+  const pack = kompendium("receptury");
+  if (!pack) return [];
+  const znane = new Set(aktor.items.filter(i => i.type === "receptura").map(i => i.name));
+  const indeks = await pack.getIndex({ fields: ["system.poziom"] });
+  const nowe = indeks.filter(e => e.type === "receptura" && e.system?.poziom === poziom && !znane.has(e.name));
+  const dokumenty = await Promise.all(nowe.map(e => pack.getDocument(e._id)));
+  return dokumenty.map(d => foundry.utils.mergeObject(zFlaga(d, flags), { "system.ilosc": 0 }));
+}
+
+/**
+ * Pytania o to, co gracz wybiera w plemieniu (pochodzenie, łuk, trofeum), po kolei. Zamknięte okno przerywa;
+ * wrócić można z kreatora przyciskiem „Dokończ wybór”.
+ */
+export async function dokonczWyborPlemienia(aktor, item) {
+  if (oknaPoczatku.has(item.uuid)) return oknaPoczatku.get(item.uuid)?.bringToFront();
+  oknaPoczatku.set(item.uuid, null);
+  try {
+    while (aktor.items.has(item.id)) {
+      const [wybor] = czekajaceWybory(item, aktor.items);
+      if (!wybor) return;
+      const opcja = await zapytajOWybor(item, wybor);
+      oknaPoczatku.set(item.uuid, null); // to okno jest już zamknięte
+      if (!opcja || !await dodajWybrane(aktor, item, wybor, opcja)) return;
+    }
+  } finally { oknaPoczatku.delete(item.uuid); }
+}
+
+/** Okno z opcjami i ich opisami; zwraca nazwę wybranej opcji albo null. */
+async function zapytajOWybor(item, wybor) {
+  const czysty = html => foundry.utils.cleanHTML(html ?? "");
+  const opcje = await Promise.all(wybor.opcje.map(async o => {
+    const doc = wybor.rodzaj === "przedmiot" ? await znajdzWKompendiach(o.nazwa) : null;
+    return { nazwa: o.nazwa, img: doc?.img, opis: czysty(doc?.system.opis ?? o.opis) };
+  }));
+  if (!item.parent?.items.has(item.id)) return null;
+  return DialogV2.prompt({
+    window: { title: `${item.name}: ${wybor.nazwa}` },
+    classes: ["eleora", "eleora-okno-wyboru"],
+    position: { width: 480 },
+    content: await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/okna/wybor-plemienia.hbs`, { opcje, opis: czysty(wybor.opis) }),
+    rejectClose: false,
+    render: (ev, okno) => { oknaPoczatku.set(item.uuid, okno); },
+    ok: { label: L("EL.Rozwoj.wybierz.ok"), icon: "fa-solid fa-check", callback: (ev, przycisk) => przycisk.form.elements.wybor.value }
+  });
+}
+
+/** Wybrana cecha albo przedmiot na kartę. Zwraca false, gdy nic nie doszło (nie ma go w kompendium, plemię zniknęło). */
+async function dodajWybrane(aktor, item, wybor, opcja) {
+  const flags = flagaPoczatku(item.id, kluczWyboru(wybor), opcja);
+  let dodane = false;
+  await poKolei(aktor, async () => {
+    // W tym czasie inna osoba mogła zmienić plemię albo zrobić ten sam wybór.
+    if (!aktor.items.has(item.id) || !czekajaceWybory(item, aktor.items).some(w => kluczWyboru(w) === kluczWyboru(wybor))) return;
+    const { znalezione, brak } = wybor.rodzaj === "cecha"
+      ? { znalezione: [cechaPlemienna(wybor.opcje.find(o => o.nazwa === opcja), flags)], brak: [] }
+      : await przedmiotyPoNazwie([opcja], flags);
+    // Trofeum z narodzin: działa zawsze i nie wlicza się do noszonych.
+    for (const z of znalezione) if (z.type === "przedmiot") z.system.stale = true;
+    if (brak.length) return ui.notifications.warn(F("EL.Rozwoj.brakEkwipunku", { lista: opcja }));
+    await aktor.createEmbeddedDocuments("Item", znalezione, { eleoraBezPytan: true });
+    dodane = true;
+  });
+  return dodane;
+}
+
+async function ustawUmiejetnosciPlemienia(aktor, item) {
   const um = aktor.system.umiejetnosci;
   const zmiany = podniesUmiejetnosci(aktor, item.system.umiejetnosci);
   const premie = {};
@@ -249,17 +371,17 @@ export function bezRzeczyStanu(aktor, stany) {
   return !gryfy && !grosze && !aktor.items.some(i => stany.some(s => s.system.ekwipunek.includes(i.name)));
 }
 
-/** Otwarte pytania o stany (uuid stanu → okno): drugie okno dodałoby to samo jeszcze raz. */
-const oknaStanow = new Map();
+/** Otwarte pytania o plemiona i stany (uuid → okno): drugie okno dodałoby to samo jeszcze raz. */
+const oknaPoczatku = new Map();
 
 /**
  * Okno z tym, co daje stan: umiejętności (w tym jedna do wyboru), ekwipunek i sakiewka.
  * `zEkwipunkiem`: czy pole z ekwipunkiem i sakiewką jest na początku zaznaczone.
  */
 export async function zapytajOPoczatekStanu(aktor, item, zEkwipunkiem) {
-  if (oknaStanow.has(item.uuid)) return oknaStanow.get(item.uuid)?.bringToFront();
-  oknaStanow.set(item.uuid, null);
-  try { await pytajOPoczatekStanu(aktor, item, zEkwipunkiem); } finally { oknaStanow.delete(item.uuid); }
+  if (oknaPoczatku.has(item.uuid)) return oknaPoczatku.get(item.uuid)?.bringToFront();
+  oknaPoczatku.set(item.uuid, null);
+  try { await pytajOPoczatekStanu(aktor, item, zEkwipunkiem); } finally { oknaPoczatku.delete(item.uuid); }
 }
 
 async function pytajOPoczatekStanu(aktor, item, zEkwipunkiem) {
@@ -283,7 +405,7 @@ async function pytajOPoczatekStanu(aktor, item, zEkwipunkiem) {
   }
   const odp = await DialogV2.confirm({
     window: { title: item.name }, content: czesci.join(""), rejectClose: false,
-    render: (ev, okno) => { oknaStanow.set(item.uuid, okno); },
+    render: (ev, okno) => { oknaPoczatku.set(item.uuid, okno); },
     yes: { callback: (ev, przycisk) => ({
       wybrana: przycisk.form.elements.umiejetnosc?.value ?? "", ekwipunek: !!przycisk.form.elements.ekwipunek?.checked
     }) }
@@ -306,11 +428,7 @@ export async function zastosujStan(aktor, item, { wybrana = "", ekwipunek = true
   const zmiany = podniesUmiejetnosci(aktor, s.umiejetnosci);
   if (Object.keys(zmiany).length) await aktor.update(zmiany);
   if (!ekwipunek || (!s.ekwipunek.length && !s.gryfy && !s.grosze)) return;
-  const znalezione = [], brak = [];
-  for (const nazwa of s.ekwipunek.filter(Boolean)) {
-    const doc = await znajdzWKompendiach(nazwa);
-    if (doc) znalezione.push(doc.toObject()); else brak.push(nazwa);
-  }
+  const { znalezione, brak } = await przedmiotyPoNazwie(s.ekwipunek, flagaPoczatku(item.id));
   if (znalezione.length) await aktor.createEmbeddedDocuments("Item", znalezione, { eleoraBezPytan: true });
   await aktor.update({ "system.sakiewka.gryfy": s.gryfy, "system.sakiewka.grosze": s.grosze });
   if (brak.length) ui.notifications.warn(F("EL.Rozwoj.brakEkwipunku", { lista: brak.join(", ") }));
@@ -370,17 +488,16 @@ export async function listaWyboru(nazwa, typ, pola = []) {
 
 /** Plemiona albo stany do wyboru: stany od najtańszego, plemiona alfabetycznie. */
 export async function listaPoczatku(typ) {
-  const lista = (await listaWyboru("plemiona", typ, ["koszt", "umiejetnosci", "wyborPoziom", "limitGryfow"])).map(x => ({ ...x, koszt: x.system.koszt ?? 0 }));
+  const lista = (await listaWyboru("plemiona", typ, ["koszt", "umiejetnosci", "wyborPoziom", "limitGryfow", "ekwipunek", "wybory", "wyborEkwipunku", "recepturyPoziom"])).map(x => ({ ...x, koszt: x.system.koszt ?? 0 }));
   return lista.sort((a, b) => (a.koszt - b.koszt) || a.nazwa.localeCompare(b.nazwa, "pl"));
 }
 
 /**
  * Przedmiot wybrany z listy trafia na kartę. Zastępuje poprzedni bez pytania; resztą zajmuje się hook createItem.
- * Opcja `eleoraKreator`: wybór w kreatorze, plemię ustawia umiejętności i premie bez pytania.
  */
-export async function dodajZListy(aktor, uuid, opcje = {}) {
+export async function dodajZListy(aktor, uuid) {
   const item = uuid ? await fromUuid(uuid) : null;
-  if (item) await aktor.createEmbeddedDocuments("Item", [game.items.fromCompendium(item)], { ...opcje, eleoraZastap: true });
+  if (item) await aktor.createEmbeddedDocuments("Item", [game.items.fromCompendium(item)], { eleoraZastap: true });
 }
 
 /**

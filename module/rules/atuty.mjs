@@ -18,6 +18,9 @@ export function efektyAtutow(cechy = []) {
     .flatMap(c => (c.system?.efekty ?? []).map(e => ({ ...e, zrodlo: c.name })));
 }
 
+/** Czy przedmiot działa (efekty, Splendor, reakcje z opisu): noszony i nie w schowku albo działający zawsze. */
+export const dzialaPrzedmiot = s => !!s.stale || (s.aktywna !== false && s.miejsce !== "schowek");
+
 /** Pule atrybutów postaci (wartość + poprawka) z `system` aktora: { sila: 3, … }. */
 export function puleAtrybutow(system) {
   return Object.fromEntries(Object.entries(system?.atrybuty ?? {}).map(([k, a]) => [k, n(a?.pula ?? n(a?.wartosc) + n(a?.mod))]));

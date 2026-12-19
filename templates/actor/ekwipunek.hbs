@@ -49,7 +49,8 @@
       <h3>{{nazwa}} <a class="dodaj" data-action="itemUtworz" data-typ="przedmiot" data-miejsce="{{klucz}}" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
       <ul class="lista-przedmiotow">
         {{#each lista}}
-        <li class="draggable" data-item-id="{{id}}">
+        <li class="draggable {{#if zdjety}}nieaktywny{{/if}}" data-item-id="{{id}}">
+          {{#if przelacznik}}<a data-action="itemPrzelacz" data-pole="aktywna" data-tooltip="EL.Przedmiot.noszonyOpis"><i class="fa-solid {{#if system.aktywna}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>{{/if}}
           <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}{{#if (gt system.ilosc 1)}} ×{{system.ilosc}}{{/if}}</span>
           <span class="info">{{system.ciezar}} kg{{#if system.splendor}} · {{localize "EL.Splendor.nazwa"}} {{system.splendor}}{{/if}}</span>
           <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>

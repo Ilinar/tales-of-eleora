@@ -97,8 +97,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeEfektow: Object.fromEntries(Object.keys(EFEKTY_ATUTOW).map(k => [k, game.i18n.localize(`EL.Atut.rodzaj.${k}`)])),
       opcjeAtakuEfektu: Object.fromEntries(["", ...WARUNKI_ATAKU].map(k => [k, game.i18n.localize(`EL.Atut.atak.${k || "kazdy"}`)])),
       opcjeAtrybutowZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta) },
-      maEfekty: ["cecha", "zdolnosc", "efekt"].includes(item.type),
-      efekty: ["cecha", "zdolnosc", "efekt"].includes(item.type) ? efektyDoEdycji(item.system.efekty) : [],
+      maEfekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type),
+      efekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type) ? efektyDoEdycji(item.system.efekty) : [],
       czasowy: czasowyDoEdycji(item.system.czasowy, "system", item.name),
       opcjeStanow: opcjeStanow(Object.keys(STANY)),
       // Krwawienie liczy własne tury i ma osobne wpisy, więc nie należy do efektu czasowego.
@@ -119,6 +119,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
         czasowy: czasowyDoEdycji(p.czasowy, `system.poziomy.${i}`, p.nazwa)
       })),
       drogi: (item.system.drogi ?? []).map(d => ({ ...d, opis: czysty(d.opis), poziomy: d.poziomy.map(p => ({ ...p, opis: czysty(p.opis) })) })),
+      cechyPlemienia: (item.system.cechy ?? []).map((c, i) => ({ ...c, podglad: czysty(c.opis), sciezka: `system.cechy.${i}` })),
+      wyboryPlemienia: (item.system.wybory ?? []).map(w => ({ nazwa: w.nazwa, opis: czysty(w.opis), opcje: w.opcje.map(o => ({ nazwa: o.nazwa, opis: czysty(o.opis) })) })),
       opcjeDrog: item.type === "typ" && item.system.drogi.length
         ? { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(item.system.drogi.map(d => [d.nazwa, d.nazwa])) } : null,
       opisHTML: await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.opis, { relativeTo: item, secrets: item.isOwner })

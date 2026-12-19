@@ -34,10 +34,18 @@ Ich symbolem jest brązowa głowa byka na żółtym tle. Ich charakterystyczną 
 
 - **Mowa Stepu** – Turianie rozpoczynają grę z umiejętnością mówienia po Turiańsku i Panorsku.
 
-- **Dzieci Stepu** – Zaczynasz grę z umiejętnością Ukrywanie na 1 poziomie. Otrzymujesz premię 1 kostki do testów odnajdywania drogi.
+## Cecha – Dzieci Stepu
 
-- **Uparty jak byk** – Żyjący w dziczy Turianie częściej sięgają po argument siły, niż próbują przekonać kogoś do swoich racji. Zaczynasz grę z umiejętnościami Zastraszanie i Handel na 1 poziomie. Otrzymujesz premię 2 kostek do wszystkich testów Charyzmy, gdy bronisz swojego zdania.
+Zaczynasz grę z umiejętnością Ukrywanie na 1 poziomie. Otrzymujesz premię 1 kostki do testów odnajdywania drogi.
 
-- **Niespokojna dusza** – Jeśli żadna z twoich akcji okien się nie powtarza, otrzymujesz premię 1 kostki do ostatniej z nich.
+## Cecha – Uparty jak byk
 
-- **Dziki Ruch** – Raz podczas swojej tury możesz wykonać akcję w ramach reakcji. Po użyciu otrzymujesz znacznik Wyczerpania do końca następnej tury. Jeśli użyjesz tej zdolności ponownie, mając już znacznik Wyczerpania, dodaj kolejny. Gdy tracisz znacznik Wyczerpania, tracisz wszystkie.
+Żyjący w dziczy Turianie częściej sięgają po argument siły, niż próbują przekonać kogoś do swoich racji. Zaczynasz grę z umiejętnościami Zastraszanie i Handel na 1 poziomie. Otrzymujesz premię 2 kostek do wszystkich testów Charyzmy, gdy bronisz swojego zdania.
+
+## Cecha – Niespokojna dusza
+
+Jeśli żadna z twoich akcji okien się nie powtarza, otrzymujesz premię 1 kostki do ostatniej z nich.
+
+## Cecha – Dziki Ruch
+
+Raz podczas swojej tury możesz wykonać akcję w ramach reakcji. Po użyciu otrzymujesz znacznik Wyczerpania do końca następnej tury. Jeśli użyjesz tej zdolności ponownie, mając już znacznik Wyczerpania, dodaj kolejny. Gdy tracisz znacznik Wyczerpania, tracisz wszystkie.

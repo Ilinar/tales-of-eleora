@@ -8,6 +8,7 @@
  * daje `<strong>Niosący Pył</strong> (akcja Ruchu)<br>opis…`. Ramka bez „>” też działa.
  * Bez globali Foundry (testy w Node).
  */
+import { dzialaPrzedmiot } from "./atuty.mjs";
 
 /**
  * Koszt z nawiasu: „akcja Ruchu”, „reakcja”, „reakcja Ataku Okazyjnego”, „akcja lub reakcja Ataku”, „darmowa akcja”.
@@ -140,6 +141,9 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [] }
         if (s.zalozona === false) break;
         zdolnosciBroni(s.reakcje).forEach(z => dodaj(z, { zrodlo: item.name, grupa, itemId: item.id }));
         zOpisu(item, grupa);
+        break;
+      case "przedmiot":
+        if (dzialaPrzedmiot(s)) zEfektow({ id: item.id, name: item.name, system: { opis: s.opis, efekty: s.efekty } }, grupa);
         break;
       case "okrzyk":
         dodaj({ nazwa: item.name, koszt: parsujKoszt("akcja Okrzyku"), opis: "" }, { zrodlo: "", grupa, itemId: item.id, uzycie: "okrzyk" });

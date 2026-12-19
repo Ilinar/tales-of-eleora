@@ -17,6 +17,7 @@ efekty:
   # Przyzwyczajenie: Wytrzymałość wyższa o 1.
   - statystyka: zatrucie
     wartosc: 1
+ekwipunek: ["Maska Pylarza"]
 ---
 Smołycze to lud zamieszkujący Czarne Klify – brzeg Spalonego Morza – i to właśnie smolistej wodzie tego wypalonego magią morza zawdzięczają swoje miano. To najbardziej tajemniczy i skryty ze wszystkich ludów zamieszkujących Panleorię, a właściwie jej najbardziej nieprzystępne tereny, spowite trującym dymem – Oddechem – unoszącym się znad śmiertelnie niebezpiecznego, pożerającego każdą żywą istotę morza. Większość Smołyczy nigdy nie zdejmuje z twarzy charakterystycznych, niepokojących masek, dzięki którym mogą oddychać nawet pośród zatrutych oparów Spalonego Morza.
 
@@ -32,10 +33,18 @@ Smołycze jako jedyny z ludów nie mają swego księcia, a zatem nie mają też 
 
 - **Smolne Znaki** – Smołycze nie mają własnego języka i zwykle porozumiewają się wspólnym dla wszystkich krain językiem panorskim lub charakterystyczną mową znaków (czymś na kształt uproszczonego języka migowego), dzięki której mogą przekazywać sobie informacje nawet w maskach. Smolne Znaki to nie tylko język migowy, ale również język Iskier (błysków), dzięki któremu mogą przekazywać i odbierać informacje na większe odległości. Smołycze rozpoczynają grę ze znajomością języka Panorskiego i znajomością Smolnych Znaków.
 
-- **Przyzwyczajenie** – Zaczynasz grę z umiejętnością Wiedza na 1 poziomie. Twoja Wytrzymałość jest wyższa o 1 – możesz otrzymać o 1 zatrucie więcej.
+## Cecha – Przyzwyczajenie
 
-- **Maski Smołyczy** – Każdy Smołycz rozpoczyna grę z Maską Pylarza. Jako że Smołycze nie widzą w czasie rozmowy swoich twarzy, muszą skupiać się bardziej na mowie ciała niż na słowach. Zaczynasz grę z umiejętnościami Blef i Empatia na 1 poziomie. Otrzymujesz premię 1 kostki do testów Blefu i Perswazji, gdy druga strona nie widzi twojej twarzy.
+Zaczynasz grę z umiejętnością Wiedza na 1 poziomie. Twoja Wytrzymałość jest wyższa o 1 – możesz otrzymać o 1 zatrucie więcej.
 
-- **Milczący Słuchacze** – Gdy wykonujesz akcję Plotkowania, nie dajesz się zauważyć – możesz ją wykonać za pomocą Empatii lub Ukrywania.
+## Cecha – Maski Smołyczy
 
-- **Najwierniejsi** – Przez lata na brzegu Spalonego Morza Smołycze opierali się śmiertelnemu niebezpieczeństwu Oddechu tylko dzięki sile swojego Hartu. Raz na rundę, gdy masz otrzymać Przypadłość, możesz wykonać test Hartu o trudności 2 – jeśli go zdasz, unikasz jej. Po każdym udanym użyciu tej zdolności otrzymujesz karę 1 kostki do Hartu do końca walki.
+Każdy Smołycz rozpoczyna grę z Maską Pylarza. Jako że Smołycze nie widzą w czasie rozmowy swoich twarzy, muszą skupiać się bardziej na mowie ciała niż na słowach. Zaczynasz grę z umiejętnościami Blef i Empatia na 1 poziomie. Otrzymujesz premię 1 kostki do testów Blefu i Perswazji, gdy druga strona nie widzi twojej twarzy.
+
+## Cecha – Milczący Słuchacze
+
+Gdy wykonujesz akcję Plotkowania, nie dajesz się zauważyć – możesz ją wykonać za pomocą Empatii lub Ukrywania.
+
+## Cecha – Najwierniejsi
+
+Przez lata na brzegu Spalonego Morza Smołycze opierali się śmiertelnemu niebezpieczeństwu Oddechu tylko dzięki sile swojego Hartu. Raz na rundę, gdy masz otrzymać Przypadłość, możesz wykonać test Hartu o trudności 2 – jeśli go zdasz, unikasz jej. Po każdym udanym użyciu tej zdolności otrzymujesz karę 1 kostki do Hartu do końca walki.

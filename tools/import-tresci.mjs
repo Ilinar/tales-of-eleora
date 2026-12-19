@@ -97,6 +97,7 @@ function naglowekZPol(typ, s) {
       if (!Object.keys(v).length) continue;
     } else if (def.typ === "premie") v = lista(v).map(({ umiejetnosc, nazwa, wartosc }) => ({ umiejetnosc, nazwa, wartosc }));
     else if (def.typ === "nazwy") v = lista(v).filter(Boolean);
+    else if (def.typ === "wyborEkwipunku") v = lista(v).map(({ nazwa, gdy, opcje }) => ({ nazwa, ...(gdy && { gdy }), opcje }));
     // Przy recepturze ilość to sztuki, które postać ma przy sobie.
     if (typ === "receptura" && k === "ilosc") continue;
     if (v === undefined || v === null || (pusta(v) && !POLA_ZAWSZE[typ]?.includes(k))) continue;
@@ -126,6 +127,19 @@ function trescPoziomow(s, ostrzezenia, usuniete) {
     }
   }
   return czesci.filter(Boolean).join("\n\n");
+}
+
+/** Treść plemienia: opis, cechy i cechy do wyboru pod nagłówkami, jak w content/plemiona/. */
+function trescPlemienia(s, usuniete) {
+  const cecha = (znaki, nazwa, opis) => `${znaki} ${jednaLinia(nazwa)}\n\n${opisDoPliku(opis, usuniete)}`.trim();
+  return [
+    opisDoPliku(s.opis, usuniete),
+    ...lista(s.cechy).filter(c => c.nazwa || c.opis).map((c, i) => {
+      if (!c.nazwa) throw new Error(`cecha plemienna nr ${i + 1} nie ma nazwy`);
+      return cecha("##", `Cecha – ${c.nazwa}`, c.opis);
+    }),
+    ...lista(s.wybory).flatMap(w => [cecha("##", `Wybór – ${w.nazwa}`, w.opis), ...lista(w.opcje).map(o => cecha("###", o.nazwa, o.opis))])
+  ].filter(Boolean).join("\n\n");
 }
 
 /** Czego z karty bestii plik nie przenosi, a co ktoś ustawił. */
@@ -212,7 +226,8 @@ export function przedmiotNaPlik(wpis) {
     opis = opisDoPliku(s.opis?.tekst, usuniete);
   } else {
     Object.assign(naglowek, naglowekZPol(typ, s));
-    opis = typ === "archetyp" || typ === "typ" ? trescPoziomow(s, ostrzezenia, usuniete) : opisDoPliku(s.opis, usuniete);
+    opis = typ === "archetyp" || typ === "typ" ? trescPoziomow(s, ostrzezenia, usuniete)
+      : typ === "plemie" ? trescPlemienia(s, usuniete) : opisDoPliku(s.opis, usuniete);
     if (typ === "bron" && s.modyfikatory?.length) ostrzezenia.push("modyfikatory broni nie mają miejsca w pliku, opisz je w treści");
     if (typ === "bron" && s.amunicja) ostrzezenia.push(`amunicja ${s.amunicja} to liczba z chwili zapisu: sprawdź w pliku, z iloma sztukami broń ma trafiać do gracza`);
     if (typ === "przedmiot" && s.ilosc !== 1) ostrzezenia.push(`ilość ${s.ilosc} to liczba z chwili zapisu: sprawdź ją w pliku`);

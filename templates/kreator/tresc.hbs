@@ -25,6 +25,14 @@
         <a data-action="usun" data-item-id="{{wybrany.id}}" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a></li>
     </ul>
     {{#if doWyboruZeStanu}}<p><button type="button" data-action="poczatekStanu">{{localize "EL.Kreator.poczatekStanu"}}</button></p>{{/if}}
+    {{#if doWyboruZPlemienia}}<p><button type="button" data-action="wyborPlemienia">{{localize "EL.Kreator.dokonczWybor"}}</button></p>{{/if}}
+    {{#if odPlemienia.length}}
+    <h4>{{localize "EL.Kreator.odPlemienia"}}</h4>
+    <ul class="lista-przedmiotow od-plemienia">
+      {{#each odPlemienia}}<li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-item-id="{{id}}">{{nazwa}}</span>
+        {{#if doZmiany}}<a data-action="usun" data-item-id="{{id}}" data-tooltip="EL.Kreator.usunWybor"><i class="fa-solid fa-trash"></i></a>{{/if}}</li>{{/each}}
+    </ul>
+    {{/if}}
     <details data-id="opis-{{poczatek}}"><summary>{{localize "EL.Rozwoj.wybierz.opis"}}</summary><div class="opis-wybranego">{{{opisWybranego}}}</div></details>
     {{#if lista.length}}<h4>{{localize "EL.Kreator.zmienNa"}}</h4>{{/if}}
     {{/if}}
@@ -102,6 +110,28 @@
   </div>
   {{/if}}
 
+  {{#if zakupyPostaci}}
+    <p class="zakupy {{#if zakupyPostaci.przekroczony}}przekroczone{{/if}}">{{#if zakupyPostaci.limit}}{{localize "EL.Kreator.wydanoZ" suma=zakupyPostaci.suma limit=zakupyPostaci.limit}}{{else}}{{localize "EL.Kreator.wydano" suma=zakupyPostaci.suma}}{{/if}}</p>
+    <ul class="lista-przedmiotow wybrane">
+      {{#each zakupyPostaci.pozycje}}
+      <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-item-id="{{id}}">{{nazwa}}{{#if (gt ilosc 1)}} ×{{ilosc}}{{/if}}</span>
+        <span class="info">{{#if darmowa}}{{localize "EL.Kreator.zaDarmo"}}{{else if nieczytelna}}<span class="przekroczone">{{localize "EL.Kreator.cenaNieczytelna" cena=cena}}</span>{{else if bezCeny}}{{localize "EL.Kreator.bezCeny"}}{{else}}{{koszt}}{{/if}}</span>
+        <a data-action="usun" data-item-id="{{id}}" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a></li>
+      {{/each}}
+    </ul>
+    {{#each grupyEkwipunku}}
+    <details data-id="ekwipunek-{{klucz}}"><summary>{{nazwa}} ({{lista.length}})</summary>
+      <ul class="lista-przedmiotow">
+        {{#each lista}}
+        <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-uuid="{{uuid}}" data-tooltip="EL.Rozwoj.wybierz.opis">{{nazwa}}{{#if swiat}} ({{localize "EL.Rozwoj.wybierz.swiat"}}){{/if}}</span>
+          <span class="info">{{cena}}</span>
+          <button type="button" data-action="dodajRzecz" data-uuid="{{uuid}}">{{localize "EL.Dodaj"}}</button></li>
+        {{/each}}
+      </ul>
+    </details>
+    {{/each}}
+  {{/if}}
+
   {{#if (eq krok "koniec")}}
     <h4>{{localize "EL.Kreator.uwagi"}}</h4>
     {{#if uwagi.length}}
@@ -110,7 +140,6 @@
     {{else}}<p>{{localize "EL.Kreator.bezUwag"}}</p>{{/if}}
     <h4>{{localize "EL.Kreator.zostaje"}}</h4>
     <ul class="przypomnienia">
-      {{#if zakupy}}<li>{{zakupy}}</li>{{/if}}
       <li>{{localize "EL.Kreator.zaklecia"}}</li>
       <li>{{localize "EL.Kreator.rysopis"}}</li>
     </ul>

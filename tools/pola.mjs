@@ -4,7 +4,7 @@
  */
 import crypto from "node:crypto";
 import yaml from "js-yaml";
-import { markdown, podzielPoziomy } from "./markdown.mjs";
+import { markdown, podzielPoziomy, podzielPlemie } from "./markdown.mjs";
 import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { TURY_KRWAWIENIA } from "../module/rules/krwawienie.mjs";
 import {
@@ -31,11 +31,12 @@ export const POLA = {
   },
   pancerz: { kategoria: { ...wybor(KATEGORIE_PANCERZA), pusty: true }, obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
-  przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst },
+  przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" } },
   cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, wymagania: tekst, efekty: { typ: "efekty" }, czasowy: { typ: "czasowy" } },
   archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
   typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
-  plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" }, efekty: { typ: "efekty", plemie: true } },
+  plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" }, efekty: { typ: "efekty", plemie: true },
+    ekwipunek: { typ: "nazwy" }, wyborEkwipunku: { typ: "wyborEkwipunku" }, recepturyPoziom: liczba },
   stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" },
     umiejetnosci: { typ: "umiejetnosci" }, wyborPoziom: liczba, wyborUmiejetnosci: lista(UMIEJETNOSCI) },
   zaklecie: { typMagii: tekst, poziom: liczba, trudnosc: liczba, wzmocnienia: liczba, mod: liczba, czasowy: { typ: "czasowy" } },
@@ -117,6 +118,19 @@ function sprawdzPole(klucz, def, wartosc) {
     case "nazwy":
       if (!Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi być listą w nawiasach [ ], np. ["Nóż", "Zestaw Podróżny"]`);
       return wartosc.map(String);
+    case "wyborEkwipunku": {
+      // lista { nazwa, opcje: [nazwy], gdy }: gracz wybiera jeden przedmiot; „gdy” = cecha, którą trzeba najpierw wybrać
+      if (!Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi być listą: każda pozycja zaczyna się od „- nazwa: …”`);
+      return wartosc.map((w, i) => {
+        const gdzie = `${klucz}, pozycja ${i + 1}`;
+        const zle = Object.keys(w ?? {}).filter(k => !["nazwa", "opcje", "gdy"].includes(k));
+        if (zle.length) throw new Error(`${gdzie}: nieznane pole „${zle[0]}”. Dozwolone: nazwa, opcje, gdy`);
+        if (!w?.nazwa) throw new Error(`${gdzie}: brak „nazwa”`);
+        const opcje = sprawdzPole(`${gdzie}: opcje`, { typ: "nazwy" }, w.opcje);
+        if (!opcje.length) throw new Error(`${gdzie}: podaj „opcje”, np. ["Łuk Krótki", "Łuk Długi"]`);
+        return { nazwa: String(w.nazwa), gdy: String(w.gdy ?? ""), opcje };
+      });
+    }
     case "lista": {
       if (!Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi być listą w nawiasach [ ], np. [kolna, sieczna]`);
       const zle = wartosc.filter(v => !def.opcje.includes(v));
@@ -149,7 +163,7 @@ function sprawdzEfekty(lista, def = {}) {
     if (zle.length) throw new Error(`${gdzie}: nieznane pole „${zle[0]}”. Dozwolone: ${POLA_EFEKTU.join(", ")}`);
     const wynik = { rodzaj, cel: "", wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "", atrybut: "", atak: "" };
     if (rodzaj === "reakcja" && (def.poziomy || def.plemie)) {
-      throw new Error(`${gdzie}: „reakcja” działa tylko w atucie. Tu opisz reakcję w treści ramką „> **Nazwa** (reakcja)”, a sama trafi na listę akcji`);
+      throw new Error(`${gdzie}: „reakcja” działa tylko w atucie i przedmiocie. Tu opisz reakcję w treści ramką „> **Nazwa** (reakcja)”, a sama trafi na listę akcji`);
     }
     const cele = EFEKTY_ATUTOW[rodzaj].cele;
     if (cele) {
@@ -349,6 +363,8 @@ export function dokument(sciezka, { naglowek, opis }) {
     if (typ === "typ") system.drogi = drogi;
     else if (drogi.length) throw new Error("drogi („## Droga – …”) może mieć tylko typ, nie archetyp");
   }
+  // Plemię: cechy („## Cecha – Nazwa”) i cechy do wyboru („## Wybór – Nazwa”).
+  if (typ === "plemie") Object.assign(system, podzielPlemie(opis));
   for (const [k, v] of Object.entries(reszta)) {
     const def = POLA[typ][k];
     if (!def) throw new Error(`nieznane pole „${k}” dla typu „${typ}”. Dozwolone: ${Object.keys(POLA[typ]).join(", ")}`);
@@ -358,5 +374,9 @@ export function dokument(sciezka, { naglowek, opis }) {
     if (def.wymagane && !system[k]) throw new Error(`brak pola „${k}”`);
   }
   if (typ === "archetyp" || typ === "typ") efektyDoPoziomow(system);
+  for (const w of system.wyborEkwipunku ?? []) {
+    const cechy = system.wybory.flatMap(x => x.opcje.map(o => o.nazwa));
+    if (w.gdy && !cechy.includes(w.gdy)) throw new Error(`wyborEkwipunku „${w.nazwa}”: nie ma cechy do wyboru „${w.gdy}”. Cechy do wyboru: ${cechy.join(", ") || "brak"}`);
+  }
   return { _id, _key: `!items!${_id}`, name: nazwa, type: typ, img: img ?? IKONY_PRZEDMIOTOW[typ] ?? "icons/svg/item-bag.svg", system };
 }

@@ -168,10 +168,10 @@ do 0 od obrażeń Fizycznych od razu ginie.
   przy wybranym wpisie pozwala go zmienić. Przeciąganie z kompendium też działa.
 - Drugi typ tego samego archetypu albo drugie plemię lub stan przeciągnięte na kartę: system pyta, czy zastąpić stary.
   Po zamianie albo usunięciu plemienia i stanu znikają ich premie i umiejętności startowe, jeśli nikt ich nie rozwinął.
-- Po dodaniu **plemienia** system proponuje umiejętności startowe (podnosi tylko niższe) i dopisuje premie plemienia
-  jako nazwane premie do zaznaczenia w oknie testu (np. „Dzieci Morza: sterowanie statkiem”).
+- Po dodaniu **plemienia** postać od razu dostaje umiejętności startowe (podnoszą się tylko niższe), cechy plemienne, przedmioty
+  i premie plemienia jako nazwane premie do zaznaczenia w oknie testu (np. „Dzieci Morza: sterowanie statkiem”).
 - Po dodaniu **stanu** system proponuje umiejętności startowe (jedną wybiera gracz), startowy ekwipunek z kompendiów
-  i sakiewkę. Przy zmianie stanu ekwipunek i sakiewka zostają bez zmian, chyba że zaznaczycie to pole w oknie. Splendor wynika z ubioru,
+  i sakiewkę. W trakcie tworzenia postaci zmiana stanu zabiera ekwipunek i sakiewkę poprzedniego. Później zostają, chyba że zaznaczycie to pole w oknie. Splendor wynika z ubioru,
   Pieczęci Gildii i Sygnetu Rodowego.
 - **Wydane PD liczą się same** z tego, co jest na karcie: atrybuty, umiejętności, atuty i cechy, archetypy, poziomy typów
   i stan. Każdą grupę na zakładce Doświadczenie można rozwinąć. Umiejętności startowe z plemienia i stanu są darmowe.
@@ -340,10 +340,16 @@ wilka jest nazwaną premią +3 przy Percepcji, którą zaznacza się w oknie tes
   klika je prawym przyciskiem i wybiera „Zapisz do pliku dla Podręcznika”. Plik wysyła osobie, która wydaje system.
   Cała droga jest opisana w [CONTRIBUTING.md](../CONTRIBUTING.md).
 
+### Plemię i ekwipunek w kreatorze (jeszcze niesprawdzone w Foundry)
+- **Plemię daje cechy plemienne i przedmioty.** Bereg ma Łzę Svara, Khar Czekotę, Leorianin fajkę, Smołycz Maskę Pylarza,
+  a Maz wszystkie receptury 1 poziomu. Luborianin wybiera łuk i trofeum, Rzeczniak pochodzenie.
+- **Nowy krok „Ekwipunek”.** Pokazuje ceny rzeczy postaci i porównuje sumę z tym, ile pozwala wydać stan.
+- **Przełącznik przy ubiorze i ozdobach.** Zdjęta rzecz nie daje Splendoru ani efektów. Trofeum z narodzin działa zawsze.
+
 ### Kompendia
 - Broń: 37 pozycji.
 - Pancerze i tarcze: 13 pozycji.
-- Przedmioty: 38 pozycji (doszły Pieczęć Gildii i Sygnet Rodowy).
+- Przedmioty: 46 pozycji (doszły Łza Svara, Leorska Fajka i 6 trofeów Luborian).
 - Archetypy i Typy: 11 archetypów, 56 typów (ze strony zasad).
 - Plemiona i Stany: 9 plemion, 3 stany.
 - Atuty: 8 przykładowych (Tatuaż Skorpiona, Gruba Skóra, Z Innej Gliny, Mocna Głowa, Oburęczność, Dowódca,
@@ -554,7 +560,7 @@ zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, kt�
 - [ ] Ustawienie „System nakłada sam”: ten sam atak i okrzyk nakładają stan bez klikania, a przycisk jest wyszarzony.
 - [ ] Mazari: wybór drogi (np. Baran) zamienia poziomy 1, 3, 5, 7 i 10 na zdolności drogi.
 - [ ] Drugi typ Maga (np. Biali Magowie): pytanie o zastąpienie, poziom zostaje.
-- [ ] Plemię (np. Beregowie): pytanie o umiejętności startowe, Pływanie/Handel/Perswazja na 1, premie widoczne
+- [ ] Plemię (np. Beregowie): bez pytania Pływanie, Handel i Perswazja na 1, cechy plemienne i Łza Svara na karcie, premie widoczne
       w oknie testu Sterowania i Perswazji (do zaznaczenia).
 - [ ] „Wybierz plemię”: okno z listą, ikona książki otwiera opis. Zmiana Beregów na Kharów: Pływanie i Handel wracają
       do 0, a premie Beregów znikają. Umiejętność rozwinięta wyżej zostaje.
@@ -596,8 +602,15 @@ zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, kt�
 - [ ] Nowa postać, imię: wpiszcie imię w pierwszym kroku kreatora. Tak samo nazywa się postać na liście i jej żeton.
 - [ ] Kreator, stan: zamknijcie okno, które pokazuje się po wyborze stanu. W podsumowaniu jest uwaga, a w kroku „Stan” przycisk
       „Dodaj to, co daje stan” otwiera to okno ponownie.
-- [ ] Kreator, przebieg: na zakładce Postać kliknijcie „Kreator postaci” i przejdźcie siedem kroków. Suma „Zostało”
+- [ ] Kreator, przebieg: na zakładce Postać kliknijcie „Kreator postaci” i przejdźcie osiem kroków. Suma „Zostało”
       zgadza się z Punktami Doświadczenia na zakładce Doświadczenie.
+- [ ] Kreator, plemię: wybierzcie Beregów, potem Kharów. Cechy Beregów i Łza Svara znikają, a pojawiają się cechy Kharów i Czekota.
+- [ ] Kreator, wybór: weźcie Luborian i zamknijcie okno z łukiem. W kroku „Plemię” jest przycisk „Dokończ wybór”, a w podsumowaniu
+      uwaga. Rzeczniak po wybraniu pochodzenia luborskiego wybiera też trofeum.
+- [ ] Kreator, zmiana stanu: weźcie Szlachtę z ekwipunkiem, potem Kmiecia. Szabla i sygnet znikają, a w kroku „Ekwipunek” wydane jest 0 G.
+- [ ] Kreator, ekwipunek: rzeczy od stanu i plemienia są za darmo. Dodajcie coś ponad limit stanu: suma jest czerwona,
+      a w podsumowaniu jest uwaga. Sakiewka się nie zmienia.
+- [ ] Zakładka Ekwipunek: wyłączcie przełącznik przy Sygnecie Rodowym. Splendor spada o 2.
 - [ ] Kreator, limity: dodajcie Cechy i Zdolności ponad limit. Przekroczona suma jest czerwona, a w podsumowaniu jest uwaga.
       Tworzenie da się mimo to zakończyć.
 - [ ] Kreator, zakończenie: niewydane PD trafiają do „Ręcznych poprawek”. „Wróć do tworzenia” w kreatorze (zakładka
@@ -607,14 +620,14 @@ zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, kt�
 Jeśli pojawił się czerwony komunikat albo coś się nie otwiera, naciśnijcie F12, wybierzcie zakładkę „Console”
 i zróbcie zrzut czerwonych linii.
 
-## Kreator postaci (wersja 0.7.0, sprawdzony automatem)
+## Kreator postaci
 
 Gracz sam zakłada postać: na liście aktorów klika „Stwórz postać” i od razu widzi kreator. Postać należy do niego. Gracz bez
 uprawnienia do tworzenia aktorów potrzebuje MG w grze. Dopóki gracz nie zakończy tworzenia, ten sam przycisk otwiera zaczętą
 postać. MG za każdym razem dostaje nową.
 
 Przycisk „Kreator postaci” jest na zakładkach Postać i Doświadczenie. Okno prowadzi przez plemię, stan, archetyp i typ,
-atuty oraz atrybuty i umiejętności. Z boku cały czas widać, skąd postać ma PD, na co je wydała i ile zostało. Cechy
+atuty, atrybuty i umiejętności oraz ekwipunek. Z boku cały czas widać, skąd postać ma PD, na co je wydała i ile zostało. Cechy
 i Zdolności mają osobne sumy i limity, a do tego jeden wspólny. Wybory od razu trafiają na kartę, więc okno można
 zamknąć i wrócić do niego później.
 

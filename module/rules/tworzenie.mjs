@@ -3,6 +3,8 @@
  * Zasady: https://talesofeleora.com/postac/ (200 PD, na Atuty najwyżej 50, atrybut najwyżej 3, 1 poziom typu).
  * Uwagi tylko ostrzegają, niczego nie blokują. Bez globali Foundry (używają tego testy w Node).
  */
+import { czekajaceWybory } from "./plemie.mjs";
+import { zakupy } from "./zakupy.mjs";
 
 /** Wartości początkowe ustawień świata i pól postaci. Wspólny limit jest z podręcznika, limity Cech i Zdolności własne. */
 export const TWORZENIE_DOMYSLNE = { pdStart: 200, limitCech: 50, limitZdolnosci: 50, limitAtutow: 50 };
@@ -46,6 +48,11 @@ export function uwagiTworzenia({ pd, limity, atrybuty, umiejetnosci, definicje, 
   for (const typ of ["plemie", "stan", "typ"]) if (!lista.some(i => i.type === typ)) uwagi.push({ klucz: "brak", typ });
   // Wybór wykorzystany zeruje `wyborPoziom` (postac/rozwoj.mjs).
   for (const i of lista) if (i.type === "stan" && i.system.wyborPoziom > 0) uwagi.push({ klucz: "wybor", nazwa: i.name, poziom: i.system.wyborPoziom });
+  for (const i of lista) {
+    if (i.type === "plemie") for (const w of czekajaceWybory(i, lista)) uwagi.push({ klucz: "wyborPlemienia", plemie: i.name, nazwa: w.nazwa });
+  }
+  const { suma: wydatki, limit: limitZakupow, przekroczony } = zakupy(lista);
+  if (przekroczony) uwagi.push({ klucz: "zakupy", suma: wydatki, limit: limitZakupow });
   if (pd.wartosc < 0) uwagi.push({ klucz: "pd", ile: -pd.wartosc });
   for (const { klucz, suma, limit, przekroczony } of sumyAtutow(pd.koszty, limity)) {
     if (przekroczony) uwagi.push({ klucz: "limit", grupa: klucz, suma, limit });

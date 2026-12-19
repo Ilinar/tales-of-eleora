@@ -115,7 +115,7 @@ szacunek z dokładnością do kilku pozycji.
 | Smolne Maski | 1 | Warianty: Lekka, Stalowa, Straszna, Niespecjalna, Żeglarza 0; Zdobna 1 (Splendor jako cel premii). Maska to przedmiot, ale efekty mają dziś tylko atuty, więc każda maska to osobny atut. |
 | Stado | 1 | Warianty: Czeredosz, Hyżar, Nastrok, Sfałkan 0; Widymar T; Turog 1 (Splendor); Rosoch i Zoriat 1 (test inną umiejętnością zamiast zwykłej). |
 | Tatuaż Mazari | 2 | 13 tatuaży: Baran, Motyl, Skorpion, Sokół, Żaba, Żmija 0; Czapla 1 (przebicie Pancerza równe Intelektowi); Rak, Żółw 1 (premia stała tylko pod działaniem maści); Tygrys 1 (pięści jak broń sieczna, własny próg Krwawienia); Wąż F; Ropucha, Salamandra 2 (efekt trucizny albo oliwy przy cudzym ataku). |
-| Trofeum | 2 | Efekty trofeów są w Księdze Bestii; trofea Luborian z `content/plemiona` to 0–2 (Ryś, Jeleń 1; Niedźwiedź 2). Wybór 3 noszonych to włączanie i wyłączanie atutów. |
+| Trofeum | 2 | Efekty trofeów są w Księdze Bestii; trofea Luborian z `content/przedmioty` to 0–2 (Ryś, Jeleń 1; Niedźwiedź 2). Wybór 3 noszonych to włączanie i wyłączanie atutów. |
 | Zaszczytne Blizny | 2 | Warianty: Straszne Cięcie, Śmiertelna Rana, Ślady Pazurów, Ślad po Stryczku, Złamany Nos, Ukąszenie Żmii, Czyste Cięcie 0; Pierwsza Blizna 1 (Inicjatywa jako cel premii); Pręgi po Batogu F; Krwawa Dziura i Spalona Skóra 2 (ignoruje pierwszy poziom stanu w każdej walce, system musi to pamiętać). |
 
 ### Cechy negatywne
@@ -474,7 +474,7 @@ Od tego, co daje najwięcej przy najmniejszej pracy:
 - Na liście zdolności magicznych na stronie jest jeden pusty nagłówek (przed Znawcą Zwierząt); nie liczę go.
 - Grupa „Zamach” w Sprawności Bojowej nie ma na stronie własnego nagłówka jak pozostałe reakcje, ale ma te same
   trzy usprawnienia; liczę ją jak resztę.
-- Trofeum odsyła do Księgi Bestii, której nie oceniałem; oceniłem tylko trofea Luborian z `content/plemiona`.
+- Trofeum odsyła do Księgi Bestii, której nie oceniałem; oceniłem tylko trofea Luborian z `content/przedmioty`.
 - Liczby zdolności z poziomów to mój szacunek: każdą zdolność przypisałem do poziomu, ale część opisów jest długa
   i przy dokładnym wdrażaniu poziom może się zmienić o jeden w górę albo w dół.
 - Nie sprawdzałem, czy rzut preparatem alchemicznym przechodzi dziś przez okno ataku; jeśli nie, atuty z premią

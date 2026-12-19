@@ -6,14 +6,25 @@
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_CECH } from "../config.mjs";
 import { kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, poziomyStartowe, grupaCechy } from "../rules/rozwoj.mjs";
 import { sumyAtutow, uwagiTworzenia, niewydanePd, dopiszNiewydane, MAX_ATRYBUT_TWORZENIA } from "../rules/tworzenie.mjs";
-import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy, opisUmiejetnosci, zapytajOPoczatekStanu, bezRzeczyStanu } from "../postac/rozwoj.mjs";
+import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy, opisUmiejetnosci, zapytajOPoczatekStanu, dokonczWyborPlemienia, bezRzeczyStanu } from "../postac/rozwoj.mjs";
+import { czekajaceWybory, znacznikPoczatku } from "../rules/plemie.mjs";
+import { zakupy, parsujCene, formatCeny } from "../rules/zakupy.mjs";
 
 const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api;
 const T = `systems/${SYSTEM_ID}/templates/kreator`;
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
 
-const KROKI = ["punkty", "plemie", "stan", "typ", "atuty", "atrybuty", "koniec"];
+const KROKI = ["punkty", "plemie", "stan", "typ", "atuty", "atrybuty", "ekwipunek", "koniec"];
+
+/** Grupy listy w kroku „Ekwipunek”: kompendium, typy przedmiotów i (broń) kategoria. */
+const GRUPY_EKWIPUNKU = {
+  lekka: { pack: "bron", typy: ["bron"], kategoria: "lekka" },
+  ciezka: { pack: "bron", typy: ["bron"], kategoria: "ciezka" },
+  dystansowa: { pack: "bron", typy: ["bron"], kategoria: "dystansowa" },
+  pancerze: { pack: "pancerze", typy: ["pancerz", "tarcza"] },
+  przedmioty: { pack: "przedmioty", typy: ["przedmiot"] }
+};
 
 /** Grupy kroku „Atuty” i rodzaj, z którym powstaje własny atut. */
 const GRUPY_ATUTOW = { cechy: "pozytywna", zdolnosci: "bojowa", negatywne: "negatywna" };
@@ -30,6 +41,8 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       opis: KreatorPostaci.#opis,
       wybierz: KreatorPostaci.#wybierz,
       poczatekStanu: KreatorPostaci.#poczatekStanu,
+      wyborPlemienia: KreatorPostaci.#wyborPlemienia,
+      dodajRzecz: KreatorPostaci.#dodajRzecz,
       dodajAtut: KreatorPostaci.#dodajAtut,
       wlasnyAtut: KreatorPostaci.#wlasnyAtut,
       usun: KreatorPostaci.#usun,
@@ -108,6 +121,7 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       case "typ": return this.#typy();
       case "atuty": return this.#atuty();
       case "atrybuty": return { atrybuty: this.#atrybuty() };
+      case "ekwipunek": return this.#ekwipunek();
       case "koniec": return this.#koniec();
       default: return {};
     }
@@ -142,15 +156,22 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     return {
       poczatek: typ, wybrany, zKosztem: typ === "stan", pustaLista: !lista.length,
       doWyboruZeStanu: typ === "stan" && this.isEditable && wybrany?.system.wyborPoziom > 0,
+      doWyboruZPlemienia: typ === "plemie" && this.isEditable && !!wybrany && czekajaceWybory(wybrany, this.document.items).length > 0,
+      odPlemienia: typ === "plemie" && wybrany
+        ? this.document.items.filter(i => znacznikPoczatku(i)?.zrodlo === wybrany.id).map(i => ({ id: i.id, nazwa: i.name, img: i.img, doZmiany: this.isEditable && !!znacznikPoczatku(i).wybor })) : [],
       lista: lista.filter(x => x.nazwa !== wybrany?.name).map(x => ({ ...x, daje: this.#coDaje(x.system) })),
       opisWybranego: wybrany ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(wybrany.system.opis, { relativeTo: wybrany }) : ""
     };
   }
 
-  /** Krótko, co daje plemię albo stan: umiejętności startowe, umiejętność do wyboru, limit zakupów. */
-  #coDaje({ umiejetnosci = [], wyborPoziom = 0, limitGryfow = 0 }) {
+  /** Krótko, co daje plemię albo stan: umiejętności startowe, przedmioty plemienia, rzeczy do wyboru, limit zakupów. */
+  #coDaje({ umiejetnosci = [], wyborPoziom = 0, limitGryfow = 0, ekwipunek = [], wybory = [], wyborEkwipunku = [], recepturyPoziom = 0, koszt }) {
+    const doWyboru = [...wybory, ...wyborEkwipunku.filter(w => !w.gdy)].map(w => w.nazwa).join(", ");
     return [
       opisUmiejetnosci(umiejetnosci),
+      koszt === undefined ? ekwipunek.join(", ") : "", // koszt ma tylko stan, a jego ekwipunek pokazuje osobne okno
+      recepturyPoziom ? F("EL.Kreator.daje.receptury", { poziom: recepturyPoziom }) : "",
+      doWyboru ? F("EL.Kreator.daje.doWyboru", { lista: doWyboru }) : "",
       wyborPoziom ? F("EL.Kreator.daje.wybor", { poziom: wyborPoziom }) : "",
       limitGryfow ? F("EL.Kreator.daje.zakupy", { gryfy: limitGryfow }) : ""
     ].filter(Boolean).join(" · ");
@@ -187,7 +208,8 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     const opisz = (system, reszta) => ({
       ...reszta, koszt: Math.abs(system.koszt ?? 0), wymagania: system.wymagania, rodzaj: L(RODZAJE_CECH[system.rodzaj] ?? RODZAJE_CECH.pozytywna)
     });
-    const posiadane = this.#posiadane("cecha").filter(i => i.system.rodzaj !== "akcja");
+    // Cechy od plemienia nic nie kosztują i są w kroku „Plemię”.
+    const posiadane = this.#posiadane("cecha").filter(i => i.system.rodzaj !== "akcja" && !znacznikPoczatku(i));
     const nazwy = new Set(posiadane.map(i => i.name));
     const wolne = lista.filter(x => x.system.rodzaj !== "akcja" && !nazwy.has(x.nazwa));
     const porownaj = (a, b) => a.nazwa.localeCompare(b.nazwa, "pl");
@@ -220,11 +242,32 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     });
   }
 
+  /** Rzeczy postaci z cenami, wydana suma z limitem stanu i lista rzeczy do dodania (tylko te, które mają cenę). */
+  async #ekwipunek() {
+    const listy = await this.#lista("ekwipunek", async () => Object.fromEntries(await Promise.all(
+      Object.entries(GRUPY_EKWIPUNKU).map(async ([klucz, { pack, typy, kategoria }]) => {
+        const lista = (await Promise.all(typy.map(t => listaWyboru(pack, t, ["cena", "kategoria"])))).flat();
+        return [klucz, lista.filter(x => parsujCene(x.system.cena) !== 0 && (!kategoria || x.system.kategoria === kategoria))
+          .map(x => ({ ...x, cena: x.system.cena })).sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"))];
+      }))));
+    const { suma, limit, przekroczony, pozycje } = zakupy(this.document.items);
+    return {
+      zakupyPostaci: {
+        suma: formatCeny(suma), limit: limit ? formatCeny(limit) : "", przekroczony,
+        pozycje: pozycje.map(p => ({ ...p, koszt: formatCeny(p.koszt) })).sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"))
+      },
+      pustaLista: !Object.values(listy).some(l => l.length),
+      grupyEkwipunku: Object.entries(listy).filter(([, l]) => l.length).map(([klucz, lista]) => ({ klucz, nazwa: L(`EL.Kreator.ekwipunek.${klucz}`), lista }))
+    };
+  }
+
   #koniec() {
     const s = this.document.system;
     const opisy = {
       brak: u => L(`EL.Kreator.uwaga.brak.${u.typ}`),
       wybor: u => F("EL.Kreator.uwaga.wybor", u),
+      wyborPlemienia: u => F("EL.Kreator.uwaga.wyborPlemienia", u),
+      zakupy: u => F("EL.Kreator.uwaga.zakupy", { suma: formatCeny(u.suma), limit: formatCeny(u.limit) }),
       pd: u => F("EL.Kreator.uwaga.pd", u),
       limit: u => F("EL.Kreator.uwaga.limit", { ...u, grupa: L(`EL.Kreator.suma.${u.grupa}`) }),
       atrybut: u => F("EL.Kreator.uwaga.atrybut", { ...u, nazwa: L(ATRYBUTY[u.atrybut].etykieta) }),
@@ -233,15 +276,13 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       typ: u => F("EL.Kreator.uwaga.typ", u)
     };
     const niewydane = niewydanePd(s.pd);
-    const gryfy = this.#posiadane("stan")[0]?.system.limitGryfow;
     return {
       zakonczone: s.tworzenie.zakonczone,
       uwagi: uwagiTworzenia({
         pd: s.pd, limity: s.tworzenie, atrybuty: s.atrybuty, umiejetnosci: s.umiejetnosci, definicje: UMIEJETNOSCI, przedmioty: this.document.items
       }).map(u => opisy[u.klucz](u)),
       niewydane, przepadaja: this.#przepadajaPd,
-      niewydaneOpis: F("EL.Kreator.niewydane", { ile: niewydane }),
-      zakupy: gryfy ? F("EL.Kreator.zakupy", { gryfy }) : ""
+      niewydaneOpis: F("EL.Kreator.niewydane", { ile: niewydane })
     };
   }
 
@@ -308,7 +349,7 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     return this.#poKolei(async () => {
       const item = await fromUuid(el.dataset.uuid);
       if (!item || this.#posiadane(item.type).some(i => i.name === item.name && i.system.archetyp === item.system.archetyp)) return;
-      await dodajZListy(this.document, el.dataset.uuid, { eleoraKreator: true });
+      await dodajZListy(this.document, el.dataset.uuid);
     });
   }
 
@@ -317,6 +358,24 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     const stan = this.#posiadane("stan")[0];
     if (!this.isEditable || !stan) return;
     return zapytajOPoczatekStanu(this.document, stan, bezRzeczyStanu(this.document, [stan]));
+  }
+
+  /** Jeszcze raz pytania o to, co gracz wybiera w plemieniu. */
+  static #wyborPlemienia() {
+    const plemie = this.#posiadane("plemie")[0];
+    if (this.isEditable && plemie) return dokonczWyborPlemienia(this.document, plemie);
+  }
+
+  /** Rzecz z listy. Następna sztuka kupionego przedmiotu zwiększa ilość; rzecz od stanu albo plemienia zostaje osobno. */
+  static #dodajRzecz(ev, el) {
+    return this.#poKolei(async () => {
+      const item = await fromUuid(el.dataset.uuid);
+      if (!item) return;
+      const ten = item.type === "przedmiot"
+        && this.document.items.find(i => i.type === "przedmiot" && i.name === item.name && i.system.cena === item.system.cena && !znacznikPoczatku(i));
+      if (ten) await ten.update({ "system.ilosc": ten.system.ilosc + 1 });
+      else await this.document.createEmbeddedDocuments("Item", [game.items.fromCompendium(item)]);
+    });
   }
 
   /** Atut z listy; drugi klik w ten sam atut niczego nie dodaje. */

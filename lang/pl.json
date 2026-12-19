@@ -577,7 +577,11 @@
       "podreczny": "Przedmioty podręczne",
       "schowek": "Schowek (bez ciężaru)",
       "ubior": "Ubiór",
-      "ozdoba": "Ozdoby"
+      "ozdoba": "Ozdoby",
+      "noszony": "Noszony",
+      "noszonyOpis": "Zdjęty przedmiot nie daje Splendoru ani efektów. W schowku też nie działa.",
+      "stale": "Działa zawsze",
+      "staleOpis": "Zaznacz przy przedmiocie, którego się nie zdejmuje, np. przy trofeum z narodzin Luborianina."
     },
     "Cecha": {
       "rodzaj": "Rodzaj",
@@ -719,8 +723,6 @@
     },
     "Rozwoj": {
       "zastapic": "Postać ma już: {stare}. Zastąpić to przez „{nowe}”?",
-      "umiejetnosciPlemienia": "Ustawić umiejętności startowe plemienia? {lista} (niższe zostaną podniesione, wyższe zostają).",
-      "premiePlemienia": "Premie plemienia (np. do Sterowania statkiem) trafią do umiejętności jako nazwane premie do zaznaczenia w oknie testu.",
       "ekwipunekStanu": "Dodaj startowy ekwipunek stanu ({lista}) i ustaw sakiewkę na {gryfy} G i {grosze} g",
       "brakEkwipunku": "Nie znaleziono w kompendiach: {lista}. Dodaj ręcznie.",
       "brakArchetypu": "Nie znaleziono archetypu „{nazwa}” w kompendium. Dodaj go znakiem „+” przy napisie „brak archetypu” na zakładce Archetyp.",
@@ -736,14 +738,23 @@
       "wybierzUmiejetnosc": "Wybierz umiejętność, którą stan daje na poziomie {poziom}:",
       "wyborPoziom": "Poziom umiejętności do wyboru",
       "wyborOpis": "Gracz wybiera jedną umiejętność na tym poziomie z zaznaczonych poniżej. Gdy nic nie zaznaczysz, może wybrać dowolną. Poziom 0 oznacza, że stan nie daje wyboru.",
-      "usunPoczatek": "Znikną też umiejętności startowe i premie, które postać stąd dostała. Umiejętności rozwinięte wyżej zostaną.",
+      "usunPoczatek": {
+        "plemie": "Znikną też cechy plemienne, umiejętności startowe i premie, a w trakcie tworzenia postaci także przedmioty i receptury od plemienia. Umiejętności rozwinięte wyżej zostaną.",
+        "stan": "Znikną też umiejętności startowe, a w trakcie tworzenia postaci także ekwipunek i sakiewka od stanu. Umiejętności rozwinięte wyżej zostaną."
+      },
       "brakArchetypow": "brak (zakładka Archetyp)",
       "jezyki": "Języki",
       "umiejetnosciStartowe": "Umiejętności startowe",
       "premie": "Premie do testów",
       "premieWskazowka": "Nazwane premie trafiają do umiejętności i zaznacza się je w oknie testu, gdy pasują do sytuacji.",
       "gryfy": "Gryfy na start", "grosze": "Grosze na start", "limitGryfow": "Limit wydatków przy tworzeniu (Gryfy)",
-      "ekwipunekStartowy": "Ekwipunek startowy (nazwy z kompendiów)"
+      "ekwipunekStartowy": "Ekwipunek startowy (nazwy z kompendiów)",
+      "cechyPlemienne": "Cechy plemienne",
+      "cechyWskazowka": "Postać dostaje każdą z tych cech za darmo razem z plemieniem.",
+      "cechyDoWyboru": "Cechy do wyboru",
+      "przedmiotDoWyboru": "Przedmiot do wyboru ({nazwa})",
+      "recepturyPoziom": "Poziom znanych receptur",
+      "recepturyPoziomOpis": "Postać dostaje wszystkie receptury z kompendium na tym poziomie. Wpisz 0, jeśli plemię nie daje receptur."
     },
     "NowaPostac": {
       "przycisk": "Stwórz postać",
@@ -762,15 +773,17 @@
         "typ": "Archetyp i Typ",
         "atuty": "Atuty",
         "atrybuty": "Atrybuty i umiejętności",
+        "ekwipunek": "Ekwipunek",
         "koniec": "Podsumowanie"
       },
       "opis": {
         "punkty": "Wpisz imię postaci. Potem sprawdź, ile PD ma postać na start i ile z nich może wydać na atuty. Jeśli chcesz coś zmienić, uzgodnij to z MG.",
-        "plemie": "Wybierz plemię. Kliknij nazwę, żeby przeczytać opis. Postać od razu dostanie umiejętności startowe i premie plemienia.",
+        "plemie": "Wybierz plemię. Kliknij nazwę, żeby przeczytać opis. Postać od razu dostanie umiejętności, premie, cechy i przedmioty plemienia.",
         "stan": "Wybierz stan. Wyższy stan kosztuje PD, ale daje inne umiejętności i lepszy ekwipunek na start.",
         "typ": "Wybierz archetyp, a w nim typ. Pierwszy archetyp jest za darmo, drugi kosztuje 50 PD, a każdy następny o 50 PD więcej.",
         "atuty": "Wybierz Cechy i Zdolności. Cechy negatywne dają dodatkowe PD, łącznie najwyżej 50.",
         "atrybuty": "Rozdaj pozostałe PD. Przy tworzeniu postaci atrybut może mieć najwyżej poziom 3, a umiejętność najwyżej dwa razy wyższy poziom niż jej atrybut. Żeby podnieść atrybut, najpierw podnieś jedną z jego umiejętności do najwyższego możliwego poziomu. Woli to nie dotyczy, bo nie ma umiejętności.",
+        "ekwipunek": "Dodaj to, co postać kupuje na start. Stan określa, ile może wydać. Sakiewka to osobne pieniądze, więc zakupy jej nie zmniejszają.",
         "koniec": "Sprawdź uwagi i zakończ tworzenie postaci."
       },
       "limitCech": "Limit PD na Cechy",
@@ -805,7 +818,24 @@
       "wymaga": "Wymaga",
       "daje": {
         "wybor": "jedna umiejętność do wyboru na poziomie {poziom}",
-        "zakupy": "zakupy do {gryfy} Złotych Gryfów"
+        "zakupy": "zakupy do {gryfy} Złotych Gryfów",
+        "receptury": "wszystkie receptury {poziom} poziomu",
+        "doWyboru": "do wyboru: {lista}"
+      },
+      "dokonczWybor": "Dokończ wybór",
+      "odPlemienia": "Od plemienia",
+      "usunWybor": "Usuń, żeby wybrać coś innego",
+      "wydano": "Wydano {suma}",
+      "wydanoZ": "Wydano {suma} z {limit}",
+      "zaDarmo": "za darmo",
+      "bezCeny": "bez ceny",
+      "cenaNieczytelna": "nie rozumiem ceny „{cena}”, wpisz np. 1 G 50 g",
+      "ekwipunek": {
+        "lekka": "Broń lekka",
+        "ciezka": "Broń ciężka",
+        "dystansowa": "Broń dystansowa",
+        "pancerze": "Pancerze i tarcze",
+        "przedmioty": "Przedmioty"
       },
       "poczatekStanu": "Dodaj to, co daje stan",
       "wlasnyAtut": "Dodaj własny atut, którego nie ma na liście",
@@ -828,6 +858,8 @@
           "typ": "Postać nie ma typu."
         },
         "wybor": "{nazwa}: nie wybrano umiejętności na poziomie {poziom}. W kroku „Stan” kliknij „Dodaj to, co daje stan”.",
+        "wyborPlemienia": "{plemie}: do wyboru zostało „{nazwa}”. W kroku „Plemię” kliknij „Dokończ wybór”.",
+        "zakupy": "Ekwipunek kosztuje {suma}, a stan pozwala wydać {limit}.",
         "pd": "Brakuje {ile} PD: postać wydała więcej, niż ma.",
         "limit": "{grupa}: wydane {suma} PD, a limit to {limit} PD.",
         "atrybut": "{nazwa}: poziom {poziom}. Przy tworzeniu postaci atrybut może mieć najwyżej poziom {limit}.",
@@ -836,7 +868,6 @@
         "typ": "{nazwa}: poziom {poziom}. Przy tworzeniu postaci typ może mieć najwyżej poziom {limit}."
       },
       "zostaje": "Do zrobienia na karcie",
-      "zakupy": "Ekwipunek: przy tworzeniu postaci możesz wydać na zakupy do {gryfy} Złotych Gryfów.",
       "zaklecia": "Zaklęcia, receptury i okrzyki: przeciągnij je z kompendiów na kartę albo dodaj własne.",
       "rysopis": "Opis postaci i portret, jeśli jeszcze go nie ma.",
       "niewydane": "Niewydane PD ({ile}) przepadają. Trafią do „Ręcznych poprawek” na zakładce Doświadczenie.",

@@ -1,0 +1,10 @@
+<div class="eleora-wybor z-opisami">
+  {{#if opis}}<div class="wstep">{{{opis}}}</div>{{/if}}
+  {{#each opcje}}
+  <label>
+    <input type="radio" name="wybor" value="{{nazwa}}" {{#if @first}}checked{{/if}}>
+    {{#if img}}<img src="{{img}}" alt="">{{/if}}
+    <div class="nazwa"><strong>{{nazwa}}</strong>{{{opis}}}</div>
+  </label>
+  {{/each}}
+</div>

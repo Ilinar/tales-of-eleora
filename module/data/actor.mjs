@@ -4,7 +4,7 @@
  */
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
-import { efektyAtutow } from "../rules/atuty.mjs";
+import { efektyAtutow, dzialaPrzedmiot } from "../rules/atuty.mjs";
 import { kosztPostaci, MNOZNIK_TYPU } from "../rules/rozwoj.mjs";
 import { TWORZENIE_DOMYSLNE } from "../rules/tworzenie.mjs";
 import { migrujCelowanie } from "../rules/celowanie.mjs";
@@ -139,10 +139,11 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       else if (i.type === "bron") ciezar += s.ciezar;
       else if (i.type === "przedmiot") {
         if (s.miejsce !== "schowek") ciezar += s.ciezar * Math.max(1, s.ilosc);
-        if (s.miejsce === "ubior" || s.miejsce === "ozdoba") splendor += s.splendor;
+        if ((s.miejsce === "ubior" || s.miejsce === "ozdoba") && dzialaPrzedmiot(s)) splendor += s.splendor;
+        if (s.efekty.length && dzialaPrzedmiot(s)) zEfektami.push({ name: i.name, system: { efekty: s.efekty } });
       }
     }
-    // Efekty atutów, zdolności, plemienia i efekty czasowe zostają w danych (wyliczone), korzystają z nich testy, atak i obrona.
+    // Efekty atutów, zdolności, plemienia, noszonych przedmiotów i efekty czasowe zostają w danych (wyliczone), korzystają z nich testy, atak i obrona.
     // Czytamy je z przedmiotów na aktorze, nie z kompendium.
     this.atuty = efektyAtutow(zEfektami);
     this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty });

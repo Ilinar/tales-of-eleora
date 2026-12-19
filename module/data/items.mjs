@@ -102,7 +102,10 @@ export class PrzedmiotData extends foundry.abstract.TypeDataModel {
       ...ekwipunek(),
       miejsce: tekst("podreczny"),              // podreczny | schowek | ubior | ozdoba
       ilosc: liczba(1, { min: 0 }),
-      splendor: liczba(0)
+      splendor: liczba(0),
+      efekty: efekty(),                         // działają, gdy przedmiot jest noszony (rules/atuty.mjs, dzialaPrzedmiot)
+      aktywna: new f.BooleanField({ initial: true }),  // noszony
+      stale: new f.BooleanField({ initial: false })    // działa zawsze, bez przełącznika (trofeum z narodzin)
     };
   }
 }
@@ -236,9 +239,14 @@ export class TypData extends foundry.abstract.TypeDataModel {
 /** Umiejętności, z którymi postać zaczyna grę (darmowe w PD). */
 const umiejetnosciStartowe = () => new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), poziom: liczba(1, { min: 0 }) }));
 
+/** Cecha plemienna: nazwa i opis (HTML). */
+const cechaPlemienia = () => new f.SchemaField({ nazwa: tekst(), opis: tekst() });
+
 /**
- * Plemię: języki, umiejętności startowe i premie do zaznaczenia w oknie testu. Cechy plemienne są w opisie,
- * a ich działanie w `efekty`.
+ * Plemię: języki, umiejętności startowe, premie do zaznaczenia w oknie testu i stałe premie (`efekty`).
+ * `cechy` i wybrana opcja z każdego wpisu `wybory` trafiają na postać jako cechy plemienne, `ekwipunek` i wybrana
+ * opcja z `wyborEkwipunku` jako przedmioty z kompendiów (po nazwie). `gdy`: cecha, którą trzeba najpierw wybrać.
+ * `recepturyPoziom` > 0: postać zna wszystkie receptury tego poziomu.
  */
 export class PlemieData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
@@ -246,7 +254,14 @@ export class PlemieData extends foundry.abstract.TypeDataModel {
       opis: html(), jezyki: tekst(),
       umiejetnosci: umiejetnosciStartowe(),
       premie: new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), nazwa: tekst(), wartosc: liczba(1) })),
-      efekty: efekty()
+      efekty: efekty(),
+      cechy: new f.ArrayField(cechaPlemienia()),
+      wybory: new f.ArrayField(new f.SchemaField({ nazwa: tekst(), opis: tekst(), opcje: new f.ArrayField(cechaPlemienia()) })),
+      ekwipunek: new f.ArrayField(new f.StringField({ required: true, blank: true, initial: "" })),
+      wyborEkwipunku: new f.ArrayField(new f.SchemaField({
+        nazwa: tekst(), gdy: tekst(), opcje: new f.ArrayField(new f.StringField({ required: true, blank: false }))
+      })),
+      recepturyPoziom: liczba(0, { min: 0 })
     };
   }
 }

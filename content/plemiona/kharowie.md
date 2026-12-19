@@ -16,6 +16,7 @@ premie:
   - umiejetnosc: blef
     nazwa: "Zbójecka Gęba: napad albo ucieczka"
     wartosc: 2
+ekwipunek: ["Czekota"]
 ---
 Kharowie to plemię zamieszkujące góry na południowym krańcu Panleorii. Ziemie Kharów na zachodzie graniczą z Zębami, a od wschodu ze Spalonym Morzem. Kraj Kharów został przyłączony do Panleorii jako ostatni, na mocy hołdu lennego złożonego Casmirowi przez księcia Kharu – Dratwę XVI Uległego. Dlatego Kharowie ze wszystkich plemion Panleorii najmocniej czują swoją odrębność, a ich język najbardziej różni się od języków pozostałych panleorskich plemion.
 
@@ -31,10 +32,18 @@ Symbolem Kharów jest kruk na szarym tle. Kharowie w większości mają czarne, 
 
 - **Kharska Gwara** – Kharowie rozpoczynają grę z umiejętnością mówienia po Panorsku i w dialekcie Kharów.
 
-- **Obozowisko** – Zaczynasz grę z umiejętnością Atletyka na 1 poziomie. Otrzymujesz premię 1 kostki do testów w trudnych warunkach noclegowych oraz do testów Percepcji w czasie obozowania.
+## Cecha – Obozowisko
 
-- **Zbójecka Gęba** – Zaczynasz grę z umiejętnościami Zastraszanie i Blef na 1 poziomie. Otrzymujesz premię 2 kostek do testów Zastraszania i Blefu podczas napadów i ucieczek.
+Zaczynasz grę z umiejętnością Atletyka na 1 poziomie. Otrzymujesz premię 1 kostki do testów w trudnych warunkach noclegowych oraz do testów Percepcji w czasie obozowania.
 
-- **Tołhaj** – Aby stać się dorosłym, Khar musi pójść na tołhaj – a więc sprawdzić się w boju, a przede wszystkim w czasie wszelkiego rodzaju napadów i zasadzek. Możesz używać umiejętności bojowej (Broń ciężka, Broń lekka, Walka wręcz lub Alchemia), aby wykonać okno Kradzieży.
+## Cecha – Zbójecka Gęba
 
-- **Napad** – Wiesz, kiedy wejść do Walki i kiedy z niej wyjść. Pierwsza akcja Ruchu w każdej walce nie zużywa akcji. Raz na walkę możesz aktywować tę zdolność ponownie (znów możesz wykonać darmową akcję Ruchu), gdy po twoim ataku przeciwnik straci przytomność.
+Zaczynasz grę z umiejętnościami Zastraszanie i Blef na 1 poziomie. Otrzymujesz premię 2 kostek do testów Zastraszania i Blefu podczas napadów i ucieczek.
+
+## Cecha – Tołhaj
+
+Aby stać się dorosłym, Khar musi pójść na tołhaj – a więc sprawdzić się w boju, a przede wszystkim w czasie wszelkiego rodzaju napadów i zasadzek. Możesz używać umiejętności bojowej (Broń ciężka, Broń lekka, Walka wręcz lub Alchemia), aby wykonać okno Kradzieży.
+
+## Cecha – Napad
+
+Wiesz, kiedy wejść do Walki i kiedy z niej wyjść. Pierwsza akcja Ruchu w każdej walce nie zużywa akcji. Raz na walkę możesz aktywować tę zdolność ponownie (znów możesz wykonać darmową akcję Ruchu), gdy po twoim ataku przeciwnik straci przytomność.

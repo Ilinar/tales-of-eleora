@@ -27,10 +27,18 @@ Symbolem Panorii jest biały orzeł na niebieskim tle, symbolizującym błękit 
 
 - **Wysoki Panorski** – Każdy Panorianin zaczyna grę z umiejętnością mówienia po Panorsku i w Wysokim Panorskim.
 
-- **Pańskie Konie** – Zaczynasz grę z umiejętnością Sterowanie na 1 poziomie. Otrzymujesz premię 1 kostki do testów prowadzenia koni i zaprzęgu.
+## Cecha – Pańskie Konie
 
-- **Panorskie Zwyczaje** – Idea Panów i szlachty, a wraz z nią cały wzorzec zachowania elit Panleorii, wywodzi się z panorskiej kultury i typowo panorskich zwyczajów. Zaczynasz grę z umiejętnościami Perswazja i Etykieta na 1 poziomie. Otrzymujesz premię 1 kostki do testów Blefu i Perswazji, gdy porozumiewasz się Wysokim Panorskim.
+Zaczynasz grę z umiejętnością Sterowanie na 1 poziomie. Otrzymujesz premię 1 kostki do testów prowadzenia koni i zaprzęgu.
 
-- **Trochę boli, ale dam radę…** – Raz na okno w czasie Odpoczynku możesz wykonać Trening bądź Prace. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
+## Cecha – Panorskie Zwyczaje
 
-- **Krwią i Blizną** – Panorianie walczą do końca, a z każdą raną ich determinacja rośnie – za każde stracone 4 punkty życia otrzymujesz premię jednej kości do testów Ataku i Obrony.
+Idea Panów i szlachty, a wraz z nią cały wzorzec zachowania elit Panleorii, wywodzi się z panorskiej kultury i typowo panorskich zwyczajów. Zaczynasz grę z umiejętnościami Perswazja i Etykieta na 1 poziomie. Otrzymujesz premię 1 kostki do testów Blefu i Perswazji, gdy porozumiewasz się Wysokim Panorskim.
+
+## Cecha – Trochę boli, ale dam radę…
+
+Raz na okno w czasie Odpoczynku możesz wykonać Trening bądź Prace. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
+
+## Cecha – Krwią i Blizną
+
+Panorianie walczą do końca, a z każdą raną ich determinacja rośnie – za każde stracone 4 punkty życia otrzymujesz premię jednej kości do testów Ataku i Obrony.

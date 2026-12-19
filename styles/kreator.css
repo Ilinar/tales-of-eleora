@@ -42,3 +42,4 @@
 .eleora.kreator-postaci .kreator-stopka { display: flex; gap: 0.5rem; border-top: 1px solid var(--el-ramka); padding-top: 0.4rem; }
 .eleora.kreator-postaci .kreator-stopka .odstep { flex: 1; }
 .eleora.arkusz-postaci .otworz-kreator { width: auto; line-height: 1.6; padding: 0 0.6rem; margin-bottom: 0.4rem; }
+.eleora.kreator-postaci .zakupy { font-weight: bold; font-size: 1.15em; }

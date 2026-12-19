@@ -16,6 +16,7 @@ premie:
   - umiejetnosc: blef
     nazwa: "Portowe życie: rozmowa z nieznajomym"
     wartosc: 1
+ekwipunek: ["Łza Svara"]
 ---
 Beregowie to plemię zamieszkujące wybrzeże Bladego Morza, okalającego Panleorię od północy. Ich ziemie graniczą od południa z Luborem, Panorią i Mazarem. Jako lud morza Beregowie są najlepszymi żeglarzami i pływakami w Panleorii.
 
@@ -31,15 +32,25 @@ Symbolem Beregów jest dorsz na granatowym tle.
 
 - **Mowa Wybrzeża** – Beregowie rozpoczynają grę z umiejętnością mówienia po Panorsku i w dialekcie Beregu.
 
-- **Dzieci Morza** – Zaczynasz grę z umiejętnością Pływanie na 1 poziomie. Otrzymujesz premię 1 kostki do testów Sterowania statkiem.
+## Cecha – Dzieci Morza
 
-- **Portowe życie** – Zaczynasz grę z umiejętnościami Handel i Perswazja na 1 poziomie. Otrzymujesz premię 1 kostki do testów Perswazji i Blefu, gdy rozmawiasz z nieznajomymi.
+Zaczynasz grę z umiejętnością Pływanie na 1 poziomie. Otrzymujesz premię 1 kostki do testów Sterowania statkiem.
 
-- **Krąg Walki** – Gdy wykonujesz okno Pracy, możesz w jego ramach wykonać też Plotkowanie. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
+## Cecha – Portowe życie
 
-- **Gniew Morza** – Rozgniewani wpadają w niepowstrzymany szał bojowy. Beregowie mogą użyć reakcji Gniew Morza.
+Zaczynasz grę z umiejętnościami Handel i Perswazja na 1 poziomie. Otrzymujesz premię 1 kostki do testów Perswazji i Blefu, gdy rozmawiasz z nieznajomymi.
 
-- **Łzy Svara** – Posiadane Bursztyny dają Beregom dużo pewności siebie. Za każdy posiadany bursztyn Bereg rozpoczyna przygodę z jedną kością Heroizmu. Zaczynasz grę z jedną Łzą Svara, następnie podczas gry możesz dokupić kolejne za 5 Gryfów każda. Łzy Svara odnawiają się co drugą akcję Odpoczynku.
+## Cecha – Krąg Walki
+
+Gdy wykonujesz okno Pracy, możesz w jego ramach wykonać też Plotkowanie. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
+
+## Cecha – Gniew Morza
+
+Rozgniewani wpadają w niepowstrzymany szał bojowy. Beregowie mogą użyć reakcji Gniew Morza.
 
 > **Gniew Morza** (reakcja)
 > W pierwszej turze każdej walki możesz zdecydować się użyć tej reakcji – jeśli jej użyjesz, wpadasz w Szał. Pod wpływem Gniewu Morza postać nie musi wykonywać akcji ataku, bądź ruchu na początku swojej tury, jednak jeśli przez całą rundę nie wykona akcji ataku, Gniew Morza się kończy.
+
+## Cecha – Łzy Svara
+
+Posiadane Bursztyny dają Beregom dużo pewności siebie. Za każdy posiadany bursztyn Bereg rozpoczyna przygodę z jedną kością Heroizmu. Zaczynasz grę z jedną Łzą Svara, następnie podczas gry możesz dokupić kolejne za 5 Gryfów każda. Łzy Svara odnawiają się co drugą akcję Odpoczynku.
