@@ -738,6 +738,13 @@
       "gryfy": "Gryfy na start", "grosze": "Grosze na start", "limitGryfow": "Limit wydatków przy tworzeniu (Gryfy)",
       "ekwipunekStartowy": "Ekwipunek startowy (nazwy z kompendiów)"
     },
+    "NowaPostac": {
+      "przycisk": "Stwórz postać",
+      "nazwa": "Nowa postać",
+      "nazwaGracza": "Nowa postać ({gracz})",
+      "brakMG": "Nie możesz teraz stworzyć postaci, bo w grze nie ma MG. Spróbuj, gdy MG się zaloguje.",
+      "blad": "Nie udało się stworzyć postaci. Spróbuj jeszcze raz."
+    },
     "Kreator": {
       "tytul": "Kreator postaci: {nazwa}",
       "otworz": "Kreator postaci",

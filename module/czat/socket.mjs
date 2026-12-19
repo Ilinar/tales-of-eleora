@@ -7,15 +7,16 @@ import { SYSTEM_ID } from "../config.mjs";
 const KANAL = `system.${SYSTEM_ID}`;
 const handlery = {};
 
+/** Obsługa prośby: `fn(dane, nadawca)`, gdzie `nadawca` to id użytkownika, które podaje serwer Foundry. */
 export function zarejestruj(nazwa, fn) {
   handlery[nazwa] = fn;
 }
 
 export function inicjujSocket() {
-  game.socket.on(KANAL, async ({ nazwa, dane }) => {
+  game.socket.on(KANAL, async ({ nazwa, dane }, nadawca) => {
     if (!game.user.isActiveGM) return;
     try {
-      await handlery[nazwa]?.(dane);
+      await handlery[nazwa]?.(dane, nadawca);
     } catch (err) {
       console.error(`${SYSTEM_ID} | błąd prośby „${nazwa}”`, err);
     }
@@ -29,7 +30,7 @@ export function inicjujSocket() {
  * @param {boolean} lokalnie  czy bieżący użytkownik ma uprawnienia
  */
 export async function wykonaj(nazwa, dane, lokalnie) {
-  if (lokalnie) return handlery[nazwa](dane);
+  if (lokalnie) return handlery[nazwa](dane, game.user.id);
   if (!game.users.activeGM) {
     ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakMG"));
     return;

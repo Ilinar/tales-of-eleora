@@ -28,6 +28,13 @@ export class EleoraActor extends Actor {
     if (Object.keys(zmiany).length) this.updateSource(zmiany);
   }
 
+  /** Żeton nazywa się tak jak postać, dopóki ktoś nie nada mu innej nazwy (portret tak samo przenosi Foundry). */
+  async _preUpdate(zmiany, opcje, user) {
+    if ((await super._preUpdate(zmiany, opcje, user)) === false) return false;
+    if (this.type === "postac" && zmiany.name && this.prototypeToken.name === this.name
+      && !foundry.utils.hasProperty(zmiany, "prototypeToken.name")) foundry.utils.setProperty(zmiany, "prototypeToken.name", zmiany.name);
+  }
+
   /** PD na start i limity atutów z ustawień świata. Wartości podane w danych (import, kopia postaci) zostają. */
   #ustawTworzenie(data) {
     const zmiany = {};
