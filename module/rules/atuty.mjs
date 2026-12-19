@@ -4,7 +4,7 @@
  * Te same efekty mogą mieć zdolność z archetypu albo typu (Item „zdolnosc”) i plemię; funkcje nie rozróżniają źródeł.
  *
  * Efekt: { rodzaj, cel, wartosc, naPoziom, typ, zawsze, nazwa, opis, atrybut, atak }
- * (rodzaje w config.EFEKTY_ATUTOW, sprawdzanie plików treści w tools/build-packs.mjs → sprawdzEfekty).
+ * (rodzaje w config.EFEKTY_ATUTOW, sprawdzanie plików treści w tools/pola.mjs → sprawdzEfekty).
  */
 const n = v => Number(v) || 0;
 

@@ -1,0 +1,203 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { POLA, dokument, rozbierz } from "../tools/pola.mjs";
+import { oczyscHtml } from "../tools/html.mjs";
+import { importuj, przedmiotNaPlik, nazwaPliku, doPorownania, POLA_ZAWSZE } from "../tools/import-tresci.mjs";
+import { daneEksportu } from "../module/rules/eksport.mjs";
+
+const TRESC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "content");
+
+const efekt = e => ({ rodzaj: "pula", cel: "atak", wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "", atrybut: "", atak: "", ...e });
+const czasowy = c => ({ nazwa: "", tury: 1, efekty: [], stany: [], ...c });
+const okrzyk = (name, system = {}) => ({
+  name, type: "okrzyk", img: "icons/svg/item-bag.svg",
+  system: { opis: "<p>Opis.</p>", atrybut: "charyzma", umiejetnosc: "blef", wymagane: 3, auto: 0, przeciw: "", czasowy: czasowy(), ...system }
+});
+
+/** Pusty katalog treści na czas testu. */
+function katalog(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "eleora-import-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+const czytaj = (dir, sciezka) => dokument(sciezka, rozbierz(fs.readFileSync(path.join(dir, sciezka), "utf8")));
+const eksport = (...wpisy) => daneEksportu(wpisy);
+
+test("cała treść projektu: plik → wpis → plik daje te same dane", () => {
+  let ile = 0;
+  for (const w of fs.readdirSync(TRESC, { recursive: true }).filter(w => w.endsWith(".md"))) {
+    const sciezka = w.replace(/\\/g, "/");
+    const d = dokument(sciezka, rozbierz(fs.readFileSync(path.join(TRESC, w), "utf8")));
+    if (d.pages) continue; // strony zasad to nie przedmioty
+    const p = przedmiotNaPlik(daneEksportu([d]).wpisy[0]);
+    const po = dokument(sciezka, rozbierz(p.tresc));
+    assert.deepEqual(doPorownania(po), doPorownania(d), sciezka);
+    assert.deepEqual(p.ostrzezenia.filter(o => !/z chwili zapisu|z karty postaci/.test(o)), [], sciezka);
+    if (d.type !== "typ") assert.equal(p.folder, path.posix.dirname(sciezka), sciezka);
+    ile++;
+  }
+  assert.ok(ile > 300);
+});
+
+test("POLA_ZAWSZE zgadza się z wartościami domyślnymi modeli danych", async () => {
+  class Pole { constructor(a = {}) { this.o = a; } }
+  class Schemat { constructor(pola) { this.pola = pola; } }
+  class Lista { constructor(_, o = {}) { this.o = o; } }
+  globalThis.foundry = {
+    abstract: { TypeDataModel: class {} },
+    data: { fields: { NumberField: Pole, StringField: Pole, HTMLField: Pole, BooleanField: Pole, SchemaField: Schemat, ArrayField: Lista } }
+  };
+  const m = await import("../module/data/items.mjs");
+  const modele = {
+    bron: m.BronData, pancerz: m.PancerzData, tarcza: m.TarczaData, przedmiot: m.PrzedmiotData, cecha: m.CechaData, archetyp: m.ArchetypData,
+    typ: m.TypData, plemie: m.PlemieData, stan: m.StanData, zaklecie: m.ZaklecieData, receptura: m.RecepturaData, okrzyk: m.OkrzykData, akcja: m.AkcjaData
+  };
+  for (const [typ, M] of Object.entries(modele)) {
+    const schemat = M.defineSchema();
+    const niepuste = Object.entries(POLA[typ]).filter(([k, def]) => schemat[def.pole ?? k]?.o?.initial).map(([k]) => k);
+    const zawsze = (POLA_ZAWSZE[typ] ?? []).filter(k => k !== "archetyp");
+    assert.deepEqual(zawsze.sort(), niepuste.sort(), typ);
+    assert.equal("czasowy" in POLA[typ], "czasowy" in schemat, `${typ}: czasowy`);
+  }
+});
+
+test("efekt czasowy ze stanami i efektami wraca bez zmian", t => {
+  const dir = katalog(t);
+  const c = czasowy({
+    nazwa: "Złamany duch: kara", tury: 0,
+    efekty: [efekt({ rodzaj: "statystyka", cel: "obrona", wartosc: -2, naPoziom: "charyzma" }), efekt({ rodzaj: "obrazenia", cel: "wrecz", typ: "obuchowe", zawsze: false }),
+      efekt({ rodzaj: "bron", cel: "obrazenia", atak: "dystans" }), efekt({ rodzaj: "zamiana", cel: "walkaWrecz", atrybut: "zrecznosc" })],
+    stany: [{ stan: "przerazenie", poziom: 1, tury: 3 }, { stan: "krwawienie", poziom: 2, tury: 5 }]
+  });
+  const r = importuj(eksport(okrzyk("Źdźbło Żaru", { czasowy: c, wymagane: 0, umiejetnosc: "" })), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  assert.deepEqual(r.zapisane, ["okrzyki/zdzblo-zaru.md"]);
+  const d = czytaj(dir, r.zapisane[0]);
+  assert.equal(d.name, "Źdźbło Żaru");
+  assert.deepEqual(d.system.czasowy, c);
+  assert.equal(d.system.wymagane, 0);
+  assert.equal(d.system.umiejetnosc, "");
+});
+
+test("pole czasowy w pliku: błędy po polsku", () => {
+  const plik = c => dokument("okrzyki/x.md", { naglowek: { typ: "okrzyk", nazwa: "X", czasowy: c }, opis: "" });
+  assert.deepEqual(plik({ stany: [{ stan: "szal" }] }).system.czasowy, czasowy({ stany: [{ stan: "szal", poziom: 1, tury: 3 }] }));
+  assert.throws(() => plik({ stany: [{ stan: "szał" }] }), /nieznany stan „szał”/);
+  assert.throws(() => plik({ stany: [{ stan: "szal", poziom: 2 }] }), /najwyżej poziom 1/);
+  assert.throws(() => plik({ stany: [{ stan: "szal", tury: 2 }] }), /ma tylko krwawienie/);
+  assert.throws(() => plik({ efekty: [{ pula: "ataki" }] }), /czasowy: efekty, pozycja 1/);
+  assert.throws(() => plik({ tury: -1, stany: [{ stan: "szal" }] }), /tury/);
+  assert.throws(() => plik({ tury: 2 }), /podaj „efekty” albo „stany”/);
+  assert.throws(() => plik({ czas: 2 }), /nieznane pole „czas”/);
+});
+
+test("taki wpis już jest: bez zmian, pominięty, a z --nadpisz w tym samym pliku", t => {
+  const dir = katalog(t);
+  fs.mkdirSync(path.join(dir, "okrzyki"));
+  fs.writeFileSync(path.join(dir, "okrzyki", "stara-nazwa-pliku.md"), "---\ntyp: okrzyk\nnazwa: Obelga\natrybut: charyzma\numiejetnosc: blef\nwymagane: 3\n---\nOpis.\n");
+  const importuje = (w, o) => importuj(eksport(w), { tresc: dir, ...o });
+  assert.deepEqual(importuje(okrzyk("obelga ", { opis: "<p>Inny.</p>" })).zapisane, []);
+  assert.deepEqual(importuje(okrzyk("Obelga"), { nadpisz: true }).bezZmian, ["okrzyki/stara-nazwa-pliku.md"]);
+  const r = importuje(okrzyk("Obelga", { auto: 1 }), { nadpisz: true });
+  assert.deepEqual(r.zapisane, ["okrzyki/stara-nazwa-pliku.md"]);
+  assert.equal(czytaj(dir, r.zapisane[0]).system.auto, 1);
+  // Dwa wpisy o tej samej nazwie w jednym pliku: pierwszy wygrywa, także z --nadpisz.
+  const dwa = importuj(eksport(okrzyk("Nowy"), okrzyk("Nowy", { auto: 2 })), { tresc: dir, nadpisz: true });
+  assert.equal(dwa.zapisane.length, 1);
+  assert.equal(dwa.pominiete.length, 1);
+  // Różne nazwy dające ten sam plik nie zastępują się.
+  assert.deepEqual(importuj(eksport(okrzyk("Hej!"), okrzyk("Hej?")), { tresc: dir }).zapisane, ["okrzyki/hej.md", "okrzyki/hej-2.md"]);
+});
+
+test("zdolność: kopia z archetypu pominięta, dopisana luzem staje się atutem; efekt i postać pominięte", t => {
+  const dir = katalog(t);
+  const zdolnosc = (name, zrodlo) => ({ name, type: "zdolnosc", img: "icons/svg/upgrade.svg", system: { opis: "", efekty: [efekt()], czasowy: czasowy(), zrodlo, poziom: 1 } });
+  const r = importuj(eksport(zdolnosc("Kopia", "abc"), zdolnosc("Własna", ""), { name: "E", type: "efekt", system: {} }, { name: "P", type: "postac", system: {} },
+    { name: "Z", type: "constructor", system: {} }), { tresc: dir });
+  assert.deepEqual(r.zapisane, ["atuty/wlasna.md"]);
+  assert.equal(r.pominiete.length, 4);
+  assert.deepEqual(r.bledy, []);
+  const d = czytaj(dir, r.zapisane[0]);
+  assert.equal(d.system.rodzaj, "uzytkowa");
+  assert.deepEqual(d.system.efekty, [efekt()]);
+  assert.ok(r.ostrzezenia.some(o => o.includes("koszt")));
+});
+
+test("archetyp i typ z jednego pliku trafiają do wspólnego folderu; typ bez archetypu to błąd", t => {
+  const dir = katalog(t);
+  const poziomy = Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: czasowy() }));
+  poziomy[2] = { nazwa: "Łowy", opis: "Bez znaczników\n\n## Poziom 4 – Podstęp", efekty: [efekt({ rodzaj: "limit", cel: "akcje" })], czasowy: czasowy() };
+  const typ = archetyp => ({ name: "Tropiciel", type: "typ", system: { opis: "", archetyp, wymagania: "", poziomy, drogi: [{ nazwa: "Wilk", opis: "", poziomy: [{ poziom: 3, nazwa: "Kły", opis: "<p>x</p>", efekty: [] }] }] } });
+  const r = importuj(eksport(typ("Łowca"), typ("Nikt"), { name: "Łowca", type: "archetyp", system: { opis: "", wymagania: "", poziomy } }), { tresc: dir });
+  assert.deepEqual(r.zapisane, ["archetypy/lowca/_archetyp.md", "archetypy/lowca/tropiciel.md"]);
+  assert.match(r.bledy[0], /nie ma archetypu „Nikt”/);
+  const d = czytaj(dir, r.zapisane[1]);
+  assert.equal(d.system.poziomy[2].nazwa, "Łowy");
+  assert.deepEqual(d.system.poziomy[2].efekty, [efekt({ rodzaj: "limit", cel: "akcje" })]);
+  assert.equal(d.system.poziomy[3].nazwa, "");
+  assert.equal(d.system.drogi[0].poziomy[0].nazwa, "Kły");
+});
+
+test("opis z obcego pliku: skrypty, zdarzenia i podejrzane adresy znikają, treść zostaje", () => {
+  assert.equal(oczyscHtml('<p onclick="x()">A &amp; B <strong>c</strong></p>'), "<p>A &amp; B <strong>c</strong></p>");
+  for (const zly of ['<script>alert(1)</script>', '<scr<script></script>ipt>alert(1)</script>', '<img src=x onerror=alert(1)>', '<svg/onload=alert(1)>', '<a href="java&#115;cript:alert(1)">a</a>',
+    '<a href="javascript&colon;alert(1)">a</a>', "<a href='java\nscript:alert(1)'>a</a>", '<p title=">"onmouseover="alert(1)">', '<iframe src="https://x.pl"></iframe>', '<img src="x" onerror="alert(1)"', '<p/onclick=alert(1)>']) {
+    const html = oczyscHtml(zly);
+    assert.doesNotMatch(html, /<(script|svg|iframe)|<[^>]*\son\w+=|javascript|java&|java\n/i, zly);
+  }
+  assert.equal(oczyscHtml("1 < 2 i @UUID[Compendium.x]{y}"), "1 &lt; 2 i @UUID[Compendium.x]{y}");
+});
+
+test("obcy plik nie wyjdzie poza content/, a zła wartość nie zatrzymuje reszty", t => {
+  const dir = katalog(t);
+  const r = importuj(eksport(okrzyk("../../x"), okrzyk("Zły", { atrybut: "moc" }), { ...okrzyk("Obrazek"), img: "worlds/moj/o.png" }), { tresc: dir });
+  assert.deepEqual(r.zapisane, ["okrzyki/x.md", "okrzyki/obrazek.md"]);
+  assert.match(r.bledy[0], /„Zły”: pole „atrybut”/);
+  assert.ok(r.ostrzezenia.some(o => o.includes("worlds/moj/o.png")));
+  assert.throws(() => importuj({ wpisy: [] }, { tresc: dir }), /nie jest plik/);
+  assert.equal(nazwaPliku("Nul"), "wpis-nul");
+  assert.equal(nazwaPliku("!!!"), "wpis");
+});
+
+test("opis: formatowanie z edytora Foundry zostaje, a o usuniętym jest ostrzeżenie", () => {
+  const html = '<p style="text-align: center;">A <span style="text-decoration: underline;">b</span></p><details><summary>T</summary><p>c</p></details>';
+  assert.equal(oczyscHtml(html), html);
+  const p = przedmiotNaPlik(okrzyk("A", { opis: '<p><span style="color: red">a</span></p><iframe src="https://x.pl"></iframe>' }));
+  assert.ok(p.ostrzezenia.some(o => o.includes("<iframe>") && o.includes("styl")));
+  assert.equal(oczyscHtml('<p style="text-align: center; background: url(x)">a</p>'), "<p>a</p>");
+  assert.throws(() => oczyscHtml("<a".repeat(60000)), /Skróć/);
+});
+
+test("--nadpisz nie psuje atutu zdolnością ani archetypu zmianą pisowni; pierwszy z dwóch wygrywa", t => {
+  const dir = katalog(t);
+  const cecha = { name: "Dowódca", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 50, efekty: [], czasowy: czasowy() } };
+  const archetyp = name => ({ name, type: "archetyp", system: { opis: "", poziomy: [] } });
+  importuj(eksport(cecha, archetyp("Mag"), okrzyk("X")), { tresc: dir });
+  const r = importuj(eksport({ name: "Dowódca", type: "zdolnosc", system: { zrodlo: "" } }, archetyp("MAG"), okrzyk("X"), okrzyk("X", { auto: 3 })), { tresc: dir, nadpisz: true });
+  assert.deepEqual(r.zapisane, []);
+  assert.deepEqual(r.bezZmian, ["okrzyki/x.md"]);
+  assert.equal(r.pominiete.length, 2);
+  assert.match(r.bledy[0], /popraw pisownię/);
+  assert.equal(czytaj(dir, "atuty/dowodca.md").system.koszt, 50);
+});
+
+test("bestia i liczby z gry: ostrzeżenia o tym, czego plik nie przenosi", () => {
+  const b = daneEksportu([{ name: "Smok", type: "bestia", img: "icons/a.webp", prototypeToken: { width: 3, height: 3, texture: { src: "icons/b.webp" } },
+    system: { walka: { biegMod: 4 } }, items: [{ name: "Kły", type: "cecha", system: { koszt: 5 } }] }]).wpisy[0];
+  const o = przedmiotNaPlik(b).ostrzezenia.join("\n");
+  for (const x of ["3×3", "obraz żetonu", "Biegu", "koszt i wymagania"]) assert.ok(o.includes(x), x);
+  assert.match(przedmiotNaPlik({ name: "B", type: "przedmiot", system: { miejsce: "schowek", ilosc: 7 } }).ostrzezenia[0], /ilość 7/);
+  const r = przedmiotNaPlik({ name: "R", type: "receptura", system: { rodzaj: "oliwa", poziom: 1, ilosc: 4 } });
+  assert.doesNotMatch(r.tresc, /ilosc/);
+  const p = przedmiotNaPlik({ name: "P", type: "plemie", system: { umiejetnosci: [{ umiejetnosc: "atletyka", poziom: 2 }, { umiejetnosc: "atletyka", poziom: 1 }] } });
+  assert.match(p.tresc, /atletyka: 2/);
+});
+
+test("plik z Foundry nie zawiera danych świata", () => {
+  const d = { _id: "a", ownership: { gracz: 3 }, flags: {}, _stats: {}, folder: "f", ...okrzyk("A") };
+  assert.deepEqual(Object.keys(daneEksportu([d]).wpisy[0]), ["name", "type", "img", "system"]);
+});

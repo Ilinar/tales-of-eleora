@@ -335,6 +335,11 @@ blokowane.
 wysyła opis do czatu, a stany (Unieruchomienie, Krwawienie) MG nakłada ręcznie z menu tokena. Wyjątek: Tropienie
 wilka jest nazwaną premią +3 przy Percepcji, którą zaznacza się w oknie testu.
 
+### Wpisy z Foundry do Podręcznika (jeszcze niesprawdzone w Foundry)
+- Gracze mogą przygotować zdolności, okrzyki i inne wpisy na karcie postaci. MG zbiera je w kompendium swojego świata,
+  klika je prawym przyciskiem i wybiera „Zapisz do pliku dla Podręcznika”. Plik wysyła osobie, która wydaje system.
+  Cała droga jest opisana w [CONTRIBUTING.md](../CONTRIBUTING.md).
+
 ### Kompendia
 - Broń: 37 pozycji.
 - Pancerze i tarcze: 13 pozycji.
@@ -451,7 +456,10 @@ Sprawdźcie, czy wszystkie napisy da się wygodnie przeczytać, w jasnym i w cie
 ## Co sprawdzić na pierwszej sesji
 
 Automat przeszedł całą tę listę w Foundry v14. Na sesji sprawdźcie, czy działa to tak samo u was i czy wyniki
-zgadzają się z tym, jak gracie przy stole.
+zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, którego automat jeszcze nie sprawdzał.
+
+- [ ] Wpisy dla Podręcznika: okrzyk z karty gracza przeciągnijcie do kompendium świata, kliknijcie kompendium prawym
+      przyciskiem i wybierzcie „Zapisz do pliku dla Podręcznika”. Powinien pobrać się plik. Gracz nie ma tego polecenia.
 
 - [ ] Lista akcji i reakcji: typ Cień na poziomie 3 nie ma „Niosący Pył”, po awansie na 4 ma. Dodanie Kuszy dodaje
       „Precyzję” do Reakcji, usunięcie ją zabiera. Klik reakcji zmniejsza Reakcje (poniżej zera: podświetlenie).

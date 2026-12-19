@@ -24,6 +24,32 @@ Komunikat jest po polsku i podaje plik, np.:
 
 Przy błędzie żadne kompendium się nie buduje, więc literówka nie trafi do graczy.
 
+## Dodawanie wpisów w Foundry
+
+Zdolności, okrzyki, zaklęcia, receptury, przedmioty, bestie, archetypy, typy, plemiona i stany można też przygotować
+w Foundry, bez pisania plików.
+
+1. **Gracz** tworzy wpis na karcie swojej postaci. Może go od razu używać.
+2. **MG** tworzy w swoim świecie kompendium przedmiotów, np. „Nowe wpisy”, i przeciąga do niego te wpisy, które mają
+   trafić do Podręcznika. Bestie zbiera w osobnym kompendium aktorów.
+3. **MG** klika kompendium prawym przyciskiem i wybiera **Zapisz do pliku dla Podręcznika**. Plik `.json` zapisze się
+   w pobranych.
+4. **Osoba, która ma projekt na komputerze**, uruchamia `npm run import-tresci -- "ścieżka/do/pliku.json"`. Polecenie tworzy pliki
+   w `content/` i wypisuje, co trzeba sprawdzić.
+5. Po przejrzeniu zmian wpisy trafiają do wszystkich z następną wersją.
+
+Nie dopisuj niczego do kompendiów Podręcznika w Foundry. Aktualizacja zastępuje je nowymi i Twoje wpisy znikną.
+
+- Jeśli wpis o tej samej nazwie już jest w `content/`, polecenie go pomija. Żeby go zastąpić, dodaj na końcu
+  `--nadpisz`. Zastąpi to wszystkie wpisy, których nazwy się powtarzają, więc zostaw w kompendium tylko te, które chcesz zmienić.
+- Zdolności z poziomu archetypu albo typu nie przenosi się osobno. Przeciągnij do kompendium cały archetyp albo typ
+  z karty postaci, bo zmiany w zdolności zapisują się także w nim.
+- Zdolność dopisana na karcie osobno staje się atutem użytkowym. Sprawdź w pliku jej `rodzaj` i `koszt`.
+- Plemię i stan przeciągaj z kompendium Podręcznika, a nie z karty postaci. Na karcie mają już umiejętności wybrane przez gracza.
+- Ilość sztuk przedmiotu i amunicja zapisują się takie, jakie były na karcie. Sprawdź je w pliku.
+- Z bestii nie przenosi się rozmiar i osobny obraz żetonu, a z opisu kolory i filmy. Polecenie wypisze, co pominęło.
+- Wybieraj ikony, które są w Foundry. Własnego obrazka inni nie mają, więc polecenie wstawi zamiast niego domyślną ikonę.
+
 ## Budowa pliku
 
 Każdy plik ma dwie części: **nagłówek** między liniami `---` i **opis** pod nim.
@@ -109,6 +135,29 @@ Opis działania zaklęcia.
 `atrybut` (zwykle `charyzma`), `umiejetnosc` (np. `perswazja`, `blef`, `zastraszanie`), `wymagane` (efekt liczy się
 za każde tyle sukcesów, zwykle 3), `auto` (sukcesy automatyczne), `przeciw: hart`, gdy okrzyk jest testem spornym
 przeciw Hartowi celu.
+
+### Efekt nakładany na cel (`czasowy`)
+Działa w okrzyku, zaklęciu, recepturze, atucie i broni. Po użyciu w czacie pojawia się przycisk „Nałóż”.
+Po kliknięciu cel dostaje efekt na podaną liczbę tur. W archetypie i typie takiego efektu nie da się zapisać w pliku.
+
+```yaml
+czasowy:
+  nazwa: Złamany duch      # bez tego pola efekt nazywa się jak wpis
+  tury: 2                  # 0 = działa, dopóki ktoś go nie usunie
+  efekty:                  # tak samo jak w atutach
+    - statystyka: obrona
+      wartosc: -2
+  stany:
+    - stan: przerazenie
+    - stan: krwawienie
+      poziom: 2            # bez tego pola: 1
+      tury: 5              # tylko przy krwawieniu, bez tego pola: 3
+```
+
+Stany: `inspiracja`, `krwawienie`, `nieprzytomnosc`, `odsloniecie`, `osaczenie`, `oslabienie`, `oszolomienie`,
+`oslepienie`, `paraliz`, `podpalenie`, `powalenie`, `przerazenie`, `rozkojarzenie`, `rozproszenie`, `szal`,
+`unieruchomienie`, `uraza`, `zaskoczenie`, `zmrozenie`, `zmeczenie`. Broń ma też pole `progEfektu`: od ilu zadanych
+obrażeń nakłada efekt (bez niego po każdym trafieniu).
 
 ### Akcja (`akcja`)
 `koszt` jak w nawiasie zdolności (patrz niżej, np. `akcja Ruchu`, `reakcja Dobycia`), opcjonalnie `wywolanie`:

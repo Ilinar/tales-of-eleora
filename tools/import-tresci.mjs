@@ -1,0 +1,345 @@
+/**
+ * Wpisy zapisane w Foundry (menu kompendium → „Zapisz do pliku dla Podręcznika”) → pliki treści w content/.
+ * Każdy plik przed zapisem przechodzi to samo sprawdzenie, co przy budowaniu kompendiów (pola.mjs).
+ *
+ * Użycie: npm run import-tresci -- <plik.json> [--nadpisz]
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { isDeepStrictEqual } from "node:util";
+import { fileURLToPath } from "node:url";
+import yaml from "js-yaml";
+import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR } from "../module/config.mjs";
+import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
+import { maCzasowy } from "../module/rules/efekty-czasowe.mjs";
+import { POLA, dokument, rozbierz } from "./pola.mjs";
+import { oczyscHtml } from "./html.mjs";
+
+const TRESC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "content");
+
+const FOLDERY = {
+  bron: "bron", pancerz: "pancerze", tarcza: "pancerze", przedmiot: "przedmioty", cecha: "atuty", archetyp: "archetypy", typ: "archetypy",
+  plemie: "plemiona", stan: "stany", zaklecie: "zaklecia", receptura: "receptury", okrzyk: "okrzyki", akcja: "akcje", bestia: "bestiariusz"
+};
+const IKONA_PRZEDMIOTU = "icons/svg/item-bag.svg";
+const IKONA_BESTII = "icons/svg/mystery-man.svg";
+
+/**
+ * Pola, które w modelu danych (module/data/items.mjs) nie są domyślnie puste: zapisujemy je zawsze, bo pominięte
+ * wróciłyby do wartości domyślnej. Pozostałe pola pomijamy, gdy są puste.
+ */
+export const POLA_ZAWSZE = {
+  bron: ["kategoria", "umiejetnosc", "atrybut", "obrazenia", "typObrazen", "zasieg"],
+  przedmiot: ["miejsce", "ilosc"], cecha: ["rodzaj"], zaklecie: ["poziom", "trudnosc"], receptura: ["rodzaj", "poziom"],
+  okrzyk: ["atrybut", "umiejetnosc", "wymagane"], akcja: ["koszt"], typ: ["archetyp"]
+};
+
+const LITERY = { ł: "l", Ł: "l" };
+/** „Źdźbło Żaru” → „zdzblo-zaru”. */
+export function nazwaPliku(nazwa) {
+  const s = nazwa.replace(/[łŁ]/g, z => LITERY[z]).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80).replace(/-+$/, "");
+  // Puste i zastrzeżone przez Windows nazwy (con, nul…) dostają przedrostek.
+  return !s || /^(con|prn|aux|nul|com\d|lpt\d)$/.test(s) ? `wpis${s && "-"}${s}` : s;
+}
+
+const jednaLinia = t => String(t ?? "").replace(/\s+/g, " ").trim();
+const tenSam = (a, b) => jednaLinia(a).localeCompare(jednaLinia(b), "pl", { sensitivity: "accent" }) === 0;
+const pusta = v => v === undefined || v === null || v === "" || v === 0 || v === false || (Array.isArray(v) && !v.length);
+const lista = v => Array.isArray(v) ? v : [];
+
+/** Opis jako HTML, którego markdown.mjs nie zmieni: bez pustych linii i bez linii wyglądających jak nagłówek. */
+function opisDoPliku(html, usuniete) {
+  const h = oczyscHtml(html, usuniete).split("\n").filter(l => l.trim()).join("\n").replace(/^(\s*)#/gm, "$1&#35;").trim();
+  return !h || h.startsWith("<") ? h : `<p>${h}</p>`;
+}
+
+/** Efekt z modelu danych → pozycja listy „efekty” w nagłówku. Tylko pola, które działają przy tym rodzaju. */
+function efektDoPliku(e) {
+  const { rodzaj } = e;
+  const w = { [rodzaj]: rodzaj === "reakcja" ? e.nazwa : e.cel };
+  if (!Object.hasOwn(EFEKTY_ATUTOW, rodzaj ?? "")) throw new Error(`nieznany rodzaj efektu „${rodzaj}”`);
+  if (!["reakcja", "obrazenia", "zamiana"].includes(rodzaj)) w.wartosc = e.wartosc;
+  if (["statystyka", "pula"].includes(rodzaj) && e.naPoziom) w.naPoziom = e.naPoziom;
+  if (rodzaj === "obrazenia") w.typ = e.typ;
+  if (rodzaj === "zamiana") w.atrybut = e.atrybut;
+  if (rodzaj === "bron" && e.atak) w.atak = e.atak;
+  if (["pula", "obrazenia", "bron", "zamiana"].includes(rodzaj) && e.zawsze === false) w.zawsze = false;
+  if (e.opis) w.opis = e.opis;
+  return w;
+}
+
+function czasowyDoPliku(c) {
+  if (!maCzasowy(c)) return undefined;
+  const w = {};
+  if (c.nazwa) w.nazwa = c.nazwa;
+  w.tury = c.tury;
+  if (c.efekty?.length) w.efekty = c.efekty.map(efektDoPliku);
+  if (c.stany?.length) w.stany = c.stany.map(s => ({ stan: s.stan, poziom: s.poziom, ...(s.stan === "krwawienie" && { tury: s.tury }) }));
+  return w;
+}
+
+/** Nagłówek z pól opisanych w POLA: od nazw pól w `system` do nazw w pliku. */
+function naglowekZPol(typ, s) {
+  const w = {};
+  for (const [k, def] of Object.entries(POLA[typ])) {
+    let v = s[def.pole ?? k];
+    if (def.typ === "efekty") {
+      v = def.poziomy
+        ? lista(s.poziomy).flatMap((p, i) => lista(p.efekty).map(e => ({ ...efektDoPliku(e), odPoziomu: i + 1 })))
+        : lista(v).map(efektDoPliku);
+    } else if (def.typ === "czasowy") v = czasowyDoPliku(v);
+    else if (def.typ === "umiejetnosci") {
+      // Umiejętność wpisana dwa razy: liczy się wyższy poziom.
+      const u = {};
+      for (const x of lista(v)) u[x.umiejetnosc] = Math.max(u[x.umiejetnosc] ?? 0, x.poziom);
+      v = u;
+      if (!Object.keys(v).length) continue;
+    } else if (def.typ === "premie") v = lista(v).map(({ umiejetnosc, nazwa, wartosc }) => ({ umiejetnosc, nazwa, wartosc }));
+    else if (def.typ === "nazwy") v = lista(v).filter(Boolean);
+    // Przy recepturze ilość to sztuki, które postać ma przy sobie.
+    if (typ === "receptura" && k === "ilosc") continue;
+    if (v === undefined || v === null || (pusta(v) && !POLA_ZAWSZE[typ]?.includes(k))) continue;
+    w[k] = v;
+  }
+  return w;
+}
+
+function poziomDoPliku(p, numer, znaki, usuniete) {
+  const opis = opisDoPliku(p.opis, usuniete);
+  if (!p.nazwa && !opis) return "";
+  return `${znaki} Poziom ${numer} – ${jednaLinia(p.nazwa)}\n\n${opis}`.trim();
+}
+
+/** Treść archetypu albo typu: opis, poziomy i drogi pod nagłówkami, jak w content/archetypy/. */
+function trescPoziomow(s, ostrzezenia, usuniete) {
+  const czesci = [opisDoPliku(s.opis, usuniete)];
+  for (const [i, p] of lista(s.poziomy).entries()) {
+    czesci.push(poziomDoPliku(p, i + 1, "##", usuniete));
+    if (maCzasowy(p.czasowy)) ostrzezenia.push(`poziom ${i + 1}: efekt nakładany na cel nie ma miejsca w pliku, opisz go w treści`);
+  }
+  for (const d of lista(s.drogi)) {
+    czesci.push(`## Droga – ${jednaLinia(d.nazwa)}`, opisDoPliku(d.opis, usuniete));
+    for (const p of lista(d.poziomy)) {
+      czesci.push(poziomDoPliku(p, p.poziom, "###", usuniete));
+      if (p.efekty?.length || maCzasowy(p.czasowy)) ostrzezenia.push(`droga „${d.nazwa}”, poziom ${p.poziom}: efekty dróg nie mają miejsca w pliku, opisz je w treści`);
+    }
+  }
+  return czesci.filter(Boolean).join("\n\n");
+}
+
+/** Czego z karty bestii plik nie przenosi, a co ktoś ustawił. */
+function ostrzezeniaBestii(s, items, portret, zeton) {
+  const w = [];
+  const pole = (nazwa, wartosc) => { if (!pusta(wartosc)) w.push(`${nazwa} nie ma miejsca w pliku i została pominięta`); };
+  for (const [k, u] of Object.entries(s.umiejetnosci ?? {})) pole(`umiejętność „${k}” (poziom albo premia stała)`, u.poziom || u.bonus);
+  for (const [k, a] of Object.entries(s.atrybuty ?? {})) pole(`poprawka atrybutu „${k}”`, a.mod);
+  for (const k of ["obrona", "zaslona", "parowanie", "unik", "hart", "zwinnosc", "odskok", "zdrowie", "zatrucie", "ruch"]) {
+    const x = s[k] ?? {};
+    pole(`poprawka „${k}”`, [x.mod || 0, ...lista(x.bonusy), ...lista(x.atrybuty), ...lista(x.warunkowe)].filter(Boolean));
+  }
+  pole("poprawka ataku", s.bestia?.modAtaku || s.walka?.modAtaku);
+  pole("poprawka Biegu", s.walka?.biegMod);
+  pole("poprawka obrażeń", s.bestia?.modObrazen);
+  pole("lista właściwości ataku", s.walka?.wlasciwosci);
+  pole("lista specjalnych rzutów", s.specjalneRzuty);
+  for (const [k, m] of Object.entries(s.modyfikatory ?? {})) pole(`poprawka „${k}”`, m);
+  if (s.ruch?.sposob && s.ruch.sposob !== "krzepa") w.push("sposób liczenia Ruchu inny niż z Krzepy został pominięty");
+  if (s.zdrowie?.sposob && s.zdrowie.sposob !== "bestia") w.push("sposób liczenia Życia inny niż dla bestii został pominięty");
+  for (const i of items) {
+    if (i.type !== "cecha") w.push(`„${i.name}”: plik bestii mieści tylko cechy i akcje dodatkowe, a nie inne przedmioty`);
+    else if (i.system?.efekty?.length || maCzasowy(i.system?.czasowy)) w.push(`cecha „${i.name}”: efekty nie mają miejsca w pliku bestii, zostaje sam opis`);
+    if (i.type === "cecha" && (i.system?.wymagania || i.system?.koszt)) w.push(`cecha „${i.name}”: koszt i wymagania nie mają miejsca w pliku bestii`);
+  }
+  if (zeton && (zeton.width !== 1 || zeton.height !== 1)) w.push(`rozmiar żetonu ${zeton.width}×${zeton.height} nie ma miejsca w pliku, w Podręczniku będzie 1×1`);
+  if (zeton?.img && zeton.img !== portret) w.push("osobny obraz żetonu nie ma miejsca w pliku, żeton dostanie obrazek z portretu");
+  return w;
+}
+
+function naglowekBestii(s, items, obrazek, usuniete) {
+  const b = s.bestia ?? {};
+  const w = { typBestii: b.typ ?? "", wystepowanie: b.wystepowanie ?? "", trudnosc: b.trudnosc ?? 0 };
+  w.atrybuty = Object.fromEntries(Object.keys(ATRYBUTY).map(k => [k, s.atrybuty?.[k]?.wartosc ?? 0]).filter(([, v]) => v));
+  Object.assign(w, { akcje: b.akcje ?? 2, reakcje: b.reakcje ?? 1, pancerz: s.pancerz?.mod ?? 0, odpornosc: s.odpornosc?.mod ?? 0 });
+  const premie = Object.entries(s.umiejetnosci ?? {}).flatMap(([umiejetnosc, u]) =>
+    lista(u.bonusy).map(({ nazwa, wartosc }) => ({ umiejetnosc, nazwa, wartosc })));
+  if (premie.length) w.premie = premie;
+  const cechy = items.filter(i => i.type === "cecha").map(i => {
+    const img = obrazek(i.img, IKONA_PRZEDMIOTU, i.name);
+    return { nazwa: jednaLinia(i.name), rodzaj: i.system?.rodzaj ?? "bojowa", ...(img && { img }), opis: opisDoPliku(i.system?.opis, usuniete) };
+  });
+  const dwa = cechy.find((c, i) => cechy.findIndex(x => x.nazwa === c.nazwa) !== i);
+  if (dwa) throw new Error(`dwie cechy mają tę samą nazwę „${dwa.nazwa}”. Zmień jedną z nich`);
+  if (cechy.length) w.cechy = cechy;
+  return w;
+}
+
+/**
+ * Wpis z Foundry → plik treści.
+ * @param {{name: string, type: string, img?: string, system: object, items?: object[]}} wpis
+ * @returns {{folder: string, plik: string, tresc: string, ostrzezenia: string[]} | {pominiety: string}}
+ *   folder względem content/; dla typu to folder główny „archetypy” (podfolder wybiera import według archetypu)
+ */
+export function przedmiotNaPlik(wpis) {
+  const ostrzezenia = [];
+  const usuniete = new Set();
+  let typ = wpis?.type;
+  let s = wpis?.system ?? {};
+  const nazwa = jednaLinia(wpis?.name);
+  if (!nazwa) throw new Error("wpis nie ma nazwy");
+  if (typ === "efekt") return { pominiety: "to efekt działający na postaci. Zapisz zaklęcie, okrzyk albo przedmiot, który go nakłada" };
+  if (typ === "zdolnosc") {
+    if (s.zrodlo) return { pominiety: "to kopia zdolności z archetypu albo typu. Przeciągnij do kompendium cały archetyp albo typ z karty postaci" };
+    typ = "cecha";
+    s = { ...s, rodzaj: "uzytkowa" };
+    ostrzezenia.push("zdolność zapisana jako atut użytkowy bez kosztu: sprawdź w pliku „rodzaj” i „koszt”. Jeśli to zdolność z archetypu albo typu, usuń ten plik");
+  }
+  if (!Object.hasOwn(FOLDERY, typ ?? "")) return { pominiety: `rodzaju „${typ}” nie ma w Podręczniku` };
+
+  const obrazek = (img, domyslny, czyj = "") => {
+    if (!img || img === domyslny || img === IKONA_PRZEDMIOTU) return undefined;
+    if (/^(icons|systems\/tales-of-eleora)\/[^:\\]*\.(webp|svg|png|jpg)$/.test(img) && !img.includes("..")) return img;
+    ostrzezenia.push(`${czyj && `cecha „${czyj}”: `}obrazka „${img}” inni gracze nie mają, więc wstawiam domyślny. Wybierz ikonę z Foundry`);
+    return undefined;
+  };
+  const img = obrazek(wpis.img, typ === "bestia" ? IKONA_BESTII : IKONY_PRZEDMIOTOW[typ]);
+  const naglowek = { typ, nazwa, ...(img && { img }) };
+  let opis;
+  if (typ === "bestia") {
+    const items = lista(wpis.items);
+    Object.assign(naglowek, naglowekBestii(s, items, obrazek, usuniete));
+    ostrzezenia.push(...ostrzezeniaBestii(s, items, wpis.img, wpis.zeton));
+    opis = opisDoPliku(s.opis?.tekst, usuniete);
+  } else {
+    Object.assign(naglowek, naglowekZPol(typ, s));
+    opis = typ === "archetyp" || typ === "typ" ? trescPoziomow(s, ostrzezenia, usuniete) : opisDoPliku(s.opis, usuniete);
+    if (typ === "bron" && s.modyfikatory?.length) ostrzezenia.push("modyfikatory broni nie mają miejsca w pliku, opisz je w treści");
+    if (typ === "bron" && s.amunicja) ostrzezenia.push(`amunicja ${s.amunicja} to liczba z chwili zapisu: sprawdź w pliku, z iloma sztukami broń ma trafiać do gracza`);
+    if (typ === "przedmiot" && s.ilosc !== 1) ostrzezenia.push(`ilość ${s.ilosc} to liczba z chwili zapisu: sprawdź ją w pliku`);
+    if (typ === "stan" || typ === "plemie") ostrzezenia.push("jeśli wpis pochodzi z karty postaci, usuń z pliku umiejętności, które wybrał gracz, i przywróć pola wyboru");
+    if (typ === "bron" && s.bezBroni) ostrzezenia.push("oznaczenie „atak bez broni” nie ma miejsca w pliku");
+  }
+  if (usuniete.size) ostrzezenia.push(`z opisu zniknęło: ${[...usuniete].join(", ")}. Sprawdź, czy tekst nadal jest czytelny`);
+  const surowe = JSON.stringify([s, wpis.items ?? []]);
+  if (/<img\b/i.test(surowe)) ostrzezenia.push("w opisie jest obrazek: sprawdź, czy inni gracze też go zobaczą");
+  if (/@(UUID|Embed|Compendium)\[(?!(Compendium\.)?tales-of-eleora)|@(Item|Actor|JournalEntry|RollTable|Macro|Scene)\[/i.test(surowe)) ostrzezenia.push("w opisie jest odnośnik do Twojego świata, u innych graczy nie zadziała");
+
+  let folder = FOLDERY[typ];
+  if (typ === "receptura") folder += `/${RODZAJE_RECEPTUR[s.rodzaj]?.folder ?? "inne"}`;
+  if (typ === "archetyp") folder += `/${nazwaPliku(nazwa)}`;
+  const tresc = `---\n${yaml.dump(naglowek, { lineWidth: -1, quotingType: '"', noRefs: true })}---\n${opis}\n`;
+  return { folder, plik: typ === "archetyp" ? "_archetyp.md" : `${nazwaPliku(nazwa)}.md`, tresc, ostrzezenia };
+}
+
+/** Pliki treści: [{ sciezka względem content/, naglowek }]. Plik z błędem pomijamy, zgłosi go build-packs. */
+function istniejace(tresc) {
+  const wynik = [];
+  for (const w of fs.readdirSync(tresc, { withFileTypes: true, recursive: true })) {
+    if (!w.isFile() || !w.name.endsWith(".md")) continue;
+    const pelna = path.join(w.parentPath, w.name);
+    try { wynik.push({ sciezka: path.relative(tresc, pelna).replace(/\\/g, "/"), naglowek: rozbierz(fs.readFileSync(pelna, "utf8")).naglowek }); } catch { /* zgłosi build-packs */ }
+  }
+  return wynik;
+}
+
+/**
+ * Dokument do porównania, czy plik coś zmienia: bez identyfikatorów zależnych od ścieżki i bez pustych pól,
+ * bo pole puste i pominięte znaczą to samo (poza POLA_ZAWSZE).
+ */
+export function doPorownania({ name, type, img, system, items = [] }) {
+  const zawsze = (POLA_ZAWSZE[type] ?? []).map(k => POLA[type][k].pole ?? k);
+  const pola = type === "bestia" ? system : Object.fromEntries(Object.entries(system).filter(([k, v]) => zawsze.includes(k) || !pusta(v)));
+  return { name, img, system: pola, items: items.map(i => ({ name: i.name, img: i.img, system: i.system })) };
+}
+
+/**
+ * Zapisuje wpisy do plików treści.
+ * @param {object} dane  zawartość pliku z Foundry
+ * @param {{tresc?: string, nadpisz?: boolean}} [opcje]  tresc: katalog content/
+ * @returns {{zapisane: string[], bezZmian: string[], pominiete: string[], bledy: string[], ostrzezenia: string[]}}
+ */
+export function importuj(dane, { tresc = TRESC, nadpisz = false } = {}) {
+  if (dane?.format !== FORMAT_EKSPORTU || !Array.isArray(dane.wpisy)) throw new Error("to nie jest plik zapisany w Foundry poleceniem „Zapisz do pliku dla Podręcznika”");
+  if (dane.wersja !== WERSJA_EKSPORTU) throw new Error(`plik ma wersję ${dane.wersja}, a ten skrypt czyta wersję ${WERSJA_EKSPORTU}. Zaktualizuj system w Foundry albo projekt`);
+  const r = { zapisane: [], bezZmian: [], pominiete: [], bledy: [], ostrzezenia: [] };
+  const pliki = istniejace(tresc);
+  const nowe = new Set();
+  // Archetypy najpierw: typ trafia do folderu swojego archetypu, który może być w tym samym pliku.
+  const wpisy = [...dane.wpisy].sort((a, b) => (b?.type === "archetyp") - (a?.type === "archetyp"));
+  for (const wpis of wpisy) {
+    const kto = `„${jednaLinia(wpis?.name) || "(bez nazwy)"}”`;
+    try {
+      const p = przedmiotNaPlik(wpis);
+      if (p.pominiety) { r.pominiete.push(`${kto}: ${p.pominiety}`); continue; }
+      const { naglowek } = rozbierz(p.tresc);
+      let { folder } = p;
+      if (naglowek.typ === "typ") {
+        const archetyp = pliki.find(x => x.naglowek.typ === "archetyp" && x.naglowek.nazwa === naglowek.archetyp);
+        if (!archetyp) throw new Error(`nie ma archetypu „${naglowek.archetyp ?? ""}”. Zapisz go razem z tym typem`);
+        folder = path.posix.dirname(archetyp.sciezka);
+      }
+      const stary = pliki.find(x => x.naglowek.typ === naglowek.typ && tenSam(x.naglowek.nazwa, naglowek.nazwa)
+        && (naglowek.typ !== "typ" || x.naglowek.archetyp === naglowek.archetyp));
+      let sciezka = stary?.sciezka;
+      if (!sciezka) {
+        const { dir, name, ext } = path.posix.parse(`${folder}/${p.plik}`);
+        const zajety = x => pliki.some(y => y.sciezka === x) || fs.existsSync(path.join(tresc, x));
+        sciezka = `${dir}/${name}${ext}`;
+        if (naglowek.typ === "archetyp") for (let n = 2; zajety(sciezka); n++) sciezka = `${dir}-${n}/${name}${ext}`;
+        else for (let n = 2; zajety(sciezka); n++) sciezka = `${dir}/${name}-${n}${ext}`;
+      }
+      const cel = path.resolve(tresc, sciezka);
+      if (!cel.startsWith(path.resolve(tresc) + path.sep)) throw new Error("plik wypadłby poza folder content/");
+      const dokumentNowy = dokument(sciezka, rozbierz(p.tresc)); // sprawdza treść tak samo jak build-packs
+      if (stary) {
+        // Zdolność z karty nie ma rodzaju, kosztu ani wymagań, więc nigdy nie zastępuje gotowego atutu.
+        if (wpis.type === "zdolnosc") { r.pominiete.push(`${kto}: atut o tej nazwie już jest w content/${sciezka}. Popraw go w pliku`); continue; }
+        if (naglowek.typ === "archetyp" && stary.naglowek.nazwa !== naglowek.nazwa) throw new Error(`archetyp nazywa się w content/ „${stary.naglowek.nazwa}”. Jego typy wskazują go tą nazwą, więc popraw pisownię w Foundry`);
+        if (nowe.has(sciezka)) { r.pominiete.push(`${kto}: w pliku z Foundry są dwa wpisy o tej nazwie, biorę pierwszy`); continue; }
+        let dokumentStary = null;
+        try { dokumentStary = dokument(sciezka, rozbierz(fs.readFileSync(cel, "utf8"))); } catch { /* zepsuty plik można nadpisać */ }
+        if (dokumentStary && isDeepStrictEqual(doPorownania(dokumentStary), doPorownania(dokumentNowy))) { r.bezZmian.push(sciezka); nowe.add(sciezka); continue; }
+        if (!nadpisz) { r.pominiete.push(`${kto}: taki wpis już jest w content/${sciezka}. Żeby go zastąpić, dodaj --nadpisz`); continue; }
+        const { naglowek: n } = rozbierz(fs.readFileSync(cel, "utf8"));
+        r.ostrzezenia.push(`${kto}: zastąpiono content/${sciezka} razem z komentarzami${n.sprawdz ? " i wartościami kontrolnymi „sprawdz”" : ""}. Poprzednią wersję pokaże git diff`);
+        if (naglowek.typ === "receptura" && path.posix.dirname(sciezka) !== folder) r.ostrzezenia.push(`${kto}: zmienił się rodzaj, a plik został w starym folderze. Przenieś go do content/${folder}/`);
+      }
+      fs.mkdirSync(path.dirname(cel), { recursive: true });
+      fs.writeFileSync(cel, p.tresc);
+      nowe.add(sciezka);
+      if (!stary) pliki.push({ sciezka, naglowek });
+      r.zapisane.push(sciezka);
+      r.ostrzezenia.push(...p.ostrzezenia.map(o => `${kto}: ${o}`));
+    } catch (e) {
+      r.bledy.push(`${kto}: ${e.message}`);
+    }
+  }
+  return r;
+}
+
+function main() {
+  const argumenty = process.argv.slice(2);
+  const nieznana = argumenty.find(a => a.startsWith("--") && a !== "--nadpisz");
+  const plik = argumenty.find(a => !a.startsWith("--"));
+  if (!plik || nieznana) {
+    console.error(`${nieznana ? `Nieznana opcja ${nieznana}. ` : ""}Użycie: npm run import-tresci -- <plik.json> [--nadpisz]`);
+    process.exit(1);
+  }
+  let r;
+  try {
+    r = importuj(JSON.parse(fs.readFileSync(plik, "utf8")), { nadpisz: argumenty.includes("--nadpisz") });
+  } catch (e) {
+    console.error(`Nie udało się wczytać ${plik}: ${e.message}`);
+    process.exit(1);
+  }
+  const pokaz = (tytul, wiersze) => { if (wiersze.length) console.log(`${tytul} (${wiersze.length}):\n- ${wiersze.join("\n- ")}\n`); };
+  pokaz("Zapisane w content/", r.zapisane);
+  pokaz("Bez zmian", r.bezZmian);
+  pokaz("Pominięte", r.pominiete);
+  pokaz("Do sprawdzenia", r.ostrzezenia);
+  pokaz("Błędy, tych wpisów nie zapisałem", r.bledy);
+  if (r.zapisane.length) console.log("Przejrzyj zmiany (git diff i nowe pliki), a potem uruchom npm run build-packs.");
+  if (r.bledy.length) process.exitCode = 1;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

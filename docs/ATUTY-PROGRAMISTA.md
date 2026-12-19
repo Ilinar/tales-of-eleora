@@ -20,7 +20,7 @@ się pod spodem.
 1. **Plik treści** `content/atuty/<nazwa>.md`: nagłówek YAML z polem `efekty` i opis. Archetypy są
    w `content/archetypy/<archetyp>/`, plemiona w `content/plemiona/`.
 2. **Budowanie** `npm run build-packs` (`tools/build-packs.mjs`): czyta pliki, sprawdza je i robi z nich kompendia.
-   Efekty sprawdza funkcja `sprawdzEfekty`. Błąd jest po polsku i podaje plik i pozycję, a przy błędzie nic się
+   Efekty sprawdza funkcja `sprawdzEfekty` (`tools/pola.mjs`). Błąd jest po polsku i podaje plik i pozycję, a przy błędzie nic się
    nie buduje.
 3. **Model danych** `module/data/items.mjs`: funkcja `efekty()` opisuje pola jednego efektu. Ten sam schemat mają
    atut (`CechaData`), zdolność (`ZdolnoscData` i każdy poziom archetypu albo typu), plemię i efekt czasowy (`EfektData`). Foundry odrzuca pola spoza schematu, więc nowe pole efektu trzeba tu
@@ -53,7 +53,9 @@ Zaklęcie, okrzyk, receptura, atut, zdolność i broń mają pole `czasowy`: naz
 w czacie pokazuje przyciski „Nałóż” (`module/walka/efekty-czasowe.mjs`), a cel dostaje przedmiot typu „efekt”, który
 liczy się jak atut. Tury odlicza `efektyNaKoniecTury` na końcu tury celu; zasady odliczania są
 w `module/rules/efekty-czasowe.mjs`. Stany z efektu leżą w polu `stany` przedmiotu „efekt” i znikają razem z nim; ikona
-na żetonie to tylko ich odbicie (`wyrownajIkonyEfektu` w `module/documents/actor.mjs`). Krwawienie ma własne tury. Pliki w `content/` nie mają jeszcze tego pola: wypełnia się je w arkuszu w Foundry.
+na żetonie to tylko ich odbicie (`wyrownajIkonyEfektu` w `module/documents/actor.mjs`). Krwawienie ma własne tury. W plikach `content/` pole ma tę samą nazwę
+(opis w [CONTRIBUTING.md](../CONTRIBUTING.md)), a sprawdza je `sprawdzCzasowy` w `tools/pola.mjs`. Poziomy archetypów i typów
+mają je tylko w arkuszu w Foundry.
 
 ## System i moduł z treścią
 
@@ -106,7 +108,7 @@ Siłą). Zrobiono go tak; nowy rodzaj robisz w tych samych krokach.
    `cele` to lista dozwolonych wartości po dwukropku (`- zamiana: walkaWrecz`).
 2. **Nowe pole efektu**, jeśli rodzaj go potrzebuje (tu `atrybut`): dopisz je w `module/data/items.mjs`, funkcja
    `efekty()`.
-3. **Sprawdzanie** w `tools/build-packs.mjs`, funkcja `sprawdzEfekty`:
+3. **Sprawdzanie** w `tools/pola.mjs`, funkcja `sprawdzEfekty`:
    - dopisz pole do listy `POLA_EFEKTU`;
    - dopisz blok `if (rodzaj === "zamiana") { … }`: wymagane pole, dozwolone wartości, czytelny komunikat po polsku;
    - pole użyte przy złym rodzaju niech daje błąd (`„atrybut” działa tylko przy „zamiana”`).

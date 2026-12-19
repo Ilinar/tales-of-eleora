@@ -10,6 +10,7 @@ import {
 } from "./data/items.mjs";
 import { zarejestrujRozwoj, uzgodnijZdolnosci } from "./postac/rozwoj.mjs";
 import { zarejestrujNowaPostac } from "./postac/nowa-postac.mjs";
+import { zarejestrujEksport } from "./apps/eksport-tresci.mjs";
 import { EleoraActor } from "./documents/actor.mjs";
 import { ArkuszPostaci } from "./apps/arkusz-postaci.mjs";
 import { ArkuszBestii } from "./apps/arkusz-bestii.mjs";
@@ -142,6 +143,7 @@ Hooks.once("init", () => {
   zarejestrujRozwoj();
   zarejestrujEfektyCzasowe();
   zarejestrujNowaPostac();
+  zarejestrujEksport();
 
   // API dla makr: game.eleora.testy.testUmiejetnosci(actor, "atletyka") itp.
   game.eleora = { testy, atak };

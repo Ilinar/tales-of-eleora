@@ -14,7 +14,8 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
   pakietu, którego manifest je deklaruje; kod szuka kompendiów przez `kompendium()` z `module/kompendia.mjs`, nigdy
   po samym `SYSTEM_ID`. Nie przenoś kompendium między pakietami: zmienia się jego adres i zrywają się powiązania w światach.
 - Komendy: `npm test` (testy zasad), `npm run build-packs` (content/ → packs/ i core/packs/), `npm run deploy` (kopia
-  systemu i modułu do Foundry).
+  systemu i modułu do Foundry), `npm run import-tresci -- <plik.json> [--nadpisz]` (wpisy zapisane w Foundry → content/;
+  potem przejrzyj zmiany). Nowe pole w `module/data/items.mjs` dopisz też w `tools/pola.mjs`.
 - Claude **nie uruchamia Foundry**; testy w aplikacji robią użytkownik i testerzy. Dla testerów: `docs/POSTEPY.md`
   (aktualizować przy każdej większej zmianie).
 

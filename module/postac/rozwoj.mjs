@@ -32,9 +32,10 @@ const mojaZmiana = (item, opcje, userId) => userId === game.user.id && !opcje?.e
   && item.parent instanceof Actor && item.parent.type !== "bestia";
 
 export function zarejestrujRozwoj() {
-  // Zdolność przeciągnięta z innej postaci nie należy do żadnego archetypu tej postaci.
+  // Zdolność przeciągnięta z innej postaci nie należy do żadnego archetypu tej postaci. W kompendium i w świecie
+  // `zrodlo` zostaje: po nim import treści (tools/import-tresci.mjs) poznaje kopię zdolności z archetypu.
   Hooks.on("preCreateItem", (item, dane, opcje) => {
-    if (item.type === "zdolnosc" && !opcje.eleoraSynchronizacja) item.updateSource({ "system.zrodlo": "", "system.poziom": 0 });
+    if (item.type === "zdolnosc" && item.parent instanceof Actor && !opcje.eleoraSynchronizacja) item.updateSource({ "system.zrodlo": "", "system.poziom": 0 });
   });
   Hooks.on("createItem", async (item, opcje, userId) => {
     if (!mojaZmiana(item, opcje, userId)) return;

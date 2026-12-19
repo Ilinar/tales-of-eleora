@@ -710,6 +710,13 @@
     "Kompendia": {
       "brakModulu": "Brak treści zasad. Zainstaluj moduł „Tales of Eleora: Podręcznik” i włącz go w tym świecie. Bez niego nie ma kompendiów atutów, archetypów, ekwipunku i bestiariusza."
     },
+    "Eksport": {
+      "zapisz": "Zapisz do pliku dla Podręcznika",
+      "zapisano": "Zapisano wpisy do pliku. Liczba wpisów: {ile}.",
+      "pominieto": "Postaci i BN-ów nie zapisuje się dla Podręcznika. Pominięto: {ile}.",
+      "pusto": "W tym kompendium nie ma wpisów, które można zapisać dla Podręcznika.",
+      "blad": "Nie udało się zapisać pliku. Spróbuj jeszcze raz."
+    },
     "Rozwoj": {
       "zastapic": "Postać ma już: {stare}. Zastąpić to przez „{nowe}”?",
       "umiejetnosciPlemienia": "Ustawić umiejętności startowe plemienia? {lista} (niższe zostaną podniesione, wyższe zostają).",
