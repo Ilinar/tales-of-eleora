@@ -340,7 +340,7 @@ wilka jest nazwaną premią +3 przy Percepcji, którą zaznacza się w oknie tes
   klika je prawym przyciskiem i wybiera „Zapisz do pliku dla Podręcznika”. Plik wysyła osobie, która wydaje system.
   Cała droga jest opisana w [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-### Plemię i ekwipunek w kreatorze (jeszcze niesprawdzone w Foundry)
+### Plemię i ekwipunek w kreatorze (sprawdzone automatem w Foundry)
 - **Plemię daje cechy plemienne i przedmioty.** Bereg ma Łzę Svara, Khar Czekotę, Leorianin fajkę, Smołycz Maskę Pylarza,
   a Maz wszystkie receptury 1 poziomu. Luborianin wybiera łuk i trofeum, Rzeczniak pochodzenie.
 - **Nowy krok „Ekwipunek”.** Pokazuje ceny rzeczy postaci i porównuje sumę z tym, ile pozwala wydać stan.

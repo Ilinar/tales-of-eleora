@@ -8,7 +8,7 @@ Nowe w tej wersji:
 - **Ubiór i ozdoby można zdjąć.** Zdjęta rzecz nie daje Splendoru ani efektów. Przedmioty mogą mieć efekty tak jak atuty.
 - **Własne wpisy do Podręcznika.** MG może zapisać kompendium do pliku i wysłać go osobie, która wydaje system.
 
-Zgłaszajcie wszystko, co działa inaczej niż przy stole.
+Nowości z tej wersji, oprócz zapisu kompendium do pliku, sprawdził w Foundry automat. Nadal zgłaszajcie wszystko, co działa inaczej niż przy stole.
 Co jest, co sprawdzić i jak zgłaszać błędy:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
 
