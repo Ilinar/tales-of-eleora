@@ -1,6 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 19 grudnia 2026 · wersja 0.7.0: przycisk „Stwórz postać” dla graczy, imię i portret w kreatorze;
+Ostatnia aktualizacja: 20 grudnia 2026 · wersja 0.8.0: cechy i przedmioty plemienia, krok „Ekwipunek” w kreatorze,
+przełącznik „Noszony”, zapis kompendium do pliku; w 0.7.0 przycisk „Stwórz postać” dla graczy, imię i portret w kreatorze;
 w 0.6.0 kreator postaci, nowy wygląd karty i czatu, efekty czasowe ze stanami,
 test sporny z dwóch gotowych rzutów, obrona przed testem umiejętności; w 0.5.0 PD liczone z karty, plemię i stan z listy, zdolności jako osobne
 przedmioty, efekty czasowe, Krwawienie z poziomem i czasem, przyciski A i R, Pięści do edycji; w 0.4.0 treść zasad
@@ -36,6 +37,10 @@ ekran, a w ciemnym motywie nie było widać części pustych kratek w oknie test
 
 **Wersja 0.7.0, sprawdzona automatem w Foundry 19 grudnia 2026:** przycisk „Stwórz postać” dla gracza i MG, imię i portret
 w kreatorze, krótkie opisy plemion i stanów, powrót do okna stanu oraz cały kreator od początku do końca.
+
+**Wersja 0.8.0, sprawdzona automatem w Foundry:** cechy i przedmioty od plemienia, wybór łuku, trofeum i pochodzenia,
+krok „Ekwipunek” z liczeniem zakupów, zmiana plemienia i stanu oraz przełącznik „Noszony”. Zapisu kompendium do pliku
+nikt jeszcze w Foundry nie sprawdził.
 
 ## Instalacja
 
@@ -642,7 +647,7 @@ zamknąć i wrócić do niego później.
 
 ## Plan
 
-- **Teraz:** testy wersji 0.7.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
+- **Teraz:** testy wersji 0.8.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
   z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
 - **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
 - **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.
