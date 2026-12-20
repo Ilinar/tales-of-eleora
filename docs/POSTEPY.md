@@ -1,6 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 20 grudnia 2026 · wersja 0.9.0: lista z kompendium po kliknięciu „+”, atuty zmieniające początek gry;
+Ostatnia aktualizacja: 20 grudnia 2026 · wersja 0.10.0: efekt nakładany na cel rośnie z wynikiem, Kość Heroizmu w menu rzutu;
+w 0.9.0 lista z kompendium po kliknięciu „+”, atuty zmieniające początek gry;
 w 0.8.0 cechy i przedmioty plemienia, krok „Ekwipunek” w kreatorze,
 przełącznik „Noszony”, zapis kompendium do pliku; w 0.7.0 przycisk „Stwórz postać” dla graczy, imię i portret w kreatorze;
 w 0.6.0 kreator postaci, nowy wygląd karty i czatu, efekty czasowe ze stanami,
@@ -45,6 +46,9 @@ nikt jeszcze w Foundry nie sprawdził.
 
 **Wersja 0.9.0, sprawdzona automatem w Foundry:** lista z kompendium po kliknięciu „+” na karcie postaci oraz atuty, które dają
 albo zabierają rzeczy na początku gry. Listy na kartach BN-ów i bestii nikt jeszcze nie sprawdził.
+
+**Wersja 0.10.0, jeszcze niesprawdzona w Foundry:** efekt nakładany na cel, który rośnie z wynikiem, oraz Kość Heroizmu
+w menu prawego przycisku na rzucie.
 
 ## Instalacja
 
@@ -693,7 +697,7 @@ zamknąć i wrócić do niego później.
 
 ## Plan
 
-- **Teraz:** testy wersji 0.9.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
+- **Teraz:** testy wersji 0.10.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
   z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
 - **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
 - **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.

@@ -1,15 +1,17 @@
 **Przed aktualizacją zrób kopię świata.**
 
 Nowe w tej wersji:
-- **„+” na karcie otwiera listę z kompendium.** Broń, pancerz, tarczę, przedmiot, cechę, recepturę, okrzyk i typ wybierasz
-  z listy, tak samo jak plemię. Długą listę zawęża pole „Szukaj”. Gdy na liście nie ma tego, czego szukasz, kliknij
-  „Stwórz własny wpis”.
-- **Atut może zmienić początek gry.** Daje albo zabiera pieniądze i rzeczy, może też dać umiejętności startowe. W kreatorze
-  karta zmienia się od razu, a po usunięciu atutu wszystko wraca. Przy gotowej postaci Foundry najpierw pyta.
-- **Sześć nowych atutów w Podręczniku:** Bogaty, Szabla po dziadku, Bez grosza przy duszy, Bękart, Siódmy Syn
-  i Wydziedziczony.
+- **Efekt nakładany na cel rośnie z wynikiem.** W okrzyku, zaklęciu, broni, atucie, zdolności i recepturze zaznacz przy
+  efekcie albo stanie pole „rośnie z wynikiem”. Okrzyk liczy go wtedy tyle razy, ile dał Zaliczeń, zaklęcie tyle, ile
+  Wzmocnień, a atak tyle, ile przebić na danym celu. Przy atucie i zdolności bez rzutu wpisz liczbę w polu „Ile razy”
+  obok przycisku „Nałóż”. Przykład: Obelga z Szałem i zaznaczonym Atakiem +1 przy 7 sukcesach daje Szał i Atak +2.
+  Bez zaznaczenia efekt działa raz, tak jak dotąd.
+- **Okrzyk przeciw Hartowi, który wygrał spór,** działa nawet przy mniej niż 3 sukcesach: cel dostaje część efektu, która
+  nie rośnie z wynikiem.
+- **Kość Heroizmu jest w menu rzutu.** Kliknij rzut w czacie prawym przyciskiem i wybierz „Użyj Kości Heroizmu”. Przycisku
+  pod wynikiem już nie ma.
 
-Nowości z tej wersji sprawdził w Foundry automat. Listy nie klikał tylko na kartach BN-ów i bestii. Nadal zgłaszajcie wszystko, co działa inaczej niż przy stole.
+Tych nowości nikt jeszcze nie sprawdził w Foundry. Zgłaszajcie wszystko, co działa inaczej niż przy stole.
 Co jest, co sprawdzić i jak zgłaszać błędy:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
 
