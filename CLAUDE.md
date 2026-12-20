@@ -16,7 +16,8 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
 - Komendy: `npm test` (testy zasad), `npm run build-packs` (content/ → packs/ i core/packs/), `npm run deploy` (kopia
   systemu i modułu do Foundry), `npm run import-tresci -- <plik.json> [--nadpisz]` (wpisy zapisane w Foundry → content/;
   potem przejrzyj zmiany). Nowe pole w `module/data/items.mjs` dopisz też w `tools/pola.mjs`.
-- Claude **nie uruchamia Foundry**; testy w aplikacji robią użytkownik i testerzy. Dla testerów: `docs/POSTEPY.md`
+- Claude **nie uruchamia Foundry** bez zgody; testy w aplikacji robią użytkownik i testerzy, a automatem tylko
+  na komputerze z licencją i światem testowym `eleora-testy`. Dla testerów: `docs/POSTEPY.md`
   (aktualizować przy każdej większej zmianie).
 
 ## Wymagania użytkownika (ustalone)
@@ -38,7 +39,12 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
   `releases/latest/download/system.json` i `module.json`. Wersję podnosi się tylko w `system.json`; Action przepisuje ją
   do manifestu modułu. Repo ma `core.autocrlf false`. `packs/` i `core/packs/` nie są w repo: buduje je Action
   z `content/` przy wydaniu (lokalnie `npm run build-packs`).
-- Kopia robocza do testów: `C:\Users\luczy\AppData\Local\FoundryVTT\Data\systems\tales-of-eleora` i
-  `…\Data\modules\tales-of-eleora-core` (zwykłe kopie). W świecie testowym moduł musi być włączony.
-  **Przed uruchomieniem serwera Foundry zapytaj o licencję.**
-- `gh` wywołuj pełną ścieżką: `C:\Program Files\GitHub CLI\gh.exe`.
+- Kopia robocza do testów: `systems\tales-of-eleora` i `modules\tales-of-eleora-core` w folderze danych Foundry
+  (`%LOCALAPPDATA%\FoundryVTT\Data`, inny podaje zmienna `FOUNDRY_DATA`); zwykłe kopie, robi je `npm run deploy`.
+  W świecie testowym moduł musi być włączony. **Przed uruchomieniem serwera Foundry zapytaj o licencję.**
+- `gh` wywołuj pełną ścieżką (`C:\Program Files\GitHub CLI\gh.exe`), jeśli nie ma go w PATH.
+- Commit na `main` po każdej skończonej zmianie po `npm test`, bez pytania; push i tag `v*` tylko na prośbę.
+  Cudzej niezacommitowanej pracy nie wciągaj do commita bez pytania. Pracujemy na dwóch komputerach: zaczynaj od `git pull`.
+- Kolory pergaminu (`--el-tekst`, `--el-szary`, `--el-akcent`) tylko w arkuszach: `.eleora:is(.arkusz-postaci,
+  .arkusz-przedmiotu)`, nigdy samo `.eleora`, bo okno testu i czat mają ciemne tło motywu Foundry. Po zmianie CSS
+  sprawdź czytelność okien (`templates/okna/test.hbs`) i czatu w ciemnym motywie.
