@@ -1,17 +1,15 @@
 **Przed aktualizacją zrób kopię świata.**
 
 Nowe w tej wersji:
-- **Efekt nakładany na cel rośnie z wynikiem.** W okrzyku, zaklęciu, broni, atucie, zdolności i recepturze zaznacz przy
-  efekcie albo stanie pole „rośnie z wynikiem”. Okrzyk liczy go wtedy tyle razy, ile dał Zaliczeń, zaklęcie tyle, ile
-  Wzmocnień, a atak tyle, ile przebić na danym celu. Przy atucie i zdolności bez rzutu wpisz liczbę w polu „Ile razy”
-  obok przycisku „Nałóż”. Przykład: Obelga z Szałem i zaznaczonym Atakiem +1 przy 7 sukcesach daje Szał i Atak +2.
-  Bez zaznaczenia efekt działa raz, tak jak dotąd.
-- **Okrzyk przeciw Hartowi, który wygrał spór,** działa nawet przy mniej niż 3 sukcesach: cel dostaje część efektu, która
-  nie rośnie z wynikiem.
-- **Kość Heroizmu jest w menu rzutu.** Kliknij rzut w czacie prawym przyciskiem i wybierz „Użyj Kości Heroizmu”. Przycisku
-  pod wynikiem już nie ma.
+- **Okrzyk trwa do końca rundy, tak jak w zasadach:** znika z wszystkich celów na początku następnej tury tego, kto
+  krzyknął. Wcześniej każdy cel tracił go na koniec swojej tury.
+- **Pole „Kończy się”** w części „Efekt nakładany na cel” mówi, czyja tura liczy czas efektu: na koniec tury celu (tak
+  jak dotąd), na początku następnej tury tego, kto użył (okrzyki mają to od razu), albo na koniec tury tego, kto użył
+  („do końca twojej tury”). Na karcie widać, do kiedy efekt trwa.
+- **Martwej postaci nie usuwajcie z inicjatywy:** jej tury dalej kończą nałożone przez nią okrzyki i efekty. Jeśli MG usunie
+  ją z walki, czas efektów liczą tury celów.
 
-Tych nowości nikt jeszcze nie sprawdził w Foundry. Zgłaszajcie wszystko, co działa inaczej niż przy stole.
+Nowości tej wersji i wersji 0.10.0 sprawdził automat w Foundry. Zgłaszajcie wszystko, co działa inaczej niż przy stole.
 Co jest, co sprawdzić i jak zgłaszać błędy:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
 

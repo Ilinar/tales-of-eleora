@@ -1,6 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 20 grudnia 2026 · wersja 0.10.0: efekt nakładany na cel rośnie z wynikiem, Kość Heroizmu w menu rzutu;
+Ostatnia aktualizacja: 20 grudnia 2026 · wersja 0.10.1: okrzyk trwa do początku następnej tury krzyczącego, wybór, czyja tura liczy czas efektu;
+w 0.10.0 efekt nakładany na cel rośnie z wynikiem, Kość Heroizmu w menu rzutu;
 w 0.9.0 lista z kompendium po kliknięciu „+”, atuty zmieniające początek gry;
 w 0.8.0 cechy i przedmioty plemienia, krok „Ekwipunek” w kreatorze,
 przełącznik „Noszony”, zapis kompendium do pliku; w 0.7.0 przycisk „Stwórz postać” dla graczy, imię i portret w kreatorze;
@@ -51,7 +52,7 @@ albo zabierają rzeczy na początku gry. Listy na kartach BN-ów i bestii nikt j
 przebicia broni, liczba wpisana w polu „Ile razy”), oraz Kość Heroizmu w menu prawego przycisku na rzucie. Efektu
 rosnącego ze Wzmocnieniami zaklęcia automat nie sprawdzał.
 
-**Nowe, sprawdzone automatem w Foundry:** okrzyk trwa do początku następnej tury tego, kto krzyknął, a w każdym
+**Wersja 0.10.1, sprawdzona automatem w Foundry:** okrzyk trwa do początku następnej tury tego, kto krzyknął, a w każdym
 efekcie nakładanym da się wybrać, czyja tura liczy czas.
 
 ## Instalacja
@@ -709,7 +710,7 @@ zamknąć i wrócić do niego później.
 
 ## Plan
 
-- **Teraz:** testy wersji 0.10.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
+- **Teraz:** testy wersji 0.10.1 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
   z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
 - **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
 - **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.
