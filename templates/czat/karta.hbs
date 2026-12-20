@@ -155,11 +155,10 @@
   </div>
   {{/if}}
 
+  {{#if karta.odpoczynek}}
   <div class="przyciski stopka" data-wlasciciel="{{karta.aktor}}">
-    {{#unless trybProg}}<button type="button" data-akcja="heroizm" data-tooltip="EL.Karta.heroizmOpis"><i class="fa-solid fa-star"></i> {{localize "EL.Karta.koscHeroizmu"}}</button>{{/unless}}
-    {{#if karta.odpoczynek}}
-      {{#if karta.wyleczono}}<span class="zastosowano">{{localize "EL.Karta.wyleczono"}}</span>
-      {{else}}<button type="button" data-akcja="wylecz">{{localize "EL.Karta.wylecz" ile=ocena.sukcesy}}</button>{{/if}}
-    {{/if}}
+    {{#if karta.wyleczono}}<span class="zastosowano">{{localize "EL.Karta.wyleczono"}}</span>
+    {{else}}<button type="button" data-akcja="wylecz">{{localize "EL.Karta.wylecz" ile=ocena.sukcesy}}</button>{{/if}}
   </div>
+  {{/if}}
 </div>

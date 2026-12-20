@@ -289,6 +289,8 @@ export function podepnijKarte(message, html) {
     const doc = fromUuidSync(el.dataset.wlasciciel, { strict: false });
     if (!game.user.isGM && !doc?.isOwner) el.remove();
   }
+  // Wiadomości sprzed przeniesienia Kości Heroizmu do menu mają ten przycisk zapisany w treści.
+  html.querySelectorAll('[data-akcja="heroizm"]').forEach(el => el.remove());
   html.querySelectorAll("[data-akcja]").forEach(el => el.addEventListener("click", ev => {
     ev.preventDefault();
     obsluzAkcje(message, el.dataset, ev).catch(err => {
@@ -298,23 +300,25 @@ export function podepnijKarte(message, html) {
   }));
 }
 
+/** Wydaj Kość Heroizmu na rzut z tej karty (menu prawego przycisku, czat/menu-sporu.mjs). */
+export async function uzyjHeroizmu(message) {
+  const karta = kartaZWiadomosci(message);
+  const aktor = await fromUuid(karta?.aktor);
+  if (!aktor?.isOwner) return;
+  if (aktor.system.heroizm.wartosc <= 0) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakHeroizmu"));
+  const sukcesy = aktor.system.atrybuty.wola.pula;
+  await aktor.update({ "system.heroizm.wartosc": aktor.system.heroizm.wartosc - 1 });
+  await zmienKarte(message, { typ: "heroizm", sukcesy });
+  // Heroizm na karcie obrony podnosi też obronę na karcie ataku.
+  if (karta.odpowiedz) {
+    const atak = game.messages.get(karta.odpowiedz.wiadomosc);
+    if (atak) await zmienKarte(atak, { typ: karta.odpowiedz.spor ? "sporPlus" : "obronaPlus", cel: karta.odpowiedz.cel, sukcesy, z: message.id });
+  }
+}
+
 async function obsluzAkcje(message, d, ev) {
   const karta = kartaZWiadomosci(message);
   switch (d.akcja) {
-    case "heroizm": {
-      const aktor = await fromUuid(karta.aktor);
-      if (!aktor?.isOwner) return;
-      if (aktor.system.heroizm.wartosc <= 0) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakHeroizmu"));
-      const sukcesy = aktor.system.atrybuty.wola.pula;
-      await aktor.update({ "system.heroizm.wartosc": aktor.system.heroizm.wartosc - 1 });
-      await zmienKarte(message, { typ: "heroizm", sukcesy });
-      // Heroizm na karcie obrony podnosi też obronę na karcie ataku.
-      if (karta.odpowiedz) {
-        const atak = game.messages.get(karta.odpowiedz.wiadomosc);
-        if (atak) await zmienKarte(atak, { typ: karta.odpowiedz.spor ? "sporPlus" : "obronaPlus", cel: karta.odpowiedz.cel, sukcesy, z: message.id });
-      }
-      return;
-    }
     case "wesprzyj": {
       const { wesprzyj } = await import("../walka/wsparcie.mjs");
       return wesprzyj(message, { szybki: ev.shiftKey });

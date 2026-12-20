@@ -1,4 +1,6 @@
 /**
+ * Menu prawego przycisku na kartach czatu: Kość Heroizmu i test sporny.
+ *
  * Test sporny z dwóch gotowych rzutów (wzór WFRP4e): prawy przycisk na teście albo ataku → „Rozpocznij test sporny”,
  * potem na rzucie przeciwnika → „Broń się tym testem”. Wynik pokazuje karta pierwszego rzutu, tak samo jak przy celu
  * zaznaczonym przed rzutem. Rozpoczęty test pamięta tylko komputer, na którym go kliknięto.
@@ -7,7 +9,7 @@ import { SYSTEM_ID } from "../config.mjs";
 import { moznaRozpoczacSpor, moznaBronicSie } from "../rules/starcie.mjs";
 import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { stanObroncy, zuzyjOdsloniecie } from "../walka/atak.mjs";
-import { kartaZWiadomosci, ocenKarte, wKolejceKart, zapiszKarte } from "./karty.mjs";
+import { kartaZWiadomosci, ocenKarte, uzyjHeroizmu, wKolejceKart, zapiszKarte } from "./karty.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 
 const KLASA = "eleora-spor-start";
@@ -151,7 +153,18 @@ export function zarejestrujMenuSporu() {
 
   Hooks.on("getChatMessageContextOptions", (app, pozycje) => {
     const wiadomosc = li => game.messages.get(li.dataset.messageId);
+    const zglosBlad = err => {
+      console.error(err);
+      ui.notifications.error(err.message);
+    };
     pozycje.push({
+      label: "EL.Karta.koscHeroizmu", icon: "fa-solid fa-star",
+      visible: li => {
+        const karta = widocznaKarta(wiadomosc(li));
+        return !!karta && !karta.trybProg && wlasciciel(karta);
+      },
+      onClick: (event, li) => uzyjHeroizmu(wiadomosc(li)).catch(zglosBlad)
+    }, {
       label: "EL.Spor.rozpocznij", icon: "fa-solid fa-khanda",
       visible: li => !rozpoczeta() && moznaRozpoczacSpor(widocznaKarta(wiadomosc(li))),
       onClick: (event, li) => rozpocznij(wiadomosc(li))
@@ -162,10 +175,7 @@ export function zarejestrujMenuSporu() {
         const odpowiedz = widocznaKarta(wiadomosc(li));
         return moznaBronicSie(karta, odpowiedz) && (game.user.isGM || wlasciciel(karta) || wlasciciel(odpowiedz));
       },
-      onClick: (event, li) => bron(wiadomosc(li)).catch(err => {
-        console.error(err);
-        ui.notifications.error(err.message);
-      })
+      onClick: (event, li) => bron(wiadomosc(li)).catch(zglosBlad)
     }, {
       label: "EL.Spor.przerwij", icon: "fa-solid fa-xmark",
       visible: li => !!rozpoczeta() && !!widocznaKarta(wiadomosc(li)),

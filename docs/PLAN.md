@@ -175,7 +175,7 @@ Opis w zwykłym Markdown albo HTML…
    - ±kostki z modyfikatorów i stanów, każda pozycja z nazwą źródła;
    - Trudność, Wsparcie;
    - karta czatu: sukcesy, Przebicie, opis z tabeli wyników, krytyczna porażka/sukces;
-   - przycisk „Kość Heroizmu” (+Wola sukcesów).
+   - „Użyj Kości Heroizmu” w menu prawego przycisku (+Wola sukcesów).
 3. **Atak / test sporny**:
    - atak vs Obrona celu;
    - reakcje obrońcy jako przyciski (Unik, Parowanie, Zasłona);
@@ -218,7 +218,8 @@ Wycinek etapu 1 do pierwszych testów przy stole, oparty na karcie z Roll20.
 - Karta postaci z zakładkami jak w Roll20 (Wszystko / Postać / Bitwa / Archetyp / Ekwipunek / Doświadczenie);
   wzory Zdrowia, Obrony, Zasłony, Parowania, Uniku, Zatrucia, Prędkości, Ciężaru, Splendoru i PD z sheetworkerów.
 - Okno testu w stylu WFRP: każde źródło puli z nazwą, do odznaczenia lub zmiany; nazwane bonusy umiejętności;
-  Trudność, Wsparcie, dodatkowe kości. Shift+klik pomija okno. Karta czatu z przyciskiem Kości Heroizmu.
+  Trudność, Wsparcie, dodatkowe kości. Shift+klik pomija okno. Kość Heroizmu w menu prawego
+  przycisku na rzucie.
 - Atak z celem: modyfikatory walki w oknie (flanka, dystans, płaz, druga broń, rodzaje broni); na karcie
   przyciski obrońcy (Obrona, Unik, Parowanie, Bez obrony); wynik z rozbiciem obrażeń, miejscem trafienia, przyciskiem
   „Zadaj obrażenia” i propozycją stanu (Obuchowa → Oszołomienie, Sieczna → Krwawienie). Gracze bez uprawnień działają

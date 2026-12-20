@@ -98,7 +98,8 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
 - **Shift + klik** rzuca od razu, bez okna.
 - Test samego atrybutu rzuca podwójną pulą.
 - Wynik w czacie pokazuje kości, sukcesy, Przebicie oraz krytyczny sukces albo porażkę.
-- Przycisk **„Kość Heroizmu”** pod wynikiem dodaje sukcesy równe Woli i zabiera 1 Heroizm.
+- **Kość Heroizmu:** kliknijcie rzut na czacie prawym przyciskiem i wybierzcie **„Użyj Kości Heroizmu”**. Dodaje
+  sukcesy równe Woli i zabiera 1 Heroizm. Przycisku pod wynikiem już nie ma.
 - **Test sporny poza walką:** zaznaczcie cel (T) i kliknijcie umiejętność. W oknie testu pojawi się „Test sporny z: …”
   i wybór, czym rzuca przeciwnik (domyślnie tą samą umiejętnością). Właściciel celu dostaje pod wynikiem przycisk
   **„Odpowiedz”**, a karta pokazuje zwycięzcę. Remis wygrywa ten, kto zaczął test (ale 0 : 0 nie). Żeby rzucić
@@ -503,7 +504,7 @@ zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, kt�
 
 - [ ] Karta: utworzenie postaci, wpisanie atrybutów, przełączanie zakładek. Czy Zdrowie i Obrona zgadzają się z Roll20?
 - [ ] Przeciągnięcie broni i pancerza z kompendium, założenie ich i sprawdzenie, czy zmienia się Pancerz i Obrona.
-- [ ] Test umiejętności z Trudnością, potem Kość Heroizmu.
+- [ ] Test umiejętności z Trudnością, potem Kość Heroizmu (prawy klik na rzucie).
 - [ ] Atak na BN-a: każda obrona (Obrona, Unik, Parowanie, Bez obrony), potem „Zadaj obrażenia”.
 - [ ] To samo zrobione przez gracza, który nie jest MG, na celu, którego nie jest właścicielem. Ten przypadek wymaga,
       żeby MG był zalogowany.
