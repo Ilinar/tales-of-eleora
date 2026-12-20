@@ -26,29 +26,38 @@ Przy błędzie żadne kompendium się nie buduje, więc literówka nie trafi do 
 
 ## Dodawanie wpisów w Foundry
 
-Zdolności, okrzyki, zaklęcia, receptury, przedmioty, bestie, archetypy, typy, plemiona i stany można też przygotować
-w Foundry, bez pisania plików.
+Przedmiot, który gracz dodał na karcie postaci, nie trafia do Podręcznika sam. MG zapisuje go do pliku, a osoba, która
+ma projekt na komputerze, dołącza go do następnej wersji. Tak samo przenosi się zdolności, okrzyki, zaklęcia,
+receptury, bestie, archetypy, typy, plemiona i stany.
 
 1. **Gracz** tworzy wpis na karcie swojej postaci. Może go od razu używać.
-2. **MG** tworzy w swoim świecie kompendium przedmiotów, np. „Nowe wpisy”, i przeciąga do niego te wpisy, które mają
-   trafić do Podręcznika. Bestie zbiera w osobnym kompendium aktorów.
-3. **MG** klika kompendium prawym przyciskiem i wybiera **Zapisz do pliku dla Podręcznika**. Plik `.json` zapisze się
-   w pobranych.
-4. **Osoba, która ma projekt na komputerze**, uruchamia `npm run import-tresci -- "ścieżka/do/pliku.json"`. Polecenie tworzy pliki
+2. **MG** tworzy w swoim świecie kompendium przedmiotów, np. „Nowe wpisy”, i przeciąga do niego z kart to, co ma zostać
+   na stałe. Bestie zbiera w osobnym kompendium aktorów.
+3. **MG** klika to kompendium prawym przyciskiem i wybiera **Zapisz do pliku dla Podręcznika**. Plik `.json` zapisuje
+   się w pobranych. MG wysyła go osobie, która ma projekt na komputerze.
+4. **Osoba, która ma projekt na komputerze**, uruchamia w folderze projektu poniższe polecenie. Tworzy ono pliki
    w `content/` i wypisuje, co trzeba sprawdzić.
-5. Po przejrzeniu zmian wpisy trafiają do wszystkich z następną wersją.
 
-Nie dopisuj niczego do kompendiów Podręcznika w Foundry. Aktualizacja zastępuje je nowymi i Twoje wpisy znikną.
+   ```
+   npm run import-tresci -- "C:\ścieżka\do\pliku.json"
+   ```
 
-- Jeśli wpis o tej samej nazwie już jest w `content/`, polecenie go pomija. Żeby go zastąpić, dodaj na końcu
-  `--nadpisz`. Zastąpi to wszystkie wpisy, których nazwy się powtarzają, więc zostaw w kompendium tylko te, które chcesz zmienić.
-- Zdolności z poziomu archetypu albo typu nie przenosi się osobno. Przeciągnij do kompendium cały archetyp albo typ
-  z karty postaci, bo zmiany w zdolności zapisują się także w nim.
-- Zdolność dopisana na karcie osobno staje się atutem użytkowym. Sprawdź w pliku jej `rodzaj` i `koszt`.
-- Plemię i stan przeciągaj z kompendium Podręcznika, a nie z karty postaci. Na karcie mają już umiejętności wybrane przez gracza.
-- Ilość sztuk przedmiotu i amunicja zapisują się takie, jakie były na karcie. Sprawdź je w pliku.
-- Z bestii nie przenosi się rozmiar i osobny obraz żetonu, a z opisu kolory i filmy. Polecenie wypisze, co pominęło.
-- Wybieraj ikony, które są w Foundry. Własnego obrazka inni nie mają, więc polecenie wstawi zamiast niego domyślną ikonę.
+5. **Ta sama osoba** przegląda nowe pliki, sprawdza je poleceniem `npm run build-packs` i wydaje kolejną wersję.
+   Po aktualizacji wpisy są w Podręczniku u wszystkich.
+
+Na co uważać:
+
+- **Nie dodawaj niczego bezpośrednio do kompendiów Podręcznika w Foundry.** Aktualizacja je zastępuje i Twoje wpisy znikną.
+- **Wpis o nazwie, która już jest w `content/`, zostanie pominięty.** Żeby go zastąpić, dodaj na końcu polecenia
+  `--nadpisz`. Zastąpi to wszystkie wpisy o powtarzających się nazwach, więc zostaw w kompendium tylko te, które chcesz
+  zmienić.
+- **Ilość sztuk i amunicja** zapisują się takie, jakie były na karcie. Sprawdź je w pliku.
+- **Własne obrazki się nie przenoszą.** Polecenie wstawia zamiast nich domyślną ikonę, dlatego wybieraj ikony, które są w Foundry.
+- **Zdolności z archetypu albo typu nie przenosi się osobno.** Przeciągnij z karty do kompendium cały archetyp albo typ,
+  bo zmiany w zdolności zapisują się także w nim.
+- **Zdolność dopisana na karcie osobno** staje się atutem użytkowym. Sprawdź w pliku jej `rodzaj` i `koszt`.
+- **Plemię i stan przeciągaj z Podręcznika, a nie z karty.** Na karcie mają już umiejętności wybrane przez gracza.
+- **Z bestii** nie przenosi się rozmiar i osobny obraz żetonu, a **z opisów** kolory i filmy. Polecenie wypisze, co pominęło.
 
 ## Budowa pliku
 
