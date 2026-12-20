@@ -1,6 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 20 grudnia 2026 · wersja 0.8.0: cechy i przedmioty plemienia, krok „Ekwipunek” w kreatorze,
+Ostatnia aktualizacja: 20 grudnia 2026 · wersja 0.9.0: lista z kompendium po kliknięciu „+”, atuty zmieniające początek gry;
+w 0.8.0 cechy i przedmioty plemienia, krok „Ekwipunek” w kreatorze,
 przełącznik „Noszony”, zapis kompendium do pliku; w 0.7.0 przycisk „Stwórz postać” dla graczy, imię i portret w kreatorze;
 w 0.6.0 kreator postaci, nowy wygląd karty i czatu, efekty czasowe ze stanami,
 test sporny z dwóch gotowych rzutów, obrona przed testem umiejętności; w 0.5.0 PD liczone z karty, plemię i stan z listy, zdolności jako osobne
@@ -42,6 +43,9 @@ w kreatorze, krótkie opisy plemion i stanów, powrót do okna stanu oraz cały 
 krok „Ekwipunek” z liczeniem zakupów, zmiana plemienia i stanu oraz przełącznik „Noszony”. Zapisu kompendium do pliku
 nikt jeszcze w Foundry nie sprawdził.
 
+**Wersja 0.9.0, sprawdzona automatem w Foundry:** lista z kompendium po kliknięciu „+” na karcie postaci oraz atuty, które dają
+albo zabierają rzeczy na początku gry. Listy na kartach BN-ów i bestii nikt jeszcze nie sprawdził.
+
 ## Instalacja
 
 Instaluje tylko MG, w Foundry v14 (v13 obsługiwała tylko wersja 0.2.1):
@@ -73,7 +77,7 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
 - **Dodawanie z listy:** „+” przy broni, pancerzu, tarczy, przedmiotach, cechach, recepturach, okrzykach i zaklęciach
   otwiera listę z kompendium, tak jak przy plemieniu. Długą listę zawęża pole „Szukaj”. Gdy nie ma tego, czego szukacie,
   „Stwórz własny wpis” tworzy pusty. Jeśli lista byłaby pusta (tak jest na razie z zaklęciami), pusty wpis powstaje od razu.
-  Przeciąganie z kompendiów nadal działa. (Nowość po wersji 0.8.0, sprawdzona automatem w Foundry.)
+  Przeciąganie z kompendiów nadal działa. (Nowość w wersji 0.9.0, sprawdzona automatem w Foundry.)
 - Broń, pancerz i tarczę zakłada się przełącznikiem. Pancerz ma typ: lekki,
   średni albo ciężki. Założone pancerze się sumują, a które wolno nosić razem, pilnuje gracz.
 - Sekcja „Specjalne Rzuty” mieści nietypowe rzuty postaci.
@@ -665,7 +669,7 @@ zamknąć i wrócić do niego później.
 
 ## Plan
 
-- **Teraz:** testy wersji 0.8.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
+- **Teraz:** testy wersji 0.9.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
   z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
 - **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
 - **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.

@@ -1,14 +1,15 @@
 **Przed aktualizacją zrób kopię świata.**
 
 Nowe w tej wersji:
-- **Plemię daje cechy i przedmioty.** Po wybraniu plemienia postać od razu ma jego cechy plemienne. Bereg dostaje Łzę Svara,
-  Khar Czekotę, Leorianin fajkę, Smołycz Maskę Pylarza, a Maz wszystkie receptury 1 poziomu. Luborianin wybiera łuk i trofeum,
-  a Rzeczniak swoje pochodzenie.
-- **Krok „Ekwipunek” w kreatorze.** Gracz dodaje rzeczy z listy i widzi, ile wydał i na ile pozwala jego stan.
-- **Ubiór i ozdoby można zdjąć.** Zdjęta rzecz nie daje Splendoru ani efektów. Przedmioty mogą mieć efekty tak jak atuty.
-- **Własne wpisy do Podręcznika.** MG może zapisać kompendium do pliku i wysłać go osobie, która wydaje system.
+- **„+” na karcie otwiera listę z kompendium.** Broń, pancerz, tarczę, przedmiot, cechę, recepturę, okrzyk i typ wybierasz
+  z listy, tak samo jak plemię. Długą listę zawęża pole „Szukaj”. Gdy na liście nie ma tego, czego szukasz, kliknij
+  „Stwórz własny wpis”.
+- **Atut może zmienić początek gry.** Daje albo zabiera pieniądze i rzeczy, może też dać umiejętności startowe. W kreatorze
+  karta zmienia się od razu, a po usunięciu atutu wszystko wraca. Przy gotowej postaci Foundry najpierw pyta.
+- **Sześć nowych atutów w Podręczniku:** Bogaty, Szabla po dziadku, Bez grosza przy duszy, Bękart, Siódmy Syn
+  i Wydziedziczony.
 
-Nowości z tej wersji, oprócz zapisu kompendium do pliku, sprawdził w Foundry automat. Nadal zgłaszajcie wszystko, co działa inaczej niż przy stole.
+Nowości z tej wersji sprawdził w Foundry automat. Listy nie klikał tylko na kartach BN-ów i bestii. Nadal zgłaszajcie wszystko, co działa inaczej niż przy stole.
 Co jest, co sprawdzić i jak zgłaszać błędy:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
 
@@ -17,7 +18,7 @@ Co jest, co sprawdzić i jak zgłaszać błędy:
 2. Na zakładce z modułami zaktualizuj też **Tales of Eleora: Podręcznik**. Jeśli go jeszcze nie masz (wersja 0.3.1
    i starsze), zainstaluj go i włącz w świecie (kroki 4 i 5 niżej).
 
-Postać, która ma już plemię, nie dostanie sama cech i przedmiotów. Żeby je dodać, usuń plemię z karty i wybierz je jeszcze raz.
+Jeśli aktualizujesz z wersji 0.7.0 albo starszej: postać, która ma już plemię, nie dostanie sama cech i przedmiotów. Żeby je dodać, usuń plemię z karty i wybierz je jeszcze raz.
 Khar i Luborianin dostaną wtedy też swoją broń. Jeśli już ją mają, usuń zbędną sztukę.
 
 Jeśli aktualizujesz z wersji 0.5.0 albo starszej, a w zaklęciu, okrzyku, recepturze, atucie albo zdolności masz wpisany
