@@ -503,7 +503,7 @@
       "adnotacje": "Adnotacje do inkantacji",
       "adnotacjeOpis": "Pokazywane na karcie każdej Inkantacji",
       "bezTypu": "Zaklęcia",
-      "brakZaklec": "Brak zaklęć. Przeciągnij zaklęcie z kompendium „Zaklęcia” albo utwórz własne przyciskiem +."
+      "brakZaklec": "Brak zaklęć. Kliknij +, żeby wybrać zaklęcie z listy albo stworzyć własne."
     },
     "Zaklecie": {
       "nowe": "Nowe zaklęcie",
@@ -522,7 +522,7 @@
       "poziomAlchemii": "Poziom Alchemii",
       "poziomAlchemiiOpis": "Poziom Alchemii = Intelekt + Alchemia (z bonusem) + modyfikator.",
       "rodzajNazwa": "Rodzaj",
-      "brak": "Brak receptur. Przeciągnij recepturę z kompendium „Receptury alchemiczne” albo utwórz własną przyciskiem +.",
+      "brak": "Brak receptur. Kliknij +, żeby wybrać recepturę z listy albo stworzyć własną.",
       "rodzaj": {
         "mikstura": "Mikstury", "masc": "Maści", "oliwa": "Oliwy", "trucizna": "Trucizny", "pyl": "Pyły",
         "zastrzyk": "Zastrzyki", "petarda": "Petardy", "raca": "Race", "inne": "Inne"
@@ -532,7 +532,7 @@
       "lista": "Okrzyki",
       "nowy": "Nowy okrzyk",
       "rzut": "Okrzyk: test. Karta w czacie pokazuje Zaliczenia, czyli ile razy działa efekt. Przeciw Hartowi z zaznaczonym celem: test sporny. Shift: bez okna.",
-      "brak": "Brak okrzyków. Przeciągnij okrzyk z kompendium „Okrzyki” albo utwórz własny przyciskiem +.",
+      "brak": "Brak okrzyków. Kliknij +, żeby wybrać okrzyk z listy albo stworzyć własny.",
       "umiejetnosc": "Umiejętność",
       "wymagane": "Wymagane sukcesy",
       "wymaganeOpis": "Każde tyle sukcesów to jedno Zaliczenie, czyli jeden efekt okrzyku (0: bez liczenia).",
@@ -687,8 +687,8 @@
     },
     "Archetyp": {
       "tytul": "Archetyp i Typ",
-      "wskazowka": "Postać nie ma jeszcze archetypu. Kliknij „Dodaj pusty archetyp” i wypełnij go samodzielnie albo przeciągnij typ z kompendium „Archetypy i Typy” (archetyp dojdzie sam).",
-      "przeciagnij": "Kolejny archetyp: kliknij „Dodaj pusty archetyp” albo przeciągnij jego typ z kompendium „Archetypy i Typy”. Każdy następny archetyp kosztuje o 50 PD więcej.",
+      "wskazowka": "Postać nie ma jeszcze archetypu. Kliknij „Dodaj archetyp” i wybierz typ z listy (archetyp dojdzie sam) albo stwórz własny archetyp.",
+      "przeciagnij": "Kolejny archetyp: kliknij „Dodaj archetyp” i wybierz jego typ z listy albo stwórz własny archetyp. Każdy następny archetyp kosztuje o 50 PD więcej.",
       "archetyp": "Archetyp",
       "typ": "Typ",
       "brakArchetypu": "brak archetypu",
@@ -702,7 +702,7 @@
       "usunTyp": "Usuń typ",
       "usunArchetyp": "Usuń archetyp",
       "usunZdolnosci": "Z karty znikną też jego zdolności razem ze wszystkimi zmianami.",
-      "dodajArchetyp": "Dodaj pusty archetyp", "dodajTyp": "Dodaj pusty typ", "dodajZdolnosc": "Dodaj zdolność na pierwszym pustym poziomie",
+      "dodajArchetyp": "Dodaj archetyp", "dodajPustyArchetyp": "Dodaj pusty archetyp", "dodajTyp": "Dodaj typ", "dodajZdolnosc": "Dodaj zdolność na pierwszym pustym poziomie",
       "nowyArchetyp": "Nowy archetyp", "nowyTyp": "Nowy typ",
       "nazwaZdolnosci": "nazwa zdolności",
       "edytujZdolnosc": "Edytuj zdolność",
@@ -728,7 +728,11 @@
       "brakArchetypu": "Nie znaleziono archetypu „{nazwa}” w kompendium. Dodaj go znakiem „+” przy napisie „brak archetypu” na zakładce Archetyp.",
       "wybierz": {
         "plemie": "Wybierz plemię", "stan": "Wybierz stan", "ok": "Wybierz", "zmien": "Wybierz inne z listy",
-        "opis": "Pokaż opis", "swiat": "z tego świata"
+        "opis": "Pokaż opis", "swiat": "z tego świata",
+        "bron": "Wybierz broń", "pancerz": "Wybierz pancerz", "tarcza": "Wybierz tarczę", "przedmiot": "Wybierz przedmiot",
+        "cecha": "Wybierz cechę", "zaklecie": "Wybierz zaklęcie", "receptura": "Wybierz recepturę", "okrzyk": "Wybierz okrzyk",
+        "typ": "Wybierz typ archetypu",
+        "wlasny": "Stwórz własny wpis", "szukaj": "Szukaj", "nicNiePasuje": "Nic nie pasuje."
       },
       "pustaLista": "Lista jest pusta. Włącz moduł z treścią zasad Tales of Eleora w ustawieniach świata.",
       "przeciagnijPlemie": "Wybierz z listy albo przeciągnij z kompendium „Plemiona i Stany”.",
@@ -895,7 +899,7 @@
         "typ": "{nazwa}: poziom {poziom}. Przy tworzeniu postaci typ może mieć najwyżej poziom {limit}."
       },
       "zostaje": "Do zrobienia na karcie",
-      "zaklecia": "Zaklęcia, receptury i okrzyki: przeciągnij je z kompendiów na kartę albo dodaj własne.",
+      "zaklecia": "Zaklęcia, receptury i okrzyki: dodaj je na karcie znakiem +, z listy albo własne.",
       "rysopis": "Opis postaci i portret, jeśli jeszcze go nie ma.",
       "niewydane": "Niewydane PD ({ile}) przepadają. Trafią do „Ręcznych poprawek” na zakładce Doświadczenie.",
       "wpisNiewydane": "Niewydane PD z tworzenia postaci",

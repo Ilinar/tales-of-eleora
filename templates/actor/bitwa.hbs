@@ -64,7 +64,7 @@
     </div>
 
     <div class="panel magia {{#unless (eq panelWalki "magia")}}ukryta{{/unless}}">
-      <h3>{{localize "EL.Magia.nazwa"}} <a class="dodaj" data-action="itemUtworz" data-typ="zaklecie" data-tooltip="EL.Zaklecie.nowe"><i class="fa-solid fa-plus"></i></a></h3>
+      <h3>{{localize "EL.Magia.nazwa"}} <a class="dodaj" data-action="itemDodaj" data-typ="zaklecie" data-tooltip="EL.Zaklecie.nowe"><i class="fa-solid fa-plus"></i></a></h3>
       <div class="mody-grup">
         <div class="stat"><label>{{localize "EL.Magia.moc"}}</label><span class="wyliczone" data-tooltip="EL.Magia.mocOpis">{{s.magia.moc}}</span>
           <input class="mod" type="number" name="system.magia.mocMod" value="{{s.magia.mocMod}}" data-tooltip="EL.Magia.mocMod"></div>
@@ -106,7 +106,7 @@
     </div>
 
     <div class="panel alchemia {{#unless (eq panelWalki "alchemia")}}ukryta{{/unless}}">
-      <h3>{{localize "EL.Receptura.alchemia"}} <a class="dodaj" data-action="itemUtworz" data-typ="receptura" data-tooltip="EL.Receptura.nowa"><i class="fa-solid fa-plus"></i></a></h3>
+      <h3>{{localize "EL.Receptura.alchemia"}} <a class="dodaj" data-action="itemDodaj" data-typ="receptura" data-tooltip="EL.Receptura.nowa"><i class="fa-solid fa-plus"></i></a></h3>
       <div class="stat"><label>{{localize "EL.Receptura.poziomAlchemii"}}</label><span class="wyliczone" data-tooltip="EL.Receptura.poziomAlchemiiOpis">{{s.alchemia.poziom}}</span>
         <input class="mod" type="number" name="system.alchemia.mod" value="{{s.alchemia.mod}}" data-tooltip="EL.Arkusz.mod"></div>
       {{#each receptury}}
@@ -128,7 +128,7 @@
     </div>
 
     <div class="panel okrzyki {{#unless (eq panelWalki "okrzyki")}}ukryta{{/unless}}">
-      <h3>{{localize "EL.Okrzyk.lista"}} <a class="dodaj" data-action="itemUtworz" data-typ="okrzyk" data-tooltip="EL.Okrzyk.nowy"><i class="fa-solid fa-plus"></i></a></h3>
+      <h3>{{localize "EL.Okrzyk.lista"}} <a class="dodaj" data-action="itemDodaj" data-typ="okrzyk" data-tooltip="EL.Okrzyk.nowy"><i class="fa-solid fa-plus"></i></a></h3>
       <ul class="lista-przedmiotow">
         {{#each okrzyki}}
         <li class="draggable" data-item-id="{{item.id}}">

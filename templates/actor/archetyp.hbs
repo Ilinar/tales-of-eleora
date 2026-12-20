@@ -8,10 +8,10 @@
     <header class="archetyp-naglowek">
       <div class="archetyp-nazwy">
         {{#if archetyp}}<span class="draggable" data-item-id="{{archetyp.id}}"><a class="nazwa" data-action="itemEdytuj">{{archetyp.name}}</a></span>
-        {{else}}<span class="brak">{{localize "EL.Archetyp.brakArchetypu"}}</span> {{#if @root.edytowalny}}<a class="dodaj" data-action="itemUtworz" data-typ="archetyp" data-archetyp="{{typ.system.archetyp}}" data-typ-id="{{typ.id}}" data-tooltip="EL.Archetyp.dodajArchetyp"><i class="fa-solid fa-plus"></i></a>{{/if}}{{/if}}
+        {{else}}<span class="brak">{{localize "EL.Archetyp.brakArchetypu"}}</span> {{#if @root.edytowalny}}<a class="dodaj" data-action="itemUtworz" data-typ="archetyp" data-archetyp="{{typ.system.archetyp}}" data-typ-id="{{typ.id}}" data-tooltip="EL.Archetyp.dodajPustyArchetyp"><i class="fa-solid fa-plus"></i></a>{{/if}}{{/if}}
         <span class="separator">/</span>
         {{#if typ}}<span class="draggable" data-item-id="{{typ.id}}"><a class="nazwa" data-action="itemEdytuj">{{typ.name}}</a></span>
-        {{else}}<span class="brak">{{localize "EL.Archetyp.brakTypu"}}</span> {{#if @root.edytowalny}}<a class="dodaj" data-action="itemUtworz" data-typ="typ" data-archetyp="{{archetyp.name}}" data-tooltip="EL.Archetyp.dodajTyp"><i class="fa-solid fa-plus"></i></a>{{/if}}{{/if}}
+        {{else}}<span class="brak">{{localize "EL.Archetyp.brakTypu"}}</span> {{#if @root.edytowalny}}<a class="dodaj" data-action="itemDodaj" data-typ="typ" data-archetyp="{{archetyp.name}}" data-tooltip="EL.Archetyp.dodajTyp"><i class="fa-solid fa-plus"></i></a>{{/if}}{{/if}}
       </div>
       {{#if typ}}
       <label data-tooltip="EL.Archetyp.poziomOpis">{{localize "EL.Arkusz.poziom"}}
@@ -52,6 +52,6 @@
   </section>
   {{/each}}
   {{> "systems/tales-of-eleora/templates/actor/czesci/zdolnosci-luzem.hbs"}}
-  {{#if edytowalny}}<button type="button" class="dodaj-archetyp" data-action="itemUtworz" data-typ="archetyp"><i class="fa-solid fa-plus"></i> {{localize "EL.Archetyp.dodajArchetyp"}}</button>{{/if}}
+  {{#if edytowalny}}<button type="button" class="dodaj-archetyp" data-action="itemDodaj" data-typ="typ" data-nowy="archetyp"><i class="fa-solid fa-plus"></i> {{localize "EL.Archetyp.dodajArchetyp"}}</button>{{/if}}
   {{#if archetypy.length}}<p class="wskazowka">{{localize "EL.Archetyp.przeciagnij"}}</p>{{/if}}
 </section>

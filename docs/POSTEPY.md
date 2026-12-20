@@ -70,7 +70,11 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
   Heroizm i poziom z PD. Wzory pochodzą z karty Roll20.
 - **Ciężar:** udźwig to Siła (plus poprawka w polu obok i atuty). Przekroczenie jest tylko podświetlone. Atut może
   zmniejszyć ciężar wyposażenia.
-- Ekwipunek przeciąga się z kompendiów. Broń, pancerz i tarczę zakłada się przełącznikiem. Pancerz ma typ: lekki,
+- **Dodawanie z listy:** „+” przy broni, pancerzu, tarczy, przedmiotach, cechach, recepturach, okrzykach i zaklęciach
+  otwiera listę z kompendium, tak jak przy plemieniu. Długą listę zawęża pole „Szukaj”. Gdy nie ma tego, czego szukacie,
+  „Stwórz własny wpis” tworzy pusty. Jeśli lista byłaby pusta (tak jest na razie z zaklęciami), pusty wpis powstaje od razu.
+  Przeciąganie z kompendiów nadal działa. (Nowość po wersji 0.8.0.)
+- Broń, pancerz i tarczę zakłada się przełącznikiem. Pancerz ma typ: lekki,
   średni albo ciężki. Założone pancerze się sumują, a które wolno nosić razem, pilnuje gracz.
 - Sekcja „Specjalne Rzuty” mieści nietypowe rzuty postaci.
 - Długą zakładkę przewija się w dół, a nagłówek z zakładkami zostaje na górze. W widoku „Wszystko” przewija się
@@ -188,15 +192,15 @@ do 0 od obrażeń Fizycznych od razu ginie.
   z opisem i efektami. Na zakładce Archetyp nadal widać ją przy jej poziomie; ołówek otwiera ją do edycji, a przełącznik
   wyłącza jej efekty. Gdy poziom spadnie, zdolność znika z karty, a zmiany zostają w archetypie. Usunięcie archetypu albo
   typu usuwa też jego zdolności.
-- **Własny archetyp bez kompendium.** Przycisk „Dodaj pusty archetyp” na zakładce Archetyp tworzy nowy archetyp, „+” przy „brak typu” dodaje
-  pusty typ, a „+” nad kolumną otwiera pierwszy pusty poziom, w którym wpisuje się nazwę, opis i efekty zdolności.
+- **Własny archetyp bez kompendium.** Przycisk „Dodaj archetyp” na zakładce Archetyp otwiera listę typów, a „Stwórz własny wpis”
+  w tym oknie tworzy nowy archetyp. „+” przy „brak typu” dodaje typ, a „+” nad kolumną otwiera pierwszy pusty poziom,
+  w którym wpisuje się nazwę, opis i efekty zdolności.
 - Z gotowych zdolności efekty ma na razie Pewne Parowanie Wojownika. Pozostałe to same opisy.
 - **Ustawienie świata „Koszt poziomu Typu”:** 10 × nowy poziom (podręcznik) albo 5 × nowy poziom (wariant).
 
 ### Reszta starej karty z Roll20 (sprawdzone automatem)
-Wszystko, co miała karta Roll20, jest już w Foundry. Zaklęcia, receptury i okrzyki to przedmioty: przeciąga się je
-z kompendium albo tworzy własne przyciskiem **+** w ramce na zakładce Bitwa (jak na Roll20, gdzie wpisywało się je
-ręcznie).
+Wszystko, co miała karta Roll20, jest już w Foundry. Zaklęcia, receptury i okrzyki są na zakładce Bitwa.
+Przycisk **+** w ramce pozwala wybrać je z listy albo stworzyć własne.
 - **Magia:** ramka Magia pokazuje Moc i Koncentrację. W „Ustawieniach magii” wybiera się atrybut magii, umiejętność
   (Arkana, Obrządki, Empatia, Występy, Alchemia), dodatkowe atrybuty, bonusy Mocy i Koncentracji, Kości Gestów i adnotacje.
   Zaklęcie ma typ magii (grupuje listę, np. Arkana), Poziom, Trudność, Wzmocnienia i modyfikator. Rzut otwiera okno
@@ -477,6 +481,9 @@ zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, kt�
 
 - [ ] Wpisy dla Podręcznika: okrzyk z karty gracza przeciągnijcie do kompendium świata, kliknijcie kompendium prawym
       przyciskiem i wybierzcie „Zapisz do pliku dla Podręcznika”. Powinien pobrać się plik. Gracz nie ma tego polecenia.
+- [ ] Dodawanie z listy: „+” przy okrzykach, wybierzcie Groźbę, jest na karcie. „+” przy recepturach i w polu „Szukaj”
+      część nazwy: zostają tylko pasujące. „+” przy Schowku: wybrana rzecz trafia do Schowka. „Stwórz własny wpis”
+      otwiera pusty przedmiot do wypełnienia.
 
 - [ ] Lista akcji i reakcji: typ Cień na poziomie 3 nie ma „Niosący Pył”, po awansie na 4 ma. Dodanie Kuszy dodaje
       „Precyzję” do Reakcji, usunięcie ją zabiera. Klik reakcji zmniejsza Reakcje (poniżej zera: podświetlenie).
@@ -557,9 +564,9 @@ zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, kt�
       ataku pokazuje obrażenia, a Reakcja znika tylko raz. Kość Heroizmu na każdej z kart poprawia wynik.
 - [ ] Test sporny: z zaznaczonym celem kliknijcie umiejętność, przeciwnik odpowiada przyciskiem. Remis wygrywa
       inicjator. Kość Heroizmu przeciwnika na jego karcie poprawia wynik na karcie sporu.
-- [ ] Archetypy: przeciągnijcie typ Wolni Magowie. Archetyp Mag pojawia się sam. Zmieńcie poziom na 3: poziomy 1–3
+- [ ] Archetypy: „Dodaj archetyp” i z listy typ Wolni Magowie. Archetyp Mag pojawia się sam. Zmieńcie poziom na 3: poziomy 1–3
       są wyraźne, 4 przygaszony, reszta pod „Dalsze poziomy”. Dymek przy poziomie wysyła opis na czat.
-- [ ] Własny archetyp: „Dodaj pusty archetyp” na zakładce Archetyp, potem „+” przy „brak typu”. Na poziomie 1 archetypu wpiszcie nazwę i efekt
+- [ ] Własny archetyp: „Dodaj archetyp” na zakładce Archetyp i „Stwórz własny wpis”, potem „+” przy „brak typu”. Na poziomie 1 archetypu wpiszcie nazwę i efekt
       Obrona +1: zdolność pojawia się przy poziomie, a Obrona rośnie. Zmieńcie nazwę archetypu: typ zostaje z nim połączony.
 - [ ] Wojownik na poziomie 4: Parowanie i Zasłona rosną o 1. Po zejściu na poziom 3 premia znika, po powrocie wraca.
 - [ ] Efekt czasowy: zaklęcie z efektem Obrona −4 na 2 tury, rzućcie je na zaznaczonego przeciwnika i kliknijcie „Nałóż”.

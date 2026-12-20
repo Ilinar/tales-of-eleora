@@ -7,7 +7,7 @@
         <label>{{localize "EL.Sakiewka.gryfy"}} <input type="number" name="system.sakiewka.gryfy" value="{{s.sakiewka.gryfy}}"></label>
         <label>{{localize "EL.Sakiewka.grosze"}} <input type="number" name="system.sakiewka.grosze" value="{{s.sakiewka.grosze}}"></label>
       </div>
-      <h3>{{localize "EL.Bron.lista"}} <a class="dodaj" data-action="itemUtworz" data-typ="bron" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+      <h3>{{localize "EL.Bron.lista"}} <a class="dodaj" data-action="itemDodaj" data-typ="bron" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
       <ul class="lista-przedmiotow">
         {{#each bronie}}
         <li class="draggable {{#unless item.system.zalozona}}nieaktywny{{/unless}}" data-item-id="{{item.id}}">
@@ -19,7 +19,7 @@
         </li>
         {{/each}}
       </ul>
-      <h3>{{localize "EL.Pancerz.lista"}} <a class="dodaj" data-action="itemUtworz" data-typ="pancerz" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+      <h3>{{localize "EL.Pancerz.lista"}} <a class="dodaj" data-action="itemDodaj" data-typ="pancerz" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
       <ul class="lista-przedmiotow">
         {{#each pancerze}}
         <li class="draggable {{#unless system.zalozony}}nieaktywny{{/unless}}" data-item-id="{{id}}">
@@ -30,7 +30,7 @@
         </li>
         {{/each}}
       </ul>
-      <h3>{{localize "EL.Tarcza.lista"}} <a class="dodaj" data-action="itemUtworz" data-typ="tarcza" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+      <h3>{{localize "EL.Tarcza.lista"}} <a class="dodaj" data-action="itemDodaj" data-typ="tarcza" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
       <ul class="lista-przedmiotow">
         {{#each tarcze}}
         <li class="draggable {{#unless system.uzywana}}nieaktywny{{/unless}}" data-item-id="{{id}}">
@@ -46,7 +46,7 @@
 
     <section class="ramka">
       {{#each przedmioty}}
-      <h3>{{nazwa}} <a class="dodaj" data-action="itemUtworz" data-typ="przedmiot" data-miejsce="{{klucz}}" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+      <h3>{{nazwa}} <a class="dodaj" data-action="itemDodaj" data-typ="przedmiot" data-miejsce="{{klucz}}" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
       <ul class="lista-przedmiotow">
         {{#each lista}}
         <li class="draggable {{#if zdjety}}nieaktywny{{/if}}" data-item-id="{{id}}">

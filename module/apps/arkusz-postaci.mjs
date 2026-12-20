@@ -20,7 +20,7 @@ import { poziomyTypu, stanPoziomu, maZdolnosc } from "../rules/rozwoj.mjs";
 import { moznaNalozyc, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { daneNakladania, opisEfektow, opisStanow } from "../walka/efekty-czasowe.mjs";
 import { KreatorPostaci } from "./kreator-postaci.mjs";
-import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy } from "../postac/rozwoj.mjs";
+import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy, wybierzPrzedmiot } from "../postac/rozwoj.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -86,6 +86,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       dodajWpis: ArkuszPostaci.#dodajWpis,
       usunWpis: ArkuszPostaci.#usunWpis,
       itemUtworz: ArkuszPostaci.#itemUtworz,
+      itemDodaj: ArkuszPostaci.#itemDodaj,
       itemWybierz: ArkuszPostaci.#itemWybierz,
       itemEdytuj: ArkuszPostaci.#itemEdytuj,
       itemUsun: ArkuszPostaci.#itemUsun,
@@ -536,8 +537,20 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     await this.document.update({ [sciezka]: lista });
   }
 
-  static async #itemUtworz(ev, el) {
-    const { typ, rodzaj, miejsce, typMagii, archetyp, typId } = el.dataset;
+  /** „+” na karcie: lista z kompendium, a z niej przycisk do własnego wpisu. `data-nowy`: jaki typ ma własny wpis, gdy inny niż na liście. */
+  static async #itemDodaj(ev, el) {
+    if (!this.isEditable) return;
+    // Kopia: zanim użytkownik wybierze, karta może się odświeżyć i podmienić przycisk.
+    const dane = { ...el.dataset };
+    if (await wybierzPrzedmiot(this.document, dane.typ, dane)) await this.#utworz({ ...dane, typ: dane.nowy ?? dane.typ });
+  }
+
+  static #itemUtworz(ev, el) {
+    return this.#utworz(el.dataset);
+  }
+
+  /** Pusty przedmiot na kartę, od razu otwarty do edycji. */
+  async #utworz({ typ, rodzaj, miejsce, typMagii, archetyp, typId }) {
     const system = {};
     if (rodzaj) system.rodzaj = rodzaj;
     if (miejsce) system.miejsce = miejsce;

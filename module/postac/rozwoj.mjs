@@ -14,9 +14,10 @@
  * zmianie archetypu albo typu `uzgodnijZdolnosci` dodaje brakujące, poprawia zmienione i usuwa zbędne. Zmiana
  * zrobiona w samej zdolności zapisuje się też w jej archetypie albo typie, więc obie wersje są zawsze takie same.
  */
-import { SYSTEM_ID, UMIEJETNOSCI, IKONY_PRZEDMIOTOW } from "../config.mjs";
+import { SYSTEM_ID, UMIEJETNOSCI, IKONY_PRZEDMIOTOW, KOMPENDIA_DO_WYBORU, RODZAJE_RECEPTUR } from "../config.mjs";
 import { kompendium } from "../kompendia.mjs";
-import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie } from "../rules/rozwoj.mjs";
+import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie, grupaCechy } from "../rules/rozwoj.mjs";
+import { pasujeDoFrazy } from "../rules/lista.mjs";
 import { czekajaceWybory, kluczWyboru, znacznikPoczatku, flagaPoczatku } from "../rules/plemie.mjs";
 import {
   FLAGA_NALICZONE, FLAGA_KUPIONE, naliczone, naliczonyPoczatek, maPoczatek, taSamaNazwa, sakiewkaPoczatkowa, wGroszach, naSakiewke, zabieraRzecz, doPrzywrocenia
@@ -622,7 +623,8 @@ async function poTypie(aktor, item, opcje) {
   if (stary && stary.system.poziom > item.system.poziom) await item.update({ "system.poziom": stary.system.poziom });
   const nazwa = item.system.archetyp;
   if (!nazwa || aktor.items.some(i => i.type === "archetyp" && i.name === nazwa)) return;
-  const archetyp = await znajdzWKompendiach(nazwa, ["archetypy"]);
+  const archetyp = await znajdzWKompendiach(nazwa, ["archetypy"])
+    ?? game.items.find(i => i.type === "archetyp" && i.visible && i.name === nazwa);
   if (archetyp?.type === "archetyp") await aktor.createEmbeddedDocuments("Item", [archetyp.toObject()], { eleoraBezPytan: true });
   else ui.notifications.info(F("EL.Rozwoj.brakArchetypu", { nazwa }));
 }
@@ -670,6 +672,59 @@ export async function dodajZListy(aktor, uuid) {
   if (item) await aktor.createEmbeddedDocuments("Item", [game.items.fromCompendium(item)], { eleoraZastap: true });
 }
 
+/** Wynik okna z listą, gdy użytkownik woli stworzyć własny wpis. */
+const WLASNY_WPIS = "wlasny";
+
+/** Od tylu pozycji okno z listą ma pole „Szukaj”. */
+const LISTA_Z_SZUKANIEM = 11;
+
+/**
+ * Okno z listą przedmiotów do wyboru.
+ * @param {{uuid: string, nazwa: string, img: string, info?: string, slowa?: string, swiat?: boolean}[]} lista  `slowa`: dodatkowy tekst dla pola „Szukaj”
+ * @param {boolean} [wlasny]  czy pokazać przycisk „Stwórz własny wpis”
+ * @returns {Promise<string|null>}  uuid wybranego, WLASNY_WPIS albo null po zamknięciu okna
+ */
+async function oknoListy({ tytul, lista, wlasny = false }) {
+  const szukanie = lista.length >= LISTA_Z_SZUKANIEM;
+  return DialogV2.wait({
+    window: { title: tytul },
+    classes: ["eleora", "eleora-okno-wyboru"],
+    position: { width: 380 },
+    content: await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/okna/wybor.hbs`, { lista, szukanie }),
+    rejectClose: false,
+    buttons: [
+      { action: "ok", label: L("EL.Rozwoj.wybierz.ok"), icon: "fa-solid fa-check", default: true,
+        callback: (ev, przycisk) => przycisk.form.elements.wybor.value },
+      // Typ „button”: Enter w polu „Szukaj” ma wybierać z listy, a nie tworzyć pusty wpis.
+      ...(wlasny ? [{ action: WLASNY_WPIS, type: "button", label: L("EL.Rozwoj.wybierz.wlasny"), icon: "fa-solid fa-plus" }] : [])
+    ],
+    render: (ev, okno) => {
+      for (const a of okno.element.querySelectorAll("[data-opis]")) {
+        a.addEventListener("click", async e => {
+          e.preventDefault(); // klik w ikonę nie zaznacza pozycji
+          (await fromUuid(a.dataset.opis))?.sheet.render(true);
+        });
+      }
+      const pole = okno.element.querySelector(".eleora-szukaj");
+      pole?.addEventListener("input", () => filtrujListe(okno.element, pole.value));
+      pole?.focus();
+    }
+  });
+}
+
+/** Ukryj pozycje, które nie pasują do frazy. Zaznaczona jest zawsze widoczna; gdy nie ma żadnej, nie da się wybrać. */
+function filtrujListe(okno, fraza) {
+  const wiersze = [...okno.querySelectorAll("[data-szukany]")];
+  for (const w of wiersze) w.hidden = !pasujeDoFrazy(w.dataset.szukany, fraza);
+  const widoczne = wiersze.filter(w => !w.hidden).map(w => w.querySelector("input"));
+  if (!widoczne.some(r => r.checked)) {
+    for (const w of wiersze) w.querySelector("input").checked = false;
+    if (widoczne.length) widoczne[0].checked = true;
+  }
+  okno.querySelector(".nic-nie-pasuje").hidden = widoczne.length > 0;
+  okno.querySelector("button[data-action='ok']").disabled = !widoczne.length;
+}
+
 /**
  * Okno z listą plemion albo stanów: z kompendium „Plemiona i Stany” i z przedmiotów świata, które gracz widzi.
  * Wybrany przedmiot trafia na kartę i zastępuje poprzedni; resztą zajmuje się hook createItem.
@@ -679,21 +734,50 @@ export async function dodajZListy(aktor, uuid) {
 export async function wybierzZListy(aktor, typ) {
   const lista = await listaPoczatku(typ);
   if (!lista.length) return ui.notifications.warn(L("EL.Rozwoj.pustaLista"));
-  const uuid = await DialogV2.prompt({
-    window: { title: L(`EL.Rozwoj.wybierz.${typ}`) },
-    classes: ["eleora", "eleora-okno-wyboru"],
-    position: { width: 380 },
-    content: await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/okna/wybor.hbs`, { lista, zKosztem: typ === "stan" }),
-    rejectClose: false,
-    ok: { label: L("EL.Rozwoj.wybierz.ok"), icon: "fa-solid fa-check", callback: (ev, przycisk) => przycisk.form.elements.wybor.value },
-    render: (ev, okno) => {
-      for (const a of okno.element.querySelectorAll("[data-opis]")) {
-        a.addEventListener("click", async e => {
-          e.preventDefault(); // klik w ikonę nie zaznacza pozycji
-          (await fromUuid(a.dataset.opis))?.sheet.render(true);
-        });
-      }
-    }
+  const uuid = await oknoListy({
+    tytul: L(`EL.Rozwoj.wybierz.${typ}`), lista: typ === "stan" ? lista.map(x => ({ ...x, info: `${x.koszt} PD` })) : lista
   });
   return dodajZListy(aktor, uuid);
+}
+
+/** Krótka informacja przy pozycji listy: cena, koszt w PD, rodzaj i poziom… */
+function infoNaLiscie(typ, s) {
+  switch (typ) {
+    case "cecha": return s.koszt ? `${grupaCechy(s.rodzaj) === "negatywne" ? "+" : ""}${Math.abs(s.koszt)} PD` : "";
+    case "receptura": return `${L(RODZAJE_RECEPTUR[s.rodzaj]?.etykieta ?? "EL.Receptura.rodzaj.inne")} · ${L("EL.Zaklecie.poziom")} ${s.poziom ?? 1}`;
+    case "zaklecie": return [s.typMagii, `${L("EL.Zaklecie.poziom")} ${s.poziom ?? 1}`].filter(Boolean).join(" · ");
+    case "okrzyk": return s.umiejetnosc ? nazwaUmiejetnosci(s.umiejetnosc) : "";
+    case "typ": return s.archetyp ?? "";
+    default: return s.cena ?? "";
+  }
+}
+
+/**
+ * „+” na karcie: lista z kompendium i ze świata, a wybrany przedmiot trafia na kartę.
+ * @param {Actor} aktor
+ * @param {string} typ         typ przedmiotu (klucz KOMPENDIA_DO_WYBORU)
+ * @param {string} [rodzaj]    tylko cechy tego rodzaju
+ * @param {string} [pomin]     zamiast `rodzaj`: wszystkie cechy oprócz tego rodzaju (karta bestii)
+ * @param {string} [miejsce]   sekcja ekwipunku, do której trafi przedmiot
+ * @param {string} [archetyp]  tylko typy tego archetypu
+ * @returns {Promise<boolean>}  true, gdy trzeba stworzyć własny wpis (taka decyzja albo pusta lista)
+ */
+export async function wybierzPrzedmiot(aktor, typ, { rodzaj, pomin, miejsce, archetyp } = {}) {
+  const { pack, pola } = KOMPENDIA_DO_WYBORU[typ];
+  // Indeks kompendium ma tylko to, co zapisano w pliku; cecha bez rodzaju jest pozytywna (data/items.mjs).
+  const pasujeRodzaj = r => pomin ? r !== pomin : !rodzaj || r === rodzaj;
+  const lista = (await listaWyboru(pack, typ, pola))
+    .filter(x => (typ !== "cecha" || pasujeRodzaj(x.system.rodzaj ?? "pozytywna")) && (!archetyp || x.system.archetyp === archetyp))
+    .map(x => ({ ...x, info: infoNaLiscie(typ, x.system), slowa: typ === "receptura" ? x.system.rodzaj : "" }))
+    .sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"));
+  if (!lista.length) return true;
+  const uuid = await oknoListy({ tytul: L(`EL.Rozwoj.wybierz.${typ}`), lista, wlasny: true });
+  if (uuid === WLASNY_WPIS) return true;
+  const item = uuid ? await fromUuid(uuid) : null;
+  if (item) {
+    const dane = game.items.fromCompendium(item);
+    if (miejsce) dane.system.miejsce = miejsce;
+    await aktor.createEmbeddedDocuments("Item", [dane]);
+  }
+  return false;
 }

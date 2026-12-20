@@ -1,11 +1,15 @@
+{{#if szukanie}}
+<input type="search" class="eleora-szukaj" placeholder="{{localize 'EL.Rozwoj.wybierz.szukaj'}}" aria-label="{{localize 'EL.Rozwoj.wybierz.szukaj'}}">
+{{/if}}
 <div class="eleora-wybor">
   {{#each lista}}
-  <label>
+  <label data-szukany="{{nazwa}} {{info}} {{slowa}}">
     <input type="radio" name="wybor" value="{{uuid}}" {{#if @first}}checked{{/if}}>
     <img src="{{img}}" alt="">
     <span class="nazwa">{{nazwa}}{{#if swiat}} <span class="dopisek">({{localize "EL.Rozwoj.wybierz.swiat"}})</span>{{/if}}</span>
-    {{#if @root.zKosztem}}<span class="dopisek">{{koszt}} PD</span>{{/if}}
+    {{#if info}}<span class="dopisek">{{info}}</span>{{/if}}
     <a data-opis="{{uuid}}" data-tooltip="EL.Rozwoj.wybierz.opis"><i class="fa-solid fa-book-open"></i></a>
   </label>
   {{/each}}
+  <p class="nic-nie-pasuje" hidden>{{localize "EL.Rozwoj.wybierz.nicNiePasuje"}}</p>
 </div>

@@ -235,6 +235,8 @@
 /* Okno wyboru plemienia i stanu: kolory tekstu z motywu Foundry, bo okno nie ma tła pergaminu. */
 .eleora-wybor { display: flex; flex-direction: column; gap: 0.2rem; max-height: 60vh; overflow-y: auto; }
 .eleora-wybor label { display: flex; gap: 0.5rem; align-items: center; cursor: pointer; }
+.eleora-wybor label[hidden], .eleora-wybor [hidden] { display: none; }
+.eleora-szukaj { margin-bottom: 0.4rem; }
 .eleora-wybor img { width: 32px; height: 32px; object-fit: cover; border: none; }
 .eleora-wybor .nazwa { flex: 1; }
 .eleora-wybor.z-opisami label { align-items: flex-start; padding: 0.3rem 0; }

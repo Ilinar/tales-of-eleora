@@ -188,6 +188,19 @@ export const RODZAJE_RECEPTUR = {
   inne:     { etykieta: "EL.Receptura.rodzaj.inne",     folder: "inne",     nazwaFolderu: "Inne" }
 };
 
+/** Skąd „+” na karcie bierze listę do wyboru: typ przedmiotu → kompendium i pola `system` potrzebne na liście. */
+export const KOMPENDIA_DO_WYBORU = {
+  bron:      { pack: "bron",       pola: ["cena"] },
+  pancerz:   { pack: "pancerze",   pola: ["cena"] },
+  tarcza:    { pack: "pancerze",   pola: ["cena"] },
+  przedmiot: { pack: "przedmioty", pola: ["cena"] },
+  cecha:     { pack: "atuty",      pola: ["rodzaj", "koszt"] },
+  zaklecie:  { pack: "zaklecia",   pola: ["typMagii", "poziom"] },
+  receptura: { pack: "receptury",  pola: ["rodzaj", "poziom"] },
+  okrzyk:    { pack: "okrzyki",    pola: ["umiejetnosc"] },
+  typ:       { pack: "archetypy",  pola: ["archetyp"] }
+};
+
 /** Ikony nowych przedmiotów tworzonych z karty (pliki z rdzenia Foundry). */
 export const IKONY_PRZEDMIOTOW = {
   plemie: "icons/environment/people/group.webp",

@@ -113,7 +113,7 @@
   {{!-- Cechy i Akcje dodatkowe --}}
   <div class="dwie-kolumny">
     <section class="ramka">
-      <h3>{{localize "EL.Bestia.cechy"}} <a class="dodaj" data-action="itemUtworz" data-typ="cecha" data-rodzaj="bojowa" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+      <h3>{{localize "EL.Bestia.cechy"}} <a class="dodaj" data-action="itemDodaj" data-typ="cecha" data-rodzaj="bojowa" data-pomin="akcja" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
       <ul class="lista-przedmiotow">
         {{#each cechyBestii}}
         <li class="draggable" data-item-id="{{id}}" data-tooltip="{{system.opis}}">
@@ -125,7 +125,7 @@
       </ul>
     </section>
     <section class="ramka">
-      <h3>{{localize "EL.Cecha.akcja"}} <a class="dodaj" data-action="itemUtworz" data-typ="cecha" data-rodzaj="akcja" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
+      <h3>{{localize "EL.Cecha.akcja"}} <a class="dodaj" data-action="itemDodaj" data-typ="cecha" data-rodzaj="akcja" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h3>
       <ul class="lista-przedmiotow">
         {{#each akcjeBestii}}
         <li class="draggable" data-item-id="{{id}}" data-tooltip="{{system.opis}}">

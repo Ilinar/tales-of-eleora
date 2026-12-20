@@ -36,7 +36,7 @@
     <section class="ramka cechy">
       <h3>{{localize "EL.Arkusz.cechyIZdolnosci"}}</h3>
       {{#each cechy}}
-      <h4>{{nazwa}} <a class="dodaj" data-action="itemUtworz" data-typ="cecha" data-rodzaj="{{klucz}}" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+      <h4>{{nazwa}} <a class="dodaj" data-action="itemDodaj" data-typ="cecha" data-rodzaj="{{klucz}}" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
       <ul class="lista-przedmiotow">
         {{#each lista}}
         <li class="draggable" data-item-id="{{id}}">
