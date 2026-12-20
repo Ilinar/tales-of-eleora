@@ -4,7 +4,7 @@
  */
 import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, STANY, TYPY_OBRAZEN } from "../config.mjs";
 import {
-  maCzasowy, poTurze, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy,
+  maCzasowy, poTurze, ktoOdlicza, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy,
   liczbaRazy, pomnozEfekt
 } from "../rules/efekty-czasowe.mjs";
 import { daneKrwawienia } from "../rules/krwawienie.mjs";
@@ -40,6 +40,23 @@ export const opisEfektow = (efekty = []) => efekty.map(opisEfektu).join(", ");
 const opisTur = tury => tury > 0 ? F("EL.Efekt.ileTur", { ile: tury }) : L("EL.Efekt.bezLimitu");
 
 /**
+ * Czas efektu słowami: „tury: 2” albo „tury: 1 (do początku tury postaci Ilinar)”. `kto`: imię tego, kto użył;
+ * bez niego (albo gdy liczy cel) sama liczba tur.
+ */
+export function opisCzasu({ tury, koniec = "turaCelu" }, kto = "") {
+  const ile = opisTur(tury);
+  if (!(tury > 0) || koniec === "turaCelu" || !kto) return ile;
+  return `${ile} (${F(`EL.Efekt.koniecKto.${koniec}`, { nazwa: kto })})`;
+}
+
+/** Czas efektu na karcie postaci: imię tego, kto użył, tylko gdy to on liczy tury (jest w walce albo walki nie ma). */
+export function opisCzasuEfektu(system) {
+  const walka = game.combats.find(c => c.started && c.combatants.some(x => x.actor?.uuid === system.uzywajacy));
+  const liczy = !game.combats.some(c => c.started) || (walka && ktoOdlicza(system, uczestnicyWalki(walka)).kto !== "cel");
+  return opisCzasu(system, liczy ? nazwaAktora(system.uzywajacy) : "");
+}
+
+/**
  * Dane przycisków „Nałóż” dla zaklęcia, okrzyku, receptury, atutu, zdolności albo broni: co nałożyć i na kogo (cele zaznaczone
  * w chwili użycia). Null, gdy przedmiot niczego nie nakłada.
  */
@@ -48,7 +65,7 @@ export function daneNakladania(aktor, item) {
   if (!maCzasowy(czasowy)) return null;
   return {
     nazwa: czasowy.nazwa || item.name, img: item.img, klucz: item.uuid, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${item.name}`,
-    tury: czasowy.tury, coIle: czasowy.coIle ?? 1, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy.efekty), puleAtrybutow(aktor.system)), stany: foundry.utils.deepClone(czasowy.stany),
+    tury: czasowy.tury, koniec: czasowy.koniec ?? "turaCelu", coIle: czasowy.coIle ?? 1, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy.efekty), puleAtrybutow(aktor.system)), stany: foundry.utils.deepClone(czasowy.stany),
     ...(item.type === "bron" ? { bron: true, prog: item.system.progEfektu } : {}),
     cele: [...game.user.targets].filter(t => t.actor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }))
   };
@@ -72,8 +89,11 @@ const stanyZEfektem = d => d.stany.filter(s => !krwawi(s) && s.stan in STANY);
 /** Co nakłada przedmiot, słowami: efekty i stany ze wspólnym czasem, potem Krwawienia. */
 function opisNakladania(d, krwawienia = d.stany.filter(krwawi)) {
   const wspolne = [opisEfektow(d.efekty), opisStanow(stanyZEfektem(d))].filter(Boolean);
-  return [wspolne.length ? [...wspolne, opisTur(d.tury)].join(", ") : "", ...krwawienia.map(opisStanu)].filter(Boolean).join("; ");
+  return [wspolne.length ? [...wspolne, opisCzasu(d, nazwaAktora(d.aktor))].join(", ") : "", ...krwawienia.map(opisStanu)].filter(Boolean).join("; ");
 }
+
+/** Imię aktora z uuid (pusty tekst, gdy go już nie ma). */
+const nazwaAktora = uuid => (uuid && fromUuidSync(uuid, { strict: false })?.name) || "";
 
 const daneZWiadomosci = message =>
   listaNakladania(message?.getFlag(SYSTEM_ID, "karta")?.nakladanie ?? message?.getFlag(SYSTEM_ID, "nakladanie"));
@@ -140,9 +160,13 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane: d, kluc
   const stany = stanyZEfektem(d).map(({ stan, poziom }) => ({ stan, poziom }));
   const maWpis = d.efekty.length > 0 || stany.length > 0;
   if (maWpis) {
-    // Nałożony w turze tego aktora: ta tura się nie liczy.
+    // Nałożony w turze tego aktora: ta tura się nie liczy (gdy liczy cel).
     const swiezy = d.tury > 0 && game.combats.some(c => c.started && c.combatant?.actor?.uuid === aktor.uuid);
-    const system = { efekty: d.efekty, stany, tury: d.tury, swiezy, zrodlo: d.zrodlo, klucz: d.klucz, aktywna: true };
+    const system = {
+      efekty: d.efekty, stany, tury: d.tury, swiezy, zrodlo: d.zrodlo, klucz: d.klucz, aktywna: true,
+      // Wiadomość sprzed pola „koniec”: wartość z przedmiotu, który nakłada efekt.
+      koniec: d.koniec ?? fromUuidSync(d.klucz, { strict: false })?.system?.czasowy?.koniec ?? "turaCelu", uzywajacy: d.aktor ?? ""
+    };
     // Ten sam efekt drugi raz: liczy się od nowa, zamiast się sumować.
     const stare = aktor.items.filter(i => i.type === "efekt" && i.system.klucz === d.klucz).map(i => i.id);
     if (stare.length) await aktor.deleteEmbeddedDocuments("Item", stare);
@@ -363,12 +387,48 @@ function ramkaNakladania(message, html, d, nr) {
   (html.querySelector(".message-content") ?? html).append(div);
 }
 
-/** Koniec tury postaci (woła aktywny MG): odlicz jej efekty, zakończone usuń i napisz o tym w czacie. */
-export async function efektyNaKoniecTury(aktor) {
+/** Aktorzy świata i niepowiązanych żetonów na scenach. */
+const wszyscyAktorzy = () => [...game.actors, ...game.scenes.contents.flatMap(s => s.tokens.contents).filter(t => !t.actorLink && t.actor).map(t => t.actor)];
+
+/** Uuid aktorów w walce (martwi też, bo zostają w inicjatywie). */
+const uczestnicyWalki = walka => walka.combatants.map(c => c.actor?.uuid).filter(Boolean);
+
+/**
+ * Tura się zaczęła albo skończyła (woła aktywny MG): odlicz efekty, które liczą tę turę, zakończone usuń i napisz
+ * o tym w czacie. U samego aktora liczą się efekty liczone turami celu (na końcu tury), u wszystkich uczestników
+ * te, które nałożył ten aktor i które liczą jego turami (rules/efekty-czasowe.mjs, ktoOdlicza).
+ * @param {Combat} walka
+ * @param {Actor} aktor  ten, czyja tura się zaczęła albo skończyła
+ * @param {"poczatek"|"koniec"} moment
+ */
+export async function odliczEfekty(walka, aktor, moment) {
+  const uczestnicy = uczestnicyWalki(walka);
+  const aktorzy = new Map();
+  for (const c of walka.combatants) if (c.actor) aktorzy.set(c.actor.uuid, c.actor);
+  // Efekt mógł trafić na postać spoza walki (sojusznik bez inicjatywy): ona też traci efekt z turą tego, kto go użył.
+  for (const a of wszyscyAktorzy()) if (!aktorzy.has(a.uuid) && a.items.some(i => i.type === "efekt" && i.system.uzywajacy === aktor.uuid)) aktorzy.set(a.uuid, a);
+  aktorzy.set(aktor.uuid, aktor);
+  for (const posiadacz of aktorzy.values()) {
+    await odliczU(posiadacz, i => {
+      const { kto, moment: kiedy } = ktoOdlicza(i.system, uczestnicy);
+      if (kiedy !== moment) return null;
+      if (kto === "cel") return posiadacz.uuid === aktor.uuid ? i.system : null;
+      // Licząc turami tego, kto użył, tura celu nie ma znaczenia.
+      return kto === aktor.uuid ? { ...i.system, swiezy: false } : null;
+    });
+  }
+}
+
+/**
+ * Odlicz efekty jednej postaci. `liczy(item)` daje dane do poTurze albo null, gdy ten efekt teraz się nie liczy.
+ */
+async function odliczU(aktor, liczy) {
   const minely = [], zmiany = [];
   for (const i of aktor.items) {
     if (i.type !== "efekt") continue;
-    const po = poTurze(i.system);
+    const dane = liczy(i);
+    if (!dane) continue;
+    const po = poTurze(dane);
     if (po === "minal") minely.push(i);
     else if (po !== "bezZmian") zmiany.push({ _id: i.id, system: po });
   }

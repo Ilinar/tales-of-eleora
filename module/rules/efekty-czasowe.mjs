@@ -21,14 +21,41 @@ export function efektyRzucajacego(efekty = [], pule = {}) {
 }
 
 /**
- * Efekt po zakończonej turze postaci, która go ma. `tury: 0` to efekt bez limitu. `swiezy`: nałożony w trakcie
- * tury tej postaci, więc ta tura się jeszcze nie liczy (inaczej premia „na 1 turę” rzucona na siebie od razu by znikła).
+ * Efekt po turze, która go odlicza (ktoOdlicza). `tury: 0` to efekt bez limitu. `swiezy`: nałożony w trakcie
+ * tury postaci, która go ma, więc ta tura się jeszcze nie liczy (inaczej premia „na 1 turę” rzucona na siebie
+ * od razu by znikła). Dotyczy tylko liczenia turami celu.
  * @returns {"bezZmian"|"minal"|{tury: number, swiezy: boolean}}
  */
 export function poTurze({ tury = 0, swiezy = false } = {}) {
   if (swiezy) return { tury, swiezy: false };
   if (!(tury > 0)) return "bezZmian";
   return tury === 1 ? "minal" : { tury: tury - 1, swiezy: false };
+}
+
+/**
+ * Kiedy efekt nakładany na cel się kończy (pole `koniec`):
+ * - `turaCelu`: tury liczy postać, która ma efekt, na koniec swojej tury (Krwawienie, stany);
+ * - `nastepnaTuraUzywajacego`: na początku tury tego, kto użył (okrzyk „do końca rundy”, „do początku twojej następnej tury”);
+ * - `turaUzywajacego`: na koniec tury tego, kto użył („do końca twojej tury”).
+ */
+export const KONIEC_EFEKTU = ["turaCelu", "nastepnaTuraUzywajacego", "turaUzywajacego"];
+
+/** Domyślny koniec efektu: okrzyk trwa do końca rundy, czyli do początku następnej tury krzyczącego. */
+export const domyslnyKoniec = typ => typ === "okrzyk" ? "nastepnaTuraUzywajacego" : "turaCelu";
+
+/**
+ * Czyja tura odlicza efekt i w którym momencie. Martwa postać zostaje w inicjatywie, więc jej tury dalej liczą.
+ * Gdy tego, kto użył, nie ma w walce (MG usunął go z trackera, efekt nałożono poza walką), liczy cel,
+ * żeby efekt nie wisiał bez końca.
+ * @param {{koniec?: string, uzywajacy?: string}} system  dane efektu na postaci
+ * @param {string[]} uczestnicy  uuid aktorów w walce
+ * @returns {{kto: "cel"|string, moment: "poczatek"|"koniec"}}
+ */
+export function ktoOdlicza({ koniec = "turaCelu", uzywajacy = "" } = {}, uczestnicy = []) {
+  if (!KONIEC_EFEKTU.includes(koniec) || koniec === "turaCelu" || !uzywajacy || !uczestnicy.includes(uzywajacy)) {
+    return { kto: "cel", moment: "koniec" };
+  }
+  return { kto: uzywajacy, moment: koniec === "nastepnaTuraUzywajacego" ? "poczatek" : "koniec" };
 }
 
 /**

@@ -18,7 +18,7 @@ import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSC
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
 import { poziomyTypu, stanPoziomu, maZdolnosc } from "../rules/rozwoj.mjs";
 import { moznaNalozyc, trudnoscTamowania } from "../rules/krwawienie.mjs";
-import { daneNakladania, opisEfektow, opisStanow } from "../walka/efekty-czasowe.mjs";
+import { daneNakladania, opisEfektow, opisStanow, opisCzasuEfektu } from "../walka/efekty-czasowe.mjs";
 import { KreatorPostaci } from "./kreator-postaci.mjs";
 import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy, wybierzPrzedmiot } from "../postac/rozwoj.mjs";
 
@@ -239,7 +239,11 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       krwawienia: aktor.krwawienia, ikonaKrwawienia: STANY.krwawienie.ikona,
       mozeKrwawic: moznaNalozyc(aktor.krwawienia),
       tamowanie: game.i18n.format("EL.Krwawienie.tamowanie", { trudnosc: trudnoscTamowania(aktor.krwawienia) }),
-      efektyCzasowe: typ("efekt").map(i => ({ item: i, opis: [opisEfektow(i.system.efekty), opisStanow(i.system.stany)].filter(Boolean).join(", ") })),
+      efektyCzasowe: typ("efekt").map(i => ({
+        item: i, opis: [opisEfektow(i.system.efekty), opisStanow(i.system.stany)].filter(Boolean).join(", "),
+        // Gdy tury liczy ten, kto użył, liczba tur mówi to wprost: „tury: 1 (do początku tury Ilinara)”.
+        czas: opisCzasuEfektu(i.system)
+      })),
       zdolnosciLuzem: typ("zdolnosc").filter(i => !i.system.zrodlo),
       pdKoszty: this.#kosztyPd(),
       pdKlasa: aktor.type === "postac" && s.pd.wartosc < 0 ? "przekroczone" : "",

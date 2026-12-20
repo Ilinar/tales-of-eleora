@@ -31,7 +31,7 @@
       <span class="info">{{opis}}</span>
       <span class="tury" data-tooltip="EL.Efekt.turyOpis">
         {{#if item.system.tury}}<a data-action="efektTury" data-zmiana="-1"><i class="fa-solid fa-minus"></i></a>{{/if}}
-        {{#if item.system.tury}}{{localize "EL.Efekt.ileTur" ile=item.system.tury}}{{else}}{{localize "EL.Efekt.bezLimitu"}}{{/if}}
+        {{czas}}
         <a data-action="efektTury" data-zmiana="1"><i class="fa-solid fa-plus"></i></a>
       </span>
       <a data-action="itemPrzelacz" data-pole="aktywna" class="przelacznik {{#if item.system.aktywna}}wlaczony{{/if}}" data-tooltip="EL.Efekt.przelacz"><i class="fa-solid {{#if item.system.aktywna}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>

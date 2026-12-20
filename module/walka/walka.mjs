@@ -1,5 +1,7 @@
 /**
  * Walka: początek tury resetuje Akcje/Reakcje, koniec tury zadaje obrażenia ze stanów (Krwawienie, Podpalenie).
+ * Początek i koniec tury odliczają efekty czasowe (walka/efekty-czasowe.mjs, odliczEfekty). Foundry woła je też
+ * dla pominiętych uczestników (np. martwych przy „pomijaj pokonanych”), więc ich tury dalej liczą.
  * Metody _onStartTurn/_onEndTurn wykonuje tylko aktywny MG (Foundry tak to wywołuje).
  * Tracker walki pokazuje liczniki Akcji i Reakcji; przekroczenie jest tylko podświetlone (śledzi, nie blokuje).
  *
@@ -16,7 +18,7 @@ import { krwawieniePoTurze } from "../rules/krwawienie.mjs";
 import { porownajInicjatywe, losRemisu, czyZaskoczony } from "../rules/inicjatywa.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { bezCelu } from "../rules/celowanie.mjs";
-import { efektyNaKoniecTury } from "./efekty-czasowe.mjs";
+import { odliczEfekty } from "./efekty-czasowe.mjs";
 
 /** Uczestnik jako dane do porównania kolejności. */
 function doPorownania(c) {
@@ -66,6 +68,8 @@ export class EleoraCombat extends Combat {
   async _onStartTurn(combatant, context) {
     await super._onStartTurn(combatant, context);
     const aktor = combatant.actor;
+    // Błąd przy efektach nie może zatrzymać odnowienia Akcji.
+    if (aktor) await odliczEfekty(this, aktor, "poczatek").catch(err => console.error(`${SYSTEM_ID} | efekty na początku tury`, err));
     if (!aktor?.system?.akcje) return;
     // Tura Zaskoczenia to runda 1 walki z włączoną flagą.
     if (this.getFlag(SYSTEM_ID, "turaZaskoczenia") && context?.round === 1) {
@@ -85,9 +89,9 @@ export class EleoraCombat extends Combat {
   async _onEndTurn(combatant, context) {
     await super._onEndTurn(combatant, context);
     const aktor = combatant.actor;
-    if (!aktor?.system?.akcje) return;
-    if (game.settings.get(SYSTEM_ID, "stanyNaKoniecTury")) await stanyNaKoniecTury(aktor);
-    await efektyNaKoniecTury(aktor);
+    if (!aktor) return;
+    if (aktor.system?.akcje && game.settings.get(SYSTEM_ID, "stanyNaKoniecTury")) await stanyNaKoniecTury(aktor);
+    await odliczEfekty(this, aktor, "koniec");
   }
 }
 

@@ -82,6 +82,11 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 
 ## Walka
 - Tura: 2 Akcje + 1 Reakcja. W Turze Zaskoczenia: 1 Akcja + 1 Reakcja.
+- **Runda** to cykl tur wszystkich postaci; „Runda jednego gracza” trwa od początku jego Tury do początku następnej.
+  **Okrzyk** działa na 3 m i trwa do końca rundy, czyli do początku następnej tury krzyczącego; ten sam okrzyk dwa razy
+  na jednej postaci nie działa (liczy się silniejszy). Krwawienie, Ogłuszenie i inne stany liczą tury postaci, która je ma.
+  W systemie: pole „Kończy się” w efekcie nakładanym (okrzyk domyślnie „na początku następnej tury tego, kto użył”).
+  Martwa postać zostaje w inicjatywie: jej tury dalej odliczają nałożone przez nią efekty, a jej własne Krwawienie dalej działa.
 - Atak to test sporny umiejętności bojowej (Walka wręcz / Broń lekka / Broń ciężka) przeciw Obronie.
 - **Modyfikatory ataku**:
   - dystans: −1 kość za każde pełne 20 m;

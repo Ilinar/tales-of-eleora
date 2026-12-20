@@ -158,6 +158,7 @@ Po kliknięciu cel dostaje efekt na podaną liczbę tur. W archetypie i typie ta
 czasowy:
   nazwa: Złamany duch      # bez tego pola efekt nazywa się jak wpis
   tury: 2                  # 0 = działa, dopóki ktoś go nie usunie
+  koniec: turaUzywajacego  # czyja tura liczy czas (patrz niżej); bez tego pola: okrzyk nastepnaTuraUzywajacego, reszta turaCelu
   efekty:                  # tak samo jak w atutach
     - statystyka: obrona
       wartosc: -2
@@ -173,6 +174,12 @@ czasowy:
       rosnie: true
   coIle: 2                 # tylko w broni i atucie: rośnie raz za każde 2 przebicia (bez tego pola: za każde)
 ```
+
+`koniec` mówi, kiedy mija tura efektu:
+- `turaCelu`: na koniec tury postaci, która ma efekt (np. stany, „cel do końca swojej tury”);
+- `nastepnaTuraUzywajacego`: na początku następnej tury tego, kto użył („do końca rundy”, „do początku twojej
+  następnej tury”); okrzyki mają to bez wpisywania;
+- `turaUzywajacego`: na koniec tury tego, kto użył („do końca twojej tury”).
 
 `rosnie: true` przy efekcie z liczbą albo przy stanie znaczy „za każde…”. W okrzyku liczy się tyle razy, ile Zaliczeń,
 w zaklęciu tyle, ile Wzmocnień, w ataku tyle, ile przebić na danym celu. Atut, zdolność i receptura bez rzutu liczą się

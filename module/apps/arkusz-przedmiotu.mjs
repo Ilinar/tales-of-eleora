@@ -6,7 +6,7 @@ import {
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
 import { maZdolnosc } from "../rules/rozwoj.mjs";
-import { maCzasowy, BEZ_LICZBY } from "../rules/efekty-czasowe.mjs";
+import { maCzasowy, BEZ_LICZBY, KONIEC_EFEKTU } from "../rules/efekty-czasowe.mjs";
 import { scal, zmianaPola } from "../rules/sciezki.mjs";
 import { maPoczatek } from "../rules/poczatek.mjs";
 import { TYPY_RZECZY, nazwyRzeczy, znajdzWKompendiach } from "../postac/rozwoj.mjs";
@@ -120,6 +120,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       rosnieOpis: `EL.Efekt.rosnieOpis.${["okrzyk", "zaklecie", "bron"].includes(item.type) ? item.type : "inne"}`,
       maCoIle: ["bron", "cecha", "zdolnosc", "archetyp", "typ"].includes(item.type),
       opcjeStanow: opcjeStanow(Object.keys(STANY)),
+      opcjeKonca: Object.fromEntries(KONIEC_EFEKTU.map(k => [k, game.i18n.localize(`EL.Efekt.koniecOpcja.${k}`)])),
       // Krwawienie liczy własne tury i ma osobne wpisy, więc nie należy do efektu czasowego.
       opcjeStanowEfektu: opcjeStanow(Object.keys(STANY).filter(k => k !== "krwawienie")),
       zrodloZdolnosci: item.type === "zdolnosc" ? item.actor?.items.get(item.system.zrodlo)?.name : null,

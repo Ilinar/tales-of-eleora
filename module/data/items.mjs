@@ -2,6 +2,7 @@
 import { penetracjaBroni } from "../rules/obrazenia.mjs";
 import { stanLadowania } from "../rules/bron.mjs";
 import { TURY_KRWAWIENIA } from "../rules/krwawienie.mjs";
+import { KONIEC_EFEKTU, domyslnyKoniec } from "../rules/efekty-czasowe.mjs";
 import { RODZAJE_BRONI } from "../config.mjs";
 
 const f = foundry.data.fields;
@@ -25,10 +26,11 @@ const efekty = () => new f.ArrayField(new f.SchemaField({
  * Efekt czasowy, który przedmiot nakłada na cel przyciskiem w czacie (rules/efekty-czasowe.mjs): efekty na tyle tur
  * i stany. `tury: 0` = do usunięcia ręcznie, pusta nazwa = nazwa przedmiotu. Stany znikają razem z efektem;
  * tylko Krwawienie ma własny czas (`stany[].tury`). Efekt i stan z `rosnie` mnoży się przez wynik użycia;
- * przy ataku `coIle` mówi, za ile przebić liczy się jeden raz.
+ * przy ataku `coIle` mówi, za ile przebić liczy się jeden raz. `koniec`: czyja tura odlicza czas (rules/efekty-czasowe.mjs).
  */
-const czasowy = () => new f.SchemaField({
-  nazwa: tekst(), tury: liczba(1, { min: 0 }), efekty: efekty(), coIle: liczba(1, { min: 1 }),
+const koniec = (initial = "turaCelu") => new f.StringField({ required: true, blank: false, initial, choices: KONIEC_EFEKTU });
+const czasowy = (typ = "") => new f.SchemaField({
+  nazwa: tekst(), tury: liczba(1, { min: 0 }), koniec: koniec(domyslnyKoniec(typ)), efekty: efekty(), coIle: liczba(1, { min: 1 }),
   stany: new f.ArrayField(new f.SchemaField({
     stan: tekst("krwawienie"), poziom: liczba(1, { min: 1 }), tury: liczba(TURY_KRWAWIENIA, { min: 1 }), rosnie: new f.BooleanField({ initial: false })
   }))
@@ -175,7 +177,7 @@ export class OkrzykData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), atrybut: tekst("charyzma"), umiejetnosc: tekst("perswazja"),
-      wymagane: liczba(3, { min: 0 }), auto: liczba(0, { min: 0 }), przeciw: tekst(""), czasowy: czasowy()
+      wymagane: liczba(3, { min: 0 }), auto: liczba(0, { min: 0 }), przeciw: tekst(""), czasowy: czasowy("okrzyk")
     };
   }
 }
@@ -204,7 +206,8 @@ export class ZdolnoscData extends foundry.abstract.TypeDataModel {
 }
 
 /**
- * Efekt czasowy na postaci: działa jak atut, ale znika po `tury` turach jej właściciela (0 = do usunięcia ręcznie).
+ * Efekt czasowy na postaci: działa jak atut, ale znika po `tury` turach (0 = do usunięcia ręcznie). Tury liczy
+ * właściciel albo `uzywajacy` (uuid aktora, który nałożył efekt), zależnie od `koniec` (rules/efekty-czasowe.mjs, ktoOdlicza).
  * `klucz` to uuid przedmiotu, który go nałożył: to samo zaklęcie drugi raz odnawia efekt, zamiast go sumować.
  * `stany`: postać ma je, dopóki efekt działa (documents/actor.mjs); Krwawienia tu nie ma, bo liczy własne tury.
  */
@@ -213,7 +216,8 @@ export class EfektData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(),
       stany: new f.ArrayField(new f.SchemaField({ stan: tekst("oszolomienie"), poziom: liczba(1, { min: 1 }) })),
-      tury: liczba(1, { min: 0 }), swiezy: new f.BooleanField({ initial: false }), zrodlo: tekst(), klucz: tekst()
+      tury: liczba(1, { min: 0 }), swiezy: new f.BooleanField({ initial: false }), zrodlo: tekst(), klucz: tekst(),
+      koniec: koniec(), uzywajacy: tekst()
     };
   }
 }
@@ -222,7 +226,7 @@ export class EfektData extends foundry.abstract.TypeDataModel {
 const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czasowy: czasowy() });
 
 const poziomy = () => new f.ArrayField(new f.SchemaField(zdolnosc()), {
-  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, coIle: 1, efekty: [], stany: [] } }))
+  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [] } }))
 });
 
 /**

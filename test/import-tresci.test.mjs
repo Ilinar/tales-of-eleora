@@ -12,7 +12,7 @@ import { daneEksportu } from "../module/rules/eksport.mjs";
 const TRESC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "content");
 
 const efekt = e => ({ rodzaj: "pula", cel: "atak", wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "", atrybut: "", atak: "", ...e });
-const czasowy = c => ({ nazwa: "", tury: 1, efekty: [], stany: [], ...c });
+const czasowy = c => ({ nazwa: "", tury: 1, koniec: "turaCelu", efekty: [], stany: [], ...c });
 const okrzyk = (name, system = {}) => ({
   name, type: "okrzyk", img: "icons/svg/item-bag.svg",
   system: { opis: "<p>Opis.</p>", atrybut: "charyzma", umiejetnosc: "blef", wymagane: 3, auto: 0, przeciw: "", czasowy: czasowy(), ...system }
@@ -96,7 +96,11 @@ test("atut z pieniędzmi i rzeczami wraca z Foundry bez zmian, a pusty nie zosta
 
 test("pole czasowy w pliku: błędy po polsku", () => {
   const plik = c => dokument("okrzyki/x.md", { naglowek: { typ: "okrzyk", nazwa: "X", czasowy: c }, opis: "" });
-  assert.deepEqual(plik({ stany: [{ stan: "szal" }] }).system.czasowy, czasowy({ stany: [{ stan: "szal", poziom: 1, tury: 3 }] }));
+  // Okrzyk bez „koniec” trwa do końca rundy: do początku następnej tury krzyczącego.
+  assert.deepEqual(plik({ stany: [{ stan: "szal" }] }).system.czasowy,
+    czasowy({ koniec: "nastepnaTuraUzywajacego", stany: [{ stan: "szal", poziom: 1, tury: 3 }] }));
+  assert.equal(plik({ koniec: "turaCelu", stany: [{ stan: "szal" }] }).system.czasowy.koniec, "turaCelu");
+  assert.throws(() => plik({ koniec: "rundy", stany: [{ stan: "szal" }] }), /nieznana wartość „koniec: rundy”/);
   assert.throws(() => plik({ stany: [{ stan: "szał" }] }), /nieznany stan „szał”/);
   assert.throws(() => plik({ stany: [{ stan: "szal", poziom: 2 }] }), /najwyżej poziom 1/);
   assert.throws(() => plik({ stany: [{ stan: "szal", tury: 2 }] }), /ma tylko krwawienie/);
@@ -234,4 +238,18 @@ test("efekt rosnący z wynikiem: pola wracają bez zmian, złe użycie daje bł�
   assert.throws(() => plik("bron", { czasowy: { coIle: 0, stany: [{ stan: "szal" }] } }), /coIle/);
   assert.throws(() => plik("okrzyk", { czasowy: { coIle: 2, stany: [{ stan: "szal" }] } }), /„coIle” działa tylko w broni i atucie/);
   assert.throws(() => plik("okrzyk", { czasowy: { stany: [{ stan: "szal", rosnie: "tak" }] } }), /rosnie/);
+});
+
+test("koniec efektu: w pliku tylko, gdy różni się od domyślnego dla typu", t => {
+  const dir = katalog(t);
+  const stany = [{ stan: "szal", poziom: 1, tury: 3 }];
+  const domyslny = czasowy({ koniec: "nastepnaTuraUzywajacego", stany });
+  const r = importuj(eksport(okrzyk("Okrzyk Rundy", { czasowy: domyslny })), { tresc: dir });
+  assert.doesNotMatch(fs.readFileSync(path.join(dir, r.zapisane[0]), "utf8"), /koniec/);
+  assert.deepEqual(czytaj(dir, r.zapisane[0]).system.czasowy, domyslny);
+  const atut = czasowy({ koniec: "turaUzywajacego", stany });
+  const r2 = importuj(eksport({ name: "Petarda Próbna", type: "cecha", img: "icons/svg/item-bag.svg",
+    system: { opis: "", rodzaj: "bojowa", koszt: 0, efekty: [], czasowy: atut } }), { tresc: dir });
+  assert.match(fs.readFileSync(path.join(dir, r2.zapisane[0]), "utf8"), /koniec: turaUzywajacego/);
+  assert.deepEqual(czytaj(dir, r2.zapisane[0]).system.czasowy, atut);
 });

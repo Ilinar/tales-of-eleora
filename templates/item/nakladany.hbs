@@ -5,6 +5,7 @@
   <div class="siatka-pol">
     <label>{{localize "EL.Efekt.nazwa"}} <input type="text" name="{{sciezka}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Efekt.nazwaPodpowiedz'}}"></label>
     <label data-tooltip="EL.Efekt.turyOpis">{{localize "EL.Efekt.tury"}} <input type="number" name="{{sciezka}}.tury" value="{{tury}}" min="0"></label>
+    <label data-tooltip="EL.Efekt.koniecOpis">{{localize "EL.Efekt.koniec"}} <select name="{{sciezka}}.koniec">{{selectOptions @root.opcjeKonca selected=koniec}}</select></label>
     {{#if @root.typ_bron}}<label data-tooltip="EL.Efekt.progOpis">{{localize "EL.Efekt.prog"}} <input type="number" name="system.progEfektu" value="{{@root.s.progEfektu}}" min="0"></label>{{/if}}
     {{#if @root.maCoIle}}<label data-tooltip="EL.Efekt.coIleOpis">{{localize "EL.Efekt.coIle"}} <input type="number" name="{{sciezka}}.coIle" value="{{coIle}}" min="1"></label>{{/if}}
   </div>

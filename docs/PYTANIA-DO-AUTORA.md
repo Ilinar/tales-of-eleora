@@ -88,3 +88,5 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
   Przyjęte: liczą się sukcesy, jak w innych okrzykach.
 - **Okrzyk sporny z mniej niż 3 sukcesami**, który wygrał z Hartem celu: czy działa część bez „za każde 3 sukcesy”
   (np. Szał z Obelgi)? Przyjęte: tak, działa sama ta część.
+- **Stan z okrzyku** (Szał z Obelgi, Uraza z Zagrożenia): czy znika razem z okrzykiem na początku następnej tury
+  krzyczącego, czy trwa do końca tury postaci, która go ma, jak inne stany? Przyjęte: znika razem z okrzykiem.

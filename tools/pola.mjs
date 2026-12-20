@@ -7,6 +7,7 @@ import yaml from "js-yaml";
 import { markdown, podzielPoziomy, podzielPlemie } from "./markdown.mjs";
 import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { TURY_KRWAWIENIA } from "../module/rules/krwawienie.mjs";
+import { KONIEC_EFEKTU, domyslnyKoniec } from "../module/rules/efekty-czasowe.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU
@@ -43,7 +44,7 @@ export const POLA = {
   receptura: { rodzaj: wybor(RODZAJE_RECEPTUR), poziom: liczba, zatrucie: liczba, ilosc: liczba, cena: tekst, czasowy: { typ: "czasowy" } },
   okrzyk: {
     atrybut: wybor(ATRYBUTY), umiejetnosc: { ...wybor(UMIEJETNOSCI), pusty: true },
-    wymagane: liczba, auto: liczba, przeciw: { typ: "wybor", opcje: ["hart"], pusty: true }, czasowy: { typ: "czasowy" }
+    wymagane: liczba, auto: liczba, przeciw: { typ: "wybor", opcje: ["hart"], pusty: true }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("okrzyk") }
   },
   akcja: { koszt: { typ: "koszt", wymagane: true }, wywolanie: { ...wybor(WYWOLANIA), pusty: true } },
   dziennik: {},
@@ -242,12 +243,13 @@ function sprawdzPoczatek(wartosc) {
   return wynik;
 }
 
-const POLA_CZASOWEGO = ["nazwa", "tury", "coIle", "efekty", "stany"];
+const POLA_CZASOWEGO = ["nazwa", "tury", "koniec", "coIle", "efekty", "stany"];
 const POLA_STANU = ["stan", "poziom", "tury", "rosnie"];
 
 /**
  * Efekt nakładany na cel (pole „czasowy”): nazwa, liczba tur (0 = do usunięcia ręcznie), efekty jak w atucie i stany.
  * Efekt albo stan z „rosnie: true” mnoży się przez wynik; „coIle”: przy ataku za ile przebić liczy się raz.
+ * „koniec”: czyja tura odlicza czas (rules/efekty-czasowe.mjs, KONIEC_EFEKTU); bez niego domyślny dla typu (`def.koniec`).
  */
 function sprawdzCzasowy(wartosc, def = {}) {
   if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error("pole „czasowy” musi mieć pod sobą wcięte wiersze, np. „  tury: 2”");
@@ -274,8 +276,10 @@ function sprawdzCzasowy(wartosc, def = {}) {
     return { stan: s.stan, poziom, tury: calkowita(`${gdzie}: „tury”`, s.tury ?? TURY_KRWAWIENIA, 1), ...(rosnie && { rosnie }) };
   });
   if (!efekty.length && !stany.length) throw new Error("czasowy: podaj „efekty” albo „stany”, bo bez nich nie ma czego nałożyć na cel");
+  const koniec = wartosc.koniec ?? def.koniec ?? "turaCelu";
+  if (!KONIEC_EFEKTU.includes(koniec)) throw new Error(`czasowy: nieznana wartość „koniec: ${koniec}”. Dozwolone: ${KONIEC_EFEKTU.join(", ")}`);
   return {
-    nazwa: String(wartosc.nazwa ?? ""), tury: calkowita("czasowy: „tury”", wartosc.tury ?? 1, 0),
+    nazwa: String(wartosc.nazwa ?? ""), tury: calkowita("czasowy: „tury”", wartosc.tury ?? 1, 0), koniec,
     ...(wartosc.coIle !== undefined && { coIle: calkowita("czasowy: „coIle”", wartosc.coIle, 1) }), efekty, stany
   };
 }

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   maCzasowy, poTurze, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, stanyEfektu, zmienListeStanow, rozlozPoziom,
-  juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, liczbaRazy, pomnozEfekt
+  juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, liczbaRazy, pomnozEfekt, ktoOdlicza, domyslnyKoniec
 } from "../module/rules/efekty-czasowe.mjs";
 import { STANY } from "../module/config.mjs";
 import { efektyAtutow, premieStatystyk } from "../module/rules/atuty.mjs";
@@ -145,4 +145,23 @@ test("słabszy wynik po mocniejszym nie nakłada się jeszcze raz", () => {
   assert.equal(nalozonoCoNajmniej(["Actor.a"], "Actor.a", 0, 5), true, "zapis bez mnożnika");
   assert.equal(nalozonoCoNajmniej(["Actor.ab#9"], "Actor.a", 0, 1), false);
   assert.equal(nalozonoCoNajmniej([], "Actor.a", 0, 0), false);
+});
+
+test("ktoOdlicza: czyja tura odlicza efekt", () => {
+  const walka = ["Actor.wilk", "Actor.tester", "Actor.ilinar"];
+  // Stary efekt bez pola i „turaCelu”: liczy ten, kto ma efekt, na koniec swojej tury.
+  assert.deepEqual(ktoOdlicza({}, walka), { kto: "cel", moment: "koniec" });
+  assert.deepEqual(ktoOdlicza({ koniec: "turaCelu", uzywajacy: "Actor.tester" }, walka), { kto: "cel", moment: "koniec" });
+  // Okrzyk testera: znika z wilka i Ilinara na początku następnej tury testera.
+  assert.deepEqual(ktoOdlicza({ koniec: "nastepnaTuraUzywajacego", uzywajacy: "Actor.tester" }, walka), { kto: "Actor.tester", moment: "poczatek" });
+  assert.deepEqual(ktoOdlicza({ koniec: "turaUzywajacego", uzywajacy: "Actor.tester" }, walka), { kto: "Actor.tester", moment: "koniec" });
+  // Tego, kto użył, nie ma w walce albo nie wiadomo, kto użył: liczy cel.
+  assert.deepEqual(ktoOdlicza({ koniec: "nastepnaTuraUzywajacego", uzywajacy: "Actor.obcy" }, walka), { kto: "cel", moment: "koniec" });
+  assert.deepEqual(ktoOdlicza({ koniec: "nastepnaTuraUzywajacego", uzywajacy: "" }, walka), { kto: "cel", moment: "koniec" });
+  assert.deepEqual(ktoOdlicza({ koniec: "cokolwiek", uzywajacy: "Actor.tester" }, walka), { kto: "cel", moment: "koniec" });
+});
+
+test("domyślny koniec efektu: okrzyk do początku tury krzyczącego, reszta do końca tury celu", () => {
+  assert.equal(domyslnyKoniec("okrzyk"), "nastepnaTuraUzywajacego");
+  for (const typ of ["zaklecie", "bron", "cecha", "zdolnosc", "receptura", ""]) assert.equal(domyslnyKoniec(typ), "turaCelu");
 });

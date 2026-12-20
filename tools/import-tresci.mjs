@@ -71,11 +71,13 @@ function efektDoPliku(e) {
   return w;
 }
 
-function czasowyDoPliku(c) {
+/** `domyslny`: koniec efektu, który typ ma bez wpisu w pliku (okrzyk inny niż reszta). */
+function czasowyDoPliku(c, domyslny = "turaCelu") {
   if (!maCzasowy(c)) return undefined;
   const w = {};
   if (c.nazwa) w.nazwa = c.nazwa;
   w.tury = c.tury;
+  if ((c.koniec ?? domyslny) !== domyslny) w.koniec = c.koniec;
   if ((c.coIle ?? 1) !== 1) w.coIle = c.coIle;
   if (c.efekty?.length) w.efekty = c.efekty.map(efektDoPliku);
   if (c.stany?.length) w.stany = c.stany.map(s => ({ stan: s.stan, poziom: s.poziom, ...(s.stan === "krwawienie" && { tury: s.tury }), ...(s.rosnie && { rosnie: true }) }));
@@ -110,7 +112,7 @@ function naglowekZPol(typ, s) {
       v = def.poziomy
         ? lista(s.poziomy).flatMap((p, i) => lista(p.efekty).map(e => ({ ...efektDoPliku(e), odPoziomu: i + 1 })))
         : lista(v).map(efektDoPliku);
-    } else if (def.typ === "czasowy") v = czasowyDoPliku(v);
+    } else if (def.typ === "czasowy") v = czasowyDoPliku(v, def.koniec);
     else if (def.typ === "poczatek") v = poczatekDoPliku(v);
     else if (def.typ === "umiejetnosci") {
       v = umiejetnosciDoPliku(v);

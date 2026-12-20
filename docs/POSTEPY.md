@@ -47,8 +47,12 @@ nikt jeszcze w Foundry nie sprawdził.
 **Wersja 0.9.0, sprawdzona automatem w Foundry:** lista z kompendium po kliknięciu „+” na karcie postaci oraz atuty, które dają
 albo zabierają rzeczy na początku gry. Listy na kartach BN-ów i bestii nikt jeszcze nie sprawdził.
 
-**Wersja 0.10.0, jeszcze niesprawdzona w Foundry:** efekt nakładany na cel, który rośnie z wynikiem, oraz Kość Heroizmu
-w menu prawego przycisku na rzucie.
+**Wersja 0.10.0, sprawdzona automatem w Foundry:** efekt nakładany na cel, który rośnie z wynikiem (Zaliczenia okrzyku,
+przebicia broni, liczba wpisana w polu „Ile razy”), oraz Kość Heroizmu w menu prawego przycisku na rzucie. Efektu
+rosnącego ze Wzmocnieniami zaklęcia automat nie sprawdzał.
+
+**Nowe, sprawdzone automatem w Foundry:** okrzyk trwa do początku następnej tury tego, kto krzyknął, a w każdym
+efekcie nakładanym da się wybrać, czyja tura liczy czas.
 
 ## Instalacja
 
@@ -305,10 +309,18 @@ i Pewne Parowanie Wojownika. Pozostałe sprawdźcie przy stole.
   i teście spornym cel dostaje przycisk dopiero po trafieniu albo wygranej.
 - Cel ma wtedy osobny wpis w ramce **„Efekty czasowe”** (zakładka Bitwa, pod stanami; u bestii też). Widać tam, co robi
   efekt i ile tur zostało. Plus i minus zmieniają liczbę tur, a „+” w nagłówku dodaje efekt ręcznie.
-- W walce tury odliczają się same na końcu tury postaci, która ma efekt. Po ostatniej efekt znika, a w czacie pojawia się
-  wiadomość. To samo zaklęcie rzucone drugi raz odnawia czas, a nie sumuje się.
+- W walce tury odliczają się same. Pole **„Kończy się”** w „Efekcie nakładanym na cel” mówi, czyja tura liczy czas:
+  - **na koniec tury celu** (domyślnie, poza okrzykami): liczy postać, która ma efekt;
+  - **na początku następnej tury tego, kto użył** (domyślnie w okrzykach, bo okrzyk trwa do końca rundy): efekt znika,
+    gdy zaczyna się tura tego, kto go użył. Okrzyk testera na wilku i Ilinarze znika z obu naraz, gdy znów przychodzi
+    kolej testera;
+  - **na koniec tury tego, kto użył** („do końca twojej tury”).
+- Martwa postać zostaje w inicjatywie, więc jej tury dalej odliczają nałożone przez nią efekty. Gdy MG usunie ją
+  z walki, jej efekty liczą tury celu. Na karcie przy efekcie widać np. „tury: 1 (do początku tury postaci Tester)”.
+- Po ostatniej turze efekt znika, a w czacie pojawia się wiadomość. To samo zaklęcie rzucone drugi raz odnawia czas,
+  a nie sumuje się.
 
-**Nowe, jeszcze niesprawdzone w Foundry: efekt rośnie z wynikiem.**
+**Efekt rośnie z wynikiem (wersja 0.10.0):**
 - Przy każdym efekcie z liczbą i przy każdym stanie w części „Efekt nakładany na cel” jest pole **„rośnie z wynikiem”**.
   Bez zaznaczenia efekt działa raz, tak jak dotąd. Zaznaczony liczy się tyle razy, ile mówi wynik:
   - okrzyk: tyle razy, ile Zaliczeń (np. Obelga z Szałem i zaznaczonym Atakiem +1: przy 7 sukcesach cel dostaje Szał
