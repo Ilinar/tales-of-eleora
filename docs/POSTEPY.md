@@ -73,7 +73,7 @@ Gracze niczego nie instalują. Gdy wyjdzie nowa wersja, Foundry pokaże ją jako
 - **Dodawanie z listy:** „+” przy broni, pancerzu, tarczy, przedmiotach, cechach, recepturach, okrzykach i zaklęciach
   otwiera listę z kompendium, tak jak przy plemieniu. Długą listę zawęża pole „Szukaj”. Gdy nie ma tego, czego szukacie,
   „Stwórz własny wpis” tworzy pusty. Jeśli lista byłaby pusta (tak jest na razie z zaklęciami), pusty wpis powstaje od razu.
-  Przeciąganie z kompendiów nadal działa. (Nowość po wersji 0.8.0.)
+  Przeciąganie z kompendiów nadal działa. (Nowość po wersji 0.8.0, sprawdzona automatem w Foundry.)
 - Broń, pancerz i tarczę zakłada się przełącznikiem. Pancerz ma typ: lekki,
   średni albo ciężki. Założone pancerze się sumują, a które wolno nosić razem, pilnuje gracz.
 - Sekcja „Specjalne Rzuty” mieści nietypowe rzuty postaci.

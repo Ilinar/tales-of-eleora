@@ -707,7 +707,6 @@ async function oknoListy({ tytul, lista, wlasny = false }) {
       }
       const pole = okno.element.querySelector(".eleora-szukaj");
       pole?.addEventListener("input", () => filtrujListe(okno.element, pole.value));
-      pole?.focus();
     }
   });
 }
