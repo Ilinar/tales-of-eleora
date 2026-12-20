@@ -6,7 +6,7 @@ import {
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
 import { maZdolnosc } from "../rules/rozwoj.mjs";
-import { maCzasowy } from "../rules/efekty-czasowe.mjs";
+import { maCzasowy, BEZ_LICZBY } from "../rules/efekty-czasowe.mjs";
 import { scal, zmianaPola } from "../rules/sciezki.mjs";
 import { maPoczatek } from "../rules/poczatek.mjs";
 import { TYPY_RZECZY, nazwyRzeczy, znajdzWKompendiach } from "../postac/rozwoj.mjs";
@@ -22,7 +22,7 @@ const opcjeStanow = klucze => Object.fromEntries(klucze.map(k => [k, game.i18n.l
 export const etykietaCelu = cel => ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
 
 /** Wiersze efektów atutu do edycji: opcje celu zależą od rodzaju, pola dodatkowe tylko tam, gdzie mają sens. */
-function efektyDoEdycji(efekty) {
+function efektyDoEdycji(efekty, nakladany = false) {
   return efekty.map(e => {
     const def = EFEKTY_ATUTOW[e.rodzaj] ?? EFEKTY_ATUTOW.pula;
     return {
@@ -34,7 +34,9 @@ function efektyDoEdycji(efekty) {
       maTyp: e.rodzaj === "obrazenia",
       maAtrybut: e.rodzaj === "zamiana",
       maAtak: e.rodzaj === "bron",
-      maZawsze: ["pula", "obrazenia", "bron", "zamiana"].includes(e.rodzaj)
+      maZawsze: ["pula", "obrazenia", "bron", "zamiana"].includes(e.rodzaj),
+      // Tylko efekt nakładany na cel może rosnąć z wynikiem, i tylko wtedy, gdy ma liczbę.
+      maRosnie: nakladany && !BEZ_LICZBY.includes(e.rodzaj)
     };
   });
 }
@@ -42,7 +44,7 @@ function efektyDoEdycji(efekty) {
 /** Pole „czasowy” (efekt nakładany na cel) do edycji; null, gdy przedmiot go nie ma. */
 function czasowyDoEdycji(czasowy, sciezka, nazwaPrzedmiotu) {
   if (!czasowy) return null;
-  return { ...czasowy, sciezka: `${sciezka}.czasowy`, efekty: efektyDoEdycji(czasowy.efekty), ma: maCzasowy(czasowy), opis: czasowy.nazwa || nazwaPrzedmiotu };
+  return { ...czasowy, sciezka: `${sciezka}.czasowy`, efekty: efektyDoEdycji(czasowy.efekty, true), ma: maCzasowy(czasowy), opis: czasowy.nazwa || nazwaPrzedmiotu };
 }
 
 export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
@@ -114,6 +116,9 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       maEfekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type),
       efekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type) ? efektyDoEdycji(item.system.efekty) : [],
       czasowy: czasowyDoEdycji(item.system.czasowy, "system", item.name),
+      // Co mnoży część efektu, która rośnie z wynikiem; przy ataku (broń, atut, zdolność) liczą się przebicia.
+      rosnieOpis: `EL.Efekt.rosnieOpis.${["okrzyk", "zaklecie", "bron"].includes(item.type) ? item.type : "inne"}`,
+      maCoIle: ["bron", "cecha", "zdolnosc", "archetyp", "typ"].includes(item.type),
       opcjeStanow: opcjeStanow(Object.keys(STANY)),
       // Krwawienie liczy własne tury i ma osobne wpisy, więc nie należy do efektu czasowego.
       opcjeStanowEfektu: opcjeStanow(Object.keys(STANY).filter(k => k !== "krwawienie")),
@@ -200,7 +205,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
 
   /**
    * Listy z formularza złożone z zapisanymi danymi (pola, których formularz nie pokazuje, zostają).
-   * Po zmianie rodzaju efektu jego cel może nie pasować: wtedy pierwszy dozwolony.
+   * Po zmianie rodzaju efektu jego cel może nie pasować: wtedy pierwszy dozwolony. Efekt bez liczby nie rośnie.
    */
   _processFormData(event, form, formData) {
     const dane = super._processFormData(event, form, formData);
@@ -210,6 +215,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
     for (const e of [s, ...(s.poziomy ?? [])].flatMap(x => [...(x.efekty ?? []), ...(x.czasowy?.efekty ?? [])])) {
       const cele = EFEKTY_ATUTOW[e.rodzaj]?.cele;
       if (cele && !cele.includes(e.cel)) e.cel = cele[0];
+      // Pole „rośnie z wynikiem” jest ukryte przy efekcie bez liczby, więc nie może zostać zaznaczone.
+      if (BEZ_LICZBY.includes(e.rodzaj)) e.rosnie = false;
     }
     return dane;
   }

@@ -17,17 +17,21 @@ const html = () => new f.HTMLField({ required: true, blank: true, initial: "" })
 const efekty = () => new f.ArrayField(new f.SchemaField({
   rodzaj: tekst("pula"), cel: tekst("atak"), wartosc: liczba(1),
   naPoziom: tekst(), typ: tekst(), zawsze: new f.BooleanField({ initial: true }),
-  nazwa: tekst(), opis: tekst(), atrybut: tekst(), atak: tekst()
+  nazwa: tekst(), opis: tekst(), atrybut: tekst(), atak: tekst(),
+  rosnie: new f.BooleanField({ initial: false }) // tylko w efekcie nakładanym: mnoży się przez wynik (rules/efekty-czasowe.mjs)
 }));
 
 /**
  * Efekt czasowy, który przedmiot nakłada na cel przyciskiem w czacie (rules/efekty-czasowe.mjs): efekty na tyle tur
  * i stany. `tury: 0` = do usunięcia ręcznie, pusta nazwa = nazwa przedmiotu. Stany znikają razem z efektem;
- * tylko Krwawienie ma własny czas (`stany[].tury`).
+ * tylko Krwawienie ma własny czas (`stany[].tury`). Efekt i stan z `rosnie` mnoży się przez wynik użycia;
+ * przy ataku `coIle` mówi, za ile przebić liczy się jeden raz.
  */
 const czasowy = () => new f.SchemaField({
-  nazwa: tekst(), tury: liczba(1, { min: 0 }), efekty: efekty(),
-  stany: new f.ArrayField(new f.SchemaField({ stan: tekst("krwawienie"), poziom: liczba(1, { min: 1 }), tury: liczba(TURY_KRWAWIENIA, { min: 1 }) }))
+  nazwa: tekst(), tury: liczba(1, { min: 0 }), efekty: efekty(), coIle: liczba(1, { min: 1 }),
+  stany: new f.ArrayField(new f.SchemaField({
+    stan: tekst("krwawienie"), poziom: liczba(1, { min: 1 }), tury: liczba(TURY_KRWAWIENIA, { min: 1 }), rosnie: new f.BooleanField({ initial: false })
+  }))
 });
 
 /** Wspólne pola ekwipunku. */
@@ -218,7 +222,7 @@ export class EfektData extends foundry.abstract.TypeDataModel {
 const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czasowy: czasowy() });
 
 const poziomy = () => new f.ArrayField(new f.SchemaField(zdolnosc()), {
-  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, efekty: [], stany: [] } }))
+  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, coIle: 1, efekty: [], stany: [] } }))
 });
 
 /**

@@ -53,7 +53,10 @@ Zaklęcie, okrzyk, receptura, atut, zdolność i broń mają pole `czasowy`: naz
 w czacie pokazuje przyciski „Nałóż” (`module/walka/efekty-czasowe.mjs`), a cel dostaje przedmiot typu „efekt”, który
 liczy się jak atut. Tury odlicza `efektyNaKoniecTury` na końcu tury celu; zasady odliczania są
 w `module/rules/efekty-czasowe.mjs`. Stany z efektu leżą w polu `stany` przedmiotu „efekt” i znikają razem z nim; ikona
-na żetonie to tylko ich odbicie (`wyrownajIkonyEfektu` w `module/documents/actor.mjs`). Krwawienie ma własne tury. W plikach `content/` pole ma tę samą nazwę
+na żetonie to tylko ich odbicie (`wyrownajIkonyEfektu` w `module/documents/actor.mjs`). Krwawienie ma własne tury.
+Efekt i stan z `rosnie: true` mnoży się w chwili nałożenia (`ileRazy` i `pomnozEfekt` w `module/rules/efekty-czasowe.mjs`):
+okrzyk przez Zaliczenia, zaklęcie przez Wzmocnienia, atak przez przebicia celu co `coIle`, a wiadomość bez rzutu przez
+liczbę z pola „Ile razy”. Wiadomość trzyma dane przed mnożeniem, bo Kość Heroizmu może jeszcze zmienić wynik. W plikach `content/` pole `czasowy` ma tę samą nazwę
 (opis w [CONTRIBUTING.md](../CONTRIBUTING.md)), a sprawdza je `sprawdzCzasowy` w `tools/pola.mjs`. Poziomy archetypów i typów
 mają je tylko w arkuszu w Foundry.
 

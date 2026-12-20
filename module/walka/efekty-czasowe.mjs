@@ -3,7 +3,10 @@
  * i odliczanie na końcu tury postaci, która ma efekt. Zasady odliczania: rules/efekty-czasowe.mjs.
  */
 import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, STANY, TYPY_OBRAZEN } from "../config.mjs";
-import { maCzasowy, poTurze, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia } from "../rules/efekty-czasowe.mjs";
+import {
+  maCzasowy, poTurze, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy,
+  liczbaRazy, pomnozEfekt
+} from "../rules/efekty-czasowe.mjs";
 import { daneKrwawienia } from "../rules/krwawienie.mjs";
 import { puleAtrybutow } from "../rules/atuty.mjs";
 import { rozstrzygnijSpor } from "../rules/starcie.mjs";
@@ -45,7 +48,7 @@ export function daneNakladania(aktor, item) {
   if (!maCzasowy(czasowy)) return null;
   return {
     nazwa: czasowy.nazwa || item.name, img: item.img, klucz: item.uuid, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${item.name}`,
-    tury: czasowy.tury, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy.efekty), puleAtrybutow(aktor.system)), stany: foundry.utils.deepClone(czasowy.stany),
+    tury: czasowy.tury, coIle: czasowy.coIle ?? 1, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy.efekty), puleAtrybutow(aktor.system)), stany: foundry.utils.deepClone(czasowy.stany),
     ...(item.type === "bron" ? { bron: true, prog: item.system.progEfektu } : {}),
     cele: [...game.user.targets].filter(t => t.actor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }))
   };
@@ -75,26 +78,64 @@ function opisNakladania(d, krwawienia = d.stany.filter(krwawi)) {
 const daneZWiadomosci = message =>
   listaNakladania(message?.getFlag(SYSTEM_ID, "karta")?.nakladanie ?? message?.getFlag(SYSTEM_ID, "nakladanie"));
 
-/** Prośby idą po kolei, a jedna wiadomość nakłada efekt na dany cel tylko raz (dwuklik nie podwaja stanów). */
+/**
+ * Efekt dla jednego celu po przeliczeniu rosnącej części według aktualnej karty (Zaliczenia, Wzmocnienia, przebicia).
+ * `reczny`: karta nie mówi ile razy, więc liczy się liczba podana przez człowieka (`reczne`, bez niej 1).
+ * `klucz`: zapis „już nałożono”, z mnożnikiem z karty, żeby mocniejszy wynik dało się nałożyć jeszcze raz.
+ * @returns {{dane: object, razy: number|null, reczny: boolean, klucz: string, pusty: boolean}}
+ */
+function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
+  if (!rosnie(d)) return { dane: d, razy: null, reczny: false, klucz: kluczNalozenia(cel, nr), pusty: false };
+  const karta = message?.getFlag(SYSTEM_ID, "karta") ?? null;
+  const ocena = karta ? ocenKarte(karta) : null;
+  let przebicie = null;
+  const celAtaku = karta?.atak?.cele.find(c => c.aktor === cel);
+  if (celAtaku) {
+    const wynik = wynikCelu(karta, celAtaku, ocena);
+    if (wynik) przebicie = wynik.trafienie ? wynik.przebicie : 0;
+  }
+  const zKarty = ileRazy(karta, { sukcesy: ocena?.sukcesy ?? 0, przebicie, coIle: d.coIle });
+  const razy = zKarty ?? liczbaRazy(reczne);
+  const dane = pomnozEfekt(d, razy, STANY);
+  return { dane, razy, reczny: zKarty === null, klucz: kluczNalozenia(cel, nr, zKarty), pusty: !dane.efekty.length && !dane.stany.length };
+}
+
+/**
+ * Czy efekt jest już na celu z wynikiem co najmniej takim jak teraz. Słabszy wynik po mocniejszym nie zastępuje
+ * mocniejszego, a zapis bez mnożnika (bez części rosnącej, liczba wpisana ręcznie) wystarcza zawsze.
+ */
+const zrobioneNa = (nalozono, p, cel, nr) => nalozonoCoNajmniej(nalozono, cel, nr, p.reczny ? null : p.razy);
+
+/**
+ * Prośby idą po kolei, a jedna wiadomość nakłada efekt na dany cel tylko raz (dwuklik nie podwaja stanów).
+ * `wykonane`: zapisy „już nałożono” zrobione tutaj, zanim zdążyły trafić do wiadomości (zapisuje je MG przez socket).
+ */
 let kolejka = Promise.resolve();
-const wykonane = new Set();
+const wykonane = new Map();
 function naloz(dane) {
-  const naWiadomosci = kluczNalozenia(dane.cel, dane.nr);
-  const klucz = `${dane.wiadomosc}|${naWiadomosci}`;
   const praca = kolejka.then(async () => {
-    const nalozono = game.messages.get(dane.wiadomosc)?.getFlag(SYSTEM_ID, "nalozono") ?? [];
-    if (wykonane.has(klucz) || nalozono.includes(naWiadomosci)) return;
-    if (await nalozNaAktora(dane)) wykonane.add(klucz);
+    const message = game.messages.get(dane.wiadomosc);
+    const nr = dane.nr ?? 0;
+    const d = daneZWiadomosci(message)[nr];
+    if (!d) return;
+    const p = przeliczDlaCelu(message, d, nr, dane.cel, dane.razy);
+    const nalozono = [...(message.getFlag(SYSTEM_ID, "nalozono") ?? []), ...(wykonane.get(message.id) ?? [])];
+    if (p.pusty || zrobioneNa(nalozono, p, dane.cel, nr)) return;
+    if (await nalozNaAktora(message, { ...dane, nr }, p, juzNalozono(nalozono, dane.cel, nr))) {
+      wykonane.set(message.id, [...(wykonane.get(message.id) ?? []), p.klucz]);
+    }
   });
   kolejka = praca.catch(() => {});
   return praca;
 }
 
-/** Nałóż efekt z wiadomości na aktora. Działa u właściciela celu albo u MG. */
-async function nalozNaAktora({ wiadomosc, cel, nr = 0, samo = false }) {
-  const message = game.messages.get(wiadomosc);
-  const d = daneZWiadomosci(message)[nr];
-  const aktor = d && await fromUuid(cel);
+/**
+ * Nałóż efekt z wiadomości na aktora. Działa u właściciela celu albo u MG.
+ * `ponownie`: ten efekt z tej wiadomości już trafił na cel (słabszy wynik), więc wpis się wymienia, a Krwawienia,
+ * które się sumują, drugi raz nie dochodzą.
+ */
+async function nalozNaAktora(message, { cel, nr, samo = false }, { dane: d, klucz: kluczWiadomosci }, ponownie = false) {
+  const aktor = await fromUuid(cel);
   if (!aktor?.system?.zdrowie) return false;
   const stany = stanyZEfektem(d).map(({ stan, poziom }) => ({ stan, poziom }));
   const maWpis = d.efekty.length > 0 || stany.length > 0;
@@ -109,13 +150,15 @@ async function nalozNaAktora({ wiadomosc, cel, nr = 0, samo = false }) {
   }
   // Czwarte Krwawienie się nie nakłada, więc nie trafia do opisu; gdy nic nie weszło, przycisk zostaje.
   const krwawienia = [];
-  for (const s of d.stany.filter(krwawi)) if (await aktor.nalozKrwawienie(s)) krwawienia.push(s);
-  if (!maWpis && !krwawienia.length) return false;
-  const e = foundry.utils.escapeHTML;
-  await naCzat(F("EL.Efekt.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), opis: e(opisNakladania(d, krwawienia)) }),
-    // Samoczynnie po rzucie ukrytym: komunikat widzą tylko ci, którzy widzą rzut.
-    { aktor, whisper: samo && message.whisper.length ? [...message.whisper] : null });
-  await wykonaj("nalozono", { wiadomosc, klucz: kluczNalozenia(cel, nr) }, message.isOwner);
+  if (!ponownie) for (const s of d.stany.filter(krwawi)) if (await aktor.nalozKrwawienie(s)) krwawienia.push(s);
+  if (!maWpis && !krwawienia.length && !ponownie) return false;
+  if (maWpis || krwawienia.length) {
+    const e = foundry.utils.escapeHTML;
+    await naCzat(F("EL.Efekt.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), opis: e(opisNakladania(d, krwawienia)) }),
+      // Samoczynnie po rzucie ukrytym: komunikat widzą tylko ci, którzy widzą rzut.
+      { aktor, whisper: samo && message.whisper.length ? [...message.whisper] : null });
+  }
+  await wykonaj("nalozono", { wiadomosc: message.id, klucz: kluczWiadomosci }, message.isOwner);
   return true;
 }
 
@@ -141,9 +184,12 @@ function stanKarty(message, d) {
   const karta = message.getFlag(SYSTEM_ID, "karta");
   if (!karta) return { zdany: true, cele: d.cele };
   const ocena = ocenKarte(karta);
-  // Okrzyk „za każde N sukcesów”: bez choćby jednego Zaliczenia nic nie działa.
+  const zdanyTest = karta.atak ? true : ocena.zdany;
+  // Okrzyk „za każde N sukcesów” bez choćby jednego Zaliczenia: działa tylko na cele, z którymi wygrał spór
+  // (sama stała część efektu), bez „Nałóż na siebie” i „na zaznaczone”.
   const bezZaliczen = karta.okrzyk?.wymagane > 0 && !efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane);
-  const zdany = karta.atak ? true : ocena.zdany && !bezZaliczen;
+  const zdany = zdanyTest && !bezZaliczen;
+  if (!zdanyTest) return { zdany, cele: [] };
   const spor = karta.spor?.cele.map(c => ({
     aktor: c.aktor, wygrany: !!c.odpowiedz && rozstrzygnijSpor({ inicjator: ocena.sukcesy, przeciwnik: c.odpowiedz.sukcesy }).wygrywa === "inicjator"
   }));
@@ -172,7 +218,10 @@ async function nalozSamo(message) {
     // Sam opis wysłany na czat to jeszcze nie użycie.
     if (!karta && !d.uzycie) continue;
     for (const c of stanKarty(message, d).cele) {
-      if (pierwszaProba(`${message.id}|${kluczNalozenia(c.aktor, nr)}`)) await naloz({ wiadomosc: message.id, cel: c.aktor, nr, samo: true });
+      // Ile razy wie tylko człowiek: efekt czeka na kliknięcie z wpisaną liczbą.
+      const p = przeliczDlaCelu(message, d, nr, c.aktor);
+      if (p.reczny || p.pusty) continue;
+      if (pierwszaProba(`${message.id}|${p.klucz}`)) await naloz({ wiadomosc: message.id, cel: c.aktor, nr, samo: true });
     }
   }
   for (const [cel, c] of (karta?.atak?.cele ?? []).entries()) {
@@ -212,49 +261,105 @@ export function podepnijNakladanie(message, html) {
   daneZWiadomosci(message).forEach((d, nr) => ramkaNakladania(message, html, d, nr));
 }
 
-/** Ramka jednego efektu: opis i przyciski. */
+/**
+ * Ramka jednego efektu: opis i przyciski. Efekt rosnący z wynikiem ma opis już przeliczony; przy ataku każdy cel ma
+ * swój (inne przebicia). Gdy wynik nie mówi, ile razy, jest pole „Ile razy”, a opis zmienia się razem z nim.
+ */
 function ramkaNakladania(message, html, d, nr) {
-  const { zdany, cele } = stanKarty(message, d);
+  const { zdany, cele: dozwolone } = stanKarty(message, d);
   // Efekt broni: dopiero gdy któryś cel spełnia warunek (trafienie, próg obrażeń) albo gdy celu nie zaznaczono.
-  if (!zdany || (d.bron && d.cele.length && !cele.length)) return;
+  if (!dozwolone.length && (!zdany || (d.bron && d.cele.length))) return;
   const wlasciciel = uuid => !!fromUuidSync(uuid, { strict: false })?.isOwner;
   const uzywa = game.user.isGM || wlasciciel(d.aktor);
-  const nalozono = new Set(message.getFlag(SYSTEM_ID, "nalozono") ?? []);
+  const nalozono = message.getFlag(SYSTEM_ID, "nalozono") ?? [];
+  const naAtak = !!message.getFlag(SYSTEM_ID, "karta")?.atak;
+  const rosnacy = rosnie(d);
+
+  const pole = document.createElement("input");
+  pole.type = "number";
+  pole.min = "0";
+  pole.max = "99";
+  pole.value = "1";
+  const razyZPola = () => liczbaRazy(pole.value);
+  const dlaCelu = uuid => przeliczDlaCelu(message, d, nr, uuid, razyZPola());
+
+  // Cele z niepustym efektem (0 przebić albo 0 Zaliczeń może nie zostawić nic).
+  const cele = dozwolone.filter(c => !dlaCelu(c.aktor).pusty);
+  // Przyciski bez celu z karty: widzą je tylko ci, którzy używają przedmiotu, ale opis widzą wszyscy.
+  const bezCelu = zdany && !d.cele.length;
+  const naSiebieMozna = zdany && !d.bron && !dozwolone.some(c => c.aktor === d.aktor);
+  const zaznaczone = uzywa && bezCelu;
+  const naSiebie = uzywa && naSiebieMozna;
+  // Opis ogólny: wynik spoza celów ataku (okrzyk, zaklęcie) albo liczba z pola.
+  const ogolny = dlaCelu("");
+  const maPrzycisk = c => uzywa || wlasciciel(c.aktor);
+  // Pole „Ile razy” tylko dla kogoś, kto ma przycisk, którego wynik nie mówi, ile razy.
+  const reczne = rosnacy && (ogolny.reczny && (zaznaczone || naSiebie) || cele.some(c => maPrzycisk(c) && dlaCelu(c.aktor).reczny));
+  if (!cele.length && !bezCelu && !naSiebieMozna) return;
+  if (!naAtak && ogolny.pusty && !reczne) return;
 
   const div = document.createElement("div");
   div.className = "eleora-nakladanie";
   const opis = document.createElement("p");
   const nazwa = document.createElement("strong");
   nazwa.textContent = d.nazwa;
-  opis.append(nazwa, `: ${opisNakladania(d)}`);
+  const opisTekst = document.createElement("span");
+  opis.append(nazwa, opisTekst);
   const przyciski = document.createElement("div");
   przyciski.className = "przyciski";
-  div.append(opis, przyciski);
+  div.append(opis);
+  if (reczne) {
+    const etykieta = document.createElement("label");
+    etykieta.className = "ile-razy";
+    etykieta.dataset.tooltip = "EL.Efekt.ileRazyOpis";
+    etykieta.append(`${L("EL.Efekt.ileRazy")} `, pole);
+    div.append(etykieta);
+  }
+  div.append(przyciski);
 
-  const naCel = async uuid => wykonaj("nalozEfekt", { wiadomosc: message.id, cel: uuid, nr }, wlasciciel(uuid));
-  const dodaj = (tekst, akcja, zrobione = false) => {
+  // Opisy, które zależą od liczby w polu, odświeżają się po jej zmianie.
+  const odswiez = [];
+  // Atak: każdy cel ma swoje przebicia, więc opis wymienia efekt każdego celu (widzą go też ci bez przycisków).
+  const pokazOpis = () => {
+    let tekst;
+    if (!rosnacy) tekst = opisNakladania(d);
+    else if (naAtak && cele.length) tekst = cele.map(c => `${c.nazwa} (${opisNakladania(dlaCelu(c.aktor).dane)})`).join("; ");
+    else tekst = opisNakladania(dlaCelu("").dane);
+    opisTekst.textContent = tekst ? `: ${tekst}` : "";
+  };
+  odswiez.push(pokazOpis);
+  pole.addEventListener("input", () => odswiez.forEach(f => f()));
+
+  const naCel = async uuid => wykonaj("nalozEfekt", { wiadomosc: message.id, cel: uuid, nr, razy: razyZPola() }, wlasciciel(uuid));
+  const dodaj = (tekst, akcja, uuid = null) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.textContent = zrobione ? `${tekst} ✓` : tekst;
-    b.disabled = zrobione;
+    const zrobione = () => !!uuid && zrobioneNa(nalozono, dlaCelu(uuid), uuid, nr);
+    const pokaz = () => {
+      b.textContent = `${tekst}${zrobione() ? " ✓" : ""}`;
+      b.disabled = zrobione();
+    };
+    pokaz();
+    odswiez.push(pokaz);
     b.addEventListener("click", async ev => {
       ev.preventDefault();
       b.disabled = true;
-      try { await akcja(); } catch (err) { console.error(err); ui.notifications.error(err.message); } finally { b.disabled = zrobione; }
+      try { await akcja(); } catch (err) { console.error(err); ui.notifications.error(err.message); } finally { b.disabled = zrobione(); }
     });
     przyciski.append(b);
   };
   for (const c of cele) {
-    if (uzywa || wlasciciel(c.aktor)) dodaj(F("EL.Efekt.nalozNa", { nazwa: c.nazwa }), () => naCel(c.aktor), nalozono.has(kluczNalozenia(c.aktor, nr)));
+    if (uzywa || wlasciciel(c.aktor)) dodaj(F("EL.Efekt.nalozNa", { nazwa: c.nazwa }), () => naCel(c.aktor), c.aktor);
   }
-  if (uzywa && !d.cele.length) {
+  if (zaznaczone) {
     dodaj(L("EL.Efekt.nalozZaznaczone"), async () => {
-      const zaznaczone = [...game.user.targets].filter(t => t.actor);
-      if (!zaznaczone.length) return ui.notifications.warn(L("EL.Efekt.brakCelu"));
-      for (const t of zaznaczone) await naCel(t.actor.uuid);
+      const wybrane = [...game.user.targets].filter(t => t.actor);
+      if (!wybrane.length) return ui.notifications.warn(L("EL.Efekt.brakCelu"));
+      for (const t of wybrane) await naCel(t.actor.uuid);
     });
   }
-  if (uzywa && !d.bron && !cele.some(c => c.aktor === d.aktor)) dodaj(L("EL.Efekt.nalozNaSiebie"), () => naCel(d.aktor), nalozono.has(kluczNalozenia(d.aktor, nr)));
+  if (naSiebie) dodaj(L("EL.Efekt.nalozNaSiebie"), () => naCel(d.aktor), d.aktor);
+  pokazOpis();
   (html.querySelector(".message-content") ?? html).append(div);
 }
 

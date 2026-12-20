@@ -1,8 +1,10 @@
 /**
  * Efekty czasowe: Item „efekt” na postaci, który działa przez kilka tur i sam znika (np. zaklęcie: −4 Obrony na 2 tury).
  * Zaklęcie, okrzyk, receptura, atut, zdolność i broń opisują go w polu `czasowy` { nazwa, tury, efekty, stany }.
+ * Część efektów i stanów może rosnąć z wynikiem (`rosnie`): mnoży ją liczba Zaliczeń, Wzmocnień albo przebić.
  * Bez globali Foundry (testy w Node).
  */
+import { efektOkrzyku } from "./magia.mjs";
 
 /** Czy przedmiot ma co nałożyć na cel (efekty albo stany). */
 export const maCzasowy = czasowy => !!(czasowy?.efekty?.length || czasowy?.stany?.length);
@@ -46,8 +48,89 @@ export function celeNakladania({ zdany, spor = null, sporZMenu = false, atak = n
 /** Efekty z karty czatu jako lista. Atak może nieść dwa (zdolności i broni), starsze wiadomości mają jeden obiekt. */
 export const listaNakladania = nakladanie => [nakladanie ?? []].flat().filter(Boolean);
 
-/** Zapis „już nałożono” na wiadomości. Pierwszy efekt ma sam uuid celu, tak jak w starszych wiadomościach. */
-export const kluczNalozenia = (cel, nr = 0) => nr ? `${nr}|${cel}` : cel;
+/**
+ * Zapis „już nałożono” na wiadomości. Pierwszy efekt ma sam uuid celu, tak jak w starszych wiadomościach.
+ * `razy`: mnożnik odczytany z karty, gdy coś w efekcie rośnie. Inny wynik (np. po Kości Heroizmu) to nowy zapis,
+ * więc mocniejszy efekt można nałożyć jeszcze raz.
+ */
+export function kluczNalozenia(cel, nr = 0, razy = null) {
+  const klucz = nr ? `${nr}|${cel}` : cel;
+  return razy === null || razy === undefined ? klucz : `${klucz}#${razy}`;
+}
+
+/** Czy ten efekt z wiadomości trafił już na ten cel, z dowolnym mnożnikiem. */
+export function juzNalozono(nalozono = [], cel, nr = 0) {
+  const klucz = kluczNalozenia(cel, nr);
+  return nalozono.some(k => k === klucz || k.startsWith(`${klucz}#`));
+}
+
+/* ---------- Efekt rosnący z wynikiem ---------- */
+
+/** Rodzaje efektów bez liczby: nie mogą rosnąć, nawet gdy pole zostało zaznaczone przed zmianą rodzaju. */
+export const BEZ_LICZBY = ["reakcja", "obrazenia", "zamiana"];
+const efektRosnie = e => !!e.rosnie && !BEZ_LICZBY.includes(e.rodzaj);
+
+/** Czy coś w efekcie rośnie z wynikiem. */
+export const rosnie = d => !!(d?.efekty?.some(efektRosnie) || d?.stany?.some(s => s.rosnie));
+
+/**
+ * Czy efekt z tej wiadomości ma już na celu wynik co najmniej tak dobry jak `razy`. Zapis bez mnożnika (efekt bez
+ * części rosnącej albo z liczbą wpisaną przez człowieka) liczy się jako nałożony. Słabszy wynik po mocniejszym
+ * (np. obrona poprawiona Kością Heroizmu) nie zastępuje mocniejszego.
+ * @param {string[]} nalozono  zapisy z wiadomości
+ * @param {number|null} razy  mnożnik z karty; null: wystarczy dowolny zapis
+ */
+export function nalozonoCoNajmniej(nalozono = [], cel, nr = 0, razy = null) {
+  const klucz = kluczNalozenia(cel, nr);
+  return nalozono.some(k => {
+    if (k === klucz) return true;
+    if (!k.startsWith(`${klucz}#`)) return false;
+    return razy === null || Number(k.slice(klucz.length + 1)) >= razy;
+  });
+}
+
+/**
+ * Ile razy działa rosnąca część efektu, według karty czatu: okrzyk – Zaliczenia, zaklęcie – Wzmocnienia,
+ * atak – przebicia tego celu (co `coIle`). Null: karta tego nie mówi (wiadomość bez rzutu, okrzyk bez liczenia
+ * sukcesów, cel spoza ataku), więc liczbę podaje człowiek.
+ * @param {object|null} karta  dane karty czatu
+ * @param {{sukcesy?: number, przebicie?: number|null, coIle?: number}} wynik
+ */
+export function ileRazy(karta, { sukcesy = 0, przebicie = null, coIle = 1 } = {}) {
+  if (!karta) return null;
+  if (karta.okrzyk) return karta.okrzyk.wymagane > 0 ? efektOkrzyku(sukcesy, karta.okrzyk.wymagane) : null;
+  if (karta.zaklecie) return Math.max(0, Math.floor(Number(karta.zaklecie.wzmocnienia) || 0));
+  if (karta.atak) {
+    if (przebicie === null || przebicie === undefined) return null;
+    return Math.floor(Math.max(0, przebicie) / Math.max(1, Number(coIle) || 1));
+  }
+  return null;
+}
+
+/** Liczba wpisana przez człowieka: całkowita od 0 do 99, bez niej 1. */
+export function liczbaRazy(v) {
+  const n = Math.floor(Number(v));
+  return v === "" || v === null || v === undefined || !Number.isFinite(n) ? 1 : Math.min(99, Math.max(0, n));
+}
+
+/**
+ * Efekt z rosnącą częścią pomnożoną `razy` razy. Przy 0 rosnące wpisy odpadają, poziom stanu nie przekracza limitu.
+ * Wynik nie ma pola `rosnie`: na karcie celu są gotowe liczby.
+ * @param {{efekty?: object[], stany?: object[]}} d
+ * @param {number} razy
+ * @param {Record<string, {max: number}>} definicje  config.STANY
+ */
+export function pomnozEfekt(d, razy, definicje = {}) {
+  const ile = Math.max(0, Math.floor(Number(razy) || 0));
+  const efekty = (d.efekty ?? []).filter(e => !efektRosnie(e) || ile)
+    .map(e => {
+      const { rosnie, ...reszta } = e;
+      return efektRosnie(e) ? { ...reszta, wartosc: e.wartosc * ile } : reszta;
+    });
+  const stany = (d.stany ?? []).filter(s => !s.rosnie || ile)
+    .map(({ rosnie, ...s }) => rosnie ? { ...s, poziom: Math.min(definicje[s.stan]?.max ?? Infinity, s.poziom * ile) } : s);
+  return { ...d, efekty, stany };
+}
 
 /* ---------- Stany z efektów ---------- */
 

@@ -212,3 +212,26 @@ test("plik z Foundry nie zawiera danych świata", () => {
   const d = { _id: "a", ownership: { gracz: 3 }, flags: {}, _stats: {}, folder: "f", ...okrzyk("A") };
   assert.deepEqual(Object.keys(daneEksportu([d]).wpisy[0]), ["name", "type", "img", "system"]);
 });
+
+test("efekt rosnący z wynikiem: pola wracają bez zmian, złe użycie daje błąd po polsku", t => {
+  const dir = katalog(t);
+  const c = czasowy({
+    coIle: 2,
+    efekty: [efekt({ rodzaj: "pula", cel: "atak", wartosc: 1, rosnie: true }), efekt({ rodzaj: "statystyka", cel: "ruch", wartosc: -1 })],
+    stany: [{ stan: "szal", poziom: 1, tury: 3 }, { stan: "oslabienie", poziom: 1, tury: 3, rosnie: true }]
+  });
+  const atut = { name: "Cios Próbny", type: "cecha", img: "icons/svg/item-bag.svg", system: { opis: "", rodzaj: "bojowa", koszt: 10, efekty: [], czasowy: c } };
+  const r = importuj(eksport(atut), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  assert.deepEqual(czytaj(dir, r.zapisane[0]).system.czasowy, c);
+  const bezCoIle = czasowy({ efekty: c.efekty, stany: c.stany });
+  const r2 = importuj(eksport(okrzyk("Obelga Próbna", { czasowy: bezCoIle })), { tresc: dir });
+  assert.deepEqual(czytaj(dir, r2.zapisane[0]).system.czasowy, bezCoIle);
+
+  const plik = (typ, naglowek) => dokument(`x/${typ}.md`, { naglowek: { typ, nazwa: "X", ...naglowek }, opis: "" });
+  assert.throws(() => plik("cecha", { efekty: [{ pula: "atak", rosnie: true }] }), /„rosnie” działa tylko w efekcie nakładanym/);
+  assert.throws(() => plik("okrzyk", { czasowy: { efekty: [{ obrazenia: "wrecz", typ: "obuchowe", rosnie: true }] } }), /tylko przy efekcie z liczbą/);
+  assert.throws(() => plik("bron", { czasowy: { coIle: 0, stany: [{ stan: "szal" }] } }), /coIle/);
+  assert.throws(() => plik("okrzyk", { czasowy: { coIle: 2, stany: [{ stan: "szal" }] } }), /„coIle” działa tylko w broni i atucie/);
+  assert.throws(() => plik("okrzyk", { czasowy: { stany: [{ stan: "szal", rosnie: "tak" }] } }), /rosnie/);
+});

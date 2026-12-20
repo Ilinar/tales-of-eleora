@@ -161,12 +161,24 @@ czasowy:
   efekty:                  # tak samo jak w atutach
     - statystyka: obrona
       wartosc: -2
+    - pula: atak
+      wartosc: -1
+      rosnie: true         # liczy się tyle razy, ile mówi wynik (patrz niżej)
   stany:
     - stan: przerazenie
     - stan: krwawienie
       poziom: 2            # bez tego pola: 1
       tury: 5              # tylko przy krwawieniu, bez tego pola: 3
+    - stan: oslabienie
+      rosnie: true
+  coIle: 2                 # tylko w broni i atucie: rośnie raz za każde 2 przebicia (bez tego pola: za każde)
 ```
+
+`rosnie: true` przy efekcie z liczbą albo przy stanie znaczy „za każde…”. W okrzyku liczy się tyle razy, ile Zaliczeń,
+w zaklęciu tyle, ile Wzmocnień, w ataku tyle, ile przebić na danym celu. Atut, zdolność i receptura bez rzutu liczą się
+tyle razy, ile gracz wpisze w czacie przy przycisku „Nałóż”. Tak samo okrzyk z `wymagane: 0`. Część bez `rosnie` działa raz. Przykład Obelgi („postać
+wpada w Szał. Za każde 3 sukcesy zwiększ Atak postaci o 1”): Szał bez `rosnie`, `pula: atak` z `wartosc: 1`
+i `rosnie: true`.
 
 Stany: `inspiracja`, `krwawienie`, `nieprzytomnosc`, `odsloniecie`, `osaczenie`, `oslabienie`, `oszolomienie`,
 `oslepienie`, `paraliz`, `podpalenie`, `powalenie`, `przerazenie`, `rozkojarzenie`, `rozproszenie`, `szal`,

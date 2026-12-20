@@ -27,12 +27,12 @@ export const POLA = {
     drugiTyp: { ...wybor(TYPY_OBRAZEN), pusty: true }, drugieObrazenia: liczba,
     rodzaje: lista(RODZAJE_BRONI), progStanu: liczba, poziomStanu: liczba, penetracjaMod: liczba, nadwyzkaPenetracji: liczba, zasieg: tekst, amunicja: liczba, przeladowanie: liczba, progZaciecia: liczba, modStaly: liczba,
     reakcje: tekst, cena: tekst, ciezar: liczba, improwizowana: { typ: "tak/nie" },
-    progEfektu: liczba, czasowy: { typ: "czasowy" }
+    progEfektu: liczba, czasowy: { typ: "czasowy", coIle: true }
   },
   pancerz: { kategoria: { ...wybor(KATEGORIE_PANCERZA), pusty: true }, obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" } },
-  cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, wymagania: tekst, efekty: { typ: "efekty" }, czasowy: { typ: "czasowy" }, poczatek: { typ: "poczatek" } },
+  cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, wymagania: tekst, efekty: { typ: "efekty" }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" } },
   archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
   typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
   plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" }, efekty: { typ: "efekty", plemie: true },
@@ -96,7 +96,7 @@ function sprawdzPole(klucz, def, wartosc) {
       if (!def.opcje.includes(wartosc)) throw new Error(`pole „${klucz}”: nieznana wartość „${wartosc}”. Dozwolone: ${def.opcje.join(", ")}`);
       return wartosc;
     case "efekty": return sprawdzEfekty(wartosc, def);
-    case "czasowy": return sprawdzCzasowy(wartosc);
+    case "czasowy": return sprawdzCzasowy(wartosc, def);
     case "poczatek": return sprawdzPoczatek(wartosc);
     case "umiejetnosci": {
       // „umiejetnosci:” i pod spodem wcięte „  plywanie: 1” → [{ umiejetnosc, poziom }]
@@ -146,12 +146,14 @@ function sprawdzPole(klucz, def, wartosc) {
  * jeden klucz rodzaju z celem, np. „- statystyka: pancerz” + „wartosc: 1”. Reakcja: „- reakcja: Nazwa reakcji” + „opis: …”.
  * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, tylko obrazenia),
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
- * atak (rodzaj ataku, tylko bron), odPoziomu (1–10, tylko archetyp i typ).
+ * atak (rodzaj ataku, tylko bron), odPoziomu (1–10, tylko archetyp i typ), rosnie (true/false, tylko w „czasowy”:
+ * mnoży się przez wynik użycia).
  * @param {object[]} lista
- * @param {{poziomy?: boolean, plemie?: boolean}} [def]  poziomy: archetyp albo typ (wolno „odPoziomu”);
- *   poziomy albo plemie: bez „reakcja” (reakcję opisuje się ramką w treści, trafia sama na listę akcji)
+ * @param {{poziomy?: boolean, plemie?: boolean, nakladany?: boolean}} [def]  poziomy: archetyp albo typ (wolno „odPoziomu”);
+ *   poziomy albo plemie: bez „reakcja” (reakcję opisuje się ramką w treści, trafia sama na listę akcji);
+ *   nakladany: efekt nakładany na cel (wolno „rosnie”)
  */
-const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "opis", "atrybut", "atak", "odPoziomu"];
+const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "opis", "atrybut", "atak", "odPoziomu", "rosnie"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -176,6 +178,11 @@ function sprawdzEfekty(lista, def = {}) {
     }
     if (e.wartosc !== undefined) wynik.wartosc = sprawdzPole(`${gdzie}: wartosc`, liczba, e.wartosc);
     if (e.zawsze !== undefined) wynik.zawsze = sprawdzPole(`${gdzie}: zawsze`, { typ: "tak/nie" }, e.zawsze);
+    if (e.rosnie !== undefined) {
+      if (!def.nakladany) throw new Error(`${gdzie}: „rosnie” działa tylko w efekcie nakładanym na cel (pole „czasowy”)`);
+      if (["reakcja", "obrazenia", "zamiana"].includes(rodzaj)) throw new Error(`${gdzie}: „rosnie” działa tylko przy efekcie z liczbą („wartosc”)`);
+      wynik.rosnie = sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, e.rosnie);
+    }
     if (e.opis !== undefined) wynik.opis = String(e.opis);
     if (e.naPoziom !== undefined) {
       if (rodzaj !== "statystyka" && rodzaj !== "pula") throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka” i „pula”`);
@@ -235,20 +242,25 @@ function sprawdzPoczatek(wartosc) {
   return wynik;
 }
 
-const POLA_CZASOWEGO = ["nazwa", "tury", "efekty", "stany"];
-const POLA_STANU = ["stan", "poziom", "tury"];
+const POLA_CZASOWEGO = ["nazwa", "tury", "coIle", "efekty", "stany"];
+const POLA_STANU = ["stan", "poziom", "tury", "rosnie"];
 
-/** Efekt nakładany na cel (pole „czasowy”): nazwa, liczba tur (0 = do usunięcia ręcznie), efekty jak w atucie i stany. */
-function sprawdzCzasowy(wartosc) {
+/**
+ * Efekt nakładany na cel (pole „czasowy”): nazwa, liczba tur (0 = do usunięcia ręcznie), efekty jak w atucie i stany.
+ * Efekt albo stan z „rosnie: true” mnoży się przez wynik; „coIle”: przy ataku za ile przebić liczy się raz.
+ */
+function sprawdzCzasowy(wartosc, def = {}) {
   if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error("pole „czasowy” musi mieć pod sobą wcięte wiersze, np. „  tury: 2”");
   const zle = Object.keys(wartosc).find(k => !POLA_CZASOWEGO.includes(k));
   if (zle) throw new Error(`czasowy: nieznane pole „${zle}”. Dozwolone: ${POLA_CZASOWEGO.join(", ")}`);
+  // Przebicia ma tylko atak: broń albo atut, który jest atakiem.
+  if (wartosc.coIle !== undefined && !def.coIle) throw new Error("czasowy: „coIle” działa tylko w broni i atucie, bo liczy przebicia ataku");
   const calkowita = (gdzie, v, min) => {
     if (!Number.isInteger(v) || v < min) throw new Error(`${gdzie} musi być liczbą całkowitą, co najmniej ${min} (jest: ${JSON.stringify(v)})`);
     return v;
   };
   let efekty;
-  try { efekty = sprawdzEfekty(wartosc.efekty ?? []); } catch (e) { throw new Error(`czasowy: ${e.message}`); }
+  try { efekty = sprawdzEfekty(wartosc.efekty ?? [], { nakladany: true }); } catch (e) { throw new Error(`czasowy: ${e.message}`); }
   if (!Array.isArray(wartosc.stany ?? [])) throw new Error("czasowy: „stany” muszą być listą: każda pozycja zaczyna się od „- stan: …”");
   const stany = (wartosc.stany ?? []).map((s, i) => {
     const gdzie = `czasowy: stany, pozycja ${i + 1}`;
@@ -258,10 +270,14 @@ function sprawdzCzasowy(wartosc) {
     if (s.tury !== undefined && s.stan !== "krwawienie") throw new Error(`${gdzie}: „tury” przy stanie ma tylko krwawienie. Inne stany znikają razem z efektem`);
     const poziom = calkowita(`${gdzie}: „poziom”`, s.poziom ?? 1, 1);
     if (poziom > STANY[s.stan].max) throw new Error(`${gdzie}: „${s.stan}” ma najwyżej poziom ${STANY[s.stan].max}`);
-    return { stan: s.stan, poziom, tury: calkowita(`${gdzie}: „tury”`, s.tury ?? TURY_KRWAWIENIA, 1) };
+    const rosnie = s.rosnie !== undefined && sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, s.rosnie);
+    return { stan: s.stan, poziom, tury: calkowita(`${gdzie}: „tury”`, s.tury ?? TURY_KRWAWIENIA, 1), ...(rosnie && { rosnie }) };
   });
   if (!efekty.length && !stany.length) throw new Error("czasowy: podaj „efekty” albo „stany”, bo bez nich nie ma czego nałożyć na cel");
-  return { nazwa: String(wartosc.nazwa ?? ""), tury: calkowita("czasowy: „tury”", wartosc.tury ?? 1, 0), efekty, stany };
+  return {
+    nazwa: String(wartosc.nazwa ?? ""), tury: calkowita("czasowy: „tury”", wartosc.tury ?? 1, 0),
+    ...(wartosc.coIle !== undefined && { coIle: calkowita("czasowy: „coIle”", wartosc.coIle, 1) }), efekty, stany
+  };
 }
 
 /** Efekty archetypu i typu trafiają do zdolności na poziomie „odPoziomu” (bez niego: na poziomie 1). */

@@ -84,3 +84,7 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
 - **Petarda Ogłuszająca** występuje dwa razy: na poziomie 2 i na poziomie 5 (w kompendium jako „Petarda Ogłuszająca
   (poz. 5)”). Czy to dwie różne receptury?
 - Receptury i okrzyki pochodzą z karty Roll20, nie ze strony zasad. Warto porównać ze stroną (ceny, Zatrucie, opisy).
+- **Omamienie** jako jedyny okrzyk ma „za każde 3 przebicia”, inne mają „za każde 3 sukcesy”. Czy to pomyłka?
+  Przyjęte: liczą się sukcesy, jak w innych okrzykach.
+- **Okrzyk sporny z mniej niż 3 sukcesami**, który wygrał z Hartem celu: czy działa część bez „za każde 3 sukcesy”
+  (np. Szał z Obelgi)? Przyjęte: tak, działa sama ta część.

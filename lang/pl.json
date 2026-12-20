@@ -668,6 +668,15 @@
       "stany": "Nakładane stany", "poziomStanu": "O ile podnieść poziom stanu",
       "stanyWskazowka": "Postać ma te stany, dopóki efekt działa. Krwawienie dodaje się kroplą w ramce „Efekty czasowe” na karcie postaci.",
       "prog": "Od ilu obrażeń", "progOpis": "Ile obrażeń musi zadać atak, żeby nałożyć efekt. 0: wystarczy trafienie.",
+      "rosnie": "rośnie z wynikiem",
+      "rosnieOpis": {
+        "okrzyk": "Zaznaczone: liczy się tyle razy, ile Zaliczeń dał okrzyk (przy 2 Zaliczeniach Atak +1 daje +2). Gdy okrzyk nie liczy Zaliczeń (0 w polu wymaganych sukcesów), liczbę wpisuje się w czacie przy przycisku „Nałóż”. Bez zaznaczenia działa raz.",
+        "zaklecie": "Zaznaczone: liczy się tyle razy, ile Wzmocnień wybrano przy rzucie. Bez Wzmocnień tej części nie ma. Bez zaznaczenia działa raz.",
+        "bron": "Zaznaczone: liczy się raz za każde tyle przebić na tym celu, ile podaje pole „Za każde ile przebić”. Bez zaznaczenia działa raz.",
+        "inne": "Zaznaczone: liczy się tyle razy, ile wpiszesz w czacie przy przycisku „Nałóż”. Gdy zdolność jest atakiem, raz za każde tyle przebić na tym celu, ile podaje pole „Za każde ile przebić”. Bez zaznaczenia działa raz."
+      },
+      "coIle": "Za każde ile przebić", "coIleOpis": "Przy ataku część, która rośnie z wynikiem, liczy się raz za każde tyle przebić. 1: za każde przebicie.",
+      "ileRazy": "Ile razy", "ileRazyOpis": "Tyle razy liczy się część efektu, która rośnie z wynikiem (np. za każde 3 sukcesy w teście rzuconym osobno).",
       "ileTur": "tury: {ile}", "bezLimitu": "bez limitu tur",
       "dziala": "Efekt działa", "przelacz": "Włącz albo wyłącz efekt bez usuwania go z karty",
       "od": "Nałożone przez: {zrodlo}",

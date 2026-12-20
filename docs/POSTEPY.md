@@ -304,6 +304,22 @@ i Pewne Parowanie Wojownika. Pozostałe sprawdźcie przy stole.
 - W walce tury odliczają się same na końcu tury postaci, która ma efekt. Po ostatniej efekt znika, a w czacie pojawia się
   wiadomość. To samo zaklęcie rzucone drugi raz odnawia czas, a nie sumuje się.
 
+**Nowe, jeszcze niesprawdzone w Foundry: efekt rośnie z wynikiem.**
+- Przy każdym efekcie z liczbą i przy każdym stanie w części „Efekt nakładany na cel” jest pole **„rośnie z wynikiem”**.
+  Bez zaznaczenia efekt działa raz, tak jak dotąd. Zaznaczony liczy się tyle razy, ile mówi wynik:
+  - okrzyk: tyle razy, ile Zaliczeń (np. Obelga z Szałem i zaznaczonym Atakiem +1: przy 7 sukcesach cel dostaje Szał
+    i Atak +2);
+  - zaklęcie: tyle razy, ile Wzmocnień wybrano w oknie rzutu;
+  - atak bronią albo zdolnością, która jest atakiem: raz za każde przebicie na tym celu. Pole „Za każde ile przebić”
+    zmienia to np. na co drugie przebicie. Każdy cel ma przy przycisku swój efekt;
+  - atut, zdolność i receptura bez rzutu: tyle razy, ile wpiszecie w polu „Ile razy” nad przyciskami „Nałóż”.
+- Przy 0 Wzmocnień albo 0 przebić cel dostaje tylko część, która nie rośnie.
+- Okrzyk przeciw Hartowi, który wygrał spór, ale dał mniej sukcesów niż jedno Zaliczenie, nakłada samą część stałą.
+  Okrzyk bez testu spornego nadal wymaga co najmniej jednego Zaliczenia.
+- Kość Heroizmu albo Wsparcie po rzucie od razu zwiększa efekt w czacie. Gdy słabszy był już nałożony, przycisk
+  „Nałóż” znów działa i nowy efekt zastępuje stary. Krwawienie nie dochodzi wtedy drugi raz.
+- Ustawienie „System nakłada sam” nie nakłada efektu, którego liczbę trzeba wpisać: czeka on na kliknięcie.
+
 **Nowe w wersji 0.6.0, sprawdzone automatem:**
 - **Efekt czasowy może dawać stany.** W oknie efektu wybierz z listy stan i jego poziom. Postać ma go, dopóki trwa efekt:
   stan znika po ostatniej turze, po usunięciu efektu i na czas jego wyłączenia.
@@ -581,6 +597,13 @@ zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, kt�
 - [ ] Okrzyk z Przerażeniem i zaklęcie ze Zmrożeniem 2 na zaznaczony cel: „Nałóż” daje stan na podaną liczbę tur.
 - [ ] Broń z Powaleniem: przy 0 w polu „Od ilu obrażeń” przycisk jest po każdym trafieniu, przy 4 dopiero od 4 obrażeń.
 - [ ] Ustawienie „System nakłada sam”: ten sam atak i okrzyk nakładają stan bez klikania, a przycisk jest wyszarzony.
+- [ ] Efekt rosnący z wynikiem: okrzyk przeciw Hartowi ze stanem Szał i zaznaczonym efektem Atak +1 na zaznaczony cel.
+      Przegrany spór: brak przycisku. Wygrany przy 2 sukcesach: tylko Szał. Przy 6 sukcesach: Szał i Atak +2. Kość
+      Heroizmu po nałożeniu zwiększa efekt, a „Nałóż” znów działa.
+- [ ] Zaklęcie z zaznaczonym efektem Obrona −1: przy 0 Wzmocnień przycisku nie ma, przy 2 cel dostaje Obronę −2.
+- [ ] Broń z zaznaczonym Osłabieniem 1 i atak na dwa cele z różnym przebiciem: każdy przycisk pokazuje inny poziom.
+- [ ] Atut z zaznaczonym efektem, użyty z listy akcji: wpiszcie 3 w polu „Ile razy”, opis i nałożony efekt są trzy razy
+      większe. Stary okrzyk bez zaznaczeń działa tak jak wcześniej. Pole jest czytelne w jasnym i ciemnym motywie.
 - [ ] Mazari: wybór drogi (np. Baran) zamienia poziomy 1, 3, 5, 7 i 10 na zdolności drogi.
 - [ ] Drugi typ Maga (np. Biali Magowie): pytanie o zastąpienie, poziom zostaje.
 - [ ] Plemię (np. Beregowie): bez pytania Pływanie, Handel i Perswazja na 1, cechy plemienne i Łza Svara na karcie, premie widoczne

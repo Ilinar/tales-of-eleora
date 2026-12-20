@@ -340,8 +340,11 @@ kreator z etapu 6). Okrzyki i receptury mają kompendia z danymi starej karty, w
    (decyzja użytkownika 2026-12-17). Kliknięta przed Inkantacją sprawia, że ta nie zmniejsza Koncentracji, i dodaje
    Kości Gestów z ustawień magii (jak na Roll20). Przepada z nową turą. Każda inna Inkantacja zabiera 1 Koncentracji.
 2. Obrona warunkowa dodaje kości do puli obrony (w Roll20 była rzucana osobnymi pulami obok wyniku).
-3. Okrzyk sporny liczy efekt z sukcesów okrzyku, a wynik sporu pokazuje przewagę (opis okrzyku mówi, kiedy liczą się
-   „przebicia”).
+3. Okrzyk sporny liczy efekt z sukcesów okrzyku, a wynik sporu pokazuje przewagę (Omamienie mówi o „przebiciach”;
+   pytanie do autora). Wygrany przy 0 Zaliczeń nakłada samą część efektu, która nie rośnie z wynikiem (decyzja
+   użytkownika).
+4. Efekt nakładany na cel może mieć część rosnącą z wynikiem: okrzyk mnoży ją przez Zaliczenia, zaklęcie przez
+   Wzmocnienia, atak przez przebicia (co `coIle`), a użycie bez rzutu przez liczbę wpisaną przy „Nałóż”.
 
 ## Etap 3: lista akcji i reakcji (zbudowany 2026-12-17)
 

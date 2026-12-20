@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR } from "../module/config.mjs";
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
-import { maCzasowy } from "../module/rules/efekty-czasowe.mjs";
+import { maCzasowy, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
 import { POLA, dokument, rozbierz } from "./pola.mjs";
 import { oczyscHtml } from "./html.mjs";
@@ -67,6 +67,7 @@ function efektDoPliku(e) {
   if (rodzaj === "bron" && e.atak) w.atak = e.atak;
   if (["pula", "obrazenia", "bron", "zamiana"].includes(rodzaj) && e.zawsze === false) w.zawsze = false;
   if (e.opis) w.opis = e.opis;
+  if (e.rosnie && !BEZ_LICZBY.includes(rodzaj)) w.rosnie = true;
   return w;
 }
 
@@ -75,8 +76,9 @@ function czasowyDoPliku(c) {
   const w = {};
   if (c.nazwa) w.nazwa = c.nazwa;
   w.tury = c.tury;
+  if ((c.coIle ?? 1) !== 1) w.coIle = c.coIle;
   if (c.efekty?.length) w.efekty = c.efekty.map(efektDoPliku);
-  if (c.stany?.length) w.stany = c.stany.map(s => ({ stan: s.stan, poziom: s.poziom, ...(s.stan === "krwawienie" && { tury: s.tury }) }));
+  if (c.stany?.length) w.stany = c.stany.map(s => ({ stan: s.stan, poziom: s.poziom, ...(s.stan === "krwawienie" && { tury: s.tury }), ...(s.rosnie && { rosnie: true }) }));
   return w;
 }
 

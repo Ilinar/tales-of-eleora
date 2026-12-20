@@ -145,6 +145,9 @@
 .eleora .wpis input[type="text"] { flex: 1; }
 .eleora .efekt-nakladany .wpis label { display: flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
 .eleora .efekt-nakladany .wpis label input { width: 4rem; }
+.eleora .efekt-nakladany .wpis label input[type="checkbox"] { width: auto; }
+.eleora-nakladanie .ile-razy { display: flex; align-items: center; gap: 0.3rem; margin: 0.2rem 0; }
+.eleora-nakladanie .ile-razy input { width: 4rem; flex: 0 0 auto; }
 .eleora .wpis.naglowki { font-size: 0.75em; color: var(--el-szary); }
 .eleora .wpis.naglowki span:first-child { flex: 1; }
 

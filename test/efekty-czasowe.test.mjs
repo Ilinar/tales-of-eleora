@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  maCzasowy, poTurze, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, stanyEfektu, zmienListeStanow, rozlozPoziom
+  maCzasowy, poTurze, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, stanyEfektu, zmienListeStanow, rozlozPoziom,
+  juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, liczbaRazy, pomnozEfekt
 } from "../module/rules/efekty-czasowe.mjs";
 import { STANY } from "../module/config.mjs";
 import { efektyAtutow, premieStatystyk } from "../module/rules/atuty.mjs";
@@ -72,4 +73,76 @@ test("karta z kilkoma efektami i starsza z jednym", () => {
   assert.deepEqual(listaNakladania(null), []);
   assert.equal(kluczNalozenia("Actor.a"), "Actor.a");
   assert.notEqual(kluczNalozenia("Actor.a", 1), kluczNalozenia("Actor.a", 0));
+});
+
+test("ile razy działa rosnąca część: okrzyk, zaklęcie, atak, użycie bez rzutu", () => {
+  const okrzyk = { okrzyk: { wymagane: 3 } };
+  assert.equal(ileRazy(okrzyk, { sukcesy: 2 }), 0);
+  assert.equal(ileRazy(okrzyk, { sukcesy: 7 }), 2);
+  assert.equal(ileRazy({ okrzyk: { wymagane: 0 } }, { sukcesy: 7 }), null, "okrzyk bez liczenia sukcesów: liczbę podaje człowiek");
+  assert.equal(ileRazy({ zaklecie: { wzmocnienia: 2 } }, { sukcesy: 9 }), 2);
+  assert.equal(ileRazy({ zaklecie: { wzmocnienia: 0 } }), 0);
+  const atak = { atak: { cele: [] } };
+  assert.equal(ileRazy(atak, { przebicie: 3 }), 3);
+  assert.equal(ileRazy(atak, { przebicie: 5, coIle: 2 }), 2, "za każde dwa przebicia");
+  assert.equal(ileRazy(atak, { przebicie: null }), null, "cel spoza ataku");
+  assert.equal(ileRazy(null), null, "wiadomość bez rzutu");
+  assert.equal(ileRazy({ rodzaj: "test" }, { sukcesy: 4 }), null);
+});
+
+test("rosnąca część mnoży się, stała zostaje, stan nie przekracza limitu", () => {
+  const d = {
+    nazwa: "Obelga", tury: 1,
+    efekty: [{ rodzaj: "pula", cel: "atak", wartosc: 1, rosnie: true }, { rodzaj: "statystyka", cel: "obrona", wartosc: -1, rosnie: true },
+      { rodzaj: "statystyka", cel: "ruch", wartosc: -2, rosnie: false }],
+    stany: [{ stan: "szal", poziom: 1, rosnie: false }, { stan: "oslabienie", poziom: 1, rosnie: true }, { stan: "przerazenie", poziom: 1, rosnie: true }]
+  };
+  assert.equal(rosnie(d), true);
+  assert.equal(rosnie({ efekty: [{ wartosc: 1 }], stany: [] }), false);
+  const x3 = pomnozEfekt(d, 3, STANY);
+  assert.deepEqual(x3.efekty, [{ rodzaj: "pula", cel: "atak", wartosc: 3 }, { rodzaj: "statystyka", cel: "obrona", wartosc: -3 }, { rodzaj: "statystyka", cel: "ruch", wartosc: -2 }]);
+  assert.deepEqual(x3.stany, [{ stan: "szal", poziom: 1 }, { stan: "oslabienie", poziom: 3 }, { stan: "przerazenie", poziom: 1 }]);
+  assert.equal(pomnozEfekt(d, 5, STANY).stany[1].poziom, 3, "Osłabienie ma najwyżej 3 znaczniki");
+  const x0 = pomnozEfekt(d, 0, STANY);
+  assert.deepEqual(x0.efekty, [{ rodzaj: "statystyka", cel: "ruch", wartosc: -2 }]);
+  assert.deepEqual(x0.stany, [{ stan: "szal", poziom: 1 }]);
+  assert.equal(x0.nazwa, "Obelga");
+  assert.deepEqual(pomnozEfekt({ efekty: [{ wartosc: 1, rosnie: true }], stany: [] }, 0, STANY), { efekty: [], stany: [] });
+});
+
+test("liczba wpisana w czacie: całkowita od 0 do 99, bez niej 1", () => {
+  assert.equal(liczbaRazy("3"), 3);
+  assert.equal(liczbaRazy(2.7), 2);
+  assert.equal(liczbaRazy("-4"), 0);
+  assert.equal(liczbaRazy(500), 99);
+  assert.equal(liczbaRazy(""), 1);
+  assert.equal(liczbaRazy(undefined), 1);
+  assert.equal(liczbaRazy("abc"), 1);
+});
+
+test("zapis „już nałożono”: wynik z karty w kluczu, starsze wiadomości bez zmian", () => {
+  assert.equal(kluczNalozenia("Actor.a", 0, null), "Actor.a");
+  assert.equal(kluczNalozenia("Actor.a", 1, 2), "1|Actor.a#2");
+  assert.notEqual(kluczNalozenia("Actor.a", 0, 1), kluczNalozenia("Actor.a", 0, 2), "mocniejszy wynik można nałożyć jeszcze raz");
+  assert.equal(juzNalozono(["Actor.a#1"], "Actor.a"), true);
+  assert.equal(juzNalozono(["Actor.a"], "Actor.a"), true);
+  assert.equal(juzNalozono(["Actor.ab#1", "1|Actor.a"], "Actor.a"), false);
+  assert.equal(juzNalozono(["1|Actor.a#3"], "Actor.a", 1), true);
+});
+
+test("efekt bez liczby nie rośnie, nawet z zaznaczonym polem", () => {
+  const d = { efekty: [{ rodzaj: "reakcja", nazwa: "Riposta", wartosc: 1, rosnie: true }], stany: [] };
+  assert.equal(rosnie(d), false);
+  assert.deepEqual(pomnozEfekt(d, 0, STANY).efekty, [{ rodzaj: "reakcja", nazwa: "Riposta", wartosc: 1 }]);
+});
+
+test("słabszy wynik po mocniejszym nie nakłada się jeszcze raz", () => {
+  const nalozono = ["Actor.a#2"];
+  assert.equal(nalozonoCoNajmniej(nalozono, "Actor.a", 0, 1), true);
+  assert.equal(nalozonoCoNajmniej(nalozono, "Actor.a", 0, 2), true);
+  assert.equal(nalozonoCoNajmniej(nalozono, "Actor.a", 0, 3), false, "mocniejszy można nałożyć");
+  assert.equal(nalozonoCoNajmniej(nalozono, "Actor.a", 0, null), true, "liczba wpisana ręcznie: wystarczy dowolny zapis");
+  assert.equal(nalozonoCoNajmniej(["Actor.a"], "Actor.a", 0, 5), true, "zapis bez mnożnika");
+  assert.equal(nalozonoCoNajmniej(["Actor.ab#9"], "Actor.a", 0, 1), false);
+  assert.equal(nalozonoCoNajmniej([], "Actor.a", 0, 0), false);
 });
