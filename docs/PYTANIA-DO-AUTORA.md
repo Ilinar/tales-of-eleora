@@ -15,6 +15,15 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    zamianą Ogłuszających na Fizyczne? Przyjęte: tak, tak samo jak Mocna Głowa.
 4. **Cechy negatywne** („Bonus: +20 PD”): czy bonus dopisuje się do PD przy tworzeniu postaci (do limitu +50)?
    Przyjęte: tak, karta sama dodaje bonusy z cech negatywnych, łącznie najwyżej 50 PD.
+5. **Bogaty** („Rozpoczynasz grę z dodatkowymi 20 Gryfami”): czy to pieniądze w sakiewce, czy wyższa kwota na zakupy przy
+   tworzeniu postaci? Przyjęte: kwota na zakupy, np. Kmieć wydaje do 25 Gryfów zamiast 5.
+6. **Siódmy Syn** („ze standardowym ubiorem podróżnym i szablą, a twój majątek startowy wynosi 10 Gryfów”): czym jest
+   standardowy ubiór podróżny i czy 10 Gryfów to sakiewka, czy kwota na zakupy? Przyjęte: Zestaw Podróżny i Szabla, 10 Gryfów
+   na zakupy, pusta sakiewka.
+7. **Bez grosza przy duszy** („nie otrzymuje żadnych pieniędzy w procesie tworzenia postaci”): czy postać traci też kwotę na
+   zakupy? Przyjęte: tak, sakiewka i kwota na zakupy wynoszą 0, a ekwipunek od stanu zostaje.
+8. **Wydziedziczony** („wygnany z rodzinnego domu bez majątku”, zostaje „wykształcenie i szabla”): czy postać ma jakieś
+   pieniądze? Przyjęte: ekwipunek kmiecia i Szabla, pusta sakiewka i 0 Gryfów na zakupy.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

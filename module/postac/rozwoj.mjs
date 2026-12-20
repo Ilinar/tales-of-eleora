@@ -6,6 +6,8 @@
  * - plemię → od razu umiejętności startowe, premie, cechy plemienne i przedmioty, potem pytania o to, co gracz wybiera;
  * - stan → ustawić umiejętności startowe (w tym jedną do wyboru), dodać startowy ekwipunek i sakiewkę?
  * Usunięcie albo zamiana plemienia i stanu cofa ich umiejętności startowe i premie, bo bez nich kosztowałyby PD.
+ * - atut, który coś daje albo zabiera na początku gry (rules/poczatek.mjs) → w trakcie tworzenia od razu, u gotowej
+ *   postaci po pytaniu. Usunięcie go w trakcie tworzenia wszystko cofa, a potem tylko umiejętności startowe.
  * Z plemieniem znikają też jego cechy, a w trakcie tworzenia postaci także przedmioty i receptury, a ze stanem ekwipunek i sakiewka.
  *
  * Zdolności z osiągniętych poziomów archetypu i typu są na postaci osobnymi przedmiotami (Item „zdolnosc”). Po każdej
@@ -16,13 +18,20 @@ import { SYSTEM_ID, UMIEJETNOSCI, IKONY_PRZEDMIOTOW } from "../config.mjs";
 import { kompendium } from "../kompendia.mjs";
 import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie } from "../rules/rozwoj.mjs";
 import { czekajaceWybory, kluczWyboru, znacznikPoczatku, flagaPoczatku } from "../rules/plemie.mjs";
+import {
+  FLAGA_NALICZONE, FLAGA_KUPIONE, naliczone, naliczonyPoczatek, maPoczatek, taSamaNazwa, sakiewkaPoczatkowa, wGroszach, naSakiewke, zabieraRzecz, doPrzywrocenia
+} from "../rules/poczatek.mjs";
+import { formatCeny } from "../rules/zakupy.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
 const { DialogV2 } = foundry.applications.api;
 
-/** Kompendia, w których szukamy startowego ekwipunku stanu (po nazwie). */
+/** Kompendia, w których szukamy startowego ekwipunku (po nazwie). */
 const KOMPENDIA_EKWIPUNKU = ["przedmioty", "bron", "pancerze"];
+
+/** Typy przedmiotów, które stan, plemię albo atut daje po nazwie. */
+export const TYPY_RZECZY = ["przedmiot", "bron", "pancerz", "tarcza"];
 
 /** Zmiany robione przez uzgadnianie: hooki ich nie obsługują, żeby nie powstała pętla. */
 const synchronizacja = () => ({ eleoraSynchronizacja: true });
@@ -38,6 +47,8 @@ export function zarejestrujRozwoj() {
   // `zrodlo` zostaje: po nim import treści (tools/import-tresci.mjs) poznaje kopię zdolności z archetypu.
   Hooks.on("preCreateItem", (item, dane, opcje) => {
     if (item.type === "zdolnosc" && item.parent instanceof Actor && !opcje.eleoraSynchronizacja) item.updateSource({ "system.zrodlo": "", "system.poziom": 0 });
+    // Kopia z innej postaci: na tej karcie jeszcze niczego nie dała.
+    if (item.parent instanceof Actor && naliczone(item)) item.updateSource({ [`flags.${SYSTEM_ID}.${FLAGA_NALICZONE}`]: false });
   });
   Hooks.on("createItem", async (item, opcje, userId) => {
     if (!mojaZmiana(item, opcje, userId)) return;
@@ -60,6 +71,7 @@ export function zarejestrujRozwoj() {
     const aktor = item.parent;
     try {
       if (item.type === "zdolnosc") return await zapiszWArchetypie(aktor, item, zmiany);
+      if (item.type === "cecha" && zmiany.system?.poczatek) return await poZmianieAtutu(aktor, item);
       if (!zPoziomami(item)) return;
       const typy = opcje.eleoraStaraNazwa ? aktor.items.filter(i => i.type === "typ" && i.system.archetyp === opcje.eleoraStaraNazwa) : [];
       if (typy.length) await aktor.updateEmbeddedDocuments("Item", typy.map(t => ({ _id: t.id, "system.archetyp": item.name })), synchronizacja());
@@ -71,7 +83,10 @@ export function zarejestrujRozwoj() {
   Hooks.on("deleteItem", (item, opcje, userId) => {
     if (!mojaZmiana(item, opcje, userId)) return;
     if (zPoziomami(item)) uzgodnijZdolnosci(item.parent);
-    else if (item.type === "cecha") usunZalezne(item.parent, item);
+    else if (item.type === "cecha") {
+      usunZalezne(item.parent, item);
+      if (naliczone(item)) cofnijAtut(item.parent, item);
+    }
     else if (item.type === "plemie" || item.type === "stan") {
       cofnijPoczatek(item.parent, item).catch(e => console.error(`${SYSTEM_ID} | rozwój postaci`, e));
     }
@@ -83,6 +98,7 @@ function poDodaniu(aktor, item, opcje) {
     case "plemie": return poPlemieniu(aktor, item, opcje);
     case "stan": return poStanie(aktor, item, opcje);
     case "typ": return poTypie(aktor, item, opcje);
+    case "cecha": return poAtucie(aktor, item);
     case "archetyp": return jedenNaAktorze(aktor, item, i => i.type === "archetyp" && i.name === item.name);
   }
 }
@@ -217,10 +233,10 @@ async function cofnij(aktor, item) {
   const inne = poziomyStartowe(aktor.items.filter(i => i.type !== item.type));
   const um = aktor._source.system.umiejetnosci;
   const zmiany = {};
-  // Sakiewka od stanu wraca do zera, jeśli gracz jej nie zmienił.
-  const { sakiewka } = aktor._source.system;
-  if (item.type === "stan" && tworzona && rzeczy.length && sakiewka.gryfy === item.system.gryfy && sakiewka.grosze === item.system.grosze) {
-    Object.assign(zmiany, { "system.sakiewka.gryfy": 0, "system.sakiewka.grosze": 0 });
+  // Z sakiewki znika tylko to, co dał stan. Pieniądze dopisane przez gracza zostają.
+  if (item.type === "stan" && tworzona && (naliczone(item) || rzeczy.length)) {
+    const atuty = naliczoneAtuty(aktor);
+    Object.assign(zmiany, zmianaSakiewki(aktor, sakiewkaPoczatkowa(null, atuty) - sakiewkaPoczatkowa(item.system, atuty)));
   }
   for (const [k, poziom] of Object.entries(cofnijStartowe(um, item.system.umiejetnosci, inne))) zmiany[`system.umiejetnosci.${k}.poziom`] = poziom;
   // Premia bez nazwy albo ze zmienioną wartością może być własnym bonusem gracza, więc zostaje.
@@ -232,6 +248,142 @@ async function cofnij(aktor, item) {
   }
   if (Object.keys(zmiany).length) await aktor.update(zmiany);
 }
+
+/* ---------- Atuty, które coś dają albo zabierają na początku gry ---------- */
+
+/** Pola `poczatek` atutów, które są już naliczone na karcie. */
+const naliczoneAtuty = aktor => aktor.items.filter(i => i.type === "cecha" && naliczone(i)).map(naliczonyPoczatek);
+
+/** Stan, od którego postać dostała ekwipunek i sakiewkę (postać sprzed flagi: poznajemy po rzeczach od stanu), albo null. */
+const naliczonyStan = aktor => aktor.items.find(i => i.type === "stan"
+  && (naliczone(i) || aktor.items.some(x => znacznikPoczatku(x)?.zrodlo === i.id))) ?? null;
+
+/** Zmiana sakiewki o podaną liczbę groszy, nie niżej niż do zera. */
+function zmianaSakiewki(aktor, ile) {
+  if (!ile) return {};
+  const { gryfy, grosze } = naSakiewke(Math.max(0, wGroszach(aktor._source.system.sakiewka) + ile));
+  return { "system.sakiewka.gryfy": gryfy, "system.sakiewka.grosze": grosze };
+}
+
+/** Bez odświeżania okien: w oknie atutu gracz może właśnie wpisywać następne pole. Kartę odświeża potem `aktor.render()`. */
+const oznaczNaliczone = (item, wartosc = true, kupione = null) => item.update({
+  [`flags.${SYSTEM_ID}.${FLAGA_NALICZONE}`]: wartosc, ...(kupione && { [`flags.${SYSTEM_ID}.${FLAGA_KUPIONE}`]: kupione })
+}, { ...synchronizacja(), render: false });
+
+/** Usuń po jednej sztuce każdej z tych rzeczy. Sztuki ponad pierwszą gracz kupił, więc zostają, już bez znacznika. */
+async function usunDarmowe(aktor, rzeczy) {
+  const zDokupionymi = rzeczy.filter(i => i.system.ilosc > 1);
+  if (zDokupionymi.length) {
+    await aktor.updateEmbeddedDocuments("Item", zDokupionymi.map(i => ({
+      _id: i.id, "system.ilosc": i.system.ilosc - 1, [`flags.${SYSTEM_ID}.odPoczatku`]: null
+    })));
+  }
+  const reszta = rzeczy.filter(i => !zDokupionymi.includes(i));
+  if (reszta.length) await aktor.deleteEmbeddedDocuments("Item", reszta.map(i => i.id));
+}
+
+/** Rzeczy od stanu i plemienia, które ten atut zabiera. Tego, co gracz wybrał w plemieniu (łuk, trofeum), nie rusza. */
+function rzeczyDoZabrania(aktor, poczatek) {
+  return aktor.items.filter(i => {
+    const z = TYPY_RZECZY.includes(i.type) ? znacznikPoczatku(i) : null;
+    const zrodlo = z && !z.wybor ? aktor.items.get(z.zrodlo) : null;
+    return ["stan", "plemie"].includes(zrodlo?.type) && zabieraRzecz([poczatek], i.name, zrodlo.type === "stan");
+  });
+}
+
+async function poAtucie(aktor, item) {
+  if (!maPoczatek(item.system.poczatek)) return;
+  if (wTworzeniu(aktor) || await zapytajOPoczatekAtutu(aktor, item)) return poKolei(aktor, () => naliczAtut(aktor, item));
+}
+
+/**
+ * Sakiewka, umiejętności i rzeczy z atutu na kartę. W trakcie tworzenia sakiewka zmienia się o różnicę, jaką robi atut,
+ * więc potem da się ją cofnąć. U gotowej postaci „ustaw” i „dodaj” dotyczą tego, co ma teraz w sakiewce.
+ */
+async function naliczAtut(aktor, item) {
+  if (!aktor.items.has(item.id) || naliczone(item)) return;
+  const { poczatek } = item.toObject().system;
+  const stan = naliczonyStan(aktor);
+  const [podstawa, inne] = wTworzeniu(aktor) ? [stan?.system, naliczoneAtuty(aktor)] : [aktor._source.system.sakiewka, []];
+  const zmiany = {
+    ...zmianaSakiewki(aktor, sakiewkaPoczatkowa(podstawa, [...inne, poczatek]) - sakiewkaPoczatkowa(podstawa, inne)),
+    ...podniesUmiejetnosci(aktor, poczatek.umiejetnosci)
+  };
+  const darmowe = poziomyStartowe(aktor.items);
+  const kupione = Object.fromEntries(poczatek.umiejetnosci.map(({ umiejetnosc: k }) => {
+    const poziom = aktor._source.system.umiejetnosci[k]?.poziom ?? 0;
+    return [k, poziom > (darmowe[k] ?? 0) ? poziom : 0];
+  }));
+  // Stan sprzed tej flagi poznajemy po jego rzeczach, a atut może je zaraz wszystkie zabrać.
+  if (stan && !naliczone(stan)) await oznaczNaliczone(stan);
+  await oznaczNaliczone(item, poczatek, kupione);
+  if (Object.keys(zmiany).length) await aktor.update(zmiany);
+  await usunDarmowe(aktor, rzeczyDoZabrania(aktor, poczatek));
+  await dodajPoNazwie(aktor, poczatek.daje, flagaPoczatku(item.id));
+  aktor.render(false);
+}
+
+async function dodajPoNazwie(aktor, nazwy, flags) {
+  const { znalezione, brak } = await przedmiotyPoNazwie(nazwy, flags);
+  if (znalezione.length) await aktor.createEmbeddedDocuments("Item", znalezione, { eleoraBezPytan: true });
+  if (brak.length) ui.notifications.warn(F("EL.Rozwoj.brakEkwipunku", { lista: brak.join(", ") }));
+}
+
+/** Okno z tym, co atut zmieni na karcie gotowej postaci. Bez pytania, gdy niczego na niej nie zmienia. */
+async function zapytajOPoczatekAtutu(aktor, item) {
+  const p = item.system.poczatek;
+  const E = foundry.utils.escapeHTML;
+  const kwota = wGroszach(p), daje = p.daje.filter(Boolean), traci = rzeczyDoZabrania(aktor, p).map(i => i.name);
+  const wiersze = [];
+  if (p.sakiewka === "ustaw") wiersze.push(F("EL.Poczatek.pytanie.ustaw", { ile: formatCeny(Math.max(0, kwota)) }));
+  else if (p.sakiewka === "dodaj" && kwota) wiersze.push(F(`EL.Poczatek.pytanie.${kwota > 0 ? "dodaj" : "zabierz"}`, { ile: formatCeny(Math.abs(kwota)) }));
+  if (p.umiejetnosci.length) wiersze.push(F("EL.Poczatek.pytanie.umiejetnosci", { lista: E(opisUmiejetnosci(p.umiejetnosci)) }));
+  if (daje.length) wiersze.push(F("EL.Poczatek.pytanie.daje", { lista: E(daje.join(", ")) }));
+  if (traci.length) wiersze.push(F("EL.Poczatek.pytanie.traci", { lista: E(traci.join(", ")) }));
+  if (!wiersze.length) return false;
+  return DialogV2.confirm({
+    window: { title: item.name }, rejectClose: false,
+    content: `<p>${L("EL.Poczatek.pytanie.wstep")}</p><ul>${wiersze.map(w => `<li>${w}</li>`).join("")}</ul>`
+  });
+}
+
+/** Atut zmieniony w swoim oknie na karcie tworzonej postaci (np. własny atut z kreatora): cofnij stare skutki i nalicz nowe. */
+function poZmianieAtutu(aktor, item) {
+  return poKolei(aktor, async () => {
+    if (!aktor.items.has(item.id) || !wTworzeniu(aktor)) return;
+    const stary = naliczonyPoczatek(item), nowy = item.toObject().system.poczatek;
+    if (stary && foundry.utils.equals(stary, nowy)) return; // kilka zmian naraz: naliczyła je już pierwsza
+    if (stary) {
+      await oznaczNaliczone(item, false);
+      await cofnijSkutki(aktor, item, stary);
+    }
+    if (maPoczatek(nowy)) await naliczAtut(aktor, item);
+    else aktor.render(false);
+  });
+}
+
+/**
+ * Usunięty atut: umiejętności startowe wracają zawsze, bo bez atutu kosztowałyby PD. W trakcie tworzenia wraca też
+ * sakiewka i zabrane rzeczy, a znikają rzeczy od atutu.
+ */
+const cofnijAtut = (aktor, item) => poKolei(aktor, () => cofnijSkutki(aktor, item, naliczonyPoczatek(item)));
+
+async function cofnijSkutki(aktor, item, poczatek) {
+  const cofniete = cofnijStartowe(aktor._source.system.umiejetnosci, poczatek.umiejetnosci,
+    poziomyStartowe(aktor.items), item.flags?.[SYSTEM_ID]?.[FLAGA_KUPIONE]);
+  const zmiany = Object.fromEntries(Object.entries(cofniete).map(([k, poziom]) => [`system.umiejetnosci.${k}.poziom`, poziom]));
+  const tworzona = wTworzeniu(aktor), stan = naliczonyStan(aktor), inne = naliczoneAtuty(aktor);
+  if (tworzona) Object.assign(zmiany, zmianaSakiewki(aktor, sakiewkaPoczatkowa(stan?.system, inne) - sakiewkaPoczatkowa(stan?.system, [...inne, poczatek])));
+  if (Object.keys(zmiany).length) await aktor.update(zmiany);
+  if (!tworzona) return;
+  await usunDarmowe(aktor, aktor.items.filter(i => znacznikPoczatku(i)?.zrodlo === item.id));
+  for (const zrodlo of [stan, aktor.items.find(i => i.type === "plemie")].filter(Boolean)) {
+    const naKarcie = aktor.items.filter(i => znacznikPoczatku(i)?.zrodlo === zrodlo.id && !znacznikPoczatku(i).wybor).map(i => i.name);
+    await dodajPoNazwie(aktor, doPrzywrocenia(zrodlo.system.ekwipunek, naKarcie, poczatek, inne, zrodlo.type === "stan"), flagaPoczatku(zrodlo.id));
+  }
+}
+
+/* ---------- Plemię i stan ---------- */
 
 const nazwaUmiejetnosci = k => L(UMIEJETNOSCI[k]?.etykieta ?? k);
 export const opisUmiejetnosci = lista => lista.map(u => `${nazwaUmiejetnosci(u.umiejetnosc)} ${u.poziom}`).join(", ");
@@ -254,14 +406,17 @@ export function zastosujPlemie(aktor, item) {
   return poKolei(aktor, async () => {
     if (!aktor.items.has(item.id)) return;
     await ustawUmiejetnosciPlemienia(aktor, item);
-    const { cechy, ekwipunek, recepturyPoziom } = item.system;
-    const { znalezione, brak } = await przedmiotyPoNazwie(ekwipunek, flagaPoczatku(item.id));
+    const { cechy, recepturyPoziom } = item.system;
+    const { znalezione, brak } = await przedmiotyPoNazwie(bezZabranych(aktor, item), flagaPoczatku(item.id));
     const receptury = recepturyPoziom ? await recepturyPoziomu(aktor, recepturyPoziom, flagaPoczatku(item.id)) : [];
     const nowe = [...cechy.filter(c => c.nazwa).map(c => cechaPlemienna(c, flagaPoczatku(item.id))), ...znalezione, ...receptury];
     if (nowe.length) await aktor.createEmbeddedDocuments("Item", nowe, { eleoraBezPytan: true });
     if (brak.length) ui.notifications.warn(F("EL.Rozwoj.brakEkwipunku", { lista: brak.join(", ") }));
   });
 }
+
+/** Nazwy rzeczy od stanu albo plemienia bez tych, które zabierają atuty postaci. */
+const bezZabranych = (aktor, zrodlo) => zrodlo.system.ekwipunek.filter(nazwa => !zabieraRzecz(naliczoneAtuty(aktor), nazwa, zrodlo.type === "stan"));
 
 /** Cecha plemienna na kartę; nie kosztuje PD. */
 const cechaPlemienna = ({ nazwa, opis }, flags) => ({
@@ -365,10 +520,11 @@ async function poStanie(aktor, item, opcje) {
   if (stare) await zapytajOPoczatekStanu(aktor, item, !stare.length || bezRzeczyStanu(aktor, [item, ...stare]));
 }
 
-/** Postać ma pustą sakiewkę i żadnej rzeczy z ekwipunku tych stanów, więc nic od nich jeszcze nie dostała. */
+/** Postać ma w sakiewce tylko pieniądze od atutów i (poza rzeczami od nich) żadnej rzeczy z ekwipunku tych stanów, więc nic od nich jeszcze nie dostała. */
 export function bezRzeczyStanu(aktor, stany) {
-  const { gryfy, grosze } = aktor.system.sakiewka;
-  return !gryfy && !grosze && !aktor.items.some(i => stany.some(s => s.system.ekwipunek.includes(i.name)));
+  const odAtutu = i => aktor.items.get(znacznikPoczatku(i)?.zrodlo)?.type === "cecha";
+  return wGroszach(aktor.system.sakiewka) === sakiewkaPoczatkowa(null, naliczoneAtuty(aktor))
+    && !aktor.items.some(i => !odAtutu(i) && stany.some(s => s.system.ekwipunek.includes(i.name)));
 }
 
 /** Otwarte pytania o plemiona i stany (uuid → okno): drugie okno dodałoby to samo jeszcze raz. */
@@ -400,8 +556,9 @@ async function pytajOPoczatekStanu(aktor, item, zEkwipunkiem) {
   }
   if (maEkwipunek) {
     // Przy zmianie stanu postać ma już rzeczy i pieniądze: domyślnie ich nie ruszamy.
+    const sakiewka = naSakiewke(sakiewkaPoczatkowa(s, naliczoneAtuty(aktor)));
     czesci.push(`<p><label><input type="checkbox" name="ekwipunek" ${zEkwipunkiem ? "checked" : ""}> ${
-      F("EL.Rozwoj.ekwipunekStanu", { lista: E(s.ekwipunek.join(", ")) || "—", gryfy: s.gryfy, grosze: s.grosze })}</label></p>`);
+      F("EL.Rozwoj.ekwipunekStanu", { lista: E(bezZabranych(aktor, item).join(", ")) || "—", ...sakiewka })}</label></p>`);
   }
   const odp = await DialogV2.confirm({
     window: { title: item.name }, content: czesci.join(""), rejectClose: false,
@@ -428,19 +585,32 @@ export async function zastosujStan(aktor, item, { wybrana = "", ekwipunek = true
   const zmiany = podniesUmiejetnosci(aktor, s.umiejetnosci);
   if (Object.keys(zmiany).length) await aktor.update(zmiany);
   if (!ekwipunek || (!s.ekwipunek.length && !s.gryfy && !s.grosze)) return;
-  const { znalezione, brak } = await przedmiotyPoNazwie(s.ekwipunek, flagaPoczatku(item.id));
-  if (znalezione.length) await aktor.createEmbeddedDocuments("Item", znalezione, { eleoraBezPytan: true });
-  await aktor.update({ "system.sakiewka.gryfy": s.gryfy, "system.sakiewka.grosze": s.grosze });
-  if (brak.length) ui.notifications.warn(F("EL.Rozwoj.brakEkwipunku", { lista: brak.join(", ") }));
+  await poKolei(aktor, async () => {
+    if (!aktor.items.has(item.id)) return;
+    await oznaczNaliczone(item);
+    const { gryfy, grosze } = naSakiewke(sakiewkaPoczatkowa(s, naliczoneAtuty(aktor)));
+    await aktor.update({ "system.sakiewka.gryfy": gryfy, "system.sakiewka.grosze": grosze });
+    await dodajPoNazwie(aktor, bezZabranych(aktor, item), flagaPoczatku(item.id));
+  });
 }
 
-async function znajdzWKompendiach(nazwa, kompendia = KOMPENDIA_EKWIPUNKU) {
+/** Rzeczy z przedmiotów świata, które użytkownik widzi. */
+const rzeczySwiata = () => game.items.filter(i => TYPY_RZECZY.includes(i.type) && i.visible);
+
+/** Nazwy rzeczy, które stan, plemię albo atut może dać: z kompendiów i z przedmiotów świata. */
+export function nazwyRzeczy() {
+  const zKompendiow = KOMPENDIA_EKWIPUNKU.flatMap(k => kompendium(k)?.index.filter(e => TYPY_RZECZY.includes(e.type)) ?? []);
+  return [...new Set([...zKompendiow, ...rzeczySwiata()].map(i => i.name))].sort((a, b) => a.localeCompare(b, "pl"));
+}
+
+/** Przedmiot o tej nazwie z kompendiów; rzecz z ekwipunku może też być tylko w przedmiotach świata. */
+export async function znajdzWKompendiach(nazwa, kompendia = KOMPENDIA_EKWIPUNKU) {
   for (const k of kompendia) {
     const pack = kompendium(k);
-    const wpis = pack?.index.find(e => e.name.localeCompare(nazwa, "pl", { sensitivity: "base" }) === 0);
+    const wpis = pack?.index.find(e => taSamaNazwa(e.name, nazwa));
     if (wpis) return pack.getDocument(wpis._id);
   }
-  return null;
+  return kompendia === KOMPENDIA_EKWIPUNKU ? rzeczySwiata().find(i => taSamaNazwa(i.name, nazwa)) ?? null : null;
 }
 
 async function poTypie(aktor, item, opcje) {

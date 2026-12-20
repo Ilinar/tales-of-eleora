@@ -110,6 +110,20 @@ export class PrzedmiotData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/** Umiejętności, z którymi postać zaczyna grę (darmowe w PD). */
+const umiejetnosciStartowe = () => new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), poziom: liczba(1, { min: 0 }) }));
+
+/**
+ * Co atut daje albo zabiera na początku gry (rules/poczatek.mjs). `sakiewka` i `zakupy` to config.TRYBY_POCZATKU albo „”
+ * (bez zmian). `daje` i `zabiera` to nazwy rzeczy; zabiera tylko to, co dał stan albo plemię.
+ */
+const nazwyRzeczy = () => new f.ArrayField(new f.StringField({ required: true, blank: true, initial: "" }));
+const poczatek = () => new f.SchemaField({
+  sakiewka: tekst(), gryfy: liczba(), grosze: liczba(), zakupy: tekst(), limitGryfow: liczba(),
+  umiejetnosci: umiejetnosciStartowe(),
+  daje: nazwyRzeczy(), zabiera: nazwyRzeczy(), bezEkwipunku: new f.BooleanField({ initial: false })
+});
+
 /**
  * Cecha, zdolność albo atut. `efekty` to punkty zaczepienia (rules/atuty.mjs, config.EFEKTY_ATUTOW);
  * `aktywna: false` wyłącza wszystkie efekty atutu bez usuwania go z karty.
@@ -120,7 +134,7 @@ export class CechaData extends foundry.abstract.TypeDataModel {
       opis: html(), rodzaj: tekst("pozytywna"),
       koszt: liczba(0), wymagania: tekst(),
       aktywna: new f.BooleanField({ initial: true }),
-      efekty: efekty(), czasowy: czasowy()
+      efekty: efekty(), czasowy: czasowy(), poczatek: poczatek()
     };
   }
 }
@@ -235,9 +249,6 @@ export class TypData extends foundry.abstract.TypeDataModel {
     };
   }
 }
-
-/** Umiejętności, z którymi postać zaczyna grę (darmowe w PD). */
-const umiejetnosciStartowe = () => new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), poziom: liczba(1, { min: 0 }) }));
 
 /** Cecha plemienna: nazwa i opis (HTML). */
 const cechaPlemienia = () => new f.SchemaField({ nazwa: tekst(), opis: tekst() });

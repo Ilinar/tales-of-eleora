@@ -253,7 +253,7 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     const { suma, limit, przekroczony, pozycje } = zakupy(this.document.items);
     return {
       zakupyPostaci: {
-        suma: formatCeny(suma), limit: limit ? formatCeny(limit) : "", przekroczony,
+        suma: formatCeny(suma), limit: limit === null ? "" : formatCeny(limit), przekroczony,
         pozycje: pozycje.map(p => ({ ...p, koszt: formatCeny(p.koszt) })).sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"))
       },
       pustaLista: !Object.values(listy).some(l => l.length),

@@ -301,7 +301,7 @@ Plemię może mieć też `efekty` dla stałych premii z cech plemiennych, jak at
 ## Atuty (`cecha`)
 
 Pola: `rodzaj` (plemienna, pozytywna, negatywna, uzytkowa, bojowa), `koszt` (PD; w cesze negatywnej tyle PD postać dostaje), `wymagania` (tekst) i opcjonalnie
-`efekty`. Atut bez efektów to sam opis: gracz czyta go na karcie, a resztę liczy przy stole.
+`efekty` oraz `poczatek`. Atut bez efektów to sam opis: gracz czyta go na karcie, a resztę liczy przy stole.
 
 **Efekty** sprawiają, że Foundry liczy atut samo. To lista: każda pozycja zaczyna się od `- `, potem rodzaj efektu
 i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
@@ -384,6 +384,26 @@ efekty:
   - reakcja: Okrzyk jako reakcja
     opis: Wykonujesz akcję Okrzyku w ramach reakcji.
 ```
+
+**Na początku gry** (pole `poczatek`): atut może dać albo zabrać pieniądze i rzeczy, a także dać umiejętności startowe. W Foundry
+ustawia się to w oknie atutu, w części „Na początku gry”. Przedmiot można tam przeciągnąć z kompendium. W pliku wygląda to tak:
+
+```yaml
+poczatek:
+  sakiewka: ustaw          # „ustaw” wpisuje tę kwotę, „dodaj” zmienia kwotę od stanu (liczba ujemna ją zmniejsza)
+  gryfy: 0
+  grosze: 20
+  zakupy: dodaj            # ile postać może wydać na ekwipunek w kreatorze, też „ustaw” albo „dodaj”
+  limitGryfow: 20
+  umiejetnosci:            # te poziomy nie kosztują PD
+    bronLekka: 2
+  daje: ["Szabla"]         # nazwy z `przedmioty/`, `bron/` albo `pancerze/`
+  zabiera: ["Nóż"]         # tylko rzeczy od stanu i plemienia; kupione i wybrane przez gracza zostają
+  bezEkwipunku: true       # postać traci cały ekwipunek od stanu
+```
+
+Wpisz tylko te pola, których atut potrzebuje. Gotowe wzory: `atuty/bogaty.md`, `atuty/bekart.md`, `atuty/szabla-po-dziadku.md`.
+Gdy kilka atutów ustawia kwotę, liczy się najniższa, a potem dodają się kwoty z „dodaj”.
 
 Jeśli atut robi coś, czego te rodzaje nie obejmują, zostaw go bez efektów i opisz działanie słowami. Gdy takich
 atutów zbierze się więcej, dopiszemy nowy rodzaj efektu.

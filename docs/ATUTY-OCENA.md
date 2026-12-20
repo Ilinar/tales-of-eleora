@@ -20,7 +20,7 @@ Foundry samo policzyło skutek atutu.
 | **2** | Średnia praca: efekt działa na rzuty innej postaci (przeciwnika albo sojusznika), system musi coś pamiętać przez kilka tur, albo atak kończy się inaczej niż zwykle. |
 | **3** | Nowa większa część systemu: Zwierzęcy Towarzysze, Kości Brawury i Łzy Svara, ataki na wiele celów, obszary na mapie (Pył, Oliwy, Miny, Sztandar), pełne liczenie mutacji i kalectw. |
 | **M** | Magia. Autor przebudowuje magię, więc tych pozycji nie ruszamy. |
-| **T** | Działa tylko przy tworzeniu postaci (start z umiejętnością, pieniędzmi, przedmiotem). Zrobi to kreator postaci (etap 6). |
+| **T** | Działa tylko przy tworzeniu postaci (start z umiejętnością, pieniędzmi, przedmiotem). Pieniądze, rzeczy i umiejętności startowe ustawia się w polu `poczatek`; atrybuty i zaklęcia na start wymagają jeszcze kodu. |
 | **F** | Bez kodu: zasada fabularna, czas gry poza walką (tydzień, Okno, sesja), majątek albo rzemiosło. |
 
 Do poziomu 0 liczę też efekty w archetypach, typach i plemionach
@@ -67,7 +67,7 @@ szacunek z dokładnością do kilku pozycji.
 |---|---|---|
 | Bliźniacze Drogi | T | Start z dwoma Tatuażami Mazari; same tatuaże ocenia wiersz „Tatuaż Mazari”. |
 | Bliźniacze Szkoły | T | Start z dwiema szkołami; same szkoły ocenia tabela Szkół Fechtunku. |
-| Bogaty | T | Start z dodatkowymi 20 Gryfami. |
+| Bogaty | T | Już jest w kompendium (`poczatek`: zakupy +20 Gryfów). |
 | Dziecko Dziczy | T | Start z wyższą Intuicją i umiejętnościami. |
 | Dziecko Ulicy | T | Start z wyższą Zręcznością i umiejętnościami. |
 | Gruba Skóra | 0 | Już jest w kompendium (`statystyka: pancerz`). |
@@ -89,14 +89,14 @@ szacunek z dokładnością do kilku pozycji.
 | Rzemiosło | 2 | Warianty: start z umiejętnością T; Aktor 0; Cyrulik i Dorożkarz 1 (trudność testu −1); Rusznikarz 1 (próg Zacięcia); Garbarz, Płatnerz i Miecznik 2 (premia tylko przy pierwszym trafieniu, system musi to zapamiętać); Aptekarz, Balwierz, Cieśla, Krawiec, Ślusarz, Zielarz F; Skryba T. |
 | Skory do bitki | 0 | `pula: test` +1 do zaznaczenia w pierwszej rundzie. |
 | Straszny | 1 | Obniżenie Hartu przeciwnika w teście spornym (jak Przekonujący). |
-| Szabla po dziadku | T | Start z umiejętnością i szablą. |
+| Szabla po dziadku | T | Już jest w kompendium (`poczatek`: umiejętność i Szabla). |
 | Szczęściarz | 1 | Dodatkowa kość Heroizmu na sesję poza limitem z Woli; trzeba dopisać osobny licznik. |
 | Szkoła Fechtunku | 0 | Wybór szkoły to dodanie cechy tej szkoły; koszt samej szkoły podaje tabela Szkół Fechtunku. |
 | Trening Magiczny | T | Start ze Specjalizacją Magiczną i zaklęciami. |
 | Wiarygodny | 1 | Obniżenie Hartu przeciwnika w teście spornym (jak Przekonujący). |
 | Wychowanek Akademii | 2 | Warianty: Sowa i Wąż 0 (premie do zaznaczenia); Lira T; Salamandra F (czas palenia oliw); Kryg i Żagiew 2 (premie dla preparatów i Więcej Prochu, czyli alchemia w walce). |
 | Wytrzymały | 0 | `statystyka: zatrucie` +2. |
-| Wyższe Wykształcenie | T | Start z umiejętnościami Intelektu na poziomie 2. |
+| Wyższe Wykształcenie | T | Start z umiejętnościami Intelektu na poziomie 2: wystarczy `poczatek`. |
 | Uświęcony | M | Trudność Uświęcenia. |
 | Zastępcze Zmysły | 1 | Podniesienie Intuicji to wybór gracza; trzeba dopisać zniesienie kary z Kalectwa Ślepota dla Percepcji. |
 | Z Innej Gliny | 0 | Już jest w kompendium (`statystyka: zdrowie`, `naPoziom: krzepa`). |
@@ -122,9 +122,9 @@ szacunek z dokładnością do kilku pozycji.
 
 | Atut | Poziom | Dlaczego |
 |---|---|---|
-| Bez grosza przy duszy | T | Brak pieniędzy na starcie. |
+| Bez grosza przy duszy | T | Już jest w kompendium (`poczatek`). |
 | Bezsenność | F | Zmęczenie na początku dnia; gracz nakłada stan sam. |
-| Bękart | T | Majątek i ekwipunek kmiecia na starcie. |
+| Bękart | T | Już jest w kompendium (`poczatek`: majątek i ekwipunek kmiecia). |
 | Bractwo Magiczne | F | Śluby i reguła bractwa. |
 | Czarciousty | 1 | Splendor −1 jako cel premii; kara do Okrzyków to 0. |
 | Delikatny | 1 | Droższy rozwój Krzepy w PD. |
@@ -154,13 +154,13 @@ szacunek z dokładnością do kilku pozycji.
 | Słaby | 1 | Droższy rozwój Siły. |
 | Słaby Refleks | 0 | `statystyka: zwinnosc` −1. |
 | Słaba głowa | 0 | `ochrona: obuchowe` −1. |
-| Siódmy Syn | T | Majątek i ekwipunek na starcie. |
+| Siódmy Syn | T | Już jest w kompendium (`poczatek`). |
 | Skąpy | F | Fabuła. |
 | Stary | 1 | Droższa nauka nowej umiejętności w PD i Splendor +1. |
 | Strachliwy | 0 | `statystyka: hart` −1. |
 | Śmieszny Akcent | 0 | `pula: zastraszanie` −2. |
 | Szpetny | 1 | Droższy rozwój Charyzmy. |
-| Wydziedziczony | T | Majątek i ekwipunek na starcie. |
+| Wydziedziczony | T | Już jest w kompendium (`poczatek`: ekwipunek kmiecia i Szabla). |
 | Wykluczenie | M | Kumulowanie emocji. |
 | Zasady | F | Fabuła. |
 | Zaściankowy | F | Język. |
@@ -466,7 +466,7 @@ Od tego, co daje najwięcej przy najmniejszej pracy:
 8. **Poziom 3, osobno i po decyzji:** ataki na wiele celów (ok. 15 pozycji) wydają się najtańsze z tej grupy;
    Zwierzęcy Towarzysze to najwięcej pracy, ale też jedyna droga do Władcy Bestii (72 zdolności);
    obszary na mapie dotyczą głównie Alchemika; Kości Brawury i Łzy Svara dotyczą trzech plemion.
-9. **M** po przebudowie magii przez autora, **T** razem z kreatorem postaci (etap 6). **F** zostają opisami.
+9. **M** po przebudowie magii przez autora, **T** polem `poczatek`, a atrybuty i zaklęcia na start po dopisaniu kodu. **F** zostają opisami.
 
 ## Czego nie odczytałem albo co jest niepewne
 

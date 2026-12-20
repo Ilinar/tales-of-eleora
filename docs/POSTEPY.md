@@ -351,6 +351,12 @@ wilka jest nazwaną premią +3 przy Percepcji, którą zaznacza się w oknie tes
 - **Nowy krok „Ekwipunek”.** Pokazuje ceny rzeczy postaci i porównuje sumę z tym, ile pozwala wydać stan.
 - **Przełącznik przy ubiorze i ozdobach.** Zdjęta rzecz nie daje Splendoru ani efektów. Trofeum z narodzin działa zawsze.
 
+### Atuty, które dają albo zabierają rzeczy na początku gry (sprawdzone automatem w Foundry)
+- **Nowa część „Na początku gry” w oknie atutu.** Autor ustawia w niej sakiewkę, kwotę na zakupy, umiejętności startowe oraz
+  rzeczy, które postać dostaje albo traci. Przedmiot można przeciągnąć z kompendium.
+- **W kreatorze karta zmienia się od razu,** a po usunięciu atutu wszystko wraca. Gotowej postaci Foundry najpierw zadaje pytanie.
+- **Nowe atuty:** Bogaty, Szabla po dziadku, Bez grosza przy duszy, Bękart, Siódmy Syn, Wydziedziczony.
+
 ### Kompendia
 - Broń: 37 pozycji.
 - Pancerze i tarcze: 13 pozycji.
@@ -615,6 +621,11 @@ zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, kt�
 - [ ] Kreator, zmiana stanu: weźcie Szlachtę z ekwipunkiem, potem Kmiecia. Szabla i sygnet znikają, a w kroku „Ekwipunek” wydane jest 0 G.
 - [ ] Kreator, ekwipunek: rzeczy od stanu i plemienia są za darmo. Dodajcie coś ponad limit stanu: suma jest czerwona,
       a w podsumowaniu jest uwaga. Sakiewka się nie zmienia.
+- [ ] Kreator, Bękart: weźcie Szlachtę z ekwipunkiem i dodajcie „Bękarta”. Znikają Szabla i Sygnet, jest ekwipunek kmiecia
+      i 20 groszy, a na zakupy 5 Gryfów. Usuńcie atut: wszystko wraca.
+- [ ] Kreator, Szabla po dziadku: po dodaniu atutu postać ma Szablę za darmo i Broń Lekką na 2 poziomie bez wydawania PD.
+- [ ] Atut z pieniędzmi na gotowej postaci: po przeciągnięciu „Szabli po dziadku” pojawia się pytanie. „Nie” zostawia sam atut.
+- [ ] Własny atut: w jego oknie otwórzcie „Na początku gry” i przeciągnijcie przedmiot z kompendium na listę „Postać dostaje”.
 - [ ] Zakładka Ekwipunek: wyłączcie przełącznik przy Sygnecie Rodowym. Splendor spada o 2.
 - [ ] Kreator, limity: dodajcie Cechy i Zdolności ponad limit. Przekroczona suma jest czerwona, a w podsumowaniu jest uwaga.
       Tworzenie da się mimo to zakończyć.

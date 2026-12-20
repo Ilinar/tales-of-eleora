@@ -105,12 +105,15 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    - plemię daje cechy plemienne i przedmioty: Khar ma Czekotę, Luborianin wybiera łuk, Maz zna wszystkie receptury 1 poziomu;
    - trofeum to przedmiot z efektem. Trofeum z narodzin działa zawsze i nie wlicza się do trzech noszonych;
    - zakupy liczą się do limitu ze stanu, także rzeczy dodane ręcznie na kartę; sakiewka jest osobno
-     (`module/rules/plemie.mjs`, `module/rules/zakupy.mjs`).
+     (`module/rules/plemie.mjs`, `module/rules/zakupy.mjs`);
+   - atut może na początku gry dać albo zabrać pieniądze, rzeczy i umiejętności (pole `poczatek`, `module/rules/poczatek.mjs`).
+     W trakcie tworzenia robi to od razu, u gotowej postaci po pytaniu. „Bogaty” podnosi kwotę na zakupy, nie sakiewkę;
+     „Wydziedziczony” dostaje ekwipunek kmiecia i Szablę.
 
    Każdy wybór zapisuje się od razu na karcie. Niewydane PD przepadają po zakończeniu tworzenia (wpis w „Ręcznych poprawkach”,
    pole do odznaczenia). Zaklęcia i receptury dodaje się na karcie.
 7. **Mechanika zdolności typów razem z atutami**: punkty zaczepienia `efekty` z `module/rules/atuty.mjs` działają
-   też w zdolnościach archetypów i typów (w plikach pole `odPoziomu`) i plemionach; przykłady: Wojownik, Smołycze i 25 atutów
+   też w zdolnościach archetypów i typów (w plikach pole `odPoziomu`) i plemionach; przykłady: Wojownik, Smołycze i atuty
    w `content/atuty/`. Do zrobienia: efekty pozostałych atutów i zdolności. Jak dodawać: `docs/ATUTY-PROGRAMISTA.md`;
    co ile kosztuje i w jakiej kolejności: `docs/ATUTY-OCENA.md`. Premie zależne od sytuacji na start jako pozycja
    do zaznaczenia w oknie rzutu (`zawsze: false`), automatyczny warunek tylko dla częstych przypadków (decyzja

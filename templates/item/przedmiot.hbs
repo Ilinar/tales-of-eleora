@@ -101,6 +101,7 @@
     <p class="wskazowka">{{localize "EL.Efekt.stanyWskazowka"}}</p>
     {{/if}}
     {{#if maEfekty}}{{> "systems/tales-of-eleora/templates/item/efekty.hbs" sciezka="system"}}{{/if}}
+    {{#if typ_cecha}}{{> "systems/tales-of-eleora/templates/item/poczatek.hbs"}}{{/if}}
 
     {{#if typ_zaklecie}}
     <div class="siatka-pol">

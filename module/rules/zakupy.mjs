@@ -4,6 +4,7 @@
  * Bez globali Foundry (używają tego testy w Node).
  */
 import { znacznikPoczatku } from "./plemie.mjs";
+import { limitZakupow, naliczone } from "./poczatek.mjs";
 
 const GROSZE_W_GRYFIE = 100;
 const TYPY = ["bron", "pancerz", "tarcza", "przedmiot", "receptura"];
@@ -24,17 +25,17 @@ export function formatCeny(grosze) {
 }
 
 /**
- * Ekwipunek postaci z kosztem. Rzecz od obecnego plemienia albo stanu (znacznik) jest darmowa w jednej sztuce,
+ * Ekwipunek postaci z kosztem. Rzecz od obecnego plemienia, stanu albo atutu (znacznik) jest darmowa w jednej sztuce,
  * poza recepturą: plemię daje jej znajomość, a nie gotowy preparat. Postać, która
  * dostała rzeczy od stanu przed wprowadzeniem znaczników, ma darmową jedną sztukę każdej nazwy z ekwipunku stanu.
  * @param {Iterable<{id: string, name: string, img: string, type: string, system: object, flags?: object}>} przedmioty
- * @returns {{suma: number, limit: number, przekroczony: boolean, pozycje: object[]}}  kwoty w groszach; limit 0 = brak
+ * @returns {{suma: number, limit: number|null, przekroczony: boolean, pozycje: object[]}}  kwoty w groszach; limit null = brak
  *   pozycja: { id, nazwa, img, ilosc, darmowa, koszt, bezCeny, nieczytelna, cena }
  */
 export function zakupy(przedmioty) {
   const lista = [...przedmioty];
   const stan = lista.find(i => i.type === "stan");
-  const odStanu = stan && lista.some(i => znacznikPoczatku(i)?.zrodlo === stan.id);
+  const odStanu = stan && (naliczone(stan) || lista.some(i => znacznikPoczatku(i)?.zrodlo === stan.id));
   const wolne = stan && !odStanu ? [...(stan.system.ekwipunek ?? [])] : [];
   const pozycje = [];
   for (const i of lista) {
@@ -52,6 +53,6 @@ export function zakupy(przedmioty) {
     });
   }
   const suma = pozycje.reduce((s, p) => s + p.koszt, 0);
-  const limit = (stan?.system.limitGryfow ?? 0) * GROSZE_W_GRYFIE;
-  return { suma, limit, przekroczony: limit > 0 && suma > limit, pozycje };
+  const limit = limitZakupow(stan?.system, lista.filter(i => i.type === "cecha" && i.system.poczatek).map(i => i.system.poczatek));
+  return { suma, limit, przekroczony: limit !== null && suma > limit, pozycje };
 }

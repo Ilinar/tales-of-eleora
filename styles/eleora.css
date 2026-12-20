@@ -197,6 +197,11 @@
 .eleora .lista-przedmiotow .tury { display: inline-flex; gap: 0.25rem; align-items: center; white-space: nowrap; font-size: 0.85em; }
 .eleora .efekt-nakladany { margin: 0.4rem 0; }
 .eleora .efekt-nakladany > summary { cursor: pointer; }
+.eleora .poczatek-gry .wpis { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: center; margin-bottom: 0.3rem; }
+.eleora .poczatek-gry .wpis select { width: auto; }
+.eleora .poczatek-gry .wpis input[type="number"] { width: 4rem; flex: 0 0 auto; }
+.eleora .poczatek-gry .wpis input[type="text"] { flex: 1 1 8rem; }
+.eleora .poczatek-gry .wpis input[type="checkbox"] { width: auto; }
 .eleora-nakladanie { margin-top: 0.4rem; }
 .eleora-nakladanie p { margin: 0 0 0.2rem; }
 .eleora-nakladanie .przyciski { display: flex; flex-wrap: wrap; gap: 0.3rem; }

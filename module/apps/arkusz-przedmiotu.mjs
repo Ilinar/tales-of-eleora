@@ -1,13 +1,15 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA, STANY
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
 import { maZdolnosc } from "../rules/rozwoj.mjs";
 import { maCzasowy } from "../rules/efekty-czasowe.mjs";
 import { scal, zmianaPola } from "../rules/sciezki.mjs";
+import { maPoczatek } from "../rules/poczatek.mjs";
+import { TYPY_RZECZY, nazwyRzeczy, znajdzWKompendiach } from "../postac/rozwoj.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -78,12 +80,24 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
     return Object.fromEntries([...new Set([item.system.archetyp, ...nazwy])].map(n => [n, n || game.i18n.localize("EL.Brak")]));
   }
 
+  /** Część „Na początku gry” atutu: pieniądze, kwota na zakupy i listy rzeczy z podpowiedziami nazw. */
+  #poczatek() {
+    const p = this.document.system.poczatek;
+    const lista = pole => ({ sciezka: `system.poczatek.${pole}`, etykieta: `EL.Poczatek.${pole}`, wskazowka: `EL.Poczatek.${pole}Opis`, rzeczy: p[pole] });
+    return {
+      maPoczatek: maPoczatek(p),
+      opcjePoczatku: Object.fromEntries(["", ...TRYBY_POCZATKU].map(k => [k, game.i18n.localize(`EL.Poczatek.tryb.${k || "bezZmian"}`)])),
+      listyPoczatku: [lista("daje"), lista("zabiera")],
+      idListyRzeczy: `${this.id}-rzeczy`, nazwyRzeczy: nazwyRzeczy()
+    };
+  }
+
   async _prepareContext(options) {
     const ctx = await super._prepareContext(options);
     const item = this.document;
     const czysty = html => foundry.utils.cleanHTML(html ?? "");
     const bojowe = Object.fromEntries(UMIEJETNOSCI_BOJOWE.map(k => [k, UMIEJETNOSCI[k]]));
-    return Object.assign(ctx, {
+    return Object.assign(ctx, item.type === "cecha" ? this.#poczatek() : {}, {
       item, s: item.system, typ: item.type, edytowalny: this.isEditable,
       [`typ_${item.type}`]: true,
       opcjeAtrybutow: opcje(ATRYBUTY, v => v.etykieta),
@@ -162,6 +176,26 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (this.#otwarte.has(d.dataset.id)) d.open = true;
       d.addEventListener("toggle", () => { d.open ? this.#otwarte.add(d.dataset.id) : this.#otwarte.delete(d.dataset.id); });
     }
+    for (const el of this.element.querySelectorAll("[data-upusc]")) {
+      el.addEventListener("dragover", ev => ev.preventDefault());
+      el.addEventListener("drop", ev => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        this.#upuscRzecz(foundry.applications.ux.TextEditor.implementation.getDragEventData(ev), el.dataset.upusc);
+      });
+    }
+  }
+
+  /** Przedmiot upuszczony na listę rzeczy dopisuje do niej swoją nazwę, bo po nazwie trafia potem na kartę. */
+  async #upuscRzecz(dane, sciezka) {
+    if (dane?.type !== "Item" || !this.isEditable) return;
+    const item = await fromUuid(dane.uuid);
+    if (!item) return;
+    if (!TYPY_RZECZY.includes(item.type)) return ui.notifications.warn(game.i18n.format("EL.Poczatek.nieRzecz", { nazwa: item.name }));
+    if (!await znajdzWKompendiach(item.name)) ui.notifications.warn(game.i18n.format("EL.Poczatek.pozaKompendium", { nazwa: item.name }));
+    await this.submit();
+    const lista = foundry.utils.getProperty(this.document._source, sciezka).filter(Boolean);
+    await this.document.update({ [sciezka]: [...lista, item.name] });
   }
 
   /**

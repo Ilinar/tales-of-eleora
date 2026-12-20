@@ -756,6 +756,33 @@
       "recepturyPoziom": "Poziom znanych receptur",
       "recepturyPoziomOpis": "Postać dostaje wszystkie receptury z kompendium na tym poziomie. Wpisz 0, jeśli plemię nie daje receptur."
     },
+    "Poczatek": {
+      "nazwa": "Na początku gry",
+      "ustawione": "atut coś daje albo zabiera",
+      "opis": "W trakcie tworzenia postaci atut sam zmienia kartę, a po jego usunięciu wszystko wraca. Gdy dodasz go gotowej postaci, Foundry najpierw zapyta.",
+      "tryb": { "bezZmian": "bez zmian", "dodaj": "dodaj", "ustaw": "ustaw" },
+      "sakiewka": "Sakiewka",
+      "zakupy": "Kwota na zakupy",
+      "zakupyOpis": "Ile postać może wydać na ekwipunek w kreatorze. Zwykle tę kwotę podaje stan. Żeby ją zmniejszyć, wybierz „dodaj” i wpisz liczbę ujemną.",
+      "umiejetnosciOpis": "Te poziomy nie kosztują PD. Jeśli postać ma już wyższy poziom, zostaje on bez zmian, a poziomy od atutu przestają kosztować PD.",
+      "daje": "Postać dostaje",
+      "dajeOpis": "Wpisz nazwę przedmiotu albo przeciągnij go tutaj z kompendium.",
+      "zabiera": "Postać traci",
+      "zabieraOpis": "Działa tylko na rzeczy, które postać ma od stanu albo plemienia. Zostają rzeczy kupione i te, które gracz sam wybrał w plemieniu.",
+      "bezEkwipunku": "Postać traci cały ekwipunek od stanu",
+      "nazwaRzeczy": "Nazwa przedmiotu",
+      "nieRzecz": "„{nazwa}” to nie przedmiot, broń ani pancerz, więc atut nie może tego dać ani zabrać.",
+      "pozaKompendium": "Przedmiotu „{nazwa}” nie ma w kompendiach zasad ani w przedmiotach tego świata. Dodaj go tam, bo inaczej postać go nie dostanie.",
+      "pytanie": {
+        "wstep": "Ten atut zmienia kartę postaci. Czy zmienić ją teraz?",
+        "ustaw": "W sakiewce będzie {ile}.",
+        "dodaj": "Do sakiewki przybędzie {ile}.",
+        "zabierz": "Z sakiewki ubędzie {ile}.",
+        "umiejetnosci": "Umiejętności startowe: {lista} (wyższe zostają).",
+        "daje": "Postać dostanie: {lista}.",
+        "traci": "Postać straci: {lista}."
+      }
+    },
     "NowaPostac": {
       "przycisk": "Stwórz postać",
       "nazwa": "Nowa postać",
@@ -783,7 +810,7 @@
         "typ": "Wybierz archetyp, a w nim typ. Pierwszy archetyp jest za darmo, drugi kosztuje 50 PD, a każdy następny o 50 PD więcej.",
         "atuty": "Wybierz Cechy i Zdolności. Cechy negatywne dają dodatkowe PD, łącznie najwyżej 50.",
         "atrybuty": "Rozdaj pozostałe PD. Przy tworzeniu postaci atrybut może mieć najwyżej poziom 3, a umiejętność najwyżej dwa razy wyższy poziom niż jej atrybut. Żeby podnieść atrybut, najpierw podnieś jedną z jego umiejętności do najwyższego możliwego poziomu. Woli to nie dotyczy, bo nie ma umiejętności.",
-        "ekwipunek": "Dodaj to, co postać kupuje na start. Stan określa, ile może wydać. Sakiewka to osobne pieniądze, więc zakupy jej nie zmniejszają.",
+        "ekwipunek": "Dodaj to, co postać kupuje na start. Ile może wydać, zależy od stanu i atutów. Sakiewka to osobne pieniądze, więc zakupy jej nie zmniejszają.",
         "koniec": "Sprawdź uwagi i zakończ tworzenie postaci."
       },
       "limitCech": "Limit PD na Cechy",
@@ -859,7 +886,7 @@
         },
         "wybor": "{nazwa}: nie wybrano umiejętności na poziomie {poziom}. W kroku „Stan” kliknij „Dodaj to, co daje stan”.",
         "wyborPlemienia": "{plemie}: do wyboru zostało „{nazwa}”. W kroku „Plemię” kliknij „Dokończ wybór”.",
-        "zakupy": "Ekwipunek kosztuje {suma}, a stan pozwala wydać {limit}.",
+        "zakupy": "Ekwipunek kosztuje {suma}, a postać może wydać {limit}.",
         "pd": "Brakuje {ile} PD: postać wydała więcej, niż ma.",
         "limit": "{grupa}: wydane {suma} PD, a limit to {limit} PD.",
         "atrybut": "{nazwa}: poziom {poziom}. Przy tworzeniu postaci atrybut może mieć najwyżej poziom {limit}.",

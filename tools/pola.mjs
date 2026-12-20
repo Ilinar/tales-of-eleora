@@ -9,7 +9,7 @@ import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { TURY_KRWAWIENIA } from "../module/rules/krwawienie.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA, STANY
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -32,7 +32,7 @@ export const POLA = {
   pancerz: { kategoria: { ...wybor(KATEGORIE_PANCERZA), pusty: true }, obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" } },
-  cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, wymagania: tekst, efekty: { typ: "efekty" }, czasowy: { typ: "czasowy" } },
+  cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, wymagania: tekst, efekty: { typ: "efekty" }, czasowy: { typ: "czasowy" }, poczatek: { typ: "poczatek" } },
   archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
   typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
   plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" }, efekty: { typ: "efekty", plemie: true },
@@ -97,6 +97,7 @@ function sprawdzPole(klucz, def, wartosc) {
       return wartosc;
     case "efekty": return sprawdzEfekty(wartosc, def);
     case "czasowy": return sprawdzCzasowy(wartosc);
+    case "poczatek": return sprawdzPoczatek(wartosc);
     case "umiejetnosci": {
       // „umiejetnosci:” i pod spodem wcięte „  plywanie: 1” → [{ umiejetnosc, poziom }]
       if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi mieć pod sobą wcięte wiersze, np. „  plywanie: 1”`);
@@ -206,6 +207,32 @@ function sprawdzEfekty(lista, def = {}) {
     }
     return wynik;
   });
+}
+
+const tryb = { typ: "wybor", opcje: TRYBY_POCZATKU };
+const POLA_POCZATKU = {
+  sakiewka: tryb, gryfy: liczba, grosze: liczba, zakupy: tryb, limitGryfow: liczba, umiejetnosci: { typ: "umiejetnosci" },
+  daje: { typ: "nazwy" }, zabiera: { typ: "nazwy" }, bezEkwipunku: { typ: "tak/nie" }
+};
+
+/** Co atut daje albo zabiera na początku gry (pole „poczatek”, module/rules/poczatek.mjs). */
+function sprawdzPoczatek(wartosc) {
+  if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error("pole „poczatek” musi mieć pod sobą wcięte wiersze, np. „  daje: [\"Szabla\"]”");
+  const zle = Object.keys(wartosc).find(k => !Object.hasOwn(POLA_POCZATKU, k));
+  if (zle) throw new Error(`poczatek: nieznane pole „${zle}”. Dozwolone: ${Object.keys(POLA_POCZATKU).join(", ")}`);
+  const puste = Object.keys(wartosc).find(k => wartosc[k] === null);
+  if (puste) throw new Error(`poczatek: pole „${puste}” jest puste. Wpisz wartość albo usuń tę linię`);
+  const wynik = Object.fromEntries(Object.entries(wartosc).map(([k, v]) => [k, sprawdzPole(`poczatek.${k}`, POLA_POCZATKU[k], v)]));
+  for (const k of ["gryfy", "grosze", "limitGryfow"]) {
+    if (k in wynik && !Number.isInteger(wynik[k])) throw new Error(`pole „poczatek.${k}” musi być liczbą całkowitą`);
+  }
+  for (const [pole, kwoty] of [["sakiewka", ["gryfy", "grosze"]], ["zakupy", ["limitGryfow"]]]) {
+    const kwota = kwoty.find(k => k in wynik);
+    if (kwota && !wynik[pole]) throw new Error(`poczatek: przy „${kwota}” podaj też „${pole}: dodaj” albo „${pole}: ustaw”`);
+    if (wynik[pole] && !kwota) throw new Error(`poczatek: przy „${pole}” podaj kwotę (${kwoty.join(", ")})`);
+    if (wynik[pole]) for (const k of kwoty) wynik[k] ??= 0;
+  }
+  return wynik;
 }
 
 const POLA_CZASOWEGO = ["nazwa", "tury", "efekty", "stany"];

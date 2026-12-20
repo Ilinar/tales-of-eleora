@@ -1,0 +1,43 @@
+{{!-- Co atut daje albo zabiera na początku gry: sakiewka, kwota na zakupy, umiejętności, rzeczy. Kontekst: arkusz atutu (s = system). --}}
+<details class="efekt-nakladany poczatek-gry" data-id="system.poczatek">
+  <summary>{{localize "EL.Poczatek.nazwa"}}{{#if maPoczatek}}: <strong>{{localize "EL.Poczatek.ustawione"}}</strong>{{/if}}</summary>
+  <p class="wskazowka">{{localize "EL.Poczatek.opis"}}</p>
+  <div class="wpis">
+    <label>{{localize "EL.Poczatek.sakiewka"}} <select name="system.poczatek.sakiewka">{{selectOptions opcjePoczatku selected=s.poczatek.sakiewka}}</select></label>
+    {{#if s.poczatek.sakiewka}}
+    <label>{{localize "EL.Sakiewka.gryfy"}} <input type="number" step="1" name="system.poczatek.gryfy" value="{{s.poczatek.gryfy}}"></label>
+    <label>{{localize "EL.Sakiewka.grosze"}} <input type="number" step="1" name="system.poczatek.grosze" value="{{s.poczatek.grosze}}"></label>
+    {{/if}}
+  </div>
+  <div class="wpis">
+    <label data-tooltip="EL.Poczatek.zakupyOpis">{{localize "EL.Poczatek.zakupy"}} <select name="system.poczatek.zakupy">{{selectOptions opcjePoczatku selected=s.poczatek.zakupy}}</select></label>
+    {{#if s.poczatek.zakupy}}
+    <label>{{localize "EL.Sakiewka.gryfy"}} <input type="number" step="1" name="system.poczatek.limitGryfow" value="{{s.poczatek.limitGryfow}}"></label>
+    {{/if}}
+  </div>
+  <h4>{{localize "EL.Rozwoj.umiejetnosciStartowe"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="system.poczatek.umiejetnosci" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+  <p class="wskazowka">{{localize "EL.Poczatek.umiejetnosciOpis"}}</p>
+  {{#each s.poczatek.umiejetnosci}}
+  <div class="wpis">
+    <select name="system.poczatek.umiejetnosci.{{@index}}.umiejetnosc">{{selectOptions @root.opcjeWszystkichUmiejetnosci selected=umiejetnosc}}</select>
+    <input type="number" name="system.poczatek.umiejetnosci.{{@index}}.poziom" value="{{poziom}}" min="0">
+    <a data-action="usunWpis" data-sciezka="system.poczatek.umiejetnosci" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+  </div>
+  {{/each}}
+  {{#each listyPoczatku}}
+  <div class="lista-rzeczy" data-upusc="{{sciezka}}">
+    <h4>{{localize etykieta}} <a class="dodaj" data-action="dodajWpis" data-sciezka="{{sciezka}}" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+    <p class="wskazowka">{{localize wskazowka}}</p>
+    {{#each rzeczy}}
+    <div class="wpis">
+      <input type="text" name="{{../sciezka}}.{{@index}}" value="{{this}}" list="{{@root.idListyRzeczy}}" placeholder="{{localize 'EL.Poczatek.nazwaRzeczy'}}">
+      <a data-action="usunWpis" data-sciezka="{{../sciezka}}" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+    {{/each}}
+  </div>
+  {{/each}}
+  <datalist id="{{idListyRzeczy}}">{{#each nazwyRzeczy}}<option value="{{this}}"></option>{{/each}}</datalist>
+  <div class="wpis">
+    <label><input type="checkbox" name="system.poczatek.bezEkwipunku" {{checked s.poczatek.bezEkwipunku}}> {{localize "EL.Poczatek.bezEkwipunku"}}</label>
+  </div>
+</details>

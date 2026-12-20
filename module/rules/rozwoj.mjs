@@ -5,6 +5,7 @@
  */
 
 import { maCzasowy } from "./efekty-czasowe.mjs";
+import { naliczonyPoczatek } from "./poczatek.mjs";
 
 /** Domyślny mnożnik kosztu poziomu typu: „10 × Nowy Poziom” (ustawienie świata pozwala wybrać 5). */
 export const MNOZNIK_TYPU = 10;
@@ -59,31 +60,33 @@ export function grupaCechy(rodzaj) {
 }
 
 /**
- * Darmowe poziomy umiejętności z plemienia i stanu. Gdy oba dają tę samą umiejętność, liczy się wyższy poziom.
- * @param {Iterable<{type: string, system: object}>} przedmioty
+ * Darmowe poziomy umiejętności z plemienia, stanu i atutów (tych, które są już naliczone na karcie).
+ * Gdy kilka źródeł daje tę samą umiejętność, liczy się wyższy poziom.
+ * @param {Iterable<{type: string, system: object, flags?: object}>} przedmioty
  * @returns {Record<string, number>} umiejętność → poziom
  */
 export function poziomyStartowe(przedmioty) {
   const wynik = {};
   for (const i of przedmioty) {
-    if (i.type !== "plemie" && i.type !== "stan") continue;
-    for (const u of i.system.umiejetnosci ?? []) wynik[u.umiejetnosc] = Math.max(wynik[u.umiejetnosc] ?? 0, u.poziom);
+    const zrodlo = i.type === "cecha" ? naliczonyPoczatek(i) : ["plemie", "stan"].includes(i.type) ? i.system : null;
+    for (const u of zrodlo?.umiejetnosci ?? []) wynik[u.umiejetnosc] = Math.max(wynik[u.umiejetnosc] ?? 0, u.poziom);
   }
   return wynik;
 }
 
 /**
- * Umiejętności startowe do cofnięcia po usunięciu plemienia albo stanu: tylko te, które nadal są na poziomie
- * startowym. Wracają do poziomu z drugiego źródła (stanu albo plemienia), a bez niego do 0.
+ * Umiejętności startowe do cofnięcia po usunięciu plemienia, stanu albo atutu: tylko te, które nadal są na poziomie
+ * startowym. Wracają do poziomu z pozostałych źródeł, a bez nich do 0.
  * @param {Record<string, {poziom: number}>} umiejetnosci  umiejętności postaci
  * @param {{umiejetnosc: string, poziom: number}[]} stare  umiejętności startowe usuniętego przedmiotu
  * @param {Record<string, number>} [inne]                  poziomy startowe z pozostałych przedmiotów
+ * @param {Record<string, number>} [kupione]              poziomy kupione za PD, zanim doszły startowe (zna je tylko atut)
  * @returns {Record<string, number>} umiejętność → nowy poziom
  */
-export function cofnijStartowe(umiejetnosci, stare, inne = {}) {
+export function cofnijStartowe(umiejetnosci, stare, inne = {}, kupione = {}) {
   const wynik = {};
   for (const { umiejetnosc: k, poziom } of stare) {
-    const nowy = inne[k] ?? 0;
+    const nowy = Math.max(inne[k] ?? 0, kupione[k] ?? 0);
     if (umiejetnosci[k]?.poziom === poziom && nowy < poziom) wynik[k] = nowy;
   }
   return wynik;

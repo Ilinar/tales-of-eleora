@@ -12,6 +12,7 @@ import yaml from "js-yaml";
 import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR } from "../module/config.mjs";
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
 import { maCzasowy } from "../module/rules/efekty-czasowe.mjs";
+import { maPoczatek } from "../module/rules/poczatek.mjs";
 import { POLA, dokument, rozbierz } from "./pola.mjs";
 import { oczyscHtml } from "./html.mjs";
 
@@ -79,6 +80,25 @@ function czasowyDoPliku(c) {
   return w;
 }
 
+/** Umiejętności startowe do pliku: { umiejętność: poziom }. Wpisana dwa razy: liczy się wyższy poziom. */
+function umiejetnosciDoPliku(v) {
+  const u = {};
+  for (const x of lista(v)) u[x.umiejetnosc] = Math.max(u[x.umiejetnosc] ?? 0, x.poziom);
+  return u;
+}
+
+function poczatekDoPliku(p) {
+  if (!maPoczatek(p)) return undefined;
+  const daje = lista(p.daje).filter(Boolean), zabiera = lista(p.zabiera).filter(Boolean);
+  return {
+    ...(p.sakiewka && { sakiewka: p.sakiewka, gryfy: p.gryfy ?? 0, grosze: p.grosze ?? 0 }),
+    ...(p.zakupy && { zakupy: p.zakupy, limitGryfow: p.limitGryfow ?? 0 }),
+    ...(lista(p.umiejetnosci).length && { umiejetnosci: umiejetnosciDoPliku(p.umiejetnosci) }),
+    ...(p.bezEkwipunku && { bezEkwipunku: true }),
+    ...(daje.length && { daje }), ...(zabiera.length && { zabiera })
+  };
+}
+
 /** Nagłówek z pól opisanych w POLA: od nazw pól w `system` do nazw w pliku. */
 function naglowekZPol(typ, s) {
   const w = {};
@@ -89,11 +109,9 @@ function naglowekZPol(typ, s) {
         ? lista(s.poziomy).flatMap((p, i) => lista(p.efekty).map(e => ({ ...efektDoPliku(e), odPoziomu: i + 1 })))
         : lista(v).map(efektDoPliku);
     } else if (def.typ === "czasowy") v = czasowyDoPliku(v);
+    else if (def.typ === "poczatek") v = poczatekDoPliku(v);
     else if (def.typ === "umiejetnosci") {
-      // Umiejętność wpisana dwa razy: liczy się wyższy poziom.
-      const u = {};
-      for (const x of lista(v)) u[x.umiejetnosc] = Math.max(u[x.umiejetnosc] ?? 0, x.poziom);
-      v = u;
+      v = umiejetnosciDoPliku(v);
       if (!Object.keys(v).length) continue;
     } else if (def.typ === "premie") v = lista(v).map(({ umiejetnosc, nazwa, wartosc }) => ({ umiejetnosc, nazwa, wartosc }));
     else if (def.typ === "nazwy") v = lista(v).filter(Boolean);

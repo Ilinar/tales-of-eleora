@@ -276,5 +276,8 @@ export const EFEKTY_ATUTOW = {
   zamiana:    { cele: Object.keys(UMIEJETNOSCI) }
 };
 
+/** Co atut robi z sakiewką i kwotą na zakupy na początku gry (rules/poczatek.mjs); pusty tryb = bez zmian. */
+export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
+
 /** Rodzaje ataku dla pola `atak` w efekcie „bron” (rules/atuty.mjs, pasujeDoAtaku). */
 export const WARUNKI_ATAKU = ["bezBroni", "wrecz", "dystans"];

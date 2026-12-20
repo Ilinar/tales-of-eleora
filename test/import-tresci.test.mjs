@@ -83,6 +83,17 @@ test("efekt czasowy ze stanami i efektami wraca bez zmian", t => {
   assert.equal(d.system.umiejetnosc, "");
 });
 
+test("atut z pieniędzmi i rzeczami wraca z Foundry bez zmian, a pusty nie zostawia pola w pliku", t => {
+  const dir = katalog(t);
+  const pusty = { sakiewka: "", gryfy: 0, grosze: 0, zakupy: "", limitGryfow: 0, umiejetnosci: [], daje: [], zabiera: [], bezEkwipunku: false };
+  const atut = (name, poczatek) => ({ name, type: "cecha", system: { opis: "", rodzaj: "pozytywna", koszt: 10, efekty: [], czasowy: czasowy(), poczatek: { ...pusty, ...poczatek } } });
+  const pola = { sakiewka: "dodaj", gryfy: -1, grosze: 0, zakupy: "ustaw", limitGryfow: 0, umiejetnosci: [{ umiejetnosc: "bronLekka", poziom: 2 }], daje: ["Szabla"], zabiera: ["Nóż"], bezEkwipunku: true };
+  const r = importuj(eksport(atut("Pełny", { ...pola, daje: ["Szabla", ""] }), atut("Pusty", {})), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  assert.deepEqual(czytaj(dir, "atuty/pelny.md").system.poczatek, pola);
+  assert.equal("poczatek" in czytaj(dir, "atuty/pusty.md").system, false);
+});
+
 test("pole czasowy w pliku: błędy po polsku", () => {
   const plik = c => dokument("okrzyki/x.md", { naglowek: { typ: "okrzyk", nazwa: "X", czasowy: c }, opis: "" });
   assert.deepEqual(plik({ stany: [{ stan: "szal" }] }).system.czasowy, czasowy({ stany: [{ stan: "szal", poziom: 1, tury: 3 }] }));
