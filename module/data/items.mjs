@@ -59,6 +59,7 @@ export class BronData extends foundry.abstract.TypeDataModel {
       umiejetnosc: tekst("bronLekka"),          // klucz z UMIEJETNOSCI albo „” (sam atrybut)
       atrybut: tekst("zrecznosc"),              // klucz z ATRYBUTY
       obrazenia: liczba(1, { min: 0 }),
+      obrazeniaAtrybut: tekst(""),              // klucz z ATRYBUTY: do obrażeń dochodzi pula atrybutu (Szczypce: Siła); „” = brak
       typ: tekst("fizyczne"),
       drugiTyp: tekst(""),                      // „” = brak
       drugieObrazenia: liczba(0, { min: 0 }),

@@ -278,6 +278,8 @@
       "progStanuOpis": "Od ilu obrażeń Obuchowa/Sieczna wywołuje stan. 0 = domyślnie 4.",
       "poziomStanu": "Poziomy stanu",
       "poziomStanuOpis": "Ile poziomów stanu (Krwawienie, Oszołomienie) nakłada trafienie. 0 = 1, jak w zasadach. Atut z efektem „Działanie broni” może dać więcej.",
+      "obrazeniaAtrybut": "Obrażenia z atrybutu",
+      "obrazeniaAtrybutOpis": "Do obrażeń broni dochodzi pula tego atrybutu, np. Szczypce: Siła.",
       "penetracjaMod": "Dodatkowe przebicie",
       "penetracjaModOpis": "Punkty Pancerza pomijane ponad to, co daje rodzaj broni (Kolna 1, Palna 2). Może być ujemne.",
       "nadwyzka": "Obrażenia za przebicie",
@@ -464,6 +466,7 @@
       "bonusy": "Bonusy do Zdrowia",
       "mutacje1": "Mutacje −1",
       "mutacje2": "Mutacje −2",
+      "mutacjeAtuty": "Mutacje z atutów: {poziomy} poziomów, Zdrowie −{zdrowie}, Splendor −{splendor} (już policzone).",
       "reset": "Reset Zdrowia"
     },
     "Odpoczynek": {
@@ -693,6 +696,10 @@
         "rozpoznanieGruntu": "Rozpoznanie Gruntu: atak z akcji atutu bez Celowania, trafienie daje Celowanie +1 zamiast obrażeń",
         "rozpoznanieGruntuWiersz": "Rozpoznanie Gruntu: bez obrażeń",
         "mlyn": "Młyn: atak z akcji atutu na 2 cele",
+        "zamaszystyAtak": "Zamaszysty Atak: atak z akcji atutu na 3 cele, 2 obrażenia mniej",
+        "zamaszystyAtakWiersz": "Zamaszysty Atak: 2 obrażenia mniej",
+        "macki": "Macki: atak z akcji atutu na wiele celów, kara 2 kości",
+        "mackiWiersz": "Macki: atak na wiele celów",
         "podpalonaBron": "Podpalona Broń: oliwa przy atakach do końca tury",
         "salamandra": "Tatuaż Mazari: Salamandra: oliwa przy atakach wręcz i gdy ktoś cię atakuje",
         "ropucha": "Tatuaż Mazari: Ropucha: wypita trucizna działa na tego, kto cię ugryzie"
@@ -720,7 +727,9 @@
         "poteznyAtak": "Potężny Atak", "trudnosc": "Łatwiejszy test",
         "pierwszyStan": "Pierwsze poziomy stanu w walce przepadają", "pierwszeTrafienie": "Premia przy pierwszym trafieniu w walce",
         "zamiastZbroi": "Pancerz zamiast zbroi (gdy wyższy)",
-        "zamach": "Zamach (kilka celów)"
+        "zamach": "Zamach (kilka celów)",
+        "mutacja": "Mutacja (Dotknięty Mgłą)",
+        "poziomAtrybutu": "Wyższy atrybut"
       },
       "mnoznik": "× nowy poziom",
       "mnoznikOpis": "Koszt każdego poziomu atrybutu to ta liczba razy nowy poziom, zamiast zwykłych 10 (Wola 20). 0: zwykły koszt. Wartość obok dodaje PD za każdy poziom.",
@@ -754,7 +763,7 @@
       "progCelowania": "od poziomów Celowania",
       "progCelowaniaOpis": "Ile poziomów Celowania musi zużyć atak, żeby efekt działał (np. 3). 0: wystarczy jeden.",
       "cel": {
-        "dodatkowyCel": "Zamach: więcej celów", "drugiCel": "Zamach: obrażenia drugiego celu", "zamach": "Zamach",
+        "poziom": "Poziom mutacji", "bezKarZdrowia": "Mutacje bez utraty Zdrowia", "dodatkowyCel": "Zamach: więcej celów", "drugiCel": "Zamach: obrażenia drugiego celu", "zamach": "Zamach",
         "pelnaSila": "Premia równa Sile zamiast połowy", "naTure": "Premia na wszystkie ataki do końca tury",
         "szermiercza": "Premia broni Szermierczej",
         "atak": "Atak", "obrona": "Obrona", "test": "Każdy test",

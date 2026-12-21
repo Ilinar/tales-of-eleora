@@ -63,6 +63,9 @@ export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, ob
   if (zdolnosc?.skrypt === "dwaSztychy") {
     w.push({ etykieta: "EL.Atut.skrypty.dwaSztychyObrazenia", wartosc: 0, atut: true, premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true });
   }
+  // Zamaszysty Atak (Niedźwiedzia Łapa): 2 obrażenia mniej; Macki: kara 2 kości.
+  if (zdolnosc?.skrypt === "zamaszystyAtak") w.push({ etykieta: "EL.Atut.skrypty.zamaszystyAtakWiersz", wartosc: 0, atut: true, premiaObrazen: -2 });
+  if (zdolnosc?.skrypt === "macki") w.push({ etykieta: "EL.Atut.skrypty.mackiWiersz", wartosc: -2, atut: true });
   if (zdolnosc?.skrypt === "rozpoznanieGruntu") w.push({ etykieta: "EL.Atut.skrypty.rozpoznanieGruntuWiersz", wartosc: 0, atut: true, bezObrazen: true });
   return w;
 }

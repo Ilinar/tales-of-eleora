@@ -33,7 +33,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [ ] Przegląd etapu 2
 - [x] Etap 3.1: Kości Brawury i Łzy Svara
 - [x] Etap 3.2: Ataki na wiele celów
-- [ ] Etap 3.3: Mutacje i kalectwa
+- [x] Etap 3.3: Mutacje i kalectwa
 - [ ] Etap 3.4: Projekt Zwierzęcych Towarzyszy i obszarów na mapie (bez kodu, do decyzji użytkownika)
 - [ ] Przegląd etapu 3
 - [ ] Etap 4.1: Cechy pozytywne i plemienne
@@ -269,20 +269,20 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 
 ### Etap 3.3: Mutacje i kalectwa
 
-- [ ] Odmieniony (`odmieniony.md`)
-- [ ] Dotknięty Mgłą: Kły (`dotkniety-mgla-kly.md`)
-- [ ] Dotknięty Mgłą: Łuski (`dotkniety-mgla-luski.md`)
-- [ ] Dotknięty Mgłą: Mgliste Oczy (`dotkniety-mgla-mgliste-oczy.md`)
-- [ ] Dotknięty Mgłą: Szpony (`dotkniety-mgla-szpony.md`)
-- [ ] Dotknięty Mgłą: Szczypce (`dotkniety-mgla-szczypce.md`)
-- [ ] Dotknięty Mgłą: Rogi (`dotkniety-mgla-rogi.md`)
-- [ ] Dotknięty Mgłą: Niedźwiedzia Łapa (`dotkniety-mgla-niedzwiedzia-lapa.md`): Zamaszysty Atak na wiele pól (Etap 3.2)
-- [ ] Dotknięty Mgłą: Kozie Nogi (`dotkniety-mgla-kozie-nogi.md`)
-- [ ] Dotknięty Mgłą: Macki (`dotkniety-mgla-macki.md`): atak na wiele pól (Etap 3.2)
-- [ ] Dotknięty Mgłą: Olbrzym (`dotkniety-mgla-olbrzym.md`)
-- [ ] Dotknięty Mgłą: Pajęcze Odnóża (`dotkniety-mgla-pajecze-odnoza.md`)
-- [ ] Dotknięty Mgłą: Skrzydła (`dotkniety-mgla-skrzydla.md`)
-- [ ] Dotknięty Mgłą: Zrogowaciała Skóra (`dotkniety-mgla-zrogowaciala-skora.md`)
+- [x] Odmieniony (`odmieniony.md`)
+- [x] Dotknięty Mgłą: Kły (`dotkniety-mgla-kly.md`)
+- [x] Dotknięty Mgłą: Łuski (`dotkniety-mgla-luski.md`)
+- [x] Dotknięty Mgłą: Mgliste Oczy (`dotkniety-mgla-mgliste-oczy.md`): poza poziomem mutacji tylko opis
+- [x] Dotknięty Mgłą: Szpony (`dotkniety-mgla-szpony.md`)
+- [x] Dotknięty Mgłą: Szczypce (`dotkniety-mgla-szczypce.md`)
+- [x] Dotknięty Mgłą: Rogi (`dotkniety-mgla-rogi.md`): obrażenia za metry i Powalenie dolicza MG
+- [x] Dotknięty Mgłą: Niedźwiedzia Łapa (`dotkniety-mgla-niedzwiedzia-lapa.md`): broń w kompendium
+- [x] Dotknięty Mgłą: Kozie Nogi (`dotkniety-mgla-kozie-nogi.md`)
+- [x] Dotknięty Mgłą: Macki (`dotkniety-mgla-macki.md`): kształt stożka sprawdza MG
+- [x] Dotknięty Mgłą: Olbrzym (`dotkniety-mgla-olbrzym.md`)
+- [x] Dotknięty Mgłą: Pajęcze Odnóża (`dotkniety-mgla-pajecze-odnoza.md`): poza poziomem mutacji tylko opis
+- [x] Dotknięty Mgłą: Skrzydła (`dotkniety-mgla-skrzydla.md`): poza poziomem mutacji tylko opis
+- [x] Dotknięty Mgłą: Zrogowaciała Skóra (`dotkniety-mgla-zrogowaciala-skora.md`)
 
 ### Etap 4.1: Cechy pozytywne i plemienne
 
@@ -367,18 +367,18 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 - [ ] Bractwo Magiczne (`bractwo-magiczne.md`)
 - [ ] Niekontrolowany Szał (`niekontrolowany-szal.md`)
 - [ ] Księżycowa Ślepota (`ksiezycowa-slepota.md`)
-- [ ] Kalectwo: Utrata Palców (`kalectwo-utrata-palcow.md`)
-- [ ] Kalectwo: Podcięta Stopa (`kalectwo-podcieta-stopa.md`)
-- [ ] Kalectwo: Oszpecenie (`kalectwo-oszpecenie.md`)
-- [ ] Kalectwo: Niedowład Nogi (`kalectwo-niedowlad-nogi.md`)
-- [ ] Kalectwo: Niesprawność Ręki (`kalectwo-niesprawnosc-reki.md`)
-- [ ] Kalectwo: Utrata Ucha (`kalectwo-utrata-ucha.md`)
-- [ ] Kalectwo: Okulawienie (`kalectwo-okulawienie.md`)
-- [ ] Kalectwo: Utrata Nogi (`kalectwo-utrata-nogi.md`)
-- [ ] Kalectwo: Utrata Ręki (`kalectwo-utrata-reki.md`)
-- [ ] Kalectwo: Zapadnięte Płuco (`kalectwo-zapadniete-pluco.md`)
-- [ ] Kalectwo: Uszkodzenie Mózgu (`kalectwo-uszkodzenie-mozgu.md`)
-- [ ] Kalectwo: Ślepota (`kalectwo-slepota.md`)
+- [x] Kalectwo: Utrata Palców (`kalectwo-utrata-palcow.md`)
+- [x] Kalectwo: Podcięta Stopa (`kalectwo-podcieta-stopa.md`)
+- [x] Kalectwo: Oszpecenie (`kalectwo-oszpecenie.md`)
+- [x] Kalectwo: Niedowład Nogi (`kalectwo-niedowlad-nogi.md`)
+- [x] Kalectwo: Niesprawność Ręki (`kalectwo-niesprawnosc-reki.md`)
+- [x] Kalectwo: Utrata Ucha (`kalectwo-utrata-ucha.md`)
+- [x] Kalectwo: Okulawienie (`kalectwo-okulawienie.md`)
+- [x] Kalectwo: Utrata Nogi (`kalectwo-utrata-nogi.md`)
+- [x] Kalectwo: Utrata Ręki (`kalectwo-utrata-reki.md`): broni na dwie ręce pilnuje gracz
+- [x] Kalectwo: Zapadnięte Płuco (`kalectwo-zapadniete-pluco.md`)
+- [x] Kalectwo: Uszkodzenie Mózgu (`kalectwo-uszkodzenie-mozgu.md`)
+- [x] Kalectwo: Ślepota (`kalectwo-slepota.md`): stan Oślepienie zaznacza gracz
 - [ ] Kurza Ślepota (`kurza-slepota.md`)
 - [ ] Lęk przed rodzajem broni (`lek-przed-rodzajem-broni.md`)
 - [ ] Lęk przed typem Bestii (`lek-przed-typem-bestii.md`)

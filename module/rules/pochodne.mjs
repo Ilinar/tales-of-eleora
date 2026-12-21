@@ -5,7 +5,7 @@
 import { ATRYBUTY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { kosciInicjatywy } from "./inicjatywa.mjs";
 import { MAX_CELOWANIA } from "./celowanie.mjs";
-import { premieStatystyk, premieLimitow, atrybutUnikuZAtutow, pancerzZamiastZbroi } from "./atuty.mjs";
+import { premieStatystyk, premieLimitow, atrybutUnikuZAtutow, pancerzZamiastZbroi, mutacjeZAtutow, premieAtrybutow } from "./atuty.mjs";
 import { policzMagie, poziomAlchemii } from "./magia.mjs";
 
 const n = v => Number(v) || 0;
@@ -33,22 +33,25 @@ export function policzPochodne(s, p = {}) {
   const pancerze = p.pancerze ?? [];
   const tarcze = p.tarcze ?? [];
 
-  // Pule atrybutów = wartość + Mod.
+  // Pule atrybutów = wartość + Mod + poziomy z atutów (Olbrzym).
+  const zAtutow = premieAtrybutow(p.atuty ?? []);
   const pule = {};
   for (const k of Object.keys(ATRYBUTY)) {
     const a = s.atrybuty[k];
-    a.pula = n(a.wartosc) + n(a.mod);
+    a.pula = n(a.wartosc) + n(a.mod) + n(zAtutow[k]);
     pule[k] = a.pula;
   }
   const zAtrybutow = lista => (lista ?? []).reduce((acc, k) => acc + (pule[k] ?? 0), 0);
   // Premie z atutów (efekty „statystyka”), np. Gruba Skóra: Pancerz +1.
   const atut = premieStatystyk(p.atuty ?? [], pule);
   const za = k => n(atut[k]);
+  // Mutacje z atutów (Dotknięty Mgłą): Zdrowie i Splendor niżej.
+  s.mutacje = mutacjeZAtutow(p.atuty ?? []);
 
   // Zdrowie: Krzepa² + baza + atrybuty + bonusy − mutacje. Krzepa bez Moda, jak w Roll20.
   const z = s.zdrowie;
   z.max = n(s.atrybuty.krzepa.wartosc) ** 2 + bazaZdrowia(z.sposob, pule) + zAtrybutow(z.atrybuty)
-    + suma(z.bonusy) - n(z.mutacje1) - 2 * n(z.mutacje2) + za("zdrowie");
+    + suma(z.bonusy) - n(z.mutacje1) - 2 * n(z.mutacje2) - s.mutacje.zdrowie + za("zdrowie");
   z.value = z.max - n(z.fizyczne) - n(z.obuchowe);
 
   // Zatrucie (Wytrzymałość): 2 × Krzepa + bonusy.
@@ -89,7 +92,7 @@ export function policzPochodne(s, p = {}) {
   s.ciezar.przeciazony = s.ciezar.wartosc > s.ciezar.max;
 
   // Splendor: bazowy + ubiór i ozdoby.
-  s.splendor.wartosc = n(s.splendor.bazowy) + n(p.splendor) + za("splendor");
+  s.splendor.wartosc = n(s.splendor.bazowy) + n(p.splendor) + za("splendor") - s.mutacje.splendor;
 
   // Hart = Intelekt + Wola + Splendor; Zwinność = Siła + Zręczność; Odskok = Zwinność (wzory z Roll20),
   // do każdej dochodzą bonusy, atrybuty i mod.

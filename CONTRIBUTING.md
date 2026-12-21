@@ -112,7 +112,8 @@ Działanie rodzajów broni (opcjonalnie, domyślnie jak w zasadach):
 - `progStanu`: od ilu zadanych obrażeń Sieczna/Obuchowa wywołuje stan (domyślnie 4, np. Nahajka 5);
 - `poziomStanu`: ile poziomów Krwawienia/Oszołomienia nakłada trafienie (domyślnie 1);
 - `penetracjaMod`: przebicie Pancerza ponad to, co daje rodzaj (Kolna 1, Palna 2);
-- `nadwyzkaPenetracji`: ile obrażeń dodaje każdy punkt przebicia ponad Pancerz celu (domyślnie 0, czyli nic).
+- `nadwyzkaPenetracji`: ile obrażeń dodaje każdy punkt przebicia ponad Pancerz celu (domyślnie 0, czyli nic);
+- `obrazeniaAtrybut`: atrybut, którego pula dochodzi do obrażeń (np. `sila` przy Szczypcach: obrażenia równe Sile).
 
 ### Pancerz i tarcza
 Pancerz: `kategoria` (typ pancerza: `lekki`, `sredni`, `ciezki`), `obrona`, `pancerz`, `odpornosc`, `ciezar`, `cena`. Tarcza: `zaslona`, `parowanie`, `ciezar`, `cena`.
@@ -333,6 +334,8 @@ nie ma ustawień: w oknie atutu wybiera się go z listy, a w pliku wpisuje jego 
 | `przytlaczajacaSila` | każdy atak postaci, który chybi, zadaje obrażenia Obuchowe równe połowie Siły (w górę); karta ataku ma przycisk „Zadaj obrażenia” | `szkoly-fechtunku/przytlaczajaca-sila.md` |
 | `dwaSztychy` | atak z ramki albo darmowego działania tego atutu: obrażenia broni 0, karta liczy obrażenia z samych Przebić | `szkoly-fechtunku/dwa-sztychy.md` |
 | `mlyn` | atak z ramki tego atutu obejmuje 2 cele (zaznaczone żetony); okno ataku ostrzega przy większej liczbie | `szkoly-fechtunku/mlyn.md` |
+| `zamaszystyAtak` | atak z ramki tego atutu obejmuje 3 cele i zadaje 2 obrażenia mniej | `dotkniety-mgla-niedzwiedzia-lapa.md` |
+| `macki` | atak z ramki tego atutu obejmuje dowolnie wiele celów, z karą 2 kości | `dotkniety-mgla-macki.md` |
 | `rozpoznanieGruntu` | atak z ramki tego atutu bez Celowania (go nie dodaje i nie zużywa); trafienie nie zadaje obrażeń, a atakujący dostaje przycisk „Celowanie +1” | `szkoly-fechtunku/rozpoznanie-gruntu.md` |
 | `podpalonaBron` | reakcja na liście: wybór oliwy z receptur postaci; do końca tury okno ataku ma pozycję oliwy, a karta ataku pokazuje jej opis (i „Nałóż”, gdy receptura ma efekt nakładany) na trafionym | `podpalona-bron.md` |
 | `salamandra` | akcja na liście: wybór oliwy na 3 tury; działa przy atakach wręcz na każdym celu i na każdego, kto atakuje postać (wiadomość po obronie); Podpalenie nie zadaje wtedy obrażeń | `tatuaz-mazari-salamandra.md` |
@@ -361,6 +364,8 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `pierwszeTrafienie` | `pancerz`, `obrazenia` | przy pierwszym trafieniu w walce: `pancerz` więcej Pancerza przy otrzymanym, `obrazenia` więcej obrażeń przy zadanym; zużywa się po kliknięciu „Zadaj obrażenia” | `wartosc`, `zawsze` |
 | `zamiastZbroi` | `pancerz` | Pancerz równy tej wartości zamiast Pancerza z założonych pancerzy, gdy jest wyższy (nie sumuje się); zwykle w efekcie nakładanym (`czasowy`) z `naPoziom` | `wartosc`, `naPoziom` |
 | `kosztRozwoju` | atrybut, np. `krzepa`, albo `nowaUmiejetnosc` | zmienia koszt rozwoju w PD (karta i kreator postaci): przy atrybucie `wartosc` to PD więcej za każdy poziom, a `mnoznik` zastępuje zwykły koszt „10 × nowy poziom” (Wola 20); `nowaUmiejetnosc`: PD więcej za naukę umiejętności od zera | `wartosc`, `mnoznik` |
+| `mutacja` | `poziom`, `bezKarZdrowia` | `poziom`: poziom mutacji Dotkniętego Mgłą w `wartosc`; karta odejmuje 2 Zdrowia za poziom i 1 Splendor za każde 2 poziomy wszystkich mutacji; `bezKarZdrowia` (Odmieniony): mutacje nie zabierają Zdrowia | `wartosc` (tylko `poziom`) |
+| `poziomAtrybutu` | atrybut, np. `sila` | atrybut wyższy o `wartosc` poziomów: liczy się do puli i wszystkiego, co z niej wynika (Olbrzym) | `wartosc` |
 | `zamach` | `dodatkowyCel`, `drugiCel` | Zamach (reakcja broni Zamach albo darmowe działanie `zamach`) obejmuje 2 cele: `dodatkowyCel` dodaje tyle celów, ile `wartosc`; `drugiCel` dodaje `wartosc` obrażeń drugiemu celowi | `wartosc` |
 | `poteznyAtak` | `pelnaSila`, `naTure` | `pelnaSila`: premia z Potężnego Ataku równa całej Sile zamiast połowy; `naTure`: premia działa na wszystkie ataki do końca tury | `rodzajBroni` (tylko `pelnaSila`) |
 | `stan` | stan z karty postaci, np. `krwawienie`, `oszolomienie`, `powalenie`, `unieruchomienie`, `odsloniecie` | po trafieniu karta ataku pokazuje przycisk „Nałóż: stan” (gracz albo MG klika, system nie nakłada sam) | `wartosc` (poziom), `prog`, `typ`, `atak`, `rodzajBroni`, `coIlePrzebic`, `zawsze` |

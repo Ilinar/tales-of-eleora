@@ -44,7 +44,9 @@ function daneBroni(item, aktor) {
   const s = item.system;
   return {
     nazwa: item.name, img: item.img, id: item.id,
-    obrazenia: s.obrazenia, typ: s.typ, drugiTyp: s.drugiTyp, drugieObrazenia: s.drugieObrazenia,
+    // Obrażenia równe atrybutowi (Szczypce, Niedźwiedzia Łapa: Siła) dochodzą do obrażeń broni.
+    obrazenia: s.obrazenia + (s.obrazeniaAtrybut ? Number(aktor?.system?.atrybuty?.[s.obrazeniaAtrybut]?.pula) || 0 : 0),
+    typ: s.typ, drugiTyp: s.drugiTyp, drugieObrazenia: s.drugieObrazenia,
     rodzaje: [...s.rodzaje], penetracja: s.penetracja, progStanu: s.progStanu, bezParowania: s.bezParowania,
     poziomStanu: s.poziomStanu, nadwyzka: s.nadwyzkaPenetracji,
     zaciecie: s.rodzaje.includes("palna") ? (s.progZaciecia || RODZAJE_BRONI.palna.zaciecie) : 0,

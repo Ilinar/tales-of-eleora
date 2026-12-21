@@ -371,6 +371,13 @@ export const EFEKTY_ATUTOW = {
   // Zamach (reakcja broni: następny atak obejmuje kilka celów, rules/atuty.mjs → limitCelowAtaku): `dodatkowyCel`: o tyle
   // celów więcej (Długie Cięcie), `drugiCel`: drugi cel Zamachu dostaje tyle obrażeń więcej (Rosnąca Siła).
   zamach: { cele: ["dodatkowyCel", "drugiCel"] },
+  // Mutacje (Dotknięty Mgłą, rules/atuty.mjs → mutacjeZAtutow): `poziom`: poziom mutacji w `wartosc`; każdy poziom
+  // zabiera 2 Zdrowia, a każde 2 poziomy (suma ze wszystkich mutacji) 1 Splendor. `bezKarZdrowia` (Odmieniony): mutacje
+  // nie zabierają Zdrowia.
+  mutacja: { cele: ["poziom", "bezKarZdrowia"] },
+  // Atrybut wyższy (niższy przy ujemnej `wartosc`) o tyle poziomów (rules/atuty.mjs → premieAtrybutow; pole `atrybut` ma już efekt `zamiana`): liczy się do
+  // puli i wszystkiego, co z niej wynika (Olbrzym: Siła +1).
+  poziomAtrybutu: { cele: Object.keys(ATRYBUTY) },
   // Trudność testu niższa o `wartosc` (rules/atuty.mjs → wierszeTrudnosciZAtutow): cel to umiejętność (Cyrulik: medycyna)
   // albo `test` (każdy test); `okrzyk`: wzmocnienie okrzyku („za każde N sukcesów”) wymaga o tyle sukcesów mniej,
   // najmniej 1 (Silny Krzyk).
@@ -447,6 +454,8 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   „Zadaj obrażenia” na karcie ataku;
  * - `dwaSztychy`: atak z akcji tego atutu zadaje obrażenia równe Przebiciom (obrażenia broni 0);
  * - `mlyn`: atak z akcji tego atutu obejmuje 2 cele (Młyn);
+ * - `zamaszystyAtak`: atak z akcji tego atutu obejmuje 3 cele i zadaje 2 obrażenia mniej (Niedźwiedzia Łapa);
+ * - `macki`: atak z akcji tego atutu obejmuje dowolnie wiele celów, z karą 2 kości (Macki);
  * - `rozpoznanieGruntu`: atak z akcji tego atutu bez Celowania (nie dodaje go ani nie zużywa); trafienie nie zadaje
  *   obrażeń, a karta ataku ma przycisk „Celowanie +1” na trafionym przeciwniku;
  * - `podpalonaBron`, `salamandra`, `ropucha`: preparat alchemiczny w walce (PREPARATY_ATUTOW).
@@ -460,6 +469,8 @@ export const SKRYPTY_ATUTOW = {
   dwaSztychy: { etykieta: "EL.Atut.skrypty.dwaSztychy" },
   rozpoznanieGruntu: { etykieta: "EL.Atut.skrypty.rozpoznanieGruntu" },
   mlyn: { etykieta: "EL.Atut.skrypty.mlyn" },
+  zamaszystyAtak: { etykieta: "EL.Atut.skrypty.zamaszystyAtak" },
+  macki: { etykieta: "EL.Atut.skrypty.macki" },
   podpalonaBron: { etykieta: "EL.Atut.skrypty.podpalonaBron" },
   salamandra: { etykieta: "EL.Atut.skrypty.salamandra" },
   ropucha: { etykieta: "EL.Atut.skrypty.ropucha" }

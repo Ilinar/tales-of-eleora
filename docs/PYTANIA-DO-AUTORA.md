@@ -162,6 +162,14 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    Na razie tylko opis, obrażenia zadaje MG.
 69. **Młyn**: „Przebicia w tym teście są traktowane jako obrażenia” znaczy to samo co w zwykłym ataku (obrażenia broni
    i Przebicia), czy coś więcej? Przyjęte: zwykły atak na 2 cele.
+70. **Dotknięty Mgłą: Kły**: czy Atak Okazyjny Kłami raz na turę zużywa Reakcję? Przyjęte: nie, to darmowe działanie.
+71. **Dotknięty Mgłą: Szpony**: czy dodatkowy punkt obrażeń dotyczy tylko ataku bez broni (pięściami), czy też ataków
+   Kłami, Szczypcami i Niedźwiedzią Łapą? Przyjęte: tylko ataku bez broni.
+72. **Dotknięty Mgłą: Olbrzym**: „Siła i Wytrzymałość rosną o 1 poziom”: Wytrzymałość to tu punkty Wytrzymałości
+   (odporność na Zatrucie), czy Krzepa? Przyjęte: Siła +1 i 1 punkt Wytrzymałości.
+73. **Odmieniony**: „neguje kary do życia” znosi tylko utratę Zdrowia z mutacji, czy też utratę Splendoru? Przyjęte: tylko
+   Zdrowia; Splendor z mutacji i kara 2 Splendoru z Odmienionego się sumują.
+74. **Dotknięty Mgłą: Kozie Nogi** i kalectwa nóg: czy „testy Biegania” to testy umiejętności Bieganie? Przyjęte: tak.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

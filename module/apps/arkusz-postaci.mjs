@@ -163,7 +163,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     }) }));
     // Jeden zapis obrażeń dla każdej broni: „3 + Przebicie Fizyczne”; drugi typ bez Przebicia („, 1 Podpalenie”).
     const F = (k, d) => game.i18n.format(k, d);
-    const opisObrazen = b => [F("EL.Bron.obrazeniaOpis", { ile: b.obrazenia ?? 0, typ: L(TYPY_OBRAZEN[b.typ] ?? "") }),
+    const obrazeniaBroni = b => (b.obrazenia ?? 0) + (b.obrazeniaAtrybut ? s.atrybuty[b.obrazeniaAtrybut]?.pula ?? 0 : 0);
+    const opisObrazen = b => [F("EL.Bron.obrazeniaOpis", { ile: obrazeniaBroni(b), typ: L(TYPY_OBRAZEN[b.typ] ?? "") }),
       ...(b.drugiTyp && b.drugieObrazenia > 0 ? [F("EL.Bron.obrazeniaDrugie", { ile: b.drugieObrazenia, typ: L(TYPY_OBRAZEN[b.drugiTyp] ?? "") })] : [])
     ].join(", ");
     const pulaBroni = b => (s.atrybuty[b.atrybut]?.pula ?? 0) + (s.umiejetnosci[b.umiejetnosc]?.poziom ?? 0)

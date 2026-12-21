@@ -1188,3 +1188,30 @@ test("Zamach i Młyn: liczba celów ataku i premia drugiego celu", () => {
   assert.equal(limitCelowAtaku({ skrypt: "mlyn" }), 2);
   assert.equal(limitCelowAtaku({ skrypt: "mlyn", zamach: true, efekty }), 3);
 });
+
+import { mutacjeZAtutow, premieAtrybutow } from "../module/rules/atuty.mjs";
+
+test("mutacje: 2 Zdrowia za poziom, Splendor za każde 2 poziomy, Odmieniony zdejmuje utratę Zdrowia", () => {
+  const mut = poziom => ({ rodzaj: "mutacja", cel: "poziom", wartosc: poziom });
+  assert.deepEqual(mutacjeZAtutow([]), { poziomy: 0, zdrowie: 0, splendor: 0 });
+  assert.deepEqual(mutacjeZAtutow([mut(1), mut(2)]), { poziomy: 3, zdrowie: 6, splendor: 1 });
+  assert.deepEqual(mutacjeZAtutow([mut(3), mut(2), { rodzaj: "mutacja", cel: "bezKarZdrowia" }]), { poziomy: 5, zdrowie: 0, splendor: 2 });
+  const zwykla = policzPochodne(postac(), { atuty: [] });
+  const zmutowana = policzPochodne(postac(), { atuty: [mut(2), mut(1)] });
+  assert.equal(zwykla.zdrowie.max - zmutowana.zdrowie.max, 6);
+  assert.equal(zwykla.splendor.wartosc - zmutowana.splendor.wartosc, 1);
+  assert.equal(zmutowana.mutacje.poziomy, 3);
+});
+
+test("poziom atrybutu z atutu (Olbrzym) podnosi pulę atrybutu", () => {
+  const efekty = [{ rodzaj: "poziomAtrybutu", cel: "sila", wartosc: 1 }];
+  assert.deepEqual(premieAtrybutow(efekty), { sila: 1 });
+  assert.equal(policzPochodne(postac({ sila: 2 }), { atuty: efekty }).atrybuty.sila.pula, 3);
+});
+
+test("Zamaszysty Atak i Macki: liczba celów i wiersze okna ataku", () => {
+  assert.equal(limitCelowAtaku({ skrypt: "zamaszystyAtak" }), 3);
+  assert.equal(limitCelowAtaku({ skrypt: "macki" }), Infinity);
+  assert.equal(wierszeWynikuAtaku([], { skrypt: "zamaszystyAtak" }, { obrazeniaBroni: 3 })[0].premiaObrazen, -2);
+  assert.equal(wierszeWynikuAtaku([], { skrypt: "macki" }, {})[0].wartosc, -2);
+});

@@ -324,6 +324,10 @@ na końcu jego opisu. Najważniejsze zmiany:
 - **Ataki na kilka celów**: reakcja broni Zamach (Miecz Dwuręczny, Miecznik, Mam Was!) przygotowuje następny atak
   na 2 cele, a Długie Cięcie na 3. Zaznacz żetony celów: jeden rzut, karta ataku pokazuje wynik i obronę dla każdego
   celu. Młyn atakuje 2 cele. Okno ataku ostrzega, gdy zaznaczysz więcej celów, niż atak obejmuje.
+- **Mutacje (Dotknięty Mgłą) i kalectwa**: każda mutacja i każde kalectwo to osobny atut. Karta sama odejmuje
+  2 Zdrowia za poziom mutacji i 1 Splendor za każde 2 poziomy, a Odmieniony znosi utratę Zdrowia. Kły, Szczypce,
+  Niedźwiedzia Łapa i Rogi to broń w kompendium Broń. Zamaszysty Atak i Macki atakują kilka
+  zaznaczonych celów jednym rzutem. Kalectwa dają kary do testów i Ruchu.
 - **Koszt rozwoju** (Delikatny, Stary): karta liczy wydane PD z dopłatą z atutu.
 - **Pole „Skrypt” w oknie atutu**: lista gotowych działań dla atutów, których nie da się opisać efektami
   (Specjalizacja w Broni: Krótka, Wybicie, Rozpruwanie, Tysiąc Cięć).

@@ -25,7 +25,7 @@ export const POLA = {
   bron: {
     kategoria: { typ: "wybor", opcje: ["lekka", "ciezka", "dystansowa"] },
     umiejetnosc: { ...wybor(UMIEJETNOSCI), pusty: true }, atrybut: wybor(ATRYBUTY),
-    obrazenia: liczba, typObrazen: { ...wybor(TYPY_OBRAZEN), pole: "typ" },
+    obrazenia: liczba, obrazeniaAtrybut: { ...wybor(ATRYBUTY), pusty: true }, typObrazen: { ...wybor(TYPY_OBRAZEN), pole: "typ" },
     drugiTyp: { ...wybor(TYPY_OBRAZEN), pusty: true }, drugieObrazenia: liczba,
     rodzaje: lista(RODZAJE_BRONI), progStanu: liczba, poziomStanu: liczba, penetracjaMod: liczba, nadwyzkaPenetracji: liczba, zasieg: tekst, amunicja: liczba, przeladowanie: liczba, progZaciecia: liczba, modStaly: liczba,
     reakcje: tekst, cena: tekst, ciezar: liczba, improwizowana: { typ: "tak/nie" },
@@ -189,7 +189,7 @@ function sprawdzEfekty(lista, def = {}) {
     if (rodzaj === "darmowe" && def.plemie) {
       throw new Error(`${gdzie}: „darmowe” nie działa w plemieniu. Opisz darmowe działanie w treści ramką „> **Nazwa** (darmowa akcja)”`);
     }
-    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach"].includes(rodzaj)) {
+    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu"].includes(rodzaj)) {
       throw new Error(`${gdzie}: „${rodzaj}” nie działa w efekcie nakładanym na cel (pole „czasowy”), tylko u tego, kto ma atut`);
     }
     const cele = EFEKTY_ATUTOW[rodzaj].cele;

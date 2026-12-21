@@ -196,6 +196,7 @@
         {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.zdrowie.bonusy" lista=s.zdrowie.bonusy}}
         <div class="stat"><label>{{localize "EL.Zdrowie.mutacje1"}}</label><input type="number" name="system.zdrowie.mutacje1" value="{{s.zdrowie.mutacje1}}" min="0"></div>
         <div class="stat"><label>{{localize "EL.Zdrowie.mutacje2"}}</label><input type="number" name="system.zdrowie.mutacje2" value="{{s.zdrowie.mutacje2}}" min="0"></div>
+        {{#if s.mutacje.poziomy}}<p class="uwaga">{{localize "EL.Zdrowie.mutacjeAtuty" poziomy=s.mutacje.poziomy zdrowie=s.mutacje.zdrowie splendor=s.mutacje.splendor}}</p>{{/if}}
       </details>
       <div class="przyciski">
         <button type="button" data-action="akcja" data-akcja="odpoczynek" data-tooltip="EL.Odpoczynek.opis">{{localize "EL.Odpoczynek.tytul"}}</button>

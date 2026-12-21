@@ -417,13 +417,34 @@ export const celeZamachu = efekty => 2 + efekty.filter(e => e.rodzaj === "zamach
 export const premiaDrugiegoCelu = efekty => efekty.filter(e => e.rodzaj === "zamach" && e.cel === "drugiCel").reduce((a, e) => a + n(e.wartosc), 0);
 
 /**
- * Najwięcej celów jednego ataku: zwykle 1; atak z akcji Młyna 2; po reakcji Zamach `celeZamachu`.
+ * Najwięcej celów jednego ataku: zwykle 1; atak z akcji Młyna 2, Zamaszystego Ataku 3, Macek bez limitu; po reakcji
+ * Zamach `celeZamachu`.
  * Więcej zaznaczonych celów system nie blokuje, tylko ostrzega w oknie ataku.
  * @param {{zamach?: boolean, efekty?: object[], skrypt?: string}} o
  */
 export function limitCelowAtaku({ zamach = false, efekty = [], skrypt = "" } = {}) {
-  const mlyn = skrypt === "mlyn" ? 2 : 1;
-  return Math.max(mlyn, zamach ? celeZamachu(efekty) : 1);
+  const zSkryptu = CELE_SKRYPTOW[skrypt] ?? 1;
+  return Math.max(zSkryptu, zamach ? celeZamachu(efekty) : 1);
+}
+/** Ile celów obejmuje atak z akcji atutu o tym skrypcie. */
+const CELE_SKRYPTOW = { mlyn: 2, zamaszystyAtak: 3, macki: Infinity };
+
+/**
+ * Mutacje z atutów (`mutacja: poziom`, Dotknięty Mgłą): suma poziomów, utrata Zdrowia (2 za poziom, chyba że
+ * `mutacja: bezKarZdrowia`, Odmieniony) i Splendoru (1 za każde pełne 2 poziomy).
+ * @returns {{poziomy: number, zdrowie: number, splendor: number}}
+ */
+export function mutacjeZAtutow(efekty = []) {
+  const poziomy = efekty.filter(e => e.rodzaj === "mutacja" && e.cel === "poziom").reduce((a, e) => a + n(e.wartosc), 0);
+  const bezKar = efekty.some(e => e.rodzaj === "mutacja" && e.cel === "bezKarZdrowia");
+  return { poziomy, zdrowie: bezKar ? 0 : 2 * poziomy, splendor: Math.floor(Math.max(0, poziomy) / 2) };
+}
+
+/** Poziomy atrybutów z atutów (`poziomAtrybutu: sila` z `wartosc`, Olbrzym). */
+export function premieAtrybutow(efekty = []) {
+  const w = {};
+  for (const e of efekty) if (e.rodzaj === "poziomAtrybutu" && e.zawsze !== false) w[e.cel] = (w[e.cel] ?? 0) + n(e.wartosc);
+  return w;
 }
 
 /** Czy premia z Potężnego Ataku zostaje po ataku do końca tury (`poteznyAtak: naTure`, Niegasnąca Potęga). */
