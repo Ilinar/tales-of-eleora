@@ -68,6 +68,10 @@ function efektDoPliku(e) {
   if (rodzaj === "bron" && e.atak) w.atak = e.atak;
   if (["pula", "obrazenia", "bron", "zamiana"].includes(rodzaj) && e.zawsze === false) w.zawsze = false;
   if (e.opis) w.opis = e.opis;
+  if (e.zaKazde && ["pula", "bron"].includes(rodzaj)) {
+    w.zaKazde = e.zaKazde;
+    if (e.coIle > 1) w.coIle = e.coIle;
+  }
   if (e.rosnie && !BEZ_LICZBY.includes(rodzaj)) w.rosnie = true;
   return w;
 }

@@ -35,8 +35,9 @@ function opisEfektu(e) {
   }
 }
 
-/** Lista efektów słowami (karta postaci i czat). */
-export const opisEfektow = (efekty = []) => efekty.map(opisEfektu).join(", ");
+/** Lista efektów słowami (karta postaci i czat). Premia zależna od liczby dostaje dopisek „za: …”. */
+export const opisEfektow = (efekty = []) => efekty
+  .map(e => e.zaKazde ? `${opisEfektu(e)} ${F(e.coIle > 1 ? "EL.Efekt.zaKazdeIle" : "EL.Efekt.zaKazde", { co: e.zaKazde, coIle: e.coIle })}` : opisEfektu(e)).join(", ");
 
 const opisTur = tury => tury > 0 ? F("EL.Efekt.ileTur", { ile: tury }) : L("EL.Efekt.bezLimitu");
 

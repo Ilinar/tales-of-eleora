@@ -327,12 +327,12 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 
 | Rodzaj | Cel | Co robi | Pola dodatkowe |
 |---|---|---|---|
-| `pula` | `atak`, `obrona`, `test` (każdy test) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze`, `naPoziom` |
+| `pula` | `atak`, `obrona`, `test` (każdy test) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze`, `naPoziom`, `zaKazde`, `coIle` |
 | `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok` | stała premia na karcie (`ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru) | `wartosc`, `naPoziom` |
 | `limit` | `akcje`, `reakcje` | więcej Akcji lub Reakcji na turę | `wartosc` |
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
 | `ochrona` | `fizyczne`, `obuchowe` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń) | `wartosc` |
-| `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia | `wartosc`, `zawsze`, `atak` |
+| `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia | `wartosc`, `zawsze`, `atak`, `zaKazde`, `coIle` |
 | `zamiana` | umiejętność, np. `walkaWrecz` | test tej umiejętności innym atrybutem | `atrybut` (wymagany), `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
 | `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji; `inne` tylko pisze w czacie | `nazwa`, `opis` |
@@ -347,6 +347,10 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 - `atrybut` (tylko przy `zamiana`): atrybut, którym od teraz testujesz umiejętność, np. `zrecznosc`. W oknie rzutu
   pojawia się pozycja z różnicą między nowym a starym atrybutem.
 - `odPoziomu` (tylko w archetypie i typie): do zdolności z którego poziomu należy efekt.
+- `zaKazde` (przy `pula` i przy `bron` z celem `obrazenia`, `penetracja` albo `nadwyzka`): premia zależna od liczby,
+  np. „+1 kość za każdą Maść”. Wpisz, co się liczy (`zaKazde: Maść na tobie`). Okno rzutu pokaże pozycję z polem,
+  w którym gracz wpisze, ile tego ma, a system policzy premię. `coIle: 2` daje premię za każde pełne 2 sztuki
+  („za każde 2 metry”). Nie łączy się z `naPoziom`.
 - `nazwa` (tylko przy `darmowe`): nazwa przycisku na karcie. Bez niej przycisk nazywa się tak jak atut. Gdy atut ma
   kilka darmowych działań, każde potrzebuje innej nazwy. `opis` mówi, kiedy wolno użyć działania (widać go na karcie
   i w czacie). System nie sprawdza, czy warunek z opisu jest spełniony: pilnuje tego gracz.
@@ -406,6 +410,13 @@ efekty:
     zawsze: false
   - reakcja: Okrzyk jako reakcja
     opis: Wykonujesz akcję Okrzyku w ramach reakcji.
+```
+
+```yaml
+efekty:
+  - pula: atak                   # Szkoła Dzika: +1 kość za każde 2 metry Szarży, liczbę wpisuje gracz w oknie
+    zaKazde: metry Szarży
+    coIle: 2
 ```
 
 ```yaml

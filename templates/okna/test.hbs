@@ -5,7 +5,11 @@
       <tr>
         <td class="cb"><input type="checkbox" name="w{{@index}}a" {{checked aktywne}}></td>
         <td class="nazwa">{{nazwa}}{{#if opis}} <span class="opis">{{opis}}</span>{{/if}}</td>
+        {{#if liczba}}
+        <td class="wartosc liczba"><input type="number" name="w{{@index}}n" value="{{liczba.ile}}" min="0" step="1" data-tooltip="{{localize 'EL.Test.ileOpis'}}: {{liczba.co}}"></td>
+        {{else}}
         <td class="wartosc"><input type="number" name="w{{@index}}v" value="{{wartosc}}" step="1"></td>
+        {{/if}}
       </tr>
       {{/each}}
     </tbody>

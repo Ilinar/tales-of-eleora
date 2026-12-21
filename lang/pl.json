@@ -105,7 +105,10 @@
       "bonus": "Bonus",
       "bonusUmiejetnosci": "Bonus umiejętności",
       "samAtrybut": "Test atrybutu (× 2)",
-      "minimum": "Minimum puli"
+      "minimum": "Minimum puli",
+      "zaKazde": "{premia} za: {co}",
+      "zaKazdeIle": "{premia} za każde {coIle}: {co}",
+      "ileOpis": "Wpisz, ile masz"
     },
     "Specjalne": {
       "nazwa": "Specjalne Rzuty",
@@ -634,6 +637,10 @@
       "opisReakcji": "Opis reakcji (pokazuje się w czacie)",
       "nazwaDarmowego": "Nazwa na liście akcji (puste: nazwa atutu)",
       "nazwaDarmowegoOpis": "Pod tą nazwą działanie pojawi się na liście akcji w zakładce Bitwa, w grupie darmowych. Kilka darmowych działań jednego atutu musi mieć różne nazwy.",
+      "zaKazde": "za każde… (puste: zwykła premia)",
+      "zaKazdeOpis": "Premia zależna od liczby: wpisz, co się liczy, np. „Maść na tobie” albo „metry Szarży”. Okno rzutu pokaże pole, w którym gracz wpisze, ile tego ma, i policzy premię.",
+      "coIle": "co",
+      "coIleOpis": "Za ile sztuk jest jedna premia, np. 2 przy „za każde 2 metry”",
       "opisDarmowego": "Kiedy wolno użyć (pokazuje się na liście i w czacie)",
       "reakcje": "Reakcje z atutów",
       "reakcjaCzat": "{nazwa} używa reakcji ({zrodlo})",
@@ -685,6 +692,7 @@
       "stanyWskazowka": "Postać ma te stany, dopóki efekt działa. Krwawienie dodaje się kroplą w ramce „Efekty czasowe” na karcie postaci.",
       "prog": "Od ilu obrażeń", "progOpis": "Ile obrażeń musi zadać atak, żeby nałożyć efekt. 0: wystarczy trafienie.",
       "rosnie": "rośnie z wynikiem",
+      "zaKazde": "za: {co}", "zaKazdeIle": "za każde {coIle}: {co}",
       "rosnieOpis": {
         "okrzyk": "Zaznaczone: liczy się tyle razy, ile Zaliczeń dał okrzyk (przy 2 Zaliczeniach Atak +1 daje +2). Gdy okrzyk nie liczy Zaliczeń (0 w polu wymaganych sukcesów), liczbę wpisuje się w czacie przy przycisku „Nałóż”. Bez zaznaczenia działa raz.",
         "zaklecie": "Zaznaczone: liczy się tyle razy, ile Wzmocnień wybrano przy rzucie. Bez Wzmocnień tej części nie ma. Bez zaznaczenia działa raz.",

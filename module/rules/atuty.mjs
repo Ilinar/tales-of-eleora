@@ -3,7 +3,7 @@
  * wszystkich aktywnych atutów postaci na premie do puli, statystyk, limitów akcji i obrażeń. Bez globali Foundry.
  * Te same efekty mogą mieć zdolność z archetypu albo typu (Item „zdolnosc”) i plemię; funkcje nie rozróżniają źródeł.
  *
- * Efekt: { rodzaj, cel, wartosc, naPoziom, typ, zawsze, nazwa, opis, atrybut, atak }
+ * Efekt: { rodzaj, cel, wartosc, naPoziom, typ, zawsze, nazwa, opis, atrybut, atak, zaKazde, coIle }
  * (rodzaje w config.EFEKTY_ATUTOW, sprawdzanie plików treści w tools/pola.mjs → sprawdzEfekty).
  */
 const n = v => Number(v) || 0;
@@ -26,6 +26,30 @@ export function puleAtrybutow(system) {
   return Object.fromEntries(Object.entries(system?.atrybuty ?? {}).map(([k, a]) => [k, n(a?.pula ?? n(a?.wartosc) + n(a?.mod))]));
 }
 
+/** Pola wiersza okna rzutu, które premia zależna od liczby mnoży (kości i działanie broni). */
+const POLA_LICZBY = ["wartosc", "premiaObrazen", "premiaPenetracji", "nadwyzka"];
+
+/**
+ * Premia zależna od liczby (pole `zaKazde`, np. Tygrysie Pasy: +1 kość za każdą Maść): wiersz z polem `liczba`,
+ * w którym gracz wpisuje w oknie rzutu, ile tego jest. `baza` to premia za każde `coIle` (np. co 2 metry), a sam
+ * wiersz zaczyna od 0. Efekt bez `zaKazde` zwraca wiersz bez zmian.
+ */
+export function wierszZaLiczbe(w, e) {
+  if (!e.zaKazde) return w;
+  const baza = Object.fromEntries(POLA_LICZBY.filter(k => w[k]).map(k => [k, n(w[k])]));
+  return { ...w, ...Object.fromEntries(Object.keys(baza).map(k => [k, 0])), aktywne: true,
+    liczba: { co: e.zaKazde, coIle: Math.max(1, n(e.coIle) || 1), ile: 0, baza } };
+}
+
+/** Wiersz z polem `liczba` po wpisaniu liczby `ile`: premia razy pełne `coIle` (7 metrów co 2 = 3 razy). */
+export function policzWiersz(w, ile) {
+  if (!w.liczba) return w;
+  const ileNieujemne = Math.max(0, Math.floor(n(ile)));
+  const razy = Math.floor(ileNieujemne / w.liczba.coIle);
+  const premie = Object.fromEntries(Object.entries(w.liczba.baza).map(([k, v]) => [k, v * razy]));
+  return { ...w, ...premie, liczba: { ...w.liczba, ile: ileNieujemne } };
+}
+
 /**
  * Wiersze puli z efektów `pula` pasujących do któregoś z celów (np. ["test", "sila", "atletyka"]).
  * `zawsze: false` daje wiersz odznaczony, do zaznaczenia w oknie testu. `naPoziom: sila` mnoży wartość przez pulę
@@ -33,12 +57,12 @@ export function puleAtrybutow(system) {
  * @param {object[]} efekty
  * @param {string[]} cele
  * @param {Record<string, number>} [pule]  pule atrybutów (puleAtrybutow), potrzebne tylko przy `naPoziom`
- * Wiersze o wartości 0 (np. Siła 0 przy `naPoziom`) są pomijane.
+ * Wiersze o wartości 0 (np. Siła 0 przy `naPoziom`) są pomijane. `zaKazde`: premia zależna od liczby (wierszZaLiczbe).
  */
 export function wierszePuliZAtutow(efekty, cele, pule = {}) {
   return efekty.filter(e => e.rodzaj === "pula" && cele.includes(e.cel))
-    .map(e => ({ etykieta: e.zrodlo, wartosc: n(e.wartosc) * (e.naPoziom ? n(pule[e.naPoziom]) : 1), aktywne: e.zawsze !== false, atut: true }))
-    .filter(w => w.wartosc);
+    .map(e => wierszZaLiczbe({ etykieta: e.zrodlo, wartosc: n(e.wartosc) * (e.naPoziom ? n(pule[e.naPoziom]) : 1), aktywne: e.zawsze !== false, atut: true }, e))
+    .filter(w => w.wartosc || w.liczba);
 }
 
 /**
@@ -133,6 +157,6 @@ export function wierszeBroniZAtutow(efekty, atak = null) {
       else if (e.cel === "nadwyzka") w.nadwyzka = n(e.wartosc);
       else if (e.cel === "obrazenia") w.premiaObrazen = n(e.wartosc);
       else w.poziomStanu = { [e.cel]: n(e.wartosc) };
-      return w;
+      return wierszZaLiczbe(w, e);
     });
 }

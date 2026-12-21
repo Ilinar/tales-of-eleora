@@ -613,3 +613,32 @@ test("każdy stan z kośćmi ma najwyżej jeden wpis na zakres (pole w ustawieni
     assert.equal(new Set(zakresy).size, zakresy.length, id);
   }
 });
+
+import { wierszZaLiczbe, policzWiersz } from "../module/rules/atuty.mjs";
+
+test("premia zależna od liczby („zaKazde”): wiersz z liczbą wpisywaną w oknie, premia za pełne „coIle”", () => {
+  const e = efektyAtutow([
+    atut("Szkoła Dzika", [efekt("pula", "atak", { zaKazde: "metry Szarży", coIle: 2 })]),
+    atut("Tygrysie Pasy", [efekt("pula", "atak", { zaKazde: "Maść", zawsze: false })]),
+    atut("Kropla Drąży Skały", [efekt("bron", "obrazenia", { zaKazde: "trafiony przeciwnik" })])
+  ]);
+  const [dzik, tygrys] = wierszePuliZAtutow(e, ["atak"]);
+  // Wiersz zaczyna od 0 i jest zaznaczony: bez wpisanej liczby nic nie zmienia.
+  assert.equal(dzik.wartosc, 0);
+  assert.equal(dzik.aktywne, true);
+  assert.equal(tygrys.aktywne, true);
+  assert.deepEqual(dzik.liczba, { co: "metry Szarży", coIle: 2, ile: 0, baza: { wartosc: 1 } });
+  assert.equal(policzWiersz(dzik, 7).wartosc, 3);   // 7 m co 2 = 3 kości
+  assert.equal(policzWiersz(dzik, 7).liczba.ile, 7);
+  assert.equal(policzWiersz(tygrys, "2").wartosc, 2);
+  assert.equal(policzWiersz(tygrys, -3).wartosc, 0);
+  assert.equal(policzWiersz(tygrys, "").wartosc, 0);
+  const [kropla] = wierszeBroniZAtutow(e);
+  assert.equal(kropla.premiaObrazen, 0);
+  assert.equal(policzWiersz(kropla, 3).premiaObrazen, 3);
+  assert.equal(policzWiersz(kropla, 3).wartosc, 0);
+  // Zwykły efekt i zwykły wiersz zostają bez zmian.
+  const zwykly = { etykieta: "X", wartosc: 2 };
+  assert.equal(wierszZaLiczbe(zwykly, efekt("pula", "atak")), zwykly);
+  assert.equal(policzWiersz(zwykly, 5), zwykly);
+});

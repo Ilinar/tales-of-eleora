@@ -1,7 +1,7 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
@@ -37,6 +37,8 @@ function efektyDoEdycji(efekty, nakladany = false) {
       maTyp: e.rodzaj === "obrazenia",
       maAtrybut: e.rodzaj === "zamiana",
       maAtak: e.rodzaj === "bron",
+      // Premia zależna od liczby: co się liczy i za ile sztuk jest jedna premia (gracz wpisuje liczbę w oknie rzutu).
+      maZaKazde: maZaKazde(e),
       maZawsze: ["pula", "obrazenia", "bron", "zamiana"].includes(e.rodzaj),
       // Tylko efekt nakładany na cel może rosnąć z wynikiem, i tylko wtedy, gdy ma liczbę.
       maRosnie: nakladany && !BEZ_LICZBY.includes(e.rodzaj)
@@ -221,6 +223,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (cele && !cele.includes(e.cel)) e.cel = cele[0];
       // Pole „rośnie z wynikiem” jest ukryte przy efekcie bez liczby, więc nie może zostać zaznaczone.
       if (BEZ_LICZBY.includes(e.rodzaj)) e.rosnie = false;
+      // Pole „za każde” jest ukryte tam, gdzie nie działa, więc nie może zostać wypełnione.
+      if (!maZaKazde(e)) e.zaKazde = "";
     }
     return dane;
   }

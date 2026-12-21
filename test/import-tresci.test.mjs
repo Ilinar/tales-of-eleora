@@ -273,3 +273,23 @@ test("atut z darmowym działaniem wraca z Foundry bez zmian; złe pola dają bł
   assert.throws(() => plik({ pula: "atak", nazwa: "X" }), /„nazwa” działa tylko przy „darmowe”/);
   assert.throws(() => plik({ darmowe: "inne" }, "plemie"), /nie działa w plemieniu/);
 });
+
+test("premia zależna od liczby wraca z Foundry bez zmian; złe pola dają błąd po polsku", t => {
+  const dir = katalog(t);
+  const efekty = [efekt({ cel: "obrona", zaKazde: "przebyte metry", coIle: 2 }), efekt({ rodzaj: "bron", cel: "obrazenia", zaKazde: "trafiony przeciwnik", coIle: 1 })];
+  const atut = { name: "Dzika Ucieczka", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 20, efekty, czasowy: czasowy() } };
+  const r = importuj(eksport(atut), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  const tresc = fs.readFileSync(path.join(dir, "atuty/dzika-ucieczka.md"), "utf8");
+  assert.match(tresc, /zaKazde: przebyte metry\n\s+coIle: 2/);
+  assert.doesNotMatch(tresc, /coIle: 1/);
+  const d = czytaj(dir, "atuty/dzika-ucieczka.md").system.efekty;
+  assert.deepEqual(d.map(e => [e.zaKazde, e.coIle ?? 1]), [["przebyte metry", 2], ["trafiony przeciwnik", 1]]);
+
+  const plik = e => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e] }, opis: "" });
+  assert.throws(() => plik({ statystyka: "pancerz", zaKazde: "Maść" }), /„zaKazde” działa tylko przy „pula”/);
+  assert.throws(() => plik({ bron: "krwawienie", zaKazde: "Maść" }), /„zaKazde” działa tylko/);
+  assert.throws(() => plik({ pula: "atak", coIle: 2 }), /podaj też „zaKazde”/);
+  assert.throws(() => plik({ pula: "atak", zaKazde: "metry", coIle: 0 }), /„coIle” musi być liczbą całkowitą od 1/);
+  assert.throws(() => plik({ pula: "atak", zaKazde: "metry", naPoziom: "sila" }), /nie działają razem/);
+});

@@ -308,6 +308,12 @@ export const EFEKTY_ATUTOW = {
   darmowe:    { cele: Object.keys(DARMOWE_DZIALANIA) }
 };
 
+/** Cele efektu „bron”, które mogą rosnąć z liczbą (pole `zaKazde`); poziomy stanu nie. */
+export const ZA_KAZDE_BRONI = ["obrazenia", "penetracja", "nadwyzka"];
+
+/** Czy efekt może mieć premię zależną od liczby (`zaKazde`, rules/atuty.mjs → wierszZaLiczbe). */
+export const maZaKazde = e => e.rodzaj === "pula" || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel));
+
 /** Co atut robi z sakiewką i kwotą na zakupy na początku gry (rules/poczatek.mjs); pusty tryb = bez zmian. */
 export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
 

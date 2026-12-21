@@ -10,7 +10,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 
 - [x] Przygotowanie: narzędzie `atuty-ze-strony`, foldery w kompendium atutów, ten plik i `docs/ATUTY-PLAN.md`
 - [x] Etap 1.1: Darmowe działanie
-- [ ] Etap 1.2: Premia zależna od liczby
+- [x] Etap 1.2: Premia zależna od liczby
 - [ ] Etap 1.3: Stan po trafieniu
 - [ ] Etap 1.4: Rozszerzenia Celowania
 - [ ] Etap 1.5: Koszt rozwoju
@@ -78,14 +78,14 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 1.2: Premia zależna od liczby
 
-- [ ] Kontra (`kontra.md`): korzysta też z darmowego działania (`darmowe: atakOkazyjny`)
-- [ ] Tygrysie Pasy (`tygrysie-pasy.md`)
-- [ ] W Ogniu Walki (`w-ogniu-walki.md`)
-- [ ] Szkoła Dzika (`szkoly-fechtunku/szkola-dzika.md`)
-- [ ] Dzika Ucieczka (`szkoly-fechtunku/dzika-ucieczka.md`, Szkoła Dzika)
-- [ ] Szkoła Latającego Koguta (`szkoly-fechtunku/szkola-latajacego-koguta.md`)
-- [ ] Łabędzi Taniec (`szkoly-fechtunku/labedzi-taniec.md`, Szkoła Łabędzia)
-- [ ] Kropla Drąży Skały (`szkoly-fechtunku/kropla-drazy-skaly.md`, Szkoła Młyna)
+- [x] Kontra (`kontra.md`)
+- [x] Tygrysie Pasy (`tygrysie-pasy.md`)
+- [x] W Ogniu Walki (`w-ogniu-walki.md`)
+- [x] Szkoła Dzika (`szkoly-fechtunku/szkola-dzika.md`)
+- [x] Dzika Ucieczka (`szkoly-fechtunku/dzika-ucieczka.md`, Szkoła Dzika)
+- [x] Szkoła Latającego Koguta (`szkoly-fechtunku/szkola-latajacego-koguta.md`)
+- [x] Łabędzi Taniec (`szkoly-fechtunku/labedzi-taniec.md`, Szkoła Łabędzia)
+- [x] Kropla Drąży Skały (`szkoly-fechtunku/kropla-drazy-skaly.md`, Szkoła Młyna)
 
 ### Etap 1.3: Stan po trafieniu
 

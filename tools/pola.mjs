@@ -10,7 +10,7 @@ import { TURY_KRWAWIENIA } from "../module/rules/krwawienie.mjs";
 import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -149,14 +149,15 @@ function sprawdzPole(klucz, def, wartosc) {
  * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, tylko obrazenia),
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
  * atak (rodzaj ataku, tylko bron), odPoziomu (1–10, tylko archetyp i typ), rosnie (true/false, tylko w „czasowy”:
- * mnoży się przez wynik użycia), nazwa (tylko darmowe).
+ * mnoży się przez wynik użycia), nazwa (tylko darmowe), zaKazde i coIle (premia zależna od liczby: pula i bron
+ * bez Krwawienia i Oszołomienia).
  * @param {object[]} lista
  * @param {{poziomy?: boolean, plemie?: boolean, nakladany?: boolean}} [def]  poziomy: archetyp albo typ (wolno „odPoziomu”);
  *   poziomy albo plemie: bez „reakcja” (reakcję opisuje się ramką w treści, trafia sama na listę akcji);
  *   plemie: bez „darmowe” (lista akcji nie czyta efektów plemienia);
  *   nakladany: efekt nakładany na cel (wolno „rosnie”)
  */
-const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "odPoziomu", "rosnie"];
+const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle", "odPoziomu", "rosnie"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -216,6 +217,19 @@ function sprawdzEfekty(lista, def = {}) {
     if (e.atak !== undefined) {
       if (rodzaj !== "bron") throw new Error(`${gdzie}: „atak” działa tylko przy „bron”`);
       wynik.atak = sprawdzPole(`${gdzie}: atak`, { typ: "wybor", opcje: WARUNKI_ATAKU }, e.atak);
+    }
+    if (e.zaKazde !== undefined || e.coIle !== undefined) {
+      // Premia zależna od liczby: gracz wpisuje w oknie rzutu, ile tego ma (rules/atuty.mjs, wierszZaLiczbe).
+      if (!maZaKazde(wynik)) {
+        throw new Error(`${gdzie}: „zaKazde” działa tylko przy „pula” i przy „bron: ${ZA_KAZDE_BRONI.join("|")}”`);
+      }
+      if (!e.zaKazde) throw new Error(`${gdzie}: przy „coIle” podaj też „zaKazde”: co się liczy, np. „metry Szarży”`);
+      if (e.naPoziom !== undefined) throw new Error(`${gdzie}: „zaKazde” i „naPoziom” nie działają razem`);
+      wynik.zaKazde = String(e.zaKazde);
+      if (e.coIle !== undefined) {
+        if (!Number.isInteger(e.coIle) || e.coIle < 1) throw new Error(`${gdzie}: „coIle” musi być liczbą całkowitą od 1 (jest: ${JSON.stringify(e.coIle)})`);
+        wynik.coIle = e.coIle;
+      }
     }
     if (e.odPoziomu !== undefined) {
       if (!def.poziomy) throw new Error(`${gdzie}: „odPoziomu” działa tylko w archetypie i typie (atut i plemię nie mają poziomów)`);

@@ -5,6 +5,19 @@
 import { SYSTEM_ID } from "../config.mjs";
 import { sumaPuli } from "../rules/pule.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
+import { policzWiersz } from "../rules/atuty.mjs";
+
+/** „+1 k6 za każde 2: metry Szarży” – opis wiersza premii zależnej od liczby (rules/atuty.mjs, wierszZaLiczbe). */
+function opisLiczby({ co, coIle, baza }) {
+  const zeZnakiem = v => `${v < 0 ? "−" : "+"}${Math.abs(v)}`;
+  const premie = [
+    baza.wartosc && `${zeZnakiem(baza.wartosc)} k6`,
+    baza.premiaObrazen && game.i18n.format("EL.Walka.opisObrazen", { ile: baza.premiaObrazen }),
+    baza.premiaPenetracji && game.i18n.format("EL.Walka.opisPrzebicia", { ile: baza.premiaPenetracji }),
+    baza.nadwyzka && game.i18n.format("EL.Walka.opisNadwyzki", { ile: baza.nadwyzka })
+  ].filter(Boolean).join(", ");
+  return game.i18n.format(coIle > 1 ? "EL.Test.zaKazdeIle" : "EL.Test.zaKazde", { premia: premie, co, coIle });
+}
 
 const { DialogV2 } = foundry.applications.api;
 
@@ -22,14 +35,17 @@ const { DialogV2 } = foundry.applications.api;
  * @returns {Promise<{wiersze:object[], trudnosc:number, wsparcie:number, kosci:number, spor:string|null, wzmocnienia:number|null}|null>}
  */
 export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudnosc = 0, wsparcie = true, uwaga = "", spor = null, wzmocnienia = null }) {
-  const lista = wiersze.map(w => ({ ...w, aktywne: w.aktywne !== false, nazwa: game.i18n.localize(w.etykieta) }));
+  const lista = wiersze.map(w => ({ ...w, aktywne: w.aktywne !== false, nazwa: game.i18n.localize(w.etykieta),
+    ...(w.liczba ? { opis: opisLiczby(w.liczba) } : {}) }));
   const content = await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/okna/test.hbs`, {
     wiersze: lista, trudnosc, domyslnaTrudnosc, wsparcie, uwaga, spor, wzmocnienia, suma: sumaPuli(lista)
   });
 
   const odczytaj = form => {
     const dane = new foundry.applications.ux.FormDataExtended(form).object;
-    const w = lista.map((x, i) => ({ ...x, aktywne: !!dane[`w${i}a`], wartosc: Number(dane[`w${i}v`]) || 0 }));
+    // Wiersz premii zależnej od liczby: gracz wpisuje liczbę, a premię liczy policzWiersz.
+    const w = lista.map((x, i) => x.liczba ? policzWiersz({ ...x, aktywne: !!dane[`w${i}a`] }, dane[`w${i}n`])
+      : { ...x, aktywne: !!dane[`w${i}a`], wartosc: Number(dane[`w${i}v`]) || 0 });
     const dodatkowe = Number(dane.dodatkowe) || 0;
     const wsp = Number(dane.wsparcie) || 0;
     if (dodatkowe) w.push({ etykieta: "EL.Test.dodatkoweKosci", nazwa: game.i18n.localize("EL.Test.dodatkoweKosci"), wartosc: dodatkowe, aktywne: true });
