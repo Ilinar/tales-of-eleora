@@ -6,9 +6,9 @@ rodzaj: pozytywna
 koszt: 20
 efekty:
   - pula: atak
-    wartosc: 1
+    wartosc: 2
     zawsze: false
 ---
-Mniejsze kary przy walce dwiema broniami. Przy broni krótkiej albo walce wręcz drugi atak dostaje 1 dodatkową kość.
+Ta cecha sprawia, że postać posługuje się obiema rękami równie dobrze – otrzymuje o 2 mniejsze kary, gdy walczy dwiema broniami. Gdy korzystasz z broni krótkiej lub walczysz wręcz, zamiast kary otrzymujesz premię 1 kostki do drugiego ataku w rundzie.
 
-*Opis skrócony – do uzupełnienia pełnym tekstem z podręcznika. W Foundry: przy ataku w oknie rzutu pojawia się pozycja „Oburęczność” (+1 kość), do zaznaczenia przy drugim ataku.*
+*W Foundry: przy ataku drugą bronią zaznacz w oknie ataku „Druga broń” i pozycję atutu (+2 kości), co zmniejsza karę o 2. Przy broni Krótkiej daje to razem +1 kość. Drugi atak bez broni nie ma kary za drugą broń: zaznacz wtedy samą pozycję atutu i zmień jej wartość na 1.*

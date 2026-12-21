@@ -1,0 +1,22 @@
+---
+typ: cecha
+nazwa: "Smolne Maski: Stalowa Maska"
+img: icons/svg/village.svg
+rodzaj: plemienna
+koszt: 20
+wymagania: Plemie – Smołycze
+warunek: w tej masce
+efekty:
+  - statystyka: pancerz
+    wartosc: 1
+    zawsze: false
+---
+Smolne Maski wytwarza Zakon Iskierników – wielu Smołyczy udaje się do jego siedzib, by poddać się próbom i stworzyć wyjątkowe Maski, odpowiadające ich potrzebom.
+
+Tę cechę możesz wykupić wielokrotnie – dzięki temu możesz mieć kilka Smolnych Masek; pamiętaj, że naraz możesz nosić tylko jedną.
+
+**Stalowa Maska**
+
+Ta Maska zwiększa twój Pancerz o 1.
+
+*W Foundry: przy atucie na karcie postaci zaznacz „w tej masce”, gdy ją nosisz. Wtedy Pancerz na karcie jest o 1 większy.*
