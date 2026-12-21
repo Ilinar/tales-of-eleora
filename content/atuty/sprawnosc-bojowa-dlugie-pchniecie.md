@@ -1,0 +1,16 @@
+---
+typ: cecha
+nazwa: "Sprawność Bojowa: Długie Pchnięcie"
+img: icons/svg/combat.svg
+rodzaj: bojowa
+koszt: 20
+---
+Sprawność Bojowa to zdolność, która pozwala wzmocnić jedną z wybranych Reakcji Bojowych – czyli tych wynikających z używanej broni. Każda postać może mieć tylko jedną Sprawność Bojową przypisaną do konkretnej Reakcji Bojowej, za to może mieć kilka Sprawności dla różnych Reakcji Bojowych.
+
+**Pchnięcie**
+
+**Długie Pchnięcie**
+
+Twoje Pchnięcia działają na wszystkie ataki w tej turze.
+
+*W Foundry: tylko opis. System nie liczy działania Pchnięcia (zasięg), więc dłuższy zasięg przy każdym ataku w tej turze pilnuje gracz i MG.*
