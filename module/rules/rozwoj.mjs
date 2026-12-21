@@ -30,21 +30,51 @@ export function kosztArchetypu(indeks) {
   return Math.max(0, indeks) * KOSZT_ARCHETYPU;
 }
 
-/** Koszt podnoszenia o kolejne poziomy od `od` + 1 do `poziom`: suma mnożnik × nowy poziom. */
-function kosztPoziomow(od, poziom, mnoznik) {
+/**
+ * Koszt podnoszenia o kolejne poziomy od `od` + 1 do `poziom`: suma (mnożnik × nowy poziom + dodatek), każdy poziom
+ * najmniej 0.
+ */
+function kosztPoziomow(od, poziom, mnoznik, dodatek = 0) {
   let suma = 0;
-  for (let p = Math.max(0, od) + 1; p <= poziom; p++) suma += mnoznik * p;
+  for (let p = Math.max(0, od) + 1; p <= poziom; p++) suma += Math.max(0, mnoznik * p + dodatek);
   return suma;
 }
 
-/** Łączny koszt atrybutu: 10 × każdy nowy poziom, Wola 20 ×. Poziom 1 postać ma za darmo. */
-export function kosztAtrybutu(klucz, poziom) {
-  return kosztPoziomow(1, poziom, klucz === "wola" ? 20 : 10);
+/**
+ * Zmiany kosztu rozwoju z atutów (efekt `kosztRozwoju`): dla atrybutu `dodatek` (PD więcej za każdy poziom, np.
+ * Delikatny +5 za Krzepę) i `mnoznik` (zamiast zwykłego, np. Łabędziej Krwi: Intuicja 5 × nowy poziom; przy kilku
+ * liczy się najniższy), a `nowaUmiejetnosc`: PD więcej za pierwszy poziom umiejętności, której postać nie miała (Stary).
+ * @param {object[]} efekty  efekty atutów (rules/atuty.efektyAtutow)
+ * @returns {{atrybuty: Record<string, {dodatek: number, mnoznik: number}>, nowaUmiejetnosc: number}}
+ */
+export function zmianyKosztu(efekty = []) {
+  const wynik = { atrybuty: {}, nowaUmiejetnosc: 0 };
+  for (const e of efekty) {
+    if (e.rodzaj !== "kosztRozwoju") continue;
+    const ile = Number(e.wartosc) || 0;
+    if (e.cel === "nowaUmiejetnosc") { wynik.nowaUmiejetnosc += ile; continue; }
+    const a = wynik.atrybuty[e.cel] ??= { dodatek: 0, mnoznik: 0 };
+    a.dodatek += ile;
+    const m = Number(e.mnoznik) || 0;
+    if (m > 0) a.mnoznik = a.mnoznik ? Math.min(a.mnoznik, m) : m;
+  }
+  return wynik;
 }
 
-/** Łączny koszt umiejętności: 5 × każdy nowy poziom ponad poziom startowy (z plemienia albo stanu). */
-export function kosztUmiejetnosci(poziom, startowy = 0) {
-  return kosztPoziomow(startowy, poziom, 5);
+/**
+ * Łączny koszt atrybutu: 10 × każdy nowy poziom, Wola 20 ×. Poziom 1 postać ma za darmo.
+ * @param {{dodatek?: number, mnoznik?: number}} [zmiana]  z atutów (zmianyKosztu().atrybuty[klucz])
+ */
+export function kosztAtrybutu(klucz, poziom, { dodatek = 0, mnoznik = 0 } = {}) {
+  return kosztPoziomow(1, poziom, mnoznik || (klucz === "wola" ? 20 : 10), dodatek);
+}
+
+/**
+ * Łączny koszt umiejętności: 5 × każdy nowy poziom ponad poziom startowy (z plemienia albo stanu).
+ * `nowa`: PD więcej za naukę umiejętności od zera (Stary); nie dotyczy umiejętności z poziomem startowym.
+ */
+export function kosztUmiejetnosci(poziom, startowy = 0, { nowa = 0 } = {}) {
+  return kosztPoziomow(startowy, poziom, 5) + (!(startowy > 0) && poziom >= 1 ? Math.max(0, nowa) : 0);
 }
 
 /** Cechy negatywne dają przy tworzeniu postaci łącznie najwyżej tyle PD. */
@@ -100,11 +130,13 @@ export function cofnijStartowe(umiejetnosci, stare, inne = {}, kupione = {}) {
  * @param {Record<string, {poziom: number}>} [o.umiejetnosci]
  * @param {Iterable<{type: string, name: string, system: object}>} [o.przedmioty]
  * @param {number} [o.mnoznik]  mnożnik kosztu poziomu typu
+ * @param {object[]} [o.efekty]  efekty atutów: zmiany kosztu rozwoju (efekt `kosztRozwoju`)
  * @returns {{grupy: {klucz: string, razem: number, pozycje: object[]}[], razem: number, negatywne: number}}
  *   `negatywne`: PD, które dodają cechy negatywne (z limitem)
  */
-export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = [], mnoznik = MNOZNIK_TYPU } = {}) {
+export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = [], mnoznik = MNOZNIK_TYPU, efekty = [] } = {}) {
   const lista = [...przedmioty];
+  const zmiany = zmianyKosztu(efekty);
   const startowe = poziomyStartowe(lista);
   const typy = lista.filter(i => i.type === "typ");
   // Jeden typ = jeden archetyp; archetyp, który nie ma jeszcze typu, też jest kolejnym archetypem.
@@ -113,8 +145,8 @@ export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = []
   const cechy = lista.filter(i => i.type === "cecha" && i.system.rodzaj !== "akcja");
   const atuty = grupa => cechy.filter(i => grupaCechy(i.system.rodzaj) === grupa).map(i => ({ nazwa: i.name, koszt: i.system.koszt }));
   const pozycje = {
-    atrybuty: Object.entries(atrybuty).map(([klucz, a]) => ({ klucz, poziom: a.wartosc, koszt: kosztAtrybutu(klucz, a.wartosc) })),
-    umiejetnosci: Object.entries(umiejetnosci).map(([klucz, u]) => ({ klucz, poziom: u.poziom, koszt: kosztUmiejetnosci(u.poziom, startowe[klucz]) })),
+    atrybuty: Object.entries(atrybuty).map(([klucz, a]) => ({ klucz, poziom: a.wartosc, koszt: kosztAtrybutu(klucz, a.wartosc, zmiany.atrybuty[klucz]) })),
+    umiejetnosci: Object.entries(umiejetnosci).map(([klucz, u]) => ({ klucz, poziom: u.poziom, koszt: kosztUmiejetnosci(u.poziom, startowe[klucz], { nowa: zmiany.nowaUmiejetnosc }) })),
     cechy: atuty("cechy"),
     zdolnosci: atuty("zdolnosci"),
     archetypy: archetypy.map((nazwa, i) => ({ nazwa, koszt: kosztArchetypu(i) })),

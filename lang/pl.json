@@ -652,8 +652,10 @@
         "pula": "Kości do puli", "statystyka": "Statystyka", "limit": "Limit (Akcje, Reakcje, Celowanie)",
         "obrazenia": "Typ zadawanych obrażeń", "ochrona": "Mniej otrzymanych obrażeń", "reakcja": "Nowa reakcja",
         "bron": "Działanie broni", "zamiana": "Umiejętność innym atrybutem", "darmowe": "Darmowe działanie",
-        "stan": "Stan po trafieniu", "celowanie": "Celowanie"
+        "stan": "Stan po trafieniu", "celowanie": "Celowanie", "kosztRozwoju": "Koszt rozwoju (PD)"
       },
+      "mnoznik": "× nowy poziom",
+      "mnoznikOpis": "Koszt każdego poziomu atrybutu to ta liczba razy nowy poziom, zamiast zwykłych 10 (Wola 20). 0: zwykły koszt. Wartość obok dodaje PD za każdy poziom.",
       "celCelowania": {
         "oznaczenie": "Kości przy ataku na Oznaczony cel",
         "obrazenia": "Obrażenia za poziom zużytego Celowania",
@@ -685,7 +687,8 @@
         "oszolomienie": "Oszołomienie z broni (poziomy)", "nadwyzka": "Obrażenia za przebicie ponad Pancerz",
         "obrazenia": "Dodatkowe obrażenia",
         "atakOkazyjny": "Atak Okazyjny", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie", "precyzja": "Precyzja",
-        "poteznyAtak": "Potężny Atak", "przeladowanie": "Przeładowanie", "inne": "Inne (opis w czacie)"
+        "poteznyAtak": "Potężny Atak", "przeladowanie": "Przeładowanie", "inne": "Inne (opis w czacie)",
+        "nowaUmiejetnosc": "Nauka nowej umiejętności (od zera)"
       }
     },
     "Efekt": {
@@ -713,6 +716,8 @@
       "rosnie": "rośnie z wynikiem",
       "zaKazde": "za: {co}", "zaKazdeIle": "za każde {coIle}: {co}",
       "stan": "Po trafieniu: {stan}",
+      "koszt": "{ile} PD za poziom", "kosztNowej": "{ile} PD",
+      "kosztMnoznik": "{mnoznik} PD × nowy poziom",
       "rosnieOpis": {
         "okrzyk": "Zaznaczone: liczy się tyle razy, ile Zaliczeń dał okrzyk (przy 2 Zaliczeniach Atak +1 daje +2). Gdy okrzyk nie liczy Zaliczeń (0 w polu wymaganych sukcesów), liczbę wpisuje się w czacie przy przycisku „Nałóż”. Bez zaznaczenia działa raz.",
         "zaklecie": "Zaznaczone: liczy się tyle razy, ile Wzmocnień wybrano przy rzucie. Bez Wzmocnień tej części nie ma. Bez zaznaczenia działa raz.",

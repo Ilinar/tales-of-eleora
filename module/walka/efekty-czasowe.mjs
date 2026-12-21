@@ -31,6 +31,13 @@ function opisEfektu(e) {
     case "darmowe": return `${L("EL.Atut.rodzaj.darmowe")}: ${e.nazwa || cel}`;
     case "obrazenia": return `${cel}: ${L(TYPY_OBRAZEN[e.typ] ?? "")}`;
     case "celowanie": return e.cel === "precyzja" ? cel : `${cel} ${ile}`;
+    case "kosztRozwoju": {
+      // Koszt rozwoju: „Krzepa: +5 PD za poziom”, „Intuicja: 5 PD × nowy poziom”, „Nauka nowej umiejętności: +5 PD”.
+      const czesci = [];
+      if (e.mnoznik > 0) czesci.push(F("EL.Efekt.kosztMnoznik", { mnoznik: e.mnoznik }));
+      if (e.wartosc) czesci.push(F(e.cel === "nowaUmiejetnosc" ? "EL.Efekt.kosztNowej" : "EL.Efekt.koszt", { ile: `${e.wartosc < 0 ? "−" : "+"}${Math.abs(e.wartosc)}` }));
+      return `${cel}: ${czesci.join(", ")}`;
+    }
     case "stan": return F("EL.Efekt.stan", { stan: e.wartosc > 1 ? `${cel} ${e.wartosc}` : cel });
     case "zamiana": return `${cel}: ${L(ATRYBUTY[e.atrybut]?.etykieta ?? "")}`;
     default: return `${L(`EL.Atut.rodzaj.${e.rodzaj}`)}: ${cel} ${ile}`;

@@ -61,6 +61,10 @@ function efektDoPliku(e) {
   const w = { [rodzaj]: rodzaj === "reakcja" ? e.nazwa : e.cel };
   if (!Object.hasOwn(EFEKTY_ATUTOW, rodzaj ?? "")) throw new Error(`nieznany rodzaj efektu „${rodzaj}”`);
   if (rodzaj === "stan") { if (e.wartosc > 1) w.wartosc = e.wartosc; }
+  else if (rodzaj === "kosztRozwoju" && e.mnoznik > 0) {
+    if (e.wartosc) w.wartosc = e.wartosc;
+    w.mnoznik = e.mnoznik;
+  }
   else if (!BEZ_LICZBY.includes(rodzaj) && !(rodzaj === "celowanie" && e.cel === "precyzja")) w.wartosc = e.wartosc;
   if (rodzaj === "darmowe" && e.nazwa) w.nazwa = e.nazwa;
   if (["statystyka", "pula"].includes(rodzaj) && e.naPoziom) w.naPoziom = e.naPoziom;

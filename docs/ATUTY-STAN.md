@@ -13,7 +13,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 1.2: Premia zależna od liczby
 - [x] Etap 1.3: Stan po trafieniu
 - [x] Etap 1.4: Rozszerzenia Celowania
-- [ ] Etap 1.5: Koszt rozwoju
+- [x] Etap 1.5: Koszt rozwoju
 - [ ] Etap 1.6: Splendor i Inicjatywa
 - [ ] Etap 1.7: Hart przeciwnika w teście spornym
 - [ ] Etap 1.8: Inna umiejętność zamiast zwykłej
@@ -115,15 +115,15 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 1.5: Koszt rozwoju
 
-- [ ] Łabędziej Krwi (`labedziej-krwi.md`)
-- [ ] Delikatny (`delikatny.md`)
-- [ ] Fajtłapa (`fajtlapa.md`)
-- [ ] Łatwowierny (`latwowierny.md`)
-- [ ] Nieuważny (`nieuwazny.md`)
-- [ ] Przygłupi (`przyglupi.md`)
-- [ ] Słaby (`slaby.md`)
-- [ ] Stary (`stary.md`): także Splendor +1 (Etap 1.6)
-- [ ] Szpetny (`szpetny.md`)
+- [x] Łabędziej Krwi (`labedziej-krwi.md`)
+- [x] Delikatny (`delikatny.md`)
+- [x] Fajtłapa (`fajtlapa.md`)
+- [x] Łatwowierny (`latwowierny.md`)
+- [x] Nieuważny (`nieuwazny.md`)
+- [x] Przygłupi (`przyglupi.md`)
+- [x] Słaby (`slaby.md`)
+- [ ] Stary (`stary.md`): koszt nauki działa; Splendor +1 czeka na Etap 1.6
+- [x] Szpetny (`szpetny.md`)
 
 ### Etap 1.6: Splendor i Inicjatywa
 

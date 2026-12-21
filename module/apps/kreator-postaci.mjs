@@ -4,7 +4,7 @@
  * Przekroczone limity tylko ostrzegają. Sumy i uwagi liczy rules/tworzenie.mjs.
  */
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_CECH } from "../config.mjs";
-import { kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, poziomyStartowe, grupaCechy } from "../rules/rozwoj.mjs";
+import { kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, poziomyStartowe, grupaCechy, zmianyKosztu } from "../rules/rozwoj.mjs";
 import { sumyAtutow, uwagiTworzenia, niewydanePd, dopiszNiewydane, MAX_ATRYBUT_TWORZENIA } from "../rules/tworzenie.mjs";
 import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy, opisUmiejetnosci, zapytajOPoczatekStanu, dokonczWyborPlemienia, bezRzeczyStanu } from "../postac/rozwoj.mjs";
 import { czekajaceWybory, znacznikPoczatku } from "../rules/plemie.mjs";
@@ -226,16 +226,19 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
   #atrybuty() {
     const s = this.document.system;
     const startowe = poziomyStartowe(this.document.items);
+    // Atuty zmieniające koszt rozwoju (Delikatny, Łabędziej Krwi, Stary).
+    const zmiany = zmianyKosztu(s.atuty ?? []);
     return Object.entries(ATRYBUTY).map(([klucz, def]) => {
       const { wartosc } = s.atrybuty[klucz];
+      const z = zmiany.atrybuty[klucz];
       return {
         klucz, nazwa: L(def.etykieta), poziom: wartosc, minimum: wartosc <= 1, ponad: wartosc > MAX_ATRYBUT_TWORZENIA,
-        koszt: kosztAtrybutu(klucz, wartosc + 1) - kosztAtrybutu(klucz, wartosc),
+        koszt: kosztAtrybutu(klucz, wartosc + 1, z) - kosztAtrybutu(klucz, wartosc, z),
         umiejetnosci: Object.entries(UMIEJETNOSCI).filter(([, u]) => u.atrybut === klucz).map(([k, u]) => {
           const { poziom } = s.umiejetnosci[k], start = startowe[k] ?? 0;
           return {
             klucz: k, nazwa: L(u.etykieta), poziom, start, minimum: poziom <= start, ponad: poziom > 2 * wartosc,
-            koszt: kosztUmiejetnosci(poziom + 1, start) - kosztUmiejetnosci(poziom, start)
+            koszt: kosztUmiejetnosci(poziom + 1, start, { nowa: zmiany.nowaUmiejetnosc }) - kosztUmiejetnosci(poziom, start, { nowa: zmiany.nowaUmiejetnosc })
           };
         })
       };

@@ -21,10 +21,11 @@ const opcjeStanow = klucze => Object.fromEntries(klucze.map(k => [k, game.i18n.l
 /** Etykieta celu efektu atutu: stan (rodzaj „stan”), cel Celowania (rodzaj „celowanie”), atrybut, umiejętność albo EL.Atut.cel.<klucz>. */
 export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" ? `EL.Stan.${cel}.nazwa`
   : rodzaj === "celowanie" ? `EL.Atut.celCelowania.${cel}`
+  : cel === "nowaUmiejetnosc" ? "EL.Atut.cel.nowaUmiejetnosc"
   : ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
 
-/** Rodzaje, które nie mają sensu w efekcie nakładanym na cel (stan po trafieniu i Celowanie działają u atakującego). */
-const NIE_NAKLADANE = ["stan", "celowanie"];
+/** Rodzaje, które nie mają sensu w efekcie nakładanym na cel (stan po trafieniu i Celowanie działają u atakującego, koszt rozwoju na karcie). */
+const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju"];
 
 /** Wiersze efektów atutu do edycji: opcje celu zależą od rodzaju, pola dodatkowe tylko tam, gdzie mają sens. */
 function efektyDoEdycji(efekty, nakladany = false) {
@@ -50,6 +51,8 @@ function efektyDoEdycji(efekty, nakladany = false) {
       stan: e.rodzaj === "stan",
       maAtrybut: e.rodzaj === "zamiana",
       maAtak: e.rodzaj === "bron" || e.rodzaj === "stan",
+      // Koszt rozwoju atrybutu: mnożnik „× nowy poziom” zamiast zwykłego (0 = zwykły).
+      maMnoznik: e.rodzaj === "kosztRozwoju" && e.cel !== "nowaUmiejetnosc",
       // Premia zależna od liczby: co się liczy i za ile sztuk jest jedna premia (gracz wpisuje liczbę w oknie rzutu).
       maZaKazde: maZaKazde(e),
       maZawsze: ["pula", "obrazenia", "bron", "zamiana", "stan"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && !bezLiczby),
@@ -241,6 +244,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (!maZaKazde(e)) e.zaKazde = "";
       // Pola stanu po trafieniu są ukryte przy innych rodzajach.
       if (e.rodzaj !== "stan") Object.assign(e, { prog: 0, rodzajBroni: "", coIlePrzebic: 0 });
+      if (e.rodzaj !== "kosztRozwoju" || e.cel === "nowaUmiejetnosc") e.mnoznik = 0;
       if (!["obrazenia", "stan"].includes(e.rodzaj)) e.typ = "";
       if (!["bron", "stan"].includes(e.rodzaj)) e.atak = "";
     }

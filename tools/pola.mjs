@@ -150,6 +150,8 @@ function sprawdzPole(klucz, def, wartosc) {
  * trafienia), atak, rodzajBroni (np. sieczna), coIlePrzebic (+1 poziom za każde tyle Przebić) i zawsze.
  * Celowanie: „- celowanie: oznaczenie|obrazenia|penetracja|obrona” + wartosc (i zawsze) albo „- celowanie: precyzja”
  * (bez liczby); limit Celowania na jednym przeciwniku: „- limit: celowanie”.
+ * Koszt rozwoju: „- kosztRozwoju: krzepa” + wartosc (PD więcej za każdy poziom) i/lub mnoznik (zamiast 10 × nowy
+ * poziom); „- kosztRozwoju: nowaUmiejetnosc” + wartosc (PD więcej za naukę umiejętności od zera).
  * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, obrazenia i stan),
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
  * atak (rodzaj ataku, bron i stan), odPoziomu (1–10, tylko archetyp i typ), rosnie (true/false, tylko w „czasowy”:
@@ -162,7 +164,7 @@ function sprawdzPole(klucz, def, wartosc) {
  *   nakladany: efekt nakładany na cel (wolno „rosnie”)
  */
 const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
-  "prog", "rodzajBroni", "coIlePrzebic", "odPoziomu", "rosnie"];
+  "prog", "rodzajBroni", "coIlePrzebic", "mnoznik", "odPoziomu", "rosnie"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -180,7 +182,7 @@ function sprawdzEfekty(lista, def = {}) {
     if (rodzaj === "darmowe" && def.plemie) {
       throw new Error(`${gdzie}: „darmowe” nie działa w plemieniu. Opisz darmowe działanie w treści ramką „> **Nazwa** (darmowa akcja)”`);
     }
-    if (def.nakladany && (rodzaj === "stan" || rodzaj === "celowanie")) {
+    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju"].includes(rodzaj)) {
       throw new Error(`${gdzie}: „${rodzaj}” działa u atakującego, nie w efekcie nakładanym na cel (pole „czasowy”)`);
     }
     const cele = EFEKTY_ATUTOW[rodzaj].cele;
@@ -204,6 +206,13 @@ function sprawdzEfekty(lista, def = {}) {
       wynik.nazwa = String(e.nazwa);
     }
     if (rodzaj === "darmowe" && e.wartosc !== undefined) throw new Error(`${gdzie}: „darmowe” nie ma liczby, usuń „wartosc”`);
+    if (e.mnoznik !== undefined) {
+      if (rodzaj !== "kosztRozwoju" || wynik.cel === "nowaUmiejetnosc") throw new Error(`${gdzie}: „mnoznik” działa tylko przy „kosztRozwoju” z atrybutem`);
+      if (!Number.isInteger(e.mnoznik) || e.mnoznik < 0) throw new Error(`${gdzie}: „mnoznik” musi być liczbą całkowitą od 0 (jest: ${JSON.stringify(e.mnoznik)})`);
+      wynik.mnoznik = e.mnoznik;
+      if (e.wartosc === undefined) wynik.wartosc = 0;
+    }
+    if (rodzaj === "kosztRozwoju" && e.zawsze !== undefined) throw new Error(`${gdzie}: „kosztRozwoju” działa zawsze, usuń „zawsze”`);
     if (rodzaj === "celowanie" && wynik.cel === "precyzja") {
       if (e.wartosc !== undefined) throw new Error(`${gdzie}: „celowanie: precyzja” nie ma liczby, usuń „wartosc”`);
       if (e.zawsze !== undefined) throw new Error(`${gdzie}: „celowanie: precyzja” działa zawsze, usuń „zawsze”`);

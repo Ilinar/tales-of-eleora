@@ -312,6 +312,10 @@ export const EFEKTY_ATUTOW = {
   // poziom Celowania na atakującym (Celna Obrona), `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy
   // postać ma założoną broń z Precyzją (Wieczna Precyzja).
   celowanie:  { cele: ["oznaczenie", "obrazenia", "penetracja", "obrona", "precyzja"] },
+  // Koszt rozwoju (rules/rozwoj.mjs → zmianyKosztu): przy atrybucie `wartosc` to PD więcej za każdy poziom (Delikatny),
+  // a `mnoznik` zastępuje zwykły mnożnik „× nowy poziom” (Łabędziej Krwi); `nowaUmiejetnosc`: PD więcej za naukę
+  // umiejętności od zera (Stary).
+  kosztRozwoju: { cele: [...Object.keys(ATRYBUTY), "nowaUmiejetnosc"] },
   // Stan po trafieniu (cel: stan z STANY, wartosc: poziom), np. Rębacz: Powalenie od 5 obrażeń. Pola: `prog` (od ilu
   // obrażeń, 0 = każde trafienie), `typ` (tylko przy obrażeniach tego typu), `atak`, `rodzajBroni`, `coIlePrzebic`.
   stan:       { cele: Object.keys(STANY) }

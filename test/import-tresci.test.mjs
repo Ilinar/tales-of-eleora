@@ -342,3 +342,22 @@ test("Celowanie z atutów wraca z Foundry bez zmian; złe pola dają błąd po p
   assert.throws(() => plik({ celowanie: "trafienie" }), /nieznany cel/);
   assert.throws(() => plik({ pula: "atak" }, { czasowy: { tury: 1, efekty: [{ celowanie: "oznaczenie" }] } }), /działa u atakującego/);
 });
+
+test("koszt rozwoju wraca z Foundry bez zmian; złe pola dają błąd po polsku", t => {
+  const dir = katalog(t);
+  const efekty = [efekt({ rodzaj: "kosztRozwoju", cel: "krzepa", wartosc: 5 }), efekt({ rodzaj: "kosztRozwoju", cel: "intuicja", wartosc: 0, mnoznik: 5 }),
+    efekt({ rodzaj: "kosztRozwoju", cel: "nowaUmiejetnosc", wartosc: 5 })];
+  const atut = { name: "Drogi Rozwój", type: "cecha", system: { opis: "", rodzaj: "negatywna", koszt: 20, efekty, czasowy: czasowy() } };
+  const r = importuj(eksport(atut), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  const tresc = fs.readFileSync(path.join(dir, "atuty/drogi-rozwoj.md"), "utf8");
+  assert.match(tresc, /- kosztRozwoju: intuicja\n\s+mnoznik: 5\n/);
+  assert.deepEqual(czytaj(dir, "atuty/drogi-rozwoj.md").system.efekty.map(e => [e.cel, e.wartosc, e.mnoznik ?? 0]),
+    [["krzepa", 5, 0], ["intuicja", 0, 5], ["nowaUmiejetnosc", 5, 0]]);
+
+  const plik = e => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e] }, opis: "" });
+  assert.throws(() => plik({ kosztRozwoju: "atletyka" }), /nieznany cel/);
+  assert.throws(() => plik({ kosztRozwoju: "nowaUmiejetnosc", mnoznik: 5 }), /„mnoznik” działa tylko przy „kosztRozwoju” z atrybutem/);
+  assert.throws(() => plik({ pula: "atak", mnoznik: 2 }), /„mnoznik” działa tylko/);
+  assert.throws(() => plik({ kosztRozwoju: "krzepa", zawsze: false }), /działa zawsze/);
+});

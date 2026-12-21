@@ -53,6 +53,11 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    dodatkowych kości.
 19. **Rozpoznanie Gruntu**: „nie zadajesz obrażeń”, a zarazem „Przebicia w tym Ataku traktowane są jako obrażenia”. Do
    czego liczą się Przebicia, skoro obrażeń nie ma (np. progi stanów)?
+20. **Delikatny, Fajtłapa i podobne** („Rozwijanie Krzepy kosztuje o 5 punktów więcej za poziom”): czy to 5 PD więcej
+   za każdy kupiony poziom (Krzepa 3: 20 + 5 i 30 + 5), czy mnożnik 15 zamiast 10 (Krzepa 3: 15 × 2 + 15 × 3)? Czy
+   dotyczy też poziomów kupionych przy tworzeniu postaci? Przyjęte: 5 PD więcej za każdy poziom, także przy tworzeniu.
+21. **Stary** („nauka nowej umiejętności, w której nie masz żadnego poziomu”): czy umiejętność z poziomem z plemienia
+   albo stanu liczy się jako już znana? Przyjęte: tak, dopłata dotyczy tylko nauki od zera.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

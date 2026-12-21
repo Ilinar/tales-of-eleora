@@ -163,3 +163,24 @@ test("zmiana pola w tablicy zapisuje całą tablicę i nie gubi reszty", () => {
   assert.equal(dane.system.poziomy[0].efekty.length, 1, "dane wejściowe bez zmian");
   assert.deepEqual(scal(dane.system.poziomy, { 0: { efekty: { 0: { wartosc: 3 } } } })[0], { nazwa: "a", opis: "1", efekty: [{ cel: "atak", wartosc: 3 }] });
 });
+
+import { zmianyKosztu } from "../module/rules/rozwoj.mjs";
+
+test("koszt rozwoju z atutów: +PD za poziom atrybutu, własny mnożnik, nauka nowej umiejętności", () => {
+  const ef = (cel, inne = {}) => ({ rodzaj: "kosztRozwoju", cel, wartosc: 5, mnoznik: 0, ...inne });
+  const z = zmianyKosztu([ef("krzepa"), ef("intuicja", { wartosc: 0, mnoznik: 5 }), ef("nowaUmiejetnosc"), { rodzaj: "pula", cel: "atak", wartosc: 2 }]);
+  assert.deepEqual(z, { atrybuty: { krzepa: { dodatek: 5, mnoznik: 0 }, intuicja: { dodatek: 0, mnoznik: 5 } }, nowaUmiejetnosc: 5 });
+  // Delikatny: Krzepa 3 = (20 + 5) + (30 + 5); Łabędziej Krwi: Intuicja 3 = 10 + 15.
+  assert.equal(kosztAtrybutu("krzepa", 3, z.atrybuty.krzepa), 60);
+  assert.equal(kosztAtrybutu("intuicja", 3, z.atrybuty.intuicja), 25);
+  assert.equal(kosztAtrybutu("wola", 2, { dodatek: 5 }), 45);
+  // Stary: +5 za pierwszy poziom umiejętności od zera, nie za umiejętność startową.
+  assert.equal(kosztUmiejetnosci(2, 0, { nowa: 5 }), 20);
+  assert.equal(kosztUmiejetnosci(0, 0, { nowa: 5 }), 0);
+  assert.equal(kosztUmiejetnosci(2, 1, { nowa: 5 }), 10);
+  const w = kosztPostaci({
+    atrybuty: { krzepa: { wartosc: 2 } }, umiejetnosci: { atletyka: { poziom: 1 } }, efekty: [ef("krzepa"), ef("nowaUmiejetnosc")]
+  });
+  assert.equal(razem(w, "atrybuty"), 25);
+  assert.equal(razem(w, "umiejetnosci"), 10);
+});

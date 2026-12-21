@@ -152,7 +152,7 @@ export class PostacData extends foundry.abstract.TypeDataModel {
   /** Wyliczenia właściwe dla typu (postać/BN albo bestia). */
   _policz(przedmioty) {
     const rozwoj = kosztPostaci({
-      atrybuty: this.atrybuty, umiejetnosci: this.umiejetnosci, przedmioty: this.parent?.items ?? [],
+      atrybuty: this.atrybuty, umiejetnosci: this.umiejetnosci, przedmioty: this.parent?.items ?? [], efekty: przedmioty.atuty ?? [],
       mnoznik: Number(game.settings.get(SYSTEM_ID, "kosztPoziomuTypu")) || MNOZNIK_TYPU
     });
     policzPochodne(this, { ...przedmioty, rozwoj });
