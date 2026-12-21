@@ -64,6 +64,18 @@ export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pa
 }
 
 /**
+ * Obrażenia z Krwawienia albo Podpalenia na koniec tury po atutach postaci (`ochrona` z typem stanu): dodatnia
+ * wartość odejmuje, ujemna dodaje (Utrata Nerki: o 1 większe z Krwawienia). Bez obrażeń zostaje 0.
+ * @param {number} obrazenia  obrażenia ze stanu
+ * @param {Record<string, number>} ochrona  ochronaZAtutow (rules/atuty.mjs)
+ * @param {"krwawienie"|"podpalenie"} typ
+ */
+export function obrazeniaStanuPoAtutach(obrazenia, ochrona = {}, typ) {
+  const o = Number(obrazenia) || 0;
+  return o > 0 ? Math.max(0, o - (Number(ochrona?.[typ]) || 0)) : 0;
+}
+
+/**
  * Zatrucie ponad limit: licznik staje na limicie, a każdy kolejny punkt to 1 nieuniknione obrażenie Fizyczne.
  * Licznik, który już jest ponad limitem (np. limit spadł), zostaje bez zmian i sam niczego nie zadaje.
  * @param {{typDocelowy:string, wynik:number}[]} obrazenia

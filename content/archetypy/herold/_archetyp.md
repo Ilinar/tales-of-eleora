@@ -1,6 +1,12 @@
 ---
 typ: archetyp
 nazwa: Herold
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 5 – Silny Krzyk: wzmocnienie okrzyku wymaga 2 sukcesów zamiast 3.
+  - trudnosc: okrzyk
+    wartosc: 1
+    odPoziomu: 5
 ---
 ## Poziom 1 – Doniosły Głos
 

@@ -683,6 +683,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "inicjatywa": return a.rollInitiative({ createCombatants: true });
       case "atakBezBroni": return atakuj(a, null, { szybki: ev.shiftKey, koszt: el.dataset.koszt ?? "akcja" });
       case "magiczneGesty": return a.magiczneGesty();
+      // Początek sesji: kości poza limitem z Woli (Szczęściarz) wracają do pełna.
+      case "heroizmSesji": return a.update({ "system.heroizm.sesji": a.system.heroizm.sesjiMax });
       case "zdolnosc": {
         // Pozycja z listy akcji i reakcji (indeks z ostatniego renderu).
         const z = this.#zdolnosci[Number(el.dataset.indeks)];

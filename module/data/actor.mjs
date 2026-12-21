@@ -83,7 +83,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       // Limit ciężaru (udźwig) = Siła + poprawka; `mod` to ręczna poprawka limitu.
       ciezar: new f.SchemaField({ wlasny: ulamek(0), mod: ulamek(0) }),
       splendor: new f.SchemaField({ bazowy: liczba() }),
-      heroizm: new f.SchemaField({ wartosc: liczba(0, { min: 0 }), brawura: liczba() }),
+      // `sesji`: kości na tę sesję poza limitem z Woli (Szczęściarz, rules/heroizm.mjs).
+      heroizm: new f.SchemaField({ wartosc: liczba(0, { min: 0 }), sesji: liczba(0, { min: 0 }), brawura: liczba() }),
 
       akcje: new f.SchemaField({ wartosc: liczba(AKCJE_NA_TURE) }),
       reakcje: new f.SchemaField({ wartosc: liczba(REAKCJE_NA_TURE) }),

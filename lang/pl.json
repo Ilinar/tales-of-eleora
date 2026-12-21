@@ -97,6 +97,7 @@
     },
 
     "Test": {
+      "ulgaTrudnosci": "Trudność −{ile}",
       "pula": "Pula",
       "rzuc": "Rzuć",
       "trudnosc": "Trudność",
@@ -186,6 +187,7 @@
     },
 
     "Walka": {
+      "opisZaciecia": "próg Zacięcia −{ile}",
       "opisPrzebicia": "przebicie Pancerza +{ile}",
       "opisNadwyzki": "+{ile} obrażeń za każdy punkt przebicia ponad Pancerz",
       "opisPoziomuStanu": "{stan} z broni: {ile} poziomy",
@@ -420,7 +422,10 @@
       "nazwa": "Heroizm",
       "kosci": "Kości Heroizmu",
       "brawura": "Brawura",
-      "wskazowka": "Maksymalnie tyle, ile Woli. Wydajesz je przyciskiem na karcie testu w czacie."
+      "wskazowka": "Maksymalnie tyle, ile Woli. Wydajesz je przyciskiem na karcie testu w czacie.",
+      "sesji": "Kości na sesję",
+      "sesjiOpis": "Kości Heroizmu poza limitem z Woli (np. Szczęściarz). Na początku sesji kliknij „Nowa sesja”. Przy wydawaniu idą jako pierwsze.",
+      "nowaSesja": "Nowa sesja"
     },
     "Zdrowie": {
       "nazwa": "Zdrowie",
@@ -537,6 +542,7 @@
       }
     },
     "Okrzyk": {
+      "ulgaOpis": "wzmocnienie wymaga o {ile} mniej sukcesów",
       "lista": "Okrzyki",
       "nowy": "Nowy okrzyk",
       "rzut": "Okrzyk: test. Karta w czacie pokazuje Zaliczenia, czyli ile razy działa efekt. Przeciw Hartowi z zaznaczonym celem: test sporny. Shift: bez okna.",
@@ -660,7 +666,7 @@
         "bron": "Działanie broni", "zamiana": "Umiejętność innym atrybutem", "darmowe": "Darmowe działanie",
         "stan": "Stan po trafieniu", "celowanie": "Celowanie", "kosztRozwoju": "Koszt rozwoju (PD)", "hartPrzeciwnika": "Hart przeciwnika niższy",
         "zamianaUmiejetnosci": "Inna umiejętność zamiast zwykłej",
-        "poteznyAtak": "Potężny Atak"
+        "poteznyAtak": "Potężny Atak", "trudnosc": "Łatwiejszy test"
       },
       "mnoznik": "× nowy poziom",
       "mnoznikOpis": "Koszt każdego poziomu atrybutu to ta liczba razy nowy poziom, zamiast zwykłych 10 (Wola 20). 0: zwykły koszt. Wartość obok dodaje PD za każdy poziom.",
@@ -710,7 +716,8 @@
         "atakOkazyjny": "Atak Okazyjny", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie", "precyzja": "Precyzja",
         "poteznyAtak": "Potężny Atak", "przeladowanie": "Przeładowanie", "inne": "Inne (opis w czacie)",
         "nowaUmiejetnosc": "Nauka nowej umiejętności (od zera)",
-        "okrzyk": "Okrzyki", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)"
+        "okrzyk": "Okrzyki", "okrzykWzmocnienie": "Okrzyki (mniej sukcesów na wzmocnienie)", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)",
+        "heroizmSesji": "Kości Heroizmu na sesję poza limitem", "zaciecie": "Próg Zacięcia broni palnej (niższy o)"
       }
     },
     "Efekt": {

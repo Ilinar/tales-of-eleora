@@ -13,7 +13,8 @@
  *   i są Zaskoczeni do swojej następnej tury, niezależnie od zasady domowej.
  */
 import { SYSTEM_ID } from "../config.mjs";
-import { policzObrazenia } from "../rules/obrazenia.mjs";
+import { policzObrazenia, obrazeniaStanuPoAtutach } from "../rules/obrazenia.mjs";
+import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { krwawieniePoTurze } from "../rules/krwawienie.mjs";
 import { porownajInicjatywe, losRemisu, czyZaskoczony } from "../rules/inicjatywa.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -139,20 +140,22 @@ export function zarejestrujHookiWalki() {
  * Krwawienie: nieuniknione Fizyczne równe sumie poziomów wszystkich Krwawień, najwyżej 3; każde odlicza własne tury.
  * Wyjątek: postać umierająca (0 Zdrowia od Fizycznych) krwawi, dopóki ktoś jej nie opatrzy albo nie uleczy.
  * Podpalenie: nieuniknione Fizyczne równe poziomowi, potem poziom rośnie o 1.
+ * Atuty z `ochrona: krwawienie|podpalenie` zmieniają te obrażenia (Utrata Nerki: o 1 większe z Krwawienia).
  */
 export async function stanyNaKoniecTury(aktor) {
   const stany = aktor.stany;
+  const ochrona = ochronaZAtutow(aktor.system.atuty ?? []);
   const obrazenia = [];
   const opisy = [];
   if (stany.krwawienie) {
     const po = krwawieniePoTurze(aktor.krwawienia, { umiera: !!aktor.umierajacy });
-    obrazenia.push(policzObrazenia({ typ: "fizyczne", bazowe: po.obrazenia, nieuniknione: true }));
+    obrazenia.push(policzObrazenia({ typ: "fizyczne", bazowe: obrazeniaStanuPoAtutach(po.obrazenia, ochrona, "krwawienie"), nieuniknione: true }));
     opisy.push(game.i18n.localize("EL.Stan.krwawienie.nazwa"));
     for (const { id, tury } of po.zmiany) await aktor.zmienKrwawienie(id, { tury });
     if (po.minely.length) await aktor.deleteEmbeddedDocuments("ActiveEffect", po.minely);
   }
   if (stany.podpalenie) {
-    obrazenia.push(policzObrazenia({ typ: "fizyczne", bazowe: stany.podpalenie, nieuniknione: true }));
+    obrazenia.push(policzObrazenia({ typ: "fizyczne", bazowe: obrazeniaStanuPoAtutach(stany.podpalenie, ochrona, "podpalenie"), nieuniknione: true }));
     opisy.push(game.i18n.localize("EL.Stan.podpalenie.nazwa"));
     await aktor.podsycPodpalenie();
   }

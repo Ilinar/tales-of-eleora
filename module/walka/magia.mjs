@@ -10,7 +10,7 @@
  */
 import { ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
 import { przeprowadzTest, wierszeStanow, wierszeTestu } from "./testy.mjs";
-import { wierszePuliZAtutow, puleAtrybutow } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, puleAtrybutow, wierszeTrudnosciZAtutow, wymaganePoAtutach } from "../rules/atuty.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 
@@ -83,14 +83,19 @@ export async function rzutOkrzyku(aktor, item, { szybki = false } = {}) {
 
   const atrybut = ATRYBUTY[o.atrybut] ? o.atrybut : "charyzma";
   const umiejetnosc = UMIEJETNOSCI[o.umiejetnosc] ? o.umiejetnosc : null;
+  const okrzyk = { wymagane: o.wymagane, auto: o.auto };
   const wynik = await przeprowadzTest(aktor, {
     tytul: item.name,
     podtytul: game.i18n.localize(umiejetnosc ? UMIEJETNOSCI[umiejetnosc].etykieta : ATRYBUTY[atrybut].etykieta),
     // Kości z atutów dla okrzyków (cel puli „okrzyk”, np. Czarciousty −1).
-    wiersze: [...wierszeTestu(aktor, { atrybut, umiejetnosc }), ...wierszePuliZAtutow(aktor.system.atuty ?? [], ["okrzyk"], puleAtrybutow(aktor.system))],
+    // Atuty i zdolności, po których wzmocnienie wymaga mniej sukcesów (Silny Krzyk), też jako wiersze okna.
+    wiersze: [...wierszeTestu(aktor, { atrybut, umiejetnosc }), ...wierszePuliZAtutow(aktor.system.atuty ?? [], ["okrzyk"], puleAtrybutow(aktor.system)),
+      ...(o.wymagane > 0 ? wierszeTrudnosciZAtutow(aktor.system.atuty ?? [], ["okrzyk"])
+        .map(w => ({ ...w, opis: game.i18n.format("EL.Okrzyk.ulgaOpis", { ile: w.ulgaOkrzyku }) })) : [])],
     szybki, trudnosc: false,
+    przedRzutem: wybor => { okrzyk.wymagane = wymaganePoAtutach(o.wymagane, wybor.wiersze); },
     spor: o.przeciw === "hart" ? "s:hart" : null, umiejetnosc,
-    dodatki: { img: item.img, opis: await wzbogac(o.opis, item), auto: o.auto, okrzyk: { wymagane: o.wymagane, auto: o.auto },
+    dodatki: { img: item.img, opis: await wzbogac(o.opis, item), auto: o.auto, okrzyk,
       nakladanie: daneNakladania(aktor, item) }
   });
   if (wynik) await aktor.update({ "system.akcje.wartosc": aktor.system.akcje.wartosc - 1 });

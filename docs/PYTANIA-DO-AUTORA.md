@@ -90,6 +90,21 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    szał, także z innych atutów? Przyjęte: gracz sam zaznacza na karcie, że postać jest w Szale.
 36. **Specjalizacja w Pancerzu** („Brak Pancerza” jako rodzaj): czy przy wybranym braku Pancerza premia do Pancerza
    też działa, choć postać nie nosi żadnego? Przyjęte: tak, wszystkie trzy premie.
+37. **Zacięcie broni palnej**: Rusznikarz („trudność Zacięcia spada o 1”) i Specjalizacja w Broni: Palna („do wyniku
+   rzutu dodaj 1”) mówią o rzucie na Zacięcie, a zasady o Zacięciu przy mniej niż 3 sukcesach w ataku. Przyjęte: oba
+   atuty obniżają ten próg o 1 i sumują się (z oboma broń zacina się przy 0 sukcesach).
+38. **Ostrożne Dosypywanie** („po każdym użyciu Więcej Prochu trudność Zacięcia zmniejsza się o 1”): na jeden strzał po
+   Więcej Prochu czy na stałe, z każdym użyciem coraz bardziej? Przyjęte: na strzał po Więcej Prochu.
+39. **Trudność niższa o 1** (Cyrulik, Dorożkarz): czy test o Trudności 1 staje się testem bez Trudności? Przyjęte:
+   Trudność nie spada poniżej 1.
+40. **Silny Krzyk i Czwarta Nuta razem**: czy wzmocnienie może wymagać mniej niż 1 sukcesu? Przyjęte: najmniej 1.
+41. **Pęknięta Śledziona** („o jeden większe obrażenia od Trucizn”): czy chodzi o obrażenia typu Zatrucie (np. z broni
+   lub preparatu), czy o każde działanie trucizny? Przyjęte: obrażenia typu Zatrucie, o 1 większe przy każdym trafieniu.
+   Jak liczyć „karę do testów odporności na choroby” i ile wynosi?
+42. **Utrata Nerki** („o 1 większe obrażenia z Krwawienia”): o 1 na koniec każdej tury, także ponad zwykłe
+   najwyżej 3? Przyjęte: tak, razem najwyżej 4.
+43. **Szczęściarz**: czy niewydana kość z poprzedniej sesji przepada, i czy przy wydawaniu idzie przed zwykłymi?
+   Przyjęte: na początku sesji licznik wraca do 1 (nie rośnie), a wydaje się ją jako pierwszą.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

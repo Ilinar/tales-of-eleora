@@ -297,14 +297,17 @@ export const EFEKTY_ATUTOW = {
   // ataku i broni (w obronie: założonej), `prog` przy `atak: celowanie`: od ilu poziomów Celowania (Orle Oko).
   pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
-    "splendor", "inicjatywa"] },
+    "splendor", "inicjatywa", "heroizmSesji"] },
   // Limit na turę (Akcje, Reakcje) i limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3).
   limit:      { cele: ["akcje", "reakcje", "celowanie"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },
-  ochrona:    { cele: ["fizyczne", "obuchowe"] },
+  // Mniej (wartość ujemna: więcej) otrzymanych obrażeń danego typu; Krwawienie i Podpalenie: obrażenia na koniec tury
+  // (walka/walka.mjs → stanyNaKoniecTury), np. Utrata Nerki: krwawienie −1.
+  ochrona:    { cele: Object.keys(TYPY_OBRAZEN) },
   // Działanie broni: dodatkowe przebicie Pancerza, poziomy stanu z broni, obrażenia za przebicie ponad Pancerz,
-  // dodatkowe obrażenia. Pole `atak` (WARUNKI_ATAKU) zawęża efekt do rodzaju ataku.
-  bron:       { cele: ["penetracja", "krwawienie", "oszolomienie", "nadwyzka", "obrazenia"] },
+  // dodatkowe obrażenia, `zaciecie`: próg Zacięcia broni palnej niższy o `wartosc` (Rusznikarz). Pole `atak`
+  // (WARUNKI_ATAKU) zawęża efekt do rodzaju ataku.
+  bron:       { cele: ["penetracja", "krwawienie", "oszolomienie", "nadwyzka", "obrazenia", "zaciecie"] },
   reakcja:    { cele: null },
   // Test umiejętności (cel) innym atrybutem (pole `atrybut`), np. Zręczny Pięściarz: Walka Wręcz Zręcznością.
   // Cele `unik` i `parowanie` (rules/atuty.mjs → zamianyObrony): inny atrybut zamiast atrybutu Uniku albo premii
@@ -335,7 +338,11 @@ export const EFEKTY_ATUTOW = {
   zamianaUmiejetnosci: { cele: ["atak", ...Object.keys(UMIEJETNOSCI)] },
   // Potężny Atak (rules/atuty.mjs → poteznyAtakZAtutow): `pelnaSila`: premia równa Sile zamiast połowy (z `rodzajBroni`:
   // tylko taką bronią, Specjalizacja: Dwuręczna); `naTure`: premia działa na wszystkie ataki do końca tury.
-  poteznyAtak: { cele: ["pelnaSila", "naTure"] }
+  poteznyAtak: { cele: ["pelnaSila", "naTure"] },
+  // Trudność testu niższa o `wartosc` (rules/atuty.mjs → wierszeTrudnosciZAtutow): cel to umiejętność (Cyrulik: medycyna)
+  // albo `test` (każdy test); `okrzyk`: wzmocnienie okrzyku („za każde N sukcesów”) wymaga o tyle sukcesów mniej,
+  // najmniej 1 (Silny Krzyk).
+  trudnosc: { cele: ["test", "okrzyk", ...Object.keys(UMIEJETNOSCI)] }
 };
 
 /** Cele efektu „bron”, które mogą rosnąć z liczbą (pole `zaKazde`); poziomy stanu nie. */

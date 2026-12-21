@@ -448,3 +448,20 @@ test("stała premia włączana sytuacją wraca z Foundry bez zmian; stan przeł�
   assert.deepEqual(d.efekty.map(e => [e.rodzaj, e.cel, e.wartosc, e.zawsze]),
     [["statystyka", "zaslona", 2, false], ["ochrona", "fizyczne", 1, false], ["statystyka", "pancerz", 1, true]]);
 });
+
+test("próg Zacięcia, łatwiejszy test, obrażenia ze stanów i kości na sesję wracają z Foundry bez zmian; błędy w pliku", t => {
+  const dir = katalog(t);
+  const efekty = [efekt({ rodzaj: "bron", cel: "zaciecie", zawsze: false }), efekt({ rodzaj: "trudnosc", cel: "medycyna", zawsze: false }),
+    efekt({ rodzaj: "trudnosc", cel: "okrzyk", wartosc: 2 }), efekt({ rodzaj: "ochrona", cel: "krwawienie", wartosc: -1 }),
+    efekt({ rodzaj: "statystyka", cel: "heroizmSesji" })];
+  const atut = { name: "Rzemieślnik", type: "cecha", system: { opis: "", rodzaj: "pozytywna", koszt: 20, efekty, czasowy: czasowy() } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  assert.deepEqual(czytaj(dir, "atuty/rzemieslnik.md").system.efekty.map(e => [e.rodzaj, e.cel, e.wartosc, e.zawsze]),
+    [["bron", "zaciecie", 1, false], ["trudnosc", "medycyna", 1, false], ["trudnosc", "okrzyk", 2, true],
+      ["ochrona", "krwawienie", -1, true], ["statystyka", "heroizmSesji", 1, true]]);
+  const plik = e => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e] }, opis: "" });
+  assert.throws(() => plik({ trudnosc: "atak" }), /nieznany cel/);
+  assert.throws(() => plik({ bron: "zaciecie", naPoziom: "intelekt" }), /naPoziom/);
+  assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", czasowy: { tury: 1, efekty: [{ trudnosc: "test" }] } }, opis: "" }),
+    /nie działa w efekcie nakładanym/);
+});

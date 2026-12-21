@@ -20,10 +20,10 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 1.9: Inny atrybut w Obronie
 - [x] Etap 1.10: Premia równa atrybutowi
 - [x] Etap 1.11: Stała premia włączana sytuacją
-- [ ] Etap 1.12: Próg Zacięcia
-- [ ] Etap 1.13: Trudność testu
-- [ ] Etap 1.14: Większe obrażenia z Krwawienia i trucizn
-- [ ] Etap 1.15: Kość Heroizmu poza limitem
+- [x] Etap 1.12: Próg Zacięcia
+- [x] Etap 1.13: Trudność testu
+- [x] Etap 1.14: Większe obrażenia z Krwawienia i trucizn
+- [x] Etap 1.15: Kość Heroizmu poza limitem
 - [ ] Przegląd etapu 1
 - [ ] Etap 2.1: Kara dla przeciwnika
 - [ ] Etap 2.2: Pamięć przez kilka tur
@@ -182,23 +182,24 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 1.12: Próg Zacięcia
 
-- [ ] Rzemiosło: Rusznikarz (`rzemioslo-rusznikarz.md`)
-- [ ] Specjalizacja w Broni: Palna (`specjalizacja-w-broni-palna.md`)
-- [ ] Sprawność Bojowa: Ostrożne Dosypywanie (`sprawnosc-bojowa-ostrozne-dosypywanie.md`)
+- [x] Rzemiosło: Rusznikarz (`rzemioslo-rusznikarz.md`)
+- [x] Specjalizacja w Broni: Palna (`specjalizacja-w-broni-palna.md`)
+- [x] Sprawność Bojowa: Ostrożne Dosypywanie (`sprawnosc-bojowa-ostrozne-dosypywanie.md`)
 
 ### Etap 1.13: Trudność testu
 
-- [ ] Rzemiosło: Cyrulik (`rzemioslo-cyrulik.md`)
-- [ ] Rzemiosło: Dorożkarz (`rzemioslo-dorozkarz.md`)
+- [x] Rzemiosło: Cyrulik (`rzemioslo-cyrulik.md`)
+- [x] Rzemiosło: Dorożkarz (`rzemioslo-dorozkarz.md`)
+- [x] Zdolności archetypu: Silny Krzyk (Herold) i Czwarta Nuta (Minstrel)
 
 ### Etap 1.14: Większe obrażenia z Krwawienia i trucizn
 
-- [ ] Kalectwo: Pęknięta Śledziona (`kalectwo-peknieta-sledziona.md`)
-- [ ] Kalectwo: Utrata Nerki (`kalectwo-utrata-nerki.md`)
+- [x] Kalectwo: Pęknięta Śledziona (`kalectwo-peknieta-sledziona.md`)
+- [x] Kalectwo: Utrata Nerki (`kalectwo-utrata-nerki.md`)
 
 ### Etap 1.15: Kość Heroizmu poza limitem
 
-- [ ] Szczęściarz (`szczesciarz.md`): jest w kompendium; kość dopisuje się ręcznie, opis skrócony
+- [x] Szczęściarz (`szczesciarz.md`)
 
 ### Etap 2.1: Kara dla przeciwnika
 

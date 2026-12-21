@@ -20,7 +20,7 @@
           <a data-action="akcja" data-akcja="nowaTura" data-tooltip="EL.Akcje.nowaTura"><i class="fa-solid fa-rotate"></i></a>
         </span>
       </div>
-      <div class="statystyka"><label>{{localize "EL.Heroizm.nazwa"}}</label><span class="duza">{{s.heroizm.wartosc}} / {{s.heroizm.max}}</span></div>
+      <div class="statystyka"><label>{{localize "EL.Heroizm.nazwa"}}</label><span class="duza">{{s.heroizm.wartosc}} / {{s.heroizm.max}}{{#if s.heroizm.sesjiMax}} <span data-tooltip="EL.Heroizm.sesji">+{{s.heroizm.sesji}}</span>{{/if}}</span></div>
     </div>
   </div>
 </header>

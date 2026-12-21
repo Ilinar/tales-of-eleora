@@ -167,6 +167,9 @@
       <h3>{{localize "EL.Heroizm.nazwa"}}</h3>
       <div class="stat"><label>{{localize "EL.Heroizm.kosci"}}</label>
         <input type="number" name="system.heroizm.wartosc" value="{{s.heroizm.wartosc}}" min="0"> <span class="wyliczone">/ {{s.heroizm.max}}</span></div>
+      {{#if s.heroizm.sesjiMax}}<div class="stat" data-tooltip="EL.Heroizm.sesjiOpis"><label>{{localize "EL.Heroizm.sesji"}}</label>
+        <input type="number" name="system.heroizm.sesji" value="{{s.heroizm.sesji}}" min="0"> <span class="wyliczone">/ {{s.heroizm.sesjiMax}}</span>
+        <button type="button" data-action="akcja" data-akcja="heroizmSesji">{{localize "EL.Heroizm.nowaSesja"}}</button></div>{{/if}}
       <div class="stat"><label>{{localize "EL.Heroizm.brawura"}}</label>
         <input type="number" name="system.heroizm.brawura" value="{{s.heroizm.brawura}}"></div>
       <p class="wskazowka">{{localize "EL.Heroizm.wskazowka"}}</p>

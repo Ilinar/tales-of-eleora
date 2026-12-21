@@ -7,7 +7,7 @@ import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
-import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
+import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
   poteznyAtakNaTure } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
@@ -64,6 +64,7 @@ function opisDzialania(w) {
   if (w.premiaPenetracji) return f("EL.Walka.opisPrzebicia", { ile: w.premiaPenetracji });
   if (w.nadwyzka) return f("EL.Walka.opisNadwyzki", { ile: w.nadwyzka });
   if (w.premiaObrazen) return f("EL.Walka.opisObrazen", { ile: w.premiaObrazen });
+  if (w.ulgaZaciecia) return f("EL.Walka.opisZaciecia", { ile: w.ulgaZaciecia });
   const [stan, ile] = Object.entries(w.poziomStanu ?? {})[0] ?? [];
   return stan ? f("EL.Walka.opisPoziomuStanu", { stan: game.i18n.localize(`EL.Stan.${stan}.nazwa`), ile }) : "";
 }
@@ -169,7 +170,8 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false } = {}) {
     if (!bron.bestia) w.push(...wierszeZamianyUmiejetnosci(aktor, { umiejetnosc: um, atrybut, bron }));
   }
   w.push(...zmianyObrazen(atuty, atak).map(x => ({ ...x, opis: `→ ${L(`EL.Obrazenia.${x.typ}`)}` })));
-  w.push(...wierszeBroniZAtutow(atuty, atak, pule).map(x => ({ ...x, opis: opisDzialania(x) })));
+  // Próg Zacięcia z atutów tylko przy broni, która może się zaciąć.
+  w.push(...wierszeBroniZAtutow(atuty, { ...atak, zaciecie: bron.zaciecie }, pule).map(x => ({ ...x, opis: opisDzialania(x) })));
   // Stany po trafieniu z atutów: tylko przy pasującym ataku i rodzaju broni.
   w.push(...wierszeStanowZAtutow(atuty, { ...atak, rodzaje: r }).map(x => ({ ...x, opis: opisDzialania(x) })));
   // Celowanie z atutów: kości przy ataku na Oznaczony cel, obrażenia i przebicie za zużyte poziomy Celowania.
@@ -240,6 +242,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
           efekty.poziomyStanow[stan] = Math.max(efekty.poziomyStanow[stan] ?? 0, ile);
         }
       }
+      // Atuty obniżające próg Zacięcia (Rusznikarz): karta ataku i stan broni po strzale liczą się z nowym progiem.
+      bron.zaciecie = progZacieciaPoAtutach(bron.zaciecie, wybor.wiersze);
     },
     dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), nakladanie: [zdolnosc?.nakladanie, daneNakladania(aktor, item)].filter(Boolean), atak: { bron, efekty, cele, miejsce: miejsce.total,
       amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null,

@@ -324,6 +324,8 @@ export const karaHartu = wiersze => wiersze.filter(w => w.aktywne && w.hartPrzec
 export function wierszeBroniZAtutow(efekty, atak = null, pule = {}) {
   return efekty.filter(e => e.rodzaj === "bron" && n(e.wartosc))
     .filter(e => !e.atak || (atak && pasujeDoAtaku(e.atak, atak)))
+    // Próg Zacięcia tylko przy broni, która może się zaciąć (atak.zaciecie: jej próg, 0 = nie zacina się).
+    .filter(e => e.cel !== "zaciecie" || n(atak?.zaciecie) > 0)
     .map(e => {
       // `naPoziom`: wartość razy pula atrybutu (Tatuaż Mazari: Czapla, przebicie równe Intelektowi).
       const ile = n(e.wartosc) * (e.naPoziom ? n(pule[e.naPoziom]) : 1);
@@ -331,11 +333,40 @@ export function wierszeBroniZAtutow(efekty, atak = null, pule = {}) {
       if (e.cel === "penetracja") w.premiaPenetracji = ile;
       else if (e.cel === "nadwyzka") w.nadwyzka = ile;
       else if (e.cel === "obrazenia") w.premiaObrazen = ile;
+      else if (e.cel === "zaciecie") w.ulgaZaciecia = ile;
       else w.poziomStanu = { [e.cel]: ile };
       return wierszZaLiczbe(w, e);
     })
-    .filter(w => w.liczba || w.premiaPenetracji || w.nadwyzka || w.premiaObrazen || Object.values(w.poziomStanu ?? {}).some(Boolean));
+    .filter(w => w.liczba || w.premiaPenetracji || w.nadwyzka || w.premiaObrazen || w.ulgaZaciecia
+      || Object.values(w.poziomStanu ?? {}).some(Boolean));
 }
+
+/** Suma pola liczbowego z zaznaczonych wierszy okna. */
+const zZaznaczonych = (wiersze, pole) => wiersze.filter(w => w.aktywne !== false).reduce((a, w) => a + n(w[pole]), 0);
+
+/**
+ * Próg Zacięcia broni palnej po atutach z zaznaczonych wierszy okna ataku (`bron: zaciecie`, Rusznikarz: o 1 niższy).
+ * 0 = broń się nie zacina.
+ */
+export const progZacieciaPoAtutach = (prog, wiersze = []) => n(prog) > 0 ? Math.max(0, n(prog) - zZaznaczonych(wiersze, "ulgaZaciecia")) : 0;
+
+/**
+ * Wiersze okna z atutów, które ułatwiają test (rodzaj `trudnosc`): `ulgaTrudnosci` przy celu `test` albo umiejętności,
+ * `ulgaOkrzyku` przy celu `okrzyk` (mniej sukcesów na wzmocnienie). Pula kości się nie zmienia.
+ * @param {object[]} efekty
+ * @param {string[]} cele  np. ["test", "medycyna"] albo ["okrzyk"]
+ */
+export function wierszeTrudnosciZAtutow(efekty, cele) {
+  return efekty.filter(e => e.rodzaj === "trudnosc" && n(e.wartosc) && cele.includes(e.cel))
+    .map(e => ({ etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true,
+      [e.cel === "okrzyk" ? "ulgaOkrzyku" : "ulgaTrudnosci"]: n(e.wartosc) }));
+}
+
+/** Trudność testu po zaznaczonych atutach: niższa o ich sumę, ale najmniej 1 (test bez Trudności zostaje bez niej). */
+export const trudnoscPoAtutach = (trudnosc, wiersze = []) => n(trudnosc) > 0 ? Math.max(1, n(trudnosc) - zZaznaczonych(wiersze, "ulgaTrudnosci")) : n(trudnosc);
+
+/** Sukcesy na jedno wzmocnienie okrzyku po zaznaczonych atutach: mniej o ich sumę, najmniej 1 (0 = okrzyk bez wzmocnień). */
+export const wymaganePoAtutach = (wymagane, wiersze = []) => n(wymagane) > 0 ? Math.max(1, n(wymagane) - zZaznaczonych(wiersze, "ulgaOkrzyku")) : 0;
 
 /**
  * Premia broni Szermierczej z atutu: atrybut zamiast zwykłej premii (`zamiana: szermiercza`, Łabędzie Skrzydła).

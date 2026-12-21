@@ -871,3 +871,55 @@ test("premia równa atrybutowi albo poziomowi umiejętności: pula przy pasując
   assert.equal(poteznyAtakNaTure(p), true);
   assert.equal(poteznyAtakNaTure([]), false);
 });
+
+import { progZacieciaPoAtutach, wierszeTrudnosciZAtutow, trudnoscPoAtutach, wymaganePoAtutach } from "../module/rules/atuty.mjs";
+import { obrazeniaStanuPoAtutach } from "../module/rules/obrazenia.mjs";
+import { wydajHeroizm } from "../module/rules/heroizm.mjs";
+
+test("próg Zacięcia z atutów: wiersz tylko przy broni, która się zacina, niższy próg po zaznaczeniu", () => {
+  const e = efektyAtutow([atut("Rusznikarz", [efekt("bron", "zaciecie")]), atut("Dosypywanie", [efekt("bron", "zaciecie", { zawsze: false })])]);
+  assert.equal(broniZAtutow(e, { wrecz: false }).length, 0);
+  const w = broniZAtutow(e, { wrecz: false, zaciecie: 3 });
+  assert.deepEqual(w.map(x => [x.ulgaZaciecia, x.aktywne]), [[1, true], [1, false]]);
+  assert.equal(progZacieciaPoAtutach(3, w), 2);
+  assert.equal(progZacieciaPoAtutach(3, w.map(x => ({ ...x, aktywne: true }))), 1);
+  assert.equal(progZacieciaPoAtutach(1, w.map(x => ({ ...x, aktywne: true }))), 0);
+  assert.equal(progZacieciaPoAtutach(0, w), 0);
+});
+
+test("łatwiejszy test i okrzyk z atutów: Trudność i sukcesy na wzmocnienie najmniej 1", () => {
+  const e = efektyAtutow([atut("Cyrulik", [efekt("trudnosc", "medycyna", { zawsze: false })]), atut("Spokój", [efekt("trudnosc", "test")]),
+    atut("Silny Krzyk", [efekt("trudnosc", "okrzyk")]), atut("Czwarta Nuta", [efekt("trudnosc", "okrzyk", { wartosc: 2, zawsze: false })])]);
+  const test = wierszeTrudnosciZAtutow(e, ["test", "medycyna"]);
+  assert.deepEqual(test.map(w => [w.etykieta, w.ulgaTrudnosci, w.aktywne]), [["Cyrulik", 1, false], ["Spokój", 1, true]]);
+  assert.equal(wierszeTrudnosciZAtutow(e, ["test", "sterowanie"]).length, 1);
+  assert.equal(trudnoscPoAtutach(3, test), 2);
+  assert.equal(trudnoscPoAtutach(2, test.map(w => ({ ...w, aktywne: true }))), 1);
+  assert.equal(trudnoscPoAtutach(0, test), 0);
+  const okrzyk = wierszeTrudnosciZAtutow(e, ["okrzyk"]);
+  assert.deepEqual(okrzyk.map(w => [w.ulgaOkrzyku, w.aktywne]), [[1, true], [2, false]]);
+  assert.equal(wymaganePoAtutach(3, okrzyk), 2);
+  assert.equal(wymaganePoAtutach(3, okrzyk.map(w => ({ ...w, aktywne: true }))), 1);
+  assert.equal(wymaganePoAtutach(0, okrzyk), 0);
+});
+
+test("większe obrażenia z Krwawienia i trucizn z atutów", () => {
+  const ochrona = ochronaZAtutow(efektyAtutow([atut("Utrata Nerki", [efekt("ochrona", "krwawienie", { wartosc: -1 })]),
+    atut("Pęknięta Śledziona", [efekt("ochrona", "zatrucie", { wartosc: -1 })])]));
+  assert.deepEqual(ochrona, { krwawienie: -1, zatrucie: -1 });
+  assert.equal(obrazeniaStanuPoAtutach(3, ochrona, "krwawienie"), 4);
+  assert.equal(obrazeniaStanuPoAtutach(0, ochrona, "krwawienie"), 0);
+  assert.equal(obrazeniaStanuPoAtutach(2, { podpalenie: 3 }, "podpalenie"), 0);
+  assert.equal(obrazeniaStanuPoAtutach(2, ochrona, "podpalenie"), 2);
+  assert.equal(policzObrazenia({ typ: "zatrucie", bazowe: 2, ochrona }).wynik, 3);
+});
+
+test("Kość Heroizmu poza limitem: osobny licznik na sesję, wydawany jako pierwszy", () => {
+  const e = efektyAtutow([atut("Szczęściarz", [efekt("statystyka", "heroizmSesji")])]);
+  const s = policzPochodne(postac({ wola: 2 }), { atuty: e });
+  assert.equal(s.heroizm.sesjiMax, 1);
+  assert.equal(policzPochodne(postac({ wola: 2 }), { atuty: [] }).heroizm.sesjiMax, 0);
+  assert.deepEqual(wydajHeroizm({ wartosc: 2, sesji: 1 }), { pole: "system.heroizm.sesji", wartosc: 0 });
+  assert.deepEqual(wydajHeroizm({ wartosc: 2, sesji: 0 }), { pole: "system.heroizm.wartosc", wartosc: 1 });
+  assert.equal(wydajHeroizm({ wartosc: 0, sesji: 0 }), null);
+});

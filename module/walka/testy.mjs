@@ -4,7 +4,8 @@ import { zrodlaTestu, zrodlaZeStanow, zakresyTestu } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
 import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
-import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, puleIPoziomy, wierszeHartuZAtutow, karaHartu, zamianyUmiejetnosciZAtutow } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, puleIPoziomy, wierszeHartuZAtutow, karaHartu, zamianyUmiejetnosciZAtutow,
+  wierszeTrudnosciZAtutow, trudnoscPoAtutach } from "../rules/atuty.mjs";
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
@@ -108,10 +109,14 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   // Atuty obniżające Hart przeciwnika (Przekonujący…): tylko gdy jest z kim się spierać.
   if (cele.length) wiersze = [...wiersze, ...wierszeHartuZAtutow(aktor.system.atuty ?? [], umiejetnosc ?? dodatki.test?.umiejetnosc ?? null)
     .map(w => ({ ...w, opis: game.i18n.format("EL.Spor.hartOpis", { ile: w.hartPrzeciwnika }) }))];
+  // Atuty ułatwiające test (Cyrulik: Medycyna o 1 łatwiejsza): tylko w teście z karty (umiejętność, atrybut, statystyka).
+  if (trudnosc && dodatki.test) wiersze = [...wiersze, ...wierszeTrudnosciZAtutow(aktor.system.atuty ?? [], ["test", dodatki.test.umiejetnosc].filter(Boolean))
+    .map(w => ({ ...w, opis: game.i18n.format("EL.Test.ulgaTrudnosci", { ile: w.ulgaTrudnosci }) }))];
   const opcjeSporu = cele.length ? { cele: cele.map(c => c.nazwa).join(", "), opcje: opcjeTestow(), domyslny: spor } : null;
   const wybor = szybki ? bezOkna(wiersze, domyslnaTrudnosc, wzmocnienia)
     : await oknoTestu({ tytul, wiersze, trudnosc, domyslnaTrudnosc, wzmocnienia, uwaga, wsparcie: rodzaj !== "obrona", spor: opcjeSporu });
   if (!wybor) return null;
+  wybor.trudnosc = trudnoscPoAtutach(wybor.trudnosc, wybor.wiersze);
   // Warunki zaznaczone w oknie (obrona warunkowa, właściwości ataku, bonusy, atuty „nie zawsze”): na kartę czatu.
   const warunki = wybor.wiersze.filter((w, i) => w.aktywne && wiersze[i]?.aktywne === false && !w.bezWarunku).map(w => w.nazwa);
   if (wybor.spor) {

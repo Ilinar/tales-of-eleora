@@ -18,14 +18,19 @@ const opcje = (obj, f = v => v) => Object.fromEntries(Object.entries(obj).map(([
 
 const opcjeStanow = klucze => Object.fromEntries(klucze.map(k => [k, game.i18n.localize(`EL.Stan.${k}.nazwa`)]));
 
-/** Etykieta celu efektu atutu: stan (rodzaj „stan”), cel Celowania (rodzaj „celowanie”), atrybut, umiejętność albo EL.Atut.cel.<klucz>. */
+/**
+ * Etykieta celu efektu atutu: stan (rodzaj „stan”), cel Celowania (rodzaj „celowanie”), typ obrażeń (rodzaj „ochrona”),
+ * atrybut, umiejętność albo EL.Atut.cel.<klucz>.
+ */
 export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" ? `EL.Stan.${cel}.nazwa`
   : rodzaj === "celowanie" ? `EL.Atut.celCelowania.${cel}`
+  : rodzaj === "ochrona" ? `EL.Obrazenia.${cel}`
+  : rodzaj === "trudnosc" && cel === "okrzyk" ? "EL.Atut.cel.okrzykWzmocnienie"
   : cel === "nowaUmiejetnosc" ? "EL.Atut.cel.nowaUmiejetnosc"
   : ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
 
 /** Rodzaje, które nie mają sensu w efekcie nakładanym na cel (stan po trafieniu i Celowanie działają u atakującego, koszt rozwoju na karcie). */
-const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak"];
+const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc"];
 
 /** Wiersze efektów atutu do edycji: opcje celu zależą od rodzaju, pola dodatkowe tylko tam, gdzie mają sens. */
 function efektyDoEdycji(efekty, nakladany = false) {
@@ -64,7 +69,7 @@ function efektyDoEdycji(efekty, nakladany = false) {
       maMnoznik: e.rodzaj === "kosztRozwoju" && e.cel !== "nowaUmiejetnosc",
       // Premia zależna od liczby: co się liczy i za ile sztuk jest jedna premia (gracz wpisuje liczbę w oknie rzutu).
       maZaKazde: maZaKazde(e),
-      maZawsze: ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci", "statystyka", "ochrona", "limit"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && !bezLiczby),
+      maZawsze: ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci", "statystyka", "ochrona", "limit", "trudnosc"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && !bezLiczby),
       // Tylko efekt nakładany na cel może rosnąć z wynikiem, i tylko wtedy, gdy ma liczbę.
       maRosnie: nakladany && !bezLiczby
     };

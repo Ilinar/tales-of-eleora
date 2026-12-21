@@ -109,6 +109,8 @@ export function policzPochodne(s, p = {}) {
 
   // Heroizm: maksymalnie tyle Kości, ile wynosi Wola.
   s.heroizm.max = pule.wola + za("heroizm");
+  // Kości na sesję poza limitem z Woli (Szczęściarz): ile dostaje postać na początku sesji.
+  s.heroizm.sesjiMax = Math.max(0, za("heroizmSesji"));
 
   // Limity ekonomii akcji na turę (atuty mogą je podnieść).
   const limity = premieLimitow(p.atuty ?? []);

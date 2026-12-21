@@ -9,6 +9,7 @@ import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany } from "../rules/obrazenia.mjs";
 import { cechyBroni } from "../rules/bron.mjs";
+import { wydajHeroizm } from "../rules/heroizm.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 
 const SZABLON = `systems/${SYSTEM_ID}/templates/czat/karta.hbs`;
@@ -307,9 +308,11 @@ export async function uzyjHeroizmu(message) {
   const karta = kartaZWiadomosci(message);
   const aktor = await fromUuid(karta?.aktor);
   if (!aktor?.isOwner) return;
-  if (aktor.system.heroizm.wartosc <= 0) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakHeroizmu"));
+  // Najpierw kość na sesję poza limitem (Szczęściarz), potem zwykła.
+  const wydatek = wydajHeroizm(aktor.system.heroizm);
+  if (!wydatek) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakHeroizmu"));
   const sukcesy = aktor.system.atrybuty.wola.pula;
-  await aktor.update({ "system.heroizm.wartosc": aktor.system.heroizm.wartosc - 1 });
+  await aktor.update({ [wydatek.pole]: wydatek.wartosc });
   await zmienKarte(message, { typ: "heroizm", sukcesy });
   // Heroizm na karcie obrony podnosi też obronę na karcie ataku.
   if (karta.odpowiedz) {

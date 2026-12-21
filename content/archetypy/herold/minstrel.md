@@ -2,6 +2,13 @@
 typ: typ
 nazwa: Minstrel
 archetyp: Herold
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 10 – Czwarta Nuta: czwarty okrzyk w turze wymaga 1 sukcesu na wzmocnienie (zaznaczany w oknie okrzyku).
+  - trudnosc: okrzyk
+    wartosc: 2
+    zawsze: false
+    odPoziomu: 10
 ---
 ## Poziom 1 – Prawdziwy Muzyk
 
