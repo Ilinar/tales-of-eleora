@@ -8,7 +8,8 @@ import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
-  wierszeObronyZCelowania, puleAtrybutow, zamianyObrony } from "../rules/atuty.mjs";
+  wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
+  poteznyAtakNaTure } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -101,8 +102,10 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false } = {}) {
   // jeśli postać ma ich więcej niż 1 (zakładka „Ustawienia”).
   if (p.precyzja) w.push({ etykieta: "EL.Walka.precyzja", wartosc: p.precyzja * kosciPrecyzji(mody.precyzja).ponadLimit, premiaPenetracji: p.precyzja,
     opis: game.i18n.format("EL.Walka.opisPrzebicia", { ile: p.precyzja }) });
-  if (s.walka.poteznyAtak) w.push({ etykieta: "EL.Walka.poteznyAtak", wartosc: 0, premiaObrazen: s.walka.poteznyAtak,
-    opis: game.i18n.format("EL.Walka.opisObrazen", { ile: s.walka.poteznyAtak }) });
+  // Potężny Atak: połowa Siły zapisana przy reakcji; atut może dać całą Siłę (Specjalizacja w Broni: Dwuręczna).
+  const potezny = premiaPoteznegoAtaku(s.atuty ?? [], { zapisana: s.walka.poteznyAtak, sila: s.atrybuty.sila?.pula ?? 0, rodzaje: bron.rodzaje });
+  if (potezny.premia) w.push({ etykieta: "EL.Walka.poteznyAtak", wartosc: 0, premiaObrazen: potezny.premia,
+    opis: [game.i18n.format("EL.Walka.opisObrazen", { ile: potezny.premia }), potezny.zrodlo].filter(Boolean).join(", ") });
   if (item?.system.modStaly) w.push({ etykieta: "EL.Bron.modStaly", wartosc: item.system.modStaly });
   w.push(...wierszeStanow(aktor, ["wszystkie", "atak"]));
 
@@ -141,7 +144,12 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false } = {}) {
     ...drugaBron
   );
   if (item?.system.improwizowana) w.push({ etykieta: "EL.Walka.improwizowana", wartosc: mody.improwizowana });
-  if (r.includes("szermiercza")) w.push({ etykieta: "EL.Rodzaj.szermiercza", wartosc: mody.szermiercza, opis: L("EL.Walka.szermierczaOpis") });
+  if (r.includes("szermiercza")) {
+    // Atut może zastąpić premię Szermierczej atrybutem (Łabędzie Skrzydła: Intuicja).
+    const z = premiaSzermierczej(s.atuty ?? [], puleAtrybutow(s));
+    w.push(z ? { etykieta: "EL.Rodzaj.szermiercza", wartosc: z.wartosc, opis: `${L(ATRYBUTY[z.atrybut].etykieta)} (${z.zrodlo})` }
+      : { etykieta: "EL.Rodzaj.szermiercza", wartosc: mody.szermiercza, opis: L("EL.Walka.szermierczaOpis") });
+  }
   if (r.includes("kawaleryjska")) w.push({ etykieta: "EL.Walka.pieszo", wartosc: mody.kawaleryjska });
   if (r.includes("drzewcowa")) w.push({ etykieta: "EL.Walka.sasiedniePole", wartosc: mody.drzewcowa, aktywne: false });
   if (r.includes("poltorareczna")) w.push({ etykieta: "EL.Walka.oburacz", wartosc: 0, aktywne: false, premiaBroni: mody.poltorareczna, opis: game.i18n.format("EL.Walka.oburaczOpis", { ile: zeZnakiem(mody.poltorareczna) }) });
@@ -151,16 +159,17 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false } = {}) {
   // Pięściarz) i umiejętności (Taniec Ostrzy), zmiana typu obrażeń (np. Tatuaż Skorpiona) i działanie broni (przebicie, stany, +obrażenia).
   const atuty = s.atuty ?? [];
   const pule = puleAtrybutow(s);
-  w.push(...wierszePuliZAtutow(atuty, ["atak", atrybut, um].filter(Boolean), pule));
+  const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
+  const atak = { bezBroni, wrecz, okazyjny, celowanie: p.celowanie };
+  // Kości z atutów tylko przy pasującym ataku i broni; `naPoziom` może wskazać poziom umiejętności (Specjalizacja: Uniwersalna).
+  w.push(...wierszePuliZAtutow(atuty, ["atak", atrybut, um].filter(Boolean), puleIPoziomy(s), { ...atak, rodzaje: r }));
   if (um) {
     w.push(...wierszeZamianyAtrybutu(atuty, { umiejetnosc: um, atrybut, pule }));
     // Inna umiejętność zamiast zwykłej (Taniec Ostrzy, Szkoła Dębu): tylko przy pasującej umiejętności i broni.
     if (!bron.bestia) w.push(...wierszeZamianyUmiejetnosci(aktor, { umiejetnosc: um, atrybut, bron }));
   }
-  const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
-  const atak = { bezBroni, wrecz, okazyjny, celowanie: p.celowanie };
   w.push(...zmianyObrazen(atuty, atak).map(x => ({ ...x, opis: `→ ${L(`EL.Obrazenia.${x.typ}`)}` })));
-  w.push(...wierszeBroniZAtutow(atuty, atak).map(x => ({ ...x, opis: opisDzialania(x) })));
+  w.push(...wierszeBroniZAtutow(atuty, atak, pule).map(x => ({ ...x, opis: opisDzialania(x) })));
   // Stany po trafieniu z atutów: tylko przy pasującym ataku i rodzaju broni.
   w.push(...wierszeStanowZAtutow(atuty, { ...atak, rodzaje: r }).map(x => ({ ...x, opis: opisDzialania(x) })));
   // Celowanie z atutów: kości przy ataku na Oznaczony cel, obrażenia i przebicie za zużyte poziomy Celowania.
@@ -246,7 +255,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const cele0 = aktor.system.walka.cele ?? [];
   const celePo = poAtaku(cele0, cele[0] ?? { token: "", aktor: "" });
   if (celePo !== cele0) zmiany["system.walka.cele"] = celePo;
-  if (aktor.system.walka.poteznyAtak) zmiany["system.walka.poteznyAtak"] = 0;
+  // Potężny Atak działa na jeden atak, a z Niegasnącą Potęgą do końca tury (zeruje go nowaTura).
+  if (aktor.system.walka.poteznyAtak && !poteznyAtakNaTure(aktor.system.atuty ?? [])) zmiany["system.walka.poteznyAtak"] = 0;
   await aktor.update(zmiany);
   // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach.
   const zmianyBroni = {};
@@ -303,7 +313,9 @@ function wierszeObrony(aktor, reakcja, atakujacy = null) {
   if (s.modyfikatory.psychiczny) w.push({ etykieta: "EL.Mod.psychiczny", wartosc: s.modyfikatory.psychiczny });
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   w.push(...wierszeStanow(aktor, ["wszystkie", "obrona"]));
-  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["obrona"], puleAtrybutow(s)));
+  // Kości z atutów do każdej obrony albo tylko do tej reakcji; `rodzajBroni`: gdy postać ma założoną taką broń.
+  const rodzaje = aktor.items.filter(i => i.type === "bron" && i.system.zalozona).flatMap(i => i.system.rodzaje ?? []);
+  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["obrona", reakcja], puleIPoziomy(s), { rodzaje }));
   // Inny atrybut albo osobny test zamiast zwykłej premii Uniku lub Parowania (Zastawa, Wyślizg), do zaznaczenia.
   w.push(...zamianyObrony(s.atuty ?? [], { reakcja, pule: puleAtrybutow(s), atrybutUniku: s.unik?.atrybutRzutu ?? s.unik?.atrybut, parowanie: s.parowanie?.wartosc })
     .map(x => ({ ...x, opis: opisZamianyObrony(x), ...(x.liczba ? { liczba: { ...x.liczba,

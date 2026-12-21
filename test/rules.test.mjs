@@ -800,3 +800,44 @@ test("wiersze, które się wykluczają: zaznaczony zostaje tylko pierwszy", () =
     { etykieta: "c", aktywne: true, wyklucza: "zamiana" }, { etykieta: "d" }, { etykieta: "e", wyklucza: "inna" }];
   assert.deepEqual(jedenZGrupy(w).map(x => x.aktywne), [false, undefined, false, undefined, undefined]);
 });
+
+import { puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku, poteznyAtakNaTure, wierszeBroniZAtutow as broniZAtutow } from "../module/rules/atuty.mjs";
+
+test("premia równa atrybutowi albo poziomowi umiejętności: pula przy pasującym ataku i broni, przebicie, Szermiercza, Potężny Atak", () => {
+  const pule = puleIPoziomy({ atrybuty: { intuicja: { pula: 3 }, intelekt: { pula: 2 }, sila: { pula: 5 } },
+    umiejetnosci: { bronCiezka: { poziom: 2, bonus: 1 }, bronLekka: { poziom: 1 } } });
+  assert.equal(pule.bronCiezka, 2);
+  assert.equal(pule.intuicja, 3);
+  const e = efektyAtutow([
+    atut("Orle Oko", [efekt("pula", "atak", { naPoziom: "intuicja", atak: "celowanie", prog: 3 })]),
+    atut("Specjalizacja w Broni: Uniwersalna", [efekt("pula", "bronLekka", { naPoziom: "bronCiezka", rodzajBroni: "uniwersalna" })]),
+    atut("Zaplanowana Reakcja", [efekt("pula", "parowanie", { naPoziom: "intelekt", rodzajBroni: "szermiercza", zawsze: false })])]);
+  const nazwy = (cele, atak) => wierszePuliZAtutow(e, cele, pule, atak).map(w => [w.etykieta, w.wartosc]);
+  // Orle Oko: tylko od 3 poziomów Celowania.
+  assert.deepEqual(nazwy(["atak"], { celowanie: 3, rodzaje: [] }), [["Orle Oko", 3]]);
+  assert.deepEqual(nazwy(["atak"], { celowanie: 2, rodzaje: [] }), []);
+  assert.deepEqual(nazwy(["atak"], null), []);
+  // Uniwersalna: poziom Broni Ciężkiej przy ataku Bronią Lekką bronią Uniwersalną; bez broni i w teście nic.
+  assert.deepEqual(nazwy(["atak", "bronLekka"], { rodzaje: ["uniwersalna"] }), [["Specjalizacja w Broni: Uniwersalna", 2]]);
+  assert.deepEqual(nazwy(["atak", "bronLekka"], { rodzaje: [] }), []);
+  assert.deepEqual(nazwy(["test", "bronLekka"]), []);
+  // Parowanie z założoną bronią Szermierczą (w obronie same rodzaje broni).
+  assert.deepEqual(nazwy(["obrona", "parowanie"], { rodzaje: ["szermiercza"] }), [["Zaplanowana Reakcja", 2]]);
+  assert.deepEqual(nazwy(["obrona", "unik"], { rodzaje: ["szermiercza"] }), []);
+  // Przebicie równe Intelektowi (Czapla); 0 punktów = brak wiersza.
+  const c = efektyAtutow([atut("Czapla", [efekt("bron", "penetracja", { naPoziom: "intelekt", zawsze: false })])]);
+  assert.deepEqual(broniZAtutow(c, {}, pule).map(w => [w.premiaPenetracji, w.aktywne]), [[2, false]]);
+  assert.deepEqual(broniZAtutow(c, {}, { intelekt: 0 }), []);
+  // Łabędzie Skrzydła: Intuicja zamiast premii Szermierczej.
+  assert.deepEqual(premiaSzermierczej(efektyAtutow([atut("Łabędzie Skrzydła", [efekt("zamiana", "szermiercza", { atrybut: "intuicja" })])]), pule),
+    { wartosc: 3, atrybut: "intuicja", zrodlo: "Łabędzie Skrzydła" });
+  assert.equal(premiaSzermierczej([], pule), null);
+  // Potężny Atak: cała Siła bronią dwuręczną, na całą turę z Niegasnącą Potęgą.
+  const p = efektyAtutow([atut("Dwuręczna", [efekt("poteznyAtak", "pelnaSila", { rodzajBroni: "dwureczna" })]),
+    atut("Niegasnąca Potęga", [efekt("poteznyAtak", "naTure")])]);
+  assert.deepEqual(premiaPoteznegoAtaku(p, { zapisana: 3, sila: 5, rodzaje: ["dwureczna"] }), { premia: 5, zrodlo: "Dwuręczna" });
+  assert.deepEqual(premiaPoteznegoAtaku(p, { zapisana: 3, sila: 5, rodzaje: [] }), { premia: 3, zrodlo: "" });
+  assert.deepEqual(premiaPoteznegoAtaku(p, { zapisana: 0, sila: 5, rodzaje: ["dwureczna"] }), { premia: 0, zrodlo: "" });
+  assert.equal(poteznyAtakNaTure(p), true);
+  assert.equal(poteznyAtakNaTure([]), false);
+});

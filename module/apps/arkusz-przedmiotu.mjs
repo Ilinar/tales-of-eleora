@@ -1,7 +1,7 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
@@ -25,7 +25,7 @@ export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" ? `EL.Stan.$
   : ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
 
 /** Rodzaje, które nie mają sensu w efekcie nakładanym na cel (stan po trafieniu i Celowanie działają u atakującego, koszt rozwoju na karcie). */
-const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika"];
+const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak"];
 
 /** Wiersze efektów atutu do edycji: opcje celu zależą od rodzaju, pola dodatkowe tylko tam, gdzie mają sens. */
 function efektyDoEdycji(efekty, nakladany = false) {
@@ -43,7 +43,12 @@ function efektyDoEdycji(efekty, nakladany = false) {
       darmowe: e.rodzaj === "darmowe",
       maOpis: e.rodzaj === "reakcja" || e.rodzaj === "darmowe",
       maWartosc: !bezLiczby,
-      maNaPoziom: e.rodzaj === "statystyka" || e.rodzaj === "pula",
+      maNaPoziom: e.rodzaj === "statystyka" || e.rodzaj === "pula" || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel)),
+      // Przy kościach do puli „× poziom” może wskazać też umiejętność (Specjalizacja w Broni: Uniwersalna).
+      opcjeNaPoziom: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta), ...(e.rodzaj === "pula" ? opcje(UMIEJETNOSCI, v => v.etykieta) : {}) },
+      // Kości do puli i pełna Siła Potężnego Ataku tylko przy broni tego rodzaju; próg Celowania przy „zużywa Celowanie”.
+      maRodzajBroni: e.rodzaj === "pula" || (e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila"),
+      maProgCelowania: e.rodzaj === "pula" && e.atak === "celowanie",
       maTyp: e.rodzaj === "obrazenia" || e.rodzaj === "stan",
       // Przy stanie pusty typ znaczy „obrażenia każdego typu”, przy zmianie typu obrażeń: „brak”.
       opcjeTypu: { "": game.i18n.localize(e.rodzaj === "stan" ? "EL.Atut.typKazdy" : "EL.Brak"), ...opcje(TYPY_OBRAZEN) },
@@ -54,7 +59,7 @@ function efektyDoEdycji(efekty, nakladany = false) {
       zamianaUmiejetnosci: e.rodzaj === "zamianaUmiejetnosci",
       // Unik i Parowanie innym atrybutem albo sukcesami osobnego testu (pole umiejętności).
       maTestObrony: e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel),
-      maAtak: e.rodzaj === "bron" || e.rodzaj === "stan",
+      maAtak: ["bron", "stan", "pula"].includes(e.rodzaj),
       // Koszt rozwoju atrybutu: mnożnik „× nowy poziom” zamiast zwykłego (0 = zwykły).
       maMnoznik: e.rodzaj === "kosztRozwoju" && e.cel !== "nowaUmiejetnosc",
       // Premia zależna od liczby: co się liczy i za ile sztuk jest jedna premia (gracz wpisuje liczbę w oknie rzutu).
@@ -248,13 +253,14 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       // Pole „za każde” jest ukryte tam, gdzie nie działa, więc nie może zostać wypełnione.
       if (!maZaKazde(e)) e.zaKazde = "";
       // Pola stanu po trafieniu są ukryte przy innych rodzajach.
-      if (e.rodzaj !== "stan") Object.assign(e, { prog: 0, coIlePrzebic: 0 });
-      if (!["stan", "zamianaUmiejetnosci"].includes(e.rodzaj)) e.rodzajBroni = "";
+      if (e.rodzaj !== "stan") e.coIlePrzebic = 0;
+      if (e.rodzaj !== "stan" && !(e.rodzaj === "pula" && e.atak === "celowanie")) e.prog = 0;
+      if (!["stan", "zamianaUmiejetnosci", "pula"].includes(e.rodzaj) && !(e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila")) e.rodzajBroni = "";
       if (e.rodzaj !== "zamianaUmiejetnosci") e.nazwaBroni = "";
       if (e.rodzaj !== "zamianaUmiejetnosci" && !(e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel))) e.umiejetnosc = "";
       if (e.rodzaj !== "kosztRozwoju" || e.cel === "nowaUmiejetnosc") e.mnoznik = 0;
       if (!["obrazenia", "stan"].includes(e.rodzaj)) e.typ = "";
-      if (!["bron", "stan"].includes(e.rodzaj)) e.atak = "";
+      if (!["bron", "stan", "pula"].includes(e.rodzaj)) e.atak = "";
     }
     return dane;
   }

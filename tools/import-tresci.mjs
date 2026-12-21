@@ -9,7 +9,7 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR } from "../module/config.mjs";
+import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_BRONI } from "../module/config.mjs";
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
 import { maCzasowy, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
@@ -67,13 +67,18 @@ function efektDoPliku(e) {
   }
   else if (!BEZ_LICZBY.includes(rodzaj) && !(rodzaj === "celowanie" && e.cel === "precyzja")) w.wartosc = e.wartosc;
   if (rodzaj === "darmowe" && e.nazwa) w.nazwa = e.nazwa;
-  if (["statystyka", "pula"].includes(rodzaj) && e.naPoziom) w.naPoziom = e.naPoziom;
+  if ((["statystyka", "pula"].includes(rodzaj) || (rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel))) && e.naPoziom) w.naPoziom = e.naPoziom;
   if (rodzaj === "obrazenia") w.typ = e.typ;
   if (rodzaj === "zamiana") {
     if (e.atrybut || !e.umiejetnosc) w.atrybut = e.atrybut;
     else w.umiejetnosc = e.umiejetnosc;
   }
-  if (["bron", "stan"].includes(rodzaj) && e.atak) w.atak = e.atak;
+  if (["bron", "stan", "pula"].includes(rodzaj) && e.atak) w.atak = e.atak;
+  if (rodzaj === "pula") {
+    if (e.atak === "celowanie" && e.prog > 0) w.prog = e.prog;
+    if (e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
+  }
+  if (rodzaj === "poteznyAtak" && e.cel === "pelnaSila" && e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
   if (rodzaj === "stan") {
     if (e.typ) w.typ = e.typ;
     if (e.prog > 0) w.prog = e.prog;

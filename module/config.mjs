@@ -292,8 +292,10 @@ export const DARMOWE_DZIALANIA = {
  * logika jest w rules/atuty.mjs. `cele` to dozwolone wartości pola `cel` (reakcja: cel = nazwa reakcji).
  */
 export const EFEKTY_ATUTOW = {
-  // Kości do puli: atak, obrona, każdy test, okrzyki albo test atrybutu lub umiejętności.
-  pula:       { cele: ["atak", "obrona", "test", "okrzyk", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
+  // Kości do puli: atak, obrona (każda albo tylko Unik lub Parowanie), każdy test, okrzyki albo test atrybutu lub
+  // umiejętności. `naPoziom`: wartość razy pula atrybutu albo poziom umiejętności; `atak`, `rodzajBroni`: tylko przy takim
+  // ataku i broni (w obronie: założonej), `prog` przy `atak: celowanie`: od ilu poziomów Celowania (Orle Oko).
+  pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
     "splendor", "inicjatywa"] },
   // Limit na turę (Akcje, Reakcje) i limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3).
@@ -307,7 +309,8 @@ export const EFEKTY_ATUTOW = {
   // Test umiejętności (cel) innym atrybutem (pole `atrybut`), np. Zręczny Pięściarz: Walka Wręcz Zręcznością.
   // Cele `unik` i `parowanie` (rules/atuty.mjs → zamianyObrony): inny atrybut zamiast atrybutu Uniku albo premii
   // Parowania (Wykalkulowany Unik, Zastawa) albo sukcesy osobnego testu umiejętności z pola `umiejetnosc` (Wyślizg).
-  zamiana:    { cele: [...Object.keys(UMIEJETNOSCI), "unik", "parowanie"] },
+  // Cel `szermiercza`: atrybut zamiast premii broni Szermierczej (Łabędzie Skrzydła).
+  zamiana:    { cele: [...Object.keys(UMIEJETNOSCI), "unik", "parowanie", "szermiercza"] },
   // Darmowe działanie (cel z DARMOWE_DZIALANIA): pozycja na liście akcji, która nie zużywa Akcji ani Reakcji.
   // Pola `nazwa` (nazwa pozycji, domyślnie nazwa atutu) i `opis` (kiedy wolno), np. Bum, Kwiat, Odebranie.
   darmowe:    { cele: Object.keys(DARMOWE_DZIALANIA) },
@@ -329,7 +332,10 @@ export const EFEKTY_ATUTOW = {
   // Inna umiejętność zamiast zwykłej (rules/atuty.mjs → zamianyUmiejetnosciZAtutow): cel to zwykła umiejętność albo
   // `atak` (każdy atak bronią), pole `umiejetnosc` to ta, którą wolno testować zamiast niej (Taniec Ostrzy: bronLekka →
   // wystepy). Zawężenie do broni: `rodzajBroni` (Alchemiczny Strzelec: palna), `nazwaBroni` (Szkoła Dębu: Szabla).
-  zamianaUmiejetnosci: { cele: ["atak", ...Object.keys(UMIEJETNOSCI)] }
+  zamianaUmiejetnosci: { cele: ["atak", ...Object.keys(UMIEJETNOSCI)] },
+  // Potężny Atak (rules/atuty.mjs → poteznyAtakZAtutow): `pelnaSila`: premia równa Sile zamiast połowy (z `rodzajBroni`:
+  // tylko taką bronią, Specjalizacja: Dwuręczna); `naTure`: premia działa na wszystkie ataki do końca tury.
+  poteznyAtak: { cele: ["pelnaSila", "naTure"] }
 };
 
 /** Cele efektu „bron”, które mogą rosnąć z liczbą (pole `zaKazde`); poziomy stanu nie. */

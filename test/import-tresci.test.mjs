@@ -321,7 +321,7 @@ test("stan po trafieniu wraca z Foundry bez zmian; złe pola dają błąd po pol
   assert.throws(() => plik({ stan: "krwawienie", prog: -1 }), /„prog” musi być liczbą całkowitą od 0/);
   assert.throws(() => plik({ stan: "krwawienie", rodzajBroni: "miecz" }), /rodzajBroni/);
   assert.throws(() => plik({ pula: "atak", prog: 3 }), /„prog” działa tylko przy „stan”/);
-  assert.throws(() => plik({ pula: "atak", atak: "wrecz" }), /„atak” działa tylko przy „bron” i „stan”/);
+  assert.throws(() => plik({ statystyka: "pancerz", atak: "wrecz" }), /„atak” działa tylko przy „bron”, „stan” i „pula”/);
   assert.throws(() => plik({ pula: "atak", typ: "fizyczne" }), /„typ” działa tylko przy „obrazenia” i „stan”/);
 });
 
@@ -390,7 +390,7 @@ test("inna umiejętność zamiast zwykłej wraca z Foundry bez zmian; błędy w 
   assert.throws(() => plik({ zamianaUmiejetnosci: "atak", umiejetnosc: "alchemia" }), /podaj „rodzajBroni” albo „nazwaBroni”/);
   assert.throws(() => plik({ zamianaUmiejetnosci: "blef", umiejetnosc: "wystepy", wartosc: 2 }), /nie ma liczby/);
   assert.throws(() => plik({ pula: "atak", umiejetnosc: "blef" }), /„umiejetnosc” działa tylko przy „zamianaUmiejetnosci”/);
-  assert.throws(() => plik({ pula: "atak", rodzajBroni: "palna" }), /„rodzajBroni” działa tylko przy „stan” i „zamianaUmiejetnosci”/);
+  assert.throws(() => plik({ statystyka: "pancerz", rodzajBroni: "palna" }), /„rodzajBroni” działa tylko przy „stan”, „pula”/);
 });
 
 test("inny atrybut albo osobny test w Obronie wraca z Foundry bez zmian; błędy w pliku", t => {
@@ -406,4 +406,29 @@ test("inny atrybut albo osobny test w Obronie wraca z Foundry bez zmian; błędy
   assert.throws(() => plik({ zamiana: "unik" }), /„atrybut” .* albo „umiejetnosc”/);
   assert.throws(() => plik({ zamiana: "unik", atrybut: "sila", umiejetnosc: "akrobatyka" }), /jedno z nich/);
   assert.throws(() => plik({ zamiana: "blef", umiejetnosc: "wystepy" }), /„umiejetnosc” działa tylko/);
+});
+
+test("premia równa atrybutowi i Potężny Atak wracają z Foundry bez zmian; błędy w pliku", t => {
+  const dir = katalog(t);
+  const efekty = [efekt({ rodzaj: "pula", cel: "atak", naPoziom: "intuicja", atak: "celowanie", prog: 3, rodzajBroni: "" }),
+    efekt({ rodzaj: "pula", cel: "bronLekka", naPoziom: "bronCiezka", rodzajBroni: "uniwersalna", prog: 0 }),
+    efekt({ rodzaj: "bron", cel: "penetracja", naPoziom: "intelekt", zawsze: false }),
+    efekt({ rodzaj: "zamiana", cel: "szermiercza", atrybut: "intuicja" }),
+    efekt({ rodzaj: "poteznyAtak", cel: "pelnaSila", rodzajBroni: "dwureczna" }),
+    efekt({ rodzaj: "poteznyAtak", cel: "naTure", rodzajBroni: "" })];
+  const atut = { name: "Mistrz", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 30, efekty, czasowy: czasowy() } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  assert.deepEqual(czytaj(dir, "atuty/mistrz.md").system.efekty.map(e => [e.rodzaj, e.cel, e.naPoziom ?? "", e.atak ?? "", e.prog ?? 0, e.rodzajBroni ?? "", e.atrybut ?? ""]),
+    [["pula", "atak", "intuicja", "celowanie", 3, "", ""], ["pula", "bronLekka", "bronCiezka", "", 0, "uniwersalna", ""],
+      ["bron", "penetracja", "intelekt", "", 0, "", ""], ["zamiana", "szermiercza", "", "", 0, "", "intuicja"],
+      ["poteznyAtak", "pelnaSila", "", "", 0, "dwureczna", ""], ["poteznyAtak", "naTure", "", "", 0, "", ""]]);
+  const plik = e => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e] }, opis: "" });
+  assert.throws(() => plik({ statystyka: "pancerz", naPoziom: "bronCiezka" }), /naPoziom/);
+  assert.throws(() => plik({ bron: "krwawienie", naPoziom: "sila" }), /„naPoziom” działa tylko/);
+  assert.throws(() => plik({ pula: "atak", prog: 3 }), /„prog” działa tylko/);
+  assert.throws(() => plik({ poteznyAtak: "naTure", rodzajBroni: "dwureczna" }), /„rodzajBroni” działa tylko/);
+  assert.throws(() => plik({ poteznyAtak: "naTure", wartosc: 1 }), /nie ma liczby/);
+  assert.throws(() => plik({ zamiana: "szermiercza" }), /podaj „atrybut”/);
+  assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", czasowy: { tury: 1, efekty: [{ poteznyAtak: "naTure" }] } }, opis: "" }),
+    /nie działa w efekcie nakładanym/);
 });

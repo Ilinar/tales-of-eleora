@@ -28,6 +28,12 @@ export function puleAtrybutow(system) {
   return Object.fromEntries(Object.entries(system?.atrybuty ?? {}).map(([k, a]) => [k, n(a?.pula ?? n(a?.wartosc) + n(a?.mod))]));
 }
 
+/** Pule atrybutów i poziomy umiejętności (bez bonusów) w jednej mapie, dla `naPoziom` z umiejętnością. */
+export function puleIPoziomy(system) {
+  const poziomy = Object.fromEntries(Object.entries(system?.umiejetnosci ?? {}).map(([k, u]) => [k, n(u?.poziom)]));
+  return { ...poziomy, ...puleAtrybutow(system) };
+}
+
 /** Pola wiersza okna rzutu, które premia zależna od liczby mnoży (kości i działanie broni). */
 const POLA_LICZBY = ["wartosc", "premiaObrazen", "premiaPenetracji", "nadwyzka"];
 
@@ -60,11 +66,17 @@ export function policzWiersz(w, ile) {
  * atrybutu (Argument Siły: „dodaj Siłę do testów Zastraszania”).
  * @param {object[]} efekty
  * @param {string[]} cele
- * @param {Record<string, number>} [pule]  pule atrybutów (puleAtrybutow), potrzebne tylko przy `naPoziom`
+ * @param {Record<string, number>} [pule]  pule atrybutów (puleAtrybutow), a przy `naPoziom` z umiejętnością także
+ *   poziomy umiejętności (puleIPoziomy); potrzebne tylko przy `naPoziom`
+ * @param {{rodzaje?:string[], bezBroni?:boolean, wrecz?:boolean, okazyjny?:boolean, celowanie?:number}|null} [atak]
+ *   rodzaj ataku i broni; w obronie same `rodzaje` założonych broni. Efekt z `atak` albo `rodzajBroni` jest tylko
+ *   przy pasującym ataku i broni (Orle Oko: `atak: celowanie` z `prog: 3`, Zaplanowana Reakcja: broń Szermiercza).
  * Wiersze o wartości 0 (np. Siła 0 przy `naPoziom`) są pomijane. `zaKazde`: premia zależna od liczby (wierszZaLiczbe).
  */
-export function wierszePuliZAtutow(efekty, cele, pule = {}) {
+export function wierszePuliZAtutow(efekty, cele, pule = {}, atak = null) {
   return efekty.filter(e => e.rodzaj === "pula" && cele.includes(e.cel))
+    .filter(e => !e.atak || (atak && pasujeDoAtaku(e.atak, atak) && !(e.atak === "celowanie" && n(e.prog) > n(atak.celowanie))))
+    .filter(e => !e.rodzajBroni || (atak?.rodzaje ?? []).includes(e.rodzajBroni))
     .map(e => wierszZaLiczbe({ etykieta: e.zrodlo, wartosc: n(e.wartosc) * (e.naPoziom ? n(pule[e.naPoziom]) : 1), aktywne: e.zawsze !== false, atut: true }, e))
     .filter(w => w.wartosc || w.liczba);
 }
@@ -296,15 +308,43 @@ export const karaHartu = wiersze => wiersze.filter(w => w.aktywne && w.hartPrzec
  * @param {object[]} efekty
  * @param {{bezBroni?:boolean, wrecz?:boolean}} [atak]  rodzaj ataku; bez niego pomija tylko efekty z warunkiem
  */
-export function wierszeBroniZAtutow(efekty, atak = null) {
+export function wierszeBroniZAtutow(efekty, atak = null, pule = {}) {
   return efekty.filter(e => e.rodzaj === "bron" && n(e.wartosc))
     .filter(e => !e.atak || (atak && pasujeDoAtaku(e.atak, atak)))
     .map(e => {
+      // `naPoziom`: wartość razy pula atrybutu (Tatuaż Mazari: Czapla, przebicie równe Intelektowi).
+      const ile = n(e.wartosc) * (e.naPoziom ? n(pule[e.naPoziom]) : 1);
       const w = { etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true };
-      if (e.cel === "penetracja") w.premiaPenetracji = n(e.wartosc);
-      else if (e.cel === "nadwyzka") w.nadwyzka = n(e.wartosc);
-      else if (e.cel === "obrazenia") w.premiaObrazen = n(e.wartosc);
-      else w.poziomStanu = { [e.cel]: n(e.wartosc) };
+      if (e.cel === "penetracja") w.premiaPenetracji = ile;
+      else if (e.cel === "nadwyzka") w.nadwyzka = ile;
+      else if (e.cel === "obrazenia") w.premiaObrazen = ile;
+      else w.poziomStanu = { [e.cel]: ile };
       return wierszZaLiczbe(w, e);
-    });
+    })
+    .filter(w => w.liczba || w.premiaPenetracji || w.nadwyzka || w.premiaObrazen || Object.values(w.poziomStanu ?? {}).some(Boolean));
 }
+
+/**
+ * Premia broni Szermierczej z atutu: atrybut zamiast zwykłej premii (`zamiana: szermiercza`, Łabędzie Skrzydła).
+ * @returns {{wartosc:number, atrybut:string, zrodlo:string}|null}  null = zwykła premia
+ */
+export function premiaSzermierczej(efekty, pule = {}) {
+  const e = efekty.find(x => x.rodzaj === "zamiana" && x.cel === "szermiercza" && x.atrybut);
+  return e ? { wartosc: n(pule[e.atrybut]), atrybut: e.atrybut, zrodlo: e.zrodlo ?? "" } : null;
+}
+
+/**
+ * Premia do obrażeń z przygotowanego Potężnego Ataku. Zwykle połowa Siły zapisana przy reakcji; atut
+ * `poteznyAtak: pelnaSila` (z `rodzajBroni`: tylko taką bronią) daje całą Siłę (Specjalizacja w Broni: Dwuręczna).
+ * @param {object[]} efekty
+ * @param {{zapisana:number, sila:number, rodzaje?:string[]}} atak  premia zapisana przy reakcji, pula Siły, rodzaje broni
+ * @returns {{premia:number, zrodlo:string}}  `zrodlo`: atut, który podniósł premię („” = zwykła)
+ */
+export function premiaPoteznegoAtaku(efekty, { zapisana = 0, sila = 0, rodzaje = [] }) {
+  if (!n(zapisana)) return { premia: 0, zrodlo: "" };
+  const e = efekty.find(x => x.rodzaj === "poteznyAtak" && x.cel === "pelnaSila" && (!x.rodzajBroni || rodzaje.includes(x.rodzajBroni)));
+  return e && n(sila) > n(zapisana) ? { premia: n(sila), zrodlo: e.zrodlo ?? "" } : { premia: n(zapisana), zrodlo: "" };
+}
+
+/** Czy premia z Potężnego Ataku zostaje po ataku do końca tury (`poteznyAtak: naTure`, Niegasnąca Potęga). */
+export const poteznyAtakNaTure = efekty => efekty.some(e => e.rodzaj === "poteznyAtak" && e.cel === "naTure");

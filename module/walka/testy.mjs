@@ -4,7 +4,7 @@ import { zrodlaTestu, zrodlaZeStanow, zakresyTestu } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
 import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
-import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, wierszeHartuZAtutow, karaHartu, zamianyUmiejetnosciZAtutow } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, puleIPoziomy, wierszeHartuZAtutow, karaHartu, zamianyUmiejetnosciZAtutow } from "../rules/atuty.mjs";
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
@@ -43,7 +43,7 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
   // Ciemność utrudnia też wypatrywanie (zasady, „Ciemność”), gdy szukany cel jest w ciemności: do zaznaczenia.
   if (umiejetnosc === "percepcja") wiersze.push({ etykieta: "EL.Walka.ciemnosc", wartosc: s.modDomyslne.ciemnosc, aktywne: false });
   const pule = puleAtrybutow(s);
-  wiersze.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", atrybut, umiejetnosc].filter(Boolean), pule));
+  wiersze.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", atrybut, umiejetnosc].filter(Boolean), puleIPoziomy(s)));
   if (umiejetnosc) {
     wiersze.push(...wierszeZamianyAtrybutu(s.atuty ?? [], { umiejetnosc, atrybut, pule }));
     wiersze.push(...wierszeZamianyUmiejetnosci(aktor, { umiejetnosc, atrybut }));

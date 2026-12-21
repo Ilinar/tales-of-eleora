@@ -186,7 +186,7 @@ function sprawdzEfekty(lista, def = {}) {
     if (rodzaj === "darmowe" && def.plemie) {
       throw new Error(`${gdzie}: „darmowe” nie działa w plemieniu. Opisz darmowe działanie w treści ramką „> **Nazwa** (darmowa akcja)”`);
     }
-    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika"].includes(rodzaj)) {
+    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak"].includes(rodzaj)) {
       throw new Error(`${gdzie}: „${rodzaj}” nie działa w efekcie nakładanym na cel (pole „czasowy”), tylko u tego, kto ma atut`);
     }
     const cele = EFEKTY_ATUTOW[rodzaj].cele;
@@ -222,8 +222,12 @@ function sprawdzEfekty(lista, def = {}) {
       if (e.zawsze !== undefined) throw new Error(`${gdzie}: „celowanie: precyzja” działa zawsze, usuń „zawsze”`);
     }
     if (e.naPoziom !== undefined) {
-      if (rodzaj !== "statystyka" && rodzaj !== "pula") throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka” i „pula”`);
-      wynik.naPoziom = sprawdzPole(`${gdzie}: naPoziom`, wybor(ATRYBUTY), e.naPoziom);
+      // Premia równa atrybutowi (statystyka, pula, bron z liczbą), a przy „pula” także poziomowi umiejętności
+      // (Specjalizacja w Broni: Uniwersalna: poziom Broni Ciężkiej do ataku Bronią Lekką).
+      if (rodzaj !== "statystyka" && rodzaj !== "pula" && !(rodzaj === "bron" && ZA_KAZDE_BRONI.includes(wynik.cel))) {
+        throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka”, „pula” i „bron: ${ZA_KAZDE_BRONI.join("|")}”`);
+      }
+      wynik.naPoziom = sprawdzPole(`${gdzie}: naPoziom`, wybor(rodzaj === "pula" ? { ...ATRYBUTY, ...UMIEJETNOSCI } : ATRYBUTY), e.naPoziom);
     }
     if (rodzaj === "obrazenia") {
       if (e.typ === undefined) throw new Error(`${gdzie}: przy „obrazenia” podaj „typ” (${Object.keys(TYPY_OBRAZEN).join(", ")})`);
@@ -245,10 +249,23 @@ function sprawdzEfekty(lista, def = {}) {
       if (e.coIlePrzebic !== undefined) wynik.coIlePrzebic = calkowita("coIlePrzebic", 0);
       if (e.rodzajBroni !== undefined) wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
     } else {
-      for (const pole of ["prog", "coIlePrzebic"]) {
-        if (e[pole] !== undefined) throw new Error(`${gdzie}: „${pole}” działa tylko przy „stan”`);
+      if (e.coIlePrzebic !== undefined) throw new Error(`${gdzie}: „coIlePrzebic” działa tylko przy „stan”`);
+      if (e.prog !== undefined) {
+        // Przy „pula” z „atak: celowanie”: od ilu poziomów Celowania (Orle Oko: 3).
+        if (rodzaj !== "pula" || e.atak !== "celowanie") throw new Error(`${gdzie}: „prog” działa tylko przy „stan” i przy „pula” z „atak: celowanie” (od ilu poziomów Celowania)`);
+        if (!Number.isInteger(e.prog) || e.prog < 1) throw new Error(`${gdzie}: „prog” musi być liczbą całkowitą od 1 (jest: ${JSON.stringify(e.prog)})`);
+        wynik.prog = e.prog;
       }
-      if (e.rodzajBroni !== undefined && rodzaj !== "zamianaUmiejetnosci") throw new Error(`${gdzie}: „rodzajBroni” działa tylko przy „stan” i „zamianaUmiejetnosci”`);
+      if (e.rodzajBroni !== undefined) {
+        if (!["zamianaUmiejetnosci", "pula"].includes(rodzaj) && !(rodzaj === "poteznyAtak" && wynik.cel === "pelnaSila")) {
+          throw new Error(`${gdzie}: „rodzajBroni” działa tylko przy „stan”, „pula”, „zamianaUmiejetnosci” i „poteznyAtak: pelnaSila”`);
+        }
+        if (rodzaj !== "zamianaUmiejetnosci") wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
+      }
+    }
+    if (rodzaj === "poteznyAtak") {
+      if (e.wartosc !== undefined) throw new Error(`${gdzie}: „poteznyAtak” nie ma liczby, usuń „wartosc”`);
+      if (e.zawsze !== undefined) throw new Error(`${gdzie}: „poteznyAtak” działa zawsze, usuń „zawsze”`);
     }
     if (rodzaj === "zamianaUmiejetnosci") {
       // Inna umiejętność zamiast zwykłej: „- zamianaUmiejetnosci: walkaWrecz” + „umiejetnosc: akrobatyka”.
@@ -268,7 +285,12 @@ function sprawdzEfekty(lista, def = {}) {
         throw new Error(`${gdzie}: „umiejetnosc” działa tylko przy „zamianaUmiejetnosci” i przy „zamiana: unik|parowanie”`);
       }
     }
-    if (rodzaj === "zamiana" && ["unik", "parowanie"].includes(wynik.cel)) {
+    if (rodzaj === "zamiana" && wynik.cel === "szermiercza") {
+      // Premia broni Szermierczej zastąpiona atrybutem (Łabędzie Skrzydła: Intuicja).
+      if (e.atrybut === undefined) throw new Error(`${gdzie}: przy „zamiana: szermiercza” podaj „atrybut”, który zastępuje premię Szermierczej`);
+      if (e.zawsze !== undefined) throw new Error(`${gdzie}: „zamiana: szermiercza” działa zawsze, usuń „zawsze”`);
+      wynik.atrybut = sprawdzPole(`${gdzie}: atrybut`, wybor(ATRYBUTY), e.atrybut);
+    } else if (rodzaj === "zamiana" && ["unik", "parowanie"].includes(wynik.cel)) {
       // Reakcja obronna: „- zamiana: unik” + „atrybut: intelekt” albo „umiejetnosc: akrobatyka” (sukcesy osobnego testu).
       if ((e.atrybut === undefined) === (e.umiejetnosc === undefined)) throw new Error(`${gdzie}: przy „zamiana: ${wynik.cel}” podaj „atrybut” (inny atrybut) albo „umiejetnosc” (sukcesy osobnego testu), jedno z nich`);
       if (e.atrybut !== undefined) wynik.atrybut = sprawdzPole(`${gdzie}: atrybut`, wybor(ATRYBUTY), e.atrybut);
@@ -284,7 +306,7 @@ function sprawdzEfekty(lista, def = {}) {
       if (stary && ATRYBUTY[stary].grupa !== ATRYBUTY[wynik.atrybut].grupa) throw new Error(`${gdzie}: zamiana „${stary}” na „${wynik.atrybut}” zmienia grupę atrybutu (fizyczny/psychiczny); system obsługuje na razie tylko zamianę w tej samej grupie`);
     } else if (e.atrybut !== undefined) throw new Error(`${gdzie}: „atrybut” działa tylko przy „zamiana”`);
     if (e.atak !== undefined) {
-      if (rodzaj !== "bron" && rodzaj !== "stan") throw new Error(`${gdzie}: „atak” działa tylko przy „bron” i „stan”`);
+      if (!["bron", "stan", "pula"].includes(rodzaj)) throw new Error(`${gdzie}: „atak” działa tylko przy „bron”, „stan” i „pula”`);
       wynik.atak = sprawdzPole(`${gdzie}: atak`, { typ: "wybor", opcje: WARUNKI_ATAKU }, e.atak);
     }
     if (e.zaKazde !== undefined || e.coIle !== undefined) {

@@ -76,6 +76,12 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    Parowaniu? Przyjęte: tak, Parowanie na karcie jest wyższe o Zręczność.
 29. **Falująca Zasłona** („Wykonujesz szeroki ruch Włócznią, zasłaniając się falującym proporcem”): czy wymaga włóczni
    z proporcem? Przyjęte: system tego nie sprawdza.
+30. **Specjalizacja w Broni: Uniwersalna** („możesz dodać poziom Broni Ciężkiej jako premię do Ataku”): czy liczy się
+   sam poziom umiejętności, bez premii z przedmiotów i atutów? Przyjęte: sam poziom.
+31. **Tatuaż Mazari: Czapla** („ataki omijają tyle punktów Pancerza, ile masz poziomów Intelektu”): czy to pula
+   Intelektu z poprawkami, czy sam poziom? Przyjęte: pula (jak przy innych premiach równych atrybutowi).
+32. **Zaplanowana Reakcja** („przy Ataku Okazyjnym i Parowaniu, gdy korzystasz z broni Szermierczej”): czy przy
+   Parowaniu wystarczy mieć założoną broń Szermierczą? Przyjęte: tak.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

@@ -327,29 +327,34 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 
 | Rodzaj | Cel | Co robi | Pola dodatkowe |
 |---|---|---|---|
-| `pula` | `atak`, `obrona`, `test` (każdy test), `okrzyk` (rzut okrzyku) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze`, `naPoziom`, `zaKazde`, `coIle` |
+| `pula` | `atak`, `obrona` (każda obrona), `unik`, `parowanie` (tylko ta reakcja), `test` (każdy test), `okrzyk` (rzut okrzyku) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze`, `naPoziom`, `atak`, `prog`, `rodzajBroni`, `zaKazde`, `coIle` |
 | `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok`, `splendor`, `inicjatywa` | stała premia na karcie (`ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru, `inicjatywa` dochodzi do wyniku rzutu Inicjatywy) | `wartosc`, `naPoziom` |
 | `limit` | `akcje`, `reakcje`, `celowanie` | więcej Akcji lub Reakcji na turę; `celowanie`: najwięcej poziomów Celowania na jednym przeciwniku (zwykle 3, wartość ujemna zmniejsza) | `wartosc` |
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
 | `ochrona` | `fizyczne`, `obuchowe` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń) | `wartosc` |
-| `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia | `wartosc`, `zawsze`, `atak`, `zaKazde`, `coIle` |
-| `zamiana` | umiejętność, np. `walkaWrecz`, albo `unik`, `parowanie` | test tej umiejętności innym atrybutem; przy `unik` i `parowanie` inny atrybut zamiast atrybutu Uniku albo premii Parowania, albo sukcesy osobnego testu | `atrybut` albo (tylko `unik`, `parowanie`) `umiejetnosc`, `zawsze` |
+| `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia | `wartosc`, `zawsze`, `atak`, `naPoziom` (przy `penetracja`, `nadwyzka`, `obrazenia`), `zaKazde`, `coIle` |
+| `zamiana` | umiejętność, np. `walkaWrecz`, albo `unik`, `parowanie`, `szermiercza` | test tej umiejętności innym atrybutem; przy `unik` i `parowanie` inny atrybut zamiast atrybutu Uniku albo premii Parowania, albo sukcesy osobnego testu; przy `szermiercza` atrybut zamiast premii broni Szermierczej | `atrybut` albo (tylko `unik`, `parowanie`) `umiejetnosc`, `zawsze` |
 | `zamianaUmiejetnosci` | zwykła umiejętność, np. `walkaWrecz`, albo `atak` (atak bronią) | test albo atak inną umiejętnością (pole `umiejetnosc`) | `umiejetnosc` (wymagana), `rodzajBroni`, `nazwaBroni`, `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
 | `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji; `inne` tylko pisze w czacie | `nazwa`, `opis` |
 | `celowanie` | `oznaczenie`, `obrazenia`, `penetracja`, `obrona`, `precyzja` | `oznaczenie`: tyle kości przy ataku na Oznaczony cel; `obrazenia` i `penetracja`: tyle obrażeń albo przebicia Pancerza za każdy poziom Celowania zużyty w ataku; `obrona`: tyle kości Obrony za każdy poziom Celowania na atakującym; `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy postać ma założoną broń z Precyzją | `wartosc`, `zawsze` |
 | `hartPrzeciwnika` | umiejętność testującego, np. `perswazja`, albo `test` (każdy test) | w teście spornym, w którym przeciwnik odpowiada Hartem, przeciwnik rzuca o tyle kości mniej (pozycja w oknie testu, gdy zaznaczysz przeciwnika) | `wartosc`, `zawsze` |
 | `kosztRozwoju` | atrybut, np. `krzepa`, albo `nowaUmiejetnosc` | zmienia koszt rozwoju w PD (karta i kreator postaci): przy atrybucie `wartosc` to PD więcej za każdy poziom, a `mnoznik` zastępuje zwykły koszt „10 × nowy poziom” (Wola 20); `nowaUmiejetnosc`: PD więcej za naukę umiejętności od zera | `wartosc`, `mnoznik` |
+| `poteznyAtak` | `pelnaSila`, `naTure` | `pelnaSila`: premia z Potężnego Ataku równa całej Sile zamiast połowy; `naTure`: premia działa na wszystkie ataki do końca tury | `rodzajBroni` (tylko `pelnaSila`) |
 | `stan` | stan z karty postaci, np. `krwawienie`, `oszolomienie`, `powalenie`, `unieruchomienie`, `odsloniecie` | po trafieniu karta ataku pokazuje przycisk „Nałóż: stan” (gracz albo MG klika, system nie nakłada sam) | `wartosc` (poziom), `prog`, `typ`, `atak`, `rodzajBroni`, `coIlePrzebic`, `zawsze` |
 
 - `wartosc`: liczba (domyślnie 1). Może być ujemna, np. kara za cechę negatywną.
 - `zawsze: false`: efekt nie działa sam, tylko pojawia się w oknie rzutu do zaznaczenia (dla warunków typu „gdy
   walczysz dwiema broniami”). Bez tego pola efekt działa zawsze.
-- `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy). Działa przy `statystyka`
-  i `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”).
-- `atak` (przy `bron` i `stan`): efekt działa tylko przy takim ataku: `bezBroni`, `wrecz` (także bez broni),
+- `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy). Działa przy `statystyka`,
+  `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”) i `bron` z celem `penetracja`, `nadwyzka` albo `obrazenia`
+  (Tatuaż Mazari: Czapla: przebicie równe Intelektowi). Przy `pula` może to być też umiejętność, np. `naPoziom: bronCiezka`
+  (poziom umiejętności bez premii).
+- `atak` (przy `bron`, `stan` i `pula`): efekt działa tylko przy takim ataku: `bezBroni`, `wrecz` (także bez broni),
   `dystans`, `okazyjny` (Atak Okazyjny) albo `celowanie` (atak, który zużywa Celowanie). Bez tego pola działa przy
-  każdym ataku.
+  każdym ataku. Przy `pula` z `atak: celowanie` pole `prog` mówi, od ilu poziomów Celowania (Orle Oko: `prog: 3`).
+- `rodzajBroni` przy `pula`: kości tylko przy ataku bronią tego rodzaju, a w obronie, gdy postać ma założoną taką broń
+  (Zaplanowana Reakcja: `rodzajBroni: szermiercza`). W zwykłym teście takiego efektu nie ma.
 - Pola stanu po trafieniu (tylko przy `stan`): `prog` to najmniej obrażeń, które trafienie musi zadać (bez pola:
   wystarczy trafienie); `typ` każe liczyć tylko obrażenia tego typu (np. `fizyczne`); `rodzajBroni` (np. `sieczna`)
   pokazuje efekt tylko przy takiej broni; `coIlePrzebic: 2` daje 1 poziom więcej za każde 2 przebicia. Pozycja

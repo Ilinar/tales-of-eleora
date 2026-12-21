@@ -655,7 +655,8 @@
         "obrazenia": "Typ zadawanych obrażeń", "ochrona": "Mniej otrzymanych obrażeń", "reakcja": "Nowa reakcja",
         "bron": "Działanie broni", "zamiana": "Umiejętność innym atrybutem", "darmowe": "Darmowe działanie",
         "stan": "Stan po trafieniu", "celowanie": "Celowanie", "kosztRozwoju": "Koszt rozwoju (PD)", "hartPrzeciwnika": "Hart przeciwnika niższy",
-        "zamianaUmiejetnosci": "Inna umiejętność zamiast zwykłej"
+        "zamianaUmiejetnosci": "Inna umiejętność zamiast zwykłej",
+        "poteznyAtak": "Potężny Atak"
       },
       "mnoznik": "× nowy poziom",
       "mnoznikOpis": "Koszt każdego poziomu atrybutu to ta liczba razy nowy poziom, zamiast zwykłych 10 (Wola 20). 0: zwykły koszt. Wartość obok dodaje PD za każdy poziom.",
@@ -686,7 +687,11 @@
       "zamianaUmiejetnosciOpis": "rzut: {atrybut} + {umiejetnosc}",
       "atakOpis": "Przy jakim ataku działa efekt",
       "atak": { "kazdy": "każdy atak", "bezBroni": "bez broni", "wrecz": "wręcz", "dystans": "dystansowy", "okazyjny": "Atak Okazyjny", "celowanie": "zużywa Celowanie" },
+      "progCelowania": "od poziomów Celowania",
+      "progCelowaniaOpis": "Ile poziomów Celowania musi zużyć atak, żeby efekt działał (np. 3). 0: wystarczy jeden.",
       "cel": {
+        "pelnaSila": "Premia równa Sile zamiast połowy", "naTure": "Premia na wszystkie ataki do końca tury",
+        "szermiercza": "Premia broni Szermierczej",
         "atak": "Atak", "obrona": "Obrona", "test": "Każdy test",
         "pancerz": "Pancerz", "odpornosc": "Odporność", "zdrowie": "Zdrowie", "zaslona": "Zasłona", "parowanie": "Parowanie",
         "unik": "Unik", "ruch": "Ruch", "zatrucie": "Wytrzymałość (Zatrucie)", "heroizm": "Kości Heroizmu (limit)",

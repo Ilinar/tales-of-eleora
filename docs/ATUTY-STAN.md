@@ -162,14 +162,14 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 1.10: Premia równa atrybutowi
 
-- [ ] Tatuaż Mazari: Czapla (`tatuaz-mazari-czapla.md`)
-- [ ] Specjalizacja w Broni: Dwuręczna (`specjalizacja-w-broni-dwureczna.md`)
-- [ ] Specjalizacja w Broni: Uniwersalna (`specjalizacja-w-broni-uniwersalna.md`)
-- [ ] Sprawność Bojowa: Niegasnąca Potęga (`sprawnosc-bojowa-niegasnaca-potega.md`)
-- [ ] Potężne cięcie (`szkoly-fechtunku/potezne-ciecie.md`, Szkoła Dębu)
-- [ ] Łabędzie Skrzydła (`szkoly-fechtunku/labedzie-skrzydla.md`, Szkoła Łabędzia)
-- [ ] Orle Oko (`szkoly-fechtunku/orle-oko.md`, Szkoła Orła)
-- [ ] Zaplanowana Reakcja (`szkoly-fechtunku/zaplanowana-reakcja.md`, Szkoła Sowy)
+- [x] Tatuaż Mazari: Czapla (`tatuaz-mazari-czapla.md`)
+- [x] Specjalizacja w Broni: Dwuręczna (`specjalizacja-w-broni-dwureczna.md`)
+- [x] Specjalizacja w Broni: Uniwersalna (`specjalizacja-w-broni-uniwersalna.md`)
+- [x] Sprawność Bojowa: Niegasnąca Potęga (`sprawnosc-bojowa-niegasnaca-potega.md`)
+- [x] Potężne cięcie (`szkoly-fechtunku/potezne-ciecie.md`, Szkoła Dębu)
+- [x] Łabędzie Skrzydła (`szkoly-fechtunku/labedzie-skrzydla.md`, Szkoła Łabędzia)
+- [x] Orle Oko (`szkoly-fechtunku/orle-oko.md`, Szkoła Orła)
+- [x] Zaplanowana Reakcja (`szkoly-fechtunku/zaplanowana-reakcja.md`, Szkoła Sowy)
 
 ### Etap 1.11: Stała premia włączana sytuacją
 

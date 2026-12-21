@@ -19,9 +19,11 @@
     <select name="{{../sciezka}}.efekty.{{@index}}.rodzajBroni" data-tooltip="EL.Atut.rodzajBroniZamiany">{{selectOptions @root.opcjeRodzajowBroniEfektu selected=rodzajBroni}}</select>
     <input type="text" name="{{../sciezka}}.efekty.{{@index}}.nazwaBroni" value="{{nazwaBroni}}" placeholder="{{localize 'EL.Atut.nazwaBroni'}}" data-tooltip="EL.Atut.nazwaBroniOpis">{{/if}}
     {{#if maMnoznik}}<label data-tooltip="EL.Atut.mnoznikOpis">{{localize "EL.Atut.mnoznik"}} <input type="number" name="{{../sciezka}}.efekty.{{@index}}.mnoznik" value="{{mnoznik}}" min="0" step="1"></label>{{/if}}
+    {{#if maRodzajBroni}}<select name="{{../sciezka}}.efekty.{{@index}}.rodzajBroni" data-tooltip="EL.Atut.rodzajBroniOpis">{{selectOptions @root.opcjeRodzajowBroniEfektu selected=rodzajBroni}}</select>{{/if}}
+    {{#if maProgCelowania}}<label data-tooltip="EL.Atut.progCelowaniaOpis">{{localize "EL.Atut.progCelowania"}} <input type="number" name="{{../sciezka}}.efekty.{{@index}}.prog" value="{{prog}}" min="0" step="1"></label>{{/if}}
     {{#if maAtak}}<select name="{{../sciezka}}.efekty.{{@index}}.atak" data-tooltip="EL.Atut.atakOpis">{{selectOptions @root.opcjeAtakuEfektu selected=atak}}</select>{{/if}}
     {{#if maZaKazde}}<input type="text" class="za-kazde" name="{{../sciezka}}.efekty.{{@index}}.zaKazde" value="{{zaKazde}}" placeholder="{{localize 'EL.Atut.zaKazde'}}" data-tooltip="EL.Atut.zaKazdeOpis">{{#if zaKazde}}<label data-tooltip="EL.Atut.coIleOpis">{{localize "EL.Atut.coIle"}} <input type="number" name="{{../sciezka}}.efekty.{{@index}}.coIle" value="{{coIle}}" min="1" step="1"></label>{{/if}}{{/if}}
-    {{#if maNaPoziom}}<label data-tooltip="EL.Atut.naPoziomOpis">× <select name="{{../sciezka}}.efekty.{{@index}}.naPoziom">{{selectOptions @root.opcjeAtrybutowZBrakiem selected=naPoziom}}</select></label>{{/if}}
+    {{#if maNaPoziom}}<label data-tooltip="EL.Atut.naPoziomOpis">× <select name="{{../sciezka}}.efekty.{{@index}}.naPoziom">{{selectOptions opcjeNaPoziom selected=naPoziom}}</select></label>{{/if}}
     {{#if maRosnie}}<label data-tooltip="{{@root.rosnieOpis}}"><input type="checkbox" name="{{../sciezka}}.efekty.{{@index}}.rosnie" {{checked rosnie}}> {{localize "EL.Efekt.rosnie"}}</label>{{/if}}
     {{#if maZawsze}}<label data-tooltip="EL.Atut.zawszeOpis"><input type="checkbox" name="{{../sciezka}}.efekty.{{@index}}.zawsze" {{checked zawsze}}> {{localize "EL.Atut.zawsze"}}</label>{{/if}}
     <a data-action="usunWpis" data-sciezka="{{../sciezka}}.efekty" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
