@@ -37,7 +37,8 @@ test("cała treść projektu: plik → wpis → plik daje te same dane", () => {
     const po = dokument(sciezka, rozbierz(p.tresc));
     assert.deepEqual(doPorownania(po), doPorownania(d), sciezka);
     assert.deepEqual(p.ostrzezenia.filter(o => !/z chwili zapisu|z karty postaci/.test(o)), [], sciezka);
-    if (d.type !== "typ") assert.equal(p.folder, path.posix.dirname(sciezka), sciezka);
+    // Typ i atut z podfolderu (Szkoły Fechtunku): import trafia do istniejącego pliku po nazwie, nie po folderze.
+    if (d.type !== "typ" && !sciezka.startsWith("atuty/szkoly-fechtunku/")) assert.equal(p.folder, path.posix.dirname(sciezka), sciezka);
     ile++;
   }
   assert.ok(ile > 300);

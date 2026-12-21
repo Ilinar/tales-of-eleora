@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
-import { RODZAJE_RECEPTUR } from "../module/config.mjs";
+import { RODZAJE_RECEPTUR, RODZAJE_CECH } from "../module/config.mjs";
 import { id, rozbierz, dokument } from "./pola.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -48,7 +48,22 @@ const PAKIET_FOLDERU = {
 /** Foldery w kompendium dla całych folderów treści (podfoldery archetypów dostają folder automatycznie). */
 const FOLDER_W_KOMPENDIUM = { plemiona: "Plemiona", stany: "Stany" };
 /** Nazwy folderów w kompendium dla podfolderów treści (domyślnie nazwa podfolderu). */
-const NAZWY_PODFOLDEROW = Object.fromEntries(Object.values(RODZAJE_RECEPTUR).map(r => [`receptury/${r.folder}`, r.nazwaFolderu]));
+const NAZWY_PODFOLDEROW = {
+  ...Object.fromEntries(Object.values(RODZAJE_RECEPTUR).map(r => [`receptury/${r.folder}`, r.nazwaFolderu])),
+  "atuty/szkoly-fechtunku": "Szkoły Fechtunku"
+};
+const JEZYK = JSON.parse(fs.readFileSync(path.join(KORZEN, "lang", "pl.json"), "utf8"));
+
+/**
+ * Folder atutu w kompendium: podfolder treści (Szkoły Fechtunku) albo rodzaj („Cechy pozytywne”, „Zdolności bojowe”…,
+ * nazwy z lang/pl.json). Pliki zostają w content/atuty, bo identyfikator wpisu pochodzi ze ścieżki pliku.
+ * @returns {{klucz: string, nazwa: string}}  klucz daje stały identyfikator folderu
+ */
+export function folderAtutu(rodzaj, podfolder = null, jezyk = JEZYK) {
+  if (podfolder) return { klucz: `atuty/${podfolder}`, nazwa: NAZWY_PODFOLDEROW[`atuty/${podfolder}`] ?? podfolder };
+  const etykieta = RODZAJE_CECH[rodzaj]?.split(".").reduce((o, k) => o?.[k], jezyk);
+  return { klucz: `atuty/rodzaj/${rodzaj}`, nazwa: typeof etykieta === "string" ? etykieta : rodzaj };
+}
 
 /** Folder w kompendium (dokument Folder) o stałym identyfikatorze. */
 function folderKompendium(klucz, nazwa) {
@@ -92,7 +107,13 @@ async function main() {
       try {
         const d = dokument(wzgledna, rozbierz(fs.readFileSync(plik, "utf8")));
         let f = glowny;
-        if (podfolder) {
+        if (folder.name === "atuty") {
+          // Atuty: folder według rodzaju albo podfolderu (Szkoły Fechtunku).
+          const { klucz, nazwa } = folderAtutu(d.system.rodzaj, podfolder);
+          const mapa = (foldery[pakiet] ??= new Map());
+          f = folderKompendium(klucz, nazwa);
+          if (mapa.has(f._id)) f = mapa.get(f._id); else mapa.set(f._id, f);
+        } else if (podfolder) {
           // Podfolder (np. archetypy/mag) → folder w kompendium nazwany jak archetyp z „_archetyp.md”.
           f = folderKompendium(`${folder.name}/${podfolder}`, NAZWY_PODFOLDEROW[`${folder.name}/${podfolder}`] ?? podfolder);
           const mapa = (foldery[pakiet] ??= new Map());
@@ -152,4 +173,5 @@ function sprawdzEkwipunek(dokumenty, bledy) {
   }
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+// Uruchomione jako skrypt buduje kompendia; zaimportowane (testy) tylko udostępnia folderAtutu.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(e => { console.error(e); process.exit(1); });
