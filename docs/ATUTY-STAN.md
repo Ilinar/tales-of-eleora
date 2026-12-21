@@ -154,11 +154,11 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 1.9: Inny atrybut w Obronie
 
-- [ ] Wykalkulowany Unik (`wykalkulowany-unik.md`)
-- [ ] Zręczne Parowanie (`zreczne-parowanie.md`)
-- [ ] Zastawa (`szkoly-fechtunku/zastawa.md`, Szkoła Dębu)
-- [ ] Wyślizg (`szkoly-fechtunku/wyslizg.md`, Szkoła Łasicy)
-- [ ] Falująca Zasłona (`szkoly-fechtunku/falujaca-zaslona.md`, Szkoła Proporca)
+- [x] Wykalkulowany Unik (`wykalkulowany-unik.md`)
+- [x] Zręczne Parowanie (`zreczne-parowanie.md`)
+- [x] Zastawa (`szkoly-fechtunku/zastawa.md`, Szkoła Dębu)
+- [x] Wyślizg (`szkoly-fechtunku/wyslizg.md`, Szkoła Łasicy)
+- [x] Falująca Zasłona (`szkoly-fechtunku/falujaca-zaslona.md`, Szkoła Proporca)
 
 ### Etap 1.10: Premia równa atrybutowi
 

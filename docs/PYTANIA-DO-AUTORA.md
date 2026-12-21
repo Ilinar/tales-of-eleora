@@ -68,6 +68,14 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    Biegania, czy są testy Biegania, które nie są poruszaniem się? Przyjęte: każdy test Biegania.
 25. **Akrobatyczna Wspinaczka** („może używać Akrobatyki do wspinaczki”): czy wspinaczka to zwykle test Atletyki (tak
    podaje Lina z kotwiczką)? Przyjęte: tak; w teście Atletyki gracz zaznacza Akrobatykę, gdy się wspina.
+26. **Zastawa** („Dodaj poziom swojej Siły do Obrony przed tym jednym atakiem”, reakcja Parowania): czy Siła zastępuje
+   zwykłą premię Parowania, czy dochodzi do niej? Przyjęte: zastępuje, bo Zastawa zużywa tę samą Reakcję co Parowanie.
+27. **Wyślizg** (test Akrobatyki, sukcesy zamiast Zręczności w Uniku): czy to zwykły test Zręczność + Akrobatyka
+   i czy reszta premii Uniku (bonusy, atuty) zostaje? Przyjęte: tak i tak; zastąpiony jest tylko atrybut Uniku.
+28. **Zręczne Parowanie** („Możesz dodać swoją Zręczność jako premię do testów Parowania”): czy to premia przy każdym
+   Parowaniu? Przyjęte: tak, Parowanie na karcie jest wyższe o Zręczność.
+29. **Falująca Zasłona** („Wykonujesz szeroki ruch Włócznią, zasłaniając się falującym proporcem”): czy wymaga włóczni
+   z proporcem? Przyjęte: system tego nie sprawdza.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

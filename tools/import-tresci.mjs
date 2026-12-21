@@ -69,7 +69,10 @@ function efektDoPliku(e) {
   if (rodzaj === "darmowe" && e.nazwa) w.nazwa = e.nazwa;
   if (["statystyka", "pula"].includes(rodzaj) && e.naPoziom) w.naPoziom = e.naPoziom;
   if (rodzaj === "obrazenia") w.typ = e.typ;
-  if (rodzaj === "zamiana") w.atrybut = e.atrybut;
+  if (rodzaj === "zamiana") {
+    if (e.atrybut || !e.umiejetnosc) w.atrybut = e.atrybut;
+    else w.umiejetnosc = e.umiejetnosc;
+  }
   if (["bron", "stan"].includes(rodzaj) && e.atak) w.atak = e.atak;
   if (rodzaj === "stan") {
     if (e.typ) w.typ = e.typ;

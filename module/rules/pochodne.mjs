@@ -5,7 +5,7 @@
 import { ATRYBUTY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { kosciInicjatywy } from "./inicjatywa.mjs";
 import { MAX_CELOWANIA } from "./celowanie.mjs";
-import { premieStatystyk, premieLimitow } from "./atuty.mjs";
+import { premieStatystyk, premieLimitow, atrybutUnikuZAtutow } from "./atuty.mjs";
 import { policzMagie, poziomAlchemii } from "./magia.mjs";
 
 const n = v => Number(v) || 0;
@@ -67,8 +67,11 @@ export function policzPochodne(s, p = {}) {
   s.parowanie.wartosc = n(s.parowanie.podstawa) + tarcze.reduce((a, x) => a + n(x.parowanie), 0)
     + suma(s.parowanie.bonusy) + zAtrybutow(s.parowanie.atrybuty) + n(s.parowanie.mod) + za("parowanie");
 
-  // Unik: atrybut (domyślnie Zręczność) + bonusy + atrybuty + mod.
-  s.unik.wartosc = (pule[s.unik.atrybut] ?? 0) + suma(s.unik.bonusy) + zAtrybutow(s.unik.atrybuty) + n(s.unik.mod) + za("unik");
+  // Unik: atrybut (domyślnie Zręczność, atut „zamiana: unik” go zastępuje) + bonusy + atrybuty + mod.
+  const zamianaUniku = atrybutUnikuZAtutow(p.atuty ?? []);
+  s.unik.atrybutAtutu = zamianaUniku ? { ...zamianaUniku, etykieta: `EL.AtrybutDopelniacz.${zamianaUniku.atrybut}` } : null;
+  s.unik.atrybutRzutu = zamianaUniku?.atrybut ?? s.unik.atrybut;
+  s.unik.wartosc = (pule[s.unik.atrybutRzutu] ?? 0) + suma(s.unik.bonusy) + zAtrybutow(s.unik.atrybuty) + n(s.unik.mod) + za("unik");
 
   // Prędkość: 3 m albo atrybut, + atrybut bonusowy + bonusy.
   const bazaRuchu = s.ruch.sposob in pule ? pule[s.ruch.sposob] : 3;

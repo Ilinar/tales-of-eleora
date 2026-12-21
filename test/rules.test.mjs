@@ -504,7 +504,7 @@ test("atut „zamiana”: test umiejętności innym atrybutem jako różnica pul
   const e = efektyAtutow([atut("Zręczny Pięściarz", [efekt("zamiana", "walkaWrecz", { atrybut: "zrecznosc" })]),
     atut("Inny", [efekt("zamiana", "wystepy", { atrybut: "charyzma", zawsze: false })])]);
   assert.deepEqual(zamianyAtrybutu(e, { umiejetnosc: "walkaWrecz", atrybut: "sila", pule }),
-    [{ etykieta: "Zręczny Pięściarz", wartosc: 2, aktywne: true, atut: true, atrybut: "zrecznosc", zamiast: "sila" }]);
+    [{ etykieta: "Zręczny Pięściarz", wartosc: 2, aktywne: true, atut: true, wyklucza: "zamiana", atrybut: "zrecznosc", zamiast: "sila" }]);
   assert.equal(zamianyAtrybutu(e, { umiejetnosc: "wystepy", atrybut: "intuicja", pule: { ...pule, intuicja: 3 } })[0].wartosc, -1);
   assert.equal(zamianyAtrybutu(e, { umiejetnosc: "wystepy", atrybut: "intuicja", pule })[0].aktywne, false);
   // Broń, która już używa Zręczności, nie dostaje wiersza.
@@ -761,4 +761,42 @@ test("atut „zamianaUmiejetnosci”: inna umiejętność jako różnica puli, t
   // „zawsze: false”: nigdy zaznaczone, nawet gdy daje więcej kości.
   assert.deepEqual(wiersz({ umiejetnosc: "blef", atrybut: "charyzma" }), [["Sobowtór", 2, false, "intuicja", "wystepy"]]);
   assert.deepEqual(wiersz({ umiejetnosc: "perswazja", atrybut: "charyzma" }), []);
+});
+
+import { zamianyObrony, jedenZGrupy, atrybutUnikuZAtutow } from "../module/rules/atuty.mjs";
+
+test("inny atrybut w Obronie: Unik z karty, Parowanie i Unik do zaznaczenia, sukcesy osobnego testu", () => {
+  const e = efektyAtutow([atut("Wykalkulowany Unik", [efekt("zamiana", "unik", { atrybut: "intelekt" })]),
+    atut("Zastawa", [efekt("zamiana", "parowanie", { atrybut: "sila", zawsze: false })]),
+    atut("Wyślizg", [efekt("zamiana", "unik", { atrybut: "", umiejetnosc: "akrobatyka", zawsze: false })]),
+    atut("Zręczne Parowanie", [efekt("statystyka", "parowanie", { naPoziom: "zrecznosc" })])]);
+  assert.deepEqual(atrybutUnikuZAtutow(e), { atrybut: "intelekt", zrodlo: "Wykalkulowany Unik" });
+  const s = postac({ zrecznosc: 3, intelekt: 4, sila: 2 });
+  policzPochodne(s, { atuty: e });
+  assert.equal(s.unik.atrybutRzutu, "intelekt");
+  assert.equal(s.unik.wartosc, 4);
+  assert.equal(s.unik.atrybutAtutu.etykieta, "EL.AtrybutDopelniacz.intelekt");
+  // Zręczne Parowanie: Zręczność jako premia do Parowania (podstawa 1 + 3).
+  assert.equal(s.parowanie.wartosc, 1 + 3);
+  assert.equal(policzPochodne(postac({ zrecznosc: 3 })).unik.atrybutAtutu, null);
+  const pule = { zrecznosc: 3, intelekt: 4, sila: 2 };
+  // Parowanie: Siła zamiast całej premii Parowania (2 − 4), do zaznaczenia.
+  assert.deepEqual(zamianyObrony(e, { reakcja: "parowanie", pule, parowanie: 4 }).map(w => [w.etykieta, w.wartosc, w.aktywne, w.atrybut, w.zamiast]),
+    [["Zastawa", -2, false, "sila", "parowanie"]]);
+  // Unik: Wykalkulowany Unik liczy karta, więc tu tylko Wyślizg: sukcesy wpisywane zamiast atrybutu Uniku.
+  const [w] = zamianyObrony(e, { reakcja: "unik", pule, atrybutUniku: "intelekt" });
+  assert.deepEqual([w.etykieta, w.wartosc, w.aktywne, w.umiejetnosc, w.zamiast], ["Wyślizg", -4, false, "akrobatyka", "intelekt"]);
+  assert.equal(zamianyObrony(e, { reakcja: "unik", pule }).length, 1);
+  assert.equal(policzWiersz(w, 5).wartosc, 1);
+  assert.equal(policzWiersz(w, 0).wartosc, -4);
+  assert.deepEqual(zamianyObrony(e, { reakcja: "obrona", pule }), []);
+  // Zamiana Uniku do zaznaczenia (zawsze: false) też trafia do okna.
+  const r = efektyAtutow([atut("X", [efekt("zamiana", "unik", { atrybut: "sila", zawsze: false })])]);
+  assert.deepEqual(zamianyObrony(r, { reakcja: "unik", pule }).map(x => x.wartosc), [-1]);
+});
+
+test("wiersze, które się wykluczają: zaznaczony zostaje tylko pierwszy", () => {
+  const w = [{ etykieta: "a", aktywne: false, wyklucza: "zamiana" }, { etykieta: "b", wyklucza: "zamiana" },
+    { etykieta: "c", aktywne: true, wyklucza: "zamiana" }, { etykieta: "d" }, { etykieta: "e", wyklucza: "inna" }];
+  assert.deepEqual(jedenZGrupy(w).map(x => x.aktywne), [false, undefined, false, undefined, undefined]);
 });

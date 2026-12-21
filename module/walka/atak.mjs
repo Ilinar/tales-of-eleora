@@ -8,7 +8,7 @@ import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
-  wierszeObronyZCelowania, puleAtrybutow } from "../rules/atuty.mjs";
+  wierszeObronyZCelowania, puleAtrybutow, zamianyObrony } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -116,7 +116,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false } = {}) {
   const r = bron.rodzaje;
   const poziomy = Object.fromEntries(["bronLekka", "bronCiezka", "walkaWrecz"]
     .map(k => [k, (s.umiejetnosci[k]?.poziom ?? 0) + (s.umiejetnosci[k]?.bonus ?? 0)]));
-  for (const z of zamianyUmiejetnosci(um, r, poziomy)) w.push({ etykieta: z.etykieta, wartosc: z.wartosc, aktywne: false });
+  for (const z of zamianyUmiejetnosci(um, r, poziomy)) w.push({ etykieta: z.etykieta, wartosc: z.wartosc, aktywne: false, wyklucza: "zamiana" });
 
   // Dystans: kara za każde pełne 20 m. Z pozycji żetonów (pierwszy cel), a bez nich do zaznaczenia ręcznie.
   const odleglosc = cele[0]?.odleglosc ?? null;
@@ -304,6 +304,10 @@ function wierszeObrony(aktor, reakcja, atakujacy = null) {
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   w.push(...wierszeStanow(aktor, ["wszystkie", "obrona"]));
   w.push(...wierszePuliZAtutow(s.atuty ?? [], ["obrona"], puleAtrybutow(s)));
+  // Inny atrybut albo osobny test zamiast zwykłej premii Uniku lub Parowania (Zastawa, Wyślizg), do zaznaczenia.
+  w.push(...zamianyObrony(s.atuty ?? [], { reakcja, pule: puleAtrybutow(s), atrybutUniku: s.unik?.atrybutRzutu ?? s.unik?.atrybut, parowanie: s.parowanie?.wartosc })
+    .map(x => ({ ...x, opis: opisZamianyObrony(x), ...(x.liczba ? { liczba: { ...x.liczba,
+      co: game.i18n.format("EL.Atut.sukcesyTestu", { umiejetnosc: game.i18n.localize(UMIEJETNOSCI[x.umiejetnosc]?.etykieta ?? x.umiejetnosc) }) } } : {}) })));
   if (atakujacy) {
     const poziom = Math.min(aktor.limitCelowania, znajdzWpis(s.walka?.cele ?? [], atakujacy)?.poziom ?? 0);
     w.push(...wierszeObronyZCelowania(s.atuty ?? [], poziom)
@@ -312,6 +316,15 @@ function wierszeObrony(aktor, reakcja, atakujacy = null) {
   // Obrona warunkowa z karty (np. „przeciw strzałom +2”), do zaznaczenia.
   for (const b of s.obrona.warunkowe ?? []) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa, wartosc: b.wartosc, aktywne: false });
   return w;
+}
+
+/** Opis wiersza zamiany w obronie: „Siła zamiast Parowania” albo „sukcesy testu Akrobatyki zamiast Zręczności”. */
+function opisZamianyObrony(x) {
+  const L = k => game.i18n.localize(k);
+  const stary = x.zamiast === "parowanie" ? L("EL.Atut.zamiastParowania") : L(`EL.AtrybutDopelniacz.${x.zamiast}`);
+  return x.umiejetnosc
+    ? game.i18n.format("EL.Atut.zamianaObronyTest", { stary })
+    : game.i18n.format("EL.Atut.zamianaOpis", { nowy: L(ATRYBUTY[x.atrybut]?.etykieta ?? x.atrybut), stary });
 }
 
 /** „Opis Obrony” z karty jako akapit na karcie czatu obrony. */

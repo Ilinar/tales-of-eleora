@@ -561,7 +561,7 @@
       "opis": "Akcja: do początku następnej tury Zasłona dodaje się do Obrony.",
       "uzyta": "Zasłona użyta (wlicza się do Obrony)"
     },
-    "Unik": { "atrybut": "Atrybut Uniku" },
+    "Unik": { "atrybut": "Atrybut Uniku", "atrybutAtutu": "{zrodlo}: Unik liczy się z {atrybut}, nie z atrybutu wybranego tutaj." },
     "Pancerz": {
       "nazwa": "Pancerz",
       "lista": "Pancerze",
@@ -674,6 +674,10 @@
       "coIlePrzebic": "+1 poziom co",
       "coIlePrzebicOpis": "Stan dostaje 1 poziom więcej za każde tyle przebić (np. 2: za każde 2 przebicia). 0: bez dodatkowych poziomów.",
       "zamianaOpis": "{nowy} zamiast {stary}",
+      "zamiastParowania": "premii Parowania",
+      "zamianaObronyTest": "zamiast {stary}",
+      "sukcesyTestu": "każdy sukces w osobnym teście ({umiejetnosc})",
+      "umiejetnoscTestuObrony": "Umiejętność osobnego testu: gracz wpisuje w oknie obrony jego sukcesy (zamiast atrybutu Uniku albo premii Parowania). Puste: zamiana na atrybut obok.",
       "atrybutZamiany": "Nowy atrybut testu tej umiejętności",
       "umiejetnoscZamiany": "Umiejętność, którą wolno testować zamiast zwykłej (ze swoim atrybutem; bojowa zamiast bojowej zostawia atrybut broni)",
       "rodzajBroniZamiany": "Tylko przy ataku bronią tego rodzaju. Przy innej broni i w zwykłym teście zamiany nie ma w oknie.",

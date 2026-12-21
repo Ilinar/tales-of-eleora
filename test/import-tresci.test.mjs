@@ -392,3 +392,18 @@ test("inna umiejętność zamiast zwykłej wraca z Foundry bez zmian; błędy w 
   assert.throws(() => plik({ pula: "atak", umiejetnosc: "blef" }), /„umiejetnosc” działa tylko przy „zamianaUmiejetnosci”/);
   assert.throws(() => plik({ pula: "atak", rodzajBroni: "palna" }), /„rodzajBroni” działa tylko przy „stan” i „zamianaUmiejetnosci”/);
 });
+
+test("inny atrybut albo osobny test w Obronie wraca z Foundry bez zmian; błędy w pliku", t => {
+  const dir = katalog(t);
+  const efekty = [efekt({ rodzaj: "zamiana", cel: "unik", atrybut: "intelekt" }),
+    efekt({ rodzaj: "zamiana", cel: "parowanie", atrybut: "sila", zawsze: false }),
+    efekt({ rodzaj: "zamiana", cel: "unik", atrybut: "", umiejetnosc: "akrobatyka", zawsze: false })];
+  const atut = { name: "Obrońca", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 30, efekty, czasowy: czasowy() } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  assert.deepEqual(czytaj(dir, "atuty/obronca.md").system.efekty.map(e => [e.cel, e.atrybut ?? "", e.umiejetnosc ?? "", e.zawsze]),
+    [["unik", "intelekt", "", true], ["parowanie", "sila", "", false], ["unik", "", "akrobatyka", false]]);
+  const plik = e => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e] }, opis: "" });
+  assert.throws(() => plik({ zamiana: "unik" }), /„atrybut” .* albo „umiejetnosc”/);
+  assert.throws(() => plik({ zamiana: "unik", atrybut: "sila", umiejetnosc: "akrobatyka" }), /jedno z nich/);
+  assert.throws(() => plik({ zamiana: "blef", umiejetnosc: "wystepy" }), /„umiejetnosc” działa tylko/);
+});

@@ -152,6 +152,7 @@ function sprawdzPole(klucz, def, wartosc) {
  * (bez liczby); limit Celowania na jednym przeciwniku: „- limit: celowanie”.
  * Koszt rozwoju: „- kosztRozwoju: krzepa” + wartosc (PD więcej za każdy poziom) i/lub mnoznik (zamiast 10 × nowy
  * poziom); „- kosztRozwoju: nowaUmiejetnosc” + wartosc (PD więcej za naukę umiejętności od zera).
+ * Reakcja obronna innym atrybutem: „- zamiana: unik|parowanie” + atrybut albo umiejetnosc (sukcesy osobnego testu).
  * Inna umiejętność zamiast zwykłej: „- zamianaUmiejetnosci: walkaWrecz” (albo „atak”: każdy atak bronią) + umiejetnosc
  * (którą testujesz zamiast niej), opcjonalnie rodzajBroni i nazwaBroni (fragment nazwy broni) i zawsze.
  * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, obrazenia i stan),
@@ -262,11 +263,17 @@ function sprawdzEfekty(lista, def = {}) {
       }
       if (wynik.cel === "atak" && !wynik.rodzajBroni && !wynik.nazwaBroni) throw new Error(`${gdzie}: „zamianaUmiejetnosci: atak” zmienia każdy atak; podaj „rodzajBroni” albo „nazwaBroni”`);
     } else {
-      for (const pole of ["umiejetnosc", "nazwaBroni"]) {
-        if (e[pole] !== undefined) throw new Error(`${gdzie}: „${pole}” działa tylko przy „zamianaUmiejetnosci”`);
+      if (e.nazwaBroni !== undefined) throw new Error(`${gdzie}: „nazwaBroni” działa tylko przy „zamianaUmiejetnosci”`);
+      if (e.umiejetnosc !== undefined && !(rodzaj === "zamiana" && ["unik", "parowanie"].includes(wynik.cel))) {
+        throw new Error(`${gdzie}: „umiejetnosc” działa tylko przy „zamianaUmiejetnosci” i przy „zamiana: unik|parowanie”`);
       }
     }
-    if (rodzaj === "zamiana") {
+    if (rodzaj === "zamiana" && ["unik", "parowanie"].includes(wynik.cel)) {
+      // Reakcja obronna: „- zamiana: unik” + „atrybut: intelekt” albo „umiejetnosc: akrobatyka” (sukcesy osobnego testu).
+      if ((e.atrybut === undefined) === (e.umiejetnosc === undefined)) throw new Error(`${gdzie}: przy „zamiana: ${wynik.cel}” podaj „atrybut” (inny atrybut) albo „umiejetnosc” (sukcesy osobnego testu), jedno z nich`);
+      if (e.atrybut !== undefined) wynik.atrybut = sprawdzPole(`${gdzie}: atrybut`, wybor(ATRYBUTY), e.atrybut);
+      else wynik.umiejetnosc = sprawdzPole(`${gdzie}: umiejetnosc`, wybor(UMIEJETNOSCI), e.umiejetnosc);
+    } else if (rodzaj === "zamiana") {
       // Zamiana atrybutu: „- zamiana: walkaWrecz” + „atrybut: zrecznosc”.
       if (e.atrybut === undefined) throw new Error(`${gdzie}: przy „zamiana” podaj „atrybut”, którym testujesz umiejętność (${Object.keys(ATRYBUTY).join(", ")})`);
       wynik.atrybut = sprawdzPole(`${gdzie}: atrybut`, wybor(ATRYBUTY), e.atrybut);

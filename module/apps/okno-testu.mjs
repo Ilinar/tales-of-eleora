@@ -5,7 +5,7 @@
 import { SYSTEM_ID } from "../config.mjs";
 import { sumaPuli } from "../rules/pule.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
-import { policzWiersz } from "../rules/atuty.mjs";
+import { policzWiersz, jedenZGrupy } from "../rules/atuty.mjs";
 
 /** „+1 k6 za każde 2: metry Szarży” – opis wiersza premii zależnej od liczby (rules/atuty.mjs, wierszZaLiczbe). */
 function opisLiczby({ co, coIle, baza }) {
@@ -35,8 +35,8 @@ const { DialogV2 } = foundry.applications.api;
  * @returns {Promise<{wiersze:object[], trudnosc:number, wsparcie:number, kosci:number, spor:string|null, wzmocnienia:number|null}|null>}
  */
 export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudnosc = 0, wsparcie = true, uwaga = "", spor = null, wzmocnienia = null }) {
-  const lista = wiersze.map(w => ({ ...w, aktywne: w.aktywne !== false, nazwa: game.i18n.localize(w.etykieta),
-    ...(w.liczba ? { opis: opisLiczby(w.liczba) } : {}) }));
+  const lista = jedenZGrupy(wiersze).map(w => ({ ...w, aktywne: w.aktywne !== false, nazwa: game.i18n.localize(w.etykieta),
+    ...(w.liczba ? { opis: [opisLiczby(w.liczba), w.opis].filter(Boolean).join(", ") } : {}) }));
   const content = await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/okna/test.hbs`, {
     wiersze: lista, trudnosc, domyslnaTrudnosc, wsparcie, uwaga, spor, wzmocnienia, suma: sumaPuli(lista)
   });
@@ -67,6 +67,12 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
     render: (event, dialog) => {
       const form = dialog.element.tagName === "FORM" ? dialog.element : dialog.element.querySelector("form");
       const odswiez = () => { form.querySelector("[data-suma]").textContent = odczytaj(form).kosci; };
+      // Zamiany jednego rzutu (atrybut, umiejętność, broń Uniwersalna) wykluczają się: zaznaczenie jednej odznacza resztę.
+      form.addEventListener("change", ev => {
+        const grupa = ev.target.dataset?.wyklucza;
+        if (!grupa || !ev.target.checked) return;
+        for (const p of form.querySelectorAll(`input[data-wyklucza="${grupa}"]`)) if (p !== ev.target) p.checked = false;
+      });
       form.addEventListener("input", odswiez);
       form.addEventListener("change", odswiez);
       // Zmiana Wzmocnień przelicza Trudność (gracz może ją potem jeszcze poprawić ręcznie).
@@ -80,6 +86,6 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
 
 /** Wynik „bez okna” (Shift+klik): wszystkie źródła jak są. */
 export function bezOkna(wiersze, trudnosc = 0, wzmocnienia = null) {
-  const w = wiersze.map(x => ({ ...x, aktywne: x.aktywne !== false, nazwa: game.i18n.localize(x.etykieta) }));
+  const w = jedenZGrupy(wiersze).map(x => ({ ...x, aktywne: x.aktywne !== false, nazwa: game.i18n.localize(x.etykieta) }));
   return { wiersze: w, trudnosc, wsparcie: 0, kosci: sumaPuli(w), spor: null, wzmocnienia: wzmocnienia?.wartosc ?? null };
 }

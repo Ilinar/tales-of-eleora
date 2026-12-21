@@ -333,7 +333,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
 | `ochrona` | `fizyczne`, `obuchowe` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń) | `wartosc` |
 | `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia | `wartosc`, `zawsze`, `atak`, `zaKazde`, `coIle` |
-| `zamiana` | umiejętność, np. `walkaWrecz` | test tej umiejętności innym atrybutem | `atrybut` (wymagany), `zawsze` |
+| `zamiana` | umiejętność, np. `walkaWrecz`, albo `unik`, `parowanie` | test tej umiejętności innym atrybutem; przy `unik` i `parowanie` inny atrybut zamiast atrybutu Uniku albo premii Parowania, albo sukcesy osobnego testu | `atrybut` albo (tylko `unik`, `parowanie`) `umiejetnosc`, `zawsze` |
 | `zamianaUmiejetnosci` | zwykła umiejętność, np. `walkaWrecz`, albo `atak` (atak bronią) | test albo atak inną umiejętnością (pole `umiejetnosc`) | `umiejetnosc` (wymagana), `rodzajBroni`, `nazwaBroni`, `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
 | `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji; `inne` tylko pisze w czacie | `nazwa`, `opis` |
@@ -357,6 +357,11 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   z opisu jest spełniony. Gdy broń i atut dają ten sam stan, karta pokazuje jeden przycisk z wyższym poziomem.
 - `atrybut` (tylko przy `zamiana`): atrybut, którym od teraz testujesz umiejętność, np. `zrecznosc`. W oknie rzutu
   pojawia się pozycja z różnicą między nowym a starym atrybutem.
+- `zamiana: unik` i `zamiana: parowanie` (reakcje obronne): `atrybut` zastępuje atrybut Uniku albo całą premię
+  Parowania (Zastawa: Siła). Unik z atrybutem bez `zawsze: false` zmienia Unik na karcie (Wykalkulowany Unik), a reszta
+  to pozycja w oknie obrony do zaznaczenia. `umiejetnosc` zamiast `atrybut`: gracz wykonuje osobny test tej
+  umiejętności i wpisuje jego sukcesy w oknie obrony (Wyślizg: `umiejetnosc: akrobatyka`). W jednym oknie rzutu można
+  zaznaczyć tylko jedną zamianę naraz.
 - Pola innej umiejętności (tylko przy `zamianaUmiejetnosci`): `umiejetnosc` to ta, którą wolno testować zamiast
   zwykłej, np. `akrobatyka`. Test idzie wtedy jej atrybutem (Akrobatyka: Zręczność); tylko umiejętność bojowa
   zamiast bojowej (Broń Ciężka zamiast Lekkiej) zostawia atrybut broni. `rodzajBroni` (np. `palna`) i `nazwaBroni`

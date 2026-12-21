@@ -49,6 +49,8 @@ export function policzWiersz(w, ile) {
   const ileNieujemne = Math.max(0, Math.floor(n(ile)));
   const razy = Math.floor(ileNieujemne / w.liczba.coIle);
   const premie = Object.fromEntries(Object.entries(w.liczba.baza).map(([k, v]) => [k, v * razy]));
+  // `od`: wartość przed wpisaniem liczby (Wyślizg: sukcesy zamiast Zręczności, czyli od −Zręczność).
+  if (w.liczba.od) premie.wartosc = n(premie.wartosc) + n(w.liczba.od);
   return { ...w, ...premie, liczba: { ...w.liczba, ile: ileNieujemne } };
 }
 
@@ -79,8 +81,58 @@ export function zamianyAtrybutu(efekty, { umiejetnosc, atrybut, pule = {} }) {
   return efekty.filter(e => e.rodzaj === "zamiana" && e.cel === umiejetnosc && e.atrybut && e.atrybut !== atrybut)
     .map(e => ({
       etykieta: e.zrodlo, wartosc: n(pule[e.atrybut]) - n(pule[atrybut]), aktywne: e.zawsze !== false, atut: true,
-      atrybut: e.atrybut, zamiast: atrybut
+      wyklucza: "zamiana", atrybut: e.atrybut, zamiast: atrybut
     }));
+}
+
+/** Reakcje obronne, których atrybut albo premię może zastąpić efekt `zamiana` (Wykalkulowany Unik, Zastawa, Wyślizg). */
+export const ZAMIANY_OBRONY = ["unik", "parowanie"];
+
+/**
+ * Atrybut Uniku z atutu (`zamiana: unik` z `atrybut`, działa zawsze), np. Wykalkulowany Unik: Intelekt zamiast
+ * Zręczności. Liczy go karta (rules/pochodne.mjs); null = zwykły atrybut Uniku.
+ * @returns {{atrybut:string, zrodlo:string}|null}
+ */
+export function atrybutUnikuZAtutow(efekty) {
+  const e = efekty.find(x => x.rodzaj === "zamiana" && x.cel === "unik" && x.atrybut && x.zawsze !== false);
+  return e ? { atrybut: e.atrybut, zrodlo: e.zrodlo ?? "" } : null;
+}
+
+/**
+ * Inny atrybut albo osobny test w reakcji obronnej (efekt `zamiana` z celem `unik` albo `parowanie`) jako wiersze
+ * okna obrony, do zaznaczenia. Unik: zastępuje atrybut Uniku, Parowanie: całą premię Parowania. Z `atrybut` wiersz
+ * ma różnicę puli (Zastawa: Siła zamiast Parowania); z `umiejetnosc` gracz wpisuje sukcesy z osobnego testu tej
+ * umiejętności (Wyślizg: sukcesy Akrobatyki zamiast Zręczności). Unik z `atrybut` bez `zawsze: false` liczy karta
+ * (atrybutUnikuZAtutow), więc tu go nie ma.
+ * @param {object[]} efekty
+ * @param {{reakcja:string, pule:Record<string, number>, atrybutUniku?:string, parowanie?:number}} obrona
+ *   `atrybutUniku`: atrybut, którym liczy się Unik; `parowanie`: premia Parowania z karty
+ */
+export function zamianyObrony(efekty, { reakcja, pule = {}, atrybutUniku = "zrecznosc", parowanie = 0 }) {
+  if (!ZAMIANY_OBRONY.includes(reakcja)) return [];
+  const baza = reakcja === "unik" ? n(pule[atrybutUniku]) : n(parowanie);
+  const zamiast = reakcja === "unik" ? atrybutUniku : "parowanie";
+  return efekty.filter(e => e.rodzaj === "zamiana" && e.cel === reakcja && (e.atrybut || e.umiejetnosc))
+    .filter(e => !(reakcja === "unik" && e.atrybut && e.zawsze !== false))
+    .map(e => e.umiejetnosc
+      ? { etykieta: e.zrodlo, wartosc: -baza, aktywne: false, atut: true, wyklucza: "zamiana", umiejetnosc: e.umiejetnosc, zamiast,
+          liczba: { co: e.umiejetnosc, coIle: 1, ile: 0, baza: { wartosc: 1 }, od: -baza } }
+      : { etykieta: e.zrodlo, wartosc: n(pule[e.atrybut]) - baza, aktywne: e.zawsze !== false, atut: true, wyklucza: "zamiana",
+          atrybut: e.atrybut, zamiast });
+}
+
+/**
+ * Wiersze, które się wykluczają (to samo pole `wyklucza`, np. różne zamiany atrybutu albo umiejętności jednego
+ * rzutu): zaznaczony zostaje tylko pierwszy, reszta jest odznaczona, bo razem dałyby złą pulę.
+ */
+export function jedenZGrupy(wiersze) {
+  const zajete = new Set();
+  return wiersze.map(w => {
+    if (!w.wyklucza || w.aktywne === false) return w;
+    if (zajete.has(w.wyklucza)) return { ...w, aktywne: false };
+    zajete.add(w.wyklucza);
+    return w;
+  });
 }
 
 /**
@@ -105,7 +157,7 @@ export function zamianyUmiejetnosciZAtutow(efekty, { umiejetnosc, atrybut, bron 
       const nowyAtrybut = UMIEJETNOSCI_BOJOWE.includes(e.umiejetnosc) && UMIEJETNOSCI_BOJOWE.includes(umiejetnosc)
         ? atrybut : UMIEJETNOSCI[e.umiejetnosc].atrybut;
       const wartosc = n(pula(nowyAtrybut, e.umiejetnosc)) - n(pula(atrybut, umiejetnosc));
-      return { etykieta: e.zrodlo, wartosc, aktywne: e.zawsze !== false && wartosc > 0, atut: true,
+      return { etykieta: e.zrodlo, wartosc, aktywne: e.zawsze !== false && wartosc > 0, atut: true, wyklucza: "zamiana",
         umiejetnosc: e.umiejetnosc, atrybut: nowyAtrybut, zamiast: umiejetnosc };
     });
 }

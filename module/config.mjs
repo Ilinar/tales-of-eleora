@@ -305,7 +305,9 @@ export const EFEKTY_ATUTOW = {
   bron:       { cele: ["penetracja", "krwawienie", "oszolomienie", "nadwyzka", "obrazenia"] },
   reakcja:    { cele: null },
   // Test umiejętności (cel) innym atrybutem (pole `atrybut`), np. Zręczny Pięściarz: Walka Wręcz Zręcznością.
-  zamiana:    { cele: Object.keys(UMIEJETNOSCI) },
+  // Cele `unik` i `parowanie` (rules/atuty.mjs → zamianyObrony): inny atrybut zamiast atrybutu Uniku albo premii
+  // Parowania (Wykalkulowany Unik, Zastawa) albo sukcesy osobnego testu umiejętności z pola `umiejetnosc` (Wyślizg).
+  zamiana:    { cele: [...Object.keys(UMIEJETNOSCI), "unik", "parowanie"] },
   // Darmowe działanie (cel z DARMOWE_DZIALANIA): pozycja na liście akcji, która nie zużywa Akcji ani Reakcji.
   // Pola `nazwa` (nazwa pozycji, domyślnie nazwa atutu) i `opis` (kiedy wolno), np. Bum, Kwiat, Odebranie.
   darmowe:    { cele: Object.keys(DARMOWE_DZIALANIA) },

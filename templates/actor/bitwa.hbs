@@ -249,6 +249,7 @@
         <button type="button" data-action="akcja" data-akcja="rzutObrony" data-reakcja="unik" data-tooltip="EL.Obrona.rzut"><i class="fa-solid fa-dice-d6"></i></button></div>
       <details data-id="unik"><summary>{{localize "EL.Szczegoly"}}</summary>
         <div class="stat"><label>{{localize "EL.Unik.atrybut"}}</label><select name="system.unik.atrybut">{{selectOptions opcjeAtrybutow selected=s.unik.atrybut}}</select></div>
+        {{#if s.unik.atrybutAtutu}}<p class="wskazowka">{{localize "EL.Unik.atrybutAtutu" zrodlo=s.unik.atrybutAtutu.zrodlo atrybut=(localize s.unik.atrybutAtutu.etykieta)}}</p>{{/if}}
         {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.unik.bonusy" lista=s.unik.bonusy}}
         {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.unik.atrybuty" lista=s.unik.atrybuty opcje=opcjeAtrybutow}}
       </details>

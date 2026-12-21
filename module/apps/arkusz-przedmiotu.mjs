@@ -52,6 +52,8 @@ function efektyDoEdycji(efekty, nakladany = false) {
       maAtrybut: e.rodzaj === "zamiana",
       // Inna umiejętność zamiast zwykłej: którą, i przy jakiej broni (rodzaj, fragment nazwy).
       zamianaUmiejetnosci: e.rodzaj === "zamianaUmiejetnosci",
+      // Unik i Parowanie innym atrybutem albo sukcesami osobnego testu (pole umiejętności).
+      maTestObrony: e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel),
       maAtak: e.rodzaj === "bron" || e.rodzaj === "stan",
       // Koszt rozwoju atrybutu: mnożnik „× nowy poziom” zamiast zwykłego (0 = zwykły).
       maMnoznik: e.rodzaj === "kosztRozwoju" && e.cel !== "nowaUmiejetnosc",
@@ -248,7 +250,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       // Pola stanu po trafieniu są ukryte przy innych rodzajach.
       if (e.rodzaj !== "stan") Object.assign(e, { prog: 0, coIlePrzebic: 0 });
       if (!["stan", "zamianaUmiejetnosci"].includes(e.rodzaj)) e.rodzajBroni = "";
-      if (e.rodzaj !== "zamianaUmiejetnosci") Object.assign(e, { umiejetnosc: "", nazwaBroni: "" });
+      if (e.rodzaj !== "zamianaUmiejetnosci") e.nazwaBroni = "";
+      if (e.rodzaj !== "zamianaUmiejetnosci" && !(e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel))) e.umiejetnosc = "";
       if (e.rodzaj !== "kosztRozwoju" || e.cel === "nowaUmiejetnosc") e.mnoznik = 0;
       if (!["obrazenia", "stan"].includes(e.rodzaj)) e.typ = "";
       if (!["bron", "stan"].includes(e.rodzaj)) e.atak = "";
