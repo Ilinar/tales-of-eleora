@@ -2,6 +2,7 @@
  * Skrypty atutów (pole `skrypt`, config.SKRYPTY_ATUTOW): działania jednorazowe albo zbyt rozbudowane na efekty.
  * Tu tylko obliczenia, bez globali Foundry; wywołania są w walka/atak.mjs.
  */
+import { PREPARATY_ATUTOW } from "../config.mjs";
 
 /**
  * Skrypty z aktywnych atutów postaci.
@@ -80,3 +81,53 @@ export function wierszeTysiacaCiec({ zrodlo, intuicja, obrazeniaBroni, trafienia
       premiaBroni: -(Number(obrazeniaBroni) || 0), premiaObrazen: Number(trafienia) || 0 }
   ];
 }
+
+/**
+ * Preparaty nałożone atutem: aktywne efekty czasowe postaci z polem `preparat` znanego skryptu (PREPARATY_ATUTOW).
+ * @param {{id?: string, type: string, system: {aktywna?: boolean, preparat?: object}}[]} items  przedmioty postaci
+ * @returns {{skrypt: string, zrodlo: string, nazwa: string, opis: string, receptura: string, efekt: string}[]}
+ */
+export function preparatyPostaci(items = []) {
+  return items.filter(i => i.type === "efekt" && i.system?.aktywna !== false && PREPARATY_ATUTOW[i.system?.preparat?.skrypt])
+    .map(i => ({ ...i.system.preparat, efekt: i.id ?? "" }));
+}
+
+/**
+ * Wiersze okna ataku z preparatów postaci, które działają przy jej ataku (`przyAtaku`: każdy albo tylko wręcz).
+ * Wiersz jest zaznaczony: preparat już trwa, gracz odznacza go np. przy ataku inną bronią.
+ * @param {object[]} preparaty  preparatyPostaci
+ * @param {{wrecz?: boolean}} atak
+ */
+export function wierszePreparatow(preparaty = [], { wrecz = false } = {}) {
+  return preparaty.filter(p => {
+    const k = PREPARATY_ATUTOW[p.skrypt]?.przyAtaku;
+    return k === "kazdy" || (k === "wrecz" && wrecz);
+  }).map(p => ({
+    etykieta: p.nazwa, wartosc: 0, atut: true,
+    preparat: { nazwa: p.nazwa, opis: p.opis, zrodlo: p.zrodlo, receptura: p.receptura, zawsze: !!PREPARATY_ATUTOW[p.skrypt].zawsze }
+  }));
+}
+
+/**
+ * Preparaty z ataku, które działają na ten cel: po obronie, na trafionym, a z `zawsze` na każdym celu ataku.
+ * @param {{preparaty?: object[]}} efekty  efekty ataku z karty
+ * @param {{trafienie?: boolean}|null} wynik  wynik celu (wynikCelu); null = cel jeszcze się nie bronił
+ */
+export const preparatyCelu = (efekty = {}, wynik = null) =>
+  wynik ? (efekty?.preparaty ?? []).filter(p => p.zawsze || wynik.trafienie) : [];
+
+/**
+ * Preparaty obrońcy, które działają na atakującego (`gdyAtakowany`): przy każdym ataku albo tylko przy trafieniu.
+ * `warunek`: klucz tekstu z dodatkowym warunkiem (Ropucha: tylko ugryzienie).
+ * @param {object[]} preparaty  preparatyPostaci obrońcy
+ * @param {{trafienie?: boolean}} wynik
+ */
+export function preparatyObroncy(preparaty = [], { trafienie = false } = {}) {
+  return preparaty.filter(p => {
+    const k = PREPARATY_ATUTOW[p.skrypt]?.gdyAtakowany;
+    return k === "kazdy" || (k === "trafienie" && trafienie);
+  }).map(p => ({ ...p, warunek: PREPARATY_ATUTOW[p.skrypt].warunek ?? "" }));
+}
+
+/** Czy któryś preparat chroni przed obrażeniami z Podpalenia (Salamandra). */
+export const bezObrazenPodpalenia = (preparaty = []) => preparaty.some(p => PREPARATY_ATUTOW[p.skrypt]?.bezPodpalenia);

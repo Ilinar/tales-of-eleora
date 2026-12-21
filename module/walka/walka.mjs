@@ -15,6 +15,7 @@
 import { SYSTEM_ID } from "../config.mjs";
 import { policzObrazenia, obrazeniaStanuPoAtutach } from "../rules/obrazenia.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
+import { preparatyPostaci, bezObrazenPodpalenia } from "../rules/skrypty.mjs";
 import { krwawieniePoTurze } from "../rules/krwawienie.mjs";
 import { porownajInicjatywe, losRemisu, czyZaskoczony } from "../rules/inicjatywa.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -142,6 +143,7 @@ export function zarejestrujHookiWalki() {
  * Wyjątek: postać umierająca (0 Zdrowia od Fizycznych) krwawi, dopóki ktoś jej nie opatrzy albo nie uleczy.
  * Podpalenie: nieuniknione Fizyczne równe poziomowi, potem poziom rośnie o 1.
  * Atuty z `ochrona: krwawienie|podpalenie` zmieniają te obrażenia (Utrata Nerki: o 1 większe z Krwawienia).
+ * Aktywny Tatuaż Mazari: Salamandra (preparat z `bezPodpalenia`): Podpalenie nie zadaje obrażeń, ale dalej rośnie.
  */
 export async function stanyNaKoniecTury(aktor) {
   const stany = aktor.stany;
@@ -156,7 +158,8 @@ export async function stanyNaKoniecTury(aktor) {
     if (po.minely.length) await aktor.deleteEmbeddedDocuments("ActiveEffect", po.minely);
   }
   if (stany.podpalenie) {
-    obrazenia.push(policzObrazenia({ typ: "fizyczne", bazowe: obrazeniaStanuPoAtutach(stany.podpalenie, ochrona, "podpalenie"), nieuniknione: true }));
+    const bazowe = bezObrazenPodpalenia(preparatyPostaci(aktor.items.contents)) ? 0 : obrazeniaStanuPoAtutach(stany.podpalenie, ochrona, "podpalenie");
+    obrazenia.push(policzObrazenia({ typ: "fizyczne", bazowe, nieuniknione: true }));
     opisy.push(game.i18n.localize("EL.Stan.podpalenie.nazwa"));
     await aktor.podsycPodpalenie();
   }

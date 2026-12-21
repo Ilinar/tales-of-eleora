@@ -80,6 +80,7 @@ function efektDoPliku(e, { cecha = false } = {}) {
     if (e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
   }
   if (rodzaj === "poteznyAtak" && e.cel === "pelnaSila" && e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
+  if (rodzaj === "bron" && e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
   if (rodzaj === "stan") {
     if (e.typ) w.typ = e.typ;
     if (e.prog > 0) w.prog = e.prog;

@@ -28,7 +28,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 2.1: Kara dla przeciwnika
 - [x] Etap 2.2: Pamięć przez kilka tur
 - [x] Etap 2.3: Inny wynik ataku
-- [ ] Etap 2.4: Preparaty alchemiczne w walce
+- [x] Etap 2.4: Preparaty alchemiczne w walce
 - [ ] Etap 2.5: Automatyczne warunki (Szał, Powalenie, Unieruchomienie, rodzaj broni)
 - [ ] Przegląd etapu 2
 - [ ] Etap 3.1: Kości Brawury i Łzy Svara
@@ -224,11 +224,11 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 2.4: Preparaty alchemiczne w walce
 
-- [ ] Wychowanek Akademii: Akademia Techniczna w Krygu (`wychowanek-akademii-akademia-techniczna-w-krygu.md`)
-- [ ] Wychowanek Akademii: Akademia Wojenna w Żagwi (`wychowanek-akademii-akademia-wojenna-w-zagwi.md`)
-- [ ] Tatuaż Mazari: Ropucha (`tatuaz-mazari-ropucha.md`)
-- [ ] Tatuaż Mazari: Salamandra (`tatuaz-mazari-salamandra.md`)
-- [ ] Podpalona Broń (`podpalona-bron.md`)
+- [x] Wychowanek Akademii: Akademia Techniczna w Krygu (`wychowanek-akademii-akademia-techniczna-w-krygu.md`)
+- [ ] Wychowanek Akademii: Akademia Wojenna w Żagwi (`wychowanek-akademii-akademia-wojenna-w-zagwi.md`): sam opis; wybuchy preparatów czekają na obszary na mapie
+- [x] Tatuaż Mazari: Ropucha (`tatuaz-mazari-ropucha.md`)
+- [x] Tatuaż Mazari: Salamandra (`tatuaz-mazari-salamandra.md`)
+- [x] Podpalona Broń (`podpalona-bron.md`)
 
 ### Etap 2.5: Automatyczne warunki
 

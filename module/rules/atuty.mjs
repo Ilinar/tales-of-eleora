@@ -333,6 +333,8 @@ export const karaHartu = wiersze => wiersze.filter(w => w.aktywne && w.hartPrzec
 export function wierszeBroniZAtutow(efekty, atak = null, pule = {}) {
   return efekty.filter(e => e.rodzaj === "bron" && n(e.wartosc))
     .filter(e => !e.atak || (atak && pasujeDoAtaku(e.atak, atak)))
+    // `rodzajBroni`: tylko przy ataku bronią tego rodzaju (Akademia Techniczna w Krygu: palna).
+    .filter(e => !e.rodzajBroni || (atak?.rodzaje ?? []).includes(e.rodzajBroni))
     // Próg Zacięcia tylko przy broni, która może się zaciąć (atak.zaciecie: jej próg, 0 = nie zacina się).
     .filter(e => e.cel !== "zaciecie" || n(atak?.zaciecie) > 0)
     .map(e => {

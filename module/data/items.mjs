@@ -230,7 +230,10 @@ export class EfektData extends foundry.abstract.TypeDataModel {
       opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(),
       stany: new f.ArrayField(new f.SchemaField({ stan: tekst("oszolomienie"), poziom: liczba(1, { min: 1 }) })),
       tury: liczba(1, { min: 0 }), swiezy: new f.BooleanField({ initial: false }), zrodlo: tekst(), klucz: tekst(),
-      koniec: koniec(), uzywajacy: tekst()
+      koniec: koniec(), uzywajacy: tekst(),
+      // Preparat alchemiczny nałożony atutem (config.PREPARATY_ATUTOW, walka/preparaty.mjs): skrypt atutu, nazwa
+      // i opis receptury (sam tekst) oraz id receptury na postaci (jej efekt nakładany).
+      preparat: new f.SchemaField({ skrypt: tekst(), zrodlo: tekst(), nazwa: tekst(), opis: tekst(), receptura: tekst() })
     };
   }
 }

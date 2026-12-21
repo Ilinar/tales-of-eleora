@@ -9,6 +9,7 @@ import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany } from "../rules/obrazenia.mjs";
 import { cechyBroni } from "../rules/bron.mjs";
+import { preparatyCelu } from "../rules/skrypty.mjs";
 import { wydajHeroizm } from "../rules/heroizm.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 import { poTrafieniu } from "../walka/pamiec.mjs";
@@ -143,7 +144,9 @@ function kontekst(karta) {
             id: s.id, poziom: s.poziom, zastosowano: cel.zastosowano?.[s.id],
             nazwa: game.i18n.localize(`EL.Stan.${s.id}.nazwa`) + (s.poziom > 1 ? ` (${s.poziom})` : "")
           })),
-          reakcjaNazwa: cel.obrona ? game.i18n.localize(`EL.Reakcja.${cel.obrona.reakcja}`) : ""
+          reakcjaNazwa: cel.obrona ? game.i18n.localize(`EL.Reakcja.${cel.obrona.reakcja}`) : "",
+          // Preparaty z ataku (Podpalona Broń, Salamandra), które działają na ten cel: nazwa i opis receptury.
+          preparaty: preparatyCelu(karta.atak.efekty, wynik)
         };
       })
     };

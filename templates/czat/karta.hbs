@@ -161,6 +161,9 @@
           {{/if}}
         </div>
         {{/if}}
+        {{#each preparaty}}
+        <p class="preparat"><strong>{{nazwa}}</strong> ({{zrodlo}}){{#if opis}}: {{opis}}{{/if}}</p>
+        {{/each}}
       {{/if}}
     </li>
     {{else}}

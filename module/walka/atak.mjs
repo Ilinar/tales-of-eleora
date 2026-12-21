@@ -7,7 +7,9 @@ import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
-import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, atakBezCelowania } from "../rules/skrypty.mjs";
+import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, atakBezCelowania, preparatyPostaci,
+  wierszePreparatow } from "../rules/skrypty.mjs";
+import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
@@ -175,7 +177,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   }
   w.push(...zmianyObrazen(atuty, atak).map(x => ({ ...x, opis: `→ ${L(`EL.Obrazenia.${x.typ}`)}` })));
   // Próg Zacięcia z atutów tylko przy broni, która może się zaciąć.
-  w.push(...wierszeBroniZAtutow(atuty, { ...atak, zaciecie: bron.zaciecie }, pule).map(x => ({ ...x, opis: opisDzialania(x) })));
+  w.push(...wierszeBroniZAtutow(atuty, { ...atak, rodzaje: r, zaciecie: bron.zaciecie }, pule).map(x => ({ ...x, opis: opisDzialania(x) })));
   // Stany po trafieniu z atutów: tylko przy pasującym ataku i rodzaju broni.
   w.push(...wierszeStanowZAtutow(atuty, { ...atak, rodzaje: r }).map(x => ({ ...x, opis: opisDzialania(x) })));
   // Skrypty atutów celu: Specjalizacja w Broni: Krótka (kara dla atakującego bronią inną niż Krótka).
@@ -198,6 +200,9 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   w.push(...wierszeWynikuAtaku(s.skrypty ?? [], zdolnosc, { sila: s.atrybuty.sila?.pula ?? 0, obrazeniaBroni: bron.obrazenia })
     .map(x => ({ ...x, opis: x.pudlo ? game.i18n.format("EL.Walka.opisPudla", { ile: x.pudlo })
       : x.bezObrazen ? L("EL.Walka.opisBezObrazen") : L("EL.Walka.opisZPrzebic") })));
+  // Preparaty nałożone atutem (Podpalona Broń, Salamandra): efekt receptury na celu ataku.
+  w.push(...wierszePreparatow(preparatyPostaci(aktor.items.contents), atak)
+    .map(x => ({ ...x, opis: game.i18n.format(x.preparat.zawsze ? "EL.Walka.opisPreparatuZawsze" : "EL.Walka.opisPreparatu", { zrodlo: x.preparat.zrodlo }) })));
   // Celowanie z atutów: kości przy ataku na Oznaczony cel, obrażenia i przebicie za zużyte poziomy Celowania.
   w.push(...wierszeCelowaniaZAtutow(atuty, { celowanie: p.celowanie, oznaczony: p.oznaczenie })
     .map(x => ({ ...x, opis: x.premiaObrazen || x.premiaPenetracji ? opisDzialania(x) : L("EL.Walka.oznaczenie") })));
@@ -245,7 +250,9 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
     ui.notifications.warn(game.i18n.localize("EL.Uwaga.oslepionyNiesasiedni"));
   }
   const miejsce = await new Roll("1d6").evaluate();
-  const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "", premiaPenetracji: 0, nadwyzka: 0, poziomyStanow: {}, stanyAtutow: [] };
+  const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "", premiaPenetracji: 0, nadwyzka: 0, poziomyStanow: {}, stanyAtutow: [], preparaty: [] };
+  // Przyciski „Nałóż” na karcie: zdolność, broń i receptury zaznaczonych preparatów (dopisywane przed rzutem).
+  const nakladanie = [zdolnosc?.nakladanie, daneNakladania(aktor, item)].filter(Boolean);
 
   const wynik = await przeprowadzTest(aktor, {
     tytul: `${zdolnosc?.nazwa ?? game.i18n.localize(koszt === "reakcja" ? "EL.Atak.okazyjny" : "EL.Atak.tytul")}: ${bron.nazwa}`,
@@ -268,6 +275,12 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
         // Inny wynik ataku: obrażenia przy pudle (Przytłaczająca Siła), trafienie bez obrażeń (Rozpoznanie Gruntu).
         if (w.pudlo) efekty.pudlo = Math.max(efekty.pudlo ?? 0, w.pudlo);
         if (w.bezObrazen) efekty.bezObrazen = true;
+        // Preparat (Podpalona Broń, Salamandra): opis na karcie, a efekt receptury jak efekt broni (na trafionym).
+        if (w.preparat) {
+          efekty.preparaty.push(w.preparat);
+          const d = nakladanieReceptury(aktor, w.preparat.receptura);
+          if (d) nakladanie.push({ ...d, bron: true, prog: 0 });
+        }
         for (const [stan, ile] of Object.entries(w.poziomStanu ?? {})) {
           efekty.poziomyStanow[stan] = Math.max(efekty.poziomyStanow[stan] ?? 0, ile);
         }
@@ -275,7 +288,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
       // Atuty obniżające próg Zacięcia (Rusznikarz): karta ataku i stan broni po strzale liczą się z nowym progiem.
       bron.zaciecie = progZacieciaPoAtutach(bron.zaciecie, wybor.wiersze);
     },
-    dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), nakladanie: [zdolnosc?.nakladanie, daneNakladania(aktor, item)].filter(Boolean), atak: { bron, efekty, cele, miejsce: miejsce.total,
+    dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), nakladanie, atak: { bron, efekty, cele, miejsce: miejsce.total,
       amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null,
       nienaladowana: !!bron.sledziLadowanie && !item.system.ladowanie.naladowana } },
     dodatkoweRzuty: [miejsce]
@@ -533,4 +546,6 @@ async function poObronie(aktor, karta, cel, reakcja) {
     await naCzat(`<h3>${foundry.utils.escapeHTML(s.zrodlo)}</h3><p>${foundry.utils.escapeHTML(game.i18n.format("EL.Atut.skrypty.poParowaniuCzat", { nazwa: aktor.name, cel: atakujacy.name }))}</p>`,
       { aktor, nakladanie: d });
   }
+  // Preparaty obrońcy działające na atakującego (Tatuaż Mazari: Salamandra, Ropucha).
+  await preparatyPoObronie(aktor, atakujacy, { trafienie: !!wynik.trafienie });
 }

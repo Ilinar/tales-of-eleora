@@ -56,7 +56,7 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       // Przy kościach do puli „× poziom” może wskazać też umiejętność (Specjalizacja w Broni: Uniwersalna).
       opcjeNaPoziom: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta), ...(e.rodzaj === "pula" ? opcje(UMIEJETNOSCI, v => v.etykieta) : {}) },
       // Kości do puli i pełna Siła Potężnego Ataku tylko przy broni tego rodzaju; próg Celowania przy „zużywa Celowanie”.
-      maRodzajBroni: e.rodzaj === "pula" || (e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila"),
+      maRodzajBroni: ["pula", "bron"].includes(e.rodzaj) || (e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila"),
       maProgCelowania: e.rodzaj === "pula" && e.atak === "celowanie",
       maTyp: e.rodzaj === "obrazenia" || e.rodzaj === "stan",
       // Przy stanie pusty typ znaczy „obrażenia każdego typu”, przy zmianie typu obrażeń: „brak”.
@@ -268,7 +268,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       // Pola stanu po trafieniu są ukryte przy innych rodzajach.
       if (e.rodzaj !== "stan") e.coIlePrzebic = 0;
       if (e.rodzaj !== "stan" && !(e.rodzaj === "pula" && e.atak === "celowanie")) e.prog = 0;
-      if (!["stan", "zamianaUmiejetnosci", "pula"].includes(e.rodzaj) && !(e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila")) e.rodzajBroni = "";
+      if (!["stan", "zamianaUmiejetnosci", "pula", "bron"].includes(e.rodzaj) && !(e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila")) e.rodzajBroni = "";
       if (e.rodzaj !== "zamianaUmiejetnosci") e.nazwaBroni = "";
       if (e.rodzaj !== "zamianaUmiejetnosci" && !(e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel))) e.umiejetnosc = "";
       if (e.rodzaj !== "kosztRozwoju" || e.cel === "nowaUmiejetnosc") e.mnoznik = 0;

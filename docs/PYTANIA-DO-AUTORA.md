@@ -133,6 +133,15 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    Przyjęte: nic nie zmienia w Foundry. Czy przyjęte Celowanie wlicza się do limitu 3? Przyjęte: tak.
 55. **Postawa Róży**: czy Pancerz równy Krzepie liczy się z Krzepą z modyfikatorem? Przyjęte: tak. Czy premie do Pancerza
    z atutów i ręczne poprawki dochodzą do wyższej z wartości? Przyjęte: tak.
+56. **Podpalona Broń**: czy efekt oliwy działa tylko przy trafieniu? Przyjęte: tak. „Oliwa wystarcza na 3 Podpalenia”:
+   czy jedna oliwa starcza na trzy użycia tej reakcji? Przyjęte: tak, a zużycie oliwy gracz liczy sam.
+57. **Tatuaż Mazari: Salamandra**: „efekt wyzwala się zawsze, gdy ktoś cię zaatakuje bądź gdy ty kogoś zaatakujesz
+   wręcz”: czy także przy chybieniu? Przyjęte: tak, przy każdym ataku. Ile kosztuje natarcie ciała oliwą i jak długo
+   działa? Przyjęte: akcja Interakcji, 3 tury jak oliwa na obszarze (do początku trzeciej tury używającego).
+58. **Tatuaż Mazari: Ropucha**: ile kosztuje wypicie trucizny i jak długo działa? Przyjęte: akcja Interakcji, bez limitu
+   tur (gracz usuwa efekt sam). Czy działa jak trucizna na broni, czyli na pierwsze 3 ugryzienia?
+59. **Wychowanek Akademii: Akademia Wojenna w Żagwi**: czy punkt Obrażeń Fizycznych z wybuchu dostaje każdy w obszarze
+   preparatu, czy tylko trafiony bezpośrednio? Na razie system nie liczy wybuchów, więc dolicza go MG.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

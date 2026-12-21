@@ -259,8 +259,8 @@ function sprawdzEfekty(lista, def = {}) {
         wynik.prog = e.prog;
       }
       if (e.rodzajBroni !== undefined) {
-        if (!["zamianaUmiejetnosci", "pula"].includes(rodzaj) && !(rodzaj === "poteznyAtak" && wynik.cel === "pelnaSila")) {
-          throw new Error(`${gdzie}: „rodzajBroni” działa tylko przy „stan”, „pula”, „zamianaUmiejetnosci” i „poteznyAtak: pelnaSila”`);
+        if (!["zamianaUmiejetnosci", "pula", "bron"].includes(rodzaj) && !(rodzaj === "poteznyAtak" && wynik.cel === "pelnaSila")) {
+          throw new Error(`${gdzie}: „rodzajBroni” działa tylko przy „stan”, „pula”, „bron”, „zamianaUmiejetnosci” i „poteznyAtak: pelnaSila”`);
         }
         if (rodzaj !== "zamianaUmiejetnosci") wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
       }

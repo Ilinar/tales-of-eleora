@@ -524,3 +524,14 @@ test("Pancerz zamiast zbroi z „× poziom” w efekcie nakładanym wraca z Foun
   assert.equal(d.skrypt, "dwaSztychy");
   assert.deepEqual(d.czasowy.efekty.map(e => [e.rodzaj, e.cel, e.naPoziom]), [["zamiastZbroi", "pancerz", "krzepa"]]);
 });
+
+test("„rodzajBroni” przy „bron” wraca z Foundry bez zmian, a przy „limit” to błąd", t => {
+  const dir = katalog(t);
+  const atut = { name: "Kryg", type: "cecha", system: { opis: "", rodzaj: "pozytywna", koszt: 20, skrypt: "",
+    efekty: [efekt({ rodzaj: "bron", cel: "obrazenia", wartosc: 1, rodzajBroni: "palna", zawsze: false })] } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  const [e] = czytaj(dir, "atuty/kryg.md").system.efekty;
+  assert.deepEqual([e.rodzaj, e.cel, e.rodzajBroni, e.zawsze], ["bron", "obrazenia", "palna", false]);
+  assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [{ limit: "akcje", rodzajBroni: "palna" }] }, opis: "" }),
+    /rodzajBroni/);
+});

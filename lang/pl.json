@@ -216,6 +216,8 @@
       "opisPudla": "przy chybieniu {ile} Obuchowych",
       "opisBezObrazen": "trafienie bez obrażeń, za to Celowanie +1",
       "opisZPrzebic": "obrażenia broni 0, zostają Przebicia",
+      "opisPreparatu": "{zrodlo}: efekt na trafionym",
+      "opisPreparatuZawsze": "{zrodlo}: efekt na każdym celu ataku",
       "polFlanka": "Pół flanka",
       "flanka": "Flanka",
       "kosci": "kości",
@@ -666,7 +668,10 @@
         "dwaSztychy": "Dwa Sztychy: atak z akcji atutu zadaje obrażenia równe Przebiciom",
         "dwaSztychyObrazenia": "Dwa Sztychy: obrażenia z Przebić",
         "rozpoznanieGruntu": "Rozpoznanie Gruntu: atak z akcji atutu bez Celowania, trafienie daje Celowanie +1 zamiast obrażeń",
-        "rozpoznanieGruntuWiersz": "Rozpoznanie Gruntu: bez obrażeń"
+        "rozpoznanieGruntuWiersz": "Rozpoznanie Gruntu: bez obrażeń",
+        "podpalonaBron": "Podpalona Broń: oliwa przy atakach do końca tury",
+        "salamandra": "Tatuaż Mazari: Salamandra: oliwa przy atakach wręcz i gdy ktoś cię atakuje",
+        "ropucha": "Tatuaż Mazari: Ropucha: wypita trucizna działa na tego, kto cię ugryzie"
       },
       "warunekOpis": "Kiedy działają efekty z odznaczonym „Działa zawsze”, np. „pod działaniem maści”. Na karcie postaci przy atucie pojawia się pole z tą nazwą do zaznaczenia.",
       "sytuacjaDomyslna": "warunek spełniony",
@@ -743,6 +748,13 @@
         "okrzyk": "Okrzyki", "okrzykWzmocnienie": "Okrzyki (mniej sukcesów na wzmocnienie)", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)",
         "heroizmSesji": "Kości Heroizmu na sesję poza limitem", "zaciecie": "Próg Zacięcia broni palnej (niższy o)"
       }
+    },
+    "Preparat": {
+      "wybierz": "Receptura",
+      "brak": "Postać nie zna żadnej receptury tego rodzaju: {rodzaj}. Dodaj recepturę do karty postaci.",
+      "czat": "{nazwa} używa preparatu: {preparat}.",
+      "naAtakujacego": "{nazwa}: efekt preparatu {preparat} działa na atakującego ({cel}).",
+      "ugryzienie": "Tylko gdy atak był ugryzieniem."
     },
     "Pamiec": {
       "pierwszyStan": "{nazwa}: {ile} × {stan} przepada ({zrodlo}).",

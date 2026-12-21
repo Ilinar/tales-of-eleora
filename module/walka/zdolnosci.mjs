@@ -12,6 +12,7 @@ import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
 import { testStatystyki } from "./testy.mjs";
 import { rzutZaklecia, rzutOkrzyku } from "./magia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
+import { uzyjPreparatu } from "./preparaty.mjs";
 
 let podstawowe = [];
 
@@ -133,6 +134,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     case "poteznyAtak": return aktor.poteznyAtak({ koszt: rodzaj });
     case "unik": case "parowanie": return rzutObrony(aktor, z.wywolanie, { szybki });
     case "odskok": return testStatystyki(aktor, "odskok", { szybki });
+    // Preparat w walce (Podpalona Broń, Tatuaż Mazari): wybór receptury i efekt na postaci.
+    case "preparat": return item && uzyjPreparatu(aktor, item, { koszt: rodzaj, szybki });
     case "wyzwolenie":
       // Przyciski Hart / Zwinność; klik w samą nazwę (np. Iluzja, test Percepcji) tylko pokazuje opis.
       if (["hart", "zwinnosc"].includes(wariant)) return testStatystyki(aktor, wariant, { szybki, reakcja: true, podtytul: "EL.Hart.wyzwolenie" });

@@ -1055,3 +1055,35 @@ test("Postawa Róży: Pancerz równy Krzepie zastępuje zbroję, gdy jest wyższ
   assert.equal(policzPochodne(s, { atuty: e, pancerze: [{ pancerz: 2 }] }).pancerz.wartosc, 3);
   assert.equal(policzPochodne(postac({ krzepa: 3 }), { atuty: e, pancerze: [{ pancerz: 4 }] }).pancerz.wartosc, 4);
 });
+
+import { preparatyPostaci, wierszePreparatow, preparatyCelu, preparatyObroncy, bezObrazenPodpalenia } from "../module/rules/skrypty.mjs";
+
+test("preparaty w walce: pozycje okna ataku, efekt na celu i na atakującym (Podpalona Broń, Salamandra, Ropucha)", () => {
+  const efekt = (id, skrypt, nazwa, aktywna = true) => ({ id, type: "efekt",
+    system: { aktywna, preparat: { skrypt, zrodlo: `Atut ${skrypt}`, nazwa, opis: `Opis ${nazwa}`, receptura: `r-${id}` } } });
+  const items = [efekt("a", "podpalonaBron", "Ognista Oliwa"), efekt("b", "salamandra", "Oliwa z Sennika"), efekt("c", "ropucha", "Głupik"),
+    efekt("d", "salamandra", "Wyłączona", false), { id: "e", type: "efekt", system: { preparat: { skrypt: "" } } }, { id: "f", type: "cecha", system: {} }];
+  const prep = preparatyPostaci(items);
+  assert.deepEqual(prep.map(p => [p.nazwa, p.efekt]), [["Ognista Oliwa", "a"], ["Oliwa z Sennika", "b"], ["Głupik", "c"]]);
+  // Atak dystansowy: tylko Podpalona Broń; wręcz także Salamandra, która działa na każdym celu.
+  assert.deepEqual(wierszePreparatow(prep, { wrecz: false }).map(w => w.etykieta), ["Ognista Oliwa"]);
+  const wiersze = wierszePreparatow(prep, { wrecz: true });
+  assert.deepEqual(wiersze.map(w => [w.etykieta, w.wartosc, w.preparat.zawsze, w.preparat.receptura]),
+    [["Ognista Oliwa", 0, false, "r-a"], ["Oliwa z Sennika", 0, true, "r-b"]]);
+  const efekty = { preparaty: wiersze.map(w => w.preparat) };
+  assert.deepEqual(preparatyCelu(efekty, null), []);
+  assert.deepEqual(preparatyCelu(efekty, { trafienie: false }).map(p => p.nazwa), ["Oliwa z Sennika"]);
+  assert.deepEqual(preparatyCelu(efekty, { trafienie: true }).map(p => p.nazwa), ["Ognista Oliwa", "Oliwa z Sennika"]);
+  // Obrońca: Salamandra przy każdym ataku, Ropucha tylko przy trafieniu i z dopiskiem o ugryzieniu.
+  assert.deepEqual(preparatyObroncy(prep, { trafienie: false }).map(p => p.nazwa), ["Oliwa z Sennika"]);
+  assert.deepEqual(preparatyObroncy(prep, { trafienie: true }).map(p => [p.nazwa, p.warunek]),
+    [["Oliwa z Sennika", ""], ["Głupik", "EL.Preparat.ugryzienie"]]);
+  assert.equal(bezObrazenPodpalenia(prep), true);
+  assert.equal(bezObrazenPodpalenia(prep.filter(p => p.skrypt !== "salamandra")), false);
+});
+
+test("atut „bron” z rodzajBroni: tylko przy ataku bronią tego rodzaju (Akademia Techniczna w Krygu)", () => {
+  const e = efektyAtutow([atut("Kryg", [efekt("bron", "obrazenia", { rodzajBroni: "palna", zawsze: false })])]);
+  assert.deepEqual(wierszeBroniZAtutow(e, { rodzaje: ["palna", "dystansowa"] }).map(w => [w.etykieta, w.premiaObrazen, w.aktywne]), [["Kryg", 1, false]]);
+  assert.deepEqual(wierszeBroniZAtutow(e, { rodzaje: ["sieczna"] }), []);
+});

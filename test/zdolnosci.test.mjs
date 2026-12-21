@@ -188,3 +188,15 @@ test("efekt „darmowe”: pozycja w grupie darmowych, z wbudowanym działaniem 
 test("każde wbudowane działanie efektu „darmowe” istnieje w kodzie", () => {
   for (const [cel, d] of Object.entries(DARMOWE_DZIALANIA)) if (d.wywolanie) assert.ok(d.wywolanie in WYWOLANIA_KODU, cel);
 });
+
+test("atut z preparatem w walce ma pozycję na liście akcji z kosztem z PREPARATY_ATUTOW", () => {
+  const items = [
+    { id: "p", name: "Podpalona Broń", type: "cecha", system: { skrypt: "podpalonaBron", opis: "", efekty: [] } },
+    { id: "s", name: "Tatuaż Mazari: Salamandra", type: "cecha", system: { skrypt: "salamandra", opis: "", efekty: [] } },
+    { id: "x", name: "Wyłączony", type: "cecha", system: { skrypt: "ropucha", opis: "", efekty: [], aktywna: false } }
+  ];
+  const lista = zdolnosciPostaci({ items });
+  assert.deepEqual(lista.map(z => [z.nazwa, z.koszt.rodzaj, z.wywolanie, z.itemId]),
+    [["Podpalona Broń", "reakcja", "preparat", "p"], ["Tatuaż Mazari: Salamandra", "akcja", "preparat", "s"]]);
+  assert.equal(toAtak(lista[1]), false);
+});

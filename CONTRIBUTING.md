@@ -333,6 +333,9 @@ nie ma ustawień: w oknie atutu wybiera się go z listy, a w pliku wpisuje jego 
 | `przytlaczajacaSila` | każdy atak postaci, który chybi, zadaje obrażenia Obuchowe równe połowie Siły (w górę); karta ataku ma przycisk „Zadaj obrażenia” | `szkoly-fechtunku/przytlaczajaca-sila.md` |
 | `dwaSztychy` | atak z ramki albo darmowego działania tego atutu: obrażenia broni 0, karta liczy obrażenia z samych Przebić | `szkoly-fechtunku/dwa-sztychy.md` |
 | `rozpoznanieGruntu` | atak z ramki tego atutu bez Celowania (go nie dodaje i nie zużywa); trafienie nie zadaje obrażeń, a atakujący dostaje przycisk „Celowanie +1” | `szkoly-fechtunku/rozpoznanie-gruntu.md` |
+| `podpalonaBron` | reakcja na liście: wybór oliwy z receptur postaci; do końca tury okno ataku ma pozycję oliwy, a karta ataku pokazuje jej opis (i „Nałóż”, gdy receptura ma efekt nakładany) na trafionym | `podpalona-bron.md` |
+| `salamandra` | akcja na liście: wybór oliwy na 3 tury; działa przy atakach wręcz na każdym celu i na każdego, kto atakuje postać (wiadomość po obronie); Podpalenie nie zadaje wtedy obrażeń | `tatuaz-mazari-salamandra.md` |
+| `ropucha` | akcja na liście: wybór trucizny bez limitu tur; działa na każdego, kto trafi postać (wiadomość po obronie, z dopiskiem o ugryzieniu) | `tatuaz-mazari-ropucha.md` |
 | `tysiacCiec` | atak z ramki tego atutu: Intuicja do puli, obrażenia broni 0, +1 obrażeń za każde wcześniejsze trafienie tego przeciwnika Tysiącem Cięć w tej walce | `szkoly-fechtunku/tysiac-ciec.md` |
 
 **Efekty** sprawiają, że Foundry liczy atut samo. To lista: każda pozycja zaczyna się od `- `, potem rodzaj efektu
@@ -345,7 +348,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `limit` | `akcje`, `reakcje`, `celowanie` | więcej Akcji lub Reakcji na turę; `celowanie`: najwięcej poziomów Celowania na jednym przeciwniku (zwykle 3, wartość ujemna zmniejsza) | `wartosc`, `zawsze` |
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
 | `ochrona` | `fizyczne`, `obuchowe`, `zatrucie`, `krwawienie`, `podpalenie` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń); `krwawienie` i `podpalenie`: obrażenia ze stanu na koniec tury | `wartosc`, `zawsze` |
-| `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia`, `zaciecie` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia; `zaciecie`: broń palna zacina się przy wyniku o tyle sukcesów niższym | `wartosc`, `zawsze`, `atak`, `naPoziom` (przy `penetracja`, `nadwyzka`, `obrazenia`), `zaKazde`, `coIle` |
+| `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia`, `zaciecie` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia; `zaciecie`: broń palna zacina się przy wyniku o tyle sukcesów niższym | `wartosc`, `zawsze`, `atak`, `rodzajBroni`, `naPoziom` (przy `penetracja`, `nadwyzka`, `obrazenia`), `zaKazde`, `coIle` |
 | `zamiana` | umiejętność, np. `walkaWrecz`, albo `unik`, `parowanie`, `szermiercza` | test tej umiejętności innym atrybutem; przy `unik` i `parowanie` inny atrybut zamiast atrybutu Uniku albo premii Parowania, albo sukcesy osobnego testu; przy `szermiercza` atrybut zamiast premii broni Szermierczej | `atrybut` albo (tylko `unik`, `parowanie`) `umiejetnosc`, `zawsze` |
 | `zamianaUmiejetnosci` | zwykła umiejętność, np. `walkaWrecz`, albo `atak` (atak bronią) | test albo atak inną umiejętnością (pole `umiejetnosc`) | `umiejetnosc` (wymagana), `rodzajBroni`, `nazwaBroni`, `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
@@ -376,6 +379,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   każdym ataku. Przy `pula` z `atak: celowanie` pole `prog` mówi, od ilu poziomów Celowania (Orle Oko: `prog: 3`).
 - `rodzajBroni` przy `pula`: kości tylko przy ataku bronią tego rodzaju, a w obronie, gdy postać ma założoną taką broń
   (Zaplanowana Reakcja: `rodzajBroni: szermiercza`). W zwykłym teście takiego efektu nie ma.
+- `rodzajBroni` przy `bron`: działanie tylko przy ataku bronią tego rodzaju (Akademia Techniczna w Krygu: `palna`)
 - Pola stanu po trafieniu (tylko przy `stan`): `prog` to najmniej obrażeń, które trafienie musi zadać (bez pola:
   wystarczy trafienie); `typ` każe liczyć tylko obrażenia tego typu (np. `fizyczne`); `rodzajBroni` (np. `sieczna`)
   pokazuje efekt tylko przy takiej broni; `coIlePrzebic: 2` daje 1 poziom więcej za każde 2 przebicia. Pozycja

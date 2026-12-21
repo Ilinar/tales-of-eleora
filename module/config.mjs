@@ -306,7 +306,7 @@ export const EFEKTY_ATUTOW = {
   ochrona:    { cele: Object.keys(TYPY_OBRAZEN) },
   // Działanie broni: dodatkowe przebicie Pancerza, poziomy stanu z broni, obrażenia za przebicie ponad Pancerz,
   // dodatkowe obrażenia, `zaciecie`: próg Zacięcia broni palnej niższy o `wartosc` (Rusznikarz). Pole `atak`
-  // (WARUNKI_ATAKU) zawęża efekt do rodzaju ataku.
+  // (WARUNKI_ATAKU) zawęża efekt do rodzaju ataku, a `rodzajBroni` do rodzaju broni.
   bron:       { cele: ["penetracja", "krwawienie", "oszolomienie", "nadwyzka", "obrazenia", "zaciecie"] },
   reakcja:    { cele: null },
   // Test umiejętności (cel) innym atrybutem (pole `atrybut`), np. Zręczny Pięściarz: Walka Wręcz Zręcznością.
@@ -400,7 +400,8 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   „Zadaj obrażenia” na karcie ataku;
  * - `dwaSztychy`: atak z akcji tego atutu zadaje obrażenia równe Przebiciom (obrażenia broni 0);
  * - `rozpoznanieGruntu`: atak z akcji tego atutu bez Celowania (nie dodaje go ani nie zużywa); trafienie nie zadaje
- *   obrażeń, a karta ataku ma przycisk „Celowanie +1” na trafionym przeciwniku.
+ *   obrażeń, a karta ataku ma przycisk „Celowanie +1” na trafionym przeciwniku;
+ * - `podpalonaBron`, `salamandra`, `ropucha`: preparat alchemiczny w walce (PREPARATY_ATUTOW).
  */
 export const SKRYPTY_ATUTOW = {
   karaBroniKrotkiej: { etykieta: "EL.Atut.skrypty.karaBroniKrotkiej" },
@@ -409,7 +410,29 @@ export const SKRYPTY_ATUTOW = {
   tysiacCiec: { etykieta: "EL.Atut.skrypty.tysiacCiec" },
   przytlaczajacaSila: { etykieta: "EL.Atut.skrypty.przytlaczajacaSila" },
   dwaSztychy: { etykieta: "EL.Atut.skrypty.dwaSztychy" },
-  rozpoznanieGruntu: { etykieta: "EL.Atut.skrypty.rozpoznanieGruntu" }
+  rozpoznanieGruntu: { etykieta: "EL.Atut.skrypty.rozpoznanieGruntu" },
+  podpalonaBron: { etykieta: "EL.Atut.skrypty.podpalonaBron" },
+  salamandra: { etykieta: "EL.Atut.skrypty.salamandra" },
+  ropucha: { etykieta: "EL.Atut.skrypty.ropucha" }
+};
+
+/**
+ * Preparat alchemiczny w walce (walka/preparaty.mjs): atut ze skryptem z tej listy ma pozycję na liście akcji.
+ * Jej użycie pyta o recepturę postaci danego rodzaju i zakłada na postać efekt czasowy z tym preparatem.
+ * Póki efekt trwa, efekt preparatu (opis receptury i jej przycisk „Nałóż”, jeśli ma efekt nakładany) wyzwala się:
+ * - `przyAtaku`: przy ataku postaci (`kazdy` albo tylko `wrecz`), na trafionym, a z `zawsze` na każdym celu ataku;
+ * - `gdyAtakowany`: na atakującym po obronie (`kazdy` atak albo tylko `trafienie`).
+ * `koszt`: akcja albo reakcja (śledzi, nie blokuje); `tury` i `koniec`: czas efektu (KONIEC_EFEKTU, 0 = bez limitu);
+ * `bezPodpalenia`: póki efekt trwa, Podpalenie nie zadaje obrażeń na koniec tury.
+ */
+export const PREPARATY_ATUTOW = {
+  // Podpalona Broń: reakcja, do końca tury ataki wyzwalają efekt oliwy.
+  podpalonaBron: { rodzaj: "oliwa", koszt: "reakcja", tury: 1, koniec: "turaUzywajacego", przyAtaku: "kazdy" },
+  // Tatuaż Mazari: Salamandra: oliwa działa 3 tury (do początku trzeciej tury używającego).
+  salamandra: { rodzaj: "oliwa", koszt: "akcja", tury: 3, koniec: "nastepnaTuraUzywajacego", przyAtaku: "wrecz", zawsze: true,
+    gdyAtakowany: "kazdy", bezPodpalenia: true },
+  // Tatuaż Mazari: Ropucha: wypita trucizna zatruwa każdego, kto ugryzie postać (czas nieznany: do zdjęcia ręcznie).
+  ropucha: { rodzaj: "trucizna", koszt: "akcja", tury: 0, koniec: "turaUzywajacego", gdyAtakowany: "trafienie", warunek: "EL.Preparat.ugryzienie" }
 };
 
 export const WARUNKI_ATAKU = ["bezBroni", "wrecz", "dystans", "okazyjny", "celowanie"];

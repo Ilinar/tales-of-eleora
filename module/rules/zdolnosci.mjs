@@ -9,7 +9,7 @@
  * Bez globali Foundry (testy w Node).
  */
 import { dzialaPrzedmiot } from "./atuty.mjs";
-import { DARMOWE_DZIALANIA } from "../config.mjs";
+import { DARMOWE_DZIALANIA, PREPARATY_ATUTOW } from "../config.mjs";
 
 /**
  * Koszt z nawiasu: „akcja Ruchu”, „reakcja”, „reakcja Ataku Okazyjnego”, „akcja lub reakcja Ataku”, „darmowa akcja”.
@@ -125,6 +125,12 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [] }
         if (z) dodaj({ nazwa: z.nazwa, koszt: z.koszt, opis },
           { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#darmowe`, wywolanie: z.wywolanie });
       }
+    }
+    // Preparat w walce (PREPARATY_ATUTOW): pozycja, która zakłada na postać efekt z wybraną recepturą.
+    const preparat = PREPARATY_ATUTOW[item.system?.skrypt];
+    if (preparat) {
+      dodaj({ nazwa: item.name, koszt: parsujKoszt(preparat.koszt === "reakcja" ? "reakcja" : "akcja Interakcji"), opis: "" },
+        { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#preparat`, wywolanie: "preparat" });
     }
   };
 

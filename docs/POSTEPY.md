@@ -737,6 +737,12 @@ zamknąć i wrócić do niego później.
 - [ ] Inny wynik ataku: z Przytłaczającą Siłą chybiony atak ma na karcie obrażenia Obuchowe i „Zadaj obrażenia”.
       Dwa Sztychy liczą obrażenia z samych Przebić. Rozpoznanie Gruntu po trafieniu daje atakującemu przycisk
       „Celowanie +1”. Postawa Róży: „Nałóż na siebie” podnosi Pancerz do Krzepy do początku następnej tury.
+- [ ] Preparaty w walce (postać zna oliwę albo truciznę jako recepturę): Podpalona Broń jest na liście reakcji, a tatuaże
+      Salamandra i Ropucha na liście akcji. Po użyciu i wyborze receptury na karcie postaci jest efekt z nazwą preparatu.
+      Okno ataku ma pozycję preparatu, a karta ataku pokazuje jego opis na trafionym (z Salamandrą na każdym celu).
+      Gdy ktoś atakuje postać z Salamandrą albo trafia postać z Ropuchą, po obronie czat pokazuje opis preparatu na
+      atakującym. Z Salamandrą Podpalenie nie zadaje obrażeń na koniec tury. Akademia Techniczna w Krygu: okno ataku
+      bronią palną ma pozycję +1 obrażenia.
 
 ## Czego jeszcze nie ma
 
