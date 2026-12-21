@@ -323,7 +323,8 @@ export const EFEKTY_ATUTOW = {
   // Kości do puli: atak, obrona (każda albo tylko Unik lub Parowanie), każdy test, okrzyki albo test atrybutu lub
   // umiejętności. `naPoziom`: wartość razy pula atrybutu albo poziom umiejętności; `atak`, `rodzajBroni`: tylko przy takim
   // ataku i broni (w obronie: założonej), `prog` przy `atak: celowanie`: od ilu poziomów Celowania (Orle Oko).
-  pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
+  // Cele `hart`, `zwinnosc`, `odskok`: rzut tej statystyki (Hart i Zwinność także w Wyzwoleniu).
+  pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", "hart", "zwinnosc", "odskok", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
     "splendor", "inicjatywa", "heroizmSesji", "brawura"] },
   // Limit na turę (Akcje, Reakcje) i limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3).

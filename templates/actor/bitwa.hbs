@@ -187,6 +187,7 @@
       <div class="stat duzy {{zdrowieKlasa}}"><label>{{localize "EL.Zdrowie.nazwa"}}</label><span class="wyliczone">{{s.zdrowie.value}} / {{s.zdrowie.max}}</span></div>
       <div class="stat"><label>{{localize "EL.Obrazenia.fizyczne"}}</label><input type="number" name="system.zdrowie.fizyczne" value="{{s.zdrowie.fizyczne}}" min="0"></div>
       <div class="stat"><label>{{localize "EL.Obrazenia.obuchowe"}}</label><input type="number" name="system.zdrowie.obuchowe" value="{{s.zdrowie.obuchowe}}" min="0"></div>
+      {{#if s.mutacje.poziomy}}<p class="uwaga">{{localize "EL.Zdrowie.mutacjeAtuty" poziomy=s.mutacje.poziomy zdrowie=s.mutacje.zdrowie splendor=s.mutacje.splendor}}</p>{{/if}}
       <details data-id="zdrowie"><summary>{{localize "EL.Szczegoly"}}</summary>
         <div class="stat"><label>{{localize "EL.Zdrowie.magia"}}</label><input type="number" name="system.zdrowie.magia" value="{{s.zdrowie.magia}}" min="0"></div>
         <div class="stat"><label>{{localize "EL.Zdrowie.sposobNazwa"}}</label><select name="system.zdrowie.sposob">{{selectOptions opcjeZdrowia selected=s.zdrowie.sposob}}</select></div>
@@ -194,9 +195,10 @@
         {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.zdrowie.atrybuty" lista=s.zdrowie.atrybuty opcje=opcjeAtrybutow}}
         <h4>{{localize "EL.Zdrowie.bonusy"}}</h4>
         {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.zdrowie.bonusy" lista=s.zdrowie.bonusy}}
+        {{#unless s.mutacje.poziomy}}
         <div class="stat"><label>{{localize "EL.Zdrowie.mutacje1"}}</label><input type="number" name="system.zdrowie.mutacje1" value="{{s.zdrowie.mutacje1}}" min="0"></div>
         <div class="stat"><label>{{localize "EL.Zdrowie.mutacje2"}}</label><input type="number" name="system.zdrowie.mutacje2" value="{{s.zdrowie.mutacje2}}" min="0"></div>
-        {{#if s.mutacje.poziomy}}<p class="uwaga">{{localize "EL.Zdrowie.mutacjeAtuty" poziomy=s.mutacje.poziomy zdrowie=s.mutacje.zdrowie splendor=s.mutacje.splendor}}</p>{{/if}}
+        {{/unless}}
       </details>
       <div class="przyciski">
         <button type="button" data-action="akcja" data-akcja="odpoczynek" data-tooltip="EL.Odpoczynek.opis">{{localize "EL.Odpoczynek.tytul"}}</button>

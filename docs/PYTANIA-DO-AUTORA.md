@@ -170,6 +170,43 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
 73. **Odmieniony**: „neguje kary do życia” znosi tylko utratę Zdrowia z mutacji, czy też utratę Splendoru? Przyjęte: tylko
    Zdrowia; Splendor z mutacji i kara 2 Splendoru z Odmienionego się sumują.
 74. **Dotknięty Mgłą: Kozie Nogi** i kalectwa nóg: czy „testy Biegania” to testy umiejętności Bieganie? Przyjęte: tak.
+75. **Zwierzęcy Towarzysze i obszary na mapie**: sześć pytań (własne akcje towarzysza, Komenda Atakuj przy kilku towarzyszach, obrażenie Ogłuszające z więzi, rozmiary obszarów Pyłu, Oliwy i Petardy, działanie na rzucającego, zasięg Sztandaru) jest w `docs/ATUTY-PROJEKT-POZIOM-3.md`, w częściach „Pytania do autora zasad”. Do odpowiedzi te atuty mają sam opis.
+76. **Licencjonowany Mag**: czy umiejętność „Magia” to Arkana? Przyjęte: tak, Arkana na 2 poziomie.
+77. **Trening Magiczny**: czy zastępuje tylko umiejętność bojową na 2 poziomie i Specjalizację w broni z Treningu Rycerskiego? Przyjęte: tak; resztę Treningu Rycerskiego postać zachowuje.
+78. **Oburęczność**: czy „walczysz wręcz” znaczy walkę bez broni? Przyjęte: tak.
+79. **Zastępcze Zmysły**: jaką karę do Percepcji daje Ślepota? Stan Oślepienie nie ma w zasadach kary w kościach. Przyjęte: kary nie ma, więc atut daje tylko Intuicję +1.
+80. **Tatuaż Mazari: Sokół**: czy „zasłonięty przeciwnik” to kara za Przeszkodę (3 kości)? Przyjęte: tak, atut ją znosi.
+81. **Jak na psie…**: kiedy w tygodniu postać leczy 2 dodatkowe punkty Zdrowia? Przyjęte: raz w tygodniu, przy Odpoczynku, liczy gracz.
+82. **Smolne Maski**: ile waży zwykła maska, o którą maska jest lżejsza? Przyjęte: 1, jak Maska Pylarza.
+83. **Stado Nastrok**: czy premia do „wszystkich testów” dotyczy też Obrony? Przyjęte: nie.
+84. **Osłabiona Odporność** i **Podatność na Trucizny** dają to samo (Wytrzymałość −2), a mają inny bonus PD. Czy to zamierzone? Przyjęte: tak, obie odejmują 2.
+85. **Kurza Ślepota** i **Księżycowa Ślepota**: czy kara do „wszystkich testów” dotyczy też Obrony? Przyjęte: nie.
+86. **Paraliż Bojowy**: jaki poziom Unieruchomienia? Przyjęte: 1, a Siłę 3 pamięta MG.
+87. **Lęk przed Magią** i **Lęk przed Alchemią**: czy „reakcja Ucieczki” to Odskok? Przyjęte: tak, pilnuje MG.
+88. **Nadpobudliwość**: czy dwie takie same akcje „z rzędu” liczą się także przez koniec tury (ostatnia akcja tej tury i pierwsza następnej)? Przyjęte: tak, zaznacza gracz.
+89. **Ślub Wstrzemięźliwości w Jedzeniu**: czy test regeneracji to test Krzepy przy Odpoczynku? Przyjęte: tak.
+90. **Śluby** i **Wykluczenie**: tekst na stronie ma błędy. Wstęp Ślubów urywa się na „postaraj się”, a w Wykluczeniu fragment się powtarza. Do poprawy na stronie.
+91. **Doliniarz**: premia do Ukrywania czy do Kradzieży? Przyjęte: Ukrywanie.
+92. **Jak ryba w wodzie**: czy atut można wziąć kilka razy dla różnych środowisk? Przyjęte: jeden raz.
+93. **Pieśniarz**: czy głos działa we wszystkim jak Instrument Prosty, także w Koncentracji Barda? Przyjęte: tak, system dodaje 1 do Występów.
+94. **Mówca**, **Szlachetne Usta**, **Uwodziciel**, **To co chcą usłyszeć…**: czy „test Charyzmy” to każda umiejętność oparta na Charyzmie? Przyjęte: tak.
+95. **To co chcą usłyszeć…**: czy test Empatii kosztuje akcję i czy to jeden test na całą rozmowę? Przyjęte: jeden test, bez akcji.
+96. **Halabardnicze Pchnięcie**: czy Halabarda jest bronią Kolną także bez tego atutu? Przyjęte: tak, jak w danych broni.
+97. **Mistrzostwo w Tarczy**: +1 do Zasłony i Parowania także przy tarczy, która nie daje premii do Parowania? Przyjęte: Parowanie tylko przy tarczy z premią.
+98. **Droga Leoryty**: przy Pawęży i Włóczni naraz ciężar spada o 1 każdej z nich? Przyjęte: tak, każdej.
+99. **Druga Skóra**: ciężar spada o 1 każdej części Lekkiego Pancerza czy całości? Przyjęte: każdej części.
+100. **Pomoc**: czy premia dotyczy jednego testu pomaganej postaci i czy też ataku? Przyjęte: jednego testu, także ataku; po nim gracz usuwa efekt.
+101. **Bezpośrednie Trafienie**: obrażenie Ogłuszające to Obuchowe? Przyjęte: tak.
+102. **Specjalizacja w Broni: Szermiercza**: czy premia działa tylko wtedy, gdy przysługuje premia broni Szermierczej (bez drugiej broni i tarczy)? Przyjęte: tak.
+103. **Wszystko pod kontrolą**: czy +1 kość dotyczy wszystkich reakcji? Przyjęte: tak; okno obrony i Ataku Okazyjnego mają pozycję, resztę dolicza gracz.
+104. **Specjalizacja w Tarczy**: czy lżejsza o 1 jest każda tarcza? Przyjęte: tak.
+105. **Szkolenie Hajduka**: czy premia Forkietu rośnie z +1 do +2, czy to osobna kość? Przyjęte: osobna kość.
+106. **Szkolenie Strażnika**: czy „zawieszona tarcza” znaczy atak bronią drzewcową z tarczą na plecach? Przyjęte: tak.
+107. **Szkoła Proporca** i **Tylko Włócznia**: Szkoła Proporca kosztuje 20, a Tylko Włócznia nie ma kosztu. Ile kosztuje Tylko Włócznia?
+108. **Atak z Zaskoczenia** w Szkołach Fechtunku: czy to atak na Zaskoczonego przeciwnika? Przyjęte: tak.
+109. **Szkoła Łasicy**: czy premia trwa do następnej tury? Przyjęte: tak.
+110. **Szkoła Czapli**: czy premia dotyczy też Ataków Okazyjnych? Przyjęte: tak.
+111. **Pętla**: jak długo trwa Unieruchomienie? Przyjęte: do zdjęcia stanu (Wyzwolenie albo decyzja MG).
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

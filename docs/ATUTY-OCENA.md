@@ -373,30 +373,32 @@ korzystają, pokazuje `docs/ATUTY-STAN.md`.
   (przełącznik przy atucie na karcie postaci), koszt rozwoju, Splendor i Inicjatywa jako cel premii, Hart przeciwnika
   w teście spornym, próg Zacięcia, trudność testu i progi wzmocnień okrzyku, większe obrażenia z Krwawienia i trucizn,
   Kość Heroizmu poza limitem.
-- **Poziom 2:** kara dla przeciwnika (efekt nakładany na cel albo skrypt atutu) i pamięć przez kilka tur (pierwsze
-  trafienie, pierwszy poziom stanu i trafienia w turze w walce prowadzonej w Foundry).
+- **Poziom 2:** kara dla przeciwnika (efekt nakładany na cel albo skrypt atutu), pamięć przez kilka tur (pierwsze
+  trafienie, pierwszy poziom stanu i trafienia w turze w walce prowadzonej w Foundry), inny wynik ataku, preparaty
+  alchemiczne w walce i automatyczne warunki (Szał, cel Powalony albo Unieruchomiony).
+- **Poziom 3:** Kości Brawury i Łzy Svara, ataki na kilka celów (zaznaczone żetony, jeden rzut, limit celów
+  z ostrzeżeniem w oknie ataku) i pełne liczenie mutacji i kalectw (utrata Zdrowia i Splendoru z sumy poziomów,
+  Odmieniony, bronie mutacji w kompendium Broń).
 
 ### Poziom 2: średnie
 
 | Mechanizm | Co trzeba dopisać | Atuty | Zdolności | Przykłady |
 |---|---|---|---|---|
 | Premia dla sojuszników | Efekt daje premię innej postaci z drużyny. | 0 | ok. 8 | Obrona i Bezpieczeństwo (Obrońca), Miraż (Rzezimieszek), Wspólny Cel (Zwiadowca) |
-| Inny wynik ataku | Obrażenia przy pudle, przekierowanie ataku, obrażenia z testu Obrony, Pancerz zastępujący zbroję. | 2 | ok. 3 | Przytłaczająca Siła, Postawa Róży, Przekierowanie (Awanturnik), Żółwia Przewaga (Mazari) |
-| Preparaty alchemiczne w walce | Efekt oliwy albo trucizny przy ataku bronią albo przy cudzym ataku. | 3 | ok. 4 | Podpalona Broń, Tatuaż Mazari (Salamandra), Podpalenie (Piroman) |
 | Automatyczne warunki | Później zamiast zaznaczania: kod sam sprawdza Szał, Powalony albo Unieruchomiony cel, flankę, broń szermierczą w głównej dłoni, rodzaj broni, reakcję użytą przed atakiem. | ok. 60 | ok. 100 | Dobijacz, Bezpieczny Szał, cechy Szkół Fechtunku, Mistrzostwo w Broni |
 
 Automatyczne warunki to ulepszenie, nie warunek: te atuty działają już przy poziomie 0 jako pozycje do
 zaznaczenia. Warto je robić tylko dla najczęstszych przypadków (stany Szał, Powalenie, Unieruchomienie i rodzaj broni).
 
-### Poziom 3: nowe podsystemy
+### Poziom 3: czeka na decyzję użytkownika
+
+Warianty, propozycja i pytania do obu podsystemów są w `docs/ATUTY-PROJEKT-POZIOM-3.md`. Do decyzji te atuty mają
+sam opis.
 
 | Podsystem | Atuty | Zdolności | Przykłady |
 |---|---|---|---|
 | Zwierzęcy Towarzysze (więź z bestią, Komendy zużywające akcje właściciela, premie przechodzące na towarzysza) | 7 (z Chowańcem) | ok. 72 | Sfora, Alfa, Komendy Bojowe; prawie cały Władca Bestii |
 | Obszary na mapie (Pył, Oliwy, Miny, Sztandar) | 3 | ok. 26 | Wybuch, Rozpylanie; Cień, Piroman, Saper, Chorąży, Mazari (Motyl) |
-| Ataki na wiele celów (jeden test przeciw Obronie kilku postaci) | 3 (Sprawność Bojowa, Młyn, Dotknięty Mgłą) | ok. 12 | Zamach, Język Ognia, Potężny Zamach; Młyniec, Cięcie, Szpica, Na Przestrzał |
-| Kości Brawury i Łzy Svara | 3 | 3 (cechy plemion) | Akt Brawury, Brawurowy Popis, Łzy Svara |
-| Pełne liczenie mutacji i kalectw (PD za poziomy, utrata Zdrowia i Splendoru, wymagania) | 2 | 0 | Dotknięty Mgłą, Odmieniony |
 
 ## Archetypy i typy
 
@@ -440,13 +442,10 @@ Większość cech plemion to premie, które plemiona mają już w nagłówku (`p
 
 Od tego, co daje najwięcej przy najmniejszej pracy:
 
-1. **Atuty i zdolności poziomu 0.** Sam nagłówek pliku: 132 atuty i ok. 245 zdolności z poziomów i plemion. To praca
-   nad treścią, bez zmian w kodzie systemu.
-2. **Poziom 2:** premia dla sojuszników (głównie Wojownik, Łotr, Strzelec), inny wynik ataku, preparaty alchemiczne
-   w walce. Automatyczne warunki tylko dla najczęstszych stanów i rodzaju broni.
-3. **Poziom 3, osobno i po decyzji:** ataki na wiele celów (ok. 15 pozycji) wydają się najtańsze z tej grupy;
-   Zwierzęcy Towarzysze to najwięcej pracy, ale też jedyna droga do Władcy Bestii (72 zdolności);
-   obszary na mapie dotyczą głównie Alchemika; Kości Brawury i Łzy Svara dotyczą trzech plemion.
+1. **Zdolności archetypów, typów i plemion poziomu 0.** Ok. 245 zdolności: praca nad treścią, bez zmian w kodzie.
+2. **Poziom 2:** premia dla sojuszników (głównie Wojownik, Łotr, Strzelec).
+3. **Poziom 3 po decyzji użytkownika:** Zwierzęcy Towarzysze to najwięcej pracy, ale też jedyna droga do Władcy Bestii
+   (72 zdolności); obszary na mapie dotyczą głównie Alchemika.
 4. **M** po przebudowie magii przez autora, **T** polem `poczatek`, a atrybuty i zaklęcia na start po dopisaniu kodu. **F** zostają opisami.
 
 ## Czego nie odczytałem albo co jest niepewne

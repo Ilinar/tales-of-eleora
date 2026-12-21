@@ -185,7 +185,7 @@ export function wierszeStatystyki(aktor, klucz) {
   if (s.modyfikatory[def.grupa]) w.push({ etykieta: `EL.Mod.${def.grupa}`, wartosc: s.modyfikatory[def.grupa] });
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   w.push(...wierszeStanow(aktor, ["wszystkie", def.grupa === "fizyczny" ? "fizyczne" : "psychiczne"]));
-  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test"], puleAtrybutow(s)));
+  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", klucz], puleAtrybutow(s)));
   return w;
 }
 
@@ -224,11 +224,14 @@ export async function testSpecjalny(aktor, indeks, { szybki = false } = {}) {
  * Odpoczynek: kasuje Obuchowe, test Krzepy; karta pokazuje przycisk „Wylecz N Fizycznych” (N = sukcesy).
  * Założenie do potwierdzenia z autorem: każdy sukces leczy 1 obrażenie Fizyczne.
  * Odnawia też Kości Brawury (do limitu) i co drugi Odpoczynek Łzy Svara (licznik we fladze `odpoczynkiLez`).
+ * Wszystko to dopiero po odbytym teście: zamknięte okno testu niczego nie zmienia.
  */
 export async function odpoczynek(aktor) {
+  const wynik = await testAtrybutu(aktor, "krzepa", { dodatki: { odpoczynek: true, tytul: game.i18n.localize("EL.Odpoczynek.tytul") } });
+  if (!wynik) return wynik;
   const odnowa = odnowPoOdpoczynku(aktor.system.heroizm, aktor.getFlag(SYSTEM_ID, "odpoczynkiLez") ?? 0);
   await aktor.update({ "system.zdrowie.obuchowe": 0, ...odnowa.zmiany, [`flags.${SYSTEM_ID}.odpoczynkiLez`]: odnowa.licznik });
   const wrocilo = [odnowa.brawura && "EL.Zasob.odnowionaBrawura", odnowa.lzy && "EL.Zasob.odnowioneLzy"].filter(Boolean);
   if (wrocilo.length) await naCzat(wrocilo.map(k => `<p>${game.i18n.localize(k)}</p>`).join(""), { aktor });
-  return testAtrybutu(aktor, "krzepa", { dodatki: { odpoczynek: true, tytul: game.i18n.localize("EL.Odpoczynek.tytul") } });
+  return wynik;
 }

@@ -91,6 +91,9 @@ export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopise
   return naCzat(`<h3>${e(z.nazwa)}</h3><p><em>${e(info)}</em></p>${opis}${dopisek ? `<p>${e(dopisek)}</p>` : ""}`, { aktor, nakladanie: nakladanie && { ...nakladanie, uzycie: true } });
 }
 
+/** Wbudowane działania, które same piszą w czacie (bez karty zdolności z informacją o wydanym zasobie). */
+const WLASNY_KOMUNIKAT = ["przygotowanie", "zaslona", "celowanie", "oznaczenie", "magiczneGesty", "precyzja", "poteznyAtak", "zamach"];
+
 /**
  * Użyj zdolności z listy.
  * @param {Actor} aktor
@@ -107,11 +110,15 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
 
   // Pozycja, która wydaje Kość Brawury albo Łzę Svara: bez zasobu tylko komunikat. Atak i Celowanie płacą dopiero
   // po wykonaniu (przerwane okno nic nie zabiera), reszta od razu.
-  const wydatek = ZASOBY[z.zasob] ? wydajZasob(aktor.system.heroizm, z.zasob) : null;
-  if (ZASOBY[z.zasob] && !wydatek) {
-    return ui.notifications.warn(game.i18n.format("EL.Zasob.brak", { zasob: game.i18n.localize(ZASOBY[z.zasob].etykieta) }));
-  }
-  const zaplac = async () => { if (wydatek) await aktor.update({ [wydatek.pole]: wydatek.wartosc }); };
+  const brakZasobu = () => ui.notifications.warn(game.i18n.format("EL.Zasob.brak", { zasob: game.i18n.localize(ZASOBY[z.zasob].etykieta) }));
+  if (ZASOBY[z.zasob] && !wydajZasob(aktor.system.heroizm, z.zasob)) return brakZasobu();
+  // Wydatek liczony przy zapłacie z bieżących danych: kość wydana w czasie otwartego okna nie wraca.
+  const zaplac = async () => {
+    if (!ZASOBY[z.zasob]) return;
+    const wydatek = wydajZasob(aktor.system.heroizm, z.zasob);
+    if (wydatek) await aktor.update({ [wydatek.pole]: wydatek.wartosc });
+    else brakZasobu();
+  };
 
   const atak = toAtak(z);
   // Zdolność broni atakuje tą bronią; inaczej wybór spośród założonych broni postaci.
@@ -159,6 +166,11 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     }
   }
   await zaplac();
+  // Działania z własnym komunikatem (Mam Was!: Zamach, Nigdy mnie nie trafisz!: Zasłona) nie mówią o zasobie: dopisek.
+  if (ZASOBY[z.zasob] && WLASNY_KOMUNIKAT.includes(z.wywolanie)) {
+    await naCzat(`<p>${foundry.utils.escapeHTML(z.nazwa)}: ${foundry.utils.escapeHTML(game.i18n.format("EL.Zasob.wydano", {
+      zasob: game.i18n.localize(ZASOBY[z.zasob].etykieta), zostalo: aktor.system.heroizm?.[ZASOBY[z.zasob].pole] ?? 0 }))}</p>`, { aktor });
+  }
 
   switch (z.wywolanie) {
     case "przygotowanie": return aktor.przygotowanie();

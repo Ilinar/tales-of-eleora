@@ -131,7 +131,9 @@
       "warunki": "Warunki",
       "bezRzutu": "bez rzutu",
       "progObrony": "próg Obrony",
-      "heroizmUzyty": "Kości Heroizmu: {ile} (+{sukcesy} {slowo})",
+      "heroizmUzyty": "{kosci} (+{sukcesy} {slowo})",
+      "kosciHeroizmu": "Kości Heroizmu: {ile}",
+      "kosciBrawury": "Kości Brawury: {ile}",
       "koscHeroizmu": "Użyj Kości Heroizmu",
       "koscBrawury": "Użyj Kości Brawury",
       "zuzyteStany": "Zużyte znaczniki",
@@ -177,7 +179,7 @@
       "akcjaOpis": "Atak: zużywa Akcję.",
       "reakcjaOpis": "Atak Okazyjny: zużywa Reakcję.",
       "bezCeluUwaga": "Nie zaznaczono celu. Karta pokaże tylko sukcesy.",
-      "zaDuzoCelow": "Zaznaczono {ile} cele, a ten atak obejmuje najwyżej {limit}. Kilka celów naraz dają Zamach i Młyn. Odznacz nadmiarowe cele albo rzucaj dalej.",
+      "zaDuzoCelow": "Zaznaczone cele: {ile}, a ten atak obejmuje najwyżej tyle: {limit}. Kilka celów naraz dają Zamach i Młyn. Odznacz nadmiarowe cele albo rzucaj dalej.",
       "wskazowka": "Zaznacz cel (klawisz T na tokenie) i kliknij A (Atak, zużywa Akcję) albo R (Atak Okazyjny, zużywa Reakcję). W oknie zaznacz modyfikatory sytuacyjne. Obrońca odpowiada przyciskiem na karcie czatu."
     },
     "Celowanie": {
@@ -466,7 +468,7 @@
       "bonusy": "Bonusy do Zdrowia",
       "mutacje1": "Mutacje −1",
       "mutacje2": "Mutacje −2",
-      "mutacjeAtuty": "Mutacje z atutów: {poziomy} poziomów, Zdrowie −{zdrowie}, Splendor −{splendor} (już policzone).",
+      "mutacjeAtuty": "Mutacje z atutów (suma poziomów: {poziomy}): Zdrowie −{zdrowie}, Splendor −{splendor}, już policzone. Pola „Mutacje −1” i „Mutacje −2” są wtedy pominięte.",
       "reset": "Reset Zdrowia"
     },
     "Odpoczynek": {

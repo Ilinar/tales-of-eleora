@@ -117,13 +117,22 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    w `content/atuty/`. Działają już:
    - rodzaje efektów z `EFEKTY_ATUTOW` w `module/config.mjs` (kości, statystyki, limity, typ i zmniejszenie obrażeń,
      działanie broni, reakcje i darmowe działania, zamiana atrybutu i umiejętności, Celowanie, koszt rozwoju, Hart
-     przeciwnika, stan po trafieniu, Potężny Atak, łatwiejszy test, pierwszy stan i pierwsze trafienie w walce);
+     przeciwnika, stan po trafieniu, Potężny Atak, łatwiejszy test, pierwszy stan i pierwsze trafienie w walce,
+     Pancerz zamiast zbroi, Zamach, mutacje i poziom atrybutu);
+   - automatyczne warunki (pole `gdy`: postać w Szale, cel Powalony albo Unieruchomiony);
+   - inny wynik ataku (obrażenia przy chybieniu, same Przebicia, trafienie bez obrażeń) i preparaty alchemiczne w walce;
+   - Kości Brawury i Łzy Svara (liczniki na zakładce Bitwa, wydawanie z czatu i listy akcji);
+   - ataki na kilka celów jednym rzutem (Zamach, Młyn, Zamaszysty Atak, Macki): cele to zaznaczone żetony, okno
+     ostrzega przy zbyt wielu;
+   - mutacje Dotkniętego Mgłą (Zdrowie i Splendor z sumy poziomów) i kalectwa;
    - przełącznik sytuacji przy atucie na karcie postaci (pole `warunek`) dla stałych premii z `zawsze: false`;
    - efekt nakładany na cel przyciskiem „Nałóż” (pole `czasowy`) i skrypty dla atutów o jednorazowym działaniu
      (pole `skrypt`, lista `SKRYPTY_ATUTOW`);
    - pamięć walki (`module/rules/pamiec.mjs`): pierwsze trafienie, pierwszy poziom stanu, trafienia w turze.
 
-   Do zrobienia: efekty pozostałych atutów i zdolności, partiami według `docs/ATUTY-STAN.md`. Jak dodawać:
+   Wszystkie atuty poza magicznymi są w kompendium (stan: `docs/ATUTY-STAN.md`). Do zrobienia: atuty magiczne razem
+   z etapami 4 i 5 oraz Zwierzęcy Towarzysze i obszary na mapie, które czekają na decyzję użytkownika
+   (`docs/ATUTY-PROJEKT-POZIOM-3.md`). Jak dodawać:
    `docs/ATUTY-PROGRAMISTA.md`; co ile kosztuje i w jakiej kolejności: `docs/ATUTY-OCENA.md`. Premie zależne od sytuacji na start jako pozycja
    do zaznaczenia w oknie rzutu (`zawsze: false`), automatyczny warunek tylko dla częstych przypadków (decyzja
    użytkownika).

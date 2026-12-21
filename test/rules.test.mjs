@@ -1215,3 +1215,10 @@ test("Zamaszysty Atak i Macki: liczba celów i wiersze okna ataku", () => {
   assert.equal(wierszeWynikuAtaku([], { skrypt: "zamaszystyAtak" }, { obrazeniaBroni: 3 })[0].premiaObrazen, -2);
   assert.equal(wierszeWynikuAtaku([], { skrypt: "macki" }, {})[0].wartosc, -2);
 });
+
+test("ręczne pola mutacji liczą się tylko bez atutów mutacji (bez podwójnego odjęcia Zdrowia)", () => {
+  const reczne = () => { const p = postac(); p.zdrowie.mutacje2 = 1; return p; };
+  const bazowa = policzPochodne(postac(), { atuty: [] }).zdrowie.max;
+  assert.equal(policzPochodne(reczne(), { atuty: [] }).zdrowie.max, bazowa - 2);
+  assert.equal(policzPochodne(reczne(), { atuty: [{ rodzaj: "mutacja", cel: "poziom", wartosc: 1 }] }).zdrowie.max, bazowa - 2);
+});

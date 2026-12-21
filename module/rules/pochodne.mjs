@@ -49,9 +49,11 @@ export function policzPochodne(s, p = {}) {
   s.mutacje = mutacjeZAtutow(p.atuty ?? []);
 
   // Zdrowie: Krzepa² + baza + atrybuty + bonusy − mutacje. Krzepa bez Moda, jak w Roll20.
+  // Ręczne pola mutacji (z Roll20) liczą się tylko u postaci bez atutów mutacji, żeby nie odjąć Zdrowia dwa razy.
   const z = s.zdrowie;
+  const mutacjeReczne = s.mutacje.poziomy ? 0 : n(z.mutacje1) + 2 * n(z.mutacje2);
   z.max = n(s.atrybuty.krzepa.wartosc) ** 2 + bazaZdrowia(z.sposob, pule) + zAtrybutow(z.atrybuty)
-    + suma(z.bonusy) - n(z.mutacje1) - 2 * n(z.mutacje2) - s.mutacje.zdrowie + za("zdrowie");
+    + suma(z.bonusy) - mutacjeReczne - s.mutacje.zdrowie + za("zdrowie");
   z.value = z.max - n(z.fizyczne) - n(z.obuchowe);
 
   // Zatrucie (Wytrzymałość): 2 × Krzepa + bonusy.

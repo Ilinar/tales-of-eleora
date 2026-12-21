@@ -413,8 +413,16 @@ export function zastosujPlemie(aktor, item) {
     const nowe = [...cechy.filter(c => c.nazwa).map(c => cechaPlemienna(c, flagaPoczatku(item.id))), ...znalezione, ...receptury];
     if (nowe.length) await aktor.createEmbeddedDocuments("Item", nowe, { eleoraBezPytan: true });
     if (brak.length) ui.notifications.warn(F("EL.Rozwoj.brakEkwipunku", { lista: brak.join(", ") }));
+    // Kości Brawury (Leorianie: „rozpoczynają każdy tydzień z trzema”): postać zaczyna z pełnym limitem.
+    const brawura = kosciBrawuryPlemienia(item.system);
+    if (brawura > (Number(aktor.system.heroizm?.brawura) || 0)) await aktor.update({ "system.heroizm.brawura": brawura });
   });
 }
+
+/** Ile Kości Brawury daje plemię (efekty `statystyka: brawura`); 0 = żadnych. */
+export const kosciBrawuryPlemienia = (plemie = {}) => (plemie.efekty ?? [])
+  .filter(e => e.rodzaj === "statystyka" && e.cel === "brawura" && e.zawsze !== false)
+  .reduce((a, e) => a + (Number(e.wartosc) || 0), 0);
 
 /** Nazwy rzeczy od stanu albo plemienia bez tych, które zabierają atuty postaci. */
 const bezZabranych = (aktor, zrodlo) => zrodlo.system.ekwipunek.filter(nazwa => !zabieraRzecz(naliczoneAtuty(aktor), nazwa, zrodlo.type === "stan"));

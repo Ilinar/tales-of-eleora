@@ -688,7 +688,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       // Początek sesji: kości poza limitem z Woli (Szczęściarz) wracają do pełna.
       case "heroizmSesji": return a.update({ "system.heroizm.sesji": a.system.heroizm.sesjiMax });
       // Kości Brawury: początek tygodnia (do limitu z Lwiej Brawury) i +1 za obronę dobrego imienia.
-      case "odnowBrawure": return a.update({ "system.heroizm.brawura": Math.max(a.system.heroizm.brawura, a.system.heroizm.brawuraMax) });
+      // Nowy tydzień: dokładnie limit; niewykorzystane kości przepadają.
+      case "odnowBrawure": return a.update({ "system.heroizm.brawura": a.system.heroizm.brawuraMax });
       case "zdobadzBrawure": return a.update({ "system.heroizm.brawura": dodajBrawure(a.system.heroizm.brawura, a.system.heroizm.brawuraMax) });
       // Łzy Svara: ręczne wydanie (−1) i odnowienie (licznik Odpoczynków od nowa).
       case "wydajLze": {

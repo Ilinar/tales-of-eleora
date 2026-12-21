@@ -302,9 +302,27 @@ i Pewne Parowanie Wojownika. Pozostałe sprawdźcie przy stole.
   po ponownym przeciągnięciu archetypu albo plemienia z kompendium. Kto wpisał je wcześniej ręcznie w bonusach, niech je
   usunie, żeby nie liczyły się dwa razy.
 
-### Atuty z nowymi mechanizmami (jeszcze niesprawdzone w Foundry)
-Ponad sto atutów działa już w Foundry, a nie tylko jako opis. Co działa w danym atucie, mówi zdanie „W Foundry: …”
-na końcu jego opisu. Najważniejsze zmiany:
+### Atuty (jeszcze niesprawdzone w Foundry)
+Kompendium **Atuty** ma wszystkie atuty ze strony zasad poza magicznymi, w folderach: Cechy pozytywne, Cechy
+plemienne, Cechy negatywne, Zdolności użytkowe, Zdolności bojowe i Szkoły Fechtunku. Atut z wariantami (Tatuaż Mazari,
+Kalectwo, Dotknięty Mgłą, Sprawność Bojowa…) to kilka osobnych atutów, po jednym na wariant. Co działa w danym atucie,
+mówi zdanie „W Foundry: …” na końcu jego opisu; „system tego nie liczy” znaczy, że pilnuje gracz albo MG.
+
+**Przed testami:** kto ma postać z plemieniem Leorianie albo z atutem Miecznik sprzed tych zmian, niech usunie je
+z karty i przeciągnie jeszcze raz z kompendium. Stara kopia Leorian nie ma limitu Kości Brawury, a stary Miecznik
+tylko ogłasza Zamach w czacie.
+
+**Co sprawdzić najpierw** (przykłady):
+- Kości Brawury: postać Leorianina z kreatora zaczyna z 3 kośćmi; „Nowy tydzień” ustawia dokładnie 3, a „+1” nie
+  przekracza limitu; Kość Brawury wydana na karcie testu jest podpisana „Kości Brawury”.
+- Odpoczynek: zamknięcie okna testu Krzepy nic nie zmienia; dopiero rzut kasuje Obuchowe i odnawia Brawurę i Łzy.
+- Zamach z Miecza Dwuręcznego i Młyn: zaznacz dwa żetony, rzuć raz i obroń się osobno każdym celem.
+- Mutacje: Dotknięty Mgłą: Olbrzym i Łuski na jednej postaci (Zdrowie −8, Splendor −2, Siła +1, Obrona −1);
+  broń Szczypce z kompendium Broń zadaje obrażenia równe Sile.
+- Kalectwo: Zapadnięte Płuco odejmuje 2 kości w teście Siły i w ataku bronią ciężką.
+- Ślad po Stryczku: okno rzutu Hartu i Zwinności ma pozycję +2 kości.
+
+Najważniejsze mechanizmy:
 - **Darmowe działania**: lista akcji na zakładce Bitwa ma grupę „Darmowe” (np. darmowy atak albo Celowanie z atutu),
   która nie zużywa Akcji ani Reakcji.
 - **Nowe pozycje w oknie rzutu**: premia „za każde…” z polem na liczbę (np. Kontra: za każde Przebicie w Parowaniu), premia równa atrybutowi,

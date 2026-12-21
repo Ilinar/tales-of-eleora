@@ -6,7 +6,10 @@ rodzaj: plemienna
 koszt: 20
 wymagania: Plemię – Panoria
 efekty:
-  - pula: test
+  - pula: hart
+    wartosc: 2
+    zawsze: false
+  - pula: zwinnosc
     wartosc: 2
     zawsze: false
 ---
@@ -16,4 +19,4 @@ Twoje ciało zdobią wzbudzające szacunek blizny – każda z nich jest symbole
 
 Na twojej szyi widnieje ślad po stryczku – przeżyłeś szubienicę i żadne więzy już cię nie zatrzymają – otrzymujesz 2 kostki do wszystkich testów Wyzwolenia.
 
-*W Foundry: okno każdego testu ma pozycję atutu (+2 kości): zaznacz ją przy teście Wyzwolenia.*
+*W Foundry: okno rzutu Hartu i Zwinności ma pozycję atutu (+2 kości): zaznacz ją, gdy to test Wyzwolenia.*
