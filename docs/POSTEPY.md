@@ -321,6 +321,9 @@ na końcu jego opisu. Najważniejsze zmiany:
   Brawury”). Brawurowe Popisy i Akty Brawury to przyciski w grupie „Darmowe”.
 - **Łzy Svara (Beregowie)**: licznik „zostało / ile Łez w ekwipunku” na zakładce Bitwa. Warianty Łez (Łza Życia, Łza
   Wściekłości…) to przyciski w grupie „Darmowe”, które wydają Łzę. Łzy wracają co drugi Odpoczynek.
+- **Ataki na kilka celów**: reakcja broni Zamach (Miecz Dwuręczny, Miecznik, Mam Was!) przygotowuje następny atak
+  na 2 cele, a Długie Cięcie na 3. Zaznacz żetony celów: jeden rzut, karta ataku pokazuje wynik i obronę dla każdego
+  celu. Młyn atakuje 2 cele. Okno ataku ostrzega, gdy zaznaczysz więcej celów, niż atak obejmuje.
 - **Koszt rozwoju** (Delikatny, Stary): karta liczy wydane PD z dopłatą z atutu.
 - **Pole „Skrypt” w oknie atutu**: lista gotowych działań dla atutów, których nie da się opisać efektami
   (Specjalizacja w Broni: Krótka, Wybicie, Rozpruwanie, Tysiąc Cięć).

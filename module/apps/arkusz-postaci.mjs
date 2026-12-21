@@ -724,6 +724,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         zm["system.walka.modAtaku"] = 0;
         zm["system.walka.cele"] = [];
         zm["system.walka.poteznyAtak"] = 0;
+        zm["system.walka.zamach"] = false;
         zm["system.magia.mocMod"] = 0;
         zm["system.magia.koncentracjaMod"] = 0;
         for (const k of Object.keys(ATRYBUTY)) zm[`system.atrybuty.${k}.mod`] = 0;

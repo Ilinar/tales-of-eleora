@@ -6,7 +6,7 @@ rodzaj: plemienna
 koszt: 10
 wymagania: Plemię – Leorianie
 efekty:
-  - darmowe: inne
+  - darmowe: zamach
     nazwa: "Mam Was!"
     zasob: brawura
     opis: "Darmowy Zamach za 1 Kość Brawury, także bronią, która nie ma Zamachu."
@@ -17,4 +17,4 @@ Brawurowy Popis to specjalna forma wydawania Kości Brawury, która pozwala wyko
 
 **Mam Was!** – Możesz wykonać darmowy Zamach (patrz Miecz Dwuręczny), nawet jeśli twoja broń nie może go wykonać.
 
-*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Mam Was!”: wydaje 1 Kość Brawury i ogłasza darmowy Zamach w czacie. Zamach rozstrzyga MG jak przy Mieczu Dwuręcznym.*
+*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Mam Was!”: wydaje 1 Kość Brawury i przygotowuje Zamach: następny atak obejmuje kilka celów, więc zaznacz ich żetony.*

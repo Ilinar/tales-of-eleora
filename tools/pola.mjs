@@ -189,7 +189,7 @@ function sprawdzEfekty(lista, def = {}) {
     if (rodzaj === "darmowe" && def.plemie) {
       throw new Error(`${gdzie}: „darmowe” nie działa w plemieniu. Opisz darmowe działanie w treści ramką „> **Nazwa** (darmowa akcja)”`);
     }
-    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie"].includes(rodzaj)) {
+    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach"].includes(rodzaj)) {
       throw new Error(`${gdzie}: „${rodzaj}” nie działa w efekcie nakładanym na cel (pole „czasowy”), tylko u tego, kto ma atut`);
     }
     const cele = EFEKTY_ATUTOW[rodzaj].cele;

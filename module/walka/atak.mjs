@@ -13,7 +13,7 @@ import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
-  poteznyAtakNaTure, wlaczWarunki } from "../rules/atuty.mjs";
+  poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -113,6 +113,13 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   const potezny = premiaPoteznegoAtaku(s.atuty ?? [], { zapisana: s.walka.poteznyAtak, sila: s.atrybuty.sila?.pula ?? 0, rodzaje: bron.rodzaje });
   if (potezny.premia) w.push({ etykieta: "EL.Walka.poteznyAtak", wartosc: 0, premiaObrazen: potezny.premia,
     opis: [game.i18n.format("EL.Walka.opisObrazen", { ile: potezny.premia }), potezny.zrodlo].filter(Boolean).join(", ") });
+  // Zamach (reakcja broni): ten atak obejmuje kilka celów; Rosnąca Siła dokłada obrażenia drugiemu celowi.
+  if (s.walka.zamach) {
+    const drugi = premiaDrugiegoCelu(s.atuty ?? []);
+    w.push({ etykieta: "EL.Walka.zamach", wartosc: 0, zamach: true, ...(drugi ? { premiaDrugiego: drugi } : {}),
+      opis: [game.i18n.format("EL.Walka.opisZamachu", { ile: celeZamachu(s.atuty ?? []) }),
+        drugi ? game.i18n.format("EL.Walka.opisDrugiegoCelu", { ile: drugi }) : ""].filter(Boolean).join(", ") });
+  }
   if (item?.system.modStaly) w.push({ etykieta: "EL.Bron.modStaly", wartosc: item.system.modStaly });
   w.push(...wierszeStanow(aktor, ["wszystkie", "atak"]));
 
@@ -253,6 +260,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   if (aktor.maStan("oslepienie") && cele.some(c => c.niesasiedni)) {
     ui.notifications.warn(game.i18n.localize("EL.Uwaga.oslepionyNiesasiedni"));
   }
+  // Najwięcej celów tego ataku (Zamach, Młyn): więcej zaznaczonych tylko ostrzega (śledzi, nie blokuje).
+  const limitCelow = limitCelowAtaku({ zamach: aktor.system.walka.zamach, efekty: aktor.system.atuty ?? [], skrypt: zdolnosc?.skrypt ?? "" });
   const miejsce = await new Roll("1d6").evaluate();
   const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "", premiaPenetracji: 0, nadwyzka: 0, poziomyStanow: {}, stanyAtutow: [], preparaty: [] };
   // Przyciski „Nałóż” na karcie: zdolność, broń i receptury zaznaczonych preparatów (dopisywane przed rzutem).
@@ -263,7 +272,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
     podtytul: cele.length ? cele.map(c => c.nazwa).join(", ") : game.i18n.localize("EL.Karta.brakCelu"),
     wiersze: wierszeAtaku(aktor, item, bron, cele, { okazyjny, zdolnosc }),
     szybki, rodzaj: "atak", trudnosc: false,
-    uwaga: cele.length ? "" : game.i18n.localize("EL.Atak.bezCeluUwaga"),
+    uwaga: !cele.length ? game.i18n.localize("EL.Atak.bezCeluUwaga")
+      : cele.length > limitCelow ? game.i18n.format("EL.Atak.zaDuzoCelow", { ile: cele.length, limit: limitCelow }) : "",
     przedRzutem: wybor => {
       for (const w of wybor.wiersze.filter(x => x.aktywne)) {
         if (w.efekt === "plaz") efekty.plaz = true;
@@ -280,6 +290,11 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
         }
         // Dwa Sztychy, Tysiąc Cięć: obrażenia broni 0, bez drugiego typu obrażeń broni i premii Oburącz.
         if (w.zerujBron) efekty.zerujBron = true;
+        // Zamach: drugi cel na karcie (nr 1) dostaje premię Rosnącej Siły.
+        if (w.zamach) {
+          efekty.zamach = true;
+          if (w.premiaDrugiego) efekty.premiaCelow = { 1: w.premiaDrugiego };
+        }
         if (w.tysiacCiec) efekty.tysiacCiec = true;
         // Inny wynik ataku: obrażenia przy pudle (Przytłaczająca Siła), trafienie bez obrażeń (Rozpoznanie Gruntu).
         if (w.pudlo) efekty.pudlo = Math.max(efekty.pudlo ?? 0, w.pudlo);
@@ -314,6 +329,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   if (celePo !== cele0) zmiany["system.walka.cele"] = celePo;
   // Potężny Atak działa na jeden atak, a z Niegasnącą Potęgą do końca tury (zeruje go nowaTura).
   if (aktor.system.walka.poteznyAtak && !poteznyAtakNaTure(aktor.system.atuty ?? [])) zmiany["system.walka.poteznyAtak"] = 0;
+  // Zamach działa na jeden atak.
+  if (aktor.system.walka.zamach) zmiany["system.walka.zamach"] = false;
   await aktor.update(zmiany);
   // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach.
   const zmianyBroni = {};

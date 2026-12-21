@@ -123,6 +123,14 @@ test("reakcje broni Precyzja i Potężny Atak mają wbudowane działanie", () =>
   assert.ok(lista.every(z => z.koszt.rodzaj === "reakcja" && !toAtak(z)));
 });
 
+test("Zamach z broni i Potężny Zamach z atutu mają wbudowane działanie", () => {
+  const items = [{ id: "b", name: "Miecz Dwuręczny", type: "bron", system: { opis: "", reakcje: "Zamach: dodatkowe pole." } },
+    { id: "a", name: "Sprawność Bojowa: Potężny Zamach", type: "cecha", system: { opis: "<blockquote><p><strong>Potężny Zamach</strong> (reakcja)<br>Opis.</p></blockquote>" } }];
+  const w = Object.fromEntries(zdolnosciPostaci({ items }).map(z => [z.nazwa, z.wywolanie]));
+  assert.equal(w["Zamach"], "zamach");
+  assert.equal(w["Potężny Zamach"], "poteznyAtak");
+});
+
 test("zdjęta broń (nie w ręku) nie daje reakcji na liście", () => {
   const bron = zalozona => ({ id: "b", name: "Szabla", type: "bron", system: { opis: "", zalozona, reakcje: "Precyzja: opis" } });
   assert.equal(zdolnosciPostaci({ items: [bron(false)] }).length, 0);

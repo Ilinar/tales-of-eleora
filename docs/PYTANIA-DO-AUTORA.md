@@ -153,6 +153,15 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    Woli, do każdego ataku do końca rundy)? Na razie system nakłada sam Szał, a bonus dolicza MG.
 64. **Łza Szczęścia**: dodatkowy sukces liczy się do Przebić i wyniku testu tak samo jak wyrzucony? Na razie dolicza go MG.
 65. **Brawurowy Popis: Miałem to przygotowane!**: czy +2 kości dotyczą jednego, najbliższego Ataku? Przyjęte: tak.
+66. **Zamach**: czy Zamach obejmuje dokładnie jedno dodatkowe pole (razem 2 cele), a Długie Cięcie jedno więcej? Przyjęte:
+   tak, 2 cele i 3 z Długim Cięciem. Czy każdy cel broni się osobno przed tym samym wynikiem Ataku? Przyjęte: tak.
+   Który cel jest „drugi” przy Rosnącej Sile? Przyjęte: drugi zaznaczony żeton.
+67. **Potężny Zamach**: czy postacie wokół celu dostają dodatkowe obrażenia tylko wtedy, gdy atak trafi cel, i czy bronią
+   się przed nimi? Czy dostają je także sojusznicy? Na razie premię dostaje cel, a postaciom wokół zadaje ją MG.
+68. **Język Ognia**: czy trzy postacie na linii strzału bronią się przed tymi obrażeniami i czy dolicza się do nich Pancerz?
+   Na razie tylko opis, obrażenia zadaje MG.
+69. **Młyn**: „Przebicia w tym teście są traktowane jako obrażenia” znaczy to samo co w zwykłym ataku (obrażenia broni
+   i Przebicia), czy coś więcej? Przyjęte: zwykły atak na 2 cele.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

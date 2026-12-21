@@ -30,7 +30,7 @@ export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" || rodzaj ==
   : ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
 
 /** Rodzaje, które nie mają sensu w efekcie nakładanym na cel (stan po trafieniu i Celowanie działają u atakującego, koszt rozwoju na karcie). */
-const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie"];
+const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach"];
 
 /** Atut z przełącznikiem sytuacji na karcie (karta bestii go nie ma): tylko tam stała premia może być warunkowa. */
 const przelacznikSytuacji = item => item.type === "cecha" && item.actor?.type !== "bestia";

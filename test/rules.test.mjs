@@ -1173,3 +1173,18 @@ test("automatyczne warunki (pole „gdy”): Szał włącza premię, Unieruchomi
   assert.equal(maGdyCelu({ rodzaj: "statystyka", cel: "pancerz" }), false);
   assert.deepEqual(Object.keys(WARUNKI_GDY), ["szal", "celPowalony", "celUnieruchomiony"]);
 });
+
+import { celeZamachu, premiaDrugiegoCelu, limitCelowAtaku } from "../module/rules/atuty.mjs";
+
+test("Zamach i Młyn: liczba celów ataku i premia drugiego celu", () => {
+  const efekty = [{ rodzaj: "zamach", cel: "dodatkowyCel", wartosc: 1 }, { rodzaj: "zamach", cel: "drugiCel", wartosc: 2 }, { rodzaj: "poteznyAtak", cel: "pelnaSila", wartosc: 1 }];
+  assert.equal(celeZamachu([]), 2);
+  assert.equal(celeZamachu(efekty), 3);
+  assert.equal(premiaDrugiegoCelu(efekty), 2);
+  assert.equal(premiaDrugiegoCelu([]), 0);
+  assert.equal(limitCelowAtaku(), 1);
+  assert.equal(limitCelowAtaku({ efekty }), 1);
+  assert.equal(limitCelowAtaku({ zamach: true, efekty }), 3);
+  assert.equal(limitCelowAtaku({ skrypt: "mlyn" }), 2);
+  assert.equal(limitCelowAtaku({ skrypt: "mlyn", zamach: true, efekty }), 3);
+});

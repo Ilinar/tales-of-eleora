@@ -168,6 +168,7 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     case "magiczneGesty": return aktor.magiczneGesty();
     case "precyzja": return aktor.precyzja({ koszt: rodzaj });
     case "poteznyAtak": return aktor.poteznyAtak({ koszt: rodzaj });
+    case "zamach": return aktor.zamach({ koszt: rodzaj });
     case "unik": case "parowanie": return rzutObrony(aktor, z.wywolanie, { szybki });
     case "odskok": return testStatystyki(aktor, "odskok", { szybki });
     // Preparat w walce (Podpalona Broń, Tatuaż Mazari): wybór receptury i efekt na postaci.

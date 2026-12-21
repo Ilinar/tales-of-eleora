@@ -410,5 +410,21 @@ export function premiaPoteznegoAtaku(efekty, { zapisana = 0, sila = 0, rodzaje =
   return e && n(sila) > n(zapisana) ? { premia: n(sila), zrodlo: e.zrodlo ?? "" } : { premia: n(zapisana), zrodlo: "" };
 }
 
+/** Ile celów obejmuje Zamach: 2 i o tyle więcej, ile dają atuty (`zamach: dodatkowyCel`, Długie Cięcie). */
+export const celeZamachu = efekty => 2 + efekty.filter(e => e.rodzaj === "zamach" && e.cel === "dodatkowyCel").reduce((a, e) => a + n(e.wartosc), 0);
+
+/** Obrażenia więcej dla drugiego celu Zamachu (`zamach: drugiCel`, Rosnąca Siła). */
+export const premiaDrugiegoCelu = efekty => efekty.filter(e => e.rodzaj === "zamach" && e.cel === "drugiCel").reduce((a, e) => a + n(e.wartosc), 0);
+
+/**
+ * Najwięcej celów jednego ataku: zwykle 1; atak z akcji Młyna 2; po reakcji Zamach `celeZamachu`.
+ * Więcej zaznaczonych celów system nie blokuje, tylko ostrzega w oknie ataku.
+ * @param {{zamach?: boolean, efekty?: object[], skrypt?: string}} o
+ */
+export function limitCelowAtaku({ zamach = false, efekty = [], skrypt = "" } = {}) {
+  const mlyn = skrypt === "mlyn" ? 2 : 1;
+  return Math.max(mlyn, zamach ? celeZamachu(efekty) : 1);
+}
+
 /** Czy premia z Potężnego Ataku zostaje po ataku do końca tury (`poteznyAtak: naTure`, Niegasnąca Potęga). */
 export const poteznyAtakNaTure = efekty => efekty.some(e => e.rodzaj === "poteznyAtak" && e.cel === "naTure");

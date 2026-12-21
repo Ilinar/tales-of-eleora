@@ -8,7 +8,7 @@ import { utworzKarteRany } from "../czat/rana.mjs";
 import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
 import { dodajCelowanie, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
-import { celowanieJakPrecyzja } from "../rules/atuty.mjs";
+import { celowanieJakPrecyzja, celeZamachu } from "../rules/atuty.mjs";
 import { pamiecWalki, pierwszyStan, odczytajPamiec } from "../rules/pamiec.mjs";
 
 export class EleoraActor extends Actor {
@@ -444,6 +444,7 @@ export class EleoraActor extends Actor {
       "system.reakcje.wartosc": reakcje,
       "system.zaslona.uzyta": false,
       "system.walka.poteznyAtak": 0,
+      "system.walka.zamach": false,
       ...(this.system.magia ? { "system.magia.gestyGotowe": false } : {})
     });
     if (komunikat) await naCzat(game.i18n.format("EL.Czat.nowaTura", { nazwa: this.name, akcje }), { aktor: this });
@@ -609,6 +610,12 @@ export class EleoraActor extends Actor {
     const premia = Math.ceil((this.system.atrybuty.sila?.pula ?? 0) / 2);
     await this.update({ "system.walka.poteznyAtak": premia, ...this.#zuzycie(koszt) });
     await naCzat(game.i18n.format("EL.Czat.poteznyAtak", { nazwa: this.name, premia }), { aktor: this });
+  }
+
+  /** Reakcja broni Zamach: następny atak w tej turze obejmuje kilka celów (`koszt: "darmowa"`: Miecznik, Mam Was!). */
+  async zamach({ koszt = "reakcja" } = {}) {
+    await this.update({ "system.walka.zamach": true, ...this.#zuzycie(koszt) });
+    await naCzat(game.i18n.format("EL.Czat.zamach", { nazwa: this.name, ile: celeZamachu(this.system.atuty ?? []) }), { aktor: this });
   }
 
   /** Zasłona: Akcja (`koszt: "darmowa"`: nic, Odruch Obronny), do początku następnej tury dodaje Zasłonę do Obrony. */

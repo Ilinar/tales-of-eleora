@@ -74,7 +74,8 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     // Dwa Sztychy, Tysiąc Cięć: obrażenia broni 0 bez względu na premie do obrażeń broni (Oburącz).
     bazowe: e.zerujBron ? 0 : b.obrazenia + (e.premiaBroni ?? 0),
     przebicie: r.przebicie,
-    premia: (e.premiaObrazen ?? 0) + pierwszy + (o.zaskoczony ? 1 : 0)
+    // Premia dla jednego celu karty (Zamach z Rosnącą Siłą: drugi cel).
+    premia: (e.premiaObrazen ?? 0) + pierwszy + (e.premiaCelow?.[nrCelu] ?? 0) + (o.zaskoczony ? 1 : 0)
   });
   const obrazenia = [glowne];
   if (!e.zerujBron && b.drugiTyp && b.drugieObrazenia > 0) obrazenia.push(policzObrazenia({ ...wspolne, nadwyzka: 0, typ: b.drugiTyp, bazowe: b.drugieObrazenia }));

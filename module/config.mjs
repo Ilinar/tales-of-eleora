@@ -234,6 +234,7 @@ export const WYWOLANIA = {
   magiczneGesty: "EL.Zdolnosc.wywolanie.magiczneGesty",
   precyzja: "EL.Zdolnosc.wywolanie.precyzja",
   poteznyAtak: "EL.Zdolnosc.wywolanie.poteznyAtak",
+  zamach: "EL.Zdolnosc.wywolanie.zamach",
   pelneCelowanie: "EL.Zdolnosc.wywolanie.pelneCelowanie",
   szal: "EL.Zdolnosc.wywolanie.szal",
   leczenie: "EL.Zdolnosc.wywolanie.leczenie",
@@ -304,6 +305,7 @@ export const DARMOWE_DZIALANIA = {
   poteznyAtak:   { koszt: "darmowy Potężny Atak", wywolanie: "poteznyAtak" },
   zaslona:       { koszt: "darmowa Zasłona", wywolanie: "zaslona" },
   przeladowanie: { koszt: "darmowe Przeładowanie", wywolanie: "przeladowanie" },
+  zamach:        { koszt: "darmowy Zamach", wywolanie: "zamach" },
   // Celowanie od razu do limitu na wybranym przeciwniku (Brawurowy Popis: Widzę twój słaby punkt!).
   pelneCelowanie: { koszt: "darmowe Celowanie", wywolanie: "pelneCelowanie" },
   // Stan Szał na postaci (Łza Wściekłości), odzyskane Zdrowie (Łza Życia), +1 Kość Brawury (Akt Brawury).
@@ -366,6 +368,9 @@ export const EFEKTY_ATUTOW = {
   // Potężny Atak (rules/atuty.mjs → poteznyAtakZAtutow): `pelnaSila`: premia równa Sile zamiast połowy (z `rodzajBroni`:
   // tylko taką bronią, Specjalizacja: Dwuręczna); `naTure`: premia działa na wszystkie ataki do końca tury.
   poteznyAtak: { cele: ["pelnaSila", "naTure"] },
+  // Zamach (reakcja broni: następny atak obejmuje kilka celów, rules/atuty.mjs → limitCelowAtaku): `dodatkowyCel`: o tyle
+  // celów więcej (Długie Cięcie), `drugiCel`: drugi cel Zamachu dostaje tyle obrażeń więcej (Rosnąca Siła).
+  zamach: { cele: ["dodatkowyCel", "drugiCel"] },
   // Trudność testu niższa o `wartosc` (rules/atuty.mjs → wierszeTrudnosciZAtutow): cel to umiejętność (Cyrulik: medycyna)
   // albo `test` (każdy test); `okrzyk`: wzmocnienie okrzyku („za każde N sukcesów”) wymaga o tyle sukcesów mniej,
   // najmniej 1 (Silny Krzyk).
@@ -441,6 +446,7 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * - `przytlaczajacaSila`: atak, który chybił, zadaje obrażenia Obuchowe równe połowie Siły (w górę), z przyciskiem
  *   „Zadaj obrażenia” na karcie ataku;
  * - `dwaSztychy`: atak z akcji tego atutu zadaje obrażenia równe Przebiciom (obrażenia broni 0);
+ * - `mlyn`: atak z akcji tego atutu obejmuje 2 cele (Młyn);
  * - `rozpoznanieGruntu`: atak z akcji tego atutu bez Celowania (nie dodaje go ani nie zużywa); trafienie nie zadaje
  *   obrażeń, a karta ataku ma przycisk „Celowanie +1” na trafionym przeciwniku;
  * - `podpalonaBron`, `salamandra`, `ropucha`: preparat alchemiczny w walce (PREPARATY_ATUTOW).
@@ -453,6 +459,7 @@ export const SKRYPTY_ATUTOW = {
   przytlaczajacaSila: { etykieta: "EL.Atut.skrypty.przytlaczajacaSila" },
   dwaSztychy: { etykieta: "EL.Atut.skrypty.dwaSztychy" },
   rozpoznanieGruntu: { etykieta: "EL.Atut.skrypty.rozpoznanieGruntu" },
+  mlyn: { etykieta: "EL.Atut.skrypty.mlyn" },
   podpalonaBron: { etykieta: "EL.Atut.skrypty.podpalonaBron" },
   salamandra: { etykieta: "EL.Atut.skrypty.salamandra" },
   ropucha: { etykieta: "EL.Atut.skrypty.ropucha" }

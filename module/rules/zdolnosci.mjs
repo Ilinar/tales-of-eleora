@@ -78,8 +78,9 @@ const GRUPA_TYPU = {
 };
 
 /** Zdolności wpisane na sztywno w kodzie (Magiczne Gesty, reakcje broni Precyzja i Potężny Atak: obsługa w aktorze). */
+// „Potężny Zamach” (Sprawność Bojowa) to odmiana Potężnego Ataku: ta sama premia do obrażeń.
 export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty": "magiczneGesty", "Precyzja": "precyzja", "Potężny Atak": "poteznyAtak",
-  "Szybkie Przeładowanie": "przeladowanie" };
+  "Szybkie Przeładowanie": "przeladowanie", "Zamach": "zamach", "Potężny Zamach": "poteznyAtak" };
 
 /**
  * Pozycja listy akcji z efektu „darmowe” (config.DARMOWE_DZIALANIA): nazwa (z efektu albo atutu), koszt „darmowa”

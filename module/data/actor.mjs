@@ -102,6 +102,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
         })),
         // Reakcja broni Potężny Atak: obrażenia do następnego ataku w tej turze.
         poteznyAtak: liczba(0, { min: 0 }),
+        // Reakcja broni Zamach: następny atak obejmuje kilka celów (rules/atuty.mjs, limitCelowAtaku).
+        zamach: new f.BooleanField({ initial: false }),
         polFlankaAtak: liczba(1), flankaAtak: liczba(2), polFlankaObr: liczba(0), flankaObr: liczba(0),
         inicjatywaBonus: liczba(), biegMod: liczba(),
         // „Specjalne Właściwości Ataku” z Roll20: kości do zaznaczenia w oknie każdego ataku.

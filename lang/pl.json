@@ -177,6 +177,7 @@
       "akcjaOpis": "Atak: zużywa Akcję.",
       "reakcjaOpis": "Atak Okazyjny: zużywa Reakcję.",
       "bezCeluUwaga": "Nie zaznaczono celu. Karta pokaże tylko sukcesy.",
+      "zaDuzoCelow": "Zaznaczono {ile} cele, a ten atak obejmuje najwyżej {limit}. Kilka celów naraz dają Zamach i Młyn. Odznacz nadmiarowe cele albo rzucaj dalej.",
       "wskazowka": "Zaznacz cel (klawisz T na tokenie) i kliknij A (Atak, zużywa Akcję) albo R (Atak Okazyjny, zużywa Reakcję). W oknie zaznacz modyfikatory sytuacyjne. Obrońca odpowiada przyciskiem na karcie czatu."
     },
     "Celowanie": {
@@ -215,6 +216,10 @@
       "poteznyAtakOpis": "Reakcja broni Potężny Atak: tyle obrażeń więcej w następnym ataku tej tury (połowa Siły w górę). Zeruje się po ataku i z nową turą.",
       "opisObrazen": "+{ile} obrażeń",
       "opisPudla": "przy chybieniu {ile} Obuchowych",
+      "zamach": "Zamach",
+      "zamachOpis": "Reakcja broni Zamach: następny atak obejmuje kilka celów (zaznacz ich żetony). Zeruje się po ataku i z nową turą.",
+      "opisZamachu": "do {ile} celów",
+      "opisDrugiegoCelu": "drugi cel +{ile} obrażeń",
       "opisBezObrazen": "trafienie bez obrażeń, za to Celowanie +1",
       "opisZPrzebic": "obrażenia broni 0, zostają Przebicia",
       "opisPreparatu": "{zrodlo}: efekt na trafionym",
@@ -649,6 +654,7 @@
         "unik": "Rzut Obrony z Unikiem", "parowanie": "Rzut Obrony z Parowaniem", "odskok": "Rzut Odskoku", "bieg": "Rzut Biegu", "przeladowanie": "Przeładowanie broni (jedna akcja ładowania)", "wyzwolenie": "Wyzwolenie (rzut Hartu albo Zwinności)",
         "magiczneGesty": "Magiczne Gesty",
         "precyzja": "Precyzja (Celowanie i przebicie za Reakcję)", "poteznyAtak": "Potężny Atak (obrażenia za Reakcję)",
+        "zamach": "Zamach (następny atak na kilka celów)",
         "pelneCelowanie": "Celowanie (3 znaczniki naraz)", "szal": "Szał (stan na postaci)", "leczenie": "Leczenie (2 punkty Zdrowia)",
         "brawura": "+1 Kość Brawury"
       }
@@ -686,6 +692,7 @@
         "dwaSztychyObrazenia": "Dwa Sztychy: obrażenia z Przebić",
         "rozpoznanieGruntu": "Rozpoznanie Gruntu: atak z akcji atutu bez Celowania, trafienie daje Celowanie +1 zamiast obrażeń",
         "rozpoznanieGruntuWiersz": "Rozpoznanie Gruntu: bez obrażeń",
+        "mlyn": "Młyn: atak z akcji atutu na 2 cele",
         "podpalonaBron": "Podpalona Broń: oliwa przy atakach do końca tury",
         "salamandra": "Tatuaż Mazari: Salamandra: oliwa przy atakach wręcz i gdy ktoś cię atakuje",
         "ropucha": "Tatuaż Mazari: Ropucha: wypita trucizna działa na tego, kto cię ugryzie"
@@ -712,7 +719,8 @@
         "zamianaUmiejetnosci": "Inna umiejętność zamiast zwykłej",
         "poteznyAtak": "Potężny Atak", "trudnosc": "Łatwiejszy test",
         "pierwszyStan": "Pierwsze poziomy stanu w walce przepadają", "pierwszeTrafienie": "Premia przy pierwszym trafieniu w walce",
-        "zamiastZbroi": "Pancerz zamiast zbroi (gdy wyższy)"
+        "zamiastZbroi": "Pancerz zamiast zbroi (gdy wyższy)",
+        "zamach": "Zamach (kilka celów)"
       },
       "mnoznik": "× nowy poziom",
       "mnoznikOpis": "Koszt każdego poziomu atrybutu to ta liczba razy nowy poziom, zamiast zwykłych 10 (Wola 20). 0: zwykły koszt. Wartość obok dodaje PD za każdy poziom.",
@@ -746,6 +754,7 @@
       "progCelowania": "od poziomów Celowania",
       "progCelowaniaOpis": "Ile poziomów Celowania musi zużyć atak, żeby efekt działał (np. 3). 0: wystarczy jeden.",
       "cel": {
+        "dodatkowyCel": "Zamach: więcej celów", "drugiCel": "Zamach: obrażenia drugiego celu", "zamach": "Zamach",
         "pelnaSila": "Premia równa Sile zamiast połowy", "naTure": "Premia na wszystkie ataki do końca tury",
         "szermiercza": "Premia broni Szermierczej",
         "atak": "Atak", "obrona": "Obrona", "test": "Każdy test",
@@ -1118,6 +1127,7 @@
 
     "Czat": {
       "nowaTura": "{nazwa} rozpoczyna nową turę ({akcje} Akcje, 1 Reakcja).",
+      "zamach": "{nazwa} przygotowuje Zamach: następny atak w tej turze obejmie do {ile} celów.",
       "przygotowanie": "{nazwa} używa Przygotowania (Akcja → Reakcja).",
       "zaslona": "{nazwa} używa Zasłony (+{wartosc} do Obrony do początku następnej tury).",
       "celowanie": "{nazwa} celuje w: {cel} (Celowanie {poziom}).",

@@ -32,7 +32,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 2.5: Automatyczne warunki (Szał, Powalenie, Unieruchomienie, rodzaj broni)
 - [ ] Przegląd etapu 2
 - [x] Etap 3.1: Kości Brawury i Łzy Svara
-- [ ] Etap 3.2: Ataki na wiele celów
+- [x] Etap 3.2: Ataki na wiele celów
 - [ ] Etap 3.3: Mutacje i kalectwa
 - [ ] Etap 3.4: Projekt Zwierzęcych Towarzyszy i obszarów na mapie (bez kodu, do decyzji użytkownika)
 - [ ] Przegląd etapu 3
@@ -260,12 +260,12 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 
 ### Etap 3.2: Ataki na wiele celów
 
-- [ ] Sprawność Bojowa: Potężny Zamach (`sprawnosc-bojowa-potezny-zamach.md`)
-- [ ] Sprawność Bojowa: Język Ognia (`sprawnosc-bojowa-jezyk-ognia.md`)
-- [ ] Sprawność Bojowa: Długie Cięcie (`sprawnosc-bojowa-dlugie-ciecie.md`)
-- [ ] Sprawność Bojowa: Szeroki Zamach (`sprawnosc-bojowa-szeroki-zamach.md`)
-- [ ] Sprawność Bojowa: Rosnąca Siła (`sprawnosc-bojowa-rosnaca-sila.md`)
-- [ ] Młyn (`szkoly-fechtunku/mlyn.md`, Szkoła Młyna)
+- [x] Sprawność Bojowa: Potężny Zamach (`sprawnosc-bojowa-potezny-zamach.md`): premię postaciom wokół celu zadaje MG
+- [x] Sprawność Bojowa: Język Ognia (`sprawnosc-bojowa-jezyk-ognia.md`): tylko opis, Więcej Prochu i linia strzału bez automatu
+- [x] Sprawność Bojowa: Długie Cięcie (`sprawnosc-bojowa-dlugie-ciecie.md`)
+- [x] Sprawność Bojowa: Szeroki Zamach (`sprawnosc-bojowa-szeroki-zamach.md`): tylko opis, ustawienie na mapie ocenia MG
+- [x] Sprawność Bojowa: Rosnąca Siła (`sprawnosc-bojowa-rosnaca-sila.md`)
+- [x] Młyn (`szkoly-fechtunku/mlyn.md`, Szkoła Młyna)
 
 ### Etap 3.3: Mutacje i kalectwa
 
