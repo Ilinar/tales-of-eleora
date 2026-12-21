@@ -13,6 +13,10 @@ premie:
   - umiejetnosc: perswazja
     nazwa: "Leorskie Fajki: zapalona fajka"
     wartosc: 2
+efekty:
+  # Lwia Brawura: 3 Kości Brawury na tydzień, wracają po każdym Odpoczynku (licznik w zakładce Bitwa).
+  - statystyka: brawura
+    wartosc: 3
 ekwipunek: ["Leorska Fajka"]
 ---
 Od Leorian pochodzi drugi człon nazwy Panleoria. Leorianie zamieszkują wyżyny na południe od Wesali, a ich ziemie przecina rzeka Svaran. Ich kraj na południu graniczy ze Spalonym Morzem, a od wschodu z ziemiami Turian.

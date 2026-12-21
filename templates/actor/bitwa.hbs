@@ -170,8 +170,14 @@
       {{#if s.heroizm.sesjiMax}}<div class="stat" data-tooltip="EL.Heroizm.sesjiOpis"><label>{{localize "EL.Heroizm.sesji"}}</label>
         <input type="number" name="system.heroizm.sesji" value="{{s.heroizm.sesji}}" min="0"> <span class="wyliczone">/ {{s.heroizm.sesjiMax}}</span>
         <button type="button" data-action="akcja" data-akcja="heroizmSesji">{{localize "EL.Heroizm.nowaSesja"}}</button></div>{{/if}}
-      <div class="stat"><label>{{localize "EL.Heroizm.brawura"}}</label>
-        <input type="number" name="system.heroizm.brawura" value="{{s.heroizm.brawura}}"></div>
+      {{#if (or s.heroizm.brawuraMax s.heroizm.brawura)}}<div class="stat" data-tooltip="EL.Heroizm.brawuraOpis"><label>{{localize "EL.Heroizm.brawura"}}</label>
+        <input type="number" name="system.heroizm.brawura" value="{{s.heroizm.brawura}}" min="0">{{#if s.heroizm.brawuraMax}} <span class="wyliczone">/ {{s.heroizm.brawuraMax}}</span>{{/if}}
+        <button type="button" data-action="akcja" data-akcja="zdobadzBrawure" data-tooltip="EL.Heroizm.zdobadzBrawureOpis">+1</button>
+        {{#if s.heroizm.brawuraMax}}<button type="button" data-action="akcja" data-akcja="odnowBrawure">{{localize "EL.Heroizm.nowyTydzien"}}</button>{{/if}}</div>{{/if}}
+      {{#if s.heroizm.lzyMax}}<div class="stat" data-tooltip="EL.Heroizm.lzyOpis"><label>{{localize "EL.Heroizm.lzy"}}</label>
+        <span class="wyliczone">{{s.heroizm.lzy}} / {{s.heroizm.lzyMax}}</span>
+        <button type="button" data-action="akcja" data-akcja="wydajLze" data-tooltip="EL.Heroizm.wydajLzeOpis">−1</button>
+        <button type="button" data-action="akcja" data-akcja="odnowLzy">{{localize "EL.Heroizm.odnow"}}</button></div>{{/if}}
       <p class="wskazowka">{{localize "EL.Heroizm.wskazowka"}}</p>
     </section>
 

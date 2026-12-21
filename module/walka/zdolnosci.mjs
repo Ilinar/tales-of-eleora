@@ -3,7 +3,7 @@
  * Zasłona, rzut Obrony, okrzyk, zaklęcie…) uruchamia istniejący kod, który sam zużywa Akcję albo Reakcję.
  * Pozostałe zużywają koszt (śledzi, nie blokuje) i pokazują opis w czacie.
  */
-import { SYSTEM_ID } from "../config.mjs";
+import { SYSTEM_ID, ZASOBY, LECZENIE_DZIALANIA } from "../config.mjs";
 import { kompendium } from "../kompendia.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { toAtak } from "../rules/zdolnosci.mjs";
@@ -13,6 +13,7 @@ import { testStatystyki } from "./testy.mjs";
 import { rzutZaklecia, rzutOkrzyku } from "./magia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { uzyjPreparatu } from "./preparaty.mjs";
+import { wydajZasob, dodajBrawure } from "../rules/heroizm.mjs";
 
 let podstawowe = [];
 
@@ -76,15 +77,18 @@ async function przeladujZListy(aktor, z, item, { szybki }) {
 /** Efekt nakładany przez zdolność. Efekt broni dokłada sam atak, więc tu go nie ma. */
 const nakladanieZdolnosci = (aktor, item) => item?.type === "bron" ? null : daneNakladania(aktor, item);
 
-/** Karta czatu zdolności: nazwa, koszt, źródło, opis. */
-export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj) {
+/** Karta czatu zdolności: nazwa, koszt, źródło, opis; `dopisek`: tekst pod opisem (np. ile jest Kości Brawury). */
+export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopisek = "" } = {}) {
   const e = foundry.utils.escapeHTML;
   const koszt = z.koszt.rodzaj === "wybor" ? game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) : z.koszt.tekst;
-  const info = [koszt, etykietaZrodla(z)].filter(Boolean).join(" · ");
+  // Wydany zasób (Brawurowy Popis, Łza Svara): „Kość Brawury −1, zostało 2”.
+  const zasob = ZASOBY[z.zasob] && game.i18n.format("EL.Zasob.wydano", {
+    zasob: game.i18n.localize(ZASOBY[z.zasob].etykieta), zostalo: aktor.system.heroizm?.[ZASOBY[z.zasob].pole] ?? 0 });
+  const info = [koszt, zasob, etykietaZrodla(z)].filter(Boolean).join(" · ");
   const opis = z.opis ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(z.opis, { relativeTo: aktor }) : "";
   const nakladanie = nakladanieZdolnosci(aktor, aktor.items.get(z.itemId));
   // `uzycie`: to użycie zdolności, a nie sam opis wysłany na czat (liczy się przy samoczynnym nakładaniu).
-  return naCzat(`<h3>${e(z.nazwa)}</h3><p><em>${e(info)}</em></p>${opis}`, { aktor, nakladanie: nakladanie && { ...nakladanie, uzycie: true } });
+  return naCzat(`<h3>${e(z.nazwa)}</h3><p><em>${e(info)}</em></p>${opis}${dopisek ? `<p>${e(dopisek)}</p>` : ""}`, { aktor, nakladanie: nakladanie && { ...nakladanie, uzycie: true } });
 }
 
 /**
@@ -100,6 +104,14 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   if (z.uzycie === "zaklecie") return item && rzutZaklecia(aktor, item, { szybki });
 
   if (z.wywolanie === "przeladowanie") return przeladujZListy(aktor, z, item, { szybki });
+
+  // Pozycja, która wydaje Kość Brawury albo Łzę Svara: bez zasobu tylko komunikat. Atak i Celowanie płacą dopiero
+  // po wykonaniu (przerwane okno nic nie zabiera), reszta od razu.
+  const wydatek = ZASOBY[z.zasob] ? wydajZasob(aktor.system.heroizm, z.zasob) : null;
+  if (ZASOBY[z.zasob] && !wydatek) {
+    return ui.notifications.warn(game.i18n.format("EL.Zasob.brak", { zasob: game.i18n.localize(ZASOBY[z.zasob].etykieta) }));
+  }
+  const zaplac = async () => { if (wydatek) await aktor.update({ [wydatek.pole]: wydatek.wartosc }); };
 
   const atak = toAtak(z);
   // Zdolność broni atakuje tą bronią; inaczej wybór spośród założonych broni postaci.
@@ -121,8 +133,32 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
       : { nazwa: z.nazwa, opis: z.opis, nakladanie: nakladanieZdolnosci(aktor, item), skrypt: item?.system?.skrypt ?? "" };
     // Atak Okazyjny: wydana Reakcja albo darmowy Atak Okazyjny z atutu (atuty z warunkiem „okazyjny”, np. Kolce).
     const okazyjny = rodzaj === "reakcja" || (rodzaj === "darmowa" && /okazyjn/i.test(z.koszt.nazwa ?? ""));
-    return atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc, okazyjny });
+    const wynik = await atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc, okazyjny });
+    if (wynik) await zaplac();
+    return wynik;
   }
+
+  switch (z.wywolanie) {
+    // Widzę twój słaby punkt!: 3 znaczniki Celowania naraz (najwyżej limit Celowania).
+    case "pelneCelowanie": {
+      const ok = await aktor.celuj({ koszt: rodzaj, ile: 3 });
+      if (ok) await zaplac();
+      return ok;
+    }
+    // Pozostałe działania z zasobem (Łzy, Akt Brawury): efekt na postaci i karta z opisem w czacie.
+    case "szal": await zaplac(); await aktor.ustawStan("szal", 1); return kartaZdolnosci(aktor, z, rodzaj);
+    case "leczenie":
+      await zaplac();
+      await aktor.modifyTokenAttribute("zdrowie", LECZENIE_DZIALANIA, true);
+      return kartaZdolnosci(aktor, z, rodzaj);
+    case "brawura": {
+      const h = aktor.system.heroizm ?? {};
+      const brawura = dodajBrawure(h.brawura, h.brawuraMax);
+      await aktor.update({ "system.heroizm.brawura": brawura });
+      return kartaZdolnosci(aktor, z, rodzaj, { dopisek: game.i18n.format("EL.Zasob.zdobytaBrawura", { ile: brawura }) });
+    }
+  }
+  await zaplac();
 
   switch (z.wywolanie) {
     case "przygotowanie": return aktor.przygotowanie();

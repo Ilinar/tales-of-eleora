@@ -272,6 +272,19 @@ test("atut z darmowym działaniem wraca z Foundry bez zmian; złe pola dają bł
   assert.throws(() => plik({ darmowe: "inne", wartosc: 2 }), /„darmowe” nie ma liczby/);
   assert.throws(() => plik({ pula: "atak", nazwa: "X" }), /„nazwa” działa tylko przy „darmowe”/);
   assert.throws(() => plik({ darmowe: "inne" }, "plemie"), /nie działa w plemieniu/);
+  assert.throws(() => plik({ pula: "atak", zasob: "brawura" }), /„zasob” działa tylko przy „darmowe”/);
+  assert.throws(() => plik({ darmowe: "inne", zasob: "zloto" }), /nieznany zasób. Dozwolone: brawura, lza/);
+});
+
+test("darmowe działanie z zasobem (Kość Brawury, Łza Svara) wraca z Foundry bez zmian", t => {
+  const dir = katalog(t);
+  const efekty = [efekt({ rodzaj: "darmowe", cel: "leczenie", wartosc: 1, nazwa: "Łza Życia", zasob: "lza" })];
+  const atut = { name: "Łza Próbna", type: "cecha", system: { opis: "", rodzaj: "plemienna", koszt: 10, efekty, czasowy: czasowy() } };
+  const r = importuj(eksport(atut), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  const tresc = fs.readFileSync(path.join(dir, r.zapisane[0]), "utf8");
+  assert.match(tresc, /- darmowe: leczenie\n\s+nazwa: "?Łza Życia"?\n\s+zasob: lza/);
+  assert.equal(czytaj(dir, r.zapisane[0]).system.efekty[0].zasob, "lza");
 });
 
 test("premia zależna od liczby wraca z Foundry bez zmian; złe pola dają błąd po polsku", t => {

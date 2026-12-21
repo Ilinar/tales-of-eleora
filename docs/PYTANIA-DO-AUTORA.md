@@ -142,6 +142,17 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    tur (gracz usuwa efekt sam). Czy działa jak trucizna na broni, czyli na pierwsze 3 ugryzienia?
 59. **Wychowanek Akademii: Akademia Wojenna w Żagwi**: czy punkt Obrażeń Fizycznych z wybuchu dostaje każdy w obszarze
    preparatu, czy tylko trafiony bezpośrednio? Na razie system nie liczy wybuchów, więc dolicza go MG.
+60. **Lwia Brawura i Akt Brawury**: czy Kości Brawury mają limit? Przyjęte: Akt Brawury i obrona dobrego imienia dają
+   kość najwyżej do 3, a Odpoczynek dopełnia do 3. Czy „odnawiają się po Odpoczynku” znaczy „wracają do 3”? Przyjęte: tak.
+61. **Lwia Brawura**: „Zaczynasz grę z jednym darmowym Brawurowym Popisem”. Czy pierwszy Popis kosztuje 0 PD przy
+   tworzeniu postaci? Na razie system liczy go za 10 PD jak każdy inny Popis.
+62. **Łzy Svara**: czy Łza użyta w alternatywny sposób (wariant) jest zużyta do odnowienia co drugi Odpoczynek?
+   Przyjęte: tak. Czy wtedy w tej przygodzie nadal daje Kość Heroizmu na start? Przyjęte: kości Heroizmu z Łez
+   dolicza gracz na początku przygody, system ich nie liczy. Czy te kości mogą przekroczyć limit z Woli?
+63. **Łza Wściekłości**: „ataki otrzymują bonus wynikający z użytej Kości Heroizmu”: jaki to bonus (tyle sukcesów, ile
+   Woli, do każdego ataku do końca rundy)? Na razie system nakłada sam Szał, a bonus dolicza MG.
+64. **Łza Szczęścia**: dodatkowy sukces liczy się do Przebić i wyniku testu tak samo jak wyrzucony? Na razie dolicza go MG.
+65. **Brawurowy Popis: Miałem to przygotowane!**: czy +2 kości dotyczą jednego, najbliższego Ataku? Przyjęte: tak.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

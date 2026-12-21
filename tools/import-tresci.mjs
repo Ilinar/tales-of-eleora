@@ -9,7 +9,7 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu } from "../module/config.mjs";
+import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY } from "../module/config.mjs";
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
 import { maCzasowy, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
@@ -68,6 +68,7 @@ function efektDoPliku(e, { cecha = false } = {}) {
   }
   else if (!BEZ_LICZBY.includes(rodzaj) && !(rodzaj === "celowanie" && e.cel === "precyzja")) w.wartosc = e.wartosc;
   if (rodzaj === "darmowe" && e.nazwa) w.nazwa = e.nazwa;
+  if (rodzaj === "darmowe" && ZASOBY[e.zasob]) w.zasob = e.zasob;
   if (maNaPoziom(e) && e.naPoziom && !(e.zaKazde && maZaKazde(e))) w.naPoziom = e.naPoziom;
   if (rodzaj === "obrazenia") w.typ = e.typ;
   if (rodzaj === "zamiana") {

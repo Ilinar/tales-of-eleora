@@ -316,6 +316,11 @@ na końcu jego opisu. Najważniejsze zmiany:
 - **Pole sytuacji na karcie postaci**: przy niektórych atutach (np. Niewrażliwy Szał: „w Szale”) jest pole do
   zaznaczenia. Zaznaczone włącza premię atutu.
 - **Kości Heroizmu na sesję** (Szczęściarz): osobny licznik na zakładce Bitwa i przycisk „Nowa sesja”.
+- **Kości Brawury (Leorianie)**: licznik na zakładce Bitwa z limitem 3, przyciskami „+1” i „Nowy tydzień”. Kości wracają
+  po Odpoczynku; wydaje się je jak Kość Heroizmu z menu prawego przycisku na karcie testu w czacie („Użyj Kości
+  Brawury”). Brawurowe Popisy i Akty Brawury to przyciski w grupie „Darmowe”.
+- **Łzy Svara (Beregowie)**: licznik „zostało / ile Łez w ekwipunku” na zakładce Bitwa. Warianty Łez (Łza Życia, Łza
+  Wściekłości…) to przyciski w grupie „Darmowe”, które wydają Łzę. Łzy wracają co drugi Odpoczynek.
 - **Koszt rozwoju** (Delikatny, Stary): karta liczy wydane PD z dopłatą z atutu.
 - **Pole „Skrypt” w oknie atutu**: lista gotowych działań dla atutów, których nie da się opisać efektami
   (Specjalizacja w Broni: Krótka, Wybicie, Rozpruwanie, Tysiąc Cięć).

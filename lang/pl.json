@@ -133,6 +133,7 @@
       "progObrony": "próg Obrony",
       "heroizmUzyty": "Kości Heroizmu: {ile} (+{sukcesy} {slowo})",
       "koscHeroizmu": "Użyj Kości Heroizmu",
+      "koscBrawury": "Użyj Kości Brawury",
       "zuzyteStany": "Zużyte znaczniki",
       "penetracja": "penetracja Pancerza",
       "przebicieUzyte": "przebicie {ile}",
@@ -430,7 +431,14 @@
     "Heroizm": {
       "nazwa": "Heroizm",
       "kosci": "Kości Heroizmu",
-      "brawura": "Brawura",
+      "brawura": "Kości Brawury",
+      "brawuraOpis": "Lwia Brawura: działają jak Kości Heroizmu (menu prawego przycisku na karcie testu w czacie). Na początku tygodnia kliknij „Nowy tydzień”; wracają też po każdym Odpoczynku.",
+      "zdobadzBrawureOpis": "+1 Kość Brawury, np. gdy postać broni swojego dobrego imienia",
+      "nowyTydzien": "Nowy tydzień",
+      "lzy": "Łzy Svara",
+      "lzyOpis": "Łzy do wydania / Łzy Svara w ekwipunku. Wracają co drugi Odpoczynek. Warianty Łez wydają je z listy akcji.",
+      "wydajLzeOpis": "Wydaj 1 Łzę Svara",
+      "odnow": "Odnów",
       "wskazowka": "Maksymalnie tyle, ile Woli. Wydajesz je przyciskiem na karcie testu w czacie.",
       "sesji": "Kości na sesję",
       "sesjiOpis": "Kości Heroizmu poza limitem z Woli (np. Szczęściarz). Na początku sesji kliknij „Nowa sesja”. Przy wydawaniu idą jako pierwsze.",
@@ -640,7 +648,9 @@
         "atak": "Okno ataku", "przygotowanie": "Przygotowanie (Akcja → Reakcja)", "zaslona": "Zasłona", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie (Celowanie z Oznaczeniem)",
         "unik": "Rzut Obrony z Unikiem", "parowanie": "Rzut Obrony z Parowaniem", "odskok": "Rzut Odskoku", "bieg": "Rzut Biegu", "przeladowanie": "Przeładowanie broni (jedna akcja ładowania)", "wyzwolenie": "Wyzwolenie (rzut Hartu albo Zwinności)",
         "magiczneGesty": "Magiczne Gesty",
-        "precyzja": "Precyzja (Celowanie i przebicie za Reakcję)", "poteznyAtak": "Potężny Atak (obrażenia za Reakcję)"
+        "precyzja": "Precyzja (Celowanie i przebicie za Reakcję)", "poteznyAtak": "Potężny Atak (obrażenia za Reakcję)",
+        "pelneCelowanie": "Celowanie (3 znaczniki naraz)", "szal": "Szał (stan na postaci)", "leczenie": "Leczenie (2 punkty Zdrowia)",
+        "brawura": "+1 Kość Brawury"
       }
     },
     "Atut": {
@@ -753,8 +763,21 @@
         "poteznyAtak": "Potężny Atak", "przeladowanie": "Przeładowanie", "inne": "Inne (opis w czacie)",
         "nowaUmiejetnosc": "Nauka nowej umiejętności (od zera)",
         "okrzyk": "Okrzyki", "okrzykWzmocnienie": "Okrzyki (mniej sukcesów na wzmocnienie)", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)",
-        "heroizmSesji": "Kości Heroizmu na sesję poza limitem", "zaciecie": "Próg Zacięcia broni palnej (niższy o)"
+        "heroizmSesji": "Kości Heroizmu na sesję poza limitem", "brawura": "Kości Brawury",
+        "pelneCelowanie": "Celowanie (3 znaczniki)", "szal": "Szał", "leczenie": "Leczenie (2 Zdrowia)", "zaciecie": "Próg Zacięcia broni palnej (niższy o)"
       }
+    },
+    "Zasob": {
+      "brawura": "Kość Brawury",
+      "lza": "Łza Svara",
+      "zasob": "Wydaje",
+      "zasobOpis": "Użycie z listy akcji wydaje 1 sztukę (Brawurowy Popis: Kość Brawury, warianty Łez: Łzę Svara). Bez zasobu pozycja tylko pokazuje komunikat.",
+      "bezZasobu": "nic",
+      "wydano": "{zasob} −1 (zostało {zostalo})",
+      "brak": "Brak zasobu: {zasob}.",
+      "zdobytaBrawura": "+1 Kość Brawury (teraz {ile}).",
+      "odnowionaBrawura": "Odpoczynek: Kości Brawury wracają do pełna.",
+      "odnowioneLzy": "Odpoczynek: Łzy Svara wracają (co drugi Odpoczynek)."
     },
     "Preparat": {
       "wybierz": "Receptura",
@@ -1116,6 +1139,7 @@
     "Uwaga": {
       "brakMG": "Ta akcja wymaga zalogowanego MG.",
       "brakHeroizmu": "Brak Kości Heroizmu.",
+      "brakBrawury": "Brak Kości Brawury.",
       "nicDoPrzeladowania": "Żadna broń w ręku nie czeka na Przeładowanie.",
       "brakUprawnien": "Nie masz uprawnień do tej postaci.",
       "juzObroniony": "Ten cel już się obronił.",

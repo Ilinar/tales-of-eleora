@@ -2,6 +2,7 @@
  * Kości Heroizmu: zwykłe (najwyżej tyle, ile Woli) i kości na sesję poza tym limitem z atutów (`statystyka: heroizmSesji`,
  * Szczęściarz). Bez globali Foundry.
  */
+import { NAZWA_LZY_SVARA, ZASOBY } from "../config.mjs";
 
 /**
  * Z której puli wydać Kość Heroizmu: najpierw kość na sesję (przepada z końcem sesji), potem zwykłe.
@@ -14,4 +15,57 @@ export function wydajHeroizm({ wartosc = 0, sesji = 0, sesjiMax = Infinity } = {
   if (naSesje > 0) return { pole: "system.heroizm.sesji", wartosc: naSesje - 1 };
   if ((Number(wartosc) || 0) > 0) return { pole: "system.heroizm.wartosc", wartosc: wartosc - 1 };
   return null;
+}
+
+/**
+ * Ile Łez Svara ma postać: suma sztuk przedmiotów o nazwie `NAZWA_LZY_SVARA` (Bereg dokupuje je za Gryfy).
+ * @param {{name: string, type: string, system?: {ilosc?: number}}[]} items  przedmioty aktora
+ */
+export function liczbaLez(items = []) {
+  return [...items].filter(i => i.type === "przedmiot" && i.name?.trim() === NAZWA_LZY_SVARA)
+    .reduce((s, i) => s + Math.max(1, Number(i.system?.ilosc) || 0), 0);
+}
+
+/**
+ * Kości Brawury po zdobyciu jednej (Akt Brawury, obrona dobrego imienia): +1, najwyżej do `max`, gdy ten jest znany
+ * (Lwia Brawura: 3). Bez limitu (`max` 0) tylko +1.
+ */
+export function dodajBrawure(brawura = 0, max = 0) {
+  const nowa = (Number(brawura) || 0) + 1;
+  return max > 0 ? Math.min(nowa, Math.max(max, Number(brawura) || 0)) : nowa;
+}
+
+/**
+ * Wydanie 1 sztuki zasobu (config.ZASOBY): pole do zapisania i nowa wartość; null = nic nie zostało.
+ * @param {object} heroizm  system.heroizm z wartościami wyliczonymi
+ * @param {string} klucz    brawura | lza
+ * @returns {{pole: string, wartosc: number}|null}
+ */
+export function wydajZasob(heroizm = {}, klucz) {
+  const z = ZASOBY[klucz];
+  if (!z || !((Number(heroizm[z.pole]) || 0) > 0)) return null;
+  if (z.zuzyte) return { pole: `system.heroizm.${z.zuzyte}`, wartosc: (Number(heroizm[z.zuzyte]) || 0) + 1 };
+  return { pole: `system.heroizm.${z.pole}`, wartosc: heroizm[z.pole] - 1 };
+}
+
+/**
+ * Zasoby po akcji Odpoczynku: Kości Brawury wracają do limitu (nadwyżki nie zabieramy), a Łzy Svara co drugi
+ * Odpoczynek wracają wszystkie (licznik wydanych na 0).
+ * @param {{brawura?: number, brawuraMax?: number, lzyZuzyte?: number, lzyMax?: number}} heroizm  system.heroizm
+ * @param {number} licznik  ile Odpoczynków minęło od ostatniego odnowienia Łez
+ * @returns {{zmiany: object, licznik: number, brawura: boolean, lzy: boolean}}  `zmiany` do actor.update; flagi:
+ *   co wróciło
+ */
+export function odnowPoOdpoczynku({ brawura = 0, brawuraMax = 0, lzyZuzyte = 0, lzyMax = 0 } = {}, licznik = 0) {
+  const zmiany = {};
+  if (brawuraMax > (Number(brawura) || 0)) zmiany["system.heroizm.brawura"] = brawuraMax;
+  let kolejny = 0;
+  if (lzyMax > 0) {
+    kolejny = (Number(licznik) || 0) + 1;
+    if (kolejny >= 2) {
+      kolejny = 0;
+      if (lzyZuzyte > 0) zmiany["system.heroizm.lzyZuzyte"] = 0;
+    }
+  }
+  return { zmiany, licznik: kolejny, brawura: "system.heroizm.brawura" in zmiany, lzy: "system.heroizm.lzyZuzyte" in zmiany };
 }

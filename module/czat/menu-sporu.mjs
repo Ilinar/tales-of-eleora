@@ -165,6 +165,15 @@ export function zarejestrujMenuSporu() {
       },
       onClick: (event, li) => uzyjHeroizmu(wiadomosc(li)).catch(zglosBlad)
     }, {
+      // Kość Brawury (Leorianie): tylko gdy postać jakąś ma.
+      label: "EL.Karta.koscBrawury", icon: "fa-solid fa-fire",
+      visible: li => {
+        const karta = widocznaKarta(wiadomosc(li));
+        const aktor = karta && fromUuidSync(karta.aktor, { strict: false });
+        return !!aktor?.isOwner && !karta.trybProg && (aktor.system.heroizm?.brawura ?? 0) > 0;
+      },
+      onClick: (event, li) => uzyjHeroizmu(wiadomosc(li), { brawura: true }).catch(zglosBlad)
+    }, {
       label: "EL.Spor.rozpocznij", icon: "fa-solid fa-khanda",
       visible: li => !rozpoczeta() && moznaRozpoczacSpor(widocznaKarta(wiadomosc(li))),
       onClick: (event, li) => rozpocznij(wiadomosc(li))

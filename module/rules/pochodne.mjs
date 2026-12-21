@@ -25,7 +25,8 @@ export function bazaZdrowia(sposob, pule) {
  * @param {object} s   system aktora (dane z DataModelu)
  * @param {object} [p] przedmioty: pancerze (założone), tarcze (używane), ciezar (suma ciężaru przedmiotów
  *                     liczonych do obciążenia), splendor (suma z ubioru i ozdób), atuty (efekty aktywnych
- *                     atutów z rules/atuty.efektyAtutow), rozwoj (wynik rules/rozwoj.kosztPostaci)
+ *                     atutów z rules/atuty.efektyAtutow), rozwoj (wynik rules/rozwoj.kosztPostaci), lzy (liczba Łez Svara,
+ *                     rules/heroizm.liczbaLez)
  * @returns {object}   ten sam `s` z dopisanymi wartościami
  */
 export function policzPochodne(s, p = {}) {
@@ -115,6 +116,11 @@ export function policzPochodne(s, p = {}) {
   s.heroizm.sesjiMax = Math.max(0, za("heroizmSesji"));
   // Bez atutu (np. usunięty Szczęściarz) zapisane kości na sesję przepadają: karta ich nie pokazuje, więc nie wolno ich wydać.
   if (typeof s.heroizm.sesji === "number") s.heroizm.sesji = Math.min(s.heroizm.sesji, s.heroizm.sesjiMax);
+  // Kości Brawury (Lwia Brawura, `statystyka: brawura`): ile wraca po Odpoczynku; 0 = postać ich nie odnawia.
+  s.heroizm.brawuraMax = Math.max(0, za("brawura"));
+  // Łzy Svara: tyle, ile ich postać ma w ekwipunku (p.lzy), minus wydane od ostatniego odnowienia.
+  s.heroizm.lzyMax = n(p.lzy);
+  s.heroizm.lzy = Math.max(0, s.heroizm.lzyMax - n(s.heroizm.lzyZuzyte));
 
   // Limity ekonomii akcji na turę (atuty mogą je podnieść).
   const limity = premieLimitow(p.atuty ?? []);

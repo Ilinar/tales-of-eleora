@@ -8,6 +8,7 @@ import {
   UMIEJETNOSCI_MAGII, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR
 } from "../config.mjs";
 import { maSytuacje } from "../rules/atuty.mjs";
+import { dodajBrawure, wydajZasob } from "../rules/heroizm.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { rzutZaklecia, rzutOkrzyku } from "../walka/magia.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
@@ -685,6 +686,15 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "magiczneGesty": return a.magiczneGesty();
       // Początek sesji: kości poza limitem z Woli (Szczęściarz) wracają do pełna.
       case "heroizmSesji": return a.update({ "system.heroizm.sesji": a.system.heroizm.sesjiMax });
+      // Kości Brawury: początek tygodnia (do limitu z Lwiej Brawury) i +1 za obronę dobrego imienia.
+      case "odnowBrawure": return a.update({ "system.heroizm.brawura": Math.max(a.system.heroizm.brawura, a.system.heroizm.brawuraMax) });
+      case "zdobadzBrawure": return a.update({ "system.heroizm.brawura": dodajBrawure(a.system.heroizm.brawura, a.system.heroizm.brawuraMax) });
+      // Łzy Svara: ręczne wydanie (−1) i odnowienie (licznik Odpoczynków od nowa).
+      case "wydajLze": {
+        const w = wydajZasob(a.system.heroizm, "lza");
+        return w && a.update({ [w.pole]: w.wartosc });
+      }
+      case "odnowLzy": return a.update({ "system.heroizm.lzyZuzyte": 0, [`flags.${SYSTEM_ID}.odpoczynkiLez`]: 0 });
       case "zdolnosc": {
         // Pozycja z listy akcji i reakcji (indeks z ostatniego renderu).
         const z = this.#zdolnosci[Number(el.dataset.indeks)];

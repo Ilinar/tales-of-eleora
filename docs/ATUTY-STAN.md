@@ -31,7 +31,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 2.4: Preparaty alchemiczne w walce
 - [x] Etap 2.5: Automatyczne warunki (Szał, Powalenie, Unieruchomienie, rodzaj broni)
 - [ ] Przegląd etapu 2
-- [ ] Etap 3.1: Kości Brawury i Łzy Svara
+- [x] Etap 3.1: Kości Brawury i Łzy Svara
 - [ ] Etap 3.2: Ataki na wiele celów
 - [ ] Etap 3.3: Mutacje i kalectwa
 - [ ] Etap 3.4: Projekt Zwierzęcych Towarzyszy i obszarów na mapie (bez kodu, do decyzji użytkownika)
@@ -236,27 +236,27 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 
 ### Etap 3.1: Kości Brawury i Łzy Svara
 
-- [ ] Akt Brawury: Nie mogli mnie trafić! (`akt-brawury-nie-mogli-mnie-trafic.md`)
-- [ ] Akt Brawury: Rozwaliłem Go! (`akt-brawury-rozwalilem-go.md`)
-- [ ] Akt Brawury: Wszystkich Walnąłem! (`akt-brawury-wszystkich-walnalem.md`)
-- [ ] Akt Brawury: Przegadałem Go! (`akt-brawury-przegadalem-go.md`)
-- [ ] Akt Brawury: Nikt mnie nie widział! (`akt-brawury-nikt-mnie-nie-widzial.md`)
-- [ ] Akt Brawury: Dorwałem Go! (`akt-brawury-dorwalem-go.md`)
-- [ ] Akt Brawury: A ja to słyszałem! (`akt-brawury-a-ja-to-slyszalem.md`)
-- [ ] Akt Brawury: To ja go uratowałem! (`akt-brawury-to-ja-go-uratowalem.md`)
-- [ ] Brawurowy Popis: Miałem to przygotowane! (`brawurowy-popis-mialem-to-przygotowane.md`)
-- [ ] Brawurowy Popis: Zaraz cię dorwę! (`brawurowy-popis-zaraz-cie-dorwe.md`)
-- [ ] Brawurowy Popis: A masz! (`brawurowy-popis-a-masz.md`)
-- [ ] Brawurowy Popis: Niedoczekanie twoje! (`brawurowy-popis-niedoczekanie-twoje.md`)
-- [ ] Brawurowy Popis: Nigdy mnie nie trafisz! (`brawurowy-popis-nigdy-mnie-nie-trafisz.md`)
-- [ ] Brawurowy Popis: Widzę twój słaby punkt! (`brawurowy-popis-widze-twoj-slaby-punkt.md`)
-- [ ] Brawurowy Popis: Nie rozproszysz mnie! (`brawurowy-popis-nie-rozproszysz-mnie.md`)
-- [ ] Brawurowy Popis: Mam Was! (`brawurowy-popis-mam-was.md`)
-- [ ] Łzy Svara: Łza Szczęścia (`lzy-svara-lza-szczescia.md`)
-- [ ] Łzy Svara: Łza Życia (`lzy-svara-lza-zycia.md`)
-- [ ] Łzy Svara: Łza Wściekłości (`lzy-svara-lza-wscieklosci.md`)
-- [ ] Łzy Svara: Łza Bezsilności (`lzy-svara-lza-bezsilnosci.md`)
-- [ ] Łzy Svara: Łza Pośpiechu (`lzy-svara-lza-pospiechu.md`)
+- [x] Akt Brawury: Nie mogli mnie trafić! (`akt-brawury-nie-mogli-mnie-trafic.md`)
+- [x] Akt Brawury: Rozwaliłem Go! (`akt-brawury-rozwalilem-go.md`)
+- [x] Akt Brawury: Wszystkich Walnąłem! (`akt-brawury-wszystkich-walnalem.md`)
+- [x] Akt Brawury: Przegadałem Go! (`akt-brawury-przegadalem-go.md`)
+- [x] Akt Brawury: Nikt mnie nie widział! (`akt-brawury-nikt-mnie-nie-widzial.md`)
+- [x] Akt Brawury: Dorwałem Go! (`akt-brawury-dorwalem-go.md`)
+- [x] Akt Brawury: A ja to słyszałem! (`akt-brawury-a-ja-to-slyszalem.md`)
+- [x] Akt Brawury: To ja go uratowałem! (`akt-brawury-to-ja-go-uratowalem.md`)
+- [x] Brawurowy Popis: Miałem to przygotowane! (`brawurowy-popis-mialem-to-przygotowane.md`)
+- [x] Brawurowy Popis: Zaraz cię dorwę! (`brawurowy-popis-zaraz-cie-dorwe.md`)
+- [x] Brawurowy Popis: A masz! (`brawurowy-popis-a-masz.md`)
+- [x] Brawurowy Popis: Niedoczekanie twoje! (`brawurowy-popis-niedoczekanie-twoje.md`)
+- [x] Brawurowy Popis: Nigdy mnie nie trafisz! (`brawurowy-popis-nigdy-mnie-nie-trafisz.md`)
+- [x] Brawurowy Popis: Widzę twój słaby punkt! (`brawurowy-popis-widze-twoj-slaby-punkt.md`)
+- [x] Brawurowy Popis: Nie rozproszysz mnie! (`brawurowy-popis-nie-rozproszysz-mnie.md`)
+- [x] Brawurowy Popis: Mam Was! (`brawurowy-popis-mam-was.md`)
+- [x] Łzy Svara: Łza Szczęścia (`lzy-svara-lza-szczescia.md`)
+- [x] Łzy Svara: Łza Życia (`lzy-svara-lza-zycia.md`)
+- [x] Łzy Svara: Łza Wściekłości (`lzy-svara-lza-wscieklosci.md`)
+- [x] Łzy Svara: Łza Bezsilności (`lzy-svara-lza-bezsilnosci.md`)
+- [x] Łzy Svara: Łza Pośpiechu (`lzy-svara-lza-pospiechu.md`)
 
 ### Etap 3.2: Ataki na wiele celów
 

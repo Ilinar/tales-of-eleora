@@ -1,7 +1,7 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
@@ -50,6 +50,9 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       // Darmowe działanie: nazwa pozycji na liście akcji (pusta = nazwa atutu) i opis, kiedy wolno go użyć.
       darmowe: e.rodzaj === "darmowe",
       maOpis: e.rodzaj === "reakcja" || e.rodzaj === "darmowe",
+      // Darmowe działanie może wydawać Kość Brawury albo Łzę Svara (config.ZASOBY).
+      opcjeZasobu: e.rodzaj === "darmowe" ? { "": game.i18n.localize("EL.Zasob.bezZasobu"),
+        ...Object.fromEntries(Object.entries(ZASOBY).map(([k, z]) => [k, game.i18n.localize(z.etykieta)])) } : null,
       maWartosc: !bezLiczby,
       // „× poziom” i „za każde” nie działają razem: przy wpisanym „za każde” pole poziomu znika.
       maNaPoziom: maNaPoziom(e) && !(e.zaKazde && maZaKazde(e)),
@@ -274,6 +277,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (e.rodzaj !== "stan" && !(e.rodzaj === "pula" && e.atak === "celowanie")) e.prog = 0;
       if (!["stan", "zamianaUmiejetnosci", "pula", "bron"].includes(e.rodzaj) && !(e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila")) e.rodzajBroni = "";
       if (e.rodzaj !== "zamianaUmiejetnosci") e.nazwaBroni = "";
+      if (e.rodzaj !== "darmowe" || !ZASOBY[e.zasob]) e.zasob = "";
       // Automatyczny warunek tylko przy odznaczonym „zawsze”, a warunek celu tylko przy efektach okna ataku.
       if (e.zawsze !== false || !WARUNKI_GDY[e.gdy] || (WARUNKI_GDY[e.gdy].cel && !maGdyCelu(e))) e.gdy = "";
       if (e.rodzaj !== "zamianaUmiejetnosci" && !(e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel))) e.umiejetnosc = "";

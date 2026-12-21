@@ -503,18 +503,20 @@ export class EleoraActor extends Actor {
    * `oznaczenie`: Oznaczenie Strzelca (akcja Celowania, po ataku zostaje 1).
    * `koszt`: co zużywa (Łowca robi Oznaczenie w ramach reakcji).
    * Wieczna Precyzja (atut): przy założonej broni z Precyzją Celowanie daje też +1 przebicia Pancerza jak Precyzja.
+   * `ile`: ile znaczników naraz (Widzę twój słaby punkt!: 3). Zwraca true, gdy wybrano cel.
    */
-  async celuj({ oznaczenie = false, koszt = "akcja" } = {}) {
+  async celuj({ oznaczenie = false, koszt = "akcja", ile = 1 } = {}) {
     const cel = await this.wybierzCelCelowania();
-    if (!cel) return;
+    if (!cel) return false;
     const precyzja = celowanieJakPrecyzja(this.system.atuty ?? []) && this.#maBronZPrecyzja() ? 1 : 0;
-    const cele = dodajCelowanie(this.system.walka.cele, cel, { oznaczenie, precyzja, limit: this.limitCelowania });
+    const cele = dodajCelowanie(this.system.walka.cele, cel, { ile, oznaczenie, precyzja, limit: this.limitCelowania });
     const poziom = znajdzWpis(cele, cel).poziom;
     await this.update({ "system.walka.cele": cele, ...this.#zuzycie(koszt) });
     const klucz = oznaczenie ? "EL.Czat.oznaczenie" : "EL.Czat.celowanie";
     const tekst = game.i18n.format(klucz, { nazwa: this.name, cel: EleoraActor.nazwaCelu(cel), poziom })
       + (precyzja ? ` ${game.i18n.localize("EL.Czat.jakPrecyzja")}` : "");
     await naCzat(tekst, { aktor: this });
+    return true;
   }
 
   /** Celowanie +1 na przeciwniku z karty ataku, bez kosztu (Rozpoznanie Gruntu). `cel`: wpis celu z karty ataku. */

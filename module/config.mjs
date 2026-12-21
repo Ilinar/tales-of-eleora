@@ -233,8 +233,28 @@ export const WYWOLANIA = {
   wyzwolenie: "EL.Zdolnosc.wywolanie.wyzwolenie",
   magiczneGesty: "EL.Zdolnosc.wywolanie.magiczneGesty",
   precyzja: "EL.Zdolnosc.wywolanie.precyzja",
-  poteznyAtak: "EL.Zdolnosc.wywolanie.poteznyAtak"
+  poteznyAtak: "EL.Zdolnosc.wywolanie.poteznyAtak",
+  pelneCelowanie: "EL.Zdolnosc.wywolanie.pelneCelowanie",
+  szal: "EL.Zdolnosc.wywolanie.szal",
+  leczenie: "EL.Zdolnosc.wywolanie.leczenie",
+  brawura: "EL.Zdolnosc.wywolanie.brawura"
 };
+
+/** Zdrowie odzyskiwane działaniem „leczenie” (Łza Życia). */
+export const LECZENIE_DZIALANIA = 2;
+
+/**
+ * Zasoby, które wydaje pozycja „darmowe” z polem `zasob` (1 sztuka za użycie, walka/zdolnosci.mjs): Kości Brawury
+ * (Brawurowy Popis) i Łzy Svara (warianty Łez). `pole`: ile zostało (wyliczone dla Łez), `zuzyte`: zapisywany licznik
+ * wydanych (Łzy: pełne od początku, wydanie go podnosi); bez `zuzyte` wydanie zmniejsza `pole`. Oba w `system.heroizm`.
+ */
+export const ZASOBY = {
+  brawura: { etykieta: "EL.Zasob.brawura", pole: "brawura" },
+  lza: { etykieta: "EL.Zasob.lza", pole: "lzy", zuzyte: "lzyZuzyte" }
+};
+
+/** Nazwa przedmiotu z Łzą Svara: ich liczba na karcie to najwięcej Łez do wydania (rules/heroizm.mjs → liczbaLez). */
+export const NAZWA_LZY_SVARA = "Łza Svara";
 
 /** Rodzaje cech (Item „cecha”): sekcje Cechy i Zdolności z karty Roll20. */
 export const RODZAJE_CECH = {
@@ -284,6 +304,12 @@ export const DARMOWE_DZIALANIA = {
   poteznyAtak:   { koszt: "darmowy Potężny Atak", wywolanie: "poteznyAtak" },
   zaslona:       { koszt: "darmowa Zasłona", wywolanie: "zaslona" },
   przeladowanie: { koszt: "darmowe Przeładowanie", wywolanie: "przeladowanie" },
+  // Celowanie od razu do limitu na wybranym przeciwniku (Brawurowy Popis: Widzę twój słaby punkt!).
+  pelneCelowanie: { koszt: "darmowe Celowanie", wywolanie: "pelneCelowanie" },
+  // Stan Szał na postaci (Łza Wściekłości), odzyskane Zdrowie (Łza Życia), +1 Kość Brawury (Akt Brawury).
+  szal:          { koszt: "darmowe działanie", wywolanie: "szal" },
+  leczenie:      { koszt: "darmowe działanie", wywolanie: "leczenie" },
+  brawura:       { koszt: "darmowe działanie", wywolanie: "brawura" },
   inne:          { koszt: "darmowe działanie", wywolanie: null }
 };
 
@@ -297,7 +323,7 @@ export const EFEKTY_ATUTOW = {
   // ataku i broni (w obronie: założonej), `prog` przy `atak: celowanie`: od ilu poziomów Celowania (Orle Oko).
   pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
-    "splendor", "inicjatywa", "heroizmSesji"] },
+    "splendor", "inicjatywa", "heroizmSesji", "brawura"] },
   // Limit na turę (Akcje, Reakcje) i limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3).
   limit:      { cele: ["akcje", "reakcje", "celowanie"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },
@@ -316,6 +342,7 @@ export const EFEKTY_ATUTOW = {
   zamiana:    { cele: [...Object.keys(UMIEJETNOSCI), "unik", "parowanie", "szermiercza"] },
   // Darmowe działanie (cel z DARMOWE_DZIALANIA): pozycja na liście akcji, która nie zużywa Akcji ani Reakcji.
   // Pola `nazwa` (nazwa pozycji, domyślnie nazwa atutu) i `opis` (kiedy wolno), np. Bum, Kwiat, Odebranie.
+  // `zasob` (ZASOBY): użycie wydaje 1 Kość Brawury albo 1 Łzę Svara (Brawurowy Popis, Łzy Svara).
   darmowe:    { cele: Object.keys(DARMOWE_DZIALANIA) },
   // Celowanie (rules/atuty.mjs → wierszeCelowaniaZAtutow): `oznaczenie` +kości przy ataku na Oznaczony cel (Wyraźny
   // Znak), `obrazenia`/`penetracja` +wartość za każdy poziom Celowania zużyty w ataku, `obrona` +kości Obrony za każdy

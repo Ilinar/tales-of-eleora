@@ -7,6 +7,8 @@ import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, puleIPoziomy, wierszeHartuZAtutow, karaHartu, zamianyUmiejetnosciZAtutow,
   wierszeTrudnosciZAtutow, trudnoscPoAtutach } from "../rules/atuty.mjs";
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
+import { odnowPoOdpoczynku } from "../rules/heroizm.mjs";
+import { naCzat } from "../czat/wiadomosci.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
 export function modGrupy(aktor, atrybut) {
@@ -221,8 +223,12 @@ export async function testSpecjalny(aktor, indeks, { szybki = false } = {}) {
 /**
  * Odpoczynek: kasuje Obuchowe, test Krzepy; karta pokazuje przycisk „Wylecz N Fizycznych” (N = sukcesy).
  * Założenie do potwierdzenia z autorem: każdy sukces leczy 1 obrażenie Fizyczne.
+ * Odnawia też Kości Brawury (do limitu) i co drugi Odpoczynek Łzy Svara (licznik we fladze `odpoczynkiLez`).
  */
 export async function odpoczynek(aktor) {
-  await aktor.update({ "system.zdrowie.obuchowe": 0 });
+  const odnowa = odnowPoOdpoczynku(aktor.system.heroizm, aktor.getFlag(SYSTEM_ID, "odpoczynkiLez") ?? 0);
+  await aktor.update({ "system.zdrowie.obuchowe": 0, ...odnowa.zmiany, [`flags.${SYSTEM_ID}.odpoczynkiLez`]: odnowa.licznik });
+  const wrocilo = [odnowa.brawura && "EL.Zasob.odnowionaBrawura", odnowa.lzy && "EL.Zasob.odnowioneLzy"].filter(Boolean);
+  if (wrocilo.length) await naCzat(wrocilo.map(k => `<p>${game.i18n.localize(k)}</p>`).join(""), { aktor });
   return testAtrybutu(aktor, "krzepa", { dodatki: { odpoczynek: true, tytul: game.i18n.localize("EL.Odpoczynek.tytul") } });
 }

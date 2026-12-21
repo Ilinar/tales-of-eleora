@@ -185,6 +185,19 @@ test("efekt „darmowe”: pozycja w grupie darmowych, z wbudowanym działaniem 
   for (const cel of Object.keys(DARMOWE_DZIALANIA)) assert.equal(pozycjaDarmowa(efekt({ cel }), "X").koszt.rodzaj, "darmowa", cel);
 });
 
+test("efekt „darmowe” z zasobem: pozycja wie, co wydaje (Brawurowy Popis, Łzy Svara)", () => {
+  const efekt = e => ({ rodzaj: "darmowe", cel: "inne", nazwa: "", opis: "", ...e });
+  const items = [{ id: "p", name: "Brawurowy Popis: A masz!", type: "cecha", system: { opis: "", efekty: [efekt({ cel: "atak", nazwa: "A masz!", zasob: "brawura" })] } },
+    { id: "l", name: "Łzy Svara: Łza Życia", type: "cecha", system: { opis: "", efekty: [efekt({ cel: "leczenie", nazwa: "Łza Życia", zasob: "lza" })] } }];
+  const z = Object.fromEntries(zdolnosciPostaci({ items }).map(x => [x.nazwa, x]));
+  assert.equal(z["A masz!"].zasob, "brawura");
+  assert.ok(toAtak(z["A masz!"]));
+  assert.equal(z["Łza Życia"].zasob, "lza");
+  assert.equal(z["Łza Życia"].wywolanie, "leczenie");
+  assert.equal(pozycjaDarmowa(efekt({ zasob: "zloto" }), "X").zasob, null);
+  assert.equal(pozycjaDarmowa(efekt({}), "X").zasob, null);
+});
+
 test("każde wbudowane działanie efektu „darmowe” istnieje w kodzie", () => {
   for (const [cel, d] of Object.entries(DARMOWE_DZIALANIA)) if (d.wywolanie) assert.ok(d.wywolanie in WYWOLANIA_KODU, cel);
 });

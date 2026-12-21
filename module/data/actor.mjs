@@ -5,6 +5,7 @@
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
 import { efektyAtutow, dzialaPrzedmiot, wlaczWarunki } from "../rules/atuty.mjs";
+import { liczbaLez } from "../rules/heroizm.mjs";
 import { skryptyAtutow } from "../rules/skrypty.mjs";
 import { kosztPostaci, MNOZNIK_TYPU } from "../rules/rozwoj.mjs";
 import { TWORZENIE_DOMYSLNE } from "../rules/tworzenie.mjs";
@@ -85,7 +86,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       ciezar: new f.SchemaField({ wlasny: ulamek(0), mod: ulamek(0) }),
       splendor: new f.SchemaField({ bazowy: liczba() }),
       // `sesji`: kości na tę sesję poza limitem z Woli (Szczęściarz, rules/heroizm.mjs).
-      heroizm: new f.SchemaField({ wartosc: liczba(0, { min: 0 }), sesji: liczba(0, { min: 0 }), brawura: liczba() }),
+      // `brawura`: Kości Brawury (Lwia Brawura), `lzyZuzyte`: wydane Łzy Svara (do wydania: `lzy`, rules/pochodne.mjs).
+      heroizm: new f.SchemaField({ wartosc: liczba(0, { min: 0 }), sesji: liczba(0, { min: 0 }), brawura: liczba(), lzyZuzyte: liczba(0, { min: 0 }) }),
 
       akcje: new f.SchemaField({ wartosc: liczba(AKCJE_NA_TURE) }),
       reakcje: new f.SchemaField({ wartosc: liczba(REAKCJE_NA_TURE) }),
@@ -151,7 +153,7 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     this.atuty = wlaczWarunki(efektyAtutow(zEfektami), { szal: !!this.parent?.stany?.szal });
     // Skrypty atutów (rules/skrypty.mjs): Specjalizacja w Broni: Krótka, Wybicie…
     this.skrypty = skryptyAtutow(przedmioty.filter(i => i.type === "cecha"));
-    this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty });
+    this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty) });
   }
 
   /** Wyliczenia właściwe dla typu (postać/BN albo bestia). */

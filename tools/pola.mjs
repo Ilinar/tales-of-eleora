@@ -11,7 +11,7 @@ import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY } from "../module/rules/efekt
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
-  SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu
+  SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -146,7 +146,8 @@ function sprawdzPole(klucz, def, wartosc) {
 /**
  * Efekty atutu, archetypu, typu albo plemienia (punkty zaczepienia, config.EFEKTY_ATUTOW). Każda pozycja listy ma
  * jeden klucz rodzaju z celem, np. „- statystyka: pancerz” + „wartosc: 1”. Reakcja: „- reakcja: Nazwa reakcji” + „opis: …”.
- * Darmowe działanie: „- darmowe: atakOkazyjny” + opcjonalnie „nazwa: …” (pozycja na liście akcji) i „opis: …” (kiedy wolno).
+ * Darmowe działanie: „- darmowe: atakOkazyjny” + opcjonalnie „nazwa: …” (pozycja na liście akcji), „opis: …” (kiedy wolno)
+ * i „zasob: brawura|lza” (użycie wydaje 1 Kość Brawury albo 1 Łzę Svara).
  * Stan po trafieniu: „- stan: krwawienie” + opcjonalnie wartosc (poziom), prog (najmniej obrażeń), typ (typ obrażeń
  * trafienia), atak, rodzajBroni (np. sieczna), coIlePrzebic (+1 poziom za każde tyle Przebić) i zawsze.
  * Celowanie: „- celowanie: oznaczenie|obrazenia|penetracja|obrona” + wartosc (i zawsze) albo „- celowanie: precyzja”
@@ -170,7 +171,7 @@ function sprawdzPole(klucz, def, wartosc) {
  */
 const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
   "prog", "rodzajBroni", "coIlePrzebic", "mnoznik", "odPoziomu", "rosnie",
-  "umiejetnosc", "nazwaBroni", "gdy"];
+  "umiejetnosc", "nazwaBroni", "gdy", "zasob"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -212,6 +213,11 @@ function sprawdzEfekty(lista, def = {}) {
       wynik.nazwa = String(e.nazwa);
     }
     if (rodzaj === "darmowe" && e.wartosc !== undefined) throw new Error(`${gdzie}: „darmowe” nie ma liczby, usuń „wartosc”`);
+    if (e.zasob !== undefined) {
+      if (rodzaj !== "darmowe") throw new Error(`${gdzie}: „zasob” działa tylko przy „darmowe”`);
+      if (!ZASOBY[e.zasob]) throw new Error(`${gdzie}: „zasob: ${e.zasob}” – nieznany zasób. Dozwolone: ${Object.keys(ZASOBY).join(", ")}`);
+      wynik.zasob = e.zasob;
+    }
     if (e.mnoznik !== undefined) {
       if (rodzaj !== "kosztRozwoju" || wynik.cel === "nowaUmiejetnosc") throw new Error(`${gdzie}: „mnoznik” działa tylko przy „kosztRozwoju” z atrybutem`);
       if (!Number.isInteger(e.mnoznik) || e.mnoznik < 0) throw new Error(`${gdzie}: „mnoznik” musi być liczbą całkowitą od 0 (jest: ${JSON.stringify(e.mnoznik)})`);

@@ -10,7 +10,7 @@ import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany } from "../rules/obrazenia.mjs";
 import { cechyBroni } from "../rules/bron.mjs";
 import { preparatyCelu } from "../rules/skrypty.mjs";
-import { wydajHeroizm } from "../rules/heroizm.mjs";
+import { wydajHeroizm, wydajZasob } from "../rules/heroizm.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 import { poTrafieniu } from "../walka/pamiec.mjs";
 
@@ -319,14 +319,17 @@ export function podepnijKarte(message, html) {
   }));
 }
 
-/** Wydaj Kość Heroizmu na rzut z tej karty (menu prawego przycisku, czat/menu-sporu.mjs). */
-export async function uzyjHeroizmu(message) {
+/**
+ * Wydaj Kość Heroizmu na rzut z tej karty (menu prawego przycisku, czat/menu-sporu.mjs). `brawura`: zamiast niej
+ * Kość Brawury (Lwia Brawura: działa tak jak Kość Heroizmu).
+ */
+export async function uzyjHeroizmu(message, { brawura = false } = {}) {
   const karta = kartaZWiadomosci(message);
   const aktor = await fromUuid(karta?.aktor);
   if (!aktor?.isOwner) return;
   // Najpierw kość na sesję poza limitem (Szczęściarz), potem zwykła.
-  const wydatek = wydajHeroizm(aktor.system.heroizm);
-  if (!wydatek) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakHeroizmu"));
+  const wydatek = brawura ? wydajZasob(aktor.system.heroizm, "brawura") : wydajHeroizm(aktor.system.heroizm);
+  if (!wydatek) return ui.notifications.warn(game.i18n.localize(brawura ? "EL.Uwaga.brakBrawury" : "EL.Uwaga.brakHeroizmu"));
   const sukcesy = aktor.system.atrybuty.wola.pula;
   await aktor.update({ [wydatek.pole]: wydatek.wartosc });
   await zmienKarte(message, { typ: "heroizm", sukcesy });

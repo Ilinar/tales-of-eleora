@@ -9,7 +9,7 @@
  * Bez globali Foundry (testy w Node).
  */
 import { dzialaPrzedmiot } from "./atuty.mjs";
-import { DARMOWE_DZIALANIA, PREPARATY_ATUTOW } from "../config.mjs";
+import { DARMOWE_DZIALANIA, PREPARATY_ATUTOW, ZASOBY } from "../config.mjs";
 
 /**
  * Koszt z nawiasu: „akcja Ruchu”, „reakcja”, „reakcja Ataku Okazyjnego”, „akcja lub reakcja Ataku”, „darmowa akcja”.
@@ -83,13 +83,14 @@ export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty
 
 /**
  * Pozycja listy akcji z efektu „darmowe” (config.DARMOWE_DZIALANIA): nazwa (z efektu albo atutu), koszt „darmowa”
- * i wbudowane działanie. null, gdy cel jest nieznany.
- * @returns {{nazwa: string, koszt: object, wywolanie: string|null}|null}
+ * i wbudowane działanie; `zasob`: co wydaje użycie (config.ZASOBY) albo null. null, gdy cel jest nieznany.
+ * @returns {{nazwa: string, koszt: object, wywolanie: string|null, zasob: string|null}|null}
  */
 export function pozycjaDarmowa(efekt, nazwaAtutu) {
   const d = DARMOWE_DZIALANIA[efekt?.cel];
   if (!d) return null;
-  return { nazwa: efekt.nazwa || nazwaAtutu, koszt: parsujKoszt(d.koszt), wywolanie: d.wywolanie };
+  const zasob = ZASOBY[efekt.zasob] ? efekt.zasob : null;
+  return { nazwa: efekt.nazwa || nazwaAtutu, koszt: parsujKoszt(d.koszt), wywolanie: d.wywolanie, zasob };
 }
 
 /**
@@ -123,7 +124,7 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [] }
         const z = pozycjaDarmowa(e, item.name);
         // Osobny klucz: ramka w opisie atutu może mieć tę samą nazwę (Postawa Sowy).
         if (z) dodaj({ nazwa: z.nazwa, koszt: z.koszt, opis },
-          { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#darmowe`, wywolanie: z.wywolanie });
+          { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#darmowe`, wywolanie: z.wywolanie, zasob: z.zasob });
       }
     }
     // Preparat w walce (PREPARATY_ATUTOW): pozycja, która zakłada na postać efekt z wybraną recepturą.

@@ -874,7 +874,7 @@ test("premia równa atrybutowi albo poziomowi umiejętności: pula przy pasując
 
 import { progZacieciaPoAtutach, wierszeTrudnosciZAtutow, trudnoscPoAtutach, wymaganePoAtutach } from "../module/rules/atuty.mjs";
 import { obrazeniaStanuPoAtutach } from "../module/rules/obrazenia.mjs";
-import { wydajHeroizm } from "../module/rules/heroizm.mjs";
+import { wydajHeroizm, liczbaLez, dodajBrawure, wydajZasob, odnowPoOdpoczynku } from "../module/rules/heroizm.mjs";
 
 test("próg Zacięcia z atutów: wiersz tylko przy broni, która się zacina, niższy próg po zaznaczeniu", () => {
   const e = efektyAtutow([atut("Rusznikarz", [efekt("bron", "zaciecie")]), atut("Dosypywanie", [efekt("bron", "zaciecie", { zawsze: false })])]);
@@ -927,6 +927,43 @@ test("Kość Heroizmu poza limitem: osobny licznik na sesję, wydawany jako pier
   assert.equal(wydajHeroizm({ wartosc: 0, sesji: 0 }), null);
   // Bez Szczęściarza (sesjiMax 0) zapisana kość na sesję przepada: wydaje się zwykła.
   assert.deepEqual(wydajHeroizm({ wartosc: 2, sesji: 1, sesjiMax: 0 }), { pole: "system.heroizm.wartosc", wartosc: 1 });
+});
+
+test("Kości Brawury: limit z plemienia, +1 najwyżej do limitu, odnowienie po Odpoczynku", () => {
+  const e = efektyAtutow([atut("Leorianie", [efekt("statystyka", "brawura", { wartosc: 3 })])]);
+  assert.equal(policzPochodne(postac(), { atuty: e }).heroizm.brawuraMax, 3);
+  assert.equal(policzPochodne(postac(), { atuty: [] }).heroizm.brawuraMax, 0);
+  assert.equal(dodajBrawure(1, 3), 2);
+  assert.equal(dodajBrawure(3, 3), 3);
+  // Nadwyżki wpisanej ręcznie nie zabieramy; bez limitu tylko +1.
+  assert.equal(dodajBrawure(4, 3), 4);
+  assert.equal(dodajBrawure(0, 0), 1);
+  assert.deepEqual(wydajZasob({ brawura: 2 }, "brawura"), { pole: "system.heroizm.brawura", wartosc: 1 });
+  assert.equal(wydajZasob({ brawura: 0 }, "brawura"), null);
+  assert.equal(wydajZasob({ brawura: 2 }, "nieznany"), null);
+  const r = odnowPoOdpoczynku({ brawura: 1, brawuraMax: 3 }, 0);
+  assert.deepEqual(r.zmiany, { "system.heroizm.brawura": 3 });
+  assert.equal(r.brawura, true);
+  assert.equal(odnowPoOdpoczynku({ brawura: 5, brawuraMax: 3 }, 0).brawura, false);
+});
+
+test("Łzy Svara: liczba z ekwipunku, wydane osobno, wracają co drugi Odpoczynek", () => {
+  const lza = (ilosc, type = "przedmiot", name = "Łza Svara") => ({ name, type, system: { ilosc } });
+  assert.equal(liczbaLez([lza(1), lza(2), lza(0), lza(1, "cecha"), lza(3, "przedmiot", "Bursztyn")]), 4);
+  const s = postac();
+  s.heroizm.lzyZuzyte = 1;
+  const h = policzPochodne(s, { atuty: [], lzy: 3 }).heroizm;
+  assert.equal(h.lzyMax, 3);
+  assert.equal(h.lzy, 2);
+  assert.deepEqual(wydajZasob(h, "lza"), { pole: "system.heroizm.lzyZuzyte", wartosc: 2 });
+  assert.equal(wydajZasob({ lzy: 0, lzyZuzyte: 3 }, "lza"), null);
+  // Pierwszy Odpoczynek tylko liczy, drugi oddaje Łzy.
+  const pierwszy = odnowPoOdpoczynku({ lzyZuzyte: 1, lzyMax: 3 }, 0);
+  assert.deepEqual(pierwszy, { zmiany: {}, licznik: 1, brawura: false, lzy: false });
+  const drugi = odnowPoOdpoczynku({ lzyZuzyte: 1, lzyMax: 3 }, pierwszy.licznik);
+  assert.deepEqual(drugi, { zmiany: { "system.heroizm.lzyZuzyte": 0 }, licznik: 0, brawura: false, lzy: true });
+  // Bez Łez licznik nie rośnie.
+  assert.equal(odnowPoOdpoczynku({ lzyMax: 0 }, 1).licznik, 0);
 });
 
 import { skryptyAtutow, wierszeKarBroniKrotkiej, poUdanymParowaniu } from "../module/rules/skrypty.mjs";
