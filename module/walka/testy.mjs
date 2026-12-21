@@ -4,7 +4,7 @@ import { zrodlaTestu, zrodlaZeStanow, zakresyTestu } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
 import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
-import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, wierszeHartuZAtutow, karaHartu } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, wierszeHartuZAtutow, karaHartu, zamianyUmiejetnosciZAtutow } from "../rules/atuty.mjs";
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
@@ -44,8 +44,31 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
   if (umiejetnosc === "percepcja") wiersze.push({ etykieta: "EL.Walka.ciemnosc", wartosc: s.modDomyslne.ciemnosc, aktywne: false });
   const pule = puleAtrybutow(s);
   wiersze.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", atrybut, umiejetnosc].filter(Boolean), pule));
-  if (umiejetnosc) wiersze.push(...wierszeZamianyAtrybutu(s.atuty ?? [], { umiejetnosc, atrybut, pule }));
+  if (umiejetnosc) {
+    wiersze.push(...wierszeZamianyAtrybutu(s.atuty ?? [], { umiejetnosc, atrybut, pule }));
+    wiersze.push(...wierszeZamianyUmiejetnosci(aktor, { umiejetnosc, atrybut }));
+  }
   return wiersze;
+}
+
+/**
+ * Inna umiejętność zamiast zwykłej z atutów (efekt „zamianaUmiejetnosci”) jako wiersze okna: różnica puli z opisem
+ * „rzut: Zręczność + Akrobatyka”. Pula liczy atrybut, umiejętność z bonusem, modyfikator grupy, kości z atutów dla
+ * tego atrybutu i umiejętności oraz (w teście, nie w ataku) stany zależne od grupy atrybutu. Używa jej też okno ataku
+ * (walka/atak.mjs) z `bron`: wtedy działają też efekty z celem „atak” i zawężeniem do broni.
+ */
+export function wierszeZamianyUmiejetnosci(aktor, { umiejetnosc, atrybut, bron = null }) {
+  const s = aktor.system, atuty = s.atuty ?? [];
+  if (!atuty.some(e => e.rodzaj === "zamianaUmiejetnosci")) return [];
+  const pule = puleAtrybutow(s);
+  const suma = w => w.filter(x => x.aktywne !== false).reduce((a, x) => a + (Number(x.wartosc) || 0), 0);
+  const pula = (atr, um) => (pule[atr] ?? 0) + (Number(s.umiejetnosci?.[um]?.poziom) || 0) + (Number(s.umiejetnosci?.[um]?.bonus) || 0)
+    + (Number(modGrupy(aktor, atr).wartosc) || 0) + suma(wierszePuliZAtutow(atuty, [atr, um], pule))
+    + (bron ? 0 : suma(wierszeStanow(aktor, zakresyTestu(ATRYBUTY[atr].grupa, um))));
+  const L = k => game.i18n.localize(k);
+  return zamianyUmiejetnosciZAtutow(atuty, { umiejetnosc, atrybut, bron, pula }).map(w => ({
+    ...w, opis: game.i18n.format("EL.Atut.zamianaUmiejetnosciOpis", { atrybut: L(ATRYBUTY[w.atrybut].etykieta), umiejetnosc: L(UMIEJETNOSCI[w.umiejetnosc].etykieta) })
+  }));
 }
 
 /**

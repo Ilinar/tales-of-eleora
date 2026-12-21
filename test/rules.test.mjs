@@ -733,3 +733,32 @@ test("Hart przeciwnika z atutów: wiersz tylko przy pasującej umiejętności, z
   assert.deepEqual(karaHartu(w.map(x => ({ ...x, aktywne: true, nazwa: x.etykieta }))).map(h => h.nazwa), ["Przekonujący", "Szantażysta"]);
   assert.deepEqual(wierszeHartuZAtutow(e, null).map(x => x.etykieta), ["Szantażysta"]);
 });
+
+import { zamianyUmiejetnosciZAtutow } from "../module/rules/atuty.mjs";
+
+test("atut „zamianaUmiejetnosci”: inna umiejętność jako różnica puli, tylko przy pasującej broni", () => {
+  const e = efektyAtutow([
+    atut("Stado Rosoch", [efekt("zamianaUmiejetnosci", "walkaWrecz", { umiejetnosc: "akrobatyka" })]),
+    atut("Szkoła Dębu", [efekt("zamianaUmiejetnosci", "bronLekka", { umiejetnosc: "bronCiezka", nazwaBroni: "Szabla" })]),
+    atut("Alchemiczny Strzelec", [efekt("zamianaUmiejetnosci", "atak", { umiejetnosc: "alchemia", rodzajBroni: "palna" })]),
+    atut("Sobowtór", [efekt("zamianaUmiejetnosci", "blef", { umiejetnosc: "wystepy", zawsze: false })])]);
+  // Pula: atrybut + umiejętność (bez modyfikatorów).
+  const pule = { sila: 2, zrecznosc: 4, intelekt: 3, charyzma: 2, intuicja: 1 };
+  const poziomy = { walkaWrecz: 1, akrobatyka: 2, bronLekka: 1, bronCiezka: 3, alchemia: 0, blef: 1, wystepy: 4 };
+  const pula = (a, u) => pule[a] + (poziomy[u] ?? 0);
+  const wiersz = (test) => zamianyUmiejetnosciZAtutow(e, { pula, ...test }).map(w => [w.etykieta, w.wartosc, w.aktywne, w.atrybut, w.umiejetnosc]);
+  // Walka Wręcz (Siła 2 + 1) → Akrobatyka (Zręczność 4 + 2): +3, zaznaczone; tak samo w ataku bez broni.
+  assert.deepEqual(wiersz({ umiejetnosc: "walkaWrecz", atrybut: "sila" }), [["Stado Rosoch", 3, true, "zrecznosc", "akrobatyka"]]);
+  assert.deepEqual(wiersz({ umiejetnosc: "walkaWrecz", atrybut: "sila", bron: { nazwa: "Bez broni", rodzaje: [] } }).length, 1);
+  // Szkoła Dębu: tylko Szablą, atrybut broni zostaje (Zręczność 4 + 3 − (4 + 1) = 2).
+  assert.deepEqual(wiersz({ umiejetnosc: "bronLekka", atrybut: "zrecznosc", bron: { nazwa: "Szabla po dziadku", rodzaje: ["sieczna"] } }),
+    [["Szkoła Dębu", 2, true, "zrecznosc", "bronCiezka"]]);
+  assert.deepEqual(wiersz({ umiejetnosc: "bronLekka", atrybut: "zrecznosc", bron: { nazwa: "Rapier", rodzaje: [] } }), []);
+  assert.deepEqual(wiersz({ umiejetnosc: "bronLekka", atrybut: "zrecznosc" }), []);
+  // Cel „atak” z rodzajem broni: tylko broń palna; mniej kości = wiersz niezaznaczony.
+  assert.deepEqual(wiersz({ umiejetnosc: "bronLekka", atrybut: "zrecznosc", bron: { nazwa: "Pistolet", rodzaje: ["palna"] } }),
+    [["Alchemiczny Strzelec", -2, false, "intelekt", "alchemia"]]);
+  // „zawsze: false”: nigdy zaznaczone, nawet gdy daje więcej kości.
+  assert.deepEqual(wiersz({ umiejetnosc: "blef", atrybut: "charyzma" }), [["Sobowtór", 2, false, "intuicja", "wystepy"]]);
+  assert.deepEqual(wiersz({ umiejetnosc: "perswazja", atrybut: "charyzma" }), []);
+});

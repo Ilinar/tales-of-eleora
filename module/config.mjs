@@ -323,7 +323,11 @@ export const EFEKTY_ATUTOW = {
   hartPrzeciwnika: { cele: ["test", ...Object.keys(UMIEJETNOSCI)] },
   // Stan po trafieniu (cel: stan z STANY, wartosc: poziom), np. Rębacz: Powalenie od 5 obrażeń. Pola: `prog` (od ilu
   // obrażeń, 0 = każde trafienie), `typ` (tylko przy obrażeniach tego typu), `atak`, `rodzajBroni`, `coIlePrzebic`.
-  stan:       { cele: Object.keys(STANY) }
+  stan:       { cele: Object.keys(STANY) },
+  // Inna umiejętność zamiast zwykłej (rules/atuty.mjs → zamianyUmiejetnosciZAtutow): cel to zwykła umiejętność albo
+  // `atak` (każdy atak bronią), pole `umiejetnosc` to ta, którą wolno testować zamiast niej (Taniec Ostrzy: bronLekka →
+  // wystepy). Zawężenie do broni: `rodzajBroni` (Alchemiczny Strzelec: palna), `nazwaBroni` (Szkoła Dębu: Szabla).
+  zamianaUmiejetnosci: { cele: ["atak", ...Object.keys(UMIEJETNOSCI)] }
 };
 
 /** Cele efektu „bron”, które mogą rosnąć z liczbą (pole `zaKazde`); poziomy stanu nie. */

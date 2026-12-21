@@ -373,3 +373,22 @@ test("Hart przeciwnika wraca z Foundry bez zmian; w efekcie nakładanym to błą
   assert.throws(() => plik({ efekty: [{ hartPrzeciwnika: "smok" }] }), /nieznany cel/);
   assert.throws(() => plik({ czasowy: { tury: 1, efekty: [{ hartPrzeciwnika: "blef" }] } }), /nie działa w efekcie nakładanym/);
 });
+
+test("inna umiejętność zamiast zwykłej wraca z Foundry bez zmian; błędy w pliku", t => {
+  const dir = katalog(t);
+  const efekty = [efekt({ rodzaj: "zamianaUmiejetnosci", cel: "bronLekka", umiejetnosc: "bronCiezka", nazwaBroni: "Szabla", rodzajBroni: "" }),
+    efekt({ rodzaj: "zamianaUmiejetnosci", cel: "atak", umiejetnosc: "alchemia", rodzajBroni: "palna", nazwaBroni: "" }),
+    efekt({ rodzaj: "zamianaUmiejetnosci", cel: "blef", umiejetnosc: "wystepy", zawsze: false, rodzajBroni: "", nazwaBroni: "" })];
+  const atut = { name: "Fechmistrz", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 30, efekty, czasowy: czasowy() } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  assert.deepEqual(czytaj(dir, "atuty/fechmistrz.md").system.efekty.map(e => [e.cel, e.umiejetnosc, e.rodzajBroni ?? "", e.nazwaBroni ?? "", e.zawsze]),
+    [["bronLekka", "bronCiezka", "", "Szabla", true], ["atak", "alchemia", "palna", "", true], ["blef", "wystepy", "", "", false]]);
+  const plik = e => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e] }, opis: "" });
+  assert.throws(() => plik({ zamianaUmiejetnosci: "blef" }), /podaj „umiejetnosc”/);
+  assert.throws(() => plik({ zamianaUmiejetnosci: "blef", umiejetnosc: "blef" }), /musi być inna/);
+  assert.throws(() => plik({ zamianaUmiejetnosci: "blef", umiejetnosc: "smok" }), /umiejetnosc/);
+  assert.throws(() => plik({ zamianaUmiejetnosci: "atak", umiejetnosc: "alchemia" }), /podaj „rodzajBroni” albo „nazwaBroni”/);
+  assert.throws(() => plik({ zamianaUmiejetnosci: "blef", umiejetnosc: "wystepy", wartosc: 2 }), /nie ma liczby/);
+  assert.throws(() => plik({ pula: "atak", umiejetnosc: "blef" }), /„umiejetnosc” działa tylko przy „zamianaUmiejetnosci”/);
+  assert.throws(() => plik({ pula: "atak", rodzajBroni: "palna" }), /„rodzajBroni” działa tylko przy „stan” i „zamianaUmiejetnosci”/);
+});

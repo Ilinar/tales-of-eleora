@@ -58,6 +58,16 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    dotyczy też poziomów kupionych przy tworzeniu postaci? Przyjęte: 5 PD więcej za każdy poziom, także przy tworzeniu.
 21. **Stary** („nauka nowej umiejętności, w której nie masz żadnego poziomu”): czy umiejętność z poziomem z plemienia
    albo stanu liczy się jako już znana? Przyjęte: tak, dopłata dotyczy tylko nauki od zera.
+22. **Inna umiejętność zamiast zwykłej** (Stado Rosoch, Taniec Ostrzy, Czuły Punkt, Alchemiczny Strzelec, Sobowtór):
+   jakim atrybutem idzie wtedy test? Przyjęte: atrybutem nowej umiejętności (atak Występami: Intuicja + Występy,
+   a nie atrybut broni). Wyjątek to umiejętność bojowa zamiast bojowej (Szkoła Dębu: szabla Bronią Ciężką): atrybut
+   broni zostaje, jak przy broni Uniwersalnej.
+23. **Czuły Punkt** („Możesz walczyć wręcz za pomocą Medycyny”): czy chodzi o umiejętność Walka Wręcz (atak bez broni),
+   czy o każdy atak w zwarciu, także bronią? Przyjęte: tylko umiejętność Walka Wręcz.
+24. **Stado Zoriat** („Zamiast na Bieganie możesz rzucać na Percepcję w testach poruszania się”): czy to każdy test
+   Biegania, czy są testy Biegania, które nie są poruszaniem się? Przyjęte: każdy test Biegania.
+25. **Akrobatyczna Wspinaczka** („może używać Akrobatyki do wspinaczki”): czy wspinaczka to zwykle test Atletyki (tak
+   podaje Lina z kotwiczką)? Przyjęte: tak; w teście Atletyki gracz zaznacza Akrobatykę, gdy się wspina.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

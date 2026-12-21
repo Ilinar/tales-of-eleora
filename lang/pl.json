@@ -654,7 +654,8 @@
         "pula": "Kości do puli", "statystyka": "Statystyka", "limit": "Limit (Akcje, Reakcje, Celowanie)",
         "obrazenia": "Typ zadawanych obrażeń", "ochrona": "Mniej otrzymanych obrażeń", "reakcja": "Nowa reakcja",
         "bron": "Działanie broni", "zamiana": "Umiejętność innym atrybutem", "darmowe": "Darmowe działanie",
-        "stan": "Stan po trafieniu", "celowanie": "Celowanie", "kosztRozwoju": "Koszt rozwoju (PD)", "hartPrzeciwnika": "Hart przeciwnika niższy"
+        "stan": "Stan po trafieniu", "celowanie": "Celowanie", "kosztRozwoju": "Koszt rozwoju (PD)", "hartPrzeciwnika": "Hart przeciwnika niższy",
+        "zamianaUmiejetnosci": "Inna umiejętność zamiast zwykłej"
       },
       "mnoznik": "× nowy poziom",
       "mnoznikOpis": "Koszt każdego poziomu atrybutu to ta liczba razy nowy poziom, zamiast zwykłych 10 (Wola 20). 0: zwykły koszt. Wartość obok dodaje PD za każdy poziom.",
@@ -674,6 +675,11 @@
       "coIlePrzebicOpis": "Stan dostaje 1 poziom więcej za każde tyle przebić (np. 2: za każde 2 przebicia). 0: bez dodatkowych poziomów.",
       "zamianaOpis": "{nowy} zamiast {stary}",
       "atrybutZamiany": "Nowy atrybut testu tej umiejętności",
+      "umiejetnoscZamiany": "Umiejętność, którą wolno testować zamiast zwykłej (ze swoim atrybutem; bojowa zamiast bojowej zostawia atrybut broni)",
+      "rodzajBroniZamiany": "Tylko przy ataku bronią tego rodzaju. Przy innej broni i w zwykłym teście zamiany nie ma w oknie.",
+      "nazwaBroni": "nazwa broni",
+      "nazwaBroniOpis": "Tylko przy ataku bronią, której nazwa zawiera ten tekst (np. Szabla). Puste: każda broń.",
+      "zamianaUmiejetnosciOpis": "rzut: {atrybut} + {umiejetnosc}",
       "atakOpis": "Przy jakim ataku działa efekt",
       "atak": { "kazdy": "każdy atak", "bezBroni": "bez broni", "wrecz": "wręcz", "dystans": "dystansowy", "okazyjny": "Atak Okazyjny", "celowanie": "zużywa Celowanie" },
       "cel": {

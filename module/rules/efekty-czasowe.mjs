@@ -94,7 +94,7 @@ export function juzNalozono(nalozono = [], cel, nr = 0) {
 /* ---------- Efekt rosnący z wynikiem ---------- */
 
 /** Rodzaje efektów bez liczby: nie mogą rosnąć, nawet gdy pole zostało zaznaczone przed zmianą rodzaju. */
-export const BEZ_LICZBY = ["reakcja", "obrazenia", "zamiana", "darmowe"];
+export const BEZ_LICZBY = ["reakcja", "obrazenia", "zamiana", "darmowe", "zamianaUmiejetnosci"];
 const efektRosnie = e => !!e.rosnie && !BEZ_LICZBY.includes(e.rodzaj);
 
 /** Czy coś w efekcie rośnie z wynikiem. */

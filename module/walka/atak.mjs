@@ -5,7 +5,7 @@
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY } from "../config.mjs";
 import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
-import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu } from "./testy.mjs";
+import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow } from "../rules/atuty.mjs";
@@ -148,11 +148,15 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false } = {}) {
   if (aktor.maStan("uraza")) w.push({ etykieta: "EL.Walka.uraza", wartosc: mody.uraza, aktywne: false });
 
   // Atuty: kości do ataku (cel „atak”, umiejętność albo atrybut ataku), zamiana atrybutu umiejętności (Zręczny
-  // Pięściarz), zmiana typu obrażeń (np. Tatuaż Skorpiona) i działanie broni (przebicie, stany, +obrażenia).
+  // Pięściarz) i umiejętności (Taniec Ostrzy), zmiana typu obrażeń (np. Tatuaż Skorpiona) i działanie broni (przebicie, stany, +obrażenia).
   const atuty = s.atuty ?? [];
   const pule = puleAtrybutow(s);
   w.push(...wierszePuliZAtutow(atuty, ["atak", atrybut, um].filter(Boolean), pule));
-  if (um) w.push(...wierszeZamianyAtrybutu(atuty, { umiejetnosc: um, atrybut, pule }));
+  if (um) {
+    w.push(...wierszeZamianyAtrybutu(atuty, { umiejetnosc: um, atrybut, pule }));
+    // Inna umiejętność zamiast zwykłej (Taniec Ostrzy, Szkoła Dębu): tylko przy pasującej umiejętności i broni.
+    if (!bron.bestia) w.push(...wierszeZamianyUmiejetnosci(aktor, { umiejetnosc: um, atrybut, bron }));
+  }
   const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
   const atak = { bezBroni, wrecz, okazyjny, celowanie: p.celowanie };
   w.push(...zmianyObrazen(atuty, atak).map(x => ({ ...x, opis: `→ ${L(`EL.Obrazenia.${x.typ}`)}` })));

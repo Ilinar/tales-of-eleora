@@ -143,14 +143,14 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 1.8: Inna umiejętność zamiast zwykłej
 
-- [ ] Stado Rosoch (`stado-rosoch.md`)
-- [ ] Stado Zoriat (`stado-zoriat.md`)
-- [ ] Akrobatyczna Wspinaczka (`akrobatyczna-wspinaczka.md`)
-- [ ] Sobowtór (`sobowtor.md`)
-- [ ] Alchemiczny Strzelec (`alchemiczny-strzelec.md`)
-- [ ] Czuły Punkt (`czuly-punkt.md`)
-- [ ] Taniec Ostrzy (`taniec-ostrzy.md`)
-- [ ] Szkoła Dębu (`szkoly-fechtunku/szkola-debu.md`)
+- [x] Stado Rosoch (`stado-rosoch.md`)
+- [x] Stado Zoriat (`stado-zoriat.md`)
+- [x] Akrobatyczna Wspinaczka (`akrobatyczna-wspinaczka.md`)
+- [x] Sobowtór (`sobowtor.md`)
+- [x] Alchemiczny Strzelec (`alchemiczny-strzelec.md`)
+- [x] Czuły Punkt (`czuly-punkt.md`)
+- [x] Taniec Ostrzy (`taniec-ostrzy.md`)
+- [x] Szkoła Dębu (`szkoly-fechtunku/szkola-debu.md`)
 
 ### Etap 1.9: Inny atrybut w Obronie
 

@@ -50,12 +50,14 @@ function efektyDoEdycji(efekty, nakladany = false) {
       // Stan po trafieniu: próg obrażeń, rodzaj broni i poziom więcej za każde tyle Przebić.
       stan: e.rodzaj === "stan",
       maAtrybut: e.rodzaj === "zamiana",
+      // Inna umiejętność zamiast zwykłej: którą, i przy jakiej broni (rodzaj, fragment nazwy).
+      zamianaUmiejetnosci: e.rodzaj === "zamianaUmiejetnosci",
       maAtak: e.rodzaj === "bron" || e.rodzaj === "stan",
       // Koszt rozwoju atrybutu: mnożnik „× nowy poziom” zamiast zwykłego (0 = zwykły).
       maMnoznik: e.rodzaj === "kosztRozwoju" && e.cel !== "nowaUmiejetnosc",
       // Premia zależna od liczby: co się liczy i za ile sztuk jest jedna premia (gracz wpisuje liczbę w oknie rzutu).
       maZaKazde: maZaKazde(e),
-      maZawsze: ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && !bezLiczby),
+      maZawsze: ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && !bezLiczby),
       // Tylko efekt nakładany na cel może rosnąć z wynikiem, i tylko wtedy, gdy ma liczbę.
       maRosnie: nakladany && !bezLiczby
     };
@@ -134,6 +136,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeEfektow: Object.fromEntries(Object.keys(EFEKTY_ATUTOW).map(k => [k, game.i18n.localize(`EL.Atut.rodzaj.${k}`)])),
       opcjeAtakuEfektu: Object.fromEntries(["", ...WARUNKI_ATAKU].map(k => [k, game.i18n.localize(`EL.Atut.atak.${k || "kazdy"}`)])),
       opcjeRodzajowBroniEfektu: { "": game.i18n.localize("EL.Atut.rodzajBroniKazda"), ...opcje(RODZAJE_BRONI, v => v.etykieta) },
+      opcjeUmiejetnosciZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(UMIEJETNOSCI, v => v.etykieta) },
       opcjeAtrybutowZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta) },
       maEfekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type),
       efekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type) ? efektyDoEdycji(item.system.efekty) : [],
@@ -243,7 +246,9 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       // Pole „za każde” jest ukryte tam, gdzie nie działa, więc nie może zostać wypełnione.
       if (!maZaKazde(e)) e.zaKazde = "";
       // Pola stanu po trafieniu są ukryte przy innych rodzajach.
-      if (e.rodzaj !== "stan") Object.assign(e, { prog: 0, rodzajBroni: "", coIlePrzebic: 0 });
+      if (e.rodzaj !== "stan") Object.assign(e, { prog: 0, coIlePrzebic: 0 });
+      if (!["stan", "zamianaUmiejetnosci"].includes(e.rodzaj)) e.rodzajBroni = "";
+      if (e.rodzaj !== "zamianaUmiejetnosci") Object.assign(e, { umiejetnosc: "", nazwaBroni: "" });
       if (e.rodzaj !== "kosztRozwoju" || e.cel === "nowaUmiejetnosc") e.mnoznik = 0;
       if (!["obrazenia", "stan"].includes(e.rodzaj)) e.typ = "";
       if (!["bron", "stan"].includes(e.rodzaj)) e.atak = "";

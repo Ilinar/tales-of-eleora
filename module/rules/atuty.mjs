@@ -6,6 +6,8 @@
  * Efekt: { rodzaj, cel, wartosc, naPoziom, typ, zawsze, nazwa, opis, atrybut, atak, zaKazde, coIle }
  * (rodzaje w config.EFEKTY_ATUTOW, sprawdzanie plików treści w tools/pola.mjs → sprawdzEfekty).
  */
+import { UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE } from "../config.mjs";
+
 const n = v => Number(v) || 0;
 
 /**
@@ -79,6 +81,33 @@ export function zamianyAtrybutu(efekty, { umiejetnosc, atrybut, pule = {} }) {
       etykieta: e.zrodlo, wartosc: n(pule[e.atrybut]) - n(pule[atrybut]), aktywne: e.zawsze !== false, atut: true,
       atrybut: e.atrybut, zamiast: atrybut
     }));
+}
+
+/**
+ * Inna umiejętność zamiast zwykłej (efekt `zamianaUmiejetnosci`, np. Taniec Ostrzy: atak Bronią Lekką Występami).
+ * Wiersz okna to różnica puli: nowa umiejętność ze swoim atrybutem minus zwykła. Umiejętność bojowa w miejsce
+ * bojowej zostawia atrybut broni (jak broń Uniwersalna, Szkoła Dębu). Cel „atak” pasuje do każdego ataku bronią.
+ * Pola zawężające: `rodzajBroni` (Alchemiczny Strzelec: palna), `nazwaBroni` (fragment nazwy, Szkoła Dębu: Szabla);
+ * efekt z nimi działa tylko w oknie ataku. Wiersz jest zaznaczony, gdy daje więcej kości (`zawsze: false`: nigdy).
+ * @param {object[]} efekty
+ * @param {{umiejetnosc:string, atrybut:string, bron?:{nazwa?:string, rodzaje?:string[]}|null,
+ *   pula:(atrybut:string, umiejetnosc:string)=>number}} test  `bron` tylko przy ataku; `pula` liczy kości testu
+ * @returns {{etykieta:string, wartosc:number, aktywne:boolean, atut:true, umiejetnosc:string, atrybut:string, zamiast:string}[]}
+ */
+export function zamianyUmiejetnosciZAtutow(efekty, { umiejetnosc, atrybut, bron = null, pula }) {
+  if (!umiejetnosc || !UMIEJETNOSCI[umiejetnosc]) return [];
+  const nazwa = String(bron?.nazwa ?? "").toLowerCase();
+  return efekty.filter(e => e.rodzaj === "zamianaUmiejetnosci" && UMIEJETNOSCI[e.umiejetnosc] && e.umiejetnosc !== umiejetnosc)
+    .filter(e => e.cel === umiejetnosc || (e.cel === "atak" && bron))
+    .filter(e => !e.rodzajBroni || (bron?.rodzaje ?? []).includes(e.rodzajBroni))
+    .filter(e => !e.nazwaBroni || (bron && nazwa.includes(String(e.nazwaBroni).toLowerCase())))
+    .map(e => {
+      const nowyAtrybut = UMIEJETNOSCI_BOJOWE.includes(e.umiejetnosc) && UMIEJETNOSCI_BOJOWE.includes(umiejetnosc)
+        ? atrybut : UMIEJETNOSCI[e.umiejetnosc].atrybut;
+      const wartosc = n(pula(nowyAtrybut, e.umiejetnosc)) - n(pula(atrybut, umiejetnosc));
+      return { etykieta: e.zrodlo, wartosc, aktywne: e.zawsze !== false && wartosc > 0, atut: true,
+        umiejetnosc: e.umiejetnosc, atrybut: nowyAtrybut, zamiast: umiejetnosc };
+    });
 }
 
 /**

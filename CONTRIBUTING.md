@@ -334,6 +334,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `ochrona` | `fizyczne`, `obuchowe` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń) | `wartosc` |
 | `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia | `wartosc`, `zawsze`, `atak`, `zaKazde`, `coIle` |
 | `zamiana` | umiejętność, np. `walkaWrecz` | test tej umiejętności innym atrybutem | `atrybut` (wymagany), `zawsze` |
+| `zamianaUmiejetnosci` | zwykła umiejętność, np. `walkaWrecz`, albo `atak` (atak bronią) | test albo atak inną umiejętnością (pole `umiejetnosc`) | `umiejetnosc` (wymagana), `rodzajBroni`, `nazwaBroni`, `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
 | `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji; `inne` tylko pisze w czacie | `nazwa`, `opis` |
 | `celowanie` | `oznaczenie`, `obrazenia`, `penetracja`, `obrona`, `precyzja` | `oznaczenie`: tyle kości przy ataku na Oznaczony cel; `obrazenia` i `penetracja`: tyle obrażeń albo przebicia Pancerza za każdy poziom Celowania zużyty w ataku; `obrona`: tyle kości Obrony za każdy poziom Celowania na atakującym; `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy postać ma założoną broń z Precyzją | `wartosc`, `zawsze` |
@@ -356,6 +357,12 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   z opisu jest spełniony. Gdy broń i atut dają ten sam stan, karta pokazuje jeden przycisk z wyższym poziomem.
 - `atrybut` (tylko przy `zamiana`): atrybut, którym od teraz testujesz umiejętność, np. `zrecznosc`. W oknie rzutu
   pojawia się pozycja z różnicą między nowym a starym atrybutem.
+- Pola innej umiejętności (tylko przy `zamianaUmiejetnosci`): `umiejetnosc` to ta, którą wolno testować zamiast
+  zwykłej, np. `akrobatyka`. Test idzie wtedy jej atrybutem (Akrobatyka: Zręczność); tylko umiejętność bojowa
+  zamiast bojowej (Broń Ciężka zamiast Lekkiej) zostawia atrybut broni. `rodzajBroni` (np. `palna`) i `nazwaBroni`
+  (fragment nazwy, np. `Szabla`) zawężają efekt do ataku taką bronią; przy celu `atak` jedno z nich jest wymagane.
+  W oknie rzutu pojawia się pozycja z różnicą kości i opisem „rzut: Zręczność + Akrobatyka”. System zaznacza ją sam,
+  gdy daje więcej kości; przy `zawsze: false` gracz zaznacza ją sam, gdy warunek z opisu jest spełniony.
 - `odPoziomu` (tylko w archetypie i typie): do zdolności z którego poziomu należy efekt.
 - `zaKazde` (przy `pula` i przy `bron` z celem `obrazenia`, `penetracja` albo `nadwyzka`): premia zależna od liczby,
   np. „+1 kość za każdą Maść”. Wpisz, co się liczy (`zaKazde: Maść na tobie`). Okno rzutu pokaże pozycję z polem,
@@ -449,6 +456,15 @@ efekty:
     wartosc: 1
   - celowanie: oznaczenie        # Wyraźny Znak: +1 kość przy ataku na Oznaczony cel
     wartosc: 1
+```
+
+```yaml
+efekty:
+  - zamianaUmiejetnosci: bronLekka   # Taniec Ostrzy: ataki Bronią Lekką Występami
+    umiejetnosc: wystepy
+  - zamianaUmiejetnosci: atak        # Alchemiczny Strzelec: atak bronią palną Alchemią
+    umiejetnosc: alchemia
+    rodzajBroni: palna
 ```
 
 ```yaml

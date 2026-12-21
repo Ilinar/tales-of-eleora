@@ -20,12 +20,15 @@ const html = () => new f.HTMLField({ required: true, blank: true, initial: "" })
  * `prog`, `rodzajBroni`, `coIlePrzebic`: stan po trafieniu (rodzaj „stan”, rules/obrazenia.mjs → stanyZAtutow): od ilu
  * obrażeń, tylko bronią tego rodzaju (config.RODZAJE_BRONI, „” = każdą), +1 poziom za każde tyle Przebić (0 = stały).
  * `mnoznik`: koszt rozwoju atrybutu (rodzaj „kosztRozwoju”) jako mnoznik × nowy poziom (0 = zwykły).
+ * `umiejetnosc`, `nazwaBroni`: inna umiejętność zamiast zwykłej (rodzaj „zamianaUmiejetnosci”) i fragment nazwy broni,
+ * przy której działa (`rodzajBroni` też zawęża tę zamianę).
  */
 const efekty = () => new f.ArrayField(new f.SchemaField({
   rodzaj: tekst("pula"), cel: tekst("atak"), wartosc: liczba(1),
   naPoziom: tekst(), typ: tekst(), zawsze: new f.BooleanField({ initial: true }),
   nazwa: tekst(), opis: tekst(), atrybut: tekst(), atak: tekst(), zaKazde: tekst(), coIle: liczba(1, { min: 1 }),
   prog: liczba(0, { min: 0 }), rodzajBroni: tekst(), coIlePrzebic: liczba(0, { min: 0 }), mnoznik: liczba(0, { min: 0 }),
+  umiejetnosc: tekst(), nazwaBroni: tekst(),
   rosnie: new f.BooleanField({ initial: false }) // tylko w efekcie nakładanym: mnoży się przez wynik (rules/efekty-czasowe.mjs)
 }));
 

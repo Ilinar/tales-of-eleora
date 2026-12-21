@@ -152,6 +152,8 @@ function sprawdzPole(klucz, def, wartosc) {
  * (bez liczby); limit Celowania na jednym przeciwniku: „- limit: celowanie”.
  * Koszt rozwoju: „- kosztRozwoju: krzepa” + wartosc (PD więcej za każdy poziom) i/lub mnoznik (zamiast 10 × nowy
  * poziom); „- kosztRozwoju: nowaUmiejetnosc” + wartosc (PD więcej za naukę umiejętności od zera).
+ * Inna umiejętność zamiast zwykłej: „- zamianaUmiejetnosci: walkaWrecz” (albo „atak”: każdy atak bronią) + umiejetnosc
+ * (którą testujesz zamiast niej), opcjonalnie rodzajBroni i nazwaBroni (fragment nazwy broni) i zawsze.
  * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, obrazenia i stan),
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
  * atak (rodzaj ataku, bron i stan), odPoziomu (1–10, tylko archetyp i typ), rosnie (true/false, tylko w „czasowy”:
@@ -164,7 +166,8 @@ function sprawdzPole(klucz, def, wartosc) {
  *   nakladany: efekt nakładany na cel (wolno „rosnie”)
  */
 const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
-  "prog", "rodzajBroni", "coIlePrzebic", "mnoznik", "odPoziomu", "rosnie"];
+  "prog", "rodzajBroni", "coIlePrzebic", "mnoznik", "odPoziomu", "rosnie",
+  "umiejetnosc", "nazwaBroni"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -241,8 +244,26 @@ function sprawdzEfekty(lista, def = {}) {
       if (e.coIlePrzebic !== undefined) wynik.coIlePrzebic = calkowita("coIlePrzebic", 0);
       if (e.rodzajBroni !== undefined) wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
     } else {
-      for (const pole of ["prog", "rodzajBroni", "coIlePrzebic"]) {
+      for (const pole of ["prog", "coIlePrzebic"]) {
         if (e[pole] !== undefined) throw new Error(`${gdzie}: „${pole}” działa tylko przy „stan”`);
+      }
+      if (e.rodzajBroni !== undefined && rodzaj !== "zamianaUmiejetnosci") throw new Error(`${gdzie}: „rodzajBroni” działa tylko przy „stan” i „zamianaUmiejetnosci”`);
+    }
+    if (rodzaj === "zamianaUmiejetnosci") {
+      // Inna umiejętność zamiast zwykłej: „- zamianaUmiejetnosci: walkaWrecz” + „umiejetnosc: akrobatyka”.
+      if (e.umiejetnosc === undefined) throw new Error(`${gdzie}: przy „zamianaUmiejetnosci” podaj „umiejetnosc”, którą testujesz zamiast zwykłej (${Object.keys(UMIEJETNOSCI).join(", ")})`);
+      wynik.umiejetnosc = sprawdzPole(`${gdzie}: umiejetnosc`, wybor(UMIEJETNOSCI), e.umiejetnosc);
+      if (wynik.umiejetnosc === wynik.cel) throw new Error(`${gdzie}: „umiejetnosc” musi być inna niż zwykła („${wynik.cel}”)`);
+      if (e.wartosc !== undefined) throw new Error(`${gdzie}: „zamianaUmiejetnosci” nie ma liczby, usuń „wartosc”`);
+      if (e.rodzajBroni !== undefined) wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
+      if (e.nazwaBroni !== undefined) {
+        if (typeof e.nazwaBroni !== "string" || !e.nazwaBroni.trim()) throw new Error(`${gdzie}: „nazwaBroni” to fragment nazwy broni, np. „Szabla”`);
+        wynik.nazwaBroni = e.nazwaBroni.trim();
+      }
+      if (wynik.cel === "atak" && !wynik.rodzajBroni && !wynik.nazwaBroni) throw new Error(`${gdzie}: „zamianaUmiejetnosci: atak” zmienia każdy atak; podaj „rodzajBroni” albo „nazwaBroni”`);
+    } else {
+      for (const pole of ["umiejetnosc", "nazwaBroni"]) {
+        if (e[pole] !== undefined) throw new Error(`${gdzie}: „${pole}” działa tylko przy „zamianaUmiejetnosci”`);
       }
     }
     if (rodzaj === "zamiana") {

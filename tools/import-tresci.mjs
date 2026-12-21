@@ -77,7 +77,12 @@ function efektDoPliku(e) {
     if (e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
     if (e.coIlePrzebic > 0) w.coIlePrzebic = e.coIlePrzebic;
   }
-  if ((["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika"].includes(rodzaj) || (rodzaj === "celowanie" && e.cel !== "precyzja")) && e.zawsze === false) w.zawsze = false;
+  if (rodzaj === "zamianaUmiejetnosci") {
+    w.umiejetnosc = e.umiejetnosc;
+    if (e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
+    if (e.nazwaBroni) w.nazwaBroni = e.nazwaBroni;
+  }
+  if ((["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci"].includes(rodzaj) || (rodzaj === "celowanie" && e.cel !== "precyzja")) && e.zawsze === false) w.zawsze = false;
   if (e.opis) w.opis = e.opis;
   if (e.zaKazde && ["pula", "bron"].includes(rodzaj)) {
     w.zaKazde = e.zaKazde;
