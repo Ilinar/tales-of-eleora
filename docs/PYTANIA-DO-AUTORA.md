@@ -24,6 +24,12 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    zakupy? Przyjęte: tak, sakiewka i kwota na zakupy wynoszą 0, a ekwipunek od stanu zostaje.
 8. **Wydziedziczony** („wygnany z rodzinnego domu bez majątku”, zostaje „wykształcenie i szabla”): czy postać ma jakieś
    pieniądze? Przyjęte: ekwipunek kmiecia i Szabla, pusta sakiewka i 0 Gryfów na zakupy.
+9. **Dodatkowy Atak Okazyjny z atutu** (Bum, Włócznia Kietliczy, Dzikie Cięcia, Gotowy do Ataku, Prawo Róży,
+   Szkoła Sowy, Postawa Sowy, Błyskawiczny Atak): opis mówi „możesz wykonać Atak Okazyjny”, ale nie mówi, czy zużywa on
+   Reakcję. Przyjęte: nie zużywa, tak jak „darmowy” Atak Okazyjny z Morderczego Tańca. Gdy MG uzna inaczej, gracz używa
+   zwykłego Ataku Okazyjnego z listy akcji, który zużywa Reakcję.
+10. **Dwa Sztychy**: „każdy ze sztychów zadaje obrażenia równe liczbie Przebić”. Czy to znaczy same Przebicia, bez
+   obrażeń broni? Przyjęte: tak, gracz przy zadawaniu obrażeń zostawia tylko liczbę Przebić.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

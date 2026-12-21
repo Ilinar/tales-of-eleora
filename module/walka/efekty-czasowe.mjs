@@ -28,6 +28,7 @@ function opisEfektu(e) {
     case "pula": return `${cel} ${ile} k6`;
     case "statystyka": case "limit": return `${cel} ${ile}`;
     case "reakcja": return `${L("EL.Atut.rodzaj.reakcja")}: ${e.nazwa}`;
+    case "darmowe": return `${L("EL.Atut.rodzaj.darmowe")}: ${e.nazwa || cel}`;
     case "obrazenia": return `${cel}: ${L(TYPY_OBRAZEN[e.typ] ?? "")}`;
     case "zamiana": return `${cel}: ${L(ATRYBUTY[e.atrybut]?.etykieta ?? "")}`;
     default: return `${L(`EL.Atut.rodzaj.${e.rodzaj}`)}: ${cel} ${ile}`;

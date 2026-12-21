@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parsujKoszt, zdolnosciZHtml, zdolnosciBroni, zdolnosciPostaci, grupujZdolnosci, toAtak, rozdzielUlubione } from "../module/rules/zdolnosci.mjs";
+import { parsujKoszt, zdolnosciZHtml, zdolnosciBroni, zdolnosciPostaci, grupujZdolnosci, toAtak, rozdzielUlubione, pozycjaDarmowa } from "../module/rules/zdolnosci.mjs";
 import { oczekiwaneZdolnosci } from "../module/rules/rozwoj.mjs";
 import { markdown, podzielPoziomy } from "../tools/markdown.mjs";
+import { DARMOWE_DZIALANIA, WYWOLANIA as WYWOLANIA_KODU } from "../module/config.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -146,4 +147,44 @@ test("podstawowe akcje: każde „wywolanie” jest znanym działaniem, Wyzwolen
   }));
   for (const [plik, w] of Object.entries(wywolania)) if (w) assert.ok(w in WYWOLANIA, `${plik}: nieznane wywołanie ${w}`);
   assert.equal(wywolania["wyzwolenie.md"], "wyzwolenie");
+});
+
+test("efekt „darmowe”: pozycja w grupie darmowych, z wbudowanym działaniem i bez kosztu", () => {
+  const efekt = e => ({ rodzaj: "darmowe", cel: "inne", nazwa: "", opis: "", ...e });
+  const atut = (id, name, efekty, aktywna = true) => ({ id, name, type: "cecha", system: { opis: "", aktywna, efekty } });
+  const items = [
+    atut("b", "Bum", [efekt({ cel: "atakOkazyjny", opis: "Po trafieniu bronią Obuchową." })]),
+    atut("m", "Miecznik", [efekt({ cel: "poteznyAtak", nazwa: "Miecznik: Potężny Atak" }), efekt({ cel: "precyzja", nazwa: "Miecznik: Precyzja" }),
+      efekt({ cel: "inne", nazwa: "Miecznik: Zamach" })]),
+    atut("o", "Odebranie", [efekt({ nazwa: "Dobycie" })]),
+    atut("x", "Wyłączony", [efekt({ cel: "zaslona" })], false)
+  ];
+  const lista = zdolnosciPostaci({ items });
+  const z = Object.fromEntries(lista.map(x => [x.nazwa, x]));
+  assert.deepEqual(Object.keys(z), ["Bum", "Miecznik: Potężny Atak", "Miecznik: Precyzja", "Miecznik: Zamach", "Dobycie"]);
+  assert.equal(grupujZdolnosci(lista).darmowe.length, 5);
+  assert.deepEqual(grupujZdolnosci(lista).reakcje, []);
+  assert.equal(z.Bum.koszt.rodzaj, "darmowa");
+  assert.equal(z.Bum.koszt.tekst, "darmowy Atak Okazyjny");
+  assert.equal(z.Bum.opis, "<p>Po trafieniu bronią Obuchową.</p>");
+  assert.equal(z.Bum.zrodlo, "Bum");
+  assert.ok(toAtak(z.Bum));
+  assert.equal(z["Miecznik: Precyzja"].wywolanie, "precyzja");
+  assert.equal(z["Miecznik: Potężny Atak"].wywolanie, "poteznyAtak");
+  assert.ok(!toAtak(z["Miecznik: Potężny Atak"]));
+  // „inne”: bez wbudowanego działania (sama karta w czacie), nawet gdy nazwa to nazwa działania z kodu.
+  assert.equal(z["Miecznik: Zamach"].wywolanie, null);
+  assert.equal(z.Dobycie.zrodlo, "Odebranie");
+  assert.equal(pozycjaDarmowa(efekt({ cel: "inne", nazwa: "Precyzja" }), "X").wywolanie, null);
+  assert.equal(pozycjaDarmowa(efekt({ cel: "nieznany" }), "X"), null);
+  // Ramka w opisie i darmowe działanie o tej samej nazwie to dwie pozycje.
+  const sowa = { ...atut("s", "Postawa Sowy", [efekt({ cel: "atakOkazyjny" })]) };
+  sowa.system.opis = "<blockquote><p><strong>Postawa Sowy</strong> (akcja Przygotowania)<br>Opis.</p></blockquote>";
+  assert.deepEqual(zdolnosciPostaci({ items: [sowa] }).map(x => x.koszt.rodzaj), ["akcja", "darmowa"]);
+  // Każdy cel ma koszt rozpoznawany jako darmowy.
+  for (const cel of Object.keys(DARMOWE_DZIALANIA)) assert.equal(pozycjaDarmowa(efekt({ cel }), "X").koszt.rodzaj, "darmowa", cel);
+});
+
+test("każde wbudowane działanie efektu „darmowe” istnieje w kodzie", () => {
+  for (const [cel, d] of Object.entries(DARMOWE_DZIALANIA)) if (d.wywolanie) assert.ok(d.wywolanie in WYWOLANIA_KODU, cel);
 });

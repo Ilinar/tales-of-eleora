@@ -29,7 +29,10 @@ function efektyDoEdycji(efekty, nakladany = false) {
       ...e,
       opcjeCelu: def.cele ? Object.fromEntries(def.cele.map(c => [c, game.i18n.localize(etykietaCelu(c))])) : null,
       reakcja: e.rodzaj === "reakcja",
-      maWartosc: !["reakcja", "obrazenia", "zamiana"].includes(e.rodzaj),
+      // Darmowe działanie: nazwa pozycji na liście akcji (pusta = nazwa atutu) i opis, kiedy wolno go użyć.
+      darmowe: e.rodzaj === "darmowe",
+      maOpis: e.rodzaj === "reakcja" || e.rodzaj === "darmowe",
+      maWartosc: !BEZ_LICZBY.includes(e.rodzaj),
       maNaPoziom: e.rodzaj === "statystyka" || e.rodzaj === "pula",
       maTyp: e.rodzaj === "obrazenia",
       maAtrybut: e.rodzaj === "zamiana",

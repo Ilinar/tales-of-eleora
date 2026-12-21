@@ -335,6 +335,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia | `wartosc`, `zawsze`, `atak` |
 | `zamiana` | umiejętność, np. `walkaWrecz` | test tej umiejętności innym atrybutem | `atrybut` (wymagany), `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
+| `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji; `inne` tylko pisze w czacie | `nazwa`, `opis` |
 
 - `wartosc`: liczba (domyślnie 1). Może być ujemna, np. kara za cechę negatywną.
 - `zawsze: false`: efekt nie działa sam, tylko pojawia się w oknie rzutu do zaznaczenia (dla warunków typu „gdy
@@ -346,6 +347,9 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 - `atrybut` (tylko przy `zamiana`): atrybut, którym od teraz testujesz umiejętność, np. `zrecznosc`. W oknie rzutu
   pojawia się pozycja z różnicą między nowym a starym atrybutem.
 - `odPoziomu` (tylko w archetypie i typie): do zdolności z którego poziomu należy efekt.
+- `nazwa` (tylko przy `darmowe`): nazwa przycisku na karcie. Bez niej przycisk nazywa się tak jak atut. Gdy atut ma
+  kilka darmowych działań, każde potrzebuje innej nazwy. `opis` mówi, kiedy wolno użyć działania (widać go na karcie
+  i w czacie). System nie sprawdza, czy warunek z opisu jest spełniony: pilnuje tego gracz.
 
 Przykłady:
 
@@ -402,6 +406,18 @@ efekty:
     zawsze: false
   - reakcja: Okrzyk jako reakcja
     opis: Wykonujesz akcję Okrzyku w ramach reakcji.
+```
+
+```yaml
+efekty:
+  - darmowe: atakOkazyjny        # Bum: okno ataku, które nie zużywa Reakcji
+    opis: Po trafieniu, na innego przeciwnika w zasięgu.
+```
+
+```yaml
+efekty:
+  - darmowe: inne                # Odebranie: darmowe Dobycie (opis w czacie)
+    nazwa: Dobycie
 ```
 
 **Na początku gry** (pole `poczatek`): atut może dać albo zabrać pieniądze i rzeczy, a także dać umiejętności startowe. W Foundry

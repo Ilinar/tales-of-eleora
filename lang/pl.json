@@ -632,12 +632,15 @@
       "zawszeOpis": "Zaznaczone: działa zawsze. Odznaczone: pojawia się w oknie rzutu do zaznaczenia (warunkowo).",
       "nazwaReakcji": "Nazwa reakcji",
       "opisReakcji": "Opis reakcji (pokazuje się w czacie)",
+      "nazwaDarmowego": "Nazwa na liście akcji (puste: nazwa atutu)",
+      "nazwaDarmowegoOpis": "Pod tą nazwą działanie pojawi się na liście akcji w zakładce Bitwa, w grupie darmowych. Kilka darmowych działań jednego atutu musi mieć różne nazwy.",
+      "opisDarmowego": "Kiedy wolno użyć (pokazuje się na liście i w czacie)",
       "reakcje": "Reakcje z atutów",
       "reakcjaCzat": "{nazwa} używa reakcji ({zrodlo})",
       "rodzaj": {
         "pula": "Kości do puli", "statystyka": "Statystyka", "limit": "Limit na turę",
         "obrazenia": "Typ zadawanych obrażeń", "ochrona": "Mniej otrzymanych obrażeń", "reakcja": "Nowa reakcja",
-        "bron": "Działanie broni", "zamiana": "Umiejętność innym atrybutem"
+        "bron": "Działanie broni", "zamiana": "Umiejętność innym atrybutem", "darmowe": "Darmowe działanie"
       },
       "zamianaOpis": "{nowy} zamiast {stary}",
       "atrybutZamiany": "Nowy atrybut testu tej umiejętności",
@@ -654,7 +657,9 @@
         "fizyczne": "Fizyczne", "obuchowe": "Obuchowe",
         "penetracja": "Przebicie Pancerza (punkty)", "krwawienie": "Krwawienie z broni (poziomy)",
         "oszolomienie": "Oszołomienie z broni (poziomy)", "nadwyzka": "Obrażenia za przebicie ponad Pancerz",
-        "obrazenia": "Dodatkowe obrażenia"
+        "obrazenia": "Dodatkowe obrażenia",
+        "atakOkazyjny": "Atak Okazyjny", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie", "precyzja": "Precyzja",
+        "poteznyAtak": "Potężny Atak", "przeladowanie": "Przeładowanie", "inne": "Inne (opis w czacie)"
       }
     },
     "Efekt": {

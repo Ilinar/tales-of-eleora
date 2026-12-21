@@ -14,6 +14,7 @@ const html = () => new f.HTMLField({ required: true, blank: true, initial: "" })
 /**
  * Efekty (punkty zaczepienia, rules/atuty.mjs, config.EFEKTY_ATUTOW): wspólne dla atutu, zdolności i plemienia.
  * `atrybut`: nowy atrybut przy „zamiana”; `atak`: rodzaj ataku przy „bron” (config.WARUNKI_ATAKU, „” = każdy).
+ * `nazwa` i `opis`: pozycja na liście akcji przy „reakcja” i „darmowe” (config.DARMOWE_DZIALANIA).
  */
 const efekty = () => new f.ArrayField(new f.SchemaField({
   rodzaj: tekst("pula"), cel: tekst("atak"), wartosc: liczba(1),

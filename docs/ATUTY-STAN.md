@@ -9,7 +9,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 ## Partie
 
 - [x] Przygotowanie: narzędzie `atuty-ze-strony`, foldery w kompendium atutów, ten plik i `docs/ATUTY-PLAN.md`
-- [ ] Etap 1.1: Darmowe działanie
+- [x] Etap 1.1: Darmowe działanie
 - [ ] Etap 1.2: Premia zależna od liczby
 - [ ] Etap 1.3: Stan po trafieniu
 - [ ] Etap 1.4: Rozszerzenia Celowania
@@ -53,32 +53,32 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 1.1: Darmowe działanie
 
-- [ ] Bum (`bum.md`)
-- [ ] Miecznik (`miecznik.md`)
-- [ ] No to kolejny (`no-to-kolejny.md`)
-- [ ] Odebranie (`odebranie.md`)
-- [ ] Odruch Obronny (`odruch-obronny.md`)
-- [ ] Sprawność Bojowa: Szarża z Wypadem (`sprawnosc-bojowa-szarza-z-wypadem.md`)
-- [ ] Sprawność Bojowa: Precyzyjna Siła (`sprawnosc-bojowa-precyzyjna-sila.md`)
-- [ ] Sprawność Bojowa: Szybkie Unieruchomienie (`sprawnosc-bojowa-szybkie-unieruchomienie.md`)
-- [ ] Szarża z Tarczą (`szarza-z-tarcza.md`)
-- [ ] Włócznia Kietliczy (`wlocznia-kietliczy.md`)
-- [ ] Dwa Sztychy (`szkoly-fechtunku/dwa-sztychy.md`, Szkoła Czapli)
-- [ ] Dzikie Cięcia (`szkoly-fechtunku/dzikie-ciecia.md`, Szkoła Dzika)
-- [ ] Kogucia Szarża (`szkoly-fechtunku/kogucia-szarza.md`, Szkoła Latającego Koguta)
-- [ ] Odlot (`szkoly-fechtunku/odlot.md`, Szkoła Latającego Koguta)
-- [ ] Morderczy Taniec (`szkoly-fechtunku/morderczy-taniec.md`, Szkoła Łabędzia)
-- [ ] Morderczy Skok (`szkoly-fechtunku/morderczy-skok.md`, Szkoła Łasicy)
-- [ ] Gotowy do Ataku (`szkoly-fechtunku/gotowy-do-ataku.md`, Szkoła Orła)
-- [ ] Kwiat (`szkoly-fechtunku/kwiat.md`, Szkoła Róży)
-- [ ] Prawo Róży (`szkoly-fechtunku/prawo-rozy.md`, Szkoła Róży)
-- [ ] Szkoła Sowy (`szkoly-fechtunku/szkola-sowy.md`)
-- [ ] Postawa Sowy (`szkoly-fechtunku/postawa-sowy.md`, Szkoła Sowy)
-- [ ] Błyskawiczny Atak (`szkoly-fechtunku/blyskawiczny-atak.md`, Szkoła Żmii)
+- [x] Bum (`bum.md`)
+- [x] Miecznik (`miecznik.md`)
+- [x] No to kolejny (`no-to-kolejny.md`)
+- [x] Odebranie (`odebranie.md`)
+- [x] Odruch Obronny (`odruch-obronny.md`)
+- [x] Sprawność Bojowa: Szarża z Wypadem (`sprawnosc-bojowa-szarza-z-wypadem.md`)
+- [x] Sprawność Bojowa: Precyzyjna Siła (`sprawnosc-bojowa-precyzyjna-sila.md`)
+- [x] Sprawność Bojowa: Szybkie Unieruchomienie (`sprawnosc-bojowa-szybkie-unieruchomienie.md`)
+- [x] Szarża z Tarczą (`szarza-z-tarcza.md`)
+- [x] Włócznia Kietliczy (`wlocznia-kietliczy.md`)
+- [ ] Dwa Sztychy (`szkoly-fechtunku/dwa-sztychy.md`, Szkoła Czapli): ma darmowy drugi sztych; obrażenia równe samym Przebiciom gracz liczy sam, czeka na Etap 2.3 (Inny wynik ataku)
+- [x] Dzikie Cięcia (`szkoly-fechtunku/dzikie-ciecia.md`, Szkoła Dzika)
+- [x] Kogucia Szarża (`szkoly-fechtunku/kogucia-szarza.md`, Szkoła Latającego Koguta)
+- [x] Odlot (`szkoly-fechtunku/odlot.md`, Szkoła Latającego Koguta)
+- [x] Morderczy Taniec (`szkoly-fechtunku/morderczy-taniec.md`, Szkoła Łabędzia)
+- [x] Morderczy Skok (`szkoly-fechtunku/morderczy-skok.md`, Szkoła Łasicy)
+- [x] Gotowy do Ataku (`szkoly-fechtunku/gotowy-do-ataku.md`, Szkoła Orła)
+- [x] Kwiat (`szkoly-fechtunku/kwiat.md`, Szkoła Róży)
+- [x] Prawo Róży (`szkoly-fechtunku/prawo-rozy.md`, Szkoła Róży)
+- [x] Szkoła Sowy (`szkoly-fechtunku/szkola-sowy.md`)
+- [x] Postawa Sowy (`szkoly-fechtunku/postawa-sowy.md`, Szkoła Sowy)
+- [x] Błyskawiczny Atak (`szkoly-fechtunku/blyskawiczny-atak.md`, Szkoła Żmii)
 
 ### Etap 1.2: Premia zależna od liczby
 
-- [ ] Kontra (`kontra.md`): potrzebuje też darmowego działania (Etap 1.1)
+- [ ] Kontra (`kontra.md`): korzysta też z darmowego działania (`darmowe: atakOkazyjny`)
 - [ ] Tygrysie Pasy (`tygrysie-pasy.md`)
 - [ ] W Ogniu Walki (`w-ogniu-walki.md`)
 - [ ] Szkoła Dzika (`szkoly-fechtunku/szkola-dzika.md`)

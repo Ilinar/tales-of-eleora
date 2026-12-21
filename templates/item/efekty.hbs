@@ -7,6 +7,7 @@
     <select name="{{../sciezka}}.efekty.{{@index}}.rodzaj">{{selectOptions @root.opcjeEfektow selected=rodzaj}}</select>
     {{#if opcjeCelu}}<select name="{{../sciezka}}.efekty.{{@index}}.cel">{{selectOptions opcjeCelu selected=cel}}</select>{{/if}}
     {{#if reakcja}}<input type="text" name="{{../sciezka}}.efekty.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Atut.nazwaReakcji'}}">{{/if}}
+    {{#if darmowe}}<input type="text" name="{{../sciezka}}.efekty.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Atut.nazwaDarmowego'}}" data-tooltip="EL.Atut.nazwaDarmowegoOpis">{{/if}}
     {{#if maWartosc}}<input type="number" name="{{../sciezka}}.efekty.{{@index}}.wartosc" value="{{wartosc}}" data-tooltip="EL.Atut.wartosc">{{/if}}
     {{#if maTyp}}<select name="{{../sciezka}}.efekty.{{@index}}.typ">{{selectOptions @root.opcjeTypowZBrakiem selected=typ}}</select>{{/if}}
     {{#if maAtrybut}}<select name="{{../sciezka}}.efekty.{{@index}}.atrybut" data-tooltip="EL.Atut.atrybutZamiany">{{selectOptions @root.opcjeAtrybutowZBrakiem selected=atrybut}}</select>{{/if}}
@@ -16,6 +17,6 @@
     {{#if maZawsze}}<label data-tooltip="EL.Atut.zawszeOpis"><input type="checkbox" name="{{../sciezka}}.efekty.{{@index}}.zawsze" {{checked zawsze}}> {{localize "EL.Atut.zawsze"}}</label>{{/if}}
     <a data-action="usunWpis" data-sciezka="{{../sciezka}}.efekty" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
   </div>
-  {{#if reakcja}}<textarea name="{{../sciezka}}.efekty.{{@index}}.opis" rows="2" placeholder="{{localize 'EL.Atut.opisReakcji'}}">{{opis}}</textarea>{{/if}}
+  {{#if maOpis}}<textarea name="{{../sciezka}}.efekty.{{@index}}.opis" rows="2" placeholder="{{localize (ifThen darmowe 'EL.Atut.opisDarmowego' 'EL.Atut.opisReakcji')}}">{{opis}}</textarea>{{/if}}
 </div>
 {{/each}}

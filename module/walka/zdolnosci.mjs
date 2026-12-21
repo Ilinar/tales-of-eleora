@@ -121,12 +121,12 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
 
   switch (z.wywolanie) {
     case "przygotowanie": return aktor.przygotowanie();
-    case "zaslona": return aktor.uzyjZaslony();
+    case "zaslona": return aktor.uzyjZaslony({ koszt: rodzaj });
     case "celowanie": return aktor.celuj({ koszt: rodzaj });
     case "oznaczenie": return aktor.celuj({ oznaczenie: true, koszt: rodzaj });
     case "magiczneGesty": return aktor.magiczneGesty();
-    case "precyzja": return aktor.precyzja();
-    case "poteznyAtak": return aktor.poteznyAtak();
+    case "precyzja": return aktor.precyzja({ koszt: rodzaj });
+    case "poteznyAtak": return aktor.poteznyAtak({ koszt: rodzaj });
     case "unik": case "parowanie": return rzutObrony(aktor, z.wywolanie, { szybki });
     case "odskok": return testStatystyki(aktor, "odskok", { szybki });
     case "wyzwolenie":

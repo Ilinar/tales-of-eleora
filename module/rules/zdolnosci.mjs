@@ -9,6 +9,7 @@
  * Bez globali Foundry (testy w Node).
  */
 import { dzialaPrzedmiot } from "./atuty.mjs";
+import { DARMOWE_DZIALANIA } from "../config.mjs";
 
 /**
  * Koszt z nawiasu: „akcja Ruchu”, „reakcja”, „reakcja Ataku Okazyjnego”, „akcja lub reakcja Ataku”, „darmowa akcja”.
@@ -81,6 +82,17 @@ export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty
   "Szybkie Przeładowanie": "przeladowanie" };
 
 /**
+ * Pozycja listy akcji z efektu „darmowe” (config.DARMOWE_DZIALANIA): nazwa (z efektu albo atutu), koszt „darmowa”
+ * i wbudowane działanie. null, gdy cel jest nieznany.
+ * @returns {{nazwa: string, koszt: object, wywolanie: string|null}|null}
+ */
+export function pozycjaDarmowa(efekt, nazwaAtutu) {
+  const d = DARMOWE_DZIALANIA[efekt?.cel];
+  if (!d) return null;
+  return { nazwa: efekt.nazwa || nazwaAtutu, koszt: parsujKoszt(d.koszt), wywolanie: d.wywolanie };
+}
+
+/**
  * Wszystkie zdolności postaci.
  * @param {object} o
  * @param {{archetyp: object|null, typ: object|null, poziom: number}[]} o.archetypy  z `archetypyPostaci`
@@ -98,14 +110,21 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [] }
   };
   const zOpisu = (item, grupa, opcje = {}) =>
     zdolnosciZHtml(item.system?.opis).forEach(z => dodaj(z, { zrodlo: item.name, grupa, itemId: item.id, ...opcje }));
-  /** Atut albo zdolność: ramki z kosztem w opisie i efekty „reakcja”. */
+  /** Atut albo zdolność: ramki z kosztem w opisie i efekty „reakcja” i „darmowe”. */
   const zEfektow = (item, grupa, opcje = {}) => {
     if (item.system?.aktywna === false) return;
     zOpisu(item, grupa, opcje);
     for (const e of item.system?.efekty ?? []) {
-      if (e.rodzaj !== "reakcja") continue;
-      dodaj({ nazwa: e.nazwa || item.name, koszt: { rodzaj: "reakcja", nazwa: "", tekst: "reakcja" }, opis: e.opis ? `<p>${escape(e.opis)}</p>` : "" },
-        { zrodlo: item.name, grupa, itemId: item.id, ...opcje });
+      const opis = e.opis ? `<p>${escape(e.opis)}</p>` : "";
+      if (e.rodzaj === "reakcja") {
+        dodaj({ nazwa: e.nazwa || item.name, koszt: { rodzaj: "reakcja", nazwa: "", tekst: "reakcja" }, opis },
+          { zrodlo: item.name, grupa, itemId: item.id, ...opcje });
+      } else if (e.rodzaj === "darmowe") {
+        const z = pozycjaDarmowa(e, item.name);
+        // Osobny klucz: ramka w opisie atutu może mieć tę samą nazwę (Postawa Sowy).
+        if (z) dodaj({ nazwa: z.nazwa, koszt: z.koszt, opis },
+          { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#darmowe`, wywolanie: z.wywolanie });
+      }
     }
   };
 

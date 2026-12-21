@@ -254,3 +254,22 @@ test("koniec efektu: w pliku tylko, gdy różni się od domyślnego dla typu", t
   assert.match(fs.readFileSync(path.join(dir, r2.zapisane[0]), "utf8"), /koniec: turaUzywajacego/);
   assert.deepEqual(czytaj(dir, r2.zapisane[0]).system.czasowy, atut);
 });
+
+test("atut z darmowym działaniem wraca z Foundry bez zmian; złe pola dają błąd po polsku", t => {
+  const dir = katalog(t);
+  const darmowe = e => efekt({ rodzaj: "darmowe", cel: "inne", wartosc: 1, ...e });
+  const efekty = [darmowe({ cel: "atakOkazyjny", opis: "Po trafieniu." }), darmowe({ nazwa: "Miecznik: Zamach" })];
+  const atut = { name: "Miecznik", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 20, efekty, czasowy: czasowy() } };
+  const r = importuj(eksport(atut), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  const tresc = fs.readFileSync(path.join(dir, "atuty/miecznik.md"), "utf8");
+  assert.doesNotMatch(tresc, /wartosc/);
+  assert.match(tresc, /- darmowe: inne\n\s+nazwa: "?Miecznik: Zamach"?/);
+  assert.deepEqual(czytaj(dir, "atuty/miecznik.md").system.efekty, efekty);
+
+  const plik = (e, typ = "cecha") => dokument(`x/${typ}.md`, { naglowek: { typ, nazwa: "X", efekty: [e] }, opis: "" });
+  assert.throws(() => plik({ darmowe: "dobycie" }), /nieznany cel. Dozwolone: atak, atakOkazyjny/);
+  assert.throws(() => plik({ darmowe: "inne", wartosc: 2 }), /„darmowe” nie ma liczby/);
+  assert.throws(() => plik({ pula: "atak", nazwa: "X" }), /„nazwa” działa tylko przy „darmowe”/);
+  assert.throws(() => plik({ darmowe: "inne" }, "plemie"), /nie działa w plemieniu/);
+});

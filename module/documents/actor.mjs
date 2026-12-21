@@ -400,6 +400,13 @@ export class EleoraActor extends Actor {
 
   /* ---------- Ekonomia akcji (śledzi, nie blokuje) ---------- */
 
+  /** Zmiana danych za koszt działania: „akcja” −1 Akcja, „reakcja” −1 Reakcja, „darmowa” nic (śledzi, nie blokuje). */
+  #zuzycie(koszt) {
+    if (koszt === "akcja") return { "system.akcje.wartosc": this.system.akcje.wartosc - 1 };
+    if (koszt === "reakcja") return { "system.reakcje.wartosc": this.system.reakcje.wartosc - 1 };
+    return {};
+  }
+
   async uzyjAkcji(ile = 1) {
     return this.update({ "system.akcje.wartosc": this.system.akcje.wartosc - ile });
   }
@@ -485,9 +492,7 @@ export class EleoraActor extends Actor {
     if (!cel) return;
     const cele = dodajCelowanie(this.system.walka.cele, cel, { oznaczenie });
     const poziom = znajdzWpis(cele, cel).poziom;
-    const zuzycie = koszt === "reakcja" ? { "system.reakcje.wartosc": this.system.reakcje.wartosc - 1 }
-      : koszt === "akcja" ? { "system.akcje.wartosc": this.system.akcje.wartosc - 1 } : {};
-    await this.update({ "system.walka.cele": cele, ...zuzycie });
+    await this.update({ "system.walka.cele": cele, ...this.#zuzycie(koszt) });
     const klucz = oznaczenie ? "EL.Czat.oznaczenie" : "EL.Czat.celowanie";
     await naCzat(game.i18n.format(klucz, { nazwa: this.name, cel: EleoraActor.nazwaCelu(cel), poziom }), { aktor: this });
   }
@@ -495,15 +500,15 @@ export class EleoraActor extends Actor {
   /**
    * Reakcja broni Precyzja (reakcja Celowania): na wybranym przeciwniku Celowanie +1 (najwyżej 3) i następny atak
    * na niego omija 1 punkt Pancerza więcej. Zużywa Reakcję. Liczba kości jest w ustawieniach postaci; kości ponad
-   * pierwszą dolicza okno ataku.
+   * pierwszą dolicza okno ataku. `koszt`: „darmowa” nie zużywa Reakcji (Kwiat, Kogucia Szarża).
    */
-  async precyzja() {
+  async precyzja({ koszt = "reakcja" } = {}) {
     const cel = await this.wybierzCelCelowania();
     if (!cel) return;
     const { celowanie, ponadLimit } = kosciPrecyzji(this.system.modDomyslne.precyzja);
     const cele = dodajCelowanie(this.system.walka.cele, cel, { ile: celowanie, precyzja: 1 });
     const poziom = znajdzWpis(cele, cel).poziom;
-    await this.update({ "system.walka.cele": cele, "system.reakcje.wartosc": this.system.reakcje.wartosc - 1 });
+    await this.update({ "system.walka.cele": cele, ...this.#zuzycie(koszt) });
     await naCzat(game.i18n.format(ponadLimit ? "EL.Czat.precyzjaKosci" : "EL.Czat.precyzja",
       { nazwa: this.name, cel: EleoraActor.nazwaCelu(cel), poziom, ile: ponadLimit }), { aktor: this });
   }
@@ -519,16 +524,19 @@ export class EleoraActor extends Actor {
     if (this.system.walka?.cele?.length) await this.update({ "system.walka.cele": [] });
   }
 
-  /** Reakcja broni Potężny Atak: następny atak w tej turze +połowa Siły (w górę) obrażeń. Zużywa Reakcję. */
-  async poteznyAtak() {
+  /**
+   * Reakcja broni Potężny Atak: następny atak w tej turze +połowa Siły (w górę) obrażeń. Zużywa Reakcję,
+   * a z `koszt: "darmowa"` nic (Miecznik).
+   */
+  async poteznyAtak({ koszt = "reakcja" } = {}) {
     const premia = Math.ceil((this.system.atrybuty.sila?.pula ?? 0) / 2);
-    await this.update({ "system.walka.poteznyAtak": premia, "system.reakcje.wartosc": this.system.reakcje.wartosc - 1 });
+    await this.update({ "system.walka.poteznyAtak": premia, ...this.#zuzycie(koszt) });
     await naCzat(game.i18n.format("EL.Czat.poteznyAtak", { nazwa: this.name, premia }), { aktor: this });
   }
 
-  /** Zasłona: Akcja, do początku następnej tury dodaje Zasłonę do Obrony. */
-  async uzyjZaslony() {
-    await this.update({ "system.zaslona.uzyta": true, "system.akcje.wartosc": this.system.akcje.wartosc - 1 });
+  /** Zasłona: Akcja (`koszt: "darmowa"`: nic, Odruch Obronny), do początku następnej tury dodaje Zasłonę do Obrony. */
+  async uzyjZaslony({ koszt = "akcja" } = {}) {
+    await this.update({ "system.zaslona.uzyta": true, ...this.#zuzycie(koszt) });
     await naCzat(game.i18n.format("EL.Czat.zaslona", { nazwa: this.name, wartosc: this.system.zaslona.wartosc }), { aktor: this });
   }
 

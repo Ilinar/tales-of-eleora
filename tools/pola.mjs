@@ -7,7 +7,7 @@ import yaml from "js-yaml";
 import { markdown, podzielPoziomy, podzielPlemie } from "./markdown.mjs";
 import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { TURY_KRWAWIENIA } from "../module/rules/krwawienie.mjs";
-import { KONIEC_EFEKTU, domyslnyKoniec } from "../module/rules/efekty-czasowe.mjs";
+import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU
@@ -145,16 +145,18 @@ function sprawdzPole(klucz, def, wartosc) {
 /**
  * Efekty atutu, archetypu, typu albo plemienia (punkty zaczepienia, config.EFEKTY_ATUTOW). Każda pozycja listy ma
  * jeden klucz rodzaju z celem, np. „- statystyka: pancerz” + „wartosc: 1”. Reakcja: „- reakcja: Nazwa reakcji” + „opis: …”.
+ * Darmowe działanie: „- darmowe: atakOkazyjny” + opcjonalnie „nazwa: …” (pozycja na liście akcji) i „opis: …” (kiedy wolno).
  * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, tylko obrazenia),
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
  * atak (rodzaj ataku, tylko bron), odPoziomu (1–10, tylko archetyp i typ), rosnie (true/false, tylko w „czasowy”:
- * mnoży się przez wynik użycia).
+ * mnoży się przez wynik użycia), nazwa (tylko darmowe).
  * @param {object[]} lista
  * @param {{poziomy?: boolean, plemie?: boolean, nakladany?: boolean}} [def]  poziomy: archetyp albo typ (wolno „odPoziomu”);
  *   poziomy albo plemie: bez „reakcja” (reakcję opisuje się ramką w treści, trafia sama na listę akcji);
+ *   plemie: bez „darmowe” (lista akcji nie czyta efektów plemienia);
  *   nakladany: efekt nakładany na cel (wolno „rosnie”)
  */
-const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "opis", "atrybut", "atak", "odPoziomu", "rosnie"];
+const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "odPoziomu", "rosnie"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -169,6 +171,9 @@ function sprawdzEfekty(lista, def = {}) {
     if (rodzaj === "reakcja" && (def.poziomy || def.plemie)) {
       throw new Error(`${gdzie}: „reakcja” działa tylko w atucie i przedmiocie. Tu opisz reakcję w treści ramką „> **Nazwa** (reakcja)”, a sama trafi na listę akcji`);
     }
+    if (rodzaj === "darmowe" && def.plemie) {
+      throw new Error(`${gdzie}: „darmowe” nie działa w plemieniu. Opisz darmowe działanie w treści ramką „> **Nazwa** (darmowa akcja)”`);
+    }
     const cele = EFEKTY_ATUTOW[rodzaj].cele;
     if (cele) {
       if (!cele.includes(e[rodzaj])) throw new Error(`${gdzie}: „${rodzaj}: ${e[rodzaj]}” – nieznany cel. Dozwolone: ${cele.join(", ")}`);
@@ -181,10 +186,15 @@ function sprawdzEfekty(lista, def = {}) {
     if (e.zawsze !== undefined) wynik.zawsze = sprawdzPole(`${gdzie}: zawsze`, { typ: "tak/nie" }, e.zawsze);
     if (e.rosnie !== undefined) {
       if (!def.nakladany) throw new Error(`${gdzie}: „rosnie” działa tylko w efekcie nakładanym na cel (pole „czasowy”)`);
-      if (["reakcja", "obrazenia", "zamiana"].includes(rodzaj)) throw new Error(`${gdzie}: „rosnie” działa tylko przy efekcie z liczbą („wartosc”)`);
+      if (BEZ_LICZBY.includes(rodzaj)) throw new Error(`${gdzie}: „rosnie” działa tylko przy efekcie z liczbą („wartosc”)`);
       wynik.rosnie = sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, e.rosnie);
     }
     if (e.opis !== undefined) wynik.opis = String(e.opis);
+    if (e.nazwa !== undefined) {
+      if (rodzaj !== "darmowe") throw new Error(`${gdzie}: „nazwa” działa tylko przy „darmowe” (w reakcji nazwa stoi po dwukropku: „- reakcja: Nazwa”)`);
+      wynik.nazwa = String(e.nazwa);
+    }
+    if (rodzaj === "darmowe" && e.wartosc !== undefined) throw new Error(`${gdzie}: „darmowe” nie ma liczby, usuń „wartosc”`);
     if (e.naPoziom !== undefined) {
       if (rodzaj !== "statystyka" && rodzaj !== "pula") throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka” i „pula”`);
       wynik.naPoziom = sprawdzPole(`${gdzie}: naPoziom`, wybor(ATRYBUTY), e.naPoziom);

@@ -272,6 +272,22 @@ export const AKCJE_NA_TURE = 2;
 export const REAKCJE_NA_TURE = 1;
 
 /**
+ * Co atut pozwala zrobić za darmo (cel efektu „darmowe”). `koszt`: tekst kosztu w zapisie ramki z treści
+ * (rules/zdolnosci.mjs, parsujKoszt), `wywolanie`: wbudowane działanie (WYWOLANIA); bez niego sama karta w czacie.
+ */
+export const DARMOWE_DZIALANIA = {
+  atak:          { koszt: "darmowa akcja Ataku", wywolanie: "atak" },
+  atakOkazyjny:  { koszt: "darmowy Atak Okazyjny", wywolanie: "atak" },
+  celowanie:     { koszt: "darmowa akcja Celowania", wywolanie: "celowanie" },
+  oznaczenie:    { koszt: "darmowe Oznaczenie", wywolanie: "oznaczenie" },
+  precyzja:      { koszt: "darmowa reakcja Precyzji", wywolanie: "precyzja" },
+  poteznyAtak:   { koszt: "darmowy Potężny Atak", wywolanie: "poteznyAtak" },
+  zaslona:       { koszt: "darmowa Zasłona", wywolanie: "zaslona" },
+  przeladowanie: { koszt: "darmowe Przeładowanie", wywolanie: "przeladowanie" },
+  inne:          { koszt: "darmowe działanie", wywolanie: null }
+};
+
+/**
  * Efekty atutów (punkty zaczepienia). Atut (Item „cecha”) ma listę efektów {rodzaj, cel, wartosc, …};
  * logika jest w rules/atuty.mjs. `cele` to dozwolone wartości pola `cel` (reakcja: cel = nazwa reakcji).
  */
@@ -286,7 +302,10 @@ export const EFEKTY_ATUTOW = {
   bron:       { cele: ["penetracja", "krwawienie", "oszolomienie", "nadwyzka", "obrazenia"] },
   reakcja:    { cele: null },
   // Test umiejętności (cel) innym atrybutem (pole `atrybut`), np. Zręczny Pięściarz: Walka Wręcz Zręcznością.
-  zamiana:    { cele: Object.keys(UMIEJETNOSCI) }
+  zamiana:    { cele: Object.keys(UMIEJETNOSCI) },
+  // Darmowe działanie (cel z DARMOWE_DZIALANIA): pozycja na liście akcji, która nie zużywa Akcji ani Reakcji.
+  // Pola `nazwa` (nazwa pozycji, domyślnie nazwa atutu) i `opis` (kiedy wolno), np. Bum, Kwiat, Odebranie.
+  darmowe:    { cele: Object.keys(DARMOWE_DZIALANIA) }
 };
 
 /** Co atut robi z sakiewką i kwotą na zakupy na początku gry (rules/poczatek.mjs); pusty tryb = bez zmian. */
