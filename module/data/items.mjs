@@ -142,14 +142,16 @@ const poczatek = () => new f.SchemaField({
 
 /**
  * Cecha, zdolność albo atut. `efekty` to punkty zaczepienia (rules/atuty.mjs, config.EFEKTY_ATUTOW);
- * `aktywna: false` wyłącza wszystkie efekty atutu bez usuwania go z karty.
+ * `aktywna: false` wyłącza wszystkie efekty atutu bez usuwania go z karty. `warunek`: sytuacja, w której działają efekty
+ * z `zawsze: false` (np. „pod działaniem maści”); `sytuacja`: przełącznik na karcie postaci, że ta sytuacja trwa
+ * (rules/atuty.mjs → efektyAtutow).
  */
 export class CechaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), rodzaj: tekst("pozytywna"),
-      koszt: liczba(0), wymagania: tekst(),
-      aktywna: new f.BooleanField({ initial: true }),
+      koszt: liczba(0), wymagania: tekst(), warunek: tekst(),
+      aktywna: new f.BooleanField({ initial: true }), sytuacja: new f.BooleanField({ initial: false }),
       efekty: efekty(), czasowy: czasowy(), poczatek: poczatek()
     };
   }

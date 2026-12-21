@@ -82,6 +82,14 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    Intelektu z poprawkami, czy sam poziom? Przyjęte: pula (jak przy innych premiach równych atrybutowi).
 32. **Zaplanowana Reakcja** („przy Ataku Okazyjnym i Parowaniu, gdy korzystasz z broni Szermierczej”): czy przy
    Parowaniu wystarczy mieć założoną broń Szermierczą? Przyjęte: tak.
+33. **Tatuaż Mazari: Żółw** („1 punkt pasywnej redukcji obrażeń”): jakich obrażeń dotyczy redukcja? Przyjęte: Fizycznych
+   i Obuchowych, nie Podpalenia, Krwawienia ani Zatrucia.
+34. **Tatuaż Mazari: Rak** („gdy używasz Zasłony lub Parowania bez tarczy”): czy premia działa też, gdy postać ma tarczę,
+   ale zasłania się albo paruje bez niej? Przyjęte: gracz sam odznacza premię, gdy używa tarczy.
+35. **Niewrażliwy Szał** („gdy jesteś pod wpływem Szału”): czy chodzi o stan Szał (np. z okrzyku Obelga), czy o każdy
+   szał, także z innych atutów? Przyjęte: gracz sam zaznacza na karcie, że postać jest w Szale.
+36. **Specjalizacja w Pancerzu** („Brak Pancerza” jako rodzaj): czy przy wybranym braku Pancerza premia do Pancerza
+   też działa, choć postać nie nosi żadnego? Przyjęte: tak, wszystkie trzy premie.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

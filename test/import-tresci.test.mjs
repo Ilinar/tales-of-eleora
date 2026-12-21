@@ -432,3 +432,19 @@ test("premia równa atrybutowi i Potężny Atak wracają z Foundry bez zmian; b�
   assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", czasowy: { tury: 1, efekty: [{ poteznyAtak: "naTure" }] } }, opis: "" }),
     /nie działa w efekcie nakładanym/);
 });
+
+test("stała premia włączana sytuacją wraca z Foundry bez zmian; stan przełącznika nie trafia do pliku", t => {
+  const dir = katalog(t);
+  const efekty = [efekt({ rodzaj: "statystyka", cel: "zaslona", wartosc: 2, zawsze: false }), efekt({ rodzaj: "ochrona", cel: "fizyczne", zawsze: false }),
+    efekt({ rodzaj: "statystyka", cel: "pancerz" })];
+  const atut = { name: "Rak", type: "cecha",
+    system: { opis: "", rodzaj: "plemienna", koszt: 30, warunek: "pod działaniem maści", sytuacja: true, efekty, czasowy: czasowy() } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  const tresc = fs.readFileSync(path.join(dir, "atuty/rak.md"), "utf8");
+  assert.match(tresc, /warunek: pod działaniem maści/);
+  assert.doesNotMatch(tresc, /sytuacja/);
+  const d = czytaj(dir, "atuty/rak.md").system;
+  assert.equal(d.warunek, "pod działaniem maści");
+  assert.deepEqual(d.efekty.map(e => [e.rodzaj, e.cel, e.wartosc, e.zawsze]),
+    [["statystyka", "zaslona", 2, false], ["ochrona", "fizyczne", 1, false], ["statystyka", "pancerz", 1, true]]);
+});

@@ -16,10 +16,10 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 1.5: Koszt rozwoju
 - [x] Etap 1.6: Splendor i Inicjatywa
 - [x] Etap 1.7: Hart przeciwnika w teście spornym
-- [ ] Etap 1.8: Inna umiejętność zamiast zwykłej
-- [ ] Etap 1.9: Inny atrybut w Obronie
-- [ ] Etap 1.10: Premia równa atrybutowi
-- [ ] Etap 1.11: Stała premia włączana sytuacją
+- [x] Etap 1.8: Inna umiejętność zamiast zwykłej
+- [x] Etap 1.9: Inny atrybut w Obronie
+- [x] Etap 1.10: Premia równa atrybutowi
+- [x] Etap 1.11: Stała premia włączana sytuacją
 - [ ] Etap 1.12: Próg Zacięcia
 - [ ] Etap 1.13: Trudność testu
 - [ ] Etap 1.14: Większe obrażenia z Krwawienia i trucizn
@@ -173,12 +173,12 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 1.11: Stała premia włączana sytuacją
 
-- [ ] Tatuaż Mazari: Rak (`tatuaz-mazari-rak.md`)
-- [ ] Tatuaż Mazari: Żółw (`tatuaz-mazari-zolw.md`)
-- [ ] Niewrażliwy Szał (`niewrazliwy-szal.md`)
-- [ ] Specjalizacja w Pancerzu (`specjalizacja-w-pancerzu.md`)
-- [ ] Zasłona Lewakiem (`zaslona-lewakiem.md`)
-- [ ] Stateczna Zasłona (`szkoly-fechtunku/stateczna-zaslona.md`, Szkoła Czapli)
+- [x] Tatuaż Mazari: Rak (`tatuaz-mazari-rak.md`)
+- [x] Tatuaż Mazari: Żółw (`tatuaz-mazari-zolw.md`)
+- [x] Niewrażliwy Szał (`niewrazliwy-szal.md`)
+- [x] Specjalizacja w Pancerzu (`specjalizacja-w-pancerzu.md`)
+- [x] Zasłona Lewakiem (`zaslona-lewakiem.md`)
+- [x] Stateczna Zasłona (`szkoly-fechtunku/stateczna-zaslona.md`, Szkoła Czapli)
 
 ### Etap 1.12: Próg Zacięcia
 

@@ -320,7 +320,7 @@ Plemię może mieć też `efekty` dla stałych premii z cech plemiennych, jak at
 ## Atuty (`cecha`)
 
 Pola: `rodzaj` (plemienna, pozytywna, negatywna, uzytkowa, bojowa), `koszt` (PD; w cesze negatywnej tyle PD postać dostaje), `wymagania` (tekst) i opcjonalnie
-`efekty` oraz `poczatek`. Atut bez efektów to sam opis: gracz czyta go na karcie, a resztę liczy przy stole.
+`efekty`, `warunek` oraz `poczatek`. Atut bez efektów to sam opis: gracz czyta go na karcie, a resztę liczy przy stole.
 
 **Efekty** sprawiają, że Foundry liczy atut samo. To lista: każda pozycja zaczyna się od `- `, potem rodzaj efektu
 i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
@@ -328,10 +328,10 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | Rodzaj | Cel | Co robi | Pola dodatkowe |
 |---|---|---|---|
 | `pula` | `atak`, `obrona` (każda obrona), `unik`, `parowanie` (tylko ta reakcja), `test` (każdy test), `okrzyk` (rzut okrzyku) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze`, `naPoziom`, `atak`, `prog`, `rodzajBroni`, `zaKazde`, `coIle` |
-| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok`, `splendor`, `inicjatywa` | stała premia na karcie (`ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru, `inicjatywa` dochodzi do wyniku rzutu Inicjatywy) | `wartosc`, `naPoziom` |
-| `limit` | `akcje`, `reakcje`, `celowanie` | więcej Akcji lub Reakcji na turę; `celowanie`: najwięcej poziomów Celowania na jednym przeciwniku (zwykle 3, wartość ujemna zmniejsza) | `wartosc` |
+| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok`, `splendor`, `inicjatywa` | stała premia na karcie (`ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru, `inicjatywa` dochodzi do wyniku rzutu Inicjatywy) | `wartosc`, `naPoziom`, `zawsze` |
+| `limit` | `akcje`, `reakcje`, `celowanie` | więcej Akcji lub Reakcji na turę; `celowanie`: najwięcej poziomów Celowania na jednym przeciwniku (zwykle 3, wartość ujemna zmniejsza) | `wartosc`, `zawsze` |
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
-| `ochrona` | `fizyczne`, `obuchowe` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń) | `wartosc` |
+| `ochrona` | `fizyczne`, `obuchowe` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń) | `wartosc`, `zawsze` |
 | `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia | `wartosc`, `zawsze`, `atak`, `naPoziom` (przy `penetracja`, `nadwyzka`, `obrazenia`), `zaKazde`, `coIle` |
 | `zamiana` | umiejętność, np. `walkaWrecz`, albo `unik`, `parowanie`, `szermiercza` | test tej umiejętności innym atrybutem; przy `unik` i `parowanie` inny atrybut zamiast atrybutu Uniku albo premii Parowania, albo sukcesy osobnego testu; przy `szermiercza` atrybut zamiast premii broni Szermierczej | `atrybut` albo (tylko `unik`, `parowanie`) `umiejetnosc`, `zawsze` |
 | `zamianaUmiejetnosci` | zwykła umiejętność, np. `walkaWrecz`, albo `atak` (atak bronią) | test albo atak inną umiejętnością (pole `umiejetnosc`) | `umiejetnosc` (wymagana), `rodzajBroni`, `nazwaBroni`, `zawsze` |
@@ -345,7 +345,11 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 
 - `wartosc`: liczba (domyślnie 1). Może być ujemna, np. kara za cechę negatywną.
 - `zawsze: false`: efekt nie działa sam, tylko pojawia się w oknie rzutu do zaznaczenia (dla warunków typu „gdy
-  walczysz dwiema broniami”). Bez tego pola efekt działa zawsze.
+  walczysz dwiema broniami”). Bez tego pola efekt działa zawsze. Przy `statystyka`, `ochrona` i `limit` (stałe premie
+  na karcie) `zawsze: false` znaczy: premia działa tylko wtedy, gdy gracz zaznaczy na karcie postaci, przy nazwie atutu,
+  pole z sytuacją. Nazwę sytuacji podaj w polu atutu `warunek`, np. `warunek: pod działaniem maści` albo `warunek: w Szale`
+  (bez niego pole nazywa się „warunek spełniony”). Gdy pole jest zaznaczone, także pozostałe efekty tego atutu z
+  `zawsze: false` działają same, bez zaznaczania w oknie rzutu. Wzór: `tatuaz-mazari-rak.md`.
 - `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy). Działa przy `statystyka`,
   `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”) i `bron` z celem `penetracja`, `nadwyzka` albo `obrazenia`
   (Tatuaż Mazari: Czapla: przebicie równe Intelektowi). Przy `pula` może to być też umiejętność, np. `naPoziom: bronCiezka`

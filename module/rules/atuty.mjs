@@ -17,8 +17,20 @@ const n = v => Number(v) || 0;
  */
 export function efektyAtutow(cechy = []) {
   return cechy.filter(c => c.system?.aktywna !== false)
-    .flatMap(c => (c.system?.efekty ?? []).map(e => ({ ...e, zrodlo: c.name })));
+    .flatMap(c => (c.system?.efekty ?? []).map(e => ({ ...e, zrodlo: c.name,
+      // Przełącznik sytuacji na karcie (np. „pod działaniem maści”): efekty z `zawsze: false` działają wtedy jak zawsze.
+      ...(c.system?.sytuacja && e.zawsze === false && maSytuacje(c) ? { zawsze: true } : {}) })));
 }
+
+/** Rodzaje efektów ze stałą premią na karcie: przy `zawsze: false` działają tylko przy włączonej sytuacji atutu. */
+export const RODZAJE_STALE = ["statystyka", "ochrona", "limit"];
+
+/**
+ * Czy karta postaci pokazuje przy atucie przełącznik sytuacji: atut ma nazwaną sytuację (`warunek`) albo stałą premię
+ * z `zawsze: false`. Atut z samymi pozycjami do zaznaczenia w oknie rzutu go nie ma, żeby nie zaśmiecać karty.
+ */
+export const maSytuacje = c => !!c.system?.warunek
+  || (c.system?.efekty ?? []).some(e => e.zawsze === false && RODZAJE_STALE.includes(e.rodzaj));
 
 /** Czy przedmiot działa (efekty, Splendor, reakcje z opisu): noszony i nie w schowku albo działający zawsze. */
 export const dzialaPrzedmiot = s => !!s.stale || (s.aktywna !== false && s.miejsce !== "schowek");
@@ -183,7 +195,8 @@ export function zamianyUmiejetnosciZAtutow(efekty, { umiejetnosc, atrybut, bron 
 export function premieStatystyk(efekty, pule = {}) {
   const w = {};
   for (const e of efekty) {
-    if (e.rodzaj !== "statystyka") continue;
+    // `zawsze: false`: tylko gdy na karcie włączono sytuację atutu (efektyAtutow).
+    if (e.rodzaj !== "statystyka" || e.zawsze === false) continue;
     const mnoznik = e.naPoziom ? n(pule[e.naPoziom]) : 1;
     w[e.cel] = (w[e.cel] ?? 0) + n(e.wartosc) * mnoznik;
   }
@@ -193,14 +206,14 @@ export function premieStatystyk(efekty, pule = {}) {
 /** Dodatkowe Akcje i Reakcje na turę oraz zmiana limitu Celowania na jednym przeciwniku. */
 export function premieLimitow(efekty) {
   const w = { akcje: 0, reakcje: 0, celowanie: 0 };
-  for (const e of efekty) if (e.rodzaj === "limit" && e.cel in w) w[e.cel] += n(e.wartosc);
+  for (const e of efekty) if (e.rodzaj === "limit" && e.cel in w && e.zawsze !== false) w[e.cel] += n(e.wartosc);
   return w;
 }
 
 /** Zmniejszenie otrzymywanych obrażeń wg typu (np. Mocna Głowa: obuchowe 1). */
 export function ochronaZAtutow(efekty) {
   const w = {};
-  for (const e of efekty) if (e.rodzaj === "ochrona") w[e.cel] = (w[e.cel] ?? 0) + n(e.wartosc);
+  for (const e of efekty) if (e.rodzaj === "ochrona" && e.zawsze !== false) w[e.cel] = (w[e.cel] ?? 0) + n(e.wartosc);
   return w;
 }
 

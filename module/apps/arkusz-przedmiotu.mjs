@@ -64,7 +64,7 @@ function efektyDoEdycji(efekty, nakladany = false) {
       maMnoznik: e.rodzaj === "kosztRozwoju" && e.cel !== "nowaUmiejetnosc",
       // Premia zależna od liczby: co się liczy i za ile sztuk jest jedna premia (gracz wpisuje liczbę w oknie rzutu).
       maZaKazde: maZaKazde(e),
-      maZawsze: ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && !bezLiczby),
+      maZawsze: ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci", "statystyka", "ochrona", "limit"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && !bezLiczby),
       // Tylko efekt nakładany na cel może rosnąć z wynikiem, i tylko wtedy, gdy ma liczbę.
       maRosnie: nakladany && !bezLiczby
     };

@@ -7,6 +7,7 @@ import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, SPOSOBY_ZDROWIA, TYPY_OBRAZEN, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU,
   UMIEJETNOSCI_MAGII, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR
 } from "../config.mjs";
+import { maSytuacje } from "../rules/atuty.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { rzutZaklecia, rzutOkrzyku } from "../walka/magia.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
@@ -149,7 +150,10 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const items = aktor.items.contents.sort((a, b) => (a.sort - b.sort) || a.name.localeCompare(b.name));
     const typ = t => items.filter(i => i.type === t);
     // „Akcje dodatkowe” należą do bestii: na karcie postaci pokazujemy je tylko wtedy, gdy coś w nich jest.
-    const cechy = Object.entries(RODZAJE_CECH).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("cecha").filter(i => i.system.rodzaj === k) }))
+    // Atut z efektami zależnymi od sytuacji ma przełącznik z jej nazwą (np. „pod działaniem maści”).
+    const cechy = Object.entries(RODZAJE_CECH).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("cecha").filter(i => i.system.rodzaj === k)
+      .map(i => ({ id: i.id, img: i.img, name: i.name, system: i.system,
+        sytuacja: maSytuacje(i) ? (i.system.warunek || L("EL.Atut.sytuacjaDomyslna")) : "" })) }))
       .filter(c => c.klucz !== "akcja" || c.lista.length);
     const przedmioty = Object.entries(MIEJSCA_PRZEDMIOTU).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("przedmiot").filter(i => i.system.miejsce === k).map(i => {
       // Przełącznik „noszone” tam, gdzie coś zmienia: ubiór i ozdoby (Splendor, trofea) oraz przedmioty z efektami.

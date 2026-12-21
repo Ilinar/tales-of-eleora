@@ -249,7 +249,7 @@ test("inicjatywa: los remisu stały dla id, różny dla różnych id", () => {
 });
 
 /* ---------- Atuty ---------- */
-import { efektyAtutow, wierszePuliZAtutow, premieStatystyk, premieLimitow, ochronaZAtutow, zmianyObrazen, reakcjeAtutow, wierszeBroniZAtutow } from "../module/rules/atuty.mjs";
+import { efektyAtutow, maSytuacje, wierszePuliZAtutow, premieStatystyk, premieLimitow, ochronaZAtutow, zmianyObrazen, reakcjeAtutow, wierszeBroniZAtutow } from "../module/rules/atuty.mjs";
 
 const atut = (name, efekty, aktywna = true) => ({ name, system: { aktywna, efekty } });
 const efekt = (rodzaj, cel, inne = {}) => ({ rodzaj, cel, wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "", ...inne });
@@ -273,6 +273,36 @@ test("atuty: statystyki z mnożnikiem atrybutu, limity, ochrona", () => {
   assert.deepEqual(premieStatystyk(e, { krzepa: 3 }), { zdrowie: 6, pancerz: 1 });
   assert.deepEqual(premieLimitow(e), { akcje: 0, reakcje: 1, celowanie: 0 });
   assert.deepEqual(ochronaZAtutow(e), { obuchowe: 1 });
+});
+
+test("atuty: stała premia z „zawsze: false” działa tylko przy włączonej sytuacji atutu", () => {
+  const zolw = (sytuacja) => ({ name: "Żółw", system: { aktywna: true, sytuacja, warunek: "pod działaniem maści", efekty: [
+    efekt("statystyka", "obrona", { zawsze: false }), efekt("ochrona", "fizyczne", { zawsze: false }), efekt("limit", "reakcje", { zawsze: false }),
+    efekt("pula", "atak", { zawsze: false })] } });
+  const wyl = efektyAtutow([zolw(false)]);
+  assert.deepEqual(premieStatystyk(wyl), {});
+  assert.deepEqual(ochronaZAtutow(wyl), {});
+  assert.deepEqual(premieLimitow(wyl), { akcje: 0, reakcje: 0, celowanie: 0 });
+  assert.deepEqual(wierszePuliZAtutow(wyl, ["atak"]).map(w => w.aktywne), [false]);
+  const wl = efektyAtutow([zolw(true)]);
+  assert.deepEqual(premieStatystyk(wl), { obrona: 1 });
+  assert.deepEqual(ochronaZAtutow(wl), { fizyczne: 1 });
+  assert.deepEqual(premieLimitow(wl), { akcje: 0, reakcje: 1, celowanie: 0 });
+  assert.deepEqual(wierszePuliZAtutow(wl, ["atak"]).map(w => w.aktywne), [true]);
+  const s = policzPochodne(postac({}), { atuty: wl });
+  assert.equal(s.obrona.wartosc, policzPochodne(postac({}), { atuty: wyl }).obrona.wartosc + 1);
+  // Wyłączony atut nie działa mimo włączonej sytuacji.
+  assert.deepEqual(premieStatystyk(efektyAtutow([{ ...zolw(true), system: { ...zolw(true).system, aktywna: false } }])), {});
+});
+
+test("atuty: przełącznik sytuacji na karcie tylko przy nazwanej sytuacji albo stałej premii warunkowej", () => {
+  assert.equal(maSytuacje({ system: { efekty: [efekt("statystyka", "zaslona", { zawsze: false })] } }), true);
+  assert.equal(maSytuacje({ system: { warunek: "w Szale", efekty: [efekt("pula", "atak", { zawsze: false })] } }), true);
+  assert.equal(maSytuacje({ system: { efekty: [efekt("pula", "atak", { zawsze: false })] } }), false);
+  assert.equal(maSytuacje({ system: { efekty: [efekt("statystyka", "pancerz")] } }), false);
+  // Bez przełącznika na karcie zapamiętana sytuacja niczego nie włącza.
+  const e = efektyAtutow([{ name: "A", system: { sytuacja: true, efekty: [efekt("pula", "atak", { zawsze: false })] } }]);
+  assert.equal(e[0].zawsze, false);
 });
 
 test("atuty: Zdrowie, Pancerz i limity akcji w wyliczeniach postaci", () => {
