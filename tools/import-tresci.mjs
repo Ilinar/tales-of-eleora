@@ -9,7 +9,7 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom } from "../module/config.mjs";
+import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu } from "../module/config.mjs";
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
 import { maCzasowy, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
@@ -93,7 +93,11 @@ function efektDoPliku(e, { cecha = false } = {}) {
     if (e.nazwaBroni) w.nazwaBroni = e.nazwaBroni;
   }
   // „zawsze: false” tylko tam, gdzie działa (stała premia: tylko w atucie); inaczej budowanie by go odrzuciło.
-  if (e.zawsze === false && maZawsze(e, { cecha })) w.zawsze = false;
+  if (e.zawsze === false && maZawsze(e, { cecha })) {
+    w.zawsze = false;
+    // Automatyczny warunek tylko przy „zawsze: false”; warunek celu tylko przy efektach okna ataku.
+    if (WARUNKI_GDY[e.gdy] && (!WARUNKI_GDY[e.gdy].cel || maGdyCelu(e))) w.gdy = e.gdy;
+  }
   if (e.opis) w.opis = e.opis;
   if (e.zaKazde && ["pula", "bron"].includes(rodzaj)) {
     w.zaKazde = e.zaKazde;

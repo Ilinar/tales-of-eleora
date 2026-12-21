@@ -4,7 +4,7 @@
  */
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
-import { efektyAtutow, dzialaPrzedmiot } from "../rules/atuty.mjs";
+import { efektyAtutow, dzialaPrzedmiot, wlaczWarunki } from "../rules/atuty.mjs";
 import { skryptyAtutow } from "../rules/skrypty.mjs";
 import { kosztPostaci, MNOZNIK_TYPU } from "../rules/rozwoj.mjs";
 import { TWORZENIE_DOMYSLNE } from "../rules/tworzenie.mjs";
@@ -147,7 +147,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     }
     // Efekty atutów, zdolności, plemienia, noszonych przedmiotów i efekty czasowe zostają w danych (wyliczone), korzystają z nich testy, atak i obrona.
     // Czytamy je z przedmiotów na aktorze, nie z kompendium.
-    this.atuty = efektyAtutow(zEfektami);
+    // Automatyczny warunek „w Szale” (pole `gdy`): stan postaci włącza efekty z `zawsze: false`.
+    this.atuty = wlaczWarunki(efektyAtutow(zEfektami), { szal: !!this.parent?.stany?.szal });
     // Skrypty atutów (rules/skrypty.mjs): Specjalizacja w Broni: Krótka, Wybicie…
     this.skrypty = skryptyAtutow(przedmioty.filter(i => i.type === "cecha"));
     this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty });

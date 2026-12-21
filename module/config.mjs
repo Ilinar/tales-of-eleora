@@ -373,6 +373,21 @@ export const maZawsze = (e, { cecha = false } = {}) =>
   && !(e.rodzaj === "zamiana" && e.cel === "szermiercza")
   && (cecha || !RODZAJE_STALE.includes(e.rodzaj));
 
+/**
+ * Automatyczny warunek efektu z `zawsze: false` (pole `gdy`, rules/atuty.mjs → wlaczWarunki): gdy jest spełniony, efekt
+ * działa jak zawsze (pozycja w oknie rzutu zaznaczona, stała premia włączona); gdy nie, zostaje do zaznaczenia.
+ * `cel`: warunek dotyczy pierwszego celu ataku, więc działa tylko przy efektach okna ataku (maGdyCelu).
+ */
+export const WARUNKI_GDY = {
+  szal: { etykieta: "EL.Atut.gdy.szal", stan: "szal" },
+  celPowalony: { etykieta: "EL.Atut.gdy.celPowalony", stan: "powalenie", cel: true },
+  celUnieruchomiony: { etykieta: "EL.Atut.gdy.celUnieruchomiony", stan: "unieruchomienie", cel: true }
+};
+
+/** Czy efekt może mieć warunek celu ataku (`gdy: celPowalony`…): tylko efekty, z których korzysta okno ataku. */
+export const maGdyCelu = e => ["pula", "bron", "stan", "obrazenia", "celowanie"].includes(e.rodzaj)
+  && !(e.rodzaj === "pula" && CELE_OBRONY_PULI.includes(e.cel)) && !(e.rodzaj === "celowanie" && ["obrona", "precyzja"].includes(e.cel));
+
 /** Czy efekt może mieć `naPoziom` (wartość razy atrybut albo poziom umiejętności). */
 export const maNaPoziom = e => ["statystyka", "pula", "zamiastZbroi"].includes(e.rodzaj) || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel));
 

@@ -9,10 +9,12 @@ efekty:
   - statystyka: pancerz
     wartosc: 1
     zawsze: false
+    gdy: szal
   - statystyka: odpornosc
     wartosc: 1
     zawsze: false
+    gdy: szal
 ---
 Gdy jesteś pod wpływem Szału, twój Pancerz i Odporność rosną o 1.
 
-*W Foundry: przy atucie na karcie postaci zaznacz „w Szale”, póki Szał trwa. Wtedy Pancerz i Odporność na karcie są o 1 większe.*
+*W Foundry: gdy postać ma stan Szał, Pancerz i Odporność na karcie są o 1 większe. Bez stanu na karcie zaznacz przy atucie „w Szale”, póki Szał trwa.*

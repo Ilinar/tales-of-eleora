@@ -657,6 +657,13 @@
       "warunek": "Sytuacja (warunek)",
       "skrypt": "Skrypt",
       "skryptOpis": "Gotowe działanie zapisane w kodzie systemu, dla atutu, którego nie da się opisać efektami. Działa tak, jak opisuje lista; nie ma ustawień.",
+      "gdy": {
+        "brak": "Bez warunku (zaznaczasz sam)",
+        "opis": "Kiedy system sam zaznacza tę pozycję w oknie rzutu albo włącza premię. Bez spełnionego warunku zostaje do zaznaczenia.",
+        "szal": "Gdy postać jest w Szale",
+        "celPowalony": "Gdy cel ataku jest Powalony",
+        "celUnieruchomiony": "Gdy cel ataku jest Unieruchomiony"
+      },
       "skrypty": {
         "karaBroniKrotkiej": "Kara 1 kości dla atakującego bronią inną niż Krótka (gdy trzymasz Krótką)",
         "poUdanymParowaniu": "Po udanym Parowaniu: efekt nakładany na atakującego",

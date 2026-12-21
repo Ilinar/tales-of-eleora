@@ -370,6 +370,11 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   pole z sytuacją. Nazwę sytuacji podaj w polu atutu `warunek`, np. `warunek: pod działaniem maści` albo `warunek: w Szale`
   (bez niego pole nazywa się „warunek spełniony”). Gdy pole jest zaznaczone, także pozostałe efekty tego atutu z
   `zawsze: false` działają same, bez zaznaczania w oknie rzutu. Wzór: `tatuaz-mazari-rak.md`.
+- `gdy` (tylko razem z `zawsze: false`): warunek, który system sprawdza sam. Gdy jest spełniony, pozycja w oknie rzutu
+  jest już zaznaczona, a stała premia działa bez zaznaczania na karcie; gdy nie, wszystko zostaje do zaznaczenia ręcznie.
+  `szal`: postać ma stan Szał (Bezpieczny Szał, Niewrażliwy Szał); `celPowalony`, `celUnieruchomiony`: pierwszy cel ataku
+  ma stan Powalenie albo Unieruchomienie (Nieruchomy Cel). Warunki celu działają tylko przy efektach okna ataku:
+  `pula` (poza obroną), `bron`, `stan`, `obrazenia`, `celowanie`. Inne warunki zostają do zaznaczenia.
 - `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy). Działa przy `statystyka`, `zamiastZbroi` (Postawa Róży),
   `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”) i `bron` z celem `penetracja`, `nadwyzka` albo `obrazenia`
   (Tatuaż Mazari: Czapla: przebicie równe Intelektowi). Przy `pula` może to być też umiejętność, np. `naPoziom: bronCiezka`

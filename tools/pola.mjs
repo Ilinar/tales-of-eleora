@@ -11,7 +11,7 @@ import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY } from "../module/rules/efekt
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
-  SKRYPTY_ATUTOW
+  SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -170,7 +170,7 @@ function sprawdzPole(klucz, def, wartosc) {
  */
 const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
   "prog", "rodzajBroni", "coIlePrzebic", "mnoznik", "odPoziomu", "rosnie",
-  "umiejetnosc", "nazwaBroni"];
+  "umiejetnosc", "nazwaBroni", "gdy"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -329,6 +329,15 @@ function sprawdzEfekty(lista, def = {}) {
       throw new Error(RODZAJE_STALE.includes(rodzaj) && !def.cecha
         ? `${gdzie}: „zawsze: false” przy „${rodzaj}” działa tylko w atucie (przełącznik sytuacji na karcie postaci); tu usuń „zawsze”`
         : `${gdzie}: „${rodzaj}: ${wynik.cel}” działa zawsze, usuń „zawsze”`);
+    }
+    if (e.gdy !== undefined) {
+      // Automatyczny warunek: zaznacza pozycję albo włącza premię, która bez niego jest do zaznaczenia.
+      if (!WARUNKI_GDY[e.gdy]) throw new Error(`${gdzie}: „gdy: ${e.gdy}” – nieznany warunek. Dozwolone: ${Object.keys(WARUNKI_GDY).join(", ")}`);
+      if (wynik.zawsze !== false) throw new Error(`${gdzie}: „gdy” działa tylko razem z „zawsze: false”`);
+      if (WARUNKI_GDY[e.gdy].cel && !maGdyCelu(wynik)) {
+        throw new Error(`${gdzie}: „gdy: ${e.gdy}” sprawdza cel ataku, więc działa tylko przy efektach okna ataku (pula poza obroną, bron, stan, obrazenia, celowanie)`);
+      }
+      wynik.gdy = e.gdy;
     }
     if (e.odPoziomu !== undefined) {
       if (!def.poziomy) throw new Error(`${gdzie}: „odPoziomu” działa tylko w archetypie i typie (atut i plemię nie mają poziomów)`);

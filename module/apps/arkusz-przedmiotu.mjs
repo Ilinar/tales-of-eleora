@@ -1,7 +1,7 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
@@ -75,6 +75,10 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       maZaKazde: maZaKazde(e),
       // Stała premia (statystyka, ochrona…) z „zawsze” odznaczonym działa tylko w atucie, z przełącznikiem sytuacji na karcie.
       maZawsze: maZawsze(e, { cecha }),
+      // Automatyczny warunek przy odznaczonym „zawsze”: Szał wszędzie, stan celu tylko przy efektach okna ataku.
+      maGdy: maZawsze(e, { cecha }) && e.zawsze === false,
+      opcjeGdy: { "": game.i18n.localize("EL.Atut.gdy.brak"),
+        ...Object.fromEntries(Object.entries(WARUNKI_GDY).filter(([, w]) => !w.cel || maGdyCelu(e)).map(([k, w]) => [k, game.i18n.localize(w.etykieta)])) },
       // Tylko efekt nakładany na cel może rosnąć z wynikiem, i tylko wtedy, gdy ma liczbę.
       maRosnie: nakladany && !bezLiczby
     };
@@ -270,6 +274,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (e.rodzaj !== "stan" && !(e.rodzaj === "pula" && e.atak === "celowanie")) e.prog = 0;
       if (!["stan", "zamianaUmiejetnosci", "pula", "bron"].includes(e.rodzaj) && !(e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila")) e.rodzajBroni = "";
       if (e.rodzaj !== "zamianaUmiejetnosci") e.nazwaBroni = "";
+      // Automatyczny warunek tylko przy odznaczonym „zawsze”, a warunek celu tylko przy efektach okna ataku.
+      if (e.zawsze !== false || !WARUNKI_GDY[e.gdy] || (WARUNKI_GDY[e.gdy].cel && !maGdyCelu(e))) e.gdy = "";
       if (e.rodzaj !== "zamianaUmiejetnosci" && !(e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel))) e.umiejetnosc = "";
       if (e.rodzaj !== "kosztRozwoju" || e.cel === "nowaUmiejetnosc") e.mnoznik = 0;
       if (!["obrazenia", "stan"].includes(e.rodzaj)) e.typ = "";

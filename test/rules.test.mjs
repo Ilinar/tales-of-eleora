@@ -1087,3 +1087,23 @@ test("atut „bron” z rodzajBroni: tylko przy ataku bronią tego rodzaju (Akad
   assert.deepEqual(wierszeBroniZAtutow(e, { rodzaje: ["palna", "dystansowa"] }).map(w => [w.etykieta, w.premiaObrazen, w.aktywne]), [["Kryg", 1, false]]);
   assert.deepEqual(wierszeBroniZAtutow(e, { rodzaje: ["sieczna"] }), []);
 });
+
+import { wlaczWarunki } from "../module/rules/atuty.mjs";
+import { maGdyCelu, WARUNKI_GDY } from "../module/config.mjs";
+
+test("automatyczne warunki (pole „gdy”): Szał włącza premię, Unieruchomiony cel zaznacza pozycję ataku", () => {
+  const e = efektyAtutow([
+    atut("Niewrażliwy Szał", [efekt("statystyka", "pancerz", { zawsze: false, gdy: "szal" })]),
+    atut("Nieruchomy Cel", [efekt("bron", "obrazenia", { zawsze: false, gdy: "celUnieruchomiony" })]),
+    atut("Ręczny", [efekt("bron", "obrazenia", { zawsze: false })])]);
+  assert.equal(premieStatystyk(wlaczWarunki(e, {})).pancerz ?? 0, 0);
+  assert.equal(premieStatystyk(wlaczWarunki(e, { szal: true })).pancerz, 1);
+  const wiersze = spelnione => wierszeBroniZAtutow(wlaczWarunki(e, spelnione)).map(w => [w.etykieta, w.aktywne]);
+  assert.deepEqual(wiersze({}), [["Nieruchomy Cel", false], ["Ręczny", false]]);
+  assert.deepEqual(wiersze({ celUnieruchomiony: true }), [["Nieruchomy Cel", true], ["Ręczny", false]]);
+  // Warunek celu tylko przy efektach okna ataku.
+  assert.equal(maGdyCelu({ rodzaj: "bron", cel: "obrazenia" }), true);
+  assert.equal(maGdyCelu({ rodzaj: "pula", cel: "obrona" }), false);
+  assert.equal(maGdyCelu({ rodzaj: "statystyka", cel: "pancerz" }), false);
+  assert.deepEqual(Object.keys(WARUNKI_GDY), ["szal", "celPowalony", "celUnieruchomiony"]);
+});

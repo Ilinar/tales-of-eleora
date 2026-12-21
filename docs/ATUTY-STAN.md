@@ -29,7 +29,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 2.2: Pamięć przez kilka tur
 - [x] Etap 2.3: Inny wynik ataku
 - [x] Etap 2.4: Preparaty alchemiczne w walce
-- [ ] Etap 2.5: Automatyczne warunki (Szał, Powalenie, Unieruchomienie, rodzaj broni)
+- [x] Etap 2.5: Automatyczne warunki (Szał, Powalenie, Unieruchomienie, rodzaj broni)
 - [ ] Przegląd etapu 2
 - [ ] Etap 3.1: Kości Brawury i Łzy Svara
 - [ ] Etap 3.2: Ataki na wiele celów

@@ -13,7 +13,7 @@ import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
-  poteznyAtakNaTure } from "../rules/atuty.mjs";
+  poteznyAtakNaTure, wlaczWarunki } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -164,7 +164,10 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
 
   // Atuty: kości do ataku (cel „atak”, umiejętność albo atrybut ataku), zamiana atrybutu umiejętności (Zręczny
   // Pięściarz) i umiejętności (Taniec Ostrzy), zmiana typu obrażeń (np. Tatuaż Skorpiona) i działanie broni (przebicie, stany, +obrażenia).
-  const atuty = s.atuty ?? [];
+  // Automatyczne warunki celu (pole `gdy`): Powalony albo Unieruchomiony pierwszy cel zaznacza pozycję atutu.
+  const celAktor = cel.aktor ? fromUuidSync(cel.aktor, { strict: false }) : null;
+  const atuty = wlaczWarunki(s.atuty ?? [], {
+    celPowalony: !!celAktor?.maStan?.("powalenie"), celUnieruchomiony: !!celAktor?.maStan?.("unieruchomienie") });
   const pule = puleAtrybutow(s);
   const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
   const atak = { bezBroni, wrecz, okazyjny, celowanie: p.celowanie };

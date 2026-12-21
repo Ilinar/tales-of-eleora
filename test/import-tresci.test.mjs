@@ -535,3 +535,19 @@ test("„rodzajBroni” przy „bron” wraca z Foundry bez zmian, a przy „lim
   assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [{ limit: "akcje", rodzajBroni: "palna" }] }, opis: "" }),
     /rodzajBroni/);
 });
+
+test("pole „gdy”: wraca z Foundry, wymaga „zawsze: false”, a warunek celu działa tylko przy efektach okna ataku", t => {
+  const dir = katalog(t);
+  const atut = { name: "Nieruchomy Cel", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 20, skrypt: "",
+    efekty: [efekt({ rodzaj: "bron", cel: "obrazenia", wartosc: 1, zawsze: false, gdy: "celUnieruchomiony" }),
+      efekt({ rodzaj: "statystyka", cel: "pancerz", wartosc: 1, zawsze: true, gdy: "szal" })] } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  const [a, b] = czytaj(dir, "atuty/nieruchomy-cel.md").system.efekty;
+  assert.equal(a.gdy, "celUnieruchomiony");
+  assert.ok(!b.gdy);
+  const dok = efekty => () => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty }, opis: "" });
+  assert.throws(dok([{ pula: "obrona", zawsze: false, gdy: "celPowalony" }]), /okna ataku/);
+  assert.throws(dok([{ pula: "obrona", gdy: "szal" }]), /zawsze: false/);
+  assert.throws(dok([{ pula: "obrona", zawsze: false, gdy: "nocą" }]), /nieznany warunek/);
+  assert.doesNotThrow(dok([{ pula: "obrona", zawsze: false, gdy: "szal" }]));
+});

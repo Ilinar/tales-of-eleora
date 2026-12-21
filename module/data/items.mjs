@@ -29,6 +29,7 @@ const efekty = () => new f.ArrayField(new f.SchemaField({
   nazwa: tekst(), opis: tekst(), atrybut: tekst(), atak: tekst(), zaKazde: tekst(), coIle: liczba(1, { min: 1 }),
   prog: liczba(0, { min: 0 }), rodzajBroni: tekst(), coIlePrzebic: liczba(0, { min: 0 }), mnoznik: liczba(0, { min: 0 }),
   umiejetnosc: tekst(), nazwaBroni: tekst(),
+  gdy: tekst(), // automatyczny warunek efektu z „zawsze: false” (config.WARUNKI_GDY)
   rosnie: new f.BooleanField({ initial: false }) // tylko w efekcie nakładanym: mnoży się przez wynik (rules/efekty-czasowe.mjs)
 }));
 

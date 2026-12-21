@@ -743,6 +743,9 @@ zamknąć i wrócić do niego później.
       Gdy ktoś atakuje postać z Salamandrą albo trafia postać z Ropuchą, po obronie czat pokazuje opis preparatu na
       atakującym. Z Salamandrą Podpalenie nie zadaje obrażeń na koniec tury. Akademia Techniczna w Krygu: okno ataku
       bronią palną ma pozycję +1 obrażenia.
+- [ ] Automatyczne warunki: z Bezpiecznym Szałem i stanem Szał pozycja w oknie obrony jest już zaznaczona, a Niewrażliwy
+      Szał podnosi Pancerz i Odporność bez zaznaczania. Nieruchomy Cel: atak na Unieruchomiony cel ma pozycję +1 obrażenie
+      już zaznaczoną. W oknie atutu przy odznaczonym „zawsze” jest lista „Bez warunku / Gdy postać jest w Szale / …”.
 
 ## Czego jeszcze nie ma
 

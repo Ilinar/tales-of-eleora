@@ -25,6 +25,15 @@ export function efektyAtutow(cechy = []) {
 export { RODZAJE_STALE };
 
 /**
+ * Automatyczne warunki (pole `gdy`, config.WARUNKI_GDY): efekt z `zawsze: false`, którego warunek jest spełniony,
+ * działa jak zawsze. Pozostałe zostają bez zmian (do zaznaczenia).
+ * @param {object[]} efekty  efektyAtutow
+ * @param {Record<string, boolean>} spelnione  np. { szal: true } albo { celPowalony: true }
+ */
+export const wlaczWarunki = (efekty = [], spelnione = {}) =>
+  efekty.map(e => e.zawsze === false && e.gdy && spelnione[e.gdy] ? { ...e, zawsze: true } : e);
+
+/**
  * Czy karta postaci pokazuje przy atucie przełącznik sytuacji: atut ma nazwaną sytuację (`warunek`) albo stałą premię
  * z `zawsze: false`. Atut z samymi pozycjami do zaznaczenia w oknie rzutu go nie ma, żeby nie zaśmiecać karty.
  */
