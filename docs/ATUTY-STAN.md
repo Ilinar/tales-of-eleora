@@ -11,7 +11,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Przygotowanie: narzędzie `atuty-ze-strony`, foldery w kompendium atutów, ten plik i `docs/ATUTY-PLAN.md`
 - [x] Etap 1.1: Darmowe działanie
 - [x] Etap 1.2: Premia zależna od liczby
-- [ ] Etap 1.3: Stan po trafieniu
+- [x] Etap 1.3: Stan po trafieniu
 - [ ] Etap 1.4: Rozszerzenia Celowania
 - [ ] Etap 1.5: Koszt rozwoju
 - [ ] Etap 1.6: Splendor i Inicjatywa
@@ -89,18 +89,18 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 1.3: Stan po trafieniu
 
-- [ ] Czekota: Wyostrzony Czek (`czekota-wyostrzony-czek.md`)
-- [ ] Tatuaż Mazari: Tygrys (`tatuaz-mazari-tygrys.md`)
-- [ ] Otwarta Rana (`otwarta-rana.md`)
-- [ ] Owinięcie (`owiniecie.md`)
-- [ ] Przyszpilenie (`przyszpilenie.md`)
-- [ ] Specjalizacja w Broni: Obuchowa (`specjalizacja-w-broni-obuchowa.md`)
-- [ ] Specjalizacja w Broni: Sieczna (`specjalizacja-w-broni-sieczna.md`)
-- [ ] Sprawność Bojowa: Potężne Unieruchomienie (`sprawnosc-bojowa-potezne-unieruchomienie.md`)
-- [ ] Sprawność Bojowa: Obalenie (`sprawnosc-bojowa-obalenie.md`)
-- [ ] Czyste Pchnięcie (`szkoly-fechtunku/czyste-pchniecie.md`, Szkoła Czapli)
-- [ ] Rębacz (`szkoly-fechtunku/rebacz.md`, Szkoła Dębu)
-- [ ] Kolce (`szkoly-fechtunku/kolce.md`, Szkoła Róży)
+- [x] Czekota: Wyostrzony Czek (`czekota-wyostrzony-czek.md`)
+- [x] Tatuaż Mazari: Tygrys (`tatuaz-mazari-tygrys.md`)
+- [x] Otwarta Rana (`otwarta-rana.md`)
+- [x] Owinięcie (`owiniecie.md`)
+- [x] Przyszpilenie (`przyszpilenie.md`)
+- [x] Specjalizacja w Broni: Obuchowa (`specjalizacja-w-broni-obuchowa.md`)
+- [x] Specjalizacja w Broni: Sieczna (`specjalizacja-w-broni-sieczna.md`)
+- [x] Sprawność Bojowa: Potężne Unieruchomienie (`sprawnosc-bojowa-potezne-unieruchomienie.md`)
+- [x] Sprawność Bojowa: Obalenie (`sprawnosc-bojowa-obalenie.md`)
+- [x] Czyste Pchnięcie (`szkoly-fechtunku/czyste-pchniecie.md`, Szkoła Czapli)
+- [x] Rębacz (`szkoly-fechtunku/rebacz.md`, Szkoła Dębu)
+- [x] Kolce (`szkoly-fechtunku/kolce.md`, Szkoła Róży)
 
 ### Etap 1.4: Rozszerzenia Celowania
 

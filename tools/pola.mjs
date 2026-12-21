@@ -146,9 +146,11 @@ function sprawdzPole(klucz, def, wartosc) {
  * Efekty atutu, archetypu, typu albo plemienia (punkty zaczepienia, config.EFEKTY_ATUTOW). Każda pozycja listy ma
  * jeden klucz rodzaju z celem, np. „- statystyka: pancerz” + „wartosc: 1”. Reakcja: „- reakcja: Nazwa reakcji” + „opis: …”.
  * Darmowe działanie: „- darmowe: atakOkazyjny” + opcjonalnie „nazwa: …” (pozycja na liście akcji) i „opis: …” (kiedy wolno).
- * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, tylko obrazenia),
+ * Stan po trafieniu: „- stan: krwawienie” + opcjonalnie wartosc (poziom), prog (najmniej obrażeń), typ (typ obrażeń
+ * trafienia), atak, rodzajBroni (np. sieczna), coIlePrzebic (+1 poziom za każde tyle Przebić) i zawsze.
+ * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, obrazenia i stan),
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
- * atak (rodzaj ataku, tylko bron), odPoziomu (1–10, tylko archetyp i typ), rosnie (true/false, tylko w „czasowy”:
+ * atak (rodzaj ataku, bron i stan), odPoziomu (1–10, tylko archetyp i typ), rosnie (true/false, tylko w „czasowy”:
  * mnoży się przez wynik użycia), nazwa (tylko darmowe), zaKazde i coIle (premia zależna od liczby: pula i bron
  * bez Krwawienia i Oszołomienia).
  * @param {object[]} lista
@@ -157,7 +159,8 @@ function sprawdzPole(klucz, def, wartosc) {
  *   plemie: bez „darmowe” (lista akcji nie czyta efektów plemienia);
  *   nakladany: efekt nakładany na cel (wolno „rosnie”)
  */
-const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle", "odPoziomu", "rosnie"];
+const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
+  "prog", "rodzajBroni", "coIlePrzebic", "odPoziomu", "rosnie"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -203,7 +206,27 @@ function sprawdzEfekty(lista, def = {}) {
     if (rodzaj === "obrazenia") {
       if (e.typ === undefined) throw new Error(`${gdzie}: przy „obrazenia” podaj „typ” (${Object.keys(TYPY_OBRAZEN).join(", ")})`);
       wynik.typ = sprawdzPole(`${gdzie}: typ`, wybor(TYPY_OBRAZEN), e.typ);
-    } else if (e.typ !== undefined) throw new Error(`${gdzie}: „typ” działa tylko przy „obrazenia”`);
+    } else if (rodzaj === "stan" && e.typ !== undefined) wynik.typ = sprawdzPole(`${gdzie}: typ`, wybor(TYPY_OBRAZEN), e.typ);
+    else if (e.typ !== undefined) throw new Error(`${gdzie}: „typ” działa tylko przy „obrazenia” i „stan”`);
+    if (rodzaj === "stan") {
+      // Stan po trafieniu (rules/atuty.mjs → wierszeStanowZAtutow, rules/obrazenia.mjs → stanyZAtutow).
+      const calkowita = (pole, min) => {
+        const v = e[pole];
+        if (!Number.isInteger(v) || v < min) throw new Error(`${gdzie}: „${pole}” musi być liczbą całkowitą od ${min} (jest: ${JSON.stringify(v)})`);
+        return v;
+      };
+      if (e.wartosc !== undefined) {
+        wynik.wartosc = calkowita("wartosc", 1);
+        if (wynik.wartosc > STANY[wynik.cel].max) throw new Error(`${gdzie}: „${wynik.cel}” ma najwyżej ${STANY[wynik.cel].max} poziom(y), a „wartosc” to ${wynik.wartosc}`);
+      }
+      if (e.prog !== undefined) wynik.prog = calkowita("prog", 0);
+      if (e.coIlePrzebic !== undefined) wynik.coIlePrzebic = calkowita("coIlePrzebic", 0);
+      if (e.rodzajBroni !== undefined) wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
+    } else {
+      for (const pole of ["prog", "rodzajBroni", "coIlePrzebic"]) {
+        if (e[pole] !== undefined) throw new Error(`${gdzie}: „${pole}” działa tylko przy „stan”`);
+      }
+    }
     if (rodzaj === "zamiana") {
       // Zamiana atrybutu: „- zamiana: walkaWrecz” + „atrybut: zrecznosc”.
       if (e.atrybut === undefined) throw new Error(`${gdzie}: przy „zamiana” podaj „atrybut”, którym testujesz umiejętność (${Object.keys(ATRYBUTY).join(", ")})`);
@@ -215,7 +238,7 @@ function sprawdzEfekty(lista, def = {}) {
       if (stary && ATRYBUTY[stary].grupa !== ATRYBUTY[wynik.atrybut].grupa) throw new Error(`${gdzie}: zamiana „${stary}” na „${wynik.atrybut}” zmienia grupę atrybutu (fizyczny/psychiczny); system obsługuje na razie tylko zamianę w tej samej grupie`);
     } else if (e.atrybut !== undefined) throw new Error(`${gdzie}: „atrybut” działa tylko przy „zamiana”`);
     if (e.atak !== undefined) {
-      if (rodzaj !== "bron") throw new Error(`${gdzie}: „atak” działa tylko przy „bron”`);
+      if (rodzaj !== "bron" && rodzaj !== "stan") throw new Error(`${gdzie}: „atak” działa tylko przy „bron” i „stan”`);
       wynik.atak = sprawdzPole(`${gdzie}: atak`, { typ: "wybor", opcje: WARUNKI_ATAKU }, e.atak);
     }
     if (e.zaKazde !== undefined || e.coIle !== undefined) {

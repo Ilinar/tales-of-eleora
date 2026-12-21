@@ -1,7 +1,7 @@
 /**
  * Obrażenia: broń + Przebicie − Pancerz (Fizyczne) / − Odporność (Obuchowe). Bez globali Foundry.
  */
-import { RODZAJE_BRONI } from "../config.mjs";
+import { RODZAJE_BRONI, STANY } from "../config.mjs";
 
 /** Typy obrażeń odejmowane od Zdrowia. Pozostałe (podpalenie, krwawienie, zatrucie) nakładają stan albo tor. */
 export const TYPY_ZDROWIA = ["fizyczne", "obuchowe"];
@@ -117,6 +117,34 @@ export function stanyZBroni(rodzaje = [], zadane = 0, prog = 0, poziomy = {}) {
     const poziom = Math.max(def.poziom ?? 1, Number(poziomy.wszystkie) || 0, Number(poziomy[def.stan]) || 0);
     wynik.set(def.stan, Math.max(wynik.get(def.stan) ?? 0, poziom));
   }
+  return [...wynik].map(([id, poziom]) => ({ id, poziom }));
+}
+
+/**
+ * Stany po trafieniu z atutów (wiersze okna ataku z polem `stanAtutu`, rules/atuty.mjs → wierszeStanowZAtutow).
+ * Stan wchodzi, gdy atak zadał co najmniej `prog` obrażeń (0 = każde trafienie), a przy `typ` tylko obrażeniami tego
+ * typu. `coIlePrzebic` dodaje 1 poziom za każde tyle Przebić (Potężne Unieruchomienie). Poziom nie przekracza
+ * maksimum stanu.
+ * @param {{id:string, poziom:number, prog?:number, typ?:string, coIlePrzebic?:number}[]} stany
+ * @param {{zadane:number, typ:string, przebicie:number}} trafienie  obrażenia głównego typu po redukcji
+ * @returns {{id: string, poziom: number}[]}
+ */
+export function stanyZAtutow(stany = [], { zadane = 0, typ = "", przebicie = 0 } = {}) {
+  const wynik = new Map();
+  for (const s of stany) {
+    if (!STANY[s.id] || zadane < (Number(s.prog) || 0)) continue;
+    if (s.typ && s.typ !== typ) continue;
+    const coIle = Number(s.coIlePrzebic) || 0;
+    const poziom = Math.min(STANY[s.id].max, (Number(s.poziom) || 1) + (coIle ? Math.floor(Math.max(0, przebicie) / coIle) : 0));
+    wynik.set(s.id, Math.max(wynik.get(s.id) ?? 0, poziom));
+  }
+  return [...wynik].map(([id, poziom]) => ({ id, poziom }));
+}
+
+/** Stany z broni i z atutów razem: każdy stan raz, z najwyższym poziomem. */
+export function polaczStany(...listy) {
+  const wynik = new Map();
+  for (const s of listy.flat()) wynik.set(s.id, Math.max(wynik.get(s.id) ?? 0, s.poziom));
   return [...wynik].map(([id, poziom]) => ({ id, poziom }));
 }
 

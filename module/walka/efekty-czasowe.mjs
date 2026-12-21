@@ -21,7 +21,7 @@ const F = (k, d) => game.i18n.format(k, d);
 
 /** Jeden efekt słowami: „Obrona −4”, „Atak +2 k6”. */
 function opisEfektu(e) {
-  const cel = e.cel ? L(etykietaCelu(e.cel)) : "";
+  const cel = e.cel ? L(etykietaCelu(e.cel, e.rodzaj)) : "";
   const razy = e.naPoziom && ATRYBUTY[e.naPoziom] ? ` × ${L(ATRYBUTY[e.naPoziom].etykieta)}` : "";
   const ile = `${e.wartosc < 0 ? "−" : "+"}${Math.abs(e.wartosc)}${razy}`;
   switch (e.rodzaj) {
@@ -30,6 +30,7 @@ function opisEfektu(e) {
     case "reakcja": return `${L("EL.Atut.rodzaj.reakcja")}: ${e.nazwa}`;
     case "darmowe": return `${L("EL.Atut.rodzaj.darmowe")}: ${e.nazwa || cel}`;
     case "obrazenia": return `${cel}: ${L(TYPY_OBRAZEN[e.typ] ?? "")}`;
+    case "stan": return F("EL.Efekt.stan", { stan: e.wartosc > 1 ? `${cel} ${e.wartosc}` : cel });
     case "zamiana": return `${cel}: ${L(ATRYBUTY[e.atrybut]?.etykieta ?? "")}`;
     default: return `${L(`EL.Atut.rodzaj.${e.rodzaj}`)}: ${cel} ${ile}`;
   }

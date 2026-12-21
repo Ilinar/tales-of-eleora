@@ -305,7 +305,10 @@ export const EFEKTY_ATUTOW = {
   zamiana:    { cele: Object.keys(UMIEJETNOSCI) },
   // Darmowe działanie (cel z DARMOWE_DZIALANIA): pozycja na liście akcji, która nie zużywa Akcji ani Reakcji.
   // Pola `nazwa` (nazwa pozycji, domyślnie nazwa atutu) i `opis` (kiedy wolno), np. Bum, Kwiat, Odebranie.
-  darmowe:    { cele: Object.keys(DARMOWE_DZIALANIA) }
+  darmowe:    { cele: Object.keys(DARMOWE_DZIALANIA) },
+  // Stan po trafieniu (cel: stan z STANY, wartosc: poziom), np. Rębacz: Powalenie od 5 obrażeń. Pola: `prog` (od ilu
+  // obrażeń, 0 = każde trafienie), `typ` (tylko przy obrażeniach tego typu), `atak`, `rodzajBroni`, `coIlePrzebic`.
+  stan:       { cele: Object.keys(STANY) }
 };
 
 /** Cele efektu „bron”, które mogą rosnąć z liczbą (pole `zaKazde`); poziomy stanu nie. */
@@ -317,5 +320,5 @@ export const maZaKazde = e => e.rodzaj === "pula" || (e.rodzaj === "bron" && ZA_
 /** Co atut robi z sakiewką i kwotą na zakupy na początku gry (rules/poczatek.mjs); pusty tryb = bez zmian. */
 export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
 
-/** Rodzaje ataku dla pola `atak` w efekcie „bron” (rules/atuty.mjs, pasujeDoAtaku). */
-export const WARUNKI_ATAKU = ["bezBroni", "wrecz", "dystans"];
+/** Rodzaje ataku dla pola `atak` w efektach „bron” i „stan” (rules/atuty.mjs, pasujeDoAtaku); „okazyjny”: Atak Okazyjny. */
+export const WARUNKI_ATAKU = ["bezBroni", "wrecz", "dystans", "okazyjny"];

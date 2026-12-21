@@ -18,8 +18,9 @@ const opcje = (obj, f = v => v) => Object.fromEntries(Object.entries(obj).map(([
 
 const opcjeStanow = klucze => Object.fromEntries(klucze.map(k => [k, game.i18n.localize(`EL.Stan.${k}.nazwa`)]));
 
-/** Etykieta celu efektu atutu: atrybut, umiejętność albo EL.Atut.cel.<klucz>. */
-export const etykietaCelu = cel => ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
+/** Etykieta celu efektu atutu: stan (rodzaj „stan”), atrybut, umiejętność albo EL.Atut.cel.<klucz>. */
+export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" ? `EL.Stan.${cel}.nazwa`
+  : ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
 
 /** Wiersze efektów atutu do edycji: opcje celu zależą od rodzaju, pola dodatkowe tylko tam, gdzie mają sens. */
 function efektyDoEdycji(efekty, nakladany = false) {
@@ -27,19 +28,21 @@ function efektyDoEdycji(efekty, nakladany = false) {
     const def = EFEKTY_ATUTOW[e.rodzaj] ?? EFEKTY_ATUTOW.pula;
     return {
       ...e,
-      opcjeCelu: def.cele ? Object.fromEntries(def.cele.map(c => [c, game.i18n.localize(etykietaCelu(c))])) : null,
+      opcjeCelu: def.cele ? Object.fromEntries(def.cele.map(c => [c, game.i18n.localize(etykietaCelu(c, e.rodzaj))])) : null,
       reakcja: e.rodzaj === "reakcja",
       // Darmowe działanie: nazwa pozycji na liście akcji (pusta = nazwa atutu) i opis, kiedy wolno go użyć.
       darmowe: e.rodzaj === "darmowe",
       maOpis: e.rodzaj === "reakcja" || e.rodzaj === "darmowe",
       maWartosc: !BEZ_LICZBY.includes(e.rodzaj),
       maNaPoziom: e.rodzaj === "statystyka" || e.rodzaj === "pula",
-      maTyp: e.rodzaj === "obrazenia",
+      maTyp: e.rodzaj === "obrazenia" || e.rodzaj === "stan",
+      // Stan po trafieniu: próg obrażeń, rodzaj broni i poziom więcej za każde tyle Przebić.
+      stan: e.rodzaj === "stan",
       maAtrybut: e.rodzaj === "zamiana",
-      maAtak: e.rodzaj === "bron",
+      maAtak: e.rodzaj === "bron" || e.rodzaj === "stan",
       // Premia zależna od liczby: co się liczy i za ile sztuk jest jedna premia (gracz wpisuje liczbę w oknie rzutu).
       maZaKazde: maZaKazde(e),
-      maZawsze: ["pula", "obrazenia", "bron", "zamiana"].includes(e.rodzaj),
+      maZawsze: ["pula", "obrazenia", "bron", "zamiana", "stan"].includes(e.rodzaj),
       // Tylko efekt nakładany na cel może rosnąć z wynikiem, i tylko wtedy, gdy ma liczbę.
       maRosnie: nakladany && !BEZ_LICZBY.includes(e.rodzaj)
     };
@@ -117,6 +120,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeCech: opcje(RODZAJE_CECH),
       opcjeEfektow: Object.fromEntries(Object.keys(EFEKTY_ATUTOW).map(k => [k, game.i18n.localize(`EL.Atut.rodzaj.${k}`)])),
       opcjeAtakuEfektu: Object.fromEntries(["", ...WARUNKI_ATAKU].map(k => [k, game.i18n.localize(`EL.Atut.atak.${k || "kazdy"}`)])),
+      opcjeRodzajowBroniEfektu: { "": game.i18n.localize("EL.Atut.rodzajBroniKazda"), ...opcje(RODZAJE_BRONI, v => v.etykieta) },
       opcjeAtrybutowZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta) },
       maEfekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type),
       efekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type) ? efektyDoEdycji(item.system.efekty) : [],
@@ -225,6 +229,10 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (BEZ_LICZBY.includes(e.rodzaj)) e.rosnie = false;
       // Pole „za każde” jest ukryte tam, gdzie nie działa, więc nie może zostać wypełnione.
       if (!maZaKazde(e)) e.zaKazde = "";
+      // Pola stanu po trafieniu są ukryte przy innych rodzajach.
+      if (e.rodzaj !== "stan") Object.assign(e, { prog: 0, rodzajBroni: "", coIlePrzebic: 0 });
+      if (!["obrazenia", "stan"].includes(e.rodzaj)) e.typ = "";
+      if (!["bron", "stan"].includes(e.rodzaj)) e.atak = "";
     }
     return dane;
   }

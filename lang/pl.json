@@ -189,6 +189,9 @@
       "opisPrzebicia": "przebicie Pancerza +{ile}",
       "opisNadwyzki": "+{ile} obrażeń za każdy punkt przebicia ponad Pancerz",
       "opisPoziomuStanu": "{stan} z broni: {ile} poziomy",
+      "opisStanuProg": "od {ile} obrażeń",
+      "opisStanuTyp": "obrażenia: {typ}",
+      "opisStanuPrzebicia": "+1 poziom za każde {ile} przebicia",
       "wlasciwosci": "Specjalne właściwości ataku",
       "wlasciwosciOpis": "Dodatkowe kości do każdego ataku, np. „Atak z ukrycia +2”. W oknie ataku są do zaznaczenia.",
       "turaZaskoczenia": "Tura Zaskoczenia",
@@ -647,12 +650,19 @@
       "rodzaj": {
         "pula": "Kości do puli", "statystyka": "Statystyka", "limit": "Limit na turę",
         "obrazenia": "Typ zadawanych obrażeń", "ochrona": "Mniej otrzymanych obrażeń", "reakcja": "Nowa reakcja",
-        "bron": "Działanie broni", "zamiana": "Umiejętność innym atrybutem", "darmowe": "Darmowe działanie"
+        "bron": "Działanie broni", "zamiana": "Umiejętność innym atrybutem", "darmowe": "Darmowe działanie",
+        "stan": "Stan po trafieniu"
       },
+      "prog": "od obrażeń",
+      "progOpis": "Ile obrażeń musi zadać trafienie, żeby nałożyć stan. 0: wystarczy trafienie. Wybrany typ obrażeń: liczą się tylko obrażenia tego typu.",
+      "rodzajBroniKazda": "każda broń",
+      "rodzajBroniOpis": "Przy jakiej broni działa efekt. Przy innej broni nie pojawia się w oknie ataku.",
+      "coIlePrzebic": "+1 poziom co",
+      "coIlePrzebicOpis": "Stan dostaje 1 poziom więcej za każde tyle przebić (np. 2: za każde 2 przebicia). 0: bez dodatkowych poziomów.",
       "zamianaOpis": "{nowy} zamiast {stary}",
       "atrybutZamiany": "Nowy atrybut testu tej umiejętności",
       "atakOpis": "Przy jakim ataku działa efekt",
-      "atak": { "kazdy": "każdy atak", "bezBroni": "bez broni", "wrecz": "wręcz", "dystans": "dystansowy" },
+      "atak": { "kazdy": "każdy atak", "bezBroni": "bez broni", "wrecz": "wręcz", "dystans": "dystansowy", "okazyjny": "Atak Okazyjny" },
       "cel": {
         "atak": "Atak", "obrona": "Obrona", "test": "Każdy test",
         "pancerz": "Pancerz", "odpornosc": "Odporność", "zdrowie": "Zdrowie", "zaslona": "Zasłona", "parowanie": "Parowanie",
@@ -693,6 +703,7 @@
       "prog": "Od ilu obrażeń", "progOpis": "Ile obrażeń musi zadać atak, żeby nałożyć efekt. 0: wystarczy trafienie.",
       "rosnie": "rośnie z wynikiem",
       "zaKazde": "za: {co}", "zaKazdeIle": "za każde {coIle}: {co}",
+      "stan": "Po trafieniu: {stan}",
       "rosnieOpis": {
         "okrzyk": "Zaznaczone: liczy się tyle razy, ile Zaliczeń dał okrzyk (przy 2 Zaliczeniach Atak +1 daje +2). Gdy okrzyk nie liczy Zaliczeń (0 w polu wymaganych sukcesów), liczbę wpisuje się w czacie przy przycisku „Nałóż”. Bez zaznaczenia działa raz.",
         "zaklecie": "Zaznaczone: liczy się tyle razy, ile Wzmocnień wybrano przy rzucie. Bez Wzmocnień tej części nie ma. Bez zaznaczenia działa raz.",

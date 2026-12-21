@@ -293,3 +293,34 @@ test("premia zależna od liczby wraca z Foundry bez zmian; złe pola dają błą
   assert.throws(() => plik({ pula: "atak", zaKazde: "metry", coIle: 0 }), /„coIle” musi być liczbą całkowitą od 1/);
   assert.throws(() => plik({ pula: "atak", zaKazde: "metry", naPoziom: "sila" }), /nie działają razem/);
 });
+
+test("stan po trafieniu wraca z Foundry bez zmian; złe pola dają błąd po polsku", t => {
+  const dir = katalog(t);
+  const stan = e => efekt({ rodzaj: "stan", wartosc: 1, prog: 0, rodzajBroni: "", coIlePrzebic: 0, ...e });
+  const efekty = [
+    stan({ cel: "powalenie", prog: 5, typ: "fizyczne" }),
+    stan({ cel: "unieruchomienie", coIlePrzebic: 2, zawsze: false }),
+    stan({ cel: "krwawienie", rodzajBroni: "sieczna", atak: "okazyjny", wartosc: 2 })
+  ];
+  const atut = { name: "Rębacz", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 40, efekty, czasowy: czasowy() } };
+  const r = importuj(eksport(atut), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  const tresc = fs.readFileSync(path.join(dir, "atuty/rebacz.md"), "utf8");
+  assert.match(tresc, /- stan: powalenie\n\s+typ: fizyczne\n\s+prog: 5/);
+  assert.doesNotMatch(tresc, /coIlePrzebic: 0|prog: 0|wartosc: 1/);
+  const d = czytaj(dir, "atuty/rebacz.md").system.efekty;
+  assert.deepEqual(d.map(e => [e.cel, e.wartosc, e.prog ?? 0, e.typ, e.rodzajBroni ?? "", e.coIlePrzebic ?? 0, e.atak, e.zawsze]), [
+    ["powalenie", 1, 5, "fizyczne", "", 0, "", true],
+    ["unieruchomienie", 1, 0, "", "", 2, "", false],
+    ["krwawienie", 2, 0, "", "sieczna", 0, "okazyjny", true]
+  ]);
+
+  const plik = e => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e] }, opis: "" });
+  assert.throws(() => plik({ stan: "smok" }), /nieznany cel/);
+  assert.throws(() => plik({ stan: "powalenie", wartosc: 2 }), /najwyżej 1 poziom/);
+  assert.throws(() => plik({ stan: "krwawienie", prog: -1 }), /„prog” musi być liczbą całkowitą od 0/);
+  assert.throws(() => plik({ stan: "krwawienie", rodzajBroni: "miecz" }), /rodzajBroni/);
+  assert.throws(() => plik({ pula: "atak", prog: 3 }), /„prog” działa tylko przy „stan”/);
+  assert.throws(() => plik({ pula: "atak", atak: "wrecz" }), /„atak” działa tylko przy „bron” i „stan”/);
+  assert.throws(() => plik({ pula: "atak", typ: "fizyczne" }), /„typ” działa tylko przy „obrazenia” i „stan”/);
+});

@@ -60,13 +60,20 @@ function efektDoPliku(e) {
   const { rodzaj } = e;
   const w = { [rodzaj]: rodzaj === "reakcja" ? e.nazwa : e.cel };
   if (!Object.hasOwn(EFEKTY_ATUTOW, rodzaj ?? "")) throw new Error(`nieznany rodzaj efektu „${rodzaj}”`);
-  if (!BEZ_LICZBY.includes(rodzaj)) w.wartosc = e.wartosc;
+  if (rodzaj === "stan") { if (e.wartosc > 1) w.wartosc = e.wartosc; }
+  else if (!BEZ_LICZBY.includes(rodzaj)) w.wartosc = e.wartosc;
   if (rodzaj === "darmowe" && e.nazwa) w.nazwa = e.nazwa;
   if (["statystyka", "pula"].includes(rodzaj) && e.naPoziom) w.naPoziom = e.naPoziom;
   if (rodzaj === "obrazenia") w.typ = e.typ;
   if (rodzaj === "zamiana") w.atrybut = e.atrybut;
-  if (rodzaj === "bron" && e.atak) w.atak = e.atak;
-  if (["pula", "obrazenia", "bron", "zamiana"].includes(rodzaj) && e.zawsze === false) w.zawsze = false;
+  if (["bron", "stan"].includes(rodzaj) && e.atak) w.atak = e.atak;
+  if (rodzaj === "stan") {
+    if (e.typ) w.typ = e.typ;
+    if (e.prog > 0) w.prog = e.prog;
+    if (e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
+    if (e.coIlePrzebic > 0) w.coIlePrzebic = e.coIlePrzebic;
+  }
+  if (["pula", "obrazenia", "bron", "zamiana", "stan"].includes(rodzaj) && e.zawsze === false) w.zawsze = false;
   if (e.opis) w.opis = e.opis;
   if (e.zaKazde && ["pula", "bron"].includes(rodzaj)) {
     w.zaKazde = e.zaKazde;

@@ -7,7 +7,7 @@ import { SYSTEM_ID, CZESCI_CIALA } from "../config.mjs";
 import { ocenTest, odmianaSukcesow } from "../rules/wynik.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
-import { policzObrazenia, stanyZBroni } from "../rules/obrazenia.mjs";
+import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany } from "../rules/obrazenia.mjs";
 import { cechyBroni } from "../rules/bron.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 
@@ -63,7 +63,9 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   });
   const obrazenia = [glowne];
   if (b.drugiTyp && b.drugieObrazenia > 0) obrazenia.push(policzObrazenia({ ...wspolne, nadwyzka: 0, typ: b.drugiTyp, bazowe: b.drugieObrazenia }));
-  const stany = stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu, { wszystkie: b.poziomStanu ?? 0, ...(e.poziomyStanow ?? {}) });
+  const stany = polaczStany(
+    stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu, { wszystkie: b.poziomStanu ?? 0, ...(e.poziomyStanow ?? {}) }),
+    stanyZAtutow(e.stanyAtutow, { zadane: glowne.wynik, typ: glowne.typDocelowy, przebicie: r.przebicie }));
   return { ...r, obrazenia, stany };
 }
 

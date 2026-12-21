@@ -642,3 +642,39 @@ test("premia zależna od liczby („zaKazde”): wiersz z liczbą wpisywaną w o
   assert.equal(wierszZaLiczbe(zwykly, efekt("pula", "atak")), zwykly);
   assert.equal(policzWiersz(zwykly, 5), zwykly);
 });
+
+import { wierszeStanowZAtutow } from "../module/rules/atuty.mjs";
+import { stanyZAtutow, polaczStany } from "../module/rules/obrazenia.mjs";
+
+test("stan po trafieniu z atutu: wiersz tylko przy pasującym ataku i broni, stan od progu, typu i przebić", () => {
+  const e = efektyAtutow([
+    atut("Specjalizacja w Broni: Sieczna", [efekt("stan", "krwawienie", { prog: 3, rodzajBroni: "sieczna" })]),
+    atut("Kolce", [efekt("stan", "krwawienie", { atak: "okazyjny" })]),
+    atut("Rębacz", [efekt("stan", "powalenie", { prog: 5, typ: "fizyczne" })]),
+    atut("Potężne Unieruchomienie", [efekt("stan", "unieruchomienie", { coIlePrzebic: 2, zawsze: false })])
+  ]);
+  const nazwy = a => wierszeStanowZAtutow(e, a).map(w => w.etykieta);
+  assert.deepEqual(nazwy({ wrecz: true, rodzaje: ["obuchowa"] }), ["Rębacz", "Potężne Unieruchomienie"]);
+  assert.deepEqual(nazwy({ wrecz: true, okazyjny: true, rodzaje: ["sieczna"] }),
+    ["Specjalizacja w Broni: Sieczna", "Kolce", "Rębacz", "Potężne Unieruchomienie"]);
+  const [spec, , rebacz, potezne] = wierszeStanowZAtutow(e, { wrecz: true, okazyjny: true, rodzaje: ["sieczna"] });
+  assert.equal(spec.wartosc, 0);
+  assert.equal(spec.aktywne, true);
+  assert.equal(potezne.aktywne, false);
+  assert.deepEqual(spec.stanAtutu, { id: "krwawienie", poziom: 1, prog: 3, typ: "", coIlePrzebic: 0 });
+
+  // Próg obrażeń, typ obrażeń i poziomy za przebicia (Unieruchomienie ma najwyżej 3 poziomy).
+  assert.deepEqual(stanyZAtutow([spec.stanAtutu], { zadane: 2, typ: "fizyczne" }), []);
+  assert.deepEqual(stanyZAtutow([spec.stanAtutu], { zadane: 3, typ: "fizyczne" }), [{ id: "krwawienie", poziom: 1 }]);
+  assert.deepEqual(stanyZAtutow([rebacz.stanAtutu], { zadane: 6, typ: "obuchowe" }), []);
+  assert.deepEqual(stanyZAtutow([rebacz.stanAtutu], { zadane: 6, typ: "fizyczne" }), [{ id: "powalenie", poziom: 1 }]);
+  assert.deepEqual(stanyZAtutow([potezne.stanAtutu], { zadane: 0, przebicie: 5 }), [{ id: "unieruchomienie", poziom: 3 }]);
+  assert.deepEqual(stanyZAtutow([potezne.stanAtutu], { zadane: 0, przebicie: 9 }), [{ id: "unieruchomienie", poziom: 3 }]);
+  assert.deepEqual(stanyZAtutow([potezne.stanAtutu], { przebicie: 1 }), [{ id: "unieruchomienie", poziom: 1 }]);
+  // Stan z broni i z atutu: jeden przycisk z wyższym poziomem.
+  assert.deepEqual(polaczStany([{ id: "krwawienie", poziom: 2 }], [{ id: "krwawienie", poziom: 1 }, { id: "powalenie", poziom: 1 }]),
+    [{ id: "krwawienie", poziom: 2 }, { id: "powalenie", poziom: 1 }]);
+  // Atak Okazyjny jako warunek.
+  assert.equal(pasujeDoAtaku("okazyjny", { wrecz: true }), false);
+  assert.equal(pasujeDoAtaku("okazyjny", { okazyjny: true }), true);
+});

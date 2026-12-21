@@ -7,7 +7,7 @@ import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
-import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, puleAtrybutow } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, wierszeStanowZAtutow, puleAtrybutow } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -51,6 +51,14 @@ function daneBroni(item, aktor) {
 /** Opis wiersza okna ataku, który zmienia działanie broni (przebicie, poziomy stanu, nadwyżka). */
 function opisDzialania(w) {
   const f = (k, d) => game.i18n.format(k, d);
+  if (w.stanAtutu) {
+    const s = w.stanAtutu, stan = game.i18n.localize(`EL.Stan.${s.id}.nazwa`);
+    const czesci = [s.poziom > 1 ? `${stan} ${s.poziom}` : stan];
+    if (s.prog) czesci.push(f("EL.Walka.opisStanuProg", { ile: s.prog }));
+    if (s.typ) czesci.push(f("EL.Walka.opisStanuTyp", { typ: game.i18n.localize(`EL.Obrazenia.${s.typ}`) }));
+    if (s.coIlePrzebic) czesci.push(f("EL.Walka.opisStanuPrzebicia", { ile: s.coIlePrzebic }));
+    return czesci.join(", ");
+  }
   if (w.premiaPenetracji) return f("EL.Walka.opisPrzebicia", { ile: w.premiaPenetracji });
   if (w.nadwyzka) return f("EL.Walka.opisNadwyzki", { ile: w.nadwyzka });
   if (w.premiaObrazen) return f("EL.Walka.opisObrazen", { ile: w.premiaObrazen });
@@ -59,7 +67,7 @@ function opisDzialania(w) {
 }
 
 /** Wiersze puli ataku: atrybut + umiejętność + modyfikatory z karty + sytuacyjne (do zaznaczenia). */
-function wierszeAtaku(aktor, item, bron, cele = []) {
+function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false } = {}) {
   const s = aktor.system;
   const mody = s.modDomyslne; // stałe kary i premie z zakładki „Ustawienia”
   const zeZnakiem = n => n < 0 ? `−${-n}` : n > 0 ? `+${n}` : "0";
@@ -145,8 +153,11 @@ function wierszeAtaku(aktor, item, bron, cele = []) {
   w.push(...wierszePuliZAtutow(atuty, ["atak", atrybut, um].filter(Boolean), pule));
   if (um) w.push(...wierszeZamianyAtrybutu(atuty, { umiejetnosc: um, atrybut, pule }));
   const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
-  w.push(...zmianyObrazen(atuty, { bezBroni, wrecz }).map(x => ({ ...x, opis: `→ ${L(`EL.Obrazenia.${x.typ}`)}` })));
-  w.push(...wierszeBroniZAtutow(atuty, { bezBroni, wrecz }).map(x => ({ ...x, opis: opisDzialania(x) })));
+  const atak = { bezBroni, wrecz, okazyjny };
+  w.push(...zmianyObrazen(atuty, atak).map(x => ({ ...x, opis: `→ ${L(`EL.Obrazenia.${x.typ}`)}` })));
+  w.push(...wierszeBroniZAtutow(atuty, atak).map(x => ({ ...x, opis: opisDzialania(x) })));
+  // Stany po trafieniu z atutów: tylko przy pasującym ataku i rodzaju broni.
+  w.push(...wierszeStanowZAtutow(atuty, { ...atak, rodzaje: r }).map(x => ({ ...x, opis: opisDzialania(x) })));
   return w;
 }
 
@@ -179,10 +190,11 @@ function zaznaczoneCele(aktor) {
  * @param {Item|null} item
  * @param {object} [o]
  * @param {"akcja"|"reakcja"|"darmowa"} [o.koszt]  co zużywa atak (Atak Okazyjny: reakcja)
+ * @param {boolean} [o.okazyjny]  to Atak Okazyjny (atuty z warunkiem „okazyjny”); domyślnie, gdy kosztuje Reakcję
  * @param {{nazwa: string, opis: string, nakladanie?: object}|null} [o.zdolnosc]  zdolność z listy akcji (tytuł, opis
  *   i efekt nakładany na trafiony cel)
  */
-export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcja", zdolnosc = null } = {}) {
+export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcja", zdolnosc = null, okazyjny = koszt === "reakcja" } = {}) {
   const bron = daneBroni(item, aktor);
   const cele = zaznaczoneCele(aktor);
   // Oślepiony atakuje tylko sąsiednie cele (śledzi, nie blokuje: samo ostrzeżenie).
@@ -190,12 +202,12 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
     ui.notifications.warn(game.i18n.localize("EL.Uwaga.oslepionyNiesasiedni"));
   }
   const miejsce = await new Roll("1d6").evaluate();
-  const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "", premiaPenetracji: 0, nadwyzka: 0, poziomyStanow: {} };
+  const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "", premiaPenetracji: 0, nadwyzka: 0, poziomyStanow: {}, stanyAtutow: [] };
 
   const wynik = await przeprowadzTest(aktor, {
     tytul: `${zdolnosc?.nazwa ?? game.i18n.localize(koszt === "reakcja" ? "EL.Atak.okazyjny" : "EL.Atak.tytul")}: ${bron.nazwa}`,
     podtytul: cele.length ? cele.map(c => c.nazwa).join(", ") : game.i18n.localize("EL.Karta.brakCelu"),
-    wiersze: wierszeAtaku(aktor, item, bron, cele),
+    wiersze: wierszeAtaku(aktor, item, bron, cele, { okazyjny }),
     szybki, rodzaj: "atak", trudnosc: false,
     uwaga: cele.length ? "" : game.i18n.localize("EL.Atak.bezCeluUwaga"),
     przedRzutem: wybor => {
@@ -206,6 +218,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
         efekty.premiaBroni += w.premiaBroni ?? 0;
         efekty.premiaPenetracji += w.premiaPenetracji ?? 0;
         efekty.nadwyzka += w.nadwyzka ?? 0;
+        if (w.stanAtutu) efekty.stanyAtutow.push(w.stanAtutu);
         for (const [stan, ile] of Object.entries(w.poziomStanu ?? {})) {
           efekty.poziomyStanow[stan] = Math.max(efekty.poziomyStanow[stan] ?? 0, ile);
         }

@@ -130,15 +130,32 @@ export function reakcjeAtutow(efekty) {
 /**
  * Czy efekt z polem `atak` (config.WARUNKI_ATAKU) pasuje do ataku. Pusty `atak` pasuje do każdego.
  * Atak bez broni liczy się też jako wręcz.
- * @param {string} warunek  „”, „bezBroni”, „wrecz” albo „dystans”
- * @param {{bezBroni?:boolean, wrecz?:boolean}} atak
+ * @param {string} warunek  „”, „bezBroni”, „wrecz”, „dystans” albo „okazyjny” (Atak Okazyjny)
+ * @param {{bezBroni?:boolean, wrecz?:boolean, okazyjny?:boolean}} atak
  */
-export function pasujeDoAtaku(warunek, { bezBroni = false, wrecz = false } = {}) {
+export function pasujeDoAtaku(warunek, { bezBroni = false, wrecz = false, okazyjny = false } = {}) {
   if (!warunek) return true;
+  if (warunek === "okazyjny") return okazyjny;
   if (warunek === "bezBroni") return bezBroni;
   if (warunek === "wrecz") return wrecz || bezBroni;
   if (warunek === "dystans") return !wrecz && !bezBroni;
   return false;
+}
+
+/**
+ * Stany po trafieniu z atutów (efekt `stan`) jako wiersze okna ataku (0 kości) z polem `stanAtutu`; karta ataku liczy
+ * je po trafieniu (rules/obrazenia.mjs → stanyZAtutow). Wiersz jest tylko przy pasującym ataku (`atak`) i broni
+ * (`rodzajBroni`), żeby nie zaśmiecać innych okien. `zawsze: false` = do zaznaczenia.
+ * @param {object[]} efekty
+ * @param {{bezBroni?:boolean, wrecz?:boolean, okazyjny?:boolean, rodzaje?:string[]}} [atak]  rodzaj ataku i rodzaje broni
+ */
+export function wierszeStanowZAtutow(efekty, atak = {}) {
+  return efekty.filter(e => e.rodzaj === "stan" && e.cel)
+    .filter(e => pasujeDoAtaku(e.atak, atak) && (!e.rodzajBroni || (atak.rodzaje ?? []).includes(e.rodzajBroni)))
+    .map(e => ({
+      etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true,
+      stanAtutu: { id: e.cel, poziom: Math.max(1, n(e.wartosc)), prog: n(e.prog), typ: e.typ ?? "", coIlePrzebic: n(e.coIlePrzebic) }
+    }));
 }
 
 /**

@@ -336,14 +336,20 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `zamiana` | umiejętność, np. `walkaWrecz` | test tej umiejętności innym atrybutem | `atrybut` (wymagany), `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
 | `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji; `inne` tylko pisze w czacie | `nazwa`, `opis` |
+| `stan` | stan z karty postaci, np. `krwawienie`, `oszolomienie`, `powalenie`, `unieruchomienie`, `odsloniecie` | po trafieniu karta ataku pokazuje przycisk „Nałóż: stan” (gracz albo MG klika, system nie nakłada sam) | `wartosc` (poziom), `prog`, `typ`, `atak`, `rodzajBroni`, `coIlePrzebic`, `zawsze` |
 
 - `wartosc`: liczba (domyślnie 1). Może być ujemna, np. kara za cechę negatywną.
 - `zawsze: false`: efekt nie działa sam, tylko pojawia się w oknie rzutu do zaznaczenia (dla warunków typu „gdy
   walczysz dwiema broniami”). Bez tego pola efekt działa zawsze.
 - `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy). Działa przy `statystyka`
   i `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”).
-- `atak` (tylko przy `bron`): efekt działa tylko przy takim ataku: `bezBroni`, `wrecz` (także bez broni) albo
-  `dystans`. Bez tego pola działa przy każdym ataku.
+- `atak` (przy `bron` i `stan`): efekt działa tylko przy takim ataku: `bezBroni`, `wrecz` (także bez broni),
+  `dystans` albo `okazyjny` (Atak Okazyjny). Bez tego pola działa przy każdym ataku.
+- Pola stanu po trafieniu (tylko przy `stan`): `prog` to najmniej obrażeń, które trafienie musi zadać (bez pola:
+  wystarczy trafienie); `typ` każe liczyć tylko obrażenia tego typu (np. `fizyczne`); `rodzajBroni` (np. `sieczna`)
+  pokazuje efekt tylko przy takiej broni; `coIlePrzebic: 2` daje 1 poziom więcej za każde 2 przebicia. Pozycja
+  pojawia się w oknie ataku tylko przy pasującym ataku i broni. Przy `zawsze: false` gracz zaznacza ją, gdy warunek
+  z opisu jest spełniony. Gdy broń i atut dają ten sam stan, karta pokazuje jeden przycisk z wyższym poziomem.
 - `atrybut` (tylko przy `zamiana`): atrybut, którym od teraz testujesz umiejętność, np. `zrecznosc`. W oknie rzutu
   pojawia się pozycja z różnicą między nowym a starym atrybutem.
 - `odPoziomu` (tylko w archetypie i typie): do zdolności z którego poziomu należy efekt.
@@ -417,6 +423,20 @@ efekty:
   - pula: atak                   # Szkoła Dzika: +1 kość za każde 2 metry Szarży, liczbę wpisuje gracz w oknie
     zaKazde: metry Szarży
     coIle: 2
+```
+
+```yaml
+efekty:
+  - stan: powalenie              # Rębacz: trafienie za co najmniej 5 Obrażeń Fizycznych Powala
+    prog: 5
+    typ: fizyczne
+```
+
+```yaml
+efekty:
+  - stan: krwawienie             # Specjalizacja w Broni: Sieczna: od 3 obrażeń bronią sieczną
+    prog: 3
+    rodzajBroni: sieczna
 ```
 
 ```yaml

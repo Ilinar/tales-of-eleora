@@ -34,6 +34,15 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    zwykłej premii Zasłony (+1 albo premia Tarczy), czy obok niej? Przyjęte: zamiast, czyli +1 kość Obrony za każdą Szablę.
 12. **Dzika Ucieczka** (premia do Obrony za każde 2 przebyte metry): jak długo działa? Przyjęte: do początku twojej
    następnej tury; gracz wpisuje metry w oknie obrony.
+13. **Czekota: Wyostrzony Czek** (Krwawienie od 4 obrażeń, od 3 ze Specjalizacją w broni Siecznej): czy Czekota bez
+   tego atutu jest bronią Sieczną? W kompendium jest Sieczna, więc już zadaje Krwawienie od 4 obrażeń i atut nic nie
+   dodaje. Jeśli nie powinna być Sieczna, trzeba poprawić broń, a atut nada jej Krwawienie.
+14. **Specjalizacja w Broni: Obuchowa** („wywołuje Ogłuszenie”): czy Ogłuszenie to Oszołomienie, które nakłada broń
+   Obuchowa? Przyjęte: tak, karta ataku proponuje Oszołomienie.
+15. **Unieruchomienie z atutów** (Owinięcie, Przyszpilenie, Potężne Unieruchomienie): reakcja broni mówi „Siłą
+   Unieruchomienia są twoje Przebicia”, a stan ma do 3 poziomów. Czy Siła i poziom to dwie różne rzeczy (Siła to
+   Trudność Wyzwolenia, poziom to kary)? Przyjęte: przycisk nakłada 1 poziom (Potężne Unieruchomienie: 1 więcej za
+   każde 2 przebicia, najwyżej 3), a Siłę gracz odczytuje z przebić na karcie ataku.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,
