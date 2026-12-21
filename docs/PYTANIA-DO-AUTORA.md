@@ -121,6 +121,10 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
 49. **Tysiąc Cięć**: czy licznik trafień przeciwnika trwa do końca walki? Przyjęte: tak. Czy „podstawowe obrażenia
    spadają do 0” dotyczy tylko obrażeń broni, a premie (Potężny Atak, flanka) zostają? Przyjęte: tak.
 50. **Czekota: Wymach**: Foundry nie liczy zasięgu broni, więc +1 m gracz uwzględnia sam. Czy to wystarczy?
+51. **Koszt rozwoju z atutu (Delikatny, Stary i podobne) a poziomy kupione wcześniej**: karta liczy wydane PD od nowa
+   z obecnych atutów, więc dopłata obejmuje też poziomy kupione, zanim postać dostała atut, a po wyłączeniu albo
+   usunięciu atutu wydane PD maleją. Czy dopłata ma dotyczyć tylko poziomów kupionych z atutem? Przyjęte: liczone
+   od nowa z obecnych atutów, bo tak jest prościej i atuty kosztu rozwoju zwykle ma się od stworzenia postaci.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

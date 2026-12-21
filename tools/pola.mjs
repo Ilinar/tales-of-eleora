@@ -10,7 +10,7 @@ import { TURY_KRWAWIENIA } from "../module/rules/krwawienie.mjs";
 import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
   SKRYPTY_ATUTOW
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
@@ -34,7 +34,7 @@ export const POLA = {
   pancerz: { kategoria: { ...wybor(KATEGORIE_PANCERZA), pusty: true }, obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" } },
-  cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, efekty: { typ: "efekty" }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" } },
+  cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" } },
   archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
   typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
   plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" }, efekty: { typ: "efekty", plemie: true },
@@ -165,7 +165,8 @@ function sprawdzPole(klucz, def, wartosc) {
  * @param {{poziomy?: boolean, plemie?: boolean, nakladany?: boolean}} [def]  poziomy: archetyp albo typ (wolno „odPoziomu”);
  *   poziomy albo plemie: bez „reakcja” (reakcję opisuje się ramką w treści, trafia sama na listę akcji);
  *   plemie: bez „darmowe” (lista akcji nie czyta efektów plemienia);
- *   nakladany: efekt nakładany na cel (wolno „rosnie”)
+ *   nakladany: efekt nakładany na cel (wolno „rosnie”);
+ *   cecha: atut (stała premia może mieć „zawsze: false”, bo włącza ją przełącznik sytuacji na karcie)
  */
 const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
   "prog", "rodzajBroni", "coIlePrzebic", "mnoznik", "odPoziomu", "rosnie",
@@ -308,6 +309,7 @@ function sprawdzEfekty(lista, def = {}) {
     } else if (e.atrybut !== undefined) throw new Error(`${gdzie}: „atrybut” działa tylko przy „zamiana”`);
     if (e.atak !== undefined) {
       if (!["bron", "stan", "pula"].includes(rodzaj)) throw new Error(`${gdzie}: „atak” działa tylko przy „bron”, „stan” i „pula”`);
+      if (!maWarunekAtaku(wynik)) throw new Error(`${gdzie}: „atak” nie działa przy kościach do obrony („pula: ${wynik.cel}”): okno obrony nie wie, jaki to atak`);
       wynik.atak = sprawdzPole(`${gdzie}: atak`, { typ: "wybor", opcje: WARUNKI_ATAKU }, e.atak);
     }
     if (e.zaKazde !== undefined || e.coIle !== undefined) {
@@ -322,6 +324,11 @@ function sprawdzEfekty(lista, def = {}) {
         if (!Number.isInteger(e.coIle) || e.coIle < 1) throw new Error(`${gdzie}: „coIle” musi być liczbą całkowitą od 1 (jest: ${JSON.stringify(e.coIle)})`);
         wynik.coIle = e.coIle;
       }
+    }
+    if (wynik.zawsze === false && !maZawsze(wynik, def)) {
+      throw new Error(RODZAJE_STALE.includes(rodzaj) && !def.cecha
+        ? `${gdzie}: „zawsze: false” przy „${rodzaj}” działa tylko w atucie (przełącznik sytuacji na karcie postaci); tu usuń „zawsze”`
+        : `${gdzie}: „${rodzaj}: ${wynik.cel}” działa zawsze, usuń „zawsze”`);
     }
     if (e.odPoziomu !== undefined) {
       if (!def.poziomy) throw new Error(`${gdzie}: „odPoziomu” działa tylko w archetypie i typie (atut i plemię nie mają poziomów)`);

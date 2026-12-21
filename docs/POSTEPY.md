@@ -302,6 +302,27 @@ i Pewne Parowanie Wojownika. Pozostałe sprawdźcie przy stole.
   po ponownym przeciągnięciu archetypu albo plemienia z kompendium. Kto wpisał je wcześniej ręcznie w bonusach, niech je
   usunie, żeby nie liczyły się dwa razy.
 
+### Atuty z nowymi mechanizmami (jeszcze niesprawdzone w Foundry)
+Ponad sto atutów działa już w Foundry, a nie tylko jako opis. Co działa w danym atucie, mówi zdanie „W Foundry: …”
+na końcu jego opisu. Najważniejsze zmiany:
+- **Darmowe działania**: lista akcji na zakładce Bitwa ma grupę „Darmowe” (np. darmowy atak albo Celowanie z atutu),
+  która nie zużywa Akcji ani Reakcji.
+- **Nowe pozycje w oknie rzutu**: premia „za każde…” z polem na liczbę (np. Kontra: za każde Przebicie w Parowaniu), premia równa atrybutowi,
+  inna umiejętność albo inny atrybut zamiast zwykłego (także w Uniku i Parowaniu), łatwiejszy test, kara dla
+  przeciwnika w teście spornym z Hartem.
+- **Stan po trafieniu z atutu**: karta ataku w czacie pokazuje przycisk „Nałóż: …” (np. Krwawienie).
+- **Celowanie**: Celność pozwala na 4 poziomy, atuty dają kości przy ataku na Oznaczony cel albo obrażenia za zużyte
+  Celowanie.
+- **Pole sytuacji na karcie postaci**: przy niektórych atutach (np. Niewrażliwy Szał: „w Szale”) jest pole do
+  zaznaczenia. Zaznaczone włącza premię atutu.
+- **Kości Heroizmu na sesję** (Szczęściarz): osobny licznik na zakładce Bitwa i przycisk „Nowa sesja”.
+- **Koszt rozwoju** (Delikatny, Stary): karta liczy wydane PD z dopłatą z atutu.
+- **Pole „Skrypt” w oknie atutu**: lista gotowych działań dla atutów, których nie da się opisać efektami
+  (Specjalizacja w Broni: Krótka, Wybicie, Rozpruwanie, Tysiąc Cięć).
+- **Pamięć walki**: w walce prowadzonej w trackerze Foundry system pamięta pierwsze trafienie (Rzemiosło: Garbarz,
+  Płatnerz, Miecznik), pierwszy poziom Krwawienia albo Podpalenia (Zaszczytne Blizny) i trafienia w tej samej turze
+  (Rozpruwanie, Tysiąc Cięć). Trafienie liczy się po kliknięciu „Zadaj obrażenia”. Z końcem walki pamięć znika.
+
 ### Efekty czasowe (zaklęcia, zdolności, mikstury)
 - Zaklęcie, okrzyk, receptura, atut, zdolność i broń mają w arkuszu część **„Efekt nakładany na cel”**: nazwa, ile tur trwa,
   efekty (np. Obrona −4) i stany. Gdy siła efektu zależy od atrybutu, liczy się atrybut rzucającego.
@@ -698,6 +719,21 @@ Przycisk „Kreator postaci” jest na zakładkach Postać i Doświadczenie. Okn
 atuty, atrybuty i umiejętności oraz ekwipunek. Z boku cały czas widać, skąd postać ma PD, na co je wydała i ile zostało. Cechy
 i Zdolności mają osobne sumy i limity, a do tego jeden wspólny. Wybory od razu trafiają na kartę, więc okno można
 zamknąć i wrócić do niego później.
+
+### Atuty z nowymi mechanizmami (tego automat jeszcze nie sprawdzał)
+
+- [ ] Zakładka Bitwa: Kontra ma Atak Okazyjny w grupie „Darmowe”; klik nie zmniejsza Akcji ani Reakcji. Okno tego
+      ataku ma pozycję „Przebicie w teście Parowania” z polem na liczbę, a liczba zmienia kości.
+- [ ] Niewrażliwy Szał na karcie postaci: zaznaczenie „w Szale” podnosi Pancerz i Odporność, odznaczenie je zabiera.
+- [ ] Szczęściarz: zakładka Bitwa pokazuje kość na sesję i „Nową sesję”; wydanie Kości Heroizmu zabiera najpierw ją.
+      Po usunięciu Szczęściarza kość na sesję znika i się jej nie wydaje.
+- [ ] Okno atutu: pole „Skrypt” ma listę do wyboru. Wybicie: po udanym Parowaniu czat pokazuje „Nałóż” dla
+      atakującego. Specjalizacja w Broni: Krótka: atak bronią inną niż Krótka na postać z Krótką ma 1 kość mniej.
+- [ ] Pamięć walki (walka w trackerze): Rzemiosło: Miecznik z zaznaczonym „przygotowaną bronią” ma w oknie ataku
+      „Pierwsze trafienie w walce”, po zadaniu obrażeń pozycja znika, w nowej walce wraca. Zaszczytne Blizny: Krwawa
+      Dziura: pierwsze Krwawienie w walce przepada z wpisem w czacie. Rozpruwanie: drugie „Zadaj obrażenia” temu samemu
+      przeciwnikowi w jednej turze nakłada mu Krwawienie. Tysiąc Cięć: okno ataku ma Intuicję i obrażenia broni 0,
+      a każdy następny Tysiąc Cięć w ten sam cel ma +1 obrażeń.
 
 ## Czego jeszcze nie ma
 

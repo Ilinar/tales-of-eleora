@@ -97,3 +97,8 @@ test("limit Celowania z atutów: Celność 4, Utrata Oka 2; Odsłonięcie liczy 
   assert.equal(znajdzWpis(l, B).poziom, 2);
   assert.equal(premiaAtaku(znajdzWpis(l, B)).oznaczenie, true);
 });
+
+test("celowanie: dodanie wpisu bez poziomów nie ucina Celowania ponad 3, gdy limit jest wyższy (Celność)", () => {
+  const lista = [{ token: "t", aktor: "a", nazwa: "A", img: "", poziom: 4, oznaczenie: false, precyzja: 0 }];
+  assert.equal(dodajCelowanie(lista, { token: "t", aktor: "a" }, { ile: 0, limit: 4 })[0].poziom, 4);
+});

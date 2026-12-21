@@ -6,7 +6,7 @@
  * Efekt: { rodzaj, cel, wartosc, naPoziom, typ, zawsze, nazwa, opis, atrybut, atak, zaKazde, coIle }
  * (rodzaje w config.EFEKTY_ATUTOW, sprawdzanie plików treści w tools/pola.mjs → sprawdzEfekty).
  */
-import { UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE } from "../config.mjs";
+import { UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, RODZAJE_STALE, CELE_OBRONY_PULI } from "../config.mjs";
 
 const n = v => Number(v) || 0;
 
@@ -22,8 +22,7 @@ export function efektyAtutow(cechy = []) {
       ...(c.system?.sytuacja && e.zawsze === false && maSytuacje(c) ? { zawsze: true } : {}) })));
 }
 
-/** Rodzaje efektów ze stałą premią na karcie: przy `zawsze: false` działają tylko przy włączonej sytuacji atutu. */
-export const RODZAJE_STALE = ["statystyka", "ochrona", "limit", "pierwszeTrafienie"];
+export { RODZAJE_STALE };
 
 /**
  * Czy karta postaci pokazuje przy atucie przełącznik sytuacji: atut ma nazwaną sytuację (`warunek`) albo stałą premię
@@ -87,7 +86,8 @@ export function policzWiersz(w, ile) {
  */
 export function wierszePuliZAtutow(efekty, cele, pule = {}, atak = null) {
   return efekty.filter(e => e.rodzaj === "pula" && cele.includes(e.cel))
-    .filter(e => !e.atak || (atak && pasujeDoAtaku(e.atak, atak) && !(e.atak === "celowanie" && n(e.prog) > n(atak.celowanie))))
+    // Obrona nie zna ataku: warunek `atak` przy kościach do obrony się pomija (okno atutu go tam nie pokazuje).
+    .filter(e => !e.atak || CELE_OBRONY_PULI.includes(e.cel) || (atak && pasujeDoAtaku(e.atak, atak) && !(e.atak === "celowanie" && n(e.prog) > n(atak.celowanie))))
     .filter(e => !e.rodzajBroni || (atak?.rodzaje ?? []).includes(e.rodzajBroni))
     .map(e => wierszZaLiczbe({ etykieta: e.zrodlo, wartosc: n(e.wartosc) * (e.naPoziom ? n(pule[e.naPoziom]) : 1), aktywne: e.zawsze !== false, atut: true }, e))
     .filter(w => w.wartosc || w.liczba);

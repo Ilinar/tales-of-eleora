@@ -490,3 +490,27 @@ test("pamięć walki: pierwszy stan i pierwsze trafienie wracają z Foundry; w e
     /nie działa w efekcie nakładanym/);
   assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [{ pierwszyStan: "zatrucie" }] }, opis: "" }), /zatrucie/);
 });
+
+test("import: „zawsze: false” tylko tam, gdzie działa; „za każde” bez „× poziom”; poziom stanu do maksimum", t => {
+  const dir = katalog(t);
+  const atut = { name: "Atut Próbny", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 10, efekty: [
+    efekt({ rodzaj: "statystyka", cel: "pancerz", zawsze: false }),
+    efekt({ rodzaj: "zamiana", cel: "szermiercza", atrybut: "intuicja", zawsze: false }),
+    efekt({ rodzaj: "pula", cel: "atak", naPoziom: "sila", zaKazde: "metry Szarży" }),
+    efekt({ rodzaj: "stan", cel: "krwawienie", wartosc: 5 })] } };
+  const przedmiot = { name: "Maść Próbna", type: "przedmiot", system: { opis: "", efekty: [efekt({ rodzaj: "statystyka", cel: "pancerz", zawsze: false })] } };
+  assert.deepEqual(importuj(eksport(atut, przedmiot), { tresc: dir }).bledy, []);
+  const a = czytaj(dir, "atuty/atut-probny.md").system.efekty;
+  assert.deepEqual(a.map(e => [e.rodzaj, e.zawsze]), [["statystyka", false], ["zamiana", true], ["pula", true], ["stan", true]]);
+  assert.equal(a[2].naPoziom, "");
+  assert.equal(a[3].wartosc, 3);
+  const plik = fs.readdirSync(path.join(dir, "przedmioty"), { recursive: true }).find(f => String(f).endsWith(".md"));
+  assert.equal(czytaj(dir, path.join("przedmioty", String(plik))).system.efekty[0].zawsze, true);
+  assert.throws(() => dokument("przedmioty/x.md", { naglowek: { typ: "przedmiot", nazwa: "X", efekty: [{ statystyka: "pancerz", zawsze: false }] }, opis: "" }),
+    /tylko w atucie/);
+});
+
+test("„atak” przy kościach do obrony to błąd", () => {
+  assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [{ pula: "obrona", atak: "dystans" }] }, opis: "" }),
+    /kościach do obrony/);
+});

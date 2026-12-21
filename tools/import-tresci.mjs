@@ -9,7 +9,7 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_BRONI } from "../module/config.mjs";
+import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku } from "../module/config.mjs";
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
 import { maCzasowy, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
@@ -56,24 +56,25 @@ function opisDoPliku(html, usuniete) {
 }
 
 /** Efekt z modelu danych → pozycja listy „efekty” w nagłówku. Tylko pola, które działają przy tym rodzaju. */
-function efektDoPliku(e) {
+function efektDoPliku(e, { cecha = false } = {}) {
   const { rodzaj } = e;
   const w = { [rodzaj]: rodzaj === "reakcja" ? e.nazwa : e.cel };
   if (!Object.hasOwn(EFEKTY_ATUTOW, rodzaj ?? "")) throw new Error(`nieznany rodzaj efektu „${rodzaj}”`);
-  if (rodzaj === "stan") { if (e.wartosc > 1) w.wartosc = e.wartosc; }
+  // Poziom stanu najwyżej do maksimum stanu (starsze okno pozwalało wpisać więcej).
+  if (rodzaj === "stan") { const p = Math.min(e.wartosc, STANY[e.cel]?.max ?? e.wartosc); if (p > 1) w.wartosc = p; }
   else if (rodzaj === "kosztRozwoju" && e.mnoznik > 0) {
     if (e.wartosc) w.wartosc = e.wartosc;
     w.mnoznik = e.mnoznik;
   }
   else if (!BEZ_LICZBY.includes(rodzaj) && !(rodzaj === "celowanie" && e.cel === "precyzja")) w.wartosc = e.wartosc;
   if (rodzaj === "darmowe" && e.nazwa) w.nazwa = e.nazwa;
-  if ((["statystyka", "pula"].includes(rodzaj) || (rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel))) && e.naPoziom) w.naPoziom = e.naPoziom;
+  if ((["statystyka", "pula"].includes(rodzaj) || (rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel))) && e.naPoziom && !(e.zaKazde && maZaKazde(e))) w.naPoziom = e.naPoziom;
   if (rodzaj === "obrazenia") w.typ = e.typ;
   if (rodzaj === "zamiana") {
     if (e.atrybut || !e.umiejetnosc) w.atrybut = e.atrybut;
     else w.umiejetnosc = e.umiejetnosc;
   }
-  if (["bron", "stan", "pula"].includes(rodzaj) && e.atak) w.atak = e.atak;
+  if (maWarunekAtaku(e) && e.atak) w.atak = e.atak;
   if (rodzaj === "pula") {
     if (e.atak === "celowanie" && e.prog > 0) w.prog = e.prog;
     if (e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
@@ -90,7 +91,8 @@ function efektDoPliku(e) {
     if (e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
     if (e.nazwaBroni) w.nazwaBroni = e.nazwaBroni;
   }
-  if ((["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci", "statystyka", "ochrona", "limit", "trudnosc", "pierwszeTrafienie"].includes(rodzaj) || (rodzaj === "celowanie" && e.cel !== "precyzja")) && e.zawsze === false) w.zawsze = false;
+  // „zawsze: false” tylko tam, gdzie działa (stała premia: tylko w atucie); inaczej budowanie by go odrzuciło.
+  if (e.zawsze === false && maZawsze(e, { cecha })) w.zawsze = false;
   if (e.opis) w.opis = e.opis;
   if (e.zaKazde && ["pula", "bron"].includes(rodzaj)) {
     w.zaKazde = e.zaKazde;
@@ -108,7 +110,7 @@ function czasowyDoPliku(c, domyslny = "turaCelu") {
   w.tury = c.tury;
   if ((c.koniec ?? domyslny) !== domyslny) w.koniec = c.koniec;
   if ((c.coIle ?? 1) !== 1) w.coIle = c.coIle;
-  if (c.efekty?.length) w.efekty = c.efekty.map(efektDoPliku);
+  if (c.efekty?.length) w.efekty = c.efekty.map(e => efektDoPliku(e));
   if (c.stany?.length) w.stany = c.stany.map(s => ({ stan: s.stan, poziom: s.poziom, ...(s.stan === "krwawienie" && { tury: s.tury }), ...(s.rosnie && { rosnie: true }) }));
   return w;
 }
@@ -140,7 +142,7 @@ function naglowekZPol(typ, s) {
     if (def.typ === "efekty") {
       v = def.poziomy
         ? lista(s.poziomy).flatMap((p, i) => lista(p.efekty).map(e => ({ ...efektDoPliku(e), odPoziomu: i + 1 })))
-        : lista(v).map(efektDoPliku);
+        : lista(v).map(e => efektDoPliku(e, { cecha: !!def.cecha }));
     } else if (def.typ === "czasowy") v = czasowyDoPliku(v, def.koniec);
     else if (def.typ === "poczatek") v = poczatekDoPliku(v);
     else if (def.typ === "umiejetnosci") {

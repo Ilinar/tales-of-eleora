@@ -156,24 +156,13 @@ Każde zadanie to: rodzaj albo cel w `config.mjs`, sprawdzanie, czysta funkcja z
 
 1. **Pechowiec** („o jedną kostkę Heroizmu mniej”): na rozgrzewkę, sam YAML. Cel `statystyka: heroizm` już istnieje
    (`pochodne.mjs` liczy z niego limit Heroizmu). Zrób plik `content/atuty/pechowiec.md` z wartością −1.
-2. **Pierwsza Blizna** („Inicjatywa rośnie o 3”): nowy cel `statystyka: inicjatywa`. Rzut inicjatywy bierze formułę
-   z `module/rules/inicjatywa.mjs` (`FORMULY_INICJATYWY`, dziś z ręczną poprawką `@walka.inicjatywaBonus`).
-   Podpowiedź: w `pochodne.mjs` dopisz premię z atutów do `s.inicjatywa` i dodaj ją do obu formuł.
-3. **Celność** („do 4 znaczników Celowania na jednej postaci”): limit jest stałą `MAX_CELOWANIA` w
-   `module/rules/celowanie.mjs`. Podpowiedź: nowy cel (np. `limit: celowanie`), a funkcje `dodajCelowanie`
-   i `premiaAtaku` niech biorą limit jako parametr z domyślną wartością 3.
-4. **Delikatny, Fajtłapa i podobne** („rozwijanie Krzepy kosztuje o 5 punktów więcej za poziom”): koszt liczą
-   `kosztAtrybutu` i `kosztUmiejetnosci` w `module/rules/rozwoj.mjs`, a `kosztPostaci` składa je w wydane PD.
-   Dodaj rodzaj efektu `kosztRozwoju` z celem atrybutu (Delikatny: +5 za poziom Krzepy) i przekaż efekty do
-   `kosztPostaci`, z testem. Do tego czasu gracz wpisuje różnicę w ręcznych poprawkach.
-
-5. **Pancerny** (Wojownik, poziom 7: „Pancerze mają o jeden mniejszy Ciężar”): nowy cel, np.
+2. **Pancerny** (Wojownik, poziom 7: „Pancerze mają o jeden mniejszy Ciężar”): nowy cel, np.
    `statystyka: ciezarPancerza`. Podpowiedź: w `prepareDerivedData` (`module/data/actor.mjs`) odejmij premię od
    ciężaru każdego założonego pancerza osobno, nie mniej niż 0. Zwykły `statystyka: ciezar` odejmuje od całego
    wyposażenia, więc tu nie pasuje.
-6. **Zamiana atrybutu z innej grupy** (np. Charyzma → Siła): dziś `build-packs` jej nie przepuszcza, bo okno rzutu
+3. **Zamiana atrybutu z innej grupy** (np. Charyzma → Siła): dziś `build-packs` jej nie przepuszcza, bo okno rzutu
    dolicza tylko różnicę pul, a modyfikator grupy (fizyczny/psychiczny) i kary ze stanów zostają ze starego
    atrybutu. Podpowiedź: w `zamianyAtrybutu` dolicz też różnicę modyfikatorów grup, z testem.
 
-Zanim dodasz kod, zajrzyj do `docs/PLAN.md` (etap 7). Większych mechanizmów (stany przy trafieniu, zwierzęcy
-towarzysze, nowe zasoby) nie zaczynaj bez ustaleń.
+Zanim dodasz kod, zajrzyj do `docs/PLAN.md` (etap 7). Większych mechanizmów (zwierzęcy towarzysze, obszary na mapie,
+nowe zasoby) nie zaczynaj bez ustaleń.

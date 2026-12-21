@@ -111,6 +111,8 @@ export function policzPochodne(s, p = {}) {
   s.heroizm.max = pule.wola + za("heroizm");
   // Kości na sesję poza limitem z Woli (Szczęściarz): ile dostaje postać na początku sesji.
   s.heroizm.sesjiMax = Math.max(0, za("heroizmSesji"));
+  // Bez atutu (np. usunięty Szczęściarz) zapisane kości na sesję przepadają: karta ich nie pokazuje, więc nie wolno ich wydać.
+  if (typeof s.heroizm.sesji === "number") s.heroizm.sesji = Math.min(s.heroizm.sesji, s.heroizm.sesjiMax);
 
   // Limity ekonomii akcji na turę (atuty mogą je podnieść).
   const limity = premieLimitow(p.atuty ?? []);

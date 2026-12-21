@@ -919,9 +919,14 @@ test("Kość Heroizmu poza limitem: osobny licznik na sesję, wydawany jako pier
   const s = policzPochodne(postac({ wola: 2 }), { atuty: e });
   assert.equal(s.heroizm.sesjiMax, 1);
   assert.equal(policzPochodne(postac({ wola: 2 }), { atuty: [] }).heroizm.sesjiMax, 0);
+  const bez = postac({ wola: 2 });
+  bez.heroizm.sesji = 1;
+  assert.equal(policzPochodne(bez, { atuty: [] }).heroizm.sesji, 0);
   assert.deepEqual(wydajHeroizm({ wartosc: 2, sesji: 1 }), { pole: "system.heroizm.sesji", wartosc: 0 });
   assert.deepEqual(wydajHeroizm({ wartosc: 2, sesji: 0 }), { pole: "system.heroizm.wartosc", wartosc: 1 });
   assert.equal(wydajHeroizm({ wartosc: 0, sesji: 0 }), null);
+  // Bez Szczęściarza (sesjiMax 0) zapisana kość na sesję przepada: wydaje się zwykła.
+  assert.deepEqual(wydajHeroizm({ wartosc: 2, sesji: 1, sesjiMax: 0 }), { pole: "system.heroizm.wartosc", wartosc: 1 });
 });
 
 import { skryptyAtutow, wierszeKarBroniKrotkiej, poUdanymParowaniu } from "../module/rules/skrypty.mjs";
@@ -950,11 +955,14 @@ test("Wybicie: efekt do nałożenia tylko po Parowaniu, po którym atak chybił"
   assert.equal(poUdanymParowaniu(skrypty, { reakcja: "unik", trafienie: false }).length, 0);
 });
 
-import { pamiecWalki, kluczTury, pierwszyStan, premiaPierwszegoTrafienia, zuzyjPierwsze, zapiszTrafienie, trafieniaTysiacaCiec } from "../module/rules/pamiec.mjs";
+import { odczytajPamiec, pamiecWalki, kluczTury, pierwszyStan, premiaPierwszegoTrafienia, zuzyjPierwsze, zapiszTrafienie, trafieniaTysiacaCiec } from "../module/rules/pamiec.mjs";
 import { wierszeTysiacaCiec } from "../module/rules/skrypty.mjs";
 
 test("pamięć walki: zapis z innej walki się nie liczy, poza walką pamięci nie ma", () => {
   assert.equal(pamiecWalki({ walka: "a", stany: { krwawienie: 1 } }, ""), null);
+  assert.deepEqual(odczytajPamiec(JSON.stringify({ walka: "a" })), { walka: "a" });
+  assert.equal(odczytajPamiec("{zepsute"), null);
+  assert.equal(odczytajPamiec(undefined), null);
   assert.deepEqual(pamiecWalki({ walka: "a", stany: { krwawienie: 1 } }, "b"), { walka: "b" });
   assert.deepEqual(pamiecWalki({ walka: "a", stany: { krwawienie: 1 } }, "a").stany, { krwawienie: 1 });
   assert.equal(kluczTury({ started: false, id: "a", round: 1, turn: 0 }), null);
@@ -1001,4 +1009,10 @@ test("Tysiąc Cięć: Intuicja do puli, obrażenia broni do zera, +1 za każde w
   const w = wierszeTysiacaCiec({ zrodlo: "Tysiąc Cięć", intuicja: 3, obrazeniaBroni: 4, trafienia: 2 });
   assert.deepEqual(w.map(x => [x.wartosc, x.premiaBroni ?? 0, x.premiaObrazen ?? 0]), [[3, 0, 0], [0, -4, 2]]);
   assert.equal(w[1].tysiacCiec, true);
+});
+
+test("kości do obrony: warunek „atak” się pomija, bo obrona nie zna ataku", () => {
+  const e = efektyAtutow([atut("Osłona", [efekt("pula", "obrona", { atak: "wrecz" })])]);
+  assert.equal(wierszePuliZAtutow(e, ["obrona", "unik"], {}, { rodzaje: [] }).length, 1);
+  assert.equal(wierszePuliZAtutow(e, ["obrona", "unik"], {}, { rodzaje: ["dystansowa"] }).length, 1);
 });

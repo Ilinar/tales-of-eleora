@@ -363,33 +363,24 @@ podsystemu.
 Każdy wiersz to jeden dodatek do kodu systemu. Liczba pokazuje, ile atutów (z wariantami i technikami szkół)
 i ile zdolności z poziomów korzysta z tego samego dodatku. Liczby zdolności to szacunek.
 
-### Poziom 1: małe dodatki
+### Działają już
 
-| Mechanizm | Co trzeba dopisać | Atuty | Zdolności | Przykłady |
-|---|---|---|---|---|
-| Darmowe działanie | W oknie ataku, akcji i reakcji opcja „darmowo” (nie zużywa akcji ani reakcji). Kod umie to już dla zdolności z ramką „darmowa akcja” (`atakuj(..., { koszt })` w `walka/atak.mjs`). | ok. 25 | ok. 55 | Kontra, Bum, Prawo Róży, Mistrz Wojny, „pierwsze użycie w turze jest darmowe” |
-| Premia zależna od liczby | W oknie rzutu pole z liczbą: „+1 kość za każde…” (ataki w rundzie, metry, sojusznicy, maści, Celowania). | ok. 10 | ok. 30 | Tygrysie Pasy, W Ogniu Walki, Szkoła Dzika, Rozpęd (Berserker), Impet |
-| Stan po trafieniu | Atut nakłada stan po trafieniu (od progu obrażeń albo do zaznaczenia). Kod ma już `stanyZBroni` w `rules/obrazenia.mjs` dla broni siecznych i obuchowych; trzeba dodać stan i próg z atutu. | ok. 12 | ok. 12 | Specjalizacja w broni Siecznej, Rębacz, Kolce, Głębokie Rany (Zabójca), Punkt Witalny (Snajper) |
-| Rozszerzenia Celowania | Limit Celowania z atutu, premia za Oznaczenie, obrażenia i przebicie Pancerza równe liczbie Celowań, premia, gdy atak zużywa Celowanie. Wszystko w `rules/celowanie.mjs`. | 6 | ok. 10 | Celność, Wyraźny Znak, Szkoła Orła, Zabójstwo (Zabójca), Okazja do Strzału (Łowca) |
-| Inna umiejętność zamiast zwykłej | Atak albo test inną umiejętnością. Kod ma podobną zamianę dla broni Uniwersalnej i Krótkiej (`zamianyUmiejetnosci` w `rules/bron.mjs`). | 8 | ok. 5 | Taniec Ostrzy, Czuły Punkt, Szkoła Dębu, Przedłużenie Pięści (Awanturnik) |
-| Inny atrybut w Obronie | Unik, Parowanie albo Zasłona z innym atrybutem albo z sukcesami osobnego testu. | ok. 6 | ok. 6 | Wykalkulowany Unik, Zręczne Parowanie, Zastawa, Garda (Zbir), Zasłona Sztandarem (Chorąży) |
-| Premia równa atrybutowi | `naPoziom` także dla premii do puli i obrażeń (dziś tylko dla stałych premii). | ok. 7 | ok. 6 | Specjalizacja w broni Dwuręcznej, Orle Oko, Majestat Czapli (Mazari) |
-| Stała premia włączana sytuacją | `zawsze: false` także dla stałych premii (Pancerz, Obrona): przełącznik na karcie, np. „pod działaniem maści”, „w Szale”. | ok. 7 | ok. 10 | Niewrażliwy Szał, Specjalizacja w Pancerzu, Tatuaż Raka |
-| Koszt rozwoju | Atut zmienia koszt rozwoju atrybutu albo nauki umiejętności w PD (`rules/rozwoj.mjs`). | 9 | 0 | Delikatny, Fajtłapa, Słaby, Łabędziej Krwi, Stary |
-| Splendor i Inicjatywa jako cel premii | Dwa nowe cele `statystyka` (pole Inicjatywy już jest w danych aktora). | ok. 9 | 0 | Młodość, Złe Oczy, Smolne Maski (Zdobna), Pierwsza Blizna |
-| Hart przeciwnika w teście spornym | −1 do Hartu przeciwnika w Negocjacjach (`walka/spor.mjs`). | 4 | 0 | Przekonujący, Straszny, Wiarygodny, Szantażysta |
-| Próg Zacięcia | Atut zmienia próg Zacięcia broni palnej (`poStrzale` w `rules/bron.mjs` już przyjmuje próg). | 3 | 1 | Specjalizacja w broni Palnej, Rusznikarz, Ostrożne Dosypywanie |
-| Trudność testu i progi wzmocnień | Atut obniża trudność danego testu albo liczbę sukcesów na wzmocnienie Okrzyku (`efektOkrzyku` w `rules/magia.mjs`). | 1 | ok. 3 | Rzemiosło (Cyrulik), Silny Krzyk (Herold), Czwarta Nuta (Minstrel) |
-| Większe obrażenia z Krwawienia i trucizn | Nowe cele `ochrona` (także ujemne). | 1 | 1 | Kalectwo (Utrata Nerki, Pęknięta Śledziona) |
-| Kość Heroizmu poza limitem | Osobny licznik kości na sesję. | 1 | 0 | Szczęściarz |
+Te mechanizmy są w kodzie; jak ich używać w plikach treści, opisuje `CONTRIBUTING.md`, a które atuty już z nich
+korzystają, pokazuje `docs/ATUTY-STAN.md`.
+
+- **Poziom 1:** darmowe działanie, premia zależna od liczby, stan po trafieniu, rozszerzenia Celowania, inna
+  umiejętność zamiast zwykłej, inny atrybut w Obronie, premia równa atrybutowi, stała premia włączana sytuacją
+  (przełącznik przy atucie na karcie postaci), koszt rozwoju, Splendor i Inicjatywa jako cel premii, Hart przeciwnika
+  w teście spornym, próg Zacięcia, trudność testu i progi wzmocnień okrzyku, większe obrażenia z Krwawienia i trucizn,
+  Kość Heroizmu poza limitem.
+- **Poziom 2:** kara dla przeciwnika (efekt nakładany na cel albo skrypt atutu) i pamięć przez kilka tur (pierwsze
+  trafienie, pierwszy poziom stanu i trafienia w turze w walce prowadzonej w Foundry).
 
 ### Poziom 2: średnie
 
 | Mechanizm | Co trzeba dopisać | Atuty | Zdolności | Przykłady |
 |---|---|---|---|---|
-| Kara dla przeciwnika | Efekt zmienia Obronę, Atak albo Pancerz innej postaci na określony czas. | 3 | ok. 7 | Wybicie, Specjalizacja w broni Krótkiej, Rozbicie (Zbrojny), Strzał Otwierający (Zwiadowca) |
 | Premia dla sojuszników | Efekt daje premię innej postaci z drużyny. | 0 | ok. 8 | Obrona i Bezpieczeństwo (Obrońca), Miraż (Rzezimieszek), Wspólny Cel (Zwiadowca) |
-| Pamięć przez kilka tur | System pamięta trafienia albo zdarzenia w walce: „pierwszy raz w walce”, „każde kolejne trafienie”, obrażenia przez 3 tury. | 4 | ok. 6 | Rozpruwanie, Tysiąc Cięć, Zaszczytne Blizny (Krwawa Dziura), Pióra (Mazari) |
 | Inny wynik ataku | Obrażenia przy pudle, przekierowanie ataku, obrażenia z testu Obrony, Pancerz zastępujący zbroję. | 2 | ok. 3 | Przytłaczająca Siła, Postawa Róży, Przekierowanie (Awanturnik), Żółwia Przewaga (Mazari) |
 | Preparaty alchemiczne w walce | Efekt oliwy albo trucizny przy ataku bronią albo przy cudzym ataku. | 3 | ok. 4 | Podpalona Broń, Tatuaż Mazari (Salamandra), Podpalenie (Piroman) |
 | Automatyczne warunki | Później zamiast zaznaczania: kod sam sprawdza Szał, Powalony albo Unieruchomiony cel, flankę, broń szermierczą w głównej dłoni, rodzaj broni, reakcję użytą przed atakiem. | ok. 60 | ok. 100 | Dobijacz, Bezpieczny Szał, cechy Szkół Fechtunku, Mistrzostwo w Broni |
@@ -451,22 +442,12 @@ Od tego, co daje najwięcej przy najmniejszej pracy:
 
 1. **Atuty i zdolności poziomu 0.** Sam nagłówek pliku: 132 atuty i ok. 245 zdolności z poziomów i plemion. To praca
    nad treścią, bez zmian w kodzie systemu.
-2. **Darmowe działanie.** Jedna opcja w oknach ataku i reakcji obsługuje ok. 25 atutów i ok. 55 zdolności, najwięcej
-   ze wszystkich dodatków.
-3. **Premia zależna od liczby** i **Stan po trafieniu.** Razem ok. 22 atuty i ok. 42 zdolności; oba dodatki
-   rozszerzają okno rzutu i istniejące liczenie stanów z broni.
-4. **Rozszerzenia Celowania.** Mało atutów, ale dużo zdolności Strzelca, Łotra (Zabójca) i Wojownika (Fechmistrz);
-   cała zmiana jest w jednym pliku `rules/celowanie.mjs`.
-5. **Koszt rozwoju** (9 cech negatywnych), **Splendor i Inicjatywa** (ok. 9 atutów), **Hart przeciwnika** (4).
-   Proste, dobre na pierwsze zadania dla początkującego programisty.
-6. Pozostałe dodatki poziomu 1: inna umiejętność, inny atrybut w Obronie, premia równa atrybutowi, stała premia
-   włączana sytuacją, próg Zacięcia.
-7. **Poziom 2:** kara dla przeciwnika i premia dla sojuszników (głównie Wojownik, Łotr, Strzelec), potem pamięć
-   przez kilka tur. Automatyczne warunki tylko dla najczęstszych stanów i rodzaju broni.
-8. **Poziom 3, osobno i po decyzji:** ataki na wiele celów (ok. 15 pozycji) wydają się najtańsze z tej grupy;
+2. **Poziom 2:** premia dla sojuszników (głównie Wojownik, Łotr, Strzelec), inny wynik ataku, preparaty alchemiczne
+   w walce. Automatyczne warunki tylko dla najczęstszych stanów i rodzaju broni.
+3. **Poziom 3, osobno i po decyzji:** ataki na wiele celów (ok. 15 pozycji) wydają się najtańsze z tej grupy;
    Zwierzęcy Towarzysze to najwięcej pracy, ale też jedyna droga do Władcy Bestii (72 zdolności);
    obszary na mapie dotyczą głównie Alchemika; Kości Brawury i Łzy Svara dotyczą trzech plemion.
-9. **M** po przebudowie magii przez autora, **T** polem `poczatek`, a atrybuty i zaklęcia na start po dopisaniu kodu. **F** zostają opisami.
+4. **M** po przebudowie magii przez autora, **T** polem `poczatek`, a atrybuty i zaklęcia na start po dopisaniu kodu. **F** zostają opisami.
 
 ## Czego nie odczytałem albo co jest niepewne
 

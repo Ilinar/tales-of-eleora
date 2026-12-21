@@ -114,8 +114,17 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    pole do odznaczenia). Zaklęcia i receptury dodaje się na karcie.
 7. **Mechanika zdolności typów razem z atutami**: punkty zaczepienia `efekty` z `module/rules/atuty.mjs` działają
    też w zdolnościach archetypów i typów (w plikach pole `odPoziomu`) i plemionach; przykłady: Wojownik, Smołycze i atuty
-   w `content/atuty/`. Do zrobienia: efekty pozostałych atutów i zdolności. Jak dodawać: `docs/ATUTY-PROGRAMISTA.md`;
-   co ile kosztuje i w jakiej kolejności: `docs/ATUTY-OCENA.md`. Premie zależne od sytuacji na start jako pozycja
+   w `content/atuty/`. Działają już:
+   - rodzaje efektów z `EFEKTY_ATUTOW` w `module/config.mjs` (kości, statystyki, limity, typ i zmniejszenie obrażeń,
+     działanie broni, reakcje i darmowe działania, zamiana atrybutu i umiejętności, Celowanie, koszt rozwoju, Hart
+     przeciwnika, stan po trafieniu, Potężny Atak, łatwiejszy test, pierwszy stan i pierwsze trafienie w walce);
+   - przełącznik sytuacji przy atucie na karcie postaci (pole `warunek`) dla stałych premii z `zawsze: false`;
+   - efekt nakładany na cel przyciskiem „Nałóż” (pole `czasowy`) i skrypty dla atutów o jednorazowym działaniu
+     (pole `skrypt`, lista `SKRYPTY_ATUTOW`);
+   - pamięć walki (`module/rules/pamiec.mjs`): pierwsze trafienie, pierwszy poziom stanu, trafienia w turze.
+
+   Do zrobienia: efekty pozostałych atutów i zdolności, partiami według `docs/ATUTY-STAN.md`. Jak dodawać:
+   `docs/ATUTY-PROGRAMISTA.md`; co ile kosztuje i w jakiej kolejności: `docs/ATUTY-OCENA.md`. Premie zależne od sytuacji na start jako pozycja
    do zaznaczenia w oknie rzutu (`zawsze: false`), automatyczny warunek tylko dla częstych przypadków (decyzja
    użytkownika).
    Tu wraca **Eksperyment** z Roll20 (Inkantacja z dodatkowymi kośćmi równymi Wzmocnieniom) jako zdolność typu,

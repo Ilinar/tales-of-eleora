@@ -358,8 +358,8 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 
 - `wartosc`: liczba (domyślnie 1). Może być ujemna, np. kara za cechę negatywną.
 - `zawsze: false`: efekt nie działa sam, tylko pojawia się w oknie rzutu do zaznaczenia (dla warunków typu „gdy
-  walczysz dwiema broniami”). Bez tego pola efekt działa zawsze. Przy `statystyka`, `ochrona` i `limit` (stałe premie
-  na karcie) `zawsze: false` znaczy: premia działa tylko wtedy, gdy gracz zaznaczy na karcie postaci, przy nazwie atutu,
+  walczysz dwiema broniami”). Bez tego pola efekt działa zawsze. Przy `statystyka`, `ochrona`, `limit` i `pierwszeTrafienie`
+  (stałe premie) `zawsze: false` działa tylko w atucie i znaczy: premia działa tylko wtedy, gdy gracz zaznaczy na karcie postaci, przy nazwie atutu,
   pole z sytuacją. Nazwę sytuacji podaj w polu atutu `warunek`, np. `warunek: pod działaniem maści` albo `warunek: w Szale`
   (bez niego pole nazywa się „warunek spełniony”). Gdy pole jest zaznaczone, także pozostałe efekty tego atutu z
   `zawsze: false` działają same, bez zaznaczania w oknie rzutu. Wzór: `tatuaz-mazari-rak.md`.
@@ -367,7 +367,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”) i `bron` z celem `penetracja`, `nadwyzka` albo `obrazenia`
   (Tatuaż Mazari: Czapla: przebicie równe Intelektowi). Przy `pula` może to być też umiejętność, np. `naPoziom: bronCiezka`
   (poziom umiejętności bez premii).
-- `atak` (przy `bron`, `stan` i `pula`): efekt działa tylko przy takim ataku: `bezBroni`, `wrecz` (także bez broni),
+- `atak` (przy `bron`, `stan` i `pula`, ale nie przy kościach do obrony: `pula: obrona|unik|parowanie`): efekt działa tylko przy takim ataku: `bezBroni`, `wrecz` (także bez broni),
   `dystans`, `okazyjny` (Atak Okazyjny) albo `celowanie` (atak, który zużywa Celowanie). Bez tego pola działa przy
   każdym ataku. Przy `pula` z `atak: celowanie` pole `prog` mówi, od ilu poziomów Celowania (Orle Oko: `prog: 3`).
 - `rodzajBroni` przy `pula`: kości tylko przy ataku bronią tego rodzaju, a w obronie, gdy postać ma założoną taką broń

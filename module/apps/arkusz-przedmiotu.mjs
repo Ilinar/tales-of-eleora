@@ -1,7 +1,7 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
@@ -32,8 +32,11 @@ export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" || rodzaj ==
 /** Rodzaje, które nie mają sensu w efekcie nakładanym na cel (stan po trafieniu i Celowanie działają u atakującego, koszt rozwoju na karcie). */
 const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie"];
 
+/** Atut z przełącznikiem sytuacji na karcie (karta bestii go nie ma): tylko tam stała premia może być warunkowa. */
+const przelacznikSytuacji = item => item.type === "cecha" && item.actor?.type !== "bestia";
+
 /** Wiersze efektów atutu do edycji: opcje celu zależą od rodzaju, pola dodatkowe tylko tam, gdzie mają sens. */
-function efektyDoEdycji(efekty, nakladany = false) {
+function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
   const rodzaje = Object.keys(EFEKTY_ATUTOW).filter(k => !nakladany || !NIE_NAKLADANE.includes(k) || efekty.some(e => e.rodzaj === k));
   const opcjeRodzaju = Object.fromEntries(rodzaje.map(k => [k, game.i18n.localize(`EL.Atut.rodzaj.${k}`)]));
   return efekty.map(e => {
@@ -48,7 +51,8 @@ function efektyDoEdycji(efekty, nakladany = false) {
       darmowe: e.rodzaj === "darmowe",
       maOpis: e.rodzaj === "reakcja" || e.rodzaj === "darmowe",
       maWartosc: !bezLiczby,
-      maNaPoziom: e.rodzaj === "statystyka" || e.rodzaj === "pula" || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel)),
+      // „× poziom” i „za każde” nie działają razem: przy wpisanym „za każde” pole poziomu znika.
+      maNaPoziom: (e.rodzaj === "statystyka" || e.rodzaj === "pula" || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel))) && !(e.zaKazde && maZaKazde(e)),
       // Przy kościach do puli „× poziom” może wskazać też umiejętność (Specjalizacja w Broni: Uniwersalna).
       opcjeNaPoziom: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta), ...(e.rodzaj === "pula" ? opcje(UMIEJETNOSCI, v => v.etykieta) : {}) },
       // Kości do puli i pełna Siła Potężnego Ataku tylko przy broni tego rodzaju; próg Celowania przy „zużywa Celowanie”.
@@ -64,12 +68,13 @@ function efektyDoEdycji(efekty, nakladany = false) {
       zamianaUmiejetnosci: e.rodzaj === "zamianaUmiejetnosci",
       // Unik i Parowanie innym atrybutem albo sukcesami osobnego testu (pole umiejętności).
       maTestObrony: e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel),
-      maAtak: ["bron", "stan", "pula"].includes(e.rodzaj),
+      maAtak: maWarunekAtaku(e),
       // Koszt rozwoju atrybutu: mnożnik „× nowy poziom” zamiast zwykłego (0 = zwykły).
       maMnoznik: e.rodzaj === "kosztRozwoju" && e.cel !== "nowaUmiejetnosc",
       // Premia zależna od liczby: co się liczy i za ile sztuk jest jedna premia (gracz wpisuje liczbę w oknie rzutu).
       maZaKazde: maZaKazde(e),
-      maZawsze: ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci", "statystyka", "ochrona", "limit", "trudnosc", "pierwszeTrafienie"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && !bezLiczby),
+      // Stała premia (statystyka, ochrona…) z „zawsze” odznaczonym działa tylko w atucie, z przełącznikiem sytuacji na karcie.
+      maZawsze: maZawsze(e, { cecha }),
       // Tylko efekt nakładany na cel może rosnąć z wynikiem, i tylko wtedy, gdy ma liczbę.
       maRosnie: nakladany && !bezLiczby
     };
@@ -153,7 +158,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeUmiejetnosciZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(UMIEJETNOSCI, v => v.etykieta) },
       opcjeAtrybutowZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta) },
       maEfekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type),
-      efekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type) ? efektyDoEdycji(item.system.efekty) : [],
+      efekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type) ? efektyDoEdycji(item.system.efekty, false, przelacznikSytuacji(item)) : [],
       czasowy: czasowyDoEdycji(item.system.czasowy, "system", item.name),
       // Co mnoży część efektu, która rośnie z wynikiem; przy ataku (broń, atut, zdolność) liczą się przebicia.
       rosnieOpis: `EL.Efekt.rosnieOpis.${["okrzyk", "zaklecie", "bron"].includes(item.type) ? item.type : "inne"}`,
@@ -252,6 +257,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
     const zrodlo = this.document.toObject().system;
     for (const [k, v] of Object.entries(dane.system ?? {})) dane.system[k] = scal(zrodlo[k], v);
     const s = dane.system ?? {};
+    const wlasne = new Set([s, ...(s.poziomy ?? [])].flatMap(x => x.efekty ?? []));
     for (const e of [s, ...(s.poziomy ?? [])].flatMap(x => [...(x.efekty ?? []), ...(x.czasowy?.efekty ?? [])])) {
       const cele = EFEKTY_ATUTOW[e.rodzaj]?.cele;
       if (cele && !cele.includes(e.cel)) e.cel = cele[0];
@@ -267,7 +273,13 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (e.rodzaj !== "zamianaUmiejetnosci" && !(e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel))) e.umiejetnosc = "";
       if (e.rodzaj !== "kosztRozwoju" || e.cel === "nowaUmiejetnosc") e.mnoznik = 0;
       if (!["obrazenia", "stan"].includes(e.rodzaj)) e.typ = "";
-      if (!["bron", "stan", "pula"].includes(e.rodzaj)) e.atak = "";
+      if (!maWarunekAtaku(e)) e.atak = "";
+      // Pole „zawsze” jest ukryte tam, gdzie odznaczone by nie działało (stała premia poza atutem, Szermiercza).
+      if (!maZawsze(e, { cecha: przelacznikSytuacji(this.document) && wlasne.has(e) })) e.zawsze = true;
+      // „× poziom” i „za każde” nie działają razem: zostaje „za każde”.
+      if (e.zaKazde) e.naPoziom = "";
+      // Poziom stanu po trafieniu najwyżej do maksimum stanu.
+      if (e.rodzaj === "stan" && STANY[e.cel]) e.wartosc = Math.max(1, Math.min(STANY[e.cel].max, Number(e.wartosc) || 1));
     }
     return dane;
   }

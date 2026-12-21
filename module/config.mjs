@@ -355,6 +355,21 @@ export const EFEKTY_ATUTOW = {
 export const ZA_KAZDE_BRONI = ["obrazenia", "penetracja", "nadwyzka"];
 
 /** Czy efekt może mieć premię zależną od liczby (`zaKazde`, rules/atuty.mjs → wierszZaLiczbe). */
+/** Rodzaje efektów ze stałą premią na karcie: przy `zawsze: false` działają tylko przy włączonej sytuacji atutu postaci. */
+export const RODZAJE_STALE = ["statystyka", "ochrona", "limit", "pierwszeTrafienie"];
+
+const RODZAJE_Z_ZAWSZE = ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci", "trudnosc", ...RODZAJE_STALE];
+
+/**
+ * Czy efekt może mieć `zawsze: false` (pozycja do zaznaczenia w oknie rzutu). Stałe premie (RODZAJE_STALE) tylko
+ * w atucie (`cecha`), bo włącza je przełącznik sytuacji na karcie; gdzie indziej nigdy by nie działały.
+ * `zamiana: szermiercza` i `celowanie: precyzja` działają zawsze.
+ */
+export const maZawsze = (e, { cecha = false } = {}) =>
+  (RODZAJE_Z_ZAWSZE.includes(e.rodzaj) || (e.rodzaj === "celowanie" && e.cel !== "precyzja"))
+  && !(e.rodzaj === "zamiana" && e.cel === "szermiercza")
+  && (cecha || !RODZAJE_STALE.includes(e.rodzaj));
+
 export const maZaKazde = e => e.rodzaj === "pula" || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel));
 
 /** Co atut robi z sakiewką i kwotą na zakupy na początku gry (rules/poczatek.mjs); pusty tryb = bez zmian. */
@@ -384,3 +399,9 @@ export const SKRYPTY_ATUTOW = {
 };
 
 export const WARUNKI_ATAKU = ["bezBroni", "wrecz", "dystans", "okazyjny", "celowanie"];
+
+/** Cele kości do obrony: okno obrony nie zna ataku, więc warunek `atak` przy nich nie działa. */
+export const CELE_OBRONY_PULI = ["obrona", "unik", "parowanie"];
+
+/** Czy efekt może mieć warunek `atak` (rodzaj ataku): działanie broni, stan po trafieniu i kości poza obroną. */
+export const maWarunekAtaku = e => ["bron", "stan"].includes(e.rodzaj) || (e.rodzaj === "pula" && !CELE_OBRONY_PULI.includes(e.cel));

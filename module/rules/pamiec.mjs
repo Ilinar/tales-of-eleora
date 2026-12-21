@@ -4,12 +4,20 @@
  * więc w nowej walce zaczyna się od zera, a poza trwającą walką pamięci nie ma (atuty z pamięcią wtedy nie działają).
  * Bez globali Foundry; odczyt i zapis robi aktor (documents/actor.mjs).
  *
+ * We fladze jako tekst JSON (zapis jednym update zastępuje całość, zamiast scalać ze starą pamięcią).
  * Kształt: { walka, stany: {krwawienie: 1}, pierwsze: {pancerz: true}, tura: {klucz, od: {uuid: 2}}, tysiacCiec: {uuid: 1} }
  * Trafienia (`tura`, `tysiacCiec`) zapisuje trafiony, z uuid atakującego: zapisuje je ten, kto zadaje obrażenia
  * z karty ataku, a on ma prawo zmieniać trafionego.
  */
 
 const n = v => Number(v) || 0;
+
+/** Flaga pamięci (tekst JSON) jako obiekt; zepsuty albo pusty zapis = brak pamięci. */
+export function odczytajPamiec(flaga) {
+  if (!flaga) return null;
+  if (typeof flaga === "object") return flaga;
+  try { return JSON.parse(flaga); } catch { return null; }
+}
 
 /** Pamięć dla tej walki: zapis z innej walki się nie liczy. `walka`: id trwającej walki; poza walką null. */
 export const pamiecWalki = (flaga, walka = "") => !walka ? null : flaga?.walka === walka ? flaga : { walka };

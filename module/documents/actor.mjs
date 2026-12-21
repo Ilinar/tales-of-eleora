@@ -9,7 +9,7 @@ import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudn
 import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
 import { dodajCelowanie, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
 import { celowanieJakPrecyzja } from "../rules/atuty.mjs";
-import { pamiecWalki, pierwszyStan } from "../rules/pamiec.mjs";
+import { pamiecWalki, pierwszyStan, odczytajPamiec } from "../rules/pamiec.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -546,7 +546,7 @@ export class EleoraActor extends Actor {
   /** Dodaje przeciwnika na listę bez Celowania (przeciągnięcie aktora na kartę). */
   async dodajCel(cel) {
     // Wpis, który już jest, zostaje bez zmian (dodanie 0 poziomów).
-    return this.update({ "system.walka.cele": dodajCelowanie(this.system.walka.cele, cel, { ile: 0 }) });
+    return this.update({ "system.walka.cele": dodajCelowanie(this.system.walka.cele, cel, { ile: 0, limit: this.limitCelowania }) });
   }
 
   /* ---------- Pamięć walki (rules/pamiec.mjs) ---------- */
@@ -558,14 +558,12 @@ export class EleoraActor extends Actor {
 
   /** Pamięć tej walki (null poza walką). */
   get pamiec() {
-    return pamiecWalki(this.getFlag(SYSTEM_ID, "pamiec"), this.idWalki);
+    return pamiecWalki(odczytajPamiec(this.getFlag(SYSTEM_ID, "pamiec")), this.idWalki);
   }
 
-  /** Zapisz pamięć walki w całości (setFlag scaliłby ją ze starą). */
+  /** Zapisz pamięć walki w całości: jako tekst JSON, bo obiekt we fladze setFlag scaliłby ze starym. */
   async zapiszPamiec(pamiec) {
-    if (!pamiec) return;
-    if (this.getFlag(SYSTEM_ID, "pamiec")) await this.unsetFlag(SYSTEM_ID, "pamiec");
-    await this.setFlag(SYSTEM_ID, "pamiec", pamiec);
+    if (pamiec) await this.setFlag(SYSTEM_ID, "pamiec", JSON.stringify(pamiec));
   }
 
   /** Koniec walki: pamięć znika. */
