@@ -646,6 +646,13 @@
       "zawsze": "zawsze",
       "zawszeOpis": "Zaznaczone: działa zawsze. Odznaczone: pojawia się w oknie rzutu do zaznaczenia (warunkowo); stała premia (statystyka, ochrona, limit) działa tylko przy zaznaczonej sytuacji atutu na karcie.",
       "warunek": "Sytuacja (warunek)",
+      "skrypt": "Skrypt",
+      "skryptOpis": "Gotowe działanie zapisane w kodzie systemu, dla atutu, którego nie da się opisać efektami. Działa tak, jak opisuje lista; nie ma ustawień.",
+      "skrypty": {
+        "karaBroniKrotkiej": "Kara 1 kości dla atakującego bronią inną niż Krótka (gdy trzymasz Krótką)",
+        "poUdanymParowaniu": "Po udanym Parowaniu: efekt nakładany na atakującego",
+        "poParowaniuCzat": "Udane Parowanie: {nazwa}. Efekt można nałożyć na: {cel}."
+      },
       "warunekOpis": "Kiedy działają efekty z odznaczonym „Działa zawsze”, np. „pod działaniem maści”. Na karcie postaci przy atucie pojawia się pole z tą nazwą do zaznaczenia.",
       "sytuacjaDomyslna": "warunek spełniony",
       "sytuacjaOpis": "Zaznacz, gdy sytuacja trwa: wtedy działają warunkowe efekty atutu (premie na karcie i pozycje w oknach rzutu).",

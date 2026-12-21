@@ -25,7 +25,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 1.14: Większe obrażenia z Krwawienia i trucizn
 - [x] Etap 1.15: Kość Heroizmu poza limitem
 - [ ] Przegląd etapu 1
-- [ ] Etap 2.1: Kara dla przeciwnika
+- [x] Etap 2.1: Kara dla przeciwnika
 - [ ] Etap 2.2: Pamięć przez kilka tur
 - [ ] Etap 2.3: Inny wynik ataku
 - [ ] Etap 2.4: Preparaty alchemiczne w walce
@@ -203,8 +203,8 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 2.1: Kara dla przeciwnika
 
-- [ ] Specjalizacja w Broni: Krótka (`specjalizacja-w-broni-krotka.md`)
-- [ ] Wybicie (`szkoly-fechtunku/wybicie.md`, Szkoła Młyna)
+- [x] Specjalizacja w Broni: Krótka (`specjalizacja-w-broni-krotka.md`)
+- [x] Wybicie (`szkoly-fechtunku/wybicie.md`, Szkoła Młyna)
 
 ### Etap 2.2: Pamięć przez kilka tur
 

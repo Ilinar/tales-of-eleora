@@ -6,7 +6,8 @@ import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY } fr
 import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
-import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
+import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
+import { wierszeKarBroniKrotkiej, poUdanymParowaniu } from "../rules/skrypty.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
   poteznyAtakNaTure } from "../rules/atuty.mjs";
@@ -174,6 +175,12 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false } = {}) {
   w.push(...wierszeBroniZAtutow(atuty, { ...atak, zaciecie: bron.zaciecie }, pule).map(x => ({ ...x, opis: opisDzialania(x) })));
   // Stany po trafieniu z atutów: tylko przy pasującym ataku i rodzaju broni.
   w.push(...wierszeStanowZAtutow(atuty, { ...atak, rodzaje: r }).map(x => ({ ...x, opis: opisDzialania(x) })));
+  // Skrypty atutów celu: Specjalizacja w Broni: Krótka (kara dla atakującego bronią inną niż Krótka).
+  w.push(...wierszeKarBroniKrotkiej(cele.map(c => {
+    const a = fromUuidSync(c.aktor, { strict: false });
+    return { nazwa: c.nazwa, skrypty: a?.system?.skrypty ?? [],
+      bronieCelu: (a?.items ?? []).filter(i => i.type === "bron" && i.system.zalozona).map(i => i.system.rodzaje) };
+  }), r));
   // Celowanie z atutów: kości przy ataku na Oznaczony cel, obrażenia i przebicie za zużyte poziomy Celowania.
   w.push(...wierszeCelowaniaZAtutow(atuty, { celowanie: p.celowanie, oznaczony: p.oznaczenie })
     .map(x => ({ ...x, opis: x.premiaObrazen || x.premiaPenetracji ? opisDzialania(x) : L("EL.Walka.oznaczenie") })));
@@ -482,4 +489,23 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
   // Odsłonięcie zdejmuje właściciel celu, bo to on odpowiada na atak.
   await zuzyjOdsloniecie(aktor, cel, i);
   await zmienKarte(message, { typ: "obrona", cel: i, obrona });
+  await poObronie(aktor, karta, { ...cel, obrona }, obrona.reakcja ?? reakcja);
+}
+
+/**
+ * Skrypty atutów obrońcy po obronie: po udanym Parowaniu (atak chybił) wiadomość z przyciskiem „Nałóż” z efektem
+ * atutu na atakującego (Wybicie: −2 kości Obrony do końca rundy).
+ */
+async function poObronie(aktor, karta, cel, reakcja) {
+  // Wynik liczony z obroną podaną wprost: zapis na karcie może jeszcze iść przez MG (gniazdo).
+  const wynik = wynikCelu(karta, cel, ocenKarte(karta));
+  const atakujacy = fromUuidSync(karta.aktor, { strict: false });
+  if (!wynik || !atakujacy) return;
+  for (const s of poUdanymParowaniu(aktor.system.skrypty ?? [], { reakcja, trafienie: !!wynik.trafienie })) {
+    const d = daneNakladania(aktor, aktor.items.get(s.id));
+    if (!d) continue;
+    d.cele = [{ aktor: atakujacy.uuid, nazwa: atakujacy.name }];
+    await naCzat(`<h3>${foundry.utils.escapeHTML(s.zrodlo)}</h3><p>${foundry.utils.escapeHTML(game.i18n.format("EL.Atut.skrypty.poParowaniuCzat", { nazwa: aktor.name, cel: atakujacy.name }))}</p>`,
+      { aktor, nakladanie: d });
+  }
 }

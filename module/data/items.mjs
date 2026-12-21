@@ -150,7 +150,8 @@ export class CechaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), rodzaj: tekst("pozytywna"),
-      koszt: liczba(0), wymagania: tekst(), warunek: tekst(),
+      // `skrypt`: klucz z config.SKRYPTY_ATUTOW („” = bez skryptu), rules/skrypty.mjs.
+      koszt: liczba(0), wymagania: tekst(), warunek: tekst(), skrypt: tekst(),
       aktywna: new f.BooleanField({ initial: true }), sytuacja: new f.BooleanField({ initial: false }),
       efekty: efekty(), czasowy: czasowy(), poczatek: poczatek()
     };

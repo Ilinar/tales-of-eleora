@@ -923,3 +923,29 @@ test("Kość Heroizmu poza limitem: osobny licznik na sesję, wydawany jako pier
   assert.deepEqual(wydajHeroizm({ wartosc: 2, sesji: 0 }), { pole: "system.heroizm.wartosc", wartosc: 1 });
   assert.equal(wydajHeroizm({ wartosc: 0, sesji: 0 }), null);
 });
+
+import { skryptyAtutow, wierszeKarBroniKrotkiej, poUdanymParowaniu } from "../module/rules/skrypty.mjs";
+
+test("skrypty atutów: tylko z aktywnych atutów, z nazwą i id", () => {
+  const s = skryptyAtutow([{ id: "a1", name: "Krótka", system: { skrypt: "karaBroniKrotkiej" } },
+    { id: "a2", name: "Wybicie", system: { skrypt: "poUdanymParowaniu", aktywna: false } }, { id: "a3", name: "Inny", system: { skrypt: "" } }]);
+  assert.deepEqual(s, [{ skrypt: "karaBroniKrotkiej", zrodlo: "Krótka", id: "a1" }]);
+});
+
+test("Specjalizacja w Broni: Krótka: kara dla atakującego bronią inną niż Krótka, gdy cel trzyma Krótką", () => {
+  const skrypty = [{ skrypt: "karaBroniKrotkiej", zrodlo: "Krótka", id: "a1" }];
+  const cel = (bronieCelu, nazwa = "Ola") => ({ nazwa, skrypty, bronieCelu });
+  assert.deepEqual(wierszeKarBroniKrotkiej([cel([["krotka"]])], ["sieczna"]).map(w => [w.etykieta, w.wartosc, w.aktywne]), [["Krótka (Ola)", -1, true]]);
+  assert.equal(wierszeKarBroniKrotkiej([cel([["krotka"]])], []).length, 1);
+  assert.equal(wierszeKarBroniKrotkiej([cel([["krotka"]])], ["krotka", "kolna"]).length, 0);
+  assert.equal(wierszeKarBroniKrotkiej([cel([["sieczna"]])], ["sieczna"]).length, 0);
+  assert.equal(wierszeKarBroniKrotkiej([{ nazwa: "X", skrypty: [], bronieCelu: [["krotka"]] }], ["sieczna"]).length, 0);
+  assert.deepEqual(wierszeKarBroniKrotkiej([cel([["krotka"]]), cel([], "Ewa")], ["sieczna"]).map(w => w.aktywne), [false]);
+});
+
+test("Wybicie: efekt do nałożenia tylko po Parowaniu, po którym atak chybił", () => {
+  const skrypty = [{ skrypt: "poUdanymParowaniu", zrodlo: "Wybicie", id: "w" }, { skrypt: "karaBroniKrotkiej", zrodlo: "K", id: "k" }];
+  assert.deepEqual(poUdanymParowaniu(skrypty, { reakcja: "parowanie", trafienie: false }).map(s => s.id), ["w"]);
+  assert.equal(poUdanymParowaniu(skrypty, { reakcja: "parowanie", trafienie: true }).length, 0);
+  assert.equal(poUdanymParowaniu(skrypty, { reakcja: "unik", trafienie: false }).length, 0);
+});

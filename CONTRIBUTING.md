@@ -320,7 +320,15 @@ Plemię może mieć też `efekty` dla stałych premii z cech plemiennych, jak at
 ## Atuty (`cecha`)
 
 Pola: `rodzaj` (plemienna, pozytywna, negatywna, uzytkowa, bojowa), `koszt` (PD; w cesze negatywnej tyle PD postać dostaje), `wymagania` (tekst) i opcjonalnie
-`efekty`, `warunek` oraz `poczatek`. Atut bez efektów to sam opis: gracz czyta go na karcie, a resztę liczy przy stole.
+`efekty`, `warunek`, `skrypt`, `czasowy` oraz `poczatek`. Atut bez efektów to sam opis: gracz czyta go na karcie, a resztę liczy przy stole.
+
+**Skrypt** (`skrypt`): gotowe działanie zapisane w kodzie systemu, dla atutu, którego nie da się opisać efektami. Skrypt
+nie ma ustawień: w oknie atutu wybiera się go z listy, a w pliku wpisuje jego nazwę. Nowy skrypt dopisuje programista.
+
+| Skrypt | Co robi | Wzór |
+|---|---|---|
+| `karaBroniKrotkiej` | gdy postać trzyma założoną broń Krótką, kto ją atakuje bronią inną niż Krótka (albo bez broni), ma 1 kość mniej | `specjalizacja-w-broni-krotka.md` |
+| `poUdanymParowaniu` | gdy postać sparuje atak z karty w czacie, a atak chybi, czat pokazuje przycisk „Nałóż” z efektem atutu (`czasowy`) na atakującego | `szkoly-fechtunku/wybicie.md` |
 
 **Efekty** sprawiają, że Foundry liczy atut samo. To lista: każda pozycja zaczyna się od `- `, potem rodzaj efektu
 i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.

@@ -358,4 +358,17 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * Rodzaje ataku dla pola `atak` w efektach „bron” i „stan” (rules/atuty.mjs, pasujeDoAtaku); „okazyjny”: Atak Okazyjny,
  * „celowanie”: atak, który zużywa Celowanie (Szkoła Orła).
  */
+/**
+ * Skrypty atutów (pole `skrypt` atutu, rules/skrypty.mjs): działanie jednorazowe albo zbyt rozbudowane na efekty.
+ * Skrypt nie ma ustawień; atut tylko wybiera go z listy. `etykieta`: nazwa na liście w oknie atutu.
+ * - `karaBroniKrotkiej`: kto atakuje postać trzymającą broń Krótką, bronią inną niż Krótka, ma 1 kość mniej
+ *   (Specjalizacja w Broni: Krótka);
+ * - `poUdanymParowaniu`: po Parowaniu, po którym atak chybił, czat pokazuje przycisk „Nałóż” z efektem nakładanym
+ *   atutu (pole `czasowy`) na atakującego (Wybicie).
+ */
+export const SKRYPTY_ATUTOW = {
+  karaBroniKrotkiej: { etykieta: "EL.Atut.skrypty.karaBroniKrotkiej" },
+  poUdanymParowaniu: { etykieta: "EL.Atut.skrypty.poUdanymParowaniu" }
+};
+
 export const WARUNKI_ATAKU = ["bezBroni", "wrecz", "dystans", "okazyjny", "celowanie"];

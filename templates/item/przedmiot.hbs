@@ -79,6 +79,7 @@
       <label>{{localize "EL.Cecha.rodzaj"}} <select name="system.rodzaj">{{selectOptions opcjeCech selected=s.rodzaj}}</select></label>
       <label>{{localize "EL.Atut.koszt"}} <input type="number" name="system.koszt" value="{{s.koszt}}"></label>
       <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+      <label class="pelny" data-tooltip="EL.Atut.skryptOpis">{{localize "EL.Atut.skrypt"}} <select name="system.skrypt">{{selectOptions opcjeSkryptow selected=s.skrypt}}</select></label>
       <label class="pelny" data-tooltip="EL.Atut.warunekOpis">{{localize "EL.Atut.warunek"}} <input type="text" name="system.warunek" value="{{s.warunek}}" placeholder="{{localize 'EL.Atut.sytuacjaDomyslna'}}"></label>
       <label><input type="checkbox" name="system.aktywna" {{checked s.aktywna}}> {{localize "EL.Atut.aktywna"}}</label>
     </div>

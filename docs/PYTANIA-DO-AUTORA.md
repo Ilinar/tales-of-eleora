@@ -105,6 +105,11 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    najwyżej 3? Przyjęte: tak, razem najwyżej 4.
 43. **Szczęściarz**: czy niewydana kość z poprzedniej sesji przepada, i czy przy wydawaniu idzie przed zwykłymi?
    Przyjęte: na początku sesji licznik wraca do 1 (nie rośnie), a wydaje się ją jako pierwszą.
+44. **Specjalizacja w Broni: Krótka** („jeśli przeciwnik walczy bronią inną niż krótka, otrzymuje karę 1 kości do
+   Ataków na ciebie”): czy kara działa tylko wtedy, gdy sam trzymasz broń Krótką, i czy dotyczy też ataku bez broni
+   i ataków bestii? Przyjęte: tylko z założoną bronią Krótką; atak bez broni i bestii też dostaje karę.
+45. **Wybicie** („przeciwnik do końca rundy otrzymuje karę 2 kostek do Obrony”): czy „do końca rundy” znaczy do
+   początku następnej tury parującego? Przyjęte: tak. Czy Parowanie „się powiedzie”, gdy atak chybił? Przyjęte: tak.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

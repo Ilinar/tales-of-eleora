@@ -465,3 +465,15 @@ test("próg Zacięcia, łatwiejszy test, obrażenia ze stanów i kości na sesj�
   assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", czasowy: { tury: 1, efekty: [{ trudnosc: "test" }] } }, opis: "" }),
     /nie działa w efekcie nakładanym/);
 });
+
+test("skrypt atutu wraca z Foundry bez zmian; nieznany skrypt to błąd", t => {
+  const dir = katalog(t);
+  const atut = { name: "Wybicie", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 30, skrypt: "poUdanymParowaniu", efekty: [],
+    czasowy: czasowy({ koniec: "nastepnaTuraUzywajacego", efekty: [efekt({ rodzaj: "pula", cel: "obrona", wartosc: -2 })] }) } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  assert.match(fs.readFileSync(path.join(dir, "atuty/wybicie.md"), "utf8"), /skrypt: poUdanymParowaniu/);
+  const d = czytaj(dir, "atuty/wybicie.md").system;
+  assert.equal(d.skrypt, "poUdanymParowaniu");
+  assert.deepEqual(d.czasowy.efekty.map(e => [e.rodzaj, e.cel, e.wartosc]), [["pula", "obrona", -2]]);
+  assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", skrypt: "nieMa" }, opis: "" }), /skrypt/);
+});
