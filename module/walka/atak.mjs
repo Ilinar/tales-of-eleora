@@ -7,7 +7,8 @@ import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
-import { wierszeKarBroniKrotkiej, poUdanymParowaniu } from "../rules/skrypty.mjs";
+import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec } from "../rules/skrypty.mjs";
+import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
   poteznyAtakNaTure } from "../rules/atuty.mjs";
@@ -71,7 +72,7 @@ function opisDzialania(w) {
 }
 
 /** Wiersze puli ataku: atrybut + umiejętność + modyfikatory z karty + sytuacyjne (do zaznaczenia). */
-function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false } = {}) {
+function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc = null } = {}) {
   const s = aktor.system;
   const mody = s.modDomyslne; // stałe kary i premie z zakładki „Ustawienia”
   const zeZnakiem = n => n < 0 ? `−${-n}` : n > 0 ? `+${n}` : "0";
@@ -181,6 +182,16 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false } = {}) {
     return { nazwa: c.nazwa, skrypty: a?.system?.skrypty ?? [],
       bronieCelu: (a?.items ?? []).filter(i => i.type === "bron" && i.system.zalozona).map(i => i.system.rodzaje) };
   }), r));
+  // Pamięć walki: premia za pierwsze trafienie w walce (Rzemiosło: Miecznik), zużywa się po zadaniu obrażeń.
+  const pierwsze = premiaPierwszegoTrafienia(atuty, aktor.pamiec, "obrazenia");
+  if (pierwsze.wartosc) w.push({ etykieta: "EL.Pamiec.pierwszeTrafienie", wartosc: 0, atut: true, premiaObrazen: pierwsze.wartosc,
+    pierwszeTrafienie: true, opis: [game.i18n.format("EL.Walka.opisObrazen", { ile: pierwsze.wartosc }), pierwsze.zrodlo].join(", ") });
+  // Tysiąc Cięć (atak z ramki atutu): Intuicja do puli, obrażenia broni 0, +1 za każde wcześniejsze trafienie celu.
+  if (zdolnosc?.skrypt === "tysiacCiec") {
+    const trafienia = trafieniaTysiacaCiec(cel.aktor ? fromUuidSync(cel.aktor, { strict: false })?.pamiec : null, aktor.uuid);
+    w.push(...wierszeTysiacaCiec({ zrodlo: zdolnosc.nazwa, intuicja: s.atrybuty.intuicja?.pula ?? 0, obrazeniaBroni: bron.obrazenia, trafienia })
+      .map(x => x.tysiacCiec ? { ...x, opis: game.i18n.format("EL.Pamiec.tysiacCiecOpis", { ile: trafienia, nazwa: cel.nazwa ?? "" }) } : x));
+  }
   // Celowanie z atutów: kości przy ataku na Oznaczony cel, obrażenia i przebicie za zużyte poziomy Celowania.
   w.push(...wierszeCelowaniaZAtutow(atuty, { celowanie: p.celowanie, oznaczony: p.oznaczenie })
     .map(x => ({ ...x, opis: x.premiaObrazen || x.premiaPenetracji ? opisDzialania(x) : L("EL.Walka.oznaczenie") })));
@@ -233,7 +244,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const wynik = await przeprowadzTest(aktor, {
     tytul: `${zdolnosc?.nazwa ?? game.i18n.localize(koszt === "reakcja" ? "EL.Atak.okazyjny" : "EL.Atak.tytul")}: ${bron.nazwa}`,
     podtytul: cele.length ? cele.map(c => c.nazwa).join(", ") : game.i18n.localize("EL.Karta.brakCelu"),
-    wiersze: wierszeAtaku(aktor, item, bron, cele, { okazyjny }),
+    wiersze: wierszeAtaku(aktor, item, bron, cele, { okazyjny, zdolnosc }),
     szybki, rodzaj: "atak", trudnosc: false,
     uwaga: cele.length ? "" : game.i18n.localize("EL.Atak.bezCeluUwaga"),
     przedRzutem: wybor => {
@@ -245,6 +256,9 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
         efekty.premiaPenetracji += w.premiaPenetracji ?? 0;
         efekty.nadwyzka += w.nadwyzka ?? 0;
         if (w.stanAtutu) efekty.stanyAtutow.push(w.stanAtutu);
+        // Pamięć walki: po zadaniu obrażeń zużywa premię za pierwsze trafienie albo liczy trafienie Tysiącem Cięć.
+        if (w.pierwszeTrafienie) efekty.pierwszeTrafienie = true;
+        if (w.tysiacCiec) efekty.tysiacCiec = true;
         for (const [stan, ile] of Object.entries(w.poziomStanu ?? {})) {
           efekty.poziomyStanow[stan] = Math.max(efekty.poziomyStanow[stan] ?? 0, ile);
         }
@@ -372,7 +386,9 @@ export function migawkaObrony(aktor, reakcja, niesasiedni = false) {
     zaskoczony: zaskoczonyWObronie({
       zaskoczenie: aktor.maStan("zaskoczenie"), oslepienie: aktor.maStan("oslepienie"), niesasiedni
     }),
-    ochrona: ochronaZAtutow(aktor.system.atuty ?? [])
+    ochrona: ochronaZAtutow(aktor.system.atuty ?? []),
+    // Pancerz za pierwsze otrzymane trafienie w walce (Rzemiosło: Garbarz, Płatnerz); zużywa się po zadaniu obrażeń.
+    pierwszePancerz: premiaPierwszegoTrafienia(aktor.system.atuty ?? [], aktor.pamiec, "pancerz").wartosc
   };
 }
 

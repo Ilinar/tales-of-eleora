@@ -651,7 +651,10 @@
       "skrypty": {
         "karaBroniKrotkiej": "Kara 1 kości dla atakującego bronią inną niż Krótka (gdy trzymasz Krótką)",
         "poUdanymParowaniu": "Po udanym Parowaniu: efekt nakładany na atakującego",
-        "poParowaniuCzat": "Udane Parowanie: {nazwa}. Efekt można nałożyć na: {cel}."
+        "poParowaniuCzat": "Udane Parowanie: {nazwa}. Efekt można nałożyć na: {cel}.",
+        "rozpruwanie": "Drugie trafienie tego samego przeciwnika w jednej turze: przeciwnik zaczyna Krwawić",
+        "tysiacCiec": "Tysiąc Cięć: Intuicja do puli, obrażenia broni 0, +1 obrażeń za każde wcześniejsze trafienie celu",
+        "tysiacCiecObrazenia": "Tysiąc Cięć: obrażenia"
       },
       "warunekOpis": "Kiedy działają efekty z odznaczonym „Działa zawsze”, np. „pod działaniem maści”. Na karcie postaci przy atucie pojawia się pole z tą nazwą do zaznaczenia.",
       "sytuacjaDomyslna": "warunek spełniony",
@@ -673,7 +676,8 @@
         "bron": "Działanie broni", "zamiana": "Umiejętność innym atrybutem", "darmowe": "Darmowe działanie",
         "stan": "Stan po trafieniu", "celowanie": "Celowanie", "kosztRozwoju": "Koszt rozwoju (PD)", "hartPrzeciwnika": "Hart przeciwnika niższy",
         "zamianaUmiejetnosci": "Inna umiejętność zamiast zwykłej",
-        "poteznyAtak": "Potężny Atak", "trudnosc": "Łatwiejszy test"
+        "poteznyAtak": "Potężny Atak", "trudnosc": "Łatwiejszy test",
+        "pierwszyStan": "Pierwsze poziomy stanu w walce przepadają", "pierwszeTrafienie": "Premia przy pierwszym trafieniu w walce"
       },
       "mnoznik": "× nowy poziom",
       "mnoznikOpis": "Koszt każdego poziomu atrybutu to ta liczba razy nowy poziom, zamiast zwykłych 10 (Wola 20). 0: zwykły koszt. Wartość obok dodaje PD za każdy poziom.",
@@ -726,6 +730,12 @@
         "okrzyk": "Okrzyki", "okrzykWzmocnienie": "Okrzyki (mniej sukcesów na wzmocnienie)", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)",
         "heroizmSesji": "Kości Heroizmu na sesję poza limitem", "zaciecie": "Próg Zacięcia broni palnej (niższy o)"
       }
+    },
+    "Pamiec": {
+      "pierwszyStan": "{nazwa}: {ile} × {stan} przepada ({zrodlo}).",
+      "rozpruwanie": "{zrodlo}: drugie trafienie w tej turze, {nazwa} zaczyna Krwawić.",
+      "pierwszeTrafienie": "Pierwsze trafienie w walce",
+      "tysiacCiecOpis": "obrażenia broni 0, +{ile} za wcześniejsze trafienia ({nazwa})"
     },
     "Efekt": {
       "lista": "Efekty czasowe",

@@ -26,7 +26,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 1.15: Kość Heroizmu poza limitem
 - [ ] Przegląd etapu 1
 - [x] Etap 2.1: Kara dla przeciwnika
-- [ ] Etap 2.2: Pamięć przez kilka tur
+- [x] Etap 2.2: Pamięć przez kilka tur
 - [ ] Etap 2.3: Inny wynik ataku
 - [ ] Etap 2.4: Preparaty alchemiczne w walce
 - [ ] Etap 2.5: Automatyczne warunki (Szał, Powalenie, Unieruchomienie, rodzaj broni)
@@ -208,14 +208,14 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 2.2: Pamięć przez kilka tur
 
-- [ ] Rzemiosło: Garbarz (`rzemioslo-garbarz.md`)
-- [ ] Rzemiosło: Miecznik (`rzemioslo-miecznik.md`)
-- [ ] Rzemiosło: Płatnerz (`rzemioslo-platnerz.md`)
-- [ ] Czekota: Wymach (`czekota-wymach.md`)
-- [ ] Zaszczytne Blizny: Krwawa Dziura (`zaszczytne-blizny-krwawa-dziura.md`)
-- [ ] Zaszczytne Blizny: Spalona Skóra (`zaszczytne-blizny-spalona-skora.md`)
-- [ ] Rozpruwanie (`szkoly-fechtunku/rozpruwanie.md`, Szkoła Dzika)
-- [ ] Tysiąc Cięć (`szkoly-fechtunku/tysiac-ciec.md`, Szkoła Łabędzia)
+- [x] Rzemiosło: Garbarz (`rzemioslo-garbarz.md`)
+- [x] Rzemiosło: Miecznik (`rzemioslo-miecznik.md`)
+- [x] Rzemiosło: Płatnerz (`rzemioslo-platnerz.md`)
+- [x] Czekota: Wymach (`czekota-wymach.md`)
+- [x] Zaszczytne Blizny: Krwawa Dziura (`zaszczytne-blizny-krwawa-dziura.md`)
+- [x] Zaszczytne Blizny: Spalona Skóra (`zaszczytne-blizny-spalona-skora.md`)
+- [x] Rozpruwanie (`szkoly-fechtunku/rozpruwanie.md`, Szkoła Dzika)
+- [x] Tysiąc Cięć (`szkoly-fechtunku/tysiac-ciec.md`, Szkoła Łabędzia)
 
 ### Etap 2.3: Inny wynik ataku
 

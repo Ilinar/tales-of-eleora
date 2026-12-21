@@ -23,7 +23,7 @@ export function efektyAtutow(cechy = []) {
 }
 
 /** Rodzaje efektów ze stałą premią na karcie: przy `zawsze: false` działają tylko przy włączonej sytuacji atutu. */
-export const RODZAJE_STALE = ["statystyka", "ochrona", "limit"];
+export const RODZAJE_STALE = ["statystyka", "ochrona", "limit", "pierwszeTrafienie"];
 
 /**
  * Czy karta postaci pokazuje przy atucie przełącznik sytuacji: atut ma nazwaną sytuację (`warunek`) albo stałą premię

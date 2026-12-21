@@ -23,6 +23,7 @@ import { zarejestrujMenuSporu } from "./czat/menu-sporu.mjs";
 import { podepnijRane } from "./czat/rana.mjs";
 import { wczytajPodstawoweAkcje } from "./walka/zdolnosci.mjs";
 import { zarejestrujEfektyCzasowe, podepnijNakladanie, zarejestrujHookiEfektow } from "./walka/efekty-czasowe.mjs";
+import { zarejestrujPamiec } from "./walka/pamiec.mjs";
 import { TWORZENIE_DOMYSLNE } from "./rules/tworzenie.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
@@ -143,6 +144,7 @@ Hooks.once("init", () => {
   zarejestrujMenuSporu();
   zarejestrujRozwoj();
   zarejestrujEfektyCzasowe();
+  zarejestrujPamiec();
   zarejestrujNowaPostac();
   zarejestrujEksport();
 

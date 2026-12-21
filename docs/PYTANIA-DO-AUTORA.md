@@ -110,6 +110,17 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    i ataków bestii? Przyjęte: tylko z założoną bronią Krótką; atak bez broni i bestii też dostaje karę.
 45. **Wybicie** („przeciwnik do końca rundy otrzymuje karę 2 kostek do Obrony”): czy „do końca rundy” znaczy do
    początku następnej tury parującego? Przyjęte: tak. Czy Parowanie „się powiedzie”, gdy atak chybił? Przyjęte: tak.
+46. **Rzemiosło: Garbarz, Płatnerz, Miecznik** („przy pierwszym trafieniu”): czy chodzi o pierwsze trafienie w każdej
+   walce, czy pierwsze po przygotowaniu zbroi albo broni (potem trzeba ją przygotować od nowa)? Przyjęte: pierwsze
+   w każdej walce. Która zbroja jest „skórzana”, a która „stalowa”? Przyjęte: decyduje gracz polem przy atucie na karcie.
+47. **Zaszczytne Blizny: Krwawa Dziura, Spalona Skóra**: czy działają też poza walką (np. pułapka, pożar)? Przyjęte:
+   tylko w walce. Czy Podpalenie, które samo rośnie na koniec tury, to „otrzymany” poziom? Przyjęte: nie.
+48. **Rozpruwanie**: czy liczą się dwa trafienia w turze atakującego, czy w dowolnej turze (np. atak i Atak Okazyjny)?
+   Przyjęte: w dowolnej jednej turze. Czy „1 punkt obrażeń na początku każdej z 3 następnych tur” to zwykłe
+   Krwawienie (poziom 1 na 3 tury, z jego zasadami tamowania i limitem 3 Krwawień)? Przyjęte: tak.
+49. **Tysiąc Cięć**: czy licznik trafień przeciwnika trwa do końca walki? Przyjęte: tak. Czy „podstawowe obrażenia
+   spadają do 0” dotyczy tylko obrażeń broni, a premie (Potężny Atak, flanka) zostają? Przyjęte: tak.
+50. **Czekota: Wymach**: Foundry nie liczy zasięgu broni, więc +1 m gracz uwzględnia sam. Czy to wystarczy?
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

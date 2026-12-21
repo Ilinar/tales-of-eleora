@@ -9,6 +9,7 @@ import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudn
 import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
 import { dodajCelowanie, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
 import { celowanieJakPrecyzja } from "../rules/atuty.mjs";
+import { pamiecWalki, pierwszyStan } from "../rules/pamiec.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -101,7 +102,7 @@ export class EleoraActor extends Actor {
     const def = STANY[id];
     if (!def) return 0;
     if (id === "krwawienie") {
-      if (poziom > 0) return this.zmienStan(id, poziom - (this.stany[id] ?? 0));
+      if (poziom > 0) return (await this.zmienStan(id, poziom - (this.stany[id] ?? 0))) || 0;
       const ids = this.effects.filter(e => e.statuses.has(id)).map(e => e.id);
       if (ids.length) await this.deleteEmbeddedDocuments("ActiveEffect", ids);
       return 0;
@@ -152,7 +153,7 @@ export class EleoraActor extends Actor {
   /** Podpalenie rośnie o 1 na koniec tury. Pochodzące z efektu czasowego rośnie w nim i razem z nim znika. */
   async podsycPodpalenie() {
     const [z] = this.efektStanu("podpalenie") ? [] : this.#stanZEfektow("podpalenie");
-    return z ? this.#zmienStanEfektu(this.items.get(z.id), "podpalenie", z.poziom + 1) : this.zmienStan("podpalenie", 1);
+    return z ? this.#zmienStanEfektu(this.items.get(z.id), "podpalenie", z.poziom + 1) : this.zmienStan("podpalenie", 1, { otrzymany: false });
   }
 
   /** Ikony stanów z efektów czasowych wyrównują się po kolei: szybkie zmiany nie zrobią dwóch takich samych. */
@@ -229,9 +230,16 @@ export class EleoraActor extends Actor {
   /**
    * Zmień poziom stanu o `zmiana` (np. +1 z HUD, −1 prawym klikiem). Krwawienie: plus nakłada jedno nowe o takim
    * poziomie, minus odejmuje poziomy od tych, które skończą się najwcześniej.
-   * @returns {Promise<number>} nowy poziom; 0 także wtedy, gdy Krwawienia nie da się już nałożyć
+   * `otrzymany`: stan przychodzi z zewnątrz (nie np. Podpalenie rosnące na koniec tury), więc liczą się atuty
+   * `pierwszyStan`. Poziomy, które przepadły przez atut, też liczą się jako nałożone.
+   * @returns {Promise<number|false>} nowy poziom; false, gdy Krwawienia nie da się już nałożyć
    */
-  async zmienStan(id, zmiana) {
+  async zmienStan(id, zmiana, { otrzymany = true } = {}) {
+    // Pierwsze poziomy stanu w walce mogą przepaść (Zaszczytne Blizny); Krwawienie sprawdza nalozKrwawienie.
+    if (otrzymany && id !== "krwawienie" && zmiana > 0) {
+      zmiana = await this.#pominPierwszyStan(id, zmiana);
+      if (!zmiana) return this.stany[id] ?? 0;
+    }
     if (id !== "krwawienie" && zmiana > 0) {
       // Nowy stan nakłada się osobno, nawet gdy taki sam daje już efekt czasowy: zostaje, kiedy tamten minie.
       if (!STANY[id]) return 0;
@@ -241,7 +249,7 @@ export class EleoraActor extends Actor {
       return this.stany[id] ?? 0;
     }
     if (id !== "krwawienie") return this.ustawStan(id, (this.stany[id] ?? 0) + zmiana);
-    if (zmiana > 0) return await this.nalozKrwawienie({ poziom: zmiana }) ? this.stany[id] ?? 0 : 0;
+    if (zmiana > 0) return await this.nalozKrwawienie({ poziom: zmiana }) ? this.stany[id] ?? 0 : false;
     for (let i = 0; i < -zmiana; i++) {
       const po = odejmijPoziom(this.krwawienia);
       if (!po) break;
@@ -254,8 +262,9 @@ export class EleoraActor extends Actor {
   #kolejkaKrwawien = Promise.resolve();
 
   /**
-   * Nałóż jedno Krwawienie (domyślnie poziom 1 na 3 tury). Czwarte się nie nakłada.
-   * @returns {Promise<boolean>} czy nałożono
+   * Nałóż jedno Krwawienie (domyślnie poziom 1 na 3 tury). Czwarte się nie nakłada. Pierwsze poziomy w walce mogą
+   * przepaść przez atut (`pierwszyStan`), chyba że `bezAtutow`.
+   * @returns {Promise<boolean>} czy nałożono (przepadłe przez atut też się liczą)
    */
   nalozKrwawienie(dane = {}) {
     const praca = this.#kolejkaKrwawien.then(() => this.#nalozKrwawienie(dane));
@@ -264,6 +273,11 @@ export class EleoraActor extends Actor {
   }
 
   async #nalozKrwawienie(dane) {
+    if (!dane.bezAtutow) {
+      const poziom = await this.#pominPierwszyStan("krwawienie", daneKrwawienia(dane).poziom);
+      if (!poziom) return true;
+      dane = { ...dane, poziom };
+    }
     if (!moznaNalozyc(this.krwawienia)) {
       await naCzat(game.i18n.format("EL.Krwawienie.zaDuzo", { nazwa: foundry.utils.escapeHTML(this.name) }), { aktor: this });
       return false;
@@ -384,7 +398,8 @@ export class EleoraActor extends Actor {
       return game.i18n.format("EL.Rana.umieraBezTabeli", { nazwa: this.name });
     }
     await this.setFlag(SYSTEM_ID, "umierajacy", { miejsce: miejsce ?? null, najnizsze: zdrowie });
-    if (!this.maStan("krwawienie")) await this.ustawStan("krwawienie", 1);
+    // Krwawienie umierającego to nie otrzymany stan: atuty go nie zatrzymają.
+    if (!this.maStan("krwawienie")) await this.nalozKrwawienie({ poziom: 1, bezAtutow: true });
     return game.i18n.format("EL.Rana.umiera", { nazwa: this.name, trudnosc: trudnoscTamowania(this.krwawienia) });
   }
 
@@ -532,6 +547,45 @@ export class EleoraActor extends Actor {
   async dodajCel(cel) {
     // Wpis, który już jest, zostaje bez zmian (dodanie 0 poziomów).
     return this.update({ "system.walka.cele": dodajCelowanie(this.system.walka.cele, cel, { ile: 0 }) });
+  }
+
+  /* ---------- Pamięć walki (rules/pamiec.mjs) ---------- */
+
+  /** Id trwającej walki, w której bierze udział postać („” poza walką). */
+  get idWalki() {
+    return game.combats.find(c => c.started && c.combatants.some(k => k.actor?.uuid === this.uuid))?.id ?? "";
+  }
+
+  /** Pamięć tej walki (null poza walką). */
+  get pamiec() {
+    return pamiecWalki(this.getFlag(SYSTEM_ID, "pamiec"), this.idWalki);
+  }
+
+  /** Zapisz pamięć walki w całości (setFlag scaliłby ją ze starą). */
+  async zapiszPamiec(pamiec) {
+    if (!pamiec) return;
+    if (this.getFlag(SYSTEM_ID, "pamiec")) await this.unsetFlag(SYSTEM_ID, "pamiec");
+    await this.setFlag(SYSTEM_ID, "pamiec", pamiec);
+  }
+
+  /** Koniec walki: pamięć znika. */
+  async wyczyscPamiec() {
+    if (this.getFlag(SYSTEM_ID, "pamiec")) await this.unsetFlag(SYSTEM_ID, "pamiec");
+  }
+
+  /**
+   * Efekt `pierwszyStan` (Zaszczytne Blizny): pierwsze poziomy stanu w walce przepadają, z wpisem na czacie.
+   * @returns {Promise<number>} ile poziomów nałożyć
+   */
+  async #pominPierwszyStan(id, poziom) {
+    const w = pierwszyStan(this.system.atuty ?? [], this.pamiec, id, poziom);
+    if (!w.zignorowane) return poziom;
+    await this.zapiszPamiec(w.pamiec);
+    const e = foundry.utils.escapeHTML;
+    await naCzat(game.i18n.format("EL.Pamiec.pierwszyStan", {
+      nazwa: e(this.name), ile: w.zignorowane, stan: game.i18n.localize(`EL.Stan.${id}.nazwa`), zrodlo: e(w.zrodlo)
+    }), { aktor: this });
+    return w.poziom;
   }
 
   /** Czyści listę celów (koniec walki, reset). */

@@ -342,7 +342,13 @@ export const EFEKTY_ATUTOW = {
   // Trudność testu niższa o `wartosc` (rules/atuty.mjs → wierszeTrudnosciZAtutow): cel to umiejętność (Cyrulik: medycyna)
   // albo `test` (każdy test); `okrzyk`: wzmocnienie okrzyku („za każde N sukcesów”) wymaga o tyle sukcesów mniej,
   // najmniej 1 (Silny Krzyk).
-  trudnosc: { cele: ["test", "okrzyk", ...Object.keys(UMIEJETNOSCI)] }
+  trudnosc: { cele: ["test", "okrzyk", ...Object.keys(UMIEJETNOSCI)] },
+  // Pamięć walki (rules/pamiec.mjs): pierwsze `wartosc` poziomów stanu otrzymanych w walce się nie nakłada
+  // (Zaszczytne Blizny: Krwawa Dziura, Spalona Skóra).
+  pierwszyStan: { cele: ["krwawienie", "podpalenie"] },
+  // Pierwsze trafienie w walce: `pancerz` +wartość Pancerza przy pierwszym otrzymanym trafieniu (Garbarz, Płatnerz),
+  // `obrazenia` +wartość obrażeń przy pierwszym zadanym (Miecznik). Liczy się trafienie, za które zadano obrażenia.
+  pierwszeTrafienie: { cele: ["pancerz", "obrazenia"] }
 };
 
 /** Cele efektu „bron”, które mogą rosnąć z liczbą (pole `zaKazde`); poziomy stanu nie. */
@@ -364,11 +370,17 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * - `karaBroniKrotkiej`: kto atakuje postać trzymającą broń Krótką, bronią inną niż Krótka, ma 1 kość mniej
  *   (Specjalizacja w Broni: Krótka);
  * - `poUdanymParowaniu`: po Parowaniu, po którym atak chybił, czat pokazuje przycisk „Nałóż” z efektem nakładanym
- *   atutu (pole `czasowy`) na atakującego (Wybicie).
+ *   atutu (pole `czasowy`) na atakującego (Wybicie);
+ * - `rozpruwanie`: po drugim trafieniu tego samego przeciwnika w jednej turze przeciwnik dostaje Krwawienie
+ *   (poziom 1 na 3 tury); liczą się obrażenia zadane z karty ataku (walka/pamiec.mjs);
+ * - `tysiacCiec`: atak z akcji tego atutu: +Intuicja do puli, obrażenia broni 0, +1 obrażenie za każde wcześniejsze
+ *   trafienie tego przeciwnika Tysiącem Cięć w tej walce.
  */
 export const SKRYPTY_ATUTOW = {
   karaBroniKrotkiej: { etykieta: "EL.Atut.skrypty.karaBroniKrotkiej" },
-  poUdanymParowaniu: { etykieta: "EL.Atut.skrypty.poUdanymParowaniu" }
+  poUdanymParowaniu: { etykieta: "EL.Atut.skrypty.poUdanymParowaniu" },
+  rozpruwanie: { etykieta: "EL.Atut.skrypty.rozpruwanie" },
+  tysiacCiec: { etykieta: "EL.Atut.skrypty.tysiacCiec" }
 };
 
 export const WARUNKI_ATAKU = ["bezBroni", "wrecz", "dystans", "okazyjny", "celowanie"];

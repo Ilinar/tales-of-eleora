@@ -477,3 +477,16 @@ test("skrypt atutu wraca z Foundry bez zmian; nieznany skrypt to błąd", t => {
   assert.deepEqual(d.czasowy.efekty.map(e => [e.rodzaj, e.cel, e.wartosc]), [["pula", "obrona", -2]]);
   assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", skrypt: "nieMa" }, opis: "" }), /skrypt/);
 });
+
+test("pamięć walki: pierwszy stan i pierwsze trafienie wracają z Foundry; w efekcie nakładanym to błąd", t => {
+  const dir = katalog(t);
+  const atut = { name: "Garbarz", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 30, skrypt: "rozpruwanie", warunek: "przygotowana zbroja",
+    efekty: [efekt({ rodzaj: "pierwszeTrafienie", cel: "pancerz", wartosc: 1, zawsze: false }), efekt({ rodzaj: "pierwszyStan", cel: "krwawienie", wartosc: 1 })] } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  const d = czytaj(dir, "atuty/garbarz.md").system;
+  assert.equal(d.skrypt, "rozpruwanie");
+  assert.deepEqual(d.efekty.map(e => [e.rodzaj, e.cel, e.wartosc, e.zawsze]), [["pierwszeTrafienie", "pancerz", 1, false], ["pierwszyStan", "krwawienie", 1, true]]);
+  assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", czasowy: { tury: 1, efekty: [{ pierwszyStan: "krwawienie" }] } }, opis: "" }),
+    /nie działa w efekcie nakładanym/);
+  assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [{ pierwszyStan: "zatrucie" }] }, opis: "" }), /zatrucie/);
+});

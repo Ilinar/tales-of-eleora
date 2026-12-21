@@ -41,3 +41,16 @@ export function wierszeKarBroniKrotkiej(cele, rodzajeAtakujacego = []) {
  */
 export const poUdanymParowaniu = (skrypty = [], { reakcja, trafienie }) =>
   reakcja === "parowanie" && !trafienie ? skrypty.filter(s => s.skrypt === "poUdanymParowaniu") : [];
+
+/**
+ * Wiersze okna ataku z Tysiąca Cięć (`tysiacCiec`, atak z ramki atutu): Intuicja do puli, podstawowe obrażenia broni
+ * spadają do 0, a każde wcześniejsze trafienie tego celu Tysiącem Cięć w tej walce daje +1 obrażeń.
+ * @param {{zrodlo: string, intuicja: number, obrazeniaBroni: number, trafienia: number}} d
+ */
+export function wierszeTysiacaCiec({ zrodlo, intuicja, obrazeniaBroni, trafienia }) {
+  return [
+    { etykieta: "EL.Atrybut.intuicja", wartosc: Number(intuicja) || 0, atut: true, opis: zrodlo },
+    { etykieta: "EL.Atut.skrypty.tysiacCiecObrazenia", wartosc: 0, atut: true, tysiacCiec: true,
+      premiaBroni: -(Number(obrazeniaBroni) || 0), premiaObrazen: Number(trafienia) || 0 }
+  ];
+}

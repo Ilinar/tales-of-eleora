@@ -11,6 +11,7 @@ import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany } from "../rule
 import { cechyBroni } from "../rules/bron.mjs";
 import { wydajHeroizm } from "../rules/heroizm.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
+import { poTrafieniu } from "../walka/pamiec.mjs";
 
 const SZABLON = `systems/${SYSTEM_ID}/templates/czat/karta.hbs`;
 
@@ -52,7 +53,8 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   const e = karta.atak.efekty ?? {};
   // Przebicie Pancerza: z broni (rodzaje + pole „penetracjaMod”) i z okna ataku (Precyzja, efekty atutów).
   const wspolne = {
-    pancerz: o.pancerz, odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona,
+    // Pierwsze otrzymane trafienie w walce: Pancerz z atutu (Rzemiosło: Garbarz, Płatnerz), zapisany przy obronie.
+    pancerz: o.pancerz + (o.pierwszePancerz ?? 0), odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona,
     penetracja: (b.penetracja ?? 0) + (e.premiaPenetracji ?? 0), nadwyzka: (b.nadwyzka ?? 0) + (e.nadwyzka ?? 0)
   };
   const glowne = policzObrazenia({
@@ -266,11 +268,13 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null }) {
   // Stan z broni: tyle poziomów, ile wynika z broni i atutów (np. 3 Krwawienia).
   if (stan) {
     // Czwarte Krwawienie się nie nakłada: przycisk zostaje do użycia.
-    if (!await aktor.zmienStan(stan, wynik.stany?.find(s => s.id === stan)?.poziom ?? 1)) return;
+    if (await aktor.zmienStan(stan, wynik.stany?.find(s => s.id === stan)?.poziom ?? 1) === false) return;
   } else {
     await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa, miejsce: karta.atak.miejsce });
   }
   await zmienKarte(message, { typ: "zastosowano", cel, klucz });
+  // Pamięć walki po trafieniu (pierwsze trafienie, Rozpruwanie, Tysiąc Cięć): po oznaczeniu karty, żeby drugi klik nie liczył się dwa razy.
+  if (!stan) await poTrafieniu(karta, c, aktor);
 }
 
 /* ---------- Rejestracja ---------- */

@@ -949,3 +949,56 @@ test("Wybicie: efekt do nałożenia tylko po Parowaniu, po którym atak chybił"
   assert.equal(poUdanymParowaniu(skrypty, { reakcja: "parowanie", trafienie: true }).length, 0);
   assert.equal(poUdanymParowaniu(skrypty, { reakcja: "unik", trafienie: false }).length, 0);
 });
+
+import { pamiecWalki, kluczTury, pierwszyStan, premiaPierwszegoTrafienia, zuzyjPierwsze, zapiszTrafienie, trafieniaTysiacaCiec } from "../module/rules/pamiec.mjs";
+import { wierszeTysiacaCiec } from "../module/rules/skrypty.mjs";
+
+test("pamięć walki: zapis z innej walki się nie liczy, poza walką pamięci nie ma", () => {
+  assert.equal(pamiecWalki({ walka: "a", stany: { krwawienie: 1 } }, ""), null);
+  assert.deepEqual(pamiecWalki({ walka: "a", stany: { krwawienie: 1 } }, "b"), { walka: "b" });
+  assert.deepEqual(pamiecWalki({ walka: "a", stany: { krwawienie: 1 } }, "a").stany, { krwawienie: 1 });
+  assert.equal(kluczTury({ started: false, id: "a", round: 1, turn: 0 }), null);
+  assert.equal(kluczTury({ started: true, id: "a", round: 2, turn: 3 }), "a|2|3");
+});
+
+test("Zaszczytne Blizny: pierwszy poziom stanu w walce przepada, kolejne już nie", () => {
+  const efekty = [{ rodzaj: "pierwszyStan", cel: "krwawienie", wartosc: 1, zrodlo: "Krwawa Dziura" }];
+  const a = pierwszyStan(efekty, { walka: "w" }, "krwawienie", 2);
+  assert.deepEqual([a.poziom, a.zignorowane, a.zrodlo], [1, 1, "Krwawa Dziura"]);
+  const b = pierwszyStan(efekty, a.pamiec, "krwawienie", 1);
+  assert.deepEqual([b.poziom, b.zignorowane], [1, 0]);
+  assert.equal(pierwszyStan(efekty, { walka: "w" }, "podpalenie", 1).zignorowane, 0);
+  assert.equal(pierwszyStan(efekty, null, "krwawienie", 1).zignorowane, 0);
+});
+
+test("pierwsze trafienie w walce: premia do zużycia, wyłączony efekt się nie liczy", () => {
+  const efekty = [{ rodzaj: "pierwszeTrafienie", cel: "pancerz", wartosc: 1, zrodlo: "Garbarz" },
+    { rodzaj: "pierwszeTrafienie", cel: "pancerz", wartosc: 1, zrodlo: "Płatnerz", zawsze: false },
+    { rodzaj: "pierwszeTrafienie", cel: "obrazenia", wartosc: 1, zrodlo: "Miecznik" }];
+  assert.deepEqual(premiaPierwszegoTrafienia(efekty, { walka: "w" }, "pancerz"), { wartosc: 1, zrodlo: "Garbarz" });
+  assert.equal(premiaPierwszegoTrafienia(efekty, zuzyjPierwsze({ walka: "w" }, "pancerz"), "pancerz").wartosc, 0);
+  assert.equal(premiaPierwszegoTrafienia(efekty, zuzyjPierwsze({ walka: "w" }, "pancerz"), "obrazenia").wartosc, 1);
+  assert.equal(premiaPierwszegoTrafienia(efekty, null, "obrazenia").wartosc, 0);
+});
+
+test("trafienia: liczone od atakującego w turze (Rozpruwanie) i Tysiącem Cięć w walce", () => {
+  let p = { walka: "w" };
+  let r = zapiszTrafienie(p, { od: "A", tura: "w|1|0" });
+  assert.equal(r.wTurze, 1);
+  r = zapiszTrafienie(r.pamiec, { od: "B", tura: "w|1|0" });
+  assert.equal(r.wTurze, 1);
+  r = zapiszTrafienie(r.pamiec, { od: "A", tura: "w|1|0", tysiacCiec: true });
+  assert.equal(r.wTurze, 2);
+  r = zapiszTrafienie(r.pamiec, { od: "A", tura: "w|1|1", tysiacCiec: true });
+  assert.equal(r.wTurze, 1);
+  assert.equal(trafieniaTysiacaCiec(r.pamiec, "A"), 2);
+  assert.equal(trafieniaTysiacaCiec(r.pamiec, "B"), 0);
+  assert.equal(trafieniaTysiacaCiec(null, "A"), 0);
+  assert.deepEqual(zapiszTrafienie(null, { od: "A", tura: "x" }), { pamiec: null, wTurze: 0 });
+});
+
+test("Tysiąc Cięć: Intuicja do puli, obrażenia broni do zera, +1 za każde wcześniejsze trafienie", () => {
+  const w = wierszeTysiacaCiec({ zrodlo: "Tysiąc Cięć", intuicja: 3, obrazeniaBroni: 4, trafienia: 2 });
+  assert.deepEqual(w.map(x => [x.wartosc, x.premiaBroni ?? 0, x.premiaObrazen ?? 0]), [[3, 0, 0], [0, -4, 2]]);
+  assert.equal(w[1].tysiacCiec, true);
+});

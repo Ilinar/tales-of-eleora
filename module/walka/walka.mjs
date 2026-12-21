@@ -113,8 +113,9 @@ export function zarejestrujHookiWalki() {
     if (!game.user.isActiveGM) return;
     for (const c of walka.combatants) {
       c.actor?.zdejmijAutoZaskoczenie?.();
-      // Celowanie i Oznaczenie trwają do końca walki.
+      // Celowanie i Oznaczenie trwają do końca walki, tak samo pamięć walki (atuty „pierwszy raz w walce”).
       c.actor?.wyczyscCele?.();
+      c.actor?.wyczyscPamiec?.();
     }
   });
   // Usunięty żeton znika z list Celowania (aktorzy ze świata i niepowiązane żetony na scenach)
