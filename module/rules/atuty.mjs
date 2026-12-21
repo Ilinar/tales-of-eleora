@@ -193,6 +193,22 @@ export function wierszeObronyZCelowania(efekty, poziom = 0) {
 export const celowanieJakPrecyzja = efekty => efekty.some(e => e.rodzaj === "celowanie" && e.cel === "precyzja");
 
 /**
+ * Obniżenie Hartu przeciwnika (efekt `hartPrzeciwnika`) jako wiersze okna testu (0 kości, pole `hartPrzeciwnika`):
+ * tylko przy teście tą umiejętnością (cel) albo każdym (cel „test”). Zaznaczone trafiają na kartę testu spornego
+ * i odejmują kości przeciwnikowi, który odpowiada Hartem.
+ * @param {object[]} efekty
+ * @param {string|null} umiejetnosc  umiejętność testującego (null: sam atrybut albo statystyka)
+ */
+export function wierszeHartuZAtutow(efekty, umiejetnosc = null) {
+  return efekty.filter(e => e.rodzaj === "hartPrzeciwnika" && (e.cel === "test" || (umiejetnosc && e.cel === umiejetnosc)))
+    .map(e => ({ etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true, hartPrzeciwnika: n(e.wartosc) }));
+}
+
+/** Kara do Hartu z zaznaczonych wierszy okna testu: [{nazwa, wartosc}] do zapisania na karcie testu spornego. */
+export const karaHartu = wiersze => wiersze.filter(w => w.aktywne && w.hartPrzeciwnika)
+  .map(w => ({ nazwa: w.nazwa ?? w.etykieta, wartosc: w.hartPrzeciwnika }));
+
+/**
  * Działanie broni z atutów (efekt `bron`) jako wiersze okna ataku (0 kości): dodatkowe przebicie Pancerza, poziomy
  * Krwawienia/Oszołomienia z broni, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia (`premiaObrazen`).
  * `zawsze: false` = do zaznaczenia w oknie. Efekt z polem `atak` pojawia się tylko przy pasującym ataku.

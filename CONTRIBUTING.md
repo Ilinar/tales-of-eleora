@@ -337,6 +337,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
 | `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji; `inne` tylko pisze w czacie | `nazwa`, `opis` |
 | `celowanie` | `oznaczenie`, `obrazenia`, `penetracja`, `obrona`, `precyzja` | `oznaczenie`: tyle kości przy ataku na Oznaczony cel; `obrazenia` i `penetracja`: tyle obrażeń albo przebicia Pancerza za każdy poziom Celowania zużyty w ataku; `obrona`: tyle kości Obrony za każdy poziom Celowania na atakującym; `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy postać ma założoną broń z Precyzją | `wartosc`, `zawsze` |
+| `hartPrzeciwnika` | umiejętność testującego, np. `perswazja`, albo `test` (każdy test) | w teście spornym, w którym przeciwnik odpowiada Hartem, przeciwnik rzuca o tyle kości mniej (pozycja w oknie testu, gdy zaznaczysz przeciwnika) | `wartosc`, `zawsze` |
 | `kosztRozwoju` | atrybut, np. `krzepa`, albo `nowaUmiejetnosc` | zmienia koszt rozwoju w PD (karta i kreator postaci): przy atrybucie `wartosc` to PD więcej za każdy poziom, a `mnoznik` zastępuje zwykły koszt „10 × nowy poziom” (Wola 20); `nowaUmiejetnosc`: PD więcej za naukę umiejętności od zera | `wartosc`, `mnoznik` |
 | `stan` | stan z karty postaci, np. `krwawienie`, `oszolomienie`, `powalenie`, `unieruchomienie`, `odsloniecie` | po trafieniu karta ataku pokazuje przycisk „Nałóż: stan” (gracz albo MG klika, system nie nakłada sam) | `wartosc` (poziom), `prog`, `typ`, `atak`, `rodzajBroni`, `coIlePrzebic`, `zawsze` |
 
@@ -447,6 +448,12 @@ efekty:
   - limit: celowanie             # Celność: do 4 poziomów Celowania na jednym przeciwniku
     wartosc: 1
   - celowanie: oznaczenie        # Wyraźny Znak: +1 kość przy ataku na Oznaczony cel
+    wartosc: 1
+```
+
+```yaml
+efekty:
+  - hartPrzeciwnika: perswazja   # Przekonujący: przeciwnik odpowiadający Hartem rzuca 1 kość mniej
     wartosc: 1
 ```
 

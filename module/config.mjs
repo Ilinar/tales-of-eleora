@@ -318,6 +318,9 @@ export const EFEKTY_ATUTOW = {
   // a `mnoznik` zastępuje zwykły mnożnik „× nowy poziom” (Łabędziej Krwi); `nowaUmiejetnosc`: PD więcej za naukę
   // umiejętności od zera (Stary).
   kosztRozwoju: { cele: [...Object.keys(ATRYBUTY), "nowaUmiejetnosc"] },
+  // Hart przeciwnika niższy o `wartosc`, gdy w teście spornym odpowiada Hartem (walka/spor.mjs). Cel: umiejętność
+  // testującego (Przekonujący: perswazja) albo `test` (każdy test, np. Szantażysta).
+  hartPrzeciwnika: { cele: ["test", ...Object.keys(UMIEJETNOSCI)] },
   // Stan po trafieniu (cel: stan z STANY, wartosc: poziom), np. Rębacz: Powalenie od 5 obrażeń. Pola: `prog` (od ilu
   // obrażeń, 0 = każde trafienie), `typ` (tylko przy obrażeniach tego typu), `atak`, `rodzajBroni`, `coIlePrzebic`.
   stan:       { cele: Object.keys(STANY) }

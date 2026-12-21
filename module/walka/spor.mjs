@@ -61,6 +61,14 @@ async function czekajacyCel(message, i) {
   return { karta, aktor };
 }
 
+/** Kara do Hartu z atutów testującego (Przekonujący…), gdy cel odpowiada Hartem: wiersze okna odpowiedzi. */
+function wierszeKaryHartu(spor, test) {
+  if (test.statystyka !== "hart") return [];
+  return (spor.hart ?? []).map(h => ({
+    etykieta: h.nazwa, wartosc: -Math.abs(Number(h.wartosc) || 0), opis: game.i18n.format("EL.Spor.hartKara", { nazwa: spor.inicjator })
+  }));
+}
+
 /**
  * Właściciel celu odpowiada na test sporny z karty `message` (cel nr `i`).
  */
@@ -73,7 +81,7 @@ export async function odpowiedzNaSpor(message, i, { szybki = false } = {}) {
   const wynik = await przeprowadzTest(aktor, {
     tytul: `${nazwaTestu(karta.spor.test)}: ${aktor.name}`,
     podtytul: game.i18n.format("EL.Spor.odpowiedzNa", { nazwa: karta.tytul }),
-    wiersze: wierszeTestu(aktor, test), szybki, trudnosc: false,
+    wiersze: [...wierszeTestu(aktor, test), ...wierszeKaryHartu(karta.spor, test)], szybki, trudnosc: false,
     dodatki: { test, odpowiedz: { wiadomosc: message.id, cel: i, spor: true } }
   });
   if (!wynik) return;

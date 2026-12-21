@@ -720,3 +720,16 @@ test("Splendor i Inicjatywa z atutów; premia Inicjatywy w obu formułach", () =
   assert.deepEqual(wierszePuliZAtutow(k, ["okrzyk"]).map(w => [w.etykieta, w.wartosc]), [["Czarciousty", -1]]);
   assert.deepEqual(wierszePuliZAtutow(k, ["test", "charyzma"]), []);
 });
+
+import { wierszeHartuZAtutow, karaHartu } from "../module/rules/atuty.mjs";
+
+test("Hart przeciwnika z atutów: wiersz tylko przy pasującej umiejętności, zaznaczone idą na kartę sporu", () => {
+  const e = efektyAtutow([atut("Przekonujący", [efekt("hartPrzeciwnika", "perswazja")]),
+    atut("Szantażysta", [efekt("hartPrzeciwnika", "test", { zawsze: false })])]);
+  assert.deepEqual(wierszeHartuZAtutow(e, "zastraszanie").map(w => [w.etykieta, w.aktywne]), [["Szantażysta", false]]);
+  const w = wierszeHartuZAtutow(e, "perswazja");
+  assert.deepEqual(w.map(x => [x.etykieta, x.wartosc, x.hartPrzeciwnika, x.aktywne]), [["Przekonujący", 0, 1, true], ["Szantażysta", 0, 1, false]]);
+  assert.deepEqual(karaHartu(w), [{ nazwa: "Przekonujący", wartosc: 1 }]);
+  assert.deepEqual(karaHartu(w.map(x => ({ ...x, aktywne: true, nazwa: x.etykieta }))).map(h => h.nazwa), ["Przekonujący", "Szantażysta"]);
+  assert.deepEqual(wierszeHartuZAtutow(e, null).map(x => x.etykieta), ["Szantażysta"]);
+});

@@ -15,7 +15,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 1.4: Rozszerzenia Celowania
 - [x] Etap 1.5: Koszt rozwoju
 - [x] Etap 1.6: Splendor i Inicjatywa
-- [ ] Etap 1.7: Hart przeciwnika w teście spornym
+- [x] Etap 1.7: Hart przeciwnika w teście spornym
 - [ ] Etap 1.8: Inna umiejętność zamiast zwykłej
 - [ ] Etap 1.9: Inny atrybut w Obronie
 - [ ] Etap 1.10: Premia równa atrybutowi
@@ -136,10 +136,10 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 1.7: Hart przeciwnika w teście spornym
 
-- [ ] Przekonujący (`przekonujacy.md`): jest w kompendium bez obniżenia Hartu
-- [ ] Straszny (`straszny.md`)
-- [ ] Wiarygodny (`wiarygodny.md`)
-- [ ] Szantażysta (`szantazysta.md`)
+- [x] Przekonujący (`przekonujacy.md`)
+- [x] Straszny (`straszny.md`)
+- [x] Wiarygodny (`wiarygodny.md`)
+- [x] Szantażysta (`szantazysta.md`)
 
 ### Etap 1.8: Inna umiejętność zamiast zwykłej
 

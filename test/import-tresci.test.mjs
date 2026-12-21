@@ -340,7 +340,7 @@ test("Celowanie z atutów wraca z Foundry bez zmian; złe pola dają błąd po p
   const plik = (e, naglowek = {}) => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e], ...naglowek }, opis: "" });
   assert.throws(() => plik({ celowanie: "precyzja", wartosc: 2 }), /nie ma liczby/);
   assert.throws(() => plik({ celowanie: "trafienie" }), /nieznany cel/);
-  assert.throws(() => plik({ pula: "atak" }, { czasowy: { tury: 1, efekty: [{ celowanie: "oznaczenie" }] } }), /działa u atakującego/);
+  assert.throws(() => plik({ pula: "atak" }, { czasowy: { tury: 1, efekty: [{ celowanie: "oznaczenie" }] } }), /nie działa w efekcie nakładanym/);
 });
 
 test("koszt rozwoju wraca z Foundry bez zmian; złe pola dają błąd po polsku", t => {
@@ -360,4 +360,16 @@ test("koszt rozwoju wraca z Foundry bez zmian; złe pola dają błąd po polsku"
   assert.throws(() => plik({ kosztRozwoju: "nowaUmiejetnosc", mnoznik: 5 }), /„mnoznik” działa tylko przy „kosztRozwoju” z atrybutem/);
   assert.throws(() => plik({ pula: "atak", mnoznik: 2 }), /„mnoznik” działa tylko/);
   assert.throws(() => plik({ kosztRozwoju: "krzepa", zawsze: false }), /działa zawsze/);
+});
+
+test("Hart przeciwnika wraca z Foundry bez zmian; w efekcie nakładanym to błąd", t => {
+  const dir = katalog(t);
+  const efekty = [efekt({ rodzaj: "hartPrzeciwnika", cel: "blef" }), efekt({ rodzaj: "hartPrzeciwnika", cel: "test", zawsze: false })];
+  const atut = { name: "Kłamca", type: "cecha", system: { opis: "", rodzaj: "pozytywna", koszt: 10, efekty, czasowy: czasowy() } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  assert.deepEqual(czytaj(dir, "atuty/klamca.md").system.efekty.map(e => [e.rodzaj, e.cel, e.wartosc, e.zawsze]),
+    [["hartPrzeciwnika", "blef", 1, true], ["hartPrzeciwnika", "test", 1, false]]);
+  const plik = naglowek => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", ...naglowek }, opis: "" });
+  assert.throws(() => plik({ efekty: [{ hartPrzeciwnika: "smok" }] }), /nieznany cel/);
+  assert.throws(() => plik({ czasowy: { tury: 1, efekty: [{ hartPrzeciwnika: "blef" }] } }), /nie działa w efekcie nakładanym/);
 });

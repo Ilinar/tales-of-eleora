@@ -363,6 +363,8 @@
       }
     },
     "Spor": {
+      "hartOpis": "Hart przeciwnika −{ile}, gdy odpowiada Hartem",
+      "hartKara": "atut postaci {nazwa}",
       "tytul": "Test sporny",
       "z": "Test sporny z",
       "przeciwnikRzuca": "Przeciwnik rzuca:",
@@ -652,7 +654,7 @@
         "pula": "Kości do puli", "statystyka": "Statystyka", "limit": "Limit (Akcje, Reakcje, Celowanie)",
         "obrazenia": "Typ zadawanych obrażeń", "ochrona": "Mniej otrzymanych obrażeń", "reakcja": "Nowa reakcja",
         "bron": "Działanie broni", "zamiana": "Umiejętność innym atrybutem", "darmowe": "Darmowe działanie",
-        "stan": "Stan po trafieniu", "celowanie": "Celowanie", "kosztRozwoju": "Koszt rozwoju (PD)"
+        "stan": "Stan po trafieniu", "celowanie": "Celowanie", "kosztRozwoju": "Koszt rozwoju (PD)", "hartPrzeciwnika": "Hart przeciwnika niższy"
       },
       "mnoznik": "× nowy poziom",
       "mnoznikOpis": "Koszt każdego poziomu atrybutu to ta liczba razy nowy poziom, zamiast zwykłych 10 (Wola 20). 0: zwykły koszt. Wartość obok dodaje PD za każdy poziom.",
@@ -718,6 +720,7 @@
       "zaKazde": "za: {co}", "zaKazdeIle": "za każde {coIle}: {co}",
       "stan": "Po trafieniu: {stan}",
       "koszt": "{ile} PD za poziom", "kosztNowej": "{ile} PD",
+      "hart": "Hart przeciwnika −{ile} ({cel})",
       "kosztMnoznik": "{mnoznik} PD × nowy poziom",
       "rosnieOpis": {
         "okrzyk": "Zaznaczone: liczy się tyle razy, ile Zaliczeń dał okrzyk (przy 2 Zaliczeniach Atak +1 daje +2). Gdy okrzyk nie liczy Zaliczeń (0 w polu wymaganych sukcesów), liczbę wpisuje się w czacie przy przycisku „Nałóż”. Bez zaznaczenia działa raz.",

@@ -4,7 +4,7 @@ import { zrodlaTestu, zrodlaZeStanow, zakresyTestu } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
 import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
-import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, wierszeHartuZAtutow, karaHartu } from "../rules/atuty.mjs";
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
@@ -73,20 +73,29 @@ export function wierszeZamianyAtrybutu(efekty, test) {
  * @param {Function} [o.przedRzutem]  (wybor) => void|false; może zmienić wybór albo przerwać
  * @param {object[]} [o.dodatkoweRzuty]  np. rzut miejsca trafienia
  * @param {string} [o.spor]          klucz testu (kluczTestu); gdy są zaznaczone cele, okno proponuje test sporny
+ * @param {string} [o.umiejetnosc]   umiejętność testującego dla atutów obniżających Hart przeciwnika (domyślnie
+ *   z `dodatki.test`; okrzyk podaje swoją)
  * @returns {Promise<{message: ChatMessage, karta: object, ocena: object, wybor: object}|null>}
  */
 export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, szybki = false, rodzaj = "test", prog = 4,
   trudnosc = true, domyslnaTrudnosc = 0, wzmocnienia = null, minimum = 0, dodatki = {}, przedRzutem = null,
-  dodatkoweRzuty = [], uwaga = "", spor = null }) {
+  dodatkoweRzuty = [], uwaga = "", spor = null, umiejetnosc = null }) {
   // Test sporny: tylko z okna (Shift+klik rzuca zwykły test), gdy są zaznaczone cele inne niż testujący.
   const cele = spor && !szybki ? celeSporu(aktor) : [];
+  // Atuty obniżające Hart przeciwnika (Przekonujący…): tylko gdy jest z kim się spierać.
+  if (cele.length) wiersze = [...wiersze, ...wierszeHartuZAtutow(aktor.system.atuty ?? [], umiejetnosc ?? dodatki.test?.umiejetnosc ?? null)
+    .map(w => ({ ...w, opis: game.i18n.format("EL.Spor.hartOpis", { ile: w.hartPrzeciwnika }) }))];
   const opcjeSporu = cele.length ? { cele: cele.map(c => c.nazwa).join(", "), opcje: opcjeTestow(), domyslny: spor } : null;
   const wybor = szybki ? bezOkna(wiersze, domyslnaTrudnosc, wzmocnienia)
     : await oknoTestu({ tytul, wiersze, trudnosc, domyslnaTrudnosc, wzmocnienia, uwaga, wsparcie: rodzaj !== "obrona", spor: opcjeSporu });
   if (!wybor) return null;
   // Warunki zaznaczone w oknie (obrona warunkowa, właściwości ataku, bonusy, atuty „nie zawsze”): na kartę czatu.
   const warunki = wybor.wiersze.filter((w, i) => w.aktywne && wiersze[i]?.aktywne === false && !w.bezWarunku).map(w => w.nazwa);
-  if (wybor.spor) dodatki = { ...dodatki, spor: { test: wybor.spor, testNazwa: nazwaTestu(wybor.spor), inicjator: aktor.name, cele } };
+  if (wybor.spor) {
+    // Kara do Hartu liczy się tylko wtedy, gdy przeciwnicy odpowiadają Hartem.
+    const hart = wybor.spor === "s:hart" ? karaHartu(wybor.wiersze) : [];
+    dodatki = { ...dodatki, spor: { test: wybor.spor, testNazwa: nazwaTestu(wybor.spor), inicjator: aktor.name, cele, ...(hart.length && { hart }) } };
+  }
   if (przedRzutem && (await przedRzutem(wybor)) === false) return null;
 
   const kosci = Math.max(minimum, wybor.kosci);

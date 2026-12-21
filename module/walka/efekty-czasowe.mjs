@@ -31,6 +31,7 @@ function opisEfektu(e) {
     case "darmowe": return `${L("EL.Atut.rodzaj.darmowe")}: ${e.nazwa || cel}`;
     case "obrazenia": return `${cel}: ${L(TYPY_OBRAZEN[e.typ] ?? "")}`;
     case "celowanie": return e.cel === "precyzja" ? cel : `${cel} ${ile}`;
+    case "hartPrzeciwnika": return F("EL.Efekt.hart", { ile: e.wartosc, cel });
     case "kosztRozwoju": {
       // Koszt rozwoju: „Krzepa: +5 PD za poziom”, „Intuicja: 5 PD × nowy poziom”, „Nauka nowej umiejętności: +5 PD”.
       const czesci = [];
