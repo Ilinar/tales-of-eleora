@@ -271,7 +271,7 @@ test("atuty: statystyki z mnożnikiem atrybutu, limity, ochrona", () => {
   const e = efektyAtutow([atut("Z Innej Gliny", [efekt("statystyka", "zdrowie", { wartosc: 2, naPoziom: "krzepa" })]),
     atut("X", [efekt("statystyka", "pancerz"), efekt("limit", "reakcje"), efekt("ochrona", "obuchowe")])]);
   assert.deepEqual(premieStatystyk(e, { krzepa: 3 }), { zdrowie: 6, pancerz: 1 });
-  assert.deepEqual(premieLimitow(e), { akcje: 0, reakcje: 1 });
+  assert.deepEqual(premieLimitow(e), { akcje: 0, reakcje: 1, celowanie: 0 });
   assert.deepEqual(ochronaZAtutow(e), { obuchowe: 1 });
 });
 
@@ -677,4 +677,31 @@ test("stan po trafieniu z atutu: wiersz tylko przy pasującym ataku i broni, sta
   // Atak Okazyjny jako warunek.
   assert.equal(pasujeDoAtaku("okazyjny", { wrecz: true }), false);
   assert.equal(pasujeDoAtaku("okazyjny", { okazyjny: true }), true);
+});
+
+import { wierszeCelowaniaZAtutow, wierszeObronyZCelowania, celowanieJakPrecyzja } from "../module/rules/atuty.mjs";
+
+test("Celowanie z atutów: limit, kości za Oznaczenie, obrażenia za zużyte Celowanie, Obrona, Precyzja", () => {
+  const e = efektyAtutow([
+    atut("Celność", [efekt("limit", "celowanie")]),
+    atut("Utrata Oka", [efekt("limit", "celowanie", { wartosc: -1 })]),
+    atut("Wyraźny Znak", [efekt("celowanie", "oznaczenie")]),
+    atut("Wyrwanie", [efekt("celowanie", "obrazenia", { zawsze: false })]),
+    atut("Celna Obrona", [efekt("celowanie", "obrona")]),
+    atut("Szkoła Orła", [efekt("bron", "obrazenia", { wartosc: 2, atak: "celowanie" })])
+  ]);
+  assert.equal(premieLimitow(e).celowanie, 0);
+  const s = policzPochodne({ ...postac(), walka: {} }, { atuty: efektyAtutow([atut("Celność", [efekt("limit", "celowanie")])]) });
+  assert.equal(s.walka.maxCelowania, 4);
+  // Bez Celowania i bez Oznaczenia: żadnych wierszy (nie zaśmiecają okna).
+  assert.deepEqual(wierszeCelowaniaZAtutow(e), []);
+  assert.deepEqual(wierszeBroniZAtutow(e, { wrecz: true }), []);
+  const w = wierszeCelowaniaZAtutow(e, { celowanie: 3, oznaczony: true });
+  assert.deepEqual(w.map(x => [x.etykieta, x.wartosc, x.premiaObrazen ?? 0, x.aktywne]),
+    [["Wyraźny Znak", 1, 0, true], ["Wyrwanie", 0, 3, false]]);
+  assert.deepEqual(wierszeBroniZAtutow(e, { wrecz: true, celowanie: 1 }).map(x => [x.etykieta, x.premiaObrazen]), [["Szkoła Orła", 2]]);
+  assert.deepEqual(wierszeObronyZCelowania(e, 0), []);
+  assert.deepEqual(wierszeObronyZCelowania(e, 2).map(x => [x.etykieta, x.wartosc]), [["Celna Obrona", 2]]);
+  assert.equal(celowanieJakPrecyzja(e), false);
+  assert.equal(celowanieJakPrecyzja(efektyAtutow([atut("Wieczna Precyzja", [efekt("celowanie", "precyzja")])])), true);
 });

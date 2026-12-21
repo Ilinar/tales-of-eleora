@@ -97,9 +97,9 @@ export function premieStatystyk(efekty, pule = {}) {
   return w;
 }
 
-/** Dodatkowe Akcje i Reakcje na turę. */
+/** Dodatkowe Akcje i Reakcje na turę oraz zmiana limitu Celowania na jednym przeciwniku. */
 export function premieLimitow(efekty) {
-  const w = { akcje: 0, reakcje: 0 };
+  const w = { akcje: 0, reakcje: 0, celowanie: 0 };
   for (const e of efekty) if (e.rodzaj === "limit" && e.cel in w) w[e.cel] += n(e.wartosc);
   return w;
 }
@@ -130,12 +130,15 @@ export function reakcjeAtutow(efekty) {
 /**
  * Czy efekt z polem `atak` (config.WARUNKI_ATAKU) pasuje do ataku. Pusty `atak` pasuje do każdego.
  * Atak bez broni liczy się też jako wręcz.
- * @param {string} warunek  „”, „bezBroni”, „wrecz”, „dystans” albo „okazyjny” (Atak Okazyjny)
- * @param {{bezBroni?:boolean, wrecz?:boolean, okazyjny?:boolean}} atak
+ * @param {string} warunek  „”, „bezBroni”, „wrecz”, „dystans”, „okazyjny” (Atak Okazyjny) albo „celowanie” (atak
+ *   zużywa Celowanie)
+ * @param {{bezBroni?:boolean, wrecz?:boolean, okazyjny?:boolean, celowanie?:number}} atak  celowanie: poziomy Celowania
+ *   zużyte w ataku
  */
-export function pasujeDoAtaku(warunek, { bezBroni = false, wrecz = false, okazyjny = false } = {}) {
+export function pasujeDoAtaku(warunek, { bezBroni = false, wrecz = false, okazyjny = false, celowanie = 0 } = {}) {
   if (!warunek) return true;
   if (warunek === "okazyjny") return okazyjny;
+  if (warunek === "celowanie") return celowanie > 0;
   if (warunek === "bezBroni") return bezBroni;
   if (warunek === "wrecz") return wrecz || bezBroni;
   if (warunek === "dystans") return !wrecz && !bezBroni;
@@ -157,6 +160,37 @@ export function wierszeStanowZAtutow(efekty, atak = {}) {
       stanAtutu: { id: e.cel, poziom: Math.max(1, n(e.wartosc)), prog: n(e.prog), typ: e.typ ?? "", coIlePrzebic: n(e.coIlePrzebic) }
     }));
 }
+
+/**
+ * Celowanie z atutów (efekt `celowanie`) jako wiersze okna ataku, tylko gdy pasują: `oznaczenie` (kości) przy ataku
+ * na Oznaczony cel, `obrazenia` i `penetracja` (wartość × poziomy Celowania) przy ataku, który zużywa Celowanie.
+ * @param {object[]} efekty
+ * @param {{celowanie?: number, oznaczony?: boolean}} [atak]  poziomy Celowania zużyte w ataku i czy cel jest Oznaczony
+ */
+export function wierszeCelowaniaZAtutow(efekty, { celowanie = 0, oznaczony = false } = {}) {
+  const w = [];
+  for (const e of efekty) {
+    if (e.rodzaj !== "celowanie") continue;
+    const wiersz = { etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true };
+    if (e.cel === "oznaczenie" && oznaczony) w.push({ ...wiersz, wartosc: n(e.wartosc) });
+    else if (e.cel === "obrazenia" && celowanie > 0) w.push({ ...wiersz, premiaObrazen: n(e.wartosc) * celowanie });
+    else if (e.cel === "penetracja" && celowanie > 0) w.push({ ...wiersz, premiaPenetracji: n(e.wartosc) * celowanie });
+  }
+  return w;
+}
+
+/**
+ * Celna Obrona (efekt `celowanie: obrona`): kości Obrony za każdy poziom Celowania, które obrońca ma na atakującym.
+ * Wiersze okna obrony; bez Celowania na atakującym nie ma wiersza.
+ */
+export function wierszeObronyZCelowania(efekty, poziom = 0) {
+  if (!(poziom > 0)) return [];
+  return efekty.filter(e => e.rodzaj === "celowanie" && e.cel === "obrona")
+    .map(e => ({ etykieta: e.zrodlo, wartosc: n(e.wartosc) * poziom, aktywne: e.zawsze !== false, atut: true }));
+}
+
+/** Wieczna Precyzja (efekt `celowanie: precyzja`): czy Celowanie działa jak Precyzja (przy broni z Precyzją). */
+export const celowanieJakPrecyzja = efekty => efekty.some(e => e.rodzaj === "celowanie" && e.cel === "precyzja");
 
 /**
  * Działanie broni z atutów (efekt `bron`) jako wiersze okna ataku (0 kości): dodatkowe przebicie Pancerza, poziomy

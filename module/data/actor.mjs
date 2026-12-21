@@ -93,7 +93,7 @@ export class PostacData extends foundry.abstract.TypeDataModel {
         // Oznaczenie (Strzelec) i Precyzja (reakcja broni, przebicie Pancerza) dotyczą wpisu, nie każdego ataku.
         cele: new f.ArrayField(new f.SchemaField({
           token: tekst(), aktor: tekst(), nazwa: tekst(), img: tekst(),
-          poziom: liczba(0, { min: 0, max: 3 }), oznaczenie: new f.BooleanField({ initial: false }),
+          poziom: liczba(0, { min: 0 }), oznaczenie: new f.BooleanField({ initial: false }),
           precyzja: liczba(0, { min: 0 })
         })),
         // Reakcja broni Potężny Atak: obrażenia do następnego ataku w tej turze.

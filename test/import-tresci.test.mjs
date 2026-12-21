@@ -324,3 +324,21 @@ test("stan po trafieniu wraca z Foundry bez zmian; złe pola dają błąd po pol
   assert.throws(() => plik({ pula: "atak", atak: "wrecz" }), /„atak” działa tylko przy „bron” i „stan”/);
   assert.throws(() => plik({ pula: "atak", typ: "fizyczne" }), /„typ” działa tylko przy „obrazenia” i „stan”/);
 });
+
+test("Celowanie z atutów wraca z Foundry bez zmian; złe pola dają błąd po polsku", t => {
+  const dir = katalog(t);
+  const efekty = [efekt({ rodzaj: "limit", cel: "celowanie", wartosc: -1 }), efekt({ rodzaj: "celowanie", cel: "oznaczenie" }),
+    efekt({ rodzaj: "celowanie", cel: "obrazenia", zawsze: false }), efekt({ rodzaj: "celowanie", cel: "precyzja" })];
+  const atut = { name: "Orle Celowanie", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 20, efekty, czasowy: czasowy() } };
+  const r = importuj(eksport(atut), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  const tresc = fs.readFileSync(path.join(dir, "atuty/orle-celowanie.md"), "utf8");
+  assert.match(tresc, /- celowanie: precyzja\n---/);
+  assert.deepEqual(czytaj(dir, "atuty/orle-celowanie.md").system.efekty.map(e => [e.rodzaj, e.cel, e.wartosc, e.zawsze]),
+    [["limit", "celowanie", -1, true], ["celowanie", "oznaczenie", 1, true], ["celowanie", "obrazenia", 1, false], ["celowanie", "precyzja", 1, true]]);
+
+  const plik = (e, naglowek = {}) => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e], ...naglowek }, opis: "" });
+  assert.throws(() => plik({ celowanie: "precyzja", wartosc: 2 }), /nie ma liczby/);
+  assert.throws(() => plik({ celowanie: "trafienie" }), /nieznany cel/);
+  assert.throws(() => plik({ pula: "atak" }, { czasowy: { tury: 1, efekty: [{ celowanie: "oznaczenie" }] } }), /działa u atakującego/);
+});

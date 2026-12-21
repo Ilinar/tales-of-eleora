@@ -329,13 +329,14 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 |---|---|---|---|
 | `pula` | `atak`, `obrona`, `test` (każdy test) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze`, `naPoziom`, `zaKazde`, `coIle` |
 | `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok` | stała premia na karcie (`ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru) | `wartosc`, `naPoziom` |
-| `limit` | `akcje`, `reakcje` | więcej Akcji lub Reakcji na turę | `wartosc` |
+| `limit` | `akcje`, `reakcje`, `celowanie` | więcej Akcji lub Reakcji na turę; `celowanie`: najwięcej poziomów Celowania na jednym przeciwniku (zwykle 3, wartość ujemna zmniejsza) | `wartosc` |
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
 | `ochrona` | `fizyczne`, `obuchowe` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń) | `wartosc` |
 | `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia | `wartosc`, `zawsze`, `atak`, `zaKazde`, `coIle` |
 | `zamiana` | umiejętność, np. `walkaWrecz` | test tej umiejętności innym atrybutem | `atrybut` (wymagany), `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
 | `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji; `inne` tylko pisze w czacie | `nazwa`, `opis` |
+| `celowanie` | `oznaczenie`, `obrazenia`, `penetracja`, `obrona`, `precyzja` | `oznaczenie`: tyle kości przy ataku na Oznaczony cel; `obrazenia` i `penetracja`: tyle obrażeń albo przebicia Pancerza za każdy poziom Celowania zużyty w ataku; `obrona`: tyle kości Obrony za każdy poziom Celowania na atakującym; `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy postać ma założoną broń z Precyzją | `wartosc`, `zawsze` |
 | `stan` | stan z karty postaci, np. `krwawienie`, `oszolomienie`, `powalenie`, `unieruchomienie`, `odsloniecie` | po trafieniu karta ataku pokazuje przycisk „Nałóż: stan” (gracz albo MG klika, system nie nakłada sam) | `wartosc` (poziom), `prog`, `typ`, `atak`, `rodzajBroni`, `coIlePrzebic`, `zawsze` |
 
 - `wartosc`: liczba (domyślnie 1). Może być ujemna, np. kara za cechę negatywną.
@@ -344,7 +345,8 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 - `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy). Działa przy `statystyka`
   i `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”).
 - `atak` (przy `bron` i `stan`): efekt działa tylko przy takim ataku: `bezBroni`, `wrecz` (także bez broni),
-  `dystans` albo `okazyjny` (Atak Okazyjny). Bez tego pola działa przy każdym ataku.
+  `dystans`, `okazyjny` (Atak Okazyjny) albo `celowanie` (atak, który zużywa Celowanie). Bez tego pola działa przy
+  każdym ataku.
 - Pola stanu po trafieniu (tylko przy `stan`): `prog` to najmniej obrażeń, które trafienie musi zadać (bez pola:
   wystarczy trafienie); `typ` każe liczyć tylko obrażenia tego typu (np. `fizyczne`); `rodzajBroni` (np. `sieczna`)
   pokazuje efekt tylko przy takiej broni; `coIlePrzebic: 2` daje 1 poziom więcej za każde 2 przebicia. Pozycja
@@ -437,6 +439,21 @@ efekty:
   - stan: krwawienie             # Specjalizacja w Broni: Sieczna: od 3 obrażeń bronią sieczną
     prog: 3
     rodzajBroni: sieczna
+```
+
+```yaml
+efekty:
+  - limit: celowanie             # Celność: do 4 poziomów Celowania na jednym przeciwniku
+    wartosc: 1
+  - celowanie: oznaczenie        # Wyraźny Znak: +1 kość przy ataku na Oznaczony cel
+    wartosc: 1
+```
+
+```yaml
+efekty:
+  - bron: obrazenia              # Szkoła Orła: +2 obrażenia, gdy atak zużywa Celowanie
+    wartosc: 2
+    atak: celowanie
 ```
 
 ```yaml

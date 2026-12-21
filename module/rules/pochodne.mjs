@@ -4,6 +4,7 @@
  */
 import { ATRYBUTY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { kosciInicjatywy } from "./inicjatywa.mjs";
+import { MAX_CELOWANIA } from "./celowanie.mjs";
 import { premieStatystyk, premieLimitow } from "./atuty.mjs";
 import { policzMagie, poziomAlchemii } from "./magia.mjs";
 
@@ -110,6 +111,8 @@ export function policzPochodne(s, p = {}) {
   s.akcje ??= {}; s.reakcje ??= {};
   s.akcje.max = AKCJE_NA_TURE + limity.akcje;
   s.reakcje.max = REAKCJE_NA_TURE + limity.reakcje;
+  // Najwięcej Celowania na jednym przeciwniku (zwykle 3; Celność +1, Utrata Oka −1).
+  if (s.walka) s.walka.maxCelowania = Math.max(0, MAX_CELOWANIA + limity.celowanie);
 
   // Doświadczenie. Wydane PD = koszt tego, co jest na karcie + ręczne poprawki (ujemna zmniejsza wydatki).
   const pd = s.pd;

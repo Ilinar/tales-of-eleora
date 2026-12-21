@@ -18,33 +18,43 @@ const opcje = (obj, f = v => v) => Object.fromEntries(Object.entries(obj).map(([
 
 const opcjeStanow = klucze => Object.fromEntries(klucze.map(k => [k, game.i18n.localize(`EL.Stan.${k}.nazwa`)]));
 
-/** Etykieta celu efektu atutu: stan (rodzaj „stan”), atrybut, umiejętność albo EL.Atut.cel.<klucz>. */
+/** Etykieta celu efektu atutu: stan (rodzaj „stan”), cel Celowania (rodzaj „celowanie”), atrybut, umiejętność albo EL.Atut.cel.<klucz>. */
 export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" ? `EL.Stan.${cel}.nazwa`
+  : rodzaj === "celowanie" ? `EL.Atut.celCelowania.${cel}`
   : ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
+
+/** Rodzaje, które nie mają sensu w efekcie nakładanym na cel (stan po trafieniu i Celowanie działają u atakującego). */
+const NIE_NAKLADANE = ["stan", "celowanie"];
 
 /** Wiersze efektów atutu do edycji: opcje celu zależą od rodzaju, pola dodatkowe tylko tam, gdzie mają sens. */
 function efektyDoEdycji(efekty, nakladany = false) {
+  const rodzaje = Object.keys(EFEKTY_ATUTOW).filter(k => !nakladany || !NIE_NAKLADANE.includes(k) || efekty.some(e => e.rodzaj === k));
+  const opcjeRodzaju = Object.fromEntries(rodzaje.map(k => [k, game.i18n.localize(`EL.Atut.rodzaj.${k}`)]));
   return efekty.map(e => {
     const def = EFEKTY_ATUTOW[e.rodzaj] ?? EFEKTY_ATUTOW.pula;
+    const bezLiczby = BEZ_LICZBY.includes(e.rodzaj) || (e.rodzaj === "celowanie" && e.cel === "precyzja");
     return {
       ...e,
+      opcjeRodzaju,
       opcjeCelu: def.cele ? Object.fromEntries(def.cele.map(c => [c, game.i18n.localize(etykietaCelu(c, e.rodzaj))])) : null,
       reakcja: e.rodzaj === "reakcja",
       // Darmowe działanie: nazwa pozycji na liście akcji (pusta = nazwa atutu) i opis, kiedy wolno go użyć.
       darmowe: e.rodzaj === "darmowe",
       maOpis: e.rodzaj === "reakcja" || e.rodzaj === "darmowe",
-      maWartosc: !BEZ_LICZBY.includes(e.rodzaj),
+      maWartosc: !bezLiczby,
       maNaPoziom: e.rodzaj === "statystyka" || e.rodzaj === "pula",
       maTyp: e.rodzaj === "obrazenia" || e.rodzaj === "stan",
+      // Przy stanie pusty typ znaczy „obrażenia każdego typu”, przy zmianie typu obrażeń: „brak”.
+      opcjeTypu: { "": game.i18n.localize(e.rodzaj === "stan" ? "EL.Atut.typKazdy" : "EL.Brak"), ...opcje(TYPY_OBRAZEN) },
       // Stan po trafieniu: próg obrażeń, rodzaj broni i poziom więcej za każde tyle Przebić.
       stan: e.rodzaj === "stan",
       maAtrybut: e.rodzaj === "zamiana",
       maAtak: e.rodzaj === "bron" || e.rodzaj === "stan",
       // Premia zależna od liczby: co się liczy i za ile sztuk jest jedna premia (gracz wpisuje liczbę w oknie rzutu).
       maZaKazde: maZaKazde(e),
-      maZawsze: ["pula", "obrazenia", "bron", "zamiana", "stan"].includes(e.rodzaj),
+      maZawsze: ["pula", "obrazenia", "bron", "zamiana", "stan"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && !bezLiczby),
       // Tylko efekt nakładany na cel może rosnąć z wynikiem, i tylko wtedy, gdy ma liczbę.
-      maRosnie: nakladany && !BEZ_LICZBY.includes(e.rodzaj)
+      maRosnie: nakladany && !bezLiczby
     };
   });
 }

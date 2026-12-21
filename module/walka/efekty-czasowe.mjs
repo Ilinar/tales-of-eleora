@@ -30,6 +30,7 @@ function opisEfektu(e) {
     case "reakcja": return `${L("EL.Atut.rodzaj.reakcja")}: ${e.nazwa}`;
     case "darmowe": return `${L("EL.Atut.rodzaj.darmowe")}: ${e.nazwa || cel}`;
     case "obrazenia": return `${cel}: ${L(TYPY_OBRAZEN[e.typ] ?? "")}`;
+    case "celowanie": return e.cel === "precyzja" ? cel : `${cel} ${ile}`;
     case "stan": return F("EL.Efekt.stan", { stan: e.wartosc > 1 ? `${cel} ${e.wartosc}` : cel });
     case "zamiana": return `${cel}: ${L(ATRYBUTY[e.atrybut]?.etykieta ?? "")}`;
     default: return `${L(`EL.Atut.rodzaj.${e.rodzaj}`)}: ${cel} ${ile}`;

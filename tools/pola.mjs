@@ -148,6 +148,8 @@ function sprawdzPole(klucz, def, wartosc) {
  * Darmowe działanie: „- darmowe: atakOkazyjny” + opcjonalnie „nazwa: …” (pozycja na liście akcji) i „opis: …” (kiedy wolno).
  * Stan po trafieniu: „- stan: krwawienie” + opcjonalnie wartosc (poziom), prog (najmniej obrażeń), typ (typ obrażeń
  * trafienia), atak, rodzajBroni (np. sieczna), coIlePrzebic (+1 poziom za każde tyle Przebić) i zawsze.
+ * Celowanie: „- celowanie: oznaczenie|obrazenia|penetracja|obrona” + wartosc (i zawsze) albo „- celowanie: precyzja”
+ * (bez liczby); limit Celowania na jednym przeciwniku: „- limit: celowanie”.
  * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, obrazenia i stan),
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
  * atak (rodzaj ataku, bron i stan), odPoziomu (1–10, tylko archetyp i typ), rosnie (true/false, tylko w „czasowy”:
@@ -178,6 +180,9 @@ function sprawdzEfekty(lista, def = {}) {
     if (rodzaj === "darmowe" && def.plemie) {
       throw new Error(`${gdzie}: „darmowe” nie działa w plemieniu. Opisz darmowe działanie w treści ramką „> **Nazwa** (darmowa akcja)”`);
     }
+    if (def.nakladany && (rodzaj === "stan" || rodzaj === "celowanie")) {
+      throw new Error(`${gdzie}: „${rodzaj}” działa u atakującego, nie w efekcie nakładanym na cel (pole „czasowy”)`);
+    }
     const cele = EFEKTY_ATUTOW[rodzaj].cele;
     if (cele) {
       if (!cele.includes(e[rodzaj])) throw new Error(`${gdzie}: „${rodzaj}: ${e[rodzaj]}” – nieznany cel. Dozwolone: ${cele.join(", ")}`);
@@ -199,6 +204,10 @@ function sprawdzEfekty(lista, def = {}) {
       wynik.nazwa = String(e.nazwa);
     }
     if (rodzaj === "darmowe" && e.wartosc !== undefined) throw new Error(`${gdzie}: „darmowe” nie ma liczby, usuń „wartosc”`);
+    if (rodzaj === "celowanie" && wynik.cel === "precyzja") {
+      if (e.wartosc !== undefined) throw new Error(`${gdzie}: „celowanie: precyzja” nie ma liczby, usuń „wartosc”`);
+      if (e.zawsze !== undefined) throw new Error(`${gdzie}: „celowanie: precyzja” działa zawsze, usuń „zawsze”`);
+    }
     if (e.naPoziom !== undefined) {
       if (rodzaj !== "statystyka" && rodzaj !== "pula") throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka” i „pula”`);
       wynik.naPoziom = sprawdzPole(`${gdzie}: naPoziom`, wybor(ATRYBUTY), e.naPoziom);

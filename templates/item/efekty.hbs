@@ -4,12 +4,12 @@
 {{#each efekty}}
 <div class="efekt-atutu">
   <div class="wpis">
-    <select name="{{../sciezka}}.efekty.{{@index}}.rodzaj">{{selectOptions @root.opcjeEfektow selected=rodzaj}}</select>
+    <select name="{{../sciezka}}.efekty.{{@index}}.rodzaj">{{selectOptions opcjeRodzaju selected=rodzaj}}</select>
     {{#if opcjeCelu}}<select name="{{../sciezka}}.efekty.{{@index}}.cel">{{selectOptions opcjeCelu selected=cel}}</select>{{/if}}
     {{#if reakcja}}<input type="text" name="{{../sciezka}}.efekty.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Atut.nazwaReakcji'}}">{{/if}}
     {{#if darmowe}}<input type="text" name="{{../sciezka}}.efekty.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Atut.nazwaDarmowego'}}" data-tooltip="EL.Atut.nazwaDarmowegoOpis">{{/if}}
     {{#if maWartosc}}<input type="number" name="{{../sciezka}}.efekty.{{@index}}.wartosc" value="{{wartosc}}" data-tooltip="EL.Atut.wartosc">{{/if}}
-    {{#if maTyp}}<select name="{{../sciezka}}.efekty.{{@index}}.typ">{{selectOptions @root.opcjeTypowZBrakiem selected=typ}}</select>{{/if}}
+    {{#if maTyp}}<select name="{{../sciezka}}.efekty.{{@index}}.typ">{{selectOptions opcjeTypu selected=typ}}</select>{{/if}}
     {{#if maAtrybut}}<select name="{{../sciezka}}.efekty.{{@index}}.atrybut" data-tooltip="EL.Atut.atrybutZamiany">{{selectOptions @root.opcjeAtrybutowZBrakiem selected=atrybut}}</select>{{/if}}
     {{#if stan}}<label data-tooltip="EL.Atut.progOpis">{{localize "EL.Atut.prog"}} <input type="number" name="{{../sciezka}}.efekty.{{@index}}.prog" value="{{prog}}" min="0" step="1"></label>
     <select name="{{../sciezka}}.efekty.{{@index}}.rodzajBroni" data-tooltip="EL.Atut.rodzajBroniOpis">{{selectOptions @root.opcjeRodzajowBroniEfektu selected=rodzajBroni}}</select>

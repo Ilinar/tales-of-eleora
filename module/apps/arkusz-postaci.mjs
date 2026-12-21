@@ -753,7 +753,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const cele = foundry.utils.deepClone(this.document._source.system.walka.cele ?? []);
     const w = cele[Number(el.closest("[data-indeks]").dataset.indeks)];
     if (!w) return;
-    w.poziom = Math.max(0, Math.min(3, w.poziom + Number(el.dataset.zmiana)));
+    w.poziom = Math.max(0, Math.min(this.document.limitCelowania, w.poziom + Number(el.dataset.zmiana)));
     await this.document.update({ "system.walka.cele": cele });
   }
 

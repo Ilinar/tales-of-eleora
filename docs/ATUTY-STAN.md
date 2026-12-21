@@ -12,7 +12,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 1.1: Darmowe działanie
 - [x] Etap 1.2: Premia zależna od liczby
 - [x] Etap 1.3: Stan po trafieniu
-- [ ] Etap 1.4: Rozszerzenia Celowania
+- [x] Etap 1.4: Rozszerzenia Celowania
 - [ ] Etap 1.5: Koszt rozwoju
 - [ ] Etap 1.6: Splendor i Inicjatywa
 - [ ] Etap 1.7: Hart przeciwnika w teście spornym
@@ -104,14 +104,14 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 1.4: Rozszerzenia Celowania
 
-- [ ] Kalectwo: Utrata Oka (`kalectwo-utrata-oka.md`)
-- [ ] Celność (`celnosc.md`)
-- [ ] Sprawność Bojowa: Wieczna Precyzja (`sprawnosc-bojowa-wieczna-precyzja.md`)
-- [ ] Wyraźny Znak (`wyrazny-znak.md`)
-- [ ] Szkoła Orła (`szkoly-fechtunku/szkola-orla.md`)
-- [ ] Rozpoznanie gruntu (`szkoly-fechtunku/rozpoznanie-gruntu.md`, Szkoła Orła)
-- [ ] Celna Obrona (`szkoly-fechtunku/celna-obrona.md`, Szkoła Orła)
-- [ ] Wyrwanie (`szkoly-fechtunku/wyrwanie.md`, Szkoła Żelaznego Koguta)
+- [x] Kalectwo: Utrata Oka (`kalectwo-utrata-oka.md`)
+- [x] Celność (`celnosc.md`)
+- [x] Sprawność Bojowa: Wieczna Precyzja (`sprawnosc-bojowa-wieczna-precyzja.md`)
+- [x] Wyraźny Znak (`wyrazny-znak.md`)
+- [x] Szkoła Orła (`szkoly-fechtunku/szkola-orla.md`)
+- [ ] Rozpoznanie gruntu (`szkoly-fechtunku/rozpoznanie-gruntu.md`, Szkoła Orła): atak jest na liście akcji; trafienie bez obrażeń i +1 Celowania gracz wpisuje sam, czeka na Etap 2.3 (Inny wynik ataku)
+- [x] Celna Obrona (`szkoly-fechtunku/celna-obrona.md`, Szkoła Orła)
+- [x] Wyrwanie (`szkoly-fechtunku/wyrwanie.md`, Szkoła Żelaznego Koguta)
 
 ### Etap 1.5: Koszt rozwoju
 

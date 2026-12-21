@@ -7,7 +7,8 @@ import { byloFizyczne, najnizszeZdrowie } from "../rules/rany.mjs";
 import { utworzKarteRany } from "../czat/rana.mjs";
 import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
-import { dodajCelowanie, znajdzWpis, kosciPrecyzji } from "../rules/celowanie.mjs";
+import { dodajCelowanie, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
+import { celowanieJakPrecyzja } from "../rules/atuty.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -483,22 +484,36 @@ export class EleoraActor extends Actor {
   }
 
   /**
-   * Celowanie: Akcja, +1 kość do ataku na wybranego przeciwnika (najwyżej 3).
+   * Celowanie: Akcja, +1 kość do ataku na wybranego przeciwnika (najwyżej limitCelowania, zwykle 3).
    * `oznaczenie`: Oznaczenie Strzelca (akcja Celowania, po ataku zostaje 1).
    * `koszt`: co zużywa (Łowca robi Oznaczenie w ramach reakcji).
+   * Wieczna Precyzja (atut): przy założonej broni z Precyzją Celowanie daje też +1 przebicia Pancerza jak Precyzja.
    */
   async celuj({ oznaczenie = false, koszt = "akcja" } = {}) {
     const cel = await this.wybierzCelCelowania();
     if (!cel) return;
-    const cele = dodajCelowanie(this.system.walka.cele, cel, { oznaczenie });
+    const precyzja = celowanieJakPrecyzja(this.system.atuty ?? []) && this.#maBronZPrecyzja() ? 1 : 0;
+    const cele = dodajCelowanie(this.system.walka.cele, cel, { oznaczenie, precyzja, limit: this.limitCelowania });
     const poziom = znajdzWpis(cele, cel).poziom;
     await this.update({ "system.walka.cele": cele, ...this.#zuzycie(koszt) });
     const klucz = oznaczenie ? "EL.Czat.oznaczenie" : "EL.Czat.celowanie";
-    await naCzat(game.i18n.format(klucz, { nazwa: this.name, cel: EleoraActor.nazwaCelu(cel), poziom }), { aktor: this });
+    const tekst = game.i18n.format(klucz, { nazwa: this.name, cel: EleoraActor.nazwaCelu(cel), poziom })
+      + (precyzja ? ` ${game.i18n.localize("EL.Czat.jakPrecyzja")}` : "");
+    await naCzat(tekst, { aktor: this });
+  }
+
+  /** Najwięcej Celowania na jednym przeciwniku (zwykle 3, atuty zmieniają: limit „celowanie”). */
+  get limitCelowania() {
+    return this.system.walka?.maxCelowania ?? MAX_CELOWANIA;
+  }
+
+  /** Czy postać ma założoną broń z reakcją Precyzja (opis reakcji broni). */
+  #maBronZPrecyzja() {
+    return this.items.some(i => i.type === "bron" && i.system.zalozona && /precyzj/i.test(i.system.reakcje ?? ""));
   }
 
   /**
-   * Reakcja broni Precyzja (reakcja Celowania): na wybranym przeciwniku Celowanie +1 (najwyżej 3) i następny atak
+   * Reakcja broni Precyzja (reakcja Celowania): na wybranym przeciwniku Celowanie +1 (najwyżej limitCelowania) i następny atak
    * na niego omija 1 punkt Pancerza więcej. Zużywa Reakcję. Liczba kości jest w ustawieniach postaci; kości ponad
    * pierwszą dolicza okno ataku. `koszt`: „darmowa” nie zużywa Reakcji (Kwiat, Kogucia Szarża).
    */
@@ -506,7 +521,7 @@ export class EleoraActor extends Actor {
     const cel = await this.wybierzCelCelowania();
     if (!cel) return;
     const { celowanie, ponadLimit } = kosciPrecyzji(this.system.modDomyslne.precyzja);
-    const cele = dodajCelowanie(this.system.walka.cele, cel, { ile: celowanie, precyzja: 1 });
+    const cele = dodajCelowanie(this.system.walka.cele, cel, { ile: celowanie, precyzja: 1, limit: this.limitCelowania });
     const poziom = znajdzWpis(cele, cel).poziom;
     await this.update({ "system.walka.cele": cele, ...this.#zuzycie(koszt) });
     await naCzat(game.i18n.format(ponadLimit ? "EL.Czat.precyzjaKosci" : "EL.Czat.precyzja",

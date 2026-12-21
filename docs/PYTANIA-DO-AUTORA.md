@@ -43,6 +43,16 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    Unieruchomienia są twoje Przebicia”, a stan ma do 3 poziomów. Czy Siła i poziom to dwie różne rzeczy (Siła to
    Trudność Wyzwolenia, poziom to kary)? Przyjęte: przycisk nakłada 1 poziom (Potężne Unieruchomienie: 1 więcej za
    każde 2 przebicia, najwyżej 3), a Siłę gracz odczytuje z przebić na karcie ataku.
+16. **Wyraźny Znak** („Oznaczenie dodaje dodatkową kostkę do trafienia”): czy ta kość liczy się do limitu Celowania
+   (3)? Przyjęte: nie, dochodzi ponad limit.
+17. **Wyrwanie** (1 Obrażenie Fizyczne za każdy znacznik Celowania): czy liczą się znaczniki sprzed ataku Szponem, który
+   je zużywa, czy te, które zostały po nim (np. 1 z Oznaczeniem)? Czy to osobne obrażenia (osobno zmniejszane przez
+   Pancerz), czy dochodzą do obrażeń trafienia? Przyjęte: znaczniki zużyte w ataku, dodane do obrażeń trafienia.
+18. **Wieczna Precyzja** („wszystkie akcje Celowania są traktowane jak Precyzja”): czy dotyczy też Oznaczenia i czy
+   daje dodatkowe kości Precyzji? Przyjęte: każde Celowanie, także Oznaczenie, daje +1 przebicia Pancerza, bez
+   dodatkowych kości.
+19. **Rozpoznanie Gruntu**: „nie zadajesz obrażeń”, a zarazem „Przebicia w tym Ataku traktowane są jako obrażenia”. Do
+   czego liczą się Przebicia, skoro obrażeń nie ma (np. progi stanów)?
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

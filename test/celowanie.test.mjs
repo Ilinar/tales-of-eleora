@@ -36,7 +36,7 @@ test("celowanie: Oznaczenie zostawia 1 po ataku i przechodzi na nowy cel", () =>
 
 test("celowanie: Precyzja per cel, zerowana po ataku", () => {
   let l = dodajCelowanie([], A, { precyzja: 1 });
-  assert.deepEqual(premiaAtaku(znajdzWpis(l, A)), { celowanie: 1, odsloniecie: 0, precyzja: 1 });
+  assert.deepEqual(premiaAtaku(znajdzWpis(l, A)), { celowanie: 1, odsloniecie: 0, precyzja: 1, oznaczenie: false });
   assert.equal(premiaAtaku(znajdzWpis(l, B)).precyzja, 0);
 });
 
@@ -49,7 +49,7 @@ test("celowanie: kości Precyzji, pierwsza w limicie 3, następne ponad limit", 
   const p = premiaAtaku(znajdzWpis(l, A));
   assert.equal(p.celowanie + p.precyzja * kosciPrecyzji(3).ponadLimit, 5);
   // 0 kości: wpis powstaje z samym przebiciem.
-  assert.deepEqual(premiaAtaku(dodajCelowanie([], A, { ile: 0, precyzja: 1 })[0]), { celowanie: 0, odsloniecie: 0, precyzja: 1 });
+  assert.deepEqual(premiaAtaku(dodajCelowanie([], A, { ile: 0, precyzja: 1 })[0]), { celowanie: 0, odsloniecie: 0, precyzja: 1, oznaczenie: false });
 });
 
 test("celowanie: dowolny cel działa przy ataku na kogokolwiek, wpis celu ma pierwszeństwo", () => {
@@ -82,4 +82,18 @@ test("celowanie: usunięty żeton znika z listy, inne wpisy i „dowolny cel” 
   assert.deepEqual(po.map(w => w.nazwa), ["B", ""]);
   assert.equal(bezCelu(l, "Scene.s.Token.zzz"), l);
   assert.equal(bezCelu(l, ""), l);
+});
+
+test("limit Celowania z atutów: Celność 4, Utrata Oka 2; Odsłonięcie liczy się do tego samego limitu", () => {
+  let l = [];
+  for (let i = 0; i < 5; i++) l = dodajCelowanie(l, A, { limit: 4 });
+  assert.equal(znajdzWpis(l, A).poziom, 4);
+  assert.deepEqual(premiaAtaku(znajdzWpis(l, A), 2, 4), { celowanie: 4, odsloniecie: 0, precyzja: 0, oznaczenie: false });
+  assert.equal(premiaAtaku({ poziom: 3 }, 0, 2).celowanie, 2);
+  assert.equal(premiaAtaku({ poziom: 1 }, 3, 2).odsloniecie, 1);
+  l = dodajCelowanie([], B, { limit: 2, oznaczenie: true });
+  l = dodajCelowanie(l, B, { limit: 2 });
+  l = dodajCelowanie(l, B, { limit: 2 });
+  assert.equal(znajdzWpis(l, B).poziom, 2);
+  assert.equal(premiaAtaku(znajdzWpis(l, B)).oznaczenie, true);
 });

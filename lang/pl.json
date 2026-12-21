@@ -176,7 +176,7 @@
     "Celowanie": {
       "nazwa": "Celowanie",
       "celuj": "Celuj",
-      "celujOpis": "Akcja Celowania: +1 kość do ataku na zaznaczonego przeciwnika (najwyżej +3).",
+      "celujOpis": "Akcja Celowania: +1 kość do ataku na zaznaczonego przeciwnika (zwykle najwyżej +3).",
       "wyczysc": "Wyczyść",
       "cel": "Przeciwnik",
       "dowolnyCel": "Dowolny cel",
@@ -192,6 +192,7 @@
       "opisStanuProg": "od {ile} obrażeń",
       "opisStanuTyp": "obrażenia: {typ}",
       "opisStanuPrzebicia": "+1 poziom za każde {ile} przebicia",
+      "opisCelnejObrony": "Celowanie na atakującym: {ile}",
       "wlasciwosci": "Specjalne właściwości ataku",
       "wlasciwosciOpis": "Dodatkowe kości do każdego ataku, np. „Atak z ukrycia +2”. W oknie ataku są do zaznaczenia.",
       "turaZaskoczenia": "Tura Zaskoczenia",
@@ -648,11 +649,19 @@
       "reakcje": "Reakcje z atutów",
       "reakcjaCzat": "{nazwa} używa reakcji ({zrodlo})",
       "rodzaj": {
-        "pula": "Kości do puli", "statystyka": "Statystyka", "limit": "Limit na turę",
+        "pula": "Kości do puli", "statystyka": "Statystyka", "limit": "Limit (Akcje, Reakcje, Celowanie)",
         "obrazenia": "Typ zadawanych obrażeń", "ochrona": "Mniej otrzymanych obrażeń", "reakcja": "Nowa reakcja",
         "bron": "Działanie broni", "zamiana": "Umiejętność innym atrybutem", "darmowe": "Darmowe działanie",
-        "stan": "Stan po trafieniu"
+        "stan": "Stan po trafieniu", "celowanie": "Celowanie"
       },
+      "celCelowania": {
+        "oznaczenie": "Kości przy ataku na Oznaczony cel",
+        "obrazenia": "Obrażenia za poziom zużytego Celowania",
+        "penetracja": "Przebicie Pancerza za poziom zużytego Celowania",
+        "obrona": "Kości Obrony za poziom Celowania na atakującym",
+        "precyzja": "Celowanie działa jak Precyzja (broń z Precyzją)"
+      },
+      "typKazdy": "obrażenia każdego typu",
       "prog": "od obrażeń",
       "progOpis": "Ile obrażeń musi zadać trafienie, żeby nałożyć stan. 0: wystarczy trafienie. Wybrany typ obrażeń: liczą się tylko obrażenia tego typu.",
       "rodzajBroniKazda": "każda broń",
@@ -662,7 +671,7 @@
       "zamianaOpis": "{nowy} zamiast {stary}",
       "atrybutZamiany": "Nowy atrybut testu tej umiejętności",
       "atakOpis": "Przy jakim ataku działa efekt",
-      "atak": { "kazdy": "każdy atak", "bezBroni": "bez broni", "wrecz": "wręcz", "dystans": "dystansowy", "okazyjny": "Atak Okazyjny" },
+      "atak": { "kazdy": "każdy atak", "bezBroni": "bez broni", "wrecz": "wręcz", "dystans": "dystansowy", "okazyjny": "Atak Okazyjny", "celowanie": "zużywa Celowanie" },
       "cel": {
         "atak": "Atak", "obrona": "Obrona", "test": "Każdy test",
         "pancerz": "Pancerz", "odpornosc": "Odporność", "zdrowie": "Zdrowie", "zaslona": "Zasłona", "parowanie": "Parowanie",
@@ -1005,6 +1014,7 @@
       "zaslona": "{nazwa} używa Zasłony (+{wartosc} do Obrony do początku następnej tury).",
       "celowanie": "{nazwa} celuje w: {cel} (Celowanie {poziom}).",
       "oznaczenie": "{nazwa} Oznacza cel: {cel} (Celowanie {poziom}).",
+      "jakPrecyzja": "Celowanie działa jak Precyzja: następny atak na ten cel omija 1 punkt Pancerza więcej.",
       "improwizowanaRozpad": "{bron}: broń improwizowana rozpada się po 3 atakach.",
       "precyzja": "{nazwa} używa Precyzji na: {cel}. Celowanie {poziom}, następny atak na ten cel omija 1 punkt Pancerza więcej.",
       "precyzjaKosci": "{nazwa} używa Precyzji na: {cel}. Celowanie {poziom}, następny atak na ten cel ma dodatkowe kości (+{ile}) i omija 1 punkt Pancerza więcej.",

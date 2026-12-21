@@ -32,11 +32,11 @@ function indeksDokladny(lista, { token = "", aktor = "" }) {
 }
 
 /**
- * Dodaje Celowanie (+`ile`, najwyżej 3) na cel. `oznaczenie`: oznacza cel (bez `wieleOznaczen` zdejmuje
+ * Dodaje Celowanie (+`ile`, najwyżej `limit`, zwykle 3; atuty go zmieniają: system.walka.maxCelowania) na cel. `oznaczenie`: oznacza cel (bez `wieleOznaczen` zdejmuje
  * Oznaczenie z innych wpisów). `precyzja`: +1 przebicia do następnego ataku na ten cel.
  * @returns {object[]} nowa lista
  */
-export function dodajCelowanie(lista, cel, { ile = 1, oznaczenie = false, precyzja = 0, wieleOznaczen = false } = {}) {
+export function dodajCelowanie(lista, cel, { ile = 1, oznaczenie = false, precyzja = 0, wieleOznaczen = false, limit = MAX_CELOWANIA } = {}) {
   const nowa = lista.map(w => ({ ...w }));
   let i = indeksDokladny(nowa, cel);
   if (i < 0) {
@@ -44,7 +44,7 @@ export function dodajCelowanie(lista, cel, { ile = 1, oznaczenie = false, precyz
     i = nowa.length - 1;
   }
   const w = nowa[i];
-  w.poziom = Math.min(MAX_CELOWANIA, Math.max(0, w.poziom + ile));
+  w.poziom = Math.min(Math.max(0, limit), Math.max(0, w.poziom + ile));
   if (precyzja) w.precyzja = (w.precyzja ?? 0) + precyzja;
   if (oznaczenie) {
     if (!wieleOznaczen) for (const x of nowa) x.oznaczenie = false;
@@ -62,13 +62,15 @@ export function kosciPrecyzji(ile = 1) {
 }
 
 /**
- * Premia do ataku z wpisu i Odsłonięcia celu. Odsłonięcie wlicza się do limitu Celowania (razem najwyżej 3).
- * @returns {{celowanie: number, odsloniecie: number, precyzja: number}}
+ * Premia do ataku z wpisu i Odsłonięcia celu. Odsłonięcie wlicza się do limitu Celowania (razem najwyżej `limit`,
+ * zwykle 3).
+ * @returns {{celowanie: number, odsloniecie: number, precyzja: number, oznaczenie: boolean}}
  */
-export function premiaAtaku(wpis, odsloniecie = 0) {
-  const celowanie = Math.min(MAX_CELOWANIA, Math.max(0, wpis?.poziom ?? 0));
-  const ods = Math.max(0, Math.min(odsloniecie, MAX_CELOWANIA - celowanie));
-  return { celowanie, odsloniecie: ods, precyzja: Math.max(0, wpis?.precyzja ?? 0) };
+export function premiaAtaku(wpis, odsloniecie = 0, limit = MAX_CELOWANIA) {
+  const max = Math.max(0, limit);
+  const celowanie = Math.min(max, Math.max(0, wpis?.poziom ?? 0));
+  const ods = Math.max(0, Math.min(odsloniecie, max - celowanie));
+  return { celowanie, odsloniecie: ods, precyzja: Math.max(0, wpis?.precyzja ?? 0), oznaczenie: !!wpis?.oznaczenie };
 }
 
 /**

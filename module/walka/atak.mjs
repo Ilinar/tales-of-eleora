@@ -7,7 +7,8 @@ import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
-import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, wierszeStanowZAtutow, puleAtrybutow } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
+  wierszeObronyZCelowania, puleAtrybutow } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -92,7 +93,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false } = {}) {
   // Celowanie, Precyzja i Odsłonięcie z wpisu pierwszego celu (pula ataku jest jedna dla wszystkich celów).
   const cel = cele[0] ?? { token: "", aktor: "" };
   const wpis = znajdzWpis(s.walka.cele ?? [], cel);
-  const p = premiaAtaku(wpis, cel.odsloniecie ?? 0);
+  const p = premiaAtaku(wpis, cel.odsloniecie ?? 0, aktor.limitCelowania);
   const naKogo = wpis?.nazwa || (wpis ? L("EL.Celowanie.dowolnyCel") : "");
   if (p.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: p.celowanie * mody.celowanie, opis: naKogo });
   if (p.odsloniecie) w.push({ etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: p.odsloniecie * mody.celowanie, opis: cel.nazwa ?? "" });
@@ -153,11 +154,14 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false } = {}) {
   w.push(...wierszePuliZAtutow(atuty, ["atak", atrybut, um].filter(Boolean), pule));
   if (um) w.push(...wierszeZamianyAtrybutu(atuty, { umiejetnosc: um, atrybut, pule }));
   const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
-  const atak = { bezBroni, wrecz, okazyjny };
+  const atak = { bezBroni, wrecz, okazyjny, celowanie: p.celowanie };
   w.push(...zmianyObrazen(atuty, atak).map(x => ({ ...x, opis: `→ ${L(`EL.Obrazenia.${x.typ}`)}` })));
   w.push(...wierszeBroniZAtutow(atuty, atak).map(x => ({ ...x, opis: opisDzialania(x) })));
   // Stany po trafieniu z atutów: tylko przy pasującym ataku i rodzaju broni.
   w.push(...wierszeStanowZAtutow(atuty, { ...atak, rodzaje: r }).map(x => ({ ...x, opis: opisDzialania(x) })));
+  // Celowanie z atutów: kości przy ataku na Oznaczony cel, obrażenia i przebicie za zużyte poziomy Celowania.
+  w.push(...wierszeCelowaniaZAtutow(atuty, { celowanie: p.celowanie, oznaczony: p.oznaczenie })
+    .map(x => ({ ...x, opis: x.premiaObrazen || x.premiaPenetracji ? opisDzialania(x) : L("EL.Walka.oznaczenie") })));
   return w;
 }
 
@@ -281,8 +285,11 @@ export async function przeladuj(aktor, item, { koszt = "akcja" } = {}) {
 
 /* ---------- Obrona ---------- */
 
-/** Wiersze puli obrony: Obrona + Zasłona (jeśli użyta) + reakcja + mody Fizyczny i Psychiczny (jak w Roll20). */
-function wierszeObrony(aktor, reakcja) {
+/**
+ * Wiersze puli obrony: Obrona + Zasłona (jeśli użyta) + reakcja + mody Fizyczny i Psychiczny (jak w Roll20).
+ * `atakujacy` ({token, aktor} uuid): Celna Obrona liczy Celowanie obrońcy na atakującym.
+ */
+function wierszeObrony(aktor, reakcja, atakujacy = null) {
   const s = aktor.system;
   const w = [{ etykieta: "EL.Obrona.nazwa", wartosc: s.obrona.wartosc }];
   if (s.zaslona.uzyta) w.push({ etykieta: "EL.Zaslona.nazwa", wartosc: s.zaslona.wartosc });
@@ -293,6 +300,11 @@ function wierszeObrony(aktor, reakcja) {
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   w.push(...wierszeStanow(aktor, ["wszystkie", "obrona"]));
   w.push(...wierszePuliZAtutow(s.atuty ?? [], ["obrona"], puleAtrybutow(s)));
+  if (atakujacy) {
+    const poziom = Math.min(aktor.limitCelowania, znajdzWpis(s.walka?.cele ?? [], atakujacy)?.poziom ?? 0);
+    w.push(...wierszeObronyZCelowania(s.atuty ?? [], poziom)
+      .map(x => ({ ...x, opis: game.i18n.format("EL.Walka.opisCelnejObrony", { ile: poziom }) })));
+  }
   // Obrona warunkowa z karty (np. „przeciw strzałom +2”), do zaznaczenia.
   for (const b of s.obrona.warunkowe ?? []) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa, wartosc: b.wartosc, aktywne: false });
   return w;
@@ -367,9 +379,10 @@ export async function rzutObrony(aktor, reakcja = "obrona", { szybki = false } =
  * @param {string} o.podtytul        przed czym się broni (podtytuł karty obrony)
  * @param {object} o.odpowiedz       {wiadomosc, cel, spor?}: gdzie Kość Heroizmu obrońcy poprawi wynik
  * @param {boolean} [o.niesasiedni]  atak z niesąsiedniego pola (Oślepienie)
+ * @param {{token?: string, aktor: string}|null} [o.atakujacy]  kto atakuje (Celna Obrona: Celowanie na nim)
  * @returns {Promise<object|null>} migawka obrony z sukcesami; null = zamknięte okno albo niedozwolona reakcja
  */
-export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, niesasiedni = false, szybki = false }) {
+export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, niesasiedni = false, szybki = false, atakujacy = null }) {
   // Nieprzytomny się nie broni: każda reakcja działa jak „Bez obrony”.
   const nieprzytomny = aktor.maStan("nieprzytomnosc");
   if (nieprzytomny) reakcja = "brak";
@@ -388,7 +401,7 @@ export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, nie
 
   let obrona;
   const tytul = `${game.i18n.localize("EL.Reakcja." + reakcja)}: ${aktor.name}`;
-  const wiersze = wierszeObrony(aktor, reakcja);
+  const wiersze = wierszeObrony(aktor, reakcja, atakujacy);
   const minimum = minimumObrony(aktor);
   if (game.settings.get(SYSTEM_ID, "trybObrony") === "prog") {
     // Stały próg: bez rzutu, karta obrony pokazuje próg z rozbiciem.
@@ -429,7 +442,8 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
   const aktor = await fromUuid(cel.aktor);
   if (!aktor?.isOwner) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
   const obrona = await odpowiedzObrona(aktor, reakcja, {
-    podtytul: karta.atak.bron.nazwa, odpowiedz: { wiadomosc: message.id, cel: i }, niesasiedni: cel.niesasiedni, szybki
+    podtytul: karta.atak.bron.nazwa, odpowiedz: { wiadomosc: message.id, cel: i }, niesasiedni: cel.niesasiedni, szybki,
+    atakujacy: { token: karta.token ?? "", aktor: karta.aktor }
   });
   if (!obrona) return;
   // Odsłonięcie zdejmuje właściciel celu, bo to on odpowiada na atak.

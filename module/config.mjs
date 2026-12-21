@@ -294,7 +294,8 @@ export const DARMOWE_DZIALANIA = {
 export const EFEKTY_ATUTOW = {
   pula:       { cele: ["atak", "obrona", "test", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok"] },
-  limit:      { cele: ["akcje", "reakcje"] },
+  // Limit na turę (Akcje, Reakcje) i limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3).
+  limit:      { cele: ["akcje", "reakcje", "celowanie"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },
   ochrona:    { cele: ["fizyczne", "obuchowe"] },
   // Działanie broni: dodatkowe przebicie Pancerza, poziomy stanu z broni, obrażenia za przebicie ponad Pancerz,
@@ -306,6 +307,11 @@ export const EFEKTY_ATUTOW = {
   // Darmowe działanie (cel z DARMOWE_DZIALANIA): pozycja na liście akcji, która nie zużywa Akcji ani Reakcji.
   // Pola `nazwa` (nazwa pozycji, domyślnie nazwa atutu) i `opis` (kiedy wolno), np. Bum, Kwiat, Odebranie.
   darmowe:    { cele: Object.keys(DARMOWE_DZIALANIA) },
+  // Celowanie (rules/atuty.mjs → wierszeCelowaniaZAtutow): `oznaczenie` +kości przy ataku na Oznaczony cel (Wyraźny
+  // Znak), `obrazenia`/`penetracja` +wartość za każdy poziom Celowania zużyty w ataku, `obrona` +kości Obrony za każdy
+  // poziom Celowania na atakującym (Celna Obrona), `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy
+  // postać ma założoną broń z Precyzją (Wieczna Precyzja).
+  celowanie:  { cele: ["oznaczenie", "obrazenia", "penetracja", "obrona", "precyzja"] },
   // Stan po trafieniu (cel: stan z STANY, wartosc: poziom), np. Rębacz: Powalenie od 5 obrażeń. Pola: `prog` (od ilu
   // obrażeń, 0 = każde trafienie), `typ` (tylko przy obrażeniach tego typu), `atak`, `rodzajBroni`, `coIlePrzebic`.
   stan:       { cele: Object.keys(STANY) }
@@ -320,5 +326,8 @@ export const maZaKazde = e => e.rodzaj === "pula" || (e.rodzaj === "bron" && ZA_
 /** Co atut robi z sakiewką i kwotą na zakupy na początku gry (rules/poczatek.mjs); pusty tryb = bez zmian. */
 export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
 
-/** Rodzaje ataku dla pola `atak` w efektach „bron” i „stan” (rules/atuty.mjs, pasujeDoAtaku); „okazyjny”: Atak Okazyjny. */
-export const WARUNKI_ATAKU = ["bezBroni", "wrecz", "dystans", "okazyjny"];
+/**
+ * Rodzaje ataku dla pola `atak` w efektach „bron” i „stan” (rules/atuty.mjs, pasujeDoAtaku); „okazyjny”: Atak Okazyjny,
+ * „celowanie”: atak, który zużywa Celowanie (Szkoła Orła).
+ */
+export const WARUNKI_ATAKU = ["bezBroni", "wrecz", "dystans", "okazyjny", "celowanie"];
