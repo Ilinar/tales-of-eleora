@@ -7,7 +7,7 @@ import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
-import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec } from "../rules/skrypty.mjs";
+import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, atakBezCelowania } from "../rules/skrypty.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
@@ -97,7 +97,9 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // Celowanie, Precyzja i Odsłonięcie z wpisu pierwszego celu (pula ataku jest jedna dla wszystkich celów).
   const cel = cele[0] ?? { token: "", aktor: "" };
   const wpis = znajdzWpis(s.walka.cele ?? [], cel);
-  const p = premiaAtaku(wpis, cel.odsloniecie ?? 0, aktor.limitCelowania);
+  // Rozpoznanie Gruntu: atak bez premii z Celowania (także Odsłonięcia i Precyzji, które działają jak Celowanie).
+  const p = atakBezCelowania(zdolnosc) ? { ...premiaAtaku(wpis, 0, aktor.limitCelowania), celowanie: 0, odsloniecie: 0, precyzja: 0 }
+    : premiaAtaku(wpis, cel.odsloniecie ?? 0, aktor.limitCelowania);
   const naKogo = wpis?.nazwa || (wpis ? L("EL.Celowanie.dowolnyCel") : "");
   if (p.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: p.celowanie * mody.celowanie, opis: naKogo });
   if (p.odsloniecie) w.push({ etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: p.odsloniecie * mody.celowanie, opis: cel.nazwa ?? "" });
@@ -192,6 +194,10 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     w.push(...wierszeTysiacaCiec({ zrodlo: zdolnosc.nazwa, intuicja: s.atrybuty.intuicja?.pula ?? 0, obrazeniaBroni: bron.obrazenia, trafienia })
       .map(x => x.tysiacCiec ? { ...x, opis: game.i18n.format("EL.Pamiec.tysiacCiecOpis", { ile: trafienia, nazwa: cel.nazwa ?? "" }) } : x));
   }
+  // Skrypty zmieniające wynik ataku: obrażenia przy pudle, obrażenia z samych Przebić, trafienie bez obrażeń.
+  w.push(...wierszeWynikuAtaku(s.skrypty ?? [], zdolnosc, { sila: s.atrybuty.sila?.pula ?? 0, obrazeniaBroni: bron.obrazenia })
+    .map(x => ({ ...x, opis: x.pudlo ? game.i18n.format("EL.Walka.opisPudla", { ile: x.pudlo })
+      : x.bezObrazen ? L("EL.Walka.opisBezObrazen") : L("EL.Walka.opisZPrzebic") })));
   // Celowanie z atutów: kości przy ataku na Oznaczony cel, obrażenia i przebicie za zużyte poziomy Celowania.
   w.push(...wierszeCelowaniaZAtutow(atuty, { celowanie: p.celowanie, oznaczony: p.oznaczenie })
     .map(x => ({ ...x, opis: x.premiaObrazen || x.premiaPenetracji ? opisDzialania(x) : L("EL.Walka.oznaczenie") })));
@@ -259,6 +265,9 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
         // Pamięć walki: po zadaniu obrażeń zużywa premię za pierwsze trafienie albo liczy trafienie Tysiącem Cięć.
         if (w.pierwszeTrafienie) efekty.pierwszeTrafienie = true;
         if (w.tysiacCiec) efekty.tysiacCiec = true;
+        // Inny wynik ataku: obrażenia przy pudle (Przytłaczająca Siła), trafienie bez obrażeń (Rozpoznanie Gruntu).
+        if (w.pudlo) efekty.pudlo = Math.max(efekty.pudlo ?? 0, w.pudlo);
+        if (w.bezObrazen) efekty.bezObrazen = true;
         for (const [stan, ile] of Object.entries(w.poziomStanu ?? {})) {
           efekty.poziomyStanow[stan] = Math.max(efekty.poziomyStanow[stan] ?? 0, ile);
         }
@@ -278,7 +287,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   if (koszt === "akcja") zmiany["system.akcje.wartosc"] = aktor.system.akcje.wartosc - 1;
   else if (koszt === "reakcja") zmiany["system.reakcje.wartosc"] = aktor.system.reakcje.wartosc - 1;
   const cele0 = aktor.system.walka.cele ?? [];
-  const celePo = poAtaku(cele0, cele[0] ?? { token: "", aktor: "" });
+  const celePo = atakBezCelowania(zdolnosc) ? cele0 : poAtaku(cele0, cele[0] ?? { token: "", aktor: "" });
   if (celePo !== cele0) zmiany["system.walka.cele"] = celePo;
   // Potężny Atak działa na jeden atak, a z Niegasnącą Potęgą do końca tury (zeruje go nowaTura).
   if (aktor.system.walka.poteznyAtak && !poteznyAtakNaTure(aktor.system.atuty ?? [])) zmiany["system.walka.poteznyAtak"] = 0;

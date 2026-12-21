@@ -27,7 +27,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [ ] Przegląd etapu 1
 - [x] Etap 2.1: Kara dla przeciwnika
 - [x] Etap 2.2: Pamięć przez kilka tur
-- [ ] Etap 2.3: Inny wynik ataku
+- [x] Etap 2.3: Inny wynik ataku
 - [ ] Etap 2.4: Preparaty alchemiczne w walce
 - [ ] Etap 2.5: Automatyczne warunki (Szał, Powalenie, Unieruchomienie, rodzaj broni)
 - [ ] Przegląd etapu 2
@@ -63,7 +63,7 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 - [x] Sprawność Bojowa: Szybkie Unieruchomienie (`sprawnosc-bojowa-szybkie-unieruchomienie.md`)
 - [x] Szarża z Tarczą (`szarza-z-tarcza.md`)
 - [x] Włócznia Kietliczy (`wlocznia-kietliczy.md`)
-- [ ] Dwa Sztychy (`szkoly-fechtunku/dwa-sztychy.md`, Szkoła Czapli): ma darmowy drugi sztych; obrażenia równe samym Przebiciom gracz liczy sam, czeka na Etap 2.3 (Inny wynik ataku)
+- [x] Dwa Sztychy (`szkoly-fechtunku/dwa-sztychy.md`, Szkoła Czapli)
 - [x] Dzikie Cięcia (`szkoly-fechtunku/dzikie-ciecia.md`, Szkoła Dzika)
 - [x] Kogucia Szarża (`szkoly-fechtunku/kogucia-szarza.md`, Szkoła Latającego Koguta)
 - [x] Odlot (`szkoly-fechtunku/odlot.md`, Szkoła Latającego Koguta)
@@ -109,7 +109,7 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 - [x] Sprawność Bojowa: Wieczna Precyzja (`sprawnosc-bojowa-wieczna-precyzja.md`)
 - [x] Wyraźny Znak (`wyrazny-znak.md`)
 - [x] Szkoła Orła (`szkoly-fechtunku/szkola-orla.md`)
-- [ ] Rozpoznanie gruntu (`szkoly-fechtunku/rozpoznanie-gruntu.md`, Szkoła Orła): atak jest na liście akcji; trafienie bez obrażeń i +1 Celowania gracz wpisuje sam, czeka na Etap 2.3 (Inny wynik ataku)
+- [x] Rozpoznanie gruntu (`szkoly-fechtunku/rozpoznanie-gruntu.md`, Szkoła Orła)
 - [x] Celna Obrona (`szkoly-fechtunku/celna-obrona.md`, Szkoła Orła)
 - [x] Wyrwanie (`szkoly-fechtunku/wyrwanie.md`, Szkoła Żelaznego Koguta)
 
@@ -219,8 +219,8 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 
 ### Etap 2.3: Inny wynik ataku
 
-- [ ] Przytłaczająca Siła (`szkoly-fechtunku/przytlaczajaca-sila.md`, Szkoła Dębu)
-- [ ] Postawa Róży (`szkoly-fechtunku/postawa-rozy.md`, Szkoła Róży)
+- [x] Przytłaczająca Siła (`szkoly-fechtunku/przytlaczajaca-sila.md`, Szkoła Dębu)
+- [x] Postawa Róży (`szkoly-fechtunku/postawa-rozy.md`, Szkoła Róży)
 
 ### Etap 2.4: Preparaty alchemiczne w walce
 

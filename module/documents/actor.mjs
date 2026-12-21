@@ -517,6 +517,14 @@ export class EleoraActor extends Actor {
     await naCzat(tekst, { aktor: this });
   }
 
+  /** Celowanie +1 na przeciwniku z karty ataku, bez kosztu (Rozpoznanie Gruntu). `cel`: wpis celu z karty ataku. */
+  async celowanieZTrafienia(cel) {
+    const cele = dodajCelowanie(this.system.walka.cele, cel, { limit: this.limitCelowania });
+    const poziom = znajdzWpis(cele, cel).poziom;
+    await this.update({ "system.walka.cele": cele });
+    await naCzat(game.i18n.format("EL.Czat.celowanie", { nazwa: this.name, cel: EleoraActor.nazwaCelu(cel), poziom }), { aktor: this });
+  }
+
   /** Najwięcej Celowania na jednym przeciwniku (zwykle 3, atuty zmieniają: limit „celowanie”). */
   get limitCelowania() {
     return this.system.walka?.maxCelowania ?? MAX_CELOWANIA;

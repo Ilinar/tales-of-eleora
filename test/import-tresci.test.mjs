@@ -514,3 +514,13 @@ test("„atak” przy kościach do obrony to błąd", () => {
   assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [{ pula: "obrona", atak: "dystans" }] }, opis: "" }),
     /kościach do obrony/);
 });
+
+test("Pancerz zamiast zbroi z „× poziom” w efekcie nakładanym wraca z Foundry bez zmian", t => {
+  const dir = katalog(t);
+  const atut = { name: "Postawa Róży", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 40, skrypt: "dwaSztychy", efekty: [],
+    czasowy: czasowy({ koniec: "nastepnaTuraUzywajacego", efekty: [efekt({ rodzaj: "zamiastZbroi", cel: "pancerz", naPoziom: "krzepa" })] }) } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  const d = czytaj(dir, "atuty/postawa-rozy.md").system;
+  assert.equal(d.skrypt, "dwaSztychy");
+  assert.deepEqual(d.czasowy.efekty.map(e => [e.rodzaj, e.cel, e.naPoziom]), [["zamiastZbroi", "pancerz", "krzepa"]]);
+});

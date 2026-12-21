@@ -330,6 +330,9 @@ nie ma ustawień: w oknie atutu wybiera się go z listy, a w pliku wpisuje jego 
 | `karaBroniKrotkiej` | gdy postać trzyma założoną broń Krótką, kto ją atakuje bronią inną niż Krótka (albo bez broni), ma 1 kość mniej | `specjalizacja-w-broni-krotka.md` |
 | `poUdanymParowaniu` | gdy postać sparuje atak z karty w czacie, a atak chybi, czat pokazuje przycisk „Nałóż” z efektem atutu (`czasowy`) na atakującego | `szkoly-fechtunku/wybicie.md` |
 | `rozpruwanie` | gdy postać w jednej turze drugi raz zada temu samemu przeciwnikowi obrażenia z karty ataku, przeciwnik dostaje Krwawienie (poziom 1 na 3 tury); tylko w walce prowadzonej w Foundry | `szkoly-fechtunku/rozpruwanie.md` |
+| `przytlaczajacaSila` | każdy atak postaci, który chybi, zadaje obrażenia Obuchowe równe połowie Siły (w górę); karta ataku ma przycisk „Zadaj obrażenia” | `szkoly-fechtunku/przytlaczajaca-sila.md` |
+| `dwaSztychy` | atak z ramki albo darmowego działania tego atutu: obrażenia broni 0, karta liczy obrażenia z samych Przebić | `szkoly-fechtunku/dwa-sztychy.md` |
+| `rozpoznanieGruntu` | atak z ramki tego atutu bez Celowania (go nie dodaje i nie zużywa); trafienie nie zadaje obrażeń, a atakujący dostaje przycisk „Celowanie +1” | `szkoly-fechtunku/rozpoznanie-gruntu.md` |
 | `tysiacCiec` | atak z ramki tego atutu: Intuicja do puli, obrażenia broni 0, +1 obrażeń za każde wcześniejsze trafienie tego przeciwnika Tysiącem Cięć w tej walce | `szkoly-fechtunku/tysiac-ciec.md` |
 
 **Efekty** sprawiają, że Foundry liczy atut samo. To lista: każda pozycja zaczyna się od `- `, potem rodzaj efektu
@@ -352,6 +355,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `trudnosc` | umiejętność, np. `medycyna`, albo `test` (każdy test z karty), albo `okrzyk` | Trudność testu niższa o tyle, najmniej 1 (pozycja w oknie testu); przy `okrzyk` wzmocnienie okrzyku wymaga o tyle mniej sukcesów, najmniej 1 | `wartosc`, `zawsze` |
 | `pierwszyStan` | `krwawienie`, `podpalenie` | pierwsze `wartosc` poziomów tego stanu, które postać dostanie w walce, przepada (tylko w walce prowadzonej w Foundry) | `wartosc` |
 | `pierwszeTrafienie` | `pancerz`, `obrazenia` | przy pierwszym trafieniu w walce: `pancerz` więcej Pancerza przy otrzymanym, `obrazenia` więcej obrażeń przy zadanym; zużywa się po kliknięciu „Zadaj obrażenia” | `wartosc`, `zawsze` |
+| `zamiastZbroi` | `pancerz` | Pancerz równy tej wartości zamiast Pancerza z założonych pancerzy, gdy jest wyższy (nie sumuje się); zwykle w efekcie nakładanym (`czasowy`) z `naPoziom` | `wartosc`, `naPoziom` |
 | `kosztRozwoju` | atrybut, np. `krzepa`, albo `nowaUmiejetnosc` | zmienia koszt rozwoju w PD (karta i kreator postaci): przy atrybucie `wartosc` to PD więcej za każdy poziom, a `mnoznik` zastępuje zwykły koszt „10 × nowy poziom” (Wola 20); `nowaUmiejetnosc`: PD więcej za naukę umiejętności od zera | `wartosc`, `mnoznik` |
 | `poteznyAtak` | `pelnaSila`, `naTure` | `pelnaSila`: premia z Potężnego Ataku równa całej Sile zamiast połowy; `naTure`: premia działa na wszystkie ataki do końca tury | `rodzajBroni` (tylko `pelnaSila`) |
 | `stan` | stan z karty postaci, np. `krwawienie`, `oszolomienie`, `powalenie`, `unieruchomienie`, `odsloniecie` | po trafieniu karta ataku pokazuje przycisk „Nałóż: stan” (gracz albo MG klika, system nie nakłada sam) | `wartosc` (poziom), `prog`, `typ`, `atak`, `rodzajBroni`, `coIlePrzebic`, `zawsze` |
@@ -363,7 +367,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   pole z sytuacją. Nazwę sytuacji podaj w polu atutu `warunek`, np. `warunek: pod działaniem maści` albo `warunek: w Szale`
   (bez niego pole nazywa się „warunek spełniony”). Gdy pole jest zaznaczone, także pozostałe efekty tego atutu z
   `zawsze: false` działają same, bez zaznaczania w oknie rzutu. Wzór: `tatuaz-mazari-rak.md`.
-- `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy). Działa przy `statystyka`,
+- `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy). Działa przy `statystyka`, `zamiastZbroi` (Postawa Róży),
   `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”) i `bron` z celem `penetracja`, `nadwyzka` albo `obrazenia`
   (Tatuaż Mazari: Czapla: przebicie równe Intelektowi). Przy `pula` może to być też umiejętność, np. `naPoziom: bronCiezka`
   (poziom umiejętności bez premii).

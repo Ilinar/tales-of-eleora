@@ -40,6 +40,7 @@ function opisEfektu(e) {
       return `${cel}: ${czesci.join(", ")}`;
     }
     case "stan": return F("EL.Efekt.stan", { stan: e.wartosc > 1 ? `${cel} ${e.wartosc}` : cel });
+    case "zamiastZbroi": return F("EL.Efekt.zamiastZbroi", { cel, ile: `${Math.abs(e.wartosc)}${razy}` });
     case "zamiana": return `${cel}: ${L(ATRYBUTY[e.atrybut]?.etykieta ?? "")}`;
     default: return `${L(`EL.Atut.rodzaj.${e.rodzaj}`)}: ${cel} ${ile}`;
   }
@@ -231,7 +232,7 @@ function stanKarty(message, d) {
   }));
   const atak = karta.atak?.cele.map(c => {
     const wynik = wynikCelu(karta, c, ocena);
-    return { aktor: c.aktor, trafiony: !!wynik?.trafienie, obrazenia: wynik?.obrazenia?.[0].wynik ?? 0 };
+    return { aktor: c.aktor, trafiony: !!wynik?.trafienie, obrazenia: wynik?.obrazenia?.[0]?.wynik ?? 0 };
   });
   return { zdany, cele: celeNakladania({ zdany, spor, sporZMenu: !!karta.spor?.zMenu, atak, prog: d.prog }, d.cele) };
 }

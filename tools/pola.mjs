@@ -10,7 +10,7 @@ import { TURY_KRWAWIENIA } from "../module/rules/krwawienie.mjs";
 import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
   SKRYPTY_ATUTOW
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
@@ -226,8 +226,8 @@ function sprawdzEfekty(lista, def = {}) {
     if (e.naPoziom !== undefined) {
       // Premia równa atrybutowi (statystyka, pula, bron z liczbą), a przy „pula” także poziomowi umiejętności
       // (Specjalizacja w Broni: Uniwersalna: poziom Broni Ciężkiej do ataku Bronią Lekką).
-      if (rodzaj !== "statystyka" && rodzaj !== "pula" && !(rodzaj === "bron" && ZA_KAZDE_BRONI.includes(wynik.cel))) {
-        throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka”, „pula” i „bron: ${ZA_KAZDE_BRONI.join("|")}”`);
+      if (!maNaPoziom(wynik)) {
+        throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka”, „pula”, „zamiastZbroi” i „bron: ${ZA_KAZDE_BRONI.join("|")}”`);
       }
       wynik.naPoziom = sprawdzPole(`${gdzie}: naPoziom`, wybor(rodzaj === "pula" ? { ...ATRYBUTY, ...UMIEJETNOSCI } : ATRYBUTY), e.naPoziom);
     }

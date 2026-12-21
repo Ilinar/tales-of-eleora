@@ -120,6 +120,13 @@
         <div class="trafienie">
           <span class="znacznik zdany">{{localize "EL.Karta.trafienie"}}</span>
           <span>{{localize "EL.Przebicie"}}: {{wynik.przebicie}}</span>
+          {{#if wynik.celowanie}}
+          <p class="bez-obrazen">{{localize "EL.Karta.bezObrazen"}}</p>
+          <div class="przyciski" data-wlasciciel="{{@root.karta.aktor}}">
+            {{#if zastosowano.celowanie}}<span class="zastosowano">{{localize "EL.Karta.celowanieDodane"}}</span>
+            {{else}}<button type="button" class="glowny" data-akcja="celowanie" data-cel="{{i}}"><i class="fa-solid fa-crosshairs"></i> {{localize "EL.Karta.celowaniePlus"}}</button>{{/if}}
+          </div>
+          {{else}}
           <ul class="obrazenia">
             {{#each obrazeniaOpis}}
             <li><strong>{{wynik}} {{nazwa}}</strong>
@@ -137,9 +144,22 @@
               {{else}}<button type="button" data-akcja="stan" data-cel="{{../i}}" data-stan="{{id}}">{{localize "EL.Karta.nalozStan" stan=nazwa}}</button>{{/if}}
             {{/each}}
           </div>
+          {{/if}}
         </div>
         {{else}}
-        <div class="chybienie"><span class="znacznik oblany">{{localize "EL.Karta.chybienie"}}</span></div>
+        <div class="chybienie"><span class="znacznik oblany">{{localize "EL.Karta.chybienie"}}</span>
+          {{#if wynik.pudlo}}
+          <ul class="obrazenia">
+            {{#each obrazeniaOpis}}
+            <li><strong>{{wynik}} {{nazwa}}</strong> <span class="rozbicie">({{localize "EL.Karta.przyPudle"}}{{#if redukcjaPancerza}}: {{surowe}} − {{redukcjaPancerza}} {{localize redukcjaNazwa}}{{/if}}{{#if redukcjaAtutu}} − {{redukcjaAtutu}} {{localize "EL.Karta.atut"}}{{/if}}{{#if konwersja}}, {{localize "EL.Karta.konwersja"}}{{/if}})</span></li>
+            {{/each}}
+          </ul>
+          <div class="przyciski" data-wlasciciel="{{aktor}}">
+            {{#if zastosowano.obrazenia}}<span class="zastosowano">{{localize "EL.Karta.obrazeniaZadane"}}</span>
+            {{else}}<button type="button" class="glowny" data-akcja="obrazenia" data-cel="{{i}}"><i class="fa-solid fa-heart-crack"></i> {{localize "EL.Karta.zadajObrazenia"}}</button>{{/if}}
+          </div>
+          {{/if}}
+        </div>
         {{/if}}
       {{/if}}
     </li>

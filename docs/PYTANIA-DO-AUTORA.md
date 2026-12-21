@@ -125,6 +125,14 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
    z obecnych atutów, więc dopłata obejmuje też poziomy kupione, zanim postać dostała atut, a po wyłączeniu albo
    usunięciu atutu wydane PD maleją. Czy dopłata ma dotyczyć tylko poziomów kupionych z atutem? Przyjęte: liczone
    od nowa z obecnych atutów, bo tak jest prościej i atuty kosztu rozwoju zwykle ma się od stworzenia postaci.
+52. **Przytłaczająca Siła** („każdy twój atak, nawet niecelny, obija przeciwnika”): czy obrażenia z połowy Siły dochodzą
+   tylko przy chybieniu, czy także do trafienia? Przyjęte: tylko przy chybieniu. Czy zmniejsza je Odporność? Przyjęte: tak.
+53. **Dwa Sztychy** („obrażenia równe liczbie Przebić”): czy Pancerz je zmniejsza i czy dochodzą premie do obrażeń (np.
+   Potężny Atak)? Przyjęte: Pancerz działa, premie dochodzą (obrażenia broni spadają do 0).
+54. **Rozpoznanie Gruntu**: co znaczy „Przebicia w tym Ataku traktowane są jako obrażenia”, skoro atak nie zadaje obrażeń?
+   Przyjęte: nic nie zmienia w Foundry. Czy przyjęte Celowanie wlicza się do limitu 3? Przyjęte: tak.
+55. **Postawa Róży**: czy Pancerz równy Krzepie liczy się z Krzepą z modyfikatorem? Przyjęte: tak. Czy premie do Pancerza
+   z atutów i ręczne poprawki dochodzą do wyższej z wartości? Przyjęte: tak.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

@@ -5,7 +5,7 @@
 import { ATRYBUTY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { kosciInicjatywy } from "./inicjatywa.mjs";
 import { MAX_CELOWANIA } from "./celowanie.mjs";
-import { premieStatystyk, premieLimitow, atrybutUnikuZAtutow } from "./atuty.mjs";
+import { premieStatystyk, premieLimitow, atrybutUnikuZAtutow, pancerzZamiastZbroi } from "./atuty.mjs";
 import { policzMagie, poziomAlchemii } from "./magia.mjs";
 
 const n = v => Number(v) || 0;
@@ -54,7 +54,9 @@ export function policzPochodne(s, p = {}) {
   s.zatrucie.max = 2 * n(s.atrybuty.krzepa.wartosc) + suma(s.zatrucie.bonusy) + zAtrybutow(s.zatrucie.atrybuty) + za("zatrucie");
 
   // Pancerz i Odporność: suma z założonych pancerzy + modyfikator ręczny.
-  s.pancerz.wartosc = pancerze.reduce((a, x) => a + n(x.pancerz), 0) + n(s.pancerz.mod) + za("pancerz");
+  // Pancerz zamiast zbroi (Postawa Róży): zastępuje Pancerz z pancerzy, gdy jest wyższy.
+  const zbroja = Math.max(pancerze.reduce((a, x) => a + n(x.pancerz), 0), pancerzZamiastZbroi(p.atuty ?? [], pule));
+  s.pancerz.wartosc = zbroja + n(s.pancerz.mod) + za("pancerz");
   s.odpornosc.wartosc = pancerze.reduce((a, x) => a + n(x.odpornosc), 0) + n(s.odpornosc.mod) + za("odpornosc");
 
   // Obrona = Zręczność + Intuicja + Obrona pancerzy + bonusy + atrybuty + mod.

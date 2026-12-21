@@ -348,7 +348,10 @@ export const EFEKTY_ATUTOW = {
   pierwszyStan: { cele: ["krwawienie", "podpalenie"] },
   // Pierwsze trafienie w walce: `pancerz` +wartość Pancerza przy pierwszym otrzymanym trafieniu (Garbarz, Płatnerz),
   // `obrazenia` +wartość obrażeń przy pierwszym zadanym (Miecznik). Liczy się trafienie, za które zadano obrażenia.
-  pierwszeTrafienie: { cele: ["pancerz", "obrazenia"] }
+  pierwszeTrafienie: { cele: ["pancerz", "obrazenia"] },
+  // Pancerz zamiast zbroi (rules/atuty.mjs → pancerzZamiastZbroi): Pancerz z założonych pancerzy zastępuje ta wartość,
+  // jeśli jest wyższa (nie sumują się). Zwykle w efekcie nakładanym z `naPoziom` (Postawa Róży: Pancerz równy Krzepie).
+  zamiastZbroi: { cele: ["pancerz"] }
 };
 
 /** Cele efektu „bron”, które mogą rosnąć z liczbą (pole `zaKazde`); poziomy stanu nie. */
@@ -370,6 +373,9 @@ export const maZawsze = (e, { cecha = false } = {}) =>
   && !(e.rodzaj === "zamiana" && e.cel === "szermiercza")
   && (cecha || !RODZAJE_STALE.includes(e.rodzaj));
 
+/** Czy efekt może mieć `naPoziom` (wartość razy atrybut albo poziom umiejętności). */
+export const maNaPoziom = e => ["statystyka", "pula", "zamiastZbroi"].includes(e.rodzaj) || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel));
+
 export const maZaKazde = e => e.rodzaj === "pula" || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel));
 
 /** Co atut robi z sakiewką i kwotą na zakupy na początku gry (rules/poczatek.mjs); pusty tryb = bez zmian. */
@@ -389,13 +395,21 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * - `rozpruwanie`: po drugim trafieniu tego samego przeciwnika w jednej turze przeciwnik dostaje Krwawienie
  *   (poziom 1 na 3 tury); liczą się obrażenia zadane z karty ataku (walka/pamiec.mjs);
  * - `tysiacCiec`: atak z akcji tego atutu: +Intuicja do puli, obrażenia broni 0, +1 obrażenie za każde wcześniejsze
- *   trafienie tego przeciwnika Tysiącem Cięć w tej walce.
+ *   trafienie tego przeciwnika Tysiącem Cięć w tej walce;
+ * - `przytlaczajacaSila`: atak, który chybił, zadaje obrażenia Obuchowe równe połowie Siły (w górę), z przyciskiem
+ *   „Zadaj obrażenia” na karcie ataku;
+ * - `dwaSztychy`: atak z akcji tego atutu zadaje obrażenia równe Przebiciom (obrażenia broni 0);
+ * - `rozpoznanieGruntu`: atak z akcji tego atutu bez Celowania (nie dodaje go ani nie zużywa); trafienie nie zadaje
+ *   obrażeń, a karta ataku ma przycisk „Celowanie +1” na trafionym przeciwniku.
  */
 export const SKRYPTY_ATUTOW = {
   karaBroniKrotkiej: { etykieta: "EL.Atut.skrypty.karaBroniKrotkiej" },
   poUdanymParowaniu: { etykieta: "EL.Atut.skrypty.poUdanymParowaniu" },
   rozpruwanie: { etykieta: "EL.Atut.skrypty.rozpruwanie" },
-  tysiacCiec: { etykieta: "EL.Atut.skrypty.tysiacCiec" }
+  tysiacCiec: { etykieta: "EL.Atut.skrypty.tysiacCiec" },
+  przytlaczajacaSila: { etykieta: "EL.Atut.skrypty.przytlaczajacaSila" },
+  dwaSztychy: { etykieta: "EL.Atut.skrypty.dwaSztychy" },
+  rozpoznanieGruntu: { etykieta: "EL.Atut.skrypty.rozpoznanieGruntu" }
 };
 
 export const WARUNKI_ATAKU = ["bezBroni", "wrecz", "dystans", "okazyjny", "celowanie"];

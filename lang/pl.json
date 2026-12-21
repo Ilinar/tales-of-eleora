@@ -146,6 +146,10 @@
       "czekaNaObrone": "Czeka na reakcję obrońcy…",
       "trafienie": "Trafienie",
       "chybienie": "Chybienie",
+      "przyPudle": "obrażenia przy chybieniu",
+      "bezObrazen": "Bez obrażeń: atakujący może dodać sobie Celowanie na tym przeciwniku.",
+      "celowaniePlus": "Celowanie +1",
+      "celowanieDodane": "Celowanie dodane",
       "konwersja": "u Oszołomionego jako Fizyczne",
       "atut": "atut",
       "zadajObrazenia": "Zadaj obrażenia",
@@ -209,6 +213,9 @@
       "poteznyAtak": "Potężny Atak",
       "poteznyAtakOpis": "Reakcja broni Potężny Atak: tyle obrażeń więcej w następnym ataku tej tury (połowa Siły w górę). Zeruje się po ataku i z nową turą.",
       "opisObrazen": "+{ile} obrażeń",
+      "opisPudla": "przy chybieniu {ile} Obuchowych",
+      "opisBezObrazen": "trafienie bez obrażeń, za to Celowanie +1",
+      "opisZPrzebic": "obrażenia broni 0, zostają Przebicia",
       "polFlanka": "Pół flanka",
       "flanka": "Flanka",
       "kosci": "kości",
@@ -654,7 +661,12 @@
         "poParowaniuCzat": "Udane Parowanie: {nazwa}. Efekt można nałożyć na: {cel}.",
         "rozpruwanie": "Drugie trafienie tego samego przeciwnika w jednej turze: przeciwnik zaczyna Krwawić",
         "tysiacCiec": "Tysiąc Cięć: Intuicja do puli, obrażenia broni 0, +1 obrażeń za każde wcześniejsze trafienie celu",
-        "tysiacCiecObrazenia": "Tysiąc Cięć: obrażenia"
+        "tysiacCiecObrazenia": "Tysiąc Cięć: obrażenia",
+        "przytlaczajacaSila": "Przytłaczająca Siła: chybiony atak zadaje Obuchowe równe połowie Siły",
+        "dwaSztychy": "Dwa Sztychy: atak z akcji atutu zadaje obrażenia równe Przebiciom",
+        "dwaSztychyObrazenia": "Dwa Sztychy: obrażenia z Przebić",
+        "rozpoznanieGruntu": "Rozpoznanie Gruntu: atak z akcji atutu bez Celowania, trafienie daje Celowanie +1 zamiast obrażeń",
+        "rozpoznanieGruntuWiersz": "Rozpoznanie Gruntu: bez obrażeń"
       },
       "warunekOpis": "Kiedy działają efekty z odznaczonym „Działa zawsze”, np. „pod działaniem maści”. Na karcie postaci przy atucie pojawia się pole z tą nazwą do zaznaczenia.",
       "sytuacjaDomyslna": "warunek spełniony",
@@ -677,7 +689,8 @@
         "stan": "Stan po trafieniu", "celowanie": "Celowanie", "kosztRozwoju": "Koszt rozwoju (PD)", "hartPrzeciwnika": "Hart przeciwnika niższy",
         "zamianaUmiejetnosci": "Inna umiejętność zamiast zwykłej",
         "poteznyAtak": "Potężny Atak", "trudnosc": "Łatwiejszy test",
-        "pierwszyStan": "Pierwsze poziomy stanu w walce przepadają", "pierwszeTrafienie": "Premia przy pierwszym trafieniu w walce"
+        "pierwszyStan": "Pierwsze poziomy stanu w walce przepadają", "pierwszeTrafienie": "Premia przy pierwszym trafieniu w walce",
+        "zamiastZbroi": "Pancerz zamiast zbroi (gdy wyższy)"
       },
       "mnoznik": "× nowy poziom",
       "mnoznikOpis": "Koszt każdego poziomu atrybutu to ta liczba razy nowy poziom, zamiast zwykłych 10 (Wola 20). 0: zwykły koszt. Wartość obok dodaje PD za każdy poziom.",
@@ -764,6 +777,7 @@
       "stan": "Po trafieniu: {stan}",
       "koszt": "{ile} PD za poziom", "kosztNowej": "{ile} PD",
       "hart": "Hart przeciwnika −{ile} ({cel})",
+      "zamiastZbroi": "{cel} {ile} zamiast zbroi, gdy wyższy",
       "kosztMnoznik": "{mnoznik} PD × nowy poziom",
       "rosnieOpis": {
         "okrzyk": "Zaznaczone: liczy się tyle razy, ile Zaliczeń dał okrzyk (przy 2 Zaliczeniach Atak +1 daje +2). Gdy okrzyk nie liczy Zaliczeń (0 w polu wymaganych sukcesów), liczbę wpisuje się w czacie przy przycisku „Nałóż”. Bez zaznaczenia działa raz.",

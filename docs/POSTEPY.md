@@ -734,6 +734,9 @@ zamknąć i wrócić do niego później.
       Dziura: pierwsze Krwawienie w walce przepada z wpisem w czacie. Rozpruwanie: drugie „Zadaj obrażenia” temu samemu
       przeciwnikowi w jednej turze nakłada mu Krwawienie. Tysiąc Cięć: okno ataku ma Intuicję i obrażenia broni 0,
       a każdy następny Tysiąc Cięć w ten sam cel ma +1 obrażeń.
+- [ ] Inny wynik ataku: z Przytłaczającą Siłą chybiony atak ma na karcie obrażenia Obuchowe i „Zadaj obrażenia”.
+      Dwa Sztychy liczą obrażenia z samych Przebić. Rozpoznanie Gruntu po trafieniu daje atakującemu przycisk
+      „Celowanie +1”. Postawa Róży: „Nałóż na siebie” podnosi Pancerz do Krzepy do początku następnej tury.
 
 ## Czego jeszcze nie ma
 

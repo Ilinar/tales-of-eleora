@@ -203,6 +203,15 @@ export function premieStatystyk(efekty, pule = {}) {
   return w;
 }
 
+/**
+ * Pancerz zamiast zbroi (efekt `zamiastZbroi`, Postawa Róży): najwyższa taka wartość; zastępuje Pancerz z założonych
+ * pancerzy, gdy jest od niego wyższa (nie sumuje się z nim). 0 = brak efektu.
+ */
+export function pancerzZamiastZbroi(efekty, pule = {}) {
+  return efekty.filter(e => e.rodzaj === "zamiastZbroi" && e.cel === "pancerz")
+    .reduce((m, e) => Math.max(m, n(e.wartosc) * (e.naPoziom ? n(pule[e.naPoziom]) : 1)), 0);
+}
+
 /** Dodatkowe Akcje i Reakcje na turę oraz zmiana limitu Celowania na jednym przeciwniku. */
 export function premieLimitow(efekty) {
   const w = { akcje: 0, reakcje: 0, celowanie: 0 };

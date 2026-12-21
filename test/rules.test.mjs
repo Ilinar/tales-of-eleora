@@ -1016,3 +1016,42 @@ test("kości do obrony: warunek „atak” się pomija, bo obrona nie zna ataku"
   assert.equal(wierszePuliZAtutow(e, ["obrona", "unik"], {}, { rodzaje: [] }).length, 1);
   assert.equal(wierszePuliZAtutow(e, ["obrona", "unik"], {}, { rodzaje: ["dystansowa"] }).length, 1);
 });
+
+import { obrazeniaPrzytlaczajacejSily, wierszeWynikuAtaku, atakBezCelowania } from "../module/rules/skrypty.mjs";
+import { pancerzZamiastZbroi } from "../module/rules/atuty.mjs";
+import { wynikCelu } from "../module/czat/karty.mjs";
+
+test("inny wynik ataku: wiersze Przytłaczającej Siły, Dwóch Sztychów i Rozpoznania Gruntu", () => {
+  assert.equal(obrazeniaPrzytlaczajacejSily(3), 2);
+  assert.equal(obrazeniaPrzytlaczajacejSily(4), 2);
+  const ps = [{ skrypt: "przytlaczajacaSila", zrodlo: "Przytłaczająca Siła", id: "p" }];
+  assert.deepEqual(wierszeWynikuAtaku(ps, null, { sila: 3, obrazeniaBroni: 4 }).map(w => w.pudlo), [2]);
+  assert.equal(wierszeWynikuAtaku([], null, { sila: 3 }).length, 0);
+  assert.deepEqual(wierszeWynikuAtaku([], { skrypt: "dwaSztychy" }, { obrazeniaBroni: 4 }).map(w => w.premiaBroni), [-4]);
+  assert.equal(wierszeWynikuAtaku([], { skrypt: "rozpoznanieGruntu" }).at(0).bezObrazen, true);
+  assert.equal(atakBezCelowania({ skrypt: "rozpoznanieGruntu" }), true);
+  assert.equal(atakBezCelowania(null), false);
+});
+
+test("karta ataku: obrażenia przy pudle przez Odporność, trafienie bez obrażeń daje Celowanie", () => {
+  const karta = efekty => ({ atak: { bron: { obrazenia: 4, typ: "fizyczne", rodzaje: [] }, efekty, cele: [] } });
+  const obrona = { sukcesy: 3, pancerz: 2, odpornosc: 1, ochrona: {} };
+  const pudlo = wynikCelu(karta({ pudlo: 2 }), { obrona }, { sukcesy: 1 });
+  assert.equal(pudlo.trafienie, false);
+  assert.deepEqual(pudlo.obrazenia.map(o => [o.typ, o.wynik]), [["obuchowe", 1]]);
+  assert.equal(wynikCelu(karta({}), { obrona }, { sukcesy: 1 }).obrazenia, undefined);
+  const bez = wynikCelu(karta({ bezObrazen: true }), { obrona }, { sukcesy: 4 });
+  assert.deepEqual([bez.trafienie, bez.celowanie, bez.obrazenia.length], [true, true, 0]);
+  // Dwa Sztychy: obrażenia broni 0, zostaje Przebicie (4 − 3 = 1) minus Pancerz.
+  const sztych = wynikCelu(karta({ premiaBroni: -4 }), { obrona: { ...obrona, pancerz: 0 } }, { sukcesy: 4 });
+  assert.equal(sztych.obrazenia[0].wynik, 1);
+});
+
+test("Postawa Róży: Pancerz równy Krzepie zastępuje zbroję, gdy jest wyższy", () => {
+  const e = [{ rodzaj: "zamiastZbroi", cel: "pancerz", wartosc: 1, naPoziom: "krzepa" }];
+  assert.equal(pancerzZamiastZbroi(e, { krzepa: 3 }), 3);
+  assert.equal(pancerzZamiastZbroi([], { krzepa: 3 }), 0);
+  const s = postac({ krzepa: 3 });
+  assert.equal(policzPochodne(s, { atuty: e, pancerze: [{ pancerz: 2 }] }).pancerz.wartosc, 3);
+  assert.equal(policzPochodne(postac({ krzepa: 3 }), { atuty: e, pancerze: [{ pancerz: 4 }] }).pancerz.wartosc, 4);
+});

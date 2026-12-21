@@ -48,9 +48,16 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   const o = cel.obrona;
   if (!o) return null;
   const r = rozstrzygnijAtak({ sukcesyAtaku: ocena.sukcesy, obrona: o.sukcesy, automatyczneTrafienie: o.automatyczne });
-  if (!r.trafienie) return r;
   const b = karta.atak.bron;
   const e = karta.atak.efekty ?? {};
+  if (!r.trafienie) {
+    // Przytłaczająca Siła: chybiony atak i tak zadaje obrażenia Obuchowe (połowa Siły), przez Odporność.
+    if (!(e.pudlo > 0)) return r;
+    const pudlo = policzObrazenia({ typ: "obuchowe", bazowe: e.pudlo, odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona });
+    return { ...r, obrazenia: [pudlo], stany: [], pudlo: true };
+  }
+  // Rozpoznanie Gruntu: trafienie bez obrażeń i stanów, za to Celowanie +1 na trafionym (przycisk atakującego).
+  if (e.bezObrazen) return { ...r, obrazenia: [], stany: [], celowanie: true };
   // Przebicie Pancerza: z broni (rodzaje + pole „penetracjaMod”) i z okna ataku (Precyzja, efekty atutów).
   const wspolne = {
     // Pierwsze otrzymane trafienie w walce: Pancerz z atutu (Rzemiosło: Garbarz, Płatnerz), zapisany przy obronie.
@@ -264,7 +271,9 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null }) {
   const aktor = await fromUuid(c.aktor);
   if (!aktor) return;
   const wynik = wynikCelu(karta, c);
-  if (!wynik?.trafienie) return;
+  // Obrażenia przy pudle (Przytłaczająca Siła) też zadaje się z karty; trafienie bez obrażeń nie ma czego zadać.
+  if (!wynik?.trafienie && !wynik?.pudlo) return;
+  if (wynik.celowanie) return;
   // Stan z broni: tyle poziomów, ile wynika z broni i atutów (np. 3 Krwawienia).
   if (stan) {
     // Czwarte Krwawienie się nie nakłada: przycisk zostaje do użycia.
@@ -274,7 +283,7 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null }) {
   }
   await zmienKarte(message, { typ: "zastosowano", cel, klucz });
   // Pamięć walki po trafieniu (pierwsze trafienie, Rozpruwanie, Tysiąc Cięć): po oznaczeniu karty, żeby drugi klik nie liczył się dwa razy.
-  if (!stan) await poTrafieniu(karta, c, aktor);
+  if (!stan && wynik.trafienie) await poTrafieniu(karta, c, aktor);
 }
 
 /* ---------- Rejestracja ---------- */
@@ -357,6 +366,14 @@ async function obsluzAkcje(message, d, ev) {
       const ile = ocenKarte(karta).sukcesy;
       await aktor.update({ "system.zdrowie.fizyczne": Math.max(0, aktor.system.zdrowie.fizyczne - ile) });
       return zmienKarte(message, { typ: "wyleczono" });
+    }
+    case "celowanie": {
+      // Rozpoznanie Gruntu: atakujący dostaje Celowanie +1 na trafionym przeciwniku.
+      const aktor = await fromUuid(karta.aktor);
+      const c = karta.atak?.cele[Number(d.cel)];
+      if (!aktor?.isOwner || !c || c.zastosowano?.celowanie || !wynikCelu(karta, c)?.celowanie) return;
+      await zmienKarte(message, { typ: "zastosowano", cel: Number(d.cel), klucz: "celowanie" });
+      return aktor.celowanieZTrafienia(c);
     }
     case "cel": {
       const token = fromUuidSync(d.token, { strict: false })?.object;
