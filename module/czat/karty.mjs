@@ -65,15 +65,19 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     pancerz: o.pancerz + (o.pierwszePancerz ?? 0), odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona,
     penetracja: (b.penetracja ?? 0) + (e.premiaPenetracji ?? 0), nadwyzka: (b.nadwyzka ?? 0) + (e.nadwyzka ?? 0)
   };
+  // Premia za pierwsze trafienie w walce (Rzemiosło: Miecznik): tylko pierwszy cel karty, któremu zadano obrażenia.
+  const nrCelu = karta.atak.cele.indexOf(cel);
+  const pierwszy = (e.premiaPierwszego ?? 0) > 0 && (karta.atak.pierwszyCel ?? nrCelu) === nrCelu ? e.premiaPierwszego : 0;
   const glowne = policzObrazenia({
     ...wspolne,
     typ: typAtaku(karta),
-    bazowe: b.obrazenia + (e.premiaBroni ?? 0),
+    // Dwa Sztychy, Tysiąc Cięć: obrażenia broni 0 bez względu na premie do obrażeń broni (Oburącz).
+    bazowe: e.zerujBron ? 0 : b.obrazenia + (e.premiaBroni ?? 0),
     przebicie: r.przebicie,
-    premia: (e.premiaObrazen ?? 0) + (o.zaskoczony ? 1 : 0)
+    premia: (e.premiaObrazen ?? 0) + pierwszy + (o.zaskoczony ? 1 : 0)
   });
   const obrazenia = [glowne];
-  if (b.drugiTyp && b.drugieObrazenia > 0) obrazenia.push(policzObrazenia({ ...wspolne, nadwyzka: 0, typ: b.drugiTyp, bazowe: b.drugieObrazenia }));
+  if (!e.zerujBron && b.drugiTyp && b.drugieObrazenia > 0) obrazenia.push(policzObrazenia({ ...wspolne, nadwyzka: 0, typ: b.drugiTyp, bazowe: b.drugieObrazenia }));
   const stany = polaczStany(
     stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu, { wszystkie: b.poziomStanu ?? 0, ...(e.poziomyStanow ?? {}) }),
     stanyZAtutow(e.stanyAtutow, { zadane: glowne.wynik, typ: glowne.typDocelowy, przebicie: r.przebicie }));
@@ -210,9 +214,14 @@ const OPERACJE = {
     if (o && zTejKarty(o, z)) o.sukcesy += sukcesy;
   },
   /** Oznacz zastosowanie obrażeń albo stanu, żeby nie klikać dwa razy. */
-  zastosowano(karta, { cel, klucz }) {
+  zastosowano(karta, { cel, klucz, cofnij = false }) {
     const c = karta.atak.cele[cel];
-    c.zastosowano = { ...(c.zastosowano ?? {}), [klucz]: true };
+    c.zastosowano = { ...(c.zastosowano ?? {}), [klucz]: !cofnij };
+    // Premia za pierwsze trafienie (Miecznik) zostaje przy pierwszym celu, któremu zadano obrażenia z trafienia.
+    if (klucz === "obrazenia" && (karta.atak.efekty?.premiaPierwszego ?? 0) > 0) {
+      if (cofnij) { if (karta.atak.pierwszyCel === cel) delete karta.atak.pierwszyCel; }
+      else if (karta.atak.pierwszyCel === undefined && wynikCelu(karta, c)?.trafienie) karta.atak.pierwszyCel = cel;
+    }
   },
   /** Odpoczynek: leczenie wykonane. */
   wyleczono(karta) {
@@ -264,28 +273,61 @@ export async function zmienKarte(message, op) {
 
 /* ---------- Obrażenia i stany z karty ataku ---------- */
 
+/**
+ * Przyciski karty ataku, które działają raz na cel (obrażenia, stan, Celowanie z trafienia), zajęte w tym oknie
+ * przeglądarki: drugi klik (dwuklik) odpada od razu, także zanim MG zapisze kartę, gdy zapis idzie przez niego.
+ */
+const zajete = new Set();
+const kluczZajecia = (message, cel, klucz) => `${message.id}:${cel}:${klucz}`;
+
+/**
+ * Zajmij przycisk: karta jest oznaczona jako zastosowana, zanim cokolwiek się stanie. Zwraca kartę i cel z aktualnej
+ * wiadomości albo null, gdy przycisk był już użyty (albo właśnie jest używany).
+ */
+async function zajmij(message, cel, klucz) {
+  const id = kluczZajecia(message, cel, klucz);
+  if (zajete.has(id)) return null;
+  const karta = kartaZWiadomosci(message);
+  const c = karta?.atak?.cele[cel];
+  if (!c || c.zastosowano?.[klucz]) return null;
+  zajete.add(id);
+  await zmienKarte(message, { typ: "zastosowano", cel, klucz });
+  return { karta, c };
+}
+
+/** Zwolnij przycisk, gdy działanie się nie udało (czwarte Krwawienie): wolno kliknąć znowu. */
+async function zwolnij(message, cel, klucz) {
+  zajete.delete(kluczZajecia(message, cel, klucz));
+  return zmienKarte(message, { typ: "zastosowano", cel, klucz, cofnij: true });
+}
+
 export async function zadajZKarty({ wiadomosc, cel, stan = null }) {
   const message = game.messages.get(wiadomosc);
-  const karta = message && kartaZWiadomosci(message);
-  const c = karta?.atak?.cele[cel];
-  if (!c) return;
+  const przed = message && kartaZWiadomosci(message);
+  const c0 = przed?.atak?.cele[cel];
+  if (!c0) return;
   const klucz = stan ?? "obrazenia";
-  if (c.zastosowano?.[klucz]) return;
-  const aktor = await fromUuid(c.aktor);
+  if (c0.zastosowano?.[klucz]) return;
+  const aktor = await fromUuid(c0.aktor);
   if (!aktor) return;
-  const wynik = wynikCelu(karta, c);
+  const wynik0 = wynikCelu(przed, c0);
   // Obrażenia przy pudle (Przytłaczająca Siła) też zadaje się z karty; trafienie bez obrażeń nie ma czego zadać.
-  if (!wynik?.trafienie && !wynik?.pudlo) return;
-  if (wynik.celowanie) return;
+  if ((!wynik0?.trafienie && !wynik0?.pudlo) || wynik0.celowanie) return;
+  // Najpierw oznaczenie karty, potem obrażenia: dwuklik nie zadaje ich dwa razy ani nie liczy podwójnie pamięci walki.
+  const zajety = await zajmij(message, cel, klucz);
+  if (!zajety) return;
+  const { karta, c } = zajety;
+  const wynik = wynikCelu(karta, c);
   // Stan z broni: tyle poziomów, ile wynika z broni i atutów (np. 3 Krwawienia).
   if (stan) {
     // Czwarte Krwawienie się nie nakłada: przycisk zostaje do użycia.
-    if (await aktor.zmienStan(stan, wynik.stany?.find(s => s.id === stan)?.poziom ?? 1) === false) return;
+    if (await aktor.zmienStan(stan, wynik.stany?.find(s => s.id === stan)?.poziom ?? 1) === false) {
+      return zwolnij(message, cel, klucz);
+    }
   } else {
     await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa, miejsce: karta.atak.miejsce });
   }
-  await zmienKarte(message, { typ: "zastosowano", cel, klucz });
-  // Pamięć walki po trafieniu (pierwsze trafienie, Rozpruwanie, Tysiąc Cięć): po oznaczeniu karty, żeby drugi klik nie liczył się dwa razy.
+  // Pamięć walki po trafieniu (pierwsze trafienie, Rozpruwanie, Tysiąc Cięć).
   if (!stan && wynik.trafienie) await poTrafieniu(karta, c, aktor);
 }
 
@@ -332,11 +374,26 @@ export async function uzyjHeroizmu(message, { brawura = false } = {}) {
   if (!wydatek) return ui.notifications.warn(game.i18n.localize(brawura ? "EL.Uwaga.brakBrawury" : "EL.Uwaga.brakHeroizmu"));
   const sukcesy = aktor.system.atrybuty.wola.pula;
   await aktor.update({ [wydatek.pole]: wydatek.wartosc });
+  // Karta ataku przed zmianą i po niej (liczona tu, bo zapis może iść przez MG): odwrócone trafienie wysyła
+  // jeszcze raz wiadomości obrońcy zależne od wyniku (Wybicie, Ropucha).
+  let atakMsg = null, op = null;
+  if (karta.atak) { atakMsg = message; op = { typ: "heroizm", sukcesy }; }
+  else if (karta.odpowiedz && !karta.odpowiedz.spor) {
+    atakMsg = game.messages.get(karta.odpowiedz.wiadomosc) ?? null;
+    op = { typ: "obronaPlus", cel: karta.odpowiedz.cel, sukcesy, z: message.id };
+  }
+  const przed = atakMsg && kartaZWiadomosci(atakMsg);
   await zmienKarte(message, { typ: "heroizm", sukcesy });
   // Heroizm na karcie obrony podnosi też obronę na karcie ataku.
   if (karta.odpowiedz) {
     const atak = game.messages.get(karta.odpowiedz.wiadomosc);
     if (atak) await zmienKarte(atak, { typ: karta.odpowiedz.spor ? "sporPlus" : "obronaPlus", cel: karta.odpowiedz.cel, sukcesy, z: message.id });
+  }
+  if (przed?.atak) {
+    const po = foundry.utils.deepClone(przed);
+    OPERACJE[op.typ](po, op);
+    const { poZmianieWyniku } = await import("../walka/atak.mjs");
+    await poZmianieWyniku(atakMsg, przed, po);
   }
 }
 
@@ -378,7 +435,7 @@ async function obsluzAkcje(message, d, ev) {
       const aktor = await fromUuid(karta.aktor);
       const c = karta.atak?.cele[Number(d.cel)];
       if (!aktor?.isOwner || !c || c.zastosowano?.celowanie || !wynikCelu(karta, c)?.celowanie) return;
-      await zmienKarte(message, { typ: "zastosowano", cel: Number(d.cel), klucz: "celowanie" });
+      if (!await zajmij(message, Number(d.cel), "celowanie")) return;
       return aktor.celowanieZTrafienia(c);
     }
     case "cel": {

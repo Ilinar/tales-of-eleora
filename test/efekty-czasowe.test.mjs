@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   maCzasowy, poTurze, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, stanyEfektu, zmienListeStanow, rozlozPoziom,
-  juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, liczbaRazy, pomnozEfekt, ktoOdlicza, domyslnyKoniec
+  juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, liczbaRazy, pomnozEfekt, ktoOdlicza, domyslnyKoniec, warunekZAtaku
 } from "../module/rules/efekty-czasowe.mjs";
 import { STANY } from "../module/config.mjs";
 import { efektyAtutow, premieStatystyk } from "../module/rules/atuty.mjs";
@@ -64,6 +64,21 @@ test("efekt broni: dopiero od progu obrażeń", () => {
   const atak = [{ aktor: "A", trafiony: true, obrazenia: 3 }, { aktor: "B", trafiony: true, obrazenia: 4 }];
   assert.deepEqual(celeNakladania({ zdany: true, atak, prog: 4 }, cele).map(c => c.aktor), ["B"]);
   assert.equal(celeNakladania({ zdany: true, atak, prog: 0 }, cele).length, 2);
+});
+
+test("efekt na każdym celu ataku (Salamandra): także chybionym, ale tylko na celach ataku", () => {
+  const cele = [{ aktor: "A" }, { aktor: "B" }, { aktor: "C" }];
+  const atak = [{ aktor: "A", trafiony: false }, { aktor: "B", trafiony: true, obrazenia: 0 }];
+  assert.deepEqual(celeNakladania({ zdany: true, atak, kazdyCel: true }, cele).map(c => c.aktor), ["A", "B"]);
+  assert.deepEqual(celeNakladania({ zdany: true, atak }, cele).map(c => c.aktor), ["B"]);
+});
+
+test("wiadomość po obronie liczy warunek z aktualnej karty ataku (Wybicie, Ropucha)", () => {
+  assert.equal(warunekZAtaku("trafienie", { trafienie: true }), true);
+  assert.equal(warunekZAtaku("trafienie", { trafienie: false }), false);
+  assert.equal(warunekZAtaku("chybienie", { trafienie: false }), true);
+  assert.equal(warunekZAtaku("chybienie", { trafienie: true }), false);
+  assert.equal(warunekZAtaku("chybienie", null), false);
 });
 
 test("karta z kilkoma efektami i starsza z jednym", () => {

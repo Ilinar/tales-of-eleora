@@ -62,14 +62,27 @@ export function ktoOdlicza({ koniec = "turaCelu", uzywajacy = "" } = {}, uczestn
  * Na kogo wolno nałożyć efekt z karty testu: oblany test na nikogo, przegrany test sporny i chybiony atak nie na ten cel.
  * `prog`: atak musi zadać co najmniej tyle obrażeń (0 = wystarczy trafienie).
  * `sporZMenu`: spór dołączony po rzucie (czat/menu-sporu.mjs) dotyczy tylko tych, którzy odpowiedzieli.
+ * `kazdyCel`: efekt działa na każdy cel ataku, także chybiony (preparat Salamandry).
  * @param {{zdany: boolean, spor?: {aktor: string, wygrany: boolean}[]|null, sporZMenu?: boolean,
- *   atak?: {aktor: string, trafiony: boolean, obrazenia?: number}[]|null, prog?: number}} o
+ *   atak?: {aktor: string, trafiony: boolean, obrazenia?: number}[]|null, prog?: number, kazdyCel?: boolean}} o
  * @param {{aktor: string, nazwa: string}[]} cele  cele zaznaczone przy użyciu
  */
-export function celeNakladania({ zdany, spor = null, sporZMenu = false, atak = null, prog = 0 }, cele = []) {
-  if (atak) return cele.filter(c => atak.some(a => a.aktor === c.aktor && a.trafiony && (a.obrazenia ?? 0) >= prog));
+export function celeNakladania({ zdany, spor = null, sporZMenu = false, atak = null, prog = 0, kazdyCel = false }, cele = []) {
+  if (atak) return cele.filter(c => atak.some(a => a.aktor === c.aktor && (kazdyCel || (a.trafiony && (a.obrazenia ?? 0) >= prog))));
   if (spor) return cele.filter(c => spor.find(s => s.aktor === c.aktor)?.wygrany ?? (sporZMenu && zdany));
   return zdany ? cele : [];
+}
+
+/**
+ * Czy efekt z osobnej wiadomości po obronie nadal wolno nałożyć, gdy wynik ataku się zmienił (Kość Heroizmu):
+ * `trafienie` (Ropucha: atak trafił obrońcę), `chybienie` (Wybicie: Parowanie się udało). Trafienie bez obrażeń
+ * (Rozpoznanie Gruntu) liczy się jako trafienie. Brak wyniku (karta zniknęła, obrony jeszcze nie ma) = nie wolno.
+ * @param {"trafienie"|"chybienie"} warunek
+ * @param {{trafienie?: boolean}|null} wynik  wynikCelu z aktualnej karty ataku
+ */
+export function warunekZAtaku(warunek, wynik) {
+  if (!wynik) return false;
+  return warunek === "chybienie" ? !wynik.trafienie : !!wynik.trafienie;
 }
 
 /** Efekty z karty czatu jako lista. Atak może nieść dwa (zdolności i broni), starsze wiadomości mają jeden obiekt. */

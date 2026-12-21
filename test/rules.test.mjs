@@ -1084,6 +1084,31 @@ test("karta ataku: obrażenia przy pudle przez Odporność, trafienie bez obraż
   assert.equal(sztych.obrazenia[0].wynik, 1);
 });
 
+test("Dwa Sztychy i Tysiąc Cięć: bez drugiego typu obrażeń broni i bez premii Oburącz", () => {
+  const karta = efekty => ({ atak: { bron: { obrazenia: 4, typ: "fizyczne", rodzaje: [], drugiTyp: "obuchowe", drugieObrazenia: 2 }, efekty, cele: [] } });
+  const obrona = { sukcesy: 3, pancerz: 0, odpornosc: 0, ochrona: {} };
+  // Oburącz (+1 do obrażeń broni) i Dwa Sztychy (−4): obrażenia równe samym Przebiciom.
+  const w = wynikCelu(karta({ premiaBroni: -3, zerujBron: true }), { obrona }, { sukcesy: 4 });
+  assert.deepEqual(w.obrazenia.map(o => o.wynik), [1]);
+  // Tysiąc Cięć: premia za wcześniejsze trafienia zostaje.
+  assert.deepEqual(wynikCelu(karta({ premiaBroni: -4, premiaObrazen: 2, zerujBron: true }), { obrona }, { sukcesy: 4 }).obrazenia.map(o => o.wynik), [3]);
+  assert.equal(wynikCelu(karta({}), { obrona }, { sukcesy: 4 }).obrazenia.length, 2);
+  const ts = wierszeTysiacaCiec({ zrodlo: "T", intuicja: 2, obrazeniaBroni: 4, trafienia: 1 });
+  assert.equal(ts.at(1).zerujBron, true);
+  assert.equal(wierszeWynikuAtaku([], { skrypt: "dwaSztychy" }, { obrazeniaBroni: 4 }).at(0).zerujBron, true);
+});
+
+test("premia za pierwsze trafienie (Miecznik) tylko dla pierwszego celu, któremu zadano obrażenia", () => {
+  const obrona = { sukcesy: 0, pancerz: 0, odpornosc: 0, ochrona: {} };
+  const cele = [{ obrona }, { obrona }];
+  const karta = { atak: { bron: { obrazenia: 2, typ: "fizyczne", rodzaje: [] }, efekty: { premiaPierwszego: 3, pierwszeTrafienie: true }, cele } };
+  const obr = (k, i) => wynikCelu(k, k.atak.cele[i], { sukcesy: 1 }).obrazenia[0].wynik;
+  // Przed zadaniem obrażeń karta pokazuje premię przy każdym celu.
+  assert.deepEqual([obr(karta, 0), obr(karta, 1)], [6, 6]);
+  karta.atak.pierwszyCel = 1;
+  assert.deepEqual([obr(karta, 0), obr(karta, 1)], [3, 6]);
+});
+
 test("Postawa Róży: Pancerz równy Krzepie zastępuje zbroję, gdy jest wyższy", () => {
   const e = [{ rodzaj: "zamiastZbroi", cel: "pancerz", wartosc: 1, naPoziom: "krzepa" }];
   assert.equal(pancerzZamiastZbroi(e, { krzepa: 3 }), 3);
@@ -1111,10 +1136,14 @@ test("preparaty w walce: pozycje okna ataku, efekt na celu i na atakującym (Pod
   assert.deepEqual(preparatyCelu(efekty, null), []);
   assert.deepEqual(preparatyCelu(efekty, { trafienie: false }).map(p => p.nazwa), ["Oliwa z Sennika"]);
   assert.deepEqual(preparatyCelu(efekty, { trafienie: true }).map(p => p.nazwa), ["Ognista Oliwa", "Oliwa z Sennika"]);
+  // Trafienie bez obrażeń (Rozpoznanie Gruntu) nie przenosi oliwy z trafienia.
+  assert.deepEqual(preparatyCelu(efekty, { trafienie: true, celowanie: true }).map(p => p.nazwa), ["Oliwa z Sennika"]);
   // Obrońca: Salamandra przy każdym ataku, Ropucha tylko przy trafieniu i z dopiskiem o ugryzieniu.
   assert.deepEqual(preparatyObroncy(prep, { trafienie: false }).map(p => p.nazwa), ["Oliwa z Sennika"]);
   assert.deepEqual(preparatyObroncy(prep, { trafienie: true }).map(p => [p.nazwa, p.warunek]),
     [["Oliwa z Sennika", ""], ["Głupik", "EL.Preparat.ugryzienie"]]);
+  // Po Kości Heroizmu, która odwróciła trafienie: tylko preparaty zależne od wyniku.
+  assert.deepEqual(preparatyObroncy(prep, { trafienie: true, tylkoZalezne: true }).map(p => p.nazwa), ["Głupik"]);
   assert.equal(bezObrazenPodpalenia(prep), true);
   assert.equal(bezObrazenPodpalenia(prep.filter(p => p.skrypt !== "salamandra")), false);
 });

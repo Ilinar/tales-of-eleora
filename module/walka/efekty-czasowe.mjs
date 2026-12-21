@@ -5,7 +5,7 @@
 import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, STANY, TYPY_OBRAZEN } from "../config.mjs";
 import {
   maCzasowy, poTurze, ktoOdlicza, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy,
-  liczbaRazy, pomnozEfekt
+  liczbaRazy, pomnozEfekt, warunekZAtaku
 } from "../rules/efekty-czasowe.mjs";
 import { daneKrwawienia } from "../rules/krwawienie.mjs";
 import { puleAtrybutow } from "../rules/atuty.mjs";
@@ -150,7 +150,7 @@ function naloz(dane) {
     const message = game.messages.get(dane.wiadomosc);
     const nr = dane.nr ?? 0;
     const d = daneZWiadomosci(message)[nr];
-    if (!d) return;
+    if (!d || !zAtakuSpelniony(d)) return;
     const p = przeliczDlaCelu(message, d, nr, dane.cel, dane.razy);
     const nalozono = [...(message.getFlag(SYSTEM_ID, "nalozono") ?? []), ...(wykonane.get(message.id) ?? [])];
     if (p.pusty || zrobioneNa(nalozono, p, dane.cel, nr)) return;
@@ -216,10 +216,22 @@ export function zarejestrujEfektyCzasowe() {
   zarejestruj("nalozono", oznaczNalozony);
 }
 
+/**
+ * Wiadomość po obronie (Wybicie, Ropucha) z odnośnikiem `zAtaku` do karty ataku: warunek liczony z aktualnej karty,
+ * więc Kość Heroizmu, która odwróciła wynik, zabiera przycisk „Nałóż”. Bez odnośnika zawsze spełniony.
+ */
+function zAtakuSpelniony(d) {
+  if (!d.zAtaku) return true;
+  const m = game.messages.get(d.zAtaku.wiadomosc);
+  const karta = m && kartaZWiadomosci(m);
+  const c = karta?.atak?.cele[d.zAtaku.cel];
+  return warunekZAtaku(d.zAtaku.warunek, c ? wynikCelu(karta, c) : null);
+}
+
 /** Cele, na które wolno teraz nałożyć efekt, i czy test się udał. Zwykła wiadomość (bez rzutu) zawsze pozwala. */
 function stanKarty(message, d) {
   const karta = message.getFlag(SYSTEM_ID, "karta");
-  if (!karta) return { zdany: true, cele: d.cele };
+  if (!karta) return zAtakuSpelniony(d) ? { zdany: true, cele: d.cele } : { zdany: false, cele: [] };
   const ocena = ocenKarte(karta);
   const zdanyTest = karta.atak ? true : ocena.zdany;
   // Okrzyk „za każde N sukcesów” bez choćby jednego Zaliczenia: działa tylko na cele, z którymi wygrał spór
@@ -232,9 +244,10 @@ function stanKarty(message, d) {
   }));
   const atak = karta.atak?.cele.map(c => {
     const wynik = wynikCelu(karta, c, ocena);
-    return { aktor: c.aktor, trafiony: !!wynik?.trafienie, obrazenia: wynik?.obrazenia?.[0]?.wynik ?? 0 };
+    // Trafienie bez obrażeń (Rozpoznanie Gruntu) nie przenosi efektów broni ani preparatów.
+    return { aktor: c.aktor, trafiony: !!wynik?.trafienie && !wynik.celowanie, obrazenia: wynik?.obrazenia?.[0]?.wynik ?? 0 };
   });
-  return { zdany, cele: celeNakladania({ zdany, spor, sporZMenu: !!karta.spor?.zMenu, atak, prog: d.prog }, d.cele) };
+  return { zdany, cele: celeNakladania({ zdany, spor, sporZMenu: !!karta.spor?.zMenu, atak, prog: d.prog, kazdyCel: !!d.kazdyCel }, d.cele) };
 }
 
 /* ---------- Samoczynne nakładanie (ustawienie świata „nakladanieEfektow”) ---------- */
@@ -272,7 +285,12 @@ export function zarejestrujHookiEfektow() {
   const samo = message => nalozSamo(message).catch(err => console.error(`${SYSTEM_ID} | samoczynne nakładanie`, err));
   Hooks.on("createChatMessage", samo);
   Hooks.on("updateChatMessage", (message, zmiany) => {
-    if (foundry.utils.hasProperty(zmiany, `flags.${SYSTEM_ID}.karta`)) samo(message);
+    if (!foundry.utils.hasProperty(zmiany, `flags.${SYSTEM_ID}.karta`)) return;
+    samo(message);
+    // Wiadomości po obronie z odnośnikiem do tej karty ataku: przycisk „Nałóż” zależy od jej wyniku.
+    for (const m of game.messages.contents.slice(-50)) {
+      if (daneZWiadomosci(m).some(d => d.zAtaku?.wiadomosc === message.id)) ui.chat?.updateMessage?.(m);
+    }
   });
 
   // Stany z efektu czasowego: ikony na żetonie idą za przedmiotem „efekt”. Robi to ten, kto go zmienił.

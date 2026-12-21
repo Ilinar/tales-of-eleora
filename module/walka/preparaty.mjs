@@ -60,10 +60,13 @@ export async function uzyjPreparatu(aktor, atut, { koszt = "akcja", szybki = fal
   const stare = aktor.items.filter(i => i.type === "efekt" && i.system.klucz === klucz).map(i => i.id);
   if (stare.length) await aktor.deleteEmbeddedDocuments("Item", stare);
   const preparat = { skrypt: atut.system.skrypt, zrodlo: atut.name, nazwa: receptura.name, opis: samTekst(receptura.system.opis), receptura: receptura.id };
+  // „Do końca tury”: tury liczy ten, kto teraz ma turę w walce postaci (Podpalona Broń jako reakcja w cudzej turze).
+  const walka = game.combats.find(c => c.started && c.combatants.some(x => x.actor?.uuid === aktor.uuid));
+  const liczacy = (cfg.turaBiezaca && walka?.combatant?.actor?.uuid) || aktor.uuid;
   await aktor.createEmbeddedDocuments("Item", [{
     name: `${atut.name}: ${receptura.name}`, type: "efekt", img: receptura.img || IKONY_PRZEDMIOTOW.efekt,
     system: { efekty: [], stany: [], tury: cfg.tury, swiezy: false, zrodlo: `${aktor.name}: ${atut.name}`, klucz, aktywna: true,
-      koniec: cfg.koniec, uzywajacy: aktor.uuid, preparat }
+      koniec: cfg.koniec, uzywajacy: liczacy, preparat }
   }]);
   const czas = cfg.tury > 0 ? F("EL.Efekt.ileTur", { ile: cfg.tury }) : L("EL.Efekt.bezLimitu");
   return naCzat(`<h3>${e(atut.name)}: ${e(receptura.name)}</h3><p><em>${e(L(`EL.Zdolnosc.rodzaj.${koszt}`))} · ${e(czas)}</em></p>`
@@ -81,9 +84,11 @@ export function nakladanieReceptury(aktor, recepturaId, cele = null) {
  * Po obronie: preparaty obrońcy, które działają na atakującego (Salamandra przy każdym ataku, Ropucha przy trafieniu),
  * jako wiadomość z opisem receptury i jej przyciskiem „Nałóż” na atakującego.
  */
-export async function preparatyPoObronie(obronca, atakujacy, { trafienie = false } = {}) {
-  for (const p of preparatyObroncy(preparatyPostaci(obronca.items.contents), { trafienie })) {
+export async function preparatyPoObronie(obronca, atakujacy, { trafienie = false, odnosnik = null, poZmianie = false } = {}) {
+  for (const p of preparatyObroncy(preparatyPostaci(obronca.items.contents), { trafienie, tylkoZalezne: poZmianie })) {
     const nakladanie = nakladanieReceptury(obronca, p.receptura, [{ aktor: atakujacy.uuid, nazwa: atakujacy.name }]);
+    // Ropucha (tylko przy trafieniu): przycisk liczy trafienie z aktualnej karty ataku.
+    if (nakladanie && odnosnik && PREPARATY_ATUTOW[p.skrypt]?.gdyAtakowany === "trafienie") nakladanie.zAtaku = { ...odnosnik, warunek: "trafienie" };
     await naCzat(`<h3>${e(p.zrodlo)}: ${e(p.nazwa)}</h3>`
       + `<p>${e(F("EL.Preparat.naAtakujacego", { nazwa: obronca.name, cel: atakujacy.name, preparat: p.nazwa }))}</p>`
       + (p.warunek ? `<p><em>${e(L(p.warunek))}</em></p>` : "") + (p.opis ? `<p>${e(p.opis)}</p>` : ""),

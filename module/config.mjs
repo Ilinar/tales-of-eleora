@@ -466,10 +466,12 @@ export const SKRYPTY_ATUTOW = {
  * - `gdyAtakowany`: na atakującym po obronie (`kazdy` atak albo tylko `trafienie`).
  * `koszt`: akcja albo reakcja (śledzi, nie blokuje); `tury` i `koniec`: czas efektu (KONIEC_EFEKTU, 0 = bez limitu);
  * `bezPodpalenia`: póki efekt trwa, Podpalenie nie zadaje obrażeń na koniec tury.
+ * `turaBiezaca`: efekt kończy się z końcem tury tego, kto teraz ma turę w walce (reakcja w cudzej turze), a nie
+ * z końcem tury używającego.
  */
 export const PREPARATY_ATUTOW = {
-  // Podpalona Broń: reakcja, do końca tury ataki wyzwalają efekt oliwy.
-  podpalonaBron: { rodzaj: "oliwa", koszt: "reakcja", tury: 1, koniec: "turaUzywajacego", przyAtaku: "kazdy" },
+  // Podpalona Broń: reakcja, do końca tury (bieżącej, także cudzej) ataki wyzwalają efekt oliwy.
+  podpalonaBron: { rodzaj: "oliwa", koszt: "reakcja", tury: 1, koniec: "turaUzywajacego", turaBiezaca: true, przyAtaku: "kazdy" },
   // Tatuaż Mazari: Salamandra: oliwa działa 3 tury (do początku trzeciej tury używającego).
   salamandra: { rodzaj: "oliwa", koszt: "akcja", tury: 3, koniec: "nastepnaTuraUzywajacego", przyAtaku: "wrecz", zawsze: true,
     gdyAtakowany: "kazdy", bezPodpalenia: true },

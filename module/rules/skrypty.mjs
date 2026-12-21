@@ -49,7 +49,8 @@ export const obrazeniaPrzytlaczajacejSily = sila => Math.ceil(Math.max(0, Number
 /**
  * Wiersze okna ataku ze skryptów atutów, które zmieniają wynik ataku.
  * - Przytłaczająca Siła (atut postaci, każdy atak): `pudlo` = obrażenia Obuchowe przy chybieniu;
- * - Dwa Sztychy (atak z akcji atutu, `skrypt` zdolności): obrażenia broni 0, zostają Przebicia;
+ * - Dwa Sztychy (atak z akcji atutu, `skrypt` zdolności): obrażenia broni 0, zostają Przebicia (`zerujBron`: karta
+ *   pomija też drugi typ obrażeń broni i premie do obrażeń broni, np. Oburącz);
  * - Rozpoznanie Gruntu (atak z akcji atutu): trafienie bez obrażeń, za to Celowanie +1.
  * @param {object[]} skrypty  skrypty postaci (skryptyAtutow)
  * @param {{skrypt?: string, nazwa?: string}|null} zdolnosc  zdolność, z której idzie atak
@@ -60,7 +61,7 @@ export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, ob
   const ps = skrypty.find(s => s.skrypt === "przytlaczajacaSila");
   if (ps && obrazeniaPrzytlaczajacejSily(sila)) w.push({ etykieta: ps.zrodlo, wartosc: 0, atut: true, pudlo: obrazeniaPrzytlaczajacejSily(sila) });
   if (zdolnosc?.skrypt === "dwaSztychy") {
-    w.push({ etykieta: "EL.Atut.skrypty.dwaSztychyObrazenia", wartosc: 0, atut: true, premiaBroni: -(Number(obrazeniaBroni) || 0) });
+    w.push({ etykieta: "EL.Atut.skrypty.dwaSztychyObrazenia", wartosc: 0, atut: true, premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true });
   }
   if (zdolnosc?.skrypt === "rozpoznanieGruntu") w.push({ etykieta: "EL.Atut.skrypty.rozpoznanieGruntuWiersz", wartosc: 0, atut: true, bezObrazen: true });
   return w;
@@ -78,7 +79,7 @@ export function wierszeTysiacaCiec({ zrodlo, intuicja, obrazeniaBroni, trafienia
   return [
     { etykieta: "EL.Atrybut.intuicja", wartosc: Number(intuicja) || 0, atut: true, opis: zrodlo },
     { etykieta: "EL.Atut.skrypty.tysiacCiecObrazenia", wartosc: 0, atut: true, tysiacCiec: true,
-      premiaBroni: -(Number(obrazeniaBroni) || 0), premiaObrazen: Number(trafienia) || 0 }
+      premiaBroni: -(Number(obrazeniaBroni) || 0), premiaObrazen: Number(trafienia) || 0, zerujBron: true }
   ];
 }
 
@@ -109,23 +110,24 @@ export function wierszePreparatow(preparaty = [], { wrecz = false } = {}) {
 }
 
 /**
- * Preparaty z ataku, które działają na ten cel: po obronie, na trafionym, a z `zawsze` na każdym celu ataku.
+ * Preparaty z ataku, które działają na ten cel: po obronie, na trafionym (nie przy trafieniu bez obrażeń, Rozpoznanie
+ * Gruntu), a z `zawsze` na każdym celu ataku.
  * @param {{preparaty?: object[]}} efekty  efekty ataku z karty
  * @param {{trafienie?: boolean}|null} wynik  wynik celu (wynikCelu); null = cel jeszcze się nie bronił
  */
 export const preparatyCelu = (efekty = {}, wynik = null) =>
-  wynik ? (efekty?.preparaty ?? []).filter(p => p.zawsze || wynik.trafienie) : [];
+  wynik ? (efekty?.preparaty ?? []).filter(p => p.zawsze || (wynik.trafienie && !wynik.celowanie)) : [];
 
 /**
  * Preparaty obrońcy, które działają na atakującego (`gdyAtakowany`): przy każdym ataku albo tylko przy trafieniu.
  * `warunek`: klucz tekstu z dodatkowym warunkiem (Ropucha: tylko ugryzienie).
  * @param {object[]} preparaty  preparatyPostaci obrońcy
- * @param {{trafienie?: boolean}} wynik
+ * @param {{trafienie?: boolean, tylkoZalezne?: boolean}} wynik  `tylkoZalezne`: bez preparatów działających przy każdym ataku
  */
-export function preparatyObroncy(preparaty = [], { trafienie = false } = {}) {
+export function preparatyObroncy(preparaty = [], { trafienie = false, tylkoZalezne = false } = {}) {
   return preparaty.filter(p => {
     const k = PREPARATY_ATUTOW[p.skrypt]?.gdyAtakowany;
-    return k === "kazdy" || (k === "trafienie" && trafienie);
+    return (k === "kazdy" && !tylkoZalezne) || (k === "trafienie" && trafienie);
   }).map(p => ({ ...p, warunek: PREPARATY_ATUTOW[p.skrypt].warunek ?? "" }));
 }
 

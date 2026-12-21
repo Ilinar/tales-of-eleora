@@ -99,8 +99,8 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // Celowanie, Precyzja i Odsłonięcie z wpisu pierwszego celu (pula ataku jest jedna dla wszystkich celów).
   const cel = cele[0] ?? { token: "", aktor: "" };
   const wpis = znajdzWpis(s.walka.cele ?? [], cel);
-  // Rozpoznanie Gruntu: atak bez premii z Celowania (także Odsłonięcia i Precyzji, które działają jak Celowanie).
-  const p = atakBezCelowania(zdolnosc) ? { ...premiaAtaku(wpis, 0, aktor.limitCelowania), celowanie: 0, odsloniecie: 0, precyzja: 0 }
+  // Rozpoznanie Gruntu: atak bez premii z Celowania (także Odsłonięcia, Precyzji i atutów przy Oznaczonym celu).
+  const p = atakBezCelowania(zdolnosc) ? { ...premiaAtaku(wpis, 0, aktor.limitCelowania), celowanie: 0, odsloniecie: 0, precyzja: 0, oznaczenie: false }
     : premiaAtaku(wpis, cel.odsloniecie ?? 0, aktor.limitCelowania);
   const naKogo = wpis?.nazwa || (wpis ? L("EL.Celowanie.dowolnyCel") : "");
   if (p.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: p.celowanie * mody.celowanie, opis: naKogo });
@@ -191,7 +191,8 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   }), r));
   // Pamięć walki: premia za pierwsze trafienie w walce (Rzemiosło: Miecznik), zużywa się po zadaniu obrażeń.
   const pierwsze = premiaPierwszegoTrafienia(atuty, aktor.pamiec, "obrazenia");
-  if (pierwsze.wartosc) w.push({ etykieta: "EL.Pamiec.pierwszeTrafienie", wartosc: 0, atut: true, premiaObrazen: pierwsze.wartosc,
+  // Premia trafia tylko do pierwszego celu karty, któremu zadano obrażenia (czat/karty.mjs, wynikCelu).
+  if (pierwsze.wartosc) w.push({ etykieta: "EL.Pamiec.pierwszeTrafienie", wartosc: 0, atut: true, premiaPierwszego: pierwsze.wartosc,
     pierwszeTrafienie: true, opis: [game.i18n.format("EL.Walka.opisObrazen", { ile: pierwsze.wartosc }), pierwsze.zrodlo].join(", ") });
   // Tysiąc Cięć (atak z ramki atutu): Intuicja do puli, obrażenia broni 0, +1 za każde wcześniejsze trafienie celu.
   if (zdolnosc?.skrypt === "tysiacCiec") {
@@ -273,7 +274,12 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
         efekty.nadwyzka += w.nadwyzka ?? 0;
         if (w.stanAtutu) efekty.stanyAtutow.push(w.stanAtutu);
         // Pamięć walki: po zadaniu obrażeń zużywa premię za pierwsze trafienie albo liczy trafienie Tysiącem Cięć.
-        if (w.pierwszeTrafienie) efekty.pierwszeTrafienie = true;
+        if (w.pierwszeTrafienie) {
+          efekty.pierwszeTrafienie = true;
+          efekty.premiaPierwszego = (efekty.premiaPierwszego ?? 0) + (w.premiaPierwszego ?? 0);
+        }
+        // Dwa Sztychy, Tysiąc Cięć: obrażenia broni 0, bez drugiego typu obrażeń broni i premii Oburącz.
+        if (w.zerujBron) efekty.zerujBron = true;
         if (w.tysiacCiec) efekty.tysiacCiec = true;
         // Inny wynik ataku: obrażenia przy pudle (Przytłaczająca Siła), trafienie bez obrażeń (Rozpoznanie Gruntu).
         if (w.pudlo) efekty.pudlo = Math.max(efekty.pudlo ?? 0, w.pudlo);
@@ -282,7 +288,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
         if (w.preparat) {
           efekty.preparaty.push(w.preparat);
           const d = nakladanieReceptury(aktor, w.preparat.receptura);
-          if (d) nakladanie.push({ ...d, bron: true, prog: 0 });
+          // Salamandra (`zawsze`): efekt oliwy na każdym celu ataku, także chybionym.
+          if (d) nakladanie.push({ ...d, bron: true, prog: 0, ...(w.preparat.zawsze ? { kazdyCel: true } : {}) });
         }
         for (const [stan, ile] of Object.entries(w.poziomStanu ?? {})) {
           efekty.poziomyStanow[stan] = Math.max(efekty.poziomyStanow[stan] ?? 0, ile);
@@ -530,14 +537,16 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
   // Odsłonięcie zdejmuje właściciel celu, bo to on odpowiada na atak.
   await zuzyjOdsloniecie(aktor, cel, i);
   await zmienKarte(message, { typ: "obrona", cel: i, obrona });
-  await poObronie(aktor, karta, { ...cel, obrona }, obrona.reakcja ?? reakcja);
+  await poObronie(aktor, karta, { ...cel, obrona }, obrona.reakcja ?? reakcja, { wiadomosc: message.id, cel: i });
 }
 
 /**
  * Skrypty atutów obrońcy po obronie: po udanym Parowaniu (atak chybił) wiadomość z przyciskiem „Nałóż” z efektem
- * atutu na atakującego (Wybicie: −2 kości Obrony do końca rundy).
+ * atutu na atakującego (Wybicie: −2 kości Obrony do końca rundy). `odnosnik` ({wiadomosc, cel}): karta ataku, z której
+ * przycisk „Nałóż” liczy warunek na bieżąco (walka/efekty-czasowe.mjs). `poZmianie`: wynik odwróciła Kość Heroizmu,
+ * więc pomija preparaty działające przy każdym ataku (ich wiadomość już jest).
  */
-async function poObronie(aktor, karta, cel, reakcja) {
+async function poObronie(aktor, karta, cel, reakcja, odnosnik, { poZmianie = false } = {}) {
   // Wynik liczony z obroną podaną wprost: zapis na karcie może jeszcze iść przez MG (gniazdo).
   const wynik = wynikCelu(karta, cel, ocenKarte(karta));
   const atakujacy = fromUuidSync(karta.aktor, { strict: false });
@@ -546,9 +555,26 @@ async function poObronie(aktor, karta, cel, reakcja) {
     const d = daneNakladania(aktor, aktor.items.get(s.id));
     if (!d) continue;
     d.cele = [{ aktor: atakujacy.uuid, nazwa: atakujacy.name }];
+    d.zAtaku = { ...odnosnik, warunek: "chybienie" };
     await naCzat(`<h3>${foundry.utils.escapeHTML(s.zrodlo)}</h3><p>${foundry.utils.escapeHTML(game.i18n.format("EL.Atut.skrypty.poParowaniuCzat", { nazwa: aktor.name, cel: atakujacy.name }))}</p>`,
       { aktor, nakladanie: d });
   }
   // Preparaty obrońcy działające na atakującego (Tatuaż Mazari: Salamandra, Ropucha).
-  await preparatyPoObronie(aktor, atakujacy, { trafienie: !!wynik.trafienie });
+  await preparatyPoObronie(aktor, atakujacy, { trafienie: !!wynik.trafienie, odnosnik, poZmianie });
+}
+
+/**
+ * Kość Heroizmu zmieniła kartę ataku (`przed` → `po`): u celów, którym trafienie się odwróciło, wiadomości obrońcy
+ * zależne od wyniku (Wybicie po udanym Parowaniu, Ropucha po trafieniu) idą jeszcze raz, dla nowego wyniku.
+ * Stare wiadomości tracą przycisk „Nałóż” same, bo liczą warunek z karty.
+ */
+export async function poZmianieWyniku(message, przed, po) {
+  for (const [i, c] of (po.atak?.cele ?? []).entries()) {
+    const stary = przed.atak?.cele[i];
+    if (!c.obrona || !stary?.obrona) continue;
+    const a = wynikCelu(przed, stary), b = wynikCelu(po, c);
+    if (!a || !b || !!a.trafienie === !!b.trafienie) continue;
+    const obronca = fromUuidSync(c.aktor, { strict: false });
+    if (obronca) await poObronie(obronca, po, c, c.obrona.reakcja, { wiadomosc: message.id, cel: i }, { poZmianie: true });
+  }
 }
