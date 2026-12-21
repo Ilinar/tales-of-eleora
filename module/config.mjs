@@ -292,8 +292,10 @@ export const DARMOWE_DZIALANIA = {
  * logika jest w rules/atuty.mjs. `cele` to dozwolone wartości pola `cel` (reakcja: cel = nazwa reakcji).
  */
 export const EFEKTY_ATUTOW = {
-  pula:       { cele: ["atak", "obrona", "test", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
-  statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok"] },
+  // Kości do puli: atak, obrona, każdy test, okrzyki albo test atrybutu lub umiejętności.
+  pula:       { cele: ["atak", "obrona", "test", "okrzyk", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
+  statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
+    "splendor", "inicjatywa"] },
   // Limit na turę (Akcje, Reakcje) i limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3).
   limit:      { cele: ["akcje", "reakcje", "celowanie"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },

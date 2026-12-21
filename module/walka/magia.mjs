@@ -86,7 +86,8 @@ export async function rzutOkrzyku(aktor, item, { szybki = false } = {}) {
   const wynik = await przeprowadzTest(aktor, {
     tytul: item.name,
     podtytul: game.i18n.localize(umiejetnosc ? UMIEJETNOSCI[umiejetnosc].etykieta : ATRYBUTY[atrybut].etykieta),
-    wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc }),
+    // Kości z atutów dla okrzyków (cel puli „okrzyk”, np. Czarciousty −1).
+    wiersze: [...wierszeTestu(aktor, { atrybut, umiejetnosc }), ...wierszePuliZAtutow(aktor.system.atuty ?? [], ["okrzyk"], puleAtrybutow(aktor.system))],
     szybki, trudnosc: false,
     spor: o.przeciw === "hart" ? "s:hart" : null,
     dodatki: { img: item.img, opis: await wzbogac(o.opis, item), auto: o.auto, okrzyk: { wymagane: o.wymagane, auto: o.auto },

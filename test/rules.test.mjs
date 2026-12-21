@@ -705,3 +705,18 @@ test("Celowanie z atutów: limit, kości za Oznaczenie, obrażenia za zużyte Ce
   assert.equal(celowanieJakPrecyzja(e), false);
   assert.equal(celowanieJakPrecyzja(efektyAtutow([atut("Wieczna Precyzja", [efekt("celowanie", "precyzja")])])), true);
 });
+
+test("Splendor i Inicjatywa z atutów; premia Inicjatywy w obu formułach", () => {
+  const e = efektyAtutow([atut("Stary", [efekt("statystyka", "splendor")]), atut("Czarciousty", [efekt("statystyka", "splendor", { wartosc: -1 })]),
+    atut("Stado Turog", [efekt("statystyka", "splendor")]), atut("Pierwsza Blizna", [efekt("statystyka", "inicjatywa", { wartosc: 3 })])]);
+  const s = postac({ intuicja: 2 }); s.splendor.bazowy = 2;
+  policzPochodne(s, { atuty: e, splendor: 1 });
+  assert.equal(s.splendor.wartosc, 2 + 1 + 1);
+  assert.deepEqual(s.inicjatywa, { kosci: 2, premia: 3 });
+  assert.equal(policzPochodne(postac()).inicjatywa.premia, 0);
+  for (const tryb of Object.keys(FORMULY_INICJATYWY)) assert.match(FORMULY_INICJATYWY[tryb], /\+ @inicjatywa\.premia/);
+  // Kości do okrzyków: cel „okrzyk” tylko w okrzykach.
+  const k = efektyAtutow([atut("Czarciousty", [efekt("pula", "okrzyk", { wartosc: -1 })])]);
+  assert.deepEqual(wierszePuliZAtutow(k, ["okrzyk"]).map(w => [w.etykieta, w.wartosc]), [["Czarciousty", -1]]);
+  assert.deepEqual(wierszePuliZAtutow(k, ["test", "charyzma"]), []);
+});

@@ -688,7 +688,8 @@
         "obrazenia": "Dodatkowe obrażenia",
         "atakOkazyjny": "Atak Okazyjny", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie", "precyzja": "Precyzja",
         "poteznyAtak": "Potężny Atak", "przeladowanie": "Przeładowanie", "inne": "Inne (opis w czacie)",
-        "nowaUmiejetnosc": "Nauka nowej umiejętności (od zera)"
+        "nowaUmiejetnosc": "Nauka nowej umiejętności (od zera)",
+        "okrzyk": "Okrzyki", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)"
       }
     },
     "Efekt": {

@@ -14,7 +14,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 1.3: Stan po trafieniu
 - [x] Etap 1.4: Rozszerzenia Celowania
 - [x] Etap 1.5: Koszt rozwoju
-- [ ] Etap 1.6: Splendor i Inicjatywa
+- [x] Etap 1.6: Splendor i Inicjatywa
 - [ ] Etap 1.7: Hart przeciwnika w teście spornym
 - [ ] Etap 1.8: Inna umiejętność zamiast zwykłej
 - [ ] Etap 1.9: Inny atrybut w Obronie
@@ -122,17 +122,17 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 - [x] Nieuważny (`nieuwazny.md`)
 - [x] Przygłupi (`przyglupi.md`)
 - [x] Słaby (`slaby.md`)
-- [ ] Stary (`stary.md`): koszt nauki działa; Splendor +1 czeka na Etap 1.6
+- [x] Stary (`stary.md`)
 - [x] Szpetny (`szpetny.md`)
 
 ### Etap 1.6: Splendor i Inicjatywa
 
-- [ ] Młodość (`mlodosc.md`)
-- [ ] Smolne Maski: Zdobna Maska (`smolne-maski-zdobna-maska.md`)
-- [ ] Stado Turog (`stado-turog.md`)
-- [ ] Zaszczytne Blizny: Pierwsza Blizna (`zaszczytne-blizny-pierwsza-blizna.md`)
-- [ ] Czarciousty (`czarciousty.md`)
-- [ ] Złe Oczy (`zle-oczy.md`)
+- [x] Młodość (`mlodosc.md`)
+- [x] Smolne Maski: Zdobna Maska (`smolne-maski-zdobna-maska.md`)
+- [x] Stado Turog (`stado-turog.md`)
+- [x] Zaszczytne Blizny: Pierwsza Blizna (`zaszczytne-blizny-pierwsza-blizna.md`)
+- [x] Czarciousty (`czarciousty.md`)
+- [x] Złe Oczy (`zle-oczy.md`)
 
 ### Etap 1.7: Hart przeciwnika w teście spornym
 

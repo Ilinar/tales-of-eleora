@@ -8,12 +8,13 @@
 
 /**
  * Formuły dla ustawienia „trybInicjatywy”.
+ * Bonus z karty (`walka.inicjatywaBonus`) i premia z atutów (`inicjatywa.premia`, statystyka „inicjatywa”).
  * - podrecznik: czysta suma kości + bonus, remisy rozstrzyga sortowanie w trackerze ({@link porownajInicjatywe});
  * - roll20: jak w karcie Roll20, remisy przez części dziesiętne (Intuicja/10, Zręczność/100).
  */
 export const FORMULY_INICJATYWY = {
-  podrecznik: "(@inicjatywa.kosci)d6 + @walka.inicjatywaBonus",
-  roll20: "(@inicjatywa.kosci)d6 + @walka.inicjatywaBonus + @atrybuty.intuicja.pula / 10 + @atrybuty.zrecznosc.pula / 100"
+  podrecznik: "(@inicjatywa.kosci)d6 + @walka.inicjatywaBonus + @inicjatywa.premia",
+  roll20: "(@inicjatywa.kosci)d6 + @walka.inicjatywaBonus + @inicjatywa.premia + @atrybuty.intuicja.pula / 10 + @atrybuty.zrecznosc.pula / 100"
 };
 
 /** Miejsca po przecinku wyniku w trackerze dla danego trybu. */

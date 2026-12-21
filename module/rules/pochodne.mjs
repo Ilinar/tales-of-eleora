@@ -83,7 +83,7 @@ export function policzPochodne(s, p = {}) {
   s.ciezar.przeciazony = s.ciezar.wartosc > s.ciezar.max;
 
   // Splendor: bazowy + ubiór i ozdoby.
-  s.splendor.wartosc = n(s.splendor.bazowy) + n(p.splendor);
+  s.splendor.wartosc = n(s.splendor.bazowy) + n(p.splendor) + za("splendor");
 
   // Hart = Intelekt + Wola + Splendor; Zwinność = Siła + Zręczność; Odskok = Zwinność (wzory z Roll20),
   // do każdej dochodzą bonusy, atrybuty i mod.
@@ -101,7 +101,8 @@ export function policzPochodne(s, p = {}) {
   s.alchemia.poziom = poziomAlchemii(s);
 
   // Inicjatywa: tyle k6, ile wynosi Intuicja (bonus dochodzi do wyniku w formule).
-  s.inicjatywa = { kosci: kosciInicjatywy(pule.intuicja) };
+  // Premia z atutów (np. Pierwsza Blizna +3) dochodzi do wyniku jak bonus z karty (FORMULY_INICJATYWY).
+  s.inicjatywa = { kosci: kosciInicjatywy(pule.intuicja), premia: za("inicjatywa") };
 
   // Heroizm: maksymalnie tyle Kości, ile wynosi Wola.
   s.heroizm.max = pule.wola + za("heroizm");
