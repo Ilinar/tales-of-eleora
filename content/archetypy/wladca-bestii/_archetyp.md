@@ -38,12 +38,13 @@ efekty:
     koszt: darmowa
     okres: tura
     odPoziomu: 4
-  # Poziom 8 – Wyostrzone Zmysły: po Przygotowaniu pierwsze Przeczucie w rundzie bez Reakcji (do wyboru przy Komendzie).
+  # Poziom 8 – Wyostrzone Zmysły: po Przygotowaniu pierwsze Przeczucie w rundzie bez Reakcji (samo).
   - ulga: komenda
     nazwa: Przeczucie
     koszt: bezReakcji
     okres: runda
     zawsze: false
+    gdy: przygotowanieWRundzie
     opis: Po użyciu akcji Przygotowania.
     odPoziomu: 8
   # Poziom 10 – Bez Słów: jedna darmowa Komenda w turze.
@@ -125,7 +126,7 @@ Gdy twój towarzysz sąsiaduje z przeciwnikiem, twoje ataki traktowane są tak, 
 
 Po użyciu akcji Przygotowania pierwsze użycie Przeczucia w tej rundzie nie zużywa reakcji.
 
-*W Foundry: po kliknięciu Przeczucia okno pyta o koszt. Wybierz „Wyostrzone Zmysły: Darmowa”, jeśli wcześniej użyłeś Przygotowania; wtedy Przeczucie nie zużywa Reakcji. Po pierwszym Przeczuciu w rundzie pozycja ma dopisek, że już była.*
+*W Foundry: po Przygotowaniu w tej rundzie pierwsze Przeczucie samo nie zużywa Reakcji. W innej sytuacji okno pyta o koszt i możesz wybrać „Wyostrzone Zmysły: Darmowa” sam. Po pierwszym Przeczuciu w rundzie pozycja ma dopisek, że już była.*
 
 ## Poziom 9 – Trening Towarzysza
 

@@ -18,6 +18,15 @@ skrypty:
   # Poziom 4 – Osłanianie: po Zasłonie przycisk „Nałóż” z efektem tego poziomu.
   - skrypt: poZaslonie
     odPoziomu: 4
+# Efekty zdolności (odPoziomu: poziom zdolności).
+efekty:
+  # Poziom 9 – Morderczy Impet: przy ataku na cel z twoim Celowaniem +1 przebicia Pancerza za każdy metr w tej turze.
+  - bron: penetracja
+    wartosc: 1
+    zawsze: false
+    gdy: celCelowanie
+    zaKazde: metryTura
+    odPoziomu: 9
 ---
 ## Poziom 1 – Na Wroga!
 
@@ -59,6 +68,8 @@ Po użyciu Przygotowania twój następny Atak Okazyjny będzie darmowy.
 ## Poziom 9 – Morderczy Impet
 
 Gdy atakujesz przeciwnika, na którym masz znacznik Celowania, twoja redukcja Pancerza zwiększa się o 1 za każdy przebyty w tej turze metr.
+
+*W Foundry: przy ataku na przeciwnika z twoim znacznikiem Celowania okno ataku ma zaznaczoną pozycję „Morderczy Impet”: przebicie Pancerza rośnie o 1 za każdy metr, który żeton przebył w tej turze. Liczbę możesz poprawić w oknie.*
 
 ## Poziom 10 – Ciężka Kawaleria
 

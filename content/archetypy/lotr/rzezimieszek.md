@@ -24,6 +24,9 @@ skrypty:
   # Poziom 9 – Wystawienie: trafienie Atakiem Okazyjnym daje innym przycisk Ataku Okazyjnego na trafionego.
   - skrypt: wystawienie
     odPoziomu: 9
+  # Poziom 7 – Chwila wytchnienia: pierwszy Miraż w turze (pokazany na czacie) liczy się jak Przygotowanie.
+  - skrypt: chwilaWytchnienia
+    odPoziomu: 7
 ---
 ## Poziom 1 – Podstępny Atak
 
@@ -56,6 +59,8 @@ Gdy trafiasz przeciwnika Atakiem Okazyjnym, do końca tury otrzymuje on jeden pu
 ## Poziom 7 – Chwila wytchnienia
 
 Gdy pierwszy raz w turze użyjesz Mirażu, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
+
+*W Foundry: gdy pierwszy raz w turze pokażesz Miraż na czacie (ikona przy zdolności w zakładce Archetyp), czat pisze, że jesteś traktowany tak, jakbyś wykonał Przygotowanie, a zdolności „po Przygotowaniu” działają same.*
 
 ## Poziom 8 – Osaczenie
 

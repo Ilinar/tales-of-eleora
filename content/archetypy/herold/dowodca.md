@@ -13,10 +13,23 @@ efekty:
   - darmowe: okrzyk
     opis: Gdy sąsiadujący z tobą przeciwnik straci przytomność. Okrzyk dotyczy wszystkich sojuszników sąsiadujących z tym przeciwnikiem.
     odPoziomu: 7
+  # Poziom 1 – Świeć Przykładem: 3 kości do pierwszego Okrzyku po Ataku.
+  - pula: okrzyk
+    wartosc: 3
+    zawsze: false
+    gdy: pierwszyOkrzykPoAtaku
+    odPoziomu: 1
+  # Poziom 9 – Siła grupy: 2 kości do Okrzyku za każdego sojusznika dotkniętego twoim Okrzykiem w tej turze.
+  - pula: okrzyk
+    wartosc: 2
+    zaKazde: sojusznicyOkrzykuTura
+    odPoziomu: 9
 ---
 ## Poziom 1 – Świeć Przykładem
 
 Po wykonaniu Ataku otrzymujesz premię 3 kostek do następnego Okrzyku.
+
+*W Foundry: pierwszy Okrzyk po Ataku w tej turze ma w oknie Okrzyku zaznaczoną pozycję „Świeć Przykładem” (3 kości).*
 
 ## Poziom 2 – Natarcie
 
@@ -57,6 +70,8 @@ Otrzymujesz premię 1 kostki do Ataku za każdego sojusznika dotkniętego Okrzyk
 ## Poziom 9 – Siła grupy
 
 Otrzymujesz premię 2 kostek do Okrzyku za każdego sojusznika dotkniętego w tej turze twoim Okrzykiem.
+
+*W Foundry: okno Okrzyku ma pozycję „Siła grupy” z liczbą sojuszników, na których w tej turze nałożyłeś swój Okrzyk przyciskiem „Nałóż”, i dodaje 2 kości za każdego. Liczbę możesz poprawić w oknie.*
 
 ## Poziom 10 – Trzecia Komenda
 

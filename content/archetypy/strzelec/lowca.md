@@ -16,10 +16,22 @@ efekty:
     wartosc: 1
     atak: okazyjny
     odPoziomu: 9
+  # Poziom 1 – Natychmiastowy Strzał: 1 kość do Ataku za każde Przeładowanie w tej rundzie.
+  - pula: atak
+    wartosc: 1
+    zaKazde: przeladowanieRunda
+    odPoziomu: 1
+  # Poziom 10 – Łowy: 2 obrażenia za każdego przeciwnika Powalonego w tej rundzie (liczbę wpisuje gracz).
+  - bron: obrazenia
+    wartosc: 2
+    zaKazde: przeciwnicy Powaleni w tej rundzie
+    odPoziomu: 10
 ---
 ## Poziom 1 – Natychmiastowy Strzał
 
 Zawsze gdy Przeładowujesz broń, otrzymujesz premię jednej kości do Ataku do końca rundy.
+
+*W Foundry: okno ataku ma pozycję „Natychmiastowy Strzał” z liczbą twoich Przeładowań w tej rundzie i dodaje 1 kość za każde. Liczbę możesz poprawić w oknie.*
 
 ## Poziom 2 – Polowanie
 
@@ -60,3 +72,5 @@ Twoje Ataki Okazyjne omijają jeden punkt Pancerza za każdy znacznik Celowania 
 ## Poziom 10 – Łowy
 
 Zadajesz 2 dodatkowe punkty Obrażeń za każdego przeciwnika Powalonego w tej rundzie.
+
+*W Foundry: okno ataku ma pozycję „Łowy”: wpisz, ilu przeciwników Powalono w tej rundzie, a system doda 2 obrażenia za każdego. Powaleń system nie liczy.*

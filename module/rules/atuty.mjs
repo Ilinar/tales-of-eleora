@@ -6,7 +6,7 @@
  * Efekt: { rodzaj, cel, wartosc, naPoziom, typ, zawsze, nazwa, opis, atrybut, atak, zaKazde, coIle }
  * (rodzaje w config.EFEKTY_ATUTOW, sprawdzanie plików treści w tools/pola.mjs → sprawdzEfekty).
  */
-import { ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, RODZAJE_STALE, CELE_OBRONY_PULI } from "../config.mjs";
+import { ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, RODZAJE_STALE, CELE_OBRONY_PULI, LICZNIKI_ZDARZEN } from "../config.mjs";
 import { akcjaZAtakiem as akcjaBestiiZAtakiem } from "./zdolnosci.mjs";
 
 const n = v => Number(v) || 0;
@@ -61,12 +61,13 @@ export { RODZAJE_STALE };
 
 /**
  * Automatyczne warunki (pole `gdy`, config.WARUNKI_GDY): efekt z `zawsze: false`, którego warunek jest spełniony,
- * działa jak zawsze. Pozostałe zostają bez zmian (do zaznaczenia).
+ * działa jak zawsze. Pozostałe zostają bez zmian (do zaznaczenia). Ulgę kosztu z warunkiem pamięci sprawdza okno
+ * działania (rules/ulgi.mjs), bo zależy też od samego działania.
  * @param {object[]} efekty  efektyAtutow
  * @param {Record<string, boolean>} spelnione  np. { szal: true } albo { celPowalony: true }
  */
 export const wlaczWarunki = (efekty = [], spelnione = {}) =>
-  efekty.map(e => e.zawsze === false && e.gdy && spelnione[e.gdy] ? { ...e, zawsze: true } : e);
+  efekty.map(e => e.zawsze === false && e.gdy && e.rodzaj !== "ulga" && spelnione[e.gdy] ? { ...e, zawsze: true } : e);
 
 /**
  * Czy karta postaci pokazuje przy atucie przełącznik sytuacji: atut ma nazwaną sytuację (`warunek`) albo stałą premię
@@ -95,13 +96,18 @@ const POLA_LICZBY = ["wartosc", "premiaObrazen", "premiaPenetracji", "nadwyzka"]
 /**
  * Premia zależna od liczby (pole `zaKazde`, np. Tygrysie Pasy: +1 kość za każdą Maść): wiersz z polem `liczba`,
  * w którym gracz wpisuje w oknie rzutu, ile tego jest. `baza` to premia za każde `coIle` (np. co 2 metry), a sam
- * wiersz zaczyna od 0. Efekt bez `zaKazde` zwraca wiersz bez zmian.
+ * wiersz zaczyna od 0. Efekt bez `zaKazde` zwraca wiersz bez zmian. Liczba z pamięci walki (pole `ile`, gdy `zaKazde` to
+ * klucz LICZNIKI_ZDARZEN, rules/pamiec.mjs → dodajLiczby) jest wpisana od razu; gracz może ją poprawić. W opisie wiersza
+ * stoi wtedy nazwa licznika.
  */
 export function wierszZaLiczbe(w, e) {
   if (!e.zaKazde) return w;
   const baza = Object.fromEntries(POLA_LICZBY.filter(k => w[k]).map(k => [k, n(w[k])]));
-  return { ...w, ...Object.fromEntries(Object.keys(baza).map(k => [k, 0])), aktywne: true,
-    liczba: { co: e.zaKazde, coIle: Math.max(1, n(e.coIle) || 1), ile: 0, baza } };
+  const licznik = LICZNIKI_ZDARZEN[e.zaKazde];
+  // Liczba z pamięci zostawia „zawsze: false” do zaznaczenia (Impet: tylko na Wierzchowcu); liczbę wpisaną ręcznie gracz już wybrał.
+  const wiersz = { ...w, ...Object.fromEntries(Object.keys(baza).map(k => [k, 0])), aktywne: licznik ? w.aktywne !== false : true,
+    liczba: { co: licznik ? licznik.etykieta : e.zaKazde, coIle: Math.max(1, n(e.coIle) || 1), ile: 0, baza } };
+  return licznik && e.ile !== undefined ? policzWiersz(wiersz, e.ile) : wiersz;
 }
 
 /** Wiersz z polem `liczba` po wpisaniu liczby `ile`: premia razy pełne `coIle` (7 metrów co 2 = 3 razy). */
@@ -269,7 +275,9 @@ export function premieStatystyk(efekty, pule = {}) {
   for (const e of efekty) {
     // `zawsze: false`: tylko gdy na karcie włączono sytuację atutu (efektyAtutow).
     if (e.rodzaj !== "statystyka" || e.zawsze === false) continue;
-    const mnoznik = e.naPoziom ? n(pule[e.naPoziom]) : 1;
+    // `zaKazde` z licznikiem pamięci (Zasłona ciałem: +1 Pancerza za każdy Atak w tej turze): liczba z pamięci walki.
+    const mnoznik = e.zaKazde ? (LICZNIKI_ZDARZEN[e.zaKazde] ? Math.floor(n(e.ile) / Math.max(1, n(e.coIle) || 1)) : 0)
+      : e.naPoziom ? n(pule[e.naPoziom]) : 1;
     w[e.cel] = (w[e.cel] ?? 0) + n(e.wartosc) * mnoznik;
   }
   return w;

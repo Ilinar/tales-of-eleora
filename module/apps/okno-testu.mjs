@@ -16,7 +16,7 @@ function opisLiczby({ co, coIle, baza }) {
     baza.premiaPenetracji && game.i18n.format("EL.Walka.opisPrzebicia", { ile: baza.premiaPenetracji }),
     baza.nadwyzka && game.i18n.format("EL.Walka.opisNadwyzki", { ile: baza.nadwyzka })
   ].filter(Boolean).join(", ");
-  return game.i18n.format(coIle > 1 ? "EL.Test.zaKazdeIle" : "EL.Test.zaKazde", { premia: premie, co, coIle });
+  return game.i18n.format(coIle > 1 ? "EL.Test.zaKazdeIle" : "EL.Test.zaKazde", { premia: premie, co: game.i18n.localize(co), coIle });
 }
 
 const { DialogV2 } = foundry.applications.api;

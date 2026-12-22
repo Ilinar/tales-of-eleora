@@ -40,6 +40,9 @@ skrypty:
   # Poziom 1 – Wspólny Cel: okno ataku ptaka liczy twoje Celowanie na celu i go nie zużywa.
   - skrypt: celowanieTowarzysza
     odPoziomu: 1
+  # Poziom 7 – Przynęta: po twoim trafieniu w tej turze okno ataku ptaka ma zaznaczoną Flankę.
+  - skrypt: przyneta
+    odPoziomu: 7
 ---
 *W Foundry: Ptasiego Towarzysza weź z kompendium Bestiariusz, z folderu Ptaki. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -86,7 +89,7 @@ Gdy używasz akcji Przygotowania, a przeciwnik w twoim zasięgu ma na sobie 3 zn
 
 Jeśli twój Atak trafi przeciwnika, do końca tury wszystkie Ataki twojego Ptasiego Towarzysza są traktowane tak, jakby atakował z Pełnej Flanki.
 
-*W Foundry: zaznacz w oknie ataku ptaka pozycję „Flanka”.*
+*W Foundry: gdy w tej turze trafisz przeciwnika, okno ataku ptaka ma już zaznaczoną pozycję „Flanka”. Trafienie liczy się po kliknięciu „Zadaj obrażenia” na karcie ataku.*
 
 ## Poziom 8 – Lot śmierci
 

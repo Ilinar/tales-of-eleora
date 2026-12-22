@@ -207,9 +207,22 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane: d, kluc
     await naCzat(F("EL.Efekt.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), opis: e(opisNakladania(d, krwawienia)) }),
       // Samoczynnie po rzucie ukrytym: komunikat widzą tylko ci, którzy widzą rzut.
       { aktor, whisper: samo && message.whisper.length ? [...message.whisper] : null });
+    if (!ponownie) await zapiszSojusznikaOkrzyku(d, aktor);
   }
   await wykonaj("nalozono", { wiadomosc: message.id, klucz: kluczWiadomosci }, message.isOwner);
   return true;
+}
+
+/**
+ * Siła grupy (Dowódca): sojusznik dotknięty Okrzykiem w tej turze trafia do pamięci krzyczącego. Liczy się efekt
+ * Okrzyku nałożony na kogoś innego niż krzyczący; Okrzyk przeciw Hartowi (na wrogów) się nie liczy.
+ */
+async function zapiszSojusznikaOkrzyku(d, cel) {
+  if (!d.aktor || d.aktor === cel.uuid) return;
+  const item = fromUuidSync(d.klucz, { strict: false });
+  if (item?.type !== "okrzyk" || item.system?.przeciw === "hart") return;
+  const krzyczacy = fromUuidSync(d.aktor, { strict: false });
+  if (krzyczacy) await wykonaj("zapiszZdarzenia", { aktor: d.aktor, zdarzenia: ["sojusznikOkrzyku"] }, krzyczacy.isOwner);
 }
 
 /** Zapamiętaj na wiadomości, kto już dostał efekt (przycisk się wyłącza). */

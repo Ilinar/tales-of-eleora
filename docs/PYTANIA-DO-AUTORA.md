@@ -202,6 +202,10 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 81. **Analiza i Wsparcie** (Alchemik, Medyk Bojowy): jak długo trwa premia? Przyjęte: aż ktoś ją usunie.
 82. **Kontratak** (Mistrz Stada): czy wymaga Przygotowania albo sąsiedztwa? Przyjęte: przycisk Ataku Okazyjnego
     pojawia się bez sprawdzania, a atak kosztuje Reakcję.
+83. **„Za każdy Atak wykonany w tej turze”** (Zgniatające Ciosy, Raz za razem): czy liczy się też bieżący Atak?
+    Przyjęte: tylko Ataki wykonane wcześniej.
+84. **Przygotowana Prowokacja i Wyzywająca Postawa**: czy po Przygotowaniu darmowe są wszystkie takie Okrzyki, czy
+    tylko pierwszy? Przyjęte: pozycja zaznacza się sama przy pierwszym, przy kolejnych gracz zaznacza ją sam.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).

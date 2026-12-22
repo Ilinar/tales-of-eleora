@@ -15,6 +15,9 @@ skrypty:
   # Poziom 10 – Niewyczuwalna obecność: przeciwnik bez Intuicji w Obronie przed twoim atakiem z Zaskoczenia.
   - skrypt: niewyczuwalnaObecnosc
     odPoziomu: 10
+  # Poziom 7 – Cieniste przygotowanie: przeciwnik traci przytomność od twojego ataku, to liczy się jak Przygotowanie.
+  - skrypt: cienistePrzygotowanie
+    odPoziomu: 7
 ---
 ## Poziom 1 – Wybrana Ofiara
 
@@ -48,6 +51,8 @@ Twoje Ataki z Zaskoczenia wywołują Krwawienie.
 ## Poziom 7 – Cieniste przygotowanie
 
 Zawsze gdy przeciwnik traci przytomność w wyniku twojego ataku, jesteś traktowany tak, jakbyś wykonał Przygotowanie.
+
+*W Foundry: gdy przeciwnik straci przytomność od obrażeń zadanych przyciskiem z karty twojego ataku, czat pisze, że jesteś traktowany tak, jakbyś wykonał Przygotowanie, a zdolności „po Przygotowaniu” działają same.*
 
 ## Poziom 8 – Mordercza Celność
 

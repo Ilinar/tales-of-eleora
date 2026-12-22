@@ -15,6 +15,7 @@ import { trudnoscZaklecia } from "../rules/magia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
+import { zdarzenieOkrzyku } from "../rules/pamiec.mjs";
 
 const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
 
@@ -114,7 +115,7 @@ export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = "akcja"
   const { koszt: zaplata } = kosztZWierszy(wynik.wybor?.wiersze ?? [], koszt);
   if (zaplata === "akcja") await aktor.uzyjAkcji();
   else if (zaplata === "reakcja") await aktor.uzyjReakcji();
-  await zapiszDzialanie(aktor, co);
+  await zapiszDzialanie(aktor, co, [zdarzenieOkrzyku(item.name)]);
   return wynik;
 }
 

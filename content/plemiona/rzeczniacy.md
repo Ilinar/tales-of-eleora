@@ -19,11 +19,11 @@ efekty:
     opcja: "Lwia Brawura (Leorianin)"
   # Krwią i Blizną (Panorianin): +1 kość do Ataku i Obrony za każde stracone 4 punkty życia.
   - pula: atak
-    zaKazde: "stracony punkt życia"
+    zaKazde: straconeZdrowie
     coIle: 4
     opcja: "Krwią i Blizną (Panorianin)"
   - pula: obrona
-    zaKazde: "stracony punkt życia"
+    zaKazde: straconeZdrowie
     coIle: 4
     opcja: "Krwią i Blizną (Panorianin)"
 wyborEkwipunku:
@@ -92,7 +92,7 @@ Na początku walki możesz za darmo użyć jednego z posiadanych preparatów alc
 
 Rzeczniacy panorskiego pochodzenia walczą do końca, a z każdą raną ich determinacja rośnie – za każde stracone 4 punkty życia otrzymujesz premię jednej kości do testów Ataku i Obrony. Możesz wykupować Zaszczytne Blizny.
 
-*W Foundry: okna ataku i obrony mają pozycję „Krwią i Blizną (Panorianin)”: wpisz, ile punktów życia postać straciła, a system doda 1 kość za każde pełne 4.*
+*W Foundry: okna ataku i obrony mają pozycję „Krwią i Blizną (Panorianin)” z liczbą punktów życia, które postać straciła (z paska Zdrowia), i dodają 1 kość za każde pełne 4. Liczbę możesz poprawić w oknie.*
 
 ### Najwierniejsi (Smołycz)
 

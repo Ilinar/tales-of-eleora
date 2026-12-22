@@ -2,6 +2,13 @@
 typ: typ
 nazwa: Snajper
 archetyp: Strzelec
+# Efekty zdolności (odPoziomu: poziom zdolności).
+efekty:
+  # Poziom 3 – Seria: 2 kości do Ataku za każdego przeciwnika powalonego w Serii (liczbę wpisuje gracz).
+  - pula: atak
+    wartosc: 2
+    zaKazde: przeciwnicy powaleni w Serii
+    odPoziomu: 3
 ---
 ## Poziom 1 – Snajperskie Przeładowanie
 
@@ -14,6 +21,8 @@ Gdy Oznaczasz przeciwnika, który jest Zaskoczony (bądź wyczerpał wszystkie r
 ## Poziom 3 – Seria
 
 Jeśli twój strzał powalił przeciwnika, otrzymujesz 2 kostki do następnego Ataku. Bonus do Ataku rośnie za każdego powalonego przeciwnika w Serii.
+
+*W Foundry: okno ataku ma pozycję „Seria”: wpisz, ilu przeciwników powaliłeś w Serii, a system doda 2 kości za każdego. Powaleń system nie liczy.*
 
 ## Poziom 4 – Zmiana Pozycji
 

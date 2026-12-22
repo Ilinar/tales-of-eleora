@@ -9,6 +9,16 @@ efekty:
     koszt: darmowa
     okres: runda
     odPoziomu: 10
+  # Poziom 4 – Gibkość: 1 kość do Obrony za każdy Unik w tej rundzie.
+  - pula: obrona
+    wartosc: 1
+    zaKazde: unikRunda
+    odPoziomu: 4
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 5 – Rytm: Atak Okazyjny po Uniku w tej samej turze liczy się jak Przygotowanie.
+  - skrypt: rytm
+    odPoziomu: 5
 ---
 ## Poziom 1 – Zamiana
 
@@ -27,9 +37,13 @@ Zawsze gdy twój Unik się powiedzie, możesz wykonać Atak Okazyjny na atakują
 
 Po każdym Uniku otrzymujesz premię 1 kostki do Obrony do końca rundy.
 
+*W Foundry: okno obrony ma pozycję „Gibkość” z liczbą twoich Uników w tej rundzie i dodaje 1 kość za każdy. Liczbę możesz poprawić w oknie.*
+
 ## Poziom 5 – Rytm
 
 Zawsze gdy wykonasz Atak Okazyjny po Uniku, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
+
+*W Foundry: gdy w tej samej turze wykonasz Atak Okazyjny po Uniku, czat pisze, że jesteś traktowany tak, jakbyś wykonał Przygotowanie, a zdolności „po Przygotowaniu” działają same.*
 
 ## Poziom 6 – Mignięcie
 

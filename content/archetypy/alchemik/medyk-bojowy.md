@@ -15,6 +15,11 @@ efekty:
     wartosc: 1
     naPoziom: intelekt
     odPoziomu: 7
+  # Poziom 3 – Chirurgiczna Precyzja: sukcesy z testu Medycyny jako kości do Ataków na wybranego przeciwnika (liczbę wpisuje gracz).
+  - pula: atak
+    wartosc: 1
+    zaKazde: sukcesy z Chirurgicznej Precyzji
+    odPoziomu: 3
 # Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
 czasowy:
   # Poziom 4 – Wsparcie: część premii z Analizy dla sojusznika (liczba kości w polu „Ile razy”), do usunięcia ręcznie.
@@ -49,6 +54,8 @@ Możesz dobyć dowolnego produktu alchemicznego w ramach akcji Ruchu.
 
 > **Chirurgiczna Precyzja** (reakcja Bojowa)
 > Wybierz przeciwnika i wykonaj test Medycyny – sukcesy z tego testu potraktuj jako premię we wszystkich następnych Atakach przeciw niemu do końca tury.
+
+*W Foundry: okno ataku ma pozycję „Chirurgiczna Precyzja”. Przy Ataku na wybranego przeciwnika wpisz tam sukcesy z testu Medycyny, a system doda tyle kości. Do końca tury wpisuj je przy każdym takim Ataku.*
 
 ## Poziom 4 – Wsparcie
 

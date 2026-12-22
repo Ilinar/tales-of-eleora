@@ -309,3 +309,39 @@ export function atakiOkazyjne(efekty = {}, okazje = [], trafienie = false) {
   }
   return Object.entries(zrodla).filter(([, z]) => z.length).map(([przeciw, z]) => ({ przeciw, zrodlo: [...new Set(z)].join(", ") }));
 }
+
+/** Dodatkowe obrażenia Rozerwania (Harcownik): drugie trafienie z broni palnej w tego samego przeciwnika w turze. */
+export const OBRAZENIA_ROZERWANIA = 2;
+
+/**
+ * Skrypty atakującego zapisane w efektach ataku (`krwaweRany`, `wPunkt`, `rozerwanie`: nazwa zdolności).
+ * @param {object[]} skrypty  skrypty atakującego
+ */
+export function efektyTrafien(skrypty = []) {
+  const e = {};
+  for (const nazwa of ["krwaweRany", "wPunkt", "rozerwanie"]) {
+    const s = znajdz(skrypty, nazwa);
+    if (s) e[nazwa] = s.zrodlo;
+  }
+  return e;
+}
+
+/**
+ * Skutek trafienia zależny od wcześniejszych trafień tego przeciwnika przez atakującego (migawka obrony:
+ * `trafienia` z rules/pamiec.mjs → trafieniaOd, `krwawienie`: poziom Krwawienia obrońcy):
+ * - Krwawe Rany (Stalomiot): przeciwnik trafiony już w tej rundzie dostaje 1 poziom Krwawienia (przycisk na karcie);
+ * - W Punkt (Stalomiot): trzecie trafienie w rundzie zadaje tyle obrażeń, ile przeciwnik ma poziomów Krwawienia;
+ * - Rozerwanie (Harcownik): drugie trafienie z broni palnej w turze zadaje 2 obrażenia.
+ * Dodatkowe obrażenia to osobne pozycje bez Pancerza.
+ * @returns {{stany: {id: string, poziom: number}[], obrazenia: {zrodlo: string, nazwa: string, bazowe: number}[]}}
+ */
+export function skutkiTrafien(efekty = {}, obrona = {}, { palna = false } = {}) {
+  const t = obrona?.trafienia;
+  const wynik = { stany: [], obrazenia: [] };
+  if (!t) return wynik;
+  if (efekty.krwaweRany && t.runda >= 1) wynik.stany.push({ id: "krwawienie", poziom: 1 });
+  const krwawienie = Math.max(0, Number(obrona.krwawienie) || 0);
+  if (efekty.wPunkt && t.runda === 2 && krwawienie) wynik.obrazenia.push({ zrodlo: "wPunkt", nazwa: efekty.wPunkt, bazowe: krwawienie });
+  if (efekty.rozerwanie && palna && t.palnaTura === 1) wynik.obrazenia.push({ zrodlo: "rozerwanie", nazwa: efekty.rozerwanie, bazowe: OBRAZENIA_ROZERWANIA });
+  return wynik;
+}

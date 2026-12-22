@@ -2,7 +2,8 @@
  * Pamięć walki po trafieniu (rules/pamiec.mjs): zapis trafień w pamięci trafionego, Rozpruwanie, Tysiąc Cięć
  * i zużycie premii za pierwsze trafienie. Liczą się tylko obrażenia zadane przyciskiem z karty ataku.
  */
-import { kluczTury, zapiszTrafienie, zuzyjPierwsze, ROZPRUWANIE } from "../rules/pamiec.mjs";
+import { kluczTury, kluczRundy, zapiszTrafienie, zuzyjPierwsze, trafiliWTurze, zaleznyOdPamieci, ROZPRUWANIE } from "../rules/pamiec.mjs";
+import { wlascicieleTowarzysza, uuidSwiata } from "../rules/towarzysze.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonaj, zarejestruj } from "../czat/socket.mjs";
 
@@ -11,18 +12,31 @@ import { wykonaj, zarejestruj } from "../czat/socket.mjs";
  * @param {object} karta  karta ataku
  * @param {object} cel    wpis celu z karty (z obroną)
  * @param {Actor} aktor   trafiony
+ * @param {{nokaut?: boolean}} [o]  `nokaut`: trafiony stracił przytomność od tych obrażeń (Cieniste przygotowanie)
  */
-export async function poTrafieniu(karta, cel, aktor) {
+export async function poTrafieniu(karta, cel, aktor, { nokaut = false } = {}) {
   const efekty = karta.atak.efekty ?? {};
   const atakujacy = karta.aktor ? fromUuidSync(karta.aktor, { strict: false }) : null;
   // Premia za pierwsze trafienie atakującego (Rzemiosło: Miecznik) zużywa się u niego: zapis przez jego właściciela albo MG.
   if (efekty.pierwszeTrafienie && atakujacy) await wykonaj("zuzyjPierwsze", { aktor: karta.aktor, cel: "obrazenia" }, atakujacy.isOwner);
 
+  // Pamięć atakującego: trafienie, trafiony przeciwnik, rodzaj broni i nokaut (Rozgromienie, Pióra, Przynęta…).
+  const rodzaje = karta.atak.bron?.rodzaje ?? [];
+  const dystans = ["dystansowa", "miotana", "palna"].some(r => rodzaje.includes(r));
+  if (atakujacy) {
+    await wykonaj("zapiszZdarzenia", { aktor: karta.aktor, zdarzenia: ["trafienie", `trafienie@${aktor.uuid}`,
+      ...(dystans ? ["trafienie:dystans"] : []), ...(nokaut ? ["nokaut"] : [])] }, atakujacy.isOwner);
+  }
+
   let pamiec = aktor.pamiec;
   if (!pamiec) return;
   if (cel.obrona?.pierwszePancerz) pamiec = zuzyjPierwsze(pamiec, "pancerz");
-  const w = zapiszTrafienie(pamiec, { od: karta.aktor, tura: kluczTury(game.combats.get(pamiec.walka)), tysiacCiec: !!efekty.tysiacCiec });
+  const walka = game.combats.get(pamiec.walka);
+  const tura = kluczTury(walka);
+  const w = zapiszTrafienie(pamiec, { od: karta.aktor, tura, runda: kluczRundy(walka), tysiacCiec: !!efekty.tysiacCiec,
+    palna: rodzaje.includes("palna") });
   await aktor.zapiszPamiec(w.pamiec);
+  if (atakujacy) await poTrafieniuTowarzysza(atakujacy, aktor, w, tura);
 
   const rozpruwanie = (atakujacy?.system?.skrypty ?? []).find(s => s.skrypt === "rozpruwanie");
   if (rozpruwanie && w.wTurze === ROZPRUWANIE.trafien) {
@@ -32,6 +46,41 @@ export async function poTrafieniu(karta, cel, aktor) {
   }
 }
 
+/**
+ * Trafienia towarzysza i właściciela w tej turze (wpisy w czacie, skutek nakłada gracz):
+ * - Z dwóch nóg (Asan): drugie trafienie towarzysza w tego samego przeciwnika w turze;
+ * - Kleszcze (Pan Kotów): ty i towarzysz trafiliście tego samego przeciwnika w tej turze (darmowa reakcja Skoku);
+ * - Gotowość! (Psubrat): to samo po akcji Kleszcze w tej turze; zdarzenie „kleszczeTrafione” daje Przygotowanie
+ *   (skrypt `gotowosc`, rules/pamiec.mjs → przygotowaniaZeSkryptow).
+ */
+async function poTrafieniuTowarzysza(atakujacy, trafiony, w, tura) {
+  const e = foundry.utils.escapeHTML;
+  const skrypt = (a, nazwa) => (a?.system?.skrypty ?? []).find(s => s.skrypt === nazwa);
+  const obaTrafili = async wl => {
+    const kleszcze = skrypt(wl, "kleszcze");
+    if (kleszcze) {
+      await naCzat(game.i18n.format("EL.Pamiec.kleszcze", { nazwa: e(wl.name), cel: e(trafiony.name), zrodlo: e(kleszcze.zrodlo) }), { aktor: wl });
+    }
+    if (skrypt(wl, "gotowosc")) await wykonaj("zapiszZdarzenia", { aktor: wl.uuid, zdarzenia: ["kleszczeTrafione"] }, wl.isOwner);
+  };
+  const wlasciciele = wlascicieleTowarzysza(uuidSwiata(atakujacy), game.actors);
+  for (const wl of wlasciciele) {
+    const zDwoch = skrypt(wl, "zDwochNog");
+    if (zDwoch && w.wTurze === 2) {
+      await naCzat(game.i18n.format("EL.Pamiec.zDwochNog", { nazwa: e(trafiony.name), zrodlo: e(zDwoch.zrodlo) }), { aktor: wl });
+    }
+    if (w.wTurze === 1 && trafiliWTurze(w.pamiec, tura, [wl.uuid])) await obaTrafili(wl);
+  }
+  // Właściciel trafia po towarzyszu.
+  if (w.wTurze === 1 && (atakujacy.system?.towarzysze ?? []).some(u => trafiliWTurze(w.pamiec, tura, [u]))) await obaTrafili(atakujacy);
+}
+
+/** Zapisz zdarzenia postaci (prośba do MG, gdy nie ma prawa do atakującego): trafienia z karty ataku. */
+async function zapiszZdarzeniaAktora({ aktor, zdarzenia }) {
+  const a = await fromUuid(aktor);
+  await a?.zapiszZdarzenia(zdarzenia, { wszystkie: false });
+}
+
 /** Zużyj premię za pierwsze trafienie w walce (prośba do MG, gdy nie ma prawa do atakującego). */
 async function zuzyj({ aktor, cel }) {
   const a = await fromUuid(aktor);
@@ -39,6 +88,26 @@ async function zuzyj({ aktor, cel }) {
   if (pamiec) await a.zapiszPamiec(zuzyjPierwsze(pamiec, cel));
 }
 
+/**
+ * Liczby i warunki z pamięci zależą od tury i od drogi żetonu, a te zmiany nie przeliczają karty postaci same:
+ * przeliczenie kart postaci, które z pamięci korzystają (rules/pamiec.mjs → zaleznyOdPamieci).
+ */
+function odswiez(aktorzy) {
+  for (const a of new Set(aktorzy.filter(Boolean))) {
+    if (!zaleznyOdPamieci(a.system?.atuty ?? [])) continue;
+    a.reset();
+    if (a.sheet?.rendered) a.sheet.render();
+  }
+}
+
 export function zarejestrujPamiec() {
   zarejestruj("zuzyjPierwsze", zuzyj);
+  zarejestruj("zapiszZdarzenia", zapiszZdarzeniaAktora);
+  Hooks.on("updateCombat", (walka, zmiany) => {
+    if ("turn" in zmiany || "round" in zmiany) odswiez(walka.combatants.map(c => c.actor));
+  });
+  // Ruch żetonu i wyczyszczona historia ruchu (Foundry czyści ją na początku tury): metry w tej turze.
+  Hooks.on("updateToken", (zeton, zmiany) => {
+    if ("x" in zmiany || "y" in zmiany || "_movementHistory" in zmiany) odswiez([zeton.actor]);
+  });
 }

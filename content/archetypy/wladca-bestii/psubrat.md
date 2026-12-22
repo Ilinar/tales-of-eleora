@@ -25,6 +25,11 @@ efekty:
     zawsze: false
     gdy: celUnieruchomiony
     odPoziomu: 6
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 10 – Gotowość!: po akcji Kleszcze oba ataki trafiły tego samego przeciwnika, to liczy się jak Przygotowanie.
+  - skrypt: gotowosc
+    odPoziomu: 10
 ---
 *W Foundry: Psiego Towarzysza weź z kompendium Bestiariusz, z folderu Psowate. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -88,4 +93,4 @@ Jeśli w zasięgu Podstawowego Ruchu twojego Psiego Towarzysza znajduje się Krw
 
 > Gdy używasz akcji Kleszcze i oba wykonane ataki trafią przeciwnika, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
 
-*W Foundry: system tego nie liczy. Zdolności „po użyciu Przygotowania” stosuj tak, jakbyś je wykonał.*
+*W Foundry: gdy po akcji Kleszcze z listy akcji ty i towarzysz traficie tego samego przeciwnika, czat pisze, że jesteś traktowany tak, jakbyś wykonał Przygotowanie, a zdolności „po Przygotowaniu” działają same. Trafienie liczy się po kliknięciu „Zadaj obrażenia” na karcie ataku.*

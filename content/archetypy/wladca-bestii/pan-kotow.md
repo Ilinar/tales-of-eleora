@@ -26,6 +26,11 @@ efekty:
     zaKazde: "Atak towarzysza wcześniej w tej rundzie"
     towarzysz: rzut
     odPoziomu: 9
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 10 – Kleszcze: ty i towarzysz trafiliście tego samego przeciwnika w turze, wiadomość w czacie o darmowym Skoku.
+  - skrypt: kleszcze
+    odPoziomu: 10
 ---
 *W Foundry: Kociego Towarzysza weź z kompendium Bestiariusz, z folderu Kotowate. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -89,4 +94,4 @@ Za każdy Atak wykonany przez twojego Zwierzęcego Towarzysza otrzymuje on premi
 
 > Zawsze gdy w jednej turze ty i twój Towarzysz traficie tego samego przeciwnika, możesz wykonać darmową reakcję Skoku.
 
-*W Foundry: użyj przycisku „Skok” i oddaj Reakcję na karcie (pole Reakcje).*
+*W Foundry: gdy ty i towarzysz traficie w tej turze tego samego przeciwnika, czat o tym pisze. Użyj wtedy przycisku „Skok”; przycisk zabiera Reakcję, więc oddaj ją na karcie (pole Reakcje). Trafienie liczy się po kliknięciu „Zadaj obrażenia” na karcie ataku.*

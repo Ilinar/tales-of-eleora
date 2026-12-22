@@ -111,9 +111,11 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       // Stała premia (statystyka, ochrona…) z „zawsze” odznaczonym działa tylko w atucie, z przełącznikiem sytuacji na karcie.
       maZawsze: maZawsze(e, { cecha }),
       // Automatyczny warunek przy odznaczonym „zawsze”: Szał wszędzie, stan celu tylko przy efektach okna ataku.
-      maGdy: maZawsze(e, { cecha }) && e.zawsze === false && e.rodzaj !== "ulga",
+      // Ulga kosztu: tylko warunki pamięci walki (po Przygotowaniu…).
+      maGdy: maZawsze(e, { cecha }) && e.zawsze === false,
       opcjeGdy: { "": game.i18n.localize("EL.Atut.gdy.brak"),
-        ...Object.fromEntries(Object.entries(WARUNKI_GDY).filter(([, w]) => !w.cel || maGdyCelu(e)).map(([k, w]) => [k, game.i18n.localize(w.etykieta)])) },
+        ...Object.fromEntries(Object.entries(WARUNKI_GDY).filter(([, w]) => (!w.cel || maGdyCelu(e)) && (e.rodzaj !== "ulga" || w.pamiec))
+          .map(([k, w]) => [k, game.i18n.localize(w.etykieta)])) },
       // Tylko efekt nakładany na cel może rosnąć z wynikiem, i tylko wtedy, gdy ma liczbę.
       maRosnie: nakladany && !bezLiczby
     };
@@ -322,7 +324,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
         if (!["zdolnosc", "komenda"].includes(e.cel)) e.nazwa = "";
         if (!OKRESY_ULGI.includes(e.okres)) e.okres = "";
         if (!e.okres) e.coIle = 1;
-        e.gdy = "";
+        if (!WARUNKI_GDY[e.gdy]?.pamiec) e.gdy = "";
       } else {
         if (e.rodzaj !== "komenda") e.koszt = "";
         e.okres = "";

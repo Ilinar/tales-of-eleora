@@ -42,6 +42,8 @@ Po opuszczeniu obszaru Pyłu postać wyzwala na sobie efekt jego działania na p
 
 Zawsze gdy używasz reakcji Gra Cieni, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
 
+*W Foundry: system tego nie liczy, bo nie ma reakcji Gra Cieni. Zdolności „po Przygotowaniu” stosuj wtedy tak, jakbyś je wykonał.*
+
 ## Poziom 10 – Cień
 
 Po rzuceniu Pyłem możesz natychmiast wykonać darmową Akcję Ruchu.

@@ -8,9 +8,9 @@ import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
 import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, atakBezCelowania, preparatyPostaci,
-  wierszePreparatow, kontraObroncy, przekierowanieObroncy, celowanieOdInnych, wierszeObronyPrzeciw, okazjeObroncy } from "../rules/skrypty.mjs";
+  wierszePreparatow, kontraObroncy, przekierowanieObroncy, celowanieOdInnych, wierszeObronyPrzeciw, okazjeObroncy, efektyTrafien } from "../rules/skrypty.mjs";
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
-import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec } from "../rules/pamiec.mjs";
+import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec, trafieniaOd, kluczTury, kluczRundy, zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, zamianyZaslony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
   poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku, efektyAtaku, karaCiemnosci, premieStatystyk } from "../rules/atuty.mjs";
@@ -173,10 +173,13 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
 
   // Ciemność: atut może zdjąć albo zmniejszyć karę (Nocny Łowca, Srebrnooki); opis podaje, skąd.
   const ciemnosc = karaCiemnosci(s.atuty ?? [], mody.ciemnosc);
+  // Przynęta (Sokolnik): właściciel trafił w tej turze, więc atak towarzysza liczy się jak z Pełnej Flanki.
+  const przyneta = przynetaWlasciciela(aktor);
   // Sytuacyjne (zasady walki). `efekt` zmienia obrażenia, `premiaObrazen` dodaje do obrażeń.
   w.push(
     { etykieta: "EL.Walka.polFlanka", wartosc: s.walka.polFlankaAtak, aktywne: false, premiaObrazen: s.walka.polFlankaObr },
-    { etykieta: "EL.Walka.flanka", wartosc: s.walka.flankaAtak, aktywne: false, premiaObrazen: s.walka.flankaObr },
+    { etykieta: "EL.Walka.flanka", wartosc: s.walka.flankaAtak, aktywne: !!przyneta, premiaObrazen: s.walka.flankaObr,
+      ...(przyneta ? { opis: przyneta } : {}) },
     ...dystans,
     { etykieta: "EL.Walka.przeszkoda", wartosc: mody.przeszkoda, aktywne: false },
     { etykieta: "EL.Walka.ciemnosc", wartosc: ciemnosc.wartosc, aktywne: false, ...(ciemnosc.zrodlo ? { opis: ciemnosc.zrodlo } : {}) },
@@ -325,6 +328,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
     const wystawienie = (aktor.system.skrypty ?? []).find(x => x.skrypt === "wystawienie");
     if (wystawienie) efekty.wystawienie = wystawienie.zrodlo;
   }
+  // Krwawe Rany, W Punkt, Rozerwanie: karta liczy skutek z trafień zapisanych u przeciwnika.
+  Object.assign(efekty, efektyTrafien(aktor.system.skrypty ?? []));
   // Przyciski „Nałóż” na karcie: zdolność, broń i receptury zaznaczonych preparatów (dopisywane przed rzutem).
   const nakladanie = [zdolnosc?.nakladanie, daneNakladania(aktor, item)].filter(Boolean);
   // Wybrana Ofiara: zaznaczona pozycja sprawia, że atak zużywa tylko ostatni znacznik Celowania.
@@ -404,7 +409,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   // Zamach działa na jeden atak.
   if (aktor.system.walka.zamach) zmiany["system.walka.zamach"] = false;
   await aktor.update(zmiany);
-  if (ulgi.length) await zapiszDzialanie(aktor, ulgi);
+  // Pamięć walki: Atak (Rozpęd, Błyskawiczne Ciosy…) i ulgi kosztu tej zdolności.
+  await zapiszDzialanie(aktor, ulgi, ["atak", ...(okazyjny ? ["atakOkazyjny"] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : [])]);
   // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach.
   const zmianyBroni = {};
   if (item && item.system.amunicja > 0) zmianyBroni["system.amunicja"] = item.system.amunicja - 1;
@@ -435,6 +441,7 @@ export async function przeladuj(aktor, item, { koszt = "akcja" } = {}) {
   await item.update({ "system.naladowanie": zmiana.naladowanie, "system.zacieta": zmiana.zacieta });
   if (koszt === "akcja") await aktor.uzyjAkcji();
   else if (koszt === "reakcja") await aktor.uzyjReakcji();
+  await aktor.zapiszZdarzenia(["przeladowanie"]);
   const po = item.system.ladowanie;
   const L = k => game.i18n.localize(k);
   const stan = !po.naladowana ? game.i18n.format("EL.Bron.postepLadowania", { ile: po.ile, potrzeba: po.potrzeba })
@@ -517,7 +524,7 @@ export function minimumObrony(aktor) {
  * Oślepiony atakowany z niesąsiedniego pola i Rozproszony przy ataku (`atak`): jak Zaskoczony (bez Uniku i Parowania,
  * +1 obrażenie).
  */
-export function migawkaObrony(aktor, reakcja, niesasiedni = false, atak = true) {
+export function migawkaObrony(aktor, reakcja, niesasiedni = false, atak = true, atakujacy = "") {
   return {
     reakcja, pancerz: aktor.system.pancerz.wartosc, odpornosc: aktor.system.odpornosc.wartosc,
     oszolomiony: aktor.maStan("oszolomienie"),
@@ -532,8 +539,27 @@ export function migawkaObrony(aktor, reakcja, niesasiedni = false, atak = true) 
     // przekierowania po Uniku (Przekierowanie). Karta ataku liczy je z wyniku (czat/karty.mjs → wynikCelu).
     ...kontraMigawki(aktor),
     // Ataki Okazyjne innych na atakującego (Kontratak, Trening Towarzysza): skrypty obrońcy i właścicieli towarzysza.
-    ...okazjeMigawki(aktor)
+    ...okazjeMigawki(aktor),
+    // Wcześniejsze trafienia od tego atakującego i poziom Krwawienia (Krwawe Rany, W Punkt, Rozerwanie).
+    ...trafieniaMigawki(aktor, atakujacy)
   };
+}
+
+/** Przynęta: nazwa zdolności właściciela, który trafił Atakiem w tej turze (towarzysz atakuje jak z Pełnej Flanki); "" bez niej. */
+function przynetaWlasciciela(aktor) {
+  if (aktor.type !== "bestia" || !game.actors) return "";
+  for (const wl of wlascicieleTowarzysza(uuidSwiata(aktorSwiata(aktor, game.actors)), game.actors.contents)) {
+    const s = (wl.system?.skrypty ?? []).find(x => x.skrypt === "przyneta");
+    if (s && wl.licznikZdarzen()("trafienie", "tura") > 0) return s.zrodlo;
+  }
+  return "";
+}
+
+function trafieniaMigawki(aktor, atakujacy) {
+  const pamiec = atakujacy ? aktor.pamiec : null;
+  if (!pamiec) return {};
+  const walka = game.combats.get(pamiec.walka);
+  return { trafienia: trafieniaOd(pamiec, atakujacy, { tura: kluczTury(walka), runda: kluczRundy(walka) }), krwawienie: aktor.stany.krwawienie ?? 0 };
 }
 
 function okazjeMigawki(aktor) {
@@ -643,7 +669,7 @@ export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, nie
   // Nieprzytomny się nie broni: każda reakcja działa jak „Bez obrony”.
   const nieprzytomny = aktor.maStan("nieprzytomnosc");
   if (nieprzytomny) reakcja = "brak";
-  const migawka = migawkaObrony(aktor, reakcja, niesasiedni, atak);
+  const migawka = migawkaObrony(aktor, reakcja, niesasiedni, atak, atakujacy?.aktor ?? "");
   const zuzywaReakcje = reakcja === "unik" || reakcja === "parowanie";
   if (migawka.zaskoczony && zuzywaReakcje) {
     ui.notifications.warn(game.i18n.localize("EL.Uwaga.zaskoczonyBezReakcji"));

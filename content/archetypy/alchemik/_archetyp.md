@@ -7,6 +7,13 @@ efekty:
   - darmowe: preparatReakcja
     opis: Bez preparatów wymagających Ataku.
     odPoziomu: 2
+  # Poziom 8 – Ofensywna Analiza: Intelekt do pierwszego Ataku po Analizie (pokazanej na czacie) w tej turze.
+  - pula: atak
+    wartosc: 1
+    naPoziom: intelekt
+    zawsze: false
+    gdy: pierwszyAtakPoAnalizie
+    odPoziomu: 8
 ---
 ## Poziom 1 – Receptura testowa
 
@@ -41,6 +48,8 @@ Zawsze po użyciu Preparatu Alchemicznego możesz poruszyć się o 2 metry. Ten 
 ## Poziom 8 – Ofensywna Analiza
 
 Gdy używasz Analizy, dodaj swój Intelekt do następnego ataku w tej turze. Każde kolejne użycie Przygotowania doda 1 kość do tego Ataku do końca rundy.
+
+*W Foundry: pokaż Analizę na czacie (ikona przy zdolności w zakładce Archetyp). Pierwszy Atak po niej w tej turze ma zaznaczoną pozycję „Ofensywna Analiza” (tyle kości, ile masz Intelektu). Kości za kolejne Przygotowania dodaj w oknie ataku sam.*
 
 ## Poziom 9 – Eksperymentalna Receptura
 

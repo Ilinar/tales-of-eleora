@@ -87,6 +87,25 @@ efekty:
     zaKazde: "punkt Pancerza spoza zbroi"
     droga: Żółw
     odPoziomu: 5
+  # Sokół, poziom 7 – Pióra: +1 obrażenie za każde twoje trafienie atakiem dystansowym w tej walce.
+  - bron: obrazenia
+    wartosc: 1
+    zaKazde: trafienieDystansWalka
+    droga: Sokół
+    odPoziomu: 7
+  # Tygrys, poziom 10 – Tygrysia Skóra: +1 obrażenie ataku pięściami za każdą maść na tobie (liczbę wpisuje gracz).
+  - bron: obrazenia
+    wartosc: 1
+    atak: bezBroni
+    zaKazde: maści nałożone na siebie
+    droga: Tygrys
+    odPoziomu: 10
+  # Żółw, poziom 7 – Żółwie Tępo: Zasłona bez Akcji w turze bez akcji Ruchu (przycisk wśród darmowych działań).
+  - darmowe: zaslona
+    nazwa: Żółwie Tępo
+    opis: Gdy w tej turze nie wykonałeś akcji Ruchu.
+    droga: Żółw
+    odPoziomu: 7
 # Nazwy sytuacji: przełącznik przy zdolności na karcie włącza jej efekty z „zawsze: false”.
 warunki:
   - warunek: pod działaniem maści
@@ -149,6 +168,8 @@ Poznajesz kolejną umiejętność Drogi Mazari.
 
 Gdy pierwszy raz w turze aktywujesz Tatuaż Mazari, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
 
+*W Foundry: system nie widzi, kiedy aktywujesz Tatuaż Mazari. Zdolności „po Przygotowaniu” stosuj wtedy tak, jakbyś je wykonał.*
+
 ## Poziom 7 – Droga Mazari
 
 Poznajesz kolejną umiejętność Drogi Mazari.
@@ -160,6 +181,8 @@ Wybierz kolejny Tatuaż Mazari. Gdy aktywujesz tatuaż za pomocą preparatu, otr
 ## Poziom 9 – Alchemiczna Skóra
 
 Za każdy aktywowany Tatuaż Mazari otrzymujesz 1 punkt Pancerza.
+
+*W Foundry: system nie liczy aktywnych Tatuaży Mazari. Dolicz Pancerz sam.*
 
 ## Poziom 10 – Droga Mazari
 
@@ -334,6 +357,8 @@ Jeśli wykonałeś w ciągu tury dwa ataki dystansowe, w ramach reakcji możesz 
 
 Potrafisz wykorzystać pociski wbite w przeciwnika, by zwiększyć zadawane obrażenia. Za każdym razem, gdy trafisz przeciwnika atakiem dystansowym, zwiększasz obrażenia od kolejnych Ataków o 1.
 
+*W Foundry: okno ataku ma pozycję „Pióra” z liczbą twoich trafień atakiem dystansowym w tej walce i dodaje 1 obrażenie za każde. Trafienie liczy się po kliknięciu „Zadaj obrażenia” na karcie ataku. Liczbę możesz poprawić w oknie.*
+
 ### Poziom 10 – Skrzydła
 
 Potrafisz wyrzucić kilka broni miotanych naraz w ramach jednego Ataku – za każdą dodatkową używaną broń otrzymujesz karę 2 kostek do testu Ataku. Możesz trzymać więcej niż jedną broń miotaną w jednej dłoni – każda musi być dobyta. Jeśli trafisz, zadajesz podstawowe obrażenia każdą użytą bronią, Przebicia traktuj jako dodatkowe obrażenia.
@@ -367,6 +392,8 @@ Gdy wykonasz dwa Krwawe Skoki (na różnych przeciwników) w ciągu jednej tury,
 ### Poziom 10 – Tygrysia Skóra
 
 Za każdą nałożoną na siebie maść twoje obrażenia od ataków pięściami rosną o 1.
+
+*W Foundry: okno ataku bez broni ma pozycję „Tygrysia Skóra”: wpisz, ile maści nałożyłeś na siebie, a system doda 1 obrażenie za każdą.*
 
 ## Droga – Wąż
 
@@ -466,6 +493,8 @@ Twoje ataki Wręcz zadają jeden dodatkowy punkt obrażeń za każdy punkt Pance
 ### Poziom 7 – Żółwie Tępo
 
 Jeśli nie wykonasz akcji Ruchu w trakcie tury, jesteś traktowany tak, jakbyś wykonał akcję Zasłony.
+
+*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Żółwie Tępo”: Zasłona, która nie zużywa Akcji. Użyj go w turze, w której nie wykonałeś akcji Ruchu; tego system nie sprawdza.*
 
 ### Poziom 10 – Żółwia Przewaga
 

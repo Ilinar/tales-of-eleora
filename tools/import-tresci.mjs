@@ -116,10 +116,10 @@ function efektDoPliku(e, { cecha = false } = {}) {
   if (e.zawsze === false && maZawsze(e, { cecha })) {
     w.zawsze = false;
     // Automatyczny warunek tylko przy „zawsze: false”; warunek celu tylko przy efektach okna ataku.
-    if (WARUNKI_GDY[e.gdy] && (!WARUNKI_GDY[e.gdy].cel || maGdyCelu(e)) && rodzaj !== "ulga") w.gdy = e.gdy;
+    if (WARUNKI_GDY[e.gdy] && (!WARUNKI_GDY[e.gdy].cel || maGdyCelu(e)) && (rodzaj !== "ulga" || WARUNKI_GDY[e.gdy].pamiec)) w.gdy = e.gdy;
   }
   if (e.opis) w.opis = e.opis;
-  if (e.zaKazde && ["pula", "bron"].includes(rodzaj)) {
+  if (e.zaKazde && ["pula", "bron", "statystyka"].includes(rodzaj)) {
     w.zaKazde = e.zaKazde;
     if (e.coIle > 1) w.coIle = e.coIle;
   }

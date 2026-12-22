@@ -3,14 +3,14 @@
  * akcji, Unik i Parowanie) albo pytanie o koszt przed działaniem bez rzutu (zdolność z listy, Komenda). Po działaniu
  * zapis w pamięci walki, żeby następne wiedziało, które to w turze i rundzie.
  */
-import { ulgiKosztu, zdarzeniaDzialania, maUlgi } from "../rules/ulgi.mjs";
+import { ulgiKosztu, zdarzeniaDzialania } from "../rules/ulgi.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
 const e = s => foundry.utils.escapeHTML(String(s ?? ""));
 
 /** Ulgi kosztu postaci dla działania (licznik z pamięci walki). */
-export const ulgiAktora = (aktor, co, koszt) => ulgiKosztu(aktor.system.atuty ?? [], co, koszt, aktor.licznikZdarzen());
+export const ulgiAktora = (aktor, co, koszt) => ulgiKosztu(aktor.system.atuty ?? [], co, koszt, aktor.licznikZdarzen(), aktor.warunekZdarzen());
 
 /** Opis pozycji ulgi: warunek z efektu i informacja, że w tej turze albo rundzie już jej nie ma. */
 const opisUlgi = u => [u.opis, u.wykorzystana && L("EL.Ulga.wykorzystana")].filter(Boolean).join(" · ");
@@ -52,7 +52,10 @@ export async function wybierzKoszt(aktor, co, koszt, { szybki = false } = {}) {
   return { koszt: o.koszt, zrodlo: o.zrodlo };
 }
 
-/** Zapisz działanie w pamięci walki (tylko postać z efektem „ulga”: tylko ona z tego korzysta). */
-export async function zapiszDzialanie(aktor, co) {
-  if (maUlgi(aktor.system.atuty ?? [])) await aktor.zapiszZdarzenia(zdarzeniaDzialania(co));
+/**
+ * Zapisz działanie w pamięci walki: klucze ulg (zdarzeniaDzialania) i `dodatkowe` zdarzenia (np. „atak”, „uzycie:ruch”).
+ * Zapisuje tylko postać, która korzysta z pamięci (actor.zapiszZdarzenia).
+ */
+export async function zapiszDzialanie(aktor, co, dodatkowe = []) {
+  await aktor.zapiszZdarzenia([...zdarzeniaDzialania(co), ...dodatkowe]);
 }

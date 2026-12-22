@@ -2,10 +2,37 @@
 typ: typ
 nazwa: Berserker
 archetyp: Wojownik
+# Efekty zdolności (odPoziomu: poziom zdolności).
+efekty:
+  # Poziom 1 – Rozpęd: 2 kości do Ataku za każdy Atak wcześniej w tej rundzie (liczba z pamięci walki).
+  - pula: atak
+    wartosc: 2
+    zaKazde: atakRunda
+    odPoziomu: 1
+  # Poziom 4 – Zasłona ciałem: po Zasłonie +1 Pancerza za każdy Atak z twojej ostatniej tury.
+  - statystyka: pancerz
+    wartosc: 1
+    zawsze: false
+    gdy: zaslona
+    zaKazde: atakWlasnaTura
+    odPoziomu: 4
+  # Poziom 7 – Zgniatające Ciosy: +1 przebicia Pancerza za każdy Atak wcześniej w tej turze.
+  - bron: penetracja
+    wartosc: 1
+    zaKazde: atakTura
+    odPoziomu: 7
+  # Poziom 9 – Brak czucia: po Przygotowaniu +2 Pancerza do końca rundy.
+  - statystyka: pancerz
+    wartosc: 2
+    zawsze: false
+    gdy: przygotowanieWRundzie
+    odPoziomu: 9
 ---
 ## Poziom 1 – Rozpęd
 
 Dodaj 2 kostki do puli Ataku za każdy atak, który wykonałeś w tej rundzie.
+
+*W Foundry: okno ataku ma pozycję „Rozpęd” z liczbą Ataków, które wykonałeś wcześniej w tej rundzie, i dodaje 2 kości za każdy. System liczy Ataki sam; liczbę możesz poprawić w oknie.*
 
 ## Poziom 2 – Wywołanie Furii
 
@@ -19,6 +46,8 @@ Zawsze gdy wykonujesz akcje Ataku, możesz zdecydować się na Wściekły Atak �
 
 Twoja Zasłona zwiększa twój Pancerz, o 1 za każdy wykonany w tej turze Atak.
 
+*W Foundry: gdy użyjesz Zasłony, Pancerz na karcie rośnie o 1 za każdy Atak z twojej ostatniej tury. Premia trwa do początku twojej następnej tury. System liczy Ataki sam.*
+
 ## Poziom 5 – Młyniec
 
 > **Młyniec** (akcja Ataku)
@@ -30,7 +59,9 @@ Zawsze gdy twój atak sprawi, że przeciwnik straci przytomność, możesz natyc
 
 ## Poziom 7 – Zgniatające Ciosy
 
-Wściekły Atak sprawia, że do końca rundy twoje Ataki omijają 1 punkt Pancerza.
+Twoje Ataki przebijają dodatkowy punkt Pancerza za każdy Atak wykonany w tej turze.
+
+*W Foundry: okno ataku ma pozycję „Zgniatające Ciosy”: przebicie Pancerza rośnie o 1 za każdy Atak wykonany wcześniej w tej turze. Liczbę możesz poprawić w oknie.*
 
 ## Poziom 8 – Wściekłe Parowanie
 
@@ -39,6 +70,8 @@ Gdy twoje Parowanie się powiedzie, możesz zdecydować się na Wywołanie Furii
 ## Poziom 9 – Brak czucia
 
 Gdy po raz pierwszy w turze używasz Przygotowania, twój Pancerz rośnie o 2 do końca rundy.
+
+*W Foundry: po Przygotowaniu Pancerz na karcie rośnie o 2 do końca rundy. System sam włącza i wyłącza premię.*
 
 ## Poziom 10 – Postrach Bitwy
 

@@ -12,6 +12,13 @@ czasowy:
     efekty:
       - pula: obrona
         wartosc: 4
+# Efekty zdolności (odPoziomu: poziom zdolności).
+efekty:
+  # Poziom 9 – Raz za razem: +2 przebicia Pancerza za każdy Atak wcześniej w tej turze.
+  - bron: penetracja
+    wartosc: 2
+    zaKazde: atakTura
+    odPoziomu: 9
 ---
 ## Poziom 1 – Wymiana rynsztunku
 
@@ -55,6 +62,8 @@ Zawsze gdy chowasz broń w czasie Sterowania, możesz wykonać nią darmowy Atak
 ## Poziom 9 – Raz za razem
 
 Za każdy Atak wykonany w tej turze twoje bronie zyskują 2 punkty przebicia Pancerza.
+
+*W Foundry: okno ataku ma pozycję „Raz za razem”: przebicie Pancerza rośnie o 2 za każdy Atak wykonany wcześniej w tej turze. Liczbę możesz poprawić w oknie.*
 
 ## Poziom 10 – Lekka Jazda
 

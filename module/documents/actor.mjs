@@ -9,7 +9,8 @@ import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudn
 import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
 import { dodajCelowanie, dodajCelowanieWielu, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
 import { celowanieJakPrecyzja, celeZamachu, wieleOznaczen, celeAkcjiCelowania } from "../rules/atuty.mjs";
-import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapiszZdarzenia, ileZdarzen } from "../rules/pamiec.mjs";
+import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapiszZdarzenia, ileZdarzen, potrzebujePamieci, warunekPamieci,
+  przygotowaniaZeSkryptow } from "../rules/pamiec.mjs";
 import { partnerzyWiezi } from "../rules/towarzysze.mjs";
 import { poZaslonie } from "../rules/skrypty.mjs";
 
@@ -475,6 +476,7 @@ export class EleoraActor extends Actor {
       "system.reakcje.wartosc": this.system.reakcje.wartosc + 1
     });
     await naCzat(game.i18n.format("EL.Czat.przygotowanie", { nazwa: this.name }), { aktor: this });
+    await this.zapiszZdarzenia(["przygotowanie"]);
   }
 
   /* ---------- Celowanie (lista celów, rules/celowanie.mjs) ---------- */
@@ -606,7 +608,7 @@ export class EleoraActor extends Actor {
 
   /** Id trwającej walki, w której bierze udział postać („” poza walką). */
   get idWalki() {
-    return game.combats.find(c => c.started && c.combatants.some(k => k.actor?.uuid === this.uuid))?.id ?? "";
+    return game.combats?.find(c => c.started && c.combatants.some(k => k.actor?.uuid === this.uuid))?.id ?? "";
   }
 
   /** Pamięć tej walki (null poza walką). */
@@ -622,7 +624,9 @@ export class EleoraActor extends Actor {
   /** Klucze tury i rundy walki z pamięci (do liczenia zdarzeń); puste poza walką. */
   #kluczeZdarzen(pamiec) {
     const walka = pamiec ? game.combats.get(pamiec.walka) : null;
-    return { tura: kluczTury(walka), runda: kluczRundy(walka) };
+    // Własna tura: walczący w tej turze to ta postać (żeton niepołączony ma własnego aktora, więc porównujemy uuid).
+    const wlasna = walka?.combatant?.actor?.uuid === this.uuid ? kluczTury(walka) : null;
+    return { tura: kluczTury(walka), runda: kluczRundy(walka), wlasna };
   }
 
   /**
@@ -635,11 +639,56 @@ export class EleoraActor extends Actor {
     return (zdarzenie, okres) => ileZdarzen(pamiec, zdarzenie, okres, klucze);
   }
 
-  /** Zapisz własne zdarzenia w pamięci walki (np. „okrzyk”, „unik”); poza walką nic. */
-  async zapiszZdarzenia(zdarzenia) {
+  /** Warunek pamięci (rules/pamiec.mjs → warunekPamieci) jako funkcja (warunek, przed) => tak/nie; poza walką nie. */
+  warunekZdarzen() {
     const pamiec = this.pamiec;
-    if (!pamiec || !zdarzenia?.length) return;
-    await this.zapiszPamiec(zapiszZdarzenia(pamiec, zdarzenia, this.#kluczeZdarzen(pamiec)));
+    const klucze = this.#kluczeZdarzen(pamiec);
+    return (w, przed = []) => warunekPamieci(pamiec, klucze, w, przed);
+  }
+
+  /**
+   * Pamięć walki do liczenia karty (data/actor.mjs): pamięć, klucze tury i rundy oraz metry przebyte w tej turze.
+   * null poza walką albo przed wczytaniem walk.
+   */
+  stanPamieciWalki() {
+    if (!game.combats) return null;
+    const pamiec = this.pamiec;
+    if (!pamiec) return null;
+    return { pamiec, klucze: this.#kluczeZdarzen(pamiec), metry: this.metryWTurze };
+  }
+
+  /**
+   * Metry przebyte w tej turze: droga żetonu z historii ruchu Foundry (Foundry czyści ją na początku każdej tury
+   * w walce). Żeton postaci na bieżącej scenie; 0, gdy go nie ma.
+   */
+  get metryWTurze() {
+    const t = this.token ?? this.getActiveTokens(false, true)[0];
+    const historia = t?.movementHistory;
+    if (!historia?.length) return 0;
+    try { return Math.round((Number(t.measureMovementPath(historia).distance) || 0) * 10) / 10; } catch { return 0; }
+  }
+
+  /** Czy postać zapisuje własne zdarzenia w pamięci walki (rules/pamiec.mjs → potrzebujePamieci). */
+  get zapisujeZdarzenia() {
+    return potrzebujePamieci(this.system.atuty ?? [], this.system.skrypty ?? []);
+  }
+
+  /**
+   * Zapisz własne zdarzenia w pamięci walki (np. „okrzyk”, „unik”); poza walką i u postaci, która z nich nie korzysta,
+   * nic. „Jesteś traktowany tak, jakbyś wykonał Przygotowanie” (Potrzask, Rozbrajacz…): po zdarzeniu pamięć dostaje też
+   * Przygotowanie, z wpisem w czacie. `wszystkie`: zapis bez sprawdzania, czy postać korzysta (trafienia dla Przynęty).
+   */
+  async zapiszZdarzenia(zdarzenia, { wszystkie = false } = {}) {
+    const pamiec = this.pamiec;
+    if (!pamiec || !zdarzenia?.length || !(wszystkie || this.zapisujeZdarzenia)) return;
+    const klucze = this.#kluczeZdarzen(pamiec);
+    let nowa = zapiszZdarzenia(pamiec, zdarzenia, klucze);
+    const jak = przygotowaniaZeSkryptow(this.system.skrypty ?? [], zdarzenia, nowa, klucze);
+    if (jak.length) nowa = zapiszZdarzenia(nowa, ["przygotowanie"], klucze);
+    await this.zapiszPamiec(nowa);
+    if (jak.length) {
+      await naCzat(game.i18n.format("EL.Pamiec.jakPrzygotowanie", { nazwa: this.name, zrodlo: jak.map(x => x.zrodlo).join(", ") }), { aktor: this });
+    }
   }
 
   /** Koniec walki: pamięć znika. */
@@ -698,6 +747,7 @@ export class EleoraActor extends Actor {
     const { daneNakladania } = skrypty.length ? await import("../walka/efekty-czasowe.mjs") : {};
     const nakladanie = skrypty.map(x => daneNakladania(this, this.items.get(x.id))).filter(Boolean);
     await naCzat(tekst, { aktor: this, ...(nakladanie.length ? { nakladanie: nakladanie.map(d => ({ ...d, uzycie: true })) } : {}) });
+    await this.zapiszZdarzenia(["zaslona"]);
   }
 
   /* ---------- Dane do formuł ---------- */

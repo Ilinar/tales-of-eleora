@@ -13,7 +13,8 @@ import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
-  CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO
+  CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
+  LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -272,7 +273,10 @@ function sprawdzEfekty(lista, def = {}) {
         if (!Number.isInteger(e.coIle) || e.coIle < 2) throw new Error(`${gdzie}: „coIle” musi być liczbą całkowitą od 2 (jest: ${JSON.stringify(e.coIle)})`);
         wynik.coIle = e.coIle;
       }
-      if (e.gdy !== undefined) throw new Error(`${gdzie}: „gdy” nie działa przy „ulga”: warunek opisz w „opis” i daj „zawsze: false”`);
+      // Przy uldze tylko warunek pamięci walki (np. „gdy: poPrzygotowaniu”); inny warunek opisz w „opis”.
+      if (e.gdy !== undefined && WARUNKI_GDY[e.gdy] && !WARUNKI_GDY[e.gdy].pamiec) {
+        throw new Error(`${gdzie}: przy „ulga” działa tylko warunek pamięci walki (${Object.keys(WARUNKI_GDY).filter(k => WARUNKI_GDY[k].pamiec).join(", ")}); inny warunek opisz w „opis” i daj „zawsze: false”`);
+      }
     } else if (e.okres !== undefined) throw new Error(`${gdzie}: „okres” działa tylko przy „ulga”`);
     if (e.umiejetnosc !== undefined && rodzaj === "darmowe") {
       if (DARMOWE_DZIALANIA[wynik.cel]?.wywolanie !== "okrzyk") throw new Error(`${gdzie}: „umiejetnosc” przy „darmowe” działa tylko przy celach okrzyk i okrzykReakcja`);
@@ -413,7 +417,11 @@ function sprawdzEfekty(lista, def = {}) {
     if (e.zaKazde !== undefined || (e.coIle !== undefined && rodzaj !== "ulga")) {
       // Premia zależna od liczby: gracz wpisuje w oknie rzutu, ile tego ma (rules/atuty.mjs, wierszZaLiczbe).
       if (!maZaKazde(wynik)) {
-        throw new Error(`${gdzie}: „zaKazde” działa tylko przy „pula” i przy „bron: ${ZA_KAZDE_BRONI.join("|")}”`);
+        throw new Error(`${gdzie}: „zaKazde” działa tylko przy „pula”, „statystyka” i przy „bron: ${ZA_KAZDE_BRONI.join("|")}”`);
+      }
+      // Stała premia nie ma okna do wpisania liczby: tylko liczba, którą system zna sam.
+      if (zaKazdeTylkoZPamieci(wynik) && !LICZNIKI_ZDARZEN[e.zaKazde]) {
+        throw new Error(`${gdzie}: przy „statystyka” w „zaKazde” podaj liczbę, którą system liczy sam: ${Object.keys(LICZNIKI_ZDARZEN).join(", ")}`);
       }
       if (!e.zaKazde) throw new Error(`${gdzie}: przy „coIle” podaj też „zaKazde”: co się liczy, np. „metry Szarży”`);
       if (e.naPoziom !== undefined) throw new Error(`${gdzie}: „zaKazde” i „naPoziom” nie działają razem`);

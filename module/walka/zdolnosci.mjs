@@ -17,6 +17,7 @@ import { uzyjKomendy } from "./towarzysze.mjs";
 import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
 import { wydajZasob, dodajBrawure } from "../rules/heroizm.mjs";
 import { zaslonaPrzyZdolnosci } from "../rules/skrypty.mjs";
+import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 
 let podstawowe = [];
 
@@ -178,7 +179,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   }
   // Zapis w pamięci walki po działaniu (która to Pomocna Dłoń w turze), tylko dla postaci z efektem „ulga”.
   // null albo false: działanie przerwane (zamknięte okno), więc się nie liczy.
-  const zapisz = async wynik => { if (wynik !== null && wynik !== false) await zapiszDzialanie(aktor, co); return wynik; };
+  // Do tego użycie pozycji po nazwie („uzycie:ruch”: Ruch, Sterowanie, Rozbicie dla pamięci zdarzeń).
+  const zapisz = async wynik => { if (wynik !== null && wynik !== false) await zapiszDzialanie(aktor, co, [zdarzenieUzycia(z.nazwa)]); return wynik; };
 
   // Preparat w ramach reakcji (Zawsze pod ręką): wybór receptury, zużycie i karta z przyciskiem „Nałóż”.
   if (z.wywolanie === "uzyciePreparatu") return zapisz(await uzyjReceptury(aktor, z, { koszt: rodzaj, szybki, ulga }));

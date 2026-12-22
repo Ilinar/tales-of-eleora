@@ -443,6 +443,21 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `wystawienie` | gdy Atak Okazyjny postaci trafi, karta ataku ma przycisk „Atak Okazyjny” na ten cel dla innych postaci | `archetypy/lotr/rzezimieszek.md` |
 | `kontratak` | gdy ktoś zaatakuje postać albo jej towarzysza, karta ataku ma przycisk „Atak Okazyjny” na atakującego | `archetypy/wladca-bestii/mistrz-stada.md` |
 | `treningTowarzysza` | gdy Atak Okazyjny na towarzysza postaci chybi, karta ataku ma przycisk „Atak Okazyjny” na atakującego | `archetypy/wladca-bestii/treser.md` |
+| `potrzask` | po pierwszej Zasłonie w turze pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/wojownik/obronca.md` |
+| `rozbrajacz` | po Rozbiciu z listy akcji pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/wojownik/zbrojny.md` |
+| `chwilaWytchnienia` | gdy postać pierwszy raz w turze pokaże Miraż na czacie (ikona przy zdolności), pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/lotr/rzezimieszek.md` |
+| `cienistePrzygotowanie` | gdy przeciwnik straci przytomność od obrażeń z karty ataku postaci, pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/lotr/zabojca.md` |
+| `rytm` | po Ataku Okazyjnym, gdy w tej samej turze był Unik, pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/lotr/zawadiaka.md` |
+| `blyskawiczneCiosy` | po drugim Ataku w rundzie pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/lotr/zbir.md` |
+| `przygotowanieDoStrzalu` | po drugim Przeładowaniu w turze pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/strzelec/strzelec-wyborowy.md` |
+| `chwilaNamyslu` | po Sterowaniu z listy reakcji pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/kawalerzysta/_archetyp.md` |
+| `gotowosc` | gdy po akcji Kleszcze postać i jej towarzysz trafią w tej turze tego samego przeciwnika, pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/wladca-bestii/psubrat.md` |
+| `krwaweRany` | gdy postać trafi przeciwnika, którego trafiła już w tej rundzie, karta ataku ma przycisk „Nałóż: Krwawienie” (1 poziom); liczą się trafienia z obrażeniami zadanymi z karty ataku | `archetypy/strzelec/stalomiot.md` |
+| `wPunkt` | przy trzecim trafieniu tego samego przeciwnika w rundzie karta ataku dolicza osobne obrażenia równe poziomowi jego Krwawienia, bez Pancerza | `archetypy/strzelec/stalomiot.md` |
+| `rozerwanie` | przy drugim trafieniu tego samego przeciwnika z broni palnej w turze karta ataku dolicza osobne obrażenia (2), bez Pancerza | `archetypy/kawalerzysta/harcownik.md` |
+| `zDwochNog` | gdy towarzysz postaci drugi raz w turze trafi tego samego przeciwnika, czat o tym pisze (stan nakłada gracz) | `archetypy/wladca-bestii/asan.md` |
+| `kleszcze` | gdy postać i jej towarzysz trafią w tej turze tego samego przeciwnika, czat pisze o darmowej reakcji Skoku | `archetypy/wladca-bestii/pan-kotow.md` |
+| `przyneta` | gdy postać trafi w tej turze przeciwnika, okno ataku jej towarzysza ma zaznaczoną pozycję „Flanka” | `archetypy/wladca-bestii/sokolnik.md` |
 
 Przycisk „Atak Okazyjny” widzi każdy gracz. Atakuje postać z jego zaznaczonego żetonu, a bez zaznaczenia jego postać
 z ustawień gracza.
@@ -453,7 +468,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | Rodzaj | Cel | Co robi | Pola dodatkowe |
 |---|---|---|---|
 | `pula` | `atak`, `obrona` (każda obrona), `unik`, `parowanie` (tylko ta reakcja), `test` (każdy test), `okrzyk` (rzut okrzyku), `magia` (test Magii: okno zaklęcia) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze`, `naPoziom`, `atak`, `prog`, `rodzajBroni`, `zaKazde`, `coIle` |
-| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok`, `splendor`, `inicjatywa`, `heroizmSesji`, `brawura`, `ciezarPancerza`, `zasiegDystansowy` | stała premia na karcie (`ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru, `inicjatywa` dochodzi do wyniku rzutu Inicjatywy, `heroizmSesji`: tyle Kości Heroizmu na sesję poza limitem z Woli, osobne pole na karcie z przyciskiem „Nowa sesja”; `brawura`: ile Kości Brawury postać dostaje na tydzień i po Odpoczynku, licznik na zakładce Bitwa; `ciezarPancerza` z wartością ujemną zmniejsza ciężar każdego założonego pancerza, nie poniżej 0; `zasiegDystansowy`: metry zasięgu broni dystansowej i miotanej, o które później zaczyna się kara za odległość) | `wartosc`, `naPoziom`, `zawsze` |
+| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok`, `splendor`, `inicjatywa`, `heroizmSesji`, `brawura`, `ciezarPancerza`, `zasiegDystansowy` | stała premia na karcie (`zaKazde` tylko z nazwą licznika, patrz niżej; `ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru, `inicjatywa` dochodzi do wyniku rzutu Inicjatywy, `heroizmSesji`: tyle Kości Heroizmu na sesję poza limitem z Woli, osobne pole na karcie z przyciskiem „Nowa sesja”; `brawura`: ile Kości Brawury postać dostaje na tydzień i po Odpoczynku, licznik na zakładce Bitwa; `ciezarPancerza` z wartością ujemną zmniejsza ciężar każdego założonego pancerza, nie poniżej 0; `zasiegDystansowy`: metry zasięgu broni dystansowej i miotanej, o które później zaczyna się kara za odległość) | `wartosc`, `naPoziom`, `zawsze`, `zaKazde`, `coIle` |
 | `limit` | `akcje`, `reakcje`, `celowanie` | więcej Akcji lub Reakcji na turę; `celowanie`: najwięcej poziomów Celowania na jednym przeciwniku (zwykle 3, wartość ujemna zmniejsza) | `wartosc`, `zawsze` |
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
 | `ochrona` | `fizyczne`, `obuchowe`, `zatrucie`, `krwawienie`, `podpalenie` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń); `krwawienie` i `podpalenie`: obrażenia ze stanu na koniec tury | `wartosc`, `zawsze` |
@@ -462,7 +477,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `zamianaUmiejetnosci` | zwykła umiejętność, np. `walkaWrecz`, albo `atak` (atak bronią) | test albo atak inną umiejętnością (pole `umiejetnosc`) | `umiejetnosc` (wymagana), `rodzajBroni`, `nazwaBroni`, `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie; z `atak: okazyjny` przycisk otwiera okno Ataku Okazyjnego (tak zapisuj atuty, które dają Atak Okazyjny za Reakcję) | `opis`, `atak` |
 | `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `oznaczenieReakcja`, `oznaczenieWszystkich`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `pelneCelowanie`, `szal`, `leczenie`, `brawura`, `zamach`, `okrzyk`, `okrzykReakcja`, `preparatReakcja`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji (`atakOkazyjny` tylko wtedy, gdy zasady mówią, że ten atak jest darmowy); `zamach` przygotowuje Zamach (następny atak na kilka celów); `pelneCelowanie` kładzie 3 znaczniki Celowania naraz, `oznaczenieReakcja` to Oznaczenie za Reakcję (grupa reakcji, Polowanie), `oznaczenieWszystkich` Oznacza wszystkich zaznaczonych przeciwników bez znacznika Celowania (Widzę was), `szal` nakłada Szał na postać, `leczenie` leczy 2 punkty Zdrowia, `brawura` dodaje 1 Kość Brawury; `okrzyk` to darmowy Okrzyk, a `okrzykReakcja` Okrzyk za Reakcję (grupa reakcji): gracz wybiera Okrzyk z karty postaci i rzuca; `preparatReakcja` to Preparat za Reakcję (Zawsze pod ręką): gracz wybiera recepturę postaci bez Pyłu, Petard i Rac (te wymagają Ataku), ubywa 1 sztuka, a czat pokazuje opis i przycisk „Nałóż”; `inne` tylko pisze w czacie | `nazwa`, `opis`, `zasob`, `umiejetnosc` (tylko Okrzyk) |
-| `ulga` | `okrzyk`, `zdolnosc`, `unik`, `parowanie`, `obrona`, `komenda`, `szybkaKomenda` | inny koszt działania, które już jest: pierwszy Okrzyk w turze bez Akcji (Przemowa), co trzeci Okrzyk darmowy (Swobodna Melodia), pierwsza Pomocna Dłoń w turze darmowa (Błyskawiczna Pomoc). `zdolnosc` to pozycja listy akcji o nazwie z pola `nazwa`, `obrona` to Unik albo Parowanie, `szybkaKomenda` to Komenda za Reakcję (liczona osobno dla każdego towarzysza). Okno rzutu (Okrzyk, atak, Unik, Parowanie) pokazuje pozycję kosztu, a działanie bez rzutu pyta o koszt tylko przy ulgach z warunkiem | `koszt` (obowiązkowe), `nazwa`, `okres`, `coIle`, `zawsze`, `opis` |
+| `ulga` | `okrzyk`, `zdolnosc`, `unik`, `parowanie`, `obrona`, `komenda`, `szybkaKomenda` | inny koszt działania, które już jest: pierwszy Okrzyk w turze bez Akcji (Przemowa), co trzeci Okrzyk darmowy (Swobodna Melodia), pierwsza Pomocna Dłoń w turze darmowa (Błyskawiczna Pomoc). `zdolnosc` to pozycja listy akcji o nazwie z pola `nazwa`, `obrona` to Unik albo Parowanie, `szybkaKomenda` to Komenda za Reakcję (liczona osobno dla każdego towarzysza). Okno rzutu (Okrzyk, atak, Unik, Parowanie) pokazuje pozycję kosztu, a działanie bez rzutu pyta o koszt tylko przy ulgach z warunkiem | `koszt` (obowiązkowe), `nazwa`, `okres`, `coIle`, `zawsze`, `gdy`, `opis` |
 | `komenda` | `atak`, `atakBezLimitu`, `atakOkazyjny`, `obrona`, `przeczucie`, `opis` | Komenda Zwierzęcego Towarzysza: przycisk na liście akcji właściciela (zakładka Bitwa), widoczny tylko u postaci z towarzyszem. `atak`: okno ataku towarzysza, jeden taki atak towarzysza na turę (drugi tylko ostrzega); `atakBezLimitu`: to samo bez liczenia; `atakOkazyjny`: Atak Okazyjny towarzysza; `obrona`: towarzysz ma Obronę wyższą o swoją Intuicję do początku następnej tury właściciela; `przeczucie`: w oknie obrony towarzysza pojawia się do zaznaczenia Intuicja właściciela; `opis`: tylko karta w czacie (ruch i inne). Właściciel płaci `koszt` | `nazwa`, `koszt`, `opis` |
 | `celowanie` | `oznaczenie`, `obrazenia`, `penetracja`, `wyrwanie`, `obrona`, `precyzja`, `wieleOznaczen`, `drugiCel`, `jedenZnacznik` | `oznaczenie`: tyle kości przy ataku na Oznaczony cel; `obrazenia` i `penetracja`: tyle obrażeń albo przebicia Pancerza za każdy poziom Celowania zużyty w ataku; `wyrwanie`: osobne obrażenia Fizyczne (tyle za każdy zużyty poziom Celowania), które Pancerz zmniejsza osobno od trafienia (Wyrwanie); `obrona`: tyle kości Obrony za każdy poziom Celowania na atakującym; `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy postać ma założoną broń z Precyzją; bez liczby i zawsze: `wieleOznaczen` (nowe Oznaczenie nie zdejmuje poprzednich, Polowanie), `drugiCel` (akcja Celowania kładzie znacznik na dwóch przeciwnikach, Podzielność Uwagi); `jedenZnacznik` (bez liczby): pozycja okna ataku, przy której atak zużywa tylko ostatni znacznik Celowania (Wybrana Ofiara, zwykle z `zawsze: false` i `gdy: celZaskoczony`) | `wartosc`, `zawsze`, `atak` |
 | `ciemnosc` | `bezKary`, `mniejszaKara` | kara za Ciemność w oknie ataku i w teście Percepcji: `bezKary` (bez liczby) zdejmuje ją całkiem (Nocny Łowca), `mniejszaKara` zmniejsza ją o `wartosc`, najwyżej do zera (Srebrnooki) | `wartosc` (tylko `mniejszaKara`) |
@@ -492,6 +507,13 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   Zaskoczenie (Łaknienie Krwi, Zaskoczenie rysia); `celBestia`: pierwszy cel jest bestią (Polowanie); `celCelowanie`:
   atakujący ma na pierwszym celu swój znacznik Celowania (Kruczy Spryt, Sokoli Wzrok). Warunki celu działają tylko przy efektach okna ataku:
   `pula` (poza obroną), `bron`, `stan`, `obrazenia`, `celowanie`. Inne warunki zostają do zaznaczenia.
+  `zaslona`: postać użyła Zasłony i ta jeszcze działa (Zasłona ciałem). Warunki z przebiegu walki (liczy je system w walce
+  prowadzonej w Foundry, poza walką nie działają): `poPrzygotowaniu` i `przygotowanieWRundzie` (było Przygotowanie w tej turze
+  albo rundzie), `pierwszyAtakPoPrzygotowaniu`, `pierwszyOkrzykPoPrzygotowaniu`, `pierwszyOkrzykPoAtaku`, `pierwszyAtakPoAnalizie`
+  (pierwszy taki rzut po tym zdarzeniu w tej turze; Analizę gracz pokazuje na czacie), `zaslonaWRundzie` (była Zasłona w tej
+  rundzie), `zaslonaPoAtaku` (w ostatniej turze postaci była Zasłona po Ataku; działa do jej następnej tury),
+  `brudneSztuczkiWRundzie` (Brudne Sztuczki z listy reakcji w tej rundzie), `czwartyOkrzyk` (to czwarty Okrzyk w turze).
+  Wzory: `archetypy/herold/_archetyp.md`, `archetypy/wojownik/zbrojny.md`.
 - `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy). Działa przy `statystyka`, `zamiastZbroi` (Postawa Róży),
   `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”) i `bron` z celem `penetracja`, `nadwyzka` albo `obrazenia`
   (Tatuaż Mazari: Czapla: przebicie równe Intelektowi). Przy `pula` może to być też umiejętność, np. `naPoziom: bronCiezka`
@@ -524,10 +546,20 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   gdy daje więcej kości; przy `zawsze: false` gracz zaznacza ją sam, gdy warunek z opisu jest spełniony.
 - `odPoziomu` (tylko w archetypie i typie): do zdolności z którego poziomu należy efekt.
 - `droga` (tylko w typie z drogami, Mazari): efekt należy do zdolności z poziomu `odPoziomu` tej drogi.
-- `zaKazde` (przy `pula` i przy `bron` z celem `obrazenia`, `penetracja` albo `nadwyzka`): premia zależna od liczby,
+- `zaKazde` (przy `pula`, `statystyka` i przy `bron` z celem `obrazenia`, `penetracja` albo `nadwyzka`): premia zależna od liczby,
   np. „+1 kość za każdą Maść”. Wpisz, co się liczy (`zaKazde: Maść na tobie`). Okno rzutu pokaże pozycję z polem,
   w którym gracz wpisze, ile tego ma, a system policzy premię. `coIle: 2` daje premię za każde pełne 2 sztuki
   („za każde 2 metry”). Nie łączy się z `naPoziom`.
+  Zamiast opisu można wpisać nazwę licznika: wtedy system sam wpisuje liczbę z przebiegu walki albo ze stanu postaci, a gracz
+  może ją poprawić w oknie. Liczniki: `atakTura`, `atakRunda` (Ataki wykonane wcześniej w tej turze albo rundzie),
+  `atakWlasnaTura` (Ataki z ostatniej tury postaci, liczą się też w cudzych turach), `unikRunda`, `zaslonaParowanieRunda`,
+  `przeladowanieRunda`, `ruchTura` i `ruchWlasnaTura` (akcje Ruchu z listy; przesunięty żeton bez akcji to jeden ruch),
+  `trafieniPrzeciwnicyTura` (różni przeciwnicy trafieni w tej turze), `trafienieDystansWalka` (trafienia atakiem dystansowym
+  w tej walce), `sojusznicyOkrzykuTura` (sojusznicy, na których postać nałożyła swój Okrzyk w tej turze), `inneOkrzykiTura`
+  (różne Okrzyki w tej turze), `metryTura` (droga żetonu w tej turze), `straconeZdrowie` (stracone punkty Zdrowia),
+  `przeciwnicyZCelowaniem` (przeciwnicy ze znacznikiem Celowania postaci). Trafienia liczą się po kliknięciu „Zadaj obrażenia”
+  na karcie ataku. Przy `statystyka` (stała premia na karcie) `zaKazde` przyjmuje tylko nazwę licznika, np. Zasłona ciałem:
+  `statystyka: pancerz` z `zaKazde: atakWlasnaTura`.
 - `nazwa` (tylko przy `darmowe`): nazwa przycisku na karcie. Bez niej przycisk nazywa się tak jak atut. Gdy atut ma
   kilka darmowych działań, każde potrzebuje innej nazwy. `opis` mówi, kiedy wolno użyć działania (widać go na karcie
   i w czacie). System nie sprawdza, czy warunek z opisu jest spełniony: pilnuje tego gracz.
@@ -549,7 +581,8 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   „Pomocna Dłoń”; przy `komenda` jest opcjonalna (bez niej: każda Komenda). `okres: tura` albo `okres: runda`: ulga działa
   tylko przy pierwszym takim działaniu w turze albo rundzie, a z `coIle: 3` przy co trzecim (Swobodna Melodia). Bez
   `okresu` działa za każdym razem. `zawsze: false`: ulga z warunkiem (np. „po Przygotowaniu”); gracz zaznacza ją sam,
-  a warunek wpisz w `opis`. Ulga bez warunku zaznacza się sama, a gracz zawsze może ją odznaczyć (system śledzi koszty,
+  a warunek wpisz w `opis`. Z polem `gdy` (tylko warunki z przebiegu walki, np. `poPrzygotowaniu` albo `przygotowanieWRundzie`)
+  system zaznacza ulgę sam przy pierwszym takim działaniu po spełnieniu warunku; przy kolejnych zostaje do zaznaczenia. Ulga bez warunku zaznacza się sama, a gracz zawsze może ją odznaczyć (system śledzi koszty,
   nie blokuje). Działania liczy pamięć walki od początku tury albo rundy.
 - `zasob` (tylko przy `darmowe`): co wydaje jedno użycie przycisku: `brawura` (1 Kość Brawury, Brawurowy Popis) albo
   `lza` (1 Łza Svara, warianty Łez). Gdy postaci nic nie zostało, przycisk tylko o tym mówi.
@@ -709,6 +742,7 @@ efekty:
     nazwa: Pieśń
     koszt: darmowa
     zawsze: false
+    gdy: przygotowanieWRundzie   # sama przy pierwszej Pieśni po Przygotowaniu w tej rundzie
     opis: Po użyciu Przygotowania.
     odPoziomu: 7
 ```

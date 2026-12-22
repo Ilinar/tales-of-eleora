@@ -7,6 +7,7 @@ import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
 import { efektyAtutow, dzialaPrzedmiot, wlaczWarunki } from "../rules/atuty.mjs";
 import { liczbaLez } from "../rules/heroizm.mjs";
 import { skryptyAtutow } from "../rules/skrypty.mjs";
+import { stanPamieci, dodajLiczby } from "../rules/pamiec.mjs";
 import { kosztPostaci, MNOZNIK_TYPU } from "../rules/rozwoj.mjs";
 import { TWORZENIE_DOMYSLNE } from "../rules/tworzenie.mjs";
 import { migrujCelowanie } from "../rules/celowanie.mjs";
@@ -160,7 +161,16 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     // Pole „towarzysz” zostawione po zmianie rodzaju efektu (np. pula → limit) nie wyłącza efektu u właściciela.
     const efekty = efektyAtutow(zEfektami);
     this.atutyTowarzysza = efekty.filter(dlaTowarzysza);
-    this.atuty = wlaczWarunki(efekty.filter(e => !dlaTowarzysza(e)), { szal: !!this.parent?.stany?.szal });
+    // Pamięć walki (rules/pamiec.mjs): warunki „po Przygotowaniu”, „po Ataku”… i liczby dla `zaKazde` (Ataki w tej rundzie,
+    // metry w tej turze). Poza walką warunki pamięci nie działają, a liczby z pamięci są 0.
+    const walka = this.parent?.stanPamieciWalki?.() ?? null;
+    const { spelnione, liczby } = stanPamieci(walka?.pamiec ?? null, walka?.klucze ?? {}, {
+      metry: walka?.metry ?? 0,
+      straconeZdrowie: (Number(this.zdrowie?.fizyczne) || 0) + (Number(this.zdrowie?.obuchowe) || 0),
+      celowanie: (this.walka?.cele ?? []).filter(c => (Number(c.poziom) || 0) > 0).length
+    });
+    this.atuty = dodajLiczby(wlaczWarunki(efekty.filter(e => !dlaTowarzysza(e)),
+      { szal: !!this.parent?.stany?.szal, zaslona: !!this.zaslona?.uzyta, ...spelnione }), liczby);
     // Skrypty atutów i zdolności z poziomów (rules/skrypty.mjs), które działają stale: Specjalizacja w Broni: Krótka, Wybicie…
     this.skrypty = skryptyAtutow(przedmioty.filter(i => i.type === "cecha" || i.type === "zdolnosc"));
     this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty) });

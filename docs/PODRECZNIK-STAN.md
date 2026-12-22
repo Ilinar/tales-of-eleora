@@ -289,55 +289,55 @@ Przycisk Ataku Okazyjnego na karcie ataku widzi każdy gracz; sąsiedztwa i Przy
 
 ### 2.6 Pamięć zdarzeń w turze i rundzie
 
-- [ ] Wojownik/Berserker, poziom 1 – Rozpęd (`content/archetypy/wojownik/berserker.md`): liczba Ataków w rundzie
-- [ ] Wojownik/Berserker, poziom 4 – Zasłona ciałem (`content/archetypy/wojownik/berserker.md`): liczba Ataków w turze
-- [ ] Wojownik/Berserker, poziom 7 – Zgniatające Ciosy (`content/archetypy/wojownik/berserker.md`): według strony: liczba Ataków w turze
-- [ ] Wojownik/Berserker, poziom 9 – Brak czucia (`content/archetypy/wojownik/berserker.md`): pierwsze Przygotowanie w turze
-- [ ] Wojownik/Fechmistrz, poziom 4 – Świadoma Zasłona (`content/archetypy/wojownik/fechmistrz.md`): liczba przeciwników z twoim znacznikiem Celowania
-- [ ] Wojownik/Obrońca, poziom 6 – Potrzask (`content/archetypy/wojownik/obronca.md`): zapisuje Przygotowanie po pierwszej Zasłonie
-- [ ] Wojownik/Obrońca, poziom 7 – Ciągłe Parowanie (`content/archetypy/wojownik/obronca.md`): liczba Zasłon i Parowań w rundzie
-- [ ] Wojownik/Zbrojny, poziom 1 – Balans (`content/archetypy/wojownik/zbrojny.md`): Zasłona albo Atak w turze
-- [ ] Wojownik/Zbrojny, poziom 8 – Ogłuszenie (`content/archetypy/wojownik/zbrojny.md`): pierwszy Atak po Przygotowaniu
-- [ ] Wojownik/Zbrojny, poziom 10 – Rozbrajacz (`content/archetypy/wojownik/zbrojny.md`): zapisuje Przygotowanie po Rozbiciu
-- [ ] Łotr/Rzezimieszek, poziom 7 – Chwila wytchnienia (`content/archetypy/lotr/rzezimieszek.md`): zapisuje Przygotowanie po pierwszym Mirażu
-- [ ] Łotr/Zabójca, poziom 7 – Cieniste przygotowanie (`content/archetypy/lotr/zabojca.md`): zapisuje Przygotowanie, gdy przeciwnik traci przytomność
-- [ ] Łotr/Zawadiaka, poziom 4 – Gibkość (`content/archetypy/lotr/zawadiaka.md`): liczba Uników w rundzie
-- [ ] Łotr/Zawadiaka, poziom 5 – Rytm (`content/archetypy/lotr/zawadiaka.md`): zapisuje Przygotowanie po Ataku Okazyjnym po Uniku
-- [ ] Łotr/Zbir, poziom 1 – Kombinacja (`content/archetypy/lotr/zbir.md`): Brudna Sztuczka w rundzie
-- [ ] Łotr/Zbir, poziom 7 – Błyskawiczne ciosy (`content/archetypy/lotr/zbir.md`): zapisuje Przygotowanie po dwóch Atakach w rundzie
-- [ ] Łotr/Zbir, poziom 9 – Rozgromienie (`content/archetypy/lotr/zbir.md`): liczba trafionych przeciwników w turze
-- [ ] Strzelec/Łowca, poziom 1 – Natychmiastowy Strzał (`content/archetypy/strzelec/lowca.md`): Przeładowanie w rundzie
-- [ ] Strzelec/Łowca, poziom 10 – Łowy (`content/archetypy/strzelec/lowca.md`): liczba przeciwników Powalonych w rundzie
-- [ ] Strzelec/Snajper, poziom 3 – Seria (`content/archetypy/strzelec/snajper.md`): liczba przeciwników powalonych w Serii
-- [ ] Strzelec/Stalomiot, poziom 4 – Krwawe Rany (`content/archetypy/strzelec/stalomiot.md`): drugie trafienie tego samego przeciwnika w rundzie
-- [ ] Strzelec/Stalomiot, poziom 9 – W Punkt (`content/archetypy/strzelec/stalomiot.md`): trzecie trafienie w rundzie
-- [ ] Strzelec/Strzelec Wyborowy, poziom 7 – Przygotowanie do Strzału (`content/archetypy/strzelec/strzelec-wyborowy.md`): zapisuje Przygotowanie po dwóch Przeładowaniach w turze
-- [ ] Strzelec/Zwiadowca, poziom 1 – Zawsze w ruchu (`content/archetypy/strzelec/zwiadowca.md`): metry przebyte w rundzie
-- [ ] Kawalerzysta, poziom 5 – Chwila namysłu (`content/archetypy/kawalerzysta/_archetyp.md`): zapisuje Przygotowanie po Sterowaniu
-- [ ] Kawalerzysta, poziom 8 – Impet (`content/archetypy/kawalerzysta/_archetyp.md`): metry przebyte w turze
-- [ ] Kawalerzysta, poziom 10 – Śmiertelna Prędkość (`content/archetypy/kawalerzysta/_archetyp.md`): liczba akcji Ruchu w turze
-- [ ] Kawalerzysta/Elear, poziom 9 – Morderczy Impet (`content/archetypy/kawalerzysta/elear.md`): metry przebyte w turze
-- [ ] Kawalerzysta/Harcownik, poziom 9 – Rozerwanie (`content/archetypy/kawalerzysta/harcownik.md`): dwa trafienia z broni palnej w tego samego przeciwnika w turze
-- [ ] Kawalerzysta/Turak, poziom 9 – Raz za razem (`content/archetypy/kawalerzysta/turak.md`): liczba Ataków w turze
-- [ ] Herold, poziom 7 – Przygotowanie Głosu (`content/archetypy/herold/_archetyp.md`): pierwszy okrzyk po Przygotowaniu
-- [ ] Herold/Dowódca, poziom 1 – Świeć Przykładem (`content/archetypy/herold/dowodca.md`): pierwszy okrzyk po Ataku
-- [ ] Herold/Dowódca, poziom 9 – Siła grupy (`content/archetypy/herold/dowodca.md`): liczba sojuszników dotkniętych okrzykiem w turze
-- [ ] Herold/Minstrel, poziom 6 – Zaplatanie Melodii (`content/archetypy/herold/minstrel.md`): liczba różnych okrzyków w turze
-- [ ] Herold/Minstrel, poziom 9 – Improwizacja (`content/archetypy/herold/minstrel.md`): różne okrzyki do pierwszego powtórzenia, także przez kilka tur
-- [ ] Herold/Minstrel, poziom 10 – Czwarta Nuta (`content/archetypy/herold/minstrel.md`): czwarty okrzyk w turze
-- [ ] Alchemik, poziom 8 – Ofensywna Analiza (`content/archetypy/alchemik/_archetyp.md`): Analiza i kolejne Przygotowania w rundzie
-- [ ] Alchemik/Cień, poziom 9 – Rozmycie (`content/archetypy/alchemik/cien.md`): zapisuje Przygotowanie po Grze Cieni
-- [ ] Alchemik/Mazari, poziom 6 – Wyostrzone Zmysły (`content/archetypy/alchemik/mazari.md`): zapisuje Przygotowanie po pierwszym Tatuażu w turze
-- [ ] Alchemik/Mazari, poziom 9 – Alchemiczna Skóra (`content/archetypy/alchemik/mazari.md`): liczba aktywnych Tatuaży
-- [ ] Alchemik/Medyk Bojowy, poziom 3 – Chirurgiczna Precyzja (`content/archetypy/alchemik/medyk-bojowy.md`): sukcesy z testu jako premia do końca tury
-- [ ] Alchemik/Mazari, Droga Czapla, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): preparat użyty w turze; także efekty na poziomie Drogi (1.2)
-- [ ] Alchemik/Mazari, Droga Sokół, poziom 7 – Pióra (`content/archetypy/alchemik/mazari.md`): liczba trafień atakiem dystansowym; także 1.2
-- [ ] Alchemik/Mazari, Droga Tygrys, poziom 10 – Tygrysia Skóra (`content/archetypy/alchemik/mazari.md`): liczba maści nałożonych na siebie; także 1.2
-- [ ] Alchemik/Mazari, Droga Żółw, poziom 7 – Żółwie Tępo (`content/archetypy/alchemik/mazari.md`): tura bez akcji Ruchu; także 1.2
-- [ ] Władca Bestii/Asan, poziom 6 – Z dwóch nóg (`content/archetypy/wladca-bestii/asan.md`): dwa trafienia towarzysza w tego samego przeciwnika w turze
-- [ ] Władca Bestii/Pan Kotów, poziom 10 – Kleszcze (`content/archetypy/wladca-bestii/pan-kotow.md`): ty i towarzysz trafiliście tego samego przeciwnika w turze; darmowy Skok (2.1)
-- [ ] Władca Bestii/Psubrat, poziom 10 – Gotowość! (`content/archetypy/wladca-bestii/psubrat.md`): zapisuje Przygotowanie, gdy oba ataki Kleszczy trafią
-- [ ] Władca Bestii/Sokolnik, poziom 7 – Przynęta (`content/archetypy/wladca-bestii/sokolnik.md`): twój Atak trafił w tej turze
+- [x] Wojownik/Berserker, poziom 1 – Rozpęd (`content/archetypy/wojownik/berserker.md`): liczba Ataków w rundzie; licznik atakRunda
+- [x] Wojownik/Berserker, poziom 4 – Zasłona ciałem (`content/archetypy/wojownik/berserker.md`): liczba Ataków w turze; licznik Ataków z ostatniej własnej tury (trwa w cudzych turach)
+- [x] Wojownik/Berserker, poziom 7 – Zgniatające Ciosy (`content/archetypy/wojownik/berserker.md`): według strony: liczba Ataków w turze; tekst ze strony
+- [x] Wojownik/Berserker, poziom 9 – Brak czucia (`content/archetypy/wojownik/berserker.md`): pierwsze Przygotowanie w turze; warunek przygotowanieWRundzie
+- [x] Wojownik/Fechmistrz, poziom 4 – Świadoma Zasłona (`content/archetypy/wojownik/fechmistrz.md`): liczba przeciwników z twoim znacznikiem Celowania
+- [x] Wojownik/Obrońca, poziom 6 – Potrzask (`content/archetypy/wojownik/obronca.md`): zapisuje Przygotowanie po pierwszej Zasłonie
+- [x] Wojownik/Obrońca, poziom 7 – Ciągłe Parowanie (`content/archetypy/wojownik/obronca.md`): liczba Zasłon i Parowań w rundzie
+- [x] Wojownik/Zbrojny, poziom 1 – Balans (`content/archetypy/wojownik/zbrojny.md`): Zasłona albo Atak w turze; druga część liczy ostatnią własną turę
+- [x] Wojownik/Zbrojny, poziom 8 – Ogłuszenie (`content/archetypy/wojownik/zbrojny.md`): pierwszy Atak po Przygotowaniu; przycisk Oszołomienia, koniec stanu zdejmuje gracz
+- [x] Wojownik/Zbrojny, poziom 10 – Rozbrajacz (`content/archetypy/wojownik/zbrojny.md`): zapisuje Przygotowanie po Rozbiciu
+- [x] Łotr/Rzezimieszek, poziom 7 – Chwila wytchnienia (`content/archetypy/lotr/rzezimieszek.md`): zapisuje Przygotowanie po pierwszym Mirażu; Miraż liczy się po pokazaniu na czacie
+- [x] Łotr/Zabójca, poziom 7 – Cieniste przygotowanie (`content/archetypy/lotr/zabojca.md`): zapisuje Przygotowanie, gdy przeciwnik traci przytomność
+- [x] Łotr/Zawadiaka, poziom 4 – Gibkość (`content/archetypy/lotr/zawadiaka.md`): liczba Uników w rundzie
+- [x] Łotr/Zawadiaka, poziom 5 – Rytm (`content/archetypy/lotr/zawadiaka.md`): zapisuje Przygotowanie po Ataku Okazyjnym po Uniku
+- [x] Łotr/Zbir, poziom 1 – Kombinacja (`content/archetypy/lotr/zbir.md`): Brudna Sztuczka w rundzie; Brudnej Sztuczki atakiem bez broni system nie widzi
+- [x] Łotr/Zbir, poziom 7 – Błyskawiczne ciosy (`content/archetypy/lotr/zbir.md`): zapisuje Przygotowanie po dwóch Atakach w rundzie
+- [x] Łotr/Zbir, poziom 9 – Rozgromienie (`content/archetypy/lotr/zbir.md`): liczba trafionych przeciwników w turze
+- [x] Strzelec/Łowca, poziom 1 – Natychmiastowy Strzał (`content/archetypy/strzelec/lowca.md`): Przeładowanie w rundzie
+- [x] Strzelec/Łowca, poziom 10 – Łowy (`content/archetypy/strzelec/lowca.md`): liczba przeciwników Powalonych w rundzie; Powaleń system nie liczy, liczbę wpisuje gracz
+- [x] Strzelec/Snajper, poziom 3 – Seria (`content/archetypy/strzelec/snajper.md`): liczba przeciwników powalonych w Serii; Powaleń system nie liczy, liczbę wpisuje gracz
+- [x] Strzelec/Stalomiot, poziom 4 – Krwawe Rany (`content/archetypy/strzelec/stalomiot.md`): drugie trafienie tego samego przeciwnika w rundzie
+- [x] Strzelec/Stalomiot, poziom 9 – W Punkt (`content/archetypy/strzelec/stalomiot.md`): trzecie trafienie w rundzie; osobne obrażenia bez Pancerza
+- [x] Strzelec/Strzelec Wyborowy, poziom 7 – Przygotowanie do Strzału (`content/archetypy/strzelec/strzelec-wyborowy.md`): zapisuje Przygotowanie po dwóch Przeładowaniach w turze
+- [x] Strzelec/Zwiadowca, poziom 1 – Zawsze w ruchu (`content/archetypy/strzelec/zwiadowca.md`): metry przebyte w rundzie; metry tylko z bieżącej tury (Foundry czyści drogę żetonu co turę), resztę dopisuje gracz
+- [x] Kawalerzysta, poziom 5 – Chwila namysłu (`content/archetypy/kawalerzysta/_archetyp.md`): zapisuje Przygotowanie po Sterowaniu
+- [x] Kawalerzysta, poziom 8 – Impet (`content/archetypy/kawalerzysta/_archetyp.md`): metry przebyte w turze; Wierzchowca zaznacza gracz
+- [x] Kawalerzysta, poziom 10 – Śmiertelna Prędkość (`content/archetypy/kawalerzysta/_archetyp.md`): liczba akcji Ruchu w turze
+- [x] Kawalerzysta/Elear, poziom 9 – Morderczy Impet (`content/archetypy/kawalerzysta/elear.md`): metry przebyte w turze
+- [x] Kawalerzysta/Harcownik, poziom 9 – Rozerwanie (`content/archetypy/kawalerzysta/harcownik.md`): dwa trafienia z broni palnej w tego samego przeciwnika w turze; osobne obrażenia bez Pancerza
+- [x] Kawalerzysta/Turak, poziom 9 – Raz za razem (`content/archetypy/kawalerzysta/turak.md`): liczba Ataków w turze
+- [x] Herold, poziom 7 – Przygotowanie Głosu (`content/archetypy/herold/_archetyp.md`): pierwszy okrzyk po Przygotowaniu
+- [x] Herold/Dowódca, poziom 1 – Świeć Przykładem (`content/archetypy/herold/dowodca.md`): pierwszy okrzyk po Ataku
+- [x] Herold/Dowódca, poziom 9 – Siła grupy (`content/archetypy/herold/dowodca.md`): liczba sojuszników dotkniętych okrzykiem w turze; liczy „Nałóż” Okrzyku na sojuszników
+- [x] Herold/Minstrel, poziom 6 – Zaplatanie Melodii (`content/archetypy/herold/minstrel.md`): liczba różnych okrzyków w turze; przy powtórzonym Okrzyku gracz zmniejsza liczbę o 1
+- [x] Herold/Minstrel, poziom 9 – Improwizacja (`content/archetypy/herold/minstrel.md`): różne okrzyki do pierwszego powtórzenia, także przez kilka tur; zostaje dopiskiem: gracz poprawia liczbę Zaplatania
+- [x] Herold/Minstrel, poziom 10 – Czwarta Nuta (`content/archetypy/herold/minstrel.md`): czwarty okrzyk w turze
+- [x] Alchemik, poziom 8 – Ofensywna Analiza (`content/archetypy/alchemik/_archetyp.md`): Analiza i kolejne Przygotowania w rundzie; Analiza liczy się po pokazaniu na czacie, kości za kolejne Przygotowania dodaje gracz
+- [x] Alchemik/Cień, poziom 9 – Rozmycie (`content/archetypy/alchemik/cien.md`): zapisuje Przygotowanie po Grze Cieni; zostaje opisem: nie ma reakcji Gra Cieni
+- [x] Alchemik/Mazari, poziom 6 – Wyostrzone Zmysły (`content/archetypy/alchemik/mazari.md`): zapisuje Przygotowanie po pierwszym Tatuażu w turze; zostaje opisem: system nie widzi aktywacji Tatuażu
+- [x] Alchemik/Mazari, poziom 9 – Alchemiczna Skóra (`content/archetypy/alchemik/mazari.md`): liczba aktywnych Tatuaży; zostaje opisem: system nie liczy aktywnych Tatuaży
+- [x] Alchemik/Medyk Bojowy, poziom 3 – Chirurgiczna Precyzja (`content/archetypy/alchemik/medyk-bojowy.md`): sukcesy z testu jako premia do końca tury; sukcesy wpisuje gracz w oknie ataku
+- [x] Alchemik/Mazari, Droga Czapla, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): preparat użyty w turze; także efekty na poziomie Drogi (1.2); bez zmian, zostaje przycisk „Baran: Ruch” (tekst na stronie należy do Drogi Baran)
+- [x] Alchemik/Mazari, Droga Sokół, poziom 7 – Pióra (`content/archetypy/alchemik/mazari.md`): liczba trafień atakiem dystansowym; także 1.2
+- [x] Alchemik/Mazari, Droga Tygrys, poziom 10 – Tygrysia Skóra (`content/archetypy/alchemik/mazari.md`): liczba maści nałożonych na siebie; także 1.2; liczbę maści wpisuje gracz
+- [x] Alchemik/Mazari, Droga Żółw, poziom 7 – Żółwie Tępo (`content/archetypy/alchemik/mazari.md`): tura bez akcji Ruchu; także 1.2; przycisk darmowej Zasłony, brak Ruchu sprawdza gracz
+- [x] Władca Bestii/Asan, poziom 6 – Z dwóch nóg (`content/archetypy/wladca-bestii/asan.md`): dwa trafienia towarzysza w tego samego przeciwnika w turze; wpis w czacie, stan nakłada gracz
+- [x] Władca Bestii/Pan Kotów, poziom 10 – Kleszcze (`content/archetypy/wladca-bestii/pan-kotow.md`): ty i towarzysz trafiliście tego samego przeciwnika w turze; darmowy Skok (2.1); wpis w czacie, Reakcję oddaje gracz
+- [x] Władca Bestii/Psubrat, poziom 10 – Gotowość! (`content/archetypy/wladca-bestii/psubrat.md`): zapisuje Przygotowanie, gdy oba ataki Kleszczy trafią
+- [x] Władca Bestii/Sokolnik, poziom 7 – Przynęta (`content/archetypy/wladca-bestii/sokolnik.md`): twój Atak trafił w tej turze
 
 ### 3.1 Położenie żetonów
 
@@ -762,10 +762,6 @@ Porównanie z kopią strony zasad. Treści w `content/` nie zmieniałem.
   Okazyjny.” Strona: „Zawsze gdy wykonasz akcję Ataku, możesz wykonać Wściekły Atak – Atak Okazyjny na tego samego
   przeciwnika.” Na stronie nie ma kary do Obrony. Obowiązuje strona: partia 4.1 przepisuje tekst ze strony
   i ocenia zdolność według niej.
-- `content/archetypy/wojownik/berserker.md`, poziom 7 – Zgniatające Ciosy. Plik: „Wściekły Atak sprawia, że do końca
-  rundy twoje Ataki omijają 1 punkt Pancerza.” Strona: „Twoje Ataki przebijają dodatkowy punkt Pancerza za każdy
-  Atak wykonany w tej turze.” Obowiązuje strona: partia 2.6 przepisuje tekst ze strony i ocenia zdolność według
-  niej.
 - `content/plemiona/luborianie.md`, Trofeum Przewodnika. Plik: „Wybierasz jedno trofeum, które działa zawsze.”
   Strona: „Wybierz jedno z poniższych trofeów:” i lista sześciu trofeów (Ryś, Wilk, Niedźwiedź, Jeleń, Dzik, Żubr)
   z działaniem każdego. Pliku brakuje listy.

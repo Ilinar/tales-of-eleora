@@ -9,7 +9,7 @@
  * nazwa: "Zamęt"}]. Licznik „które to działanie w turze” bierze się z pamięci walki (rules/pamiec.mjs, zdarzenia).
  * Bez globali Foundry.
  */
-import { KOSZTY_ULGI, OKRESY_ULGI } from "../config.mjs";
+import { KOSZTY_ULGI, OKRESY_ULGI, WARUNKI_GDY } from "../config.mjs";
 
 const n = v => Number(v) || 0;
 const norm = s => String(s ?? "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
@@ -44,12 +44,15 @@ const pasuje = (e, c) => e.cel === c.cel && zArchetypu(c) && (e.nazwa ? norm(e.n
  * @param {"akcja"|"reakcja"|"darmowa"} koszt  zwykły koszt
  * @param {(klucz: string, okres: string) => number} [ile]  ile takich działań już było w tej turze („tura”) albo
  *   rundzie („runda”); bez pamięci (poza walką) 0
+ * @param {(warunek: object, przed: string[]) => boolean} [warunek]  warunek pamięci (rules/pamiec.mjs → warunekPamieci);
+ *   ulga z `gdy` (Przygotowanie Pieśni: `gdy: poPrzygotowaniu`) działa sama, gdy warunek jest spełniony, a od tej chwili
+ *   nie było jeszcze tego działania (`przed`: klucz działania)
  * @returns {{zrodlo: string, opis: string, koszt: string, warunkowa: boolean, wykorzystana: boolean, auto: boolean}[]}
  *   `koszt`: koszt po zmianie; `warunkowa`: gracz zaznacza sam (`zawsze: false` albo zamiana na Reakcję, czyli wybór);
  *   `wykorzystana`: okres już minął dla tego działania (np. to drugi Okrzyk w turze); `auto`: zaznaczona od razu
  *   (najwyżej jedna: pierwsza darmowa, potem pierwsza za Reakcję). Najpierw darmowe.
  */
-export function ulgiKosztu(efekty = [], co = [], koszt = "akcja", ile = () => 0) {
+export function ulgiKosztu(efekty = [], co = [], koszt = "akcja", ile = () => 0, warunek = () => false) {
   const wynik = [];
   for (const e of efekty) {
     if (e?.rodzaj !== "ulga") continue;
@@ -62,7 +65,9 @@ export function ulgiKosztu(efekty = [], co = [], koszt = "akcja", ile = () => 0)
       const nr = n(ile(kluczEfektu(e, c), e.okres)) + 1;
       wykorzystana = n(e.coIle) > 1 ? nr % e.coIle !== 0 : nr > 1;
     }
-    wynik.push({ zrodlo: e.zrodlo ?? "", opis: e.opis ?? "", koszt: k.na, warunkowa: e.zawsze === false || k.na === "reakcja",
+    const wPamieci = WARUNKI_GDY[e.gdy]?.pamiec;
+    const spelniony = e.zawsze === false && !!wPamieci && !!warunek(wPamieci, [kluczEfektu(e, c)]);
+    wynik.push({ zrodlo: e.zrodlo ?? "", opis: e.opis ?? "", koszt: k.na, warunkowa: (e.zawsze === false && !spelniony) || k.na === "reakcja",
       wykorzystana, auto: false });
   }
   wynik.sort((a, b) => (a.koszt === "darmowa" ? 0 : 1) - (b.koszt === "darmowa" ? 0 : 1));

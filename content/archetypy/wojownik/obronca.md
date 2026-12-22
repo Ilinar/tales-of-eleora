@@ -47,6 +47,16 @@ skrypty:
   # Poziom 10 – Mistrzowska Obrona: efekt Obrony trwa do początku twojej następnej tury.
   - skrypt: mistrzowskaObrona
     odPoziomu: 10
+  # Poziom 6 – Potrzask: pierwsza Zasłona w turze liczy się jak Przygotowanie.
+  - skrypt: potrzask
+    odPoziomu: 6
+# Efekty zdolności (odPoziomu: poziom zdolności).
+efekty:
+  # Poziom 7 – Ciągłe Parowanie: +1 do premii Parowania za każdą Zasłonę i każde Parowanie w tej rundzie.
+  - statystyka: parowanie
+    wartosc: 1
+    zaKazde: zaslonaParowanieRunda
+    odPoziomu: 7
 ---
 ## Poziom 1 – Obrona
 
@@ -80,9 +90,13 @@ Gdy używasz akcji Zasłona, możesz wykonać Podstawowy Ruch.
 
 W każdej turze po pierwszym użyciu Zasłony jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
 
+*W Foundry: po pierwszej Zasłonie w turze czat pisze, że jesteś traktowany tak, jakbyś wykonał Przygotowanie, a zdolności „po Przygotowaniu” działają same.*
+
 ## Poziom 7 – Ciągłe Parowanie
 
 Twój bonus z Parowania rośnie o 1 za każdą akcję Zasłony i reakcję Parowania, których użyłeś w tej rundzie.
+
+*W Foundry: premia Parowania na karcie rośnie o 1 za każdą Zasłonę i każde Parowanie w tej rundzie. System liczy je sam.*
 
 ## Poziom 8 – Bezpieczeństwo
 

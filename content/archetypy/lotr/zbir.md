@@ -10,10 +10,28 @@ efekty:
     koszt: bezReakcji
     okres: tura
     odPoziomu: 10
+  # Poziom 1 – Kombinacja: po Brudnych Sztuczkach +1 obrażenie do końca rundy.
+  - bron: obrazenia
+    wartosc: 1
+    zawsze: false
+    gdy: brudneSztuczkiWRundzie
+    odPoziomu: 1
+  # Poziom 9 – Rozgromienie: 1 kość do Ataku za każdego przeciwnika trafionego w tej turze.
+  - pula: atak
+    wartosc: 1
+    zaKazde: trafieniPrzeciwnicyTura
+    odPoziomu: 9
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 7 – Błyskawiczne ciosy: drugi Atak w rundzie liczy się jak Przygotowanie.
+  - skrypt: blyskawiczneCiosy
+    odPoziomu: 7
 ---
 ## Poziom 1 – Kombinacja
 
 Po użyciu Brudnych Sztuczek twoje Ataki do końca rundy zadają o 1 punkt obrażeń więcej.
+
+*W Foundry: po Brudnych Sztuczkach z listy reakcji okno ataku do końca rundy ma zaznaczoną pozycję „Kombinacja” (1 obrażenie więcej). Brudnej Sztuczki wykonanej atakiem bez broni (poziom 3) system nie widzi: wtedy zaznacz pozycję sam.*
 
 ## Poziom 2 – Z Bara!
 
@@ -41,6 +59,8 @@ Wykonaj Atak Okazyjny. Tej reakcji możesz użyć zawsze, gdy użyjesz Brudnych 
 
 Gdy wykonasz co najmniej dwa Ataki w jednej rundzie, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
 
+*W Foundry: po drugim Ataku w rundzie czat pisze, że jesteś traktowany tak, jakbyś wykonał Przygotowanie, a zdolności „po Przygotowaniu” działają same.*
+
 ## Poziom 8 – Zaskakujący Cios
 
 Twoje ataki w ramach Gradu Ciosów są Atakami z Zaskoczenia.
@@ -48,6 +68,8 @@ Twoje ataki w ramach Gradu Ciosów są Atakami z Zaskoczenia.
 ## Poziom 9 – Rozgromienie
 
 Za każdego trafionego w tej turze przeciwnika otrzymujesz jedną kostkę do wszystkich następnych ataków do końca tury.
+
+*W Foundry: okno ataku ma pozycję „Rozgromienie” z liczbą przeciwników trafionych w tej turze i dodaje 1 kość za każdego. Trafienie liczy się po kliknięciu „Zadaj obrażenia” na karcie ataku. Liczbę możesz poprawić w oknie.*
 
 ## Poziom 10 – Wir Pięści
 

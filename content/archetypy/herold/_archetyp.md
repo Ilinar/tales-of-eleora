@@ -12,6 +12,12 @@ efekty:
     koszt: bezAkcji
     okres: tura
     odPoziomu: 10
+  # Poziom 7 – Przygotowanie Głosu: 3 kości do pierwszego Okrzyku po Przygotowaniu.
+  - pula: okrzyk
+    wartosc: 3
+    zawsze: false
+    gdy: pierwszyOkrzykPoPrzygotowaniu
+    odPoziomu: 7
 # Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
 czasowy:
   # Poziom 4 – Okrzyk Obronny: +1 Obrony do końca twojej tury za każdy użyty Okrzyk (liczba w polu „Ile razy”).
@@ -53,6 +59,8 @@ Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem M
 ## Poziom 7 – Przygotowanie Głosu
 
 Po użyciu Przygotowania otrzymasz 3 kostki do następnego Okrzyku.
+
+*W Foundry: pierwszy Okrzyk po Przygotowaniu w tej turze ma w oknie Okrzyku zaznaczoną pozycję „Przygotowanie Głosu” (3 kości).*
 
 ## Poziom 8 – Dwa Słowa
 

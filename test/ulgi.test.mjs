@@ -88,9 +88,10 @@ test("pamięć zdarzeń: licznik w turze i rundzie, nowa tura zaczyna od zera, p
   const walka = { id: "w", round: 2, turn: 1, started: true };
   const klucze = { tura: kluczTury(walka), runda: kluczRundy(walka) };
   assert.equal(kluczRundy({ ...walka, started: false }), null);
+  // To samo zdarzenie kilka razy w jednym zapisie liczy się kilka razy (sojusznicy dotknięci jednym Okrzykiem).
   let p = zapiszZdarzenia({ walka: "w" }, ["okrzyk", "okrzyk", "unik"], klucze);
   p = zapiszZdarzenia(p, ["okrzyk"], klucze);
-  assert.equal(ileZdarzen(p, "okrzyk", "tura", klucze), 2);
+  assert.equal(ileZdarzen(p, "okrzyk", "tura", klucze), 3);
   assert.equal(ileZdarzen(p, "unik", "runda", klucze), 1);
   const nastepna = { tura: kluczTury({ ...walka, turn: 2 }), runda: klucze.runda };
   p = zapiszZdarzenia(p, ["unik"], nastepna);

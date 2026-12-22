@@ -44,6 +44,9 @@ skrypty:
   # Poziom 5 – Walnięcie Kolbą: obrażenia z samych Przebić.
   - skrypt: dwaSztychy
     odPoziomu: 5
+  # Poziom 7 – Przygotowanie do Strzału: drugie Przeładowanie w turze liczy się jak Przygotowanie.
+  - skrypt: przygotowanieDoStrzalu
+    odPoziomu: 7
 ---
 ## Poziom 1 – Pewne Ładowanie
 
@@ -82,6 +85,8 @@ Zawsze gdy używasz Zasłony, możesz Oznaczyć wszystkich sąsiadujących z tob
 ## Poziom 7 – Przygotowanie do Strzału
 
 > Jeśli w jednej turze wykonasz dwie akcje Przeładowania, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
+
+*W Foundry: po drugim Przeładowaniu w turze czat pisze, że jesteś traktowany tak, jakbyś wykonał Przygotowanie, a zdolności „po Przygotowaniu” działają same.*
 
 ## Poziom 8 – Odrzucający Strzał
 

@@ -417,7 +417,10 @@ test("premia zależna od liczby wraca z Foundry bez zmian; złe pola dają błą
   assert.deepEqual(d.map(e => [e.zaKazde, e.coIle ?? 1]), [["przebyte metry", 2], ["trafiony przeciwnik", 1]]);
 
   const plik = e => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e] }, opis: "" });
-  assert.throws(() => plik({ statystyka: "pancerz", zaKazde: "Maść" }), /„zaKazde” działa tylko przy „pula”/);
+  // Stała premia rośnie tylko z liczbą z pamięci walki (licznik), bez pola do wpisania.
+  assert.throws(() => plik({ statystyka: "pancerz", zaKazde: "Maść" }), /przy „statystyka” w „zaKazde” podaj liczbę, którą system liczy sam/);
+  assert.equal(plik({ statystyka: "pancerz", zaKazde: "atakWlasnaTura" }).system.efekty[0].zaKazde, "atakWlasnaTura");
+  assert.throws(() => plik({ limit: "akcje", zaKazde: "atakTura" }), /„zaKazde” działa tylko/);
   assert.throws(() => plik({ bron: "krwawienie", zaKazde: "Maść" }), /„zaKazde” działa tylko/);
   assert.throws(() => plik({ pula: "atak", coIle: 2 }), /podaj też „zaKazde”/);
   assert.throws(() => plik({ pula: "atak", zaKazde: "metry", coIle: 0 }), /„coIle” musi być liczbą całkowitą od 1/);
@@ -535,7 +538,8 @@ test("inny koszt działania (ulga) i darmowy Okrzyk wracają z Foundry bez zmian
   assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", wartosc: 1 }), /„ulga” nie ma liczby/);
   assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", coIle: 3 }), /„coIle” przy „ulga” działa tylko z „okres”/);
   assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", okres: "walka" }), /okres/);
-  assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", zawsze: false, gdy: "flanka" }), /„gdy” nie działa przy „ulga”/);
+  assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", zawsze: false, gdy: "szal" }), /przy „ulga” działa tylko warunek pamięci walki/);
+  assert.equal(plik({ ulga: "okrzyk", koszt: "darmowa", zawsze: false, gdy: "poPrzygotowaniu" }).system.efekty[0].gdy, "poPrzygotowaniu");
   assert.throws(() => plik({ pula: "atak", okres: "tura" }), /„okres” działa tylko przy „ulga”/);
   assert.throws(() => plik({ darmowe: "atak", umiejetnosc: "blef" }), /„umiejetnosc” przy „darmowe”/);
 });

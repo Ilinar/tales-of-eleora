@@ -4,10 +4,11 @@ nazwa: Minstrel
 archetyp: Herold
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
-  # Poziom 10 – Czwarta Nuta: czwarty okrzyk w turze wymaga 1 sukcesu na wzmocnienie (zaznaczany w oknie okrzyku).
+  # Poziom 10 – Czwarta Nuta: czwarty okrzyk w turze wymaga 1 sukcesu na wzmocnienie (zaznacza się sam).
   - trudnosc: okrzyk
     wartosc: 2
     zawsze: false
+    gdy: czwartyOkrzyk
     odPoziomu: 10
   # Poziom 3 – Wolność Artystyczna: Okrzyk w ramach reakcji, jeśli jest inny niż poprzedni.
   - darmowe: okrzykReakcja
@@ -19,13 +20,19 @@ efekty:
     okres: tura
     coIle: 3
     odPoziomu: 5
-  # Poziom 7 – Przygotowanie Pieśni: po Przygotowaniu Pieśń jest darmowa (do wyboru przy użyciu Pieśni).
+  # Poziom 7 – Przygotowanie Pieśni: po Przygotowaniu w tej rundzie pierwsza Pieśń jest darmowa (sama).
   - ulga: zdolnosc
     nazwa: Pieśń
     koszt: darmowa
     zawsze: false
+    gdy: przygotowanieWRundzie
     opis: Po użyciu Przygotowania.
     odPoziomu: 7
+  # Poziom 6 – Zaplatanie Melodii: 2 kości do Okrzyku za każdy inny Okrzyk w tej turze.
+  - pula: okrzyk
+    wartosc: 2
+    zaKazde: inneOkrzykiTura
+    odPoziomu: 6
 ---
 ## Poziom 1 – Prawdziwy Muzyk
 
@@ -56,11 +63,13 @@ Co trzeci Okrzyk w turze jest darmowy.
 
 Otrzymujesz premię 2 kostek do Okrzyku za każdy inny Okrzyk użyty w tej turze.
 
+*W Foundry: okno Okrzyku ma pozycję „Zaplatanie Melodii” z liczbą różnych Okrzyków użytych w tej turze i dodaje 2 kości za każdy. Gdy powtarzasz Okrzyk z tej tury, zmniejsz liczbę o 1.*
+
 ## Poziom 7 – Przygotowanie Pieśni
 
 Po użyciu Przygotowania twoja Pieśń jest darmowa.
 
-*W Foundry: po kliknięciu Pieśni na liście reakcji okno pyta o koszt. Wybierz „Przygotowanie Pieśni: Darmowa”, jeśli wcześniej użyłeś Przygotowania; wtedy Pieśń nie zużywa Reakcji. System nie sprawdza, czy Przygotowanie było.*
+*W Foundry: po Przygotowaniu w tej rundzie pierwsza Pieśń z listy reakcji sama nie zużywa Reakcji. W innej sytuacji okno pyta o koszt i możesz wybrać „Przygotowanie Pieśni: Darmowa” sam.*
 
 ## Poziom 8 – Celowa Pieśń
 
@@ -70,6 +79,10 @@ Gdy używasz Pieśni, możesz wybrać cel jej działania – to od niego będzie
 
 Twoje Zaplatanie przestaje być limitowane do jednej tury – teraz podlicza się aż do momentu powtórzenia Okrzyku.
 
+*W Foundry: system liczy różne Okrzyki tylko w bieżącej turze. Z Improwizacją dopisz w oknie Okrzyku, przy pozycji „Zaplatanie Melodii”, Okrzyki z wcześniejszych tur aż do powtórzenia.*
+
 ## Poziom 10 – Czwarta Nuta
 
 Czwarty Okrzyk w turze wymaga tylko 1 sukcesu do Wzmocnienia.
+
+*W Foundry: przy czwartym Okrzyku w turze okno Okrzyku ma zaznaczoną pozycję „Czwarta Nuta”: Wzmocnienie wymaga 1 sukcesu. System liczy Okrzyki sam.*

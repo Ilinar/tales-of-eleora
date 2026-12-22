@@ -38,6 +38,11 @@ efekty:
     koszt: reakcja
     opis: "Zawsze gdy w jednej turze ty i twój Towarzysz traficie tego samego przeciwnika, możesz w ramach reakcji wykonać akcję Ruszaj! bądź Tratowanie."
     odPoziomu: 10
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 6 – Z dwóch nóg: drugie trafienie towarzysza w tego samego przeciwnika w turze, wiadomość w czacie.
+  - skrypt: zDwochNog
+    odPoziomu: 6
 ---
 *W Foundry: Bestiariusz nie ma jeszcze Wierzchowców. Do czasu ich opisania MG tworzy Wierzchowca jako nowego aktora typu „bestia” i wpisuje mu statystyki. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -76,7 +81,7 @@ Zawsze gdy używasz Sterowania, możesz wykonać Atak swoim wierzchowcem.
 
 Zawsze gdy dwa Ataki twojego Zwierzęcego Towarzysza trafią w danej turze jednego przeciwnika, zostaje on Ogłuszony.
 
-*W Foundry: system tego nie liczy. Nałóż stan ręcznie po drugim trafieniu. Zasady nie mają stanu Ogłuszenie; pytanie do autora, czy chodzi o Oszołomienie.*
+*W Foundry: gdy twój Zwierzęcy Towarzysz drugi raz w turze trafi tego samego przeciwnika, czat o tym pisze. Stan nałóż ręcznie. Zasady nie mają stanu Ogłuszenie; pytanie do autora, czy chodzi o Oszołomienie. Trafienie liczy się po kliknięciu „Zadaj obrażenia” na karcie ataku.*
 
 ## Poziom 7 – Pęd
 

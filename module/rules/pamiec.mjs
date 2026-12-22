@@ -5,11 +5,13 @@
  * Bez globali Foundry; odczyt i zapis robi aktor (documents/actor.mjs).
  *
  * We fladze jako tekst JSON (zapis jednym update zastępuje całość, zamiast scalać ze starą pamięcią).
- * Kształt: { walka, stany: {krwawienie: 1}, pierwsze: {pancerz: true}, tura: {klucz, od: {uuid: 2}}, tysiacCiec: {uuid: 1},
- *   zdarzenia: {tura: {klucz, ile}, runda: {klucz, ile}} }
+ * Kształt: { walka, stany: {krwawienie: 1}, pierwsze: {pancerz: true}, tura: {klucz, od: {uuid: 2, "uuid:palna": 1}},
+ *   runda: {klucz, od}, tysiacCiec: {uuid: 1}, zdarzenia: {tura: {klucz, ile, kolejnosc, nr}, runda: {…}, walka: {ile, kolejnosc, nr}} }
  * Trafienia (`tura`, `tysiacCiec`) zapisuje trafiony, z uuid atakującego: zapisuje je ten, kto zadaje obrażenia
  * z karty ataku, a on ma prawo zmieniać trafionego.
  */
+
+import { WARUNKI_GDY, LICZNIKI_ZDARZEN, SKRYPTY_ATUTOW } from "../config.mjs";
 
 const n = v => Number(v) || 0;
 
@@ -30,31 +32,131 @@ export const kluczTury = walka => walka?.started ? `${walka.id}|${walka.round}|$
 export const kluczRundy = walka => walka?.started ? `${walka.id}|${walka.round}` : null;
 
 /**
- * Zdarzenia własne postaci w tej turze i rundzie (np. „okrzyk”, „unik”, „zdolnosc:grad ciosów”): ile razy zaszły.
- * Kształt w pamięci: `zdarzenia: { tura: {klucz, ile: {okrzyk: 2}}, runda: {klucz, ile: {...}} }`; licznik z innej
- * tury albo rundy się nie liczy. Poza walką (bez pamięci albo kluczy) nic się nie zapisuje.
+ * Zdarzenia własne postaci w tej turze, rundzie i całej walce (np. „atak”, „okrzyk”, „okrzyk:do ataku!”, „uzycie:ruch”,
+ * „trafienie@<uuid>”): ile razy zaszły i które zaszło ostatnie (`kolejnosc`: numer ostatniego wystąpienia, do warunków
+ * „pierwszy Atak po Przygotowaniu”). Licznik z innej tury albo rundy się nie liczy. Poza walką (bez pamięci) nic się
+ * nie zapisuje. To samo zdarzenie podane kilka razy liczy się kilka razy (sojusznicy dotknięci Okrzykiem).
  * @param {object|null} pamiec
  * @param {string[]} zdarzenia  klucze zdarzeń
- * @param {{tura: string|null, runda: string|null}} klucze  kluczTury i kluczRundy
+ * @param {{tura: string|null, runda: string|null, wlasna?: string|null}} klucze  kluczTury i kluczRundy; `wlasna`: klucz tury,
+ *   gdy to tura tej postaci (null w cudzej turze)
  * @returns {object|null}  nowa pamięć
  */
-export function zapiszZdarzenia(pamiec, zdarzenia, { tura, runda }) {
+export function zapiszZdarzenia(pamiec, zdarzenia, { tura, runda, wlasna = null } = {}) {
   if (!pamiec || !zdarzenia?.length) return pamiec;
   const dodaj = (okres, klucz) => {
-    if (!klucz) return pamiec.zdarzenia?.[okres];
-    const stare = pamiec.zdarzenia?.[okres]?.klucz === klucz ? pamiec.zdarzenia[okres].ile ?? {} : {};
-    const ile = { ...stare };
-    for (const z of new Set(zdarzenia)) ile[z] = n(ile[z]) + 1;
-    return { klucz, ile };
+    const stary = pamiec.zdarzenia?.[okres];
+    if (okres !== "walka" && !klucz) return stary;
+    const ten = !!stary && (okres === "walka" || stary.klucz === klucz);
+    const ile = { ...(ten ? stary.ile : {}) };
+    const kolejnosc = { ...(ten ? stary.kolejnosc : {}) };
+    let nr = ten ? n(stary.nr) : 0;
+    for (const z of zdarzenia) { ile[z] = n(ile[z]) + 1; kolejnosc[z] = ++nr; }
+    return { ...(okres === "walka" ? {} : { klucz }), ile, kolejnosc, nr };
   };
-  return { ...pamiec, zdarzenia: { ...pamiec.zdarzenia, tura: dodaj("tura", tura), runda: dodaj("runda", runda) } };
+  return { ...pamiec, zdarzenia: { ...pamiec.zdarzenia, tura: dodaj("tura", tura), runda: dodaj("runda", runda),
+    wlasnaTura: dodaj("wlasnaTura", wlasna), walka: dodaj("walka") } };
 }
 
-/** Ile razy zdarzenie zaszło w tej turze („tura”) albo rundzie („runda”); 0 poza walką albo w nowej turze. */
-export function ileZdarzen(pamiec, zdarzenie, okres, klucze) {
+/**
+ * Wpis zdarzeń z bieżącej tury, rundy albo walki; null, gdy jest z innej tury lub rundy albo go nie ma. `wlasnaTura`:
+ * zdarzenia z ostatniej własnej tury postaci; trwają w cudzych turach (Zasłona działa do twojej następnej tury) i znikają,
+ * gdy zaczyna się następna tura postaci.
+ */
+function wpisOkresu(pamiec, okres, klucze) {
   const wpis = pamiec?.zdarzenia?.[okres];
-  return wpis && klucze?.[okres] && wpis.klucz === klucze[okres] ? n(wpis.ile?.[zdarzenie]) : 0;
+  if (!wpis) return null;
+  if (okres === "walka") return wpis;
+  if (okres === "wlasnaTura") return !klucze?.wlasna || wpis.klucz === klucze.wlasna ? wpis : null;
+  return klucze?.[okres] && wpis.klucz === klucze[okres] ? wpis : null;
 }
+
+/** Ile razy zdarzenie zaszło w tej turze („tura”), rundzie („runda”) albo walce („walka”); 0 poza walką. */
+export function ileZdarzen(pamiec, zdarzenie, okres, klucze) {
+  return n(wpisOkresu(pamiec, okres, klucze)?.ile?.[zdarzenie]);
+}
+
+/**
+ * Czy warunek pamięci jest spełniony (config.WARUNKI_GDY, pole `pamiec`).
+ * @param {{po: string, okres: string, przed?: string[], wczesniej?: string, ile?: number}} w
+ * @param {string[]} [dodatkowePrzed]  zdarzenia, które też kończą warunek (ulga: samo tańsze działanie)
+ */
+export function warunekPamieci(pamiec, klucze, w, dodatkowePrzed = []) {
+  const wpis = wpisOkresu(pamiec, w.okres, klucze);
+  if (w.ile !== undefined) return n(wpis?.ile?.[w.po]) === n(w.ile);
+  const k = wpis?.kolejnosc ?? {};
+  const po = n(k[w.po]);
+  if (!po) return false;
+  if (w.wczesniej && !(n(k[w.wczesniej]) > 0 && n(k[w.wczesniej]) < po)) return false;
+  return [...(w.przed ?? []), ...dodatkowePrzed].every(z => n(k[z]) < po);
+}
+
+/**
+ * Liczba dla `zaKazde` z klucza LICZNIKI_ZDARZEN (bez liczb ze stanu postaci: te podaje `postac`).
+ * @param {{metry?: number, straconeZdrowie?: number, celowanie?: number}} [postac]
+ */
+export function liczbaZPamieci(pamiec, klucze, klucz, postac = {}) {
+  const d = LICZNIKI_ZDARZEN[klucz];
+  if (!d) return 0;
+  if (d.postac) return Math.max(0, Math.floor(n(postac[d.postac])));
+  if (d.rozne) return Object.entries(wpisOkresu(pamiec, d.okres, klucze)?.ile ?? {}).filter(([k, v]) => k.startsWith(d.rozne) && n(v) > 0).length;
+  const ile = d.zdarzenia.reduce((a, z) => a + ileZdarzen(pamiec, z, d.okres, klucze), 0);
+  // Ruch: akcja Ruchu z listy albo przesunięty żeton (metry w tej turze), gdy gracz nie kliknął akcji.
+  return d.ruch && !ile && n(postac.metry) > 0 ? 1 : ile;
+}
+
+/**
+ * Warunki i liczby z pamięci dla efektów postaci (data/actor.mjs przy liczeniu karty).
+ * @returns {{spelnione: Record<string, boolean>, liczby: Record<string, number>}}
+ */
+export function stanPamieci(pamiec, klucze, postac = {}) {
+  const spelnione = Object.fromEntries(Object.entries(WARUNKI_GDY).filter(([, w]) => w.pamiec)
+    .map(([k, w]) => [k, warunekPamieci(pamiec, klucze, w.pamiec)]));
+  const liczby = Object.fromEntries(Object.keys(LICZNIKI_ZDARZEN).map(k => [k, liczbaZPamieci(pamiec, klucze, k, postac)]));
+  return { spelnione, liczby };
+}
+
+/** Efekty z liczbą z pamięci: pole `ile` przy `zaKazde` z LICZNIKI_ZDARZEN (rules/atuty.mjs liczy z niego premię). */
+export const dodajLiczby = (efekty = [], liczby = {}) =>
+  efekty.map(e => LICZNIKI_ZDARZEN[e.zaKazde] ? { ...e, ile: n(liczby[e.zaKazde]) } : e);
+
+/**
+ * Czy postać potrzebuje zapisu własnych zdarzeń: ma ulgę kosztu, warunek albo liczbę z pamięci albo skrypt, który
+ * z niej korzysta. Inne postacie nie zapisują nic (mniej zapisów w świecie).
+ */
+export function potrzebujePamieci(efekty = [], skrypty = []) {
+  return efekty.some(e => e?.rodzaj === "ulga" || WARUNKI_GDY[e?.gdy]?.pamiec || (LICZNIKI_ZDARZEN[e?.zaKazde] && !LICZNIKI_ZDARZEN[e.zaKazde].postac))
+    || skrypty.some(s => SKRYPTY_ATUTOW[s.skrypt]?.przygotowanie || SKRYPTY_ATUTOW[s.skrypt]?.pamiec);
+}
+
+/** Czy karta postaci liczy coś z pamięci walki (warunek albo liczba `zaKazde`): przelicza się po zmianie tury i ruchu. */
+export const zaleznyOdPamieci = (efekty = []) =>
+  efekty.some(e => WARUNKI_GDY[e?.gdy]?.pamiec || LICZNIKI_ZDARZEN[e?.zaKazde]);
+
+/**
+ * „Jesteś traktowany tak, jakbyś wykonał Przygotowanie” (skrypty z polem `przygotowanie`): które skrypty działają po
+ * zapisaniu tych zdarzeń. Wtedy pamięć dostaje jeszcze „przygotowanie” (bez zmiany Akcji i Reakcji).
+ * @param {object[]} skrypty
+ * @param {string[]} nowe  właśnie zapisane zdarzenia
+ * @param {object} pamiec  pamięć po zapisie
+ * @returns {{skrypt: string, zrodlo: string}[]}
+ */
+export function przygotowaniaZeSkryptow(skrypty = [], nowe = [], pamiec = null, klucze = {}) {
+  return skrypty.filter(s => {
+    const p = SKRYPTY_ATUTOW[s.skrypt]?.przygotowanie;
+    if (!p || !nowe.includes(p.zdarzenie)) return false;
+    if (p.nr && ileZdarzen(pamiec, p.zdarzenie, p.okres, klucze) !== p.nr) return false;
+    return !p.jesli || ileZdarzen(pamiec, p.jesli, "tura", klucze) > 0;
+  }).map(s => ({ skrypt: s.skrypt, zrodlo: s.zrodlo }));
+}
+
+const norm = s => String(s ?? "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
+
+/** Zdarzenie użycia pozycji z listy akcji o tej nazwie (Ruch, Sterowanie, Rozbicie, Miraż): „uzycie:ruch”. */
+export const zdarzenieUzycia = nazwa => `uzycie:${norm(nazwa)}`;
+
+/** Zdarzenie Okrzyku o tej nazwie (różne Okrzyki w turze, Zaplatanie Melodii): „okrzyk:do ataku!”. */
+export const zdarzenieOkrzyku = nazwa => `okrzyk:${norm(nazwa)}`;
 
 /**
  * Pierwsze poziomy stanu w walce, których postać nie dostaje (efekt `pierwszyStan`, Zaszczytne Blizny).
@@ -98,17 +200,35 @@ export const zuzyjPierwsze = (pamiec, cel) => pamiec && ({ ...pamiec, pierwsze: 
  * @param {{od: string, tura: string|null, tysiacCiec?: boolean}} t  uuid atakującego, klucz tury (kluczTury)
  * @returns {{pamiec: object|null, wTurze: number}}  `wTurze`: które to trafienie od tego atakującego w tej turze
  */
-export function zapiszTrafienie(pamiec, { od, tura, tysiacCiec = false }) {
-  if (!pamiec || !od) return { pamiec, wTurze: 0 };
-  let p = pamiec, wTurze = 0;
-  if (tura) {
-    const odKogo = p.tura?.klucz === tura ? p.tura.od ?? {} : {};
-    wTurze = n(odKogo[od]) + 1;
-    p = { ...p, tura: { klucz: tura, od: { ...odKogo, [od]: wTurze } } };
-  }
+export function zapiszTrafienie(pamiec, { od, tura, runda = null, tysiacCiec = false, palna = false }) {
+  if (!pamiec || !od) return { pamiec, wTurze: 0, wRundzie: 0 };
+  let p = pamiec, wTurze = 0, wRundzie = 0;
+  const dopisz = (okres, klucz) => {
+    const odKogo = p[okres]?.klucz === klucz ? p[okres].od ?? {} : {};
+    const nowe = { ...odKogo, [od]: n(odKogo[od]) + 1 };
+    // Rozerwanie: trafienia z broni palnej od tego atakującego osobno.
+    if (palna) nowe[`${od}:palna`] = n(odKogo[`${od}:palna`]) + 1;
+    p = { ...p, [okres]: { klucz, od: nowe } };
+    return nowe[od];
+  };
+  if (tura) wTurze = dopisz("tura", tura);
+  if (runda) wRundzie = dopisz("runda", runda);
   if (tysiacCiec) p = { ...p, tysiacCiec: { ...p.tysiacCiec, [od]: n(p.tysiacCiec?.[od]) + 1 } };
-  return { pamiec: p, wTurze };
+  return { pamiec: p, wTurze, wRundzie };
 }
+
+/**
+ * Wcześniejsze trafienia postaci od tego atakującego (z pamięci trafionego, w migawce obrony): w tej turze, rundzie
+ * i z broni palnej w tej turze. Krwawe Rany, W Punkt i Rozerwanie liczą z tego skutek następnego trafienia.
+ */
+export function trafieniaOd(pamiec, od, { tura = null, runda = null } = {}) {
+  const z = (okres, klucz, k) => klucz && pamiec?.[okres]?.klucz === klucz ? n(pamiec[okres].od?.[k]) : 0;
+  return { tura: z("tura", tura, od), runda: z("runda", runda, od), palnaTura: z("tura", tura, `${od}:palna`) };
+}
+
+/** Czy w tej turze trafionego trafili już wszyscy z listy (Kleszcze: ty i twój towarzysz). */
+export const trafiliWTurze = (pamiec, tura, uuidy = []) =>
+  !!tura && pamiec?.tura?.klucz === tura && uuidy.every(u => n(pamiec.tura.od?.[u]) > 0);
 
 /** Wcześniejsze trafienia postaci Tysiącem Cięć od tego atakującego w tej walce (tyle obrażeń więcej). */
 export const trafieniaTysiacaCiec = (pamiec, od) => n(pamiec?.tysiacCiec?.[od]);

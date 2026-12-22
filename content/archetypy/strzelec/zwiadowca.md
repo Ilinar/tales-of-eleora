@@ -31,10 +31,21 @@ skrypty:
   # Poziom 2 – Wspólny Cel: kto atakuje Oznaczony przez ciebie cel bez własnego Celowania, liczy 1 Celowanie.
   - skrypt: wspolneOznaczenie
     odPoziomu: 2
+# Efekty zdolności (odPoziomu: poziom zdolności).
+efekty:
+  # Poziom 1 – Zawsze w ruchu: 1 kość do ataku Dystansowego za każde 3 metry przebyte w tej turze.
+  - pula: atak
+    wartosc: 1
+    atak: dystans
+    zaKazde: metryTura
+    coIle: 3
+    odPoziomu: 1
 ---
 ## Poziom 1 – Zawsze w ruchu
 
 Za każde przebyte 3 metry otrzymujesz 1 kostkę do puli wszystkich następnych ataków Dystansowych w tej rundzie.
+
+*W Foundry: okno ataku dystansowego ma pozycję „Zawsze w ruchu” z metrami, które żeton przebył w tej turze, i dodaje 1 kość za każde pełne 3 metry. Foundry pamięta drogę żetonu tylko w bieżącej turze, więc ruch z wcześniejszych tur tej rundy dopisz w oknie sam.*
 
 ## Poziom 2 – Wspólny Cel
 

@@ -7,6 +7,13 @@ efekty:
   # Poziom 6 – Podzielność Uwagi: akcja Celowania kładzie znacznik na dwóch przeciwnikach.
   - celowanie: drugiCel
     odPoziomu: 6
+  # Poziom 4 – Świadoma Zasłona: po Zasłonie +1 Obrony za każdego przeciwnika z twoim znacznikiem Celowania.
+  - statystyka: obrona
+    wartosc: 1
+    zawsze: false
+    gdy: zaslona
+    zaKazde: przeciwnicyZCelowaniem
+    odPoziomu: 4
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 8 – Pojedynek: Parowanie +2 kości za każdy poziom twojego Celowania na atakującym.
@@ -28,6 +35,8 @@ Gdy twój atak na przeciwnika, na którym miałeś co najmniej 2 poziomy Celowan
 ## Poziom 4 – Świadoma Zasłona
 
 Twoja Zasłona zwiększy twoją Obronę o 1 za każdego przeciwnika, na którym masz znacznik Celowania.
+
+*W Foundry: gdy użyjesz Zasłony, Obrona na karcie rośnie o 1 za każdego przeciwnika, na którym masz znacznik Celowania (lista celów w zakładce Bitwa). Premia trwa do początku twojej następnej tury.*
 
 ## Poziom 5 – Wypad
 

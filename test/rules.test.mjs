@@ -1133,7 +1133,7 @@ test("trafienia: liczone od atakującego w turze (Rozpruwanie) i Tysiącem Cię�
   assert.equal(trafieniaTysiacaCiec(r.pamiec, "A"), 2);
   assert.equal(trafieniaTysiacaCiec(r.pamiec, "B"), 0);
   assert.equal(trafieniaTysiacaCiec(null, "A"), 0);
-  assert.deepEqual(zapiszTrafienie(null, { od: "A", tura: "x" }), { pamiec: null, wTurze: 0 });
+  assert.deepEqual(zapiszTrafienie(null, { od: "A", tura: "x" }), { pamiec: null, wTurze: 0, wRundzie: 0 });
 });
 
 test("Tysiąc Cięć: Intuicja do puli, obrażenia broni do zera, +1 za każde wcześniejsze trafienie", () => {
@@ -1266,7 +1266,9 @@ test("automatyczne warunki (pole „gdy”): Szał włącza premię, Unieruchomi
   assert.equal(maGdyCelu({ rodzaj: "bron", cel: "obrazenia" }), true);
   assert.equal(maGdyCelu({ rodzaj: "pula", cel: "obrona" }), false);
   assert.equal(maGdyCelu({ rodzaj: "statystyka", cel: "pancerz" }), false);
-  assert.deepEqual(Object.keys(WARUNKI_GDY), ["szal", "celPowalony", "celUnieruchomiony", "celKrwawi", "celZaskoczony", "celBestia", "celCelowanie"]);
+  assert.deepEqual(Object.keys(WARUNKI_GDY).slice(0, 8), ["szal", "celPowalony", "celUnieruchomiony", "celKrwawi", "celZaskoczony", "celBestia", "celCelowanie", "zaslona"]);
+  // Pozostałe warunki sprawdza pamięć walki (test/pamiec-zdarzen.test.mjs).
+  assert.ok(Object.values(WARUNKI_GDY).slice(8).every(w => w.pamiec));
 });
 
 import { celeZamachu, premiaDrugiegoCelu, limitCelowAtaku } from "../module/rules/atuty.mjs";

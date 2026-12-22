@@ -10,6 +10,9 @@ skrypty:
   # Poziom 6 – Bezpieczne Rozbicie: Rozbicie dodaje też Zasłonę do twojej Obrony.
   - skrypt: bezpieczneRozbicie
     odPoziomu: 6
+  # Poziom 10 – Rozbrajacz: Rozbicie liczy się jak Przygotowanie.
+  - skrypt: rozbrajacz
+    odPoziomu: 10
 # Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
 czasowy:
   # Poziom 4 – Rozbicie: kara do Obrony przeciwnika równa twojej Zasłonie, do początku twojej następnej tury.
@@ -21,11 +24,32 @@ czasowy:
       - pula: obrona
         wartosc: -1
         naPoziom: zaslona
+# Efekty zdolności (odPoziomu: poziom zdolności).
+efekty:
+  # Poziom 1 – Balans: po Zasłonie 2 kości do Ataku do końca rundy; Zasłona po Ataku: 2 kości do Obrony.
+  - pula: atak
+    wartosc: 2
+    zawsze: false
+    gdy: zaslonaWRundzie
+    odPoziomu: 1
+  - pula: obrona
+    wartosc: 2
+    zawsze: false
+    gdy: zaslonaPoAtaku
+    odPoziomu: 1
+  # Poziom 8 – Ogłuszenie: pierwszy Atak po Przygotowaniu daje przycisk „Nałóż: Oszołomienie”.
+  - stan: oszolomienie
+    wartosc: 1
+    zawsze: false
+    gdy: pierwszyAtakPoPrzygotowaniu
+    odPoziomu: 8
 ---
 ## Poziom 1 – Balans
 
 Jeśli w trakcie tury użyłeś akcji Zasłona, dodaj 2 kostki do puli ataków w tej rundzie.
 Jeśli użyłeś akcji Ataku, twoja następna Zasłona w tej turze doda 2 dodatkowe kostki do twojej puli Obrony.
+
+*W Foundry: po Zasłonie okno ataku do końca rundy ma zaznaczoną pozycję „Balans” (2 kości). Gdy w swojej turze użyjesz Zasłony po Ataku, okno obrony do początku twojej następnej tury ma zaznaczoną pozycję „Balans” (2 kości do Obrony). Każdą pozycję możesz odznaczyć.*
 
 ## Poziom 2 – Metoda
 
@@ -63,6 +87,8 @@ Zamiast Parowania możesz wykonać Zasłonę w ramach reakcji.
 
 Po użyciu Przygotowania pierwszy Atak wywołuje Oszołomienie u przeciwników do początku twojej następnej tury.
 
+*W Foundry: pierwszy Atak po Przygotowaniu w tej turze ma zaznaczoną pozycję „Ogłuszenie”. Po trafieniu karta ataku pokazuje przycisk „Nałóż: Oszołomienie”. Zdejmij stan na początku swojej następnej tury.*
+
 ## Poziom 9 – Czyste Cięcia
 
 Za każde dwa Przebicia w teście Ataku omijasz punkt Pancerza przeciwnika.
@@ -70,3 +96,5 @@ Za każde dwa Przebicia w teście Ataku omijasz punkt Pancerza przeciwnika.
 ## Poziom 10 – Rozbrajacz
 
 Zawsze gdy użyjesz Rozbicia, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
+
+*W Foundry: po Rozbiciu z listy akcji czat pisze, że jesteś traktowany tak, jakbyś wykonał Przygotowanie, a zdolności „po Przygotowaniu” działają same.*

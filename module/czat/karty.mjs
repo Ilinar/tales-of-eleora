@@ -9,7 +9,7 @@ import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany } from "../rules/obrazenia.mjs";
 import { cechyBroni } from "../rules/bron.mjs";
-import { preparatyCelu, obrazeniaKontry, atakiOkazyjne } from "../rules/skrypty.mjs";
+import { preparatyCelu, obrazeniaKontry, atakiOkazyjne, skutkiTrafien } from "../rules/skrypty.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { wydajHeroizm, wydajZasob } from "../rules/heroizm.mjs";
@@ -103,9 +103,14 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     const kolejna = { ...policzObrazenia({ ...wspolne, typ: typAtaku(karta), bazowe: b.obrazenia + (e.premiaBroni ?? 0) }), zrodlo: "skrzydla" };
     for (let k = 0; k < e.skrzydla; k++) obrazenia.push({ ...kolejna });
   }
+  // Krwawe Rany, W Punkt, Rozerwanie: skutek zależny od wcześniejszych trafień tego przeciwnika (pamięć walki obrońcy).
+  const skutki = skutkiTrafien(e, o, { palna: (b.rodzaje ?? []).includes("palna") });
+  for (const x of skutki.obrazenia) {
+    obrazenia.push({ ...policzObrazenia({ typ: typAtaku(karta), bazowe: x.bazowe, odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: x.zrodlo });
+  }
   const stany = polaczStany(
     stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu, { wszystkie: b.poziomStanu ?? 0, ...(e.poziomyStanow ?? {}) }),
-    stanyZAtutow(e.stanyAtutow, { zadane: glowne.wynik, typ: glowne.typDocelowy, przebicie: r.przebicie }));
+    stanyZAtutow(e.stanyAtutow, { zadane: glowne.wynik, typ: glowne.typDocelowy, przebicie: r.przebicie }), skutki.stany);
   return { ...r, obrazenia, stany, ...(celowanie ? { celowanie: true } : {}),
     ...(e.odrzucenie ? { odrzucenie: r.przebicie } : {}), ...(podwojne ? { podwojnePrzebicia: true } : {}), ...zOkazji };
 }
@@ -374,11 +379,11 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null }) {
     if (await aktor.zmienStan(stan, wynik.stany?.find(s => s.id === stan)?.poziom ?? 1) === false) {
       return zwolnij(message, cel, klucz);
     }
-  } else {
-    await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa, miejsce: karta.atak.miejsce });
   }
-  // Pamięć walki po trafieniu (pierwsze trafienie, Rozpruwanie, Tysiąc Cięć).
-  if (!stan && wynik.trafienie) await poTrafieniu(karta, c, aktor);
+  const przytomny = !aktor.maStan("nieprzytomnosc");
+  if (!stan) await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa, miejsce: karta.atak.miejsce });
+  // Pamięć walki po trafieniu (pierwsze trafienie, Rozpruwanie, Tysiąc Cięć, trafienia atakującego).
+  if (!stan && wynik.trafienie) await poTrafieniu(karta, c, aktor, { nokaut: przytomny && aktor.maStan("nieprzytomnosc") });
 }
 
 /**

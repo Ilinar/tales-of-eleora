@@ -19,11 +19,12 @@ efekty:
     umiejetnosc: zastraszanie
     opis: Gdy trafiasz Atakiem, na trafionego przeciwnika w zasięgu Okrzyku.
     odPoziomu: 1
-  # Poziom 7 – Wyzywająca Postawa: po Przygotowaniu Okrzyk z Wyzwania jest darmowy (pozycja kosztu w oknie Okrzyku).
+  # Poziom 7 – Wyzywająca Postawa: po Przygotowaniu w tej turze pierwszy Okrzyk z Wyzwania jest darmowy (zaznacza się sam).
   - ulga: zdolnosc
     nazwa: Wyzwanie
     koszt: darmowa
     zawsze: false
+    gdy: poPrzygotowaniu
     opis: Po użyciu Przygotowania.
     odPoziomu: 7
 ---
@@ -59,7 +60,7 @@ Możesz wykonać Obelgę na samego siebie – nie musisz pokonywać własnego Ha
 
 Po użyciu Przygotowania twoje okrzyki wynikające z Wyzwania są darmowe.
 
-*W Foundry: okno Okrzyku z przycisku „Wyzwanie” ma pozycję „Wyzywająca Postawa: Darmowa”. Zaznacz ją, jeśli wcześniej użyłeś Przygotowania; wtedy Okrzyk nie zużywa Reakcji.*
+*W Foundry: okno Okrzyku z przycisku „Wyzwanie” ma pozycję „Wyzywająca Postawa: Darmowa”. Po Przygotowaniu w tej turze jest już zaznaczona przy pierwszym takim Okrzyku i wtedy Okrzyk nie zużywa Reakcji. W innej sytuacji zaznacz ją sam.*
 
 ## Poziom 8 – Pogoń
 

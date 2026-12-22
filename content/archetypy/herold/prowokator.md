@@ -14,11 +14,12 @@ efekty:
     zawsze: false
     opis: Gdy przeciwnik pod wpływem twojego Okrzyku atakuje cię po raz pierwszy w turze.
     odPoziomu: 5
-  # Poziom 7 – Przygotowana Prowokacja: po Przygotowaniu Prowokacje są darmowe (pozycja kosztu w oknie Okrzyku).
+  # Poziom 7 – Przygotowana Prowokacja: po Przygotowaniu w tej turze pierwsza Prowokacja jest darmowa (zaznacza się sama).
   - ulga: zdolnosc
     nazwa: Prowokacja
     koszt: darmowa
     zawsze: false
+    gdy: poPrzygotowaniu
     opis: Po użyciu Przygotowania.
     odPoziomu: 7
   # Poziom 10 – Drwina: darmowy Okrzyk na przeciwnika, którego Atak na ciebie się nie powiódł.
@@ -58,7 +59,7 @@ Otrzymujesz premię 2 kostek do Ataku za każdy twój Okrzyk na atakowanym przec
 
 Po użyciu Przygotowania twoje Prowokacje są darmowe.
 
-*W Foundry: okno Okrzyku z przycisku „Prowokacja” ma pozycję „Przygotowana Prowokacja: Darmowa”. Zaznacz ją, jeśli wcześniej użyłeś Przygotowania; wtedy Okrzyk nie zużywa Reakcji.*
+*W Foundry: okno Okrzyku z przycisku „Prowokacja” ma pozycję „Przygotowana Prowokacja: Darmowa”. Po Przygotowaniu w tej turze jest już zaznaczona przy pierwszej Prowokacji i wtedy Okrzyk nie zużywa Reakcji. Przy kolejnych zaznacz ją sam.*
 
 ## Poziom 8 – Tu jestem
 

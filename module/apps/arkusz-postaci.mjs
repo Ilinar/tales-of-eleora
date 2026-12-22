@@ -25,6 +25,7 @@ import { KreatorPostaci } from "./kreator-postaci.mjs";
 import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy, wybierzPrzedmiot } from "../postac/rozwoj.mjs";
 import { uuidSwiata, dodajTowarzysza, usunTowarzysza, bezWlasnosci, kosztWiezi } from "../rules/towarzysze.mjs";
 import { ARCHETYP_TOWARZYSZY } from "../config.mjs";
+import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -664,6 +665,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const opis = await foundry.applications.ux.TextEditor.implementation.enrichHTML(p.opis ?? "", { relativeTo: item });
     const zdolnosc = this.document.items.find(i => i.type === "zdolnosc" && i.system.zrodlo === item.id && i.system.poziom === numer);
     await naCzat(`<h3>${tytul}</h3>${opis}`, { aktor: this.document, nakladanie: daneNakladania(this.document, zdolnosc) });
+    // Zdolność bez ramki (Miraż, Analiza) gracz „używa”, pokazując ją na czacie: pamięć walki zapisuje to użycie.
+    await this.document.zapiszZdarzenia?.([zdarzenieUzycia(p.nazwa)]);
   }
 
   /**

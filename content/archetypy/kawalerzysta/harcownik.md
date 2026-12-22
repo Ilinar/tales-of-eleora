@@ -2,6 +2,11 @@
 typ: typ
 nazwa: Harcownik
 archetyp: Kawalerzysta
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 9 – Rozerwanie: drugie trafienie przeciwnika z broni palnej w turze zadaje 2 obrażenia więcej.
+  - skrypt: rozerwanie
+    odPoziomu: 9
 ---
 ## Poziom 1 – Nabij i jedź!
 
@@ -41,6 +46,8 @@ Po użyciu akcji Przygotowanie twoje następne Ładowanie pozwoli ci przeładowa
 ## Poziom 9 – Rozerwanie
 
 Gdy dwa twoje ataki z broni palnej trafią przeciwnika w jednej turze, przeciwnik otrzymuje dodatkowe 2 punkty obrażeń.
+
+*W Foundry: gdy drugi raz w turze trafisz tego samego przeciwnika z broni palnej, karta ataku dolicza osobne obrażenia „Rozerwanie” (2); Pancerz ich nie zmniejsza. Trafienie liczy się po kliknięciu „Zadaj obrażenia” na karcie ataku.*
 
 ## Poziom 10 – Ognista Jazda
 

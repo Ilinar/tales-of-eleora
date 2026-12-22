@@ -109,6 +109,16 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Pojedynek** działa tylko przy obronie przyciskiem z karty ataku, bo tylko wtedy okno obrony zna atakującego.
 - **Analiza Bitewna** (Medyk Bojowy) jest w oknie Obrony zaznaczona domyślnie. Inna możliwość: odznaczona. Zmiana:
   `zawsze` w `content/archetypy/alchemik/medyk-bojowy.md`.
+- **Liczniki z pamięci zdarzeń** liczą działania wykonane wcześniej, bez bieżącego (bieżący Atak zapisuje się po
+  rzucie). Inna możliwość: dodawać 1 za bieżący. Zmiana: miejsce `zapiszDzialanie` w `module/walka/atak.mjs`.
+- **Zdolności „do twojej następnej tury”** (Zasłona ciałem, Balans, Taniec Stalomiota) liczą ostatnią własną turę
+  postaci (`wlasnaTura`), bo zwykła tura kończy się, zanim przeciwnicy zaatakują. Taniec Stalomiota daje 1 Obrony za
+  każdą akcję Ruchu z listy akcji; żeton przesunięty bez akcji liczy się jako jeden ruch.
+- **Trafienia w pamięci** liczą się po kliknięciu „Zadaj obrażenia” na karcie ataku. **W Punkt i Rozerwanie**
+  dodają obrażenia osobną pozycją, której Pancerz nie zmniejsza. Zmiana: `skutkiTrafien` w
+  `module/rules/skrypty.mjs` i `wynikCelu` w `module/czat/karty.mjs`.
+- **Metry przebyte w turze** system bierze z drogi żetonu, którą Foundry czyści na początku każdej tury, więc
+  metrów w rundzie nie zna (Zawsze w ruchu liczy tylko bieżącą turę).
 - **Drogi Mazari w oknie typu** można tylko czytać. Zdolność drogi poprawia się na karcie postaci, a zmiana wraca
   do typu. Inna możliwość: edycja poziomów dróg w oknie typu. Zmiana: `templates/item/przedmiot.hbs`.
 

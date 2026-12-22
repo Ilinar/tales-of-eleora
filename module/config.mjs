@@ -534,8 +534,53 @@ export const WARUNKI_GDY = {
   // Cel ataku jest bestią (aktor typu „bestia”, Polowanie).
   celBestia: { etykieta: "EL.Atut.gdy.celBestia", cel: true },
   // Atakujący ma na pierwszym celu znacznik Celowania (Kruczy Spryt, Sokoli Wzrok).
-  celCelowanie: { etykieta: "EL.Atut.gdy.celCelowanie", cel: true }
+  celCelowanie: { etykieta: "EL.Atut.gdy.celCelowanie", cel: true },
+  // Postać użyła Zasłony (do początku swojej następnej tury): Zasłona ciałem, Świadoma Zasłona.
+  zaslona: { etykieta: "EL.Atut.gdy.zaslona", zaslona: true },
+  // Pamięć zdarzeń w walce (rules/pamiec.mjs → warunekPamieci): `po` zaszło w tej turze albo rundzie (`okres`), a od tej
+  // chwili nie zaszło nic z `przed` („następny Okrzyk”, „pierwszy Atak po Przygotowaniu”); `wczesniej`: przed `po` zaszło też
+  // to zdarzenie; `ile`: tyle razy zaszło już `po` (Czwarta Nuta: 3 Okrzyki, więc ten jest czwarty). Przy „ulga” `przed`
+  // obejmuje też samo tańsze działanie: po Przygotowaniu tylko pierwsza Pieśń jest darmowa.
+  poPrzygotowaniu: { etykieta: "EL.Atut.gdy.poPrzygotowaniu", pamiec: { po: "przygotowanie", okres: "tura" } },
+  przygotowanieWRundzie: { etykieta: "EL.Atut.gdy.przygotowanieWRundzie", pamiec: { po: "przygotowanie", okres: "runda" } },
+  pierwszyAtakPoPrzygotowaniu: { etykieta: "EL.Atut.gdy.pierwszyAtakPoPrzygotowaniu", pamiec: { po: "przygotowanie", okres: "tura", przed: ["atak"] } },
+  pierwszyOkrzykPoPrzygotowaniu: { etykieta: "EL.Atut.gdy.pierwszyOkrzykPoPrzygotowaniu", pamiec: { po: "przygotowanie", okres: "tura", przed: ["okrzyk"] } },
+  pierwszyOkrzykPoAtaku: { etykieta: "EL.Atut.gdy.pierwszyOkrzykPoAtaku", pamiec: { po: "atak", okres: "tura", przed: ["okrzyk"] } },
+  zaslonaWRundzie: { etykieta: "EL.Atut.gdy.zaslonaWRundzie", pamiec: { po: "zaslona", okres: "runda" } },
+  // `wlasnaTura`: twoja ostatnia tura; trwa w cudzych turach, w których się bronisz (Zasłona działa do twojej następnej tury).
+  zaslonaPoAtaku: { etykieta: "EL.Atut.gdy.zaslonaPoAtaku", pamiec: { po: "zaslona", okres: "wlasnaTura", wczesniej: "atak" } },
+  brudneSztuczkiWRundzie: { etykieta: "EL.Atut.gdy.brudneSztuczkiWRundzie", pamiec: { po: "uzycie:brudne sztuczki", okres: "runda" } },
+  pierwszyAtakPoAnalizie: { etykieta: "EL.Atut.gdy.pierwszyAtakPoAnalizie", pamiec: { po: "uzycie:analiza", okres: "tura", przed: ["atak"] } },
+  czwartyOkrzyk: { etykieta: "EL.Atut.gdy.czwartyOkrzyk", pamiec: { po: "okrzyk", okres: "tura", ile: 3 } }
 };
+
+/**
+ * Liczby z pamięci walki i ze stanu postaci dla pola `zaKazde` (rules/pamiec.mjs → liczbaZPamieci): okno rzutu i karta
+ * wpisują je same, a gracz może je poprawić w oknie. Inny tekst w `zaKazde` to opis liczby, którą wpisuje gracz.
+ * - `zdarzenia` i `okres`: ile razy zaszło któreś z tych zdarzeń w tej turze, rundzie, twojej ostatniej turze albo walce;
+ * - `rozne`: ile różnych zdarzeń z tym początkiem (różni trafieni przeciwnicy, różne Okrzyki);
+ * - `postac`: liczba ze stanu postaci (metry przebyte w tej turze, stracone Zdrowie, przeciwnicy z Celowaniem).
+ */
+export const LICZNIKI_ZDARZEN = {
+  atakTura: { etykieta: "EL.Atut.liczniki.atakTura", zdarzenia: ["atak"], okres: "tura" },
+  atakRunda: { etykieta: "EL.Atut.liczniki.atakRunda", zdarzenia: ["atak"], okres: "runda" },
+  atakWlasnaTura: { etykieta: "EL.Atut.liczniki.atakWlasnaTura", zdarzenia: ["atak"], okres: "wlasnaTura" },
+  unikRunda: { etykieta: "EL.Atut.liczniki.unikRunda", zdarzenia: ["unik"], okres: "runda" },
+  zaslonaParowanieRunda: { etykieta: "EL.Atut.liczniki.zaslonaParowanieRunda", zdarzenia: ["zaslona", "parowanie"], okres: "runda" },
+  przeladowanieRunda: { etykieta: "EL.Atut.liczniki.przeladowanieRunda", zdarzenia: ["przeladowanie"], okres: "runda" },
+  ruchTura: { etykieta: "EL.Atut.liczniki.ruchTura", zdarzenia: ["uzycie:ruch"], okres: "tura", ruch: true },
+  ruchWlasnaTura: { etykieta: "EL.Atut.liczniki.ruchWlasnaTura", zdarzenia: ["uzycie:ruch"], okres: "wlasnaTura", ruch: true },
+  trafieniPrzeciwnicyTura: { etykieta: "EL.Atut.liczniki.trafieniPrzeciwnicyTura", rozne: "trafienie@", okres: "tura" },
+  trafienieDystansWalka: { etykieta: "EL.Atut.liczniki.trafienieDystansWalka", zdarzenia: ["trafienie:dystans"], okres: "walka" },
+  sojusznicyOkrzykuTura: { etykieta: "EL.Atut.liczniki.sojusznicyOkrzykuTura", zdarzenia: ["sojusznikOkrzyku"], okres: "tura" },
+  inneOkrzykiTura: { etykieta: "EL.Atut.liczniki.inneOkrzykiTura", rozne: "okrzyk:", okres: "tura" },
+  metryTura: { etykieta: "EL.Atut.liczniki.metryTura", postac: "metry" },
+  straconeZdrowie: { etykieta: "EL.Atut.liczniki.straconeZdrowie", postac: "straconeZdrowie" },
+  przeciwnicyZCelowaniem: { etykieta: "EL.Atut.liczniki.przeciwnicyZCelowaniem", postac: "celowanie" }
+};
+
+/** Okresy pamięci zdarzeń: tura, runda, ostatnia własna tura postaci (trwa w cudzych turach) i cała walka. */
+export const OKRESY_PAMIECI = ["tura", "runda", "wlasnaTura", "walka"];
 
 /** Czy efekt może mieć warunek celu ataku (`gdy: celPowalony`…): tylko efekty, z których korzysta okno ataku. */
 export const maGdyCelu = e => ["pula", "bron", "stan", "obrazenia", "celowanie"].includes(e.rodzaj)
@@ -544,7 +589,10 @@ export const maGdyCelu = e => ["pula", "bron", "stan", "obrazenia", "celowanie"]
 /** Czy efekt może mieć `naPoziom` (wartość razy atrybut albo poziom umiejętności). */
 export const maNaPoziom = e => ["statystyka", "pula", "zamiastZbroi"].includes(e.rodzaj) || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel));
 
-export const maZaKazde = e => e.rodzaj === "pula" || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel));
+export const maZaKazde = e => ["pula", "statystyka"].includes(e.rodzaj) || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel));
+
+/** Stała premia (`statystyka`) rośnie tylko z liczbą z pamięci (LICZNIKI_ZDARZEN): karta nie ma pola do wpisania liczby. */
+export const zaKazdeTylkoZPamieci = e => e.rodzaj === "statystyka";
 
 /** Co atut robi z sakiewką i kwotą na zakupy na początku gry (rules/poczatek.mjs); pusty tryb = bez zmian. */
 export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
@@ -644,7 +692,27 @@ export const SKRYPTY_ATUTOW = {
   niewyczuwalnaObecnosc: { etykieta: "EL.Atut.skrypty.niewyczuwalnaObecnosc" },
   wystawienie: { etykieta: "EL.Atut.skrypty.wystawienie" },
   kontratak: { etykieta: "EL.Atut.skrypty.kontratak" },
-  treningTowarzysza: { etykieta: "EL.Atut.skrypty.treningTowarzysza" }
+  treningTowarzysza: { etykieta: "EL.Atut.skrypty.treningTowarzysza" },
+  // „Jesteś traktowany tak, jakbyś wykonał Przygotowanie” (rules/pamiec.mjs → przygotowaniaZeSkryptow): pamięć dostaje
+  // Przygotowanie bez zmiany Akcji i Reakcji, gdy zaszło `zdarzenie` (`nr`: tylko to które w `okres`; `jesli`: tylko gdy
+  // w tej turze zaszło też to zdarzenie).
+  potrzask: { etykieta: "EL.Atut.skrypty.potrzask", przygotowanie: { zdarzenie: "zaslona", okres: "tura", nr: 1 } },
+  rozbrajacz: { etykieta: "EL.Atut.skrypty.rozbrajacz", przygotowanie: { zdarzenie: "uzycie:rozbicie" } },
+  chwilaWytchnienia: { etykieta: "EL.Atut.skrypty.chwilaWytchnienia", przygotowanie: { zdarzenie: "uzycie:miraż", okres: "tura", nr: 1 } },
+  cienistePrzygotowanie: { etykieta: "EL.Atut.skrypty.cienistePrzygotowanie", przygotowanie: { zdarzenie: "nokaut" } },
+  rytm: { etykieta: "EL.Atut.skrypty.rytm", przygotowanie: { zdarzenie: "atakOkazyjny", jesli: "unik" } },
+  blyskawiczneCiosy: { etykieta: "EL.Atut.skrypty.blyskawiczneCiosy", przygotowanie: { zdarzenie: "atak", okres: "runda", nr: 2 } },
+  przygotowanieDoStrzalu: { etykieta: "EL.Atut.skrypty.przygotowanieDoStrzalu", przygotowanie: { zdarzenie: "przeladowanie", okres: "tura", nr: 2 } },
+  chwilaNamyslu: { etykieta: "EL.Atut.skrypty.chwilaNamyslu", przygotowanie: { zdarzenie: "uzycie:sterowanie" } },
+  // Gotowość! (Psubrat): po akcji Kleszcze ty i towarzysz trafiliście tego samego przeciwnika (walka/pamiec.mjs).
+  gotowosc: { etykieta: "EL.Atut.skrypty.gotowosc", przygotowanie: { zdarzenie: "kleszczeTrafione", okres: "tura", nr: 1, jesli: "uzycie:kleszcze" } },
+  // Trafienia zapisane w pamięci trafionego (walka/pamiec.mjs, migawka obrony): skutek na karcie ataku albo w czacie.
+  krwaweRany: { etykieta: "EL.Atut.skrypty.krwaweRany" },
+  wPunkt: { etykieta: "EL.Atut.skrypty.wPunkt" },
+  rozerwanie: { etykieta: "EL.Atut.skrypty.rozerwanie" },
+  zDwochNog: { etykieta: "EL.Atut.skrypty.zDwochNog" },
+  kleszcze: { etykieta: "EL.Atut.skrypty.kleszcze" },
+  przyneta: { etykieta: "EL.Atut.skrypty.przyneta", pamiec: true }
 };
 
 /**
