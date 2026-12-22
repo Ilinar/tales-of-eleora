@@ -35,6 +35,14 @@ efekty:
   - komenda: opis
     nazwa: Furia Stada
     odPoziomu: 10
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 4 – Taktyka Obronna: Broń się działa też na towarzyszy sąsiadujących z wybranym.
+  - skrypt: taktykaObronna
+    odPoziomu: 4
+  # Poziom 8 – Kontratak: atak na członka Stada daje innym przycisk Ataku Okazyjnego na atakującego.
+  - skrypt: kontratak
+    odPoziomu: 8
 ---
 *W Foundry: Zwierzęcych Towarzyszy weź z kompendium Bestiariusz i przeciągnij każdego na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci. Ramka pokazuje ich wszystkich.*
 
@@ -61,7 +69,7 @@ W ramach Komendy możesz wykonać jedną z Akcji Dodatkowych wybranego przez sie
 
 Gdy używasz akcji Broń się na jednym z członków Stada, wszyscy sąsiadujący z nim członkowie stada otrzymują ten sam bonus do Obrony.
 
-*W Foundry: Komenda „Broń się” nakłada premię na jednego towarzysza. Pozostałym sąsiadującym członkom Stada dodaj ją ręcznie (np. wydaj im też „Broń się” i oddaj Akcję na karcie).*
+*W Foundry: Komenda „Broń się” nakłada premię na wybranego towarzysza i na każdego twojego towarzysza, którego żeton stoi na polu sąsiednim z jego żetonem na bieżącej scenie. Gdy członek Stada odejdzie, efekt zostaje do początku twojej następnej tury; usuń go z karty sam.*
 
 ## Poziom 5 – Nawałnica
 
@@ -85,7 +93,7 @@ Gdy twoi Zwierzęcy Towarzysze flankują przeciwnika (znajdują się na Pełnej 
 
 Po użyciu Przygotowania członkowie Stada przygotowują się do Kontrataku. Zawsze gdy przeciwnik zaatakuje jednego z członków Stada, wszyscy inni mogą wykonać Atak Okazyjny przeciw niemu.
 
-*W Foundry: system tego nie liczy. Atak Okazyjny wykonaj z karty każdego towarzysza, a swój zwykłym przyciskiem broni.*
+*W Foundry: gdy przeciwnik zaatakuje ciebie albo twojego Zwierzęcego Towarzysza, karta ataku po obronie ma przycisk „Atak Okazyjny” z imieniem atakującego. Przycisk widzą wszyscy gracze: kliknij go, mając zaznaczony swój żeton (albo bez zaznaczenia, wtedy działa twoja postać), a otworzy się okno Ataku Okazyjnego na tego przeciwnika, które zużywa Reakcję. Tego, czy wcześniej użyłeś Przygotowania, system nie sprawdza.*
 
 ## Poziom 9 – Trening Stada
 

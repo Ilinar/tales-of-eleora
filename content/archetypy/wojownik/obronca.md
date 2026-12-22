@@ -2,8 +2,18 @@
 typ: typ
 nazwa: Obrońca
 archetyp: Wojownik
-# Efekty nakładane przyciskiem „Nałóż” z karty ataku na trafionych (czasowy, odPoziomu: poziom zdolności).
+# Efekty nakładane przyciskiem „Nałóż” (czasowy, odPoziomu: poziom zdolności).
 czasowy:
+  # Poziom 1 – Obrona: sojusznik dostaje tyle kości do Obrony, ile wynosi twoje Parowanie, do końca bieżącej tury
+  # (reakcja w cudzej turze).
+  - odPoziomu: 1
+    nazwa: Obrona
+    tury: 1
+    koniec: turaBiezaca
+    efekty:
+      - pula: obrona
+        wartosc: 1
+        naPoziom: parowanie
   # Poziom 2 – Zatrzymanie: Unieruchomienie do początku twojej następnej tury.
   - odPoziomu: 2
     nazwa: Zatrzymanie
@@ -11,6 +21,15 @@ czasowy:
     koniec: nastepnaTuraUzywajacego
     stany:
       - stan: unieruchomienie
+  # Poziom 8 – Bezpieczeństwo: po Zasłonie sojusznicy dostają połowę jej premii (w górę) do końca twojej tury.
+  - odPoziomu: 8
+    nazwa: Bezpieczeństwo
+    tury: 1
+    koniec: turaUzywajacego
+    efekty:
+      - pula: obrona
+        wartosc: 1
+        naPoziom: zaslonaPolowa
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 2 – Zatrzymanie: bez obrażeń broni, obrażenia z samych Przebić.
@@ -22,11 +41,19 @@ skrypty:
   # Poziom 9 – Potężne Walnięcie: +1 do Walnięcia Tarczą za każde 2 Przebicia w teście Parowania.
   - skrypt: potezneWalniecie
     odPoziomu: 9
+  # Poziom 8 – Bezpieczeństwo: po Zasłonie przycisk „Nałóż” z efektem tego poziomu.
+  - skrypt: poZaslonie
+    odPoziomu: 8
+  # Poziom 10 – Mistrzowska Obrona: efekt Obrony trwa do początku twojej następnej tury.
+  - skrypt: mistrzowskaObrona
+    odPoziomu: 10
 ---
 ## Poziom 1 – Obrona
 
 > **Obrona** (reakcja Parowania)
 > Jeśli sojusznik znajdujący się na polu sąsiadującym z tobą zostaje zaatakowany, możesz w ramach reakcji wykonać Parowanie, aby dodać wynikający z niego bonus do Obrony sojusznika. Tej reakcji możesz użyć tylko wtedy, gdy broniona postać nie wykonała reakcji obronnej.
+
+*W Foundry: zaznacz bronionego sojusznika i kliknij „Obrona” na liście reakcji. Zużywa to Reakcję, a karta w czacie ma przycisk „Nałóż”: sojusznik dostaje w oknie obrony tyle kości, ile wynosi twoje Parowanie. Premia znika z końcem bieżącej tury. Tego, czy sojusznik stoi obok ciebie i czy nie wykonał już reakcji obronnej, system nie sprawdza.*
 
 ## Poziom 2 – Zatrzymanie
 
@@ -61,6 +88,8 @@ Twój bonus z Parowania rośnie o 1 za każdą akcję Zasłony i reakcję Parowa
 
 Po użyciu akcji Zasłony, do końca tury, sąsiadujący z tobą sojusznicy (dopóki zajmują sąsiadujące pole) otrzymują połowę (zaokrąglając w górę) wynikającego z niej bonusu.
 
+*W Foundry: zaznacz sąsiadujących sojuszników i użyj Zasłony. Wiadomość o Zasłonie ma przycisk „Nałóż”: każdy z nich dostaje w oknie obrony połowę twojej Zasłony (w górę) w kościach, do końca twojej tury. Gdy sojusznik odejdzie z sąsiedniego pola, usuń mu efekt z karty; system tego nie pilnuje.*
+
 ## Poziom 9 – Potężne Walnięcie
 
 Za każde dwa przebicia w teście Parowania możesz zadać dodatkowy punkt obrażeń za pomocą Walnięcia Tarczą.
@@ -70,3 +99,5 @@ Za każde dwa przebicia w teście Parowania możesz zadać dodatkowy punkt obra�
 ## Poziom 10 – Mistrzowska Obrona
 
 Gdy użyjesz reakcji Obrona, wynikający z niej bonus utrzymuje się na towarzyszu do początku twojej następnej tury.
+
+*W Foundry: efekt z przycisku „Nałóż” po Obronie trwa do początku twojej następnej tury, a nie do końca bieżącej.*

@@ -7,6 +7,11 @@ efekty:
   # Poziom 6 – Podzielność Uwagi: akcja Celowania kładzie znacznik na dwóch przeciwnikach.
   - celowanie: drugiCel
     odPoziomu: 6
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 8 – Pojedynek: Parowanie +2 kości za każdy poziom twojego Celowania na atakującym.
+  - skrypt: pojedynek
+    odPoziomu: 8
 ---
 ## Poziom 1 – Perfekcyjna Celność
 
@@ -41,6 +46,8 @@ Zawsze po trafieniu przeciwnika z co najmniej 3 poziomami Celowania jesteś trak
 ## Poziom 8 – Pojedynek
 
 Twój Bonus z Parowania rośnie o 2 za każdy poziom Celowania na atakującym cię przeciwniku.
+
+*W Foundry: gdy parujesz atak przyciskiem z karty ataku, a masz Celowanie na atakującym, okno Parowania ma pozycję „Pojedynek” z 2 kośćmi za każdy poziom tego Celowania.*
 
 ## Poziom 9 – Zakończenie
 

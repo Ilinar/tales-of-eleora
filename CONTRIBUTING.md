@@ -192,7 +192,13 @@ czasowy:
 - `turaCelu`: na koniec tury postaci, która ma efekt (np. stany, „cel do końca swojej tury”);
 - `nastepnaTuraUzywajacego`: na początku następnej tury tego, kto użył („do końca rundy”, „do początku twojej
   następnej tury”); okrzyki mają to bez wpisywania;
-- `turaUzywajacego`: na koniec tury tego, kto użył („do końca twojej tury”).
+- `turaUzywajacego`: na koniec tury tego, kto użył („do końca twojej tury”);
+- `turaBiezaca`: na koniec tury, która trwa w chwili użycia („do końca obecnej tury”, np. reakcja w cudzej turze);
+  czas liczy postać, która ma wtedy turę.
+
+W efekcie nakładanym `naPoziom` przy `statystyka` i `pula` może wskazać też wartość z karty tego, kto użył:
+`parowanie` (Parowanie), `zaslona` (Zasłona) albo `zaslonaPolowa` (połowa Zasłony, w górę). Przykład Obrony
+Obrońcy („dodaj swoje Parowanie do Obrony towarzysza”): `pula: obrona`, `wartosc: 1`, `naPoziom: parowanie`.
 
 `rosnie: true` przy efekcie z liczbą albo przy stanie znaczy „za każde…”. W okrzyku liczy się tyle razy, ile Zaliczeń,
 w zaklęciu tyle, ile Wzmocnień, w ataku tyle, ile przebić na danym celu. Atut, zdolność i receptura bez rzutu liczą się
@@ -424,6 +430,22 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `odrzucenie` | okno ataku ma pozycję do zaznaczenia: Przebicia nie zwiększają obrażeń, a karta ataku podaje, o ile metrów przesuwa się przeciwnik (1 za każde Przebicie) | `archetypy/strzelec/strzelec-wyborowy.md` |
 | `jednoKlucie` | atak z ramki tej zdolności: obrażenia broni 0; gdy przebicie Pancerza ataku jest co najmniej równe Pancerzowi celu, Przebicia liczą się podwójnie | `archetypy/alchemik/mazari.md` |
 | `skrzydla` | przy ataku bronią miotaną okno ataku ma pozycję z liczbą dodatkowych broni: 2 kości kary za każdą, a po trafieniu karta dolicza za każdą osobną pozycję z podstawowymi obrażeniami broni | `archetypy/alchemik/mazari.md` |
+| `poZaslonie` | po użyciu Zasłony czat pokazuje przycisk „Nałóż” z efektem nakładanym tej zdolności (`czasowy`) | `archetypy/wojownik/obronca.md` |
+| `mistrzowskaObrona` | efekt nakładany zdolności „Obrona” trwa do początku następnej tury tego, kto jej użył | `archetypy/wojownik/obronca.md` |
+| `bezpieczneRozbicie` | użycie zdolności „Rozbicie” zużywa też Zasłonę i dodaje ją do Obrony postaci do początku jej następnej tury | `archetypy/wojownik/zbrojny.md` |
+| `wspolneOznaczenie` | kto atakuje cel Oznaczony przez tę postać, ma w oknie ataku pozycję z 1 Celowaniem (gdy nie ma własnego Celowania na tym celu) | `archetypy/strzelec/zwiadowca.md` |
+| `celowanieTowarzysza` | towarzysz postaci ma w oknie ataku pozycję z Celowaniem właściciela na tym celu (atak go nie zużywa) | `archetypy/wladca-bestii/sokolnik.md` |
+| `taktykaObronna` | Komenda „Broń się” obejmuje też towarzyszy postaci, których żetony stoją obok wybranego | `archetypy/wladca-bestii/mistrz-stada.md` |
+| `bezpiecznySplot` | Komenda „Broń się” dodaje przycisk „Nałóż”: wskazane postacie dostają do Obrony Intuicję towarzysza do początku następnej tury właściciela | `bezpieczny-splot.md` |
+| `pomocnePrzeczucie` | po Przeczuciu towarzysza czat pokazuje przycisk „Nałóż” z efektem nakładanym atutu (`czasowy`) | `pomocne-przeczucie.md` |
+| `pojedynek` | w oknie Parowania przeciw atakowi z karty pozycja: 2 kości za każdy poziom Celowania postaci na atakującym | `archetypy/wojownik/fechmistrz.md` |
+| `niewyczuwalnaObecnosc` | w oknie Obrony przeciw atakowi tej postaci pozycja: obrońca traci Intuicję; zaznaczona, gdy obrońca jest Zaskoczony | `archetypy/lotr/zabojca.md` |
+| `wystawienie` | gdy Atak Okazyjny postaci trafi, karta ataku ma przycisk „Atak Okazyjny” na ten cel dla innych postaci | `archetypy/lotr/rzezimieszek.md` |
+| `kontratak` | gdy ktoś zaatakuje postać albo jej towarzysza, karta ataku ma przycisk „Atak Okazyjny” na atakującego | `archetypy/wladca-bestii/mistrz-stada.md` |
+| `treningTowarzysza` | gdy Atak Okazyjny na towarzysza postaci chybi, karta ataku ma przycisk „Atak Okazyjny” na atakującego | `archetypy/wladca-bestii/treser.md` |
+
+Przycisk „Atak Okazyjny” widzi każdy gracz. Atakuje postać z jego zaznaczonego żetonu, a bez zaznaczenia jego postać
+z ustawień gracza.
 
 **Efekty** sprawiają, że Foundry liczy atut samo. To lista: każda pozycja zaczyna się od `- `, potem rodzaj efektu
 i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.

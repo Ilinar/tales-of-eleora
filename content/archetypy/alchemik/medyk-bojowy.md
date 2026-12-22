@@ -10,6 +10,29 @@ efekty:
     koszt: darmowa
     okres: tura
     odPoziomu: 10
+  # Poziom 7 – Analiza Bitewna: Intelekt jako kości do Obrony (pozycja okna obrony, odznacz po przekazaniu premii).
+  - pula: obrona
+    wartosc: 1
+    naPoziom: intelekt
+    odPoziomu: 7
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 4 – Wsparcie: część premii z Analizy dla sojusznika (liczba kości w polu „Ile razy”), do usunięcia ręcznie.
+  - odPoziomu: 4
+    nazwa: "Wsparcie: premia z Analizy"
+    tury: 0
+    efekty:
+      - pula: obrona
+        wartosc: 1
+        rosnie: true
+  # Poziom 7 – Analiza Bitewna: cała premia (Intelekt) dla sojusznika, do usunięcia ręcznie.
+  - odPoziomu: 7
+    nazwa: Analiza Bitewna
+    tury: 0
+    efekty:
+      - pula: obrona
+        wartosc: 1
+        naPoziom: intelekt
 ---
 ## Poziom 1 – Pomocna dłoń
 
@@ -31,6 +54,8 @@ Możesz dobyć dowolnego produktu alchemicznego w ramach akcji Ruchu.
 
 Gdy używasz Interakcji, by komuś pomóc, możesz podzielić bonus z Analizy.
 
+*W Foundry: zaznacz sojusznika i kliknij przy Wsparciu w zakładce Archetyp ikonę „Pokaż na czacie”. W polu „Ile razy” wpisz, ile kości premii mu dajesz, i kliknij „Nałóż”: dostaje je w oknie obrony. Efekt nie mija sam; usuń go z karty, gdy premia przestaje działać. Analizy system nie liczy, więc swoją część premii wpisz sam w oknie obrony. Interakcję oddaj na karcie.*
+
 ## Poziom 5 – Szpital Polowy
 
 > **Szpital Polowy** (akcja Interakcji)
@@ -44,6 +69,8 @@ Gdy używasz Interakcji, by komuś pomóc, możesz podzielić bonus z Analizy.
 ## Poziom 7 – Analiza Bitewna
 
 Od tej pory bonus z Analizy traktuj jako pasywną premię do Obrony – ten bonus może zostać dodany tylko raz jednej postaci. Możesz przekazać go za pomocą Wsparcia.
+
+*W Foundry: twoje okno obrony ma zaznaczoną pozycję „Analiza Bitewna” z kośćmi równymi Intelektowi. Aby przekazać premię, zaznacz sojusznika, kliknij przy Analizie Bitewnej ikonę „Pokaż na czacie” i „Nałóż”. Wtedy odznaczaj tę pozycję u siebie, a gdy premia wraca do ciebie, usuń efekt z karty sojusznika. Tego, że premia działa tylko u jednej postaci, system nie pilnuje.*
 
 ## Poziom 8 – Ocucenie
 

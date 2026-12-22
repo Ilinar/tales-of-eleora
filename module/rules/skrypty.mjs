@@ -2,7 +2,7 @@
  * Skrypty atutów (pole `skrypt`, config.SKRYPTY_ATUTOW): działania jednorazowe albo zbyt rozbudowane na efekty.
  * Tu tylko obliczenia, bez globali Foundry; wywołania są w walka/atak.mjs.
  */
-import { PREPARATY_ATUTOW } from "../config.mjs";
+import { PREPARATY_ATUTOW, SKRYPTY_ATUTOW } from "../config.mjs";
 
 /**
  * Skrypty z aktywnych atutów postaci.
@@ -197,3 +197,115 @@ export function preparatyObroncy(preparaty = [], { trafienie = false, tylkoZalez
 
 /** Czy któryś preparat chroni przed obrażeniami z Podpalenia (Salamandra). */
 export const bezObrazenPodpalenia = (preparaty = []) => preparaty.some(p => PREPARATY_ATUTOW[p.skrypt]?.bezPodpalenia);
+
+/* ---------- Premie dla sojuszników i kary dla przeciwnika (etap 2.3–2.5) ---------- */
+
+/**
+ * Nowy koniec efektu nakładanego zdolności o nazwie `nazwa` ze skryptu postaci (pole `koniec` w SKRYPTY_ATUTOW),
+ * np. Mistrzowska Obrona: efekt „Obrony” trwa do początku następnej tury używającego. null: bez zmiany.
+ * @param {object[]} skrypty  skrypty postaci (skryptyAtutow)
+ */
+export function koniecZeSkryptow(skrypty = [], nazwa = "") {
+  const s = skrypty.find(x => SKRYPTY_ATUTOW[x.skrypt]?.koniec && SKRYPTY_ATUTOW[x.skrypt].zdolnosc === nazwa);
+  return s ? SKRYPTY_ATUTOW[s.skrypt].koniec : null;
+}
+
+/** Bezpieczne Rozbicie: wpis skryptu, gdy zdolność o tej nazwie dodaje też Zasłonę do Obrony; inaczej null. */
+export const zaslonaPrzyZdolnosci = (skrypty = [], nazwa = "") =>
+  skrypty.find(s => s.skrypt === "bezpieczneRozbicie" && SKRYPTY_ATUTOW.bezpieczneRozbicie.zdolnosc === nazwa) ?? null;
+
+/** Zdolności z efektem nakładanym po Zasłonie (Bezpieczeństwo, Osłanianie): wpisy skryptów z `id` zdolności. */
+export const poZaslonie = (skrypty = []) => skrypty.filter(s => s.skrypt === "poZaslonie");
+
+/** Wpis skryptu o tej nazwie (pierwszy) albo null. */
+const znajdz = (skrypty, skrypt) => (skrypty ?? []).find(s => s.skrypt === skrypt) ?? null;
+
+/**
+ * Celowanie od innych postaci na pierwszym celu ataku:
+ * - Wspólny Cel Zwiadowcy (`wspolneOznaczenie`): ktoś inny Oznaczył ten cel, a atakujący nie ma na nim Celowania,
+ *   więc liczy się 1 Celowanie (jedna pozycja, choćby Oznaczyło go kilku);
+ * - Wspólny Cel Sokolnika (`celowanieTowarzysza`, u właściciela towarzysza): Celowanie właściciela na celu, którego atak
+ *   towarzysza nie zużywa.
+ * @param {{nazwa: string, skrypty: object[], wpis: {poziom?: number, oznaczenie?: boolean}|null, wlasciciel?: boolean}[]} inni
+ *   postacie z wpisem Celowania na tym celu; `wlasciciel`: to właściciel atakującego towarzysza
+ * @param {{wlasne?: number, limit?: number}} o  `wlasne`: Celowanie atakującego na celu, `limit`: jego limit Celowania
+ * @returns {{zrodlo: string, kto: string, poziom: number}[]}
+ */
+export function celowanieOdInnych(inni = [], { wlasne = 0, limit = 3 } = {}) {
+  const wynik = [];
+  const wolne = Math.max(0, limit - Math.max(0, wlasne));
+  for (const p of inni.filter(x => x.wlasciciel)) {
+    const s = znajdz(p.skrypty, "celowanieTowarzysza");
+    const poziom = Math.min(wolne, Math.max(0, p.wpis?.poziom ?? 0));
+    if (s && poziom > 0) wynik.push({ zrodlo: s.zrodlo, kto: p.nazwa, poziom });
+  }
+  if (!(wlasne > 0) && !wynik.length && wolne > 0) {
+    const p = inni.find(x => x.wpis?.oznaczenie && znajdz(x.skrypty, "wspolneOznaczenie"));
+    if (p) wynik.push({ zrodlo: znajdz(p.skrypty, "wspolneOznaczenie").zrodlo, kto: p.nazwa, poziom: 1 });
+  }
+  return wynik;
+}
+
+/** Kości Parowania za każdy poziom Celowania obrońcy na atakującym (Pojedynek). */
+export const PREMIA_POJEDYNKU = 2;
+
+/**
+ * Wiersze okna obrony zależne od atakującego:
+ * - Pojedynek (skrypt obrońcy): przy Parowaniu +2 kości za każdy poziom Celowania obrońcy na atakującym;
+ * - Niewyczuwalna obecność (skrypt atakującego): kara równa Intuicji obrońcy, zaznaczona, gdy obrońca jest Zaskoczony.
+ * @param {{skryptyObroncy?: object[], skryptyAtakujacego?: object[], reakcja: string, celowanie?: number,
+ *   intuicja?: number, zaskoczony?: boolean, atakujacy?: string}} d  `celowanie`: poziom Celowania obrońcy na atakującym
+ *   (już z limitem), `intuicja`: pula Intuicji obrońcy, `atakujacy`: imię atakującego
+ */
+export function wierszeObronyPrzeciw({ skryptyObroncy = [], skryptyAtakujacego = [], reakcja, celowanie = 0, intuicja = 0, zaskoczony = false, atakujacy = "" }) {
+  const w = [];
+  const pojedynek = znajdz(skryptyObroncy, "pojedynek");
+  if (pojedynek && reakcja === "parowanie" && celowanie > 0) {
+    w.push({ etykieta: pojedynek.zrodlo, wartosc: PREMIA_POJEDYNKU * celowanie, atut: true, pojedynek: celowanie });
+  }
+  const niewyczuwalna = znajdz(skryptyAtakujacego, "niewyczuwalnaObecnosc");
+  const kara = Math.max(0, Number(intuicja) || 0);
+  if (niewyczuwalna && kara) {
+    w.push({ etykieta: atakujacy ? `${niewyczuwalna.zrodlo} (${atakujacy})` : niewyczuwalna.zrodlo, wartosc: -kara, atut: true,
+      aktywne: !!zaskoczony, bezIntuicji: true });
+  }
+  return w;
+}
+
+/**
+ * Skrypty po stronie obrońcy, które dają innym Atak Okazyjny na atakującego: Kontratak (obrońca albo właściciel
+ * obrońcy-towarzysza ma skrypt) i Trening Towarzysza (właściciel obrońcy-towarzysza). Zapis w migawce obrony.
+ * @param {object[]} skryptyObroncy
+ * @param {object[][]} skryptyWlascicieli  skrypty właścicieli, gdy obrońca jest Zwierzęcym Towarzyszem
+ * @returns {{skrypt: string, zrodlo: string}[]}
+ */
+export function okazjeObroncy(skryptyObroncy = [], skryptyWlascicieli = []) {
+  const wynik = [];
+  const dodaj = s => { if (s && !wynik.some(x => x.skrypt === s.skrypt)) wynik.push({ skrypt: s.skrypt, zrodlo: s.zrodlo }); };
+  dodaj(znajdz(skryptyObroncy, "kontratak"));
+  for (const skrypty of skryptyWlascicieli) {
+    dodaj(znajdz(skrypty, "kontratak"));
+    dodaj(znajdz(skrypty, "treningTowarzysza"));
+  }
+  return wynik;
+}
+
+/**
+ * Ataki Okazyjne innych postaci po obronie (przyciski na karcie ataku). `przeciw`: na kogo („cel” albo „atakujacy”).
+ * - Wystawienie (atakujący): Atak Okazyjny trafił, więc wszyscy wokół trafionego mogą go zaatakować;
+ * - Kontratak (obrońca): każdy atak na członka Stada;
+ * - Trening Towarzysza (obrońca): Atak Okazyjny chybił towarzysza.
+ * Kilka źródeł przeciw tej samej postaci daje jedną pozycję z nazwami po przecinku.
+ * @param {{okazyjny?: boolean, wystawienie?: string}} efekty  efekty ataku z karty
+ * @param {{skrypt: string, zrodlo: string}[]} okazje  okazjeObroncy z migawki obrony
+ * @param {boolean} trafienie
+ * @returns {{przeciw: "cel"|"atakujacy", zrodlo: string}[]}
+ */
+export function atakiOkazyjne(efekty = {}, okazje = [], trafienie = false) {
+  const zrodla = { cel: [], atakujacy: [] };
+  if (efekty.okazyjny && efekty.wystawienie && trafienie) zrodla.cel.push(efekty.wystawienie);
+  for (const o of okazje ?? []) {
+    if (o.skrypt === "kontratak" || (o.skrypt === "treningTowarzysza" && efekty.okazyjny && !trafienie)) zrodla.atakujacy.push(o.zrodlo);
+  }
+  return Object.entries(zrodla).filter(([, z]) => z.length).map(([przeciw, z]) => ({ przeciw, zrodlo: [...new Set(z)].join(", ") }));
+}

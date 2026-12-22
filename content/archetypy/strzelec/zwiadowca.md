@@ -28,6 +28,9 @@ skrypty:
   # Poziom 6 – Rozproszenie: bez Podstawowych Obrażeń, obrażenia z samych Przebić.
   - skrypt: dwaSztychy
     odPoziomu: 6
+  # Poziom 2 – Wspólny Cel: kto atakuje Oznaczony przez ciebie cel bez własnego Celowania, liczy 1 Celowanie.
+  - skrypt: wspolneOznaczenie
+    odPoziomu: 2
 ---
 ## Poziom 1 – Zawsze w ruchu
 
@@ -36,6 +39,8 @@ Za każde przebyte 3 metry otrzymujesz 1 kostkę do puli wszystkich następnych 
 ## Poziom 2 – Wspólny Cel
 
 Twoje Oznaczenie działa również na twoich sojuszników – każdy z nich jest traktowany tak, jakby miał jedno Celowanie na wybranym celu.
+
+*W Foundry: gdy ktoś inny atakuje przeciwnika, którego Oznaczyłeś, a sam nie ma na nim Celowania, jego okno ataku ma pozycję „Wspólny Cel (twoje imię)” za jedno Celowanie. Jego atak nie zdejmuje twojego Oznaczenia. System nie sprawdza, czy atakujący jest twoim sojusznikiem.*
 
 ## Poziom 3 – Dobijający strzał
 

@@ -5,7 +5,8 @@ img: icons/svg/combat.svg
 rodzaj: bojowa
 koszt: 20
 wymagania: Typ – Żmijołap
+skrypt: bezpiecznySplot
 ---
 Gdy twój Zwierzęcy Towarzysz jest Opleciony wokół sojusznika bądź ciebie, możesz użyć akcji Broń się, aby dodać wynikający z niej bonus do Obrony oplatanej postaci.
 
-*W Foundry: system tego nie liczy. Wydaj Komendę „Broń się”, a oplatana postać wpisuje Intuicję towarzysza w oknie obrony w polu „Dodatkowe kości” do początku twojej następnej tury.*
+*W Foundry: zaznacz oplataną postać i wydaj Komendę „Broń się”. Karta Komendy w czacie ma przycisk „Nałóż”: oplatana postać dostaje do Obrony tyle, ile wynosi Intuicja towarzysza, do początku twojej następnej tury. Towarzysz dostaje swoją premię jak zwykle. Tego, czy towarzysz jest Opleciony, system nie sprawdza.*

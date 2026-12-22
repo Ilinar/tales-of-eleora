@@ -16,6 +16,7 @@ import { uzyjPreparatu, uzyjReceptury } from "./preparaty.mjs";
 import { uzyjKomendy } from "./towarzysze.mjs";
 import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
 import { wydajZasob, dodajBrawure } from "../rules/heroizm.mjs";
+import { zaslonaPrzyZdolnosci } from "../rules/skrypty.mjs";
 
 let podstawowe = [];
 
@@ -81,9 +82,10 @@ const nakladanieZdolnosci = (aktor, item) => item?.type === "bron" ? null : dane
 
 /**
  * Karta czatu zdolności: nazwa, koszt, źródło, opis; `dopisek`: tekst pod opisem (np. ile jest Kości Brawury);
- * `ulga`: źródło innego kosztu (efekt „ulga”, np. Wieczny Zamęt), wtedy koszt to „Wieczny Zamęt: Darmowa”.
+ * `ulga`: źródło innego kosztu (efekt „ulga”, np. Wieczny Zamęt), wtedy koszt to „Wieczny Zamęt: Darmowa”;
+ * `nakladanie`: dodatkowe efekty z przyciskiem „Nałóż” (daneNakladania), np. z atutu przy Komendzie (Pomocne Przeczucie).
  */
-export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopisek = "", ulga = "" } = {}) {
+export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopisek = "", ulga = "", nakladanie: dodatkowe = [] } = {}) {
   const e = foundry.utils.escapeHTML;
   const koszt = ulga ? game.i18n.format("EL.Ulga.wiersz", { zrodlo: ulga, koszt: game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) })
     : z.koszt.rodzaj === "wybor" ? game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) : z.koszt.tekst;
@@ -92,9 +94,11 @@ export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopise
     zasob: game.i18n.localize(ZASOBY[z.zasob].etykieta), zostalo: aktor.system.heroizm?.[ZASOBY[z.zasob].pole] ?? 0 });
   const info = [koszt, zasob, etykietaZrodla(z)].filter(Boolean).join(" · ");
   const opis = z.opis ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(z.opis, { relativeTo: aktor }) : "";
-  const nakladanie = nakladanieZdolnosci(aktor, aktor.items.get(z.itemId));
+  const nakladanie = [nakladanieZdolnosci(aktor, aktor.items.get(z.itemId)), ...dodatkowe].filter(Boolean).map(d => ({ ...d, uzycie: true }));
   // `uzycie`: to użycie zdolności, a nie sam opis wysłany na czat (liczy się przy samoczynnym nakładaniu).
-  return naCzat(`<h3>${e(z.nazwa)}</h3><p><em>${e(info)}</em></p>${opis}${dopisek ? `<p>${e(dopisek)}</p>` : ""}`, { aktor, nakladanie: nakladanie && { ...nakladanie, uzycie: true } });
+  // Jeden efekt jako obiekt, jak w starszych wiadomościach; kilka jako lista.
+  return naCzat(`<h3>${e(z.nazwa)}</h3><p><em>${e(info)}</em></p>${opis}${dopisek ? `<p>${e(dopisek)}</p>` : ""}`,
+    { aktor, nakladanie: nakladanie.length > 1 ? nakladanie : nakladanie[0] ?? null });
 }
 
 /** Wbudowane działania, które same piszą w czacie (bez karty zdolności z informacją o wydanym zasobie). */
@@ -199,22 +203,28 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
       return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: game.i18n.format("EL.Zasob.zdobytaBrawura", { ile: brawura }) }));
     }
   }
-  await zaplac();
   // Działania z własnym komunikatem (Mam Was!: Zamach, Nigdy mnie nie trafisz!: Zasłona) nie mówią o zasobie: dopisek.
-  if (ZASOBY[z.zasob] && WLASNY_KOMUNIKAT.includes(z.wywolanie)) {
-    await naCzat(`<p>${foundry.utils.escapeHTML(z.nazwa)}: ${foundry.utils.escapeHTML(game.i18n.format("EL.Zasob.wydano", {
-      zasob: game.i18n.localize(ZASOBY[z.zasob].etykieta), zostalo: aktor.system.heroizm?.[ZASOBY[z.zasob].pole] ?? 0 }))}</p>`, { aktor });
+  const zaplacZDopiskiem = async () => {
+    await zaplac();
+    if (ZASOBY[z.zasob] && WLASNY_KOMUNIKAT.includes(z.wywolanie)) {
+      await naCzat(`<p>${foundry.utils.escapeHTML(z.nazwa)}: ${foundry.utils.escapeHTML(game.i18n.format("EL.Zasob.wydano", {
+        zasob: game.i18n.localize(ZASOBY[z.zasob].etykieta), zostalo: aktor.system.heroizm?.[ZASOBY[z.zasob].pole] ?? 0 }))}</p>`, { aktor });
+    }
+  };
+  // Celowanie, Oznaczenie i Precyzja pytają o cel: zasób płaci się dopiero po wyborze (zamknięte okno nic nie zabiera).
+  const poCelu = { celowanie: {}, oznaczenie: { oznaczenie: true }, oznaczenieWszystkich: { wszystkie: true } };
+  if (z.wywolanie in poCelu || z.wywolanie === "precyzja") {
+    // Widzę was (oznaczenieWszystkich): Oznaczenie wszystkich wskazanych przeciwników, bez znacznika Celowania.
+    const ok = z.wywolanie === "precyzja" ? await aktor.precyzja({ koszt: rodzaj }) : await aktor.celuj({ ...poCelu[z.wywolanie], koszt: rodzaj });
+    if (ok) await zaplacZDopiskiem();
+    return zapisz(ok);
   }
+  await zaplacZDopiskiem();
 
   switch (z.wywolanie) {
     case "przygotowanie": return aktor.przygotowanie();
     case "zaslona": return zapisz(await aktor.uzyjZaslony({ koszt: rodzaj }));
-    case "celowanie": return zapisz(await aktor.celuj({ koszt: rodzaj }));
-    case "oznaczenie": return zapisz(await aktor.celuj({ oznaczenie: true, koszt: rodzaj }));
-    // Widzę was: Oznaczenie wszystkich wskazanych przeciwników (po Zasłonie: sąsiadujących), bez znacznika Celowania.
-    case "oznaczenieWszystkich": return zapisz(await aktor.celuj({ wszystkie: true, koszt: rodzaj }));
     case "magiczneGesty": return aktor.magiczneGesty();
-    case "precyzja": return zapisz(await aktor.precyzja({ koszt: rodzaj }));
     case "poteznyAtak": return zapisz(await aktor.poteznyAtak({ koszt: rodzaj }));
     case "zamach": return zapisz(await aktor.zamach({ koszt: rodzaj }));
     case "unik": case "parowanie": return rzutObrony(aktor, z.wywolanie, { szybki });
@@ -234,5 +244,19 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
 
   if (rodzaj === "akcja") await aktor.uzyjAkcji();
   else if (rodzaj === "reakcja") await aktor.uzyjReakcji();
-  return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga }));
+  // Bezpieczne Rozbicie: Rozbicie oznacza też Zasłonę jako użytą (premia w oknie obrony do następnej tury).
+  const zaslona = zaslonaPrzyZdolnosci(aktor.system.skrypty ?? [], z.nazwa);
+  if (zaslona) await aktor.update({ "system.zaslona.uzyta": true });
+  return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga,
+    dopisek: zaslona ? game.i18n.format("EL.Atut.skrypty.zaslonaPrzyZdolnosci", { zrodlo: zaslona.zrodlo, wartosc: aktor.system.zaslona.wartosc }) : "" }));
+}
+
+/**
+ * Atak Okazyjny z przycisku na karcie ataku (Wystawienie, Kontratak, Trening Towarzysza): okno ataku, które zużywa
+ * Reakcję, z wyborem broni jak przy zwykłym ataku. Cel wskazuje wołający.
+ */
+export function atakOkazyjny(aktor, { szybki = false } = {}) {
+  const nazwa = game.i18n.localize("EL.Atak.okazyjny");
+  return uzyjZdolnosci(aktor, { nazwa, koszt: { rodzaj: "reakcja", nazwa: "Ataku Okazyjnego", tekst: nazwa }, opis: "",
+    grupa: "podstawowe", wywolanie: "atak" }, { szybki });
 }

@@ -35,6 +35,11 @@ efekty:
     zawsze: false
     opis: Na końcu tury.
     odPoziomu: 9
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 1 – Wspólny Cel: okno ataku ptaka liczy twoje Celowanie na celu i go nie zużywa.
+  - skrypt: celowanieTowarzysza
+    odPoziomu: 1
 ---
 *W Foundry: Ptasiego Towarzysza weź z kompendium Bestiariusz, z folderu Ptaki. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -42,7 +47,7 @@ efekty:
 
 > Twój Ptasi Towarzysz otrzymuje bonusy wynikające ze znaczników Celowania na przeciwniku. Jego ataki nie konsumują ich.
 
-*W Foundry: system tego nie liczy. Premię z twojego Celowania na celu wpisz w oknie ataku ptaka w polu „Dodatkowe kości”. Twoje znaczniki Celowania zostają po jego Ataku.*
+*W Foundry: okno ataku ptaka ma pozycję „Wspólny Cel (twoje imię)” z premią za twoje znaczniki Celowania na celu, razem z jego własnymi najwyżej do limitu Celowania. Twoje znaczniki zostają po jego Ataku.*
 
 ## Poziom 2 – W Niebo
 

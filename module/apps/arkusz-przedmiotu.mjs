@@ -2,7 +2,7 @@
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
-  KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA
+  KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
@@ -84,7 +84,9 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       // „× poziom” i „za każde” nie działają razem: przy wpisanym „za każde” pole poziomu znika.
       maNaPoziom: maNaPoziom(e) && !(e.zaKazde && maZaKazde(e)),
       // Przy kościach do puli „× poziom” może wskazać też umiejętność (Specjalizacja w Broni: Uniwersalna).
-      opcjeNaPoziom: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta), ...(e.rodzaj === "pula" ? opcje(UMIEJETNOSCI, v => v.etykieta) : {}) },
+      // W efekcie nakładanym przy statystyce i kościach także Parowanie albo Zasłona używającego (Obrona, Rozbicie).
+      opcjeNaPoziom: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta), ...(e.rodzaj === "pula" ? opcje(UMIEJETNOSCI, v => v.etykieta) : {}),
+        ...(nakladany && ["statystyka", "pula"].includes(e.rodzaj) ? opcje(WARTOSCI_UZYWAJACEGO, v => v.etykieta) : {}) },
       // Kości do puli i pełna Siła Potężnego Ataku tylko przy broni tego rodzaju; próg Celowania przy „zużywa Celowanie”.
       maRodzajBroni: maRodzajBroniPuli(e) || e.rodzaj === "bron" || (e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila"),
       maProgCelowania: e.rodzaj === "pula" && e.atak === "celowanie",

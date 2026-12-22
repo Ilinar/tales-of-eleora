@@ -22,6 +22,16 @@ export function efektyRzucajacego(efekty = [], pule = {}) {
 }
 
 /**
+ * Wartości używającego dla `naPoziom` w efekcie nakładanym (config.WARTOSCI_UZYWAJACEGO): Parowanie, Zasłona
+ * i połowa Zasłony w górę, z karty w chwili użycia. Dochodzą do pul atrybutów w efektyRzucajacego.
+ * @param {{parowanie?: {wartosc: number}, zaslona?: {wartosc: number}}} system  dane używającego
+ */
+export function wartosciUzywajacego(system = {}) {
+  const zaslona = Math.max(0, Number(system.zaslona?.wartosc) || 0);
+  return { parowanie: Math.max(0, Number(system.parowanie?.wartosc) || 0), zaslona, zaslonaPolowa: Math.ceil(zaslona / 2) };
+}
+
+/**
  * Efekt po turze, która go odlicza (ktoOdlicza). `tury: 0` to efekt bez limitu. `swiezy`: nałożony w trakcie
  * tury postaci, która go ma, więc ta tura się jeszcze nie liczy (inaczej premia „na 1 turę” rzucona na siebie
  * od razu by znikła). Dotyczy tylko liczenia turami celu.
@@ -37,9 +47,24 @@ export function poTurze({ tury = 0, swiezy = false } = {}) {
  * Kiedy efekt nakładany na cel się kończy (pole `koniec`):
  * - `turaCelu`: tury liczy postać, która ma efekt, na koniec swojej tury (Krwawienie, stany);
  * - `nastepnaTuraUzywajacego`: na początku tury tego, kto użył (okrzyk „do końca rundy”, „do początku twojej następnej tury”);
- * - `turaUzywajacego`: na koniec tury tego, kto użył („do końca twojej tury”).
+ * - `turaUzywajacego`: na koniec tury tego, kto użył („do końca twojej tury”);
+ * - `turaBiezaca`: na koniec tury tego, kto ma turę w chwili użycia (reakcja w cudzej turze: Obrona, Pomocne
+ *   Przeczucie). Przy nakładaniu zamienia się na `turaUzywajacego` z tą postacią jako liczącą (koniecPrzyUzyciu).
  */
-export const KONIEC_EFEKTU = ["turaCelu", "nastepnaTuraUzywajacego", "turaUzywajacego"];
+export const KONIEC_EFEKTU = ["turaCelu", "nastepnaTuraUzywajacego", "turaUzywajacego", "turaBiezaca"];
+
+/**
+ * Koniec efektu i postać, której tura go odlicza, w chwili użycia. `turaBiezaca` liczy postać, która ma teraz turę
+ * w walce; poza walką ten, kto użył.
+ * @param {string} koniec   pole `koniec` efektu
+ * @param {string} uzywajacy  uuid tego, kto użył
+ * @param {string} [biezacy]  uuid postaci, która ma teraz turę („” poza walką)
+ * @returns {{koniec: string, liczy: string}}
+ */
+export function koniecPrzyUzyciu(koniec = "turaCelu", uzywajacy = "", biezacy = "") {
+  if (koniec !== "turaBiezaca") return { koniec, liczy: uzywajacy };
+  return { koniec: "turaUzywajacego", liczy: biezacy || uzywajacy };
+}
 
 /** Domyślny koniec efektu: okrzyk trwa do końca rundy, czyli do początku następnej tury krzyczącego. */
 export const domyslnyKoniec = typ => typ === "okrzyk" ? "nastepnaTuraUzywajacego" : "turaCelu";
@@ -56,6 +81,7 @@ export function ktoOdlicza({ koniec = "turaCelu", uzywajacy = "" } = {}, uczestn
   if (!KONIEC_EFEKTU.includes(koniec) || koniec === "turaCelu" || !uzywajacy || !uczestnicy.includes(uzywajacy)) {
     return { kto: "cel", moment: "koniec" };
   }
+  // `turaBiezaca` zapisany wprost (bez koniecPrzyUzyciu) liczy się jak `turaUzywajacego`.
   return { kto: uzywajacy, moment: koniec === "nastepnaTuraUzywajacego" ? "poczatek" : "koniec" };
 }
 

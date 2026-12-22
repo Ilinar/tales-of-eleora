@@ -9,7 +9,7 @@ import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany } from "../rules/obrazenia.mjs";
 import { cechyBroni } from "../rules/bron.mjs";
-import { preparatyCelu, obrazeniaKontry } from "../rules/skrypty.mjs";
+import { preparatyCelu, obrazeniaKontry, atakiOkazyjne } from "../rules/skrypty.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { wydajHeroizm, wydajZasob } from "../rules/heroizm.mjs";
@@ -53,11 +53,14 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   const r = rozstrzygnijAtak({ sukcesyAtaku: ocena.sukcesy, obrona: o.sukcesy, automatyczneTrafienie: o.automatyczne });
   const b = karta.atak.bron;
   const e = karta.atak.efekty ?? {};
+  // Ataki Okazyjne innych postaci (Wystawienie, Kontratak, Trening Towarzysza): przyciski na karcie.
+  const okazje = atakiOkazyjne(e, o.okazje, r.trafienie);
+  const zOkazji = okazje.length ? { okazje } : {};
   if (!r.trafienie) {
     // Chybienie: obrażenia dla atakującego ze zdolności obrońcy (Walnięcie Tarczą, Żółwia Przewaga) i przekierowanie
     // ataku po Uniku (Przekierowanie).
     const kontra = obrazeniaKontry(o.kontra ?? [], { reakcja: o.reakcja, sukcesyAtaku: ocena.sukcesy, sukcesyObrony: o.sukcesy, trafienie: false });
-    const zObrony = { ...(kontra.length ? { kontra } : {}), ...(o.przekierowanie && o.reakcja === "unik" ? { przekierowanie: o.przekierowanie } : {}) };
+    const zObrony = { ...(kontra.length ? { kontra } : {}), ...(o.przekierowanie && o.reakcja === "unik" ? { przekierowanie: o.przekierowanie } : {}), ...zOkazji };
     // Przytłaczająca Siła: chybiony atak i tak zadaje obrażenia Obuchowe (połowa Siły), przez Odporność.
     if (!(e.pudlo > 0)) return { ...r, ...zObrony };
     const pudlo = policzObrazenia({ typ: "obuchowe", bazowe: e.pudlo, odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona });
@@ -104,7 +107,7 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu, { wszystkie: b.poziomStanu ?? 0, ...(e.poziomyStanow ?? {}) }),
     stanyZAtutow(e.stanyAtutow, { zadane: glowne.wynik, typ: glowne.typDocelowy, przebicie: r.przebicie }));
   return { ...r, obrazenia, stany, ...(celowanie ? { celowanie: true } : {}),
-    ...(e.odrzucenie ? { odrzucenie: r.przebicie } : {}), ...(podwojne ? { podwojnePrzebicia: true } : {}) };
+    ...(e.odrzucenie ? { odrzucenie: r.przebicie } : {}), ...(podwojne ? { podwojnePrzebicia: true } : {}), ...zOkazji };
 }
 
 /** Typ głównych obrażeń ataku: płaz → Obuchowe, atut (np. Tatuaż Skorpiona) → jego typ, inaczej typ broni. */
@@ -181,7 +184,10 @@ function kontekst(karta) {
           preparaty: preparatyCelu(karta.atak.efekty, wynik),
           // Obrażenia dla atakującego z obrony (przed jego Pancerzem i Odpornością).
           kontraOpis: wynik?.kontra?.map(k => ({ ...k, nazwa: game.i18n.localize(`EL.Obrazenia.${k.typ}`) })),
-          odrzucenieOpis: wynik?.odrzucenie ? game.i18n.format("EL.Karta.odrzucenie", { ile: wynik.odrzucenie }) : ""
+          odrzucenieOpis: wynik?.odrzucenie ? game.i18n.format("EL.Karta.odrzucenie", { ile: wynik.odrzucenie }) : "",
+          // Atak Okazyjny innych na trafionego (Wystawienie) albo na atakującego (Kontratak, Trening Towarzysza).
+          okazjeOpis: wynik?.okazje?.map(x => ({ ...x, nazwa: x.przeciw === "cel" ? cel.nazwa
+            : fromUuidSync(karta.aktor, { strict: false })?.name ?? "" }))
         };
       })
     };
@@ -379,6 +385,27 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null }) {
  * Obrażenia z obrony dla atakującego (Walnięcie Tarczą, Żółwia Przewaga): Pancerz, Odporność i atuty atakującego
  * z chwili kliknięcia (karta ataku nie zapisuje stanu atakującego).
  */
+/**
+ * Atak Okazyjny z przycisku na karcie ataku (Wystawienie, Kontratak, Trening Towarzysza). Atakuje postać z zaznaczonego
+ * żetonu użytkownika, a bez zaznaczenia jego postać; celem jest trafiony (`cel`) albo atakujący (`atakujacy`), którego
+ * żeton na bieżącej scenie zostaje wskazany. Przycisk widzą wszyscy: system nie wie, kto stoi obok przeciwnika.
+ */
+async function atakOkazyjnyZKarty(karta, i, przeciw, { szybki = false } = {}) {
+  const c = karta.atak?.cele[i];
+  if (!c || !wynikCelu(karta, c)?.okazje?.some(x => x.przeciw === przeciw)) return;
+  const uuid = przeciw === "cel" ? c.aktor : karta.aktor;
+  const przeciwnik = fromUuidSync(uuid, { strict: false });
+  const aktor = canvas?.tokens?.controlled.find(t => t.actor && t.actor.uuid !== uuid)?.actor ?? game.user.character;
+  if (!aktor || aktor.uuid === uuid) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.okazyjnyBezPostaci"));
+  if (!aktor.isOwner) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
+  const zeton = (przeciw === "cel" ? fromUuidSync(c.token ?? "", { strict: false })?.object : null)
+    ?? przeciwnik?.getActiveTokens?.(true).find(t => t.scene === canvas?.scene);
+  if (zeton) zeton.setTarget(true, { releaseOthers: true, groupSelection: false });
+  else ui.notifications.warn(game.i18n.localize("EL.Uwaga.okazyjnyBezZetonu"));
+  const { atakOkazyjny } = await import("../walka/zdolnosci.mjs");
+  return atakOkazyjny(aktor, { szybki });
+}
+
 export async function zadajKontre({ wiadomosc, cel }) {
   const message = game.messages.get(wiadomosc);
   const przed = message && kartaZWiadomosci(message);
@@ -503,6 +530,7 @@ async function obsluzAkcje(message, d, ev) {
       const { przekierujAtak } = await import("../walka/atak.mjs");
       return przekierujAtak(message, Number(d.cel));
     }
+    case "okazyjny": return atakOkazyjnyZKarty(karta, Number(d.cel), d.przeciw, { szybki: ev.shiftKey });
     case "celowanie": {
       // Rozpoznanie Gruntu: atakujący dostaje Celowanie +1 na trafionym przeciwniku.
       const aktor = await fromUuid(karta.aktor);

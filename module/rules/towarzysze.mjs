@@ -5,6 +5,7 @@
  */
 import { puleIPoziomy } from "./atuty.mjs";
 import { efektyRzucajacego } from "./efekty-czasowe.mjs";
+import { sasiedniePola } from "./starcie.mjs";
 
 /** Obrażenie z więzi: 1 nieuniknione Ogłuszające (podręcznik, Więź Empatyczna). */
 export const OBRAZENIA_WIEZI = 1;
@@ -155,4 +156,15 @@ export function efektyRzutu(aktor, aktorzy) {
   const swiat = aktorSwiata(aktor, aktorzy);
   const obce = efektyOdWlascicieli(wlascicieleTowarzysza(uuidSwiata(swiat), aktorzy.contents ?? []), "rzut");
   return obce.length ? [...wlasne, ...obce] : wlasne;
+}
+
+/**
+ * Taktyka Obronna (Mistrz Stada): towarzysze, których któryś żeton stoi na polu sąsiednim z żetonem wybranego.
+ * Prostokąty w polach siatki jak w rules/starcie.mjs (sasiedniePola).
+ * @param {{x: number, y: number, w: number, h: number}[]} pola  żetony wybranego towarzysza
+ * @param {{uuid: string, pola: object[]}[]} inni  pozostali towarzysze z prostokątami swoich żetonów
+ * @returns {string[]}  uuid sąsiadujących
+ */
+export function sasiedniCzlonkowie(pola = [], inni = []) {
+  return inni.filter(x => (x.pola ?? []).some(p => pola.some(q => sasiedniePola(p, q)))).map(x => x.uuid);
 }

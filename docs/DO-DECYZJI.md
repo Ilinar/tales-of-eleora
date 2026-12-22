@@ -98,6 +98,17 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   `przebicieObrazen` w `wynikCelu` (`module/czat/karty.mjs`).
 - **Kości Brawury po zmianie atutu albo plemienia** przycinają się do limitu tylko wtedy, gdy limit spadł; kości
   zdobyte ponad limit przy niezmienionym limicie zostają. Zmiana: `brawuraPoZmianieLimitu` w `module/rules/heroizm.mjs`.
+- **Przycisk „Atak Okazyjny” na karcie ataku** (Kontratak, Wystawienie, Trening Towarzysza) widzi każdy gracz;
+  atakuje postać z jego zaznaczonego żetonu, a bez zaznaczenia jego postać z ustawień gracza. Sąsiedztwa system nie
+  sprawdza (przyjdzie z położeniem żetonów, etap 3.1). Inna możliwość: przycisk tylko dla sojuszników obok celu.
+  Zmiana: `atakOkazyjnyZKarty` w `module/czat/karty.mjs` i blok `okazjeOpis` w `templates/czat/karta.hbs`.
+- **Obrona i Pomocne Przeczucie** trwają do końca bieżącej tury (nowy koniec `turaBiezaca`). Inna możliwość: do
+  końca tury używającego. Zmiana: pole `koniec` w treści.
+- **Wspólny Cel Zwiadowcy** daje Celowanie każdemu, kto atakuje Oznaczony cel, bez sprawdzania, czy to sojusznik.
+  Zmiana: `celowanieInnych` w `module/walka/atak.mjs`.
+- **Pojedynek** działa tylko przy obronie przyciskiem z karty ataku, bo tylko wtedy okno obrony zna atakującego.
+- **Analiza Bitewna** (Medyk Bojowy) jest w oknie Obrony zaznaczona domyślnie. Inna możliwość: odznaczona. Zmiana:
+  `zawsze` w `content/archetypy/alchemik/medyk-bojowy.md`.
 - **Drogi Mazari w oknie typu** można tylko czytać. Zdolność drogi poprawia się na karcie postaci, a zmiana wraca
   do typu. Inna możliwość: edycja poziomów dróg w oknie typu. Zmiana: `templates/item/przedmiot.hbs`.
 

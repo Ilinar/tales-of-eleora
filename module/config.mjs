@@ -486,6 +486,17 @@ export const EFEKTY_ATUTOW = {
 /** Cele efektu „bron”, które mogą rosnąć z liczbą (pole `zaKazde`); poziomy stanu nie. */
 export const ZA_KAZDE_BRONI = ["obrazenia", "penetracja", "nadwyzka"];
 
+/**
+ * Wartości używającego dla `naPoziom` w efekcie nakładanym (pole `czasowy`, tylko `statystyka` i `pula`):
+ * premia równa jego Parowaniu, Zasłonie albo połowie Zasłony (w górę) w chwili użycia, np. Obrona, Osłanianie,
+ * Bezpieczeństwo, Rozbicie (rules/efekty-czasowe.mjs → wartosciUzywajacego).
+ */
+export const WARTOSCI_UZYWAJACEGO = {
+  parowanie: { etykieta: "EL.Efekt.wartoscUzywajacego.parowanie" },
+  zaslona: { etykieta: "EL.Efekt.wartoscUzywajacego.zaslona" },
+  zaslonaPolowa: { etykieta: "EL.Efekt.wartoscUzywajacego.zaslonaPolowa" }
+};
+
 /** Czy efekt może mieć premię zależną od liczby (`zaKazde`, rules/atuty.mjs → wierszZaLiczbe). */
 /** Cele efektu „celowanie” bez liczby; wszystkie poza `jedenZnacznik` działają zawsze (bez `zawsze: false`). */
 export const CELOWANIE_BEZ_LICZBY = ["precyzja", "wieleOznaczen", "drugiCel", "jedenZnacznik"];
@@ -574,7 +585,30 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * - `jednoKlucie`: atak z akcji tej zdolności bez obrażeń broni; gdy omija cały Pancerz, Przebicia liczą się
  *   podwójnie (Mazari, Droga Czapla);
  * - `skrzydla`: pozycja okna ataku bronią miotaną z liczbą dodatkowych broni: 2 kości kary za każdą, a trafienie
- *   zadaje podstawowe obrażenia każdą bronią (Mazari, Droga Sokół).
+ *   zadaje podstawowe obrażenia każdą bronią (Mazari, Droga Sokół);
+ * - `poZaslonie`: po Zasłonie czat pokazuje przycisk „Nałóż” z efektem nakładanym zdolności (pole `czasowy`),
+ *   np. połowa Zasłony dla sojuszników (Bezpieczeństwo), Zasłona dla Wierzchowca (Osłanianie);
+ * - `mistrzowskaObrona`: efekt nakładany zdolności „Obrona” trwa do początku następnej tury używającego (Obrońca);
+ * - `bezpieczneRozbicie`: zdolność „Rozbicie” dodaje też Zasłonę do Obrony używającego (Zbrojny);
+ * - `wspolneOznaczenie`: kto atakuje przeciwnika Oznaczonego przez tę postać, a nie ma na nim Celowania, dostaje
+ *   w oknie ataku pozycję za 1 Celowanie (Zwiadowca, Wspólny Cel);
+ * - `celowanieTowarzysza`: okno ataku Zwierzęcego Towarzysza ma pozycję z Celowaniem właściciela na celu; atak
+ *   towarzysza go nie zużywa (Sokolnik, Wspólny Cel);
+ * - `taktykaObronna`: Komenda Broń się działa też na towarzyszy, których żetony sąsiadują z żetonem wybranego
+ *   (Mistrz Stada);
+ * - `bezpiecznySplot`: Komenda Broń się daje przycisk „Nałóż” z premią do Obrony dla wskazanej postaci (Żmijołap);
+ * - `pomocnePrzeczucie`: Szybka Komenda Przeczucie daje przycisk „Nałóż” z efektem nakładanym atutu (Żmijołap);
+ * - `pojedynek`: okno Parowania ma pozycję +2 kości za każdy poziom Celowania obrońcy na atakującym (Fechmistrz);
+ * - `niewyczuwalnaObecnosc`: okno obrony przeciwnika ma pozycję „bez Intuicji”, zaznaczoną, gdy jest Zaskoczony
+ *   (Zabójca);
+ * - `wystawienie`: po trafieniu Atakiem Okazyjnym karta ataku ma przycisk Ataku Okazyjnego na trafionego
+ *   (Rzezimieszek);
+ * - `kontratak`: gdy ktoś zaatakuje tę postać albo jej Zwierzęcego Towarzysza, karta ataku ma przycisk Ataku
+ *   Okazyjnego na atakującego (Mistrz Stada);
+ * - `treningTowarzysza`: gdy Atak Okazyjny chybi Zwierzęcego Towarzysza tej postaci, karta ataku ma przycisk Ataku
+ *   Okazyjnego na atakującego (Treser).
+ * `zdolnosc`: skrypt zmienia zdolność o tej nazwie (pozycję z listy akcji albo efekt nakładany); `koniec`: nowy koniec
+ * efektu nakładanego tej zdolności (KONIEC_EFEKTU).
  */
 export const SKRYPTY_ATUTOW = {
   karaBroniKrotkiej: { etykieta: "EL.Atut.skrypty.karaBroniKrotkiej" },
@@ -597,7 +631,20 @@ export const SKRYPTY_ATUTOW = {
   przekierowanie: { etykieta: "EL.Atut.skrypty.przekierowanie" },
   odrzucenie: { etykieta: "EL.Atut.skrypty.odrzucenie" },
   jednoKlucie: { etykieta: "EL.Atut.skrypty.jednoKlucie" },
-  skrzydla: { etykieta: "EL.Atut.skrypty.skrzydla" }
+  skrzydla: { etykieta: "EL.Atut.skrypty.skrzydla" },
+  poZaslonie: { etykieta: "EL.Atut.skrypty.poZaslonie" },
+  mistrzowskaObrona: { etykieta: "EL.Atut.skrypty.mistrzowskaObrona", zdolnosc: "Obrona", koniec: "nastepnaTuraUzywajacego" },
+  bezpieczneRozbicie: { etykieta: "EL.Atut.skrypty.bezpieczneRozbicie", zdolnosc: "Rozbicie" },
+  wspolneOznaczenie: { etykieta: "EL.Atut.skrypty.wspolneOznaczenie" },
+  celowanieTowarzysza: { etykieta: "EL.Atut.skrypty.celowanieTowarzysza" },
+  taktykaObronna: { etykieta: "EL.Atut.skrypty.taktykaObronna" },
+  bezpiecznySplot: { etykieta: "EL.Atut.skrypty.bezpiecznySplot" },
+  pomocnePrzeczucie: { etykieta: "EL.Atut.skrypty.pomocnePrzeczucie" },
+  pojedynek: { etykieta: "EL.Atut.skrypty.pojedynek" },
+  niewyczuwalnaObecnosc: { etykieta: "EL.Atut.skrypty.niewyczuwalnaObecnosc" },
+  wystawienie: { etykieta: "EL.Atut.skrypty.wystawienie" },
+  kontratak: { etykieta: "EL.Atut.skrypty.kontratak" },
+  treningTowarzysza: { etykieta: "EL.Atut.skrypty.treningTowarzysza" }
 };
 
 /**

@@ -858,3 +858,12 @@ test("Celowanie: nowe cele bez liczby i pole „atak” przy celach okna ataku w
   assert.doesNotThrow(dok([{ celowanie: "jedenZnacznik" }]));
   assert.doesNotThrow(dok([{ darmowe: "oznaczenieReakcja" }, { darmowe: "oznaczenieWszystkich", nazwa: "Widzę was" }]));
 });
+
+test("efekt nakładany z wartością używającego i końcem bieżącej tury wraca bez zmian", t => {
+  const dir = katalog(t);
+  const c = czasowy({ koniec: "turaBiezaca", efekty: [efekt({ cel: "obrona", naPoziom: "parowanie" }),
+    efekt({ rodzaj: "statystyka", cel: "obrona", naPoziom: "zaslonaPolowa" })] });
+  const r = importuj(eksport(okrzyk("Osłona", { czasowy: c })), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  assert.deepEqual(czytaj(dir, r.zapisane[0]).system.czasowy, c);
+});

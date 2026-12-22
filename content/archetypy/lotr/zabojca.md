@@ -10,6 +10,11 @@ efekty:
     zawsze: false
     gdy: celZaskoczony
     odPoziomu: 1
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 10 – Niewyczuwalna obecność: przeciwnik bez Intuicji w Obronie przed twoim atakiem z Zaskoczenia.
+  - skrypt: niewyczuwalnaObecnosc
+    odPoziomu: 10
 ---
 ## Poziom 1 – Wybrana Ofiara
 
@@ -55,3 +60,5 @@ Gdy po twoim ataku przeciwnik straci przytomność, możesz natychmiast położy
 ## Poziom 10 – Niewyczuwalna obecność
 
 Gdy atakujesz z Zaskoczenia, przeciwnik traci bonus do Obrony wynikający z Intuicji.
+
+*W Foundry: gdy przeciwnik broni się przyciskiem z twojej karty ataku, jego okno obrony ma pozycję „Niewyczuwalna obecność (twoje imię)”, która odejmuje jego Intuicję. Jest zaznaczona, gdy przeciwnik jest Zaskoczony; gdy system o tym nie wie, przeciwnik zaznacza ją sam.*

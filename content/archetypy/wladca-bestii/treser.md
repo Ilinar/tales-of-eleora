@@ -35,6 +35,11 @@ efekty:
     wartosc: 2
     towarzysz: bronSie
     odPoziomu: 6
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 9 – Trening Towarzysza: chybiony Atak Okazyjny na towarzysza daje innym przycisk Ataku Okazyjnego.
+  - skrypt: treningTowarzysza
+    odPoziomu: 9
 ---
 *W Foundry: Zwierzęcego Towarzysza weź z kompendium Bestiariusz. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -93,7 +98,7 @@ Po użyciu Przygotowania możesz użyć Okazji! zawsze, gdy przeciwnik porusza s
 
 Jeśli Atak Okazyjny przeciwnika nie trafi twojego Zwierzęcego Towarzysza, każda sąsiadująca z nim postać może wykonać przeciw niemu Atak Okazyjny.
 
-*W Foundry: system tego nie liczy. Atak Okazyjny każdy wykonuje ze swojej karty.*
+*W Foundry: gdy Atak Okazyjny przeciwnika chybi twojego Zwierzęcego Towarzysza, karta ataku ma przycisk „Atak Okazyjny” z imieniem atakującego. Przycisk widzą wszyscy gracze: kliknij go, mając zaznaczony swój żeton (albo bez zaznaczenia, wtedy działa twoja postać), a otworzy się okno Ataku Okazyjnego na tego przeciwnika, które zużywa Reakcję. Tego, kto stoi obok towarzysza, system nie sprawdza.*
 
 ## Poziom 10 – Rozproszenie
 

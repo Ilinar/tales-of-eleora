@@ -260,30 +260,32 @@ na stronie i w pliku, więc ich nie liczę.
 
 ### 2.3 Premia dla sojusznika o wartości z rzutu
 
-- [ ] Wojownik/Obrońca, poziom 1 – Obrona (`content/archetypy/wojownik/obronca.md`): premia równa wynikowi Parowania
-- [ ] Wojownik/Obrońca, poziom 8 – Bezpieczeństwo (`content/archetypy/wojownik/obronca.md`): połowa premii z Zasłony
-- [ ] Wojownik/Obrońca, poziom 10 – Mistrzowska Obrona (`content/archetypy/wojownik/obronca.md`)
-- [ ] Strzelec/Zwiadowca, poziom 2 – Wspólny Cel (`content/archetypy/strzelec/zwiadowca.md`): sojusznicy liczą jedno Celowanie na celu
-- [ ] Kawalerzysta/Elear, poziom 4 – Osłanianie (`content/archetypy/kawalerzysta/elear.md`): premia Zasłony dla Wierzchowca
-- [ ] Alchemik/Medyk Bojowy, poziom 4 – Wsparcie (`content/archetypy/alchemik/medyk-bojowy.md`): podział premii z Analizy
-- [ ] Alchemik/Medyk Bojowy, poziom 7 – Analiza Bitewna (`content/archetypy/alchemik/medyk-bojowy.md`)
-- [ ] Władca Bestii/Mistrz Stada, poziom 4 – Taktyka Obronna (`content/archetypy/wladca-bestii/mistrz-stada.md`)
-- [ ] Władca Bestii/Sokolnik, poziom 1 – Wspólny Cel (`content/archetypy/wladca-bestii/sokolnik.md`): premia ze znaczników właściciela w oknie ataku ptaka
-- [ ] Władca Bestii, atut – Bezpieczny Splot (`content/atuty/bezpieczny-splot.md`): premia Broń się dla oplatanej postaci
-- [ ] Władca Bestii, atut – Pomocne Przeczucie (`content/atuty/pomocne-przeczucie.md`): premia z Przeczucia dla oplatanego sojusznika
+- [x] Wojownik/Obrońca, poziom 1 – Obrona (`content/archetypy/wojownik/obronca.md`): premia równa wynikowi Parowania
+- [x] Wojownik/Obrońca, poziom 8 – Bezpieczeństwo (`content/archetypy/wojownik/obronca.md`): połowa premii z Zasłony
+- [x] Wojownik/Obrońca, poziom 10 – Mistrzowska Obrona (`content/archetypy/wojownik/obronca.md`)
+- [x] Strzelec/Zwiadowca, poziom 2 – Wspólny Cel (`content/archetypy/strzelec/zwiadowca.md`): sojusznicy liczą jedno Celowanie na celu
+- [x] Kawalerzysta/Elear, poziom 4 – Osłanianie (`content/archetypy/kawalerzysta/elear.md`): premia Zasłony dla Wierzchowca
+- [x] Alchemik/Medyk Bojowy, poziom 4 – Wsparcie (`content/archetypy/alchemik/medyk-bojowy.md`): „Nałóż” z liczbą kości wpisaną przez gracza; sama Analiza zostaje opisem
+- [x] Alchemik/Medyk Bojowy, poziom 7 – Analiza Bitewna (`content/archetypy/alchemik/medyk-bojowy.md`): pozycja Obrony zaznaczona, gracz ją odznacza po przekazaniu premii
+- [x] Władca Bestii/Mistrz Stada, poziom 4 – Taktyka Obronna (`content/archetypy/wladca-bestii/mistrz-stada.md`)
+- [x] Władca Bestii/Sokolnik, poziom 1 – Wspólny Cel (`content/archetypy/wladca-bestii/sokolnik.md`): premia ze znaczników właściciela w oknie ataku ptaka
+- [x] Władca Bestii, atut – Bezpieczny Splot (`content/atuty/bezpieczny-splot.md`): premia Broń się dla oplatanej postaci
+- [x] Władca Bestii, atut – Pomocne Przeczucie (`content/atuty/pomocne-przeczucie.md`): premia z Przeczucia dla oplatanego sojusznika
 
 ### 2.4 Kara i zmiana u przeciwnika
 
-- [ ] Wojownik/Fechmistrz, poziom 8 – Pojedynek (`content/archetypy/wojownik/fechmistrz.md`): okno obrony musi znać atakującego; jedyna zdolność z tym mechanizmem, może zostać opisem
-- [ ] Wojownik/Zbrojny, poziom 4 – Rozbicie (`content/archetypy/wojownik/zbrojny.md`): kara równa premii z Zasłony u przeciwnika
-- [ ] Wojownik/Zbrojny, poziom 6 – Bezpieczne Rozbicie (`content/archetypy/wojownik/zbrojny.md`)
-- [ ] Łotr/Zabójca, poziom 10 – Niewyczuwalna obecność (`content/archetypy/lotr/zabojca.md`): przeciwnik traci premię z Intuicji w obronie
+- [x] Wojownik/Fechmistrz, poziom 8 – Pojedynek (`content/archetypy/wojownik/fechmistrz.md`): okno obrony musi znać atakującego; jedyna zdolność z tym mechanizmem, pozycja w oknie Parowania przy obronie z karty ataku
+- [x] Wojownik/Zbrojny, poziom 4 – Rozbicie (`content/archetypy/wojownik/zbrojny.md`): kara równa premii z Zasłony u przeciwnika
+- [x] Wojownik/Zbrojny, poziom 6 – Bezpieczne Rozbicie (`content/archetypy/wojownik/zbrojny.md`)
+- [x] Łotr/Zabójca, poziom 10 – Niewyczuwalna obecność (`content/archetypy/lotr/zabojca.md`): przeciwnik traci premię z Intuicji w obronie
 
 ### 2.5 Ataki Okazyjne innych postaci
 
-- [ ] Łotr/Rzezimieszek, poziom 9 – Wystawienie (`content/archetypy/lotr/rzezimieszek.md`)
-- [ ] Władca Bestii/Mistrz Stada, poziom 8 – Kontratak (`content/archetypy/wladca-bestii/mistrz-stada.md`)
-- [ ] Władca Bestii/Treser, poziom 9 – Trening Towarzysza (`content/archetypy/wladca-bestii/treser.md`)
+- [x] Łotr/Rzezimieszek, poziom 9 – Wystawienie (`content/archetypy/lotr/rzezimieszek.md`)
+- [x] Władca Bestii/Mistrz Stada, poziom 8 – Kontratak (`content/archetypy/wladca-bestii/mistrz-stada.md`)
+- [x] Władca Bestii/Treser, poziom 9 – Trening Towarzysza (`content/archetypy/wladca-bestii/treser.md`)
+
+Przycisk Ataku Okazyjnego na karcie ataku widzi każdy gracz; sąsiedztwa i Przygotowania nie sprawdza.
 
 ### 2.6 Pamięć zdarzeń w turze i rundzie
 

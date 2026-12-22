@@ -6,9 +6,13 @@ import { SYSTEM_ID, IKONY_PRZEDMIOTOW, KOMENDY } from "../config.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonaj, zarejestruj } from "../czat/socket.mjs";
 import {
-  partnerzyWiezi, policzAtakKomendy, efektyOdWlascicieli, kluczWiezi, odnowicSmierc, OBRAZENIA_WIEZI, OBRAZENIA_SMIERCI, TRUDNOSC_WOLI_SMIERCI
+  partnerzyWiezi, policzAtakKomendy, efektyOdWlascicieli, kluczWiezi, odnowicSmierc, OBRAZENIA_WIEZI, OBRAZENIA_SMIERCI, TRUDNOSC_WOLI_SMIERCI,
+  sasiedniCzlonkowie
 } from "../rules/towarzysze.mjs";
-import { atakuj } from "./atak.mjs";
+import { atakuj, polaZetonu } from "./atak.mjs";
+import { daneNakladania } from "./efekty-czasowe.mjs";
+import { efektyRzucajacego } from "../rules/efekty-czasowe.mjs";
+import { puleAtrybutow } from "../rules/atuty.mjs";
 import { testAtrybutu } from "./testy.mjs";
 import { kartaZdolnosci } from "./zdolnosci.mjs";
 import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
@@ -94,28 +98,70 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
 
   if (z.komenda === "obrona") {
     if (!towarzysz.isOwner) return ui.notifications.warn(F("EL.Towarzysz.bezWlasnosci", { nazwa: towarzysz.name }));
-    // Broń się: Obrona + Intuicja towarzysza do początku następnej tury właściciela. Drugi raz zastępuje pierwszy.
-    const klucz = `komenda:${aktor.uuid}:obrona`;
-    const stare = towarzysz.items.filter(i => i.type === "efekt" && i.system.klucz === klucz).map(i => i.id);
-    if (stare.length) await towarzysz.deleteEmbeddedDocuments("Item", stare);
-    await towarzysz.createEmbeddedDocuments("Item", [{
-      name: z.nazwa, type: "efekt", img: IKONY_PRZEDMIOTOW.efekt,
-      system: {
-        // Efekty właściciela z `towarzysz: bronSie` dochodzą do tego samego efektu (Napięcie Tresera: +2 Pancerza).
-        efekty: [{ rodzaj: "statystyka", cel: "obrona", wartosc: 1, naPoziom: "intuicja" },
-          ...efektyOdWlascicieli([aktor], "bronSie").map(({ zrodlo, ...e }) => e)], stany: [], tury: 1, swiezy: false,
-        zrodlo: `${aktor.name}: ${z.nazwa}`, klucz, aktywna: true, koniec: "nastepnaTuraUzywajacego", uzywajacy: aktor.uuid
-      }
-    }]);
+    const skrypty = aktor.system.skrypty ?? [];
+    // Taktyka Obronna (Mistrz Stada): także towarzysze, których żetony sąsiadują z żetonem wybranego (bieżąca scena).
+    const taktyka = skrypty.find(x => x.skrypt === "taktykaObronna");
+    const sasiedzi = taktyka ? sasiedniTowarzysze(towarzysz, towarzysze).filter(t => t.isOwner) : [];
+    for (const t of [towarzysz, ...sasiedzi]) await bronSie(aktor, t, z.nazwa);
+    // Bezpieczny Splot (Żmijołap): przycisk „Nałóż” z premią Broń się dla oplatanej postaci (wskazanej).
+    const splot = skrypty.find(x => x.skrypt === "bezpiecznySplot");
     await zaplac(aktor, rodzaj);
     await zapiszDzialanie(aktor, co);
-    return kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: `${dopisek} ${F("EL.Towarzysz.obronaNalozona", { nazwa: towarzysz.name })}` });
+    const nalozone = [towarzysz, ...sasiedzi].map(t => t.name).join(", ");
+    const tekst = F(sasiedzi.length ? "EL.Towarzysz.obronaNalozonaWielu" : "EL.Towarzysz.obronaNalozona", { nazwa: nalozone });
+    return kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: `${dopisek} ${tekst}`,
+      nakladanie: splot ? [nakladanieSplotu(aktor, towarzysz, z, splot)] : [] });
   }
 
   await zaplac(aktor, rodzaj);
   await zapiszDzialanie(aktor, co);
   const przeczucie = z.komenda === "przeczucie" ? ` ${F("EL.Towarzysz.przeczucieWskazowka", { nazwa: towarzysz.name })}` : "";
-  return kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: `${dopisek}${przeczucie}` });
+  // Pomocne Przeczucie (Żmijołap): efekt nakładany atutu (Intuicja do Obrony oplatanego sojusznika) z przyciskiem „Nałóż”.
+  const pomocne = z.komenda === "przeczucie" ? (aktor.system.skrypty ?? []).filter(x => x.skrypt === "pomocnePrzeczucie")
+    .map(x => daneNakladania(aktor, aktor.items.get(x.id))).filter(Boolean) : [];
+  return kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: `${dopisek}${przeczucie}`, nakladanie: pomocne });
+}
+
+/**
+ * Efekt Komendy Broń się na towarzyszu: Obrona + Intuicja towarzysza do początku następnej tury właściciela.
+ * Drugi raz zastępuje pierwszy.
+ */
+async function bronSie(aktor, towarzysz, nazwa) {
+  const klucz = `komenda:${aktor.uuid}:obrona`;
+  const stare = towarzysz.items.filter(i => i.type === "efekt" && i.system.klucz === klucz).map(i => i.id);
+  if (stare.length) await towarzysz.deleteEmbeddedDocuments("Item", stare);
+  await towarzysz.createEmbeddedDocuments("Item", [{
+    name: nazwa, type: "efekt", img: IKONY_PRZEDMIOTOW.efekt,
+    system: {
+      // Efekty właściciela z `towarzysz: bronSie` dochodzą do tego samego efektu (Napięcie Tresera: +2 Pancerza).
+      efekty: [{ rodzaj: "statystyka", cel: "obrona", wartosc: 1, naPoziom: "intuicja" },
+        ...efektyOdWlascicieli([aktor], "bronSie").map(({ zrodlo, ...e }) => e)], stany: [], tury: 1, swiezy: false,
+      zrodlo: `${aktor.name}: ${nazwa}`, klucz, aktywna: true, koniec: "nastepnaTuraUzywajacego", uzywajacy: aktor.uuid
+    }
+  }]);
+}
+
+/** Taktyka Obronna: pozostali towarzysze, których żeton na bieżącej scenie sąsiaduje z żetonem wybranego. */
+function sasiedniTowarzysze(towarzysz, towarzysze) {
+  const zetony = a => canvas?.scene ? a.getActiveTokens(true).filter(t => t.scene === canvas.scene).map(polaZetonu) : [];
+  const pola = zetony(towarzysz);
+  if (!pola.length) return [];
+  const inni = towarzysze.filter(t => t !== towarzysz);
+  const uuidy = sasiedniCzlonkowie(pola, inni.map(t => ({ uuid: t.uuid, pola: zetony(t) })));
+  return inni.filter(t => uuidy.includes(t.uuid));
+}
+
+/**
+ * Bezpieczny Splot: dane przycisku „Nałóż” z premią Broń się (Intuicja towarzysza do Obrony) dla wskazanych postaci
+ * innych niż towarzysz, do początku następnej tury właściciela. Wartość liczona z towarzysza, nie z celu.
+ */
+function nakladanieSplotu(aktor, towarzysz, z, splot) {
+  return {
+    nazwa: `${z.nazwa} (${splot.zrodlo})`, img: IKONY_PRZEDMIOTOW.efekt, klucz: `komenda:${aktor.uuid}:obrona:splot`, aktor: aktor.uuid,
+    zrodlo: `${aktor.name}: ${splot.zrodlo}`, tury: 1, koniec: "nastepnaTuraUzywajacego", liczy: aktor.uuid, coIle: 1, stany: [],
+    efekty: efektyRzucajacego([{ rodzaj: "statystyka", cel: "obrona", wartosc: 1, naPoziom: "intuicja" }], puleAtrybutow(towarzysz.system)),
+    cele: [...game.user.targets].filter(t => t.actor && t.actor.uuid !== towarzysz.uuid).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }))
+  };
 }
 
 /* ---------- Więź Empatyczna ---------- */

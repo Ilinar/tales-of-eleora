@@ -7,6 +7,20 @@ skrypty:
   # Poziom 5 – Cięcie: jeden test Ataku na trzech przeciwników.
   - skrypt: zamaszystyAtakBestii
     odPoziomu: 5
+  # Poziom 6 – Bezpieczne Rozbicie: Rozbicie dodaje też Zasłonę do twojej Obrony.
+  - skrypt: bezpieczneRozbicie
+    odPoziomu: 6
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 4 – Rozbicie: kara do Obrony przeciwnika równa twojej Zasłonie, do początku twojej następnej tury.
+  - odPoziomu: 4
+    nazwa: Rozbicie
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    efekty:
+      - pula: obrona
+        wartosc: -1
+        naPoziom: zaslona
 ---
 ## Poziom 1 – Balans
 
@@ -26,6 +40,8 @@ Po użyciu akcji Zasłona przeciwnicy, którzy cię atakują, prowokują Atak Ok
 > **Rozbicie** (akcja Zasłony)
 > Zamiast zasłaniać się tarczą, używasz jej, by rozbić obronę przeciwnika – gdy używasz akcji Zasłony, zamiast dodawać bonus z Zasłony do swojej Obrony, odejmujesz go od Obrony jednego z sąsiadujących przeciwników; ta kara nie ulega zmniejszeniu, nawet jeśli już użyłeś Zasłony w tej turze. Ta kara utrzymuje się przez jedną rundę.
 
+*W Foundry: zaznacz przeciwnika i kliknij „Rozbicie” na liście akcji. Zużywa to Akcję, ale Zasłona nie trafia do twojej Obrony. Karta w czacie ma przycisk „Nałóż”: przeciwnik ma w oknie obrony tyle kości mniej, ile wynosi twoja Zasłona, do początku twojej następnej tury. Tego, czy przeciwnik stoi obok ciebie, system nie sprawdza.*
+
 ## Poziom 5 – Cięcie
 
 > **Cięcie** (akcja Ataku)
@@ -36,6 +52,8 @@ Po użyciu akcji Zasłona przeciwnicy, którzy cię atakują, prowokują Atak Ok
 ## Poziom 6 – Bezpieczne Rozbicie
 
 Rozbicie jednocześnie dodaje teraz bonus z Zasłony do twojej Obrony i nakłada karę na przeciwnika.
+
+*W Foundry: „Rozbicie” z listy akcji oznacza też twoją Zasłonę jako użytą, więc okno obrony liczy ją jak zwykle do początku twojej następnej tury.*
 
 ## Poziom 7 – Szybka Zasłona
 

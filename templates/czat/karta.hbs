@@ -179,6 +179,11 @@
           {{/if}}
         </div>
         {{/if}}
+        {{#if okazjeOpis}}
+        <div class="przyciski">
+          {{#each okazjeOpis}}<button type="button" data-akcja="okazyjny" data-cel="{{../i}}" data-przeciw="{{przeciw}}" data-tooltip="{{localize "EL.Karta.okazyjnyOpis" zrodlo=zrodlo}}"><i class="fa-solid fa-khanda"></i> {{localize "EL.Karta.okazyjny" nazwa=nazwa}}</button>{{/each}}
+        </div>
+        {{/if}}
         {{#each preparaty}}
         <p class="preparat"><strong>{{nazwa}}</strong> ({{zrodlo}}){{#if opis}}: {{opis}}{{/if}}</p>
         {{/each}}

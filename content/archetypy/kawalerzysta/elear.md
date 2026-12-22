@@ -2,6 +2,22 @@
 typ: typ
 nazwa: Elear
 archetyp: Kawalerzysta
+# Efekty nakładane przyciskiem „Nałóż” (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 4 – Osłanianie: Wierzchowiec dostaje premię twojej Zasłony do początku twojej następnej tury.
+  - odPoziomu: 4
+    nazwa: Osłanianie
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    efekty:
+      - pula: obrona
+        wartosc: 1
+        naPoziom: zaslona
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 4 – Osłanianie: po Zasłonie przycisk „Nałóż” z efektem tego poziomu.
+  - skrypt: poZaslonie
+    odPoziomu: 4
 ---
 ## Poziom 1 – Na Wroga!
 
@@ -19,6 +35,8 @@ Szansa na złamanie kopii spada – od tego momentu po ataku kopią rzuć kostk�
 ## Poziom 4 – Osłanianie
 
 Gdy używasz Zasłony, twój Wierzchowiec otrzymuje taką samą premię do Obrony jak ty.
+
+*W Foundry: zaznacz Wierzchowca i użyj Zasłony. Wiadomość o Zasłonie ma przycisk „Nałóż”: Wierzchowiec dostaje w oknie obrony tyle kości, ile wynosi twoja Zasłona, do początku twojej następnej tury.*
 
 ## Poziom 5 – Niepowstrzymana Szarża
 

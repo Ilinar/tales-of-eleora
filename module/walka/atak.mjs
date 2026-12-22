@@ -8,7 +8,7 @@ import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
 import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, atakBezCelowania, preparatyPostaci,
-  wierszePreparatow, kontraObroncy, przekierowanieObroncy } from "../rules/skrypty.mjs";
+  wierszePreparatow, kontraObroncy, przekierowanieObroncy, celowanieOdInnych, wierszeObronyPrzeciw, okazjeObroncy } from "../rules/skrypty.mjs";
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
@@ -111,6 +111,14 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   const naKogo = wpis?.nazwa || (wpis ? L("EL.Celowanie.dowolnyCel") : "");
   if (p.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: p.celowanie * mody.celowanie, opis: naKogo });
   if (p.odsloniecie) w.push({ etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: p.odsloniecie * mody.celowanie, opis: cel.nazwa ?? "" });
+  // Celowanie innych postaci na tym celu: Oznaczenie Zwiadowcy (Wspólny Cel) i znaczniki właściciela towarzysza
+  // (Sokolnik). Atak ich nie zużywa.
+  if (!atakBezCelowania(zdolnosc)) {
+    for (const x of celowanieOdInnych(celowanieInnych(aktor, cel), { wlasne: p.celowanie + p.odsloniecie, limit: aktor.limitCelowania })) {
+      w.push({ etykieta: `${x.zrodlo} (${x.kto})`, wartosc: x.poziom * mody.celowanie, atut: true,
+        opis: game.i18n.format("EL.Walka.opisCelowaniaInnych", { ile: x.poziom, cel: cel.nazwa ?? "" }) });
+    }
+  }
   // Reakcje broni przygotowane przed atakiem: zmieniają obrażenia. Precyzja daje też kości ponad limit Celowania,
   // jeśli postać ma ich więcej niż 1 (zakładka „Ustawienia”).
   if (p.precyzja) w.push({ etykieta: "EL.Walka.precyzja", wartosc: p.precyzja * kosciPrecyzji(mody.precyzja).ponadLimit, premiaPenetracji: p.precyzja,
@@ -250,8 +258,23 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   return w;
 }
 
+/**
+ * Postacie świata ze skryptem Wspólnego Celu (Zwiadowca, Sokolnik), które mają wpis Celowania na celu ataku.
+ * `wlasciciel`: to właściciel atakującego Zwierzęcego Towarzysza. Bez wskazanego celu nic.
+ */
+function celowanieInnych(aktor, cel) {
+  if (!cel.aktor || !game.actors) return [];
+  const swiat = aktor.type === "bestia" ? aktorSwiata(aktor, game.actors) : null;
+  const wlasciciele = swiat ? wlascicieleTowarzysza(uuidSwiata(swiat), game.actors.contents) : [];
+  return game.actors.contents
+    .filter(a => a.uuid !== aktor.uuid && a.id !== aktor.id && a.uuid !== cel.aktor
+      && (a.system?.skrypty ?? []).some(x => x.skrypt === "wspolneOznaczenie" || x.skrypt === "celowanieTowarzysza"))
+    .map(a => ({ nazwa: a.name, skrypty: a.system.skrypty, wpis: znajdzWpis(a.system.walka?.cele ?? [], cel), wlasciciel: wlasciciele.includes(a) }))
+    .filter(x => x.wpis);
+}
+
 /** Prostokąt żetonu w polach siatki (do sprawdzania sąsiedztwa). */
-function polaZetonu(t) {
+export function polaZetonu(t) {
   const d = t.document, rozmiar = canvas.grid.size;
   return { x: d.x / rozmiar, y: d.y / rozmiar, w: d.width, h: d.height };
 }
@@ -296,6 +319,12 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const limitCelow = limitCelowAtaku({ zamach: aktor.system.walka.zamach, efekty: aktor.system.atuty ?? [], skrypt: zdolnosc?.skrypt ?? "" });
   const miejsce = await new Roll("1d6").evaluate();
   const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "", premiaPenetracji: 0, nadwyzka: 0, poziomyStanow: {}, stanyAtutow: [], preparaty: [] };
+  // Atak Okazyjny: trafienie z Wystawieniem daje innym przycisk Ataku Okazyjnego na trafionego (czat/karty.mjs).
+  if (okazyjny) {
+    efekty.okazyjny = true;
+    const wystawienie = (aktor.system.skrypty ?? []).find(x => x.skrypt === "wystawienie");
+    if (wystawienie) efekty.wystawienie = wystawienie.zrodlo;
+  }
   // Przyciski „Nałóż” na karcie: zdolność, broń i receptury zaznaczonych preparatów (dopisywane przed rzutem).
   const nakladanie = [zdolnosc?.nakladanie, daneNakladania(aktor, item)].filter(Boolean);
   // Wybrana Ofiara: zaznaczona pozycja sprawia, że atak zużywa tylko ostatni znacznik Celowania.
@@ -419,9 +448,10 @@ export async function przeladuj(aktor, item, { koszt = "akcja" } = {}) {
 
 /**
  * Wiersze puli obrony: Obrona + Zasłona (jeśli użyta) + reakcja + mody Fizyczny i Psychiczny (jak w Roll20).
- * `atakujacy` ({token, aktor} uuid): Celna Obrona liczy Celowanie obrońcy na atakującym.
+ * `atakujacy` ({token, aktor} uuid): Celna Obrona i Pojedynek liczą Celowanie obrońcy na atakującym, a Niewyczuwalna
+ * obecność atakującego zabiera Intuicję (zaznaczona, gdy obrońca jest `zaskoczony`).
  */
-function wierszeObrony(aktor, reakcja, atakujacy = null) {
+function wierszeObrony(aktor, reakcja, atakujacy = null, { zaskoczony = false } = {}) {
   const s = aktor.system;
   const w = [{ etykieta: "EL.Obrona.nazwa", wartosc: s.obrona.wartosc }];
   if (s.zaslona.uzyta) w.push({ etykieta: "EL.Zaslona.nazwa", wartosc: s.zaslona.wartosc });
@@ -445,6 +475,11 @@ function wierszeObrony(aktor, reakcja, atakujacy = null) {
     const poziom = Math.min(aktor.limitCelowania, znajdzWpis(s.walka?.cele ?? [], atakujacy)?.poziom ?? 0);
     w.push(...wierszeObronyZCelowania(s.atuty ?? [], poziom)
       .map(x => ({ ...x, opis: game.i18n.format("EL.Walka.opisCelnejObrony", { ile: poziom }) })));
+    const kto = fromUuidSync(atakujacy.aktor, { strict: false });
+    w.push(...wierszeObronyPrzeciw({ skryptyObroncy: s.skrypty ?? [], skryptyAtakujacego: kto?.system?.skrypty ?? [], reakcja, celowanie: poziom,
+      intuicja: s.atrybuty?.intuicja?.pula ?? 0, zaskoczony, atakujacy: kto?.name ?? "" })
+      .map(x => ({ ...x, opis: x.pojedynek ? game.i18n.format("EL.Walka.opisPojedynku", { ile: x.pojedynek })
+        : game.i18n.localize("EL.Walka.opisBezIntuicji") })));
   }
   // Obrona warunkowa z karty (np. „przeciw strzałom +2”), do zaznaczenia.
   for (const b of s.obrona.warunkowe ?? []) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa, wartosc: b.wartosc, aktywne: false });
@@ -495,8 +530,17 @@ export function migawkaObrony(aktor, reakcja, niesasiedni = false, atak = true) 
     pierwszePancerz: premiaPierwszegoTrafienia(aktor.system.atuty ?? [], aktor.pamiec, "pancerz").wartosc,
     // Zdolności obrońcy po chybionym ataku: obrażenia dla atakującego (Walnięcie Tarczą, Żółwia Przewaga) i przycisk
     // przekierowania po Uniku (Przekierowanie). Karta ataku liczy je z wyniku (czat/karty.mjs → wynikCelu).
-    ...kontraMigawki(aktor)
+    ...kontraMigawki(aktor),
+    // Ataki Okazyjne innych na atakującego (Kontratak, Trening Towarzysza): skrypty obrońcy i właścicieli towarzysza.
+    ...okazjeMigawki(aktor)
   };
+}
+
+function okazjeMigawki(aktor) {
+  const wlasciciele = aktor.type === "bestia" && game.actors
+    ? wlascicieleTowarzysza(uuidSwiata(aktorSwiata(aktor, game.actors)), game.actors.contents) : [];
+  const okazje = okazjeObroncy(aktor.system.skrypty ?? [], wlasciciele.map(w => w.system?.skrypty ?? []));
+  return okazje.length ? { okazje } : {};
 }
 
 function kontraMigawki(aktor) {
@@ -615,7 +659,7 @@ export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, nie
   let obrona;
   let wybraneWiersze = [];
   const tytul = `${game.i18n.localize("EL.Reakcja." + reakcja)}: ${aktor.name}`;
-  const wiersze = [...wierszeObrony(aktor, reakcja, atakujacy), ...wierszeUlgObrony(aktor, reakcja)];
+  const wiersze = [...wierszeObrony(aktor, reakcja, atakujacy, { zaskoczony: migawka.zaskoczony }), ...wierszeUlgObrony(aktor, reakcja)];
   const minimum = minimumObrony(aktor);
   if (game.settings.get(SYSTEM_ID, "trybObrony") === "prog") {
     // Stały próg: bez rzutu, karta obrony pokazuje próg z rozbiciem.

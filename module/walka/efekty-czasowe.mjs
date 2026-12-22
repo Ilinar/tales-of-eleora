@@ -2,11 +2,12 @@
  * Efekty czasowe w grze: przyciski „Nałóż” na karcie czatu, osobny wpis na karcie postaci (Item „efekt”)
  * i odliczanie na końcu tury postaci, która ma efekt. Zasady odliczania: rules/efekty-czasowe.mjs.
  */
-import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, STANY, TYPY_OBRAZEN } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, STANY, TYPY_OBRAZEN, WARTOSCI_UZYWAJACEGO } from "../config.mjs";
 import {
   maCzasowy, poTurze, ktoOdlicza, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy,
-  liczbaRazy, pomnozEfekt, warunekZAtaku
+  liczbaRazy, pomnozEfekt, warunekZAtaku, wartosciUzywajacego, koniecPrzyUzyciu
 } from "../rules/efekty-czasowe.mjs";
+import { koniecZeSkryptow } from "../rules/skrypty.mjs";
 import { daneKrwawienia } from "../rules/krwawienie.mjs";
 import { puleAtrybutow } from "../rules/atuty.mjs";
 import { rozstrzygnijSpor } from "../rules/starcie.mjs";
@@ -22,7 +23,8 @@ const F = (k, d) => game.i18n.format(k, d);
 /** Jeden efekt słowami: „Obrona −4”, „Atak +2 k6”. */
 function opisEfektu(e) {
   const cel = e.cel ? L(etykietaCelu(e.cel, e.rodzaj)) : "";
-  const razy = e.naPoziom && ATRYBUTY[e.naPoziom] ? ` × ${L(ATRYBUTY[e.naPoziom].etykieta)}` : "";
+  const mnoznik = ATRYBUTY[e.naPoziom] ?? WARTOSCI_UZYWAJACEGO[e.naPoziom];
+  const razy = e.naPoziom && mnoznik ? ` × ${L(mnoznik.etykieta)}` : "";
   const ile = `${e.wartosc < 0 ? "−" : "+"}${Math.abs(e.wartosc)}${razy}`;
   switch (e.rodzaj) {
     case "pula": return `${cel} ${ile} k6`;
@@ -74,13 +76,21 @@ export function opisCzasuEfektu(system) {
 /**
  * Dane przycisków „Nałóż” dla zaklęcia, okrzyku, receptury, atutu, zdolności albo broni: co nałożyć i na kogo (cele zaznaczone
  * w chwili użycia). Null, gdy przedmiot niczego nie nakłada.
+ * `naPoziom` liczy się z pul atrybutów używającego albo z jego Parowania i Zasłony (config.WARTOSCI_UZYWAJACEGO).
+ * `liczy`: uuid postaci, której tura odlicza efekt (`turaBiezaca`: ta, która ma teraz turę). Skrypt postaci może
+ * zmienić koniec efektu zdolności (Mistrzowska Obrona).
  */
 export function daneNakladania(aktor, item) {
   const czasowy = item?.system?.czasowy;
   if (!maCzasowy(czasowy)) return null;
+  const zeSkryptu = item.type === "zdolnosc" ? koniecZeSkryptow(aktor.system?.skrypty ?? [], item.name) : null;
+  // Walka, w której bierze udział używający (jak przy Podpalonej Broni, walka/preparaty.mjs).
+  const walka = game.combats?.find(c => c.started && c.combatants.some(x => x.actor?.uuid === aktor.uuid));
+  const { koniec, liczy } = koniecPrzyUzyciu(zeSkryptu ?? czasowy.koniec ?? "turaCelu", aktor.uuid, walka?.combatant?.actor?.uuid ?? "");
+  const pule = { ...puleAtrybutow(aktor.system), ...wartosciUzywajacego(aktor.system) };
   return {
     nazwa: czasowy.nazwa || item.name, img: item.img, klucz: item.uuid, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${item.name}`,
-    tury: czasowy.tury, koniec: czasowy.koniec ?? "turaCelu", coIle: czasowy.coIle ?? 1, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy.efekty), puleAtrybutow(aktor.system)), stany: foundry.utils.deepClone(czasowy.stany),
+    tury: czasowy.tury, koniec, liczy, coIle: czasowy.coIle ?? 1, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy.efekty), pule), stany: foundry.utils.deepClone(czasowy.stany),
     ...(item.type === "bron" ? { bron: true, prog: item.system.progEfektu } : {}),
     cele: [...game.user.targets].filter(t => t.actor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }))
   };
@@ -104,7 +114,7 @@ const stanyZEfektem = d => d.stany.filter(s => !krwawi(s) && s.stan in STANY);
 /** Co nakłada przedmiot, słowami: efekty i stany ze wspólnym czasem, potem Krwawienia. */
 function opisNakladania(d, krwawienia = d.stany.filter(krwawi)) {
   const wspolne = [opisEfektow(d.efekty), opisStanow(stanyZEfektem(d))].filter(Boolean);
-  return [wspolne.length ? [...wspolne, opisCzasu(d, nazwaAktora(d.aktor))].join(", ") : "", ...krwawienia.map(opisStanu)].filter(Boolean).join("; ");
+  return [wspolne.length ? [...wspolne, opisCzasu(d, nazwaAktora(d.liczy || d.aktor))].join(", ") : "", ...krwawienia.map(opisStanu)].filter(Boolean).join("; ");
 }
 
 /** Imię aktora z uuid (pusty tekst, gdy go już nie ma). */
@@ -180,7 +190,8 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane: d, kluc
     const system = {
       efekty: d.efekty, stany, tury: d.tury, swiezy, zrodlo: d.zrodlo, klucz: d.klucz, aktywna: true,
       // Wiadomość sprzed pola „koniec”: wartość z przedmiotu, który nakłada efekt.
-      koniec: d.koniec ?? fromUuidSync(d.klucz, { strict: false })?.system?.czasowy?.koniec ?? "turaCelu", uzywajacy: d.aktor ?? ""
+      // `liczy`: postać, której tura odlicza efekt (reakcja w cudzej turze: ta, która miała turę).
+      koniec: d.koniec ?? fromUuidSync(d.klucz, { strict: false })?.system?.czasowy?.koniec ?? "turaCelu", uzywajacy: d.liczy || d.aktor || ""
     };
     // Ten sam efekt drugi raz: liczy się od nowa, zamiast się sumować.
     const stare = aktor.items.filter(i => i.type === "efekt" && i.system.klucz === d.klucz).map(i => i.id);

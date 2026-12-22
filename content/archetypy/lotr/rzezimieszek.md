@@ -19,6 +19,11 @@ czasowy:
     koniec: turaUzywajacego
     stany:
       - stan: zmeczenie
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 9 – Wystawienie: trafienie Atakiem Okazyjnym daje innym przycisk Ataku Okazyjnego na trafionego.
+  - skrypt: wystawienie
+    odPoziomu: 9
 ---
 ## Poziom 1 – Podstępny Atak
 
@@ -59,6 +64,8 @@ Gdy znajdujesz się na Pełnej Flance, flankowany przeciwnik zostaje Osaczony.
 ## Poziom 9 – Wystawienie
 
 > Zawsze gdy trafisz przeciwnika Atakiem Okazyjnym, prowokuje on Ataki Okazyjne wszystkich sąsiadujących z nim postaci.
+
+*W Foundry: gdy twój Atak Okazyjny trafi, karta ataku ma przy trafionym przycisk „Atak Okazyjny” z jego imieniem. Przycisk widzą wszyscy gracze: kliknij go, mając zaznaczony swój żeton (albo bez zaznaczenia, wtedy działa twoja postać), a otworzy się okno Ataku Okazyjnego na tego przeciwnika, które zużywa Reakcję. Tego, kto stoi obok przeciwnika, system nie sprawdza.*
 
 ## Poziom 10 – Dziura w całym
 

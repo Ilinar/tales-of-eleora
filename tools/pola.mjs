@@ -13,7 +13,7 @@ import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
-  CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA
+  CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -202,7 +202,7 @@ function sprawdzPole(klucz, def, wartosc) {
  * Reakcja obronna innym atrybutem: „- zamiana: unik|parowanie” + atrybut albo umiejetnosc (sukcesy osobnego testu).
  * Inna umiejętność zamiast zwykłej: „- zamianaUmiejetnosci: walkaWrecz” (albo „atak”: każdy atak bronią) + umiejetnosc
  * (którą testujesz zamiast niej), opcjonalnie rodzajBroni i nazwaBroni (fragment nazwy broni) i zawsze.
- * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, obrazenia i stan),
+ * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula; w „czasowy” także parowanie, zaslona, zaslonaPolowa używającego), typ (typ obrażeń, obrazenia i stan),
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
  * atak (rodzaj ataku: bron, stan, pula i celowanie w oknie ataku; przy reakcji tylko „okazyjny”), odPoziomu (1–10, tylko archetyp i typ), droga (nazwa
  * drogi Mazari: efekt poziomu tej drogi, tylko typ), rosnie (true/false, tylko w „czasowy”:
@@ -312,7 +312,9 @@ function sprawdzEfekty(lista, def = {}) {
       if (!maNaPoziom(wynik)) {
         throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka”, „pula”, „zamiastZbroi” i „bron: ${ZA_KAZDE_BRONI.join("|")}”`);
       }
-      wynik.naPoziom = sprawdzPole(`${gdzie}: naPoziom`, wybor(rodzaj === "pula" ? { ...ATRYBUTY, ...UMIEJETNOSCI } : ATRYBUTY), e.naPoziom);
+      // W efekcie nakładanym przy „statystyka” i „pula” także Parowanie albo Zasłona używającego (Obrona, Rozbicie).
+      const uzywajacego = def.nakladany && ["statystyka", "pula"].includes(rodzaj) ? WARTOSCI_UZYWAJACEGO : {};
+      wynik.naPoziom = sprawdzPole(`${gdzie}: naPoziom`, wybor({ ...ATRYBUTY, ...(rodzaj === "pula" ? UMIEJETNOSCI : {}), ...uzywajacego }), e.naPoziom);
     }
     if (rodzaj === "obrazenia") {
       if (e.typ === undefined) throw new Error(`${gdzie}: przy „obrazenia” podaj „typ” (${Object.keys(TYPY_OBRAZEN).join(", ")})`);

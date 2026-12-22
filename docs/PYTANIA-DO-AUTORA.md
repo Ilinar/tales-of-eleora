@@ -197,6 +197,11 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     celu? Czy cel bez Pancerza też się liczy? Przyjęte: tak i tak.
 79. **Skrzydła** (Mazari, kilka broni miotanych w jednym Ataku): czy każda broń przechodzi przez Pancerz osobno, czy
     obrażenia się sumują i Pancerz odejmuje się raz? Przyjęte: każda broń osobno, Przebicia liczą się raz.
+80. **Mistrzowska Obrona** (Obrońca): czy „towarzysz” przy Obronie znaczy „sojusznik”? Przyjęte: tak, efekt działa
+    na każdy wskazany cel.
+81. **Analiza i Wsparcie** (Alchemik, Medyk Bojowy): jak długo trwa premia? Przyjęte: aż ktoś ją usunie.
+82. **Kontratak** (Mistrz Stada): czy wymaga Przygotowania albo sąsiedztwa? Przyjęte: przycisk Ataku Okazyjnego
+    pojawia się bez sprawdzania, a atak kosztuje Reakcję.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).

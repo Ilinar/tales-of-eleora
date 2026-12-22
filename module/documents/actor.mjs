@@ -11,6 +11,7 @@ import { dodajCelowanie, dodajCelowanieWielu, znajdzWpis, kosciPrecyzji, MAX_CEL
 import { celowanieJakPrecyzja, celeZamachu, wieleOznaczen, celeAkcjiCelowania } from "../rules/atuty.mjs";
 import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapiszZdarzenia, ileZdarzen } from "../rules/pamiec.mjs";
 import { partnerzyWiezi } from "../rules/towarzysze.mjs";
+import { poZaslonie } from "../rules/skrypty.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -581,16 +582,18 @@ export class EleoraActor extends Actor {
    * Reakcja broni Precyzja (reakcja Celowania): na wybranym przeciwniku Celowanie +1 (najwyżej limitCelowania) i następny atak
    * na niego omija 1 punkt Pancerza więcej. Zużywa Reakcję. Liczba kości jest w ustawieniach postaci; kości ponad
    * pierwszą dolicza okno ataku. `koszt`: „darmowa” nie zużywa Reakcji (Kwiat, Kogucia Szarża).
+   * Zwraca true, gdy wybrano cel.
    */
   async precyzja({ koszt = "reakcja" } = {}) {
     const cel = await this.wybierzCelCelowania();
-    if (!cel) return;
+    if (!cel) return false;
     const { celowanie, ponadLimit } = kosciPrecyzji(this.system.modDomyslne.precyzja);
     const cele = dodajCelowanie(this.system.walka.cele, cel, { ile: celowanie, precyzja: 1, limit: this.limitCelowania });
     const poziom = znajdzWpis(cele, cel).poziom;
     await this.update({ "system.walka.cele": cele, ...this.#zuzycie(koszt) });
     await naCzat(game.i18n.format(ponadLimit ? "EL.Czat.precyzjaKosci" : "EL.Czat.precyzja",
       { nazwa: this.name, cel: EleoraActor.nazwaCelu(cel), poziom, ile: ponadLimit }), { aktor: this });
+    return true;
   }
 
   /** Dodaje przeciwnika na listę bez Celowania (przeciągnięcie aktora na kartę). */
@@ -680,14 +683,21 @@ export class EleoraActor extends Actor {
     await naCzat(game.i18n.format("EL.Czat.zamach", { nazwa: this.name, ile: celeZamachu(this.system.atuty ?? []) }), { aktor: this });
   }
 
-  /** Zasłona: Akcja (`koszt: "darmowa"`: nic, Odruch Obronny), do początku następnej tury dodaje Zasłonę do Obrony. */
+  /**
+   * Zasłona: Akcja (`koszt: "darmowa"`: nic, Odruch Obronny), do początku następnej tury dodaje Zasłonę do Obrony.
+   * Zdolności ze skryptem `poZaslonie` (Bezpieczeństwo, Osłanianie) dają w wiadomości przycisk „Nałóż” dla wskazanych.
+   */
   async uzyjZaslony({ koszt = "akcja" } = {}) {
     await this.update({ "system.zaslona.uzyta": true, ...this.#zuzycie(koszt) });
     // Charyzmatyczna Obrona: okno obrony może policzyć atrybut zamiast premii Tarczy, więc czat o tym przypomina.
     const zamiana = (this.system.atuty ?? []).find(e => e.rodzaj === "zamiana" && e.cel === "zaslona" && ATRYBUTY[e.atrybut]);
     const tekst = game.i18n.format("EL.Czat.zaslona", { nazwa: this.name, wartosc: this.system.zaslona.wartosc })
       + (zamiana ? ` ${game.i18n.format("EL.Czat.zaslonaZamiana", { atut: zamiana.zrodlo ?? "", atrybut: game.i18n.localize(ATRYBUTY[zamiana.atrybut].etykieta) })}` : "");
-    await naCzat(tekst, { aktor: this });
+    const skrypty = poZaslonie(this.system.skrypty ?? []);
+    // Import w chwili użycia: walka/efekty-czasowe.mjs sięga do kart czatu, które importują dokumenty.
+    const { daneNakladania } = skrypty.length ? await import("../walka/efekty-czasowe.mjs") : {};
+    const nakladanie = skrypty.map(x => daneNakladania(this, this.items.get(x.id))).filter(Boolean);
+    await naCzat(tekst, { aktor: this, ...(nakladanie.length ? { nakladanie: nakladanie.map(d => ({ ...d, uzycie: true })) } : {}) });
   }
 
   /* ---------- Dane do formuł ---------- */
