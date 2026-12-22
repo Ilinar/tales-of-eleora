@@ -25,27 +25,27 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 1.13: Trudność testu
 - [x] Etap 1.14: Większe obrażenia z Krwawienia i trucizn
 - [x] Etap 1.15: Kość Heroizmu poza limitem
-- [ ] Przegląd etapu 1
+- [x] Przegląd etapu 1
 - [x] Etap 2.1: Kara dla przeciwnika
 - [x] Etap 2.2: Pamięć przez kilka tur
 - [x] Etap 2.3: Inny wynik ataku
 - [x] Etap 2.4: Preparaty alchemiczne w walce
 - [x] Etap 2.5: Automatyczne warunki (Szał, Powalenie, Unieruchomienie, rodzaj broni)
-- [ ] Przegląd etapu 2
+- [x] Przegląd etapu 2
 - [x] Etap 3.1: Kości Brawury i Łzy Svara
 - [x] Etap 3.2: Ataki na wiele celów
 - [x] Etap 3.3: Mutacje i kalectwa
 - [x] Etap 3.4: Projekt Zwierzęcych Towarzyszy i obszarów na mapie (bez kodu, do decyzji użytkownika)
-- [ ] Przegląd etapu 3
+- [x] Przegląd etapu 3
 - [x] Etap 4.1: Cechy pozytywne i plemienne
 - [x] Etap 4.2: Cechy negatywne
 - [x] Etap 4.3: Zdolności ogólne
 - [x] Etap 4.4: Zdolności bojowe (A–P)
 - [x] Etap 4.5: Zdolności bojowe (R–Ż)
 - [x] Etap 4.6: Szkoły Fechtunku
-- [ ] Przegląd etapu 4
+- [x] Przegląd etapu 4
 - [x] Etap 5: Magia
-- [ ] Przegląd etapu 5
+- [x] Przegląd etapu 5
 
 ## Atuty według partii
 
