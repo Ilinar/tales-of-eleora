@@ -43,16 +43,12 @@ może deklaratywnie zmieniać (w YAML):
 Najdziwniejsze atuty dostają krótki skrypt.
 
 ### Magia: najważniejsze elementy
-> **Zapowiedziana przebudowa magii (informacja od użytkownika, 2026-12-17).** Autor przebudowuje magię, dlatego
-> systemu magii nie ruszamy bardziej, niż to konieczne. Zasady mają w większości zostać. Zmiany, o których wiadomo
-> (nieoficjalnie, „podobno”):
+> **Magia w obecnym kształcie (decyzja użytkownika).** Autor przebudowuje magię, ale robimy ją według obecnej
+> strony, bo łatwiej ją potem poprawić niż robić od nowa (`docs/PODRECZNIK-PLAN.md`, etap 5). Zapowiedziane,
+> nieoficjalne zmiany, na które kod ma być gotowy (liczby w jednym miejscu w `module/config.mjs`):
 > - każde Wzmocnienie podnosi Trudność o **2**, a nie o Poziom zaklęcia;
-> - zmienią się liczby w zaklęciach (Poziomy, Trudności), więc nie wprowadzamy kompendium słów ani zaklęć
->   ze starych danych;
-> - Koncentracja wpływa na Moc **tylko wtedy, gdy jest ujemna**. Obecny kod (`rules/magia.mjs`, wzór z Roll20)
->   dolicza do Mocy całą Koncentrację, więc przy przebudowie trzeba to zmienić.
->
-> Etapy 4 i 5 czekają na nowe zasady. Do tego czasu tylko poprawki błędów.
+> - zmienią się liczby w zaklęciach (Poziomy, Trudności), więc trzymamy je w plikach treści do edycji przez autora;
+> - Koncentracja wpływa na Moc **tylko wtedy, gdy jest ujemna**.
 
 - **Wspólne dla wszystkich form**: Koncentracja = Wola; −1 za każdą akcję lub reakcję Inkantacji (już działa),
   −1 za turę bez Inkantacji; po rzuceniu lub zerwaniu wraca do wartości wyjściowej; poniżej 0 bez Inkantacji
@@ -77,17 +73,13 @@ Najdziwniejsze atuty dostają krótki skrypt.
 
 ### Duże prace do zrobienia, w kolejności
 
-1. **Poprawki i życzenia z testów** (`docs/UWAGI-Z-TESTOW.md`) oraz sprawy, które strona zasad rozstrzyga inaczej
-   niż system (`docs/PYTANIA-DO-AUTORA.md`, część „Do poprawki w systemie”, np. Hart).
-2. **Obszary na mapie** (etap 7): najpierw przycisk „Rzuć” przy preparatach, potem obszar, który gracz kładzie na
-   mapie z karty czatu albo karty postaci; żetony w środku stają się celami, efekt nakłada „Nałóż”. Wzór z WFRP4e
-   trzeba najpierw podejrzeć na komputerze, na którym ten system jest. Projekt: `docs/ATUTY-PROJEKT-POZIOM-3.md`.
-3. **Wybór wariantu po przeciągnięciu atutu** (etap 7): jeden „pusty” atut, który pyta o wariant, jak specjalizacje
-   w WFRP4e (też podejrzeć na tamtym komputerze).
-4. **Składanie formuł magii** (etap 4): można przygotować bez nowych zasad, z łatwą podmianą poziomów i Trudności.
-5. **Reakcja „Oddanie inicjatywy”** (część „Otwarte sprawy”).
-6. **Magia Arkanów, Wiary, Dzika Magia i Emanacje** (etapy 4 i 5): czekają na przebudowę magii u autora. Po niej
-   przejrzeć też atuty magiczne (opisy sprzed przebudowy).
+1. **Podręcznik w Foundry** (`docs/PODRECZNIK-PLAN.md`, postęp w `docs/PODRECZNIK-STAN.md`): zdolności typów
+   i plemion z działaniem (także położenie żetonów i „Rzuć” przy preparatach), magia w obecnym kształcie (formuły,
+   Litanie, magia emocji), czas wolny i podróż, test ciągły, Oddanie inicjatywy, ekwipunek i zioła ze strony.
+2. **Poprawki i życzenia z testów** (`docs/UWAGI-Z-TESTOW.md`).
+3. **Na komputerze z Foundry i WFRP4e:** obszar kładziony na mapie przez gracza (żetony w środku stają się celami,
+   efekt nakłada „Nałóż”; projekt: `docs/ATUTY-PROJEKT-POZIOM-3.md`) oraz jeden „pusty” atut, który po przeciągnięciu
+   pyta o wariant, jak specjalizacje w WFRP4e. Najpierw podejrzeć oba w WFRP4e.
 
 Kolejność ustalona z użytkownikiem 2026-12-16:
 1. **Rdzeń**: karta, testy, walka, dwa rodzaje obrażeń, licznik akcji, stany, szkielet atutów (zbudowany, 0.2.1).
@@ -95,16 +87,10 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    **2b. Wszystkie funkcje starej karty z Roll20** (dodane 2026-12-17, zbudowane, opis niżej).
 3. ~~Okrzyki i alchemia~~: wchłonięte przez etap 2b. W to miejsce (decyzja użytkownika 2026-12-17):
    **Lista akcji i reakcji** na zakładce Bitwa (zbudowana, opis niżej).
-4. **Magia Arkanów** (na bazie przedmiotu `zaklecie` z etapu 2b). **Wstrzymane do przebudowy magii u autora**
-   (zob. „Magia: najważniejsze elementy”). Gdy przyjdą nowe zasady, na start: Wzmocnienie = Trudność +2
-   (`trudnoscZaklecia` w `rules/magia.mjs`, test w `test/rules.test.mjs`, opis w `lang/pl.json` i `CONTRIBUTING.md`)
-   oraz Koncentracja w Mocy tylko poniżej 0.
-   Bez czekania na nowe zasady można przygotować samo **składanie formuł**, jako osobną pracę po poprawkach z testów
-   (decyzja użytkownika). Poziomy i Trudności muszą dać się łatwo podmienić; kompendium słów i zaklęć dalej czeka.
-5. **Magia Wiary + Dzika Magia / Emanacje**. Też wstrzymane do przebudowy. Wspólne dla form, czego kod jeszcze nie ma: spadek Koncentracji
-   w turze bez Inkantacji, kara do Mocy przy ujemnej Koncentracji, skutki nieudanej Inkantacji według typu magii
-   (Arkana: Fiz., Wiara: Zerwanie i Zmęczenie, Emanacje: Wybuch Mocy). Przed etapem przeczytać na stronie Emanacje,
-   Dziką Magię i Barda.
+4. **Magia Arkanów**: w obecnym kształcie ze strony, w pracy „Podręcznik w Foundry” (`docs/PODRECZNIK-PLAN.md`,
+   etap 5): Słowa Mocy i formuły jako przedmioty, liczby do edycji w plikach treści.
+5. **Magia Wiary + Dzika Magia / Emanacje**: tak samo, w tej samej pracy (wspólne zasady Koncentracji, skutki
+   nieudanej Inkantacji według formy, Litanie, magia emocji, Bard).
 6. **Kreator postaci** (wydany): okno z ośmioma krokami (imię, punkty i limity → plemię → stan → archetyp i typ → atuty →
    atrybuty i umiejętności → ekwipunek → podsumowanie). Okno: `module/apps/kreator-postaci.mjs`, zasady: `module/rules/tworzenie.mjs`.
    Decyzje użytkownika:
