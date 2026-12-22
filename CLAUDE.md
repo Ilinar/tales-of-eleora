@@ -7,8 +7,8 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
 - Wydana wersja jest w `system.json`; gotowe są etapy 1, 2, 2b (reszta karty Roll20), 3 (lista akcji i reakcji), 6 (kreator postaci) i poprawki broni, sprawdzone
   automatem w Foundry v14. Zakres, decyzje i kolejność dalszych etapów (4 Arkana, 5 Wiara i Dzika Magia,
   obie wstrzymane: autor przebudowuje magię, więc magii nie ruszamy poza poprawkami; 7 mechanika typów z atutami) są w `docs/PLAN.md`. Wyciąg zasad:
-  `docs/ZASADY-NOTATKI.md`; trwa wprowadzanie wszystkich atutów partiami: plan w `docs/ATUTY-PLAN.md`, postęp
-  w `docs/ATUTY-STAN.md` (zacznij od pierwszej nieodhaczonej partii); pytania do autora zasad (dopisuj tam każde nowe): `docs/PYTANIA-DO-AUTORA.md`. Instrukcja dla autora treści: `CONTRIBUTING.md`.
+  `docs/ZASADY-NOTATKI.md`; atuty: plan w `docs/ATUTY-PLAN.md`, postęp
+  w `docs/ATUTY-STAN.md`. Trwa Bestiariusz i Zwierzęcy Towarzysze: plan w `docs/BESTIE-PLAN.md`, postęp w `docs/BESTIE-STAN.md` (zacznij od pierwszej nieodhaczonej partii); pytania do autora zasad (dopisuj tam każde nowe): `docs/PYTANIA-DO-AUTORA.md`. Instrukcja dla autora treści: `CONTRIBUTING.md`.
 - Treść archetypów, typów i plemion pochodzi ze strony zasad (karta Roll20 ma w tym przestarzałe dane).
 - Dwa pakiety z jednego repo: system `tales-of-eleora` (kod, karta, kompendia `akcje` i `zasady`) i moduł z treścią
   zasad `tales-of-eleora-core` w `core/` (pozostałe kompendia, manifest `core/module.json`). Kompendium należy do tego
