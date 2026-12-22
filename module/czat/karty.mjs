@@ -9,7 +9,9 @@ import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany } from "../rules/obrazenia.mjs";
 import { cechyBroni } from "../rules/bron.mjs";
-import { preparatyCelu } from "../rules/skrypty.mjs";
+import { preparatyCelu, obrazeniaKontry } from "../rules/skrypty.mjs";
+import { ochronaZAtutow } from "../rules/atuty.mjs";
+import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { wydajHeroizm, wydajZasob } from "../rules/heroizm.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 import { poTrafieniu } from "../walka/pamiec.mjs";
@@ -52,10 +54,14 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   const b = karta.atak.bron;
   const e = karta.atak.efekty ?? {};
   if (!r.trafienie) {
+    // Chybienie: obrażenia dla atakującego ze zdolności obrońcy (Walnięcie Tarczą, Żółwia Przewaga) i przekierowanie
+    // ataku po Uniku (Przekierowanie).
+    const kontra = obrazeniaKontry(o.kontra ?? [], { reakcja: o.reakcja, sukcesyAtaku: ocena.sukcesy, sukcesyObrony: o.sukcesy, trafienie: false });
+    const zObrony = { ...(kontra.length ? { kontra } : {}), ...(o.przekierowanie && o.reakcja === "unik" ? { przekierowanie: o.przekierowanie } : {}) };
     // Przytłaczająca Siła: chybiony atak i tak zadaje obrażenia Obuchowe (połowa Siły), przez Odporność.
-    if (!(e.pudlo > 0)) return r;
+    if (!(e.pudlo > 0)) return { ...r, ...zObrony };
     const pudlo = policzObrazenia({ typ: "obuchowe", bazowe: e.pudlo, odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona });
-    return { ...r, obrazenia: [pudlo], stany: [], pudlo: true };
+    return { ...r, obrazenia: [pudlo], stany: [], pudlo: true, ...zObrony };
   }
   // Rozpoznanie Gruntu: obrażenia broni 0 (zadają je tylko Przebicia i premie), a trafienie daje atakującemu Celowanie +1
   // na trafionym (przycisk na karcie). `bezObrazen`: zapis z kart ataku sprzed tej zmiany, liczony tak samo.
@@ -67,6 +73,10 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     pancerz: o.pancerz + (o.pierwszePancerz ?? 0), odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona,
     penetracja: (b.penetracja ?? 0) + (e.premiaPenetracji ?? 0), nadwyzka: (b.nadwyzka ?? 0) + (e.nadwyzka ?? 0)
   };
+  // Odrzucenie: Przebicia nie zwiększają obrażeń, tylko przesuwają przeciwnika (1 metr za każde, jak Odepchnięcie).
+  // Jedno Kłucie: gdy penetracja zdejmuje cały Pancerz celu, Przebicia liczą się podwójnie.
+  const podwojne = !!e.podwojnePrzebicia && wspolne.pancerz <= wspolne.penetracja;
+  const przebicieObrazen = e.odrzucenie ? 0 : r.przebicie * (podwojne ? 2 : 1);
   // Premia za pierwsze trafienie w walce (Rzemiosło: Miecznik): tylko pierwszy cel karty, któremu zadano obrażenia.
   const nrCelu = karta.atak.cele.indexOf(cel);
   const pierwszy = (e.premiaPierwszego ?? 0) > 0 && (karta.atak.pierwszyCel ?? nrCelu) === nrCelu ? e.premiaPierwszego : 0;
@@ -75,7 +85,7 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     typ: typAtaku(karta),
     // Dwa Sztychy, Tysiąc Cięć: obrażenia broni 0 bez względu na premie do obrażeń broni (Oburącz).
     bazowe: zerujBron ? 0 : b.obrazenia + (e.premiaBroni ?? 0),
-    przebicie: r.przebicie,
+    przebicie: przebicieObrazen,
     // Premia dla jednego celu karty (Zamach z Rosnącą Siłą: drugi cel).
     premia: (e.premiaObrazen ?? 0) + pierwszy + (e.premiaCelow?.[nrCelu] ?? 0) + (o.zaskoczony ? 1 : 0)
   });
@@ -84,10 +94,17 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   // Wyrwanie: osobne obrażenia Fizyczne (1 za każdy zużyty poziom Celowania); Pancerz zmniejsza je osobno, bez
   // Przebić, premii i penetracji broni.
   if (e.wyrwanie > 0) obrazenia.push({ ...policzObrazenia({ typ: "fizyczne", bazowe: e.wyrwanie, pancerz: wspolne.pancerz, ochrona: o.ochrona }), zrodlo: "wyrwanie" });
+  // Skrzydła: każda dodatkowa broń miotana zadaje podstawowe obrażenia broni, osobno przez Pancerz (Przebicia tylko
+  // w głównej pozycji).
+  if (!zerujBron && e.skrzydla > 0) {
+    const kolejna = { ...policzObrazenia({ ...wspolne, typ: typAtaku(karta), bazowe: b.obrazenia + (e.premiaBroni ?? 0) }), zrodlo: "skrzydla" };
+    for (let k = 0; k < e.skrzydla; k++) obrazenia.push({ ...kolejna });
+  }
   const stany = polaczStany(
     stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu, { wszystkie: b.poziomStanu ?? 0, ...(e.poziomyStanow ?? {}) }),
     stanyZAtutow(e.stanyAtutow, { zadane: glowne.wynik, typ: glowne.typDocelowy, przebicie: r.przebicie }));
-  return { ...r, obrazenia, stany, ...(celowanie ? { celowanie: true } : {}) };
+  return { ...r, obrazenia, stany, ...(celowanie ? { celowanie: true } : {}),
+    ...(e.odrzucenie ? { odrzucenie: r.przebicie } : {}), ...(podwojne ? { podwojnePrzebicia: true } : {}) };
 }
 
 /** Typ głównych obrażeń ataku: płaz → Obuchowe, atut (np. Tatuaż Skorpiona) → jego typ, inaczej typ broni. */
@@ -161,7 +178,10 @@ function kontekst(karta) {
           })),
           reakcjaNazwa: cel.obrona ? game.i18n.localize(`EL.Reakcja.${cel.obrona.reakcja}`) : "",
           // Preparaty z ataku (Podpalona Broń, Salamandra), które działają na ten cel: nazwa i opis receptury.
-          preparaty: preparatyCelu(karta.atak.efekty, wynik)
+          preparaty: preparatyCelu(karta.atak.efekty, wynik),
+          // Obrażenia dla atakującego z obrony (przed jego Pancerzem i Odpornością).
+          kontraOpis: wynik?.kontra?.map(k => ({ ...k, nazwa: game.i18n.localize(`EL.Obrazenia.${k.typ}`) })),
+          odrzucenieOpis: wynik?.odrzucenie ? game.i18n.format("EL.Karta.odrzucenie", { ile: wynik.odrzucenie }) : ""
         };
       })
     };
@@ -233,6 +253,18 @@ const OPERACJE = {
     if (klucz === "obrazenia" && (karta.atak.efekty?.premiaPierwszego ?? 0) > 0) {
       if (cofnij) { if (karta.atak.pierwszyCel === cel) delete karta.atak.pierwszyCel; }
       else if (karta.atak.pierwszyCel === undefined && wynikCelu(karta, c)?.trafienie) karta.atak.pierwszyCel = cel;
+    }
+  },
+  /**
+   * Przekierowanie: nowy cel ataku (ten sam wynik ataku), który broni się jak zwykle. Jak przeciwnik dopisany z menu
+   * czatu (czat/menu-sporu.mjs): podtytuł karty i przyciski „Nałóż” obejmują też jego.
+   */
+  dodajCel(karta, { cel }) {
+    if (!cel?.aktor) return;
+    karta.atak.cele.push(cel);
+    karta.podtytul = karta.atak.cele.map(c => c.nazwa).join(", ");
+    for (const n of listaNakladania(karta.nakladanie)) {
+      if (!n.cele?.some(c => c.aktor === cel.aktor)) (n.cele ??= []).push({ aktor: cel.aktor, nazwa: cel.nazwa });
     }
   },
   /** Odpoczynek: leczenie wykonane. */
@@ -343,11 +375,32 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null }) {
   if (!stan && wynik.trafienie) await poTrafieniu(karta, c, aktor);
 }
 
+/**
+ * Obrażenia z obrony dla atakującego (Walnięcie Tarczą, Żółwia Przewaga): Pancerz, Odporność i atuty atakującego
+ * z chwili kliknięcia (karta ataku nie zapisuje stanu atakującego).
+ */
+export async function zadajKontre({ wiadomosc, cel }) {
+  const message = game.messages.get(wiadomosc);
+  const przed = message && kartaZWiadomosci(message);
+  const c0 = przed?.atak?.cele[cel];
+  if (!c0 || c0.zastosowano?.kontra || !wynikCelu(przed, c0)?.kontra) return;
+  const atakujacy = await fromUuid(przed.aktor);
+  if (!atakujacy) return;
+  const zajety = await zajmij(message, cel, "kontra");
+  if (!zajety) return;
+  const kontra = wynikCelu(zajety.karta, zajety.c)?.kontra ?? [];
+  const a = atakujacy.system;
+  const obrazenia = kontra.map(k => policzObrazenia({ typ: k.typ, bazowe: k.bazowe, pancerz: a.pancerz?.wartosc ?? 0,
+    odpornosc: a.odpornosc?.wartosc ?? 0, oszolomiony: atakujacy.maStan("oszolomienie"), ochrona: ochronaZAtutow(a.atuty ?? []) }));
+  await atakujacy.zadajObrazenia(obrazenia, { zrodlo: [...new Set(kontra.map(k => k.zrodlo))].join(", ") });
+}
+
 /* ---------- Rejestracja ---------- */
 
 export function zarejestrujKarty() {
   zarejestruj("karta", wykonajOperacje);
   zarejestruj("zadaj", zadajZKarty);
+  zarejestruj("kontra", zadajKontre);
 }
 
 /**
@@ -441,6 +494,14 @@ async function obsluzAkcje(message, d, ev) {
       const ile = ocenKarte(karta).sukcesy;
       await aktor.update({ "system.zdrowie.fizyczne": Math.max(0, aktor.system.zdrowie.fizyczne - ile) });
       return zmienKarte(message, { typ: "wyleczono" });
+    }
+    case "kontra": {
+      const aktor = await fromUuid(karta.aktor);
+      return wykonaj("kontra", { wiadomosc: message.id, cel: Number(d.cel) }, !!aktor?.isOwner);
+    }
+    case "przekieruj": {
+      const { przekierujAtak } = await import("../walka/atak.mjs");
+      return przekierujAtak(message, Number(d.cel));
     }
     case "celowanie": {
       // Rozpoznanie Gruntu: atakujący dostaje Celowanie +1 na trafionym przeciwniku.

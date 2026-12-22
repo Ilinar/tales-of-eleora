@@ -8,7 +8,7 @@ odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach treści działanie albo
 - [x] Etap 0: ocena zdolności typów bez magii (wypełnia części „Partie etapów 1–4” i „Zdolności według partii”)
 - [x] Etap 0: lektura magii i projekt `docs/MAGIA-PROJEKT.md`
 - [ ] Etap 1: małe nowe rodzaje efektów (partie z etapu 0)
-- [ ] Przegląd etapu 1
+- [x] Przegląd etapu 1
 - [ ] Etap 2: dodatki średnie (partie z etapu 0)
 - [ ] Przegląd etapu 2
 - [ ] Etap 3.1: położenie żetonów (sąsiedztwo, flanka, zasięg broni białej)
@@ -250,13 +250,13 @@ na stronie i w pliku, więc ich nie liczę.
 
 ### 2.2 Inny wynik ataku
 
-- [ ] Wojownik/Obrońca, poziom 5 – Walnięcie Tarczą (`content/archetypy/wojownik/obronca.md`): obrażenia równe Parowaniu po udanym Parowaniu
-- [ ] Wojownik/Obrońca, poziom 9 – Potężne Walnięcie (`content/archetypy/wojownik/obronca.md`)
-- [ ] Łotr/Awanturnik, poziom 4 – Przekierowanie (`content/archetypy/lotr/awanturnik.md`)
-- [ ] Strzelec/Strzelec Wyborowy, poziom 4 – Odrzucenie (`content/archetypy/strzelec/strzelec-wyborowy.md`): Przebicia zamiast obrażeń; ruch żetonu robi gracz
-- [ ] Alchemik/Mazari, Droga Czapla, poziom 5 – Jedno Kłucie (`content/archetypy/alchemik/mazari.md`): Przebicia podwójnie, gdy atak omija cały Pancerz
-- [ ] Alchemik/Mazari, Droga Sokół, poziom 10 – Skrzydła (`content/archetypy/alchemik/mazari.md`): obrażenia każdej użytej broni
-- [ ] Alchemik/Mazari, Droga Żółw, poziom 10 – Żółwia Przewaga (`content/archetypy/alchemik/mazari.md`): obrażenia z Przebić w teście Obrony
+- [x] Wojownik/Obrońca, poziom 5 – Walnięcie Tarczą (`content/archetypy/wojownik/obronca.md`): obrażenia równe Parowaniu po udanym Parowaniu
+- [x] Wojownik/Obrońca, poziom 9 – Potężne Walnięcie (`content/archetypy/wojownik/obronca.md`)
+- [x] Łotr/Awanturnik, poziom 4 – Przekierowanie (`content/archetypy/lotr/awanturnik.md`)
+- [x] Strzelec/Strzelec Wyborowy, poziom 4 – Odrzucenie (`content/archetypy/strzelec/strzelec-wyborowy.md`): Przebicia zamiast obrażeń; ruch żetonu robi gracz
+- [x] Alchemik/Mazari, Droga Czapla, poziom 5 – Jedno Kłucie (`content/archetypy/alchemik/mazari.md`): Przebicia podwójnie, gdy atak omija cały Pancerz
+- [x] Alchemik/Mazari, Droga Sokół, poziom 10 – Skrzydła (`content/archetypy/alchemik/mazari.md`): obrażenia każdej użytej broni
+- [x] Alchemik/Mazari, Droga Żółw, poziom 10 – Żółwia Przewaga (`content/archetypy/alchemik/mazari.md`): obrażenia z Przebić w teście Obrony
 
 ### 2.3 Premia dla sojusznika o wartości z rzutu
 

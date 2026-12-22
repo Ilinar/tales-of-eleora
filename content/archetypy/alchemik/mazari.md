@@ -112,6 +112,18 @@ skrypty:
   - skrypt: dwaSztychy
     droga: Żmija
     odPoziomu: 1
+  # Czapla, poziom 5 – Jedno Kłucie: bez obrażeń broni, Przebicia podwójnie, gdy atak omija cały Pancerz.
+  - skrypt: jednoKlucie
+    droga: Czapla
+    odPoziomu: 5
+  # Sokół, poziom 10 – Skrzydła: kilka broni miotanych w jednym Ataku (pozycja okna ataku z liczbą broni).
+  - skrypt: skrzydla
+    droga: Sokół
+    odPoziomu: 10
+  # Żółw, poziom 10 – Żółwia Przewaga: po chybionym ataku obrażenia równe Przebiciom w teście Obrony.
+  - skrypt: zolwiaPrzewaga
+    droga: Żółw
+    odPoziomu: 10
 ---
 ## Poziom 1 – Droga Mazari
 
@@ -191,6 +203,8 @@ Zawsze gdy aktywujesz Tatuaż Czapli, zasięg twoich Ataków i Ataków Okazyjnyc
 
 > **Jedno Kłucie **(akcja Ataku)
 > Atak nie zadaje podstawowych obrażeń, za to jeśli omija cały Pancerz przeciwnika, twoje Przebicia zadają podwójne obrażenia.
+
+*W Foundry: „Jedno Kłucie” na liście akcji otwiera okno ataku. Obrażenia broni spadają do 0. Gdy przebicie Pancerza broni i premii (np. Kolna, Precyzja) jest co najmniej równe Pancerzowi przeciwnika, karta ataku liczy Przebicia podwójnie i pisze o tym przy trafieniu.*
 
 ### Poziom 7 – Przyczajona Czapla
 
@@ -324,6 +338,8 @@ Potrafisz wykorzystać pociski wbite w przeciwnika, by zwiększyć zadawane obra
 
 Potrafisz wyrzucić kilka broni miotanych naraz w ramach jednego Ataku – za każdą dodatkową używaną broń otrzymujesz karę 2 kostek do testu Ataku. Możesz trzymać więcej niż jedną broń miotaną w jednej dłoni – każda musi być dobyta. Jeśli trafisz, zadajesz podstawowe obrażenia każdą użytą bronią, Przebicia traktuj jako dodatkowe obrażenia.
 
+*W Foundry: przy ataku bronią miotaną okno ataku ma pozycję „Skrzydła”. Wpisz w niej, ile broni rzucasz oprócz tej, którą atakujesz: każda odejmuje 2 kości. Po trafieniu karta ataku dolicza za każdą dodatkową broń osobną pozycję z podstawowymi obrażeniami broni, z której atakujesz; Pancerz zmniejsza każdą pozycję osobno, a Przebicia liczą się raz. Gdy rzucasz różnymi broniami, popraw obrażenia ręcznie. Amunicja ubywa tylko z jednej broni.*
+
 ## Droga – Tygrys
 
 ### Poziom 1 – Tatuaż
@@ -454,3 +470,5 @@ Jeśli nie wykonasz akcji Ruchu w trakcie tury, jesteś traktowany tak, jakbyś 
 ### Poziom 10 – Żółwia Przewaga
 
 Zawsze gdy przeciwnik cię nie trafi, wykorzystujesz siłę jego ciosu, aby go uderzyć – zadaj mu obrażenia równe liczbie przebić w teście Obrony.
+
+*W Foundry: gdy atak przeciwnika chybi, karta ataku pokazuje obrażenia Fizyczne równe twoim Przebiciom w teście Obrony (sukcesy obrony ponad sukcesy ataku) i przycisk „Zadaj obrażenia atakującemu”. Klika go atakujący albo MG, a Pancerz atakującego zmniejsza obrażenia jak zwykle. Działa po Obronie, Uniku i Parowaniu.*

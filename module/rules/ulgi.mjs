@@ -15,22 +15,27 @@ const n = v => Number(v) || 0;
 const norm = s => String(s ?? "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
 
 /**
- * @typedef {{cel: string, nazwa?: string, klucz?: string}} Dzialanie
+ * @typedef {{cel: string, nazwa?: string, grupa?: string, klucz?: string}} Dzialanie
  *   `cel`: okrzyk | zdolnosc | unik | parowanie | obrona | komenda | szybkaKomenda (cele efektu „ulga”);
- *   `nazwa`: nazwa pozycji listy akcji albo Komendy; `klucz`: klucz licznika, gdy inny niż cel (Szybka Komenda liczy
+ *   `nazwa`: nazwa pozycji listy akcji albo Komendy; `grupa`: grupa pozycji listy akcji (rules/zdolnosci.mjs);
+ *   ulga „zdolnosc” dotyczy tylko zdolności archetypów i typów (grupa „archetyp”), więc atut o tej samej nazwie
+ *   (Prowokacja) jej nie dostaje; `klucz`: klucz licznika, gdy inny niż cel (Szybka Komenda liczy
  *   się osobno dla każdego towarzysza: „szybkaKomenda:<uuid>”)
  */
 
 /** Klucze zdarzeń, które zapisuje w pamięci to działanie: cel (albo `klucz`) i cel z nazwą. */
 export function zdarzeniaDzialania(co = []) {
-  return [...new Set(co.flatMap(c => [c.klucz || c.cel, ...(c.nazwa ? [`${c.cel}:${norm(c.nazwa)}`] : [])]))];
+  return [...new Set(co.flatMap(c => [c.klucz || c.cel, ...(c.nazwa && zArchetypu(c) ? [`${c.cel}:${norm(c.nazwa)}`] : [])]))];
 }
+
+/** Ulgi „zdolnosc” liczą tylko zdolności archetypów i typów; bez podanej grupy (stare wywołania) też. */
+const zArchetypu = c => c.cel !== "zdolnosc" || !c.grupa || c.grupa === "archetyp";
 
 /** Klucz licznika, który sprawdza efekt przy tym działaniu: z nazwą efektu liczą się tylko działania o tej nazwie. */
 const kluczEfektu = (e, c) => e.nazwa ? `${c.cel}:${norm(e.nazwa)}` : (c.klucz || c.cel);
 
 /** Efekt pasuje do działania: ten sam cel i (gdy efekt ma nazwę) ta sama nazwa; „zdolnosc” zawsze z nazwą. */
-const pasuje = (e, c) => e.cel === c.cel && (e.nazwa ? norm(e.nazwa) === norm(c.nazwa) : e.cel !== "zdolnosc");
+const pasuje = (e, c) => e.cel === c.cel && zArchetypu(c) && (e.nazwa ? norm(e.nazwa) === norm(c.nazwa) : e.cel !== "zdolnosc");
 
 /**
  * Ulgi kosztu dla działania.

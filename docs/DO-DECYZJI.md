@@ -89,6 +89,15 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Zmiana: `zapiszDzialanie` w `module/walka/ulgi.mjs`.
 - **Liczba sztuk receptury** spada o 1 przy użyciu tylko wtedy, gdy była większa od 0 (0 = postać nie liczy sztuk).
   Zmiana: `uzyjReceptury` w `module/walka/preparaty.mjs`.
+- **Obrażenia dla atakującego** (Walnięcie Tarczą, Potężne Walnięcie, Żółwia Przewaga): karta ataku pokazuje je
+  przed Pancerzem, a przycisk „Zadaj obrażenia atakującemu” klika atakujący albo MG, tak jak zwykłe „Zadaj
+  obrażenia” klika trafiony. Inna możliwość: przycisk u obrońcy (przez MG) albo osobna wiadomość. Zmiana:
+  `data-wlasciciel` w bloku `kontraOpis` w `templates/czat/karta.hbs`, `wynikCelu` i `zadajKontre`
+  w `module/czat/karty.mjs`.
+- **Odrzucenie** zeruje Przebicia tylko w obrażeniach; progi stanów z atutów liczą prawdziwe Przebicia. Zmiana:
+  `przebicieObrazen` w `wynikCelu` (`module/czat/karty.mjs`).
+- **Kości Brawury po zmianie atutu albo plemienia** przycinają się do limitu tylko wtedy, gdy limit spadł; kości
+  zdobyte ponad limit przy niezmienionym limicie zostają. Zmiana: `brawuraPoZmianieLimitu` w `module/rules/heroizm.mjs`.
 - **Drogi Mazari w oknie typu** można tylko czytać. Zdolność drogi poprawia się na karcie postaci, a zmiana wraca
   do typu. Inna możliwość: edycja poziomów dróg w oknie typu. Zmiana: `templates/item/przedmiot.hbs`.
 

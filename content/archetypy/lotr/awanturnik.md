@@ -2,6 +2,11 @@
 typ: typ
 nazwa: Awanturnik
 archetyp: Łotr
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 4 – Przekierowanie: po udanym Uniku przycisk przekierowania ataku na karcie ataku.
+  - skrypt: przekierowanie
+    odPoziomu: 4
 ---
 ## Poziom 1 – Przedłużenie Pięści
 
@@ -18,6 +23,8 @@ Zawsze gdy używasz Ataku, Uniku bądź Parowania, w tej rundzie otrzymują one 
 ## Poziom 4 – Przekierowanie
 
 Po udanym Uniku możesz przekierować Atak na sąsiadującego z tobą przeciwnika.
+
+*W Foundry: gdy po twoim Uniku atak chybi, karta ataku ma przycisk „Przekierowanie”. Najpierw wskaż sąsiadującego przeciwnika (klawisz T nad jego żetonem), potem kliknij przycisk. Przeciwnik pojawi się na karcie jako nowy cel i obroni się przed tym samym wynikiem ataku. System nie sprawdza, czy przeciwnik z tobą sąsiaduje.*
 
 ## Poziom 5 – Wszystko jest bronią!
 

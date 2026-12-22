@@ -16,6 +16,12 @@ skrypty:
   # Poziom 2 – Zatrzymanie: bez obrażeń broni, obrażenia z samych Przebić.
   - skrypt: dwaSztychy
     odPoziomu: 2
+  # Poziom 5 – Walnięcie Tarczą: po udanym Parowaniu obrażenia Obuchowe równe Parowaniu dla atakującego.
+  - skrypt: walniecieTarcza
+    odPoziomu: 5
+  # Poziom 9 – Potężne Walnięcie: +1 do Walnięcia Tarczą za każde 2 Przebicia w teście Parowania.
+  - skrypt: potezneWalniecie
+    odPoziomu: 9
 ---
 ## Poziom 1 – Obrona
 
@@ -41,6 +47,8 @@ Gdy używasz akcji Zasłona, możesz wykonać Podstawowy Ruch.
 
 > Zawsze gdy twoje Parowanie się powiedzie, zadaj przeciwnikowi tyle obrażeń Ogłuszających, ile wynosi twoje Parowanie.
 
+*W Foundry: gdy po twoim Parowaniu atak chybi, karta ataku pokazuje obrażenia Obuchowe (Ogłuszające) równe twojemu Parowaniu i przycisk „Zadaj obrażenia atakującemu”. Klika go atakujący albo MG, a Odporność atakującego zmniejsza obrażenia jak zwykle.*
+
 ## Poziom 6 – Potrzask
 
 W każdej turze po pierwszym użyciu Zasłony jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
@@ -56,6 +64,8 @@ Po użyciu akcji Zasłony, do końca tury, sąsiadujący z tobą sojusznicy (dop
 ## Poziom 9 – Potężne Walnięcie
 
 Za każde dwa przebicia w teście Parowania możesz zadać dodatkowy punkt obrażeń za pomocą Walnięcia Tarczą.
+
+*W Foundry: karta ataku sama dolicza do Walnięcia Tarczą 1 obrażenie za każde 2 Przebicia w teście Parowania, czyli za każde 2 sukcesy Parowania ponad sukcesy ataku.*
 
 ## Poziom 10 – Mistrzowska Obrona
 

@@ -38,6 +38,9 @@ efekty:
     odPoziomu: 6
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 4 – Odrzucenie: pozycja okna ataku, Przebicia przesuwają przeciwnika zamiast zwiększać obrażenia.
+  - skrypt: odrzucenie
+    odPoziomu: 4
   # Poziom 5 – Walnięcie Kolbą: obrażenia z samych Przebić.
   - skrypt: dwaSztychy
     odPoziomu: 5
@@ -61,6 +64,8 @@ Na początku tury możesz wykonać darmową akcję Zasłony, jeśli w poprzednie
 ## Poziom 4 – Odrzucenie
 
 Przed Atakiem możesz zdecydować, by przebicia w twoim ataku, zamiast zwiększyć obrażenia, wymusiły na przeciwniku ruch w wybranym kierunku.
+
+*W Foundry: okno ataku ma pozycję „Odrzucenie” do zaznaczenia. Gdy ją zaznaczysz, Przebicia nie zwiększają obrażeń, a karta ataku podaje, o ile metrów przesuwa się przeciwnik: 1 metr za każde Przebicie, jak przy Odepchnięciu. Kierunek wybierasz sam i sam przesuwasz żeton.*
 
 ## Poziom 5 – Walnięcie Kolbą
 

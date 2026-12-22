@@ -240,9 +240,10 @@ export function roznicaZdolnosci(oczekiwane, obecne) {
     const o = brakuje.get(klucz);
     if (!o) { usun.push(i.id); continue; }
     brakuje.delete(klucz);
-    if (i.name !== o.nazwa || i.system.opis !== o.opis || !rowne(i.system.efekty, o.efekty)
-      || !rowne(i.system.czasowy, o.czasowy) || (i.system.skrypt ?? "") !== (o.skrypt ?? "")
-      || (i.system.warunek ?? "") !== (o.warunek ?? "")) zmien.push({ id: i.id, zdolnosc: o });
+    // Inna zdolność albo inny warunek (np. zmiana Drogi Mazari): przełącznik sytuacji gracza wraca na „nie”.
+    const inna = i.name !== o.nazwa || !rowne(i.system.efekty, o.efekty) || (i.system.warunek ?? "") !== (o.warunek ?? "");
+    if (inna || i.system.opis !== o.opis || !rowne(i.system.czasowy, o.czasowy)
+      || (i.system.skrypt ?? "") !== (o.skrypt ?? "")) zmien.push({ id: i.id, zdolnosc: o, ...(inna && i.system.sytuacja ? { wylaczSytuacje: true } : {}) });
   }
   return { dodaj: [...brakuje.values()], zmien, usun };
 }

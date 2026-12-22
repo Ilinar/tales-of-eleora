@@ -563,7 +563,18 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * - `macki`: atak z akcji tego atutu obejmuje dowolnie wiele celów, z karą 2 kości (Macki);
  * - `rozpoznanieGruntu`: atak z akcji tego atutu bez Celowania (nie dodaje go ani nie zużywa); trafienie nie zadaje
  *   obrażeń, a karta ataku ma przycisk „Celowanie +1” na trafionym przeciwniku;
- * - `podpalonaBron`, `salamandra`, `ropucha`: preparat alchemiczny w walce (PREPARATY_ATUTOW).
+ * - `podpalonaBron`, `salamandra`, `ropucha`: preparat alchemiczny w walce (PREPARATY_ATUTOW);
+ * - `walniecieTarcza`: po udanym Parowaniu (atak chybił) karta ataku zadaje atakującemu obrażenia Obuchowe równe
+ *   Parowaniu obrońcy; `potezneWalniecie` dokłada do nich 1 za każde 2 Przebicia w teście Parowania (Obrońca);
+ * - `zolwiaPrzewaga`: po obronie, po której atak chybił, karta ataku zadaje atakującemu obrażenia Fizyczne równe
+ *   Przebiciom w teście Obrony (Mazari, Droga Żółw);
+ * - `przekierowanie`: po udanym Uniku karta ataku ma przycisk „Przekieruj atak” na wskazanego przeciwnika (Awanturnik);
+ * - `odrzucenie`: pozycja okna ataku: Przebicia nie zwiększają obrażeń, a karta podaje, o ile metrów przeciwnik
+ *   się przesuwa (Strzelec Wyborowy);
+ * - `jednoKlucie`: atak z akcji tej zdolności bez obrażeń broni; gdy omija cały Pancerz, Przebicia liczą się
+ *   podwójnie (Mazari, Droga Czapla);
+ * - `skrzydla`: pozycja okna ataku bronią miotaną z liczbą dodatkowych broni: 2 kości kary za każdą, a trafienie
+ *   zadaje podstawowe obrażenia każdą bronią (Mazari, Droga Sokół).
  */
 export const SKRYPTY_ATUTOW = {
   karaBroniKrotkiej: { etykieta: "EL.Atut.skrypty.karaBroniKrotkiej" },
@@ -579,7 +590,14 @@ export const SKRYPTY_ATUTOW = {
   macki: { etykieta: "EL.Atut.skrypty.macki" },
   podpalonaBron: { etykieta: "EL.Atut.skrypty.podpalonaBron" },
   salamandra: { etykieta: "EL.Atut.skrypty.salamandra" },
-  ropucha: { etykieta: "EL.Atut.skrypty.ropucha" }
+  ropucha: { etykieta: "EL.Atut.skrypty.ropucha" },
+  walniecieTarcza: { etykieta: "EL.Atut.skrypty.walniecieTarcza" },
+  potezneWalniecie: { etykieta: "EL.Atut.skrypty.potezneWalniecie" },
+  zolwiaPrzewaga: { etykieta: "EL.Atut.skrypty.zolwiaPrzewaga" },
+  przekierowanie: { etykieta: "EL.Atut.skrypty.przekierowanie" },
+  odrzucenie: { etykieta: "EL.Atut.skrypty.odrzucenie" },
+  jednoKlucie: { etykieta: "EL.Atut.skrypty.jednoKlucie" },
+  skrzydla: { etykieta: "EL.Atut.skrypty.skrzydla" }
 };
 
 /**

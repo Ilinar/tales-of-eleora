@@ -157,14 +157,14 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     // Atak Okazyjny: wydana Reakcja albo darmowy Atak Okazyjny z atutu (atuty z warunkiem „okazyjny”, np. Kolce).
     const okazyjny = rodzaj === "reakcja" || (rodzaj === "darmowa" && /okazyjn/i.test(z.koszt.nazwa ?? ""));
     // Zdolność z listy (Grad Ciosów): ulgi kosztu tej zdolności jako pozycje w oknie ataku (Wir Pięści).
-    const ulgi = zdolnosc ? [{ cel: "zdolnosc", nazwa: z.nazwa }] : [];
+    const ulgi = zdolnosc ? [{ cel: "zdolnosc", nazwa: z.nazwa, grupa: z.grupa }] : [];
     const wynik = await atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc, okazyjny, ulgi });
     if (wynik) await zaplac();
     return wynik;
   }
 
   // Inny koszt z efektu „ulga” (Błyskawiczna Pomoc, Wieczny Zamęt…): sam albo do wyboru w oknie.
-  const co = [{ cel: "zdolnosc", nazwa: z.nazwa }];
+  const co = [{ cel: "zdolnosc", nazwa: z.nazwa, grupa: z.grupa }];
   let ulga = "";
   if ((rodzaj === "akcja" || rodzaj === "reakcja") && !BEZ_ULG.includes(z.wywolanie)) {
     const wybrany = await wybierzKoszt(aktor, co, rodzaj, { szybki });

@@ -417,6 +417,13 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `salamandra` | akcja na liście: wybór oliwy na 3 tury; działa przy atakach wręcz na każdym celu i na każdego, kto atakuje postać (wiadomość po obronie); Podpalenie nie zadaje wtedy obrażeń | `tatuaz-mazari-salamandra.md` |
 | `ropucha` | akcja na liście: wybór trucizny bez limitu tur; działa na każdego, kto trafi postać (wiadomość po obronie, z dopiskiem o ugryzieniu) | `tatuaz-mazari-ropucha.md` |
 | `tysiacCiec` | atak z ramki tego atutu: Intuicja do puli, obrażenia broni 0, +1 obrażeń za każde wcześniejsze trafienie tego przeciwnika Tysiącem Cięć w tej walce | `szkoly-fechtunku/tysiac-ciec.md` |
+| `walniecieTarcza` | gdy postać sparuje atak z karty w czacie, a atak chybi, karta ataku pokazuje obrażenia Obuchowe równe Parowaniu postaci i przycisk „Zadaj obrażenia atakującemu” | `archetypy/wojownik/obronca.md` |
+| `potezneWalniecie` | razem z `walniecieTarcza`: +1 obrażenie za każde 2 Przebicia w teście Parowania (sukcesy Parowania ponad sukcesy ataku) | `archetypy/wojownik/obronca.md` |
+| `zolwiaPrzewaga` | gdy atak z karty w czacie chybi postać (po Obronie, Uniku albo Parowaniu), karta ataku pokazuje obrażenia Fizyczne równe Przebiciom w teście Obrony i przycisk „Zadaj obrażenia atakującemu” | `archetypy/alchemik/mazari.md` |
+| `przekierowanie` | gdy po Uniku postaci atak chybi, karta ataku ma przycisk z nazwą zdolności: dodaje wskazanego przeciwnika jako nowy cel tego samego ataku | `archetypy/lotr/awanturnik.md` |
+| `odrzucenie` | okno ataku ma pozycję do zaznaczenia: Przebicia nie zwiększają obrażeń, a karta ataku podaje, o ile metrów przesuwa się przeciwnik (1 za każde Przebicie) | `archetypy/strzelec/strzelec-wyborowy.md` |
+| `jednoKlucie` | atak z ramki tej zdolności: obrażenia broni 0; gdy przebicie Pancerza ataku jest co najmniej równe Pancerzowi celu, Przebicia liczą się podwójnie | `archetypy/alchemik/mazari.md` |
+| `skrzydla` | przy ataku bronią miotaną okno ataku ma pozycję z liczbą dodatkowych broni: 2 kości kary za każdą, a po trafieniu karta dolicza za każdą osobną pozycję z podstawowymi obrażeniami broni | `archetypy/alchemik/mazari.md` |
 
 **Efekty** sprawiają, że Foundry liczy atut samo. To lista: każda pozycja zaczyna się od `- `, potem rodzaj efektu
 i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.

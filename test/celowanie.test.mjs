@@ -136,6 +136,12 @@ test("Wybrana Ofiara: atak zużywa tylko ostatni znacznik, a premię daje za wsz
   assert.equal(o[0].poziom, 2);
   // Bez tego atak zużywa wszystkie znaczniki.
   assert.equal(poAtaku(dodajCelowanie([], A, { ile: 3 }), A).length, 0);
+  // Celowanie ponad zwykły limit 3 (atut podnosi limit do 5): atak zdejmuje jeden znacznik z 5, nie przycina do 3.
+  let d = dodajCelowanie([], A, { ile: 5, limit: 5 });
+  assert.equal(znajdzWpis(d, A).poziom, 5);
+  d = poAtaku(d, A, { jedenZnacznik: true });
+  assert.equal(znajdzWpis(d, A).poziom, 4);
+  assert.equal(premiaAtaku(znajdzWpis(d, A), 0, 5).celowanie, 4);
   // Pozycja okna ataku tylko wtedy, gdy zużywa się więcej niż 1 znacznik.
   const e = [{ rodzaj: "celowanie", cel: "jedenZnacznik", zawsze: false, zrodlo: "Wybrana Ofiara" }];
   assert.deepEqual(wierszeCelowaniaZAtutow(e, { celowanie: 1 }), []);

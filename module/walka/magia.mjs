@@ -85,16 +85,16 @@ export async function rzutZaklecia(aktor, item, { szybki = false } = {}) {
  * sporny, a cel odpowiada Hartem. Zużywa Akcję albo koszt pozycji listy akcji, z której idzie: Reakcję (Wybrany
  * Okrzyk, Zamęt) albo nic (Drwina). Efekty „ulga” (Przemowa, Swobodna Melodia, Wieczny Zamęt) to wiersze kosztu
  * w oknie (walka/ulgi.mjs); zaznaczony wiersz zmienia to, co ubywa.
- * @param {{szybki?: boolean, koszt?: string, pozycja?: string}} [o]  `pozycja`: nazwa pozycji listy akcji, z której
- *   idzie Okrzyk (do ulg zdolności o tej nazwie, np. Wyzywająca Postawa dla Wyzwania)
+ * @param {{szybki?: boolean, koszt?: string, pozycja?: string, grupa?: string}} [o]  `pozycja`: nazwa pozycji listy
+ *   akcji, z której idzie Okrzyk (do ulg zdolności o tej nazwie, np. Wyzywająca Postawa dla Wyzwania); `grupa`: jej grupa
  */
-export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = "akcja", pozycja = "" } = {}) {
+export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = "akcja", pozycja = "", grupa = "" } = {}) {
   const o = item.system;
 
   const atrybut = ATRYBUTY[o.atrybut] ? o.atrybut : "charyzma";
   const umiejetnosc = UMIEJETNOSCI[o.umiejetnosc] ? o.umiejetnosc : null;
   const okrzyk = { wymagane: o.wymagane, auto: o.auto };
-  const co = [{ cel: "okrzyk" }, ...(pozycja ? [{ cel: "zdolnosc", nazwa: pozycja }] : [])];
+  const co = [{ cel: "okrzyk" }, ...(pozycja ? [{ cel: "zdolnosc", nazwa: pozycja, grupa }] : [])];
   const wynik = await przeprowadzTest(aktor, {
     tytul: item.name,
     podtytul: game.i18n.localize(umiejetnosc ? UMIEJETNOSCI[umiejetnosc].etykieta : ATRYBUTY[atrybut].etykieta),
@@ -142,5 +142,5 @@ export async function okrzykZPozycji(aktor, z, { szybki = false, koszt = z.koszt
     if (!id) return null;
     item = aktor.items.get(id) ?? item;
   }
-  return rzutOkrzyku(aktor, item, { szybki, koszt, pozycja: z.nazwa ?? "" });
+  return rzutOkrzyku(aktor, item, { szybki, koszt, pozycja: z.nazwa ?? "", grupa: z.grupa ?? "" });
 }

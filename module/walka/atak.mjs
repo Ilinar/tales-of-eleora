@@ -8,7 +8,7 @@ import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
 import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, atakBezCelowania, preparatyPostaci,
-  wierszePreparatow } from "../rules/skrypty.mjs";
+  wierszePreparatow, kontraObroncy, przekierowanieObroncy } from "../rules/skrypty.mjs";
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
@@ -231,10 +231,14 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     w.push(...wierszeTysiacaCiec({ zrodlo: zdolnosc.nazwa, intuicja: s.atrybuty.intuicja?.pula ?? 0, obrazeniaBroni: bron.obrazenia, trafienia })
       .map(x => x.tysiacCiec ? { ...x, opis: game.i18n.format("EL.Pamiec.tysiacCiecOpis", { ile: trafienia, nazwa: cel.nazwa ?? "" }) } : x));
   }
-  // Skrypty zmieniające wynik ataku: obrażenia przy pudle, obrażenia z samych Przebić, Celowanie po trafieniu.
-  w.push(...wierszeWynikuAtaku(s.skrypty ?? [], zdolnosc, { sila: s.atrybuty.sila?.pula ?? 0, obrazeniaBroni: bron.obrazenia })
-    .map(x => ({ ...x, opis: x.pudlo ? game.i18n.format("EL.Walka.opisPudla", { ile: x.pudlo })
-      : x.celowaniePoTrafieniu ? L("EL.Walka.opisCelowaniaPoTrafieniu") : x.zerujBron ? L("EL.Walka.opisZPrzebic") : "" })));
+  // Skrypty zmieniające wynik ataku: obrażenia przy pudle, obrażenia z samych Przebić, Celowanie po trafieniu,
+  // Przebicia zamiast obrażeń (Odrzucenie), podwójne Przebicia (Jedno Kłucie), kilka broni miotanych (Skrzydła).
+  w.push(...wierszeWynikuAtaku(s.skrypty ?? [], zdolnosc, { sila: s.atrybuty.sila?.pula ?? 0, obrazeniaBroni: bron.obrazenia,
+    miotana: !bron.bestia && r.includes("miotana") })
+    .map(x => ({ ...x, ...(x.liczba ? { liczba: { ...x.liczba, co: L(x.liczba.co) } } : {}),
+      opis: x.pudlo ? game.i18n.format("EL.Walka.opisPudla", { ile: x.pudlo })
+      : x.celowaniePoTrafieniu ? L("EL.Walka.opisCelowaniaPoTrafieniu") : x.podwojnePrzebicia ? L("EL.Walka.opisJednegoKlucia")
+      : x.zerujBron ? L("EL.Walka.opisZPrzebic") : x.odrzucenie ? L("EL.Walka.opisOdrzucenia") : x.skrzydla ? L("EL.Walka.opisSkrzydel") : "" })));
   // Preparaty nałożone atutem (Podpalona Broń, Salamandra): efekt receptury na celu ataku.
   w.push(...wierszePreparatow(preparatyPostaci(aktor.items.contents), atak)
     .map(x => ({ ...x, opis: game.i18n.format(x.preparat.zawsze ? "EL.Walka.opisPreparatuZawsze" : "EL.Walka.opisPreparatu", { zrodlo: x.preparat.zrodlo }) })));
@@ -331,6 +335,11 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
         // Inny wynik ataku: obrażenia przy pudle (Przytłaczająca Siła), Celowanie +1 po trafieniu (Rozpoznanie Gruntu).
         if (w.pudlo) efekty.pudlo = Math.max(efekty.pudlo ?? 0, w.pudlo);
         if (w.celowaniePoTrafieniu) efekty.celowaniePoTrafieniu = true;
+        // Odrzucenie: Przebicia przesuwają przeciwnika zamiast zwiększać obrażenia; Jedno Kłucie: Przebicia podwójnie,
+        // gdy atak omija cały Pancerz; Skrzydła: liczba dodatkowych broni miotanych (karty.mjs → wynikCelu).
+        if (w.odrzucenie) efekty.odrzucenie = true;
+        if (w.podwojnePrzebicia) efekty.podwojnePrzebicia = true;
+        if (w.skrzydla && w.liczba?.ile > 0) efekty.skrzydla = w.liczba.ile;
         if (w.jedenZnacznik) jedenZnacznik = true;
         // Preparat (Podpalona Broń, Salamandra): opis na karcie, a efekt receptury jak efekt broni (na trafionym).
         if (w.preparat) {
@@ -483,8 +492,38 @@ export function migawkaObrony(aktor, reakcja, niesasiedni = false, atak = true) 
     }),
     ochrona: ochronaZAtutow(aktor.system.atuty ?? []),
     // Pancerz za pierwsze otrzymane trafienie w walce (Rzemiosło: Garbarz, Płatnerz); zużywa się po zadaniu obrażeń.
-    pierwszePancerz: premiaPierwszegoTrafienia(aktor.system.atuty ?? [], aktor.pamiec, "pancerz").wartosc
+    pierwszePancerz: premiaPierwszegoTrafienia(aktor.system.atuty ?? [], aktor.pamiec, "pancerz").wartosc,
+    // Zdolności obrońcy po chybionym ataku: obrażenia dla atakującego (Walnięcie Tarczą, Żółwia Przewaga) i przycisk
+    // przekierowania po Uniku (Przekierowanie). Karta ataku liczy je z wyniku (czat/karty.mjs → wynikCelu).
+    ...kontraMigawki(aktor)
   };
+}
+
+function kontraMigawki(aktor) {
+  const skrypty = aktor.system.skrypty ?? [];
+  const kontra = kontraObroncy(skrypty, { parowanie: aktor.system.parowanie?.wartosc ?? 0 });
+  const przekierowanie = przekierowanieObroncy(skrypty);
+  return { ...(kontra.length ? { kontra } : {}), ...(przekierowanie ? { przekierowanie } : {}) };
+}
+
+/**
+ * Przekierowanie (Awanturnik): po udanym Uniku obrońca (cel nr `i`) kieruje atak na przeciwnika, którego wskazał
+ * (klawisz T). Karta ataku dostaje nowy cel z tym samym wynikiem ataku, a ten cel broni się jak zwykle. System nie
+ * sprawdza, czy przeciwnik sąsiaduje z obrońcą (śledzi, nie blokuje).
+ */
+export async function przekierujAtak(message, i) {
+  const karta = kartaZWiadomosci(message);
+  const cel = karta?.atak?.cele[i];
+  if (!cel || cel.zastosowano?.przekierowanie || !wynikCelu(karta, cel)?.przekierowanie) return;
+  const obronca = await fromUuid(cel.aktor);
+  if (!obronca?.isOwner) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
+  const t = [...game.user.targets].find(x => x.actor && ![cel.aktor, karta.aktor].includes(x.actor.uuid));
+  if (!t) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.przekierowanieBezCelu"));
+  const nowy = { token: t.document.uuid, aktor: t.actor.uuid, nazwa: t.name, img: t.document.texture.src,
+    niesasiedni: false, odleglosc: null, odsloniecie: 0, obrona: null, zastosowano: {}, przekierowanyOd: cel.nazwa ?? obronca.name };
+  await zmienKarte(message, { typ: "zastosowano", cel: i, klucz: "przekierowanie" });
+  await zmienKarte(message, { typ: "dodajCel", cel: nowy });
+  await naCzat(game.i18n.format("EL.Czat.przekierowanie", { nazwa: obronca.name, cel: t.name, zrodlo: cel.obrona.przekierowanie }), { aktor: obronca });
 }
 
 /** Stan obrońcy z chwili rzutu obrony z karty postaci: rzut można połączyć z atakiem później (czat/menu-sporu.mjs). */

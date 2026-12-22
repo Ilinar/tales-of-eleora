@@ -297,6 +297,15 @@ test("atuty: stała premia z „zawsze: false” działa tylko przy włączonej 
   assert.deepEqual(premieStatystyk(efektyAtutow([{ ...zolw(true), system: { ...zolw(true).system, aktywna: false } }])), {});
 });
 
+test("atuty: przełącznik sytuacji działa też na zdolności z poziomu archetypu (Droga Mazari), nie tylko na atucie", () => {
+  const droga = sytuacja => ({ type: "zdolnosc", name: "Pancerz Żółwia (Żółw)", system: { zrodlo: "t1", poziom: 1, aktywna: true, sytuacja,
+    warunek: "pod działaniem maści", efekty: [efekt("statystyka", "pancerz", { zawsze: false })] } });
+  assert.deepEqual(premieStatystyk(efektyAtutow([droga(false)])), {});
+  const wl = efektyAtutow([droga(true)]);
+  assert.deepEqual(premieStatystyk(wl), { pancerz: 1 });
+  assert.equal(wl[0].zrodlo, "Pancerz Żółwia (Żółw)");
+});
+
 test("atuty: przełącznik sytuacji na karcie tylko przy nazwanej sytuacji albo stałej premii warunkowej", () => {
   assert.equal(maSytuacje({ system: { efekty: [efekt("statystyka", "zaslona", { zawsze: false })] } }), true);
   assert.equal(maSytuacje({ system: { warunek: "w Szale", efekty: [efekt("pula", "atak", { zawsze: false })] } }), true);
@@ -947,7 +956,7 @@ test("premia równa atrybutowi albo poziomowi umiejętności: pula przy pasując
 
 import { progZacieciaPoAtutach, wierszeTrudnosciZAtutow, trudnoscPoAtutach, wymaganePoAtutach } from "../module/rules/atuty.mjs";
 import { obrazeniaStanuPoAtutach } from "../module/rules/obrazenia.mjs";
-import { wydajHeroizm, liczbaLez, dodajBrawure, wydajZasob, odnowPoOdpoczynku } from "../module/rules/heroizm.mjs";
+import { wydajHeroizm, liczbaLez, dodajBrawure, wydajZasob, odnowPoOdpoczynku, brawuraPoZmianieLimitu } from "../module/rules/heroizm.mjs";
 
 test("próg Zacięcia z atutów: wiersz tylko przy broni, która się zacina, niższy próg po zaznaczeniu", () => {
   const e = efektyAtutow([atut("Rusznikarz", [efekt("bron", "zaciecie")]), atut("Dosypywanie", [efekt("bron", "zaciecie", { zawsze: false })])]);
@@ -1000,6 +1009,18 @@ test("Kość Heroizmu poza limitem: osobny licznik na sesję, wydawany jako pier
   assert.equal(wydajHeroizm({ wartosc: 0, sesji: 0 }), null);
   // Bez Szczęściarza (sesjiMax 0) zapisana kość na sesję przepada: wydaje się zwykła.
   assert.deepEqual(wydajHeroizm({ wartosc: 2, sesji: 1, sesjiMax: 0 }), { pole: "system.heroizm.wartosc", wartosc: 1 });
+});
+
+test("Kości Brawury po zmianie limitu: spadek limitu przycina kości, wzrost i nadwyżka przy tym samym limicie zostają", () => {
+  // Inne plemię: limit 3 → 2, kości 3 → 2.
+  assert.equal(brawuraPoZmianieLimitu(3, 3, 2), 2);
+  // Usunięte plemię: limit 3 → 0, kości przepadają.
+  assert.equal(brawuraPoZmianieLimitu(2, 3, 0), 0);
+  // Kości już w nowym limicie, limit bez zmian albo wyższy: bez zmian.
+  assert.equal(brawuraPoZmianieLimitu(1, 3, 2), null);
+  assert.equal(brawuraPoZmianieLimitu(5, 3, 3), null);
+  assert.equal(brawuraPoZmianieLimitu(2, 0, 3), null);
+  assert.equal(brawuraPoZmianieLimitu(4, 0, 0), null);
 });
 
 test("Kości Brawury: limit z plemienia, +1 najwyżej do limitu, odnowienie po Odpoczynku", () => {

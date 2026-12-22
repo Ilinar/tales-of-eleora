@@ -104,6 +104,7 @@
         <strong>{{nazwa}}</strong>
         {{#if obrona}}<span class="obrona-info">{{reakcjaNazwa}}: {{obrona.sukcesy}}</span>{{/if}}
       </div>
+      {{#if przekierowanyOd}}<p class="bez-obrazen">{{localize "EL.Karta.przekierowanyOd" nazwa=przekierowanyOd}}</p>{{/if}}
 
       {{#unless obrona}}
       <div class="przyciski" data-wlasciciel="{{aktor}}">
@@ -120,6 +121,8 @@
         <div class="trafienie">
           <span class="znacznik zdany">{{localize "EL.Karta.trafienie"}}</span>
           <span>{{localize "EL.Przebicie"}}: {{wynik.przebicie}}</span>
+          {{#if wynik.podwojnePrzebicia}}<p class="bez-obrazen">{{localize "EL.Karta.podwojnePrzebicia"}}</p>{{/if}}
+          {{#if odrzucenieOpis}}<p class="bez-obrazen">{{odrzucenieOpis}}</p>{{/if}}
           <ul class="obrazenia">
             {{#each obrazeniaOpis}}
             <li>{{#if zrodloNazwa}}{{zrodloNazwa}}: {{/if}}<strong>{{wynik}} {{nazwa}}</strong>
@@ -156,6 +159,22 @@
           <div class="przyciski" data-wlasciciel="{{aktor}}">
             {{#if zastosowano.obrazenia}}<span class="zastosowano">{{localize "EL.Karta.obrazeniaZadane"}}</span>
             {{else}}<button type="button" class="glowny" data-akcja="obrazenia" data-cel="{{i}}"><i class="fa-solid fa-heart-crack"></i> {{localize "EL.Karta.zadajObrazenia"}}</button>{{/if}}
+          </div>
+          {{/if}}
+          {{#if kontraOpis}}
+          <p class="bez-obrazen">{{localize "EL.Karta.kontra"}}</p>
+          <ul class="obrazenia">
+            {{#each kontraOpis}}<li>{{zrodlo}}: <strong>{{bazowe}} {{nazwa}}</strong> <span class="rozbicie">({{localize "EL.Karta.kontraPrzedPancerzem"}})</span></li>{{/each}}
+          </ul>
+          <div class="przyciski" data-wlasciciel="{{@root.karta.aktor}}">
+            {{#if zastosowano.kontra}}<span class="zastosowano">{{localize "EL.Karta.obrazeniaZadane"}}</span>
+            {{else}}<button type="button" class="glowny" data-akcja="kontra" data-cel="{{i}}"><i class="fa-solid fa-shield-halved"></i> {{localize "EL.Karta.zadajKontre"}}</button>{{/if}}
+          </div>
+          {{/if}}
+          {{#if wynik.przekierowanie}}
+          <div class="przyciski" data-wlasciciel="{{aktor}}">
+            {{#if zastosowano.przekierowanie}}<span class="zastosowano">{{localize "EL.Karta.przekierowano"}}</span>
+            {{else}}<button type="button" data-akcja="przekieruj" data-cel="{{i}}" data-tooltip="EL.Karta.przekierujOpis"><i class="fa-solid fa-arrows-turn-to-dots"></i> {{wynik.przekierowanie}}</button>{{/if}}
           </div>
           {{/if}}
         </div>

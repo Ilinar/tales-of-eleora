@@ -529,20 +529,32 @@ export class EleoraActor extends Actor {
    */
   async celuj({ oznaczenie = false, koszt = "akcja", ile = 1, wszystkie = false } = {}) {
     const atuty = this.system.atuty ?? [];
+    // Oznaczenie wszystkich wskazanych bez wskazanych żetonów nie ma kogo Oznaczyć: ostrzeżenie, bez kosztu.
+    if (wszystkie && ![...game.user.targets].some(t => t.actor && t.actor !== this)) {
+      ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakWskazanychCelow"));
+      return false;
+    }
     const wybrane = await this.wybierzCeleCelowania(wszystkie ? Infinity : ile === 1 ? celeAkcjiCelowania(atuty) : 1);
     if (!wybrane) return false;
     const precyzja = !wszystkie && celowanieJakPrecyzja(atuty) && this.#maBronZPrecyzja() ? 1 : 0;
     const cele = dodajCelowanieWielu(this.system.walka.cele, wybrane,
       { ile: wszystkie ? 0 : ile, oznaczenie: oznaczenie || wszystkie, precyzja, wieleOznaczen: wieleOznaczen(atuty), limit: this.limitCelowania });
     await this.update({ "system.walka.cele": cele, ...this.#zuzycie(koszt) });
-    const opisCelu = cel => wszystkie ? EleoraActor.nazwaCelu(cel)
-      : game.i18n.format("EL.Czat.celZPoziomem", { cel: EleoraActor.nazwaCelu(cel), poziom: znajdzWpis(cele, cel).poziom });
-    const tekst = (wybrane.length === 1 && !wszystkie
-      ? game.i18n.format(oznaczenie ? "EL.Czat.oznaczenie" : "EL.Czat.celowanie",
-        { nazwa: this.name, cel: EleoraActor.nazwaCelu(wybrane[0]), poziom: znajdzWpis(cele, wybrane[0]).poziom })
-      : game.i18n.format(oznaczenie || wszystkie ? "EL.Czat.oznaczenieWiele" : "EL.Czat.celowanieWiele",
-        { nazwa: this.name, cele: wybrane.map(opisCelu).join(", ") }))
-      + (precyzja ? ` ${game.i18n.localize("EL.Czat.jakPrecyzja")}` : "");
+    const zPoziomem = cel => game.i18n.format("EL.Czat.celZPoziomem", { cel: EleoraActor.nazwaCelu(cel), poziom: znajdzWpis(cele, cel).poziom });
+    const opisCelu = cel => wszystkie ? EleoraActor.nazwaCelu(cel) : zPoziomem(cel);
+    let tekst;
+    if (wybrane.length === 1 && !wszystkie) {
+      tekst = game.i18n.format(oznaczenie ? "EL.Czat.oznaczenie" : "EL.Czat.celowanie",
+        { nazwa: this.name, cel: EleoraActor.nazwaCelu(wybrane[0]), poziom: znajdzWpis(cele, wybrane[0]).poziom });
+    } else if (oznaczenie || wszystkie) {
+      // Bez „wieleOznaczen” Oznaczony zostaje tylko ostatni cel: czat wymienia jako Oznaczone tylko te, które nimi są.
+      const oznaczone = wybrane.filter(c => znajdzWpis(cele, c)?.oznaczenie);
+      const reszta = wybrane.filter(c => !znajdzWpis(cele, c)?.oznaczenie);
+      tekst = [oznaczone.length && game.i18n.format("EL.Czat.oznaczenieWiele", { nazwa: this.name, cele: oznaczone.map(opisCelu).join(", ") }),
+        reszta.length && game.i18n.format("EL.Czat.celowanieWiele", { nazwa: this.name, cele: reszta.map(zPoziomem).join(", ") })]
+        .filter(Boolean).join(" ");
+    } else tekst = game.i18n.format("EL.Czat.celowanieWiele", { nazwa: this.name, cele: wybrane.map(opisCelu).join(", ") });
+    if (precyzja) tekst += ` ${game.i18n.localize("EL.Czat.jakPrecyzja")}`;
     await naCzat(tekst, { aktor: this });
     return true;
   }

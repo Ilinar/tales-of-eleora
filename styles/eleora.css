@@ -372,7 +372,9 @@
 .eleora .przelacznik { opacity: 0.5; }
 .eleora .przelacznik.wlaczony { opacity: 1; }
 /* Sytuacja atutu („pod działaniem maści”): wyłączona szara, włączona w kolorze akcentu i pogrubiona. */
-.eleora.arkusz-postaci .sytuacja-atutu { flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 12rem;
+/* W poziomie archetypu przełącznik siedzi w <span data-item-id>: opakowanie też musi się kurczyć, żeby długa nazwa dostała wielokropek. */
+.eleora.arkusz-postaci .sytuacja-zdolnosci { display: flex; flex: 0 1 auto; min-width: 0; }
+.eleora.arkusz-postaci .sytuacja-atutu { display: inline-block; flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 12rem;
   font-size: 0.85em; padding: 0 0.3rem; border: 1px solid var(--el-szary); border-radius: 3px; color: var(--el-szary); }
 .eleora.arkusz-postaci .sytuacja-atutu.wlaczona { color: var(--el-akcent); border-color: var(--el-akcent); font-weight: bold; }
 

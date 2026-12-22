@@ -36,6 +36,17 @@ export function dodajBrawure(brawura = 0, max = 0) {
 }
 
 /**
+ * Kości Brawury po zmianie przedmiotu, który daje ich limit (usunięty albo zmieniony atut, nowe plemię): gdy limit
+ * spadł, bieżące kości najwyżej do nowego limitu. Limit nie spadł: bez zmian (kości zdobyte ponad limit zostają).
+ * @returns {number|null}  nowa liczba kości; null = bez zmian
+ */
+export function brawuraPoZmianieLimitu(brawura = 0, staryMax = 0, nowyMax = 0) {
+  const b = Number(brawura) || 0;
+  const nowy = Math.max(0, Number(nowyMax) || 0);
+  return nowy < (Number(staryMax) || 0) && b > nowy ? nowy : null;
+}
+
+/**
  * Wydanie 1 sztuki zasobu (config.ZASOBY): pole do zapisania i nowa wartość; null = nic nie zostało.
  * @param {object} heroizm  system.heroizm z wartościami wyliczonymi
  * @param {string} klucz    brawura | lza

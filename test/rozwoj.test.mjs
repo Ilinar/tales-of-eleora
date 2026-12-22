@@ -158,6 +158,14 @@ test("zdolności wpadają na kartę od osiągniętego poziomu i znikają razem z
   przedmiot.system.sytuacja = true;
   assert.deepEqual(roznicaZdolnosci([{ ...zeSkryptem, warunek: "po Ruchu" }], [przedmiot]).zmien.map(z => z.id), ["z9"]);
   assert.deepEqual(roznicaZdolnosci([zeSkryptem], [przedmiot]).zmien, []);
+  // Inna zdolność albo inny warunek (zmiana Drogi Mazari) wyłącza przełącznik; sam nowy opis go zostawia.
+  assert.equal(roznicaZdolnosci([{ ...zeSkryptem, warunek: "po Ruchu" }], [przedmiot]).zmien[0].wylaczSytuacje, true);
+  assert.equal(roznicaZdolnosci([{ ...zeSkryptem, nazwa: "Inna" }], [przedmiot]).zmien[0].wylaczSytuacje, true);
+  assert.equal(roznicaZdolnosci([{ ...zeSkryptem, efekty: [{ rodzaj: "statystyka", cel: "obrona", wartosc: 1 }] }], [przedmiot]).zmien[0].wylaczSytuacje, true);
+  assert.equal(roznicaZdolnosci([{ ...zeSkryptem, opis: "<p>nowy opis</p>" }], [przedmiot]).zmien[0].wylaczSytuacje, undefined);
+  przedmiot.system.sytuacja = false;
+  assert.equal(roznicaZdolnosci([{ ...zeSkryptem, nazwa: "Inna" }], [przedmiot]).zmien[0].wylaczSytuacje, undefined);
+  przedmiot.system.sytuacja = true;
   delete typ.system.poziomy[2].nazwa;
   assert.ok(maja(3).some(z => z.skrypt === "zamaszystyAtakBestii" && z.nazwa === "Poziom 3"));
 });

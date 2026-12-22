@@ -187,6 +187,16 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     oliwy, trucizny, mikstury, maści i zastrzyki są dozwolone.
 74. **Trening Obronny** (Władca Bestii): czy „Szybka Komenda” to każda Komenda wykonywana za Reakcję? Przyjęte: tak
     (Przeczucie, Teraz, Znikaj, W Niebo, Oplecenie i inne).
+75. **Żółwia Przewaga** (Mazari, „zadaj mu obrażenia równe liczbie przebić w teście Obrony”): jakiego typu są te
+    obrażenia i czy Pancerz je zmniejsza? Przyjęte: Fizyczne, Pancerz zmniejsza.
+76. **Walnięcie Tarczą** (Obrońca, „zadaj przeciwnikowi tyle obrażeń Ogłuszających, ile wynosi twoje Parowanie”):
+    statystyka Parowania czy wynik testu? Czy działa bez tarczy? Przyjęte: statystyka, tarczy system nie sprawdza.
+77. **Odrzucenie** (Strzelec Wyborowy, „wymusiły na przeciwniku ruch w wybranym kierunku”): na jaką odległość?
+    Przyjęte: 1 metr za każde Przebicie, jak przy Odepchnięciu i Odrzucającym Strzale.
+78. **Jedno Kłucie** (Awanturnik, „omija cały Pancerz”): czy chodzi o przebicie Pancerza co najmniej równe Pancerzowi
+    celu? Czy cel bez Pancerza też się liczy? Przyjęte: tak i tak.
+79. **Skrzydła** (Mazari, kilka broni miotanych w jednym Ataku): czy każda broń przechodzi przez Pancerz osobno, czy
+    obrażenia się sumują i Pancerz odejmuje się raz? Przyjęte: każda broń osobno, Przebicia liczą się raz.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).

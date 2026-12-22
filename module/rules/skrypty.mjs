@@ -57,10 +57,20 @@ export const obrazeniaPrzytlaczajacejSily = sila => Math.ceil(Math.max(0, Number
  * @param {{skrypt?: string, nazwa?: string}|null} zdolnosc  zdolność, z której idzie atak
  * @param {{sila: number, obrazeniaBroni: number}} d
  */
-export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, obrazeniaBroni = 0 } = {}) {
+export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, obrazeniaBroni = 0, miotana = false } = {}) {
   const w = [];
+  // Odrzucenie (Strzelec Wyborowy): gracz decyduje przed Atakiem, więc pozycja do zaznaczenia.
+  const odrzucenie = skrypty.find(s => s.skrypt === "odrzucenie");
+  if (odrzucenie) w.push({ etykieta: odrzucenie.zrodlo, wartosc: 0, atut: true, aktywne: false, odrzucenie: true });
+  // Skrzydła (Droga Sokół): przy broni miotanej liczba dodatkowych broni, 2 kości kary za każdą.
+  const skrzydla = miotana && skrypty.find(s => s.skrypt === "skrzydla");
+  if (skrzydla) w.push({ etykieta: skrzydla.zrodlo, wartosc: 0, atut: true, skrzydla: true,
+    liczba: { co: "EL.Atut.skrypty.skrzydlaLiczba", coIle: 1, ile: 0, baza: { wartosc: KARA_SKRZYDEL } } });
   const ps = skrypty.find(s => s.skrypt === "przytlaczajacaSila");
   if (ps && obrazeniaPrzytlaczajacejSily(sila)) w.push({ etykieta: ps.zrodlo, wartosc: 0, atut: true, pudlo: obrazeniaPrzytlaczajacejSily(sila) });
+  // Jedno Kłucie (Droga Czapla): bez obrażeń broni, a Przebicia podwójnie, gdy atak omija cały Pancerz (karty.mjs).
+  if (zdolnosc?.skrypt === "jednoKlucie") w.push({ etykieta: zdolnosc.nazwa || "EL.Atut.skrypty.jednoKlucie", wartosc: 0, atut: true,
+    premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true, podwojnePrzebicia: true });
   if (zdolnosc?.skrypt === "dwaSztychy") {
     // Podpis: nazwa akcji (Dwa Sztychy, Wczepienie bestii); bez niej ogólny „Obrażenia z Przebić”.
     w.push({ etykieta: zdolnosc.nazwa || "EL.Atut.skrypty.obrazeniaZPrzebic", wartosc: 0, atut: true, premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true });
@@ -74,6 +84,53 @@ export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, ob
     premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true, celowaniePoTrafieniu: true });
   return w;
 }
+
+/** Kara w kościach za każdą dodatkową broń miotaną w jednym Ataku (Skrzydła). */
+export const KARA_SKRZYDEL = -2;
+
+/**
+ * Obrażenia, które obrońca zadaje atakującemu po obronie (zapisywane w migawce obrony na karcie ataku):
+ * Walnięcie Tarczą (Parowanie obrońcy, z Potężnym Walnięciem +1 za każde 2 Przebicia w teście Parowania) i Żółwia
+ * Przewaga (Przebicia w teście Obrony).
+ * @param {object[]} skrypty  skrypty obrońcy (skryptyAtutow)
+ * @param {{parowanie?: number}} d  Parowanie obrońcy w chwili obrony
+ * @returns {{skrypt: string, zrodlo: string, bazowe?: number, zaPrzebicia?: number, zrodloPrzebic?: string}[]}
+ */
+export function kontraObroncy(skrypty = [], { parowanie = 0 } = {}) {
+  const k = [];
+  const walniecie = skrypty.find(s => s.skrypt === "walniecieTarcza");
+  const potezne = skrypty.find(s => s.skrypt === "potezneWalniecie");
+  if (walniecie) k.push({ skrypt: walniecie.skrypt, zrodlo: walniecie.zrodlo, bazowe: Math.max(0, Number(parowanie) || 0),
+    ...(potezne ? { zaPrzebicia: 2, zrodloPrzebic: potezne.zrodlo } : {}) });
+  const zolw = skrypty.find(s => s.skrypt === "zolwiaPrzewaga");
+  if (zolw) k.push({ skrypt: zolw.skrypt, zrodlo: zolw.zrodlo });
+  return k;
+}
+
+/**
+ * Obrażenia dla atakującego z obrony, po której atak chybił (kontraObroncy). Przebicia obrońcy: sukcesy obrony ponad
+ * sukcesy ataku. Bez Pancerza i Odporności atakującego (odejmuje je przycisk na karcie).
+ * @param {object[]} kontra  kontraObroncy z migawki obrony
+ * @param {{reakcja: string, sukcesyAtaku: number, sukcesyObrony: number, trafienie: boolean}} d
+ * @returns {{zrodlo: string, typ: string, bazowe: number}[]}
+ */
+export function obrazeniaKontry(kontra = [], { reakcja, sukcesyAtaku = 0, sukcesyObrony = 0, trafienie = false }) {
+  if (trafienie || !reakcja || reakcja === "brak") return [];
+  const przebicia = Math.max(0, (Number(sukcesyObrony) || 0) - (Number(sukcesyAtaku) || 0));
+  return kontra.flatMap(k => {
+    if (k.skrypt === "walniecieTarcza") {
+      if (reakcja !== "parowanie") return [];
+      const dodatek = k.zaPrzebicia ? Math.floor(przebicia / k.zaPrzebicia) : 0;
+      const bazowe = (Number(k.bazowe) || 0) + dodatek;
+      return bazowe > 0 ? [{ zrodlo: dodatek ? `${k.zrodlo}, ${k.zrodloPrzebic}` : k.zrodlo, typ: "obuchowe", bazowe }] : [];
+    }
+    if (k.skrypt === "zolwiaPrzewaga") return przebicia > 0 ? [{ zrodlo: k.zrodlo, typ: "fizyczne", bazowe: przebicia }] : [];
+    return [];
+  });
+}
+
+/** Przekierowanie (Awanturnik): nazwa zdolności obrońcy, gdy po jego Uniku atak chybił; inaczej "". */
+export const przekierowanieObroncy = (skrypty = []) => skrypty.find(s => s.skrypt === "przekierowanie")?.zrodlo ?? "";
 
 /** Atak bez Celowania (Rozpoznanie Gruntu): nie dostaje premii z Celowania i go nie zużywa. */
 export const atakBezCelowania = zdolnosc => zdolnosc?.skrypt === "rozpoznanieGruntu";

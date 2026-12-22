@@ -23,6 +23,7 @@ import {
   FLAGA_NALICZONE, FLAGA_KUPIONE, naliczone, naliczonyPoczatek, maPoczatek, taSamaNazwa, sakiewkaPoczatkowa, wGroszach, naSakiewke, zabieraRzecz, doPrzywrocenia
 } from "../rules/poczatek.mjs";
 import { formatCeny } from "../rules/zakupy.mjs";
+import { brawuraPoZmianieLimitu } from "../rules/heroizm.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -63,8 +64,11 @@ export function zarejestrujRozwoj() {
       console.error(`${SYSTEM_ID} | rozwój postaci`, e);
     }
   });
+  // Limit Kości Brawury sprzed zmiany: po zmianie albo usunięciu przedmiotu bieżące kości przycina przytnijBrawure.
+  Hooks.on("preDeleteItem", (item, opcje) => { zapamietajLimitBrawury(item, opcje); });
   // Typ wskazuje archetyp nazwą, więc zmiana nazwy archetypu musi przejść na jego typy.
   Hooks.on("preUpdateItem", (item, zmiany, opcje) => {
+    zapamietajLimitBrawury(item, opcje);
     if (item.type !== "archetyp" || !zmiany.name || zmiany.name === item.name) return;
     if (item.parent instanceof Actor) zmiany.name = wolnaNazwaArchetypu(item.parent, zmiany.name, item.id);
     opcje.eleoraStaraNazwa = item.name;
@@ -73,6 +77,7 @@ export function zarejestrujRozwoj() {
     if (!mojaZmiana(item, opcje, userId)) return;
     const aktor = item.parent;
     try {
+      await przytnijBrawure(aktor, opcje);
       if (item.type === "zdolnosc") return await zapiszWArchetypie(aktor, item, zmiany);
       if (item.type === "cecha" && zmiany.system?.poczatek) return await poZmianieAtutu(aktor, item);
       if (!zPoziomami(item)) return;
@@ -85,6 +90,7 @@ export function zarejestrujRozwoj() {
   });
   Hooks.on("deleteItem", (item, opcje, userId) => {
     if (!mojaZmiana(item, opcje, userId)) return;
+    przytnijBrawure(item.parent, opcje).catch(e => console.error(`${SYSTEM_ID} | rozwój postaci`, e));
     if (zPoziomami(item)) uzgodnijZdolnosci(item.parent);
     else if (item.type === "cecha") {
       usunZalezne(item.parent, item);
@@ -94,6 +100,19 @@ export function zarejestrujRozwoj() {
       cofnijPoczatek(item.parent, item).catch(e => console.error(`${SYSTEM_ID} | rozwój postaci`, e));
     }
   });
+}
+
+/** Zapisz w opcjach zmiany limit Kości Brawury postaci przed zmianą przedmiotu. */
+function zapamietajLimitBrawury(item, opcje) {
+  if (item.parent instanceof Actor && item.parent.type !== "bestia") opcje.eleoraBrawuraMax = item.parent.system.heroizm?.brawuraMax ?? 0;
+}
+
+/** Po zmianie przedmiotu: limit Kości Brawury spadł (usunięty albo zmieniony atut, inne plemię), więc kości najwyżej do niego. */
+async function przytnijBrawure(aktor, opcje) {
+  if (opcje?.eleoraBrawuraMax === undefined) return;
+  const h = aktor.system.heroizm ?? {};
+  const nowa = brawuraPoZmianieLimitu(h.brawura, opcje.eleoraBrawuraMax, h.brawuraMax);
+  if (nowa !== null) await aktor.update({ "system.heroizm.brawura": nowa });
 }
 
 function poDodaniu(aktor, item, opcje) {
@@ -145,7 +164,11 @@ async function uzgodnij(aktor) {
   const { dodaj, zmien, usun } = roznicaZdolnosci(oczekiwane, aktor.items.filter(i => i.type === "zdolnosc"));
   const dane = z => ({ name: z.nazwa, system: { opis: z.opis, efekty: foundry.utils.deepClone(z.efekty), czasowy: foundry.utils.deepClone(z.czasowy), skrypt: z.skrypt ?? "", warunek: z.warunek ?? "" } });
   if (usun.length) await aktor.deleteEmbeddedDocuments("Item", usun, synchronizacja());
-  if (zmien.length) await aktor.updateEmbeddedDocuments("Item", zmien.map(({ id, zdolnosc }) => ({ _id: id, ...dane(zdolnosc) })), synchronizacja());
+  if (zmien.length) await aktor.updateEmbeddedDocuments("Item", zmien.map(({ id, zdolnosc, wylaczSytuacje }) => {
+    const d = { _id: id, ...dane(zdolnosc) };
+    if (wylaczSytuacje) d.system.sytuacja = false;
+    return d;
+  }), synchronizacja());
   if (dodaj.length) {
     await aktor.createEmbeddedDocuments("Item", dodaj.map(z => foundry.utils.mergeObject(dane(z), {
       type: "zdolnosc", img: IKONY_PRZEDMIOTOW.zdolnosc, system: { zrodlo: z.zrodlo, poziom: z.poziom }

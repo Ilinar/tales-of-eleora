@@ -36,6 +36,19 @@ test("ulga: zdolność z nazwą (Wir Pięści, Wieczny Zamęt) i licznik tylko t
   assert.deepEqual(ulgiKosztu(zamet, [{ cel: "okrzyk" }, { cel: "zdolnosc", nazwa: "Zamęt" }], "reakcja").map(u => [u.zrodlo, u.auto]), [["Wieczny Zamęt", true]]);
 });
 
+test("ulga „zdolnosc” tylko dla zdolności archetypów i typów: atut o tej samej nazwie (Prowokacja) jej nie dostaje", () => {
+  const przygotowana = [ulga("zdolnosc", { nazwa: "Prowokacja", zawsze: false, zrodlo: "Przygotowana Prowokacja" })];
+  const zArchetypu = [{ cel: "okrzyk" }, { cel: "zdolnosc", nazwa: "Prowokacja", grupa: "archetyp" }];
+  const zAtutu = [{ cel: "okrzyk" }, { cel: "zdolnosc", nazwa: "Prowokacja", grupa: "atut" }];
+  assert.equal(ulgiKosztu(przygotowana, zArchetypu, "reakcja").length, 1);
+  assert.deepEqual(ulgiKosztu(przygotowana, zAtutu, "reakcja"), []);
+  // Bez grupy (wywołanie spoza listy akcji) jak dotąd.
+  assert.equal(ulgiKosztu(przygotowana, [{ cel: "zdolnosc", nazwa: "Prowokacja" }], "reakcja").length, 1);
+  // Licznik zdolności z nazwą też tylko dla archetypów.
+  assert.deepEqual(zdarzeniaDzialania(zAtutu), ["okrzyk", "zdolnosc"]);
+  assert.deepEqual(zdarzeniaDzialania(zArchetypu), ["okrzyk", "zdolnosc", "zdolnosc:prowokacja"]);
+});
+
 test("ulga: warunkowa (zawsze: false) i zamiana na Reakcję nie zaznaczają się same; najpierw darmowe", () => {
   const efekty = [ulga("okrzyk", { koszt: "reakcja", zrodlo: "R" }), ulga("okrzyk", { zawsze: false, zrodlo: "Drwina" }), ulga("okrzyk", { zrodlo: "Zawsze" })];
   const u = ulgiKosztu(efekty, [{ cel: "okrzyk" }], "akcja");
