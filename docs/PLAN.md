@@ -96,7 +96,7 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
 6. **Kreator postaci** (wydany): okno z ośmioma krokami (imię, punkty i limity → plemię → stan → archetyp i typ → atuty →
    atrybuty i umiejętności → ekwipunek → podsumowanie). Okno: `module/apps/kreator-postaci.mjs`, zasady: `module/rules/tworzenie.mjs`.
    Decyzje użytkownika:
-   - trzy limity PD: Cechy (plemienne i pozytywne), Zdolności (użytkowe i bojowe) i wspólny, na start po 50;
+   - trzy limity PD: Cechy (plemienne i pozytywne), Zdolności (użytkowe, bojowe i magiczne) i wspólny, na start po 50;
    - PD na start i limity MG ustawia dla świata, nowa postać je dostaje, a w kreatorze można je zmienić dla niej jednej;
    - przekroczenie limitu tylko ostrzega;
    - przycisk „Stwórz postać” na liście aktorów (`module/postac/nowa-postac.mjs`) tworzy własną postać i otwiera kreator.
@@ -130,8 +130,11 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
      (pole `skrypt`, lista `SKRYPTY_ATUTOW`);
    - pamięć walki (`module/rules/pamiec.mjs`): pierwsze trafienie, pierwszy poziom stanu, trafienia w turze.
 
-   Wszystkie atuty poza magicznymi są w kompendium (stan: `docs/ATUTY-STAN.md`). Do zrobienia: atuty magiczne razem
-   z etapami 4 i 5 oraz Zwierzęcy Towarzysze i obszary na mapie, które czekają na decyzję użytkownika
+   Wszystkie atuty są w kompendium (stan: `docs/ATUTY-STAN.md`), także magiczne (rodzaj `magiczna`, osobna sekcja na
+   karcie). Atuty magiczne liczą tylko to, co już ma okno zaklęcia i obrony: kości i Trudność testów Magii (cel `magia`),
+   Charyzmę zamiast premii Tarczy w Zasłonie (`zamiana: zaslona`), reakcje z ramek i darmowe działania. Reszta to opis
+   z dopiskiem, że tekst pochodzi sprzed przebudowy magii; po przebudowie trzeba je przejrzeć razem z etapami 4 i 5.
+   Do zrobienia: Zwierzęcy Towarzysze i obszary na mapie, które czekają na decyzję użytkownika
    (`docs/ATUTY-PROJEKT-POZIOM-3.md`). Jak dodawać:
    `docs/ATUTY-PROGRAMISTA.md`; co ile kosztuje i w jakiej kolejności: `docs/ATUTY-OCENA.md`. Premie zależne od sytuacji na start jako pozycja
    do zaznaczenia w oknie rzutu (`zawsze: false`), automatyczny warunek tylko dla częstych przypadków (decyzja

@@ -155,6 +155,19 @@ export function zamianyObrony(efekty, { reakcja, pule = {}, atrybutUniku = "zrec
 }
 
 /**
+ * Atrybut zamiast premii Tarczy w Zasłonie (efekt `zamiana: zaslona` z `atrybut`, Charyzmatyczna Obrona) jako wiersz
+ * okna obrony: różnica między pulą atrybutu a premią Zasłony z założonych tarcz. Tylko gdy postać użyła Zasłony.
+ * @param {object[]} efekty
+ * @param {{pule:Record<string, number>, tarcza?:number}} zaslona  `tarcza`: premia Zasłony z tarcz na karcie
+ * @returns {{etykieta:string, wartosc:number, aktywne:boolean, atut:true, wyklucza:string, atrybut:string, zamiast:string}[]}
+ */
+export function zamianyZaslony(efekty, { pule = {}, tarcza = 0 }) {
+  return efekty.filter(e => e.rodzaj === "zamiana" && e.cel === "zaslona" && e.atrybut)
+    .map(e => ({ etykieta: e.zrodlo, wartosc: n(pule[e.atrybut]) - n(tarcza), aktywne: e.zawsze !== false, atut: true,
+      wyklucza: "zamianaZaslony", atrybut: e.atrybut, zamiast: "tarcza" }));
+}
+
+/**
  * Wiersze, które się wykluczają (to samo pole `wyklucza`, np. różne zamiany atrybutu albo umiejętności jednego
  * rzutu): zaznaczony zostaje tylko pierwszy, reszta jest odznaczona, bo razem dałyby złą pulę.
  */

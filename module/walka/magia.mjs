@@ -10,7 +10,7 @@
  */
 import { ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
 import { przeprowadzTest, wierszeStanow, wierszeTestu } from "./testy.mjs";
-import { wierszePuliZAtutow, puleAtrybutow, wierszeTrudnosciZAtutow, wymaganePoAtutach } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, puleAtrybutow, puleIPoziomy, wierszeTrudnosciZAtutow, wymaganePoAtutach } from "../rules/atuty.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 
@@ -31,7 +31,11 @@ export function wierszeZaklecia(aktor, item) {
   if (s.modyfikatory.psychiczny) w.push({ etykieta: "EL.Mod.psychiczny", wartosc: s.modyfikatory.psychiczny });
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   w.push(...wierszeStanow(aktor, ["wszystkie", "psychiczne"]));
-  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test"], puleAtrybutow(s)));
+  // Kości z atutów do każdego testu i do testów Magii (cel `magia`, np. Siła Mgły), a także atuty, które zmieniają
+  // Trudność testów Magii (Uświęcony); okno odejmuje je od Trudności (walka/testy.mjs → trudnoscPoAtutach).
+  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", "magia"], puleIPoziomy(s)));
+  w.push(...wierszeTrudnosciZAtutow(s.atuty ?? [], ["test", "magia"])
+    .map(x => ({ ...x, opis: game.i18n.format(x.ulgaTrudnosci < 0 ? "EL.Test.wzrostTrudnosci" : "EL.Test.ulgaTrudnosci", { ile: Math.abs(x.ulgaTrudnosci) }) })));
   const gesty = (m.gesty ?? []).reduce((a, b) => a + (Number(b.wartosc) || 0), 0);
   if (m.gestyGotowe && gesty) w.push({ etykieta: "EL.Magia.gesty", wartosc: gesty });
   if (!m.gestyGotowe) w.push({ etykieta: "EL.Magia.zachowaj", wartosc: 0, aktywne: false, zachowaj: true, bezWarunku: true, opis: game.i18n.localize("EL.Magia.zachowajOpis") });

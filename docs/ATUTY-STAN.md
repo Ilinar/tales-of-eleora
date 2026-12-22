@@ -44,7 +44,7 @@ Pełną listę atutów ze strony z kategorią, kosztem i plikiem pokazuje `npm r
 - [x] Etap 4.5: Zdolności bojowe (R–Ż)
 - [x] Etap 4.6: Szkoły Fechtunku
 - [ ] Przegląd etapu 4
-- [ ] Etap 5: Magia
+- [x] Etap 5: Magia
 - [ ] Przegląd etapu 5
 
 ## Atuty według partii
@@ -294,13 +294,13 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 - [x] Dziecko Ulicy (`dziecko-ulicy.md`)
 - [x] Gruba Skóra (`gruba-skora.md`)
 - [x] Jak na psie… (`jak-na-psie.md`)
-- [x] Krąg Żywiołów (`krag-zywiolow.md`)
+- [x] Krąg Żywiołów (`krag-zywiolow.md`): sam opis
 - [x] Licencjonowany Mag (`licencjonowany-mag.md`)
 - [x] Licencjonowany Bard (`licencjonowany-bard.md`)
 - [x] Mentor (`mentor.md`)
 - [x] Mocna głowa (`mocna-glowa.md`)
-- [x] Nerwy na wodzy (`nerwy-na-wodzy.md`)
-- [x] Nieokiełznana Emocja (`nieokielznana-emocja.md`)
+- [x] Nerwy na wodzy (`nerwy-na-wodzy.md`): −1 kość i Trudność −1 w oknie zaklęcia do zaznaczenia (etap 5)
+- [x] Nieokiełznana Emocja (`nieokielznana-emocja.md`): +2 kości i Trudność +1 w oknie zaklęcia do zaznaczenia (etap 5)
 - [x] Oburęczność (`oburecznosc.md`)
 - [x] Popisowy Numer (`popisowy-numer.md`)
 - [x] Piękny Głos (`piekny-glos.md`)
@@ -323,7 +323,7 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 - [x] Wychowanek Akademii: Akademia Bardów w Lirze (`wychowanek-akademii-akademia-bardow-w-lirze.md`)
 - [x] Wytrzymały (`wytrzymaly.md`)
 - [x] Wyższe Wykształcenie (`wyzsze-wyksztalcenie.md`)
-- [x] Uświęcony (`uswiecony.md`)
+- [x] Uświęcony (`uswiecony.md`): Trudność −1 w oknie zaklęcia do zaznaczenia (etap 5)
 - [x] Zastępcze Zmysły (`zastepcze-zmysly.md`): kara z Kalectwa Ślepota bez kodu; gracz pilnuje sam
 - [x] Z Innej Gliny (`z-innej-gliny.md`)
 - [x] Czekota: Bruzda (`czekota-bruzda.md`)
@@ -578,55 +578,55 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 
 ### Etap 5: Magia
 
-- [ ] Bezpieczna Opoka (`bezpieczna-opoka.md`)
-- [ ] Charyzmatyczna Obrona (`charyzmatyczna-obrona.md`): inny atrybut w Obronie (Etap 1.9), ale kategoria magiczna
-- [ ] Chowaniec (`chowaniec.md`)
-- [ ] Empatyczne Skupienie: Gniew (`empatyczne-skupienie-gniew.md`)
-- [ ] Empatyczne Skupienie: Strach (`empatyczne-skupienie-strach.md`)
-- [ ] Empatyczne Skupienie: Smutek (`empatyczne-skupienie-smutek.md`)
-- [ ] Empatyczne Skupienie: Radość (`empatyczne-skupienie-radosc.md`)
-- [ ] Forma Podróżna (`forma-podrozna.md`)
-- [ ] Furia (`furia.md`)
-- [ ] Gnany Radością (`gnany-radoscia.md`)
-- [ ] Grimuar (`grimuar.md`)
-- [ ] Intencja Żywiołu (`intencja-zywiolu.md`)
-- [ ] Intuicyjne Czarowanie (`intuicyjne-czarowanie.md`)
-- [ ] Kontrczarowanie (`kontrczarowanie.md`)
-- [ ] Kontrola Łańcucha (`kontrola-lancucha.md`)
-- [ ] Latający Oręż (`latajacy-orez.md`)
-- [ ] Lewitacja (`lewitacja.md`)
-- [ ] Magiczne Celowanie (`magiczne-celowanie.md`)
-- [ ] Magiczny Strzelec (`magiczny-strzelec.md`)
-- [ ] Magiczne Sztuczki (`magiczne-sztuczki.md`)
-- [ ] Miotacz (`miotacz.md`)
-- [ ] Mieszanie Żywiołów (`mieszanie-zywiolow.md`)
-- [ ] Napędzony Szałem (`napedzony-szalem.md`)
-- [ ] Niezwykłe Gusła (`niezwykle-gusla.md`)
-- [ ] Nosiciel Nieszczęść (`nosiciel-nieszczesc.md`)
-- [ ] Niszczycielska Siła (`niszczycielska-sila.md`)
-- [ ] Oczy Lirnika (`oczy-lirnika.md`)
-- [ ] Okazyjna Alokacja (`okazyjna-alokacja.md`)
-- [ ] Pieśń Klingi (`piesn-klingi.md`)
-- [ ] Pięść Bryzara (`piesc-bryzara.md`)
-- [ ] Prawdziwa Siła (`prawdziwa-sila.md`)
-- [ ] Przyjazny Splot (`przyjazny-splot.md`)
-- [ ] Potępiony Cel (`potepiony-cel.md`)
-- [ ] Ruchome Iluzje (`ruchome-iluzje.md`)
-- [ ] Siewca Paniki (`siewca-paniki.md`)
-- [ ] Siła Mgły (`sila-mgly.md`)
-- [ ] Specjalizacja Magiczna (`specjalizacja-magiczna.md`)
-- [ ] Czysty Umysł (`czysty-umysl.md`)
-- [ ] Wolność od Emocji (`wolnosc-od-emocji.md`)
-- [ ] Spokojne Skupienie (`spokojne-skupienie.md`)
-- [ ] Siła Spokoju (`sila-spokoju.md`)
-- [ ] Świetlista Lanca (`swietlista-lanca.md`)
-- [ ] Szkolenie Bojowe (`szkolenie-bojowe.md`)
-- [ ] Szybkie Czarowanie (`szybkie-czarowanie.md`)
-- [ ] To mój czar… (`to-moj-czar.md`)
-- [ ] Uderzenie Gniewu (`uderzenie-gniewu.md`)
-- [ ] Własny Język (`wlasny-jezyk.md`)
-- [ ] Wyłączenie (`wylaczenie.md`)
-- [ ] Znawca Zwierząt (`znawca-zwierzat.md`)
+- [x] Bezpieczna Opoka (`bezpieczna-opoka.md`): sam opis (darmowych Wzmocnień i sojuszników system nie liczy)
+- [x] Charyzmatyczna Obrona (`charyzmatyczna-obrona.md`): Charyzma zamiast premii Tarczy w oknie obrony po Zasłonie (nowy cel `zamiana: zaslona`)
+- [x] Chowaniec (`chowaniec.md`): sam opis
+- [x] Empatyczne Skupienie: Gniew (`empatyczne-skupienie-gniew.md`): sam opis (Mocy emocji system nie liczy)
+- [x] Empatyczne Skupienie: Strach (`empatyczne-skupienie-strach.md`): sam opis (Mocy emocji system nie liczy)
+- [x] Empatyczne Skupienie: Smutek (`empatyczne-skupienie-smutek.md`): sam opis (Mocy emocji system nie liczy)
+- [x] Empatyczne Skupienie: Radość (`empatyczne-skupienie-radosc.md`): sam opis (Mocy emocji system nie liczy)
+- [x] Forma Podróżna (`forma-podrozna.md`): sam opis
+- [x] Furia (`furia.md`): częściowo: darmowy Atak Okazyjny; Rozładowania Gniewu system nie liczy
+- [x] Gnany Radością (`gnany-radoscia.md`): sam opis
+- [x] Grimuar (`grimuar.md`): sam opis
+- [x] Intencja Żywiołu (`intencja-zywiolu.md`): sam opis
+- [x] Intuicyjne Czarowanie (`intuicyjne-czarowanie.md`): sam opis; gracz wybiera Intuicję w ustawieniach magii
+- [x] Kontrczarowanie (`kontrczarowanie.md`): częściowo: reakcja na liście; test Magii i karę rozstrzyga się przy stole
+- [x] Kontrola Łańcucha (`kontrola-lancucha.md`): częściowo: darmowe działanie (karta w czacie); Łańcuchów system nie liczy
+- [x] Latający Oręż (`latajacy-orez.md`): sam opis
+- [x] Lewitacja (`lewitacja.md`): sam opis
+- [x] Magiczne Celowanie (`magiczne-celowanie.md`): częściowo: „Zachowaj Koncentrację” w oknie zaklęcia zaznacza gracz
+- [x] Magiczny Strzelec (`magiczny-strzelec.md`): częściowo: darmowe Przeładowanie; Atak Okazyjny z Magii i Miecza zwykłym atakiem
+- [x] Magiczne Sztuczki (`magiczne-sztuczki.md`): sam opis; gracz wybiera Występy w ustawieniach magii
+- [x] Miotacz (`miotacz.md`): sam opis
+- [x] Mieszanie Żywiołów (`mieszanie-zywiolow.md`): sam opis
+- [x] Napędzony Szałem (`napedzony-szalem.md`): częściowo: +2 kości w oknie zaklęcia do zaznaczenia; Rozładowania zamiast ataku system nie liczy
+- [x] Niezwykłe Gusła (`niezwykle-gusla.md`): sam opis
+- [x] Nosiciel Nieszczęść (`nosiciel-nieszczesc.md`): sam opis
+- [x] Niszczycielska Siła (`niszczycielska-sila.md`): sam opis (obrażeń zaklęć system nie liczy)
+- [x] Oczy Lirnika (`oczy-lirnika.md`): sam opis
+- [x] Okazyjna Alokacja (`okazyjna-alokacja.md`): sam opis
+- [x] Pieśń Klingi (`piesn-klingi.md`): sam opis
+- [x] Pięść Bryzara (`piesc-bryzara.md`): częściowo: reakcja Uderzenie na liście; pulę ataku liczy gracz
+- [x] Prawdziwa Siła (`prawdziwa-sila.md`): Siła w oknie zaklęcia do zaznaczenia
+- [x] Przyjazny Splot (`przyjazny-splot.md`): reakcja Oplecenie na liście
+- [x] Potępiony Cel (`potepiony-cel.md`): darmowe Celowanie
+- [x] Ruchome Iluzje (`ruchome-iluzje.md`): sam opis
+- [x] Siewca Paniki (`siewca-paniki.md`): sam opis
+- [x] Siła Mgły (`sila-mgly.md`): +2 kości w oknie zaklęcia do zaznaczenia
+- [x] Specjalizacja Magiczna (`specjalizacja-magiczna.md`): +1 kość w oknie zaklęcia do zaznaczenia (rodzaj zaklęcia pilnuje gracz)
+- [x] Czysty Umysł (`czysty-umysl.md`): +1 kość w oknach obrony, ataku i zaklęcia do zaznaczenia
+- [x] Wolność od Emocji (`wolnosc-od-emocji.md`): sam opis
+- [x] Spokojne Skupienie (`spokojne-skupienie.md`): sam opis; wymagania poprawione na „Czysty Umysł” (strona: „Czysty”)
+- [x] Siła Spokoju (`sila-spokoju.md`): częściowo: +1 kość w oknach obrony, ataku i zaklęcia; trzeciego punktu Emocji system nie liczy
+- [x] Świetlista Lanca (`swietlista-lanca.md`): sam opis
+- [x] Szkolenie Bojowe (`szkolenie-bojowe.md`): sam opis
+- [x] Szybkie Czarowanie (`szybkie-czarowanie.md`): sam opis
+- [x] To mój czar… (`to-moj-czar.md`): Charyzma w oknie zaklęcia do zaznaczenia
+- [x] Uderzenie Gniewu (`uderzenie-gniewu.md`): sam opis
+- [x] Własny Język (`wlasny-jezyk.md`): sam opis
+- [x] Wyłączenie (`wylaczenie.md`): częściowo: reakcja na liście; Mocy emocji system nie liczy
+- [x] Znawca Zwierząt (`znawca-zwierzat.md`): częściowo: różnicę Zwierzęta − Arkana gracz wpisuje w Modyfikator zaklęcia
 
 ## Otwarte sprawy
 

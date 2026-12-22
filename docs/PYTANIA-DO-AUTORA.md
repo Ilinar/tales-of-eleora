@@ -207,6 +207,18 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
 109. **Szkoła Łasicy**: czy premia trwa do następnej tury? Przyjęte: tak.
 110. **Szkoła Czapli**: czy premia dotyczy też Ataków Okazyjnych? Przyjęte: tak.
 111. **Pętla**: jak długo trwa Unieruchomienie? Przyjęte: do zdjęcia stanu (Wyzwolenie albo decyzja MG).
+112. **Darmowe Wzmocnienie** (Bezpieczna Opoka, Krąg Żywiołów): czy nie podnosi Trudności zaklęcia? Przyjęte: nie podnosi,
+     więc gracz wpisuje w oknie zaklęcia tylko pozostałe Wzmocnienia.
+113. **„Test Magii” w atutach** (Siła Mgły, Kontrczarowanie, Skupienie Mocy w Czystym Umyśle): czy to każdy test pulą Mocy,
+     także Inkantacja, Skupienie i Wyładowanie? Przyjęte: tak; w systemie te premie są w oknie zaklęcia.
+114. **Spokojne Skupienie**: wymaganie na stronie brzmi „Zdolność: Czysty”. Przyjęte: Czysty Umysł. Opis jest taki sam jak
+     w Wolności od Emocji poza słowem „Skupienia” zamiast „Wyzwolenia”. Czy tak ma być?
+115. **Charyzmatyczna Obrona**: czy bez tarczy do Zasłony dochodzi cała Charyzma? Przyjęte: tak, Charyzma zastępuje
+     premię Tarczy, a podstawowa premia Zasłony zostaje.
+116. **Magiczne Sztuczki, Znawca Zwierząt**: Występy albo Zwierzęta zamiast Arkanów. Czy atrybut magii zostaje bez zmian?
+     Przyjęte: tak, zmienia się tylko umiejętność.
+117. **Wykluczenie**: na stronie pod opisem stoi osobny akapit „zasady działają również w drugą stronę).”, czyli powtórzony
+     koniec zdania. Przyjęte: to pomyłka na stronie; w kompendium tekst jest jak na stronie, do poprawy u autora.
 
 ## Zasady ogólne, walka i magia
 1. **Nieudana inkantacja Arkanów**: jeden fragment mówi, że mag otrzymuje obrażenia równe brakującym sukcesom,

@@ -98,6 +98,7 @@
 
     "Test": {
       "ulgaTrudnosci": "Trudność −{ile}",
+      "wzrostTrudnosci": "Trudność +{ile}",
       "pula": "Pula",
       "rzuc": "Rzuć",
       "trudnosc": "Trudność",
@@ -631,6 +632,7 @@
       "negatywna": "Cechy negatywne",
       "uzytkowa": "Zdolności użytkowe",
       "bojowa": "Zdolności bojowe",
+      "magiczna": "Zdolności magiczne",
       "akcja": "Akcje dodatkowe"
     },
     "Zdolnosc": {
@@ -751,6 +753,7 @@
       "coIlePrzebicOpis": "Stan dostaje 1 poziom więcej za każde tyle przebić (np. 2: za każde 2 przebicia). 0: bez dodatkowych poziomów.",
       "zamianaOpis": "{nowy} zamiast {stary}",
       "zamiastParowania": "premii Parowania",
+      "zamiastTarczy": "premii Tarczy w Zasłonie",
       "zamianaObronyTest": "zamiast {stary}",
       "sukcesyTestu": "każdy sukces w osobnym teście ({umiejetnosc})",
       "umiejetnoscTestuObrony": "Umiejętność osobnego testu: gracz wpisuje w oknie obrony jego sukcesy (zamiast atrybutu Uniku albo premii Parowania). Puste: zamiana na atrybut obok.",
@@ -782,7 +785,7 @@
         "atakOkazyjny": "Atak Okazyjny", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie", "precyzja": "Precyzja",
         "poteznyAtak": "Potężny Atak", "przeladowanie": "Przeładowanie", "inne": "Inne (opis w czacie)",
         "nowaUmiejetnosc": "Nauka nowej umiejętności (od zera)",
-        "okrzyk": "Okrzyki", "okrzykWzmocnienie": "Okrzyki (mniej sukcesów na wzmocnienie)", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)",
+        "okrzyk": "Okrzyki", "magia": "Testy Magii (okno zaklęcia)", "okrzykWzmocnienie": "Okrzyki (mniej sukcesów na wzmocnienie)", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)",
         "heroizmSesji": "Kości Heroizmu na sesję poza limitem", "brawura": "Kości Brawury",
         "pelneCelowanie": "Celowanie (3 znaczniki)", "szal": "Szał", "leczenie": "Leczenie (2 Zdrowia)", "zaciecie": "Próg Zacięcia broni palnej (niższy o)"
       }

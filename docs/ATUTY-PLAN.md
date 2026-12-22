@@ -43,7 +43,7 @@ Błąd w jednej partii nie psuje reszty, a po przerwie praca rusza od pierwszej 
   - `--plik strona.html` czyta zapisaną stronę zamiast pobierać ją z internetu, a `--cel katalog` zapisuje
     gdzie indziej (do próby).
 - Kompendium atutów ma foldery według rodzaju (Cechy pozytywne, plemienne, negatywne, Zdolności użytkowe,
-  Zdolności bojowe) i folder Szkoły Fechtunku. Pliki atutów zostają na swoich miejscach, bo identyfikator wpisu
+  Zdolności bojowe, Zdolności magiczne) i folder Szkoły Fechtunku. Pliki atutów zostają na swoich miejscach, bo identyfikator wpisu
   w kompendium powstaje ze ścieżki pliku: przeniesienie pliku zerwałoby powiązania w światach graczy.
 
 ## Etap 1: małe nowe rodzaje efektów
@@ -98,7 +98,6 @@ w swoich plikach.
 Zdolności magiczne i atuty o magii z obecnej strony: nowy rodzaj atutu `magiczna` (nowa sekcja na karcie:
 `RODZAJE_CECH` w `module/config.mjs`, `lang/pl.json`, szablon karty, folder w kompendium), efekty rodzajami, które
 obejmują zaklęcia (`module/walka/magia.mjs`). W opisie notatka, że tekst pochodzi sprzed przebudowy magii.
-Narzędzie zapisze szkielety magii dopiero wtedy, gdy rodzaj `magiczna` będzie w `RODZAJE_CECH`.
 
 ## Podział pracy (Claude)
 

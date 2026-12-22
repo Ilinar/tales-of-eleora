@@ -1222,3 +1222,32 @@ test("ręczne pola mutacji liczą się tylko bez atutów mutacji (bez podwójneg
   assert.equal(policzPochodne(reczne(), { atuty: [] }).zdrowie.max, bazowa - 2);
   assert.equal(policzPochodne(reczne(), { atuty: [{ rodzaj: "mutacja", cel: "poziom", wartosc: 1 }] }).zdrowie.max, bazowa - 2);
 });
+
+import { zamianyZaslony, wierszePuliZAtutow as puleZAtutow, wierszeTrudnosciZAtutow as trudnosciZAtutow, trudnoscPoAtutach as trudnoscPo } from "../module/rules/atuty.mjs";
+
+test("Charyzmatyczna Obrona: atrybut zamiast premii Tarczy w Zasłonie", () => {
+  const e = efektyAtutow([atut("Charyzmatyczna Obrona", [efekt("zamiana", "zaslona", { atrybut: "charyzma" })])]);
+  const s = postac({ charyzma: 3 });
+  policzPochodne(s, { atuty: e, tarcze: [{ zaslona: 2 }] });
+  assert.equal(s.zaslona.tarcza, 2);
+  assert.equal(s.zaslona.wartosc, 1 + 2);
+  assert.deepEqual(zamianyZaslony(e, { pule: { charyzma: 3 }, tarcza: s.zaslona.tarcza }).map(w => [w.etykieta, w.wartosc, w.aktywne, w.zamiast]),
+    [["Charyzmatyczna Obrona", 1, true, "tarcza"]]);
+  // Bez tarczy cała Charyzma dochodzi do Zasłony.
+  assert.equal(zamianyZaslony(e, { pule: { charyzma: 3 } })[0].wartosc, 3);
+  assert.deepEqual(zamianyZaslony(efektyAtutow([atut("X", [efekt("zamiana", "parowanie", { atrybut: "sila" })])]), { pule: {} }), []);
+});
+
+test("testy Magii: kości i Trudność z atutów (cel „magia”), Trudność może też wzrosnąć", () => {
+  const e = efektyAtutow([atut("Siła Mgły", [efekt("pula", "magia", { wartosc: 2, zawsze: false })]),
+    atut("To mój czar…", [efekt("pula", "magia", { wartosc: 1, naPoziom: "charyzma", zawsze: false })]),
+    atut("Argument", [efekt("pula", "zastraszanie", { wartosc: 1 })]),
+    atut("Uświęcony", [efekt("trudnosc", "magia", { wartosc: 1, zawsze: false })]),
+    atut("Nieokiełznana Emocja", [efekt("trudnosc", "magia", { wartosc: -1, zawsze: false })])]);
+  assert.deepEqual(puleZAtutow(e, ["test", "magia"], { charyzma: 3 }).map(w => [w.etykieta, w.wartosc, w.aktywne]),
+    [["Siła Mgły", 2, false], ["To mój czar…", 3, false]]);
+  const t = trudnosciZAtutow(e, ["magia"]);
+  assert.deepEqual(t.map(w => [w.etykieta, w.ulgaTrudnosci]), [["Uświęcony", 1], ["Nieokiełznana Emocja", -1]]);
+  assert.equal(trudnoscPo(4, [{ ...t[0], aktywne: true }]), 3);
+  assert.equal(trudnoscPo(4, [{ ...t[1], aktywne: true }]), 5);
+});

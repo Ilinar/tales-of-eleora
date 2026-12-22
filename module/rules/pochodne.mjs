@@ -70,7 +70,9 @@ export function policzPochodne(s, p = {}) {
     + suma(s.obrona.bonusy) + zAtrybutow(s.obrona.atrybuty) + n(s.obrona.mod) + za("obrona");
 
   // Zasłona i Parowanie: podstawa (1) + tarcze + bonusy + atrybuty + mod.
-  s.zaslona.wartosc = n(s.zaslona.podstawa) + tarcze.reduce((a, x) => a + n(x.zaslona), 0)
+  // `tarcza`: sama premia z tarcz (Charyzmatyczna Obrona zastępuje ją atrybutem w oknie obrony).
+  s.zaslona.tarcza = tarcze.reduce((a, x) => a + n(x.zaslona), 0);
+  s.zaslona.wartosc = n(s.zaslona.podstawa) + s.zaslona.tarcza
     + suma(s.zaslona.bonusy) + zAtrybutow(s.zaslona.atrybuty) + n(s.zaslona.mod) + za("zaslona");
   s.parowanie.wartosc = n(s.parowanie.podstawa) + tarcze.reduce((a, x) => a + n(x.parowanie), 0)
     + suma(s.parowanie.bonusy) + zAtrybutow(s.parowanie.atrybuty) + n(s.parowanie.mod) + za("parowanie");

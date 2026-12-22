@@ -143,6 +143,22 @@ test("zdolność: kopia z archetypu pominięta, dopisana luzem staje się atutem
   assert.ok(r.ostrzezenia.some(o => o.includes("koszt")));
 });
 
+test("atut magiczny: rodzaj „magiczna” i cele „magia” i „zaslona” przechodzą przez zapis i odczyt", t => {
+  const dir = katalog(t);
+  const efekty = [efekt({ rodzaj: "pula", cel: "magia", wartosc: 2, zawsze: false }),
+    efekt({ rodzaj: "trudnosc", cel: "magia", wartosc: -1, zawsze: false }),
+    efekt({ rodzaj: "zamiana", cel: "zaslona", atrybut: "charyzma" })];
+  const atut = { name: "Lewitacja", type: "cecha", system: { opis: "<p>Unosisz się.</p>", rodzaj: "magiczna", koszt: 20, efekty, czasowy: czasowy() } };
+  const r = importuj(eksport(atut), { tresc: dir });
+  assert.deepEqual(r.zapisane, ["atuty/lewitacja.md"]);
+  assert.match(fs.readFileSync(path.join(dir, "atuty/lewitacja.md"), "utf8"), /- pula: magia\n {4}wartosc: 2\n {4}zawsze: false\n/);
+  const d = czytaj(dir, "atuty/lewitacja.md");
+  assert.equal(d.system.rodzaj, "magiczna");
+  assert.equal(d.system.koszt, 20);
+  assert.deepEqual(d.system.efekty.map(e => [e.rodzaj, e.cel, e.wartosc, e.zawsze, e.atrybut]),
+    [["pula", "magia", 2, false, ""], ["trudnosc", "magia", -1, false, ""], ["zamiana", "zaslona", 1, true, "charyzma"]]);
+});
+
 test("archetyp i typ z jednego pliku trafiają do wspólnego folderu; typ bez archetypu to błąd", t => {
   const dir = katalog(t);
   const poziomy = Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: czasowy() }));

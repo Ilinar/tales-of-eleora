@@ -12,7 +12,7 @@ import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wiersze
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
-  wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
+  wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, zamianyZaslony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
   poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
@@ -396,6 +396,9 @@ function wierszeObrony(aktor, reakcja, atakujacy = null) {
   w.push(...zamianyObrony(s.atuty ?? [], { reakcja, pule: puleAtrybutow(s), atrybutUniku: s.unik?.atrybutRzutu ?? s.unik?.atrybut, parowanie: s.parowanie?.wartosc })
     .map(x => ({ ...x, opis: opisZamianyObrony(x), ...(x.liczba ? { liczba: { ...x.liczba,
       co: game.i18n.format("EL.Atut.sukcesyTestu", { umiejetnosc: game.i18n.localize(UMIEJETNOSCI[x.umiejetnosc]?.etykieta ?? x.umiejetnosc) }) } } : {}) })));
+  // Atrybut zamiast premii Tarczy w użytej Zasłonie (Charyzmatyczna Obrona).
+  if (s.zaslona.uzyta) w.push(...zamianyZaslony(s.atuty ?? [], { pule: puleAtrybutow(s), tarcza: s.zaslona.tarcza })
+    .map(x => ({ ...x, opis: opisZamianyObrony(x) })));
   if (atakujacy) {
     const poziom = Math.min(aktor.limitCelowania, znajdzWpis(s.walka?.cele ?? [], atakujacy)?.poziom ?? 0);
     w.push(...wierszeObronyZCelowania(s.atuty ?? [], poziom)
@@ -409,7 +412,8 @@ function wierszeObrony(aktor, reakcja, atakujacy = null) {
 /** Opis wiersza zamiany w obronie: „Siła zamiast Parowania” albo „sukcesy testu Akrobatyki zamiast Zręczności”. */
 function opisZamianyObrony(x) {
   const L = k => game.i18n.localize(k);
-  const stary = x.zamiast === "parowanie" ? L("EL.Atut.zamiastParowania") : L(`EL.AtrybutDopelniacz.${x.zamiast}`);
+  const stary = x.zamiast === "parowanie" ? L("EL.Atut.zamiastParowania") : x.zamiast === "tarcza" ? L("EL.Atut.zamiastTarczy")
+    : L(`EL.AtrybutDopelniacz.${x.zamiast}`);
   return x.umiejetnosc
     ? game.i18n.format("EL.Atut.zamianaObronyTest", { stary })
     : game.i18n.format("EL.Atut.zamianaOpis", { nowy: L(ATRYBUTY[x.atrybut]?.etykieta ?? x.atrybut), stary });

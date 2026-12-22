@@ -78,7 +78,7 @@ test("atuty ze strony: plik przechodzi przez build-packs, ramka daje reakcję", 
   const d = dokument("atuty/prowokacja.md", rozbierz(tekst));
   assert.equal(d.system.koszt, 20);
   assert.equal(zdolnosciZHtml(d.system.opis)[0].nazwa, "Prowokacja");
-  for (const a of atuty.filter(a => a.kategoria !== "magiczna")) dokument(`atuty/${a.plik}`, rozbierz(plikAtutu(a)));
+  for (const a of atuty) dokument(`atuty/${a.plik}`, rozbierz(plikAtutu(a)));
   assert.match(plikAtutu(atut("Tatuaż Mazari: Żaba")), /\nnazwa: "Tatuaż Mazari: Żaba"\n/);
 });
 
@@ -93,11 +93,12 @@ test("atuty ze strony: zapis nie nadpisuje istniejących i pomija rodzaj, które
   fs.writeFileSync(path.join(dir, "inny-plik.md"), "---\ntyp: cecha\nnazwa: Bogaty\nrodzaj: pozytywna\n---\nMój opis.\n");
   fs.writeFileSync(path.join(dir, "tatuaz-skorpiona.md"), "---\ntyp: cecha\nnazwa: Tatuaż Skorpiona\nrodzaj: plemienna\n---\nx\n");
   fs.writeFileSync(path.join(dir, "zasady.md"), "nie ruszać");
-  const r = zapiszAtuty(atuty, dir);
+  const r = zapiszAtuty([...atuty, { ...atut("Bogaty"), nazwa: "Nieznany", rodzaj: "nieznany", plik: "nieznany.md" }], dir);
   assert.equal(fs.readFileSync(path.join(dir, "zasady.md"), "utf8"), "nie ruszać");
   assert.ok(!fs.existsSync(path.join(dir, "bogaty.md")), "ta sama nazwa w innym pliku");
   assert.ok(!fs.existsSync(path.join(dir, "tatuaz-mazari-skorpion.md")), "atut pod inną nazwą (INNE_NAZWY)");
-  assert.ok(!fs.existsSync(path.join(dir, "wylaczenie.md")), "rodzaju magiczna nie ma jeszcze w systemie");
+  assert.ok(!fs.existsSync(path.join(dir, "nieznany.md")), "rodzaju nie ma w systemie");
+  assert.match(fs.readFileSync(path.join(dir, "wylaczenie.md"), "utf8"), /\nrodzaj: magiczna\n/);
   assert.ok(fs.existsSync(path.join(dir, "szkoly-fechtunku", "szkola-czapli.md")));
   assert.ok(r.zapisane.includes("tatuaz-mazari-zaba.md"));
   assert.equal(r.pominiete.length, 4);

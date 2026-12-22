@@ -17,6 +17,7 @@ test("folder atutu w kompendium: rodzaj z nazwą z lang/pl.json, podfolder Szkó
   const { folderAtutu } = await import("../tools/build-packs.mjs");
   assert.deepEqual(folderAtutu("pozytywna"), { klucz: "atuty/rodzaj/pozytywna", nazwa: "Cechy pozytywne" });
   assert.deepEqual(folderAtutu("bojowa"), { klucz: "atuty/rodzaj/bojowa", nazwa: "Zdolności bojowe" });
+  assert.deepEqual(folderAtutu("magiczna"), { klucz: "atuty/rodzaj/magiczna", nazwa: "Zdolności magiczne" });
   assert.deepEqual(folderAtutu("bojowa", "szkoly-fechtunku"), { klucz: "atuty/szkoly-fechtunku", nazwa: "Szkoły Fechtunku" });
   assert.equal(folderAtutu("nieznany").nazwa, "nieznany");
 });

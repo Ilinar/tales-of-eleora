@@ -776,11 +776,22 @@ zamknąć i wrócić do niego później.
 - [ ] Automatyczne warunki: z Bezpiecznym Szałem i stanem Szał pozycja w oknie obrony jest już zaznaczona, a Niewrażliwy
       Szał podnosi Pancerz i Odporność bez zaznaczania. Nieruchomy Cel: atak na Unieruchomiony cel ma pozycję +1 obrażenie
       już zaznaczoną. W oknie atutu przy odznaczonym „zawsze” jest lista „Bez warunku / Gdy postać jest w Szale / …”.
+- [ ] Atuty magiczne: na karcie postaci jest sekcja „Zdolności magiczne”, a w kompendium atutów folder o tej nazwie.
+      Przeciągnięty atut magiczny trafia do tej sekcji, a kreator liczy go do limitu Zdolności.
+- [ ] Okno zaklęcia: Siła Mgły, Specjalizacja Magiczna, To mój czar… i Prawdziwa Siła dają pozycje do zaznaczenia,
+      które zmieniają pulę (To mój czar… o Charyzmę, Prawdziwa Siła o Siłę). Uświęcony i Nerwy na wodzy mają pozycję
+      „Trudność −1”, a Nieokiełznana Emocja „Trudność +1”; po zaznaczeniu Trudność rzutu się zmienia.
+- [ ] Charyzmatyczna Obrona: po użyciu Zasłony okno obrony ma zaznaczoną pozycję z różnicą Charyzmy i premii Tarczy.
+      Bez użytej Zasłony tej pozycji nie ma.
+- [ ] Czysty Umysł: pozycja „+1” w oknach obrony, ataku i zaklęcia. Reakcje Kontrczarowanie, Uderzenie (Pięść Bryzara),
+      Oplecenie (Przyjazny Splot) i Wyłączenie są na liście reakcji. Furia, Potępiony Cel, Magiczny Strzelec i Kontrola
+      Łańcucha mają przyciski w grupie „Darmowe”.
 
 ## Czego jeszcze nie ma
 
 - Atutów, których nie da się opisać dostępnymi efektami (znaczniki na celach, towarzysze zwierzęcy, efekty na początek
-  lub koniec tury). Na razie są opisem.
+  lub koniec tury). Na razie są opisem. Dotyczy to też większości atutów magicznych: system nie liczy Mocy emocji,
+  Słów, Intencji, Projekcji ani obrażeń zaklęć. Opisy atutów magicznych pochodzą sprzed przebudowy magii przez autora.
 - Zasad magii Arkanów (składanie formuł ze Słów Mocy), Wiary, Dzikiej Magii i Emanacji. Zaklęcia można już
   wpisywać i rzucać jak na Roll20.
 - Reakcji „Oddanie inicjatywy”. Na razie MG może ręcznie przestawić kolejność w trackerze.

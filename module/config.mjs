@@ -264,7 +264,8 @@ export const RODZAJE_CECH = {
   negatywna:  "EL.Cecha.negatywna",
   uzytkowa:   "EL.Cecha.uzytkowa",
   bojowa:     "EL.Cecha.bojowa",
-  akcja:      "EL.Cecha.akcja"      // Akcje dodatkowe bestii (Schwytanie, Rozszarpanie…)
+  magiczna:   "EL.Cecha.magiczna",
+  akcja:     "EL.Cecha.akcja"      // Akcje dodatkowe bestii (Schwytanie, Rozszarpanie…)
 };
 
 /**
@@ -323,8 +324,9 @@ export const EFEKTY_ATUTOW = {
   // Kości do puli: atak, obrona (każda albo tylko Unik lub Parowanie), każdy test, okrzyki albo test atrybutu lub
   // umiejętności. `naPoziom`: wartość razy pula atrybutu albo poziom umiejętności; `atak`, `rodzajBroni`: tylko przy takim
   // ataku i broni (w obronie: założonej), `prog` przy `atak: celowanie`: od ilu poziomów Celowania (Orle Oko).
-  // Cele `hart`, `zwinnosc`, `odskok`: rzut tej statystyki (Hart i Zwinność także w Wyzwoleniu).
-  pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", "hart", "zwinnosc", "odskok", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
+  // Cele `hart`, `zwinnosc`, `odskok`: rzut tej statystyki (Hart i Zwinność także w Wyzwoleniu). Cel `magia`: test Magii,
+  // czyli okno zaklęcia (walka/magia.mjs), np. Siła Mgły.
+  pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", "magia", "hart", "zwinnosc", "odskok", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
     "splendor", "inicjatywa", "heroizmSesji", "brawura"] },
   // Limit na turę (Akcje, Reakcje) i limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3).
@@ -341,8 +343,9 @@ export const EFEKTY_ATUTOW = {
   // Test umiejętności (cel) innym atrybutem (pole `atrybut`), np. Zręczny Pięściarz: Walka Wręcz Zręcznością.
   // Cele `unik` i `parowanie` (rules/atuty.mjs → zamianyObrony): inny atrybut zamiast atrybutu Uniku albo premii
   // Parowania (Wykalkulowany Unik, Zastawa) albo sukcesy osobnego testu umiejętności z pola `umiejetnosc` (Wyślizg).
-  // Cel `szermiercza`: atrybut zamiast premii broni Szermierczej (Łabędzie Skrzydła).
-  zamiana:    { cele: [...Object.keys(UMIEJETNOSCI), "unik", "parowanie", "szermiercza"] },
+  // Cel `szermiercza`: atrybut zamiast premii broni Szermierczej (Łabędzie Skrzydła). Cel `zaslona`: atrybut zamiast
+  // premii Zasłony z tarcz, w oknie obrony po użyciu Zasłony (rules/atuty.mjs → zamianyZaslony, Charyzmatyczna Obrona).
+  zamiana:    { cele: [...Object.keys(UMIEJETNOSCI), "unik", "parowanie", "szermiercza", "zaslona"] },
   // Darmowe działanie (cel z DARMOWE_DZIALANIA): pozycja na liście akcji, która nie zużywa Akcji ani Reakcji.
   // Pola `nazwa` (nazwa pozycji, domyślnie nazwa atutu) i `opis` (kiedy wolno), np. Bum, Kwiat, Odebranie.
   // `zasob` (ZASOBY): użycie wydaje 1 Kość Brawury albo 1 Łzę Svara (Brawurowy Popis, Łzy Svara).
@@ -381,8 +384,8 @@ export const EFEKTY_ATUTOW = {
   poziomAtrybutu: { cele: Object.keys(ATRYBUTY) },
   // Trudność testu niższa o `wartosc` (rules/atuty.mjs → wierszeTrudnosciZAtutow): cel to umiejętność (Cyrulik: medycyna)
   // albo `test` (każdy test); `okrzyk`: wzmocnienie okrzyku („za każde N sukcesów”) wymaga o tyle sukcesów mniej,
-  // najmniej 1 (Silny Krzyk).
-  trudnosc: { cele: ["test", "okrzyk", ...Object.keys(UMIEJETNOSCI)] },
+  // najmniej 1 (Silny Krzyk); `magia`: Trudność w oknie zaklęcia (Uświęcony; ujemna `wartosc` podnosi Trudność).
+  trudnosc: { cele: ["test", "okrzyk", "magia", ...Object.keys(UMIEJETNOSCI)] },
   // Pamięć walki (rules/pamiec.mjs): pierwsze `wartosc` poziomów stanu otrzymanych w walce się nie nakłada
   // (Zaszczytne Blizny: Krwawa Dziura, Spalona Skóra).
   pierwszyStan: { cele: ["krwawienie", "podpalenie"] },

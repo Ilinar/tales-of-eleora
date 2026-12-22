@@ -5,7 +5,14 @@ img: icons/svg/upgrade.svg
 rodzaj: pozytywna
 koszt: 30
 wymagania: Archetyp – Czarownik
+efekty:
+  - pula: magia
+    wartosc: 2
+    zawsze: false
+  - trudnosc: magia
+    wartosc: -1
+    zawsze: false
 ---
 Nie do końca panujesz nad jedną z emocji – łatwo dajesz się jej ponieść. Wybierz jedną emocję – otrzymujesz premię 2 kostek do testów Skupienia i Wyładowania, a trudność twoich Emanacji związanych z tą Emocją rośnie o 1.
 
-*W Foundry: magia czeka na przebudowę zasad przez autora. Wybraną emocję zapisz w opisie atutu na karcie. Przy teście Skupienia i Wyładowania wpisz 2 w polu „Dodatkowe kości”, a przy Emanacji tej emocji podnieś Trudność o 1 w polu „Trudność”.*
+*W Foundry: wybraną emocję zapisz w opisie atutu na karcie. Okno zaklęcia ma dwie pozycje „Nieokiełznana Emocja”: +2 kości (zaznacz przy teście Skupienia i Wyładowania tej emocji) i Trudność +1 (zaznacz przy Emanacji tej emocji). Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*

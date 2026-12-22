@@ -81,7 +81,7 @@ export function kosztUmiejetnosci(poziom, startowy = 0, { nowa = 0 } = {}) {
 export const LIMIT_PD_NEGATYWNYCH = 50;
 
 /** Rodzaje cech liczone jako Zdolności; każdy inny (plemienna, pozytywna, nieznany) to Cecha. */
-export const RODZAJE_ZDOLNOSCI = ["uzytkowa", "bojowa"];
+export const RODZAJE_ZDOLNOSCI = ["uzytkowa", "bojowa", "magiczna"];
 
 /** Grupa PD, do której należy cecha: cechy | zdolnosci | negatywne. */
 export function grupaCechy(rodzaj) {
