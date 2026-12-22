@@ -11,15 +11,33 @@ export const OBRAZENIA_WIEZI = 1;
 /** Śmierć drugiej strony więzi: tyle obrażeń i test Woli o tej trudności. */
 export const OBRAZENIA_SMIERCI = 5;
 export const TRUDNOSC_WOLI_SMIERCI = 3;
+/** Klucz zrobionego przycisku więzi w wiadomości: jeden na drugą stronę i rodzaj (obrażenie z więzi albo śmierć). */
+export const kluczWiezi = (uuid, smierc) => `${uuid}:${smierc ? "smierc" : "wiez"}`;
+
+/**
+ * Czy śmierć ogłoszona na aktorze (flaga) może zostać zapomniana: aktor żyje i ma Zdrowie powyżej 0. Samo zdjęcie
+ * stanu „martwy” (przełączanie wiersza karty rany) nie wystarcza, żeby nie ogłaszać tej samej śmierci drugi raz.
+ * @param {{ogloszona: boolean, martwy: boolean, zdrowie: number}} o
+ */
+export const odnowicSmierc = ({ ogloszona, martwy, zdrowie }) => !!ogloszona && !martwy && (Number(zdrowie) || 0) > 0;
+
 /** Koszt więzi: Trudność zwierzęcia × tyle PD. */
 export const PD_ZA_TRUDNOSC = 5;
 
 /**
- * Uuid aktora świata: żeton niepowiązany ma własnego aktora, ale to ta sama bestia (ten sam id).
- * Aktor z kompendium zostaje przy swoim uuid (trzeba go najpierw zaimportować).
- * @param {{id: string, uuid?: string, pack?: string|null}} aktor
+ * Uuid, pod którym aktor jest na liście towarzyszy: aktor świata albo żeton powiązany (ten sam aktor) to `Actor.<id>`.
+ * Żeton niepowiązany (`isToken`) to osobna bestia z własnym Zdrowiem i stanami (np. wrogi Wilk z tego samego wzoru),
+ * więc zostaje przy uuid żetonu i nigdy nie jest towarzyszem. Aktor z kompendium zostaje przy swoim uuid.
+ * @param {{id: string, uuid?: string, pack?: string|null, isToken?: boolean}} aktor
  */
-export const uuidSwiata = aktor => aktor?.pack ? aktor.uuid : `Actor.${aktor?.id}`;
+export const uuidSwiata = aktor => aktor?.pack || aktor?.isToken ? aktor.uuid : `Actor.${aktor?.id}`;
+
+/**
+ * Aktor świata dla aktora z rzutu albo żetonu: żeton powiązany ma tego samego aktora, żeton niepowiązany jest sobą.
+ * @param {{id: string, isToken?: boolean}} aktor
+ * @param {{get: (id: string) => object|undefined}} aktorzy  game.actors
+ */
+export const aktorSwiata = (aktor, aktorzy) => aktor?.isToken ? aktor : (aktorzy?.get?.(aktor?.id) ?? aktor);
 
 /** Lista towarzyszy z nowym (bez powtórzeń). */
 export const dodajTowarzysza = (lista = [], uuid) => uuid && !lista.includes(uuid) ? [...lista, uuid] : [...lista];
@@ -100,14 +118,14 @@ export function pozycjePrzeczucia(wlasciciele = []) {
 }
 
 /**
- * Druga strona więzi aktora jako [{uuid, nazwa}]. Żeton niepowiązany ma własnego aktora: liczy się aktor świata
- * o tym samym id. Usunięci aktorzy odpadają.
+ * Druga strona więzi aktora jako [{uuid, nazwa}]. Żeton niepowiązany nie ma więzi (uuidSwiata). Usunięci aktorzy
+ * odpadają.
  * @param {{id: string, uuid?: string, pack?: string|null, system?: object}} aktor
  * @param {{get: (id: string) => object|undefined, contents: object[]}} aktorzy  game.actors
  */
 export function partnerzyWiezi(aktor, aktorzy) {
   if (!aktor || !aktorzy) return [];
-  const swiat = aktorzy.get(aktor.id) ?? aktor;
+  const swiat = aktorSwiata(aktor, aktorzy);
   const wszyscy = aktorzy.contents ?? [];
   return stronyWiezi({ uuid: uuidSwiata(swiat), system: swiat.system }, wszyscy)
     .map(u => wszyscy.find(a => uuidSwiata(a) === u)).filter(Boolean)
@@ -134,7 +152,7 @@ export function efektyOdWlascicieli(wlasciciele = [], tryb) {
 export function efektyRzutu(aktor, aktorzy) {
   const wlasne = aktor?.system?.atuty ?? [];
   if (aktor?.type !== "bestia" || !aktorzy) return wlasne;
-  const swiat = aktorzy.get(aktor.id) ?? aktor;
+  const swiat = aktorSwiata(aktor, aktorzy);
   const obce = efektyOdWlascicieli(wlascicieleTowarzysza(uuidSwiata(swiat), aktorzy.contents ?? []), "rzut");
   return obce.length ? [...wlasne, ...obce] : wlasne;
 }

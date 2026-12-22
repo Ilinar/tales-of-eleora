@@ -231,7 +231,7 @@ function sprawdzEfekty(lista, def = {}) {
     if (["darmowe", "komenda"].includes(rodzaj) && e.wartosc !== undefined) throw new Error(`${gdzie}: „${rodzaj}” nie ma liczby, usuń „wartosc”`);
     if (rodzaj === "komenda" && e.zawsze !== undefined) throw new Error(`${gdzie}: „komenda” działa zawsze, usuń „zawsze”`);
     if (e.towarzysz !== undefined) {
-      if (def.plemie || def.nakladany) throw new Error(`${gdzie}: „towarzysz” działa tylko w atucie, archetypie i typie`);
+      if (def.plemie || def.nakladany) throw new Error(`${gdzie}: „towarzysz” działa tylko w atucie, przedmiocie, archetypie i typie (i w zdolności z ich poziomu), nie w plemieniu ani w efekcie czasowym`);
       const tryb = sprawdzPole(`${gdzie}: towarzysz`, wybor(TOWARZYSZ_EFEKTU), e.towarzysz);
       if (!TOWARZYSZ_EFEKTU[tryb].includes(rodzaj)) throw new Error(`${gdzie}: „towarzysz: ${tryb}” działa tylko przy ${TOWARZYSZ_EFEKTU[tryb].map(r => `„${r}”`).join(", ")}`);
       wynik.towarzysz = tryb;

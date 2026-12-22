@@ -89,7 +89,7 @@ Pierwsza Szybka Komenda wydana danemu Zwierzęcemu Towarzyszowi w każdej turze 
 > **Kleszcze **(akcja Ataku)
 > W ramach tej akcji Ataku ty i twój zwierzęcy towarzysz możecie zaatakować jednego przeciwnika w tym samym momencie. Atakowany przeciwnik musi znajdować się w zasięgu twoim i twojego zwierzęcego towarzysza.
 
-*W Foundry: przycisk „Kleszcze” na liście akcji ogłasza akcję w czacie. Swój Atak wykonaj zwykłym przyciskiem broni, a Atak towarzysza na tego samego przeciwnika wykonaj przyciskiem „Kleszcze: atak towarzysza” (Komenda darmowa, bez limitu jednego Ataku na turę).*
+*W Foundry: przycisk „Kleszcze” na liście akcji otwiera okno twojego Ataku i zabiera Akcję. Atak towarzysza na tego samego przeciwnika wykonaj przyciskiem „Kleszcze: atak towarzysza” (Komenda darmowa, bez limitu jednego Ataku na turę).*
 
 ## Poziom 6 – Trening Towarzysza
 

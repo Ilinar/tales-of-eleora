@@ -428,7 +428,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   opis. `koszt` mówi, co zużywa właściciel: `akcja` (bez pola też Akcja), `reakcja` (Szybkie Komendy) albo `darmowa`.
   `opis` zastępuje opis z ramki. Atak towarzysza nie zużywa jego własnych Akcji. W oknie atutu Komendę ustawia się tak samo:
   rodzaj „Komenda Zwierzęcego Towarzysza”, cel, nazwa, „Płacisz” i opis.
-- `towarzysz` (w atucie, archetypie i typie): efekt działa u Zwierzęcego Towarzysza postaci, a nie u niej samej.
+- `towarzysz` (w atucie, przedmiocie, archetypie i typie): efekt działa u Zwierzęcego Towarzysza postaci, a nie u niej samej.
   `towarzysz: rzut` (przy `pula`, `bron` i `stan`) dodaje pozycję do okien ataku, obrony i testu towarzysza, np. „+2 kości
   do Obrony towarzysza” (Zasłona Towarzysza). `towarzysz: bronSie` (przy `statystyka`, `pula` i `ochrona`) dokłada premię
   do Komendy Broń się (Napięcie: +2 Pancerza). Pozycja w oknie towarzysza ma w nawiasie imię właściciela, a „× poziom”

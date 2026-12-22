@@ -836,21 +836,35 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   /**
-   * Bestia z listy aktorów (albo z żetonu: liczy się aktor świata) na listę towarzyszy. Bestię z kompendium najpierw
-   * importuje się do świata, tak jak przy przeciąganiu na scenę. Żeton towarzysza zostaje powiązany z aktorem, żeby
-   * obrażenia, efekty i więź trafiały w tę samą bestię.
+   * Bestia na listę towarzyszy. Towarzysz to zawsze osobny aktor świata z żetonem powiązanym, żeby obrażenia, efekty
+   * i więź trafiały w tę jedną bestię: bestia z kompendium jest importowana, a bestia z listy aktorów albo z żetonu
+   * kopiowana; nazwa mówi czyja (np. „Wilk (Ala)”). Oryginał zostaje bez zmian: MG dalej
+   * stawia z niego wrogie, niepowiązane żetony, które nie dostają premii właściciela ani więzi. Bestia, która już jest towarzyszem tej postaci, nie robi kopii.
    */
   async #dodajTowarzysza(actor) {
     const L = k => game.i18n.localize(k);
     if (actor.type !== "bestia") return ui.notifications.warn(L("EL.Towarzysz.tylkoBestia"));
-    let bestia = actor.isToken ? (game.actors.get(actor.id) ?? actor) : actor;
-    if (bestia.pack) {
-      if (!game.user.can("ACTOR_CREATE")) return ui.notifications.warn(L("EL.Towarzysz.brakImportu"));
-      bestia = await game.actors.importFromCompendium(game.packs.get(bestia.pack), bestia.id);
+    const postac = this.document;
+    if (!actor.pack && !actor.isToken && (postac.system.towarzysze ?? []).includes(uuidSwiata(actor))) return null;
+    if (!game.user.can("ACTOR_CREATE")) return ui.notifications.warn(L("EL.Towarzysz.brakImportu"));
+    const nazwa = game.i18n.format("EL.Towarzysz.nazwaKopii", { bestia: actor.isToken ? actor.token.name : actor.name, postac: postac.name });
+    let bestia;
+    if (actor.pack) {
+      bestia = await game.actors.importFromCompendium(game.packs.get(actor.pack), actor.id);
+      if (!bestia) return null;
+      await bestia.update({ name: nazwa, "prototypeToken.name": nazwa, "prototypeToken.actorLink": true, "prototypeToken.appendNumber": false });
+    } else {
+      // Żeton niepowiązany: kopia jego stanu (Zdrowie, efekty); toObject daje dane aktora żetonu.
+      const dane = actor.toObject();
+      delete dane._id;
+      // Liczniki Komend i ogłoszona śmierć więzi dotyczą oryginału, nie nowego towarzysza.
+      for (const f of ["atakiKomend", "smiercWiezi"]) delete dane.flags?.[SYSTEM_ID]?.[f];
+      Object.assign(dane, { name: nazwa, folder: game.actors.get(actor.id)?.folder?.id ?? null });
+      dane.prototypeToken = { ...(dane.prototypeToken ?? {}), name: nazwa, actorLink: true, appendNumber: false };
+      bestia = await Actor.implementation.create(dane);
       if (!bestia) return null;
     }
-    if (bestia.isOwner && !bestia.prototypeToken.actorLink) await bestia.update({ "prototypeToken.actorLink": true });
-    return this.document.update({ "system.towarzysze": dodajTowarzysza(this.document.system.towarzysze, uuidSwiata(bestia)) });
+    return postac.update({ "system.towarzysze": dodajTowarzysza(postac.system.towarzysze, uuidSwiata(bestia)) });
   }
 
   static async #towarzyszOtworz(ev, el) {

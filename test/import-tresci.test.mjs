@@ -423,8 +423,8 @@ test("efekt dla Zwierzęcego Towarzysza wraca z Foundry bez zmian; złe użycie 
   const plik = (naglowek, typ = "cecha") => dokument(`x/${typ}.md`, { naglowek: { typ, nazwa: "X", ...naglowek }, opis: "" });
   assert.throws(() => plik({ efekty: [{ pula: "atak", towarzysz: "zawsze" }] }), /towarzysz/);
   assert.throws(() => plik({ efekty: [{ statystyka: "pancerz", towarzysz: "rzut" }] }), /„towarzysz: rzut” działa tylko przy „pula”, „bron”, „stan”/);
-  assert.throws(() => plik({ efekty: [{ pula: "atak", towarzysz: "rzut" }] }, "plemie"), /tylko w atucie, archetypie i typie/);
-  assert.throws(() => plik({ czasowy: { tury: 1, efekty: [{ pula: "atak", towarzysz: "rzut" }] } }), /tylko w atucie, archetypie i typie/);
+  assert.throws(() => plik({ efekty: [{ pula: "atak", towarzysz: "rzut" }] }, "plemie"), /tylko w atucie, przedmiocie, archetypie i typie/);
+  assert.throws(() => plik({ czasowy: { tury: 1, efekty: [{ pula: "atak", towarzysz: "rzut" }] } }), /nie w plemieniu ani w efekcie czasowym/);
 });
 
 test("Hart przeciwnika wraca z Foundry bez zmian; w efekcie nakładanym to błąd", t => {

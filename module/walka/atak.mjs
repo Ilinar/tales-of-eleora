@@ -18,7 +18,7 @@ import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji } from "../rules/celowanie.mjs";
-import { wlascicieleTowarzysza, uuidSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
+import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
@@ -416,7 +416,7 @@ function wierszeObrony(aktor, reakcja, atakujacy = null) {
   for (const b of s.obrona.warunkowe ?? []) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa, wartosc: b.wartosc, aktywne: false });
   // Przeczucie (Szybka Komenda właściciela towarzysza): + Intuicja właściciela, do zaznaczenia po wydaniu jego Reakcji.
   if (aktor.type === "bestia" && game.actors) {
-    const wlasciciele = wlascicieleTowarzysza(uuidSwiata(game.actors.get(aktor.id) ?? aktor), game.actors.contents);
+    const wlasciciele = wlascicieleTowarzysza(uuidSwiata(aktorSwiata(aktor, game.actors)), game.actors.contents);
     for (const p of pozycjePrzeczucia(wlasciciele)) w.push({ etykieta: `${p.nazwa} (${p.wlasciciel})`, wartosc: p.wartosc, aktywne: false });
   }
   return w;

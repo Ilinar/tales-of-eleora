@@ -6,7 +6,7 @@ import { SYSTEM_ID, IKONY_PRZEDMIOTOW, KOMENDY } from "../config.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonaj, zarejestruj } from "../czat/socket.mjs";
 import {
-  partnerzyWiezi, policzAtakKomendy, efektyOdWlascicieli, OBRAZENIA_WIEZI, OBRAZENIA_SMIERCI, TRUDNOSC_WOLI_SMIERCI
+  partnerzyWiezi, policzAtakKomendy, efektyOdWlascicieli, kluczWiezi, odnowicSmierc, OBRAZENIA_WIEZI, OBRAZENIA_SMIERCI, TRUDNOSC_WOLI_SMIERCI
 } from "../rules/towarzysze.mjs";
 import { atakuj } from "./atak.mjs";
 import { testAtrybutu } from "./testy.mjs";
@@ -19,15 +19,6 @@ const e = s => foundry.utils.escapeHTML(String(s ?? ""));
 /** Towarzysze postaci: aktorzy świata z listy `system.towarzysze` (usunięci aktorzy znikają z listy). */
 export function towarzyszePostaci(aktor) {
   return (aktor?.system?.towarzysze ?? []).map(u => fromUuidSync(u, { strict: false })).filter(a => a instanceof Actor);
-}
-
-/**
- * Aktor, na którym coś się dzieje: żeton bestii na bieżącej scenie (żeton niepowiązany ma własne Zdrowie i stany),
- * a bez żetonu aktor świata.
- */
-export function naScenie(aktor) {
-  if (!aktor || aktor.isToken) return aktor;
-  return aktor.getActiveTokens?.(false)?.find(t => t.scene === canvas?.scene)?.actor ?? aktor;
 }
 
 /** Wybór towarzysza, gdy jest kilku (Mistrz Stada). null: okno zamknięte. */
@@ -65,9 +56,10 @@ async function zaplac(aktor, rodzaj) {
 export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
   const towarzysze = towarzyszePostaci(aktor);
   if (!towarzysze.length) return ui.notifications.warn(L("EL.Towarzysz.brak"));
-  const swiat = await wybierzTowarzysza(towarzysze, z.nazwa);
-  if (!swiat) return null;
-  const towarzysz = naScenie(swiat);
+  // Towarzysz to aktor świata z żetonem powiązanym (arkusz-postaci.mjs, #dodajTowarzysza): Komenda działa na nim,
+  // nigdy na niepowiązanym żetonie z tego samego wzoru.
+  const towarzysz = await wybierzTowarzysza(towarzysze, z.nazwa);
+  if (!towarzysz) return null;
   const def = KOMENDY[z.komenda] ?? {};
   const rodzaj = z.koszt?.rodzaj ?? "akcja";
   const dopisek = F("EL.Towarzysz.komendaDla", { nazwa: towarzysz.name });
@@ -114,20 +106,35 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
 
 /* ---------- Więź Empatyczna ---------- */
 
-/** Prośba (socket): obrażenia z więzi albo ze śmierci drugiej strony. Cel: żeton na scenie, gdy jest. */
-async function obrazeniaWiezi({ wiadomosc, uuid, klucz }) {
+/**
+ * Prośba (socket albo lokalnie): obrażenia z więzi albo ze śmierci drugiej strony. Klucz liczy się tu, nie u klienta.
+ * Prosić może MG albo właściciel tej drugiej strony. Najpierw zapis „zrobione”, potem obrażenia, a prośby idą po kolei,
+ * więc dwa kliknięcia naraz nie zadają obrażeń dwa razy. Cel to aktor świata (towarzysz ma żeton powiązany),
+ * niezależnie od sceny, którą ogląda MG.
+ */
+let kolejkaWiezi = Promise.resolve();
+function obrazeniaWiezi(dane, nadawca) {
+  const praca = kolejkaWiezi.then(() => zadajZWiezi(dane, nadawca));
+  kolejkaWiezi = praca.catch(() => {});
+  return praca;
+}
+
+async function zadajZWiezi({ wiadomosc, uuid }, nadawca) {
   const message = game.messages.get(wiadomosc);
   const dane = message?.getFlag(SYSTEM_ID, "wiez");
-  const partner = dane?.partnerzy?.find(p => p.uuid === uuid);
-  if (!partner || (message.getFlag(SYSTEM_ID, "wiezZrobione") ?? []).includes(klucz)) return;
-  const cel = naScenie(await fromUuid(uuid));
-  if (!cel?.zadajObrazenia) return;
+  if (!dane?.partnerzy?.some(p => p.uuid === uuid)) return;
+  const klucz = kluczWiezi(uuid, dane.smierc);
+  const zrobione = message.getFlag(SYSTEM_ID, "wiezZrobione") ?? [];
+  if (zrobione.includes(klucz)) return;
+  const cel = await fromUuid(uuid);
+  const uzytkownik = game.users.get(nadawca);
+  if (!cel?.zadajObrazenia || !uzytkownik || !(uzytkownik.isGM || cel.testUserPermission(uzytkownik, "OWNER"))) return;
+  await message.setFlag(SYSTEM_ID, "wiezZrobione", [...zrobione, klucz]);
   const smierc = dane.smierc;
   const ile = smierc ? OBRAZENIA_SMIERCI : OBRAZENIA_WIEZI;
   // Więź: Ogłuszające (licznik Obuchowych). Śmierć: Fizyczne (pytanie do autora, docs/PYTANIA-DO-AUTORA.md).
   const typ = smierc ? "fizyczne" : "obuchowe";
   await cel.zadajObrazenia([{ typ, typDocelowy: typ, wynik: ile }], { zrodlo: L("EL.Towarzysz.wiez"), wiez: false });
-  await message.setFlag(SYSTEM_ID, "wiezZrobione", [...(message.getFlag(SYSTEM_ID, "wiezZrobione") ?? []), klucz]);
 }
 
 export function zarejestrujTowarzyszy() {
@@ -162,13 +169,14 @@ export function podepnijWiez(message, html) {
   for (const p of dane.partnerzy) {
     const partner = fromUuidSync(p.uuid, { strict: false });
     if (!game.user.isGM && !partner?.isOwner) continue;
-    const zadaj = klucz => wykonaj("wiez", { wiadomosc: message.id, uuid: p.uuid, klucz }, message.isOwner && !!partner?.isOwner);
+    const zadaj = () => wykonaj("wiez", { wiadomosc: message.id, uuid: p.uuid }, message.isOwner && !!partner?.isOwner);
+    const klucz = kluczWiezi(p.uuid, dane.smierc);
     if (dane.smierc) {
-      dodaj(F("EL.Towarzysz.przyciskSmierci", { ile: OBRAZENIA_SMIERCI, nazwa: p.nazwa }), `${p.uuid}:smierc`, () => zadaj(`${p.uuid}:smierc`));
+      dodaj(F("EL.Towarzysz.przyciskSmierci", { ile: OBRAZENIA_SMIERCI, nazwa: p.nazwa }), klucz, zadaj);
       if (partner?.isOwner) dodaj(F("EL.Towarzysz.przyciskWoli", { trudnosc: TRUDNOSC_WOLI_SMIERCI, nazwa: p.nazwa }), null,
-        () => testAtrybutu(naScenie(partner), "wola", { domyslnaTrudnosc: TRUDNOSC_WOLI_SMIERCI, podtytul: L("EL.Towarzysz.wiez") }));
+        () => testAtrybutu(partner, "wola", { domyslnaTrudnosc: TRUDNOSC_WOLI_SMIERCI, podtytul: L("EL.Towarzysz.wiez") }));
     } else {
-      dodaj(F("EL.Towarzysz.przyciskWiezi", { ile: OBRAZENIA_WIEZI, nazwa: p.nazwa }), `${p.uuid}:wiez`, () => zadaj(`${p.uuid}:wiez`));
+      dodaj(F("EL.Towarzysz.przyciskWiezi", { ile: OBRAZENIA_WIEZI, nazwa: p.nazwa }), klucz, zadaj);
     }
   }
   if (!przyciski.children.length) return;
@@ -178,14 +186,25 @@ export function podepnijWiez(message, html) {
 
 /**
  * Śmierć jednej strony więzi (stan „martwy”: tabela ran, umieranie bez tabeli, HUD): wiadomość z przyciskami dla
- * drugiej strony. Pisze ją użytkownik, który oznaczył śmierć.
+ * żyjących drugich stron. Pisze ją użytkownik, który oznaczył śmierć. Flaga „smiercWiezi” na zmarłym nie pozwala
+ * ogłosić tej samej śmierci drugi raz (przełączanie wiersza karty rany); znika dopiero po uleczeniu (odnowWiez).
  */
 export async function smiercWiezi(efekt, opcje, userId) {
   if (userId !== game.user.id || !efekt.statuses?.has("martwy")) return;
   const aktor = efekt.parent;
-  if (!(aktor instanceof Actor)) return;
-  const partnerzy = partnerzyWiezi(aktor, game.actors);
+  if (!(aktor instanceof Actor) || aktor.getFlag(SYSTEM_ID, "smiercWiezi")) return;
+  const partnerzy = partnerzyWiezi(aktor, game.actors)
+    .filter(p => !fromUuidSync(p.uuid, { strict: false })?.statuses?.has("martwy"));
   if (!partnerzy.length) return;
+  await aktor.setFlag(SYSTEM_ID, "smiercWiezi", true);
   await naCzat(`<p>${e(F("EL.Towarzysz.smierc", { nazwa: aktor.name }))}</p><p><em>${e(F("EL.Towarzysz.smiercWskazowka", { ile: OBRAZENIA_SMIERCI, trudnosc: TRUDNOSC_WOLI_SMIERCI }))}</em></p>`,
     { aktor, flagi: { wiez: { od: aktor.uuid, partnerzy, smierc: true } } });
+}
+
+/** Uleczony aktor (bez stanu „martwy”, Zdrowie powyżej 0) znów może zginąć z ogłoszeniem więzi. */
+export async function odnowWiez(aktor, userId) {
+  if (userId !== game.user.id || !(aktor instanceof Actor) || aktor.isToken) return;
+  const ogloszona = aktor.getFlag(SYSTEM_ID, "smiercWiezi");
+  if (odnowicSmierc({ ogloszona, martwy: !!aktor.statuses?.has("martwy"), zdrowie: aktor.system?.zdrowie?.value }))
+    await aktor.unsetFlag(SYSTEM_ID, "smiercWiezi");
 }

@@ -24,7 +24,7 @@ import { podepnijRane } from "./czat/rana.mjs";
 import { wczytajPodstawoweAkcje } from "./walka/zdolnosci.mjs";
 import { zarejestrujEfektyCzasowe, podepnijNakladanie, zarejestrujHookiEfektow } from "./walka/efekty-czasowe.mjs";
 import { zarejestrujPamiec } from "./walka/pamiec.mjs";
-import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi } from "./walka/towarzysze.mjs";
+import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi, odnowWiez } from "./walka/towarzysze.mjs";
 import { TWORZENIE_DOMYSLNE } from "./rules/tworzenie.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
@@ -185,6 +185,9 @@ Hooks.on("renderChatMessageHTML", podepnijNakladanie);
 Hooks.on("renderChatMessageHTML", podepnijWiez);
 // Śmierć jednej strony Więzi Empatycznej: przyciski obrażeń i testu Woli dla drugiej (walka/towarzysze.mjs).
 Hooks.on("createActiveEffect", smiercWiezi);
+// Uleczona strona więzi znów może zginąć z ogłoszeniem (flaga „smiercWiezi”).
+Hooks.on("updateActor", (aktor, zmiany, opcje, userId) => { if (foundry.utils.hasProperty(zmiany, "system.zdrowie")) odnowWiez(aktor, userId); });
+Hooks.on("deleteActiveEffect", (efekt, opcje, userId) => { if (efekt.statuses?.has("martwy")) odnowWiez(efekt.parent, userId); });
 
 /**
  * Tabela ran: gdy z umierającej postaci zniknie ostatnie Krwawienie (zatamowanie, HUD, karta), sprawdza się ranę.

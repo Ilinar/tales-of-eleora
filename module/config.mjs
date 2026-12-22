@@ -344,6 +344,8 @@ export const KOSZTY_KOMENDY = ["akcja", "reakcja", "darmowa"];
  * Właściciel sam z takiego efektu nie korzysta.
  */
 export const TOWARZYSZ_EFEKTU = { rzut: ["pula", "bron", "stan"], bronSie: ["statystyka", "pula", "ochrona"] };
+/** Czy efekt działa u towarzysza: pole `towarzysz` z trybem, który pasuje do rodzaju (stare pole po zmianie rodzaju nie). */
+export const dlaTowarzysza = e => !!TOWARZYSZ_EFEKTU[e?.towarzysz]?.includes(e?.rodzaj);
 
 /** Archetyp, który ma na karcie miejsce „Towarzysze” także bez Komend (np. archetyp przeciągnięty przed ich dodaniem). */
 export const ARCHETYP_TOWARZYSZY = "Władca Bestii";

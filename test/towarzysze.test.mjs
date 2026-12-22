@@ -1,17 +1,25 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  uuidSwiata, dodajTowarzysza, usunTowarzysza, wlascicieleTowarzysza, stronyWiezi, bezWlasnosci, kosztWiezi,
-  policzAtakKomendy, pozycjePrzeczucia, partnerzyWiezi, efektyOdWlascicieli, efektyRzutu
+  uuidSwiata, aktorSwiata, dodajTowarzysza, usunTowarzysza, wlascicieleTowarzysza, stronyWiezi, bezWlasnosci, kosztWiezi,
+  policzAtakKomendy, pozycjePrzeczucia, kluczWiezi, odnowicSmierc, partnerzyWiezi, efektyOdWlascicieli, efektyRzutu
 } from "../module/rules/towarzysze.mjs";
+import { dlaTowarzysza } from "../module/config.mjs";
 
 const postac = (id, towarzysze = [], reszta = {}) => ({ id, uuid: `Actor.${id}`, name: id, system: { towarzysze, ...reszta } });
 const bestia = id => ({ id, uuid: `Actor.${id}`, name: id, system: {} });
 /** Atrapa game.actors: get po id i contents. */
 const kolekcja = aktorzy => ({ get: id => aktorzy.find(a => a.id === id), contents: aktorzy });
 
-test("uuid aktora świata: żeton niepowiązany to ta sama bestia, kompendium zostaje przy swoim", () => {
-  assert.equal(uuidSwiata({ id: "w1", uuid: "Scene.s.Token.t.Actor.w1" }), "Actor.w1");
+test("uuid aktora świata: żeton powiązany to ten sam aktor, niepowiązany to osobna bestia, kompendium przy swoim", () => {
+  // Aktor żetonu powiązanego jest aktorem świata (isToken: false).
+  assert.equal(uuidSwiata({ id: "w1", uuid: "Actor.w1" }), "Actor.w1");
+  // Żeton niepowiązany (np. wrogi Wilk z tego samego wzoru) nie jest aktorem świata.
+  assert.equal(uuidSwiata({ id: "w1", uuid: "Scene.s.Token.t.Actor.w1", isToken: true }), "Scene.s.Token.t.Actor.w1");
+  const swiat = bestia("w1");
+  const zeton = { id: "w1", uuid: "Scene.s.Token.t.Actor.w1", isToken: true };
+  assert.equal(aktorSwiata(zeton, kolekcja([swiat])), zeton);
+  assert.equal(aktorSwiata({ id: "w1" }, kolekcja([swiat])), swiat);
   assert.equal(uuidSwiata({ id: "w1", uuid: "Compendium.x.y.Actor.w1", pack: "x.y" }), "Compendium.x.y.Actor.w1");
 });
 
@@ -34,13 +42,13 @@ test("więź: postać widzi swoich towarzyszy, bestia swoich właścicieli; towa
   assert.deepEqual(stronyWiezi(postac("x"), aktorzy), []);
 });
 
-test("partnerzy więzi: żeton niepowiązany liczy się jak aktor świata, usunięty towarzysz odpada", () => {
+test("partnerzy więzi: żeton niepowiązany nie ma więzi, usunięty towarzysz odpada", () => {
   const p = postac("p", ["Actor.w1", "Actor.usuniety"]);
   const w1 = bestia("w1");
   const aktorzy = kolekcja([p, w1]);
   assert.deepEqual(partnerzyWiezi(p, aktorzy), [{ uuid: "Actor.w1", nazwa: "w1" }]);
-  // Aktor żetonu: inny uuid, ten sam id.
-  assert.deepEqual(partnerzyWiezi({ id: "w1", uuid: "Scene.s.Token.t.Actor.w1", system: {} }, aktorzy), [{ uuid: "Actor.p", nazwa: "p" }]);
+  // Żeton niepowiązany z tym samym id (wrogi Wilk z wzoru towarzysza): bez więzi.
+  assert.deepEqual(partnerzyWiezi({ id: "w1", uuid: "Scene.s.Token.t.Actor.w1", isToken: true, system: {} }, aktorzy), []);
   assert.deepEqual(partnerzyWiezi(null, aktorzy), []);
 });
 
@@ -96,9 +104,27 @@ test("efekty dla towarzysza: okno rzutu bestii dostaje efekty właścicieli, „
     { rodzaj: "pula", cel: "bieganie", wartosc: 3, naPoziom: "", zrodlo: "Wyczucie Sterowania (Ala)" }]);
   assert.deepEqual(efektyOdWlascicieli([p], "bronSie").map(e => [e.cel, e.wartosc]), [["pancerz", 2]]);
   assert.deepEqual(efektyRzutu(w, aktorzy).map(e => e.zrodlo), ["Własna", "Pazury (Ala)", "Wyczucie Sterowania (Ala)"]);
-  // Żeton niepowiązany: ten sam id. Postać i bestia bez właściciela mają tylko własne efekty.
-  assert.equal(efektyRzutu({ ...w, uuid: "Scene.s.Token.t.Actor.w" }, aktorzy).length, 3);
+  // Żeton niepowiązany z tym samym id: tylko własne efekty. Postać i bestia bez właściciela też.
+  assert.equal(efektyRzutu({ ...w, uuid: "Scene.s.Token.t.Actor.w", isToken: true }, aktorzy).length, 1);
   assert.deepEqual(efektyRzutu(p, aktorzy), []);
   assert.equal(efektyRzutu({ ...w, id: "x" }, aktorzy).length, 1);
   assert.equal(efektyRzutu(w, null).length, 1);
+});
+
+test("więź: klucz przycisku liczy się z uuid i rodzaju; ogłoszona śmierć wraca dopiero po uleczeniu", () => {
+  assert.equal(kluczWiezi("Actor.p", false), "Actor.p:wiez");
+  assert.equal(kluczWiezi("Actor.p", true), "Actor.p:smierc");
+  // Zdjęcie stanu „martwy” przy Zdrowiu ≤ 0 (przełączanie wiersza karty rany): śmierć zostaje ogłoszona.
+  assert.equal(odnowicSmierc({ ogloszona: true, martwy: false, zdrowie: 0 }), false);
+  assert.equal(odnowicSmierc({ ogloszona: true, martwy: true, zdrowie: 5 }), false);
+  assert.equal(odnowicSmierc({ ogloszona: true, martwy: false, zdrowie: 3 }), true);
+  assert.equal(odnowicSmierc({ ogloszona: false, martwy: false, zdrowie: 3 }), false);
+});
+
+test("efekt dla towarzysza tylko przy pasującym rodzaju: stare pole po zmianie rodzaju działa u właściciela", () => {
+  assert.equal(dlaTowarzysza({ rodzaj: "pula", towarzysz: "rzut" }), true);
+  assert.equal(dlaTowarzysza({ rodzaj: "statystyka", towarzysz: "bronSie" }), true);
+  assert.equal(dlaTowarzysza({ rodzaj: "limit", towarzysz: "rzut" }), false);
+  assert.equal(dlaTowarzysza({ rodzaj: "statystyka", towarzysz: "rzut" }), false);
+  assert.equal(dlaTowarzysza({ rodzaj: "pula", towarzysz: "" }), false);
 });

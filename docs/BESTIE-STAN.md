@@ -87,4 +87,4 @@ Gdy blok z podręcznika nie zgadza się z zasadami liczenia, bestia czeka na odp
   Trening Towarzysza (poziom 9), Rozproszenie; Żmijołap: Skrycie, Powrót, Uścisk, Pożarcie; atuty: Sfora (limit),
   Komendy Bojowe, Bezpieczny Splot, Pomocne Przeczucie. Flanki (Zwierzęca, Kocia, Wężowa, Przynęta) gracz zaznacza
   w oknie ataku.
-- [ ] Przegląd etapu B
+- [x] Przegląd etapu B

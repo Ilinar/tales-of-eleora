@@ -2,7 +2,7 @@
  * Model danych postaci (typy „postac” i „bn”). Pola odwzorowują kartę z Roll20.
  * Wartości wyliczane (pule, Zdrowie, Obrona…) dopisuje rules/pochodne.mjs w prepareDerivedData.
  */
-import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, AKCJE_NA_TURE, REAKCJE_NA_TURE, dlaTowarzysza } from "../config.mjs";
 import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
 import { efektyAtutow, dzialaPrzedmiot, wlaczWarunki } from "../rules/atuty.mjs";
 import { liczbaLez } from "../rules/heroizm.mjs";
@@ -157,9 +157,10 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     // Automatyczny warunek „w Szale” (pole `gdy`): stan postaci włącza efekty z `zawsze: false`.
     // Efekty dla Zwierzęcego Towarzysza (pole `towarzysz`) nie działają u właściciela: czyta je okno rzutu towarzysza
     // i Komenda Broń się (rules/towarzysze.mjs).
+    // Pole „towarzysz” zostawione po zmianie rodzaju efektu (np. pula → limit) nie wyłącza efektu u właściciela.
     const efekty = efektyAtutow(zEfektami);
-    this.atutyTowarzysza = efekty.filter(e => e.towarzysz);
-    this.atuty = wlaczWarunki(efekty.filter(e => !e.towarzysz), { szal: !!this.parent?.stany?.szal });
+    this.atutyTowarzysza = efekty.filter(dlaTowarzysza);
+    this.atuty = wlaczWarunki(efekty.filter(e => !dlaTowarzysza(e)), { szal: !!this.parent?.stany?.szal });
     // Skrypty atutów (rules/skrypty.mjs): Specjalizacja w Broni: Krótka, Wybicie…
     this.skrypty = skryptyAtutow(przedmioty.filter(i => i.type === "cecha"));
     this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty) });

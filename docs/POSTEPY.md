@@ -454,8 +454,10 @@ na ślepo, więc część może się nie wyświetlać.
 ### Zwierzęcy Towarzysze (jeszcze niesprawdzone w Foundry)
 
 - Postać z archetypem Władca Bestii ma w zakładce Archetyp ramkę **„Zwierzęcy Towarzysze”**. Przeciągnij na nią bestię
-  z listy aktorów albo z kompendium Bestiariusz (bestia z kompendium najpierw trafia do świata). Ramka pokazuje portret,
-  imię i Życie bestii, przycisk otwierania karty i przycisk zerwania powiązania. Towarzyszy może być kilku.
+  z listy aktorów, ze sceny albo z kompendium Bestiariusz. System robi z niej osobną bestię w świecie, nazwaną imieniem
+  bestii i postaci, np. „Wilk (Ala)”, z żetonem połączonym z kartą. Oryginał zostaje bez zmian, więc wrogie wilki
+  MG nie dostają premii właściciela ani więzi. Ramka pokazuje portret, imię i Zdrowie bestii, przycisk otwierania karty
+  i przycisk zerwania powiązania. Towarzyszy może być kilku.
 - Pod bestią jest koszt więzi (Trudność × 5 PD) do wpisania w ręcznych poprawkach PD i ostrzeżenie, gdy postać ma
   za niską umiejętność Zwierzęta. Nic nie jest blokowane.
 - Gracz musi mieć prawa właściciela do bestii, żeby nią atakować i przesuwać żeton. Gdy ich nie ma, ramka o tym mówi,
@@ -849,8 +851,12 @@ zamknąć i wrócić do niego później.
 ### Zwierzęcy Towarzysze (tego automat jeszcze nie sprawdzał)
 
 - [ ] Postać z archetypem Władca Bestii: w zakładce Archetyp jest ramka „Zwierzęcy Towarzysze”. Przeciągnij na nią Psa
-      z kompendium Bestiariusz: Pies pojawia się na liście aktorów i w ramce, z Życiem i kosztem więzi 10 PD (Trudność 2).
-      Przeciągnięcie tej samej bestii poza ramkę dodaje ją do listy celów Celowania, jak dotąd.
+      z kompendium Bestiariusz: na liście aktorów i w ramce pojawia się „Pies (imię postaci)”, ze Zdrowiem i kosztem więzi
+      10 PD (Trudność 2). Przeciągnięcie tej samej bestii poza ramkę dodaje ją do listy celów Celowania, jak dotąd.
+- [ ] Wilk z listy aktorów (MG ma na scenie jego niepowiązane żetony) przeciągnięty na ramkę: powstaje nowy aktor
+      „Wilk (imię postaci)”, a oryginalny Wilk się nie zmienia. Wrogie żetony Wilka nie mają w oknie obrony Przeczucia
+      ani pozycji właściciela, a ich obrażenia nie dają przycisku więzi.
+- [ ] Ponowne przeciągnięcie „Pies (imię postaci)” na ramkę tej samej postaci nie robi drugiej kopii.
 - [ ] Gracz bez praw do Psa widzi w ramce ostrzeżenie; MG klika „Nadaj prawa właściciela” i ostrzeżenie znika.
 - [ ] Karta Psa pokazuje „Zwierzęcy Towarzysz: [imię postaci]”.
 - [ ] Postać bez towarzysza nie ma na liście akcji Komend. Z towarzyszem: Atakuj otwiera okno ataku Psa z jego żetonu
@@ -865,6 +871,9 @@ zamknąć i wrócić do niego później.
       jest MG, też może kliknąć przycisk swojej postaci.
 - [ ] Oznacz Psa jako martwego (HUD żetonu albo tabela ran): czat pokazuje przyciski „Zadaj 5 obrażeń (więź)”
       i „Test Woli, trudność 3” dla postaci.
+- [ ] Zdejmij Psu stan „martwy” i nałóż go znowu (albo przełącz wiersz karty rany): nie ma drugiej wiadomości o śmierci.
+      Po uleczeniu Psa powyżej 0 Zdrowia kolejna śmierć znowu ją pokazuje. Martwa postać nie dostaje przycisku 5 obrażeń.
+- [ ] Szybkie podwójne kliknięcie przycisku więzi zadaje obrażenie tylko raz.
 - [ ] Okno atutu: rodzaj „Komenda Zwierzęcego Towarzysza” pokazuje cel, nazwę, „Płacisz” i opis. Sprawdźcie
       czytelność ramki „Zwierzęcy Towarzysze” i przycisków więzi w czacie w ciemnym motywie.
 - [ ] Psubrat poziomu 1 z Psem: na liście akcji jest „Przytrzymanie” (reakcja). W oknie ataku Psa jest do zaznaczenia
