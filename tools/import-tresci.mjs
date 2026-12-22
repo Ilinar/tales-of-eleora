@@ -159,6 +159,15 @@ function naglowekZPol(typ, s) {
         ? lista(s.poziomy).flatMap((p, i) => lista(p.efekty).map(e => ({ ...efektDoPliku(e), odPoziomu: i + 1 })))
         : lista(v).map(e => efektDoPliku(e, { cecha: !!def.cecha }));
     } else if (def.typ === "czasowy") v = czasowyDoPliku(v, def.koniec);
+    // Archetyp i typ: efekt nakładany na cel z każdego poziomu, który go ma, z numerem poziomu („coIle” liczy tylko atak bronią albo atutem).
+    else if (def.typ === "czasowePoziomow") {
+      v = lista(s.poziomy).flatMap((p, i) => {
+        const c = czasowyDoPliku(p.czasowy);
+        if (!c) return [];
+        delete c.coIle;
+        return [{ odPoziomu: i + 1, ...c }];
+      });
+    }
     else if (def.typ === "poczatek") v = poczatekDoPliku(v);
     else if (def.typ === "umiejetnosci") {
       v = umiejetnosciDoPliku(v);
@@ -185,7 +194,7 @@ function trescPoziomow(s, ostrzezenia, usuniete) {
   const czesci = [opisDoPliku(s.opis, usuniete)];
   for (const [i, p] of lista(s.poziomy).entries()) {
     czesci.push(poziomDoPliku(p, i + 1, "##", usuniete));
-    if (maCzasowy(p.czasowy)) ostrzezenia.push(`poziom ${i + 1}: efekt nakładany na cel nie ma miejsca w pliku, opisz go w treści`);
+    if (maCzasowy(p.czasowy) && (p.czasowy.coIle ?? 1) !== 1) ostrzezenia.push(`poziom ${i + 1}: „coIle” w efekcie nakładanym na cel działa tylko w broni i atucie, więc plik go pomija`);
   }
   for (const d of lista(s.drogi)) {
     czesci.push(`## Droga – ${jednaLinia(d.nazwa)}`, opisDoPliku(d.opis, usuniete));

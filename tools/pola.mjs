@@ -36,8 +36,9 @@ export const POLA = {
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" } },
   cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, kosztAkcji: { typ: "koszt" }, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" } },
-  archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
-  typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
+  // „czasowy” w archetypie i typie: lista efektów nakładanych na cel, każdy z „odPoziomu” (sprawdzCzasowePoziomow).
+  archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true }, czasowy: { typ: "czasowePoziomow" } },
+  typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true }, czasowy: { typ: "czasowePoziomow" } },
   plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" }, efekty: { typ: "efekty", plemie: true },
     ekwipunek: { typ: "nazwy" }, wyborEkwipunku: { typ: "wyborEkwipunku" }, recepturyPoziom: liczba },
   stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" },
@@ -110,6 +111,7 @@ function sprawdzPole(klucz, def, wartosc) {
       return wartosc;
     case "efekty": return sprawdzEfekty(wartosc, def);
     case "czasowy": return sprawdzCzasowy(wartosc, def);
+    case "czasowePoziomow": return sprawdzCzasowePoziomow(wartosc);
     case "poczatek": return sprawdzPoczatek(wartosc);
     case "umiejetnosci": {
       // „umiejetnosci:” i pod spodem wcięte „  plywanie: 1” → [{ umiejetnosc, poziom }]
@@ -462,12 +464,40 @@ function sprawdzCzasowy(wartosc, def = {}) {
   };
 }
 
-/** Efekty archetypu i typu trafiają do zdolności na poziomie „odPoziomu” (bez niego: na poziomie 1). */
+/**
+ * Efekty nakładane na cel w archetypie i typie (pole „czasowy”): lista, każda pozycja to „odPoziomu” (wymagane, 1–10)
+ * i pola jak w „czasowy” atutu (bez „coIle”). Jeden poziom ma najwyżej jeden taki efekt.
+ * @returns {object[]} [{ odPoziomu, nazwa, tury, koniec, efekty, stany }]
+ */
+function sprawdzCzasowePoziomow(wartosc) {
+  if (!Array.isArray(wartosc)) throw new Error("pole „czasowy” w archetypie i typie musi być listą: każda pozycja zaczyna się od „- odPoziomu: …”");
+  const zajete = new Set();
+  return wartosc.map((c, i) => {
+    const gdzie = `czasowy, pozycja ${i + 1}`;
+    if (!c || typeof c !== "object" || Array.isArray(c)) throw new Error(`${gdzie}: zapis musi wyglądać np. tak: „- odPoziomu: 2” i pod spodem „  tury: 1”`);
+    const { odPoziomu, ...reszta } = c;
+    if (!Number.isInteger(odPoziomu) || odPoziomu < 1 || odPoziomu > 10) throw new Error(`${gdzie}: „odPoziomu” musi być liczbą całkowitą od 1 do 10 (jest: ${JSON.stringify(odPoziomu)})`);
+    if (zajete.has(odPoziomu)) throw new Error(`${gdzie}: poziom ${odPoziomu} ma już efekt nakładany na cel, a jeden poziom ma najwyżej jeden. Połącz efekty i stany w jednej pozycji`);
+    zajete.add(odPoziomu);
+    try { return { odPoziomu, ...sprawdzCzasowy(reszta) }; } catch (e) { throw new Error(`${gdzie}: ${e.message}`); }
+  });
+}
+
+/**
+ * Efekty archetypu i typu trafiają do zdolności na poziomie „odPoziomu” (bez niego: na poziomie 1), a efekty nakładane
+ * na cel (pole „czasowy”) do pola „czasowy” zdolności z poziomu „odPoziomu”.
+ */
 function efektyDoPoziomow(system) {
   for (const { odPoziomu = 1, ...efekt } of system.efekty ?? []) system.poziomy[odPoziomu - 1].efekty.push(efekt);
   delete system.efekty;
+  const czasowe = new Set();
+  for (const { odPoziomu, ...c } of system.czasowy || []) {
+    system.poziomy[odPoziomu - 1].czasowy = c;
+    czasowe.add(odPoziomu - 1);
+  }
+  delete system.czasowy;
   for (const [i, p] of system.poziomy.entries()) {
-    if (p.efekty.length && !p.nazwa) throw new Error(`efekt na poziomie ${i + 1}, ale w treści nie ma zdolności z tego poziomu („## Poziom ${i + 1} – Nazwa”)`);
+    if ((p.efekty.length || czasowe.has(i)) && !p.nazwa) throw new Error(`efekt na poziomie ${i + 1}, ale w treści nie ma zdolności z tego poziomu („## Poziom ${i + 1} – Nazwa”)`);
   }
 }
 

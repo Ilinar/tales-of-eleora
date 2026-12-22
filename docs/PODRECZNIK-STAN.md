@@ -26,7 +26,7 @@ odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach treści działanie albo
 - [ ] Etap 6: czas wolny, podróż, test ciągły, Oddanie inicjatywy
 - [ ] Przegląd etapu 6
 - [x] Etap 7.1: broń i pancerze ze strony (opisy i reakcje broni słowo w słowo, opisy pancerzy i tarcz)
-- [ ] Etap 7.2: przedmioty, receptury i okrzyki ze strony
+- [x] Etap 7.2: przedmioty, receptury i okrzyki ze strony (opisy słowo w słowo, 85 receptur z „Nałóż”, 17 nowych pozycji)
 - [ ] Etap 7.3: wierzchowce i pojazdy
 - [ ] Etap 7.4: zioła
 - [ ] Etap 7.5: Niezwykła Broń (12 pozycji, dział zaraz po Pancerzu) i Artefakty (Białe Łuki, Lisie Łapy i inne)
@@ -156,14 +156,14 @@ na stronie i w pliku, więc ich nie liczę.
 
 ### 1.1 Efekty nakładane na poziomach archetypu i typu
 
-- [ ] Łotr/Rzezimieszek, poziom 2 – Miraż (`content/archetypy/lotr/rzezimieszek.md`): „Nałóż” na siebie i na sojusznika
-- [ ] Łotr/Rzezimieszek, poziom 6 – W punkt (`content/archetypy/lotr/rzezimieszek.md`): Zmęczenie przez „Nałóż” na trafionego
-- [ ] Strzelec/Strzelec Wyborowy, poziom 1 – Pewne Ładowanie (`content/archetypy/strzelec/strzelec-wyborowy.md`)
-- [ ] Strzelec/Strzelec Wyborowy, poziom 9 – Wybicie z rytmu (`content/archetypy/strzelec/strzelec-wyborowy.md`): Zmęczenie przez „Nałóż” na trafionego
-- [ ] Strzelec/Zwiadowca, poziom 10 – Strzał Otwierający (`content/archetypy/strzelec/zwiadowca.md`): „Nałóż” na trafionego
-- [ ] Kawalerzysta/Turak, poziom 4 – Turacka Zasłona (`content/archetypy/kawalerzysta/turak.md`)
-- [ ] Herold/Oprawca, poziom 4 – Utrata Woli (`content/archetypy/herold/oprawca.md`): „Nałóż” na cele okrzyku
-- [ ] Herold, poziom 4 – Okrzyk Obronny (`content/archetypy/herold/_archetyp.md`)
+- [x] Łotr/Rzezimieszek, poziom 2 – Miraż (`content/archetypy/lotr/rzezimieszek.md`): „Nałóż” na siebie i na sojusznika
+- [x] Łotr/Rzezimieszek, poziom 6 – W punkt (`content/archetypy/lotr/rzezimieszek.md`): Zmęczenie przez „Nałóż” na trafionego
+- [x] Strzelec/Strzelec Wyborowy, poziom 1 – Pewne Ładowanie (`content/archetypy/strzelec/strzelec-wyborowy.md`)
+- [x] Strzelec/Strzelec Wyborowy, poziom 9 – Wybicie z rytmu (`content/archetypy/strzelec/strzelec-wyborowy.md`): Zmęczenie przez „Nałóż” na trafionego
+- [x] Strzelec/Zwiadowca, poziom 10 – Strzał Otwierający (`content/archetypy/strzelec/zwiadowca.md`): „Nałóż” na trafionego
+- [x] Kawalerzysta/Turak, poziom 4 – Turacka Zasłona (`content/archetypy/kawalerzysta/turak.md`)
+- [x] Herold/Oprawca, poziom 4 – Utrata Woli (`content/archetypy/herold/oprawca.md`): „Nałóż” na cele okrzyku
+- [x] Herold, poziom 4 – Okrzyk Obronny (`content/archetypy/herold/_archetyp.md`)
 
 ### 1.2 Efekty na poziomach Dróg Mazari
 

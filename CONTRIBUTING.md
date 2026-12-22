@@ -153,8 +153,9 @@ za każde tyle sukcesów, zwykle 3), `auto` (sukcesy automatyczne), `przeciw: ha
 przeciw Hartowi celu.
 
 ### Efekt nakładany na cel (`czasowy`)
-Działa w okrzyku, zaklęciu, recepturze, atucie i broni. Po użyciu w czacie pojawia się przycisk „Nałóż”.
-Po kliknięciu cel dostaje efekt na podaną liczbę tur. W archetypie i typie takiego efektu nie da się zapisać w pliku.
+Działa w okrzyku, zaklęciu, recepturze, atucie, broni oraz na poziomach archetypu i typu. Po użyciu w czacie pojawia się
+przycisk „Nałóż”. Po kliknięciu cel dostaje efekt na podaną liczbę tur. W archetypie i typie zapis jest inny (część
+„Archetypy i typy”).
 
 ```yaml
 czasowy:
@@ -259,6 +260,23 @@ efekty:
   - statystyka: zaslona
     wartosc: 1
     odPoziomu: 4
+```
+
+- Efekt, który zdolność nakłada na siebie, sojusznika albo przeciwnika na kilka tur („premia do początku twojej następnej
+  tury”, „przeciwnik otrzymuje punkt Zmęczenia do końca rundy”), zapisuje się w nagłówku jako lista `czasowy`. Każda
+  pozycja ma `odPoziomu` (wymagane, 1–10) i pola jak `czasowy` w atucie, bez `coIle`. Jeden poziom ma najwyżej jeden
+  taki efekt. Gracz klika przy zdolności w zakładce Archetyp ikonę „Pokaż na czacie” (albo używa jej z listy akcji, gdy
+  ma ramkę), a karta w czacie ma przyciski „Nałóż” i „Nałóż na siebie”. Wzór: `content/archetypy/lotr/rzezimieszek.md`.
+
+```yaml
+czasowy:
+  - odPoziomu: 2            # Rzezimieszek, poziom 2: Miraż
+    nazwa: Miraż
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    efekty:
+      - pula: obrona
+        wartosc: 1
 ```
 
 ## Plemiona i stany

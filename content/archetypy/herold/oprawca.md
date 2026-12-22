@@ -2,6 +2,16 @@
 typ: typ
 nazwa: Oprawca
 archetyp: Herold
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 4 – Utrata Woli: −1 kość do Ataku przeciwników dotkniętych Okrzykiem, do końca rundy (jak okrzyk).
+  - odPoziomu: 4
+    nazwa: Utrata Woli
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    efekty:
+      - pula: atak
+        wartosc: -1
 ---
 ## Poziom 1 – Wyzwanie
 
@@ -18,6 +28,8 @@ Każdy ruch Przerażonego przeciwnika w zasięgu twojej broni prowokuje Atak Oka
 ## Poziom 4 – Utrata Woli
 
 Przeciwnicy dotknięci twoimi Okrzykami otrzymują karę 1 kostki do Ataku.
+
+*W Foundry: po Okrzyku zostaw zaznaczonych przeciwników, których dotknął, i kliknij przy Utracie Woli w zakładce Archetyp ikonę „Pokaż na czacie”. Przyciski „Nałóż” dają każdemu z nich 1 kość mniej do Ataku do początku twojej następnej tury, czyli tak długo, jak trwa okrzyk. Strona nie mówi, jak długo trwa kara: pytanie do autora.*
 
 ## Poziom 5 – Ryk
 

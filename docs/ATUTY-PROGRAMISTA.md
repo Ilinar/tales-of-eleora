@@ -57,8 +57,9 @@ na żetonie to tylko ich odbicie (`wyrownajIkonyEfektu` w `module/documents/acto
 Efekt i stan z `rosnie: true` mnoży się w chwili nałożenia (`ileRazy` i `pomnozEfekt` w `module/rules/efekty-czasowe.mjs`):
 okrzyk przez Zaliczenia, zaklęcie przez Wzmocnienia, atak przez przebicia celu co `coIle`, a wiadomość bez rzutu przez
 liczbę z pola „Ile razy”. Wiadomość trzyma dane przed mnożeniem, bo Kość Heroizmu może jeszcze zmienić wynik. W plikach `content/` pole `czasowy` ma tę samą nazwę
-(opis w [CONTRIBUTING.md](../CONTRIBUTING.md)), a sprawdza je `sprawdzCzasowy` w `tools/pola.mjs`. Poziomy archetypów i typów
-mają je tylko w arkuszu w Foundry.
+(opis w [CONTRIBUTING.md](../CONTRIBUTING.md)), a sprawdza je `sprawdzCzasowy` w `tools/pola.mjs`. W pliku archetypu i typu
+`czasowy` to lista z `odPoziomu` przy każdej pozycji (`sprawdzCzasowePoziomow`); `efektyDoPoziomow` przenosi każdą
+do pola `czasowy` poziomu, a stamtąd trafia do zdolności na karcie.
 
 ## System i moduł z treścią
 

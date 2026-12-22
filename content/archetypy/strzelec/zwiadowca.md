@@ -2,6 +2,20 @@
 typ: typ
 nazwa: Zwiadowca
 archetyp: Strzelec
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 10 – Strzał Otwierający: −1 Pancerza i −1 Odporności trafionego za każde trafienie (liczba w polu „Ile razy”),
+  # do usunięcia ręcznie (strona nie podaje, jak długo).
+  - odPoziomu: 10
+    nazwa: Strzał Otwierający
+    tury: 0
+    efekty:
+      - statystyka: pancerz
+        wartosc: -1
+        rosnie: true
+      - statystyka: odpornosc
+        wartosc: -1
+        rosnie: true
 ---
 ## Poziom 1 – Zawsze w ruchu
 
@@ -43,3 +57,5 @@ Rozproszeni przez ciebie przeciwnicy zostają Zaskoczeni do początku twojej nas
 ## Poziom 10 – Strzał Otwierający
 
 Każde twoje trafienie obniża Pancerz i Odporność o 1.
+
+*W Foundry: po trafieniu zaznacz przeciwnika i kliknij przy Strzale Otwierającym w zakładce Archetyp ikonę „Pokaż na czacie”. W polu „Ile razy” wpisz, ile razy trafiłeś tego przeciwnika, i kliknij „Nałóż”: Pancerz i Odporność spadają o tyle. Nowy efekt zastępuje poprzedni, więc zawsze wpisuj sumę trafień. Efekt nie mija sam; MG usuwa go z karty przeciwnika po walce. Strona nie mówi, jak długo trwa obniżenie: pytanie do autora.*

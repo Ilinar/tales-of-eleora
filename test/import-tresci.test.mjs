@@ -62,7 +62,9 @@ test("POLA_ZAWSZE zgadza się z wartościami domyślnymi modeli danych", async (
     const niepuste = Object.entries(POLA[typ]).filter(([k, def]) => schemat[def.pole ?? k]?.o?.initial).map(([k]) => k);
     const zawsze = (POLA_ZAWSZE[typ] ?? []).filter(k => k !== "archetyp");
     assert.deepEqual(zawsze.sort(), niepuste.sort(), typ);
-    assert.equal("czasowy" in POLA[typ], "czasowy" in schemat, `${typ}: czasowy`);
+    // Archetyp i typ mają „czasowy” przy każdym poziomie (system.poziomy), a w pliku jako listę z „odPoziomu”.
+    const poziomy = typ === "archetyp" || typ === "typ";
+    assert.equal("czasowy" in POLA[typ], "czasowy" in schemat || poziomy, `${typ}: czasowy`);
   }
 });
 
@@ -109,6 +111,29 @@ test("pole czasowy w pliku: błędy po polsku", () => {
   assert.throws(() => plik({ tury: -1, stany: [{ stan: "szal" }] }), /tury/);
   assert.throws(() => plik({ tury: 2 }), /podaj „efekty” albo „stany”/);
   assert.throws(() => plik({ czas: 2 }), /nieznane pole „czas”/);
+});
+
+test("efekt nakładany na cel na poziomie archetypu i typu: z pliku do zdolności i z powrotem", () => {
+  const opis = "## Poziom 1 – Pierwsza\n\nA.\n\n## Poziom 2 – Druga\n\nB.";
+  const plik = (c, o = opis) => dokument("archetypy/x/y.md", { naglowek: { typ: "typ", nazwa: "Y", archetyp: "X", czasowy: c }, opis: o });
+  const d = plik([{ odPoziomu: 2, nazwa: "Druga", koniec: "nastepnaTuraUzywajacego", efekty: [{ pula: "obrona", wartosc: 1 }], stany: [{ stan: "zmeczenie" }] }]);
+  assert.deepEqual(d.system.poziomy[1].czasowy, czasowy({ nazwa: "Druga", koniec: "nastepnaTuraUzywajacego",
+    efekty: [efekt({ cel: "obrona" })], stany: [{ stan: "zmeczenie", poziom: 1, tury: 3 }] }));
+  assert.equal(d.system.poziomy[0].czasowy, undefined);
+  assert.equal("czasowy" in d.system, false);
+  // Plik → wpis → plik: ten sam efekt na tym samym poziomie, bez ostrzeżeń.
+  const p = przedmiotNaPlik(daneEksportu([d]).wpisy[0]);
+  assert.deepEqual(p.ostrzezenia, []);
+  assert.match(p.tresc, /czasowy:\n {2}- odPoziomu: 2\n/);
+  assert.deepEqual(doPorownania(dokument("archetypy/x/y.md", rozbierz(p.tresc))), doPorownania(d));
+
+  assert.throws(() => plik({ odPoziomu: 2, tury: 1, stany: [{ stan: "zmeczenie" }] }), /musi być listą/);
+  assert.throws(() => plik([{ tury: 1, stany: [{ stan: "zmeczenie" }] }]), /czasowy, pozycja 1: „odPoziomu” musi być/);
+  assert.throws(() => plik([{ odPoziomu: 11, stany: [{ stan: "zmeczenie" }] }]), /od 1 do 10/);
+  assert.throws(() => plik([{ odPoziomu: 1, stany: [{ stan: "zmeczenie" }] }, { odPoziomu: 1, efekty: [{ pula: "atak" }] }]), /pozycja 2: poziom 1 ma już/);
+  assert.throws(() => plik([{ odPoziomu: 1, coIle: 2, stany: [{ stan: "zmeczenie" }] }]), /„coIle” działa tylko/);
+  assert.throws(() => plik([{ odPoziomu: 1, efekty: [{ stan: "zmeczenie" }] }]), /pozycja 1: czasowy: efekty, pozycja 1/);
+  assert.throws(() => plik([{ odPoziomu: 3, stany: [{ stan: "zmeczenie" }] }]), /efekt na poziomie 3, ale w treści nie ma zdolności/);
 });
 
 test("taki wpis już jest: bez zmian, pominięty, a z --nadpisz w tym samym pliku", t => {

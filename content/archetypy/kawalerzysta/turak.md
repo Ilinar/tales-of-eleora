@@ -2,6 +2,16 @@
 typ: typ
 nazwa: Turak
 archetyp: Kawalerzysta
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 4 – Turacka Zasłona: +4 kości do Obrony do początku twojej następnej tury (jak zwykła Zasłona).
+  - odPoziomu: 4
+    nazwa: Turacka Zasłona
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    efekty:
+      - pula: obrona
+        wartosc: 4
 ---
 ## Poziom 1 – Wymiana rynsztunku
 
@@ -21,6 +31,8 @@ Gdy używasz tej akcji Ruchu, możesz za darmo wykonać reakcję Pchnięcia bąd
 > **Turacka Zasłona** (akcja Zasłony)
 > Tej akcji Zasłony możesz użyć, aby schować się za wierzchowcem. Dodaj 4 kostki do Obrony – do końca tury nie możesz wykonywać Ataków ani Ataków Okazyjnych.
 > Tej akcji nie można wykonać w ciężkiej zbroi.
+
+*W Foundry: Turacka Zasłona jest na liście akcji w zakładce Bitwa i zużywa Akcję. Na karcie w czacie kliknij „Nałóż na siebie”: 4 kości do Obrony do początku twojej następnej tury, tak długo jak działa zwykła Zasłona. System nie liczy premii Zasłony z tarczy, nie zabrania Ataków do końca tury i nie sprawdza ciężkiej zbroi: pilnujesz tego sam.*
 
 ## Poziom 5 – Błyskawiczne Natarcie
 

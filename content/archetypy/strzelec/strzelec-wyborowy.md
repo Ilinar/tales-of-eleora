@@ -2,12 +2,34 @@
 typ: typ
 nazwa: Strzelec Wyborowy
 archetyp: Strzelec
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 1 – Pewne Ładowanie: +1 Obrony do końca rundy za każde Przeładowanie (liczba w polu „Ile razy”).
+  - odPoziomu: 1
+    nazwa: Pewne Ładowanie
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    efekty:
+      - statystyka: obrona
+        wartosc: 1
+        rosnie: true
+  # Poziom 9 – Wybicie z rytmu: 1 punkt Zmęczenia na trafionego Oznaczonego przeciwnika do końca rundy
+  # (za każde trafienie w tej rundzie, liczba w polu „Ile razy”).
+  - odPoziomu: 9
+    nazwa: Wybicie z rytmu
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    stany:
+      - stan: zmeczenie
+        rosnie: true
 ---
 ## Poziom 1 – Pewne Ładowanie
 
 Każda akcja Przeładowania zwiększa twoją Obronę o 1 do końca rundy.
 
 Możesz wykonywać Ataki Dystansowe na postacie sąsiadujące.
+
+*W Foundry: po Przeładowaniu kliknij przy Pewnym Ładowaniu w zakładce Archetyp ikonę „Pokaż na czacie”, a w czacie „Nałóż na siebie”: Obrona +1 do początku twojej następnej tury. Po drugim Przeładowaniu w tej rundzie zrób to jeszcze raz i wpisz 2 w polu „Ile razy”, bo nowy efekt zastępuje poprzedni. System nie zabrania Ataków Dystansowych na postacie sąsiadujące, więc druga część zdolności nie wymaga niczego.*
 
 ## Poziom 2 – Odpowiedz strzałem!
 
@@ -40,6 +62,8 @@ Twoje ataki Dystansowe Odrzucają pierwszego z przeciwników na linii strzału n
 ## Poziom 9 – Wybicie z rytmu
 
 Zawsze gdy trafiasz Oznaczonego przeciwnika, nakładasz na niego jeden punkt Zmęczenia do końca rundy.
+
+*W Foundry: po trafieniu Oznaczonego przeciwnika zaznacz go i kliknij przy Wybiciu z rytmu w zakładce Archetyp ikonę „Pokaż na czacie”. Przycisk „Nałóż” daje mu 1 punkt Zmęczenia do początku twojej następnej tury. Przy drugim trafieniu tego przeciwnika w tej rundzie wpisz 2 w polu „Ile razy”, bo nowy efekt zastępuje poprzedni. System nie sprawdza, czy przeciwnik jest Oznaczony.*
 
 ## Poziom 10 – Powalające strzały
 

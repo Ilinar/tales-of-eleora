@@ -7,6 +7,17 @@ efekty:
   - trudnosc: okrzyk
     wartosc: 1
     odPoziomu: 5
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 4 – Okrzyk Obronny: +1 Obrony do końca twojej tury za każdy użyty Okrzyk (liczba w polu „Ile razy”).
+  - odPoziomu: 4
+    nazwa: Okrzyk Obronny
+    tury: 1
+    koniec: turaUzywajacego
+    efekty:
+      - statystyka: obrona
+        wartosc: 1
+        rosnie: true
 ---
 ## Poziom 1 – Doniosły Głos
 
@@ -23,6 +34,8 @@ Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem M
 ## Poziom 4 – Okrzyk Obronny
 
 Każdy użyty Okrzyk zwiększa twoją Obronę o 1 do końca Tury.
+
+*W Foundry: po Okrzyku kliknij przy Okrzyku Obronnym w zakładce Archetyp ikonę „Pokaż na czacie”, a w czacie „Nałóż na siebie”: Obrona +1 do końca twojej tury. Po drugim Okrzyku w tej turze zrób to jeszcze raz i wpisz 2 w polu „Ile razy”, bo nowy efekt zastępuje poprzedni. Gdy krzyczysz w cudzej turze (reakcja Okrzyku), efekt trwa do końca twojej następnej tury; usuń go wtedy z karty sam na końcu tamtej tury.*
 
 ## Poziom 5 – Silny Krzyk
 

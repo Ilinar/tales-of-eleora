@@ -2,6 +2,23 @@
 typ: typ
 nazwa: Rzezimieszek
 archetyp: Łotr
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 2 – Miraż: +1 kość do Obrony tobie i sojusznikowi do początku twojej następnej tury.
+  - odPoziomu: 2
+    nazwa: Miraż
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    efekty:
+      - pula: obrona
+        wartosc: 1
+  # Poziom 6 – W punkt: 1 punkt Zmęczenia na trafionego Atakiem Okazyjnym, do końca twojej tury.
+  - odPoziomu: 6
+    nazwa: W punkt
+    tury: 1
+    koniec: turaUzywajacego
+    stany:
+      - stan: zmeczenie
 ---
 ## Poziom 1 – Podstępny Atak
 
@@ -10,6 +27,8 @@ Gdy atakujesz przeciwnika z Zaskoczenia, twoje ataki zadają dodatkowy punkt obr
 ## Poziom 2 – Miraż
 
 Zawsze gdy Przemykasz przez pole zajmowane przez sojusznika, zarówno ty, jak i on otrzymujecie premię 1 kostki do Obrony; ta premia utrzymuje się do początku twojej następnej tury. Bonus za przejście przez jednego sojusznika może być naliczony raz na rundę.
+
+*W Foundry: po Przemknięciu zaznacz sojusznika i kliknij przy Mirażu w zakładce Archetyp ikonę „Pokaż na czacie”. Karta w czacie ma przyciski „Nałóż” dla sojusznika i „Nałóż na siebie”: każdy z was dostaje 1 kość do Obrony do początku twojej następnej tury. Tego, że premia za jednego sojusznika liczy się raz na rundę, system nie sprawdza.*
 
 ## Poziom 3 – Okazja
 
@@ -26,6 +45,8 @@ Zawsze gdy kończysz ruch na Pełnej Flance, możesz natychmiast wykonać Atak O
 ## Poziom 6 – W punkt
 
 Gdy trafiasz przeciwnika Atakiem Okazyjnym, do końca tury otrzymuje on jeden punkt Zmęczenia.
+
+*W Foundry: po trafieniu Atakiem Okazyjnym zaznacz przeciwnika i kliknij przy „W punkt” w zakładce Archetyp ikonę „Pokaż na czacie”. Przycisk „Nałóż” daje mu 1 punkt Zmęczenia. System zdejmuje go na końcu twojej tury; gdy Atak Okazyjny był w cudzej turze, MG usuwa efekt z karty przeciwnika na końcu tamtej tury.*
 
 ## Poziom 7 – Chwila wytchnienia
 
