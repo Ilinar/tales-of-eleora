@@ -27,9 +27,9 @@ odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach treści działanie albo
 - [ ] Przegląd etapu 6
 - [x] Etap 7.1: broń i pancerze ze strony (opisy i reakcje broni słowo w słowo, opisy pancerzy i tarcz)
 - [x] Etap 7.2: przedmioty, receptury i okrzyki ze strony (opisy słowo w słowo, 85 receptur z „Nałóż”, 17 nowych pozycji)
-- [ ] Etap 7.3: wierzchowce i pojazdy
-- [ ] Etap 7.4: zioła
-- [ ] Etap 7.5: Niezwykła Broń (12 pozycji, dział zaraz po Pancerzu) i Artefakty (Białe Łuki, Lisie Łapy i inne)
+- [x] Etap 7.3: wierzchowce i pojazdy (16 przedmiotów, chody i godziny podróży bez Zmęczenia w opisie)
+- [ ] Etap 7.4: zioła: strona ich nie opisuje (rozdział „Księga Bestii i Ziół” ma same bestie), czeka na autora
+- [x] Etap 7.5: Niezwykła Broń i Artefakty (24 bronie, tarcza Kaczątko, fajka Trupi Dech); Magiczna Księga bądź Modlitewnik przechodzi do etapu 5
 - [ ] Przegląd etapu 7
 - [ ] Etap 8: obszary na mapie (komputer z Foundry i WFRP4e)
 
@@ -76,6 +76,10 @@ Zasady oceny:
 - **1.7 Celowanie i Oznaczenie.** W `module/rules/celowanie.mjs` i `actor.celuj`: wiele Oznaczeń naraz
   (`dodajCelowanie` zna już `wieleOznaczen`, ale `actor.celuj` tego nie przekazuje), pole `atak` w efekcie
   `celowanie`, znacznik na dwóch przeciwnikach jedną akcją i zużycie tylko ostatniego znacznika. 5 zdolności.
+- **1.8 Premie do zaznaczenia w broni.** Model broni ma pole `modyfikatory` (wiersze do zaznaczenia w oknie ataku,
+  `module/walka/atak.mjs`), ale pliki treści go nie znają: dopisać je w `tools/pola.mjs` i `tools/import-tresci.mjs`.
+  Potem premie Niezwykłej Broni, które dziś są opisem: Pióro, Szaszka, Wąsata, Rohatyna, Krwiopijca, Kietlicz.
+  Premie do Parowania i Medycyny (Wąsata, Skalpel, Stróżyciel) wymagają więcej i mogą zostać opisem.
 
 ### Etap 2: dodatki średnie
 
@@ -207,6 +211,11 @@ na stronie i w pliku, więc ich nie liczę.
 - [ ] Strzelec/Łowca, poziom 2 – Polowanie (`content/archetypy/strzelec/lowca.md`): wiele Oznaczeń; Oznaczenie jako reakcja
 - [ ] Strzelec/Łowca, poziom 9 – Okazja do Strzału (`content/archetypy/strzelec/lowca.md`): pole `atak` w efekcie Celowania
 - [ ] Strzelec/Strzelec Wyborowy, poziom 6 – Widzę was (`content/archetypy/strzelec/strzelec-wyborowy.md`): wiele Oznaczeń
+
+### 1.8 Premie do zaznaczenia w broni
+
+- [ ] Pióro, Szaszka, Wąsata, Rohatyna, Krwiopijca, Kietlicz (`content/bron/`): premie z opisu jako `modyfikatory`
+- [ ] Skalpel, Stróżyciel (`content/bron/`): sprawdzić, czy premię do Medycyny i Parowania da się zapisać
 
 ### 2.1 Darmowe działania i inny koszt: okrzyk, reakcja z ramki, Komenda, Preparat
 

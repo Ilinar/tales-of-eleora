@@ -11,7 +11,8 @@ z listy. Część „Błędy i sprzeczności na stronie” zbiera to, co trzeba 
 
 Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochodzą z https://talesofeleora.com.
 
-- **Pieśniarz**: system nie dolicza Bardowi premii do Koncentracji. Magia jest wstrzymana, więc to czeka na nią.
+- **Pieśniarz**: system nie dolicza Bardowi premii do Koncentracji. Poprawka przyjdzie razem z magią (etap 5
+  w `docs/PODRECZNIK-PLAN.md`).
 
 ## Atuty i zdolności
 
@@ -143,6 +144,18 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 55. **Powtórzone nazwy zdolności**: dwie różne zdolności nazywają się „Mordercze strzały” (Strzelec i Stalomiot,
     poziom 10), a trzy „Odruch” (Zawadiaka, Snajper, Truciciel; jest też cecha Mazowów). Czy to zamierzone?
     Przyjęte: nazwy jak na stronie.
+56. **Strzał Otwierający** (Zwiadowca, „Każde twoje trafienie obniża Pancerz i Odporność o 1.”): jak długo trwa
+    obniżenie i czy kolejne trafienia w tego samego przeciwnika się sumują? Przyjęte: trwa, aż MG je usunie,
+    i sumuje się (gracz wpisuje liczbę trafień).
+57. **Utrata Woli** (Oprawca, „Przeciwnicy dotknięci twoimi Okrzykami otrzymują karę 1 kostki do Ataku.”): jak długo
+    trwa kara? Przyjęte: tak długo jak okrzyk, do początku następnej tury Herolda.
+58. **W punkt** (Rzezimieszek, „do końca tury otrzymuje on jeden punkt Zmęczenia”): o którą turę chodzi, gdy Atak
+    Okazyjny wypada w turze przeciwnika albo sojusznika? Przyjęte: Zmęczenie znika na końcu tury Rzezimieszka.
+59. **Turacka Zasłona** (Turak): czy ta akcja daje też zwykłą premię Zasłony (z tarczy albo +1), czy tylko 4 kości?
+    Jak długo trwają te 4 kości? Przyjęte: tylko 4 kości do Obrony, do początku następnej tury Turaka, jak zwykła
+    Zasłona.
+60. **Okrzyk Obronny** (Herold, „do końca Tury”): o czyją turę chodzi, gdy Okrzyk jest reakcją w cudzej turze?
+    Przyjęte: premia trwa do końca tury Herolda, a w cudzej turze gracz usuwa ją sam.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).
@@ -258,6 +271,25 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 - **Maść z Korzenia Słodnika** (kość do „wszystkich testów wykonywanych w ramach reakcji”): czy poza obroną i Atakiem
   Okazyjnym są inne reakcje z testem? Przyjęte: premia sama przy obronie i Ataku Okazyjnym, przy innych dolicza gracz.
 - **Szrapnel**: lista reagentów w tabeli kończy się przecinkiem („8x Czarny Proch,”). Czy brakuje pozycji?
+
+## Ekwipunek ze strony
+- **Ceny**: tabela wierzchowców i pojazdów ma pustą kolumnę Ceny, a tabela Niezwykłej Broni nie podaje ceny szabli,
+  włóczni i artefaktów. Ile kosztują? Przyjęte: przedmioty bez ceny, więc kreator postaci nie pokazuje ich w zakupach.
+- **Wytrzymałość wierzchowca**: co oznacza (np. liczbę godzin jazdy) i jak wpływa na podróż? Przyjęte: liczba
+  w opisie, system jej nie używa.
+- **Zioła**: rozdział „Księga Bestii i Ziół” opisuje same bestie. Czy zioła będą na stronie? Rośliny są dziś tylko
+  w Spisie Reagentów, bez opisu działania. Przyjęte: w Foundry nie ma ziół.
+- **Szaszka**: tabela daje 1 obrażenie, a opis mówi „Szaszka jest szablą ze wszystkimi jej zasadami” (Szabla ma 2).
+  Przyjęte: 1, jak w tabeli.
+- **Glewia, Lanca, Rohatyna**: opis mówi „jest włócznią ze wszystkimi jej zasadami”, a tabela Niezwykłej Broni nie ma
+  rodzaju Półtoraręczna, który Włócznia ma. Przyjęte: są Półtoraręczne.
+- **Kosa**: tabela daje rodzaj Drzewcowa i zasięg 1. Drzewcowa ma karę przy ataku na sąsiednie pola, a przy zasięgu 1
+  kosa atakuje tylko sąsiednie pola. Przyjęte: zasięg 1 i kara Drzewcowej.
+- **Stróżyciel** („Wszystkie akcje Parowania dodają dodatkowy punkt do Obrony”): punkt Obrony czy kość? Przyjęte:
+  system tego nie liczy, gracz dolicza sam.
+- **Mgiełka**: czy zachowuje Potężny Atak Białego Łuku? Przyjęte: tak.
+- **Trupi Dech**: strona podaje tylko opis fajki. Czy ma jakieś działanie? Przyjęte: sam opis.
+- **Magiczna Księga bądź Modlitewnik**: stoi w dziale Niezwykła Broń. Trafi do Foundry razem z magią (etap 5).
 
 ## Księga Bestii
 System liczy liczby z bloku bestii z jej atrybutów według wzorów ze strony Statystyki Bestii: Atak = Siła +
@@ -395,6 +427,8 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   „broń Uniwersala”, Tasak „bronią Sieczne”, „broń Sieczną” przy Czekocie, Berdyszu, Mieczu Dwuręcznym i Halabardzie,
   Toporek „Topór jest bronią Sieczną”, Kusza i Celownik Samoróbki „zabójcze atak”, Przeszywanica „kaftan zszytym”.
   W tabeli Berdysz jest „Dwuręczny”, a Halabarda „Dwuręczna//Drzewcowa”.
+- **Legendarne Białe Łuki**: opisy Dwugłosu, Srebrnego Księżyca, Klucznika, Mgiełki, Błyskawicy i Białej Harfy
+  urywają się w pół zdania („Dwugłos to legendarny”). W kompendium urwanych zdań nie ma.
 
 ### Magia
 - **Litanie bez nazwy i powtórzone nazwy** (Wiara): trzy Litanie nie mają nazwy (Klątwa poziomu 3 z Paraliżującą Potęgą,

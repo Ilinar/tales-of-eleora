@@ -51,6 +51,18 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Zdolności typów
 
+- **„Do końca tury” w cudzej turze** (W punkt, Okrzyk Obronny): system nie ma czasu „do końca tury, w której to się
+  stało”, więc efekt znika na końcu tury tego, kto go użył; gdy użył go w cudzej turze, MG usuwa efekt sam. Inna
+  możliwość: dodać taki czas trwania. Zmiana: `KONIEC_EFEKTU` i `ktoOdlicza` w `module/rules/efekty-czasowe.mjs`,
+  `odliczEfekty` w `module/walka/efekty-czasowe.mjs`, `lang/pl.json` i oba pliki treści.
+- **Kości czy punkty**: „premia 1 kostki do Obrony / do Ataku” to kości w puli (Miraż, Turacka Zasłona, Utrata Woli),
+  a „zwiększa Obronę o 1” to punkt Obrony (Pewne Ładowanie, Okrzyk Obronny), jak w okrzyku Do Obrony. Inna
+  możliwość: wszędzie kości. Zmiana: nagłówki plików w `content/archetypy/`.
+- **Sumowanie premii z tej samej zdolności** (Pewne Ładowanie, Wybicie z rytmu, Strzał Otwierający, Okrzyk
+  Obronny): drugi efekt tej samej zdolności zastępuje pierwszy, więc gracz wpisuje łączną liczbę w polu „Ile razy”.
+  Inna możliwość: efekty tej samej zdolności dodają się same. Zmiana: `nalozNaAktora`
+  w `module/walka/efekty-czasowe.mjs`.
+
 ## Czas wolny i podróż
 
 ## Ekwipunek i zioła
@@ -69,7 +81,20 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   poprawia sam. Inna możliwość: dopuścić `poziomAtrybutu` w efekcie nakładanym (zmiana w `tools/pola.mjs`
   i `module/walka/efekty-czasowe.mjs`), wtedy przeliczą się też wartości z atrybutu.
 - **Reagenty** (27 pozycji ze Spisu Reagentów) nie są przedmiotami; receptura wymienia je w opisie. Inna możliwość:
-  przedmioty z liczbą sztuk, razem z ziołami (etap 7.4).
+  przedmioty z nazwą, ceną i pochodzeniem, z liczbą sztuk. Strona nie opisuje ziół, więc etap 7.4 czeka na autora.
+- **Wierzchowce i pojazdy** to zwykłe przedmioty w schowku, a chody, Wytrzymałość i liczba koni są w opisie. Inna
+  możliwość: osobny rodzaj przedmiotu z polami chodów, który podróż (etap 6) liczy sama. Zmiana:
+  `module/data/items.mjs`, `tools/pola.mjs` i pliki `content/przedmioty/wierzchowiec-*.md` i `pojazd-*.md`.
+- **Bez podfolderów w kompendiach broni i przedmiotów**: wierzchowce, pojazdy, Niezwykła Broń i artefakty leżą płasko
+  w `content/bron/` i `content/przedmioty/` (wierzchowce i pojazdy z przedrostkiem nazwy pliku), bo narzędzie
+  `import-tresci` nie zna podfolderów broni i przedmiotów. Inna możliwość: dopisać obsługę podfolderów
+  w `tools/import-tresci.mjs`, nazwy folderów w `NAZWY_PODFOLDEROW` (`tools/build-packs.mjs`) i przenieść pliki.
+  Zdecyduj przed najbliższym wydaniem: po nim przeniesienie zerwie powiązania w światach.
+- **Dusiwo ze Stalowłosia** atakuje Walką Wręcz z Siłą („Wykonaj Atak Wręcz (Walka Wręcz)”). Inna możliwość: Broń
+  Lekka ze Zręcznością jak Sztylet, a Walkę Wręcz gracz wybiera dzięki rodzajowi Krótka. Zmiana:
+  `content/bron/dusiwo-ze-stalowlosia.md`.
+- **Kaczątko** to tarcza w `content/pancerze/` (jak Puklerz); rzut nim gracz liczy sam. Inna możliwość: dodatkowo
+  broń „Kaczątko” z 2 obrażeniami Ogłuszającymi. Zmiana: nowy plik w `content/bron/`.
 - **Literówki ze strony.** Opisy broni są słowo w słowo, razem z literówkami (lista w `docs/PYTANIA-DO-AUTORA.md`,
   „Ekwipunek i alchemia”). Inna możliwość: poprawić je w kompendium od razu, nie czekając na autora. Zmiana w plikach
   `content/bron/`.
