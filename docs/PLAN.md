@@ -89,8 +89,6 @@ Najdziwniejsze atuty dostają krótki skrypt.
 6. **Magia Arkanów, Wiary, Dzika Magia i Emanacje** (etapy 4 i 5): czekają na przebudowę magii u autora. Po niej
    przejrzeć też atuty magiczne (opisy sprzed przebudowy).
 
-Przed kolejnymi etapami: poprawki i życzenia z testów, spisane w `docs/UWAGI-Z-TESTOW.md`.
-
 Kolejność ustalona z użytkownikiem 2026-12-16:
 1. **Rdzeń**: karta, testy, walka, dwa rodzaje obrażeń, licznik akcji, stany, szkielet atutów (zbudowany, 0.2.1).
 2. **Archetypy, Typy, Plemiona, Stan** (zbudowany, opis niżej).
