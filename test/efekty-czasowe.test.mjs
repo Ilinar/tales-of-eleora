@@ -180,3 +180,14 @@ test("domyślny koniec efektu: okrzyk do początku tury krzyczącego, reszta do 
   assert.equal(domyslnyKoniec("okrzyk"), "nastepnaTuraUzywajacego");
   for (const typ of ["zaklecie", "bron", "cecha", "zdolnosc", "receptura", ""]) assert.equal(domyslnyKoniec(typ), "turaCelu");
 });
+
+test("Taniec Wiły działa jak okrzyk: Zaskoczenie znika na początku następnej tury Wiły", async () => {
+  const fs = await import("node:fs");
+  const { dokument, rozbierz } = await import("../tools/pola.mjs");
+  const d = dokument("bestiariusz/gady/wila.md", rozbierz(fs.readFileSync(new URL("../content/bestiariusz/gady/wila.md", import.meta.url), "utf8")));
+  const c = d.items.find(i => i.name === "Taniec Wiły").system.czasowy;
+  assert.equal(c.koniec, domyslnyKoniec("okrzyk"));
+  assert.equal(c.tury, 1);
+  assert.deepEqual(c.stany.map(s => s.stan), ["zaskoczenie"]);
+  assert.deepEqual(ktoOdlicza({ koniec: c.koniec, uzywajacy: "Wila" }, ["Wila", "Cel"]), { kto: "Wila", moment: "poczatek" });
+});

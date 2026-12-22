@@ -53,7 +53,7 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
   niezależnie od modyfikatorów i stanów; nieprzytomny się nie broni (atak trafia automatycznie).
 - Koncentracja = Wola (zweryfikowane).
 - *Niezweryfikowane dosłownie*: Hart = Wola + Intelekt, Wytrzymałość = 2 × Krzepa, Unik = Zręczność,
-  Parowanie/Zasłona = 1 + premia tarczy.
+  Parowanie/Zasłona = 1 albo premia tarczy (tarcza zastępuje 1; Puklerz: Zasłona 1, Parowanie 3).
 - Inicjatywa (zweryfikowane, /postac/#statystyki i /i-zasady/#walka): „rzuć tyloma kostkami k6, ile wynosi twój
   poziom Intuicji i dodaj do siebie ich wyniki” (suma, nie sukcesy). W rozdziale Walka: „tyloma kośćmi, ile wynosi
   poziom Inicjatywy (z uwzględnieniem modyfikatorów)”. Remis: porównaj Intuicję, potem Zręczność, potem losowo.

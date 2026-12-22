@@ -4,6 +4,7 @@ import { stanLadowania } from "../rules/bron.mjs";
 import { TURY_KRWAWIENIA } from "../rules/krwawienie.mjs";
 import { KONIEC_EFEKTU, domyslnyKoniec } from "../rules/efekty-czasowe.mjs";
 import { RODZAJE_BRONI } from "../config.mjs";
+import { migrujTarcze } from "../rules/pochodne.mjs";
 
 const f = foundry.data.fields;
 const liczba = (initial = 0, opcje = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...opcje });
@@ -83,6 +84,7 @@ export class BronData extends foundry.abstract.TypeDataModel {
       ataki: liczba(0, { min: 0 }),             // ataki bronią improwizowaną (rozpada się po 3)
       zalozona: new f.BooleanField({ initial: true }),  // w ręku: tylko taką broń atakuje się z karty i listy akcji
       bezBroni: new f.BooleanField({ initial: false }), // atak bez broni (Pięści, kopniak): działa jak atak bez broni z zasad
+      naturalna: new f.BooleanField({ initial: false }), // część ciała z mutacji (Kły, Szczypce, Niedźwiedzia Łapa): atak bez broni białej
       czasowy: czasowy(),                       // efekt nakładany na trafiony cel
       progEfektu: liczba(0, { min: 0 })         // od ilu zadanych obrażeń (0 = po każdym trafieniu)
     };
@@ -115,6 +117,12 @@ export class TarczaData extends foundry.abstract.TypeDataModel {
       uzywana: new f.BooleanField({ initial: true })
     };
   }
+
+  /** Kałkan, Tarcza i Pawęż sprzed poprawki: Parowanie 0 dostaje premię z Zasłony (rules/pochodne.mjs). */
+  static migrateData(dane) {
+    migrujTarcze(dane);
+    return super.migrateData(dane);
+  }
 }
 
 export class PrzedmiotData extends foundry.abstract.TypeDataModel {
@@ -142,7 +150,9 @@ const nazwyRzeczy = () => new f.ArrayField(new f.StringField({ required: true, b
 const poczatek = () => new f.SchemaField({
   sakiewka: tekst(), gryfy: liczba(), grosze: liczba(), zakupy: tekst(), limitGryfow: liczba(),
   umiejetnosci: umiejetnosciStartowe(),
-  daje: nazwyRzeczy(), zabiera: nazwyRzeczy(), bezEkwipunku: new f.BooleanField({ initial: false })
+  daje: nazwyRzeczy(), zabiera: nazwyRzeczy(), bezEkwipunku: new f.BooleanField({ initial: false }),
+  // Postać traci umiejętności startowe stanu (Trening Magiczny zamiast Treningu Rycerskiego Szlachty).
+  bezUmiejetnosciStanu: new f.BooleanField({ initial: false })
 });
 
 /**

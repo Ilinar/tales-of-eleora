@@ -69,7 +69,9 @@ export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, ob
   // (`zamaszystyAtakBestii`) zmienia tylko liczbę celów (rules/atuty.mjs → limitCelowAtaku), więc wiersza nie ma.
   if (zdolnosc?.skrypt === "zamaszystyAtak") w.push({ etykieta: "EL.Atut.skrypty.zamaszystyAtakWiersz", wartosc: 0, atut: true, premiaObrazen: -2 });
   if (zdolnosc?.skrypt === "macki") w.push({ etykieta: "EL.Atut.skrypty.mackiWiersz", wartosc: -2, atut: true });
-  if (zdolnosc?.skrypt === "rozpoznanieGruntu") w.push({ etykieta: "EL.Atut.skrypty.rozpoznanieGruntuWiersz", wartosc: 0, atut: true, bezObrazen: true });
+  // Rozpoznanie Gruntu: bez obrażeń broni (jak Pochodnia), Przebicia zadają obrażenia; trafienie daje też Celowanie +1.
+  if (zdolnosc?.skrypt === "rozpoznanieGruntu") w.push({ etykieta: "EL.Atut.skrypty.rozpoznanieGruntuWiersz", wartosc: 0, atut: true,
+    premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true, celowaniePoTrafieniu: true });
   return w;
 }
 
@@ -116,13 +118,12 @@ export function wierszePreparatow(preparaty = [], { wrecz = false } = {}) {
 }
 
 /**
- * Preparaty z ataku, które działają na ten cel: po obronie, na trafionym (nie przy trafieniu bez obrażeń, Rozpoznanie
- * Gruntu), a z `zawsze` na każdym celu ataku.
+ * Preparaty z ataku, które działają na ten cel: po obronie, na trafionym, a z `zawsze` na każdym celu ataku.
  * @param {{preparaty?: object[]}} efekty  efekty ataku z karty
  * @param {{trafienie?: boolean}|null} wynik  wynik celu (wynikCelu); null = cel jeszcze się nie bronił
  */
 export const preparatyCelu = (efekty = {}, wynik = null) =>
-  wynik ? (efekty?.preparaty ?? []).filter(p => p.zawsze || (wynik.trafienie && !wynik.celowanie)) : [];
+  wynik ? (efekty?.preparaty ?? []).filter(p => p.zawsze || wynik.trafienie) : [];
 
 /**
  * Preparaty obrońcy, które działają na atakującego (`gdyAtakowany`): przy każdym ataku albo tylko przy trafieniu.

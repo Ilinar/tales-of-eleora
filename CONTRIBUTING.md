@@ -106,7 +106,8 @@ Najprościej skopiować podobny istniejący plik i zmienić wartości.
 `drugiTyp` i `drugieObrazenia` (opcjonalnie), `rodzaje` (lista w nawiasach, np. `["kolna", "sieczna"]`), `zasieg`,
 `amunicja`, `przeladowanie` (ile akcji trwa Przeładowanie; pomiń przy broni, której się nie ładuje), `progZaciecia`
 (broń palna; pomiń, gdy próg to 3), `modStaly`,
-`progStanu`, `reakcje` (tekst), `cena`, `ciezar`, `improwizowana` (true/false).
+`progStanu`, `reakcje` (tekst), `cena`, `ciezar`, `improwizowana` (true/false), `naturalna` (true/false: część ciała
+z mutacji, np. Kły albo Szczypce; atak nią to atak bez broni białej).
 
 Działanie rodzajów broni (opcjonalnie, domyślnie jak w zasadach):
 - `progStanu`: od ilu zadanych obrażeń Sieczna/Obuchowa wywołuje stan (domyślnie 4, np. Nahajka 5);
@@ -116,7 +117,7 @@ Działanie rodzajów broni (opcjonalnie, domyślnie jak w zasadach):
 - `obrazeniaAtrybut`: atrybut, którego pula dochodzi do obrażeń (np. `sila` przy Szczypcach: obrażenia równe Sile).
 
 ### Pancerz i tarcza
-Pancerz: `kategoria` (typ pancerza: `lekki`, `sredni`, `ciezki`), `obrona`, `pancerz`, `odpornosc`, `ciezar`, `cena`. Tarcza: `zaslona`, `parowanie`, `ciezar`, `cena`.
+Pancerz: `kategoria` (typ pancerza: `lekki`, `sredni`, `ciezki`), `obrona`, `pancerz`, `odpornosc`, `ciezar`, `cena`. Tarcza: `zaslona`, `parowanie`, `ciezar`, `cena`. `zaslona` i `parowanie` to premia tarczy w tej reakcji; postać z używaną tarczą liczy ją zamiast podstawowej 1. Zwykle obie liczby są równe (premia z tabeli tarcz); Puklerz ma w `parowanie` 3, premię z jego opisu.
 
 ### Przedmiot
 `miejsce` (podreczny, schowek, ubior, ozdoba), `ilosc`, `splendor`, `ciezar`, `cena` (np. `1 G 50 g`: duże G to Gryfy, małe g to grosze).
@@ -295,7 +296,9 @@ Tekst cechy.
 
 Plemię może też dać przedmioty i receptury:
 - `ekwipunek`: lista nazw z kompendiów, np. `["Maska Pylarza"]`;
-- `wyborEkwipunku`: gracz wybiera jeden przedmiot z `opcje`. Z polem `gdy` pytanie pojawia się dopiero po wybraniu podanej cechy;
+- `wyborEkwipunku`: gracz wybiera jeden przedmiot z `opcje`. Z polem `gdy` pytanie pojawia się dopiero po wybraniu podanej cechy.
+  Opcją może być też nazwa atutu z `atuty/`: postać dostaje go za 0 PD, a atutów, które już ma, okno nie proponuje
+  (darmowy Brawurowy Popis w `plemiona/leorianie.md`);
 - `recepturyPoziom`: postać zna wszystkie receptury tego poziomu.
 
 ```yaml
@@ -337,7 +340,7 @@ nie ma ustawień: w oknie atutu wybiera się go z listy, a w pliku wpisuje jego 
 | `zamaszystyAtak` | atak z ramki tego atutu obejmuje 3 cele i zadaje 2 obrażenia mniej | `dotkniety-mgla-niedzwiedzia-lapa.md` |
 | `zamaszystyAtakBestii` | atak z Akcji Dodatkowej bestii obejmuje 3 cele, bez kary do obrażeń | `bestiariusz/odmience/bazyliszek.md` |
 | `macki` | atak z ramki tego atutu obejmuje dowolnie wiele celów, z karą 2 kości | `dotkniety-mgla-macki.md` |
-| `rozpoznanieGruntu` | atak z ramki tego atutu bez Celowania (go nie dodaje i nie zużywa); trafienie nie zadaje obrażeń, a atakujący dostaje przycisk „Celowanie +1” | `szkoly-fechtunku/rozpoznanie-gruntu.md` |
+| `rozpoznanieGruntu` | atak z ramki tego atutu bez Celowania (go nie dodaje i nie zużywa); trafienie nie zadaje obrażeń broni, ale Przebicia i stałe premie zadają obrażenia, a atakujący dostaje też przycisk „Celowanie +1” | `szkoly-fechtunku/rozpoznanie-gruntu.md` |
 | `podpalonaBron` | reakcja na liście: wybór oliwy z receptur postaci; do końca tury okno ataku ma pozycję oliwy, a karta ataku pokazuje jej opis (i „Nałóż”, gdy receptura ma efekt nakładany) na trafionym | `podpalona-bron.md` |
 | `salamandra` | akcja na liście: wybór oliwy na 3 tury; działa przy atakach wręcz na każdym celu i na każdego, kto atakuje postać (wiadomość po obronie); Podpalenie nie zadaje wtedy obrażeń | `tatuaz-mazari-salamandra.md` |
 | `ropucha` | akcja na liście: wybór trucizny bez limitu tur; działa na każdego, kto trafi postać (wiadomość po obronie, z dopiskiem o ugryzieniu) | `tatuaz-mazari-ropucha.md` |
@@ -356,10 +359,10 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia`, `zaciecie` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia; `zaciecie`: broń palna zacina się przy wyniku o tyle sukcesów niższym | `wartosc`, `zawsze`, `atak`, `rodzajBroni`, `naPoziom` (przy `penetracja`, `nadwyzka`, `obrazenia`), `zaKazde`, `coIle` |
 | `zamiana` | umiejętność, np. `walkaWrecz`, albo `unik`, `parowanie`, `szermiercza`, `zaslona` | test tej umiejętności innym atrybutem; przy `unik` i `parowanie` inny atrybut zamiast atrybutu Uniku albo premii Parowania, albo sukcesy osobnego testu; przy `szermiercza` atrybut zamiast premii broni Szermierczej; przy `zaslona` atrybut zamiast premii Tarczy w Zasłonie (pozycja w oknie obrony po użyciu Zasłony, Charyzmatyczna Obrona) | `atrybut` albo (tylko `unik`, `parowanie`) `umiejetnosc`, `zawsze` |
 | `zamianaUmiejetnosci` | zwykła umiejętność, np. `walkaWrecz`, albo `atak` (atak bronią) | test albo atak inną umiejętnością (pole `umiejetnosc`) | `umiejetnosc` (wymagana), `rodzajBroni`, `nazwaBroni`, `zawsze` |
-| `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
-| `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `pelneCelowanie`, `szal`, `leczenie`, `brawura`, `zamach`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji; `zamach` przygotowuje Zamach (następny atak na kilka celów); `pelneCelowanie` kładzie 3 znaczniki Celowania naraz, `szal` nakłada Szał na postać, `leczenie` leczy 2 punkty Zdrowia, `brawura` dodaje 1 Kość Brawury; `inne` tylko pisze w czacie | `nazwa`, `opis`, `zasob` |
+| `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie; z `atak: okazyjny` przycisk otwiera okno Ataku Okazyjnego (tak zapisuj atuty, które dają Atak Okazyjny za Reakcję) | `opis`, `atak` |
+| `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `pelneCelowanie`, `szal`, `leczenie`, `brawura`, `zamach`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji (`atakOkazyjny` tylko wtedy, gdy zasady mówią, że ten atak jest darmowy); `zamach` przygotowuje Zamach (następny atak na kilka celów); `pelneCelowanie` kładzie 3 znaczniki Celowania naraz, `szal` nakłada Szał na postać, `leczenie` leczy 2 punkty Zdrowia, `brawura` dodaje 1 Kość Brawury; `inne` tylko pisze w czacie | `nazwa`, `opis`, `zasob` |
 | `komenda` | `atak`, `atakBezLimitu`, `atakOkazyjny`, `obrona`, `przeczucie`, `opis` | Komenda Zwierzęcego Towarzysza: przycisk na liście akcji właściciela (zakładka Bitwa), widoczny tylko u postaci z towarzyszem. `atak`: okno ataku towarzysza, jeden taki atak towarzysza na turę (drugi tylko ostrzega); `atakBezLimitu`: to samo bez liczenia; `atakOkazyjny`: Atak Okazyjny towarzysza; `obrona`: towarzysz ma Obronę wyższą o swoją Intuicję do początku następnej tury właściciela; `przeczucie`: w oknie obrony towarzysza pojawia się do zaznaczenia Intuicja właściciela; `opis`: tylko karta w czacie (ruch i inne). Właściciel płaci `koszt` | `nazwa`, `koszt`, `opis` |
-| `celowanie` | `oznaczenie`, `obrazenia`, `penetracja`, `obrona`, `precyzja` | `oznaczenie`: tyle kości przy ataku na Oznaczony cel; `obrazenia` i `penetracja`: tyle obrażeń albo przebicia Pancerza za każdy poziom Celowania zużyty w ataku; `obrona`: tyle kości Obrony za każdy poziom Celowania na atakującym; `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy postać ma założoną broń z Precyzją | `wartosc`, `zawsze` |
+| `celowanie` | `oznaczenie`, `obrazenia`, `penetracja`, `wyrwanie`, `obrona`, `precyzja` | `oznaczenie`: tyle kości przy ataku na Oznaczony cel; `obrazenia` i `penetracja`: tyle obrażeń albo przebicia Pancerza za każdy poziom Celowania zużyty w ataku; `wyrwanie`: osobne obrażenia Fizyczne (tyle za każdy zużyty poziom Celowania), które Pancerz zmniejsza osobno od trafienia (Wyrwanie); `obrona`: tyle kości Obrony za każdy poziom Celowania na atakującym; `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy postać ma założoną broń z Precyzją | `wartosc`, `zawsze` |
 | `ciemnosc` | `bezKary`, `mniejszaKara` | kara za Ciemność w oknie ataku i w teście Percepcji: `bezKary` (bez liczby) zdejmuje ją całkiem (Nocny Łowca), `mniejszaKara` zmniejsza ją o `wartosc`, najwyżej do zera (Srebrnooki) | `wartosc` (tylko `mniejszaKara`) |
 | `hartPrzeciwnika` | umiejętność testującego, np. `perswazja`, albo `test` (każdy test) | w teście spornym, w którym przeciwnik odpowiada Hartem, przeciwnik rzuca o tyle kości mniej (pozycja w oknie testu, gdy zaznaczysz przeciwnika) | `wartosc`, `zawsze` |
 | `trudnosc` | umiejętność, np. `medycyna`, albo `test` (każdy test z karty), `okrzyk` albo `magia` (okno zaklęcia) | Trudność testu niższa o tyle, najmniej 1 (pozycja w oknie testu); wartość ujemna podnosi Trudność (Nieokiełznana Emocja); przy `okrzyk` wzmocnienie okrzyku wymaga o tyle mniej sukcesów, najmniej 1 | `wartosc`, `zawsze` |
@@ -391,7 +394,8 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”) i `bron` z celem `penetracja`, `nadwyzka` albo `obrazenia`
   (Tatuaż Mazari: Czapla: przebicie równe Intelektowi). Przy `pula` może to być też umiejętność, np. `naPoziom: bronCiezka`
   (poziom umiejętności bez premii).
-- `atak` (przy `bron`, `stan` i `pula`, ale nie przy kościach do obrony: `pula: obrona|unik|parowanie`): efekt działa tylko przy takim ataku: `bezBroni`, `wrecz` (także bez broni),
+- `atak` (przy `bron`, `stan` i `pula`, ale nie przy kościach do obrony: `pula: obrona|unik|parowanie`): efekt działa tylko przy takim ataku: `bezBroni`, `bezBroniBialej` (pięści
+  albo broń z `naturalna: true`, nigdy broń biała; Szpony), `wrecz` (także bez broni),
   `dystans`, `okazyjny` (Atak Okazyjny) albo `celowanie` (atak, który zużywa Celowanie). Bez tego pola działa przy
   każdym ataku. Przy `pula` z `atak: celowanie` pole `prog` mówi, od ilu poziomów Celowania (Orle Oko: `prog: 3`).
 - `rodzajBroni` przy `pula`: kości tylko przy ataku bronią tego rodzaju, a w obronie, gdy postać ma założoną taką broń
@@ -410,8 +414,9 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   umiejętności i wpisuje jego sukcesy w oknie obrony (Wyślizg: `umiejetnosc: akrobatyka`). W jednym oknie rzutu można
   zaznaczyć tylko jedną zamianę naraz.
 - Pola innej umiejętności (tylko przy `zamianaUmiejetnosci`): `umiejetnosc` to ta, którą wolno testować zamiast
-  zwykłej, np. `akrobatyka`. Test idzie wtedy jej atrybutem (Akrobatyka: Zręczność); tylko umiejętność bojowa
-  zamiast bojowej (Broń Ciężka zamiast Lekkiej) zostawia atrybut broni. `rodzajBroni` (np. `palna`) i `nazwaBroni`
+  zwykłej, np. `akrobatyka`. Test idzie wtedy jej atrybutem (Akrobatyka: Zręczność), także przy umiejętności
+  bojowej zamiast bojowej (Szkoła Dębu: szabla Bronią Ciężką to Siła + Broń Ciężka). Gdy opis atutu podaje wprost inny
+  atrybut („Atrybut+Umiejętność”), wpisz go w polu `atrybut`. `rodzajBroni` (np. `palna`) i `nazwaBroni`
   (fragment nazwy, np. `Szabla`) zawężają efekt do ataku taką bronią; przy celu `atak` jedno z nich jest wymagane.
   W oknie rzutu pojawia się pozycja z różnicą kości i opisem „rzut: Zręczność + Akrobatyka”. System zaznacza ją sam,
   gdy daje więcej kości; przy `zawsze: false` gracz zaznacza ją sam, gdy warunek z opisu jest spełniony.
@@ -558,7 +563,8 @@ efekty:
 
 ```yaml
 efekty:
-  - darmowe: atakOkazyjny        # Bum: okno ataku, które nie zużywa Reakcji
+  - reakcja: Bum                 # Bum: przycisk otwiera okno Ataku Okazyjnego i zużywa Reakcję
+    atak: okazyjny
     opis: Po trafieniu, na innego przeciwnika w zasięgu.
 ```
 
@@ -606,9 +612,10 @@ poczatek:
   daje: ["Szabla"]         # nazwy z `przedmioty/`, `bron/` albo `pancerze/`
   zabiera: ["Nóż"]         # tylko rzeczy od stanu i plemienia; kupione i wybrane przez gracza zostają
   bezEkwipunku: true       # postać traci cały ekwipunek od stanu
+  bezUmiejetnosciStanu: true  # umiejętności od stanu nie są darmowe (Trening Magiczny zamiast Treningu Rycerskiego)
 ```
 
-Wpisz tylko te pola, których atut potrzebuje. Gotowe wzory: `atuty/bogaty.md`, `atuty/bekart.md`, `atuty/szabla-po-dziadku.md`.
+Wpisz tylko te pola, których atut potrzebuje. Gotowe wzory: `atuty/bogaty.md`, `atuty/bekart.md`, `atuty/szabla-po-dziadku.md`, `atuty/trening-magiczny.md`.
 Gdy kilka atutów ustawia kwotę, liczy się najniższa, a potem dodają się kwoty z „dodaj”.
 
 Jeśli atut robi coś, czego te rodzaje nie obejmują, zostaw go bez efektów i opisz działanie słowami. Gdy takich

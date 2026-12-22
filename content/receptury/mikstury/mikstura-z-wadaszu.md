@@ -1,6 +1,6 @@
 ---
 typ: "receptura"
-nazwa: "Mikstura z Wadaszu"
+nazwa: "Mikstura z Wadeszu"
 rodzaj: "mikstura"
 poziom: 3
 zatrucie: 3

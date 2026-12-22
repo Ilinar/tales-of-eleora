@@ -11,52 +11,7 @@ z listy. Część „Błędy i sprzeczności na stronie” zbiera to, co trzeba 
 
 Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochodzą z https://talesofeleora.com.
 
-- **Szpony (Dotknięty Mgłą)**: premia obejmuje też ataki Kłami, Szczypcami i Niedźwiedzią Łapą („Ataki Kłami to
-  Ataki Wręcz”, a Szczypce i Łapę używa się do Walki Wręcz). System daje ją tylko przy ataku pięściami. Czy premia
-  dotyczy też ataku bronią białą, jest pytaniem do autora (Atuty, Pięściarz i Szpony).
-- **Wydziedziczony**: „pozostają ci tylko wykształcenie i szabla”, czyli bez ekwipunku kmiecia (Bękart dostaje go
-  wprost). System daje ekwipunek kmiecia i szablę.
-- **Atak Okazyjny z atutu zużywa Reakcję** (Kontra, Bum, Włócznia Kietliczy, Dzikie Cięcia, Gotowy do Ataku, Prawo
-  Róży, Szkoła Sowy, Postawa Sowy, Błyskawiczny Atak, Kły z Dotkniętego Mgłą). Walka: cechy i zdolności pozwalają
-  „je wykonać za darmo lub szybciej (…), a także wyzwolić reakcje bez odpowiedniego aktywatora”, a gdy Atak Okazyjny
-  ma nie zużywać Reakcji, strona pisze „darmowy” (Morderczy Taniec, Przygotowanie Kawalerzysty). System go nie liczy
-  do Reakcji.
-- **Wyrwanie**: osobne obrażenia, osobno zmniejszane przez Pancerz (to osobna reakcja po trafieniu). System dodaje je
-  do obrażeń trafienia.
-- **Rozpoznanie Gruntu**: „nie zadajesz obrażeń (…) Przebicia w tym Ataku traktowane są jako obrażenia”, czyli trafienie
-  zadaje obrażenia równe Przebiciom, tak jak Pochodnia („nie zada podstawowych obrażeń (…) Przebicia traktuj jako
-  obrażenia”). System nie zadaje obrażeń.
-- **Umiejętność bojowa zamiast innej bojowej** (Szkoła Dębu, broń Uniwersalna, broń Krótka z Walką Wręcz): test idzie
-  atrybutem nowej umiejętności, np. szabla w Szkole Dębu Siłą + Broń Ciężka, bo umiejętność ma swój atrybut, a wyjątek
-  strona zawsze zapisuje jako „Atrybut+Umiejętność”. System zostawia atrybut broni.
-- **Przytłaczająca Siła**: „Każdy twój atak, nawet niecelny, obija przeciwnika”, czyli przy każdym ataku. System zadaje
-  te obrażenia tylko przy chybieniu.
-- **Lwia Brawura**: „Zaczynasz grę z jednym darmowym Brawurowym Popisem”. System liczy za niego 10 PD.
-- **Trening Magiczny**: „tracisz zdolność Trening Rycerski”, czyli całą (Sterowanie, Etykieta, umiejętność bojowa
-  i Specjalizacja). System zabiera tylko umiejętność bojową i Specjalizację.
-- **Tarcze przy Parowaniu**: Parowanie: „Dodaj 1 lub bonus wynikający z Tarczy”, a tabela tarcz ma jedną kolumnę
-  premii (Kałkan 2, Tarcza 3, Pawęż 4). System daje Kałkanowi, Tarczy i Pawęży przy Parowaniu 0.
-- **Szkolenie Strażnika**: tarcza jest zawieszona na przedramieniu (Kałkan, Szkolenie Gwardzisty), nie na plecach.
-  Do poprawy tylko opis.
-- **Taniec Wiły**: Zaskoczenie nie ma własnego czasu trwania, więc działa ogólna zasada: „Wszystkie przypadłości
-  trwają do końca następnej tury gracza, który je wywołał.” System trzyma stan, dopóki ktoś go nie zdejmie.
-- **Rozpraszający Krzyk**: Rozproszona postać „jest wtedy traktowana jak Zaskoczona przy następnym ataku”, czyli
-  znacznik znika po tym ataku. System trzyma go do zdjęcia.
-- **Zamaszysty Atak Lwa**: ten sam opis co u Bazyliszka i Ognistej Salamandry (atak na 3 sąsiadujące pola, Obrażenia
-  Ogłuszające). System u Lwa tylko pisze w czacie.
-- **Królowa Kikimor, „Akcje: 2 Tury”**: tabela Intuicji w Statystykach Bestii daje przy Intuicji 6 „2 tury i 2
-  reakcje”, a „Druga tura zaczyna się z o 10 mniejszą inicjatywą niż 1.” System daje jedną turę, a drugą dodaje MG.
-- **Zaskoczenie na początku walki**: „Jeśli postać nie wykonała jeszcze w tej walce żadnej Tury, jest traktowana, jakby
-  była Zaskoczona”, w każdej walce. System stosuje to domyślnie tylko w walce z Turą Zaskoczenia.
-- **Tabela ran, nogi 3–5**: Podcięta Stopa, Okulawienie i Utrata Nogi z cechy Kalectwo (tak jak w rękach, tułowiu
-  i głowie). System pisze tylko, że skutek jest opisany w podręczniku.
-- **Hart**: „Twój poziom Hartu jest równy sumie twojej Woli i Intelektu” (Statystyki), a Splendor dochodzi tylko
-  „W testach Hartu przeciw Wpływowi” (Spotkania). System dolicza Splendor do Hartu zawsze (wzór z karty Roll20),
-  także np. przy Wyzwoleniu z Przerażenia.
 - **Pieśniarz**: system nie dolicza Bardowi premii do Koncentracji. Magia jest wstrzymana, więc to czeka na nią.
-- **Receptury**: Maść z Zakrzypu leczy 3 dodatkowe punkty Zdrowia, a „Podczas tego odpoczynku nie leczysz Zatruć”
-  (u nas 2, bez tego zdania). Pisownia nazw jak na stronie: Maść ze Śluzu Damokosza, Mikstura z Wadeszu, Pot Jaryły,
-  Szrapnel, Pył z Szałwii Wieszczej.
 
 ## Atuty i zdolności
 
@@ -80,7 +35,7 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
    (3)? Przyjęte: nie, dochodzi ponad limit.
 7. **Wyrwanie** (1 Obrażenie Fizyczne za każdy znacznik Celowania): czy liczą się znaczniki sprzed ataku Szponem, który
    je zużywa, czy te, które zostały po nim (np. 1 z Oznaczeniem)? Przyjęte: znaczniki zużyte w ataku. (Że to osobne
-   obrażenia, osobno zmniejszane przez Pancerz, rozstrzyga strona: część „Do poprawki w systemie”.)
+   obrażenia, osobno zmniejszane przez Pancerz, rozstrzyga strona.)
 8. **Delikatny, Fajtłapa i podobne** („Rozwijanie Krzepy kosztuje o 5 punktów więcej za poziom”): czy to 5 PD więcej
    za każdy kupiony poziom (Krzepa 3: 20 + 5 i 30 + 5), czy mnożnik 15 zamiast 10 (Krzepa 3: 15 × 2 + 15 × 3)?
    Przyjęte: 5 PD więcej za każdy poziom. (Że dopłata dotyczy też poziomów kupionych przy tworzeniu postaci, rozstrzyga
@@ -162,19 +117,23 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     Wzmocnienie nigdy nie podnosi Trudności.)
 46. **Spokojne Skupienie**: wymaganie na stronie brzmi „Zdolność: Czysty”. Przyjęte: Czysty Umysł. Opis jest taki sam jak
     w Wolności od Emocji poza słowem „Skupienia” zamiast „Wyzwolenia”. Czy tak ma być?
-47. **Charyzmatyczna Obrona**: czy bez tarczy do Zasłony dochodzi cała Charyzma? Przyjęte: tak, Charyzma zastępuje
-    premię Tarczy, a podstawowa premia Zasłony zostaje.
-    Strona wskazuje raczej na Charyzmę zamiast podstawowej 1 (tak działa Tatuaż Raka i Zasłona Sztandarem).
+47. **Charyzmatyczna Obrona**: czy bez tarczy do Zasłony dochodzi cała Charyzma? Przyjęte: nie, Charyzma zastępuje to,
+    co Zasłona dodaje z zasady „1 lub bonus z Tarczy”: z tarczą premię tarczy, bez tarczy podstawowe 1. Zasłona daje więc
+    Charyzmę z tarczą i bez niej.
 48. **Magiczne Sztuczki, Znawca Zwierząt**: Występy albo Zwierzęta zamiast Arkanów. Czy atrybut magii zostaje bez zmian?
     Przyjęte: tak, zmienia się tylko umiejętność.
-49. **Pięściarz i Szpony (Dotknięty Mgłą)** („Twoje Ataki Wręcz zadają dodatkowy punkt obrażeń”): czy premia dotyczy
-    każdego ataku w zwarciu, także bronią białą, czy tylko walki bez broni? Walka definiuje ataki Wręcz jako ataki
-    „przy użyciu broni białej lub pięści”, ale Szpony ze Słów Projekcji, Tatuaż Skorpion i zdanie o flankowaniu bez
-    broni używają tego zwrotu w znaczeniu walki bez broni. Przyjęte: tylko bez broni.
+49. **Pięściarz** („Twoje Ataki Wręcz zadają dodatkowy punkt obrażeń – możesz flankować bez broni”): czy premia
+    dotyczy każdego ataku w zwarciu, także bronią białą, czy tylko walki bez broni? Walka definiuje ataki Wręcz jako
+    ataki „przy użyciu broni białej lub pięści”, ale Szpony ze Słów Projekcji, Tatuaż Skorpion i zdanie o flankowaniu
+    bez broni używają tego zwrotu w znaczeniu walki bez broni. Przyjęte: tylko bez broni. (Szpony z Dotkniętego Mgłą
+    mają to samo zdanie i działają przy każdym ataku bez broni, także Kłami, Szczypcami i Łapą, nigdy bronią.)
 50. **Łabędzi Taniec i Zastawa** (wersje Zasłony i Parowania): czy premia za szable i Siła zastępują zwykłe 1 albo
     premię Tarczy, czy do nich dochodzą? Walka mówi, że wersje alternatywne „najczęściej” dają efekt obok
     podstawowego, ale podobne wersje działają różnie (Przeczucie i Drzewna Tarcza zastępują, Chwytanie musi dopisać,
     że działa jak zwykłe Parowanie). Przyjęte: zastępują.
+51. **Wydziedziczony** („zostajesz wygnany z rodzinnego domu bez majątku. Jako pamiątka twego szlachectwa pozostają ci
+    tylko wykształcenie i szabla”): czy postać zaczyna z ekwipunkiem kmiecia, jak Bękart („rozpoczynasz grę
+    z początkowym majątkiem i ekwipunkiem kmiecia”), czy tylko z szablą? Przyjęte: ekwipunek kmiecia i szabla.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).
@@ -204,8 +163,10 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
    tury gracza, który je wywołał”, a Unieruchomienie, Przerażenie i Szał mają własne zasady końca (Wyzwolenie,
    oddalenie się o 10 m). Czy ogólny limit dotyczy też ich, np. Unieruchomienia z Pętli? Przyjęte: stan trwa, dopóki
    ktoś go nie zdejmie (Wyzwolenie albo decyzja MG).
-10. **Puklerz**: w tabeli tarcz ma premię 1, a w opisie „premię +3 do Parowania”. Czy przy Parowaniu daje 3, czy
-    1 + 3? Przyjęte: Zasłona 1, Parowanie 3.
+10. **Hart przy Wyzwoleniu z Przerażenia**: Statystyki: „Twój poziom Hartu jest równy sumie twojej Woli i Intelektu”,
+    Spotkania: „W testach Hartu przeciw Wpływowi dodaj Splendor do puli kostek”. System dolicza Splendor do Hartu
+    zawsze (tak ustalił użytkownik). Czy Splendor liczy się też przy Wyzwoleniu z Przerażenia („po wykonaniu reakcji
+    Wyzwolenia za pomocą Hartu o trudności 3”)? Przyjęte: tak.
 
 ## Archetypy, typy i plemiona na stronie
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość
@@ -235,7 +196,14 @@ z tym nie zgadzają: to błędy w blokach, do zgłoszenia autorowi.
 - **Dorosła Kikimora:** błąd w bloku na stronie. Obrażenia 2, a Obrażenia bestii są równe Sile (3); system liczy 3. Do
   zgłoszenia autorowi.
 - **Królowa Kikimor:** błąd w bloku na stronie. Poziom Umiejętności 6, a bestia testuje umiejętności Intelektem (2);
-  system liczy 2. Do zgłoszenia autorowi. „Akcje: 2 Tury” rozstrzyga strona: część „Do poprawki w systemie”.
+  system liczy 2. Do zgłoszenia autorowi.
+- **Dwie tury bestii** (tabela Intuicji w Statystykach Bestii, przy Intuicji 6: „2 tury i 2 reakcje”, a „Druga tura
+  zaczyna się z o 10 mniejszą inicjatywą niż 1.”): czy 2 reakcje to na całą rundę, czy w każdej z dwóch tur?
+  Przyjęte: w każdej turze, bo na początku tury postać odzyskuje Reakcje, czyli razem do 4 w rundzie. Przypadłości
+  (np. Krwawienie) i efekty liczone turami działają w każdej z dwóch tur, więc mijają dwa razy szybciej.
+- **Taniec Wiły** („pozostaje Zaskoczony”): jak długo trwa Zaskoczenie? Zaskoczenie nie ma własnego czasu, a taniec
+  nie jest okrzykiem, więc według ogólnej zasady Przypadłości trwałoby do końca następnej tury Wiły. Przyjęte:
+  taniec działa jak okrzyk, Zaskoczenie znika na początku następnej tury Wiły.
 - **Cechy, które zwiększają Obronę albo Pancerz** (Twarde, Grube i Potężne Łuski, Gruba Łuska, Gruba Skóra,
   Chitynowy Pancerz, Chityna, Stalowe Pióra): czy blok bestii zawiera już premię z cechy? W blokach Obrona jest
   zawsze bez premii (np. Bazyliszek 9 = Zręczność 7 + Intuicja 2), a Pancerz raz z premią (Utopiec 3, Damokosz 2),

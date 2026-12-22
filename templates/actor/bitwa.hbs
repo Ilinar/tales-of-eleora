@@ -245,7 +245,7 @@
         <input class="mod" type="number" name="system.zaslona.mod" value="{{s.zaslona.mod}}" data-tooltip="EL.Arkusz.mod">
         <button type="button" data-action="akcja" data-akcja="zaslona" data-tooltip="EL.Zaslona.opis">{{localize "EL.Akcje.uzyj"}}</button></div>
       <details data-id="zaslona"><summary>{{localize "EL.Szczegoly"}}</summary>
-        <div class="stat"><label>{{localize "EL.Podstawa"}}</label><input type="number" name="system.zaslona.podstawa" value="{{s.zaslona.podstawa}}"></div>
+        <div class="stat" data-tooltip="EL.Arkusz.podstawaTarczy"><label>{{localize "EL.Podstawa"}}</label><input type="number" name="system.zaslona.podstawa" value="{{s.zaslona.podstawa}}"></div>
         {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.zaslona.bonusy" lista=s.zaslona.bonusy}}
         {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.zaslona.atrybuty" lista=s.zaslona.atrybuty opcje=opcjeAtrybutow}}
       </details>
@@ -253,7 +253,7 @@
         <input class="mod" type="number" name="system.parowanie.mod" value="{{s.parowanie.mod}}" data-tooltip="EL.Arkusz.mod">
         <button type="button" data-action="akcja" data-akcja="rzutObrony" data-reakcja="parowanie" data-tooltip="EL.Obrona.rzut"><i class="fa-solid fa-dice-d6"></i></button></div>
       <details data-id="parowanie"><summary>{{localize "EL.Szczegoly"}}</summary>
-        <div class="stat"><label>{{localize "EL.Podstawa"}}</label><input type="number" name="system.parowanie.podstawa" value="{{s.parowanie.podstawa}}"></div>
+        <div class="stat" data-tooltip="EL.Arkusz.podstawaTarczy"><label>{{localize "EL.Podstawa"}}</label><input type="number" name="system.parowanie.podstawa" value="{{s.parowanie.podstawa}}"></div>
         {{> "systems/tales-of-eleora/templates/actor/czesci/bonusy.hbs" sciezka="system.parowanie.bonusy" lista=s.parowanie.bonusy}}
         {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.parowanie.atrybuty" lista=s.parowanie.atrybuty opcje=opcjeAtrybutow}}
       </details>

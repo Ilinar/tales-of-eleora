@@ -350,7 +350,7 @@ test("stan po trafieniu wraca z Foundry bez zmian; złe pola dają błąd po pol
   assert.throws(() => plik({ stan: "krwawienie", prog: -1 }), /„prog” musi być liczbą całkowitą od 0/);
   assert.throws(() => plik({ stan: "krwawienie", rodzajBroni: "miecz" }), /rodzajBroni/);
   assert.throws(() => plik({ pula: "atak", prog: 3 }), /„prog” działa tylko przy „stan”/);
-  assert.throws(() => plik({ statystyka: "pancerz", atak: "wrecz" }), /„atak” działa tylko przy „bron”, „stan” i „pula”/);
+  assert.throws(() => plik({ statystyka: "pancerz", atak: "wrecz" }), /„atak” działa tylko przy „bron”, „stan”, „pula” i „reakcja”/);
   assert.throws(() => plik({ pula: "atak", typ: "fizyczne" }), /„typ” działa tylko przy „obrazenia” i „stan”/);
 });
 

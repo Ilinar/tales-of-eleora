@@ -13,8 +13,8 @@ atrybuty:
   wola: 1
   intelekt: 2
   intuicja: 6
-# W bloku „Akcje: 2 Tury”. Przyjęte: 2 Akcje na turę, jedna tura w rundzie (opis niżej, pytanie w
-# docs/PYTANIA-DO-AUTORA.md, „Księga Bestii”, Królowa Kikimor).
+# W bloku „Akcje: 2 Tury”: Intuicja 6 daje według tabeli Intuicji w Statystykach Bestii dwie tury w rundzie,
+# każda z 2 Akcjami. Drugą turę system dodaje sam w walce (walka/druga-tura.mjs).
 akcje: 2
 reakcje: 2
 pancerz: 0
@@ -111,6 +111,6 @@ cechy:
       stany:
         - stan: paraliz
 ---
-W Foundry: blok w podręczniku podaje „Akcje: 2 Tury”. Karta przyjmuje 2 Akcje na turę i jedną turę w rundzie. Jeśli Królowa ma mieć dwie tury w rundzie, MG daje jej drugą turę sam.
+W Foundry: blok w podręczniku podaje „Akcje: 2 Tury”. Bestia z Intuicją 6 ma według Statystyk Bestii dwie tury w rundzie, a druga zaczyna się z Inicjatywą o 10 mniejszą niż pierwsza. Gdy dodasz Królową do walki, w kolejności pojawia się też jej druga tura. Inicjatywę rzucasz raz, a druga tura dostaje wynik o 10 mniejszy. Na początku każdej tury Królowa odzyskuje 2 Akcje i 2 Reakcje.
 
 Źródło: Księga Bestii, sekcja Robactwo.

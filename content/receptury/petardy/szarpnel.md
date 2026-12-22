@@ -1,6 +1,6 @@
 ---
 typ: "receptura"
-nazwa: "Szarpnel"
+nazwa: "Szrapnel"
 rodzaj: "petarda"
 poziom: 4
 zatrucie: 0

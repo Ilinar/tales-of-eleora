@@ -91,13 +91,17 @@ export function grupaCechy(rodzaj) {
 
 /**
  * Darmowe poziomy umiejętności z plemienia, stanu i atutów (tych, które są już naliczone na karcie).
- * Gdy kilka źródeł daje tę samą umiejętność, liczy się wyższy poziom.
+ * Gdy kilka źródeł daje tę samą umiejętność, liczy się wyższy poziom. Naliczony atut z `bezUmiejetnosciStanu`
+ * (Trening Magiczny) zabiera umiejętności stanu.
  * @param {Iterable<{type: string, system: object, flags?: object}>} przedmioty
  * @returns {Record<string, number>} umiejętność → poziom
  */
 export function poziomyStartowe(przedmioty) {
   const wynik = {};
-  for (const i of przedmioty) {
+  const lista = [...przedmioty];
+  const bezStanu = lista.some(i => i.type === "cecha" && naliczonyPoczatek(i)?.bezUmiejetnosciStanu);
+  for (const i of lista) {
+    if (bezStanu && i.type === "stan") continue;
     const zrodlo = i.type === "cecha" ? naliczonyPoczatek(i) : ["plemie", "stan"].includes(i.type) ? i.system : null;
     for (const u of zrodlo?.umiejetnosci ?? []) wynik[u.umiejetnosc] = Math.max(wynik[u.umiejetnosc] ?? 0, u.poziom);
   }

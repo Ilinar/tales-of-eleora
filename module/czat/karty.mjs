@@ -57,8 +57,10 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     const pudlo = policzObrazenia({ typ: "obuchowe", bazowe: e.pudlo, odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona });
     return { ...r, obrazenia: [pudlo], stany: [], pudlo: true };
   }
-  // Rozpoznanie Gruntu: trafienie bez obrażeń i stanów, za to Celowanie +1 na trafionym (przycisk atakującego).
-  if (e.bezObrazen) return { ...r, obrazenia: [], stany: [], celowanie: true };
+  // Rozpoznanie Gruntu: obrażenia broni 0 (zadają je tylko Przebicia i premie), a trafienie daje atakującemu Celowanie +1
+  // na trafionym (przycisk na karcie). `bezObrazen`: zapis z kart ataku sprzed tej zmiany, liczony tak samo.
+  const zerujBron = !!(e.zerujBron || e.bezObrazen);
+  const celowanie = !!(e.celowaniePoTrafieniu || e.bezObrazen);
   // Przebicie Pancerza: z broni (rodzaje + pole „penetracjaMod”) i z okna ataku (Precyzja, efekty atutów).
   const wspolne = {
     // Pierwsze otrzymane trafienie w walce: Pancerz z atutu (Rzemiosło: Garbarz, Płatnerz), zapisany przy obronie.
@@ -72,17 +74,20 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     ...wspolne,
     typ: typAtaku(karta),
     // Dwa Sztychy, Tysiąc Cięć: obrażenia broni 0 bez względu na premie do obrażeń broni (Oburącz).
-    bazowe: e.zerujBron ? 0 : b.obrazenia + (e.premiaBroni ?? 0),
+    bazowe: zerujBron ? 0 : b.obrazenia + (e.premiaBroni ?? 0),
     przebicie: r.przebicie,
     // Premia dla jednego celu karty (Zamach z Rosnącą Siłą: drugi cel).
     premia: (e.premiaObrazen ?? 0) + pierwszy + (e.premiaCelow?.[nrCelu] ?? 0) + (o.zaskoczony ? 1 : 0)
   });
   const obrazenia = [glowne];
-  if (!e.zerujBron && b.drugiTyp && b.drugieObrazenia > 0) obrazenia.push(policzObrazenia({ ...wspolne, nadwyzka: 0, typ: b.drugiTyp, bazowe: b.drugieObrazenia }));
+  if (!zerujBron && b.drugiTyp && b.drugieObrazenia > 0) obrazenia.push(policzObrazenia({ ...wspolne, nadwyzka: 0, typ: b.drugiTyp, bazowe: b.drugieObrazenia }));
+  // Wyrwanie: osobne obrażenia Fizyczne (1 za każdy zużyty poziom Celowania); Pancerz zmniejsza je osobno, bez
+  // Przebić, premii i penetracji broni.
+  if (e.wyrwanie > 0) obrazenia.push({ ...policzObrazenia({ typ: "fizyczne", bazowe: e.wyrwanie, pancerz: wspolne.pancerz, ochrona: o.ochrona }), zrodlo: "wyrwanie" });
   const stany = polaczStany(
     stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu, { wszystkie: b.poziomStanu ?? 0, ...(e.poziomyStanow ?? {}) }),
     stanyZAtutow(e.stanyAtutow, { zadane: glowne.wynik, typ: glowne.typDocelowy, przebicie: r.przebicie }));
-  return { ...r, obrazenia, stany };
+  return { ...r, obrazenia, stany, ...(celowanie ? { celowanie: true } : {}) };
 }
 
 /** Typ głównych obrażeń ataku: płaz → Obuchowe, atut (np. Tatuaż Skorpiona) → jego typ, inaczej typ broni. */
@@ -145,6 +150,8 @@ function kontekst(karta) {
           obrazeniaOpis: wynik?.obrazenia?.map(o => ({
             ...o,
             nazwa: game.i18n.localize(`EL.Obrazenia.${o.typDocelowy}`),
+            // Osobna pozycja z atutu (Wyrwanie): podpis przed liczbą.
+            zrodloNazwa: o.zrodlo ? game.i18n.localize(`EL.Karta.zrodloObrazen.${o.zrodlo}`) : "",
             bazoweOpis: o.surowe - (o.zNadwyzki ?? 0) - (o.dodatekAtutu ?? 0),
             redukcjaNazwa: o.typ === "fizyczne" ? "EL.Pancerz.nazwa" : "EL.Odpornosc"
           })),
@@ -316,8 +323,8 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null }) {
   const aktor = await fromUuid(c0.aktor);
   if (!aktor) return;
   const wynik0 = wynikCelu(przed, c0);
-  // Obrażenia przy pudle (Przytłaczająca Siła) też zadaje się z karty; trafienie bez obrażeń nie ma czego zadać.
-  if ((!wynik0?.trafienie && !wynik0?.pudlo) || wynik0.celowanie) return;
+  // Obrażenia przy pudle (Przytłaczająca Siła) też zadaje się z karty.
+  if (!wynik0?.trafienie && !wynik0?.pudlo) return;
   // Najpierw oznaczenie karty, potem obrażenia: dwuklik nie zadaje ich dwa razy ani nie liczy podwójnie pamięci walki.
   const zajety = await zajmij(message, cel, klucz);
   if (!zajety) return;

@@ -1,6 +1,6 @@
 ---
 typ: "receptura"
-nazwa: "Maść z Śluzu Damokosza"
+nazwa: "Maść ze Śluzu Damokosza"
 rodzaj: "masc"
 poziom: 4
 zatrucie: 3

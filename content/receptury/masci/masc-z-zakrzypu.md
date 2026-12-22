@@ -6,4 +6,4 @@ poziom: 2
 zatrucie: 2
 cena: "40 g"
 ---
-Podczas Odpoczynku leczy 2 dodatkowe punkty zdrowia.
+Podczas Odpoczynku leczy 3 dodatkowe punkty Zdrowia. Podczas tego odpoczynku nie leczysz Zatruć.

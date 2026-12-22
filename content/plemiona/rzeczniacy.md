@@ -14,6 +14,10 @@ wyborEkwipunku:
   - nazwa: Trofeum Przewodnika
     gdy: "Trofeum Przewodnika (Luborianin)"
     opcje: ["Trofeum z Rysia", "Trofeum z Wilka", "Trofeum z Niedźwiedzia", "Trofeum z Jelenia", "Trofeum z Dzika", "Trofeum z Żubra"]
+  # Lwia Brawura (leorskie pochodzenie): pierwszy Brawurowy Popis jest darmowy (0 PD).
+  - nazwa: Darmowy Brawurowy Popis
+    gdy: "Lwia Brawura (Leorianin)"
+    opcje: ["Brawurowy Popis: A masz!", "Brawurowy Popis: Mam Was!", "Brawurowy Popis: Miałem to przygotowane!", "Brawurowy Popis: Nie rozproszysz mnie!", "Brawurowy Popis: Niedoczekanie twoje!", "Brawurowy Popis: Nigdy mnie nie trafisz!", "Brawurowy Popis: Widzę twój słaby punkt!", "Brawurowy Popis: Zaraz cię dorwę!"]
 ---
 Rzeczniacy są najmłodszym z ludów Panleorii, powstałym z mieszaniny innych plemion. Nie mają własnej ziemi ani dialektu, za to – jako że ich przodkowie pochodzili z różnych plemion – potrafią dogadać się z każdym i mają wrodzoną łatwość do języków.
 
@@ -57,6 +61,8 @@ Wiesz, kiedy wejść do Walki i kiedy z niej wyjść. Pierwsza akcja Ruchu w ka�
 ### Lwia Brawura (Leorianin)
 
 Leorska pogoń za sławą pcha ich do brawurowych akcji. Rzeczniacy leorskiego pochodzenia rozpoczynają każdy tydzień z trzema Kośćmi Brawury, które działają tak jak Kości Heroizmu, z tym że niewykorzystane przepadają. Kości Brawury odnawiają się po każdej akcji Odpoczynku. Rzeczniak leorskiego pochodzenia otrzymuje dodatkową Kość Brawury zawsze, gdy broni swojego dobrego imienia. Zaczynasz grę z jednym darmowym Brawurowym Popisem – jego opis znajdziesz w Cechach.
+
+*W Foundry: po wybraniu tego pochodzenia system zapyta, który Brawurowy Popis postać dostaje za darmo. Trafia on na kartę z kosztem 0 PD. Kolejne Popisy przeciągnij z kompendium atutów (10 PD każdy).*
 
 ### Trofeum Przewodnika (Luborianin)
 

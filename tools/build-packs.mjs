@@ -180,13 +180,20 @@ function sprawdzTypy(lista, bledy) {
   }
 }
 
-/** Ekwipunek plemienia, stanu i atutu trafia na postać po nazwie, więc każda nazwa musi być w treści. */
+/**
+ * Ekwipunek plemienia, stanu i atutu trafia na postać po nazwie, więc każda nazwa musi być w treści. Opcja wyboru
+ * w plemieniu może być też atutem (darmowy Brawurowy Popis).
+ */
 function sprawdzEkwipunek(dokumenty, bledy) {
   const nazwy = new Set(["przedmioty", "bron", "pancerze"].flatMap(p => (dokumenty[p] ?? []).map(d => d.name)));
+  const atuty = new Set((dokumenty.atuty ?? []).map(d => d.name));
   for (const d of [...(dokumenty.plemiona ?? []), ...(dokumenty.atuty ?? [])]) {
     const { ekwipunek = [], wyborEkwipunku = [], poczatek = {} } = d.system;
-    for (const n of [...ekwipunek, ...(poczatek.daje ?? []), ...(poczatek.zabiera ?? []), ...wyborEkwipunku.flatMap(w => w.opcje)]) {
+    for (const n of [...ekwipunek, ...(poczatek.daje ?? []), ...(poczatek.zabiera ?? [])]) {
       if (!nazwy.has(n)) bledy.push(`„${d.name}”: nie ma przedmiotu, broni ani pancerza o nazwie „${n}”`);
+    }
+    for (const n of wyborEkwipunku.flatMap(w => w.opcje)) {
+      if (!nazwy.has(n) && !atuty.has(n)) bledy.push(`„${d.name}”: nie ma przedmiotu, broni, pancerza ani atutu o nazwie „${n}”`);
     }
   }
 }

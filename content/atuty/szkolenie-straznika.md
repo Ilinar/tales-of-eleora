@@ -14,4 +14,4 @@ Szkolenie w stylu walki Lwiej Straży, która w klasycznej wersji posługuje si�
 
 Gdy używasz zawieszonej tarczy z Bronią Drzewcową, otrzymujesz premię 2 kości do ataku.
 
-*W Foundry: okno ataku bronią drzewcową ma pozycję „Szkolenie Strażnika” (+2 kości). Zaznacz ją, gdy masz zawieszoną tarczę.*
+*W Foundry: okno ataku bronią drzewcową ma pozycję „Szkolenie Strażnika” (+2 kości). Zaznacz ją, gdy masz tarczę zawieszoną na przedramieniu (Kałkan, a po Szkoleniu Gwardzisty każda tarcza).*

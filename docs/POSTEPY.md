@@ -1,6 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 20 grudnia 2026 · wersja 0.10.1: okrzyk trwa do początku następnej tury krzyczącego, wybór, czyja tura liczy czas efektu;
+Ostatnia aktualizacja: 22 grudnia 2026 · po wersji 0.10.1 (jeszcze niewydane): poprawki zasad według podręcznika
+(część „Poprawki zasad według podręcznika” niżej) · wersja 0.10.1: okrzyk trwa do początku następnej tury krzyczącego, wybór, czyja tura liczy czas efektu;
 w 0.10.0 efekt nakładany na cel rośnie z wynikiem, Kość Heroizmu w menu rzutu;
 w 0.9.0 lista z kompendium po kliknięciu „+”, atuty zmieniające początek gry;
 w 0.8.0 cechy i przedmioty plemienia, krok „Ekwipunek” w kreatorze,
@@ -311,7 +312,7 @@ mówi zdanie „W Foundry: …” na końcu jego opisu; „system tego nie liczy
 **Przygotowanie komputera do testów:** `git pull`, `npm run build-packs`, `npm run deploy`, w świecie włączony moduł
 z treścią zasad. Folder „Zdolności użytkowe” nazywa się teraz „Zdolności ogólne” (także sekcja na karcie postaci):
 sprawdź, czy stare atuty w świecie nadal są w tej sekcji. Charyzmatyczna Obrona: po Zasłonie czat dopisuje, że obrona
-może policzyć Charyzmę, a w oknie obrony pozycja jest zaznaczona tylko wtedy, gdy Charyzma daje więcej niż Tarcza.
+może policzyć Charyzmę, a w oknie obrony pozycja jest zaznaczona tylko wtedy, gdy Charyzma daje więcej niż premia tarczy (bez tarczy: niż podstawowe 1).
 
 **Przed testami:** kto ma postać z plemieniem Leorianie albo z atutem Miecznik sprzed tych zmian, niech usunie je
 z karty i przeciągnie jeszcze raz z kompendium. Stara kopia Leorian nie ma limitu Kości Brawury, a stary Miecznik
@@ -529,6 +530,10 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - Test sporny: remis wygrywa inicjator, ale 0 : 0 nie (tak jak przy ataku).
 - Wspieranie: w zasadach najpierw rzuca pomocnik, u nas po teście głównym. Wynik liczy się tak samo.
 - Magiczne Gesty klika się przed Inkantacją. Niewykorzystane przepadają z nową turą.
+- Splendor dodaje się do Hartu w każdym teście, nie tylko przeciw Wpływowi.
+- Przytłaczająca Siła zadaje obrażenia Obuchowe tylko przy chybieniu; trafienie zadaje zwykłe obrażenia.
+- Taniec Wiły działa jak okrzyk: Zaskoczenie znika na początku następnej tury Wiły.
+- Bestia z dwiema turami w rundzie odzyskuje Akcje i Reakcje na początku każdej z nich.
 
 ### Celowanie na przeciwnikach (sprawdzone automatem)
 Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
@@ -797,8 +802,8 @@ zamknąć i wrócić do niego później.
 
 ### Atuty z nowymi mechanizmami (tego automat jeszcze nie sprawdzał)
 
-- [ ] Zakładka Bitwa: Kontra ma Atak Okazyjny w grupie „Darmowe”; klik nie zmniejsza Akcji ani Reakcji. Okno tego
-      ataku ma pozycję „Przebicie w teście Parowania” z polem na liczbę, a liczba zmienia kości.
+- [ ] Zakładka Bitwa: Kontra ma przycisk w kolumnie „Reakcje”; klik zużywa Reakcję. Okno tego ataku ma pozycję
+      „Kontra” z polem na liczbę Przebić z Parowania, a liczba zmienia kości.
 - [ ] Niewrażliwy Szał na karcie postaci: zaznaczenie „w Szale” podnosi Pancerz i Odporność, odznaczenie je zabiera.
 - [ ] Szczęściarz: zakładka Bitwa pokazuje kość na sesję i „Nową sesję”; wydanie Kości Heroizmu zabiera najpierw ją.
       Po usunięciu Szczęściarza kość na sesję znika i się jej nie wydaje.
@@ -810,8 +815,9 @@ zamknąć i wrócić do niego później.
       przeciwnikowi w jednej turze nakłada mu Krwawienie. Tysiąc Cięć: okno ataku ma Intuicję i obrażenia broni 0,
       a każdy następny Tysiąc Cięć w ten sam cel ma +1 obrażeń.
 - [ ] Inny wynik ataku: z Przytłaczającą Siłą chybiony atak ma na karcie obrażenia Obuchowe i „Zadaj obrażenia”.
-      Dwa Sztychy liczą obrażenia z samych Przebić. Rozpoznanie Gruntu po trafieniu daje atakującemu przycisk
-      „Celowanie +1”. Postawa Róży: „Nałóż na siebie” podnosi Pancerz do Krzepy do początku następnej tury.
+      Dwa Sztychy liczą obrażenia z samych Przebić. Rozpoznanie Gruntu po trafieniu zadaje obrażenia z Przebić i stałych premii
+      (bez obrażeń broni) i daje atakującemu przycisk „Celowanie +1”. Postawa Róży: „Nałóż na siebie” podnosi Pancerz
+      do Krzepy do początku następnej tury.
 - [ ] Preparaty w walce (postać zna oliwę albo truciznę jako recepturę): Podpalona Broń jest na liście reakcji, a tatuaże
       Salamandra i Ropucha na liście akcji. Po użyciu i wyborze receptury na karcie postaci jest efekt z nazwą preparatu.
       Okno ataku ma pozycję preparatu, a karta ataku pokazuje jego opis na trafionym (z Salamandrą na każdym celu).
@@ -826,11 +832,42 @@ zamknąć i wrócić do niego później.
 - [ ] Okno zaklęcia: Siła Mgły, Specjalizacja Magiczna, To mój czar… i Prawdziwa Siła dają pozycje do zaznaczenia,
       które zmieniają pulę (To mój czar… o Charyzmę, Prawdziwa Siła o Siłę). Uświęcony i Nerwy na wodzy mają pozycję
       „Trudność −1”, a Nieokiełznana Emocja „Trudność +1”; po zaznaczeniu Trudność rzutu się zmienia.
-- [ ] Charyzmatyczna Obrona: po użyciu Zasłony okno obrony ma zaznaczoną pozycję z różnicą Charyzmy i premii Tarczy.
+- [ ] Charyzmatyczna Obrona: po użyciu Zasłony okno obrony ma zaznaczoną pozycję z różnicą Charyzmy i premii tarczy (bez tarczy: podstawowego 1).
       Bez użytej Zasłony tej pozycji nie ma.
 - [ ] Czysty Umysł: pozycja „+1” w oknach obrony, ataku i zaklęcia. Reakcje Kontrczarowanie, Uderzenie (Pięść Bryzara),
       Oplecenie (Przyjazny Splot) i Wyłączenie są na liście reakcji. Furia, Potępiony Cel, Magiczny Strzelec i Kontrola
       Łańcucha mają przyciski w grupie „Darmowe”.
+
+### Poprawki zasad według podręcznika (tego automat jeszcze nie sprawdzał)
+
+Atuty, broń i bestie, które leżą już na kartach i scenach w świecie, zostają w starej wersji. Żeby sprawdzić poprawkę,
+usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: poprawiają się same.
+
+- [ ] Tarcze: z Kałkanem Zasłona i Parowanie mają 2, z Tarczą 3, z Pawężą 4 (premia tarczy zastępuje podstawowe 1).
+      Z Puklerzem Zasłona ma 1, a Parowanie 3. Bez tarczy obie mają 1. Tarcza zapisana w świecie przed zmianą dostaje
+      premię do Parowania sama po wczytaniu.
+- [ ] Charyzmatyczna Obrona: po Zasłonie obrona liczy Charyzmę zamiast premii tarczy, a bez tarczy zamiast podstawowego
+      1; z tarczą i bez niej wynik jest ten sam.
+- [ ] Szpony (Dotknięty Mgłą): atak pięściami, Kłami, Szczypcami albo Niedźwiedzią Łapą ma +1 obrażenie, atak mieczem nie.
+      Pięściarz daje +1 tylko przy pięściach.
+- [ ] Atak Okazyjny z atutu (Kontra, Bum, Gotowy do Ataku, Szkoła Sowy, Kły i inne) jest w kolumnie „Reakcje” i zużywa
+      Reakcję. Morderczy Taniec nadal go nie zużywa.
+- [ ] Wyrwanie: karta ataku Szponem z zaznaczonym „Wyrwanie” ma osobną pozycję obrażeń, którą Pancerz zmniejsza osobno;
+      „Zadaj obrażenia” zadaje obie.
+- [ ] Szkoła Dębu: atak szablą Bronią Ciężką rzuca Siłą + Broń Ciężka. Tak samo broń Uniwersalna użyta jako Ciężka
+      i broń Krótka z Walką Wręcz: okno ataku pisze „Siła zamiast atrybutu broni”.
+- [ ] Trening Magiczny u Szlachty: postać traci cały Trening Rycerski, także Sterowanie i Etykietę; po usunięciu atutu
+      umiejętności wracają.
+- [ ] Leorianin w kreatorze: po wybraniu plemienia system pyta o darmowy Brawurowy Popis, a ten trafia na kartę za 0 PD.
+      To samo przy Rzeczniaku leorskiego pochodzenia. Gotowa postać Leorianina dostaje pytanie po „Dokończ wybór”.
+- [ ] Rozproszenie (Rozpraszający Krzyk Gryfa): następny atak na Rozproszoną postać nie pozwala na Unik ani Parowanie
+      i ma +1 obrażenie, a po tej obronie znacznik znika. Jeśli nikt jej nie zaatakuje, znacznik znika na początku
+      następnej tury Gryfa.
+- [ ] Taniec Wiły: Zaskoczenie z „Nałóż” znika samo na początku następnej tury Wiły.
+- [ ] Królowa Kikimor w walce: w kolejce są dwie jej tury, druga z dopiskiem „(druga tura)” i inicjatywą o 10 mniejszą.
+      Rzut inicjatywy za pierwszą ustawia obie, a usunięcie pierwszej usuwa drugą.
+- [ ] Tabela ran, nogi 3–5: czat podaje Kalectwo: Podcięta Stopa, Okulawienie albo Utrata Nogi.
+- [ ] Maść z Zakrzypu: leczy 3 dodatkowe punkty Zdrowia i podczas tego Odpoczynku nie leczy Zatruć.
 
 ### Bestiariusz (tego automat jeszcze nie sprawdzał)
 
@@ -843,8 +880,8 @@ zamknąć i wrócić do niego później.
       zamiast −2.
 - [ ] Gryf: przycisk „Atak Dziobem” otwiera okno ataku z zaznaczonym przebiciem 1 punktu Pancerza; zwykły atak Gryfa
       tej pozycji nie ma.
-- [ ] Bazyliszek: „Zamaszysty Atak” pozwala zaznaczyć 3 cele bez ostrzeżenia, nie odejmuje obrażeń, a obrażenia są
-      Obuchowe.
+- [ ] Bazyliszek i Lew: „Zamaszysty Atak” pozwala zaznaczyć 3 cele bez ostrzeżenia, nie odejmuje obrażeń, a obrażenia
+      są Obuchowe.
 - [ ] Pies: „Schwytanie” liczy obrażenia z samych Przebić, a pozycja w oknie ataku nazywa się „Schwytanie”.
 - [ ] Kolczeń Leśny: w teście Ukrywania jest premia „Leśny Kamuflaż (w lesie albo w zaroślach)” do zaznaczenia.
 

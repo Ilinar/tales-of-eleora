@@ -6,9 +6,10 @@ rodzaj: bojowa
 koszt: 30
 wymagania: Szkoła Róży
 efekty:
-  - darmowe: atakOkazyjny
+  - reakcja: "Prawo Róży"
+    atak: okazyjny
     opis: "Gdy przeciwnik cię trafi: Atak Okazyjny przeciw niemu, dowolnie wiele razy tą samą bronią."
 ---
 Zawsze gdy przeciwnik cię trafi, możesz wykonać przeciw niemu Atak Okazyjny. Możesz wykonać dowolną liczbę Ataków Okazyjnych tą samą bronią.
 
-*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Prawo Róży”: otwiera okno ataku i nie zużywa Reakcji. Możesz go użyć po każdym trafieniu.*
+*W Foundry: w zakładce Bitwa, w kolumnie „Reakcje”, jest przycisk „Prawo Róży”: otwiera okno ataku i zużywa Reakcję. Możesz go użyć po każdym trafieniu.*

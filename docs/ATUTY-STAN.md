@@ -474,7 +474,7 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 - [x] Krwawe Wyrwanie (`krwawe-wyrwanie.md`): częściowo: Krwawienie nakłada gracz z czatu, wyrwania broni system nie zna
 - [x] Lekkość (`lekkosc.md`)
 - [x] Mistrzostwo w Broni (`mistrzostwo-w-broni.md`)
-- [x] Mistrzostwo w Tarczy (`mistrzostwo-w-tarczy.md`): częściowo: premię włącza gracz, tarczy bez premii Parowania nie rozpoznaje
+- [x] Mistrzostwo w Tarczy (`mistrzostwo-w-tarczy.md`): częściowo: premię włącza gracz
 - [x] Mordercza Szarża (`mordercza-szarza.md`)
 - [x] Nożownik (`nozownik.md`)
 - [x] Nieruchomy Cel (`nieruchomy-cel.md`)

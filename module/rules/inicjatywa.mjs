@@ -64,3 +64,45 @@ export function porownajInicjatywe(a, b) {
     || (Number(b.zrecznosc) || 0) - (Number(a.zrecznosc) || 0)
     || (Number(a.los) || 0) - (Number(b.los) || 0);
 }
+
+/*
+ * Dwie tury w rundzie (Księga Bestii, „Statystyki Bestii”, tabela Intuicji): bestia z Intuicją 6 ma „2 tury i 2 reakcje”,
+ * a „Druga tura zaczyna się z o 10 mniejszą inicjatywą niż 1.” W walce Foundry druga tura to drugi uczestnik tego
+ * samego żetonu (walka/druga-tura.mjs) z flagą `drugaTura` (id pierwszego uczestnika).
+ */
+
+/** Najniższa Intuicja bestii, od której ma dwie tury w rundzie (tabela kończy się na 6). */
+export const INTUICJA_DWOCH_TUR = 6;
+/** O tyle niższą inicjatywę ma druga tura. */
+export const ODSTEP_DRUGIEJ_TURY = 10;
+
+/** Liczba tur bestii w rundzie z jej Intuicji: 2 od Intuicji 6, inaczej 1. */
+export function turyBestii(intuicja) {
+  return (Number(intuicja) || 0) >= INTUICJA_DWOCH_TUR ? 2 : 1;
+}
+
+/** Inicjatywa drugiej tury: o 10 mniejsza niż pierwszej; bez rzutu pierwszej (null) też bez wartości. */
+export function inicjatywaDrugiejTury(inicjatywa) {
+  const v = liczba(inicjatywa);
+  return v === null ? null : v - ODSTEP_DRUGIEJ_TURY;
+}
+
+/**
+ * Których uczestników naprawdę rzucać, gdy Foundry prosi o inicjatywę dla `ids` (przycisk przy uczestniku, „rzuć dla
+ * wszystkich”). Druga tura nie ma własnego rzutu: zamiast niej rzuca pierwsza tura, jeśli jeszcze nie ma wyniku,
+ * a inaczej nic (wynik drugiej tury ustawia walka/druga-tura.mjs). Druga tura bez pierwszej rzuca sama.
+ * @param {string[]} ids
+ * @param {{id: string, drugaTura?: string|null, inicjatywa?: number|null}[]} uczestnicy
+ * @returns {string[]}
+ */
+export function idsDoRzutuInicjatywy(ids, uczestnicy) {
+  const wgId = new Map(uczestnicy.map(u => [u.id, u]));
+  const wynik = [];
+  const dodaj = id => { if (!wynik.includes(id)) wynik.push(id); };
+  for (const id of ids) {
+    const pierwsza = wgId.get(wgId.get(id)?.drugaTura);
+    if (!pierwsza) dodaj(id);
+    else if (liczba(pierwsza.inicjatywa) === null) dodaj(pierwsza.id);
+  }
+  return wynik;
+}

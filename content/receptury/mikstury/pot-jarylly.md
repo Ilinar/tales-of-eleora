@@ -1,6 +1,6 @@
 ---
 typ: "receptura"
-nazwa: "Pot Jaryłły"
+nazwa: "Pot Jaryły"
 rodzaj: "mikstura"
 poziom: 6
 zatrucie: 5

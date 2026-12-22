@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parsujKoszt, zdolnosciZHtml, zdolnosciBroni, zdolnosciPostaci, grupujZdolnosci, toAtak, rozdzielUlubione, pozycjaDarmowa, pozycjaKomendy } from "../module/rules/zdolnosci.mjs";
+import { parsujKoszt, zdolnosciZHtml, zdolnosciBroni, zdolnosciPostaci, grupujZdolnosci, toAtak, rozdzielUlubione, pozycjaDarmowa, pozycjaKomendy, akcjaZAtakiem } from "../module/rules/zdolnosci.mjs";
 import { oczekiwaneZdolnosci } from "../module/rules/rozwoj.mjs";
 import { markdown, podzielPoziomy } from "../tools/markdown.mjs";
 import { DARMOWE_DZIALANIA, WYWOLANIA as WYWOLANIA_KODU } from "../module/config.mjs";
@@ -253,6 +253,20 @@ test("atut z preparatem w walce ma pozycję na liście akcji z kosztem z PREPARA
   assert.deepEqual(lista.map(z => [z.nazwa, z.koszt.rodzaj, z.wywolanie, z.itemId]),
     [["Podpalona Broń", "reakcja", "preparat", "p"], ["Tatuaż Mazari: Salamandra", "akcja", "preparat", "s"]]);
   assert.equal(toAtak(lista[1]), false);
+});
+
+test("Akcja Dodatkowa bestii otwiera okno ataku przy koszcie „akcja Ataku” albo skrypcie Zamaszystego Ataku", () => {
+  const sys = (kosztAkcji, skrypt = "") => ({ rodzaj: "akcja", kosztAkcji, skrypt, opis: "", efekty: [] });
+  // Lew: koszt „akcja”, ten sam Zamaszysty Atak co u Bazyliszka i Salamandry (koszt „akcja Ataku”).
+  const items = [
+    { id: "lew", name: "Zamaszysty Atak", type: "cecha", system: sys("akcja", "zamaszystyAtakBestii") },
+    { id: "baz", name: "Zamaszysty Atak", type: "cecha", system: sys("akcja Ataku", "zamaszystyAtakBestii") },
+    { id: "ryk", name: "Ryk", type: "cecha", system: sys("akcja") }
+  ];
+  const lista = zdolnosciPostaci({ items });
+  assert.deepEqual(lista.map(z => [z.itemId, z.koszt.rodzaj, toAtak(z)]), [["lew", "akcja", true], ["baz", "akcja", true], ["ryk", "akcja", false]]);
+  assert.equal(akcjaZAtakiem(sys("akcja", "zamaszystyAtakBestii")), true);
+  assert.equal(akcjaZAtakiem({ ...sys("akcja", "zamaszystyAtakBestii"), rodzaj: "bojowa" }), false);
 });
 
 test("Akcja Dodatkowa bestii: kosztAkcji tylko przy rodzaju akcja, a wyłączenie nie zabiera przycisku", () => {

@@ -136,10 +136,11 @@ cechy:
     opis: |-
       **Akcja Okrzyku.** Wykonaj test sporny Ataku przeciw Hartowi każdego przeciwnika w zasięgu Okrzyku – przegrani są Rozproszeni. Za każde 3 sukcesy zasięg Okrzyku rośnie o 1 metr.
 
-      *W Foundry: przycisk zużywa Akcję i pokazuje opis z przyciskiem „Nałóż” z Rozproszeniem (trwa, dopóki ktoś go nie zdejmie); kliknij go dla przegranych. Test sporny i zasięg rozlicza MG.*
+      *W Foundry: przycisk zużywa Akcję i pokazuje opis z przyciskiem „Nałóż” z Rozproszeniem; kliknij go dla przegranych. Rozproszony przy następnym ataku na niego broni się jak Zaskoczony (bez Uniku i Parowania), a znacznik znika, gdy odpowie na ten atak. Jak każdy stan z okrzyku znika też najpóźniej na początku następnej tury Gryfa. Test sporny i zasięg rozlicza MG.*
     czasowy:
       nazwa: Rozpraszający Krzyk
-      tury: 0
+      tury: 1
+      koniec: nastepnaTuraUzywajacego
       stany:
         - stan: rozproszenie
   - nazwa: Zamach

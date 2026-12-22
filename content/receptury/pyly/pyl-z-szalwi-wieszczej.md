@@ -1,6 +1,6 @@
 ---
 typ: "receptura"
-nazwa: "Pył z Szałwi Wieszczej"
+nazwa: "Pył z Szałwii Wieszczej"
 rodzaj: "pyl"
 poziom: 2
 zatrucie: 1

@@ -2,7 +2,7 @@
  * Zasady broni z okna ataku (talesofeleora.com, „Rodzaje broni” i „Walka”). Bez globali Foundry.
  */
 
-import { MODYFIKATORY_DOMYSLNE, RODZAJE_BRONI } from "../config.mjs";
+import { MODYFIKATORY_DOMYSLNE, RODZAJE_BRONI, UMIEJETNOSCI } from "../config.mjs";
 
 /**
  * Atak bez broni z zasad: Walka Wręcz, obrażenia Obuchowe równe Przebiciu. Używa go wbudowany wiersz na karcie,
@@ -63,21 +63,28 @@ export const ATAKI_IMPROWIZOWANEJ = 3;
 
 /**
  * Wiersze zamiany umiejętności (do zaznaczenia w oknie ataku): Uniwersalna = jako broń Lekka albo Ciężka,
- * Krótka = test Walki Wręcz. Wartość to różnica poziomów umiejętności (nowa − obecna).
+ * Krótka = test Walki Wręcz. Wartość to różnica poziomów umiejętności (nowa − obecna), a z `atrybut` i `pule`
+ * także różnica atrybutów: test idzie atrybutem nowej umiejętności (Uniwersalna jako Ciężka: Siła + Broń Ciężka).
  * @param {string} um                 umiejętność broni
  * @param {string[]} rodzaje
  * @param {Record<string, number>} poziomy  poziom (z bonusem) umiejętności postaci
- * @returns {{zamiana: string, etykieta: string, wartosc: number}[]}
+ * @param {{atrybut?: string, pule?: Record<string, number>}} [test]  atrybut ataku i pule atrybutów postaci
+ * @returns {{zamiana: string, etykieta: string, wartosc: number, atrybut?: string}[]}
  */
-export function zamianyUmiejetnosci(um, rodzaje = [], poziomy = {}) {
+export function zamianyUmiejetnosci(um, rodzaje = [], poziomy = {}, { atrybut = "", pule = null } = {}) {
   const w = [];
-  const roznica = nowa => (poziomy[nowa] ?? 0) - (poziomy[um] ?? 0);
+  const zAtrybutem = nowa => {
+    const nowy = UMIEJETNOSCI[nowa]?.atrybut;
+    return pule && atrybut && nowy && nowy !== atrybut ? { roznicaAtrybutu: (pule[nowy] ?? 0) - (pule[atrybut] ?? 0), atrybut: nowy } : null;
+  };
+  const roznica = nowa => (poziomy[nowa] ?? 0) - (poziomy[um] ?? 0) + (zAtrybutem(nowa)?.roznicaAtrybutu ?? 0);
+  const atr = nowa => zAtrybutem(nowa) ? { atrybut: zAtrybutem(nowa).atrybut } : {};
   if (rodzaje.includes("uniwersalna") && (um === "bronLekka" || um === "bronCiezka")) {
     const nowa = um === "bronLekka" ? "bronCiezka" : "bronLekka";
-    w.push({ zamiana: nowa, etykieta: `EL.Walka.uniwersalna.${nowa}`, wartosc: roznica(nowa) });
+    w.push({ zamiana: nowa, etykieta: `EL.Walka.uniwersalna.${nowa}`, wartosc: roznica(nowa), ...atr(nowa) });
   }
   if (rodzaje.includes("krotka") && um && um !== "walkaWrecz") {
-    w.push({ zamiana: "walkaWrecz", etykieta: "EL.Walka.krotkaWrecz", wartosc: roznica("walkaWrecz") });
+    w.push({ zamiana: "walkaWrecz", etykieta: "EL.Walka.krotkaWrecz", wartosc: roznica("walkaWrecz"), ...atr("walkaWrecz") });
   }
   return w;
 }

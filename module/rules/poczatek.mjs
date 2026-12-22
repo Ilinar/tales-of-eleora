@@ -30,7 +30,7 @@ export const taSamaNazwa = (a, b) => String(a ?? "").trim().localeCompare(String
 const niepuste = lista => (lista ?? []).filter(x => x?.trim());
 
 /** Czy atut coś daje albo zabiera na początku gry. */
-export const maPoczatek = p => !!p && !!(p.sakiewka || p.zakupy || p.bezEkwipunku || p.umiejetnosci?.length
+export const maPoczatek = p => !!p && !!(p.sakiewka || p.zakupy || p.bezEkwipunku || p.bezUmiejetnosciStanu || p.umiejetnosci?.length
   || niepuste(p.daje).length || niepuste(p.zabiera).length);
 
 /** Kwota po zmianach [{ tryb, ile }]: najniższe „ustaw” zamiast podstawy, potem suma „dodaj”; nie mniej niż 0. */

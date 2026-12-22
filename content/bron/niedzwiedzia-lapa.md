@@ -10,5 +10,6 @@ obrazeniaAtrybut: "sila"
 typObrazen: "fizyczne"
 rodzaje: []
 zasieg: "1"
+naturalna: true
 ---
 Mutacja Dotknięty Mgłą: Niedźwiedzia Łapa. Trafienie zadaje Obrażenia Fizyczne równe Sile. Zamaszysty Atak jest na liście akcji.

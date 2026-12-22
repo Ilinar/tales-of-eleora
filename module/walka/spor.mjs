@@ -98,7 +98,7 @@ export async function bronSieWSporze(message, i, reakcja, { szybki = false } = {
   const { odpowiedzObrona } = await import("./atak.mjs");
   const obrona = await odpowiedzObrona(aktor, reakcja, {
     podtytul: game.i18n.format("EL.Spor.odpowiedzNa", { nazwa: karta.tytul }),
-    odpowiedz: { wiadomosc: message.id, cel: i, spor: true }, szybki
+    odpowiedz: { wiadomosc: message.id, cel: i, spor: true }, szybki, atak: false
   });
   if (!obrona) return;
   // Bez rzutu (brak obrony, stały próg) też trzeba coś wpisać: inaczej Kość Heroizmu z porzuconego rzutu zmieniłaby wynik.

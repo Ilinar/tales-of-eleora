@@ -120,16 +120,9 @@
         <div class="trafienie">
           <span class="znacznik zdany">{{localize "EL.Karta.trafienie"}}</span>
           <span>{{localize "EL.Przebicie"}}: {{wynik.przebicie}}</span>
-          {{#if wynik.celowanie}}
-          <p class="bez-obrazen">{{localize "EL.Karta.bezObrazen"}}</p>
-          <div class="przyciski" data-wlasciciel="{{@root.karta.aktor}}">
-            {{#if zastosowano.celowanie}}<span class="zastosowano">{{localize "EL.Karta.celowanieDodane"}}</span>
-            {{else}}<button type="button" class="glowny" data-akcja="celowanie" data-cel="{{i}}"><i class="fa-solid fa-crosshairs"></i> {{localize "EL.Karta.celowaniePlus"}}</button>{{/if}}
-          </div>
-          {{else}}
           <ul class="obrazenia">
             {{#each obrazeniaOpis}}
-            <li><strong>{{wynik}} {{nazwa}}</strong>
+            <li>{{#if zrodloNazwa}}{{zrodloNazwa}}: {{/if}}<strong>{{wynik}} {{nazwa}}</strong>
               <span class="rozbicie">({{bazoweOpis}}{{#if zNadwyzki}} + {{zNadwyzki}} {{localize "EL.Karta.zaPrzebicie"}}{{/if}}{{#if dodatekAtutu}} + {{dodatekAtutu}} {{localize "EL.Karta.atut"}}{{/if}}{{#if redukcjaPancerza}} − {{redukcjaPancerza}} {{localize redukcjaNazwa}}{{/if}}{{#if penetracjaUzyta}}, {{localize "EL.Karta.przebicieUzyte" ile=penetracjaUzyta}}{{/if}}{{#if redukcjaAtutu}} − {{redukcjaAtutu}} {{localize "EL.Karta.atut"}}{{/if}}{{#if konwersja}}, {{localize "EL.Karta.konwersja"}}{{/if}})</span></li>
             {{/each}}
           </ul>
@@ -143,6 +136,12 @@
               {{#if zastosowano}}<span class="zastosowano">{{nazwa}} ✓</span>
               {{else}}<button type="button" data-akcja="stan" data-cel="{{../i}}" data-stan="{{id}}">{{localize "EL.Karta.nalozStan" stan=nazwa}}</button>{{/if}}
             {{/each}}
+          </div>
+          {{#if wynik.celowanie}}
+          <p class="bez-obrazen">{{localize "EL.Karta.celowaniePoTrafieniu"}}</p>
+          <div class="przyciski" data-wlasciciel="{{@root.karta.aktor}}">
+            {{#if zastosowano.celowanie}}<span class="zastosowano">{{localize "EL.Karta.celowanieDodane"}}</span>
+            {{else}}<button type="button" class="glowny" data-akcja="celowanie" data-cel="{{i}}"><i class="fa-solid fa-crosshairs"></i> {{localize "EL.Karta.celowaniePlus"}}</button>{{/if}}
           </div>
           {{/if}}
         </div>

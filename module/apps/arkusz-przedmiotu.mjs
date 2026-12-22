@@ -79,12 +79,15 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       opcjeTypu: { "": game.i18n.localize(e.rodzaj === "stan" ? "EL.Atut.typKazdy" : "EL.Brak"), ...opcje(TYPY_OBRAZEN) },
       // Stan po trafieniu: próg obrażeń, rodzaj broni i poziom więcej za każde tyle Przebić.
       stan: e.rodzaj === "stan",
-      maAtrybut: e.rodzaj === "zamiana",
+      // Przy innej umiejętności: atrybut podany wprost w opisie atutu; pusty = atrybut tej umiejętności.
+      maAtrybut: ["zamiana", "zamianaUmiejetnosci"].includes(e.rodzaj),
       // Inna umiejętność zamiast zwykłej: którą, i przy jakiej broni (rodzaj, fragment nazwy).
       zamianaUmiejetnosci: e.rodzaj === "zamianaUmiejetnosci",
       // Unik i Parowanie innym atrybutem albo sukcesami osobnego testu (pole umiejętności).
       maTestObrony: e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel),
       maAtak: maWarunekAtaku(e),
+      // Reakcja może być Atakiem Okazyjnym (Kontra, Bum): przycisk otwiera okno ataku i zużywa Reakcję.
+      opcjeAtakuReakcji: e.rodzaj === "reakcja" ? { "": game.i18n.localize("EL.Atut.atakReakcji.brak"), okazyjny: game.i18n.localize("EL.Atut.atakReakcji.okazyjny") } : null,
       // Koszt rozwoju atrybutu: mnożnik „× nowy poziom” zamiast zwykłego (0 = zwykły).
       maMnoznik: e.rodzaj === "kosztRozwoju" && e.cel !== "nowaUmiejetnosc",
       // Premia zależna od liczby: co się liczy i za ile sztuk jest jedna premia (gracz wpisuje liczbę w oknie rzutu).
@@ -291,13 +294,14 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (!["stan", "zamianaUmiejetnosci", "pula", "bron"].includes(e.rodzaj) && !(e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila")) e.rodzajBroni = "";
       if (e.rodzaj === "pula" && !maRodzajBroniPuli(e)) e.rodzajBroni = "";
       if (e.rodzaj !== "zamianaUmiejetnosci") e.nazwaBroni = "";
+      if (!["zamiana", "zamianaUmiejetnosci"].includes(e.rodzaj)) e.atrybut = "";
       if (e.rodzaj !== "darmowe" || !ZASOBY[e.zasob]) e.zasob = "";
       // Automatyczny warunek tylko przy odznaczonym „zawsze”, a warunek celu tylko przy efektach okna ataku.
       if (e.zawsze !== false || !WARUNKI_GDY[e.gdy] || (WARUNKI_GDY[e.gdy].cel && !maGdyCelu(e))) e.gdy = "";
       if (e.rodzaj !== "zamianaUmiejetnosci" && !(e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel))) e.umiejetnosc = "";
       if (e.rodzaj !== "kosztRozwoju" || e.cel === "nowaUmiejetnosc") e.mnoznik = 0;
       if (!["obrazenia", "stan"].includes(e.rodzaj)) e.typ = "";
-      if (!maWarunekAtaku(e)) e.atak = "";
+      if (!maWarunekAtaku(e) && !(e.rodzaj === "reakcja" && e.atak === "okazyjny")) e.atak = "";
       // Pole „zawsze” jest ukryte tam, gdzie odznaczone by nie działało (stała premia poza atutem, Szermiercza).
       if (!maZawsze(e, { cecha: przelacznikSytuacji(this.document) && wlasne.has(e) })) e.zawsze = true;
       // „× poziom” i „za każde” nie działają razem: zostaje „za każde”.

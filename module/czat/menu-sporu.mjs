@@ -8,7 +8,7 @@
 import { SYSTEM_ID } from "../config.mjs";
 import { moznaRozpoczacSpor, moznaBronicSie } from "../rules/starcie.mjs";
 import { listaNakladania } from "../rules/efekty-czasowe.mjs";
-import { stanObroncy, zuzyjOdsloniecie } from "../walka/atak.mjs";
+import { stanObroncy, zuzyjOdsloniecie, zuzyjRozproszenie } from "../walka/atak.mjs";
 import { kartaZWiadomosci, ocenKarte, uzyjHeroizmu, wKolejceKart, zapiszKarte } from "./karty.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 
@@ -108,6 +108,7 @@ async function polaczTesty({ pierwsza, druga }) {
   if (uwaga) return;
   const inicjator = (await fromUuid(przed.aktor))?.name ?? m1.speaker.alias;
   if (przed.atak && miejsce >= 0) await zuzyjOdsloniecie(aktor, przed.atak.cele[miejsce], miejsce);
+  if (przed.atak) await zuzyjRozproszenie(aktor);
 
   // Karty czytamy dopiero tuż przed zapisem, żeby nie cofnąć Kości Heroizmu użytej w międzyczasie.
   const odpowiedz = kartaZWiadomosci(m2);

@@ -107,10 +107,11 @@ cechy:
 
       Każdy, kto nie wyrzuci choć raz dwóch sukcesów w tym teście, traktuje Wiłę jako bardzo atrakcyjnego przedstawiciela płci przeciwnej, wykonującego erotyczny taniec, i pozostaje Zaskoczony.
 
-      *W Foundry: przycisk zużywa Akcję, a karta w czacie ma przycisk „Nałóż” z Zaskoczeniem dla zaznaczonych celów. Kliknij go tylko przy tych, którzy nie wyrzucili dwóch sukcesów. Test Woli rzuca cel ze swojej karty, jego żeton przesuwa MG, a Zaskoczenie zostaje, dopóki MG go nie zdejmie.*
+      *W Foundry: przycisk zużywa Akcję, a karta w czacie ma przycisk „Nałóż” z Zaskoczeniem dla zaznaczonych celów. Kliknij go tylko przy tych, którzy nie wyrzucili dwóch sukcesów. Test Woli rzuca cel ze swojej karty, a jego żeton przesuwa MG. Taniec działa jak okrzyk: Zaskoczenie znika samo na początku następnej tury Wiły.*
     czasowy:
       nazwa: Taniec Wiły
-      tury: 0
+      tury: 1
+      koniec: nastepnaTuraUzywajacego
       stany:
         - stan: zaskoczenie
 ---

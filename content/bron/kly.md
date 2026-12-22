@@ -9,5 +9,6 @@ obrazenia: 0
 typObrazen: "fizyczne"
 rodzaje: []
 zasieg: "1"
+naturalna: true
 ---
 Mutacja Dotknięty Mgłą: Kły. Atak Kłami to Atak Wręcz i zadaje tyle Obrażeń Fizycznych, ile Przebić wyrzucisz.

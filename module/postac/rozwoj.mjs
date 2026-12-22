@@ -30,6 +30,8 @@ const { DialogV2 } = foundry.applications.api;
 
 /** Kompendia, w których szukamy startowego ekwipunku (po nazwie). */
 const KOMPENDIA_EKWIPUNKU = ["przedmioty", "bron", "pancerze"];
+/** Wybór w plemieniu może dać też atut (darmowy Brawurowy Popis z Lwiej Brawury). */
+const KOMPENDIA_WYBORU = [...KOMPENDIA_EKWIPUNKU, "atuty"];
 
 /** Typy przedmiotów, które stan, plemię albo atut daje po nazwie. */
 export const TYPY_RZECZY = ["przedmiot", "bron", "pancerz", "tarcza"];
@@ -318,11 +320,27 @@ async function naliczAtut(aktor, item) {
   // Stan sprzed tej flagi poznajemy po jego rzeczach, a atut może je zaraz wszystkie zabrać.
   if (stan && !naliczone(stan)) await oznaczNaliczone(stan);
   await oznaczNaliczone(item, poczatek, kupione);
+  // Trening Magiczny: umiejętności stanu (Trening Rycerski) wracają do poziomu z innych źródeł; to, co od atutu, zostaje.
+  if (poczatek.bezUmiejetnosciStanu) Object.assign(zmiany, { ...bezUmiejetnosciStanu(aktor), ...zmiany });
   if (Object.keys(zmiany).length) await aktor.update(zmiany);
   await usunDarmowe(aktor, rzeczyDoZabrania(aktor, poczatek));
   await dodajPoNazwie(aktor, poczatek.daje, flagaPoczatku(item.id));
   aktor.render(false);
 }
+
+/** Stan postaci (każdy, także sprzed flagi naliczenia) albo null. */
+const stanPostaci = aktor => aktor.items.find(i => i.type === "stan") ?? null;
+
+/** Zmiany, które cofają umiejętności stanu do poziomów z pozostałych źródeł (liczone, gdy atut jest już naliczony). */
+function bezUmiejetnosciStanu(aktor) {
+  const stan = stanPostaci(aktor);
+  if (!stan) return {};
+  const cofniete = cofnijStartowe(aktor._source.system.umiejetnosci, stan.system.umiejetnosci, poziomyStartowe(aktor.items));
+  return Object.fromEntries(Object.entries(cofniete).map(([k, poziom]) => [`system.umiejetnosci.${k}.poziom`, poziom]));
+}
+
+/** Czy któryś naliczony atut zabiera umiejętności stanu. */
+const zabraneUmiejetnosciStanu = aktor => naliczoneAtuty(aktor).some(p => p?.bezUmiejetnosciStanu);
 
 async function dodajPoNazwie(aktor, nazwy, flags) {
   const { znalezione, brak } = await przedmiotyPoNazwie(nazwy, flags);
@@ -341,6 +359,8 @@ async function zapytajOPoczatekAtutu(aktor, item) {
   if (p.umiejetnosci.length) wiersze.push(F("EL.Poczatek.pytanie.umiejetnosci", { lista: E(opisUmiejetnosci(p.umiejetnosci)) }));
   if (daje.length) wiersze.push(F("EL.Poczatek.pytanie.daje", { lista: E(daje.join(", ")) }));
   if (traci.length) wiersze.push(F("EL.Poczatek.pytanie.traci", { lista: E(traci.join(", ")) }));
+  const stan = p.bezUmiejetnosciStanu ? stanPostaci(aktor) : null;
+  if (stan?.system.umiejetnosci.length) wiersze.push(F("EL.Poczatek.pytanie.umiejetnosciStanu", { lista: E(opisUmiejetnosci(stan.system.umiejetnosci)) }));
   if (!wiersze.length) return false;
   return DialogV2.confirm({
     window: { title: item.name }, rejectClose: false,
@@ -373,6 +393,14 @@ async function cofnijSkutki(aktor, item, poczatek) {
   const cofniete = cofnijStartowe(aktor._source.system.umiejetnosci, poczatek.umiejetnosci,
     poziomyStartowe(aktor.items), item.flags?.[SYSTEM_ID]?.[FLAGA_KUPIONE]);
   const zmiany = Object.fromEntries(Object.entries(cofniete).map(([k, poziom]) => [`system.umiejetnosci.${k}.poziom`, poziom]));
+  // Bez Treningu Magicznego umiejętności stanu znów są darmowe: wracają do poziomów od stanu (niższych nie obniża).
+  const stanUm = stanPostaci(aktor);
+  if (poczatek.bezUmiejetnosciStanu && stanUm && !zabraneUmiejetnosciStanu(aktor)) {
+    for (const u of stanUm.system.umiejetnosci) {
+      const klucz = `system.umiejetnosci.${u.umiejetnosc}.poziom`;
+      if ((zmiany[klucz] ?? aktor._source.system.umiejetnosci[u.umiejetnosc]?.poziom ?? 0) < u.poziom) zmiany[klucz] = u.poziom;
+    }
+  }
   const tworzona = wTworzeniu(aktor), stan = naliczonyStan(aktor), inne = naliczoneAtuty(aktor);
   if (tworzona) Object.assign(zmiany, zmianaSakiewki(aktor, sakiewkaPoczatkowa(stan?.system, inne) - sakiewkaPoczatkowa(stan?.system, [...inne, poczatek])));
   if (Object.keys(zmiany).length) await aktor.update(zmiany);
@@ -435,10 +463,10 @@ const cechaPlemienna = ({ nazwa, opis }, flags) => ({
 /** Kopia przedmiotu z kompendium ze znacznikiem, od czego postać ją ma. */
 const zFlaga = (doc, flags) => foundry.utils.mergeObject(doc.toObject(), { flags });
 
-async function przedmiotyPoNazwie(nazwy, flags) {
+async function przedmiotyPoNazwie(nazwy, flags, kompendia = KOMPENDIA_EKWIPUNKU) {
   const znalezione = [], brak = [];
   for (const nazwa of nazwy.filter(Boolean)) {
-    const doc = await znajdzWKompendiach(nazwa);
+    const doc = await znajdzWKompendiach(nazwa, kompendia);
     if (doc) znalezione.push(zFlaga(doc, flags)); else brak.push(nazwa);
   }
   return { znalezione, brak };
@@ -477,7 +505,7 @@ export async function dokonczWyborPlemienia(aktor, item) {
 async function zapytajOWybor(item, wybor) {
   const czysty = html => foundry.utils.cleanHTML(html ?? "");
   const opcje = await Promise.all(wybor.opcje.map(async o => {
-    const doc = wybor.rodzaj === "przedmiot" ? await znajdzWKompendiach(o.nazwa) : null;
+    const doc = wybor.rodzaj === "przedmiot" ? await znajdzWKompendiach(o.nazwa, KOMPENDIA_WYBORU) : null;
     return { nazwa: o.nazwa, img: doc?.img, opis: czysty(doc?.system.opis ?? o.opis) };
   }));
   if (!item.parent?.items.has(item.id)) return null;
@@ -501,9 +529,11 @@ async function dodajWybrane(aktor, item, wybor, opcja) {
     if (!aktor.items.has(item.id) || !czekajaceWybory(item, aktor.items).some(w => kluczWyboru(w) === kluczWyboru(wybor))) return;
     const { znalezione, brak } = wybor.rodzaj === "cecha"
       ? { znalezione: [cechaPlemienna(wybor.opcje.find(o => o.nazwa === opcja), flags)], brak: [] }
-      : await przedmiotyPoNazwie([opcja], flags);
+      : await przedmiotyPoNazwie([opcja], flags, KOMPENDIA_WYBORU);
     // Trofeum z narodzin: działa zawsze i nie wlicza się do noszonych.
     for (const z of znalezione) if (z.type === "przedmiot") z.system.stale = true;
+    // Atut z wyboru (Brawurowy Popis z Lwiej Brawury) jest darmowy: nie kosztuje PD.
+    for (const z of znalezione) if (z.type === "cecha") z.system.koszt = 0;
     if (brak.length) return ui.notifications.warn(F("EL.Rozwoj.brakEkwipunku", { lista: opcja }));
     await aktor.createEmbeddedDocuments("Item", znalezione, { eleoraBezPytan: true });
     dodane = true;
@@ -555,8 +585,12 @@ async function pytajOPoczatekStanu(aktor, item, zEkwipunkiem) {
   if (!maEkwipunek && !s.umiejetnosci.length && !s.wyborPoziom) return;
   const E = foundry.utils.escapeHTML;
   const czesci = [`<p>${L("EL.Rozwoj.poczatekStanu")}</p>`];
-  if (s.umiejetnosci.length) czesci.push(`<p>${F("EL.Rozwoj.umiejetnosciStanu", { lista: E(opisUmiejetnosci(s.umiejetnosci)) })}</p>`);
-  if (s.wyborPoziom) {
+  // Atut zabiera umiejętności stanu (Trening Magiczny): bez listy i bez wyboru umiejętności.
+  const bezUm = zabraneUmiejetnosciStanu(aktor);
+  if (bezUm && !maEkwipunek) return;
+  if (bezUm) czesci.push(`<p>${L("EL.Rozwoj.umiejetnosciStanuZabrane")}</p>`);
+  else if (s.umiejetnosci.length) czesci.push(`<p>${F("EL.Rozwoj.umiejetnosciStanu", { lista: E(opisUmiejetnosci(s.umiejetnosci)) })}</p>`);
+  if (s.wyborPoziom && !bezUm) {
     const doWyboru = (s.wyborUmiejetnosci.length ? s.wyborUmiejetnosci : Object.keys(UMIEJETNOSCI))
       .filter(k => UMIEJETNOSCI[k] && !s.umiejetnosci.some(u => u.umiejetnosc === k))
       .map(k => ({ k, nazwa: nazwaUmiejetnosci(k) })).sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"));
@@ -591,7 +625,8 @@ export async function zastosujStan(aktor, item, { wybrana = "", ekwipunek = true
     await item.update({ "system.umiejetnosci": umiejetnosci, "system.wyborPoziom": 0 });
   }
   const s = item.system;
-  const zmiany = podniesUmiejetnosci(aktor, s.umiejetnosci);
+  // Trening Magiczny na karcie: stan nie daje umiejętności.
+  const zmiany = zabraneUmiejetnosciStanu(aktor) ? {} : podniesUmiejetnosci(aktor, s.umiejetnosci);
   if (Object.keys(zmiany).length) await aktor.update(zmiany);
   if (!ekwipunek || (!s.ekwipunek.length && !s.gryfy && !s.grosze)) return;
   await poKolei(aktor, async () => {
@@ -619,7 +654,7 @@ export async function znajdzWKompendiach(nazwa, kompendia = KOMPENDIA_EKWIPUNKU)
     const wpis = pack?.index.find(e => taSamaNazwa(e.name, nazwa));
     if (wpis) return pack.getDocument(wpis._id);
   }
-  return kompendia === KOMPENDIA_EKWIPUNKU ? rzeczySwiata().find(i => taSamaNazwa(i.name, nazwa)) ?? null : null;
+  return kompendia.includes("przedmioty") ? rzeczySwiata().find(i => taSamaNazwa(i.name, nazwa)) ?? null : null;
 }
 
 async function poTypie(aktor, item, opcje) {

@@ -18,6 +18,10 @@ efekty:
   - statystyka: brawura
     wartosc: 3
 ekwipunek: ["Leorska Fajka"]
+# Lwia Brawura: pierwszy Brawurowy Popis jest darmowy (0 PD).
+wyborEkwipunku:
+  - nazwa: Darmowy Brawurowy Popis
+    opcje: ["Brawurowy Popis: A masz!", "Brawurowy Popis: Mam Was!", "Brawurowy Popis: Miałem to przygotowane!", "Brawurowy Popis: Nie rozproszysz mnie!", "Brawurowy Popis: Niedoczekanie twoje!", "Brawurowy Popis: Nigdy mnie nie trafisz!", "Brawurowy Popis: Widzę twój słaby punkt!", "Brawurowy Popis: Zaraz cię dorwę!"]
 ---
 Od Leorian pochodzi drugi człon nazwy Panleoria. Leorianie zamieszkują wyżyny na południe od Wesali, a ich ziemie przecina rzeka Svaran. Ich kraj na południu graniczy ze Spalonym Morzem, a od wschodu z ziemiami Turian.
 
@@ -46,3 +50,5 @@ Zawsze gdy wykonujesz tę samą akcję Okien (za wyjątkiem Odpoczynku) co twój
 ## Cecha – Lwia Brawura
 
 Leorska pogoń za sławą pcha ich do brawurowych czynów. Leorianie rozpoczynają każdy tydzień z trzema Kośćmi Brawury, które działają tak jak Kości Heroizmu, z tym że niewykorzystane przepadają. Kości Brawury odnawiają się po każdej akcji Odpoczynku. Leorianin otrzymuje dodatkową Kość Brawury zawsze, gdy broni swojego dobrego imienia. Zaczynasz grę z jednym darmowym Brawurowym Popisem – jego opis znajdziesz w Cechach.
+
+*W Foundry: po wybraniu plemienia system zapyta, który Brawurowy Popis postać dostaje za darmo. Trafia on na kartę z kosztem 0 PD. Kolejne Popisy przeciągnij z kompendium atutów (10 PD każdy).*

@@ -11,9 +11,9 @@ nazwa: Utrata przytomności i tabela ran
 #### Nogi
 1. Zwichnięcie: Podstawowy Ruch −2 do pełnego wyzdrowienia.
 2. Złamanie: Podstawowy Ruch −2 przez 3 tygodnie.
-3. Podcięta stopa.
-4. Okulawienie.
-5. Utrata Nogi.
+3. Podcięta stopa (Kalectwo: Podcięta Stopa).
+4. Okulawienie (Kalectwo).
+5. Utrata Nogi (Kalectwo).
 6. Śmierć.
 
 #### Ręce

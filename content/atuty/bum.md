@@ -6,9 +6,10 @@ rodzaj: bojowa
 koszt: 40
 wymagania: Specjalizacja w broni Obuchowej
 efekty:
-  - darmowe: atakOkazyjny
+  - reakcja: "Bum"
+    atak: okazyjny
     opis: "Po trafieniu, gdy trzymasz broń Obuchową w dwóch dłoniach: Atak Okazyjny tą bronią na innego przeciwnika w zasięgu."
 ---
 Gdy trzymasz broń Obuchową w dwóch dłoniach, zawsze gdy trafisz przeciwnika, możesz wykonać Atak Okazyjny tą bronią na innego przeciwnika w zasięgu.
 
-*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Bum”: otwiera okno ataku i nie zużywa Reakcji. Użyj go po trafieniu, gdy trzymasz broń Obuchową w dwóch dłoniach.*
+*W Foundry: w zakładce Bitwa, w kolumnie „Reakcje”, jest przycisk „Bum”: otwiera okno ataku i zużywa Reakcję. Użyj go po trafieniu, gdy trzymasz broń Obuchową w dwóch dłoniach.*

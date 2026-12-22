@@ -6,16 +6,16 @@
  * Efekt: { rodzaj, cel, wartosc, naPoziom, typ, zawsze, nazwa, opis, atrybut, atak, zaKazde, coIle }
  * (rodzaje w config.EFEKTY_ATUTOW, sprawdzanie plików treści w tools/pola.mjs → sprawdzEfekty).
  */
-import { UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, RODZAJE_STALE, CELE_OBRONY_PULI } from "../config.mjs";
-import { parsujKoszt } from "./zdolnosci.mjs";
+import { ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, RODZAJE_STALE, CELE_OBRONY_PULI } from "../config.mjs";
+import { akcjaZAtakiem as akcjaBestiiZAtakiem } from "./zdolnosci.mjs";
 
 const n = v => Number(v) || 0;
 
 /**
- * Czy cecha to Akcja Dodatkowa bestii, której przycisk otwiera okno ataku (`rodzaj: akcja`, koszt „akcja Ataku”):
- * jej efekty działają tylko w ataku z tego przycisku (efektyAtaku).
+ * Czy cecha to Akcja Dodatkowa bestii, której przycisk otwiera okno ataku (koszt „akcja Ataku” albo skrypt ataku,
+ * rules/zdolnosci.mjs → akcjaZAtakiem): jej efekty działają tylko w ataku z tego przycisku (efektyAtaku).
  */
-const akcjaZAtakiem = c => c.system?.rodzaj === "akcja" && /^atak/i.test(parsujKoszt(c.system?.kosztAkcji)?.nazwa ?? "");
+const akcjaZAtakiem = c => akcjaBestiiZAtakiem(c.system);
 
 /**
  * Efekty ze wszystkich aktywnych atutów, zdolności i plemienia.
@@ -201,10 +201,11 @@ export function zamianyObrony(efekty, { reakcja, pule = {}, atrybutUniku = "zrec
 
 /**
  * Atrybut zamiast premii Tarczy w Zasłonie (efekt `zamiana: zaslona` z `atrybut`, Charyzmatyczna Obrona) jako wiersz
- * okna obrony: różnica między pulą atrybutu a premią Zasłony z założonych tarcz. Tylko gdy postać użyła Zasłony.
- * Zaznaczony sam tylko wtedy, gdy atrybut daje więcej niż Tarcza („możesz”: zamiana nie może zabrać kości).
+ * okna obrony: różnica między pulą atrybutu a częścią Zasłony „1 lub bonus z Tarczy” (z tarczą jej premia, bez tarczy
+ * podstawa). Tylko gdy postać użyła Zasłony. Zaznaczony sam tylko wtedy, gdy atrybut daje więcej niż zastępowana część
+ * („możesz”: zamiana nie może zabrać kości).
  * @param {object[]} efekty
- * @param {{pule:Record<string, number>, tarcza?:number}} zaslona  `tarcza`: premia Zasłony z tarcz na karcie
+ * @param {{pule:Record<string, number>, tarcza?:number}} zaslona  `tarcza`: zastępowana część Zasłony (pochodne: `zaslona.zastepowana`)
  * @returns {{etykieta:string, wartosc:number, aktywne:boolean, atut:true, wyklucza:string, atrybut:string, zamiast:string}[]}
  */
 export function zamianyZaslony(efekty, { pule = {}, tarcza = 0 }) {
@@ -232,8 +233,9 @@ export function jedenZGrupy(wiersze) {
 
 /**
  * Inna umiejętność zamiast zwykłej (efekt `zamianaUmiejetnosci`, np. Taniec Ostrzy: atak Bronią Lekką Występami).
- * Wiersz okna to różnica puli: nowa umiejętność ze swoim atrybutem minus zwykła. Umiejętność bojowa w miejsce
- * bojowej zostawia atrybut broni (jak broń Uniwersalna, Szkoła Dębu). Cel „atak” pasuje do każdego ataku bronią.
+ * Wiersz okna to różnica puli: nowa umiejętność ze swoim atrybutem minus zwykła, także bojowa w miejsce bojowej
+ * (Szkoła Dębu: szabla Bronią Ciężką to Siła + Broń Ciężka). Pole `atrybut` efektu: atrybut podany wprost w opisie
+ * atutu („Atrybut+Umiejętność”) zamiast atrybutu umiejętności. Cel „atak” pasuje do każdego ataku bronią.
  * Pola zawężające: `rodzajBroni` (Alchemiczny Strzelec: palna), `nazwaBroni` (fragment nazwy, Szkoła Dębu: Szabla);
  * efekt z nimi działa tylko w oknie ataku. Wiersz jest zaznaczony, gdy daje więcej kości (`zawsze: false`: nigdy).
  * @param {object[]} efekty
@@ -249,8 +251,7 @@ export function zamianyUmiejetnosciZAtutow(efekty, { umiejetnosc, atrybut, bron 
     .filter(e => !e.rodzajBroni || (bron?.rodzaje ?? []).includes(e.rodzajBroni))
     .filter(e => !e.nazwaBroni || (bron && nazwa.includes(String(e.nazwaBroni).toLowerCase())))
     .map(e => {
-      const nowyAtrybut = UMIEJETNOSCI_BOJOWE.includes(e.umiejetnosc) && UMIEJETNOSCI_BOJOWE.includes(umiejetnosc)
-        ? atrybut : UMIEJETNOSCI[e.umiejetnosc].atrybut;
+      const nowyAtrybut = ATRYBUTY[e.atrybut] ? e.atrybut : UMIEJETNOSCI[e.umiejetnosc].atrybut;
       const wartosc = n(pula(nowyAtrybut, e.umiejetnosc)) - n(pula(atrybut, umiejetnosc));
       return { etykieta: e.zrodlo, wartosc, aktywne: e.zawsze !== false && wartosc > 0, atut: true, wyklucza: "zamiana",
         umiejetnosc: e.umiejetnosc, atrybut: nowyAtrybut, zamiast: umiejetnosc };
@@ -316,16 +317,17 @@ export function reakcjeAtutow(efekty) {
 /**
  * Czy efekt z polem `atak` (config.WARUNKI_ATAKU) pasuje do ataku. Pusty `atak` pasuje do każdego.
  * Atak bez broni liczy się też jako wręcz.
- * @param {string} warunek  „”, „bezBroni”, „wrecz”, „dystans”, „okazyjny” (Atak Okazyjny) albo „celowanie” (atak
- *   zużywa Celowanie)
- * @param {{bezBroni?:boolean, wrecz?:boolean, okazyjny?:boolean, celowanie?:number}} atak  celowanie: poziomy Celowania
- *   zużyte w ataku
+ * @param {string} warunek  „”, „bezBroni”, „bezBroniBialej” (pięści albo część ciała z mutacji), „wrecz”, „dystans”,
+ *   „okazyjny” (Atak Okazyjny) albo „celowanie” (atak zużywa Celowanie)
+ * @param {{bezBroni?:boolean, naturalna?:boolean, wrecz?:boolean, okazyjny?:boolean, celowanie?:number}} atak
+ *   naturalna: broń to część ciała z mutacji (Kły, Szczypce, Niedźwiedzia Łapa); celowanie: poziomy Celowania zużyte w ataku
  */
-export function pasujeDoAtaku(warunek, { bezBroni = false, wrecz = false, okazyjny = false, celowanie = 0 } = {}) {
+export function pasujeDoAtaku(warunek, { bezBroni = false, naturalna = false, wrecz = false, okazyjny = false, celowanie = 0 } = {}) {
   if (!warunek) return true;
   if (warunek === "okazyjny") return okazyjny;
   if (warunek === "celowanie") return celowanie > 0;
   if (warunek === "bezBroni") return bezBroni;
+  if (warunek === "bezBroniBialej") return bezBroni || naturalna;
   if (warunek === "wrecz") return wrecz || bezBroni;
   if (warunek === "dystans") return !wrecz && !bezBroni;
   return false;
@@ -349,7 +351,8 @@ export function wierszeStanowZAtutow(efekty, atak = {}) {
 
 /**
  * Celowanie z atutów (efekt `celowanie`) jako wiersze okna ataku, tylko gdy pasują: `oznaczenie` (kości) przy ataku
- * na Oznaczony cel, `obrazenia` i `penetracja` (wartość × poziomy Celowania) przy ataku, który zużywa Celowanie.
+ * na Oznaczony cel, `obrazenia` i `penetracja` (wartość × poziomy Celowania) przy ataku, który zużywa Celowanie,
+ * `wyrwanie` (Wyrwanie): osobne obrażenia Fizyczne, wartość × poziomy Celowania, które Pancerz zmniejsza osobno.
  * @param {object[]} efekty
  * @param {{celowanie?: number, oznaczony?: boolean}} [atak]  poziomy Celowania zużyte w ataku i czy cel jest Oznaczony
  */
@@ -361,6 +364,7 @@ export function wierszeCelowaniaZAtutow(efekty, { celowanie = 0, oznaczony = fal
     if (e.cel === "oznaczenie" && oznaczony) w.push({ ...wiersz, wartosc: n(e.wartosc) });
     else if (e.cel === "obrazenia" && celowanie > 0) w.push({ ...wiersz, premiaObrazen: n(e.wartosc) * celowanie });
     else if (e.cel === "penetracja" && celowanie > 0) w.push({ ...wiersz, premiaPenetracji: n(e.wartosc) * celowanie });
+    else if (e.cel === "wyrwanie" && celowanie > 0) w.push({ ...wiersz, wyrwanie: n(e.wartosc) * celowanie });
   }
   return w;
 }

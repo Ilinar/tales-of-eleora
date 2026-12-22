@@ -55,8 +55,11 @@ export function sasiedniePola(a, b) {
 }
 
 /**
- * Oślepiony cel atakowany z niesąsiedniego pola jest traktowany jak Zaskoczony (lista zmian zasad, grudzień 2026).
+ * Czy obrońca jest traktowany jak Zaskoczony (bez Uniku i Parowania, +1 obrażenie):
+ * - Oślepiony cel atakowany z niesąsiedniego pola (lista zmian zasad, grudzień 2026);
+ * - Rozproszony przy następnym ataku na niego (podręcznik, „Rozproszenie”). W teście spornym bez ataku (`atak: false`)
+ *   Rozproszenie nie działa. Znacznik zużywa ten atak (walka/atak.mjs → zuzyjRozproszenie).
  */
-export function zaskoczonyWObronie({ zaskoczenie = false, oslepienie = false, niesasiedni = false }) {
-  return zaskoczenie || (oslepienie && niesasiedni);
+export function zaskoczonyWObronie({ zaskoczenie = false, oslepienie = false, niesasiedni = false, rozproszenie = false, atak = true }) {
+  return zaskoczenie || (oslepienie && niesasiedni) || (rozproszenie && atak);
 }

@@ -71,6 +71,7 @@ function opisDzialania(w) {
   if (w.premiaPenetracji) return f("EL.Walka.opisPrzebicia", { ile: w.premiaPenetracji });
   if (w.nadwyzka) return f("EL.Walka.opisNadwyzki", { ile: w.nadwyzka });
   if (w.premiaObrazen) return f("EL.Walka.opisObrazen", { ile: w.premiaObrazen });
+  if (w.wyrwanie) return f("EL.Walka.opisWyrwania", { ile: w.wyrwanie });
   if (w.ulgaZaciecia) return f("EL.Walka.opisZaciecia", { ile: w.ulgaZaciecia });
   const [stan, ile] = Object.entries(w.poziomStanu ?? {})[0] ?? [];
   return stan ? f("EL.Walka.opisPoziomuStanu", { stan: game.i18n.localize(`EL.Stan.${stan}.nazwa`), ile }) : "";
@@ -136,7 +137,9 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   const r = bron.rodzaje;
   const poziomy = Object.fromEntries(["bronLekka", "bronCiezka", "walkaWrecz"]
     .map(k => [k, (s.umiejetnosci[k]?.poziom ?? 0) + (s.umiejetnosci[k]?.bonus ?? 0)]));
-  for (const z of zamianyUmiejetnosci(um, r, poziomy)) w.push({ etykieta: z.etykieta, wartosc: z.wartosc, aktywne: false, wyklucza: "zamiana" });
+  // Test idzie atrybutem nowej umiejętności (Uniwersalna jako Ciężka: Siła), więc wiersz liczy też różnicę atrybutów.
+  for (const z of zamianyUmiejetnosci(um, r, poziomy, { atrybut, pule: puleAtrybutow(s) })) w.push({ etykieta: z.etykieta, wartosc: z.wartosc, aktywne: false, wyklucza: "zamiana",
+    ...(z.atrybut ? { opis: game.i18n.format("EL.Walka.zamianaAtrybutu", { atrybut: L(ATRYBUTY[z.atrybut].etykieta) }) } : {}) });
 
   // Dystans: kara za każde pełne 20 m. Z pozycji żetonów (pierwszy cel), a bez nich do zaznaczenia ręcznie.
   const odleglosc = cele[0]?.odleglosc ?? null;
@@ -176,18 +179,19 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
 
   // Atuty: kości do ataku (cel „atak”, umiejętność albo atrybut ataku), zamiana atrybutu umiejętności (Zręczny
   // Pięściarz) i umiejętności (Taniec Ostrzy), zmiana typu obrażeń (np. Tatuaż Skorpiona) i działanie broni (przebicie, stany, +obrażenia).
-  // Automatyczne warunki celu (pole `gdy`): stan pierwszego celu (Powalony, Unieruchomiony, Krwawi, Zaskoczony), cel to
+  // Automatyczne warunki celu (pole `gdy`): stan pierwszego celu (Powalony, Unieruchomiony, Krwawi, Zaskoczony albo Rozproszony), cel to
   // bestia albo atakujący ma na nim Celowanie: pozycja atutu jest już zaznaczona.
   // Efekty Akcji Dodatkowej bestii tylko w ataku z jej przycisku (efektyAtaku).
   const celAktor = cel.aktor ? fromUuidSync(cel.aktor, { strict: false }) : null;
   // U bestii także efekty jej właścicieli dla Zwierzęcego Towarzysza (`towarzysz: rzut`, rules/towarzysze.mjs).
   const atuty = wlaczWarunki(efektyAtaku(efektyRzutu(aktor, game.actors), zdolnosc), {
     celPowalony: !!celAktor?.maStan?.("powalenie"), celUnieruchomiony: !!celAktor?.maStan?.("unieruchomienie"),
-    celKrwawi: !!celAktor?.maStan?.("krwawienie"), celZaskoczony: !!celAktor?.maStan?.("zaskoczenie"),
+    celKrwawi: !!celAktor?.maStan?.("krwawienie"), celZaskoczony: !!(celAktor?.maStan?.("zaskoczenie") || celAktor?.maStan?.("rozproszenie")),
     celBestia: celAktor?.type === "bestia", celCelowanie: (wpis?.poziom ?? 0) > 0 });
   const pule = puleAtrybutow(s);
   const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
-  const atak = { bezBroni, wrecz, okazyjny, celowanie: p.celowanie };
+  // `naturalna`: część ciała z mutacji (Kły, Szczypce, Łapa), atak bez broni białej (Szpony).
+  const atak = { bezBroni, naturalna: !!item?.system.naturalna, wrecz, okazyjny, celowanie: p.celowanie };
   // Kości z atutów tylko przy pasującym ataku i broni; `naPoziom` może wskazać poziom umiejętności (Specjalizacja: Uniwersalna).
   w.push(...wierszePuliZAtutow(atuty, celePuliAtaku({ atrybut, umiejetnosc: um, bestia: bron.bestia }), puleIPoziomy(s), { ...atak, rodzaje: r }));
   if (um) {
@@ -217,16 +221,16 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     w.push(...wierszeTysiacaCiec({ zrodlo: zdolnosc.nazwa, intuicja: s.atrybuty.intuicja?.pula ?? 0, obrazeniaBroni: bron.obrazenia, trafienia })
       .map(x => x.tysiacCiec ? { ...x, opis: game.i18n.format("EL.Pamiec.tysiacCiecOpis", { ile: trafienia, nazwa: cel.nazwa ?? "" }) } : x));
   }
-  // Skrypty zmieniające wynik ataku: obrażenia przy pudle, obrażenia z samych Przebić, trafienie bez obrażeń.
+  // Skrypty zmieniające wynik ataku: obrażenia przy pudle, obrażenia z samych Przebić, Celowanie po trafieniu.
   w.push(...wierszeWynikuAtaku(s.skrypty ?? [], zdolnosc, { sila: s.atrybuty.sila?.pula ?? 0, obrazeniaBroni: bron.obrazenia })
     .map(x => ({ ...x, opis: x.pudlo ? game.i18n.format("EL.Walka.opisPudla", { ile: x.pudlo })
-      : x.bezObrazen ? L("EL.Walka.opisBezObrazen") : x.zerujBron ? L("EL.Walka.opisZPrzebic") : "" })));
+      : x.celowaniePoTrafieniu ? L("EL.Walka.opisCelowaniaPoTrafieniu") : x.zerujBron ? L("EL.Walka.opisZPrzebic") : "" })));
   // Preparaty nałożone atutem (Podpalona Broń, Salamandra): efekt receptury na celu ataku.
   w.push(...wierszePreparatow(preparatyPostaci(aktor.items.contents), atak)
     .map(x => ({ ...x, opis: game.i18n.format(x.preparat.zawsze ? "EL.Walka.opisPreparatuZawsze" : "EL.Walka.opisPreparatu", { zrodlo: x.preparat.zrodlo }) })));
   // Celowanie z atutów: kości przy ataku na Oznaczony cel, obrażenia i przebicie za zużyte poziomy Celowania.
   w.push(...wierszeCelowaniaZAtutow(atuty, { celowanie: p.celowanie, oznaczony: p.oznaczenie })
-    .map(x => ({ ...x, opis: x.premiaObrazen || x.premiaPenetracji ? opisDzialania(x) : L("EL.Walka.oznaczenie") })));
+    .map(x => ({ ...x, opis: x.premiaObrazen || x.premiaPenetracji || x.wyrwanie ? opisDzialania(x) : L("EL.Walka.oznaczenie") })));
   return w;
 }
 
@@ -292,6 +296,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
         efekty.premiaBroni += w.premiaBroni ?? 0;
         efekty.premiaPenetracji += w.premiaPenetracji ?? 0;
         efekty.nadwyzka += w.nadwyzka ?? 0;
+        // Wyrwanie: osobne obrażenia Fizyczne po trafieniu (karty.mjs → wynikCelu).
+        if (w.wyrwanie) efekty.wyrwanie = (efekty.wyrwanie ?? 0) + w.wyrwanie;
         if (w.stanAtutu) efekty.stanyAtutow.push(w.stanAtutu);
         // Pamięć walki: po zadaniu obrażeń zużywa premię za pierwsze trafienie albo liczy trafienie Tysiącem Cięć.
         if (w.pierwszeTrafienie) {
@@ -306,9 +312,9 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
           if (w.premiaDrugiego) efekty.premiaCelow = { 1: w.premiaDrugiego };
         }
         if (w.tysiacCiec) efekty.tysiacCiec = true;
-        // Inny wynik ataku: obrażenia przy pudle (Przytłaczająca Siła), trafienie bez obrażeń (Rozpoznanie Gruntu).
+        // Inny wynik ataku: obrażenia przy pudle (Przytłaczająca Siła), Celowanie +1 po trafieniu (Rozpoznanie Gruntu).
         if (w.pudlo) efekty.pudlo = Math.max(efekty.pudlo ?? 0, w.pudlo);
-        if (w.bezObrazen) efekty.bezObrazen = true;
+        if (w.celowaniePoTrafieniu) efekty.celowaniePoTrafieniu = true;
         // Preparat (Podpalona Broń, Salamandra): opis na karcie, a efekt receptury jak efekt broni (na trafionym).
         if (w.preparat) {
           efekty.preparaty.push(w.preparat);
@@ -405,7 +411,7 @@ function wierszeObrony(aktor, reakcja, atakujacy = null) {
     .map(x => ({ ...x, opis: opisZamianyObrony(x), ...(x.liczba ? { liczba: { ...x.liczba,
       co: game.i18n.format("EL.Atut.sukcesyTestu", { umiejetnosc: game.i18n.localize(UMIEJETNOSCI[x.umiejetnosc]?.etykieta ?? x.umiejetnosc) }) } } : {}) })));
   // Atrybut zamiast premii Tarczy w użytej Zasłonie (Charyzmatyczna Obrona).
-  if (s.zaslona.uzyta) w.push(...zamianyZaslony(s.atuty ?? [], { pule: puleAtrybutow(s), tarcza: s.zaslona.tarcza })
+  if (s.zaslona.uzyta) w.push(...zamianyZaslony(s.atuty ?? [], { pule: puleAtrybutow(s), tarcza: s.zaslona.zastepowana ?? s.zaslona.tarcza })
     .map(x => ({ ...x, opis: opisZamianyObrony(x) })));
   if (atakujacy) {
     const poziom = Math.min(aktor.limitCelowania, znajdzWpis(s.walka?.cele ?? [], atakujacy)?.poziom ?? 0);
@@ -445,14 +451,16 @@ export function minimumObrony(aktor) {
 
 /**
  * Stan obrońcy potrzebny do policzenia obrażeń, zapisywany na karcie ataku razem z wynikiem obrony.
- * Oślepiony atakowany z niesąsiedniego pola: jak Zaskoczony (bez Uniku i Parowania, +1 obrażenie).
+ * Oślepiony atakowany z niesąsiedniego pola i Rozproszony przy ataku (`atak`): jak Zaskoczony (bez Uniku i Parowania,
+ * +1 obrażenie).
  */
-export function migawkaObrony(aktor, reakcja, niesasiedni = false) {
+export function migawkaObrony(aktor, reakcja, niesasiedni = false, atak = true) {
   return {
     reakcja, pancerz: aktor.system.pancerz.wartosc, odpornosc: aktor.system.odpornosc.wartosc,
     oszolomiony: aktor.maStan("oszolomienie"),
     zaskoczony: zaskoczonyWObronie({
-      zaskoczenie: aktor.maStan("zaskoczenie"), oslepienie: aktor.maStan("oslepienie"), niesasiedni
+      zaskoczenie: aktor.maStan("zaskoczenie"), oslepienie: aktor.maStan("oslepienie"), niesasiedni,
+      rozproszenie: aktor.maStan("rozproszenie"), atak
     }),
     ochrona: ochronaZAtutow(aktor.system.atuty ?? []),
     // Pancerz za pierwsze otrzymane trafienie w walce (Rzemiosło: Garbarz, Płatnerz); zużywa się po zadaniu obrażeń.
@@ -474,6 +482,14 @@ export async function zuzyjOdsloniecie(aktor, cel, i) {
 }
 
 /**
+ * Rozproszenie działa „przy następnym ataku” na postać (podręcznik, „Rozproszenie”): znika, gdy postać odpowie na atak
+ * (także bez obrony). Test sporny bez ataku go nie zużywa.
+ */
+export async function zuzyjRozproszenie(aktor) {
+  if (aktor.maStan("rozproszenie")) await aktor.ustawStan("rozproszenie", 0);
+}
+
+/**
  * Rzut obrony z karty postaci: zwykły test puli obrony, bez ataku i bez testu spornego
  * (z atakiem można go połączyć z menu czatu, czat/menu-sporu.mjs). Zawsze rzut, także w trybie „stały próg”.
  * Unik i Parowanie zużywają Reakcję (śledzi, nie blokuje).
@@ -482,7 +498,7 @@ export async function zuzyjOdsloniecie(aktor, cel, i) {
 export async function rzutObrony(aktor, reakcja = "obrona", { szybki = false } = {}) {
   if (!["obrona", "unik", "parowanie"].includes(reakcja)) reakcja = "obrona";
   const reakcjaZuzywa = reakcja === "unik" || reakcja === "parowanie";
-  if (reakcjaZuzywa && aktor.maStan("zaskoczenie")) {
+  if (reakcjaZuzywa && zaskoczonyWObronie({ zaskoczenie: aktor.maStan("zaskoczenie"), rozproszenie: aktor.maStan("rozproszenie") })) {
     return ui.notifications.warn(game.i18n.localize("EL.Uwaga.zaskoczonyBezReakcji"));
   }
   const wynik = await przeprowadzTest(aktor, {
@@ -504,13 +520,14 @@ export async function rzutObrony(aktor, reakcja = "obrona", { szybki = false } =
  * @param {object} o.odpowiedz       {wiadomosc, cel, spor?}: gdzie Kość Heroizmu obrońcy poprawi wynik
  * @param {boolean} [o.niesasiedni]  atak z niesąsiedniego pola (Oślepienie)
  * @param {{token?: string, aktor: string}|null} [o.atakujacy]  kto atakuje (Celna Obrona: Celowanie na nim)
+ * @param {boolean} [o.atak]         odpowiedź na atak (false: test sporny, w którym Rozproszenie nie działa)
  * @returns {Promise<object|null>} migawka obrony z sukcesami; null = zamknięte okno albo niedozwolona reakcja
  */
-export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, niesasiedni = false, szybki = false, atakujacy = null }) {
+export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, niesasiedni = false, szybki = false, atakujacy = null, atak = true }) {
   // Nieprzytomny się nie broni: każda reakcja działa jak „Bez obrony”.
   const nieprzytomny = aktor.maStan("nieprzytomnosc");
   if (nieprzytomny) reakcja = "brak";
-  const migawka = migawkaObrony(aktor, reakcja, niesasiedni);
+  const migawka = migawkaObrony(aktor, reakcja, niesasiedni, atak);
   const zuzywaReakcje = reakcja === "unik" || reakcja === "parowanie";
   if (migawka.zaskoczony && zuzywaReakcje) {
     ui.notifications.warn(game.i18n.localize("EL.Uwaga.zaskoczonyBezReakcji"));
@@ -572,6 +589,7 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
   if (!obrona) return;
   // Odsłonięcie zdejmuje właściciel celu, bo to on odpowiada na atak.
   await zuzyjOdsloniecie(aktor, cel, i);
+  await zuzyjRozproszenie(aktor);
   await zmienKarte(message, { typ: "obrona", cel: i, obrona });
   await poObronie(aktor, karta, { ...cel, obrona }, obrona.reakcja ?? reakcja, { wiadomosc: message.id, cel: i });
 }

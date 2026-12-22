@@ -13,17 +13,20 @@ export const flagaPoczatku = (zrodlo, wybor = "", opcja = "") => ({ [SYSTEM_ID]:
 
 /**
  * Wybory, których gracz jeszcze nie zrobił, w kolejności pytania: najpierw cechy, potem przedmioty.
- * Wybór przedmiotu z polem `gdy` czeka dopiero po wybraniu tej cechy.
+ * Wybór przedmiotu z polem `gdy` czeka dopiero po wybraniu tej cechy. Wybór atutu nie czeka, gdy postać ma już
+ * któryś z jego atutów (np. Brawurowy Popis kupiony wcześniej za PD: darmowy jest tylko pierwszy).
  * @param {{id: string, system: object}} plemie       plemię na postaci
- * @param {Iterable<{flags?: object}>} przedmioty     przedmioty postaci
+ * @param {Iterable<{type?: string, name?: string, flags?: object}>} przedmioty  przedmioty postaci
  * @returns {{rodzaj: "cecha"|"przedmiot", nazwa: string, opis: string, opcje: {nazwa: string, opis: string}[]}[]}
  */
 export function czekajaceWybory(plemie, przedmioty) {
-  const zrobione = [...przedmioty].map(znacznikPoczatku).filter(z => z && z.zrodlo === plemie.id && z.wybor);
+  const lista = [...przedmioty];
+  const zrobione = lista.map(znacznikPoczatku).filter(z => z && z.zrodlo === plemie.id && z.wybor);
+  const cechy = new Set(lista.filter(i => i.type === "cecha").map(i => i.name));
   const { wybory = [], wyborEkwipunku = [] } = plemie.system;
   return [
     ...wybory.map(w => ({ rodzaj: "cecha", nazwa: w.nazwa, opis: w.opis ?? "", opcje: w.opcje })),
-    ...wyborEkwipunku.filter(w => !w.gdy || zrobione.some(z => z.opcja === w.gdy))
+    ...wyborEkwipunku.filter(w => (!w.gdy || zrobione.some(z => z.opcja === w.gdy)) && !w.opcje.some(nazwa => cechy.has(nazwa)))
       .map(w => ({ rodzaj: "przedmiot", nazwa: w.nazwa, opis: "", opcje: w.opcje.map(nazwa => ({ nazwa, opis: "" })) }))
   ].filter(w => w.opcje.length && !zrobione.some(z => z.wybor === kluczWyboru(w)));
 }

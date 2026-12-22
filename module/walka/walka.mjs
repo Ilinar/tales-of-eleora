@@ -17,10 +17,11 @@ import { policzObrazenia, obrazeniaStanuPoAtutach } from "../rules/obrazenia.mjs
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { preparatyPostaci, bezObrazenPodpalenia } from "../rules/skrypty.mjs";
 import { krwawieniePoTurze } from "../rules/krwawienie.mjs";
-import { porownajInicjatywe, losRemisu, czyZaskoczony } from "../rules/inicjatywa.mjs";
+import { porownajInicjatywe, losRemisu, czyZaskoczony, idsDoRzutuInicjatywy } from "../rules/inicjatywa.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { bezCelu } from "../rules/celowanie.mjs";
 import { odliczEfekty } from "./efekty-czasowe.mjs";
+import { zarejestrujDrugaTure, uczestnicyInicjatywy, uczestnikZeZnacznikami, pierwszaTuraId } from "./druga-tura.mjs";
 
 /** Uczestnik jako dane do porównania kolejności. */
 function doPorownania(c) {
@@ -28,8 +29,8 @@ function doPorownania(c) {
   return { inicjatywa: c.initiative, intuicja: a?.intuicja?.pula ?? 0, zrecznosc: a?.zrecznosc?.pula ?? 0, los: losRemisu(c.id) };
 }
 
-/** Uczestnik nieprzygotowany na Turę Zaskoczenia (znacznik MG w trackerze). */
-const nieprzygotowany = c => !!c.getFlag(SYSTEM_ID, "nieprzygotowany");
+/** Uczestnik nieprzygotowany na Turę Zaskoczenia (znacznik MG w trackerze; druga tura bestii czyta znacznik pierwszej). */
+const nieprzygotowany = c => !!uczestnikZeZnacznikami(c).getFlag(SYSTEM_ID, "nieprzygotowany");
 
 /** Czy walka nakłada teraz uczestnikowi Zaskoczenie. `domowa` domyślnie z ustawienia świata. */
 function zaskakuje(c, domowa = game.settings.get(SYSTEM_ID, "zaskoczenieNaStart")) {
@@ -46,6 +47,8 @@ function zaskakuje(c, domowa = game.settings.get(SYSTEM_ID, "zaskoczenieNaStart"
 async function odswiezZaskoczenie(walka, uczestnicy = walka.combatants) {
   if (!walka.started) return;
   for (const c of uczestnicy) {
+    // Druga tura bestii to ten sam aktor: jego Zaskoczenie ustala pierwsza tura.
+    if (pierwszaTuraId(c) && uczestnikZeZnacznikami(c) !== c) continue;
     const domowa = game.settings.get(SYSTEM_ID, "zaskoczenieNaStart") && walka.turns.indexOf(c) > walka.turn;
     if (zaskakuje(c, false)) await c.actor?.zaskoczPrzedTura?.();
     else if (!zaskakuje(c, domowa)) await c.actor?.zdejmijAutoZaskoczenie?.();
@@ -57,6 +60,12 @@ export class EleoraCombat extends Combat {
   _sortCombatants(a, b) {
     if (game.settings.get(SYSTEM_ID, "trybInicjatywy") === "roll20") return Combat.prototype._sortCombatants(a, b);
     return porownajInicjatywe(doPorownania(a), doPorownania(b));
+  }
+
+  /** Druga tura bestii (walka/druga-tura.mjs) nie rzuca sama: rzuca jej pierwsza tura, jeśli nie ma jeszcze wyniku. */
+  async rollInitiative(ids, opcje = {}) {
+    const doRzutu = idsDoRzutuInicjatywy(typeof ids === "string" ? [ids] : ids, uczestnicyInicjatywy(this));
+    return doRzutu.length ? super.rollInitiative(doRzutu, opcje) : this;
   }
 
   /** Przed startem: Zaskoczenie do pierwszej Tury (wszyscy albo tylko nieprzygotowani, rules/inicjatywa.czyZaskoczony). */
@@ -104,6 +113,7 @@ export class EleoraCombat extends Combat {
  * - koniec walki czyści listy celów Celowania, usunięcie żetonu zdejmuje go z tych list.
  */
 export function zarejestrujHookiWalki() {
+  zarejestrujDrugaTure();
   Hooks.on("createCombatant", c => {
     if (game.user.isActiveGM && c.parent?.started && zaskakuje(c)) c.actor?.zaskoczPrzedTura?.();
   });
@@ -217,7 +227,8 @@ export function licznikiWTrackerze(app, html) {
         + `<span class="${kl(s.reakcje.wartosc)}" data-tooltip="${game.i18n.localize("EL.Akcje.reakcje")}">R ${s.reakcje.wartosc}</span>`;
       (li.querySelector(".token-name") ?? li).append(el);
     }
-    if (edycjaZaskoczenia && flagaTury) {
+    // Druga tura bestii nie ma własnego znacznika: liczy się znacznik pierwszej.
+    if (edycjaZaskoczenia && flagaTury && uczestnikZeZnacznikami(c) === c) {
       li.querySelector(".eleora-zaskoczenie")?.remove();
       const np = nieprzygotowany(c);
       const b = przycisk({

@@ -10,7 +10,7 @@ efekty:
     wartosc: 1
   - bron: obrazenia
     wartosc: 1
-    atak: bezBroni
+    atak: bezBroniBialej
 ---
 Dotknięci Mgłą to ludzie, którzy zostali spaczeni magicznymi oparami niesionymi przez Moroh – każdego z nich mgła dotyka w inny sposób, ale wszyscy są trawieni magiczną chorobą, która zwykle objawia się szarymi plamami na skórze.
 
@@ -22,4 +22,4 @@ Mutacje wynikające z tej cechy podzielone są na poziomy – mutacje niższych 
 
 Trafienie Atakiem Wręcz zadaje 1 dodatkowy punkt Obrażeń Fizycznych.
 
-*W Foundry: atak bez broni zadaje 1 obrażenie więcej. Karta sama odejmuje 2 Zdrowia za każdy poziom mutacji i 1 Splendor za każde 2 poziomy wszystkich mutacji.*
+*W Foundry: trafienie pięściami, Kłami, Szczypcami albo Niedźwiedzią Łapą zadaje 1 obrażenie więcej, a trafienie bronią białą nie. Karta sama odejmuje 2 Zdrowia za każdy poziom mutacji i 1 Splendor za każde 2 poziomy wszystkich mutacji.*

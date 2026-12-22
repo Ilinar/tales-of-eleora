@@ -9,7 +9,7 @@ import { policzObrazenia, penetracjaBroni, zastosujObrazenia, rozdzielZatrucie, 
 import { policzPochodne, policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { UMIEJETNOSCI } from "../module/config.mjs";
 import { zamianyZaslony, wierszePuliZAtutow as puleZAtutow, wierszeTrudnosciZAtutow as trudnosciZAtutow, trudnoscPoAtutach as trudnoscPo, napisTrudnosci } from "../module/rules/atuty.mjs";
-import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY, kosciInicjatywy, losRemisu, porownajInicjatywe, czyZaskoczony } from "../module/rules/inicjatywa.mjs";
+import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY, kosciInicjatywy, losRemisu, porownajInicjatywe, czyZaskoczony, turyBestii, inicjatywaDrugiejTury, idsDoRzutuInicjatywy } from "../module/rules/inicjatywa.mjs";
 
 /** Minimalny `system` postaci, jak z DataModelu. */
 function postac(atr = {}) {
@@ -106,11 +106,12 @@ test("Zdrowie = 9 + Krzepa² (Krzepa 2 → 13, Krzepa 3 → 18), aktualne minus 
 
 test("Obrona, Zasłona, Parowanie, Unik, Pancerz z przedmiotów", () => {
   const s = postac({ zrecznosc: 3, intuicja: 2 });
-  policzPochodne(s, { pancerze: [{ obrona: 2, pancerz: 2, odpornosc: 0 }], tarcze: [{ zaslona: 3, parowanie: 0 }] });
+  policzPochodne(s, { pancerze: [{ obrona: 2, pancerz: 2, odpornosc: 0 }], tarcze: [{ zaslona: 3, parowanie: 3 }] });
   assert.equal(s.obrona.wartosc, 7);
   assert.equal(s.pancerz.wartosc, 2);
-  assert.equal(s.zaslona.wartosc, 4);
-  assert.equal(s.parowanie.wartosc, 1);
+  // Premia tarczy zastępuje podstawę 1 (rules/pochodne.mjs).
+  assert.equal(s.zaslona.wartosc, 3);
+  assert.equal(s.parowanie.wartosc, 3);
   assert.equal(s.unik.wartosc, 3);
   assert.equal(s.ruch.wartosc, 3);
 });
@@ -342,6 +343,21 @@ test("rany: wiersz z ujemnego Zdrowia (0 i −1 → 1, −6 i niżej → 6)", ()
   assert.deepEqual([0, -1, -2, -3, -5, -6, -9, 2].map(wierszRany), [1, 1, 2, 3, 5, 6, 6, 1]);
 });
 
+test("rany: wiersze 3–5 dają Kalectwo, a nogi 3–5 to istniejące cechy Kalectwa", async () => {
+  const fs = await import("node:fs");
+  const tabela = JSON.parse(fs.readFileSync(new URL("../lang/pl.json", import.meta.url), "utf8")).EL.Rana;
+  const cechy = fs.readdirSync(new URL("../content/atuty/", import.meta.url)).filter(f => f.startsWith("kalectwo-"))
+    .map(f => /^nazwa:\s*"?([^"\n]+)"?/m.exec(fs.readFileSync(new URL(`../content/atuty/${f}`, import.meta.url), "utf8"))?.[1].trim().toLowerCase());
+  for (const grupa of ["glowa", "tulow", "rece", "nogi"]) {
+    for (const w of [3, 4, 5]) {
+      const m = /^Kalectwo: (.+)\.$/.exec(tabela[grupa][w].skutek);
+      assert.ok(m, `${grupa} ${w}: ${tabela[grupa][w].skutek}`);
+      // Ręce 4 („Niedowład Ręki”) nie ma na stronie wśród Kalectw, więc nazwy cech sprawdzamy tylko dla nóg.
+      if (grupa === "nogi") assert.ok(cechy.includes(`kalectwo: ${m[1].toLowerCase()}`), `brak cechy Kalectwo: ${m[1]}`);
+    }
+  }
+});
+
 test("rany: części ciała, Fizyczne wśród obrażeń, najniższe Zdrowie", () => {
   assert.deepEqual([1, 2, 3, 4, 5, 6].map(grupaCiala), ["glowa", "tulow", "rece", "rece", "nogi", "nogi"]);
   assert.ok(byloFizyczne([{ typDocelowy: "obuchowe", wynik: 2 }, { typDocelowy: "fizyczne", wynik: 1 }]));
@@ -431,6 +447,14 @@ test("Oślepiony atakowany z niesąsiedniego pola jest jak Zaskoczony", () => {
   assert.equal(zaskoczonyWObronie({ oslepienie: true, niesasiedni: false }), false);
   assert.equal(zaskoczonyWObronie({ oslepienie: false, niesasiedni: true }), false);
   assert.equal(zaskoczonyWObronie({ zaskoczenie: true }), true);
+});
+
+test("Rozproszony jest jak Zaskoczony tylko przy ataku (Rozpraszający Krzyk)", () => {
+  assert.equal(zaskoczonyWObronie({ rozproszenie: true }), true);
+  assert.equal(zaskoczonyWObronie({ rozproszenie: true, atak: false }), false);
+  assert.equal(zaskoczonyWObronie({ rozproszenie: false }), false);
+  // Zaskoczenie działa też w teście spornym bez ataku.
+  assert.equal(zaskoczonyWObronie({ zaskoczenie: true, atak: false }), true);
 });
 
 test("Hart, Zwinność i Odskok: wzory z karty Roll20", () => {
@@ -612,6 +636,41 @@ test("Zaskoczenie na starcie: zasada domowa obejmuje wszystkich, Tura Zaskoczeni
   assert.equal(czyZaskoczony({ nieprzygotowany: true, runda: 1 }), false);
 });
 
+test("dwie tury bestii: od Intuicji 6, druga z inicjatywą o 10 mniejszą, bez własnego rzutu", () => {
+  assert.deepEqual([1, 5, 6, 7, undefined].map(turyBestii), [1, 1, 2, 2, 1]);
+  // Królowa Kikimor (Intuicja 6) ma dwie tury, Wilk (Intuicja 2) jedną.
+  assert.equal(bestia({ sila: 3, zrecznosc: 6, krzepa: 6, wola: 1, intelekt: 2, intuicja: 6 }).bestia.tury, 2);
+  assert.equal(bestia({ sila: 3, zrecznosc: 3, krzepa: 3, intelekt: 1, intuicja: 2 }).bestia.tury, 1);
+  assert.equal(inicjatywaDrugiejTury(17), 7);
+  assert.equal(inicjatywaDrugiejTury(4), -6);
+  assert.equal(inicjatywaDrugiejTury(null), null);
+  const u = [{ id: "k1", inicjatywa: null }, { id: "k2", drugaTura: "k1", inicjatywa: null }, { id: "w", inicjatywa: null },
+    { id: "s1", inicjatywa: 12 }, { id: "s2", drugaTura: "s1", inicjatywa: 2 }, { id: "sierota", drugaTura: "brak", inicjatywa: null }];
+  // „Rzuć dla wszystkich”: druga tura rzuca przez pierwszą, raz.
+  assert.deepEqual(idsDoRzutuInicjatywy(["k1", "k2", "w"], u), ["k1", "w"]);
+  assert.deepEqual(idsDoRzutuInicjatywy(["k2"], u), ["k1"]);
+  // Pierwsza tura ma już wynik: druga nie rzuca. Druga tura bez pierwszej rzuca sama.
+  assert.deepEqual(idsDoRzutuInicjatywy(["s2", "sierota"], u), ["sierota"]);
+});
+
+test("druga tura bestii: znaczniki MG z pierwszej tury, ukrycie i pokonanie przechodzą na drugą", async () => {
+  const { uczestnikZeZnacznikami, zmianyDrugiejTury } = await import("../module/walka/druga-tura.mjs");
+  const { SYSTEM_ID } = await import("../module/config.mjs");
+  const walka = { combatants: new Map() };
+  const uczestnik = (id, flagi) => ({ id, parent: walka, getFlag: (sys, k) => (sys === SYSTEM_ID ? flagi[k] : undefined) });
+  const pierwsza = uczestnik("k1", { nieprzygotowany: true });
+  const druga = uczestnik("k2", { drugaTura: "k1" });
+  const sierota = uczestnik("k3", { drugaTura: "brak" });
+  for (const c of [pierwsza, druga, sierota]) walka.combatants.set(c.id, c);
+  assert.equal(uczestnikZeZnacznikami(druga), pierwsza);
+  assert.equal(uczestnikZeZnacznikami(pierwsza), pierwsza);
+  assert.equal(uczestnikZeZnacznikami(sierota), sierota);
+  // Ukrycie i pokonanie jak w pierwszej turze, inicjatywa o 10 mniejsza; bez zmian, gdy już się zgadza.
+  assert.deepEqual(zmianyDrugiejTury({ initiative: 15, hidden: true, defeated: false }, { hidden: true }, { initiative: 5, hidden: false }), { hidden: true });
+  assert.deepEqual(zmianyDrugiejTury({ initiative: 15, defeated: true }, { defeated: true, initiative: 15 }, { initiative: null, defeated: false }), { initiative: 5, defeated: true });
+  assert.deepEqual(zmianyDrugiejTury({ initiative: 15, hidden: false }, { hidden: false, name: "x" }, { initiative: 5, hidden: false }), {});
+});
+
 import { MODYFIKATORY_DOMYSLNE, STANY } from "../module/config.mjs";
 
 test("domyślne modyfikatory: wartości z zasad i własne wartości postaci", () => {
@@ -781,9 +840,9 @@ test("atut „zamianaUmiejetnosci”: inna umiejętność jako różnica puli, t
   // Walka Wręcz (Siła 2 + 1) → Akrobatyka (Zręczność 4 + 2): +3, zaznaczone; tak samo w ataku bez broni.
   assert.deepEqual(wiersz({ umiejetnosc: "walkaWrecz", atrybut: "sila" }), [["Stado Rosoch", 3, true, "zrecznosc", "akrobatyka"]]);
   assert.deepEqual(wiersz({ umiejetnosc: "walkaWrecz", atrybut: "sila", bron: { nazwa: "Bez broni", rodzaje: [] } }).length, 1);
-  // Szkoła Dębu: tylko Szablą, atrybut broni zostaje (Zręczność 4 + 3 − (4 + 1) = 2).
+  // Szkoła Dębu: tylko Szablą, atrybutem Broni Ciężkiej (Siła 2 + 3 − (Zręczność 4 + 1) = 0).
   assert.deepEqual(wiersz({ umiejetnosc: "bronLekka", atrybut: "zrecznosc", bron: { nazwa: "Szabla po dziadku", rodzaje: ["sieczna"] } }),
-    [["Szkoła Dębu", 2, true, "zrecznosc", "bronCiezka"]]);
+    [["Szkoła Dębu", 0, false, "sila", "bronCiezka"]]);
   assert.deepEqual(wiersz({ umiejetnosc: "bronLekka", atrybut: "zrecznosc", bron: { nazwa: "Rapier", rodzaje: [] } }), []);
   assert.deepEqual(wiersz({ umiejetnosc: "bronLekka", atrybut: "zrecznosc" }), []);
   // Cel „atak” z rodzajem broni: tylko broń palna; mniej kości = wiersz niezaznaczony.
@@ -1066,7 +1125,7 @@ test("inny wynik ataku: wiersze Przytłaczającej Siły, Dwóch Sztychów i Rozp
   assert.deepEqual(wierszeWynikuAtaku(ps, null, { sila: 3, obrazeniaBroni: 4 }).map(w => w.pudlo), [2]);
   assert.equal(wierszeWynikuAtaku([], null, { sila: 3 }).length, 0);
   assert.deepEqual(wierszeWynikuAtaku([], { skrypt: "dwaSztychy" }, { obrazeniaBroni: 4 }).map(w => w.premiaBroni), [-4]);
-  assert.equal(wierszeWynikuAtaku([], { skrypt: "rozpoznanieGruntu" }).at(0).bezObrazen, true);
+  assert.equal(wierszeWynikuAtaku([], { skrypt: "rozpoznanieGruntu" }).at(0).celowaniePoTrafieniu, true);
   assert.equal(atakBezCelowania({ skrypt: "rozpoznanieGruntu" }), true);
   assert.equal(atakBezCelowania(null), false);
 });
@@ -1078,8 +1137,9 @@ test("karta ataku: obrażenia przy pudle przez Odporność, trafienie bez obraż
   assert.equal(pudlo.trafienie, false);
   assert.deepEqual(pudlo.obrazenia.map(o => [o.typ, o.wynik]), [["obuchowe", 1]]);
   assert.equal(wynikCelu(karta({}), { obrona }, { sukcesy: 1 }).obrazenia, undefined);
+  // Karta ataku sprzed zmiany (bezObrazen): obrażenia z samych Przebić (4 − 3 = 1, Pancerz 2 zdejmuje) i Celowanie.
   const bez = wynikCelu(karta({ bezObrazen: true }), { obrona }, { sukcesy: 4 });
-  assert.deepEqual([bez.trafienie, bez.celowanie, bez.obrazenia.length], [true, true, 0]);
+  assert.deepEqual([bez.trafienie, bez.celowanie, bez.obrazenia[0].wynik], [true, true, 0]);
   // Dwa Sztychy: obrażenia broni 0, zostaje Przebicie (4 − 3 = 1) minus Pancerz.
   const sztych = wynikCelu(karta({ premiaBroni: -4 }), { obrona: { ...obrona, pancerz: 0 } }, { sukcesy: 4 });
   assert.equal(sztych.obrazenia[0].wynik, 1);
@@ -1137,8 +1197,8 @@ test("preparaty w walce: pozycje okna ataku, efekt na celu i na atakującym (Pod
   assert.deepEqual(preparatyCelu(efekty, null), []);
   assert.deepEqual(preparatyCelu(efekty, { trafienie: false }).map(p => p.nazwa), ["Oliwa z Sennika"]);
   assert.deepEqual(preparatyCelu(efekty, { trafienie: true }).map(p => p.nazwa), ["Ognista Oliwa", "Oliwa z Sennika"]);
-  // Trafienie bez obrażeń (Rozpoznanie Gruntu) nie przenosi oliwy z trafienia.
-  assert.deepEqual(preparatyCelu(efekty, { trafienie: true, celowanie: true }).map(p => p.nazwa), ["Oliwa z Sennika"]);
+  // Rozpoznanie Gruntu to zwykłe trafienie (obrażenia z Przebić): oliwa z trafienia działa.
+  assert.deepEqual(preparatyCelu(efekty, { trafienie: true, celowanie: true }).map(p => p.nazwa), ["Ognista Oliwa", "Oliwa z Sennika"]);
   // Obrońca: Salamandra przy każdym ataku, Ropucha tylko przy trafieniu i z dopiskiem o ugryzieniu.
   assert.deepEqual(preparatyObroncy(prep, { trafienie: false }).map(p => p.nazwa), ["Oliwa z Sennika"]);
   assert.deepEqual(preparatyObroncy(prep, { trafienie: true }).map(p => [p.nazwa, p.warunek]),
@@ -1230,11 +1290,17 @@ test("Charyzmatyczna Obrona: atrybut zamiast premii Tarczy w Zasłonie", () => {
   const s = postac({ charyzma: 3 });
   policzPochodne(s, { atuty: e, tarcze: [{ zaslona: 2 }] });
   assert.equal(s.zaslona.tarcza, 2);
-  assert.equal(s.zaslona.wartosc, 1 + 2);
+  assert.equal(s.zaslona.wartosc, 2);
   assert.deepEqual(zamianyZaslony(e, { pule: { charyzma: 3 }, tarcza: s.zaslona.tarcza }).map(w => [w.etykieta, w.wartosc, w.aktywne, w.zamiast]),
     [["Charyzmatyczna Obrona", 1, true, "tarcza"]]);
-  // Bez tarczy cała Charyzma dochodzi do Zasłony.
-  assert.equal(zamianyZaslony(e, { pule: { charyzma: 3 } })[0].wartosc, 3);
+  // Bez tarczy Charyzma zastępuje podstawowe 1: Zasłona 1 + (3 − 1) = 3, tyle co z Kałkanem.
+  const bez = postac({ charyzma: 3 });
+  policzPochodne(bez, { atuty: e });
+  assert.equal(bez.zaslona.zastepowana, 1);
+  assert.equal(bez.zaslona.wartosc + zamianyZaslony(e, { pule: { charyzma: 3 }, tarcza: bez.zaslona.zastepowana })[0].wartosc, 3);
+  assert.equal(s.zaslona.wartosc + zamianyZaslony(e, { pule: { charyzma: 3 }, tarcza: s.zaslona.zastepowana })[0].wartosc, 3);
+  // Charyzma 1 bez tarczy nic nie daje: pozycja niezaznaczona.
+  assert.equal(zamianyZaslony(e, { pule: { charyzma: 1 }, tarcza: 1 })[0].aktywne, false);
   // Tarcza daje więcej niż Charyzma: pozycja jest, ale niezaznaczona, bo zabrałaby kości.
   assert.deepEqual(zamianyZaslony(e, { pule: { charyzma: 1 }, tarcza: 2 }).map(w => [w.wartosc, w.aktywne]), [[-1, false]]);
   assert.deepEqual(zamianyZaslony(efektyAtutow([atut("X", [efekt("zamiana", "parowanie", { atrybut: "sila" })])]), { pule: {} }), []);
@@ -1302,6 +1368,14 @@ test("efekty Akcji Dodatkowej bestii działają tylko w ataku z jej przycisku i 
   assert.deepEqual(z.map(x => [x.zrodlo, x.zawsze]), [["Atak Dziobem", true], ["Lot", false], ["Osaczenie", false]]);
   // Atak z innej akcji też go nie ma.
   assert.deepEqual(efektyAtaku(e, { itemId: "inna", nazwa: "Szarża" }).map(x => x.zrodlo), ["Lot", "Osaczenie"]);
+});
+
+test("Zamaszysty Atak Lwa (koszt „akcja”, skrypt ataku): Obrażenia Ogłuszające tylko w ataku z jego przycisku", () => {
+  const e = efektyAtutow([{ id: "zam", name: "Zamaszysty Atak", system: { rodzaj: "akcja", kosztAkcji: "akcja", skrypt: "zamaszystyAtakBestii",
+    efekty: [{ rodzaj: "obrazenia", cel: "wszystkie", typ: "obuchowe", zawsze: false }] } }]);
+  assert.equal(e[0].akcjaAtaku, "zam");
+  assert.deepEqual(efektyAtaku(e, null), []);
+  assert.equal(efektyAtaku(e, { itemId: "zam", nazwa: "Zamaszysty Atak" })[0].zawsze, true);
 });
 
 test("kara za Ciemność: Nocny Łowca zdejmuje karę, Srebrnooki ją zmniejsza", () => {

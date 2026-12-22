@@ -3,12 +3,22 @@
  * Bez globali Foundry (testy w Node).
  */
 import { ATRYBUTY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
-import { kosciInicjatywy } from "./inicjatywa.mjs";
+import { kosciInicjatywy, turyBestii } from "./inicjatywa.mjs";
 import { MAX_CELOWANIA } from "./celowanie.mjs";
 import { premieStatystyk, premieLimitow, atrybutUnikuZAtutow, pancerzZamiastZbroi, mutacjeZAtutow, premieAtrybutow } from "./atuty.mjs";
 import { policzMagie, poziomAlchemii } from "./magia.mjs";
 
 const n = v => Number(v) || 0;
+
+/**
+ * Tarcza zapisana przed poprawką (Kałkan, Tarcza, Pawęż z Parowaniem 0): premia tarczy działa tak samo w Zasłonie
+ * i Parowaniu, więc Parowanie 0 przy premii Zasłony dostaje tę premię. Zmienia przekazany obiekt.
+ * @param {{zaslona?: number, parowanie?: number}} dane  źródło danych tarczy
+ */
+export function migrujTarcze(dane) {
+  if (dane && n(dane.zaslona) > 0 && "parowanie" in dane && n(dane.parowanie) === 0) dane.parowanie = n(dane.zaslona);
+  return dane;
+}
 const suma = lista => (lista ?? []).reduce((s, x) => s + n(typeof x === "object" ? x.wartosc : x), 0);
 
 /** Bazy Zdrowia z listy „Sposób naliczania Zdrowia”. */
@@ -69,12 +79,16 @@ export function policzPochodne(s, p = {}) {
   s.obrona.wartosc = pule.zrecznosc + pule.intuicja + pancerze.reduce((a, x) => a + n(x.obrona), 0)
     + suma(s.obrona.bonusy) + zAtrybutow(s.obrona.atrybuty) + n(s.obrona.mod) + za("obrona");
 
-  // Zasłona i Parowanie: podstawa (1) + tarcze + bonusy + atrybuty + mod.
-  // `tarcza`: sama premia z tarcz (Charyzmatyczna Obrona zastępuje ją atrybutem w oknie obrony).
+  // Zasłona i Parowanie: „1 lub bonus wynikający z Tarczy” (walka.md): bez tarczy podstawa (1), z używaną tarczą jej
+  // premia zamiast podstawy; do tego bonusy + atrybuty + mod.
+  // `tarcza`: sama premia z tarcz. `zastepowana`: część z zasady „1 lub bonus z Tarczy” (z tarczą jej premia, bez
+  // tarczy podstawa); Charyzmatyczna Obrona zastępuje ją atrybutem w oknie obrony.
+  const zTarcza = tarcze.length > 0;
   s.zaslona.tarcza = tarcze.reduce((a, x) => a + n(x.zaslona), 0);
-  s.zaslona.wartosc = n(s.zaslona.podstawa) + s.zaslona.tarcza
+  s.zaslona.zastepowana = zTarcza ? s.zaslona.tarcza : n(s.zaslona.podstawa);
+  s.zaslona.wartosc = s.zaslona.zastepowana
     + suma(s.zaslona.bonusy) + zAtrybutow(s.zaslona.atrybuty) + n(s.zaslona.mod) + za("zaslona");
-  s.parowanie.wartosc = n(s.parowanie.podstawa) + tarcze.reduce((a, x) => a + n(x.parowanie), 0)
+  s.parowanie.wartosc = (zTarcza ? tarcze.reduce((a, x) => a + n(x.parowanie), 0) : n(s.parowanie.podstawa))
     + suma(s.parowanie.bonusy) + zAtrybutow(s.parowanie.atrybuty) + n(s.parowanie.mod) + za("parowanie");
 
   // Unik: atrybut (domyślnie Zręczność, atut „zamiana: unik” go zastępuje) + bonusy + atrybuty + mod.
@@ -157,7 +171,8 @@ export function policzPochodne(s, p = {}) {
  * - Atak (pula) = Siła + Zręczność, Obrażenia = Siła;
  * - Życie = Krzepa² (sposób naliczania „bestia”), Ruch = Krzepa (sposób ruchu „krzepa”) – ustawiane w danych;
  * - Poziom Umiejętności = Intelekt, więc pula każdej umiejętności = atrybut + Intelekt;
- * - limity Akcji i Reakcji z bloku bestii.
+ * - limity Akcji i Reakcji z bloku bestii;
+ * - tury w rundzie z Intuicji (Intuicja 6: dwie tury, walka/druga-tura.mjs).
  * @param {object} s   system bestii
  * @param {object} [p] jak w policzPochodne
  */
@@ -173,5 +188,6 @@ export function policzPochodneBestii(s, p = {}) {
   s.akcje.max = n(b.akcje) + limity.akcje;
   s.reakcje.max = n(b.reakcje) + limity.reakcje;
   b.dzialaniaPoziom = Math.max(1, Math.min(3, pule.intelekt));
+  b.tury = turyBestii(pule.intuicja);
   return s;
 }

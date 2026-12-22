@@ -49,10 +49,15 @@ cechy:
     rodzaj: akcja
     kosztAkcji: akcja
     img: icons/weapons/fist/claw-cloth-brown.webp
+    skrypt: zamaszystyAtakBestii
     opis: |-
       **Akcja.** Bestia wykonuje zamaszysty atak, trafiając 3 sąsiadujące pola. Ten Atak zadaje Obrażenia Ogłuszające.
 
-      *W Foundry: przycisk przy nazwie „Zamaszysty Atak” zużywa Akcję i pisze w czacie, bez okna ataku. Rzut ataku na 3 sąsiednie pola i Obrażenia Ogłuszające rozstrzyga MG.*
+      *W Foundry: przycisk zużywa Akcję i otwiera okno ataku na najwyżej 3 cele, bez kary do obrażeń, a obrażenia są Ogłuszające (na karcie: Obuchowe). Czy cele stoją na sąsiednich polach, pilnuje MG.*
+    efekty:
+      - obrazenia: wszystkie
+        typ: obuchowe
+        zawsze: false
   - nazwa: Skok
     rodzaj: akcja
     kosztAkcji: reakcja

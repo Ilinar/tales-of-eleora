@@ -29,7 +29,7 @@ export const POLA = {
     obrazenia: liczba, obrazeniaAtrybut: { ...wybor(ATRYBUTY), pusty: true }, typObrazen: { ...wybor(TYPY_OBRAZEN), pole: "typ" },
     drugiTyp: { ...wybor(TYPY_OBRAZEN), pusty: true }, drugieObrazenia: liczba,
     rodzaje: lista(RODZAJE_BRONI), progStanu: liczba, poziomStanu: liczba, penetracjaMod: liczba, nadwyzkaPenetracji: liczba, zasieg: tekst, amunicja: liczba, przeladowanie: liczba, progZaciecia: liczba, modStaly: liczba,
-    reakcje: tekst, cena: tekst, ciezar: liczba, improwizowana: { typ: "tak/nie" },
+    reakcje: tekst, cena: tekst, ciezar: liczba, improwizowana: { typ: "tak/nie" }, naturalna: { typ: "tak/nie" },
     progEfektu: liczba, czasowy: { typ: "czasowy", coIle: true }
   },
   pancerz: { kategoria: { ...wybor(KATEGORIE_PANCERZA), pusty: true }, obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
@@ -156,7 +156,8 @@ function sprawdzPole(klucz, def, wartosc) {
 
 /**
  * Efekty atutu, archetypu, typu albo plemienia (punkty zaczepienia, config.EFEKTY_ATUTOW). Każda pozycja listy ma
- * jeden klucz rodzaju z celem, np. „- statystyka: pancerz” + „wartosc: 1”. Reakcja: „- reakcja: Nazwa reakcji” + „opis: …”.
+ * jeden klucz rodzaju z celem, np. „- statystyka: pancerz” + „wartosc: 1”. Reakcja: „- reakcja: Nazwa reakcji” + „opis: …”,
+ * a „atak: okazyjny”, gdy ta reakcja to Atak Okazyjny (przycisk otwiera okno ataku i zużywa Reakcję, np. Kontra).
  * Darmowe działanie: „- darmowe: atakOkazyjny” + opcjonalnie „nazwa: …” (pozycja na liście akcji), „opis: …” (kiedy wolno)
  * i „zasob: brawura|lza” (użycie wydaje 1 Kość Brawury albo 1 Łzę Svara).
  * Komenda Zwierzęcego Towarzysza: „- komenda: atak|atakBezLimitu|atakOkazyjny|obrona|przeczucie|opis” + „nazwa: …”
@@ -165,7 +166,7 @@ function sprawdzPole(klucz, def, wartosc) {
  * (statystyka, pula, ochrona w efekcie Komendy Broń się); właściciel z niego nie korzysta.
  * Stan po trafieniu: „- stan: krwawienie” + opcjonalnie wartosc (poziom), prog (najmniej obrażeń), typ (typ obrażeń
  * trafienia), atak, rodzajBroni (np. sieczna), coIlePrzebic (+1 poziom za każde tyle Przebić) i zawsze.
- * Celowanie: „- celowanie: oznaczenie|obrazenia|penetracja|obrona” + wartosc (i zawsze) albo „- celowanie: precyzja”
+ * Celowanie: „- celowanie: oznaczenie|obrazenia|penetracja|wyrwanie|obrona” + wartosc (i zawsze) albo „- celowanie: precyzja”
  * (bez liczby); limit Celowania na jednym przeciwniku: „- limit: celowanie”.
  * Koszt rozwoju: „- kosztRozwoju: krzepa” + wartosc (PD więcej za każdy poziom) i/lub mnoznik (zamiast 10 × nowy
  * poziom); „- kosztRozwoju: nowaUmiejetnosc” + wartosc (PD więcej za naukę umiejętności od zera).
@@ -174,7 +175,7 @@ function sprawdzPole(klucz, def, wartosc) {
  * (którą testujesz zamiast niej), opcjonalnie rodzajBroni i nazwaBroni (fragment nazwy broni) i zawsze.
  * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, obrazenia i stan),
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
- * atak (rodzaj ataku, bron i stan), odPoziomu (1–10, tylko archetyp i typ), rosnie (true/false, tylko w „czasowy”:
+ * atak (rodzaj ataku: bron, stan i pula; przy reakcji tylko „okazyjny”), odPoziomu (1–10, tylko archetyp i typ), rosnie (true/false, tylko w „czasowy”:
  * mnoży się przez wynik użycia), nazwa (tylko darmowe), zaKazde i coIle (premia zależna od liczby: pula i bron
  * bez Krwawienia i Oszołomienia).
  * @param {object[]} lista
@@ -313,6 +314,8 @@ function sprawdzEfekty(lista, def = {}) {
       if (wynik.umiejetnosc === wynik.cel) throw new Error(`${gdzie}: „umiejetnosc” musi być inna niż zwykła („${wynik.cel}”)`);
       if (e.wartosc !== undefined) throw new Error(`${gdzie}: „zamianaUmiejetnosci” nie ma liczby, usuń „wartosc”`);
       if (e.rodzajBroni !== undefined) wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
+      // Atrybut podany wprost w opisie atutu („Atrybut+Umiejętność”); bez niego test idzie atrybutem nowej umiejętności.
+      if (e.atrybut !== undefined) wynik.atrybut = sprawdzPole(`${gdzie}: atrybut`, wybor(ATRYBUTY), e.atrybut);
       if (e.nazwaBroni !== undefined) {
         if (typeof e.nazwaBroni !== "string" || !e.nazwaBroni.trim()) throw new Error(`${gdzie}: „nazwaBroni” to fragment nazwy broni, np. „Szabla”`);
         wynik.nazwaBroni = e.nazwaBroni.trim();
@@ -343,9 +346,13 @@ function sprawdzEfekty(lista, def = {}) {
       // Dlatego na razie zamiana tylko w tej samej grupie (fizyczny albo psychiczny).
       const stary = UMIEJETNOSCI[wynik.cel]?.atrybut;
       if (stary && ATRYBUTY[stary].grupa !== ATRYBUTY[wynik.atrybut].grupa) throw new Error(`${gdzie}: zamiana „${stary}” na „${wynik.atrybut}” zmienia grupę atrybutu (fizyczny/psychiczny); system obsługuje na razie tylko zamianę w tej samej grupie`);
-    } else if (e.atrybut !== undefined) throw new Error(`${gdzie}: „atrybut” działa tylko przy „zamiana”`);
-    if (e.atak !== undefined) {
-      if (!["bron", "stan", "pula"].includes(rodzaj)) throw new Error(`${gdzie}: „atak” działa tylko przy „bron”, „stan” i „pula”`);
+    } else if (e.atrybut !== undefined && rodzaj !== "zamianaUmiejetnosci") throw new Error(`${gdzie}: „atrybut” działa tylko przy „zamiana” i „zamianaUmiejetnosci”`);
+    if (e.atak !== undefined && rodzaj === "reakcja") {
+      // Reakcja, która jest Atakiem Okazyjnym (Kontra, Bum…): przycisk otwiera okno ataku i zużywa Reakcję.
+      if (e.atak !== "okazyjny") throw new Error(`${gdzie}: przy „reakcja” pole „atak” może mieć tylko wartość „okazyjny” (reakcja to Atak Okazyjny)`);
+      wynik.atak = "okazyjny";
+    } else if (e.atak !== undefined) {
+      if (!["bron", "stan", "pula"].includes(rodzaj)) throw new Error(`${gdzie}: „atak” działa tylko przy „bron”, „stan”, „pula” i „reakcja”`);
       if (!maWarunekAtaku(wynik)) throw new Error(CELE_OBRONY_PULI.includes(wynik.cel)
         ? `${gdzie}: „atak” nie działa przy kościach do obrony („pula: ${wynik.cel}”): okno obrony nie wie, jaki to atak`
         : `${gdzie}: „atak” nie działa przy „pula: ${wynik.cel}”: ten rzut nie jest atakiem`);
@@ -391,7 +398,7 @@ function sprawdzEfekty(lista, def = {}) {
 const tryb = { typ: "wybor", opcje: TRYBY_POCZATKU };
 const POLA_POCZATKU = {
   sakiewka: tryb, gryfy: liczba, grosze: liczba, zakupy: tryb, limitGryfow: liczba, umiejetnosci: { typ: "umiejetnosci" },
-  daje: { typ: "nazwy" }, zabiera: { typ: "nazwy" }, bezEkwipunku: { typ: "tak/nie" }
+  daje: { typ: "nazwy" }, zabiera: { typ: "nazwy" }, bezEkwipunku: { typ: "tak/nie" }, bezUmiejetnosciStanu: { typ: "tak/nie" }
 };
 
 /** Co atut daje albo zabiera na początku gry (pole „poczatek”, module/rules/poczatek.mjs). */

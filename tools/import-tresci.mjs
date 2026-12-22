@@ -79,7 +79,11 @@ function efektDoPliku(e, { cecha = false } = {}) {
     if (e.atrybut || !e.umiejetnosc) w.atrybut = e.atrybut;
     else w.umiejetnosc = e.umiejetnosc;
   }
+  // Atrybut podany wprost w opisie atutu (inny niż atrybut nowej umiejętności).
+  if (rodzaj === "zamianaUmiejetnosci" && e.atrybut) w.atrybut = e.atrybut;
   if (maWarunekAtaku(e) && e.atak) w.atak = e.atak;
+  // Reakcja, która jest Atakiem Okazyjnym (Kontra, Bum).
+  if (rodzaj === "reakcja" && e.atak === "okazyjny") w.atak = "okazyjny";
   if (rodzaj === "pula") {
     if (w.atak === "celowanie" && e.prog > 0) w.prog = e.prog;
     if (e.rodzajBroni && maRodzajBroniPuli(e)) w.rodzajBroni = e.rodzajBroni;
@@ -140,6 +144,7 @@ function poczatekDoPliku(p) {
     ...(p.zakupy && { zakupy: p.zakupy, limitGryfow: p.limitGryfow ?? 0 }),
     ...(lista(p.umiejetnosci).length && { umiejetnosci: umiejetnosciDoPliku(p.umiejetnosci) }),
     ...(p.bezEkwipunku && { bezEkwipunku: true }),
+    ...(p.bezUmiejetnosciStanu && { bezUmiejetnosciStanu: true }),
     ...(daje.length && { daje }), ...(zabiera.length && { zabiera })
   };
 }

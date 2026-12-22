@@ -385,10 +385,11 @@ export const EFEKTY_ATUTOW = {
   // `zasob` (ZASOBY): użycie wydaje 1 Kość Brawury albo 1 Łzę Svara (Brawurowy Popis, Łzy Svara).
   darmowe:    { cele: Object.keys(DARMOWE_DZIALANIA) },
   // Celowanie (rules/atuty.mjs → wierszeCelowaniaZAtutow): `oznaczenie` +kości przy ataku na Oznaczony cel (Wyraźny
-  // Znak), `obrazenia`/`penetracja` +wartość za każdy poziom Celowania zużyty w ataku, `obrona` +kości Obrony za każdy
+  // Znak), `obrazenia`/`penetracja` +wartość za każdy poziom Celowania zużyty w ataku, `wyrwanie` osobne obrażenia
+  // Fizyczne (wartość za każdy zużyty poziom), które Pancerz zmniejsza osobno od trafienia (Wyrwanie), `obrona` +kości Obrony za każdy
   // poziom Celowania na atakującym (Celna Obrona), `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy
   // postać ma założoną broń z Precyzją (Wieczna Precyzja).
-  celowanie:  { cele: ["oznaczenie", "obrazenia", "penetracja", "obrona", "precyzja"] },
+  celowanie:  { cele: ["oznaczenie", "obrazenia", "penetracja", "wyrwanie", "obrona", "precyzja"] },
   // Koszt rozwoju (rules/rozwoj.mjs → zmianyKosztu): przy atrybucie `wartosc` to PD więcej za każdy poziom (Delikatny),
   // a `mnoznik` zastępuje zwykły mnożnik „× nowy poziom” (Łabędziej Krwi); `nowaUmiejetnosc`: PD więcej za naukę
   // umiejętności od zera (Stary).
@@ -551,7 +552,9 @@ export const PREPARATY_ATUTOW = {
   ropucha: { rodzaj: "trucizna", koszt: "akcja", tury: 0, koniec: "turaUzywajacego", gdyAtakowany: "trafienie", warunek: "EL.Preparat.ugryzienie" }
 };
 
-export const WARUNKI_ATAKU = ["bezBroni", "wrecz", "dystans", "okazyjny", "celowanie"];
+// „bezBroniBialej”: atak pięściami albo częścią ciała z mutacji (broń z polem `naturalna`: Kły, Szczypce, Niedźwiedzia
+// Łapa), nigdy bronią białą (Dotknięty Mgłą: Szpony).
+export const WARUNKI_ATAKU = ["bezBroni", "bezBroniBialej", "wrecz", "dystans", "okazyjny", "celowanie"];
 
 /** Cele kości do obrony: okno obrony nie zna ataku, więc warunek `atak` przy nich nie działa. */
 export const CELE_OBRONY_PULI = ["obrona", "unik", "parowanie"];

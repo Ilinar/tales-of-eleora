@@ -246,8 +246,7 @@ function stanKarty(message, d) {
   }));
   const atak = karta.atak?.cele.map(c => {
     const wynik = wynikCelu(karta, c, ocena);
-    // Trafienie bez obrażeń (Rozpoznanie Gruntu) nie przenosi efektów broni ani preparatów.
-    return { aktor: c.aktor, trafiony: !!wynik?.trafienie && !wynik.celowanie, obrazenia: wynik?.obrazenia?.[0]?.wynik ?? 0 };
+    return { aktor: c.aktor, trafiony: !!wynik?.trafienie, obrazenia: wynik?.obrazenia?.[0]?.wynik ?? 0 };
   });
   return { zdany, cele: celeNakladania({ zdany, spor, sporZMenu: !!karta.spor?.zMenu, atak, prog: d.prog, kazdyCel: !!d.kazdyCel }, d.cele) };
 }

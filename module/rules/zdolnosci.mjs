@@ -28,6 +28,18 @@ export function parsujKoszt(tekst) {
   return { rodzaj: wybor ? "wybor" : akcja ? "akcja" : "reakcja", nazwa, tekst: t };
 }
 
+/** Skrypty Akcji Dodatkowej bestii, które robią z niej atak bez względu na koszt (Zamaszysty Atak Lwa ma koszt „akcja”). */
+const SKRYPTY_ATAKU = new Set(["zamaszystyAtakBestii"]);
+
+/**
+ * Czy Akcja Dodatkowa bestii (`rodzaj: akcja`) otwiera okno ataku: koszt „akcja Ataku” albo skrypt ataku (SKRYPTY_ATAKU).
+ * @param {{rodzaj?: string, kosztAkcji?: string, skrypt?: string}} system
+ */
+export function akcjaZAtakiem(system) {
+  if (system?.rodzaj !== "akcja") return false;
+  return /^atak/i.test(parsujKoszt(system.kosztAkcji)?.nazwa ?? "") || SKRYPTY_ATAKU.has(system.skrypt);
+}
+
 const bezZnacznikow = html => String(html ?? "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "")
   .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"")
   .replace(/[ \t]+/g, " ").replace(/\n\s*/g, "\n").trim();
@@ -137,7 +149,8 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
     // Akcja dodatkowa z polem „kosztAkcji”: cały przedmiot to jedna pozycja (nazwa i opis przedmiotu).
     const kosztAkcji = item.system?.rodzaj === "akcja" ? parsujKoszt(item.system?.kosztAkcji) : null;
     if (kosztAkcji) dodaj({ nazwa: item.name, koszt: kosztAkcji, opis: item.system.opis ?? "" },
-      { zrodlo: "", grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#akcja` });
+      { zrodlo: "", grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#akcja`,
+        ...(akcjaZAtakiem(item.system) ? { wywolanie: "atak" } : {}) });
     // Wyłączenie atutu wyłącza tylko jego opis i efekty, nie przycisk Akcji dodatkowej.
     if (item.system?.aktywna === false) return;
     const komendy = (item.system?.efekty ?? []).filter(e => e.rodzaj === "komenda")
@@ -152,7 +165,11 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
     }
     for (const e of item.system?.efekty ?? []) {
       const opis = e.opis ? `<p>${escape(e.opis)}</p>` : "";
-      if (e.rodzaj === "reakcja") {
+      if (e.rodzaj === "reakcja" && e.atak === "okazyjny") {
+        // Atak Okazyjny z atutu (Kontra, Bum…): okno ataku, które zużywa Reakcję. Osobny klucz jak przy „darmowe”.
+        dodaj({ nazwa: e.nazwa || item.name, koszt: parsujKoszt("reakcja Ataku Okazyjnego"), opis },
+          { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#okazyjny`, wywolanie: "atak" });
+      } else if (e.rodzaj === "reakcja") {
         dodaj({ nazwa: e.nazwa || item.name, koszt: { rodzaj: "reakcja", nazwa: "", tekst: "reakcja" }, opis },
           { zrodlo: item.name, grupa, itemId: item.id, ...opcje });
       } else if (e.rodzaj === "darmowe") {
