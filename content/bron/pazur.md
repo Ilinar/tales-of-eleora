@@ -10,6 +10,8 @@ typObrazen: "fizyczne"
 rodzaje: ["kolna", "krotka"]
 zasieg: "1"
 cena: "1 G"
-reakcje: "Precyzja: Reakcja Celowania: wybierz przeciwnika – następny atak penetruje 1 pkt Pancerza oprócz bonusu z Celowania."
+reakcje: "Precyzja: W ramach tej reakcji możesz przygotować zabójczy atak. Wybierz przeciwnika – następny atak prócz bonusu z Celowania ominie 1 punkt Pancerza."
 ---
-Kolna: omija 1 pkt Pancerza.
+- Pazur jest bronią krótką – używając broni tego typu do Ataku, możesz wykonywać testy Walki Wręcz.
+- Pazur jest bronią Kolną – ten rodzaj broni jest przystosowany do walki z opancerzonymi przeciwnikami – omija 1 punkt Pancerza.
+- Ataki za pomocą pazura zadają Obrażenia Fizyczne.

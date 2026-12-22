@@ -9,4 +9,6 @@ odpornosc: 1
 ciezar: 1
 cena: "1 G"
 ---
+Przeszywanica lub przeszywka to miękki materiałowy pancerz – pikowany wełną kaftan zszytym z kilku warstw płótna lnianego lub jutowego. Przeszywanice są na tyle wygodne, że często nakłada się na nie inne pancerze.
 
+- Przeszywanica używana jako jedyna zbroja nie ma Ciężaru, za to gdy założysz na nią inny rodzaj pancerza, bardziej krępuje ruchy i zwiększa Ciężar o 1.

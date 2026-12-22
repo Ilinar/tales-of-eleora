@@ -10,6 +10,9 @@ typObrazen: "obuchowe"
 rodzaje: ["dwureczna", "drzewcowa", "obuchowa", "rzemieniowa"]
 zasieg: "2"
 cena: "75 g"
-reakcje: "Potężny Atak: Następny atak w tej turze zadaje dodatkowe obrażenia równe połowie Siły (zaokrąglone w górę)."
+reakcje: "Potężny Atak: W ramach tej reakcji możesz przygotować potężny atak. Następny atak w tej turze zada dodatkowe obrażenia równe połowie poziomu twojej Siły (zaokrąglając w górę)."
 ---
-Obuchowa: Oszołomienie. Rzemieniowa: przeciwnik nie może Parować.
+- Cep Bojowy jest bronią Obuchową – zadaje obrażenia Ogłuszające. Jeśli twój atak tą bronią zada przeciwnikowi co najmniej 4 punkty obrażeń, wywołuje Oszołomienie.
+- Dwuręczna – aby móc korzystać z tej broni, należy trzymać ją w obu dłoniach.
+- Cep Bojowy jest bronią Rzemieniową – broń tego typu składa się z rzemienia lub łańcucha, który pozwala omijać tarczę przeciwnika. Gdy atakujesz tą bronią, przeciwnik nie może użyć reakcji Parowania.
+- Używając Cepa Bojowego, masz dostęp do reakcji Potężny Atak.

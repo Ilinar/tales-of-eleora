@@ -9,4 +9,4 @@ odpornosc: 0
 ciezar: 2
 cena: "20 G"
 ---
-
+Kolczuga, inaczej zbroja kolcza, to pancerz wykonany z wielu splecionych ze sobą stalowych kółek.

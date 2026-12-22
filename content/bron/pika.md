@@ -10,6 +10,10 @@ typObrazen: "fizyczne"
 rodzaje: ["dwureczna", "drzewcowa", "kolna"]
 zasieg: "3"
 cena: "1 G"
-reakcje: "Pchnięcie: Zasięg następnego ataku tą bronią w tej turze rośnie o 1 m."
+reakcje: "Pchnięcie: W ramach tej reakcji przygotowujesz się do pchnięcia. Zasięg następnego ataku tą bronią w tej turze jest zwiększony o 1 metr."
 ---
-Drzewcowa: −2 kostki przy atakach na sąsiednie pola. Kolna: omija 1 pkt Pancerza.
+- Zasięg Piki to 3 metry
+- Dwuręczna – aby móc korzystać z tej broni, należy trzymać ją w obu dłoniach.
+- Drzewcowa – używanie tego rodzaju broni w zwarciu jest utrudnione. Gdy atakujesz pola sąsiadujące z zajmowanym przez ciebie, otrzymujesz karę – odejmij 2 kostki od puli ataku.
+- Kolna – Ten rodzaj broni jest przystosowany do walki z opancerzonymi przeciwnikami – omija 1 punkt Pancerza.
+- Używając piki, masz dostęp do reakcji Pchnięcie.

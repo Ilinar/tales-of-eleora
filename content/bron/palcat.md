@@ -10,6 +10,9 @@ typObrazen: "obuchowe"
 rodzaje: ["obuchowa", "szermiercza"]
 zasieg: "1"
 cena: "10 g"
-reakcje: "Precyzja: Reakcja Celowania: wybierz przeciwnika – następny atak penetruje 1 pkt Pancerza oprócz bonusu z Celowania."
+reakcje: "Precyzja: W ramach tej reakcji możesz przygotować zabójczy atak. Wybierz przeciwnika – następny atak prócz bonusu z Celowania ominie 1 punkt Pancerza."
 ---
-Szermiercza: +2 kostki do ataku, gdy używasz tylko tej broni. Obuchowa: Oszołomienie przy ≥4 obrażeniach.
+Palcaty to drewniane odpowiedniki szabli i pałaszy, wykorzystywane przez nowicjuszy w czasie treningów – mimo to w odpowiednich rękach mogą być śmiertelnie niebezpieczne.
+
+- Palcat to broń Szermiercza – używając tylko tej broni, otrzymujesz premię 2 kostek do ataku.
+- Palcat jest jednoręczną bronią Obuchową – zadaje obrażenia Ogłuszające. Jeśli twój atak tą bronią zada przeciwnikowi co najmniej 4 punkty obrażeń, wywołuje Oszołomienie.

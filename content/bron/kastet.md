@@ -10,6 +10,7 @@ typObrazen: "obuchowe"
 rodzaje: ["krotka", "obuchowa"]
 zasieg: "1"
 cena: "50 g"
-reakcje: "Potężny Atak: Następny atak w tej turze zadaje dodatkowe obrażenia równe połowie Siły (zaokrąglone w górę)."
+reakcje: "Potężny Atak: W ramach tej reakcji możesz przygotować potężny atak. Następny atak w tej turze zada dodatkowe obrażenia równe połowie poziomu twojej Siły (zaokrąglając w górę)."
 ---
-Obuchowa: przy ≥4 obrażeniach wywołuje Oszołomienie.
+- Kastet jest bronią krótką – walcząc bronią krótką, podczas Ataku możesz wykonywać testy Walki Wręcz.
+- Kastet jest bronią Obuchową – zadaje obrażenia Ogłuszające. Jeśli twój atak tą bronią zada przeciwnikowi co najmniej 4 punkty obrażeń, wywołuje Oszołomienie.

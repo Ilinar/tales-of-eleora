@@ -10,6 +10,8 @@ typObrazen: "obuchowe"
 rodzaje: ["obuchowa", "uniwersalna"]
 zasieg: "1"
 cena: "10 g"
-reakcje: "Potężny Atak: Następny atak w tej turze zadaje dodatkowe obrażenia równe połowie Siły (zaokrąglone w górę)."
+reakcje: "Potężny Atak: W ramach tej reakcji możesz przygotować potężny atak. Następny atak w tej turze zada dodatkowe obrażenia równe połowie poziomu twojej Siły (zaokrąglając w górę)."
 ---
-Obuchowa: Oszołomienie przy ≥4 obrażeniach.
+- Pałka jest jednoręczną bronią Obuchową – zadaje obrażenia Ogłuszające. Jeśli twój atak tą bronią zada przeciwnikowi co najmniej 4 punkty obrażeń, wywołuje Oszołomienie.
+- Pałak jest bronią Uniwersalną – może być używana zarówno jako broń Ciężka, jak i broń Lekka.
+- Używając pałki, możesz użyć Potężnego Ataku.

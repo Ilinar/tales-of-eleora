@@ -10,6 +10,8 @@ typObrazen: "fizyczne"
 rodzaje: ["drzewcowa", "kolna", "poltorareczna"]
 zasieg: "2"
 cena: "2 G"
-reakcje: "Pchnięcie: Zasięg następnego ataku tą bronią w tej turze rośnie o 1 m."
+reakcje: "Pchnięcie: W ramach tej reakcji przygotowujesz się do pchnięcia. Zasięg następnego ataku tą bronią w tej turze jest zwiększony o 1 metr."
 ---
-Drzewcowa: −2 kostki przy atakach na sąsiednie pola. Kolna: omija 1 pkt Pancerza. Dwuręcznie: +1 obrażenie.
+- Włócznia jest bronią Półtoraręczną. Gdy używasz jej jako broni dwuręcznej, jej obrażenia rosną o 1.
+- Włócznia jest bronią Drzewcową – używanie tego rodzaju broni w zwarciu jest utrudnione. Gdy atakujesz pola sąsiadujące z zajmowanym przez ciebie, otrzymujesz karę – odejmij 2 kostki od puli ataku.
+- Włócznia jest bronią Kolną – ten rodzaj broni jest przystosowany do walki z opancerzonymi przeciwnikami – omija 1 punkt Pancerza.

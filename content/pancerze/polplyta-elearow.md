@@ -9,4 +9,4 @@ odpornosc: 1
 ciezar: 4
 cena: "50 G"
 ---
-
+Półpłyta Elearów to po prostu samodzielny napierśnik od Płyty Elearów, zwykle noszony na Przeszywanicy lub na Żupanie Bojowym.

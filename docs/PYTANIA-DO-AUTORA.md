@@ -314,6 +314,15 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 - **Składniki**: opisy wielu oliw i pyłów mają skopiowany zestaw składników, inny niż w tabeli (np. Oliwa z Dusiołka,
   Pył z Bielunia).
 - **Petarda Ogłuszająca**: dwie różne receptury o tej samej nazwie (poziom 2 i 5).
+- **Kopia**: tabela broni podaje zasięg 4 m, a opis „Zasięg Kopii wynosi 3 metry”. System ma 4 z tabeli.
+- **Toporek**: tabela podaje rodzaj Półtoraręczny, a opis tej cechy nie wymienia. System liczy go jako Półtoraręczny.
+- **Czekan i Nadziak**: opis daje dwa sposoby walki (obuchem albo ostrzem, obuchem albo szpikulcem). Czy gracz wybiera
+  sposób przy każdym ataku? System liczy oba rodzaje naraz, a różnicę gracz poprawia sam. Tabela pisze „Czekan”,
+  nagłówek opisu „Czekan Bojowy”; system ma „Czekan”.
+- **Literówki w opisach broni** (w kompendium tak jak na stronie): Pałka „Pałak jest bronią Uniwersalną”, Miecz
+  „broń Uniwersala”, Tasak „bronią Sieczne”, „broń Sieczną” przy Czekocie, Berdyszu, Mieczu Dwuręcznym i Halabardzie,
+  Toporek „Topór jest bronią Sieczną”, Kusza i Celownik Samoróbki „zabójcze atak”, Przeszywanica „kaftan zszytym”.
+  W tabeli Berdysz jest „Dwuręczny”, a Halabarda „Dwuręczna//Drzewcowa”.
 
 ### Księga Bestii
 - **Bloki niezgodne ze wzorami**: Utopiec, Dorosła Kikimora i Królowa Kikimor (pozycje w części „Księga Bestii”).
