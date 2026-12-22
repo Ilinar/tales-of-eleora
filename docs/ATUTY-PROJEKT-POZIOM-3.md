@@ -105,7 +105,11 @@ Wariant 2, z tymi ustaleniami:
   wybucha, gdy ktoś na nie wejdzie, albo na reakcję Boom!; Ukryta Mina dokłada test Ukrywania.
 - **Sztandar** (Herold, typ Chorąży): Okrzyk rzucony na Sztandar działa na pola w promieniu 1 m, później 2 m i 3 m.
   Sojusznicy w obszarze mogą dostać 1 kość do Ataku albo Obrony, a postać wchodząca w obszar może dostać reakcję
-  Obdarowania.
+  Obdarowania. Obszar liczy się od pola Sztandaru: gdy chorąży go trzyma, od pola chorążego, a gdy Sztandar jest
+  wbity, od pola, na którym stoi. 1 m to pola sąsiednie, a chorąży trzymający Sztandar też jest w obszarze
+  (Siła Symbolu: „wszyscy sojusznicy (i ty) w jego obszarze”).
+- **Pył i Oliwa działają na każdego w obszarze**, także na rzucającego i jego sojuszników. Gdy efekt ma dotyczyć tylko
+  wrogów, strona pisze to wprost („każdy przeciwnik” w Duszącej Mieszance).
 - **Kogo dotyczy:** Alchemik (Cień, Piroman, Saper i Droga Motyla u Mazari) oraz Herold (Chorąży), razem ok. 26
   zdolności, do tego atuty Wybuch, Rozpylanie i Roznoszenie Pyłu, a w opisie Rozsypanie, Ukryta Mina i punkt
   obrażeń przy wybuchu z Akademii Wojennej w Żagwi.
@@ -155,8 +159,6 @@ Propozycja: najpierw wariant 1, potem wariant 2. Wariantu 3 nie robić.
 
 1. Jak duży jest podstawowy obszar Pyłu i Oliwy (jedno pole, kwadrat 3 × 3 m?) i jakie promienie mają trzy strefy
    Petardy? O ile powiększają je Pożar Piromana i Potężny Wybuch Sapera?
-2. Czy Pył i Oliwa działają też na rzucającego i jego sojuszników?
-3. Czy obszar Sztandaru liczy się od pola, na którym stoi chorąży (czyli 1 m to pola sąsiednie)?
 
 ## Od czego zacząć
 
