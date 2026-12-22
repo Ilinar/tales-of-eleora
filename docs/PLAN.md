@@ -128,7 +128,10 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    - przełącznik sytuacji przy atucie na karcie postaci (pole `warunek`) dla stałych premii z `zawsze: false`;
    - efekt nakładany na cel przyciskiem „Nałóż” (pole `czasowy`) i skrypty dla atutów o jednorazowym działaniu
      (pole `skrypt`, lista `SKRYPTY_ATUTOW`);
-   - pamięć walki (`module/rules/pamiec.mjs`): pierwsze trafienie, pierwszy poziom stanu, trafienia w turze.
+   - pamięć walki (`module/rules/pamiec.mjs`): pierwsze trafienie, pierwszy poziom stanu, trafienia w turze;
+   - cały Bestiariusz z Księgi Bestii (cechy bestii z efektami, przyciski Akcji Dodatkowych, narzędzie
+     `npm run bestie-ze-strony`) i Zwierzęcy Towarzysze (ramka na karcie postaci, Komendy na liście akcji, obrażenia
+     z więzi przyciskiem, efekty działające u towarzysza). Co zostało opisem i co czeka: `docs/BESTIE-STAN.md`.
 
    Wszystkie atuty są w kompendium (stan: `docs/ATUTY-STAN.md`), także magiczne (rodzaj `magiczna`, osobna sekcja na
    karcie). Atuty magiczne liczą tylko to, co już ma okno zaklęcia i obrony: kości i Trudność testów Magii (cel `magia`),
@@ -137,9 +140,6 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    Do zrobienia, w tej kolejności (decyzje i projekt: `docs/ATUTY-PROJEKT-POZIOM-3.md`):
    - przycisk „Rzuć” przy preparatach, potem obszar kładziony na mapie przez gracza z karty czatu albo karty postaci
      (jak w WFRP4e: żetony w obszarze stają się celami, efekt nakłada „Nałóż”, obszar może zostać na mapie);
-   - Bestiariusz: bestie dla każdego typu Władcy Bestii;
-   - Zwierzęcy Towarzysze: bestia przypięta do postaci, Komendy w turze właściciela, przycisk „Zadaj” dla obrażeń
-     z więzi, koszt więzi gracz wpisuje ręcznie;
    - atut z wariantami jako jeden „pusty” atut, który po przeciągnięciu na kartę pyta o wariant (jak specjalizacje
      w WFRP4e); dziś każdy wariant to osobny atut i tak zostaje do tej pracy.
 

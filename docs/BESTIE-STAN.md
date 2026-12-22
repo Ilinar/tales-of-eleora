@@ -1,7 +1,6 @@
 # Bestiariusz: lista kontrolna
 
-Plan i zasady pracy: `docs/BESTIE-PLAN.md`. Pracę zaczyna się od pierwszej nieodhaczonej partii. Po partii
-odhacz ją i jej bestie. Bestia odhaczona jest w `content/bestiariusz/` z cechami, które system liczy, a resztę opisuje
+Lista bestii i zdolności towarzyszy w systemie. Nieodhaczone pozycje to sprawy otwarte. Bestia odhaczona jest w `content/bestiariusz/` z cechami, które system liczy, a resztę opisuje
 dopisek „W Foundry: …” w opisie cechy. Ścieżki plików są względem `content/bestiariusz/`.
 
 Pełną listę bestii ze strony z grupą, plikiem i wynikiem kontroli bloku pokazuje
