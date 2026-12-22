@@ -75,6 +75,20 @@ Najdziwniejsze atuty dostają krótki skrypt.
 
 ## Etapy
 
+### Duże prace do zrobienia, w kolejności
+
+1. **Poprawki i życzenia z testów** (`docs/UWAGI-Z-TESTOW.md`) oraz sprawy, które strona zasad rozstrzyga inaczej
+   niż system (`docs/PYTANIA-DO-AUTORA.md`, część „Do poprawki w systemie”, np. Hart).
+2. **Obszary na mapie** (etap 7): najpierw przycisk „Rzuć” przy preparatach, potem obszar, który gracz kładzie na
+   mapie z karty czatu albo karty postaci; żetony w środku stają się celami, efekt nakłada „Nałóż”. Wzór z WFRP4e
+   trzeba najpierw podejrzeć na komputerze, na którym ten system jest. Projekt: `docs/ATUTY-PROJEKT-POZIOM-3.md`.
+3. **Wybór wariantu po przeciągnięciu atutu** (etap 7): jeden „pusty” atut, który pyta o wariant, jak specjalizacje
+   w WFRP4e (też podejrzeć na tamtym komputerze).
+4. **Składanie formuł magii** (etap 4): można przygotować bez nowych zasad, z łatwą podmianą poziomów i Trudności.
+5. **Reakcja „Oddanie inicjatywy”** (część „Otwarte sprawy”).
+6. **Magia Arkanów, Wiary, Dzika Magia i Emanacje** (etapy 4 i 5): czekają na przebudowę magii u autora. Po niej
+   przejrzeć też atuty magiczne (opisy sprzed przebudowy).
+
 Przed kolejnymi etapami: poprawki i życzenia z testów, spisane w `docs/UWAGI-Z-TESTOW.md`.
 
 Kolejność ustalona z użytkownikiem 2026-12-16:
