@@ -7,7 +7,7 @@ ją przebudowuje. Następne w `docs/PLAN.md` (etap 7) są: Bestiariusz, Zwierzę
 i „pusty” atut z wyborem wariantu.
 
 Rozdział „V – Księga Bestii i Ziół” (https://talesofeleora.com/x-ksiega-bestii-i-ziol/)
-ma ok. 50 bestii w 9 grupach (Gady, Psowate, Kotowate, Ptaki, Robactwo, Utopce, Naznaczeni, Hybrydy, Odmieńce)
+ma ok. 50 bestii w 8 grupach (Gady, Psowate, Kotowate, Ptaki, Robactwo, Naznaczeni, Hybrydy, Odmieńce; Utopiec leży w Robactwie)
 w równym układzie: Typ, Występowanie, atrybuty, Trudność, Atak, Obrażenia, Obrona, Pancerz, Ruch, Życie, Akcje,
 Reakcje, Poziom Umiejętności, Cechy i Akcje Dodatkowe. Ziół na stronie nie ma. W systemie jest tylko Wilk
 (`content/bestiariusz/wilk.md`), a cechy bestii są samym opisem: budowanie (`dokumentBestii` w `tools/pola.mjs`)

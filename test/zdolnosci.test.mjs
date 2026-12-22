@@ -221,3 +221,11 @@ test("atut z preparatem w walce ma pozycję na liście akcji z kosztem z PREPARA
     [["Podpalona Broń", "reakcja", "preparat", "p"], ["Tatuaż Mazari: Salamandra", "akcja", "preparat", "s"]]);
   assert.equal(toAtak(lista[1]), false);
 });
+
+test("Akcja Dodatkowa bestii: kosztAkcji tylko przy rodzaju akcja, a wyłączenie nie zabiera przycisku", () => {
+  const poz = items => zdolnosciPostaci({ items }).map(z => z.nazwa);
+  const sys = (rodzaj, aktywna) => ({ rodzaj, kosztAkcji: "reakcja", aktywna, opis: "", efekty: [] });
+  assert.deepEqual(poz([{ id: "a", name: "Chwyt", type: "zdolnosc", system: sys("akcja", true) }]), ["Chwyt"]);
+  assert.deepEqual(poz([{ id: "a", name: "Chwyt", type: "zdolnosc", system: sys("akcja", false) }]), ["Chwyt"]);
+  assert.deepEqual(poz([{ id: "b", name: "Ryk", type: "zdolnosc", system: sys("cecha", true) }]), []);
+});

@@ -140,7 +140,11 @@ export function wyciagnijBestie(html) {
     }
     const md = blokNaMarkdown(b);
     if (!md) continue;
-    if (ostatnia) ostatnia.opis.push(md);
+    if (ostatnia) {
+      // Krótki akapit bez kropki po opisie wygląda na nagłówek cechy, którego strona nie oznaczyła.
+      if (ostatnia.opis.length && md.length <= 40 && !/[.!?]$/.test(md)) uwagi.push(`„${bestia.nazwa}”: luźny akapit „${md.slice(0, 40)}” dołączony do „${ostatnia.nazwa}”`);
+      ostatnia.opis.push(md);
+    }
     else bestia.opis.push(md);
   }
   for (const x of bestie) {

@@ -83,6 +83,7 @@ cechy:
         typ: obuchowe
         zawsze: false
     czasowy:
+      nazwa: Unieruchomienie
       tury: 0
       stany:
         - stan: unieruchomienie

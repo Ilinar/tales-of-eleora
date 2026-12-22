@@ -52,7 +52,7 @@ cechy:
     opis: |-
       **Akcja.** Bestia wykonuje zamaszysty atak, trafiając 3 sąsiadujące pola. Ten Atak zadaje Obrażenia Ogłuszające.
 
-      *W Foundry: „Zamaszysty Atak” na liście akcji zużywa Akcję i pisze w czacie, bez okna ataku. Rzut ataku na 3 sąsiednie pola i Obrażenia Ogłuszające rozstrzyga MG.*
+      *W Foundry: przycisk przy nazwie „Zamaszysty Atak” zużywa Akcję i pisze w czacie, bez okna ataku. Rzut ataku na 3 sąsiednie pola i Obrażenia Ogłuszające rozstrzyga MG.*
   - nazwa: Skok
     rodzaj: akcja
     kosztAkcji: reakcja

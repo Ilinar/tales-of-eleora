@@ -436,7 +436,7 @@ blokowane.
 
 **Akcje dodatkowe** bestii (np. Schwytanie, Rozszarpanie) mają przy nazwie przycisk z kosztem (jeszcze niesprawdzone
 w Foundry). Kliknięcie odejmuje bestii Akcję albo Reakcję i wysyła opis do czatu, a akcja Ataku otwiera okno ataku.
-Stany (Unieruchomienie, Krwawienie) MG nakłada ręcznie z menu tokena. Ikona dymka wysyła opis każdej cechy do czatu.
+Akcje z czasowym stanem (Schwytanie, Oplątanie, Rozszarpanie, Chwyt) dają w czacie przycisk „Nałóż”: sprawdź, że zaznaczony cel dostaje stan. Ikona dymka wysyła opis każdej cechy do czatu.
 
 **Cechy bestii** mogą działać jak atuty: dawać premię do Obrony albo Pancerza, kości do ataku czy stan po trafieniu.
 Cecha z sytuacją ma na karcie bestii przełącznik, a każdą cechę da się wyłączyć. Do sprawdzenia: cecha z premią

@@ -29,8 +29,8 @@ test("bestie ze strony: grupy, liczba bestii i pliki bez powtórzeń", () => {
   assert.equal(bestia("Orzeł Biały – Srebrzyc").plik, "ptaki/orzel-bialy-srebrzyc.md");
   // Utopiec ma na stronie nagłówek h3 jak grupa, ale jest bestią z Robactwa.
   assert.equal(bestia("Utopiec").grupa, "Robactwo");
-  // Jedyna uwaga: Królowa Kikimor ma w bloku „Akcje: 2 Tury”.
-  assert.deepEqual(uwagi, ["„Królowa Kikimor”: w bloku „akcje” stoi „2 Tury”, a nie liczba"]);
+  // Uwagi: luźny akapit „Pancerz: –” w Złocieniu i Królowa Kikimor z „Akcje: 2 Tury” w bloku.
+  assert.deepEqual(uwagi, ["„Złocień Królewski”: luźny akapit „Pancerz: –” dołączony do „Duszenie”", "„Królowa Kikimor”: w bloku „akcje” stoi „2 Tury”, a nie liczba"]);
 });
 
 test("bestie ze strony: blok statystyk, cechy i Akcje Dodatkowe z kosztem", () => {

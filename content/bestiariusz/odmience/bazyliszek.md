@@ -80,7 +80,7 @@ cechy:
     opis: |-
       **Akcja Ataku.** Bazyliszek wypluwa jad w stożku o długości 3 metrów. Trafieni przeciwnicy otrzymują 2 punkty obrażeń.
 
-      *W Foundry: przycisk otwiera okno ataku na jeden cel. Kto stoi w stożku, rozstrzyga MG, a 2 obrażenia każdemu trafionemu zadaje ręcznie (strona zasad nie podaje ich typu).*
+      *W Foundry: przycisk otwiera okno ataku na jeden cel. Kto stoi w stożku, rozstrzyga MG, a 2 obrażenia każdemu trafionemu zadaje ręcznie (strona zasad nie podaje ich typu). Przycisku „Zadaj obrażenia” z karty ataku nie używaj.*
   - nazwa: Zamaszysty Atak
     rodzaj: akcja
     kosztAkcji: akcja Ataku

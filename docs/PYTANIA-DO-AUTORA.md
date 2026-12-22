@@ -328,7 +328,8 @@ te bestie czekają w Bestiariuszu, a liczb nie poprawiamy na oko.
 - **Trucizna Kikimory**: Kikimora i Dorosła Kikimora zadają „2 punkty Obrażeń Fizycznych”, a Królowa „2 Zatrucia”.
   Która wersja jest dobra? Przyjęte: każda bestia według swojego opisu, wpisuje MG.
 - **Taniec Wiły**: jak długo trwa Zaskoczenie? Przyjęte: dopóki MG go nie zdejmie.
-- **Wiła**: blok nie podaje Woli. Przyjęte: Wola 0.
+- **Wola bestii**: blok 24 z 43 bestii nie podaje Woli (np. Wiła, Utopiec, Lew). Czy to znaczy Wola 0, czy brak
+  testów Woli? Przyjęte: system liczy im Wolę 0.
 - **Typ bestii**: Błocień ma w bloku Typ „Żmija”, Strzyga „Sowa”, a Gryf „Hybryda”, choć leżą w grupach Gady, Ptaki
   i Hybrydy. Przyjęte: w Foundry bestia leży w folderze swojej grupy, a pole Typ ma to, co blok.
 - **Zamaszysty Atak Lwa** ma koszt „Akcja”, a ten sam atak Bazyliszka i Ognistej Salamandry „Akcja Ataku”. Czy to atak

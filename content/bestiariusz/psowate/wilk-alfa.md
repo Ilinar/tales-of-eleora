@@ -87,7 +87,7 @@ cechy:
     opis: |-
       **Akcja Ataku.** Ta akcja może zostać wykonana tylko na Schwytanym przeciwniku. Ten Atak trafia automatycznie i nakłada 1 poziom Krwawienia na przeciwnika, jeśli przeciwnik ma już 3 poziomy Krwawienia, atak zadaje 3 Obrażenia Fizyczne.
 
-      *W Foundry: „Rozszarpanie” na liście akcji otwiera okno ataku i zużywa Akcję. Po trafieniu karta ataku ma przycisk „Nałóż” (Krwawienie, poziom 1). Atak trafia automatycznie, więc gdy rzut chybi, Krwawienie nałóż ręcznie na żetonie. Gdy przeciwnik ma już 3 poziomy Krwawienia, 3 Obrażenia Fizyczne zadaje MG.*
+      *W Foundry: przycisk przy nazwie „Rozszarpanie” otwiera okno ataku i zużywa Akcję. Po trafieniu karta ataku ma przycisk „Nałóż” (Krwawienie, poziom 1). Atak trafia automatycznie, więc gdy rzut chybi, Krwawienie nałóż ręcznie na żetonie. Gdy przeciwnik ma już 3 poziomy Krwawienia, 3 Obrażenia Fizyczne zadaje MG.*
     czasowy:
       nazwa: Rozszarpanie
       stany:
@@ -99,6 +99,6 @@ cechy:
     opis: |-
       **Akcja Okrzyku.** Wybierz członka Stada – ta akcja pozwala mu natychmiast wykonać Atak Okazyjny na sąsiadującego z tobą przeciwnika.
 
-      *W Foundry: „Skowyt” na liście akcji zużywa Akcję i pisze w czacie. Wybrany członek Stada wykonuje Atak Okazyjny ze swojej karty.*
+      *W Foundry: przycisk przy nazwie „Skowyt” zużywa Akcję i pisze w czacie. Wybrany członek Stada wykonuje Atak Okazyjny ze swojej karty.*
 ---
 Źródło: Księga Bestii, sekcja Psowate.

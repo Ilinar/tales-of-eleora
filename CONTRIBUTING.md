@@ -613,7 +613,9 @@ Akcja Dodatkowa (`rodzaj: "akcja"`) ma pole `kosztAkcji` z kosztem jak w nawiasi
 `akcja Ataku`, `akcja Ruchu`…). Na karcie bestii jest wtedy przyciskiem: kliknięcie odejmuje Akcję albo Reakcję
 i pokazuje opis w czacie, a koszt „Ataku” otwiera okno ataku. Pole `kosztAkcji` działa tylko przy rodzaju `akcja`.
 Efekty Akcji Dodatkowej z kosztem „Ataku” (np. `bron: penetracja` przy Ataku Dziobem gryfa) działają tylko w ataku
-z jej przycisku i wtedy same, także te z `zawsze: false`. W zwykłym ataku bestii ich nie ma.
+z jej przycisku i wtedy same, także te z `zawsze: false`. W zwykłym ataku bestii ich nie ma. Dotyczy to efektów okna
+ataku (pule ataku, broń, stany po trafieniu itp.); `statystyka`, `limit` i `pula` obrony oraz testów z takiej cechy
+działają zawsze, więc nie wpisuj ich tam.
 
 Cecha, która zwiększa Obronę, a podręcznik nie wlicza tej premii do Obrony w bloku (np. Twarde Łuski), ma Pancerz
 w efekcie, który działa zawsze, a Obronę z `zawsze: false` i `warunek: Obrona z Twardych Łusek`. Pole `pancerz`

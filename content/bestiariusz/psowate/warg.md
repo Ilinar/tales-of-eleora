@@ -111,7 +111,7 @@ cechy:
     opis: |-
       **Akcja Interakcji.** Rozszarpujesz Schwytanego przez siebie przeciwnika, wywołując u niego Krwawienie.
 
-      *W Foundry: „Rozszarpanie” na liście akcji zużywa Akcję. Czat pokazuje przycisk „Nałóż”: zaznaczony przeciwnik dostaje Krwawienie (poziom 1, bo opis nie podaje poziomu). Czy przeciwnik jest Schwytany, pilnujesz sam.*
+      *W Foundry: przycisk przy nazwie „Rozszarpanie” zużywa Akcję. Czat pokazuje przycisk „Nałóż”: zaznaczony przeciwnik dostaje Krwawienie (poziom 1, bo opis nie podaje poziomu). Czy przeciwnik jest Schwytany, pilnujesz sam.*
     czasowy:
       nazwa: Rozszarpanie
       stany:
@@ -123,7 +123,7 @@ cechy:
     opis: |-
       **Akcja Komendy.** Wybierz członka Stada – ta akcja pozwala mu natychmiast wykonać Atak Okazyjny na sąsiadującego z tobą przeciwnika.
 
-      *W Foundry: „Współpraca” na liście akcji zużywa Akcję i pisze w czacie. Wybrany członek Stada wykonuje Atak Okazyjny ze swojej karty.*
+      *W Foundry: „Współpraca” przy nazwie jest przycisk i zużywa Akcję i pisze w czacie. Wybrany członek Stada wykonuje Atak Okazyjny ze swojej karty.*
   - nazwa: Natarcie
     rodzaj: akcja
     kosztAkcji: akcja Komendy
@@ -131,6 +131,6 @@ cechy:
     opis: |-
       **Akcja Komendy.** Wszyscy członkowie Stada mogą natychmiast wykonać ruch.
 
-      *W Foundry: „Natarcie” na liście akcji zużywa Akcję i pisze w czacie. Żetony członków Stada przesuwają ich gracze albo MG.*
+      *W Foundry: przycisk przy nazwie „Natarcie” zużywa Akcję i pisze w czacie. Żetony członków Stada przesuwają ich gracze albo MG.*
 ---
 Źródło: Księga Bestii, sekcja Psowate.

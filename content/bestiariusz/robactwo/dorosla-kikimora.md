@@ -43,7 +43,7 @@ cechy:
     opis: |-
       Zajmuje 2 pola, ma zasięg 2 pól – może wykonać reakcje bojową Zamachu. Posiadacz tej cechy może wyrwać się z Unieruchomienia, jeśli w teście Biegania przebije poziom Unieruchomienia.
 
-      *W Foundry: na liście akcji jest reakcja „Zamach” (następny atak obejmuje kilka celów). Rozmiar żetonu, zasięg i wyrwanie się z Unieruchomienia rozstrzyga MG.*
+      *W Foundry: przycisk przy nazwie „Zamach” (reakcja): następny atak obejmuje kilka celów. Rozmiar żetonu, zasięg i wyrwanie się z Unieruchomienia rozstrzyga MG.*
     efekty:
       - reakcja: Zamach
         opis: "Następny atak obejmie dodatkowe pole w zasięgu, sąsiadujące z pierwszym atakowanym polem."
@@ -99,6 +99,7 @@ cechy:
         typ: obuchowe
         zawsze: false
     czasowy:
+      nazwa: Unieruchomienie
       tury: 0
       stany:
         - stan: unieruchomienie
