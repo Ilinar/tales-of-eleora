@@ -168,8 +168,10 @@ function naglowekZPol(typ, s) {
     let v = s[def.pole ?? k];
     if (def.typ === "efekty") {
       v = def.poziomy
-        ? wpisyPoziomow(s, p => lista(p.efekty).map(e => efektDoPliku(e)))
-        : lista(v).map(e => efektDoPliku(e, { cecha: !!def.cecha }));
+        ? wpisyPoziomow(s, p => lista(p.efekty).map(e => efektDoPliku(e, { cecha: true })))
+        : [...lista(v).map(e => efektDoPliku(e, { cecha: !!def.cecha })),
+          // Plemię: efekty cech do wyboru z polem „opcja” (nazwa cechy); cecha na postaci ma przełącznik sytuacji.
+          ...(def.plemie ? lista(s.wybory).flatMap(w => lista(w.opcje).flatMap(o => lista(o.efekty).map(e => ({ ...efektDoPliku(e, { cecha: true }), opcja: o.nazwa })))) : [])];
     } else if (def.typ === "czasowy") v = czasowyDoPliku(v, def.koniec);
     // Archetyp i typ: efekt nakładany na cel i skrypt z każdego poziomu (także drogi), który go ma, z numerem poziomu
     // („coIle” liczy tylko atak bronią albo atutem). Numer i droga idą na początek wpisu, żeby plik dało się czytać.
@@ -180,6 +182,7 @@ function naglowekZPol(typ, s) {
         return c;
       }).map(({ odPoziomu, droga, ...c }) => ({ odPoziomu, ...(droga && { droga }), ...c }));
     } else if (def.typ === "skryptyPoziomow") v = wpisyPoziomow(s, p => p.skrypt ? { skrypt: p.skrypt } : null);
+    else if (def.typ === "warunkiPoziomow") v = wpisyPoziomow(s, p => p.warunek?.trim() ? { warunek: p.warunek.trim() } : null);
     else if (def.typ === "poczatek") v = poczatekDoPliku(v);
     else if (def.typ === "umiejetnosci") {
       v = umiejetnosciDoPliku(v);

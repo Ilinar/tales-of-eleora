@@ -143,7 +143,7 @@ export async function uzgodnijZdolnosci(aktor) {
 async function uzgodnij(aktor) {
   const oczekiwane = oczekiwaneZdolnosci(archetypyPostaci(aktor), numer => F("EL.Archetyp.poziomN", { numer }));
   const { dodaj, zmien, usun } = roznicaZdolnosci(oczekiwane, aktor.items.filter(i => i.type === "zdolnosc"));
-  const dane = z => ({ name: z.nazwa, system: { opis: z.opis, efekty: foundry.utils.deepClone(z.efekty), czasowy: foundry.utils.deepClone(z.czasowy), skrypt: z.skrypt ?? "" } });
+  const dane = z => ({ name: z.nazwa, system: { opis: z.opis, efekty: foundry.utils.deepClone(z.efekty), czasowy: foundry.utils.deepClone(z.czasowy), skrypt: z.skrypt ?? "", warunek: z.warunek ?? "" } });
   if (usun.length) await aktor.deleteEmbeddedDocuments("Item", usun, synchronizacja());
   if (zmien.length) await aktor.updateEmbeddedDocuments("Item", zmien.map(({ id, zdolnosc }) => ({ _id: id, ...dane(zdolnosc) })), synchronizacja());
   if (dodaj.length) {
@@ -160,7 +160,7 @@ function zapiszWArchetypie(aktor, item, zmiany) {
     if (!rodzic) return;
     const z = {};
     if ("name" in zmiany) z.nazwa = item.name;
-    for (const pole of ["opis", "efekty", "czasowy", "skrypt"]) if (pole in (zmiany.system ?? {})) z[pole] = foundry.utils.deepClone(item._source.system[pole]);
+    for (const pole of ["opis", "efekty", "czasowy", "skrypt", "warunek"]) if (pole in (zmiany.system ?? {})) z[pole] = foundry.utils.deepClone(item._source.system[pole]);
     const zapis = Object.keys(z).length ? zapiszWPoziomie(rodzic.toObject().system, item.system.poziom, z) : null;
     if (zapis) await rodzic.update({ system: zapis }, synchronizacja());
   });
@@ -455,9 +455,9 @@ export const kosciBrawuryPlemienia = (plemie = {}) => (plemie.efekty ?? [])
 /** Nazwy rzeczy od stanu albo plemienia bez tych, które zabierają atuty postaci. */
 const bezZabranych = (aktor, zrodlo) => zrodlo.system.ekwipunek.filter(nazwa => !zabieraRzecz(naliczoneAtuty(aktor), nazwa, zrodlo.type === "stan"));
 
-/** Cecha plemienna na kartę; nie kosztuje PD. */
-const cechaPlemienna = ({ nazwa, opis }, flags) => ({
-  name: nazwa, type: "cecha", img: IKONY_PRZEDMIOTOW.plemie, system: { opis, rodzaj: "plemienna", koszt: 0 }, flags
+/** Cecha plemienna na kartę; nie kosztuje PD. Opcja wyboru (pochodzenie) przenosi swoje efekty. */
+const cechaPlemienna = ({ nazwa, opis, efekty = [] }, flags) => ({
+  name: nazwa, type: "cecha", img: IKONY_PRZEDMIOTOW.plemie, system: { opis, rodzaj: "plemienna", koszt: 0, efekty: foundry.utils.deepClone(efekty) }, flags
 });
 
 /** Kopia przedmiotu z kompendium ze znacznikiem, od czego postać ją ma. */
@@ -536,6 +536,9 @@ async function dodajWybrane(aktor, item, wybor, opcja) {
     for (const z of znalezione) if (z.type === "cecha") z.system.koszt = 0;
     if (brak.length) return ui.notifications.warn(F("EL.Rozwoj.brakEkwipunku", { lista: opcja }));
     await aktor.createEmbeddedDocuments("Item", znalezione, { eleoraBezPytan: true });
+    // Kości Brawury z wybranej cechy (Lwia Brawura Rzeczniaka): postać zaczyna z pełnym limitem, jak przy plemieniu.
+    const brawura = Math.max(0, ...znalezione.map(z => kosciBrawuryPlemienia(z.system)));
+    if (brawura > (Number(aktor.system.heroizm?.brawura) || 0)) await aktor.update({ "system.heroizm.brawura": brawura });
     dodane = true;
   });
   return dodane;

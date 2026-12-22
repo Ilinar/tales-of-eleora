@@ -17,6 +17,17 @@ efekty:
     zawsze: false
     droga: Czapla
     odPoziomu: 10
+  # Rak, poziom 1 – Tatuaż: Zasłona i Parowanie bez tarczy dają po 2 punkty Obrony więcej, gdy działa maść.
+  - statystyka: zaslona
+    wartosc: 2
+    zawsze: false
+    droga: Rak
+    odPoziomu: 1
+  - statystyka: parowanie
+    wartosc: 2
+    zawsze: false
+    droga: Rak
+    odPoziomu: 1
   # Tygrys, poziom 1 – Tatuaż: Krwawienie po ataku bez broni za co najmniej 5 obrażeń, gdy działa maść.
   - stan: krwawienie
     prog: 5
@@ -37,8 +48,34 @@ efekty:
     opis: Po nałożeniu Trucizny, Atak Wręcz zębami.
     droga: Żmija
     odPoziomu: 1
-  # Żółw, poziom 3 – Skorupa: drugi raz kość z tatuażu w Obronie, gdy używasz Zasłony bez Tarczy.
-  - pula: obrona
+  # Żółw, poziom 1 – Tatuaż: 1 kość do Obrony i 1 punkt Pancerza (mniej obrażeń Fizycznych i Obuchowych), gdy działa maść.
+  - statystyka: obrona
+    wartosc: 1
+    zawsze: false
+    droga: Żółw
+    odPoziomu: 1
+  - ochrona: fizyczne
+    wartosc: 1
+    zawsze: false
+    droga: Żółw
+    odPoziomu: 1
+  - ochrona: obuchowe
+    wartosc: 1
+    zawsze: false
+    droga: Żółw
+    odPoziomu: 1
+  # Żółw, poziom 3 – Skorupa: drugi raz to samo co tatuaż, gdy działa maść, a ty używasz Zasłony bez Tarczy.
+  - statystyka: obrona
+    wartosc: 1
+    zawsze: false
+    droga: Żółw
+    odPoziomu: 3
+  - ochrona: fizyczne
+    wartosc: 1
+    zawsze: false
+    droga: Żółw
+    odPoziomu: 3
+  - ochrona: obuchowe
     wartosc: 1
     zawsze: false
     droga: Żółw
@@ -50,6 +87,17 @@ efekty:
     zaKazde: "punkt Pancerza spoza zbroi"
     droga: Żółw
     odPoziomu: 5
+# Nazwy sytuacji: przełącznik przy zdolności na karcie włącza jej efekty z „zawsze: false”.
+warunki:
+  - warunek: pod działaniem maści
+    droga: Rak
+    odPoziomu: 1
+  - warunek: pod działaniem maści
+    droga: Żółw
+    odPoziomu: 1
+  - warunek: maść i Zasłona bez Tarczy
+    droga: Żółw
+    odPoziomu: 3
 # Skrypty zdolności dróg Mazari (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Salamandra, poziom 1 – Tatuaż: natarcie ciała Oliwą (pozycja na liście akcji, jak atut Tatuaż Mazari: Salamandra).
@@ -185,6 +233,8 @@ Gdy przeciwnik znajduje się pod wpływem Pyłu, efekt pyłu aktywuje się ponow
 ### Poziom 1 – Tatuaż
 
 Po każdym użyciu maści twoje przedramiona utwardzają się. Póki jej działanie trwa, mogą być twoją Tarczą – gdy używasz Zasłony lub Parowania bez tarczy, dodaj 2 punkty więcej do Obrony (podstawowy bonus wynosi 1, z tą zdolnością wynosi 3).
+
+*W Foundry: przy zdolności w zakładce Archetyp zaznacz „pod działaniem maści”, póki maść działa. Wtedy Zasłona i Parowanie dają po 2 punkty Obrony więcej. System nie sprawdza, czy używasz tarczy: gdy zasłaniasz się albo parujesz tarczą, odznacz pole.*
 
 ### Poziom 3 – Chwyt Raka
 
@@ -383,11 +433,13 @@ Możesz użyć Ugryzienia na początku każdej Tury – twój tatuaż przechowuj
 
 Podczas działania maści otrzymujesz premię 1 kości do puli Obrony i 1 punkt Pancerza.
 
+*W Foundry: przy zdolności w zakładce Archetyp zaznacz „pod działaniem maści”, póki maść działa. Wtedy pula Obrony ma 1 kość więcej, a otrzymane obrażenia Fizyczne i Obuchowe są mniejsze o 1.*
+
 ### Poziom 3 – Skorupa
 
 Gdy używasz Zasłony bez Tarczy, twój bonus z Tatuażu podwaja się.
 
-*W Foundry: okno Obrony ma pozycję „Skorupa (Żółw)” z 1 kością. Zaznacz ją, gdy działa tatuaż, a ty używasz Zasłony bez Tarczy. Drugi punkt Pancerza z tatuażu doliczasz sam.*
+*W Foundry: przy zdolności w zakładce Archetyp zaznacz „maść i Zasłona bez Tarczy”, gdy działa maść, a ty zasłaniasz się bez Tarczy. Wtedy pula Obrony ma jeszcze 1 kość więcej, a otrzymane obrażenia Fizyczne i Obuchowe są mniejsze o kolejny 1. Odznacz pole, gdy przestajesz się zasłaniać.*
 
 ### Poziom 5 – Twardy jak skała
 

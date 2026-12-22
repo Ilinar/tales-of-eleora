@@ -13,7 +13,7 @@ import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, zamianyZaslony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
-  poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku, efektyAtaku, karaCiemnosci } from "../rules/atuty.mjs";
+  poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku, efektyAtaku, karaCiemnosci, premieStatystyk } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -142,10 +142,18 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     ...(z.atrybut ? { opis: game.i18n.format("EL.Walka.zamianaAtrybutu", { atrybut: L(ATRYBUTY[z.atrybut].etykieta) }) } : {}) });
 
   // Dystans: kara za każde pełne 20 m. Z pozycji żetonów (pierwszy cel), a bez nich do zaznaczenia ręcznie.
+  // Atut może zwiększyć zasięg broni dystansowej i miotanej (statystyka „zasiegDystansowy”, Dystans): kara liczy się od
+  // dalszej odległości. Broń miotana użyta wręcz stoi blisko celu, więc i tak nie ma kary.
+  const dystansowa = !!item && !item.system.bezBroni && !bron.bestia
+    && (item.system.kategoria === "dystansowa" || r.includes("dystansowa") || r.includes("miotana"));
+  const zasieg = dystansowa ? Math.max(0, premieStatystyk(s.atuty ?? [], puleAtrybutow(s)).zasiegDystansowy ?? 0) : 0;
   const odleglosc = cele[0]?.odleglosc ?? null;
+  const kara = odleglosc === null ? 0 : karaDystansu(odleglosc, mody.dystans, zasieg);
   const dystans = odleglosc === null
-    ? [{ etykieta: "EL.Walka.dystans", wartosc: mody.dystans, aktywne: false, opis: game.i18n.format("EL.Walka.dystansOpis", { ile: zeZnakiem(mody.dystans) }) }]
-    : karaDystansu(odleglosc, mody.dystans) ? [{ etykieta: "EL.Walka.dystans", wartosc: karaDystansu(odleglosc, mody.dystans), opis: `${Math.round(odleglosc)} m` }] : [];
+    ? [{ etykieta: "EL.Walka.dystans", wartosc: mody.dystans, aktywne: false, opis: [game.i18n.format("EL.Walka.dystansOpis", { ile: zeZnakiem(mody.dystans) }),
+      zasieg ? game.i18n.format("EL.Walka.dystansZasieg", { ile: zasieg }) : ""].filter(Boolean).join(", ") }]
+    : kara ? [{ etykieta: "EL.Walka.dystans", wartosc: kara, opis: [`${Math.round(odleglosc)} m`,
+      zasieg ? game.i18n.format("EL.Walka.dystansZasieg", { ile: zasieg }) : ""].filter(Boolean).join(", ") }] : [];
   // Druga broń: kara zależy od broni ataku (bez broni walczysz każdą kończyną bez kar).
   const bezBroni = item ? item.system.bezBroni : !bron.bestia;
   const drugaBron = item && !bezBroni ? [{ etykieta: "EL.Walka.drugaBron", wartosc: karaDrugiejBroni(item.system.kategoria, r, mody), aktywne: false,

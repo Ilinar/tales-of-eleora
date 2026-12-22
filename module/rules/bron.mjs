@@ -39,9 +39,12 @@ export function karaDrugiejBroni(kategoria = "lekka", rodzaje = [], mody = {}) {
   return mody[klucz] ?? MODYFIKATORY_DOMYSLNE[klucz].wartosc;
 }
 
-/** Dystans: `za20m` kości (z zasad −1) za każde pełne 20 m między postacią a celem. */
-export const karaDystansu = (metry, za20m = MODYFIKATORY_DOMYSLNE.dystans.wartosc) =>
-  Math.floor(Math.max(0, Number(metry) || 0) / 20) * za20m;
+/**
+ * Dystans: `za20m` kości (z zasad −1) za każde pełne 20 m między postacią a celem. `zasieg`: metry, o które atut
+ * zwiększa zasięg broni dystansowej (Dystans Strzelca); kara liczy się dopiero od odległości pomniejszonej o nie.
+ */
+export const karaDystansu = (metry, za20m = MODYFIKATORY_DOMYSLNE.dystans.wartosc, zasieg = 0) =>
+  Math.floor(Math.max(0, (Number(metry) || 0) - Math.max(0, Number(zasieg) || 0)) / 20) * za20m;
 
 /**
  * Cechy broni do pokazania z opisem w dymku: klucze tekstów i liczby tej broni (0 = wartość z rodzaju).

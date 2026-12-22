@@ -307,6 +307,17 @@ test("atuty: przełącznik sytuacji na karcie tylko przy nazwanej sytuacji albo 
   assert.equal(e[0].zawsze, false);
 });
 
+test("Pancerny: ciężar każdego założonego pancerza o 1 mniejszy, nie poniżej 0", () => {
+  const pancerz = ciezar => ({ obrona: 0, pancerz: 1, odpornosc: 0, ciezar });
+  const pancerze = [pancerz(3), pancerz(0.5), pancerz(0)];
+  const bez = policzPochodne(postac({}), { pancerze, ciezar: 3.5 }).ciezar.wartosc;
+  const atuty = efektyAtutow([atut("Pancerny", [efekt("statystyka", "ciezarPancerza", { wartosc: -1 })])]);
+  assert.equal(bez, 3.5);
+  assert.equal(policzPochodne(postac({}), { pancerze, ciezar: 3.5, atuty }).ciezar.wartosc, 2);
+  // Bez założonych pancerzy nic nie zmienia (inny ekwipunek zostaje).
+  assert.equal(policzPochodne(postac({}), { ciezar: 4, atuty }).ciezar.wartosc, 4);
+});
+
 test("atuty: Zdrowie, Pancerz i limity akcji w wyliczeniach postaci", () => {
   const e = efektyAtutow([atut("Z Innej Gliny", [efekt("statystyka", "zdrowie", { wartosc: 2, naPoziom: "krzepa" })]),
     atut("Gruba Skóra", [efekt("statystyka", "pancerz")]), atut("L", [efekt("limit", "akcje")])]);
@@ -590,6 +601,8 @@ test("druga broń, dystans, Uniwersalna i Krótka", () => {
   assert.equal(karaDrugiejBroni("lekka", ["sieczna"]), -2);
   assert.equal(karaDrugiejBroni("lekka", ["kolna", "krotka"]), -1);
   assert.equal(karaDystansu(19), -0); assert.equal(karaDystansu(20), -1); assert.equal(karaDystansu(45), -2);
+  // Dystans (Strzelec, zasięg +10 m): pierwsza kara od 30 m.
+  assert.equal(karaDystansu(29, -1, 10), -0); assert.equal(karaDystansu(30, -1, 10), -1); assert.equal(karaDystansu(45, -1, 10), -1);
   const p = { bronLekka: 3, bronCiezka: 1, walkaWrecz: 4 };
   assert.deepEqual(zamianyUmiejetnosci("bronLekka", ["uniwersalna"], p),
     [{ zamiana: "bronCiezka", etykieta: "EL.Walka.uniwersalna.bronCiezka", wartosc: -2 }]);

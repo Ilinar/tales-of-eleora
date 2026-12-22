@@ -170,6 +170,48 @@ test("efekty, efekt nakładany na cel i skrypt na poziomie drogi i typu: z pliku
     skrypty: [{ skrypt: "dwaSztychy", odPoziomu: 1, droga: "Żaba" }] }, opis: "## Poziom 1 – A\n\nA." }), /działa tylko w typie z drogami/);
 });
 
+test("stała premia z sytuacją i nazwa sytuacji na poziomie typu i drogi: z pliku do zdolności i z powrotem", () => {
+  const opis = "## Poziom 6 – Taniec\n\nA.\n\n## Droga – Rak\n\n### Poziom 1 – Tatuaż\n\nB.";
+  const plik = naglowek => dokument("archetypy/x/y.md", { naglowek: { typ: "typ", nazwa: "Y", archetyp: "X", ...naglowek }, opis });
+  const d = plik({
+    efekty: [{ statystyka: "obrona", wartosc: 1, zawsze: false, odPoziomu: 6 }, { statystyka: "zaslona", wartosc: 2, zawsze: false, droga: "Rak", odPoziomu: 1 }],
+    warunki: [{ warunek: "po Ruchu w tej turze", odPoziomu: 6 }, { warunek: "pod działaniem maści", droga: "Rak", odPoziomu: 1 }]
+  });
+  assert.equal(d.system.poziomy[5].warunek, "po Ruchu w tej turze");
+  assert.equal(d.system.poziomy[5].efekty[0].zawsze, false);
+  assert.equal(d.system.drogi[0].poziomy[0].warunek, "pod działaniem maści");
+  assert.equal("warunki" in d.system, false);
+  const p = przedmiotNaPlik(daneEksportu([d]).wpisy[0]);
+  assert.deepEqual(p.ostrzezenia, []);
+  assert.match(p.tresc, /warunki:\n {2}- warunek: po Ruchu w tej turze\n {4}odPoziomu: 6\n/);
+  assert.deepEqual(doPorownania(dokument("archetypy/x/y.md", rozbierz(p.tresc))), doPorownania(d));
+
+  assert.throws(() => plik({ warunki: [{ odPoziomu: 6 }] }), /warunki, pozycja 1: podaj „warunek”/);
+  assert.throws(() => plik({ warunki: [{ warunek: 3, odPoziomu: 6 }] }), /„warunek” to tekst/);
+  assert.throws(() => plik({ warunki: [{ warunek: "a", odPoziomu: 6 }, { warunek: "b", odPoziomu: 6 }] }), /poziom 6 ma już warunek/);
+  // Przedmiot nie ma przełącznika sytuacji: tam stała premia z „zawsze: false” to nadal błąd.
+  assert.throws(() => dokument("przedmioty/p.md", { naglowek: { typ: "przedmiot", nazwa: "P", efekty: [{ statystyka: "obrona", zawsze: false }] }, opis: "" }), /działa tylko w atucie i w zdolności/);
+});
+
+test("efekty cechy do wyboru plemienia (pole „opcja”): z pliku do opcji i z powrotem", () => {
+  const opis = "Opis.\n\n## Cecha – Stała\n\nA.\n\n## Wybór – Pochodzenie\n\nWybierz.\n\n### Lwia Brawura (Leorianin)\n\nB.\n\n### Krwią i Blizną (Panorianin)\n\nC.";
+  const plik = efekty => dokument("plemiona/x.md", { naglowek: { typ: "plemie", nazwa: "X", efekty }, opis });
+  const d = plik([{ statystyka: "ruch", wartosc: 1 }, { statystyka: "brawura", wartosc: 3, opcja: "Lwia Brawura (Leorianin)" },
+    { pula: "atak", zaKazde: "stracony punkt życia", coIle: 4, opcja: "Krwią i Blizną (Panorianin)" },
+    { statystyka: "obrona", zawsze: false, opcja: "Krwią i Blizną (Panorianin)" }]);
+  assert.deepEqual(d.system.efekty.map(e => e.cel), ["ruch"]);
+  const [lwia, krwia] = d.system.wybory[0].opcje;
+  assert.deepEqual(lwia.efekty.map(e => [e.cel, e.wartosc]), [["brawura", 3]]);
+  assert.deepEqual(krwia.efekty.map(e => [e.rodzaj, e.cel, e.zaKazde, e.coIle, e.zawsze]), [["pula", "atak", "stracony punkt życia", 4, true], ["statystyka", "obrona", undefined, undefined, false]]);
+  const p = przedmiotNaPlik(daneEksportu([d]).wpisy[0]);
+  assert.match(p.tresc, /opcja: Lwia Brawura \(Leorianin\)/);
+  assert.deepEqual(doPorownania(dokument("plemiona/x.md", rozbierz(p.tresc))), doPorownania(d));
+
+  assert.throws(() => plik([{ statystyka: "ruch", opcja: "Nie ma" }]), /nie ma takiej cechy do wyboru/);
+  assert.throws(() => plik([{ statystyka: "ruch", zawsze: false }]), /działa tylko w atucie/);
+  assert.throws(() => dokument("atuty/a.md", { naglowek: { typ: "cecha", nazwa: "A", efekty: [{ statystyka: "ruch", opcja: "X" }] }, opis: "" }), /„opcja” działa tylko w plemieniu/);
+});
+
 test("taki wpis już jest: bez zmian, pominięty, a z --nadpisz w tym samym pliku", t => {
   const dir = katalog(t);
   fs.mkdirSync(path.join(dir, "okrzyki"));

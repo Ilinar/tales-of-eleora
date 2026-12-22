@@ -362,7 +362,7 @@ export const EFEKTY_ATUTOW = {
   // czyli okno zaklęcia (walka/magia.mjs), np. Siła Mgły.
   pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", "magia", "hart", "zwinnosc", "odskok", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
-    "splendor", "inicjatywa", "heroizmSesji", "brawura"] },
+    "splendor", "inicjatywa", "heroizmSesji", "brawura", "ciezarPancerza", "zasiegDystansowy"] },
   // Limit na turę (Akcje, Reakcje) i limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3).
   limit:      { cele: ["akcje", "reakcje", "celowanie"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },
@@ -443,14 +443,15 @@ export const EFEKTY_ATUTOW = {
 export const ZA_KAZDE_BRONI = ["obrazenia", "penetracja", "nadwyzka"];
 
 /** Czy efekt może mieć premię zależną od liczby (`zaKazde`, rules/atuty.mjs → wierszZaLiczbe). */
-/** Rodzaje efektów ze stałą premią na karcie: przy `zawsze: false` działają tylko przy włączonej sytuacji atutu postaci. */
+/** Rodzaje efektów ze stałą premią na karcie: przy `zawsze: false` działają tylko przy włączonej sytuacji atutu albo zdolności postaci. */
 export const RODZAJE_STALE = ["statystyka", "ochrona", "limit", "pierwszeTrafienie"];
 
 const RODZAJE_Z_ZAWSZE = ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci", "trudnosc", ...RODZAJE_STALE];
 
 /**
  * Czy efekt może mieć `zawsze: false` (pozycja do zaznaczenia w oknie rzutu). Stałe premie (RODZAJE_STALE) tylko
- * w atucie (`cecha`), bo włącza je przełącznik sytuacji na karcie; gdzie indziej nigdy by nie działały.
+ * w atucie i zdolności (`cecha`: także poziom archetypu i typu), bo włącza je przełącznik sytuacji na karcie; gdzie
+ * indziej (przedmiot, plemię, efekt nakładany) nigdy by nie działały.
  * `zamiana: szermiercza` i `celowanie: precyzja` działają zawsze.
  */
 export const maZawsze = (e, { cecha = false } = {}) =>

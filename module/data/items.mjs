@@ -224,11 +224,14 @@ export class AkcjaData extends foundry.abstract.TypeDataModel {
 /**
  * Zdolność z archetypu albo typu jako osobny przedmiot. `zrodlo` to id archetypu albo typu na tej samej postaci,
  * a `poziom` to numer jego poziomu; obu pilnuje postac/rozwoj.mjs. Puste `zrodlo`: zdolność dodana osobno.
+ * `warunek` i `sytuacja` działają jak w atucie: przełącznik na karcie włącza efekty z `zawsze: false` (rules/atuty.mjs).
+ * `warunek` przychodzi z poziomu archetypu albo typu, a `sytuacja` to stan przełącznika tej postaci.
  */
 export class ZdolnoscData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(), czasowy: czasowy(), skrypt: tekst(),
+      warunek: tekst(), sytuacja: new f.BooleanField({ initial: false }),
       zrodlo: tekst(), poziom: liczba(0, { min: 0, max: 10 })
     };
   }
@@ -255,13 +258,13 @@ export class EfektData extends foundry.abstract.TypeDataModel {
 }
 
 /**
- * Zdolność wpisana w poziom archetypu, typu albo drogi: nazwa, opis (HTML), efekty, efekt nakładany na cel i skrypt
- * (klucz z config.SKRYPTY_ATUTOW, „” = bez skryptu; rules/skrypty.mjs).
+ * Zdolność wpisana w poziom archetypu, typu albo drogi: nazwa, opis (HTML), efekty, efekt nakładany na cel, skrypt
+ * (klucz z config.SKRYPTY_ATUTOW, „” = bez skryptu; rules/skrypty.mjs) i warunek (nazwa sytuacji przełącznika na karcie).
  */
-const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czasowy: czasowy(), skrypt: tekst() });
+const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czasowy: czasowy(), skrypt: tekst(), warunek: tekst() });
 
 const poziomy = () => new f.ArrayField(new f.SchemaField(zdolnosc()), {
-  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [] }, skrypt: "" }))
+  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [] }, skrypt: "", warunek: "" }))
 });
 
 /**
@@ -296,9 +299,13 @@ export class TypData extends foundry.abstract.TypeDataModel {
 /** Cecha plemienna: nazwa i opis (HTML). */
 const cechaPlemienia = () => new f.SchemaField({ nazwa: tekst(), opis: tekst() });
 
+/** Opcja wyboru plemienia (pochodzenie Rzeczniaków): jak cecha plemienna, a do tego efekty wybranej cechy na postaci. */
+const opcjaWyboru = () => new f.SchemaField({ nazwa: tekst(), opis: tekst(), efekty: efekty() });
+
 /**
  * Plemię: języki, umiejętności startowe, premie do zaznaczenia w oknie testu i stałe premie (`efekty`).
- * `cechy` i wybrana opcja z każdego wpisu `wybory` trafiają na postać jako cechy plemienne, `ekwipunek` i wybrana
+ * `cechy` i wybrana opcja z każdego wpisu `wybory` trafiają na postać jako cechy plemienne (opcja razem ze swoimi
+ * `efekty`: działają tylko u postaci, która ją wybrała), `ekwipunek` i wybrana
  * opcja z `wyborEkwipunku` jako przedmioty z kompendiów (po nazwie). `gdy`: cecha, którą trzeba najpierw wybrać.
  * `recepturyPoziom` > 0: postać zna wszystkie receptury tego poziomu.
  */
@@ -310,7 +317,7 @@ export class PlemieData extends foundry.abstract.TypeDataModel {
       premie: new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst("atletyka"), nazwa: tekst(), wartosc: liczba(1) })),
       efekty: efekty(),
       cechy: new f.ArrayField(cechaPlemienia()),
-      wybory: new f.ArrayField(new f.SchemaField({ nazwa: tekst(), opis: tekst(), opcje: new f.ArrayField(cechaPlemienia()) })),
+      wybory: new f.ArrayField(new f.SchemaField({ nazwa: tekst(), opis: tekst(), opcje: new f.ArrayField(opcjaWyboru()) })),
       ekwipunek: new f.ArrayField(new f.StringField({ required: true, blank: true, initial: "" })),
       wyborEkwipunku: new f.ArrayField(new f.SchemaField({
         nazwa: tekst(), gdy: tekst(), opcje: new f.ArrayField(new f.StringField({ required: true, blank: false }))

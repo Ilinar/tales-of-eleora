@@ -237,6 +237,7 @@
       "obrazen": "obrażenia",
       "dystans": "Dystans",
       "dystansOpis": "za każde pełne 20 m: {ile}",
+      "dystansZasieg": "zasięg broni +{ile} m z atutów",
       "przeszkoda": "Przeszkoda",
       "ciemnosc": "Ciemność",
       "plaz": "Płaz",
@@ -724,9 +725,9 @@
         "salamandra": "Tatuaż Mazari: Salamandra: oliwa przy atakach wręcz i gdy ktoś cię atakuje",
         "ropucha": "Tatuaż Mazari: Ropucha: wypita trucizna działa na tego, kto cię ugryzie"
       },
-      "warunekOpis": "Kiedy działają efekty z odznaczonym „Działa zawsze”, np. „pod działaniem maści”. Na karcie postaci przy atucie pojawia się pole z tą nazwą do zaznaczenia.",
+      "warunekOpis": "Kiedy działają efekty z odznaczonym „Działa zawsze”, np. „pod działaniem maści”. Na karcie postaci przy atucie albo zdolności pojawia się pole z tą nazwą do zaznaczenia.",
       "sytuacjaDomyslna": "warunek spełniony",
-      "sytuacjaOpis": "Zaznacz, gdy sytuacja trwa: wtedy działają warunkowe efekty atutu (premie na karcie i pozycje w oknach rzutu).",
+      "sytuacjaOpis": "Zaznacz, gdy sytuacja trwa: wtedy działają warunkowe efekty atutu albo zdolności (premie na karcie i pozycje w oknach rzutu).",
       "nazwaReakcji": "Nazwa reakcji",
       "opisReakcji": "Opis reakcji (pokazuje się w czacie)",
       "nazwaDarmowego": "Nazwa na liście akcji (puste: nazwa atutu)",
@@ -821,6 +822,7 @@
         "nowaUmiejetnosc": "Nauka nowej umiejętności (od zera)",
         "okrzyk": "Okrzyki", "magia": "Testy Magii (okno zaklęcia)", "okrzykWzmocnienie": "Okrzyki (mniej sukcesów na wzmocnienie)", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)",
         "heroizmSesji": "Kości Heroizmu na sesję poza limitem", "brawura": "Kości Brawury",
+        "ciezarPancerza": "Ciężar każdego założonego pancerza (ujemna wartość zmniejsza)", "zasiegDystansowy": "Zasięg broni dystansowej (metry)",
         "bezKary": "Bez kary za Ciemność", "mniejszaKara": "Mniejsza kara za Ciemność (o tyle)",
         "pelneCelowanie": "Celowanie (3 znaczniki)", "szal": "Szał", "leczenie": "Leczenie (2 Zdrowia)", "zaciecie": "Próg Zacięcia broni palnej (niższy o)"
       }

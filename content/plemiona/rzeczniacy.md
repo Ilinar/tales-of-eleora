@@ -10,6 +10,22 @@ premie:
   - umiejetnosc: akrobatyka
     nazwa: "Pewna Noga: Trudny Teren"
     wartosc: 1
+# Efekty cech do wyboru: „opcja” to nazwa cechy z nagłówka „### …” pod „## Wybór – Pochodzenie”.
+# Działają tylko u postaci, która wybrała to pochodzenie.
+efekty:
+  # Lwia Brawura (Leorianin): 3 Kości Brawury na tydzień, wracają po każdym Odpoczynku (licznik w zakładce Bitwa).
+  - statystyka: brawura
+    wartosc: 3
+    opcja: "Lwia Brawura (Leorianin)"
+  # Krwią i Blizną (Panorianin): +1 kość do Ataku i Obrony za każde stracone 4 punkty życia.
+  - pula: atak
+    zaKazde: "stracony punkt życia"
+    coIle: 4
+    opcja: "Krwią i Blizną (Panorianin)"
+  - pula: obrona
+    zaKazde: "stracony punkt życia"
+    coIle: 4
+    opcja: "Krwią i Blizną (Panorianin)"
 wyborEkwipunku:
   - nazwa: Trofeum Przewodnika
     gdy: "Trofeum Przewodnika (Luborianin)"
@@ -62,7 +78,7 @@ Wiesz, kiedy wejść do Walki i kiedy z niej wyjść. Pierwsza akcja Ruchu w ka�
 
 Leorska pogoń za sławą pcha ich do brawurowych akcji. Rzeczniacy leorskiego pochodzenia rozpoczynają każdy tydzień z trzema Kośćmi Brawury, które działają tak jak Kości Heroizmu, z tym że niewykorzystane przepadają. Kości Brawury odnawiają się po każdej akcji Odpoczynku. Rzeczniak leorskiego pochodzenia otrzymuje dodatkową Kość Brawury zawsze, gdy broni swojego dobrego imienia. Zaczynasz grę z jednym darmowym Brawurowym Popisem – jego opis znajdziesz w Cechach.
 
-*W Foundry: po wybraniu tego pochodzenia system zapyta, który Brawurowy Popis postać dostaje za darmo. Trafia on na kartę z kosztem 0 PD. Kolejne Popisy przeciągnij z kompendium atutów (10 PD każdy).*
+*W Foundry: po wybraniu tego pochodzenia postać ma w zakładce Bitwa licznik 3 Kości Brawury: przycisk „Nowy tydzień” odnawia je, a Odpoczynek odnawia je sam. Dodatkową Kość za obronę dobrego imienia dodajesz przyciskiem „+1” przy liczniku. Kość Brawury wydajesz z menu wyniku rzutu w czacie (prawy przycisk myszy), tak jak Kość Heroizmu. System zapyta też, który Brawurowy Popis postać dostaje za darmo. Trafia on na kartę z kosztem 0 PD. Kolejne Popisy przeciągnij z kompendium atutów (10 PD każdy).*
 
 ### Trofeum Przewodnika (Luborianin)
 
@@ -75,6 +91,8 @@ Na początku walki możesz za darmo użyć jednego z posiadanych preparatów alc
 ### Krwią i Blizną (Panorianin)
 
 Rzeczniacy panorskiego pochodzenia walczą do końca, a z każdą raną ich determinacja rośnie – za każde stracone 4 punkty życia otrzymujesz premię jednej kości do testów Ataku i Obrony. Możesz wykupować Zaszczytne Blizny.
+
+*W Foundry: okna ataku i obrony mają pozycję „Krwią i Blizną (Panorianin)”: wpisz, ile punktów życia postać straciła, a system doda 1 kość za każde pełne 4.*
 
 ### Najwierniejsi (Smołycz)
 

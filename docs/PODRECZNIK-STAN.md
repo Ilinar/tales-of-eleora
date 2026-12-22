@@ -190,19 +190,19 @@ na stronie i w pliku, więc ich nie liczę.
 
 ### 1.4 Zasięg broni dystansowej i ciężar pancerza
 
-- [ ] Wojownik, poziom 7 – Pancerny (`content/archetypy/wojownik/_archetyp.md`): ciężar każdego pancerza
-- [ ] Strzelec, poziom 2 – Dystans (`content/archetypy/strzelec/_archetyp.md`): zasięg broni dystansowej
+- [x] Wojownik, poziom 7 – Pancerny (`content/archetypy/wojownik/_archetyp.md`): ciężar każdego pancerza
+- [x] Strzelec, poziom 2 – Dystans (`content/archetypy/strzelec/_archetyp.md`): zasięg broni dystansowej
 
 ### 1.5 Efekty wybranego pochodzenia plemienia
 
-- [ ] Plemię Rzeczniacy, pochodzenie – Lwia Brawura (Leorianin) (`content/plemiona/rzeczniacy.md`)
-- [ ] Plemię Rzeczniacy, pochodzenie – Krwią i Blizną (Panorianin) (`content/plemiona/rzeczniacy.md`)
+- [x] Plemię Rzeczniacy, pochodzenie – Lwia Brawura (Leorianin) (`content/plemiona/rzeczniacy.md`)
+- [x] Plemię Rzeczniacy, pochodzenie – Krwią i Blizną (Panorianin) (`content/plemiona/rzeczniacy.md`)
 
 ### 1.6 Stałe premie z sytuacją w zdolnościach
 
-- [ ] Strzelec/Stalomiot, poziom 6 – Taniec Stalomiota (`content/archetypy/strzelec/stalomiot.md`)
-- [ ] Alchemik/Mazari, Droga Rak, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): także efekty na poziomie Drogi (1.2); jak atut Tatuaż Mazari: Rak
-- [ ] Alchemik/Mazari, Droga Żółw, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): także efekty na poziomie Drogi (1.2)
+- [x] Strzelec/Stalomiot, poziom 6 – Taniec Stalomiota (`content/archetypy/strzelec/stalomiot.md`)
+- [x] Alchemik/Mazari, Droga Rak, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): także efekty na poziomie Drogi (1.2); jak atut Tatuaż Mazari: Rak
+- [x] Alchemik/Mazari, Droga Żółw, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): także efekty na poziomie Drogi (1.2)
 
 ### 1.7 Celowanie i Oznaczenie
 

@@ -164,6 +164,12 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     pierwszego ataku na niego albo do początku następnej tury Zwiadowcy.
 63. **Oplucie** (Mazari, Droga Żaba): czy to Atak Okazyjny, np. dla atutów działających przy Ataku Okazyjnym?
     Przyjęte: tak, jak każdy atak w ramach reakcji.
+64. **Dystans** (Strzelec, „Zasięg twoich broni dystansowych (w tym miotanych) zwiększa się o 10 metrów”): czy to
+    przesuwa próg kary za odległość, czy podnosi największy zasięg broni? Przyjęte: przesuwa próg kary o 10 m.
+65. **Taniec Stalomiota** („Zawsze gdy wykonujesz ruch, otrzymujesz 1 punkt Obrony”): czy punkty sumują się za każdy
+    ruch w turze i jak długo działają? Przyjęte: +1, dopóki gracz nie wyłączy przełącznika.
+66. **Krwią i Blizną** (Rzeczniacy, Panorianin): czy premia do Obrony działa przy każdej obronie, także przy Uniku
+    i Parowaniu? Przyjęte: tak.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).

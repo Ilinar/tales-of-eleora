@@ -36,10 +36,14 @@ export const POLA = {
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" } },
   cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, kosztAkcji: { typ: "koszt" }, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" } },
-  // Archetyp i typ: „czasowy” to lista efektów nakładanych na cel, a „skrypty” lista skryptów zdolności, każdy wpis
-  // z „odPoziomu” (sprawdzCzasowePoziomow, sprawdzSkryptyPoziomow). W typie wpis z „droga” trafia do poziomu tej drogi.
-  archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true }, czasowy: { typ: "czasowePoziomow" }, skrypty: { typ: "skryptyPoziomow" } },
-  typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true }, czasowy: { typ: "czasowePoziomow" }, skrypty: { typ: "skryptyPoziomow" } },
+  // Archetyp i typ: „czasowy” to lista efektów nakładanych na cel, „skrypty” lista skryptów zdolności, a „warunki”
+  // lista nazw sytuacji (przełącznik na karcie przy zdolności), każdy wpis z „odPoziomu” (sprawdzCzasowePoziomow,
+  // sprawdzWpisyPoziomow). W typie wpis z „droga” trafia do poziomu tej drogi. Efekty poziomów mogą mieć „zawsze: false”
+  // przy stałej premii (cecha: true), bo zdolność ma przełącznik sytuacji jak atut.
+  archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true, cecha: true }, czasowy: { typ: "czasowePoziomow" }, skrypty: { typ: "skryptyPoziomow" },
+    warunki: { typ: "warunkiPoziomow" } },
+  typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true, cecha: true }, czasowy: { typ: "czasowePoziomow" },
+    skrypty: { typ: "skryptyPoziomow" }, warunki: { typ: "warunkiPoziomow" } },
   plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" }, efekty: { typ: "efekty", plemie: true },
     ekwipunek: { typ: "nazwy" }, wyborEkwipunku: { typ: "wyborEkwipunku" }, recepturyPoziom: liczba },
   stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" },
@@ -113,7 +117,8 @@ function sprawdzPole(klucz, def, wartosc) {
     case "efekty": return sprawdzEfekty(wartosc, def);
     case "czasowy": return sprawdzCzasowy(wartosc, def);
     case "czasowePoziomow": return sprawdzCzasowePoziomow(wartosc);
-    case "skryptyPoziomow": return sprawdzSkryptyPoziomow(wartosc);
+    case "skryptyPoziomow": return sprawdzWpisyPoziomow(wartosc, WPISY_POZIOMOW.skrypty);
+    case "warunkiPoziomow": return sprawdzWpisyPoziomow(wartosc, WPISY_POZIOMOW.warunki);
     case "poczatek": return sprawdzPoczatek(wartosc);
     case "umiejetnosci": {
       // „umiejetnosci:” i pod spodem wcięte „  plywanie: 1” → [{ umiejetnosc, poziom }]
@@ -188,11 +193,12 @@ function sprawdzPole(klucz, def, wartosc) {
  *   poziomy albo plemie: bez „reakcja” (reakcję opisuje się ramką w treści, trafia sama na listę akcji);
  *   plemie: bez „darmowe” (lista akcji nie czyta efektów plemienia);
  *   nakladany: efekt nakładany na cel (wolno „rosnie”);
- *   cecha: atut (stała premia może mieć „zawsze: false”, bo włącza ją przełącznik sytuacji na karcie)
+ *   cecha: atut albo poziom archetypu i typu (stała premia może mieć „zawsze: false”, bo włącza ją przełącznik
+ *   sytuacji na karcie)
  */
 const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
   "prog", "rodzajBroni", "coIlePrzebic", "mnoznik", "odPoziomu", "rosnie",
-  "umiejetnosc", "nazwaBroni", "gdy", "zasob", "koszt", "towarzysz", "droga"];
+  "umiejetnosc", "nazwaBroni", "gdy", "zasob", "koszt", "towarzysz", "droga", "opcja"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -376,9 +382,11 @@ function sprawdzEfekty(lista, def = {}) {
         wynik.coIle = e.coIle;
       }
     }
-    if (wynik.zawsze === false && !maZawsze(wynik, def)) {
-      throw new Error(RODZAJE_STALE.includes(rodzaj) && !def.cecha
-        ? `${gdzie}: „zawsze: false” przy „${rodzaj}” działa tylko w atucie (przełącznik sytuacji na karcie postaci); tu usuń „zawsze”`
+    // Efekt opcji wyboru plemienia trafia do cechy na postaci, a ta ma przełącznik sytuacji jak atut.
+    const jakCecha = def.cecha || (def.plemie && e.opcja !== undefined);
+    if (wynik.zawsze === false && !maZawsze(wynik, { cecha: jakCecha })) {
+      throw new Error(RODZAJE_STALE.includes(rodzaj) && !jakCecha
+        ? `${gdzie}: „zawsze: false” przy „${rodzaj}” działa tylko w atucie i w zdolności archetypu albo typu (przełącznik sytuacji na karcie postaci); tu usuń „zawsze”`
         : `${gdzie}: „${rodzaj}: ${wynik.cel}” działa zawsze, usuń „zawsze”`);
     }
     if (e.gdy !== undefined) {
@@ -399,6 +407,11 @@ function sprawdzEfekty(lista, def = {}) {
     if (e.droga !== undefined) {
       if (!def.poziomy) throw new Error(`${gdzie}: „droga” działa tylko w typie z drogami (Mazari)`);
       wynik.droga = sprawdzDroge(gdzie, e.droga);
+    }
+    if (e.opcja !== undefined) {
+      if (!def.plemie) throw new Error(`${gdzie}: „opcja” działa tylko w plemieniu (cecha do wyboru, „### Nazwa” pod „## Wybór – …”)`);
+      if (typeof e.opcja !== "string" || !e.opcja.trim()) throw new Error(`${gdzie}: „opcja” to nazwa cechy do wyboru z nagłówka „### Nazwa”`);
+      wynik.opcja = e.opcja.trim();
     }
     return wynik;
   });
@@ -504,33 +517,64 @@ function sprawdzDroge(gdzie, droga) {
 }
 
 /**
- * Skrypty zdolności w archetypie i typie (pole „skrypty”): lista, każda pozycja to „skrypt” (klucz z SKRYPTY_ATUTOW),
- * „odPoziomu” (wymagane, 1–10) i w typie z drogami opcjonalnie „droga”. Jeden poziom ma najwyżej jeden skrypt.
- * @returns {{skrypt: string, odPoziomu: number, droga?: string}[]}
+ * Listy wpisów poziomów archetypu i typu z jednym polem: „skrypty” (pole „skrypt”, klucz z SKRYPTY_ATUTOW) i „warunki”
+ * (pole „warunek”: nazwa sytuacji, np. „pod działaniem maści”). `pole`: nazwa pola wpisu i pola poziomu (Foundry).
  */
-function sprawdzSkryptyPoziomow(wartosc) {
-  if (!Array.isArray(wartosc)) throw new Error("pole „skrypty” musi być listą: każda pozycja zaczyna się od „- skrypt: …”");
+const WPISY_POZIOMOW = {
+  skrypty: { lista: "skrypty", pole: "skrypt", wzor: "- skrypt: dwaSztychy", co: "skrypt",
+    sprawdz: (gdzie, v) => sprawdzPole(`${gdzie}: skrypt`, wybor(SKRYPTY_ATUTOW), v),
+    brak: () => `Dozwolone: ${Object.keys(SKRYPTY_ATUTOW).join(", ")}` },
+  warunki: { lista: "warunki", pole: "warunek", wzor: "- warunek: pod działaniem maści", co: "warunek",
+    sprawdz: (gdzie, v) => typeof v === "string" ? v.trim() : v === undefined ? "" : (() => { throw new Error(`${gdzie}: „warunek” to tekst, np. „pod działaniem maści”`); })(),
+    brak: () => "To nazwa sytuacji, np. „pod działaniem maści”" }
+};
+
+/**
+ * Wpisy poziomów (WPISY_POZIOMOW): lista, każda pozycja to pole listy, „odPoziomu” (wymagane, 1–10) i w typie
+ * z drogami opcjonalnie „droga”. Jeden poziom ma najwyżej jeden wpis danej listy.
+ * @returns {{odPoziomu: number, droga?: string}[]}  z polem `rodzaj.pole` (np. `skrypt`)
+ */
+function sprawdzWpisyPoziomow(wartosc, rodzaj) {
+  const { lista, pole, wzor, co, sprawdz, brak } = rodzaj;
+  if (!Array.isArray(wartosc)) throw new Error(`pole „${lista}” musi być listą: każda pozycja zaczyna się od „- ${pole}: …”`);
   const zajete = new Set();
   return wartosc.map((w, i) => {
-    const gdzie = `skrypty, pozycja ${i + 1}`;
-    if (!w || typeof w !== "object" || Array.isArray(w)) throw new Error(`${gdzie}: zapis musi wyglądać np. tak: „- skrypt: dwaSztychy” i pod spodem „  odPoziomu: 2”`);
-    const obce = Object.keys(w).find(k => !["skrypt", "odPoziomu", "droga"].includes(k));
-    if (obce) throw new Error(`${gdzie}: nieznane pole „${obce}”. Dozwolone: skrypt, odPoziomu, droga`);
-    const skrypt = sprawdzPole(`${gdzie}: skrypt`, wybor(SKRYPTY_ATUTOW), w.skrypt);
-    if (!skrypt) throw new Error(`${gdzie}: podaj „skrypt”. Dozwolone: ${Object.keys(SKRYPTY_ATUTOW).join(", ")}`);
+    const gdzie = `${lista}, pozycja ${i + 1}`;
+    if (!w || typeof w !== "object" || Array.isArray(w)) throw new Error(`${gdzie}: zapis musi wyglądać np. tak: „${wzor}” i pod spodem „  odPoziomu: 2”`);
+    const obce = Object.keys(w).find(k => ![pole, "odPoziomu", "droga"].includes(k));
+    if (obce) throw new Error(`${gdzie}: nieznane pole „${obce}”. Dozwolone: ${pole}, odPoziomu, droga`);
+    const v = sprawdz(gdzie, w[pole]);
+    if (!v) throw new Error(`${gdzie}: podaj „${pole}”. ${brak()}`);
     sprawdzPoziomWpisu(gdzie, w.odPoziomu);
     const d = w.droga === undefined ? undefined : sprawdzDroge(gdzie, w.droga);
     const klucz = `${d ?? ""}:${w.odPoziomu}`;
-    if (zajete.has(klucz)) throw new Error(`${gdzie}: poziom ${w.odPoziomu}${d ? ` drogi „${d}”` : ""} ma już skrypt, a jeden poziom ma najwyżej jeden`);
+    if (zajete.has(klucz)) throw new Error(`${gdzie}: poziom ${w.odPoziomu}${d ? ` drogi „${d}”` : ""} ma już ${co}, a jeden poziom ma najwyżej jeden`);
     zajete.add(klucz);
-    return { skrypt, odPoziomu: w.odPoziomu, ...(d && { droga: d }) };
+    return { [pole]: v, odPoziomu: w.odPoziomu, ...(d && { droga: d }) };
   });
 }
 
 /**
+ * Plemię: efekt z polem „opcja” należy do tej cechy do wyboru (pochodzenie) i działa tylko u postaci, która ją wybrała,
+ * a reszta efektów do całego plemienia. Opcja musi być w treści („### Nazwa” pod „## Wybór – …”).
+ */
+function efektyDoOpcji(system) {
+  const opcje = system.wybory.flatMap(w => w.opcje);
+  for (const o of opcje) o.efekty = [];
+  const plemienia = [];
+  for (const { opcja, ...e } of system.efekty ?? []) {
+    if (!opcja) { plemienia.push(e); continue; }
+    const o = opcje.find(x => x.nazwa === opcja);
+    if (!o) throw new Error(`efekt z „opcja: ${opcja}”: nie ma takiej cechy do wyboru. Cechy do wyboru: ${opcje.map(x => x.nazwa).join(", ") || "brak"}`);
+    o.efekty.push(e);
+  }
+  if (system.efekty) system.efekty = plemienia;
+}
+
+/**
  * Efekty archetypu i typu trafiają do zdolności na poziomie „odPoziomu” (bez niego: na poziomie 1), efekty nakładane
- * na cel (pole „czasowy”) do pola „czasowy”, a skrypty (pole „skrypty”) do pola „skrypt” zdolności z poziomu
- * „odPoziomu”. Wpis z „droga” trafia do poziomu tej drogi zamiast do poziomu typu.
+ * na cel (pole „czasowy”) do pola „czasowy”, skrypty (pole „skrypty”) do pola „skrypt”, a warunki (pole „warunki”) do
+ * pola „warunek” zdolności z poziomu „odPoziomu”. Wpis z „droga” trafia do poziomu tej drogi zamiast do poziomu typu.
  */
 function efektyDoPoziomow(system) {
   // Wpis z „droga” trafia do poziomu „odPoziomu” tej drogi (Mazari), który musi być w treści („### Poziom N – Nazwa”).
@@ -556,14 +600,16 @@ function efektyDoPoziomow(system) {
     }
   }
   delete system.czasowy;
-  for (const { odPoziomu, droga, skrypt } of system.skrypty || []) {
-    if (droga) poziomDrogi(droga, odPoziomu, "skrypty").skrypt = skrypt;
-    else {
-      system.poziomy[odPoziomu - 1].skrypt = skrypt;
-      zajete.add(odPoziomu - 1);
+  for (const { lista, pole } of Object.values(WPISY_POZIOMOW)) {
+    for (const { odPoziomu, droga, [pole]: v } of system[lista] || []) {
+      if (droga) poziomDrogi(droga, odPoziomu, lista)[pole] = v;
+      else {
+        system.poziomy[odPoziomu - 1][pole] = v;
+        zajete.add(odPoziomu - 1);
+      }
     }
+    delete system[lista];
   }
-  delete system.skrypty;
   for (const [i, p] of system.poziomy.entries()) {
     if ((p.efekty.length || zajete.has(i)) && !p.nazwa) throw new Error(`efekt na poziomie ${i + 1}, ale w treści nie ma zdolności z tego poziomu („## Poziom ${i + 1} – Nazwa”)`);
   }
@@ -710,6 +756,7 @@ export function dokument(sciezka, { naglowek, opis }) {
     if (def.wymagane && !system[k]) throw new Error(`brak pola „${k}”`);
   }
   if (typ === "archetyp" || typ === "typ") efektyDoPoziomow(system);
+  if (typ === "plemie") efektyDoOpcji(system);
   for (const w of system.wyborEkwipunku ?? []) {
     const cechy = system.wybory.flatMap(x => x.opcje.map(o => o.nazwa));
     if (w.gdy && !cechy.includes(w.gdy)) throw new Error(`wyborEkwipunku „${w.nazwa}”: nie ma cechy do wyboru „${w.gdy}”. Cechy do wyboru: ${cechy.join(", ") || "brak"}`);

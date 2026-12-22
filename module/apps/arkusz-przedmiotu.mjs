@@ -33,8 +33,11 @@ export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" || rodzaj ==
 /** Rodzaje, które nie mają sensu w efekcie nakładanym na cel (stan po trafieniu i Celowanie działają u atakującego, koszt rozwoju na karcie). */
 const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu", "komenda"];
 
-/** Atut i cecha bestii mają przełącznik sytuacji na karcie: tylko tam stała premia może być warunkowa. */
-const przelacznikSytuacji = item => item.type === "cecha";
+/**
+ * Atut, cecha bestii i zdolność (także jej poziom w archetypie i typie) mają przełącznik sytuacji na karcie: tylko tam
+ * stała premia może być warunkowa.
+ */
+const przelacznikSytuacji = item => ["cecha", "zdolnosc", "archetyp", "typ"].includes(item.type);
 
 /** Pole „Działa u” efektu: właściciel albo Zwierzęcy Towarzysz (config.TOWARZYSZ_EFEKTU); null, gdy rodzaj go nie ma. */
 function opcjeTowarzysza(rodzaj) {
@@ -202,7 +205,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       ekwipunekPrzedmiotu: ["bron", "pancerz", "tarcza", "przedmiot"].includes(item.type),
       maPoziomy: item.type === "archetyp" || item.type === "typ",
       poziomyEdycja: (item.system.poziomy ?? []).map((p, i) => ({
-        ...p, numer: i + 1, podglad: czysty(p.opis), efekty: efektyDoEdycji(p.efekty), sciezka: `system.poziomy.${i}`,
+        ...p, numer: i + 1, podglad: czysty(p.opis), efekty: efektyDoEdycji(p.efekty, false, true), sciezka: `system.poziomy.${i}`,
         czasowy: czasowyDoEdycji(p.czasowy, `system.poziomy.${i}`, p.nazwa)
       })),
       drogi: (item.system.drogi ?? []).map(d => ({ ...d, opis: czysty(d.opis), poziomy: d.poziomy.map(p => ({ ...p, opis: czysty(p.opis) })) })),

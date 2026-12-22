@@ -154,6 +154,10 @@ test("zdolności wpadają na kartę od osiągniętego poziomu i znikają razem z
   assert.deepEqual(roznicaZdolnosci([zeSkryptem], [przedmiot]).zmien.map(z => z.id), ["z9"]);
   przedmiot.system.skrypt = "zamaszystyAtakBestii";
   assert.deepEqual(roznicaZdolnosci([zeSkryptem], [przedmiot]).zmien, []);
+  // Nazwa sytuacji z poziomu też aktualizuje przedmiot; stan przełącznika postaci (`sytuacja`) nie.
+  przedmiot.system.sytuacja = true;
+  assert.deepEqual(roznicaZdolnosci([{ ...zeSkryptem, warunek: "po Ruchu" }], [przedmiot]).zmien.map(z => z.id), ["z9"]);
+  assert.deepEqual(roznicaZdolnosci([zeSkryptem], [przedmiot]).zmien, []);
   delete typ.system.poziomy[2].nazwa;
   assert.ok(maja(3).some(z => z.skrypt === "zamaszystyAtakBestii" && z.nazwa === "Poziom 3"));
 });

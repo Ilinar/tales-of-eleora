@@ -104,7 +104,9 @@ export function policzPochodne(s, p = {}) {
   // Ciężar: własny + przedmioty (bez schowka).
   // Atuty mogą zmniejszyć ciężar wyposażenia (statystyka „ciezar”, wartość ujemna), ale nie poniżej 0.
   // Limit (udźwig) zależy od Siły (ustalenie z autorem, 2026-12-16) + poprawka ręczna + atuty („udzwig”).
-  const wyposazenie = Math.max(0, n(p.ciezar) + za("ciezar"));
+  // „ciezarPancerza” (Pancerny) zmienia ciężar każdego założonego pancerza osobno, nie poniżej 0.
+  const zPancerzy = pancerze.reduce((a, x) => a + Math.max(-n(x.ciezar), za("ciezarPancerza")), 0);
+  const wyposazenie = Math.max(0, n(p.ciezar) + zPancerzy + za("ciezar"));
   s.ciezar.wartosc = Math.round((n(s.ciezar.wlasny) + wyposazenie) * 100) / 100;
   s.ciezar.max = Math.round((pule.sila + n(s.ciezar.mod) + za("udzwig")) * 100) / 100;
   s.ciezar.przeciazony = s.ciezar.wartosc > s.ciezar.max;

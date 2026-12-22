@@ -65,6 +65,14 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Zatrzymanie i Rozproszenie** (Obrońca, Zwiadowca) kończą się na początku następnej tury używającego, jak okrzyk
   Rozproszenie. Inna możliwość: efekt bez końca, zdejmuje go MG. Zmiana: pole `czasowy` w
   `content/archetypy/wojownik/obronca.md` i `content/archetypy/strzelec/zwiadowca.md`.
+- **Pancerny** zmniejsza o 1 ciężar każdego założonego pancerza (nie niżej niż 0), tylko w obciążeniu postaci. Inna
+  możliwość: raz −1 od całego obciążenia. Zmiana: `policzPochodne` w `module/rules/pochodne.mjs`.
+- **Taniec Stalomiota i Krwią i Blizną** gracz włącza sam: przełącznik „po ruchu w tej turze” (+1 Obrony, bez
+  sumowania za kolejne ruchy) i liczba straconych punktów życia w oknie rzutu. System może je liczyć sam po partii
+  2.6 (pamięć zdarzeń) albo z paska życia. Zmiana: `content/archetypy/strzelec/stalomiot.md`,
+  `content/plemiona/rzeczniacy.md`.
+- **„1 punkt Pancerza” w Tatuażu Żółwia i Skorupie** to ochrona przed obrażeniami Fizycznymi i Obuchowymi, jak
+  w atucie Tatuaż Mazari: Żółw. Inna możliwość: osobna wartość Pancerza. Zmiana: `content/archetypy/alchemik/mazari.md`.
 - **Drogi Mazari w oknie typu** można tylko czytać. Zdolność drogi poprawia się na karcie postaci, a zmiana wraca
   do typu. Inna możliwość: edycja poziomów dróg w oknie typu. Zmiana: `templates/item/przedmiot.hbs`.
 

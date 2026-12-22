@@ -58,8 +58,9 @@ Efekt i stan z `rosnie: true` mnoży się w chwili nałożenia (`ileRazy` i `pom
 okrzyk przez Zaliczenia, zaklęcie przez Wzmocnienia, atak przez przebicia celu co `coIle`, a wiadomość bez rzutu przez
 liczbę z pola „Ile razy”. Wiadomość trzyma dane przed mnożeniem, bo Kość Heroizmu może jeszcze zmienić wynik. W plikach `content/` pole `czasowy` ma tę samą nazwę
 (opis w [CONTRIBUTING.md](../CONTRIBUTING.md)), a sprawdza je `sprawdzCzasowy` w `tools/pola.mjs`. W pliku archetypu i typu
-`czasowy` to lista z `odPoziomu` przy każdej pozycji (`sprawdzCzasowePoziomow`), a `skrypty` lista skryptów
-zdolności (`sprawdzSkryptyPoziomow`). `efektyDoPoziomow` przenosi każdą pozycję do pola `czasowy` albo `skrypt` poziomu,
+`czasowy` to lista z `odPoziomu` przy każdej pozycji (`sprawdzCzasowePoziomow`), a `skrypty` i `warunki` listy
+skryptów i nazw sytuacji (`sprawdzWpisyPoziomow`). `efektyDoPoziomow` przenosi każdą pozycję do pola `czasowy`, `skrypt`
+albo `warunek` poziomu,
 a pozycję z `droga` (Mazari) do poziomu tej drogi; stamtąd trafia do zdolności na karcie. Skrypt zdolności czyta atak
 z ramki (`walka/zdolnosci.mjs`), lista akcji (preparaty) i `system.skrypty` postaci, tak jak skrypt atutu.
 
@@ -97,7 +98,9 @@ Wynika z tego:
 3. Uruchom `npm run build-packs`. Błąd podaje plik, pozycję i dozwolone wartości.
 
 Efekt poziomu archetypu albo typu zapisuje się tak samo, plus `odPoziomu: N` (wzór: `content/archetypy/wojownik/_archetyp.md`).
-Plemię ma efekty bez poziomu (wzór: `content/plemiona/smolycze.md`).
+Plemię ma efekty bez poziomu (wzór: `content/plemiona/smolycze.md`). Efekt z `opcja: Nazwa` należy do cechy do wyboru
+(`efektyDoOpcji` w `tools/pola.mjs`); wybrana cecha trafia na postać z tymi efektami (`dodajWybrane` w
+`module/postac/rozwoj.mjs`), wzór: `content/plemiona/rzeczniacy.md`.
 
 Gdy warunek jest trudny do sprawdzenia automatem („gdy jesteś w Szale”, „gdy cel jest Unieruchomiony”), daj
 `zawsze: false`. Pozycja pojawi się w oknie rzutu, a gracz ją zaznaczy.
@@ -159,11 +162,7 @@ Każde zadanie to: rodzaj albo cel w `config.mjs`, sprawdzanie, czysta funkcja z
 
 1. **Pechowiec** („o jedną kostkę Heroizmu mniej”): na rozgrzewkę, sam YAML. Cel `statystyka: heroizm` już istnieje
    (`pochodne.mjs` liczy z niego limit Heroizmu). Zrób plik `content/atuty/pechowiec.md` z wartością −1.
-2. **Pancerny** (Wojownik, poziom 7: „Pancerze mają o jeden mniejszy Ciężar”): nowy cel, np.
-   `statystyka: ciezarPancerza`. Podpowiedź: w `prepareDerivedData` (`module/data/actor.mjs`) odejmij premię od
-   ciężaru każdego założonego pancerza osobno, nie mniej niż 0. Zwykły `statystyka: ciezar` odejmuje od całego
-   wyposażenia, więc tu nie pasuje.
-3. **Zamiana atrybutu z innej grupy** (np. Charyzma → Siła): dziś `build-packs` jej nie przepuszcza, bo okno rzutu
+2. **Zamiana atrybutu z innej grupy** (np. Charyzma → Siła): dziś `build-packs` jej nie przepuszcza, bo okno rzutu
    dolicza tylko różnicę pul, a modyfikator grupy (fizyczny/psychiczny) i kary ze stanów zostają ze starego
    atrybutu. Podpowiedź: w `zamianyAtrybutu` dolicz też różnicę modyfikatorów grup, z testem.
 

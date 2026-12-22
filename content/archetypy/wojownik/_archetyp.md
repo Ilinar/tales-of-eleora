@@ -10,7 +10,11 @@ efekty:
   - statystyka: zaslona
     wartosc: 1
     odPoziomu: 4
-  # Poziom 7 – Pancerny nie ma jeszcze efektu: potrzebny cel „ciężar każdego pancerza” (docs/ATUTY-PROGRAMISTA.md).
+  # Poziom 7 – Pancerny: każdy założony pancerz waży o 1 mniej (nie mniej niż 0).
+  - statystyka: ciezarPancerza
+    wartosc: -1
+    odPoziomu: 7
+  # Poziom 8 – Pewne Parowanie: drugi raz to samo.
   - statystyka: parowanie
     wartosc: 1
     odPoziomu: 8
@@ -45,6 +49,8 @@ Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lu
 ## Poziom 7 – Pancerny
 
 Dla ciebie Pancerze mają o jeden mniejszy Ciężar.
+
+*W Foundry: obciążenie na karcie liczy każdy założony pancerz o 1 lżejszy, ale nie lżejszy niż 0. Ciężar w opisie samego pancerza się nie zmienia.*
 
 ## Poziom 8 – Pewne Parowanie
 

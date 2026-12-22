@@ -290,7 +290,23 @@ skrypty:
     odPoziomu: 2
 ```
 
-- Efekt, efekt nakładany na cel i skrypt zdolności z drogi (Mazari) mają dodatkowe pole `droga`: nazwę drogi z nagłówka
+- Stała premia zdolności, która działa tylko w jakiejś sytuacji („podczas działania maści”), ma `zawsze: false` tak jak
+  w atucie. Nazwę sytuacji zapisuje się w nagłówku jako listę `warunki`: każda pozycja ma `warunek` i `odPoziomu`. Na
+  karcie postaci, przy zdolności w zakładce Archetyp, pojawia się pole z tą nazwą do zaznaczenia. Wzór:
+  `content/archetypy/strzelec/stalomiot.md` (Taniec Stalomiota).
+
+```yaml
+efekty:
+  - statystyka: obrona      # Stalomiot, poziom 6: Taniec Stalomiota
+    wartosc: 1
+    zawsze: false
+    odPoziomu: 6
+warunki:
+  - warunek: po ruchu w tej turze
+    odPoziomu: 6
+```
+
+- Efekt, efekt nakładany na cel, skrypt i warunek zdolności z drogi (Mazari) mają dodatkowe pole `droga`: nazwę drogi z nagłówka
   `## Droga – Nazwa`. Wtedy `odPoziomu` to numer poziomu tej drogi (`### Poziom 5 – …`), który musi być w treści.
   Wzór: `content/archetypy/alchemik/mazari.md`.
 
@@ -362,7 +378,9 @@ a `wyborUmiejetnosci` listę do wyboru, np. `[perswazja, blef]` (bez tego pola m
 Umiejętności startowe plemienia i stanu nie kosztują PD.
 
 Plemię może mieć też `efekty` dla stałych premii z cech plemiennych, jak atut, bez `odPoziomu` (wzór:
-`plemiona/smolycze.md`, Przyzwyczajenie: `statystyka: zatrucie`).
+`plemiona/smolycze.md`, Przyzwyczajenie: `statystyka: zatrucie`). Efekt cechy do wyboru (np. pochodzenie Rzeczniaków)
+ma dodatkowe pole `opcja`: nazwę cechy z nagłówka `### …`. Działa wtedy tylko u postaci, która wybrała tę cechę, a stała
+premia może mieć `zawsze: false` jak w atucie (wzór: `plemiona/rzeczniacy.md`).
 
 ## Atuty (`cecha`)
 
@@ -396,7 +414,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | Rodzaj | Cel | Co robi | Pola dodatkowe |
 |---|---|---|---|
 | `pula` | `atak`, `obrona` (każda obrona), `unik`, `parowanie` (tylko ta reakcja), `test` (każdy test), `okrzyk` (rzut okrzyku), `magia` (test Magii: okno zaklęcia) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze`, `naPoziom`, `atak`, `prog`, `rodzajBroni`, `zaKazde`, `coIle` |
-| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok`, `splendor`, `inicjatywa`, `heroizmSesji`, `brawura` | stała premia na karcie (`ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru, `inicjatywa` dochodzi do wyniku rzutu Inicjatywy, `heroizmSesji`: tyle Kości Heroizmu na sesję poza limitem z Woli, osobne pole na karcie z przyciskiem „Nowa sesja”; `brawura`: ile Kości Brawury postać dostaje na tydzień i po Odpoczynku, licznik na zakładce Bitwa) | `wartosc`, `naPoziom`, `zawsze` |
+| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok`, `splendor`, `inicjatywa`, `heroizmSesji`, `brawura`, `ciezarPancerza`, `zasiegDystansowy` | stała premia na karcie (`ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru, `inicjatywa` dochodzi do wyniku rzutu Inicjatywy, `heroizmSesji`: tyle Kości Heroizmu na sesję poza limitem z Woli, osobne pole na karcie z przyciskiem „Nowa sesja”; `brawura`: ile Kości Brawury postać dostaje na tydzień i po Odpoczynku, licznik na zakładce Bitwa; `ciezarPancerza` z wartością ujemną zmniejsza ciężar każdego założonego pancerza, nie poniżej 0; `zasiegDystansowy`: metry zasięgu broni dystansowej i miotanej, o które później zaczyna się kara za odległość) | `wartosc`, `naPoziom`, `zawsze` |
 | `limit` | `akcje`, `reakcje`, `celowanie` | więcej Akcji lub Reakcji na turę; `celowanie`: najwięcej poziomów Celowania na jednym przeciwniku (zwykle 3, wartość ujemna zmniejsza) | `wartosc`, `zawsze` |
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
 | `ochrona` | `fizyczne`, `obuchowe`, `zatrucie`, `krwawienie`, `podpalenie` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń); `krwawienie` i `podpalenie`: obrażenia ze stanu na koniec tury | `wartosc`, `zawsze` |
@@ -423,7 +441,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 - `wartosc`: liczba (domyślnie 1). Może być ujemna, np. kara za cechę negatywną.
 - `zawsze: false`: efekt nie działa sam, tylko pojawia się w oknie rzutu do zaznaczenia (dla warunków typu „gdy
   walczysz dwiema broniami”). Bez tego pola efekt działa zawsze. Przy `statystyka`, `ochrona`, `limit` i `pierwszeTrafienie`
-  (stałe premie) `zawsze: false` działa tylko w atucie i znaczy: premia działa tylko wtedy, gdy gracz zaznaczy na karcie postaci, przy nazwie atutu,
+  (stałe premie) `zawsze: false` działa tylko w atucie i zdolności archetypu albo typu i znaczy: premia działa tylko wtedy, gdy gracz zaznaczy na karcie postaci, przy nazwie atutu albo zdolności,
   pole z sytuacją. Nazwę sytuacji podaj w polu atutu `warunek`, np. `warunek: pod działaniem maści` albo `warunek: w Szale`
   (bez niego pole nazywa się „warunek spełniony”). Gdy pole jest zaznaczone, także pozostałe efekty tego atutu z
   `zawsze: false` działają same, bez zaznaczania w oknie rzutu. Wzór: `tatuaz-mazari-rak.md`.

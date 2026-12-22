@@ -67,6 +67,9 @@ function infoPrzedmiotu(item) {
   }
 }
 
+/** Nazwa przełącznika sytuacji przy atucie albo zdolności („” = bez przełącznika, rules/atuty.mjs → maSytuacje). */
+const sytuacjaPrzy = i => maSytuacje(i) ? (i.system.warunek || game.i18n.localize("EL.Atut.sytuacjaDomyslna")) : "";
+
 export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["eleora", "arkusz-postaci"],
@@ -159,7 +162,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     // Atut z efektami zależnymi od sytuacji ma przełącznik z jej nazwą (np. „pod działaniem maści”).
     const cechy = Object.entries(RODZAJE_CECH).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("cecha").filter(i => i.system.rodzaj === k)
       .map(i => ({ id: i.id, img: i.img, name: i.name, system: i.system,
-        sytuacja: maSytuacje(i) ? (i.system.warunek || L("EL.Atut.sytuacjaDomyslna")) : "" })) }))
+        sytuacja: sytuacjaPrzy(i) })) }))
       .filter(c => c.klucz !== "akcja" || c.lista.length);
     const przedmioty = Object.entries(MIEJSCA_PRZEDMIOTU).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("przedmiot").filter(i => i.system.miejsce === k).map(i => {
       // Przełącznik „noszone” tam, gdzie coś zmienia: ubiór i ozdoby (Splendor, trofea) oraz przedmioty z efektami.
@@ -256,7 +259,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         // Gdy tury liczy ten, kto użył, liczba tur mówi to wprost: „tury: 1 (do początku tury Ilinara)”.
         czas: opisCzasuEfektu(i.system)
       })),
-      zdolnosciLuzem: typ("zdolnosc").filter(i => !i.system.zrodlo),
+      zdolnosciLuzem: typ("zdolnosc").filter(i => !i.system.zrodlo).map(i => ({ id: i.id, img: i.img, name: i.name, system: i.system, sytuacja: sytuacjaPrzy(i) })),
       pdKoszty: this.#kosztyPd(),
       pdKlasa: aktor.type === "postac" && s.pd.wartosc < 0 ? "przekroczone" : "",
       aktor, s, system: s, zrodlo: aktor._source.system, zakladka: this.zakladka, zakladki: ZAKLADKI,
@@ -374,11 +377,12 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   #blokArchetypu({ typ, archetyp, poziom }) {
     const id = typ?.id ?? archetyp.id;
     // Osiągnięty poziom ma na karcie osobny przedmiot „zdolnosc”; dalsze są tylko wpisem w archetypie albo typie.
-    const kolumna = item => poziomyTypu(item.system).filter(maZdolnosc).map(p => ({
-      numer: p.numer, nazwa: p.nazwa, opis: foundry.utils.cleanHTML(p.opis), stan: stanPoziomu(p.numer, poziom), itemId: item.id,
-      bezEdycji: p.droga && p.numer > poziom,
-      zdolnosc: this.document.items.find(i => i.type === "zdolnosc" && i.system.zrodlo === item.id && i.system.poziom === p.numer) ?? null
-    }));
+    // Zdolność z efektami zależnymi od sytuacji ma przełącznik z jej nazwą, jak atut.
+    const kolumna = item => poziomyTypu(item.system).filter(maZdolnosc).map(p => {
+      const zdolnosc = this.document.items.find(i => i.type === "zdolnosc" && i.system.zrodlo === item.id && i.system.poziom === p.numer) ?? null;
+      return { numer: p.numer, nazwa: p.nazwa, opis: foundry.utils.cleanHTML(p.opis), stan: stanPoziomu(p.numer, poziom), itemId: item.id,
+        bezEdycji: p.droga && p.numer > poziom, zdolnosc, sytuacja: zdolnosc ? sytuacjaPrzy(zdolnosc) : "" };
+    });
     const kolA = archetyp ? kolumna(archetyp) : [];
     const kolT = typ ? kolumna(typ) : [];
     const dalsze = k => k.filter(p => p.stan === "dalszy");

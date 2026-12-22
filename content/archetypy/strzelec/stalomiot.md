@@ -2,6 +2,16 @@
 typ: typ
 nazwa: Stalomiot
 archetyp: Strzelec
+# Efekty poziomów (odPoziomu) i nazwy sytuacji, które włącza przełącznik przy zdolności na karcie.
+efekty:
+  # Poziom 6 – Taniec Stalomiota: 1 punkt Obrony po ruchu.
+  - statystyka: obrona
+    wartosc: 1
+    zawsze: false
+    odPoziomu: 6
+warunki:
+  - warunek: po ruchu w tej turze
+    odPoziomu: 6
 ---
 ## Poziom 1 – Żonglerka Żelazem
 
@@ -27,6 +37,8 @@ Jeśli wykonałeś dwie akcje Ataku w tej turze, w ramach reakcji możesz wykona
 ## Poziom 6 – Taniec Stalomiota
 
 Zawsze gdy wykonujesz ruch, otrzymujesz 1 punkt Obrony.
+
+*W Foundry: przy zdolności w zakładce Archetyp zaznacz „po ruchu w tej turze”, gdy się poruszysz. Wtedy Obrona ma 1 punkt więcej. Odznacz pole, gdy premia przestaje działać; system nie śledzi ruchu i nie dodaje punktu za każdy ruch osobno.*
 
 ## Poziom 7 – Podwójne Ładowanie
 

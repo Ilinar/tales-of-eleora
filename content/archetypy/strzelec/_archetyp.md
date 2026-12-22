@@ -1,6 +1,12 @@
 ---
 typ: archetyp
 nazwa: Strzelec
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 2 – Dystans: zasięg broni dystansowej +10 m, więc kara za odległość zaczyna się 10 m dalej.
+  - statystyka: zasiegDystansowy
+    wartosc: 10
+    odPoziomu: 2
 ---
 ## Poziom 1 – Oznaczenie
 
@@ -10,6 +16,8 @@ nazwa: Strzelec
 ## Poziom 2 – Dystans
 
 Zasięg twoich broni dystansowych (w tym miotanych) zwiększa się o 10 metrów.
+
+*W Foundry: przy ataku bronią dystansową albo miotaną kara za odległość (1 kość za każde pełne 20 m) liczy się od odległości mniejszej o 10 m: pierwsza kara jest od 30 m, druga od 50 m. Pozycja „Dystans” w oknie ataku ma dopisek o zasięgu. Zasięg zapisany przy broni się nie zmienia.*
 
 ## Poziom 3 – Trening Bojowy
 
