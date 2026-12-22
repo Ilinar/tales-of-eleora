@@ -1,9 +1,8 @@
-# Zwierzęcy Towarzysze i obszary na mapie: projekt do decyzji
+# Zwierzęcy Towarzysze i obszary na mapie: projekt
 
 Dwie duże części gry mają dziś na karcie sam opis: Zwierzęcy Towarzysze (prawie cały Władca Bestii) i obszary na
-mapie (Pył, Oliwy, Miny, Sztandar). Ten dokument opisuje, co mówią zasady, jak można to zrobić w Foundry i o co
-trzeba zapytać, zanim zacznie się pisać kod. Przy każdym podsystemie jest moja propozycja; decyzja należy do
-użytkownika.
+mapie (Pył, Oliwy, Miny, Sztandar). Ten dokument opisuje, co mówią zasady, jak można to zrobić w Foundry i co ustalił użytkownik (sekcje
+„Decyzje użytkownika”). Przy obszarach decyzje użytkownika zastępują wariant 2 w części, w której się różnią.
 
 ## Co już działa w systemie
 
@@ -73,15 +72,15 @@ użytkownika.
 Propozycja: wariant 2. Z wariantu 3 warto później wziąć tylko samo sprawdzanie sąsiedztwa i flanki, bo przyda się
 też poza towarzyszami.
 
-### Pytania do użytkownika
+### Decyzje użytkownika
 
-1. Czy bestia ma własne miejsce w kolejce inicjatywy, czy działa tylko przez Komendy w turze właściciela? Od tego
-   zależy, kiedy kończą się jej efekty czasowe i czy bestia w ogóle pojawia się w panelu walki.
-2. Kto rusza żetonem bestii i rzuca za nią: gracz jako jej właściciel czy MG?
-3. Czy obrażenie z więzi system ma zadać od razu, czy tylko pokazać w czacie przycisk „Zadaj”?
-4. Czy koszt więzi (Trudność × 5 PD) ma się liczyć na karcie w wydanych PD, czy wystarczy opis?
-5. Kto i z czego wpisze kolejne bestie do Bestiariusza? Dziś jest tylko Wilk, a każdy typ Władcy Bestii potrzebuje
-   swojego zwierzęcia (kot, pies, ptak, wąż, wierzchowiec), żeby dało się to przetestować.
+Wariant 2, z tymi ustaleniami:
+1. Bestia nie ma własnego miejsca w kolejce inicjatywy: działa tylko przez Komendy w turze właściciela.
+2. Żetonem bestii rusza i rzuca za nią gracz, jej właściciel.
+3. Obrażenie z więzi: czat pokazuje przycisk „Zadaj”, system nie zadaje go sam.
+4. Koszt więzi gracz wpisuje ręcznie w PD na karcie; system go nie liczy.
+5. Bestiariusz (bestie dla każdego typu Władcy Bestii) to osobna praca do zaplanowania, przed towarzyszami albo
+   razem z nimi.
 
 ### Pytania do autora zasad
 
@@ -141,14 +140,16 @@ też poza towarzyszami.
 
 Propozycja: najpierw wariant 1, potem wariant 2. Wariantu 3 nie robić.
 
-### Pytania do użytkownika
+### Decyzje użytkownika
 
-1. Czy grupa w Foundry będzie grać walki na scenie z siatką i żetonami? Jeśli walki często toczą się bez mapy,
-   wystarczy wariant 1.
-2. Czy karta „wszedł w obszar” ma tylko przypominać i dawać przycisk „Nałóż”, czy system ma od razu nakładać efekt
-   i Zatrucie?
-3. Czy obszar po rzucie stawia system, czy wolisz, żeby rysował go MG albo gracz?
-4. Czy Mina ma być niewidoczna dla innych graczy (widzi ją tylko MG i Saper)?
+1. Obszar jak w systemie WFRP4e: gracz bierze z karty czatu albo z karty postaci kształt obszaru i kładzie go na
+   mapie; żetony w obszarze stają się zaznaczonymi celami (jak klawisz T). Obszar może zostać na mapie dla pamięci.
+   Jak dokładnie robi to WFRP4e, trzeba podejrzeć na komputerze, na którym jest zainstalowany (na tym go nie ma).
+2. Efekt nakłada się przyciskiem „Nałóż” z karty czatu albo z karty postaci tego, kto efekt wywołał, na zaznaczone
+   cele. Gdy ktoś wejdzie w obszar leżący na mapie, gracz albo MG zaznacza go (T) i nakłada efekt tym samym
+   przyciskiem. System nic nie nakłada sam.
+3. Obszar kładzie na mapie gracz (punkt 1), nie system.
+4. Mina jest widoczna dla wszystkich.
 
 ### Pytania do autora zasad
 
@@ -159,11 +160,11 @@ Propozycja: najpierw wariant 1, potem wariant 2. Wariantu 3 nie robić.
 
 ## Od czego zacząć
 
-- **Od razu, bez czekania na autora:** przycisk „Rzuć” przy preparatach (wariant 1 obszarów). Jest najtańszy,
-  nie potrzebuje rozmiarów obszarów i daje Alchemikowi podstawę pod obszary oraz pod atuty z premią do rzutu
-  preparatem.
-- **Po odpowiedziach na pytania o turę bestii i o to, kto nią steruje:** towarzysz przypięty do postaci z Komendami
-  Atakuj, Ruszaj i Broń się oraz z obrażeniami z więzi. Potem zdolności typów, każdy typ razem ze swoją bestią
-  w Bestiariuszu.
-- **Po odpowiedzi autora o rozmiarach:** obszary jako Regiony (wariant 2), zaczynając od Pyłu i Oliwy, potem
-  Sztandar i Miny.
+- **Od razu, bez czekania na autora:** przycisk „Rzuć” przy preparatach (wariant 1 obszarów). Daje Alchemikowi
+  podstawę pod obszary oraz pod atuty z premią do rzutu preparatem.
+- **Potem obszar kładziony na mapie** według decyzji z sekcji B: gracz kładzie kształt z karty czatu albo z karty
+  postaci, żetony w środku stają się celami, a efekt nakłada przycisk „Nałóż”. Najpierw podejrzeć, jak robi to WFRP4e.
+  Rozmiary obszarów do czasu odpowiedzi autora gracz ustawia przy kładzeniu.
+- **Bestiariusz:** bestie dla każdego typu Władcy Bestii, osobna praca.
+- **Towarzysz przypięty do postaci** z Komendami Atakuj, Ruszaj i Broń się w turze właściciela i z przyciskiem
+  „Zadaj” dla obrażeń z więzi. Potem zdolności typów, każdy typ razem ze swoją bestią w Bestiariuszu.

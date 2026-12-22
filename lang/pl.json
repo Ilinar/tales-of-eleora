@@ -631,7 +631,7 @@
       "plemienna": "Cechy plemienne",
       "pozytywna": "Cechy pozytywne",
       "negatywna": "Cechy negatywne",
-      "uzytkowa": "Zdolności użytkowe",
+      "uzytkowa": "Zdolności ogólne",
       "bojowa": "Zdolności bojowe",
       "magiczna": "Zdolności magiczne",
       "akcja": "Akcje dodatkowe"
@@ -1004,7 +1004,7 @@
       "limitCech": "Limit PD na Cechy",
       "limitZdolnosci": "Limit PD na Zdolności",
       "limitAtutow": "Wspólny limit PD na Cechy i Zdolności",
-      "limityWskazowka": "Do Cech należą cechy plemienne i pozytywne, a do Zdolności użytkowe i bojowe. Zmiana dotyczy tylko tej postaci. Wartości dla nowych postaci MG ustawia w ustawieniach gry.",
+      "limityWskazowka": "Do Cech należą cechy plemienne i pozytywne, a do Zdolności: ogólne, bojowe i magiczne. Zmiana dotyczy tylko tej postaci. Wartości dla nowych postaci MG ustawia w ustawieniach gry.",
       "punkty": "Punkty Doświadczenia",
       "wydatki": "Wydatki",
       "dostepne": "Razem",
@@ -1023,7 +1023,7 @@
       },
       "atuty": {
         "cechy": "Cechy plemienne i pozytywne",
-        "zdolnosci": "Zdolności użytkowe i bojowe",
+        "zdolnosci": "Zdolności ogólne, bojowe i magiczne",
         "negatywne": "Cechy negatywne"
       },
       "doWyboru": "Do wyboru",
@@ -1234,7 +1234,7 @@
       "limitCech": "Tworzenie postaci: limit PD na Cechy",
       "limitCechOpis": "Cechy plemienne i pozytywne. Dotyczy nowych postaci, a w kreatorze można go zmienić dla jednej z nich. Po przekroczeniu kreator ostrzega, ale nie blokuje.",
       "limitZdolnosci": "Tworzenie postaci: limit PD na Zdolności",
-      "limitZdolnosciOpis": "Zdolności użytkowe i bojowe. Działa tak samo jak limit Cech.",
+      "limitZdolnosciOpis": "Zdolności ogólne, bojowe i magiczne. Działa tak samo jak limit Cech.",
       "limitAtutow": "Tworzenie postaci: wspólny limit PD na Cechy i Zdolności",
       "limitAtutowOpis": "Cechy i Zdolności razem (podręcznik: 50). Działa tak samo jak limit Cech.",
       "tabelaRan": "Tabela ran",

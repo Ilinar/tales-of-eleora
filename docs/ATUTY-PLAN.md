@@ -42,7 +42,7 @@ Błąd w jednej partii nie psuje reszty, a po przerwie praca rusza od pierwszej 
     z wariantami wybiera wszystkie warianty;
   - `--plik strona.html` czyta zapisaną stronę zamiast pobierać ją z internetu, a `--cel katalog` zapisuje
     gdzie indziej (do próby).
-- Kompendium atutów ma foldery według rodzaju (Cechy pozytywne, plemienne, negatywne, Zdolności użytkowe,
+- Kompendium atutów ma foldery według rodzaju (Cechy pozytywne, plemienne, negatywne, Zdolności ogólne,
   Zdolności bojowe, Zdolności magiczne) i folder Szkoły Fechtunku. Pliki atutów zostają na swoich miejscach, bo identyfikator wpisu
   w kompendium powstaje ze ścieżki pliku: przeniesienie pliku zerwałoby powiązania w światach graczy.
 

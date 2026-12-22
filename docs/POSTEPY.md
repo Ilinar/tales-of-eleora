@@ -304,9 +304,14 @@ i Pewne Parowanie Wojownika. Pozostałe sprawdźcie przy stole.
 
 ### Atuty (jeszcze niesprawdzone w Foundry)
 Kompendium **Atuty** ma wszystkie atuty ze strony zasad, w folderach: Cechy pozytywne, Cechy plemienne, Cechy
-negatywne, Zdolności użytkowe, Zdolności bojowe, Zdolności magiczne i Szkoły Fechtunku. Atut z wariantami (Tatuaż Mazari,
+negatywne, Zdolności ogólne, Zdolności bojowe, Zdolności magiczne i Szkoły Fechtunku. Atut z wariantami (Tatuaż Mazari,
 Kalectwo, Dotknięty Mgłą, Sprawność Bojowa…) to kilka osobnych atutów, po jednym na wariant. Co działa w danym atucie,
 mówi zdanie „W Foundry: …” na końcu jego opisu; „system tego nie liczy” znaczy, że pilnuje gracz albo MG.
+
+**Przygotowanie komputera do testów:** `git pull`, `npm run build-packs`, `npm run deploy`, w świecie włączony moduł
+z treścią zasad. Folder „Zdolności użytkowe” nazywa się teraz „Zdolności ogólne” (także sekcja na karcie postaci):
+sprawdź, czy stare atuty w świecie nadal są w tej sekcji. Charyzmatyczna Obrona: po Zasłonie czat dopisuje, że obrona
+może policzyć Charyzmę, a w oknie obrony pozycja jest zaznaczona tylko wtedy, gdy Charyzma daje więcej niż Tarcza.
 
 **Przed testami:** kto ma postać z plemieniem Leorianie albo z atutem Miecznik sprzed tych zmian, niech usunie je
 z karty i przeciągnie jeszcze raz z kompendium. Stara kopia Leorian nie ma limitu Kości Brawury, a stary Miecznik

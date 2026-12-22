@@ -630,18 +630,13 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 
 ## Otwarte sprawy
 
-- **Zwierzęcy Towarzysze i obszary na mapie** (Pył, Oliwy, Miny, Sztandar): czekają na decyzję użytkownika.
-  Warianty, propozycja i pytania są w `docs/ATUTY-PROJEKT-POZIOM-3.md`. Do decyzji atuty z tej grupy mają sam opis.
-- **Warianty spoza listy z planu.** Narzędzie rozbija na osobne atuty każdy atut, w którym strona wymienia
-  warianty do wyboru. Poza wariantami z planu dotyczy to też: Akt Brawury (8 sposobów odzyskania Kości Brawury),
-  Brawurowy Popis (8), Łzy Svara (5), Lęk (4), Łatka (3), Śluby (10) i Empatyczne Skupienie (4). Sprawność Bojowa
-  ma 21 usprawnień, bo do 18 z sześciu reakcji dochodzą 3 usprawnienia Zamachu. Do potwierdzenia przez
-  użytkownika, że tak ma zostać.
-- **Tatuaż Skorpiona** jest w kompendium pod nazwą „Tatuaż Skorpiona”, a pozostałe tatuaże dostaną nazwy
-  „Tatuaż Mazari: …”. Zmiana nazwy nie zrywa powiązań (identyfikator zależy od pliku), ale zmienia napis na
-  kartach graczy. Do decyzji użytkownika.
-- **Folder „Zdolności użytkowe”**: kompendium bierze nazwy folderów z karty postaci, a strona zasad mówi
-  „Zdolności Ogólne”. Zmiana napisu w `lang/pl.json` zmieniłaby też kartę. Do decyzji użytkownika.
+- **Zwierzęcy Towarzysze i obszary na mapie** (Pył, Oliwy, Miny, Sztandar): użytkownik podjął decyzje, są w
+  `docs/ATUTY-PROJEKT-POZIOM-3.md` (sekcje „Decyzje użytkownika”). To osobna, kolejna praca (`docs/PLAN.md`, etap 7).
+  Do jej zrobienia atuty z tej grupy mają sam opis.
+- **Warianty** zostają osobnymi atutami (decyzja użytkownika), także Akt Brawury, Brawurowy Popis, Łzy Svara, Lęk,
+  Łatka, Śluby, Empatyczne Skupienie i 21 usprawnień Sprawności Bojowej. Życzenie na później: atut „pusty”, który po
+  przeciągnięciu na kartę pyta o wariant, jak specjalizacje w systemie WFRP4e (`docs/PLAN.md`, etap 7).
+- **Tatuaż Skorpiona** zostaje pod nazwą ze strony zasad (decyzja użytkownika).
 - **Ramki bez kosztu:** Stateczna Zasłona, Sowia Strategia, Sowia Pułapka, Morderczy Skok i Błyskawiczny Atak mają
   na stronie ramkę bez kosztu w nawiasie, więc nie staną się przyciskiem na liście akcji i reakcji. Pytanie do autora,
   czy to reakcje.
