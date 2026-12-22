@@ -5,8 +5,8 @@ odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach treści działanie albo
 
 ## Etapy i partie
 
-- [ ] Etap 0: ocena zdolności typów bez magii (wypełnia części „Partie etapów 1–4” i „Zdolności według partii”)
-- [ ] Etap 0: lektura magii i projekt `docs/MAGIA-PROJEKT.md`
+- [x] Etap 0: ocena zdolności typów bez magii (wypełnia części „Partie etapów 1–4” i „Zdolności według partii”)
+- [x] Etap 0: lektura magii i projekt `docs/MAGIA-PROJEKT.md`
 - [ ] Etap 1: małe nowe rodzaje efektów (partie z etapu 0)
 - [ ] Przegląd etapu 1
 - [ ] Etap 2: dodatki średnie (partie z etapu 0)
@@ -25,20 +25,742 @@ odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach treści działanie albo
 - [ ] Przegląd etapu 5
 - [ ] Etap 6: czas wolny, podróż, test ciągły, Oddanie inicjatywy
 - [ ] Przegląd etapu 6
-- [ ] Etap 7.1: broń i pancerze ze strony
+- [x] Etap 7.1: broń i pancerze ze strony (opisy i reakcje broni słowo w słowo, opisy pancerzy i tarcz)
 - [ ] Etap 7.2: przedmioty, receptury i okrzyki ze strony
 - [ ] Etap 7.3: wierzchowce i pojazdy
 - [ ] Etap 7.4: zioła
+- [ ] Etap 7.5: Niezwykła Broń (12 pozycji, dział zaraz po Pancerzu) i Artefakty (Białe Łuki, Lisie Łapy i inne)
 - [ ] Przegląd etapu 7
 - [ ] Etap 8: obszary na mapie (komputer z Foundry i WFRP4e)
 
 ## Partie etapów 1–4
 
-Wypełnia etap 0.
+Partia to jeden dodatek w kodzie razem ze zdolnościami, które z niego korzystają. Zdolność stoi w partii
+najdroższego mechanizmu, którego potrzebuje; gdy potrzebuje kilku, dopisek przy niej mówi, których. Etap 4 obejmuje
+zdolności, które da się zapisać tym, co już działa, i te, które zostają opisem z dopiskiem „W Foundry”.
+
+Zasady oceny:
+
+- Premię zależną od tego, co postać zrobiła wcześniej w turze lub rundzie („po Przygotowaniu”, „za każdy Atak
+  w tej rundzie”, „traktowany tak, jakbyś wykonał Przygotowanie”), system liczy sam z pamięci zdarzeń: partia 2.6.
+  Premia zależna od stanu, który system już zna (Szał, stan celu, aktywna maść), zostaje w swojej partii.
+- Atak z Zaskoczenia: gracz nakłada na cel stan Zaskoczenie, a premie mają warunek `gdy: celZaskoczony` (poziom 0).
+- Atak Okazyjny, który zdolność pozwala wykonać, gracz robi przyciskiem broni; system nie sprawdza warunku.
+- Ruch i zamianę miejsc żetonów robi gracz. Zasięgu i liczby celów okrzyku system nie sprawdza: „Nałóż” trafia
+  w zaznaczone żetony.
+- Zatrucia z preparatu system nie nalicza sam, więc „o 1 mniej Zatrucia” zostaje opisem.
+- Okrzyki, których zdolność uczy (Do Obrony!, Do Ataku!, Trafna Obelga), trafiają do kompendium okrzyków
+  (`content/okrzyki/`), a Do Sztandaru! do etapu 8.
+
+### Etap 1: małe dodatki
+
+- **1.1 Efekty nakładane na poziomach archetypu i typu.** Kod walki już pokazuje „Nałóż” i „Nałóż na siebie” przy
+  zdolności, ale pliku poziomu nie da się w tym zapisać: dopisać pole `czasowy` poziomu w `tools/pola.mjs`
+  (`POLA.archetyp`, `POLA.typ`) i w `tools/import-tresci.mjs`. 8 zdolności: premie do Pancerza i Obrony na siebie
+  oraz Zmęczenie i kary na trafionego.
+- **1.2 Efekty na poziomach Dróg Mazari.** Schemat ma `efekty` i `czasowy` przy poziomach dróg, ale
+  `efektyDoPoziomow` w `tools/pola.mjs` wypełnia tylko `system.poziomy`, a `import-tresci` pomija efekty dróg.
+  6 zdolności tutaj; korzystają z niego też zdolności Dróg z partii 1.3, 1.6, 2.2, 2.6 i 3.1.
+- **1.3 Skrypty w zdolnościach.** `module/documents/actor.mjs` czyta skrypty tylko z atutów
+  (`skryptyAtutow` na przedmiotach `cecha`); dopisać zdolności z poziomów. 7 zdolności z istniejącymi skryptami:
+  `dwaSztychy` (obrażenia równe Przebiciom), `zamaszystyAtakBestii` (trzy cele), `salamandra`.
+- **1.4 Zasięg broni dystansowej i ciężar pancerza.** Nowe cele efektu `statystyka`: zasięg broni dystansowej
+  (kara za odległość w `module/rules/bron.mjs`) i ciężar każdego pancerza (`module/rules/pochodne.mjs`).
+  2 zdolności: Dystans i Pancerny.
+- **1.5 Efekty wybranego pochodzenia plemienia.** Efekty plemienia działają na całe plemię, a wybór (pochodzenie
+  Rzeczniaków) ma tylko nazwę i opis: dopisać efekty wariantu wyboru w `module/rules/plemie.mjs` i w plikach plemion.
+  2 zdolności tutaj; korzystają też Trofeum i Ławica z partii 3.1.
+- **1.6 Stałe premie z sytuacją w zdolnościach.** Stała premia (`statystyka`) z `zawsze: false` działa dziś tylko
+  w atucie, bo włącza ją przełącznik sytuacji na karcie (`maZawsze` w `module/config.mjs`). Dodać taki przełącznik
+  przy zdolności (`module/rules/zdolnosci.mjs` i karta). 3 zdolności: Taniec Stalomiota, Tatuaże Raka i Żółwia.
+- **1.7 Celowanie i Oznaczenie.** W `module/rules/celowanie.mjs` i `actor.celuj`: wiele Oznaczeń naraz
+  (`dodajCelowanie` zna już `wieleOznaczen`, ale `actor.celuj` tego nie przekazuje), pole `atak` w efekcie
+  `celowanie`, znacznik na dwóch przeciwnikach jedną akcją i zużycie tylko ostatniego znacznika. 5 zdolności.
+
+### Etap 2: dodatki średnie
+
+- **2.1 Darmowe działania i inny koszt.** Nowe cele efektu `darmowe` i koszt przy rzucie: okrzyk jako reakcja
+  albo darmowy (`rzutOkrzyku` w `module/walka/magia.mjs` zawsze odejmuje Akcję), darmowa reakcja z ramki („pierwsza
+  w turze darmowa”), darmowa Komenda (`module/walka/towarzysze.mjs`), Preparat jako reakcja
+  (`module/walka/preparaty.mjs`). 28 zdolności, najwięcej u Herolda i Władcy Bestii. Do tego czasu gracz oddaje
+  Akcję albo Reakcję na karcie.
+- **2.2 Inny wynik ataku.** Karta ataku i obrony liczy obrażenia inaczej niż zwykle: obrażenia z Parowania albo
+  z Przebić obrony, przekierowanie ataku, Przebicia zamiast obrażeń, podwójne Przebicia, obrażenia kilku broni
+  (`module/walka/atak.mjs`, `module/czat/menu-sporu.mjs`). 7 zdolności.
+- **2.3 Premia dla sojusznika o wartości z rzutu.** „Nałóż” przenosi stały efekt; tu wartość bierze się z rzutu
+  albo stanu postaci (wynik Parowania, połowa Zasłony, premia z Analizy, znaczniki Celowania właściciela)
+  (`module/walka/efekty-czasowe.mjs`). 11 zdolności.
+- **2.4 Kara i zmiana u przeciwnika.** Okno obrony przeciwnika uwzględnia efekt atakującego: kara równa premii
+  z Zasłony, utrata premii z Intuicji, znaczniki Celowania obrońcy na atakującym. 4 zdolności; Pojedynek jest jedyną
+  zdolnością, która wymaga, by okno obrony znało atakującego, i może zostać opisem.
+- **2.5 Ataki Okazyjne innych postaci.** Karta czatu daje sąsiadującym sojusznikom i towarzyszom przycisk Ataku
+  Okazyjnego na wskazanego przeciwnika. 3 zdolności.
+- **2.6 Pamięć zdarzeń w turze i rundzie.** System zapamiętuje w walce, co postać zrobiła w tej turze i rundzie,
+  a premia w oknie rzutu albo na karcie włącza się sama z właściwą liczbą; gracz może ją odznaczyć albo poprawić
+  liczbę. 49 zdolności. Do dopisania:
+  - Pamięć (`module/rules/pamiec.mjs`) zna dziś tylko trafienia otrzymane od każdego atakującego w turze (`tura`),
+    pierwsze poziomy stanów, pierwsze trafienie i Tysiąc Cięć; zapis robi `module/walka/pamiec.mjs` po zadaniu
+    obrażeń z karty ataku. Dodać we fladze aktora licznik zdarzeń własnych z kluczem tury i rundy (`kluczTury` jest,
+    klucz rundy trzeba dodać).
+  - Zdarzenia i miejsca zapisu: Atak (okno ataku, `module/walka/atak.mjs`), trafienie zadane z rozróżnieniem
+    przeciwnika i broni (dopisać atakującemu w `poTrafieniu`), Przygotowanie (`actor.przygotowanie`), Zasłona,
+    udane Parowanie i Unik (wynik sporu, `module/czat/menu-sporu.mjs`), Przeładowanie, okrzyk z nazwą i liczbą
+    dotkniętych sojuszników (`rzutOkrzyku` i „Nałóż”), użyty preparat i nałożona maść (`module/walka/preparaty.mjs`),
+    akcja Ruchu z listy akcji, przeciwnik Powalony albo pozbawiony przytomności twoim atakiem, trafienie tego samego
+    przeciwnika przez ciebie i towarzysza (`module/walka/towarzysze.mjs`). Metry przebyte w turze: sprawdzić przy
+    partii, czy Foundry v14 podaje drogę żetonu w turze; jeśli nie, liczba zostaje do wpisania.
+  - Efekt w pliku: pole `zaKazde` ma dziś tylko opis liczby, którą gracz wpisuje (`wierszZaLiczbe`, `policzWiersz`
+    w `module/rules/atuty.mjs`, z `coIle`). Gdy `zaKazde` jest kluczem zdarzenia (np. `atakRunda`, `zaslonaRunda`,
+    `metryTura`), okno samo wpisuje liczbę z pamięci. Warunek „po zdarzeniu” to nowe wartości `gdy`
+    (`WARUNKI_GDY` w `module/config.mjs`, np. `poPrzygotowaniu`, `poPrzeladowaniu`), które zaznaczają pozycję same.
+    Stała premia z liczbą (Pancerz z Zasłony ciałem, Parowanie z Ciągłego Parowania) bierze liczbę z pamięci przy
+    liczeniu karty, zamiast wielokrotnego „Nałóż”.
+  - „Jesteś traktowany tak, jakbyś wykonał Przygotowanie” zapisuje w pamięci Przygotowanie bez zmiany Akcji
+    i Reakcji, więc włącza zdolności „po Przygotowaniu”.
+
+### Etap 3: duże części systemu
+
+- **3.1 Położenie żetonów.** Sąsiedztwo, flanka, odległość i zasięg broni białej (`module/walka/atak.mjs`) oraz
+  nowy cel `statystyka` dla zasięgu broni białej. 20 zdolności, w tym flanki Władcy Bestii, Osaczenie i Trofeum
+  Przewodnika (wariant Wilk).
+- **3.2 „Rzuć” przy preparatach** (`module/walka/preparaty.mjs`, panel Alchemii). 8 zdolności Piromana i Sapera.
+- **3.3 Ataki specjalne:** Na Przestrzał, Młyniec, Szpica, Przeszywające Pchnięcie, Na Wylot, Nacięcie i zdolności
+  oparte na Na Przestrzał. 9 zdolności.
+
+### Etap 4: zdolności bez nowego kodu
+
+- **4.1 Wojownik** (33), **4.2 Łotr** (42), **4.3 Strzelec** (35), **4.4 Kawalerzysta** (28), **4.5 Herold** (36),
+  **4.6 Alchemik** bez Mazari (26), **4.7 Mazari** z Drogami (36), **4.8 Cechy plemion** (41), **4.9 Władca
+  Bestii**: zdolności, które zostały opisem w `docs/BESTIE-STAN.md`, i atut Sfora (28).
+
+### Etap 8: obszary na mapie
+
+33 zdolności: Sztandar Chorążego, Pieśń Minstrela, Pył Cienia, Oliwy Piromana, Miny i pole rażenia Sapera,
+Droga Motyla, obszarowe zdolności Salamandry i Trujący Rzyg Żaby. Lista jest w części „Zdolności według partii”.
+
+### Podsumowanie
+
+| Etap | Zdolności |
+|---|---|
+| 1 | 33 |
+| 2 | 102 |
+| 3 | 37 |
+| 4 | 305 |
+| 8 | 33 |
+| Razem | 510 |
+
+Do liczby wchodzą też cztery atuty Władcy Bestii z listy w `docs/BESTIE-STAN.md`. Poziomy 8 i 9 Chorążego są puste
+na stronie i w pliku, więc ich nie liczę.
 
 ## Zdolności według partii
 
-Wypełnia etap 0.
+### 1.1 Efekty nakładane na poziomach archetypu i typu
+
+- [ ] Łotr/Rzezimieszek, poziom 2 – Miraż (`content/archetypy/lotr/rzezimieszek.md`): „Nałóż” na siebie i na sojusznika
+- [ ] Łotr/Rzezimieszek, poziom 6 – W punkt (`content/archetypy/lotr/rzezimieszek.md`): Zmęczenie przez „Nałóż” na trafionego
+- [ ] Strzelec/Strzelec Wyborowy, poziom 1 – Pewne Ładowanie (`content/archetypy/strzelec/strzelec-wyborowy.md`)
+- [ ] Strzelec/Strzelec Wyborowy, poziom 9 – Wybicie z rytmu (`content/archetypy/strzelec/strzelec-wyborowy.md`): Zmęczenie przez „Nałóż” na trafionego
+- [ ] Strzelec/Zwiadowca, poziom 10 – Strzał Otwierający (`content/archetypy/strzelec/zwiadowca.md`): „Nałóż” na trafionego
+- [ ] Kawalerzysta/Turak, poziom 4 – Turacka Zasłona (`content/archetypy/kawalerzysta/turak.md`)
+- [ ] Herold/Oprawca, poziom 4 – Utrata Woli (`content/archetypy/herold/oprawca.md`): „Nałóż” na cele okrzyku
+- [ ] Herold, poziom 4 – Okrzyk Obronny (`content/archetypy/herold/_archetyp.md`)
+
+### 1.2 Efekty na poziomach Dróg Mazari
+
+- [ ] Alchemik/Mazari, Droga Baran, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): darmowa akcja Ruchu (`darmowe: inne`)
+- [ ] Alchemik/Mazari, Droga Czapla, poziom 10 – Majestat Czapli (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Tygrys, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Wąż, poziom 5 – Bolesny Punkt (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Żółw, poziom 3 – Skorupa (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Żółw, poziom 5 – Twardy jak skała (`content/archetypy/alchemik/mazari.md`)
+
+### 1.3 Skrypty w zdolnościach
+
+- [ ] Wojownik/Obrońca, poziom 2 – Zatrzymanie (`content/archetypy/wojownik/obronca.md`): skrypt dwaSztychy (obrażenia z Przebić) i Unieruchomienie
+- [ ] Wojownik/Zbrojny, poziom 5 – Cięcie (`content/archetypy/wojownik/zbrojny.md`): skrypt zamaszystyAtakBestii (3 cele bez kary); sąsiedztwo pól sprawdza gracz
+- [ ] Strzelec/Strzelec Wyborowy, poziom 5 – Walnięcie Kolbą (`content/archetypy/strzelec/strzelec-wyborowy.md`): skrypt dwaSztychy
+- [ ] Strzelec/Zwiadowca, poziom 6 – Rozproszenie (`content/archetypy/strzelec/zwiadowca.md`): skrypt dwaSztychy
+- [ ] Alchemik/Mazari, Droga Salamandra, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): skrypt salamandra; także efekty na poziomie Drogi (1.2)
+- [ ] Alchemik/Mazari, Droga Żaba, poziom 3 – Oplucie (`content/archetypy/alchemik/mazari.md`): skrypt dwaSztychy; także efekty na poziomie Drogi (1.2)
+- [ ] Alchemik/Mazari, Droga Żmija, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): Ugryzienie ze skryptem dwaSztychy; także efekty na poziomie Drogi (1.2)
+
+### 1.4 Zasięg broni dystansowej i ciężar pancerza
+
+- [ ] Wojownik, poziom 7 – Pancerny (`content/archetypy/wojownik/_archetyp.md`): ciężar każdego pancerza
+- [ ] Strzelec, poziom 2 – Dystans (`content/archetypy/strzelec/_archetyp.md`): zasięg broni dystansowej
+
+### 1.5 Efekty wybranego pochodzenia plemienia
+
+- [ ] Plemię Rzeczniacy, pochodzenie – Lwia Brawura (Leorianin) (`content/plemiona/rzeczniacy.md`)
+- [ ] Plemię Rzeczniacy, pochodzenie – Krwią i Blizną (Panorianin) (`content/plemiona/rzeczniacy.md`)
+
+### 1.6 Stałe premie z sytuacją w zdolnościach
+
+- [ ] Strzelec/Stalomiot, poziom 6 – Taniec Stalomiota (`content/archetypy/strzelec/stalomiot.md`)
+- [ ] Alchemik/Mazari, Droga Rak, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): także efekty na poziomie Drogi (1.2); jak atut Tatuaż Mazari: Rak
+- [ ] Alchemik/Mazari, Droga Żółw, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): także efekty na poziomie Drogi (1.2)
+
+### 1.7 Celowanie i Oznaczenie
+
+- [ ] Wojownik/Fechmistrz, poziom 6 – Podzielność Uwagi (`content/archetypy/wojownik/fechmistrz.md`)
+- [ ] Łotr/Zabójca, poziom 1 – Wybrana Ofiara (`content/archetypy/lotr/zabojca.md`): zużycie tylko ostatniego znacznika
+- [ ] Strzelec/Łowca, poziom 2 – Polowanie (`content/archetypy/strzelec/lowca.md`): wiele Oznaczeń; Oznaczenie jako reakcja
+- [ ] Strzelec/Łowca, poziom 9 – Okazja do Strzału (`content/archetypy/strzelec/lowca.md`): pole `atak` w efekcie Celowania
+- [ ] Strzelec/Strzelec Wyborowy, poziom 6 – Widzę was (`content/archetypy/strzelec/strzelec-wyborowy.md`): wiele Oznaczeń
+
+### 2.1 Darmowe działania i inny koszt: okrzyk, reakcja z ramki, Komenda, Preparat
+
+- [ ] Łotr/Zawadiaka, poziom 10 – Odruch (`content/archetypy/lotr/zawadiaka.md`)
+- [ ] Łotr/Zbir, poziom 10 – Wir Pięści (`content/archetypy/lotr/zbir.md`)
+- [ ] Herold/Chorąży, poziom 3 – Wybrany Okrzyk (`content/archetypy/herold/chorazy.md`): okrzyk jako reakcja
+- [ ] Herold/Dowódca, poziom 3 – Dowodzenie Polowe (`content/archetypy/herold/dowodca.md`): okrzyk jako reakcja
+- [ ] Herold/Dowódca, poziom 7 – Przegrupowanie (`content/archetypy/herold/dowodca.md`): darmowy okrzyk
+- [ ] Herold/Minstrel, poziom 3 – Wolność Artystyczna (`content/archetypy/herold/minstrel.md`): okrzyk jako reakcja
+- [ ] Herold/Minstrel, poziom 5 – Swobodna Melodia (`content/archetypy/herold/minstrel.md`)
+- [ ] Herold/Minstrel, poziom 7 – Przygotowanie Pieśni (`content/archetypy/herold/minstrel.md`): darmowa Pieśń; sama Pieśń jest w etapie 8
+- [ ] Herold/Oprawca, poziom 1 – Wyzwanie (`content/archetypy/herold/oprawca.md`): okrzyk jako reakcja
+- [ ] Herold/Oprawca, poziom 7 – Wyzywająca Postawa (`content/archetypy/herold/oprawca.md`)
+- [ ] Herold/Prowokator, poziom 2 – Prowokacja (`content/archetypy/herold/prowokator.md`): okrzyk jako reakcja
+- [ ] Herold/Prowokator, poziom 5 – Gotowość (`content/archetypy/herold/prowokator.md`): darmowa reakcja obronna
+- [ ] Herold/Prowokator, poziom 7 – Przygotowana Prowokacja (`content/archetypy/herold/prowokator.md`)
+- [ ] Herold/Prowokator, poziom 10 – Drwina (`content/archetypy/herold/prowokator.md`): darmowy okrzyk
+- [ ] Herold/Wichrzyciel, poziom 2 – Zamęt (`content/archetypy/herold/wichrzyciel.md`): okrzyk jako reakcja; postacie na trasie wskazuje gracz
+- [ ] Herold/Wichrzyciel, poziom 6 – Wieczny Zamęt (`content/archetypy/herold/wichrzyciel.md`)
+- [ ] Herold, poziom 10 – Przemowa (`content/archetypy/herold/_archetyp.md`)
+- [ ] Alchemik/Medyk Bojowy, poziom 10 – Błyskawiczna Pomoc (`content/archetypy/alchemik/medyk-bojowy.md`)
+- [ ] Alchemik/Saper, poziom 10 – Mistrz Ognia (`content/archetypy/alchemik/saper.md`): darmowe Więcej Prochu
+- [ ] Alchemik/Truciciel, poziom 6 – Szybkie (`content/archetypy/alchemik/truciciel.md`)
+- [ ] Alchemik/Truciciel, poziom 9 – Odruch (`content/archetypy/alchemik/truciciel.md`)
+- [ ] Alchemik, poziom 2 – Zawsze pod ręką (`content/archetypy/alchemik/_archetyp.md`): Preparat jako reakcja
+- [ ] Władca Bestii/Sokolnik, poziom 9 – Do nieba (`content/archetypy/wladca-bestii/sokolnik.md`)
+- [ ] Władca Bestii/Żmijołap, poziom 6 – Powrót (`content/archetypy/wladca-bestii/zmijolap.md`): darmowe Oplecenie
+- [ ] Władca Bestii, poziom 4 – Trening Obronny (`content/archetypy/wladca-bestii/_archetyp.md`)
+- [ ] Władca Bestii, poziom 8 – Wyostrzone Zmysły (`content/archetypy/wladca-bestii/_archetyp.md`)
+- [ ] Władca Bestii, poziom 10 – Bez Słów (`content/archetypy/wladca-bestii/_archetyp.md`): darmowa Komenda
+- [ ] Władca Bestii, atut – Komendy Bojowe (`content/atuty/komendy-bojowe.md`): darmowa Komenda
+
+### 2.2 Inny wynik ataku
+
+- [ ] Wojownik/Obrońca, poziom 5 – Walnięcie Tarczą (`content/archetypy/wojownik/obronca.md`): obrażenia równe Parowaniu po udanym Parowaniu
+- [ ] Wojownik/Obrońca, poziom 9 – Potężne Walnięcie (`content/archetypy/wojownik/obronca.md`)
+- [ ] Łotr/Awanturnik, poziom 4 – Przekierowanie (`content/archetypy/lotr/awanturnik.md`)
+- [ ] Strzelec/Strzelec Wyborowy, poziom 4 – Odrzucenie (`content/archetypy/strzelec/strzelec-wyborowy.md`): Przebicia zamiast obrażeń; ruch żetonu robi gracz
+- [ ] Alchemik/Mazari, Droga Czapla, poziom 5 – Jedno Kłucie (`content/archetypy/alchemik/mazari.md`): Przebicia podwójnie, gdy atak omija cały Pancerz
+- [ ] Alchemik/Mazari, Droga Sokół, poziom 10 – Skrzydła (`content/archetypy/alchemik/mazari.md`): obrażenia każdej użytej broni
+- [ ] Alchemik/Mazari, Droga Żółw, poziom 10 – Żółwia Przewaga (`content/archetypy/alchemik/mazari.md`): obrażenia z Przebić w teście Obrony
+
+### 2.3 Premia dla sojusznika o wartości z rzutu
+
+- [ ] Wojownik/Obrońca, poziom 1 – Obrona (`content/archetypy/wojownik/obronca.md`): premia równa wynikowi Parowania
+- [ ] Wojownik/Obrońca, poziom 8 – Bezpieczeństwo (`content/archetypy/wojownik/obronca.md`): połowa premii z Zasłony
+- [ ] Wojownik/Obrońca, poziom 10 – Mistrzowska Obrona (`content/archetypy/wojownik/obronca.md`)
+- [ ] Strzelec/Zwiadowca, poziom 2 – Wspólny Cel (`content/archetypy/strzelec/zwiadowca.md`): sojusznicy liczą jedno Celowanie na celu
+- [ ] Kawalerzysta/Elear, poziom 4 – Osłanianie (`content/archetypy/kawalerzysta/elear.md`): premia Zasłony dla Wierzchowca
+- [ ] Alchemik/Medyk Bojowy, poziom 4 – Wsparcie (`content/archetypy/alchemik/medyk-bojowy.md`): podział premii z Analizy
+- [ ] Alchemik/Medyk Bojowy, poziom 7 – Analiza Bitewna (`content/archetypy/alchemik/medyk-bojowy.md`)
+- [ ] Władca Bestii/Mistrz Stada, poziom 4 – Taktyka Obronna (`content/archetypy/wladca-bestii/mistrz-stada.md`)
+- [ ] Władca Bestii/Sokolnik, poziom 1 – Wspólny Cel (`content/archetypy/wladca-bestii/sokolnik.md`): premia ze znaczników właściciela w oknie ataku ptaka
+- [ ] Władca Bestii, atut – Bezpieczny Splot (`content/atuty/bezpieczny-splot.md`): premia Broń się dla oplatanej postaci
+- [ ] Władca Bestii, atut – Pomocne Przeczucie (`content/atuty/pomocne-przeczucie.md`): premia z Przeczucia dla oplatanego sojusznika
+
+### 2.4 Kara i zmiana u przeciwnika
+
+- [ ] Wojownik/Fechmistrz, poziom 8 – Pojedynek (`content/archetypy/wojownik/fechmistrz.md`): okno obrony musi znać atakującego; jedyna zdolność z tym mechanizmem, może zostać opisem
+- [ ] Wojownik/Zbrojny, poziom 4 – Rozbicie (`content/archetypy/wojownik/zbrojny.md`): kara równa premii z Zasłony u przeciwnika
+- [ ] Wojownik/Zbrojny, poziom 6 – Bezpieczne Rozbicie (`content/archetypy/wojownik/zbrojny.md`)
+- [ ] Łotr/Zabójca, poziom 10 – Niewyczuwalna obecność (`content/archetypy/lotr/zabojca.md`): przeciwnik traci premię z Intuicji w obronie
+
+### 2.5 Ataki Okazyjne innych postaci
+
+- [ ] Łotr/Rzezimieszek, poziom 9 – Wystawienie (`content/archetypy/lotr/rzezimieszek.md`)
+- [ ] Władca Bestii/Mistrz Stada, poziom 8 – Kontratak (`content/archetypy/wladca-bestii/mistrz-stada.md`)
+- [ ] Władca Bestii/Treser, poziom 9 – Trening Towarzysza (`content/archetypy/wladca-bestii/treser.md`)
+
+### 2.6 Pamięć zdarzeń w turze i rundzie
+
+- [ ] Wojownik/Berserker, poziom 1 – Rozpęd (`content/archetypy/wojownik/berserker.md`): liczba Ataków w rundzie
+- [ ] Wojownik/Berserker, poziom 4 – Zasłona ciałem (`content/archetypy/wojownik/berserker.md`): liczba Ataków w turze
+- [ ] Wojownik/Berserker, poziom 7 – Zgniatające Ciosy (`content/archetypy/wojownik/berserker.md`): według strony: liczba Ataków w turze
+- [ ] Wojownik/Berserker, poziom 9 – Brak czucia (`content/archetypy/wojownik/berserker.md`): pierwsze Przygotowanie w turze
+- [ ] Wojownik/Fechmistrz, poziom 4 – Świadoma Zasłona (`content/archetypy/wojownik/fechmistrz.md`): liczba przeciwników z twoim znacznikiem Celowania
+- [ ] Wojownik/Obrońca, poziom 6 – Potrzask (`content/archetypy/wojownik/obronca.md`): zapisuje Przygotowanie po pierwszej Zasłonie
+- [ ] Wojownik/Obrońca, poziom 7 – Ciągłe Parowanie (`content/archetypy/wojownik/obronca.md`): liczba Zasłon i Parowań w rundzie
+- [ ] Wojownik/Zbrojny, poziom 1 – Balans (`content/archetypy/wojownik/zbrojny.md`): Zasłona albo Atak w turze
+- [ ] Wojownik/Zbrojny, poziom 8 – Ogłuszenie (`content/archetypy/wojownik/zbrojny.md`): pierwszy Atak po Przygotowaniu
+- [ ] Wojownik/Zbrojny, poziom 10 – Rozbrajacz (`content/archetypy/wojownik/zbrojny.md`): zapisuje Przygotowanie po Rozbiciu
+- [ ] Łotr/Rzezimieszek, poziom 7 – Chwila wytchnienia (`content/archetypy/lotr/rzezimieszek.md`): zapisuje Przygotowanie po pierwszym Mirażu
+- [ ] Łotr/Zabójca, poziom 7 – Cieniste przygotowanie (`content/archetypy/lotr/zabojca.md`): zapisuje Przygotowanie, gdy przeciwnik traci przytomność
+- [ ] Łotr/Zawadiaka, poziom 4 – Gibkość (`content/archetypy/lotr/zawadiaka.md`): liczba Uników w rundzie
+- [ ] Łotr/Zawadiaka, poziom 5 – Rytm (`content/archetypy/lotr/zawadiaka.md`): zapisuje Przygotowanie po Ataku Okazyjnym po Uniku
+- [ ] Łotr/Zbir, poziom 1 – Kombinacja (`content/archetypy/lotr/zbir.md`): Brudna Sztuczka w rundzie
+- [ ] Łotr/Zbir, poziom 7 – Błyskawiczne ciosy (`content/archetypy/lotr/zbir.md`): zapisuje Przygotowanie po dwóch Atakach w rundzie
+- [ ] Łotr/Zbir, poziom 9 – Rozgromienie (`content/archetypy/lotr/zbir.md`): liczba trafionych przeciwników w turze
+- [ ] Strzelec/Łowca, poziom 1 – Natychmiastowy Strzał (`content/archetypy/strzelec/lowca.md`): Przeładowanie w rundzie
+- [ ] Strzelec/Łowca, poziom 10 – Łowy (`content/archetypy/strzelec/lowca.md`): liczba przeciwników Powalonych w rundzie
+- [ ] Strzelec/Snajper, poziom 3 – Seria (`content/archetypy/strzelec/snajper.md`): liczba przeciwników powalonych w Serii
+- [ ] Strzelec/Stalomiot, poziom 4 – Krwawe Rany (`content/archetypy/strzelec/stalomiot.md`): drugie trafienie tego samego przeciwnika w rundzie
+- [ ] Strzelec/Stalomiot, poziom 9 – W Punkt (`content/archetypy/strzelec/stalomiot.md`): trzecie trafienie w rundzie
+- [ ] Strzelec/Strzelec Wyborowy, poziom 7 – Przygotowanie do Strzału (`content/archetypy/strzelec/strzelec-wyborowy.md`): zapisuje Przygotowanie po dwóch Przeładowaniach w turze
+- [ ] Strzelec/Zwiadowca, poziom 1 – Zawsze w ruchu (`content/archetypy/strzelec/zwiadowca.md`): metry przebyte w rundzie
+- [ ] Kawalerzysta, poziom 5 – Chwila namysłu (`content/archetypy/kawalerzysta/_archetyp.md`): zapisuje Przygotowanie po Sterowaniu
+- [ ] Kawalerzysta, poziom 8 – Impet (`content/archetypy/kawalerzysta/_archetyp.md`): metry przebyte w turze
+- [ ] Kawalerzysta, poziom 10 – Śmiertelna Prędkość (`content/archetypy/kawalerzysta/_archetyp.md`): liczba akcji Ruchu w turze
+- [ ] Kawalerzysta/Elear, poziom 9 – Morderczy Impet (`content/archetypy/kawalerzysta/elear.md`): metry przebyte w turze
+- [ ] Kawalerzysta/Harcownik, poziom 9 – Rozerwanie (`content/archetypy/kawalerzysta/harcownik.md`): dwa trafienia z broni palnej w tego samego przeciwnika w turze
+- [ ] Kawalerzysta/Turak, poziom 9 – Raz za razem (`content/archetypy/kawalerzysta/turak.md`): liczba Ataków w turze
+- [ ] Herold, poziom 7 – Przygotowanie Głosu (`content/archetypy/herold/_archetyp.md`): pierwszy okrzyk po Przygotowaniu
+- [ ] Herold/Dowódca, poziom 1 – Świeć Przykładem (`content/archetypy/herold/dowodca.md`): pierwszy okrzyk po Ataku
+- [ ] Herold/Dowódca, poziom 9 – Siła grupy (`content/archetypy/herold/dowodca.md`): liczba sojuszników dotkniętych okrzykiem w turze
+- [ ] Herold/Minstrel, poziom 6 – Zaplatanie Melodii (`content/archetypy/herold/minstrel.md`): liczba różnych okrzyków w turze
+- [ ] Herold/Minstrel, poziom 9 – Improwizacja (`content/archetypy/herold/minstrel.md`): różne okrzyki do pierwszego powtórzenia, także przez kilka tur
+- [ ] Herold/Minstrel, poziom 10 – Czwarta Nuta (`content/archetypy/herold/minstrel.md`): czwarty okrzyk w turze
+- [ ] Alchemik, poziom 8 – Ofensywna Analiza (`content/archetypy/alchemik/_archetyp.md`): Analiza i kolejne Przygotowania w rundzie
+- [ ] Alchemik/Cień, poziom 9 – Rozmycie (`content/archetypy/alchemik/cien.md`): zapisuje Przygotowanie po Grze Cieni
+- [ ] Alchemik/Mazari, poziom 6 – Wyostrzone Zmysły (`content/archetypy/alchemik/mazari.md`): zapisuje Przygotowanie po pierwszym Tatuażu w turze
+- [ ] Alchemik/Mazari, poziom 9 – Alchemiczna Skóra (`content/archetypy/alchemik/mazari.md`): liczba aktywnych Tatuaży
+- [ ] Alchemik/Medyk Bojowy, poziom 3 – Chirurgiczna Precyzja (`content/archetypy/alchemik/medyk-bojowy.md`): sukcesy z testu jako premia do końca tury
+- [ ] Alchemik/Mazari, Droga Czapla, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): preparat użyty w turze; także efekty na poziomie Drogi (1.2)
+- [ ] Alchemik/Mazari, Droga Sokół, poziom 7 – Pióra (`content/archetypy/alchemik/mazari.md`): liczba trafień atakiem dystansowym; także 1.2
+- [ ] Alchemik/Mazari, Droga Tygrys, poziom 10 – Tygrysia Skóra (`content/archetypy/alchemik/mazari.md`): liczba maści nałożonych na siebie; także 1.2
+- [ ] Alchemik/Mazari, Droga Żółw, poziom 7 – Żółwie Tępo (`content/archetypy/alchemik/mazari.md`): tura bez akcji Ruchu; także 1.2
+- [ ] Władca Bestii/Asan, poziom 6 – Z dwóch nóg (`content/archetypy/wladca-bestii/asan.md`): dwa trafienia towarzysza w tego samego przeciwnika w turze
+- [ ] Władca Bestii/Pan Kotów, poziom 10 – Kleszcze (`content/archetypy/wladca-bestii/pan-kotow.md`): ty i towarzysz trafiliście tego samego przeciwnika w turze; darmowy Skok (2.1)
+- [ ] Władca Bestii/Psubrat, poziom 10 – Gotowość! (`content/archetypy/wladca-bestii/psubrat.md`): zapisuje Przygotowanie, gdy oba ataki Kleszczy trafią
+- [ ] Władca Bestii/Sokolnik, poziom 7 – Przynęta (`content/archetypy/wladca-bestii/sokolnik.md`): twój Atak trafił w tej turze
+
+### 3.1 Położenie żetonów
+
+- [ ] Wojownik/Fechmistrz, poziom 5 – Wypad (`content/archetypy/wojownik/fechmistrz.md`): zasięg broni białej; także liczba znaczników Celowania
+- [ ] Wojownik/Gwardzista, poziom 1 – Druga linia (`content/archetypy/wojownik/gwardzista.md`): odległość do przeciwnika
+- [ ] Wojownik/Gwardzista, poziom 10 – Daleki Zasięg (`content/archetypy/wojownik/gwardzista.md`): zasięg broni białej
+- [ ] Łotr/Rzezimieszek, poziom 8 – Osaczenie (`content/archetypy/lotr/rzezimieszek.md`)
+- [ ] Łotr/Rzezimieszek, poziom 10 – Dziura w całym (`content/archetypy/lotr/rzezimieszek.md`)
+- [ ] Łotr, poziom 1 – Cios w Plecy (`content/archetypy/lotr/_archetyp.md`): flanka; atak z Zaskoczenia jak w etapie 4
+- [ ] Strzelec, poziom 4 – Nogi za pas (`content/archetypy/strzelec/_archetyp.md`): sąsiedztwo
+- [ ] Kawalerzysta/Elear, poziom 10 – Ciężka Kawaleria (`content/archetypy/kawalerzysta/elear.md`): zasięg broni białej
+- [ ] Kawalerzysta/Harcownik, poziom 4 – Zasłona za towarzyszem (`content/archetypy/kawalerzysta/harcownik.md`): sąsiadujący sojusznicy na Wierzchowcach
+- [ ] Kawalerzysta/Turak, poziom 2 – Wojna Podjazdowa (`content/archetypy/kawalerzysta/turak.md`): sąsiedztwo na początku tury
+- [ ] Alchemik/Mazari, Droga Czapla, poziom 3 – Szyja Czapli (`content/archetypy/alchemik/mazari.md`): zasięg broni białej
+- [ ] Alchemik/Mazari, Droga Czapla, poziom 7 – Przyczajona Czapla (`content/archetypy/alchemik/mazari.md`): brak sąsiedztwa
+- [ ] Alchemik/Mazari, Droga Skorpion, poziom 5 – Natura Skorpiona (`content/archetypy/alchemik/mazari.md`): Pełna Flanka
+- [ ] Władca Bestii/Pan Kotów, poziom 7 – Kocia Flanka (`content/archetypy/wladca-bestii/pan-kotow.md`)
+- [ ] Władca Bestii/Psubrat, poziom 7 – Osaczenie (`content/archetypy/wladca-bestii/psubrat.md`)
+- [ ] Władca Bestii/Treser, poziom 7 – Odsłonienie (`content/archetypy/wladca-bestii/treser.md`): flanka towarzysza; kara Obrony przez „Nałóż” (2.4)
+- [ ] Władca Bestii, poziom 7 – Zwierzęca Flanka (`content/archetypy/wladca-bestii/_archetyp.md`)
+- [ ] Plemię Luborianie – Trofeum Przewodnika (`content/plemiona/luborianie.md`): najdroższy wariant Wilk (Półflanka jak Pełna Flanka); pozostałe trofea poziom 0 albo opis; lista trofeów jest tylko na stronie
+- [ ] Plemię Rzeczniacy, pochodzenie – Trofeum Przewodnika (Luborianin) (`content/plemiona/rzeczniacy.md`): jak Trofeum Przewodnika Luborian; także efekty wyboru (1.5)
+- [ ] Plemię Rzeczniacy, pochodzenie – Ławica (Starorzeczny) (`content/plemiona/rzeczniacy.md`): sąsiadujący sojusznicy; także efekty wyboru (1.5)
+
+### 3.2 „Rzuć” przy preparatach
+
+- [ ] Alchemik/Piroman, poziom 2 – Podpalenie (`content/archetypy/alchemik/piroman.md`)
+- [ ] Alchemik/Piroman, poziom 4 – Chlust (`content/archetypy/alchemik/piroman.md`): trzy cele jak skrypt zamaszystyAtakBestii
+- [ ] Alchemik/Piroman, poziom 6 – Fala Gorąca (`content/archetypy/alchemik/piroman.md`)
+- [ ] Alchemik/Piroman, poziom 10 – Wybuch Ognia (`content/archetypy/alchemik/piroman.md`)
+- [ ] Alchemik/Saper, poziom 3 – Więcej Prochu (`content/archetypy/alchemik/saper.md`): ramka reakcji; premia przy rzucie Petardą
+- [ ] Alchemik/Saper, poziom 4 – Pełna Moc (`content/archetypy/alchemik/saper.md`)
+- [ ] Alchemik/Saper, poziom 7 – Zmyłka (`content/archetypy/alchemik/saper.md`)
+- [ ] Alchemik/Saper, poziom 9 – Bombardowanie (`content/archetypy/alchemik/saper.md`)
+
+### 3.3 Ataki specjalne
+
+- [ ] Wojownik/Berserker, poziom 5 – Młyniec (`content/archetypy/wojownik/berserker.md`)
+- [ ] Wojownik/Gwardzista, poziom 5 – Szpica (`content/archetypy/wojownik/gwardzista.md`)
+- [ ] Strzelec/Łowca, poziom 8 – Po nogach (`content/archetypy/strzelec/lowca.md`)
+- [ ] Strzelec/Snajper, poziom 8 – Na Wylot (`content/archetypy/strzelec/snajper.md`)
+- [ ] Strzelec/Stalomiot, poziom 8 – Krwawe Dziury (`content/archetypy/strzelec/stalomiot.md`)
+- [ ] Strzelec/Zwiadowca, poziom 8 – Strzały z bliska (`content/archetypy/strzelec/zwiadowca.md`)
+- [ ] Strzelec, poziom 8 – Na Przestrzał (`content/archetypy/strzelec/_archetyp.md`)
+- [ ] Kawalerzysta/Elear, poziom 8 – Przeszywające Pchnięcie (`content/archetypy/kawalerzysta/elear.md`)
+- [ ] Alchemik/Truciciel, poziom 5 – Nacięcie (`content/archetypy/alchemik/truciciel.md`)
+
+### 4.1 Wojownik
+
+- [ ] Wojownik/Berserker, poziom 3 – Wściekły Atak (`content/archetypy/wojownik/berserker.md`): według strony Atak Okazyjny na tego samego przeciwnika; tekst do przepisania ze strony
+- [ ] Wojownik/Berserker, poziom 2 – Wywołanie Furii (`content/archetypy/wojownik/berserker.md`)
+- [ ] Wojownik/Berserker, poziom 6 – Rozpęd (`content/archetypy/wojownik/berserker.md`)
+- [ ] Wojownik/Berserker, poziom 8 – Wściekłe Parowanie (`content/archetypy/wojownik/berserker.md`)
+- [ ] Wojownik/Berserker, poziom 10 – Postrach Bitwy (`content/archetypy/wojownik/berserker.md`)
+- [ ] Wojownik/Fechmistrz, poziom 1 – Perfekcyjna Celność (`content/archetypy/wojownik/fechmistrz.md`)
+- [ ] Wojownik/Fechmistrz, poziom 2 – Szermiercze Skupienie (`content/archetypy/wojownik/fechmistrz.md`)
+- [ ] Wojownik/Fechmistrz, poziom 3 – Finta (`content/archetypy/wojownik/fechmistrz.md`)
+- [ ] Wojownik/Fechmistrz, poziom 7 – Atak i Obrona (`content/archetypy/wojownik/fechmistrz.md`)
+- [ ] Wojownik/Fechmistrz, poziom 9 – Zakończenie (`content/archetypy/wojownik/fechmistrz.md`)
+- [ ] Wojownik/Fechmistrz, poziom 10 – Mistrzowska Szermierka (`content/archetypy/wojownik/fechmistrz.md`)
+- [ ] Wojownik/Gwardzista, poziom 2 – Mam cię! (`content/archetypy/wojownik/gwardzista.md`)
+- [ ] Wojownik/Gwardzista, poziom 3 – Krok w tył (`content/archetypy/wojownik/gwardzista.md`)
+- [ ] Wojownik/Gwardzista, poziom 4 – Przyjęcie (`content/archetypy/wojownik/gwardzista.md`)
+- [ ] Wojownik/Gwardzista, poziom 6 – Odepchnięcie (`content/archetypy/wojownik/gwardzista.md`)
+- [ ] Wojownik/Gwardzista, poziom 7 – Bezpieczny Dystans (`content/archetypy/wojownik/gwardzista.md`)
+- [ ] Wojownik/Gwardzista, poziom 8 – Długie Pchnięcia (`content/archetypy/wojownik/gwardzista.md`)
+- [ ] Wojownik/Gwardzista, poziom 9 – Przebijanie (`content/archetypy/wojownik/gwardzista.md`)
+- [ ] Wojownik/Obrońca, poziom 3 – Zawiązanie Walką (`content/archetypy/wojownik/obronca.md`)
+- [ ] Wojownik/Obrońca, poziom 4 – Ruchoma twierdza (`content/archetypy/wojownik/obronca.md`)
+- [ ] Wojownik/Zbrojny, poziom 2 – Metoda (`content/archetypy/wojownik/zbrojny.md`)
+- [ ] Wojownik/Zbrojny, poziom 3 – Odpowiedź (`content/archetypy/wojownik/zbrojny.md`)
+- [ ] Wojownik/Zbrojny, poziom 7 – Szybka Zasłona (`content/archetypy/wojownik/zbrojny.md`)
+- [ ] Wojownik/Zbrojny, poziom 9 – Czyste Cięcia (`content/archetypy/wojownik/zbrojny.md`)
+- [ ] Wojownik, poziom 1 – Zawsze przygotowany (`content/archetypy/wojownik/_archetyp.md`)
+- [ ] Wojownik, poziom 2 – Wojskowe Przygotowanie (`content/archetypy/wojownik/_archetyp.md`)
+- [ ] Wojownik, poziom 3 – Trening Bojowy (`content/archetypy/wojownik/_archetyp.md`)
+- [ ] Wojownik, poziom 4 – Pewne Parowanie (`content/archetypy/wojownik/_archetyp.md`)
+- [ ] Wojownik, poziom 5 – Ulubiony Oręż (`content/archetypy/wojownik/_archetyp.md`)
+- [ ] Wojownik, poziom 6 – Trening Bojowy (`content/archetypy/wojownik/_archetyp.md`)
+- [ ] Wojownik, poziom 8 – Pewne Parowanie (`content/archetypy/wojownik/_archetyp.md`)
+- [ ] Wojownik, poziom 9 – Trening Bojowy (`content/archetypy/wojownik/_archetyp.md`)
+- [ ] Wojownik, poziom 10 – Mistrz Wojny (`content/archetypy/wojownik/_archetyp.md`)
+
+### 4.2 Łotr
+
+- [ ] Łotr/Awanturnik, poziom 1 – Przedłużenie Pięści (`content/archetypy/lotr/awanturnik.md`)
+- [ ] Łotr/Awanturnik, poziom 2 – Zgarnięcie (`content/archetypy/lotr/awanturnik.md`)
+- [ ] Łotr/Awanturnik, poziom 3 – W drzazgi! (`content/archetypy/lotr/awanturnik.md`)
+- [ ] Łotr/Awanturnik, poziom 5 – Wszystko jest bronią! (`content/archetypy/lotr/awanturnik.md`)
+- [ ] Łotr/Awanturnik, poziom 6 – Mocne uderzenia (`content/archetypy/lotr/awanturnik.md`)
+- [ ] Łotr/Awanturnik, poziom 7 – Tym też potrafię! (`content/archetypy/lotr/awanturnik.md`)
+- [ ] Łotr/Awanturnik, poziom 8 – Przewaga (`content/archetypy/lotr/awanturnik.md`)
+- [ ] Łotr/Awanturnik, poziom 9 – Szybka Wymiana (`content/archetypy/lotr/awanturnik.md`)
+- [ ] Łotr/Awanturnik, poziom 10 – Płynny Ruch (`content/archetypy/lotr/awanturnik.md`)
+- [ ] Łotr/Rzezimieszek, poziom 1 – Podstępny Atak (`content/archetypy/lotr/rzezimieszek.md`)
+- [ ] Łotr/Rzezimieszek, poziom 3 – Okazja (`content/archetypy/lotr/rzezimieszek.md`)
+- [ ] Łotr/Rzezimieszek, poziom 4 – Czmychnięcie (`content/archetypy/lotr/rzezimieszek.md`)
+- [ ] Łotr/Rzezimieszek, poziom 5 – Znienacka (`content/archetypy/lotr/rzezimieszek.md`)
+- [ ] Łotr/Zabójca, poziom 2 – Wyjście z cienia (`content/archetypy/lotr/zabojca.md`)
+- [ ] Łotr/Zabójca, poziom 3 – Zabójstwo (`content/archetypy/lotr/zabojca.md`)
+- [ ] Łotr/Zabójca, poziom 4 – Wyczucie Momentu (`content/archetypy/lotr/zabojca.md`)
+- [ ] Łotr/Zabójca, poziom 5 – Ruchome Cienie (`content/archetypy/lotr/zabojca.md`)
+- [ ] Łotr/Zabójca, poziom 6 – Głębokie Rany (`content/archetypy/lotr/zabojca.md`)
+- [ ] Łotr/Zabójca, poziom 8 – Mordercza Celność (`content/archetypy/lotr/zabojca.md`)
+- [ ] Łotr/Zabójca, poziom 9 – Zmysł Zabójcy (`content/archetypy/lotr/zabojca.md`)
+- [ ] Łotr/Zawadiaka, poziom 1 – Zamiana (`content/archetypy/lotr/zawadiaka.md`)
+- [ ] Łotr/Zawadiaka, poziom 2 – Wymuszenie (`content/archetypy/lotr/zawadiaka.md`)
+- [ ] Łotr/Zawadiaka, poziom 3 – Riposta (`content/archetypy/lotr/zawadiaka.md`)
+- [ ] Łotr/Zawadiaka, poziom 6 – Mignięcie (`content/archetypy/lotr/zawadiaka.md`)
+- [ ] Łotr/Zawadiaka, poziom 7 – Rozproszenie (`content/archetypy/lotr/zawadiaka.md`)
+- [ ] Łotr/Zawadiaka, poziom 8 – Zawadiacki Przygotowanie (`content/archetypy/lotr/zawadiaka.md`)
+- [ ] Łotr/Zawadiaka, poziom 9 – Moja Kolej (`content/archetypy/lotr/zawadiaka.md`)
+- [ ] Łotr/Zbir, poziom 2 – Z Bara! (`content/archetypy/lotr/zbir.md`)
+- [ ] Łotr/Zbir, poziom 3 – Brudne Sztuczki (`content/archetypy/lotr/zbir.md`)
+- [ ] Łotr/Zbir, poziom 4 – Garda (`content/archetypy/lotr/zbir.md`)
+- [ ] Łotr/Zbir, poziom 5 – Grad Ciosów (`content/archetypy/lotr/zbir.md`)
+- [ ] Łotr/Zbir, poziom 6 – Przepychanie (`content/archetypy/lotr/zbir.md`)
+- [ ] Łotr/Zbir, poziom 8 – Zaskakujący Cios (`content/archetypy/lotr/zbir.md`)
+- [ ] Łotr, poziom 2 – Przemykanie (`content/archetypy/lotr/_archetyp.md`)
+- [ ] Łotr, poziom 3 – Szybkie Stopy (`content/archetypy/lotr/_archetyp.md`)
+- [ ] Łotr, poziom 4 – Niezwykły Instynkt (`content/archetypy/lotr/_archetyp.md`)
+- [ ] Łotr, poziom 5 – Zasadzka (`content/archetypy/lotr/_archetyp.md`)
+- [ ] Łotr, poziom 6 – Szybkie Stopy (`content/archetypy/lotr/_archetyp.md`)
+- [ ] Łotr, poziom 7 – Zaskakujący Atak (`content/archetypy/lotr/_archetyp.md`)
+- [ ] Łotr, poziom 8 – Niezwykły Instynkt (`content/archetypy/lotr/_archetyp.md`)
+- [ ] Łotr, poziom 9 – Szybkie Stopy (`content/archetypy/lotr/_archetyp.md`)
+- [ ] Łotr, poziom 10 – Cios znikąd (`content/archetypy/lotr/_archetyp.md`)
+
+### 4.3 Strzelec
+
+- [ ] Strzelec/Łowca, poziom 3 – Postawa Strzelecka (`content/archetypy/strzelec/lowca.md`)
+- [ ] Strzelec/Łowca, poziom 4 – Wyczekanie (`content/archetypy/strzelec/lowca.md`)
+- [ ] Strzelec/Łowca, poziom 5 – Błyskawiczne Ładowanie (`content/archetypy/strzelec/lowca.md`)
+- [ ] Strzelec/Łowca, poziom 6 – Oszołomienie (`content/archetypy/strzelec/lowca.md`)
+- [ ] Strzelec/Łowca, poziom 7 – Płynne ładowanie (`content/archetypy/strzelec/lowca.md`)
+- [ ] Strzelec/Snajper, poziom 1 – Snajperskie Przeładowanie (`content/archetypy/strzelec/snajper.md`)
+- [ ] Strzelec/Snajper, poziom 2 – Znak Śmierci (`content/archetypy/strzelec/snajper.md`)
+- [ ] Strzelec/Snajper, poziom 4 – Zmiana Pozycji (`content/archetypy/strzelec/snajper.md`)
+- [ ] Strzelec/Snajper, poziom 5 – Idealny Moment (`content/archetypy/strzelec/snajper.md`)
+- [ ] Strzelec/Snajper, poziom 6 – Punkt Witalny (`content/archetypy/strzelec/snajper.md`)
+- [ ] Strzelec/Snajper, poziom 7 – Odruch (`content/archetypy/strzelec/snajper.md`)
+- [ ] Strzelec/Snajper, poziom 9 – Snajperska Precyzja (`content/archetypy/strzelec/snajper.md`)
+- [ ] Strzelec/Snajper, poziom 10 – Niespodziewany Strzał (`content/archetypy/strzelec/snajper.md`)
+- [ ] Strzelec/Stalomiot, poziom 1 – Żonglerka Żelazem (`content/archetypy/strzelec/stalomiot.md`)
+- [ ] Strzelec/Stalomiot, poziom 2 – Wybadany Grunt (`content/archetypy/strzelec/stalomiot.md`)
+- [ ] Strzelec/Stalomiot, poziom 3 – Pozycjonowanie (`content/archetypy/strzelec/stalomiot.md`)
+- [ ] Strzelec/Stalomiot, poziom 5 – Mordercze Tempo (`content/archetypy/strzelec/stalomiot.md`)
+- [ ] Strzelec/Stalomiot, poziom 7 – Podwójne Ładowanie (`content/archetypy/strzelec/stalomiot.md`)
+- [ ] Strzelec/Stalomiot, poziom 10 – Mordercze strzały (`content/archetypy/strzelec/stalomiot.md`)
+- [ ] Strzelec/Strzelec Wyborowy, poziom 2 – Odpowiedz strzałem! (`content/archetypy/strzelec/strzelec-wyborowy.md`)
+- [ ] Strzelec/Strzelec Wyborowy, poziom 3 – Zasiek (`content/archetypy/strzelec/strzelec-wyborowy.md`)
+- [ ] Strzelec/Strzelec Wyborowy, poziom 8 – Odrzucający Strzał (`content/archetypy/strzelec/strzelec-wyborowy.md`)
+- [ ] Strzelec/Strzelec Wyborowy, poziom 10 – Powalające strzały (`content/archetypy/strzelec/strzelec-wyborowy.md`)
+- [ ] Strzelec/Zwiadowca, poziom 3 – Dobijający strzał (`content/archetypy/strzelec/zwiadowca.md`)
+- [ ] Strzelec/Zwiadowca, poziom 4 – Szybki Odskok (`content/archetypy/strzelec/zwiadowca.md`)
+- [ ] Strzelec/Zwiadowca, poziom 5 – Przeładowanie w Biegu (`content/archetypy/strzelec/zwiadowca.md`)
+- [ ] Strzelec/Zwiadowca, poziom 7 – Przemieszczenie (`content/archetypy/strzelec/zwiadowca.md`)
+- [ ] Strzelec/Zwiadowca, poziom 9 – Pełne Rozproszenie (`content/archetypy/strzelec/zwiadowca.md`)
+- [ ] Strzelec, poziom 1 – Oznaczenie (`content/archetypy/strzelec/_archetyp.md`)
+- [ ] Strzelec, poziom 3 – Trening Bojowy (`content/archetypy/strzelec/_archetyp.md`)
+- [ ] Strzelec, poziom 5 – W ogniu bitwy (`content/archetypy/strzelec/_archetyp.md`)
+- [ ] Strzelec, poziom 6 – Trening Bojowy (`content/archetypy/strzelec/_archetyp.md`)
+- [ ] Strzelec, poziom 7 – Bezpieczne Ładowanie (`content/archetypy/strzelec/_archetyp.md`)
+- [ ] Strzelec, poziom 9 – Trening Bojowy (`content/archetypy/strzelec/_archetyp.md`)
+- [ ] Strzelec, poziom 10 – Mordercze strzały (`content/archetypy/strzelec/_archetyp.md`)
+
+### 4.4 Kawalerzysta
+
+- [ ] Kawalerzysta/Elear, poziom 1 – Na Wroga! (`content/archetypy/kawalerzysta/elear.md`)
+- [ ] Kawalerzysta/Elear, poziom 2 – Kopiejnik (`content/archetypy/kawalerzysta/elear.md`)
+- [ ] Kawalerzysta/Elear, poziom 3 – Taranowanie (`content/archetypy/kawalerzysta/elear.md`)
+- [ ] Kawalerzysta/Elear, poziom 5 – Niepowstrzymana Szarża (`content/archetypy/kawalerzysta/elear.md`)
+- [ ] Kawalerzysta/Elear, poziom 6 – Wyparowanie (`content/archetypy/kawalerzysta/elear.md`)
+- [ ] Kawalerzysta/Elear, poziom 7 – Przygotowanie do Natarcia (`content/archetypy/kawalerzysta/elear.md`)
+- [ ] Kawalerzysta/Harcownik, poziom 1 – Nabij i jedź! (`content/archetypy/kawalerzysta/harcownik.md`)
+- [ ] Kawalerzysta/Harcownik, poziom 2 – Oczyszczenie (`content/archetypy/kawalerzysta/harcownik.md`)
+- [ ] Kawalerzysta/Harcownik, poziom 3 – Ładowanie (`content/archetypy/kawalerzysta/harcownik.md`)
+- [ ] Kawalerzysta/Harcownik, poziom 5 – Karakol (`content/archetypy/kawalerzysta/harcownik.md`)
+- [ ] Kawalerzysta/Harcownik, poziom 6 – Ucieczka (`content/archetypy/kawalerzysta/harcownik.md`)
+- [ ] Kawalerzysta/Harcownik, poziom 7 – Przygotowanie do ładowania (`content/archetypy/kawalerzysta/harcownik.md`)
+- [ ] Kawalerzysta/Harcownik, poziom 8 – Ognia (`content/archetypy/kawalerzysta/harcownik.md`)
+- [ ] Kawalerzysta/Harcownik, poziom 10 – Ognista Jazda (`content/archetypy/kawalerzysta/harcownik.md`)
+- [ ] Kawalerzysta/Turak, poziom 1 – Wymiana rynsztunku (`content/archetypy/kawalerzysta/turak.md`)
+- [ ] Kawalerzysta/Turak, poziom 3 – W ruchu (`content/archetypy/kawalerzysta/turak.md`)
+- [ ] Kawalerzysta/Turak, poziom 5 – Błyskawiczne Natarcie (`content/archetypy/kawalerzysta/turak.md`)
+- [ ] Kawalerzysta/Turak, poziom 6 – Luźny Szyk (`content/archetypy/kawalerzysta/turak.md`)
+- [ ] Kawalerzysta/Turak, poziom 7 – Na Odlew (`content/archetypy/kawalerzysta/turak.md`)
+- [ ] Kawalerzysta/Turak, poziom 8 – Pogoń (`content/archetypy/kawalerzysta/turak.md`)
+- [ ] Kawalerzysta/Turak, poziom 10 – Lekka Jazda (`content/archetypy/kawalerzysta/turak.md`)
+- [ ] Kawalerzysta, poziom 1 – Szybkie sterowanie (`content/archetypy/kawalerzysta/_archetyp.md`)
+- [ ] Kawalerzysta, poziom 2 – Kawalerzysta (`content/archetypy/kawalerzysta/_archetyp.md`)
+- [ ] Kawalerzysta, poziom 3 – Trening Bojowy (`content/archetypy/kawalerzysta/_archetyp.md`)
+- [ ] Kawalerzysta, poziom 4 – W Locie (`content/archetypy/kawalerzysta/_archetyp.md`)
+- [ ] Kawalerzysta, poziom 6 – Trening Bojowy (`content/archetypy/kawalerzysta/_archetyp.md`)
+- [ ] Kawalerzysta, poziom 7 – Przewaga (`content/archetypy/kawalerzysta/_archetyp.md`)
+- [ ] Kawalerzysta, poziom 9 – Trening Bojowy (`content/archetypy/kawalerzysta/_archetyp.md`)
+
+### 4.5 Herold
+
+- [ ] Herold/Dowódca, poziom 2 – Natarcie (`content/archetypy/herold/dowodca.md`)
+- [ ] Herold/Dowódca, poziom 4 – Do Obrony! (`content/archetypy/herold/dowodca.md`)
+- [ ] Herold/Dowódca, poziom 5 – Do Ataku! (`content/archetypy/herold/dowodca.md`)
+- [ ] Herold/Dowódca, poziom 6 – Odwrót (`content/archetypy/herold/dowodca.md`)
+- [ ] Herold/Dowódca, poziom 8 – Blask Odbity (`content/archetypy/herold/dowodca.md`)
+- [ ] Herold/Dowódca, poziom 10 – Trzecia Komenda (`content/archetypy/herold/dowodca.md`)
+- [ ] Herold/Minstrel, poziom 1 – Prawdziwy Muzyk (`content/archetypy/herold/minstrel.md`)
+- [ ] Herold/Minstrel, poziom 4 – Współodczuwanie (`content/archetypy/herold/minstrel.md`)
+- [ ] Herold/Oprawca, poziom 2 – Raban (`content/archetypy/herold/oprawca.md`)
+- [ ] Herold/Oprawca, poziom 3 – Pognębienie (`content/archetypy/herold/oprawca.md`)
+- [ ] Herold/Oprawca, poziom 5 – Ryk (`content/archetypy/herold/oprawca.md`)
+- [ ] Herold/Oprawca, poziom 6 – Rozjuszenie (`content/archetypy/herold/oprawca.md`)
+- [ ] Herold/Oprawca, poziom 8 – Pogoń (`content/archetypy/herold/oprawca.md`)
+- [ ] Herold/Oprawca, poziom 9 – Dorżnięcie (`content/archetypy/herold/oprawca.md`)
+- [ ] Herold/Oprawca, poziom 10 – Rzeźnia (`content/archetypy/herold/oprawca.md`)
+- [ ] Herold/Prowokator, poziom 1 – Trafna Obelga (`content/archetypy/herold/prowokator.md`)
+- [ ] Herold/Prowokator, poziom 3 – Karniak (`content/archetypy/herold/prowokator.md`)
+- [ ] Herold/Prowokator, poziom 4 – Rozegranie (`content/archetypy/herold/prowokator.md`)
+- [ ] Herold/Prowokator, poziom 6 – Poskromienie (`content/archetypy/herold/prowokator.md`)
+- [ ] Herold/Prowokator, poziom 8 – Tu jestem (`content/archetypy/herold/prowokator.md`)
+- [ ] Herold/Prowokator, poziom 9 – Tu cię mam (`content/archetypy/herold/prowokator.md`)
+- [ ] Herold/Wichrzyciel, poziom 1 – Rozdwojony Język (`content/archetypy/herold/wichrzyciel.md`)
+- [ ] Herold/Wichrzyciel, poziom 3 – Szansa (`content/archetypy/herold/wichrzyciel.md`)
+- [ ] Herold/Wichrzyciel, poziom 4 – Zagubienie (`content/archetypy/herold/wichrzyciel.md`)
+- [ ] Herold/Wichrzyciel, poziom 5 – Podtrzymanie (`content/archetypy/herold/wichrzyciel.md`)
+- [ ] Herold/Wichrzyciel, poziom 7 – Przygotowanie do Ruchu (`content/archetypy/herold/wichrzyciel.md`)
+- [ ] Herold/Wichrzyciel, poziom 8 – Połączenie (`content/archetypy/herold/wichrzyciel.md`)
+- [ ] Herold/Wichrzyciel, poziom 9 – Zawsze w Ruchu (`content/archetypy/herold/wichrzyciel.md`)
+- [ ] Herold/Wichrzyciel, poziom 10 – Rozbrojenie (`content/archetypy/herold/wichrzyciel.md`)
+- [ ] Herold, poziom 1 – Doniosły Głos (`content/archetypy/herold/_archetyp.md`)
+- [ ] Herold, poziom 2 – Przybycie (`content/archetypy/herold/_archetyp.md`)
+- [ ] Herold, poziom 3 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
+- [ ] Herold, poziom 5 – Silny Krzyk (`content/archetypy/herold/_archetyp.md`)
+- [ ] Herold, poziom 6 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
+- [ ] Herold, poziom 8 – Dwa Słowa (`content/archetypy/herold/_archetyp.md`)
+- [ ] Herold, poziom 9 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
+
+### 4.6 Alchemik
+
+- [ ] Alchemik/Cień, poziom 6 – Zniknąć w Pyle (`content/archetypy/alchemik/cien.md`)
+- [ ] Alchemik/Cień, poziom 10 – Cień (`content/archetypy/alchemik/cien.md`)
+- [ ] Alchemik/Medyk Bojowy, poziom 1 – Pomocna dłoń (`content/archetypy/alchemik/medyk-bojowy.md`)
+- [ ] Alchemik/Medyk Bojowy, poziom 2 – Bieg Medyka (`content/archetypy/alchemik/medyk-bojowy.md`)
+- [ ] Alchemik/Medyk Bojowy, poziom 5 – Szpital Polowy (`content/archetypy/alchemik/medyk-bojowy.md`)
+- [ ] Alchemik/Medyk Bojowy, poziom 6 – Szybkie Szwy (`content/archetypy/alchemik/medyk-bojowy.md`)
+- [ ] Alchemik/Medyk Bojowy, poziom 8 – Ocucenie (`content/archetypy/alchemik/medyk-bojowy.md`)
+- [ ] Alchemik/Medyk Bojowy, poziom 9 – Perfekcyjne Podanie (`content/archetypy/alchemik/medyk-bojowy.md`)
+- [ ] Alchemik/Piroman, poziom 1 – Oleum (`content/archetypy/alchemik/piroman.md`)
+- [ ] Alchemik/Saper, poziom 1 – Hukówka (`content/archetypy/alchemik/saper.md`)
+- [ ] Alchemik/Saper, poziom 6 – Szybkie dosypywanie (`content/archetypy/alchemik/saper.md`)
+- [ ] Alchemik/Truciciel, poziom 1 – Ukłucie (`content/archetypy/alchemik/truciciel.md`)
+- [ ] Alchemik/Truciciel, poziom 2 – Szybkie Trucie (`content/archetypy/alchemik/truciciel.md`)
+- [ ] Alchemik/Truciciel, poziom 3 – Do Krwiobiegu (`content/archetypy/alchemik/truciciel.md`)
+- [ ] Alchemik/Truciciel, poziom 4 – Ostrożne Zatruwanie (`content/archetypy/alchemik/truciciel.md`)
+- [ ] Alchemik/Truciciel, poziom 7 – Przestudiowany efekt (`content/archetypy/alchemik/truciciel.md`)
+- [ ] Alchemik/Truciciel, poziom 8 – Wstrząs (`content/archetypy/alchemik/truciciel.md`)
+- [ ] Alchemik/Truciciel, poziom 10 – Mistrz Trucia (`content/archetypy/alchemik/truciciel.md`)
+- [ ] Alchemik, poziom 1 – Receptura testowa (`content/archetypy/alchemik/_archetyp.md`)
+- [ ] Alchemik, poziom 3 – Czeladnicza Receptura (`content/archetypy/alchemik/_archetyp.md`)
+- [ ] Alchemik, poziom 4 – Analiza (`content/archetypy/alchemik/_archetyp.md`)
+- [ ] Alchemik, poziom 5 – Druga Receptura (`content/archetypy/alchemik/_archetyp.md`)
+- [ ] Alchemik, poziom 6 – Mistrzowska Receptura (`content/archetypy/alchemik/_archetyp.md`)
+- [ ] Alchemik, poziom 7 – Wycofanie (`content/archetypy/alchemik/_archetyp.md`)
+- [ ] Alchemik, poziom 9 – Eksperymentalna Receptura (`content/archetypy/alchemik/_archetyp.md`)
+- [ ] Alchemik, poziom 10 – Arcyalchemia (`content/archetypy/alchemik/_archetyp.md`)
+
+### 4.7 Mazari
+
+- [ ] Alchemik/Mazari, poziom 1 – Droga Mazari (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, poziom 2 – Szkolenie Mazari (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, poziom 3 – Droga Mazari (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, poziom 4 – Nowy Tatuaż (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, poziom 5 – Droga Mazari (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, poziom 7 – Droga Mazari (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, poziom 8 – Nowy Tatuaż (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, poziom 10 – Droga Mazari (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Baran, poziom 3 – Barania Szarża (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Baran, poziom 5 – Z główki (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Baran, poziom 7 – Rogi (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Baran, poziom 10 – Rozpędzony Baran (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Rak, poziom 3 – Chwyt Raka (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Rak, poziom 5 – Uścisk Raka (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Rak, poziom 7 – Krok w Bok (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Rak, poziom 10 – Rozerwanie (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Salamandra, poziom 3 – Żywe Paliwo (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Skorpion, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Skorpion, poziom 3 – Szczypce (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Skorpion, poziom 7 – Żądło (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Skorpion, poziom 10 – Jednomierne nakładanie (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Sokół, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Sokół, poziom 3 – Szybowanie (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Sokół, poziom 5 – Pikujący Sokół (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Tygrys, poziom 3 – Pazury (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Tygrys, poziom 5 – Krwawy Skok (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Tygrys, poziom 7 – Krwawy Zew (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Wąż, poziom 3 – Pełna Pomoc (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Wąż, poziom 7 – Śliskie Nakładanie (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Wąż, poziom 10 – Medycyna Węża (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Żaba, poziom 5 – Żabi Skok (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Żaba, poziom 7 – Żabie Wycofanie (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Żmija, poziom 3 – Atak Żmii (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Żmija, poziom 5 – Moment Słabości (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Żmija, poziom 7 – Jad (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Żmija, poziom 10 – Gruczoły Jadowe (`content/archetypy/alchemik/mazari.md`)
+
+### 4.8 Cechy plemion
+
+- [ ] Plemię Beregowie – Dzieci Morza (`content/plemiona/beregowie.md`)
+- [ ] Plemię Beregowie – Portowe życie (`content/plemiona/beregowie.md`)
+- [ ] Plemię Beregowie – Krąg Walki (`content/plemiona/beregowie.md`)
+- [ ] Plemię Beregowie – Gniew Morza (`content/plemiona/beregowie.md`)
+- [ ] Plemię Beregowie – Łzy Svara (`content/plemiona/beregowie.md`)
+- [ ] Plemię Kharowie – Obozowisko (`content/plemiona/kharowie.md`)
+- [ ] Plemię Kharowie – Zbójecka Gęba (`content/plemiona/kharowie.md`)
+- [ ] Plemię Kharowie – Tołhaj (`content/plemiona/kharowie.md`)
+- [ ] Plemię Kharowie – Napad (`content/plemiona/kharowie.md`)
+- [ ] Plemię Leorianie – Marsz Legionów (`content/plemiona/leorianie.md`)
+- [ ] Plemię Leorianie – Leorskie Fajki (`content/plemiona/leorianie.md`)
+- [ ] Plemię Leorianie – Współpraca (`content/plemiona/leorianie.md`)
+- [ ] Plemię Leorianie – Lwia Brawura (`content/plemiona/leorianie.md`)
+- [ ] Plemię Luborianie – Wieczne Łowy (`content/plemiona/luborianie.md`)
+- [ ] Plemię Luborianie – W punkt (`content/plemiona/luborianie.md`)
+- [ ] Plemię Luborianie – Polowanie (`content/plemiona/luborianie.md`)
+- [ ] Plemię Mazowie – Znawcy Trzęsawisk (`content/plemiona/mazowie.md`)
+- [ ] Plemię Mazowie – Żabia Wredota (`content/plemiona/mazowie.md`)
+- [ ] Plemię Mazowie – Bagienna Alchemia (`content/plemiona/mazowie.md`)
+- [ ] Plemię Mazowie – Odruch (`content/plemiona/mazowie.md`)
+- [ ] Plemię Panorianie – Pańskie Konie (`content/plemiona/panorianie.md`)
+- [ ] Plemię Panorianie – Panorskie Zwyczaje (`content/plemiona/panorianie.md`)
+- [ ] Plemię Panorianie – Trochę boli, ale dam radę… (`content/plemiona/panorianie.md`)
+- [ ] Plemię Panorianie – Krwią i Blizną (`content/plemiona/panorianie.md`)
+- [ ] Plemię Rzeczniacy – Pewna Noga (`content/plemiona/rzeczniacy.md`)
+- [ ] Plemię Rzeczniacy – Rzeczniackim Targiem (`content/plemiona/rzeczniacy.md`)
+- [ ] Plemię Rzeczniacy – A co u ciebie? (`content/plemiona/rzeczniacy.md`)
+- [ ] Plemię Rzeczniacy – Pochodzenie (`content/plemiona/rzeczniacy.md`)
+- [ ] Plemię Rzeczniacy, pochodzenie – Gniew Rzeki (Bereg) (`content/plemiona/rzeczniacy.md`)
+- [ ] Plemię Rzeczniacy, pochodzenie – Napad (Khar) (`content/plemiona/rzeczniacy.md`)
+- [ ] Plemię Rzeczniacy, pochodzenie – Odruch (Mazar) (`content/plemiona/rzeczniacy.md`)
+- [ ] Plemię Rzeczniacy, pochodzenie – Najwierniejsi (Smołycz) (`content/plemiona/rzeczniacy.md`)
+- [ ] Plemię Rzeczniacy, pochodzenie – Dziki Ruch (Turianin) (`content/plemiona/rzeczniacy.md`)
+- [ ] Plemię Smołycze – Przyzwyczajenie (`content/plemiona/smolycze.md`)
+- [ ] Plemię Smołycze – Maski Smołyczy (`content/plemiona/smolycze.md`)
+- [ ] Plemię Smołycze – Milczący Słuchacze (`content/plemiona/smolycze.md`)
+- [ ] Plemię Smołycze – Najwierniejsi (`content/plemiona/smolycze.md`)
+- [ ] Plemię Turianie – Dzieci Stepu (`content/plemiona/turianie.md`)
+- [ ] Plemię Turianie – Uparty jak byk (`content/plemiona/turianie.md`)
+- [ ] Plemię Turianie – Niespokojna dusza (`content/plemiona/turianie.md`)
+- [ ] Plemię Turianie – Dziki Ruch (`content/plemiona/turianie.md`)
+
+### 4.9 Władca Bestii
+
+- [ ] Władca Bestii/Asan, poziom 4 – Na grzbiet (`content/archetypy/wladca-bestii/asan.md`)
+- [ ] Władca Bestii/Asan, poziom 8 – Przygotowany Bieg (`content/archetypy/wladca-bestii/asan.md`)
+- [ ] Władca Bestii/Asan, poziom 9 – Rozgniatanie (`content/archetypy/wladca-bestii/asan.md`)
+- [ ] Władca Bestii/Mistrz Stada, poziom 1 – Więź Stada (`content/archetypy/wladca-bestii/mistrz-stada.md`)
+- [ ] Władca Bestii/Mistrz Stada, poziom 6 – Wspólny Trening (`content/archetypy/wladca-bestii/mistrz-stada.md`)
+- [ ] Władca Bestii/Mistrz Stada, poziom 9 – Trening Stada (`content/archetypy/wladca-bestii/mistrz-stada.md`)
+- [ ] Władca Bestii/Pan Kotów, poziom 2 – Odskok (`content/archetypy/wladca-bestii/pan-kotow.md`)
+- [ ] Władca Bestii/Pan Kotów, poziom 3 – Zespół (`content/archetypy/wladca-bestii/pan-kotow.md`)
+- [ ] Władca Bestii/Pan Kotów, poziom 6 – Znikające (`content/archetypy/wladca-bestii/pan-kotow.md`)
+- [ ] Władca Bestii/Pan Kotów, poziom 8 – Przygotowane Natarcie (`content/archetypy/wladca-bestii/pan-kotow.md`)
+- [ ] Władca Bestii/Psubrat, poziom 2 – Podmiana (`content/archetypy/wladca-bestii/psubrat.md`)
+- [ ] Władca Bestii/Psubrat, poziom 3 – Goń! (`content/archetypy/wladca-bestii/psubrat.md`)
+- [ ] Władca Bestii/Psubrat, poziom 4 – Karcenie (`content/archetypy/wladca-bestii/psubrat.md`)
+- [ ] Władca Bestii/Psubrat, poziom 8 – Przygotowany Atak (`content/archetypy/wladca-bestii/psubrat.md`)
+- [ ] Władca Bestii/Psubrat, poziom 9 – Krwawa Pogoń (`content/archetypy/wladca-bestii/psubrat.md`)
+- [ ] Władca Bestii/Sokolnik, poziom 6 – Wyrok (`content/archetypy/wladca-bestii/sokolnik.md`)
+- [ ] Władca Bestii/Sokolnik, poziom 8 – Lot śmierci (`content/archetypy/wladca-bestii/sokolnik.md`)
+- [ ] Władca Bestii/Sokolnik, poziom 10 – Kleszcze z nieba (`content/archetypy/wladca-bestii/sokolnik.md`)
+- [ ] Władca Bestii/Treser, poziom 8 – Kontrola (`content/archetypy/wladca-bestii/treser.md`)
+- [ ] Władca Bestii/Treser, poziom 10 – Rozproszenie (`content/archetypy/wladca-bestii/treser.md`)
+- [ ] Władca Bestii/Żmijołap, poziom 4 – Skrycie (`content/archetypy/wladca-bestii/zmijolap.md`)
+- [ ] Władca Bestii/Żmijołap, poziom 7 – Wężowa Flanka (`content/archetypy/wladca-bestii/zmijolap.md`)
+- [ ] Władca Bestii/Żmijołap, poziom 8 – Uścisk (`content/archetypy/wladca-bestii/zmijolap.md`)
+- [ ] Władca Bestii/Żmijołap, poziom 10 – Pożarcie (`content/archetypy/wladca-bestii/zmijolap.md`)
+- [ ] Władca Bestii, poziom 3 – Trening Towarzysza (`content/archetypy/wladca-bestii/_archetyp.md`)
+- [ ] Władca Bestii, poziom 6 – Trening Towarzysza (`content/archetypy/wladca-bestii/_archetyp.md`)
+- [ ] Władca Bestii, poziom 9 – Trening Towarzysza (`content/archetypy/wladca-bestii/_archetyp.md`)
+- [ ] Władca Bestii, atut – Sfora (`content/atuty/sfora.md`)
+
+### Etap 8: obszary na mapie
+
+- [ ] Herold/Chorąży, poziom 1 – Sztandar (`content/archetypy/herold/chorazy.md`)
+- [ ] Herold/Chorąży, poziom 2 – Do Sztandaru! (`content/archetypy/herold/chorazy.md`): okrzyk do kompendium okrzyków, ruch do Sztandaru
+- [ ] Herold/Chorąży, poziom 4 – Zasłona Sztandarem (`content/archetypy/herold/chorazy.md`)
+- [ ] Herold/Chorąży, poziom 5 – Siła Symbolu (`content/archetypy/herold/chorazy.md`)
+- [ ] Herold/Chorąży, poziom 6 – Wielki Sztandar (`content/archetypy/herold/chorazy.md`)
+- [ ] Herold/Chorąży, poziom 7 – Obdarowanie (`content/archetypy/herold/chorazy.md`)
+- [ ] Herold/Chorąży, poziom 10 – Potęga Wpływu (`content/archetypy/herold/chorazy.md`)
+- [ ] Herold/Minstrel, poziom 2 – Pieśń (`content/archetypy/herold/minstrel.md`)
+- [ ] Herold/Minstrel, poziom 8 – Celowa Pieśń (`content/archetypy/herold/minstrel.md`)
+- [ ] Alchemik/Cień, poziom 1 – Podtrzymanie (`content/archetypy/alchemik/cien.md`)
+- [ ] Alchemik/Cień, poziom 2 – Bomba Dymna (`content/archetypy/alchemik/cien.md`)
+- [ ] Alchemik/Cień, poziom 3 – Przyczajony w dymie (`content/archetypy/alchemik/cien.md`)
+- [ ] Alchemik/Cień, poziom 4 – Niosący Pył (`content/archetypy/alchemik/cien.md`)
+- [ ] Alchemik/Cień, poziom 5 – Ostrze Pyłu (`content/archetypy/alchemik/cien.md`)
+- [ ] Alchemik/Cień, poziom 7 – Dusząca Mieszanka (`content/archetypy/alchemik/cien.md`)
+- [ ] Alchemik/Cień, poziom 8 – Wysokie Stężenie (`content/archetypy/alchemik/cien.md`)
+- [ ] Alchemik/Mazari, Droga Motyl, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Motyl, poziom 3 – Prószenie (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Motyl, poziom 5 – Lot motyla (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Motyl, poziom 7 – Taniec Motyla (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Motyl, poziom 10 – Efekt Motyla (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Salamandra, poziom 5 – Język Płomieni (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Salamandra, poziom 7 – Marsz Ognia (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Salamandra, poziom 10 – Wybuch (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Żaba, poziom 10 – Trujący Rzyg (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Piroman, poziom 3 – Rozlanie (`content/archetypy/alchemik/piroman.md`)
+- [ ] Alchemik/Piroman, poziom 5 – Połykacz Ognia (`content/archetypy/alchemik/piroman.md`)
+- [ ] Alchemik/Piroman, poziom 7 – Niebezpieczna Mieszanka (`content/archetypy/alchemik/piroman.md`)
+- [ ] Alchemik/Piroman, poziom 8 – Niegasnące Płomienie (`content/archetypy/alchemik/piroman.md`)
+- [ ] Alchemik/Piroman, poziom 9 – Pożar (`content/archetypy/alchemik/piroman.md`)
+- [ ] Alchemik/Saper, poziom 2 – Mina (`content/archetypy/alchemik/saper.md`)
+- [ ] Alchemik/Saper, poziom 5 – Opóźniony zapłon (`content/archetypy/alchemik/saper.md`)
+- [ ] Alchemik/Saper, poziom 8 – Potężny Wybuch (`content/archetypy/alchemik/saper.md`)
+
+## Tekst różni się od strony
+
+Porównanie z kopią strony zasad. Treści w `content/` nie zmieniałem.
+
+- `content/archetypy/wojownik/berserker.md`, poziom 3 – Wściekły Atak. Plik: „Zawsze gdy wykonujesz akcje Ataku,
+  możesz zdecydować się na Wściekły Atak – otrzymujesz karę 1 kostki do Obrony i możesz natychmiast wykonać Atak
+  Okazyjny.” Strona: „Zawsze gdy wykonasz akcję Ataku, możesz wykonać Wściekły Atak – Atak Okazyjny na tego samego
+  przeciwnika.” Na stronie nie ma kary do Obrony. Obowiązuje strona: partia 4.1 przepisuje tekst ze strony
+  i ocenia zdolność według niej.
+- `content/archetypy/wojownik/berserker.md`, poziom 7 – Zgniatające Ciosy. Plik: „Wściekły Atak sprawia, że do końca
+  rundy twoje Ataki omijają 1 punkt Pancerza.” Strona: „Twoje Ataki przebijają dodatkowy punkt Pancerza za każdy
+  Atak wykonany w tej turze.” Obowiązuje strona: partia 2.6 przepisuje tekst ze strony i ocenia zdolność według
+  niej.
+- `content/plemiona/luborianie.md`, Trofeum Przewodnika. Plik: „Wybierasz jedno trofeum, które działa zawsze.”
+  Strona: „Wybierz jedno z poniższych trofeów:” i lista sześciu trofeów (Ryś, Wilk, Niedźwiedź, Jeleń, Dzik, Żubr)
+  z działaniem każdego. Pliku brakuje listy.
+- `content/archetypy/alchemik/mazari.md`, Droga Wąż i Droga Żaba. Tatuaż tych dróg stoi w opisie drogi jako
+  akapit „**Tatuaż**”, a nie jako „### Poziom 1 – Tatuaż” jak w pozostałych drogach, więc nie trafia na kartę jako
+  zdolność poziomu 1. Strona ma ten sam układ; to różnica budowy pliku, nie tekstu.
 
 ## Różnice ekwipunku ze stroną
 
