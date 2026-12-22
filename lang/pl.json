@@ -571,6 +571,7 @@
     },
     "Okrzyk": {
       "ulgaOpis": "wzmocnienie wymaga o {ile} mniej sukcesów",
+      "wzrostOpis": "wzmocnienie wymaga o {ile} więcej sukcesów",
       "lista": "Okrzyki",
       "nowy": "Nowy okrzyk",
       "rzut": "Okrzyk: test. Karta w czacie pokazuje Zaliczenia, czyli ile razy działa efekt. Przeciw Hartowi z zaznaczonym celem: test sporny. Shift: bez okna.",
@@ -1144,6 +1145,7 @@
       "zamach": "{nazwa} przygotowuje Zamach: następny atak w tej turze obejmie do {ile} celów.",
       "przygotowanie": "{nazwa} używa Przygotowania (Akcja → Reakcja).",
       "zaslona": "{nazwa} używa Zasłony (+{wartosc} do Obrony do początku następnej tury).",
+      "zaslonaZamiana": "{atut}: okno obrony może policzyć {atrybut} zamiast premii Tarczy.",
       "celowanie": "{nazwa} celuje w: {cel} (Celowanie {poziom}).",
       "oznaczenie": "{nazwa} Oznacza cel: {cel} (Celowanie {poziom}).",
       "jakPrecyzja": "Celowanie działa jak Precyzja: następny atak na ten cel omija 1 punkt Pancerza więcej.",

@@ -506,5 +506,12 @@ export const WARUNKI_ATAKU = ["bezBroni", "wrecz", "dystans", "okazyjny", "celow
 /** Cele kości do obrony: okno obrony nie zna ataku, więc warunek `atak` przy nich nie działa. */
 export const CELE_OBRONY_PULI = ["obrona", "unik", "parowanie"];
 
-/** Czy efekt może mieć warunek `atak` (rodzaj ataku): działanie broni, stan po trafieniu i kości poza obroną. */
-export const maWarunekAtaku = e => ["bron", "stan"].includes(e.rodzaj) || (e.rodzaj === "pula" && !CELE_OBRONY_PULI.includes(e.cel));
+/** Cele kości do rzutów, które nie są atakiem (test, okrzyk, test Magii): warunek `atak` i `rodzajBroni` by je wyłączyły. */
+export const CELE_PULI_POZA_ATAKIEM = ["test", "okrzyk", "magia"];
+
+/** Czy efekt może mieć warunek `atak` (rodzaj ataku): działanie broni, stan po trafieniu i kości poza obroną i testami. */
+export const maWarunekAtaku = e => ["bron", "stan"].includes(e.rodzaj)
+  || (e.rodzaj === "pula" && !CELE_OBRONY_PULI.includes(e.cel) && !CELE_PULI_POZA_ATAKIEM.includes(e.cel));
+
+/** Czy kości z atutu mogą zależeć od rodzaju broni (`rodzajBroni` przy `pula`): przy ataku i obronie, nie przy testach. */
+export const maRodzajBroniPuli = e => e.rodzaj === "pula" && !CELE_PULI_POZA_ATAKIEM.includes(e.cel);

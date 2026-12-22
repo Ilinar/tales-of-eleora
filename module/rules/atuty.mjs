@@ -150,21 +150,25 @@ export function zamianyObrony(efekty, { reakcja, pule = {}, atrybutUniku = "zrec
     .map(e => e.umiejetnosc
       ? { etykieta: e.zrodlo, wartosc: -baza, aktywne: false, atut: true, wyklucza: "zamiana", umiejetnosc: e.umiejetnosc, zamiast,
           liczba: { co: e.umiejetnosc, coIle: 1, ile: 0, baza: { wartosc: 1 }, od: -baza } }
-      : { etykieta: e.zrodlo, wartosc: n(pule[e.atrybut]) - baza, aktywne: e.zawsze !== false, atut: true, wyklucza: "zamiana",
-          atrybut: e.atrybut, zamiast });
+      : { etykieta: e.zrodlo, wartosc: n(pule[e.atrybut]) - baza, aktywne: e.zawsze !== false && n(pule[e.atrybut]) > baza, atut: true,
+          wyklucza: "zamiana", atrybut: e.atrybut, zamiast });
 }
 
 /**
  * Atrybut zamiast premii Tarczy w Zasłonie (efekt `zamiana: zaslona` z `atrybut`, Charyzmatyczna Obrona) jako wiersz
  * okna obrony: różnica między pulą atrybutu a premią Zasłony z założonych tarcz. Tylko gdy postać użyła Zasłony.
+ * Zaznaczony sam tylko wtedy, gdy atrybut daje więcej niż Tarcza („możesz”: zamiana nie może zabrać kości).
  * @param {object[]} efekty
  * @param {{pule:Record<string, number>, tarcza?:number}} zaslona  `tarcza`: premia Zasłony z tarcz na karcie
  * @returns {{etykieta:string, wartosc:number, aktywne:boolean, atut:true, wyklucza:string, atrybut:string, zamiast:string}[]}
  */
 export function zamianyZaslony(efekty, { pule = {}, tarcza = 0 }) {
   return efekty.filter(e => e.rodzaj === "zamiana" && e.cel === "zaslona" && e.atrybut)
-    .map(e => ({ etykieta: e.zrodlo, wartosc: n(pule[e.atrybut]) - n(tarcza), aktywne: e.zawsze !== false, atut: true,
-      wyklucza: "zamianaZaslony", atrybut: e.atrybut, zamiast: "tarcza" }));
+    .map(e => {
+      const wartosc = n(pule[e.atrybut]) - n(tarcza);
+      return { etykieta: e.zrodlo, wartosc, aktywne: e.zawsze !== false && wartosc > 0, atut: true,
+        wyklucza: "zamianaZaslony", atrybut: e.atrybut, zamiast: "tarcza" };
+    });
 }
 
 /**
@@ -395,8 +399,20 @@ export function wierszeTrudnosciZAtutow(efekty, cele) {
       [e.cel === "okrzyk" ? "ulgaOkrzyku" : "ulgaTrudnosci"]: n(e.wartosc) }));
 }
 
-/** Trudność testu po zaznaczonych atutach: niższa o ich sumę, ale najmniej 1 (test bez Trudności zostaje bez niej). */
-export const trudnoscPoAtutach = (trudnosc, wiersze = []) => n(trudnosc) > 0 ? Math.max(1, n(trudnosc) - zZaznaczonych(wiersze, "ulgaTrudnosci")) : n(trudnosc);
+/**
+ * Trudność testu po zaznaczonych atutach. Obniżenie (dodatnia ulga) najwyżej do 1, a test bez Trudności zostaje bez niej;
+ * wzrost (ujemna ulga, Nieokiełznana Emocja) działa zawsze, także od Trudności 0.
+ */
+export function trudnoscPoAtutach(trudnosc, wiersze = []) {
+  const zaznaczone = wiersze.filter(w => w.aktywne !== false).map(w => n(w.ulgaTrudnosci));
+  const ulga = zaznaczone.filter(x => x > 0).reduce((a, x) => a + x, 0);
+  const wzrost = -zaznaczone.filter(x => x < 0).reduce((a, x) => a + x, 0);
+  const t = n(trudnosc);
+  return (t > 0 ? Math.max(1, t - ulga) : t) + wzrost;
+}
+
+/** Klucz napisu wiersza Trudności z atutu: „Trudność −N” albo przy ujemnej uldze „Trudność +N” (z {ile} = Math.abs). */
+export const napisTrudnosci = ulga => n(ulga) < 0 ? "EL.Test.wzrostTrudnosci" : "EL.Test.ulgaTrudnosci";
 
 /** Sukcesy na jedno wzmocnienie okrzyku po zaznaczonych atutach: mniej o ich sumę, najmniej 1 (0 = okrzyk bez wzmocnień). */
 export const wymaganePoAtutach = (wymagane, wiersze = []) => n(wymagane) > 0 ? Math.max(1, n(wymagane) - zZaznaczonych(wiersze, "ulgaOkrzyku")) : 0;

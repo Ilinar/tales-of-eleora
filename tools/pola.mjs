@@ -11,7 +11,7 @@ import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY } from "../module/rules/efekt
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
-  SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY
+  SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -268,6 +268,7 @@ function sprawdzEfekty(lista, def = {}) {
         if (!["zamianaUmiejetnosci", "pula", "bron"].includes(rodzaj) && !(rodzaj === "poteznyAtak" && wynik.cel === "pelnaSila")) {
           throw new Error(`${gdzie}: „rodzajBroni” działa tylko przy „stan”, „pula”, „bron”, „zamianaUmiejetnosci” i „poteznyAtak: pelnaSila”`);
         }
+        if (rodzaj === "pula" && !maRodzajBroniPuli(wynik)) throw new Error(`${gdzie}: „rodzajBroni” nie działa przy „pula: ${wynik.cel}”: ten rzut nie jest atakiem ani obroną`);
         if (rodzaj !== "zamianaUmiejetnosci") wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
       }
     }
@@ -315,7 +316,9 @@ function sprawdzEfekty(lista, def = {}) {
     } else if (e.atrybut !== undefined) throw new Error(`${gdzie}: „atrybut” działa tylko przy „zamiana”`);
     if (e.atak !== undefined) {
       if (!["bron", "stan", "pula"].includes(rodzaj)) throw new Error(`${gdzie}: „atak” działa tylko przy „bron”, „stan” i „pula”`);
-      if (!maWarunekAtaku(wynik)) throw new Error(`${gdzie}: „atak” nie działa przy kościach do obrony („pula: ${wynik.cel}”): okno obrony nie wie, jaki to atak`);
+      if (!maWarunekAtaku(wynik)) throw new Error(CELE_OBRONY_PULI.includes(wynik.cel)
+        ? `${gdzie}: „atak” nie działa przy kościach do obrony („pula: ${wynik.cel}”): okno obrony nie wie, jaki to atak`
+        : `${gdzie}: „atak” nie działa przy „pula: ${wynik.cel}”: ten rzut nie jest atakiem`);
       wynik.atak = sprawdzPole(`${gdzie}: atak`, { typ: "wybor", opcje: WARUNKI_ATAKU }, e.atak);
     }
     if (e.zaKazde !== undefined || e.coIle !== undefined) {

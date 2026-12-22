@@ -542,6 +542,17 @@ test("import: „zawsze: false” tylko tam, gdzie działa; „za każde” bez 
 test("„atak” przy kościach do obrony to błąd", () => {
   assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [{ pula: "obrona", atak: "dystans" }] }, opis: "" }),
     /kościach do obrony/);
+  // Test, okrzyk i test Magii nie są atakiem: „atak” i „rodzajBroni” wyłączyłyby efekt, więc to błąd.
+  for (const cel of ["test", "okrzyk", "magia"]) {
+    assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [{ pula: cel, atak: "wrecz" }] }, opis: "" }),
+      /nie jest atakiem/, cel);
+    assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [{ pula: cel, rodzajBroni: "sieczna" }] }, opis: "" }),
+      /nie jest atakiem ani obroną/, cel);
+  }
+  // Wpis z Foundry z takimi polami zapisuje się bez nich.
+  const w = przedmiotNaPlik({ name: "Y", type: "cecha", system: { opis: "", rodzaj: "magiczna", koszt: 10,
+    efekty: [efekt({ cel: "magia", atak: "celowanie", prog: 2, rodzajBroni: "sieczna" })] } });
+  assert.doesNotMatch(w.tresc, /atak:|prog:|rodzajBroni:/);
 });
 
 test("Pancerz zamiast zbroi z „× poziom” w efekcie nakładanym wraca z Foundry bez zmian", t => {

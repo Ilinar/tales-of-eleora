@@ -1,5 +1,5 @@
 /** Dokument aktora: stany z poziomami, pasek Zdrowia, liczniki akcji, obrażenia. */
-import { SYSTEM_ID, STANY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, STANY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { zastosujObrazenia, rozdzielZatrucie, wylecz } from "../rules/obrazenia.mjs";
 import { USTAWIENIA_TWORZENIA } from "../rules/tworzenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -621,7 +621,11 @@ export class EleoraActor extends Actor {
   /** Zasłona: Akcja (`koszt: "darmowa"`: nic, Odruch Obronny), do początku następnej tury dodaje Zasłonę do Obrony. */
   async uzyjZaslony({ koszt = "akcja" } = {}) {
     await this.update({ "system.zaslona.uzyta": true, ...this.#zuzycie(koszt) });
-    await naCzat(game.i18n.format("EL.Czat.zaslona", { nazwa: this.name, wartosc: this.system.zaslona.wartosc }), { aktor: this });
+    // Charyzmatyczna Obrona: okno obrony może policzyć atrybut zamiast premii Tarczy, więc czat o tym przypomina.
+    const zamiana = (this.system.atuty ?? []).find(e => e.rodzaj === "zamiana" && e.cel === "zaslona" && ATRYBUTY[e.atrybut]);
+    const tekst = game.i18n.format("EL.Czat.zaslona", { nazwa: this.name, wartosc: this.system.zaslona.wartosc })
+      + (zamiana ? ` ${game.i18n.format("EL.Czat.zaslonaZamiana", { atut: zamiana.zrodlo ?? "", atrybut: game.i18n.localize(ATRYBUTY[zamiana.atrybut].etykieta) })}` : "");
+    await naCzat(tekst, { aktor: this });
   }
 
   /* ---------- Dane do formuł ---------- */

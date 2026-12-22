@@ -10,7 +10,7 @@
  */
 import { ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
 import { przeprowadzTest, wierszeStanow, wierszeTestu } from "./testy.mjs";
-import { wierszePuliZAtutow, puleAtrybutow, puleIPoziomy, wierszeTrudnosciZAtutow, wymaganePoAtutach } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, puleAtrybutow, puleIPoziomy, wierszeTrudnosciZAtutow, wymaganePoAtutach, napisTrudnosci } from "../rules/atuty.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 
@@ -35,7 +35,7 @@ export function wierszeZaklecia(aktor, item) {
   // Trudność testów Magii (Uświęcony); okno odejmuje je od Trudności (walka/testy.mjs → trudnoscPoAtutach).
   w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", "magia"], puleIPoziomy(s)));
   w.push(...wierszeTrudnosciZAtutow(s.atuty ?? [], ["test", "magia"])
-    .map(x => ({ ...x, opis: game.i18n.format(x.ulgaTrudnosci < 0 ? "EL.Test.wzrostTrudnosci" : "EL.Test.ulgaTrudnosci", { ile: Math.abs(x.ulgaTrudnosci) }) })));
+    .map(x => ({ ...x, opis: game.i18n.format(napisTrudnosci(x.ulgaTrudnosci), { ile: Math.abs(x.ulgaTrudnosci) }) })));
   const gesty = (m.gesty ?? []).reduce((a, b) => a + (Number(b.wartosc) || 0), 0);
   if (m.gestyGotowe && gesty) w.push({ etykieta: "EL.Magia.gesty", wartosc: gesty });
   if (!m.gestyGotowe) w.push({ etykieta: "EL.Magia.zachowaj", wartosc: 0, aktywne: false, zachowaj: true, bezWarunku: true, opis: game.i18n.localize("EL.Magia.zachowajOpis") });
@@ -95,7 +95,7 @@ export async function rzutOkrzyku(aktor, item, { szybki = false } = {}) {
     // Atuty i zdolności, po których wzmocnienie wymaga mniej sukcesów (Silny Krzyk), też jako wiersze okna.
     wiersze: [...wierszeTestu(aktor, { atrybut, umiejetnosc }), ...wierszePuliZAtutow(aktor.system.atuty ?? [], ["okrzyk"], puleAtrybutow(aktor.system)),
       ...(o.wymagane > 0 ? wierszeTrudnosciZAtutow(aktor.system.atuty ?? [], ["okrzyk"])
-        .map(w => ({ ...w, opis: game.i18n.format("EL.Okrzyk.ulgaOpis", { ile: w.ulgaOkrzyku }) })) : [])],
+        .map(w => ({ ...w, opis: game.i18n.format(w.ulgaOkrzyku < 0 ? "EL.Okrzyk.wzrostOpis" : "EL.Okrzyk.ulgaOpis", { ile: Math.abs(w.ulgaOkrzyku) }) })) : [])],
     szybki, trudnosc: false,
     przedRzutem: wybor => { okrzyk.wymagane = wymaganePoAtutach(o.wymagane, wybor.wiersze); },
     spor: o.przeciw === "hart" ? "s:hart" : null, umiejetnosc,

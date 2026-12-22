@@ -5,7 +5,7 @@ import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
 import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, puleIPoziomy, wierszeHartuZAtutow, karaHartu, zamianyUmiejetnosciZAtutow,
-  wierszeTrudnosciZAtutow, trudnoscPoAtutach } from "../rules/atuty.mjs";
+  wierszeTrudnosciZAtutow, trudnoscPoAtutach, napisTrudnosci } from "../rules/atuty.mjs";
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
 import { odnowPoOdpoczynku } from "../rules/heroizm.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -113,7 +113,7 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
     .map(w => ({ ...w, opis: game.i18n.format("EL.Spor.hartOpis", { ile: w.hartPrzeciwnika }) }))];
   // Atuty ułatwiające test (Cyrulik: Medycyna o 1 łatwiejsza): tylko w teście z karty (umiejętność, atrybut, statystyka).
   if (trudnosc && dodatki.test) wiersze = [...wiersze, ...wierszeTrudnosciZAtutow(aktor.system.atuty ?? [], ["test", dodatki.test.umiejetnosc].filter(Boolean))
-    .map(w => ({ ...w, opis: game.i18n.format("EL.Test.ulgaTrudnosci", { ile: w.ulgaTrudnosci }) }))];
+    .map(w => ({ ...w, opis: game.i18n.format(napisTrudnosci(w.ulgaTrudnosci), { ile: Math.abs(w.ulgaTrudnosci) }) }))];
   const opcjeSporu = cele.length ? { cele: cele.map(c => c.nazwa).join(", "), opcje: opcjeTestow(), domyslny: spor } : null;
   const wybor = szybki ? bezOkna(wiersze, domyslnaTrudnosc, wzmocnienia)
     : await oknoTestu({ tytul, wiersze, trudnosc, domyslnaTrudnosc, wzmocnienia, uwaga, wsparcie: rodzaj !== "obrona", spor: opcjeSporu });

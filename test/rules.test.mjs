@@ -8,6 +8,7 @@ import { celeNakladania } from "../module/rules/efekty-czasowe.mjs";
 import { policzObrazenia, penetracjaBroni, zastosujObrazenia, rozdzielZatrucie, stanyZBroni, wylecz } from "../module/rules/obrazenia.mjs";
 import { policzPochodne, policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { UMIEJETNOSCI } from "../module/config.mjs";
+import { zamianyZaslony, wierszePuliZAtutow as puleZAtutow, wierszeTrudnosciZAtutow as trudnosciZAtutow, trudnoscPoAtutach as trudnoscPo, napisTrudnosci } from "../module/rules/atuty.mjs";
 import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY, kosciInicjatywy, losRemisu, porownajInicjatywe, czyZaskoczony } from "../module/rules/inicjatywa.mjs";
 
 /** Minimalny `system` postaci, jak z DataModelu. */
@@ -1223,7 +1224,6 @@ test("ręczne pola mutacji liczą się tylko bez atutów mutacji (bez podwójneg
   assert.equal(policzPochodne(reczne(), { atuty: [{ rodzaj: "mutacja", cel: "poziom", wartosc: 1 }] }).zdrowie.max, bazowa - 2);
 });
 
-import { zamianyZaslony, wierszePuliZAtutow as puleZAtutow, wierszeTrudnosciZAtutow as trudnosciZAtutow, trudnoscPoAtutach as trudnoscPo } from "../module/rules/atuty.mjs";
 
 test("Charyzmatyczna Obrona: atrybut zamiast premii Tarczy w Zasłonie", () => {
   const e = efektyAtutow([atut("Charyzmatyczna Obrona", [efekt("zamiana", "zaslona", { atrybut: "charyzma" })])]);
@@ -1235,6 +1235,8 @@ test("Charyzmatyczna Obrona: atrybut zamiast premii Tarczy w Zasłonie", () => {
     [["Charyzmatyczna Obrona", 1, true, "tarcza"]]);
   // Bez tarczy cała Charyzma dochodzi do Zasłony.
   assert.equal(zamianyZaslony(e, { pule: { charyzma: 3 } })[0].wartosc, 3);
+  // Tarcza daje więcej niż Charyzma: pozycja jest, ale niezaznaczona, bo zabrałaby kości.
+  assert.deepEqual(zamianyZaslony(e, { pule: { charyzma: 1 }, tarcza: 2 }).map(w => [w.wartosc, w.aktywne]), [[-1, false]]);
   assert.deepEqual(zamianyZaslony(efektyAtutow([atut("X", [efekt("zamiana", "parowanie", { atrybut: "sila" })])]), { pule: {} }), []);
 });
 
@@ -1250,4 +1252,10 @@ test("testy Magii: kości i Trudność z atutów (cel „magia”), Trudność m
   assert.deepEqual(t.map(w => [w.etykieta, w.ulgaTrudnosci]), [["Uświęcony", 1], ["Nieokiełznana Emocja", -1]]);
   assert.equal(trudnoscPo(4, [{ ...t[0], aktywne: true }]), 3);
   assert.equal(trudnoscPo(4, [{ ...t[1], aktywne: true }]), 5);
+  // Wzrost działa także od Trudności 0, a obniżenie nie schodzi poniżej 1 i nie rusza testu bez Trudności.
+  assert.equal(trudnoscPo(0, [{ ...t[1], aktywne: true }]), 1);
+  assert.equal(trudnoscPo(0, [{ ...t[0], aktywne: true }]), 0);
+  assert.equal(trudnoscPo(1, [{ ...t[0], aktywne: true }, { ...t[1], aktywne: true }]), 2);
+  assert.equal(trudnoscPo(4, [{ ...t[1], aktywne: false }]), 4);
+  assert.deepEqual([napisTrudnosci(1), napisTrudnosci(-1)], ["EL.Test.ulgaTrudnosci", "EL.Test.wzrostTrudnosci"]);
 });

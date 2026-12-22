@@ -303,8 +303,8 @@ i Pewne Parowanie Wojownika. Pozostałe sprawdźcie przy stole.
   usunie, żeby nie liczyły się dwa razy.
 
 ### Atuty (jeszcze niesprawdzone w Foundry)
-Kompendium **Atuty** ma wszystkie atuty ze strony zasad poza magicznymi, w folderach: Cechy pozytywne, Cechy
-plemienne, Cechy negatywne, Zdolności użytkowe, Zdolności bojowe i Szkoły Fechtunku. Atut z wariantami (Tatuaż Mazari,
+Kompendium **Atuty** ma wszystkie atuty ze strony zasad, w folderach: Cechy pozytywne, Cechy plemienne, Cechy
+negatywne, Zdolności użytkowe, Zdolności bojowe, Zdolności magiczne i Szkoły Fechtunku. Atut z wariantami (Tatuaż Mazari,
 Kalectwo, Dotknięty Mgłą, Sprawność Bojowa…) to kilka osobnych atutów, po jednym na wariant. Co działa w danym atucie,
 mówi zdanie „W Foundry: …” na końcu jego opisu; „system tego nie liczy” znaczy, że pilnuje gracz albo MG.
 
