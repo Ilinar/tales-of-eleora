@@ -7,6 +7,7 @@ koszt: 30
 efekty:
   - pula: atak
     zaKazde: "akcja Ruchu w tej turze (atak z flanki)"
+    rodzajBroni: szermiercza
 ---
 Szkoła Latającego Koguta została stworzona z myślą o lżejszych i bardziej dynamicznych szermierzach. Adepci tej szkoły wykorzystują nagłe zmiany położenia, aby zaskoczyć przeciwnika i zaatakować w odsłonięte miejsce.
 

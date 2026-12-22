@@ -7,6 +7,7 @@ koszt: 30
 efekty:
   - pula: atak
     zaKazde: "metry Szarży"
+    rodzajBroni: szermiercza
     coIle: 2
 ---
 Dodaj 1 kostkę do Ataku za każde 2 metry przebyte podczas Szarży. Możesz Szarżować na dowolne pole – nie musisz kończyć ruchu na polu sąsiadującym z przeciwnikiem.

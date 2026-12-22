@@ -12,4 +12,4 @@ poczatek:
 ---
 Wychowałeś się w dziczy i bardziej niż ludziom ufasz swoim zmysłom – rozpoczynasz grę z Intuicją na 2 poziomie oraz 3 poziomem umiejętności Zwierzęta i Natura.
 
-*W Foundry: Zwierzęta i Naturę na 3 poziomie postać dostaje w kreatorze postaci bez kosztu PD. Intuicji kreator jeszcze nie ustawia: podnieś ją sam na 2 poziom i dopisz postaci 20 PD, które karta za ten poziom policzy, bo opłaca go atut.*
+*W Foundry: Zwierzęta i Naturę na 3 poziomie postać dostaje w kreatorze postaci bez kosztu PD. Intuicji kreator jeszcze nie ustawia: podnieś ją sam na 2 poziom i dopisz postaci tyle PD, ile karta policzy za ten poziom, bo opłaca go atut.*
