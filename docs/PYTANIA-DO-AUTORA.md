@@ -134,6 +134,15 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 51. **Wydziedziczony** („zostajesz wygnany z rodzinnego domu bez majątku. Jako pamiątka twego szlachectwa pozostają ci
     tylko wykształcenie i szabla”): czy postać zaczyna z ekwipunkiem kmiecia, jak Bękart („rozpoczynasz grę
     z początkowym majątkiem i ekwipunkiem kmiecia”), czy tylko z szablą? Przyjęte: ekwipunek kmiecia i szabla.
+52. **Obrażenia Ogłuszające w zdolnościach typów** (Walnięcie Tarczą, Walnięcie Kolbą, Uścisk Raka, Wstrząs, Duszenie):
+    czy to obrażenia Obuchowe z karty? Czy „Ogłuszony” w Rozbrojeniu Wichrzyciela to Oszołomienie? Przyjęte: obrażenia
+    Obuchowe, a stan nakłada gracz (zob. też „Ogłuszenie” w części „Błędy i sprzeczności na stronie”).
+53. **Mordercza Celność**: czy każdy znacznik Celowania zmniejsza Pancerz i Odporność celu o 1, czy wszystkie razem
+    o 1? Przyjęte: o 1 za każdy znacznik; zmniejszenie Odporności zostaje opisem.
+54. **Gwardzista, Przebijanie**: czy „Redukcja Pancerza” to to samo co przebicie Pancerza? Przyjęte: tak.
+55. **Powtórzone nazwy zdolności**: dwie różne zdolności nazywają się „Mordercze strzały” (Strzelec i Stalomiot,
+    poziom 10), a trzy „Odruch” (Zawadiaka, Snajper, Truciciel; jest też cecha Mazowów). Czy to zamierzone?
+    Przyjęte: nazwy jak na stronie.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).
@@ -167,6 +176,58 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     Spotkania: „W testach Hartu przeciw Wpływowi dodaj Splendor do puli kostek”. System dolicza Splendor do Hartu
     zawsze (tak ustalił użytkownik). Czy Splendor liczy się też przy Wyzwoleniu z Przerażenia („po wykonaniu reakcji
     Wyzwolenia za pomocą Hartu o trudności 3”)? Przyjęte: tak.
+11. **Wzmocnienia Wiary z sukcesów** („automatycznie wzmocnione gdy czarujący wyrzuci ilość sukcesów będącą
+    wielokrotnością poziomu zaklęcia”): ile Wzmocnień daje dwukrotność poziomu, jedno czy dwa? Przyjęte: Wzmocnienia =
+    pełne wielokrotności poziomu minus jedna (pierwsza wielokrotność to sam sukces), więc przy poziomie 2 cztery sukcesy
+    dają 1 Wzmocnienie.
+12. **Trudność Wezwań i dwóch Inwokacji**: strona podaje Trudność tylko przy Podstawowej, Obronnej i Bojowej Inwokacji
+    (2) i przy Doksologii (3). Jaką Trudność mają Wezwania, Szepty (Poziom 2) i Muzyka Liry (Poziom 1)? Przyjęte:
+    równą poziomowi.
+13. **Obrażenia za nieudane Słowo Mocy** („otrzymuje tyle obrażeń ile sukcesów brakowało”): jakiego typu i czy
+    Pancerz i Odporność je zmniejszają? Przyjęte: nieuniknione Fizyczne, jak przy Zerwaniu Arkanów.
+14. **Na Kogoś**: czy przegrany test sporny daje też obrażenia za brakujące sukcesy, czy tylko zniesienie zaklęcia?
+    I czy cel rzuca Obronę (Unik albo Parowanie), czy liczy się jego Obrona jako liczba? Przyjęte: tylko zniesienie;
+    cel rzuca obronę jak przy ataku dystansowym.
+15. **Koncentracja w turze bez Inkantacji**: czy spadek i zerwanie dotyczą tylko czasu od pierwszej Inkantacji do
+    rzucenia albo zerwania zaklęcia? Czy przy Koncentracji 0 na końcu tury bez Inkantacji najpierw jest spadek do −1,
+    a potem zerwanie? Przyjęte: tak i tak. Postać, która inkantuje w każdej turze, może ciągnąć zaklęcie z ujemną
+    Koncentracją (z karą do Mocy).
+16. **Spadek Koncentracji przy Inkantacji zamykającej** (Doksologia, Wywołanie, Wyładowanie, ostatnie słowo
+    formuły): czy też −1? Przyjęte: tak, każda akcja i reakcja Inkantacji.
+17. **Koniec formuły i Zamknięcie**: czy Podstawowa Formuła kończy się na Alokacji bez Zamknięcia (Formuła Rarogona
+    mówi to wprost)? Czy Zamknięcie przed Alokacją kończy formułę bez efektu i bez Zerwania? Przyjęte: tak i tak.
+18. **Słowa z części „Inne do usunięcia!”** (Zasklepienie, Własna Dłoń, Leczenie): czy wprowadzić je do systemu?
+    Przyjęte: nie, do odpowiedzi.
+19. **Nazwy bez opisu na stronie**: „słowo Światła” (Biali Magowie 8 i 10), „Przywalenie” (Zieloni Magowie 8),
+    „Alokacja Na Dotyk” (Róża Cieni 3), „Melodie” (Bard 7), „Kojąca Melodia” i „Dance Macabre” (Lirnik 9 i 10).
+    Przyjęte: Na Dotyk to Na Dłoń, Przywalenie to Walnięcie, Dance Macabre to Taniec Śmierci; reszta zostaje opisem.
+20. **Chwyt** (Poziom 2, Trudność 6): o ile Wzmocnienie podnosi Trudność? Przyjęte: o poziom, więc 6 + 2 za każde.
+21. **Wyzwolenie i Wyładowanie Mocy**: Czarownik dostaje „akcje Skupienie i Wyzwolenie Mocy”, a zasady Dzikiej Magii
+    i Bard mówią o Wyładowaniu i „akcji Wyzwolenia”. Czy to ta sama akcja? Przyjęte: tak; w systemie nazywa się
+    „Wyładowanie”, bo „Wyzwolenie” to już reakcja wyrwania się z efektu.
+22. **Skupienie**: czy ma Trudność i czy może się nie udać (Wybuch Mocy)? Przyjęte: bez Trudności; brak sukcesów nic
+    nie skupia i nie wywołuje Wybuchu.
+23. **Emanacje złożone**: jak skupia się emocję złożoną i ile wynosi jej Moc? Przyjęte: postać skupia obie emocje
+    osobno; złożoną Emanację wyładowuje, gdy każda emocja ma co najmniej tyle punktów, ile podają wymagania, a suma
+    obu równa się poziomowi, do którego Emanację przypisano; Wyładowanie zużywa obie.
+24. **Wybuch Mocy przy emocji złożonej i przy kilku emocjach**: tabele są tylko dla czterech podstawowych. Przyjęte:
+    gracz wybiera tabelę jednej z dwóch emocji; przy Zerwaniu z kilkoma skupionymi emocjami osobny Wybuch dla każdej,
+    z jej Mocą.
+25. **Emanacje z innym Poziomem niż część, w której stoją** (17 pozycji, np. Rzeka Ognia w części „Poziom 6 – Furia”
+    ma „Poziom: 5”): który poziom obowiązuje? Przyjęte: „Poziom” z opisu Emanacji.
+26. **„Podniesienie” w opisach Emanacji** (20 pozycji, np. Izolacja): czy to Przesycenie? Przyjęte: tak.
+27. **Czas działania**, gdy opis go nie podaje (Emanacje „na czas trwania zaklęcia”, Doksologie, np. „niewrażliwi na
+    Trudny Teren”): Przyjęte: Zaklęcia Umysłu do Wyzwolenia, reszta do końca rundy (do początku następnej tury
+    rzucającego).
+28. **Pieśń Barda**: czy test to zwykły test Występów (atrybut i Występy), czy test Magii z Występami (z Koncentracją
+    i premiami do Mocy)? Co się dzieje, gdy się nie uda? Przyjęte: test Magii z Występami zamiast umiejętności magii;
+    nieudana Pieśń nic nie skupia i nie wywołuje Wybuchu. (Premia Pieśniarza do Koncentracji: „Do poprawki w systemie”.)
+29. **Umiejętność magiczna a Wzrost Mocy**: Guślarz ma umiejętność Obrządki, a Wzrost Mocy podnosi Blef; Kapłan ma
+    Obrządki, a Wzrost Mocy podnosi Perswazję. Czy tak ma być? Przyjęte: tak, jak na stronie (gracz podnosi sam).
+30. **Przekleństwa w Litanii Uświęcenia**: zasady pozwalają mówić dowolne Wezwania, a Żerca (poziom 3, Potępienie)
+    sugeruje, że Przekleństwa zakłócają Litanię Uświęcającą. Jak jest? Przyjęte: wolno mieszać, nic się nie zrywa.
+31. **Rodzaj Przekleństw**: na stronie prawie wszystkie Wezwania, także Przekleństwa, mają „Rodzaj: Zaklęcie
+    Światła”. Czy tak ma być (ważne dla Specjalizacji Magicznej)? Przyjęte: tak.
 
 ## Archetypy, typy i plemiona na stronie
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość
@@ -323,6 +384,16 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   „broń Uniwersala”, Tasak „bronią Sieczne”, „broń Sieczną” przy Czekocie, Berdyszu, Mieczu Dwuręcznym i Halabardzie,
   Toporek „Topór jest bronią Sieczną”, Kusza i Celownik Samoróbki „zabójcze atak”, Przeszywanica „kaftan zszytym”.
   W tabeli Berdysz jest „Dwuręczny”, a Halabarda „Dwuręczna//Drzewcowa”.
+
+### Magia
+- **Litanie bez nazwy i powtórzone nazwy** (Wiara): trzy Litanie nie mają nazwy (Klątwa poziomu 3 z Paraliżującą Potęgą,
+  Uświęcenie poziomu 5 ze Świętą Obecnością, Klątwa poziomu 5 z Gładzicielem Nierównych); są trzy Litanie Spokojnego
+  Kroku, dwie Niespodziewanego Nadejścia i dwie Stojącego w Zenicie; Klątwa poziomu 5 nazywa się „Niepojęty Majestacie”,
+  jak Wezwanie. Przyjęte: nazwy robocze z rodzajem i poziomem, np. „Litania (Klątwa, poziom 3)”, powtórzone nazwy
+  z dopiskiem pierwszego Wezwania.
+- **Litania Słusznej Odpowiedzi** ma „Świetlista Tarczo” zamiast „Świetlista Tarcza”. Przyjęte: Świetlista Tarcza,
+  poziom 3.
+- **Litania Światła w Mroku** stoi na poziomie 2, a ma Wezwanie poziomu 3 (Obrońco Wiernych).
 
 ### Księga Bestii
 - **Bloki niezgodne ze wzorami**: Utopiec, Dorosła Kikimora i Królowa Kikimor (pozycje w części „Księga Bestii”).
