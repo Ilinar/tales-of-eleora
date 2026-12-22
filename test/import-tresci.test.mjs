@@ -451,7 +451,7 @@ test("stan po trafieniu wraca z Foundry bez zmian; złe pola dają błąd po pol
   assert.throws(() => plik({ stan: "krwawienie", prog: -1 }), /„prog” musi być liczbą całkowitą od 0/);
   assert.throws(() => plik({ stan: "krwawienie", rodzajBroni: "miecz" }), /rodzajBroni/);
   assert.throws(() => plik({ pula: "atak", prog: 3 }), /„prog” działa tylko przy „stan”/);
-  assert.throws(() => plik({ statystyka: "pancerz", atak: "wrecz" }), /„atak” działa tylko przy „bron”, „stan”, „pula” i „reakcja”/);
+  assert.throws(() => plik({ statystyka: "pancerz", atak: "wrecz" }), /„atak” działa tylko przy „bron”, „stan”, „pula”, „celowanie” i „reakcja”/);
   assert.throws(() => plik({ pula: "atak", typ: "fizyczne" }), /„typ” działa tylko przy „obrazenia” i „stan”/);
 });
 
@@ -789,4 +789,45 @@ test("kara za Ciemność i warunki celu bestii wracają z Foundry bez zmian; zł
   assert.throws(() => plik({ ciemnosc: "bezKary", wartosc: 2 }), /nie ma liczby/);
   assert.throws(() => plik({ ciemnosc: "widzenie" }), /nieznany cel/);
   assert.throws(() => plik({ statystyka: "obrona", zawsze: false, gdy: "celBestia" }), /gdy/);
+});
+
+test("premie broni do zaznaczenia w oknie ataku („modyfikatory”): plik → wpis → plik bez zmian; złe pozycje dają błąd", () => {
+  const naglowek = { typ: "bron", nazwa: "Próbna", kategoria: "lekka", umiejetnosc: "bronLekka", atrybut: "zrecznosc", obrazenia: 1,
+    modyfikatory: [{ nazwa: "Rzut", wartosc: 1 }, { nazwa: "Łaknienie", wartosc: 3 }, { nazwa: "Bez liczby" }] };
+  const d = dokument("bron/probna.md", { naglowek, opis: "" });
+  assert.deepEqual(d.system.modyfikatory, [{ nazwa: "Rzut", wartosc: 1 }, { nazwa: "Łaknienie", wartosc: 3 }, { nazwa: "Bez liczby", wartosc: 1 }]);
+  const p = przedmiotNaPlik(daneEksportu([d]).wpisy[0]);
+  assert.deepEqual(p.ostrzezenia, []);
+  assert.deepEqual(doPorownania(dokument("bron/probna.md", rozbierz(p.tresc))), doPorownania(d));
+  assert.match(p.tresc, /modyfikatory:\n {2}- nazwa: Rzut\n {4}wartosc: 1/);
+  const zle = modyfikatory => () => dokument("bron/x.md", { naglowek: { ...naglowek, modyfikatory }, opis: "" });
+  assert.throws(zle([{ wartosc: 1 }]), /brak „nazwa”/);
+  assert.throws(zle([{ nazwa: "A", kosci: 1 }]), /nieznane pole „kosci”/);
+  assert.throws(zle([{ nazwa: "A", wartosc: "dwie" }]), /liczbą/);
+  assert.throws(zle({ nazwa: "A" }), /listą/);
+  // Pozycja bez nazwy z Foundry nie trafia do pliku, a import o tym ostrzega.
+  const bezNazwy = przedmiotNaPlik(daneEksportu([{ ...d, system: { ...d.system, modyfikatory: [{ nazwa: "", wartosc: 2 }] } }]).wpisy[0]);
+  assert.doesNotMatch(bezNazwy.tresc, /modyfikatory/);
+  assert.match(bezNazwy.ostrzezenia.join(" "), /bez nazwy/);
+});
+
+test("Celowanie: nowe cele bez liczby i pole „atak” przy celach okna ataku wracają z Foundry; złe zapisy dają błąd", t => {
+  const dir = katalog(t);
+  const atut = { name: "Łowy Próbne", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 20, skrypt: "",
+    efekty: [efekt({ rodzaj: "celowanie", cel: "wieleOznaczen" }), efekt({ rodzaj: "celowanie", cel: "drugiCel" }),
+      efekt({ rodzaj: "celowanie", cel: "jedenZnacznik", zawsze: false, gdy: "celZaskoczony" }),
+      efekt({ rodzaj: "celowanie", cel: "penetracja", wartosc: 1, atak: "okazyjny" })] } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  const plik = fs.readFileSync(path.join(dir, "atuty/lowy-probne.md"), "utf8");
+  assert.doesNotMatch(plik.split("celowanie: penetracja")[0], /wartosc/);
+  const e = czytaj(dir, "atuty/lowy-probne.md").system.efekty;
+  assert.deepEqual(e.map(x => [x.cel, x.zawsze, x.gdy ?? "", x.atak]),
+    [["wieleOznaczen", true, "", ""], ["drugiCel", true, "", ""], ["jedenZnacznik", false, "celZaskoczony", ""], ["penetracja", true, "", "okazyjny"]]);
+  const dok = efekty => () => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty }, opis: "" });
+  assert.throws(dok([{ celowanie: "wieleOznaczen", wartosc: 1 }]), /nie ma liczby/);
+  assert.throws(dok([{ celowanie: "drugiCel", zawsze: false }]), /działa zawsze/);
+  assert.throws(dok([{ celowanie: "obrona", wartosc: 1, atak: "okazyjny" }]), /celach okna ataku/);
+  assert.throws(dok([{ celowanie: "wieleOznaczen", zawsze: false, gdy: "celZaskoczony" }]), /działa zawsze/);
+  assert.doesNotThrow(dok([{ celowanie: "jedenZnacznik" }]));
+  assert.doesNotThrow(dok([{ darmowe: "oznaczenieReakcja" }, { darmowe: "oznaczenieWszystkich", nazwa: "Widzę was" }]));
 });

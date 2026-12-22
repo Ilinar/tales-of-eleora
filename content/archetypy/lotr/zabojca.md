@@ -2,10 +2,20 @@
 typ: typ
 nazwa: Zabójca
 archetyp: Łotr
+# Efekty zdolności (odPoziomu: poziom zdolności).
+efekty:
+  # Poziom 1 – Wybrana Ofiara: atak na Zaskoczonego zużywa tylko ostatni znacznik Celowania (pozycja okna ataku,
+  # zaznaczona sama przy Zaskoczonym celu).
+  - celowanie: jedenZnacznik
+    zawsze: false
+    gdy: celZaskoczony
+    odPoziomu: 1
 ---
 ## Poziom 1 – Wybrana Ofiara
 
 Twoje ataki na Zaskoczonych przeciwników konsumują tylko jeden (ostatni nałożony) znacznik Celowania, otrzymując premię za wszystkie, które na nich są.
+
+*W Foundry: gdy atakujesz przeciwnika, na którym masz co najmniej 2 znaczniki Celowania, okno ataku ma pozycję „Wybrana Ofiara”. Premia liczy się za wszystkie znaczniki, a po ataku z zaznaczoną pozycją znika tylko jeden. Przy przeciwniku Zaskoczonym albo Rozproszonym pozycja jest zaznaczona sama; gdy system nie wie, że cel jest Zaskoczony, zaznacz ją sam.*
 
 ## Poziom 2 – Wyjście z cienia
 

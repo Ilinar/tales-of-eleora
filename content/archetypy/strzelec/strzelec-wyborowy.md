@@ -29,6 +29,13 @@ efekty:
     nazwa: Walnięcie Kolbą
     opis: W ramach Przeładowania, na sąsiadującego przeciwnika.
     odPoziomu: 5
+  # Poziom 6 – Widzę was: bez limitu Oznaczeń; po Zasłonie Oznaczenie wszystkich sąsiadujących przeciwników.
+  - celowanie: wieleOznaczen
+    odPoziomu: 6
+  - darmowe: oznaczenieWszystkich
+    nazwa: Widzę was
+    opis: Po użyciu Zasłony, na wszystkich sąsiadujących przeciwników.
+    odPoziomu: 6
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 5 – Walnięcie Kolbą: obrażenia z samych Przebić.
@@ -64,6 +71,8 @@ W ramach Przeładowania możesz wykonać Atak na sąsiadującego z tobą przeciw
 ## Poziom 6 – Widzę was
 
 Zawsze gdy używasz Zasłony, możesz Oznaczyć wszystkich sąsiadujących z tobą przeciwników; od tej pory nie masz limitu oznaczeń.
+
+*W Foundry: nowe Oznaczenie nie zdejmuje poprzednich. Po Zasłonie zaznacz na mapie sąsiadujących przeciwników i kliknij na zakładce Bitwa, wśród darmowych działań, przycisk „Widzę was”: każdy z nich zostaje Oznaczony, bez znacznika Celowania. System nie sprawdza, czy użyłeś Zasłony ani czy przeciwnicy sąsiadują z tobą.*
 
 ## Poziom 7 – Przygotowanie do Strzału
 

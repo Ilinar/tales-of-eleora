@@ -93,7 +93,7 @@ export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopise
 }
 
 /** Wbudowane działania, które same piszą w czacie (bez karty zdolności z informacją o wydanym zasobie). */
-const WLASNY_KOMUNIKAT = ["przygotowanie", "zaslona", "celowanie", "oznaczenie", "magiczneGesty", "precyzja", "poteznyAtak", "zamach"];
+const WLASNY_KOMUNIKAT = ["przygotowanie", "zaslona", "celowanie", "oznaczenie", "oznaczenieWszystkich", "magiczneGesty", "precyzja", "poteznyAtak", "zamach"];
 
 /**
  * Użyj zdolności z listy.
@@ -180,6 +180,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     case "zaslona": return aktor.uzyjZaslony({ koszt: rodzaj });
     case "celowanie": return aktor.celuj({ koszt: rodzaj });
     case "oznaczenie": return aktor.celuj({ oznaczenie: true, koszt: rodzaj });
+    // Widzę was: Oznaczenie wszystkich wskazanych przeciwników (po Zasłonie: sąsiadujących), bez znacznika Celowania.
+    case "oznaczenieWszystkich": return aktor.celuj({ wszystkie: true, koszt: rodzaj });
     case "magiczneGesty": return aktor.magiczneGesty();
     case "precyzja": return aktor.precyzja({ koszt: rodzaj });
     case "poteznyAtak": return aktor.poteznyAtak({ koszt: rodzaj });

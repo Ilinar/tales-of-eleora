@@ -194,12 +194,15 @@
       "dowolnyCel": "Dowolny cel",
       "wybierzCel": "Celowanie: wybierz przeciwnika",
       "wybierzCelOpis": "Zaznaczono kilku przeciwników. Jedna akcja Celowania dotyczy jednego z nich:",
+      "wybierzCeleOpis": "Zaznaczono kilku przeciwników. Ta akcja Celowania dotyczy najwyżej {ile} z nich:",
+      "zaDuzoCelow": "Wybierz najwyżej {ile} przeciwników.",
       "wskazowka": "Zaznacz przeciwnika na mapie (klawisz T), potem Celuj. Bez zaznaczenia Celowanie działa na dowolny cel. Aktora można też przeciągnąć na kartę. Atak bierze premię z wpisu atakowanego (pierwszego) celu i zużywa tylko jego. Lista czyści się po zakończeniu walki."
     },
 
     "Walka": {
       "opisZaciecia": "próg Zacięcia −{ile}",
       "opisPrzebicia": "przebicie Pancerza +{ile}",
+      "opisJednegoZnacznika": "atak zużywa tylko ostatni znacznik Celowania",
       "opisNadwyzki": "+{ile} obrażeń za każdy punkt przebicia ponad Pancerz",
       "opisPoziomuStanu": "{stan} z broni: {ile} poziomy",
       "opisStanuProg": "od {ile} obrażeń",
@@ -674,7 +677,7 @@
         "magiczneGesty": "Magiczne Gesty",
         "precyzja": "Precyzja (Celowanie i przebicie za Reakcję)", "poteznyAtak": "Potężny Atak (obrażenia za Reakcję)",
         "zamach": "Zamach (następny atak na kilka celów)",
-        "pelneCelowanie": "Celowanie (3 znaczniki naraz)", "szal": "Szał (stan na postaci)", "leczenie": "Leczenie (2 punkty Zdrowia)",
+        "pelneCelowanie": "Celowanie (3 znaczniki naraz)", "oznaczenieWszystkich": "Oznaczenie wszystkich wskazanych przeciwników", "szal": "Szał (stan na postaci)", "leczenie": "Leczenie (2 punkty Zdrowia)",
         "brawura": "+1 Kość Brawury"
       }
     },
@@ -776,7 +779,10 @@
         "wyrwanie": "Osobne obrażenia Fizyczne za poziom zużytego Celowania (Wyrwanie)",
         "penetracja": "Przebicie Pancerza za poziom zużytego Celowania",
         "obrona": "Kości Obrony za poziom Celowania na atakującym",
-        "precyzja": "Celowanie działa jak Precyzja (broń z Precyzją)"
+        "precyzja": "Celowanie działa jak Precyzja (broń z Precyzją)",
+        "wieleOznaczen": "Bez limitu Oznaczeń (nowe nie zdejmuje poprzednich)",
+        "drugiCel": "Akcja Celowania na dwóch przeciwnikach",
+        "jedenZnacznik": "Atak zużywa tylko ostatni znacznik Celowania"
       },
       "typKazdy": "obrażenia każdego typu",
       "prog": "od obrażeń",
@@ -817,7 +823,7 @@
         "penetracja": "Przebicie Pancerza (punkty)", "krwawienie": "Krwawienie z broni (poziomy)",
         "oszolomienie": "Oszołomienie z broni (poziomy)", "nadwyzka": "Obrażenia za przebicie ponad Pancerz",
         "obrazenia": "Dodatkowe obrażenia",
-        "atakOkazyjny": "Atak Okazyjny", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie", "precyzja": "Precyzja",
+        "atakOkazyjny": "Atak Okazyjny", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie", "oznaczenieReakcja": "Oznaczenie w ramach reakcji", "oznaczenieWszystkich": "Oznaczenie wszystkich wskazanych", "precyzja": "Precyzja",
         "poteznyAtak": "Potężny Atak", "przeladowanie": "Przeładowanie", "inne": "Inne (opis w czacie)",
         "nowaUmiejetnosc": "Nauka nowej umiejętności (od zera)",
         "okrzyk": "Okrzyki", "magia": "Testy Magii (okno zaklęcia)", "okrzykWzmocnienie": "Okrzyki (mniej sukcesów na wzmocnienie)", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)",
@@ -1188,6 +1194,9 @@
       "zaslonaZamiana": "{atut}: okno obrony może policzyć {atrybut} zamiast premii Tarczy.",
       "celowanie": "{nazwa} celuje w: {cel} (Celowanie {poziom}).",
       "oznaczenie": "{nazwa} Oznacza cel: {cel} (Celowanie {poziom}).",
+      "celowanieWiele": "{nazwa} celuje w: {cele}.",
+      "oznaczenieWiele": "{nazwa} Oznacza cele: {cele}.",
+      "celZPoziomem": "{cel} (Celowanie {poziom})",
       "jakPrecyzja": "Celowanie działa jak Precyzja: następny atak na ten cel omija 1 punkt Pancerza więcej.",
       "improwizowanaRozpad": "{bron}: broń improwizowana rozpada się po 3 atakach.",
       "precyzja": "{nazwa} używa Precyzji na: {cel}. Celowanie {poziom}, następny atak na ten cel omija 1 punkt Pancerza więcej.",

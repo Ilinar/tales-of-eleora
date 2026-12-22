@@ -5,6 +5,7 @@
  * Bez globali Foundry (testy w Node).
  */
 import { efektOkrzyku } from "./magia.mjs";
+import { CELOWANIE_BEZ_LICZBY } from "../config.mjs";
 
 /** Czy przedmiot ma co nałożyć na cel (efekty albo stany). */
 export const maCzasowy = czasowy => !!(czasowy?.efekty?.length || czasowy?.stany?.length);
@@ -108,8 +109,8 @@ export function juzNalozono(nalozono = [], cel, nr = 0) {
 
 /** Rodzaje efektów bez liczby: nie mogą rosnąć, nawet gdy pole zostało zaznaczone przed zmianą rodzaju. */
 export const BEZ_LICZBY = ["reakcja", "obrazenia", "zamiana", "darmowe", "zamianaUmiejetnosci", "poteznyAtak", "komenda"];
-/** Czy ten efekt nie ma liczby: rodzaj z BEZ_LICZBY albo cel bez liczby (Wieczna Precyzja, Nocny Łowca). */
-export const bezLiczby = e => BEZ_LICZBY.includes(e.rodzaj) || (e.rodzaj === "celowanie" && e.cel === "precyzja")
+/** Czy ten efekt nie ma liczby: rodzaj z BEZ_LICZBY albo cel bez liczby (Wieczna Precyzja, Polowanie, Nocny Łowca). */
+export const bezLiczby = e => BEZ_LICZBY.includes(e.rodzaj) || (e.rodzaj === "celowanie" && CELOWANIE_BEZ_LICZBY.includes(e.cel))
   || (e.rodzaj === "ciemnosc" && e.cel === "bezKary");
 const efektRosnie = e => !!e.rosnie && !BEZ_LICZBY.includes(e.rodzaj);
 

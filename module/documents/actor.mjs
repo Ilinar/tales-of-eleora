@@ -7,8 +7,8 @@ import { byloFizyczne, najnizszeZdrowie } from "../rules/rany.mjs";
 import { utworzKarteRany } from "../czat/rana.mjs";
 import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
-import { dodajCelowanie, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
-import { celowanieJakPrecyzja, celeZamachu } from "../rules/atuty.mjs";
+import { dodajCelowanie, dodajCelowanieWielu, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
+import { celowanieJakPrecyzja, celeZamachu, wieleOznaczen, celeAkcjiCelowania } from "../rules/atuty.mjs";
 import { pamiecWalki, pierwszyStan, odczytajPamiec } from "../rules/pamiec.mjs";
 import { partnerzyWiezi } from "../rules/towarzysze.mjs";
 
@@ -479,23 +479,37 @@ export class EleoraActor extends Actor {
   /* ---------- Celowanie (lista celów, rules/celowanie.mjs) ---------- */
 
   /**
-   * Cel Celowania z zaznaczonych żetonów: brak → „dowolny cel”, jeden → ten, kilka → okno wyboru
-   * (jedna akcja Celowania = jeden przeciwnik). null = anulowano.
+   * Cele Celowania z zaznaczonych żetonów: brak → „dowolny cel”, najwyżej `maks` → wszystkie, więcej → okno wyboru
+   * (zwykle jedna akcja Celowania = jeden przeciwnik; Podzielność Uwagi: dwóch). null = anulowano.
+   * Wybór ponad `maks` tylko ostrzega i bierze pierwszych `maks` (śledzi, nie blokuje).
+   * @returns {Promise<object[]|null>}
    */
-  async wybierzCelCelowania() {
+  async wybierzCeleCelowania(maks = 1) {
     const zetony = [...game.user.targets].filter(t => t.actor && t.actor !== this);
     const cel = t => ({ token: t.document.uuid, aktor: t.actor.uuid, nazwa: t.name, img: t.document.texture.src });
-    if (!zetony.length) return { token: "", aktor: "", nazwa: "", img: "" };
-    if (zetony.length === 1) return cel(zetony[0]);
+    if (!zetony.length) return [{ token: "", aktor: "", nazwa: "", img: "" }];
+    if (zetony.length <= maks) return zetony.map(cel);
     const e = foundry.utils.escapeHTML;
-    const opcje = zetony.map((t, i) => `<option value="${i}">${e(t.name)}</option>`).join("");
-    const i = await foundry.applications.api.DialogV2.prompt({
+    const jeden = maks === 1;
+    const pola = jeden
+      ? `<select name="cel">${zetony.map((t, i) => `<option value="${i}">${e(t.name)}</option>`).join("")}</select>`
+      : zetony.map((t, i) => `<label><input type="checkbox" name="cel${i}"${i < maks ? " checked" : ""}> ${e(t.name)}</label>`).join("<br>");
+    const opis = jeden ? game.i18n.localize("EL.Celowanie.wybierzCelOpis") : game.i18n.format("EL.Celowanie.wybierzCeleOpis", { ile: maks });
+    const wybrane = await foundry.applications.api.DialogV2.prompt({
       window: { title: game.i18n.localize("EL.Celowanie.wybierzCel") },
-      content: `<p>${game.i18n.localize("EL.Celowanie.wybierzCelOpis")}</p><select name="cel">${opcje}</select>`,
-      ok: { label: game.i18n.localize("EL.Celowanie.celuj"), callback: (ev, przycisk) => Number(przycisk.form.elements.cel.value) },
+      content: `<p>${opis}</p>${pola}`,
+      ok: { label: game.i18n.localize("EL.Celowanie.celuj"), callback: (ev, przycisk) => jeden ? [Number(przycisk.form.elements.cel.value)]
+        : zetony.map((_, i) => i).filter(i => przycisk.form.elements[`cel${i}`].checked) },
       rejectClose: false
     });
-    return i === null || i === undefined ? null : cel(zetony[i]);
+    if (!wybrane?.length) return null;
+    if (wybrane.length > maks) ui.notifications.warn(game.i18n.format("EL.Celowanie.zaDuzoCelow", { ile: maks }));
+    return wybrane.slice(0, maks).map(i => cel(zetony[i]));
+  }
+
+  /** Jeden cel Celowania (Precyzja): jak wybierzCeleCelowania(1). null = anulowano. */
+  async wybierzCelCelowania() {
+    return (await this.wybierzCeleCelowania(1))?.[0] ?? null;
   }
 
   /** Nazwa celu do komunikatów („dowolny cel” dla wpisu bez żetonu). */
@@ -509,16 +523,25 @@ export class EleoraActor extends Actor {
    * `koszt`: co zużywa (Łowca robi Oznaczenie w ramach reakcji).
    * Wieczna Precyzja (atut): przy założonej broni z Precyzją Celowanie daje też +1 przebicia Pancerza jak Precyzja.
    * `ile`: ile znaczników naraz (Widzę twój słaby punkt!: 3). Zwraca true, gdy wybrano cel.
+   * Zwykła akcja Celowania (`ile` 1) z efektem `celowanie: drugiCel` kładzie znacznik na dwóch przeciwnikach
+   * (Podzielność Uwagi). `wszystkie`: samo Oznaczenie wszystkich wskazanych, bez znacznika Celowania (Widzę was).
+   * Z efektem `celowanie: wieleOznaczen` nowe Oznaczenie nie zdejmuje poprzednich (Polowanie, Widzę was).
    */
-  async celuj({ oznaczenie = false, koszt = "akcja", ile = 1 } = {}) {
-    const cel = await this.wybierzCelCelowania();
-    if (!cel) return false;
-    const precyzja = celowanieJakPrecyzja(this.system.atuty ?? []) && this.#maBronZPrecyzja() ? 1 : 0;
-    const cele = dodajCelowanie(this.system.walka.cele, cel, { ile, oznaczenie, precyzja, limit: this.limitCelowania });
-    const poziom = znajdzWpis(cele, cel).poziom;
+  async celuj({ oznaczenie = false, koszt = "akcja", ile = 1, wszystkie = false } = {}) {
+    const atuty = this.system.atuty ?? [];
+    const wybrane = await this.wybierzCeleCelowania(wszystkie ? Infinity : ile === 1 ? celeAkcjiCelowania(atuty) : 1);
+    if (!wybrane) return false;
+    const precyzja = !wszystkie && celowanieJakPrecyzja(atuty) && this.#maBronZPrecyzja() ? 1 : 0;
+    const cele = dodajCelowanieWielu(this.system.walka.cele, wybrane,
+      { ile: wszystkie ? 0 : ile, oznaczenie: oznaczenie || wszystkie, precyzja, wieleOznaczen: wieleOznaczen(atuty), limit: this.limitCelowania });
     await this.update({ "system.walka.cele": cele, ...this.#zuzycie(koszt) });
-    const klucz = oznaczenie ? "EL.Czat.oznaczenie" : "EL.Czat.celowanie";
-    const tekst = game.i18n.format(klucz, { nazwa: this.name, cel: EleoraActor.nazwaCelu(cel), poziom })
+    const opisCelu = cel => wszystkie ? EleoraActor.nazwaCelu(cel)
+      : game.i18n.format("EL.Czat.celZPoziomem", { cel: EleoraActor.nazwaCelu(cel), poziom: znajdzWpis(cele, cel).poziom });
+    const tekst = (wybrane.length === 1 && !wszystkie
+      ? game.i18n.format(oznaczenie ? "EL.Czat.oznaczenie" : "EL.Czat.celowanie",
+        { nazwa: this.name, cel: EleoraActor.nazwaCelu(wybrane[0]), poziom: znajdzWpis(cele, wybrane[0]).poziom })
+      : game.i18n.format(oznaczenie || wszystkie ? "EL.Czat.oznaczenieWiele" : "EL.Czat.celowanieWiele",
+        { nazwa: this.name, cele: wybrane.map(opisCelu).join(", ") }))
       + (precyzja ? ` ${game.i18n.localize("EL.Czat.jakPrecyzja")}` : "");
     await naCzat(tekst, { aktor: this });
     return true;

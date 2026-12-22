@@ -198,7 +198,10 @@ test("efekt „darmowe”: pozycja w grupie darmowych, z wbudowanym działaniem 
   sowa.system.opis = "<blockquote><p><strong>Postawa Sowy</strong> (akcja Przygotowania)<br>Opis.</p></blockquote>";
   assert.deepEqual(zdolnosciPostaci({ items: [sowa] }).map(x => x.koszt.rodzaj), ["akcja", "darmowa"]);
   // Każdy cel ma koszt rozpoznawany jako darmowy.
-  for (const cel of Object.keys(DARMOWE_DZIALANIA)) assert.equal(pozycjaDarmowa(efekt({ cel }), "X").koszt.rodzaj, "darmowa", cel);
+  // Wyjątek: Oznaczenie w ramach reakcji (Polowanie) kosztuje Reakcję i trafia do grupy reakcji.
+  for (const cel of Object.keys(DARMOWE_DZIALANIA)) assert.equal(pozycjaDarmowa(efekt({ cel }), "X").koszt.rodzaj, cel === "oznaczenieReakcja" ? "reakcja" : "darmowa", cel);
+  const polowanie = zdolnosciPostaci({ items: [atut("p", "Polowanie", [efekt({ cel: "oznaczenieReakcja", nazwa: "Oznaczenie (Polowanie)" })])] });
+  assert.deepEqual(grupujZdolnosci(polowanie).reakcje.map(x => [x.nazwa, x.wywolanie]), [["Oznaczenie (Polowanie)", "oznaczenie"]]);
 });
 
 test("efekt „darmowe” z zasobem: pozycja wie, co wydaje (Brawurowy Popis, Łzy Svara)", () => {

@@ -353,18 +353,23 @@ export function wierszeStanowZAtutow(efekty, atak = {}) {
  * Celowanie z atutów (efekt `celowanie`) jako wiersze okna ataku, tylko gdy pasują: `oznaczenie` (kości) przy ataku
  * na Oznaczony cel, `obrazenia` i `penetracja` (wartość × poziomy Celowania) przy ataku, który zużywa Celowanie,
  * `wyrwanie` (Wyrwanie): osobne obrażenia Fizyczne, wartość × poziomy Celowania, które Pancerz zmniejsza osobno.
+ * `jedenZnacznik` (Wybrana Ofiara): pozycja bez kości; zaznaczona sprawia, że atak zużywa tylko ostatni znacznik
+ * (walka/atak.mjs → poAtaku). Pole `atak` efektu: tylko przy takim ataku (Okazja do Strzału: okazyjny).
  * @param {object[]} efekty
- * @param {{celowanie?: number, oznaczony?: boolean}} [atak]  poziomy Celowania zużyte w ataku i czy cel jest Oznaczony
+ * @param {{celowanie?: number, oznaczony?: boolean}} [atak]  poziomy Celowania zużyte w ataku i czy cel jest Oznaczony,
+ *   a także rodzaj ataku dla pasujeDoAtaku (bezBroni, wrecz, okazyjny…)
  */
-export function wierszeCelowaniaZAtutow(efekty, { celowanie = 0, oznaczony = false } = {}) {
+export function wierszeCelowaniaZAtutow(efekty, atak = {}) {
+  const { celowanie = 0, oznaczony = false } = atak;
   const w = [];
   for (const e of efekty) {
-    if (e.rodzaj !== "celowanie") continue;
+    if (e.rodzaj !== "celowanie" || !pasujeDoAtaku(e.atak, atak)) continue;
     const wiersz = { etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true };
     if (e.cel === "oznaczenie" && oznaczony) w.push({ ...wiersz, wartosc: n(e.wartosc) });
     else if (e.cel === "obrazenia" && celowanie > 0) w.push({ ...wiersz, premiaObrazen: n(e.wartosc) * celowanie });
     else if (e.cel === "penetracja" && celowanie > 0) w.push({ ...wiersz, premiaPenetracji: n(e.wartosc) * celowanie });
     else if (e.cel === "wyrwanie" && celowanie > 0) w.push({ ...wiersz, wyrwanie: n(e.wartosc) * celowanie });
+    else if (e.cel === "jedenZnacznik" && celowanie > 1) w.push({ ...wiersz, jedenZnacznik: true });
   }
   return w;
 }
@@ -378,6 +383,12 @@ export function wierszeObronyZCelowania(efekty, poziom = 0) {
   return efekty.filter(e => e.rodzaj === "celowanie" && e.cel === "obrona")
     .map(e => ({ etykieta: e.zrodlo, wartosc: n(e.wartosc) * poziom, aktywne: e.zawsze !== false, atut: true }));
 }
+
+/** Polowanie, Widzę was (efekt `celowanie: wieleOznaczen`): czy nowe Oznaczenie zostawia poprzednie. */
+export const wieleOznaczen = efekty => efekty.some(e => e.rodzaj === "celowanie" && e.cel === "wieleOznaczen");
+
+/** Na ilu przeciwnikach jedna akcja Celowania kładzie znacznik: 1, z efektem `celowanie: drugiCel` 2 (Podzielność Uwagi). */
+export const celeAkcjiCelowania = efekty => efekty.some(e => e.rodzaj === "celowanie" && e.cel === "drugiCel") ? 2 : 1;
 
 /** Wieczna Precyzja (efekt `celowanie: precyzja`): czy Celowanie działa jak Precyzja (przy broni z Precyzją). */
 export const celowanieJakPrecyzja = efekty => efekty.some(e => e.rodzaj === "celowanie" && e.cel === "precyzja");

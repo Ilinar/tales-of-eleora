@@ -189,6 +189,8 @@ function naglowekZPol(typ, s) {
       if (!Object.keys(v).length) continue;
     } else if (def.typ === "premie") v = lista(v).map(({ umiejetnosc, nazwa, wartosc }) => ({ umiejetnosc, nazwa, wartosc }));
     else if (def.typ === "nazwy") v = lista(v).filter(Boolean);
+    // Premie broni do zaznaczenia w oknie ataku: pozycje bez nazwy i bez kości pomija też okno ataku.
+    else if (def.typ === "modyfikatory") v = lista(v).filter(m => m.nazwa).map(({ nazwa, wartosc }) => ({ nazwa, wartosc }));
     else if (def.typ === "wyborEkwipunku") v = lista(v).map(({ nazwa, gdy, opcje }) => ({ nazwa, ...(gdy && { gdy }), opcje }));
     // Przy recepturze ilość to sztuki, które postać ma przy sobie.
     if (typ === "receptura" && k === "ilosc") continue;
@@ -326,7 +328,7 @@ export function przedmiotNaPlik(wpis) {
     Object.assign(naglowek, naglowekZPol(typ, s));
     opis = typ === "archetyp" || typ === "typ" ? trescPoziomow(s, ostrzezenia, usuniete)
       : typ === "plemie" ? trescPlemienia(s, usuniete) : opisDoPliku(s.opis, usuniete);
-    if (typ === "bron" && s.modyfikatory?.length) ostrzezenia.push("modyfikatory broni nie mają miejsca w pliku, opisz je w treści");
+    if (typ === "bron" && (s.modyfikatory ?? []).some(m => !m.nazwa && m.wartosc)) ostrzezenia.push("modyfikator broni bez nazwy pominięty: nadaj mu nazwę i zapisz jeszcze raz");
     if (typ === "bron" && s.amunicja) ostrzezenia.push(`amunicja ${s.amunicja} to liczba z chwili zapisu: sprawdź w pliku, z iloma sztukami broń ma trafiać do gracza`);
     if (typ === "przedmiot" && s.ilosc !== 1) ostrzezenia.push(`ilość ${s.ilosc} to liczba z chwili zapisu: sprawdź ją w pliku`);
     if (typ === "stan" || typ === "plemie") ostrzezenia.push("jeśli wpis pochodzi z karty postaci, usuń z pliku umiejętności, które wybrał gracz, i przywróć pola wyboru");

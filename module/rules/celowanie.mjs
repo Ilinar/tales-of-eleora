@@ -54,6 +54,15 @@ export function dodajCelowanie(lista, cel, { ile = 1, oznaczenie = false, precyz
 }
 
 /**
+ * Jedna akcja Celowania na kilku przeciwnikach (Podzielność Uwagi, Widzę was): dodajCelowanie po kolei na każdym celu.
+ * Bez `wieleOznaczen` Oznaczenie zostaje tylko na ostatnim.
+ * @returns {object[]} nowa lista
+ */
+export function dodajCelowanieWielu(lista, cele, opcje = {}) {
+  return cele.reduce((l, cel) => dodajCelowanie(l, cel, opcje), lista);
+}
+
+/**
  * Kości z jednej Precyzji (ustawienie postaci, z zasad 1): pierwsza to zwykłe Celowanie (limit 3), następne
  * dochodzą do ataku ponad ten limit. 0 = samo przebicie Pancerza.
  */
@@ -76,13 +85,17 @@ export function premiaAtaku(wpis, odsloniecie = 0, limit = MAX_CELOWANIA) {
 /**
  * Lista po ataku na cel: wpis atakowanego traci Celowanie i Precyzję; z Oznaczeniem zostaje 1 Celowanie
  * (i wpis zostaje), bez — wpis znika. Inne wpisy bez zmian.
+ * `jedenZnacznik` (Wybrana Ofiara): atak zużywa tylko ostatni znacznik, więc zostaje o 1 poziom mniej (z Oznaczeniem
+ * co najmniej tyle, ile zostawia Oznaczenie); wpis bez Celowania i Oznaczenia znika.
  */
-export function poAtaku(lista, cel) {
+export function poAtaku(lista, cel, { jedenZnacznik = false } = {}) {
   const i = indeksWpisu(lista, cel);
   if (i < 0) return lista;
   const w = lista[i];
-  if (!w.oznaczenie) return lista.filter((_, j) => j !== i);
-  return lista.map((x, j) => j === i ? { ...x, poziom: Math.min(x.poziom, 1), precyzja: 0 } : x);
+  const zostaje = w.oznaczenie ? Math.min(w.poziom, 1) : 0;
+  const poziom = jedenZnacznik ? Math.max(zostaje, w.poziom - 1) : zostaje;
+  if (!w.oznaczenie && poziom <= 0) return lista.filter((_, j) => j !== i);
+  return lista.map((x, j) => j === i ? { ...x, poziom, precyzja: 0 } : x);
 }
 
 /** Migracja starych pól `walka.celowanie/oznaczenie/precyzja` na wpis „dowolny cel”. */

@@ -109,6 +109,16 @@ Najprościej skopiować podobny istniejący plik i zmienić wartości.
 `progStanu`, `reakcje` (tekst), `cena`, `ciezar`, `improwizowana` (true/false), `naturalna` (true/false: część ciała
 z mutacji, np. Kły albo Szczypce; atak nią to atak bez broni białej).
 
+Premie broni, które gracz włącza sam w oknie ataku (np. „+1 kość, gdy rzucasz”), zapisz w `modyfikatory`: każda pozycja
+ma `nazwa` (tak pozycja nazywa się w oknie ataku tą bronią) i `wartosc` (kości, domyślnie 1). Pozycja nie jest
+zaznaczona; gracz zaznacza ją i może zmienić liczbę. Wzór: `content/bron/pioro.md`.
+
+```yaml
+modyfikatory:
+  - nazwa: "Rzut Piórem (Atak Dystansowy)"
+    wartosc: 1
+```
+
 Działanie rodzajów broni (opcjonalnie, domyślnie jak w zasadach):
 - `progStanu`: od ilu zadanych obrażeń Sieczna/Obuchowa wywołuje stan (domyślnie 4, np. Nahajka 5);
 - `poziomStanu`: ile poziomów Krwawienia/Oszołomienia nakłada trafienie (domyślnie 1);
@@ -422,9 +432,9 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `zamiana` | umiejętność, np. `walkaWrecz`, albo `unik`, `parowanie`, `szermiercza`, `zaslona` | test tej umiejętności innym atrybutem; przy `unik` i `parowanie` inny atrybut zamiast atrybutu Uniku albo premii Parowania, albo sukcesy osobnego testu; przy `szermiercza` atrybut zamiast premii broni Szermierczej; przy `zaslona` atrybut zamiast premii Tarczy w Zasłonie (pozycja w oknie obrony po użyciu Zasłony, Charyzmatyczna Obrona) | `atrybut` albo (tylko `unik`, `parowanie`) `umiejetnosc`, `zawsze` |
 | `zamianaUmiejetnosci` | zwykła umiejętność, np. `walkaWrecz`, albo `atak` (atak bronią) | test albo atak inną umiejętnością (pole `umiejetnosc`) | `umiejetnosc` (wymagana), `rodzajBroni`, `nazwaBroni`, `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie; z `atak: okazyjny` przycisk otwiera okno Ataku Okazyjnego (tak zapisuj atuty, które dają Atak Okazyjny za Reakcję) | `opis`, `atak` |
-| `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `pelneCelowanie`, `szal`, `leczenie`, `brawura`, `zamach`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji (`atakOkazyjny` tylko wtedy, gdy zasady mówią, że ten atak jest darmowy); `zamach` przygotowuje Zamach (następny atak na kilka celów); `pelneCelowanie` kładzie 3 znaczniki Celowania naraz, `szal` nakłada Szał na postać, `leczenie` leczy 2 punkty Zdrowia, `brawura` dodaje 1 Kość Brawury; `inne` tylko pisze w czacie | `nazwa`, `opis`, `zasob` |
+| `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `oznaczenieReakcja`, `oznaczenieWszystkich`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `pelneCelowanie`, `szal`, `leczenie`, `brawura`, `zamach`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji (`atakOkazyjny` tylko wtedy, gdy zasady mówią, że ten atak jest darmowy); `zamach` przygotowuje Zamach (następny atak na kilka celów); `pelneCelowanie` kładzie 3 znaczniki Celowania naraz, `oznaczenieReakcja` to Oznaczenie za Reakcję (grupa reakcji, Polowanie), `oznaczenieWszystkich` Oznacza wszystkich zaznaczonych przeciwników bez znacznika Celowania (Widzę was), `szal` nakłada Szał na postać, `leczenie` leczy 2 punkty Zdrowia, `brawura` dodaje 1 Kość Brawury; `inne` tylko pisze w czacie | `nazwa`, `opis`, `zasob` |
 | `komenda` | `atak`, `atakBezLimitu`, `atakOkazyjny`, `obrona`, `przeczucie`, `opis` | Komenda Zwierzęcego Towarzysza: przycisk na liście akcji właściciela (zakładka Bitwa), widoczny tylko u postaci z towarzyszem. `atak`: okno ataku towarzysza, jeden taki atak towarzysza na turę (drugi tylko ostrzega); `atakBezLimitu`: to samo bez liczenia; `atakOkazyjny`: Atak Okazyjny towarzysza; `obrona`: towarzysz ma Obronę wyższą o swoją Intuicję do początku następnej tury właściciela; `przeczucie`: w oknie obrony towarzysza pojawia się do zaznaczenia Intuicja właściciela; `opis`: tylko karta w czacie (ruch i inne). Właściciel płaci `koszt` | `nazwa`, `koszt`, `opis` |
-| `celowanie` | `oznaczenie`, `obrazenia`, `penetracja`, `wyrwanie`, `obrona`, `precyzja` | `oznaczenie`: tyle kości przy ataku na Oznaczony cel; `obrazenia` i `penetracja`: tyle obrażeń albo przebicia Pancerza za każdy poziom Celowania zużyty w ataku; `wyrwanie`: osobne obrażenia Fizyczne (tyle za każdy zużyty poziom Celowania), które Pancerz zmniejsza osobno od trafienia (Wyrwanie); `obrona`: tyle kości Obrony za każdy poziom Celowania na atakującym; `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy postać ma założoną broń z Precyzją | `wartosc`, `zawsze` |
+| `celowanie` | `oznaczenie`, `obrazenia`, `penetracja`, `wyrwanie`, `obrona`, `precyzja`, `wieleOznaczen`, `drugiCel`, `jedenZnacznik` | `oznaczenie`: tyle kości przy ataku na Oznaczony cel; `obrazenia` i `penetracja`: tyle obrażeń albo przebicia Pancerza za każdy poziom Celowania zużyty w ataku; `wyrwanie`: osobne obrażenia Fizyczne (tyle za każdy zużyty poziom Celowania), które Pancerz zmniejsza osobno od trafienia (Wyrwanie); `obrona`: tyle kości Obrony za każdy poziom Celowania na atakującym; `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy postać ma założoną broń z Precyzją; bez liczby i zawsze: `wieleOznaczen` (nowe Oznaczenie nie zdejmuje poprzednich, Polowanie), `drugiCel` (akcja Celowania kładzie znacznik na dwóch przeciwnikach, Podzielność Uwagi); `jedenZnacznik` (bez liczby): pozycja okna ataku, przy której atak zużywa tylko ostatni znacznik Celowania (Wybrana Ofiara, zwykle z `zawsze: false` i `gdy: celZaskoczony`) | `wartosc`, `zawsze`, `atak` |
 | `ciemnosc` | `bezKary`, `mniejszaKara` | kara za Ciemność w oknie ataku i w teście Percepcji: `bezKary` (bez liczby) zdejmuje ją całkiem (Nocny Łowca), `mniejszaKara` zmniejsza ją o `wartosc`, najwyżej do zera (Srebrnooki) | `wartosc` (tylko `mniejszaKara`) |
 | `hartPrzeciwnika` | umiejętność testującego, np. `perswazja`, albo `test` (każdy test) | w teście spornym, w którym przeciwnik odpowiada Hartem, przeciwnik rzuca o tyle kości mniej (pozycja w oknie testu, gdy zaznaczysz przeciwnika) | `wartosc`, `zawsze` |
 | `trudnosc` | umiejętność, np. `medycyna`, albo `test` (każdy test z karty), `okrzyk` albo `magia` (okno zaklęcia) | Trudność testu niższa o tyle, najmniej 1 (pozycja w oknie testu); wartość ujemna podnosi Trudność (Nieokiełznana Emocja); przy `okrzyk` wzmocnienie okrzyku wymaga o tyle mniej sukcesów, najmniej 1 | `wartosc`, `zawsze` |
@@ -456,10 +466,10 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”) i `bron` z celem `penetracja`, `nadwyzka` albo `obrazenia`
   (Tatuaż Mazari: Czapla: przebicie równe Intelektowi). Przy `pula` może to być też umiejętność, np. `naPoziom: bronCiezka`
   (poziom umiejętności bez premii).
-- `atak` (przy `bron`, `stan` i `pula`, ale nie przy kościach do obrony: `pula: obrona|unik|parowanie`): efekt działa tylko przy takim ataku: `bezBroni`, `bezBroniBialej` (pięści
+- `atak` (przy `bron`, `stan`, `pula` i przy celach `celowanie` z okna ataku, ale nie przy kościach do obrony: `pula: obrona|unik|parowanie`): efekt działa tylko przy takim ataku: `bezBroni`, `bezBroniBialej` (pięści
   albo broń z `naturalna: true`, nigdy broń biała; Szpony), `wrecz` (także bez broni),
   `dystans`, `okazyjny` (Atak Okazyjny) albo `celowanie` (atak, który zużywa Celowanie). Bez tego pola działa przy
-  każdym ataku. Przy `pula` z `atak: celowanie` pole `prog` mówi, od ilu poziomów Celowania (Orle Oko: `prog: 3`).
+  każdym ataku. Przykład: Okazja do Strzału to `celowanie: penetracja` z `atak: okazyjny`. Przy `pula` z `atak: celowanie` pole `prog` mówi, od ilu poziomów Celowania (Orle Oko: `prog: 3`).
 - `rodzajBroni` przy `pula`: kości tylko przy ataku bronią tego rodzaju, a w obronie, gdy postać ma założoną taką broń
   (Zaplanowana Reakcja: `rodzajBroni: szermiercza`). W zwykłym teście takiego efektu nie ma.
 - `rodzajBroni` przy `bron`: działanie tylko przy ataku bronią tego rodzaju (Akademia Techniczna w Krygu: `palna`)

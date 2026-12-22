@@ -236,6 +236,7 @@ export const WYWOLANIA = {
   poteznyAtak: "EL.Zdolnosc.wywolanie.poteznyAtak",
   zamach: "EL.Zdolnosc.wywolanie.zamach",
   pelneCelowanie: "EL.Zdolnosc.wywolanie.pelneCelowanie",
+  oznaczenieWszystkich: "EL.Zdolnosc.wywolanie.oznaczenieWszystkich",
   szal: "EL.Zdolnosc.wywolanie.szal",
   leczenie: "EL.Zdolnosc.wywolanie.leczenie",
   brawura: "EL.Zdolnosc.wywolanie.brawura"
@@ -294,7 +295,7 @@ export const AKCJE_NA_TURE = 2;
 export const REAKCJE_NA_TURE = 1;
 
 /**
- * Co atut pozwala zrobić za darmo (cel efektu „darmowe”). `koszt`: tekst kosztu w zapisie ramki z treści
+ * Co atut pozwala zrobić za darmo (cel efektu „darmowe”; `oznaczenieReakcja` kosztuje Reakcję). `koszt`: tekst kosztu w zapisie ramki z treści
  * (rules/zdolnosci.mjs, parsujKoszt), `wywolanie`: wbudowane działanie (WYWOLANIA); bez niego sama karta w czacie.
  */
 export const DARMOWE_DZIALANIA = {
@@ -302,6 +303,10 @@ export const DARMOWE_DZIALANIA = {
   atakOkazyjny:  { koszt: "darmowy Atak Okazyjny", wywolanie: "atak" },
   celowanie:     { koszt: "darmowa akcja Celowania", wywolanie: "celowanie" },
   oznaczenie:    { koszt: "darmowe Oznaczenie", wywolanie: "oznaczenie" },
+  // Oznaczenie w ramach reakcji (Polowanie): pozycja z kosztem Reakcji, nie darmowa.
+  oznaczenieReakcja: { koszt: "reakcja Celowania", wywolanie: "oznaczenie" },
+  // Oznaczenie wszystkich wskazanych przeciwników naraz, bez znacznika Celowania (Widzę was: po Zasłonie sąsiadujących).
+  oznaczenieWszystkich: { koszt: "darmowe Oznaczenie", wywolanie: "oznaczenieWszystkich" },
   precyzja:      { koszt: "darmowa reakcja Precyzji", wywolanie: "precyzja" },
   poteznyAtak:   { koszt: "darmowy Potężny Atak", wywolanie: "poteznyAtak" },
   zaslona:       { koszt: "darmowa Zasłona", wywolanie: "zaslona" },
@@ -388,8 +393,12 @@ export const EFEKTY_ATUTOW = {
   // Znak), `obrazenia`/`penetracja` +wartość za każdy poziom Celowania zużyty w ataku, `wyrwanie` osobne obrażenia
   // Fizyczne (wartość za każdy zużyty poziom), które Pancerz zmniejsza osobno od trafienia (Wyrwanie), `obrona` +kości Obrony za każdy
   // poziom Celowania na atakującym (Celna Obrona), `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy
-  // postać ma założoną broń z Precyzją (Wieczna Precyzja).
-  celowanie:  { cele: ["oznaczenie", "obrazenia", "penetracja", "wyrwanie", "obrona", "precyzja"] },
+  // postać ma założoną broń z Precyzją (Wieczna Precyzja). Cele bez liczby (CELOWANIE_BEZ_LICZBY): `wieleOznaczen` (Oznaczenie
+  // nie zdejmuje innych, Polowanie, Widzę was), `drugiCel` (akcja Celowania kładzie znacznik na dwóch przeciwnikach,
+  // Podzielność Uwagi), `jedenZnacznik` (atak zużywa tylko ostatni znacznik, a premię daje za wszystkie, Wybrana
+  // Ofiara; pozycja okna ataku, zwykle z `gdy: celZaskoczony`). Pole `atak` przy celach okna ataku (CELOWANIE_W_ATAKU):
+  // tylko przy takim ataku (Okazja do Strzału: `penetracja` z `atak: okazyjny`).
+  celowanie:  { cele: ["oznaczenie", "obrazenia", "penetracja", "wyrwanie", "obrona", "precyzja", "wieleOznaczen", "drugiCel", "jedenZnacznik"] },
   // Koszt rozwoju (rules/rozwoj.mjs → zmianyKosztu): przy atrybucie `wartosc` to PD więcej za każdy poziom (Delikatny),
   // a `mnoznik` zastępuje zwykły mnożnik „× nowy poziom” (Łabędziej Krwi); `nowaUmiejetnosc`: PD więcej za naukę
   // umiejętności od zera (Stary).
@@ -443,6 +452,12 @@ export const EFEKTY_ATUTOW = {
 export const ZA_KAZDE_BRONI = ["obrazenia", "penetracja", "nadwyzka"];
 
 /** Czy efekt może mieć premię zależną od liczby (`zaKazde`, rules/atuty.mjs → wierszZaLiczbe). */
+/** Cele efektu „celowanie” bez liczby; wszystkie poza `jedenZnacznik` działają zawsze (bez `zawsze: false`). */
+export const CELOWANIE_BEZ_LICZBY = ["precyzja", "wieleOznaczen", "drugiCel", "jedenZnacznik"];
+const CELOWANIE_ZAWSZE = ["precyzja", "wieleOznaczen", "drugiCel"];
+/** Cele efektu „celowanie”, które są pozycjami okna ataku (mogą mieć `atak` i warunek celu `gdy`). */
+export const CELOWANIE_W_ATAKU = ["oznaczenie", "obrazenia", "penetracja", "wyrwanie", "jedenZnacznik"];
+
 /** Rodzaje efektów ze stałą premią na karcie: przy `zawsze: false` działają tylko przy włączonej sytuacji atutu albo zdolności postaci. */
 export const RODZAJE_STALE = ["statystyka", "ochrona", "limit", "pierwszeTrafienie"];
 
@@ -452,10 +467,10 @@ const RODZAJE_Z_ZAWSZE = ["pula", "obrazenia", "bron", "zamiana", "stan", "hartP
  * Czy efekt może mieć `zawsze: false` (pozycja do zaznaczenia w oknie rzutu). Stałe premie (RODZAJE_STALE) tylko
  * w atucie i zdolności (`cecha`: także poziom archetypu i typu), bo włącza je przełącznik sytuacji na karcie; gdzie
  * indziej (przedmiot, plemię, efekt nakładany) nigdy by nie działały.
- * `zamiana: szermiercza` i `celowanie: precyzja` działają zawsze.
+ * `zamiana: szermiercza` i cele `celowanie` z CELOWANIE_ZAWSZE (Wieczna Precyzja, Polowanie) działają zawsze.
  */
 export const maZawsze = (e, { cecha = false } = {}) =>
-  (RODZAJE_Z_ZAWSZE.includes(e.rodzaj) || (e.rodzaj === "celowanie" && e.cel !== "precyzja"))
+  (RODZAJE_Z_ZAWSZE.includes(e.rodzaj) || (e.rodzaj === "celowanie" && !CELOWANIE_ZAWSZE.includes(e.cel)))
   && !(e.rodzaj === "zamiana" && e.cel === "szermiercza")
   && (cecha || !RODZAJE_STALE.includes(e.rodzaj));
 
@@ -478,7 +493,7 @@ export const WARUNKI_GDY = {
 
 /** Czy efekt może mieć warunek celu ataku (`gdy: celPowalony`…): tylko efekty, z których korzysta okno ataku. */
 export const maGdyCelu = e => ["pula", "bron", "stan", "obrazenia", "celowanie"].includes(e.rodzaj)
-  && !(e.rodzaj === "pula" && CELE_OBRONY_PULI.includes(e.cel)) && !(e.rodzaj === "celowanie" && ["obrona", "precyzja"].includes(e.cel));
+  && !(e.rodzaj === "pula" && CELE_OBRONY_PULI.includes(e.cel)) && !(e.rodzaj === "celowanie" && !CELOWANIE_W_ATAKU.includes(e.cel));
 
 /** Czy efekt może mieć `naPoziom` (wartość razy atrybut albo poziom umiejętności). */
 export const maNaPoziom = e => ["statystyka", "pula", "zamiastZbroi"].includes(e.rodzaj) || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel));
@@ -564,7 +579,7 @@ export const CELE_OBRONY_PULI = ["obrona", "unik", "parowanie"];
 export const CELE_PULI_POZA_ATAKIEM = ["test", "okrzyk", "magia"];
 
 /** Czy efekt może mieć warunek `atak` (rodzaj ataku): działanie broni, stan po trafieniu i kości poza obroną i testami. */
-export const maWarunekAtaku = e => ["bron", "stan"].includes(e.rodzaj)
+export const maWarunekAtaku = e => ["bron", "stan"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && CELOWANIE_W_ATAKU.includes(e.cel))
   || (e.rodzaj === "pula" && !CELE_OBRONY_PULI.includes(e.cel) && !CELE_PULI_POZA_ATAKIEM.includes(e.cel));
 
 /** Czy kości z atutu mogą zależeć od rodzaju broni (`rodzajBroni` przy `pula`): przy ataku i obronie, nie przy testach. */

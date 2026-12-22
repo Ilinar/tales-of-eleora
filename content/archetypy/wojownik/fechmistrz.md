@@ -2,6 +2,11 @@
 typ: typ
 nazwa: Fechmistrz
 archetyp: Wojownik
+# Efekty zdolności (odPoziomu: poziom zdolności).
+efekty:
+  # Poziom 6 – Podzielność Uwagi: akcja Celowania kładzie znacznik na dwóch przeciwnikach.
+  - celowanie: drugiCel
+    odPoziomu: 6
 ---
 ## Poziom 1 – Perfekcyjna Celność
 
@@ -26,6 +31,8 @@ Zasięg twojego ataku zwiększa się o 1 za każde dwa znaczniki Celowania, jaki
 ## Poziom 6 – Podzielność Uwagi
 
 Zawsze gdy używasz akcji Celowania, możesz położyć znacznik Celowania na dwóch przeciwnikach.
+
+*W Foundry: zaznacz na mapie dwóch przeciwników i kliknij Celowanie: znacznik Celowania trafia na obu. Gdy zaznaczysz więcej, okno zapyta, których dwóch wybrać.*
 
 ## Poziom 7 – Atak i Obrona
 

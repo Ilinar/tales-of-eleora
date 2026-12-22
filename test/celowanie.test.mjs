@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dodajCelowanie, znajdzWpis, premiaAtaku, poAtaku, migrujCelowanie, bezCelu, kosciPrecyzji } from "../module/rules/celowanie.mjs";
+import { dodajCelowanie, dodajCelowanieWielu, znajdzWpis, premiaAtaku, poAtaku, migrujCelowanie, bezCelu, kosciPrecyzji } from "../module/rules/celowanie.mjs";
+import { wierszeCelowaniaZAtutow, wieleOznaczen, celeAkcjiCelowania } from "../module/rules/atuty.mjs";
 
 const A = { token: "Scene.s.Token.a", aktor: "Actor.x", nazwa: "A" };
 const B = { token: "Scene.s.Token.b", aktor: "Actor.x", nazwa: "B" };
@@ -101,4 +102,49 @@ test("limit Celowania z atutów: Celność 4, Utrata Oka 2; Odsłonięcie liczy 
 test("celowanie: dodanie wpisu bez poziomów nie ucina Celowania ponad 3, gdy limit jest wyższy (Celność)", () => {
   const lista = [{ token: "t", aktor: "a", nazwa: "A", img: "", poziom: 4, oznaczenie: false, precyzja: 0 }];
   assert.equal(dodajCelowanie(lista, { token: "t", aktor: "a" }, { ile: 0, limit: 4 })[0].poziom, 4);
+});
+
+test("Podzielność Uwagi i Widzę was: jedna akcja Celowania na kilku przeciwnikach; bez limitu Oznaczeń znacznik zostaje na każdym", () => {
+  let l = dodajCelowanieWielu([], [A, B]);
+  assert.deepEqual(l.map(w => [w.nazwa, w.poziom]), [["A", 1], ["B", 1]]);
+  // Oznaczenie bez „wieleOznaczen” zostaje tylko na ostatnim, z nim na wszystkich.
+  assert.deepEqual(dodajCelowanieWielu([], [A, B], { oznaczenie: true }).map(w => w.oznaczenie), [false, true]);
+  l = dodajCelowanieWielu([], [A, B], { ile: 0, oznaczenie: true, wieleOznaczen: true });
+  assert.deepEqual(l.map(w => [w.poziom, w.oznaczenie]), [[0, true], [0, true]]);
+  // Kolejne Oznaczenie z „wieleOznaczen” nie zdejmuje poprzednich.
+  const C = { token: "Scene.s.Token.c", aktor: "Actor.y", nazwa: "C" };
+  assert.deepEqual(dodajCelowanie(l, C, { oznaczenie: true, wieleOznaczen: true }).map(w => w.oznaczenie), [true, true, true]);
+  const cel = c => ({ rodzaj: "celowanie", cel: c, wartosc: 1, zawsze: true });
+  assert.equal(celeAkcjiCelowania([]), 1);
+  assert.equal(celeAkcjiCelowania([cel("drugiCel")]), 2);
+  assert.equal(wieleOznaczen([cel("precyzja")]), false);
+  assert.equal(wieleOznaczen([cel("wieleOznaczen")]), true);
+});
+
+test("Wybrana Ofiara: atak zużywa tylko ostatni znacznik, a premię daje za wszystkie", () => {
+  let l = dodajCelowanie([], A, { ile: 3, precyzja: 1 });
+  assert.equal(premiaAtaku(znajdzWpis(l, A)).celowanie, 3);
+  l = poAtaku(l, A, { jedenZnacznik: true });
+  assert.deepEqual([znajdzWpis(l, A).poziom, znajdzWpis(l, A).precyzja], [2, 0]);
+  l = poAtaku(poAtaku(l, A, { jedenZnacznik: true }), A, { jedenZnacznik: true });
+  assert.equal(l.length, 0);
+  // Z Oznaczeniem zostaje co najmniej 1, jak zawsze przy Oznaczeniu.
+  let o = dodajCelowanie([], A, { oznaczenie: true });
+  o = poAtaku(o, A, { jedenZnacznik: true });
+  assert.deepEqual([o[0].poziom, o[0].oznaczenie], [1, true]);
+  o = poAtaku(dodajCelowanie(o, A, { ile: 2 }), A, { jedenZnacznik: true });
+  assert.equal(o[0].poziom, 2);
+  // Bez tego atak zużywa wszystkie znaczniki.
+  assert.equal(poAtaku(dodajCelowanie([], A, { ile: 3 }), A).length, 0);
+  // Pozycja okna ataku tylko wtedy, gdy zużywa się więcej niż 1 znacznik.
+  const e = [{ rodzaj: "celowanie", cel: "jedenZnacznik", zawsze: false, zrodlo: "Wybrana Ofiara" }];
+  assert.deepEqual(wierszeCelowaniaZAtutow(e, { celowanie: 1 }), []);
+  assert.deepEqual(wierszeCelowaniaZAtutow(e, { celowanie: 3 }), [{ etykieta: "Wybrana Ofiara", wartosc: 0, aktywne: false, atut: true, jedenZnacznik: true }]);
+});
+
+test("Okazja do Strzału: Celowanie z polem „atak” działa tylko przy takim ataku", () => {
+  const e = [{ rodzaj: "celowanie", cel: "penetracja", wartosc: 1, atak: "okazyjny", zawsze: true, zrodlo: "Okazja do Strzału" }];
+  assert.deepEqual(wierszeCelowaniaZAtutow(e, { celowanie: 2 }), []);
+  assert.deepEqual(wierszeCelowaniaZAtutow(e, { celowanie: 2, okazyjny: true }).map(w => w.premiaPenetracji), [2]);
+  assert.deepEqual(wierszeCelowaniaZAtutow(e, { celowanie: 0, okazyjny: true }), []);
 });

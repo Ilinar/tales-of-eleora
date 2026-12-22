@@ -10,8 +10,11 @@ typObrazen: "fizyczne"
 rodzaje: ["drzewcowa", "kolna", "poltorareczna"]
 zasieg: "2"
 reakcje: "Pchnięcie: W ramach tej reakcji przygotowujesz się do pchnięcia. Zasięg następnego ataku tą bronią w tej turze jest zwiększony o 1 metr."
+modyfikatory:
+  - nazwa: "Kolejny atak Rohatyną w tej turze"
+    wartosc: 1
 ---
 - Rohatyna jest włócznią ze wszystkimi jej zasadami.
 - Po wykonaniu ataku otrzymujesz premię 1 kostki do następnego ataku w tej turze.
 
-*W Foundry: Rohatyna liczy się jak Włócznia. Premii 1 kostki do następnego ataku system nie dodaje sam: dodaj ją w oknie ataku.*
+*W Foundry: Rohatyna liczy się jak Włócznia. Okno ataku Rohatyną ma pozycję „Kolejny atak Rohatyną w tej turze” z 1 kością: zaznacz ją przy ataku po wcześniejszym ataku w tej samej turze.*

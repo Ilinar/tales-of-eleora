@@ -170,6 +170,13 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     ruch w turze i jak długo działają? Przyjęte: +1, dopóki gracz nie wyłączy przełącznika.
 66. **Krwią i Blizną** (Rzeczniacy, Panorianin): czy premia do Obrony działa przy każdej obronie, także przy Uniku
     i Parowaniu? Przyjęte: tak.
+67. **Widzę was** (Strzelec Wyborowy): czy Oznaczenie po Zasłonie kładzie też znacznik Celowania, jak zwykłe
+    Oznaczenie, czy tylko oznacza przeciwników? Przyjęte: tylko oznacza.
+68. **Podzielność Uwagi** (Fechmistrz): czy dwa cele dotyczą też Oznaczenia i darmowego Celowania z atutów, czy tylko
+    zwykłej akcji Celowania? Przyjęte: każde Celowanie za 1 znacznik, także Oznaczenie i darmowe Celowanie; nie
+    dotyczy Precyzji ani Celowania 3 znacznikami naraz.
+69. **Wybrana Ofiara** (Zabójca): czy Rozproszony przeciwnik liczy się jak Zaskoczony? Przyjęte: tak, jak w innych
+    zdolnościach z warunkiem „cel Zaskoczony”.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).

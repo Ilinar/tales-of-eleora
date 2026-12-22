@@ -237,8 +237,10 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   w.push(...wierszePreparatow(preparatyPostaci(aktor.items.contents), atak)
     .map(x => ({ ...x, opis: game.i18n.format(x.preparat.zawsze ? "EL.Walka.opisPreparatuZawsze" : "EL.Walka.opisPreparatu", { zrodlo: x.preparat.zrodlo }) })));
   // Celowanie z atutów: kości przy ataku na Oznaczony cel, obrażenia i przebicie za zużyte poziomy Celowania.
-  w.push(...wierszeCelowaniaZAtutow(atuty, { celowanie: p.celowanie, oznaczony: p.oznaczenie })
-    .map(x => ({ ...x, opis: x.premiaObrazen || x.premiaPenetracji || x.wyrwanie ? opisDzialania(x) : L("EL.Walka.oznaczenie") })));
+  // Pole `atak` efektu (Okazja do Strzału: tylko Atak Okazyjny) sprawdza rodzaj tego ataku.
+  w.push(...wierszeCelowaniaZAtutow(atuty, { ...atak, oznaczony: p.oznaczenie })
+    .map(x => ({ ...x, opis: x.premiaObrazen || x.premiaPenetracji || x.wyrwanie ? opisDzialania(x)
+      : x.jedenZnacznik ? L("EL.Walka.opisJednegoZnacznika") : L("EL.Walka.oznaczenie") })));
   return w;
 }
 
@@ -288,6 +290,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "", premiaPenetracji: 0, nadwyzka: 0, poziomyStanow: {}, stanyAtutow: [], preparaty: [] };
   // Przyciski „Nałóż” na karcie: zdolność, broń i receptury zaznaczonych preparatów (dopisywane przed rzutem).
   const nakladanie = [zdolnosc?.nakladanie, daneNakladania(aktor, item)].filter(Boolean);
+  // Wybrana Ofiara: zaznaczona pozycja sprawia, że atak zużywa tylko ostatni znacznik Celowania.
+  let jedenZnacznik = false;
 
   const wynik = await przeprowadzTest(aktor, {
     tytul: `${zdolnosc?.nazwa ?? game.i18n.localize(koszt === "reakcja" ? "EL.Atak.okazyjny" : "EL.Atak.tytul")}: ${bron.nazwa}`,
@@ -323,6 +327,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
         // Inny wynik ataku: obrażenia przy pudle (Przytłaczająca Siła), Celowanie +1 po trafieniu (Rozpoznanie Gruntu).
         if (w.pudlo) efekty.pudlo = Math.max(efekty.pudlo ?? 0, w.pudlo);
         if (w.celowaniePoTrafieniu) efekty.celowaniePoTrafieniu = true;
+        if (w.jedenZnacznik) jedenZnacznik = true;
         // Preparat (Podpalona Broń, Salamandra): opis na karcie, a efekt receptury jak efekt broni (na trafionym).
         if (w.preparat) {
           efekty.preparaty.push(w.preparat);
@@ -349,7 +354,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   if (koszt === "akcja") zmiany["system.akcje.wartosc"] = aktor.system.akcje.wartosc - 1;
   else if (koszt === "reakcja") zmiany["system.reakcje.wartosc"] = aktor.system.reakcje.wartosc - 1;
   const cele0 = aktor.system.walka.cele ?? [];
-  const celePo = atakBezCelowania(zdolnosc) ? cele0 : poAtaku(cele0, cele[0] ?? { token: "", aktor: "" });
+  const celePo = atakBezCelowania(zdolnosc) ? cele0 : poAtaku(cele0, cele[0] ?? { token: "", aktor: "" }, { jedenZnacznik });
   if (celePo !== cele0) zmiany["system.walka.cele"] = celePo;
   // Potężny Atak działa na jeden atak, a z Niegasnącą Potęgą do końca tury (zeruje go nowaTura).
   if (aktor.system.walka.poteznyAtak && !poteznyAtakNaTure(aktor.system.atuty ?? [])) zmiany["system.walka.poteznyAtak"] = 0;

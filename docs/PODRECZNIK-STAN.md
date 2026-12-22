@@ -206,16 +206,16 @@ na stronie i w pliku, więc ich nie liczę.
 
 ### 1.7 Celowanie i Oznaczenie
 
-- [ ] Wojownik/Fechmistrz, poziom 6 – Podzielność Uwagi (`content/archetypy/wojownik/fechmistrz.md`)
-- [ ] Łotr/Zabójca, poziom 1 – Wybrana Ofiara (`content/archetypy/lotr/zabojca.md`): zużycie tylko ostatniego znacznika
-- [ ] Strzelec/Łowca, poziom 2 – Polowanie (`content/archetypy/strzelec/lowca.md`): wiele Oznaczeń; Oznaczenie jako reakcja
-- [ ] Strzelec/Łowca, poziom 9 – Okazja do Strzału (`content/archetypy/strzelec/lowca.md`): pole `atak` w efekcie Celowania
-- [ ] Strzelec/Strzelec Wyborowy, poziom 6 – Widzę was (`content/archetypy/strzelec/strzelec-wyborowy.md`): wiele Oznaczeń
+- [x] Wojownik/Fechmistrz, poziom 6 – Podzielność Uwagi (`content/archetypy/wojownik/fechmistrz.md`)
+- [x] Łotr/Zabójca, poziom 1 – Wybrana Ofiara (`content/archetypy/lotr/zabojca.md`): zużycie tylko ostatniego znacznika
+- [x] Strzelec/Łowca, poziom 2 – Polowanie (`content/archetypy/strzelec/lowca.md`): wiele Oznaczeń; Oznaczenie jako reakcja
+- [x] Strzelec/Łowca, poziom 9 – Okazja do Strzału (`content/archetypy/strzelec/lowca.md`): pole `atak` w efekcie Celowania
+- [x] Strzelec/Strzelec Wyborowy, poziom 6 – Widzę was (`content/archetypy/strzelec/strzelec-wyborowy.md`): wiele Oznaczeń
 
 ### 1.8 Premie do zaznaczenia w broni
 
-- [ ] Pióro, Szaszka, Wąsata, Rohatyna, Krwiopijca, Kietlicz (`content/bron/`): premie z opisu jako `modyfikatory`
-- [ ] Skalpel, Stróżyciel (`content/bron/`): sprawdzić, czy premię do Medycyny i Parowania da się zapisać
+- [x] Pióro, Szaszka, Wąsata, Rohatyna, Krwiopijca, Kietlicz (`content/bron/`): premie z opisu jako `modyfikatory`; Wąsata (Parowanie) i Kietlicz (obrażenia za Przebicie) zostają opisem
+- [x] Skalpel, Stróżyciel (`content/bron/`): premii do Medycyny i Parowania nie da się zapisać, zostają opisem
 
 ### 2.1 Darmowe działania i inny koszt: okrzyk, reakcja z ramki, Komenda, Preparat
 

@@ -12,7 +12,8 @@ import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY } from "../module/rules/efekt
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
-  SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU
+  SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
+  CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -30,7 +31,9 @@ export const POLA = {
     drugiTyp: { ...wybor(TYPY_OBRAZEN), pusty: true }, drugieObrazenia: liczba,
     rodzaje: lista(RODZAJE_BRONI), progStanu: liczba, poziomStanu: liczba, penetracjaMod: liczba, nadwyzkaPenetracji: liczba, zasieg: tekst, amunicja: liczba, przeladowanie: liczba, progZaciecia: liczba, modStaly: liczba,
     reakcje: tekst, cena: tekst, ciezar: liczba, improwizowana: { typ: "tak/nie" }, naturalna: { typ: "tak/nie" },
-    progEfektu: liczba, czasowy: { typ: "czasowy", coIle: true }
+    progEfektu: liczba, czasowy: { typ: "czasowy", coIle: true },
+    // Premie do zaznaczenia w oknie ataku tą bronią (walka/atak.mjs): lista { nazwa, wartosc } (kości).
+    modyfikatory: { typ: "modyfikatory" }
   },
   pancerz: { kategoria: { ...wybor(KATEGORIE_PANCERZA), pusty: true }, obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
@@ -138,6 +141,17 @@ function sprawdzPole(klucz, def, wartosc) {
         return { umiejetnosc: p.umiejetnosc, nazwa: String(p.nazwa), wartosc: sprawdzPole(`${gdzie}: wartosc`, liczba, p.wartosc ?? 1) };
       });
     }
+    case "modyfikatory": {
+      // lista { nazwa, wartosc }: pozycje okna ataku bronią, niezaznaczone, wartosc = kości (domyślnie 1)
+      if (!Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi być listą: każda pozycja zaczyna się od „- nazwa: …”`);
+      return wartosc.map((m, i) => {
+        const gdzie = `${klucz}, pozycja ${i + 1}`;
+        const zle = Object.keys(m ?? {}).filter(k => !["nazwa", "wartosc"].includes(k));
+        if (zle.length) throw new Error(`${gdzie}: nieznane pole „${zle[0]}”. Dozwolone: nazwa, wartosc`);
+        if (!m?.nazwa) throw new Error(`${gdzie}: brak „nazwa”`);
+        return { nazwa: String(m.nazwa), wartosc: sprawdzPole(`${gdzie}: wartosc`, liczba, m.wartosc ?? 1) };
+      });
+    }
     case "nazwy":
       if (!Array.isArray(wartosc)) throw new Error(`pole „${klucz}” musi być listą w nawiasach [ ], np. ["Nóż", "Zestaw Podróżny"]`);
       return wartosc.map(String);
@@ -175,8 +189,9 @@ function sprawdzPole(klucz, def, wartosc) {
  * (statystyka, pula, ochrona w efekcie Komendy Broń się); właściciel z niego nie korzysta.
  * Stan po trafieniu: „- stan: krwawienie” + opcjonalnie wartosc (poziom), prog (najmniej obrażeń), typ (typ obrażeń
  * trafienia), atak, rodzajBroni (np. sieczna), coIlePrzebic (+1 poziom za każde tyle Przebić) i zawsze.
- * Celowanie: „- celowanie: oznaczenie|obrazenia|penetracja|wyrwanie|obrona” + wartosc (i zawsze) albo „- celowanie: precyzja”
- * (bez liczby); limit Celowania na jednym przeciwniku: „- limit: celowanie”.
+ * Celowanie: „- celowanie: oznaczenie|obrazenia|penetracja|wyrwanie|obrona” + wartosc (i zawsze, przy celach okna ataku
+ * także atak), „- celowanie: precyzja|wieleOznaczen|drugiCel” (bez liczby, działają zawsze) albo „- celowanie: jedenZnacznik”
+ * (bez liczby, zwykle z „zawsze: false” i „gdy: celZaskoczony”); limit Celowania na jednym przeciwniku: „- limit: celowanie”.
  * Koszt rozwoju: „- kosztRozwoju: krzepa” + wartosc (PD więcej za każdy poziom) i/lub mnoznik (zamiast 10 × nowy
  * poziom); „- kosztRozwoju: nowaUmiejetnosc” + wartosc (PD więcej za naukę umiejętności od zera).
  * Reakcja obronna innym atrybutem: „- zamiana: unik|parowanie” + atrybut albo umiejetnosc (sukcesy osobnego testu).
@@ -184,7 +199,7 @@ function sprawdzPole(klucz, def, wartosc) {
  * (którą testujesz zamiast niej), opcjonalnie rodzajBroni i nazwaBroni (fragment nazwy broni) i zawsze.
  * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, obrazenia i stan),
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
- * atak (rodzaj ataku: bron, stan i pula; przy reakcji tylko „okazyjny”), odPoziomu (1–10, tylko archetyp i typ), droga (nazwa
+ * atak (rodzaj ataku: bron, stan, pula i celowanie w oknie ataku; przy reakcji tylko „okazyjny”), odPoziomu (1–10, tylko archetyp i typ), droga (nazwa
  * drogi Mazari: efekt poziomu tej drogi, tylko typ), rosnie (true/false, tylko w „czasowy”:
  * mnoży się przez wynik użycia), nazwa (tylko darmowe), zaKazde i coIle (premia zależna od liczby: pula i bron
  * bez Krwawienia i Oszołomienia).
@@ -264,9 +279,9 @@ function sprawdzEfekty(lista, def = {}) {
       if (e.wartosc === undefined) wynik.wartosc = 0;
     }
     if (rodzaj === "kosztRozwoju" && e.zawsze !== undefined) throw new Error(`${gdzie}: „kosztRozwoju” działa zawsze, usuń „zawsze”`);
-    if (rodzaj === "celowanie" && wynik.cel === "precyzja") {
-      if (e.wartosc !== undefined) throw new Error(`${gdzie}: „celowanie: precyzja” nie ma liczby, usuń „wartosc”`);
-      if (e.zawsze !== undefined) throw new Error(`${gdzie}: „celowanie: precyzja” działa zawsze, usuń „zawsze”`);
+    if (rodzaj === "celowanie" && CELOWANIE_BEZ_LICZBY.includes(wynik.cel)) {
+      if (e.wartosc !== undefined) throw new Error(`${gdzie}: „celowanie: ${wynik.cel}” nie ma liczby, usuń „wartosc”`);
+      if (e.zawsze !== undefined && !maZawsze(wynik, { cecha: true })) throw new Error(`${gdzie}: „celowanie: ${wynik.cel}” działa zawsze, usuń „zawsze”`);
     }
     if (e.naPoziom !== undefined) {
       // Premia równa atrybutowi (statystyka, pula, bron z liczbą), a przy „pula” także poziomowi umiejętności
@@ -363,7 +378,8 @@ function sprawdzEfekty(lista, def = {}) {
       if (e.atak !== "okazyjny") throw new Error(`${gdzie}: przy „reakcja” pole „atak” może mieć tylko wartość „okazyjny” (reakcja to Atak Okazyjny)`);
       wynik.atak = "okazyjny";
     } else if (e.atak !== undefined) {
-      if (!["bron", "stan", "pula"].includes(rodzaj)) throw new Error(`${gdzie}: „atak” działa tylko przy „bron”, „stan”, „pula” i „reakcja”`);
+      if (!["bron", "stan", "pula", "celowanie"].includes(rodzaj)) throw new Error(`${gdzie}: „atak” działa tylko przy „bron”, „stan”, „pula”, „celowanie” i „reakcja”`);
+      if (rodzaj === "celowanie" && !maWarunekAtaku(wynik)) throw new Error(`${gdzie}: „atak” przy „celowanie” działa tylko przy celach okna ataku: ${CELOWANIE_W_ATAKU.join(", ")}`);
       if (!maWarunekAtaku(wynik)) throw new Error(CELE_OBRONY_PULI.includes(wynik.cel)
         ? `${gdzie}: „atak” nie działa przy kościach do obrony („pula: ${wynik.cel}”): okno obrony nie wie, jaki to atak`
         : `${gdzie}: „atak” nie działa przy „pula: ${wynik.cel}”: ten rzut nie jest atakiem`);

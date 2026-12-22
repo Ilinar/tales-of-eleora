@@ -2,6 +2,20 @@
 typ: typ
 nazwa: Łowca
 archetyp: Strzelec
+# Efekty zdolności (odPoziomu: poziom zdolności).
+efekty:
+  # Poziom 2 – Polowanie: dowolna liczba Oznaczonych przeciwników i Oznaczenie w ramach reakcji.
+  - celowanie: wieleOznaczen
+    odPoziomu: 2
+  - darmowe: oznaczenieReakcja
+    nazwa: Oznaczenie (Polowanie)
+    opis: Oznaczenie w ramach reakcji.
+    odPoziomu: 2
+  # Poziom 9 – Okazja do Strzału: Atak Okazyjny omija 1 punkt Pancerza za każdy znacznik Celowania na przeciwniku.
+  - celowanie: penetracja
+    wartosc: 1
+    atak: okazyjny
+    odPoziomu: 9
 ---
 ## Poziom 1 – Natychmiastowy Strzał
 
@@ -10,6 +24,8 @@ Zawsze gdy Przeładowujesz broń, otrzymujesz premię jednej kości do Ataku do 
 ## Poziom 2 – Polowanie
 
 Od tej pory możesz Oznaczyć dowolną liczbę przeciwników. Możesz wykonać Oznaczenie w ramach reakcji.
+
+*W Foundry: nowe Oznaczenie nie zdejmuje poprzednich, więc Oznaczonych przeciwników może być wielu. Na zakładce Bitwa, wśród reakcji, jest przycisk „Oznaczenie (Polowanie)”: działa jak Oznaczenie, ale zużywa Reakcję zamiast Akcji.*
 
 ## Poziom 3 – Postawa Strzelecka
 
@@ -38,6 +54,8 @@ Przeciwnicy trafieni umiejętnością Na Przestrzał otrzymują podstawowe obra�
 ## Poziom 9 – Okazja do Strzału
 
 Twoje Ataki Okazyjne omijają jeden punkt Pancerza za każdy znacznik Celowania na przeciwniku.
+
+*W Foundry: okno Ataku Okazyjnego ma pozycję „Okazja do Strzału”: przebicie Pancerza rośnie o tyle, ile znaczników Celowania masz na atakowanym przeciwniku. Przy zwykłym ataku tej pozycji nie ma.*
 
 ## Poziom 10 – Łowy
 

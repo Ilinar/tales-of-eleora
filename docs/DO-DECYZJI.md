@@ -73,6 +73,14 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   `content/plemiona/rzeczniacy.md`.
 - **„1 punkt Pancerza” w Tatuażu Żółwia i Skorupie** to ochrona przed obrażeniami Fizycznymi i Obuchowymi, jak
   w atucie Tatuaż Mazari: Żółw. Inna możliwość: osobna wartość Pancerza. Zmiana: `content/archetypy/alchemik/mazari.md`.
+- **Widzę was** to przycisk wśród darmowych działań, który Oznacza wszystkich zaznaczonych przeciwników; system nie
+  wiąże go z Zasłoną i nie sprawdza sąsiedztwa. Inna możliwość: Oznaczenie samo przy Zasłonie. Zmiana: `celuj`
+  w `module/documents/actor.mjs` i `content/archetypy/strzelec/strzelec-wyborowy.md`.
+- **Za dużo zaznaczonych celów przy Celowaniu na dwóch przeciwnikach** (Podzielność Uwagi): okno ostrzega i bierze
+  pierwszych dwóch, nie blokuje. Postać bez wielu Oznaczeń, która Oznacza dwóch naraz, zostawia Oznaczenie na
+  ostatnim. Zmiana: `dodajCelowanieWielu` w `module/rules/celowanie.mjs`.
+- **Krwiopijca**: pozycja „Łaknienie Krwi” w oknie ataku z liczbą, którą gracz zmienia sam. Inna możliwość: licznik
+  premii na broni, który system prowadzi sam. Zmiana: `content/bron/krwiopijca.md` i kod broni.
 - **Drogi Mazari w oknie typu** można tylko czytać. Zdolność drogi poprawia się na karcie postaci, a zmiana wraca
   do typu. Inna możliwość: edycja poziomów dróg w oknie typu. Zmiana: `templates/item/przedmiot.hbs`.
 
