@@ -58,8 +58,10 @@ Efekt i stan z `rosnie: true` mnoży się w chwili nałożenia (`ileRazy` i `pom
 okrzyk przez Zaliczenia, zaklęcie przez Wzmocnienia, atak przez przebicia celu co `coIle`, a wiadomość bez rzutu przez
 liczbę z pola „Ile razy”. Wiadomość trzyma dane przed mnożeniem, bo Kość Heroizmu może jeszcze zmienić wynik. W plikach `content/` pole `czasowy` ma tę samą nazwę
 (opis w [CONTRIBUTING.md](../CONTRIBUTING.md)), a sprawdza je `sprawdzCzasowy` w `tools/pola.mjs`. W pliku archetypu i typu
-`czasowy` to lista z `odPoziomu` przy każdej pozycji (`sprawdzCzasowePoziomow`); `efektyDoPoziomow` przenosi każdą
-do pola `czasowy` poziomu, a stamtąd trafia do zdolności na karcie.
+`czasowy` to lista z `odPoziomu` przy każdej pozycji (`sprawdzCzasowePoziomow`), a `skrypty` lista skryptów
+zdolności (`sprawdzSkryptyPoziomow`). `efektyDoPoziomow` przenosi każdą pozycję do pola `czasowy` albo `skrypt` poziomu,
+a pozycję z `droga` (Mazari) do poziomu tej drogi; stamtąd trafia do zdolności na karcie. Skrypt zdolności czyta atak
+z ramki (`walka/zdolnosci.mjs`), lista akcji (preparaty) i `system.skrypty` postaci, tak jak skrypt atutu.
 
 ## System i moduł z treścią
 

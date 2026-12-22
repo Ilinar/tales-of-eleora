@@ -149,6 +149,18 @@ function poczatekDoPliku(p) {
   };
 }
 
+/**
+ * Wpisy listy z poziomów archetypu albo typu i z poziomów jego dróg (Mazari): `zPoziomu(p)` daje obiekt albo listę
+ * obiektów (bez nich: nic), a każdy dostaje `odPoziomu` i przy drodze `droga`.
+ */
+function wpisyPoziomow(s, zPoziomu) {
+  const wpisy = (p, gdzie) => [zPoziomu(p)].flat().filter(Boolean).map(x => ({ ...x, ...gdzie }));
+  return [
+    ...lista(s.poziomy).flatMap((p, i) => wpisy(p, { odPoziomu: i + 1 })),
+    ...lista(s.drogi).flatMap(d => lista(d.poziomy).flatMap(p => wpisy(p, { odPoziomu: p.poziom, droga: d.nazwa })))
+  ];
+}
+
 /** Nagłówek z pól opisanych w POLA: od nazw pól w `system` do nazw w pliku. */
 function naglowekZPol(typ, s) {
   const w = {};
@@ -156,18 +168,18 @@ function naglowekZPol(typ, s) {
     let v = s[def.pole ?? k];
     if (def.typ === "efekty") {
       v = def.poziomy
-        ? lista(s.poziomy).flatMap((p, i) => lista(p.efekty).map(e => ({ ...efektDoPliku(e), odPoziomu: i + 1 })))
+        ? wpisyPoziomow(s, p => lista(p.efekty).map(e => efektDoPliku(e)))
         : lista(v).map(e => efektDoPliku(e, { cecha: !!def.cecha }));
     } else if (def.typ === "czasowy") v = czasowyDoPliku(v, def.koniec);
-    // Archetyp i typ: efekt nakładany na cel z każdego poziomu, który go ma, z numerem poziomu („coIle” liczy tylko atak bronią albo atutem).
+    // Archetyp i typ: efekt nakładany na cel i skrypt z każdego poziomu (także drogi), który go ma, z numerem poziomu
+    // („coIle” liczy tylko atak bronią albo atutem). Numer i droga idą na początek wpisu, żeby plik dało się czytać.
     else if (def.typ === "czasowePoziomow") {
-      v = lista(s.poziomy).flatMap((p, i) => {
+      v = wpisyPoziomow(s, p => {
         const c = czasowyDoPliku(p.czasowy);
-        if (!c) return [];
-        delete c.coIle;
-        return [{ odPoziomu: i + 1, ...c }];
-      });
-    }
+        if (c) delete c.coIle;
+        return c;
+      }).map(({ odPoziomu, droga, ...c }) => ({ odPoziomu, ...(droga && { droga }), ...c }));
+    } else if (def.typ === "skryptyPoziomow") v = wpisyPoziomow(s, p => p.skrypt ? { skrypt: p.skrypt } : null);
     else if (def.typ === "poczatek") v = poczatekDoPliku(v);
     else if (def.typ === "umiejetnosci") {
       v = umiejetnosciDoPliku(v);
@@ -189,18 +201,20 @@ function poziomDoPliku(p, numer, znaki, usuniete) {
   return `${znaki} Poziom ${numer} – ${jednaLinia(p.nazwa)}\n\n${opis}`.trim();
 }
 
+const BEZ_CO_ILE = "„coIle” w efekcie nakładanym na cel działa tylko w broni i atucie, więc plik go pomija";
+
 /** Treść archetypu albo typu: opis, poziomy i drogi pod nagłówkami, jak w content/archetypy/. */
 function trescPoziomow(s, ostrzezenia, usuniete) {
   const czesci = [opisDoPliku(s.opis, usuniete)];
   for (const [i, p] of lista(s.poziomy).entries()) {
     czesci.push(poziomDoPliku(p, i + 1, "##", usuniete));
-    if (maCzasowy(p.czasowy) && (p.czasowy.coIle ?? 1) !== 1) ostrzezenia.push(`poziom ${i + 1}: „coIle” w efekcie nakładanym na cel działa tylko w broni i atucie, więc plik go pomija`);
+    if (maCzasowy(p.czasowy) && (p.czasowy.coIle ?? 1) !== 1) ostrzezenia.push(`poziom ${i + 1}: ${BEZ_CO_ILE}`);
   }
   for (const d of lista(s.drogi)) {
     czesci.push(`## Droga – ${jednaLinia(d.nazwa)}`, opisDoPliku(d.opis, usuniete));
     for (const p of lista(d.poziomy)) {
       czesci.push(poziomDoPliku(p, p.poziom, "###", usuniete));
-      if (p.efekty?.length || maCzasowy(p.czasowy)) ostrzezenia.push(`droga „${d.nazwa}”, poziom ${p.poziom}: efekty dróg nie mają miejsca w pliku, opisz je w treści`);
+      if (maCzasowy(p.czasowy) && (p.czasowy.coIle ?? 1) !== 1) ostrzezenia.push(`droga „${d.nazwa}”, poziom ${p.poziom}: ${BEZ_CO_ILE}`);
     }
   }
   return czesci.filter(Boolean).join("\n\n");

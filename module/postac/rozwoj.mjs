@@ -143,7 +143,7 @@ export async function uzgodnijZdolnosci(aktor) {
 async function uzgodnij(aktor) {
   const oczekiwane = oczekiwaneZdolnosci(archetypyPostaci(aktor), numer => F("EL.Archetyp.poziomN", { numer }));
   const { dodaj, zmien, usun } = roznicaZdolnosci(oczekiwane, aktor.items.filter(i => i.type === "zdolnosc"));
-  const dane = z => ({ name: z.nazwa, system: { opis: z.opis, efekty: foundry.utils.deepClone(z.efekty), czasowy: foundry.utils.deepClone(z.czasowy) } });
+  const dane = z => ({ name: z.nazwa, system: { opis: z.opis, efekty: foundry.utils.deepClone(z.efekty), czasowy: foundry.utils.deepClone(z.czasowy), skrypt: z.skrypt ?? "" } });
   if (usun.length) await aktor.deleteEmbeddedDocuments("Item", usun, synchronizacja());
   if (zmien.length) await aktor.updateEmbeddedDocuments("Item", zmien.map(({ id, zdolnosc }) => ({ _id: id, ...dane(zdolnosc) })), synchronizacja());
   if (dodaj.length) {
@@ -160,7 +160,7 @@ function zapiszWArchetypie(aktor, item, zmiany) {
     if (!rodzic) return;
     const z = {};
     if ("name" in zmiany) z.nazwa = item.name;
-    for (const pole of ["opis", "efekty", "czasowy"]) if (pole in (zmiany.system ?? {})) z[pole] = foundry.utils.deepClone(item._source.system[pole]);
+    for (const pole of ["opis", "efekty", "czasowy", "skrypt"]) if (pole in (zmiany.system ?? {})) z[pole] = foundry.utils.deepClone(item._source.system[pole]);
     const zapis = Object.keys(z).length ? zapiszWPoziomie(rodzic.toObject().system, item.system.poziom, z) : null;
     if (zapis) await rodzic.update({ system: zapis }, synchronizacja());
   });

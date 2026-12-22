@@ -161,8 +161,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     const efekty = efektyAtutow(zEfektami);
     this.atutyTowarzysza = efekty.filter(dlaTowarzysza);
     this.atuty = wlaczWarunki(efekty.filter(e => !dlaTowarzysza(e)), { szal: !!this.parent?.stany?.szal });
-    // Skrypty atutów (rules/skrypty.mjs): Specjalizacja w Broni: Krótka, Wybicie…
-    this.skrypty = skryptyAtutow(przedmioty.filter(i => i.type === "cecha"));
+    // Skrypty atutów i zdolności z poziomów (rules/skrypty.mjs), które działają stale: Specjalizacja w Broni: Krótka, Wybicie…
+    this.skrypty = skryptyAtutow(przedmioty.filter(i => i.type === "cecha" || i.type === "zdolnosc"));
     this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty) });
   }
 

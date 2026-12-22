@@ -22,6 +22,18 @@ czasowy:
     stany:
       - stan: zmeczenie
         rosnie: true
+# Efekty zdolności (odPoziomu: poziom zdolności).
+efekty:
+  # Poziom 5 – Walnięcie Kolbą: darmowy atak w ramach Przeładowania (obrażenia z Przebić daje skrypt niżej).
+  - darmowe: atak
+    nazwa: Walnięcie Kolbą
+    opis: W ramach Przeładowania, na sąsiadującego przeciwnika.
+    odPoziomu: 5
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 5 – Walnięcie Kolbą: obrażenia z samych Przebić.
+  - skrypt: dwaSztychy
+    odPoziomu: 5
 ---
 ## Poziom 1 – Pewne Ładowanie
 
@@ -46,6 +58,8 @@ Przed Atakiem możesz zdecydować, by przebicia w twoim ataku, zamiast zwiększy
 ## Poziom 5 – Walnięcie Kolbą
 
 W ramach Przeładowania możesz wykonać Atak na sąsiadującego z tobą przeciwnika Przeładowywaną bronią, atak ten zadaje obrażenia Ogłuszające równe liczbie wyrzuconych Przebić. Jeśli twoja broń dystansowa pozwala na atak wręcz, zadaj jej podstawowe obrażenia.
+
+*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Walnięcie Kolbą”: otwiera okno ataku, które nie zużywa Akcji. Okno ma pozycję „Walnięcie Kolbą”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Gdy twoja broń pozwala na atak wręcz, odznacz tę pozycję. Typ obrażeń (Ogłuszające) i sąsiedztwo przeciwnika rozliczasz sam.*
 
 ## Poziom 6 – Widzę was
 

@@ -279,6 +279,31 @@ czasowy:
         wartosc: 1
 ```
 
+- Zdolność, której nie da się opisać efektami, może mieć skrypt (tabela skryptów w części „Atuty”). Zapisuje się go
+  w nagłówku jako listę `skrypty`: każda pozycja ma `skrypt` i `odPoziomu` (wymagane, 1–10). Jeden poziom ma najwyżej
+  jeden skrypt. Skrypty, które w tabeli działają przy ataku z ramki albo darmowego działania atutu, działają tak samo
+  przy zdolności. Wzór: `content/archetypy/wojownik/obronca.md` (Zatrzymanie: obrażenia z Przebić i Unieruchomienie).
+
+```yaml
+skrypty:
+  - skrypt: dwaSztychy      # Obrońca, poziom 2: Zatrzymanie
+    odPoziomu: 2
+```
+
+- Efekt, efekt nakładany na cel i skrypt zdolności z drogi (Mazari) mają dodatkowe pole `droga`: nazwę drogi z nagłówka
+  `## Droga – Nazwa`. Wtedy `odPoziomu` to numer poziomu tej drogi (`### Poziom 5 – …`), który musi być w treści.
+  Wzór: `content/archetypy/alchemik/mazari.md`.
+
+```yaml
+efekty:
+  - bron: obrazenia         # Mazari, Droga Wąż, poziom 5: Bolesny Punkt
+    wartosc: 1
+    naPoziom: intelekt
+    zawsze: false
+    droga: Wąż
+    odPoziomu: 5
+```
+
 ## Plemiona i stany
 
 Plemię (`plemie`): `jezyki` (tekst), `umiejetnosci` (umiejętności startowe z poziomem) i `premie` (premie do testów,
@@ -346,6 +371,7 @@ Pola: `rodzaj` (plemienna, pozytywna, negatywna, uzytkowa, bojowa, magiczna), `k
 
 **Skrypt** (`skrypt`): gotowe działanie zapisane w kodzie systemu, dla atutu, którego nie da się opisać efektami. Skrypt
 nie ma ustawień: w oknie atutu wybiera się go z listy, a w pliku wpisuje jego nazwę. Nowy skrypt dopisuje programista.
+Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i typy”); „ten atut” w tabeli to wtedy ta zdolność.
 
 | Skrypt | Co robi | Wzór |
 |---|---|---|
@@ -439,6 +465,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   W oknie rzutu pojawia się pozycja z różnicą kości i opisem „rzut: Zręczność + Akrobatyka”. System zaznacza ją sam,
   gdy daje więcej kości; przy `zawsze: false` gracz zaznacza ją sam, gdy warunek z opisu jest spełniony.
 - `odPoziomu` (tylko w archetypie i typie): do zdolności z którego poziomu należy efekt.
+- `droga` (tylko w typie z drogami, Mazari): efekt należy do zdolności z poziomu `odPoziomu` tej drogi.
 - `zaKazde` (przy `pula` i przy `bron` z celem `obrazenia`, `penetracja` albo `nadwyzka`): premia zależna od liczby,
   np. „+1 kość za każdą Maść”. Wpisz, co się liczy (`zaKazde: Maść na tobie`). Okno rzutu pokaże pozycję z polem,
   w którym gracz wpisze, ile tego ma, a system policzy premię. `coIle: 2` daje premię za każde pełne 2 sztuki

@@ -136,6 +136,40 @@ test("efekt nakładany na cel na poziomie archetypu i typu: z pliku do zdolnośc
   assert.throws(() => plik([{ odPoziomu: 3, stany: [{ stan: "zmeczenie" }] }]), /efekt na poziomie 3, ale w treści nie ma zdolności/);
 });
 
+test("efekty, efekt nakładany na cel i skrypt na poziomie drogi i typu: z pliku do zdolności i z powrotem", () => {
+  const opis = "## Poziom 1 – Droga Mazari\n\nA.\n\n## Poziom 2 – Druga\n\nB.\n\n## Droga – Żaba\n\nOpis drogi.\n\n### Poziom 1 – Tatuaż\n\nC.\n\n### Poziom 3 – Oplucie\n\nD.";
+  const plik = (naglowek, o = opis) => dokument("archetypy/x/y.md", { naglowek: { typ: "typ", nazwa: "Y", archetyp: "X", ...naglowek }, opis: o });
+  const d = plik({
+    efekty: [{ pula: "obrona", wartosc: 1, zawsze: false, droga: "Żaba", odPoziomu: 1 }, { pula: "atak", odPoziomu: 2 }],
+    czasowy: [{ odPoziomu: 3, droga: "Żaba", nazwa: "Oplucie", stany: [{ stan: "oslepienie" }] }],
+    skrypty: [{ skrypt: "dwaSztychy", odPoziomu: 3, droga: "Żaba" }, { skrypt: "zamaszystyAtakBestii", odPoziomu: 2 }]
+  });
+  const [tatuaz, oplucie] = d.system.drogi[0].poziomy;
+  assert.deepEqual(tatuaz.efekty, [efekt({ cel: "obrona", wartosc: 1, zawsze: false })]);
+  assert.equal(oplucie.skrypt, "dwaSztychy");
+  assert.equal(oplucie.czasowy.nazwa, "Oplucie");
+  assert.equal(d.system.poziomy[1].skrypt, "zamaszystyAtakBestii");
+  assert.deepEqual(d.system.poziomy[1].efekty, [efekt()]);
+  assert.equal(d.system.poziomy[0].efekty.length, 0);
+  for (const k of ["efekty", "czasowy", "skrypty"]) assert.equal(k in d.system, false);
+  // Plik → wpis → plik: te same wpisy w tych samych poziomach, bez ostrzeżeń.
+  const p = przedmiotNaPlik(daneEksportu([d]).wpisy[0]);
+  assert.deepEqual(p.ostrzezenia, []);
+  assert.match(p.tresc, /czasowy:\n {2}- odPoziomu: 3\n {4}droga: Żaba\n/);
+  assert.match(p.tresc, /skrypty:\n {2}- skrypt: zamaszystyAtakBestii\n {4}odPoziomu: 2\n/);
+  assert.deepEqual(doPorownania(dokument("archetypy/x/y.md", rozbierz(p.tresc))), doPorownania(d));
+
+  assert.throws(() => plik({ efekty: [{ pula: "atak", droga: "Rak", odPoziomu: 1 }] }), /nie ma drogi „Rak”/);
+  assert.throws(() => plik({ skrypty: [{ skrypt: "dwaSztychy", droga: "Żaba", odPoziomu: 5 }] }), /droga „Żaba” nie ma w treści poziomu 5/);
+  assert.throws(() => plik({ skrypty: [{ skrypt: "dwaSztychy", odPoziomu: 2 }, { skrypt: "salamandra", odPoziomu: 2 }] }), /pozycja 2: poziom 2 ma już skrypt/);
+  assert.throws(() => plik({ skrypty: [{ skrypt: "nieznany", odPoziomu: 2 }] }), /skrypty, pozycja 1: skrypt/);
+  assert.throws(() => plik({ skrypty: [{ odPoziomu: 2 }] }), /podaj „skrypt”/);
+  assert.throws(() => plik({ skrypty: [{ skrypt: "dwaSztychy", odPoziomu: 2, poziom: 1 }] }), /nieznane pole „poziom”/);
+  assert.throws(() => plik({ skrypty: [{ skrypt: "dwaSztychy", odPoziomu: 4 }] }), /efekt na poziomie 4, ale w treści nie ma zdolności/);
+  assert.throws(() => dokument("archetypy/x/_archetyp.md", { naglowek: { typ: "archetyp", nazwa: "X",
+    skrypty: [{ skrypt: "dwaSztychy", odPoziomu: 1, droga: "Żaba" }] }, opis: "## Poziom 1 – A\n\nA." }), /działa tylko w typie z drogami/);
+});
+
 test("taki wpis już jest: bez zmian, pominięty, a z --nadpisz w tym samym pliku", t => {
   const dir = katalog(t);
   fs.mkdirSync(path.join(dir, "okrzyki"));

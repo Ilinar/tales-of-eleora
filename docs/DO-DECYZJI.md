@@ -62,6 +62,11 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Obronny): drugi efekt tej samej zdolności zastępuje pierwszy, więc gracz wpisuje łączną liczbę w polu „Ile razy”.
   Inna możliwość: efekty tej samej zdolności dodają się same. Zmiana: `nalozNaAktora`
   w `module/walka/efekty-czasowe.mjs`.
+- **Zatrzymanie i Rozproszenie** (Obrońca, Zwiadowca) kończą się na początku następnej tury używającego, jak okrzyk
+  Rozproszenie. Inna możliwość: efekt bez końca, zdejmuje go MG. Zmiana: pole `czasowy` w
+  `content/archetypy/wojownik/obronca.md` i `content/archetypy/strzelec/zwiadowca.md`.
+- **Drogi Mazari w oknie typu** można tylko czytać. Zdolność drogi poprawia się na karcie postaci, a zmiana wraca
+  do typu. Inna możliwość: edycja poziomów dróg w oknie typu. Zmiana: `templates/item/przedmiot.hbs`.
 
 ## Czas wolny i podróż
 

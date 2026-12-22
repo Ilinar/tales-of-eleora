@@ -88,6 +88,10 @@ test("poziomy typu: „Droga Mazari” zastępuje poziom wybranej drogi o tym sa
   assert.deepEqual(poziomyTypu(typ, "").map(p => p.nazwa), ["Droga Mazari", "Szkolenie", "Droga Mazari"]);
   assert.deepEqual(poziomyTypu(typ, "Baran").map(p => p.nazwa), ["Tatuaż (Baran)", "Szkolenie", "Barania Szarża (Baran)"]);
   assert.equal(poziomyTypu({ ...typ, droga: "Baran" })[2].opis, "s");
+  // Skrypt zdolności przechodzi z poziomu drogi i typu; bez skryptu jest pusty.
+  typ.drogi[0].poziomy[1].skrypt = "dwaSztychy";
+  typ.poziomy[1].skrypt = "zamaszystyAtakBestii";
+  assert.deepEqual(poziomyTypu(typ, "Baran").map(p => p.skrypt), ["", "zamaszystyAtakBestii", "dwaSztychy"]);
 });
 
 test("parser poziomów: opis, poziomy, drogi i dodatkowe sekcje", () => {
@@ -142,6 +146,16 @@ test("zdolności wpadają na kartę od osiągniętego poziomu i znikają razem z
   assert.deepEqual(roznicaZdolnosci([], [...obecne, { id: "luzem", name: "X", system: { zrodlo: "" } }]).usun, ["z0", "z1", "z2"]);
   obecne[1].system.efekty[0].wartosc = 2;
   assert.deepEqual(roznicaZdolnosci(maja(4), obecne).zmien.map(z => z.id), ["z1"]);
+  // Sam skrypt na poziomie daje zdolność, a jego zmiana aktualizuje przedmiot.
+  typ.system.poziomy[2] = { ...typ.system.poziomy[2], nazwa: "Cięcie", skrypt: "zamaszystyAtakBestii" };
+  const zeSkryptem = maja(3).find(z => z.nazwa === "Cięcie");
+  assert.equal(zeSkryptem.skrypt, "zamaszystyAtakBestii");
+  const przedmiot = { ...jakoPrzedmiot(zeSkryptem, 9), system: { ...jakoPrzedmiot(zeSkryptem, 9).system, czasowy: zeSkryptem.czasowy, skrypt: "" } };
+  assert.deepEqual(roznicaZdolnosci([zeSkryptem], [przedmiot]).zmien.map(z => z.id), ["z9"]);
+  przedmiot.system.skrypt = "zamaszystyAtakBestii";
+  assert.deepEqual(roznicaZdolnosci([zeSkryptem], [przedmiot]).zmien, []);
+  delete typ.system.poziomy[2].nazwa;
+  assert.ok(maja(3).some(z => z.skrypt === "zamaszystyAtakBestii" && z.nazwa === "Poziom 3"));
 });
 
 test("zmiana zdolności zapisuje się w poziomie archetypu albo w wybranej drodze", () => {

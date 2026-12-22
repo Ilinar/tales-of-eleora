@@ -2,6 +2,20 @@
 typ: typ
 nazwa: Obrońca
 archetyp: Wojownik
+# Efekty nakładane przyciskiem „Nałóż” z karty ataku na trafionych (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 2 – Zatrzymanie: Unieruchomienie do początku twojej następnej tury.
+  - odPoziomu: 2
+    nazwa: Zatrzymanie
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    stany:
+      - stan: unieruchomienie
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 2 – Zatrzymanie: bez obrażeń broni, obrażenia z samych Przebić.
+  - skrypt: dwaSztychy
+    odPoziomu: 2
 ---
 ## Poziom 1 – Obrona
 
@@ -12,6 +26,8 @@ archetyp: Wojownik
 
 > **Zatrzymanie **(reakcja Ataku Okazyjnego)
 > Ten Atak Okazyjny nie zadaje obrażeń, za to trafiony nim przeciwnik zostaje Unieruchomiony do początku twojej następnej tury (lub do momentu Wyrwania Się z Unieruchomienia). Przebicia w tym ataku traktowane są jako obrażenia.
+
+*W Foundry: „Zatrzymanie” na liście reakcji otwiera okno ataku i zużywa Reakcję. Okno ma pozycję „Zatrzymanie”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Karta ataku ma przy każdym trafionym przycisk „Nałóż”, który nakłada Unieruchomienie do początku twojej następnej tury. Wyrwanie się zdejmuje stan jak zwykle.*
 
 ## Poziom 3 – Zawiązanie Walką
 

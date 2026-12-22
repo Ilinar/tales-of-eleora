@@ -93,7 +93,9 @@ const GRUPA_TYPU = {
 /** Zdolności wpisane na sztywno w kodzie (Magiczne Gesty, reakcje broni Precyzja i Potężny Atak: obsługa w aktorze). */
 // „Potężny Zamach” (Sprawność Bojowa) to odmiana Potężnego Ataku: ta sama premia do obrażeń.
 export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty": "magiczneGesty", "Precyzja": "precyzja", "Potężny Atak": "poteznyAtak",
-  "Szybkie Przeładowanie": "przeladowanie", "Zamach": "zamach", "Potężny Zamach": "poteznyAtak" };
+  "Szybkie Przeładowanie": "przeladowanie", "Zamach": "zamach", "Potężny Zamach": "poteznyAtak",
+  // Oplucie (Mazari, Droga Żaba): ramka „(reakcja)” bez słowa „Atak”, a to Atak Wręcz trucizną.
+  "Oplucie": "atak" };
 
 /**
  * Pozycja listy akcji z efektu „darmowe” (config.DARMOWE_DZIALANIA): nazwa (z efektu albo atutu), koszt „darmowa”

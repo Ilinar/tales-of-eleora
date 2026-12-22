@@ -36,9 +36,10 @@ export const POLA = {
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" } },
   cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, kosztAkcji: { typ: "koszt" }, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" } },
-  // „czasowy” w archetypie i typie: lista efektów nakładanych na cel, każdy z „odPoziomu” (sprawdzCzasowePoziomow).
-  archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true }, czasowy: { typ: "czasowePoziomow" } },
-  typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true }, czasowy: { typ: "czasowePoziomow" } },
+  // Archetyp i typ: „czasowy” to lista efektów nakładanych na cel, a „skrypty” lista skryptów zdolności, każdy wpis
+  // z „odPoziomu” (sprawdzCzasowePoziomow, sprawdzSkryptyPoziomow). W typie wpis z „droga” trafia do poziomu tej drogi.
+  archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true }, czasowy: { typ: "czasowePoziomow" }, skrypty: { typ: "skryptyPoziomow" } },
+  typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true }, czasowy: { typ: "czasowePoziomow" }, skrypty: { typ: "skryptyPoziomow" } },
   plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" }, efekty: { typ: "efekty", plemie: true },
     ekwipunek: { typ: "nazwy" }, wyborEkwipunku: { typ: "wyborEkwipunku" }, recepturyPoziom: liczba },
   stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" },
@@ -112,6 +113,7 @@ function sprawdzPole(klucz, def, wartosc) {
     case "efekty": return sprawdzEfekty(wartosc, def);
     case "czasowy": return sprawdzCzasowy(wartosc, def);
     case "czasowePoziomow": return sprawdzCzasowePoziomow(wartosc);
+    case "skryptyPoziomow": return sprawdzSkryptyPoziomow(wartosc);
     case "poczatek": return sprawdzPoczatek(wartosc);
     case "umiejetnosci": {
       // „umiejetnosci:” i pod spodem wcięte „  plywanie: 1” → [{ umiejetnosc, poziom }]
@@ -177,7 +179,8 @@ function sprawdzPole(klucz, def, wartosc) {
  * (którą testujesz zamiast niej), opcjonalnie rodzajBroni i nazwaBroni (fragment nazwy broni) i zawsze.
  * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula), typ (typ obrażeń, obrazenia i stan),
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
- * atak (rodzaj ataku: bron, stan i pula; przy reakcji tylko „okazyjny”), odPoziomu (1–10, tylko archetyp i typ), rosnie (true/false, tylko w „czasowy”:
+ * atak (rodzaj ataku: bron, stan i pula; przy reakcji tylko „okazyjny”), odPoziomu (1–10, tylko archetyp i typ), droga (nazwa
+ * drogi Mazari: efekt poziomu tej drogi, tylko typ), rosnie (true/false, tylko w „czasowy”:
  * mnoży się przez wynik użycia), nazwa (tylko darmowe), zaKazde i coIle (premia zależna od liczby: pula i bron
  * bez Krwawienia i Oszołomienia).
  * @param {object[]} lista
@@ -189,7 +192,7 @@ function sprawdzPole(klucz, def, wartosc) {
  */
 const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
   "prog", "rodzajBroni", "coIlePrzebic", "mnoznik", "odPoziomu", "rosnie",
-  "umiejetnosc", "nazwaBroni", "gdy", "zasob", "koszt", "towarzysz"];
+  "umiejetnosc", "nazwaBroni", "gdy", "zasob", "koszt", "towarzysz", "droga"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -393,6 +396,10 @@ function sprawdzEfekty(lista, def = {}) {
       if (!Number.isInteger(od) || od < 1 || od > 10) throw new Error(`${gdzie}: „odPoziomu” musi być liczbą całkowitą od 1 do 10 (jest: ${JSON.stringify(od)})`);
       wynik.odPoziomu = od;
     }
+    if (e.droga !== undefined) {
+      if (!def.poziomy) throw new Error(`${gdzie}: „droga” działa tylko w typie z drogami (Mazari)`);
+      wynik.droga = sprawdzDroge(gdzie, e.droga);
+    }
     return wynik;
   });
 }
@@ -475,29 +482,90 @@ function sprawdzCzasowePoziomow(wartosc) {
   return wartosc.map((c, i) => {
     const gdzie = `czasowy, pozycja ${i + 1}`;
     if (!c || typeof c !== "object" || Array.isArray(c)) throw new Error(`${gdzie}: zapis musi wyglądać np. tak: „- odPoziomu: 2” i pod spodem „  tury: 1”`);
-    const { odPoziomu, ...reszta } = c;
-    if (!Number.isInteger(odPoziomu) || odPoziomu < 1 || odPoziomu > 10) throw new Error(`${gdzie}: „odPoziomu” musi być liczbą całkowitą od 1 do 10 (jest: ${JSON.stringify(odPoziomu)})`);
-    if (zajete.has(odPoziomu)) throw new Error(`${gdzie}: poziom ${odPoziomu} ma już efekt nakładany na cel, a jeden poziom ma najwyżej jeden. Połącz efekty i stany w jednej pozycji`);
-    zajete.add(odPoziomu);
-    try { return { odPoziomu, ...sprawdzCzasowy(reszta) }; } catch (e) { throw new Error(`${gdzie}: ${e.message}`); }
+    const { odPoziomu, droga, ...reszta } = c;
+    sprawdzPoziomWpisu(gdzie, odPoziomu);
+    const d = droga === undefined ? undefined : sprawdzDroge(gdzie, droga);
+    const klucz = `${d ?? ""}:${odPoziomu}`;
+    if (zajete.has(klucz)) throw new Error(`${gdzie}: poziom ${odPoziomu}${d ? ` drogi „${d}”` : ""} ma już efekt nakładany na cel, a jeden poziom ma najwyżej jeden. Połącz efekty i stany w jednej pozycji`);
+    zajete.add(klucz);
+    try { return { odPoziomu, ...(d && { droga: d }), ...sprawdzCzasowy(reszta) }; } catch (e) { throw new Error(`${gdzie}: ${e.message}`); }
+  });
+}
+
+/** „odPoziomu” wpisu listy w archetypie i typie: wymagany, 1–10. */
+function sprawdzPoziomWpisu(gdzie, odPoziomu) {
+  if (!Number.isInteger(odPoziomu) || odPoziomu < 1 || odPoziomu > 10) throw new Error(`${gdzie}: „odPoziomu” musi być liczbą całkowitą od 1 do 10 (jest: ${JSON.stringify(odPoziomu)})`);
+}
+
+/** Nazwa drogi (Mazari) przy wpisie typu: niepusty tekst; czy typ ma taką drogę, sprawdza efektyDoPoziomow. */
+function sprawdzDroge(gdzie, droga) {
+  if (typeof droga !== "string" || !droga.trim()) throw new Error(`${gdzie}: „droga” to nazwa drogi z nagłówka „## Droga – Nazwa”, np. „droga: Baran”`);
+  return droga.trim();
+}
+
+/**
+ * Skrypty zdolności w archetypie i typie (pole „skrypty”): lista, każda pozycja to „skrypt” (klucz z SKRYPTY_ATUTOW),
+ * „odPoziomu” (wymagane, 1–10) i w typie z drogami opcjonalnie „droga”. Jeden poziom ma najwyżej jeden skrypt.
+ * @returns {{skrypt: string, odPoziomu: number, droga?: string}[]}
+ */
+function sprawdzSkryptyPoziomow(wartosc) {
+  if (!Array.isArray(wartosc)) throw new Error("pole „skrypty” musi być listą: każda pozycja zaczyna się od „- skrypt: …”");
+  const zajete = new Set();
+  return wartosc.map((w, i) => {
+    const gdzie = `skrypty, pozycja ${i + 1}`;
+    if (!w || typeof w !== "object" || Array.isArray(w)) throw new Error(`${gdzie}: zapis musi wyglądać np. tak: „- skrypt: dwaSztychy” i pod spodem „  odPoziomu: 2”`);
+    const obce = Object.keys(w).find(k => !["skrypt", "odPoziomu", "droga"].includes(k));
+    if (obce) throw new Error(`${gdzie}: nieznane pole „${obce}”. Dozwolone: skrypt, odPoziomu, droga`);
+    const skrypt = sprawdzPole(`${gdzie}: skrypt`, wybor(SKRYPTY_ATUTOW), w.skrypt);
+    if (!skrypt) throw new Error(`${gdzie}: podaj „skrypt”. Dozwolone: ${Object.keys(SKRYPTY_ATUTOW).join(", ")}`);
+    sprawdzPoziomWpisu(gdzie, w.odPoziomu);
+    const d = w.droga === undefined ? undefined : sprawdzDroge(gdzie, w.droga);
+    const klucz = `${d ?? ""}:${w.odPoziomu}`;
+    if (zajete.has(klucz)) throw new Error(`${gdzie}: poziom ${w.odPoziomu}${d ? ` drogi „${d}”` : ""} ma już skrypt, a jeden poziom ma najwyżej jeden`);
+    zajete.add(klucz);
+    return { skrypt, odPoziomu: w.odPoziomu, ...(d && { droga: d }) };
   });
 }
 
 /**
- * Efekty archetypu i typu trafiają do zdolności na poziomie „odPoziomu” (bez niego: na poziomie 1), a efekty nakładane
- * na cel (pole „czasowy”) do pola „czasowy” zdolności z poziomu „odPoziomu”.
+ * Efekty archetypu i typu trafiają do zdolności na poziomie „odPoziomu” (bez niego: na poziomie 1), efekty nakładane
+ * na cel (pole „czasowy”) do pola „czasowy”, a skrypty (pole „skrypty”) do pola „skrypt” zdolności z poziomu
+ * „odPoziomu”. Wpis z „droga” trafia do poziomu tej drogi zamiast do poziomu typu.
  */
 function efektyDoPoziomow(system) {
-  for (const { odPoziomu = 1, ...efekt } of system.efekty ?? []) system.poziomy[odPoziomu - 1].efekty.push(efekt);
+  // Wpis z „droga” trafia do poziomu „odPoziomu” tej drogi (Mazari), który musi być w treści („### Poziom N – Nazwa”).
+  const poziomDrogi = (droga, numer, co) => {
+    if (!system.drogi) throw new Error(`${co}: „droga” działa tylko w typie z drogami (Mazari)`);
+    const d = system.drogi.find(x => x.nazwa === droga);
+    if (!d) throw new Error(`${co}: nie ma drogi „${droga}”. Drogi w treści: ${system.drogi.map(x => x.nazwa).join(", ") || "brak"}`);
+    const p = d.poziomy.find(x => x.poziom === numer);
+    if (!p) throw new Error(`${co}: droga „${droga}” nie ma w treści poziomu ${numer} („### Poziom ${numer} – Nazwa”)`);
+    return p;
+  };
+  for (const { odPoziomu = 1, droga, ...efekt } of system.efekty ?? []) {
+    if (droga) (poziomDrogi(droga, odPoziomu, "efekt").efekty ??= []).push(efekt);
+    else system.poziomy[odPoziomu - 1].efekty.push(efekt);
+  }
   delete system.efekty;
-  const czasowe = new Set();
-  for (const { odPoziomu, ...c } of system.czasowy || []) {
-    system.poziomy[odPoziomu - 1].czasowy = c;
-    czasowe.add(odPoziomu - 1);
+  const zajete = new Set();
+  for (const { odPoziomu, droga, ...c } of system.czasowy || []) {
+    if (droga) poziomDrogi(droga, odPoziomu, "czasowy").czasowy = c;
+    else {
+      system.poziomy[odPoziomu - 1].czasowy = c;
+      zajete.add(odPoziomu - 1);
+    }
   }
   delete system.czasowy;
+  for (const { odPoziomu, droga, skrypt } of system.skrypty || []) {
+    if (droga) poziomDrogi(droga, odPoziomu, "skrypty").skrypt = skrypt;
+    else {
+      system.poziomy[odPoziomu - 1].skrypt = skrypt;
+      zajete.add(odPoziomu - 1);
+    }
+  }
+  delete system.skrypty;
   for (const [i, p] of system.poziomy.entries()) {
-    if ((p.efekty.length || czasowe.has(i)) && !p.nazwa) throw new Error(`efekt na poziomie ${i + 1}, ale w treści nie ma zdolności z tego poziomu („## Poziom ${i + 1} – Nazwa”)`);
+    if ((p.efekty.length || zajete.has(i)) && !p.nazwa) throw new Error(`efekt na poziomie ${i + 1}, ale w treści nie ma zdolności z tego poziomu („## Poziom ${i + 1} – Nazwa”)`);
   }
 }
 

@@ -16,6 +16,18 @@ czasowy:
       - statystyka: odpornosc
         wartosc: -1
         rosnie: true
+  # Poziom 6 – Rozproszenie: trafiony jest Rozproszony (znacznik znika, gdy odpowie na następny atak).
+  - odPoziomu: 6
+    nazwa: Rozproszenie
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    stany:
+      - stan: rozproszenie
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 6 – Rozproszenie: bez Podstawowych Obrażeń, obrażenia z samych Przebić.
+  - skrypt: dwaSztychy
+    odPoziomu: 6
 ---
 ## Poziom 1 – Zawsze w ruchu
 
@@ -41,6 +53,8 @@ Za każde 3 metry, które przebędziesz, możesz raz Przeładować broń. Ataki 
 
 **Rozproszenie **(akcja Ataku bądź Ataku Okazyjnego)
 Ten atak nie zadaje Podstawowych Obrażeń, za to trafiony nim przeciwnik zostaje Rozproszony. Przebicia w tym Ataku traktuj jako Obrażenia.
+
+*W Foundry: „Rozproszenie” na liście akcji i reakcji otwiera okno ataku. Okno ma pozycję „Rozproszenie”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Karta ataku ma przy każdym trafionym przycisk „Nałóż”, który nakłada Rozproszenie. Rozproszony przy następnym ataku na niego broni się jak Zaskoczony, a znacznik znika, gdy odpowie na ten atak. Jak stan z okrzyku Rozproszenie znika też najpóźniej na początku twojej następnej tury.*
 
 ## Poziom 7 – Przemieszczenie
 

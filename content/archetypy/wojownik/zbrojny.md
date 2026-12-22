@@ -2,6 +2,11 @@
 typ: typ
 nazwa: Zbrojny
 archetyp: Wojownik
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 5 – Cięcie: jeden test Ataku na trzech przeciwników.
+  - skrypt: zamaszystyAtakBestii
+    odPoziomu: 5
 ---
 ## Poziom 1 – Balans
 
@@ -25,6 +30,8 @@ Po użyciu akcji Zasłona przeciwnicy, którzy cię atakują, prowokują Atak Ok
 
 > **Cięcie** (akcja Ataku)
 > Wykonujesz cięcie w trzy pola sąsiadujące z tobą i ze sobą nawzajem – wykonaj test Ataku, a następnie porównaj wynik z wynikami testów Obrony przeciwników; jeśli twój wynik jest większy bądź równy, zadajesz pełne obrażenia trafionym przeciwnikom. Przebicia w tym teście są traktowane jako obrażenia.
+
+*W Foundry: „Cięcie” na liście akcji otwiera okno ataku, które obejmuje do 3 wskazanych celów. Wskaż przeciwników na trzech polach sąsiadujących z tobą i ze sobą; system tego nie sprawdza.*
 
 ## Poziom 6 – Bezpieczne Rozbicie
 

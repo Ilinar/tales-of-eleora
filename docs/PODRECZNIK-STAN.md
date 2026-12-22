@@ -171,22 +171,22 @@ na stronie i w pliku, więc ich nie liczę.
 
 ### 1.2 Efekty na poziomach Dróg Mazari
 
-- [ ] Alchemik/Mazari, Droga Baran, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): darmowa akcja Ruchu (`darmowe: inne`)
-- [ ] Alchemik/Mazari, Droga Czapla, poziom 10 – Majestat Czapli (`content/archetypy/alchemik/mazari.md`)
-- [ ] Alchemik/Mazari, Droga Tygrys, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`)
-- [ ] Alchemik/Mazari, Droga Wąż, poziom 5 – Bolesny Punkt (`content/archetypy/alchemik/mazari.md`)
-- [ ] Alchemik/Mazari, Droga Żółw, poziom 3 – Skorupa (`content/archetypy/alchemik/mazari.md`)
-- [ ] Alchemik/Mazari, Droga Żółw, poziom 5 – Twardy jak skała (`content/archetypy/alchemik/mazari.md`)
+- [x] Alchemik/Mazari, Droga Baran, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): darmowa akcja Ruchu (`darmowe: inne`)
+- [x] Alchemik/Mazari, Droga Czapla, poziom 10 – Majestat Czapli (`content/archetypy/alchemik/mazari.md`)
+- [x] Alchemik/Mazari, Droga Tygrys, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`)
+- [x] Alchemik/Mazari, Droga Wąż, poziom 5 – Bolesny Punkt (`content/archetypy/alchemik/mazari.md`)
+- [x] Alchemik/Mazari, Droga Żółw, poziom 3 – Skorupa (`content/archetypy/alchemik/mazari.md`)
+- [x] Alchemik/Mazari, Droga Żółw, poziom 5 – Twardy jak skała (`content/archetypy/alchemik/mazari.md`)
 
 ### 1.3 Skrypty w zdolnościach
 
-- [ ] Wojownik/Obrońca, poziom 2 – Zatrzymanie (`content/archetypy/wojownik/obronca.md`): skrypt dwaSztychy (obrażenia z Przebić) i Unieruchomienie
-- [ ] Wojownik/Zbrojny, poziom 5 – Cięcie (`content/archetypy/wojownik/zbrojny.md`): skrypt zamaszystyAtakBestii (3 cele bez kary); sąsiedztwo pól sprawdza gracz
-- [ ] Strzelec/Strzelec Wyborowy, poziom 5 – Walnięcie Kolbą (`content/archetypy/strzelec/strzelec-wyborowy.md`): skrypt dwaSztychy
-- [ ] Strzelec/Zwiadowca, poziom 6 – Rozproszenie (`content/archetypy/strzelec/zwiadowca.md`): skrypt dwaSztychy
-- [ ] Alchemik/Mazari, Droga Salamandra, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): skrypt salamandra; także efekty na poziomie Drogi (1.2)
-- [ ] Alchemik/Mazari, Droga Żaba, poziom 3 – Oplucie (`content/archetypy/alchemik/mazari.md`): skrypt dwaSztychy; także efekty na poziomie Drogi (1.2)
-- [ ] Alchemik/Mazari, Droga Żmija, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): Ugryzienie ze skryptem dwaSztychy; także efekty na poziomie Drogi (1.2)
+- [x] Wojownik/Obrońca, poziom 2 – Zatrzymanie (`content/archetypy/wojownik/obronca.md`): skrypt dwaSztychy (obrażenia z Przebić) i Unieruchomienie
+- [x] Wojownik/Zbrojny, poziom 5 – Cięcie (`content/archetypy/wojownik/zbrojny.md`): skrypt zamaszystyAtakBestii (3 cele bez kary); sąsiedztwo pól sprawdza gracz
+- [x] Strzelec/Strzelec Wyborowy, poziom 5 – Walnięcie Kolbą (`content/archetypy/strzelec/strzelec-wyborowy.md`): skrypt dwaSztychy
+- [x] Strzelec/Zwiadowca, poziom 6 – Rozproszenie (`content/archetypy/strzelec/zwiadowca.md`): skrypt dwaSztychy
+- [x] Alchemik/Mazari, Droga Salamandra, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): skrypt salamandra; także efekty na poziomie Drogi (1.2)
+- [x] Alchemik/Mazari, Droga Żaba, poziom 3 – Oplucie (`content/archetypy/alchemik/mazari.md`): skrypt dwaSztychy; także efekty na poziomie Drogi (1.2)
+- [x] Alchemik/Mazari, Droga Żmija, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): Ugryzienie ze skryptem dwaSztychy; także efekty na poziomie Drogi (1.2)
 
 ### 1.4 Zasięg broni dystansowej i ciężar pancerza
 

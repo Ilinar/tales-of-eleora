@@ -2,6 +2,68 @@
 typ: typ
 nazwa: Mazari
 archetyp: Alchemik
+# Efekty zdolności dróg Mazari: „droga” to nazwa drogi z nagłówka „## Droga – Nazwa”, „odPoziomu” to poziom zdolności w tej drodze.
+efekty:
+  # Baran, poziom 1 – Tatuaż: przycisk darmowego Ruchu po maści albo miksturze.
+  - darmowe: inne
+    nazwa: "Baran: Ruch"
+    opis: Po użyciu maści albo mikstury.
+    droga: Baran
+    odPoziomu: 1
+  # Czapla, poziom 10 – Majestat Czapli: Intelekt do puli Ataku, gdy tatuaż jest aktywny.
+  - pula: atak
+    wartosc: 1
+    naPoziom: intelekt
+    zawsze: false
+    droga: Czapla
+    odPoziomu: 10
+  # Tygrys, poziom 1 – Tatuaż: Krwawienie po ataku bez broni za co najmniej 5 obrażeń, gdy działa maść.
+  - stan: krwawienie
+    prog: 5
+    atak: bezBroni
+    zawsze: false
+    droga: Tygrys
+    odPoziomu: 1
+  # Wąż, poziom 5 – Bolesny Punkt: Intelekt do obrażeń ataku, gdy tatuaż jest aktywny.
+  - bron: obrazenia
+    wartosc: 1
+    naPoziom: intelekt
+    zawsze: false
+    droga: Wąż
+    odPoziomu: 5
+  # Żmija, poziom 1 – Tatuaż: darmowe Ugryzienie po nałożeniu Trucizny (obrażenia z Przebić daje skrypt niżej).
+  - darmowe: atak
+    nazwa: Ugryzienie
+    opis: Po nałożeniu Trucizny, Atak Wręcz zębami.
+    droga: Żmija
+    odPoziomu: 1
+  # Żółw, poziom 3 – Skorupa: drugi raz kość z tatuażu w Obronie, gdy używasz Zasłony bez Tarczy.
+  - pula: obrona
+    wartosc: 1
+    zawsze: false
+    droga: Żółw
+    odPoziomu: 3
+  # Żółw, poziom 5 – Twardy jak skała: +1 obrażeń ataku wręcz za każdy punkt Pancerza spoza zbroi.
+  - bron: obrazenia
+    wartosc: 1
+    atak: wrecz
+    zaKazde: "punkt Pancerza spoza zbroi"
+    droga: Żółw
+    odPoziomu: 5
+# Skrypty zdolności dróg Mazari (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Salamandra, poziom 1 – Tatuaż: natarcie ciała Oliwą (pozycja na liście akcji, jak atut Tatuaż Mazari: Salamandra).
+  - skrypt: salamandra
+    droga: Salamandra
+    odPoziomu: 1
+  # Żaba, poziom 3 – Oplucie: obrażenia z samych Przebić.
+  - skrypt: dwaSztychy
+    droga: Żaba
+    odPoziomu: 3
+  # Żmija, poziom 1 – Tatuaż: Ugryzienie zadaje obrażenia z samych Przebić.
+  - skrypt: dwaSztychy
+    droga: Żmija
+    odPoziomu: 1
 ---
 ## Poziom 1 – Droga Mazari
 
@@ -49,6 +111,8 @@ Poznajesz ostatnią umiejętność Drogi Mazari.
 
 Zawsze gdy używasz maści bądź mikstury, możesz natychmiast wykonać darmową akcję Ruchu.
 
+*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Baran: Ruch”: nie zużywa Akcji i pisze w czacie. Żeton przesuwasz sam.*
+
 ### Poziom 3 – Barania Szarża
 
 Gdy używasz Szarży, możesz wykonać darmową Brudną Sztuczkę Odepchnięcia.
@@ -87,6 +151,8 @@ Twoje Ataki na przeciwników, z którymi nie sąsiadujesz, są Atakami z Zaskocz
 ### Poziom 10 – Majestat Czapli
 
 Gdy twój tatuaż jest aktywny, dodaj poziom swojego Intelektu do wszystkich wykonywanych Ataków.
+
+*W Foundry: okno ataku ma pozycję „Majestat Czapli (Czapla)” z kośćmi równymi Intelektowi. Zaznacz ją, gdy tatuaż jest aktywny.*
 
 ## Droga – Motyl
 
@@ -143,6 +209,8 @@ Zawsze gdy wykonasz Akcję Ataku, możesz poruszyć się po polach sąsiadujący
 ### Poziom 1 – Tatuaż
 
 Potrafisz natrzeć swoje ciało Oliwą – na czas działania oliwy jej efekt wyzwala się zawsze, gdy ktoś cię zaatakuje bądź gdy ty kogoś zaatakujesz wręcz. Gdy twój Tatuaż jest aktywny, nie otrzymujesz obrażeń od Podpalenia.
+
+*W Foundry: tatuaż jest na liście akcji. Po jego użyciu wybierz oliwę spośród receptur postaci. Przez 3 tury (do początku twojej trzeciej tury) okno ataku wręcz ma pozycję tej oliwy, a karta ataku pokazuje jej opis na każdym celu. Gdy ktoś cię zaatakuje, po twojej obronie czat pokazuje opis oliwy działającej na atakującego. Gdy receptura ma efekt nakładany, obie wiadomości mają przycisk „Nałóż”. Póki tatuaż działa, Podpalenie nie zadaje ci obrażeń na koniec tury.*
 
 ### Poziom 3 – Żywe Paliwo
 
@@ -212,6 +280,8 @@ Potrafisz wyrzucić kilka broni miotanych naraz w ramach jednego Ataku – za ka
 
 Podczas działania maści twoje palce utwardzają się – Ataki pięściami traktuj tak, jakby były atakami bronią Sieczną – jeśli taki atak zada przeciwnikowi co najmniej 5 punktów obrażeń, wywołuje Krwawienie.
 
+*W Foundry: przy ataku bez broni zaznacz w oknie ataku „Tatuaż (Tygrys)”, gdy działa maść. Gdy atak zada co najmniej 5 obrażeń, karta ataku pokaże przycisk „Nałóż: Krwawienie”. Typ obrażeń pięści się nie zmienia.*
+
 ### Poziom 3 – Pazury
 
 Gdy walczysz wręcz, możesz użyć reakcji Potężny Atak:
@@ -246,6 +316,8 @@ Zawsze gdy podajesz postaci preparat alchemiczny, możesz wykonać Akcję Intera
 
 Gdy twój tatuaż jest aktywny, dodaj swój Intelekt do Obrażeń od wszystkich Ataków.
 
+*W Foundry: okno ataku ma pozycję „Bolesny Punkt (Wąż)”, która dodaje obrażenia równe Intelektowi. Zaznacz ją, gdy tatuaż jest aktywny.*
+
 ### Poziom 7 – Śliskie Nakładanie
 
 Gdy nakładasz na siebie Maść, wszyscy sąsiadujący z tobą sojusznicy otrzymują wynikające z niej bonusy na czas jednej tury.
@@ -264,6 +336,8 @@ Zamiast nakładać truciznę, możesz wziąć ją do ust. Możesz wykonać truci
 
 > **Oplucie** (reakcja)
 > Tej reakcji możesz użyć w odpowiedzi na Atak przeciwnika. Spluwasz trzymaną w ustach trucizną w ramach Ataku Wręcz. Jeśli trafisz, aktywujesz truciznę, a Przebicia w tym ataku potraktuj jako obrażenia.
+
+*W Foundry: „Oplucie” na liście reakcji otwiera okno ataku i zużywa Reakcję. Okno ma pozycję „Oplucie”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Atakuj pięściami albo bronią „Kły” z kompendium Broń. Truciznę na trafionym aktywujesz sam, a dawki w ustach liczysz sam.*
 
 ### Poziom 5 – Żabi Skok
 
@@ -284,6 +358,8 @@ Zawsze gdy używasz Żabiego Skoku, możesz wykonać reakcję Oplucia na sąsiad
 ### Poziom 1 – Tatuaż
 
 Zawsze gdy nakładasz Truciznę, możesz natychmiast wykonać Ugryzienie, czyli darmowy Atak Wręcz zębami. Przebicia w tym ataku potraktuj jako Obrażenia Fizyczne; jeśli uda ci się zadać choć jeden punkt obrażeń, aktywujesz nakładaną Truciznę.
+
+*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Ugryzienie”: otwiera okno ataku, które nie zużywa Akcji. Okno ma pozycję „Ugryzienie”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Atakuj pięściami albo bronią „Kły” z kompendium Broń; typ obrażeń zostaje taki, jaki ma broń. Truciznę na trafionym aktywujesz sam.*
 
 ### Poziom 3 – Atak Żmii
 
@@ -311,9 +387,13 @@ Podczas działania maści otrzymujesz premię 1 kości do puli Obrony i 1 punkt 
 
 Gdy używasz Zasłony bez Tarczy, twój bonus z Tatuażu podwaja się.
 
+*W Foundry: okno Obrony ma pozycję „Skorupa (Żółw)” z 1 kością. Zaznacz ją, gdy działa tatuaż, a ty używasz Zasłony bez Tarczy. Drugi punkt Pancerza z tatuażu doliczasz sam.*
+
 ### Poziom 5 – Twardy jak skała
 
 Twoje ataki Wręcz zadają jeden dodatkowy punkt obrażeń za każdy punkt Pancerza, jaki masz (nie wliczając punktów Pancerza ze zbroi).
+
+*W Foundry: okno ataku wręcz ma pozycję „Twardy jak skała (Żółw)”: wpisz, ile masz punktów Pancerza spoza zbroi, a system doda tyle obrażeń.*
 
 ### Poziom 7 – Żółwie Tępo
 

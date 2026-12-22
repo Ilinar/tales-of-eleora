@@ -228,7 +228,7 @@ export class AkcjaData extends foundry.abstract.TypeDataModel {
 export class ZdolnoscData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(), czasowy: czasowy(),
+      opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(), czasowy: czasowy(), skrypt: tekst(),
       zrodlo: tekst(), poziom: liczba(0, { min: 0, max: 10 })
     };
   }
@@ -254,11 +254,14 @@ export class EfektData extends foundry.abstract.TypeDataModel {
   }
 }
 
-/** Zdolność wpisana w poziom archetypu, typu albo drogi: nazwa, opis (HTML), efekty i efekt nakładany na cel. */
-const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czasowy: czasowy() });
+/**
+ * Zdolność wpisana w poziom archetypu, typu albo drogi: nazwa, opis (HTML), efekty, efekt nakładany na cel i skrypt
+ * (klucz z config.SKRYPTY_ATUTOW, „” = bez skryptu; rules/skrypty.mjs).
+ */
+const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czasowy: czasowy(), skrypt: tekst() });
 
 const poziomy = () => new f.ArrayField(new f.SchemaField(zdolnosc()), {
-  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [] } }))
+  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [] }, skrypt: "" }))
 });
 
 /**

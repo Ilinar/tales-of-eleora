@@ -156,6 +156,14 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     Zasłona.
 60. **Okrzyk Obronny** (Herold, „do końca Tury”): o czyją turę chodzi, gdy Okrzyk jest reakcją w cudzej turze?
     Przyjęte: premia trwa do końca tury Herolda, a w cudzej turze gracz usuwa ją sam.
+61. **Walnięcie Kolbą** (Strzelec Wyborowy): gdy broń dystansowa pozwala na atak wręcz, „zadajesz jej podstawowe
+    obrażenia”. Czy wtedy dochodzą też Przebicia? Czy obrażenia zostają Ogłuszające? Przyjęte: zwykle obrażenia
+    z samych Przebić; przy broni do walki wręcz gracz odznacza tę pozycję i liczą się obrażenia broni z Przebiciami;
+    typ obrażeń jak u broni.
+62. **Rozproszenie** (Zwiadowca): jak długo przeciwnik jest Rozproszony, jeśli nikt go nie zaatakuje? Przyjęte: do
+    pierwszego ataku na niego albo do początku następnej tury Zwiadowcy.
+63. **Oplucie** (Mazari, Droga Żaba): czy to Atak Okazyjny, np. dla atutów działających przy Ataku Okazyjnym?
+    Przyjęte: tak, jak każdy atak w ramach reakcji.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).

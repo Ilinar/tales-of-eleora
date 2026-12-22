@@ -131,6 +131,14 @@ test("Zamach z broni i Potężny Zamach z atutu mają wbudowane działanie", () 
   assert.equal(w["Potężny Zamach"], "poteznyAtak");
 });
 
+test("Oplucie (Mazari, Droga Żaba): ramka „(reakcja)” otwiera okno ataku", () => {
+  const items = [{ id: "z", name: "Oplucie (Żaba)", type: "zdolnosc", system: { aktywna: true, skrypt: "dwaSztychy",
+    opis: "<blockquote><p><strong>Oplucie</strong> (reakcja)<br>Spluwasz trucizną w ramach Ataku Wręcz.</p></blockquote>" } }];
+  const [z] = zdolnosciPostaci({ items });
+  assert.deepEqual([z.nazwa, z.koszt.rodzaj, z.wywolanie, z.itemId], ["Oplucie", "reakcja", "atak", "z"]);
+  assert.ok(toAtak(z));
+});
+
 test("zdjęta broń (nie w ręku) nie daje reakcji na liście", () => {
   const bron = zalozona => ({ id: "b", name: "Szabla", type: "bron", system: { opis: "", zalozona, reakcje: "Precyzja: opis" } });
   assert.equal(zdolnosciPostaci({ items: [bron(false)] }).length, 0);

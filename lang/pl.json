@@ -690,7 +690,7 @@
       "zawszeOpis": "Zaznaczone: działa zawsze. Odznaczone: pojawia się w oknie rzutu do zaznaczenia (warunkowo); stała premia (statystyka, ochrona, limit) działa tylko przy zaznaczonej sytuacji atutu na karcie.",
       "warunek": "Sytuacja (warunek)",
       "skrypt": "Skrypt",
-      "skryptOpis": "Gotowe działanie zapisane w kodzie systemu, dla atutu, którego nie da się opisać efektami. Działa tak, jak opisuje lista; nie ma ustawień.",
+      "skryptOpis": "Gotowe działanie zapisane w kodzie systemu, dla atutu albo zdolności, których nie da się opisać efektami. Działa tak, jak opisuje lista; nie ma ustawień.",
       "gdy": {
         "brak": "Bez warunku (zaznaczasz sam)",
         "opis": "Kiedy system sam zaznacza tę pozycję w oknie rzutu albo włącza premię. Bez spełnionego warunku zostaje do zaznaczenia.",
