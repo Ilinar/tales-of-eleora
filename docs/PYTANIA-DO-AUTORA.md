@@ -50,6 +50,9 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
   była Zaskoczona”, w każdej walce. System stosuje to domyślnie tylko w walce z Turą Zaskoczenia.
 - **Tabela ran, nogi 3–5**: Podcięta Stopa, Okulawienie i Utrata Nogi z cechy Kalectwo (tak jak w rękach, tułowiu
   i głowie). System pisze tylko, że skutek jest opisany w podręczniku.
+- **Hart**: „Twój poziom Hartu jest równy sumie twojej Woli i Intelektu” (Statystyki), a Splendor dochodzi tylko
+  „W testach Hartu przeciw Wpływowi” (Spotkania). System dolicza Splendor do Hartu zawsze (wzór z karty Roll20),
+  także np. przy Wyzwoleniu z Przerażenia.
 - **Pieśniarz**: system nie dolicza Bardowi premii do Koncentracji. Magia jest wstrzymana, więc to czeka na nią.
 - **Receptury**: Maść z Zakrzypu leczy 3 dodatkowe punkty Zdrowia, a „Podczas tego odpoczynku nie leczysz Zatruć”
   (u nas 2, bez tego zdania). Pisownia nazw jak na stronie: Maść ze Śluzu Damokosza, Mikstura z Wadeszu, Pot Jaryły,
@@ -188,7 +191,8 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
    z Parowania” (przyjęte: bez Parowania). (Precyzja jako reakcja, Kolna przy Koncerzu jako Pancerz i Precyzja wobec
    wybranego przeciwnika: rozstrzyga strona, zgodnie z systemem.)
 6. **Celowanie przy ataku na kilka celów**: pula ataku jest jedna, więc w systemie premię Celowania i Odsłonięcia
-   liczy pierwszy cel. Czy tak?
+   liczy pierwszy cel. Czy tak? Strona nie mówi, czy przy kilku celach rzuca się raz, a Nacięcie Alchemika każe
+   rzucać osobno na każdy cel.
 7. **Pancerz pod innym pancerzem**: Przeszywanica i Żupan Bojowy mają w tabeli premie z plusem, które działają pod innym
    pancerzem, ale ich Odporność 1 jest bez plusa. Czy ta Odporność też się wtedy liczy? Przyjęte: tak.
    Zapis tabeli (Odporność bez „+”) wskazuje raczej, że Odporność pod inną zbroją się nie dodaje.
@@ -218,7 +222,7 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 - **Omamienie** jako jedyny okrzyk ma „za każde 3 przebicia”, inne mają „za każde 3 sukcesy”. Czy to pomyłka?
   Przyjęte: liczą się sukcesy, jak w innych okrzykach.
   Rozjuszenie Oprawcy wskazuje raczej, że w okrzykach spornych liczą się przebicia, czyli za brzmieniem Omamienia.
-- **Stan z okrzyku** (Szał z Obelgi, Uraza z Zagrożenia): czy znika razem z okrzykiem na początku następnej tury
+- **Stan z okrzyku** (Szał z Obelgi, Przerażenie z Groźby, Uraza z Zagrożenia): czy znika razem z okrzykiem na początku następnej tury
   krzyczącego, czy trwa do końca tury postaci, która go ma, jak inne stany? Przyjęte: znika razem z okrzykiem.
   Strona daje trzecią możliwość: Szał i Uraza to Przypadłości, a te trwają do końca następnej tury krzyczącego.
 
@@ -306,7 +310,8 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   trwa 3 tury, a Przerażenie, Szał, Unieruchomienie, Zmrożenie i Wyczerpanie mają własne zasady końca.
   Rozpruwanie zadaje obrażenia na początku tury, a Krwawienie na końcu.
 - **Reakcja „Ucieczki”** (Lęk, Stado Hyżar, Przerażenie): takiej reakcji nie ma, jest Odskok. **„Test Zwinności”**
-  (Odskok, Słaby Refleks): nie ma takiego atrybutu ani umiejętności.
+  (Odskok, Słaby Refleks): nie ma takiego atrybutu ani umiejętności. Przyjęte: reakcja Ucieczki to Odskok (jego
+  nagłówek ma adres #ucieczka), a Zwinność to suma Siły i Zręczności, jak test Wyzwolenia z Unieruchomienia.
 - **Niedowład czy Niesprawność Ręki**: tabela ran daje „Niedowład Ręki”, a cecha Kalectwo ma „Niesprawność Ręki”.
 - **Poziom Unieruchomienia**: u bestii to próg testu Biegania, a w Smutku poziom i Trudność wyzwolenia są osobno.
   Owinięcie nie ma zdania o Sile Unieruchomienia, które mają Bat, Bola, Kiścień i Przyszpilenie.
