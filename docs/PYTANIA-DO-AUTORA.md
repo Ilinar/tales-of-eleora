@@ -354,3 +354,13 @@ te bestie czekają w Bestiariuszu, a liczb nie poprawiamy na oko.
 - **Podmuch Strzygi**: jak duży jest „obszar ataku”? Przyjęte: rozstrzyga MG.
 - **Stożek Jadu Bazyliszka** (2 punkty obrażeń): jakiego typu? Przyjęte: zadaje je MG.
 - **Płanetnik**: strona zasad ma pusty blok (bez statystyk i cech). Przyjęte: bestia jest w Bestiariuszu bez liczb.
+
+## Zwierzęcy Towarzysze
+- **Wierzchowiec Asana**: Ekwipunek na stronie zasad podaje dla wierzchowców tylko chody, Wytrzymałość i cenę, a Asan
+  potrzebuje Wierzchowca ze statystykami (Bieganie, Obrona, Atak przy Tratowaniu). Jakie atrybuty i cechy mają
+  Wierzchowce? Przyjęte: MG tworzy Wierzchowca jako nową bestię i sam wpisuje mu statystyki.
+- **Śmierć drugiej strony więzi** („otrzymuje 5 obrażeń”): jakiego typu są te obrażenia, Fizyczne czy Ogłuszające?
+  Przyjęte: Fizyczne (przycisk w czacie zadaje 5 Fizycznych).
+- **Stado Mistrza Stada** („Ty i wszyscy twoi Zwierzęcy Towarzysze połączeni są Więzią Empatyczną”): czy obrażenie
+  jednego towarzysza rani też pozostałych towarzyszy, czy tylko właściciela? Przyjęte: tylko właściciela, a od niego
+  obrażenie z więzi już dalej nie przechodzi.

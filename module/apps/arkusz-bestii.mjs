@@ -5,6 +5,7 @@
  */
 import { SYSTEM_ID, ATRYBUTY, DZIALANIA_BESTII, STATYSTYKI_TESTU } from "../config.mjs";
 import { ArkuszPostaci } from "./arkusz-postaci.mjs";
+import { wlascicieleTowarzysza, uuidSwiata } from "../rules/towarzysze.mjs";
 
 const T = `systems/${SYSTEM_ID}/templates/actor`;
 
@@ -40,7 +41,12 @@ export class ArkuszBestii extends ArkuszPostaci {
       ...i, zdolnosci: (pozycje.get(i.id) ?? []).map(z => ({ ...z, wlasnaNazwa: z.nazwa !== i.name }))
     }));
 
+    // Zwierzęcy Towarzysz: czyj (postacie, które mają tę bestię na liście „Towarzysze”).
+    const swiat = game.actors.get(this.document.id) ?? this.document;
+    const wlasciciele = wlascicieleTowarzysza(uuidSwiata(swiat), game.actors.contents).map(a => a.name).join(", ");
+
     return Object.assign(ctx, {
+      towarzyszOd: wlasciciele ? game.i18n.format("EL.Towarzysz.wlasciciel", { nazwa: wlasciciele }) : "",
       atrybutyBestii: ctx.atrybuty,
       umiejetnosciBestii: umiejetnosci,
       rzutyStatystyk: ["hart", "zwinnosc", "odskok"].map(klucz => {

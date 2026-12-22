@@ -451,6 +451,27 @@ podręcznik podaje Obronę bez tej premii. Okno ataku samo zaznacza premie besti
 jest bestią albo bestia ma na nim znacznik Celowania. Nocny Łowca zdejmuje karę za Ciemność. Ikony bestii wpisano
 na ślepo, więc część może się nie wyświetlać.
 
+### Zwierzęcy Towarzysze (jeszcze niesprawdzone w Foundry)
+
+- Postać z archetypem Władca Bestii ma w zakładce Archetyp ramkę **„Zwierzęcy Towarzysze”**. Przeciągnij na nią bestię
+  z listy aktorów albo z kompendium Bestiariusz (bestia z kompendium najpierw trafia do świata). Ramka pokazuje portret,
+  imię i Życie bestii, przycisk otwierania karty i przycisk zerwania powiązania. Towarzyszy może być kilku.
+- Pod bestią jest koszt więzi (Trudność × 5 PD) do wpisania w ręcznych poprawkach PD i ostrzeżenie, gdy postać ma
+  za niską umiejętność Zwierzęta. Nic nie jest blokowane.
+- Gracz musi mieć prawa właściciela do bestii, żeby nią atakować i przesuwać żeton. Gdy ich nie ma, ramka o tym mówi,
+  a MG ma tam przycisk „Nadaj prawa właściciela”.
+- Karta bestii pokazuje, czyim jest towarzyszem. Towarzysz nie dostaje miejsca w inicjatywie: działa w turze właściciela.
+- Komendy Władcy Bestii są przyciskami na liście akcji właściciela (zakładka Bitwa), tylko gdy postać ma towarzysza:
+  Atakuj otwiera okno ataku bestii i zabiera Akcję właściciela, Ruszaj pisze w czacie, Broń się daje bestii efekt czasowy
+  „Obrona + Intuicja” do początku następnej tury właściciela. Szybkie Komendy (Przeczucie, Teraz, Znikaj) zabierają
+  Reakcję; Teraz otwiera okno Ataku Okazyjnego bestii, a Przeczucie dodaje w oknie obrony bestii pozycję z Intuicją
+  właściciela do zaznaczenia. Przy kilku towarzyszach okienko pyta, którego dotyczy Komenda.
+- Więź Empatyczna: gdy jedna strona dostanie obrażenia przyciskiem „Zadaj obrażenia”, wiadomość w czacie ma przycisk
+  „Zadaj 1 obrażenie Ogłuszające (więź)” dla drugiej strony. Gdy jedna strona zginie, czat pokazuje drugiej stronie
+  przyciski 5 obrażeń i testu Woli o trudności 3. Po porażce gracz sam obniża Intuicję o 1.
+- Komendy typów (Psubrat, Sokolnik i inne) dojdą w następnej partii. Asan nie ma jeszcze Wierzchowca w Bestiariuszu:
+  MG tworzy go jako nową bestię.
+
 ### Wpisy z Foundry do Podręcznika (jeszcze niesprawdzone w Foundry)
 - Gracze mogą przygotować zdolności, okrzyki i inne wpisy na karcie postaci. MG zbiera je w kompendium swojego świata,
   klika je prawym przyciskiem i wybiera „Zapisz do pliku dla Podręcznika”. Plik wysyła osobie, która wydaje system.
@@ -821,9 +842,31 @@ zamknąć i wrócić do niego później.
 - [ ] Pies: „Schwytanie” liczy obrażenia z samych Przebić, a pozycja w oknie ataku nazywa się „Schwytanie”.
 - [ ] Kolczeń Leśny: w teście Ukrywania jest premia „Leśny Kamuflaż (w lesie albo w zaroślach)” do zaznaczenia.
 
+### Zwierzęcy Towarzysze (tego automat jeszcze nie sprawdzał)
+
+- [ ] Postać z archetypem Władca Bestii: w zakładce Archetyp jest ramka „Zwierzęcy Towarzysze”. Przeciągnij na nią Psa
+      z kompendium Bestiariusz: Pies pojawia się na liście aktorów i w ramce, z Życiem i kosztem więzi 10 PD (Trudność 2).
+      Przeciągnięcie tej samej bestii poza ramkę dodaje ją do listy celów Celowania, jak dotąd.
+- [ ] Gracz bez praw do Psa widzi w ramce ostrzeżenie; MG klika „Nadaj prawa właściciela” i ostrzeżenie znika.
+- [ ] Karta Psa pokazuje „Zwierzęcy Towarzysz: [imię postaci]”.
+- [ ] Postać bez towarzysza nie ma na liście akcji Komend. Z towarzyszem: Atakuj otwiera okno ataku Psa z jego żetonu
+      i zabiera Akcję postaci, nie Psa. Drugi Atakuj w tej samej turze walki daje ostrzeżenie.
+- [ ] Broń się: Pies ma w ramce „Efekty czasowe” wpis, który podnosi Obronę o jego Intuicję i znika na początku
+      następnej tury postaci.
+- [ ] Postać z poziomem 2: Przeczucie zabiera Reakcję postaci, a w oknie obrony Psa jest do zaznaczenia „Przeczucie
+      (imię postaci)” z Intuicją postaci. Teraz otwiera okno Ataku Okazyjnego Psa.
+- [ ] Dwóch towarzyszy: każda Komenda pyta, którego dotyczy.
+- [ ] Zadaj Psu obrażenia z karty ataku: wiadomość ma przycisk „Zadaj 1 obrażenie Ogłuszające (więź): [postać]”.
+      Kliknięcie zadaje postaci 1 Ogłuszające i przycisk dostaje znaczek ✓. Tak samo w drugą stronę. Gracz, który nie
+      jest MG, też może kliknąć przycisk swojej postaci.
+- [ ] Oznacz Psa jako martwego (HUD żetonu albo tabela ran): czat pokazuje przyciski „Zadaj 5 obrażeń (więź)”
+      i „Test Woli, trudność 3” dla postaci.
+- [ ] Okno atutu: rodzaj „Komenda Zwierzęcego Towarzysza” pokazuje cel, nazwę, „Płacisz” i opis. Sprawdźcie
+      czytelność ramki „Zwierzęcy Towarzysze” i przycisków więzi w czacie w ciemnym motywie.
+
 ## Czego jeszcze nie ma
 
-- Atutów, których nie da się opisać dostępnymi efektami (znaczniki na celach, towarzysze zwierzęcy, efekty na początek
+- Atutów, których nie da się opisać dostępnymi efektami (znaczniki na celach, efekty na początek
   lub koniec tury). Na razie są opisem. Dotyczy to też większości atutów magicznych: system nie liczy Mocy emocji,
   Słów, Intencji, Projekcji ani obrażeń zaklęć. Opisy atutów magicznych pochodzą sprzed przebudowy magii przez autora.
 - Zasad magii Arkanów (składanie formuł ze Słów Mocy), Wiary, Dzikiej Magii i Emanacji. Zaklęcia można już

@@ -1,0 +1,29 @@
+{{!-- Zwierzęcy Towarzysze (Władca Bestii): bestie powiązane z postacią. Bestię upuszcza się na tę ramkę. --}}
+{{#if towarzysze}}
+<section class="ramka towarzysze" data-strefa="towarzysze">
+  <h3>{{localize "EL.Towarzysz.lista"}}</h3>
+  <ul class="lista-przedmiotow">
+    {{#each towarzysze.lista}}
+    <li data-uuid="{{uuid}}" {{#if brak}}class="nieaktywny"{{/if}}>
+      {{#if brak}}<span class="nazwa">{{nazwa}}</span>
+      {{else}}
+      <img src="{{img}}" alt=""><a class="nazwa" data-action="towarzyszOtworz" data-tooltip="EL.Towarzysz.otworz">{{nazwa}}</a>
+      <span class="info">{{localize "EL.Zdrowie.nazwa"}}: {{zdrowie}} / {{zdrowieMax}}</span>
+      {{/if}}
+      {{#if @root.edytowalny}}<a data-action="towarzyszUsun" data-tooltip="EL.Towarzysz.usun"><i class="fa-solid fa-link-slash"></i></a>{{/if}}
+    </li>
+    {{#unless brak}}
+    <li class="towarzysz-wskazowki">
+      <span class="wskazowka">{{koszt}}</span>
+      {{#if zaMaloZwierzat}}<span class="uwaga">{{zaMaloZwierzat}}</span>{{/if}}
+      {{#if bezWlasnosci}}<span class="uwaga">{{localize "EL.Towarzysz.brakWlasnosci" gracze=bezWlasnosci}}</span>
+        {{#if @root.mg}}<button type="button" data-action="towarzyszWlasnosc" data-uuid="{{uuid}}"><i class="fa-solid fa-key"></i> {{localize "EL.Towarzysz.nadajWlasnosc"}}</button>{{/if}}{{/if}}
+    </li>
+    {{/unless}}
+    {{else}}
+    <li class="wskazowka">{{localize "EL.Towarzysz.brakNaLiscie"}}</li>
+    {{/each}}
+  </ul>
+  <p class="wskazowka">{{localize "EL.Towarzysz.wskazowka"}}</p>
+</section>
+{{/if}}

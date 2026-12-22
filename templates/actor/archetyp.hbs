@@ -51,6 +51,7 @@
     {{/if}}
   </section>
   {{/each}}
+  {{> "systems/tales-of-eleora/templates/actor/czesci/towarzysze.hbs"}}
   {{> "systems/tales-of-eleora/templates/actor/czesci/zdolnosci-luzem.hbs"}}
   {{#if edytowalny}}<button type="button" class="dodaj-archetyp" data-action="itemDodaj" data-typ="typ" data-nowy="archetyp"><i class="fa-solid fa-plus"></i> {{localize "EL.Archetyp.dodajArchetyp"}}</button>{{/if}}
   {{#if archetypy.length}}<p class="wskazowka">{{localize "EL.Archetyp.przeciagnij"}}</p>{{/if}}

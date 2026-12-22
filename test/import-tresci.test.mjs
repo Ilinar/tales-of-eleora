@@ -391,6 +391,27 @@ test("koszt rozwoju wraca z Foundry bez zmian; złe pola dają błąd po polsku"
   assert.throws(() => plik({ kosztRozwoju: "krzepa", zawsze: false }), /działa zawsze/);
 });
 
+test("Komenda Zwierzęcego Towarzysza wraca z Foundry bez zmian; złe pola dają błąd po polsku", t => {
+  const dir = katalog(t);
+  const komenda = e => efekt({ rodzaj: "komenda", cel: "atak", wartosc: 1, ...e });
+  const efekty = [komenda({ nazwa: "Psi Atak", koszt: "reakcja" }), komenda({ cel: "obrona", opis: "Obrona + Intuicja." }), komenda({ cel: "opis", koszt: "akcja" })];
+  const atut = { name: "Psia Sfora", type: "cecha", system: { opis: "", rodzaj: "pozytywna", koszt: 10, efekty, czasowy: czasowy() } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  const tresc = fs.readFileSync(path.join(dir, "atuty/psia-sfora.md"), "utf8");
+  assert.match(tresc, /- komenda: atak\n\s+nazwa: Psi Atak\n\s+koszt: reakcja/);
+  assert.doesNotMatch(tresc, /wartosc/);
+  assert.deepEqual(czytaj(dir, "atuty/psia-sfora.md").system.efekty.map(e => [e.cel, e.nazwa, e.koszt ?? "", e.opis]),
+    [["atak", "Psi Atak", "reakcja", ""], ["obrona", "", "", "Obrona + Intuicja."], ["opis", "", "akcja", ""]]);
+  const plik = (naglowek, typ = "cecha") => dokument(`x/${typ}.md`, { naglowek: { typ, nazwa: "X", ...naglowek }, opis: "" });
+  assert.throws(() => plik({ efekty: [{ komenda: "skok" }] }), /nieznany cel/);
+  assert.throws(() => plik({ efekty: [{ komenda: "atak", wartosc: 2 }] }), /„komenda” nie ma liczby/);
+  assert.throws(() => plik({ efekty: [{ komenda: "atak", koszt: "ruch" }] }), /koszt/);
+  assert.throws(() => plik({ efekty: [{ pula: "atak", koszt: "akcja" }] }), /„koszt” działa tylko przy „komenda”/);
+  assert.throws(() => plik({ efekty: [{ komenda: "atak", zawsze: false }] }), /działa zawsze/);
+  assert.throws(() => plik({ efekty: [{ komenda: "atak" }] }, "plemie"), /nie działa w plemieniu/);
+  assert.throws(() => plik({ czasowy: { tury: 1, efekty: [{ komenda: "atak" }] } }), /nie działa w efekcie nakładanym/);
+});
+
 test("Hart przeciwnika wraca z Foundry bez zmian; w efekcie nakładanym to błąd", t => {
   const dir = katalog(t);
   const efekty = [efekt({ rodzaj: "hartPrzeciwnika", cel: "blef" }), efekt({ rodzaj: "hartPrzeciwnika", cel: "test", zawsze: false })];

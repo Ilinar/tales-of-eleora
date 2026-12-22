@@ -3,6 +3,8 @@ typ: typ
 nazwa: Żmijołap
 archetyp: Władca Bestii
 ---
+*W Foundry: Wężowego Towarzysza weź z kompendium Bestiariusz, z folderu Gady. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
+
 ## Poziom 1 – Oplecenie
 
 > **Oplecenie** (reakcja)

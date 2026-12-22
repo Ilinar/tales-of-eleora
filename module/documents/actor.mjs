@@ -10,6 +10,7 @@ import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-cza
 import { dodajCelowanie, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
 import { celowanieJakPrecyzja, celeZamachu } from "../rules/atuty.mjs";
 import { pamiecWalki, pierwszyStan, odczytajPamiec } from "../rules/pamiec.mjs";
+import { partnerzyWiezi } from "../rules/towarzysze.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -340,10 +341,11 @@ export class EleoraActor extends Actor {
    * Podpalenie → poziom stanu, Krwawienie → jedno nowe o takim poziomie. Zatrucie ponad limit zamienia się w Fizyczne.
    * Przy Zdrowiu ≤ 0 nakłada Nieprzytomność, a jeśli były Fizyczne, postać zaczyna umierać (rules/rany.mjs).
    * @param {{typDocelowy:string, wynik:number}[]} obrazenia
-   * @param {{stany?:string[], zrodlo?:string, miejsce?:number}} [opcje]  dodatkowe stany (np. z broni),
-   *        miejsce = wynik k6 trafionej części ciała z karty ataku (do tabeli ran)
+   * @param {{stany?:string[], zrodlo?:string, miejsce?:number, wiez?:boolean}} [opcje]  dodatkowe stany (np. z broni),
+   *        miejsce = wynik k6 trafionej części ciała z karty ataku (do tabeli ran); `wiez: false`: obrażenia z samej
+   *        więzi, bez przycisków dla drugiej strony (inaczej więź odbijałaby się bez końca)
    */
-  async zadajObrazenia(obrazenia, { stany = [], zrodlo = "", miejsce = null } = {}) {
+  async zadajObrazenia(obrazenia, { stany = [], zrodlo = "", miejsce = null, wiez = true } = {}) {
     const z = this.system.zdrowie;
     obrazenia = rozdzielZatrucie(obrazenia, this.system.zatrucie);
     const w = zastosujObrazenia({ fizyczne: z.fizyczne, obuchowe: z.obuchowe, zatrucie: this.system.zatrucie.wartosc }, obrazenia);
@@ -371,7 +373,9 @@ export class EleoraActor extends Actor {
       const komunikat = await this.#umieraj(zdrowie, miejsce);
       if (komunikat) tekst += `<br><strong>${komunikat}</strong>`;
     }
-    await naCzat(tekst, { aktor: this });
+    // Więź Empatyczna: druga strona dostaje w czacie przycisk 1 obrażenia Ogłuszającego (walka/towarzysze.mjs).
+    const partnerzy = wiez && obrazenia.some(o => o.wynik > 0) ? partnerzyWiezi(this, game.actors) : [];
+    await naCzat(tekst, { aktor: this, flagi: partnerzy.length ? { wiez: { od: this.uuid, partnerzy } } : {} });
   }
 
   /* ---------- Umieranie i tabela ran ---------- */

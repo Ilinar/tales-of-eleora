@@ -9,6 +9,7 @@
         <label>{{localize "EL.Bestia.wystepowanie"}} <input type="text" name="system.bestia.wystepowanie" value="{{s.bestia.wystepowanie}}"></label>
         <label data-tooltip="EL.Bestia.trudnoscOpis">{{localize "EL.Bestia.trudnosc"}} <input type="number" name="system.bestia.trudnosc" value="{{s.bestia.trudnosc}}" min="0"></label>
       </div>
+      {{#if towarzyszOd}}<p class="wskazowka towarzysz-wlasciciel" data-tooltip="EL.Towarzysz.bezInicjatywy"><i class="fa-solid fa-paw"></i> {{towarzyszOd}}</p>{{/if}}
     </div>
   </header>
 

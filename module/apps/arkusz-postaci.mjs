@@ -23,6 +23,8 @@ import { moznaNalozyc, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { daneNakladania, opisEfektow, opisStanow, opisCzasuEfektu } from "../walka/efekty-czasowe.mjs";
 import { KreatorPostaci } from "./kreator-postaci.mjs";
 import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy, wybierzPrzedmiot } from "../postac/rozwoj.mjs";
+import { uuidSwiata, dodajTowarzysza, usunTowarzysza, bezWlasnosci, kosztWiezi } from "../rules/towarzysze.mjs";
+import { ARCHETYP_TOWARZYSZY } from "../config.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -105,7 +107,10 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       celPoziom: ArkuszPostaci.#celPoziom,
       celPokaz: ArkuszPostaci.#celPokaz,
       panelWalki: ArkuszPostaci.#panelWalki,
-      ulubiona: ArkuszPostaci.#ulubiona
+      ulubiona: ArkuszPostaci.#ulubiona,
+      towarzyszOtworz: ArkuszPostaci.#towarzyszOtworz,
+      towarzyszUsun: ArkuszPostaci.#towarzyszUsun,
+      towarzyszWlasnosc: ArkuszPostaci.#towarzyszWlasnosc
     }
   };
 
@@ -242,6 +247,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       ustawienia,
       panelWalki, panele,
       plemie, stan, archetypy, archetypyKrotko, cele,
+      towarzysze: this.#towarzysze(archetypy),
       krwawienia: aktor.krwawienia, ikonaKrwawienia: STANY.krwawienie.ikona,
       mozeKrwawic: moznaNalozyc(aktor.krwawienia),
       tamowanie: game.i18n.format("EL.Krwawienie.tamowanie", { trudnosc: trudnoscTamowania(aktor.krwawienia) }),
@@ -295,7 +301,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const aktor = this.document;
     const s = aktor.system;
     const L = k => game.i18n.localize(k);
-    const lista = zdolnosciPostaci({ archetypy: archetypyPostaci(aktor), items, podstawowe: podstawoweAkcje() });
+    // Komendy (efekty „komenda”) są na liście tylko u postaci z Zwierzęcym Towarzyszem.
+    const lista = zdolnosciPostaci({ archetypy: archetypyPostaci(aktor), items, podstawowe: podstawoweAkcje(), towarzysz: (s.towarzysze?.length ?? 0) > 0 });
     // Magiczne Gesty także bez poziomu Maga, gdy w ustawieniach magii są kości Gestów.
     if ((s.magia?.gesty?.length ?? 0) > 0 && !lista.some(z => z.wywolanie === "magiczneGesty")) {
       const nazwa = Object.keys(WYWOLANIA_ZDOLNOSCI).find(k => WYWOLANIA_ZDOLNOSCI[k] === "magiczneGesty");
@@ -333,6 +340,34 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       filtrZdolnosci: filtr,
       opcjeFiltruZdolnosci: { "": L("EL.Zdolnosc.filtr.wszystkie"), ...Object.fromEntries(grupyFiltra.map(g => [g, L(`EL.Zdolnosc.filtr.${g}`)])) }
     };
+  }
+
+  /**
+   * Ramka „Towarzysze” (zakładka Archetyp): bestie z `system.towarzysze`. Widać ją, gdy postać ma towarzysza,
+   * zna Komendę (efekt „komenda”) albo ma archetyp Władca Bestii. Bestia i karta bez pola jej nie mają.
+   */
+  #towarzysze(archetypy) {
+    const aktor = this.document;
+    const s = aktor.system;
+    if (!Array.isArray(s.towarzysze)) return null;
+    const komendy = (s.atuty ?? []).some(e => e.rodzaj === "komenda");
+    const wladca = archetypy.some(b => (b.archetyp?.name ?? b.typ?.system?.archetyp) === ARCHETYP_TOWARZYSZY);
+    if (!s.towarzysze.length && !komendy && !wladca) return null;
+    const zwierzeta = (Number(s.umiejetnosci?.zwierzeta?.poziom) || 0) + (Number(s.umiejetnosci?.zwierzeta?.bonus) || 0);
+    const wlasciciel = CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER;
+    const lista = s.towarzysze.map(uuid => {
+      const b = fromUuidSync(uuid, { strict: false });
+      if (!(b instanceof Actor)) return { uuid, brak: true, nazwa: game.i18n.localize("EL.Towarzysz.usuniety") };
+      const gracze = bezWlasnosci(aktor.ownership, b.ownership, game.users.contents, wlasciciel).map(id => game.users.get(id)?.name).filter(Boolean);
+      const koszt = kosztWiezi(b.system.bestia?.trudnosc, zwierzeta);
+      return {
+        uuid, nazwa: b.name, img: b.img, zdrowie: b.system.zdrowie?.value ?? 0, zdrowieMax: b.system.zdrowie?.max ?? 0,
+        bezWlasnosci: gracze.join(", "),
+        koszt: game.i18n.format("EL.Towarzysz.koszt", { trudnosc: b.system.bestia?.trudnosc ?? 0, pd: koszt.pd }),
+        zaMaloZwierzat: koszt.zaMaloZwierzat ? game.i18n.format("EL.Towarzysz.zaMaloZwierzat", { trudnosc: b.system.bestia?.trudnosc ?? 0, poziom: zwierzeta }) : ""
+      };
+    });
+    return { lista };
   }
 
   /** Blok zakładki Archetyp: kolumny poziomów archetypu i typu z oznaczeniem osiągniętych. */
@@ -787,13 +822,55 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   /* ---------- Przeciąganie ---------- */
 
-  /** Aktor upuszczony na kartę trafia na listę celów Celowania (z poziomem 0). */
+  /**
+   * Aktor upuszczony na kartę trafia na listę celów Celowania (z poziomem 0), a bestia upuszczona na ramkę
+   * „Towarzysze” zostaje Zwierzęcym Towarzyszem.
+   */
   async _onDropActor(event, actor) {
     if (!this.isEditable || !actor || actor === this.document) return null;
+    if (event.target?.closest?.("[data-strefa=\"towarzysze\"]") && Array.isArray(this.document.system.towarzysze)) return this.#dodajTowarzysza(actor);
     return this.document.dodajCel({
       token: actor.isToken ? actor.token.uuid : "", aktor: actor.uuid,
       nazwa: actor.isToken ? actor.token.name : actor.name, img: actor.isToken ? actor.token.texture.src : actor.img
     });
+  }
+
+  /**
+   * Bestia z listy aktorów (albo z żetonu: liczy się aktor świata) na listę towarzyszy. Bestię z kompendium najpierw
+   * importuje się do świata, tak jak przy przeciąganiu na scenę. Żeton towarzysza zostaje powiązany z aktorem, żeby
+   * obrażenia, efekty i więź trafiały w tę samą bestię.
+   */
+  async #dodajTowarzysza(actor) {
+    const L = k => game.i18n.localize(k);
+    if (actor.type !== "bestia") return ui.notifications.warn(L("EL.Towarzysz.tylkoBestia"));
+    let bestia = actor.isToken ? (game.actors.get(actor.id) ?? actor) : actor;
+    if (bestia.pack) {
+      if (!game.user.can("ACTOR_CREATE")) return ui.notifications.warn(L("EL.Towarzysz.brakImportu"));
+      bestia = await game.actors.importFromCompendium(game.packs.get(bestia.pack), bestia.id);
+      if (!bestia) return null;
+    }
+    if (bestia.isOwner && !bestia.prototypeToken.actorLink) await bestia.update({ "prototypeToken.actorLink": true });
+    return this.document.update({ "system.towarzysze": dodajTowarzysza(this.document.system.towarzysze, uuidSwiata(bestia)) });
+  }
+
+  static async #towarzyszOtworz(ev, el) {
+    const b = fromUuidSync(el.closest("[data-uuid]").dataset.uuid, { strict: false });
+    return b?.sheet?.render(true);
+  }
+
+  static async #towarzyszUsun(ev, el) {
+    const uuid = el.closest("[data-uuid]").dataset.uuid;
+    return this.document.update({ "system.towarzysze": usunTowarzysza(this.document.system.towarzysze, uuid) });
+  }
+
+  /** MG: gracze tej postaci dostają prawa właściciela do towarzysza (rzuty, ruch żetonu). */
+  static async #towarzyszWlasnosc(ev, el) {
+    if (!game.user.isGM) return;
+    const b = fromUuidSync(el.closest("[data-uuid]").dataset.uuid, { strict: false });
+    if (!b) return;
+    const wlasciciel = CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER;
+    const ids = bezWlasnosci(this.document.ownership, b.ownership, game.users.contents, wlasciciel);
+    if (ids.length) await b.update(Object.fromEntries(ids.map(id => [`ownership.${id}`, wlasciciel])));
   }
 
   async _onDragStart(event) {

@@ -1,0 +1,113 @@
+/**
+ * Zwierzęcy Towarzysze (Władca Bestii): powiązanie postaci z bestią, Więź Empatyczna, Komendy.
+ * Postać trzyma listę uuid aktorów świata (`system.towarzysze`); bestia nie wie, czyja jest, więc właściciela szuka się
+ * wśród aktorów. Bez globali Foundry (testy w Node).
+ */
+
+/** Obrażenie z więzi: 1 nieuniknione Ogłuszające (podręcznik, Więź Empatyczna). */
+export const OBRAZENIA_WIEZI = 1;
+/** Śmierć drugiej strony więzi: tyle obrażeń i test Woli o tej trudności. */
+export const OBRAZENIA_SMIERCI = 5;
+export const TRUDNOSC_WOLI_SMIERCI = 3;
+/** Koszt więzi: Trudność zwierzęcia × tyle PD. */
+export const PD_ZA_TRUDNOSC = 5;
+
+/**
+ * Uuid aktora świata: żeton niepowiązany ma własnego aktora, ale to ta sama bestia (ten sam id).
+ * Aktor z kompendium zostaje przy swoim uuid (trzeba go najpierw zaimportować).
+ * @param {{id: string, uuid?: string, pack?: string|null}} aktor
+ */
+export const uuidSwiata = aktor => aktor?.pack ? aktor.uuid : `Actor.${aktor?.id}`;
+
+/** Lista towarzyszy z nowym (bez powtórzeń). */
+export const dodajTowarzysza = (lista = [], uuid) => uuid && !lista.includes(uuid) ? [...lista, uuid] : [...lista];
+
+/** Lista towarzyszy bez tego jednego. */
+export const usunTowarzysza = (lista = [], uuid) => lista.filter(u => u !== uuid);
+
+/**
+ * Postacie, których towarzyszem jest bestia o tym uuid.
+ * @param {string} uuid  uuid aktora świata bestii
+ * @param {{uuid: string, system?: {towarzysze?: string[]}}[]} aktorzy
+ */
+export const wlascicieleTowarzysza = (uuid, aktorzy = []) => [...aktorzy].filter(a => (a.system?.towarzysze ?? []).includes(uuid));
+
+/**
+ * Druga strona więzi: dla postaci jej towarzysze, dla bestii jej właściciele (bez niej samej).
+ * Towarzysze tego samego właściciela nie są ze sobą połączeni (Stado Mistrza Stada: pytanie do autora).
+ * @param {{uuid: string, system?: {towarzysze?: string[]}}} aktor  aktor świata
+ * @param {object[]} aktorzy  aktorzy świata
+ * @returns {string[]} uuid drugich stron
+ */
+export function stronyWiezi(aktor, aktorzy = []) {
+  const towarzysze = aktor?.system?.towarzysze ?? [];
+  const wlasciciele = wlascicieleTowarzysza(aktor?.uuid, aktorzy).map(a => a.uuid);
+  return [...new Set([...towarzysze, ...wlasciciele])].filter(u => u && u !== aktor?.uuid);
+}
+
+/**
+ * Gracze, którzy są właścicielami postaci, a nie są właścicielami jej towarzysza (nie mogą nim rzucać ani przesuwać).
+ * MG pomija się: ma prawa do wszystkiego.
+ * @param {Record<string, number>} wlasnoscPostaci  `ownership` postaci (id użytkownika → poziom)
+ * @param {Record<string, number>} wlasnoscBestii   `ownership` bestii
+ * @param {{id: string, isGM: boolean}[]} uzytkownicy
+ * @param {number} wlasciciel  poziom „właściciel” (CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER)
+ * @returns {string[]} id użytkowników
+ */
+export function bezWlasnosci(wlasnoscPostaci = {}, wlasnoscBestii = {}, uzytkownicy = [], wlasciciel = 3) {
+  const poziom = (w, id) => w[id] ?? w.default ?? 0;
+  return uzytkownicy.filter(u => !u.isGM && poziom(wlasnoscPostaci, u.id) >= wlasciciel && poziom(wlasnoscBestii, u.id) < wlasciciel)
+    .map(u => u.id);
+}
+
+/**
+ * Podpowiedź do kosztu więzi: PD do wpisania w rozchody i czy umiejętność Zwierzęta wystarcza (ostrzeżenie, nie blokada).
+ * @param {number} trudnosc  Trudność zwierzęcia
+ * @param {number} zwierzeta poziom umiejętności Zwierzęta właściciela
+ */
+export function kosztWiezi(trudnosc, zwierzeta) {
+  const t = Math.max(0, Number(trudnosc) || 0);
+  return { pd: t * PD_ZA_TRUDNOSC, zaMaloZwierzat: (Number(zwierzeta) || 0) < t };
+}
+
+/**
+ * Ataki towarzysza z Komend w jednej turze (Atakuj: jeden na turę). `chwila`: tura walki („walka:runda:tura”);
+ * zapis z innej chwili się zeruje. Poza walką (`chwila` pusta) nic nie liczy.
+ * @param {{chwila?: string, ataki?: Record<string, number>}|null} zapis  flaga towarzysza
+ * @param {string} chwila
+ * @param {string} nazwa  nazwa Komendy
+ * @returns {{ile: number, zapis: object|null}}  który to atak tej Komendy w tej turze (0 poza walką) i nowy zapis
+ */
+export function policzAtakKomendy(zapis, chwila, nazwa) {
+  if (!chwila) return { ile: 0, zapis: null };
+  const ataki = zapis?.chwila === chwila ? { ...(zapis.ataki ?? {}) } : {};
+  const ile = (ataki[nazwa] ?? 0) + 1;
+  return { ile, zapis: { chwila, ataki: { ...ataki, [nazwa]: ile } } };
+}
+
+/**
+ * Pozycje Przeczucia w oknie obrony towarzysza: jedna na właściciela, który zna tę Szybką Komendę (efekt „komenda”
+ * z celem `przeczucie`). Wartość to pula Intuicji właściciela; gracz zaznacza ją po wydaniu Reakcji.
+ * @param {{name: string, system: {atuty?: object[], atrybuty: {intuicja: {pula: number}}}}[]} wlasciciele
+ * @returns {{nazwa: string, wlasciciel: string, wartosc: number}[]}
+ */
+export function pozycjePrzeczucia(wlasciciele = []) {
+  return wlasciciele.flatMap(w => (w.system?.atuty ?? []).filter(e => e.rodzaj === "komenda" && e.cel === "przeczucie")
+    .slice(0, 1).map(e => ({ nazwa: e.nazwa || e.zrodlo || "", wlasciciel: w.name, wartosc: Number(w.system?.atrybuty?.intuicja?.pula) || 0 })))
+    .filter(p => p.wartosc);
+}
+
+/**
+ * Druga strona więzi aktora jako [{uuid, nazwa}]. Żeton niepowiązany ma własnego aktora: liczy się aktor świata
+ * o tym samym id. Usunięci aktorzy odpadają.
+ * @param {{id: string, uuid?: string, pack?: string|null, system?: object}} aktor
+ * @param {{get: (id: string) => object|undefined, contents: object[]}} aktorzy  game.actors
+ */
+export function partnerzyWiezi(aktor, aktorzy) {
+  if (!aktor || !aktorzy) return [];
+  const swiat = aktorzy.get(aktor.id) ?? aktor;
+  const wszyscy = aktorzy.contents ?? [];
+  return stronyWiezi({ uuid: uuidSwiata(swiat), system: swiat.system }, wszyscy)
+    .map(u => wszyscy.find(a => uuidSwiata(a) === u)).filter(Boolean)
+    .map(a => ({ uuid: uuidSwiata(a), nazwa: a.name }));
+}

@@ -9,7 +9,7 @@
  * Bez globali Foundry (testy w Node).
  */
 import { dzialaPrzedmiot } from "./atuty.mjs";
-import { DARMOWE_DZIALANIA, PREPARATY_ATUTOW, ZASOBY } from "../config.mjs";
+import { DARMOWE_DZIALANIA, PREPARATY_ATUTOW, ZASOBY, KOMENDY, KOSZTY_KOMENDY } from "../config.mjs";
 
 /**
  * Koszt z nawiasu: „akcja Ruchu”, „reakcja”, „reakcja Ataku Okazyjnego”, „akcja lub reakcja Ataku”, „darmowa akcja”.
@@ -36,17 +36,18 @@ const escape = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
 
 /**
  * Zdolności z HTML opisu: `<strong>Nazwa</strong> (koszt)` na początku akapitu, linii albo cytatu.
- * Opis zdolności to reszta akapitu (do `</p>`). Ramki z kosztem, którego nie rozpoznaje `parsujKoszt`, są pomijane.
- * @returns {{nazwa: string, koszt: object, opis: string}[]}  opis w HTML
+ * Opis zdolności to reszta akapitu (do `</p>`). Ramki z kosztem, którego nie rozpoznaje `parsujKoszt`, są pomijane,
+ * chyba że `wszystkie` (wtedy `koszt` jest null, np. „(Komenda Ruchu)”: opis Komendy z efektu „komenda”).
+ * @returns {{nazwa: string, koszt: object|null, opis: string}[]}  opis w HTML
  */
-export function zdolnosciZHtml(html) {
+export function zdolnosciZHtml(html, { wszystkie = false } = {}) {
   const wynik = [];
   const tekst = String(html ?? "");
   const re = /(^|<p>|<br\s*\/?>|<blockquote>|\n)\s*<(strong|b)>([^<]+)<\/\2>\s*\(([^)<]+)\)\s*(?:<br\s*\/?>)?/gi;
   let m;
   while ((m = re.exec(tekst))) {
     const koszt = parsujKoszt(m[4]);
-    if (!koszt) continue;
+    if (!koszt && !wszystkie) continue;
     const reszta = tekst.slice(re.lastIndex);
     const koniec = reszta.search(/<\/p>|<\/blockquote>/i);
     const opis = (koniec < 0 ? reszta : reszta.slice(0, koniec)).replace(/^(\s*<br\s*\/?>)+/i, "").trim();
@@ -94,6 +95,22 @@ export function pozycjaDarmowa(efekt, nazwaAtutu) {
   return { nazwa: efekt.nazwa || nazwaAtutu, koszt: parsujKoszt(d.koszt), wywolanie: d.wywolanie, zasob };
 }
 
+/** Koszt Komendy z pola efektu: pusty albo nieznany = akcja. */
+export const kosztKomendy = e => KOSZTY_KOMENDY.includes(e?.koszt) ? e.koszt : "akcja";
+
+/** Tekst kosztu Komendy w zapisie ramki (parsujKoszt). */
+const TEKST_KOSZTU_KOMENDY = { akcja: "akcja Komendy", reakcja: "reakcja Komendy", darmowa: "darmowa Komenda" };
+
+/**
+ * Pozycja listy akcji z efektu „komenda” (config.KOMENDY): nazwa (z efektu albo atutu), koszt właściciela i cel Komendy.
+ * null, gdy cel jest nieznany.
+ * @returns {{nazwa: string, koszt: object, wywolanie: "komenda", komenda: string}|null}
+ */
+export function pozycjaKomendy(efekt, nazwaAtutu) {
+  if (!KOMENDY[efekt?.cel]) return null;
+  return { nazwa: efekt.nazwa || nazwaAtutu, koszt: parsujKoszt(TEKST_KOSZTU_KOMENDY[kosztKomendy(efekt)]), wywolanie: "komenda", komenda: efekt.cel };
+}
+
 /**
  * Wszystkie zdolności postaci.
  * @param {object} o
@@ -101,17 +118,20 @@ export function pozycjaDarmowa(efekt, nazwaAtutu) {
  * @param {{id: string, name: string, type: string, system: object}[]} o.items        przedmioty aktora
  * @param {{id?: string, name: string, system: {koszt: string, opis: string, wywolanie?: string}}[]} [o.podstawowe]
  *   podstawowe akcje z kompendium
+ * @param {boolean} [o.towarzysz]  postać ma Zwierzęcego Towarzysza: tylko wtedy efekty „komenda” są na liście
  * @returns {object[]} [{ klucz, nazwa, koszt, opis, zrodlo, poziom, grupa, itemId, wywolanie, uzycie }]
  */
-export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [] } = {}) {
+export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], towarzysz = false } = {}) {
   const lista = [];
   const dodaj = (z, { zrodlo, poziom = null, grupa, itemId = null, kluczId = itemId, ...reszta }) => {
     const klucz = `${kluczId ?? grupa}:${poziom ?? ""}:${z.nazwa}`;
     if (lista.some(x => x.klucz === klucz)) return;
     lista.push({ ...z, klucz, zrodlo, poziom, grupa, itemId, wywolanie: WYWOLANIA_ZDOLNOSCI[z.nazwa] ?? null, uzycie: null, ...reszta });
   };
-  const zOpisu = (item, grupa, opcje = {}) =>
-    zdolnosciZHtml(item.system?.opis).forEach(z => dodaj(z, { zrodlo: item.name, grupa, itemId: item.id, ...opcje }));
+  // `pomin`: nazwy ramek, które zastępuje efekt „komenda” (ramka Komendy w opisie nie robi drugiej pozycji).
+  const zOpisu = (item, grupa, opcje = {}, pomin = new Set()) =>
+    zdolnosciZHtml(item.system?.opis).filter(z => !pomin.has(z.nazwa))
+      .forEach(z => dodaj(z, { zrodlo: item.name, grupa, itemId: item.id, ...opcje }));
   /** Atut albo zdolność: ramki z kosztem w opisie, koszt akcji (Akcje dodatkowe bestii) i efekty „reakcja” i „darmowe”. */
   const zEfektow = (item, grupa, opcje = {}) => {
     // Akcja dodatkowa z polem „kosztAkcji”: cały przedmiot to jedna pozycja (nazwa i opis przedmiotu).
@@ -120,7 +140,16 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [] }
       { zrodlo: "", grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#akcja` });
     // Wyłączenie atutu wyłącza tylko jego opis i efekty, nie przycisk Akcji dodatkowej.
     if (item.system?.aktywna === false) return;
-    zOpisu(item, grupa, opcje);
+    const komendy = (item.system?.efekty ?? []).filter(e => e.rodzaj === "komenda")
+      .map(e => ({ e, k: pozycjaKomendy(e, item.name) })).filter(x => x.k);
+    zOpisu(item, grupa, opcje, new Set(komendy.map(x => x.k.nazwa)));
+    // Komendy tylko u postaci z towarzyszem; osobny klucz, bo ramka o tej nazwie mogła być już przypięta.
+    if (towarzysz) for (const { e, k } of komendy) {
+      // Bez własnego opisu: opis z ramki o tej nazwie (tekst zasad).
+      const opis = e.opis ? `<p>${escape(e.opis)}</p>` : zdolnosciZHtml(item.system?.opis, { wszystkie: true }).find(z => z.nazwa === k.nazwa)?.opis ?? "";
+      dodaj({ nazwa: k.nazwa, koszt: k.koszt, opis },
+        { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#komenda`, wywolanie: k.wywolanie, komenda: k.komenda });
+    }
     for (const e of item.system?.efekty ?? []) {
       const opis = e.opis ? `<p>${escape(e.opis)}</p>` : "";
       if (e.rodzaj === "reakcja") {

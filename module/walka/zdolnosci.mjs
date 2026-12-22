@@ -13,6 +13,7 @@ import { testStatystyki } from "./testy.mjs";
 import { rzutZaklecia, rzutOkrzyku } from "./magia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { uzyjPreparatu } from "./preparaty.mjs";
+import { uzyjKomendy } from "./towarzysze.mjs";
 import { wydajZasob, dodajBrawure } from "../rules/heroizm.mjs";
 
 let podstawowe = [];
@@ -107,6 +108,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   if (z.uzycie === "zaklecie") return item && rzutZaklecia(aktor, item, { szybki });
 
   if (z.wywolanie === "przeladowanie") return przeladujZListy(aktor, z, item, { szybki });
+  // Komenda Zwierzęcego Towarzysza (efekt „komenda”): działa towarzysz, właściciel płaci koszt.
+  if (z.wywolanie === "komenda") return uzyjKomendy(aktor, z, { szybki });
 
   // Pozycja, która wydaje Kość Brawury albo Łzę Svara: bez zasobu tylko komunikat. Atak i Celowanie płacą dopiero
   // po wykonaniu (przerwane okno nic nie zabiera), reszta od razu.

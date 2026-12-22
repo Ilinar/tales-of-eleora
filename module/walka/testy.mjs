@@ -163,10 +163,10 @@ export async function testUmiejetnosci(aktor, umiejetnosc, { szybki = false } = 
   });
 }
 
-export async function testAtrybutu(aktor, atrybut, { szybki = false, dodatki = {} } = {}) {
+export async function testAtrybutu(aktor, atrybut, { szybki = false, dodatki = {}, domyslnaTrudnosc = 0, podtytul = "" } = {}) {
   return przeprowadzTest(aktor, {
     tytul: game.i18n.localize(ATRYBUTY[atrybut].etykieta),
-    podtytul: game.i18n.localize("EL.Test.samAtrybut"),
+    podtytul: podtytul || game.i18n.localize("EL.Test.samAtrybut"), domyslnaTrudnosc,
     wiersze: wierszeTestu(aktor, { atrybut }),
     szybki, spor: dodatki.odpoczynek ? null : kluczTestu({ atrybut }),
     dodatki: { test: { atrybut, umiejetnosc: null }, ...dodatki }

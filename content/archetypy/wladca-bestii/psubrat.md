@@ -3,6 +3,8 @@ typ: typ
 nazwa: Psubrat
 archetyp: Władca Bestii
 ---
+*W Foundry: Psiego Towarzysza weź z kompendium Bestiariusz, z folderu Psowate. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
+
 ## Poziom 1 – Przytrzymanie
 
 > **Przytrzymanie** (reakcja)

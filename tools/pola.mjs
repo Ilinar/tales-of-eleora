@@ -12,7 +12,7 @@ import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY } from "../module/rules/efekt
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
-  SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli
+  SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -159,6 +159,8 @@ function sprawdzPole(klucz, def, wartosc) {
  * jeden klucz rodzaju z celem, np. „- statystyka: pancerz” + „wartosc: 1”. Reakcja: „- reakcja: Nazwa reakcji” + „opis: …”.
  * Darmowe działanie: „- darmowe: atakOkazyjny” + opcjonalnie „nazwa: …” (pozycja na liście akcji), „opis: …” (kiedy wolno)
  * i „zasob: brawura|lza” (użycie wydaje 1 Kość Brawury albo 1 Łzę Svara).
+ * Komenda Zwierzęcego Towarzysza: „- komenda: atak|atakBezLimitu|atakOkazyjny|obrona|przeczucie|opis” + „nazwa: …”
+ * (pozycja na liście akcji właściciela; ramka o tej nazwie w treści daje opis), „koszt: akcja|reakcja|darmowa” i „opis”.
  * Stan po trafieniu: „- stan: krwawienie” + opcjonalnie wartosc (poziom), prog (najmniej obrażeń), typ (typ obrażeń
  * trafienia), atak, rodzajBroni (np. sieczna), coIlePrzebic (+1 poziom za każde tyle Przebić) i zawsze.
  * Celowanie: „- celowanie: oznaczenie|obrazenia|penetracja|obrona” + wartosc (i zawsze) albo „- celowanie: precyzja”
@@ -182,7 +184,7 @@ function sprawdzPole(klucz, def, wartosc) {
  */
 const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
   "prog", "rodzajBroni", "coIlePrzebic", "mnoznik", "odPoziomu", "rosnie",
-  "umiejetnosc", "nazwaBroni", "gdy", "zasob"];
+  "umiejetnosc", "nazwaBroni", "gdy", "zasob", "koszt"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -200,7 +202,8 @@ function sprawdzEfekty(lista, def = {}) {
     if (rodzaj === "darmowe" && def.plemie) {
       throw new Error(`${gdzie}: „darmowe” nie działa w plemieniu. Opisz darmowe działanie w treści ramką „> **Nazwa** (darmowa akcja)”`);
     }
-    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu"].includes(rodzaj)) {
+    if (rodzaj === "komenda" && def.plemie) throw new Error(`${gdzie}: „komenda” nie działa w plemieniu (Komendy mają Władca Bestii i atuty)`);
+    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu", "komenda"].includes(rodzaj)) {
       throw new Error(`${gdzie}: „${rodzaj}” nie działa w efekcie nakładanym na cel (pole „czasowy”), tylko u tego, kto ma atut`);
     }
     const cele = EFEKTY_ATUTOW[rodzaj].cele;
@@ -220,10 +223,15 @@ function sprawdzEfekty(lista, def = {}) {
     }
     if (e.opis !== undefined) wynik.opis = String(e.opis);
     if (e.nazwa !== undefined) {
-      if (rodzaj !== "darmowe") throw new Error(`${gdzie}: „nazwa” działa tylko przy „darmowe” (w reakcji nazwa stoi po dwukropku: „- reakcja: Nazwa”)`);
+      if (!["darmowe", "komenda"].includes(rodzaj)) throw new Error(`${gdzie}: „nazwa” działa tylko przy „darmowe” i „komenda” (w reakcji nazwa stoi po dwukropku: „- reakcja: Nazwa”)`);
       wynik.nazwa = String(e.nazwa);
     }
-    if (rodzaj === "darmowe" && e.wartosc !== undefined) throw new Error(`${gdzie}: „darmowe” nie ma liczby, usuń „wartosc”`);
+    if (["darmowe", "komenda"].includes(rodzaj) && e.wartosc !== undefined) throw new Error(`${gdzie}: „${rodzaj}” nie ma liczby, usuń „wartosc”`);
+    if (rodzaj === "komenda" && e.zawsze !== undefined) throw new Error(`${gdzie}: „komenda” działa zawsze, usuń „zawsze”`);
+    if (e.koszt !== undefined) {
+      if (rodzaj !== "komenda") throw new Error(`${gdzie}: „koszt” działa tylko przy „komenda”`);
+      wynik.koszt = sprawdzPole(`${gdzie}: koszt`, wybor(Object.fromEntries(KOSZTY_KOMENDY.map(k => [k, k]))), e.koszt);
+    }
     if (e.zasob !== undefined) {
       if (rodzaj !== "darmowe") throw new Error(`${gdzie}: „zasob” działa tylko przy „darmowe”`);
       if (!ZASOBY[e.zasob]) throw new Error(`${gdzie}: „zasob: ${e.zasob}” – nieznany zasób. Dozwolone: ${Object.keys(ZASOBY).join(", ")}`);

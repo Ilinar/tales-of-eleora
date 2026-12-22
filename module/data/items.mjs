@@ -14,7 +14,7 @@ const html = () => new f.HTMLField({ required: true, blank: true, initial: "" })
 /**
  * Efekty (punkty zaczepienia, rules/atuty.mjs, config.EFEKTY_ATUTOW): wspólne dla atutu, zdolności i plemienia.
  * `atrybut`: nowy atrybut przy „zamiana”; `atak`: rodzaj ataku przy „bron” (config.WARUNKI_ATAKU, „” = każdy).
- * `nazwa` i `opis`: pozycja na liście akcji przy „reakcja” i „darmowe” (config.DARMOWE_DZIALANIA).
+ * `nazwa` i `opis`: pozycja na liście akcji przy „reakcja”, „darmowe” (config.DARMOWE_DZIALANIA) i „komenda” (config.KOMENDY).
  * `zaKazde` i `coIle`: premia zależna od liczby przy „pula” i „bron” (rules/atuty.mjs, wierszZaLiczbe): co się liczy
  * i za ile sztuk jest jedna premia („” = zwykła premia).
  * `prog`, `rodzajBroni`, `coIlePrzebic`: stan po trafieniu (rodzaj „stan”, rules/obrazenia.mjs → stanyZAtutow): od ilu
@@ -30,6 +30,7 @@ const efekty = () => new f.ArrayField(new f.SchemaField({
   prog: liczba(0, { min: 0 }), rodzajBroni: tekst(), coIlePrzebic: liczba(0, { min: 0 }), mnoznik: liczba(0, { min: 0 }),
   umiejetnosc: tekst(), nazwaBroni: tekst(),
   zasob: tekst(), // „darmowe”: co wydaje użycie (config.ZASOBY)
+  koszt: tekst(), // „komenda”: co płaci właściciel (config.KOSZTY_KOMENDY, pusty = akcja)
   gdy: tekst(), // automatyczny warunek efektu z „zawsze: false” (config.WARUNKI_GDY)
   rosnie: new f.BooleanField({ initial: false }) // tylko w efekcie nakładanym: mnoży się przez wynik (rules/efekty-czasowe.mjs)
 }));

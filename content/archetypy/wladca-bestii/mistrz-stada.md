@@ -3,6 +3,8 @@ typ: typ
 nazwa: Mistrz Stada
 archetyp: Władca Bestii
 ---
+*W Foundry: Zwierzęcych Towarzyszy weź z kompendium Bestiariusz i przeciągnij każdego na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci. Ramka pokazuje ich wszystkich.*
+
 ## Poziom 1 – Więź Stada
 
 Możesz mieć tylu Zwierzęcych Towarzyszy, ile wynosi twoja Intuicja. Ty i wszyscy twoi Zwierzęcy Towarzysze połączeni są Więzią Empatyczną – tworzą Stado.

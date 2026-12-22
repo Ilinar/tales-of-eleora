@@ -121,6 +121,9 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       }),
       alchemia: new f.SchemaField({ mod: liczba() }),
 
+      // Zwierzęcy Towarzysze: uuid aktorów świata (rules/towarzysze.mjs). Bestia nie ma tego pola.
+      towarzysze: new f.ArrayField(new f.StringField({ required: true, blank: false })),
+
       sakiewka: new f.SchemaField({ gryfy: liczba(), grosze: liczba() }),
       notatki: new f.SchemaField({ ekwipunek: tekst(), schowek: tekst(), bn: tekst() })
     };
@@ -181,6 +184,7 @@ export class BestiaData extends PostacData {
     zmienDomyslne("pd.start", 0);
     zmienDomyslne("atrybuty.wola.wartosc", 0);
     zmienDomyslne("atrybuty.charyzma.wartosc", 0);
+    delete schemat.towarzysze;
     schemat.bestia = new f.SchemaField({
       typ: tekst(), wystepowanie: tekst(),
       trudnosc: liczba(0, { min: 0 }),

@@ -67,14 +67,14 @@ Gdy blok z podręcznika nie zgadza się z zasadami liczenia, bestia czeka na odp
 - [x] Przegląd etapu A
 - [ ] Ikony bestii: ścieżki `icons/creatures/…` i `icons/magic/…` w plikach bestii wpisano bez Foundry, więc mogą nie
   istnieć. Na komputerze z Foundry sprawdź każdą ikonę i podmień brakujące (bez ikony Foundry pokazuje pusty obrazek).
-- [ ] A6 typy Władcy Bestii: odnośniki do grup Bestiariusza w opisach typów (Psubrat, Pan Kotów, Sokolnik,
+- [x] A6 typy Władcy Bestii: odnośniki do grup Bestiariusza w opisach typów (Psubrat, Pan Kotów, Sokolnik,
   Żmijołap, Asan, Mistrz Stada, Treser); Wierzchowiec dla Asana
 
 ## Etap B: Zwierzęcy Towarzysze
 
-- [ ] B1: miejsce „Towarzysze” na karcie postaci (przeciągnięcie bestii zapisuje powiązanie)
-- [ ] B2: Komendy jako przyciski na liście akcji właściciela, z oknem ataku bestii
-- [ ] B3: obrażenie z więzi (przycisk „Zadaj” dla drugiej strony) i test Woli przy śmierci jednej strony
-- [ ] B4: koszt więzi wpisywany ręcznie w PD
+- [x] B1: miejsce „Towarzysze” na karcie postaci (przeciągnięcie bestii zapisuje powiązanie)
+- [x] B2: Komendy jako przyciski na liście akcji właściciela, z oknem ataku bestii
+- [x] B3: obrażenie z więzi (przycisk „Zadaj” dla drugiej strony) i test Woli przy śmierci jednej strony
+- [x] B4: koszt więzi wpisywany ręcznie w PD
 - [ ] B5: zdolności typów Władcy Bestii z efektami
 - [ ] Przegląd etapu B

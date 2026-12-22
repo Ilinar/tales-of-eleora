@@ -24,6 +24,7 @@ import { podepnijRane } from "./czat/rana.mjs";
 import { wczytajPodstawoweAkcje } from "./walka/zdolnosci.mjs";
 import { zarejestrujEfektyCzasowe, podepnijNakladanie, zarejestrujHookiEfektow } from "./walka/efekty-czasowe.mjs";
 import { zarejestrujPamiec } from "./walka/pamiec.mjs";
+import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi } from "./walka/towarzysze.mjs";
 import { TWORZENIE_DOMYSLNE } from "./rules/tworzenie.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
@@ -133,6 +134,7 @@ Hooks.once("init", () => {
     `systems/${SYSTEM_ID}/templates/actor/czesci/stan.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/efekty-czasowe.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/zdolnosci-luzem.hbs`,
+    `systems/${SYSTEM_ID}/templates/actor/czesci/towarzysze.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/akcje-cechy.hbs`,
     `systems/${SYSTEM_ID}/templates/item/efekty.hbs`,
     `systems/${SYSTEM_ID}/templates/item/nakladany.hbs`,
@@ -146,6 +148,7 @@ Hooks.once("init", () => {
   zarejestrujRozwoj();
   zarejestrujEfektyCzasowe();
   zarejestrujPamiec();
+  zarejestrujTowarzyszy();
   zarejestrujNowaPostac();
   zarejestrujEksport();
 
@@ -179,6 +182,9 @@ function ustawInicjatywe(tryb) {
 Hooks.on("renderChatMessageHTML", podepnijKarte);
 Hooks.on("renderChatMessageHTML", podepnijRane);
 Hooks.on("renderChatMessageHTML", podepnijNakladanie);
+Hooks.on("renderChatMessageHTML", podepnijWiez);
+// Śmierć jednej strony Więzi Empatycznej: przyciski obrażeń i testu Woli dla drugiej (walka/towarzysze.mjs).
+Hooks.on("createActiveEffect", smiercWiezi);
 
 /**
  * Tabela ran: gdy z umierającej postaci zniknie ostatnie Krwawienie (zatamowanie, HUD, karta), sprawdza się ranę.

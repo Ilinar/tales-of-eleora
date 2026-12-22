@@ -195,6 +195,12 @@
 .eleora .lista-przedmiotow .nazwa { flex: 1; cursor: pointer; }
 .eleora .lista-przedmiotow .info { font-size: 0.8em; color: var(--el-szary); }
 
+/* Zwierzęcy Towarzysze (zakładka Archetyp): pod bestią koszt więzi i ostrzeżenia o prawach i umiejętności Zwierzęta. */
+.eleora.arkusz-postaci .towarzysze li.towarzysz-wskazowki { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; padding-left: 30px; }
+.eleora.arkusz-postaci .towarzysze .towarzysz-wskazowki .uwaga { font-size: 0.8em; color: var(--el-porazka); }
+.eleora.arkusz-postaci .towarzysze .towarzysz-wskazowki button { flex: 0 0 auto; width: auto; min-height: 20px; padding: 0 0.4rem; font-size: 0.85em; }
+.eleora.arkusz-bestii .towarzysz-wlasciciel { margin: 0.2rem 0 0; }
+
 .eleora .dodaj.nieaktywny { opacity: 0.4; }
 .eleora .krwawienia img { filter: brightness(0) opacity(0.75); border: none; }
 .eleora .lista-przedmiotow .tury { display: inline-flex; gap: 0.25rem; align-items: center; white-space: nowrap; font-size: 0.85em; }

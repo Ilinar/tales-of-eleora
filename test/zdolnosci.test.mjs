@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parsujKoszt, zdolnosciZHtml, zdolnosciBroni, zdolnosciPostaci, grupujZdolnosci, toAtak, rozdzielUlubione, pozycjaDarmowa } from "../module/rules/zdolnosci.mjs";
+import { parsujKoszt, zdolnosciZHtml, zdolnosciBroni, zdolnosciPostaci, grupujZdolnosci, toAtak, rozdzielUlubione, pozycjaDarmowa, pozycjaKomendy } from "../module/rules/zdolnosci.mjs";
 import { oczekiwaneZdolnosci } from "../module/rules/rozwoj.mjs";
 import { markdown, podzielPoziomy } from "../tools/markdown.mjs";
 import { DARMOWE_DZIALANIA, WYWOLANIA as WYWOLANIA_KODU } from "../module/config.mjs";
@@ -204,6 +204,39 @@ test("efekt „darmowe” z zasobem: pozycja wie, co wydaje (Brawurowy Popis, Ł
   assert.equal(z["Łza Życia"].wywolanie, "leczenie");
   assert.equal(pozycjaDarmowa(efekt({ zasob: "zloto" }), "X").zasob, null);
   assert.equal(pozycjaDarmowa(efekt({}), "X").zasob, null);
+});
+
+test("efekt „komenda”: pozycja tylko u postaci z towarzyszem, zamiast ramki o tej samej nazwie", () => {
+  const efekt = e => ({ rodzaj: "komenda", cel: "atak", nazwa: "", opis: "", koszt: "", ...e });
+  const opis = "<blockquote><p><strong>Atakuj </strong>(akcja Komendy)<br>Atak towarzyszem.</p></blockquote>"
+    + "<blockquote><p><strong>Teraz </strong>(reakcja Ataku Okazyjnego)<br>Atak Okazyjny towarzyszem.</p></blockquote>"
+    + "<blockquote><p><strong>Ruszaj </strong>(Komenda Ruchu)<br>Ruch towarzyszem.</p></blockquote>"
+    + "<blockquote><p><strong>Kleszcze </strong>(akcja Ataku)<br>Razem.</p></blockquote>";
+  const zdolnosc = { id: "z", name: "Komendy", type: "zdolnosc", system: { opis, zrodlo: "", poziom: 1, efekty: [
+    efekt({ nazwa: "Atakuj" }), efekt({ cel: "atakOkazyjny", nazwa: "Teraz", koszt: "reakcja" }),
+    efekt({ cel: "opis", nazwa: "Ruszaj" }), efekt({ cel: "obrona", nazwa: "Broń się", opis: "Obrona + Intuicja." }),
+    efekt({ cel: "nieznany", nazwa: "Zła" })] } };
+  // Bez towarzysza: Komend nie ma, ich ramki też nie (Teraz nie jest atakiem właściciela); zostaje zwykła ramka Kleszczy.
+  assert.deepEqual(zdolnosciPostaci({ items: [zdolnosc] }).map(x => x.nazwa), ["Kleszcze"]);
+  const lista = zdolnosciPostaci({ items: [zdolnosc], towarzysz: true });
+  const z = Object.fromEntries(lista.map(x => [x.nazwa, x]));
+  assert.deepEqual(Object.keys(z).sort(), ["Atakuj", "Broń się", "Kleszcze", "Ruszaj", "Teraz"]);
+  assert.equal(z.Atakuj.wywolanie, "komenda");
+  assert.equal(z.Atakuj.komenda, "atak");
+  assert.equal(z.Atakuj.koszt.rodzaj, "akcja");
+  assert.ok(!toAtak(z.Atakuj));
+  assert.equal(z.Teraz.koszt.rodzaj, "reakcja");
+  assert.ok(!toAtak(z.Teraz));
+  // Opis z ramki o tej nazwie, także gdy jej koszt nie jest zwykłym kosztem („Komenda Ruchu”); własny opis efektu wygrywa.
+  assert.equal(z.Atakuj.opis, "<p>Atak towarzyszem.</p>");
+  assert.equal(z.Ruszaj.opis, "<p>Ruch towarzyszem.</p>");
+  assert.equal(z["Broń się"].opis, "<p>Obrona + Intuicja.</p>");
+  assert.equal(grupujZdolnosci(lista).reakcje.map(x => x.nazwa).join(), "Teraz");
+  // Koszt: pusty i nieznany to Akcja; darmowa Komenda w grupie darmowych.
+  assert.equal(pozycjaKomendy(efekt({ koszt: "zle" }), "X").koszt.rodzaj, "akcja");
+  assert.equal(pozycjaKomendy(efekt({ koszt: "darmowa" }), "X").koszt.rodzaj, "darmowa");
+  assert.equal(pozycjaKomendy(efekt({}), "Nazwa atutu").nazwa, "Nazwa atutu");
+  assert.equal(pozycjaKomendy(efekt({ cel: "zly" }), "X"), null);
 });
 
 test("każde wbudowane działanie efektu „darmowe” istnieje w kodzie", () => {

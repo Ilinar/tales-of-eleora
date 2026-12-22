@@ -3,6 +3,8 @@ typ: typ
 nazwa: Asan
 archetyp: Władca Bestii
 ---
+*W Foundry: Bestiariusz nie ma jeszcze Wierzchowców. Do czasu ich opisania MG tworzy Wierzchowca jako nowego aktora typu „bestia” i wpisuje mu statystyki. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
+
 ## Poziom 1 – Tratowanie
 
 > **Tratowanie** (Komenda Ruchu)

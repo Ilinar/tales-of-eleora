@@ -743,8 +743,19 @@
         "zamach": "Zamach (kilka celów)",
         "mutacja": "Mutacja (Dotknięty Mgłą)",
         "poziomAtrybutu": "Wyższy atrybut",
-        "ciemnosc": "Kara za Ciemność"
+        "ciemnosc": "Kara za Ciemność",
+        "komenda": "Komenda Zwierzęcego Towarzysza"
       },
+      "celKomendy": {
+        "atak": "Atak towarzysza (jeden na turę)", "atakBezLimitu": "Atak towarzysza (bez limitu)", "atakOkazyjny": "Atak Okazyjny towarzysza",
+        "obrona": "Obrona towarzysza + jego Intuicja do twojej następnej tury", "przeczucie": "Twoja Intuicja do Obrony towarzysza (jeden atak)",
+        "opis": "Tylko opis w czacie (ruch i inne)"
+      },
+      "nazwaKomendy": "Nazwa Komendy (pusta: nazwa atutu)",
+      "nazwaKomendyOpis": "Pod tą nazwą Komenda pojawi się na liście akcji w zakładce Bitwa, gdy postać ma Zwierzęcego Towarzysza. Ramka o tej samej nazwie w opisie nie tworzy drugiej pozycji, tylko daje Komendzie opis.",
+      "kosztKomendy": "Płacisz",
+      "kosztKomendyOpis": "Co zużywa właściciel, gdy wydaje Komendę. Atak towarzysza nie zużywa Akcji bestii.",
+      "opisKomendy": "Opis w czacie (pusty: opis z ramki o tej nazwie)",
       "mnoznik": "× nowy poziom",
       "mnoznikOpis": "Koszt każdego poziomu atrybutu to ta liczba razy nowy poziom, zamiast zwykłych 10 (Wola 20). 0: zwykły koszt. Wartość obok dodaje PD za każdy poziom.",
       "celCelowania": {
@@ -1181,6 +1192,35 @@
       "juzObroniony": "Ten cel już się obronił.",
       "zaskoczonyBezReakcji": "Zaskoczona postać (także Oślepiona, atakowana z niesąsiedniego pola) nie może użyć reakcji obronnej.",
       "oslepionyNiesasiedni": "Oślepiona postać może atakować tylko przeciwników, z którymi sąsiaduje na początku rundy."
+    },
+    "Towarzysz": {
+      "lista": "Zwierzęcy Towarzysze",
+      "ktory": "Towarzysz",
+      "brak": "Ta postać nie ma Zwierzęcego Towarzysza. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp.",
+      "bezWlasnosci": "Nie masz praw właściciela do {nazwa}. Poproś MG, żeby je nadał (przycisk w ramce „Zwierzęcy Towarzysze”).",
+      "drugiAtak": "{nazwa} atakuje drugi raz w tej turze z Komendy {komenda}. Zasady pozwalają na jeden taki atak w turze.",
+      "komendaDla": "Towarzysz: {nazwa}.",
+      "obronaNalozona": "{nazwa} ma Obronę wyższą o swoją Intuicję do początku twojej następnej tury (efekt czasowy na karcie bestii).",
+      "przeczucieWskazowka": "Gdy {nazwa} się broni, zaznacz w oknie obrony wiersz Przeczucia: dodaje twoją Intuicję do Obrony przy tym jednym ataku.",
+      "wiez": "Więź Empatyczna",
+      "przyciskWiezi": "Zadaj {ile} obrażenie Ogłuszające (więź): {nazwa}",
+      "przyciskSmierci": "Zadaj {ile} obrażeń (więź): {nazwa}",
+      "przyciskWoli": "Test Woli, trudność {trudnosc}: {nazwa}",
+      "smierc": "{nazwa} ginie. Więź Empatyczna rani drugą stronę.",
+      "smiercWskazowka": "Druga strona otrzymuje {ile} obrażeń i zdaje test Woli o trudności {trudnosc}. Przy porażce gracz sam obniża Intuicję o 1 na karcie.",
+      "usuniety": "Tej bestii nie ma już w świecie",
+      "otworz": "Otwórz kartę bestii",
+      "usun": "Zerwij powiązanie (bestia zostaje w świecie)",
+      "koszt": "Koszt więzi: Trudność {trudnosc} × 5 = {pd} PD. Dopisz go w zakładce Doświadczenie, w ręcznych poprawkach.",
+      "zaMaloZwierzat": "Więź wymaga umiejętności Zwierzęta na poziomie co najmniej {trudnosc}, a postać ma {poziom}.",
+      "brakWlasnosci": "Bez praw właściciela do tej bestii: {gracze}. Nie mogą nią rzucać ani przesuwać jej żetonu.",
+      "nadajWlasnosc": "Nadaj prawa właściciela",
+      "brakNaLiscie": "Przeciągnij tu bestię z listy aktorów albo z kompendium Bestiariusza.",
+      "wskazowka": "Towarzysz nie ma własnego miejsca w inicjatywie: działa w twojej turze, na twoje Komendy (lista akcji w zakładce Bitwa). Jego żeton przesuwasz sam.",
+      "tylkoBestia": "Zwierzęcym Towarzyszem może być tylko bestia.",
+      "brakImportu": "Nie możesz dodawać aktorów do świata. Poproś MG, żeby zaimportował tę bestię z kompendium, i przeciągnij ją z listy aktorów.",
+      "wlasciciel": "Zwierzęcy Towarzysz: {nazwa}",
+      "bezInicjatywy": "Towarzysz nie ma własnego miejsca w inicjatywie: działa w turze właściciela, na jego Komendy."
     },
     "Bestia": {
       "nazwa": "Nazwa bestii",

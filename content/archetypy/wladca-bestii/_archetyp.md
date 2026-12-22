@@ -1,6 +1,32 @@
 ---
 typ: archetyp
 nazwa: Władca Bestii
+# Komendy Zwierzęcego Towarzysza: przyciski na liście akcji właściciela, gdy ma towarzysza (ramka „Towarzysze”
+# na zakładce Archetyp). Opis każdej Komendy to ramka o tej samej nazwie w treści.
+efekty:
+  # Poziom 1 – Komendy: Atakuj (atak towarzysza, jeden na turę), Ruszaj (ruch), Broń się (Obrona + Intuicja towarzysza).
+  - komenda: atak
+    nazwa: Atakuj
+    odPoziomu: 1
+  - komenda: opis
+    nazwa: Ruszaj
+    odPoziomu: 1
+  - komenda: obrona
+    nazwa: Broń się
+    odPoziomu: 1
+  # Poziom 2 – Szybkie Komendy (Reakcja właściciela): Przeczucie, Teraz (Atak Okazyjny towarzysza), Znikaj.
+  - komenda: przeczucie
+    nazwa: Przeczucie
+    koszt: reakcja
+    odPoziomu: 2
+  - komenda: atakOkazyjny
+    nazwa: Teraz
+    koszt: reakcja
+    odPoziomu: 2
+  - komenda: opis
+    nazwa: Znikaj
+    koszt: reakcja
+    odPoziomu: 2
 ---
 ### Zwierzęcy Towarzysz
 

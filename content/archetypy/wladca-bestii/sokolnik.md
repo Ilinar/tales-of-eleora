@@ -3,6 +3,8 @@ typ: typ
 nazwa: Sokolnik
 archetyp: Władca Bestii
 ---
+*W Foundry: Ptasiego Towarzysza weź z kompendium Bestiariusz, z folderu Ptaki. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
+
 ## Poziom 1 – Wspólny Cel
 
 > Twój Ptasi Towarzysz otrzymuje bonusy wynikające ze znaczników Celowania na przeciwniku. Jego ataki nie konsumują ich.

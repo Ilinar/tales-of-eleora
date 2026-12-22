@@ -9,7 +9,7 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli } from "../module/config.mjs";
+import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY } from "../module/config.mjs";
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
 import { maCzasowy, BEZ_LICZBY, bezLiczby } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
@@ -67,7 +67,9 @@ function efektDoPliku(e, { cecha = false } = {}) {
     w.mnoznik = e.mnoznik;
   }
   else if (!bezLiczby(e)) w.wartosc = e.wartosc;
-  if (rodzaj === "darmowe" && e.nazwa) w.nazwa = e.nazwa;
+  if (["darmowe", "komenda"].includes(rodzaj) && e.nazwa) w.nazwa = e.nazwa;
+  // Komenda: koszt właściciela (pusty = Akcja).
+  if (rodzaj === "komenda" && KOSZTY_KOMENDY.includes(e.koszt)) w.koszt = e.koszt;
   if (rodzaj === "darmowe" && ZASOBY[e.zasob]) w.zasob = e.zasob;
   if (maNaPoziom(e) && e.naPoziom && !(e.zaKazde && maZaKazde(e))) w.naPoziom = e.naPoziom;
   if (rodzaj === "obrazenia") w.typ = e.typ;

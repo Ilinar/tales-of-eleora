@@ -9,6 +9,8 @@
     {{#if reakcja}}<input type="text" name="{{../sciezka}}.efekty.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Atut.nazwaReakcji'}}">{{/if}}
     {{#if darmowe}}<input type="text" name="{{../sciezka}}.efekty.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Atut.nazwaDarmowego'}}" data-tooltip="EL.Atut.nazwaDarmowegoOpis">
     <label data-tooltip="EL.Zasob.zasobOpis">{{localize "EL.Zasob.zasob"}} <select name="{{../sciezka}}.efekty.{{@index}}.zasob">{{selectOptions opcjeZasobu selected=zasob}}</select></label>{{/if}}
+    {{#if komenda}}<input type="text" name="{{../sciezka}}.efekty.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Atut.nazwaKomendy'}}" data-tooltip="EL.Atut.nazwaKomendyOpis">
+    <label data-tooltip="EL.Atut.kosztKomendyOpis">{{localize "EL.Atut.kosztKomendy"}} <select name="{{../sciezka}}.efekty.{{@index}}.koszt">{{selectOptions opcjeKosztuKomendy selected=koszt}}</select></label>{{/if}}
     {{#if maWartosc}}<input type="number" name="{{../sciezka}}.efekty.{{@index}}.wartosc" value="{{wartosc}}" data-tooltip="EL.Atut.wartosc">{{/if}}
     {{#if maTyp}}<select name="{{../sciezka}}.efekty.{{@index}}.typ">{{selectOptions opcjeTypu selected=typ}}</select>{{/if}}
     {{#if maAtrybut}}<select name="{{../sciezka}}.efekty.{{@index}}.atrybut" data-tooltip="EL.Atut.atrybutZamiany">{{selectOptions @root.opcjeAtrybutowZBrakiem selected=atrybut}}</select>{{/if}}
@@ -30,6 +32,6 @@
     {{#if maGdy}}<select name="{{../sciezka}}.efekty.{{@index}}.gdy" data-tooltip="EL.Atut.gdy.opis">{{selectOptions opcjeGdy selected=gdy}}</select>{{/if}}
     <a data-action="usunWpis" data-sciezka="{{../sciezka}}.efekty" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
   </div>
-  {{#if maOpis}}<textarea name="{{../sciezka}}.efekty.{{@index}}.opis" rows="2" placeholder="{{localize (ifThen darmowe 'EL.Atut.opisDarmowego' 'EL.Atut.opisReakcji')}}">{{opis}}</textarea>{{/if}}
+  {{#if maOpis}}<textarea name="{{../sciezka}}.efekty.{{@index}}.opis" rows="2" placeholder="{{localize podpowiedzOpisu}}">{{opis}}</textarea>{{/if}}
 </div>
 {{/each}}

@@ -3,6 +3,8 @@ typ: typ
 nazwa: Pan Kotów
 archetyp: Władca Bestii
 ---
+*W Foundry: Kociego Towarzysza weź z kompendium Bestiariusz, z folderu Kotowate. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
+
 ## Poziom 1 – Koci Skok
 
 > **Skok** (reakcja Komendy)

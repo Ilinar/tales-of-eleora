@@ -317,6 +317,30 @@ export const DARMOWE_DZIALANIA = {
 };
 
 /**
+ * Komendy Zwierzęcego Towarzysza (cel efektu „komenda”, walka/towarzysze.mjs): co robi przycisk na liście akcji
+ * właściciela. Koszt (pole `koszt` efektu, KOSZTY_KOMENDY) płaci właściciel, nie towarzysz.
+ * - `atak`: okno ataku towarzysza; jeden atak tego towarzysza na turę z tej Komendy (Atakuj), więcej ostrzega;
+ * - `atakBezLimitu`: okno ataku towarzysza bez tego limitu (Komendy Ataku typów: Oślepienie, Prowokacja);
+ * - `atakOkazyjny`: Atak Okazyjny towarzyszem (Teraz);
+ * - `obrona`: Obrona towarzysza + jego Intuicja do początku następnej tury właściciela (Broń się);
+ * - `przeczucie`: Obrona towarzysza + Intuicja właściciela na jeden atak, pozycja do zaznaczenia w oknie obrony towarzysza;
+ * - `opis`: sama karta w czacie (Ruszaj, Znikaj, Rozmieszczenie).
+ */
+export const KOMENDY = {
+  atak:          { atak: true, limit: true },
+  atakBezLimitu: { atak: true },
+  atakOkazyjny:  { atak: true, okazyjny: true },
+  obrona:        {},
+  przeczucie:    {},
+  opis:          {}
+};
+/** Koszt Komendy dla właściciela (pole `koszt` efektu „komenda”; pusty = akcja). */
+export const KOSZTY_KOMENDY = ["akcja", "reakcja", "darmowa"];
+
+/** Archetyp, który ma na karcie miejsce „Towarzysze” także bez Komend (np. archetyp przeciągnięty przed ich dodaniem). */
+export const ARCHETYP_TOWARZYSZY = "Władca Bestii";
+
+/**
  * Efekty atutów (punkty zaczepienia). Atut (Item „cecha”) ma listę efektów {rodzaj, cel, wartosc, …};
  * logika jest w rules/atuty.mjs. `cele` to dozwolone wartości pola `cel` (reakcja: cel = nazwa reakcji).
  */
@@ -397,7 +421,11 @@ export const EFEKTY_ATUTOW = {
   zamiastZbroi: { cele: ["pancerz"] },
   // Ciemność (rules/atuty.mjs → karaCiemnosci): pozycja „Ciemność” w oknie ataku i w teście Percepcji. `bezKary` (bez
   // liczby): pozycja nie odejmuje kości (Nocny Łowca); `mniejszaKara`: kara mniejsza o `wartosc`, najwyżej do 0 (Srebrnooki).
-  ciemnosc: { cele: ["bezKary", "mniejszaKara"] }
+  ciemnosc: { cele: ["bezKary", "mniejszaKara"] },
+  // Komenda Zwierzęcego Towarzysza (KOMENDY): przycisk na liście akcji właściciela, gdy ma towarzysza. Pola `nazwa`
+  // (nazwa przycisku, domyślnie nazwa atutu albo zdolności), `koszt` (KOSZTY_KOMENDY) i `opis`. Ramka w opisie o tej
+  // samej nazwie nie robi drugiej pozycji. Bez liczby.
+  komenda: { cele: Object.keys(KOMENDY) }
 };
 
 /** Cele efektu „bron”, które mogą rosnąć z liczbą (pole `zaKazde`); poziomy stanu nie. */

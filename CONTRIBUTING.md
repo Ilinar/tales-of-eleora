@@ -358,6 +358,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `zamianaUmiejetnosci` | zwykła umiejętność, np. `walkaWrecz`, albo `atak` (atak bronią) | test albo atak inną umiejętnością (pole `umiejetnosc`) | `umiejetnosc` (wymagana), `rodzajBroni`, `nazwaBroni`, `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
 | `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `pelneCelowanie`, `szal`, `leczenie`, `brawura`, `zamach`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji; `zamach` przygotowuje Zamach (następny atak na kilka celów); `pelneCelowanie` kładzie 3 znaczniki Celowania naraz, `szal` nakłada Szał na postać, `leczenie` leczy 2 punkty Zdrowia, `brawura` dodaje 1 Kość Brawury; `inne` tylko pisze w czacie | `nazwa`, `opis`, `zasob` |
+| `komenda` | `atak`, `atakBezLimitu`, `atakOkazyjny`, `obrona`, `przeczucie`, `opis` | Komenda Zwierzęcego Towarzysza: przycisk na liście akcji właściciela (zakładka Bitwa), widoczny tylko u postaci z towarzyszem. `atak`: okno ataku towarzysza, jeden taki atak towarzysza na turę (drugi tylko ostrzega); `atakBezLimitu`: to samo bez liczenia; `atakOkazyjny`: Atak Okazyjny towarzysza; `obrona`: towarzysz ma Obronę wyższą o swoją Intuicję do początku następnej tury właściciela; `przeczucie`: w oknie obrony towarzysza pojawia się do zaznaczenia Intuicja właściciela; `opis`: tylko karta w czacie (ruch i inne). Właściciel płaci `koszt` | `nazwa`, `koszt`, `opis` |
 | `celowanie` | `oznaczenie`, `obrazenia`, `penetracja`, `obrona`, `precyzja` | `oznaczenie`: tyle kości przy ataku na Oznaczony cel; `obrazenia` i `penetracja`: tyle obrażeń albo przebicia Pancerza za każdy poziom Celowania zużyty w ataku; `obrona`: tyle kości Obrony za każdy poziom Celowania na atakującym; `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy postać ma założoną broń z Precyzją | `wartosc`, `zawsze` |
 | `ciemnosc` | `bezKary`, `mniejszaKara` | kara za Ciemność w oknie ataku i w teście Percepcji: `bezKary` (bez liczby) zdejmuje ją całkiem (Nocny Łowca), `mniejszaKara` zmniejsza ją o `wartosc`, najwyżej do zera (Srebrnooki) | `wartosc` (tylko `mniejszaKara`) |
 | `hartPrzeciwnika` | umiejętność testującego, np. `perswazja`, albo `test` (każdy test) | w teście spornym, w którym przeciwnik odpowiada Hartem, przeciwnik rzuca o tyle kości mniej (pozycja w oknie testu, gdy zaznaczysz przeciwnika) | `wartosc`, `zawsze` |
@@ -422,6 +423,11 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 - `nazwa` (tylko przy `darmowe`): nazwa przycisku na karcie. Bez niej przycisk nazywa się tak jak atut. Gdy atut ma
   kilka darmowych działań, każde potrzebuje innej nazwy. `opis` mówi, kiedy wolno użyć działania (widać go na karcie
   i w czacie). System nie sprawdza, czy warunek z opisu jest spełniony: pilnuje tego gracz.
+- Komenda (`komenda`, w atucie albo na poziomie archetypu i typu z `odPoziomu`): `nazwa` to nazwa przycisku. Gdy w treści
+  jest ramka o tej samej nazwie, np. „> **Oślepienie** (Komenda Ataku)”, ramka nie tworzy drugiej pozycji i daje Komendzie
+  opis. `koszt` mówi, co zużywa właściciel: `akcja` (bez pola też Akcja), `reakcja` (Szybkie Komendy) albo `darmowa`.
+  `opis` zastępuje opis z ramki. Atak towarzysza nie zużywa jego własnych Akcji. W oknie atutu Komendę ustawia się tak samo:
+  rodzaj „Komenda Zwierzęcego Towarzysza”, cel, nazwa, „Płacisz” i opis.
 - `zasob` (tylko przy `darmowe`): co wydaje jedno użycie przycisku: `brawura` (1 Kość Brawury, Brawurowy Popis) albo
   `lza` (1 Łza Svara, warianty Łez). Gdy postaci nic nie zostało, przycisk tylko o tym mówi.
 
@@ -555,6 +561,17 @@ efekty:
 efekty:
   - darmowe: inne                # Odebranie: darmowe Dobycie (opis w czacie)
     nazwa: Dobycie
+```
+
+```yaml
+efekty:
+  - komenda: atakBezLimitu       # Sokolnik: Komenda z ramki „> **Oślepienie** (Komenda Ataku)” z poziomu 5
+    nazwa: Oślepienie
+    odPoziomu: 5
+  - komenda: atakOkazyjny        # Władca Bestii: Szybka Komenda „Teraz” za Reakcję właściciela
+    nazwa: Teraz
+    koszt: reakcja
+    odPoziomu: 2
 ```
 
 **Na początku gry** (pole `poczatek`): atut może dać albo zabrać pieniądze i rzeczy, a także dać umiejętności startowe. W Foundry

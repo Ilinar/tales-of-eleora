@@ -3,6 +3,8 @@ typ: typ
 nazwa: Treser
 archetyp: Władca Bestii
 ---
+*W Foundry: Zwierzęcego Towarzysza weź z kompendium Bestiariusz. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
+
 ## Poziom 1 – Sztuczka!
 
 W ramach komendy możesz zmusić Zwierzęcego Towarzysza, aby wykonał jedną ze swych Akcji Dodatkowych.
