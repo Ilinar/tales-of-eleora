@@ -81,6 +81,14 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   ostatnim. Zmiana: `dodajCelowanieWielu` w `module/rules/celowanie.mjs`.
 - **Krwiopijca**: pozycja „Łaknienie Krwi” w oknie ataku z liczbą, którą gracz zmienia sam. Inna możliwość: licznik
   premii na broni, który system prowadzi sam. Zmiana: `content/bron/krwiopijca.md` i kod broni.
+- **Inny koszt działania** (Przemowa, Bez Słów, Odruch i inne ulgi): ulga bez warunku zaznacza się sama, a gracz
+  może ją odznaczyć; ulga z warunkiem („po Przygotowaniu”, „na końcu tury”) czeka na zaznaczenie. System liczy
+  wykonania działania w turze, a nie użyte ulgi: gdy gracz odznaczy Przemowę przy pierwszym Okrzyku, drugi Okrzyk nie
+  dostanie jej sam. Inna możliwość: liczyć tylko użyte ulgi. Zmiana: `ulgiKosztu` w `module/rules/ulgi.mjs`.
+- **Pamięć działań w turze** zapisuje się tylko u postaci, która ma jakąś ulgę. Inna możliwość: u wszystkich.
+  Zmiana: `zapiszDzialanie` w `module/walka/ulgi.mjs`.
+- **Liczba sztuk receptury** spada o 1 przy użyciu tylko wtedy, gdy była większa od 0 (0 = postać nie liczy sztuk).
+  Zmiana: `uzyjReceptury` w `module/walka/preparaty.mjs`.
 - **Drogi Mazari w oknie typu** można tylko czytać. Zdolność drogi poprawia się na karcie postaci, a zmiana wraca
   do typu. Inna możliwość: edycja poziomów dróg w oknie typu. Zmiana: `templates/item/przedmiot.hbs`.
 

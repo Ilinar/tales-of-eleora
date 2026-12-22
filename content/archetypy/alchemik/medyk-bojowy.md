@@ -2,6 +2,14 @@
 typ: typ
 nazwa: Medyk Bojowy
 archetyp: Alchemik
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 10 – Błyskawiczna Pomoc: pierwsza Pomocna Dłoń w turze darmowa.
+  - ulga: zdolnosc
+    nazwa: Pomocna Dłoń
+    koszt: darmowa
+    okres: tura
+    odPoziomu: 10
 ---
 ## Poziom 1 – Pomocna dłoń
 
@@ -49,3 +57,5 @@ Używane i podawane przez ciebie mikstury i maści mają o 1 mniej Zatrucia.
 ## Poziom 10 – Błyskawiczna Pomoc
 
 W każdej turze pierwsze użycie reakcji Pomocna Dłoń jest darmowe.
+
+*W Foundry: pierwsza Pomocna Dłoń w turze nie zużywa Reakcji, a karta w czacie pokazuje „Błyskawiczna Pomoc: Darmowa”. Kolejne zużywają Reakcję.*

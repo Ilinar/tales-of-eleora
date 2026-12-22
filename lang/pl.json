@@ -595,7 +595,17 @@
       "przeciwOpis": "Przeciw Hartowi: z zaznaczonym celem okrzyk jest testem spornym, cel odpowiada Hartem.",
       "zwykly": "Zwykły test",
       "przeciwHart": "przeciw Hartowi",
-      "zaliczenia": "Zaliczenia"
+      "zaliczenia": "Zaliczenia",
+      "wybierz": "Okrzyk",
+      "rzuc": "Rzuć",
+      "brakNaKarcie": "Postać nie ma żadnego Okrzyku. Dodaj Okrzyk na karcie postaci (zakładka Bitwa)."
+    },
+    "Ulga": {
+      "tytul": "Koszt działania",
+      "pytanie": "Co płacisz za to działanie?",
+      "wiersz": "{zrodlo}: {koszt}",
+      "zwykly": "Zwykły koszt: {koszt}",
+      "wykorzystana": "w tej turze albo rundzie już była"
     },
     "Bieg": {
       "nazwa": "Bieg",
@@ -677,6 +687,7 @@
         "magiczneGesty": "Magiczne Gesty",
         "precyzja": "Precyzja (Celowanie i przebicie za Reakcję)", "poteznyAtak": "Potężny Atak (obrażenia za Reakcję)",
         "zamach": "Zamach (następny atak na kilka celów)",
+        "okrzyk": "Okrzyk (wybór z karty postaci)", "uzyciePreparatu": "Preparat (wybór receptury, przycisk „Nałóż”)",
         "pelneCelowanie": "Celowanie (3 znaczniki naraz)", "oznaczenieWszystkich": "Oznaczenie wszystkich wskazanych przeciwników", "szal": "Szał (stan na postaci)", "leczenie": "Leczenie (2 punkty Zdrowia)",
         "brawura": "+1 Kość Brawury"
       }
@@ -755,8 +766,26 @@
         "mutacja": "Mutacja (Dotknięty Mgłą)",
         "poziomAtrybutu": "Wyższy atrybut",
         "ciemnosc": "Kara za Ciemność",
-        "komenda": "Komenda Zwierzęcego Towarzysza"
+        "komenda": "Komenda Zwierzęcego Towarzysza",
+        "ulga": "Inny koszt działania"
       },
+      "celUlgi": {
+        "okrzyk": "Okrzyk", "zdolnosc": "Zdolność z listy akcji (po nazwie)", "unik": "Unik", "parowanie": "Parowanie",
+        "obrona": "Reakcja Obronna (Unik albo Parowanie)", "komenda": "Komenda (każda albo po nazwie)",
+        "szybkaKomenda": "Szybka Komenda (za Reakcję, osobno dla każdego towarzysza)"
+      },
+      "kosztUlgiEtykieta": "Koszt",
+      "kosztUlgiOpis": "Co się zmienia: Akcja na Reakcję, darmowe zamiast Akcji albo Reakcji, tylko bez Akcji albo tylko bez Reakcji.",
+      "kosztUlgi": { "reakcja": "Reakcja zamiast Akcji", "darmowa": "darmowe", "bezAkcji": "bez Akcji", "bezReakcji": "bez Reakcji" },
+      "okresEtykieta": "Kiedy",
+      "okresOpis": "Za każdym razem albo tylko przy pierwszym takim działaniu w turze lub rundzie (z polem „co” przy co N-tym). System liczy działania w pamięci walki.",
+      "okres": { "zawsze": "za każdym razem", "tura": "pierwsze w turze", "runda": "pierwsze w rundzie" },
+      "coIleUlgi": "co",
+      "coIleUlgiOpis": "Co które działanie w okresie, np. 3: co trzeci Okrzyk w turze. 1: tylko pierwsze.",
+      "nazwaUlgi": { "zdolnosc": "Nazwa zdolności z listy akcji", "komenda": "Nazwa Komendy (pusta: każda)" },
+      "nazwaUlgiOpis": "Nazwa pozycji z listy akcji w zakładce Bitwa, dokładnie jak tam, np. „Pomocna Dłoń”.",
+      "opisUlgi": "Warunek, gdy nie działa zawsze (np. „po Przygotowaniu”); pokazuje się w oknie przy pozycji kosztu",
+      "umiejetnoscOkrzyku": "Na liście wyboru tylko Okrzyki tej umiejętności. Brak: wszystkie Okrzyki postaci.",
       "celKomendy": {
         "atak": "Atak towarzysza (jeden na turę)", "atakBezLimitu": "Atak towarzysza (bez limitu)", "atakOkazyjny": "Atak Okazyjny towarzysza",
         "obrona": "Obrona towarzysza + jego Intuicja do twojej następnej tury", "przeczucie": "Twoja Intuicja do Obrony towarzysza (jeden atak)",
@@ -823,7 +852,7 @@
         "penetracja": "Przebicie Pancerza (punkty)", "krwawienie": "Krwawienie z broni (poziomy)",
         "oszolomienie": "Oszołomienie z broni (poziomy)", "nadwyzka": "Obrażenia za przebicie ponad Pancerz",
         "obrazenia": "Dodatkowe obrażenia",
-        "atakOkazyjny": "Atak Okazyjny", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie", "oznaczenieReakcja": "Oznaczenie w ramach reakcji", "oznaczenieWszystkich": "Oznaczenie wszystkich wskazanych", "precyzja": "Precyzja",
+        "atakOkazyjny": "Atak Okazyjny", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie", "oznaczenieReakcja": "Oznaczenie w ramach reakcji", "okrzykDarmowy": "Okrzyk (darmowy)", "okrzykReakcja": "Okrzyk w ramach reakcji", "preparatReakcja": "Preparat w ramach reakcji", "oznaczenieWszystkich": "Oznaczenie wszystkich wskazanych", "precyzja": "Precyzja",
         "poteznyAtak": "Potężny Atak", "przeladowanie": "Przeładowanie", "inne": "Inne (opis w czacie)",
         "nowaUmiejetnosc": "Nauka nowej umiejętności (od zera)",
         "okrzyk": "Okrzyki", "magia": "Testy Magii (okno zaklęcia)", "okrzykWzmocnienie": "Okrzyki (mniej sukcesów na wzmocnienie)", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)",
@@ -850,7 +879,9 @@
       "brak": "Postać nie zna żadnej receptury tego rodzaju: {rodzaj}. Dodaj recepturę do karty postaci.",
       "czat": "{nazwa} używa preparatu: {preparat}.",
       "naAtakujacego": "{nazwa}: efekt preparatu {preparat} działa na atakującego ({cel}).",
-      "ugryzienie": "Tylko gdy atak był ugryzieniem."
+      "ugryzienie": "Tylko gdy atak był ugryzieniem.",
+      "brakDoUzycia": "Postać nie zna żadnej receptury, której można użyć bez Ataku. Dodaj recepturę do karty postaci.",
+      "zostalo": "zostało: {ile}"
     },
     "Pamiec": {
       "pierwszyStan": "{nazwa}: {ile} × {stan} przepada ({zrodlo}).",

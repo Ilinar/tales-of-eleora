@@ -432,7 +432,8 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `zamiana` | umiejętność, np. `walkaWrecz`, albo `unik`, `parowanie`, `szermiercza`, `zaslona` | test tej umiejętności innym atrybutem; przy `unik` i `parowanie` inny atrybut zamiast atrybutu Uniku albo premii Parowania, albo sukcesy osobnego testu; przy `szermiercza` atrybut zamiast premii broni Szermierczej; przy `zaslona` atrybut zamiast premii Tarczy w Zasłonie (pozycja w oknie obrony po użyciu Zasłony, Charyzmatyczna Obrona) | `atrybut` albo (tylko `unik`, `parowanie`) `umiejetnosc`, `zawsze` |
 | `zamianaUmiejetnosci` | zwykła umiejętność, np. `walkaWrecz`, albo `atak` (atak bronią) | test albo atak inną umiejętnością (pole `umiejetnosc`) | `umiejetnosc` (wymagana), `rodzajBroni`, `nazwaBroni`, `zawsze` |
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie; z `atak: okazyjny` przycisk otwiera okno Ataku Okazyjnego (tak zapisuj atuty, które dają Atak Okazyjny za Reakcję) | `opis`, `atak` |
-| `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `oznaczenieReakcja`, `oznaczenieWszystkich`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `pelneCelowanie`, `szal`, `leczenie`, `brawura`, `zamach`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji (`atakOkazyjny` tylko wtedy, gdy zasady mówią, że ten atak jest darmowy); `zamach` przygotowuje Zamach (następny atak na kilka celów); `pelneCelowanie` kładzie 3 znaczniki Celowania naraz, `oznaczenieReakcja` to Oznaczenie za Reakcję (grupa reakcji, Polowanie), `oznaczenieWszystkich` Oznacza wszystkich zaznaczonych przeciwników bez znacznika Celowania (Widzę was), `szal` nakłada Szał na postać, `leczenie` leczy 2 punkty Zdrowia, `brawura` dodaje 1 Kość Brawury; `inne` tylko pisze w czacie | `nazwa`, `opis`, `zasob` |
+| `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `oznaczenieReakcja`, `oznaczenieWszystkich`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `pelneCelowanie`, `szal`, `leczenie`, `brawura`, `zamach`, `okrzyk`, `okrzykReakcja`, `preparatReakcja`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji (`atakOkazyjny` tylko wtedy, gdy zasady mówią, że ten atak jest darmowy); `zamach` przygotowuje Zamach (następny atak na kilka celów); `pelneCelowanie` kładzie 3 znaczniki Celowania naraz, `oznaczenieReakcja` to Oznaczenie za Reakcję (grupa reakcji, Polowanie), `oznaczenieWszystkich` Oznacza wszystkich zaznaczonych przeciwników bez znacznika Celowania (Widzę was), `szal` nakłada Szał na postać, `leczenie` leczy 2 punkty Zdrowia, `brawura` dodaje 1 Kość Brawury; `okrzyk` to darmowy Okrzyk, a `okrzykReakcja` Okrzyk za Reakcję (grupa reakcji): gracz wybiera Okrzyk z karty postaci i rzuca; `preparatReakcja` to Preparat za Reakcję (Zawsze pod ręką): gracz wybiera recepturę postaci bez Pyłu, Petard i Rac (te wymagają Ataku), ubywa 1 sztuka, a czat pokazuje opis i przycisk „Nałóż”; `inne` tylko pisze w czacie | `nazwa`, `opis`, `zasob`, `umiejetnosc` (tylko Okrzyk) |
+| `ulga` | `okrzyk`, `zdolnosc`, `unik`, `parowanie`, `obrona`, `komenda`, `szybkaKomenda` | inny koszt działania, które już jest: pierwszy Okrzyk w turze bez Akcji (Przemowa), co trzeci Okrzyk darmowy (Swobodna Melodia), pierwsza Pomocna Dłoń w turze darmowa (Błyskawiczna Pomoc). `zdolnosc` to pozycja listy akcji o nazwie z pola `nazwa`, `obrona` to Unik albo Parowanie, `szybkaKomenda` to Komenda za Reakcję (liczona osobno dla każdego towarzysza). Okno rzutu (Okrzyk, atak, Unik, Parowanie) pokazuje pozycję kosztu, a działanie bez rzutu pyta o koszt tylko przy ulgach z warunkiem | `koszt` (obowiązkowe), `nazwa`, `okres`, `coIle`, `zawsze`, `opis` |
 | `komenda` | `atak`, `atakBezLimitu`, `atakOkazyjny`, `obrona`, `przeczucie`, `opis` | Komenda Zwierzęcego Towarzysza: przycisk na liście akcji właściciela (zakładka Bitwa), widoczny tylko u postaci z towarzyszem. `atak`: okno ataku towarzysza, jeden taki atak towarzysza na turę (drugi tylko ostrzega); `atakBezLimitu`: to samo bez liczenia; `atakOkazyjny`: Atak Okazyjny towarzysza; `obrona`: towarzysz ma Obronę wyższą o swoją Intuicję do początku następnej tury właściciela; `przeczucie`: w oknie obrony towarzysza pojawia się do zaznaczenia Intuicja właściciela; `opis`: tylko karta w czacie (ruch i inne). Właściciel płaci `koszt` | `nazwa`, `koszt`, `opis` |
 | `celowanie` | `oznaczenie`, `obrazenia`, `penetracja`, `wyrwanie`, `obrona`, `precyzja`, `wieleOznaczen`, `drugiCel`, `jedenZnacznik` | `oznaczenie`: tyle kości przy ataku na Oznaczony cel; `obrazenia` i `penetracja`: tyle obrażeń albo przebicia Pancerza za każdy poziom Celowania zużyty w ataku; `wyrwanie`: osobne obrażenia Fizyczne (tyle za każdy zużyty poziom Celowania), które Pancerz zmniejsza osobno od trafienia (Wyrwanie); `obrona`: tyle kości Obrony za każdy poziom Celowania na atakującym; `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy postać ma założoną broń z Precyzją; bez liczby i zawsze: `wieleOznaczen` (nowe Oznaczenie nie zdejmuje poprzednich, Polowanie), `drugiCel` (akcja Celowania kładzie znacznik na dwóch przeciwnikach, Podzielność Uwagi); `jedenZnacznik` (bez liczby): pozycja okna ataku, przy której atak zużywa tylko ostatni znacznik Celowania (Wybrana Ofiara, zwykle z `zawsze: false` i `gdy: celZaskoczony`) | `wartosc`, `zawsze`, `atak` |
 | `ciemnosc` | `bezKary`, `mniejszaKara` | kara za Ciemność w oknie ataku i w teście Percepcji: `bezKary` (bez liczby) zdejmuje ją całkiem (Nocny Łowca), `mniejszaKara` zmniejsza ją o `wartosc`, najwyżej do zera (Srebrnooki) | `wartosc` (tylko `mniejszaKara`) |
@@ -511,6 +512,16 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   do Obrony towarzysza” (Zasłona Towarzysza). `towarzysz: bronSie` (przy `statystyka`, `pula` i `ochrona`) dokłada premię
   do Komendy Broń się (Napięcie: +2 Pancerza). Pozycja w oknie towarzysza ma w nawiasie imię właściciela, a „× poziom”
   (`naPoziom`) liczy się z atrybutu albo umiejętności właściciela (Wyczucie Sterowania). W oknie atutu to pole „Działa u”.
+- `umiejetnosc` przy `darmowe: okrzyk` albo `okrzykReakcja`: na liście wyboru są tylko Okrzyki tej umiejętności
+  (Dowodzenie Polowe: `perswazja`). Gdy postać nie ma takiego Okrzyku, lista pokazuje wszystkie.
+- Inny koszt działania (`ulga`): `koszt` mówi, co się zmienia: `reakcja` (Reakcja zamiast Akcji), `darmowa` (nic zamiast
+  Akcji albo Reakcji), `bezAkcji` (tylko działanie za Akcję staje się darmowe) albo `bezReakcji` (tylko działanie za
+  Reakcję). `nazwa` przy `zdolnosc` jest obowiązkowa i musi być dokładnie taka jak pozycja na liście akcji, np.
+  „Pomocna Dłoń”; przy `komenda` jest opcjonalna (bez niej: każda Komenda). `okres: tura` albo `okres: runda`: ulga działa
+  tylko przy pierwszym takim działaniu w turze albo rundzie, a z `coIle: 3` przy co trzecim (Swobodna Melodia). Bez
+  `okresu` działa za każdym razem. `zawsze: false`: ulga z warunkiem (np. „po Przygotowaniu”); gracz zaznacza ją sam,
+  a warunek wpisz w `opis`. Ulga bez warunku zaznacza się sama, a gracz zawsze może ją odznaczyć (system śledzi koszty,
+  nie blokuje). Działania liczy pamięć walki od początku tury albo rundy.
 - `zasob` (tylko przy `darmowe`): co wydaje jedno użycie przycisku: `brawura` (1 Kość Brawury, Brawurowy Popis) albo
   `lza` (1 Łza Svara, warianty Łez). Gdy postaci nic nie zostało, przycisk tylko o tym mówi.
 
@@ -656,6 +667,21 @@ efekty:
     nazwa: Teraz
     koszt: reakcja
     odPoziomu: 2
+```
+
+```yaml
+efekty:
+  - ulga: okrzyk                 # Minstrel, Swobodna Melodia: co trzeci Okrzyk w turze jest darmowy
+    koszt: darmowa
+    okres: tura
+    coIle: 3
+    odPoziomu: 5
+  - ulga: zdolnosc               # Minstrel, Przygotowanie Pieśni: po Przygotowaniu Pieśń jest darmowa
+    nazwa: Pieśń
+    koszt: darmowa
+    zawsze: false
+    opis: Po użyciu Przygotowania.
+    odPoziomu: 7
 ```
 
 ```yaml

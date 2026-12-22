@@ -2,6 +2,17 @@
 typ: typ
 nazwa: Dowódca
 archetyp: Herold
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 3 – Dowodzenie Polowe: Okrzyki oparte na Perswazji w ramach reakcji (przycisk na liście reakcji).
+  - darmowe: okrzykReakcja
+    umiejetnosc: perswazja
+    opis: W dowolnym momencie tur swoich sojuszników.
+    odPoziomu: 3
+  # Poziom 7 – Przegrupowanie: darmowy Okrzyk, gdy sąsiadujący przeciwnik straci przytomność.
+  - darmowe: okrzyk
+    opis: Gdy sąsiadujący z tobą przeciwnik straci przytomność. Okrzyk dotyczy wszystkich sojuszników sąsiadujących z tym przeciwnikiem.
+    odPoziomu: 7
 ---
 ## Poziom 1 – Świeć Przykładem
 
@@ -14,6 +25,8 @@ Jeśli nie wybierzesz konkretnej postaci, twoje Ponaglenie działa na wszystkich
 ## Poziom 3 – Dowodzenie Polowe
 
 Możesz wykonywać Okrzyki oparte na Perswazji jako reakcje w dowolnym momencie tur swoich sojuszników.
+
+*W Foundry: na liście reakcji jest przycisk „Dowodzenie Polowe”. Wybierasz w nim Okrzyk oparty na Perswazji, a rzut zużywa Reakcję. System nie sprawdza, czy trwa tura sojusznika.*
 
 ## Poziom 4 – Do Obrony!
 
@@ -34,6 +47,8 @@ Gdy używasz Ponaglenia na sojuszniku sąsiadującym z przeciwnikiem, może on w
 ## Poziom 7 – Przegrupowanie
 
 Jeśli sąsiadujący z tobą przeciwnik straci przytomność, możesz wykonać darmowy Okrzyk – ten okrzyk będzie dotyczył wszystkich sąsiadujących z przeciwnikiem sojuszników.
+
+*W Foundry: wśród darmowych działań jest przycisk „Przegrupowanie”. Wybierasz w nim Okrzyk, a rzut nie zużywa Akcji. Kiedy wolno go użyć i których sojuszników dotyczy, decydujesz sam, bo system nie zna położenia żetonów.*
 
 ## Poziom 8 – Blask Odbity
 

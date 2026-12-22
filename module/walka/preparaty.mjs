@@ -4,7 +4,7 @@
  * ataku ma pozycję preparatu (karta ataku pokazuje jego efekt na celu), a po obronie czat pokazuje efekt na atakującym.
  * Obliczenia: rules/skrypty.mjs.
  */
-import { IKONY_PRZEDMIOTOW, PREPARATY_ATUTOW, RODZAJE_RECEPTUR } from "../config.mjs";
+import { IKONY_PRZEDMIOTOW, PREPARATY_ATUTOW, RODZAJE_RECEPTUR, PREPARATY_RZUCANE } from "../config.mjs";
 import { preparatyPostaci, preparatyObroncy } from "../rules/skrypty.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
@@ -71,6 +71,43 @@ export async function uzyjPreparatu(aktor, atut, { koszt = "akcja", szybki = fal
   const czas = cfg.tury > 0 ? F("EL.Efekt.ileTur", { ile: cfg.tury }) : L("EL.Efekt.bezLimitu");
   return naCzat(`<h3>${e(atut.name)}: ${e(receptura.name)}</h3><p><em>${e(L(`EL.Zdolnosc.rodzaj.${koszt}`))} · ${e(czas)}</em></p>`
     + `<p>${e(F("EL.Preparat.czat", { nazwa: aktor.name, preparat: receptura.name }))}</p>${preparat.opis ? `<p>${e(preparat.opis)}</p>` : ""}`, { aktor });
+}
+
+/**
+ * Preparat z listy akcji (efekt „darmowe: preparatReakcja”, Alchemik: Zawsze pod ręką): wybór receptury postaci poza
+ * rzucanymi (config.PREPARATY_RZUCANE: wymagają Ataku), koszt (śledzi, nie blokuje), −1 sztuka, gdy postać ma ich
+ * kilka na karcie, i karta w czacie z opisem i przyciskiem „Nałóż” efektu receptury. Na kogo działa, decyduje gracz.
+ * @param {Actor} aktor
+ * @param {{nazwa: string}} z  pozycja listy akcji
+ * @param {{koszt?: "akcja"|"reakcja"|"darmowa", szybki?: boolean, ulga?: string}} [o]  `ulga`: źródło innego kosztu
+ * @returns {Promise<ChatMessage|null>}  null: brak receptury albo zamknięte okno
+ */
+export async function uzyjReceptury(aktor, z, { koszt = "reakcja", szybki = false, ulga = "" } = {}) {
+  const receptury = aktor.items.filter(i => i.type === "receptura" && !PREPARATY_RZUCANE.includes(i.system.rodzaj))
+    .sort((a, b) => a.name.localeCompare(b.name, "pl"));
+  if (!receptury.length) {
+    ui.notifications.warn(L("EL.Preparat.brakDoUzycia"));
+    return null;
+  }
+  let receptura = receptury[0];
+  if (!szybki && receptury.length > 1) {
+    const id = await wybierzRecepture({ name: z.nazwa }, receptury);
+    if (!id) return null;
+    receptura = aktor.items.get(id) ?? receptura;
+  }
+  if (koszt === "akcja") await aktor.uzyjAkcji();
+  else if (koszt === "reakcja") await aktor.uzyjReakcji();
+  // Sztuki przy sobie: 0 znaczy, że postać ich nie liczy (śledzi, nie blokuje), więc nic nie ubywa.
+  const ilosc = receptura.system.ilosc ?? 0;
+  if (ilosc > 0) await receptura.update({ "system.ilosc": ilosc - 1 });
+  const nazwaKosztu = L(`EL.Zdolnosc.rodzaj.${koszt}`);
+  const tekstKosztu = ulga ? F("EL.Ulga.wiersz", { zrodlo: ulga, koszt: nazwaKosztu }) : nazwaKosztu;
+  const zostalo = ilosc > 0 ? F("EL.Preparat.zostalo", { ile: ilosc - 1 }) : "";
+  const opis = samTekst(receptura.system.opis);
+  const nakladanie = daneNakladania(aktor, receptura);
+  return naCzat(`<h3>${e(z.nazwa)}: ${e(receptura.name)}</h3><p><em>${e([tekstKosztu, zostalo].filter(Boolean).join(" · "))}</em></p>`
+    + `<p>${e(F("EL.Preparat.czat", { nazwa: aktor.name, preparat: receptura.name }))}</p>${opis ? `<p>${e(opis)}</p>` : ""}`,
+  { aktor, ...(nakladanie ? { nakladanie: { ...nakladanie, uzycie: true } } : {}) });
 }
 
 /** Przyciski „Nałóż” z efektem receptury (pole `czasowy`), jeśli go ma. `cele`: na kogo. */

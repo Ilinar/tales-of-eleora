@@ -39,6 +39,13 @@ efekty:
     zawsze: false
     towarzysz: rzut
     odPoziomu: 9
+  # Poziom 6 – Powrót: darmowe Oplecenie, gdy przeciwnik straci przytomność (do wyboru przy Komendzie).
+  - ulga: komenda
+    nazwa: Oplecenie
+    koszt: darmowa
+    zawsze: false
+    opis: Gdy ty albo twój Zwierzęcy Towarzysz sprawicie, że przeciwnik straci przytomność.
+    odPoziomu: 6
 ---
 *W Foundry: Wężowego Towarzysza weź z kompendium Bestiariusz, z folderu Gady. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -82,7 +89,7 @@ Gdy twój Wężowy Towarzysz jest Opleciony wokół ciebie, możesz wykonać Prz
 
 > Gdy ty bądź twój Zwierzęcy Towarzysz sprawicie, że przeciwnik straci przytomność, możesz natychmiast wykonać darmowe Oplecenie.
 
-*W Foundry: użyj przycisku „Oplecenie” i oddaj Reakcję na karcie (pole Reakcje).*
+*W Foundry: po kliknięciu Oplecenia okno pyta o koszt. Wybierz „Powrót: Darmowa”, gdy przeciwnik właśnie stracił przytomność przez ciebie albo towarzysza; wtedy Komenda nie zużywa Reakcji.*
 
 ## Poziom 7 – Wężowa Flanka
 

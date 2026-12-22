@@ -27,6 +27,14 @@ efekty:
     zawsze: false
     towarzysz: rzut
     odPoziomu: 5
+  # Poziom 9 – Do nieba: darmowe W Niebo na końcu tury (do wyboru przy Komendzie).
+  - ulga: komenda
+    nazwa: W Niebo
+    koszt: darmowa
+    okres: tura
+    zawsze: false
+    opis: Na końcu tury.
+    odPoziomu: 9
 ---
 *W Foundry: Ptasiego Towarzysza weź z kompendium Bestiariusz, z folderu Ptaki. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -85,7 +93,7 @@ Po użyciu Pikowania następny Atak twojego Ptasiego Towarzysza będzie Atakiem 
 
 Na końcu każdej tury możesz wykonać za darmo akcję W Niebo.
 
-*W Foundry: użyj przycisku „W Niebo” i oddaj Reakcję na karcie (pole Reakcje).*
+*W Foundry: po kliknięciu W Niebo okno pyta o koszt. Na końcu tury wybierz „Do nieba: Darmowa”; wtedy Komenda nie zużywa Reakcji.*
 
 ## Poziom 10 – Kleszcze z nieba
 

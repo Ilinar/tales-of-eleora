@@ -11,6 +11,7 @@ import {
 import { atakuj } from "./atak.mjs";
 import { testAtrybutu } from "./testy.mjs";
 import { kartaZdolnosci } from "./zdolnosci.mjs";
+import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -49,7 +50,9 @@ async function zaplac(aktor, rodzaj) {
 /**
  * Komenda z listy akcji właściciela (efekt „komenda”, config.KOMENDY). Atak otwiera okno ataku towarzysza z jego
  * żetonu, „obrona” nakłada na towarzysza efekt czasowy, reszta (Ruszaj, Szybkie Komendy) tylko karta w czacie.
- * Właściciel płaci koszt Komendy; atak towarzysza nie zużywa jego Akcji.
+ * Właściciel płaci koszt Komendy; atak towarzysza nie zużywa jego Akcji. Inny koszt z efektu „ulga” (Bez Słów, Trening
+ * Obronny, Do nieba) działa sam albo do wyboru w oknie (walka/ulgi.mjs). Szybka Komenda to Komenda za Reakcję; liczy się
+ * osobno dla każdego towarzysza.
  * @param {Actor} aktor  właściciel
  * @param {object} z     pozycja z listy (rules/zdolnosci.mjs, `komenda`: cel efektu)
  */
@@ -61,7 +64,13 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
   const towarzysz = await wybierzTowarzysza(towarzysze, z.nazwa);
   if (!towarzysz) return null;
   const def = KOMENDY[z.komenda] ?? {};
-  const rodzaj = z.koszt?.rodzaj ?? "akcja";
+  const zwykly = z.koszt?.rodzaj ?? "akcja";
+  // Komenda darmowa z natury (Kleszcze) nie liczy się do ulg „pierwsza w turze” (Bez Słów): pusta lista, bez zapisu.
+  const co = zwykly === "darmowa" ? [] : [{ cel: "komenda", nazwa: z.nazwa },
+    ...(zwykly === "reakcja" ? [{ cel: "szybkaKomenda", klucz: `szybkaKomenda:${towarzysz.uuid}` }] : [])];
+  const wybrany = await wybierzKoszt(aktor, co, zwykly, { szybki });
+  if (!wybrany) return null;
+  const { koszt: rodzaj, zrodlo: ulga } = wybrany;
   const dopisek = F("EL.Towarzysz.komendaDla", { nazwa: towarzysz.name });
 
   if (def.atak) {
@@ -76,7 +85,10 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
       szybki, koszt: "darmowa", okazyjny: !!def.okazyjny,
       zdolnosc: { nazwa: z.nazwa, opis: z.opis, nakladanie: null, skrypt: "", itemId: "" }
     });
-    if (wynik) await zaplac(aktor, rodzaj);
+    if (wynik) {
+      await zaplac(aktor, rodzaj);
+      await zapiszDzialanie(aktor, co);
+    }
     return wynik;
   }
 
@@ -96,12 +108,14 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
       }
     }]);
     await zaplac(aktor, rodzaj);
-    return kartaZdolnosci(aktor, z, rodzaj, { dopisek: `${dopisek} ${F("EL.Towarzysz.obronaNalozona", { nazwa: towarzysz.name })}` });
+    await zapiszDzialanie(aktor, co);
+    return kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: `${dopisek} ${F("EL.Towarzysz.obronaNalozona", { nazwa: towarzysz.name })}` });
   }
 
   await zaplac(aktor, rodzaj);
+  await zapiszDzialanie(aktor, co);
   const przeczucie = z.komenda === "przeczucie" ? ` ${F("EL.Towarzysz.przeczucieWskazowka", { nazwa: towarzysz.name })}` : "";
-  return kartaZdolnosci(aktor, z, rodzaj, { dopisek: `${dopisek}${przeczucie}` });
+  return kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: `${dopisek}${przeczucie}` });
 }
 
 /* ---------- Więź Empatyczna ---------- */

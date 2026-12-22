@@ -33,6 +33,24 @@ efekty:
     koszt: darmowa
     opis: "Atak Zwierzęcego Towarzysza w ramach Kleszczy: na tego samego przeciwnika, w tym samym momencie co twój Atak."
     odPoziomu: 5
+  # Poziom 4 – Trening Obronny: pierwsza Szybka Komenda (za Reakcję) danemu towarzyszowi w turze darmowa.
+  - ulga: szybkaKomenda
+    koszt: darmowa
+    okres: tura
+    odPoziomu: 4
+  # Poziom 8 – Wyostrzone Zmysły: po Przygotowaniu pierwsze Przeczucie w rundzie bez Reakcji (do wyboru przy Komendzie).
+  - ulga: komenda
+    nazwa: Przeczucie
+    koszt: bezReakcji
+    okres: runda
+    zawsze: false
+    opis: Po użyciu akcji Przygotowania.
+    odPoziomu: 8
+  # Poziom 10 – Bez Słów: jedna darmowa Komenda w turze.
+  - ulga: komenda
+    koszt: darmowa
+    okres: tura
+    odPoziomu: 10
 ---
 ### Zwierzęcy Towarzysz
 
@@ -82,7 +100,7 @@ Trenujesz swojego towarzysza. Możesz podnieść dwa wybrane przez siebie jego a
 
 Pierwsza Szybka Komenda wydana danemu Zwierzęcemu Towarzyszowi w każdej turze jest darmowa.
 
-*W Foundry: system tego nie liczy. Po pierwszej Szybkiej Komendzie w turze oddaj Reakcję na karcie (pole Reakcje).*
+*W Foundry: pierwsza Szybka Komenda (Przeczucie, Teraz, Znikaj i inne Komendy za Reakcję) wydana danemu towarzyszowi w turze nie zużywa Reakcji. System liczy to osobno dla każdego towarzysza, a karta w czacie pokazuje „Trening Obronny: Darmowa”.*
 
 ## Poziom 5 – Kleszcze
 
@@ -107,7 +125,7 @@ Gdy twój towarzysz sąsiaduje z przeciwnikiem, twoje ataki traktowane są tak, 
 
 Po użyciu akcji Przygotowania pierwsze użycie Przeczucia w tej rundzie nie zużywa reakcji.
 
-*W Foundry: system tego nie liczy. Po takim Przeczuciu oddaj Reakcję na karcie (pole Reakcje).*
+*W Foundry: po kliknięciu Przeczucia okno pyta o koszt. Wybierz „Wyostrzone Zmysły: Darmowa”, jeśli wcześniej użyłeś Przygotowania; wtedy Przeczucie nie zużywa Reakcji. Po pierwszym Przeczuciu w rundzie pozycja ma dopisek, że już była.*
 
 ## Poziom 9 – Trening Towarzysza
 
@@ -119,4 +137,4 @@ Trenujesz swojego towarzysza. Możesz podnieść dwa wybrane przez siebie jego a
 
 W każdej turze możesz wykonać jedną darmową Komendę.
 
-*W Foundry: system tego nie liczy. Po pierwszej Komendzie w turze oddaj Akcję albo Reakcję na karcie.*
+*W Foundry: pierwsza Komenda w turze nie zużywa Akcji ani Reakcji, a karta w czacie pokazuje „Bez Słów: Darmowa”. Komendy darmowe z natury (atak towarzysza w Kleszczach) się nie liczą.*

@@ -1,0 +1,79 @@
+/**
+ * Inny koszt działania (efekt „ulga”, config.KOSZTY_ULGI): pierwszy Okrzyk w turze bez Akcji (Przemowa), co trzeci
+ * Okrzyk darmowy (Swobodna Melodia), pierwszy Grad Ciosów w turze bez Reakcji (Wir Pięści), darmowy Unik raz na rundę
+ * (Odruch), darmowa Komenda (Bez Słów). Okno rzutu dostaje pozycje kosztu (jedna do zaznaczenia), a działanie bez rzutu
+ * pyta o koszt przed użyciem (walka/ulgi.mjs). Ekonomia akcji śledzi, nie blokuje: gracz może zawsze odznaczyć albo
+ * zaznaczyć inną pozycję.
+ *
+ * Działanie opisuje lista „czym jest” (Dzialanie): np. Okrzyk z reakcji Zamęt to [{cel: "okrzyk"}, {cel: "zdolnosc",
+ * nazwa: "Zamęt"}]. Licznik „które to działanie w turze” bierze się z pamięci walki (rules/pamiec.mjs, zdarzenia).
+ * Bez globali Foundry.
+ */
+import { KOSZTY_ULGI, OKRESY_ULGI } from "../config.mjs";
+
+const n = v => Number(v) || 0;
+const norm = s => String(s ?? "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
+
+/**
+ * @typedef {{cel: string, nazwa?: string, klucz?: string}} Dzialanie
+ *   `cel`: okrzyk | zdolnosc | unik | parowanie | obrona | komenda | szybkaKomenda (cele efektu „ulga”);
+ *   `nazwa`: nazwa pozycji listy akcji albo Komendy; `klucz`: klucz licznika, gdy inny niż cel (Szybka Komenda liczy
+ *   się osobno dla każdego towarzysza: „szybkaKomenda:<uuid>”)
+ */
+
+/** Klucze zdarzeń, które zapisuje w pamięci to działanie: cel (albo `klucz`) i cel z nazwą. */
+export function zdarzeniaDzialania(co = []) {
+  return [...new Set(co.flatMap(c => [c.klucz || c.cel, ...(c.nazwa ? [`${c.cel}:${norm(c.nazwa)}`] : [])]))];
+}
+
+/** Klucz licznika, który sprawdza efekt przy tym działaniu: z nazwą efektu liczą się tylko działania o tej nazwie. */
+const kluczEfektu = (e, c) => e.nazwa ? `${c.cel}:${norm(e.nazwa)}` : (c.klucz || c.cel);
+
+/** Efekt pasuje do działania: ten sam cel i (gdy efekt ma nazwę) ta sama nazwa; „zdolnosc” zawsze z nazwą. */
+const pasuje = (e, c) => e.cel === c.cel && (e.nazwa ? norm(e.nazwa) === norm(c.nazwa) : e.cel !== "zdolnosc");
+
+/**
+ * Ulgi kosztu dla działania.
+ * @param {object[]} efekty  efekty atutów postaci (efektyAtutow: z `zrodlo`)
+ * @param {Dzialanie[]} co   czym jest działanie
+ * @param {"akcja"|"reakcja"|"darmowa"} koszt  zwykły koszt
+ * @param {(klucz: string, okres: string) => number} [ile]  ile takich działań już było w tej turze („tura”) albo
+ *   rundzie („runda”); bez pamięci (poza walką) 0
+ * @returns {{zrodlo: string, opis: string, koszt: string, warunkowa: boolean, wykorzystana: boolean, auto: boolean}[]}
+ *   `koszt`: koszt po zmianie; `warunkowa`: gracz zaznacza sam (`zawsze: false` albo zamiana na Reakcję, czyli wybór);
+ *   `wykorzystana`: okres już minął dla tego działania (np. to drugi Okrzyk w turze); `auto`: zaznaczona od razu
+ *   (najwyżej jedna: pierwsza darmowa, potem pierwsza za Reakcję). Najpierw darmowe.
+ */
+export function ulgiKosztu(efekty = [], co = [], koszt = "akcja", ile = () => 0) {
+  const wynik = [];
+  for (const e of efekty) {
+    if (e?.rodzaj !== "ulga") continue;
+    const k = KOSZTY_ULGI[e.koszt];
+    if (!k?.z.includes(koszt)) continue;
+    const c = co.find(x => pasuje(e, x));
+    if (!c) continue;
+    let wykorzystana = false;
+    if (OKRESY_ULGI.includes(e.okres)) {
+      const nr = n(ile(kluczEfektu(e, c), e.okres)) + 1;
+      wykorzystana = n(e.coIle) > 1 ? nr % e.coIle !== 0 : nr > 1;
+    }
+    wynik.push({ zrodlo: e.zrodlo ?? "", opis: e.opis ?? "", koszt: k.na, warunkowa: e.zawsze === false || k.na === "reakcja",
+      wykorzystana, auto: false });
+  }
+  wynik.sort((a, b) => (a.koszt === "darmowa" ? 0 : 1) - (b.koszt === "darmowa" ? 0 : 1));
+  const auto = wynik.find(u => !u.warunkowa && !u.wykorzystana);
+  if (auto) auto.auto = true;
+  return wynik;
+}
+
+/**
+ * Koszt po wyborze w oknie rzutu: zaznaczona pozycja z polem `ulga` (koszt po zmianie) albo zwykły koszt.
+ * @returns {{koszt: string, zrodlo: string}}
+ */
+export function kosztZWierszy(wiersze = [], koszt = "akcja") {
+  const w = wiersze.find(x => x.aktywne && x.ulga);
+  return w ? { koszt: w.ulga, zrodlo: w.zrodloUlgi ?? "" } : { koszt, zrodlo: "" };
+}
+
+/** Czy postać ma jakiś efekt „ulga” (tylko wtedy pamięć zapisuje jej działania). */
+export const maUlgi = (efekty = []) => efekty.some(e => e?.rodzaj === "ulga");

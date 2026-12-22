@@ -239,7 +239,9 @@ export const WYWOLANIA = {
   oznaczenieWszystkich: "EL.Zdolnosc.wywolanie.oznaczenieWszystkich",
   szal: "EL.Zdolnosc.wywolanie.szal",
   leczenie: "EL.Zdolnosc.wywolanie.leczenie",
-  brawura: "EL.Zdolnosc.wywolanie.brawura"
+  brawura: "EL.Zdolnosc.wywolanie.brawura",
+  okrzyk: "EL.Zdolnosc.wywolanie.okrzyk",
+  uzyciePreparatu: "EL.Zdolnosc.wywolanie.uzyciePreparatu"
 };
 
 /** Zdrowie odzyskiwane działaniem „leczenie” (Łza Życia). */
@@ -318,8 +320,34 @@ export const DARMOWE_DZIALANIA = {
   szal:          { koszt: "darmowe działanie", wywolanie: "szal" },
   leczenie:      { koszt: "darmowe działanie", wywolanie: "leczenie" },
   brawura:       { koszt: "darmowe działanie", wywolanie: "brawura" },
+  // Okrzyk z karty postaci (wybór w oknie, pole `umiejetnosc` efektu zawęża listę): za darmo (Drwina) albo w ramach
+  // reakcji (Wybrany Okrzyk, Prowokacja). Nazwa pozycji liczy się jako zdolność dla efektu „ulga” (Wyzywająca Postawa).
+  okrzyk:        { koszt: "darmowy Okrzyk", wywolanie: "okrzyk" },
+  okrzykReakcja: { koszt: "reakcja Okrzyku", wywolanie: "okrzyk" },
+  // Preparat z panelu Alchemii w ramach reakcji (Zawsze pod ręką): wybór receptury bez rzucanych (PREPARATY_RZUCANE).
+  preparatReakcja: { koszt: "reakcja Interakcji", wywolanie: "uzyciePreparatu" },
   inne:          { koszt: "darmowe działanie", wywolanie: null }
 };
+
+/** Cele efektu „darmowe”, które kosztują Reakcję (pozycja w grupie reakcji, nie darmowych). */
+export const DARMOWE_ZA_REAKCJE = ["oznaczenieReakcja", "okrzykReakcja", "preparatReakcja"];
+
+/** Rodzaje receptur, których preparat się rzuca (wymaga Ataku): nie ma ich na liście „Zawsze pod ręką”. */
+export const PREPARATY_RZUCANE = ["pyl", "petarda", "raca"];
+
+/**
+ * Inny koszt działania (efekt „ulga”, rules/ulgi.mjs): pole `koszt` efektu mówi, co się zmienia. `z`: przy jakim zwykłym
+ * koszcie efekt działa, `na`: koszt po zmianie. `reakcja`: Akcja zamienia się w Reakcję; `darmowa`: Akcja albo Reakcja
+ * przestaje kosztować; `bezAkcji`: tylko Akcja („nie zużywa akcji”, Przemowa); `bezReakcji`: tylko Reakcja (Wir Pięści).
+ */
+export const KOSZTY_ULGI = {
+  reakcja:    { z: ["akcja"], na: "reakcja" },
+  darmowa:    { z: ["akcja", "reakcja"], na: "darmowa" },
+  bezAkcji:   { z: ["akcja"], na: "darmowa" },
+  bezReakcji: { z: ["reakcja"], na: "darmowa" }
+};
+/** Pole `okres` efektu „ulga”: działa samo przy pierwszym takim działaniu w turze albo w rundzie (z `coIle`: co które). */
+export const OKRESY_ULGI = ["tura", "runda"];
 
 /**
  * Komendy Zwierzęcego Towarzysza (cel efektu „komenda”, walka/towarzysze.mjs): co robi przycisk na liście akcji
@@ -389,6 +417,13 @@ export const EFEKTY_ATUTOW = {
   // Pola `nazwa` (nazwa pozycji, domyślnie nazwa atutu) i `opis` (kiedy wolno), np. Bum, Kwiat, Odebranie.
   // `zasob` (ZASOBY): użycie wydaje 1 Kość Brawury albo 1 Łzę Svara (Brawurowy Popis, Łzy Svara).
   darmowe:    { cele: Object.keys(DARMOWE_DZIALANIA) },
+  // Inny koszt działania, które już jest (rules/ulgi.mjs): okno rzutu albo pytanie przed użyciem ma pozycję kosztu.
+  // Cel: `okrzyk` (każdy Okrzyk), `zdolnosc` (pozycja listy akcji o nazwie z pola `nazwa`, np. Grad Ciosów), `unik`,
+  // `parowanie`, `obrona` (Unik albo Parowanie), `komenda` (każda albo o nazwie z `nazwa`), `szybkaKomenda` (Komenda
+  // za Reakcję, liczona osobno dla każdego towarzysza). `koszt` (KOSZTY_ULGI): co się zmienia. `okres` (OKRESY_ULGI):
+  // działa samo przy pierwszym takim działaniu w turze albo rundzie, a z `coIle` przy co którymś (Swobodna Melodia);
+  // bez okresu działa samo zawsze. `zawsze: false`: gracz zaznacza sam (warunek w `opis`). Bez liczby.
+  ulga:       { cele: ["okrzyk", "zdolnosc", "unik", "parowanie", "obrona", "komenda", "szybkaKomenda"] },
   // Celowanie (rules/atuty.mjs → wierszeCelowaniaZAtutow): `oznaczenie` +kości przy ataku na Oznaczony cel (Wyraźny
   // Znak), `obrazenia`/`penetracja` +wartość za każdy poziom Celowania zużyty w ataku, `wyrwanie` osobne obrażenia
   // Fizyczne (wartość za każdy zużyty poziom), które Pancerz zmniejsza osobno od trafienia (Wyrwanie), `obrona` +kości Obrony za każdy
@@ -461,7 +496,7 @@ export const CELOWANIE_W_ATAKU = ["oznaczenie", "obrazenia", "penetracja", "wyrw
 /** Rodzaje efektów ze stałą premią na karcie: przy `zawsze: false` działają tylko przy włączonej sytuacji atutu albo zdolności postaci. */
 export const RODZAJE_STALE = ["statystyka", "ochrona", "limit", "pierwszeTrafienie"];
 
-const RODZAJE_Z_ZAWSZE = ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci", "trudnosc", ...RODZAJE_STALE];
+const RODZAJE_Z_ZAWSZE = ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci", "trudnosc", "ulga", ...RODZAJE_STALE];
 
 /**
  * Czy efekt może mieć `zawsze: false` (pozycja do zaznaczenia w oknie rzutu). Stałe premie (RODZAJE_STALE) tylko

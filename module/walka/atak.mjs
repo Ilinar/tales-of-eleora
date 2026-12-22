@@ -17,6 +17,8 @@ import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wiers
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
+import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji } from "../rules/celowanie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
@@ -276,8 +278,10 @@ function zaznaczoneCele(aktor) {
  * @param {boolean} [o.okazyjny]  to Atak Okazyjny (atuty z warunkiem „okazyjny”); domyślnie, gdy kosztuje Reakcję
  * @param {{nazwa: string, opis: string, nakladanie?: object}|null} [o.zdolnosc]  zdolność z listy akcji (tytuł, opis
  *   i efekt nakładany na trafiony cel)
+ * @param {{cel: string, nazwa?: string}[]} [o.ulgi]  działanie dla efektów „ulga” (rules/ulgi.mjs): pozycje kosztu
+ *   w oknie, np. Wir Pięści dla Gradu Ciosów; zaznaczona zmienia to, co ubywa
  */
-export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcja", zdolnosc = null, okazyjny = koszt === "reakcja" } = {}) {
+export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcja", zdolnosc = null, okazyjny = koszt === "reakcja", ulgi = [] } = {}) {
   const bron = daneBroni(item, aktor);
   const cele = zaznaczoneCele(aktor);
   // Oślepiony atakuje tylko sąsiednie cele (śledzi, nie blokuje: samo ostrzeżenie).
@@ -296,7 +300,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const wynik = await przeprowadzTest(aktor, {
     tytul: `${zdolnosc?.nazwa ?? game.i18n.localize(koszt === "reakcja" ? "EL.Atak.okazyjny" : "EL.Atak.tytul")}: ${bron.nazwa}`,
     podtytul: cele.length ? cele.map(c => c.nazwa).join(", ") : game.i18n.localize("EL.Karta.brakCelu"),
-    wiersze: wierszeAtaku(aktor, item, bron, cele, { okazyjny, zdolnosc }),
+    wiersze: [...wierszeAtaku(aktor, item, bron, cele, { okazyjny, zdolnosc }), ...(ulgi.length ? wierszeUlg(aktor, ulgi, koszt) : [])],
     szybki, rodzaj: "atak", trudnosc: false,
     uwaga: !cele.length ? game.i18n.localize("EL.Atak.bezCeluUwaga")
       : cele.length > limitCelow ? game.i18n.format("EL.Atak.zaDuzoCelow", { ile: cele.length, limit: limitCelow }) : "",
@@ -349,8 +353,9 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   });
   if (!wynik) return null;
 
-  // Po ataku: Akcja (albo Reakcja), amunicja, Celowanie na atakowanym celu (z Oznaczeniem zostaje 1).
+  // Po ataku: Akcja (albo Reakcja, albo nic po uldze), amunicja, Celowanie na atakowanym celu (z Oznaczeniem zostaje 1).
   const zmiany = {};
+  if (ulgi.length) koszt = kosztZWierszy(wynik.wybor?.wiersze ?? [], koszt).koszt;
   if (koszt === "akcja") zmiany["system.akcje.wartosc"] = aktor.system.akcje.wartosc - 1;
   else if (koszt === "reakcja") zmiany["system.reakcje.wartosc"] = aktor.system.reakcje.wartosc - 1;
   const cele0 = aktor.system.walka.cele ?? [];
@@ -361,6 +366,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   // Zamach działa na jeden atak.
   if (aktor.system.walka.zamach) zmiany["system.walka.zamach"] = false;
   await aktor.update(zmiany);
+  if (ulgi.length) await zapiszDzialanie(aktor, ulgi);
   // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach.
   const zmianyBroni = {};
   if (item && item.system.amunicja > 0) zmianyBroni["system.amunicja"] = item.system.amunicja - 1;
@@ -505,7 +511,8 @@ export async function zuzyjRozproszenie(aktor) {
 /**
  * Rzut obrony z karty postaci: zwykły test puli obrony, bez ataku i bez testu spornego
  * (z atakiem można go połączyć z menu czatu, czat/menu-sporu.mjs). Zawsze rzut, także w trybie „stały próg”.
- * Unik i Parowanie zużywają Reakcję (śledzi, nie blokuje).
+ * Unik i Parowanie zużywają Reakcję (śledzi, nie blokuje), chyba że w oknie zaznaczono ulgę (efekt „ulga”: Odruch,
+ * Gotowość).
  * @param {"obrona"|"unik"|"parowanie"} reakcja
  */
 export async function rzutObrony(aktor, reakcja = "obrona", { szybki = false } = {}) {
@@ -515,12 +522,25 @@ export async function rzutObrony(aktor, reakcja = "obrona", { szybki = false } =
     return ui.notifications.warn(game.i18n.localize("EL.Uwaga.zaskoczonyBezReakcji"));
   }
   const wynik = await przeprowadzTest(aktor, {
-    tytul: game.i18n.localize("EL.Reakcja." + reakcja), wiersze: wierszeObrony(aktor, reakcja), szybki,
+    tytul: game.i18n.localize("EL.Reakcja." + reakcja), wiersze: [...wierszeObrony(aktor, reakcja), ...wierszeUlgObrony(aktor, reakcja)], szybki,
     rodzaj: "obrona", trudnosc: false, minimum: minimumObrony(aktor),
     dodatki: { opis: opisObrony(aktor), reakcja, obronca: stanObroncy(aktor, reakcja) }
   });
-  if (wynik && reakcjaZuzywa) await aktor.uzyjReakcji();
+  if (wynik && reakcjaZuzywa) await zaplacZaObrone(aktor, reakcja, wynik.wybor?.wiersze);
   return wynik;
+}
+
+/** Działanie Uniku albo Parowania dla efektów „ulga” (cel unik | parowanie albo obrona: każda Reakcja Obronna). */
+const ulgiObrony = reakcja => [{ cel: reakcja }, { cel: "obrona" }];
+
+/** Pozycje kosztu w oknie obrony: tylko Unik i Parowanie zużywają Reakcję. */
+const wierszeUlgObrony = (aktor, reakcja) =>
+  reakcja === "unik" || reakcja === "parowanie" ? wierszeUlg(aktor, ulgiObrony(reakcja), "reakcja") : [];
+
+/** Reakcja za Unik albo Parowanie (nic, gdy w oknie zaznaczono ulgę) i zapis w pamięci walki. */
+async function zaplacZaObrone(aktor, reakcja, wiersze = []) {
+  if (kosztZWierszy(wiersze, "reakcja").koszt === "reakcja") await aktor.uzyjReakcji();
+  await zapiszDzialanie(aktor, ulgiObrony(reakcja));
 }
 
 /**
@@ -554,13 +574,15 @@ export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, nie
   }
 
   let obrona;
+  let wybraneWiersze = [];
   const tytul = `${game.i18n.localize("EL.Reakcja." + reakcja)}: ${aktor.name}`;
-  const wiersze = wierszeObrony(aktor, reakcja, atakujacy);
+  const wiersze = [...wierszeObrony(aktor, reakcja, atakujacy), ...wierszeUlgObrony(aktor, reakcja)];
   const minimum = minimumObrony(aktor);
   if (game.settings.get(SYSTEM_ID, "trybObrony") === "prog") {
     // Stały próg: bez rzutu, karta obrony pokazuje próg z rozbiciem.
     const wybor = szybki ? bezOkna(wiersze) : await oknoTestu({ tytul, wiersze, trudnosc: false, wsparcie: false });
     if (!wybor) return null;
+    wybraneWiersze = wybor.wiersze;
     const suma = sumaPuli(wybor.wiersze);
     const prog = Math.max(minimum, suma);
     obrona = { ...migawka, sukcesy: prog };
@@ -578,9 +600,10 @@ export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, nie
       dodatki: { odpowiedz, opis: opisObrony(aktor) }
     });
     if (!wynik) return null;
+    wybraneWiersze = wynik.wybor?.wiersze ?? [];
     obrona = { ...migawka, sukcesy: wynik.ocena.sukcesy, wiadomosc: wynik.message.id };
   }
-  if (zuzywaReakcje) await aktor.uzyjReakcji();
+  if (zuzywaReakcje) await zaplacZaObrone(aktor, reakcja, wybraneWiersze);
   return obrona;
 }
 

@@ -2,6 +2,21 @@
 typ: typ
 nazwa: Truciciel
 archetyp: Alchemik
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 6 – Szybkie: darmowe Do Krwiobiegu przy Reakcji Bojowej (do wyboru przy użyciu).
+  - ulga: zdolnosc
+    nazwa: Do Krwiobiegu
+    koszt: darmowa
+    zawsze: false
+    opis: Gdy używasz Reakcji Bojowej.
+    odPoziomu: 6
+  # Poziom 9 – Odruch: pierwsze Do Krwiobiegu w turze darmowe.
+  - ulga: zdolnosc
+    nazwa: Do Krwiobiegu
+    koszt: darmowa
+    okres: tura
+    odPoziomu: 9
 ---
 ## Poziom 1 – Ukłucie
 
@@ -29,6 +44,8 @@ Zawsze gdy nakładasz Truciznę na swoją broń, jesteś traktowany tak, jakbyś
 
 Zawsze gdy używasz Reakcji Bojowej, możesz wykonać darmowe Do Krwiobiegu.
 
+*W Foundry: po kliknięciu Do Krwiobiegu na liście reakcji okno pyta o koszt. Wybierz „Szybkie: Darmowa”, gdy właśnie użyłeś Reakcji Bojowej; wtedy Do Krwiobiegu nie zużywa Reakcji.*
+
 ## Poziom 7 – Przestudiowany efekt
 
 Doskonale wiesz, jak wykorzystać efekt, który wywoła twoja trucizna – zawsze gdy twój atak aplikuje truciznę, możesz położyć jeden znacznik Celowania na celu za każdą zaaplikowaną dawkę.
@@ -40,6 +57,8 @@ Gdy w jednej turze przeciwnik zostanie dotknięty dwiema różnymi użytymi prze
 ## Poziom 9 – Odruch
 
 Pierwsza reakcja Do Krwiobiegu w każdej turze jest darmowa.
+
+*W Foundry: pierwsze Do Krwiobiegu w turze nie zużywa Reakcji. Gdy masz też Szybkie, okno kosztu ma „Odruch: Darmowa” zaznaczone przy pierwszym użyciu w turze.*
 
 ## Poziom 10 – Mistrz Trucia
 

@@ -9,7 +9,7 @@ import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudn
 import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
 import { dodajCelowanie, dodajCelowanieWielu, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
 import { celowanieJakPrecyzja, celeZamachu, wieleOznaczen, celeAkcjiCelowania } from "../rules/atuty.mjs";
-import { pamiecWalki, pierwszyStan, odczytajPamiec } from "../rules/pamiec.mjs";
+import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapiszZdarzenia, ileZdarzen } from "../rules/pamiec.mjs";
 import { partnerzyWiezi } from "../rules/towarzysze.mjs";
 
 export class EleoraActor extends Actor {
@@ -602,6 +602,29 @@ export class EleoraActor extends Actor {
   /** Zapisz pamięć walki w całości: jako tekst JSON, bo obiekt we fladze setFlag scaliłby ze starym. */
   async zapiszPamiec(pamiec) {
     if (pamiec) await this.setFlag(SYSTEM_ID, "pamiec", JSON.stringify(pamiec));
+  }
+
+  /** Klucze tury i rundy walki z pamięci (do liczenia zdarzeń); puste poza walką. */
+  #kluczeZdarzen(pamiec) {
+    const walka = pamiec ? game.combats.get(pamiec.walka) : null;
+    return { tura: kluczTury(walka), runda: kluczRundy(walka) };
+  }
+
+  /**
+   * Licznik własnych zdarzeń w tej turze i rundzie (rules/pamiec.mjs, ileZdarzen): funkcja (zdarzenie, okres) => liczba.
+   * Poza walką zawsze 0.
+   */
+  licznikZdarzen() {
+    const pamiec = this.pamiec;
+    const klucze = this.#kluczeZdarzen(pamiec);
+    return (zdarzenie, okres) => ileZdarzen(pamiec, zdarzenie, okres, klucze);
+  }
+
+  /** Zapisz własne zdarzenia w pamięci walki (np. „okrzyk”, „unik”); poza walką nic. */
+  async zapiszZdarzenia(zdarzenia) {
+    const pamiec = this.pamiec;
+    if (!pamiec || !zdarzenia?.length) return;
+    await this.zapiszPamiec(zapiszZdarzenia(pamiec, zdarzenia, this.#kluczeZdarzen(pamiec)));
   }
 
   /** Koniec walki: pamięć znika. */

@@ -7,6 +7,11 @@ efekty:
   - trudnosc: okrzyk
     wartosc: 1
     odPoziomu: 5
+  # Poziom 10 – Przemowa: pierwszy Okrzyk w turze bez Akcji (pozycja kosztu w oknie Okrzyku).
+  - ulga: okrzyk
+    koszt: bezAkcji
+    okres: tura
+    odPoziomu: 10
 # Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
 czasowy:
   # Poziom 4 – Okrzyk Obronny: +1 Obrony do końca twojej tury za każdy użyty Okrzyk (liczba w polu „Ile razy”).
@@ -60,3 +65,5 @@ Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem M
 ## Poziom 10 – Przemowa
 
 Pierwszy Okrzyk w każdej turze nie zużywa akcji.
+
+*W Foundry: w oknie Okrzyku jest pozycja „Przemowa: Darmowa”. Przy pierwszym Okrzyku w turze jest zaznaczona sama i Okrzyk nie zużywa Akcji. Okrzyki w turze system liczy tylko w trakcie walki.*

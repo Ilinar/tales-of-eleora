@@ -12,10 +12,26 @@ czasowy:
     efekty:
       - pula: atak
         wartosc: -1
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 1 – Wyzwanie: po trafieniu Okrzyk oparty na Zastraszaniu w ramach reakcji (przycisk na liście reakcji).
+  - darmowe: okrzykReakcja
+    umiejetnosc: zastraszanie
+    opis: Gdy trafiasz Atakiem, na trafionego przeciwnika w zasięgu Okrzyku.
+    odPoziomu: 1
+  # Poziom 7 – Wyzywająca Postawa: po Przygotowaniu Okrzyk z Wyzwania jest darmowy (pozycja kosztu w oknie Okrzyku).
+  - ulga: zdolnosc
+    nazwa: Wyzwanie
+    koszt: darmowa
+    zawsze: false
+    opis: Po użyciu Przygotowania.
+    odPoziomu: 7
 ---
 ## Poziom 1 – Wyzwanie
 
 Zawsze gdy trafiasz Atakiem, możesz w ramach reakcji wykonać Okrzyk Bojowy oparty na Zastraszaniu na trafionego przeciwnika (lub trafionych przeciwników), jeśli znajduje się w zasięgu Okrzyku.
+
+*W Foundry: na liście reakcji jest przycisk „Wyzwanie”. Wybierasz w nim Okrzyk oparty na Zastraszaniu, a rzut zużywa Reakcję. Użyj go po trafieniu; system nie sprawdza, czy atak trafił.*
 
 ## Poziom 2 – Raban
 
@@ -42,6 +58,8 @@ Możesz wykonać Obelgę na samego siebie – nie musisz pokonywać własnego Ha
 ## Poziom 7 – Wyzywająca Postawa
 
 Po użyciu Przygotowania twoje okrzyki wynikające z Wyzwania są darmowe.
+
+*W Foundry: okno Okrzyku z przycisku „Wyzwanie” ma pozycję „Wyzywająca Postawa: Darmowa”. Zaznacz ją, jeśli wcześniej użyłeś Przygotowania; wtedy Okrzyk nie zużywa Reakcji.*
 
 ## Poziom 8 – Pogoń
 

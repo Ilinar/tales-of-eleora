@@ -9,7 +9,7 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU } from "../module/config.mjs";
+import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, UMIEJETNOSCI } from "../module/config.mjs";
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
 import { maCzasowy, BEZ_LICZBY, bezLiczby } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
@@ -68,6 +68,17 @@ function efektDoPliku(e, { cecha = false } = {}) {
   }
   else if (!bezLiczby(e)) w.wartosc = e.wartosc;
   if (["darmowe", "komenda"].includes(rodzaj) && e.nazwa) w.nazwa = e.nazwa;
+  // Inny koszt działania: nazwa zdolności albo Komendy, z czego na co, okres i co które działanie.
+  if (rodzaj === "ulga") {
+    if (["zdolnosc", "komenda"].includes(e.cel) && e.nazwa) w.nazwa = e.nazwa;
+    w.koszt = KOSZTY_ULGI[e.koszt] ? e.koszt : "darmowa";
+    if (OKRESY_ULGI.includes(e.okres)) {
+      w.okres = e.okres;
+      if (e.coIle > 1) w.coIle = e.coIle;
+    }
+  }
+  // Darmowy Okrzyk: lista wyboru tylko Okrzyków tej umiejętności.
+  if (rodzaj === "darmowe" && DARMOWE_DZIALANIA[e.cel]?.wywolanie === "okrzyk" && UMIEJETNOSCI[e.umiejetnosc]) w.umiejetnosc = e.umiejetnosc;
   // Komenda: koszt właściciela (pusty = Akcja).
   if (rodzaj === "komenda" && KOSZTY_KOMENDY.includes(e.koszt)) w.koszt = e.koszt;
   // Efekt dla Zwierzęcego Towarzysza (tylko przy rodzaju, który ten tryb dopuszcza).
@@ -105,7 +116,7 @@ function efektDoPliku(e, { cecha = false } = {}) {
   if (e.zawsze === false && maZawsze(e, { cecha })) {
     w.zawsze = false;
     // Automatyczny warunek tylko przy „zawsze: false”; warunek celu tylko przy efektach okna ataku.
-    if (WARUNKI_GDY[e.gdy] && (!WARUNKI_GDY[e.gdy].cel || maGdyCelu(e))) w.gdy = e.gdy;
+    if (WARUNKI_GDY[e.gdy] && (!WARUNKI_GDY[e.gdy].cel || maGdyCelu(e)) && rodzaj !== "ulga") w.gdy = e.gdy;
   }
   if (e.opis) w.opis = e.opis;
   if (e.zaKazde && ["pula", "bron"].includes(rodzaj)) {

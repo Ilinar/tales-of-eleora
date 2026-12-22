@@ -2,6 +2,14 @@
 typ: typ
 nazwa: Zbir
 archetyp: Łotr
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 10 – Wir Pięści: pierwszy Grad Ciosów w turze bez Reakcji (pozycja kosztu w oknie ataku).
+  - ulga: zdolnosc
+    nazwa: Grad Ciosów
+    koszt: bezReakcji
+    okres: tura
+    odPoziomu: 10
 ---
 ## Poziom 1 – Kombinacja
 
@@ -44,3 +52,5 @@ Za każdego trafionego w tej turze przeciwnika otrzymujesz jedną kostkę do wsz
 ## Poziom 10 – Wir Pięści
 
 Pierwszy Grad Ciosów w turze nie zużywa reakcji.
+
+*W Foundry: okno ataku Gradu Ciosów (przycisk na liście reakcji) ma pozycję „Wir Pięści: Darmowa”. Przy pierwszym Gradzie Ciosów w turze jest zaznaczona sama i atak nie zużywa Reakcji.*

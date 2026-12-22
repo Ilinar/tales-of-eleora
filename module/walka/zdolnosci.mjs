@@ -10,10 +10,11 @@ import { toAtak } from "../rules/zdolnosci.mjs";
 import { bronieDoAtaku } from "../rules/bron.mjs";
 import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
 import { testStatystyki } from "./testy.mjs";
-import { rzutZaklecia, rzutOkrzyku } from "./magia.mjs";
+import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji } from "./magia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
-import { uzyjPreparatu } from "./preparaty.mjs";
+import { uzyjPreparatu, uzyjReceptury } from "./preparaty.mjs";
 import { uzyjKomendy } from "./towarzysze.mjs";
+import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
 import { wydajZasob, dodajBrawure } from "../rules/heroizm.mjs";
 
 let podstawowe = [];
@@ -78,10 +79,14 @@ async function przeladujZListy(aktor, z, item, { szybki }) {
 /** Efekt nakładany przez zdolność. Efekt broni dokłada sam atak, więc tu go nie ma. */
 const nakladanieZdolnosci = (aktor, item) => item?.type === "bron" ? null : daneNakladania(aktor, item);
 
-/** Karta czatu zdolności: nazwa, koszt, źródło, opis; `dopisek`: tekst pod opisem (np. ile jest Kości Brawury). */
-export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopisek = "" } = {}) {
+/**
+ * Karta czatu zdolności: nazwa, koszt, źródło, opis; `dopisek`: tekst pod opisem (np. ile jest Kości Brawury);
+ * `ulga`: źródło innego kosztu (efekt „ulga”, np. Wieczny Zamęt), wtedy koszt to „Wieczny Zamęt: Darmowa”.
+ */
+export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopisek = "", ulga = "" } = {}) {
   const e = foundry.utils.escapeHTML;
-  const koszt = z.koszt.rodzaj === "wybor" ? game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) : z.koszt.tekst;
+  const koszt = ulga ? game.i18n.format("EL.Ulga.wiersz", { zrodlo: ulga, koszt: game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) })
+    : z.koszt.rodzaj === "wybor" ? game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) : z.koszt.tekst;
   // Wydany zasób (Brawurowy Popis, Łza Svara): „Kość Brawury −1, zostało 2”.
   const zasob = ZASOBY[z.zasob] && game.i18n.format("EL.Zasob.wydano", {
     zasob: game.i18n.localize(ZASOBY[z.zasob].etykieta), zostalo: aktor.system.heroizm?.[ZASOBY[z.zasob].pole] ?? 0 });
@@ -93,6 +98,12 @@ export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopise
 }
 
 /** Wbudowane działania, które same piszą w czacie (bez karty zdolności z informacją o wydanym zasobie). */
+/**
+ * Wbudowane działania bez pytania o koszt z efektów „ulga”: płacą same (Unik i Parowanie: pozycje w oknie obrony),
+ * nie mają kosztu albo nie są działaniem w turze.
+ */
+const BEZ_ULG = ["unik", "parowanie", "odskok", "wyzwolenie", "bieg", "przygotowanie", "magiczneGesty"];
+
 const WLASNY_KOMUNIKAT = ["przygotowanie", "zaslona", "celowanie", "oznaczenie", "oznaczenieWszystkich", "magiczneGesty", "precyzja", "poteznyAtak", "zamach"];
 
 /**
@@ -106,6 +117,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   const item = z.itemId ? aktor.items.get(z.itemId) : null;
   if (z.uzycie === "okrzyk") return item && rzutOkrzyku(aktor, item, { szybki });
   if (z.uzycie === "zaklecie") return item && rzutZaklecia(aktor, item, { szybki });
+  // Okrzyk z pozycji (Wybrany Okrzyk, Drwina, ramka Zamęt): wybór Okrzyku i rzut z kosztem pozycji.
+  if (z.wywolanie === "okrzyk") return okrzykZPozycji(aktor, z, { szybki, koszt: z.koszt.rodzaj === "wybor" ? "akcja" : z.koszt.rodzaj });
 
   if (z.wywolanie === "przeladowanie") return przeladujZListy(aktor, z, item, { szybki });
   // Komenda Zwierzęcego Towarzysza (efekt „komenda”): działa towarzysz, właściciel płaci koszt.
@@ -143,29 +156,47 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
       : { nazwa: z.nazwa, opis: z.opis, nakladanie: nakladanieZdolnosci(aktor, item), skrypt: item?.system?.skrypt ?? "", itemId: item?.id ?? "" };
     // Atak Okazyjny: wydana Reakcja albo darmowy Atak Okazyjny z atutu (atuty z warunkiem „okazyjny”, np. Kolce).
     const okazyjny = rodzaj === "reakcja" || (rodzaj === "darmowa" && /okazyjn/i.test(z.koszt.nazwa ?? ""));
-    const wynik = await atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc, okazyjny });
+    // Zdolność z listy (Grad Ciosów): ulgi kosztu tej zdolności jako pozycje w oknie ataku (Wir Pięści).
+    const ulgi = zdolnosc ? [{ cel: "zdolnosc", nazwa: z.nazwa }] : [];
+    const wynik = await atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc, okazyjny, ulgi });
     if (wynik) await zaplac();
     return wynik;
   }
+
+  // Inny koszt z efektu „ulga” (Błyskawiczna Pomoc, Wieczny Zamęt…): sam albo do wyboru w oknie.
+  const co = [{ cel: "zdolnosc", nazwa: z.nazwa }];
+  let ulga = "";
+  if ((rodzaj === "akcja" || rodzaj === "reakcja") && !BEZ_ULG.includes(z.wywolanie)) {
+    const wybrany = await wybierzKoszt(aktor, co, rodzaj, { szybki });
+    if (!wybrany) return null;
+    rodzaj = wybrany.koszt;
+    ulga = wybrany.zrodlo;
+  }
+  // Zapis w pamięci walki po działaniu (która to Pomocna Dłoń w turze), tylko dla postaci z efektem „ulga”.
+  // null albo false: działanie przerwane (zamknięte okno), więc się nie liczy.
+  const zapisz = async wynik => { if (wynik !== null && wynik !== false) await zapiszDzialanie(aktor, co); return wynik; };
+
+  // Preparat w ramach reakcji (Zawsze pod ręką): wybór receptury, zużycie i karta z przyciskiem „Nałóż”.
+  if (z.wywolanie === "uzyciePreparatu") return zapisz(await uzyjReceptury(aktor, z, { koszt: rodzaj, szybki, ulga }));
 
   switch (z.wywolanie) {
     // Widzę twój słaby punkt!: 3 znaczniki Celowania naraz (najwyżej limit Celowania).
     case "pelneCelowanie": {
       const ok = await aktor.celuj({ koszt: rodzaj, ile: 3 });
       if (ok) await zaplac();
-      return ok;
+      return zapisz(ok);
     }
     // Pozostałe działania z zasobem (Łzy, Akt Brawury): efekt na postaci i karta z opisem w czacie.
-    case "szal": await zaplac(); await aktor.ustawStan("szal", 1); return kartaZdolnosci(aktor, z, rodzaj);
+    case "szal": await zaplac(); await aktor.ustawStan("szal", 1); return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga }));
     case "leczenie":
       await zaplac();
       await aktor.modifyTokenAttribute("zdrowie", LECZENIE_DZIALANIA, true);
-      return kartaZdolnosci(aktor, z, rodzaj);
+      return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga }));
     case "brawura": {
       const h = aktor.system.heroizm ?? {};
       const brawura = dodajBrawure(h.brawura, h.brawuraMax);
       await aktor.update({ "system.heroizm.brawura": brawura });
-      return kartaZdolnosci(aktor, z, rodzaj, { dopisek: game.i18n.format("EL.Zasob.zdobytaBrawura", { ile: brawura }) });
+      return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: game.i18n.format("EL.Zasob.zdobytaBrawura", { ile: brawura }) }));
     }
   }
   await zaplac();
@@ -177,19 +208,19 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
 
   switch (z.wywolanie) {
     case "przygotowanie": return aktor.przygotowanie();
-    case "zaslona": return aktor.uzyjZaslony({ koszt: rodzaj });
-    case "celowanie": return aktor.celuj({ koszt: rodzaj });
-    case "oznaczenie": return aktor.celuj({ oznaczenie: true, koszt: rodzaj });
+    case "zaslona": return zapisz(await aktor.uzyjZaslony({ koszt: rodzaj }));
+    case "celowanie": return zapisz(await aktor.celuj({ koszt: rodzaj }));
+    case "oznaczenie": return zapisz(await aktor.celuj({ oznaczenie: true, koszt: rodzaj }));
     // Widzę was: Oznaczenie wszystkich wskazanych przeciwników (po Zasłonie: sąsiadujących), bez znacznika Celowania.
-    case "oznaczenieWszystkich": return aktor.celuj({ wszystkie: true, koszt: rodzaj });
+    case "oznaczenieWszystkich": return zapisz(await aktor.celuj({ wszystkie: true, koszt: rodzaj }));
     case "magiczneGesty": return aktor.magiczneGesty();
-    case "precyzja": return aktor.precyzja({ koszt: rodzaj });
-    case "poteznyAtak": return aktor.poteznyAtak({ koszt: rodzaj });
-    case "zamach": return aktor.zamach({ koszt: rodzaj });
+    case "precyzja": return zapisz(await aktor.precyzja({ koszt: rodzaj }));
+    case "poteznyAtak": return zapisz(await aktor.poteznyAtak({ koszt: rodzaj }));
+    case "zamach": return zapisz(await aktor.zamach({ koszt: rodzaj }));
     case "unik": case "parowanie": return rzutObrony(aktor, z.wywolanie, { szybki });
     case "odskok": return testStatystyki(aktor, "odskok", { szybki });
     // Preparat w walce (Podpalona Broń, Tatuaż Mazari): wybór receptury i efekt na postaci.
-    case "preparat": return item && uzyjPreparatu(aktor, item, { koszt: rodzaj, szybki });
+    case "preparat": return item && zapisz(await uzyjPreparatu(aktor, item, { koszt: rodzaj, szybki }));
     case "wyzwolenie":
       // Przyciski Hart / Zwinność; klik w samą nazwę (np. Iluzja, test Percepcji) tylko pokazuje opis.
       if (["hart", "zwinnosc"].includes(wariant)) return testStatystyki(aktor, wariant, { szybki, reakcja: true, podtytul: "EL.Hart.wyzwolenie" });
@@ -203,5 +234,5 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
 
   if (rodzaj === "akcja") await aktor.uzyjAkcji();
   else if (rodzaj === "reakcja") await aktor.uzyjReakcji();
-  return kartaZdolnosci(aktor, z, rodzaj);
+  return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga }));
 }

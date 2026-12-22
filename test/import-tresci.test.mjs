@@ -507,10 +507,37 @@ test("Komenda Zwierzęcego Towarzysza wraca z Foundry bez zmian; złe pola dają
   assert.throws(() => plik({ efekty: [{ komenda: "skok" }] }), /nieznany cel/);
   assert.throws(() => plik({ efekty: [{ komenda: "atak", wartosc: 2 }] }), /„komenda” nie ma liczby/);
   assert.throws(() => plik({ efekty: [{ komenda: "atak", koszt: "ruch" }] }), /koszt/);
-  assert.throws(() => plik({ efekty: [{ pula: "atak", koszt: "akcja" }] }), /„koszt” działa tylko przy „komenda”/);
+  assert.throws(() => plik({ efekty: [{ pula: "atak", koszt: "akcja" }] }), /„koszt” działa tylko przy „komenda” i „ulga”/);
   assert.throws(() => plik({ efekty: [{ komenda: "atak", zawsze: false }] }), /działa zawsze/);
   assert.throws(() => plik({ efekty: [{ komenda: "atak" }] }, "plemie"), /nie działa w plemieniu/);
   assert.throws(() => plik({ czasowy: { tury: 1, efekty: [{ komenda: "atak" }] } }), /nie działa w efekcie nakładanym/);
+});
+
+test("inny koszt działania (ulga) i darmowy Okrzyk wracają z Foundry bez zmian; złe pola dają błąd po polsku", t => {
+  const dir = katalog(t);
+  const ulga = e => efekt({ rodzaj: "ulga", cel: "okrzyk", wartosc: 1, koszt: "darmowa", okres: "", coIle: 1, ...e });
+  const efekty = [ulga({ okres: "tura", coIle: 3 }), ulga({ cel: "zdolnosc", nazwa: "Pieśń", zawsze: false, opis: "Po Przygotowaniu.", gdy: "flanka" }),
+    ulga({ cel: "komenda", koszt: "bezReakcji", okres: "runda" }),
+    efekt({ rodzaj: "darmowe", cel: "okrzykReakcja", wartosc: 1, umiejetnosc: "perswazja" })];
+  const atut = { name: "Melodia", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 10, efekty, czasowy: czasowy() } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  const tresc = fs.readFileSync(path.join(dir, "atuty/melodia.md"), "utf8");
+  assert.match(tresc, /- ulga: okrzyk\n\s+koszt: darmowa\n\s+okres: tura\n\s+coIle: 3/);
+  assert.doesNotMatch(tresc, /wartosc|gdy/);
+  assert.deepEqual(czytaj(dir, "atuty/melodia.md").system.efekty.map(e => [e.rodzaj, e.cel, e.nazwa, e.koszt ?? "", e.okres ?? "", e.coIle ?? 1, e.zawsze, e.umiejetnosc ?? ""]),
+    [["ulga", "okrzyk", "", "darmowa", "tura", 3, true, ""], ["ulga", "zdolnosc", "Pieśń", "darmowa", "", 1, false, ""],
+      ["ulga", "komenda", "", "bezReakcji", "runda", 1, true, ""], ["darmowe", "okrzykReakcja", "", "", "", 1, true, "perswazja"]]);
+  const plik = e => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e] }, opis: "" });
+  assert.throws(() => plik({ ulga: "okrzyk" }), /podaj „koszt”/);
+  assert.throws(() => plik({ ulga: "okrzyk", koszt: "akcja" }), /koszt/);
+  assert.throws(() => plik({ ulga: "zdolnosc", koszt: "darmowa" }), /podaj „nazwa”/);
+  assert.throws(() => plik({ ulga: "unik", koszt: "darmowa", nazwa: "X" }), /„nazwa” działa tylko/);
+  assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", wartosc: 1 }), /„ulga” nie ma liczby/);
+  assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", coIle: 3 }), /„coIle” przy „ulga” działa tylko z „okres”/);
+  assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", okres: "walka" }), /okres/);
+  assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", zawsze: false, gdy: "flanka" }), /„gdy” nie działa przy „ulga”/);
+  assert.throws(() => plik({ pula: "atak", okres: "tura" }), /„okres” działa tylko przy „ulga”/);
+  assert.throws(() => plik({ darmowe: "atak", umiejetnosc: "blef" }), /„umiejetnosc” przy „darmowe”/);
 });
 
 test("efekt dla Zwierzęcego Towarzysza wraca z Foundry bez zmian; złe użycie daje błąd po polsku", t => {

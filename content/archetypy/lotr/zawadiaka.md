@@ -2,6 +2,13 @@
 typ: typ
 nazwa: Zawadiaka
 archetyp: Łotr
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 10 – Odruch: jeden darmowy Unik w rundzie (pozycja kosztu w oknie Uniku).
+  - ulga: unik
+    koszt: darmowa
+    okres: runda
+    odPoziomu: 10
 ---
 ## Poziom 1 – Zamiana
 
@@ -43,3 +50,5 @@ Zawsze gdy prowokujesz Atak Okazyjny, a przeciwnik z jakiegoś powodu go nie wyk
 ## Poziom 10 – Odruch
 
 W każdej rundzie możesz wykonać jeden darmowy Unik.
+
+*W Foundry: w oknie Uniku jest pozycja „Odruch: Darmowa”. Przy pierwszym Uniku w rundzie jest zaznaczona sama i Unik nie zużywa Reakcji. Jeśli wolisz zostawić darmowy Unik na później, odznacz ją i zaznacz przy następnym Uniku.*

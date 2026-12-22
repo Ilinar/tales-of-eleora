@@ -1,7 +1,8 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
+  KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
@@ -25,6 +26,8 @@ const opcjeStanow = klucze => Object.fromEntries(klucze.map(k => [k, game.i18n.l
 export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" || rodzaj === "pierwszyStan" ? `EL.Stan.${cel}.nazwa`
   : rodzaj === "celowanie" ? `EL.Atut.celCelowania.${cel}`
   : rodzaj === "komenda" ? `EL.Atut.celKomendy.${cel}`
+  : rodzaj === "ulga" ? `EL.Atut.celUlgi.${cel}`
+  : rodzaj === "darmowe" && cel === "okrzyk" ? "EL.Atut.cel.okrzykDarmowy"
   : rodzaj === "ochrona" ? `EL.Obrazenia.${cel}`
   : rodzaj === "trudnosc" && cel === "okrzyk" ? "EL.Atut.cel.okrzykWzmocnienie"
   : cel === "nowaUmiejetnosc" ? "EL.Atut.cel.nowaUmiejetnosc"
@@ -62,10 +65,18 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       // Komenda towarzysza: nazwa pozycji (pusta = nazwa atutu), koszt właściciela i opis (pusty = ramka z opisu).
       komenda: e.rodzaj === "komenda",
       opcjeKosztuKomendy: e.rodzaj === "komenda" ? Object.fromEntries(KOSZTY_KOMENDY.map(k => [k, game.i18n.localize(`EL.Zdolnosc.rodzaj.${k}`)])) : null,
+      // Darmowy Okrzyk: lista wyboru tylko Okrzyków tej umiejętności (pusta = wszystkie).
+      maUmiejetnoscOkrzyku: e.rodzaj === "darmowe" && DARMOWE_DZIALANIA[e.cel]?.wywolanie === "okrzyk",
+      // Inny koszt działania: nazwa (zdolność, Komenda), z czego na co, okres i co które działanie (config.KOSZTY_ULGI).
+      ulga: e.rodzaj === "ulga",
+      maNazweUlgi: e.rodzaj === "ulga" && ["zdolnosc", "komenda"].includes(e.cel),
+      opcjeKosztuUlgi: e.rodzaj === "ulga" ? Object.fromEntries(Object.keys(KOSZTY_ULGI).map(k => [k, game.i18n.localize(`EL.Atut.kosztUlgi.${k}`)])) : null,
+      opcjeOkresu: e.rodzaj === "ulga" ? { "": game.i18n.localize("EL.Atut.okres.zawsze"),
+        ...Object.fromEntries(OKRESY_ULGI.map(k => [k, game.i18n.localize(`EL.Atut.okres.${k}`)])) } : null,
       // Efekt dla Zwierzęcego Towarzysza (nie w efekcie nakładanym): tryby, które dopuszczają ten rodzaj.
       opcjeTowarzysza: nakladany ? null : opcjeTowarzysza(e.rodzaj),
-      maOpis: ["reakcja", "darmowe", "komenda"].includes(e.rodzaj),
-      podpowiedzOpisu: { darmowe: "EL.Atut.opisDarmowego", komenda: "EL.Atut.opisKomendy" }[e.rodzaj] ?? "EL.Atut.opisReakcji",
+      maOpis: ["reakcja", "darmowe", "komenda", "ulga"].includes(e.rodzaj),
+      podpowiedzOpisu: { darmowe: "EL.Atut.opisDarmowego", komenda: "EL.Atut.opisKomendy", ulga: "EL.Atut.opisUlgi" }[e.rodzaj] ?? "EL.Atut.opisReakcji",
       // Darmowe działanie może wydawać Kość Brawury albo Łzę Svara (config.ZASOBY).
       opcjeZasobu: e.rodzaj === "darmowe" ? { "": game.i18n.localize("EL.Zasob.bezZasobu"),
         ...Object.fromEntries(Object.entries(ZASOBY).map(([k, z]) => [k, game.i18n.localize(z.etykieta)])) } : null,
@@ -98,7 +109,7 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       // Stała premia (statystyka, ochrona…) z „zawsze” odznaczonym działa tylko w atucie, z przełącznikiem sytuacji na karcie.
       maZawsze: maZawsze(e, { cecha }),
       // Automatyczny warunek przy odznaczonym „zawsze”: Szał wszędzie, stan celu tylko przy efektach okna ataku.
-      maGdy: maZawsze(e, { cecha }) && e.zawsze === false,
+      maGdy: maZawsze(e, { cecha }) && e.zawsze === false && e.rodzaj !== "ulga",
       opcjeGdy: { "": game.i18n.localize("EL.Atut.gdy.brak"),
         ...Object.fromEntries(Object.entries(WARUNKI_GDY).filter(([, w]) => !w.cel || maGdyCelu(e)).map(([k, w]) => [k, game.i18n.localize(w.etykieta)])) },
       // Tylko efekt nakładany na cel może rosnąć z wynikiem, i tylko wtedy, gdy ma liczbę.
@@ -301,7 +312,19 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (e.rodzaj !== "darmowe" || !ZASOBY[e.zasob]) e.zasob = "";
       // Automatyczny warunek tylko przy odznaczonym „zawsze”, a warunek celu tylko przy efektach okna ataku.
       if (e.zawsze !== false || !WARUNKI_GDY[e.gdy] || (WARUNKI_GDY[e.gdy].cel && !maGdyCelu(e))) e.gdy = "";
-      if (e.rodzaj !== "zamianaUmiejetnosci" && !(e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel))) e.umiejetnosc = "";
+      if (e.rodzaj !== "zamianaUmiejetnosci" && !(e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel))
+        && !(e.rodzaj === "darmowe" && DARMOWE_DZIALANIA[e.cel]?.wywolanie === "okrzyk")) e.umiejetnosc = "";
+      // Koszt: Komenda (pusty = Akcja) albo ulga (pusty = darmowa); okres i nazwa ulgi tylko tam, gdzie są pola.
+      if (e.rodzaj === "ulga") {
+        if (!KOSZTY_ULGI[e.koszt]) e.koszt = "darmowa";
+        if (!["zdolnosc", "komenda"].includes(e.cel)) e.nazwa = "";
+        if (!OKRESY_ULGI.includes(e.okres)) e.okres = "";
+        if (!e.okres) e.coIle = 1;
+        e.gdy = "";
+      } else {
+        if (e.rodzaj !== "komenda") e.koszt = "";
+        e.okres = "";
+      }
       if (e.rodzaj !== "kosztRozwoju" || e.cel === "nowaUmiejetnosc") e.mnoznik = 0;
       if (!["obrazenia", "stan"].includes(e.rodzaj)) e.typ = "";
       if (!maWarunekAtaku(e) && !(e.rodzaj === "reakcja" && e.atak === "okazyjny")) e.atak = "";

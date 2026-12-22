@@ -2,6 +2,14 @@
 typ: typ
 nazwa: Wichrzyciel
 archetyp: Herold
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 6 – Wieczny Zamęt: pierwszy Zamęt w turze darmowy (pozycja kosztu w oknie Okrzyku z Zamętu).
+  - ulga: zdolnosc
+    nazwa: Zamęt
+    koszt: darmowa
+    okres: tura
+    odPoziomu: 6
 ---
 ## Poziom 1 – Rozdwojony Język
 
@@ -11,6 +19,8 @@ Możesz używać Okrzyków wymagających Blefu za pomocą Zastraszania i na odwr
 
 **Zamęt** (reakcja)
 W ramach reakcji możesz wykonać Okrzyk – dotknie on każdej postaci (wskazanej w opisie Okrzyku), którą miniesz (przejdziesz po polach sąsiadujących lub zajmowanych przez nią) podczas następnego Ruchu.
+
+*W Foundry: przycisk „Zamęt” na liście reakcji otwiera wybór Okrzyku, a rzut zużywa Reakcję. Postacie, które miniesz podczas Ruchu, wskazujesz sam: zaznacz je jako cele albo nałóż na nie efekt z czatu.*
 
 ## Poziom 3 – Szansa
 
@@ -27,6 +37,8 @@ Gdy trafiasz przeciwnika Atakiem, efekt twoich Okrzyków zostaje przedłużony d
 ## Poziom 6 – Wieczny Zamęt
 
 Pierwsza reakcja Zamętu w turze jest darmowa.
+
+*W Foundry: okno Okrzyku z przycisku „Zamęt” ma pozycję „Wieczny Zamęt: Darmowa”. Przy pierwszym Zamęcie w turze jest zaznaczona sama i Okrzyk nie zużywa Reakcji.*
 
 ## Poziom 7 – Przygotowanie do Ruchu
 

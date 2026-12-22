@@ -1,6 +1,12 @@
 ---
 typ: archetyp
 nazwa: Alchemik
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 2 – Zawsze pod ręką: Preparat w ramach reakcji (przycisk na liście reakcji).
+  - darmowe: preparatReakcja
+    opis: Bez preparatów wymagających Ataku.
+    odPoziomu: 2
 ---
 ## Poziom 1 – Receptura testowa
 
@@ -9,6 +15,8 @@ Każdego dnia możesz z resztek przygotować jedną znaną sobie recepturę Pier
 ## Poziom 2 – Zawsze pod ręką
 
 Możesz użyć Preparatu w ramach reakcji (za wyjątkiem preparatów wymagających Ataku).
+
+*W Foundry: na liście reakcji jest przycisk „Zawsze pod ręką”. Wybierasz w nim recepturę z karty (bez Pyłów, Petard i Rac, bo wymagają Ataku), a postać zużywa Reakcję. Gdy na karcie jest wpisana liczba sztuk, spada o 1. Czat pokazuje opis preparatu i przycisk „Nałóż”, jeśli receptura ma efekt. Na kogo działa preparat, decydujesz sam.*
 
 ## Poziom 3 – Czeladnicza Receptura
 

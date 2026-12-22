@@ -5,7 +5,8 @@
  * Bez globali Foundry; odczyt i zapis robi aktor (documents/actor.mjs).
  *
  * We fladze jako tekst JSON (zapis jednym update zastępuje całość, zamiast scalać ze starą pamięcią).
- * Kształt: { walka, stany: {krwawienie: 1}, pierwsze: {pancerz: true}, tura: {klucz, od: {uuid: 2}}, tysiacCiec: {uuid: 1} }
+ * Kształt: { walka, stany: {krwawienie: 1}, pierwsze: {pancerz: true}, tura: {klucz, od: {uuid: 2}}, tysiacCiec: {uuid: 1},
+ *   zdarzenia: {tura: {klucz, ile}, runda: {klucz, ile}} }
  * Trafienia (`tura`, `tysiacCiec`) zapisuje trafiony, z uuid atakującego: zapisuje je ten, kto zadaje obrażenia
  * z karty ataku, a on ma prawo zmieniać trafionego.
  */
@@ -24,6 +25,36 @@ export const pamiecWalki = (flaga, walka = "") => !walka ? null : flaga?.walka =
 
 /** Klucz tury do liczenia trafień w jednej turze; null poza trwającą walką. */
 export const kluczTury = walka => walka?.started ? `${walka.id}|${walka.round}|${walka.turn}` : null;
+
+/** Klucz rundy (wszystkie tury jednej rundy); null poza trwającą walką. */
+export const kluczRundy = walka => walka?.started ? `${walka.id}|${walka.round}` : null;
+
+/**
+ * Zdarzenia własne postaci w tej turze i rundzie (np. „okrzyk”, „unik”, „zdolnosc:grad ciosów”): ile razy zaszły.
+ * Kształt w pamięci: `zdarzenia: { tura: {klucz, ile: {okrzyk: 2}}, runda: {klucz, ile: {...}} }`; licznik z innej
+ * tury albo rundy się nie liczy. Poza walką (bez pamięci albo kluczy) nic się nie zapisuje.
+ * @param {object|null} pamiec
+ * @param {string[]} zdarzenia  klucze zdarzeń
+ * @param {{tura: string|null, runda: string|null}} klucze  kluczTury i kluczRundy
+ * @returns {object|null}  nowa pamięć
+ */
+export function zapiszZdarzenia(pamiec, zdarzenia, { tura, runda }) {
+  if (!pamiec || !zdarzenia?.length) return pamiec;
+  const dodaj = (okres, klucz) => {
+    if (!klucz) return pamiec.zdarzenia?.[okres];
+    const stare = pamiec.zdarzenia?.[okres]?.klucz === klucz ? pamiec.zdarzenia[okres].ile ?? {} : {};
+    const ile = { ...stare };
+    for (const z of new Set(zdarzenia)) ile[z] = n(ile[z]) + 1;
+    return { klucz, ile };
+  };
+  return { ...pamiec, zdarzenia: { ...pamiec.zdarzenia, tura: dodaj("tura", tura), runda: dodaj("runda", runda) } };
+}
+
+/** Ile razy zdarzenie zaszło w tej turze („tura”) albo rundzie („runda”); 0 poza walką albo w nowej turze. */
+export function ileZdarzen(pamiec, zdarzenie, okres, klucze) {
+  const wpis = pamiec?.zdarzenia?.[okres];
+  return wpis && klucze?.[okres] && wpis.klucz === klucze[okres] ? n(wpis.ile?.[zdarzenie]) : 0;
+}
 
 /**
  * Pierwsze poziomy stanu w walce, których postać nie dostaje (efekt `pierwszyStan`, Zaszczytne Blizny).

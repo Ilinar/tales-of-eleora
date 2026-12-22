@@ -9,6 +9,11 @@
     {{#if reakcja}}<input type="text" name="{{../sciezka}}.efekty.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Atut.nazwaReakcji'}}">{{/if}}
     {{#if darmowe}}<input type="text" name="{{../sciezka}}.efekty.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Atut.nazwaDarmowego'}}" data-tooltip="EL.Atut.nazwaDarmowegoOpis">
     <label data-tooltip="EL.Zasob.zasobOpis">{{localize "EL.Zasob.zasob"}} <select name="{{../sciezka}}.efekty.{{@index}}.zasob">{{selectOptions opcjeZasobu selected=zasob}}</select></label>{{/if}}
+    {{#if maUmiejetnoscOkrzyku}}<select name="{{../sciezka}}.efekty.{{@index}}.umiejetnosc" data-tooltip="EL.Atut.umiejetnoscOkrzyku">{{selectOptions @root.opcjeUmiejetnosciZBrakiem selected=umiejetnosc}}</select>{{/if}}
+    {{#if ulga}}{{#if maNazweUlgi}}<input type="text" name="{{../sciezka}}.efekty.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize (concat 'EL.Atut.nazwaUlgi.' cel)}}" data-tooltip="EL.Atut.nazwaUlgiOpis">{{/if}}
+    <label data-tooltip="EL.Atut.kosztUlgiOpis">{{localize "EL.Atut.kosztUlgiEtykieta"}} <select name="{{../sciezka}}.efekty.{{@index}}.koszt">{{selectOptions opcjeKosztuUlgi selected=koszt}}</select></label>
+    <label data-tooltip="EL.Atut.okresOpis">{{localize "EL.Atut.okresEtykieta"}} <select name="{{../sciezka}}.efekty.{{@index}}.okres">{{selectOptions opcjeOkresu selected=okres}}</select></label>
+    {{#if okres}}<label data-tooltip="EL.Atut.coIleUlgiOpis">{{localize "EL.Atut.coIleUlgi"}} <input type="number" name="{{../sciezka}}.efekty.{{@index}}.coIle" value="{{coIle}}" min="1" step="1"></label>{{/if}}{{/if}}
     {{#if komenda}}<input type="text" name="{{../sciezka}}.efekty.{{@index}}.nazwa" value="{{nazwa}}" placeholder="{{localize 'EL.Atut.nazwaKomendy'}}" data-tooltip="EL.Atut.nazwaKomendyOpis">
     <label data-tooltip="EL.Atut.kosztKomendyOpis">{{localize "EL.Atut.kosztKomendy"}} <select name="{{../sciezka}}.efekty.{{@index}}.koszt">{{selectOptions opcjeKosztuKomendy selected=koszt}}</select></label>{{/if}}
     {{#if maWartosc}}<input type="number" name="{{../sciezka}}.efekty.{{@index}}.wartosc" value="{{wartosc}}" data-tooltip="EL.Atut.wartosc">{{/if}}

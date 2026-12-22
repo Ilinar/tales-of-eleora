@@ -2,6 +2,29 @@
 typ: typ
 nazwa: Prowokator
 archetyp: Herold
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 2 – Prowokacja: Okrzyk w ramach reakcji po ruchu obok przeciwnika (przycisk na liście reakcji).
+  - darmowe: okrzykReakcja
+    opis: Gdy kończysz ruch na polu sąsiadującym z przeciwnikiem; Okrzyk na tego przeciwnika.
+    odPoziomu: 2
+  # Poziom 5 – Gotowość: darmowa Reakcja Obronna (pozycja kosztu w oknie Uniku i Parowania).
+  - ulga: obrona
+    koszt: darmowa
+    zawsze: false
+    opis: Gdy przeciwnik pod wpływem twojego Okrzyku atakuje cię po raz pierwszy w turze.
+    odPoziomu: 5
+  # Poziom 7 – Przygotowana Prowokacja: po Przygotowaniu Prowokacje są darmowe (pozycja kosztu w oknie Okrzyku).
+  - ulga: zdolnosc
+    nazwa: Prowokacja
+    koszt: darmowa
+    zawsze: false
+    opis: Po użyciu Przygotowania.
+    odPoziomu: 7
+  # Poziom 10 – Drwina: darmowy Okrzyk na przeciwnika, którego Atak na ciebie się nie powiódł.
+  - darmowe: okrzyk
+    opis: Gdy Atak przeciwnika na ciebie się nie powiedzie; Okrzyk na tego przeciwnika.
+    odPoziomu: 10
 ---
 ## Poziom 1 – Trafna Obelga
 
@@ -10,6 +33,8 @@ Trafna Obelga – Wykonaj test sporny Blefu przeciw Hartowi postaci – jeśli s
 ## Poziom 2 – Prowokacja
 
 Gdy kończysz ruch na polu sąsiadującym z przeciwnikiem, możesz wykonać na niego Okrzyk w ramach reakcji.
+
+*W Foundry: na liście reakcji jest przycisk „Prowokacja”. Wybierasz w nim Okrzyk, a rzut zużywa Reakcję. System nie sprawdza, czy skończyłeś ruch obok przeciwnika.*
 
 ## Poziom 3 – Karniak
 
@@ -23,6 +48,8 @@ Otrzymujesz dodatkową kostkę Obrony za każdy twój Okrzyk na przeciwniku.
 
 Możesz wykonać darmową Reakcję Obronną, gdy przeciwnik pod wpływem twojego Okrzyku atakuje cię po raz pierwszy w turze.
 
+*W Foundry: okno Uniku i Parowania ma pozycję „Gotowość: Darmowa”. Zaznacz ją, gdy przeciwnik pod wpływem twojego Okrzyku atakuje cię pierwszy raz w turze; wtedy obrona nie zużywa Reakcji.*
+
 ## Poziom 6 – Poskromienie
 
 Otrzymujesz premię 2 kostek do Ataku za każdy twój Okrzyk na atakowanym przeciwniku.
@@ -30,6 +57,8 @@ Otrzymujesz premię 2 kostek do Ataku za każdy twój Okrzyk na atakowanym przec
 ## Poziom 7 – Przygotowana Prowokacja
 
 Po użyciu Przygotowania twoje Prowokacje są darmowe.
+
+*W Foundry: okno Okrzyku z przycisku „Prowokacja” ma pozycję „Przygotowana Prowokacja: Darmowa”. Zaznacz ją, jeśli wcześniej użyłeś Przygotowania; wtedy Okrzyk nie zużywa Reakcji.*
 
 ## Poziom 8 – Tu jestem
 
@@ -42,3 +71,5 @@ Jeśli przeciwnik jest pod wpływem co najmniej 3 różnych Okrzyków, pierwszy 
 ## Poziom 10 – Drwina
 
 Zawsze gdy Atak przeciwnika na ciebie się nie powiedzie, możesz wykonać na niego darmowy Okrzyk.
+
+*W Foundry: wśród darmowych działań jest przycisk „Drwina”. Wybierasz w nim Okrzyk, a rzut nie zużywa Akcji. Użyj go, gdy atak na ciebie chybi; system tego nie sprawdza.*

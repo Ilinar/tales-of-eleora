@@ -13,6 +13,8 @@ import { przeprowadzTest, wierszeStanow, wierszeTestu } from "./testy.mjs";
 import { wierszePuliZAtutow, puleAtrybutow, puleIPoziomy, wierszeTrudnosciZAtutow, wymaganePoAtutach, napisTrudnosci } from "../rules/atuty.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
+import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
+import { kosztZWierszy } from "../rules/ulgi.mjs";
 
 const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
 
@@ -80,14 +82,19 @@ export async function rzutZaklecia(aktor, item, { szybki = false } = {}) {
 /**
  * Okrzyk (karta Roll20: sekcja Okrzyki). Test atrybutu z umiejętnością, sukcesy automatyczne doliczane do wyniku,
  * karta pokazuje „Zaliczenia: N” = ⌊sukcesy / wymagane⌋. Okrzyk „przeciw Hartowi” z zaznaczonym celem idzie jako test
- * sporny, a cel odpowiada Hartem. Zużywa Akcję.
+ * sporny, a cel odpowiada Hartem. Zużywa Akcję albo koszt pozycji listy akcji, z której idzie: Reakcję (Wybrany
+ * Okrzyk, Zamęt) albo nic (Drwina). Efekty „ulga” (Przemowa, Swobodna Melodia, Wieczny Zamęt) to wiersze kosztu
+ * w oknie (walka/ulgi.mjs); zaznaczony wiersz zmienia to, co ubywa.
+ * @param {{szybki?: boolean, koszt?: string, pozycja?: string}} [o]  `pozycja`: nazwa pozycji listy akcji, z której
+ *   idzie Okrzyk (do ulg zdolności o tej nazwie, np. Wyzywająca Postawa dla Wyzwania)
  */
-export async function rzutOkrzyku(aktor, item, { szybki = false } = {}) {
+export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = "akcja", pozycja = "" } = {}) {
   const o = item.system;
 
   const atrybut = ATRYBUTY[o.atrybut] ? o.atrybut : "charyzma";
   const umiejetnosc = UMIEJETNOSCI[o.umiejetnosc] ? o.umiejetnosc : null;
   const okrzyk = { wymagane: o.wymagane, auto: o.auto };
+  const co = [{ cel: "okrzyk" }, ...(pozycja ? [{ cel: "zdolnosc", nazwa: pozycja }] : [])];
   const wynik = await przeprowadzTest(aktor, {
     tytul: item.name,
     podtytul: game.i18n.localize(umiejetnosc ? UMIEJETNOSCI[umiejetnosc].etykieta : ATRYBUTY[atrybut].etykieta),
@@ -95,13 +102,45 @@ export async function rzutOkrzyku(aktor, item, { szybki = false } = {}) {
     // Atuty i zdolności, po których wzmocnienie wymaga mniej sukcesów (Silny Krzyk), też jako wiersze okna.
     wiersze: [...wierszeTestu(aktor, { atrybut, umiejetnosc }), ...wierszePuliZAtutow(aktor.system.atuty ?? [], ["okrzyk"], puleAtrybutow(aktor.system)),
       ...(o.wymagane > 0 ? wierszeTrudnosciZAtutow(aktor.system.atuty ?? [], ["okrzyk"])
-        .map(w => ({ ...w, opis: game.i18n.format(w.ulgaOkrzyku < 0 ? "EL.Okrzyk.wzrostOpis" : "EL.Okrzyk.ulgaOpis", { ile: Math.abs(w.ulgaOkrzyku) }) })) : [])],
+        .map(w => ({ ...w, opis: game.i18n.format(w.ulgaOkrzyku < 0 ? "EL.Okrzyk.wzrostOpis" : "EL.Okrzyk.ulgaOpis", { ile: Math.abs(w.ulgaOkrzyku) }) })) : []),
+      ...wierszeUlg(aktor, co, koszt)],
     szybki, trudnosc: false,
     przedRzutem: wybor => { okrzyk.wymagane = wymaganePoAtutach(o.wymagane, wybor.wiersze); },
     spor: o.przeciw === "hart" ? "s:hart" : null, umiejetnosc,
     dodatki: { img: item.img, opis: await wzbogac(o.opis, item), auto: o.auto, okrzyk,
       nakladanie: daneNakladania(aktor, item) }
   });
-  if (wynik) await aktor.update({ "system.akcje.wartosc": aktor.system.akcje.wartosc - 1 });
+  if (!wynik) return null;
+  const { koszt: zaplata } = kosztZWierszy(wynik.wybor?.wiersze ?? [], koszt);
+  if (zaplata === "akcja") await aktor.uzyjAkcji();
+  else if (zaplata === "reakcja") await aktor.uzyjReakcji();
+  await zapiszDzialanie(aktor, co);
   return wynik;
+}
+
+/**
+ * Okrzyk z pozycji listy akcji (efekt „darmowe: okrzyk | okrzykReakcja”, ramka Zamęt): wybór Okrzyku z karty postaci
+ * i rzut z kosztem tej pozycji. `z.umiejetnosc` zawęża listę (Dowodzenie Polowe: Perswazja); gdy nic nie pasuje,
+ * lista jest pełna. Shift bierze pierwszy Okrzyk z listy.
+ */
+export async function okrzykZPozycji(aktor, z, { szybki = false, koszt = z.koszt?.rodzaj ?? "akcja" } = {}) {
+  const wszystkie = aktor.items.filter(i => i.type === "okrzyk").sort((a, b) => a.name.localeCompare(b.name, "pl"));
+  if (!wszystkie.length) { ui.notifications.warn(game.i18n.localize("EL.Okrzyk.brakNaKarcie")); return null; }
+  const pasujace = z.umiejetnosc ? wszystkie.filter(i => i.system.umiejetnosc === z.umiejetnosc) : wszystkie;
+  const lista = pasujace.length ? pasujace : wszystkie;
+  let item = lista[0];
+  if (!szybki && lista.length > 1) {
+    const e = foundry.utils.escapeHTML;
+    const opcje = lista.map(i => `<option value="${i.id}">${e(i.name)}</option>`).join("");
+    const id = await foundry.applications.api.DialogV2.wait({
+      window: { title: z.nazwa || game.i18n.localize("TYPES.Item.okrzyk") },
+      content: `<label>${game.i18n.localize("EL.Okrzyk.wybierz")} <select name="okrzyk">${opcje}</select></label>`,
+      buttons: [{ action: "ok", label: game.i18n.localize("EL.Okrzyk.rzuc"), default: true,
+        callback: (ev, b) => b.form?.elements.okrzyk?.value ?? null }],
+      rejectClose: false
+    });
+    if (!id) return null;
+    item = aktor.items.get(id) ?? item;
+  }
+  return rzutOkrzyku(aktor, item, { szybki, koszt, pozycja: z.nazwa ?? "" });
 }

@@ -9,7 +9,7 @@
  * Bez globali Foundry (testy w Node).
  */
 import { dzialaPrzedmiot } from "./atuty.mjs";
-import { DARMOWE_DZIALANIA, PREPARATY_ATUTOW, ZASOBY, KOMENDY, KOSZTY_KOMENDY } from "../config.mjs";
+import { DARMOWE_DZIALANIA, PREPARATY_ATUTOW, ZASOBY, KOMENDY, KOSZTY_KOMENDY, UMIEJETNOSCI } from "../config.mjs";
 
 /**
  * Koszt z nawiasu: „akcja Ruchu”, „reakcja”, „reakcja Ataku Okazyjnego”, „akcja lub reakcja Ataku”, „darmowa akcja”.
@@ -95,18 +95,22 @@ const GRUPA_TYPU = {
 export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty": "magiczneGesty", "Precyzja": "precyzja", "Potężny Atak": "poteznyAtak",
   "Szybkie Przeładowanie": "przeladowanie", "Zamach": "zamach", "Potężny Zamach": "poteznyAtak",
   // Oplucie (Mazari, Droga Żaba): ramka „(reakcja)” bez słowa „Atak”, a to Atak Wręcz trucizną.
-  "Oplucie": "atak" };
+  "Oplucie": "atak",
+  // Zamęt (Herold, Wichrzyciel): Okrzyk w ramach reakcji; okno Okrzyku z kosztem ramki (Wieczny Zamęt: ulga).
+  "Zamęt": "okrzyk" };
 
 /**
  * Pozycja listy akcji z efektu „darmowe” (config.DARMOWE_DZIALANIA): nazwa (z efektu albo atutu), koszt „darmowa”
- * i wbudowane działanie; `zasob`: co wydaje użycie (config.ZASOBY) albo null. null, gdy cel jest nieznany.
- * @returns {{nazwa: string, koszt: object, wywolanie: string|null, zasob: string|null}|null}
+ * i wbudowane działanie; `zasob`: co wydaje użycie (config.ZASOBY) albo null; `umiejetnosc`: Okrzyki tej umiejętności
+ * na liście wyboru (cele okrzyk i okrzykReakcja, np. Dowodzenie Polowe: Perswazja). null, gdy cel jest nieznany.
+ * @returns {{nazwa: string, koszt: object, wywolanie: string|null, zasob: string|null, umiejetnosc?: string}|null}
  */
 export function pozycjaDarmowa(efekt, nazwaAtutu) {
   const d = DARMOWE_DZIALANIA[efekt?.cel];
   if (!d) return null;
   const zasob = ZASOBY[efekt.zasob] ? efekt.zasob : null;
-  return { nazwa: efekt.nazwa || nazwaAtutu, koszt: parsujKoszt(d.koszt), wywolanie: d.wywolanie, zasob };
+  const umiejetnosc = d.wywolanie === "okrzyk" && UMIEJETNOSCI[efekt.umiejetnosc] ? { umiejetnosc: efekt.umiejetnosc } : {};
+  return { nazwa: efekt.nazwa || nazwaAtutu, koszt: parsujKoszt(d.koszt), wywolanie: d.wywolanie, zasob, ...umiejetnosc };
 }
 
 /** Koszt Komendy z pola efektu: pusty albo nieznany = akcja. */
@@ -178,7 +182,8 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
         const z = pozycjaDarmowa(e, item.name);
         // Osobny klucz: ramka w opisie atutu może mieć tę samą nazwę (Postawa Sowy).
         if (z) dodaj({ nazwa: z.nazwa, koszt: z.koszt, opis },
-          { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#darmowe`, wywolanie: z.wywolanie, zasob: z.zasob });
+          { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#darmowe`, wywolanie: z.wywolanie, zasob: z.zasob,
+            ...(z.umiejetnosc ? { umiejetnosc: z.umiejetnosc } : {}) });
       }
     }
     // Preparat w walce (PREPARATY_ATUTOW): pozycja, która zakłada na postać efekt z wybraną recepturą.

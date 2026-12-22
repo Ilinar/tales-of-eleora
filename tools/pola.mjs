@@ -13,7 +13,7 @@ import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
-  CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU
+  CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -185,6 +185,11 @@ function sprawdzPole(klucz, def, wartosc) {
  * i „zasob: brawura|lza” (użycie wydaje 1 Kość Brawury albo 1 Łzę Svara).
  * Komenda Zwierzęcego Towarzysza: „- komenda: atak|atakBezLimitu|atakOkazyjny|obrona|przeczucie|opis” + „nazwa: …”
  * (pozycja na liście akcji właściciela; ramka o tej nazwie w treści daje opis), „koszt: akcja|reakcja|darmowa” i „opis”.
+ * Darmowy Okrzyk (`darmowe: okrzyk|okrzykReakcja`): opcjonalnie „umiejetnosc” (lista wyboru tylko Okrzyków tej umiejętności).
+ * Inny koszt działania: „- ulga: okrzyk|zdolnosc|unik|parowanie|obrona|komenda|szybkaKomenda” + „koszt:
+ * reakcja|darmowa|bezAkcji|bezReakcji” (config.KOSZTY_ULGI), „nazwa” (zdolność: obowiązkowo, Komenda: opcjonalnie),
+ * „okres: tura|runda” (tylko pierwsze takie działanie w okresie, a z „coIle: N” co N-te), „zawsze: false” (do zaznaczenia,
+ * warunek w „opis”).
  * Efekt dla Zwierzęcego Towarzysza: „towarzysz: rzut” (pula, bron, stan w oknach rzutu towarzysza) albo „towarzysz: bronSie”
  * (statystyka, pula, ochrona w efekcie Komendy Broń się); właściciel z niego nie korzysta.
  * Stan po trafieniu: „- stan: krwawienie” + opcjonalnie wartosc (poziom), prog (najmniej obrażeń), typ (typ obrażeń
@@ -201,7 +206,7 @@ function sprawdzPole(klucz, def, wartosc) {
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
  * atak (rodzaj ataku: bron, stan, pula i celowanie w oknie ataku; przy reakcji tylko „okazyjny”), odPoziomu (1–10, tylko archetyp i typ), droga (nazwa
  * drogi Mazari: efekt poziomu tej drogi, tylko typ), rosnie (true/false, tylko w „czasowy”:
- * mnoży się przez wynik użycia), nazwa (tylko darmowe), zaKazde i coIle (premia zależna od liczby: pula i bron
+ * mnoży się przez wynik użycia), nazwa (darmowe, komenda, ulga), okres (tylko ulga), zaKazde i coIle (premia zależna od liczby: pula i bron
  * bez Krwawienia i Oszołomienia).
  * @param {object[]} lista
  * @param {{poziomy?: boolean, plemie?: boolean, nakladany?: boolean}} [def]  poziomy: archetyp albo typ (wolno „odPoziomu”);
@@ -213,7 +218,7 @@ function sprawdzPole(klucz, def, wartosc) {
  */
 const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
   "prog", "rodzajBroni", "coIlePrzebic", "mnoznik", "odPoziomu", "rosnie",
-  "umiejetnosc", "nazwaBroni", "gdy", "zasob", "koszt", "towarzysz", "droga", "opcja"];
+  "umiejetnosc", "nazwaBroni", "gdy", "zasob", "koszt", "towarzysz", "droga", "opcja", "okres"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -251,11 +256,28 @@ function sprawdzEfekty(lista, def = {}) {
       wynik.rosnie = sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, e.rosnie);
     }
     if (e.opis !== undefined) wynik.opis = String(e.opis);
+    const ulgaZNazwa = rodzaj === "ulga" && ["zdolnosc", "komenda"].includes(wynik.cel);
     if (e.nazwa !== undefined) {
-      if (!["darmowe", "komenda"].includes(rodzaj)) throw new Error(`${gdzie}: „nazwa” działa tylko przy „darmowe” i „komenda” (w reakcji nazwa stoi po dwukropku: „- reakcja: Nazwa”)`);
+      if (!["darmowe", "komenda"].includes(rodzaj) && !ulgaZNazwa) throw new Error(`${gdzie}: „nazwa” działa tylko przy „darmowe”, „komenda” i „ulga: zdolnosc|komenda” (w reakcji nazwa stoi po dwukropku: „- reakcja: Nazwa”)`);
       wynik.nazwa = String(e.nazwa);
     }
-    if (["darmowe", "komenda"].includes(rodzaj) && e.wartosc !== undefined) throw new Error(`${gdzie}: „${rodzaj}” nie ma liczby, usuń „wartosc”`);
+    if (["darmowe", "komenda", "ulga"].includes(rodzaj) && e.wartosc !== undefined) throw new Error(`${gdzie}: „${rodzaj}” nie ma liczby, usuń „wartosc”`);
+    if (rodzaj === "ulga") {
+      // Inny koszt działania (rules/ulgi.mjs): zdolność po nazwie pozycji listy akcji, z czego na co, w jakim okresie.
+      if (wynik.cel === "zdolnosc" && !wynik.nazwa.trim()) throw new Error(`${gdzie}: przy „ulga: zdolnosc” podaj „nazwa”: nazwę pozycji z listy akcji, np. „Pomocna Dłoń”`);
+      if (e.koszt === undefined) throw new Error(`${gdzie}: przy „ulga” podaj „koszt”: ${Object.keys(KOSZTY_ULGI).join(", ")}`);
+      if (e.okres !== undefined) wynik.okres = sprawdzPole(`${gdzie}: okres`, wybor(Object.fromEntries(OKRESY_ULGI.map(k => [k, k]))), e.okres);
+      if (e.coIle !== undefined) {
+        if (!wynik.okres) throw new Error(`${gdzie}: „coIle” przy „ulga” działa tylko z „okres” (np. co trzeci Okrzyk w turze)`);
+        if (!Number.isInteger(e.coIle) || e.coIle < 2) throw new Error(`${gdzie}: „coIle” musi być liczbą całkowitą od 2 (jest: ${JSON.stringify(e.coIle)})`);
+        wynik.coIle = e.coIle;
+      }
+      if (e.gdy !== undefined) throw new Error(`${gdzie}: „gdy” nie działa przy „ulga”: warunek opisz w „opis” i daj „zawsze: false”`);
+    } else if (e.okres !== undefined) throw new Error(`${gdzie}: „okres” działa tylko przy „ulga”`);
+    if (e.umiejetnosc !== undefined && rodzaj === "darmowe") {
+      if (DARMOWE_DZIALANIA[wynik.cel]?.wywolanie !== "okrzyk") throw new Error(`${gdzie}: „umiejetnosc” przy „darmowe” działa tylko przy celach okrzyk i okrzykReakcja`);
+      wynik.umiejetnosc = sprawdzPole(`${gdzie}: umiejetnosc`, wybor(UMIEJETNOSCI), e.umiejetnosc);
+    }
     if (rodzaj === "komenda" && e.zawsze !== undefined) throw new Error(`${gdzie}: „komenda” działa zawsze, usuń „zawsze”`);
     if (e.towarzysz !== undefined) {
       if (def.plemie || def.nakladany) throw new Error(`${gdzie}: „towarzysz” działa tylko w atucie, przedmiocie, archetypie i typie (i w zdolności z ich poziomu), nie w plemieniu ani w efekcie czasowym`);
@@ -264,8 +286,9 @@ function sprawdzEfekty(lista, def = {}) {
       wynik.towarzysz = tryb;
     }
     if (e.koszt !== undefined) {
-      if (rodzaj !== "komenda") throw new Error(`${gdzie}: „koszt” działa tylko przy „komenda”`);
-      wynik.koszt = sprawdzPole(`${gdzie}: koszt`, wybor(Object.fromEntries(KOSZTY_KOMENDY.map(k => [k, k]))), e.koszt);
+      if (!["komenda", "ulga"].includes(rodzaj)) throw new Error(`${gdzie}: „koszt” działa tylko przy „komenda” i „ulga”`);
+      const koszty = rodzaj === "ulga" ? Object.keys(KOSZTY_ULGI) : KOSZTY_KOMENDY;
+      wynik.koszt = sprawdzPole(`${gdzie}: koszt`, wybor(Object.fromEntries(koszty.map(k => [k, k]))), e.koszt);
     }
     if (e.zasob !== undefined) {
       if (rodzaj !== "darmowe") throw new Error(`${gdzie}: „zasob” działa tylko przy „darmowe”`);
@@ -349,8 +372,8 @@ function sprawdzEfekty(lista, def = {}) {
       if (wynik.cel === "atak" && !wynik.rodzajBroni && !wynik.nazwaBroni) throw new Error(`${gdzie}: „zamianaUmiejetnosci: atak” zmienia każdy atak; podaj „rodzajBroni” albo „nazwaBroni”`);
     } else {
       if (e.nazwaBroni !== undefined) throw new Error(`${gdzie}: „nazwaBroni” działa tylko przy „zamianaUmiejetnosci”`);
-      if (e.umiejetnosc !== undefined && !(rodzaj === "zamiana" && ["unik", "parowanie"].includes(wynik.cel))) {
-        throw new Error(`${gdzie}: „umiejetnosc” działa tylko przy „zamianaUmiejetnosci” i przy „zamiana: unik|parowanie”`);
+      if (e.umiejetnosc !== undefined && !(rodzaj === "zamiana" && ["unik", "parowanie"].includes(wynik.cel)) && rodzaj !== "darmowe") {
+        throw new Error(`${gdzie}: „umiejetnosc” działa tylko przy „zamianaUmiejetnosci”, „zamiana: unik|parowanie” i „darmowe: okrzyk|okrzykReakcja”`);
       }
     }
     if (rodzaj === "zamiana" && wynik.cel === "szermiercza") {
@@ -385,7 +408,7 @@ function sprawdzEfekty(lista, def = {}) {
         : `${gdzie}: „atak” nie działa przy „pula: ${wynik.cel}”: ten rzut nie jest atakiem`);
       wynik.atak = sprawdzPole(`${gdzie}: atak`, { typ: "wybor", opcje: WARUNKI_ATAKU }, e.atak);
     }
-    if (e.zaKazde !== undefined || e.coIle !== undefined) {
+    if (e.zaKazde !== undefined || (e.coIle !== undefined && rodzaj !== "ulga")) {
       // Premia zależna od liczby: gracz wpisuje w oknie rzutu, ile tego ma (rules/atuty.mjs, wierszZaLiczbe).
       if (!maZaKazde(wynik)) {
         throw new Error(`${gdzie}: „zaKazde” działa tylko przy „pula” i przy „bron: ${ZA_KAZDE_BRONI.join("|")}”`);

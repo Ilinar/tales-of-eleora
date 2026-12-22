@@ -219,34 +219,34 @@ na stronie i w pliku, więc ich nie liczę.
 
 ### 2.1 Darmowe działania i inny koszt: okrzyk, reakcja z ramki, Komenda, Preparat
 
-- [ ] Łotr/Zawadiaka, poziom 10 – Odruch (`content/archetypy/lotr/zawadiaka.md`)
-- [ ] Łotr/Zbir, poziom 10 – Wir Pięści (`content/archetypy/lotr/zbir.md`)
-- [ ] Herold/Chorąży, poziom 3 – Wybrany Okrzyk (`content/archetypy/herold/chorazy.md`): okrzyk jako reakcja
-- [ ] Herold/Dowódca, poziom 3 – Dowodzenie Polowe (`content/archetypy/herold/dowodca.md`): okrzyk jako reakcja
-- [ ] Herold/Dowódca, poziom 7 – Przegrupowanie (`content/archetypy/herold/dowodca.md`): darmowy okrzyk
-- [ ] Herold/Minstrel, poziom 3 – Wolność Artystyczna (`content/archetypy/herold/minstrel.md`): okrzyk jako reakcja
-- [ ] Herold/Minstrel, poziom 5 – Swobodna Melodia (`content/archetypy/herold/minstrel.md`)
-- [ ] Herold/Minstrel, poziom 7 – Przygotowanie Pieśni (`content/archetypy/herold/minstrel.md`): darmowa Pieśń; sama Pieśń jest w etapie 8
-- [ ] Herold/Oprawca, poziom 1 – Wyzwanie (`content/archetypy/herold/oprawca.md`): okrzyk jako reakcja
-- [ ] Herold/Oprawca, poziom 7 – Wyzywająca Postawa (`content/archetypy/herold/oprawca.md`)
-- [ ] Herold/Prowokator, poziom 2 – Prowokacja (`content/archetypy/herold/prowokator.md`): okrzyk jako reakcja
-- [ ] Herold/Prowokator, poziom 5 – Gotowość (`content/archetypy/herold/prowokator.md`): darmowa reakcja obronna
-- [ ] Herold/Prowokator, poziom 7 – Przygotowana Prowokacja (`content/archetypy/herold/prowokator.md`)
-- [ ] Herold/Prowokator, poziom 10 – Drwina (`content/archetypy/herold/prowokator.md`): darmowy okrzyk
-- [ ] Herold/Wichrzyciel, poziom 2 – Zamęt (`content/archetypy/herold/wichrzyciel.md`): okrzyk jako reakcja; postacie na trasie wskazuje gracz
-- [ ] Herold/Wichrzyciel, poziom 6 – Wieczny Zamęt (`content/archetypy/herold/wichrzyciel.md`)
-- [ ] Herold, poziom 10 – Przemowa (`content/archetypy/herold/_archetyp.md`)
-- [ ] Alchemik/Medyk Bojowy, poziom 10 – Błyskawiczna Pomoc (`content/archetypy/alchemik/medyk-bojowy.md`)
-- [ ] Alchemik/Saper, poziom 10 – Mistrz Ognia (`content/archetypy/alchemik/saper.md`): darmowe Więcej Prochu
-- [ ] Alchemik/Truciciel, poziom 6 – Szybkie (`content/archetypy/alchemik/truciciel.md`)
-- [ ] Alchemik/Truciciel, poziom 9 – Odruch (`content/archetypy/alchemik/truciciel.md`)
-- [ ] Alchemik, poziom 2 – Zawsze pod ręką (`content/archetypy/alchemik/_archetyp.md`): Preparat jako reakcja
-- [ ] Władca Bestii/Sokolnik, poziom 9 – Do nieba (`content/archetypy/wladca-bestii/sokolnik.md`)
-- [ ] Władca Bestii/Żmijołap, poziom 6 – Powrót (`content/archetypy/wladca-bestii/zmijolap.md`): darmowe Oplecenie
-- [ ] Władca Bestii, poziom 4 – Trening Obronny (`content/archetypy/wladca-bestii/_archetyp.md`)
-- [ ] Władca Bestii, poziom 8 – Wyostrzone Zmysły (`content/archetypy/wladca-bestii/_archetyp.md`)
-- [ ] Władca Bestii, poziom 10 – Bez Słów (`content/archetypy/wladca-bestii/_archetyp.md`): darmowa Komenda
-- [ ] Władca Bestii, atut – Komendy Bojowe (`content/atuty/komendy-bojowe.md`): darmowa Komenda
+- [x] Łotr/Zawadiaka, poziom 10 – Odruch (`content/archetypy/lotr/zawadiaka.md`)
+- [x] Łotr/Zbir, poziom 10 – Wir Pięści (`content/archetypy/lotr/zbir.md`)
+- [x] Herold/Chorąży, poziom 3 – Wybrany Okrzyk (`content/archetypy/herold/chorazy.md`): okrzyk jako reakcja
+- [x] Herold/Dowódca, poziom 3 – Dowodzenie Polowe (`content/archetypy/herold/dowodca.md`): okrzyk jako reakcja
+- [x] Herold/Dowódca, poziom 7 – Przegrupowanie (`content/archetypy/herold/dowodca.md`): darmowy okrzyk
+- [x] Herold/Minstrel, poziom 3 – Wolność Artystyczna (`content/archetypy/herold/minstrel.md`): okrzyk jako reakcja
+- [x] Herold/Minstrel, poziom 5 – Swobodna Melodia (`content/archetypy/herold/minstrel.md`)
+- [x] Herold/Minstrel, poziom 7 – Przygotowanie Pieśni (`content/archetypy/herold/minstrel.md`): darmowa Pieśń; sama Pieśń jest w etapie 8
+- [x] Herold/Oprawca, poziom 1 – Wyzwanie (`content/archetypy/herold/oprawca.md`): okrzyk jako reakcja
+- [x] Herold/Oprawca, poziom 7 – Wyzywająca Postawa (`content/archetypy/herold/oprawca.md`)
+- [x] Herold/Prowokator, poziom 2 – Prowokacja (`content/archetypy/herold/prowokator.md`): okrzyk jako reakcja
+- [x] Herold/Prowokator, poziom 5 – Gotowość (`content/archetypy/herold/prowokator.md`): darmowa reakcja obronna
+- [x] Herold/Prowokator, poziom 7 – Przygotowana Prowokacja (`content/archetypy/herold/prowokator.md`)
+- [x] Herold/Prowokator, poziom 10 – Drwina (`content/archetypy/herold/prowokator.md`): darmowy okrzyk
+- [x] Herold/Wichrzyciel, poziom 2 – Zamęt (`content/archetypy/herold/wichrzyciel.md`): okrzyk jako reakcja; postacie na trasie wskazuje gracz
+- [x] Herold/Wichrzyciel, poziom 6 – Wieczny Zamęt (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Herold, poziom 10 – Przemowa (`content/archetypy/herold/_archetyp.md`)
+- [x] Alchemik/Medyk Bojowy, poziom 10 – Błyskawiczna Pomoc (`content/archetypy/alchemik/medyk-bojowy.md`)
+- [x] Alchemik/Saper, poziom 10 – Mistrz Ognia (`content/archetypy/alchemik/saper.md`): darmowe Więcej Prochu
+- [x] Alchemik/Truciciel, poziom 6 – Szybkie (`content/archetypy/alchemik/truciciel.md`)
+- [x] Alchemik/Truciciel, poziom 9 – Odruch (`content/archetypy/alchemik/truciciel.md`)
+- [x] Alchemik, poziom 2 – Zawsze pod ręką (`content/archetypy/alchemik/_archetyp.md`): Preparat jako reakcja
+- [x] Władca Bestii/Sokolnik, poziom 9 – Do nieba (`content/archetypy/wladca-bestii/sokolnik.md`)
+- [x] Władca Bestii/Żmijołap, poziom 6 – Powrót (`content/archetypy/wladca-bestii/zmijolap.md`): darmowe Oplecenie
+- [x] Władca Bestii, poziom 4 – Trening Obronny (`content/archetypy/wladca-bestii/_archetyp.md`)
+- [x] Władca Bestii, poziom 8 – Wyostrzone Zmysły (`content/archetypy/wladca-bestii/_archetyp.md`)
+- [x] Władca Bestii, poziom 10 – Bez Słów (`content/archetypy/wladca-bestii/_archetyp.md`): darmowa Komenda
+- [x] Władca Bestii, atut – Komendy Bojowe (`content/atuty/komendy-bojowe.md`): darmowa Komenda
 
 ### 2.2 Inny wynik ataku
 

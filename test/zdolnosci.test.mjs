@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { parsujKoszt, zdolnosciZHtml, zdolnosciBroni, zdolnosciPostaci, grupujZdolnosci, toAtak, rozdzielUlubione, pozycjaDarmowa, pozycjaKomendy, akcjaZAtakiem } from "../module/rules/zdolnosci.mjs";
 import { oczekiwaneZdolnosci } from "../module/rules/rozwoj.mjs";
 import { markdown, podzielPoziomy } from "../tools/markdown.mjs";
-import { DARMOWE_DZIALANIA, WYWOLANIA as WYWOLANIA_KODU } from "../module/config.mjs";
+import { DARMOWE_DZIALANIA, DARMOWE_ZA_REAKCJE, WYWOLANIA as WYWOLANIA_KODU } from "../module/config.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -198,10 +198,28 @@ test("efekt „darmowe”: pozycja w grupie darmowych, z wbudowanym działaniem 
   sowa.system.opis = "<blockquote><p><strong>Postawa Sowy</strong> (akcja Przygotowania)<br>Opis.</p></blockquote>";
   assert.deepEqual(zdolnosciPostaci({ items: [sowa] }).map(x => x.koszt.rodzaj), ["akcja", "darmowa"]);
   // Każdy cel ma koszt rozpoznawany jako darmowy.
-  // Wyjątek: Oznaczenie w ramach reakcji (Polowanie) kosztuje Reakcję i trafia do grupy reakcji.
-  for (const cel of Object.keys(DARMOWE_DZIALANIA)) assert.equal(pozycjaDarmowa(efekt({ cel }), "X").koszt.rodzaj, cel === "oznaczenieReakcja" ? "reakcja" : "darmowa", cel);
+  // Wyjątek: działania w ramach reakcji (Oznaczenie z Polowania, Okrzyk, Preparat) kosztują Reakcję i trafiają do grupy reakcji.
+  for (const cel of Object.keys(DARMOWE_DZIALANIA)) assert.equal(pozycjaDarmowa(efekt({ cel }), "X").koszt.rodzaj, DARMOWE_ZA_REAKCJE.includes(cel) ? "reakcja" : "darmowa", cel);
   const polowanie = zdolnosciPostaci({ items: [atut("p", "Polowanie", [efekt({ cel: "oznaczenieReakcja", nazwa: "Oznaczenie (Polowanie)" })])] });
   assert.deepEqual(grupujZdolnosci(polowanie).reakcje.map(x => [x.nazwa, x.wywolanie]), [["Oznaczenie (Polowanie)", "oznaczenie"]]);
+});
+
+test("Okrzyk i Preparat z pozycji listy akcji: koszt, umiejętność Okrzyku, ramka Zamęt", () => {
+  const efekt = e => ({ rodzaj: "darmowe", cel: "inne", nazwa: "", opis: "", ...e });
+  const zdolnosc = (id, name, efekty, opis = "") => ({ id, name, type: "cecha", system: { opis, efekty } });
+  const lista = zdolnosciPostaci({ items: [
+    zdolnosc("d", "Dowodzenie Polowe", [efekt({ cel: "okrzykReakcja", umiejetnosc: "perswazja" })]),
+    zdolnosc("w", "Drwina", [efekt({ cel: "okrzyk", umiejetnosc: "nieznana" })]),
+    zdolnosc("z", "Zawsze pod ręką", [efekt({ cel: "preparatReakcja" })]),
+    zdolnosc("m", "Wichrzyciel", [], "<p><strong>Zamęt</strong> (reakcja)\nW ramach reakcji możesz wykonać Okrzyk.</p>")
+  ] });
+  const z = Object.fromEntries(lista.map(x => [x.nazwa, x]));
+  assert.deepEqual([z["Dowodzenie Polowe"].koszt.rodzaj, z["Dowodzenie Polowe"].wywolanie, z["Dowodzenie Polowe"].umiejetnosc], ["reakcja", "okrzyk", "perswazja"]);
+  // Nieznana umiejętność: lista wszystkich Okrzyków.
+  assert.deepEqual([z.Drwina.koszt.rodzaj, z.Drwina.wywolanie, z.Drwina.umiejetnosc], ["darmowa", "okrzyk", undefined]);
+  assert.deepEqual([z["Zawsze pod ręką"].koszt.rodzaj, z["Zawsze pod ręką"].wywolanie], ["reakcja", "uzyciePreparatu"]);
+  assert.deepEqual([z["Zamęt"].koszt.rodzaj, z["Zamęt"].wywolanie], ["reakcja", "okrzyk"]);
+  assert.deepEqual(grupujZdolnosci(lista).reakcje.map(x => x.nazwa).sort(), ["Dowodzenie Polowe", "Zamęt", "Zawsze pod ręką"]);
 });
 
 test("efekt „darmowe” z zasobem: pozycja wie, co wydaje (Brawurowy Popis, Łzy Svara)", () => {

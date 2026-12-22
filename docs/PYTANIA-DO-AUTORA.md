@@ -177,6 +177,16 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     dotyczy Precyzji ani Celowania 3 znacznikami naraz.
 69. **Wybrana Ofiara** (Zabójca): czy Rozproszony przeciwnik liczy się jak Zaskoczony? Przyjęte: tak, jak w innych
     zdolnościach z warunkiem „cel Zaskoczony”.
+70. **Wolność Artystyczna** (Minstrel, „Możesz wykonać Okrzyk w ramach reakcji, jeśli jest inny niż poprzedni.”):
+    „poprzedni” to ostatni Okrzyk w turze czy ostatni w ogóle? Przyjęte: system tego nie sprawdza.
+71. **Swobodna Melodia i Przemowa** („Co trzeci Okrzyk w turze jest darmowy.”, „Pierwszy Okrzyk w każdej turze nie
+    zużywa akcji.”): czy liczą się też Okrzyki w ramach reakcji? Przyjęte: liczą się wszystkie.
+72. **Bez Słów** („W każdej turze możesz wykonać jedną darmową Komendę.”): czy Komenda darmowa z natury (np. atak
+    towarzysza w Kleszczach) zużywa tę jedną? Przyjęte: nie zużywa.
+73. **Zawsze pod ręką** („za wyjątkiem preparatów wymagających Ataku”): które to? Przyjęte: Pyły, Petardy i Race;
+    oliwy, trucizny, mikstury, maści i zastrzyki są dozwolone.
+74. **Trening Obronny** (Władca Bestii): czy „Szybka Komenda” to każda Komenda wykonywana za Reakcję? Przyjęte: tak
+    (Przeczucie, Teraz, Znikaj, W Niebo, Oplecenie i inne).
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).

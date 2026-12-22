@@ -2,6 +2,16 @@
 typ: typ
 nazwa: Saper
 archetyp: Alchemik
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 10 – Mistrz Ognia: darmowe Więcej Prochu, gdy dobywasz pierwszej petardy w turze (do wyboru przy użyciu).
+  - ulga: zdolnosc
+    nazwa: Więcej Prochu
+    koszt: darmowa
+    okres: tura
+    zawsze: false
+    opis: Gdy dobywasz pierwszej petardy w turze.
+    odPoziomu: 10
 ---
 ## Poziom 1 – Hukówka
 
@@ -13,7 +23,7 @@ Zawsze gdy dobywasz Petardy, możesz pozostawić ją na polu, na którym się zn
 
 ## Poziom 3 – Więcej Prochu
 
-> **Więcej Prochu (reakcja Bojowa)**
+> **Więcej Prochu** (reakcja Bojowa)
 > W ramach tej reakcji możesz dosypać dodatkową porcję prochu do Petardy bądź do Broni Palnej – do końca tury trafienie tą Petardą bądź bronią zada dodatkowe dwa punkty Obrażeń Fizycznych.
 
 ## Poziom 4 – Pełna Moc
@@ -47,3 +57,5 @@ Przeciwnik zostaje Powalony, jeśli w ciągu rundy dwukrotnie trafisz go Petarda
 ## Poziom 10 – Mistrz Ognia
 
 W każdej turze, gdy dobywasz pierwszej petardy, możesz wykonać jedną darmową akcję Więcej Prochu.
+
+*W Foundry: po kliknięciu Więcej Prochu na liście reakcji okno pyta o koszt. Wybierz „Mistrz Ognia: Darmowa”, gdy właśnie dobyłeś pierwszej petardy w turze; wtedy Więcej Prochu nie zużywa Reakcji. Po pierwszym Więcej Prochu w turze pozycja ma dopisek, że już była.*
