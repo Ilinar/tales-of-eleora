@@ -18,7 +18,7 @@ import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji } from "../rules/celowanie.mjs";
-import { wlascicieleTowarzysza, uuidSwiata, pozycjePrzeczucia } from "../rules/towarzysze.mjs";
+import { wlascicieleTowarzysza, uuidSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
@@ -180,7 +180,8 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // bestia albo atakujący ma na nim Celowanie: pozycja atutu jest już zaznaczona.
   // Efekty Akcji Dodatkowej bestii tylko w ataku z jej przycisku (efektyAtaku).
   const celAktor = cel.aktor ? fromUuidSync(cel.aktor, { strict: false }) : null;
-  const atuty = wlaczWarunki(efektyAtaku(s.atuty ?? [], zdolnosc), {
+  // U bestii także efekty jej właścicieli dla Zwierzęcego Towarzysza (`towarzysz: rzut`, rules/towarzysze.mjs).
+  const atuty = wlaczWarunki(efektyAtaku(efektyRzutu(aktor, game.actors), zdolnosc), {
     celPowalony: !!celAktor?.maStan?.("powalenie"), celUnieruchomiony: !!celAktor?.maStan?.("unieruchomienie"),
     celKrwawi: !!celAktor?.maStan?.("krwawienie"), celZaskoczony: !!celAktor?.maStan?.("zaskoczenie"),
     celBestia: celAktor?.type === "bestia", celCelowanie: (wpis?.poziom ?? 0) > 0 });
@@ -398,7 +399,7 @@ function wierszeObrony(aktor, reakcja, atakujacy = null) {
   w.push(...wierszeStanow(aktor, ["wszystkie", "obrona"]));
   // Kości z atutów do każdej obrony albo tylko do tej reakcji; `rodzajBroni`: gdy postać ma założoną taką broń.
   const rodzaje = aktor.items.filter(i => i.type === "bron" && i.system.zalozona).flatMap(i => i.system.rodzaje ?? []);
-  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["obrona", reakcja], puleIPoziomy(s), { rodzaje }));
+  w.push(...wierszePuliZAtutow(efektyRzutu(aktor, game.actors), ["obrona", reakcja], puleIPoziomy(s), { rodzaje }));
   // Inny atrybut albo osobny test zamiast zwykłej premii Uniku lub Parowania (Zastawa, Wyślizg), do zaznaczenia.
   w.push(...zamianyObrony(s.atuty ?? [], { reakcja, pule: puleAtrybutow(s), atrybutUniku: s.unik?.atrybutRzutu ?? s.unik?.atrybut, parowanie: s.parowanie?.wartosc })
     .map(x => ({ ...x, opis: opisZamianyObrony(x), ...(x.liczba ? { liczba: { ...x.liczba,

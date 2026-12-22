@@ -469,8 +469,12 @@ na ślepo, więc część może się nie wyświetlać.
 - Więź Empatyczna: gdy jedna strona dostanie obrażenia przyciskiem „Zadaj obrażenia”, wiadomość w czacie ma przycisk
   „Zadaj 1 obrażenie Ogłuszające (więź)” dla drugiej strony. Gdy jedna strona zginie, czat pokazuje drugiej stronie
   przyciski 5 obrażeń i testu Woli o trudności 3. Po porażce gracz sam obniża Intuicję o 1.
-- Komendy typów (Psubrat, Sokolnik i inne) dojdą w następnej partii. Asan nie ma jeszcze Wierzchowca w Bestiariuszu:
-  MG tworzy go jako nową bestię.
+- Zdolności z poziomów Władcy Bestii i jego typów (Asan, Mistrz Stada, Pan Kotów, Psubrat, Sokolnik, Treser,
+  Żmijołap) działają w Foundry tam, gdzie się da. Komendy i reakcje z ramek (np. Skok, Przytrzymanie, Oślepienie,
+  Okazja!, Oplecenie) są przyciskami na liście akcji; te z Atakiem otwierają okno ataku towarzysza. Premie dla
+  towarzysza (np. Pazury, Pęd, Bezpieczny ruch, Zasłona Towarzysza) są pozycjami w jego oknach rzutu, z imieniem
+  właściciela w nawiasie. Komenda Broń się u Tresera od poziomu 6 daje też +2 Pancerza. Czego system nie liczy, mówi
+  dopisek „W Foundry” przy zdolności. Asan nie ma jeszcze Wierzchowca w Bestiariuszu: MG tworzy go jako nową bestię.
 
 ### Wpisy z Foundry do Podręcznika (jeszcze niesprawdzone w Foundry)
 - Gracze mogą przygotować zdolności, okrzyki i inne wpisy na karcie postaci. MG zbiera je w kompendium swojego świata,
@@ -863,6 +867,17 @@ zamknąć i wrócić do niego później.
       i „Test Woli, trudność 3” dla postaci.
 - [ ] Okno atutu: rodzaj „Komenda Zwierzęcego Towarzysza” pokazuje cel, nazwę, „Płacisz” i opis. Sprawdźcie
       czytelność ramki „Zwierzęcy Towarzysze” i przycisków więzi w czacie w ciemnym motywie.
+- [ ] Psubrat poziomu 1 z Psem: na liście akcji jest „Przytrzymanie” (reakcja). W oknie ataku Psa jest do zaznaczenia
+      „Przytrzymanie (imię postaci)”; po zaznaczeniu i zadaniu obrażeń cel dostaje Unieruchomienie.
+- [ ] Sokolnik poziomu 5 z ptakiem: „Oślepienie” otwiera okno ataku ptaka bez ostrzeżenia o drugim ataku. W oknie są
+      „Sokole Oko (imię)” (zaznaczone) i „Oślepienie (imię)”.
+- [ ] Treser poziomu 6: Broń się daje towarzyszowi efekt czasowy z Obroną + Intuicją i Pancerzem +2.
+- [ ] Asan poziomu 3: w teście Biegania Wierzchowca jest do zaznaczenia „Wyczucie Sterowania (imię)” z poziomem
+      Sterowania postaci. Poziom 7: okno ataku Wierzchowca ma pole „Pęd (imię)” na metry (1 kość za każde 2).
+- [ ] Atut Zasłona Towarzysza: w oknie obrony towarzysza jest „Zasłona Towarzysza (imię)” (+2 kości), a w oknie obrony
+      postaci jej nie ma.
+- [ ] Okno atutu albo zdolności: przy efektach Pula, Broń, Stan, Statystyka i Ochrona jest wybór „Działa u”
+      (Właściciela albo Towarzysza).
 
 ## Czego jeszcze nie ma
 

@@ -12,7 +12,7 @@ import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY } from "../module/rules/efekt
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
-  SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY
+  SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -161,6 +161,8 @@ function sprawdzPole(klucz, def, wartosc) {
  * i „zasob: brawura|lza” (użycie wydaje 1 Kość Brawury albo 1 Łzę Svara).
  * Komenda Zwierzęcego Towarzysza: „- komenda: atak|atakBezLimitu|atakOkazyjny|obrona|przeczucie|opis” + „nazwa: …”
  * (pozycja na liście akcji właściciela; ramka o tej nazwie w treści daje opis), „koszt: akcja|reakcja|darmowa” i „opis”.
+ * Efekt dla Zwierzęcego Towarzysza: „towarzysz: rzut” (pula, bron, stan w oknach rzutu towarzysza) albo „towarzysz: bronSie”
+ * (statystyka, pula, ochrona w efekcie Komendy Broń się); właściciel z niego nie korzysta.
  * Stan po trafieniu: „- stan: krwawienie” + opcjonalnie wartosc (poziom), prog (najmniej obrażeń), typ (typ obrażeń
  * trafienia), atak, rodzajBroni (np. sieczna), coIlePrzebic (+1 poziom za każde tyle Przebić) i zawsze.
  * Celowanie: „- celowanie: oznaczenie|obrazenia|penetracja|obrona” + wartosc (i zawsze) albo „- celowanie: precyzja”
@@ -184,7 +186,7 @@ function sprawdzPole(klucz, def, wartosc) {
  */
 const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
   "prog", "rodzajBroni", "coIlePrzebic", "mnoznik", "odPoziomu", "rosnie",
-  "umiejetnosc", "nazwaBroni", "gdy", "zasob", "koszt"];
+  "umiejetnosc", "nazwaBroni", "gdy", "zasob", "koszt", "towarzysz"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -228,6 +230,12 @@ function sprawdzEfekty(lista, def = {}) {
     }
     if (["darmowe", "komenda"].includes(rodzaj) && e.wartosc !== undefined) throw new Error(`${gdzie}: „${rodzaj}” nie ma liczby, usuń „wartosc”`);
     if (rodzaj === "komenda" && e.zawsze !== undefined) throw new Error(`${gdzie}: „komenda” działa zawsze, usuń „zawsze”`);
+    if (e.towarzysz !== undefined) {
+      if (def.plemie || def.nakladany) throw new Error(`${gdzie}: „towarzysz” działa tylko w atucie, archetypie i typie`);
+      const tryb = sprawdzPole(`${gdzie}: towarzysz`, wybor(TOWARZYSZ_EFEKTU), e.towarzysz);
+      if (!TOWARZYSZ_EFEKTU[tryb].includes(rodzaj)) throw new Error(`${gdzie}: „towarzysz: ${tryb}” działa tylko przy ${TOWARZYSZ_EFEKTU[tryb].map(r => `„${r}”`).join(", ")}`);
+      wynik.towarzysz = tryb;
+    }
     if (e.koszt !== undefined) {
       if (rodzaj !== "komenda") throw new Error(`${gdzie}: „koszt” działa tylko przy „komenda”`);
       wynik.koszt = sprawdzPole(`${gdzie}: koszt`, wybor(Object.fromEntries(KOSZTY_KOMENDY.map(k => [k, k]))), e.koszt);

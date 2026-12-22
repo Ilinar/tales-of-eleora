@@ -8,4 +8,4 @@ wymagania: Typ – Żmijołap
 ---
 Gdy twój Zwierzęcy Towarzysz jest Opleciony wokół sojusznika, możesz użyć reakcji Przeczucie, aby dodać wynikający z niej bonus do Obrony oplatanej postaci.
 
-*W Foundry: Zwierzęcy Towarzysze nie są jeszcze w systemie: ta część czeka na decyzję, a do tego czasu atut liczy gracz i MG. Premię z reakcji Przeczucie dolicza MG w Obronie oplatanej postaci.*
+*W Foundry: system tego nie liczy. Użyj przycisku „Przeczucie”, a oplatany sojusznik wpisuje twoją Intuicję w oknie obrony w polu „Dodatkowe kości” na ten jeden atak.*

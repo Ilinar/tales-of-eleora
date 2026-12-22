@@ -2,6 +2,39 @@
 typ: typ
 nazwa: Treser
 archetyp: Władca Bestii
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu). „towarzysz: rzut” = efekt w oknach rzutu
+# Zwierzęcego Towarzysza (bestii), „towarzysz: bronSie” = premia z Komendy Broń się; żaden nie działa u ciebie.
+efekty:
+  # Poziom 1 – Sztuczka!: Akcja Dodatkowa towarzysza w ramach Komendy.
+  - komenda: opis
+    nazwa: Sztuczka!
+    opis: "W ramach komendy możesz zmusić Zwierzęcego Towarzysza, aby wykonał jedną ze swych Akcji Dodatkowych."
+    odPoziomu: 1
+  # Poziom 2 – Broń! (reakcja): karta w czacie z opisem z ramki.
+  - komenda: opis
+    nazwa: Broń!
+    koszt: reakcja
+    odPoziomu: 2
+  # Poziom 3 – Bezpieczny ruch: +2 kości do Obrony towarzysza (do zaznaczenia w jego oknie obrony).
+  - pula: obrona
+    wartosc: 2
+    zawsze: false
+    towarzysz: rzut
+    odPoziomu: 3
+  # Poziom 4 – Okazja! (reakcja): Atak towarzysza.
+  - komenda: atakBezLimitu
+    nazwa: Okazja!
+    koszt: reakcja
+    odPoziomu: 4
+  # Poziom 5 – Prowokacja (Komenda Ataku): karta w czacie z opisem z ramki.
+  - komenda: opis
+    nazwa: Prowokacja
+    odPoziomu: 5
+  # Poziom 6 – Napięcie: Komenda Broń się daje też +2 Pancerza towarzysza.
+  - statystyka: pancerz
+    wartosc: 2
+    towarzysz: bronSie
+    odPoziomu: 6
 ---
 *W Foundry: Zwierzęcego Towarzysza weź z kompendium Bestiariusz. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -9,41 +42,61 @@ archetyp: Władca Bestii
 
 W ramach komendy możesz zmusić Zwierzęcego Towarzysza, aby wykonał jedną ze swych Akcji Dodatkowych.
 
+*W Foundry: przycisk „Sztuczka!” na liście akcji ogłasza Komendę w czacie. Akcji Dodatkowej użyj przyciskiem na karcie towarzysza.*
+
 ## Poziom 2 – Broń!
 
 > **Broń!** (reakcja)
 > Tej reakcji możesz użyć, gdy ty bądź inny sojusznik sąsiadujący z twoim Zwierzęcym Towarzyszem jest atakowany. Twój Zwierzęcy Towarzysz przejmuje ten Atak na siebie.
 
+*W Foundry: przycisk „Broń!” na liście akcji (reakcja Komendy) ogłasza ją w czacie. Atakujący przenosi cel ataku na towarzysza.*
+
 ## Poziom 3 – Bezpieczny ruch
 
 Gdy w ramach akcji Ruszaj wykonasz tylko Podstawowy Ruch swojego Zwierzęcego Towarzysza, dodaj 2 kostki do jego Obrony do początku twojej następnej tury.
+
+*W Foundry: okno obrony towarzysza ma pozycję „Bezpieczny ruch (twoje imię)” (+2 kości). Zaznaczaj ją do początku swojej następnej tury.*
 
 ## Poziom 4 – Okazja
 
 > **Okazja!** (reakcja)
 > Tej reakcji możesz użyć tylko wtedy, gdy użyłeś w tej turze akcji Broń się!, a przeciwnik atakujący twojego Zwierzęcego Towarzysza nie trafił. Możesz natychmiast wykonać Atak swoim Zwierzęcym Towarzyszem.
 
+*W Foundry: na liście akcji jest przycisk „Okazja!” (reakcja Komendy): otwiera okno ataku towarzysza. Warunków system nie sprawdza.*
+
 ## Poziom 5 – Prowokacja
 
 > **Prowokacja** (Komenda Ataku)
 > Gdy wykonasz tę Komendę Ataku, przeciwnik – jeśli może – musi wykonać Atak Okazyjny na twojego Zwierzęcego Towarzysza.
 
+*W Foundry: przycisk „Prowokacja” na liście akcji ogłasza Komendę w czacie.*
+
 ## Poziom 6 – Napięcie
 
 > Gdy używasz akcji Broń się!, zwiększ Pancerz twojego Zwierzęcego Towarzysza o 2 do początku twojej następnej tury.
+
+*W Foundry: Komenda „Broń się” dodaje towarzyszowi także 2 punkty Pancerza do początku twojej następnej tury.*
 
 ## Poziom 7 – Odsłonienie
 
 Gdy twój Zwierzęcy Towarzysz atakuje z flanki (Pełnej bądź Półflanki), jego ataki obniżają Obronę przeciwnika o 1 do początku twojej następnej tury.
 
+*W Foundry: system tego nie liczy. Zaznacz w oknie ataku towarzysza pozycję „Flanka” albo „Pół flanka”, a przeciwnikowi obniż Obronę ręcznie.*
+
 ## Poziom 8 – Kontrola
 
 Po użyciu Przygotowania możesz użyć Okazji! zawsze, gdy przeciwnik porusza się po polach w zasięgu ataku twojego Zwierzęcego Towarzysza.
+
+*W Foundry: użyj przycisku „Okazja!”. Warunków system nie sprawdza.*
 
 ## Poziom 9 – Trening Towarzysza
 
 Jeśli Atak Okazyjny przeciwnika nie trafi twojego Zwierzęcego Towarzysza, każda sąsiadująca z nim postać może wykonać przeciw niemu Atak Okazyjny.
 
+*W Foundry: system tego nie liczy. Atak Okazyjny każdy wykonuje ze swojej karty.*
+
 ## Poziom 10 – Rozproszenie
 
 > Gdy używasz Kleszczy, możesz zdecydować, by atak twojego Zwierzęcego Towarzysza był Prowokacją.
+
+*W Foundry: użyj przycisku „Prowokacja” zamiast Ataku towarzysza w Kleszczach.*

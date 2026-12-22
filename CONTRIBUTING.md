@@ -428,6 +428,11 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   opis. `koszt` mówi, co zużywa właściciel: `akcja` (bez pola też Akcja), `reakcja` (Szybkie Komendy) albo `darmowa`.
   `opis` zastępuje opis z ramki. Atak towarzysza nie zużywa jego własnych Akcji. W oknie atutu Komendę ustawia się tak samo:
   rodzaj „Komenda Zwierzęcego Towarzysza”, cel, nazwa, „Płacisz” i opis.
+- `towarzysz` (w atucie, archetypie i typie): efekt działa u Zwierzęcego Towarzysza postaci, a nie u niej samej.
+  `towarzysz: rzut` (przy `pula`, `bron` i `stan`) dodaje pozycję do okien ataku, obrony i testu towarzysza, np. „+2 kości
+  do Obrony towarzysza” (Zasłona Towarzysza). `towarzysz: bronSie` (przy `statystyka`, `pula` i `ochrona`) dokłada premię
+  do Komendy Broń się (Napięcie: +2 Pancerza). Pozycja w oknie towarzysza ma w nawiasie imię właściciela, a „× poziom”
+  (`naPoziom`) liczy się z atrybutu albo umiejętności właściciela (Wyczucie Sterowania). W oknie atutu to pole „Działa u”.
 - `zasob` (tylko przy `darmowe`): co wydaje jedno użycie przycisku: `brawura` (1 Kość Brawury, Brawurowy Popis) albo
   `lza` (1 Łza Svara, warianty Łez). Gdy postaci nic nie zostało, przycisk tylko o tym mówi.
 
@@ -572,6 +577,18 @@ efekty:
     nazwa: Teraz
     koszt: reakcja
     odPoziomu: 2
+```
+
+```yaml
+efekty:
+  - pula: obrona                 # Zasłona Towarzysza: +2 kości do Obrony towarzysza, do zaznaczenia w jego oknie obrony
+    wartosc: 2
+    zawsze: false
+    towarzysz: rzut
+  - statystyka: pancerz          # Treser, Napięcie: Komenda Broń się daje też +2 Pancerza
+    wartosc: 2
+    towarzysz: bronSie
+    odPoziomu: 6
 ```
 
 **Na początku gry** (pole `poczatek`): atut może dać albo zabrać pieniądze i rzeczy, a także dać umiejętności startowe. W Foundry

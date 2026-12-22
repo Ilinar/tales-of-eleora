@@ -456,9 +456,9 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 
 ### Etap 4.4: Zdolności bojowe (A–P)
 
-- [x] Alfa (`alfa.md`): sam opis; Zwierzęcy Towarzysze czekają na decyzję
+- [x] Alfa (`alfa.md`): premia z Wystawienia w oknie ataku towarzyszy, reszta opisem
 - [x] Akrobatyczne Podniesienie (`akrobatyczne-podniesienie.md`)
-- [x] Bezpieczny Splot (`bezpieczny-splot.md`): sam opis; Zwierzęcy Towarzysze czekają na decyzję
+- [x] Bezpieczny Splot (`bezpieczny-splot.md`): sam opis (premię wpisuje oplatana postać)
 - [x] Bezpieczny Szał (`bezpieczny-szal.md`)
 - [x] Bezpośrednie Trafienie (`bezposrednie-trafienie.md`)
 - [x] Cel, Pal! (`cel-pal.md`)
@@ -470,7 +470,7 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 - [x] Druga Skóra (`druga-skora.md`): częściowo: lżejszy ciężar tylko jednej części Lekkiego Pancerza
 - [x] Halabardnicze Pchnięcie (`halabardnicze-pchniecie.md`)
 - [x] Kolczasta Ściana (`kolczasta-sciana.md`)
-- [x] Komendy Bojowe (`komendy-bojowe.md`): sam opis; Zwierzęcy Towarzysze czekają na decyzję
+- [x] Komendy Bojowe (`komendy-bojowe.md`): sam opis (darmowej Komendy system nie liczy)
 - [x] Krwawe Wyrwanie (`krwawe-wyrwanie.md`): częściowo: Krwawienie nakłada gracz z czatu, wyrwania broni system nie zna
 - [x] Lekkość (`lekkosc.md`)
 - [x] Mistrzostwo w Broni (`mistrzostwo-w-broni.md`)
@@ -488,7 +488,7 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 - [x] Płynny Ruch (`plynny-ruch.md`)
 - [x] Podwójne Dobycie (`podwojne-dobycie.md`)
 - [x] Pomoc (`pomoc.md`): częściowo: liczbę kości wpisuje gracz, efekt usuwa się ręcznie po teście
-- [x] Pomocne Przeczucie (`pomocne-przeczucie.md`): sam opis; Zwierzęcy Towarzysze czekają na decyzję
+- [x] Pomocne Przeczucie (`pomocne-przeczucie.md`): sam opis (premię wpisuje oplatany sojusznik)
 - [x] Pozycjonowanie (`pozycjonowanie.md`)
 - [x] Półmiecz (`polmiecz.md`): częściowo: bez sprawdzania sąsiedztwa i wyłączenia Krwawienia
 - [x] Prowokacja (`prowokacja.md`)
@@ -504,7 +504,7 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 - [x] Rozpylanie (`rozpylanie.md`): sam opis; obszary na mapie czekają na decyzję
 - [x] Rozsypanie (`rozsypanie.md`)
 - [x] Samotny Wilk (`samotny-wilk.md`)
-- [x] Sfora (`sfora.md`): sam opis; Zwierzęcy Towarzysze czekają na decyzję
+- [x] Sfora (`sfora.md`): sam opis (ramka przyjmuje wielu towarzyszy, limitu nie pilnuje)
 - [x] Sokole Oko (`sokole-oko.md`)
 - [x] Specjalizacja w Broni: Dystansowa (`specjalizacja-w-broni-dystansowa.md`)
 - [x] Specjalizacja w Broni: Drzewcowa (`specjalizacja-w-broni-drzewcowa.md`)
@@ -542,7 +542,7 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 - [x] Wybuch (`wybuch.md`): sam opis; obszary na mapie czekają na decyzję
 - [x] Wyczulone Zmysły (`wyczulone-zmysly.md`)
 - [x] Wystarczy Kropla (`wystarczy-kropla.md`)
-- [x] Zasłona Towarzysza (`zaslona-towarzysza.md`): sam opis; Zwierzęcy Towarzysze czekają na decyzję
+- [x] Zasłona Towarzysza (`zaslona-towarzysza.md`): +2 kości w oknie obrony towarzysza, do zaznaczenia
 - [x] Zatrute Szpony (`zatrute-szpony.md`)
 - [x] Zręczny Pięściarz (`zreczny-piesciarz.md`)
 - [x] Żołnierski Krok (`zolnierski-krok.md`)

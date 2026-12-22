@@ -155,7 +155,11 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     // Efekty atutów, zdolności, plemienia, noszonych przedmiotów i efekty czasowe zostają w danych (wyliczone), korzystają z nich testy, atak i obrona.
     // Czytamy je z przedmiotów na aktorze, nie z kompendium.
     // Automatyczny warunek „w Szale” (pole `gdy`): stan postaci włącza efekty z `zawsze: false`.
-    this.atuty = wlaczWarunki(efektyAtutow(zEfektami), { szal: !!this.parent?.stany?.szal });
+    // Efekty dla Zwierzęcego Towarzysza (pole `towarzysz`) nie działają u właściciela: czyta je okno rzutu towarzysza
+    // i Komenda Broń się (rules/towarzysze.mjs).
+    const efekty = efektyAtutow(zEfektami);
+    this.atutyTowarzysza = efekty.filter(e => e.towarzysz);
+    this.atuty = wlaczWarunki(efekty.filter(e => !e.towarzysz), { szal: !!this.parent?.stany?.szal });
     // Skrypty atutów (rules/skrypty.mjs): Specjalizacja w Broni: Krótka, Wybicie…
     this.skrypty = skryptyAtutow(przedmioty.filter(i => i.type === "cecha"));
     this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty) });

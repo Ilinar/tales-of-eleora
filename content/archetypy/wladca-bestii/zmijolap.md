@@ -2,6 +2,43 @@
 typ: typ
 nazwa: Żmijołap
 archetyp: Władca Bestii
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu). „towarzysz: rzut” = efekt w oknach rzutu
+# Zwierzęcego Towarzysza (bestii), nie w twoich.
+efekty:
+  # Poziom 1 – Oplecenie (reakcja): karta w czacie z opisem z ramki.
+  - komenda: opis
+    nazwa: Oplecenie
+    koszt: reakcja
+    odPoziomu: 1
+  # Poziom 2 – Wężowy Unik: twoja Intuicja do Obrony na jeden atak (do zaznaczenia w twoim oknie obrony).
+  - pula: obrona
+    naPoziom: intuicja
+    zawsze: false
+    odPoziomu: 2
+  # Poziom 3 – Oplątanie (reakcja): karta w czacie, a w oknie ataku węża Unieruchomienie do zaznaczenia.
+  - komenda: opis
+    nazwa: Oplątanie
+    koszt: reakcja
+    odPoziomu: 3
+  - stan: unieruchomienie
+    zawsze: false
+    towarzysz: rzut
+    odPoziomu: 3
+  # Poziom 5 – Duszenie i Ugryzienie (reakcje): karty w czacie z opisem z ramek.
+  - komenda: opis
+    nazwa: Duszenie
+    koszt: reakcja
+    odPoziomu: 5
+  - komenda: opis
+    nazwa: Ugryzienie
+    koszt: reakcja
+    odPoziomu: 5
+  # Poziom 9 – Bezpieczny Splot: +2 kości do Obrony węża, gdy Oplątuje przeciwnika (do zaznaczenia w jego oknie obrony).
+  - pula: obrona
+    wartosc: 2
+    zawsze: false
+    towarzysz: rzut
+    odPoziomu: 9
 ---
 *W Foundry: Wężowego Towarzysza weź z kompendium Bestiariusz, z folderu Gady. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -10,18 +47,26 @@ archetyp: Władca Bestii
 > **Oplecenie** (reakcja)
 > Twój Wężowy Towarzysz oplata się wokół twojej postaci bądź postaci twojego sojusznika, zajmując to samo pole co ona. Gdy ta postać się porusza, Towarzysz przemieszcza się wraz z nią. Gdy twój Wężowy Towarzysz jest Opleciony wokół ciebie, nie może być celem ataku. Tę akcję możesz wykonać także poza walką.
 
+*W Foundry: przycisk „Oplecenie” na liście akcji (reakcja Komendy) ogłasza je w czacie. Żeton węża postaw na polu oplecionej postaci i przesuwaj go razem z nią.*
+
 ## Poziom 2 – Wężowy Unik
 
 Gdy twój Wężowy Towarzysz jest Opleciony wokół ciebie, możesz wykonać Przeczucie zamiast Uniku, by w ramach reakcji dodać na czas jednego ataku bonus z Intuicji do swojej Obrony.
+
+*W Foundry: okno obrony ma pozycję „Wężowy Unik” z twoją Intuicją. Zaznacz ją, gdy wąż jest Opleciony wokół ciebie, i oddaj Reakcję zamiast Uniku.*
 
 ## Poziom 3 – Oplątanie
 
 > **Oplątanie** (reakcja)
 > Po użyciu tej reakcji następny Atak twojego towarzysza Unieruchomi przeciwnika.
 
+*W Foundry: przycisk „Oplątanie” na liście akcji (reakcja Komendy) ogłasza je w czacie. Okno ataku węża ma pozycję „Oplątanie (twoje imię)”: zaznacz ją, a przy zadaniu obrażeń z karty ataku przeciwnik dostanie też Unieruchomienie.*
+
 ## Poziom 4 – Skrycie
 
 > Po użyciu akcji Broń się następny Atak twojego Wężowego Towarzysza w tej turze będzie atakiem z Zaskoczenia.
+
+*W Foundry: system tego nie liczy. Przed tym Atakiem nałóż na cel stan Zaskoczenie (HUD żetonu).*
 
 ## Poziom 5 – Duszenie / Ugryzienie
 
@@ -31,22 +76,34 @@ Gdy twój Wężowy Towarzysz jest Opleciony wokół ciebie, możesz wykonać Prz
 > **Ugryzienie** (reakcja)
 > Tej reakcji możesz użyć tylko na początku swojej tury, jeśli twój Wężowy Towarzysz unieruchamia przeciwnika za pomocą Oplątania. Twój Wężowy Towarzysz zatapia kły w przeciwniku, zadając jeden punkt Obrażeń Fizycznych – te obrażenia omijają Pancerz przeciwnika.
 
+*W Foundry: przyciski „Duszenie” i „Ugryzienie” na liście akcji (reakcje Komendy) ogłaszają je w czacie. Obrażenia zadaj ręcznie na karcie przeciwnika.*
+
 ## Poziom 6 – Powrót
 
 > Gdy ty bądź twój Zwierzęcy Towarzysz sprawicie, że przeciwnik straci przytomność, możesz natychmiast wykonać darmowe Oplecenie.
+
+*W Foundry: użyj przycisku „Oplecenie” i oddaj Reakcję na karcie (pole Reakcje).*
 
 ## Poziom 7 – Wężowa Flanka
 
 Gdy twój Wężowy Towarzysz jest Opleciony wokół ciebie, wszystkie jego ataki są Atakami z Pełnej Flanki.
 
+*W Foundry: gdy wąż jest Opleciony wokół ciebie, zaznacz w jego oknie ataku pozycję „Flanka”.*
+
 ## Poziom 8 – Uścisk
 
 Jeśli twój towarzysz unieruchamia przeciwnika za pomocą Oplątania, w momencie, gdy używasz Przygotowania, możesz natychmiast wykonać reakcję Duszenia lub Ugryzienia.
+
+*W Foundry: użyj przycisku „Duszenie” albo „Ugryzienie”.*
 
 ## Poziom 9 – Bezpieczny Splot
 
 Gdy twój Wężowy Towarzysz Oplątuje przeciwnika, dodaj 2 kostki do jego Obrony.
 
+*W Foundry: okno obrony węża ma pozycję „Bezpieczny Splot (twoje imię)” (+2 kości). Zaznacz ją, gdy wąż Oplątuje przeciwnika.*
+
 ## Poziom 10 – Pożarcie
 
 > Użycie akcji Kleszcze nie powoduje przerwania Oplątania.
+
+*W Foundry: system tego nie liczy. Nie zdejmuj Unieruchomienia po Kleszczach.*

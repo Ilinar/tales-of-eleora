@@ -412,6 +412,21 @@ test("Komenda Zwierzęcego Towarzysza wraca z Foundry bez zmian; złe pola dają
   assert.throws(() => plik({ czasowy: { tury: 1, efekty: [{ komenda: "atak" }] } }), /nie działa w efekcie nakładanym/);
 });
 
+test("efekt dla Zwierzęcego Towarzysza wraca z Foundry bez zmian; złe użycie daje błąd po polsku", t => {
+  const dir = katalog(t);
+  const efekty = [efekt({ rodzaj: "bron", cel: "penetracja", wartosc: 2, zawsze: false, towarzysz: "rzut" }),
+    efekt({ rodzaj: "statystyka", cel: "pancerz", wartosc: 2, towarzysz: "bronSie" })];
+  const atut = { name: "Kocie Pazury", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 10, efekty, czasowy: czasowy() } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  assert.match(fs.readFileSync(path.join(dir, "atuty/kocie-pazury.md"), "utf8"), /towarzysz: bronSie/);
+  assert.deepEqual(czytaj(dir, "atuty/kocie-pazury.md").system.efekty.map(e => [e.rodzaj, e.towarzysz]), [["bron", "rzut"], ["statystyka", "bronSie"]]);
+  const plik = (naglowek, typ = "cecha") => dokument(`x/${typ}.md`, { naglowek: { typ, nazwa: "X", ...naglowek }, opis: "" });
+  assert.throws(() => plik({ efekty: [{ pula: "atak", towarzysz: "zawsze" }] }), /towarzysz/);
+  assert.throws(() => plik({ efekty: [{ statystyka: "pancerz", towarzysz: "rzut" }] }), /„towarzysz: rzut” działa tylko przy „pula”, „bron”, „stan”/);
+  assert.throws(() => plik({ efekty: [{ pula: "atak", towarzysz: "rzut" }] }, "plemie"), /tylko w atucie, archetypie i typie/);
+  assert.throws(() => plik({ czasowy: { tury: 1, efekty: [{ pula: "atak", towarzysz: "rzut" }] } }), /tylko w atucie, archetypie i typie/);
+});
+
 test("Hart przeciwnika wraca z Foundry bez zmian; w efekcie nakładanym to błąd", t => {
   const dir = katalog(t);
   const efekty = [efekt({ rodzaj: "hartPrzeciwnika", cel: "blef" }), efekt({ rodzaj: "hartPrzeciwnika", cel: "test", zawsze: false })];

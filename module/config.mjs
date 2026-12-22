@@ -320,7 +320,7 @@ export const DARMOWE_DZIALANIA = {
  * Komendy Zwierzęcego Towarzysza (cel efektu „komenda”, walka/towarzysze.mjs): co robi przycisk na liście akcji
  * właściciela. Koszt (pole `koszt` efektu, KOSZTY_KOMENDY) płaci właściciel, nie towarzysz.
  * - `atak`: okno ataku towarzysza; jeden atak tego towarzysza na turę z tej Komendy (Atakuj), więcej ostrzega;
- * - `atakBezLimitu`: okno ataku towarzysza bez tego limitu (Komendy Ataku typów: Oślepienie, Prowokacja);
+ * - `atakBezLimitu`: okno ataku towarzysza bez tego limitu (Oślepienie, Kopnięcie, Kleszcze, Szybkie Komendy z Atakiem);
  * - `atakOkazyjny`: Atak Okazyjny towarzyszem (Teraz);
  * - `obrona`: Obrona towarzysza + jego Intuicja do początku następnej tury właściciela (Broń się);
  * - `przeczucie`: Obrona towarzysza + Intuicja właściciela na jeden atak, pozycja do zaznaczenia w oknie obrony towarzysza;
@@ -336,6 +336,14 @@ export const KOMENDY = {
 };
 /** Koszt Komendy dla właściciela (pole `koszt` efektu „komenda”; pusty = akcja). */
 export const KOSZTY_KOMENDY = ["akcja", "reakcja", "darmowa"];
+
+/**
+ * Efekt właściciela, który działa u jego Zwierzęcego Towarzysza (pole efektu `towarzysz`, rules/towarzysze.mjs):
+ * `rzut`: pozycja w oknach ataku, obrony i testu towarzysza (Sokole Oko, Pazury, Bezpieczny ruch);
+ * `bronSie`: dochodzi do efektu czasowego Komendy Broń się (Napięcie: +2 Pancerza). Wartość: dozwolone rodzaje efektu.
+ * Właściciel sam z takiego efektu nie korzysta.
+ */
+export const TOWARZYSZ_EFEKTU = { rzut: ["pula", "bron", "stan"], bronSie: ["statystyka", "pula", "ochrona"] };
 
 /** Archetyp, który ma na karcie miejsce „Towarzysze” także bez Komend (np. archetyp przeciągnięty przed ich dodaniem). */
 export const ARCHETYP_TOWARZYSZY = "Władca Bestii";

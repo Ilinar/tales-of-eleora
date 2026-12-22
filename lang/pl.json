@@ -756,6 +756,10 @@
       "kosztKomendy": "Płacisz",
       "kosztKomendyOpis": "Co zużywa właściciel, gdy wydaje Komendę. Atak towarzysza nie zużywa Akcji bestii.",
       "opisKomendy": "Opis w czacie (pusty: opis z ramki o tej nazwie)",
+      "towarzysz": {
+        "etykieta": "Działa u", "wlasciciel": "Właściciela", "rzut": "Towarzysza (okno rzutu)", "bronSie": "Towarzysza (z Komendą Broń się)",
+        "opis": "Komu pomaga efekt. „Towarzysza (okno rzutu)”: pozycja w oknach ataku, obrony i testu Zwierzęcego Towarzysza tej postaci. „Towarzysza (z Komendą Broń się)”: dochodzi do efektu czasowego, który Komenda Broń się nakłada na towarzysza. Właściciel z takiego efektu nie korzysta."
+      },
       "mnoznik": "× nowy poziom",
       "mnoznikOpis": "Koszt każdego poziomu atrybutu to ta liczba razy nowy poziom, zamiast zwykłych 10 (Wola 20). 0: zwykły koszt. Wartość obok dodaje PD za każdy poziom.",
       "celCelowania": {

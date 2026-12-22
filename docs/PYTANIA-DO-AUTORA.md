@@ -364,3 +364,13 @@ te bestie czekają w Bestiariuszu, a liczb nie poprawiamy na oko.
 - **Stado Mistrza Stada** („Ty i wszyscy twoi Zwierzęcy Towarzysze połączeni są Więzią Empatyczną”): czy obrażenie
   jednego towarzysza rani też pozostałych towarzyszy, czy tylko właściciela? Przyjęte: tylko właściciela, a od niego
   obrażenie z więzi już dalej nie przechodzi.
+- **Asan, Z dwóch nóg** („zostaje on Ogłuszony”): zasady nie mają stanu Ogłuszenie. Czy to Oszołomienie (jak przy
+  Specjalizacji w Broni: Obuchowej), a jeśli tak, ile poziomów? Przyjęte: system tego nie nakłada, stan nakłada gracz.
+- **Treser, poziom 9 „Trening Towarzysza”**: nazwa jest taka jak przy podnoszeniu atrybutów, a tekst mówi o Atakach
+  Okazyjnych sąsiadów, gdy przeciwnik spudłuje. Czy nazwa albo tekst są pomyłką? Przyjęte: działa tekst.
+- **Pan Kotów, Kocia Flanka** („Jeśli Lwi Towarzysz…”): czy chodzi o każdego Kociego Towarzysza, czy tylko o Lwa?
+  Przyjęte: każdy Koci Towarzysz (gracz sam zaznacza Flankę).
+- **Treser, Odsłonienie** („obniżają Obronę przeciwnika o 1”): czy każdy taki Atak obniża Obronę o kolejny punkt, czy
+  obniżenie jest jedno? Przyjęte: system tego nie liczy, MG obniża Obronę ręcznie.
+- **Sokolnik, Oślepienie** („Przebicia w tym Ataku są Obrażeniami”): czy obrażenia to same Przebicia (bez obrażeń
+  ataku ptaka), jak przy Schwytaniu Psa? Przyjęte: tak, różnicę MG poprawia ręcznie.

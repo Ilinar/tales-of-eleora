@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   uuidSwiata, dodajTowarzysza, usunTowarzysza, wlascicieleTowarzysza, stronyWiezi, bezWlasnosci, kosztWiezi,
-  policzAtakKomendy, pozycjePrzeczucia, partnerzyWiezi
+  policzAtakKomendy, pozycjePrzeczucia, partnerzyWiezi, efektyOdWlascicieli, efektyRzutu
 } from "../module/rules/towarzysze.mjs";
 
 const postac = (id, towarzysze = [], reszta = {}) => ({ id, uuid: `Actor.${id}`, name: id, system: { towarzysze, ...reszta } });
@@ -79,4 +79,26 @@ test("Przeczucie w oknie obrony: Intuicja każdego właściciela, który zna tę
     wlasciciel("B", 2, [{ rodzaj: "komenda", cel: "atak", nazwa: "Atakuj" }]),
     wlasciciel("C", 0, [przeczucie])
   ]), [{ nazwa: "Przeczucie", wlasciciel: "A", wartosc: 3 }]);
+});
+
+test("efekty dla towarzysza: okno rzutu bestii dostaje efekty właścicieli, „× poziom” z puli właściciela", () => {
+  const umiejetnosci = { sterowanie: { poziom: 3 } };
+  const atrybuty = { intuicja: { pula: 4 } };
+  const pazury = { rodzaj: "bron", cel: "penetracja", wartosc: 2, zawsze: false, towarzysz: "rzut", zrodlo: "Pazury" };
+  const sterowanie = { rodzaj: "pula", cel: "bieganie", wartosc: 1, naPoziom: "sterowanie", towarzysz: "rzut", zrodlo: "Wyczucie Sterowania" };
+  const napiecie = { rodzaj: "statystyka", cel: "pancerz", wartosc: 2, towarzysz: "bronSie", zrodlo: "Napięcie" };
+  const p = { id: "p", uuid: "Actor.p", name: "Ala", type: "postac", system: { towarzysze: ["Actor.w"], umiejetnosci, atrybuty,
+    atuty: [], atutyTowarzysza: [pazury, sterowanie, napiecie] } };
+  const w = { id: "w", uuid: "Actor.w", name: "Kot", type: "bestia", system: { atuty: [{ rodzaj: "pula", cel: "atak", wartosc: 1, zrodlo: "Własna" }] } };
+  const aktorzy = kolekcja([p, w]);
+  assert.deepEqual(efektyOdWlascicieli([p], "rzut"), [
+    { rodzaj: "bron", cel: "penetracja", wartosc: 2, zawsze: false, zrodlo: "Pazury (Ala)" },
+    { rodzaj: "pula", cel: "bieganie", wartosc: 3, naPoziom: "", zrodlo: "Wyczucie Sterowania (Ala)" }]);
+  assert.deepEqual(efektyOdWlascicieli([p], "bronSie").map(e => [e.cel, e.wartosc]), [["pancerz", 2]]);
+  assert.deepEqual(efektyRzutu(w, aktorzy).map(e => e.zrodlo), ["Własna", "Pazury (Ala)", "Wyczucie Sterowania (Ala)"]);
+  // Żeton niepowiązany: ten sam id. Postać i bestia bez właściciela mają tylko własne efekty.
+  assert.equal(efektyRzutu({ ...w, uuid: "Scene.s.Token.t.Actor.w" }, aktorzy).length, 3);
+  assert.deepEqual(efektyRzutu(p, aktorzy), []);
+  assert.equal(efektyRzutu({ ...w, id: "x" }, aktorzy).length, 1);
+  assert.equal(efektyRzutu(w, null).length, 1);
 });

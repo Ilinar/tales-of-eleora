@@ -27,6 +27,12 @@ efekty:
     nazwa: Znikaj
     koszt: reakcja
     odPoziomu: 2
+  # Poziom 5 – Kleszcze: ramka „Kleszcze” to twój Atak; Atak towarzysza na tego samego przeciwnika to osobna pozycja.
+  - komenda: atakBezLimitu
+    nazwa: "Kleszcze: atak towarzysza"
+    koszt: darmowa
+    opis: "Atak Zwierzęcego Towarzysza w ramach Kleszczy: na tego samego przeciwnika, w tym samym momencie co twój Atak."
+    odPoziomu: 5
 ---
 ### Zwierzęcy Towarzysz
 
@@ -70,31 +76,47 @@ Na pierwszym poziomie Władca Bestii uczy się dwóch podstawowych Komend: Ataku
 
 Trenujesz swojego towarzysza. Możesz podnieść dwa wybrane przez siebie jego atrybuty.
 
+*W Foundry: wpisz wyższe atrybuty na karcie towarzysza. System nie pilnuje, które atrybuty już podniosłeś.*
+
 ## Poziom 4 – Trening Obronny
 
 Pierwsza Szybka Komenda wydana danemu Zwierzęcemu Towarzyszowi w każdej turze jest darmowa.
+
+*W Foundry: system tego nie liczy. Po pierwszej Szybkiej Komendzie w turze oddaj Reakcję na karcie (pole Reakcje).*
 
 ## Poziom 5 – Kleszcze
 
 > **Kleszcze **(akcja Ataku)
 > W ramach tej akcji Ataku ty i twój zwierzęcy towarzysz możecie zaatakować jednego przeciwnika w tym samym momencie. Atakowany przeciwnik musi znajdować się w zasięgu twoim i twojego zwierzęcego towarzysza.
 
+*W Foundry: przycisk „Kleszcze” na liście akcji ogłasza akcję w czacie. Swój Atak wykonaj zwykłym przyciskiem broni, a Atak towarzysza na tego samego przeciwnika wykonaj przyciskiem „Kleszcze: atak towarzysza” (Komenda darmowa, bez limitu jednego Ataku na turę).*
+
 ## Poziom 6 – Trening Towarzysza
 
 Trenujesz swojego towarzysza. Możesz podnieść dwa wybrane przez siebie jego atrybuty.
+
+*W Foundry: wpisz wyższe atrybuty na karcie towarzysza. System nie pilnuje, które atrybuty już podniosłeś.*
 
 ## Poziom 7 – Zwierzęca Flanka
 
 Gdy twój towarzysz sąsiaduje z przeciwnikiem, twoje ataki traktowane są tak, jakbyś atakował z Pełnej Flanki.
 
+*W Foundry: gdy towarzysz sąsiaduje z twoim celem, zaznacz w oknie ataku pozycję „Flanka”.*
+
 ## Poziom 8 – Wyostrzone Zmysły
 
 Po użyciu akcji Przygotowania pierwsze użycie Przeczucia w tej rundzie nie zużywa reakcji.
+
+*W Foundry: system tego nie liczy. Po takim Przeczuciu oddaj Reakcję na karcie (pole Reakcje).*
 
 ## Poziom 9 – Trening Towarzysza
 
 Trenujesz swojego towarzysza. Możesz podnieść dwa wybrane przez siebie jego atrybuty.
 
+*W Foundry: wpisz wyższe atrybuty na karcie towarzysza. System nie pilnuje, które atrybuty już podniosłeś.*
+
 ## Poziom 10 – Bez Słów
 
 W każdej turze możesz wykonać jedną darmową Komendę.
+
+*W Foundry: system tego nie liczy. Po pierwszej Komendzie w turze oddaj Akcję albo Reakcję na karcie.*

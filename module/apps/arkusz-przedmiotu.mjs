@@ -1,7 +1,7 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
@@ -36,6 +36,12 @@ const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "
 /** Atut i cecha bestii mają przełącznik sytuacji na karcie: tylko tam stała premia może być warunkowa. */
 const przelacznikSytuacji = item => item.type === "cecha";
 
+/** Pole „Działa u” efektu: właściciel albo Zwierzęcy Towarzysz (config.TOWARZYSZ_EFEKTU); null, gdy rodzaj go nie ma. */
+function opcjeTowarzysza(rodzaj) {
+  const tryby = Object.keys(TOWARZYSZ_EFEKTU).filter(t => TOWARZYSZ_EFEKTU[t].includes(rodzaj));
+  return tryby.length ? { "": game.i18n.localize("EL.Atut.towarzysz.wlasciciel"), ...Object.fromEntries(tryby.map(t => [t, game.i18n.localize(`EL.Atut.towarzysz.${t}`)])) } : null;
+}
+
 /** Wiersze efektów atutu do edycji: opcje celu zależą od rodzaju, pola dodatkowe tylko tam, gdzie mają sens. */
 function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
   const rodzaje = Object.keys(EFEKTY_ATUTOW).filter(k => !nakladany || !NIE_NAKLADANE.includes(k) || efekty.some(e => e.rodzaj === k));
@@ -53,6 +59,8 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       // Komenda towarzysza: nazwa pozycji (pusta = nazwa atutu), koszt właściciela i opis (pusty = ramka z opisu).
       komenda: e.rodzaj === "komenda",
       opcjeKosztuKomendy: e.rodzaj === "komenda" ? Object.fromEntries(KOSZTY_KOMENDY.map(k => [k, game.i18n.localize(`EL.Zdolnosc.rodzaj.${k}`)])) : null,
+      // Efekt dla Zwierzęcego Towarzysza (nie w efekcie nakładanym): tryby, które dopuszczają ten rodzaj.
+      opcjeTowarzysza: nakladany ? null : opcjeTowarzysza(e.rodzaj),
       maOpis: ["reakcja", "darmowe", "komenda"].includes(e.rodzaj),
       podpowiedzOpisu: { darmowe: "EL.Atut.opisDarmowego", komenda: "EL.Atut.opisKomendy" }[e.rodzaj] ?? "EL.Atut.opisReakcji",
       // Darmowe działanie może wydawać Kość Brawury albo Łzę Svara (config.ZASOBY).

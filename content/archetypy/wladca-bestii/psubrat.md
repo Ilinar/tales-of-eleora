@@ -2,6 +2,29 @@
 typ: typ
 nazwa: Psubrat
 archetyp: Władca Bestii
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu). „towarzysz: rzut” = efekt w oknach rzutu
+# Zwierzęcego Towarzysza (bestii), nie w twoich.
+efekty:
+  # Poziom 1 – Przytrzymanie (reakcja): karta w czacie, a w oknie ataku psa Unieruchomienie do zaznaczenia.
+  - komenda: opis
+    nazwa: Przytrzymanie
+    koszt: reakcja
+    odPoziomu: 1
+  - stan: unieruchomienie
+    zawsze: false
+    towarzysz: rzut
+    odPoziomu: 1
+  # Poziom 5 – Rozszarpanie (reakcja): karta w czacie.
+  - komenda: opis
+    nazwa: Rozszarpanie
+    koszt: reakcja
+    odPoziomu: 5
+  # Poziom 6 – Wystawienie: +2 kości do twojego Ataku na Unieruchomionego przeciwnika (zaznacza się samo).
+  - pula: atak
+    wartosc: 2
+    zawsze: false
+    gdy: celUnieruchomiony
+    odPoziomu: 6
 ---
 *W Foundry: Psiego Towarzysza weź z kompendium Bestiariusz, z folderu Psowate. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -10,39 +33,59 @@ archetyp: Władca Bestii
 > **Przytrzymanie** (reakcja)
 > Możesz wykonać tę reakcję, aby następny Atak twojego Psiego Towarzysza Unieruchomił przeciwnika.
 
+*W Foundry: przycisk „Przytrzymanie” na liście akcji (reakcja Komendy) ogłasza je w czacie. Okno ataku psa ma pozycję „Przytrzymanie (twoje imię)”: zaznacz ją, a przy zadaniu obrażeń z karty ataku przeciwnik dostanie też Unieruchomienie.*
+
 ## Poziom 2 – Podmiana
 
 Po użyciu Przeczucia, gdy twój towarzysz znajduje się na polu sąsiadującym z tobą, możesz natychmiast zamienić się z nim miejscami.
+
+*W Foundry: system tego nie liczy. Zamień żetony miejscami sam.*
 
 ## Poziom 3 – Goń!
 
 Zawsze gdy wykonujesz akcję Ruchu lub Ataku albo reakcję Ataku Okazyjnego, możesz poruszyć swojego Psiego Towarzysza o 2 metry.
 
+*W Foundry: system tego nie liczy. Przesuń żeton psa sam.*
+
 ## Poziom 4 – Karcenie
 
 Po użyciu komendy Broń się przeciwnik, który atakuje twojego Psiego Towarzysza, prowokuje Atak Okazyjny.
+
+*W Foundry: system tego nie liczy. Atak Okazyjny wykonaj przyciskiem „Teraz” albo zwykłym przyciskiem broni.*
 
 ## Poziom 5 – Rozszarpanie
 
 > **Rozszarpanie** (reakcja)
 > Tej reakcji możesz użyć tylko na początku swojej tury, jeśli twój Psi Towarzysz unieruchamia przeciwnika za pomocą Przytrzymania – przeciwnik zaczyna Krwawić.
 
+*W Foundry: przycisk „Rozszarpanie” na liście akcji (reakcja Komendy) ogłasza je w czacie. Stan Krwawienie nałóż na przeciwnika ręcznie (HUD żetonu).*
+
 ## Poziom 6 – Wystawienie
 
 Gdy atakujesz Przytrzymanego przeciwnika, otrzymujesz premię 2 kostek do trafienia.
+
+*W Foundry: okno ataku ma pozycję „Wystawienie” (+2 kości). Zaznacza się sama, gdy cel ma stan Unieruchomienie; system nie sprawdza, czy unieruchomił go pies.*
 
 ## Poziom 7 – Osaczenie
 
 Jeśli ty i twój Psi Towarzysz flankujecie przeciwnika (jesteście na Pełnej Flance), zostaje on Osaczony.
 
+*W Foundry: system tego nie liczy. Nałóż stan Osaczenie na przeciwnika ręcznie (HUD żetonu).*
+
 ## Poziom 8 – Przygotowany Atak
 
 Po użyciu Przygotowania, do końca tury, gdy twój Psi Towarzysz trafi przeciwnika za pomocą Ataku lub Przytrzymania, możesz wykonać Atak Okazyjny przeciw temu przeciwnikowi – jeśli ten przeciwnik jest w twoim zasięgu.
+
+*W Foundry: system tego nie liczy. Atak Okazyjny wykonaj zwykłym przyciskiem broni.*
 
 ## Poziom 9 – Krwawa Pogoń
 
 Jeśli w zasięgu Podstawowego Ruchu twojego Psiego Towarzysza znajduje się Krwawiący przeciwnik, twoja zdolność Goń! pozwala ci poruszyć twojego Psiego Towarzysza o 4 metry.
 
+*W Foundry: system tego nie liczy. Przesuń żeton psa sam.*
+
 ## Poziom 10 – Gotowość!
 
 > Gdy używasz akcji Kleszcze i oba wykonane ataki trafią przeciwnika, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
+
+*W Foundry: system tego nie liczy. Zdolności „po użyciu Przygotowania” stosuj tak, jakbyś je wykonał.*

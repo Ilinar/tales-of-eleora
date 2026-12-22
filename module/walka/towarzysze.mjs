@@ -6,7 +6,7 @@ import { SYSTEM_ID, IKONY_PRZEDMIOTOW, KOMENDY } from "../config.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonaj, zarejestruj } from "../czat/socket.mjs";
 import {
-  partnerzyWiezi, policzAtakKomendy, OBRAZENIA_WIEZI, OBRAZENIA_SMIERCI, TRUDNOSC_WOLI_SMIERCI
+  partnerzyWiezi, policzAtakKomendy, efektyOdWlascicieli, OBRAZENIA_WIEZI, OBRAZENIA_SMIERCI, TRUDNOSC_WOLI_SMIERCI
 } from "../rules/towarzysze.mjs";
 import { atakuj } from "./atak.mjs";
 import { testAtrybutu } from "./testy.mjs";
@@ -97,7 +97,9 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
     await towarzysz.createEmbeddedDocuments("Item", [{
       name: z.nazwa, type: "efekt", img: IKONY_PRZEDMIOTOW.efekt,
       system: {
-        efekty: [{ rodzaj: "statystyka", cel: "obrona", wartosc: 1, naPoziom: "intuicja" }], stany: [], tury: 1, swiezy: false,
+        // Efekty właściciela z `towarzysz: bronSie` dochodzą do tego samego efektu (Napięcie Tresera: +2 Pancerza).
+        efekty: [{ rodzaj: "statystyka", cel: "obrona", wartosc: 1, naPoziom: "intuicja" },
+          ...efektyOdWlascicieli([aktor], "bronSie").map(({ zrodlo, ...e }) => e)], stany: [], tury: 1, swiezy: false,
         zrodlo: `${aktor.name}: ${z.nazwa}`, klucz, aktywna: true, koniec: "nastepnaTuraUzywajacego", uzywajacy: aktor.uuid
       }
     }]);

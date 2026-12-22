@@ -31,6 +31,7 @@ const efekty = () => new f.ArrayField(new f.SchemaField({
   umiejetnosc: tekst(), nazwaBroni: tekst(),
   zasob: tekst(), // „darmowe”: co wydaje użycie (config.ZASOBY)
   koszt: tekst(), // „komenda”: co płaci właściciel (config.KOSZTY_KOMENDY, pusty = akcja)
+  towarzysz: tekst(), // efekt działa u Zwierzęcego Towarzysza, nie u właściciela (config.TOWARZYSZ_EFEKTU)
   gdy: tekst(), // automatyczny warunek efektu z „zawsze: false” (config.WARUNKI_GDY)
   rosnie: new f.BooleanField({ initial: false }) // tylko w efekcie nakładanym: mnoży się przez wynik (rules/efekty-czasowe.mjs)
 }));

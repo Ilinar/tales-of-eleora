@@ -8,4 +8,4 @@ wymagania: Typ – Psubrat
 ---
 Od tej pory możesz mieć tylu Zwierzęcych Towarzyszy, ile wynosi twój poziom Intuicji; żaden z nich nie może mieć Trudności wyższej niż 3.
 
-*W Foundry: tylko opis. Zwierzęcy Towarzysze czekają na decyzję, jak mają działać w Foundry; do tego czasu towarzysza prowadzi gracz i MG przy stole.*
+*W Foundry: przeciągnij każdego towarzysza na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci. Limitu z Intuicji ani Trudności towarzyszy system nie pilnuje.*

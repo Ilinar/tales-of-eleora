@@ -30,6 +30,7 @@
     {{#if maRosnie}}<label data-tooltip="{{@root.rosnieOpis}}"><input type="checkbox" name="{{../sciezka}}.efekty.{{@index}}.rosnie" {{checked rosnie}}> {{localize "EL.Efekt.rosnie"}}</label>{{/if}}
     {{#if maZawsze}}<label data-tooltip="EL.Atut.zawszeOpis"><input type="checkbox" name="{{../sciezka}}.efekty.{{@index}}.zawsze" {{checked zawsze}}> {{localize "EL.Atut.zawsze"}}</label>{{/if}}
     {{#if maGdy}}<select name="{{../sciezka}}.efekty.{{@index}}.gdy" data-tooltip="EL.Atut.gdy.opis">{{selectOptions opcjeGdy selected=gdy}}</select>{{/if}}
+    {{#if opcjeTowarzysza}}<label data-tooltip="EL.Atut.towarzysz.opis">{{localize "EL.Atut.towarzysz.etykieta"}} <select name="{{../sciezka}}.efekty.{{@index}}.towarzysz">{{selectOptions opcjeTowarzysza selected=towarzysz}}</select></label>{{/if}}
     <a data-action="usunWpis" data-sciezka="{{../sciezka}}.efekty" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
   </div>
   {{#if maOpis}}<textarea name="{{../sciezka}}.efekty.{{@index}}.opis" rows="2" placeholder="{{localize podpowiedzOpisu}}">{{opis}}</textarea>{{/if}}

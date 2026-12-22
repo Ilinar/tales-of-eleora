@@ -3,6 +3,8 @@
  * Postać trzyma listę uuid aktorów świata (`system.towarzysze`); bestia nie wie, czyja jest, więc właściciela szuka się
  * wśród aktorów. Bez globali Foundry (testy w Node).
  */
+import { puleIPoziomy } from "./atuty.mjs";
+import { efektyRzucajacego } from "./efekty-czasowe.mjs";
 
 /** Obrażenie z więzi: 1 nieuniknione Ogłuszające (podręcznik, Więź Empatyczna). */
 export const OBRAZENIA_WIEZI = 1;
@@ -110,4 +112,29 @@ export function partnerzyWiezi(aktor, aktorzy) {
   return stronyWiezi({ uuid: uuidSwiata(swiat), system: swiat.system }, wszyscy)
     .map(u => wszyscy.find(a => uuidSwiata(a) === u)).filter(Boolean)
     .map(a => ({ uuid: uuidSwiata(a), nazwa: a.name }));
+}
+
+/**
+ * Efekty właścicieli, które działają u towarzysza (pole efektu `towarzysz`, config.TOWARZYSZ_EFEKTU): `rzut` w oknach
+ * ataku, obrony i testu towarzysza, `bronSie` w efekcie Komendy Broń się. „× poziom” liczy się z puli właściciela
+ * (Wyczucie Sterowania: Sterowanie Asana do Biegania Wierzchowca). Źródło dostaje imię właściciela.
+ * @param {{name: string, system: {atutyTowarzysza?: object[]}}[]} wlasciciele
+ * @param {"rzut"|"bronSie"} tryb
+ */
+export function efektyOdWlascicieli(wlasciciele = [], tryb) {
+  return wlasciciele.flatMap(w => efektyRzucajacego((w.system?.atutyTowarzysza ?? []).filter(e => e.towarzysz === tryb), puleIPoziomy(w.system))
+    .map(({ towarzysz, ...e }) => ({ ...e, zrodlo: e.zrodlo ? `${e.zrodlo} (${w.name})` : w.name })));
+}
+
+/**
+ * Efekty do okna rzutu: własne efekty aktora, a u bestii także efekty jej właścicieli z `towarzysz: rzut`.
+ * @param {{id: string, type: string, system: {atuty?: object[]}}} aktor
+ * @param {{get: Function, contents: object[]}|null} aktorzy  game.actors
+ */
+export function efektyRzutu(aktor, aktorzy) {
+  const wlasne = aktor?.system?.atuty ?? [];
+  if (aktor?.type !== "bestia" || !aktorzy) return wlasne;
+  const swiat = aktorzy.get(aktor.id) ?? aktor;
+  const obce = efektyOdWlascicieli(wlascicieleTowarzysza(uuidSwiata(swiat), aktorzy.contents ?? []), "rzut");
+  return obce.length ? [...wlasne, ...obce] : wlasne;
 }

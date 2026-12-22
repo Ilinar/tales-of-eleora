@@ -2,6 +2,31 @@
 typ: typ
 nazwa: Sokolnik
 archetyp: Władca Bestii
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu). „towarzysz: rzut” = efekt w oknach rzutu
+# Zwierzęcego Towarzysza (bestii), nie w twoich.
+efekty:
+  # Poziom 2 – W Niebo (reakcja): karta w czacie z opisem z ramki.
+  - komenda: opis
+    nazwa: W Niebo
+    koszt: reakcja
+    odPoziomu: 2
+  # Poziom 3 – Pikowanie: Pikuj (reakcja), karta w czacie.
+  - komenda: opis
+    nazwa: Pikuj
+    koszt: reakcja
+    odPoziomu: 3
+  # Poziom 4 – Sokole Oko: trafienie towarzysza daje znacznik Odsłonięcia.
+  - stan: odsloniecie
+    towarzysz: rzut
+    odPoziomu: 4
+  # Poziom 5 – Oślepienie (Komenda Ataku): okno ataku ptaka i Oślepienie po trafieniu (do zaznaczenia).
+  - komenda: atakBezLimitu
+    nazwa: Oślepienie
+    odPoziomu: 5
+  - stan: oslepienie
+    zawsze: false
+    towarzysz: rzut
+    odPoziomu: 5
 ---
 *W Foundry: Ptasiego Towarzysza weź z kompendium Bestiariusz, z folderu Ptaki. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -9,41 +34,61 @@ archetyp: Władca Bestii
 
 > Twój Ptasi Towarzysz otrzymuje bonusy wynikające ze znaczników Celowania na przeciwniku. Jego ataki nie konsumują ich.
 
+*W Foundry: system tego nie liczy. Premię z twojego Celowania na celu wpisz w oknie ataku ptaka w polu „Dodatkowe kości”. Twoje znaczniki Celowania zostają po jego Ataku.*
+
 ## Poziom 2 – W Niebo
 
 > **W Niebo** (reakcja)
 > Tej reakcji możesz użyć na końcu swojej tury. W ramach tej reakcji twój Ptasi Towarzysz wzlatuje w niebo – pozostając poza zasięgiem ataków innych niż Dystansowe.
+
+*W Foundry: przycisk „W Niebo” na liście akcji (reakcja Komendy) ogłasza je w czacie. Zasięgu ataków system nie pilnuje.*
 
 ## Poziom 3 – Pikowanie
 
 > **Pikuj **(reakcja)
 > Po użyciu tej reakcji w ramach następnego ataku możesz przesunąć swojego Ptasiego Towarzysza na pole sąsiadujące z atakowanym przeciwnikiem.
 
+*W Foundry: przycisk „Pikuj” na liście akcji (reakcja Komendy) ogłasza je w czacie. Żeton przesuń sam.*
+
 ## Poziom 4 – Sokole Oko
 
 Zawsze gdy Atak twojego Towarzysza trafi przeciwnika, otrzymuje on znacznik Odsłonięcia.
+
+*W Foundry: okno ataku ptaka ma zaznaczoną pozycję „Sokole Oko (twoje imię)”: przy zadaniu obrażeń z karty ataku przeciwnik dostaje znacznik Odsłonięcia.*
 
 ## Poziom 5 – Oślepienie
 
 > **Oślepienie** (Komenda Ataku)
 > Wykonaj Atak Ptasim Towarzyszem – jeśli trafisz, przeciwnik jest Oślepiony do początku twojej następnej tury. Przebicia w tym Ataku są Obrażeniami.
 
+*W Foundry: na liście akcji jest przycisk „Oślepienie” (Komenda): otwiera okno ataku ptaka. Zaznacz w nim pozycję „Oślepienie (twoje imię)”, a przeciwnik dostanie stan Oślepienie przy zadaniu obrażeń. Zdejmij go na początku swojej następnej tury. Zasady „Przebicia w tym Ataku są Obrażeniami” system nie liczy: karta ataku liczy zwykłe obrażenia, więc różnicę popraw ręcznie na karcie przeciwnika.*
+
 ## Poziom 6 – Wyrok
 
 Gdy używasz akcji Przygotowania, a przeciwnik w twoim zasięgu ma na sobie 3 znaczniki Celowania, możesz natychmiast wykonać przeciw niemu Atak Okazyjny.
+
+*W Foundry: system tego nie liczy. Atak Okazyjny wykonaj zwykłym przyciskiem broni.*
 
 ## Poziom 7 – Przynęta
 
 Jeśli twój Atak trafi przeciwnika, do końca tury wszystkie Ataki twojego Ptasiego Towarzysza są traktowane tak, jakby atakował z Pełnej Flanki.
 
+*W Foundry: zaznacz w oknie ataku ptaka pozycję „Flanka”.*
+
 ## Poziom 8 – Lot śmierci
 
 Po użyciu Pikowania następny Atak twojego Ptasiego Towarzysza będzie Atakiem z Zaskoczenia.
+
+*W Foundry: system tego nie liczy. Przed tym Atakiem nałóż na cel stan Zaskoczenie (HUD żetonu).*
 
 ## Poziom 9 – Do nieba
 
 Na końcu każdej tury możesz wykonać za darmo akcję W Niebo.
 
+*W Foundry: użyj przycisku „W Niebo” i oddaj Reakcję na karcie (pole Reakcje).*
+
 ## Poziom 10 – Kleszcze z nieba
 
 > Możesz użyć akcji Kleszcze, nawet gdy przeciwnik nie sąsiaduje z twoim Ptasim Towarzyszem – w takiej sytuacji twój Ptasi Towarzysz automatycznie użyje Pikowania.
+
+*W Foundry: system tego nie liczy. Przesuń żeton ptaka sam.*
