@@ -11,7 +11,7 @@ import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wiersze
   wierszePreparatow } from "../rules/skrypty.mjs";
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec } from "../rules/pamiec.mjs";
-import { wierszePuliZAtutow, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
+import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, zamianyZaslony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
   poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
@@ -181,7 +181,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
   const atak = { bezBroni, wrecz, okazyjny, celowanie: p.celowanie };
   // Kości z atutów tylko przy pasującym ataku i broni; `naPoziom` może wskazać poziom umiejętności (Specjalizacja: Uniwersalna).
-  w.push(...wierszePuliZAtutow(atuty, ["atak", atrybut, um].filter(Boolean), puleIPoziomy(s), { ...atak, rodzaje: r }));
+  w.push(...wierszePuliZAtutow(atuty, celePuliAtaku({ atrybut, umiejetnosc: um, bestia: bron.bestia }), puleIPoziomy(s), { ...atak, rodzaje: r }));
   if (um) {
     w.push(...wierszeZamianyAtrybutu(atuty, { umiejetnosc: um, atrybut, pule }));
     // Inna umiejętność zamiast zwykłej (Taniec Ostrzy, Szkoła Dębu): tylko przy pasującej umiejętności i broni.

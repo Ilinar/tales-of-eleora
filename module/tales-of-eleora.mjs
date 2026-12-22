@@ -133,6 +133,7 @@ Hooks.once("init", () => {
     `systems/${SYSTEM_ID}/templates/actor/czesci/stan.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/efekty-czasowe.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/zdolnosci-luzem.hbs`,
+    `systems/${SYSTEM_ID}/templates/actor/czesci/akcje-cechy.hbs`,
     `systems/${SYSTEM_ID}/templates/item/efekty.hbs`,
     `systems/${SYSTEM_ID}/templates/item/nakladany.hbs`,
     `systems/${SYSTEM_ID}/templates/item/poczatek.hbs`,

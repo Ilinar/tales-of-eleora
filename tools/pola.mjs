@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import yaml from "js-yaml";
 import { markdown, podzielPoziomy, podzielPlemie } from "./markdown.mjs";
 import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
+import { efektyAtutow } from "../module/rules/atuty.mjs";
 import { TURY_KRWAWIENIA } from "../module/rules/krwawienie.mjs";
 import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
 import {
@@ -34,7 +35,7 @@ export const POLA = {
   pancerz: { kategoria: { ...wybor(KATEGORIE_PANCERZA), pusty: true }, obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" } },
-  cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" } },
+  cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, kosztAkcji: { typ: "koszt" }, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" } },
   archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
   typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true } },
   plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" }, efekty: { typ: "efekty", plemie: true },
@@ -57,13 +58,23 @@ export const POLA = {
  * - atrybuty: sila, zrecznosc, krzepa, wola, charyzma, intelekt, intuicja (brakujące = 0);
  * - typBestii, wystepowanie (tekst), trudnosc, akcje, reakcje, pancerz, odpornosc (liczby);
  * - premie: lista { umiejetnosc, nazwa, wartosc } – nazwane premie do zaznaczenia w oknie testu;
- * - cechy: lista { nazwa, rodzaj, opis, img } – rodzaj „akcja” trafia do Akcji dodatkowych;
- * - sprawdz: opcjonalne wartości z bloku w podręczniku (atak, obrazenia, obrona, ruch, zycie, poziomUmiejetnosci).
- *   Budowanie liczy je samo i zgłasza błąd, gdy coś się nie zgadza (łapie literówki w atrybutach).
+ * - cechy: lista { nazwa, rodzaj, opis, img } i pola działania atutu z POLA_CECHY_BESTII (efekty, warunek, skrypt,
+ *   czasowy, kosztAkcji); rodzaj „akcja” trafia do Akcji dodatkowych, a z „kosztAkcji” także na listę akcji;
+ * - sprawdz: opcjonalne wartości z bloku w podręczniku (atak, obrazenia, obrona, pancerz, odpornosc, ruch, zycie,
+ *   poziomUmiejetnosci). Budowanie liczy je samo, razem z efektami cech, i zgłasza błąd, gdy coś się nie zgadza
+ *   (łapie literówki w atrybutach i premie liczone dwa razy: w polu „pancerz” i w efekcie cechy).
  */
 export const POLA_BESTII = ["typBestii", "wystepowanie", "trudnosc", "atrybuty", "akcje", "reakcje", "pancerz", "odpornosc", "premie", "cechy", "sprawdz"];
+/** Pola cechy bestii poza nazwa, rodzaj, opis i img: te same co w atucie (POLA.cecha), bez kosztu w PD, wymagań i początku gry. */
+export const POLA_CECHY_BESTII = ["efekty", "warunek", "skrypt", "czasowy", "kosztAkcji"];
+/** Grupy Księgi Bestii: podfolder content/bestiariusz → folder w kompendium (i grupa bestii z pliku w katalogu głównym). */
+export const GRUPY_BESTII = {
+  gady: "Gady", psowate: "Psowate", kotowate: "Kotowate", ptaki: "Ptaki", robactwo: "Robactwo",
+  naznaczeni: "Naznaczeni", hybrydy: "Hybrydy", odmience: "Odmieńce"
+};
 const SPRAWDZANE = {
   atak: s => s.bestia.atak, obrazenia: s => s.bestia.obrazenia, obrona: s => s.obrona.wartosc,
+  pancerz: s => s.pancerz.wartosc, odpornosc: s => s.odpornosc.wartosc,
   ruch: s => s.ruch.wartosc, zycie: s => s.zdrowie.max, poziomUmiejetnosci: s => s.bestia.poziomUmiejetnosci
 };
 
@@ -470,27 +481,40 @@ function dokumentBestii(_id, nazwa, img, reszta, html) {
   };
   if (Object.keys(umiejetnosci).length) system.umiejetnosci = umiejetnosci;
 
-  // Kontrola z podręcznikiem: policz tak, jak policzy Foundry, i porównaj z blokiem.
-  if (reszta.sprawdz) {
-    const s = przykladowyStanBestii(system);
-    for (const [k, oczekiwane] of Object.entries(reszta.sprawdz)) {
-      if (!SPRAWDZANE[k]) throw new Error(`sprawdz: nieznane pole „${k}”. Dozwolone: ${Object.keys(SPRAWDZANE).join(", ")}`);
-      const wyliczone = SPRAWDZANE[k](s);
-      if (wyliczone !== oczekiwane) throw new Error(`sprawdz.${k}: w podręczniku ${oczekiwane}, a z atrybutów wychodzi ${wyliczone}. Sprawdź atrybuty, pancerz i wartość w podręczniku`);
-    }
-  }
-
+  if (reszta.cechy !== undefined && !Array.isArray(reszta.cechy)) throw new Error("pole „cechy” musi być listą: każda pozycja zaczyna się od „- nazwa: …”");
   const items = (reszta.cechy ?? []).map((c, i) => {
     const gdzie = `cechy, pozycja ${i + 1}`;
     if (!c?.nazwa) throw new Error(`${gdzie}: brak „nazwa”`);
+    const kto = `${gdzie} („${c.nazwa}”)`;
     const rodzaj = c.rodzaj ?? "bojowa";
-    if (!(rodzaj in RODZAJE_CECH)) throw new Error(`${gdzie} („${c.nazwa}”): nieznany rodzaj „${rodzaj}”. Dozwolone: ${Object.keys(RODZAJE_CECH).join(", ")}`);
+    if (!(rodzaj in RODZAJE_CECH)) throw new Error(`${kto}: nieznany rodzaj „${rodzaj}”. Dozwolone: ${Object.keys(RODZAJE_CECH).join(", ")}`);
+    const dozwolone = ["nazwa", "rodzaj", "opis", "img", ...POLA_CECHY_BESTII];
+    const obce = Object.keys(c).find(k => !dozwolone.includes(k));
+    if (obce) throw new Error(`${kto}: nieznane pole „${obce}”. Dozwolone: ${dozwolone.join(", ")}`);
+    const sys = { opis: markdown(String(c.opis ?? "")), rodzaj };
+    // Te same sprawdzenia co w atucie (efekty, efekt nakładany, koszt akcji).
+    for (const k of POLA_CECHY_BESTII) {
+      if (c[k] === undefined) continue;
+      try { sys[k] = sprawdzPole(k, POLA.cecha[k], c[k]); } catch (e) { throw new Error(`${kto}: ${e.message}`); }
+    }
+    if (sys.kosztAkcji && rodzaj !== "akcja") throw new Error(`${kto}: „kosztAkcji” działa tylko przy rodzaju „akcja” (Akcje dodatkowe)`);
     const iid = id(`${_id}-cecha-${c.nazwa}`);
     return {
       _id: iid, _key: `!actors.items!${_id}.${iid}`, name: String(c.nazwa), type: "cecha",
-      img: c.img ?? "icons/svg/item-bag.svg", system: { opis: markdown(String(c.opis ?? "")), rodzaj }
+      img: c.img ?? "icons/svg/item-bag.svg", system: sys
     };
   });
+
+  // Kontrola z podręcznikiem: policz tak, jak policzy Foundry (razem z efektami cech), i porównaj z blokiem.
+  if (reszta.sprawdz) {
+    if (typeof reszta.sprawdz !== "object" || Array.isArray(reszta.sprawdz)) throw new Error("pole „sprawdz” musi mieć pod sobą wcięte wiersze, np. „  atak: 6”");
+    const s = przykladowyStanBestii(system, efektyAtutow(items.map(i => ({ name: i.name, system: i.system }))));
+    for (const [k, oczekiwane] of Object.entries(reszta.sprawdz)) {
+      if (!SPRAWDZANE[k]) throw new Error(`sprawdz: nieznane pole „${k}”. Dozwolone: ${Object.keys(SPRAWDZANE).join(", ")}`);
+      const wyliczone = SPRAWDZANE[k](s);
+      if (wyliczone !== oczekiwane) throw new Error(`sprawdz.${k}: w podręczniku ${oczekiwane}, a z atrybutów i efektów cech wychodzi ${wyliczone}. Sprawdź atrybuty, pancerz, efekty cech i wartość w podręczniku`);
+    }
+  }
 
   return {
     _id, _key: `!actors!${_id}`, name: nazwa, type: "bestia", img: img ?? "icons/svg/mystery-man.svg", system, items,
@@ -502,7 +526,7 @@ function dokumentBestii(_id, nazwa, img, reszta, html) {
 }
 
 /** Pełny `system` bestii z wartościami domyślnymi, policzony jak w Foundry (do kontroli „sprawdz”). */
-function przykladowyStanBestii(system) {
+function przykladowyStanBestii(system, atuty = []) {
   const bonusy = () => [];
   const s = {
     atrybuty: structuredClone(system.atrybuty),
@@ -519,7 +543,7 @@ function przykladowyStanBestii(system) {
     akcje: { wartosc: 0 }, reakcje: { wartosc: 0 },
     bestia: structuredClone(system.bestia)
   };
-  return policzPochodneBestii(s);
+  return policzPochodneBestii(s, { atuty });
 }
 
 /**

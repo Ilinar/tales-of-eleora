@@ -35,7 +35,9 @@ premie:
     nazwa: "Tropienie (podążanie śladem)"
     wartosc: 3
 
-# Cechy (rodzaj „bojowa” albo „uzytkowa”) i Akcje dodatkowe (rodzaj „akcja”).
+# Cechy (rodzaj „bojowa” albo „uzytkowa”) i Akcje dodatkowe (rodzaj „akcja”). Akcja dodatkowa z „kosztAkcji”
+# (jak w nawiasie na stronie: „reakcja”, „akcja Ataku”…) jest przyciskiem na karcie bestii. Cecha może mieć też
+# „efekty”, „warunek”, „skrypt” i „czasowy” tak jak atut (CONTRIBUTING.md).
 cechy:
   - nazwa: "Otoczenie"
     rodzaj: "bojowa"
@@ -51,10 +53,12 @@ cechy:
     opis: "Nie otrzymuje kar za Ciemność. W oknie ataku nie zaznaczaj „Ciemności”."
   - nazwa: "Schwytanie"
     rodzaj: "akcja"
+    kosztAkcji: "reakcja"
     img: "icons/creatures/abilities/fangs-teeth-bite.webp"
     opis: "**Reakcja.** Tylko po trafieniu atakiem: trafiony przeciwnik zostaje Unieruchomiony. Wykonanie jakiegokolwiek Ruchu przerywa schwytanie."
   - nazwa: "Rozszarpanie"
     rodzaj: "akcja"
+    kosztAkcji: "akcja Ataku"
     img: "icons/creatures/abilities/fang-tooth-blood-red.webp"
     opis: "**Akcja Ataku.** Tylko na Schwytanym przeciwniku. Atak trafia automatycznie i nakłada 1 poziom Krwawienia. Jeśli przeciwnik ma już 3 poziomy Krwawienia, atak zadaje 3 Obrażenia Fizyczne."
 ---

@@ -147,14 +147,15 @@ const poczatek = () => new f.SchemaField({
  * Cecha, zdolność albo atut. `efekty` to punkty zaczepienia (rules/atuty.mjs, config.EFEKTY_ATUTOW);
  * `aktywna: false` wyłącza wszystkie efekty atutu bez usuwania go z karty. `warunek`: sytuacja, w której działają efekty
  * z `zawsze: false` (np. „pod działaniem maści”); `sytuacja`: przełącznik na karcie postaci, że ta sytuacja trwa
- * (rules/atuty.mjs → efektyAtutow).
+ * (rules/atuty.mjs → efektyAtutow). `kosztAkcji`: koszt z nawiasu („reakcja”, „akcja Ataku”, rules/zdolnosci.mjs →
+ * parsujKoszt) dla Akcji dodatkowych bestii; cecha z nim jest pozycją listy akcji (pusty = brak).
  */
 export class CechaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), rodzaj: tekst("pozytywna"),
       // `skrypt`: klucz z config.SKRYPTY_ATUTOW („” = bez skryptu), rules/skrypty.mjs.
-      koszt: liczba(0), wymagania: tekst(), warunek: tekst(), skrypt: tekst(),
+      koszt: liczba(0), kosztAkcji: tekst(), wymagania: tekst(), warunek: tekst(), skrypt: tekst(),
       aktywna: new f.BooleanField({ initial: true }), sytuacja: new f.BooleanField({ initial: false }),
       efekty: efekty(), czasowy: czasowy(), poczatek: poczatek()
     };

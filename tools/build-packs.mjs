@@ -11,7 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
 import { RODZAJE_RECEPTUR, RODZAJE_CECH } from "../module/config.mjs";
-import { id, rozbierz, dokument } from "./pola.mjs";
+import { id, rozbierz, dokument, GRUPY_BESTII } from "./pola.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TRESC = path.join(KORZEN, "content");
@@ -65,10 +65,22 @@ export function folderAtutu(rodzaj, podfolder = null, jezyk = JEZYK) {
   return { klucz: `atuty/rodzaj/${rodzaj}`, nazwa: typeof etykieta === "string" ? etykieta : rodzaj };
 }
 
-/** Folder w kompendium (dokument Folder) o stałym identyfikatorze. */
-function folderKompendium(klucz, nazwa) {
+/**
+ * Folder bestii w kompendium: grupa Księgi Bestii z podfolderu content/bestiariusz/<grupa> (GRUPY_BESTII), a dla pliku
+ * w katalogu głównym (Wilk) z pola „typBestii”, gdy to nazwa grupy. Pliki zostają tam, gdzie są, bo identyfikator
+ * bestii w świecie pochodzi ze ścieżki pliku.
+ * @returns {{klucz: string, nazwa: string}|null}  null: bez folderu
+ */
+export function folderBestii(podfolder, typBestii = "") {
+  if (podfolder) return { klucz: `bestiariusz/${podfolder}`, nazwa: GRUPY_BESTII[podfolder] ?? podfolder };
+  const grupa = Object.keys(GRUPY_BESTII).find(k => GRUPY_BESTII[k] === typBestii);
+  return grupa ? { klucz: `bestiariusz/${grupa}`, nazwa: GRUPY_BESTII[grupa] } : null;
+}
+
+/** Folder w kompendium (dokument Folder) o stałym identyfikatorze; `typ`: rodzaj dokumentów kompendium. */
+function folderKompendium(klucz, nazwa, typ = "Item") {
   const _id = id(`folder:${klucz}`);
-  return { _id, _key: `!folders!${_id}`, name: nazwa, type: "Item", sorting: "a", folder: null, sort: 0, color: null, flags: {} };
+  return { _id, _key: `!folders!${_id}`, name: nazwa, type: typ, sorting: "a", folder: null, sort: 0, color: null, flags: {} };
 }
 
 /**
@@ -107,7 +119,13 @@ async function main() {
       try {
         const d = dokument(wzgledna, rozbierz(fs.readFileSync(plik, "utf8")));
         let f = glowny;
-        if (folder.name === "atuty") {
+        if (folder.name === "bestiariusz") {
+          // Bestie: folder według grupy Księgi Bestii.
+          const grupa = folderBestii(podfolder, d.system.bestia?.typ);
+          const mapa = (foldery[pakiet] ??= new Map());
+          f = grupa && folderKompendium(grupa.klucz, grupa.nazwa, "Actor");
+          if (f) { if (mapa.has(f._id)) f = mapa.get(f._id); else mapa.set(f._id, f); }
+        } else if (folder.name === "atuty") {
           // Atuty: folder według rodzaju albo podfolderu (Szkoły Fechtunku).
           const { klucz, nazwa } = folderAtutu(d.system.rodzaj, podfolder);
           const mapa = (foldery[pakiet] ??= new Map());
@@ -173,5 +191,5 @@ function sprawdzEkwipunek(dokumenty, bledy) {
   }
 }
 
-// Uruchomione jako skrypt buduje kompendia; zaimportowane (testy) tylko udostępnia folderAtutu.
+// Uruchomione jako skrypt buduje kompendia; zaimportowane (testy) tylko udostępnia folderAtutu i folderBestii.
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(e => { console.error(e); process.exit(1); });

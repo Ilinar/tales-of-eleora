@@ -9,6 +9,7 @@
     "build-packs": "node tools/build-packs.mjs",
     "import-tresci": "node tools/import-tresci.mjs",
     "atuty-ze-strony": "node tools/atuty-ze-strony.mjs",
+    "bestie-ze-strony": "node tools/bestie-ze-strony.mjs",
     "deploy": "node tools/deploy-local.mjs",
     "build": "npm run build-packs && npm run deploy"
   },

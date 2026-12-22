@@ -28,7 +28,17 @@ export class ArkuszBestii extends ArkuszPostaci {
 
     const umiejetnosci = ctx.atrybuty.flatMap(a => a.umiejetnosci.map(u => ({ ...u, atrybut: a.nazwa })))
       .sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"));
-    const wszystkieCechy = ctx.cechy.flatMap(c => c.lista);
+    // Pozycje listy akcji (rules/zdolnosci.mjs) według przedmiotu: Akcja dodatkowa z kosztem dostaje przycisk, który
+    // zużywa Akcję albo Reakcję bestii (atak otwiera okno ataku), tak jak lista na zakładce Bitwa postaci.
+    const pozycje = new Map();
+    for (const z of [...ctx.zdolnosciUlubione, ...ctx.zdolnosci, ...ctx.zdolnosciPodstawowe].flatMap(k => k.lista)) {
+      if (z.itemId && !pozycje.get(z.itemId)?.some(x => x.indeks === z.indeks)) {
+        pozycje.set(z.itemId, [...(pozycje.get(z.itemId) ?? []), z]);
+      }
+    }
+    const wszystkieCechy = ctx.cechy.flatMap(c => c.lista).map(i => ({
+      ...i, zdolnosci: (pozycje.get(i.id) ?? []).map(z => ({ ...z, wlasnaNazwa: z.nazwa !== i.name }))
+    }));
 
     return Object.assign(ctx, {
       atrybutyBestii: ctx.atrybuty,

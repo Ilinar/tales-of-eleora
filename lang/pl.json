@@ -634,7 +634,10 @@
       "uzytkowa": "Zdolności ogólne",
       "bojowa": "Zdolności bojowe",
       "magiczna": "Zdolności magiczne",
-      "akcja": "Akcje dodatkowe"
+      "akcja": "Akcje dodatkowe",
+      "kosztAkcji": "Koszt akcji",
+      "kosztAkcjiWzor": "np. reakcja, akcja Ataku",
+      "kosztAkcjiOpis": "Jak w nawiasie przy akcji: „akcja”, „akcja Ataku”, „akcja Ruchu”, „reakcja”, „darmowa akcja”. Z kosztem akcja jest przyciskiem na karcie i zużywa Akcję albo Reakcję. Puste pole: sam opis."
     },
     "Zdolnosc": {
       "lista": "Akcje i reakcje",

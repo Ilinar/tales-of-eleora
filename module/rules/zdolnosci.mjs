@@ -112,9 +112,13 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [] }
   };
   const zOpisu = (item, grupa, opcje = {}) =>
     zdolnosciZHtml(item.system?.opis).forEach(z => dodaj(z, { zrodlo: item.name, grupa, itemId: item.id, ...opcje }));
-  /** Atut albo zdolność: ramki z kosztem w opisie i efekty „reakcja” i „darmowe”. */
+  /** Atut albo zdolność: ramki z kosztem w opisie, koszt akcji (Akcje dodatkowe bestii) i efekty „reakcja” i „darmowe”. */
   const zEfektow = (item, grupa, opcje = {}) => {
     if (item.system?.aktywna === false) return;
+    // Akcja dodatkowa z polem „kosztAkcji”: cały przedmiot to jedna pozycja (nazwa i opis przedmiotu).
+    const kosztAkcji = parsujKoszt(item.system?.kosztAkcji);
+    if (kosztAkcji) dodaj({ nazwa: item.name, koszt: kosztAkcji, opis: item.system.opis ?? "" },
+      { zrodlo: "", grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#akcja` });
     zOpisu(item, grupa, opcje);
     for (const e of item.system?.efekty ?? []) {
       const opis = e.opis ? `<p>${escape(e.opis)}</p>` : "";

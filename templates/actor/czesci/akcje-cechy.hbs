@@ -1,0 +1,4 @@
+{{!-- Przyciski użycia cechy bestii z listy akcji (koszt A/R; atak otwiera okno ataku). Kontekst: cecha z polem „zdolnosci”. --}}
+{{#each zdolnosci}}
+<button type="button" class="akcja-bestii" data-action="akcja" data-akcja="zdolnosc" data-indeks="{{indeks}}" data-tooltip="{{koszt.tekst}}"><span class="koszt koszt-{{koszt.rodzaj}}">{{ikona}}</span>{{#if wlasnaNazwa}} {{nazwa}}{{/if}}</button>
+{{/each}}

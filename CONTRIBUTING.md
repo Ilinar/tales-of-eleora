@@ -576,6 +576,44 @@ Gdy kilka atutów ustawia kwotę, liczy się najniższa, a potem dodają się kw
 Jeśli atut robi coś, czego te rodzaje nie obejmują, zostaw go bez efektów i opisz działanie słowami. Gdy takich
 atutów zbierze się więcej, dopiszemy nowy rodzaj efektu.
 
+## Bestie (`bestia`)
+
+Każda bestia to jeden plik w podfolderze swojej grupy z Księgi Bestii, np. `bestiariusz/psowate/hiena.md`. Podfolder
+staje się folderem w kompendium Bestiariusz (`gady`, `psowate`, `kotowate`, `ptaki`, `robactwo`, `naznaczeni`,
+`hybrydy`, `odmience`). Plik leżący wprost w `bestiariusz/` (jak `wilk.md`) trafia do folderu według `typBestii`.
+Wzór z komentarzami: `bestiariusz/wilk.md`.
+
+Pola: `typBestii`, `wystepowanie`, `trudnosc`, `atrybuty` (brakujące liczą się jako 0), `akcje`, `reakcje`, `pancerz`,
+`odpornosc`, opcjonalnie `premie` (nazwane premie do testów) i `sprawdz`. W `sprawdz` przepisz liczby z bloku
+w podręczniku (`atak`, `obrazenia`, `obrona`, `pancerz`, `odpornosc`, `ruch`, `zycie`, `poziomUmiejetnosci`).
+Budowanie liczy je z atrybutów, pancerza i efektów cech i zgłasza błąd, gdy wynik się nie zgadza.
+
+`cechy` to lista cech i Akcji Dodatkowych bestii. Każda pozycja ma `nazwa`, `rodzaj` (`bojowa`, `uzytkowa` albo
+`akcja`), `opis` i opcjonalnie `img`. Cecha może mieć też te same pola co atut: `efekty`, `warunek`, `skrypt`
+i `czasowy` (opis w części „Atuty”). Przykład: Twarde Łuski dają +2 do Obrony:
+
+```yaml
+cechy:
+  - nazwa: "Twarde Łuski"
+    rodzaj: "bojowa"
+    opis: "+2 do Obrony."
+    efekty:
+      - statystyka: obrona
+        wartosc: 2
+```
+
+Gdy cecha daje premię do liczby z `sprawdz`, wpisz w `sprawdz` liczbę razem z premią. Jeśli podręcznik podaje liczbę
+bez premii, zapisz pytanie w `docs/PYTANIA-DO-AUTORA.md`.
+
+Akcja Dodatkowa (`rodzaj: "akcja"`) ma pole `kosztAkcji` z kosztem jak w nawiasie na stronie (`reakcja`,
+`akcja Ataku`, `akcja Ruchu`…). Na karcie bestii jest wtedy przyciskiem: kliknięcie odejmuje Akcję albo Reakcję
+i pokazuje opis w czacie, a koszt „Ataku” otwiera okno ataku. Pole `kosztAkcji` działa tylko przy rodzaju `akcja`.
+
+**Szkielety ze strony.** Polecenie `npm run bestie-ze-strony -- --lista` pokazuje wszystkie bestie z Księgi Bestii,
+ich grupy i pliki oraz to, czy plik już jest. `--grupa Psowate` albo `--nazwy "Hiena,Warg"` zapisuje szkielety
+(blok statystyk, cechy z opisem, Akcje Dodatkowe z kosztem). Istniejących plików polecenie nie zmienia. Na końcu
+wypisuje bestie, których blok nie zgadza się z zasadami liczenia. Efekty cech dopisuje się potem ręcznie.
+
 ## Sprawdzenie u siebie (opcjonalnie)
 
 Kto ma Node.js, może w folderze projektu uruchomić `npm install`, a potem `npm run build-packs`. Komunikaty błędów

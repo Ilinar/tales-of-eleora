@@ -285,3 +285,19 @@ system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i 
   (np. Szał z Obelgi)? Przyjęte: tak, działa sama ta część.
 - **Stan z okrzyku** (Szał z Obelgi, Uraza z Zagrożenia): czy znika razem z okrzykiem na początku następnej tury
   krzyczącego, czy trwa do końca tury postaci, która go ma, jak inne stany? Przyjęte: znika razem z okrzykiem.
+
+## Księga Bestii
+System liczy liczby z bloku bestii z jej atrybutów: Atak = Siła + Zręczność, Obrażenia = Siła, Obrona = Zręczność
++ Intuicja, Poziom Umiejętności z Intelektu. Trzy bloki na stronie się z tym nie zgadzają. Zanim autor odpowie,
+te bestie czekają w Bestiariuszu, a liczb nie poprawiamy na oko.
+- **Utopiec:** Obrona w bloku 4, a ze Zręczności 4 i Intuicji 2 wychodzi 6 (bez cechy Chitynowy Pancerz, która
+  daje jeszcze +3). Która liczba jest dobra?
+- **Dorosła Kikimora:** Obrażenia w bloku 2, a Siła 3. Czy Obrażenia mają być 3?
+- **Królowa Kikimor:** Poziom Umiejętności w bloku 6, a Intelekt 2. W bloku stoi też „Akcje: 2 Tury”. Czy to znaczy
+  2 Akcje, czy np. 2 tury w jednej rundzie?
+- **Cechy, które zwiększają Obronę albo Pancerz** (Twarde Łuski, Chitynowy Pancerz, Chityna): czy blok bestii
+  zawiera już premię z cechy? Stalownik ma w bloku Obronę 4 i Pancerz 0, czyli bez +1 z Twardych Łusek, a Utopiec
+  ma Pancerz 3, czyli z premią Chitynowego Pancerza. Do odpowiedzi cecha dostaje efekt z premią, a w kontroli
+  bloku stoi liczba razem z premią.
+- **Schwytanie** (Wilk, Hiena, Warg): opis mówi „Wykonanie jakiegokolwiek Ruchu przerywa Oplątanie”. Czy chodzi
+  o Schwytanie?

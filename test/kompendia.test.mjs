@@ -21,3 +21,11 @@ test("folder atutu w kompendium: rodzaj z nazwą z lang/pl.json, podfolder Szkó
   assert.deepEqual(folderAtutu("bojowa", "szkoly-fechtunku"), { klucz: "atuty/szkoly-fechtunku", nazwa: "Szkoły Fechtunku" });
   assert.equal(folderAtutu("nieznany").nazwa, "nieznany");
 });
+
+test("folder bestii: grupa z podfolderu, a plik w bestiariusz/ według typu bestii", async () => {
+  const { folderBestii } = await import("../tools/build-packs.mjs");
+  assert.deepEqual(folderBestii("odmience"), { klucz: "bestiariusz/odmience", nazwa: "Odmieńce" });
+  assert.deepEqual(folderBestii("", "Psowate"), { klucz: "bestiariusz/psowate", nazwa: "Psowate" });
+  assert.equal(folderBestii("", "Smoki"), null);
+  assert.deepEqual(folderBestii("smoki"), { klucz: "bestiariusz/smoki", nazwa: "smoki" });
+});

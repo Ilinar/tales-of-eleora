@@ -352,6 +352,9 @@
 .eleora.arkusz-bestii .umiejetnosci-bestii { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.1rem 0.8rem; }
 .eleora.arkusz-bestii .umiejetnosci-bestii summary { display: flex; justify-content: space-between; list-style: none; font-size: 0.9em; color: inherit; }
 .eleora.arkusz-bestii .umiejetnosci-bestii summary::-webkit-details-marker { display: none; }
+/* Przycisk użycia Akcji dodatkowej na liście cech bestii. */
+.eleora.arkusz-bestii .lista-przedmiotow button.akcja-bestii { flex: 0 0 auto; width: auto; min-height: 20px; padding: 0 0.4rem; white-space: nowrap; }
+.eleora.arkusz-bestii .lista-przedmiotow button.akcja-bestii .koszt { margin-right: 0; }
 .eleora.arkusz-bestii .umiejetnosci-bestii .fa-star { color: var(--el-akcent); font-size: 0.75em; }
 
 /* Atuty: edytor efektów w arkuszu cechy i przełącznik na karcie. */
@@ -403,12 +406,12 @@
 .eleora .zdolnosc button.wariant { flex: 0 0 auto; width: auto; white-space: nowrap; font-size: 0.85em; }
 .eleora .zdolnosc button.wlaczona { background: rgba(120, 80, 200, 0.35); border-color: rgba(120, 80, 200, 0.8); }
 .eleora .zdolnosc .zrodlo { font-size: 0.75em; opacity: 0.7; padding-left: 0.4rem; }
-.eleora :is(.zdolnosc, .akcja-reakcja) .koszt { display: inline-block; min-width: 1.6em; text-align: center; font-weight: bold; font-size: 0.8em;
+.eleora :is(.zdolnosc, .akcja-reakcja, .akcja-bestii) .koszt { display: inline-block; min-width: 1.6em; text-align: center; font-weight: bold; font-size: 0.8em;
   border-radius: 3px; padding: 0 0.2em; margin-right: 0.2em; color: #fff; background: #666; }
-.eleora :is(.zdolnosc, .akcja-reakcja) .koszt-akcja { background: #3a6ea5; }
-.eleora :is(.zdolnosc, .akcja-reakcja) .koszt-reakcja { background: #a5523a; }
-.eleora .zdolnosc .koszt-wybor { background: linear-gradient(90deg, #3a6ea5 50%, #a5523a 50%); }
-.eleora .zdolnosc .koszt-darmowa { background: #4a8a4a; }
+.eleora :is(.zdolnosc, .akcja-reakcja, .akcja-bestii) .koszt-akcja { background: #3a6ea5; }
+.eleora :is(.zdolnosc, .akcja-reakcja, .akcja-bestii) .koszt-reakcja { background: #a5523a; }
+.eleora :is(.zdolnosc, .akcja-bestii) .koszt-wybor { background: linear-gradient(90deg, #3a6ea5 50%, #a5523a 50%); }
+.eleora :is(.zdolnosc, .akcja-bestii) .koszt-darmowa { background: #4a8a4a; }
 
 /* Panel Ataki / Magia / Alchemia / Okrzyki na górze Bitwy: widać jeden naraz. */
 .eleora .zakladki-panelu .liczba { font-size: 0.8em; opacity: 0.7; }

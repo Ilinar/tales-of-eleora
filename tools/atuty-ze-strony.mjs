@@ -46,7 +46,7 @@ const encje = s => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (calosc, e) => {
   return ENCJE[e.toLowerCase()] ?? calosc;
 }).replace(/\u00a0/g, " ");
 /** Sam tekst znacznika: <br> → nowa linia, bez znaczników, encje zamienione. */
-const tekst = html => encje(html.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "")).replace(/[ \t]+/g, " ")
+export const tekst = html => encje(html.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "")).replace(/[ \t]+/g, " ")
   .split("\n").map(l => l.trim()).join("\n").trim();
 const jednaLinia = s => s.replace(/\s+/g, " ").trim();
 

@@ -434,9 +434,14 @@ Atak działa tak samo jak u postaci: zaznaczacie cel i klikacie wartość Ataku,
 Na karcie jest linijka „Dostępne działania”, która przypomina, co bestia potrafi przy swoim Intelekcie. Nic nie jest
 blokowane.
 
-**Cechy i Akcje dodatkowe** bestii (np. Schwytanie, Rozszarpanie, Nocny Łowca) są na razie opisami. Ikona dymka
-wysyła opis do czatu, a stany (Unieruchomienie, Krwawienie) MG nakłada ręcznie z menu tokena. Wyjątek: Tropienie
-wilka jest nazwaną premią +3 przy Percepcji, którą zaznacza się w oknie testu.
+**Akcje dodatkowe** bestii (np. Schwytanie, Rozszarpanie) mają przy nazwie przycisk z kosztem (jeszcze niesprawdzone
+w Foundry). Kliknięcie odejmuje bestii Akcję albo Reakcję i wysyła opis do czatu, a akcja Ataku otwiera okno ataku.
+Stany (Unieruchomienie, Krwawienie) MG nakłada ręcznie z menu tokena. Ikona dymka wysyła opis każdej cechy do czatu.
+
+**Cechy bestii** mogą działać jak atuty: dawać premię do Obrony albo Pancerza, kości do ataku czy stan po trafieniu.
+Cecha z sytuacją ma na karcie bestii przełącznik, a każdą cechę da się wyłączyć. Do sprawdzenia: cecha z premią
+do Obrony zmienia Obronę na karcie, a cecha z kośćmi do Zręczności dodaje kości do ataku bestii. Tropienie wilka
+jest nazwaną premią +3 przy Percepcji, którą zaznacza się w oknie testu.
 
 ### Wpisy z Foundry do Podręcznika (jeszcze niesprawdzone w Foundry)
 - Gracze mogą przygotować zdolności, okrzyki i inne wpisy na karcie postaci. MG zbiera je w kompendium swojego świata,

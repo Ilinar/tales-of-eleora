@@ -13,7 +13,7 @@ import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
 import { maCzasowy, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
-import { POLA, dokument, rozbierz } from "./pola.mjs";
+import { POLA, POLA_CECHY_BESTII, dokument, rozbierz } from "./pola.mjs";
 import { oczyscHtml } from "./html.mjs";
 
 const TRESC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "content");
@@ -221,7 +221,7 @@ function ostrzezeniaBestii(s, items, portret, zeton) {
   if (s.zdrowie?.sposob && s.zdrowie.sposob !== "bestia") w.push("sposób liczenia Życia inny niż dla bestii został pominięty");
   for (const i of items) {
     if (i.type !== "cecha") w.push(`„${i.name}”: plik bestii mieści tylko cechy i akcje dodatkowe, a nie inne przedmioty`);
-    else if (i.system?.efekty?.length || maCzasowy(i.system?.czasowy)) w.push(`cecha „${i.name}”: efekty nie mają miejsca w pliku bestii, zostaje sam opis`);
+    if (i.type === "cecha" && i.system?.kosztAkcji && i.system?.rodzaj !== "akcja") w.push(`cecha „${i.name}”: koszt akcji działa tylko w Akcjach dodatkowych i został pominięty`);
     if (i.type === "cecha" && (i.system?.wymagania || i.system?.koszt)) w.push(`cecha „${i.name}”: koszt i wymagania nie mają miejsca w pliku bestii`);
   }
   if (zeton && (zeton.width !== 1 || zeton.height !== 1)) w.push(`rozmiar żetonu ${zeton.width}×${zeton.height} nie ma miejsca w pliku, w Podręczniku będzie 1×1`);
@@ -239,7 +239,11 @@ function naglowekBestii(s, items, obrazek, usuniete) {
   if (premie.length) w.premie = premie;
   const cechy = items.filter(i => i.type === "cecha").map(i => {
     const img = obrazek(i.img, IKONA_PRZEDMIOTU, i.name);
-    return { nazwa: jednaLinia(i.name), rodzaj: i.system?.rodzaj ?? "bojowa", ...(img && { img }), opis: opisDoPliku(i.system?.opis, usuniete) };
+    const rodzaj = i.system?.rodzaj ?? "bojowa";
+    // Efekty, warunek, skrypt, efekt nakładany i koszt akcji: te same pola co w pliku atutu.
+    const pola = naglowekZPol("cecha", i.system ?? {});
+    const dzialanie = Object.fromEntries(POLA_CECHY_BESTII.filter(k => k in pola && (k !== "kosztAkcji" || rodzaj === "akcja")).map(k => [k, pola[k]]));
+    return { nazwa: jednaLinia(i.name), rodzaj, ...dzialanie, ...(img && { img }), opis: opisDoPliku(i.system?.opis, usuniete) };
   });
   const dwa = cechy.find((c, i) => cechy.findIndex(x => x.nazwa === c.nazwa) !== i);
   if (dwa) throw new Error(`dwie cechy mają tę samą nazwę „${dwa.nazwa}”. Zmień jedną z nich`);

@@ -1259,3 +1259,14 @@ test("testy Magii: kości i Trudność z atutów (cel „magia”), Trudność m
   assert.equal(trudnoscPo(4, [{ ...t[1], aktywne: false }]), 4);
   assert.deepEqual([napisTrudnosci(1), napisTrudnosci(-1)], ["EL.Test.ulgaTrudnosci", "EL.Test.wzrostTrudnosci"]);
 });
+
+import { celePuliAtaku } from "../module/rules/atuty.mjs";
+
+test("kości z efektów do ataku: naturalny atak bestii liczy też premie do Zręczności", () => {
+  assert.deepEqual(celePuliAtaku({ atrybut: "sila", umiejetnosc: "walkaWrecz" }), ["atak", "sila", "walkaWrecz"]);
+  assert.deepEqual(celePuliAtaku({ atrybut: "sila", umiejetnosc: null, bestia: true }), ["atak", "sila", "zrecznosc"]);
+  assert.deepEqual(celePuliAtaku({ atrybut: "zrecznosc", bestia: true }), ["atak", "zrecznosc"]);
+  const efekty = [{ rodzaj: "pula", cel: "zrecznosc", wartosc: 2, zrodlo: "Zwinność" }];
+  assert.equal(puleZAtutow(efekty, celePuliAtaku({ atrybut: "sila", bestia: true }), {}, {}).length, 1);
+  assert.equal(puleZAtutow(efekty, celePuliAtaku({ atrybut: "sila", umiejetnosc: "walkaWrecz" }), {}, {}).length, 0);
+});

@@ -103,6 +103,16 @@ export function wierszePuliZAtutow(efekty, cele, pule = {}, atak = null) {
 }
 
 /**
+ * Cele efektów `pula` przy ataku: „atak”, atrybut i umiejętność ataku. Naturalny atak bestii to Siła + Zręczność,
+ * więc premia do Zręczności z cechy bestii też trafia do jej ataku.
+ * @param {{atrybut:string, umiejetnosc?:string|null, bestia?:boolean}} atak
+ * @returns {string[]}
+ */
+export function celePuliAtaku({ atrybut, umiejetnosc = null, bestia = false }) {
+  return [...new Set(["atak", atrybut, bestia ? "zrecznosc" : null, umiejetnosc].filter(Boolean))];
+}
+
+/**
  * Zamiana atrybutu testu (efekt `zamiana`, np. Zręczny Pięściarz: Walka Wręcz Zręcznością zamiast Siłą).
  * Okno rzutu ma jedną listę kości, więc zamianę pokazujemy jako wiersz z różnicą pul (nowy − stary atrybut), tak jak
  * Uniwersalną i Krótką broń (rules/bron.mjs → zamianyUmiejetnosci). `zawsze: false` = do zaznaczenia w oknie.

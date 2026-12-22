@@ -118,6 +118,9 @@
         {{#each cechyBestii}}
         <li class="draggable" data-item-id="{{id}}" data-tooltip="{{system.opis}}">
           <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+          {{> "systems/tales-of-eleora/templates/actor/czesci/akcje-cechy.hbs"}}
+          {{#if sytuacja}}<a data-action="itemPrzelacz" data-pole="sytuacja" class="sytuacja-atutu {{#if system.sytuacja}}wlaczona{{/if}}" data-tooltip="EL.Atut.sytuacjaOpis"><i class="fa-regular {{#if system.sytuacja}}fa-square-check{{else}}fa-square{{/if}}"></i> {{sytuacja}}</a>{{/if}}
+          {{#if system.efekty.length}}<a data-action="itemPrzelacz" data-pole="aktywna" class="przelacznik {{#if system.aktywna}}wlaczony{{/if}}" data-tooltip="EL.Atut.aktywnaOpis"><i class="fa-solid {{#if system.aktywna}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>{{/if}}
           <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
           <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
         </li>
@@ -130,6 +133,8 @@
         {{#each akcjeBestii}}
         <li class="draggable" data-item-id="{{id}}" data-tooltip="{{system.opis}}">
           <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+          {{> "systems/tales-of-eleora/templates/actor/czesci/akcje-cechy.hbs"}}
+          {{#if system.efekty.length}}<a data-action="itemPrzelacz" data-pole="aktywna" class="przelacznik {{#if system.aktywna}}wlaczony{{/if}}" data-tooltip="EL.Atut.aktywnaOpis"><i class="fa-solid {{#if system.aktywna}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>{{/if}}
           <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
           <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
         </li>

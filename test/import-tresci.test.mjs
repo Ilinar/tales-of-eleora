@@ -591,3 +591,47 @@ test("pole „gdy”: wraca z Foundry, wymaga „zawsze: false”, a warunek cel
   assert.throws(dok([{ pula: "obrona", zawsze: false, gdy: "nocą" }]), /nieznany warunek/);
   assert.doesNotThrow(dok([{ pula: "obrona", zawsze: false, gdy: "szal" }]));
 });
+
+test("bestia: cecha z efektami, warunkiem, skryptem, czasowym i kosztem akcji wraca bez zmian", t => {
+  const dir = katalog(t);
+  const c = czasowy({ efekty: [efekt({ rodzaj: "statystyka", cel: "ruch", wartosc: -1 })], stany: [{ stan: "szal", poziom: 1, tury: 3 }] });
+  const cecha = (name, system) => ({ name, type: "cecha", img: "icons/svg/combat.svg", system: { opis: "<p>Opis.</p>", rodzaj: "bojowa", ...system } });
+  const b = {
+    name: "Bestia Próbna", type: "bestia", img: "icons/svg/mystery-man.svg",
+    system: { atrybuty: { sila: { wartosc: 3 }, zrecznosc: { wartosc: 2 } }, bestia: { typ: "Psowate", trudnosc: 2 } },
+    items: [
+      cecha("Łuski", { efekty: [efekt({ rodzaj: "statystyka", cel: "obrona", wartosc: 2 })], warunek: "na bagnach", sytuacja: false }),
+      cecha("Szał", { skrypt: "zamaszystyAtak", czasowy: c }),
+      cecha("Ugryzienie", { rodzaj: "akcja", kosztAkcji: "akcja Ataku" }),
+      cecha("Ryk", { kosztAkcji: "reakcja" })
+    ]
+  };
+  const r = importuj(eksport(b), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  assert.match(r.ostrzezenia.join("\n"), /„Ryk”.*koszt akcji/);
+  const d = czytaj(dir, r.zapisane[0]);
+  const item = nazwa => d.items.find(i => i.name === nazwa).system;
+  assert.deepEqual(item("Łuski").efekty, [efekt({ rodzaj: "statystyka", cel: "obrona", wartosc: 2 })]);
+  assert.equal(item("Łuski").warunek, "na bagnach");
+  assert.equal(item("Szał").skrypt, "zamaszystyAtak");
+  assert.deepEqual(item("Szał").czasowy, c);
+  assert.equal(item("Ugryzienie").kosztAkcji, "akcja Ataku");
+  assert.ok(!item("Ryk").kosztAkcji);
+
+  const plik = cecha => dokument("bestiariusz/x.md", { naglowek: { typ: "bestia", nazwa: "X", cechy: [{ nazwa: "C", rodzaj: "bojowa", ...cecha }] }, opis: "" });
+  assert.throws(() => plik({ koszt: 5 }), /koszt/);
+  assert.throws(() => plik({ kosztAkcji: "reakcja" }), /kosztAkcji/);
+  assert.throws(() => plik({ rodzaj: "akcja", kosztAkcji: "dwie akcje" }), /kosztAkcji/);
+  assert.equal(plik({ rodzaj: "akcja", kosztAkcji: "Akcja Ruchu" }).items[0].system.kosztAkcji, "Akcja Ruchu");
+});
+
+test("bestia: „sprawdz” liczy z efektami cech", () => {
+  const plik = (cechy, sprawdz) => dokument("bestiariusz/x.md", { naglowek: {
+    typ: "bestia", nazwa: "X", atrybuty: { zrecznosc: 3, intuicja: 2 }, pancerz: 1, cechy, sprawdz }, opis: "" });
+  const luski = [{ nazwa: "Łuski", rodzaj: "bojowa", efekty: [{ statystyka: "obrona", wartosc: 2 }] }];
+  assert.doesNotThrow(() => plik([], { obrona: 5, pancerz: 1 }));
+  assert.doesNotThrow(() => plik(luski, { obrona: 7 }));
+  // Blok z podręcznika bez premii cechy: błąd wskazuje efekty cech.
+  assert.throws(() => plik(luski, { obrona: 5 }), /sprawdz\.obrona: w podręczniku 5, a z atrybutów i efektów cech wychodzi 7/);
+  assert.throws(() => plik(luski, [5]), /sprawdz/);
+});
