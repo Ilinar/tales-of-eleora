@@ -15,4 +15,4 @@ reakcje: "Potężny Atak: W ramach tej reakcji możesz przygotować potężny at
 - Klucznik jest Białym Łukiem ze wszystkimi jego zasadami.
 - Gdy korzystasz z Klucznika, zawsze gdy wykonujesz Potężny Atak, możesz jednocześnie wykonać Precyzję.
 
-*W Foundry: Klucznik liczy się jak Biały Łuk. Precyzji razem z Potężnym Atakiem system nie dodaje sam: przy takim ataku pomniejsz Pancerz celu o 1 przy zadawaniu obrażeń. Wymaganej Siły na poziomie 4 system nie sprawdza.*
+*W Foundry: Klucznik liczy się jak Biały Łuk. Precyzji razem z Potężnym Atakiem system nie dodaje sam: przy takim ataku dolicz to, co daje Precyzja: dodaj w oknie ataku kość Celowania i pomniejsz Pancerz celu o 1 przy zadawaniu obrażeń. Wymaganej Siły na poziomie 4 system nie sprawdza.*

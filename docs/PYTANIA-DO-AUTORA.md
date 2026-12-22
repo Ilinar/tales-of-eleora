@@ -296,6 +296,8 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 - **Stróżyciel** („Wszystkie akcje Parowania dodają dodatkowy punkt do Obrony”): punkt Obrony czy kość? Przyjęte:
   system tego nie liczy, gracz dolicza sam.
 - **Mgiełka**: czy zachowuje Potężny Atak Białego Łuku? Przyjęte: tak.
+- **Trucizna z Sennika** („karę 1 kostki do testów Ataku do końca tury”): do końca której tury? Kara tylko w turze
+  trującego prawie nic nie daje. Przyjęte: do końca następnej tury trutego.
 - **Trupi Dech**: strona podaje tylko opis fajki. Czy ma jakieś działanie? Przyjęte: sam opis.
 - **Magiczna Księga bądź Modlitewnik**: stoi w dziale Niezwykła Broń. Trafi do Foundry razem z magią (etap 5).
 

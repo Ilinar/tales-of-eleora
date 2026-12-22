@@ -6,4 +6,6 @@ miejsce: "podreczny"
 ciezar: 0
 cena: "40 g"
 ---
-Paliwo do lamp; jedna ampułka wystarcza na 3 użycia lampy.
+Lampa Oliwna jest zasilana Ognistą Oliwą i każda ampułka Ognistej Oliwy wystarcza na 3 użycia Lampy Oliwnej – każde z użyć pozwala na godzinne działanie lampy.
+
+*W Foundry: strona nie ma osobnego opisu tego przedmiotu; zdanie pochodzi z opisu Lampy Oliwnej, a działanie w walce opisuje receptura Ognista Oliwa.*

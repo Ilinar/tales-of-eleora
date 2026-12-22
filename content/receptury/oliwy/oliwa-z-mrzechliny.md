@@ -15,3 +15,5 @@ czasowy:
 Oliwa z Mrzechliny działa analogicznie do Oliwy Ognistej z tym że Podpaleni nią otrzymują Osłabienie w każdej turze, w której się palą.
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: Oleum, 9x Kielich Mrzechliny
+
+*W Foundry: po ugaszeniu usuń cały efekt, bo Osłabienie samo nie zniknie.*

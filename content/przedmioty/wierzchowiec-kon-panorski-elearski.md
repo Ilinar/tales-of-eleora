@@ -8,4 +8,4 @@ Stęp: 4<br>Kłus: 8<br>Galop: 12<br>Cwał: 16<br>Wytrzymałość: 6
 
 Podróż bez Zmęczenia: 4 godziny.
 
-*W Foundry: chody to liczba metrów na turę w danym tempie (umiejętność Sterowanie); system ich nie liczy.*
+*W Foundry: chody to liczba metrów na turę w tempie wybranym reakcją Sterowania; system ich nie liczy.*

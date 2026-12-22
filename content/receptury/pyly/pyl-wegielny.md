@@ -10,4 +10,4 @@ Pył Węgielny to najtańszy i najprostszy do stworzenia pył. Rzucony tworzy ob
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: Węgiel Alchemiczny
 
-*W Foundry: Zasłonięcie przy atakach dystansowych zaznacz w oknie ataku.*
+*W Foundry: przy ataku dystansowym na postać w pyle zaznacz w oknie ataku „Przeszkodę”.*

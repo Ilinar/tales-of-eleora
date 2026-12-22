@@ -5,4 +5,6 @@ img: "icons/svg/item-bag.svg"
 miejsce: "ozdoba"
 splendor: 2
 ---
-Sygnet z herbem rodu: symbol stanu szlacheckiego, a zarazem pieczęć. Każdy szlachcic zaczyna z nim grę (rozdz. II „Postać”, Stan: Szlachta).
+Wiele organizacji, zakonów czy funkcji w Panleorii związane jest z konkretnymi Insygniami, wskazującymi przynależność, a czasem będącymi same w sobie listem polecającym lub nawet żelaznym. Przykładem insygniów będą również szlacheckie Sygnety Rodowe. Korzystanie z Insygniów, do których nie ma się prawa, jest uważane za poważną zbrodnię – w przypadku złapania na gorącym uczynku sprawa może trafić do sądu, lecz częściej kończy się samosądem.
+
+*W Foundry: strona ma przy Sygnecie Rodowym sam nagłówek, więc opis to ogólny tekst o Insygniach. Każdy szlachcic zaczyna z Sygnetem Rodowym (+2 Splendoru, stan Szlachta).*

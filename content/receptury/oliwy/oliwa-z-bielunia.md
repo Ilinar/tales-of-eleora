@@ -15,3 +15,5 @@ czasowy:
 Oliwa z Bielunia pali się równie mocno jak Ognista Oliwa – Podpalając z siłą 2. Ponadto Podpaleni zostają Rozproszeni.
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: Oleum, 5x Kwiat Bielunia
+
+*W Foundry: po ugaszeniu usuń cały efekt, bo Rozproszenie samo nie zniknie.*

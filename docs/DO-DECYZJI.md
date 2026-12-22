@@ -79,8 +79,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Czas działania receptur** (przycisk „Nałóż”): mikstury działają do usunięcia efektu (strona: „około 3 minut lub
   przez jedną potyczkę”), maści 3 tury, stany, które same znikają według zasad (Podpalenie, Unieruchomienie,
   Przerażenie, Szał, Powalenie, Zmęczenie, Inspiracja, Nieprzytomność), do usunięcia, pozostałe stany do końca
-  następnej tury używającego, „do końca rundy” do początku następnej tury używającego. Inna możliwość: każda
-  receptura z czasem wpisanym ręcznie. Zmiana w plikach `content/receptury/` (pole `czasowy`).
+  następnej tury używającego, „do końca rundy” do początku następnej tury używającego. Oliwy, których drugi stan
+  trwa, dopóki postać się pali (Bieluń, Dusiołek, Mrzechlina, Sennik), działają do usunięcia, a dopisek każe usunąć
+  cały efekt po ugaszeniu. Inna możliwość: każda receptura z czasem wpisanym ręcznie. Zmiana w plikach
+  `content/receptury/` (pole `czasowy`).
 - **Receptury, które zmieniają poziom atrybutu** (Jarygwa, Wadesz, Różaniec, Mordowij i inne): zapisane jako kości do
   testów tym atrybutem, bo efekt nakładany nie przyjmuje zmiany poziomu; Zdrowie, Udźwig i obrażenia z atrybutu gracz
   poprawia sam. Inna możliwość: dopuścić `poziomAtrybutu` w efekcie nakładanym (zmiana w `tools/pola.mjs`
