@@ -137,7 +137,7 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     // Podstawowy Atak nie potrzebuje opisu na karcie; zdolność (Jedno Kłucie…) daje swój tytuł i opis.
     // `skrypt`: skrypt atutu, z którego jest ramka (Tysiąc Cięć zmienia pulę i obrażenia ataku).
     const zdolnosc = z.grupa === "podstawowe" ? null
-      : { nazwa: z.nazwa, opis: z.opis, nakladanie: nakladanieZdolnosci(aktor, item), skrypt: item?.system?.skrypt ?? "" };
+      : { nazwa: z.nazwa, opis: z.opis, nakladanie: nakladanieZdolnosci(aktor, item), skrypt: item?.system?.skrypt ?? "", itemId: item?.id ?? "" };
     // Atak Okazyjny: wydana Reakcja albo darmowy Atak Okazyjny z atutu (atuty z warunkiem „okazyjny”, np. Kolce).
     const okazyjny = rodzaj === "reakcja" || (rodzaj === "darmowa" && /okazyjn/i.test(z.koszt.nazwa ?? ""));
     const wynik = await atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc, okazyjny });

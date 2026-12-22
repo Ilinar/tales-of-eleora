@@ -42,6 +42,8 @@ function opisEfektu(e) {
     case "stan": return F("EL.Efekt.stan", { stan: e.wartosc > 1 ? `${cel} ${e.wartosc}` : cel });
     case "zamiastZbroi": return F("EL.Efekt.zamiastZbroi", { cel, ile: `${Math.abs(e.wartosc)}${razy}` });
     case "zamiana": return `${cel}: ${L(ATRYBUTY[e.atrybut]?.etykieta ?? "")}`;
+    // Ciemność: „Bez kary za Ciemność” albo „Mniejsza kara za Ciemność (o tyle) 1”.
+    case "ciemnosc": return e.cel === "bezKary" ? cel : `${cel} ${Math.abs(e.wartosc)}`;
     default: return `${L(`EL.Atut.rodzaj.${e.rodzaj}`)}: ${cel} ${ile}`;
   }
 }

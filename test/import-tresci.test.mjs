@@ -37,8 +37,8 @@ test("cała treść projektu: plik → wpis → plik daje te same dane", () => {
     const po = dokument(sciezka, rozbierz(p.tresc));
     assert.deepEqual(doPorownania(po), doPorownania(d), sciezka);
     assert.deepEqual(p.ostrzezenia.filter(o => !/z chwili zapisu|z karty postaci/.test(o)), [], sciezka);
-    // Typ i atut z podfolderu (Szkoły Fechtunku): import trafia do istniejącego pliku po nazwie, nie po folderze.
-    if (d.type !== "typ" && !sciezka.startsWith("atuty/szkoly-fechtunku/")) assert.equal(p.folder, path.posix.dirname(sciezka), sciezka);
+    // Typ, atut z podfolderu (Szkoły Fechtunku) i bestia z folderu grupy: import trafia do istniejącego pliku po nazwie, nie po folderze.
+    if (d.type !== "typ" && !sciezka.startsWith("atuty/szkoly-fechtunku/") && !sciezka.startsWith("bestiariusz/")) assert.equal(p.folder, path.posix.dirname(sciezka), sciezka);
     ile++;
   }
   assert.ok(ile > 300);
@@ -634,4 +634,22 @@ test("bestia: „sprawdz” liczy z efektami cech", () => {
   // Blok z podręcznika bez premii cechy: błąd wskazuje efekty cech.
   assert.throws(() => plik(luski, { obrona: 5 }), /sprawdz\.obrona: w podręczniku 5, a z atrybutów i efektów cech wychodzi 7/);
   assert.throws(() => plik(luski, [5]), /sprawdz/);
+});
+
+test("kara za Ciemność i warunki celu bestii wracają z Foundry bez zmian; złe pola dają błąd po polsku", t => {
+  const dir = katalog(t);
+  const efekty = [efekt({ rodzaj: "ciemnosc", cel: "bezKary" }), efekt({ rodzaj: "ciemnosc", cel: "mniejszaKara", wartosc: 1 }),
+    efekt({ rodzaj: "pula", cel: "atak", zawsze: false, gdy: "celKrwawi" }), efekt({ rodzaj: "bron", cel: "obrazenia", zawsze: false, gdy: "celCelowanie" })];
+  const atut = { name: "Nocny Łowca", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 0, efekty, czasowy: czasowy() } };
+  const r = importuj(eksport(atut), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  const tresc = fs.readFileSync(path.join(dir, "atuty/nocny-lowca.md"), "utf8");
+  assert.match(tresc, /- ciemnosc: bezKary\n {2}- ciemnosc: mniejszaKara\n {4}wartosc: 1\n/);
+  assert.deepEqual(czytaj(dir, "atuty/nocny-lowca.md").system.efekty.map(e => [e.rodzaj, e.cel, e.gdy ?? ""]),
+    [["ciemnosc", "bezKary", ""], ["ciemnosc", "mniejszaKara", ""], ["pula", "atak", "celKrwawi"], ["bron", "obrazenia", "celCelowanie"]]);
+
+  const plik = e => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e] }, opis: "" });
+  assert.throws(() => plik({ ciemnosc: "bezKary", wartosc: 2 }), /nie ma liczby/);
+  assert.throws(() => plik({ ciemnosc: "widzenie" }), /nieznany cel/);
+  assert.throws(() => plik({ statystyka: "obrona", zawsze: false, gdy: "celBestia" }), /gdy/);
 });

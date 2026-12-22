@@ -332,9 +332,10 @@ nie ma ustawień: w oknie atutu wybiera się go z listy, a w pliku wpisuje jego 
 | `poUdanymParowaniu` | gdy postać sparuje atak z karty w czacie, a atak chybi, czat pokazuje przycisk „Nałóż” z efektem atutu (`czasowy`) na atakującego | `szkoly-fechtunku/wybicie.md` |
 | `rozpruwanie` | gdy postać w jednej turze drugi raz zada temu samemu przeciwnikowi obrażenia z karty ataku, przeciwnik dostaje Krwawienie (poziom 1 na 3 tury); tylko w walce prowadzonej w Foundry | `szkoly-fechtunku/rozpruwanie.md` |
 | `przytlaczajacaSila` | każdy atak postaci, który chybi, zadaje obrażenia Obuchowe równe połowie Siły (w górę); karta ataku ma przycisk „Zadaj obrażenia” | `szkoly-fechtunku/przytlaczajaca-sila.md` |
-| `dwaSztychy` | atak z ramki albo darmowego działania tego atutu: obrażenia broni 0, karta liczy obrażenia z samych Przebić | `szkoly-fechtunku/dwa-sztychy.md` |
+| `dwaSztychy` | atak z ramki albo darmowego działania tego atutu: obrażenia broni 0, karta liczy obrażenia z samych Przebić; pozycja w oknie ataku ma nazwę atutu albo Akcji Dodatkowej bestii | `szkoly-fechtunku/dwa-sztychy.md`, `bestiariusz/psowate/pies.md` |
 | `mlyn` | atak z ramki tego atutu obejmuje 2 cele (zaznaczone żetony); okno ataku ostrzega przy większej liczbie | `szkoly-fechtunku/mlyn.md` |
 | `zamaszystyAtak` | atak z ramki tego atutu obejmuje 3 cele i zadaje 2 obrażenia mniej | `dotkniety-mgla-niedzwiedzia-lapa.md` |
+| `zamaszystyAtakBestii` | atak z Akcji Dodatkowej bestii obejmuje 3 cele, bez kary do obrażeń | `bestiariusz/odmience/bazyliszek.md` |
 | `macki` | atak z ramki tego atutu obejmuje dowolnie wiele celów, z karą 2 kości | `dotkniety-mgla-macki.md` |
 | `rozpoznanieGruntu` | atak z ramki tego atutu bez Celowania (go nie dodaje i nie zużywa); trafienie nie zadaje obrażeń, a atakujący dostaje przycisk „Celowanie +1” | `szkoly-fechtunku/rozpoznanie-gruntu.md` |
 | `podpalonaBron` | reakcja na liście: wybór oliwy z receptur postaci; do końca tury okno ataku ma pozycję oliwy, a karta ataku pokazuje jej opis (i „Nałóż”, gdy receptura ma efekt nakładany) na trafionym | `podpalona-bron.md` |
@@ -358,6 +359,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie | `opis` |
 | `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `pelneCelowanie`, `szal`, `leczenie`, `brawura`, `zamach`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji; `zamach` przygotowuje Zamach (następny atak na kilka celów); `pelneCelowanie` kładzie 3 znaczniki Celowania naraz, `szal` nakłada Szał na postać, `leczenie` leczy 2 punkty Zdrowia, `brawura` dodaje 1 Kość Brawury; `inne` tylko pisze w czacie | `nazwa`, `opis`, `zasob` |
 | `celowanie` | `oznaczenie`, `obrazenia`, `penetracja`, `obrona`, `precyzja` | `oznaczenie`: tyle kości przy ataku na Oznaczony cel; `obrazenia` i `penetracja`: tyle obrażeń albo przebicia Pancerza za każdy poziom Celowania zużyty w ataku; `obrona`: tyle kości Obrony za każdy poziom Celowania na atakującym; `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy postać ma założoną broń z Precyzją | `wartosc`, `zawsze` |
+| `ciemnosc` | `bezKary`, `mniejszaKara` | kara za Ciemność w oknie ataku i w teście Percepcji: `bezKary` (bez liczby) zdejmuje ją całkiem (Nocny Łowca), `mniejszaKara` zmniejsza ją o `wartosc`, najwyżej do zera (Srebrnooki) | `wartosc` (tylko `mniejszaKara`) |
 | `hartPrzeciwnika` | umiejętność testującego, np. `perswazja`, albo `test` (każdy test) | w teście spornym, w którym przeciwnik odpowiada Hartem, przeciwnik rzuca o tyle kości mniej (pozycja w oknie testu, gdy zaznaczysz przeciwnika) | `wartosc`, `zawsze` |
 | `trudnosc` | umiejętność, np. `medycyna`, albo `test` (każdy test z karty), `okrzyk` albo `magia` (okno zaklęcia) | Trudność testu niższa o tyle, najmniej 1 (pozycja w oknie testu); wartość ujemna podnosi Trudność (Nieokiełznana Emocja); przy `okrzyk` wzmocnienie okrzyku wymaga o tyle mniej sukcesów, najmniej 1 | `wartosc`, `zawsze` |
 | `pierwszyStan` | `krwawienie`, `podpalenie` | pierwsze `wartosc` poziomów tego stanu, które postać dostanie w walce, przepada (tylko w walce prowadzonej w Foundry) | `wartosc` |
@@ -380,7 +382,9 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 - `gdy` (tylko razem z `zawsze: false`): warunek, który system sprawdza sam. Gdy jest spełniony, pozycja w oknie rzutu
   jest już zaznaczona, a stała premia działa bez zaznaczania na karcie; gdy nie, wszystko zostaje do zaznaczenia ręcznie.
   `szal`: postać ma stan Szał (Bezpieczny Szał, Niewrażliwy Szał); `celPowalony`, `celUnieruchomiony`: pierwszy cel ataku
-  ma stan Powalenie albo Unieruchomienie (Nieruchomy Cel). Warunki celu działają tylko przy efektach okna ataku:
+  ma stan Powalenie albo Unieruchomienie (Nieruchomy Cel); `celKrwawi`, `celZaskoczony`: pierwszy cel ma stan Krwawienie albo
+  Zaskoczenie (Łaknienie Krwi, Zaskoczenie rysia); `celBestia`: pierwszy cel jest bestią (Polowanie); `celCelowanie`:
+  atakujący ma na pierwszym celu swój znacznik Celowania (Kruczy Spryt, Sokoli Wzrok). Warunki celu działają tylko przy efektach okna ataku:
   `pula` (poza obroną), `bron`, `stan`, `obrazenia`, `celowanie`. Inne warunki zostają do zaznaczenia.
 - `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy). Działa przy `statystyka`, `zamiastZbroi` (Postawa Róży),
   `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”) i `bron` z celem `penetracja`, `nadwyzka` albo `obrazenia`
@@ -590,15 +594,15 @@ Budowanie liczy je z atrybutów, pancerza i efektów cech i zgłasza błąd, gdy
 
 `cechy` to lista cech i Akcji Dodatkowych bestii. Każda pozycja ma `nazwa`, `rodzaj` (`bojowa`, `uzytkowa` albo
 `akcja`), `opis` i opcjonalnie `img`. Cecha może mieć też te same pola co atut: `efekty`, `warunek`, `skrypt`
-i `czasowy` (opis w części „Atuty”). Przykład: Twarde Łuski dają +2 do Obrony:
+i `czasowy` (opis w części „Atuty”). Przykład: Kamuflaż daje +2 do Ukrywania:
 
 ```yaml
 cechy:
-  - nazwa: "Twarde Łuski"
-    rodzaj: "bojowa"
-    opis: "+2 do Obrony."
+  - nazwa: Kamuflaż
+    rodzaj: bojowa
+    opis: "Ta cecha zwiększa umiejętność Ukrywania posiadacza o 2."
     efekty:
-      - statystyka: obrona
+      - pula: ukrywanie
         wartosc: 2
 ```
 
@@ -608,6 +612,13 @@ bez premii, zapisz pytanie w `docs/PYTANIA-DO-AUTORA.md`.
 Akcja Dodatkowa (`rodzaj: "akcja"`) ma pole `kosztAkcji` z kosztem jak w nawiasie na stronie (`reakcja`,
 `akcja Ataku`, `akcja Ruchu`…). Na karcie bestii jest wtedy przyciskiem: kliknięcie odejmuje Akcję albo Reakcję
 i pokazuje opis w czacie, a koszt „Ataku” otwiera okno ataku. Pole `kosztAkcji` działa tylko przy rodzaju `akcja`.
+Efekty Akcji Dodatkowej z kosztem „Ataku” (np. `bron: penetracja` przy Ataku Dziobem gryfa) działają tylko w ataku
+z jej przycisku i wtedy same, także te z `zawsze: false`. W zwykłym ataku bestii ich nie ma.
+
+Cecha, która zwiększa Obronę, a podręcznik nie wlicza tej premii do Obrony w bloku (np. Twarde Łuski), ma Pancerz
+w efekcie, który działa zawsze, a Obronę z `zawsze: false` i `warunek: Obrona z Twardych Łusek`. Pole `pancerz`
+bestii to wtedy Pancerz z bloku bez premii z cechy. Premię zależną od miejsca albo pory (np. „we mgle”, „w nocy”)
+wpisz w `premie` bestii jako „Nazwa cechy (kiedy)”, a stałą premię do umiejętności jako efekt `pula`.
 
 **Szkielety ze strony.** Polecenie `npm run bestie-ze-strony -- --lista` pokazuje wszystkie bestie z Księgi Bestii,
 ich grupy i pliki oraz to, czy plik już jest. `--grupa Psowate` albo `--nazwy "Hiena,Warg"` zapisuje szkielety

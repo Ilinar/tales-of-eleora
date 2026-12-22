@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli } from "../module/config.mjs";
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
-import { maCzasowy, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
+import { maCzasowy, BEZ_LICZBY, bezLiczby } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
 import { POLA, POLA_CECHY_BESTII, dokument, rozbierz } from "./pola.mjs";
 import { oczyscHtml } from "./html.mjs";
@@ -66,7 +66,7 @@ function efektDoPliku(e, { cecha = false } = {}) {
     if (e.wartosc) w.wartosc = e.wartosc;
     w.mnoznik = e.mnoznik;
   }
-  else if (!BEZ_LICZBY.includes(rodzaj) && !(rodzaj === "celowanie" && e.cel === "precyzja")) w.wartosc = e.wartosc;
+  else if (!bezLiczby(e)) w.wartosc = e.wartosc;
   if (rodzaj === "darmowe" && e.nazwa) w.nazwa = e.nazwa;
   if (rodzaj === "darmowe" && ZASOBY[e.zasob]) w.zasob = e.zasob;
   if (maNaPoziom(e) && e.naPoziom && !(e.zaKazde && maZaKazde(e))) w.naPoziom = e.naPoziom;

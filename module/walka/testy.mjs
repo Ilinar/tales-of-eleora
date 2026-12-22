@@ -5,7 +5,7 @@ import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
 import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, puleIPoziomy, wierszeHartuZAtutow, karaHartu, zamianyUmiejetnosciZAtutow,
-  wierszeTrudnosciZAtutow, trudnoscPoAtutach, napisTrudnosci } from "../rules/atuty.mjs";
+  wierszeTrudnosciZAtutow, trudnoscPoAtutach, napisTrudnosci, karaCiemnosci } from "../rules/atuty.mjs";
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
 import { odnowPoOdpoczynku } from "../rules/heroizm.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -44,7 +44,11 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
   wiersze.push(...wierszeStanow(aktor, zakresyTestu(ATRYBUTY[atrybut].grupa, umiejetnosc)));
   if (umiejetnosc) wiersze.push(...wierszeBonusow(aktor, umiejetnosc));
   // Ciemność utrudnia też wypatrywanie (zasady, „Ciemność”), gdy szukany cel jest w ciemności: do zaznaczenia.
-  if (umiejetnosc === "percepcja") wiersze.push({ etykieta: "EL.Walka.ciemnosc", wartosc: s.modDomyslne.ciemnosc, aktywne: false });
+  // Atut może zdjąć albo zmniejszyć karę (Nocny Łowca, Srebrnooki).
+  if (umiejetnosc === "percepcja") {
+    const c = karaCiemnosci(s.atuty ?? [], s.modDomyslne.ciemnosc);
+    wiersze.push({ etykieta: "EL.Walka.ciemnosc", wartosc: c.wartosc, aktywne: false, ...(c.zrodlo ? { opis: c.zrodlo } : {}) });
+  }
   const pule = puleAtrybutow(s);
   wiersze.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", atrybut, umiejetnosc].filter(Boolean), puleIPoziomy(s)));
   if (umiejetnosc) {

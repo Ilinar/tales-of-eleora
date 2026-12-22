@@ -689,7 +689,11 @@
         "opis": "Kiedy system sam zaznacza tę pozycję w oknie rzutu albo włącza premię. Bez spełnionego warunku zostaje do zaznaczenia.",
         "szal": "Gdy postać jest w Szale",
         "celPowalony": "Gdy cel ataku jest Powalony",
-        "celUnieruchomiony": "Gdy cel ataku jest Unieruchomiony"
+        "celUnieruchomiony": "Gdy cel ataku jest Unieruchomiony",
+        "celKrwawi": "Gdy cel ataku Krwawi",
+        "celZaskoczony": "Gdy cel ataku jest Zaskoczony",
+        "celBestia": "Gdy cel ataku jest bestią",
+        "celCelowanie": "Gdy masz na celu ataku znacznik Celowania"
       },
       "skrypty": {
         "karaBroniKrotkiej": "Kara 1 kości dla atakującego bronią inną niż Krótka (gdy trzymasz Krótką)",
@@ -700,12 +704,13 @@
         "tysiacCiecObrazenia": "Tysiąc Cięć: obrażenia",
         "przytlaczajacaSila": "Przytłaczająca Siła: chybiony atak zadaje Obuchowe równe połowie Siły",
         "dwaSztychy": "Dwa Sztychy: atak z akcji atutu zadaje obrażenia równe Przebiciom",
-        "dwaSztychyObrazenia": "Dwa Sztychy: obrażenia z Przebić",
+        "obrazeniaZPrzebic": "Obrażenia z Przebić",
         "rozpoznanieGruntu": "Rozpoznanie Gruntu: atak z akcji atutu bez Celowania, trafienie daje Celowanie +1 zamiast obrażeń",
         "rozpoznanieGruntuWiersz": "Rozpoznanie Gruntu: bez obrażeń",
         "mlyn": "Młyn: atak z akcji atutu na 2 cele",
         "zamaszystyAtak": "Zamaszysty Atak: atak z akcji atutu na 3 cele, 2 obrażenia mniej",
         "zamaszystyAtakWiersz": "Zamaszysty Atak: 2 obrażenia mniej",
+        "zamaszystyAtakBestii": "Zamaszysty Atak bestii: atak z akcji na 3 cele, bez kary do obrażeń",
         "macki": "Macki: atak z akcji atutu na wiele celów, kara 2 kości",
         "mackiWiersz": "Macki: atak na wiele celów",
         "podpalonaBron": "Podpalona Broń: oliwa przy atakach do końca tury",
@@ -737,7 +742,8 @@
         "zamiastZbroi": "Pancerz zamiast zbroi (gdy wyższy)",
         "zamach": "Zamach (kilka celów)",
         "mutacja": "Mutacja (Dotknięty Mgłą)",
-        "poziomAtrybutu": "Wyższy atrybut"
+        "poziomAtrybutu": "Wyższy atrybut",
+        "ciemnosc": "Kara za Ciemność"
       },
       "mnoznik": "× nowy poziom",
       "mnoznikOpis": "Koszt każdego poziomu atrybutu to ta liczba razy nowy poziom, zamiast zwykłych 10 (Wola 20). 0: zwykły koszt. Wartość obok dodaje PD za każdy poziom.",
@@ -791,6 +797,7 @@
         "nowaUmiejetnosc": "Nauka nowej umiejętności (od zera)",
         "okrzyk": "Okrzyki", "magia": "Testy Magii (okno zaklęcia)", "okrzykWzmocnienie": "Okrzyki (mniej sukcesów na wzmocnienie)", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)",
         "heroizmSesji": "Kości Heroizmu na sesję poza limitem", "brawura": "Kości Brawury",
+        "bezKary": "Bez kary za Ciemność", "mniejszaKara": "Mniejsza kara za Ciemność (o tyle)",
         "pelneCelowanie": "Celowanie (3 znaczniki)", "szal": "Szał", "leczenie": "Leczenie (2 Zdrowia)", "zaciecie": "Próg Zacięcia broni palnej (niższy o)"
       }
     },

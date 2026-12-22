@@ -13,7 +13,7 @@ import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, zamianyZaslony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
-  poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku } from "../rules/atuty.mjs";
+  poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku, efektyAtaku, karaCiemnosci } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -149,13 +149,15 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
       ciezka: zeZnakiem(mody.drugaBronCiezka), lekka: zeZnakiem(mody.drugaBronLekka), krotka: zeZnakiem(mody.drugaBronKrotka)
     }) }] : [];
 
+  // Ciemność: atut może zdjąć albo zmniejszyć karę (Nocny Łowca, Srebrnooki); opis podaje, skąd.
+  const ciemnosc = karaCiemnosci(s.atuty ?? [], mody.ciemnosc);
   // Sytuacyjne (zasady walki). `efekt` zmienia obrażenia, `premiaObrazen` dodaje do obrażeń.
   w.push(
     { etykieta: "EL.Walka.polFlanka", wartosc: s.walka.polFlankaAtak, aktywne: false, premiaObrazen: s.walka.polFlankaObr },
     { etykieta: "EL.Walka.flanka", wartosc: s.walka.flankaAtak, aktywne: false, premiaObrazen: s.walka.flankaObr },
     ...dystans,
     { etykieta: "EL.Walka.przeszkoda", wartosc: mody.przeszkoda, aktywne: false },
-    { etykieta: "EL.Walka.ciemnosc", wartosc: mody.ciemnosc, aktywne: false },
+    { etykieta: "EL.Walka.ciemnosc", wartosc: ciemnosc.wartosc, aktywne: false, ...(ciemnosc.zrodlo ? { opis: ciemnosc.zrodlo } : {}) },
     { etykieta: "EL.Walka.plaz", wartosc: mody.plaz, aktywne: false, efekt: "plaz", opis: L("EL.Walka.plazOpis") },
     ...drugaBron
   );
@@ -173,10 +175,14 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
 
   // Atuty: kości do ataku (cel „atak”, umiejętność albo atrybut ataku), zamiana atrybutu umiejętności (Zręczny
   // Pięściarz) i umiejętności (Taniec Ostrzy), zmiana typu obrażeń (np. Tatuaż Skorpiona) i działanie broni (przebicie, stany, +obrażenia).
-  // Automatyczne warunki celu (pole `gdy`): Powalony albo Unieruchomiony pierwszy cel zaznacza pozycję atutu.
+  // Automatyczne warunki celu (pole `gdy`): stan pierwszego celu (Powalony, Unieruchomiony, Krwawi, Zaskoczony), cel to
+  // bestia albo atakujący ma na nim Celowanie: pozycja atutu jest już zaznaczona.
+  // Efekty Akcji Dodatkowej bestii tylko w ataku z jej przycisku (efektyAtaku).
   const celAktor = cel.aktor ? fromUuidSync(cel.aktor, { strict: false }) : null;
-  const atuty = wlaczWarunki(s.atuty ?? [], {
-    celPowalony: !!celAktor?.maStan?.("powalenie"), celUnieruchomiony: !!celAktor?.maStan?.("unieruchomienie") });
+  const atuty = wlaczWarunki(efektyAtaku(s.atuty ?? [], zdolnosc), {
+    celPowalony: !!celAktor?.maStan?.("powalenie"), celUnieruchomiony: !!celAktor?.maStan?.("unieruchomienie"),
+    celKrwawi: !!celAktor?.maStan?.("krwawienie"), celZaskoczony: !!celAktor?.maStan?.("zaskoczenie"),
+    celBestia: celAktor?.type === "bestia", celCelowanie: (wpis?.poziom ?? 0) > 0 });
   const pule = puleAtrybutow(s);
   const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
   const atak = { bezBroni, wrecz, okazyjny, celowanie: p.celowanie };
@@ -212,7 +218,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // Skrypty zmieniające wynik ataku: obrażenia przy pudle, obrażenia z samych Przebić, trafienie bez obrażeń.
   w.push(...wierszeWynikuAtaku(s.skrypty ?? [], zdolnosc, { sila: s.atrybuty.sila?.pula ?? 0, obrazeniaBroni: bron.obrazenia })
     .map(x => ({ ...x, opis: x.pudlo ? game.i18n.format("EL.Walka.opisPudla", { ile: x.pudlo })
-      : x.bezObrazen ? L("EL.Walka.opisBezObrazen") : L("EL.Walka.opisZPrzebic") })));
+      : x.bezObrazen ? L("EL.Walka.opisBezObrazen") : x.zerujBron ? L("EL.Walka.opisZPrzebic") : "" })));
   // Preparaty nałożone atutem (Podpalona Broń, Salamandra): efekt receptury na celu ataku.
   w.push(...wierszePreparatow(preparatyPostaci(aktor.items.contents), atak)
     .map(x => ({ ...x, opis: game.i18n.format(x.preparat.zawsze ? "EL.Walka.opisPreparatuZawsze" : "EL.Walka.opisPreparatu", { zrodlo: x.preparat.zrodlo }) })));

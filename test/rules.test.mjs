@@ -1172,7 +1172,7 @@ test("automatyczne warunki (pole „gdy”): Szał włącza premię, Unieruchomi
   assert.equal(maGdyCelu({ rodzaj: "bron", cel: "obrazenia" }), true);
   assert.equal(maGdyCelu({ rodzaj: "pula", cel: "obrona" }), false);
   assert.equal(maGdyCelu({ rodzaj: "statystyka", cel: "pancerz" }), false);
-  assert.deepEqual(Object.keys(WARUNKI_GDY), ["szal", "celPowalony", "celUnieruchomiony"]);
+  assert.deepEqual(Object.keys(WARUNKI_GDY), ["szal", "celPowalony", "celUnieruchomiony", "celKrwawi", "celZaskoczony", "celBestia", "celCelowanie"]);
 });
 
 import { celeZamachu, premiaDrugiegoCelu, limitCelowAtaku } from "../module/rules/atuty.mjs";
@@ -1269,4 +1269,54 @@ test("kości z efektów do ataku: naturalny atak bestii liczy też premie do Zr�
   const efekty = [{ rodzaj: "pula", cel: "zrecznosc", wartosc: 2, zrodlo: "Zwinność" }];
   assert.equal(puleZAtutow(efekty, celePuliAtaku({ atrybut: "sila", bestia: true }), {}, {}).length, 1);
   assert.equal(puleZAtutow(efekty, celePuliAtaku({ atrybut: "sila", umiejetnosc: "walkaWrecz" }), {}, {}).length, 0);
+});
+
+import { efektyAtaku, karaCiemnosci } from "../module/rules/atuty.mjs";
+
+test("warunki celu bestii: Krwawi, Zaskoczony, bestia, Celowanie włączają tylko swoją pozycję", () => {
+  const e = efektyAtutow([
+    atut("Łaknienie Krwi", [efekt("pula", "atak", { zawsze: false, gdy: "celKrwawi" })]),
+    atut("Zaskoczenie", [efekt("pula", "atak", { wartosc: 2, zawsze: false, gdy: "celZaskoczony" })]),
+    atut("Polowanie", [efekt("pula", "atak", { wartosc: 2, zawsze: false, gdy: "celBestia" })]),
+    atut("Kruczy Spryt", [efekt("bron", "obrazenia", { zawsze: false, gdy: "celCelowanie" })])]);
+  const aktywne = spelnione => wlaczWarunki(e, spelnione).filter(x => x.zawsze !== false).map(x => x.zrodlo);
+  assert.deepEqual(aktywne({}), []);
+  assert.deepEqual(aktywne({ celKrwawi: true }), ["Łaknienie Krwi"]);
+  assert.deepEqual(aktywne({ celZaskoczony: true, celBestia: true }), ["Zaskoczenie", "Polowanie"]);
+  assert.deepEqual(aktywne({ celCelowanie: true }), ["Kruczy Spryt"]);
+  for (const k of ["celKrwawi", "celZaskoczony", "celBestia", "celCelowanie"]) assert.equal(WARUNKI_GDY[k].cel, true);
+});
+
+test("efekty Akcji Dodatkowej bestii działają tylko w ataku z jej przycisku i wtedy same", () => {
+  const cechy = [
+    { id: "dziob", name: "Atak Dziobem", system: { rodzaj: "akcja", kosztAkcji: "akcja Ataku", efekty: [efekt("bron", "penetracja", { zawsze: false })] } },
+    { id: "lot", name: "Lot", system: { rodzaj: "akcja", kosztAkcji: "akcja Ruchu", efekty: [efekt("pula", "atak", { zawsze: false })] } },
+    atut("Osaczenie", [efekt("bron", "obrazenia", { zawsze: false })])];
+  const e = efektyAtutow(cechy);
+  assert.equal(e[0].akcjaAtaku, "dziob");
+  assert.equal(e[1].akcjaAtaku, undefined);
+  // Zwykły atak: bez efektów Ataku Dziobem, reszta bez zmian.
+  assert.deepEqual(efektyAtaku(e, null).map(x => x.zrodlo), ["Lot", "Osaczenie"]);
+  // Atak z przycisku Ataku Dziobem: efekt działa sam, pozostałe dalej do zaznaczenia.
+  const z = efektyAtaku(e, { itemId: "dziob", nazwa: "Atak Dziobem" });
+  assert.deepEqual(z.map(x => [x.zrodlo, x.zawsze]), [["Atak Dziobem", true], ["Lot", false], ["Osaczenie", false]]);
+  // Atak z innej akcji też go nie ma.
+  assert.deepEqual(efektyAtaku(e, { itemId: "inna", nazwa: "Szarża" }).map(x => x.zrodlo), ["Lot", "Osaczenie"]);
+});
+
+test("kara za Ciemność: Nocny Łowca zdejmuje karę, Srebrnooki ją zmniejsza", () => {
+  assert.deepEqual(karaCiemnosci([], -2), { wartosc: -2, zrodlo: "" });
+  assert.deepEqual(karaCiemnosci([{ rodzaj: "ciemnosc", cel: "bezKary", zrodlo: "Nocny Łowca" }], -2), { wartosc: 0, zrodlo: "Nocny Łowca" });
+  assert.deepEqual(karaCiemnosci([{ rodzaj: "ciemnosc", cel: "mniejszaKara", wartosc: 1, zrodlo: "Srebrnooki" }], -2), { wartosc: -1, zrodlo: "Srebrnooki" });
+  assert.equal(karaCiemnosci([{ rodzaj: "ciemnosc", cel: "mniejszaKara", wartosc: 5 }], -2).wartosc, 0);
+  // Bez kary w ustawieniach efekty nic nie zmieniają.
+  assert.equal(karaCiemnosci([{ rodzaj: "ciemnosc", cel: "bezKary" }], 0).wartosc, 0);
+});
+
+test("Zamaszysty Atak bestii: 3 cele bez kary do obrażeń, Dwa Sztychy z cechy bestii nazwane jej nazwą", () => {
+  assert.equal(limitCelowAtaku({ skrypt: "zamaszystyAtakBestii" }), 3);
+  assert.deepEqual(wierszeWynikuAtaku([], { skrypt: "zamaszystyAtakBestii" }, { obrazeniaBroni: 3 }), []);
+  const w = wierszeWynikuAtaku([], { skrypt: "dwaSztychy", nazwa: "Unieruchomienie" }, { obrazeniaBroni: 3 });
+  assert.equal(w[0].etykieta, "Unieruchomienie");
+  assert.equal(wierszeWynikuAtaku([], { skrypt: "dwaSztychy" }, { obrazeniaBroni: 3 })[0].etykieta, "EL.Atut.skrypty.obrazeniaZPrzebic");
 });

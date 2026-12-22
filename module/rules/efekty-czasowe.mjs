@@ -108,6 +108,9 @@ export function juzNalozono(nalozono = [], cel, nr = 0) {
 
 /** Rodzaje efektów bez liczby: nie mogą rosnąć, nawet gdy pole zostało zaznaczone przed zmianą rodzaju. */
 export const BEZ_LICZBY = ["reakcja", "obrazenia", "zamiana", "darmowe", "zamianaUmiejetnosci", "poteznyAtak"];
+/** Czy ten efekt nie ma liczby: rodzaj z BEZ_LICZBY albo cel bez liczby (Wieczna Precyzja, Nocny Łowca). */
+export const bezLiczby = e => BEZ_LICZBY.includes(e.rodzaj) || (e.rodzaj === "celowanie" && e.cel === "precyzja")
+  || (e.rodzaj === "ciemnosc" && e.cel === "bezKary");
 const efektRosnie = e => !!e.rosnie && !BEZ_LICZBY.includes(e.rodzaj);
 
 /** Czy coś w efekcie rośnie z wynikiem. */

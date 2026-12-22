@@ -6,7 +6,7 @@ import {
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
 import { maZdolnosc } from "../rules/rozwoj.mjs";
-import { maCzasowy, BEZ_LICZBY, KONIEC_EFEKTU } from "../rules/efekty-czasowe.mjs";
+import { maCzasowy, BEZ_LICZBY, KONIEC_EFEKTU, bezLiczby as efektBezLiczby } from "../rules/efekty-czasowe.mjs";
 import { scal, zmianaPola } from "../rules/sciezki.mjs";
 import { maPoczatek } from "../rules/poczatek.mjs";
 import { TYPY_RZECZY, nazwyRzeczy, znajdzWKompendiach } from "../postac/rozwoj.mjs";
@@ -41,7 +41,7 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
   const opcjeRodzaju = Object.fromEntries(rodzaje.map(k => [k, game.i18n.localize(`EL.Atut.rodzaj.${k}`)]));
   return efekty.map(e => {
     const def = EFEKTY_ATUTOW[e.rodzaj] ?? EFEKTY_ATUTOW.pula;
-    const bezLiczby = BEZ_LICZBY.includes(e.rodzaj) || (e.rodzaj === "celowanie" && e.cel === "precyzja");
+    const bezLiczby = efektBezLiczby(e);
     return {
       ...e,
       opcjeRodzaju,

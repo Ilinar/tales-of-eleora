@@ -443,6 +443,14 @@ Cecha z sytuacją ma na karcie bestii przełącznik, a każdą cechę da się wy
 do Obrony zmienia Obronę na karcie, a cecha z kośćmi do Zręczności dodaje kości do ataku bestii. Tropienie wilka
 jest nazwaną premią +3 przy Percepcji, którą zaznacza się w oknie testu.
 
+**Cały Bestiariusz** (jeszcze niesprawdzony w Foundry): kompendium ma wszystkie bestie z Księgi Bestii w folderach grup
+(Gady, Psowate, Kotowate, Ptaki, Robactwo, Naznaczeni, Hybrydy, Odmieńce). Cechy liczą to, co się da, a resztę opisuje
+dopisek „W Foundry: …” w opisie cechy. Cechy, które dają Obronę (łuski, Gruba Skóra, Chitynowy Pancerz), mają na
+karcie bestii przełącznik „Obrona z …”: Pancerz z cechy liczy się zawsze, a Obrona dopiero po zaznaczeniu, bo
+podręcznik podaje Obronę bez tej premii. Okno ataku samo zaznacza premie bestii, gdy cel Krwawi, jest Zaskoczony,
+jest bestią albo bestia ma na nim znacznik Celowania. Nocny Łowca zdejmuje karę za Ciemność. Ikony bestii wpisano
+na ślepo, więc część może się nie wyświetlać.
+
 ### Wpisy z Foundry do Podręcznika (jeszcze niesprawdzone w Foundry)
 - Gracze mogą przygotować zdolności, okrzyki i inne wpisy na karcie postaci. MG zbiera je w kompendium swojego świata,
   klika je prawym przyciskiem i wybiera „Zapisz do pliku dla Podręcznika”. Plik wysyła osobie, która wydaje system.
@@ -796,6 +804,22 @@ zamknąć i wrócić do niego później.
 - [ ] Czysty Umysł: pozycja „+1” w oknach obrony, ataku i zaklęcia. Reakcje Kontrczarowanie, Uderzenie (Pięść Bryzara),
       Oplecenie (Przyjazny Splot) i Wyłączenie są na liście reakcji. Furia, Potępiony Cel, Magiczny Strzelec i Kontrola
       Łańcucha mają przyciski w grupie „Darmowe”.
+
+### Bestiariusz (tego automat jeszcze nie sprawdzał)
+
+- [ ] Kompendium Bestiariusz: bestie leżą w folderach grup, a każda otwiera się bez błędu. Zgłoście bestie z pustą
+      ikoną.
+- [ ] Damokosz: karta pokazuje Pancerz 2 i Obronę 4. Po zaznaczeniu „Obrona z Potężnych Łusek” Obrona rośnie do 6.
+- [ ] Atak Warga na cel z Krwawieniem ma już zaznaczone „Łaknienie Krwi” (+1 kość); na cel bez Krwawienia pozycja
+      jest pusta. Tak samo „Polowanie” Charta przy ataku na bestię i „Kruczy Spryt” Kruka, gdy Kruk celował w cel.
+- [ ] Wilk ma w oknie ataku i w teście Percepcji pozycję „Ciemność” z wartością 0. Postać ze Srebrnookim ma tam −1
+      zamiast −2.
+- [ ] Gryf: przycisk „Atak Dziobem” otwiera okno ataku z zaznaczonym przebiciem 1 punktu Pancerza; zwykły atak Gryfa
+      tej pozycji nie ma.
+- [ ] Bazyliszek: „Zamaszysty Atak” pozwala zaznaczyć 3 cele bez ostrzeżenia, nie odejmuje obrażeń, a obrażenia są
+      Obuchowe.
+- [ ] Pies: „Schwytanie” liczy obrażenia z samych Przebić, a pozycja w oknie ataku nazywa się „Schwytanie”.
+- [ ] Kolczeń Leśny: w teście Ukrywania jest premia „Leśny Kamuflaż (w lesie albo w zaroślach)” do zaznaczenia.
 
 ## Czego jeszcze nie ma
 

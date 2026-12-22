@@ -7,19 +7,54 @@
  * (rodzaje w config.EFEKTY_ATUTOW, sprawdzanie plików treści w tools/pola.mjs → sprawdzEfekty).
  */
 import { UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, RODZAJE_STALE, CELE_OBRONY_PULI } from "../config.mjs";
+import { parsujKoszt } from "./zdolnosci.mjs";
 
 const n = v => Number(v) || 0;
 
 /**
+ * Czy cecha to Akcja Dodatkowa bestii, której przycisk otwiera okno ataku (`rodzaj: akcja`, koszt „akcja Ataku”):
+ * jej efekty działają tylko w ataku z tego przycisku (efektyAtaku).
+ */
+const akcjaZAtakiem = c => c.system?.rodzaj === "akcja" && /^atak/i.test(parsujKoszt(c.system?.kosztAkcji)?.nazwa ?? "");
+
+/**
  * Efekty ze wszystkich aktywnych atutów, zdolności i plemienia.
- * @param {{name:string, system:{aktywna?:boolean, efekty?:object[]}}[]} cechy
- * @returns {object[]} efekty z polem `zrodlo` (nazwa atutu albo zdolności)
+ * @param {{id?: string, name:string, system:{aktywna?:boolean, efekty?:object[]}}[]} cechy
+ * @returns {object[]} efekty z polem `zrodlo` (nazwa atutu albo zdolności); efekty Akcji Dodatkowej bestii z atakiem
+ *   mają też `akcjaAtaku` (id przedmiotu, a bez niego nazwa)
  */
 export function efektyAtutow(cechy = []) {
   return cechy.filter(c => c.system?.aktywna !== false)
     .flatMap(c => (c.system?.efekty ?? []).map(e => ({ ...e, zrodlo: c.name,
+      ...(akcjaZAtakiem(c) ? { akcjaAtaku: c.id ?? c._id ?? c.name } : {}),
       // Przełącznik sytuacji na karcie (np. „pod działaniem maści”): efekty z `zawsze: false` działają wtedy jak zawsze.
       ...(c.system?.sytuacja && e.zawsze === false && maSytuacje(c) ? { zawsze: true } : {}) })));
+}
+
+/**
+ * Efekty w oknie ataku: efekty Akcji Dodatkowej bestii (`akcjaAtaku`) tylko w ataku z jej przycisku i wtedy działają
+ * same (Atak Dziobem: przebicie 1 punktu Pancerza); w zwykłym ataku i w ataku z innej akcji ich nie ma.
+ * @param {object[]} efekty  efektyAtutow
+ * @param {{itemId?: string, nazwa?: string}|null} zdolnosc  zdolność, z której idzie atak
+ */
+export const efektyAtaku = (efekty = [], zdolnosc = null) => efekty
+  .filter(e => !e.akcjaAtaku || (zdolnosc && [zdolnosc.itemId, zdolnosc.nazwa].includes(e.akcjaAtaku)))
+  .map(e => e.akcjaAtaku && e.zawsze === false ? { ...e, zawsze: true } : e);
+
+/**
+ * Kara za Ciemność (pozycja „Ciemność” w oknie ataku i testu Percepcji) po efektach `ciemnosc`: `bezKary` daje 0
+ * (Nocny Łowca), `mniejszaKara` zmniejsza karę o `wartosc`, najwyżej do 0 (Srebrnooki).
+ * @param {object[]} efekty
+ * @param {number} kara  kara z ustawień (ujemna, zwykle −2)
+ * @returns {{wartosc: number, zrodlo: string}}  `zrodlo`: nazwy atutów, które zmieniły karę
+ */
+export function karaCiemnosci(efekty = [], kara = 0) {
+  const ciemnosc = efekty.filter(e => e.rodzaj === "ciemnosc");
+  const zrodlo = [...new Set(ciemnosc.map(e => e.zrodlo).filter(Boolean))].join(", ");
+  if (kara >= 0 || !ciemnosc.length) return { wartosc: kara, zrodlo: "" };
+  if (ciemnosc.some(e => e.cel === "bezKary")) return { wartosc: 0, zrodlo };
+  const ulga = ciemnosc.filter(e => e.cel === "mniejszaKara").reduce((a, e) => a + n(e.wartosc), 0);
+  return { wartosc: Math.min(0, kara + Math.max(0, ulga)), zrodlo };
 }
 
 export { RODZAJE_STALE };
@@ -466,7 +501,7 @@ export function limitCelowAtaku({ zamach = false, efekty = [], skrypt = "" } = {
   return Math.max(zSkryptu, zamach ? celeZamachu(efekty) : 1);
 }
 /** Ile celów obejmuje atak z akcji atutu o tym skrypcie. */
-const CELE_SKRYPTOW = { mlyn: 2, zamaszystyAtak: 3, macki: Infinity };
+const CELE_SKRYPTOW = { mlyn: 2, zamaszystyAtak: 3, zamaszystyAtakBestii: 3, macki: Infinity };
 
 /**
  * Mutacje z atutów (`mutacja: poziom`, Dotknięty Mgłą): suma poziomów, utrata Zdrowia (2 za poziom, chyba że

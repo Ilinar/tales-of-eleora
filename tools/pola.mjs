@@ -283,6 +283,9 @@ function sprawdzEfekty(lista, def = {}) {
         if (rodzaj !== "zamianaUmiejetnosci") wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
       }
     }
+    if (rodzaj === "ciemnosc" && wynik.cel === "bezKary" && e.wartosc !== undefined) {
+      throw new Error(`${gdzie}: „ciemnosc: bezKary” nie ma liczby, usuń „wartosc” (mniejszą karę daje „ciemnosc: mniejszaKara” z „wartosc”)`);
+    }
     if (rodzaj === "poteznyAtak") {
       if (e.wartosc !== undefined) throw new Error(`${gdzie}: „poteznyAtak” nie ma liczby, usuń „wartosc”`);
       if (e.zawsze !== undefined) throw new Error(`${gdzie}: „poteznyAtak” działa zawsze, usuń „zawsze”`);

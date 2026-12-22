@@ -13,58 +13,60 @@ Gdy blok z podręcznika nie zgadza się z zasadami liczenia, bestia czeka na odp
 
 - [x] A1–A4 kod: narzędzie `bestie-ze-strony`, foldery grup w kompendium, efekty cech bestii, przyciski Akcji
   Dodatkowych na karcie bestii
-- [ ] A5.1: Gady (11)
-  - [ ] Błocień: `gady/blocien.md`
-  - [ ] Stalownik: `gady/stalownik.md`
-  - [ ] Żmija Mleczna: `gady/zmija-mleczna.md`
-  - [ ] Żytnik: `gady/zytnik.md`
-  - [ ] Salamandrzyn: `gady/salamandrzyn.md`
-  - [ ] Czerenica: `gady/czerenica.md`
-  - [ ] Turiańska Śmieszka: `gady/turianska-smieszka.md`
-  - [ ] Kolczeń Leśny: `gady/kolczen-lesny.md`
-  - [ ] Złocień Królewski: `gady/zlocien-krolewski.md`
-  - [ ] Damokosz: `gady/damokosz.md`
-  - [ ] Wiła: `gady/wila.md`
-- [ ] A5.2: Psowate (8)
-  - [ ] Pies: `psowate/pies.md`
-  - [ ] Chart Luborski: `psowate/chart-luborski.md`
-  - [ ] Brzeżyk Stróżujący: `psowate/brzezyk-strozujacy.md`
-  - [ ] Dusiwołk: `psowate/dusiwolk.md`
-  - [ ] Wilk: `wilk.md` (już jest, dopisać efekty cech)
-  - [ ] Hiena: `psowate/hiena.md`
-  - [ ] Wilk Alfa: `psowate/wilk-alfa.md`
-  - [ ] Warg: `psowate/warg.md`
-- [ ] A5.3: Kotowate (4)
-  - [ ] Ryś: `kotowate/rys.md`
-  - [ ] Pantera: `kotowate/pantera.md`
-  - [ ] Lew: `kotowate/lew.md`
-  - [ ] Wargin: `kotowate/wargin.md`
-- [ ] A5.4: Ptaki (9)
-  - [ ] Kruk: `ptaki/kruk.md`
-  - [ ] Puszczyk: `ptaki/puszczyk.md`
-  - [ ] Orzeł: `ptaki/orzel.md`
-  - [ ] Sokół Turiański: `ptaki/sokol-turianski.md`
-  - [ ] Puchacz: `ptaki/puchacz.md`
-  - [ ] Krugar: `ptaki/krugar.md`
-  - [ ] Orzeł Biały – Srebrzyc: `ptaki/orzel-bialy-srebrzyc.md`
-  - [ ] Strzyga: `ptaki/strzyga.md`
-  - [ ] Płanetnik: `ptaki/planetnik.md`
-- [ ] A5.5: Robactwo (4)
-  - [ ] Utopiec: `robactwo/utopiec.md` (blok niezgodny z zasadami liczenia, pytanie do autora)
-  - [ ] Kikimora: `robactwo/kikimora.md`
-  - [ ] Dorosła Kikimora: `robactwo/dorosla-kikimora.md` (blok niezgodny z zasadami liczenia, pytanie do autora)
-  - [ ] Królowa Kikimor: `robactwo/krolowa-kikimor.md` (blok niezgodny z zasadami liczenia, pytanie do autora)
-- [ ] A5.6: Naznaczeni (3)
-  - [ ] Wąpierz: `naznaczeni/wapierz.md`
-  - [ ] Upiór: `naznaczeni/upior.md`
-  - [ ] Ognista Salamandra: `naznaczeni/ognista-salamandra.md`
-- [ ] A5.7: Hybrydy (3)
-  - [ ] Czad: `hybrydy/czad.md`
-  - [ ] Czart: `hybrydy/czart.md`
-  - [ ] Gryf: `hybrydy/gryf.md`
-- [ ] A5.8: Odmieńce (1)
-  - [ ] Bazyliszek: `odmience/bazyliszek.md`
+- [x] A5.1: Gady (11)
+  - [x] Błocień: `gady/blocien.md`
+  - [x] Stalownik: `gady/stalownik.md`
+  - [x] Żmija Mleczna: `gady/zmija-mleczna.md`
+  - [x] Żytnik: `gady/zytnik.md`
+  - [x] Salamandrzyn: `gady/salamandrzyn.md`
+  - [x] Czerenica: `gady/czerenica.md`
+  - [x] Turiańska Śmieszka: `gady/turianska-smieszka.md`
+  - [x] Kolczeń Leśny: `gady/kolczen-lesny.md`
+  - [x] Złocień Królewski: `gady/zlocien-krolewski.md`
+  - [x] Damokosz: `gady/damokosz.md`
+  - [x] Wiła: `gady/wila.md`
+- [x] A5.2: Psowate (8)
+  - [x] Pies: `psowate/pies.md`
+  - [x] Chart Luborski: `psowate/chart-luborski.md`
+  - [x] Brzeżyk Stróżujący: `psowate/brzezyk-strozujacy.md`
+  - [x] Dusiwołk: `psowate/dusiwolk.md`
+  - [x] Wilk: `wilk.md`
+  - [x] Hiena: `psowate/hiena.md`
+  - [x] Wilk Alfa: `psowate/wilk-alfa.md`
+  - [x] Warg: `psowate/warg.md`
+- [x] A5.3: Kotowate (4)
+  - [x] Ryś: `kotowate/rys.md`
+  - [x] Pantera: `kotowate/pantera.md`
+  - [x] Lew: `kotowate/lew.md`
+  - [x] Wargin: `kotowate/wargin.md`
+- [x] A5.4: Ptaki (9)
+  - [x] Kruk: `ptaki/kruk.md`
+  - [x] Puszczyk: `ptaki/puszczyk.md`
+  - [x] Orzeł: `ptaki/orzel.md`
+  - [x] Sokół Turiański: `ptaki/sokol-turianski.md`
+  - [x] Puchacz: `ptaki/puchacz.md`
+  - [x] Krugar: `ptaki/krugar.md`
+  - [x] Orzeł Biały – Srebrzyc: `ptaki/orzel-bialy-srebrzyc.md`
+  - [x] Strzyga: `ptaki/strzyga.md`
+  - [x] Płanetnik: `ptaki/planetnik.md` (strona zasad ma pusty blok, bestia bez liczb i cech)
+- [x] A5.5: Robactwo (4)
+  - [x] Utopiec: `robactwo/utopiec.md` (blok niezgodny z zasadami liczenia, pytanie do autora)
+  - [x] Kikimora: `robactwo/kikimora.md`
+  - [x] Dorosła Kikimora: `robactwo/dorosla-kikimora.md` (blok niezgodny z zasadami liczenia, pytanie do autora)
+  - [x] Królowa Kikimor: `robactwo/krolowa-kikimor.md` (blok niezgodny z zasadami liczenia, pytanie do autora)
+- [x] A5.6: Naznaczeni (3)
+  - [x] Wąpierz: `naznaczeni/wapierz.md`
+  - [x] Upiór: `naznaczeni/upior.md`
+  - [x] Ognista Salamandra: `naznaczeni/ognista-salamandra.md`
+- [x] A5.7: Hybrydy (3)
+  - [x] Czad: `hybrydy/czad.md`
+  - [x] Czart: `hybrydy/czart.md`
+  - [x] Gryf: `hybrydy/gryf.md`
+- [x] A5.8: Odmieńce (1)
+  - [x] Bazyliszek: `odmience/bazyliszek.md`
 - [ ] Przegląd etapu A
+- [ ] Ikony bestii: ścieżki `icons/creatures/…` i `icons/magic/…` w plikach bestii wpisano bez Foundry, więc mogą nie
+  istnieć. Na komputerze z Foundry sprawdź każdą ikonę i podmień brakujące (bez ikony Foundry pokazuje pusty obrazek).
 - [ ] A6 typy Władcy Bestii: odnośniki do grup Bestiariusza w opisach typów (Psubrat, Pan Kotów, Sokolnik,
   Żmijołap, Asan, Mistrz Stada, Treser); Wierzchowiec dla Asana
 

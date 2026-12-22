@@ -49,7 +49,8 @@ export const obrazeniaPrzytlaczajacejSily = sila => Math.ceil(Math.max(0, Number
 /**
  * Wiersze okna ataku ze skryptów atutów, które zmieniają wynik ataku.
  * - Przytłaczająca Siła (atut postaci, każdy atak): `pudlo` = obrażenia Obuchowe przy chybieniu;
- * - Dwa Sztychy (atak z akcji atutu, `skrypt` zdolności): obrażenia broni 0, zostają Przebicia (`zerujBron`: karta
+ * - Dwa Sztychy (atak z akcji atutu albo cechy bestii, `skrypt` zdolności; wiersz nosi nazwę akcji): obrażenia broni 0,
+ *   zostają Przebicia (`zerujBron`: karta
  *   pomija też drugi typ obrażeń broni i premie do obrażeń broni, np. Oburącz);
  * - Rozpoznanie Gruntu (atak z akcji atutu): trafienie bez obrażeń, za to Celowanie +1.
  * @param {object[]} skrypty  skrypty postaci (skryptyAtutow)
@@ -61,9 +62,11 @@ export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, ob
   const ps = skrypty.find(s => s.skrypt === "przytlaczajacaSila");
   if (ps && obrazeniaPrzytlaczajacejSily(sila)) w.push({ etykieta: ps.zrodlo, wartosc: 0, atut: true, pudlo: obrazeniaPrzytlaczajacejSily(sila) });
   if (zdolnosc?.skrypt === "dwaSztychy") {
-    w.push({ etykieta: "EL.Atut.skrypty.dwaSztychyObrazenia", wartosc: 0, atut: true, premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true });
+    // Podpis: nazwa akcji (Dwa Sztychy, Wczepienie bestii); bez niej ogólny „Obrażenia z Przebić”.
+    w.push({ etykieta: zdolnosc.nazwa || "EL.Atut.skrypty.obrazeniaZPrzebic", wartosc: 0, atut: true, premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true });
   }
-  // Zamaszysty Atak (Niedźwiedzia Łapa): 2 obrażenia mniej; Macki: kara 2 kości.
+  // Zamaszysty Atak (Niedźwiedzia Łapa): 2 obrażenia mniej; Macki: kara 2 kości. Zamaszysty Atak bestii
+  // (`zamaszystyAtakBestii`) zmienia tylko liczbę celów (rules/atuty.mjs → limitCelowAtaku), więc wiersza nie ma.
   if (zdolnosc?.skrypt === "zamaszystyAtak") w.push({ etykieta: "EL.Atut.skrypty.zamaszystyAtakWiersz", wartosc: 0, atut: true, premiaObrazen: -2 });
   if (zdolnosc?.skrypt === "macki") w.push({ etykieta: "EL.Atut.skrypty.mackiWiersz", wartosc: -2, atut: true });
   if (zdolnosc?.skrypt === "rozpoznanieGruntu") w.push({ etykieta: "EL.Atut.skrypty.rozpoznanieGruntuWiersz", wartosc: 0, atut: true, bezObrazen: true });

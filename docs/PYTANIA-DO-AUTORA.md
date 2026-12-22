@@ -295,9 +295,61 @@ te bestie czekają w Bestiariuszu, a liczb nie poprawiamy na oko.
 - **Dorosła Kikimora:** Obrażenia w bloku 2, a Siła 3. Czy Obrażenia mają być 3?
 - **Królowa Kikimor:** Poziom Umiejętności w bloku 6, a Intelekt 2. W bloku stoi też „Akcje: 2 Tury”. Czy to znaczy
   2 Akcje, czy np. 2 tury w jednej rundzie?
-- **Cechy, które zwiększają Obronę albo Pancerz** (Twarde Łuski, Chitynowy Pancerz, Chityna): czy blok bestii
-  zawiera już premię z cechy? Stalownik ma w bloku Obronę 4 i Pancerz 0, czyli bez +1 z Twardych Łusek, a Utopiec
-  ma Pancerz 3, czyli z premią Chitynowego Pancerza. Do odpowiedzi cecha dostaje efekt z premią, a w kontroli
-  bloku stoi liczba razem z premią.
-- **Schwytanie** (Wilk, Hiena, Warg): opis mówi „Wykonanie jakiegokolwiek Ruchu przerywa Oplątanie”. Czy chodzi
-  o Schwytanie?
+- **Cechy, które zwiększają Obronę albo Pancerz** (Twarde, Grube i Potężne Łuski, Gruba Łuska, Gruba Skóra,
+  Chitynowy Pancerz, Chityna, Stalowe Pióra): czy blok bestii zawiera już premię z cechy? W blokach Obrona jest
+  zawsze bez premii (np. Bazyliszek 9 = Zręczność 7 + Intuicja 2), a Pancerz raz z premią (Utopiec 3, Damokosz 2),
+  a raz bez (Stalownik, Kolczeń, Czart, Gryf i obie Kikimory nie mają Pancerza w bloku). Przyjęte: Pancerz z cechy
+  liczy się zawsze, a Obrona z cechy dopiero po zaznaczeniu na karcie bestii pola „Obrona z …” (np. „Obrona z Twardych
+  Łusek”), więc bez tego karta pokazuje Obronę z bloku.
+- **Redukcja Obrażeń** (opisy łusek i Grubej Skóry Czada): czy to to samo co Pancerz? Przyjęte: tak.
+- **Gruba Skóra Hieny i Brzeżyka** („Twoja Obrona, Pancerz i Odporność rosną o 1”): blok nie podaje Odporności.
+  Przyjęte: karta pokazuje Odporność 1 z cechy.
+- **Schwytanie** (Wilk, Wilk Alfa, Hiena, Warg, Brzeżyk, Chart, Dusiwołk): opis mówi „Wykonanie jakiegokolwiek Ruchu
+  przerywa Oplątanie”. Czy chodzi o Schwytanie? I czy „Schwytany” to po prostu Unieruchomiony? Przyjęte: tak,
+  Schwytanie nakłada stan Unieruchomienie, a zdejmuje go MG.
+- **Schwytanie psa** („Przebicia w tym Ataku są Obrażeniami”): czy atak zadaje obrażenia tylko z Przebić, czy
+  Przebicia dochodzą do zwykłych obrażeń? Przyjęte: tylko z Przebić.
+- **Wczepienie Upiora**: opis mówi jednocześnie „nie zadaje obrażeń” i „Przebicia traktuj jako dodatkowe obrażenia”.
+  Przyjęte: obrażenia tylko z Przebić. Wczepienie Wąpierza nie ma zdania o Przebiciach, więc nie zadaje obrażeń.
+- **Łaknienie Krwi**: Lew, Wargin, Krugar i Kruk mają „zranionego przeciwnika”, a Upiór, Wąpierz, Warg i Wilk Alfa
+  „Krwawiącego”. Czy to ta sama cecha? Przyjęte: „Krwawiący” zaznacza się w oknie ataku sam, gdy cel ma stan
+  Krwawienie, a „zraniony” zaznacza gracz.
+- **Kruczy Spryt i Sokoli Wzrok** („Przeciwnik posiada na sobie znacznik Celowania”): czy liczy się znacznik
+  kogokolwiek, czy tylko samej bestii? Przyjęte: tylko bestii, wtedy okno ataku zaznacza premię samo.
+- **Mleczny Jad i Jad Śmieszki** (3 i 2 obrażenia przy trafieniu): czy obrażenia z jadu dochodzą do obrażeń
+  ugryzienia i Pancerz odejmuje się od sumy, czy jad zadaje je osobno, mimo Pancerza? Przyjęte: dochodzą do ugryzienia.
+  Drugie 2 obrażenia Jadu Śmieszki na początku tury ofiary wpisuje MG.
+- **Jad Złocienia** („Oszałamia trafioną ofiarę na początku jej 3 następnych tur”): czy to Oszołomienie przez 3 tury?
+  Przyjęte: tak, karta ataku nakłada Oszołomienie, a tury liczy MG.
+- **Kolce Kolczenia** („o jeden punkt obrażeń więcej”): +1 za całe Duszenie czy za każdy poziom Unieruchomienia?
+  Przyjęte: +1 za całe Duszenie, obrażenia wpisuje MG.
+- **Trucizna Salamandrzyna** (2 Obrażenia od Jadu dla Oplecionego): raz przy Oplątaniu czy w każdej turze?
+  Przyjęte: raz, wpisuje MG.
+- **Trucizna Kikimory**: Kikimora i Dorosła Kikimora zadają „2 punkty Obrażeń Fizycznych”, a Królowa „2 Zatrucia”.
+  Która wersja jest dobra? Przyjęte: każda bestia według swojego opisu, wpisuje MG.
+- **Taniec Wiły**: jak długo trwa Zaskoczenie? Przyjęte: dopóki MG go nie zdejmie.
+- **Wiła**: blok nie podaje Woli. Przyjęte: Wola 0.
+- **Typ bestii**: Błocień ma w bloku Typ „Żmija”, Strzyga „Sowa”, a Gryf „Hybryda”, choć leżą w grupach Gady, Ptaki
+  i Hybrydy. Przyjęte: w Foundry bestia leży w folderze swojej grupy, a pole Typ ma to, co blok.
+- **Zamaszysty Atak Lwa** ma koszt „Akcja”, a ten sam atak Bazyliszka i Ognistej Salamandry „Akcja Ataku”. Czy to atak
+  na 3 cele bez kary do obrażeń, tak jak u nich? I czy Obrażenia Ogłuszające to Obuchowe z karty? Przyjęte: u Lwa
+  przycisk tylko pisze w czacie, a atak rozstrzyga MG; u Bazyliszka i Salamandry okno ataku na 3 cele bez kary, obrażenia
+  Obuchowe.
+- **Rozszarpanie Wilka i Wilka Alfy** (atak trafia automatycznie i nakłada Krwawienie): czy zadaje też zwykłe
+  obrażenia? Przyjęte: tak, jak zwykły atak, a Krwawienie nakłada się przyciskiem na karcie ataku.
+- **Rozszarpanie Hieny i Warga**: ile poziomów Krwawienia? Przyjęte: 1.
+- **Potężny Uchwyt** (obrażenia równe Sile na początku tury): jakiego typu są te obrażenia? Przyjęte: wpisuje MG.
+- **Współpraca i Skowyt** (członek Stada wykonuje Atak Okazyjny): czy ten atak zużywa jego Reakcję? Przyjęte: tak,
+  bo członek Stada atakuje ze swojej karty jak zwykle.
+- **Stworzenie Nocy** („Atak i Obrona rosną o 2”): czy to kości do puli? Przyjęte: tak, do zaznaczenia w oknie.
+- **Pułapka** („może wykonać dodatkową akcję”): czy to +1 Akcja? Przyjęte: tak, po zaznaczeniu pola na karcie.
+- **Przerażający Skowyt i Rozpraszający Krzyk**: jak długo trwa Przerażenie i Rozproszenie? Przyjęte: dopóki ktoś
+  nie zdejmie stanu.
+- **Płonąca Skóra**: ile poziomów Podpalenia nakłada Salamandra? Przyjęte: 1.
+- **Unieruchomienie Dorosłej Kikimory** („atak dystansowy na odległość 5 metrów”): czy bestia strzela zwykłą pulą
+  ataku? Przyjęte: tak, zasięg pilnuje MG.
+- **Podmuch Orła Białego** ma koszt „Akcja”, a każe wykonać test Ataku. Czy to druga Akcja? Przyjęte: nie, gracz
+  przywraca Akcję zabraną przez przycisk ataku.
+- **Podmuch Strzygi**: jak duży jest „obszar ataku”? Przyjęte: rozstrzyga MG.
+- **Stożek Jadu Bazyliszka** (2 punkty obrażeń): jakiego typu? Przyjęte: zadaje je MG.
+- **Płanetnik**: strona zasad ma pusty blok (bez statystyk i cech). Przyjęte: bestia jest w Bestiariuszu bez liczb.

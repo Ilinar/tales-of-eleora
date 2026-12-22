@@ -394,7 +394,10 @@ export const EFEKTY_ATUTOW = {
   pierwszeTrafienie: { cele: ["pancerz", "obrazenia"] },
   // Pancerz zamiast zbroi (rules/atuty.mjs → pancerzZamiastZbroi): Pancerz z założonych pancerzy zastępuje ta wartość,
   // jeśli jest wyższa (nie sumują się). Zwykle w efekcie nakładanym z `naPoziom` (Postawa Róży: Pancerz równy Krzepie).
-  zamiastZbroi: { cele: ["pancerz"] }
+  zamiastZbroi: { cele: ["pancerz"] },
+  // Ciemność (rules/atuty.mjs → karaCiemnosci): pozycja „Ciemność” w oknie ataku i w teście Percepcji. `bezKary` (bez
+  // liczby): pozycja nie odejmuje kości (Nocny Łowca); `mniejszaKara`: kara mniejsza o `wartosc`, najwyżej do 0 (Srebrnooki).
+  ciemnosc: { cele: ["bezKary", "mniejszaKara"] }
 };
 
 /** Cele efektu „bron”, które mogą rosnąć z liczbą (pole `zaKazde`); poziomy stanu nie. */
@@ -424,7 +427,13 @@ export const maZawsze = (e, { cecha = false } = {}) =>
 export const WARUNKI_GDY = {
   szal: { etykieta: "EL.Atut.gdy.szal", stan: "szal" },
   celPowalony: { etykieta: "EL.Atut.gdy.celPowalony", stan: "powalenie", cel: true },
-  celUnieruchomiony: { etykieta: "EL.Atut.gdy.celUnieruchomiony", stan: "unieruchomienie", cel: true }
+  celUnieruchomiony: { etykieta: "EL.Atut.gdy.celUnieruchomiony", stan: "unieruchomienie", cel: true },
+  celKrwawi: { etykieta: "EL.Atut.gdy.celKrwawi", stan: "krwawienie", cel: true },
+  celZaskoczony: { etykieta: "EL.Atut.gdy.celZaskoczony", stan: "zaskoczenie", cel: true },
+  // Cel ataku jest bestią (aktor typu „bestia”, Polowanie).
+  celBestia: { etykieta: "EL.Atut.gdy.celBestia", cel: true },
+  // Atakujący ma na pierwszym celu znacznik Celowania (Kruczy Spryt, Sokoli Wzrok).
+  celCelowanie: { etykieta: "EL.Atut.gdy.celCelowanie", cel: true }
 };
 
 /** Czy efekt może mieć warunek celu ataku (`gdy: celPowalony`…): tylko efekty, z których korzysta okno ataku. */
@@ -456,9 +465,11 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   trafienie tego przeciwnika Tysiącem Cięć w tej walce;
  * - `przytlaczajacaSila`: atak, który chybił, zadaje obrażenia Obuchowe równe połowie Siły (w górę), z przyciskiem
  *   „Zadaj obrażenia” na karcie ataku;
- * - `dwaSztychy`: atak z akcji tego atutu zadaje obrażenia równe Przebiciom (obrażenia broni 0);
+ * - `dwaSztychy`: atak z akcji tego atutu zadaje obrażenia równe Przebiciom (obrażenia broni 0); wiersz okna ataku
+ *   nosi nazwę akcji (Dwa Sztychy, Wczepienie bestii…);
  * - `mlyn`: atak z akcji tego atutu obejmuje 2 cele (Młyn);
  * - `zamaszystyAtak`: atak z akcji tego atutu obejmuje 3 cele i zadaje 2 obrażenia mniej (Niedźwiedzia Łapa);
+ * - `zamaszystyAtakBestii`: atak z akcji obejmuje 3 cele, bez kary do obrażeń (Zamaszysty Atak bestii z Księgi Bestii);
  * - `macki`: atak z akcji tego atutu obejmuje dowolnie wiele celów, z karą 2 kości (Macki);
  * - `rozpoznanieGruntu`: atak z akcji tego atutu bez Celowania (nie dodaje go ani nie zużywa); trafienie nie zadaje
  *   obrażeń, a karta ataku ma przycisk „Celowanie +1” na trafionym przeciwniku;
@@ -474,6 +485,7 @@ export const SKRYPTY_ATUTOW = {
   rozpoznanieGruntu: { etykieta: "EL.Atut.skrypty.rozpoznanieGruntu" },
   mlyn: { etykieta: "EL.Atut.skrypty.mlyn" },
   zamaszystyAtak: { etykieta: "EL.Atut.skrypty.zamaszystyAtak" },
+  zamaszystyAtakBestii: { etykieta: "EL.Atut.skrypty.zamaszystyAtakBestii" },
   macki: { etykieta: "EL.Atut.skrypty.macki" },
   podpalonaBron: { etykieta: "EL.Atut.skrypty.podpalonaBron" },
   salamandra: { etykieta: "EL.Atut.skrypty.salamandra" },

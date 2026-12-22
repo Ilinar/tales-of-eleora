@@ -31,7 +31,7 @@ sprawdz:
 
 # Nazwane premie: pojawiają się w oknie testu do zaznaczenia.
 premie:
-  - umiejetnosc: "percepcja"
+  - umiejetnosc: percepcja
     nazwa: "Tropienie (podążanie śladem)"
     wartosc: 3
 
@@ -39,28 +39,54 @@ premie:
 # (jak w nawiasie na stronie: „reakcja”, „akcja Ataku”…) jest przyciskiem na karcie bestii. Cecha może mieć też
 # „efekty”, „warunek”, „skrypt” i „czasowy” tak jak atut (CONTRIBUTING.md).
 cechy:
-  - nazwa: "Otoczenie"
-    rodzaj: "bojowa"
-    img: "icons/creatures/abilities/wolf-heads-swirl-purple.webp"
-    opis: "Jeśli po ruchu wilk stoi na Flance (Pełnej albo Półflance), jego atak jest Atakiem z zaskoczenia."
-  - nazwa: "Tropienie"
-    rodzaj: "uzytkowa"
-    img: "icons/creatures/abilities/paw-print-orange.webp"
-    opis: "+3 kości do testów Percepcji podczas podążania po śladach. Na karcie: premia „Tropienie” przy Percepcji, do zaznaczenia w oknie testu."
-  - nazwa: "Nocny Łowca"
-    rodzaj: "bojowa"
-    img: "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp"
-    opis: "Nie otrzymuje kar za Ciemność. W oknie ataku nie zaznaczaj „Ciemności”."
-  - nazwa: "Schwytanie"
-    rodzaj: "akcja"
-    kosztAkcji: "reakcja"
-    img: "icons/creatures/abilities/fangs-teeth-bite.webp"
-    opis: "**Reakcja.** Tylko po trafieniu atakiem: trafiony przeciwnik zostaje Unieruchomiony. Wykonanie jakiegokolwiek Ruchu przerywa schwytanie."
-  - nazwa: "Rozszarpanie"
-    rodzaj: "akcja"
-    kosztAkcji: "akcja Ataku"
-    img: "icons/creatures/abilities/fang-tooth-blood-red.webp"
-    opis: "**Akcja Ataku.** Tylko na Schwytanym przeciwniku. Atak trafia automatycznie i nakłada 1 poziom Krwawienia. Jeśli przeciwnik ma już 3 poziomy Krwawienia, atak zadaje 3 Obrażenia Fizyczne."
+  - nazwa: Otoczenie
+    rodzaj: bojowa
+    img: icons/creatures/abilities/wolf-heads-swirl-purple.webp
+    opis: |-
+      Jeśli po wykonaniu ruchu znajdujesz się na Flance (Pełnej lub Półflance), twój atak jest Atakiem z zaskoczenia.
+
+      *W Foundry: system tego nie liczy. Przed takim atakiem nałóż przeciwnikowi stan Zaskoczenie na żetonie i zdejmij go po ataku.*
+  - nazwa: Tropienie
+    rodzaj: uzytkowa
+    img: icons/creatures/abilities/paw-print-orange.webp
+    opis: |-
+      Posiadacz tej cechy otrzymuje 3 kostki premii do testów Percepcji podczas podążania po śladach.
+
+      *W Foundry: premia „Tropienie (podążanie śladem)” (+3 kości) przy teście Percepcji, do zaznaczenia w oknie testu.*
+  - nazwa: Nocny Łowca
+    rodzaj: bojowa
+    img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
+    opis: |-
+      Posiadacz tej cechy nie otrzymuje kar za Ciemność.
+
+      *W Foundry: pozycja „Ciemność” w oknie ataku i w teście Percepcji nie odejmuje tej bestii kości.*
+    efekty:
+      - ciemnosc: bezKary
+  - nazwa: Schwytanie
+    rodzaj: akcja
+    kosztAkcji: reakcja
+    img: icons/creatures/abilities/fangs-teeth-bite.webp
+    opis: |-
+      **Reakcja.** Tę reakcję możesz wykonać jedynie po trafieniu atakiem – trafiony przez ciebie przeciwnik zostaje Unieruchomiony. Wykonanie jakiegokolwiek Ruchu przerywa Oplątanie i przeciwnik przestaje być Unieruchomiony.
+
+      *W Foundry: przycisk zużywa Reakcję, a karta w czacie ma przycisk „Nałóż”: zaznaczony przeciwnik dostaje stan Unieruchomienie i ma go, dopóki ktoś go nie zdejmie. Czy atak trafił i czy bestia się ruszyła, pilnuje MG.*
+    czasowy:
+      nazwa: Schwytanie
+      tury: 0
+      stany:
+        - stan: unieruchomienie
+  - nazwa: Rozszarpanie
+    rodzaj: akcja
+    kosztAkcji: akcja Ataku
+    img: icons/creatures/abilities/fang-tooth-blood-red.webp
+    opis: |-
+      **Akcja Ataku.** Ta akcja może zostać wykonana tylko na Schwytanym przeciwniku. Ten Atak trafia automatycznie i nakłada 1 poziom Krwawienia na przeciwnika, jeśli przeciwnik ma już 3 poziomy Krwawienia, atak zadaje 3 Obrażenia Fizyczne.
+
+      *W Foundry: „Rozszarpanie” na liście akcji otwiera okno ataku i zużywa Akcję. Po trafieniu karta ataku ma przycisk „Nałóż” (Krwawienie, poziom 1). Atak trafia automatycznie, więc gdy rzut chybi, Krwawienie nałóż ręcznie na żetonie. Gdy przeciwnik ma już 3 poziomy Krwawienia, 3 Obrażenia Fizyczne zadaje MG.*
+    czasowy:
+      nazwa: Rozszarpanie
+      stany:
+        - stan: krwawienie
 ---
 Typowy przedstawiciel gatunku z Bestiariusza. MG może podnieść albo obniżyć jego atrybuty zależnie od wieku i historii zwierzęcia.
 
