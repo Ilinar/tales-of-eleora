@@ -6,4 +6,8 @@ poziom: 3
 zatrucie: 0
 cena: "50 g"
 ---
-Obrażenia Fizyczne 6/5/4 zależnie od strefy.
+Ta petarda zadaje Obrażenia Fizyczne wszystkim w zasięgu:<br>1 – 6<br>2 – 5<br>3 – 4
+
+Narzędzia: Kociołek<br>Reagenty: 5x Czarnych Proch
+
+*W Foundry: obrażenia zadaj ręcznie według obszaru.*

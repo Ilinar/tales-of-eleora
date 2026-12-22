@@ -6,4 +6,6 @@ poziom: 3
 zatrucie: 4
 cena: "60 g"
 ---
-Bardzo silna trucizna.
+Jad Kikimory jest bardzo trujący.
+
+Narzędzia: Zestaw Alchemiczny<br>Reagenty: Torebka Jadowa Kikimory

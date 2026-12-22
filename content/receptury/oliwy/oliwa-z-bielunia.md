@@ -5,5 +5,13 @@ rodzaj: "oliwa"
 poziom: 3
 zatrucie: 0
 cena: "60 g"
+czasowy:
+  tury: 0
+  stany:
+    - stan: podpalenie
+      poziom: 2
+    - stan: rozproszenie
 ---
-Podpala z siłą 2 i Rozprasza.
+Oliwa z Bielunia pali się równie mocno jak Ognista Oliwa – Podpalając z siłą 2. Ponadto Podpaleni zostają Rozproszeni.
+
+Narzędzia: Zestaw Alchemiczny<br>Reagenty: Oleum, 5x Kwiat Bielunia

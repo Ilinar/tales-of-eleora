@@ -6,4 +6,8 @@ poziom: 3
 zatrucie: 1
 cena: "60 g"
 ---
-Gęsty dym: atakujący w obszarze mają −3 kostki. Przy atakach dystansowych dym blokuje cel za nim.
+Zasłona Dymna tworzy gęsty dym zasłaniający wszystko w jego obszarze – każdy atakujący postać w obszarze otrzymuje 3 kości kary. W przypadku ataków dystansowych traktuj dym jak ciało stałe – postacie znajdujące się za nim nie mogą być celem ataku (nie dotyczy postaci stojących na skraju obszaru pyłu).
+
+Narzędzia: Zestaw Alchemiczny<br>Reagenty: 1x Węgiel Alchemiczny, 1x Pył z Szamury
+
+*W Foundry: karę dla atakujących zaznacz w oknie ataku.*

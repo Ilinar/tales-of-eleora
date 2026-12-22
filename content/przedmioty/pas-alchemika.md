@@ -6,4 +6,4 @@ miejsce: "podreczny"
 ciezar: 0
 cena: "1 G"
 ---
-Pozwala nosić preparaty alchemiczne i medyczne w miejscach przeznaczonych na broń.
+Ten pas pozwala ci nosić Preparaty Alchemiczne bądź Medyczne w miejscach na Broń.

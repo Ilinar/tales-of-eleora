@@ -6,4 +6,4 @@ miejsce: "podreczny"
 ciezar: 0
 cena: "10 g"
 ---
-Mieści 3 dodatkowe przedmioty; ich wydobycie wymaga akcji Interakcji.
+Plecak pozwala nosić do 3 dodatkowych przedmiotów – przedmioty schowane w Plecaku wymagają przed reakcją Dobycia akcji Interakcji, aby je wyjąć.

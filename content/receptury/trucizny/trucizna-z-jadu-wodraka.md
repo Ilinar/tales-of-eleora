@@ -6,4 +6,6 @@ poziom: 6
 zatrucie: 6
 cena: "2 G"
 ---
-Najsilniejsza trucizna, działająca bezpośrednio przez krew.
+To najsilniejsza trucizna, działająca bezpośrednio po kontakcie z krwią.
+
+Narzędzia: Zestaw Alchemiczny<br>Reagenty: Torebka Jadowa Wodraka

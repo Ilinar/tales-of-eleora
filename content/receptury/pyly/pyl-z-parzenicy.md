@@ -6,4 +6,6 @@ poziom: 3
 zatrucie: 4
 cena: "30 g"
 ---
-Silnie trujący.
+Pył z Parzenicy jest silnie trujący.
+
+Narzędzia: Zestaw Alchemiczny<br>Reagenty: 3x Liście Parzenicy

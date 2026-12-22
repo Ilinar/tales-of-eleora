@@ -5,5 +5,9 @@ img: "icons/svg/item-bag.svg"
 miejsce: "podreczny"
 ciezar: 0
 cena: "1 G 50 g"
+efekty:
+  - pula: medycyna
+    wartosc: 3
+    zawsze: false
 ---
-Zestaw do tamowania krwawienia: +3 kości do Medycyny; wystarcza na 3 użycia.
+Apteczka dodaje premię 3 kości do testów Medycyny w czasie tamowania Krwawienia. Każda apteczka pozwala na 3 użycia.

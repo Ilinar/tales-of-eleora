@@ -6,4 +6,4 @@ miejsce: "podreczny"
 ciezar: 0
 cena: "2 G"
 ---
-+2 kości do zbierania reagentów, skór i trofeów ze zwierząt.
+Zestaw Myśliwego daje premię 2 kości do próby zbierania reagentów, skóry i trofeów ze Zwierząt.

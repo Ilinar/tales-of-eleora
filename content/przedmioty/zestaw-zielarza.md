@@ -6,4 +6,4 @@ miejsce: "podreczny"
 ciezar: 0
 cena: "2 G"
 ---
-+2 kości do zbierania reagentów, odczynników i materiałów z roślin.
+Zestaw Zielarza daje premię 2 kości do próby zbierania reagentów, odczynników i wartościowych materiałów z Roślin.

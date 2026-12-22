@@ -6,4 +6,4 @@ miejsce: "podreczny"
 ciezar: 0
 cena: "5 G"
 ---
-Pozwalają użyć Medycyny zamiast Zastraszania (min. godzina); mogą być testem ciągłym.
+Gdy używasz narzędzi do tortur, możesz wykonać test Medycyny zamiast testu Zastraszania. Aby móc skorzystać z tej premii, musisz poświęcić co najmniej godzinę na torturowanie zastraszanej postaci. Dzięki Narzędziom Tortur możesz wykonywać test Zastraszania jako test ciągły.

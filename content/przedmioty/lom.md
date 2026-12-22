@@ -5,5 +5,9 @@ img: "icons/svg/item-bag.svg"
 miejsce: "podreczny"
 ciezar: 0
 cena: "50 g"
+efekty:
+  - pula: sila
+    wartosc: 2
+    zawsze: false
 ---
-+2 kości do testów Siły przy wyważaniu zamków, drzwi lub wieka skrzyni.
+Łom ułatwia wyważanie zamków i drzwi – gdy próbujesz wyważyć Łomem zamek, drzwi bądź wieko skrzyni, dodaj 2 kostki do testu Siły.

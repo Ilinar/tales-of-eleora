@@ -5,4 +5,6 @@ img: "icons/svg/item-bag.svg"
 miejsce: "ozdoba"
 splendor: 1
 ---
-Znak przynależności do gildii. Każdy mieszczanin zaczyna z nią grę (rozdz. II „Postać”, Stan: Mieszczanie).
+Pieczęć Gildii to w dużej mierze wyznacznik Mieszczaństwa – niemal każdy Mieszczanin jest członkiem którejś z lokalnych Gildii, nawet jeśli tylko z nazwy. Mając pieczęć gildii, postać może spodziewać się 10% zniżki u innych członków tej gildii. Pieczęć Gildii zwiększa Splendor postaci o 1.
+
+Każdy mieszczanin zaczyna z nią grę (rozdz. II „Postać”, Stan: Mieszczanie).

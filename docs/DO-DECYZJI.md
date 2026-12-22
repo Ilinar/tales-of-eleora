@@ -59,6 +59,17 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   liście akcji jest przycisk, gdy tarcza jest na karcie, także niezałożona (lista bierze ramki z każdego przedmiotu).
   Inna możliwość: przyciski tylko przy tarczy w ręku. Zmiana w `module/rules/zdolnosci.mjs` (źródła zdolności
   z przedmiotów).
+- **Czas działania receptur** (przycisk „Nałóż”): mikstury działają do usunięcia efektu (strona: „około 3 minut lub
+  przez jedną potyczkę”), maści 3 tury, stany, które same znikają według zasad (Podpalenie, Unieruchomienie,
+  Przerażenie, Szał, Powalenie, Zmęczenie, Inspiracja, Nieprzytomność), do usunięcia, pozostałe stany do końca
+  następnej tury używającego, „do końca rundy” do początku następnej tury używającego. Inna możliwość: każda
+  receptura z czasem wpisanym ręcznie. Zmiana w plikach `content/receptury/` (pole `czasowy`).
+- **Receptury, które zmieniają poziom atrybutu** (Jarygwa, Wadesz, Różaniec, Mordowij i inne): zapisane jako kości do
+  testów tym atrybutem, bo efekt nakładany nie przyjmuje zmiany poziomu; Zdrowie, Udźwig i obrażenia z atrybutu gracz
+  poprawia sam. Inna możliwość: dopuścić `poziomAtrybutu` w efekcie nakładanym (zmiana w `tools/pola.mjs`
+  i `module/walka/efekty-czasowe.mjs`), wtedy przeliczą się też wartości z atrybutu.
+- **Reagenty** (27 pozycji ze Spisu Reagentów) nie są przedmiotami; receptura wymienia je w opisie. Inna możliwość:
+  przedmioty z liczbą sztuk, razem z ziołami (etap 7.4).
 - **Literówki ze strony.** Opisy broni są słowo w słowo, razem z literówkami (lista w `docs/PYTANIA-DO-AUTORA.md`,
   „Ekwipunek i alchemia”). Inna możliwość: poprawić je w kompendium od razu, nie czekając na autora. Zmiana w plikach
   `content/bron/`.

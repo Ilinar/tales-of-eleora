@@ -5,5 +5,14 @@ rodzaj: "petarda"
 poziom: 6
 zatrucie: 0
 cena: "6 G"
+czasowy:
+  tury: 0
+  stany:
+    - stan: podpalenie
+      rosnie: true
 ---
-5 obrażeń Fizycznych i Podpalenie 10/8/6 poziomów zależnie od strefy.
+To najpotężniejsza bomba ogniowa, wykorzystująca Żywy Ogień – zadaje 5 Obrażeń Fizycznych i Podpala wszystkich w zasięgu:<br>1 – 10 poziomów<br>2 – 8 poziomów<br>3 – 6 poziomów
+
+Narzędzia: Zestaw Alchemiczny<br>Reagenty: 10x Czarny Proch, 2x Ekstrakt z żywicy Czerwonego Dębu, Esencja żywicy Czerwonego Dębu, 1x Ekstrakt z żywicy Czerwonego Dębu
+
+*W Foundry: obrażenia zadaj ręcznie; przy „Nałóż” wpisz liczbę poziomów z obszaru celu.*

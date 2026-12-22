@@ -6,4 +6,8 @@ poziom: 3
 zatrucie: 0
 cena: "50 g"
 ---
-Odpycha wszystkich w zasięgu o 6/5/4 m zależnie od strefy.
+Ta petarda Odpycha (wymusza ruch od miejsca trafienia) wszystkich w zasięgu o:<br>1 – 6 metrów<br>2 – 5 metrów<br>3 – 4 metry
+
+Narzędzia: Kociołek<br>Reagenty: 5x Czarnych Proch
+
+*W Foundry: przesuń żetony ręcznie.*

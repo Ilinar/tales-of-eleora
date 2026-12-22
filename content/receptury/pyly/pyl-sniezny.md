@@ -5,5 +5,12 @@ rodzaj: "pyl"
 poziom: 1
 zatrucie: 0
 cena: "20 g"
+czasowy:
+  tury: 2
+  koniec: turaUzywajacego
+  stany:
+    - stan: zmrozenie
 ---
-Na początku tury w obszarze otrzymuje się 1 poziom Zmrożenia.
+Pył w efekcie reakcji chemicznej wywołuje gwałtowne oziębienie – każdy, kto zaczyna turę w obszarze pyłu otrzymuje 1 poziom Zmrożenia.
+
+Narzędzia: Zestaw Alchemiczny<br>Reagenty: Dzwonek Marzanki

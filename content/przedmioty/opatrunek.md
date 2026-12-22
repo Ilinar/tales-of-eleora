@@ -5,5 +5,9 @@ img: "icons/svg/item-bag.svg"
 miejsce: "podreczny"
 ciezar: 0
 cena: "30 g"
+efekty:
+  - pula: medycyna
+    wartosc: 1
+    zawsze: false
 ---
-+1 kość do Medycyny przy tamowaniu Krwawienia; sprzedawany po 3 sztuki.
+Opatrunek dodaje premię 1 kości do testów Medycyny w czasie tamowania Krwawienia. Opatrunki są pakowane po 3.

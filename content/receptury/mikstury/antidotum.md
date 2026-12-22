@@ -5,4 +5,8 @@ rodzaj: "mikstura"
 poziom: 3
 zatrucie: 0
 ---
-Niemal natychmiast usuwa 4 punkty Zatrucia.
+Antidotum pozwala niemal natychmiast zwalczyć Zatrucie. Postać, która je wypije, traci 4 punkty Zatrucia.
+
+Narzędzia: Kociołek
+
+*W Foundry: zmniejsz Zatrucie ręcznie na karcie.*

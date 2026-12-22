@@ -6,4 +6,4 @@ miejsce: "podreczny"
 ciezar: 0
 cena: "80 g"
 ---
-Naczynia, krzesiwo i smolne gałązki; brak efektu mechanicznego.
+W skład Zestawu Obozowego wchodzi prosty nóż, widelec i łyżka, mały garnuszek bądź patelnia oraz krzesiwo wraz ze smolnymi gałązkami.

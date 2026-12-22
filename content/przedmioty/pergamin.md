@@ -6,4 +6,4 @@ miejsce: "podreczny"
 ciezar: 0
 cena: "10 g"
 ---
-Używany do ważnych dokumentów.
+Mimo że technologia wytwarzania papieru jest znana w Eleorze od lat, do ważnych zapisów używa się pergaminu.

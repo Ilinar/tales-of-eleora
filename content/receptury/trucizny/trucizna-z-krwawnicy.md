@@ -5,5 +5,11 @@ rodzaj: "trucizna"
 poziom: 3
 zatrucie: 2
 cena: "50 g"
+czasowy:
+  tury: 0
+  stany:
+    - stan: krwawienie
 ---
-Rozrzedza krew: cel obficie krwawi.
+Trafienie bronią posmarowaną tą trucizną powoduje rozrzedzenie krwi – przeciwnik zaczyna obficie Krwawić.
+
+Narzędzia: Kociołek<br>Reagenty: 5x Kwiat Krwawnicy

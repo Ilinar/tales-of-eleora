@@ -5,5 +5,9 @@ img: "icons/svg/item-bag.svg"
 miejsce: "podreczny"
 ciezar: 0
 cena: "75 g"
+efekty:
+  - pula: medycyna
+    wartosc: 2
+    zawsze: false
 ---
-+2 kości do Medycyny przy tamowaniu Krwawienia; sprzedawany po 3 sztuki.
+Bandaż dodaje premię 2 kości do testów Medycyny w czasie tamowania Krwawienia. Bandaże są pakowane po 3

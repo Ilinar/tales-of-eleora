@@ -5,5 +5,15 @@ rodzaj: "petarda"
 poziom: 6
 zatrucie: 0
 cena: "4 G"
+czasowy:
+  tury: 0
+  efekty:
+    - statystyka: pancerz
+      wartosc: -1
+      rosnie: true
 ---
-Niszczy pancerze: 3/2/1 Pancerza zależnie od strefy.
+Ta bomba służy do niszczenia pancerzy przeciwników, każdy w zasięgu traci:<br>1 – 3 Pancerza<br>2 – 2 Pancerza<br>3 – 1 Pancerza
+
+Narzędzia: Zestaw Alchemiczny<br>Reagenty: 20x Czarny Proch, 1x Ekstrakt z żywicy Czerwonego Dębu, Szyszka Pękacza
+
+*W Foundry: przy „Nałóż” wpisz liczbę z obszaru celu.*

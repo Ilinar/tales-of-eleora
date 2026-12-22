@@ -5,5 +5,11 @@ rodzaj: "pyl"
 poziom: 5
 zatrucie: 5
 cena: "80 g"
+czasowy:
+  tury: 0
+  stany:
+    - stan: krwawienie
 ---
-Każdy w obszarze zaczyna Krwawić.
+Każdy, kto znajdzie się w obszarze zaczyna Krwawić.
+
+Narzędzia: Zestaw Alchemiczny<br>Reagenty: 4x Nasiona Kleszcznika

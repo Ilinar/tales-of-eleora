@@ -6,4 +6,6 @@ poziom: 6
 zatrucie: 8
 cena: "1 G"
 ---
-Niezwykle potężna trucizna pyłowa.
+Uśmiech Mory to niezwykle potężna trucizna pyłowa.
+
+Narzędzia: Zestaw Alchemiczny<br>Reagenty: Esencja z Parzenicy

@@ -5,5 +5,14 @@ rodzaj: "oliwa"
 poziom: 4
 zatrucie: 0
 cena: "2 G"
+czasowy:
+  tury: 0
+  stany:
+    - stan: podpalenie
+    - stan: oslepienie
 ---
-Ciemny dym: podpala i Oślepia na czas przebywania w nim. Przy atakach dystansowych obszar jest traktowany jak stały obiekt.
+Oliwa z Szamury, paląc się, wydziela ciemny dym przesłaniający widok – każdy na obszarze działania zostaje Podpalony, a ponadto zostaje Oślepiony (na czas znajdowania się w niej). Przy atakach dystansowych traktuj przestrzeń zajętą przez dym jak stały obiekt.
+
+Narzędzia: Zestaw Alchemiczny<br>Reagenty: Oleum, 9x Szyszka Szamury
+
+*W Foundry: Oślepienie usuń, gdy postać wyjdzie z dymu.*

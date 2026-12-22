@@ -6,4 +6,4 @@ miejsce: "podreczny"
 ciezar: 0
 cena: "1 G"
 ---
-Zawiera koc, plecak i Zestaw Obozowy.
+Składa się z Koca, Plecaka i Zestawu Obozowego.

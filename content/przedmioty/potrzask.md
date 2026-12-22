@@ -6,4 +6,6 @@ miejsce: "podreczny"
 ciezar: 0
 cena: "1 G"
 ---
-Pułapka: 3 obrażenia Fizyczne i −1 m ruchu; można ją ukryć akcją Ukrywania.
+Potrzask, nazywany też pułapką na niedźwiedzie, to duża pułapka z zatrzaskującymi się zębami – gdy jakaś postać stanie na Potrzasku, otrzymuje 3 punkty Obrażeń Fizycznych i do końca walki lub na 10 minut traci jeden metr Podstawowego Ruchu.
+
+Aby ukryć pułapkę możesz użyć akcji Ukrywanie.

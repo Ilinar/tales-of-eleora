@@ -5,5 +5,11 @@ rodzaj: "trucizna"
 poziom: 5
 zatrucie: 3
 cena: "2 G"
+czasowy:
+  tury: 0
+  stany:
+    - stan: powalenie
 ---
-Wywołuje napad śmiechu, który Powala zatrutego.
+Trucizna z Jadu Śmieszki wywołuje napad śmiechu, Powalając zatrutego przeciwnika.
+
+Narzędzia: Pracownia Alchemiczna<br>Reagenty: 1x Esencja z Jadu Śmieszki

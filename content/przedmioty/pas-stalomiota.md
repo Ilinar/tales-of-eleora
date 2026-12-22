@@ -6,4 +6,4 @@ miejsce: "podreczny"
 ciezar: 0
 cena: "1 G"
 ---
-Pozwala nosić bronie miotane lub jednoręczne pistolety w miejscach na przedmioty.
+Ten specjalnie przygotowany pas pozwala ci nosić bronie miotane bądź jednoręczne pistolety w miejscach przeznaczonych na Przedmioty Użytkowe.

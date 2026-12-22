@@ -247,6 +247,17 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 - **Stan z okrzyku** (Szał z Obelgi, Przerażenie z Groźby, Uraza z Zagrożenia): czy znika razem z okrzykiem na początku następnej tury
   krzyczącego, czy trwa do końca tury postaci, która go ma, jak inne stany? Przyjęte: znika razem z okrzykiem.
   Strona daje trzecią możliwość: Szał i Uraza to Przypadłości, a te trwają do końca następnej tury krzyczącego.
+- **Okrzyk Do Ataku** („1 punkt premii do tego Ataku” za każde 2 sukcesy): kość do puli ataku czy punkt obrażeń?
+  Przyjęte: system tego nie liczy, gracz dolicza premię sam.
+- **Maść z Wadeszu** „obniża Intelekt”: o ile? Przyjęte: −1 kość w testach Intelektem.
+- **Pieczęć Maga, Pieczęć Barda, Pieczęć Karmazynowej Gwardii**: strona ma same nagłówki. Ile Splendoru dają, ile
+  kosztują i co dają? Przyjęte: przedmioty bez Splendoru i ceny, z ogólnym opisem Insygniów.
+- **Bomba Błyskowa i Petarda Ogłuszająca (poziom 5)** działają 3, 2 albo 1 turę zależnie od obszaru. Przyjęte: stan
+  trwa 1 turę, a w bliższych obszarach gracz usuwa go później sam.
+- **Trucizna z Krwawnicy** („przeciwnik zaczyna obficie Krwawić”): ile poziomów Krwawienia? Przyjęte: 1.
+- **Maść z Korzenia Słodnika** (kość do „wszystkich testów wykonywanych w ramach reakcji”): czy poza obroną i Atakiem
+  Okazyjnym są inne reakcje z testem? Przyjęte: premia sama przy obronie i Ataku Okazyjnym, przy innych dolicza gracz.
+- **Szrapnel**: lista reagentów w tabeli kończy się przecinkiem („8x Czarny Proch,”). Czy brakuje pozycji?
 
 ## Księga Bestii
 System liczy liczby z bloku bestii z jej atrybutów według wzorów ze strony Statystyki Bestii: Atak = Siła +
