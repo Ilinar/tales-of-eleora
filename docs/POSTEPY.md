@@ -521,8 +521,8 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Zdolności z poziomów** Wojownika, Łotra, Strzelca, Kawalerzysty, Herolda, Alchemika (z Drogami Mazari) i Władcy
   Bestii oraz cechy plemion działają w systemie albo mają dopisek „W Foundry: …”, który mówi, co zrobić przy stole.
   Premie pojawiają się w oknach rzutu, akcje i reakcje z ramek są przyciskami na liście akcji, a część zdolności ma
-  w zakładce Archetyp przełącznik sytuacji (np. „w turze Zaskoczenia”). Zdolności z obszarami na mapie (Chorąży, Cień,
-  Pieśń Minstrela) są na razie opisem.
+  w zakładce Archetyp przełącznik sytuacji (np. „w turze Zaskoczenia”). Zdolności z obszarami na mapie opisuje część
+  „Obszary na mapie” niżej.
 - **Postać zrobiona wcześniej** ma na karcie kopie archetypu, typu i plemienia, więc nowe działania dostanie dopiero po
   ich odświeżeniu. Przeciągnij archetyp i typ z kompendium na kartę jeszcze raz i potwierdź zastąpienie. Plemię
   odświeża się tak samo; po zamianie sprawdź ekwipunek i umiejętności.
@@ -554,6 +554,33 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   „Rzuć”, paska „Trwa”, sekcji Arkana i Wiara oraz nowych kart czatu w ciemnym motywie.
 - Jak przyjęliśmy niejasne zasady i wybory działania: [docs/DO-DECYZJI.md](DO-DECYZJI.md) i
   [docs/PYTANIA-DO-AUTORA.md](PYTANIA-DO-AUTORA.md).
+
+### Obszary na mapie (sprawdzone automatem w Foundry)
+- **Połóż obszar.** Po rzucie Pyłem, Oliwą albo Petardą karta w czacie ma przycisk „Połóż obszar”. Okienko pozwala
+  zmienić rozmiar, potem obszar idzie za myszą: lewy przycisk go kładzie, prawy anuluje, a kółko obraca stożek i linię.
+  Żetony w obszarze od razu stają się celami, a efekt nakładasz przyciskiem „Nałóż na zaznaczone”. System niczego nie
+  nakłada sam. Po rzucie w miejsce przycisk „Nałóż” jest także po nieudanym teście, bo preparat i tak spada, tylko
+  dalej.
+- **Panel „Obszary na mapie”** w zakładce Bitwa pokazuje obszary postaci na bieżącej scenie: „+” kładzie nowy, a przy
+  każdym obszarze są „Zaznacz żetony w obszarze” (gdy ktoś wszedł później), „Nałóż na zaznaczone”, „+1 runda” i „Usuń”.
+- **Czas.** Pył znika na początku następnej tury rzucającego, Oliwa na początku jego trzeciej tury, a czat o tym pisze.
+  Niegasnące Płomienie i Tatuaż Motyla wydłużają ten czas same, a przy Podtrzymaniu kliknij „+1 runda”. Mina i Sztandar zostają, dopóki ktoś ich nie
+  usunie.
+- **Petardy i Miny.** Po położeniu Petardy czat wypisuje żetony według stref z przyciskami „Zadaj” (obrażenia strefy,
+  Pełna Moc Sapera, Akademia Wojenna w Żagwi). Saper może zostawić Minę na swoim polu albo rzucić Petardę jako Minę.
+  Minę odpala przycisk „Wybuch” w panelu albo reakcja Boom!.
+- **Chorąży i Minstrel.** Okno Okrzyku ma pozycję „Na Sztandar”: obszar 1, 2 albo 3 m wokół Sztandaru, który jedzie
+  z żetonem Chorążego, a wbity zostaje na swoim polu. Siła Symbolu daje przyciski „Nałóż” z kością do Ataku albo
+  Obrony, a Obdarowanie powtarza Okrzyki rzucone w tej turze na Sztandar. Po Pieśni Okrzyk działa na obszar wokół
+  Minstrela albo, z Celową Pieśnią, wokół wskazanego żetonu.
+- **Pył, Oliwy, stożki i linie.** Zionięcie i Trujący Rzyg kładą stożek o długości z sukcesów, a Język Płomieni linię.
+  Ostrze Pyłu samo zaznacza Zaskoczenie, gdy stoisz w Pyle. Taniec Motyla wskazuje cele w obszarach Pyłu. Bomba Dymna
+  pozwala rzucić Pyłem w reakcji Zawsze pod ręką.
+- **Rozmiary** obszarów, których strona zasad nie podaje (podstawowy Pył i Oliwa, strefy Petardy, powiększenia), są
+  wpisane w [docs/DO-DECYZJI.md](DO-DECYZJI.md); przy kładzeniu można je zmienić.
+- **Sprawdźcie szczególnie:** kładzenie obszaru przez gracza i przez MG; obszar u gracza bez prawa tworzenia obszarów
+  (prośba idzie do MG); Sztandar jadący z żetonem i wbity; znikanie obszarów na początku tury rzucającego; kartę
+  wybuchu Petardy i Minę; stożek i linię; wygląd przycisków i panelu w ciemnym motywie.
 
 ## Jak przyjęliśmy niejasne zasady
 
