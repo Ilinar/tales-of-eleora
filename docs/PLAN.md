@@ -67,7 +67,7 @@ Najdziwniejsze atuty dostają krótki skrypt.
   - Skupiona Moc dla każdej emocji (Gniew, Strach, Radość, Smutek…) i Przesycenie;
   - akcje Skupienie, Wyzwolenie, Wyładowanie oraz Rozładowanie i Oczyszczenie jako reakcje;
   - porażka wywołuje Wybuch Mocy z losowymi szkodami.
-- Wymaga: kreatora formuły, licznika Koncentracji na turę, szablonów obszaru (MeasuredTemplate), efektów trwałych.
+- Wymaga: kreatora formuły, licznika Koncentracji na turę, obszarów na mapie (Regiony, `module/walka/obszary.mjs`), efektów trwałych.
 
 ## Etapy
 
@@ -77,8 +77,6 @@ Najdziwniejsze atuty dostają krótki skrypt.
    i plemion z działaniem (także położenie żetonów i „Rzuć” przy preparatach), magia w obecnym kształcie (formuły,
    Litanie, magia emocji), czas wolny i podróż, test ciągły, Oddanie inicjatywy, ekwipunek i zioła ze strony.
 2. **Poprawki i życzenia z testów** (`docs/UWAGI-Z-TESTOW.md`).
-3. **Na komputerze z Foundry i WFRP4e:** obszar kładziony na mapie przez gracza (żetony w środku stają się celami,
-   efekt nakłada „Nałóż”; projekt: `docs/ATUTY-PROJEKT-POZIOM-3.md`). Najpierw podejrzeć go w WFRP4e.
 
 Kolejność ustalona z użytkownikiem 2026-12-16:
 1. **Rdzeń**: karta, testy, walka, dwa rodzaje obrażeń, licznik akcji, stany, szkielet atutów (zbudowany, 0.2.1).
@@ -136,11 +134,8 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    karcie). Atuty magiczne liczą tylko to, co już ma okno zaklęcia i obrony: kości i Trudność testów Magii (cel `magia`),
    Charyzmę zamiast premii Tarczy w Zasłonie (`zamiana: zaslona`), reakcje z ramek i darmowe działania. Reszta to opis
    z dopiskiem, że tekst pochodzi sprzed przebudowy magii; po przebudowie trzeba je przejrzeć razem z etapami 4 i 5.
-   Do zrobienia, w tej kolejności (decyzje i projekt: `docs/ATUTY-PROJEKT-POZIOM-3.md`):
-   - przycisk „Rzuć” przy preparatach, potem obszar kładziony na mapie przez gracza z karty czatu albo karty postaci
-     (jak w WFRP4e: żetony w obszarze stają się celami, efekt nakłada „Nałóż”, obszar może zostać na mapie);
-
-   Obszary z WFRP4e trzeba najpierw podejrzeć na komputerze, na którym jest ten system. Jak dodawać:
+   Obszary na mapie (Pył, Oliwy, Petardy, Miny, Sztandar, Pieśń, stożki i linie) gracz kładzie z karty czatu albo
+   z panelu „Obszary na mapie” w zakładce Bitwa; obszary zaklęć dojdą razem z magią. Jak dodawać:
    `docs/ATUTY-PROGRAMISTA.md`; co ile kosztuje i w jakiej kolejności: `docs/ATUTY-OCENA.md`. Premie zależne od sytuacji na start jako pozycja
    do zaznaczenia w oknie rzutu (`zawsze: false`), automatyczny warunek tylko dla częstych przypadków (decyzja
    użytkownika).

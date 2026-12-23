@@ -20,8 +20,8 @@ pojazdy i zioła. Celem jest przenieść to wszystko tak, żeby Foundry liczyło
     czatu wymienia efekty wszystkich słów i każdy można zastosować („Nałóż”);
   - **inne formy** działają trochę inaczej, np. inkantacje Wiary mają efekty już w trakcie wypowiadania.
 - Dodatki: czas wolny i podróż, ekwipunek i zioła ze strony.
-- Obszary na mapie (Pył, Oliwy, Miny, Sztandar, obszary zaklęć) na końcu, na komputerze z Foundry, po podejrzeniu
-  WFRP4e. Do tego czasu te zdolności zostają opisem albo działają przez „Nałóż” na zaznaczone żetony.
+- Obszary na mapie kładzie gracz (`module/walka/obszary.mjs`, decyzje w `docs/ATUTY-PROJEKT-POZIOM-3.md`); system liczy
+  ich czas i sam je usuwa, efekt nakłada tylko „Nałóż”. Obszary zaklęć podpinamy w partii 5.5.
 - Push na `main` po każdej partii, bez tagu `v*` i bez nowej wersji: nic nie trafia do graczy.
 - **Wątpliwości nie zatrzymują pracy.** Przy wyborze wyglądu albo działania przy stole: rozsądne rozwiązanie, łatwe
   do zmiany, i dalej. Wątpliwość trafia do `docs/DO-DECYZJI.md` (co wybrano, inne możliwości, gdzie zmienić).
@@ -140,17 +140,11 @@ Samą treść można robić obok etapów 0–3.
 - Zioła z „Księgi Bestii i Ziół”: najpierw zwykły przedmiot z efektem; nowy rodzaj przedmiotu albo nowe kompendium
   (w module `core/`) tylko wtedy, gdy tak się ich nie da zapisać.
 
-## Etap 8: obszary na mapie (komputer z Foundry i WFRP4e)
-
-Najpierw podejrzeć WFRP4e, potem kształt kładziony przez gracza z karty czatu albo karty postaci, żetony w środku
-jako cele, efekt przyciskiem „Nałóż” (decyzje w `docs/ATUTY-PROJEKT-POZIOM-3.md`). Dla Cienia, Piromana, Sapera,
-Chorążego, Drogi Motyla, atutów Wybuch, Rozpylanie, Roznoszenie Pyłu i obszarów zaklęć.
-
 ## Na koniec
 
 `CLAUDE.md`, `docs/PLAN.md`, `docs/ATUTY-OCENA.md`, `docs/BESTIE-STAN.md`, `docs/ZASADY-NOTATKI.md`,
 `docs/POSTEPY.md` (co nowego i lista do sprawdzenia w grze), `CONTRIBUTING.md`. Ten plik i `docs/PODRECZNIK-STAN.md`
-znikają po etapie 8, a to, co aktualne, trafia do `docs/PLAN.md`. `docs/DO-DECYZJI.md` zostaje.
+znikają po ostatnim etapie, a to, co aktualne, trafia do `docs/PLAN.md`. `docs/DO-DECYZJI.md` zostaje.
 
 ## Jak wznowić na innym komputerze
 

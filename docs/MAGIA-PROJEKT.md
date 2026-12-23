@@ -8,8 +8,8 @@ podział pracy na partie, pytania do autora zasad i wybory do decyzji użytkowni
 Decyzje użytkownika, na których stoi projekt, są w `docs/PODRECZNIK-PLAN.md` („Decyzje użytkownika”). Najważniejsze:
 magia według obecnej strony; zapowiedzianych zmian autora nie wprowadzamy, ale ich liczby są w jednym miejscu
 w `module/config.mjs`; każda forma magii to przedmioty, ale ma na karcie własną sekcję i własny przebieg; przedmiot
-`zaklecie` zostaje jako proste zaklęcie bez formuły; obszary na mapie przyjdą w etapie 8, a do tego czasu efekty
-nakłada się przyciskiem „Nałóż” na zaznaczone żetony; system śledzi, nie blokuje.
+`zaklecie` zostaje jako proste zaklęcie bez formuły; obszary zaklęć podpinamy w partii 5.5 do gotowego
+narzędzia obszarów (`module/walka/obszary.mjs`), a do tego czasu efekty nakłada się przyciskiem „Nałóż” na zaznaczone żetony; system śledzi, nie blokuje.
 
 ## 1. Co mówi strona
 
@@ -179,7 +179,7 @@ Tabele Wybuchu Mocy: 4 emocje po 6 wyników.
     i można ją poprawić (darmowe Wzmocnienia). Dziś liczbę bierze `ileRazy` z całej karty
     (`module/rules/efekty-czasowe.mjs`), a jedna karta efektów formuły ma wiele słów z różnymi Wzmocnieniami.
 - **Cele**: jak dziś, żetony zaznaczone w chwili rzutu, a gdy ich nie było, przyciski „Nałóż na siebie” i „na
-  zaznaczone”. Obszary zaklęć przyjdą w etapie 8.
+  zaznaczone”. Obszary zaklęć: partia 5.5, przyciskiem „Połóż obszar” (`daneObszaruKarty` w `module/walka/obszary.mjs`).
 - **Karta efektów** (formuła Arkanów, Litania, Wywołanie, Wyładowanie) to osobna wiadomość bez rzutu, z kilkoma
   ramkami „Nałóż” (lista `nakladanie`), po jednej na słowo, Wezwanie albo Emanację.
 
@@ -530,7 +530,7 @@ opisem. W partii 5.5 dostają działanie według mechanizmu:
 | Przedmioty ze zdolności | Podstawowa Formuła i Podstawowa Inwokacja z archetypu, Formuły bractw, Przemiana, Nasycenie, Chwyt, Dłoń Bryzara, Inwokacje typów | nowe pole poziomu w archetypie i typie, `przedmioty: [nazwa]`; `module/postac/rozwoj.mjs` dodaje je z kompendiów, gdy postać osiąga poziom |
 | Inkantacja w reakcji, ruch przy Inkantacji, bez Ataku Okazyjnego | Szybki Prefiks, Kształt Wody, Świadoma Inkantacja, Taniec Barda | bez kodu: przycisk R jest zawsze, ruch robi gracz; dopisek „W Foundry” |
 | Wzrost Mocy | wszystkie archetypy | gracz podnosi umiejętność na karcie |
-| Opis | Iluzje, Konary, Szepty, Rozkazy, zdolności zależne od mapy | dopisek „W Foundry”; część wróci w etapie 8 |
+| Opis | Iluzje, Konary, Szepty, Rozkazy, zdolności zależne od mapy | dopisek „W Foundry”; część dostanie obszar w partii 5.5 |
 
 „Eksperyment” z karty Roll20 to Magia Eksperymentalna Wolnych Magów (poziom 3): `pula: magia` z `zaKazde` za
 Wzmocnienie. Po partii 5.5 trzeba poprawić poziom **M** w `docs/ATUTY-OCENA.md`.
