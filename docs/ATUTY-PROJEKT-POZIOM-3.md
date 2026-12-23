@@ -84,11 +84,10 @@ Wariant 2, z tymi ustaleniami:
 
 ### Pytania do autora zasad
 
-1. Czy towarzysz ma poza Komendami własne Akcje i Reakcje w turze (na przykład swoje Akcje Dodatkowe bez Sztuczki
-   Tresera)? Do odpowiedzi system zakłada, że działa tylko przez Komendy.
-2. Czy przy kilku towarzyszach Komenda Atakuj pozwala zaatakować jednym towarzyszem, czy każdym?
-3. Czy obrażenie Ogłuszające z więzi samo przechodzi z powrotem na pierwszą stronę? Do odpowiedzi system zakłada,
-   że nie.
+1. Własne akcje towarzysza: rozstrzygnięte (odpowiedzi graczy, gracze 17 · P3-1, `docs/ODPOWIEDZI-GRACZY.md`):
+   towarzysz działa tylko na Komendy.
+2. Komenda Atakuj przy kilku towarzyszach: rozstrzygnięte (gracze 18 · P3-2): atakuje jeden z nich.
+3. Ból z więzi: rozstrzygnięte (gracze 15 · P3-3): nie wraca na pierwszą stronę.
 
 ## B. Obszary na mapie
 
@@ -157,8 +156,9 @@ Propozycja: najpierw wariant 1, potem wariant 2. Wariantu 3 nie robić.
 
 ### Pytania do autora zasad
 
-1. Jak duży jest podstawowy obszar Pyłu i Oliwy (jedno pole, kwadrat 3 × 3 m?) i jakie promienie mają trzy strefy
-   Petardy? O ile powiększają je Pożar Piromana i Potężny Wybuch Sapera?
+1. Rozmiary obszarów: rozstrzygnięte. Użytkownik z podręcznika (Receptury alchemiczne): Oliwa 3 × 3 pola, Pył 5 × 5,
+   Petarda 5 × 5 w trzech strefach (pole wybuchu, pola o 1 kratkę dalej, pola o 2 kratki dalej). Gracze 14 · P3-4:
+   Pożar, Rozlanie i Potężny Wybuch dodają 1 m w każdą stronę.
 
 ## Od czego zacząć
 

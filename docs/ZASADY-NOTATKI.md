@@ -8,8 +8,9 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 - **Pula testu umiejętności** = poziom atrybutu + poziom umiejętności. Test samego atrybutu: 2 × atrybut.
 - **Trudność** to liczba wymaganych sukcesów. **Przebicie** to sukcesy ponad Trudność.
 - Krytyczna porażka: żadnego sukcesu. Opcjonalny krytyczny sukces: sukces na wszystkich kościach.
-- Tabela wyniku (przy Trudności): 0 kryt. porażka, 1 porażka, 2 niepełny sukces (kara), 3 o włos, 4 pełny sukces,
-  5+ bonus. *(Do sprawdzenia: tabela wygląda na liczoną dla konkretnej Trudności. Ustalić jej ogólną postać.)*
+- Uproszczona tabela trudności ze strony (0 kryt. porażka, 1 porażka, 2 niepełny sukces, 4 pełny sukces) jest
+  przestarzała: próg sukcesu oraz to, czy są rzuty obronne albo sporne, ustala MG (odpowiedzi graczy, gracze 1).
+  System liczy tylko sukcesy wobec Trudności.
 - **Rodzaje testów**:
   - Test Trudności.
   - Test Sporny: przy remisie wygrywa inicjator.
@@ -19,6 +20,9 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
   na więcej). W Foundry pomocnik rzuca po teście głównym (decyzja użytkownika), rachunek ten sam.
 - **Test Sporny** (zweryfikowane): inicjatorowi wystarczy tyle samo sukcesów co przeciwnikowi.
 - **Kości Heroizmu**: można mieć maksymalnie tyle, ile wynosi Wola. Każda daje darmowe sukcesy równe Woli.
+  Łzy Svara to Kości Heroizmu poza tym limitem; wariant Łzy zużywa tę kość (odpowiedzi graczy, gracze 12). Łza
+  Szczęścia przed testem daje zamiast tego sukcesy równe Woli + 1 (gracze 35). Kości Brawury najwyżej 3 (gracze 11).
+  Kość ze Szczęściarza wydaje się najpierw, ale wybiera gracz (gracze 31).
 
 ## Atrybuty, umiejętności, PD
 - Siła, Zręczność, Krzepa, Wola, Charyzma, Intelekt, Intuicja. Zakres 1–6, przy tworzeniu postaci maksymalnie 3.
@@ -56,7 +60,8 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
   Parowanie/Zasłona = 1 albo premia tarczy (tarcza zastępuje 1; Puklerz: Zasłona 1, Parowanie 3).
 - Inicjatywa (zweryfikowane, /postac/#statystyki i /i-zasady/#walka): „rzuć tyloma kostkami k6, ile wynosi twój
   poziom Intuicji i dodaj do siebie ich wyniki” (suma, nie sukcesy). W rozdziale Walka: „tyloma kośćmi, ile wynosi
-  poziom Inicjatywy (z uwzględnieniem modyfikatorów)”. Remis: porównaj Intuicję, potem Zręczność, potem losowo.
+  poziom Inicjatywy (z uwzględnieniem modyfikatorów)”. Obowiązuje Intuicja, a modyfikatory dochodzą do wyniku
+  (odpowiedzi graczy, gracze 2). Remis: porównaj Intuicję, potem Zręczność, potem losowo.
   Podręcznik nie mówi o ponownym rzucie co rundę (rzucamy raz na walkę).
 - Tura Zaskoczenia: „Gdy obie strony są przygotowane, po prostu wykonaj pierwszą turę, w przeciwnym razie wykonaj
   Turę Zaskoczenia, w której każda przygotowana postać może wykonać jedną akcję i jedną reakcję.”
@@ -77,14 +82,18 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
   się nie dzieje”. Od Fizycznych postać krwawi i umiera; „Umierająca postać powinna rzucić kostką, aby ustalić, gdzie
   trafił ją atak” i „sprawdzić, ile ujemnych punktów życia ma postać”. Tabele (nogi, ręce, tułów, głowa) mają wiersze
   1–6, a 6 to Śmierć. Wiersze 2/3–5 dają Kalectwo. Dla początkujących: bez rzutu, postać umiera.
-  **Decyzja użytkownika (16.12.2026):** krwawi do zatamowania albo uleczenia, dopiero wtedy tabela ran; wiersz =
-  ujemne Zdrowie (0 i −1 → 1, ≤ −6 → 6).
+  Umierająca postać krwawi do pomocy medycznej, dopiero potem tabela ran (odpowiedzi graczy, gracze 6). Wiersz to
+  liczba punktów poniżej zera: przy 0 brak rany, −1 wiersz 1, −6 i niżej wiersz 6 (gracze 5).
 
 ## Walka
 - Tura: 2 Akcje + 1 Reakcja. W Turze Zaskoczenia: 1 Akcja + 1 Reakcja.
 - **Runda** to cykl tur wszystkich postaci; „Runda jednego gracza” trwa od początku jego Tury do początku następnej.
   **Okrzyk** działa na 3 m i trwa do końca rundy, czyli do początku następnej tury krzyczącego; ten sam okrzyk dwa razy
-  na jednej postaci nie działa (liczy się silniejszy). Krwawienie, Ogłuszenie i inne stany liczą tury postaci, która je ma.
+  na jednej postaci nie działa (liczy się silniejszy). Stan nałożony okrzykiem (np. Szał z Obelgi) znika razem
+  z okrzykiem, także gdy postać już zaatakowała (gracze 4). Ogólny czas Przypadłości „do końca następnej tury
+  wywołującego” mają tylko okrzyki; stan z własnym końcem trwa do niego (Unieruchomienie do Wyzwolenia, także po
+  śmierci sprawcy), a stan bez czasu, dopóki postać go nie usunie (gracze 9). Krwawienie, Ogłuszenie i inne stany
+  liczą tury postaci, która je ma.
   W systemie: pole „Kończy się” w efekcie nakładanym (okrzyk domyślnie „na początku następnej tury tego, kto użył”).
   Martwa postać zostaje w inicjatywie: jej tury dalej odliczają nałożone przez nią efekty, a jej własne Krwawienie dalej działa.
 - Atak to test sporny umiejętności bojowej (Walka wręcz / Broń lekka / Broń ciężka) przeciw Obronie.
@@ -125,12 +134,12 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 
 | Stan | Działanie | Limit |
 |---|---|---|
-| Krwawienie | 1 obrażenie na koniec każdej z 3 tur. Tamowanie: Medycyna, Trudność 2, +1 za każde kolejne nałożenie. W systemie każde nałożenie ma własny poziom i czas, a razem zadają najwyżej 3 obrażenia na turę | 3 |
+| Krwawienie | 1 obrażenie na koniec każdej z 3 tur. Każde Krwawienie liczy się osobno, z własnym czasem; razem najwyżej 3 obrażenia na turę. Tamowanie: Medycyna, Trudność 2, +1 za każde kolejne; jeden udany test tamuje wszystkie (odpowiedzi graczy, gracze 7 i 8) | 3 |
 | Osłabienie | −2 kości do następnego testu | 3 |
 | Osaczenie | 4 sąsiadujących przeciwników: −2 do Obrony | |
 | Oślepienie | Wyczuwa tylko sąsiednie pola; nie atakuje niesąsiadujących na początku rundy; ataki na nią z niesąsiednich pól jak z Zaskoczenia. Bez kar do kości (lista zmian, grudzień 2026). W systemie: sąsiedztwo z pozycji żetonów w chwili ataku, nie na początku rundy | |
 | Powalenie | −2 do Obrony i testów fizycznych, ruch 1 m. Wstanie kosztuje akcję Ruchu | |
-| Unieruchomienie | −1 do testów fizycznych i Obrony, +1 kary za każde kolejne nałożenie | 3 |
+| Unieruchomienie | −1 do testów fizycznych i Obrony, +1 kary za każde kolejne nałożenie. Trwa do Wyzwolenia; Siła Unieruchomienia, gdy jej nie podano, to Siła unieruchamiającego (gracze 9) | 3 |
 | Zmrożenie | −1 do Obrony, −1 m ruchu | 3 |
 | Szał | +2 kości do Ataku, odporność na Przerażenie, musi atakować najbliższą postać | |
 | Podpalenie | 1 obrażenie Fiz. za poziom na koniec tury. Każda akcja Interakcji zmniejsza poziom o 3 | |
@@ -140,6 +149,16 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 | Zmęczenie | −1 kość do testów (także Obrony). Po 5. punkcie utrata przytomności | 5 |
 
 Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprzytomność, Przerażenie, Uraza.
+
+## Alchemia i Zwierzęcy Towarzysze (ustalenia)
+- Obszary preparatów (podręcznik, Receptury alchemiczne, ustalił użytkownik): Oliwa 3 × 3 pola, Pył 5 × 5, Petarda
+  5 × 5 w trzech strefach: pole wybuchu, pola o 1 kratkę dalej, pola o 2 kratki dalej. Zapis receptury
+  „1 – 5, 2 – 4, 3 – 3” to obrażenia w strefach 1, 2 i 3. Rozlanie, Pożar i Potężny Wybuch: +1 m w każdą stronę
+  (odpowiedzi graczy, gracze 14). Akademia Wojenna w Żagwi: punkt obrażeń dostaje każdy w obszarze (gracze 32).
+- Towarzysz działa tylko na Komendy; Komenda Atakuj to atak jednym towarzyszem (gracze 17, 18). Ból z więzi nie wraca
+  na pierwszą stronę (gracze 15). Śmierć drugiej strony więzi: 5 nieuniknionych obrażeń Ogłuszających (gracze 16).
+  Stado: obrażenie towarzysza czuje właściciel, a obrażenie właściciela każdy towarzysz (gracze 20, do potwierdzenia
+  przez autora).
 
 ## Czas wolny (Okna)
 - Co tydzień przysługuje 1 Odpoczynek i 1 akcja Okna.

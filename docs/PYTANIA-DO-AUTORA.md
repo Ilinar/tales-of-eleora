@@ -1,7 +1,9 @@
 # Pytania do autora zasad
 
 Tu zbieramy wszystko, czego nie da się rozstrzygnąć z tekstu na stronie zasad. Przy każdym pytaniu jest to, jak
-system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść i usuwamy pytanie z tej listy.
+system działa do czasu odpowiedzi. Po odpowiedzi poprawiamy kod albo treść, a pytanie zostaje pod swoim numerem z
+dopiskiem „Rozstrzygnięte…” i zdaniem, jak gramy. Numerów nie zmieniamy, bo odwołują się do nich inne dokumenty.
+Odpowiedzi doświadczonych graczy z pełnym zapisem są w `docs/ODPOWIEDZI-GRACZY.md`.
 Zanim dopiszesz pytanie, przeszukaj całą stronę: także inne atuty i bestie, które opisują ten sam ruch.
 
 Część „Do poprawki w systemie” to sprawy, które strona rozstrzyga inaczej, niż działa system: po poprawce znikają
@@ -23,19 +25,19 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 1. **Słaba głowa** (+1 otrzymane obrażenie Ogłuszające): czy działa też wtedy, gdy Odporność pochłonęła całe
    obrażenia? Przyjęte: nie, +1 tylko gdy coś przeszło przez Odporność. Czy u Oszołomionego dolicza się przed
    zamianą Ogłuszających na Fizyczne? Przyjęte: tak, tak samo jak Mocna Głowa.
-2. **Bogaty** („Rozpoczynasz grę z dodatkowymi 20 Gryfami”): czy to pieniądze w sakiewce, czy wyższa kwota na zakupy przy
-   tworzeniu postaci? Przyjęte: kwota na zakupy, np. Kmieć wydaje do 25 Gryfów zamiast 5. Strona wskazuje raczej na
-   pieniądze w sakiewce.
+2. **Bogaty**: Rozstrzygnięte (odpowiedzi graczy, gracze 24 · AT-5): o 20 Gryfów więcej na zakupy przy tworzeniu
+   postaci, np. Kmieć do 25 Gryfów zamiast 5.
 3. **Siódmy Syn** („ze standardowym ubiorem podróżnym i szablą, a twój majątek startowy wynosi 10 Gryfów”): czym jest
    standardowy ubiór podróżny i czy 10 Gryfów to sakiewka, czy kwota na zakupy? Przyjęte: Zestaw Podróżny i Szabla, 10 Gryfów
    na zakupy, pusta sakiewka.
 4. **Dzika Ucieczka** (premia do Obrony za każde 2 przebyte metry): jak długo działa? Przyjęte: do początku twojej
    następnej tury; gracz wpisuje metry w oknie obrony.
 5. **Unieruchomienie z atutów** (Owinięcie, Przyszpilenie, Potężne Unieruchomienie, Paraliż Bojowy): reakcja broni
-   mówi „Siłą Unieruchomienia są twoje Przebicia”, Paraliż Bojowy „Zaczynasz walkę Unieruchomiony z Siłą 3”, a stan
-   ma do 3 poziomów. Czy Siła i poziom to dwie różne rzeczy (Siła to Trudność Wyzwolenia, poziom to kary)? Przyjęte:
+   mówi „Siłą Unieruchomienia są twoje Przebicia”, Paraliż Bojowy „Zaczynasz walkę Unieruchomiony z Siłą 3”, a stan ma
+   do 3 poziomów. Czy Siła i poziom to dwie różne rzeczy (Siła to Trudność Wyzwolenia, poziom to kary)? Przyjęte:
    przycisk nakłada 1 poziom (Potężne Unieruchomienie: 1 więcej za każde 2 przebicia, najwyżej 3), a Siłę gracz
-   odczytuje z przebić na karcie ataku (przy Paraliżu Bojowym pamięta ją MG).
+   odczytuje z przebić na karcie ataku (przy Paraliżu Bojowym pamięta ją MG). Częściowo rozstrzygnięte (odpowiedzi
+   graczy, gracze 9 · AT-111): gdy źródło nie podaje Siły Unieruchomienia, jest nią Siła unieruchamiającego.
 6. **Wyraźny Znak** („Oznaczenie dodaje dodatkową kostkę do trafienia”): czy ta kość liczy się do limitu Celowania
    (3)? Przyjęte: nie, dochodzi ponad limit.
 7. **Wyrwanie** (1 Obrażenie Fizyczne za każdy znacznik Celowania): czy liczą się znaczniki sprzed ataku Szponem, który
@@ -51,24 +53,24 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     i Ogłuszających, nie Podpalenia, Krwawienia ani Zatrucia.
 11. **Ostrożne Dosypywanie** („po każdym użyciu Więcej Prochu trudność Zacięcia zmniejsza się o 1”): na jeden strzał po
     Więcej Prochu czy na stałe, z każdym użyciem coraz bardziej? Przyjęte: na strzał po Więcej Prochu.
-12. **Trudność niższa o 1** (Cyrulik, Dorożkarz): czy test o Trudności 1 staje się testem bez Trudności? Przyjęte:
-    Trudność nie spada poniżej 1.
+12. **Trudność niższa o 1** (Cyrulik, Dorożkarz): Rozstrzygnięte (odpowiedzi graczy, gracze 27 · AT-39): Trudność
+    spada też do 0, a wtedy test nie jest potrzebny.
 13. **Pęknięta Śledziona** („o jeden większe obrażenia od Trucizn”): czy chodzi o obrażenia typu Zatrucie (np. z broni
     lub preparatu), czy o każde działanie trucizny? Przyjęte: obrażenia typu Zatrucie, o 1 większe przy każdym trafieniu.
     Jak liczyć „karę do testów odporności na choroby” i ile wynosi?
 14. **Utrata Nerki** („o 1 większe obrażenia z Krwawienia”): o 1 na koniec każdej tury, także ponad zwykłe
     najwyżej 3? Przyjęte: tak, razem najwyżej 4.
-15. **Szczęściarz**: czy niewydana kość z poprzedniej sesji przepada, i czy przy wydawaniu idzie przed zwykłymi?
-    Przyjęte: na początku sesji licznik wraca do 1 (nie rośnie), a wydaje się ją jako pierwszą.
+15. **Szczęściarz**: czy niewydana kość z poprzedniej sesji przepada? Przyjęte: na początku sesji licznik wraca do 1
+    (nie rośnie). Kolejność wydawania rozstrzygnięta (odpowiedzi graczy, gracze 31 · AT-43): decyduje gracz, ale
+    najpierw idzie kość ze Szczęściarza.
 16. **Specjalizacja w Broni: Krótka** („jeśli przeciwnik walczy bronią inną niż krótka, otrzymuje karę 1 kości do
     Ataków na ciebie”): czy karę dostaje też atak bez broni i atak bestii? Przyjęte: tak. (Że kara działa tylko wtedy,
     gdy sam walczysz bronią Krótką, rozstrzyga strona.)
 17. **Wybicie** („przeciwnik do końca rundy otrzymuje karę 2 kostek do Obrony”): czy „do końca rundy” znaczy do
     początku następnej tury parującego? Przyjęte: tak. Czy Parowanie „się powiedzie”, gdy atak chybił? Przyjęte: tak.
-18. **Rzemiosło: Garbarz, Płatnerz, Miecznik** („przy pierwszym trafieniu”): czy chodzi o pierwsze trafienie w każdej
-    walce, czy pierwsze po przygotowaniu zbroi albo broni (potem trzeba ją przygotować od nowa)? Przyjęte: pierwsze
-    w każdej walce. Czy Karacena (stalowe płytki naszyte na skórę) jest skórzana, czy stalowa? Przyjęte: decyduje gracz
-    polem przy atucie na karcie. (Materiał pozostałych zbroi podaje strona Pancerz.)
+18. **Rzemiosło: Garbarz, Płatnerz, Miecznik**: Rozstrzygnięte (odpowiedzi graczy, gracze 28 i 29 · AT-46): premia
+    działa raz po przygotowaniu zbroi albo broni, przy pierwszym trafieniu. Karacena liczy się jako zbroja skórzana i
+    stalowa.
 19. **Zaszczytne Blizny: Krwawa Dziura, Spalona Skóra**: czy Podpalenie, które samo rośnie na koniec tury, to
     „otrzymany” poziom? Przyjęte: nie. (Że blizny działają tylko w walce, rozstrzyga strona.)
 20. **Rozpruwanie**: czy liczą się dwa trafienia w turze atakującego, czy w dowolnej turze (np. atak i Atak Okazyjny)?
@@ -87,26 +89,31 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     czy jedna oliwa starcza na trzy użycia tej reakcji? Przyjęte: tak, a zużycie oliwy gracz liczy sam.
 25. **Tatuaż Mazari: Ropucha**: jak długo działa wypita trucizna? Przyjęte: bez limitu tur (gracz usuwa efekt sam). Czy
     działa jak trucizna na broni, czyli na pierwsze 3 ugryzienia? (Że wypicie to akcja Interakcji, rozstrzyga strona.)
-26. **Wychowanek Akademii: Akademia Wojenna w Żagwi**: czy punkt Obrażeń Fizycznych z wybuchu dostaje każdy w obszarze
-    preparatu, czy tylko trafiony bezpośrednio? Na razie system nie liczy wybuchów, więc dolicza go MG.
-27. **Lwia Brawura i Akt Brawury**: czy Kości Brawury mają limit? Przyjęte: Akt Brawury i obrona dobrego imienia dają
-    kość najwyżej do 3. (Że po Odpoczynku kości wracają do 3, rozstrzyga strona.)
-28. **Łzy Svara**: czy Łza użyta w alternatywny sposób (wariant) i jeszcze nieodnowiona daje w tej przygodzie Kość
-    Heroizmu na start? Przyjęte: kości Heroizmu z Łez dolicza gracz na początku przygody, system ich nie liczy. (Że
-    użyta Łza czeka na odnowienie, a kości z Łez liczą się do limitu z Woli, rozstrzyga strona.)
-29. **Łza Szczęścia**: dodatkowy sukces liczy się do Przebić i wyniku testu tak samo jak wyrzucony? Na razie dolicza go MG.
-30. **Brawurowy Popis: Miałem to przygotowane!**: czy +2 kości dotyczą jednego, najbliższego Ataku? Przyjęte: tak.
+26. **Wychowanek Akademii: Akademia Wojenna w Żagwi**: Rozstrzygnięte (odpowiedzi graczy, gracze 32 · AT-59): punkt
+    Obrażeń Fizycznych dostaje każdy w obszarze wybuchu.
+27. **Lwia Brawura i Akt Brawury**: Rozstrzygnięte (odpowiedzi graczy, gracze 11 · AT-60): postać ma najwyżej 3 Kości
+    Brawury.
+28. **Łzy Svara**: Rozstrzygnięte (odpowiedzi graczy, gracze 12 · AT-62): Łza to Kość Heroizmu poza limitem z Woli.
+    Użycie Łzy w alternatywny sposób zużywa tę kość.
+29. **Łza Szczęścia**: Rozstrzygnięte (odpowiedzi graczy, gracze 35 · AT-64): Łzę Szczęścia wydaje się przed testem
+    zamiast zwykłej Kości Heroizmu; daje sukcesy równe Woli + 1, liczone jak wyrzucone.
+30. **Brawurowy Popis: Miałem to przygotowane!**: Rozstrzygnięte (odpowiedzi graczy, gracze 34 · AT-65): +2 kości do
+    najbliższego Ataku, chyba że inna zdolność postaci mówi inaczej.
 31. **Potężny Zamach**: czy postacie wokół celu dostają dodatkowe obrażenia tylko wtedy, gdy atak trafi cel, i czy bronią
     się przed nimi? Na razie premię dostaje cel, a postaciom wokół zadaje ją MG. (Że dostają je także sojusznicy,
     rozstrzyga strona.)
 32. **Język Ognia**: czy trzy postacie na linii strzału bronią się przed tymi obrażeniami? Na razie tylko opis, obrażenia
     zadaje MG. (Że Pancerz je zmniejsza, rozstrzyga ogólna zasada.)
-33. **Zwierzęcy Towarzysze i obszary na mapie**: cztery pytania (własne akcje towarzysza, Komenda Atakuj przy kilku
-    towarzyszach, obrażenie Ogłuszające z więzi, rozmiary obszarów Pyłu, Oliwy i Petardy) są w
-    `docs/ATUTY-PROJEKT-POZIOM-3.md`, w częściach „Pytania do autora zasad”. Do odpowiedzi te atuty mają sam opis.
-34. **Licencjonowany Mag**: czy umiejętność „Magia” to Arkana? Przyjęte: tak, Arkana na 2 poziomie.
-35. **Zastępcze Zmysły**: jaką karę do Percepcji daje Ślepota? Stan Oślepienie nie ma w zasadach kary w kościach. Przyjęte: kary nie ma, więc atut daje tylko Intuicję +1.
-36. **Stado Nastrok**: czy premia do „wszystkich testów” dotyczy też Obrony? Przyjęte: nie.
+33. **Zwierzęcy Towarzysze i obszary na mapie**: Rozstrzygnięte (odpowiedzi graczy, gracze 15, 17 i 18 · P3-1 do P3-4;
+    rozmiary obszarów ustalił użytkownik z podręcznika, Receptury alchemiczne): towarzysz działa tylko na Komendy,
+    Komenda Atakuj to atak jednym towarzyszem, ból z więzi nie wraca. Oliwa ma 3 × 3 pola, Pył 5 × 5, Petarda 5 × 5 w
+    trzech strefach: pole wybuchu, pola o 1 kratkę dalej, pola o 2 kratki dalej.
+34. **Licencjonowany Mag**: Rozstrzygnięte (odpowiedzi graczy, gracze 26 · AT-76): chodzi o Arkana na 2 poziomie;
+    „Magia” to stare brzmienie.
+35. **Zastępcze Zmysły**: Ślepota nie daje kary do Percepcji, więc cecha daje tylko Intuicję +1 (odpowiedzi graczy,
+    gracze 33 · AT-79). Dla autora: czy koszt i działanie cechy mają zostać?
+36. **Stado Nastrok**: Rozstrzygnięte (odpowiedzi graczy, gracze 36 · AT-83): +2 kości do wszystkich testów w turze
+    Zaskoczenia, także do Obrony.
 37. **Osłabiona Odporność** i **Podatność na Trucizny** dają to samo (Wytrzymałość −2), a mają inny bonus PD. Czy to zamierzone? Przyjęte: tak, obie odejmują 2.
 38. **Kurza Ślepota** i **Księżycowa Ślepota**: czy kara do „wszystkich testów” dotyczy też Obrony? Przyjęte: nie.
 39. **Nadpobudliwość**: czy dwie takie same akcje „z rzędu” liczą się także przez koniec tury (ostatnia akcja tej tury i pierwsza następnej)? Przyjęte: tak, zaznacza gracz.
@@ -117,9 +124,8 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 42. **To co chcą usłyszeć…**: czy test Empatii kosztuje akcję i czy to jeden test na całą rozmowę? Przyjęte: jeden test, bez akcji.
 43. **Droga Leoryty**: przy Pawęży i Włóczni naraz ciężar spada o 1 każdej z nich? Przyjęte: tak, każdej.
 44. **Atak z Zaskoczenia** w Szkołach Fechtunku: czy to atak na Zaskoczonego przeciwnika? Przyjęte: tak.
-45. **Darmowe Wzmocnienie z Kręgu Żywiołów** (Magia Arkanów): czy nie podnosi Trudności zaklęcia? Przyjęte: nie
-    podnosi, więc gracz wpisuje w oknie zaklęcia tylko pozostałe Wzmocnienia. (Przy Bezpiecznej Opoce, w Magii Wiary,
-    Wzmocnienie nigdy nie podnosi Trudności.)
+45. **Darmowe Wzmocnienie z Kręgu Żywiołów** (Magia Arkanów): Rozstrzygnięte (odpowiedzi graczy, gracze 25 · AT-112):
+    uznaje się, że zaklęcie zostało wzmocnione, więc darmowe Wzmocnienie nie podnosi Trudności.
 46. **Spokojne Skupienie**: wymaganie na stronie brzmi „Zdolność: Czysty”. Przyjęte: Czysty Umysł. Opis jest taki sam jak
     w Wolności od Emocji poza słowem „Skupienia” zamiast „Wyzwolenia”. Czy tak ma być?
 47. **Charyzmatyczna Obrona**: czy bez tarczy do Zasłony dochodzi cała Charyzma? Przyjęte: nie, Charyzma zastępuje to,
@@ -151,8 +157,8 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 56. **Strzał Otwierający** (Zwiadowca, „Każde twoje trafienie obniża Pancerz i Odporność o 1.”): jak długo trwa
     obniżenie i czy kolejne trafienia w tego samego przeciwnika się sumują? Przyjęte: trwa, aż MG je usunie,
     i sumuje się (gracz wpisuje liczbę trafień).
-57. **Utrata Woli** (Oprawca, „Przeciwnicy dotknięci twoimi Okrzykami otrzymują karę 1 kostki do Ataku.”): jak długo
-    trwa kara? Przyjęte: tak długo jak okrzyk, do początku następnej tury Herolda.
+57. **Utrata Woli** (Oprawca): Rozstrzygnięte (odpowiedzi graczy, gracze 4 · RE-6): kara trwa tyle co okrzyk, do
+    początku następnej tury Herolda.
 58. **W punkt** (Rzezimieszek, „do końca tury otrzymuje on jeden punkt Zmęczenia”): o którą turę chodzi, gdy Atak
     Okazyjny wypada w turze przeciwnika albo sojusznika? Przyjęte: Zmęczenie znika na końcu tury Rzezimieszka.
 59. **Turacka Zasłona** (Turak): czy ta akcja daje też zwykłą premię Zasłony (z tarczy albo +1), czy tylko 4 kości?
@@ -219,14 +225,13 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     Przyjęte: 0 m, liczą się puste pola między wami.
 89. **Na Przestrzał** (Strzelec): czy „linia strzału” obejmuje tylko postacie między strzelcem a celem? Przyjęte:
     tak; postać za celem dostaje obrażenia tylko z Na Wylot Snajpera.
-90. **Nacięcie** (Truciciel): czy przy jednej Akcji robi się osobny test Ataku na każdego przeciwnika? Przyjęte:
-    jeden test na wszystkie cele; dopisek każe przy osobnych testach atakować każdego osobno i oddać nadmiarowe
-    Akcje.
+90. **Nacięcie** (Truciciel): Rozstrzygnięte (odpowiedzi graczy, gracze 3 · ZO-9): osobny test Ataku na każdego
+    przeciwnika.
 91. **Rzeczniackim Targiem** (Rzeczniacy): czy targując się, można przerzucać Handel więcej niż raz, a jeśli tak,
     czy kara rośnie z każdym przerzutem (−1, −2…)? Przyjęte: dopisek każe przerzucać z karty i wpisywać −1, −2
     i tak dalej, a przy targu z Rzeczniakiem pierwszy przerzut idzie bez kary.
-92. **Dzieci Stepu** (Turianie): które testy są testami odnajdywania drogi (Natura, Percepcja, Wiedza)? Przyjęte:
-    gracz w każdym takim teście wpisuje +1 w polu „Dodatkowe kości”.
+92. **Dzieci Stepu** (Turianie): Rozstrzygnięte (odpowiedzi graczy, gracze 10 · AR-6): czy test jest odnajdywaniem
+    drogi, decyduje MG; gracz wpisuje +1 w polu „Dodatkowe kości”.
 93. **Garda** (Zbir, poziom 4): czy Garda liczy się też jako zwykłe Przygotowanie, np. dla zdolności „po
     Przygotowaniu”? Przyjęte: nie.
 94. **Silny Krzyk** (Herold, poziom 5, „Wzmocnienia twoich okrzyków wymagają 2 sukcesów”): czy zawsze 2? Okrzyk
@@ -261,9 +266,10 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 107. **Sztandar** (Chorąży, poziom 1): wbicie Sztandaru to akcja Interakcji, a ile kosztuje wyciągnięcie go z ziemi?
      Przyjęte: też akcja Interakcji. **Do Sztandaru!**: czy 3 sukcesy (zdany test) dają już ruch o 1 m dłuższy?
      Przyjęte: tak, ruch jest dłuższy o tyle metrów, ile Zaliczeń ma karta.
-108. **Potężny Wybuch** (Saper, poziom 8): o ile rosną strefy wybuchu? Przyjęte: o 1 m każda.
-109. **Rozlanie i Pożar** (Piroman, poziomy 3 i 9): o ile każde z nich powiększa obszar Oliwy? Przyjęte: o 1 m
-     promienia każde.
+108. **Potężny Wybuch** (Saper, poziom 8): Rozstrzygnięte (odpowiedzi graczy, gracze 14 · P3-4): każda strefa rośnie o
+     1 m.
+109. **Rozlanie i Pożar** (Piroman, poziomy 3 i 9): Rozstrzygnięte (odpowiedzi graczy, gracze 14 · P3-4): każde
+     powiększa obszar Oliwy o 1 m w każdą stronę.
 110. **Zionięcie, Trujący Rzyg i Język Płomieni**: czy postacie w stożku albo linii bronią się Obroną? Czy Zionięcie
      zużywa Oliwę, a Trujący Rzyg truciznę? Przyjęte: bez Obrony, efekt dostaje każdy w obszarze; Zionięcie zużywa
      jedną Oliwę, Trujący Rzyg nie zużywa trucizny.
@@ -273,33 +279,30 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
      dodatkowo? Przyjęte: zastępuje, reakcja to wtedy rzut Pyłem.
 
 ## Zasady ogólne, walka i magia
-1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).
+1. **Tabela wyników testu**: Rozstrzygnięte (odpowiedzi graczy, gracze 1 · ZO-2): uproszczona tabela ze strony jest
+   przestarzała; próg sukcesu oraz to, czy są rzuty obronne albo sporne, ustala MG.
 2. **Przebicie w Arkanach**: co dają sukcesy ponad Trudność słowa?
-3. **Modyfikatory Inicjatywy**: zwiększają liczbę kości („z uwzględnieniem modyfikatorów”) czy wynik? Karta Roll20
-   i system dodają je do wyniku (np. Mikstura z Szałwii Bojowej „zwiększa inicjatywę pijącego o 5”). Na wynik wskazują
-   Statystyki (rzut kośćmi z Intuicji), Pierwsza Rana („Inicjatywa rośnie o 3”) i druga tura bestii „z o 10 mniejszą
-   inicjatywą”, a Walka każe rzucać tyloma kośćmi, ile wynosi Inicjatywa.
-4. **Tabela ran**: który wiersz tabeli wybiera dokładnie 0 punktów Zdrowia, a który mniej niż −6? Przyjęte: 0 i −1 → 1,
-   ≤ −6 → 6 (strona każe brać liczbę ujemnych punktów jako numer wiersza). Czy Krwawienie umierającego trwa do
-   zatamowania (przyjęte), czy 3 tury jak zwykle? Strona wskazuje raczej na 3 tury.
+3. **Modyfikatory Inicjatywy**: Rozstrzygnięte (odpowiedzi graczy, gracze 2 · ZO-5): rzuca się tyloma kośćmi, ile
+   wynosi Intuicja, a modyfikatory dodaje do wyniku.
+4. **Tabela ran**: Rozstrzygnięte (odpowiedzi graczy, gracze 5 i 6 · ZO-6): przy 0 Zdrowia postać traci przytomność i
+   krwawi, ale nie dostaje rany z tabeli; −1 to wiersz 1, −6 i mniej to wiersz 6 (Śmierć). Krwawienie umierającego
+   trwa do pomocy medycznej.
 5. **Bronie, niespójności na stronie**: Obuchowa ma próg 4, ale Nahajka, Bola i Proca 5 (w systemie próg z broni).
    Rzemieniowa: „nie może użyć reakcji Parowania” kontra Bat: „nie otrzymuje bonusów do obrony wynikających
    z Parowania” (przyjęte: bez Parowania). (Precyzja jako reakcja, Kolna przy Koncerzu jako Pancerz i Precyzja wobec
    wybranego przeciwnika: rozstrzyga strona, zgodnie z systemem.)
-6. **Celowanie przy ataku na kilka celów**: pula ataku jest jedna, więc w systemie premię Celowania i Odsłonięcia
-   liczy pierwszy cel. Czy tak? Strona nie mówi, czy przy kilku celach rzuca się raz, a Nacięcie Alchemika każe
-   rzucać osobno na każdy cel.
+6. **Celowanie przy ataku na kilka celów**: Rozstrzygnięte (odpowiedzi graczy, gracze 3 · ZO-9): przy ataku jednym
+   testem na kilka celów (np. Zamach) premia z Celowania liczy się tylko przy celu, na którym było Celowanie; przy
+   pozostałych kości Celowania się odejmuje. Nacięcie to osobny test na każdy cel.
 7. **Pancerz pod innym pancerzem**: Przeszywanica i Żupan Bojowy mają w tabeli premie z plusem, które działają pod innym
    pancerzem, ale ich Odporność 1 jest bez plusa. Czy ta Odporność też się wtedy liczy? Przyjęte: tak.
    Zapis tabeli (Odporność bez „+”) wskazuje raczej, że Odporność pod inną zbroją się nie dodaje.
-8. **Kilka Krwawień naraz**: czy jeden udany test Medycyny tamuje wszystkie Krwawienia, czy każde trzeba tamować osobno?
-   W systemie gracz albo MG sam usuwa wpisy po teście. Czy każde Krwawienie zadaje osobny punkt na turę (razem najwyżej
-   3, przyjęte), czy postać traci 1 punkt bez względu na ich liczbę? (Że czwarte Krwawienie nic nie robi, rozstrzyga
-   strona.)
-9. **Ogólny czas Przypadłości a stany z własnym zakończeniem**: „Wszystkie przypadłości trwają do końca następnej
-   tury gracza, który je wywołał”, a Unieruchomienie, Przerażenie i Szał mają własne zasady końca (Wyzwolenie,
-   oddalenie się o 10 m). Czy ogólny limit dotyczy też ich, np. Unieruchomienia z Pętli? Przyjęte: stan trwa, dopóki
-   ktoś go nie zdejmie (Wyzwolenie albo decyzja MG).
+8. **Kilka Krwawień naraz**: Rozstrzygnięte (odpowiedzi graczy, gracze 7 i 8 · ZO-12): jeden udany test Medycyny
+   tamuje wszystkie Krwawienia (Trudność 2, 3, 4 przy jednym, dwóch, trzech). Każde Krwawienie liczy się osobno, z
+   własnym czasem.
+9. **Ogólny czas Przypadłości a stany z własnym zakończeniem**: Rozstrzygnięte (odpowiedzi graczy, gracze 9 · AT-111):
+   stan z własnym końcem trwa do niego (Unieruchomienie do Wyzwolenia, także gdy sprawca zginie). Ogólny czas „do
+   końca następnej tury” mają tylko okrzyki. Stan bez czasu trwa, dopóki postać go nie usunie.
 10. **Hart przy Wyzwoleniu z Przerażenia**: Statystyki: „Twój poziom Hartu jest równy sumie twojej Woli i Intelektu”,
     Spotkania: „W testach Hartu przeciw Wpływowi dodaj Splendor do puli kostek”. System dolicza Splendor do Hartu
     zawsze (tak ustalił użytkownik). Czy Splendor liczy się też przy Wyzwoleniu z Przerażenia („po wykonaniu reakcji
@@ -401,10 +404,11 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 - **Harcownik:** pierwszy poziom „Nabij i jedź!” nie ma numeru. Przyjęto poziom 1.
 - Nagłówki poziomów mają na stronie kilka zapisów (z pogrubieniem i bez, jako akapit zamiast nagłówka). Treść w repo
   jest już ujednolicona.
-- Plemiona: część premii nie mówi, której umiejętności dotyczy („testy w czasie długich marszów”, „odnajdywanie
-  drogi”, „testy przeciwko zwierzętom”). W Foundry są tylko w opisie.
-- **Umiejętności startowe**: gdy plemię i stan dają tę samą umiejętność, czy liczy się wyższy poziom (przyjęte), czy
-  suma? (Że umiejętności startowe są darmowe, a dalsze poziomy kosztują zwykłą cenę, rozstrzyga strona.)
+- Plemiona, premie bez nazwy umiejętności: Rozstrzygnięte (odpowiedzi graczy, gracze 10 · AR-6): premia działa w
+  opisanej sytuacji, a czy dany test się liczy, decyduje MG.
+- **Umiejętności startowe**: Rozstrzygnięte (odpowiedzi graczy, gracze 13 · AR-7): gdy plemię i stan dają tę samą
+  umiejętność, liczy się wyższy poziom. Zasada domowa graczy (ustawienie świata): inna umiejętność tego samego
+  atrybutu albo PD do wydania.
 
 ## Receptury i okrzyki ze starej karty
 - **Omamienie** jako jedyny okrzyk z listy w „Walce” ma „za każde 3 przebicia”, inne mają „za każde 3 sukcesy”. Czy to
@@ -414,9 +418,9 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
   zwiększa Ruch przeciwnika. Które brzmienie obowiązuje? Przyjęte: zwiększa, jak we wpisie z Foundry.
 - **Otucha**: strona daje sojusznikowi „jedną kostkę do testów Hartu” za każde 3 sukcesy, a okrzyk wpisany w Foundry
   daje +1 do Hartu i +1 do Zwinności. Czy Otucha działa też na Zwinność? Przyjęte: tak, jak we wpisie z Foundry.
-- **Stan z okrzyku** (Szał z Obelgi, Przerażenie z Groźby, Uraza z Zagrożenia): czy znika razem z okrzykiem na początku następnej tury
-  krzyczącego, czy trwa do końca tury postaci, która go ma, jak inne stany? Przyjęte: znika razem z okrzykiem.
-  Strona daje trzecią możliwość: Szał i Uraza to Przypadłości, a te trwają do końca następnej tury krzyczącego.
+- **Stan z okrzyku** (Szał z Obelgi, Przerażenie z Groźby, Uraza z Zagrożenia): Rozstrzygnięte (odpowiedzi graczy,
+  gracze 4 · RE-6): znika razem z okrzykiem na początku następnej tury krzyczącego; Szał z Obelgi też, nawet gdy
+  postać już zaatakowała.
 - **Okrzyk Do Ataku** („1 punkt premii do tego Ataku” za każde 2 sukcesy): kość do puli ataku czy punkt obrażeń?
   Przyjęte: kość do puli ataku sojusznika.
 - **Maść z Wadeszu** „obniża Intelekt”: o ile? Przyjęte: −1 kość w testach Intelektem.
@@ -510,24 +514,21 @@ z tym nie zgadzają: to błędy w blokach, do zgłoszenia autorowi.
 - **Płanetnik**: strona zasad ma pusty blok (bez statystyk i cech). Przyjęte: bestia jest w Bestiariuszu bez liczb.
 
 ## Zwierzęcy Towarzysze
-- **Wierzchowiec Asana**: Ekwipunek na stronie zasad podaje dla wierzchowców tylko chody, Wytrzymałość i cenę, a Asan
-  potrzebuje Wierzchowca ze statystykami (Bieganie, Obrona, Atak przy Tratowaniu). Jakie atrybuty i cechy mają
-  Wierzchowce? Przyjęte: MG tworzy Wierzchowca jako nową bestię i sam wpisuje mu statystyki.
-- **Śmierć drugiej strony więzi** („otrzymuje 5 obrażeń”): jakiego typu są te obrażenia, Fizyczne czy Ogłuszające?
-  Przyjęte: Fizyczne (przycisk w czacie zadaje 5 Fizycznych).
-  Zdanie wyżej, o bólu z więzi, podaje obrażenia Ogłuszające, co wskazuje raczej na Ogłuszające.
-- **Stado Mistrza Stada** („Ty i wszyscy twoi Zwierzęcy Towarzysze połączeni są Więzią Empatyczną”): czy obrażenie
-  jednego towarzysza rani też pozostałych towarzyszy, czy tylko właściciela? Przyjęte: tylko właściciela, a od niego
-  obrażenie z więzi już dalej nie przechodzi.
+- **Wierzchowiec Asana**: Rozstrzygnięte (odpowiedzi graczy, gracze 19 · ZT-1): strona nie podaje statystyk; MG tworzy
+  Wierzchowca jak nową bestię.
+- **Śmierć drugiej strony więzi**: Rozstrzygnięte (odpowiedzi graczy, gracze 16 · ZT-2): 5 obrażeń Ogłuszających,
+  nieuniknionych.
+- **Stado Mistrza Stada** („Ty i wszyscy twoi Zwierzęcy Towarzysze połączeni są Więzią Empatyczną”): gracze (gracze 20
+  · ZT-3) grają tak: obrażenie towarzysza daje ból tylko właścicielowi, a obrażenie właściciela każdemu towarzyszowi.
+  Tak działa system. Gracze proszą autora o potwierdzenie.
 - **Treser, poziom 9 „Trening Towarzysza”**: nazwa jest taka jak przy podnoszeniu atrybutów, a tekst mówi o Atakach
   Okazyjnych sąsiadów, gdy przeciwnik spudłuje. Czy nazwa albo tekst są pomyłką? Przyjęte: działa tekst.
-- **Pan Kotów, Kocia Flanka** („Jeśli Lwi Towarzysz…”): czy chodzi o każdego Kociego Towarzysza, czy tylko o Lwa?
-  Przyjęte: każdy Koci Towarzysz (gracz sam zaznacza Flankę).
-- **Treser, Odsłonienie** („obniżają Obronę przeciwnika o 1”): czy każdy taki Atak obniża Obronę o kolejny punkt, czy
-  obniżenie jest jedno? Przyjęte: system tego nie liczy, MG obniża Obronę ręcznie.
-- **Sokolnik, Oślepienie** („Przebicia w tym Ataku są Obrażeniami”): czy obrażenia to same Przebicia (bez obrażeń
-  ataku ptaka), jak przy Schwytaniu Psa? Przyjęte: tak, różnicę MG poprawia ręcznie.
-  Brudna Sztuczka Oślepienie odbiera obrażenia od przebić, więc zdanie u Sokolnika może znaczyć, że tu przebicia zostają.
+- **Pan Kotów, Kocia Flanka**: Rozstrzygnięte (odpowiedzi graczy, gracze 21 · ZT-6): działa z każdym Kocim
+  Towarzyszem; „Lwi” to błąd strony.
+- **Treser, Odsłonienie**: Rozstrzygnięte (odpowiedzi graczy, gracze 23 · ZT-7): każdy taki Atak obniża Obronę
+  przeciwnika o kolejny punkt.
+- **Sokolnik, Oślepienie**: Rozstrzygnięte (odpowiedzi graczy, gracze 22 · ZT-8): atak zadaje obrażenia równe
+  Przebiciom.
 
 ## Błędy i sprzeczności na stronie
 
@@ -539,18 +540,23 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 - **Ogłuszenie**: zasady nie mają takiego stanu. Specjalizacja w broni Obuchowej „wywołuje Ogłuszenie”, a sama broń
   Obuchowa „Oszołomienie”; „Ogłuszony” stoi też u Guślarza, Herolda, Asana (Z dwóch nóg), w Oddaniu i przy maści.
   System traktuje to jako Oszołomienie.
-- **Czas Przypadłości**: „Wszystkie przypadłości trwają do końca następnej tury gracza, który je wywołał”. Tymczasem Krwawienie
-  trwa 3 tury, a Przerażenie, Szał, Unieruchomienie, Zmrożenie i Wyczerpanie mają własne zasady końca.
-  Rozpruwanie zadaje obrażenia na początku tury, a Krwawienie na końcu.
+- **Czas Przypadłości**: „Wszystkie przypadłości trwają do końca następnej tury gracza, który je wywołał”. Tymczasem
+  Krwawienie trwa 3 tury, a Przerażenie, Szał, Unieruchomienie, Zmrożenie i Wyczerpanie mają własne zasady końca.
+  Rozpruwanie zadaje obrażenia na początku tury, a Krwawienie na końcu. Według graczy ogólna zasada dotyczy tylko
+  okrzyków (gracze 9).
 - **Reakcja „Ucieczki”** (Lęk, Stado Hyżar, Przerażenie): takiej reakcji nie ma, jest Odskok. **„Test Zwinności”**
   (Odskok, Słaby Refleks): nie ma takiego atrybutu ani umiejętności. Przyjęte: reakcja Ucieczki to Odskok (jego
   nagłówek ma adres #ucieczka), a Zwinność to suma Siły i Zręczności, jak test Wyzwolenia z Unieruchomienia.
 - **Niedowład czy Niesprawność Ręki**: tabela ran daje „Niedowład Ręki”, a cecha Kalectwo ma „Niesprawność Ręki”.
 - **Poziom Unieruchomienia**: u bestii to próg testu Biegania, a w Smutku poziom i Trudność wyzwolenia są osobno.
-  Owinięcie nie ma zdania o Sile Unieruchomienia, które mają Bat, Bola, Kiścień i Przyszpilenie.
+  Owinięcie nie ma zdania o Sile Unieruchomienia, które mają Bat, Bola, Kiścień i Przyszpilenie. Gdy Siły nie podano,
+  jest nią Siła unieruchamiającego (gracze 9).
 - **Blef**: Atrybuty każą rzucać przeciw Empatii albo Intuicji, a okrzyki i Negocjacje przeciw Hartowi. Opis Blefu
   urywa się na „Blef może zostać”.
-- **Inicjatywa**: Walka każe rzucać tyle kości, ile wynosi Inicjatywa, a Statystyki tyle, ile Intuicja.
+- **Inicjatywa**: Walka każe rzucać tyle kości, ile wynosi Inicjatywa, a Statystyki tyle, ile Intuicja. Obowiązuje
+  Intuicja (gracze 2).
+- **Więź Empatyczna**: zdanie o bólu z więzi nie mówi, że ból nie wraca na pierwszą stronę. Gracze: nie wraca, a
+  zdanie trzeba doprecyzować (gracze 15).
 
 ### Atuty
 - **Wyostrzony Czek** powtarza zasadę broni Siecznej, którą Czekota już ma, więc atut nic nie dodaje.
@@ -563,6 +569,7 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 - **Najwierniejsi** ma dwa brzmienia: kara po „każdym udanym użyciu” (Smołycze) i po „każdym użyciu” (Rzeczniacy).
 - **Szkolenie Gwardzisty**: wstęp mówi o nauce walki Pawężą i bronią drzewcową, a działanie to tylko zawieszanie tarczy.
 - **Samoróbka** wymaga „Zdolność – Rusznikarz”, a Rusznikarz to odmiana cechy Rzemiosło.
+- **Licencjonowany Mag** mówi o umiejętności „Magia”, której nie ma; chodzi o Arkana (gracze 26).
 
 ### Archetypy
 - **Chorąży** (Herold): poziomy 8 i 9 mają sam nagłówek.
@@ -570,6 +577,7 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   W systemie zostaje nazwa ze strony.
 - **Mag**, poziom 10 odsyła do Zduszenia, którego strona nigdzie nie opisuje. Mag mówi też, że poziom Słów Mocy
   zależy od Intelektu, a Atrybuty, że od Arkanów.
+- **Pan Kotów**, Kocia Flanka mówi o „Lwim Towarzyszu”, a chodzi o każdego Kociego Towarzysza (gracze 21).
 
 ### Ekwipunek i alchemia
 - **Koncerz**: „Precyzja (akcja Celowania)”, choć wszędzie indziej to reakcja, i „omija 1 punkty redukcji obrażeń”
@@ -592,6 +600,8 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   W tabeli Berdysz jest „Dwuręczny”, a Halabarda „Dwuręczna//Drzewcowa”.
 - **Legendarne Białe Łuki**: opisy Dwugłosu, Srebrnego Księżyca, Klucznika, Mgiełki, Błyskawicy i Białej Harfy
   urywają się w pół zdania („Dwugłos to legendarny”). W kompendium urwanych zdań nie ma.
+- **Obszar Oliwy**: strona nie mówi, jak wygląda obszar przy rzucie na ukos (gracze 14). Rozmiar, 3 × 3 pola, podają
+  Receptury alchemiczne.
 
 ### Magia
 - **Dwa Wygaszenia**: Słowo Mocy w Intencjach Destrukcji (poziom 6, rani wszystkich w obszarze) i Wolne Słowo

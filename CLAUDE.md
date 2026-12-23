@@ -10,7 +10,7 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
   strony, a liczby, które autor zapowiedział zmienić, trzymamy w jednym miejscu. Wątpliwości nie zatrzymują pracy: rozsądny
   wybór, a wątpliwość do `docs/DO-DECYZJI.md` (co wybrano, inne możliwości, gdzie zmienić). Wyciąg zasad:
   `docs/ZASADY-NOTATKI.md`; atuty: plan w `docs/ATUTY-PLAN.md`, postęp
-  w `docs/ATUTY-STAN.md`. Bestiariusz i Zwierzęcy Towarzysze: `docs/BESTIE-STAN.md` (co jest i co zostało opisem); pytania do autora zasad (dopisuj tam każde nowe): `docs/PYTANIA-DO-AUTORA.md`, a lista do wysłania autorowi: `docs/LISTA-DLA-AUTORA.md`. Instrukcja dla autora treści: `CONTRIBUTING.md`.
+  w `docs/ATUTY-STAN.md`. Bestiariusz i Zwierzęcy Towarzysze: `docs/BESTIE-STAN.md` (co jest i co zostało opisem); pytania do autora zasad (dopisuj tam każde nowe): `docs/PYTANIA-DO-AUTORA.md` (numerów nie zmieniaj; rozstrzygnięte zostają pod numerem), a lista do wysłania autorowi: `docs/LISTA-DLA-AUTORA.md`. Odpowiedzi doświadczonych graczy, skąd się wzięły zasady: `docs/ODPOWIEDZI-GRACZY.md`. Instrukcja dla autora treści: `CONTRIBUTING.md`.
 - Treść archetypów, typów i plemion pochodzi ze strony zasad (karta Roll20 ma w tym przestarzałe dane).
 - Dwa pakiety z jednego repo: system `tales-of-eleora` (kod, karta, kompendia `akcje` i `zasady`) i moduł z treścią
   zasad `tales-of-eleora-core` w `core/` (pozostałe kompendia, manifest `core/module.json`). Kompendium należy do tego
