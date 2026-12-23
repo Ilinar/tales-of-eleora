@@ -1037,8 +1037,13 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Trafienie, które powaliło postać do 0 Zdrowia (Nieprzytomność, Krwawienie, umieranie), cofnięte prawym klikiem:
       postać znów jest przytomna, bez Krwawienia z umierania, i nie umiera. Czat przypomina o tabeli ran. Oszołomienie
       i Krwawienie z progów obrażeń też znikają.
+- [ ] Postać z 10 Zdrowia: trafienie 12, potem 15, cofnięte pierwsze: Zdrowie −5, postać dalej nieprzytomna i umiera.
+      Trafienie 6, potem 8, cofnięte pierwsze: Zdrowie 2, postać przytomna i nie umiera.
+- [ ] Cofnięte „Zadaj obrażenia” i kliknięte drugi raz: obrażenia wchodzą znowu, ale trafienie nie liczy się drugi raz
+      w pamięci walki (np. Tysiąc Cięć, Rozpruwanie).
 - [ ] MG i gracz klikają „Zadaj obrażenia” na tej samej karcie prawie naraz: obrażenia wchodzą raz. Bez MG w grze
-      gracz dalej zadaje obrażenia swojej postaci sam.
+      gracz dalej zadaje obrażenia swojej postaci sam, a przy cudzej postaci widzi „Ta akcja wymaga zalogowanego MG”
+      i przycisk zostaje.
 - [ ] Tak samo zmieniają się i cofają: „Zadaj obrażenia atakującemu” (kontra), „Celowanie +1” (Rozpoznanie Gruntu),
       „Wylecz N Fizycznych” (Odpoczynek; zużyta maść nie wraca), „Nałóż: …” i „Nałóż na siebie” przy efektach,
       przyciski Więzi Empatycznej, „Przyjmij obrażenia” i „Przyjmij Zmęczenie” (magia), „Zadaj N” na karcie wybuchu

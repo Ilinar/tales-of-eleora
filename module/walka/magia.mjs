@@ -22,7 +22,7 @@ import {
 } from "../rules/magia.mjs";
 import { daneNakladania, zadajObrazeniaEfektu } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { wykonajUMG, zarejestrujWKolejce, uprawniony } from "../czat/socket.mjs";
+import { wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "../czat/socket.mjs";
 import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../czat/cofanie.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
@@ -229,7 +229,8 @@ async function wykonajSkutek({ wiadomosc, co, ile = null }, nadawca) {
   const zrobione = message.getFlag(SYSTEM_ID, "skutekZrobiony") ?? [];
   if (zrobione.includes(co)) return;
   const aktor = await fromUuid(dane.aktor);
-  if (!aktor?.zadajObrazenia || !uprawniony(nadawca, dane.aktor)) return;
+  if (!autorWiarygodny(message, dane.aktor)) return;
+  if (!aktor?.zadajObrazenia || !uprawniony(nadawca, dane.aktor) || !wykonawcaMoze(dane.aktor) || !wiadomoscDoZapisu(message)) return;
   await message.setFlag(SYSTEM_ID, "skutekZrobiony", [...zrobione, co]);
   const wartosc = Math.max(0, Math.floor(Number(ile ?? dane.obrazenia?.wartosc) || 0));
   const { zmiany } = await aktor.zapiszZmiany(async () => {

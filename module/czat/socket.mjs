@@ -75,3 +75,35 @@ export function uprawniony(nadawca, ...uuidy) {
   if (!ok && nadawca === game.user.id) ui.notifications.warn(game.i18n.localize(game.users.activeGM ? "EL.Uwaga.brakUprawnien" : "EL.Uwaga.brakMG"));
   return ok ? uzytkownik : null;
 }
+
+/**
+ * Czy wiadomości z danymi przycisku (karta ataku, nakładanie, wybuch) można ufać: napisał ją MG albo właściciel
+ * któregoś z aktorów (uuid), np. atakującego z karty. Flagi cudzej wiadomości zmienia tylko jej autor, więc gracz nie
+ * podłoży w ten sposób obrażeń postaci, której nie ma.
+ */
+export function autorWiarygodny(message, ...uuidy) {
+  const autor = message?.author;
+  if (!autor) return false;
+  return autor.isGM || uuidy.flat().some(u => u && fromUuidSync(u, { strict: false })?.testUserPermission?.(autor, "OWNER"));
+}
+
+/**
+ * Czy ta przeglądarka może zmienić wszystkie podane postacie (uuid). U MG zawsze. Bez MG w grze gracz wykonuje
+ * przycisk u siebie i nie zmieni cudzej postaci: wtedy komunikat „Ta akcja wymaga zalogowanego MG”, a przycisk zostaje.
+ */
+export function wykonawcaMoze(...uuidy) {
+  if (game.user.isGM) return true;
+  const ok = uuidy.flat().filter(Boolean).every(u => fromUuidSync(u, { strict: false })?.isOwner);
+  if (!ok) ui.notifications.warn(game.i18n.localize(game.users.activeGM ? "EL.Uwaga.brakUprawnien" : "EL.Uwaga.brakMG"));
+  return ok;
+}
+
+/**
+ * Czy ta przeglądarka może zapisać na wiadomości, że przycisk użyto. Bez MG w grze gracz, który nie napisał
+ * wiadomości, tego nie zapisze: komunikat „Ta akcja wymaga zalogowanego MG”, a przycisk zostaje.
+ */
+export function wiadomoscDoZapisu(message) {
+  if (message?.isOwner) return true;
+  ui.notifications.warn(game.i18n.localize(game.users.activeGM ? "EL.Uwaga.brakUprawnien" : "EL.Uwaga.brakMG"));
+  return false;
+}

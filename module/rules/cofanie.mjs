@@ -2,19 +2,21 @@
  * Cofanie przycisków z czatu, które zadają obrażenia albo nakładają stan (czyste funkcje, bez Foundry).
  *
  * Kliknięcie zapisuje „migawkę” postaci przed zmianą i po niej (documents/actor.mjs → migawka). Różnica to zapis
- * zmian (`zapisZmian`), który leży na wiadomości. Prawy klik na napisie „Zadano…” liczy z zapisu, co odwrócić
- * (`odwrocenie`), względem tego, jak postać wygląda teraz.
+ * zmian (`zapisZmian`), który leży we fladze postaci (zapisuje go MG). Prawy klik na napisie „Zadano…” liczy z zapisu,
+ * co odwrócić (`odwrocenie`), względem tego, jak postać wygląda teraz.
  *
- * Migawka: { fizyczne, obuchowe, zatrucie, magia: liczby; osobne: { id stanu → poziom } (stany nałożone osobno, bez
- * Krwawienia i bez stanów z efektów czasowych); krwawienia: id efektów Krwawienia; efekty: { id → dane przedmiotu
- * „efekt” }; umierajacy, martwy: tak/nie; pamiec, cele: tekst (pamięć walki i lista Celowania) albo null }.
+ * Migawka: { max: Zdrowie maksymalne; fizyczne, obuchowe, zatrucie, magia: liczby; osobne: { id stanu → poziom } (stany
+ * nałożone osobno, bez Krwawienia i bez stanów z efektów czasowych); zmeczenie: poziom Zmęczenia ze wszystkich źródeł;
+ * krwawienia: id efektów Krwawienia; efekty: { id → dane przedmiotu „efekt” }; umierajacy, martwy: tak/nie;
+ * krwawienieUmierania: id Krwawienia, które zaczęło umieranie (albo null); pamiec: tekst albo null }.
  */
+import { indeksWpisu } from "./celowanie.mjs";
 
 /** Pule, które zmienia kliknięcie: liczniki obrażeń, tor Zatrucia i Magiczne Leczenie. */
 export const PULE = ["fizyczne", "obuchowe", "zatrucie", "magia"];
 
-/** Pola zapisywane w całości: wracają do stanu sprzed kliknięcia, jeśli od tamtej pory nikt ich nie zmienił. */
-const CALOSC = ["pamiec", "cele"];
+/** Zmęczenie, od którego postać traci przytomność (actor.mjs → #omdlejZeZmeczenia). */
+const OMDLENIE_ZMECZENIA = 5;
 
 const liczba = v => Number(v) || 0;
 
@@ -22,7 +24,7 @@ const liczba = v => Number(v) || 0;
  * Zapis zmian jednego kliknięcia: różnica dwóch migawek tej samej postaci. Stany liczą się tylko dodane (poziomy
  * w górę), Krwawienia i efekty czasowe po id, Nieprzytomność razem z innymi stanami.
  * @returns {{pule?: object, stany?: object, krwawienia?: string[], noweEfekty?: object[], usunieteEfekty?: object[],
- *   umieranie?: true, martwy?: true, pamiec?: object, cele?: object}}
+ *   umieranie?: true, martwy?: true, pamiec?: object}}
  */
 export function zapisZmian(przed = {}, po = {}) {
   const zapis = {};
@@ -43,39 +45,85 @@ export function zapisZmian(przed = {}, po = {}) {
   if (usuniete.length) zapis.usunieteEfekty = usuniete;
   if (!przed.umierajacy && po.umierajacy) zapis.umieranie = true;
   if (!przed.martwy && po.martwy) zapis.martwy = true;
-  for (const k of CALOSC) {
-    if ((przed[k] ?? null) !== (po[k] ?? null)) zapis[k] = { przed: przed[k] ?? null, po: po[k] ?? null };
-  }
+  if ((przed.pamiec ?? null) !== (po.pamiec ?? null)) zapis.pamiec = { przed: przed.pamiec ?? null, po: po.pamiec ?? null };
   return zapis;
 }
 
 /** Czy zapis niczego nie zmienił (np. obrażenia 0). */
 export const pustyZapis = (zapis = {}) => !Object.keys(zapis ?? {}).length;
 
+/** Czy zapis zmienił Zdrowie (obrażenia Fizyczne albo Obuchowe), Nieprzytomność albo umieranie. */
+const dotykaPrzytomnosci = zapis => ["fizyczne", "obuchowe"].some(k => zapis.pule?.[k])
+  || !!zapis.stany?.nieprzytomnosc || !!zapis.umieranie || !!zapis.martwy;
+
 /**
  * Co zrobić, żeby cofnąć zapis, gdy postać wygląda teraz tak jak `obecna` (migawka).
- * - pule: nowe wartości (o tyle, ile zmieniło kliknięcie, nie mniej niż 0);
- * - stany: nowe poziomy stanów nałożonych osobno (o tyle, ile dodało kliknięcie);
- * - usunKrwawienia, usunEfekty: id, które nadal są na postaci; przywrocEfekty: dane efektów, które kliknięcie zastąpiło;
- * - zdejmijUmieranie, zdejmijMartwy: tylko gdy zaczęły się od tego kliknięcia i nadal trwają;
- * - pamiec, cele: { wartosc } do przywrócenia, gdy od kliknięcia nikt ich nie zmienił (inaczej brak pola).
+ * - pule: nowe wartości (o tyle, ile zmieniło kliknięcie, nie mniej niż 0); zdrowie: Zdrowie po cofnięciu;
+ * - stany: nowe poziomy stanów nałożonych osobno (o tyle, ile dodało kliknięcie), bez Nieprzytomności;
+ * - Nieprzytomność, umieranie i śmierć zgadzają się ze Zdrowiem po cofnięciu: przy Zdrowiu powyżej 0 znikają
+ *   (Nieprzytomność osobna, nie z Zmęczenia; śmierć tylko ta z tego kliknięcia), a przy 0 i niżej zostają, także gdy
+ *   zaczęło je to kliknięcie. Nowego umierania cofanie nie zaczyna; `przypomnij`: cofnięte leczenie zbiło Zdrowie do 0
+ *   albo niżej i MG ma to rozstrzygnąć;
+ * - usunKrwawienia: Krwawienia z kliknięcia, które nadal są (bez Krwawienia umierającego, jeśli dalej umiera), oraz
+ *   Krwawienie umierania, gdy umieranie znika;
+ * - usunEfekty: efekty z kliknięcia, które nadal są; przywrocEfekty: efekty, które kliknięcie zastąpiło, tylko gdy
+ *   efekt z kliknięcia nadal był na postaci (sam nie minął);
+ * - pamiec: { wartosc } do przywrócenia, gdy od kliknięcia nikt jej nie zmieniła (inaczej brak pola).
  */
 export function odwrocenie(zapis = {}, obecna = {}) {
-  const wynik = { pule: {}, stany: {}, usunKrwawienia: [], usunEfekty: [], przywrocEfekty: [], zdejmijUmieranie: false, zdejmijMartwy: false };
+  const wynik = { pule: {}, stany: {}, usunKrwawienia: [], usunEfekty: [], przywrocEfekty: [],
+    zdejmijNieprzytomnosc: false, zdejmijUmieranie: false, zdejmijMartwy: false, przypomnij: false };
   for (const [k, d] of Object.entries(zapis.pule ?? {})) wynik.pule[k] = Math.max(0, liczba(obecna[k]) - d);
   for (const [id, d] of Object.entries(zapis.stany ?? {})) {
+    if (id === "nieprzytomnosc") continue;
     const jest = liczba(obecna.osobne?.[id]);
     if (jest > 0) wynik.stany[id] = Math.max(0, jest - d);
   }
-  wynik.usunKrwawienia = (zapis.krwawienia ?? []).filter(id => (obecna.krwawienia ?? []).includes(id));
-  wynik.usunEfekty = (zapis.noweEfekty ?? []).map(e => e.id).filter(id => id in (obecna.efekty ?? {}));
-  wynik.przywrocEfekty = (zapis.usunieteEfekty ?? []).filter(e => e?._id && !(e._id in (obecna.efekty ?? {})));
-  wynik.zdejmijUmieranie = !!zapis.umieranie && !!obecna.umierajacy;
-  wynik.zdejmijMartwy = !!zapis.martwy && !!obecna.martwy;
-  for (const k of CALOSC) {
-    if (zapis[k] && (obecna[k] ?? null) === zapis[k].po) wynik[k] = { wartosc: zapis[k].przed };
+  const fizyczne = "fizyczne" in wynik.pule ? wynik.pule.fizyczne : liczba(obecna.fizyczne);
+  const obuchowe = "obuchowe" in wynik.pule ? wynik.pule.obuchowe : liczba(obecna.obuchowe);
+  wynik.zdrowie = liczba(obecna.max) - fizyczne - obuchowe;
+
+  const krwawienieUmierania = obecna.umierajacy ? obecna.krwawienieUmierania ?? null : null;
+  let umiera = !!obecna.umierajacy;
+  if (dotykaPrzytomnosci(zapis)) {
+    if (wynik.zdrowie > 0) {
+      wynik.zdejmijNieprzytomnosc = liczba(obecna.osobne?.nieprzytomnosc) > 0 && liczba(obecna.zmeczenie) < OMDLENIE_ZMECZENIA;
+      wynik.zdejmijUmieranie = umiera;
+      wynik.zdejmijMartwy = !!zapis.martwy && !!obecna.martwy;
+      umiera = false;
+    } else {
+      // Cofnięte leczenie (ujemna różnica obrażeń) zbiło Zdrowie do 0 albo niżej.
+      wynik.przypomnij = ["fizyczne", "obuchowe"].some(k => (zapis.pule?.[k] ?? 0) < 0);
+    }
   }
+  const obecneKrwawienia = obecna.krwawienia ?? [];
+  wynik.usunKrwawienia = (zapis.krwawienia ?? []).filter(id => obecneKrwawienia.includes(id) && !(umiera && id === krwawienieUmierania));
+  if (wynik.zdejmijUmieranie && krwawienieUmierania && obecneKrwawienia.includes(krwawienieUmierania)
+    && !wynik.usunKrwawienia.includes(krwawienieUmierania)) wynik.usunKrwawienia.push(krwawienieUmierania);
+
+  wynik.usunEfekty = (zapis.noweEfekty ?? []).map(e => e.id).filter(id => id in (obecna.efekty ?? {}));
+  // Stary efekt wraca tylko w miejsce efektu z kliknięcia, który cofnięcie właśnie zdejmuje (nie minął sam).
+  wynik.przywrocEfekty = wynik.usunEfekty.length
+    ? (zapis.usunieteEfekty ?? []).filter(e => e?._id && !(e._id in (obecna.efekty ?? {}))) : [];
+  if (zapis.pamiec && (obecna.pamiec ?? null) === zapis.pamiec.po) wynik.pamiec = { wartosc: zapis.pamiec.przed };
   return wynik;
+}
+
+/**
+ * Celowanie z przycisku karty (Rozpoznanie Gruntu) cofnięte o tyle poziomów, ile dodało kliknięcie, na tym celu.
+ * Wpis, któremu zostało 0 poziomów i nie jest Oznaczony, znika. Gdy wpisu już nie ma (atak zużył Celowanie), nic.
+ * @returns {{lista: object[], cofniete: number}}
+ */
+export function cofnijCelowanie(lista = [], cel = {}, ile = 1) {
+  const i = (lista ?? []).findIndex(w => (cel.token ? w.token === cel.token : !w.token && w.aktor === (cel.aktor ?? "")));
+  const j = i >= 0 ? i : indeksWpisu(lista ?? [], cel);
+  const w = j >= 0 ? lista[j] : null;
+  if (!w || !(w.poziom > 0)) return { lista: lista ?? [], cofniete: 0 };
+  const cofniete = Math.min(w.poziom, Math.max(0, ile));
+  const nowa = lista.map(x => ({ ...x }));
+  nowa[j].poziom -= cofniete;
+  if (nowa[j].poziom <= 0 && !nowa[j].oznaczenie) nowa.splice(j, 1);
+  return { lista: nowa, cofniete };
 }
 
 /**
@@ -89,7 +137,7 @@ export function mozeCofnac(wpis, { uzytkownik, mg = false } = {}) {
   return !!mg || (!!wpis.kto && wpis.kto === uzytkownik);
 }
 
-/* ---------- Lista wpisów na wiadomości (flaga „zastosowania”) ---------- */
+/* ---------- Listy wpisów (znaczniki na wiadomości, zapisy zmian we fladze postaci) ---------- */
 
 /** Wpis o kluczu `klucz` (null, gdy go nie ma). */
 export const wpisZastosowania = (lista = [], klucz) => (lista ?? []).find(w => w.klucz === klucz) ?? null;
@@ -100,17 +148,48 @@ export const dopiszWpis = (lista = [], wpis) => [...(lista ?? []).filter(w => w.
 /** Lista bez wpisu o kluczu `klucz`. */
 export const bezWpisu = (lista = [], klucz) => (lista ?? []).filter(w => w.klucz !== klucz);
 
+/** Klucz zapisu zmian we fladze postaci: wiadomość i przycisk. */
+export const kluczZapisu = (wiadomosc, klucz) => `${wiadomosc}|${klucz}`;
+
+/** Najwięcej zapisów zmian na jednej postaci; najstarsze odpadają (ich napisów nie da się już cofnąć). */
+export const LIMIT_ZAPISOW = 40;
+
 /**
- * Co cofnięcie zmieniło, do wpisu w czacie (słowa dobiera kod gry): pule z kierunkiem zmiany po cofnięciu, zdjęte stany,
- * liczba Krwawień, nazwy zdjętych efektów i czy postać przestała umierać.
+ * Lista zapisów zmian postaci po dopisaniu nowego: bez zapisów usuniętych wiadomości (`istnieje(id)`) i najwyżej
+ * LIMIT_ZAPISOW najnowszych.
  */
-export function opisCofniecia(zapis = {}) {
+export function dopiszZapis(lista = [], zapis, istnieje = () => true) {
+  const zostaja = (lista ?? []).filter(z => z.klucz !== zapis.klucz && istnieje(z.wiadomosc));
+  return [...zostaja, zapis].slice(-LIMIT_ZAPISOW);
+}
+
+/**
+ * Zapis zmian, który wolno cofnąć: zgadza się wiadomość i przycisk, a cofa MG albo ten, kto kliknął.
+ * @returns {object|null}
+ */
+export function zapisDoCofniecia(lista = [], { wiadomosc, klucz, uzytkownik, mg = false }) {
+  const z = wpisZastosowania(lista, kluczZapisu(wiadomosc, klucz));
+  if (!z || z.wiadomosc !== wiadomosc || z.przycisk !== klucz) return null;
+  return mozeCofnac(z, { uzytkownik, mg }) ? z : null;
+}
+
+/**
+ * Co cofnięcie naprawdę zmieniło, do wpisu w czacie (słowa dobiera kod gry), z wyniku `odwrocenie` i stanu sprzed
+ * cofnięcia: pule z kierunkiem zmiany, zdjęte stany, liczba Krwawień, nazwy zdjętych efektów, umieranie, śmierć,
+ * Celowanie, czy pamięć walki została i czy MG ma rozstrzygnąć przytomność.
+ */
+export function opisCofniecia(o = {}, obecna = {}, zapis = {}, { celowanie = 0 } = {}) {
+  const nazwy = Object.fromEntries((zapis.noweEfekty ?? []).map(e => [e.id, e.nazwa]));
   return {
-    pule: Object.entries(zapis.pule ?? {}).map(([typ, d]) => ({ typ, zmiana: -d })),
-    stany: Object.keys(zapis.stany ?? {}),
-    krwawienia: (zapis.krwawienia ?? []).length,
-    efekty: (zapis.noweEfekty ?? []).map(e => e.nazwa).filter(Boolean),
-    umieranie: !!zapis.umieranie,
-    martwy: !!zapis.martwy
+    pule: Object.entries(o.pule ?? {}).map(([typ, v]) => ({ typ, zmiana: v - liczba(obecna[typ]) })).filter(p => p.zmiana),
+    stany: [...Object.entries(o.stany ?? {}).filter(([id, p]) => p < liczba(obecna.osobne?.[id])).map(([id]) => id),
+      ...(o.zdejmijNieprzytomnosc ? ["nieprzytomnosc"] : [])],
+    krwawienia: (o.usunKrwawienia ?? []).length,
+    efekty: (o.usunEfekty ?? []).map(id => nazwy[id]).filter(Boolean),
+    umieranie: !!o.zdejmijUmieranie,
+    martwy: !!o.zdejmijMartwy,
+    celowanie,
+    pamiecZostala: !!zapis.pamiec && !o.pamiec,
+    przypomnij: !!o.przypomnij
   };
 }

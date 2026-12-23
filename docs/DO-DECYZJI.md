@@ -406,13 +406,24 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   (Krwawienie, Nieprzytomność, Paraliż). Efekt na celu: „Nałożono: Goblin”, na siebie: „Nałożono na siebie”. Inna
   możliwość: osobny napis dla każdego stanu. Zmiana: `EL.Karta.stanNalozony` i `EL.Efekt.nalozonoNa` w `lang/pl.json`.
 - **Co cofa prawy klik**: tylko zmiany na postaci, która dostała obrażenia albo stan (pule, stany, Krwawienia, efekt
-  czasowy, umieranie, śmierć, jej pamięć walki i lista Celowania). Pamięć walki atakującego (trafienia, zużyta premia
-  za pierwsze trafienie, sojusznik Okrzyku) i wiadomości, które kliknięcie wysłało (Więź, Rozpruwanie), zostają.
-  Pamięć i Celowanie wracają tylko wtedy, gdy od kliknięcia nikt ich nie zmienił. Inna możliwość: cofać też pamięć
-  atakującego. Zmiana: `odwrocenie` w `module/rules/cofanie.mjs`, `cofnijZmiany` w `module/documents/actor.mjs`.
-- **Napis bez możliwości cofnięcia** zostaje na starych wiadomościach (sprzed tej zmiany) i wtedy, gdy przycisk kliknął
-  gracz bez MG w grze, a wiadomość nie była jego. Prawy klik na nim nic nie robi. Zmiana: `zapiszZastosowanie`
-  w `module/czat/cofanie.mjs`.
+  czasowy, śmierć z tego kliknięcia, jej pamięć walki), a przy Celowaniu z karty tylko dodany poziom na tym celu.
+  Zastąpiony efekt czasowy wraca tylko wtedy, gdy efekt z kliknięcia jeszcze trwał. Pamięć walki wraca tylko wtedy, gdy
+  od kliknięcia nikt jej nie zmienił; inaczej wpis w czacie mówi, że została. Wiadomości wysłane przy kliknięciu (Więź,
+  Rozpruwanie) zostają. Inna możliwość: cofać też pamięć atakującego. Zmiana: `odwrocenie` w `module/rules/cofanie.mjs`,
+  `cofnijZmiany` w `module/documents/actor.mjs`.
+- **Przytomność i umieranie po cofnięciu** zgadzają się ze Zdrowiem po cofnięciu, a nie z tym, co zaczęło kliknięcie.
+  Zdrowie powyżej 0: Nieprzytomność z obrażeń (nie ze Zmęczenia ani z efektu czasowego), umieranie i jego Krwawienie
+  znikają, także gdy zaczęło je inne kliknięcie. Zdrowie 0 i mniej: zostają. Cofanie samo nie zaczyna umierania: gdy
+  cofnięte leczenie zbije Zdrowie do 0, wpis w czacie prosi MG o decyzję. Inna możliwość: przy Zdrowiu ≤ 0 system sam
+  nakłada Nieprzytomność. Zmiana: `odwrocenie` w `module/rules/cofanie.mjs`.
+- **Pamięć walki z trafienia liczy się raz na cel.** Po cofnięciu i ponownym „Zadaj obrażenia” trafienie nie liczy się
+  drugi raz (pierwsze trafienie, Tysiąc Cięć, Rozpruwanie, trafienia atakującego). Dlatego cofnięcie nie zdejmuje też
+  Krwawienia z Rozpruwania ani nie zmienia pamięci trafionego z tego trafienia. Inna możliwość: cofać pamięć i liczyć
+  ją od nowa. Zmiana: `zadajZKarty` w `module/czat/karty.mjs` (znacznik `pamiecZapisana` na karcie).
+- **Napis bez możliwości cofnięcia** zostaje na starych wiadomościach (sprzed tej zmiany), na zapisach starszych niż
+  40 ostatnich na tej postaci i wtedy, gdy przycisk kliknął gracz bez MG w grze, a wiadomość nie była jego. Prawy klik
+  na nim nic nie robi. Zmiana: `zapiszZastosowanie` w `module/czat/cofanie.mjs`, `LIMIT_ZAPISOW` w
+  `module/rules/cofanie.mjs`.
 - **Wpis o cofnięciu** jest jawny dla wszystkich, także przy rzucie ukrytym. Inna możliwość: tylko dla MG. Zmiana:
   `cofnij` w `module/czat/cofanie.mjs`.
 

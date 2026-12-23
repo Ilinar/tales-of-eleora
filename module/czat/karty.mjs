@@ -13,8 +13,8 @@ import { preparatyCelu, obrazeniaKontry, atakiOkazyjne, skutkiTrafien } from "..
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { wydajHeroizm, wydajZasob } from "../rules/heroizm.mjs";
-import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, uprawniony } from "./socket.mjs";
-import { zapiszZastosowanie, zarejestrujRodzajCofania, podepnijNapisy, oznaczCofnieteSamo } from "./cofanie.mjs";
+import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawcaMoze } from "./socket.mjs";
+import { zapiszZastosowanie, zarejestrujRodzajCofania, podepnijNapisy, oznaczCofnieteSamo, cofnietoSamo } from "./cofanie.mjs";
 import { poTrafieniu } from "../walka/pamiec.mjs";
 import { obrazeniaNaLinii, obrazeniaAtakuNaWylot } from "../rules/linia.mjs";
 import { leczenieOdpoczynku } from "../rules/odpoczynek.mjs";
@@ -300,6 +300,11 @@ const OPERACJE = {
       else if (karta.atak.pierwszyCel === undefined && wynikCelu(karta, c)?.trafienie) karta.atak.pierwszyCel = cel;
     }
   },
+  /** Pamięć walki po trafieniu tego celu już zapisana: po cofnięciu i ponownym zadaniu obrażeń nie liczy się drugi raz. */
+  pamiecZapisana(karta, { cel }) {
+    const c = karta.atak?.cele[cel];
+    if (c) c.pamiecZapisana = true;
+  },
   /**
    * Przekierowanie: nowy cel ataku (ten sam wynik ataku), który broni się jak zwykle. Jak przeciwnik dopisany z menu
    * czatu (czat/menu-sporu.mjs): podtytuł karty i przyciski „Nałóż” obejmują też jego.
@@ -395,17 +400,21 @@ const kluczAtaku = (cel, klucz) => `atak:${cel}:${klucz}`;
 
 /**
  * Obrażenia albo stan z karty ataku dla celu `cel`. Wykonuje aktywny MG (kolejka zastosowań), a bez MG w grze właściciel
- * celu. Zapis zmian trafia na wiadomość, żeby prawy klik na napisie mógł je cofnąć.
- * @param {{wiadomosc: string, cel: number, stan?: string|null}} dane
+ * celu. Zapis zmian trafia na postać celu, żeby prawy klik na napisie mógł je cofnąć. Pamięć walki po trafieniu liczy
+ * się raz na cel: po cofnięciu i ponownym kliknięciu już nie (karta pamięta `pamiecZapisana`), więc cofnięcie jej nie zmienia.
+ * @param {{wiadomosc: string, cel: number, stan?: string|null, samo?: boolean}} dane  `samo`: z samoczynnego nakładania
+ *        (stan cofnięty prawym klikiem już się nie nałoży)
  * @param {string} nadawca  id użytkownika, który kliknął
  */
-export async function zadajZKarty({ wiadomosc, cel, stan = null }, nadawca) {
+export async function zadajZKarty({ wiadomosc, cel, stan = null, samo = false }, nadawca) {
   const message = game.messages.get(wiadomosc);
   const przed = message && kartaZWiadomosci(message);
   const c0 = przed?.atak?.cele[cel];
   if (!c0) return;
   const klucz = stan ?? "obrazenia";
   if (c0.zastosowano?.[klucz]) return;
+  if (samo && cofnietoSamo(message, `bron|${cel}|${klucz}`)) return;
+  if (!autorWiarygodny(message, przed.aktor)) return;
   const aktor = await fromUuid(c0.aktor);
   if (!aktor) return;
   const wynik0 = wynikCelu(przed, c0);
@@ -418,17 +427,20 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null }, nadawca) {
   const { karta, c } = zajety;
   const wynik = wynikCelu(karta, c);
   const poziom = wynik.stany?.find(s => s.id === stan)?.poziom ?? 1;
+  const przytomny = !aktor.maStan("nieprzytomnosc");
   const { zmiany, wynik: nowyPoziom } = await aktor.zapiszZmiany(async () => {
     // Stan z broni: tyle poziomów, ile wynika z broni i atutów (np. 3 Krwawienia).
     if (stan) return aktor.zmienStan(stan, poziom);
-    const przytomny = !aktor.maStan("nieprzytomnosc");
     await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa, miejsce: karta.atak.miejsce });
-    // Pamięć walki po trafieniu (pierwsze trafienie, Rozpruwanie, Tysiąc Cięć, trafienia atakującego). Pamięć trafionego
-    // wraca przy cofnięciu (zapis zmian), pamięć atakującego zostaje.
-    if (wynik.trafienie) await poTrafieniu(karta, c, aktor, { nokaut: przytomny && aktor.maStan("nieprzytomnosc") });
   });
   // Czwarte Krwawienie się nie nakłada: przycisk zostaje do użycia.
   if (stan && nowyPoziom === false) return zwolnij(message, cel, klucz);
+  // Pamięć walki po trafieniu (pierwsze trafienie, Rozpruwanie, Tysiąc Cięć, trafienia atakującego): poza zapisem zmian,
+  // raz na cel. Najpierw znacznik na karcie, potem pamięć: przerwane wywołanie nie policzy trafienia drugi raz.
+  if (!stan && wynik.trafienie && !c.pamiecZapisana) {
+    await zmienKarte(message, { typ: "pamiecZapisana", cel });
+    await poTrafieniu(karta, c, aktor, { nokaut: przytomny && aktor.maStan("nieprzytomnosc") });
+  }
   const nazwaStanu = stan ? game.i18n.localize(`EL.Stan.${stan}.nazwa`) + (poziom > 1 ? ` (${poziom})` : "") : "";
   await zapiszZastosowanie(message, {
     klucz: kluczAtaku(cel, klucz), rodzaj: "atak", kto: nadawca, aktor, zmiany, dane: { cel, klucz },
@@ -438,17 +450,19 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null }, nadawca) {
 
 /**
  * Rozpoznanie Gruntu: atakujący dostaje Celowanie +1 na trafionym przeciwniku. Jak obrażenia: wykonuje aktywny MG,
- * a lista Celowania wraca przy cofnięciu.
+ * a cofnięcie zdejmuje ten poziom Celowania z tego przeciwnika.
  */
 async function celowanieZKarty({ wiadomosc, cel }, nadawca) {
   const message = game.messages.get(wiadomosc);
   const karta = message && kartaZWiadomosci(message);
   const c = karta?.atak?.cele[cel];
   if (!c || c.zastosowano?.celowanie || !wynikCelu(karta, c)?.celowanie) return;
+  if (!autorWiarygodny(message, karta.aktor)) return;
   const aktor = await fromUuid(karta.aktor);
   if (!aktor || !uprawniony(nadawca, karta.aktor)) return;
   if (!await zajmij(message, cel, "celowanie")) return;
-  const { zmiany } = await aktor.zapiszZmiany(() => aktor.celowanieZTrafienia(c));
+  const { zmiany, wynik: ile } = await aktor.zapiszZmiany(() => aktor.celowanieZTrafienia(c));
+  if (ile) zmiany.celowanie = { cel: { token: c.token ?? "", aktor: c.aktor ?? "" }, ile };
   await zapiszZastosowanie(message, { klucz: kluczAtaku(cel, "celowanie"), rodzaj: "atak", kto: nadawca, aktor, zmiany,
     dane: { cel, klucz: "celowanie" }, opis: game.i18n.localize("EL.Karta.celowanieDodane") });
 }
@@ -458,6 +472,7 @@ async function wyleczZKarty({ wiadomosc }, nadawca) {
   const message = game.messages.get(wiadomosc);
   const karta = message && kartaZWiadomosci(message);
   if (!karta?.odpoczynek || karta.wyleczono) return;
+  if (!autorWiarygodny(message, karta.aktor)) return;
   const aktor = await fromUuid(karta.aktor);
   if (!aktor || !uprawniony(nadawca, karta.aktor)) return;
   const ile = leczenieOdpoczynku(ocenKarte(karta).sukcesy, karta.odpoczynek);
@@ -498,10 +513,12 @@ export async function zadajKontre({ wiadomosc, cel }, nadawca) {
   const przed = message && kartaZWiadomosci(message);
   const c0 = przed?.atak?.cele[cel];
   if (!c0 || c0.zastosowano?.kontra || !wynikCelu(przed, c0)?.kontra) return;
+  if (!autorWiarygodny(message, przed.aktor)) return;
   const atakujacy = await fromUuid(przed.aktor);
   if (!atakujacy) return;
-  // Kontrę zadaje atakujący albo obrońca, który ma tę zdolność (jak przyciski na karcie).
-  if (!uprawniony(nadawca, przed.aktor, c0.aktor)) return;
+  // Kontrę zadaje atakujący albo obrońca, który ma tę zdolność (jak przyciski na karcie). Bez MG w grze obrońca nie
+  // zmieni cudzego atakującego: przycisk zostaje.
+  if (!uprawniony(nadawca, przed.aktor, c0.aktor) || !wykonawcaMoze(przed.aktor)) return;
   const zajety = await zajmij(message, cel, "kontra");
   if (!zajety) return;
   const kontra = wynikCelu(zajety.karta, zajety.c)?.kontra ?? [];
@@ -525,9 +542,10 @@ export function zarejestrujKarty() {
   // Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk karty wraca do użycia.
   zarejestrujRodzajCofania("atak", async (message, { dane }) => {
     zajete.delete(kluczZajecia(message, dane.cel, dane.klucz));
-    await zmienKarte(message, { typ: "zastosowano", cel: dane.cel, klucz: dane.klucz, cofnij: true });
-    // Cofnięty stan z broni nie nałoży się znowu sam (walka/efekty-czasowe.mjs → nalozSamo).
+    // Cofnięty stan z broni nie nałoży się znowu sam (walka/efekty-czasowe.mjs → nalozSamo). Znacznik przed odblokowaniem
+    // przycisku: zmiana karty uruchamia samoczynne nakładanie, które musi go już widzieć.
     if (!["obrazenia", "kontra", "celowanie"].includes(dane.klucz)) await oznaczCofnieteSamo(message, `bron|${dane.cel}|${dane.klucz}`);
+    await zmienKarte(message, { typ: "zastosowano", cel: dane.cel, klucz: dane.klucz, cofnij: true });
   });
   zarejestrujRodzajCofania("wylecz", message => zmienKarte(message, { typ: "wyleczono", cofnij: true }));
 }

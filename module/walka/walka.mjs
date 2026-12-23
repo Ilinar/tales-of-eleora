@@ -23,6 +23,7 @@ import { preparatyPostaci, bezObrazenPodpalenia } from "../rules/skrypty.mjs";
 import { krwawieniePoTurze } from "../rules/krwawienie.mjs";
 import { porownajInicjatywe, losRemisu, czyZaskoczony, idsDoRzutuInicjatywy } from "../rules/inicjatywa.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { wKolejceZastosowan } from "../czat/socket.mjs";
 import { bezCelu } from "../rules/celowanie.mjs";
 import { odliczEfekty } from "./efekty-czasowe.mjs";
 import { odliczObszaryTury } from "./obszary.mjs";
@@ -113,7 +114,9 @@ export class EleoraCombat extends Combat {
     await super._onEndTurn(combatant, context);
     const aktor = combatant.actor;
     if (!aktor) return;
-    if (aktor.system?.akcje && game.settings.get(SYSTEM_ID, "stanyNaKoniecTury")) await stanyNaKoniecTury(aktor);
+    // Krwawienie i Podpalenie zmieniają pule jak przyciski z czatu: ta sama kolejka, żeby nie wpadły w środek ich zapisu
+    // zmian albo cofania (czat/socket.mjs → wKolejceZastosowan).
+    if (aktor.system?.akcje && game.settings.get(SYSTEM_ID, "stanyNaKoniecTury")) await wKolejceZastosowan(() => stanyNaKoniecTury(aktor));
     await odliczEfekty(this, aktor, "koniec");
     // Błąd przy magii nie może zatrzymać tury.
     await koniecTuryMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | magia na końcu tury`, err));

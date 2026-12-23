@@ -13,7 +13,7 @@ import { polozObszar, obszaryNaScenie, zetonyWStrefach, zetonyWObszarze, usunObs
 import { zetonAktora } from "./polozenie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { wykonajUMG, zarejestrujWKolejce, uprawniony } from "../czat/socket.mjs";
+import { wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "../czat/socket.mjs";
 import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../czat/cofanie.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { pozycjeWybuchu, nakladanieStref, obrazeniaPozycji, kluczWybuchu, PREMIA_MINY, STREFA_PREMII_MINY } from "../rules/wybuch.mjs";
@@ -107,7 +107,10 @@ async function wykonajWybuch({ wiadomosc, cel, klucz }, nadawca) {
   if (zrobione.includes(k)) return;
   const aktor = await fromUuid(cel);
   // Przyciski widzą MG, właściciel rzucającego i właściciel celu.
-  if (!aktor?.zadajObrazenia || !uprawniony(nadawca, cel, w.aktor)) return;
+  // Dane wybuchu są we flagach wiadomości: liczą się tylko wiadomości MG albo właściciela rzucającego.
+  if (!autorWiarygodny(message, w.aktor)) return;
+  // Bez MG w grze gracz zadaje u siebie: musi móc zmienić cel i wiadomość, inaczej przycisk zostaje.
+  if (!aktor?.zadajObrazenia || !uprawniony(nadawca, cel, w.aktor) || !wykonawcaMoze(cel) || !wiadomoscDoZapisu(message)) return;
   await message.setFlag(SYSTEM_ID, "wybuchZrobione", [...zrobione, k]);
   const s = aktor.system;
   const wynik = obrazeniaPozycji(p, { pancerz: s.pancerz?.wartosc ?? 0, odpornosc: s.odpornosc?.wartosc ?? 0,
@@ -154,6 +157,8 @@ export function podepnijWybuch(message, html) {
         try {
           await wykonajUMG("zadajWybuch", { wiadomosc: message.id, cel: c.aktor, klucz: p.klucz });
         } catch (err) { console.error(err); ui.notifications.error(err.message); }
+        // Wykonane tutaj i odrzucone (bez MG, cudzy cel): przycisk wraca. Po zadaniu karta i tak rysuje się od nowa.
+        finally { if (game.user.isActiveGM || !game.users.activeGM) b.disabled = false; }
       });
       przyciski.append(b);
     }

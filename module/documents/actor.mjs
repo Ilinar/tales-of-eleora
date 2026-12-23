@@ -14,7 +14,7 @@ import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapis
 import { partnerzyWiezi } from "../rules/towarzysze.mjs";
 import { poZaslonie } from "../rules/skrypty.mjs";
 import { metryZJednostekSceny } from "../rules/polozenie.mjs";
-import { zapisZmian, odwrocenie } from "../rules/cofanie.mjs";
+import { zapisZmian, odwrocenie, cofnijCelowanie, opisCofniecia } from "../rules/cofanie.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -389,8 +389,8 @@ export class EleoraActor extends Actor {
   /* ---------- Zapis zmian i cofanie (rules/cofanie.mjs) ---------- */
 
   /**
-   * Migawka tego, co mogą zmienić przyciski z czatu: pule, stany nałożone osobno, Krwawienia, efekty czasowe,
-   * umieranie, śmierć, pamięć walki i lista Celowania. Same dane, bez dokumentów.
+   * Migawka tego, co mogą zmienić przyciski z czatu: Zdrowie maksymalne, pule, stany nałożone osobno, Zmęczenie,
+   * Krwawienia, efekty czasowe, umieranie (z jego Krwawieniem), śmierć i pamięć walki. Same dane, bez dokumentów.
    */
   migawka() {
     const z = this.system.zdrowie ?? {};
@@ -403,13 +403,13 @@ export class EleoraActor extends Actor {
     const efekty = {};
     for (const i of this.items) if (i.type === "efekt") efekty[i.id] = i.toObject();
     const pamiec = this.getFlag(SYSTEM_ID, "pamiec");
-    const cele = this.system.walka?.cele;
     return {
+      max: z.max ?? 0,
       fizyczne: z.fizyczne ?? 0, obuchowe: z.obuchowe ?? 0, zatrucie: this.system.zatrucie?.wartosc ?? 0, magia: z.magia ?? 0,
-      osobne, krwawienia: this.krwawienia.map(k => k.id), efekty,
-      umierajacy: !!this.umierajacy, martwy: !!this.statuses?.has("martwy"),
-      pamiec: pamiec === undefined || pamiec === null ? null : String(pamiec),
-      cele: cele ? JSON.stringify(cele) : null
+      osobne, zmeczenie: this.stany.zmeczenie ?? 0, krwawienia: this.krwawienia.map(k => k.id), efekty,
+      umierajacy: !!this.umierajacy, krwawienieUmierania: this.umierajacy?.krwawienie ?? null,
+      martwy: !!this.statuses?.has("martwy"),
+      pamiec: pamiec === undefined || pamiec === null ? null : String(pamiec)
     };
   }
 
@@ -425,29 +425,42 @@ export class EleoraActor extends Actor {
 
   /**
    * Cofnij zapis zmian z przycisku czatu: pule o tyle, ile zmieniło kliknięcie, stany i Krwawienia dodane kliknięciem,
-   * efekty czasowe (zastąpiony wraca), umieranie i śmierć, jeśli zaczęły się od kliknięcia. Pamięć walki i Celowanie
-   * wracają tylko wtedy, gdy od kliknięcia nikt ich nie zmienił. Rzutu na tabelę ran nie cofa.
-   * @returns {Promise<object>} to, co cofnięto (rules/cofanie.mjs → odwrocenie)
+   * efekty czasowe (zastąpiony wraca, jeśli zastępca jeszcze był), Celowanie o tyle poziomów, ile dodało kliknięcie.
+   * Nieprzytomność i umieranie po cofnięciu zgadzają się ze Zdrowiem. Pamięć walki wraca tylko wtedy, gdy od kliknięcia
+   * nikt jej nie zmienił. Rzutu na tabelę ran nie cofa. Każdy krok idzie osobno: błąd jednego nie zatrzymuje reszty.
+   * @returns {Promise<{o: object, opis: object, bledy: string[]}>} plan cofnięcia (rules/cofanie.mjs → odwrocenie), opis
+   *          tego, co naprawdę cofnięto (opisCofniecia), i kroki, które się nie udały
    */
   async cofnijZmiany(zapis) {
-    const o = odwrocenie(zapis, this.migawka());
+    const obecna = this.migawka();
+    const o = odwrocenie(zapis, obecna);
+    const bledy = [];
+    const krok = async (nazwa, fn) => {
+      try { await fn(); } catch (err) { console.error(`${SYSTEM_ID} | cofanie: ${nazwa}`, err); bledy.push(nazwa); }
+    };
     const pola = { fizyczne: "system.zdrowie.fizyczne", obuchowe: "system.zdrowie.obuchowe", zatrucie: "system.zatrucie.wartosc", magia: "system.zdrowie.magia" };
     const zmiany = {};
     for (const [k, v] of Object.entries(o.pule)) if (pola[k]) zmiany[pola[k]] = v;
-    if (o.cele) zmiany["system.walka.cele"] = o.cele.wartosc ? JSON.parse(o.cele.wartosc) : [];
+    let celowanie = 0;
+    if (zapis.celowanie) {
+      const c = cofnijCelowanie(this.system.walka?.cele ?? [], zapis.celowanie.cel, zapis.celowanie.ile);
+      if (c.cofniete) { zmiany["system.walka.cele"] = c.lista; celowanie = c.cofniete; }
+    }
     if (o.pamiec?.wartosc) zmiany[`flags.${SYSTEM_ID}.pamiec`] = o.pamiec.wartosc;
-    if (Object.keys(zmiany).length) await this.update(zmiany);
-    if (o.pamiec && !o.pamiec.wartosc) await this.unsetFlag(SYSTEM_ID, "pamiec");
+    if (Object.keys(zmiany).length) await krok("pule", () => this.update(zmiany));
+    if (o.pamiec && !o.pamiec.wartosc) await krok("pamiec", () => this.unsetFlag(SYSTEM_ID, "pamiec"));
     for (const [id, p] of Object.entries(o.stany)) {
       const efekt = this.efektStanu(id);
-      if ((efekt ? EleoraActor.poziomEfektu(efekt) : 0) !== p) await this.#ustawOsobny(id, p);
+      if ((efekt ? EleoraActor.poziomEfektu(efekt) : 0) !== p) await krok("stany", () => this.#ustawOsobny(id, p));
     }
-    if (o.usunKrwawienia.length) await this.deleteEmbeddedDocuments("ActiveEffect", o.usunKrwawienia);
-    if (o.usunEfekty.length) await this.deleteEmbeddedDocuments("Item", o.usunEfekty);
-    if (o.przywrocEfekty.length) await this.createEmbeddedDocuments("Item", o.przywrocEfekty, { keepId: true });
-    if (o.zdejmijUmieranie) await this.unsetFlag(SYSTEM_ID, "umierajacy");
-    if (o.zdejmijMartwy) await this.toggleStatusEffect("martwy", { active: false });
-    return o;
+    if (o.zdejmijNieprzytomnosc) await krok("nieprzytomnosc", () => this.#ustawOsobny("nieprzytomnosc", 0));
+    const krwawienia = o.usunKrwawienia.filter(id => this.effects.has(id));
+    if (krwawienia.length) await krok("krwawienie", () => this.deleteEmbeddedDocuments("ActiveEffect", krwawienia));
+    if (o.usunEfekty.length) await krok("efekty", () => this.deleteEmbeddedDocuments("Item", o.usunEfekty));
+    if (o.przywrocEfekty.length) await krok("efekty", () => this.createEmbeddedDocuments("Item", o.przywrocEfekty, { keepId: true }));
+    if (o.zdejmijUmieranie) await krok("umieranie", () => this.unsetFlag(SYSTEM_ID, "umierajacy"));
+    if (o.zdejmijMartwy) await krok("martwy", () => this.toggleStatusEffect("martwy", { active: false }));
+    return { o, opis: opisCofniecia(o, obecna, zapis, { celowanie }), bledy };
   }
 
   /* ---------- Umieranie i tabela ran ---------- */
@@ -474,8 +487,14 @@ export class EleoraActor extends Actor {
       return game.i18n.format("EL.Rana.umieraBezTabeli", { nazwa: this.name });
     }
     await this.setFlag(SYSTEM_ID, "umierajacy", { miejsce: miejsce ?? null, najnizsze: zdrowie });
-    // Krwawienie umierającego to nie otrzymany stan: atuty go nie zatrzymają.
-    if (!this.maStan("krwawienie")) await this.nalozKrwawienie({ poziom: 1, bezAtutow: true });
+    // Krwawienie umierającego to nie otrzymany stan: atuty go nie zatrzymają. Jego id zostaje przy umieraniu, żeby
+    // cofnięcie z czatu (rules/cofanie.mjs) zdjęło je razem z umieraniem.
+    if (!this.maStan("krwawienie")) {
+      const byly = new Set(this.krwawienia.map(k => k.id));
+      await this.nalozKrwawienie({ poziom: 1, bezAtutow: true });
+      const nowe = this.krwawienia.find(k => !byly.has(k.id));
+      if (nowe) await this.setFlag(SYSTEM_ID, "umierajacy", { ...this.umierajacy, krwawienie: nowe.id });
+    }
     return game.i18n.format("EL.Rana.umiera", { nazwa: this.name, trudnosc: trudnoscTamowania(this.krwawienia) });
   }
 
@@ -632,12 +651,17 @@ export class EleoraActor extends Actor {
     return true;
   }
 
-  /** Celowanie +1 na przeciwniku z karty ataku, bez kosztu (Rozpoznanie Gruntu). `cel`: wpis celu z karty ataku. */
+  /**
+   * Celowanie +1 na przeciwniku z karty ataku, bez kosztu (Rozpoznanie Gruntu). `cel`: wpis celu z karty ataku.
+   * @returns {Promise<number>} o ile poziomów urosło Celowanie (0 na limicie), do cofnięcia z czatu
+   */
   async celowanieZTrafienia(cel) {
+    const bylo = znajdzWpis(this.system.walka.cele, cel)?.poziom ?? 0;
     const cele = dodajCelowanie(this.system.walka.cele, cel, { limit: this.limitCelowania });
     const poziom = znajdzWpis(cele, cel).poziom;
     await this.update({ "system.walka.cele": cele });
     await naCzat(game.i18n.format("EL.Czat.celowanie", { nazwa: this.name, cel: EleoraActor.nazwaCelu(cel), poziom }), { aktor: this });
+    return Math.max(0, poziom - bylo);
   }
 
   /** Najwięcej Celowania na jednym przeciwniku (zwykle 3, atuty zmieniają: limit „celowanie”). */

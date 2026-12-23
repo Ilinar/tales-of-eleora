@@ -4,7 +4,7 @@
  */
 import { SYSTEM_ID, IKONY_PRZEDMIOTOW, KOMENDY } from "../config.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { wykonajUMG, zarejestrujWKolejce, uprawniony } from "../czat/socket.mjs";
+import { wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "../czat/socket.mjs";
 import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../czat/cofanie.mjs";
 import {
   partnerzyWiezi, policzAtakKomendy, efektyOdWlascicieli, kluczWiezi, odnowicSmierc, OBRAZENIA_WIEZI, OBRAZENIA_SMIERCI, TRUDNOSC_WOLI_SMIERCI,
@@ -185,7 +185,10 @@ async function zadajZWiezi({ wiadomosc, uuid }, nadawca) {
   const zrobione = message.getFlag(SYSTEM_ID, "wiezZrobione") ?? [];
   if (zrobione.includes(klucz)) return;
   const cel = await fromUuid(uuid);
-  if (!cel?.zadajObrazenia || !uprawniony(nadawca, uuid)) return;
+  // Dane więzi są we flagach wiadomości: liczą się tylko wiadomości MG albo właściciela strony, która dostała obrażenia.
+  if (!autorWiarygodny(message, dane.od)) return;
+  // Bez MG w grze gracz zadaje u siebie: musi móc zmienić postać i wiadomość, inaczej przycisk zostaje.
+  if (!cel?.zadajObrazenia || !uprawniony(nadawca, uuid) || !wykonawcaMoze(uuid) || !wiadomoscDoZapisu(message)) return;
   await message.setFlag(SYSTEM_ID, "wiezZrobione", [...zrobione, klucz]);
   const smierc = dane.smierc;
   const ile = smierc ? OBRAZENIA_SMIERCI : OBRAZENIA_WIEZI;
@@ -225,7 +228,8 @@ export function podepnijWiez(message, html) {
     b.addEventListener("click", async ev => {
       ev.preventDefault();
       b.disabled = true;
-      try { await akcja(); } finally { if (!klucz) b.disabled = false; }
+      // Wykonane tutaj i odrzucone (bez MG, cudza wiadomość): przycisk wraca. Po zadaniu wiadomość i tak rysuje się od nowa.
+      try { await akcja(); } finally { if (!klucz || game.user.isActiveGM || !game.users.activeGM) b.disabled = false; }
     });
     przyciski.append(b);
   };

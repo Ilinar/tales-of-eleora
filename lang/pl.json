@@ -187,7 +187,25 @@
       "zdjeteKrwawienia": "zdjęte Krwawienia: {ile}",
       "zdjeteEfekty": "zdjęte efekty: {efekty}",
       "zyje": "postać znów żyje",
-      "tabelaRan": "Postać przestaje umierać. Jeśli rzucono już na tabelę ran, popraw jej wynik ręcznie."
+      "celowanie": "Celowanie −{ile}",
+      "pamiecZostala": "pamięć walki została bez zmian (zmieniła się od kliknięcia)",
+      "nicDoCofniecia": "nic się nie zmieniło",
+      "tabelaRan": "Postać przestaje umierać. Jeśli rzucono już na tabelę ran, popraw jej wynik ręcznie.",
+      "przypomnij": "MG: po cofnięciu leczenia {nazwa} ma 0 Zdrowia albo mniej. Rozstrzygnij utratę przytomności i umieranie.",
+      "brakPostaci": "Nie da się cofnąć: postaci {nazwa} już nie ma.",
+      "brakZapisu": "Tego nie da się już cofnąć: nie ma zapisu zmian albo cofnąć może tylko MG i osoba, która kliknęła.",
+      "bledy": "Cofanie u {nazwa} nie udało się w całości. Popraw ręcznie: {kroki}.",
+      "krok": {
+        "pule": "obrażenia, Zatrucie, Magiczne Leczenie i Celowanie",
+        "pamiec": "pamięć walki",
+        "stany": "stany",
+        "nieprzytomnosc": "Nieprzytomność",
+        "krwawienie": "Krwawienia",
+        "efekty": "efekty czasowe",
+        "umieranie": "umieranie",
+        "martwy": "stan Martwy",
+        "przycisk": "przycisk na karcie w czacie"
+      }
     },
 
     "Reakcja": {

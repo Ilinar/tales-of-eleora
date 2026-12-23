@@ -18,7 +18,7 @@ import { efektOkrzyku } from "../rules/magia.mjs";
 import { etykietaCelu } from "../apps/arkusz-przedmiotu.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { kartaZWiadomosci, ocenKarte, wynikCelu, zadajZKarty } from "../czat/karty.mjs";
-import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, wKolejceZastosowan, uprawniony } from "../czat/socket.mjs";
+import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, wKolejceZastosowan, uprawniony, autorWiarygodny, wykonawcaMoze } from "../czat/socket.mjs";
 import { zapiszZastosowanie, zarejestrujRodzajCofania, wpisyZastosowan, utworzNapis, oznaczCofnieteSamo, cofnietoSamo } from "../czat/cofanie.mjs";
 
 const L = k => game.i18n.localize(k);
@@ -205,10 +205,15 @@ function naloz(dane, nadawca) {
     const nr = dane.nr ?? 0;
     const d = daneZWiadomosci(message)[nr];
     if (!d || !zAtakuSpelniony(d)) return;
+    // Samoczynne nakładanie: efekt cofnięty prawym klikiem nie wraca (sprawdzone tuż przed nałożeniem, w kolejce).
+    if (dane.samo && cofnietoSamo(message, kluczNalozenia(dane.cel, nr))) return;
+    // Dane efektu są we flagach wiadomości: liczą się tylko wiadomości MG albo właściciela używającego (albo celu).
+    if (!autorWiarygodny(message, d.aktor, dane.cel)) return;
     const p = przeliczDlaCelu(message, d, nr, dane.cel, dane.razy);
     const nalozono = [...(message.getFlag(SYSTEM_ID, "nalozono") ?? []), ...(wykonane.get(message.id) ?? [])];
     if (p.pusty || zrobioneNa(nalozono, p, dane.cel, nr)) return;
-    if (!uprawniony(nadawca, d.aktor, dane.cel)) return;
+    // Bez MG w grze gracz nakłada u siebie i nie zmieni cudzego celu: przycisk zostaje.
+    if (!uprawniony(nadawca, d.aktor, dane.cel) || !wykonawcaMoze(dane.cel)) return;
     if (await nalozNaAktora(message, { ...dane, nr }, p, juzNalozono(nalozono, dane.cel, nr), nadawca)) {
       wykonane.set(message.id, [...(wykonane.get(message.id) ?? []), p.klucz]);
     }
@@ -326,11 +331,23 @@ export function zarejestrujEfektyCzasowe() {
   zarejestrujWKolejce("nalozEfekt", naloz);
   zarejestruj("nalozono", oznaczNalozony);
   // Cofnięcie prawym klikiem (czat/cofanie.mjs): zapis „już nałożono” znika i przycisk „Nałóż” wraca.
+  // Znacznik samoczynnego nakładania przed zdjęciem „już nałożono”: zmiana wiadomości uruchamia nakładanie, które musi
+  // go już widzieć.
   zarejestrujRodzajCofania("efekt", async (message, { dane }) => {
     wykonane.set(message.id, (wykonane.get(message.id) ?? []).filter(k => k !== dane.klucz));
-    await kolejkaOznaczen;
-    await message.setFlag(SYSTEM_ID, "nalozono", (message.getFlag(SYSTEM_ID, "nalozono") ?? []).filter(k => k !== dane.klucz));
     await oznaczCofnieteSamo(message, kluczNalozenia(dane.cel, dane.nr));
+    await kolejkaOznaczen;
+    if (message.isOwner) await message.setFlag(SYSTEM_ID, "nalozono", (message.getFlag(SYSTEM_ID, "nalozono") ?? []).filter(k => k !== dane.klucz));
+  });
+  // `wykonane` czeka tylko, aż zapis trafi do wiadomości. Potem liczy się sama wiadomość, więc cofnięcie (także
+  // w innej przeglądarce) nie zostawia tu zapisu, który blokowałby ponowne nałożenie.
+  Hooks.on("updateChatMessage", message => {
+    const lista = wykonane.get(message.id);
+    if (!lista) return;
+    const wWiadomosci = message.getFlag(SYSTEM_ID, "nalozono") ?? [];
+    const zostaja = lista.filter(k => !wWiadomosci.includes(k));
+    if (zostaja.length) wykonane.set(message.id, zostaja);
+    else wykonane.delete(message.id);
   });
 }
 
@@ -405,7 +422,7 @@ async function nalozSamo(message) {
     for (const { id } of wynikCelu(karta, c)?.stany ?? []) {
       if (c.zastosowano?.[id] || cofnietoSamo(message, `bron|${cel}|${id}`)) continue;
       if (pierwszaProba(`${message.id}|bron|${cel}|${id}`)) {
-        await wKolejceZastosowan(() => zadajZKarty({ wiadomosc: message.id, cel, stan: id }, game.user.id));
+        await wKolejceZastosowan(() => zadajZKarty({ wiadomosc: message.id, cel, stan: id, samo: true }, game.user.id));
       }
     }
   }
