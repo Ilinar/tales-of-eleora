@@ -259,11 +259,12 @@ export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z =
     return wynik;
   }
 
-  // Rzut w miejsce: test Alchemii z Trudnością 4, potem gdzie spadł preparat.
+  // Rzut w miejsce: test Alchemii z Trudnością 4, potem gdzie spadł preparat. Preparat spada zawsze (nieudany rzut
+  // tylko go odchyla), więc „Nałóż” zostaje także po porażce (mimoPorazki, efekty-czasowe.mjs → stanKarty).
   const wynik = await przeprowadzTest(aktor, {
     tytul: nazwa, podtytul: L("EL.Rzut.wMiejsce"), szybki, domyslnaTrudnosc: TRUDNOSC_RZUTU,
     wiersze: wierszeTestu(aktor, { atrybut: "intelekt", umiejetnosc: "alchemia" }),
-    dodatki: { img: receptura.img, opis: opisReceptury ? `<p>${e(opisReceptury)}</p>` : "", nakladanie: nakladanie.filter(Boolean), test: { umiejetnosc: "alchemia" },
+    dodatki: { img: receptura.img, opis: opisReceptury ? `<p>${e(opisReceptury)}</p>` : "", nakladanie: nakladanie.filter(Boolean).map(d => ({ ...d, mimoPorazki: true })), test: { umiejetnosc: "alchemia" },
       ...(obszar ? { obszar } : {}) },
     dodatkoweRzuty: [k8]
   });

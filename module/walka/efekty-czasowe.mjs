@@ -327,7 +327,8 @@ function stanKarty(message, d) {
   const karta = message.getFlag(SYSTEM_ID, "karta");
   if (!karta) return zAtakuSpelniony(d) ? { zdany: true, cele: d.cele } : { zdany: false, cele: [] };
   const ocena = ocenKarte(karta);
-  const zdanyTest = karta.atak ? true : ocena.zdany;
+  // mimoPorazki: efekt działa niezależnie od wyniku testu (rzut preparatem w miejsce spada zawsze, tylko się odchyla).
+  const zdanyTest = karta.atak || d.mimoPorazki ? true : ocena.zdany;
   // Okrzyk „za każde N sukcesów” bez choćby jednego Zaliczenia: działa tylko na cele, z którymi wygrał spór
   // (sama stała część efektu), bez „Nałóż na siebie” i „na zaznaczone”.
   const bezZaliczen = karta.okrzyk?.wymagane > 0 && !efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane);
