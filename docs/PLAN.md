@@ -78,8 +78,7 @@ Najdziwniejsze atuty dostają krótki skrypt.
    Litanie, magia emocji), czas wolny i podróż, test ciągły, Oddanie inicjatywy, ekwipunek i zioła ze strony.
 2. **Poprawki i życzenia z testów** (`docs/UWAGI-Z-TESTOW.md`).
 3. **Na komputerze z Foundry i WFRP4e:** obszar kładziony na mapie przez gracza (żetony w środku stają się celami,
-   efekt nakłada „Nałóż”; projekt: `docs/ATUTY-PROJEKT-POZIOM-3.md`) oraz jeden „pusty” atut, który po przeciągnięciu
-   pyta o wariant, jak specjalizacje w WFRP4e. Najpierw podejrzeć oba w WFRP4e.
+   efekt nakłada „Nałóż”; projekt: `docs/ATUTY-PROJEKT-POZIOM-3.md`). Najpierw podejrzeć go w WFRP4e.
 
 Kolejność ustalona z użytkownikiem 2026-12-16:
 1. **Rdzeń**: karta, testy, walka, dwa rodzaje obrażeń, licznik akcji, stany, szkielet atutów (zbudowany, 0.2.1).
@@ -126,6 +125,8 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    - przełącznik sytuacji przy atucie na karcie postaci (pole `warunek`) dla stałych premii z `zawsze: false`;
    - efekt nakładany na cel przyciskiem „Nałóż” (pole `czasowy`) i skrypty dla atutów o jednorazowym działaniu
      (pole `skrypt`, lista `SKRYPTY_ATUTOW`);
+   - pusty atut grupy wariantów, który po dodaniu do postaci pyta o wariant, i pytanie o dopisek do nazwy (pola
+     `warianty` i `doNazwy`, `module/postac/warianty.mjs`), jak specjalizacje w WFRP4e;
    - pamięć walki (`module/rules/pamiec.mjs`): pierwsze trafienie, pierwszy poziom stanu, trafienia w turze;
    - cały Bestiariusz z Księgi Bestii (cechy bestii z efektami, przyciski Akcji Dodatkowych, narzędzie
      `npm run bestie-ze-strony`) i Zwierzęcy Towarzysze (ramka na karcie postaci, Komendy na liście akcji, obrażenia
@@ -138,10 +139,8 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
    Do zrobienia, w tej kolejności (decyzje i projekt: `docs/ATUTY-PROJEKT-POZIOM-3.md`):
    - przycisk „Rzuć” przy preparatach, potem obszar kładziony na mapie przez gracza z karty czatu albo karty postaci
      (jak w WFRP4e: żetony w obszarze stają się celami, efekt nakłada „Nałóż”, obszar może zostać na mapie);
-   - atut z wariantami jako jeden „pusty” atut, który po przeciągnięciu na kartę pyta o wariant (jak specjalizacje
-     w WFRP4e); dziś każdy wariant to osobny atut i tak zostaje do tej pracy.
 
-   Rzeczy z WFRP4e (obszary, wybór wariantu) trzeba najpierw podejrzeć na komputerze, na którym jest ten system. Jak dodawać:
+   Obszary z WFRP4e trzeba najpierw podejrzeć na komputerze, na którym jest ten system. Jak dodawać:
    `docs/ATUTY-PROGRAMISTA.md`; co ile kosztuje i w jakiej kolejności: `docs/ATUTY-OCENA.md`. Premie zależne od sytuacji na start jako pozycja
    do zaznaczenia w oknie rzutu (`zawsze: false`), automatyczny warunek tylko dla częstych przypadków (decyzja
    użytkownika).

@@ -633,10 +633,10 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 - **Zwierzęcy Towarzysze i obszary na mapie** (Pył, Oliwy, Miny, Sztandar): użytkownik podjął decyzje, są w
   `docs/ATUTY-PROJEKT-POZIOM-3.md` (sekcje „Decyzje użytkownika”). To osobna, kolejna praca (`docs/PLAN.md`, etap 7).
   Do jej zrobienia atuty z tej grupy mają sam opis.
-- **Warianty** zostają osobnymi atutami (decyzja użytkownika), także Akt Brawury, Brawurowy Popis, Łzy Svara, Lęk,
-  Łatka, Śluby, Empatyczne Skupienie i 21 usprawnień Sprawności Bojowej. Życzenie na później: atut „pusty”, który po
-  przeciągnięciu na kartę pyta o wariant, jak specjalizacje w systemie WFRP4e (`docs/PLAN.md`, etap 7).
-- **Tatuaż Skorpiona** zostaje pod nazwą ze strony zasad (decyzja użytkownika).
+- **Warianty** zostają osobnymi atutami (decyzja użytkownika), a 18 grup ma też pusty atut, który po dodaniu do
+  postaci pyta o wariant (`CONTRIBUTING.md`, „Atut z wariantami”).
+- **Tatuaż Skorpiona** zostaje pod nazwą ze strony zasad (decyzja użytkownika), więc pusty atut „Tatuaż Mazari” go
+  nie pokazuje.
 - **Ramki bez kosztu:** Stateczna Zasłona, Sowia Strategia, Sowia Pułapka, Morderczy Skok i Błyskawiczny Atak mają
   na stronie ramkę bez kosztu w nawiasie, więc nie staną się przyciskiem na liście akcji i reakcji. Pytanie do autora,
   czy to reakcje.

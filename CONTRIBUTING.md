@@ -571,7 +571,20 @@ premia może mieć `zawsze: false` jak w atucie (wzór: `plemiona/rzeczniacy.md`
 ## Atuty (`cecha`)
 
 Pola: `rodzaj` (plemienna, pozytywna, negatywna, uzytkowa, bojowa, magiczna), `koszt` (PD; w cesze negatywnej tyle PD postać dostaje), `wymagania` (tekst) i opcjonalnie
-`efekty`, `warunek`, `skrypt`, `czasowy` oraz `poczatek`. Atut bez efektów to sam opis: gracz czyta go na karcie, a resztę liczy przy stole.
+`efekty`, `warunek`, `skrypt`, `czasowy`, `poczatek`, `warianty` oraz `doNazwy`. Atut bez efektów to sam opis: gracz czyta go na karcie, a resztę liczy przy stole.
+
+**Atut z wariantami** (Tatuaż Mazari, Kalectwo, Sprawność Bojowa…): każdy wariant to osobny plik z nazwą „Grupa: Wariant”
+(`tatuaz-mazari-zaba.md`), a grupa ma jeszcze jeden pusty atut z polem `warianty`, czyli początkiem nazw wariantów
+(`tatuaz-mazari.md`: `warianty: Tatuaż Mazari`). Gracz dodaje do postaci pusty atut, okno pyta o wariant, a na karcie
+zostaje wybrany wariant. Przycisk „Wpisz własny” daje atut z opisem pustego atutu i nazwą „Grupa: wpisany tekst”.
+Kreator i lista „+” na karcie pokazują tylko pusty atut, a w kompendium pusty atut i warianty leżą w jednym folderze.
+Nowy wariant wystarczy nazwać „Grupa: Wariant”. Nazwy bez dwukropka też działają: `warianty: Lęk przed` łapie
+„Lęk przed Magią”, `warianty: Stado` łapie „Stado Hyżar”. Pusty atut musi mieć co najmniej dwa warianty, inaczej
+`npm run build-packs` zgłosi błąd.
+
+**Pytanie do nazwy** (`doNazwy`): gdy atut każe coś wybrać, a wybór nie zmienia działania (rodzaj Pancerza, emocja),
+wpisz pytanie, np. `doNazwy: "Jaki rodzaj Pancerza wybierasz?"`. Po dodaniu do postaci okno zada je, a odpowiedź
+trafi do nazwy w nawiasie: „Specjalizacja w Pancerzu (lekki)”. Wzór: `specjalizacja-w-pancerzu.md`.
 
 **Skrypt** (`skrypt`): gotowe działanie zapisane w kodzie systemu, dla atutu, którego nie da się opisać efektami. Skrypt
 nie ma ustawień: w oknie atutu wybiera się go z listy, a w pliku wpisuje jego nazwę. Nowy skrypt dopisuje programista.

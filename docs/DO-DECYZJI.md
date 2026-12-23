@@ -372,3 +372,15 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Wybuch Salamandry** to podstawowa Oliwa (3 tury) na polu, które gracz wskaże po natarciu. Karta natarcia przy
   Tatuażu Salamandry ma też „Nałóż na zaznaczone” z efektem Oliwy (do Marszu Ognia). Zmiana:
   `module/walka/preparaty.mjs`, `uzyjPreparatu`.
+
+## Atuty z wariantami
+
+- **Podfoldery grup w kompendium.** Pusty atut i jego warianty leżą w jednym folderze („Cechy negatywne › Kalectwo”).
+  Inna możliwość: warianty w folderze rodzaju, jak inne atuty. Zmiana: `grupujWarianty` w `tools/build-packs.mjs`.
+- **Zamknięcie okna wyboru** nic nie dodaje. Inna możliwość: pusty atut zostaje na karcie, a gracz wybiera wariant
+  później. Zmiana: `pytajOWariant` w `module/postac/warianty.mjs`.
+- **„Wpisz własny”** daje atut z opisem pustego atutu, bez efektów, a lista nie pokazuje wariantów, które postać już ma.
+  Inna możliwość: pokazywać też posiadane (np. drugie takie samo Kalectwo). Zmiana: `wybierzWariant` w
+  `module/postac/warianty.mjs`.
+- **Bestia** nie dostaje pytania o wariant, więc na jej liście „+” są same warianty. Zmiana: `trzebaPytac` w
+  `module/postac/warianty.mjs` i `wybierzPrzedmiot` w `module/postac/rozwoj.mjs`.

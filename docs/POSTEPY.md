@@ -315,8 +315,16 @@ i Pewne Parowanie Wojownika. Pozostałe sprawdźcie przy stole.
 ### Atuty (sprawdzone automatem w Foundry)
 Kompendium **Atuty** ma wszystkie atuty ze strony zasad, w folderach: Cechy pozytywne, Cechy plemienne, Cechy
 negatywne, Zdolności ogólne, Zdolności bojowe, Zdolności magiczne i Szkoły Fechtunku. Atut z wariantami (Tatuaż Mazari,
-Kalectwo, Dotknięty Mgłą, Sprawność Bojowa…) to kilka osobnych atutów, po jednym na wariant. Co działa w danym atucie,
-mówi zdanie „W Foundry: …” na końcu jego opisu; „system tego nie liczy” znaczy, że pilnuje gracz albo MG.
+Kalectwo, Dotknięty Mgłą, Sprawność Bojowa…) to kilka osobnych atutów, po jednym na wariant, i jeden pusty atut grupy,
+np. „Kalectwo”. Co działa w danym atucie, mówi zdanie „W Foundry: …” na końcu jego opisu; „system tego nie liczy”
+znaczy, że pilnuje gracz albo MG.
+
+**Pusty atut (do sprawdzenia):** przeciągnij „Sprawność Bojowa” z kompendium na postać. Okno pokazuje warianty,
+a po wyborze na karcie jest wybrany wariant z działaniem; zamknięcie okna nic nie dodaje. Sprawdź „Wpisz własny”
+(np. „Lęk” → „Lęk przed pająkami”), „Stado” i „Lęk” (warianty bez dwukropka w nazwie) oraz atut z pytaniem do nazwy:
+„Specjalizacja w Pancerzu” pyta o rodzaj i daje „Specjalizacja w Pancerzu (lekki)”. W kreatorze i pod „+” na karcie
+każda grupa ma jedną pozycję z zakresem kosztu (Kalectwo: „+10–50 PD”), a wariant przeciągnięty prosto z kompendium
+wchodzi bez pytania. W kompendium pusty atut i warianty leżą we wspólnym podfolderze.
 
 **Przygotowanie komputera do testów:** `git pull`, `npm run build-packs`, `npm run deploy`, w świecie włączony moduł
 z treścią zasad. Folder „Zdolności użytkowe” nazywa się teraz „Zdolności ogólne” (także sekcja na karcie postaci):

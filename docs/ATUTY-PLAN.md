@@ -16,7 +16,8 @@ Co już zrobione, a co czeka, pokazuje lista kontrolna `docs/ATUTY-STAN.md`.
   pokazuje wtedy tylko, który kod atut uruchamia, a opis zostaje do edycji.
 - Atut z wariantami (Tatuaż Mazari, Kalectwo, mutacje Dotkniętego Mgłą, Smolne Maski, Stado, Zaszczytne Blizny,
   Rzemiosło, Czekota, Wychowanek Akademii, techniki Szkół Fechtunku) to osobny atut na każdy wariant, np.
-  „Tatuaż Mazari: Żaba”.
+  „Tatuaż Mazari: Żaba”. Każda grupa wariantów poza Szkołami Fechtunku ma też pusty atut, który po dodaniu do
+  postaci pyta o wariant (pole `warianty`, `CONTRIBUTING.md`).
 - Plan i lista kontrolna leżą w repozytorium, bo praca może skończyć się na innym komputerze.
 
 ## Jak praca idzie: partiami
@@ -33,7 +34,7 @@ Błąd w jednej partii nie psuje reszty, a po przerwie praca rusza od pierwszej 
 ## Przygotowanie
 
 - Narzędzie `npm run atuty-ze-strony` czyta stronę zasad i zapisuje szkielety plików `content/atuty/<nazwa>.md`:
-  nazwa, rodzaj, koszt, wymagania i opis ze strony. Warianty rozbija na osobne atuty, Szkoły Fechtunku i ich
+  nazwa, rodzaj, koszt, wymagania i opis ze strony. Warianty rozbija na osobne atuty i zapisuje pusty atut grupy, Szkoły Fechtunku i ich
   techniki zapisuje w `content/atuty/szkoly-fechtunku/`. Istniejących plików nigdy nie nadpisuje.
   - `npm run atuty-ze-strony -- --lista`: wszystkie atuty ze strony, kategoria, koszt, plik i czy już jest;
   - `npm run atuty-ze-strony -- --kategoria negatywna`: szkielety całej kategorii (pozytywna, plemienna,
