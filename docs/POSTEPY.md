@@ -691,7 +691,7 @@ Sprawdźcie, czy wszystkie napisy da się wygodnie przeczytać, w jasnym i w cie
   same. Na razie stan ustawia się klikiem na znaczku.
 - Karta bestii nie śledzi ładowania. Przy broni palnej bestii czat tylko ostrzega o zacięciu.
 
-### Okrzyki wpisane w Foundry i atuty Okrzyków (jeszcze niesprawdzone w Foundry)
+### Okrzyki wpisane w Foundry i atuty Okrzyków (sprawdzone automatem w Foundry)
 - Kompendium „Okrzyki” ma 20 okrzyków, tak jak wpisano je w Foundry. Doszło 7 okrzyków z atutów: Tam!, Przerażający
   Ryk, Przewodzenie, Przywołanie, Prowokacja, Pomoc i Przerażenie. Do Ataku ma teraz „Nałóż” z kością do Ataku.
 - **Atut sam dodaje swój okrzyk.** Dodajcie postaci atut Pomoc: na karcie pojawia się okrzyk Pomoc, a na liście akcji
