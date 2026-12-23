@@ -195,6 +195,14 @@ Hooks.on("createActiveEffect", smiercWiezi);
 // Uleczona strona więzi znów może zginąć z ogłoszeniem (flaga „smiercWiezi”).
 Hooks.on("updateActor", (aktor, zmiany, opcje, userId) => { if (foundry.utils.hasProperty(zmiany, "system.zdrowie")) odnowWiez(aktor, userId); });
 Hooks.on("deleteActiveEffect", (efekt, opcje, userId) => { if (efekt.statuses?.has("martwy")) odnowWiez(efekt.parent, userId); });
+// Ramka „Zwierzęcy Towarzysze” pokazuje prawa, imię, portret i Zdrowie bestii: otwarta karta właściciela odświeża się po ich zmianie.
+Hooks.on("updateActor", (bestia, zmiany) => {
+  if (bestia.type !== "bestia" || bestia.isToken) return;
+  if (!["ownership", "system.zdrowie", "name", "img"].some(k => foundry.utils.hasProperty(zmiany, k))) return;
+  for (const app of foundry.applications.instances.values()) {
+    if (app.rendered && app.document?.system?.towarzysze?.includes(bestia.uuid)) app.render();
+  }
+});
 
 /**
  * Tabela ran: gdy z umierającej postaci zniknie ostatnie Krwawienie (zatamowanie, HUD, karta), sprawdza się ranę.
