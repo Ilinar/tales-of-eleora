@@ -35,7 +35,7 @@ Każdego dnia możesz z resztek przygotować jedną znaną sobie recepturę Pier
 
 Możesz użyć Preparatu w ramach reakcji (za wyjątkiem preparatów wymagających Ataku).
 
-*W Foundry: na liście reakcji jest przycisk „Zawsze pod ręką”. Wybierz w nim recepturę z karty (bez Pyłów, Petard i Rac, bo wymagają Ataku), a postać zużyje Reakcję. Gdy na karcie jest wpisana liczba sztuk, spada o 1. Czat pokazuje opis preparatu i przycisk „Nałóż”, jeśli receptura ma efekt. Sam zdecyduj, na kogo działa preparat.*
+*W Foundry: na liście reakcji jest przycisk „Zawsze pod ręką”. Wybierz w nim recepturę z karty (bez Pyłów, Petard i Rac, bo wymagają Ataku; Cień od poziomu 2, Bomba Dymna, może wybrać też Pył), a postać zużyje Reakcję. Gdy na karcie jest wpisana liczba sztuk, spada o 1. Czat pokazuje opis preparatu i przycisk „Nałóż”, jeśli receptura ma efekt. Sam zdecyduj, na kogo działa preparat.*
 
 ## Poziom 3 – Czeladnicza Receptura
 

@@ -662,6 +662,14 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `sztandar` | okno Okrzyku ma pozycję „Na Sztandar” (cele: wszyscy w obszarze Sztandaru, promień według poziomu typu: 1, 2, 3 m), a lista akcji pozycję „Wbij albo podnieś Sztandar” | `archetypy/herold/chorazy.md` |
 | `silaSymbolu` | Okrzyk na Sztandar ma też ramki „Nałóż” z 1 kością do Ataku albo do Obrony | `archetypy/herold/chorazy.md` |
 | `celowaPiesn` | Okrzyki z Pieśni rozchodzą się od żetonu wskazanego przy Pieśni | `archetypy/herold/minstrel.md` |
+| `bombaDymna` | w reakcji Zawsze pod ręką można wybrać też Pył; wtedy reakcja to rzut Pyłem (test, „Nałóż”, „Połóż obszar”) | `archetypy/alchemik/cien.md` |
+| `ostrzePylu` | gdy żeton atakującego stoi w obszarze Pyłu, okno ataku ma zaznaczone Zaskoczenie celu (gracz może je odznaczyć) | `archetypy/alchemik/cien.md` |
+| `proszenie` | atak z ramki: przed atakiem wybór Pyłu, trafieni dostają „Nałóż” z jego efektem, a karta ataku przycisk „Połóż obszar” na jedno pole | `archetypy/alchemik/mazari.md` (Motyl) |
+| `taniecMotyla` | atak z ramki na dowolnie wiele celów; przed oknem ataku system wskazuje jako cele żetony w obszarach Pyłu w zasięgu broni, bez sojuszników | `archetypy/alchemik/mazari.md` (Motyl) |
+| `zioniecie` | pozycja listy akcji to test Alchemii z wybraną Oliwą (zużywa sztukę); karta ma „Połóż obszar” ze stożkiem o długości 1 m za każdy sukces i „Nałóż na zaznaczone” z efektem Oliwy | `archetypy/alchemik/piroman.md` |
+| `trujacyRzyg` | jak `zioniecie`, ale z wybraną trucizną i bez zużycia sztuki | `archetypy/alchemik/mazari.md` (Żaba) |
+| `jezykPlomieni` | pozycja listy akcji to test Walki Wręcz; karta ma „Połóż obszar” z linią 1 m za każde 2 sukcesy i „Nałóż na zaznaczone” z efektem Oliwy z Tatuażu Salamandry (bez natarcia tylko ostrzeżenie) | `archetypy/alchemik/mazari.md` (Salamandra) |
+| `wybuchSalamandry` | karta natarcia Oliwą przy Tatuażu Salamandry ma też „Połóż obszar” z podstawową Oliwą na polu postaci | `archetypy/alchemik/mazari.md` (Salamandra) |
 | `kleszcze` | gdy postać i jej towarzysz trafią w tej turze tego samego przeciwnika, czat pisze o darmowej reakcji Skoku | `archetypy/wladca-bestii/pan-kotow.md` |
 | `przyneta` | gdy postać trafi w tej turze przeciwnika, okno ataku jej towarzysza ma zaznaczoną pozycję „Flanka” | `archetypy/wladca-bestii/sokolnik.md` |
 

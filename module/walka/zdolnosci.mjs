@@ -22,6 +22,7 @@ import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { zdarzeniaDzialania } from "../rules/ulgi.mjs";
 import { wskazaneNieObok } from "./polozenie.mjs";
 import { uzyjZdolnosciObszaru } from "./obszary-okrzyki.mjs";
+import { czyZdolnoscZObszarem, zdolnoscZObszarem, przedAtakiemZObszarem } from "./obszary-zdolnosci.mjs";
 
 let podstawowe = [];
 
@@ -139,6 +140,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     return rzucPreparat(aktor, { rodzaj: podpalenie ? "oliwa" : "petarda", z, podpalenie, zmylka: !podpalenie, szybki,
       koszt: ["akcja", "reakcja", "darmowa"].includes(z.koszt?.rodzaj) ? z.koszt.rodzaj : "akcja" });
   }
+  // Zionięcie, Trujący Rzyg, Język Płomieni: test, potem stożek albo linia na mapie (walka/obszary-zdolnosci.mjs).
+  if (czyZdolnoscZObszarem(skryptRzutu)) return zdolnoscZObszarem(aktor, z, skryptRzutu, { szybki });
 
   // Pozycja, która wydaje Kość Brawury albo Łzę Svara: bez zasobu tylko komunikat. Atak i Celowanie płacą dopiero
   // po wykonaniu (przerwane okno nic nie zabiera), reszta od razu.
@@ -171,6 +174,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     // `skrypt`: skrypt atutu, z którego jest ramka (Tysiąc Cięć zmienia pulę i obrażenia ataku).
     const zdolnosc = z.grupa === "podstawowe" ? null
       : { nazwa: z.nazwa, opis: z.opis, nakladanie: nakladanieZdolnosci(aktor, item), skrypt: item?.system?.skrypt ?? "", itemId: item?.id ?? "" };
+    // Prószenie, Taniec Motyla: Pył na mapie (walka/obszary-zdolnosci.mjs).
+    if (zdolnosc && !(await przedAtakiemZObszarem(aktor, zdolnosc, bron, { szybki }))) return null;
     // Atak Okazyjny: wydana Reakcja albo darmowy Atak Okazyjny z atutu (atuty z warunkiem „okazyjny”, np. Kolce);
     // atak za Reakcję (Mordercze Tempo, Pikujący Sokół) nim nie jest.
     const okazyjny = atakOkazyjnyZdolnosci(z, rodzaj);

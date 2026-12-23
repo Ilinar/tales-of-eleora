@@ -258,6 +258,15 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
      Przyjęte: też akcja Interakcji. **Do Sztandaru!**: czy 3 sukcesy (zdany test) dają już ruch o 1 m dłuższy?
      Przyjęte: tak, ruch jest dłuższy o tyle metrów, ile Zaliczeń ma karta.
 108. **Potężny Wybuch** (Saper, poziom 8): o ile rosną strefy wybuchu? Przyjęte: o 1 m każda.
+109. **Rozlanie i Pożar** (Piroman, poziomy 3 i 9): o ile każde z nich powiększa obszar Oliwy? Przyjęte: o 1 m
+     promienia każde.
+110. **Zionięcie, Trujący Rzyg i Język Płomieni**: czy postacie w stożku albo linii bronią się Obroną? Czy Zionięcie
+     zużywa Oliwę, a Trujący Rzyg truciznę? Przyjęte: bez Obrony, efekt dostaje każdy w obszarze; Zionięcie zużywa
+     jedną Oliwę, Trujący Rzyg nie zużywa trucizny.
+111. **Taniec Motyla** (Mazari, Motyl, poziom 7): czy chodzi o każdy Pył na mapie, czy tylko o Pył Mazari? Czy
+     atakuje też sojuszników w Pyle? Przyjęte: każdy Pył, bez sojuszników.
+112. **Bomba Dymna** (Cień, poziom 2): czy rzut Pyłem w reakcji Zawsze pod ręką zastępuje preparat, czy jest
+     dodatkowo? Przyjęte: zastępuje, reakcja to wtedy rzut Pyłem.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).

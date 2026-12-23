@@ -500,8 +500,8 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 ### Etap 4.5: Zdolności bojowe (R–Ż)
 
 - [x] Ukryta Mina (`ukryta-mina.md`)
-- [x] Roznoszenie Pyłu (`roznoszenie-pylu.md`): sam opis; obszary na mapie czekają na decyzję
-- [x] Rozpylanie (`rozpylanie.md`): sam opis; obszary na mapie czekają na decyzję
+- [x] Roznoszenie Pyłu (`roznoszenie-pylu.md`): akcja na liście, dodatkowe pola Pyłu gracz kładzie sam (etap 8)
+- [x] Rozpylanie (`rozpylanie.md`): akcja na liście, dodatkowe pola Pyłu gracz kładzie sam (etap 8)
 - [x] Rozsypanie (`rozsypanie.md`)
 - [x] Samotny Wilk (`samotny-wilk.md`)
 - [x] Sfora (`sfora.md`): sam opis (ramka przyjmuje wielu towarzyszy, limitu nie pilnuje)
@@ -539,7 +539,7 @@ Bez nowych atutów: ulepsza działanie atutów, które już są.
 - [x] Własna Trucizna (`wlasna-trucizna.md`): sam opis; czeka na Zwierzęcych Towarzyszy
 - [x] Wszystko pod kontrolą (`wszystko-pod-kontrola.md`)
 - [x] Wybrany Przeciwnik (`wybrany-przeciwnik.md`)
-- [x] Wybuch (`wybuch.md`): sam opis; obszary na mapie czekają na decyzję
+- [x] Wybuch (`wybuch.md`): opis, wybuch Pyłu przez panel „Obszary na mapie” (etap 8)
 - [x] Wyczulone Zmysły (`wyczulone-zmysly.md`)
 - [x] Wystarczy Kropla (`wystarczy-kropla.md`)
 - [x] Zasłona Towarzysza (`zaslona-towarzysza.md`): +2 kości w oknie obrony towarzysza, do zaznaczenia

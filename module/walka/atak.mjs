@@ -23,6 +23,7 @@ import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji } from "../rules/celowa
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
 import { zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku } from "../rules/polozenie.mjs";
 import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, sasiadujaZetony, zetonyWokol } from "./polozenie.mjs";
+import { postacWPyle } from "./obszary-zdolnosci.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie } from "../rules/linia.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
 
@@ -348,7 +349,7 @@ function zasiegWrecz(aktor, item, bron, cel) {
 
 /**
  * Położenie żetonów przy ataku (walka/polozenie.mjs): `polozenie` wobec pierwszego celu (null bez mapy), `zaskoczenie`:
- * pozycja Ataku z Zaskoczenia (Cios w Plecy, Przyczajona Czapla; null bez tych skryptów) z celami, które według mapy
+ * pozycja Ataku z Zaskoczenia (Cios w Plecy, Przyczajona Czapla, Ostrze Pyłu; null bez tych skryptów) z celami, które według mapy
  * warunku nie spełniają (`bez`, numery celów), i `uwagi` do okna: cel poza zasięgiem broni białej, atak dystansowy
  * na cel obok, Półmiecz na cel, który nie stoi obok, Cięcie i Zamaszysty Atak na cele, które nie stoją obok ciebie albo
  * obok siebie (śledzi, nie blokuje).
@@ -403,13 +404,18 @@ function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null) {
   }
   const cios = wrecz ? (aktor.system.skrypty ?? []).find(x => x.skrypt === "ciosWPlecy") : null;
   const czapla = wrecz ? (aktor.system.skrypty ?? []).find(x => x.skrypt === "przyczajonaCzapla") : null;
+  // Ostrze Pyłu (Cień): każdy atak postaci, której żeton stoi w obszarze Pyłu, jest z Zaskoczenia (walka/obszary-zdolnosci.mjs).
+  // Warunek dotyczy atakującego, a nie celu: zaznaczona ręcznie pozycja działa na wszystkie cele.
+  const ostrze = (aktor.system.skrypty ?? []).find(x => x.skrypt === "ostrzePylu") ?? null;
+  const wPyle = !!ostrze && postacWPyle(aktor);
   let zaskoczenie = null;
-  if (cios || czapla) {
-    const spelnia = p => (cios && !!p.flanka) || (czapla && !p.obok);
-    const bez = new Set(zPolozenia.flatMap((p, i) => p && !spelnia(p) ? [i] : []));
-    const wszystkie = [cios?.zrodlo, czapla?.zrodlo].filter(Boolean).join(", ");
-    const zrodlo = polozenie ? [cios && polozenie.flanka ? cios.zrodlo : "", czapla && !polozenie.obok ? czapla.zrodlo : ""].filter(Boolean).join(", ") : "";
-    zaskoczenie = { aktywne: !!polozenie && spelnia(polozenie), bez, zrodlo: zrodlo || wszystkie };
+  if (cios || czapla || ostrze) {
+    const spelnia = p => (cios && !!p.flanka) || (czapla && !p.obok) || wPyle;
+    const bez = new Set(cios || czapla ? zPolozenia.flatMap((p, i) => p && !spelnia(p) ? [i] : []) : []);
+    const wszystkie = [cios?.zrodlo, czapla?.zrodlo, ostrze?.zrodlo].filter(Boolean).join(", ");
+    const zrodlo = [polozenie && cios && polozenie.flanka ? cios.zrodlo : "", polozenie && czapla && !polozenie.obok ? czapla.zrodlo : "",
+      wPyle ? ostrze.zrodlo : ""].filter(Boolean).join(", ");
+    zaskoczenie = { aktywne: (!!polozenie && spelnia(polozenie)) || wPyle, bez, zrodlo: zrodlo || wszystkie };
   }
   return { polozenie, zaskoczenie, uwagi, linia };
 }
