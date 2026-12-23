@@ -379,8 +379,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Inna możliwość: warianty w folderze rodzaju, jak inne atuty. Zmiana: `grupujWarianty` w `tools/build-packs.mjs`.
 - **Zamknięcie okna wyboru** nic nie dodaje. Inna możliwość: pusty atut zostaje na karcie, a gracz wybiera wariant
   później. Zmiana: `pytajOWariant` w `module/postac/warianty.mjs`.
-- **„Wpisz własny”** daje atut z opisem pustego atutu, bez efektów, a lista nie pokazuje wariantów, które postać już ma.
-  Inna możliwość: pokazywać też posiadane (np. drugie takie samo Kalectwo). Zmiana: `wybierzWariant` w
+- **„Wpisz własny”** daje atut z opisem pustego atutu, bez efektów, z kosztem wariantów grupy, gdy wszystkie kosztują
+  tyle samo; gdy nie, koszt wpisuje gracz (komunikat mu o tym mówi). Lista nie pokazuje wariantów, które postać już
+  ma. Inna możliwość: pokazywać też posiadane (np. drugie takie samo Kalectwo). Zmiana: `wybierzWariant` w
   `module/postac/warianty.mjs`.
 - **Bestia** nie dostaje pytania o wariant, więc na jej liście „+” są same warianty. Zmiana: `trzebaPytac` w
   `module/postac/warianty.mjs` i `wybierzPrzedmiot` w `module/postac/rozwoj.mjs`.

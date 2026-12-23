@@ -212,8 +212,10 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     // Cechy od plemienia nic nie kosztują i są w kroku „Plemię”.
     const posiadane = this.#posiadane("cecha").filter(i => i.system.rodzaj !== "akcja" && !znacznikPoczatku(i));
     const nazwy = new Set(posiadane.map(i => i.name));
+    // Atut z dopiskiem w nazwie („Mentor (Siła)”) poznajemy po wpisie kompendium, z którego powstał.
+    const zrodla = new Set(posiadane.map(i => i._stats?.compendiumSource).filter(Boolean));
     // Pusty atut zamiast swoich wariantów (rules/warianty.mjs); jego koszt to zakres kosztów wariantów.
-    const wolne = ukryjWarianty(lista).filter(x => x.system.rodzaj !== "akcja" && !nazwy.has(x.nazwa))
+    const wolne = ukryjWarianty(lista).filter(x => x.system.rodzaj !== "akcja" && !nazwy.has(x.nazwa) && !zrodla.has(x.uuid))
       .map(x => czyPusty(x) ? { ...x, kosztTekst: kosztGrupy(wariantyPustego(lista, x)) } : x);
     const porownaj = (a, b) => a.nazwa.localeCompare(b.nazwa, "pl");
     return {
@@ -384,11 +386,14 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     });
   }
 
-  /** Atut z listy; drugi klik w ten sam atut niczego nie dodaje. */
+  /**
+   * Atut z listy; drugi klik w ten sam atut niczego nie dodaje. Pusty atut można dodać znowu, bo daje kolejny wariant
+   * (rules/warianty.mjs); atut z dopiskiem w nazwie poznajemy po wpisie kompendium.
+   */
   static #dodajAtut(ev, el) {
     return this.#poKolei(async () => {
       const item = await fromUuid(el.dataset.uuid);
-      if (!item || this.#posiadane("cecha").some(i => i.name === item.name)) return;
+      if (!item || this.#posiadane("cecha").some(i => i.name === item.name || i._stats?.compendiumSource === item.uuid)) return;
       await this.document.createEmbeddedDocuments("Item", [game.items.fromCompendium(item)]);
     });
   }

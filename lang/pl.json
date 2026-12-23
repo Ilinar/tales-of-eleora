@@ -906,7 +906,8 @@
       "wlasny": "Wpisz własny",
       "wpisz": "Nazwa wariantu:",
       "brak": "Nie ma wariantów do wyboru. Wpisz nazwę wariantu:",
-      "ok": "Dodaj"
+      "ok": "Dodaj",
+      "ustawKoszt": "Warianty tej grupy mają różne koszty. Wpisz koszt atutu „{nazwa}” w jego oknie na karcie postaci."
     },
     "Atut": {
       "koszt": "Koszt (PD)",

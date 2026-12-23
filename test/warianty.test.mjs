@@ -72,3 +72,13 @@ test("treść: każdy pusty atut w content/atuty ma co najmniej dwa warianty", (
     assert.ok(ile >= 2, `${p.plik}: „${p.system.warianty}” ma ${ile} wariantów`);
   }
 });
+
+test("własny wariant: tekst bez przedrostka, wspólny koszt, opis bez dopisku o oknie", async () => {
+  const { tekstWariantu, kosztWlasnego, opisWlasnegoWariantu } = await import("../module/rules/warianty.mjs");
+  assert.equal(tekstWariantu("Rzemiosło", "Rzemiosło: Kowal"), "Kowal");
+  assert.equal(tekstWariantu("Lęk przed", "Lęk przed pająkami"), "pająkami");
+  assert.equal(tekstWariantu("Rzemiosło", " Kowal "), "Kowal");
+  assert.equal(kosztWlasnego([atut("A", { koszt: 20 }), atut("B", { koszt: 20 })]), 20);
+  assert.equal(kosztWlasnego([atut("A", { koszt: 20 }), atut("B", { koszt: 30 })]), null);
+  assert.equal(opisWlasnegoWariantu("<p>Wstęp.</p>\n<p><em>W Foundry: po dodaniu do postaci okno pyta o wariant. Tatuaż Skorpiona…</em></p>"), "<p>Wstęp.</p>");
+});

@@ -74,3 +74,19 @@ export function nazwaWlasnegoWariantu(przedrostek, tekst, nazwyWariantow = []) {
   const bezDwukropka = nazwyWariantow.length > 0 && nazwyWariantow.every(n => n.trim()[p.length] !== ":");
   return bezDwukropka ? `${p} ${t}` : `${p}: ${t}`;
 }
+
+/** Tekst wpisany przez gracza bez przedrostka grupy: „Rzemiosło: Kowal” i „Kowal” dają „Kowal”. */
+export function tekstWariantu(przedrostek, tekst) {
+  const t = String(tekst ?? "").trim(), p = String(przedrostek ?? "").trim();
+  return p && czyWariant(t, p) ? t.slice(p.length + 1).trim() : t;
+}
+
+/** Koszt własnego wariantu: wspólny koszt wariantów grupy albo null, gdy różne (gracz wpisuje go sam). */
+export function kosztWlasnego(warianty) {
+  const koszty = [...new Set(warianty.map(x => Number(x.system?.koszt) || 0))];
+  return koszty.length === 1 ? koszty[0] : null;
+}
+
+/** Opis pustego atutu dla własnego wariantu: bez dopisku, że okno pyta o wariant (na postaci już nie pyta). */
+export const opisWlasnegoWariantu = html =>
+  String(html ?? "").replace(/<p>\s*<em>\s*W Foundry: po dodaniu do postaci okno pyta o wariant[\s\S]*?<\/em>\s*<\/p>\s*/g, "").trim();

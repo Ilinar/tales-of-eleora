@@ -77,7 +77,9 @@ test("pusty atut i jego warianty w podfolderze grupy, błąd przy mniej niż dw�
   ];
   const foldery = new Map(), bledy = [];
   grupujWarianty(atuty, foldery, bledy);
-  const [kalectwo, lek] = [...foldery.values()];
+  const folder = nazwa => [...foldery.values()].find(f => f.name === nazwa);
+  const [kalectwo, lek, rodzaj] = [folder("Kalectwo"), folder("Lęk"), folder("Cechy negatywne")];
+  assert.equal(kalectwo.folder, rodzaj._id, "folder rodzaju powstaje, gdy go brak");
   assert.equal(kalectwo.name, "Kalectwo");
   assert.notEqual(kalectwo.folder, null);
   assert.deepEqual(atuty.slice(0, 3).map(d => d.folder), [kalectwo._id, kalectwo._id, kalectwo._id]);

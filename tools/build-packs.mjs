@@ -109,7 +109,9 @@ export function grupujWarianty(atuty, foldery, bledy) {
     const warianty = atuty.filter(d => !czyPusty({ system: d.system }) && czyWariant(d.name, przedrostek));
     if (warianty.length < 2) bledy.push(`atut „${pusty.name}”: „warianty: ${przedrostek}” pasuje do ${warianty.length} atutów, a powinien do co najmniej dwóch`);
     const rodzaj = folderAtutu(pusty.system.rodzaj ?? "pozytywna");
-    const f = folderKompendium(`${rodzaj.klucz}/${przedrostek}`, pusty.name, "Item", id(`folder:${rodzaj.klucz}`));
+    const nadrzedny = folderKompendium(rodzaj.klucz, rodzaj.nazwa);
+    if (!foldery.has(nadrzedny._id)) foldery.set(nadrzedny._id, nadrzedny);
+    const f = folderKompendium(`${rodzaj.klucz}/${przedrostek}`, pusty.name, "Item", nadrzedny._id);
     foldery.set(f._id, f);
     for (const d of [pusty, ...warianty]) d.folder = f._id;
   }
