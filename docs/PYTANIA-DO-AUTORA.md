@@ -7,6 +7,10 @@ Zanim dopiszesz pytanie, przeszukaj całą stronę: także inne atuty i bestie, 
 Część „Do poprawki w systemie” to sprawy, które strona rozstrzyga inaczej, niż działa system: po poprawce znikają
 z listy. Część „Błędy i sprzeczności na stronie” zbiera to, co trzeba zgłosić autorowi do poprawy tekstu.
 
+To lista robocza. Autor dostaje osobną listę napisaną dla niego: `docs/LISTA-DLA-AUTORA.md`, z mapą numerów
+`docs/LISTA-DLA-AUTORA-MAPA.md` i spisem `docs/LISTA-DLA-AUTORA-SPIS.md`. Nowe pytanie dopisz tutaj, a przed
+wysłaniem listy także tam.
+
 ## Do poprawki w systemie
 
 Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochodzą z https://talesofeleora.com.

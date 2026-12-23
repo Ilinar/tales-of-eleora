@@ -10,7 +10,7 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
   strony, a liczby, które autor zapowiedział zmienić, trzymamy w jednym miejscu. Wątpliwości nie zatrzymują pracy: rozsądny
   wybór, a wątpliwość do `docs/DO-DECYZJI.md` (co wybrano, inne możliwości, gdzie zmienić). Wyciąg zasad:
   `docs/ZASADY-NOTATKI.md`; atuty: plan w `docs/ATUTY-PLAN.md`, postęp
-  w `docs/ATUTY-STAN.md`. Bestiariusz i Zwierzęcy Towarzysze: `docs/BESTIE-STAN.md` (co jest i co zostało opisem); pytania do autora zasad (dopisuj tam każde nowe): `docs/PYTANIA-DO-AUTORA.md`. Instrukcja dla autora treści: `CONTRIBUTING.md`.
+  w `docs/ATUTY-STAN.md`. Bestiariusz i Zwierzęcy Towarzysze: `docs/BESTIE-STAN.md` (co jest i co zostało opisem); pytania do autora zasad (dopisuj tam każde nowe): `docs/PYTANIA-DO-AUTORA.md`, a lista do wysłania autorowi: `docs/LISTA-DLA-AUTORA.md`. Instrukcja dla autora treści: `CONTRIBUTING.md`.
 - Treść archetypów, typów i plemion pochodzi ze strony zasad (karta Roll20 ma w tym przestarzałe dane).
 - Dwa pakiety z jednego repo: system `tales-of-eleora` (kod, karta, kompendia `akcje` i `zasady`) i moduł z treścią
   zasad `tales-of-eleora-core` w `core/` (pozostałe kompendia, manifest `core/module.json`). Kompendium należy do tego
@@ -49,6 +49,8 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
 - `gh` wywołuj pełną ścieżką (`C:\Program Files\GitHub CLI\gh.exe`), jeśli nie ma go w PATH.
 - Commit na `main` po każdej skończonej zmianie po `npm test`, bez pytania; push i tag `v*` tylko na prośbę.
   Cudzej niezacommitowanej pracy nie wciągaj do commita bez pytania. Pracujemy na dwóch komputerach: zaczynaj od `git pull`.
+  Drugi komputer widzi tylko to, co jest w gicie: gotowy wynik pracy (listy, raporty, plany) zapisuj w `docs/`,
+  nigdy tylko w `tmp/` ani `.superpowers/`, które zostają na jednym komputerze.
 - Kolory pergaminu (`--el-tekst`, `--el-szary`, `--el-akcent`) tylko w arkuszach: `.eleora:is(.arkusz-postaci,
   .arkusz-przedmiotu)`, nigdy samo `.eleora`, bo okno testu i czat mają ciemne tło motywu Foundry. Po zmianie CSS
   sprawdź czytelność okien (`templates/okna/test.hbs`) i czatu w ciemnym motywie.
