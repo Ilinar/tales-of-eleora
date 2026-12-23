@@ -758,50 +758,320 @@ Przycisk Ataku Okazyjnego na karcie ataku widzi każdy gracz; sąsiedztwa i Przy
 
 ## Kandydaci do nowego kodu z etapu 4
 
-Zdolności, które w etapie 4 zostały opisem z dopiskiem, bo potrzebują kodu. Partia 4.10 ocenia, które warto zrobić;
-po zrobieniu zdolność dostaje działanie, a jej dopisek się zmienia.
+Zdolności, które w etapie 4 zostały opisem, bo potrzebują nowego kodu. Partie 4.10a, 4.10b… idą po kolei, od
+najtańszej, a każda ma test czystej funkcji w `test/`. Po partii zdolność dostaje działanie i nowy dopisek
+„W Foundry”; partia, która zmienia dane aktorów albo przedmiotów, mówi o tym w opisie.
 
-- Przycisk Ataku Okazyjnego na karcie ataku, na ten sam cel albo po zdarzeniu: Wściekły Atak, Postrach Bitwy, Finta,
-  Mistrz Wojny, W Locie, Zawiązanie Walką, Odpowiedź, Odpowiedz strzałem!, Dobijający strzał, Postawa Strzelecka,
-  Krok w tył, Przygotowany Atak (Psubrat, trafienie psa po Przygotowaniu), Riposta (po udanym Uniku).
-- Reakcja z poziomu archetypu albo typu bez ramki w tekście (efekt `reakcja` działa dziś tylko w atucie i przedmiocie):
-  Moment Słabości (Atak Okazyjny za Reakcję), Pikujący Sokół (Atak Wręcz za Reakcję).
-- Ramka, która od razu otwiera atak (jak Oplucie): Mordercze Tempo, Pogoń, Niepowstrzymana Szarża.
-- Ulga dla działań podstawowych (dziś ulga działa tylko na zdolności z ramek): Ruch w Napadzie (Kharowie, Rzeczniacy)
-  i w Zawsze w Ruchu, Brudne Sztuczki (Zbir, Barania Szarża), Zasłona za Reakcję (Szybka Zasłona), darmowe Dobycie
-  (Zawsze przygotowany, Wymiana rynsztunku), darmowy Odskok (Trofeum z Jelenia, Czmychnięcie).
-- Darmowe działanie na początku walki i ponownie po nokaucie: Napad (Ruch), Odruch (preparat; Mazowie, Rzeczniacy).
-- Dziki Ruch (Turianie, Rzeczniacy): zamiana Akcji na Reakcję i Wyczerpanie jako znacznik do końca następnej tury.
-- Atak z Zaskoczenia bez flanki na mapie, np. warunek „pierwszy atak w turze”: Cios znikąd, Przewaga, Zaskakujący
-  Cios, Niespodziewany Strzał, Błyskawiczne Natarcie; następny atak towarzysza jako Atak z Zaskoczenia: Lot śmierci
-  (Sokolnik), Skrycie (Żmijołap).
-- Kontratak tylko po ataku na towarzysza: Karcenie (Psubrat).
-- Flanka, gdy przeciwnik jest Opleciony: Wężowa Flanka (Żmijołap).
-- Wiadomość o Skoku po nokaucie: Znikające (Pan Kotów).
-- Warunek broni improwizowanej: Przedłużenie Pięści, Tym też potrafię!, W drzazgi! (obrażenia podstawowe i
-  zniszczenie broni po ataku).
-- Atak z obrażeniami z atrybutu zamiast broni: Rogi (podwójna Siła). Atak, który jest testem atrybutu: Uścisk Raka.
-- Darmowy poziom umiejętności z poziomu archetypu: Wzrost Mocy (Herold), Trening Bojowy (Wojownik, Strzelec,
-  Kawalerzysta).
-- Przebicie Pancerza z Przebić („za każde 2 Przebicia omijasz punkt Pancerza”): Czyste Cięcia.
-- Odrzucenie albo ruch przeciwnika z Przebić bez utraty obrażeń: Odrzucający Strzał, Wyparowanie, Odepchnięcie;
-  Przebicia jako metry ruchu atakującego: Żabi Skok.
-- Zasłona tylko przeciw jednej postaci: Przyjęcie.
-- Celowanie na wszystkich wskazanych naraz: Zmysł Zabójcy; na wszystkich przeciwnikach na początku walki:
-  Mistrzowska Szermierka.
-- Zmiana Oznaczenia, gdy przeciwnik Krwawi: Mordercze strzały (Stalomiot).
-- Sterowanie z ramki zapisywane jako Sterowanie (dla zdolności „po Sterowaniu”): Szybkie sterowanie.
-- Obniżenie Odporności celu: Mordercza Celność.
-- Dawki trucizny na broni i dłoniach: Ukłucie, Szczypce, Żądło, Jednomierne nakładanie, Jad, Mistrz Trucia,
-  Do Krwiobiegu. Mniej Zatrucia z preparatów: Perfekcyjne Podanie, Medycyna Węża, Nowy Tatuaż (poziom 8).
-  Obrażenia po dwóch różnych truciznach w turze: Wstrząs.
-- Okrzyki: dodawane na kartę razem z poziomem (Do Obrony!, Do Ataku!, Trafna Obelga); liczniki Okrzyków na celu
-  (Rozegranie, Poskromienie, Blask Odbity, Tu cię mam, Dorżnięcie, Rozbrojenie, Zagubienie); zasięg i limit celów
-  (Doniosły Głos, Dwa Słowa, Trzecia Komenda); przedłużanie efektów po trafieniu i kopiowanie ich na inne cele
-  (Podtrzymanie, Połączenie); zamiana umiejętności tylko w oknie Okrzyku (Prawdziwy Muzyk, Rozdwojony Język).
-- Ruch bez prowokowania Ataków Okazyjnych: Przygotowanie do Ruchu.
-- Okna czasu wolnego (etap 6): Tołhaj, Polowanie, Współpraca, Trochę boli, ale dam radę…, A co u ciebie?,
-  Niespokojna dusza, Krąg Walki, Bagienna Alchemia, Receptura testowa i jej odmiany, Arcyalchemia, Oleum, Hukówka.
+### 4.10a Reakcje, które otwierają atak
+
+Efekt `reakcja` działa też na poziomach archetypu, typu i dróg Mazari (`tools/pola.mjs`, `tools/import-tresci.mjs`;
+w plemieniu nadal nie). Przy `atak: okazyjny` daje Atak Okazyjny jak dziś, a przy `atak: wrecz` albo `dystans` nowe
+wywołanie `atakZaReakcje`: okno ataku, które zużywa Reakcję, ale nie liczy się jako Atak Okazyjny (`okazyjny`
+w `uzyjZdolnosci`, `module/walka/zdolnosci.mjs`); to samo wywołanie dostaje ramka Mordercze Tempo
+w `WYWOLANIA_ZDOLNOSCI`. Ramka Pogoń dostaje wywołanie `pogon`: test Sterowania, a po nim okno Ataku Okazyjnego bez
+drugiej Reakcji. Warunków (dwa ataki w turze, zatruty cel) system nie sprawdza, przypomina je opis pozycji. Mały.
+
+- [ ] Alchemik/Mazari, Droga Żmija, poziom 5 – Moment Słabości (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Sokół, poziom 5 – Pikujący Sokół (`content/archetypy/alchemik/mazari.md`)
+- [ ] Strzelec/Stalomiot, poziom 5 – Mordercze Tempo (`content/archetypy/strzelec/stalomiot.md`)
+- [ ] Kawalerzysta/Turak, poziom 8 – Pogoń (`content/archetypy/kawalerzysta/turak.md`)
+
+### 4.10b Pancerz, Odporność i Przebicia w karcie ataku
+
+Nowy cel `bron: penetracjaPrzebic` z `coIle` (Czyste Cięcia: 1 punkt przebicia Pancerza za każde 2 Przebicia)
+dolicza karta ataku w `wynikCelu` (`module/czat/karty.mjs`), bo Przebicia są znane dopiero po rzucie. Nowy cel
+`celowanie: odpornosc` zmniejsza Odporność celu o wartość za każdy zużyty poziom Celowania, a `policzObrazenia`
+(`module/rules/obrazenia.mjs`) dostaje parametr zmniejszenia Odporności. Nowy skrypt `zabiSkok`: w ataku z tej
+zdolności pozycja Odrzucenia (`odrzucenie`) jest od razu zaznaczona, a karta pisze, o ile metrów może się ruszyć
+atakujący, a nie cel. Mały.
+
+- [ ] Wojownik/Zbrojny, poziom 9 – Czyste Cięcia (`content/archetypy/wojownik/zbrojny.md`)
+- [ ] Łotr/Zabójca, poziom 8 – Mordercza Celność (`content/archetypy/lotr/zabojca.md`)
+- [ ] Alchemik/Mazari, Droga Żaba, poziom 5 – Żabi Skok (`content/archetypy/alchemik/mazari.md`)
+
+### 4.10c Zasłona przeciw jednej postaci
+
+Nowe pole aktora `system.zaslona.przeciw` (uuid postaci, domyślnie puste, zeruje się razem z `uzyta`) i nowy cel
+`darmowe: zaslonaPrzeciw`: Zasłona tylko przeciw postaci wskazanej klawiszem T. Okno obrony dodaje taką Zasłonę samo,
+gdy zna atakującego (obrona przyciskiem z karty ataku) i to ta postać; bez atakującego pozycja czeka na zaznaczenie.
+Zmienia dane aktora: nowe pole ma wartość domyślną, więc bez migracji. Mały.
+
+- [ ] Wojownik/Gwardzista, poziom 4 – Przyjęcie (`content/archetypy/wojownik/gwardzista.md`)
+
+### 4.10d Broń improwizowana
+
+Nowy skrypt `przedluzeniePiesci`: w ataku bronią z polem `improwizowana` okno ataku bierze Walkę Wręcz i pomija karę
+za broń improwizowaną (`wierszeAtaku`, `module/walka/atak.mjs`), bez zmiany ustawień na karcie. Nowy licznik
+`obrazeniaImprowizowanej` w `LICZNIKI_ZDARZEN` podaje podstawowe obrażenia założonej broni improwizowanej, więc
+pozycja „W drzazgi!” w oknie ataku i obrony wypełnia się sama. Po zaznaczeniu tej pozycji karta w czacie przypomina,
+że broń się rozpadła. Mały.
+
+- [ ] Łotr/Awanturnik, poziom 1 – Przedłużenie Pięści (`content/archetypy/lotr/awanturnik.md`)
+- [ ] Łotr/Awanturnik, poziom 3 – W drzazgi! (`content/archetypy/lotr/awanturnik.md`)
+
+### 4.10e Okno Okrzyku: zasięg, liczba celów i umiejętność
+
+Nowe cele `statystyka: zasiegOkrzyku` (metry ponad zwykłe 3 m) i `limit: celeOkrzyku` (zwykle 1 cel). Okno Okrzyku
+ostrzega, gdy zaznaczonych celów jest więcej niż limit albo cel stoi dalej niż zasięg (odległość żetonów
+z `module/rules/polozenie.mjs`); niczego nie blokuje, a „Nałóż” dalej trafia w zaznaczone żetony. Nowe pole efektu
+`wOkrzyku: true` przy `zamianaUmiejetnosci` pokazuje zamianę tylko w oknie Okrzyku, a nie w zwykłych testach. Mały.
+
+- [ ] Herold, poziom 1 – Doniosły Głos (`content/archetypy/herold/_archetyp.md`)
+- [ ] Herold, poziom 8 – Dwa Słowa (`content/archetypy/herold/_archetyp.md`)
+- [ ] Herold/Dowódca, poziom 10 – Trzecia Komenda (`content/archetypy/herold/dowodca.md`)
+- [ ] Herold/Minstrel, poziom 1 – Prawdziwy Muzyk (`content/archetypy/herold/minstrel.md`)
+- [ ] Herold/Wichrzyciel, poziom 1 – Rozdwojony Język (`content/archetypy/herold/wichrzyciel.md`)
+
+### 4.10f Ulga dla akcji podstawowych
+
+Nowy cel `ulga: akcja` z polem `nazwa` (Ruch, Zasłona, Brudne Sztuczki, Odskok, Interakcja): `uzyjZdolnosci` opisuje
+pozycję z grupy „podstawowe” jako `{cel: "akcja", nazwa}`, a `pasuje` w `module/rules/ulgi.mjs` ją przyjmuje;
+Odskok, który dziś nie pyta o koszt (`BEZ_ULG`), dostaje pozycje kosztu w oknie rzutu (`testStatystyki`,
+`module/walka/testy.mjs`). Nowy okres `walka` w `OKRESY_ULGI` (pierwsze takie działanie w walce) i nowy warunek
+`poNokaucie` w `WARUNKI_GDY` (pamięć: `nokaut` w tej walce). Napad to ulga Ruchu z okresem `walka` i druga
+z `gdy: poNokaucie`, Odruch tak samo przy Interakcji, a Szybka Zasłona zamiast przycisku darmowej Zasłony dostaje
+Zasłonę za Reakcję w pytaniu o koszt. Mały do średniego.
+
+- [ ] Herold/Wichrzyciel, poziom 9 – Zawsze w Ruchu (`content/archetypy/herold/wichrzyciel.md`)
+- [ ] Plemię Kharowie – Napad (`content/plemiona/kharowie.md`)
+- [ ] Plemię Rzeczniacy, pochodzenie – Napad (Khar) (`content/plemiona/rzeczniacy.md`)
+- [ ] Plemię Mazowie – Odruch (`content/plemiona/mazowie.md`)
+- [ ] Plemię Rzeczniacy, pochodzenie – Odruch (Mazar) (`content/plemiona/rzeczniacy.md`)
+- [ ] Łotr/Zbir, poziom 3 – Brudne Sztuczki (`content/archetypy/lotr/zbir.md`)
+- [ ] Alchemik/Mazari, Droga Baran, poziom 3 – Barania Szarża (`content/archetypy/alchemik/mazari.md`)
+- [ ] Wojownik/Zbrojny, poziom 7 – Szybka Zasłona (`content/archetypy/wojownik/zbrojny.md`)
+- [ ] Łotr/Rzezimieszek, poziom 4 – Czmychnięcie (`content/archetypy/lotr/rzezimieszek.md`)
+- [ ] Przedmiot – Trofeum z Jelenia (`content/przedmioty/trofeum-z-jelenia.md`)
+
+### 4.10g Darmowe działania z plemienia: Dziki Ruch
+
+Plemię trafia na listę akcji tak jak atut (`zEfektow` zamiast `zOpisu` w `module/rules/zdolnosci.mjs`), a
+`tools/pola.mjs` przestaje blokować `darmowe` w plemieniu. Nowy cel `darmowe: akcjaZaReakcje` odejmuje Reakcję,
+oddaje Akcję i nakłada na siebie efekt „Wyczerpanie” ze stałym kluczem. Każde użycie dodaje w nim 1 poziom Zmęczenia
+i odnawia czas do końca następnej tury postaci, a gdy efekt się skończy, znikają wszystkie poziomy naraz. Mały do
+średniego.
+
+- [ ] Plemię Turianie – Dziki Ruch (`content/plemiona/turianie.md`)
+- [ ] Plemię Rzeczniacy, pochodzenie – Dziki Ruch (Turianin) (`content/plemiona/rzeczniacy.md`)
+
+### 4.10h Celowanie na wszystkich przeciwnikach i wiadomość po nokaucie
+
+Czysta funkcja wybiera wrogów postaci według nastawienia żetonów (jak `strony` w `module/walka/polozenie.mjs`). Nowy
+skrypt `mistrzowskaSzermierka`: `startCombat` w `module/walka/walka.mjs` kładzie 1 znacznik Celowania na każdym
+wrogim uczestniku walki. Gdy `poTrafieniu` (`module/walka/pamiec.mjs`) zapisze `nokaut`, atakujący dostaje wiadomość
+w czacie z działaniami swoich skryptów: `postrachBitwy` (system oddaje 1 Reakcję, przycisk Ataku Okazyjnego),
+`zmyslZabojcy` (przycisk „Celowanie na wszystkich”: 1 znacznik na każdym wrogim żetonie sceny, zamiast obecnego
+przycisku na jeden cel) i `znikajace` (przypomnienie o Skoku, także gdy przytomność odebrał towarzysz). Średni.
+
+- [ ] Wojownik/Fechmistrz, poziom 10 – Mistrzowska Szermierka (`content/archetypy/wojownik/fechmistrz.md`)
+- [ ] Łotr/Zabójca, poziom 9 – Zmysł Zabójcy (`content/archetypy/lotr/zabojca.md`)
+- [ ] Wojownik/Berserker, poziom 10 – Postrach Bitwy (`content/archetypy/wojownik/berserker.md`)
+- [ ] Władca Bestii/Pan Kotów, poziom 6 – Znikające (`content/archetypy/wladca-bestii/pan-kotow.md`)
+
+### 4.10i Atak Okazyjny z karty po ataku i obronie
+
+`atakiOkazyjne` i `okazjeObroncy` (`module/rules/skrypty.mjs`, użycie w `module/czat/karty.mjs`) dostają nowe
+skrypty: `wscieklyAtak` (po akcji Ataku, przeciw temu samemu celowi), `finta` (chybienie celu z co najmniej
+2 poziomami Celowania sprzed ataku), `mistrzWojny` (trafienie; nowe `przeciw: "dowolny"`, atak na zaznaczony żeton),
+`riposta` (obrońca: udany Unik), `odpowiedz` (obrońca z użytą Zasłoną), `karcenie` (właściciel towarzysza z efektem
+Komendy Broń się, klucz `komenda:<uuid>:obrona`) i `przygotowanyAtak` (trafienie psa po Przygotowaniu właściciela
+w tej turze). Do ostatniego potrzebne są skrypty właściciela atakującego, tak jak dziś skrypty właściciela obrońcy.
+Karta pokazuje przycisk „Atak Okazyjny” z nazwą zdolności, jak przy Kontrataku, i nie sprawdza zasięgu. Średni.
+
+- [ ] Wojownik/Berserker, poziom 3 – Wściekły Atak (`content/archetypy/wojownik/berserker.md`)
+- [ ] Wojownik/Fechmistrz, poziom 3 – Finta (`content/archetypy/wojownik/fechmistrz.md`)
+- [ ] Wojownik, poziom 10 – Mistrz Wojny (`content/archetypy/wojownik/_archetyp.md`)
+- [ ] Łotr/Zawadiaka, poziom 3 – Riposta (`content/archetypy/lotr/zawadiaka.md`)
+- [ ] Wojownik/Zbrojny, poziom 3 – Odpowiedź (`content/archetypy/wojownik/zbrojny.md`)
+- [ ] Władca Bestii/Psubrat, poziom 4 – Karcenie (`content/archetypy/wladca-bestii/psubrat.md`)
+- [ ] Władca Bestii/Psubrat, poziom 8 – Przygotowany Atak (`content/archetypy/wladca-bestii/psubrat.md`)
+
+### 4.10j Atak z Zaskoczenia, flanka i Oznaczenie z przebiegu walki
+
+Skrypt dostaje nowe pole `zaskoczenie`: warunek, który `polozenieAtaku` (`module/walka/atak.mjs`) sprawdza obok
+`ciosWPlecy`: pierwszy atak w turze (Cios znikąd), atak z ramki o danej nazwie (Grad Ciosów), warunek pamięci (po
+Błyskawicznym Natarciu przed kolejnym atakiem, po Zgarnięciu w tej turze przy broni improwizowanej) albo pierwszy atak
+na ten cel w walce (nowe zdarzenie pamięci `atak@<uuid celu>`). Skrypty właściciela działają w ataku towarzysza:
+`lotSmierci` i `skrycie` (Komenda Pikuj albo Broń się zapisuje zdarzenie w pamięci towarzysza, a jego następny atak
+jest z Zaskoczenia) oraz `wezowaFlanka` (żeton węża na polu właściciela daje Pełną Flankę). Skrypt `morderczeStrzaly`
+sprawia, że Krwawiący cel liczy się jak Oznaczony przez tę postać; wszystkie te pozycje okna zaznaczają się same,
+a stanu Zaskoczenie z HUD-u nie trzeba już kłaść. Średni.
+
+- [ ] Łotr, poziom 10 – Cios znikąd (`content/archetypy/lotr/_archetyp.md`)
+- [ ] Łotr/Awanturnik, poziom 8 – Przewaga (`content/archetypy/lotr/awanturnik.md`)
+- [ ] Łotr/Zbir, poziom 8 – Zaskakujący Cios (`content/archetypy/lotr/zbir.md`)
+- [ ] Strzelec/Snajper, poziom 10 – Niespodziewany Strzał (`content/archetypy/strzelec/snajper.md`)
+- [ ] Kawalerzysta/Turak, poziom 5 – Błyskawiczne Natarcie (`content/archetypy/kawalerzysta/turak.md`)
+- [ ] Władca Bestii/Sokolnik, poziom 8 – Lot śmierci (`content/archetypy/wladca-bestii/sokolnik.md`)
+- [ ] Władca Bestii/Żmijołap, poziom 4 – Skrycie (`content/archetypy/wladca-bestii/zmijolap.md`)
+- [ ] Władca Bestii/Żmijołap, poziom 7 – Wężowa Flanka (`content/archetypy/wladca-bestii/zmijolap.md`)
+- [ ] Strzelec/Stalomiot, poziom 10 – Mordercze strzały (`content/archetypy/strzelec/stalomiot.md`)
+
+### 4.10k Atak Okazyjny dla postaci spoza ataku
+
+Przy karcie ataku czysta funkcja przegląda widoczne żetony sceny (`widoczneZetony`, `module/rules/polozenie.mjs`)
+i szuka postaci ze skryptami: `zawiazanieWalka` (stoi obok atakującego, nie jest celem i ma użytą Zasłonę),
+`odpowiedzStrzalem` (atakujący jest przez nią Oznaczony) i `dobijajacyStrzal` (po trafieniu: cel do 10 m od niej,
+trafiony przez kogoś innego). Karta dostaje przycisk „Atak Okazyjny” z nazwą zdolności i postaci, który atakuje
+zaznaczonym żetonem gracza, jak dziś (`atakOkazyjnyZKarty`). Naładowanie broni sprawdza z karty broni (`naladowanie`
+i `przeladowanie`), a zasięg tylko ostrzeżeniem okna ataku. Średni.
+
+- [ ] Wojownik/Obrońca, poziom 3 – Zawiązanie Walką (`content/archetypy/wojownik/obronca.md`)
+- [ ] Strzelec/Strzelec Wyborowy, poziom 2 – Odpowiedz strzałem! (`content/archetypy/strzelec/strzelec-wyborowy.md`)
+- [ ] Strzelec/Zwiadowca, poziom 3 – Dobijający strzał (`content/archetypy/strzelec/zwiadowca.md`)
+
+### 4.10l Liczniki twoich Okrzyków na celu
+
+Czysta funkcja liczy efekty Okrzyków na postaci: twoje (efekt, którego `klucz` to uuid Okrzyku z twojej karty)
+i różne (różne nazwy Okrzyków od każdego Herolda). Nowe liczniki w `LICZNIKI_ZDARZEN` z nowym znacznikiem `cel`:
+`twojeOkrzykiNaCelu` liczy je na atakowanym (Poskromienie) i na atakującym w oknie obrony z karty ataku (Rozegranie),
+a `sojusznicyZOkrzykiem` z polem `nazwa` liczy sojuszników na scenie z twoim Okrzykiem Do Ataku albo Do Obrony
+(Blask Odbity). Obecne pozycje z liczbą do wpisania wypełniają się same, a okno ataku z przycisku „Tu cię mam” pisze,
+ile różnych Okrzyków ma cel. Średni.
+
+- [ ] Herold/Prowokator, poziom 4 – Rozegranie (`content/archetypy/herold/prowokator.md`)
+- [ ] Herold/Prowokator, poziom 6 – Poskromienie (`content/archetypy/herold/prowokator.md`)
+- [ ] Herold/Dowódca, poziom 8 – Blask Odbity (`content/archetypy/herold/dowodca.md`)
+- [ ] Herold/Prowokator, poziom 9 – Tu cię mam (`content/archetypy/herold/prowokator.md`)
+
+### 4.10m Skutki Okrzyków po nałożeniu i po trafieniu
+
+Po „Nałóż” z karty Okrzyku (`module/walka/efekty-czasowe.mjs`, tam gdzie dziś zapisuje się `sojusznikOkrzyku`)
+skrypty Herolda sprawdzają cel funkcją z partii 4.10l: `zagubienie` ustawia Osłabienie równe liczbie twoich Okrzyków
+na celu (najwyżej 3), `rozbrojenie` przy 4 różnych Okrzykach nakłada Oszołomienie, a `dorzniecie` przy dwóch różnych
+twoich Okrzykach z tej tury pisze wiadomość z przyciskiem darmowego ataku (raz na turę). Skrypt `podtrzymanie`: po
+trafieniu (`poTrafieniu`) efekty twoich Okrzyków na wszystkich postaciach trwają o turę dłużej. Zmiany na kartach
+cudzych postaci idą tą samą drogą co dziś „Nałóż”. Średni.
+
+- [ ] Herold/Wichrzyciel, poziom 4 – Zagubienie (`content/archetypy/herold/wichrzyciel.md`)
+- [ ] Herold/Wichrzyciel, poziom 10 – Rozbrojenie (`content/archetypy/herold/wichrzyciel.md`)
+- [ ] Herold/Oprawca, poziom 9 – Dorżnięcie (`content/archetypy/herold/oprawca.md`)
+- [ ] Herold/Wichrzyciel, poziom 5 – Podtrzymanie (`content/archetypy/herold/wichrzyciel.md`)
+
+### 4.10n Okrzyki dodawane z poziomem
+
+Nowe pole poziomu `okrzyk` w nagłówku archetypu i typu: nazwa Okrzyku z kompendium okrzyków (`tools/pola.mjs`,
+`module/data/items.mjs`, `tools/import-tresci.mjs`). `uzgodnij` w `module/postac/rozwoj.mjs` dodaje kopię Okrzyku
+z kompendium (przez `kompendium()`) z flagą poziomu, gdy postać go osiągnie, i usuwa ją przy cofnięciu; Okrzyku
+dodanego ręcznie nie rusza. Zmienia dane: nowe pole poziomów ma wartość domyślną, więc bez migracji, ale postacie
+zrobione wcześniej dostaną Okrzyk dopiero po ponownym przeciągnięciu typu na kartę. Średni.
+
+- [ ] Herold/Dowódca, poziom 4 – Do Obrony! (`content/archetypy/herold/dowodca.md`)
+- [ ] Herold/Dowódca, poziom 5 – Do Ataku! (`content/archetypy/herold/dowodca.md`)
+- [ ] Herold/Prowokator, poziom 1 – Trafna Obelga (`content/archetypy/herold/prowokator.md`)
+
+### 4.10o Ataki z obrażeniami z Siły
+
+Nowy skrypt `rogi`: w ataku bez broni okno ma pozycję do zaznaczenia (z opisem „tylko z Szarży”), która zastępuje
+obrażenia broni podwojoną Siłą. Ramka „Uścisk raka” dostaje w `WYWOLANIA_ZDOLNOSCI` nowe wywołanie `atakAtrybutem`:
+zamiast okna ataku test Siły (`module/walka/testy.mjs`), którego karta ma „Zadaj obrażenia” zaznaczonemu celowi: tyle
+obrażeń Obuchowych, ile sukcesów (pytanie 52). Limitu użyć w turze system nie liczy. Średni.
+
+- [ ] Alchemik/Mazari, Droga Baran, poziom 7 – Rogi (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Rak, poziom 5 – Uścisk Raka (`content/archetypy/alchemik/mazari.md`)
+
+### 4.10p Darmowy poziom umiejętności
+
+Nowy cel `kosztRozwoju: darmowyPoziom` z polem `umiejetnosc`: grupa `bojowa` (Alchemia, Broń Ciężka, Broń Lekka,
+Walka Wręcz), grupa `charyzma` (umiejętności Charyzmy bez umiejętności magicznej) albo jedna umiejętność
+(Kawalerzysta: dwa efekty, `bronCiezka` i `bronLekka`). Zakładka Archetyp ma przy takiej zdolności wybór umiejętności
+i przycisk „Podnieś”, który podnosi ją o 1 i zapisuje umiejętność i nowy poziom w nowym polu przedmiotu zdolności
+`wybor` (`uzgodnij` go nie nadpisuje); `kosztPostaci` w `module/rules/rozwoj.mjs` odejmuje 5 PD razy zapisany
+poziom, a limitu z atrybutu nie sprawdza. Zmienia dane: nowe pole przedmiotu zdolności ma wartość domyślną, więc bez
+migracji; ten sam cel obsłuży Wzrost Mocy archetypów magicznych (stała umiejętność) w etapie 5.5. Średni.
+
+- [ ] Wojownik, poziom 3 – Trening Bojowy (`content/archetypy/wojownik/_archetyp.md`)
+- [ ] Wojownik, poziom 6 – Trening Bojowy (`content/archetypy/wojownik/_archetyp.md`)
+- [ ] Wojownik, poziom 9 – Trening Bojowy (`content/archetypy/wojownik/_archetyp.md`)
+- [ ] Strzelec, poziom 3 – Trening Bojowy (`content/archetypy/strzelec/_archetyp.md`)
+- [ ] Strzelec, poziom 6 – Trening Bojowy (`content/archetypy/strzelec/_archetyp.md`)
+- [ ] Strzelec, poziom 9 – Trening Bojowy (`content/archetypy/strzelec/_archetyp.md`)
+- [ ] Kawalerzysta, poziom 3 – Trening Bojowy (`content/archetypy/kawalerzysta/_archetyp.md`)
+- [ ] Kawalerzysta, poziom 6 – Trening Bojowy (`content/archetypy/kawalerzysta/_archetyp.md`)
+- [ ] Kawalerzysta, poziom 9 – Trening Bojowy (`content/archetypy/kawalerzysta/_archetyp.md`)
+- [ ] Herold, poziom 3 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
+- [ ] Herold, poziom 6 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
+- [ ] Herold, poziom 9 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
+
+### 4.10q Zatrucie z preparatów przy „Nałóż”
+
+`daneNakladania` (`module/walka/efekty-czasowe.mjs`) dodaje do „Nałóż” receptury jej Zatrucie (pole `zatrucie`) jako
+obrażenia typu Zatrucie, także przy recepturze bez innych efektów, więc przycisk ma każda receptura z Zatruciem. Nowy
+cel `statystyka: zatrucieMikstur` zmniejsza Zatrucie z mikstur i maści, które ta postać używa albo podaje (nie poniżej
+0). Zmienia grę wszystkim graczom: Zatrucia z preparatów nie trzeba już wpisywać ręcznie. Średni.
+
+- [ ] Alchemik/Medyk Bojowy, poziom 9 – Perfekcyjne Podanie (`content/archetypy/alchemik/medyk-bojowy.md`)
+- [ ] Alchemik/Mazari, Droga Wąż, poziom 10 – Medycyna Węża (`content/archetypy/alchemik/mazari.md`)
+
+### 4.10r Dawki trucizny na broni i dłoniach
+
+Panel Alchemii dostaje przy truciźnie przycisk „Nałóż na broń”: wybór założonej broni białej albo dłoni, a broń (albo
+dłoń w danych aktora) zapisuje recepturę i liczbę dawek. Okno ataku taką bronią ma pozycję trucizny, a karta po
+trafieniu z co najmniej 1 Obrażeniem Fizycznym ma „Nałóż” trucizny razem z jej Zatruciem (partia 4.10q) i zużywa
+dawkę; zdolności zmieniają liczbę dawek albo dodają skutek, np. Wstrząs: przycisk 3 obrażeń Obuchowych po dwóch
+różnych truciznach w turze. Zmienia dane: nowe pole trucizny w broni i nowe pole dłoni w aktorze, oba z wartością
+domyślną, więc bez migracji. Duży.
+
+- [ ] Alchemik/Truciciel, poziom 1 – Ukłucie (`content/archetypy/alchemik/truciciel.md`)
+- [ ] Alchemik/Truciciel, poziom 3 – Do Krwiobiegu (`content/archetypy/alchemik/truciciel.md`)
+- [ ] Alchemik/Truciciel, poziom 8 – Wstrząs (`content/archetypy/alchemik/truciciel.md`)
+- [ ] Alchemik/Truciciel, poziom 10 – Mistrz Trucia (`content/archetypy/alchemik/truciciel.md`)
+- [ ] Alchemik/Mazari, Droga Skorpion, poziom 3 – Szczypce (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Skorpion, poziom 7 – Żądło (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Skorpion, poziom 10 – Jednomierne nakładanie (`content/archetypy/alchemik/mazari.md`)
+- [ ] Alchemik/Mazari, Droga Żmija, poziom 7 – Jad (`content/archetypy/alchemik/mazari.md`)
+
+### Zostają opisem
+
+- Wojownik/Gwardzista, poziom 3 – Krok w tył (`content/archetypy/wojownik/gwardzista.md`): system nie widzi ruchu
+  żetonu jako zdarzenia, a przycisk „Atak Okazyjny” z listy reakcji robi resztę.
+- Strzelec/Łowca, poziom 3 – Postawa Strzelecka (`content/archetypy/strzelec/lowca.md`): system nie widzi ruchu
+  przeciwnika, a przycisk „Atak Okazyjny” z listy reakcji robi resztę.
+- Kawalerzysta, poziom 4 – W Locie (`content/archetypy/kawalerzysta/_archetyp.md`): kod mógłby tylko przypomnieć
+  o dwóch Ruchach, bo sam atak i tak robi przycisk „Atak Okazyjny”.
+- Kawalerzysta/Elear, poziom 5 – Niepowstrzymana Szarża (`content/archetypy/kawalerzysta/elear.md`): przycisk ramki
+  i przycisk „Atak Okazyjny” już robią całość, kod oszczędziłby jedno kliknięcie.
+- Kawalerzysta, poziom 1 – Szybkie sterowanie (`content/archetypy/kawalerzysta/_archetyp.md`): zasada nie mówi, czym
+  różni się od zwykłego Sterowania (pytanie 98), a przycisk „Sterowanie” już działa.
+- Strzelec/Strzelec Wyborowy, poziom 8 – Odrzucający Strzał (`content/archetypy/strzelec/strzelec-wyborowy.md`):
+  karta ataku pokazuje Przebicia, a przeciwnika i tak przesuwa gracz.
+- Kawalerzysta/Elear, poziom 6 – Wyparowanie (`content/archetypy/kawalerzysta/elear.md`): metry to Przebicia testu
+  Parowania, a przeciwnika i tak przesuwa gracz.
+- Wojownik/Gwardzista, poziom 6 – Odepchnięcie (`content/archetypy/wojownik/gwardzista.md`): zasada nie podaje
+  odległości, a przeciwnika przesuwa gracz.
+- Herold/Wichrzyciel, poziom 7 – Przygotowanie do Ruchu (`content/archetypy/herold/wichrzyciel.md`): 2 metry już
+  działają, a Ataków Okazyjnych przy ruchu system nie wywołuje, więc nie ma czego wyłączać.
+- Łotr/Awanturnik, poziom 7 – Tym też potrafię! (`content/archetypy/lotr/awanturnik.md`): pole „Broń improwizowana”
+  w oknie broni wystarcza.
+- Wojownik, poziom 1 – Zawsze przygotowany (`content/archetypy/wojownik/_archetyp.md`): działa przyciskiem wśród
+  darmowych działań, a ulga przy Dobyciu dałaby to samo.
+- Kawalerzysta/Turak, poziom 1 – Wymiana rynsztunku (`content/archetypy/kawalerzysta/turak.md`): działa przyciskiem
+  wśród darmowych działań, a ulga przy Dobyciu dałaby to samo.
+- Herold/Wichrzyciel, poziom 8 – Połączenie (`content/archetypy/herold/wichrzyciel.md`): przycisk potrzebowałby okna
+  wyboru Okrzyku i celów do rzadkiej sytuacji, a MG przeciąga efekt w kilka sekund.
+- Alchemik/Mazari, poziom 8 – Nowy Tatuaż (`content/archetypy/alchemik/mazari.md`): system nie wie, kiedy preparat
+  aktywuje tatuaż, więc nie ma od czego odjąć Zatrucia; Wytrzymałość +2 już działa.
+
+### Do etapu 6
+
+Zdolności okien czasu wolnego dostaną działanie razem z oknami w etapie 6.
+
+- [ ] Plemię Kharowie – Tołhaj (`content/plemiona/kharowie.md`)
+- [ ] Plemię Luborianie – Polowanie (`content/plemiona/luborianie.md`)
+- [ ] Plemię Leorianie – Współpraca (`content/plemiona/leorianie.md`)
+- [ ] Plemię Panorianie – Trochę boli, ale dam radę… (`content/plemiona/panorianie.md`)
+- [ ] Plemię Rzeczniacy – A co u ciebie? (`content/plemiona/rzeczniacy.md`)
+- [ ] Plemię Turianie – Niespokojna dusza (`content/plemiona/turianie.md`)
+- [ ] Plemię Beregowie – Krąg Walki (`content/plemiona/beregowie.md`)
+- [ ] Plemię Mazowie – Bagienna Alchemia (`content/plemiona/mazowie.md`)
+- [ ] Alchemik, poziom 1 – Receptura testowa (`content/archetypy/alchemik/_archetyp.md`)
+- [ ] Alchemik, poziom 3 – Czeladnicza Receptura (`content/archetypy/alchemik/_archetyp.md`)
+- [ ] Alchemik, poziom 5 – Druga Receptura (`content/archetypy/alchemik/_archetyp.md`)
+- [ ] Alchemik, poziom 6 – Mistrzowska Receptura (`content/archetypy/alchemik/_archetyp.md`)
+- [ ] Alchemik, poziom 9 – Eksperymentalna Receptura (`content/archetypy/alchemik/_archetyp.md`)
+- [ ] Alchemik, poziom 10 – Arcyalchemia (`content/archetypy/alchemik/_archetyp.md`)
+- [ ] Alchemik/Piroman, poziom 1 – Oleum (`content/archetypy/alchemik/piroman.md`)
+- [ ] Alchemik/Saper, poziom 1 – Hukówka (`content/archetypy/alchemik/saper.md`)
 
 ## Różnice ekwipunku ze stroną
 
