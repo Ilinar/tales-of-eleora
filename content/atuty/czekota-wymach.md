@@ -13,4 +13,4 @@ Każdy Khar nieustannie ozdabia i poprawia swoją Czekotę, a także ćwiczy si�
 > **Pchnięcie** (reakcja)
 > W ramach tej reakcji przygotowujesz się do pchnięcia. Zasięg następnego ataku tą bronią w tej turze jest zwiększony o 1 metr.
 
-*W Foundry: Pchnięcie jest na liście reakcji na karcie postaci; zasięgu broni Foundry nie liczy, więc dłuższy zasięg uwzględniasz sam.*
+*W Foundry: Pchnięcie jest na liście reakcji na karcie postaci. Gdy żetony stoją na mapie, okno ataku bronią białą ostrzega o celu poza zasięgiem broni, ale ataku nie blokuje. Okno nie wie o Pchnięciu, więc po nim pomiń ostrzeżenie o celu, który stoi najwyżej 1 m poza zasięgiem.*

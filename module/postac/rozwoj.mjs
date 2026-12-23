@@ -109,7 +109,10 @@ function zapamietajLimitBrawury(item, opcje) {
 
 /** Po zmianie przedmiotu: limit Kości Brawury spadł (usunięty albo zmieniony atut, inne plemię), więc kości najwyżej do niego. */
 async function przytnijBrawure(aktor, opcje) {
-  if (opcje?.eleoraBrawuraMax === undefined) return;
+  if (opcje?.eleoraBrawuraMax === undefined || !(Number(aktor.system.heroizm?.brawura) > 0)) return;
+  // Dokumentacja Foundry nie obiecuje, że w hakach updateItem i deleteItem karta postaci jest już przeliczona po zmianie
+  // przedmiotu. Ze starym limitem kości by się nie przycięły, więc przeliczamy ją tu sami (tylko gdy jest co przycinać).
+  aktor.reset();
   const h = aktor.system.heroizm ?? {};
   const nowa = brawuraPoZmianieLimitu(h.brawura, opcje.eleoraBrawuraMax, h.brawuraMax);
   if (nowa !== null) await aktor.update({ "system.heroizm.brawura": nowa });

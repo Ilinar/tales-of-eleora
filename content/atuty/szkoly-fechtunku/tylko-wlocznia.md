@@ -7,4 +7,4 @@ wymagania: Szkoła Proporca
 ---
 Gdy trzymasz włócznię w obu rękach, jesteś traktowany tak, jakbyś użył reakcji Pchnięcie.
 
-*W Foundry: system nie sprawdza zasięgu broni, więc większy zasięg z Pchnięcia pilnujesz sam i nie zużywasz na nie Reakcji. Strona zasad nie podaje kosztu tej techniki.*
+*W Foundry: gdy żetony stoją na mapie, okno ataku bronią białą ostrzega o celu poza zasięgiem broni, ale ataku nie blokuje. Okno nie wie o Pchnięciu z tej techniki, więc gdy trzymasz włócznię w obu rękach, pomiń ostrzeżenie o celu, który stoi najwyżej 1 m poza zasięgiem. Reakcji na Pchnięcie nie zużywasz. Strona zasad nie podaje kosztu tej techniki.*

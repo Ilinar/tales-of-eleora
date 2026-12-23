@@ -170,6 +170,13 @@ export function flanka(atak, cel, sojusznicy = [], siatka = {}) {
   return wynik;
 }
 
+/**
+ * Numery celów, które nie stoją obok żadnego innego celu (Cięcie, Zamaszysty Atak: pola sąsiadujące ze sobą).
+ * Przy jednym celu nie ma czego sprawdzać.
+ */
+export const celeBezSasiada = (cele = [], siatka = {}) => cele.length < 2 ? []
+  : cele.flatMap((c, i) => cele.some((d, j) => j !== i && sasiaduja(c, d, siatka)) ? [] : [i]);
+
 /** Ile z podanych żetonów sąsiaduje z tym żetonem. */
 export const ileObok = (t, inni = [], siatka = {}) => inni.filter(x => sasiaduja(t, x, siatka)).length;
 

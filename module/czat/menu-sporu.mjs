@@ -8,7 +8,7 @@
 import { SYSTEM_ID } from "../config.mjs";
 import { moznaRozpoczacSpor, moznaBronicSie } from "../rules/starcie.mjs";
 import { listaNakladania } from "../rules/efekty-czasowe.mjs";
-import { stanObroncy, zuzyjOdsloniecie, zuzyjRozproszenie } from "../walka/atak.mjs";
+import { stanObroncy, zuzyjOdsloniecie, zuzyjRozproszenie, trafieniaMigawki } from "../walka/atak.mjs";
 import { kartaZWiadomosci, ocenKarte, uzyjHeroizmu, wKolejceKart, zapiszKarte } from "./karty.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 
@@ -126,9 +126,10 @@ async function polaczTesty({ pierwsza, druga }) {
   if (miejsce < 0) dopiszPrzeciwnika(karta, m2, aktor, odpowiedz);
   const cel = celeKarty(karta)[i];
   if (karta.atak) {
-    // Reakcję zużył już sam rzut obrony. Nieprzytomny się nie broni: atak trafia automatycznie.
+    // Reakcję zużył już sam rzut obrony. Nieprzytomny się nie broni: atak trafia automatycznie. Trafienia od atakującego
+    // (Krwawe Rany, W Punkt) liczą się teraz, bo rzut z karty postaci nie znał atakującego.
     cel.obrona = {
-      ...stan.migawka, zaskoczony: zaskoczony(stan, cel), sukcesy, wiadomosc: m2.id,
+      ...stan.migawka, ...trafieniaMigawki(aktor, karta.aktor), zaskoczony: zaskoczony(stan, cel), sukcesy, wiadomosc: m2.id,
       ...(stan.nieprzytomny ? { reakcja: "brak", sukcesy: 0, automatyczne: true } : {})
     };
   } else cel.odpowiedz = { sukcesy, wiadomosc: m2.id, test: odpowiedz.tytul };

@@ -32,6 +32,9 @@ czasowy:
         naPoziom: zaslonaPolowa
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 1 – Obrona: lista akcji ostrzega, gdy wskazany sojusznik nie stoi obok.
+  - skrypt: celObok
+    odPoziomu: 1
   # Poziom 2 – Zatrzymanie: bez obrażeń broni, obrażenia z samych Przebić.
   - skrypt: dwaSztychy
     odPoziomu: 2
@@ -63,7 +66,7 @@ efekty:
 > **Obrona** (reakcja Parowania)
 > Jeśli sojusznik znajdujący się na polu sąsiadującym z tobą zostaje zaatakowany, możesz w ramach reakcji wykonać Parowanie, aby dodać wynikający z niego bonus do Obrony sojusznika. Tej reakcji możesz użyć tylko wtedy, gdy broniona postać nie wykonała reakcji obronnej.
 
-*W Foundry: zaznacz bronionego sojusznika i kliknij „Obrona” na liście reakcji. Zużywa to Reakcję, a karta w czacie ma przycisk „Nałóż”: sojusznik dostaje w oknie obrony tyle kości, ile wynosi twoje Parowanie. Premia znika z końcem bieżącej tury. Tego, czy sojusznik stoi obok ciebie i czy nie wykonał już reakcji obronnej, system nie sprawdza.*
+*W Foundry: zaznacz bronionego sojusznika i kliknij „Obrona” na liście reakcji. Zużywa to Reakcję, a karta w czacie ma przycisk „Nałóż”: sojusznik dostaje w oknie obrony tyle kości, ile wynosi twoje Parowanie. Premia znika z końcem bieżącej tury. Gdy żetony stoją na mapie, system ostrzega, jeśli wskazany sojusznik nie stoi obok ciebie, ale niczego nie blokuje. Tego, czy sojusznik nie wykonał już reakcji obronnej, system nie sprawdza.*
 
 ## Poziom 2 – Zatrzymanie
 

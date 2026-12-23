@@ -443,9 +443,10 @@ export function zarejestrujKarty() {
 export function podepnijKarte(message, html) {
   const karta = message.getFlag(SYSTEM_ID, "karta");
   if (!karta) return;
+  // `data-wlasciciel`: jeden albo kilka UUID po przecinku; przyciski widzi MG i właściciel któregokolwiek z nich.
   for (const el of html.querySelectorAll("[data-wlasciciel]")) {
-    const doc = fromUuidSync(el.dataset.wlasciciel, { strict: false });
-    if (!game.user.isGM && !doc?.isOwner) el.remove();
+    const wlasciciel = el.dataset.wlasciciel.split(",").some(u => u && fromUuidSync(u, { strict: false })?.isOwner);
+    if (!game.user.isGM && !wlasciciel) el.remove();
   }
   // Wiadomości sprzed przeniesienia Kości Heroizmu do menu mają ten przycisk zapisany w treści.
   html.querySelectorAll('[data-akcja="heroizm"]').forEach(el => el.remove());

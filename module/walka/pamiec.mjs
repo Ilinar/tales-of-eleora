@@ -75,17 +75,33 @@ async function poTrafieniuTowarzysza(atakujacy, trafiony, w, tura) {
   if (w.wTurze === 1 && (atakujacy.system?.towarzysze ?? []).some(u => trafiliWTurze(w.pamiec, tura, [u]))) await obaTrafili(atakujacy);
 }
 
+/**
+ * Zapisy pamięci jednej postaci po kolei. Każdy zapis czyta pamięć i zapisuje ją w całości, a prośby przez gniazdo
+ * MG obsługuje równolegle: bez kolejki drugi zapis (np. „kleszczeTrafione” zaraz po trafieniu) nadpisałby pierwszy.
+ */
+const kolejki = new Map();
+function wKolejceAktora(uuid, fn) {
+  const nastepna = (kolejki.get(uuid) ?? Promise.resolve()).catch(() => {}).then(fn);
+  kolejki.set(uuid, nastepna);
+  nastepna.catch(() => {}).finally(() => { if (kolejki.get(uuid) === nastepna) kolejki.delete(uuid); });
+  return nastepna;
+}
+
 /** Zapisz zdarzenia postaci (prośba do MG, gdy nie ma prawa do atakującego): trafienia z karty ataku. */
-async function zapiszZdarzeniaAktora({ aktor, zdarzenia }) {
-  const a = await fromUuid(aktor);
-  await a?.zapiszZdarzenia(zdarzenia, { wszystkie: false });
+function zapiszZdarzeniaAktora({ aktor, zdarzenia }) {
+  return wKolejceAktora(aktor, async () => {
+    const a = await fromUuid(aktor);
+    await a?.zapiszZdarzenia(zdarzenia, { wszystkie: false });
+  });
 }
 
 /** Zużyj premię za pierwsze trafienie w walce (prośba do MG, gdy nie ma prawa do atakującego). */
-async function zuzyj({ aktor, cel }) {
-  const a = await fromUuid(aktor);
-  const pamiec = a?.pamiec;
-  if (pamiec) await a.zapiszPamiec(zuzyjPierwsze(pamiec, cel));
+function zuzyj({ aktor, cel }) {
+  return wKolejceAktora(aktor, async () => {
+    const a = await fromUuid(aktor);
+    const pamiec = a?.pamiec;
+    if (pamiec) await a.zapiszPamiec(zuzyjPierwsze(pamiec, cel));
+  });
 }
 
 /**

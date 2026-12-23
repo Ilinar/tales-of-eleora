@@ -18,6 +18,8 @@ import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
 import { wydajZasob, dodajBrawure } from "../rules/heroizm.mjs";
 import { zaslonaPrzyZdolnosci } from "../rules/skrypty.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
+import { zdarzeniaDzialania } from "../rules/ulgi.mjs";
+import { wskazaneNieObok } from "./polozenie.mjs";
 
 let podstawowe = [];
 
@@ -225,7 +227,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
 
   switch (z.wywolanie) {
     case "przygotowanie": return aktor.przygotowanie();
-    case "zaslona": return zapisz(await aktor.uzyjZaslony({ koszt: rodzaj }));
+    // Jeden zapis pamięci: „zaslona” razem z ulgami i użyciem pozycji.
+    case "zaslona": return aktor.uzyjZaslony({ koszt: rodzaj, zdarzenia: [...zdarzeniaDzialania(co), zdarzenieUzycia(z.nazwa)] });
     case "magiczneGesty": return aktor.magiczneGesty();
     case "poteznyAtak": return zapisz(await aktor.poteznyAtak({ koszt: rodzaj }));
     case "zamach": return zapisz(await aktor.zamach({ koszt: rodzaj }));
@@ -244,6 +247,10 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     }
   }
 
+  // Zdolność na postać obok (skrypt `celObok`, Obrona): ostrzeżenie, gdy wskazana postać nie stoi obok (śledzi, nie blokuje).
+  if (item?.system?.skrypt === "celObok") {
+    for (const cel of wskazaneNieObok(aktor)) ui.notifications.warn(game.i18n.format("EL.Uwaga.celNieObok", { zrodlo: z.nazwa, cel }));
+  }
   if (rodzaj === "akcja") await aktor.uzyjAkcji();
   else if (rodzaj === "reakcja") await aktor.uzyjReakcji();
   // Bezpieczne Rozbicie: Rozbicie oznacza też Zasłonę jako użytą (premia w oknie obrony do następnej tury).

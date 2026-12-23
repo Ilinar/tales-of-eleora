@@ -10,7 +10,7 @@ odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach treści działanie albo
 - [x] Etap 1: małe nowe rodzaje efektów (partie z etapu 0)
 - [x] Przegląd etapu 1
 - [x] Etap 2: dodatki średnie (partie z etapu 0)
-- [ ] Przegląd etapu 2
+- [x] Przegląd etapu 2
 - [ ] Etap 3.1: położenie żetonów (sąsiedztwo, flanka, zasięg broni białej)
 - [ ] Etap 3.2: „Rzuć” przy preparatach
 - [ ] Etap 3.3: ataki specjalne

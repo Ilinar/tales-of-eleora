@@ -201,6 +201,11 @@ export function osaczenieObroncy(aktor) {
   return { ...o, prog, zrodlo: "" };
 }
 
+/** Nazwy wskazanych żetonów (cele gracza), które według mapy nie stoją obok żetonu postaci; puste bez mapy. */
+export function wskazaneNieObok(aktor) {
+  return [...(game.user?.targets ?? [])].filter(t => t.actor !== aktor && sasiadujaZetony(aktor, t.document.uuid) === false).map(t => t.name);
+}
+
 /** Czy żeton celu sąsiaduje z żetonem obrońcy (Przekierowanie); null bez któregoś z żetonów. */
 export function sasiadujaZetony(aktor, tokenUuid) {
   const siatka = siatkaSceny();

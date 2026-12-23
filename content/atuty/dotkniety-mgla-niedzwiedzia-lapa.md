@@ -23,4 +23,4 @@ Twoja ręka zmieniła się w niedźwiedzią łapę – od tej pory nie możesz n
 > **Zamaszysty Atak** (akcja Ataku)
 > Wykonujesz zamaszysty Atak Wręcz, trafiając 3 sąsiadujące pola. Trafienie tym Atakiem zadaje o 2 obrażenia mniej niż zwykły atak Niedźwiedzią Łapą.
 
-*W Foundry: dodaj postaci broń „Niedźwiedzia Łapa” z kompendium Broń: zadaje obrażenia równe Sile. „Zamaszysty Atak” jest na liście akcji: zaznacz żetony do 3 celów, a okno ataku odejmie 2 obrażenia. Czy cele stoją na sąsiednich polach, sprawdza MG. Karta sama odejmuje 2 Zdrowia za każdy poziom mutacji i 1 Splendor za każde 2 poziomy wszystkich mutacji.*
+*W Foundry: dodaj postaci broń „Niedźwiedzia Łapa” z kompendium Broń: zadaje obrażenia równe Sile. „Zamaszysty Atak” jest na liście akcji: zaznacz żetony do 3 celów, a okno ataku odejmie 2 obrażenia. Gdy żetony stoją na mapie, okno ataku ostrzega, jeśli któryś cel nie stoi obok ciebie albo obok innego celu; ataku nie blokuje. Karta sama odejmuje 2 Zdrowia za każdy poziom mutacji i 1 Splendor za każde 2 poziomy wszystkich mutacji.*

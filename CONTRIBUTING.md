@@ -416,8 +416,8 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `przytlaczajacaSila` | każdy atak postaci, który chybi, zadaje obrażenia Obuchowe równe połowie Siły (w górę); karta ataku ma przycisk „Zadaj obrażenia” | `szkoly-fechtunku/przytlaczajaca-sila.md` |
 | `dwaSztychy` | atak z ramki albo darmowego działania tego atutu: obrażenia broni 0, karta liczy obrażenia z samych Przebić; pozycja w oknie ataku ma nazwę atutu albo Akcji Dodatkowej bestii | `szkoly-fechtunku/dwa-sztychy.md`, `bestiariusz/psowate/pies.md` |
 | `mlyn` | atak z ramki tego atutu obejmuje 2 cele (zaznaczone żetony); okno ataku ostrzega przy większej liczbie | `szkoly-fechtunku/mlyn.md` |
-| `zamaszystyAtak` | atak z ramki tego atutu obejmuje 3 cele i zadaje 2 obrażenia mniej | `dotkniety-mgla-niedzwiedzia-lapa.md` |
-| `zamaszystyAtakBestii` | atak z Akcji Dodatkowej bestii obejmuje 3 cele, bez kary do obrażeń | `bestiariusz/odmience/bazyliszek.md` |
+| `zamaszystyAtak` | atak z ramki tego atutu obejmuje 3 cele i zadaje 2 obrażenia mniej; okno ataku ostrzega, gdy cel nie stoi obok atakującego albo obok innego celu (z mapy) | `dotkniety-mgla-niedzwiedzia-lapa.md` |
+| `zamaszystyAtakBestii` | atak z Akcji Dodatkowej bestii obejmuje 3 cele, bez kary do obrażeń; ostrzeżenia z mapy jak przy `zamaszystyAtak` | `bestiariusz/odmience/bazyliszek.md` |
 | `macki` | atak z ramki tego atutu obejmuje dowolnie wiele celów, z karą 2 kości | `dotkniety-mgla-macki.md` |
 | `rozpoznanieGruntu` | atak z ramki tego atutu bez Celowania (go nie dodaje i nie zużywa); trafienie nie zadaje obrażeń broni, ale Przebicia i stałe premie zadają obrażenia, a atakujący dostaje też przycisk „Celowanie +1” | `szkoly-fechtunku/rozpoznanie-gruntu.md` |
 | `podpalonaBron` | reakcja na liście: wybór oliwy z receptur postaci; do końca tury okno ataku ma pozycję oliwy, a karta ataku pokazuje jej opis (i „Nałóż”, gdy receptura ma efekt nakładany) na trafionym | `podpalona-bron.md` |
@@ -465,6 +465,8 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `nieuchwytny` | do Osaczenia postaci potrzeba 5 przeciwników obok zamiast 4 | `atuty/nieuchwytny.md` |
 | `odslonienieTowarzysza` | atak Zwierzęcego Towarzysza z flanki daje na karcie ataku przycisk „Nałóż” z efektem nakładanym (`czasowy`) tej zdolności właściciela | `archetypy/wladca-bestii/treser.md` |
 | `wypad` | zasięg broni białej (ostrzeżenie o celu poza zasięgiem) +1 m za każde 2 znaczniki Celowania na celu | `archetypy/wojownik/fechmistrz.md` |
+| `polmiecz` | okno ataku bronią dwuręczną ostrzega, gdy cel z Precyzją nie stoi obok (z mapy) | `atuty/polmiecz.md` |
+| `celObok` | zdolność z listy akcji działa na postać obok: kliknięcie ostrzega, gdy wskazana postać nie stoi obok (z mapy) | `archetypy/wojownik/obronca.md` |
 | `wPunkt` | przy trzecim trafieniu tego samego przeciwnika w rundzie karta ataku dolicza osobne obrażenia równe poziomowi jego Krwawienia, bez Pancerza | `archetypy/strzelec/stalomiot.md` |
 | `rozerwanie` | przy drugim trafieniu tego samego przeciwnika z broni palnej w turze karta ataku dolicza osobne obrażenia (2), bez Pancerza | `archetypy/kawalerzysta/harcownik.md` |
 | `zDwochNog` | gdy towarzysz postaci drugi raz w turze trafi tego samego przeciwnika, czat o tym pisze (stan nakłada gracz) | `archetypy/wladca-bestii/asan.md` |

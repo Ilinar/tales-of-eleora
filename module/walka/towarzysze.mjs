@@ -16,6 +16,7 @@ import { puleAtrybutow } from "../rules/atuty.mjs";
 import { testAtrybutu } from "./testy.mjs";
 import { kartaZdolnosci } from "./zdolnosci.mjs";
 import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
+import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -69,13 +70,15 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
   if (!towarzysz) return null;
   const def = KOMENDY[z.komenda] ?? {};
   const zwykly = z.koszt?.rodzaj ?? "akcja";
-  // Komenda darmowa z natury (Kleszcze) nie liczy się do ulg „pierwsza w turze” (Bez Słów): pusta lista, bez zapisu.
+  // Komenda darmowa z natury (Kleszcze) nie liczy się do ulg „pierwsza w turze” (Bez Słów): pusta lista ulg.
   const co = zwykly === "darmowa" ? [] : [{ cel: "komenda", nazwa: z.nazwa },
     ...(zwykly === "reakcja" ? [{ cel: "szybkaKomenda", klucz: `szybkaKomenda:${towarzysz.uuid}` }] : [])];
   const wybrany = await wybierzKoszt(aktor, co, zwykly, { szybki });
   if (!wybrany) return null;
   const { koszt: rodzaj, zrodlo: ulga } = wybrany;
   const dopisek = F("EL.Towarzysz.komendaDla", { nazwa: towarzysz.name });
+  // Użycie pozycji po nazwie (pamięć zdarzeń), także przy Komendzie darmowej z natury.
+  const uzycie = [zdarzenieUzycia(z.nazwa)];
 
   if (def.atak) {
     if (!towarzysz.isOwner) return ui.notifications.warn(F("EL.Towarzysz.bezWlasnosci", { nazwa: towarzysz.name }));
@@ -91,7 +94,7 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
     });
     if (wynik) {
       await zaplac(aktor, rodzaj);
-      await zapiszDzialanie(aktor, co);
+      await zapiszDzialanie(aktor, co, uzycie);
     }
     return wynik;
   }
@@ -106,7 +109,7 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
     // Bezpieczny Splot (Żmijołap): przycisk „Nałóż” z premią Broń się dla oplatanej postaci (wskazanej).
     const splot = skrypty.find(x => x.skrypt === "bezpiecznySplot");
     await zaplac(aktor, rodzaj);
-    await zapiszDzialanie(aktor, co);
+    await zapiszDzialanie(aktor, co, uzycie);
     const nalozone = [towarzysz, ...sasiedzi].map(t => t.name).join(", ");
     const tekst = F(sasiedzi.length ? "EL.Towarzysz.obronaNalozonaWielu" : "EL.Towarzysz.obronaNalozona", { nazwa: nalozone });
     return kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: `${dopisek} ${tekst}`,
@@ -114,7 +117,7 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
   }
 
   await zaplac(aktor, rodzaj);
-  await zapiszDzialanie(aktor, co);
+  await zapiszDzialanie(aktor, co, uzycie);
   const przeczucie = z.komenda === "przeczucie" ? ` ${F("EL.Towarzysz.przeczucieWskazowka", { nazwa: towarzysz.name })}` : "";
   // Pomocne Przeczucie (Żmijołap): efekt nakładany atutu (Intuicja do Obrony oplatanego sojusznika) z przyciskiem „Nałóż”.
   const pomocne = z.komenda === "przeczucie" ? (aktor.system.skrypty ?? []).filter(x => x.skrypt === "pomocnePrzeczucie")

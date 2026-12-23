@@ -13,4 +13,4 @@ Sprawność Bojowa to zdolność, która pozwala wzmocnić jedną z wybranych Re
 
 Twoje Pchnięcia działają na wszystkie ataki w tej turze.
 
-*W Foundry: tylko opis. System nie liczy działania Pchnięcia (zasięg), więc dłuższy zasięg przy każdym ataku w tej turze pilnuje gracz i MG.*
+*W Foundry: tylko opis. Gdy żetony stoją na mapie, okno ataku bronią białą ostrzega o celu poza zasięgiem broni, ale ataku nie blokuje. Okno nie wie o Pchnięciu, więc po nim przy każdym ataku w tej turze pomiń ostrzeżenie o celu, który stoi najwyżej 1 m poza zasięgiem.*

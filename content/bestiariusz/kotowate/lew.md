@@ -53,7 +53,7 @@ cechy:
     opis: |-
       **Akcja.** Bestia wykonuje zamaszysty atak, trafiając 3 sąsiadujące pola. Ten Atak zadaje Obrażenia Ogłuszające.
 
-      *W Foundry: przycisk zużywa Akcję i otwiera okno ataku na najwyżej 3 cele, bez kary do obrażeń, a obrażenia są Ogłuszające (na karcie: Obuchowe). Czy cele stoją na sąsiednich polach, pilnuje MG.*
+      *W Foundry: przycisk zużywa Akcję i otwiera okno ataku na najwyżej 3 cele, bez kary do obrażeń, a obrażenia są Ogłuszające (na karcie: Obuchowe). Gdy żetony stoją na mapie, okno ataku ostrzega, jeśli któryś cel nie stoi obok bestii albo obok innego celu; ataku nie blokuje.*
     efekty:
       - obrazenia: wszystkie
         typ: obuchowe

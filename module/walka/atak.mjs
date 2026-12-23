@@ -21,7 +21,7 @@ import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji } from "../rules/celowanie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
-import { zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia } from "../rules/polozenie.mjs";
+import { zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasiada } from "../rules/polozenie.mjs";
 import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, sasiadujaZetony } from "./polozenie.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
 
@@ -323,13 +323,17 @@ function zaznaczoneCele(aktor) {
   })).filter(c => c.aktor);
 }
 
+/** Skrypty ataku na kilka celów na polach obok atakującego i obok siebie (Cięcie, Zamaszysty Atak). */
+const ZAMASZYSTE = ["zamaszystyAtak", "zamaszystyAtakBestii"];
+
 /**
  * Położenie żetonów przy ataku (walka/polozenie.mjs): `polozenie` wobec pierwszego celu (null bez mapy), `zaskoczenie`:
  * pozycja Ataku z Zaskoczenia (Cios w Plecy, Przyczajona Czapla; null bez tych skryptów) z celami, które według mapy
  * warunku nie spełniają (`bez`, numery celów), i `uwagi` do okna: cel poza zasięgiem broni białej, atak dystansowy
- * na cel obok (śledzi, nie blokuje).
+ * na cel obok, Półmiecz na cel, który nie stoi obok, Cięcie i Zamaszysty Atak na cele, które nie stoją obok ciebie albo
+ * obok siebie (śledzi, nie blokuje).
  */
-function polozenieAtaku(aktor, item, bron, cele) {
+function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null) {
   const wrecz = atakWrecz(item, bron);
   const zPolozenia = cele.map(c => polozenieWobecCelu(aktor, c, { wrecz }));
   const polozenie = zPolozenia[0] ?? null;
@@ -346,6 +350,22 @@ function polozenieAtaku(aktor, item, bron, cele) {
         + zasiegZAtutow(aktor.system.atuty ?? [], bron.rodzaje ?? []) + znaczniki;
       if (!wZasiegu(p.A, p.C, zasieg, p.siatka)) uwagi.push(L("EL.Uwaga.pozaZasiegiem", { cel: cele[i].nazwa, zasieg, odleglosc: p.metry }));
     });
+    // Półmiecz: po Precyzji Mieczem Dwuręcznym atak tylko na przeciwnika obok (Precyzja zapisana na celu).
+    const polmiecz = (bron.rodzaje ?? []).includes("dwureczna") ? (aktor.system.skrypty ?? []).find(x => x.skrypt === "polmiecz") : null;
+    zPolozenia.forEach((p, i) => {
+      if (polmiecz && p && !p.obok && (znajdzWpis(aktor.system.walka.cele ?? [], cele[i])?.precyzja ?? 0) > 0) {
+        uwagi.push(L("EL.Uwaga.polmiecz", { zrodlo: polmiecz.zrodlo, cel: cele[i].nazwa }));
+      }
+    });
+    // Cięcie i Zamaszysty Atak: pola obok ciebie i obok siebie nawzajem.
+    if (ZAMASZYSTE.includes(zdolnosc?.skrypt)) {
+      const zMapy = zPolozenia.flatMap((p, i) => p ? [{ p, i }] : []);
+      for (const { p, i } of zMapy) if (!p.obok) uwagi.push(L("EL.Uwaga.celNieObok", { zrodlo: zdolnosc.nazwa, cel: cele[i].nazwa }));
+      const siatka = zMapy[0]?.p.siatka;
+      for (const k of celeBezSasiada(zMapy.map(x => x.p.C), siatka)) {
+        uwagi.push(L("EL.Uwaga.celBezSasiada", { zrodlo: zdolnosc.nazwa, cel: cele[zMapy[k].i].nazwa }));
+      }
+    }
   } else {
     for (const [i, p] of zPolozenia.entries()) if (p?.obok) uwagi.push(L("EL.Uwaga.dystansowyObok", { cel: cele[i].nazwa }));
   }
@@ -396,7 +416,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
     ui.notifications.warn(game.i18n.localize("EL.Uwaga.oslepionyNiesasiedni"));
   }
   // Położenie żetonów wobec pierwszego celu (flanka, sąsiedztwo, zasięg) i Atak z Zaskoczenia z położenia każdego celu.
-  const { polozenie, zaskoczenie, uwagi } = polozenieAtaku(aktor, item, bron, cele);
+  const { polozenie, zaskoczenie, uwagi } = polozenieAtaku(aktor, item, bron, cele, zdolnosc);
   // Najwięcej celów tego ataku (Zamach, Młyn): więcej zaznaczonych tylko ostrzega (śledzi, nie blokuje).
   const limitCelow = limitCelowAtaku({ zamach: aktor.system.walka.zamach, efekty: aktor.system.atuty ?? [], skrypt: zdolnosc?.skrypt ?? "" });
   const miejsce = await new Roll("1d6").evaluate();
@@ -491,9 +511,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   if (aktor.system.walka.poteznyAtak && !poteznyAtakNaTure(aktor.system.atuty ?? [])) zmiany["system.walka.poteznyAtak"] = 0;
   // Zamach działa na jeden atak.
   if (aktor.system.walka.zamach) zmiany["system.walka.zamach"] = false;
-  await aktor.update(zmiany);
-  // Pamięć walki: Atak (Rozpęd, Błyskawiczne Ciosy…) i ulgi kosztu tej zdolności.
-  await zapiszDzialanie(aktor, ulgi, ["atak", ...(okazyjny ? ["atakOkazyjny"] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : [])]);
+  // Pamięć walki: Atak (Rozpęd, Błyskawiczne Ciosy…) i ulgi kosztu tej zdolności; jeden zapis razem z kosztem.
+  await zapiszDzialanie(aktor, ulgi, ["atak", ...(okazyjny ? ["atakOkazyjny"] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : [])], { zmiany });
   // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach.
   const zmianyBroni = {};
   if (item && item.system.amunicja > 0) zmianyBroni["system.amunicja"] = item.system.amunicja - 1;
@@ -649,7 +668,11 @@ function przynetaWlasciciela(aktor) {
   return "";
 }
 
-function trafieniaMigawki(aktor, atakujacy) {
+/**
+ * Wcześniejsze trafienia obrońcy od atakującego (uuid) i poziom Krwawienia (Krwawe Rany, W Punkt, Rozerwanie). Menu
+ * sporu liczy je przy łączeniu rzutu obrony z karty postaci z atakiem, bo w chwili rzutu atakujący nie był znany.
+ */
+export function trafieniaMigawki(aktor, atakujacy) {
   const pamiec = atakujacy ? aktor.pamiec : null;
   if (!pamiec) return {};
   const walka = game.combats.get(pamiec.walka);

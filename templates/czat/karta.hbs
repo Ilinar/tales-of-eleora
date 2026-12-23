@@ -166,7 +166,8 @@
           <ul class="obrazenia">
             {{#each kontraOpis}}<li>{{zrodlo}}: <strong>{{bazowe}} {{nazwa}}</strong> <span class="rozbicie">({{localize "EL.Karta.kontraPrzedPancerzem"}})</span></li>{{/each}}
           </ul>
-          <div class="przyciski" data-wlasciciel="{{@root.karta.aktor}}">
+          {{!-- Kontrę zadaje atakujący albo obrońca, który ma tę zdolność; bez praw do atakującego obrażenia idą przez MG. --}}
+          <div class="przyciski" data-wlasciciel="{{@root.karta.aktor}},{{aktor}}">
             {{#if zastosowano.kontra}}<span class="zastosowano">{{localize "EL.Karta.obrazeniaZadane"}}</span>
             {{else}}<button type="button" class="glowny" data-akcja="kontra" data-cel="{{i}}"><i class="fa-solid fa-shield-halved"></i> {{localize "EL.Karta.zadajKontre"}}</button>{{/if}}
           </div>

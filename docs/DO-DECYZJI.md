@@ -90,10 +90,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Liczba sztuk receptury** spada o 1 przy użyciu tylko wtedy, gdy była większa od 0 (0 = postać nie liczy sztuk).
   Zmiana: `uzyjReceptury` w `module/walka/preparaty.mjs`.
 - **Obrażenia dla atakującego** (Walnięcie Tarczą, Potężne Walnięcie, Żółwia Przewaga): karta ataku pokazuje je
-  przed Pancerzem, a przycisk „Zadaj obrażenia atakującemu” klika atakujący albo MG, tak jak zwykłe „Zadaj
-  obrażenia” klika trafiony. Inna możliwość: przycisk u obrońcy (przez MG) albo osobna wiadomość. Zmiana:
-  `data-wlasciciel` w bloku `kontraOpis` w `templates/czat/karta.hbs`, `wynikCelu` i `zadajKontre`
-  w `module/czat/karty.mjs`.
+  przed Pancerzem, a przycisk „Zadaj obrażenia atakującemu” widzą właściciel obrońcy, właściciel atakującego i MG;
+  gracz bez praw do atakującego zadaje je przez MG. Inna możliwość: przycisk tylko u jednej strony albo osobna
+  wiadomość. Zmiana: `data-wlasciciel` w bloku `kontraOpis` w `templates/czat/karta.hbs`, `wynikCelu`
+  i `zadajKontre` w `module/czat/karty.mjs`.
 - **Odrzucenie** zeruje Przebicia tylko w obrażeniach; progi stanów z atutów liczą prawdziwe Przebicia. Zmiana:
   `przebicieObrazen` w `wynikCelu` (`module/czat/karty.mjs`).
 - **Kości Brawury po zmianie atutu albo plemienia** przycinają się do limitu tylko wtedy, gdy limit spadł; kości
@@ -131,6 +131,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   - Okno ataku ostrzega o celu poza zasięgiem broni białej, ale nie zna premii do zasięgu z Pchnięcia (atuty
     z Pchnięciem), więc może ostrzec niepotrzebnie; ostrzeżenie niczego nie blokuje.
   - Bez żetonów na scenie wszystko działa jak dotąd: pozycje zaznacza gracz.
+- **Postawa Czapli** dodaje 1 m zasięgu broni Szermierczej przełącznikiem na karcie: gracz włącza go po
+  Przygotowaniu i wyłącza po Ruchu albo na początku następnej tury. **Pchnięcia** system nie śledzi, więc po
+  Pchnięciu okno może ostrzec o celu 1 m poza zasięgiem, a gracz pomija ostrzeżenie.
 - **Drogi Mazari w oknie typu** można tylko czytać. Zdolność drogi poprawia się na karcie postaci, a zmiana wraca
   do typu. Inna możliwość: edycja poziomów dróg w oknie typu. Zmiana: `templates/item/przedmiot.hbs`.
 

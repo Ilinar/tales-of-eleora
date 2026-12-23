@@ -77,16 +77,16 @@ export function opisCzasuEfektu(system) {
  * Dane przycisków „Nałóż” dla zaklęcia, okrzyku, receptury, atutu, zdolności albo broni: co nałożyć i na kogo (cele zaznaczone
  * w chwili użycia). Null, gdy przedmiot niczego nie nakłada.
  * `naPoziom` liczy się z pul atrybutów używającego albo z jego Parowania i Zasłony (config.WARTOSCI_UZYWAJACEGO).
- * `liczy`: uuid postaci, której tura odlicza efekt (`turaBiezaca`: ta, która ma teraz turę). Skrypt postaci może
- * zmienić koniec efektu zdolności (Mistrzowska Obrona).
+ * `liczy`: uuid postaci, której tura odlicza efekt. Przy `turaBiezaca` zostaje puste, bo tę postać (tę, która ma turę)
+ * ustala dopiero kliknięcie „Nałóż” (koniecWChwiliNalozenia). Skrypt postaci może zmienić koniec efektu zdolności
+ * (Mistrzowska Obrona).
  */
 export function daneNakladania(aktor, item) {
   const czasowy = item?.system?.czasowy;
   if (!maCzasowy(czasowy)) return null;
   const zeSkryptu = item.type === "zdolnosc" ? koniecZeSkryptow(aktor.system?.skrypty ?? [], item.name) : null;
-  // Walka, w której bierze udział używający (jak przy Podpalonej Broni, walka/preparaty.mjs).
-  const walka = game.combats?.find(c => c.started && c.combatants.some(x => x.actor?.uuid === aktor.uuid));
-  const { koniec, liczy } = koniecPrzyUzyciu(zeSkryptu ?? czasowy.koniec ?? "turaCelu", aktor.uuid, walka?.combatant?.actor?.uuid ?? "");
+  const koniec = zeSkryptu ?? czasowy.koniec ?? "turaCelu";
+  const liczy = koniec === "turaBiezaca" ? "" : aktor.uuid;
   const pule = { ...puleAtrybutow(aktor.system), ...wartosciUzywajacego(aktor.system) };
   return {
     nazwa: czasowy.nazwa || item.name, img: item.img, klucz: item.uuid, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${item.name}`,
@@ -114,7 +114,20 @@ const stanyZEfektem = d => d.stany.filter(s => !krwawi(s) && s.stan in STANY);
 /** Co nakłada przedmiot, słowami: efekty i stany ze wspólnym czasem, potem Krwawienia. */
 function opisNakladania(d, krwawienia = d.stany.filter(krwawi)) {
   const wspolne = [opisEfektow(d.efekty), opisStanow(stanyZEfektem(d))].filter(Boolean);
-  return [wspolne.length ? [...wspolne, opisCzasu(d, nazwaAktora(d.liczy || d.aktor))].join(", ") : "", ...krwawienia.map(opisStanu)].filter(Boolean).join("; ");
+  // Przed kliknięciem „Nałóż” nie wiadomo, czyja tura odliczy `turaBiezaca`: opis mówi „na koniec bieżącej tury”.
+  const czas = d.koniec === "turaBiezaca" && !d.liczy && d.tury > 0 ? `${opisTur(d.tury)} (${L("EL.Efekt.koniecOpcja.turaBiezaca")})`
+    : opisCzasu(d, nazwaAktora(d.liczy || d.aktor));
+  return [wspolne.length ? [...wspolne, czas].join(", ") : "", ...krwawienia.map(opisStanu)].filter(Boolean).join("; ");
+}
+
+/**
+ * Koniec efektu i postać, która go odlicza, w chwili kliknięcia „Nałóż”: `turaBiezaca` liczy postać, która ma teraz turę
+ * w walce używającego (gdy nikt nie ma tury albo walki nie ma: sam używający). Starsze wiadomości mają `liczy` już ustalone.
+ */
+function koniecWChwiliNalozenia(d) {
+  if (d.koniec !== "turaBiezaca" || d.liczy) return d;
+  const walka = game.combats?.find(c => c.started && c.combatants.some(x => x.actor?.uuid === d.aktor));
+  return { ...d, ...koniecPrzyUzyciu("turaBiezaca", d.aktor ?? "", walka?.combatant?.actor?.uuid ?? "") };
 }
 
 /** Imię aktora z uuid (pusty tekst, gdy go już nie ma). */
@@ -179,7 +192,8 @@ function naloz(dane) {
  * `ponownie`: ten efekt z tej wiadomości już trafił na cel (słabszy wynik), więc wpis się wymienia, a Krwawienia,
  * które się sumują, drugi raz nie dochodzą.
  */
-async function nalozNaAktora(message, { cel, nr, samo = false }, { dane: d, klucz: kluczWiadomosci }, ponownie = false) {
+async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: kluczWiadomosci }, ponownie = false) {
+  const d = koniecWChwiliNalozenia(dane);
   const aktor = await fromUuid(cel);
   if (!aktor?.system?.zdrowie) return false;
   const stany = stanyZEfektem(d).map(({ stan, poziom }) => ({ stan, poziom }));

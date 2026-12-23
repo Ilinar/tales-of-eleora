@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { odleglosc, sasiaduja, metryMiedzy, naMetry, zasiegBroni, wZasiegu, zasiegZAtutow, polaFlanki, flanka, lepszaFlanka,
-  osaczenie, ileObok, ileFlankowanych, dodajLiczbyPolozenia, PROG_OSACZENIA } from "../module/rules/polozenie.mjs";
+  osaczenie, ileObok, ileFlankowanych, dodajLiczbyPolozenia, celeBezSasiada, PROG_OSACZENIA } from "../module/rules/polozenie.mjs";
 import { liczbaZPamieci, potrzebujePamieci } from "../module/rules/pamiec.mjs";
 import { wlaczWarunki, wierszePuliZAtutow } from "../module/rules/atuty.mjs";
 import { WARUNKI_GDY, LICZNIKI_ZDARZEN, SKRYPTY_ATUTOW, maGdyPolozenia } from "../module/config.mjs";
@@ -104,6 +104,16 @@ test("Osaczenie: co najmniej 4 przeciwników obok (Nieuchwytny: 5)", () => {
   assert.equal(osaczenie(cel, wokol.slice(0, 3), K).osaczony, false);
 });
 
+test("Cięcie: cele, które nie stoją obok żadnego innego celu", () => {
+  // Trzy pola obok siebie (łuk przed atakującym) i jedno pole dalej.
+  assert.deepEqual(celeBezSasiada([z(0, 0), z(1, 0), z(2, 0)], K), []);
+  assert.deepEqual(celeBezSasiada([z(0, 0), z(1, 1), z(2, 0)], K), []);
+  assert.deepEqual(celeBezSasiada([z(0, 0), z(1, 0), z(4, 0)], K), [2]);
+  assert.deepEqual(celeBezSasiada([z(0, 0), z(3, 0)], K), [0, 1]);
+  assert.deepEqual(celeBezSasiada([z(0, 0)], K), []);
+  assert.deepEqual(celeBezSasiada([], K), []);
+});
+
 test("flankowani przeciwnicy: przy przeciwniku i z sojusznikiem na flance", () => {
   const ja = z(0, 1);
   const przeciwnicy = [z(1, 1), z(0, 3)];
@@ -145,7 +155,7 @@ const czytaj = sciezka => dokument(sciezka, rozbierz(fs.readFileSync(new URL(`..
 
 test("treść: skrypty i efekty zdolności z położenia", () => {
   for (const s of ["ciosWPlecy", "przyczajonaCzapla", "dziuraWCalym", "zwierzecaFlanka", "kociaFlanka", "polflankaJakPelna",
-    "osaczenieZFlanki", "osaczenieZTowarzyszem", "nieuchwytny", "odslonienieTowarzysza", "wypad"]) assert.ok(SKRYPTY_ATUTOW[s], s);
+    "osaczenieZFlanki", "osaczenieZTowarzyszem", "nieuchwytny", "odslonienieTowarzysza", "wypad", "polmiecz", "celObok"]) assert.ok(SKRYPTY_ATUTOW[s], s);
   const wilk = czytaj("przedmioty/trofeum-z-wilka.md");
   assert.equal(wilk.system.skrypt, "polflankaJakPelna");
   assert.equal(czytaj("atuty/nieuchwytny.md").system.skrypt, "nieuchwytny");

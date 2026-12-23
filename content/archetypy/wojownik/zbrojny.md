@@ -71,7 +71,7 @@ Po użyciu akcji Zasłona przeciwnicy, którzy cię atakują, prowokują Atak Ok
 > **Cięcie** (akcja Ataku)
 > Wykonujesz cięcie w trzy pola sąsiadujące z tobą i ze sobą nawzajem – wykonaj test Ataku, a następnie porównaj wynik z wynikami testów Obrony przeciwników; jeśli twój wynik jest większy bądź równy, zadajesz pełne obrażenia trafionym przeciwnikom. Przebicia w tym teście są traktowane jako obrażenia.
 
-*W Foundry: „Cięcie” na liście akcji otwiera okno ataku, które obejmuje do 3 wskazanych celów. Wskaż przeciwników na trzech polach sąsiadujących z tobą i ze sobą. Gdy żetony stoją na mapie, okno ataku ostrzega o celu poza zasięgiem twojej broni; tego, czy cele stoją obok siebie, system nie sprawdza.*
+*W Foundry: „Cięcie” na liście akcji otwiera okno ataku, które obejmuje do 3 wskazanych celów. Wskaż przeciwników na trzech polach sąsiadujących z tobą i ze sobą. Gdy żetony stoją na mapie, okno ataku ostrzega, jeśli któryś cel nie stoi obok ciebie albo obok innego celu; ataku nie blokuje.*
 
 ## Poziom 6 – Bezpieczne Rozbicie
 

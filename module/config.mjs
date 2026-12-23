@@ -693,6 +693,10 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   Osaczony (Psubrat);
  * - `nieuchwytny`: do Osaczenia postaci potrzeba o jednego przeciwnika więcej (Nieuchwytny);
  * - `wypad`: zasięg broni białej +1 m za każde 2 znaczniki Celowania na atakowanym celu (Fechmistrz);
+ * - `polmiecz`: atak bronią dwuręczną na cel z Precyzją, który nie stoi obok: okno ataku ostrzega (Półmiecz);
+ * - `celObok`: zdolność z listy akcji działa na postać obok: lista ostrzega, gdy wskazany żeton nie stoi obok
+ *   (Obrońca, Obrona). Ataki ze skryptem `zamaszystyAtak` i `zamaszystyAtakBestii` ostrzegają, gdy cel nie stoi obok
+ *   atakującego albo obok innego celu;
  * - `odslonienieTowarzysza`: atak Zwierzęcego Towarzysza z flanki daje na karcie ataku przycisk „Nałóż” z efektem
  *   nakładanym zdolności (pole `czasowy`) na trafionego (Treser, Odsłonienie).
  * `zdolnosc`: skrypt zmienia zdolność o tej nazwie (pozycję z listy akcji albo efekt nakładany); `koniec`: nowy koniec
@@ -744,6 +748,8 @@ export const SKRYPTY_ATUTOW = {
   nieuchwytny: { etykieta: "EL.Atut.skrypty.nieuchwytny" },
   odslonienieTowarzysza: { etykieta: "EL.Atut.skrypty.odslonienieTowarzysza" },
   wypad: { etykieta: "EL.Atut.skrypty.wypad" },
+  polmiecz: { etykieta: "EL.Atut.skrypty.polmiecz" },
+  celObok: { etykieta: "EL.Atut.skrypty.celObok" },
   // „Jesteś traktowany tak, jakbyś wykonał Przygotowanie” (rules/pamiec.mjs → przygotowaniaZeSkryptow): pamięć dostaje
   // Przygotowanie bez zmiany Akcji i Reakcji, gdy zaszło `zdarzenie` (`nr`: tylko to które w `okres`; `jesli`: tylko gdy
   // w tej turze zaszło też to zdarzenie).

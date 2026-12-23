@@ -608,7 +608,22 @@ export class EleoraActor extends Actor {
 
   /** Id trwającej walki, w której bierze udział postać („” poza walką). */
   get idWalki() {
-    return game.combats?.find(c => c.started && c.combatants.some(k => k.actor?.uuid === this.uuid))?.id ?? "";
+    return game.combats?.find(c => c.started && c.combatants.some(k => this.jestWalczacym(k)))?.id ?? "";
+  }
+
+  /**
+   * Czy walczący (Combatant) to ta postać. Porównuje dane walczącego (żeton, scena, aktor), a nie `combatant.actor`:
+   * ten tworzy na żądanie aktora żetonu niepołączonego, a nowy aktor od razu liczy swoją kartę. Odczyt idzie
+   * z prepareDerivedData (pamięć walki), więc przez `combatant.actor` karty liczyłyby się nawzajem, a w złym
+   * przypadku w kółko.
+   */
+  jestWalczacym(k) {
+    const zeton = this.token;
+    if (zeton) return k.tokenId === zeton.id && k.sceneId === zeton.parent?.id;
+    if (k.actorId !== this.id) return false;
+    // Żeton niepołączony ma własnego aktora, więc walczący z takim żetonem to nie ta postać.
+    const jegoZeton = k.token;
+    return !jegoZeton || !!jegoZeton.actorLink;
   }
 
   /** Pamięć tej walki (null poza walką). */
@@ -624,8 +639,8 @@ export class EleoraActor extends Actor {
   /** Klucze tury i rundy walki z pamięci (do liczenia zdarzeń); puste poza walką. */
   #kluczeZdarzen(pamiec) {
     const walka = pamiec ? game.combats.get(pamiec.walka) : null;
-    // Własna tura: walczący w tej turze to ta postać (żeton niepołączony ma własnego aktora, więc porównujemy uuid).
-    const wlasna = walka?.combatant?.actor?.uuid === this.uuid ? kluczTury(walka) : null;
+    // Własna tura: walczący w tej turze to ta postać.
+    const wlasna = walka?.combatant && this.jestWalczacym(walka.combatant) ? kluczTury(walka) : null;
     return { tura: kluczTury(walka), runda: kluczRundy(walka), wlasna };
   }
 
@@ -677,15 +692,22 @@ export class EleoraActor extends Actor {
    * Zapisz własne zdarzenia w pamięci walki (np. „okrzyk”, „unik”); poza walką i u postaci, która z nich nie korzysta,
    * nic. „Jesteś traktowany tak, jakbyś wykonał Przygotowanie” (Potrzask, Rozbrajacz…): po zdarzeniu pamięć dostaje też
    * Przygotowanie, z wpisem w czacie. `wszystkie`: zapis bez sprawdzania, czy postać korzysta (trafienia dla Przynęty).
+   * `zmiany`: inne zmiany postaci (np. koszt ataku) zapisane jednym update razem z pamięcią; zapisują się też wtedy,
+   * gdy pamięci nie ma czego zapisać.
    */
-  async zapiszZdarzenia(zdarzenia, { wszystkie = false } = {}) {
+  async zapiszZdarzenia(zdarzenia, { wszystkie = false, zmiany = null } = {}) {
     const pamiec = this.pamiec;
-    if (!pamiec || !zdarzenia?.length || !(wszystkie || this.zapisujeZdarzenia)) return;
+    if (!pamiec || !zdarzenia?.length || !(wszystkie || this.zapisujeZdarzenia)) {
+      if (zmiany) await this.update(zmiany);
+      return;
+    }
     const klucze = this.#kluczeZdarzen(pamiec);
     let nowa = zapiszZdarzenia(pamiec, zdarzenia, klucze);
     const jak = przygotowaniaZeSkryptow(this.system.skrypty ?? [], zdarzenia, nowa, klucze);
     if (jak.length) nowa = zapiszZdarzenia(nowa, ["przygotowanie"], klucze);
-    await this.zapiszPamiec(nowa);
+    // Pamięć jako tekst JSON, tak jak w zapiszPamiec.
+    if (zmiany) await this.update({ ...zmiany, [`flags.${SYSTEM_ID}.pamiec`]: JSON.stringify(nowa) });
+    else await this.zapiszPamiec(nowa);
     if (jak.length) {
       await naCzat(game.i18n.format("EL.Pamiec.jakPrzygotowanie", { nazwa: this.name, zrodlo: jak.map(x => x.zrodlo).join(", ") }), { aktor: this });
     }
@@ -735,8 +757,9 @@ export class EleoraActor extends Actor {
   /**
    * Zasłona: Akcja (`koszt: "darmowa"`: nic, Odruch Obronny), do początku następnej tury dodaje Zasłonę do Obrony.
    * Zdolności ze skryptem `poZaslonie` (Bezpieczeństwo, Osłanianie) dają w wiadomości przycisk „Nałóż” dla wskazanych.
+   * `zdarzenia`: dalsze zdarzenia pamięci walki zapisane razem z „zaslona” (lista akcji: ulgi i „uzycie:<nazwa>”).
    */
-  async uzyjZaslony({ koszt = "akcja" } = {}) {
+  async uzyjZaslony({ koszt = "akcja", zdarzenia = [] } = {}) {
     await this.update({ "system.zaslona.uzyta": true, ...this.#zuzycie(koszt) });
     // Charyzmatyczna Obrona: okno obrony może policzyć atrybut zamiast premii Tarczy, więc czat o tym przypomina.
     const zamiana = (this.system.atuty ?? []).find(e => e.rodzaj === "zamiana" && e.cel === "zaslona" && ATRYBUTY[e.atrybut]);
@@ -747,7 +770,7 @@ export class EleoraActor extends Actor {
     const { daneNakladania } = skrypty.length ? await import("../walka/efekty-czasowe.mjs") : {};
     const nakladanie = skrypty.map(x => daneNakladania(this, this.items.get(x.id))).filter(Boolean);
     await naCzat(tekst, { aktor: this, ...(nakladanie.length ? { nakladanie: nakladanie.map(d => ({ ...d, uzycie: true })) } : {}) });
-    await this.zapiszZdarzenia(["zaslona"]);
+    await this.zapiszZdarzenia(["zaslona", ...zdarzenia]);
   }
 
   /* ---------- Dane do formuł ---------- */
