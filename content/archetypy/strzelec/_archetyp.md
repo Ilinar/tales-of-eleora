@@ -13,6 +13,11 @@ efekty:
     zawsze: false
     gdy: przeciwnikObok
     odPoziomu: 4
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 8 – Na Przestrzał: 1 obrażenie dla postaci na linii strzału przed głównym celem.
+  - skrypt: naPrzestrzal
+    odPoziomu: 8
 ---
 ## Poziom 1 – Oznaczenie
 
@@ -50,6 +55,8 @@ Twoje akcje Przeładowania nie prowokują Ataków Okazyjnych.
 ## Poziom 8 – Na Przestrzał
 
 Twoje ataki zadają 1 punkt obrażeń wszystkim przeciwnikom na linii strzału. Pancerz może pochłonąć te obrażenia, lecz twoja redukcja Pancerza działa na wszystkich na linii strzału.
+
+*W Foundry: najpierw wskaż główny cel, potem przeciwników na linii strzału między tobą a nim, i zaatakuj bronią dystansową. Test liczy się przeciw Obronie głównego celu. Przeciwnicy na linii strzału się nie bronią: na karcie ataku kliknij przy nich „Bez obrony” (każda obrona daje ten sam wynik), a karta pokaże 1 obrażenie zmniejszone przez Pancerz po odjęciu przebicia Pancerza twojego ataku. Gdy żetony stoją na mapie, okno ostrzega o celu, który nie stoi na linii strzału; taki cel jest atakowany zwykle.*
 
 ## Poziom 9 – Trening Bojowy
 

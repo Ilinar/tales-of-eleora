@@ -118,6 +118,7 @@
           <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
           <span class="info">{{localize "EL.Zaklecie.poziom"}} {{system.poziom}}{{#if system.zatrucie}} · {{localize "EL.Zatrucie.nazwa"}} {{system.zatrucie}}{{/if}}</span>
           <input class="ilosc" type="number" value="{{system.ilosc}}" min="0" data-pole-itemu="system.ilosc" data-item-id="{{id}}" data-min="0" data-max="999" data-tooltip="EL.Przedmiot.ilosc">
+          {{#if ../rzut}}<a class="rzut" data-action="rzucPreparat" data-tooltip="EL.Rzut.przycisk"><i class="fa-solid fa-bomb"></i></a>{{/if}}
           <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
           <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
         </li>

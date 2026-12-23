@@ -12,7 +12,7 @@ import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
 import { testStatystyki } from "./testy.mjs";
 import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji } from "./magia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
-import { uzyjPreparatu, uzyjReceptury } from "./preparaty.mjs";
+import { uzyjPreparatu, uzyjReceptury, rzucPreparat } from "./preparaty.mjs";
 import { uzyjKomendy } from "./towarzysze.mjs";
 import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
 import { wydajZasob, dodajBrawure } from "../rules/heroizm.mjs";
@@ -130,6 +130,13 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   if (z.wywolanie === "przeladowanie") return przeladujZListy(aktor, z, item, { szybki });
   // Komenda Zwierzęcego Towarzysza (efekt „komenda”): działa towarzysz, właściciel płaci koszt.
   if (z.wywolanie === "komenda") return uzyjKomendy(aktor, z, { szybki });
+  // Podpalenie (Piroman) i Zmyłka (Saper): rzut preparatem z pozycji listy akcji (walka/preparaty.mjs).
+  const skryptRzutu = item?.system?.skrypt;
+  if (skryptRzutu === "podpalenie" || skryptRzutu === "zmylka") {
+    const podpalenie = skryptRzutu === "podpalenie";
+    return rzucPreparat(aktor, { rodzaj: podpalenie ? "oliwa" : "petarda", z, podpalenie, zmylka: !podpalenie, szybki,
+      koszt: ["akcja", "reakcja", "darmowa"].includes(z.koszt?.rodzaj) ? z.koszt.rodzaj : "akcja" });
+  }
 
   // Pozycja, która wydaje Kość Brawury albo Łzę Svara: bez zasobu tylko komunikat. Atak i Celowanie płacą dopiero
   // po wykonaniu (przerwane okno nic nie zabiera), reszta od razu.

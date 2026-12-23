@@ -11,6 +11,9 @@ efekty:
     odPoziomu: 6
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 8 – Krwawe Dziury: drugie trafienie Na Przestrzał w turze daje Krwawienie.
+  - skrypt: krwaweDziury
+    odPoziomu: 8
   # Poziom 4 – Krwawe Rany: kolejne trafienie tego samego przeciwnika w rundzie daje mu 1 poziom Krwawienia.
   - skrypt: krwaweRany
     odPoziomu: 4
@@ -54,6 +57,8 @@ W czasie jednej akcji Przeładowania możesz Przeładować jednocześnie dwie tr
 ## Poziom 8 – Krwawe Dziury
 
 Przeciwnicy trafieni umiejętnością Na Przestrzał dwa razy w ciągu tej samej tury zaczynają Krwawić.
+
+*W Foundry: liczą się trafienia Na Przestrzał, po których kliknięto na karcie „Zadaj obrażenia”. Przy drugim takim trafieniu tego samego przeciwnika w tej turze karta ataku ma przycisk Krwawienia.*
 
 ## Poziom 9 – W Punkt
 

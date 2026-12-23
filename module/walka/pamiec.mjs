@@ -34,7 +34,7 @@ export async function poTrafieniu(karta, cel, aktor, { nokaut = false } = {}) {
   const walka = game.combats.get(pamiec.walka);
   const tura = kluczTury(walka);
   const w = zapiszTrafienie(pamiec, { od: karta.aktor, tura, runda: kluczRundy(walka), tysiacCiec: !!efekty.tysiacCiec,
-    palna: rodzaje.includes("palna") });
+    palna: rodzaje.includes("palna"), petarda: karta.atak.bron?.rzut?.rodzaj === "petarda", przestrzal: cel.linia === "przestrzal" });
   await aktor.zapiszPamiec(w.pamiec);
   if (atakujacy) await poTrafieniuTowarzysza(atakujacy, aktor, w, tura);
 

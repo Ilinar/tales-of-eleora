@@ -319,7 +319,7 @@ export const OBRAZENIA_ROZERWANIA = 2;
  */
 export function efektyTrafien(skrypty = []) {
   const e = {};
-  for (const nazwa of ["krwaweRany", "wPunkt", "rozerwanie"]) {
+  for (const nazwa of ["krwaweRany", "wPunkt", "rozerwanie", "bombardowanie", "krwaweDziury"]) {
     const s = znajdz(skrypty, nazwa);
     if (s) e[nazwa] = s.zrodlo;
   }
@@ -331,17 +331,21 @@ export function efektyTrafien(skrypty = []) {
  * `trafienia` z rules/pamiec.mjs → trafieniaOd, `krwawienie`: poziom Krwawienia obrońcy):
  * - Krwawe Rany (Stalomiot): przeciwnik trafiony już w tej rundzie dostaje 1 poziom Krwawienia (przycisk na karcie);
  * - W Punkt (Stalomiot): trzecie trafienie w rundzie zadaje tyle obrażeń, ile przeciwnik ma poziomów Krwawienia;
- * - Rozerwanie (Harcownik): drugie trafienie z broni palnej w turze zadaje 2 obrażenia.
+ * - Rozerwanie (Harcownik): drugie trafienie z broni palnej w turze zadaje 2 obrażenia;
+ * - Bombardowanie (Saper): drugie trafienie Petardą w rundzie Powala przeciwnika (przycisk na karcie);
+ * - Krwawe Dziury (Stalomiot): drugie trafienie Na Przestrzał w turze daje 1 poziom Krwawienia (przycisk na karcie).
  * Dodatkowe obrażenia to osobne pozycje bez Pancerza.
  * @returns {{stany: {id: string, poziom: number}[], obrazenia: {zrodlo: string, nazwa: string, bazowe: number}[]}}
  */
-export function skutkiTrafien(efekty = {}, obrona = {}, { palna = false } = {}) {
+export function skutkiTrafien(efekty = {}, obrona = {}, { palna = false, petarda = false, przestrzal = false } = {}) {
   const t = obrona?.trafienia;
   const wynik = { stany: [], obrazenia: [] };
   if (!t) return wynik;
   if (efekty.krwaweRany && t.runda >= 1) wynik.stany.push({ id: "krwawienie", poziom: 1 });
   const krwawienie = Math.max(0, Number(obrona.krwawienie) || 0);
   if (efekty.wPunkt && t.runda === 2 && krwawienie) wynik.obrazenia.push({ zrodlo: "wPunkt", nazwa: efekty.wPunkt, bazowe: krwawienie });
+  if (efekty.bombardowanie && petarda && t.petardaRunda >= 1) wynik.stany.push({ id: "powalenie", poziom: 1 });
+  if (efekty.krwaweDziury && przestrzal && t.przestrzalTura >= 1) wynik.stany.push({ id: "krwawienie", poziom: 1 });
   if (efekty.rozerwanie && palna && t.palnaTura === 1) wynik.obrazenia.push({ zrodlo: "rozerwanie", nazwa: efekty.rozerwanie, bazowe: OBRAZENIA_ROZERWANIA });
   return wynik;
 }

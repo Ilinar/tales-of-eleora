@@ -19,6 +19,9 @@ warunki:
   - warunek: dosiadasz Wierzchowca
     odPoziomu: 10
 skrypty:
+  # Poziom 8 – Przeszywające Pchnięcie: Atak Okazyjny na wszystkich na linii w zasięgu broni (podpowiedź z mapy).
+  - skrypt: przeszywajacePchniecie
+    odPoziomu: 8
   # Poziom 4 – Osłanianie: po Zasłonie przycisk „Nałóż” z efektem tego poziomu.
   - skrypt: poZaslonie
     odPoziomu: 4
@@ -74,6 +77,8 @@ Po użyciu Przygotowania twój następny Atak Okazyjny będzie darmowy.
 
 > **Przeszywające Pchnięcie** (reakcja Ataku Okazyjnego)
 > Aby użyć tej reakcji, musisz używać broni kawaleryjskiej. Twoje Ataki zagrażają wszystkim w linii ataku w zasięgu twojej broni. Wykonaj test Ataku, a następnie porównaj wynik z wynikami testów Obrony przeciwników – jeśli twój wynik jest większy bądź równy, zadajesz pełne obrażenia trafionym przeciwnikom. Przebicia w tym teście są traktowane jako obrażenia.
+
+*W Foundry: najpierw wskaż najbliższą postać w kierunku ataku, potem pozostałe na tej linii, i kliknij „Przeszywające Pchnięcie” na liście reakcji. Zużywa to Reakcję. Karta ataku porównuje twój wynik z Obroną każdego celu, a Przebicia zwiększają obrażenia jak przy zwykłym ataku. Okno ataku ostrzega, gdy broń nie jest kawaleryjska. Gdy żetony stoją na mapie, ostrzega też o celu poza linią albo poza zasięgiem broni i wymienia postacie na tej linii, których nie wskazałeś; ataku nie blokuje.*
 
 ## Poziom 9 – Morderczy Impet
 

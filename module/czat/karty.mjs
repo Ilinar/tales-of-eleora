@@ -15,6 +15,7 @@ import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { wydajHeroizm, wydajZasob } from "../rules/heroizm.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 import { poTrafieniu } from "../walka/pamiec.mjs";
+import { obrazeniaNaLinii } from "../rules/linia.mjs";
 
 const SZABLON = `systems/${SYSTEM_ID}/templates/czat/karta.hbs`;
 
@@ -50,6 +51,7 @@ export function moznaWesprzec(karta) {
 export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   const o = cel.obrona;
   if (!o) return null;
+  if (cel.linia && karta.atak.efekty?.linia) return wynikNaLinii(karta, cel, ocena);
   const r = rozstrzygnijAtak({ sukcesyAtaku: ocena.sukcesy, obrona: o.sukcesy, automatyczneTrafienie: o.automatyczne });
   const b = karta.atak.bron;
   const e = karta.atak.efekty ?? {};
@@ -79,7 +81,8 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   // Odrzucenie: Przebicia nie zwiększają obrażeń, tylko przesuwają przeciwnika (1 metr za każde, jak Odepchnięcie).
   // Jedno Kłucie: gdy penetracja zdejmuje cały Pancerz celu, Przebicia liczą się podwójnie.
   const podwojne = !!e.podwojnePrzebicia && wspolne.pancerz <= wspolne.penetracja;
-  const przebicieObrazen = e.odrzucenie ? 0 : r.przebicie * (podwojne ? 2 : 1);
+  // Rzut preparatem: Przebicia zadają obrażenia tylko przy Podpaleniu (rules/rzut.mjs → bronRzutu).
+  const przebicieObrazen = e.odrzucenie || (e.rzut && !e.rzut.przebicia) ? 0 : r.przebicie * (podwojne ? 2 : 1);
   // Premia za pierwsze trafienie w walce (Rzemiosło: Miecznik): tylko pierwszy cel karty, któremu zadano obrażenia.
   const nrCelu = karta.atak.cele.indexOf(cel);
   const pierwszy = (e.premiaPierwszego ?? 0) > 0 && (karta.atak.pierwszyCel ?? nrCelu) === nrCelu ? e.premiaPierwszego : 0;
@@ -97,6 +100,8 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   // Wyrwanie: osobne obrażenia Fizyczne (1 za każdy zużyty poziom Celowania); Pancerz zmniejsza je osobno, bez
   // Przebić, premii i penetracji broni.
   if (e.wyrwanie > 0) obrazenia.push({ ...policzObrazenia({ typ: "fizyczne", bazowe: e.wyrwanie, pancerz: wspolne.pancerz, ochrona: o.ochrona }), zrodlo: "wyrwanie" });
+  // Akademia Wojenna w Żagwi: wybuch preparatu zadaje trafionemu osobne Obrażenie Fizyczne bez Pancerza.
+  if (e.rzut?.akademia > 0) obrazenia.push({ ...policzObrazenia({ typ: "fizyczne", bazowe: e.rzut.akademia, odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: "akademia" });
   // Skrzydła: każda dodatkowa broń miotana zadaje podstawowe obrażenia broni, osobno przez Pancerz (Przebicia tylko
   // w głównej pozycji).
   if (!zerujBron && e.skrzydla > 0) {
@@ -104,7 +109,7 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     for (let k = 0; k < e.skrzydla; k++) obrazenia.push({ ...kolejna });
   }
   // Krwawe Rany, W Punkt, Rozerwanie: skutek zależny od wcześniejszych trafień tego przeciwnika (pamięć walki obrońcy).
-  const skutki = skutkiTrafien(e, o, { palna: (b.rodzaje ?? []).includes("palna") });
+  const skutki = skutkiTrafien(e, o, { palna: (b.rodzaje ?? []).includes("palna"), petarda: b.rzut?.rodzaj === "petarda" });
   for (const x of skutki.obrazenia) {
     obrazenia.push({ ...policzObrazenia({ typ: typAtaku(karta), bazowe: x.bazowe, odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: x.zrodlo });
   }
@@ -113,6 +118,29 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     stanyZAtutow(e.stanyAtutow, { zadane: glowne.wynik, typ: glowne.typDocelowy, przebicie: r.przebicie }), skutki.stany);
   return { ...r, obrazenia, stany, ...(celowanie ? { celowanie: true } : {}),
     ...(e.odrzucenie ? { odrzucenie: r.przebicie } : {}), ...(podwojne ? { podwojnePrzebicia: true } : {}), ...zOkazji };
+}
+
+/**
+ * Wynik dla postaci na linii strzału (Na Przestrzał, Na Wylot; rules/linia.mjs): bez testu Obrony, obrażenia przez
+ * Pancerz (z penetracją ataku), bez Przebić i premii. Na Wylot czeka na obronę głównego celu i działa, gdy go trafiono.
+ * Krwawe Dziury: drugie trafienie Na Przestrzał w turze daje przycisk Krwawienia.
+ */
+function wynikNaLinii(karta, cel, ocena) {
+  const o = cel.obrona, b = karta.atak.bron, e = karta.atak.efekty;
+  let surowePierwszego = 0;
+  if (cel.linia === "wylot") {
+    const glowny = karta.atak.cele.find(c => !c.linia);
+    const w = glowny ? wynikCelu(karta, glowny, ocena) : null;
+    if (!w) return null;
+    if (!w.trafienie) return { trafienie: false, przebicie: 0, linia: cel.linia };
+    surowePierwszego = w.obrazenia[0]?.surowe ?? 0;
+  }
+  const bazowe = obrazeniaNaLinii(cel.linia, e.linia, { oznaczony: !!cel.oznaczony, obrazeniaBroni: b.obrazenia + (e.premiaBroni ?? 0), surowePierwszego });
+  const obrazenia = [{ ...policzObrazenia({ typ: typAtaku(karta), bazowe, pancerz: o.pancerz + (o.pierwszePancerz ?? 0),
+    odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona, penetracja: (b.penetracja ?? 0) + (e.premiaPenetracji ?? 0) }),
+    zrodlo: cel.linia === "wylot" ? "naWylot" : "naPrzestrzal" }];
+  const stany = cel.linia === "przestrzal" ? skutkiTrafien({ krwaweDziury: e.krwaweDziury }, o, { przestrzal: true }).stany : [];
+  return { trafienie: true, przebicie: 0, obrazenia, stany, linia: cel.linia };
 }
 
 /** Typ głównych obrażeń ataku: płaz → Obuchowe, atut (np. Tatuaż Skorpiona) → jego typ, inaczej typ broni. */

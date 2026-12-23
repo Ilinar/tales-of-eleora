@@ -4,6 +4,9 @@ nazwa: Zbrojny
 archetyp: Wojownik
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 4 – Rozbicie: lista akcji ostrzega, gdy wskazany przeciwnik nie stoi obok.
+  - skrypt: celObok
+    odPoziomu: 4
   # Poziom 5 – Cięcie: jeden test Ataku na trzech przeciwników.
   - skrypt: zamaszystyAtakBestii
     odPoziomu: 5
@@ -64,7 +67,7 @@ Po użyciu akcji Zasłona przeciwnicy, którzy cię atakują, prowokują Atak Ok
 > **Rozbicie** (akcja Zasłony)
 > Zamiast zasłaniać się tarczą, używasz jej, by rozbić obronę przeciwnika – gdy używasz akcji Zasłony, zamiast dodawać bonus z Zasłony do swojej Obrony, odejmujesz go od Obrony jednego z sąsiadujących przeciwników; ta kara nie ulega zmniejszeniu, nawet jeśli już użyłeś Zasłony w tej turze. Ta kara utrzymuje się przez jedną rundę.
 
-*W Foundry: zaznacz przeciwnika i kliknij „Rozbicie” na liście akcji. Zużywa to Akcję, ale Zasłona nie trafia do twojej Obrony. Karta w czacie ma przycisk „Nałóż”: przeciwnik ma w oknie obrony tyle kości mniej, ile wynosi twoja Zasłona, do początku twojej następnej tury. Tego, czy przeciwnik stoi obok ciebie, system nie sprawdza.*
+*W Foundry: zaznacz przeciwnika i kliknij „Rozbicie” na liście akcji. Zużywa to Akcję, ale Zasłona nie trafia do twojej Obrony. Karta w czacie ma przycisk „Nałóż”: przeciwnik ma w oknie obrony tyle kości mniej, ile wynosi twoja Zasłona, do początku twojej następnej tury. Gdy żetony stoją na mapie, system ostrzega, jeśli wskazany przeciwnik nie stoi obok ciebie, ale niczego nie blokuje.*
 
 ## Poziom 5 – Cięcie
 

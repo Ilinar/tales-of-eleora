@@ -200,13 +200,13 @@ test("trafienia od atakującego w turze i rundzie, z bronią palną; ty i towarz
   let w = zapiszTrafienie({ walka: "w" }, { od: "A", tura, runda, palna: true });
   w = zapiszTrafienie(w.pamiec, { od: "A", tura, runda });
   assert.deepEqual([w.wTurze, w.wRundzie], [2, 2]);
-  assert.deepEqual(trafieniaOd(w.pamiec, "A", { tura, runda }), { tura: 2, runda: 2, palnaTura: 1 });
+  assert.deepEqual(trafieniaOd(w.pamiec, "A", { tura, runda }), { tura: 2, runda: 2, palnaTura: 1, petardaRunda: 0, przestrzalTura: 0 });
   const druga = kluczTury({ ...walka, turn: 2 });
   w = zapiszTrafienie(w.pamiec, { od: "A", tura: druga, runda });
-  assert.deepEqual(trafieniaOd(w.pamiec, "A", { tura: druga, runda }), { tura: 1, runda: 3, palnaTura: 0 });
+  assert.deepEqual(trafieniaOd(w.pamiec, "A", { tura: druga, runda }), { tura: 1, runda: 3, palnaTura: 0, petardaRunda: 0, przestrzalTura: 0 });
   assert.equal(trafiliWTurze(w.pamiec, druga, ["A"]), true);
   assert.equal(trafiliWTurze(w.pamiec, druga, ["A", "B"]), false);
-  assert.deepEqual(trafieniaOd(null, "A", { tura, runda }), { tura: 0, runda: 0, palnaTura: 0 });
+  assert.deepEqual(trafieniaOd(null, "A", { tura, runda }), { tura: 0, runda: 0, palnaTura: 0, petardaRunda: 0, przestrzalTura: 0 });
 });
 
 test("Krwawe Rany, W Punkt i Rozerwanie: skutki kolejnych trafień na karcie ataku", () => {

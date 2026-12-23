@@ -8,6 +8,10 @@ import { IKONY_PRZEDMIOTOW, PREPARATY_ATUTOW, RODZAJE_RECEPTUR, PREPARATY_RZUCAN
 import { preparatyPostaci, preparatyObroncy } from "../rules/skrypty.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
+import { atakuj } from "./atak.mjs";
+import { przeprowadzTest, wierszeTestu } from "./testy.mjs";
+import { zdarzenieUzycia } from "../rules/pamiec.mjs";
+import { bronRzutu, nakladaniePiromana, odchyleniePreparatu, KIERUNKI_K8, TRUDNOSC_RZUTU, PREMIA_WIECEJ_PROCHU, OBRAZENIA_AKADEMII } from "../rules/rzut.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -131,4 +135,95 @@ export async function preparatyPoObronie(obronca, atakujacy, { trafienie = false
       + (p.warunek ? `<p><em>${e(L(p.warunek))}</em></p>` : "") + (p.opis ? `<p>${e(p.opis)}</p>` : ""),
     { aktor: obronca, ...(nakladanie ? { nakladanie } : {}) });
   }
+}
+
+/* ---------- Rzut preparatem (rules/rzut.mjs) ---------- */
+
+/** Pozycja okna rzutu Petardą: Więcej Prochu (Saper), zaznaczona sama po tej reakcji w tej turze. */
+function wierszWiecejProchu(aktor, rodzaj) {
+  const wp = rodzaj === "petarda" ? (aktor.system.skrypty ?? []).find(x => x.skrypt === "wiecejProchu") : null;
+  if (!wp) return [];
+  const uzyte = aktor.licznikZdarzen()(zdarzenieUzycia(NAZWA_WIECEJ_PROCHU), "tura") > 0;
+  return [{ etykieta: wp.zrodlo || NAZWA_WIECEJ_PROCHU, wartosc: 0, premiaObrazen: PREMIA_WIECEJ_PROCHU, aktywne: uzyte,
+    opis: F("EL.Walka.opisObrazen", { ile: PREMIA_WIECEJ_PROCHU }) }];
+}
+const NAZWA_WIECEJ_PROCHU = "Więcej Prochu";
+
+/**
+ * Rzut preparatem: przycisk „Rzuć” w panelu Alchemii, Podpalenie (Piroman) i Zmyłka (Saper) z listy akcji.
+ * Ze wskazanym przeciwnikiem okno ataku Alchemią (spór z Obroną, karta z przyciskami obrony i „Nałóż” dla trafionych),
+ * bez wskazanego test Alchemii w miejsce z Trudnością 4 i wpis w czacie, gdzie spadł preparat. Zużywa koszt (Akcję)
+ * i jedną sztukę (gdy postać liczy sztuki). Obszaru na mapie nie rysuje: efekt nakłada się na zaznaczone żetony.
+ * @param {Actor} aktor
+ * @param {object} o
+ * @param {Item} [o.receptura]  bez niej wybór z receptur rodzaju `rodzaj`
+ * @param {string} [o.rodzaj]   rodzaj receptury do wyboru (Podpalenie: oliwa, Zmyłka: petarda)
+ * @param {object} [o.z]        pozycja listy akcji (nazwa, koszt, itemId), z której idzie rzut
+ * @param {boolean} [o.podpalenie]  Podpalenie: Oliwa z ręki, wręcz, Przebicia zadają obrażenia
+ * @param {boolean} [o.zmylka]  Zmyłka: trafieni są Zaskoczeni do końca tury rzucającego
+ */
+export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z = null, podpalenie = false, zmylka = false, szybki = false, koszt = "akcja" } = {}) {
+  if (!receptura) {
+    const receptury = aktor.items.filter(i => i.type === "receptura" && i.system.rodzaj === rodzaj).sort((a, b) => a.name.localeCompare(b.name, "pl"));
+    if (!receptury.length) {
+      ui.notifications.warn(F("EL.Preparat.brak", { rodzaj: L(RODZAJE_RECEPTUR[rodzaj]?.etykieta ?? "") }));
+      return null;
+    }
+    receptura = receptury[0];
+    if (!szybki && receptury.length > 1) {
+      const id = await wybierzRecepture({ name: z?.nazwa ?? L("EL.Rzut.przycisk") }, receptury);
+      if (!id) return null;
+      receptura = aktor.items.get(id) ?? receptura;
+    }
+  }
+  const r = receptura.system.rodzaj;
+  const skrypty = aktor.system.skrypty ?? [];
+  const nazwa = z?.nazwa ? `${z.nazwa}: ${receptura.name}` : receptura.name;
+  const k8 = await new Roll("1d8").evaluate();
+  const cele = [...game.user.targets].filter(t => t.actor && t.actor !== aktor);
+
+  // Przyciski „Nałóż”: efekt receptury, zdolności Piromana przy Oliwie, Zaskoczenie ze Zmyłki.
+  const oliwa = daneNakladania(aktor, receptura);
+  const pelne = x => ({ img: receptura.img, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${x.nazwa}`, liczy: aktor.uuid, coIle: 1,
+    efekty: [], stany: [], cele: cele.map(t => ({ aktor: t.actor.uuid, nazwa: t.name })), ...x });
+  const nakladanie = [oliwa, ...(r === "oliwa" ? nakladaniePiromana(oliwa, skrypty).map(pelne) : [])];
+  if (zmylka) nakladanie.push(pelne({ nazwa: z?.nazwa ?? "", klucz: `zmylka:${receptura.uuid}`, tury: 1, koniec: "turaUzywajacego",
+    stany: [{ stan: "zaskoczenie", poziom: 1 }] }));
+  const opisReceptury = samTekst(receptura.system.opis);
+  const kierunek = L(`EL.Rzut.kierunek.${KIERUNKI_K8[(k8.total - 1) % 8]}`);
+  const zostalo = async () => {
+    const ilosc = receptura.system.ilosc ?? 0;
+    if (ilosc > 0) await receptura.update({ "system.ilosc": ilosc - 1 });
+  };
+
+  if (cele.length) {
+    // Rzut w przeciwnika: karta ataku (spór z Obroną); efekty tylko na trafionych.
+    const opis = [`<p>${e(F("EL.Rzut.odchylenieAtak", { kierunek, k8: k8.total }))}</p>`, opisReceptury ? `<p>${e(opisReceptury)}</p>` : ""].join("");
+    const chlust = podpalenie && skrypty.some(x => x.skrypt === "chlust");
+    const wynik = await atakuj(aktor, { id: receptura.id, name: receptura.name, img: receptura.img, system: bronRzutu({ rodzaj: r, skrypty, podpalenie }) }, {
+      szybki, koszt, okazyjny: false, wiersze: wierszWiecejProchu(aktor, r),
+      zdolnosc: { nazwa: z?.nazwa ?? L("EL.Rzut.tytul"), opis, nakladanie: nakladanie.filter(Boolean).map(d => ({ ...d, bron: true, prog: 0 })), skrypt: chlust ? "chlust" : "", itemId: z?.itemId ?? "" }
+    });
+    if (wynik) await zostalo();
+    return wynik;
+  }
+
+  // Rzut w miejsce: test Alchemii z Trudnością 4, potem gdzie spadł preparat.
+  const wynik = await przeprowadzTest(aktor, {
+    tytul: nazwa, podtytul: L("EL.Rzut.wMiejsce"), szybki, domyslnaTrudnosc: TRUDNOSC_RZUTU,
+    wiersze: wierszeTestu(aktor, { atrybut: "intelekt", umiejetnosc: "alchemia" }),
+    dodatki: { img: receptura.img, opis: opisReceptury ? `<p>${e(opisReceptury)}</p>` : "", nakladanie: nakladanie.filter(Boolean), test: { umiejetnosc: "alchemia" } },
+    dodatkoweRzuty: [k8]
+  });
+  if (!wynik) return null;
+  if (koszt === "akcja") await aktor.uzyjAkcji();
+  else if (koszt === "reakcja") await aktor.uzyjReakcji();
+  await zostalo();
+  await aktor.zapiszZdarzenia([zdarzenieUzycia(z?.nazwa ?? receptura.name)]);
+  const o = odchyleniePreparatu(wynik.ocena.sukcesy, wynik.karta.trudnosc, k8.total);
+  const akademia = skrypty.find(x => x.skrypt === "akademiaZagwi");
+  const tekst = o.kierunek ? F("EL.Rzut.odchylenie", { metry: o.metry, kierunek: L(`EL.Rzut.kierunek.${o.kierunek}`), k8: k8.total }) : L("EL.Rzut.celnie");
+  await naCzat(`<p><strong>${e(nazwa)}</strong>: ${e(tekst)}</p>`
+    + (akademia ? `<p>${e(F("EL.Rzut.akademia", { zrodlo: akademia.zrodlo, ile: OBRAZENIA_AKADEMII }))}</p>` : ""), { aktor });
+  return wynik;
 }

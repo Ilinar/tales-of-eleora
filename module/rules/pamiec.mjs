@@ -202,7 +202,7 @@ export const zuzyjPierwsze = (pamiec, cel) => pamiec && ({ ...pamiec, pierwsze: 
  * @param {{od: string, tura: string|null, tysiacCiec?: boolean}} t  uuid atakującego, klucz tury (kluczTury)
  * @returns {{pamiec: object|null, wTurze: number}}  `wTurze`: które to trafienie od tego atakującego w tej turze
  */
-export function zapiszTrafienie(pamiec, { od, tura, runda = null, tysiacCiec = false, palna = false }) {
+export function zapiszTrafienie(pamiec, { od, tura, runda = null, tysiacCiec = false, palna = false, petarda = false, przestrzal = false }) {
   if (!pamiec || !od) return { pamiec, wTurze: 0, wRundzie: 0 };
   let p = pamiec, wTurze = 0, wRundzie = 0;
   const dopisz = (okres, klucz) => {
@@ -210,6 +210,10 @@ export function zapiszTrafienie(pamiec, { od, tura, runda = null, tysiacCiec = f
     const nowe = { ...odKogo, [od]: n(odKogo[od]) + 1 };
     // Rozerwanie: trafienia z broni palnej od tego atakującego osobno.
     if (palna) nowe[`${od}:palna`] = n(odKogo[`${od}:palna`]) + 1;
+    // Bombardowanie: trafienia Petardą od tego atakującego osobno.
+    if (petarda) nowe[`${od}:petarda`] = n(odKogo[`${od}:petarda`]) + 1;
+    // Krwawe Dziury: trafienia Na Przestrzał od tego atakującego osobno.
+    if (przestrzal) nowe[`${od}:przestrzal`] = n(odKogo[`${od}:przestrzal`]) + 1;
     p = { ...p, [okres]: { klucz, od: nowe } };
     return nowe[od];
   };
@@ -221,11 +225,13 @@ export function zapiszTrafienie(pamiec, { od, tura, runda = null, tysiacCiec = f
 
 /**
  * Wcześniejsze trafienia postaci od tego atakującego (z pamięci trafionego, w migawce obrony): w tej turze, rundzie
- * i z broni palnej w tej turze. Krwawe Rany, W Punkt i Rozerwanie liczą z tego skutek następnego trafienia.
+ * z broni palnej i Na Przestrzał w tej turze, Petardą w tej rundzie. Krwawe Rany, W Punkt, Rozerwanie, Bombardowanie
+ * i Krwawe Dziury liczą z tego skutek następnego trafienia.
  */
 export function trafieniaOd(pamiec, od, { tura = null, runda = null } = {}) {
   const z = (okres, klucz, k) => klucz && pamiec?.[okres]?.klucz === klucz ? n(pamiec[okres].od?.[k]) : 0;
-  return { tura: z("tura", tura, od), runda: z("runda", runda, od), palnaTura: z("tura", tura, `${od}:palna`) };
+  return { tura: z("tura", tura, od), runda: z("runda", runda, od), palnaTura: z("tura", tura, `${od}:palna`),
+    petardaRunda: z("runda", runda, `${od}:petarda`), przestrzalTura: z("tura", tura, `${od}:przestrzal`) };
 }
 
 /** Czy w tej turze trafionego trafili już wszyscy z listy (Kleszcze: ty i twój towarzysz). */

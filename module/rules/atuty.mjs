@@ -524,7 +524,8 @@ export function limitCelowAtaku({ zamach = false, efekty = [], skrypt = "" } = {
   return Math.max(zSkryptu, zamach ? celeZamachu(efekty) : 1);
 }
 /** Ile celów obejmuje atak z akcji atutu o tym skrypcie. */
-const CELE_SKRYPTOW = { mlyn: 2, zamaszystyAtak: 3, zamaszystyAtakBestii: 3, macki: Infinity };
+const CELE_SKRYPTOW = { mlyn: 2, zamaszystyAtak: 3, zamaszystyAtakBestii: 3, chlust: 3, macki: Infinity,
+  mlyniec: Infinity, szpica: Infinity, przeszywajacePchniecie: Infinity, naciecie: Infinity };
 
 /**
  * Mutacje z atutów (`mutacja: poziom`, Dotknięty Mgłą): suma poziomów, utrata Zdrowia (2 za poziom, chyba że

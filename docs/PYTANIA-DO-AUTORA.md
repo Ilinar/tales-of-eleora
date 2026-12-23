@@ -213,6 +213,16 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     i Parowania, trafienie +1 obrażenie)? Przyjęte: tak.
 88. **Druga linia** (Gwardzista, „za każdy metr między tobą a przeciwnikiem”): przeciwnik obok to 0 m czy 1 m?
     Przyjęte: 0 m, liczą się puste pola między wami.
+89. **Na Przestrzał** (Strzelec): czy „linia strzału” obejmuje tylko postacie między strzelcem a celem? Przyjęte:
+    tak; postać za celem dostaje obrażenia tylko z Na Wylot Snajpera.
+90. **Nacięcie** (Truciciel): czy przy jednej Akcji robi się osobny test Ataku na każdego przeciwnika? Przyjęte:
+    jeden test na wszystkie cele; dopisek każe przy osobnych testach atakować każdego osobno i oddać nadmiarowe
+    Akcje.
+91. **Rzeczniackim Targiem** (Rzeczniacy): czy targując się, można przerzucać Handel więcej niż raz, a jeśli tak,
+    czy kara rośnie z każdym przerzutem (−1, −2…)? Przyjęte: dopisek każe przerzucać z karty i wpisywać −1, −2
+    i tak dalej, a przy targu z Rzeczniakiem pierwszy przerzut idzie bez kary.
+92. **Dzieci Stepu** (Turianie): które testy są testami odnajdywania drogi (Natura, Percepcja, Wiedza)? Przyjęte:
+    gracz w każdym takim teście wpisuje +1 w polu „Dodatkowe kości”.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).

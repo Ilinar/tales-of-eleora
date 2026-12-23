@@ -2,6 +2,20 @@
 typ: typ
 nazwa: Saper
 archetyp: Alchemik
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 3 – Więcej Prochu: okno rzutu Petardą ma pozycję +2 obrażeń, zaznaczoną po tej reakcji w tej turze.
+  - skrypt: wiecejProchu
+    odPoziomu: 3
+  # Poziom 4 – Pełna Moc: Petardy przebijają 1 punkt Pancerza.
+  - skrypt: pelnaMoc
+    odPoziomu: 4
+  # Poziom 7 – Zmyłka: pozycja listy akcji to rzut Petardą; trafieni są Zaskoczeni do końca twojej tury.
+  - skrypt: zmylka
+    odPoziomu: 7
+  # Poziom 9 – Bombardowanie: drugie trafienie Petardą w rundzie daje przycisk Powalenia.
+  - skrypt: bombardowanie
+    odPoziomu: 9
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
   # Poziom 10 – Mistrz Ognia: darmowe Więcej Prochu, gdy dobywasz pierwszej petardy w turze (do wyboru przy użyciu).
@@ -26,9 +40,13 @@ Zawsze gdy dobywasz Petardy, możesz pozostawić ją na polu, na którym się zn
 > **Więcej Prochu** (reakcja Bojowa)
 > W ramach tej reakcji możesz dosypać dodatkową porcję prochu do Petardy bądź do Broni Palnej – do końca tury trafienie tą Petardą bądź bronią zada dodatkowe dwa punkty Obrażeń Fizycznych.
 
+*W Foundry: Więcej Prochu jest na liście reakcji. Gdy potem w tej turze rzucasz Petardą we wskazanego przeciwnika („Rzuć” w panelu Alchemii albo Zmyłka), okno ataku ma zaznaczoną pozycję „Więcej Prochu” (+2 obrażenia). Przy Broni Palnej dolicz te 2 obrażenia sam, np. pozycją w oknie ataku.*
+
 ## Poziom 4 – Pełna Moc
 
 Wszystkie twoje petardy przebijają się przez 1 punkt Pancerza przeciwnika.
+
+*W Foundry: karta ataku przy rzucie Petardą we wskazanego przeciwnika liczy przebicie 1 punktu Pancerza. Obrażenia ze stref wybuchu zadajesz ręcznie, więc tam odejmij Pancerz o 1 mniejszy sam.*
 
 ## Poziom 5 – Opóźniony zapłon
 
@@ -46,6 +64,8 @@ Możesz użyć akcji Więcej Prochu w ramach reakcji
 > **Zmyłka (akcja Ataku)**
 > W ramach tej akcji Ataku rzucasz Petardą – wszyscy trafieni nią przeciwnicy są do końca twojej tury traktowani jako Zaskoczeni.
 
+*W Foundry: wskaż przeciwników i kliknij „Zmyłka” na liście akcji. Gdy masz kilka Petard, okno pyta, której użyć. Po trafieniu karta ataku ma przycisk „Nałóż: Zmyłka” z Zaskoczeniem do końca twojej tury. Akcja i jedna sztuka Petardy ubywają same.*
+
 ## Poziom 8 – Potężny Wybuch
 
 Twoje petardy i rakiety mają większe pole rażenia.
@@ -53,6 +73,8 @@ Twoje petardy i rakiety mają większe pole rażenia.
 ## Poziom 9 – Bombardowanie
 
 Przeciwnik zostaje Powalony, jeśli w ciągu rundy dwukrotnie trafisz go Petardami bądź Racami.
+
+*W Foundry: liczą się trafienia Petardą rzuconą we wskazanego przeciwnika, po których kliknięto na karcie „Zadaj obrażenia” (także gdy obrażeń jest 0). Przy drugim takim trafieniu w rundzie karta ma przycisk „Nałóż: Powalenie”. Trafienia Racami i wybuchem w obszarze liczy MG.*
 
 ## Poziom 10 – Mistrz Ognia
 

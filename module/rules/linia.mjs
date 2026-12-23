@@ -1,0 +1,54 @@
+/**
+ * Strzał przez linię (Strzelec, poziom 8): Na Przestrzał zadaje obrażenia postaciom na linii strzału przed głównym
+ * celem, a zdolności typów to zmieniają: Po nogach (Łowca), Krwawe Dziury (Stalomiot), Strzały z bliska (Zwiadowca),
+ * Na Wylot (Snajper: postać za głównym celem). Czyste funkcje; użycie: walka/atak.mjs i czat/karty.mjs.
+ */
+
+/** Na Przestrzał: obrażenia dla każdej postaci na linii strzału. */
+export const OBRAZENIA_NA_PRZESTRZAL = 1;
+/** Strzały z bliska (Zwiadowca): obrażenia Na Przestrzał, gdy główny cel stoi nie dalej niż STRZALY_Z_BLISKA_METRY. */
+export const OBRAZENIA_STRZALOW_Z_BLISKA = 2;
+export const STRZALY_Z_BLISKA_METRY = 10;
+/** Na Wylot (Snajper): postać za głównym celem najwyżej tyle metrów od niego dostaje połowę obrażeń. */
+export const NA_WYLOT_METRY = 2;
+
+const n = v => Number(v) || 0;
+
+/**
+ * Efekty strzału przez linię ze skryptów postaci (do efektów karty ataku). null bez Na Przestrzał i Na Wylot.
+ * `przestrzal`: źródło Na Przestrzał (null bez niego: postacie przed głównym celem nie dostają obrażeń).
+ * @param {object[]} skrypty  system.skrypty postaci
+ * @returns {null|{przestrzal: string|null, bazowe: number, poNogach?: string, naWylot?: string}}
+ */
+export function efektyLinii(skrypty = []) {
+  const ma = nazwa => skrypty.find(s => s?.skrypt === nazwa) ?? null;
+  const przestrzal = ma("naPrzestrzal"), naWylot = ma("naWylot"), poNogach = ma("poNogach");
+  if (!przestrzal && !naWylot) return null;
+  return { przestrzal: przestrzal ? przestrzal.zrodlo ?? "" : null, bazowe: OBRAZENIA_NA_PRZESTRZAL,
+    ...(poNogach ? { poNogach: poNogach.zrodlo ?? "" } : {}), ...(naWylot ? { naWylot: naWylot.zrodlo ?? "" } : {}) };
+}
+
+/**
+ * Obrażenia (przed Pancerzem) dla postaci na linii strzału.
+ * - `przestrzal`: obrażenia Na Przestrzał (1, ze Strzałami z bliska 2); Oznaczony przy Po nogach dostaje podstawowe
+ *   obrażenia broni, jeśli są większe.
+ * - `wylot`: połowa (w dół) obrażeń głównego celu przed jego Pancerzem.
+ * @param {"przestrzal"|"wylot"} rodzaj
+ * @param {{bazowe: number, poNogach?: string}} linia  efekty z `efektyLinii` (bazowe po Strzałach z bliska)
+ * @param {{oznaczony?: boolean, obrazeniaBroni?: number, surowePierwszego?: number}} o
+ */
+export function obrazeniaNaLinii(rodzaj, linia, { oznaczony = false, obrazeniaBroni = 0, surowePierwszego = 0 } = {}) {
+  if (rodzaj === "wylot") return Math.floor(Math.max(0, n(surowePierwszego)) / 2);
+  const zBroni = linia?.poNogach !== undefined && oznaczony ? n(obrazeniaBroni) : 0;
+  return Math.max(n(linia?.bazowe), zBroni);
+}
+
+/**
+ * Rola celów na karcie ataku z klas `celeNaLinii` (rules/polozenie.mjs): „przestrzal” zostaje tylko z Na Przestrzał,
+ * „wylot” tylko z Na Wylot; główny cel i pozostali są atakowani zwykle ("").
+ * @param {string[]} klasy
+ * @param {object|null} linia  efekty z `efektyLinii`
+ * @returns {string[]}
+ */
+export const roleNaLinii = (klasy = [], linia = null) => klasy.map(k =>
+  (k === "przestrzal" && linia && linia.przestrzal !== null) || (k === "wylot" && linia?.naWylot !== undefined) ? k : "");

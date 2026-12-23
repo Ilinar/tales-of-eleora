@@ -470,6 +470,24 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `wPunkt` | przy trzecim trafieniu tego samego przeciwnika w rundzie karta ataku dolicza osobne obrażenia równe poziomowi jego Krwawienia, bez Pancerza | `archetypy/strzelec/stalomiot.md` |
 | `rozerwanie` | przy drugim trafieniu tego samego przeciwnika z broni palnej w turze karta ataku dolicza osobne obrażenia (2), bez Pancerza | `archetypy/kawalerzysta/harcownik.md` |
 | `zDwochNog` | gdy towarzysz postaci drugi raz w turze trafi tego samego przeciwnika, czat o tym pisze (stan nakłada gracz) | `archetypy/wladca-bestii/asan.md` |
+| `podpalenie` | pozycja listy akcji to atak Oliwą z ręki (test Alchemii przeciw Obronie); każde Przebicie to 1 Obrażenie Fizyczne, przycisk „Nałóż” z efektem Oliwy, zużycie sztuki | `archetypy/alchemik/piroman.md` |
+| `chlust` | atak `podpalenie` obejmuje do 3 celów; okno ostrzega, gdy cel nie stoi obok atakującego albo obok innego celu (z mapy) | `archetypy/alchemik/piroman.md` |
+| `falaGoraca` | trafienie Oliwą daje przycisk „Nałóż” z 1 poziomem Podpalenia za każde 2 Przebicia | `archetypy/alchemik/piroman.md` |
+| `wybuchOgnia` | trafienie Oliwą daje drugi przycisk „Nałóż” z efektem tej Oliwy | `archetypy/alchemik/piroman.md` |
+| `wiecejProchu` | okno rzutu Petardą ma pozycję +2 obrażeń, zaznaczoną, gdy w tej turze użyto Więcej Prochu | `archetypy/alchemik/saper.md` |
+| `pelnaMoc` | rzut Petardą we wskazanego przeciwnika przebija 1 punkt Pancerza | `archetypy/alchemik/saper.md` |
+| `zmylka` | pozycja listy akcji to rzut Petardą; trafieni dostają przycisk „Nałóż” z Zaskoczeniem do końca tury używającego | `archetypy/alchemik/saper.md` |
+| `bombardowanie` | drugie trafienie Petardą od tej samej postaci w rundzie daje na karcie ataku przycisk Powalenia | `archetypy/alchemik/saper.md` |
+| `akademiaZagwi` | trafienie preparatem rzuconym we wskazanego przeciwnika zadaje osobne 1 Obrażenie Fizyczne bez Pancerza; przy rzucie w miejsce czat przypomina | `atuty/wychowanek-akademii-akademia-wojenna-w-zagwi.md` |
+| `mlyniec` | atak z ramki tej zdolności obejmuje dowolnie wiele celów; okno ataku wymienia z mapy postacie w zasięgu broni białej, których nie wskazano (także sojuszników) | `archetypy/wojownik/berserker.md` |
+| `szpica` | atak z ramki na dowolnie wiele celów; okno ostrzega o celu poza linią od atakującego przez pierwszy cel i wymienia z mapy postacie na tej linii w zasięgu broni, których nie wskazano | `archetypy/wojownik/gwardzista.md` |
+| `przeszywajacePchniecie` | jak `szpica`, a do tego okno ostrzega, gdy broń nie jest kawaleryjska | `archetypy/kawalerzysta/elear.md` |
+| `naciecie` | atak z ramki na dowolnie wiele celów; okno ostrzega o celu bez Celowania atakującego i o celu bez sąsiada wśród celów, a z mapy wymienia przeciwników z Celowaniem w zasięgu, których nie wskazano | `archetypy/alchemik/truciciel.md` |
+| `naPrzestrzal` | atak dystansowy na kilka celów: pierwszy wskazany to cel główny, pozostali na linii strzału przed nim (z mapy; bez mapy wszyscy) dostają 1 obrażenie przez Pancerz bez testu Obrony | `archetypy/strzelec/_archetyp.md` |
+| `poNogach` | przy `naPrzestrzal` Oznaczony cel na linii strzału dostaje podstawowe obrażenia broni | `archetypy/strzelec/lowca.md` |
+| `krwaweDziury` | drugie trafienie `naPrzestrzal` tego samego przeciwnika w turze daje na karcie ataku przycisk Krwawienia | `archetypy/strzelec/stalomiot.md` |
+| `strzalyZBliska` | przy `naPrzestrzal` okno ataku ma pozycję: postacie na linii dostają 2 obrażenia (zaznaczona z mapy, gdy główny cel stoi do 10 m) | `archetypy/strzelec/zwiadowca.md` |
+| `naWylot` | przy ataku dystansowym pierwsza postać za głównym celem na linii, do 2 m od niego (tylko z mapy), dostaje połowę obrażeń głównego celu przed Pancerzem | `archetypy/strzelec/snajper.md` |
 | `kleszcze` | gdy postać i jej towarzysz trafią w tej turze tego samego przeciwnika, czat pisze o darmowej reakcji Skoku | `archetypy/wladca-bestii/pan-kotow.md` |
 | `przyneta` | gdy postać trafi w tej turze przeciwnika, okno ataku jej towarzysza ma zaznaczoną pozycję „Flanka” | `archetypy/wladca-bestii/sokolnik.md` |
 

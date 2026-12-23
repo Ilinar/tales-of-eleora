@@ -214,3 +214,16 @@ export function sasiadujaZetony(aktor, tokenUuid) {
   if (!siatka || !moj || !jego || jego.scene !== canvas.scene) return null;
   return sasiaduja(prostokat(moj.document, siatka), prostokat(jego.document, siatka), siatka);
 }
+
+/**
+ * Inne przytomne żetony bieżącej sceny z prostokątami (podpowiedź celów: Młyniec, Szpica, Na Przestrzał). null bez
+ * żetonu postaci.
+ * @returns {null|{siatka: object, A: object, zetony: {token: string, nazwa: string, P: object}[]}}
+ */
+export function zetonyWokol(aktor) {
+  const siatka = siatkaSceny();
+  const moj = zetonAktora(aktor);
+  if (!siatka || !moj) return null;
+  return { siatka, A: prostokat(moj.document, siatka),
+    zetony: zetonySceny([moj]).filter(przytomny).map(t => ({ token: t.document.uuid, nazwa: t.name, P: prostokat(t.document, siatka) })) };
+}

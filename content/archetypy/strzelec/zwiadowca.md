@@ -25,6 +25,9 @@ czasowy:
       - stan: rozproszenie
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 8 – Strzały z bliska: Na Przestrzał zadaje 2 obrażenia, gdy główny cel stoi do 10 m.
+  - skrypt: strzalyZBliska
+    odPoziomu: 8
   # Poziom 6 – Rozproszenie: bez Podstawowych Obrażeń, obrażenia z samych Przebić.
   - skrypt: dwaSztychy
     odPoziomu: 6
@@ -79,6 +82,8 @@ Zawsze gdy ty bądź twoi sojusznicy traficie Oznaczoną postać, możesz wykona
 ## Poziom 8 – Strzały z bliska
 
 Jeśli przeciwnik, którego Atakujesz, jest nie dalej niż dziesięć metrów od ciebie, obrażenia zadawane przez umiejętność Na Przestrzał rosną do 2.
+
+*W Foundry: przy ataku Na Przestrzał okno ataku ma pozycję „Strzały z bliska”. Gdy żetony stoją na mapie, jest zaznaczona, jeśli główny cel stoi nie dalej niż 10 m od ciebie; bez mapy zaznacz ją sam. Wtedy karta liczy 2 obrażenia dla przeciwników na linii strzału.*
 
 ## Poziom 9 – Pełne Rozproszenie
 

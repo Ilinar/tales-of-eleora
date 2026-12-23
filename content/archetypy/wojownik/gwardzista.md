@@ -14,6 +14,11 @@ efekty:
   - statystyka: zasiegWrecz
     wartosc: 1
     odPoziomu: 10
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 5 – Szpica: atak na wszystkich na linii od ciebie w zasięgu broni (podpowiedź z mapy).
+  - skrypt: szpica
+    odPoziomu: 5
 ---
 ## Poziom 1 – Druga linia
 
@@ -37,6 +42,8 @@ Gdy trafiasz przeciwnika Atakiem Okazyjnym, jesteś traktowany tak, jakbyś wyko
 
 > **Szpica** (akcja Ataku)
 > Ta akcja pozwala ci zaatakować wszystkie pola w linii prostej od ciebie w zasięgu twojej broni. Wykonaj test Ataku, a następnie porównaj wynik z wynikami testów Obrony wszystkich postaci znajdujących się na atakowanych polach – jeśli twój wynik jest większy bądź równy, zadajesz pełne obrażenia trafionym przeciwnikom. Przebicia w tym teście są traktowane jako obrażenia.
+
+*W Foundry: najpierw wskaż najbliższą postać w kierunku ataku, potem pozostałe na tej linii, i kliknij „Szpica” na liście akcji. Karta ataku porównuje twój wynik z Obroną każdego celu, a Przebicia zwiększają obrażenia jak przy zwykłym ataku. Gdy żetony stoją na mapie, okno ataku ostrzega o celu poza linią od ciebie przez pierwszy cel albo poza zasięgiem broni i wymienia postacie na tej linii, których nie wskazałeś; ataku nie blokuje.*
 
 ## Poziom 6 – Odepchnięcie
 

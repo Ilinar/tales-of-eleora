@@ -693,6 +693,27 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   Osaczony (Psubrat);
  * - `nieuchwytny`: do Osaczenia postaci potrzeba o jednego przeciwnika więcej (Nieuchwytny);
  * - `wypad`: zasięg broni białej +1 m za każde 2 znaczniki Celowania na atakowanym celu (Fechmistrz);
+ * Rzut preparatem (przycisk „Rzuć” w panelu Alchemii, rules/rzut.mjs, walka/preparaty.mjs):
+ * - `podpalenie`: pozycja listy akcji to atak Oliwą z ręki (wręcz); Przebicia zadają Obrażenia Fizyczne (Piroman);
+ * - `chlust`: Podpalenie obejmuje do 3 celów obok ciebie i obok siebie (Piroman);
+ * - `falaGoraca`: trafienie Oliwą daje przycisk „Nałóż” z 1 poziomem Podpalenia za każde 2 Przebicia (Piroman);
+ * - `wybuchOgnia`: efekt rzuconej Oliwy ma drugi przycisk „Nałóż” (dwukrotnie, Piroman);
+ * - `wiecejProchu`: okno rzutu Petardą ma pozycję +2 obrażeń, zaznaczoną po Więcej Prochu w tej turze (Saper);
+ * - `pelnaMoc`: Petardy przebijają 1 punkt Pancerza (Saper);
+ * - `zmylka`: pozycja listy akcji to rzut Petardą; trafieni są Zaskoczeni do końca twojej tury (przycisk „Nałóż”, Saper);
+ * - `bombardowanie`: drugie trafienie Petardą w rundzie daje na karcie przycisk Powalenia (Saper);
+ * - `akademiaZagwi`: trafienie preparatem zadaje osobne 1 Obrażenie Fizyczne bez Pancerza (atut Akademia w Żagwi).
+ * Ataki specjalne (walka/atak.mjs; podpowiedź celów z mapy, cele wskazuje gracz):
+ * - `mlyniec`: atak z ramki na wszystkich w zasięgu broni białej, także sojuszników (Berserker);
+ * - `szpica`, `przeszywajacePchniecie`: atak z ramki na wszystkich na linii od ciebie przez pierwszy cel w zasięgu
+ *   broni (Gwardzista; Elear: Atak Okazyjny, ostrzeżenie bez broni kawaleryjskiej);
+ * - `naciecie`: atak z ramki na sąsiadujących przeciwników w zasięgu z twoim Celowaniem (Truciciel);
+ * - `naPrzestrzal`: atak dystansowy na kilka celów: pierwszy to cel główny, pozostali na linii strzału przed nim
+ *   dostają 1 obrażenie przez Pancerz bez testu Obrony (Strzelec; rules/linia.mjs);
+ * - `poNogach`: Oznaczeni na linii strzału dostają podstawowe obrażenia broni (Łowca);
+ * - `krwaweDziury`: drugie trafienie Na Przestrzał w turze daje przycisk Krwawienia (Stalomiot);
+ * - `strzalyZBliska`: pozycja okna ataku: Na Przestrzał zadaje 2 obrażenia (główny cel do 10 m, z mapy; Zwiadowca);
+ * - `naWylot`: pierwsza postać za głównym celem (do 2 m od niego) dostaje połowę jego obrażeń (Snajper).
  * - `polmiecz`: atak bronią dwuręczną na cel z Precyzją, który nie stoi obok: okno ataku ostrzega (Półmiecz);
  * - `celObok`: zdolność z listy akcji działa na postać obok: lista ostrzega, gdy wskazany żeton nie stoi obok
  *   (Obrońca, Obrona). Ataki ze skryptem `zamaszystyAtak` i `zamaszystyAtakBestii` ostrzegają, gdy cel nie stoi obok
@@ -769,7 +790,26 @@ export const SKRYPTY_ATUTOW = {
   rozerwanie: { etykieta: "EL.Atut.skrypty.rozerwanie" },
   zDwochNog: { etykieta: "EL.Atut.skrypty.zDwochNog" },
   kleszcze: { etykieta: "EL.Atut.skrypty.kleszcze" },
-  przyneta: { etykieta: "EL.Atut.skrypty.przyneta", pamiec: true }
+  przyneta: { etykieta: "EL.Atut.skrypty.przyneta", pamiec: true },
+  // Rzut preparatem (rules/rzut.mjs, walka/preparaty.mjs): Podpalenie i Zmyłka to pozycje listy akcji, reszta zmienia rzut.
+  podpalenie: { etykieta: "EL.Atut.skrypty.podpalenie" },
+  chlust: { etykieta: "EL.Atut.skrypty.chlust" },
+  falaGoraca: { etykieta: "EL.Atut.skrypty.falaGoraca" },
+  wybuchOgnia: { etykieta: "EL.Atut.skrypty.wybuchOgnia" },
+  wiecejProchu: { etykieta: "EL.Atut.skrypty.wiecejProchu", pamiec: true },
+  pelnaMoc: { etykieta: "EL.Atut.skrypty.pelnaMoc" },
+  zmylka: { etykieta: "EL.Atut.skrypty.zmylka" },
+  bombardowanie: { etykieta: "EL.Atut.skrypty.bombardowanie" },
+  akademiaZagwi: { etykieta: "EL.Atut.skrypty.akademiaZagwi" },
+  mlyniec: { etykieta: "EL.Atut.skrypty.mlyniec" },
+  szpica: { etykieta: "EL.Atut.skrypty.szpica" },
+  przeszywajacePchniecie: { etykieta: "EL.Atut.skrypty.przeszywajacePchniecie" },
+  naciecie: { etykieta: "EL.Atut.skrypty.naciecie" },
+  naPrzestrzal: { etykieta: "EL.Atut.skrypty.naPrzestrzal" },
+  poNogach: { etykieta: "EL.Atut.skrypty.poNogach" },
+  krwaweDziury: { etykieta: "EL.Atut.skrypty.krwaweDziury" },
+  strzalyZBliska: { etykieta: "EL.Atut.skrypty.strzalyZBliska" },
+  naWylot: { etykieta: "EL.Atut.skrypty.naWylot" }
 };
 
 /**

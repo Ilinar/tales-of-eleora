@@ -26,6 +26,11 @@ efekty:
     wartosc: 2
     zaKazde: przeciwnicy Powaleni w tej rundzie
     odPoziomu: 10
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 8 – Po nogach: Oznaczeni na linii strzału dostają podstawowe obrażenia broni.
+  - skrypt: poNogach
+    odPoziomu: 8
 ---
 ## Poziom 1 – Natychmiastowy Strzał
 
@@ -62,6 +67,8 @@ Zawsze gdy trafiasz przeciwnika, na którym masz co najmniej 3 znaczniki Celowan
 ## Poziom 8 – Po nogach
 
 Przeciwnicy trafieni umiejętnością Na Przestrzał otrzymują podstawowe obrażenia od broni, jeśli są Oznaczeni.
+
+*W Foundry: gdy przeciwnik na linii strzału jest twoim Oznaczonym celem, karta ataku liczy mu podstawowe obrażenia broni zamiast obrażeń Na Przestrzał. Działa tylko razem z Na Przestrzał (Strzelec, poziom 8).*
 
 ## Poziom 9 – Okazja do Strzału
 

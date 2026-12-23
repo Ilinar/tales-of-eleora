@@ -11,9 +11,9 @@ odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach treści działanie albo
 - [x] Przegląd etapu 1
 - [x] Etap 2: dodatki średnie (partie z etapu 0)
 - [x] Przegląd etapu 2
-- [ ] Etap 3.1: położenie żetonów (sąsiedztwo, flanka, zasięg broni białej)
-- [ ] Etap 3.2: „Rzuć” przy preparatach
-- [ ] Etap 3.3: ataki specjalne
+- [x] Etap 3.1: położenie żetonów (sąsiedztwo, flanka, zasięg broni białej)
+- [x] Etap 3.2: „Rzuć” przy preparatach
+- [x] Etap 3.3: ataki specjalne
 - [ ] Przegląd etapu 3
 - [ ] Etap 4: zdolności bez nowego kodu (partia na archetyp)
 - [ ] Przegląd etapu 4
@@ -364,26 +364,26 @@ Przycisk Ataku Okazyjnego na karcie ataku widzi każdy gracz; sąsiedztwa i Przy
 
 ### 3.2 „Rzuć” przy preparatach
 
-- [ ] Alchemik/Piroman, poziom 2 – Podpalenie (`content/archetypy/alchemik/piroman.md`)
-- [ ] Alchemik/Piroman, poziom 4 – Chlust (`content/archetypy/alchemik/piroman.md`): trzy cele jak skrypt zamaszystyAtakBestii
-- [ ] Alchemik/Piroman, poziom 6 – Fala Gorąca (`content/archetypy/alchemik/piroman.md`)
-- [ ] Alchemik/Piroman, poziom 10 – Wybuch Ognia (`content/archetypy/alchemik/piroman.md`)
-- [ ] Alchemik/Saper, poziom 3 – Więcej Prochu (`content/archetypy/alchemik/saper.md`): ramka reakcji; premia przy rzucie Petardą
-- [ ] Alchemik/Saper, poziom 4 – Pełna Moc (`content/archetypy/alchemik/saper.md`)
-- [ ] Alchemik/Saper, poziom 7 – Zmyłka (`content/archetypy/alchemik/saper.md`)
-- [ ] Alchemik/Saper, poziom 9 – Bombardowanie (`content/archetypy/alchemik/saper.md`)
+- [x] Alchemik/Piroman, poziom 2 – Podpalenie (`content/archetypy/alchemik/piroman.md`)
+- [x] Alchemik/Piroman, poziom 4 – Chlust (`content/archetypy/alchemik/piroman.md`): trzy cele jak skrypt zamaszystyAtakBestii
+- [x] Alchemik/Piroman, poziom 6 – Fala Gorąca (`content/archetypy/alchemik/piroman.md`)
+- [x] Alchemik/Piroman, poziom 10 – Wybuch Ognia (`content/archetypy/alchemik/piroman.md`)
+- [x] Alchemik/Saper, poziom 3 – Więcej Prochu (`content/archetypy/alchemik/saper.md`): ramka reakcji; premia przy rzucie Petardą
+- [x] Alchemik/Saper, poziom 4 – Pełna Moc (`content/archetypy/alchemik/saper.md`)
+- [x] Alchemik/Saper, poziom 7 – Zmyłka (`content/archetypy/alchemik/saper.md`)
+- [x] Alchemik/Saper, poziom 9 – Bombardowanie (`content/archetypy/alchemik/saper.md`)
 
 ### 3.3 Ataki specjalne
 
-- [ ] Wojownik/Berserker, poziom 5 – Młyniec (`content/archetypy/wojownik/berserker.md`)
-- [ ] Wojownik/Gwardzista, poziom 5 – Szpica (`content/archetypy/wojownik/gwardzista.md`)
-- [ ] Strzelec/Łowca, poziom 8 – Po nogach (`content/archetypy/strzelec/lowca.md`)
-- [ ] Strzelec/Snajper, poziom 8 – Na Wylot (`content/archetypy/strzelec/snajper.md`)
-- [ ] Strzelec/Stalomiot, poziom 8 – Krwawe Dziury (`content/archetypy/strzelec/stalomiot.md`)
-- [ ] Strzelec/Zwiadowca, poziom 8 – Strzały z bliska (`content/archetypy/strzelec/zwiadowca.md`)
-- [ ] Strzelec, poziom 8 – Na Przestrzał (`content/archetypy/strzelec/_archetyp.md`)
-- [ ] Kawalerzysta/Elear, poziom 8 – Przeszywające Pchnięcie (`content/archetypy/kawalerzysta/elear.md`)
-- [ ] Alchemik/Truciciel, poziom 5 – Nacięcie (`content/archetypy/alchemik/truciciel.md`)
+- [x] Wojownik/Berserker, poziom 5 – Młyniec (`content/archetypy/wojownik/berserker.md`)
+- [x] Wojownik/Gwardzista, poziom 5 – Szpica (`content/archetypy/wojownik/gwardzista.md`)
+- [x] Strzelec/Łowca, poziom 8 – Po nogach (`content/archetypy/strzelec/lowca.md`)
+- [x] Strzelec/Snajper, poziom 8 – Na Wylot (`content/archetypy/strzelec/snajper.md`)
+- [x] Strzelec/Stalomiot, poziom 8 – Krwawe Dziury (`content/archetypy/strzelec/stalomiot.md`)
+- [x] Strzelec/Zwiadowca, poziom 8 – Strzały z bliska (`content/archetypy/strzelec/zwiadowca.md`)
+- [x] Strzelec, poziom 8 – Na Przestrzał (`content/archetypy/strzelec/_archetyp.md`)
+- [x] Kawalerzysta/Elear, poziom 8 – Przeszywające Pchnięcie (`content/archetypy/kawalerzysta/elear.md`)
+- [x] Alchemik/Truciciel, poziom 5 – Nacięcie (`content/archetypy/alchemik/truciciel.md`)
 
 ### 4.1 Wojownik
 

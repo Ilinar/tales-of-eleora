@@ -26,6 +26,7 @@ import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy, wybierzPrzedmiot 
 import { uuidSwiata, dodajTowarzysza, usunTowarzysza, bezWlasnosci, kosztWiezi } from "../rules/towarzysze.mjs";
 import { ARCHETYP_TOWARZYSZY } from "../config.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
+import { PREPARATY_DO_RZUTU } from "../rules/rzut.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -85,6 +86,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       testStatystyki: ArkuszPostaci.#testStatystyki,
       rzutZaklecia: ArkuszPostaci.#rzutZaklecia,
       rzutOkrzyku: ArkuszPostaci.#rzutOkrzyku,
+      rzucPreparat: ArkuszPostaci.#rzucPreparat,
       atak: ArkuszPostaci.#atak,
       naladuj: ArkuszPostaci.#naladuj,
       ladowanie: ArkuszPostaci.#ladowanie,
@@ -201,7 +203,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     }
     const zaklecia = [...grupy].map(([nazwa, lista]) => ({ nazwa, lista }));
     const receptury = Object.entries(RODZAJE_RECEPTUR)
-      .map(([k, r]) => ({ nazwa: L(r.etykieta), lista: typ("receptura").filter(i => (RODZAJE_RECEPTUR[i.system.rodzaj] ? i.system.rodzaj : "inne") === k) }))
+      .map(([k, r]) => ({ nazwa: L(r.etykieta), rzut: PREPARATY_DO_RZUTU.includes(k), lista: typ("receptura").filter(i => (RODZAJE_RECEPTUR[i.system.rodzaj] ? i.system.rodzaj : "inne") === k) }))
       .filter(g => g.lista.length);
 
     const plemie = typ("plemie")[0] ?? null;
@@ -521,6 +523,14 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   static #rzutZaklecia(ev, el) {
     const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
     return item && rzutZaklecia(this.document, item, { szybki: ev.shiftKey });
+  }
+
+  /** „Rzuć” przy Oliwie, Pyle i Petardzie w panelu Alchemii (walka/preparaty.mjs → rzucPreparat). */
+  static async #rzucPreparat(ev, el) {
+    const item = this.document.items.get(el.closest("[data-item-id]")?.dataset.itemId);
+    if (!item) return;
+    const { rzucPreparat } = await import("../walka/preparaty.mjs");
+    return rzucPreparat(this.document, { receptura: item, szybki: ev.shiftKey });
   }
 
   static #rzutOkrzyku(ev, el) {

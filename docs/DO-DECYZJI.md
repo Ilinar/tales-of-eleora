@@ -136,6 +136,33 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Pchnięciu okno może ostrzec o celu 1 m poza zasięgiem, a gracz pomija ostrzeżenie.
 - **Drogi Mazari w oknie typu** można tylko czytać. Zdolność drogi poprawia się na karcie postaci, a zmiana wraca
   do typu. Inna możliwość: edycja poziomów dróg w oknie typu. Zmiana: `templates/item/przedmiot.hbs`.
+- **„Rzuć” przy preparatach** (etap 3.2):
+  - Kierunek odchylenia z 1k8: 1 to północ, dalej zgodnie z ruchem wskazówek zegara. Zmiana: `KIERUNKI_K8`
+    w `module/rules/rzut.mjs`.
+  - Przycisk „Rzuć” mają Oliwy, Pyły i Petardy, a Race nie. Bombardowanie liczy więc tylko Petardy, Race liczy MG.
+    Inna możliwość: przycisk także przy Racach. Zmiana: `module/apps/arkusz-postaci.mjs`.
+  - Punkt obrażeń Akademii Wojennej w Żagwi system dolicza tylko przy trafieniu we wskazanego przeciwnika; przy
+    rzucie w miejsce czat tylko o nim przypomina (czeka na pytanie 26 do autora). Zmiana: `module/czat/karty.mjs`.
+  - Rzut we wskazanego przeciwnika nie ostrzega o odległości ponad 10 m.
+  - Bombardowanie i Krwawe Dziury liczą trafienie dopiero po kliknięciu „Zadaj obrażenia” na karcie ataku.
+- **Ataki specjalne** (etap 3.3):
+  - Na Przestrzał: główny cel to pierwszy wskazany, a nie najdalszy. Postacie na linii strzału przed nim nie robią
+    testu Obrony; ich obrona nie zmienia wyniku. Zmiana: `module/rules/linia.mjs`.
+  - Na Wylot: „połowa obrażeń” to połowa w dół obrażeń głównego celu przed jego Pancerzem. Zasłonięcia system nie
+    sprawdza. Zmiana: `obrazeniaNaLinii` w `module/rules/linia.mjs`.
+  - Szpica i Przeszywające Pchnięcie podpowiadają wszystkie postacie na linii, także sojuszników; kogo zaatakować,
+    decyduje gracz. Zmiana: `uwagiAtakuNaWielu` w `module/walka/atak.mjs`.
+- **Krwią i Blizną** u Panorian: pozycja w oknie ataku i obrony nazywa się „Panorianie”, bo efekt siedzi na
+  przedmiocie plemienia. Inna możliwość: osobna nazwa cechy, co wymaga kodu. Zmiana: `content/plemiona/panorianie.md`.
+- **Najwierniejsi** (Smołycze i Rzeczniacy z tym pochodzeniem): karę do Hartu liczy liczba użyć, którą gracz
+  wpisuje w oknie Hartu. Inna możliwość: licznik w pamięci walki, co wymaga kodu. Zmiana:
+  `content/plemiona/smolycze.md` i `rzeczniacy.md`.
+- **Milczący Słuchacze** (Smołycze): okno testu Blefu ma dwie pozycje do zaznaczenia przy Plotkowaniu: rzut
+  Intuicją i Empatią albo Zręcznością i Ukrywaniem. Inna możliwość: sam dopisek. Zmiana: `content/plemiona/smolycze.md`.
+- **Odskok i Kleszcze** (Pan Kotów): darmowy Skok gracz wybiera sam w oknie kosztu Komendy; tego, czy atak chybił
+  albo czy obaj trafiliście, system nie sprawdza. Zmiana: `content/archetypy/wladca-bestii/pan-kotow.md`.
+- **Karcenie** (Psubrat) zostaje opisem: gotowy skrypt kontrataku działa też przy ataku na właściciela, a zdolność
+  dotyczy tylko ataku na towarzysza.
 
 ## Czas wolny i podróż
 

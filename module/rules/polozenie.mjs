@@ -204,3 +204,46 @@ export const ileFlankowanych = (ja, przeciwnicy = [], sojusznicy = [], siatka = 
  */
 export const dodajLiczbyPolozenia = (efekty = [], liczby = {}) =>
   efekty.map(e => LICZNIKI_ZDARZEN[e.zaKazde]?.polozenie && Number.isFinite(liczby[e.zaKazde]) ? { ...e, ile: Math.max(0, Math.floor(liczby[e.zaKazde])) } : e);
+
+/**
+ * Żeton `p` wobec linii od żetonu `a` przez żeton `c` (Szpica, Przeszywające Pchnięcie, Na Przestrzał, Na Wylot).
+ * `wzdluz`: odległość środka `p` od środka `a` wzdłuż linii (w polach, ujemna za plecami `a`), `wBok`: odsunięcie środka
+ * `p` od linii, `naLinii`: linia przechodzi przez żeton `p` (odsunięcie najwyżej pół jego rozmiaru) przed `a`.
+ * @returns {{wzdluz: number, wBok: number, naLinii: boolean}}
+ */
+export function naLinii(a, c, p) {
+  const A = srodek(a), C = srodek(c), P = srodek(p);
+  const dx = C.x - A.x, dy = C.y - A.y, dl = Math.hypot(dx, dy);
+  if (!dl) return { wzdluz: 0, wBok: 0, naLinii: false };
+  const wzdluz = ((P.x - A.x) * dx + (P.y - A.y) * dy) / dl;
+  const wBok = Math.abs((P.x - A.x) * dy - (P.y - A.y) * dx) / dl;
+  return { wzdluz, wBok, naLinii: wzdluz > 0 && wBok <= Math.max(1, n(p.w), n(p.h)) / 2 + 1e-6 };
+}
+
+/**
+ * Cele strzału przez linię (Na Przestrzał, Na Wylot): pierwszy cel jest główny (`glowny`). Pozostałe: przed nim na
+ * linii strzału (`przestrzal`), pierwsza postać za nim na linii nie dalej niż `zaGlownymMetry` od niego (`wylot`;
+ * bez `zaGlownymMetry` nie ma takiego miejsca) albo poza linią (`poza`). Bez mapy (`zetony[i]` null) cel to `przestrzal`.
+ * @param {object|null} ja  prostokąt atakującego
+ * @param {(object|null)[]} zetony  prostokąty celów w kolejności wskazania
+ * @param {{siatka?: object, zaGlownymMetry?: number|null}} [o]
+ * @returns {("glowny"|"przestrzal"|"wylot"|"poza")[]}
+ */
+export function celeNaLinii(ja, zetony = [], { siatka = {}, zaGlownymMetry = null } = {}) {
+  const C = zetony[0];
+  if (!ja || !C) return zetony.map((_, i) => i ? "przestrzal" : "glowny");
+  const doGlownego = naLinii(ja, C, C).wzdluz;
+  const wynik = zetony.map((p, i) => {
+    if (!i) return "glowny";
+    if (!p) return "przestrzal";
+    const l = naLinii(ja, C, p);
+    if (!l.naLinii) return "poza";
+    return l.wzdluz < doGlownego ? "przestrzal" : "za";
+  });
+  // Na Wylot: tylko najbliższa głównemu postać za nim i nie dalej niż podane metry.
+  const za = wynik.flatMap((w, i) => w === "za" ? [i] : []).sort((i, j) => naLinii(ja, C, zetony[i]).wzdluz - naLinii(ja, C, zetony[j]).wzdluz);
+  for (const [k, i] of za.entries()) {
+    wynik[i] = k === 0 && zaGlownymMetry !== null && naMetry(odleglosc(C, zetony[i], siatka), siatka) <= n(zaGlownymMetry) + 1e-6 ? "wylot" : "poza";
+  }
+  return wynik;
+}

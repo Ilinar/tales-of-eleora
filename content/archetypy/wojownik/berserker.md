@@ -27,6 +27,11 @@ efekty:
     zawsze: false
     gdy: przygotowanieWRundzie
     odPoziomu: 9
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 5 – Młyniec: atak na wszystkich w zasięgu broni białej (podpowiedź z mapy).
+  - skrypt: mlyniec
+    odPoziomu: 5
 ---
 ## Poziom 1 – Rozpęd
 
@@ -52,6 +57,8 @@ Twoja Zasłona zwiększa twój Pancerz, o 1 za każdy wykonany w tej turze Atak.
 
 > **Młyniec** (akcja Ataku)
 > Młyniec to atak, który zadaje obrażenia wszystkim postaciom (również sojusznikom) w zasięgu twojej broni białej.
+
+*W Foundry: wskaż wszystkie postacie w zasięgu swojej broni białej, także sojuszników, i kliknij „Młyniec” na liście akcji. Karta ataku pokazuje wynik dla każdego celu z przyciskami obrony. Gdy żetony stoją na mapie, okno ataku wymienia postacie w zasięgu, których nie wskazałeś, i ostrzega o celu poza zasięgiem; ataku nie blokuje.*
 
 ## Poziom 6 – Rozpęd
 
