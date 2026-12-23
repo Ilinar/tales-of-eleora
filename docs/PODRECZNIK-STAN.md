@@ -731,15 +731,15 @@ Przycisk Ataku Okazyjnego na karcie ataku widzi każdy gracz; sąsiedztwa i Przy
 
 ### Etap 8: obszary na mapie
 
-- [ ] Herold/Chorąży, poziom 1 – Sztandar (`content/archetypy/herold/chorazy.md`)
-- [ ] Herold/Chorąży, poziom 2 – Do Sztandaru! (`content/archetypy/herold/chorazy.md`): okrzyk do kompendium okrzyków, ruch do Sztandaru
-- [ ] Herold/Chorąży, poziom 4 – Zasłona Sztandarem (`content/archetypy/herold/chorazy.md`)
-- [ ] Herold/Chorąży, poziom 5 – Siła Symbolu (`content/archetypy/herold/chorazy.md`)
-- [ ] Herold/Chorąży, poziom 6 – Wielki Sztandar (`content/archetypy/herold/chorazy.md`)
-- [ ] Herold/Chorąży, poziom 7 – Obdarowanie (`content/archetypy/herold/chorazy.md`)
-- [ ] Herold/Chorąży, poziom 10 – Potęga Wpływu (`content/archetypy/herold/chorazy.md`)
-- [ ] Herold/Minstrel, poziom 2 – Pieśń (`content/archetypy/herold/minstrel.md`)
-- [ ] Herold/Minstrel, poziom 8 – Celowa Pieśń (`content/archetypy/herold/minstrel.md`)
+- [x] Herold/Chorąży, poziom 1 – Sztandar (`content/archetypy/herold/chorazy.md`): „Na Sztandar” w oknie Okrzyku, akcja „Wbij albo podnieś Sztandar”
+- [x] Herold/Chorąży, poziom 2 – Do Sztandaru! (`content/archetypy/herold/chorazy.md`): okrzyk w kompendium, ruch robi gracz (dopisek)
+- [x] Herold/Chorąży, poziom 4 – Zasłona Sztandarem (`content/archetypy/herold/chorazy.md`): przełącznik „korzystam ze Sztandaru”
+- [x] Herold/Chorąży, poziom 5 – Siła Symbolu (`content/archetypy/herold/chorazy.md`): ramki „Nałóż” Atak i Obrona
+- [x] Herold/Chorąży, poziom 6 – Wielki Sztandar (`content/archetypy/herold/chorazy.md`)
+- [x] Herold/Chorąży, poziom 7 – Obdarowanie (`content/archetypy/herold/chorazy.md`): reakcja, Okrzyki na Sztandar z pamięci walki
+- [x] Herold/Chorąży, poziom 10 – Potęga Wpływu (`content/archetypy/herold/chorazy.md`)
+- [x] Herold/Minstrel, poziom 2 – Pieśń (`content/archetypy/herold/minstrel.md`): test Występów, efekt z promieniem, obszar przy Okrzyku
+- [x] Herold/Minstrel, poziom 8 – Celowa Pieśń (`content/archetypy/herold/minstrel.md`): obszar od wskazanego żetonu
 - [ ] Alchemik/Cień, poziom 1 – Podtrzymanie (`content/archetypy/alchemik/cien.md`)
 - [ ] Alchemik/Cień, poziom 2 – Bomba Dymna (`content/archetypy/alchemik/cien.md`)
 - [ ] Alchemik/Cień, poziom 3 – Przyczajony w dymie (`content/archetypy/alchemik/cien.md`)

@@ -46,6 +46,11 @@ efekty:
     umiejetnosc: wystepy
     zawsze: false
     odPoziomu: 1
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 8 – Celowa Pieśń: Okrzyki z Pieśni rozchodzą się od żetonu wskazanego przy Pieśni.
+  - skrypt: celowaPiesn
+    odPoziomu: 8
 ---
 ## Poziom 1 – Prawdziwy Muzyk
 
@@ -57,6 +62,8 @@ Przy Okrzykach możesz korzystać z Występów zamiast odpowiedniej Umiejętnoś
 
 > **Pieśń** (reakcja)
 > W ramach reakcji wykonaj test Występów o trudności 3 – jeśli się powiedzie, twoje Okrzyki zadziałają na polach w odległości metra od ciebie. Za każde 3 sukcesy obszar działania Okrzyków zwiększa się o 1 metr.
+
+*W Foundry: reakcja „Pieśń” z listy reakcji to test Występów o trudności 3. Po udanym teście postać ma efekt „Pieśń” do początku swojej następnej tury, z promieniem 1 m i 1 m więcej za każde 3 sukcesy. Póki efekt trwa, okno Okrzyku ma zaznaczoną pozycję „Pieśń”: Okrzyk kładzie na mapie obszar wokół ciebie, a karta w czacie ma przyciski „Nałóż” dla wszystkich w nim oprócz ciebie. Odznacz tę pozycję, żeby rzucić zwykły Okrzyk. Poza walką efekt nie mija sam: usuń go z karty postaci.*
 
 ## Poziom 3 – Wolność Artystyczna
 
@@ -91,6 +98,8 @@ Po użyciu Przygotowania twoja Pieśń jest darmowa.
 ## Poziom 8 – Celowa Pieśń
 
 Gdy używasz Pieśni, możesz wybrać cel jej działania – to od niego będzie się rozchodzić twój Okrzyk.
+
+*W Foundry: przed użyciem Pieśni wskaż klawiszem T jeden żeton. Obszar Okrzyków rozejdzie się od niego i pojedzie razem z nim. Bez wskazanego żetonu albo przy kilku wskazanych obszar rozchodzi się od ciebie.*
 
 ## Poziom 9 – Improwizacja
 

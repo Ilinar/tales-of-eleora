@@ -644,6 +644,9 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `krwaweDziury` | drugie trafienie `naPrzestrzal` tego samego przeciwnika w turze daje na karcie ataku przycisk Krwawienia | `archetypy/strzelec/stalomiot.md` |
 | `strzalyZBliska` | przy `naPrzestrzal` okno ataku ma pozycję: postacie na linii dostają 2 obrażenia (zaznaczona z mapy, gdy główny cel stoi do 10 m) | `archetypy/strzelec/zwiadowca.md` |
 | `naWylot` | przy ataku dystansowym pierwsza postać za głównym celem na linii, do 2 m od niego (tylko z mapy), dostaje połowę obrażeń głównego celu przed Pancerzem | `archetypy/strzelec/snajper.md` |
+| `sztandar` | okno Okrzyku ma pozycję „Na Sztandar” (cele: wszyscy w obszarze Sztandaru, promień według poziomu typu: 1, 2, 3 m), a lista akcji pozycję „Wbij albo podnieś Sztandar” | `archetypy/herold/chorazy.md` |
+| `silaSymbolu` | Okrzyk na Sztandar ma też ramki „Nałóż” z 1 kością do Ataku albo do Obrony | `archetypy/herold/chorazy.md` |
+| `celowaPiesn` | Okrzyki z Pieśni rozchodzą się od żetonu wskazanego przy Pieśni | `archetypy/herold/minstrel.md` |
 | `kleszcze` | gdy postać i jej towarzysz trafią w tej turze tego samego przeciwnika, czat pisze o darmowej reakcji Skoku | `archetypy/wladca-bestii/pan-kotow.md` |
 | `przyneta` | gdy postać trafi w tej turze przeciwnika, okno ataku jej towarzysza ma zaznaczoną pozycję „Flanka” | `archetypy/wladca-bestii/sokolnik.md` |
 

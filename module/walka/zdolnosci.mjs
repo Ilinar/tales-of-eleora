@@ -20,6 +20,7 @@ import { zaslonaPrzyZdolnosci } from "../rules/skrypty.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { zdarzeniaDzialania } from "../rules/ulgi.mjs";
 import { wskazaneNieObok } from "./polozenie.mjs";
+import { uzyjZdolnosciObszaru } from "./obszary-okrzyki.mjs";
 
 let podstawowe = [];
 
@@ -245,6 +246,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     case "poteznyAtak": return zapisz(await aktor.poteznyAtak({ koszt: rodzaj }));
     case "zamach": return zapisz(await aktor.zamach({ koszt: rodzaj }));
     case "pogon": return zapisz(await pogon(aktor, z, rodzaj, { szybki }));
+    // Sztandar (Wbij albo podnieś), Pieśń, Obdarowanie: obszary Okrzyków (walka/obszary-okrzyki.mjs).
+    case "sztandar": case "piesn": case "obdarowanie": return zapisz(await uzyjZdolnosciObszaru(aktor, z, rodzaj, { szybki }));
     case "unik": case "parowanie": return rzutObrony(aktor, z.wywolanie, { szybki });
     case "odskok": return testStatystyki(aktor, "odskok", { szybki });
     // Preparat w walce (Podpalona Broń, Tatuaż Mazari): wybór receptury i efekt na postaci.

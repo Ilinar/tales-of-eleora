@@ -1054,7 +1054,10 @@
         "zDwochNog": "Z dwóch nóg: drugie trafienie towarzysza w tego samego przeciwnika w turze, wiadomość w czacie",
         "kleszcze": "Kleszcze: ty i towarzysz trafiliście tego samego przeciwnika w turze, wiadomość w czacie o darmowym Skoku",
         "gotowosc": "Gotowość!: po akcji Kleszcze oba ataki trafiły tego samego przeciwnika, to liczy się jak Przygotowanie",
-        "przyneta": "Przynęta: po twoim trafieniu w tej turze ptak atakuje jak z Pełnej Flanki"
+        "przyneta": "Przynęta: po twoim trafieniu w tej turze ptak atakuje jak z Pełnej Flanki",
+        "sztandar": "Sztandar: pozycja „Na Sztandar” w oknie Okrzyku i akcja „Wbij albo podnieś Sztandar”",
+        "silaSymbolu": "Siła Symbolu: Okrzyk na Sztandar ma też przyciski „Nałóż” z kością do Ataku albo do Obrony",
+        "celowaPiesn": "Celowa Pieśń: Okrzyki z Pieśni rozchodzą się od żetonu wskazanego przy Pieśni"
       },
       "warunekOpis": "Kiedy działają efekty z odznaczonym „Działa zawsze”, np. „pod działaniem maści”. Na karcie postaci przy atucie albo zdolności pojawia się pole z tą nazwą do zaznaczenia.",
       "sytuacjaDomyslna": "warunek spełniony",
@@ -1264,11 +1267,29 @@
       },
       "Sztandar": {
         "nazwa": "Sztandar",
-        "koniec": "{nazwa}: obszar znika z mapy."
+        "koniec": "{nazwa}: obszar znika z mapy.",
+        "naSztandar": "Na Sztandar",
+        "naSztandarOpis": "Okrzyk działa na wszystkich w promieniu {metry} m od Sztandaru, także na ciebie. Trzymasz Sztandar, więc obszar jedzie z twoim żetonem.",
+        "naSztandarWbity": "Okrzyk działa na wszystkich w obszarze wbitego Sztandaru ({metry} m od niego).",
+        "brakZetonu": "Żetonu postaci nie ma na tej scenie, więc obszaru nie da się położyć.",
+        "nazwaObszaru": "Sztandar ({nazwa})",
+        "atak": "Atak",
+        "obrona": "Obrona",
+        "wbity": "{nazwa} wbija Sztandar. Obszar Sztandaru zostaje w tym miejscu.",
+        "podniesiony": "{nazwa} podnosi Sztandar. Obszar Sztandaru jedzie teraz z żetonem.",
+        "obdarowanie": "Okrzyki na Sztandar od początku ostatniej tury postaci {nazwa}: {okrzyki}.",
+        "obdarowanieBrak": "Od początku ostatniej tury postaci {nazwa} nie było udanego Okrzyku na Sztandar.",
+        "obdarowaniePozaWalka": "Okrzyki na Sztandar system pamięta tylko w walce. Efekty nałóż przyciskami na kartach Okrzyków w czacie."
       },
       "Piesn": {
         "nazwa": "Pieśń",
-        "koniec": "{nazwa}: pieśń przebrzmiała, obszar znika z mapy."
+        "koniec": "{nazwa}: pieśń przebrzmiała, obszar znika z mapy.",
+        "wiersz": "Pieśń",
+        "wierszOpis": "Okrzyk działa na wszystkich w promieniu {metry} m od: {cel}. Odznacz, żeby rzucić zwykły Okrzyk.",
+        "nazwaObszaru": "Pieśń: {okrzyk}",
+        "jedenCel": "Celowa Pieśń: wskaż klawiszem T jeden żeton, od którego rozejdzie się Okrzyk. Przy kilku wskazanych obszar rozejdzie się od ciebie.",
+        "trwa": "Okrzyki postaci {nazwa} działają na polach do {metry} m od niej, do początku jej następnej tury.",
+        "trwaOd": "Okrzyki postaci {nazwa} działają na polach do {metry} m od: {cel}, do początku jej następnej tury."
       }
     },
     "Pamiec": {

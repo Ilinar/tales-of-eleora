@@ -322,6 +322,18 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   stożek i linia: 1 (zostają tylko po to, żeby było widać, kogo objęły), Pieśń: 1, Mina i Sztandar: bez czasu (usuwa
   je gracz). Inna możliwość: Oliwa 2, jeśli „do początku trzeciej tury” liczy turę rzutu jako pierwszą; Petarda
   usuwana od razu po wybuchu. Zmiana: `module/config.mjs`, pole `tury` w `OBSZARY`.
+- **Sztandar na mapie.** Sztandar to zawsze jeden obszar postaci: trzymany jedzie z jej żetonem, wbity leży w miejscu
+  wskazanym przy akcji „Wbij albo podnieś Sztandar”. Pierwszy Okrzyk na Sztandar kładzie obszar trzymany, gdy go nie
+  ma. Okrzyk na Sztandar ma za cele wszystkich w obszarze (także wrogów); gracz klika „Nałóż” tylko przy tych, na
+  których Okrzyk działa. Inna możliwość: same żetony przyjazne. Zmiana: `obszarOkrzyku` w
+  `module/walka/obszary-okrzyki.mjs`.
+- **Siła Symbolu** to dwie ramki „Nałóż” (Atak i Obrona) na karcie Okrzyku, gracz wybiera jedną. Inna możliwość:
+  okienko wyboru przed rzutem. Zmiana: `nakladanieSilySymbolu` w `module/rules/okrzyki-obszar.mjs`.
+- **Pieśń** zakłada na Minstrela efekt „Pieśń” (do początku jego następnej tury), a pozycja „Pieśń” w oknie Okrzyku
+  jest zaznaczona sama. Okrzyk na Sztandar ma pierwszeństwo, gdy zaznaczone są obie pozycje. Zmiana: `piesn`
+  i `wierszeObszaruOkrzyku` w `module/walka/obszary-okrzyki.mjs`.
+- **Okrzyk przeciw Hartowi na obszar**: test sporny dotyczy celów wskazanych przed oknem, a obszar wskazuje je dopiero
+  po oknie. Przy takim Okrzyku wskaż cele klawiszem T przed rzutem.
 - **Kto widzi i kto zmienia obszar.** Każdy obszar widzą wszyscy (także Minę), a „+1 runda” i „Usuń” może kliknąć ten,
   kto położył obszar, właściciele postaci i MG. Inna możliwość: Mina widoczna tylko dla MG i Sapera. Zmiana:
   `module/walka/obszary.mjs`, `polozObszar` (pole `visibility` Regionu).

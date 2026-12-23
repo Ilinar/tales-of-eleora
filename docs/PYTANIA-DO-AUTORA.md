@@ -247,6 +247,16 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 103. **Szkolenie Mazari**: czy użycie preparatu zaraz po Dobyciu jest darmowe? Przyjęte: tak.
 104. **Szybkie dosypywanie**: czym Reakcja Bojowa różni się od zwykłej Reakcji? Przyjęte: niczym, więc poziom 6
      nic nie zmienia.
+105. **Pieśń** (Minstrel, poziom 2): jak długo Okrzyki działają na obszar po udanej Pieśni i czy obszar obejmuje
+     samego Minstrela? Przyjęte: do początku jego następnej tury (jak Okrzyk); Minstrel jest poza obszarem, bo
+     Współodczuwanie (poziom 4) pozwala dopiero objąć Okrzykiem siebie. „Za każde 3 sukcesy”: liczone od wszystkich
+     sukcesów testu, więc 3 sukcesy dają już 2 m.
+106. **Obdarowanie** (Chorąży, poziom 7): „Okrzyków użytych w tej turze”: w turze, w której postać weszła w obszar,
+     czy od ostatniej tury Chorążego? Postać zwykle wchodzi w swojej turze, a wtedy w tej turze Okrzyków nie było.
+     Przyjęte: Okrzyki na Sztandar od początku ostatniej tury Chorążego, tak długo jak trwa efekt Okrzyku.
+107. **Sztandar** (Chorąży, poziom 1): wbicie Sztandaru to akcja Interakcji, a ile kosztuje wyciągnięcie go z ziemi?
+     Przyjęte: też akcja Interakcji. **Do Sztandaru!**: czy 3 sukcesy (zdany test) dają już ruch o 1 m dłuższy?
+     Przyjęte: tak, ruch jest dłuższy o tyle metrów, ile Zaliczeń ma karta.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).

@@ -971,7 +971,12 @@ export const SKRYPTY_ATUTOW = {
   poNogach: { etykieta: "EL.Atut.skrypty.poNogach" },
   krwaweDziury: { etykieta: "EL.Atut.skrypty.krwaweDziury" },
   strzalyZBliska: { etykieta: "EL.Atut.skrypty.strzalyZBliska" },
-  naWylot: { etykieta: "EL.Atut.skrypty.naWylot" }
+  naWylot: { etykieta: "EL.Atut.skrypty.naWylot" },
+  // Okrzyki na obszar (walka/obszary-okrzyki.mjs). Sztandar: pozycja „Na Sztandar” w oknie Okrzyku i pozycja listy akcji
+  // (`pozycja`: nazwa, koszt w zapisie ramki i wbudowane działanie), która wbija albo podnosi Sztandar.
+  sztandar: { etykieta: "EL.Atut.skrypty.sztandar", pozycja: { nazwa: "Wbij albo podnieś Sztandar", koszt: "akcja Interakcji", wywolanie: "sztandar" } },
+  silaSymbolu: { etykieta: "EL.Atut.skrypty.silaSymbolu" },
+  celowaPiesn: { etykieta: "EL.Atut.skrypty.celowaPiesn" }
 };
 
 /**

@@ -26,6 +26,7 @@ import { wykonaj, zarejestruj } from "../czat/socket.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { zdarzenieOkrzyku, zdarzenieUzycia } from "../rules/pamiec.mjs";
+import { wierszeObszaruOkrzyku, obszarOkrzyku, zapamietajOkrzykSztandaru } from "./obszary-okrzyki.mjs";
 
 const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
 
@@ -302,6 +303,8 @@ export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = "akcja"
   const umiejetnosc = UMIEJETNOSCI[o.umiejetnosc] ? o.umiejetnosc : null;
   const okrzyk = { wymagane: o.wymagane, auto: o.auto };
   const co = [{ cel: "okrzyk" }, ...(pozycja ? [{ cel: "zdolnosc", nazwa: pozycja, grupa }] : [])];
+  const nakladanie = [daneNakladania(aktor, item)].filter(Boolean);
+  let obszar = null;
   const wynik = await przeprowadzTest(aktor, {
     tytul: item.name,
     podtytul: game.i18n.localize(umiejetnosc ? UMIEJETNOSCI[umiejetnosc].etykieta : ATRYBUTY[atrybut].etykieta),
@@ -310,14 +313,19 @@ export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = "akcja"
     wiersze: [...wierszeTestu(aktor, { atrybut, umiejetnosc }), ...wierszePuliZAtutow(aktor.system.atuty ?? [], ["okrzyk"], puleAtrybutow(aktor.system)),
       ...(o.wymagane > 0 ? wierszeTrudnosciZAtutow(aktor.system.atuty ?? [], ["okrzyk"])
         .map(w => ({ ...w, opis: game.i18n.format(w.ulgaOkrzyku < 0 ? "EL.Okrzyk.wzrostOpis" : "EL.Okrzyk.ulgaOpis", { ile: Math.abs(w.ulgaOkrzyku) }) })) : []),
-      ...wierszeUlg(aktor, co, koszt)],
+      ...wierszeUlg(aktor, co, koszt), ...wierszeObszaruOkrzyku(aktor)],
     szybki, trudnosc: false,
-    przedRzutem: wybor => { okrzyk.wymagane = wymaganePoAtutach(o.wymagane, wybor.wiersze); },
+    przedRzutem: async wybor => {
+      okrzyk.wymagane = wymaganePoAtutach(o.wymagane, wybor.wiersze);
+      // Na Sztandar albo Pieśń: obszar na mapie, a cele „Nałóż” to żetony w nim (walka/obszary-okrzyki.mjs).
+      obszar = await obszarOkrzyku(aktor, item, wybor.wiersze, nakladanie);
+    },
     spor: o.przeciw === "hart" ? "s:hart" : null, umiejetnosc,
-    dodatki: { img: item.img, opis: await wzbogac(o.opis, item), auto: o.auto, okrzyk,
-      nakladanie: daneNakladania(aktor, item) }
+    // Lista „Nałóż” zmieniana w miejscu przed rzutem (cele z obszaru, Siła Symbolu).
+    dodatki: { img: item.img, opis: await wzbogac(o.opis, item), auto: o.auto, okrzyk, nakladanie }
   });
   if (!wynik) return null;
+  if (obszar?.rodzaj === "sztandar") await zapamietajOkrzykSztandaru(aktor, wynik.message, item.name);
   const { koszt: zaplata } = kosztZWierszy(wynik.wybor?.wiersze ?? [], koszt);
   if (zaplata === "akcja") await aktor.uzyjAkcji();
   else if (zaplata === "reakcja") await aktor.uzyjReakcji();

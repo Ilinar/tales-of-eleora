@@ -9,7 +9,7 @@
  * Bez globali Foundry (testy w Node).
  */
 import { dzialaPrzedmiot } from "./atuty.mjs";
-import { DARMOWE_DZIALANIA, PREPARATY_ATUTOW, ZASOBY, KOMENDY, KOSZTY_KOMENDY, UMIEJETNOSCI } from "../config.mjs";
+import { DARMOWE_DZIALANIA, PREPARATY_ATUTOW, ZASOBY, KOMENDY, KOSZTY_KOMENDY, UMIEJETNOSCI, SKRYPTY_ATUTOW } from "../config.mjs";
 
 /**
  * Koszt z nawiasu: „akcja Ruchu”, „reakcja”, „reakcja Ataku Okazyjnego”, „akcja lub reakcja Ataku”, „darmowa akcja”.
@@ -103,7 +103,10 @@ export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty
   // Mordercze Tempo (Stalomiot): kolejna akcja Ataku za Reakcję, która nie jest Atakiem Okazyjnym.
   "Mordercze Tempo": "atakZaReakcje",
   // Pogoń (Turak): test Sterowania, potem Atak Okazyjny w ramach tej samej Reakcji (walka/zdolnosci.mjs → pogon).
-  "Pogoń": "pogon" };
+  "Pogoń": "pogon",
+  // Pieśń (Minstrel): test Występów, potem Okrzyki działają na obszar; Obdarowanie (Chorąży): Okrzyki na Sztandar
+  // jeszcze raz (walka/obszary-okrzyki.mjs).
+  "Pieśń": "piesn", "Obdarowanie": "obdarowanie" };
 
 /**
  * Pozycja listy akcji z efektu „reakcja”: nazwa (z efektu albo atutu), koszt i wbudowane działanie.
@@ -236,6 +239,12 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
     if (preparat) {
       dodaj({ nazwa: item.name, koszt: parsujKoszt(preparat.koszt === "reakcja" ? "reakcja" : "akcja Interakcji"), opis: "" },
         { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#preparat`, wywolanie: "preparat" });
+    }
+    // Skrypt z własną pozycją listy akcji (SKRYPTY_ATUTOW: `pozycja`, np. Wbij albo podnieś Sztandar).
+    const pozycja = SKRYPTY_ATUTOW[item.system?.skrypt]?.pozycja;
+    if (pozycja) {
+      dodaj({ nazwa: pozycja.nazwa, koszt: parsujKoszt(pozycja.koszt), opis: "" },
+        { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#skrypt`, wywolanie: pozycja.wywolanie });
     }
   };
 
