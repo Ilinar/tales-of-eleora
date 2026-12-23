@@ -745,7 +745,7 @@ export async function dodajZListy(aktor, uuid) {
 }
 
 /** Wynik okna z listą, gdy użytkownik woli stworzyć własny wpis. */
-const WLASNY_WPIS = "wlasny";
+export const WLASNY_WPIS = "wlasny";
 
 /** Od tylu pozycji okno z listą ma pole „Szukaj”. */
 const LISTA_Z_SZUKANIEM = 11;
@@ -754,9 +754,10 @@ const LISTA_Z_SZUKANIEM = 11;
  * Okno z listą przedmiotów do wyboru.
  * @param {{uuid: string, nazwa: string, img: string, info?: string, slowa?: string, swiat?: boolean}[]} lista  `slowa`: dodatkowy tekst dla pola „Szukaj”
  * @param {boolean} [wlasny]  czy pokazać przycisk „Stwórz własny wpis”
+ * @param {string} [etykietaWlasnego]  inny napis na tym przycisku
  * @returns {Promise<string|null>}  uuid wybranego, WLASNY_WPIS albo null po zamknięciu okna
  */
-async function oknoListy({ tytul, lista, wlasny = false }) {
+export async function oknoListy({ tytul, lista, wlasny = false, etykietaWlasnego = "EL.Rozwoj.wybierz.wlasny" }) {
   const szukanie = lista.length >= LISTA_Z_SZUKANIEM;
   return DialogV2.wait({
     window: { title: tytul },
@@ -768,7 +769,7 @@ async function oknoListy({ tytul, lista, wlasny = false }) {
       { action: "ok", label: L("EL.Rozwoj.wybierz.ok"), icon: "fa-solid fa-check", default: true,
         callback: (ev, przycisk) => przycisk.form.elements.wybor.value },
       // Typ „button”: Enter w polu „Szukaj” ma wybierać z listy, a nie tworzyć pusty wpis.
-      ...(wlasny ? [{ action: WLASNY_WPIS, type: "button", label: L("EL.Rozwoj.wybierz.wlasny"), icon: "fa-solid fa-plus" }] : [])
+      ...(wlasny ? [{ action: WLASNY_WPIS, type: "button", label: L(etykietaWlasnego), icon: "fa-solid fa-plus" }] : [])
     ],
     render: (ev, okno) => {
       for (const a of okno.element.querySelectorAll("[data-opis]")) {
@@ -812,7 +813,7 @@ export async function wybierzZListy(aktor, typ) {
 }
 
 /** Krótka informacja przy pozycji listy: cena, koszt w PD, rodzaj i poziom… */
-function infoNaLiscie(typ, s) {
+export function infoNaLiscie(typ, s) {
   switch (typ) {
     case "cecha": return s.koszt ? `${grupaCechy(s.rodzaj) === "negatywne" ? "+" : ""}${Math.abs(s.koszt)} PD` : "";
     case "receptura": return `${L(RODZAJE_RECEPTUR[s.rodzaj]?.etykieta ?? "EL.Receptura.rodzaj.inne")} · ${L("EL.Zaklecie.poziom")} ${s.poziom ?? 1}`;

@@ -85,6 +85,10 @@
       <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
       <label class="pelny" data-tooltip="EL.Atut.skryptOpis">{{localize "EL.Atut.skrypt"}} <select name="system.skrypt">{{selectOptions opcjeSkryptow selected=s.skrypt}}</select></label>
       <label class="pelny" data-tooltip="EL.Atut.warunekOpis">{{localize "EL.Atut.warunek"}} <input type="text" name="system.warunek" value="{{s.warunek}}" placeholder="{{localize 'EL.Atut.sytuacjaDomyslna'}}"></label>
+      {{#unless naPostaci}}
+      <label class="pelny" data-tooltip="EL.Atut.wariantyOpis">{{localize "EL.Atut.warianty"}} <input type="text" name="system.warianty" value="{{s.warianty}}"></label>
+      <label class="pelny" data-tooltip="EL.Atut.doNazwyOpis">{{localize "EL.Atut.doNazwy"}} <input type="text" name="system.doNazwy" value="{{s.doNazwy}}" placeholder="{{localize 'EL.Atut.doNazwyWzor'}}"></label>
+      {{/unless}}
       <label><input type="checkbox" name="system.aktywna" {{checked s.aktywna}}> {{localize "EL.Atut.aktywna"}}</label>
     </div>
     {{/if}}

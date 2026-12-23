@@ -171,6 +171,8 @@ const poczatek = () => new f.SchemaField({
  * z `zawsze: false` (np. „pod działaniem maści”); `sytuacja`: przełącznik na karcie postaci, że ta sytuacja trwa
  * (rules/atuty.mjs → efektyAtutow). `kosztAkcji`: koszt z nawiasu („reakcja”, „akcja Ataku”, rules/zdolnosci.mjs →
  * parsujKoszt) dla Akcji dodatkowych bestii; cecha z nim jest pozycją listy akcji (pusty = brak).
+ * `warianty`: początek nazwy wariantów („Sprawność Bojowa”); niepusty = pusty atut, który przy dodaniu do postaci pyta
+ * o wariant. `doNazwy`: pytanie, którego odpowiedź trafia do nazwy w nawiasie (rules/warianty.mjs, postac/warianty.mjs).
  */
 export class CechaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
@@ -178,9 +180,19 @@ export class CechaData extends foundry.abstract.TypeDataModel {
       opis: html(), rodzaj: tekst("pozytywna"),
       // `skrypt`: klucz z config.SKRYPTY_ATUTOW („” = bez skryptu), rules/skrypty.mjs.
       koszt: liczba(0), kosztAkcji: tekst(), wymagania: tekst(), warunek: tekst(), skrypt: tekst(),
+      warianty: tekst(), doNazwy: tekst(),
       aktywna: new f.BooleanField({ initial: true }), sytuacja: new f.BooleanField({ initial: false }),
       efekty: efekty(), czasowy: czasowy(), poczatek: poczatek()
     };
+  }
+
+  /** Pusty atut i atut z `doNazwy` pytają przy dodaniu do postaci; zamknięcie okna przerywa dodanie. */
+  async _preCreate(dane, opcje, user) {
+    if ((await super._preCreate(dane, opcje, user)) === false) return false;
+    if (!this.warianty.trim() && !this.doNazwy.trim()) return;
+    // Import w chwili użycia: okna wyboru zależą od kodu postaci, który ładuje modele danych.
+    const { pytajOWariant } = await import("../postac/warianty.mjs");
+    return pytajOWariant(this.parent, opcje, user);
   }
 }
 

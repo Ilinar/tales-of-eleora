@@ -186,6 +186,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
     return Object.assign(ctx, item.type === "cecha" ? this.#poczatek() : {}, {
       item, s: item.system, typ: item.type, edytowalny: this.isEditable,
       [`typ_${item.type}`]: true,
+      // Pusty atut i dopisek do nazwy działają przy dodaniu do postaci, więc na postaci ich pola są zbędne.
+      naPostaci: item.parent instanceof Actor,
       opcjeAtrybutow: opcje(ATRYBUTY, v => v.etykieta),
       opcjeUmiejetnosci: { "": game.i18n.localize("EL.Bron.samAtrybut"), ...opcje(bojowe, v => v.etykieta), ...opcje(UMIEJETNOSCI, v => v.etykieta) },
       opcjeTypow: opcje(TYPY_OBRAZEN),

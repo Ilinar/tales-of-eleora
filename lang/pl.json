@@ -901,6 +901,13 @@
         "pogon": "Pogoń (test Sterowania, potem Atak Okazyjny bez drugiej Reakcji)"
       }
     },
+    "Warianty": {
+      "tytul": "{nazwa}: wybierz wariant",
+      "wlasny": "Wpisz własny",
+      "wpisz": "Nazwa wariantu:",
+      "brak": "Nie ma wariantów do wyboru. Wpisz nazwę wariantu:",
+      "ok": "Dodaj"
+    },
     "Atut": {
       "koszt": "Koszt (PD)",
       "wymagania": "Wymagania",
@@ -914,6 +921,11 @@
       "zawszeOpis": "Zaznaczone: działa zawsze. Odznaczone: pojawia się w oknie rzutu do zaznaczenia (warunkowo); stała premia (statystyka, ochrona, limit) działa tylko przy zaznaczonej sytuacji atutu na karcie.",
       "warunek": "Sytuacja (warunek)",
       "skrypt": "Skrypt",
+      "warianty": "Pusty atut: początek nazwy wariantów",
+      "wariantyOpis": "Wpisz początek nazwy wariantów, np. „Sprawność Bojowa” albo „Lęk przed”. Ten atut po dodaniu do postaci pyta, który wariant wybrać, i zamienia się w wybrany. Wariant to atut z nazwą „Sprawność Bojowa: W Punkt” albo „Lęk przed Magią”. Puste pole: zwykły atut.",
+      "doNazwy": "Pytanie do nazwy",
+      "doNazwyOpis": "Po dodaniu do postaci okno zadaje to pytanie, a odpowiedź trafia do nazwy atutu w nawiasie, np. „Specjalizacja w Pancerzu (lekki)”. Puste pole: bez pytania.",
+      "doNazwyWzor": "np. Jaki rodzaj Pancerza?",
       "skryptOpis": "Gotowe działanie zapisane w kodzie systemu, dla atutu albo zdolności, których nie da się opisać efektami. Działa tak, jak opisuje lista; nie ma ustawień.",
       "gdy": {
         "brak": "Bez warunku (zaznaczasz sam)",
