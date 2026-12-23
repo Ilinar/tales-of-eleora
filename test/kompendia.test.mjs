@@ -67,3 +67,23 @@ test("kompendium Wiary: w module z treścią, foldery Inwokacji, Wezwań i Litan
   assert.equal(KOMPENDIA_DO_WYBORU.litania.pack, "wiara");
 });
 
+
+test("pusty atut i jego warianty w podfolderze grupy, błąd przy mniej niż dwóch wariantach", async () => {
+  const { grupujWarianty, folderAtutu } = await import("../tools/build-packs.mjs");
+  const atut = (name, system = {}) => ({ name, system: { rodzaj: "negatywna", ...system }, folder: "stary" });
+  const atuty = [
+    atut("Kalectwo", { warianty: "Kalectwo" }), atut("Kalectwo: Utrata Oka"), atut("Kalectwo: Slepota"),
+    atut("Lęk", { warianty: "Lęk przed" }), atut("Lęk przed Magią"), atut("Bezsenność")
+  ];
+  const foldery = new Map(), bledy = [];
+  grupujWarianty(atuty, foldery, bledy);
+  const [kalectwo, lek] = [...foldery.values()];
+  assert.equal(kalectwo.name, "Kalectwo");
+  assert.notEqual(kalectwo.folder, null);
+  assert.deepEqual(atuty.slice(0, 3).map(d => d.folder), [kalectwo._id, kalectwo._id, kalectwo._id]);
+  assert.equal(atuty[5].folder, "stary");
+  assert.equal(lek.folder, kalectwo.folder);
+  assert.equal(folderAtutu("negatywna").klucz, "atuty/rodzaj/negatywna");
+  assert.equal(bledy.length, 1);
+  assert.match(bledy[0], /Lęk/);
+});

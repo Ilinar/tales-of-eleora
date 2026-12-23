@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { wyciagnijAtuty, plikAtutu, zapiszAtuty, wybierz } from "../tools/atuty-ze-strony.mjs";
+import { wyciagnijAtuty, plikAtutu, zapiszAtuty, wybierz, przedrostekWariantow } from "../tools/atuty-ze-strony.mjs";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 import { zdolnosciZHtml } from "../module/rules/zdolnosci.mjs";
 
@@ -21,9 +21,9 @@ function katalog(t) {
 test("atuty ze strony: tylko część „Atuty”, kategorie i pliki", () => {
   assert.deepEqual(atuty.map(a => a.nazwa), [
     "Bogaty", "Jak na psie…", "Szabla po dziadku", "Szkoła Fechtunku",
-    "Tatuaż Mazari: Baran", "Tatuaż Mazari: Skorpion", "Tatuaż Mazari: Żaba", "Stado Hyżar", "Stado Zoriat",
-    "Bękart", "Zasady", "Kalectwo: Utrata Palców", "Kalectwo: Utrata Nerki", "Lęk przed rodzajem broni", "Lęk przed typem Bestii", "Lęk przed Magią",
-    "Prowokacja", "Sprawność Bojowa: Długie Pchnięcie", "Sprawność Bojowa: Precyzyjna Siła", "Sprawność Bojowa: Długie Cięcie",
+    "Tatuaż Mazari", "Tatuaż Mazari: Baran", "Tatuaż Mazari: Skorpion", "Tatuaż Mazari: Żaba", "Stado", "Stado Hyżar", "Stado Zoriat",
+    "Bękart", "Zasady", "Kalectwo", "Kalectwo: Utrata Palców", "Kalectwo: Utrata Nerki", "Lęk", "Lęk przed rodzajem broni", "Lęk przed typem Bestii", "Lęk przed Magią",
+    "Prowokacja", "Sprawność Bojowa", "Sprawność Bojowa: Długie Pchnięcie", "Sprawność Bojowa: Precyzyjna Siła", "Sprawność Bojowa: Długie Cięcie",
     "Tylko na Chwilę", "Wyłączenie", "Szkoła Czapli", "Stateczna Zasłona", "Postawa Czapli"
   ]);
   assert.equal(atut("Bogaty").rodzaj, "pozytywna");
@@ -82,8 +82,21 @@ test("atuty ze strony: plik przechodzi przez build-packs, ramka daje reakcję", 
   assert.match(plikAtutu(atut("Tatuaż Mazari: Żaba")), /\nnazwa: "Tatuaż Mazari: Żaba"\n/);
 });
 
+test("atuty ze strony: pusty atut grupy z początkiem nazw wariantów i wstępem", () => {
+  assert.equal(atut("Tatuaż Mazari").warianty, "Tatuaż Mazari");
+  assert.equal(atut("Lęk").warianty, "Lęk przed");
+  assert.equal(atut("Stado").warianty, "Stado");
+  assert.equal(atut("Kalectwo").koszt, 0);
+  assert.equal(atut("Lęk").plik, "lek.md");
+  assert.match(atut("Sprawność Bojowa").opis, /^Sprawność Bojowa to zdolność.*\n\n\*W Foundry: po dodaniu do postaci okno pyta o wariant\.\*$/s);
+  assert.match(plikAtutu(atut("Lęk")), /\nwarianty: Lęk przed\n---/);
+  assert.equal(atut("Tatuaż Mazari: Żaba").warianty, undefined);
+  assert.equal(przedrostekWariantow("Śluby", ["Śluby: Ślub Czystości", "Śluby: Ślub Milczenia"]), "Śluby");
+  assert.equal(przedrostekWariantow("X", ["A: B", "C: D"]), "X");
+});
+
 test("atuty ze strony: wybór po kategorii i nazwie atutu z wariantami", () => {
-  assert.deepEqual(wybierz(atuty, { nazwy: ["Tatuaż Mazari"] }).map(a => a.nazwa), ["Tatuaż Mazari: Baran", "Tatuaż Mazari: Skorpion", "Tatuaż Mazari: Żaba"]);
+  assert.deepEqual(wybierz(atuty, { nazwy: ["Tatuaż Mazari"] }).map(a => a.nazwa), ["Tatuaż Mazari", "Tatuaż Mazari: Baran", "Tatuaż Mazari: Skorpion", "Tatuaż Mazari: Żaba"]);
   assert.deepEqual(wybierz(atuty, { kategorie: ["szkoly"] }).map(a => a.nazwa), ["Szkoła Czapli", "Stateczna Zasłona", "Postawa Czapli"]);
   assert.deepEqual(wybierz(atuty, { kategorie: ["negatywna"], nazwy: ["zasady"] }).map(a => a.nazwa), ["Zasady"]);
 });

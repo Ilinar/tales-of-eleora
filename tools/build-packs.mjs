@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
 import { RODZAJE_RECEPTUR, RODZAJE_CECH, GRUPY_SLOW, FOLDER_FORMUL, FOLDERY_WIARY } from "../module/config.mjs";
+import { czyPusty, czyWariant } from "../module/rules/warianty.mjs";
 import { id, rozbierz, dokument, GRUPY_BESTII } from "./pola.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -88,10 +89,30 @@ export function folderBestii(podfolder, typBestii = "") {
   return grupa ? { klucz: `bestiariusz/${grupa}`, nazwa: GRUPY_BESTII[grupa] } : null;
 }
 
-/** Folder w kompendium (dokument Folder) o stałym identyfikatorze; `typ`: rodzaj dokumentów kompendium. */
-function folderKompendium(klucz, nazwa, typ = "Item") {
+/** Folder w kompendium (dokument Folder) o stałym identyfikatorze; `typ`: rodzaj dokumentów kompendium, `nadrzedny`: id folderu wyżej. */
+function folderKompendium(klucz, nazwa, typ = "Item", nadrzedny = null) {
   const _id = id(`folder:${klucz}`);
-  return { _id, _key: `!folders!${_id}`, name: nazwa, type: typ, sorting: "a", folder: null, sort: 0, color: null, flags: {} };
+  return { _id, _key: `!folders!${_id}`, name: nazwa, type: typ, sorting: "a", folder: nadrzedny, sort: 0, color: null, flags: {} };
+}
+
+/**
+ * Pusty atut (pole `warianty`, rules/warianty.mjs) i jego warianty trafiają do podfolderu grupy w folderze rodzaju
+ * pustego atutu. Identyfikatory wpisów się nie zmieniają, bo pochodzą ze ścieżki pliku. Błąd, gdy pusty atut ma mniej
+ * niż dwa warianty (literówka w `warianty`).
+ * @param {object[]} atuty  dokumenty kompendium atutów
+ * @param {Map<string, object>} foldery  foldery tego kompendium (uzupełniane)
+ * @param {string[]} bledy
+ */
+export function grupujWarianty(atuty, foldery, bledy) {
+  for (const pusty of atuty.filter(d => czyPusty({ system: d.system }))) {
+    const przedrostek = pusty.system.warianty.trim();
+    const warianty = atuty.filter(d => !czyPusty({ system: d.system }) && czyWariant(d.name, przedrostek));
+    if (warianty.length < 2) bledy.push(`atut „${pusty.name}”: „warianty: ${przedrostek}” pasuje do ${warianty.length} atutów, a powinien do co najmniej dwóch`);
+    const rodzaj = folderAtutu(pusty.system.rodzaj ?? "pozytywna");
+    const f = folderKompendium(`${rodzaj.klucz}/${przedrostek}`, pusty.name, "Item", id(`folder:${rodzaj.klucz}`));
+    foldery.set(f._id, f);
+    for (const d of [pusty, ...warianty]) d.folder = f._id;
+  }
 }
 
 /**
@@ -156,6 +177,7 @@ async function main() {
       }
     }
   }
+  if (dokumenty.atuty) grupujWarianty(dokumenty.atuty, (foldery.atuty ??= new Map()), bledy);
   sprawdzTypy(dokumenty.archetypy ?? [], bledy);
   sprawdzEkwipunek(dokumenty, bledy);
   if (bledy.length) {

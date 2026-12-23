@@ -203,10 +203,25 @@ function nazwaWariantu(atut, w) {
 }
 
 /**
+ * Początek nazw wariantów dla pustego atutu (pole `warianty`, rules/warianty.mjs): nazwa atutu, gdy wszystkie warianty
+ * to „Atut: Wariant”, a inaczej wspólne słowa z początku nazw („Lęk przed”, „Stado”).
+ */
+export function przedrostekWariantow(atut, nazwy) {
+  if (nazwy.every(n => n.startsWith(`${atut}:`))) return atut;
+  const slowa = nazwy.map(n => n.split(/\s+/));
+  const wspolne = [];
+  for (let i = 0; slowa.every(s => s.length > i + 1 && s[i] === slowa[0][i]); i++) {
+    wspolne.push(slowa[0][i].replace(/:$/, ""));
+    if (slowa[0][i].endsWith(":")) break;
+  }
+  return wspolne.join(" ") || atut;
+}
+
+/**
  * Atuty ze strony, z wariantami rozbitymi na osobne atuty.
  * @param {string} html  cała strona (albo jej część z <h2 class="part-title">Atuty)
  * @returns {{atuty: object[], uwagi: string[]}}  atut: { nazwa, kategoria, rodzaj, koszt, bonus, wymagania, opis,
- *   wariantZ?, szkola?, plik } (plik względem content/atuty)
+ *   wariantZ?, szkola?, warianty?, plik } (plik względem content/atuty); `warianty`: pusty atut grupy, który pyta o wariant
  */
 export function wyciagnijAtuty(html) {
   const atuty = [], uwagi = [];
@@ -243,7 +258,12 @@ export function wyciagnijAtuty(html) {
       }
       if (warianty.length) warianty.at(-1).bloki.push(b); else wstep.push(b);
     });
-    uwagi.push(`„${a.nazwa}”: ${warianty.length} wariantów jako osobne atuty`);
+    uwagi.push(`„${a.nazwa}”: ${warianty.length} wariantów jako osobne atuty i pusty atut, który pyta o wariant`);
+    const nazwy = warianty.map(w => nazwaWariantu(a.nazwa, w.nazwa));
+    atuty.push({
+      nazwa: a.nazwa, ...baza, koszt: 0, warianty: przedrostekWariantow(a.nazwa, nazwy),
+      opis: [markdown(wstep), "*W Foundry: po dodaniu do postaci okno pyta o wariant.*"].filter(Boolean).join("\n\n")
+    });
     for (const w of warianty) {
       const poziom = poziomGrupy(w.grupa);
       // Kalectwo i mutacje: 10 PD (albo bonus atutu) za każdy poziom wariantu.
@@ -278,7 +298,8 @@ export function plikAtutu(a) {
   const naglowek = [
     "typ: cecha", pole("nazwa", a.nazwa), `img: ${IKONY[a.rodzaj] ?? "icons/svg/item-bag.svg"}`, `rodzaj: ${a.rodzaj}`,
     ...(a.koszt !== null && a.koszt !== undefined ? [`koszt: ${a.koszt}`] : []),
-    ...(a.wymagania ? [pole("wymagania", a.wymagania)] : [])
+    ...(a.wymagania ? [pole("wymagania", a.wymagania)] : []),
+    ...(a.warianty ? [pole("warianty", a.warianty)] : [])
   ];
   return `---\n${naglowek.join("\n")}\n---\n${a.opis.trim()}\n`;
 }

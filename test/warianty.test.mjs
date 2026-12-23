@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import {
   czyPusty, czyWariant, wariantyZListy, ukryjWarianty, wariantyPustego, kosztGrupy, nazwaZDopiskiem, nazwaWlasnegoWariantu
 } from "../module/rules/warianty.mjs";
@@ -51,4 +52,23 @@ test("nazwy: dopisek w nawiasie i własny wariant", () => {
   assert.equal(nazwaWlasnegoWariantu("Lęk przed", "pająkami", ["Lęk przed Magią", "Lęk przed Alchemią"]), "Lęk przed pająkami");
   assert.equal(nazwaWlasnegoWariantu("Rzemiosło", "Kowal"), "Rzemiosło: Kowal");
   assert.equal(nazwaWlasnegoWariantu("Rzemiosło", "  "), "");
+});
+
+test("treść: każdy pusty atut w content/atuty ma co najmniej dwa warianty", () => {
+  const dir = new URL("../content/atuty/", import.meta.url);
+  const pliki = readdirSync(dir, { recursive: true }).filter(p => String(p).endsWith(".md"));
+  const naglowek = (tekst, pole) => {
+    const m = tekst.match(new RegExp(`^${pole}:\\s*(.+)$`, "m"));
+    return m ? m[1].trim().replace(/^["']|["']$/g, "") : "";
+  };
+  const atuty = pliki.map(p => {
+    const t = readFileSync(new URL(String(p).replace(/\\/g, "/"), dir), "utf8").split(/^---$/m)[1] ?? "";
+    return { plik: p, nazwa: naglowek(t, "nazwa"), system: { warianty: naglowek(t, "warianty") } };
+  });
+  const puste = atuty.filter(czyPusty);
+  assert.ok(puste.length >= 18, `pustych atutów: ${puste.length}`);
+  for (const p of puste) {
+    const ile = wariantyZListy(atuty, p.system.warianty).length;
+    assert.ok(ile >= 2, `${p.plik}: „${p.system.warianty}” ma ${ile} wariantów`);
+  }
 });
