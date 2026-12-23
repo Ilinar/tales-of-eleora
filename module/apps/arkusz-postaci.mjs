@@ -11,6 +11,7 @@ import { maSytuacje } from "../rules/atuty.mjs";
 import { dodajBrawure, wydajZasob } from "../rules/heroizm.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { rzutZaklecia, rzutOkrzyku, zerwijZaklecie, koniecZaklecia } from "../walka/magia.mjs";
+import { inkantujSlowo, zacznijFormule, zakonczFormule, daneSekcjiArkanow } from "../walka/arkana.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
 import { PIESCI, bronieDoAtaku, poPrzeladowaniu } from "../rules/bron.mjs";
@@ -85,6 +86,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       testSpecjalny: ArkuszPostaci.#testSpecjalny,
       testStatystyki: ArkuszPostaci.#testStatystyki,
       rzutZaklecia: ArkuszPostaci.#rzutZaklecia,
+      inkantujSlowo: ArkuszPostaci.#inkantujSlowo,
+      zacznijFormule: ArkuszPostaci.#zacznijFormule,
+      zakonczFormule: ArkuszPostaci.#zakonczFormule,
       rzutOkrzyku: ArkuszPostaci.#rzutOkrzyku,
       rzucPreparat: ArkuszPostaci.#rzucPreparat,
       atak: ArkuszPostaci.#atak,
@@ -206,6 +210,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const ink = s.magia?.inkantacja;
     const trwaZaklecie = ink?.forma ? { nazwa: ink.nazwa || L("EL.Magia.zaklecie"), forma: L(FORMY_MAGII[ink.forma]?.etykieta ?? ""),
       inkantacje: ink.kroki?.length ?? 0, wTurze: ink.wTurze } : null;
+    // Sekcja Arkanów: dla Maga albo postaci, która ma Słowo Mocy lub Formułę.
+    const arkana = typ("slowo").length || typ("formula").length
+      || archetypyPostaci(aktor).some(w => FORMY_MAGII.arkana.archetypy.includes(w.archetyp?.name)) ? daneSekcjiArkanow(aktor) : null;
     const receptury = Object.entries(RODZAJE_RECEPTUR)
       .map(([k, r]) => ({ nazwa: L(r.etykieta), rzut: PREPARATY_DO_RZUTU.includes(k), lista: typ("receptura").filter(i => (RODZAJE_RECEPTUR[i.system.rodzaj] ? i.system.rodzaj : "inne") === k) }))
       .filter(g => g.lista.length);
@@ -241,7 +248,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     // Wybrany panel: najpierw stan arkusza (obserwator), potem flaga postaci.
     let panelWalki = this.#panel ?? aktor.getFlag(SYSTEM_ID, "panelWalki");
     if (!PANELE_WALKI[panelWalki]) panelWalki = "ataki";
-    const liczby = { ataki: bronieZalozone.length + (bezBroni ? 1 : 0), magia: typ("zaklecie").length, alchemia: typ("receptura").length, okrzyki: okrzyki.length };
+    const liczby = { ataki: bronieZalozone.length + (bezBroni ? 1 : 0), magia: typ("zaklecie").length + typ("slowo").length + typ("formula").length, alchemia: typ("receptura").length, okrzyki: okrzyki.length };
     const panele = Object.entries(PANELE_WALKI).map(([klucz, etykieta]) => ({ klucz, nazwa: L(etykieta), liczba: liczby[klucz], aktywny: klucz === panelWalki }));
 
     const zZasad = pole => s.schema.getField(pole).getInitialValue({});
@@ -277,7 +284,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       // Na zakładce Postać tylko w trakcie tworzenia; postać z PD z sesji jest już w grze.
       kreatorNaPostaci: this.isEditable && !s.tworzenie.zakonczone && s.pd.zdobyte <= 0,
       atrybuty, bronie, bronieZalozone, bezBroni,
-      brakZalozonej: zwykleBronie.length > 0 && !zwykleBronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, stanyAktywne, stanyPozostale, zaklecia, trwaZaklecie, receptury,
+      brakZalozonej: zwykleBronie.length > 0 && !zwykleBronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, stanyAktywne, stanyPozostale, zaklecia, trwaZaklecie, arkana, receptury,
       okrzyki,
       opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },
       ...this.#listaZdolnosci(items),
@@ -527,6 +534,23 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   static #rzutZaklecia(ev, el) {
     const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
     return item && rzutZaklecia(this.document, item, { szybki: ev.shiftKey, koszt: el.dataset.koszt === "reakcja" ? "reakcja" : "akcja" });
+  }
+
+  /** A albo R przy Słowie Mocy (walka/arkana.mjs → inkantujSlowo). */
+  static #inkantujSlowo(ev, el) {
+    const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
+    return item && inkantujSlowo(this.document, item, { szybki: ev.shiftKey, koszt: el.dataset.koszt === "reakcja" ? "reakcja" : "akcja" });
+  }
+
+  /** „Zacznij” przy formule: następne słowo zaczyna tę formułę. */
+  static #zacznijFormule(ev, el) {
+    const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
+    return item && zacznijFormule(this.document, item);
+  }
+
+  /** „Zakończ” przy trwającej formule: karta efektów i koniec zaklęcia. */
+  static #zakonczFormule() {
+    return zakonczFormule(this.document);
   }
 
   /** „Rzuć” przy Oliwie, Pyle i Petardzie w panelu Alchemii (walka/preparaty.mjs → rzucPreparat). */

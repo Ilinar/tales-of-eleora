@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
-import { RODZAJE_RECEPTUR, RODZAJE_CECH } from "../module/config.mjs";
+import { RODZAJE_RECEPTUR, RODZAJE_CECH, GRUPY_SLOW, FOLDER_FORMUL } from "../module/config.mjs";
 import { id, rozbierz, dokument, GRUPY_BESTII } from "./pola.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -43,15 +43,19 @@ if (powtorzone.length) {
 const PAKIET_FOLDERU = {
   bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", atuty: "atuty", zasady: "zasady", bestiariusz: "bestiariusz",
   archetypy: "archetypy", plemiona: "plemiona", stany: "plemiona", zaklecia: "zaklecia",
-  receptury: "receptury", okrzyki: "okrzyki", akcje: "akcje"
+  receptury: "receptury", okrzyki: "okrzyki", akcje: "akcje", arkana: "arkana"
 };
 /** Foldery w kompendium dla całych folderów treści (podfoldery archetypów dostają folder automatycznie). */
 const FOLDER_W_KOMPENDIUM = { plemiona: "Plemiona", stany: "Stany" };
 /** Nazwy folderów w kompendium dla podfolderów treści (domyślnie nazwa podfolderu). */
 const NAZWY_PODFOLDEROW = {
   ...Object.fromEntries(Object.values(RODZAJE_RECEPTUR).map(r => [`receptury/${r.folder}`, r.nazwaFolderu])),
-  "atuty/szkoly-fechtunku": "Szkoły Fechtunku"
+  "atuty/szkoly-fechtunku": "Szkoły Fechtunku",
+  ...Object.fromEntries(Object.entries(GRUPY_SLOW).map(([k, g]) => [`arkana/${k}`, g.nazwaFolderu])),
+  [`arkana/${FOLDER_FORMUL.folder}`]: FOLDER_FORMUL.nazwaFolderu
 };
+/** Nazwa folderu w kompendium dla podfolderu treści (np. arkana/slowa-alokacji → „Słowa Alokacji”). */
+export const nazwaPodfolderu = (folder, podfolder) => NAZWY_PODFOLDEROW[`${folder}/${podfolder}`] ?? podfolder;
 const JEZYK = JSON.parse(fs.readFileSync(path.join(KORZEN, "lang", "pl.json"), "utf8"));
 
 /**
@@ -133,7 +137,7 @@ async function main() {
           if (mapa.has(f._id)) f = mapa.get(f._id); else mapa.set(f._id, f);
         } else if (podfolder) {
           // Podfolder (np. archetypy/mag) → folder w kompendium nazwany jak archetyp z „_archetyp.md”.
-          f = folderKompendium(`${folder.name}/${podfolder}`, NAZWY_PODFOLDEROW[`${folder.name}/${podfolder}`] ?? podfolder);
+          f = folderKompendium(`${folder.name}/${podfolder}`, nazwaPodfolderu(folder.name, podfolder));
           const mapa = (foldery[pakiet] ??= new Map());
           if (mapa.has(f._id)) f = mapa.get(f._id); else mapa.set(f._id, f);
           if (d.type === "archetyp") f.name = d.name;

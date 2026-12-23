@@ -1,6 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 22 grudnia 2026 · po wersji 0.10.1 (jeszcze niewydane): poprawki zasad według podręcznika
+Ostatnia aktualizacja: po wersji 0.10.1 (jeszcze niewydane): zdolności typów, mapa, preparaty i początek magii
+(część „Zdolności typów, mapa i magia” niżej), poprawki zasad według podręcznika
 (część „Poprawki zasad według podręcznika” niżej) · wersja 0.10.1: okrzyk trwa do początku następnej tury krzyczącego, wybór, czyja tura liczy czas efektu;
 w 0.10.0 efekt nakładany na cel rośnie z wynikiem, Kość Heroizmu w menu rzutu;
 w 0.9.0 lista z kompendium po kliknięciu „+”, atuty zmieniające początek gry;
@@ -497,20 +498,47 @@ na ślepo, więc część może się nie wyświetlać.
 - **Nowe atuty:** Bogaty, Szabla po dziadku, Bez grosza przy duszy, Bękart, Siódmy Syn, Wydziedziczony.
 
 ### Kompendia
-- Broń: 37 pozycji.
-- Pancerze i tarcze: 13 pozycji.
-- Przedmioty: 46 pozycji (doszły Łza Svara, Leorska Fajka i 6 trofeów Luborian).
-- Archetypy i Typy: 11 archetypów, 56 typów (ze strony zasad).
-- Plemiona i Stany: 9 plemion, 3 stany.
-- Atuty: 8 przykładowych (Tatuaż Skorpiona, Gruba Skóra, Z Innej Gliny, Mocna Głowa, Oburęczność, Dowódca,
-  Szczęściarz, Przekonujący). Resztę uzupełni autor.
-- Bestiariusz: na razie jedna bestia do testów, Wilk z Księgi Bestii.
-- Receptury alchemiczne: 108 (ze starej karty Roll20).
-- Okrzyki: 9 (ze starej karty Roll20).
-- Zaklęcia: na razie puste (Słowa Mocy dojdą w etapie magii Arkanów).
-- Zasady: opisy stanów, rodzajów broni oraz utraty przytomności i tabeli ran.
+- Archetypy i Typy: 11 archetypów, 56 typów. Plemiona i Stany: 9 plemion, 3 stany.
+- Atuty: 484 pozycje. Bestiariusz: 43 bestie z Księgi Bestii.
+- Broń: 65 pozycji, w tym Niezwykła Broń i Artefakty. Pancerze i tarcze: 14.
+- Przedmioty: 76, w tym trofea, wierzchowce i pojazdy. Receptury alchemiczne: 108. Okrzyki: 13.
+- Arkana: na razie 5 wzorów (Podstawowa Formuła, Uderzenie, Pocisk, Na Siebie, Zamknięcie); reszta Słów Mocy i Formuł
+  dojdzie w następnych partiach. Zaklęcia: puste.
+- Akcje (lista akcji i reakcji) i Zasady (stany, rodzaje broni, utrata przytomności i tabela ran).
 
-Broń, pancerze i przedmioty pochodzą z karty Roll20.
+Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony zasad.
+
+### Zdolności typów, mapa i magia (jeszcze niesprawdzone w Foundry)
+- **Zdolności z poziomów** Wojownika, Łotra, Strzelca, Kawalerzysty, Herolda, Alchemika (z Drogami Mazari) i Władcy
+  Bestii oraz cechy plemion działają w systemie albo mają dopisek „W Foundry: …”, który mówi, co zrobić przy stole.
+  Premie pojawiają się w oknach rzutu, akcje i reakcje z ramek są przyciskami na liście akcji, a część zdolności ma
+  w zakładce Archetyp przełącznik sytuacji (np. „w turze Zaskoczenia”). Zdolności z obszarami na mapie (Chorąży, Cień,
+  Pieśń Minstrela) są na razie opisem.
+- **Postać zrobiona wcześniej** ma na karcie kopie archetypu, typu i plemienia, więc nowe działania dostanie dopiero po
+  ich odświeżeniu. Przeciągnij archetyp i typ z kompendium na kartę jeszcze raz i potwierdź zastąpienie. Plemię
+  odświeża się tak samo; po zamianie sprawdź ekwipunek i umiejętności.
+- **Mapa.** Gdy postacie mają żetony na scenie, okna ataku i obrony same zaznaczają flankę (Pełną albo Półflankę),
+  sąsiedztwo, Osaczenie i inne warunki z położenia, a okno ataku ostrzega o celu poza zasięgiem broni białej. Każdą
+  pozycję można odznaczyć. Żetony ukryte przez MG się nie liczą. Bez żetonów na scenie pozycje zaznacza gracz.
+- **„Rzuć” przy preparatach.** W panelu Alchemii przy Oliwach, Pyłach i Petardach jest ikona bomby. Ze wskazanym
+  przeciwnikiem otwiera okno ataku Alchemią; bez celu robi test z Trudnością 4, a czat podaje odchylenie.
+- **Ataki na kilka celów** (Młyniec, Szpica, Przeszywające Pchnięcie, Nacięcie, Na Przestrzał): okno ostrzega o celu,
+  który nie spełnia warunku, i wymienia postacie, które atak obejmuje, a nie zostały wskazane. Postać na linii strzału
+  ma na karcie ataku przycisk „Na linii strzału” i nie traci Reakcji.
+- **Magia.** Karta śledzi trwające zaklęcie: każda Inkantacja i każda tura bez Inkantacji obniżają Koncentrację, a gdy
+  spadnie poniżej 0, zaklęcie się zrywa. W panelu Magia jest pasek „Trwa” z przyciskiem „Zerwij”, a czat pokazuje skutek
+  Zerwania i nieudanej Inkantacji według formy magii. Przycisk „Resetuj Koncentrację” nazywa się teraz „Zakończ
+  zaklęcie”. „Nałóż” może też zadawać obrażenia i leczyć.
+- **Arkana.** Słowa Mocy i Formuły to przedmioty z kompendium Arkana. Sekcja Arkana w panelu Magia pokazuje formuły
+  z miejscami na słowa. Każde słowo to osobna Inkantacja, a po ostatnim czat wymienia efekty wszystkich słów
+  z przyciskami „Nałóż”.
+- **Sprawdźcie szczególnie:** flankę i zasięg na siatce kwadratowej, na heksach i bez siatki, przy dużych żetonach
+  i na scenie z innym rozmiarem pola niż 1 m; zdolności, które liczą metry ruchu w turze (np. Wojna Podjazdowa);
+  flanki Władcy Bestii, gdy żeton towarzysza nie jest połączony z kartą; skutek Zerwania u gracza i MG; spadek
+  Koncentracji na końcu tury (także przy dwóch turach bestii); formułę Arkanów od pierwszego do ostatniego słowa
+  i test sporny „Na Kogoś”; wygląd przycisku „Rzuć”, paska „Trwa”, sekcji Arkana i nowych kart czatu w ciemnym motywie.
+- Jak przyjęliśmy niejasne zasady i wybory działania: [docs/DO-DECYZJI.md](DO-DECYZJI.md) i
+  [docs/PYTANIA-DO-AUTORA.md](PYTANIA-DO-AUTORA.md).
 
 ## Jak przyjęliśmy niejasne zasady
 

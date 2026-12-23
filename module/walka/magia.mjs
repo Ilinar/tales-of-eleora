@@ -114,7 +114,7 @@ export async function rzutZaklecia(aktor, item, { szybki = false, koszt = "akcja
 }
 
 /** Koszt Inkantacji: Akcja albo Reakcja (śledzi, nie blokuje). */
-function kosztInkantacji(s, koszt) {
+export function kosztInkantacji(s, koszt) {
   return koszt === "reakcja" ? { "system.reakcje.wartosc": s.reakcje.wartosc - 1 } : { "system.akcje.wartosc": s.akcje.wartosc - 1 };
 }
 
@@ -203,7 +203,7 @@ export async function ofiarowanie(aktor) {
 }
 
 /** Karta „Brakuje N sukcesów” (Arkana): przycisk „Przyjmij obrażenia” z liczbą do poprawienia. */
-async function kartaObrazenZaBrak(aktor, nazwa, ile) {
+export async function kartaObrazenZaBrak(aktor, nazwa, ile) {
   const z = MAGIA.arkana.zerwanie;
   return naCzat(`<p>${F("EL.Magia.brakSukcesow", { nazwa: esc(aktor.name), zaklecie: esc(nazwa), ile })}</p>`, { aktor,
     flagi: { skutekMagii: { aktor: aktor.uuid, obrazenia: { wartosc: ile, typ: z.typ ?? "fizyczne", nieuniknione: !!z.nieuniknione }, stan: null } } });

@@ -9,7 +9,7 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, UMIEJETNOSCI } from "../module/config.mjs";
+import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, GRUPY_SLOW, FOLDER_FORMUL, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, UMIEJETNOSCI } from "../module/config.mjs";
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
 import { maCzasowy, BEZ_LICZBY, bezLiczby } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
@@ -20,7 +20,8 @@ const TRESC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "
 
 const FOLDERY = {
   bron: "bron", pancerz: "pancerze", tarcza: "pancerze", przedmiot: "przedmioty", cecha: "atuty", archetyp: "archetypy", typ: "archetypy",
-  plemie: "plemiona", stan: "stany", zaklecie: "zaklecia", receptura: "receptury", okrzyk: "okrzyki", akcja: "akcje", bestia: "bestiariusz"
+  plemie: "plemiona", stan: "stany", zaklecie: "zaklecia", receptura: "receptury", okrzyk: "okrzyki", akcja: "akcje", bestia: "bestiariusz",
+  slowo: "arkana", formula: "arkana"
 };
 const IKONA_PRZEDMIOTU = "icons/svg/item-bag.svg";
 const IKONA_BESTII = "icons/svg/mystery-man.svg";
@@ -32,7 +33,7 @@ const IKONA_BESTII = "icons/svg/mystery-man.svg";
 export const POLA_ZAWSZE = {
   bron: ["kategoria", "umiejetnosc", "atrybut", "obrazenia", "typObrazen", "zasieg"],
   przedmiot: ["miejsce", "ilosc"], cecha: ["rodzaj"], zaklecie: ["poziom", "trudnosc"], receptura: ["rodzaj", "poziom"],
-  okrzyk: ["atrybut", "umiejetnosc", "wymagane"], akcja: ["koszt"], typ: ["archetyp"]
+  okrzyk: ["atrybut", "umiejetnosc", "wymagane"], akcja: ["koszt"], typ: ["archetyp"], slowo: ["poziom"]
 };
 
 const LITERY = { ł: "l", Ł: "l" };
@@ -356,6 +357,12 @@ export function przedmiotNaPlik(wpis) {
   let folder = FOLDERY[typ];
   if (typ === "receptura") folder += `/${RODZAJE_RECEPTUR[s.rodzaj]?.folder ?? "inne"}`;
   if (typ === "archetyp") folder += `/${nazwaPliku(nazwa)}`;
+  // Arkana: Słowo Mocy do folderu swojej grupy, formuła do folderu formuł.
+  if (typ === "formula") folder += `/${FOLDER_FORMUL.folder}`;
+  if (typ === "slowo") {
+    if (!GRUPY_SLOW[s.grupa]) throw new Error(`Słowo Mocy nie ma grupy („${s.grupa ?? ""}”), więc nie wiadomo, do którego folderu content/arkana/ trafi. Weź słowo z kompendium „Arkana” albo dopisz plik ręcznie`);
+    folder += `/${s.grupa}`;
+  }
   const tresc = `---\n${yaml.dump(naglowek, { lineWidth: -1, quotingType: '"', noRefs: true })}---\n${opis}\n`;
   return { folder, plik: typ === "archetyp" ? "_archetyp.md" : `${nazwaPliku(nazwa)}.md`, tresc, ostrzezenia };
 }
@@ -408,7 +415,9 @@ export function importuj(dane, { tresc = TRESC, nadpisz = false } = {}) {
         folder = path.posix.dirname(archetyp.sciezka);
       }
       const stary = pliki.find(x => x.naglowek.typ === naglowek.typ && tenSam(x.naglowek.nazwa, naglowek.nazwa)
-        && (naglowek.typ !== "typ" || x.naglowek.archetyp === naglowek.archetyp));
+        && (naglowek.typ !== "typ" || x.naglowek.archetyp === naglowek.archetyp)
+        // Te same nazwy słów bywają w różnych grupach (Cięcie, Wygaszenie): słowo szukamy tylko w folderze jego grupy.
+        && (naglowek.typ !== "slowo" || path.posix.dirname(x.sciezka) === folder));
       let sciezka = stary?.sciezka;
       if (!sciezka) {
         const { dir, name, ext } = path.posix.parse(`${folder}/${p.plik}`);

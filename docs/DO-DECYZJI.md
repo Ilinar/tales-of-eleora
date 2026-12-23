@@ -61,6 +61,17 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   `koniecTuryMagii` w `module/walka/magia.mjs`.
 - **Podpowiedź przy Wzmocnieniach**: przy zmianie `MAGIA.wzmocnienie` na „stala” trzeba też poprawić tekst
   `EL.Magia.wzmocnieniaOpis` w `lang/pl.json`, bo mówi „o Poziom zaklęcia”.
+- **Na Kogoś** to test sporny przeciw Zwinności celu, który broni się przyciskiem obrony. Inna możliwość: Trudność bez
+  sporu. Zmiana: opcja `spor` w `inkantujSlowo`, `module/walka/arkana.mjs`.
+- **Słowa Formy i Słowa Żywiołów** nie mają rodzaju zaklęcia, bo strona go nie podaje. Zmiana: pliki słów
+  w `content/arkana/`.
+- **Zamknięcie** system rozpoznaje po nazwie słowa. Inna możliwość: osobne pole w pliku słowa. Zmiana:
+  `czyZamkniecie` w `module/rules/arkana.mjs`.
+- **Darmowe Wzmocnienia z innych słów** (Na Siebie, Wzmocnienie, Powtórzenie i podobne) gracz dopisuje sam w polu
+  „Ile razy”, a Pocisk dodaje kości w polu „Dodatkowe kości”; mówią o tym dopiski „W Foundry” w plikach słów. Inna
+  możliwość: system liczy je sam. Zmiana: `module/walka/arkana.mjs`.
+- **Ikony** Słowa Mocy (`icons/svg/sun.svg`) i Formuły (`icons/svg/book.svg`) wybrane bez sprawdzenia w Foundry.
+  Zmiana: `IKONY_PRZEDMIOTOW` w `module/config.mjs`.
 
 ## Zdolności typów
 

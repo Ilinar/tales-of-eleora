@@ -1,0 +1,52 @@
+{{!-- Sekcja Arkanów w panelu Magia: formuły z miejscami na słowa i Słowa Mocy według rodzaju (walka/arkana.mjs → daneSekcjiArkanow). --}}
+<section class="arkana">
+  <h4>{{localize "EL.Arkana.formuly"}}
+    <a class="dodaj" data-action="itemDodaj" data-typ="formula" data-tooltip="EL.Arkana.nowaFormula"><i class="fa-solid fa-plus"></i></a></h4>
+  {{#each arkana.formuly}}
+  <div class="formula-arkanow draggable{{#if trwa}} trwa{{/if}}{{#if wybrana}} wybrana{{/if}}" data-item-id="{{id}}">
+    <div class="naglowek-formuly">
+      <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+      {{#if trwa}}
+      {{#if mozeZakonczyc}}<button type="button" data-action="zakonczFormule" data-tooltip="EL.Arkana.zakonczOpis">{{localize "EL.Arkana.zakoncz"}}</button>{{/if}}
+      <button type="button" data-action="akcja" data-akcja="zerwijZaklecie" data-tooltip="EL.Magia.zerwijOpis">{{localize "EL.Magia.zerwij"}}</button>
+      {{else}}
+      {{#unless ../arkana.trwa}}<button type="button" data-action="zacznijFormule" data-tooltip="EL.Arkana.zacznijOpis">{{localize "EL.Arkana.zacznij"}}</button>{{/unless}}
+      {{/if}}
+      <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+      <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+    </div>
+    {{#if bledy}}<p class="wskazowka">{{bledy}}</p>{{/if}}
+    <ol class="miejsca-formuly">
+      {{#each miejsca}}
+      <li class="{{#if nastepne}}nastepne{{/if}}{{#if slowa.length}} zajete{{/if}}" {{#if nastepne}}data-tooltip="EL.Arkana.nastepne"{{/if}}>
+        <span class="miejsce">{{nazwa}}{{#if wiele}} (+){{/if}}</span>
+        {{#each slowa}}<span class="slowo{{#unless udany}} nieudane{{/unless}}">{{nazwa}}{{#if wzmocnienia}} +{{wzmocnienia}}{{/if}}</span>{{/each}}
+      </li>
+      {{/each}}
+    </ol>
+    {{#if wolne}}<p class="wolne-slowa">{{localize "EL.Arkana.wolneSlowa"}}: {{wolne}}</p>{{/if}}
+  </div>
+  {{else}}
+  <p class="wskazowka">{{localize "EL.Arkana.brakFormul"}}</p>
+  {{/each}}
+
+  <h4>{{localize "EL.Arkana.slowa"}}
+    <a class="dodaj" data-action="itemDodaj" data-typ="slowo" data-tooltip="EL.Arkana.noweSlowo"><i class="fa-solid fa-plus"></i></a></h4>
+  {{#each arkana.rodzaje}}
+  <h5>{{localize etykieta}}</h5>
+  <ul class="lista-przedmiotow slowa-mocy">
+    {{#each lista}}
+    <li class="draggable{{#if niePasuje}} nie-pasuje{{/if}}" data-item-id="{{id}}" {{#if niePasuje}}data-tooltip="EL.Arkana.niePasuje"{{/if}}>
+      <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+      <span class="info">{{#if grupa}}{{localize grupa}} · {{/if}}{{localize "EL.Zaklecie.poziom"}} {{poziom}} · {{#if spor}}{{localize "EL.Arkana.przeciwObronie"}}{{else}}{{localize "EL.Test.trudnosc"}} {{trudnosc}}{{/if}}</span>
+      <a class="rzut" data-action="inkantujSlowo" data-tooltip="EL.Arkana.inkantuj"><i class="fa-solid fa-dice-d6"></i></a>
+      <a class="rzut" data-action="inkantujSlowo" data-koszt="reakcja" data-tooltip="EL.Arkana.inkantujReakcja"><i class="fa-solid fa-reply"></i></a>
+      <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+      <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+    </li>
+    {{/each}}
+  </ul>
+  {{else}}
+  <p class="wskazowka">{{localize "EL.Arkana.brakSlow"}}</p>
+  {{/each}}
+</section>

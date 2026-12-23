@@ -128,6 +128,24 @@
 .eleora .trwa-zaklecie button { flex: 0 0 auto; width: auto; padding: 0 0.8rem; }
 .eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .trwa-zaklecie { border-left: 3px solid var(--el-akcent); padding-left: 0.4rem; }
 
+/* Arkana: formuły z miejscami na słowa i Słowa Mocy (templates/actor/czesci/magia-arkana.hbs) */
+.eleora .arkana h5 { margin: 0.3rem 0 0.1rem; font-size: 0.9em; }
+.eleora .formula-arkanow { margin-bottom: 0.4rem; }
+.eleora .formula-arkanow .naglowek-formuly { display: flex; gap: 0.4rem; align-items: center; }
+.eleora .formula-arkanow .naglowek-formuly img { width: 24px; height: 24px; border: none; }
+.eleora .formula-arkanow .naglowek-formuly .nazwa { flex: 1; cursor: pointer; }
+.eleora .formula-arkanow .naglowek-formuly button { flex: 0 0 auto; width: auto; padding: 0 0.6rem; line-height: 1.4rem; }
+.eleora .miejsca-formuly { display: flex; flex-wrap: wrap; gap: 0.3rem; list-style: none; margin: 0.2rem 0 0; padding: 0; }
+.eleora .miejsca-formuly li { display: flex; flex-direction: column; min-width: 6rem; padding: 0.1rem 0.4rem; border: 1px solid; border-radius: 3px; font-size: 0.85em; }
+.eleora .miejsca-formuly li.nastepne { border-width: 2px; font-weight: bold; }
+.eleora .miejsca-formuly .slowo { font-style: italic; font-weight: normal; }
+.eleora .miejsca-formuly .slowo.nieudane { text-decoration: underline dotted; }
+.eleora .wolne-slowa { margin: 0.1rem 0 0; font-size: 0.85em; }
+.eleora .slowa-mocy li.nie-pasuje { opacity: 0.55; }
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .miejsca-formuly li { border-color: var(--el-szary); }
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .miejsca-formuly li.nastepne { border-color: var(--el-akcent); color: var(--el-akcent); }
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .formula-arkanow.trwa { border-left: 3px solid var(--el-akcent); padding-left: 0.4rem; }
+
 /* Zakładka Ustawienia: domyślne modyfikatory */
 .eleora .siatka-ustawien { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.25rem 1rem; }
 .eleora .siatka-ustawien label { display: grid; grid-template-columns: 1fr 4em; gap: 0.4rem; align-items: center; font-size: 0.9em; }

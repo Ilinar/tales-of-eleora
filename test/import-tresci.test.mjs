@@ -55,7 +55,8 @@ test("POLA_ZAWSZE zgadza się z wartościami domyślnymi modeli danych", async (
   const m = await import("../module/data/items.mjs");
   const modele = {
     bron: m.BronData, pancerz: m.PancerzData, tarcza: m.TarczaData, przedmiot: m.PrzedmiotData, cecha: m.CechaData, archetyp: m.ArchetypData,
-    typ: m.TypData, plemie: m.PlemieData, stan: m.StanData, zaklecie: m.ZaklecieData, receptura: m.RecepturaData, okrzyk: m.OkrzykData, akcja: m.AkcjaData
+    typ: m.TypData, plemie: m.PlemieData, stan: m.StanData, zaklecie: m.ZaklecieData, receptura: m.RecepturaData, okrzyk: m.OkrzykData, akcja: m.AkcjaData,
+    slowo: m.SlowoData, formula: m.FormulaData
   };
   for (const [typ, M] of Object.entries(modele)) {
     const schemat = M.defineSchema();
@@ -892,4 +893,47 @@ test("efekt nakładany z wartością używającego i końcem bieżącej tury wra
   const r = importuj(eksport(okrzyk("Osłona", { czasowy: c })), { tresc: dir });
   assert.deepEqual(r.bledy, []);
   assert.deepEqual(czytaj(dir, r.zapisane[0]).system.czasowy, c);
+});
+
+const slowo = (name, grupa, system = {}) => ({
+  name, type: "slowo", img: "icons/svg/sun.svg",
+  system: { opis: "<p>Opis.</p>", grupa, rodzajZaklecia: "", wymagania: "", poziom: 1, trudnosc: 0, spor: "", odchylenie: false, pozaFormula: false,
+    czasowy: czasowy(), ...system }
+});
+
+test("Arkana: słowo trafia do folderu grupy, formuła do folderu formuł", t => {
+  const dir = katalog(t);
+  const formula = { name: "Formuła Mokoszy", type: "formula", system: { opis: "", wymagania: "Typ – Błękitne Czarodziejki, poziom 3",
+    budowa: "Intencja > Alokacja > Projekcja (+) > Zamknięcie", wyzwala: "", przerwanie: false } };
+  const r = importuj(eksport(slowo("Na Kogoś", "slowa-alokacji", { poziom: 3, spor: "obrona", odchylenie: true }), formula), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  assert.deepEqual(r.zapisane.sort(), ["arkana/formuly/formula-mokoszy.md", "arkana/slowa-alokacji/na-kogos.md"]);
+  const s = czytaj(dir, "arkana/slowa-alokacji/na-kogos.md").system;
+  assert.deepEqual([s.grupa, s.poziom, s.spor, s.odchylenie], ["slowa-alokacji", 3, "obrona", true]);
+  const tekst = fs.readFileSync(path.join(dir, "arkana/slowa-alokacji/na-kogos.md"), "utf8");
+  assert.doesNotMatch(tekst, /grupa:/, "grupę daje folder, więc nie ma jej w nagłówku");
+  assert.equal(czytaj(dir, "arkana/formuly/formula-mokoszy.md").system.budowa, "Intencja > Alokacja > Projekcja (+) > Zamknięcie");
+});
+
+test("Arkana: ta sama nazwa w dwóch grupach to dwa pliki, a słowo bez grupy to błąd", t => {
+  const dir = katalog(t);
+  const r = importuj(eksport(slowo("Wygaszenie", "intencje-destrukcji", { poziom: 6 }), slowo("Wygaszenie", "slowa-formuly", { poziom: 2 })), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  assert.deepEqual(r.zapisane.sort(), ["arkana/intencje-destrukcji/wygaszenie.md", "arkana/slowa-formuly/wygaszenie.md"]);
+  // Drugi import tych samych słów: bez zmian, każde w swoim pliku.
+  const r2 = importuj(eksport(slowo("Wygaszenie", "slowa-formuly", { poziom: 2 })), { tresc: dir });
+  assert.deepEqual(r2.bezZmian, ["arkana/slowa-formuly/wygaszenie.md"]);
+  const r3 = importuj(eksport(slowo("Nowe", "")), { tresc: dir });
+  assert.match(r3.bledy[0], /nie ma grupy/);
+});
+
+test("Arkana: plik w złym folderze i zła budowa formuły to błąd budowania", () => {
+  const plik = (sciezka, naglowek) => dokument(sciezka, { naglowek, opis: "" });
+  assert.throws(() => plik("arkana/uderzenie.md", { typ: "slowo", nazwa: "Uderzenie", poziom: 1 }), /folderze grupy/);
+  assert.throws(() => plik("arkana/kule/uderzenie.md", { typ: "slowo", nazwa: "Uderzenie", poziom: 1 }), /folderze grupy/);
+  assert.equal(plik("arkana/intencje-destrukcji/uderzenie.md", { typ: "slowo", nazwa: "Uderzenie", poziom: 1 }).system.grupa, "intencje-destrukcji");
+  assert.throws(() => plik("arkana/slowa-formuly/x.md", { typ: "formula", nazwa: "X", budowa: "Intencja > Alokacja" }), /content\/arkana\/formuly/);
+  assert.throws(() => plik("arkana/formuly/x.md", { typ: "formula", nazwa: "X", budowa: "Intencja > Kula" }), /budowa.*nieznane miejsce „Kula”/);
+  assert.throws(() => plik("arkana/formuly/x.md", { typ: "formula", nazwa: "X" }), /brak pola „budowa”/);
+  assert.throws(() => plik("arkana/formuly/x.md", { typ: "formula", nazwa: "X", budowa: "Intencja > Alokacja", wyzwala: "zamkniecie" }), /wyzwala/);
 });

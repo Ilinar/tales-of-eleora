@@ -1,7 +1,12 @@
 # Podręcznik w Foundry: lista kontrolna
 
-Plan i zasady pracy: `docs/PODRECZNIK-PLAN.md`. Pracę zaczyna się od pierwszej nieodhaczonej partii. Po partii
-odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach treści działanie albo dopisek „W Foundry: …”.
+Plan i zasady pracy: `docs/PODRECZNIK-PLAN.md`. Po partii odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach
+treści działanie albo dopisek „W Foundry: …”.
+
+**Kolejność dalszej pracy.** Kod robi jeden agent naraz: 5.3a, 5.4a, 5.4d (każda odblokowuje treść swojej formy
+magii), potem 4.10a–r, potem 5.5, potem etap 6. Obok kodu idą partie samej treści (najpierw 5.2b–f, potem 5.3b–c
+i 5.4b–c), każda w swoim folderze, razem najwyżej trzech agentów. Przegląd etapu 4 obejmuje też 4.10, przegląd
+etapu 5 całą magię.
 
 ## Etapy i partie
 
@@ -19,7 +24,8 @@ odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach treści działanie albo
 - [ ] Etap 4.10: dodatki w kodzie dla zdolności, które w etapie 4 zostały opisem (część „Kandydaci do nowego kodu z etapu 4”)
 - [ ] Przegląd etapu 4
 - [x] Etap 5.1: wspólne zasady magii
-- [ ] Etap 5.2: Arkana (słowa i formuły)
+- [x] Etap 5.2a: Arkana: kod (typy Słowo Mocy i Formuła, sekcja Arkana na karcie, narzędzie `magia-ze-strony`)
+- [ ] Etap 5.2b–f: Arkana: treść (10 Formuł i 158 Słów Mocy ze strony do `content/arkana/`, partie w `docs/MAGIA-PROJEKT.md`)
 - [ ] Etap 5.3: Wiara (Litanie)
 - [ ] Etap 5.4: Dzika Magia, Emanacje, Bard
 - [ ] Etap 5.5: zdolności archetypów magicznych i atuty magiczne
@@ -1072,6 +1078,28 @@ Zdolności okien czasu wolnego dostaną działanie razem z oknami w etapie 6.
 - [ ] Alchemik, poziom 10 – Arcyalchemia (`content/archetypy/alchemik/_archetyp.md`)
 - [ ] Alchemik/Piroman, poziom 1 – Oleum (`content/archetypy/alchemik/piroman.md`)
 - [ ] Alchemik/Saper, poziom 1 – Hukówka (`content/archetypy/alchemik/saper.md`)
+
+### Wybory z projektu 4.10
+
+Po zrobieniu partii przenieś jej wpis do `docs/DO-DECYZJI.md` (część „Zdolności typów”), jeśli kod działa tak, jak
+wpis mówi. Po 4.10i usuń tam wpis „Karcenie (Psubrat) zostaje opisem”, po 4.10j wpis „Twoje ataki są z Zaskoczenia”,
+po 4.10p wpis „Wzrost Mocy” (z Treningiem Bojowym), a po 4.10q popraw w części „Partie etapów 1–4” zdanie
+„Zatrucia z preparatu system nie nalicza sam”.
+
+- (4.10a) **Pikujący Sokół i Mordercze Tempo** to atak za Reakcję, który nie jest Atakiem Okazyjnym, więc atuty działające przy Ataku Okazyjnym go nie wzmacniają. Warunku dwóch ataków w turze system nie sprawdza. Inna możliwość: liczyć je jak Atak Okazyjny, tak jak Oplucie. Zmiana: wywołanie `atakZaReakcje` w `module/walka/zdolnosci.mjs`.
+- (4.10a) **Pogoń** (Turak): po teście Sterowania okno Ataku Okazyjnego otwiera się bez drugiej Reakcji, bo atak należy do Pogoni. Inna możliwość: Atak Okazyjny za osobną Reakcję. Zmiana: wywołanie `pogon` w `module/walka/zdolnosci.mjs`.
+- (4.10f) **Napad i Odruch po nokaucie**: darmowe działanie wraca po każdym przeciwniku, który stracił przytomność od ataku postaci, a nie tylko raz na walkę; przy kolejnym razie gracz sam odznacza pozycję. Inna możliwość: osobny licznik „raz na walkę”. Zmiana: warunek `poNokaucie` w `WARUNKI_GDY`, `module/config.mjs`.
+- (4.10f) **Odruch**: darmowa jest pierwsza Interakcja w walce; preparat rzucany (Pył, Petarda) gracz rozlicza sam. Inna możliwość: ta sama ulga także przy „Rzuć” w panelu Alchemii. Zmiana: `content/plemiona/mazowie.md`, `rzeczniacy.md` i `rzucPreparat` w `module/walka/preparaty.mjs`.
+- (4.10g) **Dziki Ruch**: znacznik Wyczerpania to 1 poziom Zmęczenia w jednym efekcie; każde użycie dodaje poziom i odnawia czas do końca następnej tury postaci, a na końcu znikają wszystkie poziomy naraz; liczą się do omdlenia przy 5 Zmęczenia. Inna możliwość: osobny licznik bez skutków Zmęczenia. Zmiana: darmowe działanie `akcjaZaReakcje`.
+- (4.10h) **Mistrzowska Szermierka i Zmysł Zabójcy**: przeciwnik to wrogi uczestnik walki albo wrogi żeton sceny według nastawienia żetonu; zasięgu wzroku system nie sprawdza. Postrach Bitwy oddaje Reakcję sam. Inna możliwość: tylko cele zaznaczone klawiszem T albo przycisk zamiast samoczynnego oddania Reakcji. Zmiana: `startCombat` w `module/walka/walka.mjs` i `poTrafieniu` w `module/walka/pamiec.mjs`.
+- (4.10i/k) **Odpowiedź i Zawiązanie Walką**: przycisk Ataku Okazyjnego pojawia się na karcie ataku po obronie, choć zasada każe rozpatrzyć go przed atakiem przeciwnika; obrażenia ataku gracz zadaje dopiero po swoim Ataku Okazyjnym. Inna możliwość: przycisk od razu przy celu, przed obroną. Zmiana: `okazjeObroncy` w `module/rules/skrypty.mjs` i `module/czat/karty.mjs`.
+- (4.10j) **Niespodziewany Strzał**: „nowy przeciwnik” to taki, którego postać w tej walce jeszcze nie atakowała. Inna możliwość: także przeciwnik, który dopiero dołączył do walki. Zmiana: zdarzenie `atak@<uuid celu>` w `module/rules/pamiec.mjs`.
+- (4.10j) **Wężowa Flanka**: wąż jest „Opleciony wokół ciebie”, gdy jego żeton stoi na polu właściciela. Inna możliwość: przełącznik na karcie. Zmiana: skrypt `wezowaFlanka` w `polozenieAtaku`, `module/walka/atak.mjs`.
+- (4.10l) **„Różne Okrzyki”** w Tu cię mam i Rozbrojeniu to efekty Okrzyków o różnych nazwach od każdego Herolda; Rozegranie, Poskromienie i Zagubienie liczą tylko twoje Okrzyki; Blask Odbity liczy sojuszników na scenie z twoim Okrzykiem po nazwie (Do Ataku, Do Obrony). Inna możliwość: wszędzie tylko twoje Okrzyki. Zmiana: funkcja liczników Okrzyków.
+- (4.10n) **Okrzyki z poziomu** (Do Obrony!, Do Ataku!, Trafna Obelga) trafiają na kartę po osiągnięciu poziomu i znikają przy jego cofnięciu; postacie zrobione wcześniej dostaną je po ponownym przeciągnięciu typu. Inna możliwość: migracja, która doda je wszystkim. Zmiana: `uzgodnij` w `module/postac/rozwoj.mjs`.
+- (4.10p) **Darmowy poziom umiejętności** (Trening Bojowy, Wzrost Mocy): przycisk „Podnieś” przy zdolności podnosi umiejętność o 1, a koszt PD maleje o 5 razy poziom po podniesieniu; limitu z atrybutu system nie sprawdza. Inna możliwość: podnosić poziom startowy umiejętności, co daje mniejszy rabat. Zmiana: `kosztPostaci` w `module/rules/rozwoj.mjs`.
+- (4.10q) **Zatrucie z preparatów**: „Nałóż” każdej receptury z Zatruciem dolicza je celowi; przycisk dostaje też receptura bez innych efektów. Inna możliwość: karta tylko przypomina o Zatruciu. Zmiana: `daneNakladania` w `module/walka/efekty-czasowe.mjs`.
+- (4.10r) **Dawki trucizny** to największa partia i idzie na końcu; nawet po niej skutki wielu trucizn zadaje się ręcznie, bo receptury trucizn nie mają efektów do „Nałóż”. Inna możliwość: zostawić opis.
 
 ## Różnice ekwipunku ze stroną
 

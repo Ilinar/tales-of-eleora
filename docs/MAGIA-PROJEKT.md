@@ -205,14 +205,16 @@ Tabele Wybuchu Mocy: 4 emocje po 6 wyników.
 | Pole | Co znaczy |
 |---|---|
 | `opis`, `wymagania` | tekst ze strony, ograniczenia formuły |
-| `budowa` | zapis ze strony, np. „Projekcja > Alokacja > Intencja (+) > Zamknięcie”; narzędzia zamieniają go na listę `miejsca` |
-| `miejsca` | lista `{ rodzaj, grupa, slowo, wiele }`: rodzaj słowa, opcjonalnie tylko jedna grupa (Słowo Transformacji, Wzrost), opcjonalnie jedno stałe słowo (Przemiana, Nasycenie, Na Dłoń), „(+)” jako `wiele` |
-| `wyzwala` | po słowie jakiego rodzaju powstaje karta efektów: `alokacja` (domyślnie), `projekcja`, `intencja`; karta powstaje dopiero, gdy formuła ma już Alokację |
+| `budowa` | zapis ze strony, np. „Projekcja > Alokacja > Intencja (+) > Zamknięcie”; plik i import trzymają tylko ten zapis |
+| `miejsca` | wyliczane z `budowa` przy wczytaniu przedmiotu (`parsujBudowe` w `module/rules/arkana.mjs`), niezapisywane; lista `{ rodzaj, grupa, slowo, wiele }`: rodzaj słowa, opcjonalnie tylko jedna grupa (Słowo Transformacji, Wzrost), opcjonalnie jedno stałe słowo (Przemiana, Nasycenie, Na Dłoń), „(+)” jako `wiele` |
+| `wyzwala` | po słowie jakiego rodzaju powstaje karta efektów: `alokacja`, `projekcja`, `intencja`; puste: rodzaj ostatniego miejsca z „(+)” po pierwszej Alokacji, a bez takiego miejsca `alokacja` (`wyzwalaZBudowy`); karta powstaje dopiero, gdy formuła ma już Alokację |
 | `przerwanie` | tak/nie: formułę wolno skończyć w dowolnym miejscu bez Zerwania (Pusta) |
 
 Formuła kończy się, gdy postać wypełni ostatnie miejsce, które nie ma „(+)”, albo wypowie Zamknięcie. Budowa kończąca
 się Zamknięciem wymaga Zamknięcia. Wartości `wyzwala` dla formuł ze strony: Mokoszy i Dziewanny `projekcja`,
-Pętająca `intencja`, Welesa `projekcja` (Słowa Transformacji to Projekcje), pozostałe `alokacja`.
+Pętająca `intencja`, Welesa `projekcja` (Słowa Transformacji to Projekcje), pozostałe `alokacja`; wszystkie wynikają
+z budowy, więc pliki formuł ze strony nie mają pola `wyzwala`. Zamknięcie system rozpoznaje po nazwie słowa.
+W kroku Inkantacji (`inkantacja.kroki[].miejsce`) miejsce jest liczone od 1, a 0 oznacza Wolne Słowo poza budową.
 
 **Pliki w `content/`**: `content/arkana/<grupa>/<nazwa>.md`, z folderami: `formuly`, `intencje-destrukcji`,
 `intencje-kinetyczne`, `intencje-umyslu`, `intencje-bractw` (Przemiana, Chwyt, Nasycenie), `projekcje-formy`,
@@ -247,7 +249,6 @@ typ: formula
 nazwa: Formuła Mokoszy
 wymagania: Typ – Błękitne Czarodziejki, poziom 3
 budowa: "Intencja > Alokacja > Projekcja (+) > Zamknięcie"
-wyzwala: projekcja
 ---
 ```
 
@@ -552,7 +553,7 @@ gdy kod ich typu jest już gotowy. Każda partia: `npm test`, dopiski „W Found
 
 **5.2a Arkana: kod**
 - Typy `slowo` i `formula`: `system.json` (`documentTypes`), `module/tales-of-eleora.mjs`, `module/data/items.mjs`,
-  `tools/pola.mjs` (z `budowa` → `miejsca`), `tools/import-tresci.mjs` (`miejsca` → `budowa`), `tools/build-packs.mjs`
+  `tools/pola.mjs` (sprawdza `budowa` i folder grupy), `tools/import-tresci.mjs` (folder z grupy), `tools/build-packs.mjs`
   (folder `arkana`, grupa z podfolderu), `core/module.json` (kompendium `arkana`), `KOMPENDIA_DO_WYBORU`,
   `IKONY_PRZEDMIOTOW`, okno przedmiotu (`module/apps/arkusz-przedmiotu.mjs`, `templates/item/przedmiot.hbs`),
   `templates/actor/czesci/magia-arkana.hbs`, `module/rules/arkana.mjs`, `module/walka/arkana.mjs`, `lang/pl.json`.

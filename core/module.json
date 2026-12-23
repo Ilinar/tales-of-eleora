@@ -1,7 +1,7 @@
 {
   "id": "tales-of-eleora-core",
   "title": "Tales of Eleora: Podręcznik",
-  "description": "Treść zasad Tales of Eleora (talesofeleora.com) do systemu Tales of Eleora: atuty, archetypy i typy, plemiona i stany, zaklęcia, receptury, okrzyki, broń, pancerze, przedmioty i bestiariusz.",
+  "description": "Treść zasad Tales of Eleora (talesofeleora.com) do systemu Tales of Eleora: atuty, archetypy i typy, plemiona i stany, zaklęcia, Słowa Mocy i Formuły Arkanów, receptury, okrzyki, broń, pancerze, przedmioty i bestiariusz.",
   "version": "0.3.1",
   "authors": [{ "name": "Ilinar" }],
   "compatibility": { "minimum": "14", "verified": "14" },
@@ -16,12 +16,13 @@
     { "name": "archetypy", "label": "Archetypy i Typy", "path": "packs/archetypy", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" },
     { "name": "plemiona", "label": "Plemiona i Stany", "path": "packs/plemiona", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" },
     { "name": "zaklecia", "label": "Zaklęcia", "path": "packs/zaklecia", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" },
+    { "name": "arkana", "label": "Arkana: Słowa Mocy i Formuły", "path": "packs/arkana", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" },
     { "name": "receptury", "label": "Receptury alchemiczne", "path": "packs/receptury", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" },
     { "name": "okrzyki", "label": "Okrzyki", "path": "packs/okrzyki", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" },
     { "name": "bestiariusz", "label": "Bestiariusz", "path": "packs/bestiariusz", "type": "Actor", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" }
   ],
   "packFolders": [
-    { "name": "Tales of Eleora", "sorting": "m", "packs": ["archetypy", "plemiona", "zaklecia", "receptury", "okrzyki", "bron", "pancerze", "przedmioty", "atuty", "bestiariusz"] }
+    { "name": "Tales of Eleora", "sorting": "m", "packs": ["archetypy", "plemiona", "zaklecia", "arkana", "receptury", "okrzyki", "bron", "pancerze", "przedmioty", "atuty", "bestiariusz"] }
   ],
   "url": "https://github.com/Ilinar/tales-of-eleora",
   "manifest": "https://github.com/Ilinar/tales-of-eleora/releases/latest/download/module.json"

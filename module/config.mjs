@@ -202,6 +202,8 @@ export const KOMPENDIA_DO_WYBORU = {
   przedmiot: { pack: "przedmioty", pola: ["cena"] },
   cecha:     { pack: "atuty",      pola: ["rodzaj", "koszt"] },
   zaklecie:  { pack: "zaklecia",   pola: ["typMagii", "poziom"] },
+  slowo:     { pack: "arkana",     pola: ["grupa", "poziom"] },
+  formula:   { pack: "arkana",     pola: ["budowa"] },
   receptura: { pack: "receptury",  pola: ["rodzaj", "poziom"] },
   okrzyk:    { pack: "okrzyki",    pola: ["umiejetnosc"] },
   typ:       { pack: "archetypy",  pola: ["archetyp"] }
@@ -214,6 +216,8 @@ export const IKONY_PRZEDMIOTOW = {
   archetyp: "icons/sundries/flags/banner-standard-blue.webp",
   typ: "icons/commodities/treasure/medal-ribbon-gold-blue.webp",
   zaklecie: "icons/magic/symbols/rune-sigil-green-purple.webp",
+  slowo: "icons/svg/sun.svg",
+  formula: "icons/svg/book.svg",
   okrzyk: "icons/magic/sonic/scream-wail-shout-teal.webp",
   receptura: "icons/consumables/potions/bottle-bulb-corked-green.webp",
   akcja: "icons/svg/clockwork.svg",
@@ -432,6 +436,37 @@ export const FORMY_MAGII = {
   emocje: { etykieta: "EL.Magia.forma.emocje", archetypy: ["Czarownik"], typy: ["emanacja", "piesn"], slowa: ["dzik", "emocj", "emanac"] },
   proste: { etykieta: "EL.Magia.forma.proste", archetypy: [], typy: ["zaklecie"], slowa: [] }
 };
+
+/**
+ * Grupy Słów Mocy (Arkana, docs/MAGIA-PROJEKT.md): klucz to podfolder content/arkana/<grupa> i folder w kompendium
+ * „arkana” (`nazwaFolderu`). `rodzaj`: jakie miejsce w budowie formuły zajmuje słowo z tej grupy (intencja,
+ * projekcja, alokacja) albo „wolne” (Wolne Słowa nie zajmują miejsca). Formuły leżą w podfolderze FOLDER_FORMUL.
+ */
+export const GRUPY_SLOW = {
+  "intencje-destrukcji":     { rodzaj: "intencja",  nazwaFolderu: "Intencje Destrukcji" },
+  "intencje-kinetyczne":     { rodzaj: "intencja",  nazwaFolderu: "Intencje Kinetyczne" },
+  "intencje-umyslu":         { rodzaj: "intencja",  nazwaFolderu: "Intencje Umysłu" },
+  "intencje-bractw":         { rodzaj: "intencja",  nazwaFolderu: "Intencje Bractw" },
+  "projekcje-formy":         { rodzaj: "projekcja", nazwaFolderu: "Projekcje Formy" },
+  "projekcje-iluzji":        { rodzaj: "projekcja", nazwaFolderu: "Projekcje Iluzji" },
+  "projekcje-petajace":      { rodzaj: "projekcja", nazwaFolderu: "Projekcje Pętające" },
+  "projekcje-transformacji": { rodzaj: "projekcja", nazwaFolderu: "Projekcje Transformacji" },
+  "slowa-wzrostu":           { rodzaj: "projekcja", nazwaFolderu: "Słowa Wzrostu" },
+  "slowa-formuly":           { rodzaj: "wolne",     nazwaFolderu: "Słowa Formuły" },
+  "slowa-zywiolow":          { rodzaj: "wolne",     nazwaFolderu: "Słowa Żywiołów" },
+  "slowa-kontroli":          { rodzaj: "wolne",     nazwaFolderu: "Słowa Kontroli" },
+  "slowa-rozkazu":           { rodzaj: "wolne",     nazwaFolderu: "Słowa Rozkazu" },
+  "slowa-zaklinania":        { rodzaj: "wolne",     nazwaFolderu: "Słowa Zaklinania" },
+  "slowa-wizji":             { rodzaj: "wolne",     nazwaFolderu: "Słowa Wizji" },
+  "slowa-rozrostu":          { rodzaj: "wolne",     nazwaFolderu: "Słowa Rozrostu" },
+  "slowa-alokacji":          { rodzaj: "alokacja",  nazwaFolderu: "Słowa Alokacji" }
+};
+/** Podfolder content/arkana z Formułami i nazwa jego folderu w kompendium. */
+export const FOLDER_FORMUL = { folder: "formuly", nazwaFolderu: "Formuły" };
+/** Rodzaje słów w kolejności sekcji na karcie postaci. */
+export const RODZAJE_SLOW = ["intencja", "projekcja", "alokacja", "wolne"];
+/** Rodzaje zaklęć ze strony (pole `rodzajZaklecia` słowa): Specjalizacja Magiczna i zdolności liczące rodzaje. */
+export const RODZAJE_ZAKLEC = ["destrukcji", "iluzji", "kinetyczne", "umyslu", "wplywu", "formy", "kontroli", "wzrostu", "swiatla"];
 
 /** Emocje Dzikiej Magii, w których postać skupia Moc (pole `system.magia.emocje`). */
 export const EMOCJE_PODSTAWOWE = ["gniew", "smutek", "strach", "radosc"];

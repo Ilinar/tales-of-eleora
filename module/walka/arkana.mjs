@@ -1,0 +1,268 @@
+/**
+ * Arkana w Foundry (docs/MAGIA-PROJEKT.md, część 2 „Arkana”): Inkantacja Słowa Mocy w trwającej Formule, karta
+ * efektów z przyciskami „Nałóż” i koniec formuły. Zasady (kolejność miejsc, koniec, karta efektów, Trudność,
+ * obrażenia za porażkę, odchylenie) są w rules/arkana.mjs; wspólny stan Inkantacji, koszt, Zerwanie i koniec
+ * zaklęcia w walka/magia.mjs.
+ *
+ * Przebieg: „Zacznij” przy formule wybiera formułę (flaga aktora `formulaArkanow`), a A/R przy słowie inkantuje je
+ * w trwającej formule albo w wybranej. Każde słowo to osobny test Mocy z Trudnością słowa i polem Wzmocnień.
+ * Po rzucie: −1 Akcji albo Reakcji, −1 Koncentracji, krok zapisany w `system.magia.inkantacja`. Słowo w złej
+ * kolejności zrywa zaklęcie; gdy pasuje do pierwszego miejsca, zaczyna formułę od nowa. Po słowie, które wyzwala
+ * formułę (i na jej końcu), czat dostaje kartę efektów: wszystkie słowa formuły, każde z ramką „Nałóż”, której pole
+ * „Ile razy” ma Wzmocnienia tego słowa.
+ */
+import { SYSTEM_ID, MAGIA, GRUPY_SLOW } from "../config.mjs";
+import { przeprowadzTest } from "./testy.mjs";
+import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji, kartaObrazenZaBrak } from "./magia.mjs";
+import { poInkantacji } from "../rules/magia.mjs";
+import {
+  ocenSlowo, kartaWyzwolenia, trudnoscSlowa, trudnoscPodstawowa, obrazeniaZaPorazke, odchylenieSlowa, nastepneMiejsca, nazwaMiejsca,
+  moznaZakonczyc, parsujBudowe
+} from "../rules/arkana.mjs";
+import { daneNakladania } from "./efekty-czasowe.mjs";
+import { naCzat } from "../czat/wiadomosci.mjs";
+
+const L = k => game.i18n.localize(k);
+const F = (k, d) => game.i18n.format(k, d);
+const esc = t => foundry.utils.escapeHTML(String(t ?? ""));
+const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
+
+/** Flaga aktora z id formuły wybranej przyciskiem „Zacznij” (albo ostatnio użytej). */
+export const FLAGA_FORMULY = "formulaArkanow";
+
+/** Miejsca formuły: z danych pochodnych, a gdy ich nie ma (dane surowe), z budowy. */
+export const miejscaFormuly = formula => formula?.system?.miejsca ?? parsujBudowe(formula?.system?.budowa ?? "").miejsca;
+const daneFormuly = formula => ({ miejsca: miejscaFormuly(formula), wyzwala: formula?.system?.wyzwala ?? "", przerwanie: !!formula?.system?.przerwanie });
+const daneSlowa = item => ({ nazwa: item.name, grupa: item.system.grupa, pozaFormula: item.system.pozaFormula });
+
+/** Trwająca formuła Arkanów (przedmiot na karcie) albo null. */
+export function trwajacaFormula(aktor) {
+  const ink = aktor.system.magia?.inkantacja;
+  return ink?.forma === "arkana" ? aktor.items.get(ink.zrodlo) ?? null : null;
+}
+
+/** Formuła wybrana przyciskiem „Zacznij” albo ostatnio użyta (gdy nadal jest na karcie). */
+export function wybranaFormula(aktor) {
+  const item = aktor.items.get(aktor.getFlag(SYSTEM_ID, FLAGA_FORMULY) ?? "");
+  return item?.type === "formula" ? item : null;
+}
+
+/** „Zacznij” przy formule: ta formuła obowiązuje przy następnym słowie (gdy nic nie trwa). */
+export async function zacznijFormule(aktor, formula) {
+  await aktor.setFlag(SYSTEM_ID, FLAGA_FORMULY, formula.id);
+  ui.notifications.info(F("EL.Arkana.wybrana", { nazwa: formula.name }));
+}
+
+/**
+ * Formuła dla słowa, gdy nic nie trwa: wybrana („Zacznij”, ostatnio użyta), jedyna na karcie albo z okna wyboru
+ * (Shift: pierwsza z listy). Null: postać nie zna formuły albo zamknięto okno.
+ */
+async function formulaDlaSlowa(aktor, szybki) {
+  const wybrana = wybranaFormula(aktor);
+  if (wybrana) return wybrana;
+  const formuly = aktor.items.filter(i => i.type === "formula").sort((a, b) => a.name.localeCompare(b.name, "pl"));
+  if (!formuly.length) { ui.notifications.warn(L("EL.Arkana.brakFormuly")); return null; }
+  if (formuly.length === 1 || szybki) return formuly[0];
+  const opcje = formuly.map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join("");
+  const id = await foundry.applications.api.DialogV2.wait({
+    window: { title: L("EL.Arkana.wybierzFormule") },
+    content: `<label>${esc(L("TYPES.Item.formula"))} <select name="formula">${opcje}</select></label>`,
+    buttons: [{ action: "ok", label: L("EL.Arkana.zacznij"), default: true, callback: (ev, b) => b.form?.elements.formula?.value ?? null }],
+    rejectClose: false
+  });
+  return id ? aktor.items.get(id) ?? null : null;
+}
+
+/** „2/3: Projekcja” albo opis słowa poza budową. */
+function miejsceSlownie(ocena, miejsca) {
+  if (ocena.wynik === "pozaFormula") return L("EL.Arkana.pozaFormula");
+  if (ocena.miejsce > 0) return `${ocena.miejsce}/${miejsca.length}: ${nazwaMiejsca(miejsca[ocena.miejsce - 1])}`;
+  if (ocena.wynik === "wolne") return L("EL.Arkana.wolneSlowo");
+  if (ocena.wynik === "zamkniecie") return L("EL.Arkana.zamkniecie");
+  return L("EL.Arkana.poKolei");
+}
+
+/** Ostrzeżenie w oknie testu przed słowem, które zerwie zaklęcie. */
+function uwagaPrzedRzutem(ocena, formula, miejsca, kroki, inne) {
+  if (inne) return F("EL.Magia.uwagaZerwanie", { nazwa: inne });
+  const nastepne = nastepneMiejsca(miejsca, kroki).map(i => nazwaMiejsca(miejsca[i - 1])).join(L("EL.Arkana.albo"));
+  if (ocena.wynik === "poza") return F("EL.Arkana.uwagaPoza", { formula: formula.name, nastepne: nastepne || L("EL.Arkana.nic") });
+  if (ocena.wynik === "nowa") return F("EL.Arkana.uwagaNowa", { formula: formula.name });
+  return "";
+}
+
+/**
+ * Inkantacja Słowa Mocy z karty (A albo R przy słowie).
+ * @param {Actor} aktor
+ * @param {Item} item  Słowo Mocy
+ * @param {{szybki?: boolean, koszt?: "akcja"|"reakcja"}} [o]
+ */
+export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcja" } = {}) {
+  const z = item.system;
+  const m = aktor.system.magia;
+  const ink = m.inkantacja;
+  const trwa = trwajacaFormula(aktor);
+  const poza = !!z.pozaFormula;
+  const formula = poza ? null : trwa ?? await formulaDlaSlowa(aktor, szybki);
+  if (!poza && !formula) return null;
+  const miejsca = formula ? miejscaFormuly(formula) : [];
+  const kroki = trwa ? ink.kroki ?? [] : [];
+  const ocena = ocenSlowo({ miejsca }, kroki, daneSlowa(item));
+  // Inne zaklęcie (proste, Wiara…) trwa: słowo formuły je zrywa. Słowo poza formułą niczego nie zrywa.
+  const inne = !poza && ink?.forma && ink.forma !== "arkana" ? (ink.nazwa || L("EL.Magia.zaklecie")) : "";
+  const spor = z.spor === "obrona";
+  const gesty = !!m.gestyGotowe;
+  const opcje = { zachowaj: false };
+  const info = { id: item.id, wzmocnienia: 0, gesty };
+  const opis = [await wzbogac(z.opis, item)];
+  const adnotacje = m.adnotacje?.trim();
+  if (adnotacje) opis.push(`<p><em>${esc(adnotacje)}</em></p>`);
+  const k8 = z.odchylenie ? await new Roll("1d8").evaluate() : null;
+
+  const wynik = await przeprowadzTest(aktor, {
+    tytul: item.name,
+    podtytul: [formula?.name, miejsceSlownie(ocena, miejsca), `${L("EL.Zaklecie.poziom")} ${z.poziom}`].filter(Boolean).join(" · "),
+    wiersze: wierszeZaklecia(aktor, item), szybki,
+    uwaga: uwagaPrzedRzutem(ocena, formula, miejsca, kroki, inne),
+    // Na Kogoś: test sporny przeciw Obronie celu (cel odpowiada przyciskiem obrony na karcie), więc bez Trudności.
+    domyslnaTrudnosc: spor ? 0 : trudnoscSlowa(z, 0),
+    wzmocnienia: { wartosc: 0, poziom: z.poziom, trudnosc: spor ? 0 : trudnoscPodstawowa(z) },
+    spor: spor ? "s:zwinnosc" : null,
+    przedRzutem: wybor => {
+      opcje.zachowaj = wybor.wiersze.some(w => w.zachowaj && w.aktywne);
+      info.wzmocnienia = wybor.wzmocnienia ?? 0;
+      info.zachowaj = opcje.zachowaj;
+    },
+    dodatki: { img: item.img, opis: opis.join(""), zaklecie: info,
+      // Słowo poza formułą (Słowa Rozkazu) działa od razu, więc „Nałóż” jest na jego karcie.
+      // Pole „Ile razy” bierze Wzmocnienia z karty testu (zaklecie.wzmocnienia).
+      ...(poza ? { nakladanie: daneNakladania(aktor, item) } : {}) },
+    dodatkoweRzuty: k8 ? [k8] : []
+  });
+  if (!wynik) return null;
+
+  const { sukcesy, trudnosc, zdany } = wynik.ocena;
+  const krok = { przedmiot: item.id, nazwa: item.name, rodzaj: ocena.rodzaj, miejsce: ocena.miejsce, wzmocnienia: info.wzmocnienia,
+    sukcesy, trudnosc, udany: zdany, wiadomosc: wynik.message?.id ?? "" };
+
+  // Inne zaklęcie albo poprzednia formuła (słowo zaczyna nową): najpierw Zerwanie, potem koszt tej Inkantacji.
+  if (inne) await zerwijZaklecie(aktor, "nowe");
+  else if (ocena.wynik === "nowa") await zerwijZaklecie(aktor, "kolejnosc");
+
+  const s = aktor.system;
+  const zmiany = { ...kosztInkantacji(s, koszt) };
+  if (gesty) zmiany["system.magia.gestyGotowe"] = false;
+  else if (!opcje.zachowaj) zmiany["system.magia.koncentracjaMod"] = s.magia.koncentracjaMod - MAGIA.spadekZaInkantacje;
+  let stan = null;
+  if (poza) {
+    if (s.magia.inkantacja?.forma) zmiany["system.magia.inkantacja.wTurze"] = true;
+  } else if (ocena.wynik !== "poza") {
+    const baza = ocena.wynik === "nowa" || inne || !trwa ? null : s.magia.inkantacja;
+    stan = poInkantacji(baza, { forma: "arkana", zrodlo: formula.id, nazwa: formula.name, krok }).inkantacja;
+    zmiany["system.magia.inkantacja"] = stan;
+    zmiany[`flags.${SYSTEM_ID}.${FLAGA_FORMULY}`] = formula.id;
+  }
+  await aktor.update(zmiany);
+
+  // Nieudane słowo i tak działa; rzucający dostaje obrażenia za brakujące sukcesy (w sporze: do wyniku Obrony).
+  if (!spor && !zdany) await kartaObrazenZaBrak(aktor, item.name, obrazeniaZaPorazke(sukcesy, trudnosc));
+  if (z.odchylenie) await kartaOdchylenia(aktor, item, { spor, sukcesy, trudnosc, k8: k8.total });
+  if (ocena.wynik === "poza") return zerwijZaklecie(aktor, "kolejnosc", { forma: "arkana" }).then(() => wynik);
+  if (poza || !stan) return wynik;
+
+  const karta = kartaWyzwolenia(daneFormuly(formula), stan.kroki, { karta: stan.karta ?? 0, koniec: ocena.koniec });
+  if (karta) {
+    await kartaEfektow(aktor, formula, karta);
+    if (!ocena.koniec) await aktor.update({ "system.magia.inkantacja.karta": stan.kroki.length });
+  }
+  if (ocena.koniec) await koniecZaklecia(aktor);
+  return wynik;
+}
+
+/** Karta odchylenia (Na Kogoś, Na Miejsce): metry i kierunek z 1k8. W sporze liczba zależy od wyniku Obrony celu. */
+async function kartaOdchylenia(aktor, item, { spor, sukcesy, trudnosc, k8 }) {
+  const kierunek = k => L(`EL.Rzut.kierunek.${k}`);
+  if (spor) {
+    const k = odchylenieSlowa(0, 1, k8).kierunek;
+    return naCzat(`<p><strong>${esc(item.name)}</strong>: ${esc(F("EL.Arkana.odchylenieSpor", { kierunek: kierunek(k), k8 }))}</p>`, { aktor });
+  }
+  const o = odchylenieSlowa(sukcesy, trudnosc, k8);
+  const tekst = o.kierunek ? F("EL.Arkana.odchylenie", { metry: o.metry, kierunek: kierunek(o.kierunek), k8 }) : L("EL.Arkana.celnie");
+  return naCzat(`<p><strong>${esc(item.name)}</strong>: ${esc(tekst)}</p>`, { aktor });
+}
+
+/**
+ * Karta efektów formuły: lista słów (nowe od poprzedniej karty pogrubione) i ramka „Nałóż” przy każdym słowie, które
+ * ma efekt; pole „Ile razy” ma Wzmocnienia słowa (darmowe Wzmocnienia z innych słów gracz dopisuje w tym polu).
+ */
+export async function kartaEfektow(aktor, formula, { slowa, nowe }) {
+  const wiersze = slowa.map((k, i) => {
+    const czesci = [esc(k.nazwa)];
+    if (k.wzmocnienia) czesci.push(esc(F("EL.Arkana.zWzmocnieniami", { ile: k.wzmocnienia })));
+    if (!k.udany) czesci.push(esc(L("EL.Arkana.nieudane")));
+    const tekst = czesci.join(" · ");
+    return `<li>${i >= nowe ? `<strong>${tekst}</strong>` : tekst}</li>`;
+  });
+  const nakladanie = slowa.map(k => {
+    const item = aktor.items.get(k.przedmiot);
+    return item ? daneNakladania(aktor, item, { razy: k.wzmocnienia }) : null;
+  }).filter(Boolean);
+  const tekst = `<p>${esc(F("EL.Arkana.kartaEfektow", { nazwa: aktor.name, formula: formula.name }))}</p><ul>${wiersze.join("")}</ul>`
+    + (nakladanie.length ? "" : `<p><em>${esc(L("EL.Arkana.bezEfektow"))}</em></p>`);
+  return naCzat(tekst, { aktor, nakladanie: nakladanie.length ? nakladanie : null });
+}
+
+/**
+ * „Zakończ” przy trwającej formule (gdy wolno ją już skończyć albo ma przerwanie): karta efektów słów, których
+ * jeszcze nie pokazała, i koniec zaklęcia.
+ */
+export async function zakonczFormule(aktor) {
+  const formula = trwajacaFormula(aktor);
+  if (!formula) return koniecZaklecia(aktor);
+  const ink = aktor.system.magia.inkantacja;
+  const karta = kartaWyzwolenia(daneFormuly(formula), ink.kroki ?? [], { karta: ink.karta ?? 0, koniec: true });
+  if (karta) await kartaEfektow(aktor, formula, karta);
+  return koniecZaklecia(aktor);
+}
+
+/**
+ * Dane sekcji „Arkana” na karcie postaci: formuły z budową jako rzędem okienek (trwająca pokazuje wypowiedziane słowa
+ * i następne miejsce) i Słowa Mocy według rodzaju; słowa, które nie pasują do następnego miejsca, są wyszarzone.
+ * @returns {{formuly: object[], rodzaje: object[], trwa: boolean}}
+ */
+export function daneSekcjiArkanow(aktor) {
+  const ink = aktor.system.magia?.inkantacja ?? {};
+  const trwa = trwajacaFormula(aktor);
+  const wybrana = trwa ?? wybranaFormula(aktor);
+  const kroki = trwa ? ink.kroki ?? [] : [];
+  const formuly = aktor.items.filter(i => i.type === "formula").sort((a, b) => a.name.localeCompare(b.name, "pl")).map(f => {
+    const miejsca = miejscaFormuly(f);
+    const tej = trwa?.id === f.id;
+    const nastepne = tej ? nastepneMiejsca(miejsca, kroki) : [1];
+    return {
+      id: f.id, name: f.name, img: f.img, trwa: tej, wybrana: wybrana?.id === f.id && !trwa,
+      mozeZakonczyc: tej && moznaZakonczyc(daneFormuly(f), kroki),
+      bledy: (f.system.bledyBudowy ?? []).join(" "),
+      miejsca: miejsca.map((mm, i) => ({
+        nazwa: nazwaMiejsca(mm), wiele: mm.wiele, nastepne: (tej || wybrana?.id === f.id) && nastepne.includes(i + 1),
+        slowa: tej ? kroki.filter(k => k.miejsce === i + 1).map(k => ({ nazwa: k.nazwa, wzmocnienia: k.wzmocnienia, udany: k.udany })) : []
+      })),
+      wolne: tej ? kroki.filter(k => !k.miejsce).map(k => k.nazwa).join(", ") : ""
+    };
+  });
+  const miejsca = wybrana ? miejscaFormuly(wybrana) : null;
+  const rodzaje = ["intencja", "projekcja", "alokacja", "wolne"].map(r => ({
+    rodzaj: r, etykieta: `EL.Arkana.rodzaj.${r}`,
+    lista: aktor.items.filter(i => i.type === "slowo" && (GRUPY_SLOW[i.system.grupa]?.rodzaj ?? "wolne") === r)
+      .sort((a, b) => a.system.poziom - b.system.poziom || a.name.localeCompare(b.name, "pl"))
+      .map(i => {
+        const wynik = miejsca ? ocenSlowo({ miejsca }, kroki, daneSlowa(i)).wynik : "pasuje";
+        return {
+          id: i.id, name: i.name, img: i.img, poziom: i.system.poziom, trudnosc: trudnoscPodstawowa(i.system),
+          grupa: GRUPY_SLOW[i.system.grupa] ? `EL.Arkana.grupa.${i.system.grupa}` : "", spor: i.system.spor === "obrona",
+          niePasuje: wynik === "poza" || wynik === "nowa"
+        };
+      })
+  })).filter(g => g.lista.length);
+  return { formuly, rodzaje, trwa: !!trwa };
+}

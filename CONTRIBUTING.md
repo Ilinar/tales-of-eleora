@@ -159,6 +159,77 @@ trudnosc: 2
 Opis działania zaklęcia.
 ```
 
+### Arkana: Słowo Mocy (`slowo`) i Formuła (`formula`)
+Każde Słowo Mocy i każda formuła to osobny plik w `content/arkana/`. Gracz dodaje je na kartę z kompendium „Arkana”
+i rzuca w sekcji Arkana w panelu Magia: najpierw „Zacznij” przy formule, potem słowa po kolei. Każde słowo to osobny
+test. Gdy formuła dojdzie do Alokacji (albo do miejsca, które ją wyzwala), czat pokazuje kartę efektów wszystkich
+słów, a przy każdym słowie z efektem jest przycisk „Nałóż”.
+
+**Folder decyduje o grupie słowa**, więc w pliku nie ma pola `grupa`. Formuły leżą w `arkana/formuly/`, słowa
+w folderze swojej grupy: `intencje-destrukcji`, `intencje-kinetyczne`, `intencje-umyslu`, `intencje-bractw`,
+`projekcje-formy`, `projekcje-iluzji`, `projekcje-petajace`, `projekcje-transformacji`, `slowa-wzrostu`,
+`slowa-formuly`, `slowa-zywiolow`, `slowa-kontroli`, `slowa-rozkazu`, `slowa-zaklinania`, `slowa-wizji`,
+`slowa-rozrostu`, `slowa-alokacji`. Grupa mówi, które miejsce formuły słowo zajmuje (Intencja, Projekcja, Alokacja)
+albo że to Wolne Słowo, które nie zajmuje miejsca. Słowo o tej samej nazwie może leżeć w dwóch grupach.
+
+Pola słowa:
+- `poziom`: Poziom ze strony;
+- `trudnosc`: Trudność; pomiń, gdy jest równa Poziomowi;
+- `rodzajZaklecia`: `destrukcji`, `iluzji`, `kinetyczne`, `umyslu`, `wplywu`, `formy`, `kontroli`, `wzrostu` albo
+  `swiatla`; pomiń, gdy strona go nie podaje;
+- `spor: obrona`: test sporny przeciw Obronie celu (Na Kogoś);
+- `odchylenie: tak`: przy porażce zaklęcie zbacza o 1 m za każdy brakujący sukces (Na Kogoś, Na Miejsce);
+- `pozaFormula: tak`: słowo działa samo, bez formuły (Słowa Rozkazu);
+- `wymagania`: tekst, np. `Typ – Granatowy Mag`;
+- `czasowy`: efekt słowa nakładany przyciskiem „Nałóż” (opis w części „Efekt nakładany na cel”). Część z `rosnie: true`
+  rośnie za każde Wzmocnienie. Gdy słowo nie ma efektu, który system umie nałożyć, pomiń to pole i opisz działanie
+  w tekście.
+
+```markdown
+---
+typ: slowo
+nazwa: Uderzenie
+rodzajZaklecia: destrukcji
+poziom: 1
+czasowy:
+  obrazenia:
+    - typ: obuchowe
+      wartosc: 2
+    - typ: obuchowe
+      wartosc: 1
+      rosnie: true
+---
+Opis słowa ze strony.
+
+**Wzmocnienie:** Każde wzmocnienie zwiększa zadawane obrażenia o 1.
+```
+
+Pola formuły:
+- `budowa`: miejsca na słowa po kolei, rozdzielone znakiem `>`, np. `Intencja > Projekcja > Alokacja`. Miejsce,
+  które przyjmuje wiele słów, ma dopisek `(+)`: `Projekcja > Alokacja > Intencja (+) > Zamknięcie`. Miejsce ze stałym
+  słowem zapisz nazwą słowa (`Przemiana`, `Nasycenie`) albo rodzajem i słowem (`Alokacja Na Dłoń`). `Słowo
+  Transformacji` i `Wzrost` przyjmują tylko słowa z tych grup. Budowa zakończona `Zamknięcie` wymaga słowa Zamknięcie;
+  bez niego formuła kończy się na ostatnim miejscu bez `(+)`. Błąd w budowie zatrzymuje budowanie kompendium
+  i podaje, co poprawić;
+- `wyzwala`: zwykle pomiń. System sam wie z budowy, po którym słowie pokazać efekty. Wpisz `alokacja`, `projekcja`
+  albo `intencja` tylko wtedy, gdy formuła ma działać inaczej;
+- `przerwanie: tak`: formułę wolno zakończyć w dowolnym miejscu;
+- `wymagania`: kto zna formułę, np. `Typ – Błękitne Czarodziejki, poziom 3`.
+
+```markdown
+---
+typ: formula
+nazwa: Podstawowa Formuła
+wymagania: Archetyp – Mag
+budowa: Intencja > Projekcja > Alokacja
+---
+Opis formuły ze strony.
+```
+
+Szkielety słów i formuł ze strony zasad tworzy `npm run magia-ze-strony -- --forma arkana --lista` (lista),
+`--grupa <folder>` albo `--nazwy "Uderzenie,Pocisk"`. Narzędzie nie nadpisuje istniejących plików. W szkielecie
+sprawdź opis i dopisz `czasowy`.
+
 ### Receptura (`receptura`)
 `rodzaj` (mikstura, masc, oliwa, trucizna, pyl, zastrzyk, petarda, raca, inne), `poziom`, `zatrucie`, `ilosc`
 (zwykle pomijane), `cena`. Plik kładzie się w podfolderze rodzaju, np. `receptury/mikstury/antidotum.md`.

@@ -33,7 +33,9 @@
       "receptura": { "htmlFields": ["opis"] },
       "okrzyk": { "htmlFields": ["opis"] },
       "akcja": { "htmlFields": ["opis"] },
-      "efekt": { "htmlFields": ["opis"] }
+      "efekt": { "htmlFields": ["opis"] },
+      "slowo": { "htmlFields": ["opis"] },
+      "formula": { "htmlFields": ["opis"] }
     }
   },
   "relationships": {

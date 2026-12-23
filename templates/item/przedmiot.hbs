@@ -121,6 +121,30 @@
     </div>
     {{/if}}
 
+    {{#if typ_slowo}}
+    <div class="siatka-pol">
+      <label data-tooltip="EL.Arkana.grupaOpis">{{localize "EL.Arkana.grupaNazwa"}} <select name="system.grupa">{{selectOptions opcjeGrupSlow selected=s.grupa}}</select></label>
+      <label>{{localize "EL.Arkana.rodzajZaklecia"}} <select name="system.rodzajZaklecia">{{selectOptions opcjeRodzajowZaklec selected=s.rodzajZaklecia}}</select></label>
+      <label>{{localize "EL.Zaklecie.poziom"}} <input type="number" name="system.poziom" value="{{s.poziom}}" min="0"></label>
+      <label data-tooltip="EL.Arkana.trudnoscOpis">{{localize "EL.Test.trudnosc"}} <input type="number" name="system.trudnosc" value="{{s.trudnosc}}" min="0"></label>
+      <label data-tooltip="EL.Arkana.sporOpis">{{localize "EL.Arkana.spor"}} <select name="system.spor">{{selectOptions opcjeSporuSlowa selected=s.spor}}</select></label>
+      <label data-tooltip="EL.Arkana.odchylenieOpis"><input type="checkbox" name="system.odchylenie" {{checked s.odchylenie}}> {{localize "EL.Arkana.odchylenieNazwa"}}</label>
+      <label data-tooltip="EL.Arkana.pozaFormulaOpis"><input type="checkbox" name="system.pozaFormula" {{checked s.pozaFormula}}> {{localize "EL.Arkana.pozaFormula"}}</label>
+      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+    </div>
+    {{/if}}
+
+    {{#if typ_formula}}
+    <div class="siatka-pol">
+      <label class="pelny" data-tooltip="EL.Arkana.budowaOpis">{{localize "EL.Arkana.budowa"}} <input type="text" name="system.budowa" value="{{s.budowa}}" placeholder="Intencja > Projekcja > Alokacja"></label>
+      <label data-tooltip="EL.Arkana.wyzwalaOpis">{{localize "EL.Arkana.wyzwala"}} <select name="system.wyzwala">{{selectOptions opcjeWyzwala selected=s.wyzwala}}</select></label>
+      <label data-tooltip="EL.Arkana.przerwanieOpis"><input type="checkbox" name="system.przerwanie" {{checked s.przerwanie}}> {{localize "EL.Arkana.przerwanie"}}</label>
+      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+    </div>
+    {{#if s.bledyBudowy.length}}<p class="uwaga">{{#each s.bledyBudowy}}{{this}} {{/each}}</p>{{/if}}
+    {{#if miejscaFormuly.length}}<ol class="miejsca-formuly">{{#each miejscaFormuly}}<li><span class="miejsce">{{this}}</span></li>{{/each}}</ol>{{/if}}
+    {{/if}}
+
     {{#if typ_okrzyk}}
     <div class="siatka-pol">
       <label>{{localize "EL.Bron.atrybut"}} <select name="system.atrybut">{{selectOptions opcjeAtrybutow selected=s.atrybut}}</select></label>

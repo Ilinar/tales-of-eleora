@@ -5,6 +5,7 @@ import { TURY_KRWAWIENIA } from "../rules/krwawienie.mjs";
 import { KONIEC_EFEKTU, domyslnyKoniec } from "../rules/efekty-czasowe.mjs";
 import { RODZAJE_BRONI } from "../config.mjs";
 import { migrujTarcze } from "../rules/pochodne.mjs";
+import { parsujBudowe, rodzajSlowa } from "../rules/arkana.mjs";
 
 const f = foundry.data.fields;
 const liczba = (initial = 0, opcje = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...opcje });
@@ -194,6 +195,49 @@ export class ZaklecieData extends foundry.abstract.TypeDataModel {
       poziom: liczba(1, { min: 0 }), trudnosc: liczba(1, { min: 0 }),
       wzmocnienia: liczba(0, { min: 0 }), mod: liczba(), czasowy: czasowy()
     };
+  }
+}
+
+/**
+ * Słowo Mocy (Arkana, docs/MAGIA-PROJEKT.md). `grupa`: klucz z GRUPY_SLOW (config.mjs), z niego rodzaj słowa
+ * (intencja, projekcja, alokacja, wolne) i folder w kompendium; budowanie bierze go z podfolderu content/arkana.
+ * `trudnosc`: 0 = równa Poziomowi; `spor`: „obrona” = test sporny przeciw Obronie celu (Na Kogoś); `odchylenie`:
+ * brakujące sukcesy znoszą zaklęcie o metr (Na Kogoś, Na Miejsce); `pozaFormula`: słowo inkantowane bez formuły
+ * (Słowa Rozkazu). `czasowy`: efekt słowa nakładany przyciskiem „Nałóż”, część z `rosnie` rośnie z Wzmocnieniami.
+ * Pochodne: `rodzaj` (rules/arkana.mjs → rodzajSlowa).
+ */
+export class SlowoData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), grupa: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
+      poziom: liczba(1, { min: 0 }), trudnosc: liczba(0, { min: 0 }), spor: tekst(),
+      odchylenie: new f.BooleanField({ initial: false }), pozaFormula: new f.BooleanField({ initial: false }),
+      czasowy: czasowy()
+    };
+  }
+
+  prepareDerivedData() {
+    this.rodzaj = rodzajSlowa({ nazwa: this.parent?.name ?? "", grupa: this.grupa });
+  }
+}
+
+/**
+ * Formuła (Arkana). `budowa`: zapis ze strony, np. „Projekcja > Alokacja > Intencja (+) > Zamknięcie”; `wyzwala`:
+ * po słowie jakiego rodzaju powstaje karta efektów („” = alokacja); `przerwanie`: formułę wolno skończyć w dowolnym
+ * miejscu (Pusta Formuła). Pochodne: `miejsca` i `bledyBudowy` (rules/arkana.mjs → parsujBudowe).
+ */
+export class FormulaData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), wymagania: tekst(), budowa: tekst(), wyzwala: tekst(),
+      przerwanie: new f.BooleanField({ initial: false })
+    };
+  }
+
+  prepareDerivedData() {
+    const { miejsca, bledy } = parsujBudowe(this.budowa);
+    this.miejsca = miejsca;
+    this.bledyBudowy = bledy;
   }
 }
 

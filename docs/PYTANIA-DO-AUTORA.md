@@ -336,6 +336,9 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     w trakcie zaklęcia nie działa wcale, czy działa z jakąś karą? Przyjęte: Koncentracja rośnie, a czat ostrzega.
 33. **Zaklęcie, które leczy albo zadaje obrażenia, trafia ponownie w ten sam cel**: czy obrażenia i leczenie
     liczą się drugi raz? Przyjęte: tylko za pierwszym razem.
+34. **Słowa w części „Inne do usunięcia!”** (Arkana): czy mają zostać? Przyjęte: system ich nie przenosi.
+35. **Na Kogoś** (Arkana): przy porażce w teście spornym, czy obrażenia rzucającego i odchylenie liczy się z wyniku
+    Obrony celu? Przyjęte: karta tylko o tym przypomina, niczego nie liczy.
 
 ## Archetypy, typy i plemiona na stronie
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość

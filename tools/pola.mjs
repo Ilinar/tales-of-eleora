@@ -14,8 +14,9 @@ import {
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
-  LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH
+  LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC
 } from "../module/config.mjs";
+import { parsujBudowe } from "../module/rules/arkana.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
 const liczba = { typ: "liczba" };
@@ -60,6 +61,17 @@ export const POLA = {
     wymagane: liczba, auto: liczba, przeciw: { typ: "wybor", opcje: ["hart"], pusty: true }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("okrzyk") }
   },
   akcja: { koszt: { typ: "koszt", wymagane: true }, wywolanie: { ...wybor(WYWOLANIA), pusty: true } },
+  // Arkana: plik leży w content/arkana/<grupa>/ (GRUPY_SLOW), formuła w content/arkana/formuly/; grupę słowa bierze
+  // budowanie z podfolderu (dokument niżej), więc w nagłówku jej nie ma.
+  slowo: {
+    rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, trudnosc: liczba,
+    spor: { typ: "wybor", opcje: ["obrona"], pusty: true }, odchylenie: { typ: "tak/nie" }, pozaFormula: { typ: "tak/nie" },
+    wymagania: tekst, czasowy: { typ: "czasowy" }
+  },
+  formula: {
+    wymagania: tekst, budowa: { typ: "budowa", wymagane: true },
+    wyzwala: { typ: "wybor", opcje: ["alokacja", "projekcja", "intencja"], pusty: true }, przerwanie: { typ: "tak/nie" }
+  },
   dziennik: {},
   bestia: {} // pola bestii sprawdza dokumentBestii() niżej
 };
@@ -120,6 +132,11 @@ function sprawdzPole(klucz, def, wartosc) {
       if (!def.opcje.includes(wartosc)) throw new Error(`pole „${klucz}”: nieznana wartość „${wartosc}”. Dozwolone: ${def.opcje.join(", ")}`);
       return wartosc;
     case "efekty": return sprawdzEfekty(wartosc, def);
+    case "budowa": {
+      const { bledy } = parsujBudowe(String(wartosc));
+      if (bledy.length) throw new Error(`pole „${klucz}”: ${bledy[0]}`);
+      return String(wartosc);
+    }
     case "czasowy": return sprawdzCzasowy(wartosc, def);
     case "czasowePoziomow": return sprawdzCzasowePoziomow(wartosc);
     case "skryptyPoziomow": return sprawdzWpisyPoziomow(wartosc, WPISY_POZIOMOW.skrypty);
@@ -788,6 +805,21 @@ function przykladowyStanBestii(system, atuty = []) {
  * Plik treści → dokument Foundry (Item, Actor albo JournalEntry).
  * @param {string} sciezka  ścieżka względem content/, z ukośnikami „/” (z niej powstaje stały identyfikator)
  */
+/**
+ * Słowo Mocy i Formuła: plik musi leżeć w content/arkana/<grupa>/ (słowo, grupa z GRUPY_SLOW) albo
+ * content/arkana/formuly/ (formuła). Zwraca pola do system (grupę słowa).
+ */
+function miejsceWArkanach(sciezka, typ) {
+  const czesci = sciezka.replace(/\\/g, "/").split("/");
+  const podfolder = czesci[0] === "arkana" && czesci.length === 3 ? czesci[1] : null;
+  if (typ === "formula") {
+    if (podfolder !== FOLDER_FORMUL.folder) throw new Error(`formuła musi leżeć w folderze content/arkana/${FOLDER_FORMUL.folder}/`);
+    return {};
+  }
+  if (!GRUPY_SLOW[podfolder]) throw new Error(`Słowo Mocy musi leżeć w folderze grupy: content/arkana/<grupa>/. Grupy: ${Object.keys(GRUPY_SLOW).join(", ")}`);
+  return { grupa: podfolder };
+}
+
 export function dokument(sciezka, { naglowek, opis }) {
   const { typ, nazwa, img, ...reszta } = naglowek;
   if (!typ || !Object.hasOwn(POLA, typ)) throw new Error(`pole „typ” musi być jednym z: ${Object.keys(POLA).join(", ")}`);
@@ -815,6 +847,7 @@ export function dokument(sciezka, { naglowek, opis }) {
   }
   // Plemię: cechy („## Cecha – Nazwa”) i cechy do wyboru („## Wybór – Nazwa”).
   if (typ === "plemie") Object.assign(system, podzielPlemie(opis));
+  if (typ === "slowo" || typ === "formula") Object.assign(system, miejsceWArkanach(sciezka, typ));
   for (const [k, v] of Object.entries(reszta)) {
     const def = POLA[typ][k];
     if (!def) throw new Error(`nieznane pole „${k}” dla typu „${typ}”. Dozwolone: ${Object.keys(POLA[typ]).join(", ")}`);

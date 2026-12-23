@@ -19,7 +19,7 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
 - Komendy: `npm test` (testy zasad), `npm run build-packs` (content/ → packs/ i core/packs/), `npm run deploy` (kopia
   systemu i modułu do Foundry), `npm run import-tresci -- <plik.json> [--nadpisz]` (wpisy zapisane w Foundry → content/;
   potem przejrzyj zmiany), `npm run atuty-ze-strony -- --lista | --kategoria <k> | --nazwy "A,B"` (szkielety atutów
-  ze strony zasad do content/atuty/, istniejących nie nadpisuje), `npm run bestie-ze-strony -- --lista | --grupa <g> | --nazwy "A,B"` (to samo dla bestii z Księgi Bestii, do content/bestiariusz/<grupa>/). Nowe pole w `module/data/items.mjs` dopisz też w `tools/pola.mjs`.
+  ze strony zasad do content/atuty/, istniejących nie nadpisuje), `npm run bestie-ze-strony -- --lista | --grupa <g> | --nazwy "A,B"` (to samo dla bestii z Księgi Bestii, do content/bestiariusz/<grupa>/), `npm run magia-ze-strony -- --forma arkana --lista | --grupa <g> | --nazwy "A,B"` (to samo dla Słów Mocy i Formuł, do content/arkana/<grupa>/; `--plik` czyta zapisaną stronę). Nowe pole w `module/data/items.mjs` dopisz też w `tools/pola.mjs`.
 - Claude **nie uruchamia Foundry** bez zgody; testy w aplikacji robią użytkownik i testerzy, a automatem tylko
   na komputerze z licencją i światem testowym `eleora-testy`. Dla testerów: `docs/POSTEPY.md`
   (aktualizować przy każdej większej zmianie).
