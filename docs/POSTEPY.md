@@ -1006,7 +1006,7 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Okno atutu: rodzaj „Komenda Zwierzęcego Towarzysza” pokazuje cel, nazwę, „Płacisz” i opis. Sprawdźcie
       czytelność ramki „Zwierzęcy Towarzysze” i przycisków więzi w czacie w ciemnym motywie.
 - [ ] Psubrat poziomu 1 z Psem: na liście akcji jest „Przytrzymanie” (reakcja). W oknie ataku Psa jest do zaznaczenia
-      „Przytrzymanie (imię postaci)”; po zaznaczeniu i trafieniu karta ataku ma przycisk „Nałóż Unieruchomienie”.
+      „Przytrzymanie (imię postaci)”; po zaznaczeniu i trafieniu karta ataku ma przycisk „Nałóż: Unieruchomienie”.
 - [ ] Sokolnik poziomu 5 z ptakiem: „Oślepienie” otwiera okno ataku ptaka bez ostrzeżenia o drugim ataku. W oknie są
       „Sokole Oko (imię)” (zaznaczone) i „Oślepienie (imię)”.
 - [ ] Treser poziomu 6: Broń się daje towarzyszowi efekt czasowy z Obroną + Intuicją i Pancerzem +2.

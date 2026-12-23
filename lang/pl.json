@@ -509,7 +509,7 @@
       "tytul": "Odpoczynek",
       "opis": "Kasuje obrażenia Obuchowe i rzuca test Krzepy. Każdy sukces może wyleczyć 1 obrażenie Fizyczne (założenie do potwierdzenia z autorem).",
       "masc": "{nazwa} (sztuk: {ile})",
-      "mascOpis": "+{ile} Zdrowia przy leczeniu po teście, zabiera jedną sztukę",
+      "mascOpis": "+{ile} Zdrowia przy leczeniu po teście. Gdy liczysz sztuki, ubywa jedna.",
       "zuzyte": "Odpoczynek: zużyto {nazwa}"
     },
     "Zatrucie": {

@@ -12,10 +12,11 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Wiara, Wzmocnienia po rzucie**: liczbę Wzmocnień i „Nałóż” pokazuje druga karta pod kartą testu. Inna możliwość:
   „Nałóż” na samej karcie testu. Zmiana: `inkantujModlitwe` i `kartaWiary` w `module/walka/wiara.mjs`.
 - **„System nakłada sam” przy Arkanach i Wierze**: karta Wiary (powstaje tylko po udanej Inkantacji) i karta efektów
-  formuły nakładają efekty na zaznaczone cele same, z liczbą Wzmocnień z rzutu. Karta formuły nakłada też efekty słów
-  nieudanych, bo nieudane słowo i tak działa. Darmowe Wzmocnienia gracz dopisuje potem w polu „Ile razy”, a przycisk
-  nakłada mocniejszy wynik jeszcze raz. Inne możliwości: tylko słowa udane albo efekty rosnące ze Wzmocnieniami
-  zawsze do kliknięcia. Zmiana: `kartaEfektow` w `module/walka/arkana.mjs`, `kartaWiary` w `module/walka/wiara.mjs`,
+  formuły nakładają efekty na zaznaczone cele same, z liczbą Wzmocnień z rzutu. Karta formuły nakłada sama tylko słowa
+  nowe od poprzedniej karty (także nieudane, bo nieudane słowo i tak działa); starsze mają „Nałóż” do kliknięcia.
+  Karta Wywołania nie nakłada sama, bo Wezwania w podstawowej formie zastąpiłyby mocniejsze efekty z Litanii.
+  Darmowe Wzmocnienia gracz dopisuje potem w polu „Ile razy”, a przycisk nakłada mocniejszy wynik jeszcze raz.
+  Inne możliwości: tylko słowa udane albo efekty rosnące ze Wzmocnieniami zawsze do kliknięcia. Zmiana: `kartaEfektow` w `module/walka/arkana.mjs`, `kartaWiary` w `module/walka/wiara.mjs`,
   `nakladaSamo` w `module/rules/efekty-czasowe.mjs`.
 - **Doksologia przy niepasujących Wezwaniach**: przycisk działa zawsze, okno testu ostrzega. Inna możliwość: przycisk
   wyłączony. Zmiana: `templates/actor/czesci/magia-wiara.hbs`.

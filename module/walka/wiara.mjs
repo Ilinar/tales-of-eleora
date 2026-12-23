@@ -151,10 +151,11 @@ export async function inkantujModlitwe(aktor, item, { szybki = false, koszt = "a
  * Karta po udanej Inkantacji: tekst i ramki „Nałóż” (pomija przedmioty bez efektu). `bezEfektuOpis`: dopisek, że
  * efekt trzeba zastosować z opisu.
  */
-async function kartaWiary(aktor, tekst, nakladanie = [], { bezEfektuOpis = true } = {}) {
+async function kartaWiary(aktor, tekst, nakladanie = [], { bezEfektuOpis = true, samo = true } = {}) {
   // `uzycie`: karta powstaje tylko po udanej Inkantacji (wiadomość bez karty testu), więc przy ustawieniu „System
   // nakłada sam” efekty trafiają na zaznaczone cele bez klikania (walka/efekty-czasowe.mjs → nalozSamo).
-  const lista = nakladanie.filter(Boolean).map(d => ({ ...d, uzycie: true }));
+  // `samo: false` (Wywołanie): efekty tylko z kliknięcia.
+  const lista = nakladanie.filter(Boolean).map(d => (samo ? { ...d, uzycie: true } : d));
   const html = `<p>${esc(tekst)}</p>` + (lista.length || !bezEfektuOpis ? "" : `<p><em>${esc(L("EL.Wiara.bezEfektu"))}</em></p>`);
   return naCzat(html, { aktor, nakladanie: lista.length ? lista : null });
 }
@@ -211,7 +212,9 @@ export async function wywolanie(aktor, { szybki = false, koszt = "akcja" } = {})
     const item = aktor.items.get(k.przedmiot);
     return item ? daneNakladania(aktor, item, { razy: 0 }) : null;
   });
-  await kartaWiary(aktor, F("EL.Wiara.kartaWywolania", { nazwa: aktor.name, wezwania: wezwania.map(k => k.nazwa).join(", ") }), nakladanie);
+  await kartaWiary(aktor, F("EL.Wiara.kartaWywolania", { nazwa: aktor.name, wezwania: wezwania.map(k => k.nazwa).join(", ") }), nakladanie,
+    // Wezwania w podstawowej formie zastąpiłyby same mocniejsze efekty z Litanii, więc decyduje gracz.
+    { samo: false });
   if (krokiLitanii(aktor).length) await koniecZaklecia(aktor);
   return r.wynik;
 }

@@ -245,7 +245,7 @@ export async function testSpecjalny(aktor, indeks, { szybki = false } = {}) {
 export async function odpoczynek(aktor) {
   const wiersze = masciOdpoczynku(aktor.items.contents).map(m => ({
     etykieta: m.ilosc > 0 ? game.i18n.format("EL.Odpoczynek.masc", { nazwa: m.nazwa, ile: m.ilosc }) : m.nazwa,
-    wartosc: 0, aktywne: false, mascOdpoczynku: m, opis: game.i18n.format("EL.Odpoczynek.mascOpis", { ile: m.premia })
+    wartosc: 0, bezLiczby: true, aktywne: false, mascOdpoczynku: m, opis: game.i18n.format("EL.Odpoczynek.mascOpis", { ile: m.premia })
   }));
   // Premię zaznaczonych receptur karta dostaje w przedRzutem, zanim powstanie (pole `odpoczynek` jest obiektem).
   const naKarte = { premia: 0 };

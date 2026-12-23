@@ -8,6 +8,7 @@
 import { SYSTEM_ID } from "../config.mjs";
 import { moznaRozpoczacSpor, moznaBronicSie } from "../rules/starcie.mjs";
 import { listaNakladania } from "../rules/efekty-czasowe.mjs";
+import { zuzywaRozproszenie } from "../rules/linia.mjs";
 import { stanObroncy, zuzyjOdsloniecie, zuzyjRozproszenie, trafieniaMigawki } from "../walka/atak.mjs";
 import { kartaZWiadomosci, ocenKarte, uzyjHeroizmu, wKolejceKart, zapiszKarte } from "./karty.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
@@ -111,7 +112,8 @@ async function polaczTesty({ pierwsza, druga }) {
   if (uwaga) return;
   const inicjator = (await fromUuid(przed.aktor))?.name ?? m1.speaker.alias;
   if (przed.atak && miejsce >= 0) await zuzyjOdsloniecie(aktor, przed.atak.cele[miejsce], miejsce);
-  if (przed.atak) await zuzyjRozproszenie(aktor);
+  // Postać na linii strzału nie jest celem ataku, więc zachowuje Rozproszenie (jak w walka/atak.mjs → bronSie).
+  if (przed.atak && zuzywaRozproszenie(przed.atak.cele[miejsce]?.linia)) await zuzyjRozproszenie(aktor);
 
   // Karty czytamy dopiero tuż przed zapisem, żeby nie cofnąć Kości Heroizmu użytej w międzyczasie.
   const odpowiedz = kartaZWiadomosci(m2);

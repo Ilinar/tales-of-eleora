@@ -205,10 +205,12 @@ export async function kartaEfektow(aktor, formula, { slowa, nowe }) {
   });
   // `uzycie`: karta efektów to użycie słów (wiadomość bez karty testu), więc przy ustawieniu „System nakłada sam”
   // efekty trafiają na cele bez klikania (walka/efekty-czasowe.mjs → nalozSamo). Nieudane słowo też działa.
-  const nakladanie = slowa.map(k => {
+  // Tylko słowa nowe od poprzedniej karty: starsze już nałożyła tamta karta, a ponowne nałożenie liczyłoby czas
+  // efektu od nowa i zadało obrażenia drugi raz. Ich „Nałóż” zostaje do kliknięcia.
+  const nakladanie = slowa.map((k, i) => {
     const item = aktor.items.get(k.przedmiot);
     const d = item ? daneNakladania(aktor, item, { razy: k.wzmocnienia }) : null;
-    return d ? { ...d, uzycie: true } : null;
+    return d ? (i >= nowe ? { ...d, uzycie: true } : d) : null;
   }).filter(Boolean);
   const tekst = `<p>${esc(F("EL.Arkana.kartaEfektow", { nazwa: aktor.name, formula: formula.name }))}</p><ul>${wiersze.join("")}</ul>`
     + (nakladanie.length ? "" : `<p><em>${esc(L("EL.Arkana.bezEfektow"))}</em></p>`);
