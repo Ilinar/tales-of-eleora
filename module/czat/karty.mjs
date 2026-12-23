@@ -13,7 +13,7 @@ import { preparatyCelu, obrazeniaKontry, atakiOkazyjne, skutkiTrafien } from "..
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { wydajHeroizm, wydajZasob } from "../rules/heroizm.mjs";
-import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawcaMoze } from "./socket.mjs";
+import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "./socket.mjs";
 import { zapiszZastosowanie, zarejestrujRodzajCofania, podepnijNapisy, oznaczCofnieteSamo, cofnietoSamo } from "./cofanie.mjs";
 import { poTrafieniu } from "../walka/pamiec.mjs";
 import { obrazeniaNaLinii, obrazeniaAtakuNaWylot } from "../rules/linia.mjs";
@@ -420,7 +420,8 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null, samo = false },
   const wynik0 = wynikCelu(przed, c0);
   // Obrażenia przy pudle (Przytłaczająca Siła) też zadaje się z karty.
   if (!wynik0?.trafienie && !wynik0?.pudlo) return;
-  if (!uprawniony(nadawca, c0.aktor)) return;
+  // Bez MG w grze gracz nie oznaczy cudzej karty: przycisk zostałby i obrażenia weszłyby drugi raz.
+  if (!uprawniony(nadawca, c0.aktor) || !wiadomoscDoZapisu(message)) return;
   // Najpierw oznaczenie karty, potem obrażenia: dwuklik nie zadaje ich dwa razy ani nie liczy podwójnie pamięci walki.
   const zajety = await zajmij(message, cel, klucz);
   if (!zajety) return;
@@ -459,7 +460,7 @@ async function celowanieZKarty({ wiadomosc, cel }, nadawca) {
   if (!c || c.zastosowano?.celowanie || !wynikCelu(karta, c)?.celowanie) return;
   if (!autorWiarygodny(message, karta.aktor)) return;
   const aktor = await fromUuid(karta.aktor);
-  if (!aktor || !uprawniony(nadawca, karta.aktor)) return;
+  if (!aktor || !uprawniony(nadawca, karta.aktor) || !wiadomoscDoZapisu(message)) return;
   if (!await zajmij(message, cel, "celowanie")) return;
   const { zmiany, wynik: ile } = await aktor.zapiszZmiany(() => aktor.celowanieZTrafienia(c));
   if (ile) zmiany.celowanie = { cel: { token: c.token ?? "", aktor: c.aktor ?? "" }, ile };
@@ -474,7 +475,7 @@ async function wyleczZKarty({ wiadomosc }, nadawca) {
   if (!karta?.odpoczynek || karta.wyleczono) return;
   if (!autorWiarygodny(message, karta.aktor)) return;
   const aktor = await fromUuid(karta.aktor);
-  if (!aktor || !uprawniony(nadawca, karta.aktor)) return;
+  if (!aktor || !uprawniony(nadawca, karta.aktor) || !wiadomoscDoZapisu(message)) return;
   const ile = leczenieOdpoczynku(ocenKarte(karta).sukcesy, karta.odpoczynek);
   await zmienKarte(message, { typ: "wyleczono" });
   const { zmiany } = await aktor.zapiszZmiany(() =>
@@ -518,7 +519,7 @@ export async function zadajKontre({ wiadomosc, cel }, nadawca) {
   if (!atakujacy) return;
   // Kontrę zadaje atakujący albo obrońca, który ma tę zdolność (jak przyciski na karcie). Bez MG w grze obrońca nie
   // zmieni cudzego atakującego: przycisk zostaje.
-  if (!uprawniony(nadawca, przed.aktor, c0.aktor) || !wykonawcaMoze(przed.aktor)) return;
+  if (!uprawniony(nadawca, przed.aktor, c0.aktor) || !wykonawcaMoze(przed.aktor) || !wiadomoscDoZapisu(message)) return;
   const zajety = await zajmij(message, cel, "kontra");
   if (!zajety) return;
   const kontra = wynikCelu(zajety.karta, zajety.c)?.kontra ?? [];

@@ -447,6 +447,9 @@ export class EleoraActor extends Actor {
       if (c.cofniete) { zmiany["system.walka.cele"] = c.lista; celowanie = c.cofniete; }
     }
     if (o.pamiec?.wartosc) zmiany[`flags.${SYSTEM_ID}.pamiec`] = o.pamiec.wartosc;
+    // Umieranie znika przed Zdrowiem i Krwawieniami: inaczej hooki uznają postać za uleczoną albo zatamowaną
+    // (tales-of-eleora.mjs) i zdejmują Krwawienia z broni oraz rzucają na tabelę ran.
+    if (o.zdejmijUmieranie) await krok("umieranie", () => this.unsetFlag(SYSTEM_ID, "umierajacy"));
     if (Object.keys(zmiany).length) await krok("pule", () => this.update(zmiany));
     if (o.pamiec && !o.pamiec.wartosc) await krok("pamiec", () => this.unsetFlag(SYSTEM_ID, "pamiec"));
     for (const [id, p] of Object.entries(o.stany)) {
@@ -458,7 +461,6 @@ export class EleoraActor extends Actor {
     if (krwawienia.length) await krok("krwawienie", () => this.deleteEmbeddedDocuments("ActiveEffect", krwawienia));
     if (o.usunEfekty.length) await krok("efekty", () => this.deleteEmbeddedDocuments("Item", o.usunEfekty));
     if (o.przywrocEfekty.length) await krok("efekty", () => this.createEmbeddedDocuments("Item", o.przywrocEfekty, { keepId: true }));
-    if (o.zdejmijUmieranie) await krok("umieranie", () => this.unsetFlag(SYSTEM_ID, "umierajacy"));
     if (o.zdejmijMartwy) await krok("martwy", () => this.toggleStatusEffect("martwy", { active: false }));
     return { o, opis: opisCofniecia(o, obecna, zapis, { celowanie }), bledy };
   }

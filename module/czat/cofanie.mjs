@@ -12,7 +12,7 @@
  */
 import { SYSTEM_ID } from "../config.mjs";
 import { mozeCofnac, wpisZastosowania, dopiszWpis, bezWpisu, kluczZapisu, dopiszZapis, zapisDoCofniecia } from "../rules/cofanie.mjs";
-import { wykonajUMG, zarejestrujWKolejce, wykonawcaMoze } from "./socket.mjs";
+import { wykonajUMG, zarejestrujWKolejce, wykonawcaMoze, wiadomoscDoZapisu } from "./socket.mjs";
 import { naCzat } from "./wiadomosci.mjs";
 
 const FLAGA = "zastosowania";
@@ -146,7 +146,8 @@ async function cofnij({ wiadomosc, klucz }, nadawca) {
   if (!message || !uzytkownik || !znacznik?.aktor) return;
   const aktor = await fromUuid(znacznik.aktor).catch(() => null);
   if (!aktor?.cofnijZmiany) return brakPostaci(uzytkownik, znacznik);
-  if (!wykonawcaMoze(aktor.uuid)) return;
+  // Bez MG w grze gracz nie zdejmie znacznika z cudzej wiadomości: napis zostałby, a zmiany zniknęły.
+  if (!wykonawcaMoze(aktor.uuid) || !wiadomoscDoZapisu(message)) return;
   const lista = zapisyPostaci(aktor);
   const zapis = zapisDoCofniecia(lista, { wiadomosc, klucz, uzytkownik: uzytkownik.id, mg: uzytkownik.isGM });
   if (!zapis) {

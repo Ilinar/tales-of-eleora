@@ -64,6 +64,10 @@ ramka „Zwierzęcy Towarzysze” nie odświeżała się po kliknięciu „Nadaj
 Automat nie sprawdza prawdziwego przeciągania myszą, odczuć z gry ani zdolności opisanych tylko zdaniem
 „W Foundry: …”. Te punkty zostają na listach niżej do sprawdzenia przy stole.
 
+**Po wydaniu 0.11.0 automat sprawdził cofanie prawym klikiem i ostatnie poprawki zasad (24 grudnia 2026).** Znalazł
+dwa błędy cofania i oba są poprawione. Cofnięcie trafienia, po którym postać umierała, zdejmowało też Krwawienie z broni
+i rzucało na tabelę ran. Bez MG w grze gracz mógł zadać obrażenia z karty MG, ale przycisk zostawał do kliknięcia.
+
 ## Instalacja
 
 Instaluje tylko MG, w Foundry v14 (v13 obsługiwała tylko wersja 0.2.1):
@@ -1016,7 +1020,7 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Okno atutu albo zdolności: przy efektach Pula, Broń, Stan, Statystyka i Ochrona jest wybór „Działa u”
       (Właściciela albo Towarzysza).
 
-### Poprawki po testach automatem (jeszcze niesprawdzone w Foundry)
+### Poprawki po testach automatem i cofanie prawym klikiem (sprawdzone automatem; sprawdźcie przy stole, czy w grze działa tak samo)
 
 - [ ] Atak Lwa, Wargina, Krugara albo Kruka na cel, który ma jakiekolwiek obrażenia Fizyczne albo Obuchowe, ma już
       zaznaczone „Łaknienie Krwi” (+1 kość); na cel bez obrażeń pozycja jest pusta.
@@ -1035,14 +1039,15 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
       Prawy klik w innym miejscu karty dalej otwiera menu (Kość Heroizmu, test sporny).
 - [ ] Trafienie, które powaliło postać do 0 Zdrowia (Nieprzytomność, Krwawienie, umieranie), cofnięte prawym klikiem:
       postać znów jest przytomna, bez Krwawienia z umierania, i nie umiera. Czat przypomina o tabeli ran. Oszołomienie
-      i Krwawienie z progów obrażeń też znikają.
+      i Krwawienie z progów obrażeń też znikają. Krwawienie nałożone osobnym przyciskiem z broni zostaje, a system nie
+      rzuca na tabelę ran.
 - [ ] Postać z 10 Zdrowia: trafienie 12, potem 15, cofnięte pierwsze: Zdrowie −5, postać dalej nieprzytomna i umiera.
       Trafienie 6, potem 8, cofnięte pierwsze: Zdrowie 2, postać przytomna i nie umiera.
 - [ ] Cofnięte „Zadaj obrażenia” i kliknięte drugi raz: obrażenia wchodzą znowu, ale trafienie nie liczy się drugi raz
       w pamięci walki (np. Tysiąc Cięć, Rozpruwanie).
 - [ ] MG i gracz klikają „Zadaj obrażenia” na tej samej karcie prawie naraz: obrażenia wchodzą raz. Bez MG w grze
-      gracz dalej zadaje obrażenia swojej postaci sam, a przy cudzej postaci widzi „Ta akcja wymaga zalogowanego MG”
-      i przycisk zostaje.
+      gracz zadaje i cofa obrażenia swojej postaci tylko na karcie, którą sam wyrzucił. Na karcie MG i przy cudzej
+      postaci widzi „Ta akcja wymaga zalogowanego MG”, a przycisk zostaje.
 - [ ] Tak samo zmieniają się i cofają: „Zadaj obrażenia atakującemu” (kontra), „Celowanie +1” (Rozpoznanie Gruntu),
       „Wylecz N Fizycznych” (Odpoczynek; zużyta maść nie wraca), „Nałóż: …” i „Nałóż na siebie” przy efektach,
       przyciski Więzi Empatycznej, „Przyjmij obrażenia” i „Przyjmij Zmęczenie” (magia), „Zadaj N” na karcie wybuchu
