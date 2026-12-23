@@ -1,6 +1,6 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 23 grudnia 2026 · wersja 0.11.0: zdolności typów, mapa i obszary, Bestiariusz, Zwierzęcy Towarzysze,
+Ostatnia aktualizacja: 24 grudnia 2026 · wersja 0.11.1: poprawki cofania prawym klikiem; w 0.11.0 zdolności typów, mapa i obszary, Bestiariusz, Zwierzęcy Towarzysze,
 Arkana i Wiara, cofanie prawym klikiem, poprawki zasad według podręcznika; w 0.10.1 okrzyk trwa do początku następnej tury krzyczącego, wybór, czyja tura liczy czas efektu;
 w 0.10.0 efekt nakładany na cel rośnie z wynikiem, Kość Heroizmu w menu rzutu;
 w 0.9.0 lista z kompendium po kliknięciu „+”, atuty zmieniające początek gry;
@@ -64,7 +64,7 @@ ramka „Zwierzęcy Towarzysze” nie odświeżała się po kliknięciu „Nadaj
 Automat nie sprawdza prawdziwego przeciągania myszą, odczuć z gry ani zdolności opisanych tylko zdaniem
 „W Foundry: …”. Te punkty zostają na listach niżej do sprawdzenia przy stole.
 
-**Po wydaniu 0.11.0 automat sprawdził cofanie prawym klikiem i ostatnie poprawki zasad (24 grudnia 2026).** Znalazł
+**Wersja 0.11.1: po wydaniu 0.11.0 automat sprawdził cofanie prawym klikiem i ostatnie poprawki zasad (24 grudnia 2026).** Znalazł
 dwa błędy cofania i oba są poprawione. Cofnięcie trafienia, po którym postać umierała, zdejmowało też Krwawienie z broni
 i rzucało na tabelę ran. Bez MG w grze gracz mógł zadać obrażenia z karty MG, ale przycisk zostawał do kliknięcia.
 
@@ -1066,7 +1066,7 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 
 ## Plan
 
-- **Teraz:** testy wersji 0.11.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
+- **Teraz:** testy wersji 0.11.1 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
   z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
 - **Etapy 4 i 5:** reszta Słów Mocy Arkanów i wzorów Wiary, potem Dzika Magia i Emanacje.
 - **Etap 7:** działające zdolności typów i archetypów razem z atutami (m.in. Eksperyment w magii).

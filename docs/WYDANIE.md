@@ -1,6 +1,12 @@
 **Przed aktualizacją zrób kopię świata.**
 
-Nowe w tej wersji:
+Poprawione w tej wersji:
+- **Cofnięcie trafienia, po którym postać umierała,** nie zdejmuje już Krwawienia nałożonego bronią i nie rzuca
+  na tabelę ran.
+- **Gdy MG nie ma w grze,** gracz nie zada obrażeń z karty ataku MG. Widzi wtedy komunikat „Ta akcja wymaga
+  zalogowanego MG”, a przycisk zostaje. Wcześniej obrażenia wchodziły, a przycisk dało się kliknąć drugi raz.
+
+Nowe w wersji 0.11.0:
 - **Zdolności z poziomów typów działają w Foundry:** Wojownik, Łotr, Strzelec, Kawalerzysta, Herold, Alchemik
   z Drogami Mazari, Władca Bestii i cechy plemion. Premie pojawiają się w oknach rzutu, a akcje i reakcje są przyciskami
   na zakładce Bitwa. Czego system nie liczy, mówi dopisek „W Foundry: …” przy zdolności.
@@ -18,9 +24,7 @@ Nowe w tej wersji:
 - **Poprawki zasad według podręcznika:** premie tarcz, Atak Okazyjny z atutów zużywa Reakcję, Łaknienie Krwi, Maść
   z Zakrzypu w oknie Odpoczynku, odległości liczone w metrach także na scenie w stopach i inne.
 
-Prawie wszystko z tej listy sprawdził automat w Foundry. Cofania prawym klikiem i ostatnich poprawek zasad (Łaknienie
-Krwi, Maść z Zakrzypu, metry na scenie w stopach, samoczynne nakładanie zaklęć) automat jeszcze nie sprawdził.
-Zgłaszajcie wszystko, co działa inaczej niż przy stole. Co jest, co sprawdzić i jak zgłaszać błędy:
+Obie listy sprawdził automat w Foundry, ale automat nie zastąpi prawdziwej sesji. Zgłaszajcie wszystko, co działa inaczej niż przy stole. Co jest, co sprawdzić i jak zgłaszać błędy:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
 
 ## Aktualizacja
