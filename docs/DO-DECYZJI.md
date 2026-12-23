@@ -9,6 +9,16 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Magia
 
+- **Formuła Pętająca, koniec bez Zamknięcia**: przycisk „Zakończ” jest dopiero przy Zamknięciu, więc przy utracie
+  przytomności albo Wyzwoleniu ostatniego Unieruchomionego gracz klika „Zerwij” i pomija skutek. Inna możliwość:
+  „Zakończ” od pierwszej Intencji w tej formule. Zmiana: `moznaZakonczyc` w `module/rules/arkana.mjs`.
+- **Słowa Formuły** (strona: „Rodzaj: Słowo Formy”) nie mają `rodzajZaklecia`, bo to nazwa grupy. Gdyby zdolność
+  liczyła je według rodzaju zaklęcia, dopisać pole w plikach `content/arkana/slowa-formuly/`.
+- **Słowa, które zmieniają inne słowa** (Otwarcie, Wzmocnienie, Powtórzenie, Wygaszenie): zostają opisem, gracz
+  wpisuje kości, Wzmocnienia albo liczbę obrażeń w oknie. Inna możliwość: nowy efekt słowa działający na następne
+  słowa formuły (`module/walka/arkana.mjs`).
+- **Wygaszenie** jest w dwóch grupach (Intencje Destrukcji i Słowa Formuły), więc na liście słów są dwa wpisy o tej
+  nazwie. Inna możliwość: jeden plik. Zmiana: `content/arkana/`.
 - **Skutki porażki i Zerwania dla rzucającego** (obrażenia za nieudane słowo, 3 obrażenia Zerwania, Zmęczenie
   Świętokradztwa, Wybuch Mocy): wybrano przycisk na karcie czatu („Przyjmij obrażenia”, „Przyjmij Zmęczenie”, „Rzuć
   na Wybuch Mocy”), więc MG może go pominąć. Inna możliwość: system nakłada je sam. Zmiana: `module/walka/magia.mjs`

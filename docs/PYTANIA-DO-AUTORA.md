@@ -339,6 +339,15 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 34. **Słowa w części „Inne do usunięcia!”** (Arkana): czy mają zostać? Przyjęte: system ich nie przenosi.
 35. **Na Kogoś** (Arkana): przy porażce w teście spornym, czy obrażenia rzucającego i odchylenie liczy się z wyniku
     Obrony celu? Przyjęte: karta tylko o tym przypomina, niczego nie liczy.
+36. **Formuła Pętająca** kończy się także utratą przytomności albo Wyzwoleniem ostatniego Unieruchomionego: czy
+    rzucający dostaje wtedy skutek Zerwania? Przyjęte: nie; gracz klika „Zerwij” i nie przyjmuje skutku z czatu.
+37. **Powtórzenie** („efekt zostanie podwojony”): czy słowo działa drugi raz, czy jego liczby rosną dwa razy (np.
+    Krwawienie dłuższe albo mocniejsze)? Przyjęte: działa drugi raz, gracz klika „Nałóż” jeszcze raz.
+38. **Na Dłoń**: czy kość za Wzmocnienie dotyczy każdego Ataku w turze, czy tylko ataków, które wyzwalają zaklęcie?
+    Przyjęte: każdego Ataku do końca tury rzucającego.
+39. **Nazwy formuł**: nagłówek „Formuła Rarogona”, a tekst „Formuła Rarogdara”; u Zielonych Magów „Formuły Dziewann”
+    i niżej „Formuła Dziewanny”; słowo „Na imię” z małej litery, choć inne Alokacje mają dużą („Na Kogoś”). Przyjęte:
+    nazwy z nagłówków, pisownia ze strony.
 
 ## Archetypy, typy i plemiona na stronie
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość
@@ -541,6 +550,9 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 - **Litania Słusznej Odpowiedzi** ma „Świetlista Tarczo” zamiast „Świetlista Tarcza”. Przyjęte: Świetlista Tarcza,
   poziom 3.
 - **Litania Światła w Mroku** stoi na poziomie 2, a ma Wezwanie poziomu 3 (Obrońco Wiernych).
+- **Literówki w Arkanach**: Zamknięcie „to ukończenia”; Podtrzymanie i Multiplikacja „wykonałeś inkantowałeś”,
+  Podtrzymanie „potrzymać”; Na Dłoń „Ta słowo alokacji”; Wygaszenie, Wzmocnienie i Otwarcie „To Wolne Słowa”.
+  W kompendium są słowo w słowo.
 
 ### Księga Bestii
 - **Bloki niezgodne ze wzorami**: Utopiec, Dorosła Kikimora i Królowa Kikimor (pozycje w części „Księga Bestii”).
