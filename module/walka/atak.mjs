@@ -21,9 +21,9 @@ import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji } from "../rules/celowanie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
-import { zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasiada, naLinii, celeNaLinii } from "../rules/polozenie.mjs";
+import { zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku } from "../rules/polozenie.mjs";
 import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, sasiadujaZetony, zetonyWokol } from "./polozenie.mjs";
-import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii } from "../rules/linia.mjs";
+import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie } from "../rules/linia.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
@@ -177,7 +177,8 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
       zasieg ? game.i18n.format("EL.Walka.dystansZasieg", { ile: zasieg }) : ""].filter(Boolean).join(", ") }] : [];
   // Druga broń: kara zależy od broni ataku (bez broni walczysz każdą kończyną bez kar).
   const bezBroni = item ? item.system.bezBroni : !bron.bestia;
-  const drugaBron = item && !bezBroni ? [{ etykieta: "EL.Walka.drugaBron", wartosc: karaDrugiejBroni(item.system.kategoria, r, mody), aktywne: false,
+  // Rzut preparatem (udawany przedmiot z kategorią) nie jest atakiem drugą bronią.
+  const drugaBron = item && !bezBroni && !bron.rzut ? [{ etykieta: "EL.Walka.drugaBron", wartosc: karaDrugiejBroni(item.system.kategoria, r, mody), aktywne: false,
     opis: game.i18n.format("EL.Walka.drugaBronOpis", {
       ciezka: zeZnakiem(mody.drugaBronCiezka), lekka: zeZnakiem(mody.drugaBronLekka), krotka: zeZnakiem(mody.drugaBronKrotka)
     }) }] : [];
@@ -187,15 +188,16 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // Przynęta (Sokolnik): właściciel trafił w tej turze, więc atak towarzysza liczy się jak z Pełnej Flanki.
   const przyneta = przynetaWlasciciela(aktor);
   // Flanka z położenia żetonów (walka/polozenie.mjs): zaznaczona sama, opis mówi, kto flankuje albo który atut daje Pełną
-  // Flankę. Bez mapy obie pozycje zostają do zaznaczenia.
-  const fl = polozenie?.flanka ?? null;
+  // Flankę. Bez mapy obie pozycje zostają do zaznaczenia. Przynęta daje Pełną Flankę także wtedy, gdy mapa pokazuje
+  // Półflankę (pozycje się wykluczają, więc zaznaczona może być tylko lepsza).
+  const { rodzaj: fl, zPrzynety } = flankaAtaku(polozenie?.flanka ?? null, !!przyneta);
   const zMapy = opis => [L("EL.Walka.zMapy"), opis].filter(Boolean).join(": ");
   // Sytuacyjne (zasady walki). `efekt` zmienia obrażenia, `premiaObrazen` dodaje do obrażeń.
   w.push(
     { etykieta: "EL.Walka.polFlanka", wartosc: s.walka.polFlankaAtak, aktywne: fl === "pol", premiaObrazen: s.walka.polFlankaObr, wyklucza: "flanka",
       ...(fl === "pol" ? { opis: zMapy(polozenie.flankaOpis) } : {}) },
-    { etykieta: "EL.Walka.flanka", wartosc: s.walka.flankaAtak, aktywne: !!przyneta || fl === "pelna", premiaObrazen: s.walka.flankaObr, wyklucza: "flanka",
-      ...(przyneta ? { opis: przyneta } : fl === "pelna" ? { opis: zMapy(polozenie.flankaOpis) } : {}) },
+    { etykieta: "EL.Walka.flanka", wartosc: s.walka.flankaAtak, aktywne: fl === "pelna", premiaObrazen: s.walka.flankaObr, wyklucza: "flanka",
+      ...(zPrzynety ? { opis: przyneta } : fl === "pelna" ? { opis: zMapy(polozenie.flankaOpis) } : {}) },
     ...dystans,
     { etykieta: "EL.Walka.przeszkoda", wartosc: mody.przeszkoda, aktywne: false },
     { etykieta: "EL.Walka.ciemnosc", wartosc: ciemnosc.wartosc, aktywne: false, ...(ciemnosc.zrodlo ? { opis: ciemnosc.zrodlo } : {}) },
@@ -333,6 +335,18 @@ const NA_LINII = ["szpica", "przeszywajacePchniecie"];
 const skryptPostaci = (aktor, nazwa) => (aktor.system.skrypty ?? []).find(x => x.skrypt === nazwa) ?? null;
 
 /**
+ * Zasięg broni białej w metrach wobec jednego celu: pole „zasięg” broni (bez liczby, bez broni i u bestii 1 m) + atuty
+ * (Daleki Zasięg, Ciężka Kawaleria, Szyja Czapli) + Wypad: 1 m za każde 2 znaczniki Celowania na tym celu.
+ * @param {{token?: string, aktor?: string}} cel
+ */
+function zasiegWrecz(aktor, item, bron, cel) {
+  const wypad = (aktor.system.skrypty ?? []).some(x => x.skrypt === "wypad");
+  const znaczniki = wypad ? Math.floor((znajdzWpis(aktor.system.walka.cele ?? [], cel)?.poziom ?? 0) / 2) : 0;
+  return ((item && !item.system.bezBroni ? zasiegBroni(item.system.zasieg) : null) ?? 1)
+    + zasiegZAtutow(aktor.system.atuty ?? [], bron.rodzaje ?? []) + znaczniki;
+}
+
+/**
  * Położenie żetonów przy ataku (walka/polozenie.mjs): `polozenie` wobec pierwszego celu (null bez mapy), `zaskoczenie`:
  * pozycja Ataku z Zaskoczenia (Cios w Plecy, Przyczajona Czapla; null bez tych skryptów) z celami, które według mapy
  * warunku nie spełniają (`bez`, numery celów), i `uwagi` do okna: cel poza zasięgiem broni białej, atak dystansowy
@@ -345,15 +359,11 @@ function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null) {
   const polozenie = zPolozenia[0] ?? null;
   const uwagi = [];
   const L = (k, d) => game.i18n.format(k, d);
-  // Zasięg broni białej: pole „zasięg” broni (bez liczby, bez broni i u bestii 1 m) + atuty (Daleki Zasięg, Ciężka
-  // Kawaleria, Szyja Czapli) + Wypad: 1 m za każde 2 znaczniki Celowania na celu.
+  // Zasięg broni białej (zasiegWrecz, z Wypadem).
   if (wrecz) {
-    const wypad = (aktor.system.skrypty ?? []).some(x => x.skrypt === "wypad");
     zPolozenia.forEach((p, i) => {
       if (!p) return;
-      const znaczniki = wypad ? Math.floor((znajdzWpis(aktor.system.walka.cele ?? [], cele[i])?.poziom ?? 0) / 2) : 0;
-      const zasieg = ((item && !item.system.bezBroni ? zasiegBroni(item.system.zasieg) : null) ?? 1)
-        + zasiegZAtutow(aktor.system.atuty ?? [], bron.rodzaje ?? []) + znaczniki;
+      const zasieg = zasiegWrecz(aktor, item, bron, cele[i]);
       if (!wZasiegu(p.A, p.C, zasieg, p.siatka)) uwagi.push(L("EL.Uwaga.pozaZasiegiem", { cel: cele[i].nazwa, zasieg, odleglosc: p.metry }));
     });
     // Półmiecz: po Precyzji Mieczem Dwuręcznym atak tylko na przeciwnika obok (Precyzja zapisana na celu).
@@ -363,9 +373,6 @@ function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null) {
         uwagi.push(L("EL.Uwaga.polmiecz", { zrodlo: polmiecz.zrodlo, cel: cele[i].nazwa }));
       }
     });
-    // Młyniec, Szpica, Przeszywające Pchnięcie, Nacięcie: podpowiedź z mapy, kogo jeszcze obejmuje atak (gracz wskazuje
-    // cele sam) i ostrzeżenia o celach, które warunku nie spełniają.
-    uwagi.push(...uwagiAtakuNaWielu(aktor, item, bron, cele, zPolozenia, zdolnosc));
     // Cięcie i Zamaszysty Atak: pola obok ciebie i obok siebie nawzajem.
     if (ZAMASZYSTE.includes(zdolnosc?.skrypt)) {
       const zMapy = zPolozenia.flatMap((p, i) => p ? [{ p, i }] : []);
@@ -378,10 +385,14 @@ function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null) {
   } else {
     for (const [i, p] of zPolozenia.entries()) if (p?.obok) uwagi.push(L("EL.Uwaga.dystansowyObok", { cel: cele[i].nazwa }));
   }
+  // Młyniec, Szpica, Przeszywające Pchnięcie, Nacięcie (także bronią dystansową): podpowiedź z mapy, kogo jeszcze obejmuje
+  // atak (gracz wskazuje cele sam) i ostrzeżenia o celach, które warunku nie spełniają.
+  uwagi.push(...uwagiAtakuNaWielu(aktor, item, bron, cele, zPolozenia, zdolnosc, wrecz));
   // Na Przestrzał (Strzelec) i Na Wylot (Snajper): pierwszy wskazany cel jest główny, pozostali stoją na linii strzału
-  // przed nim albo za nim (z mapy; bez mapy wszyscy pozostali są na linii strzału przed głównym).
+  // przed nim albo za nim (z mapy; bez mapy wszyscy pozostali są na linii strzału przed głównym). Tylko strzał bronią:
+  // rzut preparatem („Rzuć”, Zmyłka) w kilku przeciwników nie ma linii strzału.
   let linia = null;
-  const efLinii = !wrecz && cele.length > 1 ? efektyLinii(aktor.system.skrypty ?? []) : null;
+  const efLinii = strzalPrzezLinie({ wrecz, rzut: !!bron.rzut, cele: cele.length }) ? efektyLinii(aktor.system.skrypty ?? []) : null;
   if (efLinii) {
     const p0 = zPolozenia.find(Boolean);
     const klasy = celeNaLinii(p0?.A ?? null, zPolozenia.map(p => p?.C ?? null),
@@ -410,8 +421,9 @@ function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null) {
  *   cele poza nią i postacie na niej, których nie wskazano; Przeszywające Pchnięcie bez broni kawaleryjskiej;
  * - Nacięcie (`naciecie`): cel bez twojego znacznika Celowania, cel bez sąsiada wśród celów, nie wskazani przeciwnicy
  *   w zasięgu ze znacznikiem.
+ * Zasięg podpowiedzi: przy ataku wręcz zasięg broni białej z Wypadem (zasiegWrecz), przy dystansowym bez ograniczenia.
  */
-function uwagiAtakuNaWielu(aktor, item, bron, cele, zPolozenia, zdolnosc) {
+function uwagiAtakuNaWielu(aktor, item, bron, cele, zPolozenia, zdolnosc, wrecz = true) {
   const skrypt = zdolnosc?.skrypt;
   if (skrypt !== "mlyniec" && skrypt !== "naciecie" && !NA_LINII.includes(skrypt)) return [];
   const L = (k, d) => game.i18n.format(k, d);
@@ -434,9 +446,9 @@ function uwagiAtakuNaWielu(aktor, item, bron, cele, zPolozenia, zdolnosc) {
   // Podpowiedź: postacie w zasięgu broni, których gracz nie wskazał.
   const wokol = zetonyWokol(aktor);
   if (!wokol) return uwagi;
-  const zasieg = ((item && !item.system.bezBroni ? zasiegBroni(item.system.zasieg) : null) ?? 1) + zasiegZAtutow(aktor.system.atuty ?? [], bron.rodzaje ?? []);
   const wskazane = new Set(cele.map(c => c.token));
-  let reszta = wokol.zetony.filter(z => !wskazane.has(z.token) && wZasiegu(wokol.A, z.P, zasieg, wokol.siatka));
+  let reszta = wokol.zetony.filter(z => !wskazane.has(z.token)
+    && (!wrecz || wZasiegu(wokol.A, z.P, zasiegWrecz(aktor, item, bron, { token: z.token, aktor: z.aktor ?? "" }), wokol.siatka)));
   if (NA_LINII.includes(skrypt)) reszta = C0 ? reszta.filter(z => naLinii(wokol.A, C0, z.P).naLinii) : [];
   if (skrypt === "naciecie") reszta = reszta.filter(z => celowanie({ token: z.token }));
   if (reszta.length) uwagi.push(L("EL.Uwaga.jeszczeCele", { zrodlo, cele: reszta.map(z => z.nazwa).join(", ") }));
@@ -927,6 +939,8 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
   const cel = karta?.atak?.cele[i];
   if (!cel) return;
   if (cel.obrona) return ui.notifications.info(game.i18n.localize("EL.Uwaga.juzObroniony"));
+  // Postać na linii strzału nie broni się: obrona się nie liczy, więc nie zabiera Reakcji.
+  reakcja = reakcjaNaLinii(cel.linia, reakcja);
   const aktor = await fromUuid(cel.aktor);
   if (!aktor?.isOwner) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
   const obrona = await odpowiedzObrona(aktor, reakcja, {

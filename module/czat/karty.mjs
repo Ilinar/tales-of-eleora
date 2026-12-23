@@ -15,7 +15,7 @@ import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { wydajHeroizm, wydajZasob } from "../rules/heroizm.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 import { poTrafieniu } from "../walka/pamiec.mjs";
-import { obrazeniaNaLinii } from "../rules/linia.mjs";
+import { obrazeniaNaLinii, obrazeniaAtakuNaWylot } from "../rules/linia.mjs";
 
 const SZABLON = `systems/${SYSTEM_ID}/templates/czat/karta.hbs`;
 
@@ -133,7 +133,7 @@ function wynikNaLinii(karta, cel, ocena) {
     const w = glowny ? wynikCelu(karta, glowny, ocena) : null;
     if (!w) return null;
     if (!w.trafienie) return { trafienie: false, przebicie: 0, linia: cel.linia };
-    surowePierwszego = w.obrazenia[0]?.surowe ?? 0;
+    surowePierwszego = obrazeniaAtakuNaWylot(w.obrazenia[0]);
   }
   const bazowe = obrazeniaNaLinii(cel.linia, e.linia, { oznaczony: !!cel.oznaczony, obrazeniaBroni: b.obrazenia + (e.premiaBroni ?? 0), surowePierwszego });
   const obrazenia = [{ ...policzObrazenia({ typ: typAtaku(karta), bazowe, pancerz: o.pancerz + (o.pierwszePancerz ?? 0),

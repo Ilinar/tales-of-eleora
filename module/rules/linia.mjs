@@ -52,3 +52,20 @@ export function obrazeniaNaLinii(rodzaj, linia, { oznaczony = false, obrazeniaBr
  */
 export const roleNaLinii = (klasy = [], linia = null) => klasy.map(k =>
   (k === "przestrzal" && linia && linia.przestrzal !== null) || (k === "wylot" && linia?.naWylot !== undefined) ? k : "");
+
+/**
+ * Obrażenia ataku na głównym celu przed jego Pancerzem, z których Na Wylot bierze połowę: obrażenia broni, Przebicia
+ * i premie, bez obrażeń z nadwyżki przebicia (liczonej z Pancerza głównego celu) i bez kar z atutów głównego celu.
+ * @param {{surowe?: number, zNadwyzki?: number, dodatekAtutu?: number}} glowne  wynik policzObrazenia głównego celu
+ */
+export const obrazeniaAtakuNaWylot = (glowne = {}) => Math.max(0, n(glowne.surowe) - n(glowne.zNadwyzki) - n(glowne.dodatekAtutu));
+
+/** Czy cel na linii strzału broni się zwykle: nie, rzut Obrony go nie dotyczy, więc ma tylko „Bez obrony”. */
+export const reakcjaNaLinii = (linia, reakcja) => linia ? "brak" : reakcja;
+
+/**
+ * Czy atak może iść przez linię strzału (Na Przestrzał, Na Wylot): strzał bronią dystansową w kilka celów. Rzut
+ * preparatem („Rzuć”, Zmyłka) i atak wręcz nie mają linii strzału.
+ * @param {{wrecz: boolean, rzut?: boolean, cele: number}} o
+ */
+export const strzalPrzezLinie = ({ wrecz, rzut = false, cele = 0 }) => !wrecz && !rzut && n(cele) > 1;

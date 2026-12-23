@@ -14,7 +14,7 @@ odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach treści działanie albo
 - [x] Etap 3.1: położenie żetonów (sąsiedztwo, flanka, zasięg broni białej)
 - [x] Etap 3.2: „Rzuć” przy preparatach
 - [x] Etap 3.3: ataki specjalne
-- [ ] Przegląd etapu 3
+- [x] Przegląd etapu 3
 - [x] Etap 4: zdolności bez nowego kodu (partia na archetyp)
 - [ ] Etap 4.10: dodatki w kodzie dla zdolności, które w etapie 4 zostały opisem (część „Kandydaci do nowego kodu z etapu 4”)
 - [ ] Przegląd etapu 4

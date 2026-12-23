@@ -108,10 +108,14 @@
 
       {{#unless obrona}}
       <div class="przyciski" data-wlasciciel="{{aktor}}">
-        <button type="button" data-akcja="obrona" data-cel="{{i}}" data-reakcja="obrona" data-tooltip="EL.Reakcja.obronaOpis">{{localize "EL.Reakcja.obrona"}}</button>
-        <button type="button" data-akcja="obrona" data-cel="{{i}}" data-reakcja="unik" data-tooltip="EL.Reakcja.unikOpis">{{localize "EL.Reakcja.unik"}}</button>
-        {{#unless bezParowania}}<button type="button" data-akcja="obrona" data-cel="{{i}}" data-reakcja="parowanie" data-tooltip="EL.Reakcja.parowanieOpis">{{localize "EL.Reakcja.parowanie"}}</button>{{/unless}}
-        <button type="button" data-akcja="obrona" data-cel="{{i}}" data-reakcja="brak" data-tooltip="EL.Reakcja.brakOpis">{{localize "EL.Reakcja.brak"}}</button>
+        {{#if linia}}
+        <button type="button" data-akcja="obrona" data-cel="{{i}}" data-reakcja="brak" data-tooltip="EL.Karta.naLiniiOpis">{{localize "EL.Karta.naLinii"}}</button>
+        {{else}}
+          <button type="button" data-akcja="obrona" data-cel="{{i}}" data-reakcja="obrona" data-tooltip="EL.Reakcja.obronaOpis">{{localize "EL.Reakcja.obrona"}}</button>
+          <button type="button" data-akcja="obrona" data-cel="{{i}}" data-reakcja="unik" data-tooltip="EL.Reakcja.unikOpis">{{localize "EL.Reakcja.unik"}}</button>
+          {{#unless bezParowania}}<button type="button" data-akcja="obrona" data-cel="{{i}}" data-reakcja="parowanie" data-tooltip="EL.Reakcja.parowanieOpis">{{localize "EL.Reakcja.parowanie"}}</button>{{/unless}}
+          <button type="button" data-akcja="obrona" data-cel="{{i}}" data-reakcja="brak" data-tooltip="EL.Reakcja.brakOpis">{{localize "EL.Reakcja.brak"}}</button>
+        {{/if}}
       </div>
       <p class="czekam">{{localize "EL.Karta.czekaNaObrone"}}</p>
       {{/unless}}

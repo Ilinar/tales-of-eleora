@@ -144,6 +144,16 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   - Okno ataku ostrzega o celu poza zasięgiem broni białej, ale nie zna premii do zasięgu z Pchnięcia (atuty
     z Pchnięciem), więc może ostrzec niepotrzebnie; ostrzeżenie niczego nie blokuje.
   - Bez żetonów na scenie wszystko działa jak dotąd: pozycje zaznacza gracz.
+  - Żetony ukryte przez MG nie liczą się do sąsiedztwa, flanki, Osaczenia ani podpowiedzi celów, także u MG, żeby
+    gracz i MG widzieli to samo; liczą się tylko jako atakujący albo wskazany cel. Inna możliwość: u MG liczyć
+    ukryte. Zmiana: `widoczneZetony` w `module/rules/polozenie.mjs` i `zetonySceny` w `module/walka/polozenie.mjs`.
+  - Skala sceny: scena w metrach liczy swoją skalę (np. 1,5 m na pole), a scena w stopach albo bez jednostek liczy
+    1 pole = 1 m jak w zasadach. Sąsiad jest zawsze w zasięgu broni białej. Inna możliwość: zawsze 1 pole = 1 m albo
+    ostrzeżenie przy innej skali. Zmiana: `metryNaPoleSceny` i `wZasiegu` w `module/rules/polozenie.mjs`.
+  - Pełna Flanka przy dużym celu: gdy atakujący dzieli z celem rząd albo kolumnę, Pełna Flanka to pola po drugiej
+    stronie celu w tych samych rzędach albo kolumnach; po skosie liczy się pole najbliższe odbiciu środka
+    atakującego. Inna możliwość: zawsze odbicie środka (sojusznik na wprost przy celu 2×2 ma wtedy tylko Półflankę).
+    Zmiana: `polaFlanki` w `module/rules/polozenie.mjs`.
 - **Postawa Czapli** dodaje 1 m zasięgu broni Szermierczej przełącznikiem na karcie: gracz włącza go po
   Przygotowaniu i wyłącza po Ruchu albo na początku następnej tury. **Pchnięcia** system nie śledzi, więc po
   Pchnięciu okno może ostrzec o celu 1 m poza zasięgiem, a gracz pomija ostrzeżenie.
@@ -160,11 +170,15 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   - Bombardowanie i Krwawe Dziury liczą trafienie dopiero po kliknięciu „Zadaj obrażenia” na karcie ataku.
 - **Ataki specjalne** (etap 3.3):
   - Na Przestrzał: główny cel to pierwszy wskazany, a nie najdalszy. Postacie na linii strzału przed nim nie robią
-    testu Obrony; ich obrona nie zmienia wyniku. Zmiana: `module/rules/linia.mjs`.
-  - Na Wylot: „połowa obrażeń” to połowa w dół obrażeń głównego celu przed jego Pancerzem. Zasłonięcia system nie
-    sprawdza. Zmiana: `obrazeniaNaLinii` w `module/rules/linia.mjs`.
+    testu Obrony: na karcie mają tylko przycisk „Na linii strzału”, który działa jak „Bez obrony” i nie zabiera
+    Reakcji. Zmiana: `module/rules/linia.mjs`.
+  - Na Wylot: „połowa obrażeń” to połowa w dół obrażeń ataku przed Pancerzem, bez nadwyżki przebicia i bez kar
+    z atutów głównego celu. Zasłonięcia system nie sprawdza. Zmiana: `obrazeniaAtakuNaWylot` i `obrazeniaNaLinii`
+    w `module/rules/linia.mjs`.
   - Szpica i Przeszywające Pchnięcie podpowiadają wszystkie postacie na linii, także sojuszników; kogo zaatakować,
     decyduje gracz. Zmiana: `uwagiAtakuNaWielu` w `module/walka/atak.mjs`.
+  - Nacięcie bronią dystansową: podpowiedź wymienia wszystkich niewskazanych przeciwników z twoim Celowaniem na
+    scenie, bo broń dystansowa nie ma zasięgu broni białej. Zmiana: tamże.
 - **Krwią i Blizną** u Panorian: pozycja w oknie ataku i obrony nazywa się „Panorianie”, bo efekt siedzi na
   przedmiocie plemienia. Inna możliwość: osobna nazwa cechy, co wymaga kodu. Zmiana: `content/plemiona/panorianie.md`.
 - **Najwierniejsi** (Smołycze i Rzeczniacy z tym pochodzeniem): karę do Hartu liczy liczba użyć, którą gracz

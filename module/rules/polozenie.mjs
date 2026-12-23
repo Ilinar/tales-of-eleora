@@ -30,7 +30,9 @@ const KAT_PELNEJ = 157.5, KAT_POL = 112.5;
 
 const n = v => Number(v) || 0;
 const kwadrat = siatka => (siatka?.typ ?? SIATKA_KWADRATOWA) === SIATKA_KWADRATOWA;
-const srodek = t => ({ x: n(t.x) + Math.max(1, n(t.w)) / 2, y: n(t.y) + Math.max(1, n(t.h)) / 2 });
+/** Środek żetonu; rozmiar 0 albo brak rozmiaru liczy się jak 1 pole (żeton 0,5 ma środek w połowie swojego boku). */
+const bok = v => n(v) > 0 ? n(v) : 1;
+const srodek = t => ({ x: n(t.x) + bok(t.w) / 2, y: n(t.y) + bok(t.h) / 2 });
 /** Prostokąt na kratce: zaokrąglony do całych pól, rozmiar co najmniej 1. */
 const naKratce = t => ({ x: Math.round(n(t.x)), y: Math.round(n(t.y)), w: Math.max(1, Math.round(n(t.w) || 1)), h: Math.max(1, Math.round(n(t.h) || 1)) });
 
@@ -57,7 +59,21 @@ export function odleglosc(a, b, siatka = {}) {
 /** Czy żetony sąsiadują (stoją na sąsiednich polach albo się nakładają). */
 export const sasiaduja = (a, b, siatka = {}) => kwadrat(siatka) ? odleglosc(a, b, siatka) <= 1 : odleglosc(a, b, siatka) < SASIEDZTWO_BEZ_SIATKI;
 
-/** Pola na metry (zwykle 1 pole = 1 m; skalę podaje scena). */
+/** Jednostki sceny, które są metrami (pole „jednostki siatki” sceny, małe litery). */
+const JEDNOSTKI_METRY = ["m", "m.", "metr", "metry", "metrów", "metrow", "meter", "meters", "metre", "metres"];
+
+/**
+ * Metry na jedno pole sceny. Zasady liczą odległość w metrach i polach zamiennie (1 pole = 1 m), więc scena w metrach
+ * daje swoją skalę, a scena w innych jednostkach (stopy, puste pole) liczy się jak w zasadach: 1 pole = 1 m.
+ * @param {number} odleglosc  odległość jednego pola (grid.distance)
+ * @param {string} jednostki  jednostki sceny (grid.units)
+ */
+export function metryNaPoleSceny(odleglosc, jednostki) {
+  const d = n(odleglosc);
+  return d > 0 && JEDNOSTKI_METRY.includes(String(jednostki ?? "").trim().toLowerCase()) ? d : 1;
+}
+
+/** Pola na metry (zwykle 1 pole = 1 m; skalę podaje scena, metryNaPoleSceny). */
 export const naMetry = (pola, siatka = {}) => n(pola) * (n(siatka.metryNaPole) || 1);
 
 /** Metry między żetonami dla „za każdy metr między tobą a przeciwnikiem” (METRY_MIEDZY_BEZ_POLA). */
@@ -77,10 +93,12 @@ export function zasiegBroni(tekst) {
 
 /**
  * Czy cel jest w zasięgu broni białej: odległość w polach razy metry na pole nie większa niż zasięg.
- * Bez siatki z zapasem pół pola (żetony rzadko stoją dokładnie co pole).
+ * Bez siatki z zapasem pół pola (żetony rzadko stoją dokładnie co pole). Sąsiad jest zawsze w zasięgu (także na scenie,
+ * na której pole ma więcej niż 1 m).
  * @param {number} zasieg  metry (zasięg broni z premiami)
  */
 export function wZasiegu(a, b, zasieg, siatka = {}) {
+  if (sasiaduja(a, b, siatka)) return true;
   const pola = odleglosc(a, b, siatka);
   const zapas = kwadrat(siatka) ? 0 : 0.5;
   return naMetry(pola, siatka) <= n(zasieg) + naMetry(zapas, siatka) + 1e-6;
@@ -98,13 +116,34 @@ export function zasiegZAtutow(efekty = [], rodzaje = []) {
     .reduce((s, e) => s + n(e.wartosc), 0);
 }
 
+/**
+ * Żetony, które liczą się na mapie: bez ukrytych przez MG (także u MG, żeby gracz i MG widzieli to samo). Dotyczy
+ * sąsiedztwa, flanki, Osaczenia i podpowiedzi celów; atakujący i wskazane cele liczą się zawsze.
+ * @param {{hidden?: boolean}[]} zetony  dokumenty żetonów albo obiekty z polem `document`
+ */
+export const widoczneZetony = (zetony = []) => zetony.filter(t => !(t?.document ?? t)?.hidden);
+
+/**
+ * Flanka w oknie ataku: z mapy albo Pełna z Przynęty (Sokolnik), wtedy lepsza z nich. `zPrzynety`: Pełną Flankę daje
+ * Przynęta (opis pozycji podaje Przynętę, a nie mapę).
+ * @param {"pelna"|"pol"|null} zMapy
+ * @param {boolean} przyneta
+ * @returns {{rodzaj: "pelna"|"pol"|null, zPrzynety: boolean}}
+ */
+export function flankaAtaku(zMapy, przyneta) {
+  const rodzaj = lepszaFlanka(zMapy ?? null, przyneta ? "pelna" : null);
+  return { rodzaj, zPrzynety: !!przyneta };
+}
+
 /** Lepsza z dwóch flank: Pełna przed Półflanką przed żadną. */
 export const lepszaFlanka = (a, b) => (a === "pelna" || b === "pelna") ? "pelna" : (a === "pol" || b === "pol") ? "pol" : null;
 
 /**
  * Pola Pełnej Flanki i Półflanki wokół celu na kratce. Pełna Flanka to pole przy celu w „centralnym punkcie
- * naprzeciwko” atakującego: odbijamy środek atakującego względem środka celu i bierzemy najbliższe pole wokół celu
- * (przy remisie każde z najbliższych). Półflanka to pola wokół celu, które stykają się bokiem z polem Pełnej Flanki.
+ * naprzeciwko” atakującego. Gdy atakujący stoi na wprost boku celu (dzieli z nim rząd albo kolumnę), są to pola
+ * po drugiej stronie celu w tych samych rzędach (kolumnach), także przy celu większym niż 1 pole. Inaczej (po skosie)
+ * odbijamy środek atakującego względem środka celu i bierzemy najbliższe pole wokół celu (przy remisie każde
+ * z najbliższych). Półflanka to pola wokół celu, które stykają się bokiem z polem Pełnej Flanki.
  * @returns {{pelna: {x:number, y:number}[], pol: {x:number, y:number}[]}}
  */
 export function polaFlanki(atak, cel) {
@@ -119,8 +158,16 @@ export function polaFlanki(atak, cel) {
       wokol.push({ x: i, y: j, d: Math.hypot(i + 0.5 - px, j + 0.5 - py) });
     }
   }
+  const a = naKratce(atak);
+  const zakres = (p1, d1, p2, d2) => { const z = []; for (let k = Math.max(p1, p2); k < Math.min(p1 + d1, p2 + d2); k++) z.push(k); return z; };
+  const rzedy = zakres(a.y, a.h, c.y, c.h), kolumny = zakres(a.x, a.w, c.x, c.w);
+  let naWprost = [];
+  if (rzedy.length && a.x + a.w <= c.x) naWprost = rzedy.map(j => ({ x: c.x + c.w, y: j }));
+  else if (rzedy.length && a.x >= c.x + c.w) naWprost = rzedy.map(j => ({ x: c.x - 1, y: j }));
+  else if (kolumny.length && a.y + a.h <= c.y) naWprost = kolumny.map(i => ({ x: i, y: c.y + c.h }));
+  else if (kolumny.length && a.y >= c.y + c.h) naWprost = kolumny.map(i => ({ x: i, y: c.y - 1 }));
   const min = Math.min(...wokol.map(p => p.d));
-  const pelna = wokol.filter(p => p.d <= min + 1e-6);
+  const pelna = naWprost.length ? wokol.filter(p => naWprost.some(q => q.x === p.x && q.y === p.y)) : wokol.filter(p => p.d <= min + 1e-6);
   const pol = wokol.filter(p => !pelna.includes(p) && pelna.some(f => Math.abs(f.x - p.x) + Math.abs(f.y - p.y) === 1));
   const bezD = l => l.map(({ x, y }) => ({ x, y }));
   return { pelna: bezD(pelna), pol: bezD(pol) };
@@ -208,7 +255,8 @@ export const dodajLiczbyPolozenia = (efekty = [], liczby = {}) =>
 /**
  * Żeton `p` wobec linii od żetonu `a` przez żeton `c` (Szpica, Przeszywające Pchnięcie, Na Przestrzał, Na Wylot).
  * `wzdluz`: odległość środka `p` od środka `a` wzdłuż linii (w polach, ujemna za plecami `a`), `wBok`: odsunięcie środka
- * `p` od linii, `naLinii`: linia przechodzi przez żeton `p` (odsunięcie najwyżej pół jego rozmiaru) przed `a`.
+ * `p` od linii, `naLinii`: linia przechodzi przez wnętrze żetonu `p` (także przez jego róg po skosie) przed `a`; linia,
+ * która tylko dotyka rogu, go nie obejmuje.
  * @returns {{wzdluz: number, wBok: number, naLinii: boolean}}
  */
 export function naLinii(a, c, p) {
@@ -217,7 +265,9 @@ export function naLinii(a, c, p) {
   if (!dl) return { wzdluz: 0, wBok: 0, naLinii: false };
   const wzdluz = ((P.x - A.x) * dx + (P.y - A.y) * dy) / dl;
   const wBok = Math.abs((P.x - A.x) * dy - (P.y - A.y) * dx) / dl;
-  return { wzdluz, wBok, naLinii: wzdluz > 0 && wBok <= Math.max(1, n(p.w), n(p.h)) / 2 + 1e-6 };
+  // Połowa szerokości prostokąta `p` w poprzek linii.
+  const polSzerokosci = (bok(p.w) * Math.abs(dy) + bok(p.h) * Math.abs(dx)) / dl / 2;
+  return { wzdluz, wBok, naLinii: wzdluz > 0 && wBok < polSzerokosci - 1e-6 };
 }
 
 /**

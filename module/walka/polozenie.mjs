@@ -4,11 +4,13 @@
  * zaznaczenia jak dotąd. System niczego nie przesuwa i niczego nie blokuje (śledzi, nie blokuje).
  *
  * Strony: sojusznicy to żetony o tym samym nastawieniu (disposition) co postać, przeciwnicy to żetony o nastawieniu
- * przeciwnym (wrogie wobec przyjaznych i odwrotnie; ukryte liczą się jak wrogie). Neutralni nie mają ani sojuszników,
- * ani przeciwników. Nieprzytomni się nie liczą.
+ * przeciwnym (wrogie wobec przyjaznych i odwrotnie; nastawienie „ukryte” liczy się jak wrogie). Neutralni nie mają ani
+ * sojuszników, ani przeciwników. Nieprzytomni się nie liczą, a żetony ukryte przez MG tylko jako atakujący albo wskazany
+ * cel (rules/polozenie.mjs → widoczneZetony).
+ * Odległość: metry na pole z jednostek sceny (rules/polozenie.mjs → metryNaPoleSceny).
  */
-import { SIATKA_KWADRATOWA, sasiaduja, odleglosc, metryMiedzy, flanka, lepszaFlanka, ileObok, osaczenie, ileFlankowanych,
-  PROG_OSACZENIA } from "../rules/polozenie.mjs";
+import { SIATKA_KWADRATOWA, sasiaduja, odleglosc, metryMiedzy, naMetry, flanka, lepszaFlanka, ileObok, osaczenie, ileFlankowanych,
+  PROG_OSACZENIA, metryNaPoleSceny, widoczneZetony } from "../rules/polozenie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
 
 /** Siatka bieżącej sceny: kwadratowa albo „brak” (bez siatki i heksy liczą się od środków żetonów). */
@@ -16,7 +18,8 @@ export function siatkaSceny() {
   const g = canvas?.grid;
   if (!g) return null;
   const typ = g.type === CONST.GRID_TYPES.SQUARE ? SIATKA_KWADRATOWA : g.type === CONST.GRID_TYPES.GRIDLESS ? "brak" : "heks";
-  return { typ, metryNaPole: Number(g.distance ?? canvas.scene?.grid?.distance) || 1, jednostka: jednostkaSiatki(g, typ) };
+  const metryNaPole = metryNaPoleSceny(g.distance ?? canvas.scene?.grid?.distance, g.units ?? canvas.scene?.grid?.units);
+  return { typ, metryNaPole, jednostka: jednostkaSiatki(g, typ) };
 }
 
 /** Piksele na jedno pole: na heksach odległość środków sąsiednich pól, gdzie indziej rozmiar pola. */
@@ -62,8 +65,8 @@ export function uzbrojony(aktor) {
     && i.system.kategoria !== "dystansowa" && !(i.system.rodzaje ?? []).includes("dystansowa"));
 }
 
-/** Żetony bieżącej sceny z aktorem, bez podanych. */
-const zetonySceny = (bez = []) => (canvas?.tokens?.placeables ?? []).filter(t => t.actor && !bez.includes(t));
+/** Żetony bieżącej sceny z aktorem, bez podanych i bez ukrytych przez MG. */
+const zetonySceny = (bez = []) => widoczneZetony(canvas?.tokens?.placeables ?? []).filter(t => t.actor && !bez.includes(t));
 
 /** Sojusznicy (to samo nastawienie) i przeciwnicy (przeciwne) żetonu, przytomni. */
 function strony(ja, bez = []) {
@@ -127,7 +130,7 @@ export function polozenieWobecCelu(aktor, cel, { wrecz = true } = {}) {
     const wilk = skrypt(aktor, "polflankaJakPelna");
     if (wilk && rodzaj === "pol") { rodzaj = "pelna"; opis = [opis, wilk.zrodlo].filter(Boolean).join(", "); }
   }
-  return { obok, pola, metry: Math.round(pola * siatka.metryNaPole * 10) / 10, metryMiedzy: metryMiedzy(A, C, siatka),
+  return { obok, pola, metry: Math.round(naMetry(pola, siatka) * 10) / 10, metryMiedzy: metryMiedzy(A, C, siatka),
     flanka: rodzaj, flankaOpis: opis, nieObokNaPoczatku: nieObokNaPoczatku(moj, C, siatka), siatka, A, C };
 }
 

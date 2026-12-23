@@ -4,7 +4,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { odleglosc, sasiaduja, metryMiedzy, naMetry, zasiegBroni, wZasiegu, zasiegZAtutow, polaFlanki, flanka, lepszaFlanka,
-  osaczenie, ileObok, ileFlankowanych, dodajLiczbyPolozenia, celeBezSasiada, PROG_OSACZENIA } from "../module/rules/polozenie.mjs";
+  osaczenie, ileObok, ileFlankowanych, dodajLiczbyPolozenia, celeBezSasiada, PROG_OSACZENIA, metryNaPoleSceny, widoczneZetony, flankaAtaku,
+  naLinii } from "../module/rules/polozenie.mjs";
+import { jedenZGrupy } from "../module/rules/atuty.mjs";
 import { liczbaZPamieci, potrzebujePamieci } from "../module/rules/pamiec.mjs";
 import { wlaczWarunki, wierszePuliZAtutow } from "../module/rules/atuty.mjs";
 import { WARUNKI_GDY, LICZNIKI_ZDARZEN, SKRYPTY_ATUTOW, maGdyPolozenia } from "../module/config.mjs";
@@ -79,11 +81,15 @@ test("flanka na kratce: Pełna naprzeciwko, Półflanka na polach obok niej", ()
 });
 
 test("flanka przy dużym celu: pola naprzeciwko wokół całego żetonu", () => {
-  // Cel 2×2 na (1,0); atakujący na lewo, przy górnej połowie (0,0): linia przez środek celu wychodzi w dolnej połowie
-  // po prawej, więc tam jest Pełna Flanka, a pole nad nią to Półflanka.
-  assert.equal(flanka(z(0, 0), z(1, 0, 2, 2), [z(3, 1)], K).rodzaj, "pelna");
-  assert.equal(flanka(z(0, 0), z(1, 0, 2, 2), [z(3, 0)], K).rodzaj, "pol");
+  // Cel 2×2 na (1,0); atakujący na lewo, przy górnej połowie (0,0): sojusznik na wprost w tym samym rzędzie po prawej
+  // stoi na Pełnej Flance, a pola nad nim i pod nim to Półflanka.
+  assert.equal(flanka(z(0, 0), z(1, 0, 2, 2), [z(3, 0)], K).rodzaj, "pelna");
+  assert.equal(flanka(z(0, 0), z(1, 0, 2, 2), [z(3, 1)], K).rodzaj, "pol");
   assert.equal(flanka(z(0, 0), z(1, 0, 2, 2), [z(1, 2)], K).rodzaj, null);
+  // Atakujący 2×2 przy celu 2×2 na wprost: oba pola po drugiej stronie są Pełną Flanką.
+  assert.equal(flanka(z(-2, 0, 2, 2), z(0, 0, 2, 2), [z(2, 1)], K).rodzaj, "pelna");
+  // Po skosie bez wspólnego rzędu i kolumny: róg naprzeciwko.
+  assert.equal(flanka(z(0, 3), z(1, 1, 2, 2), [z(3, 0)], K).rodzaj, "pelna");
 });
 
 test("flanka bez siatki z kąta, sojusznik musi stać przy celu", () => {
@@ -167,4 +173,53 @@ test("treść: skrypty i efekty zdolności z położenia", () => {
     "archetypy/kawalerzysta/harcownik.md", "archetypy/kawalerzysta/turak.md", "archetypy/alchemik/mazari.md",
     "archetypy/wladca-bestii/pan-kotow.md", "archetypy/wladca-bestii/psubrat.md", "archetypy/wladca-bestii/treser.md",
     "archetypy/wladca-bestii/_archetyp.md", "plemiona/rzeczniacy.md"]) assert.doesNotThrow(() => czytaj(p), p);
+});
+
+test("Przynęta przy Półflance z mapy: zaznaczona zostaje Pełna Flanka", () => {
+  const f = flankaAtaku("pol", true);
+  assert.deepEqual(f, { rodzaj: "pelna", zPrzynety: true });
+  const wiersze = jedenZGrupy([
+    { etykieta: "pol", aktywne: f.rodzaj === "pol", wyklucza: "flanka" },
+    { etykieta: "pelna", aktywne: f.rodzaj === "pelna", wyklucza: "flanka" }
+  ]);
+  assert.deepEqual(wiersze.map(w => w.aktywne), [false, true]);
+  assert.deepEqual(flankaAtaku("pol", false), { rodzaj: "pol", zPrzynety: false });
+  assert.deepEqual(flankaAtaku(null, false), { rodzaj: null, zPrzynety: false });
+});
+
+test("żetony ukryte przez MG nie liczą się na mapie", () => {
+  const widoczny = { document: { hidden: false } }, ukryty = { document: { hidden: true } };
+  assert.deepEqual(widoczneZetony([widoczny, ukryty]), [widoczny]);
+  assert.deepEqual(widoczneZetony([{ hidden: true }, { hidden: false }]), [{ hidden: false }]);
+});
+
+test("skala sceny: metry według jednostek, sąsiad zawsze w zasięgu broni białej", () => {
+  assert.equal(metryNaPoleSceny(1.5, "m"), 1.5);
+  assert.equal(metryNaPoleSceny(2, "Metry"), 2);
+  assert.equal(metryNaPoleSceny(5, "ft"), 1, "stopy: 1 pole = 1 m jak w zasadach");
+  assert.equal(metryNaPoleSceny(5, ""), 1);
+  assert.equal(metryNaPoleSceny(0, "m"), 1);
+  const S = { typ: "kwadrat", metryNaPole: 1.5 };
+  assert.equal(wZasiegu(z(0, 0), z(1, 0), 1, S), true, "sąsiad przy skali 1,5 m");
+  assert.equal(wZasiegu(z(0, 0), z(1, 1), 1, S), true, "sąsiad po skosie");
+  assert.equal(wZasiegu(z(0, 0), z(2, 0), 2, S), false, "2 pola to 3 m");
+  assert.equal(wZasiegu(z(0, 0), z(2, 0), 3, S), true);
+  assert.equal(wZasiegu(z(0, 0), z(1.2, 0), 1, { typ: "brak", metryNaPole: 1.5 }), true, "bez siatki sąsiad też");
+});
+
+test("linia: żeton przecięty po skosie przez róg leży na linii, dotknięty tylko w rogu nie", () => {
+  // Linia ze środka (0,0) przez środek celu (3,2): przecina pole (1,0) przy jego lewym dolnym rogu.
+  const l = naLinii(z(0, 0), z(3, 2), z(1, 0));
+  assert.ok(l.wBok > 0.5, "środek dalej niż pół pola od linii");
+  assert.equal(l.naLinii, true);
+  // Skos dokładnie przez rogi: pola obok przekątnej tylko jej dotykają.
+  assert.equal(naLinii(z(0, 0), z(2, 2), z(1, 1)).naLinii, true);
+  assert.equal(naLinii(z(0, 0), z(2, 2), z(1, 0)).naLinii, false);
+  assert.equal(naLinii(z(0, 0), z(3, 0), z(1, 1)).naLinii, false, "rząd obok");
+});
+
+test("żeton 0,5 bez siatki ma środek w połowie swojego boku", () => {
+  // Dwa żetony 0,5 obok siebie bez siatki: środki 0,5 pola od siebie.
+  assert.ok(Math.abs(odleglosc(z(0, 0, 0.5, 0.5), z(0.5, 0, 0.5, 0.5), B) - 0.5) < 1e-9);
+  assert.equal(naLinii(z(0, 0), z(4, 0), z(2, 0.6, 0.5, 0.5)).naLinii, false, "mały żeton nad linią");
 });

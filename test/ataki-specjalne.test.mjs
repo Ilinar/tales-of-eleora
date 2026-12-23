@@ -6,7 +6,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 import { naLinii, celeNaLinii } from "../module/rules/polozenie.mjs";
-import { efektyLinii, obrazeniaNaLinii, roleNaLinii } from "../module/rules/linia.mjs";
+import { policzObrazenia } from "../module/rules/obrazenia.mjs";
+import { efektyLinii, obrazeniaNaLinii, roleNaLinii, obrazeniaAtakuNaWylot, reakcjaNaLinii, strzalPrzezLinie } from "../module/rules/linia.mjs";
 import { limitCelowAtaku } from "../module/rules/atuty.mjs";
 import { zapiszTrafienie, trafieniaOd, kluczTury, kluczRundy } from "../module/rules/pamiec.mjs";
 import { efektyTrafien } from "../module/rules/skrypty.mjs";
@@ -105,4 +106,24 @@ test("treść: skrypty ataków specjalnych i Rozbicia stoją na swoich poziomach
     assert.equal(skryptPoziomu(`archetypy/${plik}`, nr), skrypt, plik);
     assert.ok(SKRYPTY_ATUTOW[skrypt], skrypt);
   }
+});
+
+test("linia strzału: tylko strzał bronią w kilka celów, nie rzut preparatem", () => {
+  assert.equal(strzalPrzezLinie({ wrecz: false, cele: 2 }), true);
+  assert.equal(strzalPrzezLinie({ wrecz: false, rzut: true, cele: 3 }), false, "Rzuć i Zmyłka w kilku przeciwników");
+  assert.equal(strzalPrzezLinie({ wrecz: true, cele: 2 }), false);
+  assert.equal(strzalPrzezLinie({ wrecz: false, cele: 1 }), false);
+});
+
+test("Na Wylot: połowa obrażeń ataku przed Pancerzem, bez nadwyżki i kar z atutów głównego celu", () => {
+  const glowne = policzObrazenia({ typ: "fizyczne", bazowe: 4, przebicie: 2, pancerz: 1, penetracja: 3, nadwyzka: 2, ochrona: { fizyczne: -1 } });
+  assert.equal(glowne.zNadwyzki, 4);
+  assert.equal(obrazeniaAtakuNaWylot(glowne), 6);
+  assert.equal(obrazeniaNaLinii("wylot", {}, { surowePierwszego: obrazeniaAtakuNaWylot(glowne) }), 3);
+});
+
+test("cel na linii strzału nie broni się, więc nie traci Reakcji", () => {
+  assert.equal(reakcjaNaLinii("przestrzal", "unik"), "brak");
+  assert.equal(reakcjaNaLinii("wylot", "parowanie"), "brak");
+  assert.equal(reakcjaNaLinii(undefined, "unik"), "unik");
 });

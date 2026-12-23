@@ -149,6 +149,8 @@
       "amunicja": "Pozostała amunicja",
       "brakCelu": "Brak celu. Zaznacz cel (T) przed atakiem, aby rozstrzygnąć obronę i obrażenia.",
       "czekaNaObrone": "Czeka na reakcję obrońcy…",
+      "naLinii": "Na linii strzału",
+      "naLiniiOpis": "Ta postać stoi na linii strzału, więc nie broni się i nie traci Reakcji. Kliknij, żeby policzyć jej obrażenia.",
       "trafienie": "Trafienie",
       "chybienie": "Chybienie",
       "przyPudle": "obrażenia przy chybieniu",
