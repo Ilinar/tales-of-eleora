@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   maCzasowy, poTurze, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, stanyEfektu, zmienListeStanow, rozlozPoziom,
-  juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, liczbaRazy, pomnozEfekt, ktoOdlicza, domyslnyKoniec, warunekZAtaku
+  juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, liczbaRazy, pomnozEfekt, ktoOdlicza, domyslnyKoniec, warunekZAtaku,
+  razyDlaCelu, obrazeniaNakladane
 } from "../module/rules/efekty-czasowe.mjs";
 import { STANY } from "../module/config.mjs";
 import { efektyAtutow, premieStatystyk } from "../module/rules/atuty.mjs";
@@ -190,4 +191,35 @@ test("Taniec Wiły działa jak okrzyk: Zaskoczenie znika na początku następnej
   assert.equal(c.tury, 1);
   assert.deepEqual(c.stany.map(s => s.stan), ["zaskoczenie"]);
   assert.deepEqual(ktoOdlicza({ koniec: c.koniec, uzywajacy: "Wila" }, ["Wila", "Cel"]), { kto: "Wila", moment: "poczatek" });
+});
+
+test("obrażenia i leczenie: efekt z samymi obrażeniami da się nałożyć, rosnące mnożą się", () => {
+  assert.equal(maCzasowy({ efekty: [], stany: [], obrazenia: [{ typ: "fizyczne", wartosc: 1 }] }), true);
+  assert.equal(rosnie({ obrazenia: [{ typ: "fizyczne", wartosc: 1, rosnie: true }] }), true);
+  assert.equal(rosnie({ obrazenia: [{ typ: "fizyczne", wartosc: 1 }] }), false);
+  const d = { efekty: [], stany: [], obrazenia: [
+    { typ: "obuchowe", wartosc: 2 }, { typ: "obuchowe", wartosc: 1, rosnie: true }, { typ: "leczenie", wartosc: 2, rosnie: true }
+  ] };
+  assert.deepEqual(pomnozEfekt(d, 3).obrazenia, [{ typ: "obuchowe", wartosc: 2 }, { typ: "obuchowe", wartosc: 3 }, { typ: "leczenie", wartosc: 6 }]);
+  assert.deepEqual(pomnozEfekt(d, 0).obrazenia, [{ typ: "obuchowe", wartosc: 2 }], "przy 0 rosnące odpadają");
+  assert.equal("obrazenia" in pomnozEfekt({ efekty: [], stany: [] }, 2), false, "bez obrażeń nie dopisuje pola");
+});
+
+test("obrażenia nakładane sumują się według typu i nieuniknionych, leczenie osobno", () => {
+  assert.deepEqual(obrazeniaNakladane([
+    { typ: "obuchowe", wartosc: 2 }, { typ: "obuchowe", wartosc: 3 }, { typ: "fizyczne", wartosc: 1, nieuniknione: true },
+    { typ: "fizyczne", wartosc: 0 }, { typ: "leczenie", wartosc: 2 }, { typ: "leczenie", wartosc: 1 }
+  ]), { obrazenia: [{ typ: "obuchowe", wartosc: 5, nieuniknione: false }, { typ: "fizyczne", wartosc: 1, nieuniknione: true }], leczenie: 3 });
+  assert.deepEqual(obrazeniaNakladane(), { obrazenia: [], leczenie: 0 });
+});
+
+test("liczba razy z danych ramki: ma pierwszeństwo przed kartą, człowiek może ją poprawić", () => {
+  assert.equal(ileRazy(null, {}, { razy: 2 }), 2, "karta efektów formuły bez rzutu");
+  assert.equal(ileRazy({ zaklecie: { wzmocnienia: 5 } }, {}, { razy: 1 }), 1);
+  assert.equal(ileRazy({ zaklecie: { wzmocnienia: 5 } }, {}, { razy: null }), 5, "ramka bez liczby: według karty");
+  assert.deepEqual(razyDlaCelu({ zKarty: 2, ramka: { razy: 2 } }), { razy: 2, reczny: true });
+  assert.deepEqual(razyDlaCelu({ zKarty: 2, ramka: { razy: 2 }, reczne: "3" }), { razy: 3, reczny: true });
+  assert.deepEqual(razyDlaCelu({ zKarty: 4, reczne: "1" }), { razy: 4, reczny: false }, "liczba z karty jest stała");
+  assert.deepEqual(razyDlaCelu({ zKarty: null }), { razy: 1, reczny: true });
+  assert.deepEqual(razyDlaCelu({ zKarty: null, reczne: "2" }), { razy: 2, reczny: true });
 });

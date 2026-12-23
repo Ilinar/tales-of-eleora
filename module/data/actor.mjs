@@ -2,7 +2,7 @@
  * Model danych postaci (typy „postac” i „bn”). Pola odwzorowują kartę z Roll20.
  * Wartości wyliczane (pule, Zdrowie, Obrona…) dopisuje rules/pochodne.mjs w prepareDerivedData.
  */
-import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, AKCJE_NA_TURE, REAKCJE_NA_TURE, dlaTowarzysza } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, AKCJE_NA_TURE, REAKCJE_NA_TURE, EMOCJE_PODSTAWOWE, dlaTowarzysza } from "../config.mjs";
 import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
 import { efektyAtutow, dzialaPrzedmiot, wlaczWarunki } from "../rules/atuty.mjs";
 import { liczbaLez } from "../rules/heroizm.mjs";
@@ -116,9 +116,25 @@ export class PostacData extends foundry.abstract.TypeDataModel {
         atrybut: tekst("wola"), umiejetnosc: tekst(""), atrybuty: atrybutyBonusowe(),
         bonusyMocy: bonusy(), mocMod: liczba(),
         atrybutKoncentracji: tekst("wola"), bonusyKoncentracji: bonusy(),
-        koncentracjaMod: liczba(),               // spada o 1 przy Inkantacji, zeruje go „Zamknięcie formuły”
+        koncentracjaMod: liczba(),               // spada przy Inkantacji, wraca do 0 po końcu albo Zerwaniu zaklęcia
         gesty: bonusy(), adnotacje: tekst(),
-        gestyGotowe: new f.BooleanField({ initial: false })  // użyto reakcji Magiczne Gesty przed Inkantacją
+        gestyGotowe: new f.BooleanField({ initial: false }),  // użyto reakcji Magiczne Gesty przed Inkantacją
+        // Trwające zaklęcie (docs/MAGIA-PROJEKT.md, część 2; rules/magia.mjs, walka/magia.mjs). `forma`: „” = nic
+        // nie trwa, inaczej klucz z config.FORMY_MAGII; `zrodlo`: id zaklęcia, formuły albo Inwokacji; `kroki`:
+        // kolejne Inkantacje; `wTurze`: czy w tej turze postaci była Inkantacja; `karta`: ile kroków objęła ostatnia
+        // karta efektów.
+        inkantacja: new f.SchemaField({
+          forma: tekst(""), zrodlo: tekst(), nazwa: tekst(),
+          kroki: new f.ArrayField(new f.SchemaField({
+            przedmiot: tekst(), nazwa: tekst(), rodzaj: tekst(), miejsce: liczba(0, { min: 0 }),
+            wzmocnienia: liczba(0, { min: 0 }), sukcesy: liczba(0, { min: 0 }), trudnosc: liczba(0, { min: 0 }),
+            udany: new f.BooleanField({ initial: true }), wiadomosc: tekst()
+          })),
+          wTurze: new f.BooleanField({ initial: false }),
+          karta: liczba(0, { min: 0 })
+        }),
+        // Skupiona Moc Dzikiej Magii w każdej emocji (config.EMOCJE_PODSTAWOWE).
+        emocje: new f.SchemaField(Object.fromEntries(EMOCJE_PODSTAWOWE.map(k => [k, liczba(0, { min: 0 })])))
       }),
       alchemia: new f.SchemaField({ mod: liczba() }),
 

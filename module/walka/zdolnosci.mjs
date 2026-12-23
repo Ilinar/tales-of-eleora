@@ -10,7 +10,7 @@ import { toAtak } from "../rules/zdolnosci.mjs";
 import { bronieDoAtaku } from "../rules/bron.mjs";
 import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
 import { testStatystyki } from "./testy.mjs";
-import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji } from "./magia.mjs";
+import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji, ofiarowanie } from "./magia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { uzyjPreparatu, uzyjReceptury, rzucPreparat } from "./preparaty.mjs";
 import { uzyjKomendy } from "./towarzysze.mjs";
@@ -232,7 +232,10 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   }
   await zaplacZDopiskiem();
 
+  // Ofiarowanie: Koncentracja rośnie przed Inkantacją; wynik dopisany do karty zdolności poniżej.
+  let dopisekMagii = "";
   switch (z.wywolanie) {
+    case "ofiarowanie": dopisekMagii = await ofiarowanie(aktor); break;
     case "przygotowanie": return aktor.przygotowanie();
     // Jeden zapis pamięci: „zaslona” razem z ulgami i użyciem pozycji.
     case "zaslona": return aktor.uzyjZaslony({ koszt: rodzaj, zdarzenia: [...zdarzeniaDzialania(co), zdarzenieUzycia(z.nazwa)] });
@@ -264,7 +267,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   const zaslona = zaslonaPrzyZdolnosci(aktor.system.skrypty ?? [], z.nazwa);
   if (zaslona) await aktor.update({ "system.zaslona.uzyta": true });
   return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga,
-    dopisek: zaslona ? game.i18n.format("EL.Atut.skrypty.zaslonaPrzyZdolnosci", { zrodlo: zaslona.zrodlo, wartosc: aktor.system.zaslona.wartosc }) : "" }));
+    dopisek: [zaslona ? game.i18n.format("EL.Atut.skrypty.zaslonaPrzyZdolnosci", { zrodlo: zaslona.zrodlo, wartosc: aktor.system.zaslona.wartosc }) : "", dopisekMagii]
+      .filter(Boolean).join(" ") }));
 }
 
 /**

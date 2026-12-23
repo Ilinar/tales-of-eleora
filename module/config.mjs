@@ -67,6 +67,12 @@ export const TYPY_OBRAZEN = {
 };
 
 /**
+ * Typy obrażeń w efekcie nakładanym (pole `czasowy.obrazenia`): typy z TYPY_OBRAZEN i `leczenie` (Magiczne Leczenie,
+ * rules/magia.mjs → leczenieMagiczne).
+ */
+export const TYPY_OBRAZEN_NAKLADANYCH = [...Object.keys(TYPY_OBRAZEN), "leczenie"];
+
+/**
  * Rodzaje (cechy) broni z karty Roll20. Pola liczbowe są używane przez automatykę:
  * - penetracja: punkty Pancerza ignorowane przy obrażeniach Fizycznych,
  * - stan + prog + poziom: po trafieniu za co najmniej `prog` obrażeń karta proponuje nałożenie `poziom` poziomów stanu
@@ -241,7 +247,8 @@ export const WYWOLANIA = {
   leczenie: "EL.Zdolnosc.wywolanie.leczenie",
   brawura: "EL.Zdolnosc.wywolanie.brawura",
   okrzyk: "EL.Zdolnosc.wywolanie.okrzyk",
-  uzyciePreparatu: "EL.Zdolnosc.wywolanie.uzyciePreparatu"
+  uzyciePreparatu: "EL.Zdolnosc.wywolanie.uzyciePreparatu",
+  ofiarowanie: "EL.Zdolnosc.wywolanie.ofiarowanie"
 };
 
 /** Zdrowie odzyskiwane działaniem „leczenie” (Łza Życia). */
@@ -384,6 +391,52 @@ export const dlaTowarzysza = e => !!TOWARZYSZ_EFEKTU[e?.towarzysz]?.includes(e?.
 export const ARCHETYP_TOWARZYSZY = "Władca Bestii";
 
 /**
+ * Liczby i tryby magii w jednym miejscu (docs/MAGIA-PROJEKT.md, część 4; opis dla autora w CONTRIBUTING.md).
+ * Wartości to stan strony zasad. Zmiany zapowiedziane przez autora włącza się tutaj, bez zmiany kodu.
+ */
+export const MAGIA = {
+  // Trudność przy Wzmocnieniach: "poziom" = +Poziom zaklęcia za każde Wzmocnienie (strona); "stala" = +wzmocnienieStale
+  // za każde (zapowiedź autora: 2). Dotyczy Arkanów i prostych zaklęć; Wiara i Emanacje nie podnoszą Trudności.
+  wzmocnienie: "poziom",
+  wzmocnienieStale: 2,
+  // Koncentracja w Mocy: "cala" = cała Koncentracja, ze znakiem (strona); "ujemna" = tylko kara przy Koncentracji
+  // poniżej 0 (zapowiedź autora).
+  koncentracjaWMocy: "cala",
+  // O ile spada Koncentracja po każdej akcji i reakcji Inkantacji.
+  spadekZaInkantacje: 1,
+  // O ile spada Koncentracja na końcu tury, w której trwało zaklęcie, a postać nie inkantowała.
+  spadekBezInkantacji: 1,
+  // O ile rośnie Koncentracja po Ofiarowaniu (Kapłan, Mnich, Biali Magowie).
+  ofiarowanie: 2,
+  // Arkana: obrażenia za każdy brakujący sukces nieudanego Słowa Mocy; skutek Zerwania: 3 nieuniknione Fizyczne.
+  arkana: { obrazeniaZaBrak: 1, zerwanie: { obrazenia: 3, typ: "fizyczne", nieuniknione: true } },
+  // Wiara: Trudność każdej Doksologii; Świętokradztwo: 1 poziom Zmęczenia.
+  wiara: { trudnoscDoksologii: 3, zerwanie: { stan: "zmeczenie", poziom: 1 } },
+  // Dzika Magia: skutek Zerwania to Wybuch Mocy (rzut w tabeli emocji).
+  emocje: { przesyceniaNaWzmocnienie: 3, zerwanie: { wybuch: true } },
+  // Nauka zaklęć: koszt w PD i atrybut, który musi być co najmniej równy poziomowi zaklęcia.
+  nauka: { pd: 5, atrybut: { arkana: "intelekt", wiara: "charyzma", emocje: "intuicja" } }
+};
+
+/**
+ * Formy magii (docs/MAGIA-PROJEKT.md, część 2). `archetypy`: archetypy, które pokazują sekcję formy na karcie;
+ * `typy`: typy przedmiotów tej formy (dochodzą w kolejnych partiach etapu 5); `slowa`: fragmenty pola „Typ magii”
+ * prostego zaklęcia (`zaklecie`, małe litery), po których system rozpoznaje jego formę (skutek nieudanej Inkantacji
+ * i Zerwania); `kolejnosc`: archetyp, który musi trzymać kolejność Wezwań w Litanii (Kapłan; Guślarz nie musi).
+ * Forma „proste” to dotychczasowe zaklęcie bez formuły.
+ */
+export const FORMY_MAGII = {
+  arkana: { etykieta: "EL.Magia.forma.arkana", archetypy: ["Mag"], typy: ["slowo", "formula"], slowa: ["arkan"] },
+  wiara: { etykieta: "EL.Magia.forma.wiara", archetypy: ["Kapłan", "Guślarz"], typy: ["modlitwa", "litania"],
+    slowa: ["wiar", "święt", "swiet", "litani"], kolejnosc: "Kapłan" },
+  emocje: { etykieta: "EL.Magia.forma.emocje", archetypy: ["Czarownik"], typy: ["emanacja", "piesn"], slowa: ["dzik", "emocj", "emanac"] },
+  proste: { etykieta: "EL.Magia.forma.proste", archetypy: [], typy: ["zaklecie"], slowa: [] }
+};
+
+/** Emocje Dzikiej Magii, w których postać skupia Moc (pole `system.magia.emocje`). */
+export const EMOCJE_PODSTAWOWE = ["gniew", "smutek", "strach", "radosc"];
+
+/**
  * Efekty atutów (punkty zaczepienia). Atut (Item „cecha”) ma listę efektów {rodzaj, cel, wartosc, …};
  * logika jest w rules/atuty.mjs. `cele` to dozwolone wartości pola `cel` (reakcja: cel = nazwa reakcji).
  */
@@ -395,7 +448,7 @@ export const EFEKTY_ATUTOW = {
   // czyli okno zaklęcia (walka/magia.mjs), np. Siła Mgły.
   pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", "magia", "hart", "zwinnosc", "odskok", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
-    "splendor", "inicjatywa", "heroizmSesji", "brawura", "ciezarPancerza", "zasiegDystansowy", "zasiegWrecz"] },
+    "splendor", "inicjatywa", "heroizmSesji", "brawura", "ciezarPancerza", "zasiegDystansowy", "zasiegWrecz", "koncentracja"] },
   // Limit na turę (Akcje, Reakcje) i limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3).
   limit:      { cele: ["akcje", "reakcje", "celowanie"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },

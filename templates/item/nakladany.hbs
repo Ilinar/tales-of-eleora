@@ -1,4 +1,4 @@
-{{!-- Efekt nakładany na cel: nazwa, czas, efekty, stany. Kontekst: pole „czasowy” z listami do edycji; sciezka: gdzie leży. --}}
+{{!-- Efekt nakładany na cel: nazwa, czas, efekty, stany, obrażenia i leczenie. Kontekst: pole „czasowy” z listami do edycji; sciezka: gdzie leży. --}}
 <details class="efekt-nakladany" data-id="{{sciezka}}">
   <summary>{{localize "EL.Efekt.nakladany"}}{{#if ma}}: <strong>{{opis}}</strong>{{/if}}</summary>
   <p class="wskazowka">{{localize "EL.Efekt.nakladanyOpis"}}</p>
@@ -11,4 +11,14 @@
   </div>
   {{> "systems/tales-of-eleora/templates/item/efekty.hbs"}}
   {{> "systems/tales-of-eleora/templates/item/stany.hbs" opcje=@root.opcjeStanow rosnie=true}}
+  <h4 data-tooltip="EL.Efekt.obrazeniaOpis">{{localize "EL.Efekt.obrazenia"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="{{sciezka}}.obrazenia" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+  {{#each obrazenia}}
+  <div class="wpis">
+    <select name="{{../sciezka}}.obrazenia.{{@index}}.typ">{{selectOptions @root.opcjeObrazenNakladanych selected=typ}}</select>
+    <input type="number" name="{{../sciezka}}.obrazenia.{{@index}}.wartosc" value="{{wartosc}}" min="0" data-tooltip="EL.Efekt.obrazeniaWartosc">
+    <label data-tooltip="EL.Efekt.nieuniknioneOpis"><input type="checkbox" name="{{../sciezka}}.obrazenia.{{@index}}.nieuniknione" {{checked nieuniknione}}> {{localize "EL.Efekt.nieuniknione"}}</label>
+    <label data-tooltip="{{@root.rosnieOpis}}"><input type="checkbox" name="{{../sciezka}}.obrazenia.{{@index}}.rosnie" {{checked rosnie}}> {{localize "EL.Efekt.rosnie"}}</label>
+    <a data-action="usunWpis" data-sciezka="{{../sciezka}}.obrazenia" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+  </div>
+  {{/each}}
 </details>

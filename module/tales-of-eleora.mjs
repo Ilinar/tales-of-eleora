@@ -25,6 +25,7 @@ import { wczytajPodstawoweAkcje } from "./walka/zdolnosci.mjs";
 import { zarejestrujEfektyCzasowe, podepnijNakladanie, zarejestrujHookiEfektow } from "./walka/efekty-czasowe.mjs";
 import { zarejestrujPamiec } from "./walka/pamiec.mjs";
 import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi, odnowWiez } from "./walka/towarzysze.mjs";
+import { zarejestrujMagie, podepnijSkutekMagii } from "./walka/magia.mjs";
 import { TWORZENIE_DOMYSLNE } from "./rules/tworzenie.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
@@ -149,6 +150,7 @@ Hooks.once("init", () => {
   zarejestrujEfektyCzasowe();
   zarejestrujPamiec();
   zarejestrujTowarzyszy();
+  zarejestrujMagie();
   zarejestrujNowaPostac();
   zarejestrujEksport();
 
@@ -183,6 +185,8 @@ Hooks.on("renderChatMessageHTML", podepnijKarte);
 Hooks.on("renderChatMessageHTML", podepnijRane);
 Hooks.on("renderChatMessageHTML", podepnijNakladanie);
 Hooks.on("renderChatMessageHTML", podepnijWiez);
+// Przyciski skutku Zerwania zaklęcia i nieudanego słowa (walka/magia.mjs).
+Hooks.on("renderChatMessageHTML", podepnijSkutekMagii);
 // Śmierć jednej strony Więzi Empatycznej: przyciski obrażeń i testu Woli dla drugiej (walka/towarzysze.mjs).
 Hooks.on("createActiveEffect", smiercWiezi);
 // Uleczona strona więzi znów może zginąć z ogłoszeniem (flaga „smiercWiezi”).

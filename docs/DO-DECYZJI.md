@@ -48,6 +48,19 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   obok nazwy na liście. Inna możliwość: grupa w nawiasie w nazwie. Zmiana: pliki w `content/arkana/`.
 - **Inkantacja w reakcji**: wybrano przyciski A i R przy każdej Inkantacji, bez sprawdzania, czy zdolność na to
   pozwala. Inna możliwość: przycisk R tylko przy zdolności, która pozwala. Zmiana: szablony sekcji.
+- **Forma prostego zaklęcia** (przedmiot `zaklecie`): system rozpoznaje ją po fragmentach pola „Typ magii”; przy
+  nieznanym typie nieudana Inkantacja i Zerwanie nie mają skutku. Inna możliwość: pole wyboru formy w zaklęciu.
+  Zmiana: `FORMY_MAGII` w `module/config.mjs` i `formaZTypuMagii` w `module/rules/magia.mjs`.
+- **Mocniejszy efekt nałożony ponownie**: obrażeń i leczenia nie zadaje się drugi raz. Inna możliwość: zadać
+  różnicę. Zmiana: `nalozNaAktora` w `module/walka/efekty-czasowe.mjs`.
+- **Liczba „razy” z ramki** wypełnia pole „Ile razy”, gracz może ją zmienić (darmowe Wzmocnienia), a ramkę nakłada
+  się raz na cel. Zmiana: `razyDlaCelu` w `module/rules/efekty-czasowe.mjs`.
+- **„Zakończ zaklęcie”** (dawniej „Resetuj Koncentrację”) zeruje też ręczny modyfikator Koncentracji, tak jak dawny
+  reset. Inna możliwość: osobne pole na ręczną zmianę. Zmiana: `zmianyKoncaZaklecia` w `module/rules/magia.mjs`.
+- **Druga tura bestii** liczy się jako osobna tura, więc Koncentracja może spaść dwa razy w rundzie. Zmiana:
+  `koniecTuryMagii` w `module/walka/magia.mjs`.
+- **Podpowiedź przy Wzmocnieniach**: przy zmianie `MAGIA.wzmocnienie` na „stala” trzeba też poprawić tekst
+  `EL.Magia.wzmocnieniaOpis` w `lang/pl.json`, bo mówi „o Poziom zaklęcia”.
 
 ## Zdolności typów
 

@@ -1,14 +1,15 @@
 /**
  * Efekty czasowe: Item „efekt” na postaci, który działa przez kilka tur i sam znika (np. zaklęcie: −4 Obrony na 2 tury).
- * Zaklęcie, okrzyk, receptura, atut, zdolność i broń opisują go w polu `czasowy` { nazwa, tury, efekty, stany }.
- * Część efektów i stanów może rosnąć z wynikiem (`rosnie`): mnoży ją liczba Zaliczeń, Wzmocnień albo przebić.
+ * Zaklęcie, okrzyk, receptura, atut, zdolność i broń opisują go w polu `czasowy` { nazwa, tury, efekty, stany, obrazenia }.
+ * `obrazenia` (i leczenie) zadaje samo nałożenie, bez wpisu na postaci.
+ * Część efektów, stanów i obrażeń może rosnąć z wynikiem (`rosnie`): mnoży ją liczba Zaliczeń, Wzmocnień albo przebić.
  * Bez globali Foundry (testy w Node).
  */
 import { efektOkrzyku } from "./magia.mjs";
 import { CELOWANIE_BEZ_LICZBY } from "../config.mjs";
 
-/** Czy przedmiot ma co nałożyć na cel (efekty albo stany). */
-export const maCzasowy = czasowy => !!(czasowy?.efekty?.length || czasowy?.stany?.length);
+/** Czy przedmiot ma co nałożyć na cel (efekty, stany albo obrażenia i leczenie). */
+export const maCzasowy = czasowy => !!(czasowy?.efekty?.length || czasowy?.stany?.length || czasowy?.obrazenia?.length);
 
 /**
  * Efekty z mnożnikiem `naPoziom` przeliczone na stałą wartość: liczy się atrybut rzucającego, nie celu.
@@ -141,7 +142,7 @@ export const bezLiczby = e => BEZ_LICZBY.includes(e.rodzaj) || (e.rodzaj === "ce
 const efektRosnie = e => !!e.rosnie && !BEZ_LICZBY.includes(e.rodzaj);
 
 /** Czy coś w efekcie rośnie z wynikiem. */
-export const rosnie = d => !!(d?.efekty?.some(efektRosnie) || d?.stany?.some(s => s.rosnie));
+export const rosnie = d => !!(d?.efekty?.some(efektRosnie) || d?.stany?.some(s => s.rosnie) || d?.obrazenia?.some(o => o.rosnie));
 
 /**
  * Czy efekt z tej wiadomości ma już na celu wynik co najmniej tak dobry jak `razy`. Zapis bez mnożnika (efekt bez
@@ -160,13 +161,17 @@ export function nalozonoCoNajmniej(nalozono = [], cel, nr = 0, razy = null) {
 }
 
 /**
- * Ile razy działa rosnąca część efektu, według karty czatu: okrzyk – Zaliczenia, zaklęcie – Wzmocnienia,
- * atak – przebicia tego celu (co `coIle`). Null: karta tego nie mówi (wiadomość bez rzutu, okrzyk bez liczenia
- * sukcesów, cel spoza ataku), więc liczbę podaje człowiek.
+ * Ile razy działa rosnąca część efektu. Liczba zapisana przy rzucie w danych ramki „Nałóż” (`razy`: Wzmocnienia
+ * słowa, Wzmocnienia z sukcesów Wiary, przebicia Pieśni) ma pierwszeństwo, także na karcie bez rzutu (karta efektów
+ * formuły). Inaczej według karty czatu: okrzyk – Zaliczenia, zaklęcie – Wzmocnienia, atak – przebicia tego celu
+ * (co `coIle`). Null: karta tego nie mówi (wiadomość bez rzutu, okrzyk bez liczenia sukcesów, cel spoza ataku),
+ * więc liczbę podaje człowiek.
  * @param {object|null} karta  dane karty czatu
  * @param {{sukcesy?: number, przebicie?: number|null, coIle?: number}} wynik
+ * @param {{razy?: number|null}|null} [ramka]  dane ramki „Nałóż”
  */
-export function ileRazy(karta, { sukcesy = 0, przebicie = null, coIle = 1 } = {}) {
+export function ileRazy(karta, { sukcesy = 0, przebicie = null, coIle = 1 } = {}, ramka = null) {
+  if (Number.isInteger(ramka?.razy)) return Math.max(0, ramka.razy);
   if (!karta) return null;
   if (karta.okrzyk) return karta.okrzyk.wymagane > 0 ? efektOkrzyku(sukcesy, karta.okrzyk.wymagane) : null;
   if (karta.zaklecie) return Math.max(0, Math.floor(Number(karta.zaklecie.wzmocnienia) || 0));
@@ -177,16 +182,30 @@ export function ileRazy(karta, { sukcesy = 0, przebicie = null, coIle = 1 } = {}
   return null;
 }
 
-/** Liczba wpisana przez człowieka: całkowita od 0 do 99, bez niej 1. */
-export function liczbaRazy(v) {
+/** Liczba wpisana przez człowieka: całkowita od 0 do 99, bez niej `domyslna` (1). */
+export function liczbaRazy(v, domyslna = 1) {
   const n = Math.floor(Number(v));
-  return v === "" || v === null || v === undefined || !Number.isFinite(n) ? 1 : Math.min(99, Math.max(0, n));
+  return v === "" || v === null || v === undefined || !Number.isFinite(n) ? domyslna : Math.min(99, Math.max(0, n));
+}
+
+/**
+ * Mnożnik dla jednego celu i czy człowiek może go zmienić (pole „Ile razy” przy ramce). Liczba z danych ramki
+ * (`razy`) wypełnia pole, ale człowiek może ją poprawić (darmowe Wzmocnienia); liczba z karty (Zaliczenia, przebicia)
+ * jest stała; bez obu liczy się liczba wpisana albo 1.
+ * @param {{zKarty: number|null, ramka?: {razy?: number|null}|null, reczne?: *}} o  `zKarty`: wynik ileRazy,
+ *   `reczne`: wartość pola „Ile razy” (pusta: bez zmiany)
+ * @returns {{razy: number, reczny: boolean}}
+ */
+export function razyDlaCelu({ zKarty = null, ramka = null, reczne = null } = {}) {
+  if (Number.isInteger(ramka?.razy)) return { razy: liczbaRazy(reczne, Math.max(0, ramka.razy)), reczny: true };
+  if (zKarty !== null && zKarty !== undefined) return { razy: zKarty, reczny: false };
+  return { razy: liczbaRazy(reczne), reczny: true };
 }
 
 /**
  * Efekt z rosnącą częścią pomnożoną `razy` razy. Przy 0 rosnące wpisy odpadają, poziom stanu nie przekracza limitu.
- * Wynik nie ma pola `rosnie`: na karcie celu są gotowe liczby.
- * @param {{efekty?: object[], stany?: object[]}} d
+ * Obrażenia i leczenie z `rosnie` mnożą się tak samo. Wynik nie ma pola `rosnie`: na karcie celu są gotowe liczby.
+ * @param {{efekty?: object[], stany?: object[], obrazenia?: object[]}} d
  * @param {number} razy
  * @param {Record<string, {max: number}>} definicje  config.STANY
  */
@@ -199,7 +218,30 @@ export function pomnozEfekt(d, razy, definicje = {}) {
     });
   const stany = (d.stany ?? []).filter(s => !s.rosnie || ile)
     .map(({ rosnie, ...s }) => rosnie ? { ...s, poziom: Math.min(definicje[s.stan]?.max ?? Infinity, s.poziom * ile) } : s);
-  return { ...d, efekty, stany };
+  const obrazenia = (d.obrazenia ?? []).filter(o => !o.rosnie || ile)
+    .map(({ rosnie, ...o }) => rosnie ? { ...o, wartosc: (Number(o.wartosc) || 0) * ile } : o);
+  return { ...d, efekty, stany, ...(d.obrazenia ? { obrazenia } : {}) };
+}
+
+/**
+ * Obrażenia i leczenie z efektu nakładanego, zsumowane: obrażenia według typu i tego, czy są nieuniknione (każda
+ * pozycja przechodzi osobno przez Pancerz albo Odporność celu), leczenie jedną liczbą. Pozycje z 0 odpadają.
+ * @param {{typ: string, wartosc: number, nieuniknione?: boolean}[]} lista  `obrazenia` po pomnozEfekt
+ * @returns {{obrazenia: {typ: string, wartosc: number, nieuniknione: boolean}[], leczenie: number}}
+ */
+export function obrazeniaNakladane(lista = []) {
+  const obrazenia = [];
+  let leczenie = 0;
+  for (const o of lista ?? []) {
+    const wartosc = Math.max(0, Math.floor(Number(o.wartosc) || 0));
+    if (!wartosc) continue;
+    if (o.typ === "leczenie") { leczenie += wartosc; continue; }
+    const nieuniknione = !!o.nieuniknione;
+    const jest = obrazenia.find(x => x.typ === o.typ && x.nieuniknione === nieuniknione);
+    if (jest) jest.wartosc += wartosc;
+    else obrazenia.push({ typ: o.typ, wartosc, nieuniknione });
+  }
+  return { obrazenia, leczenie };
 }
 
 /* ---------- Stany z efektów ---------- */

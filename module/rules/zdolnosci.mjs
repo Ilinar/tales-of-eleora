@@ -97,7 +97,9 @@ export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty
   // Oplucie (Mazari, Droga Żaba): ramka „(reakcja)” bez słowa „Atak”, a to Atak Wręcz trucizną.
   "Oplucie": "atak",
   // Zamęt (Herold, Wichrzyciel): Okrzyk w ramach reakcji; okno Okrzyku z kosztem ramki (Wieczny Zamęt: ulga).
-  "Zamęt": "okrzyk" };
+  "Zamęt": "okrzyk",
+  // Ofiarowanie (Kapłan, Mnich, Biali Magowie): Koncentracja +2 przed Inkantacją (walka/magia.mjs).
+  "Ofiarowanie": "ofiarowanie" };
 
 /**
  * Pozycja listy akcji z efektu „darmowe” (config.DARMOWE_DZIALANIA): nazwa (z efektu albo atutu), koszt „darmowa”

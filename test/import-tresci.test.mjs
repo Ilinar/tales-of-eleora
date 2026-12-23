@@ -86,6 +86,28 @@ test("efekt czasowy ze stanami i efektami wraca bez zmian", t => {
   assert.equal(d.system.umiejetnosc, "");
 });
 
+test("obrażenia i leczenie w efekcie nakładanym wracają z Foundry bez zmian", t => {
+  const dir = katalog(t);
+  const zFoundry = [
+    { typ: "obuchowe", wartosc: 2, rosnie: false, nieuniknione: false },
+    { typ: "obuchowe", wartosc: 1, rosnie: true, nieuniknione: false },
+    { typ: "fizyczne", wartosc: 3, rosnie: false, nieuniknione: true },
+    { typ: "leczenie", wartosc: 2, rosnie: false, nieuniknione: false }
+  ];
+  const zaklecie = { name: "Uderzenie", type: "zaklecie", system: { opis: "", typMagii: "Arkana", poziom: 1, trudnosc: 1, wzmocnienia: 0, mod: 0,
+    czasowy: czasowy({ obrazenia: zFoundry }) } };
+  const r = importuj(eksport(zaklecie), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  assert.deepEqual(czytaj(dir, r.zapisane[0]).system.czasowy, czasowy({
+    obrazenia: [{ typ: "obuchowe", wartosc: 2 }, { typ: "obuchowe", wartosc: 1, rosnie: true }, { typ: "fizyczne", wartosc: 3, nieuniknione: true }, { typ: "leczenie", wartosc: 2 }]
+  }));
+  const plik = c => dokument("zaklecia/x.md", { naglowek: { typ: "zaklecie", nazwa: "X", czasowy: c }, opis: "" });
+  assert.throws(() => plik({ obrazenia: [{ typ: "ogien", wartosc: 1 }] }), /nieznany typ „ogien”/);
+  assert.throws(() => plik({ obrazenia: [{ typ: "leczenie", wartosc: 1, nieuniknione: true }] }), /tylko przy obrażeniach/);
+  assert.throws(() => plik({ obrazenia: [{ typ: "fizyczne", ile: 1 }] }), /nieznane pole „ile”/);
+  assert.throws(() => plik({ obrazenia: { typ: "fizyczne" } }), /muszą być listą/);
+});
+
 test("atut z pieniędzmi i rzeczami wraca z Foundry bez zmian, a pusty nie zostawia pola w pliku", t => {
   const dir = katalog(t);
   const pusty = { sakiewka: "", gryfy: 0, grosze: 0, zakupy: "", limitGryfow: 0, umiejetnosci: [], daje: [], zabiera: [], bezEkwipunku: false };
@@ -109,7 +131,7 @@ test("pole czasowy w pliku: błędy po polsku", () => {
   assert.throws(() => plik({ stany: [{ stan: "szal", tury: 2 }] }), /ma tylko krwawienie/);
   assert.throws(() => plik({ efekty: [{ pula: "ataki" }] }), /czasowy: efekty, pozycja 1/);
   assert.throws(() => plik({ tury: -1, stany: [{ stan: "szal" }] }), /tury/);
-  assert.throws(() => plik({ tury: 2 }), /podaj „efekty” albo „stany”/);
+  assert.throws(() => plik({ tury: 2 }), /podaj „efekty”, „stany” albo „obrazenia”/);
   assert.throws(() => plik({ czas: 2 }), /nieznane pole „czas”/);
 });
 

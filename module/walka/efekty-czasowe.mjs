@@ -5,8 +5,11 @@
 import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, STANY, TYPY_OBRAZEN, WARTOSCI_UZYWAJACEGO } from "../config.mjs";
 import {
   maCzasowy, poTurze, ktoOdlicza, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy,
-  liczbaRazy, pomnozEfekt, warunekZAtaku, wartosciUzywajacego, koniecPrzyUzyciu
+  liczbaRazy, pomnozEfekt, warunekZAtaku, wartosciUzywajacego, koniecPrzyUzyciu, razyDlaCelu, obrazeniaNakladane
 } from "../rules/efekty-czasowe.mjs";
+import { policzObrazenia } from "../rules/obrazenia.mjs";
+import { ochronaZAtutow } from "../rules/atuty.mjs";
+import { leczenieMagiczne } from "../rules/magia.mjs";
 import { koniecZeSkryptow } from "../rules/skrypty.mjs";
 import { daneKrwawienia } from "../rules/krwawienie.mjs";
 import { puleAtrybutow } from "../rules/atuty.mjs";
@@ -80,8 +83,13 @@ export function opisCzasuEfektu(system) {
  * `liczy`: uuid postaci, której tura odlicza efekt. Przy `turaBiezaca` zostaje puste, bo tę postać (tę, która ma turę)
  * ustala dopiero kliknięcie „Nałóż” (koniecWChwiliNalozenia). Skrypt postaci może zmienić koniec efektu zdolności
  * (Mistrzowska Obrona).
+ * `razy`: ile razy rośnie część z `rosnie`, zapisane przy rzucie (Wzmocnienia słowa, z sukcesów Wiary, przebicia
+ * Pieśni); wypełnia pole „Ile razy”, które człowiek może poprawić. `obrazenia`: obrażenia i leczenie przy nałożeniu.
+ * @param {Actor} aktor
+ * @param {Item} item
+ * @param {{razy?: number|null}} [o]
  */
-export function daneNakladania(aktor, item) {
+export function daneNakladania(aktor, item, { razy = null } = {}) {
   const czasowy = item?.system?.czasowy;
   if (!maCzasowy(czasowy)) return null;
   const zeSkryptu = item.type === "zdolnosc" ? koniecZeSkryptow(aktor.system?.skrypty ?? [], item.name) : null;
@@ -91,6 +99,7 @@ export function daneNakladania(aktor, item) {
   return {
     nazwa: czasowy.nazwa || item.name, img: item.img, klucz: item.uuid, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${item.name}`,
     tury: czasowy.tury, koniec, liczy, coIle: czasowy.coIle ?? 1, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy.efekty), pule), stany: foundry.utils.deepClone(czasowy.stany),
+    obrazenia: foundry.utils.deepClone(czasowy.obrazenia ?? []), ...(Number.isInteger(razy) ? { razy: Math.max(0, razy) } : {}),
     ...(item.type === "bron" ? { bron: true, prog: item.system.progEfektu } : {}),
     cele: [...game.user.targets].filter(t => t.actor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }))
   };
@@ -111,13 +120,23 @@ const krwawi = s => s.stan === "krwawienie";
 /** Stany, które trwają tyle co efekt. Krwawienie ma własny czas. */
 const stanyZEfektem = d => d.stany.filter(s => !krwawi(s) && s.stan in STANY);
 
-/** Co nakłada przedmiot, słowami: efekty i stany ze wspólnym czasem, potem Krwawienia. */
+/** Obrażenia i leczenie efektu słowami: „2 Obuchowe, 3 Fizyczne (nieuniknione), Leczenie 2”. */
+function opisObrazen(lista = []) {
+  return (lista ?? []).filter(o => o.wartosc > 0 || o.rosnie).map(o => {
+    if (o.typ === "leczenie") return F("EL.Efekt.leczenieOpis", { ile: o.wartosc });
+    const tekst = `${o.wartosc} ${L(TYPY_OBRAZEN[o.typ] ?? o.typ)}`;
+    return o.nieuniknione ? `${tekst} (${L("EL.Efekt.nieuniknione")})` : tekst;
+  }).join(", ");
+}
+
+/** Co nakłada przedmiot, słowami: obrażenia, efekty i stany ze wspólnym czasem, potem Krwawienia. */
 function opisNakladania(d, krwawienia = d.stany.filter(krwawi)) {
+  const obrazenia = opisObrazen(d.obrazenia);
   const wspolne = [opisEfektow(d.efekty), opisStanow(stanyZEfektem(d))].filter(Boolean);
   // Przed kliknięciem „Nałóż” nie wiadomo, czyja tura odliczy `turaBiezaca`: opis mówi „na koniec bieżącej tury”.
   const czas = d.koniec === "turaBiezaca" && !d.liczy && d.tury > 0 ? `${opisTur(d.tury)} (${L("EL.Efekt.koniecOpcja.turaBiezaca")})`
     : opisCzasu(d, nazwaAktora(d.liczy || d.aktor));
-  return [wspolne.length ? [...wspolne, czas].join(", ") : "", ...krwawienia.map(opisStanu)].filter(Boolean).join("; ");
+  return [obrazenia, wspolne.length ? [...wspolne, czas].join(", ") : "", ...krwawienia.map(opisStanu)].filter(Boolean).join("; ");
 }
 
 /**
@@ -136,6 +155,9 @@ const nazwaAktora = uuid => (uuid && fromUuidSync(uuid, { strict: false })?.name
 const daneZWiadomosci = message =>
   listaNakladania(message?.getFlag(SYSTEM_ID, "karta")?.nakladanie ?? message?.getFlag(SYSTEM_ID, "nakladanie"));
 
+/** Czy po przeliczeniu nie zostało nic do nałożenia (efekty, stany, obrażenia i leczenie). */
+const pustyEfekt = d => !d.efekty?.length && !d.stany?.length && !obrazeniaNakladane(d.obrazenia).obrazenia.length && !obrazeniaNakladane(d.obrazenia).leczenie;
+
 /**
  * Efekt dla jednego celu po przeliczeniu rosnącej części według aktualnej karty (Zaliczenia, Wzmocnienia, przebicia).
  * `reczny`: karta nie mówi ile razy, więc liczy się liczba podana przez człowieka (`reczne`, bez niej 1).
@@ -143,7 +165,7 @@ const daneZWiadomosci = message =>
  * @returns {{dane: object, razy: number|null, reczny: boolean, klucz: string, pusty: boolean}}
  */
 function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
-  if (!rosnie(d)) return { dane: d, razy: null, reczny: false, klucz: kluczNalozenia(cel, nr), pusty: false };
+  if (!rosnie(d)) return { dane: d, razy: null, reczny: false, klucz: kluczNalozenia(cel, nr), pusty: pustyEfekt(d) };
   const karta = message?.getFlag(SYSTEM_ID, "karta") ?? null;
   const ocena = karta ? ocenKarte(karta) : null;
   let przebicie = null;
@@ -152,10 +174,11 @@ function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
     const wynik = wynikCelu(karta, celAtaku, ocena);
     if (wynik) przebicie = wynik.trafienie ? wynik.przebicie : 0;
   }
-  const zKarty = ileRazy(karta, { sukcesy: ocena?.sukcesy ?? 0, przebicie, coIle: d.coIle });
-  const razy = zKarty ?? liczbaRazy(reczne);
+  const zKarty = ileRazy(karta, { sukcesy: ocena?.sukcesy ?? 0, przebicie, coIle: d.coIle }, d);
+  // Liczba zapisana w ramce (`razy`) wypełnia pole „Ile razy”, ale człowiek może ją poprawić.
+  const { razy, reczny } = razyDlaCelu({ zKarty, ramka: d, reczne });
   const dane = pomnozEfekt(d, razy, STANY);
-  return { dane, razy, reczny: zKarty === null, klucz: kluczNalozenia(cel, nr, zKarty), pusty: !dane.efekty.length && !dane.stany.length };
+  return { dane, razy, reczny, klucz: kluczNalozenia(cel, nr, reczny ? null : zKarty), pusty: pustyEfekt(dane) };
 }
 
 /**
@@ -215,15 +238,46 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: 
   // Czwarte Krwawienie się nie nakłada, więc nie trafia do opisu; gdy nic nie weszło, przycisk zostaje.
   const krwawienia = [];
   if (!ponownie) for (const s of d.stany.filter(krwawi)) if (await aktor.nalozKrwawienie(s)) krwawienia.push(s);
-  if (!maWpis && !krwawienia.length && !ponownie) return false;
+  // Obrażenia i leczenie (zaklęcia): od razu, bez wpisu na postaci. Przy ponownym nałożeniu mocniejszego wyniku
+  // drugi raz nie dochodzą, tak jak Krwawienia.
+  const zadane = ponownie ? false : await zadajObrazeniaEfektu(aktor, d);
+  if (!maWpis && !krwawienia.length && !zadane && !ponownie) return false;
   if (maWpis || krwawienia.length) {
     const e = foundry.utils.escapeHTML;
-    await naCzat(F("EL.Efekt.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), opis: e(opisNakladania(d, krwawienia)) }),
+    // Obrażenia mają własny komunikat (aktor.zadajObrazenia, Magiczne Leczenie).
+    await naCzat(F("EL.Efekt.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), opis: e(opisNakladania({ ...d, obrazenia: [] }, krwawienia)) }),
       // Samoczynnie po rzucie ukrytym: komunikat widzą tylko ci, którzy widzą rzut.
       { aktor, whisper: samo && message.whisper.length ? [...message.whisper] : null });
     if (!ponownie) await zapiszSojusznikaOkrzyku(d, aktor);
   }
   await wykonaj("nalozono", { wiadomosc: message.id, klucz: kluczWiadomosci }, message.isOwner);
+  return true;
+}
+
+/**
+ * Obrażenia i leczenie z efektu nakładanego (pole `czasowy.obrazenia`). Obrażenia przechodzą przez Pancerz, Odporność
+ * i ochronę z atutów celu (rules/obrazenia.mjs → policzObrazenia), chyba że są nieuniknione; potem aktor.zadajObrazenia.
+ * Leczenie dolicza się do Magicznego Leczenia (rules/magia.mjs → leczenieMagiczne) i nie leczy ponad jego limit.
+ * @returns {Promise<boolean>} czy coś zadano albo wyleczono (albo choć próbowano: limit leczenia też jest wynikiem)
+ */
+export async function zadajObrazeniaEfektu(aktor, d) {
+  const { obrazenia, leczenie } = obrazeniaNakladane(d.obrazenia);
+  if (!obrazenia.length && !leczenie) return false;
+  const s = aktor.system;
+  if (obrazenia.length) {
+    const wspolne = { pancerz: s.pancerz?.wartosc ?? 0, odpornosc: s.odpornosc?.wartosc ?? 0, oszolomiony: aktor.maStan?.("oszolomienie") ?? false,
+      ochrona: ochronaZAtutow(s.atuty ?? []) };
+    const lista = obrazenia.map(o => policzObrazenia({ ...wspolne, typ: o.typ, bazowe: o.wartosc, nieuniknione: o.nieuniknione }));
+    await aktor.zadajObrazenia(lista, { zrodlo: d.zrodlo ?? d.nazwa });
+  }
+  if (leczenie) {
+    const z = aktor.system.zdrowie;
+    const w = leczenieMagiczne({ max: z.max, magia: z.magia, fizyczne: z.fizyczne, obuchowe: z.obuchowe }, leczenie);
+    if (w.wyleczone) await aktor.update({ "system.zdrowie.fizyczne": w.fizyczne, "system.zdrowie.obuchowe": w.obuchowe, "system.zdrowie.magia": w.magia });
+    const e = foundry.utils.escapeHTML;
+    await naCzat(F(w.wyleczone ? "EL.Efekt.leczenieCzat" : "EL.Efekt.leczenieLimit",
+      { nazwa: e(aktor.name), ile: w.wyleczone, suma: w.magia, max: z.max, zrodlo: e(d.zrodlo ?? d.nazwa) }), { aktor });
+  }
   return true;
 }
 
@@ -373,7 +427,8 @@ function ramkaNakladania(message, html, d, nr) {
   pole.type = "number";
   pole.min = "0";
   pole.max = "99";
-  pole.value = "1";
+  // Liczba zapisana przy rzucie (Wzmocnienia słowa) wypełnia pole; człowiek dopisuje darmowe Wzmocnienia.
+  pole.value = String(Number.isInteger(d.razy) ? d.razy : 1);
   const razyZPola = () => liczbaRazy(pole.value);
   const dlaCelu = uuid => przeliczDlaCelu(message, d, nr, uuid, razyZPola());
 

@@ -123,6 +123,10 @@
 .eleora prose-mirror[open] + .zapisz-opis { display: block; }
 
 .eleora .mody-grup { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.3rem; font-size: 0.9em; }
+/* Panel Magia: pasek trwającego zaklęcia z przyciskiem „Zerwij”. */
+.eleora .trwa-zaklecie { display: flex; gap: 0.6rem; align-items: center; justify-content: space-between; margin-bottom: 0.3rem; font-size: 0.9em; }
+.eleora .trwa-zaklecie button { flex: 0 0 auto; width: auto; padding: 0 0.8rem; }
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .trwa-zaklecie { border-left: 3px solid var(--el-akcent); padding-left: 0.4rem; }
 
 /* Zakładka Ustawienia: domyślne modyfikatory */
 .eleora .siatka-ustawien { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.25rem 1rem; }

@@ -10,7 +10,7 @@ import {
 import { maSytuacje } from "../rules/atuty.mjs";
 import { dodajBrawure, wydajZasob } from "../rules/heroizm.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
-import { rzutZaklecia, rzutOkrzyku } from "../walka/magia.mjs";
+import { rzutZaklecia, rzutOkrzyku, zerwijZaklecie, koniecZaklecia } from "../walka/magia.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
 import { PIESCI, bronieDoAtaku, poPrzeladowaniu } from "../rules/bron.mjs";
@@ -24,7 +24,7 @@ import { daneNakladania, opisEfektow, opisStanow, opisCzasuEfektu } from "../wal
 import { KreatorPostaci } from "./kreator-postaci.mjs";
 import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy, wybierzPrzedmiot } from "../postac/rozwoj.mjs";
 import { uuidSwiata, dodajTowarzysza, usunTowarzysza, bezWlasnosci, kosztWiezi } from "../rules/towarzysze.mjs";
-import { ARCHETYP_TOWARZYSZY } from "../config.mjs";
+import { ARCHETYP_TOWARZYSZY, FORMY_MAGII } from "../config.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { PREPARATY_DO_RZUTU } from "../rules/rzut.mjs";
 
@@ -202,6 +202,10 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       grupy.get(nazwa).push(z);
     }
     const zaklecia = [...grupy].map(([nazwa, lista]) => ({ nazwa, lista }));
+    // Trwające zaklęcie (pasek „Trwa” i „Zerwij” w panelu Magia).
+    const ink = s.magia?.inkantacja;
+    const trwaZaklecie = ink?.forma ? { nazwa: ink.nazwa || L("EL.Magia.zaklecie"), forma: L(FORMY_MAGII[ink.forma]?.etykieta ?? ""),
+      inkantacje: ink.kroki?.length ?? 0, wTurze: ink.wTurze } : null;
     const receptury = Object.entries(RODZAJE_RECEPTUR)
       .map(([k, r]) => ({ nazwa: L(r.etykieta), rzut: PREPARATY_DO_RZUTU.includes(k), lista: typ("receptura").filter(i => (RODZAJE_RECEPTUR[i.system.rodzaj] ? i.system.rodzaj : "inne") === k) }))
       .filter(g => g.lista.length);
@@ -273,7 +277,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       // Na zakładce Postać tylko w trakcie tworzenia; postać z PD z sesji jest już w grze.
       kreatorNaPostaci: this.isEditable && !s.tworzenie.zakonczone && s.pd.zdobyte <= 0,
       atrybuty, bronie, bronieZalozone, bezBroni,
-      brakZalozonej: zwykleBronie.length > 0 && !zwykleBronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, stanyAktywne, stanyPozostale, zaklecia, receptury,
+      brakZalozonej: zwykleBronie.length > 0 && !zwykleBronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, stanyAktywne, stanyPozostale, zaklecia, trwaZaklecie, receptury,
       okrzyki,
       opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },
       ...this.#listaZdolnosci(items),
@@ -522,7 +526,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static #rzutZaklecia(ev, el) {
     const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
-    return item && rzutZaklecia(this.document, item, { szybki: ev.shiftKey });
+    return item && rzutZaklecia(this.document, item, { szybki: ev.shiftKey, koszt: el.dataset.koszt === "reakcja" ? "reakcja" : "akcja" });
   }
 
   /** „Rzuć” przy Oliwie, Pyle i Petardzie w panelu Alchemii (walka/preparaty.mjs → rzucPreparat). */
@@ -756,9 +760,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       }
       case "rzutObrony": return rzutObrony(a, el.dataset.reakcja, { szybki: ev.shiftKey });
       case "tabelaRan": return a.sprawdzRane();
-      case "resetKoncentracji":
-        await a.update({ "system.magia.koncentracjaMod": 0 });
-        return naCzat(game.i18n.format("EL.Czat.resetKoncentracji", { nazwa: a.name }), { aktor: a });
+      // Koniec trwającego zaklęcia (bez niego sam reset Koncentracji) i Zerwanie (walka/magia.mjs).
+      case "resetKoncentracji": return koniecZaklecia(a);
+      case "zerwijZaklecie": return zerwijZaklecie(a, "reczne");
       case "resetZdrowia":
         await a.update({ "system.zdrowie.fizyczne": 0, "system.zdrowie.obuchowe": 0, "system.zdrowie.magia": 0, "system.zatrucie.wartosc": 0 });
         return naCzat(game.i18n.format("EL.Czat.resetZdrowia", { nazwa: a.name }), { aktor: a });

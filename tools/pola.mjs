@@ -14,7 +14,7 @@ import {
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
-  LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia
+  LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -496,13 +496,15 @@ function sprawdzPoczatek(wartosc) {
   return wynik;
 }
 
-const POLA_CZASOWEGO = ["nazwa", "tury", "koniec", "coIle", "efekty", "stany"];
+const POLA_CZASOWEGO = ["nazwa", "tury", "koniec", "coIle", "efekty", "stany", "obrazenia"];
 const POLA_STANU = ["stan", "poziom", "tury", "rosnie"];
+const POLA_OBRAZEN = ["typ", "wartosc", "rosnie", "nieuniknione"];
 
 /**
  * Efekt nakładany na cel (pole „czasowy”): nazwa, liczba tur (0 = do usunięcia ręcznie), efekty jak w atucie i stany.
  * Efekt albo stan z „rosnie: true” mnoży się przez wynik; „coIle”: przy ataku za ile przebić liczy się raz.
  * „koniec”: czyja tura odlicza czas (rules/efekty-czasowe.mjs, KONIEC_EFEKTU); bez niego domyślny dla typu (`def.koniec`).
+ * „obrazenia”: lista obrażeń albo leczenia przy nałożeniu: typ (TYPY_OBRAZEN_NAKLADANYCH), wartosc, rosnie, nieuniknione.
  */
 function sprawdzCzasowy(wartosc, def = {}) {
   if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error("pole „czasowy” musi mieć pod sobą wcięte wiersze, np. „  tury: 2”");
@@ -528,12 +530,25 @@ function sprawdzCzasowy(wartosc, def = {}) {
     const rosnie = s.rosnie !== undefined && sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, s.rosnie);
     return { stan: s.stan, poziom, tury: calkowita(`${gdzie}: „tury”`, s.tury ?? TURY_KRWAWIENIA, 1), ...(rosnie && { rosnie }) };
   });
-  if (!efekty.length && !stany.length) throw new Error("czasowy: podaj „efekty” albo „stany”, bo bez nich nie ma czego nałożyć na cel");
+  if (!Array.isArray(wartosc.obrazenia ?? [])) throw new Error("czasowy: „obrazenia” muszą być listą: każda pozycja zaczyna się od „- typ: …”");
+  const obrazenia = (wartosc.obrazenia ?? []).map((o, i) => {
+    const gdzie = `czasowy: obrazenia, pozycja ${i + 1}`;
+    if (!o || typeof o !== "object" || Array.isArray(o)) throw new Error(`${gdzie}: zapis musi wyglądać np. tak: „- typ: obuchowe” i pod spodem „  wartosc: 2”`);
+    const obce = Object.keys(o).find(k => !POLA_OBRAZEN.includes(k));
+    if (obce) throw new Error(`${gdzie}: nieznane pole „${obce}”. Dozwolone: ${POLA_OBRAZEN.join(", ")}`);
+    if (!TYPY_OBRAZEN_NAKLADANYCH.includes(o.typ)) throw new Error(`${gdzie}: nieznany typ „${o.typ}”. Dozwolone: ${TYPY_OBRAZEN_NAKLADANYCH.join(", ")}`);
+    const rosnie = o.rosnie !== undefined && sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, o.rosnie);
+    const nieuniknione = o.nieuniknione !== undefined && sprawdzPole(`${gdzie}: nieuniknione`, { typ: "tak/nie" }, o.nieuniknione);
+    if (nieuniknione && o.typ === "leczenie") throw new Error(`${gdzie}: „nieuniknione” działa tylko przy obrażeniach, nie przy leczeniu`);
+    return { typ: o.typ, wartosc: calkowita(`${gdzie}: „wartosc”`, o.wartosc ?? 1, 0), ...(rosnie && { rosnie }), ...(nieuniknione && { nieuniknione }) };
+  });
+  if (!efekty.length && !stany.length && !obrazenia.length) throw new Error("czasowy: podaj „efekty”, „stany” albo „obrazenia”, bo bez nich nie ma czego nałożyć na cel");
   const koniec = wartosc.koniec ?? def.koniec ?? "turaCelu";
   if (!KONIEC_EFEKTU.includes(koniec)) throw new Error(`czasowy: nieznana wartość „koniec: ${koniec}”. Dozwolone: ${KONIEC_EFEKTU.join(", ")}`);
   return {
     nazwa: String(wartosc.nazwa ?? ""), tury: calkowita("czasowy: „tury”", wartosc.tury ?? 1, 0), koniec,
-    ...(wartosc.coIle !== undefined && { coIle: calkowita("czasowy: „coIle”", wartosc.coIle, 1) }), efekty, stany
+    ...(wartosc.coIle !== undefined && { coIle: calkowita("czasowy: „coIle”", wartosc.coIle, 1) }), efekty, stany,
+    ...(obrazenia.length && { obrazenia })
   };
 }
 

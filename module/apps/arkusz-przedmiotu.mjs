@@ -2,7 +2,7 @@
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
-  KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO
+  KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
@@ -207,6 +207,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       maCoIle: ["bron", "cecha", "zdolnosc", "archetyp", "typ"].includes(item.type),
       opcjeStanow: opcjeStanow(Object.keys(STANY)),
       opcjeKonca: Object.fromEntries(KONIEC_EFEKTU.map(k => [k, game.i18n.localize(`EL.Efekt.koniecOpcja.${k}`)])),
+      // Obrażenia i leczenie w efekcie nakładanym (pole „czasowy.obrazenia”).
+      opcjeObrazenNakladanych: Object.fromEntries(TYPY_OBRAZEN_NAKLADANYCH.map(k => [k, game.i18n.localize(TYPY_OBRAZEN[k] ?? "EL.Efekt.leczenie")])),
       // Krwawienie liczy własne tury i ma osobne wpisy, więc nie należy do efektu czasowego.
       opcjeStanowEfektu: opcjeStanow(Object.keys(STANY).filter(k => k !== "krwawienie")),
       zrodloZdolnosci: item.type === "zdolnosc" ? item.actor?.items.get(item.system.zrodlo)?.name : null,

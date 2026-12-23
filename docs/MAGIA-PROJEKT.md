@@ -542,6 +542,10 @@ gdy kod ich typu jest już gotowy. Każda partia: `npm test`, dopiski „W Found
   proste zaklęcie w śledzeniu), `module/walka/walka.mjs` (hooki), `module/data/items.mjs` i `tools/pola.mjs`
   (`czasowy.obrazenia`), `module/rules/efekty-czasowe.mjs` i `module/walka/efekty-czasowe.mjs` (obrażenia, leczenie,
   `razy` z danych ramki), `templates/actor/bitwa.hbs` (pasek „Trwa”, „Zerwij”), `lang/pl.json`, `CONTRIBUTING.md`.
+  Do tego: `module/rules/zdolnosci.mjs` i `module/walka/zdolnosci.mjs` (ramka „Ofiarowanie”), `module/tales-of-eleora.mjs`
+  (przyciski skutku Zerwania w czacie), `module/apps/arkusz-przedmiotu.mjs` i `templates/item/nakladany.hbs` (lista
+  obrażeń w efekcie nakładanym), `tools/import-tresci.mjs`. Emocje Dzikiej Magii w polu aktora wylicza
+  `EMOCJE_PODSTAWOWE`; `EMOCJE` z parami emocji złożonych dochodzi w 5.4a.
 - Testy czystych funkcji: `trudnoscZaklecia` w obu trybach, `koncentracjaDoMocy`, `poTurzeMagii` (bez zaklęcia, z
   Inkantacją, bez Inkantacji przy Koncentracji 1 i 0), `skutekZerwania` dla każdej formy, `pomnozEfekt` z
   `obrazenia`, `ileRazy` z `razy` w danych ramki. Plik `test/magia.test.mjs`, dopisy w `test/efekty-czasowe.test.mjs`.

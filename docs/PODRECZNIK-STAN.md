@@ -18,7 +18,7 @@ odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach treści działanie albo
 - [x] Etap 4: zdolności bez nowego kodu (partia na archetyp)
 - [ ] Etap 4.10: dodatki w kodzie dla zdolności, które w etapie 4 zostały opisem (część „Kandydaci do nowego kodu z etapu 4”)
 - [ ] Przegląd etapu 4
-- [ ] Etap 5.1: wspólne zasady magii
+- [x] Etap 5.1: wspólne zasady magii
 - [ ] Etap 5.2: Arkana (słowa i formuły)
 - [ ] Etap 5.3: Wiara (Litanie)
 - [ ] Etap 5.4: Dzika Magia, Emanacje, Bard

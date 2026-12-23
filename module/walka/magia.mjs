@@ -1,18 +1,28 @@
 /**
  * Zaklęcia i okrzyki.
  *
- * Inkantacja zaklęcia (karta Roll20: przycisk „Rzut” przy czarze). Pula = Moc (z rozbiciem na źródła), Trudność
- * = Trudność + Poziom × Wzmocnienia (pole Wzmocnień w oknie przelicza ją na bieżąco).
- * Po rzucie: −1 Akcji i −1 Koncentracji. Koncentracja nie spada, gdy przed Inkantacją użyto reakcji Magiczne Gesty
- * (lista reakcji na zakładce Bitwa, Mag poziom 1; kości Gestów z ustawień magii dochodzą wtedy do puli) albo gdy
- * w oknie zaznaczono „Zachowaj Koncentrację” (ręczne pominięcie, np. dla innych zdolności).
- * Eksperyment z Roll20 wróci w etapie 7 jako zdolność typu.
+ * Inkantacja prostego zaklęcia (`zaklecie`, karta Roll20: przycisk „Rzut” przy czarze). Pula = Moc (z rozbiciem na
+ * źródła), Trudność = Trudność + dodatek za Wzmocnienia (rules/magia.mjs → trudnoscZaklecia; pole Wzmocnień w oknie
+ * przelicza ją na bieżąco).
+ * Po rzucie: −1 Akcji albo Reakcji i −1 Koncentracji (MAGIA.spadekZaInkantacje). Koncentracja nie spada, gdy przed
+ * Inkantacją użyto reakcji Magiczne Gesty (lista reakcji na zakładce Bitwa, Mag poziom 1; kości Gestów z ustawień
+ * magii dochodzą wtedy do puli) albo gdy w oknie zaznaczono „Zachowaj Koncentrację” (ręczne pominięcie).
+ *
+ * Wspólne zasady magii (docs/MAGIA-PROJEKT.md, część 3): stan trwającego zaklęcia w `system.magia.inkantacja`,
+ * spadek Koncentracji w turze bez Inkantacji i Zerwanie na końcu tury (koniecTuryMagii, woła walka/walka.mjs),
+ * Zerwanie z kartą skutku według formy (zerwijZaklecie), koniec zaklęcia (koniecZaklecia) i Ofiarowanie.
+ * Skutek dla rzucającego (obrażenia, Zmęczenie) nakłada przycisk na karcie czatu, więc MG może go pominąć.
+ * Eksperyment z Roll20 wróci jako zdolność typu.
  */
-import { ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
+import { ATRYBUTY, UMIEJETNOSCI, MAGIA, SYSTEM_ID } from "../config.mjs";
 import { przeprowadzTest, wierszeStanow, wierszeTestu } from "./testy.mjs";
 import { wierszePuliZAtutow, puleAtrybutow, puleIPoziomy, wierszeTrudnosciZAtutow, wymaganePoAtutach, napisTrudnosci } from "../rules/atuty.mjs";
-import { trudnoscZaklecia } from "../rules/magia.mjs";
-import { daneNakladania } from "./efekty-czasowe.mjs";
+import {
+  trudnoscZaklecia, poTurzeMagii, poInkantacji, zmianyKoncaZaklecia, formaZTypuMagii, skutekZerwania, skutekNieudanej
+} from "../rules/magia.mjs";
+import { daneNakladania, zadajObrazeniaEfektu } from "./efekty-czasowe.mjs";
+import { naCzat } from "../czat/wiadomosci.mjs";
+import { wykonaj, zarejestruj } from "../czat/socket.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { zdarzenieOkrzyku, zdarzenieUzycia } from "../rules/pamiec.mjs";
@@ -29,7 +39,8 @@ export function wierszeZaklecia(aktor, item) {
   for (const k of m.atrybuty ?? []) if (ATRYBUTY[k]) w.push({ etykieta: ATRYBUTY[k].etykieta, wartosc: s.atrybuty[k].pula });
   for (const b of m.bonusyMocy ?? []) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa || "EL.Magia.bonusMocy", wartosc: b.wartosc });
   if (m.mocMod) w.push({ etykieta: "EL.Magia.mocMod", wartosc: m.mocMod });
-  w.push({ etykieta: "EL.Magia.koncentracja", wartosc: m.koncentracja });
+  // Koncentracja w Mocy według MAGIA.koncentracjaWMocy (cała albo tylko kara).
+  w.push({ etykieta: "EL.Magia.koncentracja", wartosc: m.koncentracjaWMocy ?? m.koncentracja });
   if (item.system.mod) w.push({ etykieta: "EL.Zaklecie.mod", wartosc: item.system.mod });
   if (s.modyfikatory.psychiczny) w.push({ etykieta: "EL.Mod.psychiczny", wartosc: s.modyfikatory.psychiczny });
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
@@ -45,21 +56,29 @@ export function wierszeZaklecia(aktor, item) {
   return w;
 }
 
-/** Rzut zaklęcia z karty. */
-export async function rzutZaklecia(aktor, item, { szybki = false } = {}) {
+/**
+ * Rzut prostego zaklęcia z karty. Zaczyna śledzenie Koncentracji (`inkantacja.forma = "proste"`), a kolejny rzut
+ * tego samego zaklęcia dopisuje krok. Inne trwające zaklęcie okno ostrzega, a po rzucie jest zerwane. Nieudany rzut
+ * ma skutek formy z pola „Typ magii” (rules/magia.mjs → skutekNieudanej): Wiara i Dzika Magia zrywają zaklęcie,
+ * Arkana dają przycisk obrażeń za brakujące sukcesy.
+ * @param {{szybki?: boolean, koszt?: "akcja"|"reakcja"}} [o]
+ */
+export async function rzutZaklecia(aktor, item, { szybki = false, koszt = "akcja" } = {}) {
   const z = item.system;
   const gesty = !!aktor.system.magia.gestyGotowe;
+  const trwa = aktor.system.magia.inkantacja;
+  const inne = !!trwa?.forma && !(trwa.forma === "proste" && trwa.zrodlo === item.id);
   const opcje = { zachowaj: false };
   const info = { id: item.id, wzmocnienia: z.wzmocnienia, gesty };
   const opis = [await wzbogac(z.opis, item)];
   const adnotacje = aktor.system.magia.adnotacje?.trim();
   if (adnotacje) opis.push(`<p><em>${foundry.utils.escapeHTML(adnotacje)}</em></p>`);
-  const L = k => game.i18n.localize(k);
 
   const wynik = await przeprowadzTest(aktor, {
     tytul: item.name,
     podtytul: [z.typMagii, `${L("EL.Zaklecie.poziom")} ${z.poziom}`].filter(Boolean).join(" · "),
     wiersze: wierszeZaklecia(aktor, item), szybki,
+    uwaga: inne ? game.i18n.format("EL.Magia.uwagaZerwanie", { nazwa: trwa.nazwa || L("EL.Magia.zaklecie") }) : "",
     domyslnaTrudnosc: trudnoscZaklecia(z, z.wzmocnienia),
     wzmocnienia: { wartosc: z.wzmocnienia, poziom: z.poziom, trudnosc: z.trudnosc },
     przedRzutem: wybor => {
@@ -72,12 +91,199 @@ export async function rzutZaklecia(aktor, item, { szybki = false } = {}) {
   });
   if (!wynik) return null;
 
+  const { sukcesy, trudnosc, zdany } = wynik.ocena;
+  const krok = { przedmiot: item.id, nazwa: item.name, rodzaj: "zaklecie", wzmocnienia: info.wzmocnienia ?? 0, sukcesy, trudnosc, udany: zdany,
+    wiadomosc: wynik.message?.id ?? "" };
+  const { zerwij, inkantacja } = poInkantacji(aktor.system.magia.inkantacja, { forma: "proste", zrodlo: item.id, nazwa: item.name, krok });
+  // Inne zaklęcie trwało: najpierw jego Zerwanie (Koncentracja wraca), potem koszt tej Inkantacji.
+  if (zerwij) await zerwijZaklecie(aktor, "nowe");
+
   const s = aktor.system;
-  const zmiany = { "system.akcje.wartosc": s.akcje.wartosc - 1 };
+  const zmiany = { ...kosztInkantacji(s, koszt), "system.magia.inkantacja": inkantacja };
   if (gesty) zmiany["system.magia.gestyGotowe"] = false;
-  else if (!opcje.zachowaj) zmiany["system.magia.koncentracjaMod"] = s.magia.koncentracjaMod - 1;
+  else if (!opcje.zachowaj) zmiany["system.magia.koncentracjaMod"] = s.magia.koncentracjaMod - MAGIA.spadekZaInkantacje;
   await aktor.update(zmiany);
+
+  if (!zdany) {
+    const forma = formaZTypuMagii(z.typMagii);
+    const skutek = skutekNieudanej(forma, Math.max(0, trudnosc - sukcesy));
+    if (skutek.zerwanie) await zerwijZaklecie(aktor, "nieudana", { forma });
+    else if (skutek.obrazenia) await kartaObrazenZaBrak(aktor, item.name, skutek.obrazenia);
+  }
   return wynik;
+}
+
+/** Koszt Inkantacji: Akcja albo Reakcja (śledzi, nie blokuje). */
+function kosztInkantacji(s, koszt) {
+  return koszt === "reakcja" ? { "system.reakcje.wartosc": s.reakcje.wartosc - 1 } : { "system.akcje.wartosc": s.akcje.wartosc - 1 };
+}
+
+/* ---------- Trwające zaklęcie: koniec, Zerwanie, tura, Ofiarowanie ---------- */
+
+const L = k => game.i18n.localize(k);
+const F = (k, d) => game.i18n.format(k, d);
+const esc = t => foundry.utils.escapeHTML(String(t ?? ""));
+
+/**
+ * Forma, której skutek Zerwania dotyczy rzucającego: forma trwającego zaklęcia, a przy prostym zaklęciu forma z jego
+ * pola „Typ magii” (rules/magia.mjs → formaZTypuMagii).
+ */
+function formaSkutku(aktor, inkantacja) {
+  if (inkantacja?.forma !== "proste") return inkantacja?.forma ?? "";
+  return formaZTypuMagii(aktor.items.get(inkantacja.zrodlo)?.system?.typMagii ?? "");
+}
+
+/**
+ * Zerwij zaklęcie: stan Inkantacji czyszczony, Koncentracja wraca do wyjściowej (przy Dzikiej Magii także Moc emocji
+ * wraca do 0), a czat pokazuje kartę Zerwania z przyciskiem skutku formy (MAGIA.<forma>.zerwanie). Wołają je: przycisk
+ * „Zerwij”, koniec tury przy Koncentracji poniżej 0, nowa Inkantacja innego zaklęcia i nieudana Inkantacja Wiary albo
+ * Dzikiej Magii. Kolejne formy (zła kolejność słów, nowa Inwokacja) wołają je z własnym powodem.
+ * @param {Actor} aktor
+ * @param {"reczne"|"koncentracja"|"nowe"|"nieudana"|"kolejnosc"} powod
+ * @param {{forma?: string}} [o]  forma skutku, gdy nie wynika ze stanu (nieudana Inkantacja bez trwającego zaklęcia)
+ */
+export async function zerwijZaklecie(aktor, powod = "reczne", { forma = null } = {}) {
+  const m = aktor.system.magia;
+  if (!m) return null;
+  const ink = m.inkantacja ?? {};
+  const doSkutku = forma ?? formaSkutku(aktor, ink);
+  // Moc emocji przed wyzerowaniem: Wybuch Mocy dla każdej skupionej emocji (partia 5.4a).
+  const emocje = { ...(m.emocje ?? {}) };
+  await aktor.update(zmianyKoncaZaklecia(ink.forma || doSkutku));
+  const skutek = skutekZerwania(doSkutku);
+  const nazwa = ink.nazwa || L("EL.Magia.zaklecie");
+  const tekst = [`<p>${F("EL.Magia.zerwanieCzat", { nazwa: esc(aktor.name), zaklecie: esc(nazwa) })} ${esc(L(`EL.Magia.powod.${powod}`))}</p>`];
+  if (skutek?.wybuch) tekst.push(`<p>${esc(L("EL.Magia.skutekWybuch"))}</p>`);
+  return naCzat(tekst.join(""), { aktor,
+    flagi: skutek && (skutek.obrazenia || skutek.stan) ? { skutekMagii: { aktor: aktor.uuid, obrazenia: skutek.obrazenia, stan: skutek.stan, ...(skutek.wybuch ? { wybuch: true, emocje } : {}) } } : {} });
+}
+
+/**
+ * Koniec zaklęcia (rzucone, Doksologia, Wywołanie, ostatnie Wyładowanie albo przycisk „Zakończ zaklęcie”): stan
+ * czyszczony, Koncentracja wraca do wyjściowej. Bez trwającego zaklęcia tylko reset Koncentracji, jak dotąd.
+ */
+export async function koniecZaklecia(aktor) {
+  const ink = aktor.system.magia?.inkantacja ?? {};
+  await aktor.update(zmianyKoncaZaklecia(ink.forma));
+  const tekst = ink.forma ? F("EL.Magia.koniecCzat", { nazwa: esc(aktor.name), zaklecie: esc(ink.nazwa || L("EL.Magia.zaklecie")) })
+    : F("EL.Czat.resetKoncentracji", { nazwa: esc(aktor.name) });
+  return naCzat(tekst, { aktor });
+}
+
+/** Początek tury postaci (walka/walka.mjs): nowa tura, więc jeszcze bez Inkantacji. */
+export async function poczatekTuryMagii(aktor) {
+  if (aktor.system.magia?.inkantacja?.wTurze) await aktor.update({ "system.magia.inkantacja.wTurze": false });
+}
+
+/**
+ * Koniec tury postaci (walka/walka.mjs): gdy zaklęcie trwa, a w tej turze nie było Inkantacji, Koncentracja spada
+ * (rules/magia.mjs → poTurzeMagii), a gdy zejdzie poniżej 0, zaklęcie jest zerwane. Poza walką nic nie dzieje się samo.
+ */
+export async function koniecTuryMagii(aktor) {
+  const m = aktor.system.magia;
+  if (!m?.inkantacja?.forma) return;
+  const { spadek, zerwanie } = poTurzeMagii({ aktywna: true, wTurze: m.inkantacja.wTurze, koncentracja: m.koncentracja });
+  if (!spadek) return;
+  if (zerwanie) return zerwijZaklecie(aktor, "koncentracja");
+  await aktor.update({ "system.magia.koncentracjaMod": m.koncentracjaMod - spadek });
+  await naCzat(F("EL.Magia.spadekCzat", { nazwa: esc(aktor.name), ile: spadek, koncentracja: aktor.system.magia.koncentracja }), { aktor });
+}
+
+/**
+ * Ofiarowanie (Kapłan 1, Mnich 1, Biali Magowie 1): przed Inkantacją Koncentracja rośnie o MAGIA.ofiarowanie. Gdy
+ * zaklęcie już trwa, tylko ostrzeżenie (śledzi, nie blokuje: gracz może poprawić Koncentrację sam).
+ * @returns {Promise<string>} dopisek do karty zdolności
+ */
+export async function ofiarowanie(aktor) {
+  const m = aktor.system.magia;
+  if (!m) return "";
+  if (m.inkantacja?.forma) return F("EL.Magia.ofiarowanieTrwa", { zaklecie: m.inkantacja.nazwa || L("EL.Magia.zaklecie") });
+  await aktor.update({ "system.magia.koncentracjaMod": m.koncentracjaMod + MAGIA.ofiarowanie });
+  return F("EL.Magia.ofiarowanieDopisek", { ile: MAGIA.ofiarowanie, koncentracja: aktor.system.magia.koncentracja });
+}
+
+/** Karta „Brakuje N sukcesów” (Arkana): przycisk „Przyjmij obrażenia” z liczbą do poprawienia. */
+async function kartaObrazenZaBrak(aktor, nazwa, ile) {
+  const z = MAGIA.arkana.zerwanie;
+  return naCzat(`<p>${F("EL.Magia.brakSukcesow", { nazwa: esc(aktor.name), zaklecie: esc(nazwa), ile })}</p>`, { aktor,
+    flagi: { skutekMagii: { aktor: aktor.uuid, obrazenia: { wartosc: ile, typ: z.typ ?? "fizyczne", nieuniknione: !!z.nieuniknione }, stan: null } } });
+}
+
+/* ---------- Przyciski skutku na karcie czatu ---------- */
+
+/** Prośby po kolei: dwa kliknięcia naraz nie zadają skutku dwa razy. */
+let kolejkaSkutku = Promise.resolve();
+function przyjmijSkutek(dane, nadawca) {
+  const praca = kolejkaSkutku.then(() => wykonajSkutek(dane, nadawca));
+  kolejkaSkutku = praca.catch(() => {});
+  return praca;
+}
+
+async function wykonajSkutek({ wiadomosc, co, ile = null }, nadawca) {
+  const message = game.messages.get(wiadomosc);
+  const dane = message?.getFlag(SYSTEM_ID, "skutekMagii");
+  if (!dane || !["obrazenia", "stan"].includes(co) || !dane[co]) return;
+  const zrobione = message.getFlag(SYSTEM_ID, "skutekZrobiony") ?? [];
+  if (zrobione.includes(co)) return;
+  const aktor = await fromUuid(dane.aktor);
+  const uzytkownik = game.users.get(nadawca);
+  if (!aktor?.zadajObrazenia || !uzytkownik || !(uzytkownik.isGM || aktor.testUserPermission(uzytkownik, "OWNER"))) return;
+  await message.setFlag(SYSTEM_ID, "skutekZrobiony", [...zrobione, co]);
+  if (co === "stan") return aktor.zmienStan(dane.stan.stan, dane.stan.poziom);
+  const wartosc = Math.max(0, Math.floor(Number(ile ?? dane.obrazenia.wartosc) || 0));
+  if (wartosc) await zadajObrazeniaEfektu(aktor, { obrazenia: [{ ...dane.obrazenia, wartosc }], zrodlo: L("EL.Magia.nazwa") });
+}
+
+export function zarejestrujMagie() {
+  zarejestruj("skutekMagii", przyjmijSkutek);
+}
+
+/**
+ * Hook renderChatMessageHTML: przyciski skutku Zerwania albo nieudanego słowa („Przyjmij obrażenia” z polem liczby,
+ * „Przyjmij Zmęczenie”). Widzą je MG i właściciel rzucającego; system sam nic nie nakłada.
+ */
+export function podepnijSkutekMagii(message, html) {
+  const dane = message.getFlag(SYSTEM_ID, "skutekMagii");
+  if (!dane || !message.isContentVisible) return;
+  const aktor = fromUuidSync(dane.aktor, { strict: false });
+  if (!game.user.isGM && !aktor?.isOwner) return;
+  const zrobione = message.getFlag(SYSTEM_ID, "skutekZrobiony") ?? [];
+  const div = document.createElement("div");
+  div.className = "eleora-nakladanie";
+  const przyciski = document.createElement("div");
+  przyciski.className = "przyciski";
+  const lokalnie = message.isOwner && !!aktor?.isOwner;
+  const dodaj = (tekst, co, pobierzIle = () => null) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    const gotowe = zrobione.includes(co);
+    b.textContent = `${tekst}${gotowe ? " ✓" : ""}`;
+    b.disabled = gotowe;
+    b.addEventListener("click", async ev => {
+      ev.preventDefault();
+      b.disabled = true;
+      try { await wykonaj("skutekMagii", { wiadomosc: message.id, co, ile: pobierzIle() }, lokalnie); }
+      catch (err) { console.error(err); ui.notifications.error(err.message); b.disabled = false; }
+    });
+    przyciski.append(b);
+  };
+  if (dane.obrazenia) {
+    const pole = document.createElement("input");
+    pole.type = "number";
+    pole.min = "0";
+    pole.value = String(dane.obrazenia.wartosc);
+    pole.disabled = zrobione.includes("obrazenia");
+    const etykieta = document.createElement("label");
+    etykieta.className = "ile-razy";
+    etykieta.dataset.tooltip = "EL.Magia.ileObrazenOpis";
+    etykieta.append(`${L("EL.Magia.ileObrazen")} `, pole);
+    div.append(etykieta);
+    dodaj(L(dane.obrazenia.nieuniknione ? "EL.Magia.przyjmijObrazeniaNieuniknione" : "EL.Magia.przyjmijObrazenia"), "obrazenia", () => pole.value);
+  }
+  if (dane.stan) dodaj(F("EL.Magia.przyjmijStan", { stan: L(`EL.Stan.${dane.stan.stan}.nazwa`), poziom: dane.stan.poziom }), "stan");
+  if (!przyciski.children.length) return;
+  div.append(przyciski);
+  (html.querySelector(".eleora-info") ?? html.querySelector(".message-content") ?? html).append(div);
 }
 
 /**

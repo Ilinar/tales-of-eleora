@@ -124,8 +124,8 @@ export function policzPochodne(s, p = {}) {
   s.odskok.wartosc = s.zwinnosc.wartosc + n(s.odskok.mod)
     + zAtrybutow(s.odskok.atrybuty) + suma(s.odskok.bonusy) + za("odskok");
 
-  // Magia (Moc, Koncentracja) i Poziom Alchemii.
-  policzMagie(s);
+  // Magia (Moc, Koncentracja z premią „statystyka: koncentracja”) i Poziom Alchemii.
+  policzMagie(s, { premiaKoncentracji: za("koncentracja") });
   s.alchemia ??= {};
   s.alchemia.poziom = poziomAlchemii(s);
 

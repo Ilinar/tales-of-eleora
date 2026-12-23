@@ -139,6 +139,7 @@ function czasowyDoPliku(c, domyslny = "turaCelu") {
   if ((c.coIle ?? 1) !== 1) w.coIle = c.coIle;
   if (c.efekty?.length) w.efekty = c.efekty.map(e => efektDoPliku(e));
   if (c.stany?.length) w.stany = c.stany.map(s => ({ stan: s.stan, poziom: s.poziom, ...(s.stan === "krwawienie" && { tury: s.tury }), ...(s.rosnie && { rosnie: true }) }));
+  if (c.obrazenia?.length) w.obrazenia = c.obrazenia.map(o => ({ typ: o.typ, wartosc: o.wartosc, ...(o.rosnie && { rosnie: true }), ...(o.nieuniknione && { nieuniknione: true }) }));
   return w;
 }
 

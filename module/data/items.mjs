@@ -44,12 +44,18 @@ const efekty = () => new f.ArrayField(new f.SchemaField({
  * i stany. `tury: 0` = do usunięcia ręcznie, pusta nazwa = nazwa przedmiotu. Stany znikają razem z efektem;
  * tylko Krwawienie ma własny czas (`stany[].tury`). Efekt i stan z `rosnie` mnoży się przez wynik użycia;
  * przy ataku `coIle` mówi, za ile przebić liczy się jeden raz. `koniec`: czyja tura odlicza czas (rules/efekty-czasowe.mjs).
+ * `obrazenia`: obrażenia albo leczenie zadawane od razu przy nałożeniu (`typ` z config.TYPY_OBRAZEN_NAKLADANYCH,
+ * `nieuniknione`: bez Pancerza i Odporności, `rosnie`: mnoży się przez wynik jak efekt).
  */
 const koniec = (initial = "turaCelu") => new f.StringField({ required: true, blank: false, initial, choices: KONIEC_EFEKTU });
 const czasowy = (typ = "") => new f.SchemaField({
   nazwa: tekst(), tury: liczba(1, { min: 0 }), koniec: koniec(domyslnyKoniec(typ)), efekty: efekty(), coIle: liczba(1, { min: 1 }),
   stany: new f.ArrayField(new f.SchemaField({
     stan: tekst("krwawienie"), poziom: liczba(1, { min: 1 }), tury: liczba(TURY_KRWAWIENIA, { min: 1 }), rosnie: new f.BooleanField({ initial: false })
+  })),
+  obrazenia: new f.ArrayField(new f.SchemaField({
+    typ: tekst("fizyczne"), wartosc: liczba(1, { min: 0 }),
+    rosnie: new f.BooleanField({ initial: false }), nieuniknione: new f.BooleanField({ initial: false })
   }))
 });
 
@@ -267,7 +273,7 @@ export class EfektData extends foundry.abstract.TypeDataModel {
 const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czasowy: czasowy(), skrypt: tekst(), warunek: tekst() });
 
 const poziomy = () => new f.ArrayField(new f.SchemaField(zdolnosc()), {
-  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [] }, skrypt: "", warunek: "" }))
+  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [], obrazenia: [] }, skrypt: "", warunek: "" }))
 });
 
 /**

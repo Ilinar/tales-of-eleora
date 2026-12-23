@@ -73,6 +73,12 @@
           <input class="mod" type="number" name="system.magia.koncentracjaMod" value="{{s.magia.koncentracjaMod}}" data-tooltip="EL.Magia.koncentracjaMod"></div>
         <button type="button" data-action="akcja" data-akcja="resetKoncentracji" data-tooltip="EL.Magia.resetOpis">{{localize "EL.Magia.reset"}}</button>
       </div>
+      {{#if trwaZaklecie}}
+      <div class="trwa-zaklecie">
+        <span>{{localize "EL.Magia.trwa"}}: <strong>{{trwaZaklecie.nazwa}}</strong>{{#if trwaZaklecie.forma}} ({{trwaZaklecie.forma}}){{/if}} · {{localize "EL.Magia.inkantacje"}} {{trwaZaklecie.inkantacje}}{{#unless trwaZaklecie.wTurze}} · <em data-tooltip="EL.Magia.bezInkantacjiOpis">{{localize "EL.Magia.bezInkantacji"}}</em>{{/unless}}</span>
+        <button type="button" data-action="akcja" data-akcja="zerwijZaklecie" data-tooltip="EL.Magia.zerwijOpis">{{localize "EL.Magia.zerwij"}}</button>
+      </div>
+      {{/if}}
       <details data-id="magia-ustawienia"><summary>{{localize "EL.Magia.ustawienia"}}</summary>
         <div class="stat"><label>{{localize "EL.Magia.atrybut"}}</label><select name="system.magia.atrybut">{{selectOptions opcjeAtrybutowZBrakiem selected=s.magia.atrybut}}</select></div>
         <div class="stat"><label>{{localize "EL.Magia.umiejetnosc"}}</label><select name="system.magia.umiejetnosc">{{selectOptions opcjeUmiejetnosciMagii selected=s.magia.umiejetnosc}}</select></div>
@@ -96,6 +102,7 @@
           <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
           <span class="info">{{localize "EL.Zaklecie.poziom"}} {{system.poziom}} · {{localize "EL.Test.trudnosc"}} {{system.trudnosc}}{{#if system.wzmocnienia}} · {{localize "EL.Zaklecie.wzmocnienia"}} {{system.wzmocnienia}}{{/if}}</span>
           <a class="rzut" data-action="rzutZaklecia" data-tooltip="EL.Zaklecie.rzut"><i class="fa-solid fa-dice-d6"></i></a>
+          <a class="rzut" data-action="rzutZaklecia" data-koszt="reakcja" data-tooltip="EL.Zaklecie.rzutReakcja"><i class="fa-solid fa-reply"></i></a>
           <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
           <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
         </li>

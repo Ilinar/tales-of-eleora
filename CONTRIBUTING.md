@@ -141,7 +141,12 @@ który działa, gdy postać go nosi (wzór: `przedmioty/trofeum-z-wilka.md`, `sk
 ### Zaklęcie (`zaklecie`)
 `typMagii` (tekst, np. `Arkana` albo `Wiara`; grupuje zaklęcia na karcie), `poziom`, `trudnosc`, `wzmocnienia`
 (domyślna liczba Wzmocnień, zwykle 0), `mod` (dodatkowe kości przy tym zaklęciu). Trudność Inkantacji w grze to
-`trudnosc` + `poziom` × Wzmocnienia. Opis zaklęcia trafia na kartę rzutu w czacie.
+`trudnosc` + `poziom` × Wzmocnienia (liczbę za Wzmocnienie zmienia się w części „Liczby magii”). Opis zaklęcia trafia
+na kartę rzutu w czacie.
+
+Po `typMagii` system rozpoznaje formę magii: tekst z „arkan” to Arkana, z „wiar”, „święt” albo „litani” to Wiara,
+z „dzik”, „emocj” albo „emanac” to Dzika Magia. Od formy zależy skutek nieudanej Inkantacji i Zerwania zaklęcia
+(Arkana: obrażenia, Wiara: Zmęczenie, Dzika Magia: Wybuch Mocy). Zaklęcie o innym typie nie ma takiego skutku.
 
 ```markdown
 ---
@@ -186,8 +191,19 @@ czasowy:
       tury: 5              # tylko przy krwawieniu, bez tego pola: 3
     - stan: oslabienie
       rosnie: true
+  obrazenia:               # obrażenia albo leczenie zaraz po nałożeniu
+    - typ: obuchowe        # fizyczne, obuchowe, podpalenie, krwawienie, zatrucie albo leczenie (Magiczne Leczenie)
+      wartosc: 2           # bez tego pola: 1
+    - typ: fizyczne
+      wartosc: 1
+      rosnie: true         # +1 za każde Wzmocnienie (Zaliczenie, przebicie)
+      nieuniknione: true   # bez Pancerza i Odporności celu (nie przy leczeniu)
   coIle: 2                 # tylko w broni i atucie: rośnie raz za każde 2 przebicia (bez tego pola: za każde)
 ```
+
+Obrażenia z `obrazenia` przechodzą przez Pancerz albo Odporność celu, chyba że mają `nieuniknione: true`. Leczenie
+(`typ: leczenie`) dolicza się do Magicznego Leczenia celu: gdy suma wyleczona magią dojdzie do jego Zdrowia, magia
+przestaje go leczyć. Efekt może mieć same `obrazenia`, bez `efekty` i `stany`; wtedy `tury` nie mają znaczenia.
 
 `koniec` mówi, kiedy mija tura efektu:
 - `turaCelu`: na koniec tury postaci, która ma efekt (np. stany, „cel do końca swojej tury”);
@@ -500,7 +516,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | Rodzaj | Cel | Co robi | Pola dodatkowe |
 |---|---|---|---|
 | `pula` | `atak`, `obrona` (każda obrona), `unik`, `parowanie` (tylko ta reakcja), `test` (każdy test), `okrzyk` (rzut okrzyku), `magia` (test Magii: okno zaklęcia) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze`, `naPoziom`, `atak`, `prog`, `rodzajBroni`, `zaKazde`, `coIle` |
-| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok`, `splendor`, `inicjatywa`, `heroizmSesji`, `brawura`, `ciezarPancerza`, `zasiegDystansowy`, `zasiegWrecz` | stała premia na karcie (`zaKazde` tylko z nazwą licznika, patrz niżej; `ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru, `inicjatywa` dochodzi do wyniku rzutu Inicjatywy, `heroizmSesji`: tyle Kości Heroizmu na sesję poza limitem z Woli, osobne pole na karcie z przyciskiem „Nowa sesja”; `brawura`: ile Kości Brawury postać dostaje na tydzień i po Odpoczynku, licznik na zakładce Bitwa; `ciezarPancerza` z wartością ujemną zmniejsza ciężar każdego założonego pancerza, nie poniżej 0; `zasiegDystansowy`: metry zasięgu broni dystansowej i miotanej, o które później zaczyna się kara za odległość; `zasiegWrecz`: metry zasięgu broni białej, od których okno ataku ostrzega o celu poza zasięgiem, z `rodzajBroni` tylko dla broni tego rodzaju) | `wartosc`, `naPoziom`, `zawsze`, `zaKazde`, `coIle` |
+| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok`, `splendor`, `inicjatywa`, `heroizmSesji`, `brawura`, `ciezarPancerza`, `zasiegDystansowy`, `zasiegWrecz`, `koncentracja` | stała premia na karcie (`zaKazde` tylko z nazwą licznika, patrz niżej; `ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru, `inicjatywa` dochodzi do wyniku rzutu Inicjatywy, `heroizmSesji`: tyle Kości Heroizmu na sesję poza limitem z Woli, osobne pole na karcie z przyciskiem „Nowa sesja”; `brawura`: ile Kości Brawury postać dostaje na tydzień i po Odpoczynku, licznik na zakładce Bitwa; `ciezarPancerza` z wartością ujemną zmniejsza ciężar każdego założonego pancerza, nie poniżej 0; `zasiegDystansowy`: metry zasięgu broni dystansowej i miotanej, o które później zaczyna się kara za odległość; `zasiegWrecz`: metry zasięgu broni białej, od których okno ataku ostrzega o celu poza zasięgiem, z `rodzajBroni` tylko dla broni tego rodzaju; `koncentracja`: Koncentracja maga, liczy się też do Mocy) | `wartosc`, `naPoziom`, `zawsze`, `zaKazde`, `coIle` |
 | `limit` | `akcje`, `reakcje`, `celowanie` | więcej Akcji lub Reakcji na turę; `celowanie`: najwięcej poziomów Celowania na jednym przeciwniku (zwykle 3, wartość ujemna zmniejsza) | `wartosc`, `zawsze` |
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
 | `ochrona` | `fizyczne`, `obuchowe`, `zatrucie`, `krwawienie`, `podpalenie` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń); `krwawienie` i `podpalenie`: obrażenia ze stanu na koniec tury | `wartosc`, `zawsze` |
@@ -869,6 +885,27 @@ wpisz w `premie` bestii jako „Nazwa cechy (kiedy)”, a stałą premię do umi
 ich grupy i pliki oraz to, czy plik już jest. `--grupa Psowate` albo `--nazwy "Hiena,Warg"` zapisuje szkielety
 (blok statystyk, cechy z opisem, Akcje Dodatkowe z kosztem). Istniejących plików polecenie nie zmienia. Na końcu
 wypisuje bestie, których blok nie zgadza się z zasadami liczenia. Efekty cech dopisuje się potem ręcznie.
+
+## Liczby magii
+
+Liczby, które autor zasad zapowiedział zmienić, są w jednym miejscu: `MAGIA` w pliku `module/config.mjs`. Przy każdej
+liczbie jest komentarz, co znaczy. Zmienia się tylko wartość po dwukropku, a potem wydaje nową wersję.
+
+| Pole | Co znaczy | Teraz (strona zasad) | Zapowiedź autora |
+|---|---|---|---|
+| `wzmocnienie` | ile dodaje każde Wzmocnienie do Trudności: `"poziom"` = Poziom zaklęcia, `"stala"` = liczba z `wzmocnienieStale` | `"poziom"` | `"stala"` |
+| `wzmocnienieStale` | liczba za Wzmocnienie w trybie `"stala"` | 2 | 2 |
+| `koncentracjaWMocy` | `"cala"` = cała Koncentracja wchodzi do Mocy, `"ujemna"` = tylko kara, gdy Koncentracja spadnie poniżej 0 | `"cala"` | `"ujemna"` |
+| `spadekZaInkantacje` | o ile spada Koncentracja po każdej Inkantacji | 1 | |
+| `spadekBezInkantacji` | o ile spada Koncentracja na końcu tury, w której zaklęcie trwało bez Inkantacji | 1 | |
+| `ofiarowanie` | o ile rośnie Koncentracja po Ofiarowaniu | 2 | |
+| `arkana.obrazeniaZaBrak` | obrażenia za każdy brakujący sukces nieudanego Słowa Mocy | 1 | |
+| `arkana.zerwanie` | skutek Zerwania Arkanów: `obrazenia`, `typ`, `nieuniknione` | 3 nieuniknione Fizyczne | |
+| `wiara.zerwanie` | skutek Świętokradztwa: `stan` i `poziom` | 1 poziom Zmęczenia | |
+
+Zaklęcie trwa od pierwszej Inkantacji do końca albo Zerwania. Zerwanie przychodzi, gdy Koncentracja spadnie poniżej 0,
+gdy postać zacznie inne zaklęcie, po nieudanej Inkantacji Wiary albo Dzikiej Magii i po kliknięciu „Zerwij” na karcie.
+Zdolność z ramką „Ofiarowanie” podnosi Koncentrację o `ofiarowanie` (Kapłan, Mnich, Biali Magowie).
 
 ## Sprawdzenie u siebie (opcjonalnie)
 

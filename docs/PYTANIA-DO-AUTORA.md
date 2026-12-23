@@ -332,6 +332,10 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     sugeruje, że Przekleństwa zakłócają Litanię Uświęcającą. Jak jest? Przyjęte: wolno mieszać, nic się nie zrywa.
 31. **Rodzaj Przekleństw**: na stronie prawie wszystkie Wezwania, także Przekleństwa, mają „Rodzaj: Zaklęcie
     Światła”. Czy tak ma być (ważne dla Specjalizacji Magicznej)? Przyjęte: tak.
+32. **Ofiarowanie w trakcie zaklęcia**: strona pozwala na nie „tylko przed rozpoczęciem inkantacji”. Czy użyte
+    w trakcie zaklęcia nie działa wcale, czy działa z jakąś karą? Przyjęte: Koncentracja rośnie, a czat ostrzega.
+33. **Zaklęcie, które leczy albo zadaje obrażenia, trafia ponownie w ten sam cel**: czy obrażenia i leczenie
+    liczą się drugi raz? Przyjęte: tylko za pierwszym razem.
 
 ## Archetypy, typy i plemiona na stronie
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość
