@@ -9,6 +9,14 @@ efekty:
     wartosc: 1
     zaKazde: ruchWlasnaTura
     odPoziomu: 6
+  # Poziom 1 – Żonglerka Żelazem: po Ataku darmowe Przeładowanie broni palnej (Dobycie broni miotanej gracz robi sam).
+  - darmowe: przeladowanie
+    opis: Po wykonanym Ataku. Przeładowanie broni palnej albo Dobycie broni miotanej.
+    odPoziomu: 1
+  # Poziom 2 – Wybadany Grunt: darmowe Oznaczenie trafionego przeciwnika.
+  - darmowe: oznaczenie
+    opis: Gdy trafisz przeciwnika, na tego przeciwnika.
+    odPoziomu: 2
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 8 – Krwawe Dziury: drugie trafienie Na Przestrzał w turze daje Krwawienie.
@@ -25,13 +33,19 @@ skrypty:
 
 Po każdym wykonanym Ataku możesz Dobyć broń miotaną bądź Przeładować broń palną.
 
+*W Foundry: wśród darmowych działań jest przycisk „Żonglerka Żelazem”: po Ataku przeładowuje broń palną bez zużycia Akcji. Gdy zamiast tego dobywasz broń miotaną, wyjmij ją na karcie bez kosztu.*
+
 ## Poziom 2 – Wybadany Grunt
 
 Zawsze gdy trafiasz przeciwnika, możesz go Oznaczyć.
 
+*W Foundry: wśród darmowych działań jest przycisk „Wybadany Grunt”. Po trafieniu zaznacz przeciwnika klawiszem T i kliknij go: Oznaczenie bez zużycia Akcji.*
+
 ## Poziom 3 – Pozycjonowanie
 
 Zawsze gdy używasz akcji Ataku Dystansowego, możesz wykonać Podstawowy Ruch.
+
+*W Foundry: przy Ataku Dystansowym przesuń żeton sam o swój Podstawowy Ruch. Ten ruch nie zużywa Akcji.*
 
 ## Poziom 4 – Krwawe Rany
 
@@ -44,6 +58,8 @@ Zawsze gdy trafiasz przeciwnika, którego już trafiłeś w tej rundzie, zadaj m
 **Mordercze Tempo** (reakcja)
 Jeśli wykonałeś dwie akcje Ataku w tej turze, w ramach reakcji możesz wykonać kolejną Akcję Ataku.
 
+*W Foundry: kliknij „Mordercze Tempo” na liście reakcji: zużywa to Reakcję. Potem zaatakuj zwykłym Atakiem i oddaj Akcję na karcie (pole Akcje). Czy wykonałeś już dwie akcje Ataku, sprawdzasz sam.*
+
 ## Poziom 6 – Taniec Stalomiota
 
 Zawsze gdy wykonujesz ruch, otrzymujesz 1 punkt Obrony.
@@ -53,6 +69,8 @@ Zawsze gdy wykonujesz ruch, otrzymujesz 1 punkt Obrony.
 ## Poziom 7 – Podwójne Ładowanie
 
 W czasie jednej akcji Przeładowania możesz Przeładować jednocześnie dwie trzymane Bronie Dystansowe bądź Dobyć dwie Bronie Miotane znajdujące się w zasięgu twoich dłoni.
+
+*W Foundry: przeładuj pierwszą broń jak zwykle, a potem kliknij Przeładowanie jeszcze raz dla drugiej broni i oddaj Akcję na karcie (pole Akcje). Dwie bronie miotane wyjmij na karcie przy jednym Dobyciu.*
 
 ## Poziom 8 – Krwawe Dziury
 
@@ -69,3 +87,5 @@ Gdy trafiasz przeciwnika trzeci raz w rundzie, zadaj mu tyle dodatkowych obraże
 ## Poziom 10 – Mordercze strzały
 
 Wszystkich Krwawiących przeciwników traktuj tak, jakby byli Oznaczeni.
+
+*W Foundry: gdy przeciwnik Krwawi, zaznacz mu w zakładce Bitwa, na liście Celowania, kolumnę Oznaczenie. Jeśli go tam nie ma, przeciągnij go na kartę. Gdy przestanie Krwawić, odznacz ją.*

@@ -163,13 +163,15 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   albo czy obaj trafiliście, system nie sprawdza. Zmiana: `content/archetypy/wladca-bestii/pan-kotow.md`.
 - **Karcenie** (Psubrat) zostaje opisem: gotowy skrypt kontrataku działa też przy ataku na właściciela, a zdolność
   dotyczy tylko ataku na towarzysza.
-- **„Twoje ataki są z Zaskoczenia”** bez flanki na mapie (Cios znikąd, Zaskakujący Cios, Przewaga): gracz kładzie
+- **„Twoje ataki są z Zaskoczenia”** bez flanki na mapie (Cios znikąd, Zaskakujący Cios, Przewaga, Niespodziewany Strzał, Błyskawiczne Natarcie): gracz kładzie
   celowi stan Zaskoczenie z HUD-u żetonu przed atakiem i zdejmuje go po ataku. Inna możliwość: nowy warunek
   „pierwszy atak w turze”, co wymaga kodu. Zmiana: dopiski w `content/archetypy/lotr/_archetyp.md`, `awanturnik.md`
   i `zbir.md`.
 - **Wzrost Mocy** (Herold, poziomy 3, 6 i 9): gracz podnosi umiejętność i wpisuje ręczną poprawkę PD: minus 5 PD
   razy nowy poziom, z powodem „Wzrost Mocy”. Inna możliwość: darmowy poziom umiejętności liczony przez kartę, co
   wymaga kodu. Zmiana: `content/archetypy/herold/_archetyp.md`.
+  Tak samo Trening Bojowy u Wojownika, Strzelca i Kawalerzysty (u Kawalerzysty przy obu umiejętnościach). Zmiana:
+  dopiski w trzech plikach `_archetyp.md`.
 - **Zasadzka** (Łotr, poziom 5): +1 Akcja z przełącznikiem „w turze Zaskoczenia” na karcie; gracz zaznacza go
   w tej turze i odznacza po niej. Inna możliwość: gracz sam zmienia pole Akcje. Zmiana: efekt `limit: akcje`
   i `warunki` w `content/archetypy/lotr/_archetyp.md`.
@@ -183,6 +185,25 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Rozjuszenie** (Oprawca, poziom 6): Obelga rzucona bez celu, potem „Nałóż na siebie”; przy 1 albo 2 sukcesach
   przycisk się nie pokazuje, więc gracz kładzie Szał sam z HUD-u żetonu. Zmiana: dopisek w
   `content/archetypy/herold/oprawca.md`.
+- **Darmowe Dobycie** (Zawsze przygotowany, Wymiana rynsztunku, Bieg Medyka): przycisk wśród darmowych działań,
+  a broń gracz wyjmuje na karcie. Inna możliwość: gracz klika Dobycie i oddaje sobie Reakcję. Zmiana:
+  `content/archetypy/wojownik/_archetyp.md`, `kawalerzysta/turak.md`, `alchemik/medyk-bojowy.md`.
+- **Darmowe przesunięcia** (Wycofanie, Zniknąć w Pyle, Cień, Krok w Bok, Szybowanie, Atak Żmii, Pełna Pomoc):
+  przyciski darmowych działań, które piszą w czacie; żeton gracz przesuwa sam. Zmiana: pliki typów Alchemika.
+- **Szybka Zasłona** (Zbrojny): darmowa Zasłona i ręczne odjęcie Reakcji. Inna możliwość: Zasłona z listy
+  i ręczna zamiana Akcji na Reakcję. Zmiana: `content/archetypy/wojownik/zbrojny.md`.
+- **Przyjęcie i Atak i Obrona**: „traktowany, jakbyś wykonał Zasłonę” to przycisk darmowej Zasłony. Zmiana:
+  `content/archetypy/wojownik/gwardzista.md` i `fechmistrz.md`.
+- **Premie zależne od sytuacji jako pozycje do zaznaczenia w oknie**: rodzaj broni wybrany przez gracza (Ulubiony
+  Oręż), jazda konno (Przewaga, Lekka Jazda), cel z 3 znacznikami Celowania (Oszołomienie u Łowcy), Odrzucenie
+  (Powalające strzały). Inna możliwość: przełącznik sytuacji na karcie, ale działa tylko dla stałych premii.
+- **Oczyszczenie** (Harcownik): po pierwszej akcji Przeładowania gracz odznacza „Zacięta” na karcie broni, a dalej
+  ładuje ją jak zwykle. Zmiana: `content/archetypy/kawalerzysta/harcownik.md`.
+- **Wywołanie Furii** (Berserker): Szał do końca następnej tury jako efekt nakładany na siebie (2 tury, koniec na
+  końcu tury używającego); kość za Przygotowanie w Szale to osobna pozycja do zaznaczenia. Zmiana:
+  `content/archetypy/wojownik/berserker.md`.
+- **Analiza** (Alchemik): pozycja w oknie obrony do zaznaczenia; wybranego przeciwnika system nie pamięta. Zmiana:
+  `content/archetypy/alchemik/_archetyp.md`.
 
 ## Czas wolny i podróż
 

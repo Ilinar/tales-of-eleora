@@ -46,6 +46,11 @@ efekty:
     zawsze: false
     gdy: pierwszyAtakPoPrzygotowaniu
     odPoziomu: 8
+  # Poziom 7 – Szybka Zasłona: Zasłona zamiast Parowania w ramach reakcji (przycisk wśród darmowych działań;
+  # Reakcję gracz odejmuje sam).
+  - darmowe: zaslona
+    opis: Zamiast Parowania, w ramach reakcji. Odejmij Reakcję na karcie (pole Reakcje).
+    odPoziomu: 7
 ---
 ## Poziom 1 – Balans
 
@@ -58,9 +63,13 @@ Jeśli użyłeś akcji Ataku, twoja następna Zasłona w tej turze doda 2 dodatk
 
 Gdy używasz Przygotowania, możesz wykonać Podstawowy Ruch.
 
+*W Foundry: po Przygotowaniu przesuń żeton sam o swój Podstawowy Ruch. Ten ruch nie zużywa Akcji.*
+
 ## Poziom 3 – Odpowiedź
 
 Po użyciu akcji Zasłona przeciwnicy, którzy cię atakują, prowokują Atak Okazyjny. Ten Atak Okazyjny rozpatrz przed rozpatrzeniem Ataku przeciwnika.
+
+*W Foundry: gdy po twojej Zasłonie przeciwnik cię atakuje, zaznacz go i kliknij „Atak Okazyjny” na liście reakcji, zanim się obronisz. Zużywa to Reakcję.*
 
 ## Poziom 4 – Rozbicie
 
@@ -86,6 +95,8 @@ Rozbicie jednocześnie dodaje teraz bonus z Zasłony do twojej Obrony i nakłada
 
 Zamiast Parowania możesz wykonać Zasłonę w ramach reakcji.
 
+*W Foundry: wśród darmowych działań jest przycisk „Szybka Zasłona”. Działa jak Zasłona i nie zużywa Akcji. Reakcję odejmij sam na karcie (pole Reakcje).*
+
 ## Poziom 8 – Ogłuszenie
 
 Po użyciu Przygotowania pierwszy Atak wywołuje Oszołomienie u przeciwników do początku twojej następnej tury.
@@ -95,6 +106,8 @@ Po użyciu Przygotowania pierwszy Atak wywołuje Oszołomienie u przeciwników d
 ## Poziom 9 – Czyste Cięcia
 
 Za każde dwa Przebicia w teście Ataku omijasz punkt Pancerza przeciwnika.
+
+*W Foundry: system tego nie liczy. Po trafieniu policz z karty ataku: za każde 2 Przebicia cel ma 1 punkt Pancerza mniej. Obrażenia, których Pancerz nie powinien był zatrzymać, MG dolicza celowi ręcznie na jego karcie.*
 
 ## Poziom 10 – Rozbrajacz
 

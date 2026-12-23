@@ -79,9 +79,13 @@ efekty:
 
 Gdy używasz akcji Zasłona, do początku twojej następnej tury każdy sąsiadujący przeciwnik, który wykonuje akcję Ataku na kogoś innego niż ty, prowokuje twój Atak Okazyjny. Ten Atak Okazyjny rozpatrz przed rozpatrzeniem Ataku przeciwnika.
 
+*W Foundry: gdy po twojej Zasłonie sąsiadujący przeciwnik atakuje kogoś innego niż ty, zaznacz go i kliknij „Atak Okazyjny” na liście reakcji, zanim atakowany się obroni. Zużywa to Reakcję. Kiedy wolno, sprawdzasz sam.*
+
 ## Poziom 4 – Ruchoma twierdza
 
 Gdy używasz akcji Zasłona, możesz wykonać Podstawowy Ruch.
+
+*W Foundry: po Zasłonie przesuń żeton sam o swój Podstawowy Ruch. Ten ruch nie zużywa Akcji.*
 
 ## Poziom 5 – Walnięcie Tarczą
 

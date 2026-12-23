@@ -36,6 +36,15 @@ efekty:
     nazwa: Widzę was
     opis: Po użyciu Zasłony, na wszystkich sąsiadujących przeciwników.
     odPoziomu: 6
+  # Poziom 3 – Zasiek: darmowa Zasłona na początku tury, jeśli w poprzedniej turze nie było akcji Ruchu.
+  - darmowe: zaslona
+    opis: Na początku tury, jeśli w poprzedniej turze nie wykonałeś akcji Ruchu.
+    odPoziomu: 3
+  # Poziom 10 – Powalające strzały: Odrzucenie Powala (pozycja do zaznaczenia, daje przycisk „Nałóż: Powalenie”).
+  - stan: powalenie
+    wartosc: 1
+    zawsze: false
+    odPoziomu: 10
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 4 – Odrzucenie: pozycja okna ataku, Przebicia przesuwają przeciwnika zamiast zwiększać obrażenia.
@@ -60,9 +69,13 @@ Możesz wykonywać Ataki Dystansowe na postacie sąsiadujące.
 
 Zawsze gdy oznaczony przez ciebie przeciwnik wykonuje Atak, możesz wykonać przeciw niemu Atak Okazyjny, jeśli znajduje się w twoim zasięgu, a twoja broń jest przeładowana.
 
+*W Foundry: gdy Oznaczony przez ciebie przeciwnik atakuje, a jest w twoim zasięgu i masz przeładowaną broń, zaznacz go i kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję. Warunki sprawdzasz sam.*
+
 ## Poziom 3 – Zasiek
 
 Na początku tury możesz wykonać darmową akcję Zasłony, jeśli w poprzedniej turze nie wykonałeś akcji Ruchu.
+
+*W Foundry: wśród darmowych działań jest przycisk „Zasiek”. Kliknij go na początku tury: działa jak Zasłona i nie zużywa Akcji. Czy w poprzedniej turze nie wykonałeś akcji Ruchu, sprawdzasz sam.*
 
 ## Poziom 4 – Odrzucenie
 
@@ -92,6 +105,8 @@ Zawsze gdy używasz Zasłony, możesz Oznaczyć wszystkich sąsiadujących z tob
 
 Twoje ataki Dystansowe Odrzucają pierwszego z przeciwników na linii strzału na odległość (w metrach) równą liczbie wyrzuconych Przebić.
 
+*W Foundry: po trafieniu przesuń sam pierwszego przeciwnika na linii strzału o tyle metrów, ile Przebić pokazuje karta ataku. Obrażenia liczą się jak zwykle.*
+
 ## Poziom 9 – Wybicie z rytmu
 
 Zawsze gdy trafiasz Oznaczonego przeciwnika, nakładasz na niego jeden punkt Zmęczenia do końca rundy.
@@ -101,3 +116,5 @@ Zawsze gdy trafiasz Oznaczonego przeciwnika, nakładasz na niego jeden punkt Zm�
 ## Poziom 10 – Powalające strzały
 
 Twoje Odrzucenia ponadto Powalają przeciwników.
+
+*W Foundry: okno ataku ma pozycję „Powalające strzały”. Zaznacz ją, gdy atak Odrzuca przeciwnika. Po trafieniu karta ataku ma przycisk „Nałóż: Powalenie”.*

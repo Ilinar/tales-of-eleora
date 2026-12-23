@@ -25,10 +25,30 @@ efekty:
     wartosc: 2
     zaKazde: atakTura
     odPoziomu: 9
+  # Poziom 1 – Wymiana rynsztunku: przy Sterowaniu darmowe Dobycie albo schowanie broni.
+  - darmowe: inne
+    opis: Gdy używasz Sterowania, dobądź albo schowaj jedną broń.
+    odPoziomu: 1
+  # Poziom 6 – Luźny Szyk: na Wierzchowcu jego Zręczność w kościach do Uniku (liczbę wpisuje gracz).
+  - pula: unik
+    wartosc: 1
+    zaKazde: poziom Zręczności Wierzchowca
+    odPoziomu: 6
+  # Poziom 7 – Na Odlew: darmowy Atak bronią chowaną w czasie Sterowania.
+  - darmowe: atak
+    opis: Gdy chowasz broń w czasie Sterowania, tą bronią.
+    odPoziomu: 7
+  # Poziom 10 – Lekka Jazda: na Wierzchowcu broń lekka zadaje 1 obrażenie więcej (pozycja do zaznaczenia).
+  - bron: obrazenia
+    wartosc: 1
+    zawsze: false
+    odPoziomu: 10
 ---
 ## Poziom 1 – Wymiana rynsztunku
 
 Od tej pory, zawsze gdy użyjesz reakcji Sterowania, możesz dobyć lub schować jedną z posiadanych broni.
+
+*W Foundry: wśród darmowych działań jest przycisk „Wymiana rynsztunku”. Kliknij go zamiast Dobycia, gdy używasz Sterowania: nie zużywa Reakcji. Broń wyjmij albo schowaj na karcie jak zwykle.*
 
 ## Poziom 2 – Wojna Podjazdowa
 
@@ -40,6 +60,8 @@ Gdy Atakujesz przeciwnika, z którym nie sąsiadowałeś na początku swojej tur
 
 **W ruchu** (akcja Ruchu)
 Gdy używasz tej akcji Ruchu, możesz za darmo wykonać reakcję Pchnięcia bądź Szybkiego Przeładowania.
+
+*W Foundry: kliknij „W ruchu” na liście akcji: zużywa to Akcję. Ruch wykonaj na mapie. Potem kliknij Pchnięcie albo Szybkie Przeładowanie na liście reakcji i oddaj Reakcję na karcie (pole Reakcje).*
 
 ## Poziom 4 – Turacka Zasłona
 
@@ -54,18 +76,26 @@ Gdy używasz tej akcji Ruchu, możesz za darmo wykonać reakcję Pchnięcia bąd
 > **Błyskawiczne Natarcie** (akcja Ruchu)
 > Po wykonaniu tej akcji ruchu twój następny Atak będzie atakiem z Zaskoczenia.
 
+*W Foundry: kliknij „Błyskawiczne Natarcie” na liście akcji: zużywa to Akcję. Przed następnym Atakiem dodaj celowi z HUD-u żetonu Zaskoczenie, a po ataku je zdejmij.*
+
 ## Poziom 6 – Luźny Szyk
 
 Gdy dosiadasz Wierzchowca, możesz dodać jego Zręczność do swojej Obrony w czasie wykonywania Uników.
+
+*W Foundry: okno Uniku ma pozycję „Luźny Szyk”. Gdy dosiadasz Wierzchowca, wpisz w niej poziom jego Zręczności: tyle kości dostajesz.*
 
 ## Poziom 7 – Na Odlew
 
 Zawsze gdy chowasz broń w czasie Sterowania, możesz wykonać nią darmowy Atak.
 
+*W Foundry: wśród darmowych działań jest przycisk „Na Odlew”, który otwiera okno ataku i nie zużywa Akcji. Wybierz w nim chowaną broń, a potem schowaj ją na karcie.*
+
 ## Poziom 8 – Pogoń
 
 > **Pogoń **(reakcja)
 > Tej reakcji możesz użyć zawsze, gdy przeciwnik opuści zasięg twojej broni. W ramach tej reakcji wykonaj test Sterowania – możesz najpierw poruszyć się o liczbę metrów równą liczbie sukcesów, a następnie wykonać Atak Okazyjny przeciwko temu przeciwnikowi, jeśli jest w zasięgu twojej broni.
+
+*W Foundry: kliknij „Pogoń” na liście reakcji: zużywa to Reakcję. Rzuć test Sterowania i przesuń żeton o tyle metrów, ile masz sukcesów. Gdy przeciwnik jest w zasięgu, kliknij „Atak Okazyjny” i oddaj Reakcję na karcie (pole Reakcje), bo atak należy do Pogoni.*
 
 ## Poziom 9 – Raz za razem
 
@@ -76,3 +106,5 @@ Za każdy Atak wykonany w tej turze twoje bronie zyskują 2 punkty przebicia Pan
 ## Poziom 10 – Lekka Jazda
 
 Gdy dosiadasz Wierzchowca, broń lekka w twoich rękach zadaje 1 dodatkowy punkt obrażeń.
+
+*W Foundry: okno ataku ma pozycję „Lekka Jazda” (+1 obrażeń). Zaznacz ją, gdy dosiadasz Wierzchowca i atakujesz bronią lekką.*

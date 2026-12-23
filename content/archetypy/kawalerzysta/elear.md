@@ -40,19 +40,33 @@ efekty:
     gdy: celCelowanie
     zaKazde: metryTura
     odPoziomu: 9
+  # Poziom 1 – Na Wroga!: darmowe Celowanie przy Sterowaniu.
+  - darmowe: celowanie
+    opis: Gdy wykonujesz Sterowanie, na wybranego wroga.
+    odPoziomu: 1
+  # Poziom 7 – Przygotowanie do Natarcia: po Przygotowaniu następny Atak Okazyjny darmowy.
+  - darmowe: atakOkazyjny
+    opis: Pierwszy Atak Okazyjny po twoim Przygotowaniu.
+    odPoziomu: 7
 ---
 ## Poziom 1 – Na Wroga!
 
 Gdy wykonujesz Sterowanie, możesz położyć znaczniki Celowania na wybranym wrogu.
 
+*W Foundry: wśród darmowych działań jest przycisk „Na Wroga!”. Po Sterowaniu zaznacz wroga klawiszem T i kliknij go: Celowanie bez zużycia Akcji. Strona nie mówi, ile znaczników wolno położyć: pytanie do autora. Do odpowiedzi kliknij raz.*
+
 ## Poziom 2 – Kopiejnik
 
 Szansa na złamanie kopii spada – od tego momentu po ataku kopią rzuć kostką – tylko wyniki 1 i 2 powodują złamanie kopii.
+
+*W Foundry: system nie sprawdza, czy kopia się złamała. Po ataku kopią rzuć k6 sam: kopia łamie się tylko przy 1 albo 2. Złamaną kopię usuń z ekwipunku.*
 
 ## Poziom 3 – Taranowanie
 
 > **Taranowanie** (akcja Ruchu)
 > Używając tej akcji ruchu, wjeżdżasz w pierwszego napotkanego przeciwnika. Porusz się o Podstawowy Ruch Wierzchowca i wykonaj test sporny Sterowania przeciw Obronie przeciwnika, obok którego zakończyłeś ruch. Jeśli test się powiedzie, przeciwnik zostanie powalony, a twoje Przebicia będą obrażeniami Ogłuszającymi.
+
+*W Foundry: kliknij „Taranowanie” na liście akcji: zużywa to Akcję. Przesuń żeton o Podstawowy Ruch Wierzchowca i rzuć test Sterowania, a MG porówna wynik z Obroną przeciwnika. Gdy wygrasz, nałóż przeciwnikowi Powalenie z HUD-u żetonu, a Przebicia MG zapisuje mu jako obrażenia Ogłuszające.*
 
 ## Poziom 4 – Osłanianie
 
@@ -65,13 +79,19 @@ Gdy używasz Zasłony, twój Wierzchowiec otrzymuje taką samą premię do Obron
 > **Niepowstrzymana Szarża** (akcja Ruchu)
 > Korzystając z tej akcji, musisz poruszać się w linii prostej; jeśli to zrobisz, możesz wykonać Atak Okazyjny przeciw jednemu z przeciwników, który znajdzie się na polach sąsiadujących z trasą twojego ruchu.
 
+*W Foundry: kliknij „Niepowstrzymana Szarża” na liście akcji: zużywa to Akcję. Przesuń żeton sam w linii prostej, potem zaznacz przeciwnika obok trasy i kliknij „Atak Okazyjny” na liście reakcji.*
+
 ## Poziom 6 – Wyparowanie
 
 Gdy twoje Parowanie się uda, możesz odrzucić przeciwnika o 1 metr za każde Przebicie.
 
+*W Foundry: po udanym Parowaniu przesuń żeton przeciwnika sam o tyle metrów, ile Przebić miał test Parowania.*
+
 ## Poziom 7 – Przygotowanie do Natarcia
 
 Po użyciu Przygotowania twój następny Atak Okazyjny będzie darmowy.
+
+*W Foundry: wśród darmowych działań jest przycisk „Przygotowanie do Natarcia”: otwiera okno ataku i nie zużywa Reakcji. Użyj go zamiast pierwszego Ataku Okazyjnego po Przygotowaniu.*
 
 ## Poziom 8 – Przeszywające Pchnięcie
 

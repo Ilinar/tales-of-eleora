@@ -230,6 +230,23 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     gracz odznacza tę pozycję w oknie.
 95. **Zagubienie** (Wichrzyciel, poziom 4): Osłabienie ma najwyżej 3 poziomy. Co daje czwarty Okrzyk i kolejne?
     Przyjęte: nic więcej, postać ma najwyżej 3 poziomy Osłabienia.
+96. **Wywołanie Furii** (Berserker, poziom 2): jak długo działa premia 1 kości do Ataku za Przygotowanie użyte
+    w Szale? Przyjęte: do końca tej tury.
+97. **Na Wroga!** (Elear, poziom 1): ile znaczników Celowania wolno położyć przy Sterowaniu („znaczniki”, liczba
+    mnoga)? Przyjęte: jeden.
+98. **Szybkie sterowanie** (Kawalerzysta, poziom 1): czym różni się od Sterowania, skoro Sterowanie już jest
+    reakcją? Przyjęte: gracz klika „Sterowanie”, a limit raz na turę pilnuje sam.
+99. **Karakol** (Harcownik, poziom 5): ramka mówi, że ruch „aktywuje umiejętność W Ruchu”, a tę zdolność ma Turak,
+    nie Harcownik. Przyjęte: to zdanie działa tylko u postaci, która ma W Ruchu.
+100. **Przebijanie** (Gwardzista, poziom 9): czy chodzi o Atak Okazyjny, który wywołuje Przyjęcie, czy o następne
+     Ataki Okazyjne? Przyjęte: pozycja w oknie Ataku Okazyjnego do zaznaczenia, liczbę metrów wpisuje gracz.
+101. **Nowy Tatuaż** (Mazari): czy zdanie „Każdy Tatuaż Mazari zwiększa twoją Wytrzymałość o 2” obejmuje też
+     pierwszy tatuaż, ten z drogi? Przyjęte: tak, system daje +4 na poziomie 4 i +2 na poziomie 8.
+102. **Cień**, poziom 10 powtarza Zniknąć w Pyle z poziomu 6: czy po rzucie Pyłem postać ma dwa darmowe Ruchy?
+     Przyjęte: tak, postać ma dwa przyciski.
+103. **Szkolenie Mazari**: czy użycie preparatu zaraz po Dobyciu jest darmowe? Przyjęte: tak.
+104. **Szybkie dosypywanie**: czym Reakcja Bojowa różni się od zwykłej Reakcji? Przyjęte: niczym, więc poziom 6
+     nic nie zmienia.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).

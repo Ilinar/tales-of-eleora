@@ -8,3 +8,5 @@ efekty:
     wartosc: 1
 ---
 Możesz nosić o jeden więcej Ciężaru.
+
+*W Foundry: limit ciężaru na karcie postaci jest wyższy o 1, gdy postać nosi trofeum.*

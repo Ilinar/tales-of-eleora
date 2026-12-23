@@ -20,6 +20,10 @@ efekty:
     wartosc: 1
     zaKazde: sukcesy z Chirurgicznej Precyzji
     odPoziomu: 3
+  # Poziom 2 – Bieg Medyka: Dobycie produktu alchemicznego bez Reakcji, razem z akcją Ruchu (przycisk wśród darmowych działań).
+  - darmowe: inne
+    opis: Dobycie produktu alchemicznego w ramach akcji Ruchu.
+    odPoziomu: 2
 # Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
 czasowy:
   # Poziom 4 – Wsparcie: część premii z Analizy dla sojusznika (liczba kości w polu „Ile razy”), do usunięcia ręcznie.
@@ -46,9 +50,13 @@ czasowy:
 
 Nie otrzymujesz kar wynikających z Interakcji, nawet gdy masz zajęte obie dłonie.
 
+*W Foundry: przycisk „Pomocna Dłoń” na liście reakcji zużywa Reakcję i pisze w czacie. Interakcję rozegraj jak zwykle, a kary za zajęte ręce (−3 kości) nie wpisuj.*
+
 ## Poziom 2 – Bieg Medyka
 
 Możesz dobyć dowolnego produktu alchemicznego w ramach akcji Ruchu.
+
+*W Foundry: wśród darmowych działań w zakładce Bitwa jest przycisk „Bieg Medyka”: Dobycie, które nie zużywa Reakcji. Użyj go razem z akcją Ruchu; system tego nie sprawdza.*
 
 ## Poziom 3 – Chirurgiczna Precyzja
 
@@ -61,17 +69,21 @@ Możesz dobyć dowolnego produktu alchemicznego w ramach akcji Ruchu.
 
 Gdy używasz Interakcji, by komuś pomóc, możesz podzielić bonus z Analizy.
 
-*W Foundry: zaznacz sojusznika i kliknij przy Wsparciu w zakładce Archetyp ikonę „Pokaż na czacie”. W polu „Ile razy” wpisz, ile kości premii mu dajesz, i kliknij „Nałóż”: dostaje je w oknie obrony. Efekt nie mija sam; usuń go z karty, gdy premia przestaje działać. Analizy system nie liczy, więc swoją część premii wpisz sam w oknie obrony. Interakcję oddaj na karcie.*
+*W Foundry: zaznacz sojusznika i kliknij przy Wsparciu w zakładce Archetyp ikonę „Pokaż na czacie”. W polu „Ile razy” wpisz, ile kości premii mu dajesz, i kliknij „Nałóż”: dostaje je w oknie obrony. Efekt nie mija sam; usuń go z karty, gdy premia przestaje działać. Twoja pozycja „Analiza” w oknie obrony daje cały Intelekt, więc gdy oddałeś część premii, wpisz oddane kości z minusem w polu „Dodatkowe kości”. Interakcję oddaj na karcie.*
 
 ## Poziom 5 – Szpital Polowy
 
 > **Szpital Polowy** (akcja Interakcji)
 > Gdy używasz Interakcji, jej efekt może dotyczyć wszystkich sąsiadujących z tobą postaci.
 
+*W Foundry: przycisk „Szpital Polowy” na liście akcji zużywa Akcję i pisze w czacie. Gdy nakładasz preparat, wskaż wszystkie postacie obok siebie (klawisz T nad każdym żetonem) i dopiero wtedy kliknij w czacie „Nałóż”.*
+
 ## Poziom 6 – Szybkie Szwy
 
 > **Szybkie Szwy** (akcja Interakcji)
 > Możesz wykonać test Medycyny, by za każde dwa sukcesy natychmiast uleczyć 1 punkt życia wybranej postaci – traktuj je jako magicznie wyleczone. Aby użyć tej akcji, postać musi być przytomna.
+
+*W Foundry: przycisk „Szybkie Szwy” na liście akcji zużywa Akcję i pisze w czacie. Rzuć test Medycyny z karty postaci, a za każde 2 sukcesy dodaj wybranej postaci 1 punkt Zdrowia na jej karcie.*
 
 ## Poziom 7 – Analiza Bitewna
 
@@ -84,9 +96,13 @@ Od tej pory bonus z Analizy traktuj jako pasywną premię do Obrony – ten bonu
 > **Ocucenie** (akcja Interakcji)
 > W ramach tej akcji możesz ocucić jedną Nieprzytomną postać. Wykonaj test Medycyny o trudności 4 – jeśli ci się uda, postać odzyskuje przytomność; jeśli miała mniej niż 1 punkt życia, odzyskuje punkty życia do 1.
 
+*W Foundry: przycisk „Ocucenie” na liście akcji zużywa Akcję i pisze w czacie. Rzuć test Medycyny z karty postaci z Trudnością 4. Gdy się uda, zdejmij postaci stan Nieprzytomność (HUD żetonu), a gdy miała mniej niż 1 punkt Zdrowia, ustaw jej Zdrowie na 1.*
+
 ## Poziom 9 – Perfekcyjne Podanie
 
 Używane i podawane przez ciebie mikstury i maści mają o 1 mniej Zatrucia.
+
+*W Foundry: system tego nie liczy. Gdy dopisujesz postaci Zatrucie z mikstury albo maści, którą użyłeś albo podałeś, wpisz o 1 mniej.*
 
 ## Poziom 10 – Błyskawiczna Pomoc
 

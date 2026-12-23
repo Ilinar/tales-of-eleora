@@ -15,6 +15,16 @@ efekty:
     wartosc: 1
     zaKazde: ruchTura
     odPoziomu: 10
+  # Poziom 2 – Kawalerzysta: 1 kość do ataków bronią kawaleryjską.
+  - pula: atak
+    wartosc: 1
+    rodzajBroni: kawaleryjska
+    odPoziomu: 2
+  # Poziom 7 – Przewaga: 2 kości do ataków z grzbietu konia na pieszego przeciwnika (pozycja do zaznaczenia).
+  - pula: atak
+    wartosc: 2
+    zawsze: false
+    odPoziomu: 7
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 5 – Chwila namysłu: Sterowanie liczy się jak Przygotowanie.
@@ -26,17 +36,25 @@ skrypty:
 > **Szybkie sterowanie** (reakcja)
 > Użycie tej reakcji jest traktowane jak użycie akcji Sterowania. Tej reakcji możesz użyć tylko raz na turę.
 
+*W Foundry: Sterowanie jest już na liście reakcji, więc klikaj „Sterowanie”: wtedy działają też zdolności „po Sterowaniu”, na przykład Chwila namysłu. Przycisk „Szybkie sterowanie” tylko pokazuje kartę w czacie i zużywa Reakcję. Limitu raz na turę system nie pilnuje.*
+
 ## Poziom 2 – Kawalerzysta
 
 Używając broni kawaleryjskiej, otrzymujesz premię 1 kostki do wszystkich ataków.
+
+*W Foundry: okno ataku bronią kawaleryjską dodaje 1 kość samo.*
 
 ## Poziom 3 – Trening Bojowy
 
 Podnieś umiejętności Broń Ciężka i Broń Lekka o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
+*W Foundry: podnieś obie umiejętności na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom każdej z nich, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+
 ## Poziom 4 – W Locie
 
 Jeśli w jednej turze wykonasz dwie akcje Ruchu, możesz wykonać Atak Okazyjny na dowolnego przeciwnika w zasięgu twojej broni.
+
+*W Foundry: po drugiej akcji Ruchu w tej turze zaznacz przeciwnika w zasięgu broni i kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję.*
 
 ## Poziom 5 – Chwila namysłu
 
@@ -48,9 +66,13 @@ Zawsze gdy używasz Sterowania, jesteś traktowany tak, jakbyś wykonał Przygot
 
 Podnieś umiejętności Broń Ciężka i Broń Lekka o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
+*W Foundry: podnieś obie umiejętności na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom każdej z nich, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+
 ## Poziom 7 – Przewaga
 
 Atakując z grzbietu konia, masz przewagę nad pieszym przeciwnikiem. Dodaj premię 2 kostek do ataków przeciwko pieszym przeciwnikom.
+
+*W Foundry: okno ataku ma pozycję „Przewaga” (2 kości). Zaznacz ją, gdy atakujesz z konia pieszego przeciwnika.*
 
 ## Poziom 8 – Impet
 
@@ -61,6 +83,8 @@ Gdy dosiadasz Wierzchowca, dodaj 1 kostkę do Ataku za każde 3 przebyte w tej t
 ## Poziom 9 – Trening Bojowy
 
 Podnieś umiejętności Broń Ciężka i Broń Lekka o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
+
+*W Foundry: podnieś obie umiejętności na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom każdej z nich, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 10 – Śmiertelna Prędkość
 

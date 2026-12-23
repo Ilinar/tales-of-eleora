@@ -27,11 +27,24 @@ efekty:
     zawsze: false
     gdy: przygotowanieWRundzie
     odPoziomu: 9
+  # Poziom 2 – Wywołanie Furii: Przygotowanie w Szale daje 1 kość do Ataku (pozycja do zaznaczenia).
+  - pula: atak
+    wartosc: 1
+    zawsze: false
+    odPoziomu: 2
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 5 – Młyniec: atak na wszystkich w zasięgu broni białej (podpowiedź z mapy).
   - skrypt: mlyniec
     odPoziomu: 5
+czasowy:
+  # Poziom 2 – Wywołanie Furii: Szał do końca twojej następnej tury („Nałóż na siebie” z karty zdolności w czacie).
+  - odPoziomu: 2
+    nazwa: Wywołanie Furii
+    tury: 2
+    koniec: turaUzywajacego
+    stany:
+      - stan: szal
 ---
 ## Poziom 1 – Rozpęd
 
@@ -43,9 +56,13 @@ Dodaj 2 kostki do puli Ataku za każdy atak, który wykonałeś w tej rundzie.
 
 Gdy używasz Przygotowania, możesz zdecydować, że twoja postać wpada w Szał – Szał kończy się na końcu następnej tury. Jeśli twoja postać już jest pod wpływem Szału, otrzymujesz premię jednej kości do Ataku.
 
+*W Foundry: po Przygotowaniu kliknij przy Wywołaniu Furii w zakładce Archetyp ikonę „Pokaż na czacie”, a w czacie „Nałóż na siebie”: Szał do końca twojej następnej tury. Gdy przy Przygotowaniu już byłeś w Szale, zaznacz w oknie ataku pozycję „Wywołanie Furii” (1 kość). Strona nie mówi, jak długo działa ta kość: pytanie do autora. Do odpowiedzi zaznaczaj ją do końca tej tury.*
+
 ## Poziom 3 – Wściekły Atak
 
 Zawsze gdy wykonasz akcję Ataku, możesz wykonać Wściekły Atak – Atak Okazyjny na tego samego przeciwnika.
+
+*W Foundry: po akcji Ataku zostaw zaznaczonego tego samego przeciwnika i kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję jak każdy Atak Okazyjny.*
 
 ## Poziom 4 – Zasłona ciałem
 
@@ -64,6 +81,8 @@ Twoja Zasłona zwiększa twój Pancerz, o 1 za każdy wykonany w tej turze Atak.
 
 Zawsze gdy twój atak sprawi, że przeciwnik straci przytomność, możesz natychmiast wykonać Szarżę o długości Podstawowego Ruchu.
 
+*W Foundry: gdy przeciwnik straci przytomność od twojego ataku, przesuń żeton sam o swój Podstawowy Ruch według zasad Szarży. Potem możesz kliknąć „Atak Okazyjny” na liście reakcji. Ten ruch nie zużywa Akcji.*
+
 ## Poziom 7 – Zgniatające Ciosy
 
 Twoje Ataki przebijają dodatkowy punkt Pancerza za każdy Atak wykonany w tej turze.
@@ -74,6 +93,8 @@ Twoje Ataki przebijają dodatkowy punkt Pancerza za każdy Atak wykonany w tej t
 
 Gdy twoje Parowanie się powiedzie, możesz zdecydować się na Wywołanie Furii – jeśli się zdecydujesz, używasz Przygotowania i wpadasz w Szał.
 
+*W Foundry: po udanym Parowaniu kliknij Przygotowanie na liście akcji. Gdy to nie twoja tura, oddaj potem Akcję na karcie (pole Akcje). Szał nałóż jak przy Wywołaniu Furii.*
+
 ## Poziom 9 – Brak czucia
 
 Gdy po raz pierwszy w turze używasz Przygotowania, twój Pancerz rośnie o 2 do końca rundy.
@@ -83,3 +104,5 @@ Gdy po raz pierwszy w turze używasz Przygotowania, twój Pancerz rośnie o 2 do
 ## Poziom 10 – Postrach Bitwy
 
 Jeśli twój atak sprawił, że przeciwnik stracił przytomność, odzyskujesz jedną Reakcję i możesz wykonać Wściekły Atak (jako Atak Okazyjny) przeciwko kolejnemu przeciwnikowi w twoim zasięgu.
+
+*W Foundry: gdy przeciwnik straci przytomność od twojego ataku, oddaj Reakcję na karcie (pole Reakcje). Potem zaznacz kolejnego przeciwnika w zasięgu i kliknij „Atak Okazyjny” na liście reakcji.*

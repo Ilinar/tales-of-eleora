@@ -14,6 +14,28 @@ efekty:
     gdy: zaslona
     zaKazde: przeciwnicyZCelowaniem
     odPoziomu: 4
+  # Poziom 1 – Perfekcyjna Celność: 1 kość do ataku bronią białą za każde 2 znaczniki Celowania na przeciwnikach
+  # (liczbę wpisuje gracz); zaznacza się sama, gdy atakowany przeciwnik ma twoje Celowanie.
+  - pula: atak
+    wartosc: 1
+    atak: wrecz
+    zaKazde: znacznik Celowania na przeciwnikach
+    coIle: 2
+    zawsze: false
+    gdy: celCelowanie
+    odPoziomu: 1
+  # Poziom 2 – Szermiercze Skupienie: darmowe Celowanie na przeciwniku, który prowokuje Atak Okazyjny (po Przygotowaniu).
+  - darmowe: celowanie
+    opis: Po Przygotowaniu, do początku twojej następnej tury, na przeciwnika, który prowokuje Atak Okazyjny.
+    odPoziomu: 2
+  # Poziom 7 – Atak i Obrona: darmowa Zasłona po trafieniu przeciwnika z co najmniej 3 poziomami Celowania.
+  - darmowe: zaslona
+    opis: Po trafieniu przeciwnika, na którym miałeś co najmniej 3 poziomy Celowania.
+    odPoziomu: 7
+  # Poziom 9 – Zakończenie: darmowe Celowanie, gdy trafiony przez ciebie przeciwnik traci przytomność.
+  - darmowe: celowanie
+    opis: Gdy przeciwnik, którego trafisz, traci przytomność.
+    odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 5 – Wypad: zasięg broni białej +1 m za każde 2 znaczniki Celowania na atakowanym celu.
@@ -27,13 +49,19 @@ skrypty:
 
 Za każde dwa znaczniki Celowania na przeciwnikach otrzymujesz premię 1 kostki do ataku bronią białą. Aby otrzymać ten bonus, musisz atakować przeciwnika z co najmniej jednym znacznikiem celowania.
 
+*W Foundry: okno ataku bronią białą ma pozycję „Perfekcyjna Celność”. Wpisz w niej, ile masz znaczników Celowania na wszystkich przeciwnikach razem: każde 2 dają 1 kość. Gdy atakowany przeciwnik ma twoje Celowanie, pozycja jest już zaznaczona.*
+
 ## Poziom 2 – Szermiercze Skupienie
 
 Po użyciu akcji Przygotowanie, do początku twojej następnej tury, każdy przeciwnik, który prowokuje Atak Okazyjny, natychmiast otrzymuje 1 poziom Celowania.
 
+*W Foundry: wśród darmowych działań jest przycisk „Szermiercze Skupienie”. Gdy po twoim Przygotowaniu przeciwnik prowokuje Atak Okazyjny, zaznacz go klawiszem T i kliknij ten przycisk: dostaje twoje Celowanie, a przycisk nie zużywa Akcji. Kiedy wolno go użyć, sprawdzasz sam.*
+
 ## Poziom 3 – Finta
 
 Gdy twój atak na przeciwnika, na którym miałeś co najmniej 2 poziomy Celowania, spudłuje, możesz wykonać Atak Okazyjny przeciw temu przeciwnikowi.
+
+*W Foundry: gdy atak chybi przeciwnika, na którym miałeś co najmniej 2 poziomy Celowania, kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję.*
 
 ## Poziom 4 – Świadoma Zasłona
 
@@ -57,6 +85,8 @@ Zawsze gdy używasz akcji Celowania, możesz położyć znacznik Celowania na dw
 
 Zawsze po trafieniu przeciwnika z co najmniej 3 poziomami Celowania jesteś traktowany tak, jakbyś wykonał Zasłonę.
 
+*W Foundry: wśród darmowych działań jest przycisk „Atak i Obrona”. Kliknij go po takim trafieniu: działa jak Zasłona i nie zużywa Akcji. Liczbę poziomów Celowania sprawdzasz sam.*
+
 ## Poziom 8 – Pojedynek
 
 Twój Bonus z Parowania rośnie o 2 za każdy poziom Celowania na atakującym cię przeciwniku.
@@ -67,6 +97,10 @@ Twój Bonus z Parowania rośnie o 2 za każdy poziom Celowania na atakującym ci
 
 Gdy przeciwnik, którego trafisz, traci przytomność, możesz wykonać darmowe Celowanie.
 
+*W Foundry: wśród darmowych działań jest przycisk „Zakończenie”. Zaznacz przeciwnika klawiszem T i kliknij go: Celowanie bez zużycia Akcji.*
+
 ## Poziom 10 – Mistrzowska Szermierka
 
 Każdy przeciwnik rozpoczyna walkę z 1 poziomem Celowania.
+
+*W Foundry: na początku walki przeciągnij każdego przeciwnika na kartę postaci, żeby trafił na listę Celowania w zakładce Bitwa, i kliknij przy nim plus w kolumnie Celowanie.*

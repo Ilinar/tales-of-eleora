@@ -21,30 +21,51 @@ efekty:
   - statystyka: zaslona
     wartosc: 1
     odPoziomu: 8
+  # Poziom 1 – Zawsze przygotowany: darmowe Dobycie w pierwszej turze walki albo w akcji Zaskoczenia (przycisk wśród darmowych działań).
+  - darmowe: inne
+    opis: Dobycie bez kosztu, w pierwszej turze walki albo w akcji Zaskoczenia.
+    odPoziomu: 1
+  # Poziom 5 – Ulubiony Oręż: +1 obrażeń bronią wybranego rodzaju (pozycja do zaznaczenia w oknie ataku).
+  - bron: obrazenia
+    wartosc: 1
+    zawsze: false
+    odPoziomu: 5
 ---
 ## Poziom 1 – Zawsze przygotowany
 
 > W pierwszej turze walki, bądź w akcji Zaskoczenia, możesz wykonać darmową reakcję Dobycia.
 
+*W Foundry: wśród darmowych działań jest przycisk „Zawsze przygotowany”. Kliknij go zamiast Dobycia: nie zużywa Reakcji. Broń wyjmij na karcie jak zwykle. Czy to pierwsza tura walki albo akcja Zaskoczenia, sprawdzasz sam.*
+
 ## Poziom 2 – Wojskowe Przygotowanie
 
 Jeśli użyłeś akcji Przygotowanie w czasie swojej tury, przeciwnicy poruszający się po polach w zasięgu twojej broni białej lub opuszczający je prowokują Atak Okazyjny. Nie dotyczy to przeciwników, którzy dopiero wchodzą na pola w twoim zasięgu.
+
+*W Foundry: gdy po twoim Przygotowaniu przeciwnik rusza się w zasięgu twojej broni białej albo z niego wychodzi, kliknij „Atak Okazyjny” na liście reakcji. Ruchu przeciwników system nie sprawdza.*
 
 ## Poziom 3 – Trening Bojowy
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+
 ## Poziom 4 – Pewne Parowanie
 
 Twoje Parowanie i Zasłona dodają o 1 Obrony więcej.
+
+*W Foundry: premia Parowania i premia Zasłony na karcie są już o 1 większe. Okno obrony liczy je same.*
 
 ## Poziom 5 – Ulubiony Oręż
 
 Wybierz jeden rodzaj broni – gdy jej używasz, zadajesz o 1 większe obrażenia.
 
+*W Foundry: okno ataku ma pozycję „Ulubiony Oręż” (+1 obrażeń). Zaznacz ją, gdy atakujesz bronią wybranego rodzaju. Wybrany rodzaj broni zapisz w Notatkach w zakładce Ekwipunek.*
+
 ## Poziom 6 – Trening Bojowy
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
+
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 7 – Pancerny
 
@@ -56,10 +77,16 @@ Dla ciebie Pancerze mają o jeden mniejszy Ciężar.
 
 Twoje Parowanie i Zasłona dodają o 1 Obrony więcej.
 
+*W Foundry: premia Parowania i premia Zasłony na karcie są już o 2 większe. Okno obrony liczy je same.*
+
 ## Poziom 9 – Trening Bojowy
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+
 ## Poziom 10 – Mistrz Wojny
 
 Zawsze gdy twój Atak trafi przeciwnika, możesz wykonać Atak Okazyjny na jednego z przeciwników znajdujących się w twoim zasięgu.
+
+*W Foundry: gdy twój Atak trafi, zaznacz przeciwnika w zasięgu i kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję. Czy atak trafił, system tu nie sprawdza.*

@@ -13,6 +13,11 @@ efekty:
     zawsze: false
     gdy: przeciwnikObok
     odPoziomu: 4
+  # Poziom 10 – Mordercze strzały: ataki dystansowe zadają 1 obrażenie więcej.
+  - bron: obrazenia
+    wartosc: 1
+    atak: dystans
+    odPoziomu: 10
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 8 – Na Przestrzał: 1 obrażenie dla postaci na linii strzału przed głównym celem.
@@ -24,6 +29,8 @@ skrypty:
 > **Oznaczenie** (akcja Celowania)
 > Używając tej akcji Celowania, oznaczasz Cel – postać wybrana na cel pozostaje nim do końca walki lub do ponownego użycia tej akcji. Oznaczenie nie znika po trafieniu przeciwnika – naraz możesz Oznaczyć tylko jedną postać; po ponownym użyciu Oznaczenia oznaczenie przechodzi na kolejną postać.
 
+*W Foundry: zaznacz przeciwnika klawiszem T i kliknij „Oznaczenie” na liście akcji. Zużywa to Akcję, a przeciwnik dostaje na liście Celowania w zakładce Bitwa znacznik Celowania i zaznaczoną kolumnę Oznaczenie. Atak nie zdejmuje Oznaczenia, a nowe Oznaczenie przenosi je na kolejnego przeciwnika.*
+
 ## Poziom 2 – Dystans
 
 Zasięg twoich broni dystansowych (w tym miotanych) zwiększa się o 10 metrów.
@@ -33,6 +40,8 @@ Zasięg twoich broni dystansowych (w tym miotanych) zwiększa się o 10 metrów.
 ## Poziom 3 – Trening Bojowy
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
+
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 4 – Nogi za pas
 
@@ -44,13 +53,19 @@ Gdy przeciwnik stoi na polu sąsiadującym z tobą, otrzymujesz premię 2 kostek
 
 Twoi towarzysze nie zasłaniają ci już Celu.
 
+*W Foundry: gdy cel zasłania tylko twój sojusznik, nie zaznaczaj w oknie ataku pozycji „Przeszkoda”.*
+
 ## Poziom 6 – Trening Bojowy
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+
 ## Poziom 7 – Bezpieczne Ładowanie
 
 Twoje akcje Przeładowania nie prowokują Ataków Okazyjnych.
+
+*W Foundry: system nie podsuwa przeciwnikom Ataków Okazyjnych za Przeładowanie. Przypomnij MG, że twoje Przeładowanie ich nie prowokuje.*
 
 ## Poziom 8 – Na Przestrzał
 
@@ -62,6 +77,10 @@ Twoje ataki zadają 1 punkt obrażeń wszystkim przeciwnikom na linii strzału. 
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+
 ## Poziom 10 – Mordercze strzały
 
 Wszystkie twoje ataki dystansowe zadają jeden punkt obrażeń więcej.
+
+*W Foundry: okno ataku dystansowego dolicza 1 obrażenie samo.*

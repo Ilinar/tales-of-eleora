@@ -23,6 +23,13 @@ czasowy:
     koniec: nastepnaTuraUzywajacego
     stany:
       - stan: rozproszenie
+  # Poziom 9 – Pełne Rozproszenie: Rozproszony przez ciebie przeciwnik jest też Zaskoczony do początku twojej następnej tury.
+  - odPoziomu: 9
+    nazwa: Pełne Rozproszenie
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    stany:
+      - stan: zaskoczenie
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 8 – Strzały z bliska: Na Przestrzał zadaje 2 obrażenia, gdy główny cel stoi do 10 m.
@@ -43,6 +50,10 @@ efekty:
     zaKazde: metryTura
     coIle: 3
     odPoziomu: 1
+  # Poziom 5 – Przeładowanie w Biegu: darmowe Przeładowanie raz za każde 3 metry ruchu.
+  - darmowe: przeladowanie
+    opis: Raz za każde 3 metry, które przebędziesz.
+    odPoziomu: 5
 ---
 ## Poziom 1 – Zawsze w ruchu
 
@@ -60,13 +71,19 @@ Twoje Oznaczenie działa również na twoich sojuszników – każdy z nich jest
 
 Gdy przeciwnik w odległości 10 metrów od ciebie zostanie trafiony przez inną postać, możesz wykonać Atak Okazyjny. Tej reakcji możesz użyć tylko wtedy, gdy twoja broń jest przeładowana, a przeciwnik znajduje się w twoim zasięgu.
 
+*W Foundry: gdy inna postać trafi przeciwnika do 10 metrów od ciebie, a jest on w twoim zasięgu i masz przeładowaną broń, zaznacz go i kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję. Warunki sprawdzasz sam.*
+
 ## Poziom 4 – Szybki Odskok
 
 Możesz wykonać Odskok zawsze, gdy przeciwnik wchodzi na sąsiadujące z tobą pole.
 
+*W Foundry: gdy przeciwnik wejdzie na pole obok ciebie, kliknij „Odskok” na liście reakcji. Zużywa to Reakcję jak zwykły Odskok.*
+
 ## Poziom 5 – Przeładowanie w Biegu
 
 Za każde 3 metry, które przebędziesz, możesz raz Przeładować broń. Ataki Okazyjne wynikające z Przeładowania rozlicz w miejscu rozpoczęcia ruchu.
+
+*W Foundry: wśród darmowych działań jest przycisk „Przeładowanie w Biegu”. Podczas ruchu kliknij go raz za każde przebyte 3 metry: Przeładowanie bez zużycia Akcji. Ataki Okazyjne za Przeładowanie rozliczasz z MG w miejscu, z którego ruszyłeś.*
 
 ## Poziom 6 – Rozproszenie
 
@@ -79,6 +96,8 @@ Ten atak nie zadaje Podstawowych Obrażeń, za to trafiony nim przeciwnik zostaj
 
 Zawsze gdy ty bądź twoi sojusznicy traficie Oznaczoną postać, możesz wykonać Podstawowy Ruch.
 
+*W Foundry: gdy ty albo sojusznik traficie Oznaczoną postać, przesuń żeton sam o swój Podstawowy Ruch. Ten ruch nie zużywa Akcji.*
+
 ## Poziom 8 – Strzały z bliska
 
 Jeśli przeciwnik, którego Atakujesz, jest nie dalej niż dziesięć metrów od ciebie, obrażenia zadawane przez umiejętność Na Przestrzał rosną do 2.
@@ -88,6 +107,8 @@ Jeśli przeciwnik, którego Atakujesz, jest nie dalej niż dziesięć metrów od
 ## Poziom 9 – Pełne Rozproszenie
 
 Rozproszeni przez ciebie przeciwnicy zostają Zaskoczeni do początku twojej następnej tury.
+
+*W Foundry: gdy nałożysz Rozproszenie, zostaw przeciwnika zaznaczonego i kliknij przy Pełnym Rozproszeniu w zakładce Archetyp ikonę „Pokaż na czacie”, a potem „Nałóż”: Zaskoczenie do początku twojej następnej tury.*
 
 ## Poziom 10 – Strzał Otwierający
 

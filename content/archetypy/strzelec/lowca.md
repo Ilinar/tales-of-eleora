@@ -26,6 +26,19 @@ efekty:
     wartosc: 2
     zaKazde: przeciwnicy Powaleni w tej rundzie
     odPoziomu: 10
+  # Poziom 5 – Błyskawiczne Ładowanie: darmowe Przeładowanie po trafieniu Atakiem Okazyjnym.
+  - darmowe: przeladowanie
+    opis: Gdy trafisz przeciwnika Atakiem Okazyjnym.
+    odPoziomu: 5
+  # Poziom 6 – Oszołomienie: trafienie przeciwnika z 3 znacznikami Celowania Oszałamia (pozycja do zaznaczenia).
+  - stan: oszolomienie
+    wartosc: 1
+    zawsze: false
+    odPoziomu: 6
+  # Poziom 7 – Płynne ładowanie: darmowe Przeładowanie po trafieniu przeciwnika z co najmniej 3 znacznikami Celowania.
+  - darmowe: przeladowanie
+    opis: Gdy trafisz przeciwnika, na którym masz co najmniej 3 znaczniki Celowania.
+    odPoziomu: 7
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 8 – Po nogach: Oznaczeni na linii strzału dostają podstawowe obrażenia broni.
@@ -48,21 +61,31 @@ Od tej pory możesz Oznaczyć dowolną liczbę przeciwników. Możesz wykonać O
 
 Po wykonaniu Przygotowania możesz wykonać Atak Okazyjny na Oznaczonego przeciwnika, który poruszy się w zasięgu twojej broni, jeśli twoja broń jest przeładowana.
 
+*W Foundry: gdy po twoim Przygotowaniu Oznaczony przeciwnik rusza się w zasięgu twojej przeładowanej broni, zaznacz go i kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję. Warunki sprawdzasz sam.*
+
 ## Poziom 4 – Wyczekanie
 
 Na końcu swojej tury możesz położyć znacznik Celowania na każdym Oznaczonym przeciwniku, którego nie zaatakowałeś w tej turze.
+
+*W Foundry: na końcu swojej tury kliknij w zakładce Bitwa, na liście Celowania, plus w kolumnie Celowanie przy każdym Oznaczonym przeciwniku, którego nie zaatakowałeś w tej turze.*
 
 ## Poziom 5 – Błyskawiczne Ładowanie
 
 Zawsze gdy trafiasz przeciwnika Atakiem Okazyjnym, możesz natychmiast Przeładować broń.
 
+*W Foundry: wśród darmowych działań jest przycisk „Błyskawiczne Ładowanie”. Kliknij go po trafieniu Atakiem Okazyjnym: Przeładowanie bez zużycia Akcji.*
+
 ## Poziom 6 – Oszołomienie
 
 Gdy trafiasz przeciwnika z 3 znacznikami Celowania, Oszałamiasz go.
 
+*W Foundry: okno ataku ma pozycję „Oszołomienie”. Zaznacz ją, gdy atakujesz przeciwnika z 3 znacznikami Celowania. Po trafieniu karta ataku ma przycisk „Nałóż: Oszołomienie”.*
+
 ## Poziom 7 – Płynne ładowanie
 
 Zawsze gdy trafiasz przeciwnika, na którym masz co najmniej 3 znaczniki Celowania, możesz natychmiast Przeładować broń.
+
+*W Foundry: wśród darmowych działań jest przycisk „Płynne ładowanie”. Kliknij go po takim trafieniu: Przeładowanie bez zużycia Akcji. Liczbę znaczników sprawdzasz sam.*
 
 ## Poziom 8 – Po nogach
 

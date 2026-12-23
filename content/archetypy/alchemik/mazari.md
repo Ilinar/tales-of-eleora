@@ -118,6 +118,58 @@ efekty:
     opis: Gdy w tej turze nie wykonałeś akcji Ruchu.
     droga: Żółw
     odPoziomu: 7
+  # Poziom 4 – Nowy Tatuaż: Wytrzymałość +4 (po 2 za tatuaż drogi i za nowy tatuaż).
+  - statystyka: zatrucie
+    wartosc: 4
+    odPoziomu: 4
+  # Poziom 8 – Nowy Tatuaż: Wytrzymałość +2 za trzeci tatuaż.
+  - statystyka: zatrucie
+    wartosc: 2
+    odPoziomu: 8
+  # Baran, poziom 5 – Z główki: darmowy atak wręcz głową w Szarży (okno ataku bez Akcji).
+  - darmowe: atak
+    nazwa: Z główki
+    opis: Raz na turę, w ramach Szarży, atak wręcz głową.
+    droga: Baran
+    odPoziomu: 5
+  # Rak, poziom 7 – Krok w Bok: przycisk darmowego ruchu o 2 metry po Akcji Ataku.
+  - darmowe: inne
+    nazwa: Krok w Bok
+    opis: Po Akcji Ataku ruch o 2 metry po polach obok celu.
+    droga: Rak
+    odPoziomu: 7
+  # Skorpion, poziom 1 – Tatuaż: z trucizną na dłoniach ataki bez broni zadają Obrażenia Fizyczne (do zaznaczenia w oknie ataku).
+  - obrazenia: bezBroni
+    typ: fizyczne
+    zawsze: false
+    droga: Skorpion
+    odPoziomu: 1
+  # Sokół, poziom 3 – Szybowanie: przycisk darmowego Podstawowego Ruchu po dwóch atakach dystansowych w turze.
+  - darmowe: inne
+    nazwa: Szybowanie
+    opis: Po dwóch atakach dystansowych w tej turze Podstawowy Ruch.
+    droga: Sokół
+    odPoziomu: 3
+  # Tygrys, poziom 7 – Krwawy Zew: Krwawy Skok za Reakcję zamiast Akcji (pozycja kosztu w oknie ataku).
+  - ulga: zdolnosc
+    nazwa: Krwawy Skok
+    koszt: reakcja
+    zawsze: false
+    opis: Po dwóch Krwawych Skokach na różnych przeciwników w tej turze.
+    droga: Tygrys
+    odPoziomu: 7
+  # Wąż, poziom 3 – Pełna Pomoc: przycisk dodatkowej Interakcji po podaniu preparatu.
+  - darmowe: inne
+    nazwa: Pełna Pomoc
+    opis: Gdy podajesz postaci preparat alchemiczny, akcja Interakcji.
+    droga: Wąż
+    odPoziomu: 3
+  # Żmija, poziom 3 – Atak Żmii: przycisk darmowego Podstawowego Ruchu przy Ataku z Zaskoczenia.
+  - darmowe: inne
+    nazwa: Atak Żmii
+    opis: Raz na turę, przy Ataku z Zaskoczenia, Podstawowy Ruch.
+    droga: Żmija
+    odPoziomu: 3
 # Nazwy sytuacji: przełącznik przy zdolności na karcie włącza jej efekty z „zawsze: false”.
 warunki:
   - warunek: tatuaż aktywny, bez akcji Ruchu od tej pory
@@ -167,21 +219,31 @@ skrypty:
 
 Na tym poziomie wybierasz pierwszy Tatuaż Mazari z poniższej listy – wybierając go, wybierasz też swoją Drogę Mazari; wraz z kolejnymi poziomami poznasz zdolności przypisane do tej właśnie drogi.
 
+*W Foundry: drogę wybierz w zakładce Archetyp z listy „Droga” przy typie. Wtedy na karcie zamiast tego poziomu pojawia się Tatuaż wybranej drogi, a na poziomach 3, 5, 7 i 10 kolejne zdolności tej drogi.*
+
 ## Poziom 2 – Szkolenie Mazari
 
 Zawsze gdy dobywasz Preparatu Alchemicznego, który aktywuje Tatuaż Mazari, możesz go natychmiast użyć.
+
+*W Foundry: Dobycia system nie liczy. Preparat, który aktywuje tatuaż, użyj od razu po Dobyciu: pokaż go na czacie z panelu Alchemii (zakładka Bitwa) i kliknij „Nałóż”. Za samo użycie nie odejmuj sobie akcji.*
 
 ## Poziom 3 – Droga Mazari
 
 Poznajesz kolejną umiejętność Drogi Mazari
 
+*W Foundry: na karcie zamiast tego poziomu jest zdolność wybranej drogi z poziomu 3.*
+
 ## Poziom 4 – Nowy Tatuaż
 
 Wybierz kolejny Tatuaż Mazari. Każdy Tatuaż Mazari zwiększa twoją Wytrzymałość o 2.
 
+*W Foundry: Wytrzymałość na karcie rośnie o 4: po 2 za tatuaż twojej drogi i za nowy. Nowy tatuaż przeciągnij z kompendium atutów (atuty „Tatuaż Mazari: …”) i w oknie atutu wpisz koszt 0 PD. Za każdy inny Tatuaż Mazari dopisz premię 2 w szczegółach Zatrucia (zakładka Bitwa).*
+
 ## Poziom 5 – Droga Mazari
 
 Poznajesz kolejną umiejętność Drogi Mazari.
+
+*W Foundry: na karcie zamiast tego poziomu jest zdolność wybranej drogi z poziomu 5.*
 
 ## Poziom 6 – Wyostrzone Zmysły
 
@@ -193,9 +255,13 @@ Gdy pierwszy raz w turze aktywujesz Tatuaż Mazari, jesteś traktowany tak, jakb
 
 Poznajesz kolejną umiejętność Drogi Mazari.
 
+*W Foundry: na karcie zamiast tego poziomu jest zdolność wybranej drogi z poziomu 7.*
+
 ## Poziom 8 – Nowy Tatuaż
 
 Wybierz kolejny Tatuaż Mazari. Gdy aktywujesz tatuaż za pomocą preparatu, otrzymujesz o 1 mniej zatrucia. Jeśli twój tatuaż aktywowany jest za pomocą trucizny, otrzymujesz o 1 mniej zatrucia od trucizn.
+
+*W Foundry: Wytrzymałość na karcie rośnie o kolejne 2. Nowy tatuaż dodaj tak jak na poziomie 4. Mniejszego Zatrucia przy aktywacji tatuażu system nie liczy, więc wpisuj o 1 mniej sam.*
 
 ## Poziom 9 – Alchemiczna Skóra
 
@@ -206,6 +272,8 @@ Za każdy aktywowany Tatuaż Mazari otrzymujesz 1 punkt Pancerza.
 ## Poziom 10 – Droga Mazari
 
 Poznajesz ostatnią umiejętność Drogi Mazari.
+
+*W Foundry: na karcie zamiast tego poziomu jest zdolność wybranej drogi z poziomu 10.*
 
 ## Droga – Baran
 
@@ -219,13 +287,19 @@ Zawsze gdy używasz maści bądź mikstury, możesz natychmiast wykonać darmow�
 
 Gdy używasz Szarży, możesz wykonać darmową Brudną Sztuczkę Odepchnięcia.
 
+*W Foundry: system tego nie liczy. Przy Szarży kliknij „Brudne Sztuczki” na liście reakcji, wybierz Odepchnięcie i oddaj sobie Reakcję na karcie (pole Reakcje w zakładce Bitwa).*
+
 ### Poziom 5 – Z główki
 
 Raz na Turę gdy wykonasz Szarżę, możesz w jej ramach wykonać darmowy atak wręcz (głową).
 
+*W Foundry: wśród darmowych działań w zakładce Bitwa jest przycisk „Z główki”: otwiera okno ataku, które nie zużywa Akcji. Atakuj pięściami. System nie sprawdza Szarży ani tego, że to raz na turę.*
+
 ### Poziom 7 – Rogi
 
 Wykonujesz potężne uderzenie obiema dłońmi jednocześnie – ten atak może być wykonany tylko z Szarży. Zadaje obrażenia równe twojej podwojonej Sile.
+
+*W Foundry: system tego nie liczy. Po Szarży zaatakuj pięściami, a przy trafieniu zadaj ręcznie obrażenia równe podwojonej Sile zamiast obrażeń z karty ataku.*
 
 ### Poziom 10 – Rozpędzony Baran
 
@@ -254,7 +328,7 @@ Zawsze gdy aktywujesz Tatuaż Czapli, zasięg twoich Ataków i Ataków Okazyjnyc
 
 Twoje Ataki na przeciwników, z którymi nie sąsiadujesz, są Atakami z Zaskoczenia
 
-*W Foundry: okno ataku wręcz ma pozycję „Atak z Zaskoczenia”. Gdy na mapie cel nie stoi obok ciebie (sięgasz go dłuższą bronią), pozycja jest zaznaczona sama, a cel broni się jak Zaskoczony: bez Uniku i Parowania, a trafienie zadaje 1 obrażenie więcej. Ataków dystansowych system tak nie liczy. Bez żetonów na mapie zaznacz ją sam.*
+*W Foundry: okno ataku wręcz ma pozycję „Atak z Zaskoczenia”. Gdy na mapie cel nie stoi obok ciebie (sięgasz go dłuższą bronią), pozycja jest zaznaczona sama, a cel broni się jak Zaskoczony: bez Uniku i Parowania, a trafienie zadaje 1 obrażenie więcej. Bez żetonów na mapie zaznacz ją sam. Przy ataku dystansowym system tej zdolności nie stosuje; jeśli MG uzna, że działa, połóż celowi stan Zaskoczenie z HUD-u żetonu.*
 
 ### Poziom 10 – Majestat Czapli
 
@@ -300,19 +374,27 @@ Po każdym użyciu maści twoje przedramiona utwardzają się. Póki jej działa
 
 Gdy użyjesz Brudnej Sztuczki Schwytania, zadajesz pełne Obrażenia od Ataku.
 
+*W Foundry: Brudne Sztuczki system tylko ogłasza w czacie. Po Schwytaniu zadaj obrażenia z karty ataku jak zwykle („Zadaj obrażenia”), a Schwytanie rozegraj przy stole.*
+
 ### Poziom 5 – Uścisk Raka
 
 > **Uścisk raka** (akcja Ataku)
 > Tego Ataku możesz użyć w turze raz za każdy poziom Unieruchomienia, który nałożyłeś na wrogów. Wykonaj test Siły – za każdy sukces zadajesz jeden punkt obrażeń Ogłuszających.
 
+*W Foundry: „Uścisk raka” na liście akcji otwiera okno ataku, ale ten atak to test Siły. Zamknij okno, rzuć Siłę z karty postaci, zadaj ręcznie tyle obrażeń Ogłuszających, ile masz sukcesów, i odejmij sobie Akcję na karcie. Ile razy w turze możesz go użyć, system nie liczy.*
+
 ### Poziom 7 – Krok w Bok
 
 Zawsze gdy wykonasz Akcję Ataku, możesz poruszyć się po polach sąsiadujących z jej celem o 2 metry.
+
+*W Foundry: wśród darmowych działań jest przycisk „Krok w Bok”: nie zużywa Akcji i pisze w czacie. Po Ataku przesuń żeton sam, o 2 metry po polach obok celu.*
 
 ### Poziom 10 – Rozerwanie
 
 > **Rozerwanie **(reakcja)
 > Gdy przeciwnik ma dwa poziomy Unieruchomienia, możesz użyć tej reakcji na początku swojej tury. Rozrywasz przeciwnika, zadając mu nieuniknione Obrażenia Fizyczne równe swojej Sile.
+
+*W Foundry: przycisk „Rozerwanie” na liście reakcji zużywa Reakcję i pisze w czacie. Poziomów Unieruchomienia system nie sprawdza. Obrażenia równe Sile zadaj przeciwnikowi ręcznie, bez jego testu Obrony.*
 
 ## Droga – Salamandra
 
@@ -325,6 +407,8 @@ Potrafisz natrzeć swoje ciało Oliwą – na czas działania oliwy jej efekt wy
 ### Poziom 3 – Żywe Paliwo
 
 Gdy nacierasz swoje ciało Oliwą, czas jej działania jest podwojony.
+
+*W Foundry: efekt tatuażu na karcie postaci trwa 3 tury. Po natarciu się Oliwą kliknij przy nim plus trzy razy, żeby trwał 6 tur.*
 
 ### Poziom 5 – Język Płomieni
 
@@ -345,9 +429,13 @@ Gdy nacierasz swoje ciało Oliwą, możesz zdecydować, by efekt oliwy został w
 
 Potrafisz nałożyć truciznę na gołe dłonie – jeśli to zrobisz, twoje ataki wręcz zadają Obrażenia Fizyczne.
 
+*W Foundry: okno ataku bez broni ma pozycję „Tatuaż (Skorpion)”. Zaznacz ją, gdy masz truciznę na dłoniach: obrażenia ataku staną się Fizyczne. Dawek trucizny system nie liczy.*
+
 ### Poziom 3 – Szczypce
 
 Twoje trafienia za pomocą gołych dłoni aktywują dwie dawki trucizny zamiast jednej.
+
+*W Foundry: system nie liczy dawek trucizny. Przy trafieniu gołymi dłońmi aktywuj sam dwie dawki.*
 
 ### Poziom 5 – Natura Skorpiona
 
@@ -360,9 +448,13 @@ Gdy flankujesz przeciwnika (z Pełnej Flanki), twoje ataki zadają dodatkowe obr
 > **Żądło** (akcja Ataku)
 > Ten atak, jeśli trafi, wyzwala wszystkie dawki Trucizny nałożone na użytą w nim dłoń.
 
+*W Foundry: „Żądło” na liście akcji otwiera okno ataku. Po trafieniu aktywuj sam wszystkie dawki trucizny z tej dłoni.*
+
 ### Poziom 10 – Jednomierne nakładanie
 
 Gdy nakładasz Truciznę na jedną z dłoni, druga jest traktowana tak, jakbyś nałożył na nią tę samą liczbę dawek trucizny.
+
+*W Foundry: system nie liczy dawek trucizny. Po nałożeniu trucizny na jedną dłoń licz tyle samo dawek na drugiej.*
 
 ## Droga – Sokół
 
@@ -370,13 +462,19 @@ Gdy nakładasz Truciznę na jedną z dłoni, druga jest traktowana tak, jakbyś 
 
 Gdy jesteś pod wpływem mikstur, twój wzrok wyostrza się – nie otrzymujesz kary do ataków dystansowych, gdy twój przeciwnik jest zasłonięty.
 
+*W Foundry: system sam nie dodaje kary za zasłoniętego przeciwnika. Gdy działa na ciebie mikstura, nie wpisuj tej kary w oknie ataku.*
+
 ### Poziom 3 – Szybowanie
 
 Gdy wykonasz dwa ataki dystansowe w ciągu jednej tury, możesz wykonać Podstawowy Ruch.
 
+*W Foundry: wśród darmowych działań jest przycisk „Szybowanie”: nie zużywa Akcji i pisze w czacie. Użyj go po drugim ataku dystansowym w turze i przesuń żeton sam. Ataków system nie liczy.*
+
 ### Poziom 5 – Pikujący Sokół
 
 Jeśli wykonałeś w ciągu tury dwa ataki dystansowe, w ramach reakcji możesz wykonać Atak Wręcz na sąsiadującego przeciwnika.
+
+*W Foundry: system tego nie liczy. Po drugim ataku dystansowym w turze zaatakuj sąsiadującego przeciwnika bronią białą albo pięściami z zakładki Bitwa, a potem na karcie oddaj sobie Akcję i odejmij Reakcję (pola Akcje i Reakcje).*
 
 ### Poziom 7 – Pióra
 
@@ -405,14 +503,20 @@ Gdy walczysz wręcz, możesz użyć reakcji Potężny Atak:
 > **Potężny Atak** (reakcja)
 > W ramach tej reakcji możesz przygotować potężny atak. Następny atak w tej turze zada dodatkowe obrażenia równe połowie poziomu twojej Siły (zaokrąglając w górę).
 
+*W Foundry: „Potężny Atak” na liście reakcji zużywa Reakcję. Następny atak w tej turze ma pozycję Potężnego Ataku: obrażenia rosną o połowę Siły. System nie sprawdza, czy walczysz wręcz.*
+
 ### Poziom 5 – Krwawy Skok
 
 > **Krwawy Skok** (akcja Ataku)
 > W ramach tego ataku możesz doskoczyć do przeciwnika odległego o liczbę metrów równą poziomowi Krwawienia, jaki ma na sobie.
 
+*W Foundry: „Krwawy Skok” na liście akcji otwiera okno ataku. Żeton przesuń sam, najwyżej o tyle metrów, ile poziomów Krwawienia ma przeciwnik. System tego nie sprawdza.*
+
 ### Poziom 7 – Krwawy Zew
 
 Gdy wykonasz dwa Krwawe Skoki (na różnych przeciwników) w ciągu jednej tury, możesz w ramach reakcji wykonać kolejny skok na kolejnego przeciwnika.
+
+*W Foundry: okno ataku Krwawego Skoku ma pozycję kosztu „Krwawy Zew (Tygrys)”. Zaznacz ją przy trzecim skoku, po dwóch Krwawych Skokach na różnych przeciwników w tej turze: skok zużyje Reakcję zamiast Akcji. Skoków system nie liczy.*
 
 ### Poziom 10 – Tygrysia Skóra
 
@@ -422,13 +526,17 @@ Za każdą nałożoną na siebie maść twoje obrażenia od ataków pięściami 
 
 ## Droga – Wąż
 
-**Tatuaż**
+### Poziom 1 – Tatuaż
 
 Zawsze gdy używasz maści na innej postaci, twój tatuaż przesyca się nią, wyzwalając jej efekt również na tobie.
+
+*W Foundry: gdy nakładasz maść innej postaci, kliknij w czacie także „Nałóż na siebie”.*
 
 ### Poziom 3 – Pełna Pomoc
 
 Zawsze gdy podajesz postaci preparat alchemiczny, możesz wykonać Akcję Interakcji.
+
+*W Foundry: wśród darmowych działań jest przycisk „Pełna Pomoc”: nie zużywa Akcji i pisze w czacie. Użyj go jako dodatkowej Interakcji po podaniu preparatu.*
 
 ### Poziom 5 – Bolesny Punkt
 
@@ -440,15 +548,21 @@ Gdy twój tatuaż jest aktywny, dodaj swój Intelekt do Obrażeń od wszystkich 
 
 Gdy nakładasz na siebie Maść, wszyscy sąsiadujący z tobą sojusznicy otrzymują wynikające z niej bonusy na czas jednej tury.
 
+*W Foundry: pokaż maść na czacie z panelu Alchemii, wskaż sojuszników obok siebie (klawisz T) i kliknij „Nałóż”, a dla siebie „Nałóż na siebie”. Po jednej turze usuń sojusznikom efekt z karty, bo system trzyma go tyle, ile trwa maść.*
+
 ### Poziom 10 – Medycyna Węża
 
 Używane przez ciebie Maści i Mikstury nakładają o jeden mniej Zatrucia.
 
+*W Foundry: system tego nie liczy. Gdy dopisujesz Zatrucie z twojej maści albo mikstury, wpisz o 1 mniej.*
+
 ## Droga – Żaba
 
-**Tatuaż**
+### Poziom 1 – Tatuaż
 
 Zamiast nakładać truciznę, możesz wziąć ją do ust. Możesz wykonać trucizną tyle ataków dystansowych, ile dawek wziąłeś do ust. Te ataki są traktowane jak Ataki Wręcz, mają zasięg 10 metrów i gdy trafią zatruwają przeciwnika. Przebicia w tych atakach potraktuj jako obrażenia.
+
+*W Foundry: system nie liczy dawek w ustach. Atakuj pięściami albo bronią „Kły” z kompendium Broń i pomiń ostrzeżenie o celu poza zasięgiem, bo ten atak sięga 10 metrów. Karta ataku dolicza obrażenia broni: zadaj tylko tyle, ile masz Przebić. Truciznę na trafionym aktywuj sam.*
 
 ### Poziom 3 – Oplucie
 
@@ -462,9 +576,13 @@ Zamiast nakładać truciznę, możesz wziąć ją do ust. Możesz wykonać truci
 > **Żabi Skok** (akcja Ataku)
 > Odbijasz się od przeciwnika obiema nogami, odskakując w wybranym przez siebie kierunku. Przebicia w tym Ataku nie zadają dodatkowych obrażeń, za to za każde przebicie możesz poruszyć się o 1 metr – nawet przez pola zajmowane przez inne postaci.
 
+*W Foundry: „Żabi Skok” na liście akcji otwiera okno ataku. Karta ataku dolicza Przebicia do obrażeń: zadaj tylko obrażenia bez Przebić, a swój żeton przesuń o tyle metrów, ile masz Przebić.*
+
 ### Poziom 7 – Żabie Wycofanie
 
 Zawsze gdy używasz Żabiego Skoku, możesz wykonać reakcję Oplucia na sąsiadującego przeciwnika.
+
+*W Foundry: po Żabim Skoku użyj przycisku „Oplucie” na liście reakcji. System nie sprawdza, czy przeciwnik cię zaatakował.*
 
 ### Poziom 10 – Trujący Rzyg
 
@@ -483,17 +601,25 @@ Zawsze gdy nakładasz Truciznę, możesz natychmiast wykonać Ugryzienie, czyli 
 
 Raz na turę, gdy Atakujesz z Zaskoczenia, możesz w ramach Ataku wykonać Podstawowy Ruch.
 
+*W Foundry: wśród darmowych działań jest przycisk „Atak Żmii”: nie zużywa Akcji i pisze w czacie. Użyj go przy Ataku z Zaskoczenia i przesuń żeton sam. Tego, że to raz na turę, system nie liczy.*
+
 ### Poziom 5 – Moment Słabości
 
 Zawsze gdy twój Atak zatruje przeciwnika, możesz wykonać przeciw niemu Atak Okazyjny.
+
+*W Foundry: użyj przycisku „Atak Okazyjny” na liście reakcji: otwiera okno Ataku Okazyjnego i zużywa Reakcję. Tego, czy atak zatruł przeciwnika, system nie sprawdza.*
 
 ### Poziom 7 – Jad
 
 Gdy w jednej turze nałożysz jednemu przeciwnikowi dwie dawki tej samej Trucizny, jest on traktowany tak, jakby otrzymał też trzecią.
 
+*W Foundry: system nie liczy dawek trucizny. Po drugiej dawce tej samej Trucizny w turze aktywuj sam trzecią.*
+
 ### Poziom 10 – Gruczoły Jadowe
 
 Możesz użyć Ugryzienia na początku każdej Tury – twój tatuaż przechowuje pozostałość ostatniej użytej trucizny.
+
+*W Foundry: na początku każdej tury możesz użyć przycisku „Ugryzienie” wśród darmowych działań, także bez nakładania Trucizny. Truciznę z ostatniego użycia aktywuj na trafionym sam.*
 
 ## Droga – Żółw
 

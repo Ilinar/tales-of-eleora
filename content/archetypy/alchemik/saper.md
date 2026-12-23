@@ -31,6 +31,8 @@ efekty:
 
 Nie musisz poświęcać akcji Pracy, aby wykonać Hukówkę – nie potrzebujesz odpowiednich reagentów, za to musisz zapłacić połowę jej wartości.
 
+*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Gdy przygotowujesz Hukówkę, odejmij połowę jej ceny z sakiewki i zwiększ jej Ilość w panelu Alchemii (zakładka Bitwa). Akcji Pracy ani reagentów nie potrzebujesz.*
+
 ## Poziom 2 – Mina
 
 Zawsze gdy dobywasz Petardy, możesz pozostawić ją na polu, na którym się znajdujesz. Każdy kto wejdzie na to pole aktywuje Petardę.
@@ -46,7 +48,7 @@ Zawsze gdy dobywasz Petardy, możesz pozostawić ją na polu, na którym się zn
 
 Wszystkie twoje petardy przebijają się przez 1 punkt Pancerza przeciwnika.
 
-*W Foundry: karta ataku przy rzucie Petardą we wskazanego przeciwnika liczy przebicie 1 punktu Pancerza. Obrażenia ze stref wybuchu zadajesz ręcznie, więc tam odejmij Pancerz o 1 mniejszy sam.*
+*W Foundry: karta ataku przy rzucie Petardą we wskazanego przeciwnika liczy przebicie 1 punktu Pancerza. Obrażenia ze stref wybuchu zadaj ręcznie i odejmij od nich Pancerz mniejszy o 1.*
 
 ## Poziom 5 – Opóźniony zapłon
 
@@ -58,6 +60,8 @@ Zawsze gdy rzucasz Petardę, możesz zdecydować, czy ma wybuchnąć od razu, cz
 ## Poziom 6 – Szybkie dosypywanie
 
 Możesz użyć akcji Więcej Prochu w ramach reakcji
+
+*W Foundry: Więcej Prochu jest już na liście reakcji i zużywa Reakcję, bo system nie odróżnia Reakcji Bojowej od innych Reakcji.*
 
 ## Poziom 7 – Zmyłka
 

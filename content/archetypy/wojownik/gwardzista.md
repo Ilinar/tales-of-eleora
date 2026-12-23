@@ -14,6 +14,18 @@ efekty:
   - statystyka: zasiegWrecz
     wartosc: 1
     odPoziomu: 10
+  # Poziom 4 – Przyjęcie: darmowa Zasłona po trafieniu Atakiem Okazyjnym (premia tylko przeciw tej postaci).
+  - darmowe: zaslona
+    opis: Po trafieniu przeciwnika Atakiem Okazyjnym. Premia liczy się tylko przeciw atakom tej postaci.
+    odPoziomu: 4
+  # Poziom 9 – Przebijanie: przy Przyjęciu Atak Okazyjny przebija tyle Pancerza, ile metrów przeciwnik przebył w tym Ruchu
+  # (liczbę wpisuje gracz).
+  - bron: penetracja
+    wartosc: 1
+    atak: okazyjny
+    zaKazde: metr przebyty przez przeciwnika w tym Ruchu
+    zawsze: false
+    odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 5 – Szpica: atak na wszystkich na linii od ciebie w zasięgu broni (podpowiedź z mapy).
@@ -30,13 +42,19 @@ Za każdy metr między tobą a twoim przeciwnikiem dodaj 1 do swojej puli Ataku.
 
 Podczas Wojskowego Przygotowania również przeciwnicy wchodzący w zasięg twojej broni prowokują Atak Okazyjny. Nie masz limitów Ataków Okazyjnych wykonanych jedną bronią.
 
+*W Foundry: gdy przeciwnik wchodzi w zasięg twojej broni podczas Wojskowego Przygotowania, kliknij „Atak Okazyjny” na liście reakcji. System nie liczy Ataków Okazyjnych z jednej broni, więc limitu i tak nie pilnuje.*
+
 ## Poziom 3 – Krok w tył
 
 Kiedy opuszczasz pole sąsiadujące z przeciwnikiem, możesz wykonać przeciw niemu Atak Okazyjny.
 
+*W Foundry: gdy schodzisz z pola obok przeciwnika, zaznacz go i kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję. Swój ruch wykonaj na mapie jak zwykle.*
+
 ## Poziom 4 – Przyjęcie
 
 Gdy trafiasz przeciwnika Atakiem Okazyjnym, jesteś traktowany tak, jakbyś wykonał przeciw niemu Zasłonę – bonus z niej wlicza się tylko do ataków tej postaci.
+
+*W Foundry: wśród darmowych działań jest przycisk „Przyjęcie”. Kliknij go po trafieniu Atakiem Okazyjnym: działa jak Zasłona i nie zużywa Akcji. Okno obrony doda Zasłonę przy każdym ataku, więc gdy atakuje cię inna postać, odznacz w nim pozycję „Zasłona”.*
 
 ## Poziom 5 – Szpica
 
@@ -49,17 +67,25 @@ Gdy trafiasz przeciwnika Atakiem Okazyjnym, jesteś traktowany tak, jakbyś wyko
 
 Gdy Atakujesz sąsiadującego z tobą przeciwnika, możesz go Odrzucić poza zasięg twojej broni.
 
+*W Foundry: po ataku na sąsiadującego przeciwnika przesuń jego żeton sam poza zasięg twojej broni. System tego nie robi.*
+
 ## Poziom 7 – Bezpieczny Dystans
 
 Jeśli twoje parowanie się powiedzie, możesz natychmiast wykonać Podstawowy Ruch.
+
+*W Foundry: po udanym Parowaniu przesuń żeton sam o swój Podstawowy Ruch. Ten ruch nie zużywa Akcji.*
 
 ## Poziom 8 – Długie Pchnięcia
 
 Pierwsze użycie Przygotowania w każdej turze pozwala też użyć darmowego Pchnięcia.
 
+*W Foundry: Pchnięcie to reakcja broni, na przykład glewii albo kopii. Po pierwszym Przygotowaniu w turze kliknij „Pchnięcie” na liście reakcji, a potem oddaj Reakcję na karcie (pole Reakcje).*
+
 ## Poziom 9 – Przebijanie
 
 Gdy używasz Przyjęcia, twoje Ataki Okazyjne otrzymują Redukcję Pancerza równą liczbie metrów przebytych w danym Ruchu przez przeciwnika.
+
+*W Foundry: okno Ataku Okazyjnego ma pozycję „Przebijanie”. Gdy korzystasz z Przyjęcia, zaznacz ją i wpisz, ile metrów przeciwnik przebył w tym Ruchu: tyle punktów Pancerza przebija atak.*
 
 ## Poziom 10 – Daleki Zasięg
 
