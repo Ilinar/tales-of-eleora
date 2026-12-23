@@ -6,7 +6,7 @@ import { SYSTEM_ID, CORE_ID, STANY } from "./config.mjs";
 import { PostacData, BestiaData } from "./data/actor.mjs";
 import {
   BronData, PancerzData, TarczaData, PrzedmiotData, CechaData, ZdolnoscData, EfektData, ArchetypData, TypData, PlemieData, StanData, ZaklecieData,
-  RecepturaData, OkrzykData, AkcjaData, SlowoData, FormulaData
+  RecepturaData, OkrzykData, AkcjaData, SlowoData, FormulaData, ModlitwaData, LitaniaData
 } from "./data/items.mjs";
 import { zarejestrujRozwoj, uzgodnijZdolnosci } from "./postac/rozwoj.mjs";
 import { zarejestrujNowaPostac } from "./postac/nowa-postac.mjs";
@@ -38,7 +38,8 @@ Hooks.once("init", () => {
   CONFIG.Item.dataModels = {
     bron: BronData, pancerz: PancerzData, tarcza: TarczaData, przedmiot: PrzedmiotData, cecha: CechaData, zdolnosc: ZdolnoscData,
     archetyp: ArchetypData, typ: TypData, plemie: PlemieData, stan: StanData, zaklecie: ZaklecieData,
-    receptura: RecepturaData, okrzyk: OkrzykData, akcja: AkcjaData, efekt: EfektData, slowo: SlowoData, formula: FormulaData
+    receptura: RecepturaData, okrzyk: OkrzykData, akcja: AkcjaData, efekt: EfektData, slowo: SlowoData, formula: FormulaData,
+    modlitwa: ModlitwaData, litania: LitaniaData
   };
   CONFIG.Combat.documentClass = EleoraCombat;
   CONFIG.Actor.trackableAttributes = {
@@ -138,6 +139,7 @@ Hooks.once("init", () => {
     `systems/${SYSTEM_ID}/templates/actor/czesci/towarzysze.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/akcje-cechy.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/magia-arkana.hbs`,
+    `systems/${SYSTEM_ID}/templates/actor/czesci/magia-wiara.hbs`,
     `systems/${SYSTEM_ID}/templates/item/efekty.hbs`,
     `systems/${SYSTEM_ID}/templates/item/nakladany.hbs`,
     `systems/${SYSTEM_ID}/templates/item/poczatek.hbs`,

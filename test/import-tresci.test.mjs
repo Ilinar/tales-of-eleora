@@ -75,7 +75,7 @@ test("POLA_ZAWSZE zgadza się z wartościami domyślnymi modeli danych", async (
   const modele = {
     bron: m.BronData, pancerz: m.PancerzData, tarcza: m.TarczaData, przedmiot: m.PrzedmiotData, cecha: m.CechaData, archetyp: m.ArchetypData,
     typ: m.TypData, plemie: m.PlemieData, stan: m.StanData, zaklecie: m.ZaklecieData, receptura: m.RecepturaData, okrzyk: m.OkrzykData, akcja: m.AkcjaData,
-    slowo: m.SlowoData, formula: m.FormulaData
+    slowo: m.SlowoData, formula: m.FormulaData, modlitwa: m.ModlitwaData, litania: m.LitaniaData
   };
   for (const [typ, M] of Object.entries(modele)) {
     const schemat = M.defineSchema();
@@ -955,4 +955,46 @@ test("Arkana: plik w złym folderze i zła budowa formuły to błąd budowania",
   assert.throws(() => plik("arkana/formuly/x.md", { typ: "formula", nazwa: "X", budowa: "Intencja > Kula" }), /budowa.*nieznane miejsce „Kula”/);
   assert.throws(() => plik("arkana/formuly/x.md", { typ: "formula", nazwa: "X" }), /brak pola „budowa”/);
   assert.throws(() => plik("arkana/formuly/x.md", { typ: "formula", nazwa: "X", budowa: "Intencja > Alokacja", wyzwala: "zamkniecie" }), /wyzwala/);
+});
+
+const modlitwa = (name, rodzajModlitwy, system = {}) => ({
+  name, type: "modlitwa", img: "icons/svg/angel.svg",
+  system: { opis: "<p>Opis.</p>", rodzajModlitwy, rodzajZaklecia: "", wymagania: "", poziom: 1, trudnosc: 0, czasowy: czasowy(), ...system }
+});
+const litania = (name, rodzajLitanii, system = {}) => ({
+  name, type: "litania", img: "icons/svg/holy-shield.svg",
+  system: { opis: "<p>Doksologia.</p>", rodzajLitanii, poziom: 1, wezwania: ["Ukazujący Prawdę", "Pokonujący Przeszkody", "Bieżący Wśród Błękitu"],
+    czasowy: czasowy(), ...system }
+});
+
+test("Wiara: modlitwa trafia do folderu swojego rodzaju, Litania do folderu Uświęceń albo Klątw", t => {
+  const dir = katalog(t);
+  const r = importuj(eksport(modlitwa("Podstawowa Inwokacja", "inwokacja", { poziom: 2 }), modlitwa("Płynący Powoli", "przeklenstwo", { rodzajZaklecia: "swiatla" }),
+    litania("Litania Niepowstrzymanego Wędrowca", "uswiecenie")), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  assert.deepEqual(r.zapisane.sort(), ["wiara/inwokacje/podstawowa-inwokacja.md", "wiara/litanie-uswiecenia/litania-niepowstrzymanego-wedrowca.md",
+    "wiara/przeklenstwa/plynacy-powoli.md"]);
+  const m = czytaj(dir, "wiara/przeklenstwa/plynacy-powoli.md").system;
+  assert.deepEqual([m.rodzajModlitwy, m.rodzajZaklecia, m.poziom], ["przeklenstwo", "swiatla", 1]);
+  const l = czytaj(dir, "wiara/litanie-uswiecenia/litania-niepowstrzymanego-wedrowca.md").system;
+  assert.deepEqual([l.rodzajLitanii, l.wezwania], ["uswiecenie", ["Ukazujący Prawdę", "Pokonujący Przeszkody", "Bieżący Wśród Błękitu"]]);
+  const tekst = fs.readFileSync(path.join(dir, "wiara/inwokacje/podstawowa-inwokacja.md"), "utf8");
+  assert.doesNotMatch(tekst, /rodzajModlitwy:/, "rodzaj daje folder, więc nie ma go w nagłówku");
+  // Drugi import: bez zmian.
+  const r2 = importuj(eksport(modlitwa("Podstawowa Inwokacja", "inwokacja", { poziom: 2 })), { tresc: dir });
+  assert.deepEqual(r2.bezZmian, ["wiara/inwokacje/podstawowa-inwokacja.md"]);
+  // Bez rodzaju nie wiadomo, do którego folderu.
+  assert.match(importuj(eksport(modlitwa("Nowa", "")), { tresc: dir }).bledy[0], /nie ma rodzaju/);
+  assert.match(importuj(eksport(litania("Nowa Litania", "")), { tresc: dir }).bledy[0], /nie ma rodzaju/);
+});
+
+test("Wiara: plik w złym folderze i Litania bez Wezwań to błąd budowania", () => {
+  const plik = (sciezka, naglowek) => dokument(sciezka, { naglowek, opis: "" });
+  assert.throws(() => plik("wiara/x.md", { typ: "modlitwa", nazwa: "X", poziom: 1 }), /content\/wiara\/inwokacje/);
+  assert.throws(() => plik("wiara/litanie-klatwy/x.md", { typ: "modlitwa", nazwa: "X", poziom: 1 }), /content\/wiara\/inwokacje/);
+  assert.throws(() => plik("wiara/inwokacje/x.md", { typ: "litania", nazwa: "X", wezwania: ["A"] }), /litanie-uswiecenia/);
+  assert.equal(plik("wiara/blogoslawienstwa/x.md", { typ: "modlitwa", nazwa: "X", poziom: 1 }).system.rodzajModlitwy, "blogoslawienstwo");
+  assert.equal(plik("wiara/litanie-klatwy/x.md", { typ: "litania", nazwa: "X", wezwania: ["A", "B", "C"] }).system.rodzajLitanii, "klatwa");
+  assert.throws(() => plik("wiara/litanie-klatwy/x.md", { typ: "litania", nazwa: "X" }), /wezwania/);
+  assert.throws(() => plik("wiara/litanie-klatwy/x.md", { typ: "litania", nazwa: "X", wezwania: [] }), /wezwania/);
 });

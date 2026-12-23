@@ -818,6 +818,7 @@ function infoNaLiscie(typ, s) {
     case "receptura": return `${L(RODZAJE_RECEPTUR[s.rodzaj]?.etykieta ?? "EL.Receptura.rodzaj.inne")} · ${L("EL.Zaklecie.poziom")} ${s.poziom ?? 1}`;
     case "zaklecie": return [s.typMagii, `${L("EL.Zaklecie.poziom")} ${s.poziom ?? 1}`].filter(Boolean).join(" · ");
     case "okrzyk": return s.umiejetnosc ? nazwaUmiejetnosci(s.umiejetnosc) : "";
+    case "modlitwa": case "litania": return `${L("EL.Zaklecie.poziom")} ${s.poziom ?? 1}`;
     case "typ": return s.archetyp ?? "";
     default: return s.cena ?? "";
   }
@@ -834,11 +835,13 @@ function infoNaLiscie(typ, s) {
  * @returns {Promise<boolean>}  true, gdy trzeba stworzyć własny wpis (taka decyzja albo pusta lista)
  */
 export async function wybierzPrzedmiot(aktor, typ, { rodzaj, pomin, miejsce, archetyp } = {}) {
-  const { pack, pola } = KOMPENDIA_DO_WYBORU[typ];
+  const { pack, pola, poleRodzaju } = KOMPENDIA_DO_WYBORU[typ];
   // Indeks kompendium ma tylko to, co zapisano w pliku; cecha bez rodzaju jest pozytywna (data/items.mjs).
   const pasujeRodzaj = r => pomin ? r !== pomin : !rodzaj || r === rodzaj;
   const lista = (await listaWyboru(pack, typ, pola))
-    .filter(x => (typ !== "cecha" || pasujeRodzaj(x.system.rodzaj ?? "pozytywna")) && (!archetyp || x.system.archetyp === archetyp))
+    .filter(x => (typ !== "cecha" || pasujeRodzaj(x.system.rodzaj ?? "pozytywna")) && (!archetyp || x.system.archetyp === archetyp)
+      // Modlitwy z „+” przy Inwokacjach, Błogosławieństwach albo Przekleństwach: tylko ten rodzaj.
+      && (!poleRodzaju || !rodzaj || x.system[poleRodzaju] === rodzaj))
     .map(x => ({ ...x, info: infoNaLiscie(typ, x.system), slowa: typ === "receptura" ? x.system.rodzaj : "" }))
     .sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"));
   if (!lista.length) return true;

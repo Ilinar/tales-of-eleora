@@ -9,6 +9,18 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Magia
 
+- **Wiara, Wzmocnienia po rzucie**: liczbę Wzmocnień i „Nałóż” pokazuje druga karta pod kartą testu. Inna możliwość:
+  „Nałóż” na samej karcie testu. Zmiana: `inkantujModlitwe` i `kartaWiary` w `module/walka/wiara.mjs`.
+- **Doksologia przy niepasujących Wezwaniach**: przycisk działa zawsze, okno testu ostrzega. Inna możliwość: przycisk
+  wyłączony. Zmiana: `templates/actor/czesci/magia-wiara.hbs`.
+- **Wezwanie bez Inwokacji** zaczyna Litanię, z ostrzeżeniem w oknie. Inna możliwość: nie zaczyna jej. Zmiana:
+  `inkantujModlitwe` w `module/walka/wiara.mjs`.
+- **Dłuższa Litania**: pasuje, gdy pasują ostatnie Wezwania w liczbie Wezwań tej Litanii (strona: „co najmniej 3”).
+  Zmiana: `pasujeLitania` w `module/rules/wiara.mjs`.
+- **Czas efektów modlitw i Litanii**: domyślnie do następnej tury rzucającego. Zmiana: `domyslnyKoniec`
+  w `module/rules/efekty-czasowe.mjs` albo pole `czasowy` w pliku modlitwy.
+- **Wezwania Litanii w oknie przedmiotu**: jeden wiersz z nazwami po przecinku. Inna możliwość: osobne pola.
+  Zmiana: `templates/item/przedmiot.hbs`.
 - **Formuła Pętająca, koniec bez Zamknięcia**: przycisk „Zakończ” jest dopiero przy Zamknięciu, więc przy utracie
   przytomności albo Wyzwoleniu ostatniego Unieruchomionego gracz klika „Zerwij” i pomija skutek. Inna możliwość:
   „Zakończ” od pierwszej Intencji w tej formule. Zmiana: `moznaZakonczyc` w `module/rules/arkana.mjs`.

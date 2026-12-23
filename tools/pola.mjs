@@ -14,7 +14,7 @@ import {
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
-  LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC
+  LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY
 } from "../module/config.mjs";
 import { parsujBudowe } from "../module/rules/arkana.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
@@ -72,6 +72,12 @@ export const POLA = {
     wymagania: tekst, budowa: { typ: "budowa", wymagane: true },
     wyzwala: { typ: "wybor", opcje: ["alokacja", "projekcja", "intencja"], pusty: true }, przerwanie: { typ: "tak/nie" }
   },
+  // Wiara: plik leży w content/wiara/<folder>/ (FOLDERY_WIARY); rodzaj modlitwy i litanii bierze budowanie z folderu.
+  modlitwa: {
+    rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, trudnosc: liczba, wymagania: tekst,
+    czasowy: { typ: "czasowy", koniec: domyslnyKoniec("modlitwa") }
+  },
+  litania: { poziom: liczba, wezwania: { typ: "nazwy", wymagane: true }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("litania") } },
   dziennik: {},
   bestia: {} // pola bestii sprawdza dokumentBestii() niżej
 };
@@ -823,6 +829,18 @@ function miejsceWArkanach(sciezka, typ) {
   return { grupa: podfolder };
 }
 
+/**
+ * Modlitwa i Litania: plik musi leżeć w podfolderze content/wiara/ swojego typu (FOLDERY_WIARY). Zwraca pole rodzaju
+ * do system (`rodzajModlitwy` albo `rodzajLitanii`).
+ */
+function miejsceWWierze(sciezka, typ) {
+  const czesci = sciezka.replace(/\\/g, "/").split("/");
+  const folder = czesci[0] === "wiara" && czesci.length === 3 ? FOLDERY_WIARY[czesci[1]] : null;
+  const dozwolone = Object.entries(FOLDERY_WIARY).filter(([, f]) => f.typ === typ).map(([k]) => `content/wiara/${k}/`);
+  if (folder?.typ !== typ) throw new Error(`${typ === "litania" ? "Litania" : "Modlitwa"} musi leżeć w folderze: ${dozwolone.join(" albo ")}`);
+  return typ === "litania" ? { rodzajLitanii: folder.rodzaj } : { rodzajModlitwy: folder.rodzaj };
+}
+
 export function dokument(sciezka, { naglowek, opis }) {
   const { typ, nazwa, img, ...reszta } = naglowek;
   if (!typ || !Object.hasOwn(POLA, typ)) throw new Error(`pole „typ” musi być jednym z: ${Object.keys(POLA).join(", ")}`);
@@ -851,6 +869,7 @@ export function dokument(sciezka, { naglowek, opis }) {
   // Plemię: cechy („## Cecha – Nazwa”) i cechy do wyboru („## Wybór – Nazwa”).
   if (typ === "plemie") Object.assign(system, podzielPlemie(opis));
   if (typ === "slowo" || typ === "formula") Object.assign(system, miejsceWArkanach(sciezka, typ));
+  if (typ === "modlitwa" || typ === "litania") Object.assign(system, miejsceWWierze(sciezka, typ));
   for (const [k, v] of Object.entries(reszta)) {
     const def = POLA[typ][k];
     if (!def) throw new Error(`nieznane pole „${k}” dla typu „${typ}”. Dozwolone: ${Object.keys(POLA[typ]).join(", ")}`);
@@ -859,6 +878,7 @@ export function dokument(sciezka, { naglowek, opis }) {
   for (const [k, def] of Object.entries(POLA[typ])) {
     if (def.wymagane && !system[k]) throw new Error(`brak pola „${k}”`);
   }
+  if (typ === "litania" && !system.wezwania.filter(Boolean).length) throw new Error("pole „wezwania” nie może być puste: podaj nazwy Wezwań po kolei, np. [Ukazujący Prawdę, Pokonujący Przeszkody, Bieżący Wśród Błękitu]");
   if (typ === "archetyp" || typ === "typ") efektyDoPoziomow(system);
   if (typ === "plemie") efektyDoOpcji(system);
   for (const w of system.wyborEkwipunku ?? []) {

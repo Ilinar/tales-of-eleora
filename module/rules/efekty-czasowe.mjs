@@ -67,8 +67,11 @@ export function koniecPrzyUzyciu(koniec = "turaCelu", uzywajacy = "", biezacy = 
   return { koniec: "turaUzywajacego", liczy: biezacy || uzywajacy };
 }
 
-/** Domyślny koniec efektu: okrzyk trwa do końca rundy, czyli do początku następnej tury krzyczącego. */
-export const domyslnyKoniec = typ => typ === "okrzyk" ? "nastepnaTuraUzywajacego" : "turaCelu";
+/**
+ * Domyślny koniec efektu: okrzyk, Wezwanie i Doksologia (modlitwa, litania) trwają do końca rundy, czyli do początku
+ * następnej tury tego, kto ich użył („Efekty inkantacji Wezwania utrzymują się zawsze jedną rundę”).
+ */
+export const domyslnyKoniec = typ => ["okrzyk", "modlitwa", "litania"].includes(typ) ? "nastepnaTuraUzywajacego" : "turaCelu";
 
 /**
  * Czyja tura odlicza efekt i w którym momencie. Martwa postać zostaje w inicjatywie, więc jej tury dalej liczą.

@@ -35,7 +35,9 @@
       "akcja": { "htmlFields": ["opis"] },
       "efekt": { "htmlFields": ["opis"] },
       "slowo": { "htmlFields": ["opis"] },
-      "formula": { "htmlFields": ["opis"] }
+      "formula": { "htmlFields": ["opis"] },
+      "modlitwa": { "htmlFields": ["opis"] },
+      "litania": { "htmlFields": ["opis"] }
     }
   },
   "relationships": {

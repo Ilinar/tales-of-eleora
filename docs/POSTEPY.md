@@ -503,7 +503,8 @@ na ślepo, więc część może się nie wyświetlać.
 - Broń: 65 pozycji, w tym Niezwykła Broń i Artefakty. Pancerze i tarcze: 14.
 - Przedmioty: 76, w tym trofea, wierzchowce i pojazdy. Receptury alchemiczne: 108. Okrzyki: 13.
 - Arkana: na razie 5 wzorów (Podstawowa Formuła, Uderzenie, Pocisk, Na Siebie, Zamknięcie); reszta Słów Mocy i Formuł
-  dojdzie w następnych partiach. Zaklęcia: puste.
+  dojdzie w następnych partiach. Wiara: na razie 4 wzory (Podstawowa Inwokacja, Bieżący Wśród Błękitu, Płynący
+  Powoli, Litania Niepowstrzymanego Wędrowca). Zaklęcia: puste.
 - Akcje (lista akcji i reakcji) i Zasady (stany, rodzaje broni, utrata przytomności i tabela ran).
 
 Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony zasad.
@@ -532,11 +533,17 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Arkana.** Słowa Mocy i Formuły to przedmioty z kompendium Arkana. Sekcja Arkana w panelu Magia pokazuje formuły
   z miejscami na słowa. Każde słowo to osobna Inkantacja, a po ostatnim czat wymienia efekty wszystkich słów
   z przyciskami „Nałóż”.
+- **Wiara.** Inwokacje, Wezwania i Litanie to przedmioty z kompendium Wiara. Sekcja Wiara w panelu Magia ma listy
+  Inwokacji, Błogosławieństw, Przekleństw i Litanii. Po udanej Inkantacji czat pokazuje liczbę Wzmocnień (system liczy
+  je z sukcesów) i przycisk „Nałóż”. Kapłan na początku każdej swojej tury dostaje kartę „Wezwania trwają”, a Guślarz
+  ze zdolnością Wywołanie ma taki przycisk na pasku Litanii. Nieudana Inkantacja Wiary zrywa Litanię i daje przycisk
+  „Przyjmij Zmęczenie”.
 - **Sprawdźcie szczególnie:** flankę i zasięg na siatce kwadratowej, na heksach i bez siatki, przy dużych żetonach
   i na scenie z innym rozmiarem pola niż 1 m; zdolności, które liczą metry ruchu w turze (np. Wojna Podjazdowa);
   flanki Władcy Bestii, gdy żeton towarzysza nie jest połączony z kartą; skutek Zerwania u gracza i MG; spadek
   Koncentracji na końcu tury (także przy dwóch turach bestii); formułę Arkanów od pierwszego do ostatniego słowa
-  i test sporny „Na Kogoś”; wygląd przycisku „Rzuć”, paska „Trwa”, sekcji Arkana i nowych kart czatu w ciemnym motywie.
+  i test sporny „Na Kogoś”; Litanię Kapłana od Inwokacji do Doksologii i kartę „Wezwania trwają”; wygląd przycisku
+  „Rzuć”, paska „Trwa”, sekcji Arkana i Wiara oraz nowych kart czatu w ciemnym motywie.
 - Jak przyjęliśmy niejasne zasady i wybory działania: [docs/DO-DECYZJI.md](DO-DECYZJI.md) i
   [docs/PYTANIA-DO-AUTORA.md](PYTANIA-DO-AUTORA.md).
 

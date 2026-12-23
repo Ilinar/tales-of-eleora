@@ -241,6 +241,37 @@ export class FormulaData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/**
+ * Modlitwa (Wiara, docs/MAGIA-PROJEKT.md): Inwokacja albo Wezwanie. `rodzajModlitwy`: „inwokacja”, „blogoslawienstwo”
+ * albo „przeklenstwo” (config.RODZAJE_MODLITW); budowanie bierze go z podfolderu content/wiara. `trudnosc`: 0 = równa
+ * Poziomowi. `czasowy`: efekt Wezwania na jedną rundę (domyślnie do początku następnej tury rzucającego), a przy
+ * Inwokacji efekt aury, jeśli jest; część z `rosnie` rośnie z Wzmocnieniami, które system liczy z sukcesów.
+ */
+export class ModlitwaData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), rodzajModlitwy: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
+      poziom: liczba(1, { min: 0 }), trudnosc: liczba(0, { min: 0 }),
+      czasowy: czasowy("modlitwa")
+    };
+  }
+}
+
+/**
+ * Litania (Wiara). `rodzajLitanii`: „uswiecenie” albo „klatwa” (z podfolderu content/wiara); `wezwania`: nazwy
+ * Wezwań w kolejności ze strony; `opis`: tekst Doksologii; `czasowy`: efekt Doksologii. Trudność Doksologii jest
+ * jedna dla wszystkich (config.MAGIA.wiara.trudnoscDoksologii).
+ */
+export class LitaniaData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), rodzajLitanii: tekst(), poziom: liczba(1, { min: 0 }),
+      wezwania: new f.ArrayField(new f.StringField({ required: true, blank: true })),
+      czasowy: czasowy("litania")
+    };
+  }
+}
+
 /** Receptura alchemiczna (karta Roll20: sekcja Alchemia). `ilosc`: ile sztuk postać ma przy sobie. */
 export class RecepturaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {

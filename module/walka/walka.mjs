@@ -3,7 +3,8 @@
  * Początek i koniec tury odliczają efekty czasowe (walka/efekty-czasowe.mjs, odliczEfekty). Foundry woła je też
  * dla pominiętych uczestników (np. martwych przy „pomijaj pokonanych”), więc ich tury dalej liczą.
  * Początek i koniec tury pilnują też Koncentracji trwającego zaklęcia (walka/magia.mjs: spadek w turze bez Inkantacji,
- * Zerwanie przy Koncentracji poniżej 0).
+ * Zerwanie przy Koncentracji poniżej 0), a początek tury Kapłana z trwającą Litanią daje kartę „Wezwania trwają”
+ * (walka/wiara.mjs).
  * Metody _onStartTurn/_onEndTurn wykonuje tylko aktywny MG (Foundry tak to wywołuje).
  * Tracker walki pokazuje liczniki Akcji i Reakcji; przekroczenie jest tylko podświetlone (śledzi, nie blokuje).
  *
@@ -24,6 +25,7 @@ import { naCzat } from "../czat/wiadomosci.mjs";
 import { bezCelu } from "../rules/celowanie.mjs";
 import { odliczEfekty } from "./efekty-czasowe.mjs";
 import { poczatekTuryMagii, koniecTuryMagii } from "./magia.mjs";
+import { poczatekTuryWiary } from "./wiara.mjs";
 import { zarejestrujDrugaTure, uczestnicyInicjatywy, uczestnikZeZnacznikami, pierwszaTuraId } from "./druga-tura.mjs";
 
 /** Uczestnik jako dane do porównania kolejności. */
@@ -85,6 +87,8 @@ export class EleoraCombat extends Combat {
     // Błąd przy efektach nie może zatrzymać odnowienia Akcji.
     if (aktor) await odliczEfekty(this, aktor, "poczatek").catch(err => console.error(`${SYSTEM_ID} | efekty na początku tury`, err));
     if (aktor) await poczatekTuryMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | magia na początku tury`, err));
+    // Kapłan z trwającą Litanią: karta „Wezwania trwają” (efekty Wezwań od nowa, bez Wzmocnień).
+    if (aktor) await poczatekTuryWiary(aktor).catch(err => console.error(`${SYSTEM_ID} | Wezwania na początku tury`, err));
     if (!aktor?.system?.akcje) return;
     // Tura Zaskoczenia to runda 1 walki z włączoną flagą.
     if (this.getFlag(SYSTEM_ID, "turaZaskoczenia") && context?.round === 1) {

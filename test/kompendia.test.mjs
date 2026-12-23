@@ -48,3 +48,22 @@ test("kompendium Arkana: w module z treścią, foldery grup i formuł z nazwami"
   assert.equal(KOMPENDIA_DO_WYBORU.slowo.pack, "arkana");
   assert.equal(KOMPENDIA_DO_WYBORU.formula.pack, "arkana");
 });
+
+test("kompendium Wiary: w module z treścią, foldery Inwokacji, Wezwań i Litanii z nazwami", async () => {
+  const fsm = await import("node:fs");
+  const modul = JSON.parse(fsm.readFileSync(new URL("../core/module.json", import.meta.url), "utf8"));
+  assert.equal(modul.packs.find(p => p.name === "wiara")?.type, "Item");
+  assert.ok(modul.packFolders[0].packs.includes("wiara"));
+  const { nazwaPodfolderu } = await import("../tools/build-packs.mjs");
+  assert.equal(nazwaPodfolderu("wiara", "inwokacje"), "Inwokacje");
+  assert.equal(nazwaPodfolderu("wiara", "przeklenstwa"), "Przekleństwa");
+  assert.equal(nazwaPodfolderu("wiara", "litanie-klatwy"), "Litanie Klątwy");
+  for (const w of fsm.readdirSync(new URL("../content/wiara/", import.meta.url), { withFileTypes: true }).filter(d => d.isDirectory())) {
+    assert.notEqual(nazwaPodfolderu("wiara", w.name), w.name, w.name);
+  }
+  const { KOMPENDIA_DO_WYBORU } = await import("../module/config.mjs");
+  assert.equal(KOMPENDIA_DO_WYBORU.modlitwa.pack, "wiara");
+  assert.equal(KOMPENDIA_DO_WYBORU.modlitwa.poleRodzaju, "rodzajModlitwy");
+  assert.equal(KOMPENDIA_DO_WYBORU.litania.pack, "wiara");
+});
+

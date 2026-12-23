@@ -2,7 +2,7 @@
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
-  KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC
+  KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC, RODZAJE_MODLITW, RODZAJE_LITANII
 } from "../config.mjs";
 import { nazwaMiejsca } from "../rules/arkana.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
@@ -205,10 +205,14 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       efekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type) ? efektyDoEdycji(item.system.efekty, false, przelacznikSytuacji(item)) : [],
       czasowy: czasowyDoEdycji(item.system.czasowy, "system", item.name),
       // Co mnoży część efektu, która rośnie z wynikiem; przy ataku (broń, atut, zdolność) liczą się przebicia.
-      rosnieOpis: `EL.Efekt.rosnieOpis.${item.type === "slowo" ? "zaklecie" : ["okrzyk", "zaklecie", "bron"].includes(item.type) ? item.type : "inne"}`,
+      rosnieOpis: `EL.Efekt.rosnieOpis.${item.type === "slowo" ? "zaklecie" : ["modlitwa", "litania"].includes(item.type) ? "wiara" : ["okrzyk", "zaklecie", "bron"].includes(item.type) ? item.type : "inne"}`,
       // Arkana: Słowo Mocy (grupa, rodzaj zaklęcia, spór) i Formuła (podgląd miejsc z budowy).
       opcjeGrupSlow: Object.fromEntries(Object.keys(GRUPY_SLOW).map(k => [k, game.i18n.localize(`EL.Arkana.grupa.${k}`)])),
       opcjeRodzajowZaklec: { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(RODZAJE_ZAKLEC.map(k => [k, game.i18n.localize(`EL.Arkana.rodzajeZaklec.${k}`)])) },
+      // Wiara: rodzaj modlitwy i litanii (zwykle z folderu treści), Wezwania Litanii jako tekst po przecinku.
+      opcjeRodzajowModlitwy: { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(RODZAJE_MODLITW.map(k => [k, game.i18n.localize(`EL.Wiara.rodzajModlitwy.${k}`)])) },
+      opcjeRodzajowLitanii: { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(RODZAJE_LITANII.map(k => [k, game.i18n.localize(`EL.Wiara.rodzajLitanii.${k}`)])) },
+      wezwaniaLitanii: item.type === "litania" ? (item.system.wezwania ?? []).join(", ") : "",
       opcjeSporuSlowa: { "": game.i18n.localize("EL.Arkana.sporBrak"), obrona: game.i18n.localize("EL.Arkana.przeciwObronie") },
       opcjeWyzwala: { "": game.i18n.localize("EL.Arkana.wyzwalaZBudowy"), ...Object.fromEntries(["alokacja", "projekcja", "intencja"].map(k => [k, game.i18n.localize(`EL.Arkana.rodzaj.${k}`)])) },
       miejscaFormuly: item.type === "formula" ? (item.system.miejsca ?? []).map(m => `${nazwaMiejsca(m)}${m.wiele ? " (+)" : ""}`) : [],
@@ -308,6 +312,11 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
     const dane = super._processFormData(event, form, formData);
     const zrodlo = this.document.toObject().system;
     for (const [k, v] of Object.entries(dane.system ?? {})) dane.system[k] = scal(zrodlo[k], v);
+    // Litania: Wezwania wpisane w jednym polu, po przecinku.
+    if ("wezwaniaTekst" in dane) {
+      if (this.document.type === "litania") (dane.system ??= {}).wezwania = String(dane.wezwaniaTekst ?? "").split(",").map(t => t.trim()).filter(Boolean);
+      delete dane.wezwaniaTekst;
+    }
     const s = dane.system ?? {};
     const wlasne = new Set([s, ...(s.poziomy ?? [])].flatMap(x => x.efekty ?? []));
     for (const e of [s, ...(s.poziomy ?? [])].flatMap(x => [...(x.efekty ?? []), ...(x.czasowy?.efekty ?? [])])) {

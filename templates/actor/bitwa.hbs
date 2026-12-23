@@ -95,6 +95,7 @@
         <textarea name="system.magia.adnotacje" rows="3" placeholder="{{localize 'EL.Magia.adnotacjeOpis'}}">{{s.magia.adnotacje}}</textarea>
       </details>
       {{#if arkana}}{{> "systems/tales-of-eleora/templates/actor/czesci/magia-arkana.hbs"}}{{/if}}
+      {{#if wiara}}{{> "systems/tales-of-eleora/templates/actor/czesci/magia-wiara.hbs"}}{{/if}}
       {{#each zaklecia}}
       <h4>{{nazwa}}</h4>
       <ul class="lista-przedmiotow">
@@ -110,7 +111,7 @@
         {{/each}}
       </ul>
       {{else}}
-      {{#unless arkana}}<p class="wskazowka">{{localize "EL.Magia.brakZaklec"}}</p>{{/unless}}
+      {{#unless sekcjeMagii}}<p class="wskazowka">{{localize "EL.Magia.brakZaklec"}}</p>{{/unless}}
       {{/each}}
     </div>
 

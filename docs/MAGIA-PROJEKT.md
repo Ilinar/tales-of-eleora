@@ -344,18 +344,21 @@ Dotknięci Doksologią są niewrażliwi na Trudny Teren
 
 **Sekcja „Wiara” na karcie**:
 - Pasek stanu: „Trwa Litania: Inwokacja X, Wzmocnienia N; Wezwania: a › b › c” i przycisk „Zerwij”.
-- „Inwokacje”: lista z A/R.
-- „Wezwania”: Błogosławieństwa i Przekleństwa, lista z Poziomem i A/R. Wezwanie już wypowiedziane w tej Litanii
-  albo inkantowane bez Inwokacji jest wyszarzone i dostaje ostrzeżenie w oknie, ale działa.
-- „Litanie”: lista z trzema Wezwaniami (te wypowiedziane zaznaczone) i przyciskiem „Doksologia” (A/R). Przycisk jest
-  aktywny, gdy trzy ostatnie Wezwania pasują: u Kapłana w tej kolejności, u Guślarza w dowolnej.
+- „Inwokacje”, „Błogosławieństwa” i „Przekleństwa”: osobne listy z Poziomem, Trudnością i A/R; „+” dodaje modlitwę
+  tego rodzaju z kompendium. Wezwanie już wypowiedziane w tej Litanii albo inkantowane bez Inwokacji jest wyszarzone
+  i dostaje ostrzeżenie w oknie, ale działa.
+- „Litanie”: lista z Wezwaniami (te wypowiedziane zaznaczone) i przyciskiem „Doksologia” (A/R). Litania, do której
+  pasują ostatnie Wezwania (u Kapłana w tej kolejności, u Guślarza w dowolnej), jest wyróżniona; przy innej przycisk
+  też działa, a okno testu ostrzega.
 - U Guślarza ze zdolnością Wywołanie: przycisk „Wywołanie” (A/R).
 
 **Przebieg rzucania**:
-1. Inwokacja: test Magii przeciw Trudności Inwokacji. Wzmocnienia liczy system z sukcesów (wielokrotności poziomu).
-   Udana: zaczyna Litanię, karta z Wzmocnieniami (i „Nałóż”, gdy Inwokacja ma efekt). Nowa Inwokacja w trakcie
-   Litanii zrywa poprzednią.
-2. Wezwanie: test przeciw Trudności Wezwania. Udane: karta z „Nałóż” (efekt na rundę, rosnący z Wzmocnieniami).
+1. Inwokacja: test Magii przeciw Trudności Inwokacji. Wzmocnienia liczy system z sukcesów: pełne wielokrotności
+   Poziomu minus jedna (`wzmocnieniaWiary`, pytanie 1). Udana: zaczyna Litanię, a pod kartą testu pojawia się
+   karta z Wzmocnieniami (i „Nałóż”, gdy Inwokacja ma efekt). Nowa Inwokacja w trakcie Litanii zrywa poprzednią.
+2. Wezwanie: test przeciw Trudności Wezwania (bez Trudności w pliku: równa Poziomowi, pytanie 2). Udane: osobna
+   karta z „Nałóż” (efekt na rundę, rosnący z Wzmocnieniami). Wezwanie bez Inwokacji też zaczyna Litanię, z
+   ostrzeżeniem w oknie.
 3. Kapłan: na początku każdej swojej tury czat pokazuje kartę „Wezwania trwają” z „Nałóż” przy każdym wypowiedzianym
    Wezwaniu, w podstawowej formie (bez Wzmocnień). Ten sam efekt nałożony ponownie odnawia się, a nie sumuje.
 4. Doksologia: test przeciw Trudności 3. Udana: karta z efektem Doksologii („Nałóż”), koniec Litanii, Koncentracja

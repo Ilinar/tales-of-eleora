@@ -235,6 +235,67 @@ Szkielety słów i formuł ze strony zasad tworzy `npm run magia-ze-strony -- --
 `--grupa <folder>` albo `--nazwy "Uderzenie,Pocisk"`. Narzędzie nie nadpisuje istniejących plików. W szkielecie
 sprawdź opis i dopisz `czasowy`.
 
+### Wiara: modlitwa (`modlitwa`) i Litania (`litania`)
+Każda Inwokacja, każde Wezwanie i każda Litania to osobny plik w `content/wiara/`. Gracz dodaje je na kartę
+z kompendium „Wiara” i rzuca w sekcji Wiara w panelu Magia: najpierw Inwokacja, potem Wezwania, na końcu Doksologia
+przy Litanii. Po każdej udanej Inkantacji czat pokazuje kartę z liczbą Wzmocnień i przyciskiem „Nałóż”.
+
+**Folder decyduje o rodzaju**, więc w pliku nie ma pól `rodzajModlitwy` ani `rodzajLitanii`. Modlitwy leżą
+w `wiara/inwokacje/`, `wiara/blogoslawienstwa/` albo `wiara/przeklenstwa/`, Litanie w `wiara/litanie-uswiecenia/`
+albo `wiara/litanie-klatwy/`.
+
+Pola modlitwy:
+- `poziom`: Poziom ze strony; od niego zależą Wzmocnienia (system liczy je sam z sukcesów);
+- `trudnosc`: Trudność; pomiń, gdy jest równa Poziomowi;
+- `rodzajZaklecia`: jak w Słowie Mocy, zwykle `swiatla`; pomiń, gdy strona go nie podaje;
+- `wymagania`: tekst, np. `Typ – Kapelan, poziom 1`;
+- `czasowy`: efekt Wezwania nakładany przyciskiem „Nałóż”. Wezwanie działa jedną rundę, więc wpisz `tury: 1`
+  i `koniec: nastepnaTuraUzywajacego`. Część z `rosnie: true` rośnie za każde Wzmocnienie. Inwokacja zwykle nie ma
+  efektu: pomiń wtedy to pole.
+
+Pola Litanii:
+- `poziom`: Poziom ze strony;
+- `wezwania`: nazwy Wezwań w kolejności ze strony (tej kolejności musi trzymać się Kapłan). Nazwy muszą być takie
+  same jak w plikach Wezwań. To pole jest wymagane;
+- `czasowy`: efekt Doksologii; pomiń, gdy system go nie umie nałożyć, i opisz działanie w tekście.
+- Opis pliku to tekst Doksologii ze strony.
+
+```markdown
+---
+typ: modlitwa
+nazwa: Bieżący Wśród Błękitu
+rodzajZaklecia: swiatla
+poziom: 1
+czasowy:
+  tury: 1
+  koniec: nastepnaTuraUzywajacego
+  efekty:
+    - pula: bieganie
+      wartosc: 1
+    - pula: bieganie
+      wartosc: 1
+      rosnie: true
+---
+To Wezwanie przyznaje premię jednej kostki do testów Biegania.
+```
+
+```markdown
+---
+typ: litania
+nazwa: Litania Niepowstrzymanego Wędrowca
+poziom: 1
+wezwania:
+  - Ukazujący Prawdę
+  - Pokonujący Przeszkody
+  - Bieżący Wśród Błękitu
+---
+Dotknięci Doksologią są niewrażliwi na Trudny Teren
+```
+
+Szkielety ze strony zasad tworzy `npm run magia-ze-strony -- --forma wiara --lista` (lista z uwagami, np. o Litanii
+bez nazwy), `--grupa <folder>` albo `--nazwy "Płynący Powoli"`. Narzędzie nie nadpisuje istniejących plików.
+W szkielecie sprawdź opis i Wezwania, potem dopisz `czasowy`.
+
 ### Receptura (`receptura`)
 `rodzaj` (mikstura, masc, oliwa, trucizna, pyl, zastrzyk, petarda, raca, inne), `poziom`, `zatrucie`, `ilosc`
 (zwykle pomijane), `cena`. Plik kładzie się w podfolderze rodzaju, np. `receptury/mikstury/antidotum.md`.

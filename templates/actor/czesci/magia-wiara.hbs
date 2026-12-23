@@ -1,0 +1,52 @@
+{{!-- Sekcja Wiary w panelu Magia: trwająca Litania, Inwokacje i Wezwania, Litanie z Doksologią (walka/wiara.mjs → daneSekcjiWiary). --}}
+<section class="wiara">
+  {{#if wiara.trwa}}
+  <div class="trwa-litania">
+    <span>{{localize "EL.Wiara.trwaLitania"}}{{#if wiara.trwa.inwokacja}}: <strong>{{wiara.trwa.inwokacja}}</strong>{{#if wiara.trwa.wzmocnienia}} · {{localize "EL.Zaklecie.wzmocnienia"}} {{wiara.trwa.wzmocnienia}}{{/if}}{{else}} ({{localize "EL.Wiara.bezInwokacjiKrotko"}}){{/if}}{{#if wiara.trwa.wezwania}} · {{localize "EL.Wiara.wezwaniaKrotko"}}: {{wiara.trwa.wezwania}}{{/if}}</span>
+    {{#if wiara.wywolanie}}
+    <button type="button" data-action="wywolanie" data-tooltip="EL.Wiara.wywolanieOpis" {{#unless wiara.trudnoscWywolania}}disabled{{/unless}}>{{localize "EL.Wiara.wywolanie"}} ({{localize "EL.Test.trudnosc"}} {{wiara.trudnoscWywolania}})</button>
+    <a class="rzut" data-action="wywolanie" data-koszt="reakcja" data-tooltip="EL.Wiara.wywolanieReakcja"><i class="fa-solid fa-reply"></i></a>
+    {{/if}}
+    <button type="button" data-action="akcja" data-akcja="zerwijZaklecie" data-tooltip="EL.Magia.zerwijOpis">{{localize "EL.Magia.zerwij"}}</button>
+  </div>
+  {{/if}}
+
+  {{#each wiara.grupy}}
+  <h4>{{localize etykieta}}
+    {{#if mozeDodac}}<a class="dodaj" data-action="itemDodaj" data-typ="modlitwa" data-rodzaj="{{rodzaj}}" data-tooltip="EL.Wiara.dodajModlitwe"><i class="fa-solid fa-plus"></i></a>{{/if}}</h4>
+  <ul class="lista-przedmiotow modlitwy">
+    {{#each lista}}
+    <li class="draggable{{#if wyszarzone}} nie-pasuje{{/if}}" data-item-id="{{id}}" {{#if podpowiedz}}data-tooltip="{{podpowiedz}}"{{/if}}>
+      <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+      <span class="info">{{localize "EL.Zaklecie.poziom"}} {{poziom}} · {{localize "EL.Test.trudnosc"}} {{trudnosc}}</span>
+      <a class="rzut" data-action="inkantujModlitwe" data-tooltip="EL.Wiara.inkantuj"><i class="fa-solid fa-dice-d6"></i></a>
+      <a class="rzut" data-action="inkantujModlitwe" data-koszt="reakcja" data-tooltip="EL.Wiara.inkantujReakcja"><i class="fa-solid fa-reply"></i></a>
+      <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+      <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+    </li>
+    {{else}}
+    <li class="wskazowka">{{localize "EL.Wiara.brakModlitw"}}</li>
+    {{/each}}
+  </ul>
+  {{/each}}
+
+  <h4>{{localize "EL.Wiara.litanie"}}
+    <a class="dodaj" data-action="itemDodaj" data-typ="litania" data-tooltip="EL.Wiara.dodajLitanie"><i class="fa-solid fa-plus"></i></a></h4>
+  <ul class="lista-przedmiotow litanie">
+    {{#each wiara.litanie}}
+    <li class="draggable{{#if pasuje}} pasuje{{/if}}" data-item-id="{{id}}">
+      <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+      <span class="info">{{#if rodzaj}}{{localize rodzaj}} · {{/if}}{{localize "EL.Zaklecie.poziom"}} {{poziom}}</span>
+      <button type="button" class="doksologia" data-action="doksologia" data-tooltip="{{#if pasuje}}EL.Wiara.doksologiaOpis{{else}}EL.Wiara.doksologiaNiePasuje{{/if}}">{{localize "EL.Wiara.doksologia"}}</button>
+      <a class="rzut" data-action="doksologia" data-koszt="reakcja" data-tooltip="EL.Wiara.doksologiaReakcja"><i class="fa-solid fa-reply"></i></a>
+      <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+      <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+      <ol class="wezwania-litanii">
+        {{#each wezwania}}<li class="{{#if padlo}}padlo{{/if}}">{{nazwa}}</li>{{/each}}
+      </ol>
+    </li>
+    {{else}}
+    <li class="wskazowka">{{localize "EL.Wiara.brakLitanii"}}</li>
+    {{/each}}
+  </ul>
+</section>

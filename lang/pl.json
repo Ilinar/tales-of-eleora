@@ -1,7 +1,7 @@
 {
   "TYPES": {
     "Actor": { "postac": "Postać", "bn": "Bohater niezależny", "bestia": "Bestia" },
-    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / atut", "zdolnosc": "Zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "slowo": "Słowo Mocy", "formula": "Formuła", "receptura": "Receptura", "okrzyk": "Okrzyk", "akcja": "Akcja / reakcja", "efekt": "Efekt czasowy" }
+    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / atut", "zdolnosc": "Zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "slowo": "Słowo Mocy", "formula": "Formuła", "modlitwa": "Modlitwa", "litania": "Litania", "receptura": "Receptura", "okrzyk": "Okrzyk", "akcja": "Akcja / reakcja", "efekt": "Efekt czasowy" }
   },
   "EL": {
     "Brak": "Brak",
@@ -580,7 +580,9 @@
         "koncentracja": "Koncentracja spadła poniżej 0, a w tej turze nie było Inkantacji.",
         "nowe": "Postać zaczęła inkantować inne zaklęcie.",
         "nieudana": "Inkantacja się nie udała.",
-        "kolejnosc": "Słowo padło w złej kolejności."
+        "kolejnosc": "Słowo padło w złej kolejności.",
+        "swietokradztwo": "Świętokradztwo: Inkantacja Wiary się nie udała. Rzucający dostaje 1 punkt Zmęczenia.",
+        "inwokacja": "W trakcie Litanii padła nowa Inwokacja."
       },
       "skutekWybuch": "Skutek: Wybuch Mocy. Rzuć 1k6 w tabeli Wybuchu Mocy skupionej emocji.",
       "koniecCzat": "{nazwa}: zaklęcie „{zaklecie}” się kończy, Koncentracja wraca do wartości wyjściowej.",
@@ -611,6 +613,65 @@
       "adnotacjeOpis": "Pokazywane na karcie każdej Inkantacji",
       "bezTypu": "Zaklęcia",
       "brakZaklec": "Brak zaklęć. Kliknij +, żeby wybrać zaklęcie z listy albo stworzyć własne."
+    },
+    "Wiara": {
+      "litania": "Litania",
+      "litanie": "Litanie",
+      "trwaLitania": "Trwa Litania",
+      "bezInwokacjiKrotko": "bez Inwokacji",
+      "wezwaniaKrotko": "Wezwania",
+      "wywolanie": "Wywołanie",
+      "wywolanieOpis": "Wywołanie (Akcja): zamyka Litanię testem o Trudności równej liczbie wypowiedzianych Wezwań. Udany test ponawia każde z nich bez Wzmocnień. Shift: bez okna.",
+      "wywolanieReakcja": "Wywołanie jako Reakcja. Shift: bez okna.",
+      "brakWezwan": "W tej Litanii nie padło jeszcze żadne udane Wezwanie, więc nie ma czego wywołać.",
+      "dodajModlitwe": "Dodaj modlitwę z listy albo stwórz własną",
+      "dodajLitanie": "Dodaj Litanię z listy albo stwórz własną",
+      "inkantuj": "Inkantacja (Akcja): okno testu z Mocą i Trudnością modlitwy. Shift: bez okna.",
+      "inkantujReakcja": "Inkantacja jako Reakcja. Shift: bez okna.",
+      "brakModlitw": "Brak modlitw tego rodzaju. Kliknij +, żeby wybrać z listy.",
+      "brakLitanii": "Brak Litanii. Kliknij +, żeby wybrać Litanię z listy.",
+      "doksologia": "Doksologia",
+      "doksologiaOpis": "Doksologia (Akcja): Trudność 3. Trzy ostatnie Wezwania pasują do tej Litanii. Udana Doksologia nakłada swój efekt i kończy Litanię. Shift: bez okna.",
+      "doksologiaNiePasuje": "Trzy ostatnie Wezwania nie składają się na tę Litanię. Doksologię można zacząć, ale okno testu to pokaże.",
+      "doksologiaReakcja": "Doksologia jako Reakcja. Shift: bez okna.",
+      "doksologiaTytul": "Doksologia: {nazwa}",
+      "juzPadlo": "To Wezwanie już padło w tej Litanii. Tego samego Wezwania nie można inkantować drugi raz.",
+      "bezInwokacji": "Najpierw trzeba inkantować Inwokację. Bez niej Wezwanie nie ma obszaru działania.",
+      "uwagaNowaInwokacja": "Trwa Litania „{nazwa}”. Nowa Inwokacja ją zerwie.",
+      "uwagaPowtorzone": "To Wezwanie już padło w tej Litanii, a tego samego Wezwania nie można inkantować drugi raz.",
+      "uwagaBezInwokacji": "Nie padła jeszcze Inwokacja. Wezwanie wymaga jej, żeby miało obszar działania.",
+      "uwagaBezLitanii": "Nie trwa żadna Litania, więc nie ma czego zamknąć Doksologią.",
+      "uwagaNiePasuje": "Trzy ostatnie Wezwania nie składają się na tę Litanię. Potrzebne: {wezwania} (w dowolnej kolejności).",
+      "uwagaNiePasujeKaplan": "Trzy ostatnie Wezwania nie padły w kolejności tej Litanii. Kapłan musi wypowiedzieć: {wezwania}.",
+      "kartaInwokacji": "{nazwa} inkantuje Inwokację „{inwokacja}” i zaczyna Litanię.",
+      "kartaWezwania": "{nazwa} inkantuje Wezwanie „{wezwanie}”.",
+      "kartaDoksologii": "{nazwa} zamyka Litanię Doksologią „{litania}”.",
+      "kartaWywolania": "{nazwa} zamyka Litanię Wywołaniem i ponawia Wezwania bez Wzmocnień: {wezwania}.",
+      "kartaTrwaja": "{nazwa}: Wezwania Litanii trwają i działają ponownie w tej turze: {wezwania}.",
+      "wzmocnienia": "Wzmocnienia: {ile}.",
+      "bezEfektu": "Ten wpis nie ma efektów do nałożenia. Opis podaje, co się dzieje.",
+      "grupa": {
+        "inwokacja": "Inwokacje",
+        "blogoslawienstwo": "Błogosławieństwa",
+        "przeklenstwo": "Przekleństwa",
+        "inne": "Modlitwy bez rodzaju"
+      },
+      "rodzajModlitwy": {
+        "inwokacja": "Inwokacja",
+        "blogoslawienstwo": "Błogosławieństwo",
+        "przeklenstwo": "Przekleństwo"
+      },
+      "rodzajLitanii": {
+        "uswiecenie": "Uświęcenie",
+        "klatwa": "Klątwa"
+      },
+      "rodzajModlitwyNazwa": "Rodzaj modlitwy",
+      "rodzajModlitwyOpis": "Inwokacja zaczyna Litanię, a Błogosławieństwo i Przekleństwo to Wezwania",
+      "rodzajLitaniiNazwa": "Rodzaj Litanii",
+      "rodzajLitaniiOpis": "Uświęcenie albo Klątwa (tylko do porządku na liście)",
+      "trudnoscOpis": "0: Trudność równa Poziomowi",
+      "wezwania": "Wezwania Litanii",
+      "wezwaniaOpis": "Nazwy trzech Wezwań po przecinku, w kolejności, której musi trzymać się Kapłan"
     },
     "Arkana": {
       "formuly": "Formuły Arkanów",
@@ -1202,6 +1263,7 @@
       "rosnieOpis": {
         "okrzyk": "Zaznaczone: liczy się tyle razy, ile Zaliczeń dał okrzyk (przy 2 Zaliczeniach Atak +1 daje +2). Gdy okrzyk nie liczy Zaliczeń (0 w polu wymaganych sukcesów), liczbę wpisuje się w czacie przy przycisku „Nałóż”. Bez zaznaczenia działa raz.",
         "zaklecie": "Zaznaczone: liczy się tyle razy, ile Wzmocnień wybrano przy rzucie. Bez Wzmocnień tej części nie ma. Bez zaznaczenia działa raz.",
+        "wiara": "Zaznaczone: liczy się tyle razy, ile Wzmocnień dała Inkantacja (sukcesy wyrzucone ponad Poziom modlitwy, liczone pełnymi Poziomami). Bez Wzmocnień tej części nie ma. Bez zaznaczenia działa raz.",
         "bron": "Zaznaczone: liczy się raz za każde tyle przebić na tym celu, ile podaje pole „Za każde ile przebić”. Bez zaznaczenia działa raz.",
         "inne": "Zaznaczone: liczy się tyle razy, ile wpiszesz w czacie przy przycisku „Nałóż”. Gdy zdolność jest atakiem, raz za każde tyle przebić na tym celu, ile podaje pole „Za każde ile przebić”. Bez zaznaczenia działa raz."
       },
@@ -1268,7 +1330,7 @@
         "plemie": "Wybierz plemię", "stan": "Wybierz stan", "ok": "Wybierz", "zmien": "Wybierz inne z listy",
         "opis": "Pokaż opis", "swiat": "z tego świata",
         "bron": "Wybierz broń", "pancerz": "Wybierz pancerz", "tarcza": "Wybierz tarczę", "przedmiot": "Wybierz przedmiot",
-        "cecha": "Wybierz cechę", "zaklecie": "Wybierz zaklęcie", "slowo": "Wybierz Słowo Mocy", "formula": "Wybierz formułę", "receptura": "Wybierz recepturę", "okrzyk": "Wybierz okrzyk",
+        "cecha": "Wybierz cechę", "zaklecie": "Wybierz zaklęcie", "slowo": "Wybierz Słowo Mocy", "formula": "Wybierz formułę", "modlitwa": "Wybierz modlitwę", "litania": "Wybierz Litanię", "receptura": "Wybierz recepturę", "okrzyk": "Wybierz okrzyk",
         "typ": "Wybierz typ archetypu",
         "wlasny": "Stwórz własny wpis", "szukaj": "Szukaj", "nicNiePasuje": "Nic nie pasuje."
       },

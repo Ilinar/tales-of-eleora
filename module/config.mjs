@@ -204,6 +204,9 @@ export const KOMPENDIA_DO_WYBORU = {
   zaklecie:  { pack: "zaklecia",   pola: ["typMagii", "poziom"] },
   slowo:     { pack: "arkana",     pola: ["grupa", "poziom"] },
   formula:   { pack: "arkana",     pola: ["budowa"] },
+  // `poleRodzaju`: pole, po którym „+” z `data-rodzaj` zawęża listę (Inwokacje, Błogosławieństwa, Przekleństwa).
+  modlitwa:  { pack: "wiara",      pola: ["rodzajModlitwy", "poziom"], poleRodzaju: "rodzajModlitwy" },
+  litania:   { pack: "wiara",      pola: ["rodzajLitanii", "poziom"] },
   receptura: { pack: "receptury",  pola: ["rodzaj", "poziom"] },
   okrzyk:    { pack: "okrzyki",    pola: ["umiejetnosc"] },
   typ:       { pack: "archetypy",  pola: ["archetyp"] }
@@ -218,6 +221,8 @@ export const IKONY_PRZEDMIOTOW = {
   zaklecie: "icons/magic/symbols/rune-sigil-green-purple.webp",
   slowo: "icons/svg/sun.svg",
   formula: "icons/svg/book.svg",
+  modlitwa: "icons/svg/angel.svg",
+  litania: "icons/svg/holy-shield.svg",
   okrzyk: "icons/magic/sonic/scream-wail-shout-teal.webp",
   receptura: "icons/consumables/potions/bottle-bulb-corked-green.webp",
   akcja: "icons/svg/clockwork.svg",
@@ -469,6 +474,27 @@ export const FOLDER_FORMUL = { folder: "formuly", nazwaFolderu: "Formuły" };
 export const RODZAJE_SLOW = ["intencja", "projekcja", "alokacja", "wolne"];
 /** Rodzaje zaklęć ze strony (pole `rodzajZaklecia` słowa): Specjalizacja Magiczna i zdolności liczące rodzaje. */
 export const RODZAJE_ZAKLEC = ["destrukcji", "iluzji", "kinetyczne", "umyslu", "wplywu", "formy", "kontroli", "wzrostu", "swiatla"];
+
+/**
+ * Foldery Wiary (docs/MAGIA-PROJEKT.md, „Wiara”): klucz to podfolder content/wiara/<folder> i folder w kompendium
+ * „wiara” (`nazwaFolderu`). Z folderu budowanie bierze typ przedmiotu (`typ`) i jego rodzaj (`rodzaj`: pole
+ * `rodzajModlitwy` modlitwy albo `rodzajLitanii` litanii), więc w pliku ich nie ma.
+ */
+export const FOLDERY_WIARY = {
+  "inwokacje":          { typ: "modlitwa", rodzaj: "inwokacja",        nazwaFolderu: "Inwokacje" },
+  "blogoslawienstwa":   { typ: "modlitwa", rodzaj: "blogoslawienstwo", nazwaFolderu: "Błogosławieństwa" },
+  "przeklenstwa":       { typ: "modlitwa", rodzaj: "przeklenstwo",     nazwaFolderu: "Przekleństwa" },
+  "litanie-uswiecenia": { typ: "litania",  rodzaj: "uswiecenie",       nazwaFolderu: "Litanie Uświęcenia" },
+  "litanie-klatwy":     { typ: "litania",  rodzaj: "klatwa",           nazwaFolderu: "Litanie Klątwy" }
+};
+/** Folder content/wiara dla typu przedmiotu i jego rodzaju (np. modlitwa „przeklenstwo” → „przeklenstwa”). */
+export const folderWiary = (typ, rodzaj) => Object.entries(FOLDERY_WIARY).find(([, f]) => f.typ === typ && f.rodzaj === rodzaj)?.[0] ?? null;
+/** Rodzaje modlitw: Inwokacja i dwa rodzaje Wezwań. */
+export const RODZAJE_MODLITW = ["inwokacja", "blogoslawienstwo", "przeklenstwo"];
+/** Rodzaje modlitw, które są Wezwaniami (żadnego nie wolno powtórzyć w jednej Litanii). */
+export const RODZAJE_WEZWAN = ["blogoslawienstwo", "przeklenstwo"];
+/** Rodzaje Litanii. */
+export const RODZAJE_LITANII = ["uswiecenie", "klatwa"];
 
 /** Emocje Dzikiej Magii, w których postać skupia Moc (pole `system.magia.emocje`). */
 export const EMOCJE_PODSTAWOWE = ["gniew", "smutek", "strach", "radosc"];

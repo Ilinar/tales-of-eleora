@@ -145,6 +145,24 @@
     {{#if miejscaFormuly.length}}<ol class="miejsca-formuly">{{#each miejscaFormuly}}<li><span class="miejsce">{{this}}</span></li>{{/each}}</ol>{{/if}}
     {{/if}}
 
+    {{#if typ_modlitwa}}
+    <div class="siatka-pol">
+      <label data-tooltip="EL.Wiara.rodzajModlitwyOpis">{{localize "EL.Wiara.rodzajModlitwyNazwa"}} <select name="system.rodzajModlitwy">{{selectOptions opcjeRodzajowModlitwy selected=s.rodzajModlitwy}}</select></label>
+      <label>{{localize "EL.Arkana.rodzajZaklecia"}} <select name="system.rodzajZaklecia">{{selectOptions opcjeRodzajowZaklec selected=s.rodzajZaklecia}}</select></label>
+      <label>{{localize "EL.Zaklecie.poziom"}} <input type="number" name="system.poziom" value="{{s.poziom}}" min="0"></label>
+      <label data-tooltip="EL.Wiara.trudnoscOpis">{{localize "EL.Test.trudnosc"}} <input type="number" name="system.trudnosc" value="{{s.trudnosc}}" min="0"></label>
+      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+    </div>
+    {{/if}}
+
+    {{#if typ_litania}}
+    <div class="siatka-pol">
+      <label data-tooltip="EL.Wiara.rodzajLitaniiOpis">{{localize "EL.Wiara.rodzajLitaniiNazwa"}} <select name="system.rodzajLitanii">{{selectOptions opcjeRodzajowLitanii selected=s.rodzajLitanii}}</select></label>
+      <label>{{localize "EL.Zaklecie.poziom"}} <input type="number" name="system.poziom" value="{{s.poziom}}" min="0"></label>
+      <label class="pelny" data-tooltip="EL.Wiara.wezwaniaOpis">{{localize "EL.Wiara.wezwania"}} <input type="text" name="wezwaniaTekst" value="{{wezwaniaLitanii}}" placeholder="Ukazujący Prawdę, Pokonujący Przeszkody, Bieżący Wśród Błękitu"></label>
+    </div>
+    {{/if}}
+
     {{#if typ_okrzyk}}
     <div class="siatka-pol">
       <label>{{localize "EL.Bron.atrybut"}} <select name="system.atrybut">{{selectOptions opcjeAtrybutow selected=s.atrybut}}</select></label>

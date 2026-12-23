@@ -362,6 +362,11 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     każdego? Przyjęte: obrażenia dostaje cel, sąsiadów rozlicza MG.
 46. **Sanktuarium**: jakiego typu są obrażenia za brakujące sukcesy? Przyjęte: tylko opis.
 47. **Zaciśnięcie**: jakim testem się wyzwala? Przyjęte: MG wybiera test.
+48. **Aura Inwokacji** (np. Obrona z Inwokacji Obronnej): czy trwa do końca Litanii, czy jedną rundę? Przyjęte: do
+    następnej tury rzucającego; gracz nakłada ją ponownie.
+49. **Guślarz bez Doksologii i Wywołania**: czy może zakończyć Litanię inaczej? Przyjęte: tylko przez „Zerwij”
+    albo ogólne „Zakończ zaklęcie”.
+50. **Nieudana Doksologia**: czy to Świętokradztwo jak każda nieudana Inkantacja Wiary? Przyjęte: tak.
 
 ## Archetypy, typy i plemiona na stronie
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość

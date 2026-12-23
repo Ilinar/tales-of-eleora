@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { wyciagnijArkana, plikWpisu, bladWpisu, zapisz, wybierz } from "../tools/magia-ze-strony.mjs";
+import { wyciagnijArkana, wyciagnijWiare, plikWpisu, bladWpisu, zapisz, wybierz } from "../tools/magia-ze-strony.mjs";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 
 /** Wycinek strony „Postać” w tym samym układzie znaczników co na stronie zasad. */
@@ -142,4 +142,104 @@ test("magia ze strony: zapis nie nadpisuje istniejących plików, wybór po grup
   assert.match(fs.readFileSync(path.join(dir, "slowa-formuly", "zamkniecie.md"), "utf8"), /Moje\./);
   // Wygaszenie z Intencji Destrukcji to inne słowo niż to ze Słów Formuły: zapisuje się mimo tej samej nazwy.
   assert.deepEqual(zapisz([wpis("Wygaszenie", "intencje-destrukcji")], dir).zapisane, ["intencje-destrukcji/wygaszenie.md"]);
+});
+
+/** Wycinek strony z Inwokacjami w opisach typów i częścią „Magia Wiary” (układ znaczników jak na stronie zasad). */
+const HTML_WIARY = `
+<section><h3 class="part-title">Kapłan</h3><div>
+<h2 class="wp-block-heading">Kapelan</h2>
+<h4 class="wp-block-heading"><strong>Poziom 1</strong> – Inwokacja Obronna</h4>
+<h4 class="wp-block-heading">Inwokacja Obronna</h4>
+<h5 class="wp-block-heading">Poziom: 2<br>Trudność: 2</h5>
+<blockquote class="wp-block-quote"><p class="wp-block-paragraph">Działa na sojuszników.</p></blockquote>
+<h2 class="wp-block-heading">Paladyn</h2>
+<h4 class="wp-block-heading"><strong>Poziom 1</strong> – Inwokacja Bojowa</h4>
+<blockquote class="wp-block-quote">
+<h4 class="wp-block-heading">Inwokacja Bojowa</h4>
+<h5 class="wp-block-heading">Poziom: 2<br>Trudność: 3</h5>
+<p class="wp-block-paragraph">Działa na Kapłana.</p>
+</blockquote>
+</div></section>
+<section><h3 class="part-title">Guślarz</h3><div>
+<h2 class="wp-block-heading">Szeptun</h2>
+<h4 class="wp-block-heading"><strong>Poziom 1 </strong>– Szepty</h4>
+<h4 class="wp-block-heading">Szepty (Inwokacja)<br>Poziom: 2</h4>
+<p class="wp-block-paragraph">Wybierz jedną postać.</p>
+</div></section>
+<section><h3 class="part-title">Magia Wiary</h3><div>
+<h2 class="wp-block-heading">Inwokacje</h2>
+<h4 class="wp-block-heading">Podstawowa Inwokacja (akcja Inkantacji)</h4>
+<h5 class="wp-block-heading">Poziom: 2<br>Trudność: 2</h5>
+<p class="wp-block-paragraph">Działa na polach sąsiadujących.</p>
+<p class="wp-block-paragraph"><strong>Wzmocnienie:&nbsp;</strong>Obszar rośnie o 1 metr.</p>
+<h2 class="wp-block-heading">Wezwania</h2><p class="wp-block-paragraph">Wstęp.</p>
+<h3 class="part-title">Modlitwy</h3>
+<h4 class="part-title">Błogosławieństwa</h4>
+<h3 class="wp-block-heading">I Poziomu</h3>
+<h4 class="wp-block-heading">Bieżący Wśród Błękitu</h4>
+<h5 class="wp-block-heading">Rodzaj: Zaklęcie Światła<br>Poziom: 1</h5>
+<p class="wp-block-paragraph">Premia do Biegania.</p>
+<h4 class="wp-block-heading">Ukazujący Prawdę</h4>
+<h5 class="wp-block-heading">Rodzaj: Zaklęcie Światła<br>Poziom: 1</h5>
+<p class="wp-block-paragraph">Premia do Percepcji.</p>
+<h4 class="wp-block-heading"></h4>
+<h4 class="part-title">Przekleństwa</h4>
+<h2 class="wp-block-heading">I Poziomu</h2>
+<h4 class="wp-block-heading">Płynący Powoli</h4>
+<h5 class="wp-block-heading">Rodzaj: Zaklęcie Światła<br>Poziom: 1</h5>
+<p class="wp-block-paragraph">Kara do Biegania.</p>
+<h4 class="part-title">Litanie</h4>
+<p class="wp-block-paragraph">Wstęp o Litaniach.</p>
+<blockquote class="wp-block-quote"><p class="wp-block-paragraph"><strong>Wezwanie</strong><br><strong>Wezwanie</strong></p></blockquote>
+<h2 class="wp-block-heading">Poziom 1</h2>
+<h3 class="wp-block-heading">Uświęcenia</h3>
+<h4 class="wp-block-heading">Litania Niepowstrzymanego Wędrowca.</h4>
+<blockquote class="wp-block-quote"><p class="wp-block-paragraph"><strong>Ukazujący Prawdę<br>Pokonujący Przeszkody</strong><br><strong><strong>Bieżący Wśród Błękitu</strong></strong></p></blockquote>
+<p class="wp-block-paragraph">Dotknięci Doksologią są niewrażliwi na Trudny Teren</p>
+<h3 class="wp-block-heading">Klątwy</h3>
+<h4 class="wp-block-heading">Litania</h4>
+<blockquote class="wp-block-quote"><p class="wp-block-paragraph"><strong>Płynący Powoli</strong></p></blockquote>
+<p class="wp-block-paragraph">Spowalnia.</p>
+</div></section>
+<section><h3 class="part-title">Dzika Magia</h3><h4 class="wp-block-heading">Gniew</h4></section>`;
+
+test("magia ze strony: Wiara (Inwokacje z typów i z części „Magia Wiary”, Wezwania, Litanie)", () => {
+  const { wpisy, uwagi } = wyciagnijWiare(HTML_WIARY);
+  const w = nazwa => wpisy.find(x => x.nazwa === nazwa);
+  assert.deepEqual(wpisy.map(x => x.plik), [
+    "inwokacje/inwokacja-obronna.md", "inwokacje/inwokacja-bojowa.md", "inwokacje/szepty.md", "inwokacje/podstawowa-inwokacja.md",
+    "blogoslawienstwa/biezacy-wsrod-blekitu.md", "blogoslawienstwa/ukazujacy-prawde.md", "przeklenstwa/plynacy-powoli.md",
+    "litanie-uswiecenia/litania-niepowstrzymanego-wedrowca.md", "litanie-klatwy/litania.md"
+  ]);
+  // Wymagania z typu i poziomu, Trudność równa Poziomowi pominięta, Inwokacja z cytatu (Paladyn) też jest.
+  assert.deepEqual(w("Inwokacja Obronna").naglowek, { typ: "modlitwa", nazwa: "Inwokacja Obronna", poziom: 2, wymagania: "Typ – Kapelan, poziom 1" });
+  assert.deepEqual(w("Inwokacja Bojowa").naglowek, { typ: "modlitwa", nazwa: "Inwokacja Bojowa", poziom: 2, trudnosc: 3, wymagania: "Typ – Paladyn, poziom 1" });
+  assert.deepEqual(w("Inwokacja Bojowa").opis, ["Działa na Kapłana."]);
+  assert.equal(w("Szepty").naglowek.wymagania, "Typ – Szeptun, poziom 1");
+  assert.equal(w("Szepty").zrodlo, "Postać, typ Szeptun");
+  assert.deepEqual(w("Podstawowa Inwokacja").naglowek, { typ: "modlitwa", nazwa: "Podstawowa Inwokacja", poziom: 2 });
+  assert.deepEqual(w("Podstawowa Inwokacja").opis, ["Działa na polach sąsiadujących.", "**Wzmocnienie:** Obszar rośnie o 1 metr."]);
+  assert.equal(w("Podstawowa Inwokacja").zrodlo, undefined);
+  assert.deepEqual(w("Płynący Powoli").naglowek, { typ: "modlitwa", nazwa: "Płynący Powoli", rodzajZaklecia: "swiatla", poziom: 1 });
+  // Litania: Wezwania z cytatu (zagnieżdżone pogrubienia, <br> w środku), kropka na końcu nazwy zdjęta, Doksologia jako opis.
+  const l = w("Litania Niepowstrzymanego Wędrowca");
+  assert.deepEqual(l.naglowek, { typ: "litania", nazwa: "Litania Niepowstrzymanego Wędrowca", poziom: 1,
+    wezwania: ["Ukazujący Prawdę", "Pokonujący Przeszkody", "Bieżący Wśród Błękitu"] });
+  assert.deepEqual(l.opis, ["Dotknięci Doksologią są niewrażliwi na Trudny Teren"]);
+  assert.ok(uwagi.some(u => /bez nazwy własnej/.test(u)), uwagi.join("\n"));
+  assert.ok(uwagi.some(u => /Wezwań jest 1/.test(u)), uwagi.join("\n"));
+  assert.ok(uwagi.some(u => /„Litania Niepowstrzymanego Wędrowca”: nie ma takich Wezwań: Pokonujący Przeszkody/.test(u)), uwagi.join("\n"));
+  for (const x of wpisy) assert.equal(bladWpisu(x, "wiara"), null, x.plik);
+  assert.match(plikWpisu(l, "wiara"), /^---\n# Litania ze strony zasad\./);
+  assert.match(plikWpisu(l, "wiara"), /Źródło: Postać, część „Magia Wiary”\.\n$/);
+  assert.deepEqual(wybierz(wpisy, { grupy: ["Przekleństwa"] }).map(x => x.nazwa), ["Płynący Powoli"]);
+  assert.deepEqual(wybierz(wpisy, { grupy: ["litanie-klatwy"] }).map(x => x.nazwa), ["Litania"]);
+});
+
+test("magia ze strony: Arkana nie widzą nagłówków w cytatach", () => {
+  // Nagłówek słowa w cytacie nie staje się słowem (narzędzie Arkanów działa jak przed dodaniem Wiary).
+  const html = `<section><h3 class="part-title">Magia Arkanów</h3><div><h2 class="wp-block-heading">Intencje Destrukcji</h2>
+<blockquote class="wp-block-quote"><h4 class="wp-block-heading">Ukryte</h4><h5 class="wp-block-heading">Poziom: 1</h5><p class="wp-block-paragraph">X.</p></blockquote>
+</div></section><section><h3 class="part-title">Magia Wiary</h3></section>`;
+  assert.deepEqual(wyciagnijArkana(html).wpisy, []);
 });

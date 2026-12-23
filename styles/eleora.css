@@ -146,6 +146,21 @@
 .eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .miejsca-formuly li.nastepne { border-color: var(--el-akcent); color: var(--el-akcent); }
 .eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .formula-arkanow.trwa { border-left: 3px solid var(--el-akcent); padding-left: 0.4rem; }
 
+/* Wiara: trwająca Litania, modlitwy i Litanie z Doksologią (templates/actor/czesci/magia-wiara.hbs) */
+.eleora .wiara .trwa-litania { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.3rem 0; font-size: 0.9em; }
+.eleora .wiara .trwa-litania span { flex: 1; }
+.eleora .wiara .trwa-litania button, .eleora .wiara .litanie button.doksologia { flex: 0 0 auto; width: auto; padding: 0 0.6rem; line-height: 1.4rem; }
+.eleora .wiara .modlitwy li.nie-pasuje { opacity: 0.55; }
+.eleora .wiara .litanie li { flex-wrap: wrap; }
+.eleora .wiara .litanie li:not(.pasuje) button.doksologia { opacity: 0.6; }
+.eleora .wiara .wezwania-litanii { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 0.3rem; list-style: none; margin: 0; padding: 0 0 0 30px; font-size: 0.8em; }
+.eleora .wiara .wezwania-litanii li { display: block; margin: 0; padding: 0 0.3rem; border: 1px dotted; background: none; }
+.eleora .wiara .wezwania-litanii li.padlo { border-style: solid; font-weight: bold; }
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .wiara .trwa-litania { border-left: 3px solid var(--el-akcent); padding-left: 0.4rem; }
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .wiara .wezwania-litanii li { border-color: var(--el-szary); color: var(--el-szary); }
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .wiara .wezwania-litanii li.padlo { border-color: var(--el-akcent); color: var(--el-akcent); }
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .wiara .litanie li.pasuje { border-left: 3px solid var(--el-akcent); }
+
 /* Zakładka Ustawienia: domyślne modyfikatory */
 .eleora .siatka-ustawien { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.25rem 1rem; }
 .eleora .siatka-ustawien label { display: grid; grid-template-columns: 1fr 4em; gap: 0.4rem; align-items: center; font-size: 0.9em; }

@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
-import { RODZAJE_RECEPTUR, RODZAJE_CECH, GRUPY_SLOW, FOLDER_FORMUL } from "../module/config.mjs";
+import { RODZAJE_RECEPTUR, RODZAJE_CECH, GRUPY_SLOW, FOLDER_FORMUL, FOLDERY_WIARY } from "../module/config.mjs";
 import { id, rozbierz, dokument, GRUPY_BESTII } from "./pola.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -43,7 +43,7 @@ if (powtorzone.length) {
 const PAKIET_FOLDERU = {
   bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", atuty: "atuty", zasady: "zasady", bestiariusz: "bestiariusz",
   archetypy: "archetypy", plemiona: "plemiona", stany: "plemiona", zaklecia: "zaklecia",
-  receptury: "receptury", okrzyki: "okrzyki", akcje: "akcje", arkana: "arkana"
+  receptury: "receptury", okrzyki: "okrzyki", akcje: "akcje", arkana: "arkana", wiara: "wiara"
 };
 /** Foldery w kompendium dla całych folderów treści (podfoldery archetypów dostają folder automatycznie). */
 const FOLDER_W_KOMPENDIUM = { plemiona: "Plemiona", stany: "Stany" };
@@ -58,7 +58,8 @@ const NAZWY_PODFOLDEROW = {
   "przedmioty/wierzchowce": "Wierzchowce",
   "przedmioty/pojazdy": "Pojazdy",
   ...Object.fromEntries(Object.entries(GRUPY_SLOW).map(([k, g]) => [`arkana/${k}`, g.nazwaFolderu])),
-  [`arkana/${FOLDER_FORMUL.folder}`]: FOLDER_FORMUL.nazwaFolderu
+  [`arkana/${FOLDER_FORMUL.folder}`]: FOLDER_FORMUL.nazwaFolderu,
+  ...Object.fromEntries(Object.entries(FOLDERY_WIARY).map(([k, f]) => [`wiara/${k}`, f.nazwaFolderu]))
 };
 /** Nazwa folderu w kompendium dla podfolderu treści (np. arkana/slowa-alokacji → „Słowa Alokacji”). */
 export const nazwaPodfolderu = (folder, podfolder) => NAZWY_PODFOLDEROW[`${folder}/${podfolder}`] ?? podfolder;
