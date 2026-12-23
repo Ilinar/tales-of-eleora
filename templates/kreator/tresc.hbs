@@ -80,7 +80,7 @@
         {{#each lista}}
         <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-uuid="{{uuid}}" data-tooltip="EL.Rozwoj.wybierz.opis">{{nazwa}}{{#if swiat}} ({{localize "EL.Rozwoj.wybierz.swiat"}}){{/if}}
           {{#if wymagania}}<span class="info">{{localize "EL.Kreator.wymaga"}}: {{wymagania}}</span>{{/if}}</span>
-          <span class="info">{{rodzaj}} · {{#if ../negatywne}}+{{/if}}{{koszt}} PD</span>
+          <span class="info">{{rodzaj}} · {{#if kosztTekst}}{{kosztTekst}}{{else}}{{#if ../negatywne}}+{{/if}}{{koszt}} PD{{/if}}</span>
           <button type="button" data-action="dodajAtut" data-uuid="{{uuid}}">{{localize "EL.Dodaj"}}</button></li>
         {{/each}}
       </ul>

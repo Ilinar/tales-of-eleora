@@ -8,6 +8,7 @@ import { kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, poziomyStartowe, grup
 import { sumyAtutow, uwagiTworzenia, niewydanePd, dopiszNiewydane, MAX_ATRYBUT_TWORZENIA } from "../rules/tworzenie.mjs";
 import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy, opisUmiejetnosci, zapytajOPoczatekStanu, dokonczWyborPlemienia, bezRzeczyStanu } from "../postac/rozwoj.mjs";
 import { czekajaceWybory, znacznikPoczatku } from "../rules/plemie.mjs";
+import { ukryjWarianty, wariantyPustego, kosztGrupy, czyPusty } from "../rules/warianty.mjs";
 import { zakupy, parsujCene, formatCeny } from "../rules/zakupy.mjs";
 
 const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api;
@@ -204,14 +205,16 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
   }
 
   async #atuty() {
-    const lista = await this.#lista("atuty", () => listaWyboru("atuty", "cecha", ["rodzaj", "koszt", "wymagania"]));
+    const lista = await this.#lista("atuty", () => listaWyboru("atuty", "cecha", ["rodzaj", "koszt", "wymagania", "warianty"]));
     const opisz = (system, reszta) => ({
       ...reszta, koszt: Math.abs(system.koszt ?? 0), wymagania: system.wymagania, rodzaj: L(RODZAJE_CECH[system.rodzaj] ?? RODZAJE_CECH.pozytywna)
     });
     // Cechy od plemienia nic nie kosztują i są w kroku „Plemię”.
     const posiadane = this.#posiadane("cecha").filter(i => i.system.rodzaj !== "akcja" && !znacznikPoczatku(i));
     const nazwy = new Set(posiadane.map(i => i.name));
-    const wolne = lista.filter(x => x.system.rodzaj !== "akcja" && !nazwy.has(x.nazwa));
+    // Pusty atut zamiast swoich wariantów (rules/warianty.mjs); jego koszt to zakres kosztów wariantów.
+    const wolne = ukryjWarianty(lista).filter(x => x.system.rodzaj !== "akcja" && !nazwy.has(x.nazwa))
+      .map(x => czyPusty(x) ? { ...x, kosztTekst: kosztGrupy(wariantyPustego(lista, x)) } : x);
     const porownaj = (a, b) => a.nazwa.localeCompare(b.nazwa, "pl");
     return {
       grupyAtutow: Object.keys(GRUPY_ATUTOW).map(klucz => ({

@@ -200,7 +200,7 @@ export const KOMPENDIA_DO_WYBORU = {
   pancerz:   { pack: "pancerze",   pola: ["cena"] },
   tarcza:    { pack: "pancerze",   pola: ["cena"] },
   przedmiot: { pack: "przedmioty", pola: ["cena"] },
-  cecha:     { pack: "atuty",      pola: ["rodzaj", "koszt"] },
+  cecha:     { pack: "atuty",      pola: ["rodzaj", "koszt", "warianty"] },
   zaklecie:  { pack: "zaklecia",   pola: ["typMagii", "poziom"] },
   slowo:     { pack: "arkana",     pola: ["grupa", "poziom"] },
   formula:   { pack: "arkana",     pola: ["budowa"] },

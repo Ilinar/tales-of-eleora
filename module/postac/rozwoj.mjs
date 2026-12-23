@@ -24,6 +24,7 @@ import {
 } from "../rules/poczatek.mjs";
 import { formatCeny } from "../rules/zakupy.mjs";
 import { brawuraPoZmianieLimitu } from "../rules/heroizm.mjs";
+import { ukryjWarianty, wariantyPustego, kosztGrupy, czyPusty } from "../rules/warianty.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -839,11 +840,17 @@ export async function wybierzPrzedmiot(aktor, typ, { rodzaj, pomin, miejsce, arc
   const { pack, pola, poleRodzaju } = KOMPENDIA_DO_WYBORU[typ];
   // Indeks kompendium ma tylko to, co zapisano w pliku; cecha bez rodzaju jest pozytywna (data/items.mjs).
   const pasujeRodzaj = r => pomin ? r !== pomin : !rodzaj || r === rodzaj;
-  const lista = (await listaWyboru(pack, typ, pola))
+  const wszystkie = await listaWyboru(pack, typ, pola);
+  // Atuty: pusty atut zamiast swoich wariantów (pyta o wariant przy dodaniu); bestia nie dostaje pytania, więc ma same warianty.
+  const atuty = typ !== "cecha" ? wszystkie : aktor.type === "bestia" ? wszystkie.filter(x => !czyPusty(x)) : ukryjWarianty(wszystkie);
+  const lista = atuty
     .filter(x => (typ !== "cecha" || pasujeRodzaj(x.system.rodzaj ?? "pozytywna")) && (!archetyp || x.system.archetyp === archetyp)
       // Modlitwy z „+” przy Inwokacjach, Błogosławieństwach albo Przekleństwach: tylko ten rodzaj.
       && (!poleRodzaju || !rodzaj || x.system[poleRodzaju] === rodzaj))
-    .map(x => ({ ...x, info: infoNaLiscie(typ, x.system), slowa: typ === "receptura" ? x.system.rodzaj : "" }))
+    .map(x => ({
+      ...x, info: typ === "cecha" && czyPusty(x) ? kosztGrupy(wariantyPustego(wszystkie, x)) : infoNaLiscie(typ, x.system),
+      slowa: typ === "receptura" ? x.system.rodzaj : ""
+    }))
     .sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"));
   if (!lista.length) return true;
   const uuid = await oknoListy({ tytul: L(`EL.Rozwoj.wybierz.${typ}`), lista, wlasny: true });
