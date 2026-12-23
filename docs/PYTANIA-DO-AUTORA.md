@@ -223,6 +223,13 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     i tak dalej, a przy targu z Rzeczniakiem pierwszy przerzut idzie bez kary.
 92. **Dzieci Stepu** (Turianie): które testy są testami odnajdywania drogi (Natura, Percepcja, Wiedza)? Przyjęte:
     gracz w każdym takim teście wpisuje +1 w polu „Dodatkowe kości”.
+93. **Garda** (Zbir, poziom 4): czy Garda liczy się też jako zwykłe Przygotowanie, np. dla zdolności „po
+    Przygotowaniu”? Przyjęte: nie.
+94. **Silny Krzyk** (Herold, poziom 5, „Wzmocnienia twoich okrzyków wymagają 2 sukcesów”): czy zawsze 2? Okrzyk
+    Do Ataku już daje premię za każde 2 sukcesy. Przyjęte: system zmniejsza wymóg o 1 sukces, a przy Do Ataku
+    gracz odznacza tę pozycję w oknie.
+95. **Zagubienie** (Wichrzyciel, poziom 4): Osłabienie ma najwyżej 3 poziomy. Co daje czwarty Okrzyk i kolejne?
+    Przyjęte: nic więcej, postać ma najwyżej 3 poziomy Osłabienia.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).
@@ -474,6 +481,8 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 
 ### Archetypy
 - **Chorąży** (Herold): poziomy 8 i 9 mają sam nagłówek.
+- **Zawadiaka**, poziom 8 nazywa się „Zawadiacki Przygotowanie”; pewnie powinno być „Zawadiackie Przygotowanie”.
+  W systemie zostaje nazwa ze strony.
 - **Mag**, poziom 10 odsyła do Zduszenia, którego strona nigdzie nie opisuje. Mag mówi też, że poziom Słów Mocy
   zależy od Intelektu, a Atrybuty, że od Arkanów.
 

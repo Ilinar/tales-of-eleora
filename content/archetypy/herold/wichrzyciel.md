@@ -10,10 +10,27 @@ efekty:
     koszt: darmowa
     okres: tura
     odPoziomu: 6
+  # Poziom 1 – Rozdwojony Język: Okrzyki na Blef testowane Zastraszaniem i na odwrót (pozycja do zaznaczenia).
+  - zamianaUmiejetnosci: blef
+    umiejetnosc: zastraszanie
+    zawsze: false
+    odPoziomu: 1
+  - zamianaUmiejetnosci: zastraszanie
+    umiejetnosc: blef
+    zawsze: false
+    odPoziomu: 1
+  # Poziom 7 – Przygotowanie do Ruchu: po Przygotowaniu w tej turze Ruch o 2 metry dłuższy (włącza się sam w walce).
+  - statystyka: ruch
+    wartosc: 2
+    zawsze: false
+    gdy: poPrzygotowaniu
+    odPoziomu: 7
 ---
 ## Poziom 1 – Rozdwojony Język
 
 Możesz używać Okrzyków wymagających Blefu za pomocą Zastraszania i na odwrót.
+
+*W Foundry: okno Okrzyku opartego na Blefie ma pozycję „Rozdwojony Język” z różnicą kości między Zastraszaniem a Blefem, a okno Okrzyku opartego na Zastraszaniu odwrotnie. Zaznacz ją, gdy druga umiejętność daje więcej kości. Ta pozycja pojawia się też w zwykłych testach Blefu i Zastraszania, ale tam jej nie zaznaczaj.*
 
 ## Poziom 2 – Zamęt
 
@@ -26,13 +43,19 @@ W ramach reakcji możesz wykonać Okrzyk – dotknie on każdej postaci (wskazan
 
 Gdy przeciwnik zostaje trafiony przez twojego sojusznika, prowokuje twój Atak Okazyjny.
 
+*W Foundry: gdy sojusznik trafi przeciwnika, kliknij „Atak Okazyjny” na liście reakcji. System nie sprawdza, czy sojusznik trafił.*
+
 ## Poziom 4 – Zagubienie
 
 Zawsze gdy twój Okrzyk dotyka jakiejś postaci, połóż na niej znacznik Osłabienia za każdy twój Okrzyk, który na nią wpływa.
 
+*W Foundry: gdy twój Okrzyk dotknie postaci, dodaj jej z HUD-u żetonu Osłabienie, po jednym poziomie za każdy twój Okrzyk, który na nią działa.*
+
 ## Poziom 5 – Podtrzymanie
 
 Gdy trafiasz przeciwnika Atakiem, efekt twoich Okrzyków zostaje przedłużony do następnej tury.
+
+*W Foundry: gdy trafisz przeciwnika, na karcie każdej postaci z twoim Okrzykiem kliknij plus przy efekcie tego Okrzyku: efekt potrwa o turę dłużej. Na kartach postaci, których nie masz, zrobi to MG.*
 
 ## Poziom 6 – Wieczny Zamęt
 
@@ -44,14 +67,22 @@ Pierwsza reakcja Zamętu w turze jest darmowa.
 
 Po użyciu Przygotowania twój Ruch nie prowokuje Ataków Okazyjnych i jest o 2 metry dłuższy.
 
+*W Foundry: po Przygotowaniu w tej turze karta sama doda 2 metry do Ruchu, ale tylko w trakcie walki. Że ten Ruch nie prowokuje Ataków Okazyjnych, pilnujesz sam z MG.*
+
 ## Poziom 8 – Połączenie
 
 Jeśli twój Okrzyk dotyka co najmniej dwóch celów, możesz skopiować efekt jednego z twoich Okrzyków z jednego celu na pozostałe.
+
+*W Foundry: MG przeciąga efekt Okrzyku z karty jednego celu na karty pozostałych celów. System nie sprawdza, czy Okrzyk dotknął co najmniej dwóch celów.*
 
 ## Poziom 9 – Zawsze w Ruchu
 
 Pierwszy ruch w każdej turze jest darmowy.
 
+*W Foundry: przesuń żeton sam. Gdy pierwszy ruch w turze zużył Akcję, oddaj ją na karcie (pole Akcje).*
+
 ## Poziom 10 – Rozbrojenie
 
 Przeciwnik pod wpływem 4 różnych Okrzyków jest Ogłuszony.
+
+*W Foundry: gdy przeciwnik ma na sobie 4 różne Okrzyki, dodaj mu z HUD-u żetonu Oszołomienie. Strona pisze „Ogłuszony”, a takiego stanu nie ma: pytanie do autora.*

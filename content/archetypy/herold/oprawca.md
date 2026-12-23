@@ -27,6 +27,14 @@ efekty:
     gdy: poPrzygotowaniu
     opis: Po użyciu Przygotowania.
     odPoziomu: 7
+  # Poziom 9 – Dorżnięcie: darmowy Atak na przeciwnika dotkniętego w tej turze dwoma różnymi Okrzykami (raz na turę).
+  - darmowe: atak
+    opis: Na przeciwnika, którego w tej turze dotknąłeś dwoma różnymi Okrzykami. Raz na turę.
+    odPoziomu: 9
+  # Poziom 10 – Rzeźnia: Pognębienie (Atak Okazyjny na ruszającego się Przerażonego przeciwnika) jest darmowe.
+  - darmowe: atakOkazyjny
+    opis: Pognębienie, gdy Przerażony przeciwnik rusza się w zasięgu twojej broni.
+    odPoziomu: 10
 ---
 ## Poziom 1 – Wyzwanie
 
@@ -38,9 +46,13 @@ Zawsze gdy trafiasz Atakiem, możesz w ramach reakcji wykonać Okrzyk Bojowy opa
 
 W ramach Okrzyku możesz wykonać Podstawowy Ruch.
 
+*W Foundry: przy Okrzyku przesuń żeton sam o swój Podstawowy Ruch. Ten ruch nie zużywa Akcji.*
+
 ## Poziom 3 – Pognębienie
 
 Każdy ruch Przerażonego przeciwnika w zasięgu twojej broni prowokuje Atak Okazyjny.
+
+*W Foundry: gdy Przerażony przeciwnik rusza się w zasięgu twojej broni, kliknij „Atak Okazyjny” na liście reakcji. Stanu Przerażenia ani ruchu system tu nie sprawdza.*
 
 ## Poziom 4 – Utrata Woli
 
@@ -52,9 +64,13 @@ Przeciwnicy dotknięci twoimi Okrzykami otrzymują karę 1 kostki do Ataku.
 
 Możesz wybrać siebie na cel swoich Okrzyków opartych na Zastraszaniu, aby dotknęły wszystkich sąsiadujących z tobą przeciwników.
 
+*W Foundry: przed rzutem Okrzyku opartego na Zastraszaniu zaznacz klawiszem T wszystkich przeciwników, którzy sąsiadują z tobą. Karta w czacie ma przycisk „Nałóż” przy każdym z nich.*
+
 ## Poziom 6 – Rozjuszenie
 
 Możesz wykonać Obelgę na samego siebie – nie musisz pokonywać własnego Hartu – wszystkie sukcesy liczą się jako przebicia.
+
+*W Foundry: rzuć Obelgę bez zaznaczonego celu. Karta w czacie ma wtedy przycisk „Nałóż na siebie”: Szał i premia do Ataku liczona od wszystkich sukcesów. Przy 1 albo 2 sukcesach przycisku nie ma, więc Szał nałóż sam z HUD-u żetonu.*
 
 ## Poziom 7 – Wyzywająca Postawa
 
@@ -66,10 +82,16 @@ Po użyciu Przygotowania twoje okrzyki wynikające z Wyzwania są darmowe.
 
 W ramach Okrzyku możesz wykonać akcję Ruchu – musi się ona kończyć na polu sąsiadującym z celem Okrzyku.
 
+*W Foundry: przy Okrzyku przesuń żeton sam, tak żeby skończyć ruch obok celu Okrzyku. Ten ruch nie zużywa Akcji.*
+
 ## Poziom 9 – Dorżnięcie
 
 Jeśli dotknąłeś przeciwnika dwoma różnymi Okrzykami w jednej turze, możesz natychmiast wykonać na niego darmowy Atak – w ten sposób możesz wykonać tylko jeden darmowy atak na turę.
 
+*W Foundry: wśród darmowych działań jest przycisk „Dorżnięcie”, który otwiera okno ataku i nie zużywa Akcji. Czy cel ma na sobie dwa różne twoje Okrzyki z tej tury i czy to pierwszy taki atak w turze, sprawdzasz sam.*
+
 ## Poziom 10 – Rzeźnia
 
 Twoje Pognębienia są darmowe.
+
+*W Foundry: zamiast Ataku Okazyjnego z listy reakcji kliknij przycisk „Rzeźnia” wśród darmowych działań. Otwiera okno ataku i nie zużywa Reakcji.*

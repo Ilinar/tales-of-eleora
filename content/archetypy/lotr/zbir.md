@@ -21,6 +21,15 @@ efekty:
     wartosc: 1
     zaKazde: trafieniPrzeciwnicyTura
     odPoziomu: 9
+  # Poziom 2 – Z Bara!: darmowy Atak przy akcji Ruchu (Brudna Sztuczka – Odepchnięcie, wynik liczy gracz).
+  - darmowe: atak
+    opis: Przy akcji Ruchu; Atak traktowany jako Brudna Sztuczka – Odepchnięcie.
+    odPoziomu: 2
+  # Poziom 4 – Garda: do końca rundy Unik dodaje Siłę zamiast Zręczności (pozycja do zaznaczenia w oknie Uniku).
+  - zamiana: unik
+    atrybut: sila
+    zawsze: false
+    odPoziomu: 4
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 7 – Błyskawiczne ciosy: drugi Atak w rundzie liczy się jak Przygotowanie.
@@ -37,23 +46,33 @@ Po użyciu Brudnych Sztuczek twoje Ataki do końca rundy zadają o 1 punkt obra�
 
 Zawsze gdy wykonujesz akcję Ruchu, możesz wykonać darmowy Atak traktowany jako Brudna Sztuczka – Odepchnięcie; jeśli trafisz i odepchniesz przeciwnika, możesz zakończyć ruch na zajmowanym dotąd przez niego polu.
 
+*W Foundry: wśród darmowych działań jest przycisk „Z Bara!”: otwiera okno ataku, które nie zużywa Akcji. Odepchnięcie zamiast obrażeń rozstrzygnij sam i przesuń żetony. Kombinacji system wtedy nie zaznaczy sam: zaznacz ją w oknie ataku do końca rundy.*
+
 ## Poziom 3 – Brudne Sztuczki
 
 Nie musisz wykonywać reakcji, aby wykonać Brudne Sztuczki – zawsze gdy wykonujesz atak bez broni, możesz zdecydować, że będzie Brudną Sztuczką.
+
+*W Foundry: system tego nie liczy. Przed takim atakiem możesz kliknąć „Brudne Sztuczki” na liście reakcji i oddać Reakcję na karcie (pole Reakcje): wtedy Kombinacja zaznaczy się sama.*
 
 ## Poziom 4 – Garda
 
 > **Garda** (akcja Przygotowania)
 > Do końca rundy twoje Uniki dodają twoją Siłę zamiast Zręczności do Obrony.
 
+*W Foundry: przycisk „Garda” na liście akcji zużywa Akcję i ogłasza Gardę w czacie. Do końca rundy zaznaczaj w oknie Uniku pozycję „Garda”: Siła zamiast Zręczności. Czy Garda daje też to, co zwykłe Przygotowanie, strona nie mówi (pytanie do autora); system liczy ją tylko jako Gardę.*
+
 ## Poziom 5 – Grad Ciosów
 
 **Grad Ciosów **(reakcja Ataku Okazyjnego)
 Wykonaj Atak Okazyjny. Tej reakcji możesz użyć zawsze, gdy użyjesz Brudnych Sztuczek.
 
+*W Foundry: przycisk „Grad Ciosów” na liście reakcji otwiera okno Ataku Okazyjnego i zużywa Reakcję. System nie sprawdza, czy użyłeś Brudnych Sztuczek.*
+
 ## Poziom 6 – Przepychanie
 
 > Gdy używasz Szarży, możesz użyć Z Bara na każdym polu, przez które przejdziesz.
+
+*W Foundry: na każdym polu Szarży użyj przycisku „Z Bara!” wśród darmowych działań. System nie liczy pól.*
 
 ## Poziom 7 – Błyskawiczne ciosy
 
@@ -64,6 +83,8 @@ Gdy wykonasz co najmniej dwa Ataki w jednej rundzie, jesteś traktowany tak, jak
 ## Poziom 8 – Zaskakujący Cios
 
 Twoje ataki w ramach Gradu Ciosów są Atakami z Zaskoczenia.
+
+*W Foundry: przed Gradem Ciosów nałóż na cel stan Zaskoczenie (HUD żetonu), a po ataku go zdejmij. Cel broni się wtedy jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same.*
 
 ## Poziom 9 – Rozgromienie
 

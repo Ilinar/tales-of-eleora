@@ -24,6 +24,16 @@ efekty:
     wartosc: 2
     zaKazde: sojusznicyOkrzykuTura
     odPoziomu: 9
+  # Poziom 8 – Blask Odbity: 1 kość do Ataku za każdego sojusznika pod twoim Okrzykiem Do Ataku (liczbę wpisuje gracz).
+  - pula: atak
+    wartosc: 1
+    zaKazde: sojusznik pod twoim Okrzykiem Do Ataku
+    odPoziomu: 8
+  # Poziom 8 – Blask Odbity: 1 kość do Obrony za każdego sojusznika pod twoim Okrzykiem Do Obrony (liczbę wpisuje gracz).
+  - pula: obrona
+    wartosc: 1
+    zaKazde: sojusznik pod twoim Okrzykiem Do Obrony
+    odPoziomu: 8
 ---
 ## Poziom 1 – Świeć Przykładem
 
@@ -34,6 +44,8 @@ Po wykonaniu Ataku otrzymujesz premię 3 kostek do następnego Okrzyku.
 ## Poziom 2 – Natarcie
 
 Jeśli nie wybierzesz konkretnej postaci, twoje Ponaglenie działa na wszystkich Sojuszników, którzy nie sąsiadują z Przeciwnikiem.
+
+*W Foundry: przed rzutem Ponaglenia zaznacz klawiszem T wszystkich sojuszników, którzy nie sąsiadują z przeciwnikiem. Ruch każdego z nich wykonaj ręcznie na mapie.*
 
 ## Poziom 3 – Dowodzenie Polowe
 
@@ -47,15 +59,21 @@ Poznajesz Okrzyk Do Obrony:
 
 Do Obrony – Wykonaj test Perswazji o trudności 3 – jeśli się powiedzie, twój sojusznik może wykonać darmową Zasłonę. Za każde 3 sukcesy dodaj 1 punkt Obrony temu sojusznikowi.
 
+*W Foundry: przeciągnij Okrzyk „Do Obrony” z kompendium Okrzyki na kartę postaci. Poziom go nie dodaje sam.*
+
 ## Poziom 5 – Do Ataku!
 
 Poznajesz Okrzyk Do Ataku:
 
 Do Ataku – Wykonaj test Perswazji o trudności 3 – jeśli się powiedzie, twój sojusznik może wykonać darmowy Atak. Za każde 2 sukcesy dodaj 1 punkt premii do tego Ataku.
 
+*W Foundry: przeciągnij Okrzyk „Do Ataku” z kompendium Okrzyki na kartę postaci. Poziom go nie dodaje sam.*
+
 ## Poziom 6 – Odwrót
 
 Gdy używasz Ponaglenia na sojuszniku sąsiadującym z przeciwnikiem, może on wykonać Podstawowy Ruch.
+
+*W Foundry: sojusznik wykonuje Podstawowy Ruch ręcznie na mapie. Akcji za ten ruch nie oddaje.*
 
 ## Poziom 7 – Przegrupowanie
 
@@ -67,6 +85,8 @@ Jeśli sąsiadujący z tobą przeciwnik straci przytomność, możesz wykonać d
 
 Otrzymujesz premię 1 kostki do Ataku za każdego sojusznika dotkniętego Okrzykiem Do Ataku i 1 kostki do Obrony za każdego sojusznika dotkniętego Okrzykiem Do Obrony.
 
+*W Foundry: okno ataku ma pozycję „Blask Odbity”, a okno Uniku i Parowania drugą taką pozycję. Wpisz w nich, ilu sojuszników ma na sobie twój Okrzyk Do Ataku albo Do Obrony. Każdy daje 1 kość.*
+
 ## Poziom 9 – Siła grupy
 
 Otrzymujesz premię 2 kostek do Okrzyku za każdego sojusznika dotkniętego w tej turze twoim Okrzykiem.
@@ -76,3 +96,5 @@ Otrzymujesz premię 2 kostek do Okrzyku za każdego sojusznika dotkniętego w te
 ## Poziom 10 – Trzecia Komenda
 
 Twoje Okrzyki mogą mieć 3 cele.
+
+*W Foundry: przed rzutem Okrzyku zaznacz klawiszem T trzy cele. Karta w czacie ma przycisk „Nałóż” przy każdym z nich. System nie sprawdza, ile celów zaznaczyłeś.*

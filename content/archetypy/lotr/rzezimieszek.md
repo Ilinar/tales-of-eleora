@@ -19,6 +19,14 @@ czasowy:
     koniec: turaUzywajacego
     stany:
       - stan: zmeczenie
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 1 – Podstępny Atak: +1 obrażenie przy ataku z Zaskoczenia (zaznacza się samo przy Zaskoczonym celu).
+  - bron: obrazenia
+    wartosc: 1
+    zawsze: false
+    gdy: celZaskoczony
+    odPoziomu: 1
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 8 – Osaczenie: przeciwnik, przy którym stoisz na Pełnej Flance, jest Osaczony (−2 do jego Obrony).
@@ -38,6 +46,8 @@ skrypty:
 
 Gdy atakujesz przeciwnika z Zaskoczenia, twoje ataki zadają dodatkowy punkt obrażeń.
 
+*W Foundry: okno ataku ma pozycję „Podstępny Atak” (1 obrażenie więcej). Zaznacza się sama, gdy cel jest Zaskoczony albo Rozproszony albo gdy na mapie atakujesz wręcz z flanki (Cios w Plecy). W innym ataku z Zaskoczenia zaznacz ją sam.*
+
 ## Poziom 2 – Miraż
 
 Zawsze gdy Przemykasz przez pole zajmowane przez sojusznika, zarówno ty, jak i on otrzymujecie premię 1 kostki do Obrony; ta premia utrzymuje się do początku twojej następnej tury. Bonus za przejście przez jednego sojusznika może być naliczony raz na rundę.
@@ -48,13 +58,19 @@ Zawsze gdy Przemykasz przez pole zajmowane przez sojusznika, zarówno ty, jak i 
 
 Jeśli przeciwnik w twoim zasięgu został trafiony przez postać tworzącą z tobą flankę, możesz wykonać przeciw niemu Atak Okazyjny.
 
+*W Foundry: system tego nie sprawdza. Atak Okazyjny wykonaj przyciskiem „Atak Okazyjny” na liście reakcji.*
+
 ## Poziom 4 – Czmychnięcie
 
 Zawsze gdy twój Unik się powiedzie, możesz natychmiast wykonać darmowy Odskok (reakcja Odskoku).
 
+*W Foundry: system tego nie liczy. Odskok wykonaj przyciskiem z listy reakcji i oddaj Reakcję na karcie (pole Reakcje).*
+
 ## Poziom 5 – Znienacka
 
 Zawsze gdy kończysz ruch na Pełnej Flance, możesz natychmiast wykonać Atak Okazyjny.
+
+*W Foundry: system nie sprawdza, gdzie skończyłeś ruch. Atak Okazyjny wykonaj przyciskiem „Atak Okazyjny” na liście reakcji.*
 
 ## Poziom 6 – W punkt
 

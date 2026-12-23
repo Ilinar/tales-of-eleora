@@ -16,6 +16,7 @@ odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach treści działanie albo
 - [x] Etap 3.3: ataki specjalne
 - [ ] Przegląd etapu 3
 - [ ] Etap 4: zdolności bez nowego kodu (partia na archetyp)
+- [ ] Etap 4.10: dodatki w kodzie dla zdolności, które w etapie 4 zostały opisem (część „Kandydaci do nowego kodu z etapu 4”)
 - [ ] Przegląd etapu 4
 - [ ] Etap 5.1: wspólne zasady magii
 - [ ] Etap 5.2: Arkana (słowa i formuły)
@@ -423,48 +424,48 @@ Przycisk Ataku Okazyjnego na karcie ataku widzi każdy gracz; sąsiedztwa i Przy
 
 ### 4.2 Łotr
 
-- [ ] Łotr/Awanturnik, poziom 1 – Przedłużenie Pięści (`content/archetypy/lotr/awanturnik.md`)
-- [ ] Łotr/Awanturnik, poziom 2 – Zgarnięcie (`content/archetypy/lotr/awanturnik.md`)
-- [ ] Łotr/Awanturnik, poziom 3 – W drzazgi! (`content/archetypy/lotr/awanturnik.md`)
-- [ ] Łotr/Awanturnik, poziom 5 – Wszystko jest bronią! (`content/archetypy/lotr/awanturnik.md`)
-- [ ] Łotr/Awanturnik, poziom 6 – Mocne uderzenia (`content/archetypy/lotr/awanturnik.md`)
-- [ ] Łotr/Awanturnik, poziom 7 – Tym też potrafię! (`content/archetypy/lotr/awanturnik.md`)
-- [ ] Łotr/Awanturnik, poziom 8 – Przewaga (`content/archetypy/lotr/awanturnik.md`)
-- [ ] Łotr/Awanturnik, poziom 9 – Szybka Wymiana (`content/archetypy/lotr/awanturnik.md`)
-- [ ] Łotr/Awanturnik, poziom 10 – Płynny Ruch (`content/archetypy/lotr/awanturnik.md`)
-- [ ] Łotr/Rzezimieszek, poziom 1 – Podstępny Atak (`content/archetypy/lotr/rzezimieszek.md`)
-- [ ] Łotr/Rzezimieszek, poziom 3 – Okazja (`content/archetypy/lotr/rzezimieszek.md`)
-- [ ] Łotr/Rzezimieszek, poziom 4 – Czmychnięcie (`content/archetypy/lotr/rzezimieszek.md`)
-- [ ] Łotr/Rzezimieszek, poziom 5 – Znienacka (`content/archetypy/lotr/rzezimieszek.md`)
-- [ ] Łotr/Zabójca, poziom 2 – Wyjście z cienia (`content/archetypy/lotr/zabojca.md`)
-- [ ] Łotr/Zabójca, poziom 3 – Zabójstwo (`content/archetypy/lotr/zabojca.md`)
-- [ ] Łotr/Zabójca, poziom 4 – Wyczucie Momentu (`content/archetypy/lotr/zabojca.md`)
-- [ ] Łotr/Zabójca, poziom 5 – Ruchome Cienie (`content/archetypy/lotr/zabojca.md`)
-- [ ] Łotr/Zabójca, poziom 6 – Głębokie Rany (`content/archetypy/lotr/zabojca.md`)
-- [ ] Łotr/Zabójca, poziom 8 – Mordercza Celność (`content/archetypy/lotr/zabojca.md`)
-- [ ] Łotr/Zabójca, poziom 9 – Zmysł Zabójcy (`content/archetypy/lotr/zabojca.md`)
-- [ ] Łotr/Zawadiaka, poziom 1 – Zamiana (`content/archetypy/lotr/zawadiaka.md`)
-- [ ] Łotr/Zawadiaka, poziom 2 – Wymuszenie (`content/archetypy/lotr/zawadiaka.md`)
-- [ ] Łotr/Zawadiaka, poziom 3 – Riposta (`content/archetypy/lotr/zawadiaka.md`)
-- [ ] Łotr/Zawadiaka, poziom 6 – Mignięcie (`content/archetypy/lotr/zawadiaka.md`)
-- [ ] Łotr/Zawadiaka, poziom 7 – Rozproszenie (`content/archetypy/lotr/zawadiaka.md`)
-- [ ] Łotr/Zawadiaka, poziom 8 – Zawadiacki Przygotowanie (`content/archetypy/lotr/zawadiaka.md`)
-- [ ] Łotr/Zawadiaka, poziom 9 – Moja Kolej (`content/archetypy/lotr/zawadiaka.md`)
-- [ ] Łotr/Zbir, poziom 2 – Z Bara! (`content/archetypy/lotr/zbir.md`)
-- [ ] Łotr/Zbir, poziom 3 – Brudne Sztuczki (`content/archetypy/lotr/zbir.md`)
-- [ ] Łotr/Zbir, poziom 4 – Garda (`content/archetypy/lotr/zbir.md`)
-- [ ] Łotr/Zbir, poziom 5 – Grad Ciosów (`content/archetypy/lotr/zbir.md`)
-- [ ] Łotr/Zbir, poziom 6 – Przepychanie (`content/archetypy/lotr/zbir.md`)
-- [ ] Łotr/Zbir, poziom 8 – Zaskakujący Cios (`content/archetypy/lotr/zbir.md`)
-- [ ] Łotr, poziom 2 – Przemykanie (`content/archetypy/lotr/_archetyp.md`)
-- [ ] Łotr, poziom 3 – Szybkie Stopy (`content/archetypy/lotr/_archetyp.md`)
-- [ ] Łotr, poziom 4 – Niezwykły Instynkt (`content/archetypy/lotr/_archetyp.md`)
-- [ ] Łotr, poziom 5 – Zasadzka (`content/archetypy/lotr/_archetyp.md`)
-- [ ] Łotr, poziom 6 – Szybkie Stopy (`content/archetypy/lotr/_archetyp.md`)
-- [ ] Łotr, poziom 7 – Zaskakujący Atak (`content/archetypy/lotr/_archetyp.md`)
-- [ ] Łotr, poziom 8 – Niezwykły Instynkt (`content/archetypy/lotr/_archetyp.md`)
-- [ ] Łotr, poziom 9 – Szybkie Stopy (`content/archetypy/lotr/_archetyp.md`)
-- [ ] Łotr, poziom 10 – Cios znikąd (`content/archetypy/lotr/_archetyp.md`)
+- [x] Łotr/Awanturnik, poziom 1 – Przedłużenie Pięści (`content/archetypy/lotr/awanturnik.md`)
+- [x] Łotr/Awanturnik, poziom 2 – Zgarnięcie (`content/archetypy/lotr/awanturnik.md`)
+- [x] Łotr/Awanturnik, poziom 3 – W drzazgi! (`content/archetypy/lotr/awanturnik.md`)
+- [x] Łotr/Awanturnik, poziom 5 – Wszystko jest bronią! (`content/archetypy/lotr/awanturnik.md`)
+- [x] Łotr/Awanturnik, poziom 6 – Mocne uderzenia (`content/archetypy/lotr/awanturnik.md`)
+- [x] Łotr/Awanturnik, poziom 7 – Tym też potrafię! (`content/archetypy/lotr/awanturnik.md`)
+- [x] Łotr/Awanturnik, poziom 8 – Przewaga (`content/archetypy/lotr/awanturnik.md`)
+- [x] Łotr/Awanturnik, poziom 9 – Szybka Wymiana (`content/archetypy/lotr/awanturnik.md`)
+- [x] Łotr/Awanturnik, poziom 10 – Płynny Ruch (`content/archetypy/lotr/awanturnik.md`)
+- [x] Łotr/Rzezimieszek, poziom 1 – Podstępny Atak (`content/archetypy/lotr/rzezimieszek.md`)
+- [x] Łotr/Rzezimieszek, poziom 3 – Okazja (`content/archetypy/lotr/rzezimieszek.md`)
+- [x] Łotr/Rzezimieszek, poziom 4 – Czmychnięcie (`content/archetypy/lotr/rzezimieszek.md`)
+- [x] Łotr/Rzezimieszek, poziom 5 – Znienacka (`content/archetypy/lotr/rzezimieszek.md`)
+- [x] Łotr/Zabójca, poziom 2 – Wyjście z cienia (`content/archetypy/lotr/zabojca.md`)
+- [x] Łotr/Zabójca, poziom 3 – Zabójstwo (`content/archetypy/lotr/zabojca.md`)
+- [x] Łotr/Zabójca, poziom 4 – Wyczucie Momentu (`content/archetypy/lotr/zabojca.md`)
+- [x] Łotr/Zabójca, poziom 5 – Ruchome Cienie (`content/archetypy/lotr/zabojca.md`)
+- [x] Łotr/Zabójca, poziom 6 – Głębokie Rany (`content/archetypy/lotr/zabojca.md`)
+- [x] Łotr/Zabójca, poziom 8 – Mordercza Celność (`content/archetypy/lotr/zabojca.md`)
+- [x] Łotr/Zabójca, poziom 9 – Zmysł Zabójcy (`content/archetypy/lotr/zabojca.md`)
+- [x] Łotr/Zawadiaka, poziom 1 – Zamiana (`content/archetypy/lotr/zawadiaka.md`)
+- [x] Łotr/Zawadiaka, poziom 2 – Wymuszenie (`content/archetypy/lotr/zawadiaka.md`)
+- [x] Łotr/Zawadiaka, poziom 3 – Riposta (`content/archetypy/lotr/zawadiaka.md`)
+- [x] Łotr/Zawadiaka, poziom 6 – Mignięcie (`content/archetypy/lotr/zawadiaka.md`)
+- [x] Łotr/Zawadiaka, poziom 7 – Rozproszenie (`content/archetypy/lotr/zawadiaka.md`)
+- [x] Łotr/Zawadiaka, poziom 8 – Zawadiacki Przygotowanie (`content/archetypy/lotr/zawadiaka.md`)
+- [x] Łotr/Zawadiaka, poziom 9 – Moja Kolej (`content/archetypy/lotr/zawadiaka.md`)
+- [x] Łotr/Zbir, poziom 2 – Z Bara! (`content/archetypy/lotr/zbir.md`)
+- [x] Łotr/Zbir, poziom 3 – Brudne Sztuczki (`content/archetypy/lotr/zbir.md`)
+- [x] Łotr/Zbir, poziom 4 – Garda (`content/archetypy/lotr/zbir.md`)
+- [x] Łotr/Zbir, poziom 5 – Grad Ciosów (`content/archetypy/lotr/zbir.md`)
+- [x] Łotr/Zbir, poziom 6 – Przepychanie (`content/archetypy/lotr/zbir.md`)
+- [x] Łotr/Zbir, poziom 8 – Zaskakujący Cios (`content/archetypy/lotr/zbir.md`)
+- [x] Łotr, poziom 2 – Przemykanie (`content/archetypy/lotr/_archetyp.md`)
+- [x] Łotr, poziom 3 – Szybkie Stopy (`content/archetypy/lotr/_archetyp.md`)
+- [x] Łotr, poziom 4 – Niezwykły Instynkt (`content/archetypy/lotr/_archetyp.md`)
+- [x] Łotr, poziom 5 – Zasadzka (`content/archetypy/lotr/_archetyp.md`)
+- [x] Łotr, poziom 6 – Szybkie Stopy (`content/archetypy/lotr/_archetyp.md`)
+- [x] Łotr, poziom 7 – Zaskakujący Atak (`content/archetypy/lotr/_archetyp.md`)
+- [x] Łotr, poziom 8 – Niezwykły Instynkt (`content/archetypy/lotr/_archetyp.md`)
+- [x] Łotr, poziom 9 – Szybkie Stopy (`content/archetypy/lotr/_archetyp.md`)
+- [x] Łotr, poziom 10 – Cios znikąd (`content/archetypy/lotr/_archetyp.md`)
 
 ### 4.3 Strzelec
 
@@ -537,42 +538,42 @@ Przycisk Ataku Okazyjnego na karcie ataku widzi każdy gracz; sąsiedztwa i Przy
 
 ### 4.5 Herold
 
-- [ ] Herold/Dowódca, poziom 2 – Natarcie (`content/archetypy/herold/dowodca.md`)
-- [ ] Herold/Dowódca, poziom 4 – Do Obrony! (`content/archetypy/herold/dowodca.md`)
-- [ ] Herold/Dowódca, poziom 5 – Do Ataku! (`content/archetypy/herold/dowodca.md`)
-- [ ] Herold/Dowódca, poziom 6 – Odwrót (`content/archetypy/herold/dowodca.md`)
-- [ ] Herold/Dowódca, poziom 8 – Blask Odbity (`content/archetypy/herold/dowodca.md`)
-- [ ] Herold/Dowódca, poziom 10 – Trzecia Komenda (`content/archetypy/herold/dowodca.md`)
-- [ ] Herold/Minstrel, poziom 1 – Prawdziwy Muzyk (`content/archetypy/herold/minstrel.md`)
-- [ ] Herold/Minstrel, poziom 4 – Współodczuwanie (`content/archetypy/herold/minstrel.md`)
-- [ ] Herold/Oprawca, poziom 2 – Raban (`content/archetypy/herold/oprawca.md`)
-- [ ] Herold/Oprawca, poziom 3 – Pognębienie (`content/archetypy/herold/oprawca.md`)
-- [ ] Herold/Oprawca, poziom 5 – Ryk (`content/archetypy/herold/oprawca.md`)
-- [ ] Herold/Oprawca, poziom 6 – Rozjuszenie (`content/archetypy/herold/oprawca.md`)
-- [ ] Herold/Oprawca, poziom 8 – Pogoń (`content/archetypy/herold/oprawca.md`)
-- [ ] Herold/Oprawca, poziom 9 – Dorżnięcie (`content/archetypy/herold/oprawca.md`)
-- [ ] Herold/Oprawca, poziom 10 – Rzeźnia (`content/archetypy/herold/oprawca.md`)
-- [ ] Herold/Prowokator, poziom 1 – Trafna Obelga (`content/archetypy/herold/prowokator.md`)
-- [ ] Herold/Prowokator, poziom 3 – Karniak (`content/archetypy/herold/prowokator.md`)
-- [ ] Herold/Prowokator, poziom 4 – Rozegranie (`content/archetypy/herold/prowokator.md`)
-- [ ] Herold/Prowokator, poziom 6 – Poskromienie (`content/archetypy/herold/prowokator.md`)
-- [ ] Herold/Prowokator, poziom 8 – Tu jestem (`content/archetypy/herold/prowokator.md`)
-- [ ] Herold/Prowokator, poziom 9 – Tu cię mam (`content/archetypy/herold/prowokator.md`)
-- [ ] Herold/Wichrzyciel, poziom 1 – Rozdwojony Język (`content/archetypy/herold/wichrzyciel.md`)
-- [ ] Herold/Wichrzyciel, poziom 3 – Szansa (`content/archetypy/herold/wichrzyciel.md`)
-- [ ] Herold/Wichrzyciel, poziom 4 – Zagubienie (`content/archetypy/herold/wichrzyciel.md`)
-- [ ] Herold/Wichrzyciel, poziom 5 – Podtrzymanie (`content/archetypy/herold/wichrzyciel.md`)
-- [ ] Herold/Wichrzyciel, poziom 7 – Przygotowanie do Ruchu (`content/archetypy/herold/wichrzyciel.md`)
-- [ ] Herold/Wichrzyciel, poziom 8 – Połączenie (`content/archetypy/herold/wichrzyciel.md`)
-- [ ] Herold/Wichrzyciel, poziom 9 – Zawsze w Ruchu (`content/archetypy/herold/wichrzyciel.md`)
-- [ ] Herold/Wichrzyciel, poziom 10 – Rozbrojenie (`content/archetypy/herold/wichrzyciel.md`)
-- [ ] Herold, poziom 1 – Doniosły Głos (`content/archetypy/herold/_archetyp.md`)
-- [ ] Herold, poziom 2 – Przybycie (`content/archetypy/herold/_archetyp.md`)
-- [ ] Herold, poziom 3 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
-- [ ] Herold, poziom 5 – Silny Krzyk (`content/archetypy/herold/_archetyp.md`)
-- [ ] Herold, poziom 6 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
-- [ ] Herold, poziom 8 – Dwa Słowa (`content/archetypy/herold/_archetyp.md`)
-- [ ] Herold, poziom 9 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
+- [x] Herold/Dowódca, poziom 2 – Natarcie (`content/archetypy/herold/dowodca.md`)
+- [x] Herold/Dowódca, poziom 4 – Do Obrony! (`content/archetypy/herold/dowodca.md`)
+- [x] Herold/Dowódca, poziom 5 – Do Ataku! (`content/archetypy/herold/dowodca.md`)
+- [x] Herold/Dowódca, poziom 6 – Odwrót (`content/archetypy/herold/dowodca.md`)
+- [x] Herold/Dowódca, poziom 8 – Blask Odbity (`content/archetypy/herold/dowodca.md`)
+- [x] Herold/Dowódca, poziom 10 – Trzecia Komenda (`content/archetypy/herold/dowodca.md`)
+- [x] Herold/Minstrel, poziom 1 – Prawdziwy Muzyk (`content/archetypy/herold/minstrel.md`)
+- [x] Herold/Minstrel, poziom 4 – Współodczuwanie (`content/archetypy/herold/minstrel.md`)
+- [x] Herold/Oprawca, poziom 2 – Raban (`content/archetypy/herold/oprawca.md`)
+- [x] Herold/Oprawca, poziom 3 – Pognębienie (`content/archetypy/herold/oprawca.md`)
+- [x] Herold/Oprawca, poziom 5 – Ryk (`content/archetypy/herold/oprawca.md`)
+- [x] Herold/Oprawca, poziom 6 – Rozjuszenie (`content/archetypy/herold/oprawca.md`)
+- [x] Herold/Oprawca, poziom 8 – Pogoń (`content/archetypy/herold/oprawca.md`)
+- [x] Herold/Oprawca, poziom 9 – Dorżnięcie (`content/archetypy/herold/oprawca.md`)
+- [x] Herold/Oprawca, poziom 10 – Rzeźnia (`content/archetypy/herold/oprawca.md`)
+- [x] Herold/Prowokator, poziom 1 – Trafna Obelga (`content/archetypy/herold/prowokator.md`)
+- [x] Herold/Prowokator, poziom 3 – Karniak (`content/archetypy/herold/prowokator.md`)
+- [x] Herold/Prowokator, poziom 4 – Rozegranie (`content/archetypy/herold/prowokator.md`)
+- [x] Herold/Prowokator, poziom 6 – Poskromienie (`content/archetypy/herold/prowokator.md`)
+- [x] Herold/Prowokator, poziom 8 – Tu jestem (`content/archetypy/herold/prowokator.md`)
+- [x] Herold/Prowokator, poziom 9 – Tu cię mam (`content/archetypy/herold/prowokator.md`)
+- [x] Herold/Wichrzyciel, poziom 1 – Rozdwojony Język (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Herold/Wichrzyciel, poziom 3 – Szansa (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Herold/Wichrzyciel, poziom 4 – Zagubienie (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Herold/Wichrzyciel, poziom 5 – Podtrzymanie (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Herold/Wichrzyciel, poziom 7 – Przygotowanie do Ruchu (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Herold/Wichrzyciel, poziom 8 – Połączenie (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Herold/Wichrzyciel, poziom 9 – Zawsze w Ruchu (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Herold/Wichrzyciel, poziom 10 – Rozbrojenie (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Herold, poziom 1 – Doniosły Głos (`content/archetypy/herold/_archetyp.md`)
+- [x] Herold, poziom 2 – Przybycie (`content/archetypy/herold/_archetyp.md`)
+- [x] Herold, poziom 3 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
+- [x] Herold, poziom 5 – Silny Krzyk (`content/archetypy/herold/_archetyp.md`)
+- [x] Herold, poziom 6 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
+- [x] Herold, poziom 8 – Dwa Słowa (`content/archetypy/herold/_archetyp.md`)
+- [x] Herold, poziom 9 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
 
 ### 4.6 Alchemik
 
@@ -752,6 +753,37 @@ Przycisk Ataku Okazyjnego na karcie ataku widzi każdy gracz; sąsiedztwa i Przy
 - [ ] Alchemik/Saper, poziom 2 – Mina (`content/archetypy/alchemik/saper.md`)
 - [ ] Alchemik/Saper, poziom 5 – Opóźniony zapłon (`content/archetypy/alchemik/saper.md`)
 - [ ] Alchemik/Saper, poziom 8 – Potężny Wybuch (`content/archetypy/alchemik/saper.md`)
+
+## Kandydaci do nowego kodu z etapu 4
+
+Zdolności, które w etapie 4 zostały opisem z dopiskiem, bo potrzebują kodu. Partia 4.10 ocenia, które warto zrobić;
+po zrobieniu zdolność dostaje działanie, a jej dopisek się zmienia.
+
+- Ulga dla działań podstawowych (dziś ulga działa tylko na zdolności z ramek): Ruch w Napadzie (Kharowie,
+  Rzeczniacy) i w Zawsze w Ruchu, Brudne Sztuczki (Zbir).
+- Darmowe działanie na początku walki i ponownie po nokaucie: Napad (Ruch), Odruch (preparat; Mazowie, Rzeczniacy).
+- Dziki Ruch (Turianie, Rzeczniacy): zamiana Akcji na Reakcję i Wyczerpanie jako znacznik do końca następnej tury.
+- Atak z Zaskoczenia bez flanki na mapie, np. warunek „pierwszy atak w turze”: Cios znikąd, Przewaga, Zaskakujący
+  Cios; następny atak towarzysza jako Atak z Zaskoczenia: Lot śmierci (Sokolnik), Skrycie (Żmijołap).
+- Kontratak tylko po ataku na towarzysza: Karcenie (Psubrat).
+- Przycisk Ataku Okazyjnego: Przygotowany Atak (Psubrat, trafienie psa po Przygotowaniu), Riposta (po udanym Uniku).
+- Odskok jako darmowe działanie: Czmychnięcie.
+- Flanka, gdy przeciwnik jest Opleciony: Wężowa Flanka (Żmijołap).
+- Wiadomość o Skoku po nokaucie: Znikające (Pan Kotów).
+- Warunek broni improwizowanej: Przedłużenie Pięści, Tym też potrafię!, W drzazgi! (obrażenia podstawowe i
+  zniszczenie broni po ataku).
+- Darmowy poziom umiejętności z poziomu archetypu: Wzrost Mocy (Herold, poziomy 3, 6 i 9).
+- Okrzyk dodawany na kartę razem z poziomem: Do Obrony!, Do Ataku!, Trafna Obelga.
+- Celowanie na wszystkich wskazanych naraz: Zmysł Zabójcy.
+- Obniżenie Odporności celu: Mordercza Celność.
+- Liczniki Okrzyków na celu: Rozegranie, Poskromienie, Blask Odbity, Tu cię mam, Dorżnięcie, Rozbrojenie,
+  Zagubienie.
+- Zasięg Okrzyków i limit celów: Doniosły Głos, Dwa Słowa, Trzecia Komenda.
+- Przedłużanie efektów Okrzyków po trafieniu i kopiowanie ich na inne cele: Podtrzymanie, Połączenie.
+- Ruch bez prowokowania Ataków Okazyjnych: Przygotowanie do Ruchu.
+- Zamiana umiejętności tylko w oknie Okrzyku: Prawdziwy Muzyk, Rozdwojony Język.
+- Okna czasu wolnego (etap 6): Tołhaj, Polowanie, Współpraca, Trochę boli, ale dam radę…, A co u ciebie?,
+  Niespokojna dusza, Krąg Walki, Bagienna Alchemia.
 
 ## Tekst różni się od strony
 

@@ -163,6 +163,26 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   albo czy obaj trafiliście, system nie sprawdza. Zmiana: `content/archetypy/wladca-bestii/pan-kotow.md`.
 - **Karcenie** (Psubrat) zostaje opisem: gotowy skrypt kontrataku działa też przy ataku na właściciela, a zdolność
   dotyczy tylko ataku na towarzysza.
+- **„Twoje ataki są z Zaskoczenia”** bez flanki na mapie (Cios znikąd, Zaskakujący Cios, Przewaga): gracz kładzie
+  celowi stan Zaskoczenie z HUD-u żetonu przed atakiem i zdejmuje go po ataku. Inna możliwość: nowy warunek
+  „pierwszy atak w turze”, co wymaga kodu. Zmiana: dopiski w `content/archetypy/lotr/_archetyp.md`, `awanturnik.md`
+  i `zbir.md`.
+- **Wzrost Mocy** (Herold, poziomy 3, 6 i 9): gracz podnosi umiejętność i wpisuje ręczną poprawkę PD: minus 5 PD
+  razy nowy poziom, z powodem „Wzrost Mocy”. Inna możliwość: darmowy poziom umiejętności liczony przez kartę, co
+  wymaga kodu. Zmiana: `content/archetypy/herold/_archetyp.md`.
+- **Zasadzka** (Łotr, poziom 5): +1 Akcja z przełącznikiem „w turze Zaskoczenia” na karcie; gracz zaznacza go
+  w tej turze i odznacza po niej. Inna możliwość: gracz sam zmienia pole Akcje. Zmiana: efekt `limit: akcje`
+  i `warunki` w `content/archetypy/lotr/_archetyp.md`.
+- **Rozproszenie** (Zawadiaka, poziom 7): stan trwa do początku następnej tury tego, kto go nałożył, tak jak
+  u Zwiadowcy. Inna możliwość: do końca tury celu. Zmiana: pole `koniec` w `czasowy` w
+  `content/archetypy/lotr/zawadiaka.md`.
+- **Prawdziwy Muzyk i Rozdwojony Język**: zamiana umiejętności jest pozycją do zaznaczenia, więc pokazuje się też
+  w zwykłych testach Perswazji, Blefu i Zastraszania; dopisek każe zaznaczać ją tylko przy Okrzyku. Inna
+  możliwość: kod, który pokaże zamianę tylko w oknie Okrzyku. Zmiana: `content/archetypy/herold/minstrel.md`
+  i `wichrzyciel.md`.
+- **Rozjuszenie** (Oprawca, poziom 6): Obelga rzucona bez celu, potem „Nałóż na siebie”; przy 1 albo 2 sukcesach
+  przycisk się nie pokazuje, więc gracz kładzie Szał sam z HUD-u żetonu. Zmiana: dopisek w
+  `content/archetypy/herold/oprawca.md`.
 
 ## Czas wolny i podróż
 

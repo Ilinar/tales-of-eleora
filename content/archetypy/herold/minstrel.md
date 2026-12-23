@@ -33,10 +33,25 @@ efekty:
     wartosc: 2
     zaKazde: inneOkrzykiTura
     odPoziomu: 6
+  # Poziom 1 – Prawdziwy Muzyk: Występy zamiast Perswazji, Blefu i Zastraszania przy Okrzykach (pozycja do zaznaczenia).
+  - zamianaUmiejetnosci: perswazja
+    umiejetnosc: wystepy
+    zawsze: false
+    odPoziomu: 1
+  - zamianaUmiejetnosci: blef
+    umiejetnosc: wystepy
+    zawsze: false
+    odPoziomu: 1
+  - zamianaUmiejetnosci: zastraszanie
+    umiejetnosc: wystepy
+    zawsze: false
+    odPoziomu: 1
 ---
 ## Poziom 1 – Prawdziwy Muzyk
 
 Przy Okrzykach możesz korzystać z Występów zamiast odpowiedniej Umiejętności.
+
+*W Foundry: okno Okrzyku opartego na Perswazji, Blefie albo Zastraszaniu ma pozycję „Prawdziwy Muzyk” z różnicą kości między Występami a tą umiejętnością. Zaznacz ją, gdy Występy dają więcej kości. Ta pozycja pojawia się też w zwykłych testach tych umiejętności, ale tam jej nie zaznaczaj.*
 
 ## Poziom 2 – Pieśń
 
@@ -52,6 +67,8 @@ Możesz wykonać Okrzyk w ramach reakcji, jeśli jest inny niż poprzedni.
 ## Poziom 4 – Współodczuwanie
 
 Zawsze gdy używasz Okrzyku, jego efekt może – jeśli chcesz – dotyczyć też ciebie.
+
+*W Foundry: gdy chcesz, żeby Okrzyk działał też na ciebie, kliknij na karcie Okrzyku w czacie „Nałóż na siebie”.*
 
 ## Poziom 5 – Swobodna Melodia
 

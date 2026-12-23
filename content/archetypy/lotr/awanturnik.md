@@ -2,6 +2,29 @@
 typ: typ
 nazwa: Awanturnik
 archetyp: Łotr
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 2 – Zgarnięcie: darmowe Dobycie podczas Ruchu (przycisk wśród darmowych działań, opis w czacie).
+  - darmowe: inne
+    opis: Podczas Ruchu podnieś broń albo przedmiot z pola, po którym przechodzisz.
+    odPoziomu: 2
+  # Poziom 3 – W drzazgi!: obrażenia i kości Obrony równe podstawowym obrażeniom Broni Improwizowanej (liczbę wpisuje gracz).
+  - bron: obrazenia
+    wartosc: 1
+    zaKazde: podstawowe obrażenia Broni Improwizowanej
+    odPoziomu: 3
+  - pula: obrona
+    wartosc: 1
+    zaKazde: podstawowe obrażenia Broni Improwizowanej
+    odPoziomu: 3
+  # Poziom 9 – Szybka Wymiana: darmowe podniesienie albo wyciągnięcie broni (opis w czacie).
+  - darmowe: inne
+    opis: Gdy stracisz broń, podnieś albo wyciągnij inną broń.
+    odPoziomu: 9
+  # Poziom 10 – Płynny Ruch: darmowy Atak Okazyjny bronią, którą właśnie dobywasz albo podnosisz.
+  - darmowe: atakOkazyjny
+    opis: Gdy dobywasz albo podnosisz broń, także Improwizowaną; tą bronią, na przeciwnika w jej zasięgu.
+    odPoziomu: 10
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 4 – Przekierowanie: po udanym Uniku przycisk przekierowania ataku na karcie ataku.
@@ -12,13 +35,19 @@ skrypty:
 
 Gdy korzystasz z Broni Improwizowanej, niezależnie od jej rodzaju możesz korzystać z umiejętności Walka Wręcz w testach Ataku. Korzystając z Broni Improwizowanej, nie otrzymujesz kar.
 
+*W Foundry: na zakładce Ustawienia, w ramce „Broń”, wpisz 0 przy „Broń improwizowana”, a okno ataku przestanie odejmować kości. W oknie broni improwizowanej wybierz umiejętność Walka Wręcz.*
+
 ## Poziom 2 – Zgarnięcie
 
 Podczas Ruchu możesz w ramach darmowej reakcji Dobycia podnieść z pól, po których przechodzisz, broń bądź przedmioty, z których stworzysz Broń Improwizowaną. Gdy Przemykasz przez pole sojusznika, możesz podać mu jeden przedmiot lub wziąć go od niego (jeśli się na to zgadza).
 
+*W Foundry: wśród darmowych działań jest przycisk „Zgarnięcie”, który ogłasza podniesienie w czacie. Podniesioną broń dodaj na kartę sam, a przedmiot dla sojusznika przeciągnij na jego kartę.*
+
 ## Poziom 3 – W drzazgi!
 
 Zawsze gdy używasz Ataku, Uniku bądź Parowania, w tej rundzie otrzymują one bonus do obrażeń lub Obrony równy podstawowym obrażeniom używanej Broni Improwizowanej. Jeśli to zrobisz, twoja Broń Improwizowana zostaje zniszczona.
+
+*W Foundry: okno ataku i okno obrony mają pozycję „W drzazgi!”. Wpisz w niej podstawowe obrażenia broni improwizowanej: atak zada tyle obrażeń więcej, a obrona dostanie tyle kości więcej. Potem usuń zniszczoną broń z karty.*
 
 ## Poziom 4 – Przekierowanie
 
@@ -30,22 +59,34 @@ Po udanym Uniku możesz przekierować Atak na sąsiadującego z tobą przeciwnik
 
 Zawsze gdy podnosisz Broń Improwizowaną, możesz wybrać jedną z Reakcji Bojowych – korzystając z tej broni, możesz jej użyć.
 
+*W Foundry: w oknie broni improwizowanej wpisz wybraną reakcję w polu „Reakcje broni”, w osobnej linii, w zapisie „Nazwa: opis” (np. „Precyzja: …”). Gdy trzymasz tę broń, reakcja jest na liście reakcji.*
+
 ## Poziom 6 – Mocne uderzenia
 
 Gdy używasz W Drzazgi w czasie Ataku, możesz wykonać darmową Reakcję Bojową.
+
+*W Foundry: system tego nie liczy. Reakcję Bojową wykonaj przyciskiem z listy reakcji i oddaj Reakcję na karcie (pole Reakcje).*
 
 ## Poziom 7 – Tym też potrafię!
 
 Gdy podczas Zgarnięcia podniesiesz zwykłą broń, możesz potraktować ją jako Broń Improwizowaną – zachowując wynikające z jej rodzaju efekty i podstawowe obrażenia.
 
+*W Foundry: w oknie podniesionej broni zaznacz pole „Broń improwizowana”. Broń zachowuje swoje rodzaje i obrażenia.*
+
 ## Poziom 8 – Przewaga
 
 Wszystkie twoje ataki właśnie podniesioną Bronią Improwizowaną są Atakami z Zaskoczenia.
+
+*W Foundry: system nie wie, kiedy podniosłeś broń. Przed takim atakiem nałóż na cel stan Zaskoczenie (HUD żetonu), a po ataku go zdejmij. Cel broni się wtedy jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same.*
 
 ## Poziom 9 – Szybka Wymiana
 
 Zawsze gdy stracisz broń, możesz natychmiast podnieść lub wyciągnąć inną broń.
 
+*W Foundry: wśród darmowych działań jest przycisk „Szybka Wymiana”, który ogłasza to w czacie. Nową broń załóż sam w zakładce Ekwipunek.*
+
 ## Poziom 10 – Płynny Ruch
 
 Zawsze gdy dobywasz lub podnosisz broń (również Improwizowaną), możesz natychmiast wykonać nią darmowy Atak Okazyjny na przeciwnika w jej zasięgu.
+
+*W Foundry: wśród darmowych działań jest przycisk „Płynny Ruch”: otwiera okno Ataku Okazyjnego, które nie zużywa Reakcji. Wybierz w nim broń, którą właśnie dobyłeś albo podniosłeś. System nie sprawdza, czy to zrobiłeś.*

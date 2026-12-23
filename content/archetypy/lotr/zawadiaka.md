@@ -14,6 +14,16 @@ efekty:
     wartosc: 1
     zaKazde: unikRunda
     odPoziomu: 4
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 7 – Rozproszenie: przeciwnik, który cię nie trafił, jest Rozproszony (do początku twojej następnej tury,
+  # jak okrzyk Rozproszenie; znacznik znika też, gdy przeciwnik odpowie na następny atak).
+  - odPoziomu: 7
+    nazwa: Rozproszenie
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    stany:
+      - stan: rozproszenie
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 5 – Rytm: Atak Okazyjny po Uniku w tej samej turze liczy się jak Przygotowanie.
@@ -25,13 +35,19 @@ skrypty:
 **Zamiana **(reakcja Uniku)
 Tej reakcji możesz użyć, gdy przeciwnik atakuje sąsiadującego z tobą sojusznika. Zamieniasz się miejscami z tym sojusznikiem i stajesz się celem tego Ataku.
 
+*W Foundry: przycisk „Zamiana” na liście reakcji zużywa Reakcję i ogłasza zamianę w czacie. Zamień żetony miejscami sam. Ogłoś Zamianę, zanim przeciwnik rzuci, żeby jako cel ataku wskazał ciebie.*
+
 ## Poziom 2 – Wymuszenie
 
 Możesz Przemykać przez pola, na których stoją wrogowie. Jeśli pierwszy przeciwnik, przez którego pole przeszedłeś, ma wolną reakcję, musi wykonać na ciebie Atak Okazyjny.
 
+*W Foundry: system tego nie sprawdza. Przesuń żeton sam, a przeciwnik wykonuje Atak Okazyjny ze swojej karty.*
+
 ## Poziom 3 – Riposta
 
 Zawsze gdy twój Unik się powiedzie, możesz wykonać Atak Okazyjny na atakującego cię przeciwnika.
+
+*W Foundry: system tego nie sprawdza. Atak Okazyjny wykonaj przyciskiem „Atak Okazyjny” na liście reakcji.*
 
 ## Poziom 4 – Gibkość
 
@@ -49,17 +65,25 @@ Zawsze gdy wykonasz Atak Okazyjny po Uniku, jesteś traktowany tak, jakbyś wyko
 
 Podczas Wymuszenia jesteś traktowany tak, jakbyś wykonał Unik.
 
+*W Foundry: system nie wie o tym Uniku. Przy Gibkości dodaj go do liczby Uników w oknie obrony. Rytmu po takim Uniku system nie wywoła sam, więc pozycje zdolności „po Przygotowaniu” zaznacz wtedy sam w oknach rzutu.*
+
 ## Poziom 7 – Rozproszenie
 
 Przeciwnik, który nie trafi cię swoim Atakiem, zostaje Rozproszony.
+
+*W Foundry: gdy atak na ciebie chybi, zaznacz atakującego i kliknij przy Rozproszeniu w zakładce Archetyp ikonę „Pokaż na czacie”, a potem „Nałóż”. Rozproszony przy następnym ataku na niego broni się jak Zaskoczony, a znacznik znika, gdy odpowie na ten atak, albo najpóźniej na początku twojej następnej tury.*
 
 ## Poziom 8 – Zawadiacki Przygotowanie
 
 Zawsze gdy aktywujesz Rytm, możesz wykonać Podstawowy Ruch.
 
+*W Foundry: gdy czat napisze o Rytmie, przesuń żeton sam.*
+
 ## Poziom 9 – Moja Kolej
 
 Zawsze gdy prowokujesz Atak Okazyjny, a przeciwnik z jakiegoś powodu go nie wykonuje, możesz wykonać przeciw niemu Atak Okazyjny.
+
+*W Foundry: system tego nie sprawdza. Atak Okazyjny wykonaj przyciskiem „Atak Okazyjny” na liście reakcji.*
 
 ## Poziom 10 – Odruch
 

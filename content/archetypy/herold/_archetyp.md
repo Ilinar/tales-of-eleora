@@ -34,13 +34,19 @@ czasowy:
 
 Twoje Okrzyki otrzymują dodatkowe 3 metry zasięgu.
 
+*W Foundry: zasięgu Okrzyków system nie mierzy. Licz zasięg sam, z tymi 3 metrami więcej.*
+
 ## Poziom 2 – Przybycie
 
 W ramach Okrzyków możesz poruszyć się o 1 metr.
 
+*W Foundry: przy Okrzyku przesuń żeton o 1 metr sam. Ten ruch nie zużywa Akcji.*
+
 ## Poziom 3 – Wzrost Mocy
 
 Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem Magii), o ile pozwala ci na to poziom atrybutu.
+
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 4 – Okrzyk Obronny
 
@@ -52,9 +58,13 @@ Każdy użyty Okrzyk zwiększa twoją Obronę o 1 do końca Tury.
 
 Wzmocnienia twoich okrzyków wymagają 2 sukcesów.
 
+*W Foundry: okno Okrzyku ma zaznaczoną pozycję „Silny Krzyk”: Wzmocnienie wymaga o 1 sukces mniej, czyli 2 zamiast 3. Przy Okrzyku, który już wymaga 2 sukcesów (Do Ataku), odznacz tę pozycję.*
+
 ## Poziom 6 – Wzrost Mocy
 
 Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem Magii), o ile pozwala ci na to poziom atrybutu.
+
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 7 – Przygotowanie Głosu
 
@@ -66,9 +76,13 @@ Po użyciu Przygotowania otrzymasz 3 kostki do następnego Okrzyku.
 
 Od tej pory twoje okrzyki mogą mieć 2 cele.
 
+*W Foundry: przed rzutem Okrzyku zaznacz klawiszem T dwa cele. Karta w czacie ma przycisk „Nałóż” przy każdym z nich. System nie sprawdza, ile celów zaznaczyłeś.*
+
 ## Poziom 9 – Wzrost Mocy
 
 Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem Magii), o ile pozwala ci na to poziom atrybutu.
+
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 10 – Przemowa
 

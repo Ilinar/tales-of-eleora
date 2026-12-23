@@ -10,6 +10,27 @@ efekty:
     zawsze: false
     gdy: celZaskoczony
     odPoziomu: 1
+  # Poziom 3 – Zabójstwo: +1 obrażenie za każdy poziom Celowania na celu.
+  - celowanie: obrazenia
+    wartosc: 1
+    odPoziomu: 3
+  # Poziom 5 – Ruchome Cienie: darmowy Atak po Wyjściu z cienia (przycisk wśród darmowych działań).
+  - darmowe: atak
+    opis: Po Wyjściu z cienia, na przeciwnika w zasięgu twojej broni.
+    odPoziomu: 5
+  # Poziom 6 – Głębokie Rany: Krwawienie po trafieniu atakiem z Zaskoczenia (zaznacza się samo przy Zaskoczonym celu).
+  - stan: krwawienie
+    zawsze: false
+    gdy: celZaskoczony
+    odPoziomu: 6
+  # Poziom 8 – Mordercza Celność: przebicie Pancerza +1 za każdy poziom Celowania (Odporność zostaje opisem).
+  - celowanie: penetracja
+    wartosc: 1
+    odPoziomu: 8
+  # Poziom 9 – Zmysł Zabójcy: darmowe Celowanie (jedno kliknięcie na każdego przeciwnika).
+  - darmowe: celowanie
+    opis: Gdy po twoim ataku przeciwnik straci przytomność; kliknij raz na każdego przeciwnika w zasięgu wzroku.
+    odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 10 – Niewyczuwalna obecność: przeciwnik bez Intuicji w Obronie przed twoim atakiem z Zaskoczenia.
@@ -30,13 +51,19 @@ Twoje ataki na Zaskoczonych przeciwników konsumują tylko jeden (ostatni nało�
 > **Wyjście z cienia **(reakcja)
 > W reakcji na rozpoczęcie walki lub gdy twój przeciwnik straci przytomność w wyniku twojego Ataku, możesz wykonać akcję Ruchu w ramach reakcji.
 
+*W Foundry: przycisk „Wyjście z cienia” na liście reakcji zużywa Reakcję i ogłasza ruch w czacie. Przesuń żeton sam.*
+
 ## Poziom 3 – Zabójstwo
 
 Zadajesz dodatkowy punkt obrażeń za każdy poziom Celowania na przeciwniku.
 
+*W Foundry: gdy masz znaczniki Celowania na celu, okno ataku ma pozycję „Zabójstwo”: 1 obrażenie więcej za każdy z nich.*
+
 ## Poziom 4 – Wyczucie Momentu
 
 Zawsze gdy przeciwnik cię nie trafi, możesz położyć na nim znacznik Odsłonięcia.
+
+*W Foundry: system tego nie liczy. Gdy atak na ciebie chybi, nałóż na atakującego stan Odsłonięcie (HUD żetonu).*
 
 ## Poziom 5 – Ruchome Cienie
 
@@ -44,9 +71,13 @@ Możesz wykonać darmowy Atak na przeciwnika w zasięgu twojej broni, zawsze po 
 
 Zawsze gdy położysz trzeci znacznik Celowania na przeciwniku, możesz wykonać reakcję Wyjścia z Cienia.
 
+*W Foundry: po Wyjściu z cienia użyj przycisku „Ruchome Cienie” wśród darmowych działań: otwiera okno ataku, które nie zużywa Akcji. Po trzecim znaczniku Celowania na przeciwniku użyj przycisku „Wyjście z cienia” na liście reakcji. System nie sprawdza żadnego z tych warunków.*
+
 ## Poziom 6 – Głębokie Rany
 
 Twoje Ataki z Zaskoczenia wywołują Krwawienie.
+
+*W Foundry: okno ataku ma pozycję „Głębokie Rany”. Zaznacza się sama, gdy cel jest Zaskoczony albo Rozproszony albo gdy na mapie atakujesz wręcz z flanki (Cios w Plecy); w innym ataku z Zaskoczenia zaznacz ją sam. Po trafieniu karta ataku ma przycisk „Nałóż: Krwawienie”.*
 
 ## Poziom 7 – Cieniste przygotowanie
 
@@ -58,9 +89,13 @@ Zawsze gdy przeciwnik traci przytomność w wyniku twojego ataku, jesteś trakto
 
 Twoje znaczniki Celowania pozwalają ci zredukować 1 punkt Pancerza i Odporności. Jeśli używasz Precyzji, wynikające z niej bonusy sumują się z tą zdolnością.
 
+*W Foundry: gdy masz znaczniki Celowania na celu, okno ataku ma pozycję „Mordercza Celność”: przebicie Pancerza większe o 1 za każdy z nich. Odporność celu zmniejsz sam przy liczeniu obrażeń.*
+
 ## Poziom 9 – Zmysł Zabójcy
 
 Gdy po twoim ataku przeciwnik straci przytomność, możesz natychmiast położyć znacznik Celowania na wszystkich przeciwnikach w zasięgu wzroku.
+
+*W Foundry: wśród darmowych działań jest przycisk „Zmysł Zabójcy”. Wskaż przeciwnika (klawisz T nad jego żetonem) i kliknij przycisk: kładzie jeden znacznik Celowania bez zużycia Akcji. Powtórz to dla każdego przeciwnika w zasięgu wzroku.*
 
 ## Poziom 10 – Niewyczuwalna obecność
 
