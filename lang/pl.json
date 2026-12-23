@@ -1246,6 +1246,9 @@
       "poloz": "Połóż",
       "polozPrzycisk": "Połóż obszar",
       "polozOpis": "Kładziesz obszar na mapie. Żetony w środku stają się celami, a obszar zostaje na mapie.",
+      "polozonoOpis": "Obszar z tej karty już położono.",
+      "ponownieTytul": "Obszar już leży na mapie",
+      "ponownieTresc": "Obszar z tej karty już położono. Położyć drugi? Przy Petardzie powstanie druga karta wybuchu.",
       "jakKlasc": "Przesuń obszar myszą i kliknij lewym przyciskiem, żeby go położyć. Prawy przycisk anuluje, a kółko obraca stożek i linię.",
       "promien": "Promień (m)",
       "dlugosc": "Długość (m)",
@@ -1262,7 +1265,7 @@
       "brakEfektu": "Ten obszar nie ma efektu do nałożenia.",
       "nakladanie": "{nazwa}: efekt dla {cele}.",
       "prosbaDoMG": "Nie masz prawa kłaść obszarów, więc prośba poszła do MG.",
-      "niePolozono": "MG nie położył obszaru. Spróbuj jeszcze raz.",
+      "niePolozono": "MG nie odpowiedział w ciągu 10 sekund. Sprawdź na mapie, czy obszar się pojawił, zanim spróbujesz jeszcze raz.",
       "koniec": "{nazwa}: czas minął, obszar znika z mapy.",
       "Petarda": {
         "nazwa": "Petarda",

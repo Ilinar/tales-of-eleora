@@ -47,8 +47,8 @@ export async function kartaWybuchu(region, { mina = false, tytul = "" } = {}) {
   const aktor = fromUuidSync(f.aktor, { strict: false });
   const pelnaMoc = skryptPostaci(aktor, "pelnaMoc");
   const zaplon = mina ? skryptPostaci(aktor, "opoznionyZaplon") : null;
-  // Akademia przy prawdziwym wybuchu: Petarda rzucona z karty albo Mina tej postaci (nie obszar położony z panelu).
-  const akademia = (mina || f.wiadomosc) ? skryptPostaci(aktor, "akademiaZagwi") : null;
+  // Akademia przy prawdziwym wybuchu: Petarda z karty rzutu preparatem (`rzut`) albo Mina tej postaci (nie obszar z panelu).
+  const akademia = (mina || f.rzut) ? skryptPostaci(aktor, "akademiaZagwi") : null;
   const cele = zetonyWStrefach(region).filter(({ zeton, strefa }) => zeton.actor && strefa > 0)
     .map(({ zeton, strefa }) => ({ aktor: zeton.actor.uuid, nazwa: zeton.name, strefa }));
   const pozycje = pozycjeWybuchu({ wybuch: f.wybuch ?? null, cele, pelnaMoc: !!pelnaMoc, mina: !!zaplon, akademia: !!akademia });
@@ -70,10 +70,13 @@ export async function kartaWybuchu(region, { mina = false, tytul = "" } = {}) {
     flagi: pozycje.length ? { wybuch: { aktor: f.aktor, zrodlo: region.name, akademia: akademia?.zrodlo ?? "", cele: pozycje } } : {} });
 }
 
-/** Akademia w Żagwi po położeniu Oliwy albo Pyłu z karty rzutu: „Zadaj 1 bez Pancerza” dla każdego w obszarze. */
+/**
+ * Akademia w Żagwi po położeniu Oliwy albo Pyłu z karty rzutu preparatem (`rzut` w danych obszaru karty, walka/preparaty.mjs):
+ * „Zadaj 1 bez Pancerza” dla każdego w obszarze. Pył z Prószenia i Oliwa z Wybuchu Salamandry nie są rzutem preparatem.
+ */
 async function akademiaPoPolozeniu(region, dane, aktor) {
   const akademia = skryptPostaci(aktor, "akademiaZagwi");
-  if (!akademia || !dane?.dodatki?.wiadomosc) return null;
+  if (!akademia || !obszarZKarty(dane)?.rzut) return null;
   const cele = zetonyWObszarze(region).filter(z => z.actor).map(z => ({ aktor: z.actor.uuid, nazwa: z.name, strefa: 1 }));
   const pozycje = pozycjeWybuchu({ cele, akademia: true });
   const zrodlo = akademia.zrodlo || "Akademia Wojenna w Żagwi";
@@ -227,11 +230,14 @@ export async function boom(aktor, z, koszt = "reakcja", { szybki = false } = {})
 
 /* ---------- Haki obszarów i rejestracja ---------- */
 
-/** Petarda i Mina z karty rzutu: liczby wybuchu i receptura z karty trafiają do flagi obszaru. */
+/**
+ * Petarda i Mina z karty rzutu: liczby wybuchu, receptura i znak rzutu preparatem (`rzut`: Akademia w Żagwi) z karty
+ * trafiają do flagi obszaru.
+ */
 function przedPolozeniem(dane) {
   const o = obszarZKarty(dane);
-  if (!o?.wybuch && !o?.receptura) return dane;
-  return { ...dane, dodatki: { ...dane.dodatki, wybuch: o.wybuch ?? null, receptura: o.receptura ?? "" } };
+  if (!o?.wybuch && !o?.receptura && !o?.rzut) return dane;
+  return { ...dane, dodatki: { ...dane.dodatki, wybuch: o.wybuch ?? null, receptura: o.receptura ?? "", ...(o.rzut ? { rzut: true } : {}) } };
 }
 
 zarejestrujRodzajObszaru("petarda", { przedPolozeniem, poPolozeniu: region => kartaWybuchu(region) });

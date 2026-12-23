@@ -179,6 +179,15 @@ export function poTurzeObszaru(tury) {
 }
 
 /**
+ * Czas obszaru po „+1 runda” (albo o `ile` tur). Obszar bez czasu (0: Mina, Sztandar) nie ma czego przedłużać: null,
+ * żeby nie zmienić go w obszar, który zniknie.
+ */
+export function turyPoPrzedluzeniu(tury, ile = 1) {
+  if (!(n(tury) > 0)) return null;
+  return Math.max(1, Math.floor(n(tury) + n(ile)));
+}
+
+/**
  * Odliczenie obszarów na początku tury postaci `uuid`: które zmieniają liczbę tur, a które się kończą.
  * @param {{id: string, flaga: object}[]} obszary  Regiony z flagą obszaru
  * @param {string} uuid  postać, której tura się zaczęła
@@ -193,4 +202,67 @@ export function odliczObszary(obszary = [], uuid = "") {
     else if (po !== "bezZmian") zmiany.push({ id, tury: po });
   }
   return { zmiany, koniec };
+}
+
+/* ---------- Prośba gracza do MG: dane Regionu z białej listy ---------- */
+
+/** Rodzaje kształtów, które kładzie system (ksztaltObszaru), i dozwolone zakończenia stożka. */
+export const KSZTALTY_OBSZARU = ["emanation", "cone", "line"];
+const ZAKONCZENIA_STOZKA = ["round", "flat", "semicircle"];
+
+/** Liczba skończona albo 0. */
+const liczba = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
+
+/** Jeden kształt z prośby: tylko pola kształtów systemu, liczby jako liczby; inny rodzaj to null. */
+export function ksztaltZProsby(k) {
+  if (!k || typeof k !== "object") return null;
+  const gridBased = k.gridBased !== false;
+  switch (k.type) {
+    case "emanation": {
+      const b = k.base ?? {};
+      if (b.type !== "token") return null;
+      return { type: "emanation", base: { type: "token", x: Math.round(liczba(b.x)), y: Math.round(liczba(b.y)), width: liczba(b.width) || 1,
+        height: liczba(b.height) || 1, shape: liczba(b.shape) }, radius: Math.max(0, liczba(k.radius)), gridBased };
+    }
+    case "cone":
+      return { type: "cone", x: liczba(k.x), y: liczba(k.y), radius: Math.max(1, liczba(k.radius)), angle: Math.min(360, Math.max(1, liczba(k.angle))),
+        rotation: liczba(k.rotation), curvature: ZAKONCZENIA_STOZKA.includes(k.curvature) ? k.curvature : "round", gridBased };
+    case "line":
+      return { type: "line", x: liczba(k.x), y: liczba(k.y), length: Math.max(1, liczba(k.length)), width: Math.max(1, liczba(k.width)),
+        rotation: liczba(k.rotation), gridBased };
+    default:
+      return null;
+  }
+}
+
+/**
+ * Dane Regionu z prośby gracza, złożone od nowa (u MG, walka/obszary.mjs → utworzZProsby): nazwa, kolor, kształty
+ * systemu, widoczność, podświetlenie, poziomy i flaga obszaru. Bez ograniczeń ruchu, zachowań i cudzych flag;
+ * własność, przypięcie do żetonu i poziomy liczy MG i podaje w `o`.
+ * @param {object} dane  dane Regionu od gracza
+ * @param {object} o
+ * @param {string} o.system  id systemu (klucz flag)
+ * @param {number[]} o.widocznosci  dozwolone wartości `visibility` (CONST.REGION_VISIBILITY); inna wartość: `o.widocznosc`
+ * @param {number} [o.widocznosc]  widoczność, gdy prośba podaje nieznaną
+ * @param {object} o.ownership  własność policzona u MG
+ * @param {string|null} [o.token]  id żetonu do przypięcia (sprawdzony u MG) albo null
+ * @param {boolean} [o.hidden]  ukryty jak przypięty żeton
+ * @param {string[]} [o.poziomy]  id poziomów sceny, które istnieją (reszta z prośby odpada)
+ * @returns {object|null}  null: brak flagi obszaru znanego rodzaju albo żadnego kształtu systemu
+ */
+export function daneRegionuZProsby(dane, { system, widocznosci = [], widocznosc = widocznosci.at(-1), ownership = {}, token = null, hidden = false, poziomy = [] } = {}) {
+  const f = dane?.flags?.[system]?.[FLAGA_OBSZARU];
+  if (!f || typeof f !== "object" || !OBSZARY[f.rodzaj]) return null;
+  const shapes = (Array.isArray(dane.shapes) ? dane.shapes : []).map(ksztaltZProsby).filter(Boolean);
+  if (!shapes.length) return null;
+  const kolor = /^#[0-9a-f]{6}$/i.test(String(dane.color ?? "")) ? dane.color : (OBSZARY[f.rodzaj].kolor ?? "#ffffff");
+  const levels = (Array.isArray(dane.levels) ? dane.levels : []).filter(id => typeof id === "string" && poziomy.includes(id));
+  return {
+    name: String(dane.name ?? "").slice(0, 200), color: kolor, shapes,
+    visibility: widocznosci.includes(dane.visibility) ? dane.visibility : widocznosc,
+    highlightMode: dane.highlightMode === "coverage" ? "coverage" : "shapes", displayMeasurements: false, ownership,
+    flags: { [system]: { [FLAGA_OBSZARU]: JSON.parse(JSON.stringify(f)) } },
+    ...(token ? { attachment: { token }, hidden: !!hidden } : {}),
+    ...(levels.length ? { levels } : {})
+  };
 }

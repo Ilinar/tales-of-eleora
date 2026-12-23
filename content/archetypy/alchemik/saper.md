@@ -79,7 +79,7 @@ Możesz użyć akcji Więcej Prochu w ramach reakcji
 
 ## Poziom 7 – Zmyłka
 
-> **Zmyłka (akcja Ataku)**
+> **Zmyłka** (akcja Ataku)
 > W ramach tej akcji Ataku rzucasz Petardą – wszyscy trafieni nią przeciwnicy są do końca twojej tury traktowani jako Zaskoczeni.
 
 *W Foundry: wskaż przeciwników i kliknij „Zmyłka” na liście akcji. Gdy masz kilka Petard, okno pyta, której użyć. Po trafieniu karta ataku ma przycisk „Nałóż: Zmyłka” z Zaskoczeniem do końca twojej tury. Akcja i jedna sztuka Petardy ubywają same.*

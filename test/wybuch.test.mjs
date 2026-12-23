@@ -120,6 +120,18 @@ test("Saper: Mina (2) i Opóźniony zapłon (5) jako skrypty, Potężny Wybuch (
   for (const nr of [2, 4, 5, 8]) assert.match(s.poziomy[nr - 1].opis, /W Foundry:/, `poziom ${nr}`);
 });
 
+test("Saper: ramka Zmyłki (7) to pozycja listy akcji z kosztem akcji Ataku i skryptem rzutu Petardą", () => {
+  const p = plik("archetypy/alchemik/saper.md").system.poziomy[6];
+  const [zmylka, ...reszta] = zdolnosciZHtml(p.opis);
+  assert.equal(reszta.length, 0);
+  assert.equal(zmylka.nazwa, "Zmyłka");
+  assert.deepEqual([zmylka.koszt.rodzaj, zmylka.koszt.nazwa], ["akcja", "Ataku"]);
+  assert.equal(zmylka.opis, "<p>W ramach tej akcji Ataku rzucasz Petardą – wszyscy trafieni nią przeciwnicy są do końca twojej tury traktowani jako Zaskoczeni.</p>");
+  // walka/zdolnosci.mjs → uzyjZdolnosci: skrypt zdolności „zmylka” prowadzi do rzutu Petardą.
+  assert.equal(p.skrypty?.[0]?.skrypt ?? p.skrypt, "zmylka");
+  assert.equal(WYWOLANIA_ZDOLNOSCI[zmylka.nazwa], undefined, "bez wywołania, które przejęłoby pozycję przed skryptem");
+});
+
 test("haki obszarów: kilka „poPolozeniu” dla jednego rodzaju działa po kolei, inne haki zastępuje ostatni", async () => {
   const slad = [];
   zarejestrujRodzajObszaru("test-rodzaj", { poPolozeniu: async () => { slad.push("rodzaj"); }, naKoniec: () => "pierwszy" });

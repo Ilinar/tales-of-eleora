@@ -573,7 +573,7 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   każdym obszarze są „Zaznacz żetony w obszarze” (gdy ktoś wszedł później), „Nałóż na zaznaczone”, „+1 runda” i „Usuń”.
 - **Czas.** Pył znika na początku następnej tury rzucającego, Oliwa na początku jego trzeciej tury, a czat o tym pisze.
   Niegasnące Płomienie i Tatuaż Motyla wydłużają ten czas same, a przy Podtrzymaniu kliknij „+1 runda”. Mina i Sztandar zostają, dopóki ktoś ich nie
-  usunie.
+  usunie. Czas liczy się tylko w walce: poza walką każdy obszar zostaje, dopóki go nie usuniesz.
 - **Petardy i Miny.** Po położeniu Petardy czat wypisuje żetony według stref z przyciskami „Zadaj” (obrażenia strefy,
   Pełna Moc Sapera, Akademia Wojenna w Żagwi). Saper może zostawić Minę na swoim polu albo rzucić Petardę jako Minę.
   Minę odpala przycisk „Wybuch” w panelu albo reakcja Boom!.

@@ -15,7 +15,7 @@ import { SYSTEM_ID, OBSZARY } from "../config.mjs";
 import { SIATKA_KWADRATOWA } from "../rules/polozenie.mjs";
 import {
   FLAGA_OBSZARU, rozmiarObszaru, strefyObszaru, czasObszaru, ksztaltObszaru, ksztaltyStref, flagaObszaru, odliczObszary,
-  srodekKsztaltu, strefaCelu
+  srodekKsztaltu, strefaCelu, daneRegionuZProsby, turyPoPrzedluzeniu
 } from "../rules/obszary.mjs";
 import { puleAtrybutow } from "../rules/atuty.mjs";
 import { siatkaSceny, prostokat } from "./polozenie.mjs";
@@ -130,9 +130,9 @@ export function zaznaczZetonyObszaru(region) {
 /* ---------- Kładzenie ---------- */
 
 /** Właściciele obszaru: kto kładzie i kto ma postać (panel „+1 runda” i „Usuń” działa bez MG). */
-function wlasnoscObszaru(aktor) {
+function wlasnoscObszaru(aktor, kladzie = game.user.id) {
   const W = CONST.DOCUMENT_OWNERSHIP_LEVELS;
-  const w = { default: W.NONE, [game.user.id]: W.OWNER };
+  const w = { default: W.NONE, [kladzie]: W.OWNER };
   for (const u of game.users) if (!u.isGM && aktor?.testUserPermission?.(u, "OWNER")) w[u.id] = W.OWNER;
   return w;
 }
@@ -235,22 +235,32 @@ export async function polozObszar(aktor, { rodzaj, nazwa = "", zrodlo = "", nakl
   dokument.shapes = haki.ksztalty ? await haki.ksztalty(polozony, dane, siatka)
     : dane.strefy.length ? ksztaltyStref(polozony, dane.strefy, siatka) : [polozony];
 
-  const region = await zapiszObszar(dokument);
+  // Po zapisie: cele, hak rodzaju i znak „położono” na karcie czatu. Region od MG po czasie prośby dostaje to samo.
+  const poZapisie = async region => {
+    zaznaczZetonyObszaru(region);
+    if (haki.poPolozeniu) await haki.poPolozeniu(region, dane, aktor);
+    if (dane.dodatki?.wiadomosc) await oznaczKarte(dane.dodatki.wiadomosc);
+  };
+  const region = await zapiszObszar(dokument, poZapisie);
   if (!region) return null;
-  zaznaczZetonyObszaru(region);
-  if (haki.poPolozeniu) await haki.poPolozeniu(region, dane, aktor);
+  await poZapisie(region);
   return region;
 }
 
 /** Czekające prośby do MG: klucz obszaru → funkcja, która dostaje utworzony Region. */
 const czekajace = new Map();
+/** Prośby po czasie: klucz obszaru → co zrobić, gdy Region od MG jednak przyjdzie (cele i hak rodzaju). */
+const spoznione = new Map();
 const CZAS_PROSBY = 10000;
+/** Jak długo czekać na spóźniony Region, zanim zapomnieć o prośbie. */
+const CZAS_SPOZNIONYCH = 10 * 60 * 1000;
 
 /**
  * Zapisz Region na bieżącej scenie: sam, gdy użytkownik ma prawo tworzyć Regiony, inaczej prośba do aktywnego MG
- * i czekanie (do 10 s) na Region z tym samym kluczem.
+ * i czekanie (do 10 s) na Region z tym samym kluczem. Po czasie prośba nie przepada: gdy Region przyjdzie później,
+ * hak createRegion wykona `poSpoznieniu`.
  */
-async function zapiszObszar(dane) {
+async function zapiszObszar(dane, poSpoznieniu = null) {
   const scena = canvas.scene;
   const klasa = CONFIG.Region.documentClass;
   if (klasa.canUserCreate(game.user)) return klasa.create(dane, { parent: scena });
@@ -261,7 +271,14 @@ async function zapiszObszar(dane) {
   const klucz = dane.flags[SYSTEM_ID][FLAGA_OBSZARU].klucz;
   const czekaj = new Promise(resolve => {
     czekajace.set(klucz, resolve);
-    setTimeout(() => { if (czekajace.delete(klucz)) resolve(null); }, CZAS_PROSBY);
+    setTimeout(() => {
+      if (!czekajace.delete(klucz)) return;
+      if (poSpoznieniu) {
+        spoznione.set(klucz, poSpoznieniu);
+        setTimeout(() => spoznione.delete(klucz), CZAS_SPOZNIONYCH);
+      }
+      resolve(null);
+    }, CZAS_PROSBY);
   });
   ui.notifications.info(L("EL.Obszar.prosbaDoMG"));
   await wykonaj("utworzObszar", { scena: scena.id, dane }, false);
@@ -270,11 +287,26 @@ async function zapiszObszar(dane) {
   return region;
 }
 
-/** U MG: utwórz Region z prośby gracza. Tylko obszar systemu, bez zachowań (zachowania tworzy wyłącznie MG). */
-async function utworzZProsby({ scena, dane }) {
+/**
+ * U MG: utwórz Region z prośby gracza. Dane składa od nowa z białej listy (rules/obszary.mjs → daneRegionuZProsby):
+ * bez zachowań, ograniczeń i cudzych flag. Własność liczy MG (proszący i właściciele postaci), przypięcie tylko do
+ * żetonu tej sceny, którego postać ma proszący. Prośbę o obszar cudzej postaci odrzuca.
+ */
+async function utworzZProsby({ scena, dane }, nadawca) {
   const s = game.scenes.get(scena);
-  if (!s || !dane?.flags?.[SYSTEM_ID]?.[FLAGA_OBSZARU]) return;
-  await CONFIG.Region.documentClass.create({ ...dane, behaviors: [] }, { parent: s });
+  const kto = game.users.get(nadawca);
+  const f = dane?.flags?.[SYSTEM_ID]?.[FLAGA_OBSZARU];
+  if (!s || !kto || !f) return;
+  const aktor = typeof f.aktor === "string" && f.aktor ? fromUuidSync(f.aktor, { strict: false }) : null;
+  if (!kto.isGM && !aktor?.testUserPermission?.(kto, "OWNER")) return;
+  const zeton = typeof dane.attachment?.token === "string" ? s.tokens.get(dane.attachment.token) : null;
+  const przypnij = zeton && (kto.isGM || zeton.actor?.testUserPermission?.(kto, "OWNER")) ? zeton : null;
+  const czyste = daneRegionuZProsby(dane, {
+    system: SYSTEM_ID, widocznosci: Object.values(CONST.REGION_VISIBILITY), widocznosc: CONST.REGION_VISIBILITY.ALWAYS,
+    ownership: wlasnoscObszaru(aktor, kto.id), token: przypnij?.id ?? null, hidden: !!przypnij?.hidden,
+    poziomy: [...(s.levels?.keys?.() ?? [])]
+  });
+  if (czyste) await CONFIG.Region.documentClass.create(czyste, { parent: s });
 }
 
 /* ---------- Panel „Obszary na mapie”: zmiany i nakładanie ---------- */
@@ -296,10 +328,10 @@ async function zmienZProsby({ scena, id, tury = null, usun = false }, nadawca) {
   if (Number.isFinite(tury)) return region.update({ [POLE_TUR]: Math.max(0, Math.floor(tury)) });
 }
 
-/** „+1 runda”: obszar trwa o jedną turę rzucającego dłużej (obszar bez czasu dostaje 1 turę). */
+/** „+1 runda”: obszar trwa o jedną turę rzucającego dłużej. Obszar bez czasu (Mina, Sztandar) zostaje bez czasu. */
 export async function przedluzObszar(region, ile = 1) {
-  const f = flagaRegionu(region);
-  if (f) return zmienObszar(region, { tury: Math.max(0, (Number(f.tury) || 0) + ile) });
+  const tury = turyPoPrzedluzeniu(flagaRegionu(region)?.tury, ile);
+  if (tury !== null) return zmienObszar(region, { tury });
 }
 
 /** Usuń obszar z mapy. */
@@ -341,6 +373,8 @@ export function daneObszarow(aktor) {
     const czas = f.tury > 0 ? F("EL.Efekt.ileTur", { ile: f.tury }) : L("EL.Obszar.bezCzasu");
     return { id: r.id, nazwa: r.name, rodzaj: cfg.etykieta ? L(cfg.etykieta) : f.rodzaj, kolor: r.color?.css ?? cfg.kolor ?? "", rozmiar, czas,
       zrodlo: f.zrodlo, maNakladanie: (f.nakladanie?.length ?? 0) > 0, przypiety: !!r.attachment?.token,
+      // „+1 runda” tylko przy obszarze z czasem: obszar bez czasu nie ma czego przedłużać.
+      maCzas: turyPoPrzedluzeniu(f.tury) !== null,
       // Mina: przycisk „Wybuch” (walka/obszary-petardy.mjs → wybuchMiny).
       mina: f.rodzaj === "mina" };
   });
@@ -376,9 +410,35 @@ export function daneObszaruKarty(aktor, { rodzaj, nazwa = "", zrodlo = "", nakla
     nakladanie: [nakladanie].flat().filter(Boolean).map(({ cele, ...d }) => ({ ...d, cele: [] })) };
 }
 
-/** Hook renderChatMessageHTML: przycisk „Połóż obszar” dla tego, kto rzucał (i dla MG). */
+/** Dane przycisku „Połóż obszar” z wiadomości (null: karta bez obszaru). */
+const obszarWiadomosci = message => message?.getFlag(SYSTEM_ID, "karta")?.obszar ?? message?.getFlag(SYSTEM_ID, "obszar") ?? null;
+
+/** Flaga wiadomości: obszar z tej karty już położono (przycisk „Połóż obszar” ma „✓” i pyta przed drugim). */
+const FLAGA_POLOZONO = "obszarPolozony";
+
+/** Zapisz na karcie czatu, że obszar z niej położono: sam autor albo właściciel wiadomości, inaczej prośba do MG. */
+async function oznaczKarte(wiadomosc) {
+  const message = game.messages.get(wiadomosc);
+  if (!message || message.getFlag(SYSTEM_ID, FLAGA_POLOZONO)) return;
+  return wykonaj("obszarPolozony", { wiadomosc }, message.isOwner);
+}
+
+/** Obsługa znaku „położono” (u właściciela wiadomości albo u MG): MG sprawdza, czy proszący ma postać z karty. */
+async function oznaczZProsby({ wiadomosc }, nadawca) {
+  const message = game.messages.get(wiadomosc);
+  const o = obszarWiadomosci(message);
+  const kto = game.users.get(nadawca);
+  if (!o || !kto || message.getFlag(SYSTEM_ID, FLAGA_POLOZONO)) return;
+  if (!kto.isGM && message.author?.id !== kto.id && !fromUuidSync(o.aktor, { strict: false })?.testUserPermission?.(kto, "OWNER")) return;
+  await message.setFlag(SYSTEM_ID, FLAGA_POLOZONO, true);
+}
+
+/**
+ * Hook renderChatMessageHTML: przycisk „Połóż obszar” dla tego, kto rzucał (i dla MG). Po położeniu przycisk ma „✓”,
+ * ale działa dalej (śledzi, nie blokuje); kolejne kliknięcie pyta, bo np. Petarda robi wtedy drugą kartę wybuchu.
+ */
 export function podepnijObszar(message, html) {
-  const o = message.getFlag(SYSTEM_ID, "karta")?.obszar ?? message.getFlag(SYSTEM_ID, "obszar");
+  const o = obszarWiadomosci(message);
   if (!o?.rodzaj || !OBSZARY[o.rodzaj] || !message.isContentVisible) return;
   const aktor = fromUuidSync(o.aktor, { strict: false });
   if (!game.user.isGM && !aktor?.isOwner) return;
@@ -388,10 +448,17 @@ export function podepnijObszar(message, html) {
   przyciski.className = "przyciski";
   const b = document.createElement("button");
   b.type = "button";
-  b.textContent = L("EL.Obszar.polozPrzycisk");
-  b.dataset.tooltip = L("EL.Obszar.polozOpis");
+  const polozono = !!message.getFlag(SYSTEM_ID, FLAGA_POLOZONO);
+  b.textContent = `${L("EL.Obszar.polozPrzycisk")}${polozono ? " ✓" : ""}`;
+  b.dataset.tooltip = polozono ? `${L("EL.Obszar.polozOpis")} ${L("EL.Obszar.polozonoOpis")}` : L("EL.Obszar.polozOpis");
   b.addEventListener("click", async ev => {
     ev.preventDefault();
+    if (message.getFlag(SYSTEM_ID, FLAGA_POLOZONO)) {
+      const dalej = await foundry.applications.api.DialogV2.confirm({
+        window: { title: L("EL.Obszar.ponownieTytul") }, content: `<p>${e(L("EL.Obszar.ponownieTresc"))}</p>`, rejectClose: false
+      });
+      if (!dalej) return;
+    }
     b.disabled = true;
     try {
       await polozObszar(aktor ?? null, { rodzaj: o.rodzaj, nazwa: o.nazwa, zrodlo: o.zrodlo, nakladanie: o.nakladanie ?? [], metry: o.metry ?? null,
@@ -443,6 +510,7 @@ function odswiezKarty(uuid = null) {
 export function zarejestrujObszary() {
   zarejestruj("utworzObszar", utworzZProsby);
   zarejestruj("zmienObszar", zmienZProsby);
+  zarejestruj("obszarPolozony", oznaczZProsby);
   const poZmianie = region => {
     const f = flagaRegionu(region);
     if (f && region.parent === canvas?.scene) odswiezKarty(f.aktor);
@@ -455,6 +523,13 @@ export function zarejestrujObszary() {
     if (czeka) {
       czekajace.delete(klucz);
       czeka(region);
+      return;
+    }
+    // Region od MG po czasie prośby: cele i hak rodzaju jak przy zwykłym położeniu.
+    const spozniony = klucz && spoznione.get(klucz);
+    if (spozniony) {
+      spoznione.delete(klucz);
+      spozniony(region).catch(err => console.error(err));
     }
   });
   Hooks.on("updateRegion", poZmianie);

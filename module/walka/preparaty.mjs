@@ -240,6 +240,10 @@ export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z =
     nazwa: jakoMina ? F("EL.Obszar.Mina.nazwaMiny", { nazwa: receptura.name }) : receptura.name, zrodlo: nazwa,
     nakladanie: nakladanie.filter(d => d && !String(d.klucz ?? "").startsWith("zmylka:")) }) : null;
   if (obszar && r === "petarda") Object.assign(obszar, { wybuch: receptura.system.wybuch ?? null, receptura: receptura.uuid });
+  // Obszar z rzutu preparatem: tylko po nim działa Akademia Wojenna w Żagwi (walka/obszary-petardy.mjs).
+  if (obszar) obszar.rzut = true;
+  // Rzut jako Mina: karta testu i ataku bez „Nałóż”; efekt receptury idzie dopiero z wybuchu Miny (flaga obszaru).
+  const naKarte = jakoMina ? [] : nakladanie.filter(Boolean);
   const kierunek = L(`EL.Rzut.kierunek.${KIERUNKI_K8[(k8.total - 1) % 8]}`);
   const zostalo = async () => {
     const ilosc = receptura.system.ilosc ?? 0;
@@ -252,7 +256,7 @@ export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z =
     const chlust = podpalenie && skrypty.some(x => x.skrypt === "chlust");
     const wynik = await atakuj(aktor, { id: receptura.id, name: receptura.name, img: receptura.img, system: bronRzutu({ rodzaj: r, skrypty, podpalenie }) }, {
       szybki, koszt, okazyjny: false, wiersze: wierszWiecejProchu(aktor, r),
-      zdolnosc: { nazwa: z?.nazwa ?? L("EL.Rzut.tytul"), opis, nakladanie: nakladanie.filter(Boolean).map(d => ({ ...d, bron: true, prog: 0 })), skrypt: chlust ? "chlust" : "", itemId: z?.itemId ?? "",
+      zdolnosc: { nazwa: z?.nazwa ?? L("EL.Rzut.tytul"), opis, nakladanie: naKarte.map(d => ({ ...d, bron: true, prog: 0 })), skrypt: chlust ? "chlust" : "", itemId: z?.itemId ?? "",
         ...(obszar ? { obszar } : {}) }
     });
     if (wynik) await zostalo();
@@ -264,7 +268,7 @@ export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z =
   const wynik = await przeprowadzTest(aktor, {
     tytul: nazwa, podtytul: L("EL.Rzut.wMiejsce"), szybki, domyslnaTrudnosc: TRUDNOSC_RZUTU,
     wiersze: wierszeTestu(aktor, { atrybut: "intelekt", umiejetnosc: "alchemia" }),
-    dodatki: { img: receptura.img, opis: opisReceptury ? `<p>${e(opisReceptury)}</p>` : "", nakladanie: nakladanie.filter(Boolean).map(d => ({ ...d, mimoPorazki: true })), test: { umiejetnosc: "alchemia" },
+    dodatki: { img: receptura.img, opis: opisReceptury ? `<p>${e(opisReceptury)}</p>` : "", nakladanie: naKarte.map(d => ({ ...d, mimoPorazki: true })), test: { umiejetnosc: "alchemia" },
       ...(obszar ? { obszar } : {}) },
     dodatkoweRzuty: [k8]
   });

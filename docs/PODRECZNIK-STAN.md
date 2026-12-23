@@ -41,7 +41,8 @@ etapu 5 całą magię.
 - [ ] Etap 7.4: zioła: strona ich nie opisuje (rozdział „Księga Bestii i Ziół” ma same bestie), czeka na autora
 - [x] Etap 7.5: Niezwykła Broń i Artefakty (24 bronie, tarcza Kaczątko, fajka Trupi Dech); Magiczna Księga bądź Modlitewnik przechodzi do etapu 5
 - [x] Przegląd etapu 7 (7.4 zioła czeka na autora)
-- [ ] Etap 8: obszary na mapie (komputer z Foundry i WFRP4e)
+- [x] Etap 8: obszary na mapie (komputer z Foundry i WFRP4e)
+- [x] Przegląd etapu 8
 
 ## Partie etapów 1–4
 

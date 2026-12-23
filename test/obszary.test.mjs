@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { OBSZARY, CELE_OBSZAROW, EFEKTY_ATUTOW } from "../module/config.mjs";
 import {
   metryNaPoziom, rozmiarObszaru, strefyObszaru, czasObszaru, naPiksele, ksztaltObszaru, ksztaltyStref, strefaCelu, srodekKsztaltu,
-  flagaObszaru, poTurzeObszaru, odliczObszary, KONIEC_OBSZARU
+  flagaObszaru, poTurzeObszaru, odliczObszary, KONIEC_OBSZARU, turyPoPrzedluzeniu, daneRegionuZProsby, ksztaltZProsby
 } from "../module/rules/obszary.mjs";
 
 const premia = (cel, wartosc = 1, o = {}) => ({ rodzaj: "statystyka", cel, wartosc, zawsze: true, ...o });
@@ -164,4 +164,44 @@ test("czas obszaru: tura rzucającego odlicza, ostatnia kończy, obszar bez czas
   let tury = 3, ile = 0;
   while (tury !== "minal") { tury = poTurzeObszaru(tury); ile++; }
   assert.equal(ile, 3);
+});
+
+test("„+1 runda”: obszar z czasem trwa turę dłużej, obszar bez czasu (Mina, Sztandar) zostaje bez czasu", () => {
+  assert.equal(turyPoPrzedluzeniu(2), 3);
+  assert.equal(turyPoPrzedluzeniu(1, 2), 3);
+  assert.equal(turyPoPrzedluzeniu(0), null);
+  assert.equal(turyPoPrzedluzeniu(undefined), null);
+});
+
+test("prośba gracza do MG: Region złożony od nowa z białej listy, bez zachowań, ograniczeń i cudzych flag", () => {
+  const flaga = { rodzaj: "pyl", aktor: "Actor.a", nazwa: "Pył", klucz: "k1", tury: 1 };
+  const emanacja = { type: "emanation", base: { type: "token", x: 100, y: 200, width: 1, height: 1, shape: 4, zly: 1 }, radius: 100, gridBased: true, hole: true };
+  const dane = {
+    name: "Pył", color: "#8f8a7a", visibility: 2, highlightMode: "shapes", levels: ["poz1", "obcy"], displayMeasurements: true,
+    shapes: [emanacja, { type: "polygon", points: [0, 0, 1, 1, 2, 0] }, { type: "cone", x: 5, y: 6, radius: 300, angle: 90, rotation: 45, curvature: "zle" }],
+    restriction: { enabled: true }, behaviors: [{ type: "executeScript", system: { source: "alert(1)" } }], ownership: { default: 3 },
+    attachment: { token: "obcy" }, hidden: true, flags: { "tales-of-eleora": { obszar: flaga, inna: 1 }, core: { x: 1 } }
+  };
+  const o = { system: "tales-of-eleora", widocznosci: [0, 1, 2], widocznosc: 2, ownership: { default: 0, u1: 3 }, poziomy: ["poz1"] };
+  const r = daneRegionuZProsby(dane, o);
+  assert.deepEqual(Object.keys(r).sort(), ["color", "displayMeasurements", "flags", "highlightMode", "levels", "name", "ownership", "shapes", "visibility"]);
+  assert.deepEqual(r.flags, { "tales-of-eleora": { obszar: flaga } }, "tylko flaga obszaru systemu");
+  assert.notEqual(r.flags["tales-of-eleora"].obszar, flaga, "kopia, nie ten sam obiekt");
+  assert.deepEqual(r.ownership, o.ownership, "własność policzona u MG");
+  assert.deepEqual(r.levels, ["poz1"], "tylko poziomy tej sceny");
+  assert.equal(r.displayMeasurements, false);
+  assert.deepEqual(r.shapes.map(k => k.type), ["emanation", "cone"], "wielokąt odpada");
+  assert.deepEqual(r.shapes[0], { type: "emanation", base: { type: "token", x: 100, y: 200, width: 1, height: 1, shape: 4 }, radius: 100, gridBased: true });
+  assert.equal(r.shapes[1].curvature, "round");
+
+  const zPrzypieciem = daneRegionuZProsby(dane, { ...o, token: "t1", hidden: true });
+  assert.deepEqual([zPrzypieciem.attachment, zPrzypieciem.hidden], [{ token: "t1" }, true], "przypięcie tylko do żetonu sprawdzonego u MG");
+
+  assert.equal(daneRegionuZProsby({ ...dane, visibility: 99 }, o).visibility, 2, "nieznana widoczność: domyślna");
+  assert.equal(daneRegionuZProsby({ ...dane, color: "red;x" }, o).color, OBSZARY.pyl.kolor);
+  assert.equal(daneRegionuZProsby({ ...dane, flags: { "tales-of-eleora": { obszar: { ...flaga, rodzaj: "nieznany" } } } }, o), null, "nieznany rodzaj");
+  assert.equal(daneRegionuZProsby({ ...dane, flags: {} }, o), null, "bez flagi obszaru");
+  assert.equal(daneRegionuZProsby({ ...dane, shapes: [{ type: "polygon" }] }, o), null, "bez kształtu systemu");
+  assert.equal(ksztaltZProsby({ type: "line", x: "1", y: 2, length: 300, width: 100, rotation: 0, cos: 1 }).x, 1);
+  assert.equal(ksztaltZProsby({ type: "emanation", base: { type: "point" } }), null);
 });
