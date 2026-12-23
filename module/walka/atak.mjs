@@ -15,16 +15,17 @@ import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wiers
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, zamianyZaslony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
   poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku, efektyAtaku, karaCiemnosci, premieStatystyk } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
+import { maRany } from "../rules/rany.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji } from "../rules/celowanie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
-import { zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku } from "../rules/polozenie.mjs";
+import { zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku, metryZJednostekSceny } from "../rules/polozenie.mjs";
 import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, sasiadujaZetony, zetonyWokol } from "./polozenie.mjs";
 import { postacWPyle } from "./obszary-zdolnosci.mjs";
-import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie } from "../rules/linia.mjs";
+import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
@@ -226,7 +227,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
 
   // Atuty: kości do ataku (cel „atak”, umiejętność albo atrybut ataku), zamiana atrybutu umiejętności (Zręczny
   // Pięściarz) i umiejętności (Taniec Ostrzy), zmiana typu obrażeń (np. Tatuaż Skorpiona) i działanie broni (przebicie, stany, +obrażenia).
-  // Automatyczne warunki celu (pole `gdy`): stan pierwszego celu (Powalony, Unieruchomiony, Krwawi, Zaskoczony albo Rozproszony), cel to
+  // Automatyczne warunki celu (pole `gdy`): stan pierwszego celu (Powalony, Unieruchomiony, Krwawi, Zaskoczony albo Rozproszony), cel ma rany, cel to
   // bestia albo atakujący ma na nim Celowanie: pozycja atutu jest już zaznaczona.
   // Efekty Akcji Dodatkowej bestii tylko w ataku z jej przycisku (efektyAtaku).
   const celAktor = cel.aktor ? fromUuidSync(cel.aktor, { strict: false }) : null;
@@ -237,7 +238,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     celNieObokNaPoczatku: !!polozenie.nieObokNaPoczatku } : {};
   const atuty = dodajLiczbyPolozenia(wlaczWarunki(efektyAtaku(efektyRzutu(aktor, game.actors), zdolnosc), {
     celPowalony: !!celAktor?.maStan?.("powalenie"), celUnieruchomiony: !!celAktor?.maStan?.("unieruchomienie"),
-    celKrwawi: !!celAktor?.maStan?.("krwawienie"),
+    celKrwawi: !!celAktor?.maStan?.("krwawienie"), celZraniony: maRany(celAktor?.system),
     celZaskoczony: !!(celAktor?.maStan?.("zaskoczenie") || celAktor?.maStan?.("rozproszenie") || zaskoczenie?.aktywne),
     celBestia: celAktor?.type === "bestia", celCelowanie: (wpis?.poziom ?? 0) > 0, ...wlasne.spelnione, ...zPolozenia }),
     { ...wlasne.liczby, ...(polozenie ? { metryDoCelu: polozenie.metryMiedzy } : {}) });
@@ -323,8 +324,10 @@ function zaznaczoneCele(aktor) {
   return [...game.user.targets].map(t => ({
     token: t.document.uuid, aktor: t.actor?.uuid, nazwa: t.name, img: t.document.texture.src,
     niesasiedni: !!moj && !sasiedniePola(polaZetonu(moj), polaZetonu(t)),
-    // Odległość w jednostkach sceny (metry), do kary za dystans; null bez żetonu atakującego.
-    odleglosc: moj ? canvas.grid.measurePath([moj.center, t.center]).distance : null,
+    // Odległość w metrach (pola × metry na pole; scena w stopach liczy 1 pole = 1 m), do kary za dystans; null bez
+    // żetonu atakującego.
+    odleglosc: moj ? metryZJednostekSceny(canvas.grid.measurePath([moj.center, t.center]).distance,
+      canvas.grid.distance ?? canvas.scene?.grid?.distance, canvas.grid.units ?? canvas.scene?.grid?.units) : null,
     // Odsłonięcie celu działa jak Celowanie każdego atakującego (wlicza się do limitu 3).
     odsloniecie: t.actor?.stany?.odsloniecie ?? 0,
     // Flankowanie celu (Omamienie): atak jak z Pełnej Flanki.
@@ -960,7 +963,8 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
   if (!obrona) return;
   // Odsłonięcie zdejmuje właściciel celu, bo to on odpowiada na atak.
   await zuzyjOdsloniecie(aktor, cel, i);
-  await zuzyjRozproszenie(aktor);
+  // Rozproszenie zużywa tylko cel ataku; postać na linii strzału zachowuje znacznik.
+  if (zuzywaRozproszenie(cel.linia)) await zuzyjRozproszenie(aktor);
   await zmienKarte(message, { typ: "obrona", cel: i, obrona });
   await poObronie(aktor, karta, { ...cel, obrona }, obrona.reakcja ?? reakcja, { wiadomosc: message.id, cel: i });
 }

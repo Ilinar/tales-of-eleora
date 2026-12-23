@@ -12,11 +12,12 @@ const n = v => Number(v) || 0;
 
 /**
  * Tarcza zapisana przed poprawką (Kałkan, Tarcza, Pawęż z Parowaniem 0): premia tarczy działa tak samo w Zasłonie
- * i Parowaniu, więc Parowanie 0 przy premii Zasłony dostaje tę premię. Zmienia przekazany obiekt.
+ * i Parowaniu, więc Parowanie 0 przy premii Zasłony dostaje tę premię. Brak pola `parowanie` (np. wpis zapisany bez
+ * niego) liczy się jak 0. Zmienia przekazany obiekt.
  * @param {{zaslona?: number, parowanie?: number}} dane  źródło danych tarczy
  */
 export function migrujTarcze(dane) {
-  if (dane && n(dane.zaslona) > 0 && "parowanie" in dane && n(dane.parowanie) === 0) dane.parowanie = n(dane.zaslona);
+  if (dane && n(dane.zaslona) > 0 && n(dane.parowanie) === 0) dane.parowanie = n(dane.zaslona);
   return dane;
 }
 const suma = lista => (lista ?? []).reduce((s, x) => s + n(typeof x === "object" ? x.wartosc : x), 0);

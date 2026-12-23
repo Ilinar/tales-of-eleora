@@ -46,11 +46,12 @@ cechy:
     opis: |-
       Gdy atakujesz zranionego przeciwnika, otrzymujesz premię jednej kostki do ataku.
 
-      *W Foundry: pozycja „Łaknienie Krwi” (+1 kość) w oknie ataku, do zaznaczenia, gdy cel jest zraniony.*
+      *W Foundry: okno ataku samo zaznacza „Łaknienie Krwi” (+1 kość), gdy cel ma jakiekolwiek obrażenia.*
     efekty:
       - pula: atak
         wartosc: 1
         zawsze: false
+        gdy: celZraniony
   - nazwa: Skrycie w Przestworzach
     rodzaj: bojowa
     img: icons/svg/aura.svg

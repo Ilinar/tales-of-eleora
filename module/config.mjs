@@ -694,6 +694,8 @@ export const WARUNKI_GDY = {
   celPowalony: { etykieta: "EL.Atut.gdy.celPowalony", stan: "powalenie", cel: true },
   celUnieruchomiony: { etykieta: "EL.Atut.gdy.celUnieruchomiony", stan: "unieruchomienie", cel: true },
   celKrwawi: { etykieta: "EL.Atut.gdy.celKrwawi", stan: "krwawienie", cel: true },
+  // Cel ataku ma jakiekolwiek obrażenia Fizyczne albo Obuchowe (rules/rany.mjs → maRany; Łaknienie Krwi bestii).
+  celZraniony: { etykieta: "EL.Atut.gdy.celZraniony", cel: true },
   celZaskoczony: { etykieta: "EL.Atut.gdy.celZaskoczony", stan: "zaskoczenie", cel: true },
   // Cel ataku jest bestią (aktor typu „bestia”, Polowanie).
   celBestia: { etykieta: "EL.Atut.gdy.celBestia", cel: true },

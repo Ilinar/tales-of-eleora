@@ -298,7 +298,8 @@ W szkielecie sprawdź opis i Wezwania, potem dopisz `czasowy`.
 
 ### Receptura (`receptura`)
 `rodzaj` (mikstura, masc, oliwa, trucizna, pyl, zastrzyk, petarda, raca, inne), `poziom`, `zatrucie`, `ilosc`
-(zwykle pomijane), `cena`. Plik kładzie się w podfolderze rodzaju, np. `receptury/mikstury/antidotum.md`.
+(zwykle pomijane), `odpoczynek` (tyle dodatkowego Zdrowia leczy Odpoczynek, gdy gracz zaznaczy recepturę w jego
+oknie; wzór: `receptury/masci/masc-z-zakrzypu.md`), `cena`. Plik kładzie się w podfolderze rodzaju, np. `receptury/mikstury/antidotum.md`.
 
 Petarda może mieć pole `wybuch` z liczbami stref 1, 2 i 3. Po położeniu obszaru Petardy karta w czacie wypisuje, kto
 stoi w której strefie, z przyciskami „Zadaj” (obrażenia strefy) i „Nałóż” (efekt z pola `czasowy`). Każda liczba może
@@ -740,7 +741,8 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   jest już zaznaczona, a stała premia działa bez zaznaczania na karcie; gdy nie, wszystko zostaje do zaznaczenia ręcznie.
   `szal`: postać ma stan Szał (Bezpieczny Szał, Niewrażliwy Szał); `celPowalony`, `celUnieruchomiony`: pierwszy cel ataku
   ma stan Powalenie albo Unieruchomienie (Nieruchomy Cel); `celKrwawi`, `celZaskoczony`: pierwszy cel ma stan Krwawienie albo
-  Zaskoczenie (Łaknienie Krwi, Zaskoczenie rysia); `celBestia`: pierwszy cel jest bestią (Polowanie); `celCelowanie`:
+  Zaskoczenie (Łaknienie Krwi, Zaskoczenie rysia); `celZraniony`: pierwszy cel ma jakiekolwiek obrażenia Fizyczne albo
+  Obuchowe (Łaknienie Krwi lwa i kruka); `celBestia`: pierwszy cel jest bestią (Polowanie); `celCelowanie`:
   atakujący ma na pierwszym celu swój znacznik Celowania (Kruczy Spryt, Sokoli Wzrok). Warunki celu działają tylko przy efektach okna ataku:
   `pula` (poza obroną), `bron`, `stan`, `obrazenia`, `celowanie`. Inne warunki zostają do zaznaczenia.
   `zaslona`: postać użyła Zasłony i ta jeszcze działa (Zasłona ciałem). Warunki z przebiegu walki (liczy je system w walce

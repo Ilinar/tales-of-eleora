@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   maCzasowy, poTurze, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, stanyEfektu, zmienListeStanow, rozlozPoziom,
   juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, liczbaRazy, pomnozEfekt, ktoOdlicza, domyslnyKoniec, warunekZAtaku,
-  razyDlaCelu, obrazeniaNakladane, przebicieSporuOkrzyku
+  razyDlaCelu, obrazeniaNakladane, przebicieSporuOkrzyku, razyZnane, nakladaSamo
 } from "../module/rules/efekty-czasowe.mjs";
 import { STANY } from "../module/config.mjs";
 import { efektyAtutow, premieStatystyk } from "../module/rules/atuty.mjs";
@@ -239,4 +239,22 @@ test("liczba razy z danych ramki: ma pierwszeństwo przed kartą, człowiek moż
   assert.deepEqual(razyDlaCelu({ zKarty: 4, reczne: "1" }), { razy: 4, reczny: false }, "liczba z karty jest stała");
   assert.deepEqual(razyDlaCelu({ zKarty: null }), { razy: 1, reczny: true });
   assert.deepEqual(razyDlaCelu({ zKarty: null, reczne: "2" }), { razy: 2, reczny: true });
+});
+
+test("samoczynne nakładanie: karty Arkanów i Wiary (bez karty testu, ze znacznikiem użycia) nakładają się same", () => {
+  const efekt = { efekty: [{ rodzaj: "pula", cel: "atak", wartosc: 1, rosnie: true }], stany: [], obrazenia: [] };
+  // Karta efektów formuły i karta Wiary: bez karty testu, Wzmocnienia zapisane w ramce.
+  const slowo = { ...efekt, razy: 2, uzycie: true };
+  const p = razyDlaCelu({ zKarty: ileRazy(null, {}, slowo), ramka: slowo });
+  assert.equal(razyZnane(p, slowo), true, "Wzmocnienia z ramki wystarczają, choć pole „Ile razy” da się poprawić");
+  assert.equal(nakladaSamo(slowo, { ...p, pusty: false }), true);
+  // Ta sama ramka bez znacznika użycia (sam opis na czacie) czeka na kliknięcie.
+  assert.equal(nakladaSamo({ ...slowo, uzycie: undefined }, { ...p, pusty: false }), false);
+  // Bez liczby z karty i z ramki liczbę zna tylko człowiek.
+  const bezLiczby = razyDlaCelu({ zKarty: null, ramka: efekt });
+  assert.equal(razyZnane(bezLiczby, efekt), false);
+  assert.equal(nakladaSamo({ ...efekt, uzycie: true }, { ...bezLiczby, pusty: false }), false);
+  // Karta testu (proste zaklęcie, atak): liczba z karty; pusty efekt (0 Wzmocnień przy samej części rosnącej) nie.
+  assert.equal(nakladaSamo(efekt, { reczny: false, pusty: false }, { karta: true }), true);
+  assert.equal(nakladaSamo(efekt, { reczny: false, pusty: true }, { karta: true }), false);
 });

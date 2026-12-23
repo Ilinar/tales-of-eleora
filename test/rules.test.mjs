@@ -357,7 +357,7 @@ test("obrażenia: ochrona z atutu zmniejsza tylko swój typ, nieuniknione bez re
 });
 
 /* ---------- Rany ---------- */
-import { wierszRany, grupaCiala, byloFizyczne, najnizszeZdrowie } from "../module/rules/rany.mjs";
+import { wierszRany, grupaCiala, byloFizyczne, najnizszeZdrowie, maRany } from "../module/rules/rany.mjs";
 
 test("rany: wiersz z ujemnego Zdrowia (0 i −1 → 1, −6 i niżej → 6)", () => {
   assert.deepEqual([0, -1, -2, -3, -5, -6, -9, 2].map(wierszRany), [1, 1, 2, 3, 5, 6, 6, 1]);
@@ -1266,9 +1266,9 @@ test("automatyczne warunki (pole „gdy”): Szał włącza premię, Unieruchomi
   assert.equal(maGdyCelu({ rodzaj: "bron", cel: "obrazenia" }), true);
   assert.equal(maGdyCelu({ rodzaj: "pula", cel: "obrona" }), false);
   assert.equal(maGdyCelu({ rodzaj: "statystyka", cel: "pancerz" }), false);
-  assert.deepEqual(Object.keys(WARUNKI_GDY).slice(0, 8), ["szal", "celPowalony", "celUnieruchomiony", "celKrwawi", "celZaskoczony", "celBestia", "celCelowanie", "zaslona"]);
+  assert.deepEqual(Object.keys(WARUNKI_GDY).slice(0, 9), ["szal", "celPowalony", "celUnieruchomiony", "celKrwawi", "celZraniony", "celZaskoczony", "celBestia", "celCelowanie", "zaslona"]);
   // Pozostałe warunki sprawdza pamięć walki (test/pamiec-zdarzen.test.mjs) albo położenie żetonów (test/polozenie.test.mjs).
-  assert.ok(Object.values(WARUNKI_GDY).slice(8).every(w => w.pamiec || w.polozenie));
+  assert.ok(Object.values(WARUNKI_GDY).slice(9).every(w => w.pamiec || w.polozenie));
 });
 
 import { celeZamachu, premiaDrugiegoCelu, limitCelowAtaku } from "../module/rules/atuty.mjs";
@@ -1386,7 +1386,19 @@ test("warunki celu bestii: Krwawi, Zaskoczony, bestia, Celowanie włączają tyl
   assert.deepEqual(aktywne({ celKrwawi: true }), ["Łaknienie Krwi"]);
   assert.deepEqual(aktywne({ celZaskoczony: true, celBestia: true }), ["Zaskoczenie", "Polowanie"]);
   assert.deepEqual(aktywne({ celCelowanie: true }), ["Kruczy Spryt"]);
-  for (const k of ["celKrwawi", "celZaskoczony", "celBestia", "celCelowanie"]) assert.equal(WARUNKI_GDY[k].cel, true);
+  for (const k of ["celKrwawi", "celZraniony", "celZaskoczony", "celBestia", "celCelowanie"]) assert.equal(WARUNKI_GDY[k].cel, true);
+});
+
+test("warunek celZraniony: Łaknienie Krwi bestii zaznacza się samo, gdy cel ma jakiekolwiek obrażenia", () => {
+  const e = efektyAtutow([atut("Łaknienie Krwi", [efekt("pula", "atak", { zawsze: false, gdy: "celZraniony" })])]);
+  const aktywne = spelnione => wlaczWarunki(e, spelnione).filter(x => x.zawsze !== false).map(x => x.zrodlo);
+  const cel = (fizyczne, obuchowe) => ({ zdrowie: { fizyczne, obuchowe } });
+  assert.equal(maRany(cel(0, 0)), false);
+  assert.equal(maRany(cel(1, 0)), true);
+  assert.equal(maRany(cel(0, 2)), true);
+  assert.equal(maRany(undefined), false);
+  assert.deepEqual(aktywne({ celZraniony: maRany(cel(0, 0)) }), []);
+  assert.deepEqual(aktywne({ celZraniony: maRany(cel(3, 0)) }), ["Łaknienie Krwi"]);
 });
 
 test("efekty Akcji Dodatkowej bestii działają tylko w ataku z jej przycisku i wtedy same", () => {

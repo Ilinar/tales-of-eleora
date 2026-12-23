@@ -13,6 +13,7 @@ import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapis
   przygotowaniaZeSkryptow } from "../rules/pamiec.mjs";
 import { partnerzyWiezi } from "../rules/towarzysze.mjs";
 import { poZaslonie } from "../rules/skrypty.mjs";
+import { metryZJednostekSceny } from "../rules/polozenie.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -674,13 +675,18 @@ export class EleoraActor extends Actor {
 
   /**
    * Metry przebyte w tej turze: droga żetonu z historii ruchu Foundry (Foundry czyści ją na początku każdej tury
-   * w walce). Żeton postaci na bieżącej scenie; 0, gdy go nie ma.
+   * w walce). Żeton postaci na bieżącej scenie; 0, gdy go nie ma. Droga jest w jednostkach sceny, więc przeliczamy ją
+   * na metry (scena w stopach: 1 pole = 1 m, rules/polozenie.mjs → metryZJednostekSceny).
    */
   get metryWTurze() {
     const t = this.token ?? this.getActiveTokens(false, true)[0];
     const historia = t?.movementHistory;
     if (!historia?.length) return 0;
-    try { return Math.round((Number(t.measureMovementPath(historia).distance) || 0) * 10) / 10; } catch { return 0; }
+    try {
+      const siatka = t.parent?.grid ?? {};
+      const metry = metryZJednostekSceny(Number(t.measureMovementPath(historia).distance) || 0, siatka.distance, siatka.units);
+      return Math.round(metry * 10) / 10;
+    } catch { return 0; }
   }
 
   /** Czy postać zapisuje własne zdarzenia w pamięci walki (rules/pamiec.mjs → potrzebujePamieci). */

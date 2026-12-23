@@ -57,7 +57,7 @@ export const POLA = {
     umiejetnosci: { typ: "umiejetnosci" }, wyborPoziom: liczba, wyborUmiejetnosci: lista(UMIEJETNOSCI) },
   zaklecie: { typMagii: tekst, poziom: liczba, trudnosc: liczba, wzmocnienia: liczba, mod: liczba, czasowy: { typ: "czasowy" } },
   // `wybuch`: liczby stref Petardy (rules/wybuch.mjs, sprawdzWybuch niżej).
-  receptura: { rodzaj: wybor(RODZAJE_RECEPTUR), poziom: liczba, zatrucie: liczba, ilosc: liczba, cena: tekst, czasowy: { typ: "czasowy" }, wybuch: { typ: "wybuch" } },
+  receptura: { rodzaj: wybor(RODZAJE_RECEPTUR), poziom: liczba, zatrucie: liczba, ilosc: liczba, odpoczynek: liczba, cena: tekst, czasowy: { typ: "czasowy" }, wybuch: { typ: "wybuch" } },
   okrzyk: {
     atrybut: wybor(ATRYBUTY), umiejetnosc: { ...wybor(UMIEJETNOSCI), pusty: true },
     wymagane: liczba, auto: liczba, przeciw: { typ: "wybor", opcje: ["hart"], pusty: true },

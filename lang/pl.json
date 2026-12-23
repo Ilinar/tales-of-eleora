@@ -507,7 +507,10 @@
     },
     "Odpoczynek": {
       "tytul": "Odpoczynek",
-      "opis": "Kasuje obrażenia Obuchowe i rzuca test Krzepy. Każdy sukces może wyleczyć 1 obrażenie Fizyczne (założenie do potwierdzenia z autorem)."
+      "opis": "Kasuje obrażenia Obuchowe i rzuca test Krzepy. Każdy sukces może wyleczyć 1 obrażenie Fizyczne (założenie do potwierdzenia z autorem).",
+      "masc": "{nazwa} (sztuk: {ile})",
+      "mascOpis": "+{ile} Zdrowia przy leczeniu po teście, zabiera jedną sztukę",
+      "zuzyte": "Odpoczynek: zużyto {nazwa}"
     },
     "Zatrucie": {
       "nazwa": "Zatrucie",
@@ -780,6 +783,8 @@
       "poziomAlchemii": "Poziom Alchemii",
       "poziomAlchemiiOpis": "Poziom Alchemii = Intelekt + Alchemia (z bonusem) + modyfikator.",
       "rodzajNazwa": "Rodzaj",
+      "odpoczynek": "Zdrowie przy Odpoczynku",
+      "odpoczynekOpis": "Tyle dodatkowych punktów Zdrowia leczy Odpoczynek, gdy w jego oknie testu zaznaczysz tę recepturę. Zaznaczenie zabiera jedną sztukę (przy ilości 0 nic nie ubywa). 0: receptura nie pojawia się w oknie Odpoczynku.",
       "brak": "Brak receptur. Kliknij +, żeby wybrać recepturę z listy albo stworzyć własną.",
       "rodzaj": {
         "mikstura": "Mikstury", "masc": "Maści", "oliwa": "Oliwy", "trucizna": "Trucizny", "pyl": "Pyły",
@@ -945,6 +950,7 @@
         "celPowalony": "Gdy cel ataku jest Powalony",
         "celUnieruchomiony": "Gdy cel ataku jest Unieruchomiony",
         "celKrwawi": "Gdy cel ataku Krwawi",
+        "celZraniony": "Gdy cel ataku ma jakiekolwiek obrażenia",
         "celZaskoczony": "Gdy cel ataku jest Zaskoczony",
         "celBestia": "Gdy cel ataku jest bestią",
         "celCelowanie": "Gdy masz na celu ataku znacznik Celowania",

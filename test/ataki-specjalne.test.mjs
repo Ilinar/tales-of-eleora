@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 import { naLinii, celeNaLinii } from "../module/rules/polozenie.mjs";
 import { policzObrazenia } from "../module/rules/obrazenia.mjs";
-import { efektyLinii, obrazeniaNaLinii, roleNaLinii, obrazeniaAtakuNaWylot, reakcjaNaLinii, strzalPrzezLinie } from "../module/rules/linia.mjs";
+import { efektyLinii, obrazeniaNaLinii, roleNaLinii, obrazeniaAtakuNaWylot, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../module/rules/linia.mjs";
 import { limitCelowAtaku } from "../module/rules/atuty.mjs";
 import { zapiszTrafienie, trafieniaOd, kluczTury, kluczRundy } from "../module/rules/pamiec.mjs";
 import { efektyTrafien } from "../module/rules/skrypty.mjs";
@@ -126,4 +126,11 @@ test("cel na linii strzału nie broni się, więc nie traci Reakcji", () => {
   assert.equal(reakcjaNaLinii("przestrzal", "unik"), "brak");
   assert.equal(reakcjaNaLinii("wylot", "parowanie"), "brak");
   assert.equal(reakcjaNaLinii(undefined, "unik"), "unik");
+});
+
+test("postać na linii strzału nie traci znacznika Rozproszenia, cel ataku traci", () => {
+  assert.equal(zuzywaRozproszenie("przestrzal"), false);
+  assert.equal(zuzywaRozproszenie("wylot"), false);
+  assert.equal(zuzywaRozproszenie(undefined), true);
+  assert.equal(zuzywaRozproszenie(null), true);
 });

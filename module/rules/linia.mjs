@@ -64,6 +64,12 @@ export const obrazeniaAtakuNaWylot = (glowne = {}) => Math.max(0, n(glowne.surow
 export const reakcjaNaLinii = (linia, reakcja) => linia ? "brak" : reakcja;
 
 /**
+ * Czy odpowiedź na atak zużywa znacznik Rozproszenia: postać na linii strzału nie jest celem ataku i nie daje mu premii
+ * z Rozproszenia, więc znacznik zostaje na następny atak.
+ */
+export const zuzywaRozproszenie = linia => !linia;
+
+/**
  * Czy atak może iść przez linię strzału (Na Przestrzał, Na Wylot): strzał bronią dystansową w kilka celów. Rzut
  * preparatem („Rzuć”, Zmyłka) i atak wręcz nie mają linii strzału.
  * @param {{wrecz: boolean, rzut?: boolean, cele: number}} o

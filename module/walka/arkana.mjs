@@ -203,9 +203,12 @@ export async function kartaEfektow(aktor, formula, { slowa, nowe }) {
     const tekst = czesci.join(" · ");
     return `<li>${i >= nowe ? `<strong>${tekst}</strong>` : tekst}</li>`;
   });
+  // `uzycie`: karta efektów to użycie słów (wiadomość bez karty testu), więc przy ustawieniu „System nakłada sam”
+  // efekty trafiają na cele bez klikania (walka/efekty-czasowe.mjs → nalozSamo). Nieudane słowo też działa.
   const nakladanie = slowa.map(k => {
     const item = aktor.items.get(k.przedmiot);
-    return item ? daneNakladania(aktor, item, { razy: k.wzmocnienia }) : null;
+    const d = item ? daneNakladania(aktor, item, { razy: k.wzmocnienia }) : null;
+    return d ? { ...d, uzycie: true } : null;
   }).filter(Boolean);
   const tekst = `<p>${esc(F("EL.Arkana.kartaEfektow", { nazwa: aktor.name, formula: formula.name }))}</p><ul>${wiersze.join("")}</ul>`
     + (nakladanie.length ? "" : `<p><em>${esc(L("EL.Arkana.bezEfektow"))}</em></p>`);

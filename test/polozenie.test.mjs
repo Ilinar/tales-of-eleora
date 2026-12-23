@@ -5,7 +5,21 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { odleglosc, sasiaduja, metryMiedzy, naMetry, zasiegBroni, wZasiegu, zasiegZAtutow, polaFlanki, flanka, lepszaFlanka,
   osaczenie, ileObok, ileFlankowanych, dodajLiczbyPolozenia, celeBezSasiada, PROG_OSACZENIA, metryNaPoleSceny, widoczneZetony, flankaAtaku,
-  naLinii } from "../module/rules/polozenie.mjs";
+  naLinii, metryZJednostekSceny } from "../module/rules/polozenie.mjs";
+import { karaDystansu } from "../module/rules/bron.mjs";
+
+test("odległość do kary za dystans w metrach: scena w stopach liczy pola, scena w metrach swoją skalę", () => {
+  // Scena w stopach (pole 5 ft): 20 pól to 100 ft, czyli 20 m (1 pole = 1 m), a nie 100 m.
+  assert.equal(metryZJednostekSceny(100, 5, "ft"), 20);
+  assert.equal(karaDystansu(metryZJednostekSceny(100, 5, "ft")), -1);
+  assert.equal(karaDystansu(metryZJednostekSceny(95, 5, "ft")), -0);
+  // Scena w metrach: odległość zostaje (pole 1,5 m: 30 m to 20 pól po 1,5 m).
+  assert.equal(metryZJednostekSceny(30, 1.5, "m"), 30);
+  assert.equal(metryZJednostekSceny(20, 1, "m"), 20);
+  // Bez jednostek i bez skali pola: 1 pole = 1 m.
+  assert.equal(metryZJednostekSceny(7, 1, ""), 7);
+  assert.equal(metryZJednostekSceny(7, 0, ""), 7);
+});
 import { jedenZGrupy } from "../module/rules/atuty.mjs";
 import { liczbaZPamieci, potrzebujePamieci } from "../module/rules/pamiec.mjs";
 import { wlaczWarunki, wierszePuliZAtutow } from "../module/rules/atuty.mjs";

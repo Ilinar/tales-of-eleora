@@ -152,7 +152,9 @@ export async function inkantujModlitwe(aktor, item, { szybki = false, koszt = "a
  * efekt trzeba zastosować z opisu.
  */
 async function kartaWiary(aktor, tekst, nakladanie = [], { bezEfektuOpis = true } = {}) {
-  const lista = nakladanie.filter(Boolean);
+  // `uzycie`: karta powstaje tylko po udanej Inkantacji (wiadomość bez karty testu), więc przy ustawieniu „System
+  // nakłada sam” efekty trafiają na zaznaczone cele bez klikania (walka/efekty-czasowe.mjs → nalozSamo).
+  const lista = nakladanie.filter(Boolean).map(d => ({ ...d, uzycie: true }));
   const html = `<p>${esc(tekst)}</p>` + (lista.length || !bezEfektuOpis ? "" : `<p><em>${esc(L("EL.Wiara.bezEfektu"))}</em></p>`);
   return naCzat(html, { aktor, nakladanie: lista.length ? lista : null });
 }

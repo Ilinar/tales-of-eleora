@@ -960,7 +960,6 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Królowa Kikimor w walce: w kolejce są dwie jej tury, druga z dopiskiem „(druga tura)” i inicjatywą o 10 mniejszą.
       Rzut inicjatywy za pierwszą ustawia obie, a usunięcie pierwszej usuwa drugą.
 - [ ] Tabela ran, nogi 3–5: czat podaje Kalectwo: Podcięta Stopa, Okulawienie albo Utrata Nogi.
-- [ ] Maść z Zakrzypu: leczy 3 dodatkowe punkty Zdrowia i podczas tego Odpoczynku nie leczy Zatruć.
 
 ### Bestiariusz (sprawdzone automatem; sprawdźcie przy stole, czy w grze działa tak samo)
 
@@ -1017,6 +1016,19 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
       postaci jej nie ma.
 - [ ] Okno atutu albo zdolności: przy efektach Pula, Broń, Stan, Statystyka i Ochrona jest wybór „Działa u”
       (Właściciela albo Towarzysza).
+
+### Poprawki po testach automatem (jeszcze niesprawdzone w Foundry)
+
+- [ ] Atak Lwa, Wargina, Krugara albo Kruka na cel, który ma jakiekolwiek obrażenia Fizyczne albo Obuchowe, ma już
+      zaznaczone „Łaknienie Krwi” (+1 kość); na cel bez obrażeń pozycja jest pusta.
+- [ ] Maść z Zakrzypu: postać ma maść (ilość 2) i 5 obrażeń Fizycznych. W oknie Odpoczynku jest pozycja „Maść
+      z Zakrzypu (sztuk: 2)”; zaznaczcie ją i rzućcie. Przycisk na karcie leczy sukcesy + 3, a maści zostaje 1 (czat
+      pisze „zostało: 1”). Zamknięcie okna bez rzutu niczego nie zabiera. Przy ilości 0 maść jest w oknie, ale nie ubywa.
+- [ ] Scena w stopach (pole = 5 ft): atak bronią dystansową na cel 20 pól dalej liczy 20 m, a nie 100. Tak samo
+      premie „za każdy metr” przebyty w turze.
+- [ ] Postać z Rozproszeniem, która stoi tylko na linii strzału Na Przestrzał, nie traci znacznika.
+- [ ] Ustawienie świata „System nakłada sam”: udana modlitwa Wiary i formuła Arkanów nakładają swoje efekty na
+      zaznaczone cele same, z liczbą Wzmocnień z rzutu.
 
 ## Czego jeszcze nie ma
 

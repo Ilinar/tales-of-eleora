@@ -137,6 +137,9 @@ test("Tarcze: premia tarczy zastępuje podstawę 1 w Zasłonie i Parowaniu", () 
   assert.deepEqual(migrujTarcze({ zaslona: 1, parowanie: 3 }), { zaslona: 1, parowanie: 3 });
   assert.deepEqual(migrujTarcze({ zaslona: 0, parowanie: 0 }), { zaslona: 0, parowanie: 0 });
   assert.deepEqual(migrujTarcze({ nazwa: "częściowa zmiana" }), { nazwa: "częściowa zmiana" });
+  // Tarcza bez pola Parowania: brak pola działa jak 0, więc dostaje premię Zasłony.
+  assert.deepEqual(migrujTarcze({ zaslona: 2 }), { zaslona: 2, parowanie: 2 });
+  assert.deepEqual(migrujTarcze({ zaslona: 2, parowanie: undefined }), { zaslona: 2, parowanie: 2 });
 });
 
 import { SYSTEM_ID } from "../module/config.mjs";

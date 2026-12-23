@@ -229,6 +229,28 @@ export function razyDlaCelu({ zKarty = null, ramka = null, reczne = null } = {})
 }
 
 /**
+ * Czy liczbę „ile razy” znamy bez człowieka: z karty (Zaliczenia, Wzmocnienia, przebicia) albo zapisaną przy rzucie
+ * w danych ramki (`razy`: Wzmocnienia słowa Arkanów, Wzmocnienia z sukcesów Wiary). Pole „Ile razy” może ją jeszcze
+ * podnieść (darmowe Wzmocnienia), a wtedy mocniejszy wynik nakłada się ponownie.
+ * @param {{reczny?: boolean}} p  wynik razyDlaCelu
+ * @param {{razy?: number|null}|null} [ramka]  dane ramki „Nałóż”
+ */
+export const razyZnane = (p, ramka = null) => !p?.reczny || Number.isInteger(ramka?.razy);
+
+/**
+ * Czy efekt z wiadomości nakłada się sam (ustawienie świata „System nakłada sam”). Nie nakłada się: sam opis wysłany
+ * na czat (wiadomość bez karty testu i bez znacznika `uzycie`), efekt pusty po przeliczeniu i efekt, którego liczbę
+ * „ile razy” zna tylko człowiek. Karty po udanej Inkantacji Arkanów i Wiary (bez karty testu) mają znacznik `uzycie`.
+ * @param {object} ramka  dane ramki „Nałóż”
+ * @param {{reczny?: boolean, pusty?: boolean}} p  wynik przeliczenia dla celu
+ * @param {{karta?: boolean}} [o]  `karta`: wiadomość ma kartę testu (rzut)
+ */
+export function nakladaSamo(ramka, p, { karta = false } = {}) {
+  if (!karta && !ramka?.uzycie) return false;
+  return !p?.pusty && razyZnane(p, ramka);
+}
+
+/**
  * Efekt z rosnącą częścią pomnożoną `razy` razy. Przy 0 rosnące wpisy odpadają, poziom stanu nie przekracza limitu.
  * Obrażenia i leczenie z `rosnie` mnożą się tak samo. Wynik nie ma pola `rosnie`: na karcie celu są gotowe liczby.
  * @param {{efekty?: object[], stany?: object[], obrazenia?: object[]}} d

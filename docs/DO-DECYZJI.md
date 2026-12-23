@@ -11,6 +11,12 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 - **Wiara, Wzmocnienia po rzucie**: liczbę Wzmocnień i „Nałóż” pokazuje druga karta pod kartą testu. Inna możliwość:
   „Nałóż” na samej karcie testu. Zmiana: `inkantujModlitwe` i `kartaWiary` w `module/walka/wiara.mjs`.
+- **„System nakłada sam” przy Arkanach i Wierze**: karta Wiary (powstaje tylko po udanej Inkantacji) i karta efektów
+  formuły nakładają efekty na zaznaczone cele same, z liczbą Wzmocnień z rzutu. Karta formuły nakłada też efekty słów
+  nieudanych, bo nieudane słowo i tak działa. Darmowe Wzmocnienia gracz dopisuje potem w polu „Ile razy”, a przycisk
+  nakłada mocniejszy wynik jeszcze raz. Inne możliwości: tylko słowa udane albo efekty rosnące ze Wzmocnieniami
+  zawsze do kliknięcia. Zmiana: `kartaEfektow` w `module/walka/arkana.mjs`, `kartaWiary` w `module/walka/wiara.mjs`,
+  `nakladaSamo` w `module/rules/efekty-czasowe.mjs`.
 - **Doksologia przy niepasujących Wezwaniach**: przycisk działa zawsze, okno testu ostrzega. Inna możliwość: przycisk
   wyłączony. Zmiana: `templates/actor/czesci/magia-wiara.hbs`.
 - **Wezwanie bez Inwokacji** zaczyna Litanię, z ostrzeżeniem w oknie. Inna możliwość: nie zaczyna jej. Zmiana:
@@ -135,6 +141,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   ostatnim. Zmiana: `dodajCelowanieWielu` w `module/rules/celowanie.mjs`.
 - **Krwiopijca**: pozycja „Łaknienie Krwi” w oknie ataku z liczbą, którą gracz zmienia sam. Inna możliwość: licznik
   premii na broni, który system prowadzi sam. Zmiana: `content/bron/artefakty/krwiopijca.md` i kod broni.
+- **„Zraniony przeciwnik” w Łaknieniu Krwi** (Lew, Wargin, Krugar, Kruk): cel ma jakiekolwiek obrażenia Fizyczne albo
+  Obuchowe, a okno ataku zaznacza wtedy pozycję samo. Inna możliwość: tylko cel z Krwawieniem, jak u Warga. Zmiana:
+  `maRany` w `module/rules/rany.mjs` albo pole `gdy` w plikach tych bestii (`celKrwawi` zamiast `celZraniony`).
 - **Inny koszt działania** (Przemowa, Bez Słów, Odruch i inne ulgi): ulga bez warunku zaznacza się sama, a gracz
   może ją odznaczyć; ulga z warunkiem („po Przygotowaniu”, „na końcu tury”) czeka na zaznaczenie. System liczy
   wykonania działania w turze, a nie użyte ulgi: gdy gracz odznaczy Przemowę przy pierwszym Okrzyku, drugi Okrzyk nie

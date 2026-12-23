@@ -8,6 +8,7 @@ import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, puleIPoziomy, wiers
   wierszeTrudnosciZAtutow, trudnoscPoAtutach, napisTrudnosci, karaCiemnosci, wlaczWarunki } from "../rules/atuty.mjs";
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
 import { odnowPoOdpoczynku } from "../rules/heroizm.mjs";
+import { masciOdpoczynku, wybraneMasci } from "../rules/odpoczynek.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { efektyRzutu } from "../rules/towarzysze.mjs";
 import { dodajLiczbyPolozenia } from "../rules/polozenie.mjs";
@@ -171,11 +172,12 @@ export async function testUmiejetnosci(aktor, umiejetnosc, { szybki = false, spo
   });
 }
 
-export async function testAtrybutu(aktor, atrybut, { szybki = false, dodatki = {}, domyslnaTrudnosc = 0, podtytul = "" } = {}) {
+/** Test atrybutu; `wiersze`: dodatkowe pozycje okna (Odpoczynek: receptury), `przedRzutem` jak w przeprowadzTest. */
+export async function testAtrybutu(aktor, atrybut, { szybki = false, dodatki = {}, domyslnaTrudnosc = 0, podtytul = "", wiersze = [], przedRzutem = null } = {}) {
   return przeprowadzTest(aktor, {
     tytul: game.i18n.localize(ATRYBUTY[atrybut].etykieta),
     podtytul: podtytul || game.i18n.localize("EL.Test.samAtrybut"), domyslnaTrudnosc,
-    wiersze: wierszeTestu(aktor, { atrybut }),
+    wiersze: [...wierszeTestu(aktor, { atrybut }), ...wiersze], przedRzutem,
     szybki, spor: dodatki.odpoczynek ? null : kluczTestu({ atrybut }),
     dodatki: { test: { atrybut, umiejetnosc: null }, ...dodatki }
   });
@@ -233,14 +235,31 @@ export async function testSpecjalny(aktor, indeks, { szybki = false } = {}) {
 }
 
 /**
- * Odpoczynek: kasuje Obuchowe, test Krzepy; karta pokazuje przycisk „Wylecz N Fizycznych” (N = sukcesy).
+ * Odpoczynek: kasuje Obuchowe, test Krzepy; karta pokazuje przycisk „Wylecz N Fizycznych” (N = sukcesy + premia receptur).
  * Założenie do potwierdzenia z autorem: każdy sukces leczy 1 obrażenie Fizyczne.
  * Odnawia też Kości Brawury (do limitu) i co drugi Odpoczynek Łzy Svara (licznik we fladze `odpoczynkiLez`).
+ * Receptury z polem `odpoczynek` (Maść z Zakrzypu) są pozycjami okna do zaznaczenia: leczenie jest większe o ich
+ * premię (karta.odpoczynek.premia), a każdej zaznaczonej ubywa jedna sztuka po teście (rules/odpoczynek.mjs).
  * Wszystko to dopiero po odbytym teście: zamknięte okno testu niczego nie zmienia.
  */
 export async function odpoczynek(aktor) {
-  const wynik = await testAtrybutu(aktor, "krzepa", { dodatki: { odpoczynek: true, tytul: game.i18n.localize("EL.Odpoczynek.tytul") } });
+  const wiersze = masciOdpoczynku(aktor.items.contents).map(m => ({
+    etykieta: m.ilosc > 0 ? game.i18n.format("EL.Odpoczynek.masc", { nazwa: m.nazwa, ile: m.ilosc }) : m.nazwa,
+    wartosc: 0, aktywne: false, mascOdpoczynku: m, opis: game.i18n.format("EL.Odpoczynek.mascOpis", { ile: m.premia })
+  }));
+  // Premię zaznaczonych receptur karta dostaje w przedRzutem, zanim powstanie (pole `odpoczynek` jest obiektem).
+  const naKarte = { premia: 0 };
+  let wybrane = null;
+  const wynik = await testAtrybutu(aktor, "krzepa", { wiersze,
+    przedRzutem: wybor => { wybrane = wybraneMasci(wybor.wiersze); naKarte.premia = wybrane.premia; },
+    dodatki: { odpoczynek: naKarte, tytul: game.i18n.localize("EL.Odpoczynek.tytul") } });
   if (!wynik) return wynik;
+  // Maść zużywa się przy teście, nie przy kliknięciu leczenia.
+  for (const z of wybrane?.zmiany ?? []) {
+    await aktor.items.get(z.id)?.update({ "system.ilosc": z.ilosc });
+    await naCzat(`<p>${foundry.utils.escapeHTML([game.i18n.format("EL.Odpoczynek.zuzyte", { nazwa: z.nazwa }),
+      game.i18n.format("EL.Preparat.zostalo", { ile: z.ilosc })].join(" · "))}</p>`, { aktor });
+  }
   const odnowa = odnowPoOdpoczynku(aktor.system.heroizm, aktor.getFlag(SYSTEM_ID, "odpoczynkiLez") ?? 0);
   await aktor.update({ "system.zdrowie.obuchowe": 0, ...odnowa.zmiany, [`flags.${SYSTEM_ID}.odpoczynkiLez`]: odnowa.licznik });
   const wrocilo = [odnowa.brawura && "EL.Zasob.odnowionaBrawura", odnowa.lzy && "EL.Zasob.odnowioneLzy"].filter(Boolean);

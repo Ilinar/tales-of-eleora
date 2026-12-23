@@ -16,6 +16,7 @@ import { wydajHeroizm, wydajZasob } from "../rules/heroizm.mjs";
 import { wykonaj, zarejestruj } from "./socket.mjs";
 import { poTrafieniu } from "../walka/pamiec.mjs";
 import { obrazeniaNaLinii, obrazeniaAtakuNaWylot } from "../rules/linia.mjs";
+import { leczenieOdpoczynku } from "../rules/odpoczynek.mjs";
 
 const SZABLON = `systems/${SYSTEM_ID}/templates/czat/karta.hbs`;
 
@@ -172,7 +173,9 @@ function kontekst(karta) {
     moznaWesprzec: moznaWesprzec(karta),
     pokazTrudnosc: karta.trudnosc > 0,
     rodzajObrona: karta.rodzaj === "obrona",
-    trybProg: karta.trybProg
+    trybProg: karta.trybProg,
+    // Odpoczynek: sukcesy + premia z zaznaczonych receptur (Maść z Zakrzypu).
+    ...(karta.odpoczynek ? { leczenie: leczenieOdpoczynku(ocena.sukcesy, karta.odpoczynek) } : {})
   };
   // Okrzyk „przebicia”: zamiast Zaliczeń z sukcesów karta pokazuje przebicia każdego celu sporu.
   if (karta.okrzyk?.przebicia) ctx.przebiciaOkrzyku = true;
@@ -554,7 +557,7 @@ async function obsluzAkcje(message, d, ev) {
     case "wylecz": {
       const aktor = await fromUuid(karta.aktor);
       if (!aktor?.isOwner || karta.wyleczono) return;
-      const ile = ocenKarte(karta).sukcesy;
+      const ile = leczenieOdpoczynku(ocenKarte(karta).sukcesy, karta.odpoczynek);
       await aktor.update({ "system.zdrowie.fizyczne": Math.max(0, aktor.system.zdrowie.fizyczne - ile) });
       return zmienKarte(message, { typ: "wyleczono" });
     }

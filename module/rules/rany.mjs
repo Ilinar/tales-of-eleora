@@ -27,6 +27,14 @@ export function byloFizyczne(obrazenia = []) {
   return obrazenia.some(o => o.typDocelowy === "fizyczne" && o.wynik > 0);
 }
 
+/**
+ * Czy postać albo bestia jest zraniona (warunek `celZraniony`, Łaknienie Krwi): ma jakiekolwiek obrażenia Fizyczne
+ * albo Obuchowe. Bez danych (brak celu) nie jest.
+ */
+export function maRany(system) {
+  return (Number(system?.zdrowie?.fizyczne) || 0) > 0 || (Number(system?.zdrowie?.obuchowe) || 0) > 0;
+}
+
 /** Najniższe Zdrowie w czasie umierania (do wiersza tabeli ran, nawet gdy postać została potem uleczona). */
 export function najnizszeZdrowie(dotychczas, teraz) {
   return Math.min(dotychczas ?? teraz, teraz);

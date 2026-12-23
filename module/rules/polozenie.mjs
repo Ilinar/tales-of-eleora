@@ -73,6 +73,18 @@ export function metryNaPoleSceny(odleglosc, jednostki) {
   return d > 0 && JEDNOSTKI_METRY.includes(String(jednostki ?? "").trim().toLowerCase()) ? d : 1;
 }
 
+/**
+ * Odległość zmierzona w jednostkach sceny (canvas.grid.measurePath(...).distance) w metrach: liczba pól (odległość
+ * przez odległość jednego pola) razy metry na pole (metryNaPoleSceny). Scena w stopach (pole 5 ft): 30 ft = 6 pól = 6 m.
+ * @param {number} odleglosc  odległość w jednostkach sceny
+ * @param {number} pole       odległość jednego pola (grid.distance)
+ * @param {string} jednostki  jednostki sceny (grid.units)
+ */
+export function metryZJednostekSceny(odleglosc, pole, jednostki) {
+  const p = n(pole) > 0 ? n(pole) : 1;
+  return n(odleglosc) / p * metryNaPoleSceny(pole, jednostki);
+}
+
 /** Pola na metry (zwykle 1 pole = 1 m; skalę podaje scena, metryNaPoleSceny). */
 export const naMetry = (pola, siatka = {}) => n(pola) * (n(siatka.metryNaPole) || 1);
 

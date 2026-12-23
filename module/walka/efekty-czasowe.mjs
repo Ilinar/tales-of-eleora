@@ -5,7 +5,7 @@
 import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, STANY, TYPY_OBRAZEN, WARTOSCI_UZYWAJACEGO } from "../config.mjs";
 import {
   maCzasowy, poTurze, ktoOdlicza, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, przebicieSporuOkrzyku,
-  liczbaRazy, pomnozEfekt, warunekZAtaku, wartosciUzywajacego, koniecPrzyUzyciu, razyDlaCelu, obrazeniaNakladane
+  liczbaRazy, pomnozEfekt, warunekZAtaku, wartosciUzywajacego, koniecPrzyUzyciu, razyDlaCelu, obrazeniaNakladane, razyZnane, nakladaSamo
 } from "../rules/efekty-czasowe.mjs";
 import { policzObrazenia } from "../rules/obrazenia.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
@@ -161,11 +161,12 @@ const pustyEfekt = d => !d.efekty?.length && !d.stany?.length && !obrazeniaNakla
 /**
  * Efekt dla jednego celu po przeliczeniu rosnącej części według aktualnej karty (Zaliczenia, Wzmocnienia, przebicia).
  * `reczny`: karta nie mówi ile razy, więc liczy się liczba podana przez człowieka (`reczne`, bez niej 1).
- * `klucz`: zapis „już nałożono”, z mnożnikiem z karty, żeby mocniejszy wynik dało się nałożyć jeszcze raz.
- * @returns {{dane: object, razy: number|null, reczny: boolean, klucz: string, pusty: boolean}}
+ * `znany`: liczbę zna karta albo ramka (razyZnane), więc efekt może nałożyć się sam.
+ * `klucz`: zapis „już nałożono”, ze znanym mnożnikiem, żeby mocniejszy wynik dało się nałożyć jeszcze raz.
+ * @returns {{dane: object, razy: number|null, reczny: boolean, znany: boolean, klucz: string, pusty: boolean}}
  */
 function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
-  if (!rosnie(d)) return { dane: d, razy: null, reczny: false, klucz: kluczNalozenia(cel, nr), pusty: pustyEfekt(d) };
+  if (!rosnie(d)) return { dane: d, razy: null, reczny: false, znany: true, klucz: kluczNalozenia(cel, nr), pusty: pustyEfekt(d) };
   const karta = message?.getFlag(SYSTEM_ID, "karta") ?? null;
   const ocena = karta ? ocenKarte(karta) : null;
   let przebicie = null;
@@ -180,14 +181,15 @@ function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
   // Liczba zapisana w ramce (`razy`) wypełnia pole „Ile razy”, ale człowiek może ją poprawić.
   const { razy, reczny } = razyDlaCelu({ zKarty, ramka: d, reczne });
   const dane = pomnozEfekt(d, razy, STANY);
-  return { dane, razy, reczny, klucz: kluczNalozenia(cel, nr, reczny ? null : zKarty), pusty: pustyEfekt(dane) };
+  const znany = razyZnane({ reczny }, d);
+  return { dane, razy, reczny, znany, klucz: kluczNalozenia(cel, nr, znany ? razy : null), pusty: pustyEfekt(dane) };
 }
 
 /**
  * Czy efekt jest już na celu z wynikiem co najmniej takim jak teraz. Słabszy wynik po mocniejszym nie zastępuje
  * mocniejszego, a zapis bez mnożnika (bez części rosnącej, liczba wpisana ręcznie) wystarcza zawsze.
  */
-const zrobioneNa = (nalozono, p, cel, nr) => nalozonoCoNajmniej(nalozono, cel, nr, p.reczny ? null : p.razy);
+const zrobioneNa = (nalozono, p, cel, nr) => nalozonoCoNajmniej(nalozono, cel, nr, p.znany ? p.razy : null);
 
 /**
  * Prośby idą po kolei, a jedna wiadomość nakłada efekt na dany cel tylko raz (dwuklik nie podwaja stanów).
@@ -362,12 +364,13 @@ async function nalozSamo(message) {
   if (!game.user.isActiveGM || game.settings.get(SYSTEM_ID, "nakladanieEfektow") !== "samo") return;
   const karta = message.getFlag(SYSTEM_ID, "karta") ? kartaZWiadomosci(message) : null;
   for (const [nr, d] of daneZWiadomosci(message).entries()) {
-    // Sam opis wysłany na czat to jeszcze nie użycie.
+    // Sam opis wysłany na czat to jeszcze nie użycie (karty Arkanów i Wiary mają znacznik `uzycie`).
     if (!karta && !d.uzycie) continue;
     for (const c of stanKarty(message, d).cele) {
-      // Ile razy wie tylko człowiek: efekt czeka na kliknięcie z wpisaną liczbą.
+      // Ile razy wie tylko człowiek: efekt czeka na kliknięcie z wpisaną liczbą. Liczba zapisana przy rzucie
+      // (Wzmocnienia słowa, Wiary) wystarcza (rules/efekty-czasowe.mjs → nakladaSamo).
       const p = przeliczDlaCelu(message, d, nr, c.aktor);
-      if (p.reczny || p.pusty) continue;
+      if (!nakladaSamo(d, p, { karta: !!karta })) continue;
       if (pierwszaProba(`${message.id}|${p.klucz}`)) await naloz({ wiadomosc: message.id, cel: c.aktor, nr, samo: true });
     }
   }
