@@ -1,0 +1,461 @@
+/**
+ * Obszary kładzione na mapie (config.OBSZARY): gracz bierze kształt z karty czatu albo z karty postaci i kładzie go na
+ * scenie jako Region Foundry. W trakcie kładzenia żetony w środku stają się celami (jak klawisz T), a obszar zostaje
+ * na mapie. System nic nie nakłada sam: efekt nakłada przycisk „Nałóż” (śledzi, nie blokuje).
+ *
+ * Kładzenie korzysta z wbudowanego w Foundry v14 kładzenia Regionu (canvas.regions.placeRegion): ruch myszy przesuwa
+ * kształt z przyciąganiem do siatki, kółko obraca, lewy przycisk kładzie, prawy anuluje. Region bez zachowań może
+ * utworzyć gracz (prawo REGION_CREATE); bez tego prawa prośba idzie do aktywnego MG (czat/socket.mjs).
+ * Czas: na początku tury tego, kto położył obszar, aktywny MG odlicza tury i usuwa skończone obszary z wpisem w czacie
+ * (walka/walka.mjs → odliczObszaryTury). Obszar bez czasu (Mina, Sztandar) zostaje, aż ktoś go usunie.
+ *
+ * Rodzaje dopisują swoje działanie hakami (walka/obszary-haki.mjs), a obliczenia są w rules/obszary.mjs.
+ */
+import { SYSTEM_ID, OBSZARY } from "../config.mjs";
+import { SIATKA_KWADRATOWA } from "../rules/polozenie.mjs";
+import {
+  FLAGA_OBSZARU, rozmiarObszaru, strefyObszaru, czasObszaru, ksztaltObszaru, ksztaltyStref, flagaObszaru, odliczObszary,
+  srodekKsztaltu, strefaCelu
+} from "../rules/obszary.mjs";
+import { puleAtrybutow } from "../rules/atuty.mjs";
+import { siatkaSceny, prostokat } from "./polozenie.mjs";
+import { naCzat } from "../czat/wiadomosci.mjs";
+import { wykonaj, zarejestruj } from "../czat/socket.mjs";
+import { hakiObszaru } from "./obszary-haki.mjs";
+
+const L = k => game.i18n.localize(k);
+const F = (k, d) => game.i18n.format(k, d);
+const e = s => foundry.utils.escapeHTML(String(s ?? ""));
+
+/** Ścieżka liczby tur we flagach Regionu (zmiana bez nadpisywania reszty flagi). */
+const POLE_TUR = `flags.${SYSTEM_ID}.${FLAGA_OBSZARU}.tury`;
+
+/* ---------- Odczyt: obszary, żetony, strefy (dla innych partii) ---------- */
+
+/** Flaga obszaru z Regionu (null: Region bez obszaru systemu). */
+export const flagaRegionu = region => region?.getFlag?.(SYSTEM_ID, FLAGA_OBSZARU) ?? region?.flags?.[SYSTEM_ID]?.[FLAGA_OBSZARU] ?? null;
+
+/**
+ * Obszary systemu na scenie, opcjonalnie tylko danego rodzaju i postaci.
+ * @param {{rodzaj?: string|string[], aktor?: Actor|string}} [o]  `aktor`: postać albo jej uuid
+ * @param {Scene} [scena]  domyślnie bieżąca scena
+ * @returns {RegionDocument[]}
+ */
+export function obszaryNaScenie({ rodzaj = null, aktor = null } = {}, scena = canvas?.scene) {
+  const rodzaje = rodzaj ? [rodzaj].flat() : null;
+  const uuid = typeof aktor === "string" ? aktor : aktor?.uuid ?? null;
+  return (scena?.regions?.contents ?? []).filter(r => {
+    const f = flagaRegionu(r);
+    return f && (!rodzaje || rodzaje.includes(f.rodzaj)) && (!uuid || f.aktor === uuid);
+  });
+}
+
+/** Obszary postaci na bieżącej scenie (panel „Obszary na mapie”). */
+export const obszaryPostaci = (aktor, scena = canvas?.scene) => aktor ? obszaryNaScenie({ aktor }, scena) : [];
+
+/** Dokument żetonu z żetonu na mapie albo z dokumentu. */
+const dokumentZetonu = t => t?.document ?? t;
+
+/**
+ * Żetony stojące w obszarze (dokumenty żetonów tej samej sceny). Region może być niezapisany (podgląd przy kładzeniu).
+ * @param {RegionDocument} region
+ * @param {{widoczne?: boolean}} [o]  `widoczne`: bez żetonów ukrytych przez MG
+ * @returns {TokenDocument[]}
+ */
+export function zetonyWObszarze(region, { widoczne = false } = {}) {
+  const scena = region?.parent;
+  if (!scena) return [];
+  return scena.tokens.contents.filter(t => (!widoczne || !t.hidden) && wObszarze(t, region));
+}
+
+/** Czy żeton stoi w Regionie (błąd Foundry przy innej scenie znaczy „nie”). */
+function wObszarze(token, region) {
+  try { return token.parent === region.parent && token.testInsideRegion(region); } catch { return false; }
+}
+
+/**
+ * Obszar danego rodzaju, w którym stoi żeton (np. Ostrze Pyłu: atakujący w Pyle), albo null.
+ * @param {Token|TokenDocument} zeton
+ * @param {string|string[]} rodzaj
+ * @param {{aktor?: Actor|string}} [o]  tylko obszary tej postaci
+ */
+export function obszarZetonu(zeton, rodzaj, { aktor = null } = {}) {
+  const d = dokumentZetonu(zeton);
+  if (!d?.parent) return null;
+  return obszaryNaScenie({ rodzaj, aktor }, d.parent).find(r => wObszarze(d, r)) ?? null;
+}
+
+/** Czy żeton stoi w obszarze danego rodzaju. */
+export const zetonWObszarze = (zeton, rodzaj, o = {}) => !!obszarZetonu(zeton, rodzaj, o);
+
+/** Siatka do kształtów obszaru: siatka sceny (walka/polozenie.mjs) z rozmiarem pola i kształtem pola środka. */
+export function siatkaObszaru() {
+  const s = siatkaSceny() ?? { typ: SIATKA_KWADRATOWA, metryNaPole: 1 };
+  const T = CONST.TOKEN_SHAPES;
+  return { ...s, rozmiar: canvas.grid.size, ksztaltPola: s.typ === SIATKA_KWADRATOWA ? T.RECTANGLE_1 : T.ELLIPSE_1 };
+}
+
+/**
+ * Strefa, w której stoi żeton (1 = najbliższa środka), albo 0 poza strefami. Środek z pierwszego kształtu Regionu,
+ * więc obszar przesunięty na mapie (albo przypięty do żetonu) liczy się z nowego miejsca.
+ * @param {RegionDocument} region
+ * @param {Token|TokenDocument} zeton
+ */
+export function strefaZetonu(region, zeton) {
+  const f = flagaRegionu(region);
+  const ksztalt = region?.shapes?.[0];
+  if (!f?.strefy?.length || !ksztalt) return 0;
+  const siatka = siatkaObszaru();
+  const dane = typeof ksztalt.toObject === "function" ? ksztalt.toObject() : ksztalt;
+  return strefaCelu(prostokat(dokumentZetonu(zeton), siatka), srodekKsztaltu(dane, siatka.rozmiar), f.strefy, siatka);
+}
+
+/**
+ * Żetony w obszarze ze strefą każdego (Petarda: kto w której strefie), od najbliższej strefy.
+ * @returns {{zeton: TokenDocument, strefa: number}[]}
+ */
+export function zetonyWStrefach(region, o = {}) {
+  return zetonyWObszarze(region, o).map(zeton => ({ zeton, strefa: strefaZetonu(region, zeton) }))
+    .sort((a, b) => (a.strefa || 99) - (b.strefa || 99));
+}
+
+/** Zaznacz jako cele żetony w obszarze (widoczne dla tego użytkownika). Region musi leżeć na bieżącej scenie. */
+export function zaznaczZetonyObszaru(region) {
+  if (!canvas?.ready || region?.parent !== canvas.scene) return [];
+  const ids = canvas.tokens.placeables.filter(t => t.visible && wObszarze(t.document, region)).map(t => t.id);
+  canvas.tokens.setTargets(ids);
+  return ids;
+}
+
+/* ---------- Kładzenie ---------- */
+
+/** Właściciele obszaru: kto kładzie i kto ma postać (panel „+1 runda” i „Usuń” działa bez MG). */
+function wlasnoscObszaru(aktor) {
+  const W = CONST.DOCUMENT_OWNERSHIP_LEVELS;
+  const w = { default: W.NONE, [game.user.id]: W.OWNER };
+  for (const u of game.users) if (!u.isGM && aktor?.testUserPermission?.(u, "OWNER")) w[u.id] = W.OWNER;
+  return w;
+}
+
+/** Okienko przed kładzeniem: rozmiar (albo strefy) i czas, do zmiany. Null po zamknięciu. */
+async function oknoObszaru(dane) {
+  const cfg = OBSZARY[dane.rodzaj];
+  const pole = (nazwa, etykieta, wartosc, krok = 0.5) =>
+    `<div class="form-group"><label>${e(etykieta)}</label><input type="number" name="${nazwa}" value="${wartosc}" min="0" step="${krok}"></div>`;
+  const rozmiar = dane.strefy.length
+    ? dane.strefy.map((m, i) => pole(`strefa${i}`, F("EL.Obszar.strefa", { nr: i + 1 }), m)).join("")
+    : pole("metry", L(["stozek", "linia"].includes(cfg.ksztalt) ? "EL.Obszar.dlugosc" : "EL.Obszar.promien"), dane.metry);
+  const content = `<p class="wskazowka">${e(L("EL.Obszar.jakKlasc"))}</p>${rozmiar}${pole("tury", L("EL.Obszar.tury"), dane.tury, 1)}`;
+  const liczba = (v, d) => { const x = Number(v); return Number.isFinite(x) && x >= 0 ? x : d; };
+  return foundry.applications.api.DialogV2.wait({
+    window: { title: dane.nazwa },
+    content,
+    buttons: [{
+      action: "ok", label: L("EL.Obszar.poloz"), default: true,
+      callback: (ev, przycisk) => {
+        const f = przycisk.form.elements;
+        const strefy = dane.strefy.map((m, i) => liczba(f[`strefa${i}`]?.value, m));
+        return { ...dane, strefy, metry: strefy.length ? Math.max(...strefy) : liczba(f.metry?.value, dane.metry), tury: Math.floor(liczba(f.tury?.value, dane.tury)) };
+      }
+    }],
+    rejectClose: false
+  });
+}
+
+/**
+ * Połóż obszar na bieżącej scenie: okienko rozmiaru, kładzenie myszą (albo od razu wokół żetonu `przypnij`), zapis
+ * Regionu, zaznaczenie żetonów w środku i hak `poPolozeniu` rodzaju.
+ * @param {Actor|null} aktor  postać, do której należy obszar (panel na jej karcie, tury liczy jej tura)
+ * @param {object} o
+ * @param {string} o.rodzaj  klucz config.OBSZARY
+ * @param {string} [o.nazwa]  nazwa obszaru (domyślnie nazwa rodzaju), np. „Pył Oślepiający”
+ * @param {string} [o.zrodlo]  skąd obszar (zdolność, receptura) — opis w panelu i w czacie
+ * @param {object|object[]} [o.nakladanie]  dane przycisków „Nałóż” (efekty-czasowe.mjs → daneNakladania), bez celów
+ * @param {number|null} [o.metry]  podstawowy rozmiar zamiast domyślnego (stożek: sukcesy); premie z efektów dochodzą
+ * @param {number} [o.poziom]  poziom zdolności dla rozmiaru według poziomu (Sztandar)
+ * @param {number|null} [o.tury]  czas zamiast liczonego z OBSZARY i efektów
+ * @param {TokenDocument|null} [o.przypnij]  żeton: emanacja wokół niego, przypięta (jedzie z nim), bez kładzenia myszą
+ * @param {boolean} [o.pytaj]  okienko rozmiaru przed kładzeniem
+ * @param {string} [o.uzywajacy]  uuid postaci, której tura odlicza czas (domyślnie `aktor`)
+ * @param {object} [o.dodatki]  dodatkowe pola flagi (np. `wiadomosc`: id karty czatu, z której położono obszar)
+ * @returns {Promise<RegionDocument|null>}  null: anulowano albo MG nie utworzył obszaru
+ */
+export async function polozObszar(aktor, { rodzaj, nazwa = "", zrodlo = "", nakladanie = [], metry = null, poziom = 0, tury = null, przypnij = null,
+  pytaj = true, uzywajacy = "", dodatki = {}, rotacja = 0 } = {}) {
+  const cfg = OBSZARY[rodzaj];
+  if (!cfg) return null;
+  if (!canvas?.ready || !canvas.scene) {
+    ui.notifications.warn(L("EL.Obszar.brakSceny"));
+    return null;
+  }
+  const efekty = aktor?.system?.atuty ?? [];
+  const pule = aktor?.system ? puleAtrybutow(aktor.system) : {};
+  let dane = {
+    rodzaj, nazwa: nazwa || L(cfg.etykieta), zrodlo, nakladanie: [nakladanie].flat().filter(Boolean), poziom, przypnij, rotacja, dodatki,
+    metry: rozmiarObszaru(rodzaj, { efekty, pule, poziom, metry }), strefy: strefyObszaru(rodzaj, { efekty, pule }),
+    tury: tury ?? czasObszaru(rodzaj, { efekty, pule })
+  };
+  if (pytaj) {
+    dane = await oknoObszaru(dane);
+    if (!dane) return null;
+  }
+  const haki = hakiObszaru(rodzaj);
+  if (haki.przedPolozeniem) {
+    dane = await haki.przedPolozeniem(dane, aktor);
+    if (!dane) return null;
+  }
+
+  const siatka = siatkaObszaru();
+  const zeton = dane.przypnij ? dokumentZetonu(dane.przypnij) : null;
+  const flaga = flagaObszaru({
+    aktor: aktor?.uuid ?? "", nazwa: dane.nazwa, rodzaj, zrodlo: dane.zrodlo, nakladanie: dane.nakladanie, tury: dane.tury,
+    uzywajacy: uzywajacy || aktor?.uuid || "", strefy: dane.strefy, metry: dane.metry, klucz: foundry.utils.randomID(), dodatki: dane.dodatki
+  });
+  const ksztalt = ksztaltObszaru({ ksztalt: zeton ? "emanacja" : cfg.ksztalt, metry: dane.metry, kat: cfg.kat, szerokosc: cfg.szerokosc, rotacja: dane.rotacja },
+    siatka, zeton ? { zeton: zeton._source ?? zeton } : {});
+  const poziomSceny = canvas.level?.id ?? null;
+  const dokument = {
+    name: dane.nazwa, color: cfg.kolor, shapes: [ksztalt], visibility: CONST.REGION_VISIBILITY.ALWAYS, highlightMode: "shapes",
+    displayMeasurements: false, ownership: wlasnoscObszaru(aktor), flags: { [SYSTEM_ID]: { [FLAGA_OBSZARU]: flaga } },
+    ...(zeton ? { attachment: { token: zeton.id }, hidden: !!zeton.hidden, ...(zeton.level ? { levels: [zeton.level] } : {}) }
+      : poziomSceny ? { levels: [poziomSceny] } : {})
+  };
+
+  let polozony = ksztalt;
+  if (!zeton) {
+    ui.notifications.info(L("EL.Obszar.jakKlasc"));
+    const podglad = await canvas.regions.placeRegion(dokument, {
+      create: false, allowRotation: ["stozek", "linia"].includes(cfg.ksztalt),
+      // Cele na żywo: żetony w podglądzie stają się zaznaczone.
+      onChange: ({ document }) => zaznaczZetonyObszaru(document)
+    });
+    if (!podglad) return null;
+    polozony = podglad.shapes[0]?.toObject?.() ?? podglad.toObject().shapes[0];
+  }
+  dokument.shapes = haki.ksztalty ? await haki.ksztalty(polozony, dane, siatka)
+    : dane.strefy.length ? ksztaltyStref(polozony, dane.strefy, siatka) : [polozony];
+
+  const region = await zapiszObszar(dokument);
+  if (!region) return null;
+  zaznaczZetonyObszaru(region);
+  if (haki.poPolozeniu) await haki.poPolozeniu(region, dane, aktor);
+  return region;
+}
+
+/** Czekające prośby do MG: klucz obszaru → funkcja, która dostaje utworzony Region. */
+const czekajace = new Map();
+const CZAS_PROSBY = 10000;
+
+/**
+ * Zapisz Region na bieżącej scenie: sam, gdy użytkownik ma prawo tworzyć Regiony, inaczej prośba do aktywnego MG
+ * i czekanie (do 10 s) na Region z tym samym kluczem.
+ */
+async function zapiszObszar(dane) {
+  const scena = canvas.scene;
+  const klasa = CONFIG.Region.documentClass;
+  if (klasa.canUserCreate(game.user)) return klasa.create(dane, { parent: scena });
+  if (!game.users.activeGM) {
+    ui.notifications.warn(L("EL.Uwaga.brakMG"));
+    return null;
+  }
+  const klucz = dane.flags[SYSTEM_ID][FLAGA_OBSZARU].klucz;
+  const czekaj = new Promise(resolve => {
+    czekajace.set(klucz, resolve);
+    setTimeout(() => { if (czekajace.delete(klucz)) resolve(null); }, CZAS_PROSBY);
+  });
+  ui.notifications.info(L("EL.Obszar.prosbaDoMG"));
+  await wykonaj("utworzObszar", { scena: scena.id, dane }, false);
+  const region = await czekaj;
+  if (!region) ui.notifications.warn(L("EL.Obszar.niePolozono"));
+  return region;
+}
+
+/** U MG: utwórz Region z prośby gracza. Tylko obszar systemu, bez zachowań (zachowania tworzy wyłącznie MG). */
+async function utworzZProsby({ scena, dane }) {
+  const s = game.scenes.get(scena);
+  if (!s || !dane?.flags?.[SYSTEM_ID]?.[FLAGA_OBSZARU]) return;
+  await CONFIG.Region.documentClass.create({ ...dane, behaviors: [] }, { parent: s });
+}
+
+/* ---------- Panel „Obszary na mapie”: zmiany i nakładanie ---------- */
+
+/** Zmień czas albo usuń obszar: sam właściciel Regionu, inaczej prośba do MG. */
+async function zmienObszar(region, zmiana) {
+  const dane = { scena: region.parent.id, id: region.id, ...zmiana };
+  return wykonaj("zmienObszar", dane, region.isOwner);
+}
+
+/** Obsługa zmiany (u właściciela albo u MG). MG sprawdza, czy proszący ma postać obszaru. */
+async function zmienZProsby({ scena, id, tury = null, usun = false }, nadawca) {
+  const region = game.scenes.get(scena)?.regions.get(id);
+  const f = flagaRegionu(region);
+  if (!f) return;
+  const kto = game.users.get(nadawca);
+  if (kto && !kto.isGM && !region.testUserPermission(kto, "OWNER") && !fromUuidSync(f.aktor, { strict: false })?.testUserPermission?.(kto, "OWNER")) return;
+  if (usun) return region.delete();
+  if (Number.isFinite(tury)) return region.update({ [POLE_TUR]: Math.max(0, Math.floor(tury)) });
+}
+
+/** „+1 runda”: obszar trwa o jedną turę rzucającego dłużej (obszar bez czasu dostaje 1 turę). */
+export async function przedluzObszar(region, ile = 1) {
+  const f = flagaRegionu(region);
+  if (f) return zmienObszar(region, { tury: Math.max(0, (Number(f.tury) || 0) + ile) });
+}
+
+/** Usuń obszar z mapy. */
+export async function usunObszar(region) {
+  if (flagaRegionu(region)) return zmienObszar(region, { usun: true });
+}
+
+/**
+ * „Nałóż na zaznaczone”: efekty zapisane w obszarze na zaznaczone żetony. Wpis w czacie z przyciskami „Nałóż”
+ * (zostają jako ślad i do powtórki), a efekt od razu trafia na każdy zaznaczony cel (walka/efekty-czasowe.mjs).
+ */
+export async function nalozZObszaru(region) {
+  const f = flagaRegionu(region);
+  if (!f) return null;
+  if (!f.nakladanie?.length) return ui.notifications.warn(L("EL.Obszar.brakEfektu"));
+  const cele = [...game.user.targets].filter(t => t.actor);
+  if (!cele.length) return ui.notifications.warn(L("EL.Efekt.brakCelu"));
+  const aktor = fromUuidSync(f.aktor, { strict: false });
+  const naCele = cele.map(t => ({ aktor: t.actor.uuid, nazwa: t.name }));
+  const nakladanie = f.nakladanie.map(d => ({ ...d, cele: naCele }));
+  const message = await naCzat(`<p>${e(F("EL.Obszar.nakladanie", { nazwa: f.nazwa, cele: naCele.map(c => c.nazwa).join(", ") }))}</p>`,
+    { aktor: aktor ?? null, nakladanie });
+  if (!message) return null;
+  for (const nr of nakladanie.keys()) {
+    for (const t of cele) await wykonaj("nalozEfekt", { wiadomosc: message.id, cel: t.actor.uuid, nr }, !!t.actor.isOwner);
+  }
+  return message;
+}
+
+/**
+ * Obszary postaci na bieżącej scenie do panelu na karcie: nazwa, rodzaj, rozmiar, czas i czy ma co nakładać.
+ * @param {Actor} aktor
+ */
+export function daneObszarow(aktor) {
+  return obszaryPostaci(aktor).map(r => {
+    const f = flagaRegionu(r);
+    const cfg = OBSZARY[f.rodzaj] ?? {};
+    const rozmiar = f.strefy?.length ? `${f.strefy.join(" / ")} m` : `${f.metry} m`;
+    const czas = f.tury > 0 ? F("EL.Efekt.ileTur", { ile: f.tury }) : L("EL.Obszar.bezCzasu");
+    return { id: r.id, nazwa: r.name, rodzaj: cfg.etykieta ? L(cfg.etykieta) : f.rodzaj, kolor: r.color?.css ?? cfg.kolor ?? "", rozmiar, czas,
+      zrodlo: f.zrodlo, maNakladanie: (f.nakladanie?.length ?? 0) > 0, przypiety: !!r.attachment?.token };
+  });
+}
+
+/** Region obszaru z bieżącej sceny po id (przyciski panelu). */
+export const regionObszaru = id => canvas?.scene?.regions.get(id) ?? null;
+
+/** Okno wyboru rodzaju i kładzenie obszaru z karty postaci (bez efektu do nałożenia). */
+export async function polozZKarty(aktor) {
+  const opcje = Object.entries(OBSZARY).map(([k, c]) => `<option value="${k}">${e(L(c.etykieta))}</option>`).join("");
+  const rodzaj = await foundry.applications.api.DialogV2.wait({
+    window: { title: L("EL.Obszar.nowy") },
+    content: `<div class="form-group"><label>${e(L("EL.Obszar.rodzaj"))}</label><select name="rodzaj">${opcje}</select></div>`,
+    buttons: [{ action: "ok", label: L("EL.Obszar.dalej"), default: true, callback: (ev, przycisk) => przycisk.form?.elements.rodzaj?.value ?? null }],
+    rejectClose: false
+  });
+  if (!rodzaj) return null;
+  return polozObszar(aktor, { rodzaj, zrodlo: aktor?.name ?? "" });
+}
+
+/* ---------- Karta czatu: przycisk „Połóż obszar” ---------- */
+
+/**
+ * Dane przycisku „Połóż obszar” na karcie czatu: w `dodatki.obszar` testu, w `zdolnosc.obszar` ataku albo we flagach
+ * `obszar` wiadomości z naCzat (`flagi: { obszar }`).
+ * @param {Actor} aktor
+ * @param {{rodzaj: string, nazwa?: string, zrodlo?: string, nakladanie?: object|object[], metry?: number|null, poziom?: number}} o
+ */
+export function daneObszaruKarty(aktor, { rodzaj, nazwa = "", zrodlo = "", nakladanie = [], metry = null, poziom = 0 } = {}) {
+  if (!OBSZARY[rodzaj]) return null;
+  return { aktor: aktor.uuid, rodzaj, nazwa, zrodlo, metry, poziom,
+    nakladanie: [nakladanie].flat().filter(Boolean).map(({ cele, ...d }) => ({ ...d, cele: [] })) };
+}
+
+/** Hook renderChatMessageHTML: przycisk „Połóż obszar” dla tego, kto rzucał (i dla MG). */
+export function podepnijObszar(message, html) {
+  const o = message.getFlag(SYSTEM_ID, "karta")?.obszar ?? message.getFlag(SYSTEM_ID, "obszar");
+  if (!o?.rodzaj || !OBSZARY[o.rodzaj] || !message.isContentVisible) return;
+  const aktor = fromUuidSync(o.aktor, { strict: false });
+  if (!game.user.isGM && !aktor?.isOwner) return;
+  const div = document.createElement("div");
+  div.className = "eleora-nakladanie eleora-obszar";
+  const przyciski = document.createElement("div");
+  przyciski.className = "przyciski";
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = L("EL.Obszar.polozPrzycisk");
+  b.dataset.tooltip = L("EL.Obszar.polozOpis");
+  b.addEventListener("click", async ev => {
+    ev.preventDefault();
+    b.disabled = true;
+    try {
+      await polozObszar(aktor ?? null, { rodzaj: o.rodzaj, nazwa: o.nazwa, zrodlo: o.zrodlo, nakladanie: o.nakladanie ?? [], metry: o.metry ?? null,
+        poziom: o.poziom ?? 0, dodatki: { wiadomosc: message.id } });
+    } catch (err) { console.error(err); ui.notifications.error(err.message); } finally { b.disabled = false; }
+  });
+  przyciski.append(b);
+  div.append(przyciski);
+  (html.querySelector(".message-content") ?? html).append(div);
+}
+
+/* ---------- Czas ---------- */
+
+/**
+ * Początek tury postaci (woła aktywny MG, walka/walka.mjs): obszary, których czas liczy ta postać, tracą turę, a te,
+ * którym czas minął, znikają z mapy z wpisem w czacie (np. „pył się rozwiał”). Obszar bez czasu zostaje.
+ * @param {Actor} aktor
+ */
+export async function odliczObszaryTury(aktor) {
+  if (!game.user.isActiveGM || !aktor) return;
+  for (const scena of game.scenes) {
+    const obszary = scena.regions.contents.map(r => ({ id: r.id, flaga: flagaRegionu(r) })).filter(o => o.flaga);
+    const { zmiany, koniec } = odliczObszary(obszary, aktor.uuid);
+    for (const { id, tury } of zmiany) {
+      await scena.regions.get(id).update({ [POLE_TUR]: tury });
+    }
+    for (const id of koniec) {
+      const r = scena.regions.get(id);
+      const f = flagaRegionu(r);
+      const wlasny = await hakiObszaru(f.rodzaj).naKoniec?.(r);
+      const tekst = wlasny ?? F(OBSZARY[f.rodzaj]?.koniec ?? "EL.Obszar.koniec", { nazwa: r.name });
+      await r.delete();
+      await naCzat(`<p>${e(tekst)}</p>`, { aktor });
+    }
+  }
+}
+
+/* ---------- Rejestracja ---------- */
+
+/** Otwarte karty postaci obszaru odświeżają panel po zmianie Regionu; po zmianie sceny wszystkie karty postaci. */
+function odswiezKarty(uuid = null) {
+  for (const app of foundry.applications.instances.values()) {
+    const d = app.document;
+    if (!app.rendered || !(d instanceof Actor) || !["postac", "bn"].includes(d.type)) continue;
+    if (!uuid || d.uuid === uuid) app.render();
+  }
+}
+
+export function zarejestrujObszary() {
+  zarejestruj("utworzObszar", utworzZProsby);
+  zarejestruj("zmienObszar", zmienZProsby);
+  const poZmianie = region => {
+    const f = flagaRegionu(region);
+    if (f && region.parent === canvas?.scene) odswiezKarty(f.aktor);
+  };
+  Hooks.on("createRegion", region => {
+    poZmianie(region);
+    // Prośba do MG: Region z kluczem, na który czeka ten użytkownik.
+    const klucz = flagaRegionu(region)?.klucz;
+    const czeka = klucz && czekajace.get(klucz);
+    if (czeka) {
+      czekajace.delete(klucz);
+      czeka(region);
+    }
+  });
+  Hooks.on("updateRegion", poZmianie);
+  Hooks.on("deleteRegion", poZmianie);
+  Hooks.on("canvasReady", () => odswiezKarty());
+}

@@ -354,6 +354,50 @@ export const DARMOWE_ZA_REAKCJE = ["oznaczenieReakcja", "okrzykReakcja", "prepar
 export const PREPARATY_RZUCANE = ["pyl", "petarda", "raca"];
 
 /**
+ * Obszary kładzione na mapie (walka/obszary.mjs, obliczenia w rules/obszary.mjs). Strona zasad nie podaje rozmiarów
+ * i części czasów, więc liczby są tu, w jednym miejscu (wpis w docs/DO-DECYZJI.md); gracz zmienia rozmiar przy kładzeniu.
+ * - `ksztalt`: `kolo` (pole i pola w promieniu `metry`, na kratce kwadrat 3 × 3 przy 1 m), `emanacja` (wokół żetonu
+ *   postaci, jedzie razem z nim), `stozek` (od punktu, długość `metry`, kąt `kat`), `linia` (długość `metry`,
+ *   szerokość `szerokosc`);
+ * - `metry`: promień albo długość w metrach; `metryNaPoziom`: promień według poziomu zdolności (od najwyższego progu);
+ * - `strefy`: promienie stref w metrach od środka (Petarda: strefa 1 to pole wybuchu i sąsiednie); obszar ma promień
+ *   największej strefy;
+ * - `tury`: ile tur rzucającego trwa obszar; odlicza się na początku jego tury, 1 = do początku jego następnej tury,
+ *   0 = obszar zostaje, aż ktoś go usunie;
+ * - `premiaRozmiaru`, `premiaStref`, `premiaCzasu`: cel efektu `statystyka` postaci, który dodaje metry albo tury;
+ * - `kolor`: kolor obszaru na mapie; `koniec`: klucz wpisu w czacie, gdy czas minie.
+ */
+export const OBSZARY = {
+  pyl:      { ksztalt: "kolo", metry: 1, tury: 1, kolor: "#8f8a7a", premiaRozmiaru: "obszarPylu", premiaCzasu: "czasPylu",
+    etykieta: "EL.Obszar.Pyl.nazwa", koniec: "EL.Obszar.Pyl.koniec" },
+  oliwa:    { ksztalt: "kolo", metry: 1, tury: 3, kolor: "#e0601c", premiaRozmiaru: "obszarOliwy", premiaCzasu: "czasOliwy",
+    etykieta: "EL.Obszar.Oliwa.nazwa", koniec: "EL.Obszar.Oliwa.koniec" },
+  // Petarda wybucha od razu; obszar zostaje do początku następnej tury rzucającego, żeby było widać, kogo objął wybuch.
+  petarda:  { ksztalt: "kolo", strefy: [1, 2, 3], tury: 1, kolor: "#c0392b", premiaStref: "strefyPetardy",
+    etykieta: "EL.Obszar.Petarda.nazwa", koniec: "EL.Obszar.Petarda.koniec" },
+  // Mina (Saper): petarda zostawiona na polu, czeka na wybuch, widoczna dla wszystkich.
+  mina:     { ksztalt: "kolo", strefy: [1, 2, 3], tury: 0, kolor: "#7a4b2a", premiaStref: "strefyPetardy",
+    etykieta: "EL.Obszar.Mina.nazwa", koniec: "EL.Obszar.Mina.koniec" },
+  // Sztandar (Chorąży): 1 m od poziomu 1, 2 m od Wielkiego Sztandaru (6), 3 m od Potęgi Wpływu (10).
+  sztandar: { ksztalt: "emanacja", metry: 1, metryNaPoziom: [[10, 3], [6, 2], [1, 1]], tury: 0, kolor: "#2f6fbf",
+    etykieta: "EL.Obszar.Sztandar.nazwa", koniec: "EL.Obszar.Sztandar.koniec" },
+  piesn:    { ksztalt: "emanacja", metry: 1, tury: 1, kolor: "#8e44ad", etykieta: "EL.Obszar.Piesn.nazwa", koniec: "EL.Obszar.Piesn.koniec" },
+  // Zionięcie, Trujący Rzyg: długość równa sukcesom (podaje ją partia ze zdolnością), kąt nieznany ze strony.
+  stozek:   { ksztalt: "stozek", metry: 3, kat: 90, tury: 1, kolor: "#e67e22", etykieta: "EL.Obszar.Stozek.nazwa", koniec: "EL.Obszar.Stozek.koniec" },
+  // Język Płomieni: 1 m za każde 2 sukcesy, szerokość jednego pola.
+  linia:    { ksztalt: "linia", metry: 2, szerokosc: 1, tury: 1, kolor: "#d35400", etykieta: "EL.Obszar.Linia.nazwa", koniec: "EL.Obszar.Linia.koniec" }
+};
+
+/**
+ * Cele efektu `statystyka`, które zmieniają obszary (OBSZARY: premiaRozmiaru, premiaStref, premiaCzasu). Działają tylko
+ * u postaci, która kładzie obszar (atut, zdolność), nie w efekcie nakładanym na cel.
+ */
+export const CELE_OBSZAROW = ["obszarPylu", "obszarOliwy", "strefyPetardy", "czasPylu", "czasOliwy"];
+
+/** Rodzaj obszaru dla rzucanego preparatu (przycisk „Połóż obszar” na karcie rzutu). */
+export const OBSZAR_PREPARATU = { pyl: "pyl", oliwa: "oliwa", petarda: "petarda" };
+
+/**
  * Inny koszt działania (efekt „ulga”, rules/ulgi.mjs): pole `koszt` efektu mówi, co się zmienia. `z`: przy jakim zwykłym
  * koszcie efekt działa, `na`: koszt po zmianie. `reakcja`: Akcja zamienia się w Reakcję; `darmowa`: Akcja albo Reakcja
  * przestaje kosztować; `bezAkcji`: tylko Akcja („nie zużywa akcji”, Przemowa); `bezReakcji`: tylko Reakcja (Wir Pięści).
@@ -511,7 +555,9 @@ export const EFEKTY_ATUTOW = {
   // czyli okno zaklęcia (walka/magia.mjs), np. Siła Mgły.
   pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", "magia", "hart", "zwinnosc", "odskok", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
-    "splendor", "inicjatywa", "heroizmSesji", "brawura", "ciezarPancerza", "zasiegDystansowy", "zasiegWrecz", "koncentracja"] },
+    "splendor", "inicjatywa", "heroizmSesji", "brawura", "ciezarPancerza", "zasiegDystansowy", "zasiegWrecz", "koncentracja",
+    // Obszary na mapie (OBSZARY): metry obszaru Pyłu i Oliwy, metry każdej strefy Petardy, tury Pyłu i Oliwy.
+    ...CELE_OBSZAROW] },
   // Limit na turę (Akcje, Reakcje) i limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3).
   limit:      { cele: ["akcje", "reakcje", "celowanie"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },

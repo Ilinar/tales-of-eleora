@@ -23,6 +23,7 @@ import { zarejestrujMenuSporu } from "./czat/menu-sporu.mjs";
 import { podepnijRane } from "./czat/rana.mjs";
 import { wczytajPodstawoweAkcje } from "./walka/zdolnosci.mjs";
 import { zarejestrujEfektyCzasowe, podepnijNakladanie, zarejestrujHookiEfektow } from "./walka/efekty-czasowe.mjs";
+import { zarejestrujObszary, podepnijObszar } from "./walka/obszary.mjs";
 import { zarejestrujPamiec } from "./walka/pamiec.mjs";
 import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi, odnowWiez } from "./walka/towarzysze.mjs";
 import { zarejestrujMagie, podepnijSkutekMagii } from "./walka/magia.mjs";
@@ -151,6 +152,7 @@ Hooks.once("init", () => {
   zarejestrujMenuSporu();
   zarejestrujRozwoj();
   zarejestrujEfektyCzasowe();
+  zarejestrujObszary();
   zarejestrujPamiec();
   zarejestrujTowarzyszy();
   zarejestrujMagie();
@@ -187,6 +189,8 @@ function ustawInicjatywe(tryb) {
 Hooks.on("renderChatMessageHTML", podepnijKarte);
 Hooks.on("renderChatMessageHTML", podepnijRane);
 Hooks.on("renderChatMessageHTML", podepnijNakladanie);
+// Przycisk „Połóż obszar” na karcie rzutu preparatem i innych kartach z obszarem (walka/obszary.mjs).
+Hooks.on("renderChatMessageHTML", podepnijObszar);
 Hooks.on("renderChatMessageHTML", podepnijWiez);
 // Przyciski skutku Zerwania zaklęcia i nieudanego słowa (walka/magia.mjs).
 Hooks.on("renderChatMessageHTML", podepnijSkutekMagii);

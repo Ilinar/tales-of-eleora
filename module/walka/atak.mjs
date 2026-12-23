@@ -476,8 +476,8 @@ function dodajOdslonienie(aktor, nakladanie) {
  * @param {object} [o]
  * @param {"akcja"|"reakcja"|"darmowa"} [o.koszt]  co zużywa atak (Atak Okazyjny: reakcja)
  * @param {boolean} [o.okazyjny]  to Atak Okazyjny (atuty z warunkiem „okazyjny”); domyślnie, gdy kosztuje Reakcję
- * @param {{nazwa: string, opis: string, nakladanie?: object}|null} [o.zdolnosc]  zdolność z listy akcji (tytuł, opis
- *   i efekt nakładany na trafiony cel)
+ * @param {{nazwa: string, opis: string, nakladanie?: object, obszar?: object}|null} [o.zdolnosc]  zdolność z listy akcji (tytuł, opis
+ *   i efekt nakładany na trafiony cel; `obszar`: przycisk „Połóż obszar” na karcie, walka/obszary.mjs → daneObszaruKarty)
  * @param {{cel: string, nazwa?: string}[]} [o.ulgi]  działanie dla efektów „ulga” (rules/ulgi.mjs): pozycje kosztu
  *   w oknie, np. Wir Pięści dla Gradu Ciosów; zaznaczona zmienia to, co ubywa
  * @param {object[]} [o.wiersze]  dodatkowe pozycje okna (rzut preparatem: Więcej Prochu)
@@ -587,7 +587,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
       // Atuty obniżające próg Zacięcia (Rusznikarz): karta ataku i stan broni po strzale liczą się z nowym progiem.
       bron.zaciecie = progZacieciaPoAtutach(bron.zaciecie, wybor.wiersze);
     },
-    dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), nakladanie, atak: { bron, efekty, cele, miejsce: miejsce.total,
+    dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), ...(zdolnosc?.obszar ? { obszar: zdolnosc.obszar } : {}), nakladanie, atak: { bron, efekty, cele, miejsce: miejsce.total,
       amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null,
       nienaladowana: !!bron.sledziLadowanie && !item.system.ladowanie.naladowana } },
     dodatkoweRzuty: [miejsce]

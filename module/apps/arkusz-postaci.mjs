@@ -29,6 +29,7 @@ import { uuidSwiata, dodajTowarzysza, usunTowarzysza, bezWlasnosci, kosztWiezi }
 import { ARCHETYP_TOWARZYSZY, FORMY_MAGII, KOMPENDIA_DO_WYBORU } from "../config.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { PREPARATY_DO_RZUTU } from "../rules/rzut.mjs";
+import { daneObszarow, regionObszaru, zaznaczZetonyObszaru, nalozZObszaru, przedluzObszar, usunObszar, polozZKarty } from "../walka/obszary.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -124,7 +125,12 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       ulubiona: ArkuszPostaci.#ulubiona,
       towarzyszOtworz: ArkuszPostaci.#towarzyszOtworz,
       towarzyszUsun: ArkuszPostaci.#towarzyszUsun,
-      towarzyszWlasnosc: ArkuszPostaci.#towarzyszWlasnosc
+      towarzyszWlasnosc: ArkuszPostaci.#towarzyszWlasnosc,
+      obszarPoloz: ArkuszPostaci.#obszarPoloz,
+      obszarZaznacz: ArkuszPostaci.#obszarZaznacz,
+      obszarNaloz: ArkuszPostaci.#obszarNaloz,
+      obszarTura: ArkuszPostaci.#obszarTura,
+      obszarUsun: ArkuszPostaci.#obszarUsun
     }
   };
 
@@ -279,6 +285,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         // Gdy tury liczy ten, kto użył, liczba tur mówi to wprost: „tury: 1 (do początku tury Ilinara)”.
         czas: opisCzasuEfektu(i.system)
       })),
+      // Obszary tej postaci na bieżącej scenie (walka/obszary.mjs).
+      obszary: daneObszarow(aktor),
       zdolnosciLuzem: typ("zdolnosc").filter(i => !i.system.zrodlo).map(i => ({ id: i.id, img: i.img, name: i.name, system: i.system, sytuacja: sytuacjaPrzy(i) })),
       pdKoszty: this.#kosztyPd(),
       pdKlasa: aktor.type === "postac" && s.pd.wartosc < 0 ? "przekroczone" : "",
@@ -751,6 +759,39 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!item) return;
     const tury = item.system.tury + Number(el.dataset.zmiana);
     return tury > 0 ? item.update({ "system.tury": tury }) : item.delete();
+  }
+
+  /* ---------- Obszary na mapie (walka/obszary.mjs) ---------- */
+
+  static #obszarPoloz() {
+    return polozZKarty(this.document);
+  }
+
+  /** Region obszaru z wiersza panelu (null, gdy zniknął albo scena się zmieniła). */
+  static #obszar(el) {
+    const region = regionObszaru(el.closest("[data-obszar]")?.dataset.obszar);
+    if (!region) ui.notifications.warn(game.i18n.localize("EL.Obszar.brakSceny"));
+    return region;
+  }
+
+  static #obszarZaznacz(ev, el) {
+    const region = ArkuszPostaci.#obszar(el);
+    if (region) zaznaczZetonyObszaru(region);
+  }
+
+  static #obszarNaloz(ev, el) {
+    const region = ArkuszPostaci.#obszar(el);
+    if (region) return nalozZObszaru(region);
+  }
+
+  static #obszarTura(ev, el) {
+    const region = ArkuszPostaci.#obszar(el);
+    if (region) return przedluzObszar(region, 1);
+  }
+
+  static #obszarUsun(ev, el) {
+    const region = ArkuszPostaci.#obszar(el);
+    if (region) return usunObszar(region);
   }
 
   static async #krwawienieDodaj() {

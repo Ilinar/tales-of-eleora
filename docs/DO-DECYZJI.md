@@ -308,3 +308,20 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Literówki ze strony.** Opisy broni są słowo w słowo, razem z literówkami (lista w `docs/PYTANIA-DO-AUTORA.md`,
   „Ekwipunek i alchemia”). Inna możliwość: poprawić je w kompendium od razu, nie czekając na autora. Zmiana w plikach
   `content/bron/`.
+
+## Obszary na mapie
+
+- **Rozmiary i czasy obszarów.** Strona zasad nie podaje rozmiaru Pyłu i Oliwy ani zasięgu stref Petardy (pytanie
+  w `docs/PYTANIA-DO-AUTORA.md`). Wybrane: Pył i Oliwa to pole trafienia i pola sąsiednie (promień 1 m, na kratce
+  kwadrat 3 × 3), Petarda i Mina mają strefy 1, 2 i 3 m od pola wybuchu, Sztandar 1 m, od Wielkiego Sztandaru 2 m,
+  od Potęgi Wpływu 3 m, Pieśń 1 m wokół postaci, stożek 3 m długości i 90° szerokości, linia 2 m długości i jedno
+  pole szerokości. Gracz zmienia rozmiar i czas w okienku przed położeniem. Inne możliwości: Pył i Oliwa jako jedno
+  pole albo kwadrat 5 × 5; stożek węższy (60°). Zmiana: `module/config.mjs`, `OBSZARY`.
+- **Ile trwa obszar.** Czas liczą tury tego, kto położył obszar, na początku jego tury. Pył: 1 (do początku jego
+  następnej tury), Oliwa: 3 (znika na początku trzeciej następnej tury, jak Tatuaż Mazari: Salamandra), Petarda,
+  stożek i linia: 1 (zostają tylko po to, żeby było widać, kogo objęły), Pieśń: 1, Mina i Sztandar: bez czasu (usuwa
+  je gracz). Inna możliwość: Oliwa 2, jeśli „do początku trzeciej tury” liczy turę rzutu jako pierwszą; Petarda
+  usuwana od razu po wybuchu. Zmiana: `module/config.mjs`, pole `tury` w `OBSZARY`.
+- **Kto widzi i kto zmienia obszar.** Każdy obszar widzą wszyscy (także Minę), a „+1 runda” i „Usuń” może kliknąć ten,
+  kto położył obszar, właściciele postaci i MG. Inna możliwość: Mina widoczna tylko dla MG i Sapera. Zmiana:
+  `module/walka/obszary.mjs`, `polozObszar` (pole `visibility` Regionu).

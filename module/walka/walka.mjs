@@ -1,6 +1,7 @@
 /**
  * Walka: początek tury resetuje Akcje/Reakcje, koniec tury zadaje obrażenia ze stanów (Krwawienie, Podpalenie).
- * Początek i koniec tury odliczają efekty czasowe (walka/efekty-czasowe.mjs, odliczEfekty). Foundry woła je też
+ * Początek i koniec tury odliczają efekty czasowe (walka/efekty-czasowe.mjs, odliczEfekty), a początek tury także obszary
+ * na mapie (walka/obszary.mjs, odliczObszaryTury). Foundry woła je też
  * dla pominiętych uczestników (np. martwych przy „pomijaj pokonanych”), więc ich tury dalej liczą.
  * Początek i koniec tury pilnują też Koncentracji trwającego zaklęcia (walka/magia.mjs: spadek w turze bez Inkantacji,
  * Zerwanie przy Koncentracji poniżej 0), a początek tury Kapłana z trwającą Litanią daje kartę „Wezwania trwają”
@@ -24,6 +25,7 @@ import { porownajInicjatywe, losRemisu, czyZaskoczony, idsDoRzutuInicjatywy } fr
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { bezCelu } from "../rules/celowanie.mjs";
 import { odliczEfekty } from "./efekty-czasowe.mjs";
+import { odliczObszaryTury } from "./obszary.mjs";
 import { poczatekTuryMagii, koniecTuryMagii } from "./magia.mjs";
 import { poczatekTuryWiary } from "./wiara.mjs";
 import { zarejestrujDrugaTure, uczestnicyInicjatywy, uczestnikZeZnacznikami, pierwszaTuraId } from "./druga-tura.mjs";
@@ -86,6 +88,8 @@ export class EleoraCombat extends Combat {
     const aktor = combatant.actor;
     // Błąd przy efektach nie może zatrzymać odnowienia Akcji.
     if (aktor) await odliczEfekty(this, aktor, "poczatek").catch(err => console.error(`${SYSTEM_ID} | efekty na początku tury`, err));
+    // Obszary na mapie położone przez tę postać tracą turę, a skończone znikają (walka/obszary.mjs).
+    if (aktor) await odliczObszaryTury(aktor).catch(err => console.error(`${SYSTEM_ID} | obszary na początku tury`, err));
     if (aktor) await poczatekTuryMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | magia na początku tury`, err));
     // Kapłan z trwającą Litanią: karta „Wezwania trwają” (efekty Wezwań od nowa, bez Wzmocnień).
     if (aktor) await poczatekTuryWiary(aktor).catch(err => console.error(`${SYSTEM_ID} | Wezwania na początku tury`, err));

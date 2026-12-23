@@ -241,6 +241,8 @@
 .eleora .dodaj.nieaktywny { opacity: 0.4; }
 .eleora .krwawienia img { filter: brightness(0) opacity(0.75); border: none; }
 .eleora .lista-przedmiotow .tury { display: inline-flex; gap: 0.25rem; align-items: center; white-space: nowrap; font-size: 0.85em; }
+/* Obszary na mapie (zakładka Bitwa): kółko w kolorze obszaru na mapie. */
+.eleora.arkusz-postaci .obszary .kolor-obszaru { flex: 0 0 auto; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.4); }
 .eleora .efekt-nakladany { margin: 0.4rem 0; }
 .eleora .efekt-nakladany > summary { cursor: pointer; }
 .eleora .poczatek-gry .wpis { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: center; margin-bottom: 0.3rem; }

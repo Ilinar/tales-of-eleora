@@ -14,7 +14,8 @@ import {
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
-  LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY
+  LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY,
+  CELE_OBSZAROW
 } from "../module/config.mjs";
 import { parsujBudowe } from "../module/rules/arkana.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
@@ -271,6 +272,10 @@ function sprawdzEfekty(lista, def = {}) {
     if (cele) {
       if (!cele.includes(e[rodzaj])) throw new Error(`${gdzie}: „${rodzaj}: ${e[rodzaj]}” – nieznany cel. Dozwolone: ${cele.join(", ")}`);
       wynik.cel = e[rodzaj];
+      // Rozmiar i czas obszarów na mapie liczą się u tego, kto kładzie obszar (walka/obszary.mjs), nie u celu.
+      if (def.nakladany && rodzaj === "statystyka" && CELE_OBSZAROW.includes(wynik.cel)) {
+        throw new Error(`${gdzie}: „statystyka: ${wynik.cel}” działa tylko u postaci, która kładzie obszar (atut, zdolność), nie w efekcie nakładanym na cel (pole „czasowy”)`);
+      }
     } else {
       if (!e[rodzaj]) throw new Error(`${gdzie}: podaj nazwę reakcji, np. „- reakcja: Okrzyk”`);
       wynik.nazwa = String(e[rodzaj]);

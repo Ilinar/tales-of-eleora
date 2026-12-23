@@ -4,11 +4,12 @@
  * ataku ma pozycję preparatu (karta ataku pokazuje jego efekt na celu), a po obronie czat pokazuje efekt na atakującym.
  * Obliczenia: rules/skrypty.mjs.
  */
-import { IKONY_PRZEDMIOTOW, PREPARATY_ATUTOW, RODZAJE_RECEPTUR, PREPARATY_RZUCANE } from "../config.mjs";
+import { IKONY_PRZEDMIOTOW, PREPARATY_ATUTOW, RODZAJE_RECEPTUR, PREPARATY_RZUCANE, OBSZAR_PREPARATU } from "../config.mjs";
 import { preparatyPostaci, preparatyObroncy } from "../rules/skrypty.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { atakuj } from "./atak.mjs";
+import { daneObszaruKarty } from "./obszary.mjs";
 import { przeprowadzTest, wierszeTestu } from "./testy.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { bronRzutu, nakladaniePiromana, odchyleniePreparatu, KIERUNKI_K8, TRUDNOSC_RZUTU, PREMIA_WIECEJ_PROCHU, OBRAZENIA_AKADEMII } from "../rules/rzut.mjs";
@@ -153,7 +154,8 @@ const NAZWA_WIECEJ_PROCHU = "Więcej Prochu";
  * Rzut preparatem: przycisk „Rzuć” w panelu Alchemii, Podpalenie (Piroman) i Zmyłka (Saper) z listy akcji.
  * Ze wskazanym przeciwnikiem okno ataku Alchemią (spór z Obroną, karta z przyciskami obrony i „Nałóż” dla trafionych),
  * bez wskazanego test Alchemii w miejsce z Trudnością 4 i wpis w czacie, gdzie spadł preparat. Zużywa koszt (Akcję)
- * i jedną sztukę (gdy postać liczy sztuki). Obszaru na mapie nie rysuje: efekt nakłada się na zaznaczone żetony.
+ * i jedną sztukę (gdy postać liczy sztuki). Karta ma przycisk „Połóż obszar” (Oliwa, Pył, Petarda; walka/obszary.mjs):
+ * gracz kładzie obszar sam, a miejsce z odchylenia zostaje opisem. Efekt nakłada się na zaznaczone żetony.
  * @param {Actor} aktor
  * @param {object} o
  * @param {Item} [o.receptura]  bez niej wybór z receptur rodzaju `rodzaj`
@@ -190,6 +192,10 @@ export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z =
   if (zmylka) nakladanie.push(pelne({ nazwa: z?.nazwa ?? "", klucz: `zmylka:${receptura.uuid}`, tury: 1, koniec: "turaUzywajacego",
     stany: [{ stan: "zaskoczenie", poziom: 1 }] }));
   const opisReceptury = samTekst(receptura.system.opis);
+  // Przycisk „Połóż obszar” z efektami receptury i Piromana (Petarda na razie zwykłe strefy bez kart obrażeń); Zaskoczenie
+  // ze Zmyłki dotyczy tylko trafionych, więc nie trafia do obszaru.
+  const obszar = OBSZAR_PREPARATU[r] ? daneObszaruKarty(aktor, { rodzaj: OBSZAR_PREPARATU[r], nazwa: receptura.name, zrodlo: nazwa,
+    nakladanie: nakladanie.filter(d => d && !String(d.klucz ?? "").startsWith("zmylka:")) }) : null;
   const kierunek = L(`EL.Rzut.kierunek.${KIERUNKI_K8[(k8.total - 1) % 8]}`);
   const zostalo = async () => {
     const ilosc = receptura.system.ilosc ?? 0;
@@ -202,7 +208,8 @@ export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z =
     const chlust = podpalenie && skrypty.some(x => x.skrypt === "chlust");
     const wynik = await atakuj(aktor, { id: receptura.id, name: receptura.name, img: receptura.img, system: bronRzutu({ rodzaj: r, skrypty, podpalenie }) }, {
       szybki, koszt, okazyjny: false, wiersze: wierszWiecejProchu(aktor, r),
-      zdolnosc: { nazwa: z?.nazwa ?? L("EL.Rzut.tytul"), opis, nakladanie: nakladanie.filter(Boolean).map(d => ({ ...d, bron: true, prog: 0 })), skrypt: chlust ? "chlust" : "", itemId: z?.itemId ?? "" }
+      zdolnosc: { nazwa: z?.nazwa ?? L("EL.Rzut.tytul"), opis, nakladanie: nakladanie.filter(Boolean).map(d => ({ ...d, bron: true, prog: 0 })), skrypt: chlust ? "chlust" : "", itemId: z?.itemId ?? "",
+        ...(obszar ? { obszar } : {}) }
     });
     if (wynik) await zostalo();
     return wynik;
@@ -212,7 +219,8 @@ export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z =
   const wynik = await przeprowadzTest(aktor, {
     tytul: nazwa, podtytul: L("EL.Rzut.wMiejsce"), szybki, domyslnaTrudnosc: TRUDNOSC_RZUTU,
     wiersze: wierszeTestu(aktor, { atrybut: "intelekt", umiejetnosc: "alchemia" }),
-    dodatki: { img: receptura.img, opis: opisReceptury ? `<p>${e(opisReceptury)}</p>` : "", nakladanie: nakladanie.filter(Boolean), test: { umiejetnosc: "alchemia" } },
+    dodatki: { img: receptura.img, opis: opisReceptury ? `<p>${e(opisReceptury)}</p>` : "", nakladanie: nakladanie.filter(Boolean), test: { umiejetnosc: "alchemia" },
+      ...(obszar ? { obszar } : {}) },
     dodatkoweRzuty: [k8]
   });
   if (!wynik) return null;

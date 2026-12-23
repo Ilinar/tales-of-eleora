@@ -998,3 +998,14 @@ test("Wiara: plik w złym folderze i Litania bez Wezwań to błąd budowania", (
   assert.throws(() => plik("wiara/litanie-klatwy/x.md", { typ: "litania", nazwa: "X" }), /wezwania/);
   assert.throws(() => plik("wiara/litanie-klatwy/x.md", { typ: "litania", nazwa: "X", wezwania: [] }), /wezwania/);
 });
+
+test("premie obszarów na mapie (Pył, Oliwa, strefy Petardy) wracają z Foundry bez zmian; w efekcie nakładanym to błąd", t => {
+  const dir = katalog(t);
+  const efekty = ["obszarPylu", "obszarOliwy", "strefyPetardy", "czasPylu", "czasOliwy"].map(cel => efekt({ rodzaj: "statystyka", cel }));
+  const atut = { name: "Pirotechnik", type: "cecha", system: { opis: "", rodzaj: "pozytywna", koszt: 20, efekty, czasowy: czasowy() } };
+  assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
+  assert.deepEqual(czytaj(dir, "atuty/pirotechnik.md").system.efekty.map(e => [e.rodzaj, e.cel, e.wartosc]),
+    [["statystyka", "obszarPylu", 1], ["statystyka", "obszarOliwy", 1], ["statystyka", "strefyPetardy", 1], ["statystyka", "czasPylu", 1], ["statystyka", "czasOliwy", 1]]);
+  assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", czasowy: { tury: 1, efekty: [{ statystyka: "czasOliwy" }] } }, opis: "" }),
+    /kładzie obszar/);
+});

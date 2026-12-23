@@ -1175,6 +1175,7 @@
         "okrzyk": "Okrzyki", "magia": "Testy Magii (okno zaklęcia)", "okrzykWzmocnienie": "Okrzyki (mniej sukcesów na wzmocnienie)", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)",
         "heroizmSesji": "Kości Heroizmu na sesję poza limitem", "brawura": "Kości Brawury",
         "ciezarPancerza": "Ciężar każdego założonego pancerza (ujemna wartość zmniejsza)", "zasiegDystansowy": "Zasięg broni dystansowej (metry)", "zasiegWrecz": "Zasięg broni białej (metry)", "koncentracja": "Koncentracja",
+        "obszarPylu": "Obszar Pyłu (metry)", "obszarOliwy": "Obszar Oliwy (metry)", "strefyPetardy": "Każda strefa Petardy (metry)", "czasPylu": "Czas Pyłu (tury)", "czasOliwy": "Czas Oliwy (tury)",
         "bezKary": "Bez kary za Ciemność", "mniejszaKara": "Mniejsza kara za Ciemność (o tyle)",
         "pelneCelowanie": "Celowanie (3 znaczniki)", "szal": "Szał", "leczenie": "Leczenie (2 Zdrowia)", "zaciecie": "Próg Zacięcia broni palnej (niższy o)"
       }
@@ -1209,6 +1210,66 @@
       "ugryzienie": "Tylko gdy atak był ugryzieniem.",
       "brakDoUzycia": "Postać nie zna żadnej receptury, której można użyć bez Ataku. Dodaj recepturę do karty postaci.",
       "zostalo": "zostało: {ile}"
+    },
+    "Obszar": {
+      "panel": "Obszary na mapie",
+      "brak": "Ta postać nie ma obszarów na tej scenie.",
+      "nowy": "Połóż obszar na mapie",
+      "rodzaj": "Rodzaj obszaru",
+      "dalej": "Dalej",
+      "poloz": "Połóż",
+      "polozPrzycisk": "Połóż obszar",
+      "polozOpis": "Kładziesz obszar na mapie. Żetony w środku stają się celami, a obszar zostaje na mapie.",
+      "jakKlasc": "Przesuń obszar myszą i kliknij lewym przyciskiem, żeby go położyć. Prawy przycisk anuluje, a kółko obraca stożek i linię.",
+      "promien": "Promień (m)",
+      "dlugosc": "Długość (m)",
+      "strefa": "Strefa {nr}: promień (m)",
+      "tury": "Czas w turach (0: obszar zostaje, aż go usuniesz)",
+      "bezCzasu": "do usunięcia",
+      "przypiety": "Obszar jedzie razem z żetonem.",
+      "zaznacz": "Zaznacz żetony w obszarze",
+      "naloz": "Nałóż na zaznaczone",
+      "plusTura": "+1 runda",
+      "plusTuraOpis": "Obszar zostaje na mapie o jedną turę dłużej.",
+      "usun": "Usuń obszar z mapy",
+      "brakSceny": "Otwórz scenę z mapą, żeby położyć obszar.",
+      "brakEfektu": "Ten obszar nie ma efektu do nałożenia.",
+      "nakladanie": "{nazwa}: efekt dla {cele}.",
+      "prosbaDoMG": "Nie masz prawa kłaść obszarów, więc prośba poszła do MG.",
+      "niePolozono": "MG nie położył obszaru. Spróbuj jeszcze raz.",
+      "koniec": "{nazwa}: czas minął, obszar znika z mapy.",
+      "Petarda": {
+        "nazwa": "Petarda",
+        "koniec": "{nazwa}: dym po wybuchu opadł, obszar znika z mapy."
+      },
+      "Mina": {
+        "nazwa": "Mina",
+        "koniec": "{nazwa}: obszar znika z mapy."
+      },
+      "Pyl": {
+        "nazwa": "Pył",
+        "koniec": "{nazwa}: pył się rozwiał, obszar znika z mapy."
+      },
+      "Oliwa": {
+        "nazwa": "Oliwa",
+        "koniec": "{nazwa}: oliwa się wypaliła, obszar znika z mapy."
+      },
+      "Stozek": {
+        "nazwa": "Stożek",
+        "koniec": "{nazwa}: obszar znika z mapy."
+      },
+      "Linia": {
+        "nazwa": "Linia",
+        "koniec": "{nazwa}: obszar znika z mapy."
+      },
+      "Sztandar": {
+        "nazwa": "Sztandar",
+        "koniec": "{nazwa}: obszar znika z mapy."
+      },
+      "Piesn": {
+        "nazwa": "Pieśń",
+        "koniec": "{nazwa}: pieśń przebrzmiała, obszar znika z mapy."
+      }
     },
     "Pamiec": {
       "pierwszyStan": "{nazwa}: {ile} × {stan} przepada ({zrodlo}).",
