@@ -136,10 +136,11 @@ export function stanyZBroni(rodzaje = [], zadane = 0, prog = 0, poziomy = {}) {
  * Stany po trafieniu z atutów (wiersze okna ataku z polem `stanAtutu`, rules/atuty.mjs → wierszeStanowZAtutow).
  * Stan wchodzi, gdy atak zadał co najmniej `prog` obrażeń (0 = każde trafienie), a przy `typ` tylko obrażeniami tego
  * typu. `coIlePrzebic` dodaje 1 poziom za każde tyle Przebić (Potężne Unieruchomienie). Poziom nie przekracza
- * maksimum stanu.
- * @param {{id:string, poziom:number, prog?:number, typ?:string, coIlePrzebic?:number}[]} stany
+ * maksimum stanu. `silaUnieruchomienia` (config.SILA_UNIERUCHOMIENIA) przechodzi do wyniku; przy „przebicia” wynik ma też
+ * `przebicie` ataku (Siła Unieruchomienia na karcie ataku, czat/koniec-stanu.mjs).
+ * @param {{id:string, poziom:number, prog?:number, typ?:string, coIlePrzebic?:number, silaUnieruchomienia?:string}[]} stany
  * @param {{zadane:number, typ:string, przebicie:number}} trafienie  obrażenia głównego typu po redukcji
- * @returns {{id: string, poziom: number}[]}
+ * @returns {{id: string, poziom: number, silaUnieruchomienia?: string, przebicie?: number}[]}
  */
 export function stanyZAtutow(stany = [], { zadane = 0, typ = "", przebicie = 0 } = {}) {
   const wynik = new Map();
@@ -148,16 +149,27 @@ export function stanyZAtutow(stany = [], { zadane = 0, typ = "", przebicie = 0 }
     if (s.typ && s.typ !== typ) continue;
     const coIle = Number(s.coIlePrzebic) || 0;
     const poziom = Math.min(STANY[s.id].max, (Number(s.poziom) || 1) + (coIle ? Math.floor(Math.max(0, przebicie) / coIle) : 0));
-    wynik.set(s.id, Math.max(wynik.get(s.id) ?? 0, poziom));
+    const jest = wynik.get(s.id);
+    wynik.set(s.id, { ...jest, ...silaZrodla(s, przebicie), id: s.id, poziom: Math.max(jest?.poziom ?? 0, poziom) });
   }
-  return [...wynik].map(([id, poziom]) => ({ id, poziom }));
+  return [...wynik.values()];
 }
 
-/** Stany z broni i z atutów razem: każdy stan raz, z najwyższym poziomem. */
+/** Skąd Siła Unieruchomienia z atutu: pole i (przy Przebiciach) ich liczba. */
+const silaZrodla = (s, przebicie) => s.silaUnieruchomienia
+  ? { silaUnieruchomienia: s.silaUnieruchomienia, ...(s.silaUnieruchomienia === "przebicia" ? { przebicie: Math.max(0, przebicie) } : {}) } : {};
+
+/**
+ * Stany z broni i z atutów razem: każdy stan raz, z najwyższym poziomem. Skąd Siła Unieruchomienia
+ * (`silaUnieruchomienia`, `przebicie`) zostaje z tej pozycji, która ją podaje.
+ */
 export function polaczStany(...listy) {
   const wynik = new Map();
-  for (const s of listy.flat()) wynik.set(s.id, Math.max(wynik.get(s.id) ?? 0, s.poziom));
-  return [...wynik].map(([id, poziom]) => ({ id, poziom }));
+  for (const s of listy.flat()) {
+    const jest = wynik.get(s.id);
+    wynik.set(s.id, { ...jest, ...s, poziom: Math.max(jest?.poziom ?? 0, s.poziom) });
+  }
+  return [...wynik.values()];
 }
 
 /**

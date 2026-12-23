@@ -407,7 +407,9 @@
       "tytul": "Rana",
       "czesc": "Trafiona część ciała",
       "wiersz": "Wiersz tabeli",
-      "wierszOpis": "Wiersz = ujemne Zdrowie w najgorszym momencie (0 i −1 → 1, −2 → 2 … −6 i niżej → 6). Założenie do potwierdzenia z autorem; MG może zmienić wiersz strzałkami.",
+      "wierszOpis": "Wiersz = ujemne Zdrowie w najgorszym momencie (−1 → 1, −2 → 2 … −6 i niżej → 6). Przy dokładnie 0 Zdrowia postać nie dostaje rany z tabeli. MG może zmienić wiersz strzałkami.",
+      "bezRany": "Bez trwałej rany",
+      "bezRanyOpis": "Zdrowie nie spadło poniżej 0: {nazwa} przeżywa bez rany z tabeli.",
       "zmien": "Zmień wiersz (MG)",
       "zdrowie": "Najniższe Zdrowie",
       "umiera": "{nazwa} krwawi i umiera. Krwawienie nie ustanie samo: trzeba je zatamować (Medycyna, Trudność {trudnosc}) albo uleczyć postać. Dopiero potem sprawdza się tabelę ran.",
@@ -1302,7 +1304,7 @@
       "jakKlasc": "Przesuń obszar myszą i kliknij lewym przyciskiem, żeby go położyć. Prawy przycisk anuluje, a kółko obraca stożek i linię.",
       "promien": "Promień (m)",
       "dlugosc": "Długość (m)",
-      "strefa": "Strefa {nr}: promień (m)",
+      "strefa": "Strefa {nr}: promień (m, 0 = samo pole wybuchu)",
       "tury": "Czas w turach (0: obszar zostaje, aż go usuniesz)",
       "bezCzasu": "do usunięcia",
       "przypiety": "Obszar jedzie razem z żetonem.",
@@ -1472,13 +1474,26 @@
       "czat": "{nazwa} ma teraz efekt „{efekt}”: {opis}.",
       "minal": "{nazwa}: koniec działania ({efekty})."
     },
+    "KoniecStanu": {
+      "wyzwolenie": "do Wyzwolenia", "usuniecie": "dopóki postać go nie usunie",
+      "sila": {
+        "przebicia": "Siła Unieruchomienia {ile} (Przebicia)", "przebiciaBez": "Siła Unieruchomienia: Przebicia ataku",
+        "sila": "Siła Unieruchomienia {ile} (Siła unieruchamiającego)", "silaBez": "Siła Unieruchomienia: Siła unieruchamiającego",
+        "opis": "Siła Unieruchomienia według opisu źródła"
+      },
+      "zrodlo": "Siła Unieruchomienia",
+      "zrodloOpis": "Skąd Siła Unieruchomienia. Puste: źródło jej nie podaje, więc to Siła unieruchamiającego.",
+      "zrodloOpcja": { "brak": "Siła unieruchamiającego", "przebicia": "Przebicia ataku", "opis": "według opisu" }
+    },
     "Krwawienie": {
       "dodaj": "Dodaj Krwawienie (poziom 1, 3 tury)", "limit": "Postać ma już 3 Krwawienia. Kolejne się nie nałoży.",
       "zaDuzo": "{nazwa} ma już 3 Krwawienia. Kolejne się nie nakłada.",
       "poziom": "poziom: {ile}", "poziomOpis": "Poziom Krwawienia (1–3)", "tury": "tury",
       "turyOpis": "Ile razy na koniec swojej tury postać dostanie jeszcze obrażenia. Tura, w której zaczęła krwawić, też się liczy.",
       "doZatamowania": "do zatamowania", "usun": "Usuń Krwawienie",
-      "tamowanie": "Zatamowanie: test Medycyny, Trudność {trudnosc}."
+      "tamowanie": "Zatamowanie: test Medycyny, Trudność {trudnosc}. Jeden udany test tamuje wszystkie Krwawienia.",
+      "zatamuj": "Zatamuj", "zatamujOpis": "Po udanym teście Medycyny usuń naraz wszystkie Krwawienia.",
+      "zatamowane": "{nazwa}: zatamowane Krwawienia ({ile})."
     },
     "Archetyp": {
       "tytul": "Archetyp i Typ",
@@ -1735,7 +1750,7 @@
     "Stan": {
       "flankowanie": { "nazwa": "Flankowanie", "opis": "Postać jest traktowana jak flankowana: każdy atak na nią liczy się jak z Pełnej Flanki. Nakłada je okrzyk Omamienie." },
       "inspiracja": { "nazwa": "Inspiracja", "opis": "+2 kostki do następnego testu. Do 3 znaczników, każdy do osobnego testu." },
-      "krwawienie": { "nazwa": "Krwawienie", "opis": "Na końcu tury tyle obrażeń, ile wynosi suma poziomów wszystkich Krwawień, najwyżej 3. Zwykle trwa 3 tury, a każde Krwawienie liczy czas osobno. Postać może mieć najwyżej 3. Zatamowanie: test Medycyny (TR 2, +1 za każde kolejne Krwawienie)." },
+      "krwawienie": { "nazwa": "Krwawienie", "opis": "Na końcu tury tyle obrażeń, ile wynosi suma poziomów wszystkich Krwawień, najwyżej 3. Zwykle trwa 3 tury, a każde Krwawienie liczy czas osobno. Postać może mieć najwyżej 3. Zatamowanie: test Medycyny (TR 2, +1 za każde kolejne Krwawienie); jeden udany test tamuje wszystkie." },
       "nieprzytomnosc": { "nazwa": "Nieprzytomność", "opis": "Postać jest wyłączona z gry; każdy atak przeciw niej automatycznie trafia." },
       "odsloniecie": { "nazwa": "Odsłonięcie", "opis": "Działa jak znacznik Celowania, ale zużywa go pierwszy atak dowolnej postaci. Do 3 nałożeń, wlicza się do limitu Celowania." },
       "osaczenie": { "nazwa": "Osaczenie", "opis": "Gdy przy postaci stoi co najmniej 4 przeciwników: −2 do Obrony." },

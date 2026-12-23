@@ -165,5 +165,6 @@ cechy:
       stany:
         - stan: unieruchomienie
           rosnie: true
+          silaUnieruchomienia: przebicia
 ---
 Źródło: Księga Bestii, sekcja Hybrydy.

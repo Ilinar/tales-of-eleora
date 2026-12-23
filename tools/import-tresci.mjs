@@ -109,6 +109,7 @@ function efektDoPliku(e, { cecha = false } = {}) {
     if (e.prog > 0) w.prog = e.prog;
     if (e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
     if (e.coIlePrzebic > 0) w.coIlePrzebic = e.coIlePrzebic;
+    if (e.cel === "unieruchomienie" && e.silaUnieruchomienia) w.silaUnieruchomienia = e.silaUnieruchomienia;
   }
   if (rodzaj === "zamianaUmiejetnosci") {
     w.umiejetnosc = e.umiejetnosc;
@@ -139,7 +140,8 @@ function czasowyDoPliku(c, domyslny = "turaCelu") {
   if ((c.koniec ?? domyslny) !== domyslny) w.koniec = c.koniec;
   if ((c.coIle ?? 1) !== 1) w.coIle = c.coIle;
   if (c.efekty?.length) w.efekty = c.efekty.map(e => efektDoPliku(e));
-  if (c.stany?.length) w.stany = c.stany.map(s => ({ stan: s.stan, poziom: s.poziom, ...(s.stan === "krwawienie" && { tury: s.tury }), ...(s.rosnie && { rosnie: true }) }));
+  if (c.stany?.length) w.stany = c.stany.map(s => ({ stan: s.stan, poziom: s.poziom, ...(s.stan === "krwawienie" && { tury: s.tury }), ...(s.rosnie && { rosnie: true }),
+    ...(s.stan === "unieruchomienie" && s.silaUnieruchomienia && { silaUnieruchomienia: s.silaUnieruchomienia }) }));
   if (c.obrazenia?.length) w.obrazenia = c.obrazenia.map(o => ({ typ: o.typ, wartosc: o.wartosc, ...(o.rosnie && { rosnie: true }), ...(o.nieuniknione && { nieuniknione: true }) }));
   return w;
 }

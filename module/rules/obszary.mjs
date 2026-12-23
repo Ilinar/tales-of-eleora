@@ -110,6 +110,7 @@ export function ksztaltObszaru({ ksztalt, metry, kat = 90, szerokosc = 1, rotacj
 /**
  * Kształty stref wokół tej samej podstawy co kształt położony (kolo albo emanacja): od największej do najmniejszej.
  * Region rysuje wtedy każdą strefę osobno (highlightMode „shapes”), a żetony w środku liczą się z największej.
+ * Strefa o promieniu 0 (Petarda: samo pole wybuchu) to emanacja z promieniem 0: Foundry rysuje wtedy samo pole podstawy.
  * @param {object} polozony  kształt po położeniu (emanation z `base`)
  * @param {number[]} strefy  promienie w metrach
  */
@@ -121,7 +122,7 @@ export function ksztaltyStref(polozony, strefy = [], siatka = {}) {
 /**
  * Strefa, w której stoi żeton (1 = najbliższa), albo 0 poza obszarem. Odległość liczy się od pola środka jak w zasadach
  * (rules/polozenie.mjs → odleglosc): na kratce żeton na sąsiednim polu jest 1 m od środka, a na polu środka 0 m. Bez
- * siatki pole środka ma pół pola zapasu (jak żeton 1 × 1).
+ * siatki pole środka ma pół pola zapasu (jak żeton 1 × 1). Strefa o promieniu 0 obejmuje więc samo pole środka.
  * @param {{x: number, y: number, w: number, h: number}} cel  żeton w polach
  * @param {{x: number, y: number}} srodek  lewy górny róg pola środka w polach
  * @param {number[]} strefy  promienie stref w metrach, od najmniejszej

@@ -143,8 +143,8 @@
               <button type="button" class="glowny" data-akcja="obrazenia" data-cel="{{i}}"><i class="fa-solid fa-heart-crack"></i> {{localize "EL.Karta.zadajObrazenia"}}</button>
             {{/if}}
             {{#each stanyOpis}}
-              {{#if zastosowano}}<span class="zastosowano" data-cofnij="atak:{{../i}}:{{id}}">{{localize "EL.Karta.stanNalozony" stan=nazwa}}</span>
-              {{else}}<button type="button" data-akcja="stan" data-cel="{{../i}}" data-stan="{{id}}">{{localize "EL.Karta.nalozStan" stan=nazwa}}</button>{{/if}}
+              {{#if zastosowano}}<span class="zastosowano" data-cofnij="atak:{{../i}}:{{id}}">{{localize "EL.Karta.stanNalozony" stan=nazwa}}{{#if koniec}} ({{koniec}}){{/if}}</span>
+              {{else}}<button type="button" data-akcja="stan" data-cel="{{../i}}" data-stan="{{id}}"{{#if koniec}} data-tooltip="{{koniec}}"{{/if}}>{{localize "EL.Karta.nalozStan" stan=nazwa}}</button>{{/if}}
             {{/each}}
           </div>
           {{#if wynik.celowanie}}

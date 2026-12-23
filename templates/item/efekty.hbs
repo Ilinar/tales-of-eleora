@@ -21,7 +21,8 @@
     {{#if maAtrybut}}<select name="{{../sciezka}}.efekty.{{@index}}.atrybut" data-tooltip="EL.Atut.atrybutZamiany">{{selectOptions @root.opcjeAtrybutowZBrakiem selected=atrybut}}</select>{{/if}}
     {{#if stan}}<label data-tooltip="EL.Atut.progOpis">{{localize "EL.Atut.prog"}} <input type="number" name="{{../sciezka}}.efekty.{{@index}}.prog" value="{{prog}}" min="0" step="1"></label>
     <select name="{{../sciezka}}.efekty.{{@index}}.rodzajBroni" data-tooltip="EL.Atut.rodzajBroniOpis">{{selectOptions @root.opcjeRodzajowBroniEfektu selected=rodzajBroni}}</select>
-    <label data-tooltip="EL.Atut.coIlePrzebicOpis">{{localize "EL.Atut.coIlePrzebic"}} <input type="number" name="{{../sciezka}}.efekty.{{@index}}.coIlePrzebic" value="{{coIlePrzebic}}" min="0" step="1"></label>{{/if}}
+    <label data-tooltip="EL.Atut.coIlePrzebicOpis">{{localize "EL.Atut.coIlePrzebic"}} <input type="number" name="{{../sciezka}}.efekty.{{@index}}.coIlePrzebic" value="{{coIlePrzebic}}" min="0" step="1"></label>
+    {{#if (eq cel "unieruchomienie")}}<label data-tooltip="EL.KoniecStanu.zrodloOpis">{{localize "EL.KoniecStanu.zrodlo"}} <select name="{{../sciezka}}.efekty.{{@index}}.silaUnieruchomienia">{{selectOptions @root.opcjeSilyUnieruchomienia selected=silaUnieruchomienia}}</select></label>{{/if}}{{/if}}
     {{#if maTestObrony}}<select name="{{../sciezka}}.efekty.{{@index}}.umiejetnosc" data-tooltip="EL.Atut.umiejetnoscTestuObrony">{{selectOptions @root.opcjeUmiejetnosciZBrakiem selected=umiejetnosc}}</select>{{/if}}
     {{#if zamianaUmiejetnosci}}<select name="{{../sciezka}}.efekty.{{@index}}.umiejetnosc" data-tooltip="EL.Atut.umiejetnoscZamiany">{{selectOptions @root.opcjeUmiejetnosciZBrakiem selected=umiejetnosc}}</select>
     <select name="{{../sciezka}}.efekty.{{@index}}.rodzajBroni" data-tooltip="EL.Atut.rodzajBroniZamiany">{{selectOptions @root.opcjeRodzajowBroniEfektu selected=rodzajBroni}}</select>

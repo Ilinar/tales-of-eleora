@@ -24,7 +24,7 @@ skrypty:
     odPoziomu: 9
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
-  # Poziom 8 – Potężny Wybuch: każda strefa Petardy i Miny o 1 m większa (o ile, strona nie mówi: docs/DO-DECYZJI.md).
+  # Poziom 8 – Potężny Wybuch: każda strefa Petardy i Miny o 1 m większa (ustalone: docs/DO-DECYZJI.md).
   - statystyka: strefyPetardy
     wartosc: 1
     odPoziomu: 8
@@ -88,7 +88,7 @@ Możesz użyć akcji Więcej Prochu w ramach reakcji
 
 Twoje petardy i rakiety mają większe pole rażenia.
 
-*W Foundry: każda strefa Petardy i Miny jest o 1 m większa (domyślnie 2, 3 i 4 m zamiast 1, 2 i 3 m). Okno przed położeniem obszaru pokazuje już większe strefy. Pole rażenia Rac zmieniaj sam.*
+*W Foundry: każda strefa Petardy i Miny sięga o 1 kratkę dalej. Strefa 1 to pole wybuchu i pola wokół niego, strefa 2 sięga 2 kratki, a strefa 3 sięga 3 kratki od pola wybuchu, więc cały obszar ma 7 × 7 pól zamiast 5 × 5. Okno przed położeniem obszaru pokazuje już większe strefy. Pole rażenia Rac zmieniaj sam.*
 
 ## Poziom 9 – Bombardowanie
 

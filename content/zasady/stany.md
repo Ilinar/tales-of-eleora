@@ -4,7 +4,7 @@ nazwa: Stany (Przypadłości)
 ---
 **Inspiracja**: +2 kostki do następnego testu. Do 3 znaczników, każdy do osobnego testu.
 
-**Krwawienie**: 1 pkt obrażeń za poziom na końcu każdej z 3 kolejnych tur. Postać może mieć najwyżej 3 Krwawienia naraz. Każde liczy swój czas osobno, a razem zadają najwyżej 3 obrażenia na turę. Zatamowanie: test Medycyny (TR 2, +1 za każde kolejne Krwawienie).
+**Krwawienie**: 1 pkt obrażeń za poziom na końcu każdej z 3 kolejnych tur. Postać może mieć najwyżej 3 Krwawienia naraz. Każde liczy swój czas osobno, a razem zadają najwyżej 3 obrażenia na turę. Zatamowanie: test Medycyny (TR 2, +1 za każde kolejne Krwawienie); jeden udany test tamuje wszystkie Krwawienia.
 
 **Nieprzytomność**: Postać jest wyłączona z gry; każdy atak przeciw niej automatycznie trafia.
 
@@ -41,3 +41,5 @@ nazwa: Stany (Przypadłości)
 **Zmrożenie**: −1 kostka do Obrony i −1 m ruchu za nałożenie. Do 3 nałożeń; akcja Interakcji usuwa wszystkie.
 
 **Zmęczenie**: −1 kostka do wszystkich testów, w tym Obrony, za punkt. Maks. 5 punktów – przy 5 postać traci przytomność.
+
+**Czas trwania**: stan z własnym końcem trwa do niego (Unieruchomienie i Przerażenie do Wyzwolenia, także gdy sprawca zginie). Stan bez podanego czasu trwa, dopóki postać go nie usunie. Czas „do końca następnej tury” mają tylko okrzyki.

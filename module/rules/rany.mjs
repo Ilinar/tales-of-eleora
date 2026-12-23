@@ -9,12 +9,12 @@
 import { GRUPY_CIALA } from "../config.mjs";
 
 /**
- * Wiersz tabeli ran z ujemnego Zdrowia. Podręcznik: „sprawdź, ile ujemnych punktów życia ma postać”;
- * jak to przełożyć na wiersz, nie mówi. Założenie (decyzja użytkownika, do potwierdzenia z autorem):
- * 0 i −1 → 1, −2 → 2 … −6 i niżej → 6 (Śmierć).
+ * Wiersz tabeli ran z ujemnego Zdrowia. Podręcznik: „sprawdź, ile ujemnych punktów życia ma postać”.
+ * Przy dokładnie 0 Zdrowia postać przeżywa bez rany z tabeli (wiersz 0); −1 → 1, −2 → 2 … −6 i niżej → 6 (Śmierć).
+ * Źródło: odpowiedzi graczy, gracze 5 (docs/ODPOWIEDZI-GRACZY.md).
  */
 export function wierszRany(zdrowie) {
-  return Math.min(6, Math.max(1, -Math.trunc(Number(zdrowie) || 0)));
+  return Math.min(6, Math.max(0, -Math.trunc(Number(zdrowie) || 0)));
 }
 
 /** Grupa tabeli (glowa / tulow / rece / nogi) dla wyniku k6 trafionej części ciała. */

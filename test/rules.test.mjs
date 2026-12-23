@@ -359,8 +359,9 @@ test("obrażenia: ochrona z atutu zmniejsza tylko swój typ, nieuniknione bez re
 /* ---------- Rany ---------- */
 import { wierszRany, grupaCiala, byloFizyczne, najnizszeZdrowie, maRany } from "../module/rules/rany.mjs";
 
-test("rany: wiersz z ujemnego Zdrowia (0 i −1 → 1, −6 i niżej → 6)", () => {
-  assert.deepEqual([0, -1, -2, -3, -5, -6, -9, 2].map(wierszRany), [1, 1, 2, 3, 5, 6, 6, 1]);
+// Przy dokładnie 0 Zdrowia bez rany z tabeli: odpowiedzi graczy, gracze 5 (docs/ODPOWIEDZI-GRACZY.md).
+test("rany: wiersz z ujemnego Zdrowia (0 → bez rany, −1 → 1, −6 i niżej → 6)", () => {
+  assert.deepEqual([0, -1, -2, -3, -5, -6, -9, 2].map(wierszRany), [0, 1, 2, 3, 5, 6, 6, 0]);
 });
 
 test("rany: wiersze 3–5 dają Kalectwo, a nogi 3–5 to istniejące cechy Kalectwa", async () => {

@@ -356,7 +356,8 @@ export function wierszeStanowZAtutow(efekty, atak = {}) {
     .filter(e => pasujeDoAtaku(e.atak, atak) && (!e.rodzajBroni || (atak.rodzaje ?? []).includes(e.rodzajBroni)))
     .map(e => ({
       etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true,
-      stanAtutu: { id: e.cel, poziom: Math.max(1, n(e.wartosc)), prog: n(e.prog), typ: e.typ ?? "", coIlePrzebic: n(e.coIlePrzebic) }
+      stanAtutu: { id: e.cel, poziom: Math.max(1, n(e.wartosc)), prog: n(e.prog), typ: e.typ ?? "", coIlePrzebic: n(e.coIlePrzebic),
+        ...(e.cel === "unieruchomienie" && e.silaUnieruchomienia ? { silaUnieruchomienia: e.silaUnieruchomienia } : {}) }
     }));
 }
 

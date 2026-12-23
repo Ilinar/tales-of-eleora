@@ -117,6 +117,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       krwawienieDodaj: ArkuszPostaci.#krwawienieDodaj,
       krwawienieZmien: ArkuszPostaci.#krwawienieZmien,
       krwawienieUsun: ArkuszPostaci.#krwawienieUsun,
+      krwawienieZatamuj: ArkuszPostaci.#krwawienieZatamuj,
       akcja: ArkuszPostaci.#akcja,
       stan: ArkuszPostaci.#stan,
       celPoziom: ArkuszPostaci.#celPoziom,
@@ -816,6 +817,19 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #krwawienieUsun(ev, el) {
     return this.document.zmienKrwawienie(el.closest("[data-krwawienie]").dataset.krwawienie, { poziom: 0 });
+  }
+
+  /**
+   * „Zatamuj”: jeden udany test Medycyny tamuje wszystkie Krwawienia naraz (odpowiedzi graczy, gracze 7,
+   * docs/ODPOWIEDZI-GRACZY.md). U umierającej postaci zniknięcie ostatniego Krwawienia uruchamia kartę rany
+   * (hook deleteActiveEffect w tales-of-eleora.mjs).
+   */
+  static async #krwawienieZatamuj() {
+    const aktor = this.document;
+    const ile = aktor.krwawienia.length;
+    if (!ile) return;
+    await naCzat(game.i18n.format("EL.Krwawienie.zatamowane", { nazwa: foundry.utils.escapeHTML(aktor.name), ile }), { aktor });
+    return aktor.ustawStan("krwawienie", 0);
   }
 
   static async #itemPrzelacz(ev, el) {

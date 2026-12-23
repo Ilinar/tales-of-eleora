@@ -589,8 +589,10 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Pył, Oliwy, stożki i linie.** Zionięcie i Trujący Rzyg kładą stożek o długości z sukcesów, a Język Płomieni linię.
   Ostrze Pyłu samo zaznacza Zaskoczenie, gdy stoisz w Pyle. Taniec Motyla wskazuje cele w obszarach Pyłu. Bomba Dymna
   pozwala rzucić Pyłem w reakcji Zawsze pod ręką.
-- **Rozmiary** obszarów, których strona zasad nie podaje (podstawowy Pył i Oliwa, strefy Petardy, powiększenia), są
-  wpisane w [docs/DO-DECYZJI.md](DO-DECYZJI.md); przy kładzeniu można je zmienić.
+- **Rozmiary** według podręcznika (Receptury alchemiczne): Oliwa 3 × 3 pola, Pył 5 × 5, Petarda i Mina 5 × 5 w trzech
+  strefach: strefa 1 to samo pole wybuchu, strefa 2 pola o 1 kratkę dalej, strefa 3 o 2 kratki dalej. Potężny Wybuch
+  Sapera dodaje każdej strefie 1 kratkę, a Rozlanie i Pożar Piromana po 1 m obszaru Oliwy. Przy kładzeniu można
+  rozmiar zmienić.
 - **Sprawdźcie szczególnie:** kładzenie obszaru przez gracza i przez MG; obszar u gracza bez prawa tworzenia obszarów
   (prośba idzie do MG); Sztandar jadący z żetonem i wbity; znikanie obszarów na początku tury rzucającego; kartę
   wybuchu Petardy i Minę; stożek i linię; wygląd przycisków i panelu w ciemnym motywie.
@@ -601,14 +603,18 @@ Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej
 - Odpoczynek kasuje obrażenia Obuchowe. Potem jest test Krzepy, w którym każdy sukces leczy 1 obrażenie Fizyczne.
 - Postać może mieć najwyżej 3 Krwawienia, każde z własnym poziomem (1–3) i czasem. Na koniec tury zadają razem tyle
   obrażeń, ile wynosi suma poziomów, ale najwyżej 3. Czwarte Krwawienie się nie nakłada i nie odnawia czasu poprzednich.
-- Tamowanie Krwawienia: Trudność 2, +1 za każde kolejne Krwawienie. Wpisy po udanym teście usuwa się ręcznie.
+- Tamowanie Krwawienia: Trudność 2, +1 za każde kolejne Krwawienie. Jeden udany test tamuje wszystkie Krwawienia:
+  przycisk „Zatamuj” w ramce „Efekty czasowe” usuwa je naraz.
 - Zaskoczony cel dostaje +1 do obrażeń.
 - Bonus do Inicjatywy (np. z mikstury) dodaje się do wyniku rzutu, jak na Roll20, a nie do liczby kości.
 - Remis w ataku wygrywa atakujący (trafienie z Przebiciem 0). Wyjątek: 0 sukcesów ataku na 0 obrony to chybienie.
 - Pula Obrony przytomnej postaci to zawsze co najmniej 2 kości, choćby modyfikatory i stany schodziły niżej
   (w trybie stałego progu: próg co najmniej 2). Nieprzytomny się nie broni: atak trafia automatycznie.
-- Wiersz tabeli ran to liczba ujemnych punktów Zdrowia w najgorszym momencie: 0 i −1 to wiersz 1, −2 to wiersz 2,
-  a −6 i niżej to wiersz 6 (Śmierć). Podręcznik nie mówi, jak to przeliczać.
+- Wiersz tabeli ran to liczba ujemnych punktów Zdrowia w najgorszym momencie: −1 to wiersz 1, −2 to wiersz 2,
+  a −6 i niżej to wiersz 6 (Śmierć). Postać, której Zdrowie spadło do dokładnie 0, przeżywa bez rany z tabeli.
+- Stan bez własnego czasu trwa, dopóki postać go nie usunie. Unieruchomienie, Przerażenie i Szał trwają do
+  Wyzwolenia, także gdy sprawca zginie. Wpis po nałożeniu podaje, jak stan się kończy, a przy Unieruchomieniu też jego
+  Siłę: Przebicia, gdy źródło tak mówi, a gdy źródło nic nie mówi, Siłę unieruchamiającego.
 - Krwawienie umierającej postaci nie mija samo. Tabelę ran sprawdza się dopiero po zatamowaniu albo uleczeniu.
 - Test sporny: remis wygrywa inicjator, ale 0 : 0 nie (tak jak przy ataku).
 - Wspieranie: w zasadach najpierw rzuca pomocnik, u nas po teście głównym. Wynik liczy się tak samo.
@@ -1066,6 +1072,21 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Nacięcie (Truciciel) na dwa cele z Celowaniem na obu: jedno okno ataku, potem dwie karty ataku, każda z jednym
       celem i z Celowaniem tego celu. Schodzi jedna Akcja, a Celowanie znika z obu celów.
 - [ ] Nacięcie z Inspiracją (1 znacznik): Inspiracja liczy się tylko w pierwszym rzucie, bo drugi nie ma już znacznika.
+
+### Odpowiedzi doświadczonych graczy (sprawdźcie przy stole)
+
+Według odpowiedzi graczy: jeden udany test Medycyny tamuje wszystkie Krwawienia, przy dokładnie 0 Zdrowia nie ma rany
+z tabeli, a wpis o nałożonym stanie bez własnego czasu mówi, jak ten stan się kończy. Obszary Pyłu i Petardy mają
+rozmiary z podręcznika.
+
+- [ ] Postać z dwoma Krwawieniami: „Zatamuj” w ramce „Efekty czasowe” zdejmuje oba naraz, a czat o tym pisze.
+- [ ] Postać umiera przy dokładnie 0 Zdrowia: po „Zatamuj” karta rany pisze, że przeżyła bez trwałej rany, i nie rzuca
+      na część ciała. Przy −1 Zdrowia karta pokazuje wiersz 1.
+- [ ] Petarda zajmuje 5 × 5 pól; żeton na polu wybuchu jest w strefie 1, żeton obok w strefie 2. Okienko przed
+      położeniem pokazuje strefy 0, 1 i 2 m.
+- [ ] Pył zajmuje 5 × 5 pól, a Oliwa 3 × 3.
+- [ ] Przyszpilenie albo Owinięcie: po „Nałóż: Unieruchomienie” napis podaje „do Wyzwolenia” i Siłę Unieruchomienia
+      (przy Przyszpileniu Przebicia, przy Owinięciu Siłę atakującego). Pętla po „Nałóż” pisze w czacie to samo.
 
 ## Czego jeszcze nie ma
 

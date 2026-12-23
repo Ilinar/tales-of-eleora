@@ -10,7 +10,7 @@
     {{#if @root.maCoIle}}<label data-tooltip="EL.Efekt.coIleOpis">{{localize "EL.Efekt.coIle"}} <input type="number" name="{{sciezka}}.coIle" value="{{coIle}}" min="1"></label>{{/if}}
   </div>
   {{> "systems/tales-of-eleora/templates/item/efekty.hbs"}}
-  {{> "systems/tales-of-eleora/templates/item/stany.hbs" opcje=@root.opcjeStanow rosnie=true}}
+  {{> "systems/tales-of-eleora/templates/item/stany.hbs" opcje=@root.opcjeStanow rosnie=true sila=true}}
   <h4 data-tooltip="EL.Efekt.obrazeniaOpis">{{localize "EL.Efekt.obrazenia"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="{{sciezka}}.obrazenia" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
   {{#each obrazenia}}
   <div class="wpis">

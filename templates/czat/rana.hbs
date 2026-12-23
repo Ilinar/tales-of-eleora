@@ -2,12 +2,18 @@
   <header>
     <div>
       <h3>{{localize "EL.Rana.tytul"}}: {{nazwa}}</h3>
-      <p class="podtytul">{{localize "EL.Rana.czesc"}}: {{czescNazwa}} ({{miejsce}}) · {{grupaNazwa}}</p>
+      {{#if znaneMiejsce}}<p class="podtytul">{{localize "EL.Rana.czesc"}}: {{czescNazwa}} ({{miejsce}}) · {{grupaNazwa}}</p>{{/if}}
     </div>
   </header>
+  {{#if bezRany}}
+  <p class="wynik-rany"><strong>{{localize "EL.Rana.bezRany"}}</strong></p>
+  <p>{{localize "EL.Rana.bezRanyOpis" nazwa=nazwa}}</p>
+  <p class="wskazowka" data-tooltip="EL.Rana.wierszOpis">{{localize "EL.Rana.zdrowie"}}: {{najnizsze}}</p>
+  {{else}}
   <p class="wynik-rany"><strong>{{wiersz}}. {{nazwaRany}}</strong></p>
   <p>{{skutek}}</p>
   <p class="wskazowka" data-tooltip="EL.Rana.wierszOpis">{{localize "EL.Rana.zdrowie"}}: {{najnizsze}} → {{localize "EL.Rana.wiersz"}} {{wiersz}}</p>
+  {{/if}}
   <div class="przyciski" data-tylko-mg>
     <span>{{localize "EL.Rana.zmien"}}</span>
     {{#if mozeNizej}}<button type="button" data-zmiana-wiersza="-1"><i class="fa-solid fa-arrow-up"></i></button>{{/if}}

@@ -16,6 +16,7 @@ czasowy:
       wartosc: 1
   stany:
     - stan: unieruchomienie
+      silaUnieruchomienia: opis
       poziom: 3
 ---
 Kryształowy Sen to narkotyk arystokracji i naukowców. Mikstura w niesamowity sposób zwiększa możliwości kognitywne użytkownika, jednocześnie niemal całkowicie go paraliżując.

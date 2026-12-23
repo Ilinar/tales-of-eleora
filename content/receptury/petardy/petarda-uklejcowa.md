@@ -9,6 +9,7 @@ czasowy:
   tury: 0
   stany:
     - stan: unieruchomienie
+      silaUnieruchomienia: opis
 ---
 Ta petarda Unieruchamia wszystkich w zasięgu z Siłą:<br>1 – 6<br>2 – 5<br>3 – 4
 

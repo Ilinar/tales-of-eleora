@@ -1,6 +1,6 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
-  SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
+  SYSTEM_ID, ATRYBUTY, SILA_UNIERUCHOMIENIA, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC, RODZAJE_MODLITW, RODZAJE_LITANII
 } from "../config.mjs";
@@ -200,6 +200,9 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeSkryptow: { "": game.i18n.localize("EL.Brak"), ...opcje(SKRYPTY_ATUTOW, v => v.etykieta) },
       opcjeEfektow: Object.fromEntries(Object.keys(EFEKTY_ATUTOW).map(k => [k, game.i18n.localize(`EL.Atut.rodzaj.${k}`)])),
       opcjeAtakuEfektu: Object.fromEntries(["", ...WARUNKI_ATAKU].map(k => [k, game.i18n.localize(`EL.Atut.atak.${k || "kazdy"}`)])),
+      // Skąd Siła Unieruchomienia (config.SILA_UNIERUCHOMIENIA; puste: Siła unieruchamiającego, odpowiedzi graczy, gracze 9).
+      opcjeSilyUnieruchomienia: Object.fromEntries(["brak", ...SILA_UNIERUCHOMIENIA]
+        .map(k => [k === "brak" ? "" : k, game.i18n.localize(`EL.KoniecStanu.zrodloOpcja.${k}`)])),
       opcjeRodzajowBroniEfektu: { "": game.i18n.localize("EL.Atut.rodzajBroniKazda"), ...opcje(RODZAJE_BRONI, v => v.etykieta) },
       opcjeUmiejetnosciZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(UMIEJETNOSCI, v => v.etykieta) },
       opcjeAtrybutowZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta) },
@@ -332,6 +335,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (!maZaKazde(e)) e.zaKazde = "";
       // Pola stanu po trafieniu są ukryte przy innych rodzajach.
       if (e.rodzaj !== "stan") e.coIlePrzebic = 0;
+      if (e.rodzaj !== "stan" || e.cel !== "unieruchomienie") e.silaUnieruchomienia = "";
       if (e.rodzaj !== "stan" && !(e.rodzaj === "pula" && e.atak === "celowanie")) e.prog = 0;
       if (!["stan", "zamianaUmiejetnosci", "pula", "bron"].includes(e.rodzaj) && !(e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila")
         && !(e.rodzaj === "statystyka" && e.cel === "zasiegWrecz")) e.rodzajBroni = "";

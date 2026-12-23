@@ -15,7 +15,7 @@ import {
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
   LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY,
-  CELE_OBSZAROW
+  CELE_OBSZAROW, SILA_UNIERUCHOMIENIA
 } from "../module/config.mjs";
 import { parsujBudowe } from "../module/rules/arkana.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
@@ -225,7 +225,8 @@ function sprawdzPole(klucz, def, wartosc) {
  * Efekt dla Zwierzęcego Towarzysza: „towarzysz: rzut” (pula, bron, stan w oknach rzutu towarzysza) albo „towarzysz: bronSie”
  * (statystyka, pula, ochrona w efekcie Komendy Broń się); właściciel z niego nie korzysta.
  * Stan po trafieniu: „- stan: krwawienie” + opcjonalnie wartosc (poziom), prog (najmniej obrażeń), typ (typ obrażeń
- * trafienia), atak, rodzajBroni (np. sieczna), coIlePrzebic (+1 poziom za każde tyle Przebić) i zawsze.
+ * trafienia), atak, rodzajBroni (np. sieczna), coIlePrzebic (+1 poziom za każde tyle Przebić) i zawsze; przy
+ * Unieruchomieniu także silaUnieruchomienia (przebicia albo opis; bez pola: Siła unieruchamiającego).
  * Celowanie: „- celowanie: oznaczenie|obrazenia|penetracja|wyrwanie|obrona” + wartosc (i zawsze, przy celach okna ataku
  * także atak), „- celowanie: precyzja|wieleOznaczen|drugiCel” (bez liczby, działają zawsze) albo „- celowanie: jedenZnacznik”
  * (bez liczby, zwykle z „zawsze: false” i „gdy: celZaskoczony”); limit Celowania na jednym przeciwniku: „- limit: celowanie”.
@@ -249,7 +250,7 @@ function sprawdzPole(klucz, def, wartosc) {
  *   sytuacji na karcie)
  */
 const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
-  "prog", "rodzajBroni", "coIlePrzebic", "mnoznik", "odPoziomu", "rosnie",
+  "prog", "rodzajBroni", "coIlePrzebic", "silaUnieruchomienia", "mnoznik", "odPoziomu", "rosnie",
   "umiejetnosc", "nazwaBroni", "gdy", "zasob", "koszt", "towarzysz", "droga", "opcja", "okres"];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
@@ -373,9 +374,11 @@ function sprawdzEfekty(lista, def = {}) {
       }
       if (e.prog !== undefined) wynik.prog = calkowita("prog", 0);
       if (e.coIlePrzebic !== undefined) wynik.coIlePrzebic = calkowita("coIlePrzebic", 0);
+      if (e.silaUnieruchomienia !== undefined) wynik.silaUnieruchomienia = silaUnieruchomienia(gdzie, wynik.cel, e.silaUnieruchomienia);
       if (e.rodzajBroni !== undefined) wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
     } else {
       if (e.coIlePrzebic !== undefined) throw new Error(`${gdzie}: „coIlePrzebic” działa tylko przy „stan”`);
+      if (e.silaUnieruchomienia !== undefined) throw new Error(`${gdzie}: „silaUnieruchomienia” działa tylko przy „stan: unieruchomienie”`);
       if (e.prog !== undefined) {
         // Przy „pula” z „atak: celowanie”: od ilu poziomów Celowania (Orle Oko: 3).
         if (rodzaj !== "pula" || e.atak !== "celowanie") throw new Error(`${gdzie}: „prog” działa tylko przy „stan” i przy „pula” z „atak: celowanie” (od ilu poziomów Celowania)`);
@@ -566,7 +569,13 @@ function sprawdzWybuch(wartosc) {
 }
 
 const POLA_CZASOWEGO = ["nazwa", "tury", "koniec", "coIle", "efekty", "stany", "obrazenia"];
-const POLA_STANU = ["stan", "poziom", "tury", "rosnie"];
+const POLA_STANU = ["stan", "poziom", "tury", "rosnie", "silaUnieruchomienia"];
+
+/** Skąd Siła Unieruchomienia (config.SILA_UNIERUCHOMIENIA): pole tylko przy stanie Unieruchomienie. */
+function silaUnieruchomienia(gdzie, stan, wartosc) {
+  if (stan !== "unieruchomienie") throw new Error(`${gdzie}: „silaUnieruchomienia” działa tylko przy stanie unieruchomienie`);
+  return sprawdzPole(`${gdzie}: silaUnieruchomienia`, { typ: "wybor", opcje: SILA_UNIERUCHOMIENIA }, wartosc);
+}
 const POLA_OBRAZEN = ["typ", "wartosc", "rosnie", "nieuniknione"];
 
 /**
@@ -597,7 +606,9 @@ function sprawdzCzasowy(wartosc, def = {}) {
     const poziom = calkowita(`${gdzie}: „poziom”`, s.poziom ?? 1, 1);
     if (poziom > STANY[s.stan].max) throw new Error(`${gdzie}: „${s.stan}” ma najwyżej poziom ${STANY[s.stan].max}`);
     const rosnie = s.rosnie !== undefined && sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, s.rosnie);
-    return { stan: s.stan, poziom, tury: calkowita(`${gdzie}: „tury”`, s.tury ?? TURY_KRWAWIENIA, 1), ...(rosnie && { rosnie }) };
+    const sila = s.silaUnieruchomienia !== undefined && silaUnieruchomienia(gdzie, s.stan, s.silaUnieruchomienia);
+    return { stan: s.stan, poziom, tury: calkowita(`${gdzie}: „tury”`, s.tury ?? TURY_KRWAWIENIA, 1), ...(rosnie && { rosnie }),
+      ...(sila && { silaUnieruchomienia: sila }) };
   });
   if (!Array.isArray(wartosc.obrazenia ?? [])) throw new Error("czasowy: „obrazenia” muszą być listą: każda pozycja zaczyna się od „- typ: …”");
   const obrazenia = (wartosc.obrazenia ?? []).map((o, i) => {

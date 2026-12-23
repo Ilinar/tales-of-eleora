@@ -111,8 +111,9 @@ test("Saper: Mina (2) i Opóźniony zapłon (5) jako skrypty, Potężny Wybuch (
   assert.deepEqual([skrypt(2), skrypt(5)], ["mina", "opoznionyZaplon"]);
   for (const k of ["mina", "opoznionyZaplon"]) assert.ok(SKRYPTY_ATUTOW[k], k);
   const efekty = efektyAtutow([{ type: "zdolnosc", name: "Potężny Wybuch", system: { efekty: s.poziomy[7].efekty, aktywna: true } }]);
-  assert.deepEqual(strefyObszaru("petarda", { efekty }), [2, 3, 4]);
-  assert.deepEqual(strefyObszaru("mina", { efekty }), [2, 3, 4]);
+  // Strefy 0/1/2 m (podręcznik, Receptury alchemiczne) i +1 m każdej z Potężnego Wybuchu.
+  assert.deepEqual(strefyObszaru("petarda", { efekty }), [1, 2, 3]);
+  assert.deepEqual(strefyObszaru("mina", { efekty }), [1, 2, 3]);
   const [boom] = zdolnosciZHtml(s.poziomy[4].opis);
   assert.equal(boom.nazwa, "Boom!");
   assert.equal(boom.koszt.rodzaj, "reakcja");

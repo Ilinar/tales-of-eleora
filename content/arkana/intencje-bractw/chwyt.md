@@ -11,6 +11,7 @@ czasowy:
   tury: 0
   stany:
     - stan: unieruchomienie
+      silaUnieruchomienia: opis
 ---
 Ta niezwykle potężna Intencja, będąca największą tajemnicą Granatowego Bractwa, na pierwszy rzut oka nie wydaje się niezwykła, lecz w połączeniu z Formułą Bryzara potrafi siać ogromne zniszczenie. Postacie znajdujące się w obszarze pierwszej Alokacji zaklęcia zostają Unieruchomione (podstawowa siła zaklęcia to 1). Następna Alokacja Chwytu Wymusza Poruszenie się wszystkich Schwytanych postaci do miejsca następnej Alokacji zaklęcia.
 

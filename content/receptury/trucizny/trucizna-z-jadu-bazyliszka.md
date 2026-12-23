@@ -9,6 +9,7 @@ czasowy:
   tury: 0
   stany:
     - stan: unieruchomienie
+      silaUnieruchomienia: opis
 ---
 Istota trafiona bronią posmarowaną tą trucizną zostaje Unieruchomiona z Siłą 4.
 

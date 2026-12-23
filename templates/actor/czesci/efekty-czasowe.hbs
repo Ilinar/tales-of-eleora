@@ -22,7 +22,7 @@
     </li>
     {{/each}}
   </ul>
-  <p class="wskazowka">{{tamowanie}}</p>
+  <p class="wskazowka tamowanie">{{tamowanie}}{{#if edytowalny}} <a data-action="krwawienieZatamuj" data-tooltip="EL.Krwawienie.zatamujOpis"><i class="fa-solid fa-kit-medical"></i> {{localize "EL.Krwawienie.zatamuj"}}</a>{{/if}}</p>
   {{/if}}
   <ul class="lista-przedmiotow">
     {{#each efektyCzasowe}}

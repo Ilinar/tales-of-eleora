@@ -22,6 +22,7 @@ const html = () => new f.HTMLField({ required: true, blank: true, initial: "" })
  * i za ile sztuk jest jedna premia („” = zwykła premia).
  * `prog`, `rodzajBroni`, `coIlePrzebic`: stan po trafieniu (rodzaj „stan”, rules/obrazenia.mjs → stanyZAtutow): od ilu
  * obrażeń, tylko bronią tego rodzaju (config.RODZAJE_BRONI, „” = każdą), +1 poziom za każde tyle Przebić (0 = stały).
+ * `silaUnieruchomienia`: przy stanie Unieruchomienie skąd jego Siła (config.SILA_UNIERUCHOMIENIA, „” = Siła unieruchamiającego).
  * `mnoznik`: koszt rozwoju atrybutu (rodzaj „kosztRozwoju”) jako mnoznik × nowy poziom (0 = zwykły).
  * `umiejetnosc`, `nazwaBroni`: inna umiejętność zamiast zwykłej (rodzaj „zamianaUmiejetnosci”) i fragment nazwy broni,
  * przy której działa (`rodzajBroni` też zawęża tę zamianę).
@@ -32,6 +33,7 @@ const efekty = () => new f.ArrayField(new f.SchemaField({
   nazwa: tekst(), opis: tekst(), atrybut: tekst(), atak: tekst(), zaKazde: tekst(), coIle: liczba(1, { min: 1 }),
   prog: liczba(0, { min: 0 }), rodzajBroni: tekst(), coIlePrzebic: liczba(0, { min: 0 }), mnoznik: liczba(0, { min: 0 }),
   umiejetnosc: tekst(), nazwaBroni: tekst(),
+  silaUnieruchomienia: tekst(), // „stan” z celem „unieruchomienie”: skąd Siła Unieruchomienia (config.SILA_UNIERUCHOMIENIA)
   zasob: tekst(), // „darmowe”: co wydaje użycie (config.ZASOBY)
   koszt: tekst(), // „komenda”: co płaci właściciel (config.KOSZTY_KOMENDY, pusty = akcja); „ulga”: co się zmienia (config.KOSZTY_ULGI)
   okres: tekst(), // „ulga”: działa sama przy pierwszym działaniu w turze albo rundzie (config.OKRESY_ULGI, „” = zawsze)
@@ -52,7 +54,9 @@ const koniec = (initial = "turaCelu") => new f.StringField({ required: true, bla
 const czasowy = (typ = "") => new f.SchemaField({
   nazwa: tekst(), tury: liczba(1, { min: 0 }), koniec: koniec(domyslnyKoniec(typ)), efekty: efekty(), coIle: liczba(1, { min: 1 }),
   stany: new f.ArrayField(new f.SchemaField({
-    stan: tekst("krwawienie"), poziom: liczba(1, { min: 1 }), tury: liczba(TURY_KRWAWIENIA, { min: 1 }), rosnie: new f.BooleanField({ initial: false })
+    stan: tekst("krwawienie"), poziom: liczba(1, { min: 1 }), tury: liczba(TURY_KRWAWIENIA, { min: 1 }), rosnie: new f.BooleanField({ initial: false }),
+    // Przy Unieruchomieniu: skąd jego Siła (config.SILA_UNIERUCHOMIENIA, „” = Siła unieruchamiającego).
+    silaUnieruchomienia: tekst()
   })),
   obrazenia: new f.ArrayField(new f.SchemaField({
     typ: tekst("fizyczne"), wartosc: liczba(1, { min: 0 }),

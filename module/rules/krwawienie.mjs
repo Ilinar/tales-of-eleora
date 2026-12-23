@@ -1,6 +1,7 @@
 /**
  * Krwawienie: postać może mieć najwyżej 3 naraz, każde z własnym poziomem i własnym czasem. Razem zadają na koniec
- * tury sumę poziomów, najwyżej 3 obrażenia. Każde kolejne podnosi trudność tamowania o 1.
+ * tury sumę poziomów, najwyżej 3 obrażenia. Każde kolejne podnosi trudność tamowania o 1, a jeden udany test tamuje
+ * wszystkie naraz (odpowiedzi graczy, gracze 7, docs/ODPOWIEDZI-GRACZY.md; przycisk „Zatamuj” na karcie postaci).
  * Wpis: { id, poziom, tury }. Bez globali Foundry (testy w Node).
  */
 

@@ -348,12 +348,12 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Obszary na mapie
 
-- **Rozmiary i czasy obszarów.** Strona zasad nie podaje rozmiaru Pyłu i Oliwy ani zasięgu stref Petardy (pytanie
-  w `docs/PYTANIA-DO-AUTORA.md`). Wybrane: Pył i Oliwa to pole trafienia i pola sąsiednie (promień 1 m, na kratce
-  kwadrat 3 × 3), Petarda i Mina mają strefy 1, 2 i 3 m od pola wybuchu, Sztandar 1 m, od Wielkiego Sztandaru 2 m,
-  od Potęgi Wpływu 3 m, Pieśń 1 m wokół postaci, stożek 3 m długości i 90° szerokości, linia 2 m długości i jedno
-  pole szerokości. Gracz zmienia rozmiar i czas w okienku przed położeniem. Inne możliwości: Pył i Oliwa jako jedno
-  pole albo kwadrat 5 × 5; stożek węższy (60°). Zmiana: `module/config.mjs`, `OBSZARY`.
+- **Rozmiary obszarów preparatów są ustalone** (podręcznik, Receptury alchemiczne): Oliwa 3 × 3 pola (promień 1 m),
+  Pył 5 × 5 (promień 2 m), Petarda i Mina 5 × 5 w trzech strefach: strefa 1 to samo pole wybuchu, strefa 2 pola
+  o 1 kratkę dalej, strefa 3 o 2 kratki dalej. Do wyboru zostaje tylko czas trwania obszarów (wpis niżej). Bez źródła
+  zostają rozmiary Pieśni (1 m wokół postaci), stożka (3 m długości, 90°) i linii (2 m długości, jedno pole szerokości);
+  inna możliwość: stożek węższy (60°). Gracz zmienia rozmiar i czas w okienku przed położeniem. Zmiana:
+  `module/config.mjs`, `OBSZARY`.
 - **Ile trwa obszar.** Czas liczą tury tego, kto położył obszar, na początku jego tury. Pył: 1 (do początku jego
   następnej tury), Oliwa: 3 (znika na początku trzeciej następnej tury, jak Tatuaż Mazari: Salamandra), Petarda,
   stożek i linia: 1 (zostają tylko po to, żeby było widać, kogo objęły), Pieśń: 1, Mina i Sztandar: bez czasu (usuwa
@@ -374,9 +374,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Kto widzi i kto zmienia obszar.** Każdy obszar widzą wszyscy (także Minę), a „+1 runda” i „Usuń” może kliknąć ten,
   kto położył obszar, właściciele postaci i MG. Inna możliwość: Mina widoczna tylko dla MG i Sapera. Zmiana:
   `module/walka/obszary.mjs`, `polozObszar` (pole `visibility` Regionu).
-- **Potężny Wybuch** (Saper, poziom 8): strona nie mówi, o ile rosną strefy. Przyjęte: +1 m do każdej strefy Petardy
-  i Miny (1, 2, 3 m → 2, 3, 4 m); Race bez zmian. Inna możliwość: każda strefa razy dwa. Zmiana: efekt
-  `statystyka: strefyPetardy` w `content/archetypy/alchemik/saper.md`.
+- **Potężny Wybuch** (Saper, poziom 8): ustalone +1 m do każdej strefy Petardy i Miny (strefy 0, 1, 2 m → 1, 2, 3 m,
+  obszar 7 × 7 pól); Race bez zmian. Rozlanie i Pożar (Piroman) dają po +1 m obszaru Oliwy (odpowiedzi graczy,
+  gracze 14, `docs/ODPOWIEDZI-GRACZY.md`). Zmiana: efekty `statystyka` w `content/archetypy/alchemik/`.
 - **Akademia w Żagwi** daje „Zadaj 1 bez Pancerza” tylko wtedy, gdy obszar położono z karty rzutu preparatem albo
   wybuchła Mina, a nie po kliknięciu „+” w panelu „Obszary na mapie”. Istota, w którą celowano, może dostać ten punkt
   dwa razy (z karty ataku i z karty wybuchu); system tego nie pilnuje, mówi o tym dopisek atutu. Zmiana:
@@ -465,3 +465,23 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   `module/postac/warianty.mjs`.
 - **Bestia** nie dostaje pytania o wariant, więc na jej liście „+” są same warianty. Zmiana: `trzebaPytac` w
   `module/postac/warianty.mjs` i `wybierzPrzedmiot` w `module/postac/rozwoj.mjs`.
+
+## Stany, Krwawienie i rany
+
+- **„Zatamuj”** na karcie postaci usuwa naraz wszystkie Krwawienia i pisze o tym w czacie, bez pytania o test
+  Medycyny (wynik testu ocenia gracz). Inna możliwość: przycisk sam rzuca test Medycyny z Trudnością tamowania.
+  Zmiana: `#krwawienieZatamuj` w `module/apps/arkusz-postaci.mjs`.
+- **Karta rany przy 0 Zdrowia** nie rzuca k6 na część ciała. Gdy MG przesunie wiersz strzałką w dół, k6 rzuca się
+  dopiero wtedy. Strzałką w górę MG może zejść do „bez trwałej rany”. Zmiana: `module/czat/rana.mjs`.
+- **Jak kończy się stan bez własnego czasu.** Wpis „do Wyzwolenia” mają Unieruchomienie, Przerażenie i Szał (Szał
+  też kończy się Wyzwoleniem). Stany, których opis sam mówi, kiedy znikają (Inspiracja, Osłabienie, Odsłonięcie,
+  Rozproszenie, Zmrożenie, Podpalenie, Powalenie, Krwawienie), nie dostają dopisku. Reszta dostaje „dopóki postać
+  go nie usunie”, także Oszołomienie z broni obuchowej. Wpis jest przy napisie „Nałożono” na karcie ataku (i w
+  podpowiedzi na przycisku) oraz w czacie po nałożeniu efektu bez limitu tur. Inna możliwość: dopisek tylko przy
+  Unieruchomieniu i Przerażeniu. Zmiana: pole `koniec` w `STANY` (`module/config.mjs`).
+- **Skąd Siła Unieruchomienia.** Nowe pole `silaUnieruchomienia` przy stanie Unieruchomienie: `przebicia`
+  (Przyszpilenie, Gryf), `opis` (Chwyt, Bazyleum, Kryształowy Sen, Petarda Ukłejcowa, Trucizna z Jadu Bazyliszka),
+  bez pola: Siła unieruchamiającego (Owinięcie, Pętla, Oplątanie bestii, Psubrat, Żmijołap). Owinięcie dostało Siłę
+  unieruchamiającego, bo jego ramka reakcji nie podaje Siły, choć reakcja Unieruchomienia na Kiścieniu i Bacie mówi
+  „Siłą Unieruchomienia są twoje Przebicia”. Inna możliwość: Owinięcie z Przebiciami (`silaUnieruchomienia:
+  przebicia` w `content/atuty/owiniecie.md`). Siła to pula Siły postaci w chwili pokazania karty.

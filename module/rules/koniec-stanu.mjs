@@ -1,0 +1,27 @@
+/**
+ * Jak kończy się stan nałożony bez własnego czasu (odpowiedzi graczy, gracze 9, docs/ODPOWIEDZI-GRACZY.md):
+ * stan z własnym końcem trwa do niego (Unieruchomienie, Przerażenie i Szał do Wyzwolenia, także gdy sprawca zginie),
+ * a stan bez czasu trwa, dopóki postać go nie usunie. Ogólny czas „do końca następnej tury” mają tylko okrzyki.
+ * Bez globali Foundry (testy w Node).
+ */
+import { STANY } from "../config.mjs";
+
+/**
+ * Koniec stanu i (przy Unieruchomieniu) skąd jest jego Siła.
+ * @param {string} id  klucz stanu (config.STANY)
+ * @param {{silaUnieruchomienia?: string, przebicie?: number|null, silaAtakujacego?: number|null}} [o]
+ *   `silaUnieruchomienia`: config.SILA_UNIERUCHOMIENIA („” = źródło jej nie podaje); `przebicie`: Przebicia ataku
+ *   (null, gdy nieznane); `silaAtakujacego`: Siła unieruchamiającego (null, gdy nieznana)
+ * @returns {{koniec: "wyzwolenie"|"usuniecie"|null, sila: null|{skad: "przebicia"|"opis"|"sila", wartosc: number|null}}}
+ *   `koniec` null: opis stanu sam mówi, kiedy znika (Krwawienie, Osłabienie, Powalenie…)
+ */
+export function koniecStanu(id, { silaUnieruchomienia = "", przebicie = null, silaAtakujacego = null } = {}) {
+  const def = STANY[id];
+  if (!def) return { koniec: null, sila: null };
+  const koniec = def.koniec === "wyzwolenie" ? "wyzwolenie" : def.koniec === "wlasny" ? null : "usuniecie";
+  if (id !== "unieruchomienie") return { koniec, sila: null };
+  const liczba = v => Number.isFinite(Number(v)) && v !== null && v !== "" ? Number(v) : null;
+  if (silaUnieruchomienia === "przebicia") return { koniec, sila: { skad: "przebicia", wartosc: liczba(przebicie) } };
+  if (silaUnieruchomienia === "opis") return { koniec, sila: { skad: "opis", wartosc: null } };
+  return { koniec, sila: { skad: "sila", wartosc: liczba(silaAtakujacego) } };
+}

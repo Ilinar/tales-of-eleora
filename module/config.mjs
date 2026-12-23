@@ -101,31 +101,42 @@ export const RODZAJE_BRONI = {
  * Przypadłości (stany) z karty Roll20. `max` > 1 oznacza stan z poziomami.
  * `kosci`: kara/premia do puli za poziom, `zakres`: do jakich testów (wszystkie, fizyczne, psychiczne, atak, obrona,
  * percepcja). Opisy są w lang/pl.json (EL.Stan.<id>.opis).
+ * `koniec`: jak kończy się stan nałożony bez własnego czasu (odpowiedzi graczy, gracze 9, docs/ODPOWIEDZI-GRACZY.md):
+ * „wyzwolenie” = trwa do Wyzwolenia, także gdy sprawca zginie; „wlasny” = opis stanu podaje, kiedy znika (test, atak,
+ * akcja, tury Krwawienia). Bez pola: trwa, dopóki postać go nie usunie (rules/koniec-stanu.mjs).
  */
 export const STANY = {
   // Flankowanie (Omamienie): każdy atak na postać liczy się jak z Pełnej Flanki (walka/atak.mjs).
   flankowanie:     { max: 1, ikona: "icons/svg/combat.svg" },
-  inspiracja:      { max: 3, ikona: "icons/svg/sun.svg", kosci: [{ zakres: "wszystkie", wartosc: 2, zuzywa: true }] },
-  krwawienie:      { max: 3, ikona: "icons/svg/blood.svg" },
+  inspiracja:      { max: 3, ikona: "icons/svg/sun.svg", koniec: "wlasny", kosci: [{ zakres: "wszystkie", wartosc: 2, zuzywa: true }] },
+  krwawienie:      { max: 3, ikona: "icons/svg/blood.svg", koniec: "wlasny" },
   nieprzytomnosc:  { max: 1, ikona: "icons/svg/unconscious.svg" },
-  odsloniecie:     { max: 3, ikona: "icons/svg/target.svg" },
+  odsloniecie:     { max: 3, ikona: "icons/svg/target.svg", koniec: "wlasny" },
   osaczenie:       { max: 1, ikona: "icons/svg/net.svg", kosci: [{ zakres: "obrona", wartosc: -2 }] },
-  oslabienie:      { max: 3, ikona: "icons/svg/degen.svg", kosci: [{ zakres: "wszystkie", wartosc: -2, zuzywa: true }] },
+  oslabienie:      { max: 3, ikona: "icons/svg/degen.svg", koniec: "wlasny", kosci: [{ zakres: "wszystkie", wartosc: -2, zuzywa: true }] },
   oszolomienie:    { max: 1, ikona: "icons/svg/daze.svg" },
   oslepienie:      { max: 1, ikona: "icons/svg/blind.svg" },
   paraliz:         { max: 1, ikona: "icons/svg/paralysis.svg" },
-  podpalenie:      { max: 99, ikona: "icons/svg/fire.svg" },
-  powalenie:       { max: 1, ikona: "icons/svg/falling.svg", kosci: [{ zakres: "fizyczne", wartosc: -2 }, { zakres: "obrona", wartosc: -2 }] },
-  przerazenie:     { max: 1, ikona: "icons/svg/terror.svg" },
+  podpalenie:      { max: 99, ikona: "icons/svg/fire.svg", koniec: "wlasny" },
+  powalenie:       { max: 1, ikona: "icons/svg/falling.svg", koniec: "wlasny", kosci: [{ zakres: "fizyczne", wartosc: -2 }, { zakres: "obrona", wartosc: -2 }] },
+  przerazenie:     { max: 1, ikona: "icons/svg/terror.svg", koniec: "wyzwolenie" },
   rozkojarzenie:   { max: 1, ikona: "icons/svg/stoned.svg", kosci: [{ zakres: "psychiczne", wartosc: -2 }] },
-  rozproszenie:    { max: 1, ikona: "icons/svg/sleep.svg" },
-  szal:            { max: 1, ikona: "icons/svg/explosion.svg", kosci: [{ zakres: "atak", wartosc: 2 }] },
-  unieruchomienie: { max: 3, ikona: "icons/svg/trap.svg", kosci: [{ zakres: "fizyczne", wartosc: -1 }, { zakres: "obrona", wartosc: -1 }] },
+  rozproszenie:    { max: 1, ikona: "icons/svg/sleep.svg", koniec: "wlasny" },
+  szal:            { max: 1, ikona: "icons/svg/explosion.svg", koniec: "wyzwolenie", kosci: [{ zakres: "atak", wartosc: 2 }] },
+  unieruchomienie: { max: 3, ikona: "icons/svg/trap.svg", koniec: "wyzwolenie", kosci: [{ zakres: "fizyczne", wartosc: -1 }, { zakres: "obrona", wartosc: -1 }] },
   uraza:           { max: 1, ikona: "icons/svg/hazard.svg" },
   zaskoczenie:     { max: 1, ikona: "icons/svg/mystery-man.svg" },
-  zmrozenie:       { max: 3, ikona: "icons/svg/frozen.svg", kosci: [{ zakres: "obrona", wartosc: -1 }] },
+  zmrozenie:       { max: 3, ikona: "icons/svg/frozen.svg", koniec: "wlasny", kosci: [{ zakres: "obrona", wartosc: -1 }] },
   zmeczenie:       { max: 5, ikona: "icons/svg/downgrade.svg", kosci: [{ zakres: "wszystkie", wartosc: -1 }] }
 };
+
+/**
+ * Skąd Siła Unieruchomienia (pole `silaUnieruchomienia` efektu „stan” i stanu w efekcie nakładanym): „przebicia” =
+ * Przebicia ataku (Przyszpilenie: „Siłą Unieruchomienia są twoje Przebicia”), „opis” = podaje ją opis źródła (Chwyt:
+ * siła zaklęcia). Puste: źródło jej nie podaje, więc to Siła unieruchamiającego (odpowiedzi graczy, gracze 9,
+ * docs/ODPOWIEDZI-GRACZY.md).
+ */
+export const SILA_UNIERUCHOMIENIA = ["przebicia", "opis"];
 
 /**
  * Stałe modyfikatory rzutów z zasad, które postać może zmienić na zakładce „Ustawienia” (system.modDomyslne).
@@ -356,13 +367,14 @@ export const DARMOWE_ZA_REAKCJE = ["oznaczenieReakcja", "okrzykReakcja", "prepar
 export const PREPARATY_RZUCANE = ["pyl", "petarda", "raca"];
 
 /**
- * Obszary kładzione na mapie (walka/obszary.mjs, obliczenia w rules/obszary.mjs). Strona zasad nie podaje rozmiarów
- * i części czasów, więc liczby są tu, w jednym miejscu (wpis w docs/DO-DECYZJI.md); gracz zmienia rozmiar przy kładzeniu.
+ * Obszary kładzione na mapie (walka/obszary.mjs, obliczenia w rules/obszary.mjs). Rozmiary preparatów: podręcznik,
+ * Receptury alchemiczne: Oliwa 3 × 3 pola, Pył 5 × 5, Petarda 5 × 5 w strefach pole wybuchu / 1 kratka / 2 kratki.
+ * Część czasów to wybór (wpis w docs/DO-DECYZJI.md); liczby są tu, w jednym miejscu, a gracz zmienia rozmiar przy kładzeniu.
  * - `ksztalt`: `kolo` (pole i pola w promieniu `metry`, na kratce kwadrat 3 × 3 przy 1 m), `emanacja` (wokół żetonu
  *   postaci, jedzie razem z nim), `stozek` (od punktu, długość `metry`, kąt `kat`), `linia` (długość `metry`,
  *   szerokość `szerokosc`);
  * - `metry`: promień albo długość w metrach; `metryNaPoziom`: promień według poziomu zdolności (od najwyższego progu);
- * - `strefy`: promienie stref w metrach od środka (Petarda: strefa 1 to pole wybuchu i sąsiednie); obszar ma promień
+ * - `strefy`: promienie stref w metrach od środka (Petarda: strefa 1 to samo pole wybuchu, promień 0); obszar ma promień
  *   największej strefy;
  * - `tury`: ile tur rzucającego trwa obszar; odlicza się na początku jego tury, 1 = do początku jego następnej tury,
  *   0 = obszar zostaje, aż ktoś go usunie;
@@ -370,15 +382,17 @@ export const PREPARATY_RZUCANE = ["pyl", "petarda", "raca"];
  * - `kolor`: kolor obszaru na mapie; `koniec`: klucz wpisu w czacie, gdy czas minie.
  */
 export const OBSZARY = {
-  pyl:      { ksztalt: "kolo", metry: 1, tury: 1, kolor: "#8f8a7a", premiaRozmiaru: "obszarPylu", premiaCzasu: "czasPylu",
+  // Pył 5 × 5 pól (promień 2 m), Oliwa 3 × 3 (promień 1 m).
+  pyl:      { ksztalt: "kolo", metry: 2, tury: 1, kolor: "#8f8a7a", premiaRozmiaru: "obszarPylu", premiaCzasu: "czasPylu",
     etykieta: "EL.Obszar.Pyl.nazwa", koniec: "EL.Obszar.Pyl.koniec" },
   oliwa:    { ksztalt: "kolo", metry: 1, tury: 3, kolor: "#e0601c", premiaRozmiaru: "obszarOliwy", premiaCzasu: "czasOliwy",
     etykieta: "EL.Obszar.Oliwa.nazwa", koniec: "EL.Obszar.Oliwa.koniec" },
   // Petarda wybucha od razu; obszar zostaje do początku następnej tury rzucającego, żeby było widać, kogo objął wybuch.
-  petarda:  { ksztalt: "kolo", strefy: [1, 2, 3], tury: 1, kolor: "#c0392b", premiaStref: "strefyPetardy",
+  // Strefy Petardy i Miny: 0 = samo pole wybuchu, 1 = pola o 1 kratkę dalej, 2 = o 2 kratki (razem 5 × 5 pól).
+  petarda:  { ksztalt: "kolo", strefy: [0, 1, 2], tury: 1, kolor: "#c0392b", premiaStref: "strefyPetardy",
     etykieta: "EL.Obszar.Petarda.nazwa", koniec: "EL.Obszar.Petarda.koniec" },
   // Mina (Saper): petarda zostawiona na polu, czeka na wybuch, widoczna dla wszystkich.
-  mina:     { ksztalt: "kolo", strefy: [1, 2, 3], tury: 0, kolor: "#7a4b2a", premiaStref: "strefyPetardy",
+  mina:     { ksztalt: "kolo", strefy: [0, 1, 2], tury: 0, kolor: "#7a4b2a", premiaStref: "strefyPetardy",
     etykieta: "EL.Obszar.Mina.nazwa", koniec: "EL.Obszar.Mina.koniec" },
   // Sztandar (Chorąży): 1 m od poziomu 1, 2 m od Wielkiego Sztandaru (6), 3 m od Potęgi Wpływu (10).
   sztandar: { ksztalt: "emanacja", metry: 1, metryNaPoziom: [[10, 3], [6, 2], [1, 1]], tury: 0, kolor: "#2f6fbf",

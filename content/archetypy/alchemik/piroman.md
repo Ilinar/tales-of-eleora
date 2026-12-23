@@ -51,7 +51,7 @@ Nie musisz poświęcać akcji Pracy, aby wykonać Oleum – nie potrzebujesz odp
 
 Obszar twoich Oliw zwiększa się.
 
-*W Foundry: obszar Oliwy, który kładziesz na mapie z karty rzutu, ma promień większy o 1 m (domyślnie 2 m zamiast 1 m). Strona nie podaje, o ile rośnie obszar, więc to założenie; w okienku przed położeniem możesz zmienić promień.*
+*W Foundry: obszar Oliwy, który kładziesz na mapie z karty rzutu, ma promień większy o 1 m: 5 × 5 pól zamiast 3 × 3. W okienku przed położeniem możesz zmienić promień.*
 
 ## Poziom 4 – Chlust
 
@@ -88,7 +88,7 @@ Twoje Oliwy palą się o jedną rundę dłużej.
 
 Obszar twoich Oliw zwiększa się.
 
-*W Foundry: razem z Rozlaniem obszar Oliwy na mapie ma promień o 2 m większy (domyślnie 3 m). Strona nie podaje, o ile rośnie obszar, więc to założenie; w okienku przed położeniem możesz zmienić promień.*
+*W Foundry: razem z Rozlaniem obszar Oliwy na mapie ma promień o 2 m większy: 7 × 7 pól zamiast 3 × 3. W okienku przed położeniem możesz zmienić promień.*
 
 ## Poziom 10 – Wybuch Ognia
 

@@ -19,6 +19,7 @@ import { poTrafieniu } from "../walka/pamiec.mjs";
 import { obrazeniaNaLinii, obrazeniaAtakuNaWylot } from "../rules/linia.mjs";
 import { leczenieOdpoczynku } from "../rules/odpoczynek.mjs";
 import { wynikiWobecCelu } from "../rules/celowanie.mjs";
+import { opisKoncaStanu, silaPostaci } from "./koniec-stanu.mjs";
 
 const SZABLON = `systems/${SYSTEM_ID}/templates/czat/karta.hbs`;
 
@@ -237,7 +238,10 @@ function kontekst(karta) {
           })),
           stanyOpis: wynik?.stany?.map(s => ({
             id: s.id, poziom: s.poziom, zastosowano: cel.zastosowano?.[s.id],
-            nazwa: game.i18n.localize(`EL.Stan.${s.id}.nazwa`) + (s.poziom > 1 ? ` (${s.poziom})` : "")
+            nazwa: game.i18n.localize(`EL.Stan.${s.id}.nazwa`) + (s.poziom > 1 ? ` (${s.poziom})` : ""),
+            // Stan z broni i atutu nie ma własnego czasu: jak się kończy i (Unieruchomienie) jego Siła (gracze 9).
+            koniec: opisKoncaStanu(s.id, { silaUnieruchomienia: s.silaUnieruchomienia ?? "", przebicie: s.przebicie ?? null,
+              silaAtakujacego: silaPostaci(karta.aktor) })
           })),
           reakcjaNazwa: cel.obrona ? game.i18n.localize(`EL.Reakcja.${cel.obrona.reakcja}`) : "",
           // Preparaty z ataku (Podpalona Broń, Salamandra), które działają na ten cel: nazwa i opis receptury.

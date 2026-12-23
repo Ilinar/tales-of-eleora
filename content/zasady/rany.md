@@ -4,9 +4,9 @@ nazwa: Utrata przytomności i tabela ran
 ---
 **Zdrowie 0 lub niżej**: postać traci przytomność. Jeśli straciła ją od obrażeń Ogłuszających (Obuchowych), nic więcej się nie dzieje.
 
-**Obrażenia Fizyczne**: postać traci przytomność, krwawi i umiera. W Foundry Krwawienie takiej postaci nie mija po 3 turach: trwa, dopóki ktoś go nie zatamuje (akcja Interakcji, test Medycyny o Trudności 2, +1 za każde kolejne nałożenie Krwawienia) albo nie uleczy postaci.
+**Obrażenia Fizyczne**: postać traci przytomność, krwawi i umiera. W Foundry Krwawienie takiej postaci nie mija po 3 turach: trwa, dopóki ktoś go nie zatamuje (akcja Interakcji, test Medycyny o Trudności 2, +1 za każde kolejne nałożenie Krwawienia) albo nie uleczy postaci. Jeden udany test tamuje wszystkie Krwawienia naraz: na karcie postaci służy do tego przycisk „Zatamuj” w ramce „Efekty czasowe”.
 
-**Tabela ran**: sprawdza się ją dopiero po zatamowaniu albo uleczeniu. Część ciała to rzut k6 z karty ataku (1 głowa, 2 tułów, 3 prawa ręka, 4 lewa ręka, 5 prawa noga, 6 lewa noga). Wiersz zależy od tego, ile ujemnych punktów Zdrowia miała postać: 0 i −1 to wiersz 1, −2 to wiersz 2 i tak dalej, a −6 i niżej to wiersz 6 (Śmierć). *Ten przelicznik to założenie do potwierdzenia z autorem.*
+**Tabela ran**: sprawdza się ją dopiero po zatamowaniu albo uleczeniu. Część ciała to rzut k6 z karty ataku (1 głowa, 2 tułów, 3 prawa ręka, 4 lewa ręka, 5 prawa noga, 6 lewa noga). Wiersz zależy od tego, ile ujemnych punktów Zdrowia miała postać: −1 to wiersz 1, −2 to wiersz 2 i tak dalej, a −6 i niżej to wiersz 6 (Śmierć). Postać, której Zdrowie spadło do dokładnie 0, przeżywa bez rany z tabeli.
 
 #### Nogi
 1. Zwichnięcie: Podstawowy Ruch −2 do pełnego wyzdrowienia.

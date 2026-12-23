@@ -21,13 +21,16 @@ test("rodzaje obszarów: każdy ma kształt, rozmiar albo strefy, czas i kolor; 
   for (const c of CELE_OBSZAROW) assert.ok(EFEKTY_ATUTOW.statystyka.cele.includes(c), c);
 });
 
-test("domyślnie: Pył i Oliwa koło 1 m, Pył 1 tura, Oliwa 3, Petarda strefy 1/2/3 m, Mina i Sztandar bez czasu", () => {
-  assert.equal(rozmiarObszaru("pyl"), 1);
+// Rozmiary: podręcznik, Receptury alchemiczne (Oliwa 3 × 3, Pył 5 × 5, Petarda 5 × 5 w strefach pole wybuchu / 1 / 2 kratki).
+test("domyślnie: Oliwa koło 1 m (3 × 3), Pył 2 m (5 × 5), Pył 1 tura, Oliwa 3, Petarda i Mina strefy 0/1/2 m, Mina i Sztandar bez czasu", () => {
+  assert.equal(rozmiarObszaru("pyl"), 2);
   assert.equal(rozmiarObszaru("oliwa"), 1);
   assert.equal(czasObszaru("pyl"), 1);
   assert.equal(czasObszaru("oliwa"), 3);
-  assert.deepEqual(strefyObszaru("petarda"), [1, 2, 3]);
-  assert.equal(rozmiarObszaru("petarda"), 3);
+  assert.deepEqual(strefyObszaru("petarda"), [0, 1, 2]);
+  assert.deepEqual(strefyObszaru("mina"), [0, 1, 2]);
+  assert.equal(rozmiarObszaru("petarda"), 2);
+  assert.equal(rozmiarObszaru("mina"), 2);
   assert.equal(czasObszaru("mina"), 0);
   assert.equal(czasObszaru("sztandar"), 0);
   assert.deepEqual(strefyObszaru("pyl"), []);
@@ -39,15 +42,22 @@ test("premie z efektów postaci: rozmiar Pyłu i Oliwy, każda strefa Petardy, c
     premia("obszarOliwy", 5, { zawsze: false })];
   assert.equal(rozmiarObszaru("oliwa", { efekty }), 2);
   assert.equal(czasObszaru("oliwa", { efekty }), 5);
-  assert.equal(rozmiarObszaru("pyl", { efekty }), 3);
+  assert.equal(rozmiarObszaru("pyl", { efekty }), 4);
   assert.equal(czasObszaru("pyl", { efekty }), 2);
-  assert.deepEqual(strefyObszaru("petarda", { efekty }), [2, 3, 4]);
-  assert.deepEqual(strefyObszaru("mina", { efekty }), [2, 3, 4]);
+  // Potężny Wybuch (Saper): +1 m każdej strefie, czyli 1/2/3 m.
+  assert.deepEqual(strefyObszaru("petarda", { efekty }), [1, 2, 3]);
+  assert.deepEqual(strefyObszaru("mina", { efekty }), [1, 2, 3]);
   // Obszar bez czasu zostaje bez czasu, a cudza premia nie zmienia innego rodzaju.
   assert.equal(czasObszaru("mina", { efekty }), 0);
   assert.equal(rozmiarObszaru("stozek", { efekty }), 3);
   // Premia równa atrybutowi.
-  assert.equal(rozmiarObszaru("pyl", { efekty: [premia("obszarPylu", 1, { naPoziom: "intelekt" })], pule: { intelekt: 3 } }), 4);
+  assert.equal(rozmiarObszaru("pyl", { efekty: [premia("obszarPylu", 1, { naPoziom: "intelekt" })], pule: { intelekt: 3 } }), 5);
+});
+
+test("Piroman: Rozlanie i Pożar po +1 m obszaru Oliwy (gracze 14): 2 m (5 × 5), razem 3 m (7 × 7)", () => {
+  const rozlanie = premia("obszarOliwy", 1), pozar = premia("obszarOliwy", 1);
+  assert.equal(rozmiarObszaru("oliwa", { efekty: [rozlanie] }), 2);
+  assert.equal(rozmiarObszaru("oliwa", { efekty: [rozlanie, pozar] }), 3);
 });
 
 test("Sztandar: 1 m od poziomu 1, 2 m od 6, 3 m od 10; podany rozmiar (stożek z sukcesów) zastępuje domyślny", () => {
@@ -97,6 +107,12 @@ test("strefy jako osobne koła wokół tej samej podstawy, od największej", () 
   assert.deepEqual(strefy.map(s => s.radius), [300, 200, 100]);
   assert.ok(strefy.every(s => s.base.x === 100 && s.base.y === 100));
   assert.notEqual(strefy[0].base, polozony.base);
+  // Strefa o promieniu 0 (Petarda: samo pole wybuchu) to emanacja z promieniem 0, czyli samo pole podstawy.
+  const petarda = ksztaltyStref(ksztaltObszaru({ ksztalt: "kolo", metry: 2 }, kratka, { x: 150, y: 150 }), [0, 1, 2], kratka);
+  assert.deepEqual(petarda.map(s => s.radius), [200, 100, 0]);
+  assert.ok(petarda.every(s => s.type === "emanation" && s.base.x === 100 && s.base.y === 100 && s.base.width === 1));
+  // Prośba gracza do MG nie zmienia promienia 0.
+  assert.equal(ksztaltZProsby(petarda[2]).radius, 0);
   // Kształt bez podstawy (stożek) zostaje sam.
   assert.equal(ksztaltyStref({ type: "cone" }, [1, 2]).length, 1);
 });
@@ -122,6 +138,24 @@ test("strefa celu na kratce: pole wybuchu i sąsiednie to strefa 1 (także po sk
   assert.equal(strefaCelu(pole(6, 5), srodek, strefy, { ...kratka, metryNaPole: 2 }), 2);
   // Kolejność stref w danych nie ma znaczenia.
   assert.equal(strefaCelu(pole(7, 5), srodek, [3, 1, 2], kratka), 2);
+});
+
+test("strefa celu przy strefach Petardy 0/1/2 m: pole wybuchu to strefa 1, sąsiednie 2, o 2 kratki 3, dalej poza", () => {
+  const srodek = { x: 5, y: 5 };
+  const pole = (x, y, w = 1, h = 1) => ({ x, y, w, h });
+  const strefy = [0, 1, 2];
+  assert.equal(strefaCelu(pole(5, 5), srodek, strefy, kratka), 1);
+  assert.equal(strefaCelu(pole(6, 6), srodek, strefy, kratka), 2);
+  assert.equal(strefaCelu(pole(5, 4), srodek, strefy, kratka), 2);
+  assert.equal(strefaCelu(pole(7, 3), srodek, strefy, kratka), 3);
+  assert.equal(strefaCelu(pole(8, 5), srodek, strefy, kratka), 0);
+  // Żeton 2 × 2, który zajmuje pole wybuchu, jest w strefie 1.
+  assert.equal(strefaCelu(pole(4, 4, 2, 2), srodek, strefy, kratka), 1);
+  // Bez siatki: pół pola zapasu na pole wybuchu.
+  assert.equal(strefaCelu(pole(5.3, 5), srodek, strefy, bezSiatki), 1);
+  assert.equal(strefaCelu(pole(6, 5), srodek, strefy, bezSiatki), 2);
+  // Heks: pole wybuchu strefa 1, sąsiad strefa 2.
+  assert.equal(strefaCelu(pole(5, 5), srodek, strefy, { typ: "heks", metryNaPole: 1 }), 1);
 });
 
 test("strefa celu bez siatki: od środków, z pół pola zapasu na pole wybuchu", () => {

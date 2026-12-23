@@ -17,6 +17,7 @@ import { rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
 import { etykietaCelu } from "../apps/arkusz-przedmiotu.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { opisKoncaStanu, silaPostaci } from "../czat/koniec-stanu.mjs";
 import { kartaZWiadomosci, ocenKarte, wynikCelu, zadajZKarty } from "../czat/karty.mjs";
 import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, wKolejceZastosowan, uprawniony, autorWiarygodny, wykonawcaMoze } from "../czat/socket.mjs";
 import { zapiszZastosowanie, zarejestrujRodzajCofania, wpisyZastosowan, utworzNapis, oznaczCofnieteSamo, cofnietoSamo } from "../czat/cofanie.mjs";
@@ -135,9 +136,26 @@ function opisNakladania(d, krwawienia = d.stany.filter(krwawi)) {
   const obrazenia = opisObrazen(d.obrazenia);
   const wspolne = [opisEfektow(d.efekty), opisStanow(stanyZEfektem(d))].filter(Boolean);
   // Przed kliknięciem „Nałóż” nie wiadomo, czyja tura odliczy `turaBiezaca`: opis mówi „na koniec bieżącej tury”.
-  const czas = d.koniec === "turaBiezaca" && !d.liczy && d.tury > 0 ? `${opisTur(d.tury)} (${L("EL.Efekt.koniecOpcja.turaBiezaca")})`
+  let czas = d.koniec === "turaBiezaca" && !d.liczy && d.tury > 0 ? `${opisTur(d.tury)} (${L("EL.Efekt.koniecOpcja.turaBiezaca")})`
     : opisCzasu(d, nazwaAktora(d.liczy || d.aktor));
+  // Bez limitu tur: stany mówią, jak się kończą (same stany: zamiast „bez limitu tur”).
+  const konce = d.tury > 0 ? "" : opisKoncowBezCzasu(d);
+  if (konce) czas = d.efekty?.length ? `${czas}; ${konce}` : konce;
   return [obrazenia, wspolne.length ? [...wspolne, czas].join(", ") : "", ...krwawienia.map(opisStanu)].filter(Boolean).join("; ");
+}
+
+/**
+ * Jak kończą się stany efektu bez limitu tur (odpowiedzi graczy, gracze 9, docs/ODPOWIEDZI-GRACZY.md): „do Wyzwolenia”
+ * albo „dopóki postać go nie usunie”; Unieruchomienie podaje też Siłę (bez niej w źródle: Siła używającego).
+ * Jeden stan bez innych efektów: sam opis końca, kilka: „Stan: koniec” po średnikach.
+ */
+function opisKoncowBezCzasu(d) {
+  const stany = stanyZEfektem(d);
+  const sila = silaPostaci(d.aktor);
+  const wpisy = stany.map(s => ({ s, koniec: opisKoncaStanu(s.stan, { silaUnieruchomienia: s.silaUnieruchomienia ?? "", silaAtakujacego: sila }) }))
+    .filter(w => w.koniec);
+  if (stany.length === 1 && !d.efekty?.length) return wpisy[0]?.koniec ?? "";
+  return wpisy.map(w => `${L(`EL.Stan.${w.s.stan}.nazwa`)}: ${w.koniec}`).join("; ");
 }
 
 /**

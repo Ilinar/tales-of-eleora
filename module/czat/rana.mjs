@@ -1,6 +1,8 @@
 /**
  * Karta rany w czacie: trafiona część ciała, wiersz tabeli ran (z najniższego Zdrowia), nazwa i skutek.
- * MG może przesunąć wiersz strzałkami. Wiersz 6 to Śmierć: nakłada stan „Martwy”.
+ * MG może przesunąć wiersz strzałkami. Wiersz 6 to Śmierć: nakłada stan „Martwy”. Wiersz 0 (dokładnie 0 Zdrowia):
+ * postać przeżyła bez trwałej rany, karta nie podaje wyniku z tabeli (odpowiedzi graczy, gracze 5,
+ * docs/ODPOWIEDZI-GRACZY.md).
  * Dane leżą we flagach wiadomości (`flags.tales-of-eleora.rana`).
  */
 import { SYSTEM_ID, CZESCI_CIALA } from "../config.mjs";
@@ -8,18 +10,22 @@ import { wierszRany, grupaCiala } from "../rules/rany.mjs";
 
 const SZABLON = `systems/${SYSTEM_ID}/templates/czat/rana.hbs`;
 const SMIERC = 6;
+const BEZ_RANY = 0;
 
 function kontekst(rana) {
   const L = k => game.i18n.localize(k);
+  const bezRany = rana.wiersz <= BEZ_RANY;
   const klucz = `EL.Rana.${rana.grupa}.${rana.wiersz}`;
   return {
     ...rana,
-    czescNazwa: L(CZESCI_CIALA[rana.miejsce]),
+    bezRany,
+    znaneMiejsce: !!CZESCI_CIALA[rana.miejsce],
+    czescNazwa: CZESCI_CIALA[rana.miejsce] ? L(CZESCI_CIALA[rana.miejsce]) : "",
     grupaNazwa: L(`EL.Rana.grupa.${rana.grupa}`),
-    nazwaRany: L(`${klucz}.nazwa`),
-    skutek: L(`${klucz}.skutek`),
+    nazwaRany: bezRany ? "" : L(`${klucz}.nazwa`),
+    skutek: bezRany ? "" : L(`${klucz}.skutek`),
     smierc: rana.wiersz >= SMIERC,
-    mozeNizej: rana.wiersz > 1,
+    mozeNizej: rana.wiersz > BEZ_RANY,
     mozeWyzej: rana.wiersz < SMIERC
   };
 }
@@ -33,19 +39,23 @@ async function ustawSmierc(aktor, smierc) {
   if (smierc !== !!jest) await aktor.toggleStatusEffect("martwy", { active: smierc, overlay: true });
 }
 
+/** Rzut k6 na trafioną część ciała. */
+const rzutMiejsca = () => new Roll("1d6").evaluate();
+
 /**
- * Utwórz kartę rany.
+ * Utwórz kartę rany. Bez rany z tabeli (wiersz 0) nie rzuca na część ciała; rzuci, gdy MG przesunie wiersz.
  * @param {Actor} aktor
  * @param {{miejsce?:number|null, najnizsze:number}} o
  */
 export async function utworzKarteRany(aktor, { miejsce = null, najnizsze }) {
   const rolls = [];
-  if (!CZESCI_CIALA[miejsce]) {
-    const rzut = await new Roll("1d6").evaluate();
+  const wiersz = wierszRany(najnizsze);
+  if (!CZESCI_CIALA[miejsce] && wiersz > BEZ_RANY) {
+    const rzut = await rzutMiejsca();
     rolls.push(rzut);
     miejsce = rzut.total;
   }
-  const rana = { aktor: aktor.uuid, nazwa: aktor.name, miejsce, grupa: grupaCiala(miejsce), wiersz: wierszRany(najnizsze), najnizsze };
+  const rana = { aktor: aktor.uuid, nazwa: aktor.name, miejsce, grupa: grupaCiala(miejsce), wiersz, najnizsze };
   const dane = {
     speaker: ChatMessage.implementation.getSpeaker({ actor: aktor }),
     content: await renderuj(rana),
@@ -68,8 +78,13 @@ export function podepnijRane(message, html) {
   }
   html.querySelectorAll("[data-zmiana-wiersza]").forEach(el => el.addEventListener("click", async ev => {
     ev.preventDefault();
-    const nowa = { ...rana, wiersz: Math.min(SMIERC, Math.max(1, rana.wiersz + Number(el.dataset.zmianaWiersza))) };
+    const nowa = { ...rana, wiersz: Math.min(SMIERC, Math.max(BEZ_RANY, rana.wiersz + Number(el.dataset.zmianaWiersza))) };
     if (nowa.wiersz === rana.wiersz) return;
+    // Karta bez rany nie miała rzutu na część ciała: rzuca dopiero teraz.
+    if (nowa.wiersz > BEZ_RANY && !CZESCI_CIALA[nowa.miejsce]) {
+      nowa.miejsce = (await rzutMiejsca()).total;
+      nowa.grupa = grupaCiala(nowa.miejsce);
+    }
     await message.update({ content: await renderuj(nowa), [`flags.${SYSTEM_ID}.rana`]: nowa });
     await ustawSmierc(await fromUuid(rana.aktor), nowa.wiersz >= SMIERC);
   }));
