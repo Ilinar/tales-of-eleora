@@ -8,8 +8,8 @@ Część „Do poprawki w systemie” to sprawy, które strona rozstrzyga inacze
 z listy. Część „Błędy i sprzeczności na stronie” zbiera to, co trzeba zgłosić autorowi do poprawy tekstu.
 
 To lista robocza. Autor dostaje osobną listę napisaną dla niego: `docs/LISTA-DLA-AUTORA.md`, z mapą numerów
-`docs/LISTA-DLA-AUTORA-MAPA.md` i spisem `docs/LISTA-DLA-AUTORA-SPIS.md`. Nowe pytanie dopisz tutaj, a przed
-wysłaniem listy także tam.
+`docs/LISTA-DLA-AUTORA-MAPA.md` i spisem `docs/LISTA-DLA-AUTORA-SPIS.md`. Tamtej listy nie zmieniaj, żeby nie
+pomieszały się numery odpowiedzi. Nowe pytanie dopisz tutaj, trafi do następnej listy.
 
 ## Do poprawki w systemie
 

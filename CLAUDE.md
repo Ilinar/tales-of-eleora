@@ -50,7 +50,8 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
 - Commit na `main` po każdej skończonej zmianie po `npm test`, bez pytania; push i tag `v*` tylko na prośbę.
   Cudzej niezacommitowanej pracy nie wciągaj do commita bez pytania. Pracujemy na dwóch komputerach: zaczynaj od `git pull`.
   Drugi komputer widzi tylko to, co jest w gicie: gotowy wynik pracy (listy, raporty, plany) zapisuj w `docs/`,
-  nigdy tylko w `tmp/` ani `.superpowers/`, które zostają na jednym komputerze.
+  nigdy tylko w `tmp/`, który zostaje na jednym komputerze. Pliki postępu w `.superpowers/sdd/` są w gicie
+  i commitujesz je razem z pracą.
 - Kolory pergaminu (`--el-tekst`, `--el-szary`, `--el-akcent`) tylko w arkuszach: `.eleora:is(.arkusz-postaci,
   .arkusz-przedmiotu)`, nigdy samo `.eleora`, bo okno testu i czat mają ciemne tło motywu Foundry. Po zmianie CSS
   sprawdź czytelność okien (`templates/okna/test.hbs`) i czatu w ciemnym motywie.

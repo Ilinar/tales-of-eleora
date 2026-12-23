@@ -1,0 +1,83 @@
+# Postęp: podręcznik w Foundry
+
+## Obowiązujące decyzje
+- Plan: docs/PODRECZNIK-PLAN.md (zatwierdzony), lista: docs/PODRECZNIK-STAN.md, wątpliwości: docs/DO-DECYZJI.md.
+- Zakres: zdolności typów bez magii z trudnymi (etapy 0–4), magia w obecnym kształcie (5), czas wolny/podróż/test ciągły/Oddanie inicjatywy (6), ekwipunek i zioła (7); obszary na mapie (8) na drugim komputerze.
+- Mapa: system sam sprawdza sąsiedztwo, flankę, zasięg broni białej; zaznacza w oknie, gracz może odznaczyć.
+- Magia: każde Słowo Mocy = przedmiot jak atut; formuła = przedmiot z kompendium o różnej budowie; po wypowiedzeniu całej formuły karta czatu z efektami wszystkich słów do „Nałóż”; Wiara: efekty w trakcie wypowiadania; każda forma ma własną sekcję na karcie.
+- Push na main po każdej partii, bez tagu i wersji.
+- Wątpliwości nie zatrzymują pracy: rozsądny wybór + wpis w docs/DO-DECYZJI.md; pytam tylko o rzeczy nieodwracalne.
+- Strony zasad pobrane do C:/Users/luczy/AppData/Local/Temp/claude/s/444193694721/scratchpad/strona/ (postac.html, i-zasady.html, x-ksiega-bestii-i-ziol.html); serwer zwraca 429 przy częstych zapytaniach.
+- Build-packs uruchamia tylko główna sesja.
+
+## Wpisy
+- Start: plan i pliki w docs/, CLAUDE.md i docs/PLAN.md bez „magia wstrzymana”.
+- Commit 499f0ed (plan, push). Agenci w toku: ocena zdolności typów (worker), projekt magii (general-purpose opus high), broń i pancerze 7.1 (worker).
+- Commit cff07a8: etap 7.1 broń i pancerze (push). Dodana partia 7.5 Niezwykła Broń i Artefakty. STAN z odhaczeniem 7.1 czeka na commit z oceną.
+- Ocena etapu 0 gotowa (510 zdolności: etap 1: 44, 2: 54, 3: 37, 4: 342, 8: 33). Odesłana do poprawki: pamięć zdarzeń w turze jako nowa partia 2.6 (automatycznie, zgodnie z planem), Berserker według strony. Pytania 52–55 dopisane do PYTANIA (bez commita, idą z oceną).
+- Agent 7.1 dostał partię 7.2 (przedmioty, receptury, okrzyki).
+- Projekt magii gotowy: docs/MAGIA-PROJEKT.md (158 słów, 10 formuł, Wiara 5 Inwokacji + 60 Wezwań + 60 Litanii, 131 Emanacji, 12 Pieśni; nowe typy slowo/formula/modlitwa/litania/emanacja/piesn; 4 nowe kompendia w core/; partie 5.1, 5.2a–f, 5.3a–c, 5.4a–d, 5.5a–d; narzędzie magia-ze-strony). Zgodny z założeniami użytkownika. Pytania (22) i wybory (14) przepisuje worker-sonnet.
+- Kolejność kodu: etap 1 → 2 → 3 → 5 → 6 po kolei (jeden worker naraz). Treść etapu 7 równolegle. Etap 4 po etapach 1–3 (te same pliki archetypów).
+- Commit 0855908: etap 7.2 (push). STAN: 7.2 odhaczone lokalnie (commit z następną partią). Agent 7.x dostaje 7.3+7.4. Etap 1 (partia 1.1) i 7.5 w toku.
+- Partia 1.1 zacommitowana i wypchnięta (0a73efc): pole `czasowy` z `odPoziomu` w archetypie i typie, 8 zdolności. 288/288 testów, build OK.
+- Etapy 7.3 i 7.5 zacommitowane i wypchnięte (c6fcc27): 16 wierzchowców i pojazdów, 24 bronie, Kaczątko, Trupi Dech; pliki płasko (import-tresci nie zna podfolderów broni i przedmiotów). 7.4: strona nie ma ziół, czeka na autora. Magiczna Księga → etap 5. Nowa partia 1.8 (pole `modyfikatory` broni w plikach treści).
+- Pytania 56–60 i część „Ekwipunek ze strony” w PYTANIA-DO-AUTORA; wybory zdolności i ekwipunku w DO-DECYZJI.
+- Agent od kodu (ae46d8e9a1c654e6b) robi teraz 1.2 + 1.3 (Mazari, skrypty), raport razem. Przegląd etapu 7: reviewer a5f77850580fc122f.
+- Partie 1.2–1.3 zacommitowane i wypchnięte (84f61ff): pole `droga`, lista `skrypty`, skrypt w zdolności; 290/290, build OK. Pytania 61–63, wybory (Zatrzymanie/Rozproszenie, drogi w oknie typu). Agent od kodu dostał 1.4+1.5+1.6 (z drugą częścią Skorupy).
+- Przegląd etapu 7 (reviewer): 1 błąd widoczny w grze (Dusiwo „Nałóż” po każdym trafieniu → dopisek), 7 drobnych; wszystko poprawione sam, 290/290, build OK, commit wypchnięty. Etap 7 zamknięty poza 7.4 (zioła czekają na autora).
+- Partie 1.4–1.6 zacommitowane i wypchnięte (1625023): cele ciezarPancerza i zasiegDystansowy, efekty opcji plemienia, przełącznik sytuacji w zdolności (`warunki`); 293/293, build OK. Pytania 64–66, wybory w DO-DECYZJI. Agent od kodu dostał 1.7 + 1.8 (ostatnie etapu 1). Potem: pełne bramki i przegląd etapu 1 (reviewer, Opus, high).
+- Partie 1.7–1.8 zacommitowane i wypchnięte (0f92a16); etap 1 kompletny; pełne bramki: 298/298, build OK, node --check modułów OK. Pytania 67–69, wybory w DO-DECYZJI.
+- Przegląd etapu 1: reviewer a0952f5957e3e1e69 (tylko commity 0a73efc, 84f61ff, 1625023, 0f92a16). Równolegle etap 2: nowy worker ac0680cf0ebb1d8ee na partię 2.1 (stary agent etapu 1 ae46d8e9a1c654e6b zakończony; poprawki z przeglądu etapu 1 dam agentowi etapu 2 albo zrobię sam).
+- Przegląd etapu 1 (reviewer a0952f5957e3e1e69): 298/298, tekst 37 zdolności zgodny ze stroną, poważnych błędów brak. Do poprawy (dać agentowi etapu 2 razem z 2.2, po raporcie 2.1):
+  1. actor.mjs ~540: czat „Oznacza cele: A, B”, choć bez wieleOznaczen Oznaczony zostaje tylko ostatni → wymienić tylko Oznaczonego, resztę jako Celowanie.
+  2. templates/item/przedmiot.hbs:96 i 176: `{{localize EL.Atut.sytuacjaDomyslna}}` bez cudzysłowów → `'EL.Atut.sytuacjaDomyslna'`.
+  3. module/postac/rozwoj.mjs `dane()`: `sytuacja` zostaje true po zmianie Drogi Mazari → reset, gdy zmienia się nazwa, warunek albo efekty; test.
+  4. rozwoj.mjs ~539: Kości Brawury nie maleją po zmianie pochodzenia → przyciąć do nowego maksimum; test.
+  5. actor.mjs `celuj({ wszystkie })` bez celów: „dowolny cel” i zużyta akcja → ostrzeżenie i przerwanie przed zużyciem.
+  6. templates/actor/czesci/poziom.hbs: przełącznik sytuacji w <span>, skracanie długiej nazwy może nie działać (styles/eleora.css 375–377).
+  Brak testów: efektyAtutow z sytuacja na zdolności; poAtaku jedenZnacznik ponad limit.
+  Na koniec pracy do docs/POSTEPY.md: postacie trzymają kopie archetypu, typu i plemienia; nowe efekty dostanie postać po podmianie przedmiotu z kompendium.
+- Partia 2.1 zacommitowana i wypchnięta (71696b5): `darmowe: okrzyk|okrzykReakcja|preparatReakcja`, nowy rodzaj efektu `ulga` (module/rules/ulgi.mjs, module/walka/ulgi.mjs), pamięć `zdarzenia`; 308/308, build OK. Pytania 70–74, wybory w DO-DECYZJI. Agent etapu 2 (ac0680cf0ebb1d8ee) dostał poprawki przeglądu etapu 1 (punkty 1–8) + partię 2.2. Po poprawkach odhaczyć „Przegląd etapu 1” w STAN.
+- Partia 2.2 + poprawki przeglądu etapu 1 zacommitowane i wypchnięte (51354cd); „Przegląd etapu 1” odhaczony; 318/318, build OK. Pytania 75–79, wybory w DO-DECYZJI. Agent etapu 2 (ac0680cf0ebb1d8ee) dostał 2.3+2.4+2.5 i drobiazg z zaplac() przed celuj. Potem 2.6 (49 zdolności, pamięć zdarzeń) — rozważyć nowego agenta, bo ten ma długą rozmowę.
+- Partie 2.3–2.5 zacommitowane i wypchnięte (3434e73): naPoziom z karty używającego (parowanie, zaslona, zaslonaPolowa), koniec `turaBiezaca`, 14 skryptów, przyciski Ataku Okazyjnego; 329/329, build OK. Pytania 80–82, wybory w DO-DECYZJI. Agent etapu 2 (ac0680cf0ebb1d8ee) dostał 2.6 (pamięć zdarzeń, 49) + automatyczny warunek „po Przygotowaniu” dla ulg z 2.1 + Taniec Stalomiota i Krwią i Blizną z 1.6. Potem pełne bramki i przegląd etapu 2.
+- Partia 2.6 zacommitowana i wypchnięta (cff8df1); etap 2 kompletny; pełne bramki: 342/342, build OK, node --check OK. Pytania 83–84, wybory w DO-DECYZJI. Odhaczone w STAN (lokalnie, wejdzie z następnym commitem): Etap 1, Etap 2.
+- Przegląd etapu 2: reviewer a9a0db71876275295 (commity 71696b5, 51354cd, 3434e73, cff8df1). Równolegle etap 3.1: nowy worker a11ff386eb0e6ed41 (położenie żetonów); poprawki z przeglądu etapu 2 dam jemu po 3.1 albo zrobię sam. Stary agent etapu 2 (ac0680cf0ebb1d8ee) zakończony.
+- Przegląd etapu 2 (reviewer a9a0db71876275295): poważnych błędów brak; Wściekły Atak (tekst) poprawiony sam i wypchnięty (commit „Berserker: Wściekły Atak…”). Do poprawy — dać agentowi etapu 3 (a11ff386eb0e6ed41) po raporcie 3.1:
+  2. module/walka/atak.mjs:601 `stanObroncy` → `migawkaObrony(aktor, reakcja)` bez atakującego (linia 672 podaje): Krwawe Rany i W Punkt nie liczą wcześniejszych trafień, gdy obronę rzucono z karty i połączono z menu.
+  3. module/walka/efekty-czasowe.mjs:89 `liczy` ustalane przy tworzeniu karty, nie przy kliknięciu „Nałóż” (turaBiezaca) → ustalać w `nalozNaAktora`.
+  4. module/czat/karty.mjs `podepnijKarte`: przycisk kontry widzą tylko właściciel atakującego i MG; „przekieruj” widzi obrońca → spójnie: kontra dla właściciela obrońcy? (albo zostawić i wpisać w DO-DECYZJI — obecny wpis mówi „atakujący albo MG”).
+  5. RYZYKO: module/data/actor.mjs:166 → documents/actor.mjs:653 `stanPamieciWalki` w prepareDerivedData przegląda game.combats i combatant.actor (niepołączone żetony: kolejność/rekurencja, koszt). Rozważyć przeniesienie/ochronę.
+  6. rozwoj.mjs `przytnijBrawure`: czy aktor jest przeliczony przed hookiem updateItem (inaczej stary limit).
+  7. module/walka/pamiec.mjs:79–81, :105 zapis przez gniazdo do MG bez kolejki: dwa zapisy naraz nadpisują się → przez `wKolejceKart` albo kolejkę na aktora.
+  8. Zbędne zapisy: Zasłona z listy zapisuje flagę 2× (actor.mjs:750 i walka/zdolnosci.mjs:183/228); atak: update kosztu i osobny zapis flagi → jedno update.
+  9. Brak `uzycie:<nazwa>` przy Zamęcie z listy i Komendzie darmowej z natury (towarzysze.mjs `uzyjKomendy`).
+  Do sprawdzenia w Foundry (POSTEPY): pamięć walki z niepołączonym NPC, metryWTurze, przycisk kontry.
+- Partia 3.1 zacommitowana i wypchnięta (130c661): module/rules/polozenie.mjs, module/walka/polozenie.mjs, warunki i liczniki z mapy, Atak z Zaskoczenia, zasiegWrecz, skrypt przedmiotu; Trofeum z Dzika według strony (3 m); 355/355, build OK. Pytania 85–88, wybory w DO-DECYZJI (położenie). Agent etapu 3 (a11ff386eb0e6ed41) dostał poprawki przeglądu etapu 2 (1–8) + resztki 3.1 (Półmiecz/Obrona/Cięcie ostrzeżenia, atuty z Pchnięciem). Potem 3.2 i 3.3, przegląd etapu 3.
+- Poprawki przeglądu etapu 2 + ostrzeżenia z mapy zacommitowane i wypchnięte (c08511d): jestWalczacym (bez sięgania po aktora syntetycznego), kolejka na aktora w pamięci, jeden zapis Zasłony/Ataku, trafieniaMigawki w polaczTesty, koniecWChwiliNalozenia, aktor.reset() przed przycięciem Brawury, kontra widoczna dla obrońcy; 356/356, build OK. „Przegląd etapu 2” odhaczony. Agent etapu 3 (a11ff386eb0e6ed41) dostał 3.2 + 3.3 + celObok dla Rozbicia.
+- Etap 4 ruszył równolegle z 3.2–3.3 na plikach, których etap 3 nie dotyka: worker a416feb779c794f4b (4.8 plemiona + 4.9 Władca Bestii, potem 4.6 + 4.7; też Trofeum Przewodnika Luborian według strony → po nim usunąć wpis z „Tekst różni się od strony” w STAN), worker a2e852c2780eef31c (4.2 Łotr + 4.5 Herold, potem 4.1, 4.3, 4.4). Agenci odhaczają tylko swoje pozycje w STAN; pytania i wybory dopisuję ja. Commit każdej partii osobno, `git add` tylko jej plików.
+- Commity wypchnięte: 6721c80 (3.2–3.3: „Rzuć”, ataki specjalne, Rozbicie; pytania 89–92), 73b7ba8 (4.8–4.9 plemiona, Władca Bestii, Trofeum Przewodnika), 9523ab5 (4.2 Łotr, 4.5 Herold; pytania 93–95; partia 4.10 i spis „Kandydaci do nowego kodu z etapu 4” w STAN). 370/370, build OK, node --check OK. Etap 3.1–3.3 odhaczony. STAN przy równoległych agentach commituję częściowo: skrypt scratchpad/stan-czesciowy.mjs + git hash-object/update-index.
+- Przegląd etapu 3: reviewer ac0cac143baff4b67 (130c661, część c08511d, 6721c80). Poprawki: dać agentowi etapu 3 (a11ff386eb0e6ed41, zna kod) albo nowemu workerowi, gdy agenci etapu 4 nie ruszają tych plików (oni tylko content/).
+- Agent a2e852c2780eef31c dostał 4.1 + 4.3 + 4.4 (z oceną Wściekłego Ataku). Agent a416feb779c794f4b dostał 4.6 + 4.7 + trofea Ryś/Niedźwiedź/Jeleń + budowę Tatuażu w Drodze Węża i Żaby (po niej usunąć wpis z „Tekst różni się od strony”).
+- Dalej: 4.10 (kod dla kandydatów, worker), przegląd etapu 4, etap 5 (magia), etap 6, zamknięcie.
+- Etap 5.1 (wspólne zasady magii): worker a195f937104d0c265, równolegle z treścią etapu 4 i przeglądem etapu 3. Po 5.1: temu agentowi poprawki z przeglądu etapu 3, potem 5.2a. migrateData → przegląd od razu.
+- Przegląd etapu 3 (reviewer ac0cac143baff4b67): 370/370, tekst 26/36 zdolności zgodny, import cykliczny bezpieczny. Do poprawy — dać agentowi 5.1 (a195f937104d0c265) po raporcie 5.1:
+  1. atak.mjs:195-197: Przynęta + Półflanka z mapy → jedenZGrupy zostawia Półflankę; liczyć fl = przyneta ? "pelna" : fl przed pozycjami.
+  2. walka/polozenie.mjs:66 zetonySceny: ukryte żetony (document.hidden) liczą się u gracza (podpowiedzi Młyńca itp., Osaczenie, flanka) → pomijać ukryte (poza samym atakującym i wskazanym celem); wybór do DO-DECYZJI.
+  3. rules/polozenie.mjs:86 wZasiegu + walka/polozenie.mjs:19: skala sceny (1,5 m albo 5 ft na pole) → sąsiad zawsze w zasięgu broni białej; jednostki inne niż metry: liczyć w polach albo ostrzec; wybór do DO-DECYZJI.
+  4. atak.mjs:384: Na Przestrzał działa też przy „Rzuć”/Zmyłce w kilku celów → tylko atak bronią (bez bron.rzut).
+  5. atak.mjs:368: uwagiAtakuNaWielu tylko w if (wrecz) → Nacięcie dystansowe bez ostrzeżeń; wywołać poza tą gałęzią.
+  6. atak.mjs:394: Przyczajona Czapla przy dystansie: brak instrukcji (pytanie 85 przyjęło: tylko wręcz) → dopisek w mazari.md: zrobię sam po agencie 4.7 (albo pozycja niezaznaczona).
+  7. karty.mjs:54: cel na linii strzału może wydać Reakcję na obronę, która się nie liczy → tylko „Bez obrony” albo bez pobrania Reakcji.
+  Drobiazgi: „Druga broń” w oknie Rzuć; odznaczenie Flanki/Zaskoczenia zostawia zależne pozycje; Wylot bierze surowe z nadwyżką i karami atutów (ma być połowa samych obrażeń ataku); naLinii próg 0,5 pola pomija skos przez róg (0,71); uwagiAtakuNaWielu bez Wypadu, polozenieAtaku z Wypadem; odchylenie rzutu nie zmienia się po Heroizmie; żeton 0,5 bez siatki środek jak 1×1; duży cel 2×2: Półflanka zamiast Pełnej na wprost (wybór do DO-DECYZJI); testy: sąsiad przy skali ≠1 m, Przynęta z Półflanką.
+  Do POSTEPY (sprawdzić w Foundry): movementHistory w v14, ukryte żetony u gracza, heksy, towarzysz z niepołączonym żetonem (zetonAktora null → flanki BB się nie zaznaczą), wygląd „Rzuć” w ciemnym motywie.
+- Commit 315fea1 (wypchnięty): 4.1, 4.3, 4.4, 4.6, 4.7 + trofea + Tatuaż Węża i Żaby (wpis „Tekst różni się od strony” usunięty, sekcja zniknęła) + Szarża 5 m w content/akcje/ruch.md + tryb rozkazujący (Pełna Moc, Zawsze pod ręką) + Przyczajona Czapla przy dystansie (punkt 6 przeglądu etapu 3 załatwiony). Pytania 96–104. „Etap 4” odhaczony. Treść sprawdzona na czystym HEAD w tymczasowej kopii repo (worktree + junction node_modules; junction usuwać przed `git worktree remove`): 370/370, build OK. W głównym drzewie 2 testy padają przez niedokończoną 5.1.
+- Agenci etapu 4 (a416feb779c794f4b, a2e852c2780eef31c) zakończeni.
+- Projekt partii 4.10: general-purpose opus a1d1b601f970e685f, tylko zapis części „Kandydaci…” w STAN jako partie 4.10a… Potem kod 4.10 robi worker po 5.1 i poprawkach etapu 3 (albo między partiami magii).
+- Commit 0d8a245 (wypchnięty): magia 5.1 (MAGIA w config, śledzenie zaklęcia, Zerwanie, Ofiarowanie, obrażenia w „Nałóż”), bez migracji danych; 386/386, build OK; pytania 32–33 w „Zasady ogólne, walka i magia”, wybory w DO-DECYZJI/Magia. Etap 5.1 odhaczony.
+- Agent a195f937104d0c265 dostał poprawki z przeglądu etapu 3 (1–5, 7 i drobiazgi). Potem 5.2a (Arkana: kod).
+- Commit a3d7615 (wypchnięty): poprawki po przeglądzie etapu 3 (Przynęta, ukryte żetony, skala sceny, Na Przestrzał przy rzucie, przycisk „Na linii strzału”, Na Wylot, naLinii, Wypad, żeton 0,5, flanka przy dużym celu); 394/394, build OK. „Przegląd etapu 3” odhaczony. Wpisy w DO-DECYZJI (położenie, ataki specjalne).
+- Agent a195f937104d0c265 dostał 5.2a (kod Arkanów, narzędzie magia-ze-strony, kompendium arkana z podfolderami i import-tresci z podfolderami). Po 5.2a: treść 5.2b–f u 2–3 agentów od treści równolegle; kod 5.3a dalej u tego agenta. STAN nie rusza (4.10 projektuje a1d1b601f970e685f).
+- Commit (wypchnięty): projekt 4.10 w STAN (18 partii 4.10a–r, 85 zdolności). Wybory projektowe i lista „po partii usuń” w .superpowers/sdd/podrecznik/4.10-wpisy.md (dopisywać do DO-DECYZJI po zrobieniu partii).
+- Kolejność kodu (jeden agent kodu naraz): 5.2a → 5.3a → 5.4a → 5.4d (każda odblokowuje treść dla agentów od treści) → 4.10a–r → 5.5. Treść magii równolegle u 2–3 agentów.
+- Commit f9ff9f5 (wypchnięty): magia 5.2a (kod Arkanów, narzędzie magia-ze-strony, 5 wzorów), pytania 34–35 o magię, wybory, w STAN kolejność dalszej pracy i wybory z projektu 4.10 (plik 4.10-wpisy.md przeniesiony do STAN), POSTEPY: część „Zdolności typów, mapa i magia” i aktualne kompendia. 414/414, build OK (arkana: 5). Agenci zakończeni.
+- Użytkownik przenosi pracę na drugi komputer. Dalej według docs/PODRECZNIK-STAN.md (na górze kolejność). Ten plik zostaje tylko tutaj.
