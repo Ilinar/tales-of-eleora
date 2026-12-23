@@ -231,7 +231,8 @@ async function obdarowanie(aktor, z, rodzaj) {
     const karta = game.messages.get(wpis.wiadomosc)?.getFlag(SYSTEM_ID, "karta");
     if (!karta) continue;
     const ocena = ocenKarte(karta);
-    const razy = karta.okrzyk?.wymagane > 0 ? efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane) : null;
+    // Okrzyk „przebicia” nie ma Zaliczeń z sukcesów: liczbę wpisuje człowiek przy „Nałóż”.
+    const razy = karta.okrzyk?.wymagane > 0 && !karta.okrzyk.przebicia ? efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane) : null;
     if (!ocena.zdany || razy === 0) continue;
     const lista = listaNakladania(karta.nakladanie);
     if (!lista.length) continue;

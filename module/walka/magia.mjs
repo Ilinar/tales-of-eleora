@@ -292,16 +292,18 @@ export function podepnijSkutekMagii(message, html) {
  * karta pokazuje „Zaliczenia: N” = ⌊sukcesy / wymagane⌋. Okrzyk „przeciw Hartowi” z zaznaczonym celem idzie jako test
  * sporny, a cel odpowiada Hartem. Zużywa Akcję albo koszt pozycji listy akcji, z której idzie: Reakcję (Wybrany
  * Okrzyk, Zamęt) albo nic (Drwina). Efekty „ulga” (Przemowa, Swobodna Melodia, Wieczny Zamęt) to wiersze kosztu
- * w oknie (walka/ulgi.mjs); zaznaczony wiersz zmienia to, co ubywa.
+ * w oknie (walka/ulgi.mjs); zaznaczony wiersz zmienia to, co ubywa. Bez podanego kosztu: koszt z okrzyku (reakcja
+ * Okrzyku: Prowokacja, Pomoc), inaczej Akcja. Okrzyk z „przebicia” liczy efekt z przebić każdego celu sporu.
  * @param {{szybki?: boolean, koszt?: string, pozycja?: string, grupa?: string}} [o]  `pozycja`: nazwa pozycji listy
  *   akcji, z której idzie Okrzyk (do ulg zdolności o tej nazwie, np. Wyzywająca Postawa dla Wyzwania); `grupa`: jej grupa
  */
-export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = "akcja", pozycja = "", grupa = "" } = {}) {
+export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = null, pozycja = "", grupa = "" } = {}) {
   const o = item.system;
+  koszt ??= o.koszt === "reakcja" ? "reakcja" : "akcja";
 
   const atrybut = ATRYBUTY[o.atrybut] ? o.atrybut : "charyzma";
   const umiejetnosc = UMIEJETNOSCI[o.umiejetnosc] ? o.umiejetnosc : null;
-  const okrzyk = { wymagane: o.wymagane, auto: o.auto };
+  const okrzyk = { wymagane: o.wymagane, auto: o.auto, ...(o.przebicia ? { przebicia: true } : {}) };
   const co = [{ cel: "okrzyk" }, ...(pozycja ? [{ cel: "zdolnosc", nazwa: pozycja, grupa }] : [])];
   const nakladanie = [daneNakladania(aktor, item)].filter(Boolean);
   let obszar = null;

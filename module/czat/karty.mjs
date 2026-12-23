@@ -174,7 +174,9 @@ function kontekst(karta) {
     rodzajObrona: karta.rodzaj === "obrona",
     trybProg: karta.trybProg
   };
-  if (karta.okrzyk?.wymagane > 0) ctx.zaliczenia = efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane);
+  // Okrzyk „przebicia”: zamiast Zaliczeń z sukcesów karta pokazuje przebicia każdego celu sporu.
+  if (karta.okrzyk?.przebicia) ctx.przebiciaOkrzyku = true;
+  else if (karta.okrzyk?.wymagane > 0) ctx.zaliczenia = efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane);
   if (karta.spor) {
     ctx.spor = {
       ...karta.spor,

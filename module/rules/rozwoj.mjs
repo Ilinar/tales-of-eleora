@@ -249,6 +249,28 @@ export function roznicaZdolnosci(oczekiwane, obecne) {
 }
 
 /**
+ * Co zmienić na karcie, żeby okrzyki z atutów (pole atutu `okrzyk`, np. Pomoc) zgadzały się z atutami postaci.
+ * Okrzyk z `zrodlo` należy do atutu o tym id; znika, gdy atutu nie ma albo atut nie daje już okrzyku o tej nazwie.
+ * Brakującego nie dodaje, gdy postać ma już okrzyk o tej nazwie (np. przeciągnięty ręcznie).
+ * @param {{id: string, name: string, type: string, system: object}[]} items  przedmioty postaci
+ * @returns {{dodaj: {atut: string, nazwa: string}[], usun: string[]}}  `atut`: id atutu, `usun`: id okrzyków
+ */
+export function okrzykiZAtutow(items) {
+  const nazwa = s => String(s ?? "").trim();
+  const ta = (a, b) => nazwa(a).localeCompare(nazwa(b), "pl", { sensitivity: "base" }) === 0;
+  const atuty = new Map(items.filter(i => i.type === "cecha" && nazwa(i.system?.okrzyk)).map(i => [i.id, nazwa(i.system.okrzyk)]));
+  const okrzyki = items.filter(i => i.type === "okrzyk");
+  const usun = okrzyki.filter(o => o.system?.zrodlo && !(atuty.has(o.system.zrodlo) && ta(o.name, atuty.get(o.system.zrodlo)))).map(o => o.id);
+  const zostaja = okrzyki.filter(o => !usun.includes(o.id));
+  const dodaj = [];
+  for (const [atut, n] of atuty) {
+    if (zostaja.some(o => o.system?.zrodlo === atut || ta(o.name, n)) || dodaj.some(d => ta(d.nazwa, n))) continue;
+    dodaj.push({ atut, nazwa: n });
+  }
+  return { dodaj, usun };
+}
+
+/**
  * Zdolność zmieniona na karcie → ten sam zapis w jej archetypie albo typie (w poziomie albo w wybranej drodze).
  * Dzięki temu poprawki nie giną, gdy poziom spadnie i znowu wzrośnie.
  * @param {object} system  dane archetypu albo typu

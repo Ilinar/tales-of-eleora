@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   maCzasowy, poTurze, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, stanyEfektu, zmienListeStanow, rozlozPoziom,
   juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, liczbaRazy, pomnozEfekt, ktoOdlicza, domyslnyKoniec, warunekZAtaku,
-  razyDlaCelu, obrazeniaNakladane
+  razyDlaCelu, obrazeniaNakladane, przebicieSporuOkrzyku
 } from "../module/rules/efekty-czasowe.mjs";
 import { STANY } from "../module/config.mjs";
 import { efektyAtutow, premieStatystyk } from "../module/rules/atuty.mjs";
@@ -104,6 +104,23 @@ test("ile razy działa rosnąca część: okrzyk, zaklęcie, atak, użycie bez r
   assert.equal(ileRazy(atak, { przebicie: null }), null, "cel spoza ataku");
   assert.equal(ileRazy(null), null, "wiadomość bez rzutu");
   assert.equal(ileRazy({ rodzaj: "test" }, { sukcesy: 4 }), null);
+});
+
+test("okrzyk „przebicia”: efekt rośnie z przebić celu sporu, nie z sukcesów", () => {
+  const ryk = { okrzyk: { wymagane: 1, przebicia: true } };
+  assert.equal(ileRazy(ryk, { sukcesy: 6, przebicie: 2 }), 2, "każde przebicie");
+  assert.equal(ileRazy({ okrzyk: { wymagane: 0, przebicia: true } }, { sukcesy: 6, przebicie: 2 }), 2, "0 też liczy każde przebicie");
+  assert.equal(ileRazy({ okrzyk: { wymagane: 3, przebicia: true } }, { sukcesy: 9, przebicie: 7 }), 2, "Omamienie: co 3 przebicia");
+  assert.equal(ileRazy(ryk, { sukcesy: 6, przebicie: 0 }), 0, "przegrany spór");
+  assert.equal(ileRazy(ryk, { sukcesy: 6, przebicie: null }), null, "bez celu sporu liczbę podaje człowiek");
+
+  const karta = { okrzyk: { wymagane: 1, przebicia: true }, spor: { cele: [
+    { aktor: "A", odpowiedz: { sukcesy: 1 } }, { aktor: "B", odpowiedz: { sukcesy: 5 } }, { aktor: "C" }] } };
+  assert.equal(przebicieSporuOkrzyku(karta, "A", 4), 3, "wygrany: przewaga");
+  assert.equal(przebicieSporuOkrzyku(karta, "B", 4), 0, "przegrany: 0");
+  assert.equal(przebicieSporuOkrzyku(karta, "C", 4), null, "cel jeszcze nie odpowiedział");
+  assert.equal(przebicieSporuOkrzyku(karta, "X", 4), null, "nie jest celem sporu");
+  assert.equal(przebicieSporuOkrzyku({ okrzyk: { wymagane: 3 }, spor: karta.spor }, "A", 4), null, "zwykły okrzyk liczy sukcesy");
 });
 
 test("rosnąca część mnoży się, stała zostaje, stan nie przekracza limitu", () => {

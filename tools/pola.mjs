@@ -42,7 +42,7 @@ export const POLA = {
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" },
     skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true } },
-  cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, kosztAkcji: { typ: "koszt" }, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, warianty: tekst, doNazwy: tekst, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" } },
+  cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, kosztAkcji: { typ: "koszt" }, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, warianty: tekst, doNazwy: tekst, okrzyk: tekst, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" } },
   // Archetyp i typ: „czasowy” to lista efektów nakładanych na cel, „skrypty” lista skryptów zdolności, a „warunki”
   // lista nazw sytuacji (przełącznik na karcie przy zdolności), każdy wpis z „odPoziomu” (sprawdzCzasowePoziomow,
   // sprawdzWpisyPoziomow). W typie wpis z „droga” trafia do poziomu tej drogi. Efekty poziomów mogą mieć „zawsze: false”
@@ -60,7 +60,9 @@ export const POLA = {
   receptura: { rodzaj: wybor(RODZAJE_RECEPTUR), poziom: liczba, zatrucie: liczba, ilosc: liczba, cena: tekst, czasowy: { typ: "czasowy" }, wybuch: { typ: "wybuch" } },
   okrzyk: {
     atrybut: wybor(ATRYBUTY), umiejetnosc: { ...wybor(UMIEJETNOSCI), pusty: true },
-    wymagane: liczba, auto: liczba, przeciw: { typ: "wybor", opcje: ["hart"], pusty: true }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("okrzyk") }
+    wymagane: liczba, auto: liczba, przeciw: { typ: "wybor", opcje: ["hart"], pusty: true },
+    // „przebicia: tak”: w teście spornym efekt rośnie z przebić celu (co „wymagane”); „koszt: reakcja”: reakcja Okrzyku.
+    przebicia: { typ: "tak/nie" }, koszt: { typ: "wybor", opcje: ["reakcja"], pusty: true }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("okrzyk") }
   },
   akcja: { koszt: { typ: "koszt", wymagane: true }, wywolanie: { ...wybor(WYWOLANIA), pusty: true } },
   // Arkana: plik leży w content/arkana/<grupa>/ (GRUPY_SLOW), formuła w content/arkana/formuly/; grupę słowa bierze

@@ -89,6 +89,7 @@
       <label class="pelny" data-tooltip="EL.Atut.wariantyOpis">{{localize "EL.Atut.warianty"}} <input type="text" name="system.warianty" value="{{s.warianty}}"></label>
       <label class="pelny" data-tooltip="EL.Atut.doNazwyOpis">{{localize "EL.Atut.doNazwy"}} <input type="text" name="system.doNazwy" value="{{s.doNazwy}}" placeholder="{{localize 'EL.Atut.doNazwyWzor'}}"></label>
       {{/unless}}
+      <label class="pelny" data-tooltip="EL.Atut.okrzykOpis">{{localize "EL.Atut.okrzyk"}} <input type="text" name="system.okrzyk" value="{{s.okrzyk}}"></label>
       <label><input type="checkbox" name="system.aktywna" {{checked s.aktywna}}> {{localize "EL.Atut.aktywna"}}</label>
     </div>
     {{/if}}
@@ -174,6 +175,9 @@
       <label data-tooltip="EL.Okrzyk.wymaganeOpis">{{localize "EL.Okrzyk.wymagane"}} <input type="number" name="system.wymagane" value="{{s.wymagane}}" min="0"></label>
       <label>{{localize "EL.Okrzyk.auto"}} <input type="number" name="system.auto" value="{{s.auto}}" min="0"></label>
       <label data-tooltip="EL.Okrzyk.przeciwOpis">{{localize "EL.Okrzyk.przeciw"}} <select name="system.przeciw">{{selectOptions opcjePrzeciw selected=s.przeciw}}</select></label>
+      <label>{{localize "EL.Okrzyk.koszt"}} <select name="system.koszt">{{selectOptions opcjeKosztuOkrzyku selected=s.koszt}}</select></label>
+      <label data-tooltip="EL.Okrzyk.przebiciaOpis"><input type="checkbox" name="system.przebicia" {{checked s.przebicia}}> {{localize "EL.Okrzyk.przebicia"}}</label>
+      {{#if atutOkrzyku}}<p class="wskazowka pelny">{{localize "EL.Okrzyk.zAtutu" atut=atutOkrzyku}}</p>{{/if}}
     </div>
     {{/if}}
 

@@ -187,18 +187,20 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // Ciemność: atut może zdjąć albo zmniejszyć karę (Nocny Łowca, Srebrnooki); opis podaje, skąd.
   const ciemnosc = karaCiemnosci(s.atuty ?? [], mody.ciemnosc);
   // Przynęta (Sokolnik): właściciel trafił w tej turze, więc atak towarzysza liczy się jak z Pełnej Flanki.
-  const przyneta = przynetaWlasciciela(aktor);
+  // Stan Flankowanie celu (Omamienie): każdy atak na niego liczy się jak z Pełnej Flanki.
+  const pelnaZ = przynetaWlasciciela(aktor)
+    || (cel.flankowanie ? `${L("EL.Stan.flankowanie.nazwa")}: ${cel.nazwa ?? ""}` : "");
   // Flanka z położenia żetonów (walka/polozenie.mjs): zaznaczona sama, opis mówi, kto flankuje albo który atut daje Pełną
-  // Flankę. Bez mapy obie pozycje zostają do zaznaczenia. Przynęta daje Pełną Flankę także wtedy, gdy mapa pokazuje
-  // Półflankę (pozycje się wykluczają, więc zaznaczona może być tylko lepsza).
-  const { rodzaj: fl, zPrzynety } = flankaAtaku(polozenie?.flanka ?? null, !!przyneta);
+  // Flankę. Bez mapy obie pozycje zostają do zaznaczenia. Przynęta i Flankowanie celu dają Pełną Flankę także wtedy, gdy
+  // mapa pokazuje Półflankę (pozycje się wykluczają, więc zaznaczona może być tylko lepsza).
+  const { rodzaj: fl, zPrzynety } = flankaAtaku(polozenie?.flanka ?? null, !!pelnaZ);
   const zMapy = opis => [L("EL.Walka.zMapy"), opis].filter(Boolean).join(": ");
   // Sytuacyjne (zasady walki). `efekt` zmienia obrażenia, `premiaObrazen` dodaje do obrażeń.
   w.push(
     { etykieta: "EL.Walka.polFlanka", wartosc: s.walka.polFlankaAtak, aktywne: fl === "pol", premiaObrazen: s.walka.polFlankaObr, wyklucza: "flanka",
       ...(fl === "pol" ? { opis: zMapy(polozenie.flankaOpis) } : {}) },
     { etykieta: "EL.Walka.flanka", wartosc: s.walka.flankaAtak, aktywne: fl === "pelna", premiaObrazen: s.walka.flankaObr, wyklucza: "flanka",
-      ...(zPrzynety ? { opis: przyneta } : fl === "pelna" ? { opis: zMapy(polozenie.flankaOpis) } : {}) },
+      ...(zPrzynety ? { opis: pelnaZ } : fl === "pelna" ? { opis: zMapy(polozenie.flankaOpis) } : {}) },
     ...dystans,
     { etykieta: "EL.Walka.przeszkoda", wartosc: mody.przeszkoda, aktywne: false },
     { etykieta: "EL.Walka.ciemnosc", wartosc: ciemnosc.wartosc, aktywne: false, ...(ciemnosc.zrodlo ? { opis: ciemnosc.zrodlo } : {}) },
@@ -325,6 +327,8 @@ function zaznaczoneCele(aktor) {
     odleglosc: moj ? canvas.grid.measurePath([moj.center, t.center]).distance : null,
     // Odsłonięcie celu działa jak Celowanie każdego atakującego (wlicza się do limitu 3).
     odsloniecie: t.actor?.stany?.odsloniecie ?? 0,
+    // Flankowanie celu (Omamienie): atak jak z Pełnej Flanki.
+    flankowanie: (t.actor?.stany?.flankowanie ?? 0) > 0,
     obrona: null, zastosowano: {}
   })).filter(c => c.aktor);
 }

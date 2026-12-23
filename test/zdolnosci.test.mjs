@@ -305,3 +305,31 @@ test("Akcja Dodatkowa bestii: kosztAkcji tylko przy rodzaju akcja, a wyłączeni
   assert.deepEqual(poz([{ id: "a", name: "Chwyt", type: "zdolnosc", system: sys("akcja", false) }]), ["Chwyt"]);
   assert.deepEqual(poz([{ id: "b", name: "Ryk", type: "zdolnosc", system: sys("cecha", true) }]), []);
 });
+
+test("okrzyk z atutu: koszt z okrzyku, ramka Okrzyku atutu nie robi drugiej pozycji", () => {
+  const atut = (id, name, ramka) => ({ id, name, type: "cecha", system: { opis: markdown(ramka), efekty: [] } });
+  const items = [
+    atut("p", "Pomoc", "> **Pomoc** (reakcja Okrzyku)\n> Wykonaj test Perswazji."),
+    { id: "op", name: "Pomoc", type: "okrzyk", system: { opis: "", koszt: "reakcja", zrodlo: "p" } },
+    // Atut bez okrzyku na karcie (np. kompendium bez tego okrzyku): ramka zostaje.
+    atut("t", "Tam!", "> **Tam** (akcja Okrzyku)\n> Wybierz cel."),
+    { id: "ob", name: "Otucha", type: "okrzyk", system: { opis: "" } }
+  ];
+  const lista = zdolnosciPostaci({ items });
+  const nazwy = lista.map(z => `${z.nazwa}:${z.grupa}`);
+  assert.deepEqual(nazwy.filter(n => n.startsWith("Pomoc")), ["Pomoc:magia"], "jedna pozycja Pomocy: okrzyk");
+  assert.ok(nazwy.includes("Tam:atut"), "atut bez okrzyku na karcie zostawia ramkę");
+  const z = Object.fromEntries(lista.map(x => [x.nazwa, x]));
+  assert.equal(z.Pomoc.koszt.rodzaj, "reakcja");
+  assert.equal(z.Otucha.koszt.rodzaj, "akcja", "bez pola koszt: akcja Okrzyku");
+});
+
+test("atut z polem „okrzyk” wskazuje okrzyk, który jest w content/okrzyki/", async () => {
+  const { rozbierz } = await import("../tools/pola.mjs");
+  const naglowki = folder => fs.readdirSync(path.join(KORZEN, "content", folder), { recursive: true }).filter(p => p.endsWith(".md"))
+    .map(p => ({ plik: p, ...rozbierz(fs.readFileSync(path.join(KORZEN, "content", folder, p), "utf8")).naglowek }));
+  const okrzyki = new Set(naglowki("okrzyki").map(n => n.nazwa));
+  const zOkrzykiem = naglowki("atuty").filter(n => n.okrzyk);
+  assert.ok(zOkrzykiem.length >= 7, "atuty Okrzyków: Tam!, Pomoc, Przewodzenie…");
+  for (const n of zOkrzykiem) assert.ok(okrzyki.has(n.okrzyk), `${n.plik}: nie ma okrzyku „${n.okrzyk}”`);
+});

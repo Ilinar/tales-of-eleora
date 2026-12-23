@@ -195,9 +195,11 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
     if (lista.some(x => x.klucz === klucz)) return;
     lista.push({ ...z, klucz, zrodlo, poziom, grupa, itemId, wywolanie: WYWOLANIA_ZDOLNOSCI[z.nazwa] ?? null, uzycie: null, ...reszta });
   };
+  // Atuty, których okrzyk jest na karcie (pole „okrzyk” atutu, postac/rozwoj.mjs): ich ramki Okrzyku zastępuje okrzyk.
+  const zOkrzykiem = new Set(items.filter(i => i.type === "okrzyk" && i.system?.zrodlo).map(i => i.system.zrodlo));
   // `pomin`: nazwy ramek, które zastępuje efekt „komenda” (ramka Komendy w opisie nie robi drugiej pozycji).
   const zOpisu = (item, grupa, opcje = {}, pomin = new Set()) =>
-    zdolnosciZHtml(item.system?.opis).filter(z => !pomin.has(z.nazwa))
+    zdolnosciZHtml(item.system?.opis).filter(z => !pomin.has(z.nazwa) && !(zOkrzykiem.has(item.id) && z.koszt?.nazwa === "Okrzyku"))
       .forEach(z => dodaj(z, { zrodlo: item.name, grupa, itemId: item.id, ...opcje }));
   /** Atut albo zdolność: ramki z kosztem w opisie, koszt akcji (Akcje dodatkowe bestii) i efekty „reakcja” i „darmowe”. */
   const zEfektow = (item, grupa, opcje = {}) => {
@@ -287,7 +289,8 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
         if (dzialaPrzedmiot(s)) zEfektow({ id: item.id, name: item.name, system: { opis: s.opis, efekty: s.efekty } }, grupa);
         break;
       case "okrzyk":
-        dodaj({ nazwa: item.name, koszt: parsujKoszt("akcja Okrzyku"), opis: "" }, { zrodlo: "", grupa, itemId: item.id, uzycie: "okrzyk" });
+        dodaj({ nazwa: item.name, koszt: parsujKoszt(s.koszt === "reakcja" ? "reakcja Okrzyku" : "akcja Okrzyku"), opis: "" },
+          { zrodlo: "", grupa, itemId: item.id, uzycie: "okrzyk" });
         break;
       case "zaklecie":
         dodaj({ nazwa: item.name, koszt: parsujKoszt("akcja Inkantacji"), opis: "" }, { zrodlo: s.typMagii ?? "", grupa, itemId: item.id, uzycie: "zaklecie" });

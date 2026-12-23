@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { kosztPoziomuTypu, kosztTypu, kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, kosztPostaci, poziomyStartowe,
   cofnijStartowe, stanPoziomu, poziomyTypu,
-  oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie } from "../module/rules/rozwoj.mjs";
+  oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie, okrzykiZAtutow } from "../module/rules/rozwoj.mjs";
 import { scal, zmianaPola } from "../module/rules/sciezki.mjs";
 import { podzielPoziomy, markdown } from "../tools/markdown.mjs";
 
@@ -210,4 +210,16 @@ test("koszt rozwoju z atutów: +PD za poziom atrybutu, własny mnożnik, nauka n
   });
   assert.equal(razem(w, "atrybuty"), 25);
   assert.equal(razem(w, "umiejetnosci"), 10);
+});
+
+test("okrzyki z atutów: atut dodaje swój okrzyk, usunięty atut go zabiera, ręcznie dodany zostaje", () => {
+  const atut = (id, okrzyk) => ({ id, name: id, type: "cecha", system: { okrzyk } });
+  const okrzyk = (id, name, zrodlo = "") => ({ id, name, type: "okrzyk", system: { zrodlo } });
+  assert.deepEqual(okrzykiZAtutow([atut("p", "Pomoc"), atut("x", "")]), { dodaj: [{ atut: "p", nazwa: "Pomoc" }], usun: [] });
+  assert.deepEqual(okrzykiZAtutow([atut("p", "Pomoc"), okrzyk("o1", "Pomoc", "p")]), { dodaj: [], usun: [] }, "już jest");
+  assert.deepEqual(okrzykiZAtutow([okrzyk("o1", "Pomoc", "p"), okrzyk("o2", "Otucha")]), { dodaj: [], usun: ["o1"] }, "atutu nie ma, ręczny zostaje");
+  assert.deepEqual(okrzykiZAtutow([atut("p", "pomoc "), okrzyk("o2", "Pomoc")]), { dodaj: [], usun: [] }, "postać ma już okrzyk o tej nazwie");
+  assert.deepEqual(okrzykiZAtutow([atut("p", "Przerażenie"), okrzyk("o1", "Pomoc", "p")]), { dodaj: [{ atut: "p", nazwa: "Przerażenie" }], usun: ["o1"] },
+    "atut zmienił okrzyk: stary znika, nowy dochodzi");
+  assert.deepEqual(okrzykiZAtutow([atut("a", "Pomoc"), atut("b", "Pomoc")]).dodaj, [{ atut: "a", nazwa: "Pomoc" }], "dwa atuty z tym samym okrzykiem: jeden okrzyk");
 });

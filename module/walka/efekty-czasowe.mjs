@@ -4,7 +4,7 @@
  */
 import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, STANY, TYPY_OBRAZEN, WARTOSCI_UZYWAJACEGO } from "../config.mjs";
 import {
-  maCzasowy, poTurze, ktoOdlicza, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy,
+  maCzasowy, poTurze, ktoOdlicza, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, przebicieSporuOkrzyku,
   liczbaRazy, pomnozEfekt, warunekZAtaku, wartosciUzywajacego, koniecPrzyUzyciu, razyDlaCelu, obrazeniaNakladane
 } from "../rules/efekty-czasowe.mjs";
 import { policzObrazenia } from "../rules/obrazenia.mjs";
@@ -174,6 +174,8 @@ function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
     const wynik = wynikCelu(karta, celAtaku, ocena);
     if (wynik) przebicie = wynik.trafienie ? wynik.przebicie : 0;
   }
+  // Okrzyk „przebicia”: przebicia celu sporu (przewaga wygranego sporu).
+  if (karta?.okrzyk?.przebicia) przebicie = przebicieSporuOkrzyku(karta, cel, ocena?.sukcesy ?? 0);
   const zKarty = ileRazy(karta, { sukcesy: ocena?.sukcesy ?? 0, przebicie, coIle: d.coIle }, d);
   // Liczba zapisana w ramce (`razy`) wypełnia pole „Ile razy”, ale człowiek może ją poprawić.
   const { razy, reczny } = razyDlaCelu({ zKarty, ramka: d, reczne });
@@ -331,7 +333,8 @@ function stanKarty(message, d) {
   const zdanyTest = karta.atak || d.mimoPorazki ? true : ocena.zdany;
   // Okrzyk „za każde N sukcesów” bez choćby jednego Zaliczenia: działa tylko na cele, z którymi wygrał spór
   // (sama stała część efektu), bez „Nałóż na siebie” i „na zaznaczone”.
-  const bezZaliczen = karta.okrzyk?.wymagane > 0 && !efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane);
+  // Okrzyk „przebicia” liczy efekt z przebić każdego celu, więc Zaliczeń z sukcesów nie sprawdza.
+  const bezZaliczen = karta.okrzyk?.wymagane > 0 && !karta.okrzyk.przebicia && !efektOkrzyku(ocena.sukcesy, karta.okrzyk.wymagane);
   const zdany = zdanyTest && !bezZaliczen;
   if (!zdanyTest) return { zdany, cele: [] };
   const spor = karta.spor?.cele.map(c => ({

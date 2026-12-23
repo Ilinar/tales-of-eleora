@@ -13,10 +13,13 @@
  * Zdolności z osiągniętych poziomów archetypu i typu są na postaci osobnymi przedmiotami (Item „zdolnosc”). Po każdej
  * zmianie archetypu albo typu `uzgodnijZdolnosci` dodaje brakujące, poprawia zmienione i usuwa zbędne. Zmiana
  * zrobiona w samej zdolności zapisuje się też w jej archetypie albo typie, więc obie wersje są zawsze takie same.
+ *
+ * Atut z polem `okrzyk` (Pomoc, Przerażenie…) dodaje ten okrzyk z kompendium „Okrzyki” na kartę, a usunięty atut go
+ * zabiera (`uzgodnijOkrzyki`). Okrzyk przeciągnięty ręcznie nie należy do żadnego atutu i zostaje.
  */
 import { SYSTEM_ID, UMIEJETNOSCI, IKONY_PRZEDMIOTOW, KOMPENDIA_DO_WYBORU, RODZAJE_RECEPTUR } from "../config.mjs";
 import { kompendium } from "../kompendia.mjs";
-import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie, grupaCechy } from "../rules/rozwoj.mjs";
+import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie, grupaCechy, okrzykiZAtutow } from "../rules/rozwoj.mjs";
 import { pasujeDoFrazy } from "../rules/lista.mjs";
 import { czekajaceWybory, kluczWyboru, znacznikPoczatku, flagaPoczatku } from "../rules/plemie.mjs";
 import {
@@ -52,6 +55,8 @@ export function zarejestrujRozwoj() {
   // `zrodlo` zostaje: po nim import treści (tools/import-tresci.mjs) poznaje kopię zdolności z archetypu.
   Hooks.on("preCreateItem", (item, dane, opcje) => {
     if (item.type === "zdolnosc" && item.parent instanceof Actor && !opcje.eleoraSynchronizacja) item.updateSource({ "system.zrodlo": "", "system.poziom": 0 });
+    // Okrzyk przeciągnięty ręcznie (także z innej postaci) nie należy do atutu tej postaci.
+    if (item.type === "okrzyk" && item.parent instanceof Actor && !opcje.eleoraSynchronizacja && item.system.zrodlo) item.updateSource({ "system.zrodlo": "" });
     // Kopia z innej postaci: na tej karcie jeszcze niczego nie dała.
     if (item.parent instanceof Actor && naliczone(item)) item.updateSource({ [`flags.${SYSTEM_ID}.${FLAGA_NALICZONE}`]: false });
   });
@@ -61,6 +66,7 @@ export function zarejestrujRozwoj() {
     try {
       if (!opcje?.eleoraBezPytan) await poDodaniu(aktor, item, opcje);
       if (zPoziomami(item)) await uzgodnijZdolnosci(aktor);
+      if (item.type === "cecha" && item.system.okrzyk?.trim()) await uzgodnijOkrzyki(aktor);
     } catch (e) {
       console.error(`${SYSTEM_ID} | rozwój postaci`, e);
     }
@@ -80,6 +86,7 @@ export function zarejestrujRozwoj() {
     try {
       await przytnijBrawure(aktor, opcje);
       if (item.type === "zdolnosc") return await zapiszWArchetypie(aktor, item, zmiany);
+      if (item.type === "cecha" && zmiany.system?.okrzyk !== undefined) await uzgodnijOkrzyki(aktor);
       if (item.type === "cecha" && zmiany.system?.poczatek) return await poZmianieAtutu(aktor, item);
       if (!zPoziomami(item)) return;
       const typy = opcje.eleoraStaraNazwa ? aktor.items.filter(i => i.type === "typ" && i.system.archetyp === opcje.eleoraStaraNazwa) : [];
@@ -95,6 +102,7 @@ export function zarejestrujRozwoj() {
     if (zPoziomami(item)) uzgodnijZdolnosci(item.parent);
     else if (item.type === "cecha") {
       usunZalezne(item.parent, item);
+      if (item.system.okrzyk?.trim()) uzgodnijOkrzyki(item.parent);
       if (naliczone(item)) cofnijAtut(item.parent, item);
     }
     else if (item.type === "plemie" || item.type === "stan") {
@@ -178,6 +186,26 @@ async function uzgodnij(aktor) {
       type: "zdolnosc", img: IKONY_PRZEDMIOTOW.zdolnosc, system: { zrodlo: z.zrodlo, poziom: z.poziom }
     })), synchronizacja());
   }
+}
+
+/** Okrzyki z atutów zgodne z atutami postaci (rules/rozwoj.mjs → okrzykiZAtutow). Brak okrzyku w kompendium: ostrzeżenie. */
+export function uzgodnijOkrzyki(aktor) {
+  return poKolei(aktor, async () => {
+    const { dodaj, usun } = okrzykiZAtutow(aktor.items.contents);
+    if (usun.length) await aktor.deleteEmbeddedDocuments("Item", usun, synchronizacja());
+    const nowe = [], brak = [];
+    for (const { atut, nazwa } of dodaj) {
+      const wzor = await znajdzWKompendiach(nazwa, ["okrzyki"])
+        ?? game.items.find(i => i.type === "okrzyk" && i.visible && taSamaNazwa(i.name, nazwa));
+      if (wzor?.type !== "okrzyk") { brak.push(nazwa); continue; }
+      const dane = wzor.toObject();
+      delete dane._id;
+      dane.system.zrodlo = atut;
+      nowe.push(dane);
+    }
+    if (nowe.length) await aktor.createEmbeddedDocuments("Item", nowe, { ...synchronizacja(), eleoraBezPytan: true });
+    if (brak.length) ui.notifications.warn(F("EL.Rozwoj.brakOkrzyku", { lista: brak.join(", ") }));
+  });
 }
 
 /** Zdolność zmieniona na karcie: zapisz to samo w poziomie jej archetypu albo typu. */

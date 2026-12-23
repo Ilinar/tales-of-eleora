@@ -39,6 +39,7 @@
 
   {{#if karta.okrzyk}}
   {{#if (ne zaliczenia undefined)}}<p class="okrzyk-info"><strong>{{localize "EL.Okrzyk.zaliczenia"}}: {{zaliczenia}}</strong></p>{{/if}}
+  {{#if przebiciaOkrzyku}}<p class="okrzyk-info">{{localize "EL.Okrzyk.przebiciaInfo"}}</p>{{/if}}
   {{#if karta.okrzyk.auto}}<p class="okrzyk-info">{{localize "EL.Okrzyk.auto"}}: {{karta.okrzyk.auto}}</p>{{/if}}
   {{/if}}
   {{#if karta.zaklecie}}<p class="zaklecie-info">{{localize "EL.Zaklecie.wzmocnienia"}}: {{karta.zaklecie.wzmocnienia}}{{#if karta.zaklecie.gesty}} · {{localize "EL.Magia.gestyReakcja"}}{{/if}}{{#if karta.zaklecie.zachowaj}} · {{localize "EL.Magia.zachowaj"}}{{/if}}</p>{{/if}}
@@ -65,7 +66,8 @@
         {{#if wynik}}
           {{#if wygralInicjator}}<span class="znacznik zdany">{{localize "EL.Spor.wygrywaInicjator" nazwa=@root.spor.inicjator}}</span>
           {{else}}<span class="znacznik oblany">{{localize "EL.Spor.wygrywaPrzeciwnik" nazwa=nazwa}}</span>{{/if}}
-          <span>{{localize "EL.Spor.przewaga"}}: {{wynik.przewaga}}</span>
+          {{#if @root.przebiciaOkrzyku}}{{#if wygralInicjator}}<strong>{{localize "EL.Okrzyk.przebiciaCelu"}}: {{wynik.przewaga}}</strong>{{else}}<span>{{localize "EL.Okrzyk.przebiciaCelu"}}: 0</span>{{/if}}
+          {{else}}<span>{{localize "EL.Spor.przewaga"}}: {{wynik.przewaga}}</span>{{/if}}
         {{else}}
         <div class="przyciski" data-wlasciciel="{{aktor}}">
           <button type="button" data-akcja="spor" data-cel="{{i}}">{{localize "EL.Spor.odpowiedz"}}</button>

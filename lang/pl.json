@@ -804,7 +804,15 @@
       "zaliczenia": "Zaliczenia",
       "wybierz": "Okrzyk",
       "rzuc": "Rzuć",
-      "brakNaKarcie": "Postać nie ma żadnego Okrzyku. Dodaj Okrzyk na karcie postaci (zakładka Bitwa)."
+      "brakNaKarcie": "Postać nie ma żadnego Okrzyku. Dodaj Okrzyk na karcie postaci (zakładka Bitwa).",
+      "przebicia": "Liczy przebicia",
+      "przebiciaOpis": "W teście spornym efekt rośnie z przebić każdego celu (ile sukcesów więcej od jego Hartu), co tyle przebić, ile podaje pole Wymagane sukcesy (0 lub 1: każde przebicie). Bez celu liczbę wpisujesz przy Nałóż.",
+      "przebiciaCelu": "Przebicia",
+      "przebiciaInfo": "Efekt rośnie z przebić każdego celu.",
+      "koszt": "Koszt",
+      "kosztAkcja": "akcja Okrzyku",
+      "kosztReakcja": "reakcja Okrzyku",
+      "zAtutu": "Okrzyk z atutu {atut}. Zniknie z karty razem z atutem."
     },
     "Ulga": {
       "tytul": "Koszt działania",
@@ -927,6 +935,8 @@
       "doNazwy": "Pytanie do nazwy",
       "doNazwyOpis": "Po dodaniu do postaci okno zadaje to pytanie, a odpowiedź trafia do nazwy atutu w nawiasie, np. „Specjalizacja w Pancerzu (lekki)”. Puste pole: bez pytania.",
       "doNazwyWzor": "np. Jaki rodzaj Pancerza?",
+      "okrzyk": "Dodaje okrzyk",
+      "okrzykOpis": "Nazwa okrzyku z kompendium Okrzyki. Gdy postać dostaje ten atut, okrzyk sam pojawia się na jej karcie, a znika razem z atutem.",
       "skryptOpis": "Gotowe działanie zapisane w kodzie systemu, dla atutu albo zdolności, których nie da się opisać efektami. Działa tak, jak opisuje lista; nie ma ustawień.",
       "gdy": {
         "brak": "Bez warunku (zaznaczasz sam)",
@@ -1467,6 +1477,7 @@
       "zastapic": "Postać ma już: {stare}. Zastąpić to przez „{nowe}”?",
       "ekwipunekStanu": "Dodaj startowy ekwipunek stanu ({lista}) i ustaw sakiewkę na {gryfy} G i {grosze} g",
       "brakEkwipunku": "Nie znaleziono w kompendiach: {lista}. Dodaj ręcznie.",
+      "brakOkrzyku": "Atut daje okrzyk, którego nie ma w kompendium Okrzyki: {lista}. Dodaj go ręcznie albo włącz moduł z treścią zasad.",
       "brakArchetypu": "Nie znaleziono archetypu „{nazwa}” w kompendium. Dodaj go znakiem „+” przy napisie „brak archetypu” na zakładce Archetyp.",
       "wybierz": {
         "plemie": "Wybierz plemię", "stan": "Wybierz stan", "ok": "Wybierz", "zmien": "Wybierz inne z listy",
@@ -1679,6 +1690,7 @@
     },
 
     "Stan": {
+      "flankowanie": { "nazwa": "Flankowanie", "opis": "Postać jest traktowana jak flankowana: każdy atak na nią liczy się jak z Pełnej Flanki. Nakłada je okrzyk Omamienie." },
       "inspiracja": { "nazwa": "Inspiracja", "opis": "+2 kostki do następnego testu. Do 3 znaczników, każdy do osobnego testu." },
       "krwawienie": { "nazwa": "Krwawienie", "opis": "Na końcu tury tyle obrażeń, ile wynosi suma poziomów wszystkich Krwawień, najwyżej 3. Zwykle trwa 3 tury, a każde Krwawienie liczy czas osobno. Postać może mieć najwyżej 3. Zatamowanie: test Medycyny (TR 2, +1 za każde kolejne Krwawienie)." },
       "nieprzytomnosc": { "nazwa": "Nieprzytomność", "opis": "Postać jest wyłączona z gry; każdy atak przeciw niej automatycznie trafia." },

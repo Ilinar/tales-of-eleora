@@ -231,6 +231,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeReceptur: opcje(RODZAJE_RECEPTUR, v => v.etykieta),
       opcjeUmiejetnosciZBrakiem: { "": game.i18n.localize("EL.Bron.samAtrybut"), ...opcje(UMIEJETNOSCI, v => v.etykieta) },
       opcjePrzeciw: { "": game.i18n.localize("EL.Okrzyk.zwykly"), hart: game.i18n.localize("EL.Okrzyk.przeciwHart") },
+      opcjeKosztuOkrzyku: { "": game.i18n.localize("EL.Okrzyk.kosztAkcja"), reakcja: game.i18n.localize("EL.Okrzyk.kosztReakcja") },
+      atutOkrzyku: item.type === "okrzyk" && item.system.zrodlo ? item.actor?.items.get(item.system.zrodlo)?.name : null,
       opcjeWywolan: { "": game.i18n.localize("EL.Brak"), ...opcje(WYWOLANIA) },
       kosztPoprawny: item.type !== "akcja" || !!parsujKoszt(item.system.koszt),
       opcjeWszystkichUmiejetnosci: opcje(UMIEJETNOSCI, v => v.etykieta),

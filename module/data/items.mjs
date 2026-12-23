@@ -181,6 +181,8 @@ export class CechaData extends foundry.abstract.TypeDataModel {
       // `skrypt`: klucz z config.SKRYPTY_ATUTOW („” = bez skryptu), rules/skrypty.mjs.
       koszt: liczba(0), kosztAkcji: tekst(), wymagania: tekst(), warunek: tekst(), skrypt: tekst(),
       warianty: tekst(), doNazwy: tekst(),
+      // `okrzyk`: nazwa okrzyku z kompendium „Okrzyki”, który atut dodaje na kartę postaci (postac/rozwoj.mjs).
+      okrzyk: tekst(),
       aktywna: new f.BooleanField({ initial: true }), sytuacja: new f.BooleanField({ initial: false }),
       efekty: efekty(), czasowy: czasowy(), poczatek: poczatek()
     };
@@ -303,13 +305,16 @@ export class RecepturaData extends foundry.abstract.TypeDataModel {
 
 /**
  * Okrzyk (karta Roll20: sekcja Okrzyki): test atrybutu z umiejętnością. `wymagane`: „za każde N sukcesów”,
- * `auto`: sukcesy automatyczne, `przeciw: "hart"`: test sporny, cel odpowiada Hartem.
+ * `auto`: sukcesy automatyczne, `przeciw: "hart"`: test sporny, cel odpowiada Hartem. `przebicia`: w teście spornym
+ * rosnąca część efektu liczy się z przebić celu (co `wymagane`), a nie z sukcesów. `koszt`: „” = akcja Okrzyku,
+ * „reakcja” = reakcja Okrzyku. `zrodlo`: id atutu, który dodał okrzyk na kartę (postac/rozwoj.mjs), „” = dodany ręcznie.
  */
 export class OkrzykData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), atrybut: tekst("charyzma"), umiejetnosc: tekst("perswazja"),
-      wymagane: liczba(3, { min: 0 }), auto: liczba(0, { min: 0 }), przeciw: tekst(""), czasowy: czasowy("okrzyk")
+      wymagane: liczba(3, { min: 0 }), auto: liczba(0, { min: 0 }), przeciw: tekst(""),
+      przebicia: new f.BooleanField({ initial: false }), koszt: tekst(""), zrodlo: tekst(""), czasowy: czasowy("okrzyk")
     };
   }
 }

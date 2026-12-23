@@ -103,6 +103,8 @@ export const RODZAJE_BRONI = {
  * percepcja). Opisy są w lang/pl.json (EL.Stan.<id>.opis).
  */
 export const STANY = {
+  // Flankowanie (Omamienie): każdy atak na postać liczy się jak z Pełnej Flanki (walka/atak.mjs).
+  flankowanie:     { max: 1, ikona: "icons/svg/combat.svg" },
   inspiracja:      { max: 3, ikona: "icons/svg/sun.svg", kosci: [{ zakres: "wszystkie", wartosc: 2, zuzywa: true }] },
   krwawienie:      { max: 3, ikona: "icons/svg/blood.svg" },
   nieprzytomnosc:  { max: 1, ikona: "icons/svg/unconscious.svg" },

@@ -6,6 +6,7 @@
  * Bez globali Foundry (testy w Node).
  */
 import { efektOkrzyku } from "./magia.mjs";
+import { rozstrzygnijSpor } from "./starcie.mjs";
 import { CELOWANIE_BEZ_LICZBY } from "../config.mjs";
 
 /** Czy przedmiot ma co nałożyć na cel (efekty, stany albo obrażenia i leczenie). */
@@ -166,7 +167,8 @@ export function nalozonoCoNajmniej(nalozono = [], cel, nr = 0, razy = null) {
 /**
  * Ile razy działa rosnąca część efektu. Liczba zapisana przy rzucie w danych ramki „Nałóż” (`razy`: Wzmocnienia
  * słowa, Wzmocnienia z sukcesów Wiary, przebicia Pieśni) ma pierwszeństwo, także na karcie bez rzutu (karta efektów
- * formuły). Inaczej według karty czatu: okrzyk – Zaliczenia, zaklęcie – Wzmocnienia, atak – przebicia tego celu
+ * formuły). Inaczej według karty czatu: okrzyk – Zaliczenia (okrzyk „przebicia”: przebicia celu sporu, przegrany
+ * spór: 0), zaklęcie – Wzmocnienia, atak – przebicia tego celu
  * (co `coIle`). Null: karta tego nie mówi (wiadomość bez rzutu, okrzyk bez liczenia sukcesów, cel spoza ataku),
  * więc liczbę podaje człowiek.
  * @param {object|null} karta  dane karty czatu
@@ -176,6 +178,12 @@ export function nalozonoCoNajmniej(nalozono = [], cel, nr = 0, razy = null) {
 export function ileRazy(karta, { sukcesy = 0, przebicie = null, coIle = 1 } = {}, ramka = null) {
   if (Number.isInteger(ramka?.razy)) return Math.max(0, ramka.razy);
   if (!karta) return null;
+  // Okrzyk „przebicia” (Przerażający Ryk, Omamienie): przebicia celu sporu co `wymagane` (0 i 1: każde przebicie);
+  // bez celu sporu liczbę podaje człowiek.
+  if (karta.okrzyk?.przebicia) {
+    if (przebicie === null || przebicie === undefined) return null;
+    return Math.floor(Math.max(0, przebicie) / Math.max(1, Number(karta.okrzyk.wymagane) || 1));
+  }
   if (karta.okrzyk) return karta.okrzyk.wymagane > 0 ? efektOkrzyku(sukcesy, karta.okrzyk.wymagane) : null;
   if (karta.zaklecie) return Math.max(0, Math.floor(Number(karta.zaklecie.wzmocnienia) || 0));
   if (karta.atak) {
@@ -183,6 +191,21 @@ export function ileRazy(karta, { sukcesy = 0, przebicie = null, coIle = 1 } = {}
     return Math.floor(Math.max(0, przebicie) / Math.max(1, Number(coIle) || 1));
   }
   return null;
+}
+
+/**
+ * Przebicia celu w okrzyku „przebicia” (test sporny): przewaga, gdy inicjator wygrał spór z tym celem, 0 po przegranej,
+ * null, gdy cel jeszcze nie odpowiedział albo nie jest celem sporu (wtedy liczbę podaje człowiek).
+ * @param {object|null} karta  dane karty czatu
+ * @param {string} cel  uuid aktora celu
+ * @param {number} sukcesy  sukcesy inicjatora (ocenKarte)
+ */
+export function przebicieSporuOkrzyku(karta, cel, sukcesy) {
+  if (!karta?.okrzyk?.przebicia) return null;
+  const c = karta.spor?.cele?.find(x => x.aktor === cel);
+  if (!c?.odpowiedz) return null;
+  const r = rozstrzygnijSpor({ inicjator: sukcesy, przeciwnik: c.odpowiedz.sukcesy });
+  return r.wygrywa === "inicjator" ? r.przewaga : 0;
 }
 
 /** Liczba wpisana przez człowieka: całkowita od 0 do 99, bez niej `domyslna` (1). */

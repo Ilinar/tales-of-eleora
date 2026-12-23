@@ -124,10 +124,10 @@ export function zasiegZAtutow(efekty = [], rodzaje = []) {
 export const widoczneZetony = (zetony = []) => zetony.filter(t => !(t?.document ?? t)?.hidden);
 
 /**
- * Flanka w oknie ataku: z mapy albo Pełna z Przynęty (Sokolnik), wtedy lepsza z nich. `zPrzynety`: Pełną Flankę daje
- * Przynęta (opis pozycji podaje Przynętę, a nie mapę).
+ * Flanka w oknie ataku: z mapy albo Pełna z Przynęty (Sokolnik) lub ze stanu Flankowanie celu (Omamienie), wtedy
+ * lepsza z nich. `zPrzynety`: Pełną Flankę daje takie źródło (opis pozycji podaje je, a nie mapę).
  * @param {"pelna"|"pol"|null} zMapy
- * @param {boolean} przyneta
+ * @param {boolean} przyneta  Pełna Flanka z Przynęty albo Flankowania celu
  * @returns {{rodzaj: "pelna"|"pol"|null, zPrzynety: boolean}}
  */
 export function flankaAtaku(zMapy, przyneta) {
