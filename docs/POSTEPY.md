@@ -44,18 +44,26 @@ ekran, a w ciemnym motywie nie było widać części pustych kratek w oknie test
 w kreatorze, krótkie opisy plemion i stanów, powrót do okna stanu oraz cały kreator od początku do końca.
 
 **Wersja 0.8.0, sprawdzona automatem w Foundry:** cechy i przedmioty od plemienia, wybór łuku, trofeum i pochodzenia,
-krok „Ekwipunek” z liczeniem zakupów, zmiana plemienia i stanu oraz przełącznik „Noszony”. Zapisu kompendium do pliku
-nikt jeszcze w Foundry nie sprawdził.
+krok „Ekwipunek” z liczeniem zakupów, zmiana plemienia i stanu oraz przełącznik „Noszony”. Zapis kompendium do pliku
+automat sprawdził po wersji 0.10.1.
 
 **Wersja 0.9.0, sprawdzona automatem w Foundry:** lista z kompendium po kliknięciu „+” na karcie postaci oraz atuty, które dają
-albo zabierają rzeczy na początku gry. Listy na kartach BN-ów i bestii nikt jeszcze nie sprawdził.
+albo zabierają rzeczy na początku gry. Listy na kartach BN-ów i bestii automat sprawdził
+po wersji 0.10.1.
 
 **Wersja 0.10.0, sprawdzona automatem w Foundry:** efekt nakładany na cel, który rośnie z wynikiem (Zaliczenia okrzyku,
-przebicia broni, liczba wpisana w polu „Ile razy”), oraz Kość Heroizmu w menu prawego przycisku na rzucie. Efektu
-rosnącego ze Wzmocnieniami zaklęcia automat nie sprawdzał.
+przebicia broni, liczba wpisana w polu „Ile razy”), oraz Kość Heroizmu w menu prawego przycisku na rzucie. Efekt
+rosnący ze Wzmocnieniami zaklęcia automat sprawdził po wersji 0.10.1.
 
 **Wersja 0.10.1, sprawdzona automatem w Foundry:** okrzyk trwa do początku następnej tury tego, kto krzyknął, a w każdym
 efekcie nakładanym da się wybrać, czyja tura liczy czas.
+
+**Zmiany po wersji 0.10.1, sprawdzone automatem w Foundry 23 grudnia 2026:** atuty, poprawki zasad według podręcznika,
+cały Bestiariusz, Zwierzęcy Towarzysze, mapa (flanka, zasięg, heksy, scena bez siatki), zdolności typów, magia
+(Koncentracja, Zerwanie, Arkana, Wiara), kompendia i zapis do pliku dla Podręcznika. Automat znalazł jeden błąd:
+ramka „Zwierzęcy Towarzysze” nie odświeżała się po kliknięciu „Nadaj prawa właściciela”. Jest już poprawiony.
+Automat nie sprawdza prawdziwego przeciągania myszą, odczuć z gry ani zdolności opisanych tylko zdaniem
+„W Foundry: …”. Te punkty zostają na listach niżej do sprawdzenia przy stole.
 
 ## Instalacja
 
@@ -230,7 +238,7 @@ Przycisk **+** w ramce pozwala wybrać je z listy albo stworzyć własne.
   Kompendium „Receptury alchemiczne”: 108 receptur ze starej karty w folderach (Mikstury, Maści, Oliwy, Pyły,
   Trucizny, Petardy).
 - **Okrzyki:** rzut liczy Zaliczenia (jedno za każde 3 sukcesy) i doliczy sukcesy automatyczne. Okrzyki „przeciw Hartowi” (Obelga,
-  Groźba…) z zaznaczonym celem są testem spornym, a cel odpowiada Hartem. Kompendium „Okrzyki”: 9 okrzyków.
+  Groźba…) z zaznaczonym celem są testem spornym, a cel odpowiada Hartem. Kompendium „Okrzyki”: 13 okrzyków.
 - **Hart, Zwinność, Odskok, Bieg:** w ramce Obrona i Akcje, z rzutami. Hart = Intelekt + Wola + Splendor, Zwinność =
   Siła + Zręczność, Odskok = Zwinność (zabiera Reakcję), Bieg = Krzepa + Bieganie + modyfikator Biegu. Hart i Zwinność
   można też wybrać jako test przeciwnika w teście spornym.
@@ -304,7 +312,7 @@ i Pewne Parowanie Wojownika. Pozostałe sprawdźcie przy stole.
   po ponownym przeciągnięciu archetypu albo plemienia z kompendium. Kto wpisał je wcześniej ręcznie w bonusach, niech je
   usunie, żeby nie liczyły się dwa razy.
 
-### Atuty (jeszcze niesprawdzone w Foundry)
+### Atuty (sprawdzone automatem w Foundry)
 Kompendium **Atuty** ma wszystkie atuty ze strony zasad, w folderach: Cechy pozytywne, Cechy plemienne, Cechy
 negatywne, Zdolności ogólne, Zdolności bojowe, Zdolności magiczne i Szkoły Fechtunku. Atut z wariantami (Tatuaż Mazari,
 Kalectwo, Dotknięty Mgłą, Sprawność Bojowa…) to kilka osobnych atutów, po jednym na wariant. Co działa w danym atucie,
@@ -450,10 +458,11 @@ jest nazwaną premią +3 przy Percepcji, którą zaznacza się w oknie testu.
 dopisek „W Foundry: …” w opisie cechy. Cechy, które dają Obronę (łuski, Gruba Skóra, Chitynowy Pancerz), mają na
 karcie bestii przełącznik „Obrona z …”: Pancerz z cechy liczy się zawsze, a Obrona dopiero po zaznaczeniu, bo
 podręcznik podaje Obronę bez tej premii. Okno ataku samo zaznacza premie bestii, gdy cel Krwawi, jest Zaskoczony,
-jest bestią albo bestia ma na nim znacznik Celowania. Nocny Łowca zdejmuje karę za Ciemność. Ikony bestii wpisano
-na ślepo, więc część może się nie wyświetlać.
+jest bestią albo bestia ma na nim znacznik Celowania. Nocny Łowca zdejmuje karę za Ciemność. Wszystkie ikony bestii
+istnieją w Foundry. Dziesięć bestii nie ma własnej ikony i pokazuje domyślny portret: Puchacz, Puszczyk, Sokół
+Turiański, Orzeł, Orzeł Biały – Srebrzyc, Kruk, Krugar, Bazyliszek, Strzyga i Płanetnik.
 
-### Zwierzęcy Towarzysze (jeszcze niesprawdzone w Foundry)
+### Zwierzęcy Towarzysze (sprawdzone automatem w Foundry)
 
 - Postać z archetypem Władca Bestii ma w zakładce Archetyp ramkę **„Zwierzęcy Towarzysze”**. Przeciągnij na nią bestię
   z listy aktorów, ze sceny albo z kompendium Bestiariusz. System robi z niej osobną bestię w świecie, nazwaną imieniem
@@ -480,7 +489,7 @@ na ślepo, więc część może się nie wyświetlać.
   właściciela w nawiasie. Komenda Broń się u Tresera od poziomu 6 daje też +2 Pancerza. Czego system nie liczy, mówi
   dopisek „W Foundry” przy zdolności. Asan nie ma jeszcze Wierzchowca w Bestiariuszu: MG tworzy go jako nową bestię.
 
-### Wpisy z Foundry do Podręcznika (jeszcze niesprawdzone w Foundry)
+### Wpisy z Foundry do Podręcznika (sprawdzone automatem w Foundry)
 - Gracze mogą przygotować zdolności, okrzyki i inne wpisy na karcie postaci. MG zbiera je w kompendium swojego świata,
   klika je prawym przyciskiem i wybiera „Zapisz do pliku dla Podręcznika”. Plik wysyła osobie, która wydaje system.
   Cała droga jest opisana w [CONTRIBUTING.md](../CONTRIBUTING.md).
@@ -502,14 +511,13 @@ na ślepo, więc część może się nie wyświetlać.
 - Atuty: 484 pozycje. Bestiariusz: 43 bestie z Księgi Bestii.
 - Broń: 65 pozycji, w tym Niezwykła Broń i Artefakty. Pancerze i tarcze: 14.
 - Przedmioty: 76, w tym trofea, wierzchowce i pojazdy. Receptury alchemiczne: 108. Okrzyki: 13.
-- Arkana: na razie 5 wzorów (Podstawowa Formuła, Uderzenie, Pocisk, Na Siebie, Zamknięcie); reszta Słów Mocy i Formuł
-  dojdzie w następnych partiach. Wiara: na razie 4 wzory (Podstawowa Inwokacja, Bieżący Wśród Błękitu, Płynący
+- Arkana: 69 pozycji, czyli 10 Formuł i 59 Słów Mocy w folderach grup. Wiara: na razie 4 wzory (Podstawowa Inwokacja, Bieżący Wśród Błękitu, Płynący
   Powoli, Litania Niepowstrzymanego Wędrowca). Zaklęcia: puste.
 - Akcje (lista akcji i reakcji) i Zasady (stany, rodzaje broni, utrata przytomności i tabela ran).
 
 Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony zasad.
 
-### Zdolności typów, mapa i magia (jeszcze niesprawdzone w Foundry)
+### Zdolności typów, mapa i magia (sprawdzone automatem w Foundry)
 - **Zdolności z poziomów** Wojownika, Łotra, Strzelca, Kawalerzysty, Herolda, Alchemika (z Drogami Mazari) i Władcy
   Bestii oraz cechy plemion działają w systemie albo mają dopisek „W Foundry: …”, który mówi, co zrobić przy stole.
   Premie pojawiają się w oknach rzutu, akcje i reakcje z ramek są przyciskami na liście akcji, a część zdolności ma
@@ -835,7 +843,7 @@ atuty, atrybuty i umiejętności oraz ekwipunek. Z boku cały czas widać, skąd
 i Zdolności mają osobne sumy i limity, a do tego jeden wspólny. Wybory od razu trafiają na kartę, więc okno można
 zamknąć i wrócić do niego później.
 
-### Atuty z nowymi mechanizmami (tego automat jeszcze nie sprawdzał)
+### Atuty z nowymi mechanizmami (sprawdzone automatem; sprawdźcie przy stole, czy w grze działa tak samo)
 
 - [ ] Zakładka Bitwa: Kontra ma przycisk w kolumnie „Reakcje”; klik zużywa Reakcję. Okno tego ataku ma pozycję
       „Kontra” z polem na liczbę Przebić z Parowania, a liczba zmienia kości.
@@ -873,7 +881,7 @@ zamknąć i wrócić do niego później.
       Oplecenie (Przyjazny Splot) i Wyłączenie są na liście reakcji. Furia, Potępiony Cel, Magiczny Strzelec i Kontrola
       Łańcucha mają przyciski w grupie „Darmowe”.
 
-### Poprawki zasad według podręcznika (tego automat jeszcze nie sprawdzał)
+### Poprawki zasad według podręcznika (sprawdzone automatem; sprawdźcie przy stole, czy w grze działa tak samo)
 
 Atuty, broń i bestie, które leżą już na kartach i scenach w świecie, zostają w starej wersji. Żeby sprawdzić poprawkę,
 usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: poprawiają się same.
@@ -904,7 +912,7 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Tabela ran, nogi 3–5: czat podaje Kalectwo: Podcięta Stopa, Okulawienie albo Utrata Nogi.
 - [ ] Maść z Zakrzypu: leczy 3 dodatkowe punkty Zdrowia i podczas tego Odpoczynku nie leczy Zatruć.
 
-### Bestiariusz (tego automat jeszcze nie sprawdzał)
+### Bestiariusz (sprawdzone automatem; sprawdźcie przy stole, czy w grze działa tak samo)
 
 - [ ] Kompendium Bestiariusz: bestie leżą w folderach grup, a każda otwiera się bez błędu. Zgłoście bestie z pustą
       ikoną.
@@ -920,7 +928,7 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Pies: „Schwytanie” liczy obrażenia z samych Przebić, a pozycja w oknie ataku nazywa się „Schwytanie”.
 - [ ] Kolczeń Leśny: w teście Ukrywania jest premia „Leśny Kamuflaż (w lesie albo w zaroślach)” do zaznaczenia.
 
-### Zwierzęcy Towarzysze (tego automat jeszcze nie sprawdzał)
+### Zwierzęcy Towarzysze (sprawdzone automatem; sprawdźcie przy stole, czy w grze działa tak samo)
 
 - [ ] Postać z archetypem Władca Bestii: w zakładce Archetyp jest ramka „Zwierzęcy Towarzysze”. Przeciągnij na nią Psa
       z kompendium Bestiariusz: na liście aktorów i w ramce pojawia się „Pies (imię postaci)”, ze Zdrowiem i kosztem więzi

@@ -64,8 +64,9 @@ Gdy blok z podręcznika nie zgadza się z zasadami liczenia, bestia czeka na odp
 - [x] A5.8: Odmieńce (1)
   - [x] Bazyliszek: `odmience/bazyliszek.md`
 - [x] Przegląd etapu A
-- [ ] Ikony bestii: ścieżki `icons/creatures/…` i `icons/magic/…` w plikach bestii wpisano bez Foundry, więc mogą nie
-  istnieć. Na komputerze z Foundry sprawdź każdą ikonę i podmień brakujące (bez ikony Foundry pokazuje pusty obrazek).
+- [x] Ikony bestii: każda ścieżka istnieje w Foundry.
+- [ ] Własne ikony dla bestii z domyślnym portretem: Puchacz, Puszczyk, Sokół Turiański, Orzeł, Orzeł Biały – Srebrzyc,
+  Kruk, Krugar, Bazyliszek, Strzyga, Płanetnik.
 - [x] A6 typy Władcy Bestii: odnośniki do grup Bestiariusza w opisach typów (Psubrat, Pan Kotów, Sokolnik,
   Żmijołap, Asan, Mistrz Stada, Treser); Wierzchowiec dla Asana
 
