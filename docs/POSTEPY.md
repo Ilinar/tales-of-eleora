@@ -238,7 +238,7 @@ Przycisk **+** w ramce pozwala wybrać je z listy albo stworzyć własne.
   Kompendium „Receptury alchemiczne”: 108 receptur ze starej karty w folderach (Mikstury, Maści, Oliwy, Pyły,
   Trucizny, Petardy).
 - **Okrzyki:** rzut liczy Zaliczenia (jedno za każde 3 sukcesy) i doliczy sukcesy automatyczne. Okrzyki „przeciw Hartowi” (Obelga,
-  Groźba…) z zaznaczonym celem są testem spornym, a cel odpowiada Hartem. Kompendium „Okrzyki”: 13 okrzyków.
+  Groźba…) z zaznaczonym celem są testem spornym, a cel odpowiada Hartem. Kompendium „Okrzyki”: 20 okrzyków.
 - **Hart, Zwinność, Odskok, Bieg:** w ramce Obrona i Akcje, z rzutami. Hart = Intelekt + Wola + Splendor, Zwinność =
   Siła + Zręczność, Odskok = Zwinność (zabiera Reakcję), Bieg = Krzepa + Bieganie + modyfikator Biegu. Hart i Zwinność
   można też wybrać jako test przeciwnika w teście spornym.
@@ -518,7 +518,7 @@ Turiański, Orzeł, Orzeł Biały – Srebrzyc, Kruk, Krugar, Bazyliszek, Strzyg
 - Archetypy i Typy: 11 archetypów, 56 typów. Plemiona i Stany: 9 plemion, 3 stany.
 - Atuty: 484 pozycje. Bestiariusz: 43 bestie z Księgi Bestii.
 - Broń: 65 pozycji, w tym Niezwykła Broń i Artefakty. Pancerze i tarcze: 14.
-- Przedmioty: 76, w tym trofea, wierzchowce i pojazdy. Receptury alchemiczne: 108. Okrzyki: 13.
+- Przedmioty: 76, w tym trofea, wierzchowce i pojazdy. Receptury alchemiczne: 108. Okrzyki: 20.
 - Arkana: 69 pozycji, czyli 10 Formuł i 59 Słów Mocy w folderach grup. Wiara: na razie 4 wzory (Podstawowa Inwokacja, Bieżący Wśród Błękitu, Płynący
   Powoli, Litania Niepowstrzymanego Wędrowca). Zaklęcia: puste.
 - Akcje (lista akcji i reakcji) i Zasady (stany, rodzaje broni, utrata przytomności i tabela ran).
@@ -691,6 +691,18 @@ Sprawdźcie, czy wszystkie napisy da się wygodnie przeczytać, w jasnym i w cie
   same. Na razie stan ustawia się klikiem na znaczku.
 - Karta bestii nie śledzi ładowania. Przy broni palnej bestii czat tylko ostrzega o zacięciu.
 
+### Okrzyki wpisane w Foundry i atuty Okrzyków (jeszcze niesprawdzone w Foundry)
+- Kompendium „Okrzyki” ma 20 okrzyków, tak jak wpisano je w Foundry. Doszło 7 okrzyków z atutów: Tam!, Przerażający
+  Ryk, Przewodzenie, Przywołanie, Prowokacja, Pomoc i Przerażenie. Do Ataku ma teraz „Nałóż” z kością do Ataku.
+- **Atut sam dodaje swój okrzyk.** Dodajcie postaci atut Pomoc: na karcie pojawia się okrzyk Pomoc, a na liście akcji
+  w zakładce Bitwa jest jedna Pomoc, nie dwie. Usuńcie atut, a okrzyk zniknie. Postać, która miała taki atut
+  wcześniej, okrzyku nie dostanie sama: usuńcie atut i dodajcie go jeszcze raz.
+- **Reakcja Okrzyku.** Pomoc, Prowokacja i Przewodzenie są na liście reakcji i zabierają Reakcję, a nie Akcję.
+- **Przebicia.** Przerażający Ryk, Przerażenie, Prowokacja, Przywołanie i Omamienie liczą efekt z przebić: zaznaczcie
+  cele i rzućcie, każdy cel odpowiada Hartem, a karta przy każdym celu pokazuje przebicia. „Nałóż” daje każdemu
+  tyle, ile ma przebić (Omamienie: co 3 przebicia).
+- **Stan Flankowanie** (z Omamienia): każdy atak na tę postać ma w oknie ataku zaznaczoną Pełną Flankę.
+
 ## Co sprawdzić na pierwszej sesji
 
 Automat przeszedł całą tę listę w Foundry v14. Na sesji sprawdźcie, czy działa to tak samo u was i czy wyniki
@@ -821,6 +833,9 @@ zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, kt�
 - [ ] Alchemia: przeciągnijcie Antidotum z kompendium; jest w grupie Mikstury, Ilość zmienia się na liście, dymek
       wysyła recepturę z Poziomem i Zatruciem na czat. Poziom Alchemii = Intelekt + Alchemia.
 - [ ] Okrzyki: Otucha bez celu – na karcie „Zaliczenia: N” (jedno za każde 3 sukcesy). Groźba z zaznaczonym celem – test sporny, cel odpowiada Hartem.
+- [ ] Atut Pomoc na postaci: okrzyk Pomoc dochodzi sam, na liście reakcji jest raz i zabiera Reakcję; po usunięciu atutu okrzyk znika.
+- [ ] Przerażający Ryk na dwóch przeciwnikach: każdy rzuca Hart, karta pokazuje przebicia przy każdym, „Nałóż” daje tyle Odskoku, ile przebić.
+- [ ] Omamienie wygrane: „Nałóż” daje stan Flankowanie, a atak na ten cel ma zaznaczoną Pełną Flankę. Karta czatu czytelna w ciemnym motywie.
 - [ ] Hart, Zwinność, Odskok (zabiera Reakcję) i Bieg rzucają poprawną pulą.
 - [ ] Obrona warunkowa i właściwość ataku pojawiają się w oknie jako pozycje do zaznaczenia. Zaznaczone są
       wypisane na karcie czatu w linii „Warunki”.

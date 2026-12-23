@@ -373,6 +373,22 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Tatuażu Salamandry ma też „Nałóż na zaznaczone” z efektem Oliwy (do Marszu Ognia). Zmiana:
   `module/walka/preparaty.mjs`, `uzyjPreparatu`.
 
+## Okrzyki
+
+- **Przywołanie i Prowokacja** to test sporny przeciw Hartowi celu, a zasady mówią „o trudności podwójnej Woli
+  przeciwnika”. Tak wpisano je w Foundry, a test sporny pokazuje przebicia przy celu. Inna możliwość: zwykły test
+  z trudnością, którą gracz ustawia w oknie. Zmiana: pole `przeciw` w `content/okrzyki/przywolanie.md`
+  i `content/okrzyki/prowokacja.md`.
+- **Tam!** otwiera okno testu Charyzmy, choć zasady nie wymagają rzutu; „Nałóż” z Odsłonięciem pojawia się tylko po
+  rzucie z co najmniej jednym sukcesem. Inna możliwość: wiadomość bez rzutu z samym „Nałóż”. Zmiana: atut
+  `content/atuty/tam.md` bez pola `okrzyk` i z efektem `czasowy`.
+- **Przewodzenie**: okrzyk wpisany w Foundry nie miał efektu, więc dostał z atutu Ruch +1 do końca tury towarzysza.
+  Inna możliwość: bez efektu, ruch liczy gracz. Zmiana: `content/okrzyki/przewodzenie.md`.
+- **Okrzyk z atutu** pojawia się na karcie, gdy atut trafia na postać, a znika razem z atutem. Postacie, które miały
+  atut wcześniej, nie dostają okrzyku same: trzeba usunąć atut i dodać go jeszcze raz albo przeciągnąć okrzyk
+  z kompendium. Inna możliwość: uzgadnianie okrzyków przy każdym otwarciu karty. Zmiana: `uzgodnijOkrzyki`
+  w `module/postac/rozwoj.mjs`.
+
 ## Atuty z wariantami
 
 - **Podfoldery grup w kompendium.** Pusty atut i jego warianty leżą w jednym folderze („Cechy negatywne › Kalectwo”).

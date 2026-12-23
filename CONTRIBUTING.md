@@ -316,7 +316,11 @@ wybuch:
 ### Okrzyk (`okrzyk`)
 `atrybut` (zwykle `charyzma`), `umiejetnosc` (np. `perswazja`, `blef`, `zastraszanie`), `wymagane` (efekt liczy się
 za każde tyle sukcesów, zwykle 3), `auto` (sukcesy automatyczne), `przeciw: hart`, gdy okrzyk jest testem spornym
-przeciw Hartowi celu.
+przeciw Hartowi celu. `koszt: reakcja`, gdy to reakcja Okrzyku (Pomoc, Prowokacja); bez tego pola okrzyk zużywa Akcję.
+`przebicia: true`, gdy zasada mówi „za każde przebicie” (Omamienie, Przerażenie): w teście spornym efekt liczy się
+z przebić każdego celu, czyli z tego, o ile sukcesów okrzyk pokonał jego Hart. Wtedy `wymagane` mówi, co ile przebić
+(`wymagane: 3` przy „za każde 3 przebicia”, `wymagane: 1` przy „za każde przebicie”). Karta w czacie pokazuje
+przebicia przy każdym celu. Wzór: `okrzyki/przerazajacy-ryk.md`.
 
 ### Efekt nakładany na cel (`czasowy`)
 Działa w okrzyku, zaklęciu, recepturze, atucie, broni oraz na poziomach archetypu i typu. Po użyciu w czacie pojawia się
@@ -369,11 +373,11 @@ Obrońcy („dodaj swoje Parowanie do Obrony towarzysza”): `pula: obrona`, `wa
 
 `rosnie: true` przy efekcie z liczbą albo przy stanie znaczy „za każde…”. W okrzyku liczy się tyle razy, ile Zaliczeń,
 w zaklęciu tyle, ile Wzmocnień, w ataku tyle, ile przebić na danym celu. Atut, zdolność i receptura bez rzutu liczą się
-tyle razy, ile gracz wpisze w czacie przy przycisku „Nałóż”. Tak samo okrzyk z `wymagane: 0`. Część bez `rosnie` działa raz. Przykład Obelgi („postać
+tyle razy, ile gracz wpisze w czacie przy przycisku „Nałóż”. Tak samo okrzyk z `wymagane: 0`, a okrzyk z `przebicia: true` liczy przebicia celu. Część bez `rosnie` działa raz. Przykład Obelgi („postać
 wpada w Szał. Za każde 3 sukcesy zwiększ Atak postaci o 1”): Szał bez `rosnie`, `pula: atak` z `wartosc: 1`
 i `rosnie: true`.
 
-Stany: `inspiracja`, `krwawienie`, `nieprzytomnosc`, `odsloniecie`, `osaczenie`, `oslabienie`, `oszolomienie`,
+Stany: `flankowanie` (każdy atak na postać jak z Pełnej Flanki, Omamienie), `inspiracja`, `krwawienie`, `nieprzytomnosc`, `odsloniecie`, `osaczenie`, `oslabienie`, `oszolomienie`,
 `oslepienie`, `paraliz`, `podpalenie`, `powalenie`, `przerazenie`, `rozkojarzenie`, `rozproszenie`, `szal`,
 `unieruchomienie`, `uraza`, `zaskoczenie`, `zmrozenie`, `zmeczenie`. Broń ma też pole `progEfektu`: od ilu zadanych
 obrażeń nakłada efekt (bez niego po każdym trafieniu).
@@ -571,7 +575,7 @@ premia może mieć `zawsze: false` jak w atucie (wzór: `plemiona/rzeczniacy.md`
 ## Atuty (`cecha`)
 
 Pola: `rodzaj` (plemienna, pozytywna, negatywna, uzytkowa, bojowa, magiczna), `koszt` (PD; w cesze negatywnej tyle PD postać dostaje), `wymagania` (tekst) i opcjonalnie
-`efekty`, `warunek`, `skrypt`, `czasowy`, `poczatek`, `warianty` oraz `doNazwy`. Atut bez efektów to sam opis: gracz czyta go na karcie, a resztę liczy przy stole.
+`efekty`, `warunek`, `skrypt`, `czasowy`, `poczatek`, `warianty`, `doNazwy` oraz `okrzyk`. Atut bez efektów to sam opis: gracz czyta go na karcie, a resztę liczy przy stole.
 
 **Atut z wariantami** (Tatuaż Mazari, Kalectwo, Sprawność Bojowa…): każdy wariant to osobny plik z nazwą „Grupa: Wariant”
 (`tatuaz-mazari-zaba.md`), a grupa ma jeszcze jeden pusty atut z polem `warianty`, czyli początkiem nazw wariantów
@@ -585,6 +589,11 @@ Nowy wariant wystarczy nazwać „Grupa: Wariant”. Nazwy bez dwukropka też dz
 **Pytanie do nazwy** (`doNazwy`): gdy atut każe coś wybrać, a wybór nie zmienia działania (rodzaj Pancerza, emocja),
 wpisz pytanie, np. `doNazwy: "Jaki rodzaj Pancerza wybierasz?"`. Po dodaniu do postaci okno zada je, a odpowiedź
 trafi do nazwy w nawiasie: „Specjalizacja w Pancerzu (lekki)”. Wzór: `specjalizacja-w-pancerzu.md`.
+
+**Atut, który daje okrzyk** (`okrzyk`): wpisz nazwę okrzyku z `content/okrzyki/`, np. `okrzyk: Pomoc`. Gdy postać
+dostaje atut, okrzyk sam pojawia się na jej karcie, a znika razem z atutem. Ramka „(akcja Okrzyku)” albo „(reakcja
+Okrzyku)” w opisie atutu zostaje do czytania, ale na liście akcji jest tylko okrzyk. Działanie (test, efekt do
+„Nałóż”) opisuj w pliku okrzyku, nie w atucie. `npm test` sprawdza, że taki okrzyk istnieje. Wzór: `atuty/pomoc.md`.
 
 **Skrypt** (`skrypt`): gotowe działanie zapisane w kodzie systemu, dla atutu, którego nie da się opisać efektami. Skrypt
 nie ma ustawień: w oknie atutu wybiera się go z listy, a w pliku wpisuje jego nazwę. Nowy skrypt dopisuje programista.
