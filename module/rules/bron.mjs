@@ -30,6 +30,29 @@ export function bronieDoAtaku(bronie) {
   };
 }
 
+/** Broń dystansowa: kategoria albo rodzaj „dystansowa”, także miotana (atak bez broni nigdy). */
+const dystansowa = s => !s.bezBroni && (s.kategoria === "dystansowa" || (s.rodzaje ?? []).some(r => r === "dystansowa" || r === "miotana"));
+/** Broń do Ataku Wręcz: bez broni albo każda poza dystansową z kategorii lub rodzaju (miotany nóż też tnie wręcz). */
+const doWalkiWrecz = s => !!s.bezBroni || (s.kategoria !== "dystansowa" && !(s.rodzaje ?? []).includes("dystansowa"));
+
+/**
+ * Bronie do ataku za Reakcję, który ma rodzaj (efekt „reakcja” z `atak: wrecz|dystans`, Pikujący Sokół).
+ * „wrecz”: tylko broń do Ataku Wręcz (bez niej zostaje atak bez broni z zasad); „dystans”: tylko dystansowa, a gdy
+ * postać takiej nie ma, wszystkie (śledzi, nie blokuje). Pusty rodzaj: bez zmian.
+ * @template {{system: {bezBroni?: boolean, kategoria?: string, rodzaje?: string[]}}} T
+ * @param {T[]} bronie
+ * @param {""|"wrecz"|"dystans"} [zasieg]
+ * @returns {T[]}
+ */
+export function bronieZasiegu(bronie, zasieg = "") {
+  if (zasieg === "wrecz") return bronie.filter(b => doWalkiWrecz(b.system));
+  if (zasieg === "dystans") {
+    const d = bronie.filter(b => dystansowa(b.system));
+    return d.length ? d : bronie;
+  }
+  return bronie;
+}
+
 /**
  * Walka dwiema broniami: kara do ataku drugą bronią (z zasad: 3 ciężka, 2 lekka, 1 z cechą Krótka).
  * @param {Record<string, number>} [mody]  wartości postaci (system.modDomyslne); brak = z zasad

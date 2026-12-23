@@ -777,10 +777,10 @@ w `uzyjZdolnosci`, `module/walka/zdolnosci.mjs`); to samo wywołanie dostaje ram
 w `WYWOLANIA_ZDOLNOSCI`. Ramka Pogoń dostaje wywołanie `pogon`: test Sterowania, a po nim okno Ataku Okazyjnego bez
 drugiej Reakcji. Warunków (dwa ataki w turze, zatruty cel) system nie sprawdza, przypomina je opis pozycji. Mały.
 
-- [ ] Alchemik/Mazari, Droga Żmija, poziom 5 – Moment Słabości (`content/archetypy/alchemik/mazari.md`)
-- [ ] Alchemik/Mazari, Droga Sokół, poziom 5 – Pikujący Sokół (`content/archetypy/alchemik/mazari.md`)
-- [ ] Strzelec/Stalomiot, poziom 5 – Mordercze Tempo (`content/archetypy/strzelec/stalomiot.md`)
-- [ ] Kawalerzysta/Turak, poziom 8 – Pogoń (`content/archetypy/kawalerzysta/turak.md`)
+- [x] Alchemik/Mazari, Droga Żmija, poziom 5 – Moment Słabości (`content/archetypy/alchemik/mazari.md`)
+- [x] Alchemik/Mazari, Droga Sokół, poziom 5 – Pikujący Sokół (`content/archetypy/alchemik/mazari.md`)
+- [x] Strzelec/Stalomiot, poziom 5 – Mordercze Tempo (`content/archetypy/strzelec/stalomiot.md`)
+- [x] Kawalerzysta/Turak, poziom 8 – Pogoń (`content/archetypy/kawalerzysta/turak.md`)
 
 ### 4.10b Pancerz, Odporność i Przebicia w karcie ataku
 
@@ -1086,8 +1086,6 @@ wpis mówi. Po 4.10i usuń tam wpis „Karcenie (Psubrat) zostaje opisem”, po 
 po 4.10p wpis „Wzrost Mocy” (z Treningiem Bojowym), a po 4.10q popraw w części „Partie etapów 1–4” zdanie
 „Zatrucia z preparatu system nie nalicza sam”.
 
-- (4.10a) **Pikujący Sokół i Mordercze Tempo** to atak za Reakcję, który nie jest Atakiem Okazyjnym, więc atuty działające przy Ataku Okazyjnym go nie wzmacniają. Warunku dwóch ataków w turze system nie sprawdza. Inna możliwość: liczyć je jak Atak Okazyjny, tak jak Oplucie. Zmiana: wywołanie `atakZaReakcje` w `module/walka/zdolnosci.mjs`.
-- (4.10a) **Pogoń** (Turak): po teście Sterowania okno Ataku Okazyjnego otwiera się bez drugiej Reakcji, bo atak należy do Pogoni. Inna możliwość: Atak Okazyjny za osobną Reakcję. Zmiana: wywołanie `pogon` w `module/walka/zdolnosci.mjs`.
 - (4.10f) **Napad i Odruch po nokaucie**: darmowe działanie wraca po każdym przeciwniku, który stracił przytomność od ataku postaci, a nie tylko raz na walkę; przy kolejnym razie gracz sam odznacza pozycję. Inna możliwość: osobny licznik „raz na walkę”. Zmiana: warunek `poNokaucie` w `WARUNKI_GDY`, `module/config.mjs`.
 - (4.10f) **Odruch**: darmowa jest pierwsza Interakcja w walce; preparat rzucany (Pył, Petarda) gracz rozlicza sam. Inna możliwość: ta sama ulga także przy „Rzuć” w panelu Alchemii. Zmiana: `content/plemiona/mazowie.md`, `rzeczniacy.md` i `rzucPreparat` w `module/walka/preparaty.mjs`.
 - (4.10g) **Dziki Ruch**: znacznik Wyczerpania to 1 poziom Zmęczenia w jednym efekcie; każde użycie dodaje poziom i odnawia czas do końca następnej tury postaci, a na końcu znikają wszystkie poziomy naraz; liczą się do omdlenia przy 5 Zmęczenia. Inna możliwość: osobny licznik bez skutków Zmęczenia. Zmiana: darmowe działanie `akcjaZaReakcje`.

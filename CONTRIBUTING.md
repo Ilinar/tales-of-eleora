@@ -359,7 +359,10 @@ Tekst zdolności.
 - Stałe premie z poziomów zapisuje się w nagłówku jako `efekty`, tak samo jak w atutach (rodzaje w tabeli niżej,
   w części „Atuty”), z dodatkowym polem `odPoziomu`: efekt działa od tego poziomu (1–10). Efekt bez `odPoziomu`
   trafia do zdolności z poziomu 1. Efekt staje się częścią zdolności z podanego poziomu, więc ten poziom musi mieć nazwę.
-  Archetyp ma poziom swojego typu. Reakcji nie zapisuje się w `efekty`, tylko ramką w treści.
+  Archetyp ma poziom swojego typu. Reakcję z ramką w treści zapisuje sama ramka. Gdy tekst zdolności nie ma ramki,
+  a daje atak za Reakcję, zapisz `reakcja` z `atak` (wzór: Moment Słabości i Pikujący Sokół w
+  `archetypy/alchemik/mazari.md`). Ramki „Mordercze Tempo” (atak za Reakcję) i „Pogoń” (test Sterowania, potem Atak
+  Okazyjny bez drugiej Reakcji) mają działanie wpisane w kod po nazwie, więc nie zmieniaj ich nazw.
 
 ```yaml
 efekty:
@@ -599,7 +602,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia`, `zaciecie` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia; `zaciecie`: broń palna zacina się przy wyniku o tyle sukcesów niższym | `wartosc`, `zawsze`, `atak`, `rodzajBroni`, `naPoziom` (przy `penetracja`, `nadwyzka`, `obrazenia`), `zaKazde`, `coIle` |
 | `zamiana` | umiejętność, np. `walkaWrecz`, albo `unik`, `parowanie`, `szermiercza`, `zaslona` | test tej umiejętności innym atrybutem; przy `unik` i `parowanie` inny atrybut zamiast atrybutu Uniku albo premii Parowania, albo sukcesy osobnego testu; przy `szermiercza` atrybut zamiast premii broni Szermierczej; przy `zaslona` atrybut zamiast premii Tarczy w Zasłonie (pozycja w oknie obrony po użyciu Zasłony, Charyzmatyczna Obrona) | `atrybut` albo (tylko `unik`, `parowanie`) `umiejetnosc`, `zawsze` |
 | `zamianaUmiejetnosci` | zwykła umiejętność, np. `walkaWrecz`, albo `atak` (atak bronią) | test albo atak inną umiejętnością (pole `umiejetnosc`) | `umiejetnosc` (wymagana), `rodzajBroni`, `nazwaBroni`, `zawsze` |
-| `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie; z `atak: okazyjny` przycisk otwiera okno Ataku Okazyjnego (tak zapisuj atuty, które dają Atak Okazyjny za Reakcję) | `opis`, `atak` |
+| `reakcja` | nazwa reakcji | przycisk na karcie (zakładka Bitwa), zużywa Reakcję i pisze w czacie; z `atak: okazyjny` przycisk otwiera okno Ataku Okazyjnego (tak zapisuj atuty, które dają Atak Okazyjny za Reakcję); z `atak: wrecz` albo `atak: dystans` okno ataku za Reakcję, które nie jest Atakiem Okazyjnym (atuty działające przy Ataku Okazyjnym go nie wzmacniają), z wyborem tylko broni tego rodzaju. Działa w atucie, przedmiocie, archetypie i typie, nie w plemieniu | `opis`, `atak` |
 | `darmowe` | `atak`, `atakOkazyjny`, `celowanie`, `oznaczenie`, `oznaczenieReakcja`, `oznaczenieWszystkich`, `precyzja`, `poteznyAtak`, `zaslona`, `przeladowanie`, `pelneCelowanie`, `szal`, `leczenie`, `brawura`, `zamach`, `okrzyk`, `okrzykReakcja`, `preparatReakcja`, `inne` | przycisk na karcie (zakładka Bitwa, grupa darmowych): to działanie bez zużycia Akcji ani Reakcji (`atakOkazyjny` tylko wtedy, gdy zasady mówią, że ten atak jest darmowy); `zamach` przygotowuje Zamach (następny atak na kilka celów); `pelneCelowanie` kładzie 3 znaczniki Celowania naraz, `oznaczenieReakcja` to Oznaczenie za Reakcję (grupa reakcji, Polowanie), `oznaczenieWszystkich` Oznacza wszystkich zaznaczonych przeciwników bez znacznika Celowania (Widzę was), `szal` nakłada Szał na postać, `leczenie` leczy 2 punkty Zdrowia, `brawura` dodaje 1 Kość Brawury; `okrzyk` to darmowy Okrzyk, a `okrzykReakcja` Okrzyk za Reakcję (grupa reakcji): gracz wybiera Okrzyk z karty postaci i rzuca; `preparatReakcja` to Preparat za Reakcję (Zawsze pod ręką): gracz wybiera recepturę postaci bez Pyłu, Petard i Rac (te wymagają Ataku), ubywa 1 sztuka, a czat pokazuje opis i przycisk „Nałóż”; `inne` tylko pisze w czacie | `nazwa`, `opis`, `zasob`, `umiejetnosc` (tylko Okrzyk) |
 | `ulga` | `okrzyk`, `zdolnosc`, `unik`, `parowanie`, `obrona`, `komenda`, `szybkaKomenda` | inny koszt działania, które już jest: pierwszy Okrzyk w turze bez Akcji (Przemowa), co trzeci Okrzyk darmowy (Swobodna Melodia), pierwsza Pomocna Dłoń w turze darmowa (Błyskawiczna Pomoc). `zdolnosc` to pozycja listy akcji o nazwie z pola `nazwa`, `obrona` to Unik albo Parowanie, `szybkaKomenda` to Komenda za Reakcję (liczona osobno dla każdego towarzysza). Okno rzutu (Okrzyk, atak, Unik, Parowanie) pokazuje pozycję kosztu, a działanie bez rzutu pyta o koszt tylko przy ulgach z warunkiem | `koszt` (obowiązkowe), `nazwa`, `okres`, `coIle`, `zawsze`, `gdy`, `opis` |
 | `komenda` | `atak`, `atakBezLimitu`, `atakOkazyjny`, `obrona`, `przeczucie`, `opis` | Komenda Zwierzęcego Towarzysza: przycisk na liście akcji właściciela (zakładka Bitwa), widoczny tylko u postaci z towarzyszem. `atak`: okno ataku towarzysza, jeden taki atak towarzysza na turę (drugi tylko ostrzega); `atakBezLimitu`: to samo bez liczenia; `atakOkazyjny`: Atak Okazyjny towarzysza; `obrona`: towarzysz ma Obronę wyższą o swoją Intuicję do początku następnej tury właściciela; `przeczucie`: w oknie obrony towarzysza pojawia się do zaznaczenia Intuicja właściciela; `opis`: tylko karta w czacie (ruch i inne). Właściciel płaci `koszt` | `nazwa`, `koszt`, `opis` |
@@ -844,6 +847,15 @@ efekty:
   - reakcja: Bum                 # Bum: przycisk otwiera okno Ataku Okazyjnego i zużywa Reakcję
     atak: okazyjny
     opis: Po trafieniu, na innego przeciwnika w zasięgu.
+```
+
+```yaml
+efekty:
+  - reakcja: Pikujący Sokół      # Mazari, Droga Sokół, poziom 5: Atak Wręcz za Reakcję, nie Atak Okazyjny
+    atak: wrecz
+    opis: Po dwóch atakach dystansowych w tej turze, Atak Wręcz na sąsiadującego przeciwnika.
+    droga: Sokół
+    odPoziomu: 5
 ```
 
 ```yaml

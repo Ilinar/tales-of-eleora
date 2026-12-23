@@ -170,6 +170,18 @@ efekty:
     opis: Raz na turę, przy Ataku z Zaskoczenia, Podstawowy Ruch.
     droga: Żmija
     odPoziomu: 3
+  # Żmija, poziom 5 – Moment Słabości: przycisk Ataku Okazyjnego na liście reakcji (okno ataku, zużywa Reakcję).
+  - reakcja: Moment Słabości
+    atak: okazyjny
+    opis: Gdy twój Atak zatruje przeciwnika, Atak Okazyjny przeciw niemu.
+    droga: Żmija
+    odPoziomu: 5
+  # Sokół, poziom 5 – Pikujący Sokół: przycisk Ataku Wręcz za Reakcję (nie jest Atakiem Okazyjnym), okno ataku z bronią białą.
+  - reakcja: Pikujący Sokół
+    atak: wrecz
+    opis: Po dwóch atakach dystansowych w tej turze, Atak Wręcz na sąsiadującego przeciwnika.
+    droga: Sokół
+    odPoziomu: 5
 # Nazwy sytuacji: przełącznik przy zdolności na karcie włącza jej efekty z „zawsze: false”.
 warunki:
   - warunek: tatuaż aktywny, bez akcji Ruchu od tej pory
@@ -474,7 +486,7 @@ Gdy wykonasz dwa ataki dystansowe w ciągu jednej tury, możesz wykonać Podstaw
 
 Jeśli wykonałeś w ciągu tury dwa ataki dystansowe, w ramach reakcji możesz wykonać Atak Wręcz na sąsiadującego przeciwnika.
 
-*W Foundry: system tego nie liczy. Po drugim ataku dystansowym w turze zaatakuj sąsiadującego przeciwnika bronią białą albo pięściami z zakładki Bitwa, a potem na karcie oddaj sobie Akcję i odejmij Reakcję (pola Akcje i Reakcje).*
+*W Foundry: po drugim ataku dystansowym w turze kliknij „Pikujący Sokół” na liście reakcji: otwiera okno ataku i zużywa Reakcję. Do wyboru jest tylko broń biała i atak bez broni. To nie jest Atak Okazyjny, więc atuty działające przy Ataku Okazyjnym go nie wzmacniają. Tego, czy wykonałeś dwa ataki dystansowe i czy przeciwnik stoi obok, system nie sprawdza.*
 
 ### Poziom 7 – Pióra
 
@@ -607,7 +619,7 @@ Raz na turę, gdy Atakujesz z Zaskoczenia, możesz w ramach Ataku wykonać Podst
 
 Zawsze gdy twój Atak zatruje przeciwnika, możesz wykonać przeciw niemu Atak Okazyjny.
 
-*W Foundry: użyj przycisku „Atak Okazyjny” na liście reakcji: otwiera okno Ataku Okazyjnego i zużywa Reakcję. Tego, czy atak zatruł przeciwnika, system nie sprawdza.*
+*W Foundry: kliknij „Moment Słabości” na liście reakcji: otwiera okno Ataku Okazyjnego i zużywa Reakcję. Atuty działające przy Ataku Okazyjnym działają też tutaj. Tego, czy twój atak zatruł przeciwnika, system nie sprawdza.*
 
 ### Poziom 7 – Jad
 

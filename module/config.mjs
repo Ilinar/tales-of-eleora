@@ -252,7 +252,9 @@ export const WYWOLANIA = {
   brawura: "EL.Zdolnosc.wywolanie.brawura",
   okrzyk: "EL.Zdolnosc.wywolanie.okrzyk",
   uzyciePreparatu: "EL.Zdolnosc.wywolanie.uzyciePreparatu",
-  ofiarowanie: "EL.Zdolnosc.wywolanie.ofiarowanie"
+  ofiarowanie: "EL.Zdolnosc.wywolanie.ofiarowanie",
+  atakZaReakcje: "EL.Zdolnosc.wywolanie.atakZaReakcje",
+  pogon: "EL.Zdolnosc.wywolanie.pogon"
 };
 
 /** Zdrowie odzyskiwane działaniem „leczenie” (Łza Życia). */
@@ -924,6 +926,13 @@ export const PREPARATY_ATUTOW = {
 // „bezBroniBialej”: atak pięściami albo częścią ciała z mutacji (broń z polem `naturalna`: Kły, Szczypce, Niedźwiedzia
 // Łapa), nigdy bronią białą (Dotknięty Mgłą: Szpony).
 export const WARUNKI_ATAKU = ["bezBroni", "bezBroniBialej", "wrecz", "dystans", "okazyjny", "celowanie"];
+
+/**
+ * Pole `atak` w efekcie „reakcja” (rules/zdolnosci.mjs → pozycjaReakcji): „okazyjny”: reakcja to Atak Okazyjny (Kontra,
+ * Moment Słabości); „wrecz” albo „dystans”: atak za Reakcję, który nie jest Atakiem Okazyjnym (Pikujący Sokół), a okno
+ * wyboru broni pokazuje tylko broń tego rodzaju.
+ */
+export const ATAKI_REAKCJI = ["okazyjny", "wrecz", "dystans"];
 
 /** Cele kości do obrony: okno obrony nie zna ataku, więc warunek `atak` przy nich nie działa. */
 export const CELE_OBRONY_PULI = ["obrona", "unik", "parowanie"];

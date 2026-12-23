@@ -242,6 +242,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   `content/archetypy/wojownik/berserker.md`.
 - **Analiza** (Alchemik): pozycja w oknie obrony do zaznaczenia; wybranego przeciwnika system nie pamięta. Zmiana:
   `content/archetypy/alchemik/_archetyp.md`.
+- **Pikujący Sokół i Mordercze Tempo** to atak za Reakcję, który nie jest Atakiem Okazyjnym, więc atuty działające przy Ataku Okazyjnym go nie wzmacniają. Warunku dwóch ataków w turze system nie sprawdza. Inna możliwość: liczyć je jak Atak Okazyjny, tak jak Oplucie. Zmiana: `atakOkazyjnyZdolnosci` w `module/rules/zdolnosci.mjs`.
+- **Broń w ataku za Reakcję** (`atak: wrecz` albo `dystans`): przy `wrecz` okno pokazuje tylko broń do walki wręcz i atak bez broni, przy `dystans` tylko broń dystansową, a gdy postać jej nie ma, wszystkie. Inna możliwość: bez zawężania. Zmiana: `bronieZasiegu` w `module/rules/bron.mjs`.
+- **Pogoń** (Turak): najpierw test Sterowania, potem system zużywa Reakcję i w oknie, które nie blokuje mapy, podaje, o ile metrów można przesunąć żeton; „Atak Okazyjny” otwiera okno ataku bez drugiej Reakcji, bo atak należy do Pogoni. Pytanie jest przed oknem ataku, bo okno czyta położenie żetonów przy otwarciu. Inne możliwości: okno ataku od razu po teście, przycisk na karcie testu w czacie albo Atak Okazyjny za osobną Reakcję. Zmiana: funkcja `pogon` w `module/walka/zdolnosci.mjs`.
 
 ## Czas wolny i podróż
 

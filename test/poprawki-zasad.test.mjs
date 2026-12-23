@@ -46,8 +46,8 @@ test("Atak Okazyjny z atutu zużywa Reakcję, a darmowy jest tylko tam, gdzie za
     const atut = tresc(`atuty/${plik}.md`);
     assert.ok(atut.system.efekty.some(e => e.rodzaj === "darmowe" && e.cel === "atakOkazyjny"), plik);
   }
-  const bum = fs.readFileSync(path.join(TRESC, "atuty/bum.md"), "utf8").replace("atak: okazyjny", "atak: wrecz");
-  assert.throws(() => dokument("atuty/bum.md", rozbierz(bum)), /tylko wartość „okazyjny”/);
+  const bum = fs.readFileSync(path.join(TRESC, "atuty/bum.md"), "utf8").replace("atak: okazyjny", "atak: celowanie");
+  assert.throws(() => dokument("atuty/bum.md", rozbierz(bum)), /może mieć wartość „okazyjny”.*„wrecz” albo „dystans”/);
 });
 
 import { wierszeCelowaniaZAtutow } from "../module/rules/atuty.mjs";

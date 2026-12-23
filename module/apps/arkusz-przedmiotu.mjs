@@ -1,7 +1,7 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC
 } from "../config.mjs";
 import { nazwaMiejsca } from "../rules/arkana.mjs";
@@ -104,8 +104,9 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       // Unik i Parowanie innym atrybutem albo sukcesami osobnego testu (pole umiejętności).
       maTestObrony: e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel),
       maAtak: maWarunekAtaku(e),
-      // Reakcja może być Atakiem Okazyjnym (Kontra, Bum): przycisk otwiera okno ataku i zużywa Reakcję.
-      opcjeAtakuReakcji: e.rodzaj === "reakcja" ? { "": game.i18n.localize("EL.Atut.atakReakcji.brak"), okazyjny: game.i18n.localize("EL.Atut.atakReakcji.okazyjny") } : null,
+      // Reakcja może być Atakiem Okazyjnym (Kontra, Bum) albo atakiem za Reakcję (Pikujący Sokół): przycisk otwiera okno
+      // ataku i zużywa Reakcję.
+      opcjeAtakuReakcji: e.rodzaj === "reakcja" ? Object.fromEntries(["", ...ATAKI_REAKCJI].map(k => [k, game.i18n.localize(`EL.Atut.atakReakcji.${k || "brak"}`)])) : null,
       // Koszt rozwoju atrybutu: mnożnik „× nowy poziom” zamiast zwykłego (0 = zwykły).
       maMnoznik: e.rodzaj === "kosztRozwoju" && e.cel !== "nowaUmiejetnosc",
       // Premia zależna od liczby: co się liczy i za ile sztuk jest jedna premia (gracz wpisuje liczbę w oknie rzutu).
@@ -343,7 +344,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       }
       if (e.rodzaj !== "kosztRozwoju" || e.cel === "nowaUmiejetnosc") e.mnoznik = 0;
       if (!["obrazenia", "stan"].includes(e.rodzaj)) e.typ = "";
-      if (!maWarunekAtaku(e) && !(e.rodzaj === "reakcja" && e.atak === "okazyjny")) e.atak = "";
+      if (!maWarunekAtaku(e) && !(e.rodzaj === "reakcja" && ATAKI_REAKCJI.includes(e.atak))) e.atak = "";
       // Pole „zawsze” jest ukryte tam, gdzie odznaczone by nie działało (stała premia poza atutem, Szermiercza).
       if (!maZawsze(e, { cecha: przelacznikSytuacji(this.document) && wlasne.has(e) })) e.zawsze = true;
       // „× poziom” i „za każde” nie działają razem: zostaje „za każde”.

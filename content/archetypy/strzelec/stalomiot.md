@@ -58,7 +58,7 @@ Zawsze gdy trafiasz przeciwnika, którego już trafiłeś w tej rundzie, zadaj m
 **Mordercze Tempo** (reakcja)
 Jeśli wykonałeś dwie akcje Ataku w tej turze, w ramach reakcji możesz wykonać kolejną Akcję Ataku.
 
-*W Foundry: kliknij „Mordercze Tempo” na liście reakcji: zużywa to Reakcję. Potem zaatakuj zwykłym Atakiem i oddaj Akcję na karcie (pole Akcje). Czy wykonałeś już dwie akcje Ataku, sprawdzasz sam.*
+*W Foundry: kliknij „Mordercze Tempo” na liście reakcji: otwiera okno ataku i zużywa Reakcję, a nie Akcję. To nie jest Atak Okazyjny, więc atuty działające przy Ataku Okazyjnym go nie wzmacniają. Czy wykonałeś już dwie akcje Ataku w tej turze, sprawdzasz sam.*
 
 ## Poziom 6 – Taniec Stalomiota
 

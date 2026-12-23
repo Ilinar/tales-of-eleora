@@ -6,10 +6,10 @@
 import { SYSTEM_ID, ZASOBY, LECZENIE_DZIALANIA } from "../config.mjs";
 import { kompendium } from "../kompendia.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { toAtak } from "../rules/zdolnosci.mjs";
-import { bronieDoAtaku } from "../rules/bron.mjs";
+import { toAtak, atakOkazyjnyZdolnosci, pozycjaAtakuPogoni } from "../rules/zdolnosci.mjs";
+import { bronieDoAtaku, bronieZasiegu } from "../rules/bron.mjs";
 import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
-import { testStatystyki } from "./testy.mjs";
+import { testStatystyki, testUmiejetnosci } from "./testy.mjs";
 import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji, ofiarowanie } from "./magia.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { uzyjPreparatu, uzyjReceptury, rzucPreparat } from "./preparaty.mjs";
@@ -151,13 +151,14 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   };
 
   const atak = toAtak(z);
-  // Zdolność broni atakuje tą bronią; inaczej wybór spośród założonych broni postaci.
-  const { bronie, pytaj, wbudowane } = bronieDoAtaku(atak && item?.type !== "bron" ? aktor.items.filter(i => i.type === "bron") : []);
+  // Zdolność broni atakuje tą bronią; inaczej wybór spośród założonych broni postaci (atak za Reakcję z rodzajem,
+  // np. Atak Wręcz Pikującego Sokoła: tylko broń tego rodzaju).
+  const { bronie, pytaj, wbudowane } = bronieDoAtaku(atak && item?.type !== "bron" ? bronieZasiegu(aktor.items.filter(i => i.type === "bron"), z.zasieg) : []);
   let rodzaj = z.koszt.rodzaj;
   let bron = item?.type === "bron" ? item : bronie[0] ?? null;
   const wyborRodzaju = rodzaj === "wybor";
   if (!szybki && (wyborRodzaju || pytaj)) {
-    const odp = await zapytaj(z, { wyborRodzaju, bronie: pytaj ? bronie : null, bezBroni: wbudowane });
+    const odp = await zapytaj(z, { wyborRodzaju, bronie: pytaj ? bronie : null, bezBroni: wbudowane && z.zasieg !== "dystans" });
     if (!odp) return null;
     rodzaj = odp.rodzaj;
     if (odp.bronId !== null) bron = aktor.items.get(odp.bronId) ?? null;
@@ -168,8 +169,9 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     // `skrypt`: skrypt atutu, z którego jest ramka (Tysiąc Cięć zmienia pulę i obrażenia ataku).
     const zdolnosc = z.grupa === "podstawowe" ? null
       : { nazwa: z.nazwa, opis: z.opis, nakladanie: nakladanieZdolnosci(aktor, item), skrypt: item?.system?.skrypt ?? "", itemId: item?.id ?? "" };
-    // Atak Okazyjny: wydana Reakcja albo darmowy Atak Okazyjny z atutu (atuty z warunkiem „okazyjny”, np. Kolce).
-    const okazyjny = rodzaj === "reakcja" || (rodzaj === "darmowa" && /okazyjn/i.test(z.koszt.nazwa ?? ""));
+    // Atak Okazyjny: wydana Reakcja albo darmowy Atak Okazyjny z atutu (atuty z warunkiem „okazyjny”, np. Kolce);
+    // atak za Reakcję (Mordercze Tempo, Pikujący Sokół) nim nie jest.
+    const okazyjny = atakOkazyjnyZdolnosci(z, rodzaj);
     // Zdolność z listy (Grad Ciosów): ulgi kosztu tej zdolności jako pozycje w oknie ataku (Wir Pięści).
     const ulgi = zdolnosc ? [{ cel: "zdolnosc", nazwa: z.nazwa, grupa: z.grupa }] : [];
     const wynik = await atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc, okazyjny, ulgi });
@@ -242,6 +244,7 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     case "magiczneGesty": return aktor.magiczneGesty();
     case "poteznyAtak": return zapisz(await aktor.poteznyAtak({ koszt: rodzaj }));
     case "zamach": return zapisz(await aktor.zamach({ koszt: rodzaj }));
+    case "pogon": return zapisz(await pogon(aktor, z, rodzaj, { szybki }));
     case "unik": case "parowanie": return rzutObrony(aktor, z.wywolanie, { szybki });
     case "odskok": return testStatystyki(aktor, "odskok", { szybki });
     // Preparat w walce (Podpalona Broń, Tatuaż Mazari): wybór receptury i efekt na postaci.
@@ -269,6 +272,26 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga,
     dopisek: [zaslona ? game.i18n.format("EL.Atut.skrypty.zaslonaPrzyZdolnosci", { zrodlo: zaslona.zrodlo, wartosc: aktor.system.zaslona.wartosc }) : "", dopisekMagii]
       .filter(Boolean).join(" ") }));
+}
+
+/**
+ * Pogoń (Turak): test Sterowania (bez sporu, choć uciekający przeciwnik jest wskazany), potem koszt pozycji, okno
+ * z liczbą metrów ruchu (gracz przesuwa żeton, okno nie blokuje mapy) i okno Ataku Okazyjnego bez drugiej Reakcji, bo
+ * atak należy do Pogoni. Położenie żetonów okno ataku czyta przy otwarciu, więc ruch idzie przed nim. Zasięg broni
+ * gracz sprawdza sam; gdy przeciwnik jest za daleko, wybiera „Bez ataku”. Zamknięte okno testu nic nie zabiera.
+ */
+async function pogon(aktor, z, rodzaj, { szybki = false } = {}) {
+  const test = await testUmiejetnosci(aktor, "sterowanie", { szybki, spor: false });
+  if (!test) return null;
+  if (rodzaj === "akcja") await aktor.uzyjAkcji();
+  else if (rodzaj === "reakcja") await aktor.uzyjReakcji();
+  const atak = szybki || await foundry.applications.api.DialogV2.confirm({
+    window: { title: z.nazwa }, modal: false, rejectClose: false,
+    content: `<p>${game.i18n.format("EL.Pogon.ruch", { ile: test.ocena?.sukcesy ?? 0 })}</p>`,
+    yes: { label: game.i18n.localize("EL.Pogon.atak") }, no: { label: game.i18n.localize("EL.Pogon.bezAtaku") }
+  });
+  if (!atak) return test;
+  return uzyjZdolnosci(aktor, pozycjaAtakuPogoni(z), { szybki });
 }
 
 /**

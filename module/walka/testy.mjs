@@ -159,13 +159,14 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   return { message, karta, ocena: ocenKarte(karta), wybor };
 }
 
-export async function testUmiejetnosci(aktor, umiejetnosc, { szybki = false } = {}) {
+/** Test umiejętności; `spor: false`: zwykły test także przy wskazanych celach (Pogoń: Sterowanie, a cel to atak). */
+export async function testUmiejetnosci(aktor, umiejetnosc, { szybki = false, spor = true } = {}) {
   const atrybut = UMIEJETNOSCI[umiejetnosc].atrybut;
   return przeprowadzTest(aktor, {
     tytul: game.i18n.localize(UMIEJETNOSCI[umiejetnosc].etykieta),
     podtytul: game.i18n.localize(ATRYBUTY[atrybut].etykieta),
     wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc }),
-    szybki, spor: kluczTestu({ atrybut, umiejetnosc }),
+    szybki, spor: spor ? kluczTestu({ atrybut, umiejetnosc }) : null,
     dodatki: { test: { atrybut, umiejetnosc } }
   });
 }

@@ -11,7 +11,7 @@ import { TURY_KRWAWIENIA } from "../module/rules/krwawienie.mjs";
 import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
   LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC
@@ -199,7 +199,9 @@ function sprawdzPole(klucz, def, wartosc) {
 /**
  * Efekty atutu, archetypu, typu albo plemienia (punkty zaczepienia, config.EFEKTY_ATUTOW). Każda pozycja listy ma
  * jeden klucz rodzaju z celem, np. „- statystyka: pancerz” + „wartosc: 1”. Reakcja: „- reakcja: Nazwa reakcji” + „opis: …”,
- * a „atak: okazyjny”, gdy ta reakcja to Atak Okazyjny (przycisk otwiera okno ataku i zużywa Reakcję, np. Kontra).
+ * a „atak: okazyjny”, gdy ta reakcja to Atak Okazyjny (przycisk otwiera okno ataku i zużywa Reakcję, np. Kontra), albo
+ * „atak: wrecz|dystans”, gdy to atak za Reakcję, który nie jest Atakiem Okazyjnym (Pikujący Sokół). Działa w atucie,
+ * przedmiocie, archetypie i typie (także w drodze Mazari), nie w plemieniu.
  * Darmowe działanie: „- darmowe: atakOkazyjny” + opcjonalnie „nazwa: …” (pozycja na liście akcji), „opis: …” (kiedy wolno)
  * i „zasob: brawura|lza” (użycie wydaje 1 Kość Brawury albo 1 Łzę Svara).
  * Komenda Zwierzęcego Towarzysza: „- komenda: atak|atakBezLimitu|atakOkazyjny|obrona|przeczucie|opis” + „nazwa: …”
@@ -223,13 +225,13 @@ function sprawdzPole(klucz, def, wartosc) {
  * (którą testujesz zamiast niej), opcjonalnie rodzajBroni i nazwaBroni (fragment nazwy broni) i zawsze.
  * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula; w „czasowy” także parowanie, zaslona, zaslonaPolowa używającego), typ (typ obrażeń, obrazenia i stan),
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
- * atak (rodzaj ataku: bron, stan, pula i celowanie w oknie ataku; przy reakcji tylko „okazyjny”), odPoziomu (1–10, tylko archetyp i typ), droga (nazwa
+ * atak (rodzaj ataku: bron, stan, pula i celowanie w oknie ataku; przy reakcji „okazyjny”, „wrecz” albo „dystans”), odPoziomu (1–10, tylko archetyp i typ), droga (nazwa
  * drogi Mazari: efekt poziomu tej drogi, tylko typ), rosnie (true/false, tylko w „czasowy”:
  * mnoży się przez wynik użycia), nazwa (darmowe, komenda, ulga), okres (tylko ulga), zaKazde i coIle (premia zależna od liczby: pula i bron
  * bez Krwawienia i Oszołomienia).
  * @param {object[]} lista
  * @param {{poziomy?: boolean, plemie?: boolean, nakladany?: boolean}} [def]  poziomy: archetyp albo typ (wolno „odPoziomu”);
- *   poziomy albo plemie: bez „reakcja” (reakcję opisuje się ramką w treści, trafia sama na listę akcji);
+ *   plemie: bez „reakcja” (reakcję opisuje się ramką w treści, trafia sama na listę akcji);
  *   plemie: bez „darmowe” (lista akcji nie czyta efektów plemienia);
  *   nakladany: efekt nakładany na cel (wolno „rosnie”);
  *   cecha: atut albo poziom archetypu i typu (stała premia może mieć „zawsze: false”, bo włącza ją przełącznik
@@ -249,8 +251,8 @@ function sprawdzEfekty(lista, def = {}) {
     const zle = Object.keys(e).filter(k => k !== rodzaj && !POLA_EFEKTU.includes(k));
     if (zle.length) throw new Error(`${gdzie}: nieznane pole „${zle[0]}”. Dozwolone: ${POLA_EFEKTU.join(", ")}`);
     const wynik = { rodzaj, cel: "", wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "", atrybut: "", atak: "" };
-    if (rodzaj === "reakcja" && (def.poziomy || def.plemie)) {
-      throw new Error(`${gdzie}: „reakcja” działa tylko w atucie i przedmiocie. Tu opisz reakcję w treści ramką „> **Nazwa** (reakcja)”, a sama trafi na listę akcji`);
+    if (rodzaj === "reakcja" && def.plemie) {
+      throw new Error(`${gdzie}: „reakcja” nie działa w plemieniu. Opisz reakcję w treści ramką „> **Nazwa** (reakcja)”, a sama trafi na listę akcji`);
     }
     if (rodzaj === "darmowe" && def.plemie) {
       throw new Error(`${gdzie}: „darmowe” nie działa w plemieniu. Opisz darmowe działanie w treści ramką „> **Nazwa** (darmowa akcja)”`);
@@ -421,9 +423,10 @@ function sprawdzEfekty(lista, def = {}) {
       if (stary && ATRYBUTY[stary].grupa !== ATRYBUTY[wynik.atrybut].grupa) throw new Error(`${gdzie}: zamiana „${stary}” na „${wynik.atrybut}” zmienia grupę atrybutu (fizyczny/psychiczny); system obsługuje na razie tylko zamianę w tej samej grupie`);
     } else if (e.atrybut !== undefined && rodzaj !== "zamianaUmiejetnosci") throw new Error(`${gdzie}: „atrybut” działa tylko przy „zamiana” i „zamianaUmiejetnosci”`);
     if (e.atak !== undefined && rodzaj === "reakcja") {
-      // Reakcja, która jest Atakiem Okazyjnym (Kontra, Bum…): przycisk otwiera okno ataku i zużywa Reakcję.
-      if (e.atak !== "okazyjny") throw new Error(`${gdzie}: przy „reakcja” pole „atak” może mieć tylko wartość „okazyjny” (reakcja to Atak Okazyjny)`);
-      wynik.atak = "okazyjny";
+      // Reakcja, która jest Atakiem Okazyjnym (Kontra, Bum…) albo atakiem za Reakcję (Pikujący Sokół): przycisk otwiera
+      // okno ataku i zużywa Reakcję.
+      if (!ATAKI_REAKCJI.includes(e.atak)) throw new Error(`${gdzie}: przy „reakcja” pole „atak” może mieć wartość „okazyjny” (reakcja to Atak Okazyjny), „wrecz” albo „dystans” (atak za Reakcję, który nie jest Atakiem Okazyjnym)`);
+      wynik.atak = e.atak;
     } else if (e.atak !== undefined) {
       if (!["bron", "stan", "pula", "celowanie"].includes(rodzaj)) throw new Error(`${gdzie}: „atak” działa tylko przy „bron”, „stan”, „pula”, „celowanie” i „reakcja”`);
       if (rodzaj === "celowanie" && !maWarunekAtaku(wynik)) throw new Error(`${gdzie}: „atak” przy „celowanie” działa tylko przy celach okna ataku: ${CELOWANIE_W_ATAKU.join(", ")}`);

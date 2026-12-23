@@ -99,7 +99,49 @@ export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty
   // Zamęt (Herold, Wichrzyciel): Okrzyk w ramach reakcji; okno Okrzyku z kosztem ramki (Wieczny Zamęt: ulga).
   "Zamęt": "okrzyk",
   // Ofiarowanie (Kapłan, Mnich, Biali Magowie): Koncentracja +2 przed Inkantacją (walka/magia.mjs).
-  "Ofiarowanie": "ofiarowanie" };
+  "Ofiarowanie": "ofiarowanie",
+  // Mordercze Tempo (Stalomiot): kolejna akcja Ataku za Reakcję, która nie jest Atakiem Okazyjnym.
+  "Mordercze Tempo": "atakZaReakcje",
+  // Pogoń (Turak): test Sterowania, potem Atak Okazyjny w ramach tej samej Reakcji (walka/zdolnosci.mjs → pogon).
+  "Pogoń": "pogon" };
+
+/**
+ * Pozycja listy akcji z efektu „reakcja”: nazwa (z efektu albo atutu), koszt i wbudowane działanie.
+ * `atak` (config.ATAKI_REAKCJI): „okazyjny” = Atak Okazyjny (okno ataku, Reakcja), „wrecz” albo „dystans” = atak za
+ * Reakcję, który nie jest Atakiem Okazyjnym (`zasieg`: rodzaj broni do wyboru), pusty = sama reakcja z opisem.
+ * @returns {{nazwa: string, koszt: object, wywolanie: string|null, klucz: string, zasieg?: string}}
+ *   `klucz`: dopisek do klucza pozycji (ramka w opisie może mieć tę samą nazwę)
+ */
+export function pozycjaReakcji(efekt, nazwaAtutu) {
+  const nazwa = efekt?.nazwa || nazwaAtutu;
+  if (efekt?.atak === "okazyjny") return { nazwa, koszt: parsujKoszt("reakcja Ataku Okazyjnego"), wywolanie: "atak", klucz: "#okazyjny" };
+  if (efekt?.atak === "wrecz" || efekt?.atak === "dystans") {
+    return { nazwa, koszt: parsujKoszt("reakcja Ataku"), wywolanie: "atakZaReakcje", klucz: "#atak", zasieg: efekt.atak };
+  }
+  return { nazwa, koszt: { rodzaj: "reakcja", nazwa: "", tekst: "reakcja" }, wywolanie: null, klucz: "" };
+}
+
+/**
+ * Czy atak z pozycji listy liczy się jako Atak Okazyjny (atuty z warunkiem „okazyjny”, Wystawienie, pamięć walki):
+ * wydana Reakcja albo darmowy Atak Okazyjny (Kolce). Atak za Reakcję (`atakZaReakcje`: Mordercze Tempo, Pikujący Sokół)
+ * zużywa Reakcję, ale Atakiem Okazyjnym nie jest.
+ * @param {{wywolanie?: string|null, koszt?: {nazwa?: string}}} z  pozycja z `zdolnosciPostaci`
+ * @param {"akcja"|"reakcja"|"darmowa"} rodzaj  koszt wybrany przy użyciu
+ */
+export function atakOkazyjnyZdolnosci(z, rodzaj) {
+  if (z?.wywolanie === "atakZaReakcje") return false;
+  return rodzaj === "reakcja" || (rodzaj === "darmowa" && /okazyjn/i.test(z?.koszt?.nazwa ?? ""));
+}
+
+/**
+ * Atak Okazyjny po teście Sterowania w Pogoni (Turak): ta sama pozycja jako darmowy Atak Okazyjny, bo Reakcję zużyła
+ * już Pogoń. Okno ataku ma tytuł i opis Pogoni, a atak liczy się jako Atak Okazyjny (atakOkazyjnyZdolnosci).
+ * @param {object} z  pozycja „Pogoń” z `zdolnosciPostaci`
+ */
+export function pozycjaAtakuPogoni(z) {
+  return { nazwa: z.nazwa, opis: z.opis ?? "", koszt: { rodzaj: "darmowa", nazwa: "Ataku Okazyjnego", tekst: z.koszt?.tekst ?? "reakcja" },
+    grupa: z.grupa, itemId: z.itemId ?? null, zrodlo: z.zrodlo, poziom: z.poziom ?? null, wywolanie: "atak", uzycie: null };
+}
 
 /**
  * Pozycja listy akcji z efektu „darmowe” (config.DARMOWE_DZIALANIA): nazwa (z efektu albo atutu), koszt „darmowa”
@@ -173,13 +215,14 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
     }
     for (const e of item.system?.efekty ?? []) {
       const opis = e.opis ? `<p>${escape(e.opis)}</p>` : "";
-      if (e.rodzaj === "reakcja" && e.atak === "okazyjny") {
-        // Atak Okazyjny z atutu (Kontra, Bum…): okno ataku, które zużywa Reakcję. Osobny klucz jak przy „darmowe”.
-        dodaj({ nazwa: e.nazwa || item.name, koszt: parsujKoszt("reakcja Ataku Okazyjnego"), opis },
-          { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#okazyjny`, wywolanie: "atak" });
-      } else if (e.rodzaj === "reakcja") {
-        dodaj({ nazwa: e.nazwa || item.name, koszt: { rodzaj: "reakcja", nazwa: "", tekst: "reakcja" }, opis },
-          { zrodlo: item.name, grupa, itemId: item.id, ...opcje });
+      if (e.rodzaj === "reakcja") {
+        // Atak Okazyjny (Kontra, Moment Słabości) albo atak za Reakcję (Pikujący Sokół): okno ataku, które zużywa
+        // Reakcję, z osobnym kluczem jak przy „darmowe”. Bez „atak”: sama reakcja z opisem.
+        const r = pozycjaReakcji(e, item.name);
+        dodaj({ nazwa: r.nazwa, koszt: r.koszt, opis },
+          { zrodlo: item.name, grupa, itemId: item.id, ...opcje,
+            ...(r.klucz ? { kluczId: `${opcje.kluczId ?? item.id}${r.klucz}`, wywolanie: r.wywolanie } : {}),
+            ...(r.zasieg ? { zasieg: r.zasieg } : {}) });
       } else if (e.rodzaj === "darmowe") {
         const z = pozycjaDarmowa(e, item.name);
         // Osobny klucz: ramka w opisie atutu może mieć tę samą nazwę (Postawa Sowy).
@@ -253,7 +296,7 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
 }
 
 /** Czy zdolność to atak (akcja Ataku, reakcja Ataku Okazyjnego…): użycie prowadzi przez okno ataku. */
-export const toAtak = z => z.wywolanie === "atak" || (!z.wywolanie && !z.uzycie && /^atak/i.test(z.koszt?.nazwa ?? ""));
+export const toAtak = z => z.wywolanie === "atak" || z.wywolanie === "atakZaReakcje" || (!z.wywolanie && !z.uzycie && /^atak/i.test(z.koszt?.nazwa ?? ""));
 
 /**
  * Podział na grupy karty. Zdolność „akcja lub reakcja” jest w obu.

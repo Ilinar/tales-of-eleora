@@ -93,6 +93,8 @@ Wynika z tego:
    - zamiana atrybutu: `zreczny-piesciarz.md`, `charyzmatyczny-wystep.md` (`zamiana`);
    - dodatkowe obrażenia: `piesciarz.md` (tylko bez broni), `nozownik.md`, `nieruchomy-cel.md` (`bron: obrazenia`);
    - reakcja z ramki w opisie (sama trafia na listę akcji): `prowokacja.md`;
+   - Atak Okazyjny za Reakcję: `bum.md` (`reakcja` z `atak: okazyjny`); atak za Reakcję, który nie jest Atakiem
+     Okazyjnym: Pikujący Sokół w `archetypy/alchemik/mazari.md` (`atak: wrecz`, wywołanie `atakZaReakcje`);
    - sam opis, bez efektów: `zasady.md`.
 2. Tekst opisu weź ze strony zasad (https://talesofeleora.com/postac/#atuty). Nie zmyślaj działania.
 3. Uruchom `npm run build-packs`. Błąd podaje plik, pozycję i dozwolone wartości.
