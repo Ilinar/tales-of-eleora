@@ -1046,6 +1046,14 @@
         "strzalyZBliska": "Strzały z bliska: Na Przestrzał zadaje 2 obrażenia, gdy główny cel stoi do 10 m",
         "strzalyZBliskaOpis": "Na Przestrzał zadaje {ile} obrażenia (główny cel nie dalej niż {metry} m)",
         "naWylot": "Na Wylot: połowa obrażeń dla postaci za głównym celem (do 2 m)",
+        "bombaDymna": "Bomba Dymna: w reakcji Zawsze pod ręką można rzucić Pył",
+        "ostrzePylu": "Ostrze Pyłu: atak z obszaru Pyłu to atak z Zaskoczenia",
+        "proszenie": "Prószenie: atak z garścią Pyłu, efekt Pyłu na trafionym i obszar Pyłu na jego polu",
+        "taniecMotyla": "Taniec Motyla: atak na wszystkich w obszarach Pyłu w zasięgu broni",
+        "zioniecie": "Zionięcie: test Alchemii z Oliwą, stożek 1 m za każdy sukces",
+        "trujacyRzyg": "Trujący Rzyg: test Alchemii z trucizną, stożek 1 m za każdy sukces",
+        "jezykPlomieni": "Język Płomieni: test Walki Wręcz, linia 1 m za każde 2 sukcesy z Oliwą z tatuażu",
+        "wybuchSalamandry": "Wybuch (Salamandra): po natarciu Oliwą obszar Oliwy do położenia",
         "przygotowanieDoStrzalu": "Przygotowanie do Strzału: drugie Przeładowanie w turze liczy się jak Przygotowanie",
         "chwilaNamyslu": "Chwila namysłu: Sterowanie liczy się jak Przygotowanie",
         "krwaweRany": "Krwawe Rany: kolejne trafienie tego samego przeciwnika w rundzie daje mu 1 poziom Krwawienia",
@@ -1248,19 +1256,28 @@
       },
       "Pyl": {
         "nazwa": "Pył",
-        "koniec": "{nazwa}: pył się rozwiał, obszar znika z mapy."
+        "koniec": "{nazwa}: pył się rozwiał, obszar znika z mapy.",
+        "taniecBezMapy": "{zrodlo}: twojego żetonu nie ma na tej scenie, więc system nie wskaże celów w Pyle. Wskaż je sam (klawisz T).",
+        "taniecBrak": "{zrodlo}: nikt w zasięgu twojej broni nie stoi w obszarze Pyłu. Atak dotyczy celów, które wskazałeś.",
+        "taniecCele": "{zrodlo}: cele w Pyle w zasięgu broni: {ile}. Odznacz tych, których nie chcesz atakować."
       },
       "Oliwa": {
         "nazwa": "Oliwa",
-        "koniec": "{nazwa}: oliwa się wypaliła, obszar znika z mapy."
+        "koniec": "{nazwa}: oliwa się wypaliła, obszar znika z mapy.",
+        "wybuch": "{zrodlo}: możesz wyzwolić efekt oliwy w jej podstawowym obszarze. Kliknij „Połóż obszar” i połóż go na swoim polu."
       },
       "Stozek": {
         "nazwa": "Stożek",
-        "koniec": "{nazwa}: obszar znika z mapy."
+        "koniec": "{nazwa}: obszar znika z mapy.",
+        "wynik": "sukcesy: {sukcesy}, stożek ma {metry} m długości. Kliknij „Połóż obszar” i ustaw stożek od swojego żetonu: żetony w środku zostaną zaznaczone.",
+        "zaMalo": "sukcesy: {sukcesy}. Bez sukcesu stożek nie powstaje."
       },
       "Linia": {
         "nazwa": "Linia",
-        "koniec": "{nazwa}: obszar znika z mapy."
+        "koniec": "{nazwa}: obszar znika z mapy.",
+        "wynik": "sukcesy: {sukcesy}, linia ma {metry} m długości. Kliknij „Połóż obszar” i ustaw linię od swojego żetonu: żetony na niej zostaną zaznaczone.",
+        "zaMalo": "sukcesy: {sukcesy}. Linia potrzebuje co najmniej 2 sukcesów, więc oliwa nie leci dalej.",
+        "bezOliwy": "{zrodlo}: nie jesteś natarty Oliwą (Tatuaż Salamandry na liście akcji), więc obszar nie będzie miał efektu do nałożenia."
       },
       "Sztandar": {
         "nazwa": "Sztandar",

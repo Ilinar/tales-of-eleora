@@ -8,4 +8,4 @@ wymagania: Umiejętność – Alchemia na 3 poziomie
 ---
 Gdy rzucisz Oliwę w obszar Pyłu, Pył natychmiast wybucha, wyzwalając swój efekt, a następnie Oliwa pokrywa cały obszar pyłu.
 
-*W Foundry: tylko opis. Wybuch Pyłu i Oliwę na całym obszarze rozlicza MG. Pył i inne obszary na mapie czekają na decyzję, jak mają działać w Foundry; do tego czasu pola obszaru zaznacza i pilnuje MG.*
+*W Foundry: gdy Oliwa spadnie w obszar Pyłu, w panelu „Obszary na mapie” (zakładka Bitwa) kliknij przy tym Pyle „Zaznacz żetony w obszarze”, a potem „Nałóż na zaznaczone”: to wybuch Pyłu. Potem kliknij „Połóż obszar” na karcie rzutu Oliwą, w okienku ustaw promień taki jak Pyłu i połóż Oliwę na Pyle. Pył innej postaci obsługuje jej właściciel albo MG. Sam wybuch system rozpoznaje tylko z twojego kliknięcia.*

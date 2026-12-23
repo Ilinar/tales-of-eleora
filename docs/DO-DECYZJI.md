@@ -325,3 +325,22 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Kto widzi i kto zmienia obszar.** Każdy obszar widzą wszyscy (także Minę), a „+1 runda” i „Usuń” może kliknąć ten,
   kto położył obszar, właściciele postaci i MG. Inna możliwość: Mina widoczna tylko dla MG i Sapera. Zmiana:
   `module/walka/obszary.mjs`, `polozObszar` (pole `visibility` Regionu).
+- **Rozlanie i Pożar** (Piroman) powiększają promień Oliwy o 1 m każde, a Niegasnące Płomienie wydłużają ją o 1 turę.
+  Inna możliwość: Rozlanie o 1 pole w jedną stronę, Pożar o 2 m. Zmiana: `content/archetypy/alchemik/piroman.md`,
+  efekty `obszarOliwy` i `czasOliwy`.
+- **Tatuaż Motyla** (Mazari) wydłuża o 1 turę każdy Pył postaci. Inna możliwość: tylko Pył rzucony w tej turze.
+  Zmiana: `content/archetypy/alchemik/mazari.md`, efekt `czasPylu`.
+- **Zionięcie, Trujący Rzyg i Język Płomieni** to test (Alchemii albo Walki Wręcz) bez Obrony celów: długość stożka
+  albo linii z sukcesów, efekt nakłada gracz na żetony w obszarze. Zionięcie zużywa jedną Oliwę, Trujący Rzyg nie
+  zużywa trucizny, Język Płomieni bierze Oliwę z Tatuażu Salamandry. Inna możliwość: atak przeciw Obronie każdego
+  celu. Zmiana: `module/rules/obszary-zdolnosci.mjs`, `ZDOLNOSCI_Z_OBSZAREM`.
+- **Taniec Motyla** wskazuje jako cele żetony w każdym Pyle na mapie w zasięgu broni, bez sojuszników (plan mówił
+  o Pyle postaci, strona o „wszystkich polach pokrytych Pyłem”). Inna możliwość: tylko Pył Mazari. Zmiana:
+  `module/walka/obszary-zdolnosci.mjs`, `wskazCeleTanca`.
+- **Bomba Dymna** (Cień): w reakcji Zawsze pod ręką Pył zastępuje preparat i reakcja to rzut Pyłem. Inna możliwość:
+  Pył dodatkowo obok preparatu. Zmiana: `module/walka/preparaty.mjs`, `uzyjReceptury`.
+- **Prószenie** nie liczy dawek Pyłu i nie zużywa receptury, a Pył kładzie się na jednym polu celu. Zmiana:
+  `module/walka/obszary-zdolnosci.mjs`, `przedAtakiemZObszarem`.
+- **Wybuch Salamandry** to podstawowa Oliwa (3 tury) na polu, które gracz wskaże po natarciu. Karta natarcia przy
+  Tatuażu Salamandry ma też „Nałóż na zaznaczone” z efektem Oliwy (do Marszu Ognia). Zmiana:
+  `module/walka/preparaty.mjs`, `uzyjPreparatu`.

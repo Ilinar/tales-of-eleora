@@ -182,6 +182,11 @@ efekty:
     opis: Po dwóch atakach dystansowych w tej turze, Atak Wręcz na sąsiadującego przeciwnika.
     droga: Sokół
     odPoziomu: 5
+  # Motyl, poziom 1 – Tatuaż: Pył kładziony na mapie trwa o 1 turę dłużej.
+  - statystyka: czasPylu
+    wartosc: 1
+    droga: Motyl
+    odPoziomu: 1
 # Nazwy sytuacji: przełącznik przy zdolności na karcie włącza jej efekty z „zawsze: false”.
 warunki:
   - warunek: tatuaż aktywny, bez akcji Ruchu od tej pory
@@ -225,6 +230,26 @@ skrypty:
   # Żółw, poziom 10 – Żółwia Przewaga: po chybionym ataku obrażenia równe Przebiciom w teście Obrony.
   - skrypt: zolwiaPrzewaga
     droga: Żółw
+    odPoziomu: 10
+  # Motyl, poziom 3 – Prószenie: atak z garścią Pyłu, „Nałóż” Pyłu na trafionym i obszar Pyłu na jego polu.
+  - skrypt: proszenie
+    droga: Motyl
+    odPoziomu: 3
+  # Motyl, poziom 7 – Taniec Motyla: atak na wszystkich w obszarach Pyłu w zasięgu broni (okno wskazuje ich samo).
+  - skrypt: taniecMotyla
+    droga: Motyl
+    odPoziomu: 7
+  # Salamandra, poziom 5 – Język Płomieni: test Walki Wręcz, linia 1 m za każde 2 sukcesy z Oliwą z tatuażu.
+  - skrypt: jezykPlomieni
+    droga: Salamandra
+    odPoziomu: 5
+  # Salamandra, poziom 10 – Wybuch: karta natarcia Oliwą ma przycisk „Połóż obszar” podstawowej Oliwy.
+  - skrypt: wybuchSalamandry
+    droga: Salamandra
+    odPoziomu: 10
+  # Żaba, poziom 10 – Trujący Rzyg: test Alchemii z trucizną, stożek 1 m za każdy sukces.
+  - skrypt: trujacyRzyg
+    droga: Żaba
     odPoziomu: 10
 ---
 ## Poziom 1 – Droga Mazari
@@ -356,23 +381,33 @@ Wybierając tę drogę Mazari, rozpoczynasz grę z przedmiotem Maska Pylarza.
 
 Tatuaż Motyla przyciąga do siebie unoszące się w powietrzu drobiny Pyłu, aktywując się w ich pobliżu. Na polu, na którym stoisz, i na polach, po których przejdziesz, Pył utrzymuje się o jedną rundę dłużej.
 
+*W Foundry: obszar Pyłu, który kładziesz na mapie, trwa o jedną turę dłużej. Pył innej postaci, w którym stoisz albo przez który przechodzisz, przedłuża jej właściciel albo MG przyciskiem „+1 runda” w panelu „Obszary na mapie” (zakładka Bitwa). System przedłuża cały obszar, a nie tylko pola, po których przeszedłeś.*
+
 ### Poziom 3 – Prószenie
 
 > **Prószenie **(akcja Ataku)
 > W ramach tego Ataku Wręcz prócz uderzenia przeciwnika bierzesz też garść Pyłu, którą rzucasz w twarz trafionemu przeciwnikowi – natychmiast wywołując na nim efekt pyłu i pokrywając Pyłem pole, na którym się znajduje. Pył używany w ten sposób starcza na 4 Prószenia. Tej akcji możesz użyć również, aby rzucić pył na jedno wybrane sąsiadujące z tobą pole, nawet jeśli nie ma na nim żadnego przeciwnika – w ten sposób zużywasz jedną ze wspomnianych wyżej dawek Pyłu.
 
+*W Foundry: kliknij „Prószenie” na liście akcji i wybierz Pył, gdy masz kilka. Okno ataku działa jak przy zwykłym Ataku Wręcz. Po trafieniu karta ataku ma przycisk „Nałóż” z efektem Pyłu na trafionym oraz przycisk „Połóż obszar”, który kładzie Pył na jedno pole: połóż go na polu przeciwnika. Bez wskazanego przeciwnika połóż obszar na wybranym polu obok siebie. Dawek system nie liczy: co czwarte Prószenie zmniejsz Ilość Pyłu w panelu Alchemii sam.*
+
 ### Poziom 5 – Lot motyla
 
 Potrafisz poruszać się po polach zajmowanych przez przeciwników – jeśli twój tatuaż jest aktywny, przeciwnicy są natychmiast dotknięci efektem pyłu.
+
+*W Foundry: żeton przesuwasz sam, także przez pola przeciwników. Gdy tatuaż jest aktywny, zaznacz przeciwników, przez których pola przeszedłeś, i kliknij „Nałóż na zaznaczone” przy tym Pyle w panelu „Obszary na mapie” albo „Nałóż” na karcie, z której pochodzi Pył.*
 
 ### Poziom 7 – Taniec Motyla
 
 **Taniec Motyla **(akcja Ataku)
 W ramach tego Ataku Wręcz możesz zaatakować wszystkie pola pokryte Pyłem w twoim zasięgu. Wykonaj test Ataku, a następnie porównaj go z testami Obrony przeciwników, rozpatrując atak.
 
+*W Foundry: kliknij „Taniec Motyla” na liście akcji i wybierz broń. System sam wskazuje jako cele przeciwników, którzy stoją w obszarach Pyłu na mapie w zasięgu tej broni (bez sojuszników), a okno ataku liczy jeden test na wszystkich. Karta ataku ma przyciski obrony przy każdym celu. Gdy nikt nie stoi w Pyle albo twojego żetonu nie ma na scenie, atak dotyczy celów, które wskazałeś sam.*
+
 ### Poziom 10 – Efekt Motyla
 
 Gdy przeciwnik znajduje się pod wpływem Pyłu, efekt pyłu aktywuje się ponownie na początku następnej tury.
+
+*W Foundry: na początku następnej tury przeciwnika, który jest pod wpływem twojego Pyłu, zaznacz jego żeton i kliknij jeszcze raz „Nałóż na zaznaczone” przy tym Pyle w panelu „Obszary na mapie” albo „Nałóż” na karcie, z której nałożyłeś Pył. System tego nie przypomina.*
 
 ## Droga – Rak
 
@@ -427,13 +462,19 @@ Gdy nacierasz swoje ciało Oliwą, czas jej działania jest podwojony.
 **Język Płomieni** (akcja Ataku)
 W ramach tego ataku strząsasz z siebie płonącą oliwę na przeciwników przed sobą. Wykonaj test Walki Wręcz – za każde dwa sukcesy w tym teście wyrzucasz Oliwę, którą jesteś natarty, o jeden metr dalej w linii prostej od siebie, wyzwalając jej efekt na wszystkich postaciach w tym obszarze.
 
+*W Foundry: kliknij „Język Płomieni” na liście akcji. Okno liczy test Walki Wręcz, a postać zużywa Akcję. Czat podaje długość linii (1 m za każde 2 sukcesy) i ma przyciski „Połóż obszar” i „Nałóż” z efektem oliwy, którą jesteś natarty (Tatuaż Salamandry). Połóż linię od swojego żetonu: żetony na niej zostaną zaznaczone, a „Nałóż na zaznaczone” wywoła na nich efekt oliwy. Efekt dotyczy wszystkich postaci w obszarze, także sojuszników; nikt nie broni się testem Obrony.*
+
 ### Poziom 7 – Marsz Ognia
 
 Gdy twoje ciało jest natarte Oliwą, wyzwalasz efekt oliwy na każdym przeciwniku, obok którego się poruszasz.
 
+*W Foundry: po ruchu zaznacz przeciwników, obok których przeszedłeś, i kliknij „Nałóż na zaznaczone” na karcie natarcia Oliwą (wiadomość z Tatuażu Salamandry). Ruchu system nie śledzi.*
+
 ### Poziom 10 – Wybuch
 
 Gdy nacierasz swoje ciało Oliwą, możesz zdecydować, by efekt oliwy został wyzwolony w jej podstawowym obszarze.
+
+*W Foundry: karta natarcia Oliwą (Tatuaż Salamandry) ma przycisk „Połóż obszar”. Połóż obszar Oliwy na swoim polu: żetony w środku zostaną zaznaczone, a „Nałóż na zaznaczone” na tej samej karcie wywoła na nich efekt oliwy. Gdy nie chcesz wybuchu, nie klikaj przycisku. Obszar zostaje na mapie przez czas Oliwy; w okienku przed położeniem możesz go skrócić.*
 
 ## Droga – Skorpion
 
@@ -600,6 +641,8 @@ Zawsze gdy używasz Żabiego Skoku, możesz wykonać reakcję Oplucia na sąsiad
 
 > **Trujący Rzyg** (akcja Ataku)
 > Tej akcji możesz użyć tylko wtedy, gdy wziąłeś truciznę do ust i nie zużyłeś jeszcze żadnej dawki. Ten atak ma kształt stożka – wykonaj test Alchemii; za każdy sukces w tym teście zasięg stożka zwiększa się o jeden metr. Wszyscy w zasięgu tego ataku zostają zatruci trucizną, którą miałeś w ustach.
+
+*W Foundry: kliknij „Trujący Rzyg” na liście akcji i wybierz truciznę, gdy masz kilka. Okno liczy test Alchemii, a postać zużywa Akcję; sztuka trucizny nie ubywa, bo wziąłeś ją do ust wcześniej. Czat podaje długość stożka (1 m za każdy sukces) i ma przyciski „Połóż obszar” i „Nałóż”. Połóż stożek od swojego żetonu: żetony w środku zostaną zaznaczone, a „Nałóż na zaznaczone” wywoła na nich efekt trucizny. Tego, czy masz w ustach nieużytą truciznę, system nie sprawdza.*
 
 ## Droga – Żmija
 

@@ -247,6 +247,15 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 103. **Szkolenie Mazari**: czy użycie preparatu zaraz po Dobyciu jest darmowe? Przyjęte: tak.
 104. **Szybkie dosypywanie**: czym Reakcja Bojowa różni się od zwykłej Reakcji? Przyjęte: niczym, więc poziom 6
      nic nie zmienia.
+105. **Rozlanie i Pożar** (Piroman, poziomy 3 i 9): o ile każde z nich powiększa obszar Oliwy? Przyjęte: o 1 m
+     promienia każde.
+106. **Zionięcie, Trujący Rzyg i Język Płomieni**: czy postacie w stożku albo linii bronią się Obroną? Czy Zionięcie
+     zużywa Oliwę, a Trujący Rzyg truciznę? Przyjęte: bez Obrony, efekt dostaje każdy w obszarze; Zionięcie zużywa
+     jedną Oliwę, Trujący Rzyg nie zużywa trucizny.
+107. **Taniec Motyla** (Mazari, Motyl, poziom 7): czy chodzi o każdy Pył na mapie, czy tylko o Pył Mazari? Czy
+     atakuje też sojuszników w Pyle? Przyjęte: każdy Pył, bez sojuszników.
+108. **Bomba Dymna** (Cień, poziom 2): czy rzut Pyłem w reakcji Zawsze pod ręką zastępuje preparat, czy jest
+     dodatkowo? Przyjęte: zastępuje, reakcja to wtedy rzut Pyłem.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).

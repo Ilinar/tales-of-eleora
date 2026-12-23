@@ -4,7 +4,7 @@
  * ataku ma pozycję preparatu (karta ataku pokazuje jego efekt na celu), a po obronie czat pokazuje efekt na atakującym.
  * Obliczenia: rules/skrypty.mjs.
  */
-import { IKONY_PRZEDMIOTOW, PREPARATY_ATUTOW, RODZAJE_RECEPTUR, PREPARATY_RZUCANE, OBSZAR_PREPARATU } from "../config.mjs";
+import { IKONY_PRZEDMIOTOW, PREPARATY_ATUTOW, RODZAJE_RECEPTUR, OBSZAR_PREPARATU } from "../config.mjs";
 import { preparatyPostaci, preparatyObroncy } from "../rules/skrypty.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
@@ -12,6 +12,8 @@ import { atakuj } from "./atak.mjs";
 import { daneObszaruKarty } from "./obszary.mjs";
 import { przeprowadzTest, wierszeTestu } from "./testy.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
+import { recepturyPodReka } from "../rules/obszary-zdolnosci.mjs";
+import { obszarWybuchu } from "./obszary-zdolnosci.mjs";
 import { bronRzutu, nakladaniePiromana, odchyleniePreparatu, KIERUNKI_K8, TRUDNOSC_RZUTU, PREMIA_WIECEJ_PROCHU, OBRAZENIA_AKADEMII } from "../rules/rzut.mjs";
 
 const L = k => game.i18n.localize(k);
@@ -26,7 +28,7 @@ function samTekst(html) {
 }
 
 /** Okno wyboru receptury (gdy postać zna kilka pasujących). */
-async function wybierzRecepture(atut, receptury) {
+export async function wybierzRecepture(atut, receptury) {
   const opcje = receptury.map(r => `<option value="${r.id}">${e(r.name)}</option>`).join("");
   return foundry.applications.api.DialogV2.wait({
     window: { title: atut.name },
@@ -74,21 +76,31 @@ export async function uzyjPreparatu(aktor, atut, { koszt = "akcja", szybki = fal
       koniec: cfg.koniec, uzywajacy: liczacy, preparat }
   }]);
   const czas = cfg.tury > 0 ? F("EL.Efekt.ileTur", { ile: cfg.tury }) : L("EL.Efekt.bezLimitu");
+  // Tatuaż Salamandry: przycisk „Nałóż” efektu oliwy na zaznaczonych (Marsz Ognia: przeciwnicy, obok których postać
+  // przejdzie), a z Wybuchem przycisk „Połóż obszar” podstawowej Oliwy (walka/obszary-zdolnosci.mjs).
+  const salamandra = atut.system.skrypt === "salamandra";
+  const oliwa = salamandra ? daneNakladania(aktor, receptura) : null;
+  const obszar = salamandra ? obszarWybuchu(aktor, receptura) : null;
   return naCzat(`<h3>${e(atut.name)}: ${e(receptura.name)}</h3><p><em>${e(L(`EL.Zdolnosc.rodzaj.${koszt}`))} · ${e(czas)}</em></p>`
-    + `<p>${e(F("EL.Preparat.czat", { nazwa: aktor.name, preparat: receptura.name }))}</p>${preparat.opis ? `<p>${e(preparat.opis)}</p>` : ""}`, { aktor });
+    + `<p>${e(F("EL.Preparat.czat", { nazwa: aktor.name, preparat: receptura.name }))}</p>${preparat.opis ? `<p>${e(preparat.opis)}</p>` : ""}`
+    + (obszar ? `<p>${e(F("EL.Obszar.Oliwa.wybuch", { zrodlo: obszar.zrodlo }))}</p>` : ""),
+  { aktor, ...(oliwa ? { nakladanie: { ...oliwa, cele: [] } } : {}), ...(obszar ? { flagi: { obszar } } : {}) });
 }
 
 /**
  * Preparat z listy akcji (efekt „darmowe: preparatReakcja”, Alchemik: Zawsze pod ręką): wybór receptury postaci poza
  * rzucanymi (config.PREPARATY_RZUCANE: wymagają Ataku), koszt (śledzi, nie blokuje), −1 sztuka, gdy postać ma ich
  * kilka na karcie, i karta w czacie z opisem i przyciskiem „Nałóż” efektu receptury. Na kogo działa, decyduje gracz.
+ * Bomba Dymna (Cień, skrypt `bombaDymna`): na liście są też Pyły, a wybrany Pył idzie do rzutu preparatem (rzucPreparat)
+ * w ramach tej samej reakcji, z przyciskiem „Połóż obszar”.
  * @param {Actor} aktor
  * @param {{nazwa: string}} z  pozycja listy akcji
  * @param {{koszt?: "akcja"|"reakcja"|"darmowa", szybki?: boolean, ulga?: string}} [o]  `ulga`: źródło innego kosztu
  * @returns {Promise<ChatMessage|null>}  null: brak receptury albo zamknięte okno
  */
 export async function uzyjReceptury(aktor, z, { koszt = "reakcja", szybki = false, ulga = "" } = {}) {
-  const receptury = aktor.items.filter(i => i.type === "receptura" && !PREPARATY_RZUCANE.includes(i.system.rodzaj))
+  const bombaDymna = (aktor.system.skrypty ?? []).some(x => x.skrypt === "bombaDymna");
+  const receptury = recepturyPodReka(aktor.items.filter(i => i.type === "receptura"), { pyl: bombaDymna })
     .sort((a, b) => a.name.localeCompare(b.name, "pl"));
   if (!receptury.length) {
     ui.notifications.warn(L("EL.Preparat.brakDoUzycia"));
@@ -100,6 +112,8 @@ export async function uzyjReceptury(aktor, z, { koszt = "reakcja", szybki = fals
     if (!id) return null;
     receptura = aktor.items.get(id) ?? receptura;
   }
+  // Bomba Dymna: Pył się rzuca (w przeciwnika albo w miejsce); koszt i sztukę liczy rzut.
+  if (receptura.system.rodzaj === "pyl") return rzucPreparat(aktor, { receptura, z, szybki, koszt });
   if (koszt === "akcja") await aktor.uzyjAkcji();
   else if (koszt === "reakcja") await aktor.uzyjReakcji();
   // Sztuki przy sobie: 0 znaczy, że postać ich nie liczy (śledzi, nie blokuje), więc nic nie ubywa.

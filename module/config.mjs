@@ -882,6 +882,21 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   atakującego albo obok innego celu;
  * - `odslonienieTowarzysza`: atak Zwierzęcego Towarzysza z flanki daje na karcie ataku przycisk „Nałóż” z efektem
  *   nakładanym zdolności (pole `czasowy`) na trafionego (Treser, Odsłonienie).
+ * Obszary na mapie (walka/obszary-zdolnosci.mjs, rules/obszary-zdolnosci.mjs; obszar kładzie gracz):
+ * - `bombaDymna`: reakcja Zawsze pod ręką pozwala wybrać też Pył; wybrany Pył idzie do rzutu preparatem w ramach tej
+ *   reakcji (Cień);
+ * - `ostrzePylu`: atak postaci, której żeton stoi w obszarze Pyłu, to atak z Zaskoczenia: pozycja okna ataku,
+ *   zaznaczona sama (Cień);
+ * - `proszenie`: atak z akcji tej zdolności z garścią Pyłu: „Nałóż” efektu Pyłu na trafionym i przycisk „Połóż obszar”
+ *   Pyłu na jedno pole (Mazari, Droga Motyl);
+ * - `taniecMotyla`: atak z akcji tej zdolności na wszystkich w obszarach Pyłu w zasięgu broni; przed oknem ataku system
+ *   sam wskazuje ich jako cele (Mazari, Droga Motyl);
+ * - `zioniecie`, `trujacyRzyg`: akcja tej zdolności to test Alchemii z Oliwą albo trucizną, po którym gracz kładzie
+ *   stożek o długości równej sukcesom, z przyciskiem „Nałóż” efektu receptury (Piroman; Mazari, Droga Żaba);
+ * - `jezykPlomieni`: akcja tej zdolności to test Walki Wręcz, po którym gracz kładzie linię 1 m za każde 2 sukcesy,
+ *   z przyciskiem „Nałóż” Oliwy z Tatuażu Salamandry (Mazari, Droga Salamandra);
+ * - `wybuchSalamandry`: karta natarcia Oliwą (Tatuaż Salamandry) ma przycisk „Połóż obszar” Oliwy (Mazari, Droga
+ *   Salamandra).
  * `zdolnosc`: skrypt zmienia zdolność o tej nazwie (pozycję z listy akcji albo efekt nakładany); `koniec`: nowy koniec
  * efektu nakładanego tej zdolności (KONIEC_EFEKTU).
  */
@@ -971,7 +986,16 @@ export const SKRYPTY_ATUTOW = {
   poNogach: { etykieta: "EL.Atut.skrypty.poNogach" },
   krwaweDziury: { etykieta: "EL.Atut.skrypty.krwaweDziury" },
   strzalyZBliska: { etykieta: "EL.Atut.skrypty.strzalyZBliska" },
-  naWylot: { etykieta: "EL.Atut.skrypty.naWylot" }
+  naWylot: { etykieta: "EL.Atut.skrypty.naWylot" },
+  // Obszary na mapie (walka/obszary-zdolnosci.mjs).
+  bombaDymna: { etykieta: "EL.Atut.skrypty.bombaDymna" },
+  ostrzePylu: { etykieta: "EL.Atut.skrypty.ostrzePylu" },
+  proszenie: { etykieta: "EL.Atut.skrypty.proszenie" },
+  taniecMotyla: { etykieta: "EL.Atut.skrypty.taniecMotyla" },
+  zioniecie: { etykieta: "EL.Atut.skrypty.zioniecie" },
+  trujacyRzyg: { etykieta: "EL.Atut.skrypty.trujacyRzyg" },
+  jezykPlomieni: { etykieta: "EL.Atut.skrypty.jezykPlomieni" },
+  wybuchSalamandry: { etykieta: "EL.Atut.skrypty.wybuchSalamandry" }
 };
 
 /**
