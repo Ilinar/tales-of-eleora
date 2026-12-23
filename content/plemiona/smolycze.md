@@ -17,6 +17,17 @@ efekty:
   # Przyzwyczajenie: Wytrzymałość wyższa o 1.
   - statystyka: zatrucie
     wartosc: 1
+  # Milczący Słuchacze: Plotkowanie (test Blefu) można wykonać Empatią albo Ukrywaniem (pozycje do zaznaczenia w oknie Blefu).
+  - zamianaUmiejetnosci: blef
+    umiejetnosc: empatia
+    zawsze: false
+  - zamianaUmiejetnosci: blef
+    umiejetnosc: ukrywanie
+    zawsze: false
+  # Najwierniejsi: −1 kość do Hartu za każde udane użycie w tej walce (liczbę wpisuje gracz w oknie Hartu).
+  - pula: hart
+    wartosc: -1
+    zaKazde: "udane użycie Najwierniejszych w tej walce"
 ekwipunek: ["Maska Pylarza"]
 ---
 Smołycze to lud zamieszkujący Czarne Klify – brzeg Spalonego Morza – i to właśnie smolistej wodzie tego wypalonego magią morza zawdzięczają swoje miano. To najbardziej tajemniczy i skryty ze wszystkich ludów zamieszkujących Panleorię, a właściwie jej najbardziej nieprzystępne tereny, spowite trującym dymem – Oddechem – unoszącym się znad śmiertelnie niebezpiecznego, pożerającego każdą żywą istotę morza. Większość Smołyczy nigdy nie zdejmuje z twarzy charakterystycznych, niepokojących masek, dzięki którym mogą oddychać nawet pośród zatrutych oparów Spalonego Morza.
@@ -37,14 +48,22 @@ Smołycze jako jedyny z ludów nie mają swego księcia, a zatem nie mają też 
 
 Zaczynasz grę z umiejętnością Wiedza na 1 poziomie. Twoja Wytrzymałość jest wyższa o 1 – możesz otrzymać o 1 zatrucie więcej.
 
+*W Foundry: Wiedzę na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. Wytrzymałość na karcie jest już wyższa o 1.*
+
 ## Cecha – Maski Smołyczy
 
 Każdy Smołycz rozpoczyna grę z Maską Pylarza. Jako że Smołycze nie widzą w czasie rozmowy swoich twarzy, muszą skupiać się bardziej na mowie ciała niż na słowach. Zaczynasz grę z umiejętnościami Blef i Empatia na 1 poziomie. Otrzymujesz premię 1 kostki do testów Blefu i Perswazji, gdy druga strona nie widzi twojej twarzy.
+
+*W Foundry: Maskę Pylarza oraz Blef i Empatię na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. Gdy druga strona nie widzi twojej twarzy, zaznacz w oknie testu Blefu albo Perswazji pozycję „Maski Smołyczy: rozmówca nie widzi twarzy”.*
 
 ## Cecha – Milczący Słuchacze
 
 Gdy wykonujesz akcję Plotkowania, nie dajesz się zauważyć – możesz ją wykonać za pomocą Empatii lub Ukrywania.
 
+*W Foundry: Plotkowanie to test Blefu. Okno testu Blefu ma dwie pozycje „Smołycze”: rzut Intuicją i Empatią albo Zręcznością i Ukrywaniem. Przy Plotkowaniu zaznacz jedną z nich.*
+
 ## Cecha – Najwierniejsi
 
 Przez lata na brzegu Spalonego Morza Smołycze opierali się śmiertelnemu niebezpieczeństwu Oddechu tylko dzięki sile swojego Hartu. Raz na rundę, gdy masz otrzymać Przypadłość, możesz wykonać test Hartu o trudności 2 – jeśli go zdasz, unikasz jej. Po każdym udanym użyciu tej zdolności otrzymujesz karę 1 kostki do Hartu do końca walki.
+
+*W Foundry: gdy masz otrzymać Przypadłość, rzuć Hart z karty postaci; test zdajesz przy co najmniej 2 sukcesach. Okno Hartu ma pozycję „Smołycze”: wpisz w niej, ile razy w tej walce udało ci się uniknąć Przypadłości, a system odejmie tyle kości. Tego, że zdolność działa raz na rundę, system nie sprawdza, a Przypadłość zdejmij albo pomiń sam.*

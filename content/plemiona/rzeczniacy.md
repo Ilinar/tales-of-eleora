@@ -33,6 +33,11 @@ efekty:
   - pula: obrona
     zaKazde: sojusznicyObok
     opcja: "Ławica (Starorzeczny)"
+  # Najwierniejsi (Smołycz): −1 kość do Hartu za każde użycie w tej walce (liczbę wpisuje gracz w oknie Hartu).
+  - pula: hart
+    wartosc: -1
+    zaKazde: "użycie Najwierniejszych w tej walce"
+    opcja: "Najwierniejsi (Smołycz)"
 wyborEkwipunku:
   - nazwa: Trofeum Przewodnika
     gdy: "Trofeum Przewodnika (Luborianin)"
@@ -58,17 +63,25 @@ Symbolem Rzeczniaków jest złoty sum na jasnozielonym tle.
 
 Zaczynasz grę z umiejętnością Akrobatyka na 1 poziomie. Otrzymujesz premię 1 kostki do testów na Trudnym Terenie.
 
+*W Foundry: Akrobatykę na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. Na Trudnym Terenie zaznacz w oknie testu Akrobatyki pozycję „Pewna Noga: Trudny Teren”, a w innym teście wpisz 1 w polu „Dodatkowe kości”.*
+
 ## Cecha – Rzeczniackim Targiem
 
 Rzeczniacy są znani ze swojego zamiłowania do targowania, które można nazwać tradycją ludzi rzek. Zaczynasz grę z umiejętnościami Handel i Blef na 1 poziomie. Gdy się targujesz, możesz przyjąć karę 1 kostki i ponownie wykonać rzut na Handel. Gdy targujesz się z innym Rzeczniakiem, przy pierwszym przerzucie nie otrzymujesz tej kary.
+
+*W Foundry: Handel i Blef na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. Przerzut wykonaj ponownie z karty postaci i wpisz w polu „Dodatkowe kości” −1 przy pierwszym przerzucie, −2 przy drugim i tak dalej. Gdy targujesz się z innym Rzeczniakiem, przy pierwszym przerzucie nic nie wpisuj.*
 
 ## Cecha – A co u ciebie?
 
 Raz na okno w czasie Odpoczynku możesz wykonać Plotkowanie. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
 
+*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Plotkowanie rozegraj przy stole, a w jego teście wpisz −2 w polu „Dodatkowe kości”.*
+
 ## Wybór – Pochodzenie
 
 Niemal każdy Rzeczniak wywodzi się z któregoś z pozostałych Plemion – wybierając to plemię, wybierz jedno z poniższych pochodzeń. Otrzymujesz cechę bojową plemienia, z którego się wywodzisz.
+
+*W Foundry: po wybraniu plemienia system zapyta o pochodzenie, a wybrana cecha trafia na kartę. Pod każdym pochodzeniem znajdziesz, co z niego system liczy sam.*
 
 ### Gniew Rzeki (Bereg)
 
@@ -77,25 +90,31 @@ Rozgniewani wpadają w niepowstrzymany szał bojowy. Rzeczniacy pochodzący z Be
 > **Gniew Morza** (reakcja)
 > W pierwszej turze każdej walki możesz zdecydować się użyć tej reakcji – jeśli jej użyjesz, wpadasz w Szał. Pod wpływem Gniewu Morza postać nie musi wykonywać akcji ataku, bądź ruchu na początku swojej tury, jednak jeśli przez całą rundę nie wykona akcji ataku, Gniew Morza się kończy.
 
+*W Foundry: przycisk „Gniew Morza” na liście reakcji w zakładce Bitwa zużywa Reakcję i pisze w czacie. Stan Szał nałóż sobie sam (HUD żetonu). System nie sprawdza, czy to pierwsza tura walki, i nie kończy Gniewu Morza: zdejmij Szał, gdy przez całą rundę nie zaatakujesz. Łzę Svara kup jak Bereg: przeciągnij ją z kompendium przedmiotów. Licznik „Łzy Svara” w zakładce Bitwa pokazuje, ile Łez możesz wydać, a co drugi Odpoczynek odnawia je sam. Kości Heroizmu z Łez dolicz sobie sam na początku przygody.*
+
 ### Napad (Khar)
 
 Wiesz, kiedy wejść do Walki i kiedy z niej wyjść. Pierwsza akcja Ruchu w każdej walce nie zużywa akcji. Raz na walkę możesz aktywować tę zdolność ponownie (znów możesz wykonać darmową akcję Ruchu), gdy po twoim ataku przeciwnik straci przytomność.
+
+*W Foundry: system tego nie liczy. Pierwszą akcję Ruchu w walce wykonaj przyciskiem „Ruch” i oddaj sobie Akcję na karcie (pole Akcje w zakładce Bitwa). Gdy przeciwnik straci przytomność po twoim ataku, raz na walkę zrób tak jeszcze raz.*
 
 ### Lwia Brawura (Leorianin)
 
 Leorska pogoń za sławą pcha ich do brawurowych akcji. Rzeczniacy leorskiego pochodzenia rozpoczynają każdy tydzień z trzema Kośćmi Brawury, które działają tak jak Kości Heroizmu, z tym że niewykorzystane przepadają. Kości Brawury odnawiają się po każdej akcji Odpoczynku. Rzeczniak leorskiego pochodzenia otrzymuje dodatkową Kość Brawury zawsze, gdy broni swojego dobrego imienia. Zaczynasz grę z jednym darmowym Brawurowym Popisem – jego opis znajdziesz w Cechach.
 
-*W Foundry: po wybraniu tego pochodzenia postać ma w zakładce Bitwa licznik 3 Kości Brawury: przycisk „Nowy tydzień” odnawia je, a Odpoczynek odnawia je sam. Dodatkową Kość za obronę dobrego imienia dodajesz przyciskiem „+1” przy liczniku. Kość Brawury wydajesz z menu wyniku rzutu w czacie (prawy przycisk myszy), tak jak Kość Heroizmu. System zapyta też, który Brawurowy Popis postać dostaje za darmo. Trafia on na kartę z kosztem 0 PD. Kolejne Popisy przeciągnij z kompendium atutów (10 PD każdy).*
+*W Foundry: po wybraniu tego pochodzenia postać ma w zakładce Bitwa licznik 3 Kości Brawury: przycisk „Nowy tydzień” odnawia je, a Odpoczynek odnawia je sam. Dodatkową Kość za obronę dobrego imienia dodaj przyciskiem „+1” przy liczniku. Kość Brawury wydaj z menu wyniku rzutu w czacie (prawy przycisk myszy), tak jak Kość Heroizmu. System zapyta też, który Brawurowy Popis postać dostaje za darmo. Trafia on na kartę z kosztem 0 PD. Kolejne Popisy przeciągnij z kompendium atutów (10 PD każdy).*
 
 ### Trofeum Przewodnika (Luborianin)
 
 Otrzymujesz jedno z Luborskich Trofeów Przewodnika. Możesz wykupować Trofea.
 
-*W Foundry: wybrane trofeum trafia do ekwipunku. Trofeum z Wilka działa samo, gdy postać je nosi: atak z Półflanki na mapie liczy się w oknie ataku jak z Pełnej Flanki. Działanie pozostałych trofeów opisuje ich karta przedmiotu.*
+*W Foundry: po wybraniu tego pochodzenia system zapyta, które trofeum postać dostaje. Trafia ono do ekwipunku i działa zawsze, bez przełącznika „Noszony”. Same działają Trofeum z Wilka (okno ataku liczy atak z Półflanki na mapie jak z Pełnej Flanki) i Trofeum z Żubra (limit ciężaru na karcie wyższy o 1). Działanie pozostałych trofeów rozegraj przy stole według ich opisu w ekwipunku. Kolejne trofea przeciągnij z kompendium przedmiotów.*
 
 ### Odruch (Mazar)
 
 Na początku walki możesz za darmo użyć jednego z posiadanych preparatów alchemicznych. Raz na walkę możesz użyć tej zdolności ponownie, gdy po twoim ataku przeciwnik straci przytomność.
+
+*W Foundry: system tego nie liczy. Na początku walki użyj preparatu z panelu Alchemii jak zwykle i oddaj sobie zużytą akcję na karcie (pole Akcje albo Reakcje w zakładce Bitwa). Gdy przeciwnik straci przytomność po twoim ataku, raz na walkę zrób tak jeszcze raz.*
 
 ### Krwią i Blizną (Panorianin)
 
@@ -107,6 +126,8 @@ Rzeczniacy panorskiego pochodzenia walczą do końca, a z każdą raną ich dete
 
 Raz na rundę, gdy masz otrzymać Przypadłość, możesz wykonać test Hartu o trudności 2 – jeśli go zdasz, unikasz jej. Po każdym użyciu tej zdolności otrzymujesz karę 1 kostki do Hartu do końca walki.
 
+*W Foundry: gdy masz otrzymać Przypadłość, rzuć Hart z karty postaci; test zdajesz przy co najmniej 2 sukcesach. Okno Hartu ma pozycję „Najwierniejsi (Smołycz)”: wpisz w niej, ile razy użyłeś tej zdolności w tej walce, a system odejmie tyle kości. Tego, że zdolność działa raz na rundę, system nie sprawdza, a Przypadłość zdejmij albo pomiń sam.*
+
 ### Ławica (Starorzeczny)
 
 Otrzymujesz premię jednej kostki do Ataku i Obrony za każdego sąsiadującego sojusznika.
@@ -116,3 +137,5 @@ Otrzymujesz premię jednej kostki do Ataku i Obrony za każdego sąsiadującego 
 ### Dziki Ruch (Turianin)
 
 Raz podczas swojej tury możesz wykonać akcję w ramach reakcji. Po użyciu otrzymujesz znacznik Wyczerpania do końca następnej tury. Jeśli użyjesz tej zdolności ponownie, mając już znacznik Wyczerpania, dodaj kolejny. Gdy tracisz znacznik Wyczerpania, tracisz wszystkie.
+
+*W Foundry: system tego nie liczy. Po akcji wykonanej w ramach reakcji popraw na karcie pola Akcje i Reakcje (zakładka Bitwa). Znacznik Wyczerpania działa jak punkt Zmęczenia, więc dodaj sobie 1 poziom stanu Zmęczenie (HUD żetonu), a na końcu następnej tury zdejmij wszystkie poziomy dodane za Wyczerpanie.*

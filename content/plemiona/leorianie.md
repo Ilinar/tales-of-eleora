@@ -39,16 +39,22 @@ Symbolem Leorian jest złoty lew na czerwonym tle. Lwy zamieszkujące leorskie w
 
 Zaczynasz grę z umiejętnością Bieganie na 1 poziomie. Otrzymujesz premię 1 kostki do testów w czasie długich marszów.
 
+*W Foundry: Bieganie na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. W testach w czasie długich marszów wpisz 1 w polu „Dodatkowe kości”.*
+
 ## Cecha – Leorskie Fajki
 
 Zaczynasz grę z umiejętnościami Blef i Etykieta na 1 poziomie oraz z ręcznie robioną fajką. Gdy możesz zapalić fajkę (rozpalenie fajki zajmuje chwilę), otrzymujesz premię 2 kostek do testów Blefu i Perswazji.
+
+*W Foundry: Blef i Etykietę na 1 poziomie oraz Leorską Fajkę postać dostaje razem z plemieniem, bez kosztu PD. Gdy możesz zapalić fajkę, zaznacz w oknie testu Blefu albo Perswazji pozycję „Leorskie Fajki: zapalona fajka”.*
 
 ## Cecha – Współpraca
 
 Zawsze gdy wykonujesz tę samą akcję Okien (za wyjątkiem Odpoczynku) co twój sojusznik bądź sojusznicy, otrzymujesz premię 1 kostki.
 
+*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Gdy wykonujesz tę samą akcję Okien co sojusznik, wpisz 1 w polu „Dodatkowe kości”.*
+
 ## Cecha – Lwia Brawura
 
 Leorska pogoń za sławą pcha ich do brawurowych czynów. Leorianie rozpoczynają każdy tydzień z trzema Kośćmi Brawury, które działają tak jak Kości Heroizmu, z tym że niewykorzystane przepadają. Kości Brawury odnawiają się po każdej akcji Odpoczynku. Leorianin otrzymuje dodatkową Kość Brawury zawsze, gdy broni swojego dobrego imienia. Zaczynasz grę z jednym darmowym Brawurowym Popisem – jego opis znajdziesz w Cechach.
 
-*W Foundry: po wybraniu plemienia system zapyta, który Brawurowy Popis postać dostaje za darmo. Trafia on na kartę z kosztem 0 PD. Kolejne Popisy przeciągnij z kompendium atutów (10 PD każdy).*
+*W Foundry: postać ma w zakładce Bitwa licznik 3 Kości Brawury: przycisk „Nowy tydzień” odnawia je, a Odpoczynek odnawia je sam. Dodatkową Kość za obronę dobrego imienia dodaj przyciskiem „+1” przy liczniku. Kość Brawury wydaj z menu wyniku rzutu w czacie (prawy przycisk myszy), tak jak Kość Heroizmu. Po wybraniu plemienia system zapyta, który Brawurowy Popis postać dostaje za darmo. Trafia on na kartę z kosztem 0 PD. Kolejne Popisy przeciągnij z kompendium atutów (10 PD każdy).*

@@ -41,16 +41,29 @@ Symbolem Luborian jest brązowy jeleń o srebrnych rogach na zielonym tle. Więk
 
 Luborianie są najlepszymi myśliwymi w Panleorii. Zaczynasz grę z umiejętnością Percepcja na 1 poziomie. Poza walką otrzymujesz premię 1 kostki do testów przeciwko zwierzętom i Bestiom.
 
+*W Foundry: Percepcję na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. Poza walką, w teście przeciwko zwierzęciu albo Bestii, wpisz 1 w polu „Dodatkowe kości”.*
+
 ## Cecha – W punkt
 
 Luborianie znani są ze swych trafiających w punkt puent. Czasem wystarczy jedno słowo w odpowiednim momencie, by przekonać kogoś do zmiany zdania. Zaczynasz grę z umiejętnościami Perswazja i Empatia na 1 poziomie. Gdy wypowiadasz swoje pierwsze zdanie w czasie rozmowy, otrzymujesz premię 1 kostki do wszystkich testów Charyzmy.
+
+*W Foundry: Perswazję i Empatię na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. Przy pierwszym zdaniu w rozmowie zaznacz w oknie testu Perswazji, Blefu, Zastraszania albo Handlu pozycję „W punkt: pierwsze zdanie w rozmowie”. W innym teście Charyzmy wpisz 1 w polu „Dodatkowe kości”.*
 
 ## Cecha – Polowanie
 
 Gdy znajdujesz się poza obszarami miejskimi, raz w tygodniu możesz wykonać darmową akcję Pracy – Polowanie, opartą na Percepcji lub Zwierzętach.
 
+*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Polowanie rozegraj przy stole, a test Percepcji albo Zwierząt rzuć z karty postaci.*
+
 ## Cecha – Trofeum Przewodnika
 
-Po narodzinach dziecka rodzice młodego Luborianina udają się na łowy – upolowane przez nich zwierzę ma być jego duchowym przewodnikiem. Wybierasz jedno trofeum, które działa zawsze.
+Po narodzinach dziecka rodzice młodego Luborianina udają się na łowy – upolowane przez nich zwierzę ma być jego duchowym przewodnikiem. Wybierz jedno z poniższych trofeów:
 
-*W Foundry: wybrane trofeum trafia do ekwipunku. Trofeum z Wilka działa samo, gdy postać je nosi: atak z Półflanki na mapie liczy się w oknie ataku jak z Pełnej Flanki. Działanie pozostałych trofeów opisuje ich karta przedmiotu.*
+- **Trofeum z Rysia** – Na początku walki możesz położyć do 3 znaczników Celowania na dowolnych celach.
+- **Trofeum z Wilka** – Gdy atakujesz z Półflanki, jesteś traktowany tak, jakbyś atakował z Pełnej Flanki.
+- **Trofeum z Niedźwiedzia** – Zawsze gdy wykonujesz reakcję bojową, dodaj 1 do obrażeń następnego ataku w tej rundzie.
+- **Trofeum z Jelenia** – Możesz wykonać Odskok w dowolnym momencie rundy. Raz na walkę możesz wykonać darmowy Odskok.
+- **Trofeum z Dzika** – Twoja Szarża wymaga ruchu w linii prostej o długości co najmniej 3 metrów.
+- **Trofeum z Żubra** – Możesz nosić o jeden więcej Ciężaru.
+
+*W Foundry: po wybraniu plemienia system zapyta, które trofeum postać dostaje. Trafia ono do ekwipunku i działa zawsze, bez przełącznika „Noszony”. Same działają Trofeum z Wilka (okno ataku liczy atak z Półflanki na mapie jak z Pełnej Flanki) i Trofeum z Żubra (limit ciężaru na karcie wyższy o 1). Działanie pozostałych trofeów rozegraj przy stole według ich opisu w ekwipunku.*

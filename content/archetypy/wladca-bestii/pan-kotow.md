@@ -10,6 +10,13 @@ efekty:
     nazwa: Skok
     koszt: reakcja
     odPoziomu: 1
+  # Poziom 2 – Odskok: darmowy Skok, gdy Atak przeciwnika nie trafi towarzysza (do wyboru przy Komendzie).
+  - ulga: komenda
+    nazwa: Skok
+    koszt: darmowa
+    zawsze: false
+    opis: Gdy Atak przeciwnika nie trafi twojego Kociego Towarzysza.
+    odPoziomu: 2
   # Poziom 4 – Pazury: pierwszy Atak po Skoku omija 2 punkty Pancerza (do zaznaczenia w oknie ataku towarzysza).
   - bron: penetracja
     wartosc: 2
@@ -26,6 +33,13 @@ efekty:
     zaKazde: "Atak towarzysza wcześniej w tej rundzie"
     towarzysz: rzut
     odPoziomu: 9
+  # Poziom 10 – Kleszcze: darmowy Skok, gdy ty i towarzysz trafiliście w tej turze tego samego przeciwnika (do wyboru przy Komendzie).
+  - ulga: komenda
+    nazwa: Skok
+    koszt: darmowa
+    zawsze: false
+    opis: Gdy w tej turze ty i twój Towarzysz trafiliście tego samego przeciwnika.
+    odPoziomu: 10
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 7 – Kocia Flanka: gdy towarzysz stoi obok ciebie, jego atak wręcz jest jak z Pełnej Flanki (z mapy).
@@ -48,7 +62,7 @@ skrypty:
 
 Zawsze gdy Atak przeciwnika nie trafi twojego Kociego Towarzysza (lub nie dojdzie do skutku), może on natychmiast wykonać darmowy Skok na jedno z pól sąsiadujących z tobą.
 
-*W Foundry: system tego nie liczy. Przesuń żeton sam; ten Skok nie zużywa Reakcji.*
+*W Foundry: gdy Atak przeciwnika nie trafi towarzysza, kliknij przycisk „Skok”. Okno zapyta o koszt: wybierz „Odskok: Darmowa”, a Skok nie zużyje Reakcji. Żeton towarzysza przesuń sam.*
 
 ## Poziom 3 – Zespół
 
@@ -97,4 +111,4 @@ Za każdy Atak wykonany przez twojego Zwierzęcego Towarzysza otrzymuje on premi
 
 > Zawsze gdy w jednej turze ty i twój Towarzysz traficie tego samego przeciwnika, możesz wykonać darmową reakcję Skoku.
 
-*W Foundry: gdy ty i towarzysz traficie w tej turze tego samego przeciwnika, czat o tym pisze. Użyj wtedy przycisku „Skok”; przycisk zabiera Reakcję, więc oddaj ją na karcie (pole Reakcje). Trafienie liczy się po kliknięciu „Zadaj obrażenia” na karcie ataku.*
+*W Foundry: gdy ty i towarzysz traficie w tej turze tego samego przeciwnika, czat o tym pisze. Kliknij wtedy przycisk „Skok” i w oknie kosztu wybierz „Kleszcze: Darmowa”, a Skok nie zużyje Reakcji. Trafienie liczy się po kliknięciu „Zadaj obrażenia” na karcie ataku.*

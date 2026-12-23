@@ -36,14 +36,22 @@ Symbolem Kharów jest kruk na szarym tle. Kharowie w większości mają czarne, 
 
 Zaczynasz grę z umiejętnością Atletyka na 1 poziomie. Otrzymujesz premię 1 kostki do testów w trudnych warunkach noclegowych oraz do testów Percepcji w czasie obozowania.
 
+*W Foundry: Atletykę na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. W czasie obozowania zaznacz w oknie testu Percepcji pozycję „Obozowisko: w czasie obozowania”. W innych testach w trudnych warunkach noclegowych wpisz 1 w polu „Dodatkowe kości”.*
+
 ## Cecha – Zbójecka Gęba
 
 Zaczynasz grę z umiejętnościami Zastraszanie i Blef na 1 poziomie. Otrzymujesz premię 2 kostek do testów Zastraszania i Blefu podczas napadów i ucieczek.
+
+*W Foundry: Zastraszanie i Blef na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. Podczas napadu albo ucieczki zaznacz w oknie testu Zastraszania albo Blefu pozycję „Zbójecka Gęba: napad albo ucieczka”.*
 
 ## Cecha – Tołhaj
 
 Aby stać się dorosłym, Khar musi pójść na tołhaj – a więc sprawdzić się w boju, a przede wszystkim w czasie wszelkiego rodzaju napadów i zasadzek. Możesz używać umiejętności bojowej (Broń ciężka, Broń lekka, Walka wręcz lub Alchemia), aby wykonać okno Kradzieży.
 
+*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Okno Kradzieży rozegraj przy stole, a test wybranej umiejętności bojowej rzuć z karty postaci.*
+
 ## Cecha – Napad
 
 Wiesz, kiedy wejść do Walki i kiedy z niej wyjść. Pierwsza akcja Ruchu w każdej walce nie zużywa akcji. Raz na walkę możesz aktywować tę zdolność ponownie (znów możesz wykonać darmową akcję Ruchu), gdy po twoim ataku przeciwnik straci przytomność.
+
+*W Foundry: system tego nie liczy. Pierwszą akcję Ruchu w walce wykonaj przyciskiem „Ruch” i oddaj sobie Akcję na karcie (pole Akcje w zakładce Bitwa). Gdy przeciwnik straci przytomność po twoim ataku, raz na walkę zrób tak jeszcze raz.*

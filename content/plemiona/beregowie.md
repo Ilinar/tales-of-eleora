@@ -36,13 +36,19 @@ Symbolem Beregów jest dorsz na granatowym tle.
 
 Zaczynasz grę z umiejętnością Pływanie na 1 poziomie. Otrzymujesz premię 1 kostki do testów Sterowania statkiem.
 
+*W Foundry: Pływanie na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. Gdy sterujesz statkiem, zaznacz w oknie testu Sterowania pozycję „Dzieci Morza: sterowanie statkiem”.*
+
 ## Cecha – Portowe życie
 
 Zaczynasz grę z umiejętnościami Handel i Perswazja na 1 poziomie. Otrzymujesz premię 1 kostki do testów Perswazji i Blefu, gdy rozmawiasz z nieznajomymi.
 
+*W Foundry: Handel i Perswazję na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. Gdy rozmawiasz z nieznajomym, zaznacz w oknie testu Perswazji albo Blefu pozycję „Portowe życie: rozmowa z nieznajomym”.*
+
 ## Cecha – Krąg Walki
 
 Gdy wykonujesz okno Pracy, możesz w jego ramach wykonać też Plotkowanie. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
+
+*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Okno Pracy i Plotkowanie rozegraj przy stole, a w obu testach wpisz −2 w polu „Dodatkowe kości”.*
 
 ## Cecha – Gniew Morza
 
@@ -51,6 +57,10 @@ Rozgniewani wpadają w niepowstrzymany szał bojowy. Beregowie mogą użyć reak
 > **Gniew Morza** (reakcja)
 > W pierwszej turze każdej walki możesz zdecydować się użyć tej reakcji – jeśli jej użyjesz, wpadasz w Szał. Pod wpływem Gniewu Morza postać nie musi wykonywać akcji ataku, bądź ruchu na początku swojej tury, jednak jeśli przez całą rundę nie wykona akcji ataku, Gniew Morza się kończy.
 
+*W Foundry: przycisk „Gniew Morza” na liście reakcji w zakładce Bitwa zużywa Reakcję i pisze w czacie. Stan Szał nałóż sobie sam (HUD żetonu). System nie sprawdza, czy to pierwsza tura walki, i nie kończy Gniewu Morza: zdejmij Szał, gdy przez całą rundę nie zaatakujesz.*
+
 ## Cecha – Łzy Svara
 
 Posiadane Bursztyny dają Beregom dużo pewności siebie. Za każdy posiadany bursztyn Bereg rozpoczyna przygodę z jedną kością Heroizmu. Zaczynasz grę z jedną Łzą Svara, następnie podczas gry możesz dokupić kolejne za 5 Gryfów każda. Łzy Svara odnawiają się co drugą akcję Odpoczynku.
+
+*W Foundry: postać zaczyna grę z jedną Łzą Svara w ekwipunku. Kolejne przeciągnij z kompendium przedmiotów. Licznik „Łzy Svara” w zakładce Bitwa pokazuje, ile Łez możesz wydać, a co drugi Odpoczynek odnawia je sam. Kości Heroizmu z Łez dolicz sobie sam na początku przygody.*

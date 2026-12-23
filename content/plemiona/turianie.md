@@ -38,14 +38,22 @@ Ich symbolem jest brązowa głowa byka na żółtym tle. Ich charakterystyczną 
 
 Zaczynasz grę z umiejętnością Ukrywanie na 1 poziomie. Otrzymujesz premię 1 kostki do testów odnajdywania drogi.
 
+*W Foundry: Ukrywanie na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. W testach odnajdywania drogi wpisz 1 w polu „Dodatkowe kości”.*
+
 ## Cecha – Uparty jak byk
 
 Żyjący w dziczy Turianie częściej sięgają po argument siły, niż próbują przekonać kogoś do swoich racji. Zaczynasz grę z umiejętnościami Zastraszanie i Handel na 1 poziomie. Otrzymujesz premię 2 kostek do wszystkich testów Charyzmy, gdy bronisz swojego zdania.
+
+*W Foundry: Zastraszanie i Handel na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. Gdy bronisz swojego zdania, zaznacz w oknie testu Perswazji, Blefu, Zastraszania albo Handlu pozycję „Uparty jak byk: bronisz swojego zdania”. W innym teście Charyzmy wpisz 2 w polu „Dodatkowe kości”.*
 
 ## Cecha – Niespokojna dusza
 
 Jeśli żadna z twoich akcji okien się nie powtarza, otrzymujesz premię 1 kostki do ostatniej z nich.
 
+*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Gdy żadna z twoich akcji Okien się nie powtarza, w teście ostatniej z nich wpisz 1 w polu „Dodatkowe kości”.*
+
 ## Cecha – Dziki Ruch
 
 Raz podczas swojej tury możesz wykonać akcję w ramach reakcji. Po użyciu otrzymujesz znacznik Wyczerpania do końca następnej tury. Jeśli użyjesz tej zdolności ponownie, mając już znacznik Wyczerpania, dodaj kolejny. Gdy tracisz znacznik Wyczerpania, tracisz wszystkie.
+
+*W Foundry: system tego nie liczy. Po akcji wykonanej w ramach reakcji popraw na karcie pola Akcje i Reakcje (zakładka Bitwa). Znacznik Wyczerpania działa jak punkt Zmęczenia, więc dodaj sobie 1 poziom stanu Zmęczenie (HUD żetonu), a na końcu następnej tury zdejmij wszystkie poziomy dodane za Wyczerpanie.*

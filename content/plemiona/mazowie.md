@@ -40,14 +40,22 @@ Symbolem Mazów jest zielona ropucha na brązowym tle.
 
 Zaczynasz grę z umiejętnością Alchemia na 1 poziomie. W czasie wędrówki przez bagna potrafisz wybierać bezpieczne ścieżki – otrzymujesz premię 1 kostki do Wiedzy i Natury na terenach bagiennych.
 
+*W Foundry: Alchemię na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. Na terenach bagiennych zaznacz w oknie testu Wiedzy albo Natury pozycję „Znawcy Trzęsawisk: na bagnach”.*
+
 ## Cecha – Żabia Wredota
 
 Znani z opryskliwości Mazowie już od dziecka ćwiczą język we wzajemnych docinkach. Zaczynasz grę z umiejętnościami Zastraszanie i Perswazja na 1 poziomie. Otrzymujesz premię 2 kostek do testów Zastraszania i Perswazji, gdy chcesz się kogoś pozbyć lub zakończyć relację.
+
+*W Foundry: Zastraszanie i Perswazję na 1 poziomie postać dostaje razem z plemieniem, bez kosztu PD. Gdy chcesz się kogoś pozbyć albo zakończyć relację, zaznacz w oknie testu Zastraszania albo Perswazji pozycję „Żabia Wredota: pozbycie się kogoś”.*
 
 ## Cecha – Bagienna Alchemia
 
 Wieki pracy z ziołami i trującymi stworzeniami zamieszkującymi bagna Mazaru sprawiły, że Mazowie doskonale znają się na warzeniu wszelkiego rodzaju mikstur i trucizn. Zaczynasz grę ze znajomością wszystkich receptur 1 poziomu. Zawsze gdy wykonujesz okno Alchemii, otrzymujesz 1 darmowy sukces.
 
+*W Foundry: wszystkie receptury 1 poziomu postać dostaje razem z plemieniem, bez gotowych sztuk. Okien czasu wolnego system jeszcze nie prowadzi: w oknie Alchemii dolicz sobie 1 sukces sam.*
+
 ## Cecha – Odruch
 
 Na początku walki możesz za darmo użyć jednego z posiadanych preparatów alchemicznych. Raz na walkę możesz użyć tej zdolności ponownie, gdy po twoim ataku przeciwnik straci przytomność.
+
+*W Foundry: system tego nie liczy. Na początku walki użyj preparatu z panelu Alchemii jak zwykle i oddaj sobie zużytą akcję na karcie (pole Akcje albo Reakcje w zakładce Bitwa). Gdy przeciwnik straci przytomność po twoim ataku, raz na walkę zrób tak jeszcze raz.*
