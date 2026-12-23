@@ -257,6 +257,7 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 107. **Sztandar** (Chorąży, poziom 1): wbicie Sztandaru to akcja Interakcji, a ile kosztuje wyciągnięcie go z ziemi?
      Przyjęte: też akcja Interakcji. **Do Sztandaru!**: czy 3 sukcesy (zdany test) dają już ruch o 1 m dłuższy?
      Przyjęte: tak, ruch jest dłuższy o tyle metrów, ile Zaliczeń ma karta.
+108. **Potężny Wybuch** (Saper, poziom 8): o ile rosną strefy wybuchu? Przyjęte: o 1 m każda.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).
@@ -401,8 +402,10 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 - **Maść z Wadeszu** „obniża Intelekt”: o ile? Przyjęte: −1 kość w testach Intelektem.
 - **Pieczęć Maga, Pieczęć Barda, Pieczęć Karmazynowej Gwardii**: strona ma same nagłówki. Ile Splendoru dają, ile
   kosztują i co dają? Przyjęte: przedmioty bez Splendoru i ceny, z ogólnym opisem Insygniów.
-- **Bomba Błyskowa i Petarda Ogłuszająca (poziom 5)** działają 3, 2 albo 1 turę zależnie od obszaru. Przyjęte: stan
-  trwa 1 turę, a w bliższych obszarach gracz usuwa go później sam.
+- **Bomba Błyskowa i Petarda Ogłuszająca (poziom 5)** działają 3, 2 albo 1 turę zależnie od obszaru. Przyjęte: karta
+  wybuchu ma osobne „Nałóż” dla każdej strefy z czasem 3, 2 i 1 tura.
+- **Bomba Jadowa** „Zatruwa z siłą” 5, 4 albo 3: czy to poziomy Zatrucia, czy obrażenia trucizny? Przyjęte: obrażenia
+  Zatrucia rosnące, z siłą zależną od strefy.
 - **Trucizna z Krwawnicy** („przeciwnik zaczyna obficie Krwawić”): ile poziomów Krwawienia? Przyjęte: 1.
 - **Maść z Korzenia Słodnika** (kość do „wszystkich testów wykonywanych w ramach reakcji”): czy poza obroną i Atakiem
   Okazyjnym są inne reakcje z testem? Przyjęte: premia sama przy obronie i Ataku Okazyjnym, przy innych dolicza gracz.

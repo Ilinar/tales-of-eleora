@@ -1035,7 +1035,9 @@
         "pelnaMoc": "Pełna Moc: Petardy przebijają 1 punkt Pancerza",
         "zmylka": "Zmyłka: rzut Petardą, trafieni są Zaskoczeni do końca twojej tury",
         "bombardowanie": "Bombardowanie: drugie trafienie Petardą w rundzie Powala",
-        "akademiaZagwi": "Akademia w Żagwi: trafienie preparatem zadaje 1 Obrażenie Fizyczne bez Pancerza",
+        "mina": "Mina: Petardę można zostawić na swoim polu jako Minę",
+        "opoznionyZaplon": "Opóźniony zapłon: rzucona Petarda może zostać Miną, Miny zadają 2 obrażenia więcej w strefie 1",
+        "akademiaZagwi": "Akademia w Żagwi: trafienie preparatem i wybuch w obszarze zadają 1 Obrażenie Fizyczne bez Pancerza",
         "mlyniec": "Młyniec: atak na wszystkich w zasięgu broni białej (podpowiedź z mapy)",
         "szpica": "Szpica: atak na wszystkich na linii od ciebie w zasięgu broni (podpowiedź z mapy)",
         "przeszywajacePchniecie": "Przeszywające Pchnięcie: Atak Okazyjny na wszystkich na linii w zasięgu broni (podpowiedź z mapy)",
@@ -1202,7 +1204,7 @@
       "odchylenieAtak": "Gdy rzut chybi, preparat spada obok: 1 m za każdy sukces brakujący do wyniku Obrony, w kierunku: {kierunek} (1k8: {k8}).",
       "odchylenie": "preparat spada {metry} m dalej, w kierunku: {kierunek} (1k8: {k8}).",
       "celnie": "preparat spada tam, gdzie celowałeś.",
-      "akademia": "{zrodlo}: każdy trafiony wybuchem dostaje {ile} Obrażenie Fizyczne, które omija Pancerz (zadaj je ręcznie).",
+      "akademia": "{zrodlo}: po położeniu obszaru karta wybuchu ma „Zadaj {ile} bez Pancerza” dla każdego w obszarze.",
       "kierunek": { "n": "północ (góra mapy)", "ne": "północny wschód", "e": "wschód", "se": "południowy wschód", "s": "południe", "sw": "południowy zachód", "w": "zachód", "nw": "północny zachód" }
     },
     "Preparat": {
@@ -1243,11 +1245,36 @@
       "koniec": "{nazwa}: czas minął, obszar znika z mapy.",
       "Petarda": {
         "nazwa": "Petarda",
-        "koniec": "{nazwa}: dym po wybuchu opadł, obszar znika z mapy."
+        "koniec": "{nazwa}: dym po wybuchu opadł, obszar znika z mapy.",
+        "wybuch": "Wybuch: {nazwa}",
+        "strefaNr": "strefa {nr}",
+        "wStrefie": "Strefa {nr}: {cele}",
+        "nikogo": "W obszarze wybuchu nikt nie stoi.",
+        "zadaj": "Zadaj {ile}: {nazwa}",
+        "zadajBezPancerza": "Zadaj {ile} bez Pancerza: {nazwa}",
+        "opisTypu": "Obrażenia: {typ}, strefa {nr}.",
+        "opisPenetracji": "Pancerz celu jest mniejszy o {ile}.",
+        "opisBezPancerza": "Pancerz celu nic nie zmienia.",
+        "pelnaMoc": "{zrodlo}: Pancerz każdego celu jest mniejszy o {ile}.",
+        "akademia": "{zrodlo}: każdy w obszarze dostaje {ile} Obrażenie Fizyczne, które omija Pancerz.",
+        "akademiaCelRzutu": "Trafiony cel rzutu dostał już ten punkt na karcie ataku, więc nie zadawaj go drugi raz."
       },
       "Mina": {
         "nazwa": "Mina",
-        "koniec": "{nazwa}: obszar znika z mapy."
+        "koniec": "{nazwa}: obszar znika z mapy.",
+        "nazwaMiny": "Mina: {nazwa}",
+        "polozona": "{aktor} zostawia na mapie: {nazwa}. Mina wybucha, gdy klikniesz „Wybuch” w panelu „Obszary na mapie” albo użyjesz reakcji „Boom!”.",
+        "premia": "{zrodlo}: Mina zadaje {ile} obrażenia więcej w strefie {nr}.",
+        "wybor": "Wybierz, co robisz z Petardą.",
+        "rzut": "Rzuć, wybuch od razu",
+        "rzutMina": "Rzuć jako Minę",
+        "zostaw": "Zostaw Minę na swoim polu",
+        "brakZetonu": "Postaw żeton postaci na scenie, żeby zostawić Minę na jej polu.",
+        "brak": "Ta postać nie ma Min na tej scenie.",
+        "wybierz": "Mina do odpalenia",
+        "odpal": "Odpal",
+        "wybuch": "Wybuch",
+        "wybuchOpis": "Mina wybucha: karta w czacie wypisuje, kto stoi w której strefie, a Mina znika z mapy. Kliknij, gdy ktoś wejdzie na Minę."
       },
       "Pyl": {
         "nazwa": "Pył",

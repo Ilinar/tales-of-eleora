@@ -277,7 +277,14 @@ export class RecepturaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), cena: tekst(), rodzaj: tekst("mikstura"),
-      poziom: liczba(1, { min: 0 }), zatrucie: liczba(0, { min: 0 }), ilosc: liczba(0, { min: 0 }), czasowy: czasowy()
+      poziom: liczba(1, { min: 0 }), zatrucie: liczba(0, { min: 0 }), ilosc: liczba(0, { min: 0 }), czasowy: czasowy(),
+      // Wybuch Petardy w strefach 1, 2, 3 (rules/wybuch.mjs): jedna liczba na listę działa w każdej strefie.
+      // `obrazenia`: obrażenia typu `typ`, `penetracja`: punkty Pancerza, które przebija, `razy`: ile razy rośnie
+      // część efektu z „rosnie” (pole „Ile razy” przy „Nałóż”), `tury`: czas efektu z pola „czasowy” w strefie.
+      wybuch: new f.SchemaField({
+        obrazenia: new f.ArrayField(liczba(0, { min: 0 })), typ: tekst("fizyczne"), penetracja: liczba(0, { min: 0 }),
+        razy: new f.ArrayField(liczba(0, { min: 0 })), tury: new f.ArrayField(liczba(0, { min: 0 }))
+      })
     };
   }
 }

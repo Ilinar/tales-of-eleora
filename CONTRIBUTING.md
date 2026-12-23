@@ -300,6 +300,19 @@ W szkielecie sprawdź opis i Wezwania, potem dopisz `czasowy`.
 `rodzaj` (mikstura, masc, oliwa, trucizna, pyl, zastrzyk, petarda, raca, inne), `poziom`, `zatrucie`, `ilosc`
 (zwykle pomijane), `cena`. Plik kładzie się w podfolderze rodzaju, np. `receptury/mikstury/antidotum.md`.
 
+Petarda może mieć pole `wybuch` z liczbami stref 1, 2 i 3. Po położeniu obszaru Petardy karta w czacie wypisuje, kto
+stoi w której strefie, z przyciskami „Zadaj” (obrażenia strefy) i „Nałóż” (efekt z pola `czasowy`). Każda liczba może
+być jedna (ta sama w każdej strefie) albo listą do trzech liczb:
+
+```yaml
+wybuch:
+  obrazenia: [6, 5, 4]   # obrażenia w strefie 1, 2 i 3
+  typ: obuchowe          # bez tego pola: fizyczne
+  penetracja: 5          # Pancerz celu mniejszy o tyle
+  razy: [4, 3, 2]        # ile razy rośnie część efektu z „rosnie: true” (np. poziomy Podpalenia)
+  tury: [3, 2, 1]        # czas efektu z pola „czasowy” w strefie
+```
+
 ### Okrzyk (`okrzyk`)
 `atrybut` (zwykle `charyzma`), `umiejetnosc` (np. `perswazja`, `blef`, `zastraszanie`), `wymagane` (efekt liczy się
 za każde tyle sukcesów, zwykle 3), `auto` (sukcesy automatyczne), `przeciw: hart`, gdy okrzyk jest testem spornym
@@ -634,7 +647,9 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `pelnaMoc` | rzut Petardą we wskazanego przeciwnika przebija 1 punkt Pancerza | `archetypy/alchemik/saper.md` |
 | `zmylka` | pozycja listy akcji to rzut Petardą; trafieni dostają przycisk „Nałóż” z Zaskoczeniem do końca tury używającego | `archetypy/alchemik/saper.md` |
 | `bombardowanie` | drugie trafienie Petardą od tej samej postaci w rundzie daje na karcie ataku przycisk Powalenia | `archetypy/alchemik/saper.md` |
-| `akademiaZagwi` | trafienie preparatem rzuconym we wskazanego przeciwnika zadaje osobne 1 Obrażenie Fizyczne bez Pancerza; przy rzucie w miejsce czat przypomina | `atuty/wychowanek-akademii-akademia-wojenna-w-zagwi.md` |
+| `mina` | „Rzuć” przy Petardzie pyta też o „Zostaw Minę na swoim polu”: obszar Miny na polu żetonu, bez czasu; „Wybuch” przy Minie w panelu „Obszary na mapie” pokazuje kartę wybuchu | `archetypy/alchemik/saper.md` |
+| `opoznionyZaplon` | „Rzuć” przy Petardzie pyta też o „Rzuć jako Minę”; Miny tej postaci zadają 2 obrażenia więcej w strefie 1 | `archetypy/alchemik/saper.md` |
+| `akademiaZagwi` | trafienie preparatem rzuconym we wskazanego przeciwnika zadaje osobne 1 Obrażenie Fizyczne bez Pancerza; po położeniu obszaru Oliwy, Pyłu albo Petardy z karty rzutu (i przy wybuchu Miny) karta wybuchu ma „Zadaj 1 bez Pancerza” dla każdego w obszarze | `atuty/wychowanek-akademii-akademia-wojenna-w-zagwi.md` |
 | `mlyniec` | atak z ramki tej zdolności obejmuje dowolnie wiele celów; okno ataku wymienia z mapy postacie w zasięgu broni białej, których nie wskazano (także sojuszników) | `archetypy/wojownik/berserker.md` |
 | `szpica` | atak z ramki na dowolnie wiele celów; okno ostrzega o celu poza linią od atakującego przez pierwszy cel i wymienia z mapy postacie na tej linii w zasięgu broni, których nie wskazano | `archetypy/wojownik/gwardzista.md` |
 | `przeszywajacePchniecie` | jak `szpica`, a do tego okno ostrzega, gdy broń nie jest kawaleryjska | `archetypy/kawalerzysta/elear.md` |

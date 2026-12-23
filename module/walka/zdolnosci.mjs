@@ -14,6 +14,7 @@ import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji, ofiarowanie } from "./magia.
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { uzyjPreparatu, uzyjReceptury, rzucPreparat } from "./preparaty.mjs";
 import { uzyjKomendy } from "./towarzysze.mjs";
+import { boom } from "./obszary-petardy.mjs";
 import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
 import { wydajZasob, dodajBrawure } from "../rules/heroizm.mjs";
 import { zaslonaPrzyZdolnosci } from "../rules/skrypty.mjs";
@@ -248,6 +249,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     case "pogon": return zapisz(await pogon(aktor, z, rodzaj, { szybki }));
     // Sztandar (Wbij albo podnieś), Pieśń, Obdarowanie: obszary Okrzyków (walka/obszary-okrzyki.mjs).
     case "sztandar": case "piesn": case "obdarowanie": return zapisz(await uzyjZdolnosciObszaru(aktor, z, rodzaj, { szybki }));
+    // Boom! (Saper): wybór Miny postaci na scenie i karta wybuchu (walka/obszary-petardy.mjs).
+    case "boom": return zapisz(await boom(aktor, z, rodzaj, { szybki }));
     case "unik": case "parowanie": return rzutObrony(aktor, z.wywolanie, { szybki });
     case "odskok": return testStatystyki(aktor, "odskok", { szybki });
     // Preparat w walce (Podpalona Broń, Tatuaż Mazari): wybór receptury i efekt na postaci.

@@ -226,7 +226,7 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 ### Etap 2.4: Preparaty alchemiczne w walce
 
 - [x] Wychowanek Akademii: Akademia Techniczna w Krygu (`wychowanek-akademii-akademia-techniczna-w-krygu.md`)
-- [ ] Wychowanek Akademii: Akademia Wojenna w Żagwi (`wychowanek-akademii-akademia-wojenna-w-zagwi.md`): sam opis; wybuchy preparatów czekają na obszary na mapie
+- [x] Wychowanek Akademii: Akademia Wojenna w Żagwi (`wychowanek-akademii-akademia-wojenna-w-zagwi.md`): skrypt `akademiaZagwi`; po położeniu Oliwy, Pyłu albo Petardy z karty rzutu i po wybuchu Miny karta ma „Zadaj 1 bez Pancerza” dla każdego w obszarze
 - [x] Tatuaż Mazari: Ropucha (`tatuaz-mazari-ropucha.md`)
 - [x] Tatuaż Mazari: Salamandra (`tatuaz-mazari-salamandra.md`)
 - [x] Podpalona Broń (`podpalona-bron.md`)

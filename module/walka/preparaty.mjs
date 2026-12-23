@@ -10,6 +10,7 @@ import { naCzat } from "../czat/wiadomosci.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { atakuj } from "./atak.mjs";
 import { daneObszaruKarty } from "./obszary.mjs";
+import { zostawMine } from "./obszary-petardy.mjs";
 import { przeprowadzTest, wierszeTestu } from "./testy.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { bronRzutu, nakladaniePiromana, odchyleniePreparatu, KIERUNKI_K8, TRUDNOSC_RZUTU, PREMIA_WIECEJ_PROCHU, OBRAZENIA_AKADEMII } from "../rules/rzut.mjs";
@@ -151,6 +152,25 @@ function wierszWiecejProchu(aktor, rodzaj) {
 const NAZWA_WIECEJ_PROCHU = "Więcej Prochu";
 
 /**
+ * Co robi Saper z Petardą: „rzut” (wybuch od razu), „mina” (rzut, a Petarda czeka jako Mina: Opóźniony zapłon) albo
+ * „zostaw” (Mina na własnym polu: Mina). Bez tych zdolności i przy Shift: „rzut”. Null: zamknięte okno.
+ */
+async function wyborPetardy(receptura, skrypty, { szybki = false } = {}) {
+  const mina = skrypty.some(x => x.skrypt === "mina");
+  const zaplon = skrypty.some(x => x.skrypt === "opoznionyZaplon");
+  if (szybki || (!mina && !zaplon)) return "rzut";
+  const buttons = [{ action: "rzut", label: L("EL.Obszar.Mina.rzut"), default: true }];
+  if (zaplon) buttons.push({ action: "mina", label: L("EL.Obszar.Mina.rzutMina") });
+  if (mina) buttons.push({ action: "zostaw", label: L("EL.Obszar.Mina.zostaw") });
+  return foundry.applications.api.DialogV2.wait({
+    window: { title: receptura.name },
+    content: `<p>${e(L("EL.Obszar.Mina.wybor"))}</p>`,
+    buttons,
+    rejectClose: false
+  });
+}
+
+/**
  * Rzut preparatem: przycisk „Rzuć” w panelu Alchemii, Podpalenie (Piroman) i Zmyłka (Saper) z listy akcji.
  * Ze wskazanym przeciwnikiem okno ataku Alchemią (spór z Obroną, karta z przyciskami obrony i „Nałóż” dla trafionych),
  * bez wskazanego test Alchemii w miejsce z Trudnością 4 i wpis w czacie, gdzie spadł preparat. Zużywa koszt (Akcję)
@@ -180,6 +200,14 @@ export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z =
   }
   const r = receptura.system.rodzaj;
   const skrypty = aktor.system.skrypty ?? [];
+  // Petarda Sapera: Opóźniony zapłon (rzut jako Mina) albo Mina (zostaw na swoim polu, bez rzutu). Zmyłka zawsze wybucha.
+  let jakoMina = false;
+  if (r === "petarda" && !zmylka) {
+    const wybor = await wyborPetardy(receptura, skrypty, { szybki });
+    if (!wybor) return null;
+    if (wybor === "zostaw") return zostawMine(aktor, receptura, { zrodlo: z?.nazwa ?? "" });
+    jakoMina = wybor === "mina";
+  }
   const nazwa = z?.nazwa ? `${z.nazwa}: ${receptura.name}` : receptura.name;
   const k8 = await new Roll("1d8").evaluate();
   const cele = [...game.user.targets].filter(t => t.actor && t.actor !== aktor);
@@ -192,10 +220,12 @@ export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z =
   if (zmylka) nakladanie.push(pelne({ nazwa: z?.nazwa ?? "", klucz: `zmylka:${receptura.uuid}`, tury: 1, koniec: "turaUzywajacego",
     stany: [{ stan: "zaskoczenie", poziom: 1 }] }));
   const opisReceptury = samTekst(receptura.system.opis);
-  // Przycisk „Połóż obszar” z efektami receptury i Piromana (Petarda na razie zwykłe strefy bez kart obrażeń); Zaskoczenie
-  // ze Zmyłki dotyczy tylko trafionych, więc nie trafia do obszaru.
-  const obszar = OBSZAR_PREPARATU[r] ? daneObszaruKarty(aktor, { rodzaj: OBSZAR_PREPARATU[r], nazwa: receptura.name, zrodlo: nazwa,
+  // Przycisk „Połóż obszar” z efektami receptury i Piromana; Zaskoczenie ze Zmyłki dotyczy tylko trafionych, więc nie
+  // trafia do obszaru. Petarda (i Mina) niesie liczby wybuchu receptury: po położeniu karta stref (walka/obszary-petardy.mjs).
+  const obszar = OBSZAR_PREPARATU[r] ? daneObszaruKarty(aktor, { rodzaj: jakoMina ? "mina" : OBSZAR_PREPARATU[r],
+    nazwa: jakoMina ? F("EL.Obszar.Mina.nazwaMiny", { nazwa: receptura.name }) : receptura.name, zrodlo: nazwa,
     nakladanie: nakladanie.filter(d => d && !String(d.klucz ?? "").startsWith("zmylka:")) }) : null;
+  if (obszar && r === "petarda") Object.assign(obszar, { wybuch: receptura.system.wybuch ?? null, receptura: receptura.uuid });
   const kierunek = L(`EL.Rzut.kierunek.${KIERUNKI_K8[(k8.total - 1) % 8]}`);
   const zostalo = async () => {
     const ilosc = receptura.system.ilosc ?? 0;

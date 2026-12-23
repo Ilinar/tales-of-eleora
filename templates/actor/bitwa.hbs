@@ -352,6 +352,7 @@
         <span class="tury">{{czas}} <a data-action="obszarTura" data-tooltip="EL.Obszar.plusTuraOpis">{{localize "EL.Obszar.plusTura"}}</a></span>
         <a data-action="obszarZaznacz" data-tooltip="EL.Obszar.zaznacz"><i class="fa-solid fa-bullseye"></i></a>
         {{#if maNakladanie}}<a data-action="obszarNaloz" data-tooltip="EL.Obszar.naloz"><i class="fa-solid fa-wand-magic-sparkles"></i></a>{{/if}}
+        {{#if mina}}<a data-action="obszarWybuch" data-tooltip="EL.Obszar.Mina.wybuchOpis" aria-label="{{localize 'EL.Obszar.Mina.wybuch'}}"><i class="fa-solid fa-burst"></i></a>{{/if}}
         <a data-action="obszarUsun" data-tooltip="EL.Obszar.usun"><i class="fa-solid fa-trash"></i></a>
       </li>
       {{else}}

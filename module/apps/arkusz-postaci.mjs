@@ -130,7 +130,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       obszarZaznacz: ArkuszPostaci.#obszarZaznacz,
       obszarNaloz: ArkuszPostaci.#obszarNaloz,
       obszarTura: ArkuszPostaci.#obszarTura,
-      obszarUsun: ArkuszPostaci.#obszarUsun
+      obszarUsun: ArkuszPostaci.#obszarUsun,
+      obszarWybuch: ArkuszPostaci.#obszarWybuch
     }
   };
 
@@ -792,6 +793,14 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   static #obszarUsun(ev, el) {
     const region = ArkuszPostaci.#obszar(el);
     if (region) return usunObszar(region);
+  }
+
+  /** „Wybuch” przy Minie: ktoś wszedł na Minę (karta wybuchu, Mina znika; walka/obszary-petardy.mjs). */
+  static async #obszarWybuch(ev, el) {
+    const region = ArkuszPostaci.#obszar(el);
+    if (!region) return;
+    const { wybuchMiny } = await import("../walka/obszary-petardy.mjs");
+    return wybuchMiny(region);
   }
 
   static async #krwawienieDodaj() {

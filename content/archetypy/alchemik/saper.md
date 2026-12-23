@@ -4,12 +4,18 @@ nazwa: Saper
 archetyp: Alchemik
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 2 – Mina: przy „Rzuć” Petardą wybór „Zostaw Minę na swoim polu”.
+  - skrypt: mina
+    odPoziomu: 2
   # Poziom 3 – Więcej Prochu: okno rzutu Petardą ma pozycję +2 obrażeń, zaznaczoną po tej reakcji w tej turze.
   - skrypt: wiecejProchu
     odPoziomu: 3
   # Poziom 4 – Pełna Moc: Petardy przebijają 1 punkt Pancerza.
   - skrypt: pelnaMoc
     odPoziomu: 4
+  # Poziom 5 – Opóźniony zapłon: przy „Rzuć” Petardą wybór „Rzuć jako Minę”; Miny zadają +2 obrażenia w strefie 1.
+  - skrypt: opoznionyZaplon
+    odPoziomu: 5
   # Poziom 7 – Zmyłka: pozycja listy akcji to rzut Petardą; trafieni są Zaskoczeni do końca twojej tury.
   - skrypt: zmylka
     odPoziomu: 7
@@ -18,6 +24,10 @@ skrypty:
     odPoziomu: 9
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
+  # Poziom 8 – Potężny Wybuch: każda strefa Petardy i Miny o 1 m większa (o ile, strona nie mówi: docs/DO-DECYZJI.md).
+  - statystyka: strefyPetardy
+    wartosc: 1
+    odPoziomu: 8
   # Poziom 10 – Mistrz Ognia: darmowe Więcej Prochu, gdy dobywasz pierwszej petardy w turze (do wyboru przy użyciu).
   - ulga: zdolnosc
     nazwa: Więcej Prochu
@@ -37,6 +47,8 @@ Nie musisz poświęcać akcji Pracy, aby wykonać Hukówkę – nie potrzebujesz
 
 Zawsze gdy dobywasz Petardy, możesz pozostawić ją na polu, na którym się znajdujesz. Każdy kto wejdzie na to pole aktywuje Petardę.
 
+*W Foundry: kliknij „Rzuć” przy Petardzie w panelu Alchemii i wybierz „Zostaw Minę na swoim polu”. Mina zostaje na mapie na polu twojego żetonu, widzą ją wszyscy i nie znika sama. Ubywa jedna sztuka Petardy; dobycie Petardy liczysz sam. Gdy ktoś wejdzie na to pole, kliknij „Wybuch” przy Minie w panelu „Obszary na mapie” (zakładka Bitwa): karta w czacie wypisze, kto stoi w której strefie, z przyciskami „Zadaj” i „Nałóż”, a Mina zniknie. System sam Miny nie odpala.*
+
 ## Poziom 3 – Więcej Prochu
 
 > **Więcej Prochu** (reakcja Bojowa)
@@ -48,14 +60,16 @@ Zawsze gdy dobywasz Petardy, możesz pozostawić ją na polu, na którym się zn
 
 Wszystkie twoje petardy przebijają się przez 1 punkt Pancerza przeciwnika.
 
-*W Foundry: karta ataku przy rzucie Petardą we wskazanego przeciwnika liczy przebicie 1 punktu Pancerza. Obrażenia ze stref wybuchu zadaj ręcznie i odejmij od nich Pancerz mniejszy o 1.*
+*W Foundry: karta ataku przy rzucie Petardą we wskazanego przeciwnika liczy przebicie 1 punktu Pancerza. Przyciski „Zadaj” na karcie wybuchu Petardy i Miny też liczą Pancerz celu mniejszy o 1.*
 
 ## Poziom 5 – Opóźniony zapłon
 
 Zawsze gdy rzucasz Petardę, możesz zdecydować, czy ma wybuchnąć od razu, czy stać się Miną. Twoje miny zadają dodatkowe 2 punkty obrażeń w 1 zasięgu.
 
-> **Boom! (reakcja)**
+> **Boom!** (reakcja)
 > W ramach tej reakcji możesz odpalić jedną z upuszczonych Min.
+
+*W Foundry: po kliknięciu „Rzuć” przy Petardzie okno pyta, czy rzucasz z wybuchem od razu, czy jako Minę. Mina zostaje na mapie tam, gdzie położysz obszar, i nie znika sama. Boom! jest na liście reakcji: wybierasz Minę (gdy masz kilka na scenie), Reakcja ubywa, karta wybuchu pokazuje żetony w strefach z przyciskami „Zadaj” i „Nałóż”, a Mina znika z mapy. Przycisk „Zadaj” w strefie 1 Miny ma już 2 obrażenia więcej.*
 
 ## Poziom 6 – Szybkie dosypywanie
 
@@ -73,6 +87,8 @@ Możesz użyć akcji Więcej Prochu w ramach reakcji
 ## Poziom 8 – Potężny Wybuch
 
 Twoje petardy i rakiety mają większe pole rażenia.
+
+*W Foundry: każda strefa Petardy i Miny jest o 1 m większa (domyślnie 2, 3 i 4 m zamiast 1, 2 i 3 m). Okno przed położeniem obszaru pokazuje już większe strefy. Pole rażenia Rac zmieniaj sam.*
 
 ## Poziom 9 – Bombardowanie
 

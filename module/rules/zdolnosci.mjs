@@ -106,7 +106,9 @@ export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty
   "Pogoń": "pogon",
   // Pieśń (Minstrel): test Występów, potem Okrzyki działają na obszar; Obdarowanie (Chorąży): Okrzyki na Sztandar
   // jeszcze raz (walka/obszary-okrzyki.mjs).
-  "Pieśń": "piesn", "Obdarowanie": "obdarowanie" };
+  "Pieśń": "piesn", "Obdarowanie": "obdarowanie",
+  // Boom! (Saper, Opóźniony zapłon): wybór Miny postaci i karta wybuchu (walka/obszary-petardy.mjs → boom).
+  "Boom!": "boom" };
 
 /**
  * Pozycja listy akcji z efektu „reakcja”: nazwa (z efektu albo atutu), koszt i wbudowane działanie.
