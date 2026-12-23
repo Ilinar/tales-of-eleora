@@ -84,9 +84,9 @@ Otrzymujesz 1 punkt Pancerza.
 
 | Folder | `typ` | Co to jest |
 |---|---|---|
-| `bron/` | `bron` | broń |
+| `bron/` | `bron` | broń; podfoldery `niezwykla/` (Niezwykła Broń) i `artefakty/` (Artefakty) |
 | `pancerze/` | `pancerz` albo `tarcza` | pancerze i tarcze |
-| `przedmioty/` | `przedmiot` | ekwipunek |
+| `przedmioty/` | `przedmiot` | ekwipunek; podfoldery `wierzchowce/`, `pojazdy/` i `artefakty/` |
 | `atuty/` | `cecha` | cechy i zdolności (atuty) |
 | `archetypy/<archetyp>/` | `archetyp` (plik `_archetyp.md`) albo `typ` | archetypy i ich typy, folder na archetyp |
 | `plemiona/` | `plemie` | plemiona |
@@ -97,6 +97,11 @@ Otrzymujesz 1 punkt Pancerza.
 | `akcje/` | `akcja` | podstawowe akcje i reakcje z zasad (lista na zakładce Bitwa) |
 | `bestiariusz/` | `bestia` | bestie z Księgi Bestii (wzór: `wilk.md`, z komentarzami) |
 | `zasady/` | `dziennik` | strony zasad (tylko `nazwa` i opis) |
+
+Podfolder broni albo przedmiotu daje folder w kompendium. Wpis zapisany w Foundry trafia przy imporcie do istniejącego
+pliku o tej samej nazwie, także w podfolderze, a nowy wpis do folderu głównego: przenieś go do podfolderu przed
+wydaniem. Pliku, który był już w wydaniu, nie przenoś: identyfikator wpisu w kompendium powstaje ze ścieżki pliku,
+więc przeniesienie zerwie powiązania w światach.
 
 Najprościej skopiować podobny istniejący plik i zmienić wartości.
 
@@ -111,7 +116,7 @@ z mutacji, np. Kły albo Szczypce; atak nią to atak bez broni białej).
 
 Premie broni, które gracz włącza sam w oknie ataku (np. „+1 kość, gdy rzucasz”), zapisz w `modyfikatory`: każda pozycja
 ma `nazwa` (tak pozycja nazywa się w oknie ataku tą bronią) i `wartosc` (kości, domyślnie 1). Pozycja nie jest
-zaznaczona; gracz zaznacza ją i może zmienić liczbę. Wzór: `content/bron/pioro.md`.
+zaznaczona; gracz zaznacza ją i może zmienić liczbę. Wzór: `content/bron/niezwykla/pioro.md`.
 
 ```yaml
 modyfikatory:

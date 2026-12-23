@@ -104,7 +104,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   pierwszych dwóch, nie blokuje. Postać bez wielu Oznaczeń, która Oznacza dwóch naraz, zostawia Oznaczenie na
   ostatnim. Zmiana: `dodajCelowanieWielu` w `module/rules/celowanie.mjs`.
 - **Krwiopijca**: pozycja „Łaknienie Krwi” w oknie ataku z liczbą, którą gracz zmienia sam. Inna możliwość: licznik
-  premii na broni, który system prowadzi sam. Zmiana: `content/bron/krwiopijca.md` i kod broni.
+  premii na broni, który system prowadzi sam. Zmiana: `content/bron/artefakty/krwiopijca.md` i kod broni.
 - **Inny koszt działania** (Przemowa, Bez Słów, Odruch i inne ulgi): ulga bez warunku zaznacza się sama, a gracz
   może ją odznaczyć; ulga z warunkiem („po Przygotowaniu”, „na końcu tury”) czeka na zaznaczenie. System liczy
   wykonania działania w turze, a nie użyte ulgi: gdy gracz odznaczy Przemowę przy pierwszym Okrzyku, drugi Okrzyk nie
@@ -266,15 +266,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   przedmioty z nazwą, ceną i pochodzeniem, z liczbą sztuk. Strona nie opisuje ziół, więc etap 7.4 czeka na autora.
 - **Wierzchowce i pojazdy** to zwykłe przedmioty w schowku, a chody, Wytrzymałość i liczba koni są w opisie. Inna
   możliwość: osobny rodzaj przedmiotu z polami chodów, który podróż (etap 6) liczy sama. Zmiana:
-  `module/data/items.mjs`, `tools/pola.mjs` i pliki `content/przedmioty/wierzchowiec-*.md` i `pojazd-*.md`.
-- **Bez podfolderów w kompendiach broni i przedmiotów**: wierzchowce, pojazdy, Niezwykła Broń i artefakty leżą płasko
-  w `content/bron/` i `content/przedmioty/` (wierzchowce i pojazdy z przedrostkiem nazwy pliku), bo narzędzie
-  `import-tresci` nie zna podfolderów broni i przedmiotów. Inna możliwość: dopisać obsługę podfolderów
-  w `tools/import-tresci.mjs`, nazwy folderów w `NAZWY_PODFOLDEROW` (`tools/build-packs.mjs`) i przenieść pliki.
-  Zdecyduj przed najbliższym wydaniem: po nim przeniesienie zerwie powiązania w światach.
+  `module/data/items.mjs`, `tools/pola.mjs` i pliki `content/przedmioty/wierzchowce/` i `pojazdy/`.
 - **Dusiwo ze Stalowłosia** atakuje Walką Wręcz z Siłą („Wykonaj Atak Wręcz (Walka Wręcz)”). Inna możliwość: Broń
   Lekka ze Zręcznością jak Sztylet, a Walkę Wręcz gracz wybiera dzięki rodzajowi Krótka. Zmiana:
-  `content/bron/dusiwo-ze-stalowlosia.md`.
+  `content/bron/niezwykla/dusiwo-ze-stalowlosia.md`.
 - **Kaczątko** to tarcza w `content/pancerze/` (jak Puklerz); rzut nim gracz liczy sam. Inna możliwość: dodatkowo
   broń „Kaczątko” z 2 obrażeniami Ogłuszającymi. Zmiana: nowy plik w `content/bron/`.
 - **Literówki ze strony.** Opisy broni są słowo w słowo, razem z literówkami (lista w `docs/PYTANIA-DO-AUTORA.md`,

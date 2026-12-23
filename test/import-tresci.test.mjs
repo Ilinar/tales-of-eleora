@@ -37,11 +37,30 @@ test("cała treść projektu: plik → wpis → plik daje te same dane", () => {
     const po = dokument(sciezka, rozbierz(p.tresc));
     assert.deepEqual(doPorownania(po), doPorownania(d), sciezka);
     assert.deepEqual(p.ostrzezenia.filter(o => !/z chwili zapisu|z karty postaci/.test(o)), [], sciezka);
-    // Typ, atut z podfolderu (Szkoły Fechtunku) i bestia z folderu grupy: import trafia do istniejącego pliku po nazwie, nie po folderze.
-    if (d.type !== "typ" && !sciezka.startsWith("atuty/szkoly-fechtunku/") && !sciezka.startsWith("bestiariusz/")) assert.equal(p.folder, path.posix.dirname(sciezka), sciezka);
+    // Typ, atut z podfolderu (Szkoły Fechtunku), bestia z folderu grupy oraz broń i przedmiot z podfolderu (Artefakty,
+    // Wierzchowce…): import trafia do istniejącego pliku po nazwie, nie po folderze.
+    const poNazwie = d.type === "typ" || sciezka.startsWith("atuty/szkoly-fechtunku/") || sciezka.startsWith("bestiariusz/")
+      || /^(bron|przedmioty)\/[^/]+\//.test(sciezka);
+    if (!poNazwie) assert.equal(p.folder, path.posix.dirname(sciezka), sciezka);
     ile++;
   }
   assert.ok(ile > 300);
+});
+
+test("broń i przedmiot z podfolderu: import poprawia plik w jego podfolderze, a nowy wpis trafia do folderu głównego", t => {
+  const dir = katalog(t);
+  const zrodla = ["bron/artefakty/krwiopijca.md", "przedmioty/wierzchowce/kuc-cyntianski.md"];
+  for (const s of zrodla) {
+    fs.mkdirSync(path.join(dir, path.dirname(s)), { recursive: true });
+    fs.copyFileSync(path.join(TRESC, s), path.join(dir, s));
+  }
+  const wpisy = zrodla.map(s => dokument(s, rozbierz(fs.readFileSync(path.join(TRESC, s), "utf8"))));
+  const r = importuj(eksport(...wpisy), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  assert.deepEqual(r.bezZmian.sort(), [...zrodla].sort());
+  const nowy = { ...wpisy[0], name: "Krwiopijca Druga" };
+  const r2 = importuj(eksport(nowy), { tresc: dir });
+  assert.deepEqual(r2.zapisane, ["bron/krwiopijca-druga.md"]);
 });
 
 test("POLA_ZAWSZE zgadza się z wartościami domyślnymi modeli danych", async () => {

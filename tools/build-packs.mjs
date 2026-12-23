@@ -51,6 +51,12 @@ const FOLDER_W_KOMPENDIUM = { plemiona: "Plemiona", stany: "Stany" };
 const NAZWY_PODFOLDEROW = {
   ...Object.fromEntries(Object.values(RODZAJE_RECEPTUR).map(r => [`receptury/${r.folder}`, r.nazwaFolderu])),
   "atuty/szkoly-fechtunku": "Szkoły Fechtunku",
+  // Broń i przedmioty: podfoldery według części rozdziału o ekwipunku na stronie zasad.
+  "bron/niezwykla": "Niezwykła Broń",
+  "bron/artefakty": "Artefakty",
+  "przedmioty/artefakty": "Artefakty",
+  "przedmioty/wierzchowce": "Wierzchowce",
+  "przedmioty/pojazdy": "Pojazdy",
   ...Object.fromEntries(Object.entries(GRUPY_SLOW).map(([k, g]) => [`arkana/${k}`, g.nazwaFolderu])),
   [`arkana/${FOLDER_FORMUL.folder}`]: FOLDER_FORMUL.nazwaFolderu
 };
