@@ -1,22 +1,39 @@
 **Przed aktualizacją zrób kopię świata.**
 
 Nowe w tej wersji:
-- **Okrzyk trwa do końca rundy, tak jak w zasadach:** znika z wszystkich celów na początku następnej tury tego, kto
-  krzyknął. Wcześniej każdy cel tracił go na koniec swojej tury.
-- **Pole „Kończy się”** w części „Efekt nakładany na cel” mówi, czyja tura liczy czas efektu: na koniec tury celu (tak
-  jak dotąd), na początku następnej tury tego, kto użył (okrzyki mają to od razu), albo na koniec tury tego, kto użył
-  („do końca twojej tury”). Na karcie widać, do kiedy efekt trwa.
-- **Martwej postaci nie usuwajcie z inicjatywy:** jej tury dalej kończą nałożone przez nią okrzyki i efekty. Jeśli MG usunie
-  ją z walki, czas efektów liczą tury celów.
+- **Zdolności z poziomów typów działają w Foundry:** Wojownik, Łotr, Strzelec, Kawalerzysta, Herold, Alchemik
+  z Drogami Mazari, Władca Bestii i cechy plemion. Premie pojawiają się w oknach rzutu, a akcje i reakcje są przyciskami
+  na zakładce Bitwa. Czego system nie liczy, mówi dopisek „W Foundry: …” przy zdolności.
+- **Mapa:** okna ataku i obrony same zaznaczają flankę, sąsiedztwo i Osaczenie z położenia żetonów i ostrzegają o celu
+  poza zasięgiem. Pył, Oliwy, Petardy, Miny, Sztandar oraz zionięcia kładzie się na mapie jako obszary.
+- **Bestiariusz:** 43 bestie z Księgi Bestii.
+- **Zwierzęcy Towarzysze:** Władca Bestii przeciąga bestię na ramkę w zakładce Archetyp i wydaje jej Komendy z zakładki
+  Bitwa.
+- **Magia:** karta śledzi Koncentrację i Zerwanie zaklęcia. Doszły Arkana (Słowa Mocy i Formuły) i pierwsze wzory Wiary
+  (Inwokacje i Litanie).
+- **Okrzyki:** 20 okrzyków, a atut z okrzykiem sam dodaje go do karty.
+- **Atuty z wariantami** (np. Sprawność Bojowa, Kalectwo): po przeciągnięciu na postać okno pyta, który wariant dodać.
+- **Pomyłkę w czacie można cofnąć:** kliknięty przycisk obrażeń albo stanu zmienia się w napis „Zadano…”, a prawy klik
+  na tym napisie cofa obrażenia i stany. Cofa MG i ten, kto kliknął.
+- **Poprawki zasad według podręcznika:** premie tarcz, Atak Okazyjny z atutów zużywa Reakcję, Łaknienie Krwi, Maść
+  z Zakrzypu w oknie Odpoczynku, odległości liczone w metrach także na scenie w stopach i inne.
 
-Nowości tej wersji i wersji 0.10.0 sprawdził automat w Foundry. Zgłaszajcie wszystko, co działa inaczej niż przy stole.
-Co jest, co sprawdzić i jak zgłaszać błędy:
+Prawie wszystko z tej listy sprawdził automat w Foundry. Cofania prawym klikiem i ostatnich poprawek zasad (Łaknienie
+Krwi, Maść z Zakrzypu, metry na scenie w stopach, samoczynne nakładanie zaklęć) automat jeszcze nie sprawdził.
+Zgłaszajcie wszystko, co działa inaczej niż przy stole. Co jest, co sprawdzić i jak zgłaszać błędy:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
 
 ## Aktualizacja
 1. Ekran startowy Foundry → **Systemy gry** → przy Tales of Eleora kliknij **Aktualizuj**.
 2. Na zakładce z modułami zaktualizuj też **Tales of Eleora: Podręcznik**. Jeśli go jeszcze nie masz (wersja 0.3.1
    i starsze), zainstaluj go i włącz w świecie (kroki 4 i 5 niżej).
+
+Jeśli aktualizujesz z wersji 0.10.1 albo starszej:
+- **Postacie:** przeciągnij archetyp, typ i plemię z kompendium na kartę jeszcze raz i potwierdź zastąpienie, bo
+  dopiero wtedy dostaną nowe zdolności. Po zamianie plemienia sprawdź ekwipunek i umiejętności.
+- **Atuty, broń i bestie,** które już leżą na kartach i scenach, zostają w starej wersji. Usuń je i przeciągnij jeszcze
+  raz z kompendium. Tarcze poprawiają się same.
+- **Atut z okrzykiem** (np. Pomoc): usuń atut i dodaj go jeszcze raz, żeby postać dostała okrzyk.
 
 Jeśli aktualizujesz z wersji 0.7.0 albo starszej: postać, która ma już plemię, nie dostanie sama cech i przedmiotów. Żeby je dodać, usuń plemię z karty i wybierz je jeszcze raz.
 Khar i Luborianin dostaną wtedy też swoją broń. Jeśli już ją mają, usuń zbędną sztukę.

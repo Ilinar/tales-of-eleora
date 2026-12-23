@@ -1,8 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: po wersji 0.10.1 (jeszcze niewydane): zdolności typów, mapa, preparaty i początek magii
-(część „Zdolności typów, mapa i magia” niżej), poprawki zasad według podręcznika
-(część „Poprawki zasad według podręcznika” niżej) · wersja 0.10.1: okrzyk trwa do początku następnej tury krzyczącego, wybór, czyja tura liczy czas efektu;
+Ostatnia aktualizacja: 23 grudnia 2026 · wersja 0.11.0: zdolności typów, mapa i obszary, Bestiariusz, Zwierzęcy Towarzysze,
+Arkana i Wiara, cofanie prawym klikiem, poprawki zasad według podręcznika; w 0.10.1 okrzyk trwa do początku następnej tury krzyczącego, wybór, czyja tura liczy czas efektu;
 w 0.10.0 efekt nakładany na cel rośnie z wynikiem, Kość Heroizmu w menu rzutu;
 w 0.9.0 lista z kompendium po kliknięciu „+”, atuty zmieniające początek gry;
 w 0.8.0 cechy i przedmioty plemienia, krok „Ekwipunek” w kreatorze,
@@ -58,7 +57,7 @@ rosnący ze Wzmocnieniami zaklęcia automat sprawdził po wersji 0.10.1.
 **Wersja 0.10.1, sprawdzona automatem w Foundry:** okrzyk trwa do początku następnej tury tego, kto krzyknął, a w każdym
 efekcie nakładanym da się wybrać, czyja tura liczy czas.
 
-**Zmiany po wersji 0.10.1, sprawdzone automatem w Foundry 23 grudnia 2026:** atuty, poprawki zasad według podręcznika,
+**Wersja 0.11.0, sprawdzona automatem w Foundry 23 grudnia 2026:** atuty, poprawki zasad według podręcznika,
 cały Bestiariusz, Zwierzęcy Towarzysze, mapa (flanka, zasięg, heksy, scena bez siatki), zdolności typów, magia
 (Koncentracja, Zerwanie, Arkana, Wiara), kompendia i zapis do pliku dla Podręcznika. Automat znalazł jeden błąd:
 ramka „Zwierzęcy Towarzysze” nie odświeżała się po kliknięciu „Nadaj prawa właściciela”. Jest już poprawiony.
@@ -1055,15 +1054,14 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - Atutów, których nie da się opisać dostępnymi efektami (znaczniki na celach, efekty na początek
   lub koniec tury). Na razie są opisem. Dotyczy to też większości atutów magicznych: system nie liczy Mocy emocji,
   Słów, Intencji, Projekcji ani obrażeń zaklęć. Opisy atutów magicznych pochodzą sprzed przebudowy magii przez autora.
-- Zasad magii Arkanów (składanie formuł ze Słów Mocy), Wiary, Dzikiej Magii i Emanacji. Zaklęcia można już
-  wpisywać i rzucać jak na Roll20.
+- Dzikiej Magii i Emanacji oraz części Słów Mocy Arkanów i wzorów Wiary. Zaklęcia można już wpisywać i rzucać jak
+  na Roll20.
 - Reakcji „Oddanie inicjatywy”. Na razie MG może ręcznie przestawić kolejność w trackerze.
 - Skryptów z Roll20 (np. portretu na żeton). Pasek Zdrowia tokena bierze dane z karty.
 
 ## Plan
 
-- **Teraz:** testy wersji 0.10.1 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
+- **Teraz:** testy wersji 0.11.0 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
   z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
-- **Etap 4:** magia Arkanów, czyli składanie formuł ze Słów Mocy.
-- **Etap 5:** magia Wiary oraz Dzika Magia i Emanacje.
+- **Etapy 4 i 5:** reszta Słów Mocy Arkanów i wzorów Wiary, potem Dzika Magia i Emanacje.
 - **Etap 7:** działające zdolności typów i archetypów razem z atutami (m.in. Eksperyment w magii).
