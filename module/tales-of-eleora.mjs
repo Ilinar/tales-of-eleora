@@ -24,6 +24,7 @@ import { podepnijRane } from "./czat/rana.mjs";
 import { wczytajPodstawoweAkcje } from "./walka/zdolnosci.mjs";
 import { zarejestrujEfektyCzasowe, podepnijNakladanie, zarejestrujHookiEfektow } from "./walka/efekty-czasowe.mjs";
 import { zarejestrujObszary, podepnijObszar } from "./walka/obszary.mjs";
+import "./walka/obszary-petardy.mjs";
 import { zarejestrujPamiec } from "./walka/pamiec.mjs";
 import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi, odnowWiez } from "./walka/towarzysze.mjs";
 import { zarejestrujMagie, podepnijSkutekMagii } from "./walka/magia.mjs";

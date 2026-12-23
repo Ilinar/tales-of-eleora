@@ -103,7 +103,9 @@ export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty
   // Mordercze Tempo (Stalomiot): kolejna akcja Ataku za Reakcję, która nie jest Atakiem Okazyjnym.
   "Mordercze Tempo": "atakZaReakcje",
   // Pogoń (Turak): test Sterowania, potem Atak Okazyjny w ramach tej samej Reakcji (walka/zdolnosci.mjs → pogon).
-  "Pogoń": "pogon" };
+  "Pogoń": "pogon",
+  // Boom! (Saper, Opóźniony zapłon): wybór Miny postaci i karta wybuchu (walka/obszary-petardy.mjs → boom).
+  "Boom!": "boom" };
 
 /**
  * Pozycja listy akcji z efektu „reakcja”: nazwa (z efektu albo atutu), koszt i wbudowane działanie.

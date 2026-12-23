@@ -10,4 +10,4 @@ Ta petarda Odpycha (wymusza ruch od miejsca trafienia) wszystkich w zasięgu o:<
 
 Narzędzia: Kociołek<br>Reagenty: 5x Czarnych Proch
 
-*W Foundry: przesuń żetony ręcznie.*
+*W Foundry: po położeniu obszaru karta wybuchu wypisuje, kto stoi w której strefie. Przesuń żetony ręcznie.*

@@ -325,3 +325,19 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Kto widzi i kto zmienia obszar.** Każdy obszar widzą wszyscy (także Minę), a „+1 runda” i „Usuń” może kliknąć ten,
   kto położył obszar, właściciele postaci i MG. Inna możliwość: Mina widoczna tylko dla MG i Sapera. Zmiana:
   `module/walka/obszary.mjs`, `polozObszar` (pole `visibility` Regionu).
+- **Potężny Wybuch** (Saper, poziom 8): strona nie mówi, o ile rosną strefy. Przyjęte: +1 m do każdej strefy Petardy
+  i Miny (1, 2, 3 m → 2, 3, 4 m); Race bez zmian. Inna możliwość: każda strefa razy dwa. Zmiana: efekt
+  `statystyka: strefyPetardy` w `content/archetypy/alchemik/saper.md`.
+- **Akademia w Żagwi** daje „Zadaj 1 bez Pancerza” tylko wtedy, gdy obszar położono z karty rzutu preparatem albo
+  wybuchła Mina, a nie po kliknięciu „+” w panelu „Obszary na mapie”. Istota, w którą celowano, może dostać ten punkt
+  dwa razy (z karty ataku i z karty wybuchu); system tego nie pilnuje, mówi o tym dopisek atutu. Zmiana:
+  `module/walka/obszary-petardy.mjs`.
+- **Zostaw Minę** (Saper, poziom 2) nie zużywa akcji, bo dobycie Petardy liczy gracz; odejmuje 1 sztukę. „Rzuć jako
+  Minę” (poziom 5) można wybrać także przy rzucie w cel. Zmiana: `module/walka/preparaty.mjs`, `wyborPetardy`.
+- **Premia Miny +2 w strefie 1** ma typ obrażeń z receptury (bez obrażeń w recepturze: Fizyczne) i działa też przy
+  petardach, które same obrażeń nie zadają. Zmiana: `module/rules/wybuch.mjs`, `obrazeniaWStrefie`.
+- **Mina na polu postaci** jest najpierw przypięta do jej żetonu i od razu odpinana; odpina ją tylko ten, kto ma prawo
+  zmieniać obszar (zwykle właściciel). Inaczej Mina zostaje przypięta i chodzi za żetonem, a MG odpina ją ręcznie.
+- **Strefy z różnym działaniem**: Bomba Błyskowa i Petarda Ogłuszająca (poziom 5) mają osobne „Nałóż” dla każdej strefy
+  z czasem 3, 2 i 1 tura; Bomba Jadowa zadaje Zatrucie jako obrażenia rosnące z siłą 5, 4 i 3 (pole „Ile razy”).
+  Zmiana: pole `wybuch` w recepturze.

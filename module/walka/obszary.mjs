@@ -340,7 +340,9 @@ export function daneObszarow(aktor) {
     const rozmiar = f.strefy?.length ? `${f.strefy.join(" / ")} m` : `${f.metry} m`;
     const czas = f.tury > 0 ? F("EL.Efekt.ileTur", { ile: f.tury }) : L("EL.Obszar.bezCzasu");
     return { id: r.id, nazwa: r.name, rodzaj: cfg.etykieta ? L(cfg.etykieta) : f.rodzaj, kolor: r.color?.css ?? cfg.kolor ?? "", rozmiar, czas,
-      zrodlo: f.zrodlo, maNakladanie: (f.nakladanie?.length ?? 0) > 0, przypiety: !!r.attachment?.token };
+      zrodlo: f.zrodlo, maNakladanie: (f.nakladanie?.length ?? 0) > 0, przypiety: !!r.attachment?.token,
+      // Mina: przycisk „Wybuch” (walka/obszary-petardy.mjs → wybuchMiny).
+      mina: f.rodzaj === "mina" };
   });
 }
 

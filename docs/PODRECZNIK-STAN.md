@@ -761,9 +761,9 @@ Przycisk Ataku Okazyjnego na karcie ataku widzi każdy gracz; sąsiedztwa i Przy
 - [ ] Alchemik/Piroman, poziom 7 – Niebezpieczna Mieszanka (`content/archetypy/alchemik/piroman.md`)
 - [ ] Alchemik/Piroman, poziom 8 – Niegasnące Płomienie (`content/archetypy/alchemik/piroman.md`)
 - [ ] Alchemik/Piroman, poziom 9 – Pożar (`content/archetypy/alchemik/piroman.md`)
-- [ ] Alchemik/Saper, poziom 2 – Mina (`content/archetypy/alchemik/saper.md`)
-- [ ] Alchemik/Saper, poziom 5 – Opóźniony zapłon (`content/archetypy/alchemik/saper.md`)
-- [ ] Alchemik/Saper, poziom 8 – Potężny Wybuch (`content/archetypy/alchemik/saper.md`)
+- [x] Alchemik/Saper, poziom 2 – Mina (`content/archetypy/alchemik/saper.md`)
+- [x] Alchemik/Saper, poziom 5 – Opóźniony zapłon (`content/archetypy/alchemik/saper.md`)
+- [x] Alchemik/Saper, poziom 8 – Potężny Wybuch (`content/archetypy/alchemik/saper.md`)
 
 ## Kandydaci do nowego kodu z etapu 4
 

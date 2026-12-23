@@ -864,7 +864,10 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * - `pelnaMoc`: Petardy przebijają 1 punkt Pancerza (Saper);
  * - `zmylka`: pozycja listy akcji to rzut Petardą; trafieni są Zaskoczeni do końca twojej tury (przycisk „Nałóż”, Saper);
  * - `bombardowanie`: drugie trafienie Petardą w rundzie daje na karcie przycisk Powalenia (Saper);
- * - `akademiaZagwi`: trafienie preparatem zadaje osobne 1 Obrażenie Fizyczne bez Pancerza (atut Akademia w Żagwi).
+ * - `mina`: przy „Rzuć” Petardą wybór „Zostaw Minę na swoim polu” (obszar Miny, walka/obszary-petardy.mjs, Saper);
+ * - `opoznionyZaplon`: przy „Rzuć” Petardą wybór „Rzuć jako Minę”; Miny zadają +2 obrażenia w strefie 1 (Saper);
+ * - `akademiaZagwi`: trafienie preparatem zadaje osobne 1 Obrażenie Fizyczne bez Pancerza, a karta wybuchu Oliwy, Pyłu
+ *   i Petardy ma „Zadaj 1 bez Pancerza” dla każdego w obszarze (atut Akademia w Żagwi).
  * Ataki specjalne (walka/atak.mjs; podpowiedź celów z mapy, cele wskazuje gracz):
  * - `mlyniec`: atak z ramki na wszystkich w zasięgu broni białej, także sojuszników (Berserker);
  * - `szpica`, `przeszywajacePchniecie`: atak z ramki na wszystkich na linii od ciebie przez pierwszy cel w zasięgu
@@ -962,6 +965,8 @@ export const SKRYPTY_ATUTOW = {
   pelnaMoc: { etykieta: "EL.Atut.skrypty.pelnaMoc" },
   zmylka: { etykieta: "EL.Atut.skrypty.zmylka" },
   bombardowanie: { etykieta: "EL.Atut.skrypty.bombardowanie" },
+  mina: { etykieta: "EL.Atut.skrypty.mina" },
+  opoznionyZaplon: { etykieta: "EL.Atut.skrypty.opoznionyZaplon" },
   akademiaZagwi: { etykieta: "EL.Atut.skrypty.akademiaZagwi" },
   mlyniec: { etykieta: "EL.Atut.skrypty.mlyniec" },
   szpica: { etykieta: "EL.Atut.skrypty.szpica" },

@@ -10,9 +10,11 @@ czasowy:
   stany:
     - stan: podpalenie
       rosnie: true
+wybuch:
+  razy: [4, 3, 2]
 ---
 Ta petarda Podpala wszystkich w zasięgu:<br>1 – 4<br>2 – 3<br>3 – 2
 
 Narzędzia: Kociołek<br>Reagenty: 2x Czarny Proch, 2x Kwiat Ognistego Ziela
 
-*W Foundry: przy „Nałóż” wpisz liczbę z obszaru celu.*
+*W Foundry: po położeniu obszaru karta wybuchu ma osobne „Nałóż” dla każdej strefy, z poziomem Podpalenia tej strefy.*

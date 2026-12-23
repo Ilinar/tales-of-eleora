@@ -56,7 +56,8 @@ export const POLA = {
   stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" },
     umiejetnosci: { typ: "umiejetnosci" }, wyborPoziom: liczba, wyborUmiejetnosci: lista(UMIEJETNOSCI) },
   zaklecie: { typMagii: tekst, poziom: liczba, trudnosc: liczba, wzmocnienia: liczba, mod: liczba, czasowy: { typ: "czasowy" } },
-  receptura: { rodzaj: wybor(RODZAJE_RECEPTUR), poziom: liczba, zatrucie: liczba, ilosc: liczba, cena: tekst, czasowy: { typ: "czasowy" } },
+  // `wybuch`: liczby stref Petardy (rules/wybuch.mjs, sprawdzWybuch niżej).
+  receptura: { rodzaj: wybor(RODZAJE_RECEPTUR), poziom: liczba, zatrucie: liczba, ilosc: liczba, cena: tekst, czasowy: { typ: "czasowy" }, wybuch: { typ: "wybuch" } },
   okrzyk: {
     atrybut: wybor(ATRYBUTY), umiejetnosc: { ...wybor(UMIEJETNOSCI), pusty: true },
     wymagane: liczba, auto: liczba, przeciw: { typ: "wybor", opcje: ["hart"], pusty: true }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("okrzyk") }
@@ -145,6 +146,7 @@ function sprawdzPole(klucz, def, wartosc) {
       return String(wartosc);
     }
     case "czasowy": return sprawdzCzasowy(wartosc, def);
+    case "wybuch": return sprawdzWybuch(wartosc);
     case "czasowePoziomow": return sprawdzCzasowePoziomow(wartosc);
     case "skryptyPoziomow": return sprawdzWpisyPoziomow(wartosc, WPISY_POZIOMOW.skrypty);
     case "warunkiPoziomow": return sprawdzWpisyPoziomow(wartosc, WPISY_POZIOMOW.warunki);
@@ -525,6 +527,40 @@ function sprawdzPoczatek(wartosc) {
     if (wynik[pole]) for (const k of kwoty) wynik[k] ??= 0;
   }
   return wynik;
+}
+
+export const POLA_WYBUCHU = ["obrazenia", "typ", "penetracja", "razy", "tury"];
+/** Typy obrażeń wybuchu: te, które odejmują Zdrowie (Fizyczne i Ogłuszające). */
+const TYPY_WYBUCHU = ["fizyczne", "obuchowe"];
+
+/**
+ * Wybuch Petardy (pole receptury „wybuch”, rules/wybuch.mjs): liczby dla stref 1, 2 i 3. Każda z list „obrazenia”,
+ * „razy” i „tury” to jedna liczba (ta sama w każdej strefie) albo lista do trzech liczb, np. [6, 5, 4].
+ * „typ”: fizyczne (domyślnie) albo obuchowe; „penetracja”: punkty Pancerza, które wybuch przebija.
+ * „razy” mnoży część efektu z „rosnie: true” w polu „czasowy”, a „tury” zmienia czas tego efektu w strefie.
+ */
+function sprawdzWybuch(wartosc) {
+  if (typeof wartosc !== "object" || wartosc === null || Array.isArray(wartosc)) {
+    throw new Error("pole „wybuch” musi mieć pod sobą wcięte wiersze, np. „  obrazenia: [6, 5, 4]”");
+  }
+  const zle = Object.keys(wartosc).find(k => !POLA_WYBUCHU.includes(k));
+  if (zle) throw new Error(`wybuch: nieznane pole „${zle}”. Dozwolone: ${POLA_WYBUCHU.join(", ")}`);
+  const liczbyStref = k => {
+    const v = wartosc[k];
+    if (v === undefined || v === null) return [];
+    const l = Array.isArray(v) ? v : [v];
+    if (l.length > 3 || l.some(x => !Number.isInteger(x) || x < 0)) {
+      throw new Error(`wybuch: „${k}” to jedna liczba całkowita (co najmniej 0) albo lista do trzech takich liczb, np. [6, 5, 4] (jest: ${JSON.stringify(v)})`);
+    }
+    return l;
+  };
+  const typ = wartosc.typ ?? "fizyczne";
+  if (!TYPY_WYBUCHU.includes(typ)) throw new Error(`wybuch: nieznany typ „${typ}”. Dozwolone: ${TYPY_WYBUCHU.join(", ")}`);
+  const penetracja = wartosc.penetracja ?? 0;
+  if (!Number.isInteger(penetracja) || penetracja < 0) throw new Error(`wybuch: „penetracja” musi być liczbą całkowitą, co najmniej 0 (jest: ${JSON.stringify(penetracja)})`);
+  const w = { obrazenia: liczbyStref("obrazenia"), typ, penetracja, razy: liczbyStref("razy"), tury: liczbyStref("tury") };
+  if (!w.obrazenia.length && !w.razy.length && !w.tury.length) throw new Error("wybuch: podaj „obrazenia”, „razy” albo „tury”, bo bez nich wybuch nic nie zmienia");
+  return w;
 }
 
 const POLA_CZASOWEGO = ["nazwa", "tury", "koniec", "coIle", "efekty", "stany", "obrazenia"];

@@ -144,6 +144,19 @@ function czasowyDoPliku(c, domyslny = "turaCelu") {
   return w;
 }
 
+/** Wybuch Petardy (receptura): tylko podane liczby; lista z jedną liczbą wraca jako jedna liczba. Pusty: bez pola. */
+function wybuchDoPliku(v) {
+  if (!v || typeof v !== "object") return undefined;
+  const liczby = l => lista(l).length === 1 ? l[0] : lista(l);
+  const w = {};
+  if (lista(v.obrazenia).length) w.obrazenia = liczby(v.obrazenia);
+  if (v.typ && v.typ !== "fizyczne") w.typ = v.typ;
+  if (v.penetracja) w.penetracja = v.penetracja;
+  if (lista(v.razy).length) w.razy = liczby(v.razy);
+  if (lista(v.tury).length) w.tury = liczby(v.tury);
+  return w.obrazenia !== undefined || w.razy !== undefined || w.tury !== undefined ? w : undefined;
+}
+
 /** Umiejętności startowe do pliku: { umiejętność: poziom }. Wpisana dwa razy: liczy się wyższy poziom. */
 function umiejetnosciDoPliku(v) {
   const u = {};
@@ -188,6 +201,7 @@ function naglowekZPol(typ, s) {
           // Plemię: efekty cech do wyboru z polem „opcja” (nazwa cechy); cecha na postaci ma przełącznik sytuacji.
           ...(def.plemie ? lista(s.wybory).flatMap(w => lista(w.opcje).flatMap(o => lista(o.efekty).map(e => ({ ...efektDoPliku(e, { cecha: true }), opcja: o.nazwa })))) : [])];
     } else if (def.typ === "czasowy") v = czasowyDoPliku(v, def.koniec);
+    else if (def.typ === "wybuch") v = wybuchDoPliku(v);
     // Archetyp i typ: efekt nakładany na cel i skrypt z każdego poziomu (także drogi), który go ma, z numerem poziomu
     // („coIle” liczy tylko atak bronią albo atutem). Numer i droga idą na początek wpisu, żeby plik dało się czytać.
     else if (def.typ === "czasowePoziomow") {
