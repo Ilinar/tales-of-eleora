@@ -348,6 +348,20 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 39. **Nazwy formuł**: nagłówek „Formuła Rarogona”, a tekst „Formuła Rarogdara”; u Zielonych Magów „Formuły Dziewann”
     i niżej „Formuła Dziewanny”; słowo „Na imię” z małej litery, choć inne Alokacje mają dużą („Na Kogoś”). Przyjęte:
     nazwy z nagłówków, pisownia ze strony.
+40. **Ściana**: Wzmocnienie ma słowo w słowo opis z Wgniecenia („wymusza na celu ruch o 5 metrów w dół…”). Jak
+    działa Wzmocnienie Ściany? Przyjęte: tylko opis.
+41. **Przerażenie** (Intencja Umysłu): brak „Rodzaj: Zaklęcie Umysłu”. Czy cel dostaje stan Przerażenie, skoro słowo
+    każe użyć reakcji Ucieczki, a stan akcji Ruchu? Przyjęte: bez rodzaju zaklęcia i bez stanu, tylko opis.
+42. **Uchwyt**: czy cel jest Unieruchomiony (stan z karami) i czym się wyzwala, Hartem czy Siłą i Zręcznością?
+    Przyjęte: tylko opis.
+43. **Chwyt**: czy „siła Unieruchomienia” to Trudność Wyzwolenia, czy poziom stanu? Przyjęte: Trudność Wyzwolenia,
+    stan na poziomie 1.
+44. **Rozszarpanie**: czy przy każdej aktywacji Pancerz odejmuje się osobno? Przyjęte: obrażenia obu aktywacji się
+    sumują, Pancerz odejmuje się raz.
+45. **Wybuch**: czy wybuchająca istota też dostaje 3 obrażenia i czy postać obok kilku wybuchów dostaje obrażenia od
+    każdego? Przyjęte: obrażenia dostaje cel, sąsiadów rozlicza MG.
+46. **Sanktuarium**: jakiego typu są obrażenia za brakujące sukcesy? Przyjęte: tylko opis.
+47. **Zaciśnięcie**: jakim testem się wyzwala? Przyjęte: MG wybiera test.
 
 ## Archetypy, typy i plemiona na stronie
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość
@@ -553,6 +567,10 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 - **Literówki w Arkanach**: Zamknięcie „to ukończenia”; Podtrzymanie i Multiplikacja „wykonałeś inkantowałeś”,
   Podtrzymanie „potrzymać”; Na Dłoń „Ta słowo alokacji”; Wygaszenie, Wzmocnienie i Otwarcie „To Wolne Słowa”.
   W kompendium są słowo w słowo.
+- **Literówki w Intencjach**: „przesuną” zamiast „przesunąć” (Odrzucenie, Przyciągnięcie, Wystrzał, Kontrola, Uchwyt,
+  Przeniesienie); Przeniesienie „cel bądź o dodatkowe”; Nacisk i Bariera „do końcu rundy”; Zmiażdżenie „bonus wraca
+  bo następnym”; Rozproszenie „staje zostaje rozproszony”, „otrzymywać karę”; Spojrzenie „pozwala w spojrzeć”; Wizja
+  „2 sukces”; Intencje Destrukcji „2 punkt”, „5 punkt”, „10 punkt”. W kompendium są słowo w słowo.
 
 ### Księga Bestii
 - **Bloki niezgodne ze wzorami**: Utopiec, Dorosła Kikimora i Królowa Kikimor (pozycje w części „Księga Bestii”).

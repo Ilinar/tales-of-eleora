@@ -19,6 +19,14 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   słowa formuły (`module/walka/arkana.mjs`).
 - **Wygaszenie** jest w dwóch grupach (Intencje Destrukcji i Słowa Formuły), więc na liście słów są dwa wpisy o tej
   nazwie. Inna możliwość: jeden plik. Zmiana: `content/arkana/`.
+- **Czas działania Intencji bez czasu na stronie**: Uniesienie i Wystrzał do końca rundy, jak Nacisk i Bariera;
+  Zmiażdżenie, Wygaszenie, Wgniecenie, Zaciśnięcie, Chwyt i Słowa Umysłu bez limitu tur (gracz usuwa efekt po
+  Wyzwoleniu albo walce); znaczniki Trzaśnięcia i Wytrącenia zdejmuje atak. Inna możliwość: Rozproszenie na 1 turę
+  jak u Zwiadowcy. Zmiana: pola `tury` i `koniec` w plikach `content/arkana/intencje-*/`.
+- **Intencje bez działania w systemie**: Wymuszone Poruszanie (Odrzucenie, Przyciągnięcie, Kontrola, Przeniesienie),
+  zdejmowanie Zatrucia (Zniszczenie Trucizny), stan nakładany na początku każdej tury celu (Rozproszenie Umysłu)
+  i Trudność Wyzwolenia przy efekcie zostają opisem. Inna możliwość: nowe pola efektu nakładanego
+  (`module/walka/efekty-czasowe.mjs`).
 - **Skutki porażki i Zerwania dla rzucającego** (obrażenia za nieudane słowo, 3 obrażenia Zerwania, Zmęczenie
   Świętokradztwa, Wybuch Mocy): wybrano przycisk na karcie czatu („Przyjmij obrażenia”, „Przyjmij Zmęczenie”, „Rzuć
   na Wybuch Mocy”), więc MG może go pominąć. Inna możliwość: system nakłada je sam. Zmiana: `module/walka/magia.mjs`

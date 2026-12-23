@@ -26,7 +26,8 @@ etapu 5 całą magię.
 - [x] Etap 5.1: wspólne zasady magii
 - [x] Etap 5.2a: Arkana: kod (typy Słowo Mocy i Formuła, sekcja Arkana na karcie, narzędzie `magia-ze-strony`)
 - [x] Etap 5.2b: Arkana: 10 Formuł, Słowa Alokacji i Słowa Formuły
-- [ ] Etap 5.2c–f: Arkana: reszta Słów Mocy ze strony do `content/arkana/` (partie w `docs/MAGIA-PROJEKT.md`)
+- [x] Etap 5.2c: Arkana: Intencje (43 słowa)
+- [ ] Etap 5.2d–f: Arkana: reszta Słów Mocy ze strony do `content/arkana/` (partie w `docs/MAGIA-PROJEKT.md`)
 - [ ] Etap 5.3: Wiara (Litanie)
 - [ ] Etap 5.4: Dzika Magia, Emanacje, Bard
 - [ ] Etap 5.5: zdolności archetypów magicznych i atuty magiczne
