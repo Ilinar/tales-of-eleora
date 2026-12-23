@@ -317,7 +317,7 @@ wybuch:
 `atrybut` (zwykle `charyzma`), `umiejetnosc` (np. `perswazja`, `blef`, `zastraszanie`), `wymagane` (efekt liczy się
 za każde tyle sukcesów, zwykle 3), `auto` (sukcesy automatyczne), `przeciw: hart`, gdy okrzyk jest testem spornym
 przeciw Hartowi celu. `koszt: reakcja`, gdy to reakcja Okrzyku (Pomoc, Prowokacja); bez tego pola okrzyk zużywa Akcję.
-`przebicia: true`, gdy zasada mówi „za każde przebicie” (Omamienie, Przerażenie): w teście spornym efekt liczy się
+`przebicia: true` (razem z `przeciw: hart`), gdy zasada mówi „za każde przebicie” (Omamienie, Przerażenie): w teście spornym efekt liczy się
 z przebić każdego celu, czyli z tego, o ile sukcesów okrzyk pokonał jego Hart. Wtedy `wymagane` mówi, co ile przebić
 (`wymagane: 3` przy „za każde 3 przebicia”, `wymagane: 1` przy „za każde przebicie”). Karta w czacie pokazuje
 przebicia przy każdym celu. Wzór: `okrzyki/przerazajacy-ryk.md`.

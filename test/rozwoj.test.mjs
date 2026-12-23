@@ -219,7 +219,10 @@ test("okrzyki z atutów: atut dodaje swój okrzyk, usunięty atut go zabiera, r�
   assert.deepEqual(okrzykiZAtutow([atut("p", "Pomoc"), okrzyk("o1", "Pomoc", "p")]), { dodaj: [], usun: [] }, "już jest");
   assert.deepEqual(okrzykiZAtutow([okrzyk("o1", "Pomoc", "p"), okrzyk("o2", "Otucha")]), { dodaj: [], usun: ["o1"] }, "atutu nie ma, ręczny zostaje");
   assert.deepEqual(okrzykiZAtutow([atut("p", "pomoc "), okrzyk("o2", "Pomoc")]), { dodaj: [], usun: [] }, "postać ma już okrzyk o tej nazwie");
-  assert.deepEqual(okrzykiZAtutow([atut("p", "Przerażenie"), okrzyk("o1", "Pomoc", "p")]), { dodaj: [{ atut: "p", nazwa: "Przerażenie" }], usun: ["o1"] },
-    "atut zmienił okrzyk: stary znika, nowy dochodzi");
+  assert.deepEqual(okrzykiZAtutow([atut("p", "Przerażenie"), okrzyk("o1", "Pomoc", "p")], { zmieniony: "p" }),
+    { dodaj: [{ atut: "p", nazwa: "Przerażenie" }], usun: ["o1"] }, "atut zmienił okrzyk: stary znika, nowy dochodzi");
+  assert.deepEqual(okrzykiZAtutow([atut("p", "Pomoc"), okrzyk("o1", "Pomoc (Ala)", "p")]), { dodaj: [], usun: [] },
+    "okrzyk przemianowany przez gracza zostaje");
+  assert.deepEqual(okrzykiZAtutow([atut("p", ""), okrzyk("o1", "Pomoc", "p")]), { dodaj: [], usun: ["o1"] }, "atut nie daje już okrzyku");
   assert.deepEqual(okrzykiZAtutow([atut("a", "Pomoc"), atut("b", "Pomoc")]).dodaj, [{ atut: "a", nazwa: "Pomoc" }], "dwa atuty z tym samym okrzykiem: jeden okrzyk");
 });

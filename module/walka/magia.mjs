@@ -303,7 +303,8 @@ export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = null, p
 
   const atrybut = ATRYBUTY[o.atrybut] ? o.atrybut : "charyzma";
   const umiejetnosc = UMIEJETNOSCI[o.umiejetnosc] ? o.umiejetnosc : null;
-  const okrzyk = { wymagane: o.wymagane, auto: o.auto, ...(o.przebicia ? { przebicia: true } : {}) };
+  // Przebicia są tylko w teście spornym (przeciw Hartowi); bez niego okrzyk liczy Zaliczenia z sukcesów.
+  const okrzyk = { wymagane: o.wymagane, auto: o.auto, ...(o.przebicia && o.przeciw === "hart" ? { przebicia: true } : {}) };
   const co = [{ cel: "okrzyk" }, ...(pozycja ? [{ cel: "zdolnosc", nazwa: pozycja, grupa }] : [])];
   const nakladanie = [daneNakladania(aktor, item)].filter(Boolean);
   let obszar = null;

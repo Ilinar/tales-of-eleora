@@ -195,11 +195,16 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
     if (lista.some(x => x.klucz === klucz)) return;
     lista.push({ ...z, klucz, zrodlo, poziom, grupa, itemId, wywolanie: WYWOLANIA_ZDOLNOSCI[z.nazwa] ?? null, uzycie: null, ...reszta });
   };
-  // Atuty, których okrzyk jest na karcie (pole „okrzyk” atutu, postac/rozwoj.mjs): ich ramki Okrzyku zastępuje okrzyk.
+  // Ramkę Okrzyku atutu zastępuje okrzyk na karcie: dodany przez ten atut (pole „okrzyk”, postac/rozwoj.mjs) albo
+  // okrzyk o nazwie z pola „okrzyk” lub z ramki (dodany ręcznie, atut sprzed pola „okrzyk”).
   const zOkrzykiem = new Set(items.filter(i => i.type === "okrzyk" && i.system?.zrodlo).map(i => i.system.zrodlo));
+  const kluczNazwy = n => String(n ?? "").trim().toLocaleLowerCase("pl");
+  const nazwyOkrzykow = new Set(items.filter(i => i.type === "okrzyk").map(i => kluczNazwy(i.name)));
+  const okrzykZastepuje = (item, z) => z.koszt?.nazwa === "Okrzyku" && (zOkrzykiem.has(item.id)
+    || (item.type === "cecha" && (nazwyOkrzykow.has(kluczNazwy(item.system?.okrzyk)) || nazwyOkrzykow.has(kluczNazwy(z.nazwa)))));
   // `pomin`: nazwy ramek, które zastępuje efekt „komenda” (ramka Komendy w opisie nie robi drugiej pozycji).
   const zOpisu = (item, grupa, opcje = {}, pomin = new Set()) =>
-    zdolnosciZHtml(item.system?.opis).filter(z => !pomin.has(z.nazwa) && !(zOkrzykiem.has(item.id) && z.koszt?.nazwa === "Okrzyku"))
+    zdolnosciZHtml(item.system?.opis).filter(z => !pomin.has(z.nazwa) && !okrzykZastepuje(item, z))
       .forEach(z => dodaj(z, { zrodlo: item.name, grupa, itemId: item.id, ...opcje }));
   /** Atut albo zdolność: ramki z kosztem w opisie, koszt akcji (Akcje dodatkowe bestii) i efekty „reakcja” i „darmowe”. */
   const zEfektow = (item, grupa, opcje = {}) => {

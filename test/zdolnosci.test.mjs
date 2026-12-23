@@ -324,6 +324,19 @@ test("okrzyk z atutu: koszt z okrzyku, ramka Okrzyku atutu nie robi drugiej pozy
   assert.equal(z.Otucha.koszt.rodzaj, "akcja", "bez pola koszt: akcja Okrzyku");
 });
 
+test("okrzyk dodany ręcznie też zastępuje ramkę Okrzyku atutu o tej nazwie", () => {
+  const atut = (id, name, ramka, okrzyk = "") => ({ id, name, type: "cecha", system: { opis: markdown(ramka), efekty: [], okrzyk } });
+  const items = [
+    atut("p", "Pomoc", "> **Pomoc** (reakcja Okrzyku)\n> Wykonaj test Perswazji.", "Pomoc"),
+    // Atut sprzed pola „okrzyk”: pasuje nazwa ramki.
+    atut("r", "Przerażenie", "> **Przerażenie** (akcja Okrzyku)\n> Wykonaj test Zastraszania."),
+    { id: "op", name: "Pomoc", type: "okrzyk", system: { opis: "", koszt: "reakcja" } },
+    { id: "or", name: "Przerażenie", type: "okrzyk", system: { opis: "" } }
+  ];
+  const nazwy = zdolnosciPostaci({ items }).map(z => `${z.nazwa}:${z.grupa}`);
+  assert.deepEqual(nazwy.filter(n => /Pomoc|Przerażenie/.test(n)).sort(), ["Pomoc:magia", "Przerażenie:magia"]);
+});
+
 test("atut z polem „okrzyk” wskazuje okrzyk, który jest w content/okrzyki/", async () => {
   const { rozbierz } = await import("../tools/pola.mjs");
   const naglowki = folder => fs.readdirSync(path.join(KORZEN, "content", folder), { recursive: true }).filter(p => p.endsWith(".md"))

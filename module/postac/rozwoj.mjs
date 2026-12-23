@@ -86,7 +86,7 @@ export function zarejestrujRozwoj() {
     try {
       await przytnijBrawure(aktor, opcje);
       if (item.type === "zdolnosc") return await zapiszWArchetypie(aktor, item, zmiany);
-      if (item.type === "cecha" && zmiany.system?.okrzyk !== undefined) await uzgodnijOkrzyki(aktor);
+      if (item.type === "cecha" && zmiany.system?.okrzyk !== undefined) await uzgodnijOkrzyki(aktor, item.id);
       if (item.type === "cecha" && zmiany.system?.poczatek) return await poZmianieAtutu(aktor, item);
       if (!zPoziomami(item)) return;
       const typy = opcje.eleoraStaraNazwa ? aktor.items.filter(i => i.type === "typ" && i.system.archetyp === opcje.eleoraStaraNazwa) : [];
@@ -188,10 +188,13 @@ async function uzgodnij(aktor) {
   }
 }
 
-/** Okrzyki z atutów zgodne z atutami postaci (rules/rozwoj.mjs → okrzykiZAtutow). Brak okrzyku w kompendium: ostrzeżenie. */
-export function uzgodnijOkrzyki(aktor) {
+/**
+ * Okrzyki z atutów zgodne z atutami postaci (rules/rozwoj.mjs → okrzykiZAtutow). Brak okrzyku w kompendium: ostrzeżenie.
+ * `zmieniony`: id atutu, w którym gracz zmienił pole „okrzyk” (jego stary okrzyk ustępuje nowemu).
+ */
+export function uzgodnijOkrzyki(aktor, zmieniony = null) {
   return poKolei(aktor, async () => {
-    const { dodaj, usun } = okrzykiZAtutow(aktor.items.contents);
+    const { dodaj, usun } = okrzykiZAtutow(aktor.items.contents, { zmieniony });
     if (usun.length) await aktor.deleteEmbeddedDocuments("Item", usun, synchronizacja());
     const nowe = [], brak = [];
     for (const { atut, nazwa } of dodaj) {

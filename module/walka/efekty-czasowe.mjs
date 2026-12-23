@@ -425,6 +425,8 @@ function ramkaNakladania(message, html, d, nr) {
   const uzywa = game.user.isGM || wlasciciel(d.aktor);
   const nalozono = message.getFlag(SYSTEM_ID, "nalozono") ?? [];
   const naAtak = !!message.getFlag(SYSTEM_ID, "karta")?.atak;
+  // Okrzyk „przebicia”: jak atak, każdy cel ma swoje przebicia.
+  const poCelach = naAtak || !!message.getFlag(SYSTEM_ID, "karta")?.okrzyk?.przebicia;
   const rosnacy = rosnie(d);
 
   const pole = document.createElement("input");
@@ -472,11 +474,12 @@ function ramkaNakladania(message, html, d, nr) {
 
   // Opisy, które zależą od liczby w polu, odświeżają się po jej zmianie.
   const odswiez = [];
-  // Atak: każdy cel ma swoje przebicia, więc opis wymienia efekt każdego celu (widzą go też ci bez przycisków).
+  // Atak i okrzyk „przebicia”: każdy cel ma swoje przebicia, więc opis wymienia efekt każdego celu (widzą go też ci
+  // bez przycisków).
   const pokazOpis = () => {
     let tekst;
     if (!rosnacy) tekst = opisNakladania(d);
-    else if (naAtak && cele.length) tekst = cele.map(c => `${c.nazwa} (${opisNakladania(dlaCelu(c.aktor).dane)})`).join("; ");
+    else if (poCelach && cele.length) tekst = cele.map(c => `${c.nazwa} (${opisNakladania(dlaCelu(c.aktor).dane)})`).join("; ");
     else tekst = opisNakladania(dlaCelu("").dane);
     opisTekst.textContent = tekst ? `: ${tekst}` : "";
   };

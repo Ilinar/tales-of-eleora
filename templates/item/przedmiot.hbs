@@ -176,7 +176,7 @@
       <label>{{localize "EL.Okrzyk.auto"}} <input type="number" name="system.auto" value="{{s.auto}}" min="0"></label>
       <label data-tooltip="EL.Okrzyk.przeciwOpis">{{localize "EL.Okrzyk.przeciw"}} <select name="system.przeciw">{{selectOptions opcjePrzeciw selected=s.przeciw}}</select></label>
       <label>{{localize "EL.Okrzyk.koszt"}} <select name="system.koszt">{{selectOptions opcjeKosztuOkrzyku selected=s.koszt}}</select></label>
-      <label data-tooltip="EL.Okrzyk.przebiciaOpis"><input type="checkbox" name="system.przebicia" {{checked s.przebicia}}> {{localize "EL.Okrzyk.przebicia"}}</label>
+      {{#if s.przeciw}}<label data-tooltip="EL.Okrzyk.przebiciaOpis"><input type="checkbox" name="system.przebicia" {{checked s.przebicia}}> {{localize "EL.Okrzyk.przebicia"}}</label>{{/if}}
       {{#if atutOkrzyku}}<p class="wskazowka pelny">{{localize "EL.Okrzyk.zAtutu" atut=atutOkrzyku}}</p>{{/if}}
     </div>
     {{/if}}
