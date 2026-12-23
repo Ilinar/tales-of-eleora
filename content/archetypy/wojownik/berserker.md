@@ -40,7 +40,7 @@ Gdy używasz Przygotowania, możesz zdecydować, że twoja postać wpada w Szał
 
 ## Poziom 3 – Wściekły Atak
 
-Zawsze gdy wykonujesz akcje Ataku, możesz zdecydować się na Wściekły Atak – otrzymujesz karę 1 kostki do Obrony i możesz natychmiast wykonać Atak Okazyjny.
+Zawsze gdy wykonasz akcję Ataku, możesz wykonać Wściekły Atak – Atak Okazyjny na tego samego przeciwnika.
 
 ## Poziom 4 – Zasłona ciałem
 

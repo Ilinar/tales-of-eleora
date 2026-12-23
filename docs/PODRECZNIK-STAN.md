@@ -7,9 +7,9 @@ odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach treści działanie albo
 
 - [x] Etap 0: ocena zdolności typów bez magii (wypełnia części „Partie etapów 1–4” i „Zdolności według partii”)
 - [x] Etap 0: lektura magii i projekt `docs/MAGIA-PROJEKT.md`
-- [ ] Etap 1: małe nowe rodzaje efektów (partie z etapu 0)
+- [x] Etap 1: małe nowe rodzaje efektów (partie z etapu 0)
 - [x] Przegląd etapu 1
-- [ ] Etap 2: dodatki średnie (partie z etapu 0)
+- [x] Etap 2: dodatki średnie (partie z etapu 0)
 - [ ] Przegląd etapu 2
 - [ ] Etap 3.1: położenie żetonów (sąsiedztwo, flanka, zasięg broni białej)
 - [ ] Etap 3.2: „Rzuć” przy preparatach
@@ -387,7 +387,7 @@ Przycisk Ataku Okazyjnego na karcie ataku widzi każdy gracz; sąsiedztwa i Przy
 
 ### 4.1 Wojownik
 
-- [ ] Wojownik/Berserker, poziom 3 – Wściekły Atak (`content/archetypy/wojownik/berserker.md`): według strony Atak Okazyjny na tego samego przeciwnika; tekst do przepisania ze strony
+- [ ] Wojownik/Berserker, poziom 3 – Wściekły Atak (`content/archetypy/wojownik/berserker.md`): według strony Atak Okazyjny na tego samego przeciwnika (tekst już przepisany ze strony)
 - [ ] Wojownik/Berserker, poziom 2 – Wywołanie Furii (`content/archetypy/wojownik/berserker.md`)
 - [ ] Wojownik/Berserker, poziom 6 – Rozpęd (`content/archetypy/wojownik/berserker.md`)
 - [ ] Wojownik/Berserker, poziom 8 – Wściekłe Parowanie (`content/archetypy/wojownik/berserker.md`)
@@ -757,11 +757,6 @@ Przycisk Ataku Okazyjnego na karcie ataku widzi każdy gracz; sąsiedztwa i Przy
 
 Porównanie z kopią strony zasad. Treści w `content/` nie zmieniałem.
 
-- `content/archetypy/wojownik/berserker.md`, poziom 3 – Wściekły Atak. Plik: „Zawsze gdy wykonujesz akcje Ataku,
-  możesz zdecydować się na Wściekły Atak – otrzymujesz karę 1 kostki do Obrony i możesz natychmiast wykonać Atak
-  Okazyjny.” Strona: „Zawsze gdy wykonasz akcję Ataku, możesz wykonać Wściekły Atak – Atak Okazyjny na tego samego
-  przeciwnika.” Na stronie nie ma kary do Obrony. Obowiązuje strona: partia 4.1 przepisuje tekst ze strony
-  i ocenia zdolność według niej.
 - `content/plemiona/luborianie.md`, Trofeum Przewodnika. Plik: „Wybierasz jedno trofeum, które działa zawsze.”
   Strona: „Wybierz jedno z poniższych trofeów:” i lista sześciu trofeów (Ryś, Wilk, Niedźwiedź, Jeleń, Dzik, Żubr)
   z działaniem każdego. Pliku brakuje listy.
