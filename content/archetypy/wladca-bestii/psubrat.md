@@ -41,7 +41,7 @@ skrypty:
 > **Przytrzymanie** (reakcja)
 > Możesz wykonać tę reakcję, aby następny Atak twojego Psiego Towarzysza Unieruchomił przeciwnika.
 
-*W Foundry: przycisk „Przytrzymanie” na liście akcji (reakcja Komendy) ogłasza je w czacie. Okno ataku psa ma pozycję „Przytrzymanie (twoje imię)”: zaznacz ją, a przy zadaniu obrażeń z karty ataku przeciwnik dostanie też Unieruchomienie.*
+*W Foundry: przycisk „Przytrzymanie” na liście akcji (reakcja Komendy) ogłasza je w czacie. Okno ataku psa ma pozycję „Przytrzymanie (twoje imię)”: zaznacz ją, a po trafieniu kliknij na karcie ataku „Nałóż Unieruchomienie”.*
 
 ## Poziom 2 – Podmiana
 

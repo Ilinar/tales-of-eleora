@@ -387,6 +387,9 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 49. **Guślarz bez Doksologii i Wywołania**: czy może zakończyć Litanię inaczej? Przyjęte: tylko przez „Zerwij”
     albo ogólne „Zakończ zaklęcie”.
 50. **Nieudana Doksologia**: czy to Świętokradztwo jak każda nieudana Inkantacja Wiary? Przyjęte: tak.
+51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
+    mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
+    podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.
 
 ## Archetypy, typy i plemiona na stronie
 - **Brązowi Magowie:** po poziomie 5 stoi „Poziom 8 – Wzmocniona Przemiany”, a dalej znowu „Poziom 8 – Znajomość
@@ -587,6 +590,9 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   urywają się w pół zdania („Dwugłos to legendarny”). W kompendium urwanych zdań nie ma.
 
 ### Magia
+- **Dwa Wygaszenia**: Słowo Mocy w Intencjach Destrukcji (poziom 6, rani wszystkich w obszarze) i Wolne Słowo
+  w Słowach Formuły (poziom 2, zmniejsza obrażenia po nieudanym słowie) mają tę samą nazwę. Czy tak ma być? Przyjęte:
+  oba wpisy pod nazwą ze strony, z grupą obok nazwy na liście słów.
 - **Litanie bez nazwy i powtórzone nazwy** (Wiara): trzy Litanie nie mają nazwy (Klątwa poziomu 3 z Paraliżującą Potęgą,
   Uświęcenie poziomu 5 ze Świętą Obecnością, Klątwa poziomu 5 z Gładzicielem Nierównych); są trzy Litanie Spokojnego
   Kroku, dwie Niespodziewanego Nadejścia i dwie Stojącego w Zenicie; Klątwa poziomu 5 nazywa się „Niepojęty Majestacie”,

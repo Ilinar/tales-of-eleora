@@ -1,6 +1,6 @@
 ---
 typ: cecha
-nazwa: Rozpoznanie gruntu
+nazwa: Rozpoznanie Gruntu
 img: icons/svg/combat.svg
 rodzaj: bojowa
 koszt: 20

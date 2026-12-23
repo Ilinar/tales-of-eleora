@@ -345,13 +345,13 @@ podsystemu.
 | Szkoła | Cecha szkoły | Techniki |
 |---|---|---|
 | Czapli | 0 (premia do zaznaczenia do pierwszego ruchu) | Stateczna Zasłona 1 (+2 Obrony włączane sytuacją), Czyste Pchnięcie 1 (Krwawienie po trafieniu), Dwa Sztychy 1 (drugi test jako darmowy atak), Postawa Czapli 0 (zasięg to opis). |
-| Dębu | 1 (Broń Ciężka zamiast Lekkiej) | Potężne cięcie 1 (premia z Siły), Przytłaczająca Siła 2 (obrażenia także przy pudle), Zastawa 1 (Siła w Obronie), Rębacz 1 (Powalenie po trafieniu za 5 obrażeń). |
+| Dębu | 1 (Broń Ciężka zamiast Lekkiej) | Potężne Cięcie 1 (premia z Siły), Przytłaczająca Siła 2 (obrażenia także przy pudle), Zastawa 1 (Siła w Obronie), Rębacz 1 (Powalenie po trafieniu za 5 obrażeń). |
 | Dzika | 1 (premia za metry Szarży) | Szable Dzika 0, Dzika Ucieczka 1 (premia za metry), Rozpruwanie 2 (obrażenia przez 3 kolejne tury), Dzikie Cięcia 1 (darmowe Ataki Okazyjne). |
 | Latającego Koguta | 1 (premia za liczbę Ruchów) | Lot Koguta 0 (akcja w ramce, ruch robi gracz), Kogucia Szarża 1 (darmowa Precyzja), Odlot 1 (darmowy Lot), Okrążenie 0 (flanka do zaznaczenia). |
 | Łabędzia | 0 | Łabędzie Skrzydła 1 (Intuicja zamiast premii szermierczej), Morderczy Taniec 1 (darmowy Atak Okazyjny), Tysiąc Cięć 2 (obrażenia rosną z każdym trafieniem w ten sam cel), Łabędzi Taniec 1 (Obrona za każdą szablę). |
 | Łasicy | 0 | Skok Łasicy 0 (reakcja w ramce), Wyślizg 1 (Obrona z sukcesów testu Akrobatyki), Morderczy Skok 1 (darmowy atak), Taniec Śmierci 0 (Zaskoczenie do zaznaczenia). |
 | Młyna | 0 | Kołowrót 0, Wybicie 2 (kara do Obrony przeciwnika do końca rundy), Kropla Drąży Skały 1 (premia za liczbę trafionych), Młyn 3 (dwa cele). |
-| Orła | 1 (+2 obrażenia, gdy atak zużywa Celowanie) | Rozpoznanie gruntu 1 (trafienie daje Celowanie zamiast obrażeń), Celna Obrona 1 (Obrona równa liczbie Celowań), Orle Oko 1 (Intuicja przy 3 Celowaniach), Gotowy do Ataku 1 (darmowy Atak Okazyjny). |
+| Orła | 1 (+2 obrażenia, gdy atak zużywa Celowanie) | Rozpoznanie Gruntu 1 (trafienie daje Celowanie zamiast obrażeń), Celna Obrona 1 (Obrona równa liczbie Celowań), Orle Oko 1 (Intuicja przy 3 Celowaniach), Gotowy do Ataku 1 (darmowy Atak Okazyjny). |
 | Proporca | 0 (gracz dopisuje włóczni rodzaj Szermiercza) | Tylko Włócznia 0, Pętla 0 (reakcja w ramce), Rozwiązanie 0, Falująca Zasłona 1 (Obrona z sukcesów testu Występów). |
 | Róży | 0 | Kwiat 1 (darmowa Precyzja), Prawo Róży 1 (darmowe Ataki Okazyjne), Kolce 1 (Krwawienie po Ataku Okazyjnym), Postawa Róży 2 (Pancerz równy Krzepie, liczy się wyższy z pancerzem zbroi). |
 | Sowy | 1 (darmowy drugi Atak Okazyjny) | Sowia Strategia 0, Zaplanowana Reakcja 1 (Intelekt do puli), Sowia Pułapka 0, Postawa Sowy 1 (darmowe Ataki Okazyjne). |

@@ -1,6 +1,6 @@
 ---
 typ: cecha
-nazwa: Potężne cięcie
+nazwa: Potężne Cięcie
 img: icons/svg/combat.svg
 rodzaj: bojowa
 koszt: 20

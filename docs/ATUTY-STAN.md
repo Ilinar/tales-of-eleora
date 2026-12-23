@@ -110,7 +110,7 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 - [x] Sprawność Bojowa: Wieczna Precyzja (`sprawnosc-bojowa-wieczna-precyzja.md`)
 - [x] Wyraźny Znak (`wyrazny-znak.md`)
 - [x] Szkoła Orła (`szkoly-fechtunku/szkola-orla.md`)
-- [x] Rozpoznanie gruntu (`szkoly-fechtunku/rozpoznanie-gruntu.md`, Szkoła Orła)
+- [x] Rozpoznanie Gruntu (`szkoly-fechtunku/rozpoznanie-gruntu.md`, Szkoła Orła)
 - [x] Celna Obrona (`szkoly-fechtunku/celna-obrona.md`, Szkoła Orła)
 - [x] Wyrwanie (`szkoly-fechtunku/wyrwanie.md`, Szkoła Żelaznego Koguta)
 
@@ -167,7 +167,7 @@ korzystają z dodatku tej partii; jeśli potrzebują też innego dodatku, mówi 
 - [x] Specjalizacja w Broni: Dwuręczna (`specjalizacja-w-broni-dwureczna.md`)
 - [x] Specjalizacja w Broni: Uniwersalna (`specjalizacja-w-broni-uniwersalna.md`)
 - [x] Sprawność Bojowa: Niegasnąca Potęga (`sprawnosc-bojowa-niegasnaca-potega.md`)
-- [x] Potężne cięcie (`szkoly-fechtunku/potezne-ciecie.md`, Szkoła Dębu)
+- [x] Potężne Cięcie (`szkoly-fechtunku/potezne-ciecie.md`, Szkoła Dębu)
 - [x] Łabędzie Skrzydła (`szkoly-fechtunku/labedzie-skrzydla.md`, Szkoła Łabędzia)
 - [x] Orle Oko (`szkoly-fechtunku/orle-oko.md`, Szkoła Orła)
 - [x] Zaplanowana Reakcja (`szkoly-fechtunku/zaplanowana-reakcja.md`, Szkoła Sowy)

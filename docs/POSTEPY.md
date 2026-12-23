@@ -895,8 +895,8 @@ zamknąć i wrócić do niego później.
 
 ### Atuty z nowymi mechanizmami (sprawdzone automatem; sprawdźcie przy stole, czy w grze działa tak samo)
 
-- [ ] Zakładka Bitwa: Kontra ma przycisk w kolumnie „Reakcje”; klik zużywa Reakcję. Okno tego ataku ma pozycję
-      „Kontra” z polem na liczbę Przebić z Parowania, a liczba zmienia kości.
+- [ ] Zakładka Bitwa: Kontra ma przycisk w kolumnie „Reakcje”; wykonany atak zużywa Reakcję, a zamknięte okno jej
+      nie zabiera. Okno tego ataku ma pozycję „Kontra” z polem na liczbę Przebić z Parowania, a liczba zmienia kości.
 - [ ] Niewrażliwy Szał na karcie postaci: zaznaczenie „w Szale” podnosi Pancerz i Odporność, odznaczenie je zabiera.
 - [ ] Szczęściarz: zakładka Bitwa pokazuje kość na sesję i „Nową sesję”; wydanie Kości Heroizmu zabiera najpierw ją.
       Po usunięciu Szczęściarza kość na sesję znika i się jej nie wydaje.
@@ -1007,7 +1007,7 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Okno atutu: rodzaj „Komenda Zwierzęcego Towarzysza” pokazuje cel, nazwę, „Płacisz” i opis. Sprawdźcie
       czytelność ramki „Zwierzęcy Towarzysze” i przycisków więzi w czacie w ciemnym motywie.
 - [ ] Psubrat poziomu 1 z Psem: na liście akcji jest „Przytrzymanie” (reakcja). W oknie ataku Psa jest do zaznaczenia
-      „Przytrzymanie (imię postaci)”; po zaznaczeniu i zadaniu obrażeń cel dostaje Unieruchomienie.
+      „Przytrzymanie (imię postaci)”; po zaznaczeniu i trafieniu karta ataku ma przycisk „Nałóż Unieruchomienie”.
 - [ ] Sokolnik poziomu 5 z ptakiem: „Oślepienie” otwiera okno ataku ptaka bez ostrzeżenia o drugim ataku. W oknie są
       „Sokole Oko (imię)” (zaznaczone) i „Oślepienie (imię)”.
 - [ ] Treser poziomu 6: Broń się daje towarzyszowi efekt czasowy z Obroną + Intuicją i Pancerzem +2.

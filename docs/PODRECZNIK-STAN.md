@@ -83,7 +83,7 @@ Zasady oceny:
   2 zdolności tutaj; korzystają też Trofeum i Ławica z partii 3.1.
 - **1.6 Stałe premie z sytuacją w zdolnościach.** Stała premia (`statystyka`) z `zawsze: false` działa dziś tylko
   w atucie, bo włącza ją przełącznik sytuacji na karcie (`maZawsze` w `module/config.mjs`). Dodać taki przełącznik
-  przy zdolności (`module/rules/zdolnosci.mjs` i karta). 3 zdolności: Taniec Stalomiota, Tatuaże Raka i Żółwia.
+  przy zdolności (`module/rules/zdolnosci.mjs` i karta). 2 zdolności: Tatuaże Raka i Żółwia.
 - **1.7 Celowanie i Oznaczenie.** W `module/rules/celowanie.mjs` i `actor.celuj`: wiele Oznaczeń naraz
   (`dodajCelowanie` zna już `wieleOznaczen`, ale `actor.celuj` tego nie przekazuje), pole `atak` w efekcie
   `celowanie`, znacznik na dwóch przeciwnikach jedną akcją i zużycie tylko ostatniego znacznika. 5 zdolności.
@@ -211,7 +211,6 @@ na stronie i w pliku, więc ich nie liczę.
 
 ### 1.6 Stałe premie z sytuacją w zdolnościach
 
-- [x] Strzelec/Stalomiot, poziom 6 – Taniec Stalomiota (`content/archetypy/strzelec/stalomiot.md`)
 - [x] Alchemik/Mazari, Droga Rak, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): także efekty na poziomie Drogi (1.2); jak atut Tatuaż Mazari: Rak
 - [x] Alchemik/Mazari, Droga Żółw, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): także efekty na poziomie Drogi (1.2)
 
@@ -310,6 +309,7 @@ Przycisk Ataku Okazyjnego na karcie ataku widzi każdy gracz; sąsiedztwa i Przy
 - [x] Wojownik/Zbrojny, poziom 1 – Balans (`content/archetypy/wojownik/zbrojny.md`): Zasłona albo Atak w turze; druga część liczy ostatnią własną turę
 - [x] Wojownik/Zbrojny, poziom 8 – Ogłuszenie (`content/archetypy/wojownik/zbrojny.md`): pierwszy Atak po Przygotowaniu; przycisk Oszołomienia, koniec stanu zdejmuje gracz
 - [x] Wojownik/Zbrojny, poziom 10 – Rozbrajacz (`content/archetypy/wojownik/zbrojny.md`): zapisuje Przygotowanie po Rozbiciu
+- [x] Strzelec/Stalomiot, poziom 6 – Taniec Stalomiota (`content/archetypy/strzelec/stalomiot.md`): Obrona +1 za każdy ruch w ostatniej własnej turze; licznik ruchWlasnaTura
 - [x] Łotr/Rzezimieszek, poziom 7 – Chwila wytchnienia (`content/archetypy/lotr/rzezimieszek.md`): zapisuje Przygotowanie po pierwszym Mirażu; Miraż liczy się po pokazaniu na czacie
 - [x] Łotr/Zabójca, poziom 7 – Cieniste przygotowanie (`content/archetypy/lotr/zabojca.md`): zapisuje Przygotowanie, gdy przeciwnik traci przytomność
 - [x] Łotr/Zawadiaka, poziom 4 – Gibkość (`content/archetypy/lotr/zawadiaka.md`): liczba Uników w rundzie
