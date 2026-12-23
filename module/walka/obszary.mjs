@@ -20,7 +20,7 @@ import {
 import { puleAtrybutow } from "../rules/atuty.mjs";
 import { siatkaSceny, prostokat } from "./polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { wykonaj, zarejestruj } from "../czat/socket.mjs";
+import { wykonaj, zarejestruj, wykonajUMG } from "../czat/socket.mjs";
 import { hakiObszaru } from "./obszary-haki.mjs";
 
 const L = k => game.i18n.localize(k);
@@ -356,7 +356,8 @@ export async function nalozZObszaru(region) {
     { aktor: aktor ?? null, nakladanie });
   if (!message) return null;
   for (const nr of nakladanie.keys()) {
-    for (const t of cele) await wykonaj("nalozEfekt", { wiadomosc: message.id, cel: t.actor.uuid, nr }, !!t.actor.isOwner);
+    // Jak przyciski „Nałóż”: nakłada aktywny MG (jedna kolejka z obrażeniami), a prawy klik na napisie cofa.
+    for (const t of cele) await wykonajUMG("nalozEfekt", { wiadomosc: message.id, cel: t.actor.uuid, nr });
   }
   return message;
 }

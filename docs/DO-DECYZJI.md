@@ -16,8 +16,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   nowe od poprzedniej karty (także nieudane, bo nieudane słowo i tak działa); starsze mają „Nałóż” do kliknięcia.
   Karta Wywołania nie nakłada sama, bo Wezwania w podstawowej formie zastąpiłyby mocniejsze efekty z Litanii.
   Darmowe Wzmocnienia gracz dopisuje potem w polu „Ile razy”, a przycisk nakłada mocniejszy wynik jeszcze raz.
-  Inne możliwości: tylko słowa udane albo efekty rosnące ze Wzmocnieniami zawsze do kliknięcia. Zmiana: `kartaEfektow` w `module/walka/arkana.mjs`, `kartaWiary` w `module/walka/wiara.mjs`,
-  `nakladaSamo` w `module/rules/efekty-czasowe.mjs`.
+  Inne możliwości: tylko słowa udane albo efekty rosnące ze Wzmocnieniami zawsze do kliknięcia. Zmiana:
+  `kartaEfektow` w `module/walka/arkana.mjs`, `kartaWiary` w `module/walka/wiara.mjs`, `nakladaSamo`
+  w `module/rules/efekty-czasowe.mjs`.
 - **Doksologia przy niepasujących Wezwaniach**: przycisk działa zawsze, okno testu ostrzega. Inna możliwość: przycisk
   wyłączony. Zmiana: `templates/actor/czesci/magia-wiara.hbs`.
 - **Wezwanie bez Inwokacji** zaczyna Litanię, z ostrzeżeniem w oknie. Inna możliwość: nie zaczyna jej. Zmiana:
@@ -398,6 +399,22 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   atut wcześniej, nie dostają okrzyku same: trzeba usunąć atut i dodać go jeszcze raz albo przeciągnąć okrzyk
   z kompendium. Inna możliwość: uzgadnianie okrzyków przy każdym otwarciu karty. Zmiana: `uzgodnijOkrzyki`
   w `module/postac/rozwoj.mjs`.
+
+## Czat: napisy po kliknięciu i cofanie
+
+- **Napis stanu** brzmi „Nałożono: Krwawienie”, a nie „Krwawienie nałożony”, bo nazwy stanów mają różne rodzaje
+  (Krwawienie, Nieprzytomność, Paraliż). Efekt na celu: „Nałożono: Goblin”, na siebie: „Nałożono na siebie”. Inna
+  możliwość: osobny napis dla każdego stanu. Zmiana: `EL.Karta.stanNalozony` i `EL.Efekt.nalozonoNa` w `lang/pl.json`.
+- **Co cofa prawy klik**: tylko zmiany na postaci, która dostała obrażenia albo stan (pule, stany, Krwawienia, efekt
+  czasowy, umieranie, śmierć, jej pamięć walki i lista Celowania). Pamięć walki atakującego (trafienia, zużyta premia
+  za pierwsze trafienie, sojusznik Okrzyku) i wiadomości, które kliknięcie wysłało (Więź, Rozpruwanie), zostają.
+  Pamięć i Celowanie wracają tylko wtedy, gdy od kliknięcia nikt ich nie zmienił. Inna możliwość: cofać też pamięć
+  atakującego. Zmiana: `odwrocenie` w `module/rules/cofanie.mjs`, `cofnijZmiany` w `module/documents/actor.mjs`.
+- **Napis bez możliwości cofnięcia** zostaje na starych wiadomościach (sprzed tej zmiany) i wtedy, gdy przycisk kliknął
+  gracz bez MG w grze, a wiadomość nie była jego. Prawy klik na nim nic nie robi. Zmiana: `zapiszZastosowanie`
+  w `module/czat/cofanie.mjs`.
+- **Wpis o cofnięciu** jest jawny dla wszystkich, także przy rzucie ukrytym. Inna możliwość: tylko dla MG. Zmiana:
+  `cofnij` w `module/czat/cofanie.mjs`.
 
 ## Atuty z wariantami
 

@@ -13,7 +13,8 @@ import { polozObszar, obszaryNaScenie, zetonyWStrefach, zetonyWObszarze, usunObs
 import { zetonAktora } from "./polozenie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { wykonaj, zarejestruj } from "../czat/socket.mjs";
+import { wykonajUMG, zarejestrujWKolejce, uprawniony } from "../czat/socket.mjs";
+import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../czat/cofanie.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { pozycjeWybuchu, nakladanieStref, obrazeniaPozycji, kluczWybuchu, PREMIA_MINY, STREFA_PREMII_MINY } from "../rules/wybuch.mjs";
 import { PENETRACJA_PELNEJ_MOCY, OBRAZENIA_AKADEMII } from "../rules/rzut.mjs";
@@ -89,15 +90,13 @@ async function akademiaPoPolozeniu(region, dane, aktor) {
 
 /* ---------- Przyciski „Zadaj” ---------- */
 
-/** Prośby po kolei: dwa kliknięcia naraz nie zadają tego samego dwa razy. */
-let kolejka = Promise.resolve();
-function zadajWybuch(dane, nadawca) {
-  const praca = kolejka.then(() => wykonajWybuch(dane, nadawca));
-  kolejka = praca.catch(() => {});
-  return praca;
-}
+/** Napis po zadaniu obrażeń z przycisku wybuchu; prawy klik na nim cofa (czat/cofanie.mjs). */
+const napisWybuchu = (p, nazwa) => F(p.bezPancerza ? "EL.Obszar.Petarda.zadanoBezPancerza" : "EL.Obszar.Petarda.zadano", { ile: p.wartosc, nazwa });
 
-/** Obrażenia jednego przycisku (u właściciela celu albo u MG): Pancerz, Odporność i atuty celu w chwili kliknięcia. */
+/**
+ * Obrażenia jednego przycisku: Pancerz, Odporność i atuty celu w chwili kliknięcia. Prośby idą przez kolejkę zastosowań
+ * u aktywnego MG (czat/socket.mjs), więc dwa kliknięcia naraz nie zadają tego samego dwa razy.
+ */
 async function wykonajWybuch({ wiadomosc, cel, klucz }, nadawca) {
   const message = game.messages.get(wiadomosc);
   const w = message?.getFlag(SYSTEM_ID, "wybuch");
@@ -107,15 +106,16 @@ async function wykonajWybuch({ wiadomosc, cel, klucz }, nadawca) {
   const k = kluczWybuchu(cel, klucz);
   if (zrobione.includes(k)) return;
   const aktor = await fromUuid(cel);
-  const uzytkownik = game.users.get(nadawca);
-  const rzucajacy = fromUuidSync(w.aktor, { strict: false });
-  if (!aktor?.zadajObrazenia || !uzytkownik) return;
-  if (!uzytkownik.isGM && !aktor.testUserPermission(uzytkownik, "OWNER") && !rzucajacy?.testUserPermission?.(uzytkownik, "OWNER")) return;
+  // Przyciski widzą MG, właściciel rzucającego i właściciel celu.
+  if (!aktor?.zadajObrazenia || !uprawniony(nadawca, cel, w.aktor)) return;
   await message.setFlag(SYSTEM_ID, "wybuchZrobione", [...zrobione, k]);
   const s = aktor.system;
   const wynik = obrazeniaPozycji(p, { pancerz: s.pancerz?.wartosc ?? 0, odpornosc: s.odpornosc?.wartosc ?? 0,
     oszolomiony: aktor.maStan?.("oszolomienie") ?? false, ochrona: ochronaZAtutow(s.atuty ?? []) });
-  await aktor.zadajObrazenia([wynik], { zrodlo: p.klucz === "akademia" && w.akademia ? `${w.zrodlo}, ${w.akademia}` : w.zrodlo });
+  const zmiany = await aktor.zadajObrazenia([wynik], { zrodlo: p.klucz === "akademia" && w.akademia ? `${w.zrodlo}, ${w.akademia}` : w.zrodlo });
+  const nazwa = w.cele.find(c => c.aktor === cel)?.nazwa ?? aktor.name;
+  await zapiszZastosowanie(message, { klucz: `wybuch:${k}`, rodzaj: "wybuch", kto: nadawca, aktor, zmiany, dane: { k },
+    opis: napisWybuchu(p, nazwa) });
 }
 
 /**
@@ -135,12 +135,15 @@ export function podepnijWybuch(message, html) {
     const cel = fromUuidSync(c.aktor, { strict: false });
     if (!game.user.isGM && !rzucajacy?.isOwner && !cel?.isOwner) continue;
     for (const p of c.pozycje) {
+      const k = kluczWybuchu(c.aktor, p.klucz);
+      // Po zadaniu: napis, a prawy klik na nim cofa (czat/cofanie.mjs).
+      if (zrobione.includes(k)) {
+        przyciski.append(utworzNapis(message, napisWybuchu(p, c.nazwa), `wybuch:${k}`));
+        continue;
+      }
       const b = document.createElement("button");
       b.type = "button";
-      const gotowe = zrobione.includes(kluczWybuchu(c.aktor, p.klucz));
-      const tekst = F(p.bezPancerza ? "EL.Obszar.Petarda.zadajBezPancerza" : "EL.Obszar.Petarda.zadaj", { ile: p.wartosc, nazwa: c.nazwa });
-      b.textContent = `${tekst}${gotowe ? " ✓" : ""}`;
-      b.disabled = gotowe;
+      b.textContent = F(p.bezPancerza ? "EL.Obszar.Petarda.zadajBezPancerza" : "EL.Obszar.Petarda.zadaj", { ile: p.wartosc, nazwa: c.nazwa });
       const opis = [F("EL.Obszar.Petarda.opisTypu", { typ: L(TYPY_OBRAZEN[p.typ] ?? p.typ), nr: c.strefa }),
         p.penetracja ? F("EL.Obszar.Petarda.opisPenetracji", { ile: p.penetracja }) : "",
         p.bezPancerza ? L("EL.Obszar.Petarda.opisBezPancerza") : ""].filter(Boolean).join(" ");
@@ -149,7 +152,7 @@ export function podepnijWybuch(message, html) {
         ev.preventDefault();
         b.disabled = true;
         try {
-          await wykonaj("zadajWybuch", { wiadomosc: message.id, cel: c.aktor, klucz: p.klucz }, message.isOwner && !!cel?.isOwner);
+          await wykonajUMG("zadajWybuch", { wiadomosc: message.id, cel: c.aktor, klucz: p.klucz });
         } catch (err) { console.error(err); ui.notifications.error(err.message); }
       });
       przyciski.append(b);
@@ -250,5 +253,8 @@ zarejestrujRodzajObszaru("mina", {
   }
 });
 for (const rodzaj of WYBUCH_AKADEMII) if (OBSZARY[rodzaj]) zarejestrujRodzajObszaru(rodzaj, { poPolozeniu: akademiaPoPolozeniu });
-zarejestruj("zadajWybuch", zadajWybuch);
+zarejestrujWKolejce("zadajWybuch", wykonajWybuch);
+// Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk „Zadaj” wraca.
+zarejestrujRodzajCofania("wybuch", (message, { dane }) =>
+  message.setFlag(SYSTEM_ID, "wybuchZrobione", (message.getFlag(SYSTEM_ID, "wybuchZrobione") ?? []).filter(x => x !== dane.k)));
 Hooks.on("renderChatMessageHTML", podepnijWybuch);

@@ -1029,6 +1029,21 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Postać z Rozproszeniem, która stoi tylko na linii strzału Na Przestrzał, nie traci znacznika.
 - [ ] Ustawienie świata „System nakłada sam”: udana modlitwa Wiary i formuła Arkanów nakładają swoje efekty na
       zaznaczone cele same, z liczbą Wzmocnień z rzutu.
+- [ ] Karta ataku: po „Zadaj obrażenia” przycisk zmienia się w napis „Zadano obrażenia”, a po „Nałóż: Krwawienie”
+      w „Nałożono: Krwawienie”. Prawy klik na napisie cofa: Zdrowie wraca, stan znika, przycisk wraca, a w czacie
+      pojawia się „<gracz> cofa: …”. Najedźcie na napis: podpowiedź o prawym kliku widzi tylko MG i ten, kto kliknął.
+- [ ] Inny gracz (właściciel celu, który nie klikał): prawy klik na napisie nic nie robi i nie otwiera menu czatu.
+      Prawy klik w innym miejscu karty dalej otwiera menu (Kość Heroizmu, test sporny).
+- [ ] Trafienie, które powaliło postać do 0 Zdrowia (Nieprzytomność, Krwawienie, umieranie), cofnięte prawym klikiem:
+      postać znów jest przytomna, bez Krwawienia z umierania, i nie umiera. Czat przypomina o tabeli ran. Oszołomienie
+      i Krwawienie z progów obrażeń też znikają.
+- [ ] MG i gracz klikają „Zadaj obrażenia” na tej samej karcie prawie naraz: obrażenia wchodzą raz. Bez MG w grze
+      gracz dalej zadaje obrażenia swojej postaci sam.
+- [ ] Tak samo zmieniają się i cofają: „Zadaj obrażenia atakującemu” (kontra), „Celowanie +1” (Rozpoznanie Gruntu),
+      „Wylecz N Fizycznych” (Odpoczynek; zużyta maść nie wraca), „Nałóż: …” i „Nałóż na siebie” przy efektach,
+      przyciski Więzi Empatycznej, „Przyjmij obrażenia” i „Przyjmij Zmęczenie” (magia), „Zadaj N” na karcie wybuchu
+      Petardy. Efekt nałożony „na zaznaczone cele” albo z obszaru ma w ramce napis „Nałożono: <postać>”, który też cofa.
+- [ ] „System nakłada sam”: stan z broni albo efekt cofnięty przez MG nie nakłada się drugi raz sam.
 
 ## Czego jeszcze nie ma
 

@@ -171,10 +171,23 @@
       "konwersja": "u Oszołomionego jako Fizyczne",
       "atut": "atut",
       "zadajObrazenia": "Zadaj obrażenia",
-      "obrazeniaZadane": "Obrażenia zadane",
+      "obrazeniaZadane": "Zadano obrażenia",
       "nalozStan": "Nałóż: {stan}",
+      "stanNalozony": "Nałożono: {stan}",
       "wylecz": "Wylecz {ile} Fizycznych",
-      "wyleczono": "Wyleczono"
+      "wyleczono": "Wyleczono",
+      "wyleczonoIle": "Wyleczono {ile} Fizycznych"
+    },
+
+    "Cofanie": {
+      "podpowiedz": "Kliknij prawym przyciskiem myszy, żeby cofnąć.",
+      "czat": "{kto} cofa: {co} ({nazwa}).",
+      "pula": { "fizyczne": "obrażenia Fizyczne", "obuchowe": "obrażenia Obuchowe", "zatrucie": "Zatrucie", "magia": "Magiczne Leczenie" },
+      "zdjeteStany": "zdjęte stany: {stany}",
+      "zdjeteKrwawienia": "zdjęte Krwawienia: {ile}",
+      "zdjeteEfekty": "zdjęte efekty: {efekty}",
+      "zyje": "postać znów żyje",
+      "tabelaRan": "Postać przestaje umierać. Jeśli rzucono już na tabelę ran, popraw jej wynik ręcznie."
     },
 
     "Reakcja": {
@@ -596,6 +609,7 @@
       "ileObrazen": "Obrażenia",
       "ileObrazenOpis": "Ile obrażeń przyjmuje rzucający. Zmniejsz liczbę, gdy coś ją obniża.",
       "przyjmijObrazenia": "Przyjmij obrażenia",
+      "przyjetoObrazenia": "Przyjęto obrażenia",
       "przyjmijObrazeniaNieuniknione": "Przyjmij obrażenia (nieuniknione)",
       "przyjmijStan": "Przyjmij {stan} ({poziom})",
       "ustawienia": "Ustawienia magii",
@@ -1292,6 +1306,8 @@
         "nikogo": "W obszarze wybuchu nikt nie stoi.",
         "zadaj": "Zadaj {ile}: {nazwa}",
         "zadajBezPancerza": "Zadaj {ile} bez Pancerza: {nazwa}",
+        "zadano": "Zadano {ile}: {nazwa}",
+        "zadanoBezPancerza": "Zadano {ile} bez Pancerza: {nazwa}",
         "opisTypu": "Obrażenia: {typ}, strefa {nr}.",
         "opisPenetracji": "Pancerz celu jest mniejszy o {ile}.",
         "opisBezPancerza": "Pancerz celu nic nie zmienia.",
@@ -1431,6 +1447,7 @@
       "dziala": "Efekt działa", "przelacz": "Włącz albo wyłącz efekt bez usuwania go z karty",
       "od": "Nałożone przez: {zrodlo}",
       "nalozNa": "Nałóż: {nazwa}", "nalozNaSiebie": "Nałóż na siebie", "nalozZaznaczone": "Nałóż na zaznaczone cele",
+      "nalozonoNa": "Nałożono: {nazwa}", "nalozonoNaSiebie": "Nałożono na siebie",
       "brakCelu": "Najpierw zaznacz cel (klawisz T nad żetonem).",
       "czat": "{nazwa} ma teraz efekt „{efekt}”: {opis}.",
       "minal": "{nazwa}: koniec działania ({efekty})."
@@ -1783,6 +1800,7 @@
       "przeczucieWskazowka": "Gdy {nazwa} się broni, zaznacz w oknie obrony wiersz Przeczucia: dodaje twoją Intuicję do Obrony przy tym jednym ataku.",
       "wiez": "Więź Empatyczna",
       "przyciskWiezi": "Zadaj {ile} obrażenie Ogłuszające (więź): {nazwa}",
+      "zadanoWiez": "Zadano obrażenia (więź): {nazwa}",
       "przyciskSmierci": "Zadaj {ile} obrażeń (więź): {nazwa}",
       "przyciskWoli": "Test Woli, trudność {trudnosc}: {nazwa}",
       "smierc": "{nazwa} ginie. Więź Empatyczna rani drugą stronę.",

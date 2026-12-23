@@ -137,19 +137,19 @@
           </ul>
           <div class="przyciski" data-wlasciciel="{{aktor}}">
             {{#if zastosowano.obrazenia}}
-              <span class="zastosowano">{{localize "EL.Karta.obrazeniaZadane"}}</span>
+              <span class="zastosowano" data-cofnij="atak:{{i}}:obrazenia">{{localize "EL.Karta.obrazeniaZadane"}}</span>
             {{else}}
               <button type="button" class="glowny" data-akcja="obrazenia" data-cel="{{i}}"><i class="fa-solid fa-heart-crack"></i> {{localize "EL.Karta.zadajObrazenia"}}</button>
             {{/if}}
             {{#each stanyOpis}}
-              {{#if zastosowano}}<span class="zastosowano">{{nazwa}} ✓</span>
+              {{#if zastosowano}}<span class="zastosowano" data-cofnij="atak:{{../i}}:{{id}}">{{localize "EL.Karta.stanNalozony" stan=nazwa}}</span>
               {{else}}<button type="button" data-akcja="stan" data-cel="{{../i}}" data-stan="{{id}}">{{localize "EL.Karta.nalozStan" stan=nazwa}}</button>{{/if}}
             {{/each}}
           </div>
           {{#if wynik.celowanie}}
           <p class="bez-obrazen">{{localize "EL.Karta.celowaniePoTrafieniu"}}</p>
           <div class="przyciski" data-wlasciciel="{{@root.karta.aktor}}">
-            {{#if zastosowano.celowanie}}<span class="zastosowano">{{localize "EL.Karta.celowanieDodane"}}</span>
+            {{#if zastosowano.celowanie}}<span class="zastosowano" data-cofnij="atak:{{i}}:celowanie">{{localize "EL.Karta.celowanieDodane"}}</span>
             {{else}}<button type="button" class="glowny" data-akcja="celowanie" data-cel="{{i}}"><i class="fa-solid fa-crosshairs"></i> {{localize "EL.Karta.celowaniePlus"}}</button>{{/if}}
           </div>
           {{/if}}
@@ -163,7 +163,7 @@
             {{/each}}
           </ul>
           <div class="przyciski" data-wlasciciel="{{aktor}}">
-            {{#if zastosowano.obrazenia}}<span class="zastosowano">{{localize "EL.Karta.obrazeniaZadane"}}</span>
+            {{#if zastosowano.obrazenia}}<span class="zastosowano" data-cofnij="atak:{{i}}:obrazenia">{{localize "EL.Karta.obrazeniaZadane"}}</span>
             {{else}}<button type="button" class="glowny" data-akcja="obrazenia" data-cel="{{i}}"><i class="fa-solid fa-heart-crack"></i> {{localize "EL.Karta.zadajObrazenia"}}</button>{{/if}}
           </div>
           {{/if}}
@@ -174,7 +174,7 @@
           </ul>
           {{!-- Kontrę zadaje atakujący albo obrońca, który ma tę zdolność; bez praw do atakującego obrażenia idą przez MG. --}}
           <div class="przyciski" data-wlasciciel="{{@root.karta.aktor}},{{aktor}}">
-            {{#if zastosowano.kontra}}<span class="zastosowano">{{localize "EL.Karta.obrazeniaZadane"}}</span>
+            {{#if zastosowano.kontra}}<span class="zastosowano" data-cofnij="atak:{{i}}:kontra">{{localize "EL.Karta.obrazeniaZadane"}}</span>
             {{else}}<button type="button" class="glowny" data-akcja="kontra" data-cel="{{i}}"><i class="fa-solid fa-shield-halved"></i> {{localize "EL.Karta.zadajKontre"}}</button>{{/if}}
           </div>
           {{/if}}
@@ -210,7 +210,7 @@
 
   {{#if karta.odpoczynek}}
   <div class="przyciski stopka" data-wlasciciel="{{karta.aktor}}">
-    {{#if karta.wyleczono}}<span class="zastosowano">{{localize "EL.Karta.wyleczono"}}</span>
+    {{#if karta.wyleczono}}<span class="zastosowano" data-cofnij="wylecz">{{localize "EL.Karta.wyleczono"}}</span>
     {{else}}<button type="button" data-akcja="wylecz">{{localize "EL.Karta.wylecz" ile=leczenie}}</button>{{/if}}
   </div>
   {{/if}}

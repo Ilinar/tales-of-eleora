@@ -13,7 +13,8 @@ import { preparatyCelu, obrazeniaKontry, atakiOkazyjne, skutkiTrafien } from "..
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { wydajHeroizm, wydajZasob } from "../rules/heroizm.mjs";
-import { wykonaj, zarejestruj } from "./socket.mjs";
+import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, uprawniony } from "./socket.mjs";
+import { zapiszZastosowanie, zarejestrujRodzajCofania, podepnijNapisy, oznaczCofnieteSamo } from "./cofanie.mjs";
 import { poTrafieniu } from "../walka/pamiec.mjs";
 import { obrazeniaNaLinii, obrazeniaAtakuNaWylot } from "../rules/linia.mjs";
 import { leczenieOdpoczynku } from "../rules/odpoczynek.mjs";
@@ -311,9 +312,9 @@ const OPERACJE = {
       if (!n.cele?.some(c => c.aktor === cel.aktor)) (n.cele ??= []).push({ aktor: cel.aktor, nazwa: cel.nazwa });
     }
   },
-  /** Odpoczynek: leczenie wykonane. */
-  wyleczono(karta) {
-    karta.wyleczono = true;
+  /** Odpoczynek: leczenie wykonane (`cofnij`: cofnięte prawym klikiem, przycisk wraca). */
+  wyleczono(karta, { cofnij = false } = {}) {
+    karta.wyleczono = !cofnij;
   }
 };
 
@@ -389,7 +390,16 @@ async function zwolnij(message, cel, klucz) {
   return zmienKarte(message, { typ: "zastosowano", cel, klucz, cofnij: true });
 }
 
-export async function zadajZKarty({ wiadomosc, cel, stan = null }) {
+/** Klucz wpisu zastosowania przycisku karty ataku (czat/cofanie.mjs). */
+const kluczAtaku = (cel, klucz) => `atak:${cel}:${klucz}`;
+
+/**
+ * Obrażenia albo stan z karty ataku dla celu `cel`. Wykonuje aktywny MG (kolejka zastosowań), a bez MG w grze właściciel
+ * celu. Zapis zmian trafia na wiadomość, żeby prawy klik na napisie mógł je cofnąć.
+ * @param {{wiadomosc: string, cel: number, stan?: string|null}} dane
+ * @param {string} nadawca  id użytkownika, który kliknął
+ */
+export async function zadajZKarty({ wiadomosc, cel, stan = null }, nadawca) {
   const message = game.messages.get(wiadomosc);
   const przed = message && kartaZWiadomosci(message);
   const c0 = przed?.atak?.cele[cel];
@@ -401,22 +411,61 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null }) {
   const wynik0 = wynikCelu(przed, c0);
   // Obrażenia przy pudle (Przytłaczająca Siła) też zadaje się z karty.
   if (!wynik0?.trafienie && !wynik0?.pudlo) return;
+  if (!uprawniony(nadawca, c0.aktor)) return;
   // Najpierw oznaczenie karty, potem obrażenia: dwuklik nie zadaje ich dwa razy ani nie liczy podwójnie pamięci walki.
   const zajety = await zajmij(message, cel, klucz);
   if (!zajety) return;
   const { karta, c } = zajety;
   const wynik = wynikCelu(karta, c);
-  // Stan z broni: tyle poziomów, ile wynika z broni i atutów (np. 3 Krwawienia).
-  if (stan) {
-    // Czwarte Krwawienie się nie nakłada: przycisk zostaje do użycia.
-    if (await aktor.zmienStan(stan, wynik.stany?.find(s => s.id === stan)?.poziom ?? 1) === false) {
-      return zwolnij(message, cel, klucz);
-    }
-  }
-  const przytomny = !aktor.maStan("nieprzytomnosc");
-  if (!stan) await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa, miejsce: karta.atak.miejsce });
-  // Pamięć walki po trafieniu (pierwsze trafienie, Rozpruwanie, Tysiąc Cięć, trafienia atakującego).
-  if (!stan && wynik.trafienie) await poTrafieniu(karta, c, aktor, { nokaut: przytomny && aktor.maStan("nieprzytomnosc") });
+  const poziom = wynik.stany?.find(s => s.id === stan)?.poziom ?? 1;
+  const { zmiany, wynik: nowyPoziom } = await aktor.zapiszZmiany(async () => {
+    // Stan z broni: tyle poziomów, ile wynika z broni i atutów (np. 3 Krwawienia).
+    if (stan) return aktor.zmienStan(stan, poziom);
+    const przytomny = !aktor.maStan("nieprzytomnosc");
+    await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa, miejsce: karta.atak.miejsce });
+    // Pamięć walki po trafieniu (pierwsze trafienie, Rozpruwanie, Tysiąc Cięć, trafienia atakującego). Pamięć trafionego
+    // wraca przy cofnięciu (zapis zmian), pamięć atakującego zostaje.
+    if (wynik.trafienie) await poTrafieniu(karta, c, aktor, { nokaut: przytomny && aktor.maStan("nieprzytomnosc") });
+  });
+  // Czwarte Krwawienie się nie nakłada: przycisk zostaje do użycia.
+  if (stan && nowyPoziom === false) return zwolnij(message, cel, klucz);
+  const nazwaStanu = stan ? game.i18n.localize(`EL.Stan.${stan}.nazwa`) + (poziom > 1 ? ` (${poziom})` : "") : "";
+  await zapiszZastosowanie(message, {
+    klucz: kluczAtaku(cel, klucz), rodzaj: "atak", kto: nadawca, aktor, zmiany, dane: { cel, klucz },
+    opis: stan ? game.i18n.format("EL.Karta.stanNalozony", { stan: nazwaStanu }) : game.i18n.localize("EL.Karta.obrazeniaZadane")
+  });
+}
+
+/**
+ * Rozpoznanie Gruntu: atakujący dostaje Celowanie +1 na trafionym przeciwniku. Jak obrażenia: wykonuje aktywny MG,
+ * a lista Celowania wraca przy cofnięciu.
+ */
+async function celowanieZKarty({ wiadomosc, cel }, nadawca) {
+  const message = game.messages.get(wiadomosc);
+  const karta = message && kartaZWiadomosci(message);
+  const c = karta?.atak?.cele[cel];
+  if (!c || c.zastosowano?.celowanie || !wynikCelu(karta, c)?.celowanie) return;
+  const aktor = await fromUuid(karta.aktor);
+  if (!aktor || !uprawniony(nadawca, karta.aktor)) return;
+  if (!await zajmij(message, cel, "celowanie")) return;
+  const { zmiany } = await aktor.zapiszZmiany(() => aktor.celowanieZTrafienia(c));
+  await zapiszZastosowanie(message, { klucz: kluczAtaku(cel, "celowanie"), rodzaj: "atak", kto: nadawca, aktor, zmiany,
+    dane: { cel, klucz: "celowanie" }, opis: game.i18n.localize("EL.Karta.celowanieDodane") });
+}
+
+/** Odpoczynek: przycisk „Wylecz N Fizycznych” (aktywny MG albo, bez MG, właściciel postaci). Maść zużyta w teście nie wraca. */
+async function wyleczZKarty({ wiadomosc }, nadawca) {
+  const message = game.messages.get(wiadomosc);
+  const karta = message && kartaZWiadomosci(message);
+  if (!karta?.odpoczynek || karta.wyleczono) return;
+  const aktor = await fromUuid(karta.aktor);
+  if (!aktor || !uprawniony(nadawca, karta.aktor)) return;
+  const ile = leczenieOdpoczynku(ocenKarte(karta).sukcesy, karta.odpoczynek);
+  await zmienKarte(message, { typ: "wyleczono" });
+  const { zmiany } = await aktor.zapiszZmiany(() =>
+    aktor.update({ "system.zdrowie.fizyczne": Math.max(0, aktor.system.zdrowie.fizyczne - ile) }));
+  await zapiszZastosowanie(message, { klucz: "wylecz", rodzaj: "wylecz", kto: nadawca, aktor, zmiany,
+    opis: game.i18n.format("EL.Karta.wyleczonoIle", { ile }) });
 }
 
 /**
@@ -444,28 +493,43 @@ async function atakOkazyjnyZKarty(karta, i, przeciw, { szybki = false } = {}) {
   return atakOkazyjny(aktor, { szybki });
 }
 
-export async function zadajKontre({ wiadomosc, cel }) {
+export async function zadajKontre({ wiadomosc, cel }, nadawca) {
   const message = game.messages.get(wiadomosc);
   const przed = message && kartaZWiadomosci(message);
   const c0 = przed?.atak?.cele[cel];
   if (!c0 || c0.zastosowano?.kontra || !wynikCelu(przed, c0)?.kontra) return;
   const atakujacy = await fromUuid(przed.aktor);
   if (!atakujacy) return;
+  // Kontrę zadaje atakujący albo obrońca, który ma tę zdolność (jak przyciski na karcie).
+  if (!uprawniony(nadawca, przed.aktor, c0.aktor)) return;
   const zajety = await zajmij(message, cel, "kontra");
   if (!zajety) return;
   const kontra = wynikCelu(zajety.karta, zajety.c)?.kontra ?? [];
   const a = atakujacy.system;
   const obrazenia = kontra.map(k => policzObrazenia({ typ: k.typ, bazowe: k.bazowe, pancerz: a.pancerz?.wartosc ?? 0,
     odpornosc: a.odpornosc?.wartosc ?? 0, oszolomiony: atakujacy.maStan("oszolomienie"), ochrona: ochronaZAtutow(a.atuty ?? []) }));
-  await atakujacy.zadajObrazenia(obrazenia, { zrodlo: [...new Set(kontra.map(k => k.zrodlo))].join(", ") });
+  const zmiany = await atakujacy.zadajObrazenia(obrazenia, { zrodlo: [...new Set(kontra.map(k => k.zrodlo))].join(", ") });
+  await zapiszZastosowanie(message, { klucz: kluczAtaku(cel, "kontra"), rodzaj: "atak", kto: nadawca, aktor: atakujacy, zmiany,
+    dane: { cel, klucz: "kontra" }, opis: game.i18n.localize("EL.Karta.obrazeniaZadane") });
 }
 
 /* ---------- Rejestracja ---------- */
 
 export function zarejestrujKarty() {
   zarejestruj("karta", wykonajOperacje);
-  zarejestruj("zadaj", zadajZKarty);
-  zarejestruj("kontra", zadajKontre);
+  // Przyciski, które zmieniają postacie: jedna kolejka u aktywnego MG (czat/socket.mjs → wykonajUMG).
+  zarejestrujWKolejce("zadaj", zadajZKarty);
+  zarejestrujWKolejce("kontra", zadajKontre);
+  zarejestrujWKolejce("celowanie", celowanieZKarty);
+  zarejestrujWKolejce("wylecz", wyleczZKarty);
+  // Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk karty wraca do użycia.
+  zarejestrujRodzajCofania("atak", async (message, { dane }) => {
+    zajete.delete(kluczZajecia(message, dane.cel, dane.klucz));
+    await zmienKarte(message, { typ: "zastosowano", cel: dane.cel, klucz: dane.klucz, cofnij: true });
+    // Cofnięty stan z broni nie nałoży się znowu sam (walka/efekty-czasowe.mjs → nalozSamo).
+    if (!["obrazenia", "kontra", "celowanie"].includes(dane.klucz)) await oznaczCofnieteSamo(message, `bron|${dane.cel}|${dane.klucz}`);
+  });
+  zarejestrujRodzajCofania("wylecz", message => zmienKarte(message, { typ: "wyleczono", cofnij: true }));
 }
 
 /**
@@ -483,6 +547,8 @@ export function podepnijKarte(message, html) {
   }
   // Wiadomości sprzed przeniesienia Kości Heroizmu do menu mają ten przycisk zapisany w treści.
   html.querySelectorAll('[data-akcja="heroizm"]').forEach(el => el.remove());
+  // Napisy „Zadano obrażenia”, „Nałożono: …”: prawy klik cofa (czat/cofanie.mjs).
+  podepnijNapisy(message, html);
   html.querySelectorAll("[data-akcja]").forEach(el => el.addEventListener("click", ev => {
     ev.preventDefault();
     obsluzAkcje(message, el.dataset, ev).catch(err => {
@@ -549,22 +615,15 @@ async function obsluzAkcje(message, d, ev) {
     }
     case "obrazenia":
     case "stan": {
-      const c = karta.atak.cele[Number(d.cel)];
-      const aktor = await fromUuid(c.aktor);
+      // Obrażenia, stany, leczenie i Celowanie z karty wykonuje aktywny MG (jedna kolejka, czat/socket.mjs).
       const dane = { wiadomosc: message.id, cel: Number(d.cel), stan: d.akcja === "stan" ? d.stan : null };
-      return wykonaj("zadaj", dane, !!aktor?.isOwner);
+      return wykonajUMG("zadaj", dane);
     }
     case "wylecz": {
-      const aktor = await fromUuid(karta.aktor);
-      if (!aktor?.isOwner || karta.wyleczono) return;
-      const ile = leczenieOdpoczynku(ocenKarte(karta).sukcesy, karta.odpoczynek);
-      await aktor.update({ "system.zdrowie.fizyczne": Math.max(0, aktor.system.zdrowie.fizyczne - ile) });
-      return zmienKarte(message, { typ: "wyleczono" });
+      if (karta.wyleczono) return;
+      return wykonajUMG("wylecz", { wiadomosc: message.id });
     }
-    case "kontra": {
-      const aktor = await fromUuid(karta.aktor);
-      return wykonaj("kontra", { wiadomosc: message.id, cel: Number(d.cel) }, !!aktor?.isOwner);
-    }
+    case "kontra": return wykonajUMG("kontra", { wiadomosc: message.id, cel: Number(d.cel) });
     case "przekieruj": {
       const { przekierujAtak } = await import("../walka/atak.mjs");
       return przekierujAtak(message, Number(d.cel));
@@ -572,11 +631,9 @@ async function obsluzAkcje(message, d, ev) {
     case "okazyjny": return atakOkazyjnyZKarty(karta, Number(d.cel), d.przeciw, { szybki: ev.shiftKey });
     case "celowanie": {
       // Rozpoznanie Gruntu: atakujący dostaje Celowanie +1 na trafionym przeciwniku.
-      const aktor = await fromUuid(karta.aktor);
       const c = karta.atak?.cele[Number(d.cel)];
-      if (!aktor?.isOwner || !c || c.zastosowano?.celowanie || !wynikCelu(karta, c)?.celowanie) return;
-      if (!await zajmij(message, Number(d.cel), "celowanie")) return;
-      return aktor.celowanieZTrafienia(c);
+      if (!c || c.zastosowano?.celowanie) return;
+      return wykonajUMG("celowanie", { wiadomosc: message.id, cel: Number(d.cel) });
     }
     case "cel": {
       const token = fromUuidSync(d.token, { strict: false })?.object;

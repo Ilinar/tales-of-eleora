@@ -365,7 +365,9 @@
 .eleora-karta .przyciski button.glowny { font-weight: bold; }
 .eleora-karta .obrazenia { margin: 0.2rem 0; padding-left: 1.2rem; }
 .eleora-karta .rozbicie { font-size: 0.8em; opacity: 0.75; }
-.eleora-karta .zastosowano { font-size: 0.85em; color: #2f6b2f; font-style: italic; }
+:is(.eleora-karta, .eleora-nakladanie) .zastosowano { font-size: 0.85em; color: #2f6b2f; font-style: italic; align-self: center; }
+/* Napis, który można cofnąć prawym przyciskiem (czat/cofanie.mjs). */
+:is(.eleora-karta, .eleora-nakladanie) .zastosowano.cofalny { cursor: context-menu; text-decoration: underline dotted; }
 .eleora-karta .brak-celu { font-size: 0.85em; font-style: italic; }
 .eleora-info { font-size: 0.95em; }
 

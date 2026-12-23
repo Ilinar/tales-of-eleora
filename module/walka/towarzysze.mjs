@@ -4,7 +4,8 @@
  */
 import { SYSTEM_ID, IKONY_PRZEDMIOTOW, KOMENDY } from "../config.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { wykonaj, zarejestruj } from "../czat/socket.mjs";
+import { wykonajUMG, zarejestrujWKolejce, uprawniony } from "../czat/socket.mjs";
+import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../czat/cofanie.mjs";
 import {
   partnerzyWiezi, policzAtakKomendy, efektyOdWlascicieli, kluczWiezi, odnowicSmierc, OBRAZENIA_WIEZI, OBRAZENIA_SMIERCI, TRUDNOSC_WOLI_SMIERCI,
   sasiedniCzlonkowie
@@ -170,18 +171,12 @@ function nakladanieSplotu(aktor, towarzysz, z, splot) {
 /* ---------- Więź Empatyczna ---------- */
 
 /**
- * Prośba (socket albo lokalnie): obrażenia z więzi albo ze śmierci drugiej strony. Klucz liczy się tu, nie u klienta.
- * Prosić może MG albo właściciel tej drugiej strony. Najpierw zapis „zrobione”, potem obrażenia, a prośby idą po kolei,
+ * Prośba (u aktywnego MG, bez MG lokalnie): obrażenia z więzi albo ze śmierci drugiej strony. Klucz liczy się tu.
+ * Prosić może MG albo właściciel tej drugiej strony. Najpierw zapis „zrobione”, potem obrażenia, a prośby idą po kolei
+ * (kolejka zastosowań, czat/socket.mjs),
  * więc dwa kliknięcia naraz nie zadają obrażeń dwa razy. Cel to aktor świata (towarzysz ma żeton powiązany),
  * niezależnie od sceny, którą ogląda MG.
  */
-let kolejkaWiezi = Promise.resolve();
-function obrazeniaWiezi(dane, nadawca) {
-  const praca = kolejkaWiezi.then(() => zadajZWiezi(dane, nadawca));
-  kolejkaWiezi = praca.catch(() => {});
-  return praca;
-}
-
 async function zadajZWiezi({ wiadomosc, uuid }, nadawca) {
   const message = game.messages.get(wiadomosc);
   const dane = message?.getFlag(SYSTEM_ID, "wiez");
@@ -190,18 +185,23 @@ async function zadajZWiezi({ wiadomosc, uuid }, nadawca) {
   const zrobione = message.getFlag(SYSTEM_ID, "wiezZrobione") ?? [];
   if (zrobione.includes(klucz)) return;
   const cel = await fromUuid(uuid);
-  const uzytkownik = game.users.get(nadawca);
-  if (!cel?.zadajObrazenia || !uzytkownik || !(uzytkownik.isGM || cel.testUserPermission(uzytkownik, "OWNER"))) return;
+  if (!cel?.zadajObrazenia || !uprawniony(nadawca, uuid)) return;
   await message.setFlag(SYSTEM_ID, "wiezZrobione", [...zrobione, klucz]);
   const smierc = dane.smierc;
   const ile = smierc ? OBRAZENIA_SMIERCI : OBRAZENIA_WIEZI;
   // Więź: Ogłuszające (licznik Obuchowych). Śmierć: Fizyczne (pytanie do autora, docs/PYTANIA-DO-AUTORA.md).
   const typ = smierc ? "fizyczne" : "obuchowe";
-  await cel.zadajObrazenia([{ typ, typDocelowy: typ, wynik: ile }], { zrodlo: L("EL.Towarzysz.wiez"), wiez: false });
+  const zmiany = await cel.zadajObrazenia([{ typ, typDocelowy: typ, wynik: ile }], { zrodlo: L("EL.Towarzysz.wiez"), wiez: false });
+  await zapiszZastosowanie(message, { klucz: `wiez:${klucz}`, rodzaj: "wiez", kto: nadawca, aktor: cel, zmiany, dane: { klucz },
+    opis: F("EL.Towarzysz.zadanoWiez", { nazwa: cel.name }) });
 }
 
 export function zarejestrujTowarzyszy() {
-  zarejestruj("wiez", obrazeniaWiezi);
+  // Jedna kolejka z innymi obrażeniami z czatu, u aktywnego MG (czat/socket.mjs → wykonajUMG).
+  zarejestrujWKolejce("wiez", zadajZWiezi);
+  // Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk więzi wraca.
+  zarejestrujRodzajCofania("wiez", (message, { dane }) =>
+    message.setFlag(SYSTEM_ID, "wiezZrobione", (message.getFlag(SYSTEM_ID, "wiezZrobione") ?? []).filter(k => k !== dane.klucz)));
 }
 
 /**
@@ -216,12 +216,12 @@ export function podepnijWiez(message, html) {
   div.className = "eleora-nakladanie";
   const przyciski = document.createElement("div");
   przyciski.className = "przyciski";
-  const dodaj = (tekst, klucz, akcja) => {
+  const dodaj = (tekst, klucz, akcja, napis = "") => {
+    // Po zadaniu: napis „Zadano…”, a prawy klik na nim cofa (czat/cofanie.mjs).
+    if (klucz && zrobione.includes(klucz)) return przyciski.append(utworzNapis(message, napis, `wiez:${klucz}`));
     const b = document.createElement("button");
     b.type = "button";
-    const gotowe = klucz && zrobione.includes(klucz);
-    b.textContent = `${tekst}${gotowe ? " ✓" : ""}`;
-    b.disabled = !!gotowe;
+    b.textContent = tekst;
     b.addEventListener("click", async ev => {
       ev.preventDefault();
       b.disabled = true;
@@ -232,14 +232,15 @@ export function podepnijWiez(message, html) {
   for (const p of dane.partnerzy) {
     const partner = fromUuidSync(p.uuid, { strict: false });
     if (!game.user.isGM && !partner?.isOwner) continue;
-    const zadaj = () => wykonaj("wiez", { wiadomosc: message.id, uuid: p.uuid }, message.isOwner && !!partner?.isOwner);
+    const zadaj = () => wykonajUMG("wiez", { wiadomosc: message.id, uuid: p.uuid });
+    const napis = F("EL.Towarzysz.zadanoWiez", { nazwa: p.nazwa });
     const klucz = kluczWiezi(p.uuid, dane.smierc);
     if (dane.smierc) {
-      dodaj(F("EL.Towarzysz.przyciskSmierci", { ile: OBRAZENIA_SMIERCI, nazwa: p.nazwa }), klucz, zadaj);
+      dodaj(F("EL.Towarzysz.przyciskSmierci", { ile: OBRAZENIA_SMIERCI, nazwa: p.nazwa }), klucz, zadaj, napis);
       if (partner?.isOwner) dodaj(F("EL.Towarzysz.przyciskWoli", { trudnosc: TRUDNOSC_WOLI_SMIERCI, nazwa: p.nazwa }), null,
         () => testAtrybutu(partner, "wola", { domyslnaTrudnosc: TRUDNOSC_WOLI_SMIERCI, podtytul: L("EL.Towarzysz.wiez") }));
     } else {
-      dodaj(F("EL.Towarzysz.przyciskWiezi", { ile: OBRAZENIA_WIEZI, nazwa: p.nazwa }), klucz, zadaj);
+      dodaj(F("EL.Towarzysz.przyciskWiezi", { ile: OBRAZENIA_WIEZI, nazwa: p.nazwa }), klucz, zadaj, napis);
     }
   }
   if (!przyciski.children.length) return;

@@ -14,6 +14,7 @@ import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapis
 import { partnerzyWiezi } from "../rules/towarzysze.mjs";
 import { poZaslonie } from "../rules/skrypty.mjs";
 import { metryZJednostekSceny } from "../rules/polozenie.mjs";
+import { zapisZmian, odwrocenie } from "../rules/cofanie.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -347,8 +348,11 @@ export class EleoraActor extends Actor {
    * @param {{stany?:string[], zrodlo?:string, miejsce?:number, wiez?:boolean}} [opcje]  dodatkowe stany (np. z broni),
    *        miejsce = wynik k6 trafionej części ciała z karty ataku (do tabeli ran); `wiez: false`: obrażenia z samej
    *        więzi, bez przycisków dla drugiej strony (inaczej więź odbijałaby się bez końca)
+   * @returns {Promise<object>} zapis zmian do cofnięcia z czatu (rules/cofanie.mjs → zapisZmian): różnice pul, dodane
+   *          stany i Krwawienia, czy zaczęła się Nieprzytomność, umieranie albo śmierć
    */
   async zadajObrazenia(obrazenia, { stany = [], zrodlo = "", miejsce = null, wiez = true } = {}) {
+    const przed = this.migawka();
     const z = this.system.zdrowie;
     obrazenia = rozdzielZatrucie(obrazenia, this.system.zatrucie);
     const w = zastosujObrazenia({ fizyczne: z.fizyczne, obuchowe: z.obuchowe, zatrucie: this.system.zatrucie.wartosc }, obrazenia);
@@ -379,6 +383,71 @@ export class EleoraActor extends Actor {
     // Więź Empatyczna: druga strona dostaje w czacie przycisk 1 obrażenia Ogłuszającego (walka/towarzysze.mjs).
     const partnerzy = wiez && obrazenia.some(o => o.wynik > 0) ? partnerzyWiezi(this, game.actors) : [];
     await naCzat(tekst, { aktor: this, flagi: partnerzy.length ? { wiez: { od: this.uuid, partnerzy } } : {} });
+    return zapisZmian(przed, this.migawka());
+  }
+
+  /* ---------- Zapis zmian i cofanie (rules/cofanie.mjs) ---------- */
+
+  /**
+   * Migawka tego, co mogą zmienić przyciski z czatu: pule, stany nałożone osobno, Krwawienia, efekty czasowe,
+   * umieranie, śmierć, pamięć walki i lista Celowania. Same dane, bez dokumentów.
+   */
+  migawka() {
+    const z = this.system.zdrowie ?? {};
+    const osobne = {};
+    for (const id of Object.keys(STANY)) {
+      if (id === "krwawienie") continue;
+      const efekt = this.efektStanu(id);
+      if (efekt) osobne[id] = EleoraActor.poziomEfektu(efekt);
+    }
+    const efekty = {};
+    for (const i of this.items) if (i.type === "efekt") efekty[i.id] = i.toObject();
+    const pamiec = this.getFlag(SYSTEM_ID, "pamiec");
+    const cele = this.system.walka?.cele;
+    return {
+      fizyczne: z.fizyczne ?? 0, obuchowe: z.obuchowe ?? 0, zatrucie: this.system.zatrucie?.wartosc ?? 0, magia: z.magia ?? 0,
+      osobne, krwawienia: this.krwawienia.map(k => k.id), efekty,
+      umierajacy: !!this.umierajacy, martwy: !!this.statuses?.has("martwy"),
+      pamiec: pamiec === undefined || pamiec === null ? null : String(pamiec),
+      cele: cele ? JSON.stringify(cele) : null
+    };
+  }
+
+  /**
+   * Wykonaj `fn` i zwróć zapis zmian tej postaci (rules/cofanie.mjs → zapisZmian) razem z wynikiem `fn`.
+   * @returns {Promise<{zmiany: object, wynik: any}>}
+   */
+  async zapiszZmiany(fn) {
+    const przed = this.migawka();
+    const wynik = await fn();
+    return { zmiany: zapisZmian(przed, this.migawka()), wynik };
+  }
+
+  /**
+   * Cofnij zapis zmian z przycisku czatu: pule o tyle, ile zmieniło kliknięcie, stany i Krwawienia dodane kliknięciem,
+   * efekty czasowe (zastąpiony wraca), umieranie i śmierć, jeśli zaczęły się od kliknięcia. Pamięć walki i Celowanie
+   * wracają tylko wtedy, gdy od kliknięcia nikt ich nie zmienił. Rzutu na tabelę ran nie cofa.
+   * @returns {Promise<object>} to, co cofnięto (rules/cofanie.mjs → odwrocenie)
+   */
+  async cofnijZmiany(zapis) {
+    const o = odwrocenie(zapis, this.migawka());
+    const pola = { fizyczne: "system.zdrowie.fizyczne", obuchowe: "system.zdrowie.obuchowe", zatrucie: "system.zatrucie.wartosc", magia: "system.zdrowie.magia" };
+    const zmiany = {};
+    for (const [k, v] of Object.entries(o.pule)) if (pola[k]) zmiany[pola[k]] = v;
+    if (o.cele) zmiany["system.walka.cele"] = o.cele.wartosc ? JSON.parse(o.cele.wartosc) : [];
+    if (o.pamiec?.wartosc) zmiany[`flags.${SYSTEM_ID}.pamiec`] = o.pamiec.wartosc;
+    if (Object.keys(zmiany).length) await this.update(zmiany);
+    if (o.pamiec && !o.pamiec.wartosc) await this.unsetFlag(SYSTEM_ID, "pamiec");
+    for (const [id, p] of Object.entries(o.stany)) {
+      const efekt = this.efektStanu(id);
+      if ((efekt ? EleoraActor.poziomEfektu(efekt) : 0) !== p) await this.#ustawOsobny(id, p);
+    }
+    if (o.usunKrwawienia.length) await this.deleteEmbeddedDocuments("ActiveEffect", o.usunKrwawienia);
+    if (o.usunEfekty.length) await this.deleteEmbeddedDocuments("Item", o.usunEfekty);
+    if (o.przywrocEfekty.length) await this.createEmbeddedDocuments("Item", o.przywrocEfekty, { keepId: true });
+    if (o.zdejmijUmieranie) await this.unsetFlag(SYSTEM_ID, "umierajacy");
+    if (o.zdejmijMartwy) await this.toggleStatusEffect("martwy", { active: false });
+    return o;
   }
 
   /* ---------- Umieranie i tabela ran ---------- */

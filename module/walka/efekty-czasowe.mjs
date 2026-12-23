@@ -18,7 +18,8 @@ import { efektOkrzyku } from "../rules/magia.mjs";
 import { etykietaCelu } from "../apps/arkusz-przedmiotu.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { kartaZWiadomosci, ocenKarte, wynikCelu, zadajZKarty } from "../czat/karty.mjs";
-import { wykonaj, zarejestruj } from "../czat/socket.mjs";
+import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, wKolejceZastosowan, uprawniony } from "../czat/socket.mjs";
+import { zapiszZastosowanie, zarejestrujRodzajCofania, wpisyZastosowan, utworzNapis, oznaczCofnieteSamo, cofnietoSamo } from "../czat/cofanie.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -197,7 +198,8 @@ const zrobioneNa = (nalozono, p, cel, nr) => nalozonoCoNajmniej(nalozono, cel, n
  */
 let kolejka = Promise.resolve();
 const wykonane = new Map();
-function naloz(dane) {
+/** `nadawca`: id użytkownika, który kliknął (prawo do nałożenia: MG, używający albo właściciel celu). */
+function naloz(dane, nadawca) {
   const praca = kolejka.then(async () => {
     const message = game.messages.get(dane.wiadomosc);
     const nr = dane.nr ?? 0;
@@ -206,7 +208,8 @@ function naloz(dane) {
     const p = przeliczDlaCelu(message, d, nr, dane.cel, dane.razy);
     const nalozono = [...(message.getFlag(SYSTEM_ID, "nalozono") ?? []), ...(wykonane.get(message.id) ?? [])];
     if (p.pusty || zrobioneNa(nalozono, p, dane.cel, nr)) return;
-    if (await nalozNaAktora(message, { ...dane, nr }, p, juzNalozono(nalozono, dane.cel, nr))) {
+    if (!uprawniony(nadawca, d.aktor, dane.cel)) return;
+    if (await nalozNaAktora(message, { ...dane, nr }, p, juzNalozono(nalozono, dane.cel, nr), nadawca)) {
       wykonane.set(message.id, [...(wykonane.get(message.id) ?? []), p.klucz]);
     }
   });
@@ -215,14 +218,25 @@ function naloz(dane) {
 }
 
 /**
- * Nałóż efekt z wiadomości na aktora. Działa u właściciela celu albo u MG.
+ * Nałóż efekt z wiadomości na aktora. Działa u aktywnego MG (kolejka zastosowań), a bez MG w grze u klikającego.
  * `ponownie`: ten efekt z tej wiadomości już trafił na cel (słabszy wynik), więc wpis się wymienia, a Krwawienia,
  * które się sumują, drugi raz nie dochodzą.
  */
-async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: kluczWiadomosci }, ponownie = false) {
+async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: kluczWiadomosci }, ponownie = false, nadawca = game.user.id) {
   const d = koniecWChwiliNalozenia(dane);
   const aktor = await fromUuid(cel);
   if (!aktor?.system?.zdrowie) return false;
+  // Zapis zmian celu (efekt, stany, Krwawienia, obrażenia i leczenie) do cofnięcia prawym klikiem (czat/cofanie.mjs).
+  const { zmiany, wynik: nalozony } = await aktor.zapiszZmiany(() => nalozZmiany(message, aktor, d, { samo, ponownie }));
+  if (!nalozony) return false;
+  await zapiszZastosowanie(message, { klucz: `efekt:${kluczWiadomosci}`, rodzaj: "efekt", kto: nadawca, aktor, zmiany,
+    dane: { cel, nr, klucz: kluczWiadomosci }, opis: F("EL.Karta.stanNalozony", { stan: d.nazwa }) });
+  await wykonaj("nalozono", { wiadomosc: message.id, klucz: kluczWiadomosci }, message.isOwner);
+  return true;
+}
+
+/** Zmiany na celu przy nałożeniu efektu. Zwraca, czy coś nałożono (Krwawienie ponad limit się nie liczy). */
+async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
   const stany = stanyZEfektem(d).map(({ stan, poziom }) => ({ stan, poziom }));
   const maWpis = d.efekty.length > 0 || stany.length > 0;
   if (maWpis) {
@@ -254,7 +268,6 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: 
       { aktor, whisper: samo && message.whisper.length ? [...message.whisper] : null });
     if (!ponownie) await zapiszSojusznikaOkrzyku(d, aktor);
   }
-  await wykonaj("nalozono", { wiadomosc: message.id, klucz: kluczWiadomosci }, message.isOwner);
   return true;
 }
 
@@ -310,9 +323,19 @@ function oznaczNalozony({ wiadomosc, klucz }) {
 }
 
 export function zarejestrujEfektyCzasowe() {
-  zarejestruj("nalozEfekt", naloz);
+  zarejestrujWKolejce("nalozEfekt", naloz);
   zarejestruj("nalozono", oznaczNalozony);
+  // Cofnięcie prawym klikiem (czat/cofanie.mjs): zapis „już nałożono” znika i przycisk „Nałóż” wraca.
+  zarejestrujRodzajCofania("efekt", async (message, { dane }) => {
+    wykonane.set(message.id, (wykonane.get(message.id) ?? []).filter(k => k !== dane.klucz));
+    await kolejkaOznaczen;
+    await message.setFlag(SYSTEM_ID, "nalozono", (message.getFlag(SYSTEM_ID, "nalozono") ?? []).filter(k => k !== dane.klucz));
+    await oznaczCofnieteSamo(message, kluczNalozenia(dane.cel, dane.nr));
+  });
 }
+
+/** Nałóż efekt z czatu na cel: wykonuje aktywny MG (jedna kolejka z obrażeniami, czat/socket.mjs). */
+export const nalozZCzatu = dane => wykonajUMG("nalozEfekt", dane);
 
 /**
  * Wiadomość po obronie (Wybicie, Ropucha) z odnośnikiem `zAtaku` do karty ataku: warunek liczony z aktualnej karty,
@@ -371,12 +394,19 @@ async function nalozSamo(message) {
       // (Wzmocnienia słowa, Wiary) wystarcza (rules/efekty-czasowe.mjs → nakladaSamo).
       const p = przeliczDlaCelu(message, d, nr, c.aktor);
       if (!nakladaSamo(d, p, { karta: !!karta })) continue;
-      if (pierwszaProba(`${message.id}|${p.klucz}`)) await naloz({ wiadomosc: message.id, cel: c.aktor, nr, samo: true });
+      // Efekt cofnięty prawym klikiem nie wraca sam (czat/cofanie.mjs).
+      if (cofnietoSamo(message, kluczNalozenia(c.aktor, nr))) continue;
+      if (pierwszaProba(`${message.id}|${p.klucz}`)) {
+        await wKolejceZastosowan(() => naloz({ wiadomosc: message.id, cel: c.aktor, nr, samo: true }, game.user.id));
+      }
     }
   }
   for (const [cel, c] of (karta?.atak?.cele ?? []).entries()) {
     for (const { id } of wynikCelu(karta, c)?.stany ?? []) {
-      if (!c.zastosowano?.[id] && pierwszaProba(`${message.id}|bron|${cel}|${id}`)) await zadajZKarty({ wiadomosc: message.id, cel, stan: id });
+      if (c.zastosowano?.[id] || cofnietoSamo(message, `bron|${cel}|${id}`)) continue;
+      if (pierwszaProba(`${message.id}|bron|${cel}|${id}`)) {
+        await wKolejceZastosowan(() => zadajZKarty({ wiadomosc: message.id, cel, stan: id }, game.user.id));
+      }
     }
   }
 }
@@ -489,14 +519,23 @@ function ramkaNakladania(message, html, d, nr) {
   odswiez.push(pokazOpis);
   pole.addEventListener("input", () => odswiez.forEach(f => f()));
 
-  const naCel = async uuid => wykonaj("nalozEfekt", { wiadomosc: message.id, cel: uuid, nr, razy: razyZPola() }, wlasciciel(uuid));
-  const dodaj = (tekst, akcja, uuid = null) => {
+  const naCel = async uuid => nalozZCzatu({ wiadomosc: message.id, cel: uuid, nr, razy: razyZPola() });
+  // Wpisy zastosowań tego efektu (czat/cofanie.mjs): po nałożeniu przycisk zmienia się w napis, a prawy klik go cofa.
+  const wpisy = wpisyZastosowan(message).filter(w => w.rodzaj === "efekt" && (w.dane?.nr ?? 0) === nr);
+  const wpisCelu = uuid => wpisy.filter(w => w.dane?.cel === uuid).at(-1) ?? null;
+  const zNapisem = new Set();
+  const dodaj = (tekst, akcja, uuid = null, napisTekst = "") => {
     const b = document.createElement("button");
     b.type = "button";
+    b.textContent = tekst;
+    const napis = uuid ? utworzNapis(message, napisTekst, wpisCelu(uuid)?.klucz ?? "") : null;
+    if (uuid) zNapisem.add(uuid);
     const zrobione = () => !!uuid && zrobioneNa(nalozono, dlaCelu(uuid), uuid, nr);
     const pokaz = () => {
-      b.textContent = `${tekst}${zrobione() ? " ✓" : ""}`;
-      b.disabled = zrobione();
+      const z = zrobione();
+      b.disabled = z;
+      b.style.display = z ? "none" : "";
+      if (napis) napis.style.display = z ? "" : "none";
     };
     pokaz();
     odswiez.push(pokaz);
@@ -506,9 +545,10 @@ function ramkaNakladania(message, html, d, nr) {
       try { await akcja(); } catch (err) { console.error(err); ui.notifications.error(err.message); } finally { b.disabled = zrobione(); }
     });
     przyciski.append(b);
+    if (napis) przyciski.append(napis);
   };
   for (const c of cele) {
-    if (uzywa || wlasciciel(c.aktor)) dodaj(F("EL.Efekt.nalozNa", { nazwa: c.nazwa }), () => naCel(c.aktor), c.aktor);
+    if (uzywa || wlasciciel(c.aktor)) dodaj(F("EL.Efekt.nalozNa", { nazwa: c.nazwa }), () => naCel(c.aktor), c.aktor, F("EL.Efekt.nalozonoNa", { nazwa: c.nazwa }));
   }
   if (zaznaczone) {
     dodaj(L("EL.Efekt.nalozZaznaczone"), async () => {
@@ -517,7 +557,12 @@ function ramkaNakladania(message, html, d, nr) {
       for (const t of wybrane) await naCel(t.actor.uuid);
     });
   }
-  if (naSiebie) dodaj(L("EL.Efekt.nalozNaSiebie"), () => naCel(d.aktor), d.aktor);
+  if (naSiebie) dodaj(L("EL.Efekt.nalozNaSiebie"), () => naCel(d.aktor), d.aktor, L("EL.Efekt.nalozonoNaSiebie"));
+  // Nałożone bez własnego przycisku (na zaznaczone cele, samoczynnie, z obszaru): też napis, który cofa prawy klik.
+  for (const w of wpisy) {
+    if (zNapisem.has(w.dane?.cel) || wpisCelu(w.dane?.cel) !== w) continue;
+    przyciski.append(utworzNapis(message, F("EL.Efekt.nalozonoNa", { nazwa: w.nazwa }), w.klucz));
+  }
   pokazOpis();
   (html.querySelector(".message-content") ?? html).append(div);
 }

@@ -22,7 +22,8 @@ import {
 } from "../rules/magia.mjs";
 import { daneNakladania, zadajObrazeniaEfektu } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { wykonaj, zarejestruj } from "../czat/socket.mjs";
+import { wykonajUMG, zarejestrujWKolejce, uprawniony } from "../czat/socket.mjs";
+import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../czat/cofanie.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { zdarzenieOkrzyku, zdarzenieUzycia } from "../rules/pamiec.mjs";
@@ -212,14 +213,15 @@ export async function kartaObrazenZaBrak(aktor, nazwa, ile) {
 
 /* ---------- Przyciski skutku na karcie czatu ---------- */
 
-/** Prośby po kolei: dwa kliknięcia naraz nie zadają skutku dwa razy. */
-let kolejkaSkutku = Promise.resolve();
-function przyjmijSkutek(dane, nadawca) {
-  const praca = kolejkaSkutku.then(() => wykonajSkutek(dane, nadawca));
-  kolejkaSkutku = praca.catch(() => {});
-  return praca;
-}
+/** Napis po przyjęciu skutku (obrażenia albo stan); prawy klik na nim cofa (czat/cofanie.mjs). */
+const napisSkutku = (dane, co) => co === "stan"
+  ? game.i18n.format("EL.Karta.stanNalozony", { stan: L(`EL.Stan.${dane.stan.stan}.nazwa`) + (dane.stan.poziom > 1 ? ` (${dane.stan.poziom})` : "") })
+  : L("EL.Magia.przyjetoObrazenia");
 
+/**
+ * Skutek Zerwania albo nieudanego słowa. Prośby idą przez kolejkę zastosowań u aktywnego MG (czat/socket.mjs), więc dwa
+ * kliknięcia naraz nie zadają skutku dwa razy.
+ */
 async function wykonajSkutek({ wiadomosc, co, ile = null }, nadawca) {
   const message = game.messages.get(wiadomosc);
   const dane = message?.getFlag(SYSTEM_ID, "skutekMagii");
@@ -227,16 +229,22 @@ async function wykonajSkutek({ wiadomosc, co, ile = null }, nadawca) {
   const zrobione = message.getFlag(SYSTEM_ID, "skutekZrobiony") ?? [];
   if (zrobione.includes(co)) return;
   const aktor = await fromUuid(dane.aktor);
-  const uzytkownik = game.users.get(nadawca);
-  if (!aktor?.zadajObrazenia || !uzytkownik || !(uzytkownik.isGM || aktor.testUserPermission(uzytkownik, "OWNER"))) return;
+  if (!aktor?.zadajObrazenia || !uprawniony(nadawca, dane.aktor)) return;
   await message.setFlag(SYSTEM_ID, "skutekZrobiony", [...zrobione, co]);
-  if (co === "stan") return aktor.zmienStan(dane.stan.stan, dane.stan.poziom);
-  const wartosc = Math.max(0, Math.floor(Number(ile ?? dane.obrazenia.wartosc) || 0));
-  if (wartosc) await zadajObrazeniaEfektu(aktor, { obrazenia: [{ ...dane.obrazenia, wartosc }], zrodlo: L("EL.Magia.nazwa") });
+  const wartosc = Math.max(0, Math.floor(Number(ile ?? dane.obrazenia?.wartosc) || 0));
+  const { zmiany } = await aktor.zapiszZmiany(async () => {
+    if (co === "stan") return aktor.zmienStan(dane.stan.stan, dane.stan.poziom);
+    if (wartosc) await zadajObrazeniaEfektu(aktor, { obrazenia: [{ ...dane.obrazenia, wartosc }], zrodlo: L("EL.Magia.nazwa") });
+  });
+  await zapiszZastosowanie(message, { klucz: `skutek:${co}`, rodzaj: "skutekMagii", kto: nadawca, aktor, zmiany, dane: { co },
+    opis: napisSkutku(dane, co) });
 }
 
 export function zarejestrujMagie() {
-  zarejestruj("skutekMagii", przyjmijSkutek);
+  zarejestrujWKolejce("skutekMagii", wykonajSkutek);
+  // Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk skutku wraca.
+  zarejestrujRodzajCofania("skutekMagii", (message, { dane }) =>
+    message.setFlag(SYSTEM_ID, "skutekZrobiony", (message.getFlag(SYSTEM_ID, "skutekZrobiony") ?? []).filter(k => k !== dane.co)));
 }
 
 /**
@@ -253,17 +261,16 @@ export function podepnijSkutekMagii(message, html) {
   div.className = "eleora-nakladanie";
   const przyciski = document.createElement("div");
   przyciski.className = "przyciski";
-  const lokalnie = message.isOwner && !!aktor?.isOwner;
   const dodaj = (tekst, co, pobierzIle = () => null) => {
+    // Po przyjęciu: napis, a prawy klik na nim cofa (czat/cofanie.mjs).
+    if (zrobione.includes(co)) return przyciski.append(utworzNapis(message, napisSkutku(dane, co), `skutek:${co}`));
     const b = document.createElement("button");
     b.type = "button";
-    const gotowe = zrobione.includes(co);
-    b.textContent = `${tekst}${gotowe ? " ✓" : ""}`;
-    b.disabled = gotowe;
+    b.textContent = tekst;
     b.addEventListener("click", async ev => {
       ev.preventDefault();
       b.disabled = true;
-      try { await wykonaj("skutekMagii", { wiadomosc: message.id, co, ile: pobierzIle() }, lokalnie); }
+      try { await wykonajUMG("skutekMagii", { wiadomosc: message.id, co, ile: pobierzIle() }); }
       catch (err) { console.error(err); ui.notifications.error(err.message); b.disabled = false; }
     });
     przyciski.append(b);
