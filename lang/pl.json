@@ -158,6 +158,7 @@
       "odrzucenie": "Odrzucenie: przeciwnik przesuwa się o {ile} m w kierunku, który wybierasz. Przesuń jego żeton.",
       "podwojnePrzebicia": "Atak omija cały Pancerz: Przebicia liczą się podwójnie.",
       "przekierowanyOd": "Atak przekierowany przez: {nazwa}.",
+      "bezKosciCelowania": "Kości Celowania ({ile}) nie liczą się wobec tego celu, bo Celowanie było na pierwszym celu. Sukcesy wobec tego celu: {sukcesy}.",
       "kontra": "Obrońca oddaje atakującemu:",
       "kontraPrzedPancerzem": "przed Pancerzem i Odpornością atakującego",
       "zadajKontre": "Zadaj obrażenia atakującemu",
@@ -225,6 +226,7 @@
       "akcjaOpis": "Atak: zużywa Akcję.",
       "reakcjaOpis": "Atak Okazyjny: zużywa Reakcję.",
       "bezCeluUwaga": "Nie zaznaczono celu. Karta pokaże tylko sukcesy.",
+      "osobneTesty": "{zrodlo}: osobny test Ataku na każdy cel ({ile}). Pozycje okna dotyczą wszystkich rzutów, a Celowanie i Odsłonięcie liczą się osobno na każdym celu. Atak zużywa jedną Akcję.",
       "zaDuzoCelow": "Zaznaczone cele: {ile}, a ten atak obejmuje najwyżej tyle: {limit}. Kilka celów naraz dają Zamach i Młyn. Odznacz nadmiarowe cele albo rzucaj dalej.",
       "wskazowka": "Zaznacz cel (klawisz T na tokenie) i kliknij A (Atak, zużywa Akcję) albo R (Atak Okazyjny, zużywa Reakcję). W oknie zaznacz modyfikatory sytuacyjne. Obrońca odpowiada przyciskiem na karcie czatu."
     },

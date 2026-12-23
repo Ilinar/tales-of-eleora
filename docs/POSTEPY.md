@@ -367,7 +367,8 @@ Najważniejsze mechanizmy:
   Wściekłości…) to przyciski w grupie „Darmowe”, które wydają Łzę. Łzy wracają co drugi Odpoczynek.
 - **Ataki na kilka celów**: reakcja broni Zamach (Miecz Dwuręczny, Miecznik, Mam Was!) przygotowuje następny atak
   na 2 cele, a Długie Cięcie na 3. Zaznacz żetony celów: jeden rzut, karta ataku pokazuje wynik i obronę dla każdego
-  celu. Młyn atakuje 2 cele. Okno ataku ostrzega, gdy zaznaczysz więcej celów, niż atak obejmuje.
+  celu. Kości z Celowania pierwszego celu liczą się tylko wobec niego: przy pozostałych celach karta pomija je i pisze,
+  ile sukcesów zostało. Młyn atakuje 2 cele. Okno ataku ostrzega, gdy zaznaczysz więcej celów, niż atak obejmuje.
 - **Mutacje (Dotknięty Mgłą) i kalectwa**: każda mutacja i każde kalectwo to osobny atut. Karta sama odejmuje
   2 Zdrowia za poziom mutacji i 1 Splendor za każde 2 poziomy, a Odmieniony znosi utratę Zdrowia. Kły, Szczypce,
   Niedźwiedzia Łapa i Rogi to broń w kompendium Broń. Zamaszysty Atak i Macki atakują kilka
@@ -544,7 +545,8 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   przeciwnikiem otwiera okno ataku Alchemią; bez celu robi test z Trudnością 4, a czat podaje odchylenie.
 - **Ataki na kilka celów** (Młyniec, Szpica, Przeszywające Pchnięcie, Nacięcie, Na Przestrzał): okno ostrzega o celu,
   który nie spełnia warunku, i wymienia postacie, które atak obejmuje, a nie zostały wskazane. Postać na linii strzału
-  ma na karcie ataku przycisk „Na linii strzału” i nie traci Reakcji.
+  ma na karcie ataku przycisk „Na linii strzału” i nie traci Reakcji. Nacięcie to osobny rzut i osobna karta ataku na
+  każdy wskazany cel, każdy z Celowaniem na tym celu, za jedną Akcję.
 - **Magia.** Karta śledzi trwające zaklęcie: każda Inkantacja i każda tura bez Inkantacji obniżają Koncentrację, a gdy
   spadnie poniżej 0, zaklęcie się zrywa. W panelu Magia jest pasek „Trwa” z przyciskiem „Zerwij”, a czat pokazuje skutek
   Zerwania i nieudanej Inkantacji według formy magii. Przycisk „Resetuj Koncentrację” nazywa się teraz „Zakończ
@@ -625,7 +627,9 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
   celujecie. Bez zaznaczenia powstaje wpis **„Dowolny cel”** (gra bez mapy). Można też przeciągnąć aktora
   z panelu Aktorzy na kartę: wpis z +0, poziom ustawia się strzałkami.
 - **Atak** bierze premię tylko z wpisu atakowanego celu (przy kilku celach: pierwszego) i zużywa tylko jego.
-  Celowanie na innych przeciwnikach zostaje.
+  Celowanie na innych przeciwnikach zostaje. Przy ataku jednym rzutem na kilka celów kości z Celowania (także
+  Odsłonięcia, Precyzji i atutów przy Oznaczonym celu) liczą się tylko wobec pierwszego celu. Nacięcie rzuca osobno na
+  każdy cel i zużywa Celowanie na każdym z nich.
 - **Oznaczenie** (Strzelec): przycisk Oznacz albo „Oznaczenie” na liście akcji. Po ataku na Oznaczony cel zostaje
   1 Celowanie. Nowe Oznaczenie zdejmuje poprzednie; Łowca może zaznaczyć pole przy kilku przeciwnikach ręcznie.
 - **Odsłonięcie** celu liczy się w oknie ataku każdego atakującego (razem z Celowaniem najwyżej +3) i znika po
@@ -1053,6 +1057,15 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
       przyciski Więzi Empatycznej, „Przyjmij obrażenia” i „Przyjmij Zmęczenie” (magia), „Zadaj N” na karcie wybuchu
       Petardy. Efekt nałożony „na zaznaczone cele” albo z obszaru ma w ramce napis „Nałożono: <postać>”, który też cofa.
 - [ ] „System nakłada sam”: stan z broni albo efekt cofnięty przez MG nie nakłada się drugi raz sam.
+
+### Celowanie przy ataku na kilka celów i Nacięcie (według odpowiedzi doświadczonych graczy)
+
+- [ ] Zamach na dwa cele z Celowaniem 2 na pierwszym: karta ataku liczy całą pulę wobec pierwszego celu, a przy drugim
+      pisze, że kości Celowania (2) się nie liczą, i podaje mniejszą liczbę sukcesów. Trafienie i Przebicie drugiego
+      celu liczą się z tej mniejszej liczby. Tak samo Młyniec, Szpica, Cięcie i Zamaszysty Atak.
+- [ ] Nacięcie (Truciciel) na dwa cele z Celowaniem na obu: jedno okno ataku, potem dwie karty ataku, każda z jednym
+      celem i z Celowaniem tego celu. Schodzi jedna Akcja, a Celowanie znika z obu celów.
+- [ ] Nacięcie z Inspiracją (1 znacznik): Inspiracja liczy się tylko w pierwszym rzucie, bo drugi nie ma już znacznika.
 
 ## Czego jeszcze nie ma
 

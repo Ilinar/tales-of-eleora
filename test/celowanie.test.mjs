@@ -145,7 +145,7 @@ test("Wybrana Ofiara: atak zużywa tylko ostatni znacznik, a premię daje za wsz
   // Pozycja okna ataku tylko wtedy, gdy zużywa się więcej niż 1 znacznik.
   const e = [{ rodzaj: "celowanie", cel: "jedenZnacznik", zawsze: false, zrodlo: "Wybrana Ofiara" }];
   assert.deepEqual(wierszeCelowaniaZAtutow(e, { celowanie: 1 }), []);
-  assert.deepEqual(wierszeCelowaniaZAtutow(e, { celowanie: 3 }), [{ etykieta: "Wybrana Ofiara", wartosc: 0, aktywne: false, atut: true, jedenZnacznik: true }]);
+  assert.deepEqual(wierszeCelowaniaZAtutow(e, { celowanie: 3 }), [{ etykieta: "Wybrana Ofiara", wartosc: 0, aktywne: false, atut: true, zCelowania: true, jedenZnacznik: true }]);
 });
 
 test("Okazja do Strzału: Celowanie z polem „atak” działa tylko przy takim ataku", () => {

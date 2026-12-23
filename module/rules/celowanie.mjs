@@ -114,3 +114,48 @@ export function bezCelu(lista, token) {
   if (!token || !lista.some(w => w.token === token)) return lista;
   return lista.filter(w => w.token !== token);
 }
+
+/**
+ * Atak jednym testem na kilka celów (Zamach, Młyniec, Szpica, Cięcie…): kości z Celowania pierwszego celu liczą się
+ * tylko wobec niego (odpowiedzi graczy, gracze 3, docs/ODPOWIEDZI-GRACZY.md). To suma zaznaczonych pozycji okna ataku
+ * oznaczonych `zCelowania` (Celowanie, Odsłonięcie, Celowanie innych postaci, kości Precyzji, kości atutów przy
+ * Oznaczonym celu albo z warunkiem Celowania), najwyżej tyle, ile kości rzucono.
+ * @param {{aktywne?: boolean, zCelowania?: boolean, wartosc?: number}[]} wiersze  pozycje wybrane w oknie ataku
+ * @param {number} [kosci]  liczba rzuconych kości
+ */
+export function kosciCelowaniaPuli(wiersze = [], kosci = Infinity) {
+  const suma = wiersze.filter(w => w.aktywne !== false && w.zCelowania).reduce((s, w) => s + Math.max(0, Number(w.wartosc) || 0), 0);
+  return Math.max(0, Math.min(suma, kosci));
+}
+
+/**
+ * Kości ataku liczone wobec celu nr `nr` karty: kości z Celowania rzucają się na końcu puli, więc pierwszy cel (0)
+ * liczy całą pulę, a każdy następny pomija `kosciCelowania` ostatnich kości (odpowiedzi graczy, gracze 3,
+ * docs/ODPOWIEDZI-GRACZY.md).
+ * @param {number[]} wyniki
+ * @param {number} [kosciCelowania]
+ * @param {number} [nr]
+ */
+export function wynikiWobecCelu(wyniki, kosciCelowania = 0, nr = 0) {
+  const k = nr > 0 ? Math.min(wyniki.length, Math.max(0, Math.floor(Number(kosciCelowania) || 0))) : 0;
+  return k ? wyniki.slice(0, wyniki.length - k) : wyniki;
+}
+
+/**
+ * Pozycje rzutu na kolejny cel ataku z osobnym testem na każdy cel (Nacięcie): wybór z okna pierwszego celu, ale
+ * pozycje z Celowania (`zCelowania`) liczone dla tego celu (`wierszeCelu`). Pozycję z Celowania odznaczoną w oknie
+ * gracz odznaczył też dla pozostałych celów. Stan zużywany przez test (Inspiracja, Osłabienie) działa, dopóki postać
+ * ma jego znacznik (`maStan`).
+ * @param {object[]} wybrane      pozycje wybrane w oknie (pierwszy cel)
+ * @param {object[]} wierszeCelu  pozycje okna ataku policzone dla tego celu
+ * @param {{maStan?: (id: string) => boolean}} [o]
+ * @returns {object[]}
+ */
+export function wierszeDlaCelu(wybrane, wierszeCelu, { maStan = () => true } = {}) {
+  const odznaczone = new Set(wybrane.filter(w => w.zCelowania && w.aktywne === false).map(w => w.etykieta));
+  const wspolne = wybrane.filter(w => !w.zCelowania)
+    .map(w => w.aktywne && w.zuzywa && w.stan && !maStan(w.stan) ? { ...w, aktywne: false } : w);
+  const celowanie = wierszeCelu.filter(w => w.zCelowania)
+    .map(w => ({ ...w, aktywne: w.aktywne !== false && !odznaczone.has(w.etykieta) }));
+  return [...wspolne, ...celowanie];
+}

@@ -134,3 +134,85 @@ test("postać na linii strzału nie traci znacznika Rozproszenia, cel ataku trac
   assert.equal(zuzywaRozproszenie(undefined), true);
   assert.equal(zuzywaRozproszenie(null), true);
 });
+
+// Odpowiedzi graczy, gracze 3 (docs/ODPOWIEDZI-GRACZY.md): atak jednym testem na kilka celów liczy kości z Celowania
+// tylko wobec pierwszego celu; Nacięcie to osobny test na każdy cel.
+test("atak jednym testem na kilka celów: kości z Celowania tylko wobec pierwszego celu", async () => {
+  const { kosciCelowaniaPuli, wynikiWobecCelu } = await import("../module/rules/celowanie.mjs");
+  const { ocenKarte, nrCeluKarty } = await import("../module/czat/karty.mjs");
+  const wiersze = [
+    { etykieta: "Siła", wartosc: 3, aktywne: true },
+    { etykieta: "EL.Walka.celowanie", wartosc: 2, aktywne: true, zCelowania: true },
+    { etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: 1, aktywne: true, zCelowania: true },
+    { etykieta: "Wyraźny Znak", wartosc: 1, aktywne: false, zCelowania: true },
+    { etykieta: "EL.Walka.precyzja", wartosc: 1, aktywne: true, zCelowania: true, premiaPenetracji: 1 }
+  ];
+  assert.equal(kosciCelowaniaPuli(wiersze, 7), 4, "odznaczona pozycja się nie liczy");
+  assert.equal(kosciCelowaniaPuli(wiersze, 2), 2, "najwyżej tyle, ile rzucono");
+  assert.equal(kosciCelowaniaPuli([{ wartosc: 3, aktywne: true }]), 0);
+  // Kości z Celowania to ostatnie kości puli.
+  assert.deepEqual(wynikiWobecCelu([6, 1, 5, 4, 4], 2, 0), [6, 1, 5, 4, 4]);
+  assert.deepEqual(wynikiWobecCelu([6, 1, 5, 4, 4], 2, 1), [6, 1, 5]);
+  assert.deepEqual(wynikiWobecCelu([6, 1], 5, 2), []);
+  assert.deepEqual(wynikiWobecCelu([6, 1], 0, 1), [6, 1]);
+
+  // Zamach na dwa cele: 3 sukcesy w całej puli, 1 wobec drugiego celu (bez dwóch ostatnich kości).
+  const pierwszy = { token: "T1", aktor: "A1", nazwa: "Pierwszy", obrona: { sukcesy: 1, pancerz: 0, odpornosc: 0 } };
+  const drugi = { token: "T2", aktor: "A2", nazwa: "Drugi", obrona: { sukcesy: 2, pancerz: 0, odpornosc: 0 } };
+  const karta = { wyniki: [5, 2, 4, 6], trudnosc: 0, dodatkowe: 0, krytycznySukces: false,
+    atak: { bron: { obrazenia: 3, typ: "fizyczne", rodzaje: [] }, efekty: { zamach: true }, cele: [pierwszy, drugi], kosciCelowania: 2 } };
+  assert.equal(ocenKarte(karta).sukcesy, 3);
+  assert.equal(ocenKarte(karta, 1).sukcesy, 1);
+  const w1 = wynikCelu(karta, pierwszy), w2 = wynikCelu(karta, drugi);
+  assert.deepEqual([w1.trafienie, w1.przebicie], [true, 2]);
+  assert.equal(w2.trafienie, false, "1 sukces wobec 2 sukcesów Obrony: chybienie (cała pula trafiłaby)");
+  // Kopia celu z obroną podaną wprost (poObronie) też jest drugim celem.
+  assert.equal(nrCeluKarty(karta, { ...drugi }), 1);
+  assert.equal(wynikCelu(karta, { ...drugi }).trafienie, false);
+  // Heroizm (sukcesy spoza kości) liczy się wobec każdego celu.
+  assert.equal(wynikCelu({ ...karta, dodatkowe: 1 }, drugi).trafienie, true);
+  // Karta bez kości z Celowania liczy wszystkich tak samo.
+  assert.equal(wynikCelu({ ...karta, atak: { ...karta.atak, kosciCelowania: 0 } }, drugi).przebicie, 1);
+});
+
+test("kości atutów zależne od Celowania i Oznaczenia są oznaczone jako kości Celowania", async () => {
+  const { wierszePuliZAtutow, wierszeCelowaniaZAtutow } = await import("../module/rules/atuty.mjs");
+  const e = [
+    { rodzaj: "pula", cel: "atak", wartosc: 2, atak: "celowanie", prog: 3, zrodlo: "Orle Oko" },
+    { rodzaj: "pula", cel: "atak", wartosc: 1, zawsze: false, gdy: "celCelowanie", zrodlo: "Perfekcyjna Celność" },
+    { rodzaj: "pula", cel: "atak", wartosc: 1, zrodlo: "Zwykły" }
+  ];
+  const w = wierszePuliZAtutow(e, ["atak"], {}, { celowanie: 3 });
+  assert.deepEqual(w.map(x => [x.etykieta, !!x.zCelowania]), [["Orle Oko", true], ["Perfekcyjna Celność", true], ["Zwykły", false]]);
+  const z = wierszeCelowaniaZAtutow([{ rodzaj: "celowanie", cel: "oznaczenie", wartosc: 2, zrodlo: "Wyraźny Znak" }], { oznaczony: true });
+  assert.deepEqual(z.map(x => [x.wartosc, x.zCelowania]), [[2, true]]);
+});
+
+test("Nacięcie: osobny test na każdy cel z Celowaniem tego celu", async () => {
+  const { osobnyTestNaCel } = await import("../module/rules/atuty.mjs");
+  const { wierszeDlaCelu } = await import("../module/rules/celowanie.mjs");
+  assert.equal(osobnyTestNaCel("naciecie"), true);
+  for (const s of ["mlyniec", "szpica", "zamaszystyAtak", ""]) assert.equal(osobnyTestNaCel(s), false, s);
+  // Okno pierwszego celu: Celowanie 2, Odsłonięcie 1, flanka zaznaczona, Inspiracja.
+  const wybrane = [
+    { etykieta: "Siła", wartosc: 3, aktywne: true },
+    { etykieta: "EL.Walka.celowanie", wartosc: 2, aktywne: true, zCelowania: true },
+    { etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: 1, aktywne: false, zCelowania: true },
+    { etykieta: "EL.Walka.flanka", wartosc: 1, aktywne: true },
+    { etykieta: "Inspiracja", wartosc: 2, aktywne: true, zuzywa: true, stan: "inspiracja" }
+  ];
+  // Drugi cel: Celowanie 1 i Odsłonięcie 1 (w oknie odznaczone, więc też tu odznaczone).
+  const celu = [
+    { etykieta: "Siła", wartosc: 3 },
+    { etykieta: "EL.Walka.celowanie", wartosc: 1, zCelowania: true },
+    { etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: 1, zCelowania: true }
+  ];
+  const w = wierszeDlaCelu(wybrane, celu, { maStan: () => false });
+  assert.deepEqual(w.map(x => [x.etykieta, x.wartosc, x.aktywne]), [
+    ["Siła", 3, true], ["EL.Walka.flanka", 1, true], ["Inspiracja", 2, false],
+    ["EL.Walka.celowanie", 1, true], ["EL.Stan.odsloniecie.nazwa", 1, false]]);
+  // Cel bez Celowania nie dostaje kości Celowania pierwszego celu.
+  assert.equal(wierszeDlaCelu(wybrane, [{ etykieta: "Siła", wartosc: 3 }]).some(x => x.zCelowania), false);
+  // Inspiracja działa dalej, dopóki postać ma znacznik.
+  assert.equal(wierszeDlaCelu(wybrane, []).find(x => x.etykieta === "Inspiracja").aktywne, true);
+});

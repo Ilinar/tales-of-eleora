@@ -18,6 +18,7 @@ import { zapiszZastosowanie, zarejestrujRodzajCofania, podepnijNapisy, oznaczCof
 import { poTrafieniu } from "../walka/pamiec.mjs";
 import { obrazeniaNaLinii, obrazeniaAtakuNaWylot } from "../rules/linia.mjs";
 import { leczenieOdpoczynku } from "../rules/odpoczynek.mjs";
+import { wynikiWobecCelu } from "../rules/celowanie.mjs";
 
 const SZABLON = `systems/${SYSTEM_ID}/templates/czat/karta.hbs`;
 
@@ -30,11 +31,13 @@ export function kartaZWiadomosci(message) {
 /**
  * Ocena karty: kości testu razem z kośćmi ze Wsparcia; krytyczna porażka wspierającego oblewa test.
  * Sukcesy spoza kości: Heroizm (`dodatkowe`) i automatyczne (`auto`, np. okrzyk).
+ * `nrCelu`: karta ataku jednym testem na kilka celów liczy wobec celu 2+ pulę bez kości z Celowania pierwszego celu
+ * (`atak.kosciCelowania`, ostatnie kości puli; rules/celowanie.mjs → wynikiWobecCelu).
  */
-export function ocenKarte(karta) {
+export function ocenKarte(karta, nrCelu = 0) {
   const wsparcie = karta.wsparcie ?? [];
   return ocenTest({
-    wyniki: [...karta.wyniki, ...wsparcie.flatMap(w => w.wyniki)], trudnosc: karta.trudnosc,
+    wyniki: [...wynikiWobecCelu(karta.wyniki, karta.atak?.kosciCelowania, nrCelu), ...wsparcie.flatMap(w => w.wyniki)], trudnosc: karta.trudnosc,
     dodatkowe: (Number(karta.dodatkowe) || 0) + (Number(karta.auto) || 0),
     prog: karta.prog ?? 4, krytycznySukces: karta.krytycznySukces, porazkaWsparcia: wsparcie.some(w => w.krytyczna)
   });
@@ -47,13 +50,28 @@ export function moznaWesprzec(karta) {
 }
 
 /**
+ * Numer celu na karcie ataku. Cel może być kopią wpisu karty (z obroną podaną wprost), więc bez tego samego obiektu
+ * szuka po żetonie i aktorze; -1, gdy celu nie ma.
+ */
+export function nrCeluKarty(karta, cel) {
+  const cele = karta.atak?.cele ?? [];
+  const i = cele.indexOf(cel);
+  return i >= 0 ? i : cele.findIndex(c => (c.token ?? "") === (cel.token ?? "") && (c.aktor ?? "") === (cel.aktor ?? ""));
+}
+
+/**
  * Wynik ataku dla jednego celu (po obronie): trafienie, Przebicie, obrażenia, stany z broni.
  * @returns {null|{trafienie:boolean, przebicie:number, obrazenia?:object[], stany?:string[]}}
  */
 export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   const o = cel.obrona;
   if (!o) return null;
+  // Atak jednym testem na kilka celów: kości z Celowania pierwszego celu nie liczą się wobec pozostałych (odpowiedzi
+  // graczy, gracze 3, docs/ODPOWIEDZI-GRACZY.md).
+  // Postać na linii strzału nie rzuca obrony i nie zależy od sukcesów (Na Wylot liczy je dla głównego celu).
   if (cel.linia && karta.atak.efekty?.linia) return wynikNaLinii(karta, cel, ocena);
+  const nrKosci = (karta.atak.kosciCelowania ?? 0) > 0 ? nrCeluKarty(karta, cel) : 0;
+  if (nrKosci > 0) ocena = ocenKarte(karta, nrKosci);
   const r = rozstrzygnijAtak({ sukcesyAtaku: ocena.sukcesy, obrona: o.sukcesy, automatyczneTrafienie: o.automatyczne });
   const b = karta.atak.bron;
   const e = karta.atak.efekty ?? {};
@@ -203,8 +221,11 @@ function kontekst(karta) {
       penetracja: (b.penetracja ?? 0) + (karta.atak.efekty?.premiaPenetracji ?? 0),
       cele: karta.atak.cele.map((cel, i) => {
         const wynik = wynikCelu(karta, cel, ocena);
+        // Cel 2+ ataku jednym testem: kości z Celowania pierwszego celu się nie liczą (odpowiedzi graczy, gracze 3).
+        const bezKosci = i > 0 && !(cel.linia && karta.atak.efekty?.linia) ? karta.wyniki.length - wynikiWobecCelu(karta.wyniki, karta.atak.kosciCelowania, i).length : 0;
         return {
           ...cel, i, wynik,
+          bezKosciCelowania: bezKosci ? game.i18n.format("EL.Karta.bezKosciCelowania", { ile: bezKosci, sukcesy: ocenKarte(karta, i).sukcesy }) : "",
           bezParowania: b.bezParowania,
           obrazeniaOpis: wynik?.obrazenia?.map(o => ({
             ...o,

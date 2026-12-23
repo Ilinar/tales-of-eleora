@@ -107,6 +107,7 @@
         {{#if obrona}}<span class="obrona-info">{{reakcjaNazwa}}: {{obrona.sukcesy}}</span>{{/if}}
       </div>
       {{#if przekierowanyOd}}<p class="bez-obrazen">{{localize "EL.Karta.przekierowanyOd" nazwa=przekierowanyOd}}</p>{{/if}}
+      {{#if bezKosciCelowania}}<p class="bez-obrazen">{{bezKosciCelowania}}</p>{{/if}}
 
       {{#unless obrona}}
       <div class="przyciski" data-wlasciciel="{{aktor}}">

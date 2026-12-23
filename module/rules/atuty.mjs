@@ -139,7 +139,10 @@ export function wierszePuliZAtutow(efekty, cele, pule = {}, atak = null) {
     // Obrona nie zna ataku: warunek `atak` przy kościach do obrony się pomija (okno atutu go tam nie pokazuje).
     .filter(e => !e.atak || CELE_OBRONY_PULI.includes(e.cel) || (atak && pasujeDoAtaku(e.atak, atak) && !(e.atak === "celowanie" && n(e.prog) > n(atak.celowanie))))
     .filter(e => !e.rodzajBroni || (atak?.rodzaje ?? []).includes(e.rodzajBroni))
-    .map(e => wierszZaLiczbe({ etykieta: e.zrodlo, wartosc: n(e.wartosc) * (e.naPoziom ? n(pule[e.naPoziom]) : 1), aktywne: e.zawsze !== false, atut: true }, e))
+    // `zCelowania`: kości zależne od Celowania na celu (Orle Oko, Perfekcyjna Celność); w ataku jednym testem na kilka
+    // celów liczą się tylko wobec pierwszego (rules/celowanie.mjs → kosciCelowaniaPuli).
+    .map(e => wierszZaLiczbe({ etykieta: e.zrodlo, wartosc: n(e.wartosc) * (e.naPoziom ? n(pule[e.naPoziom]) : 1), aktywne: e.zawsze !== false, atut: true,
+      ...(e.atak === "celowanie" || e.gdy === "celCelowanie" ? { zCelowania: true } : {}) }, e))
     .filter(w => w.wartosc || w.liczba);
 }
 
@@ -372,7 +375,8 @@ export function wierszeCelowaniaZAtutow(efekty, atak = {}) {
   const w = [];
   for (const e of efekty) {
     if (e.rodzaj !== "celowanie" || !pasujeDoAtaku(e.atak, atak)) continue;
-    const wiersz = { etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true };
+    // `zCelowania`: pozycja zależna od Celowania na pierwszym celu (rules/celowanie.mjs → kosciCelowaniaPuli, wierszeDlaCelu).
+    const wiersz = { etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true, zCelowania: true };
     if (e.cel === "oznaczenie" && oznaczony) w.push({ ...wiersz, wartosc: n(e.wartosc) });
     else if (e.cel === "obrazenia" && celowanie > 0) w.push({ ...wiersz, premiaObrazen: n(e.wartosc) * celowanie });
     else if (e.cel === "penetracja" && celowanie > 0) w.push({ ...wiersz, premiaPenetracji: n(e.wartosc) * celowanie });
@@ -523,6 +527,12 @@ export function limitCelowAtaku({ zamach = false, efekty = [], skrypt = "" } = {
   const zSkryptu = CELE_SKRYPTOW[skrypt] ?? 1;
   return Math.max(zSkryptu, zamach ? celeZamachu(efekty) : 1);
 }
+/**
+ * Czy atak z akcji atutu o tym skrypcie to osobny test Ataku na każdy cel (jedno okno i jedna Akcja, osobny rzut i karta
+ * na każdy cel): Nacięcie, „Wykonaj test Ataku na każdego z przeciwników” (odpowiedzi graczy, gracze 3,
+ * docs/ODPOWIEDZI-GRACZY.md). Inne ataki na kilka celów to jeden test porównywany z Obroną każdego celu.
+ */
+export const osobnyTestNaCel = skrypt => skrypt === "naciecie";
 /** Ile celów obejmuje atak z akcji atutu o tym skrypcie. */
 const CELE_SKRYPTOW = { mlyn: 2, zamaszystyAtak: 3, zamaszystyAtakBestii: 3, chlust: 3, macki: Infinity,
   mlyniec: Infinity, szpica: Infinity, przeszywajacePchniecie: Infinity, naciecie: Infinity,

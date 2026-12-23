@@ -231,6 +231,32 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
     decyduje gracz. Zmiana: `uwagiAtakuNaWielu` w `module/walka/atak.mjs`.
   - Nacięcie bronią dystansową: podpowiedź wymienia wszystkich niewskazanych przeciwników z twoim Celowaniem na
     scenie, bo broń dystansowa nie ma zasięgu broni białej. Zmiana: tamże.
+- **Celowanie przy ataku jednym rzutem na kilka celów** (według odpowiedzi graczy, `docs/ODPOWIEDZI-GRACZY.md`, gracze 3):
+  - Kości z Celowania to: Celowanie, Odsłonięcie celu, Celowanie innych postaci (Wspólny Cel, Sokolnik), kości Precyzji
+    ponad limit Celowania, kości atutów przy Oznaczonym celu (Wyraźny Znak) i kości atutów, które wymagają Celowania
+    na celu (Orle Oko, Perfekcyjna Celność Fechmistrza). Liczą się tylko pozycje zaznaczone w oknie. Inna możliwość:
+    sam poziom Celowania bez atutów. Zmiana: pole `zCelowania` w `wierszeAtaku` (`module/walka/atak.mjs`),
+    `wierszePuliZAtutow` i `wierszeCelowaniaZAtutow` (`module/rules/atuty.mjs`).
+  - Premie Celowania inne niż kości (Przebicie z Precyzji, obrażenia i przebicie za zużyte Celowanie, Wyrwanie) zostają
+    dla wszystkich celów, bo gracze mówili tylko o kościach. Inna możliwość: też tylko pierwszy cel. Zmiana:
+    `przedRzutem` w `rzutAtaku` (`module/walka/atak.mjs`) i `wynikCelu` (`module/czat/karty.mjs`).
+  - Zasada obejmuje każdą kartę ataku z kilkoma celami: Zamach, Młyn, Młyniec, Szpicę, Przeszywające Pchnięcie, Cięcie,
+    Zamaszysty Atak, rzut preparatem w kilka celów i cel dodany Przekierowaniem (Celowanie było na pierwotnym celu).
+    Postacie na linii strzału (Na Przestrzał, Na Wylot) nie bronią się, więc ich to nie dotyczy. Zmiana:
+    `wynikCelu` i `kontekst` w `module/czat/karty.mjs`, `wynikiWobecCelu` w `module/rules/celowanie.mjs`.
+  - Kości z Celowania to ostatnie kości rzutu, więc karta wobec celu 2+ pomija tyle ostatnich kości. Kość Heroizmu
+    (sukces spoza kości) liczy się wobec każdego celu. Inna możliwość: osobny rzut kości Celowania na karcie.
+- **Nacięcie: osobny test na każdy cel** (według odpowiedzi graczy, gracze 3):
+  - Jedno kliknięcie i jedno okno ataku dla pierwszego celu. Kolejne cele rzucają bez okna, z tymi samymi pozycjami
+    (flanka, modyfikatory, dodatkowe kości, Wsparcie), ale z Celowaniem, Odsłonięciem i Precyzją policzonymi dla
+    swojego celu. Pozycję z Celowania odznaczoną w oknie system odznacza też dla pozostałych celów. Inna możliwość:
+    osobne okno na każdy cel. Zmiana: `wierszeDlaCelu` w `module/rules/celowanie.mjs` i pętla w `atakuj`
+    (`module/walka/atak.mjs`).
+  - Jedna Akcja, amunicja −1 i zapis „atak” w pamięci walki raz na całe Nacięcie. Celowanie schodzi z każdego
+    zaatakowanego celu. Inspiracja i Osłabienie liczą się w każdym rzucie, dopóki postać ma znacznik, i każdy rzut
+    zużywa jeden. Inna możliwość: tylko w pierwszym rzucie. Zmiana: `wierszeDlaCelu` (parametr `maStan`).
+  - Osobne testy ma tylko skrypt `naciecie`; pozostałe ataki na kilka celów to jeden test. Zmiana: `osobnyTestNaCel`
+    w `module/rules/atuty.mjs`.
 - **Krwią i Blizną** u Panorian: pozycja w oknie ataku i obrony nazywa się „Panorianie”, bo efekt siedzi na
   przedmiocie plemienia. Inna możliwość: osobna nazwa cechy, co wymaga kodu. Zmiana: `content/plemiona/panorianie.md`.
 - **Najwierniejsi** (Smołycze i Rzeczniacy z tym pochodzeniem): karę do Hartu liczy liczba użyć, którą gracz

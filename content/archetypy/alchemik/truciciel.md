@@ -57,7 +57,7 @@ Zawsze gdy nakładasz Truciznę na swoją broń, jesteś traktowany tak, jakbyś
 > **Nacięcie** (akcja Ataku)
 > W ramach tego ataku możesz zaatakować wszystkich przeciwników w zasięgu twojej broni, na których masz znacznik Celowania; przeciwnicy ci muszą ze sobą sąsiadować. Wykonaj test Ataku na każdego z przeciwników. Każdy trafiony otrzymuje obrażenia od broni, Przebicia w tym teście traktuj jako dodatkowe obrażenia.
 
-*W Foundry: wskaż przeciwników w zasięgu broni, na których masz znacznik Celowania, i kliknij „Nacięcie” na liście akcji. System wykonuje jeden test Ataku i porównuje go z Obroną każdego celu, a Przebicia zwiększają obrażenia. Gdy MG chce osobnych testów, wykonaj Nacięcie osobno na każdego przeciwnika i oddaj nadmiarowe Akcje na karcie postaci. Okno ataku ostrzega o celu bez twojego Celowania, o celu, który nie stoi obok innego celu, i o celu poza zasięgiem. Gdy żetony stoją na mapie, wymienia też przeciwników z twoim Celowaniem w zasięgu, których nie wskazałeś.*
+*W Foundry: wskaż przeciwników w zasięgu broni, na których masz znacznik Celowania, i kliknij „Nacięcie” na liście akcji. Pozycje okna ataku wybierasz raz, a system wykonuje osobny test Ataku na każdego przeciwnika i daje każdemu osobną kartę ataku. Każdy test liczy Celowanie na tym przeciwniku, a Celowanie schodzi ze wszystkich zaatakowanych. Nacięcie zużywa jedną Akcję. Okno ataku ostrzega o celu bez twojego Celowania, o celu, który nie stoi obok innego celu, i o celu poza zasięgiem. Gdy żetony stoją na mapie, wymienia też przeciwników z twoim Celowaniem w zasięgu, których nie wskazałeś.*
 
 ## Poziom 6 – Szybkie
 

@@ -13,14 +13,14 @@ import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec, trafieniaOd, kluczTury, kluczRundy, zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, zamianyZaslony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
-  poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku, efektyAtaku, karaCiemnosci, premieStatystyk } from "../rules/atuty.mjs";
+  poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku, osobnyTestNaCel, efektyAtaku, karaCiemnosci, premieStatystyk } from "../rules/atuty.mjs";
 import { sasiedniePola, zaskoczonyWObronie } from "../rules/starcie.mjs";
 import { maRany } from "../rules/rany.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
-import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji } from "../rules/celowanie.mjs";
+import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji, kosciCelowaniaPuli, wierszeDlaCelu } from "../rules/celowanie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
 import { zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku, metryZJednostekSceny } from "../rules/polozenie.mjs";
 import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, sasiadujaZetony, zetonyWokol } from "./polozenie.mjs";
@@ -115,26 +115,28 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   if (mg.wartosc) w.push(mg);
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   if (s.walka.modAtaku) w.push({ etykieta: "EL.Walka.modAtaku", wartosc: s.walka.modAtaku });
-  // Celowanie, Precyzja i Odsłonięcie z wpisu pierwszego celu (pula ataku jest jedna dla wszystkich celów).
+  // Celowanie, Precyzja i Odsłonięcie z wpisu pierwszego celu (pula ataku jest jedna dla wszystkich celów). Pozycje
+  // `zCelowania` karta liczy tylko wobec pierwszego celu (odpowiedzi graczy, gracze 3, docs/ODPOWIEDZI-GRACZY.md;
+  // rules/celowanie.mjs → kosciCelowaniaPuli), a Nacięcie liczy je osobno dla każdego celu (wierszeDlaCelu).
   const cel = cele[0] ?? { token: "", aktor: "" };
   const wpis = znajdzWpis(s.walka.cele ?? [], cel);
   // Rozpoznanie Gruntu: atak bez premii z Celowania (także Odsłonięcia, Precyzji i atutów przy Oznaczonym celu).
   const p = atakBezCelowania(zdolnosc) ? { ...premiaAtaku(wpis, 0, aktor.limitCelowania), celowanie: 0, odsloniecie: 0, precyzja: 0, oznaczenie: false }
     : premiaAtaku(wpis, cel.odsloniecie ?? 0, aktor.limitCelowania);
   const naKogo = wpis?.nazwa || (wpis ? L("EL.Celowanie.dowolnyCel") : "");
-  if (p.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: p.celowanie * mody.celowanie, opis: naKogo });
-  if (p.odsloniecie) w.push({ etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: p.odsloniecie * mody.celowanie, opis: cel.nazwa ?? "" });
+  if (p.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: p.celowanie * mody.celowanie, opis: naKogo, zCelowania: true });
+  if (p.odsloniecie) w.push({ etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: p.odsloniecie * mody.celowanie, opis: cel.nazwa ?? "", zCelowania: true });
   // Celowanie innych postaci na tym celu: Oznaczenie Zwiadowcy (Wspólny Cel) i znaczniki właściciela towarzysza
   // (Sokolnik). Atak ich nie zużywa.
   if (!atakBezCelowania(zdolnosc)) {
     for (const x of celowanieOdInnych(celowanieInnych(aktor, cel), { wlasne: p.celowanie + p.odsloniecie, limit: aktor.limitCelowania })) {
-      w.push({ etykieta: `${x.zrodlo} (${x.kto})`, wartosc: x.poziom * mody.celowanie, atut: true,
+      w.push({ etykieta: `${x.zrodlo} (${x.kto})`, wartosc: x.poziom * mody.celowanie, atut: true, zCelowania: true,
         opis: game.i18n.format("EL.Walka.opisCelowaniaInnych", { ile: x.poziom, cel: cel.nazwa ?? "" }) });
     }
   }
   // Reakcje broni przygotowane przed atakiem: zmieniają obrażenia. Precyzja daje też kości ponad limit Celowania,
   // jeśli postać ma ich więcej niż 1 (zakładka „Ustawienia”).
-  if (p.precyzja) w.push({ etykieta: "EL.Walka.precyzja", wartosc: p.precyzja * kosciPrecyzji(mody.precyzja).ponadLimit, premiaPenetracji: p.precyzja,
+  if (p.precyzja) w.push({ etykieta: "EL.Walka.precyzja", wartosc: p.precyzja * kosciPrecyzji(mody.precyzja).ponadLimit, premiaPenetracji: p.precyzja, zCelowania: true,
     opis: game.i18n.format("EL.Walka.opisPrzebicia", { ile: p.precyzja }) });
   // Potężny Atak: połowa Siły zapisana przy reakcji; atut może dać całą Siłę (Specjalizacja w Broni: Dwuręczna).
   const potezny = premiaPoteznegoAtaku(s.atuty ?? [], { zapisana: s.walka.poteznyAtak, sila: s.atrybuty.sila?.pula ?? 0, rodzaje: bron.rodzaje });
@@ -503,10 +505,79 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
     ui.notifications.warn(game.i18n.localize("EL.Uwaga.oslepionyNiesasiedni"));
   }
   // Położenie żetonów wobec pierwszego celu (flanka, sąsiedztwo, zasięg) i Atak z Zaskoczenia z położenia każdego celu.
-  const { polozenie, zaskoczenie, uwagi, linia } = polozenieAtaku(aktor, item, bron, cele, zdolnosc);
+  const { polozenie, zaskoczenie, uwagi, linia: liniaZMapy } = polozenieAtaku(aktor, item, bron, cele, zdolnosc);
+  // Nacięcie (Truciciel): osobny test Ataku na każdy cel, każdy z Celowaniem na tym celu; jedno okno i jedna Akcja
+  // (odpowiedzi graczy, gracze 3, docs/ODPOWIEDZI-GRACZY.md). Inne ataki na kilka celów to jeden test.
+  const osobno = osobnyTestNaCel(zdolnosc?.skrypt ?? "") && cele.length > 1;
+  const linia = osobno ? null : liniaZMapy;
   // Najwięcej celów tego ataku (Zamach, Młyn): więcej zaznaczonych tylko ostrzega (śledzi, nie blokuje). Strzał przez
   // linię (Na Przestrzał, Na Wylot) obejmuje wszystkich na linii.
   const limitCelow = linia?.some(Boolean) ? Infinity : limitCelowAtaku({ zamach: aktor.system.walka.zamach, efekty: aktor.system.atuty ?? [], skrypt: zdolnosc?.skrypt ?? "" });
+  const uwaga = [!cele.length ? game.i18n.localize("EL.Atak.bezCeluUwaga")
+    : cele.length > limitCelow ? game.i18n.format("EL.Atak.zaDuzoCelow", { ile: cele.length, limit: limitCelow }) : "",
+  osobno ? game.i18n.format("EL.Atak.osobneTesty", { zrodlo: zdolnosc.nazwa, ile: cele.length }) : "", ...uwagi].filter(Boolean).join(" ");
+  const wspolne = { aktor, item, bron, zdolnosc, okazyjny, koszt, ulgi, wiersze, zaskoczenie, wszystkieCele: cele };
+
+  const pierwszy = await rzutAtaku(wspolne, osobno ? [cele[0]] : cele, {
+    szybki, polozenie, linia, uwaga,
+    // Nacięcie: karta pierwszego rzutu dotyczy tylko pierwszego celu (okno wymienia w uwadze liczbę celów).
+    podtytul: !cele.length ? game.i18n.localize("EL.Karta.brakCelu") : osobno ? cele[0].nazwa : cele.map(c => c.nazwa).join(", ") });
+  if (!pierwszy) return null;
+  const wynik = pierwszy.wynik;
+  const rzuty = [pierwszy];
+  // Nacięcie: kolejne cele bez okna, z pozycjami wybranymi dla pierwszego, ale z Celowaniem (Odsłonięciem, Precyzją…)
+  // tego celu (rules/celowanie.mjs → wierszeDlaCelu).
+  if (osobno) {
+    for (const c of cele.slice(1)) {
+      const w = wierszeDlaCelu(wynik.wybor?.wiersze ?? [], wierszeAtaku(aktor, item, bron, [c], { okazyjny, zdolnosc }),
+        { maStan: id => (aktor.stany?.[id] ?? 0) > 0 }).map(x => ({ ...x, nazwa: x.nazwa ?? game.i18n.localize(x.etykieta) }));
+      const r = await rzutAtaku(wspolne, [c], { podtytul: c.nazwa,
+        gotowyWybor: { wiersze: w, trudnosc: 0, wsparcie: 0, kosci: sumaPuli(w), spor: null, wzmocnienia: null, warunki: wynik.karta?.warunki ?? [] } });
+      if (r) rzuty.push(r);
+    }
+  }
+
+  // Po ataku: Akcja (albo Reakcja, albo nic po uldze), amunicja, Celowanie na atakowanym celu (z Oznaczeniem zostaje 1).
+  // Nacięcie zużywa Celowanie na każdym zaatakowanym celu, a koszt raz.
+  const zmiany = {};
+  if (ulgi.length) koszt = kosztZWierszy(wynik.wybor?.wiersze ?? [], koszt).koszt;
+  if (koszt === "akcja") zmiany["system.akcje.wartosc"] = aktor.system.akcje.wartosc - 1;
+  else if (koszt === "reakcja") zmiany["system.reakcje.wartosc"] = aktor.system.reakcje.wartosc - 1;
+  const cele0 = aktor.system.walka.cele ?? [];
+  const celePo = atakBezCelowania(zdolnosc) ? cele0
+    : rzuty.reduce((lista, r) => poAtaku(lista, r.cele[0] ?? { token: "", aktor: "" }, { jedenZnacznik: r.jedenZnacznik }), cele0);
+  if (celePo !== cele0) zmiany["system.walka.cele"] = celePo;
+  // Potężny Atak działa na jeden atak, a z Niegasnącą Potęgą do końca tury (zeruje go nowaTura).
+  if (aktor.system.walka.poteznyAtak && !poteznyAtakNaTure(aktor.system.atuty ?? [])) zmiany["system.walka.poteznyAtak"] = 0;
+  // Zamach działa na jeden atak.
+  if (aktor.system.walka.zamach) zmiany["system.walka.zamach"] = false;
+  // Pamięć walki: Atak (Rozpęd, Błyskawiczne Ciosy…) i ulgi kosztu tej zdolności; jeden zapis razem z kosztem.
+  await zapiszDzialanie(aktor, ulgi, ["atak", ...(okazyjny ? ["atakOkazyjny"] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : [])], { zmiany });
+  // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach (z pierwszego rzutu).
+  const zmianyBroni = {};
+  if (item && item.system.amunicja > 0) zmianyBroni["system.amunicja"] = item.system.amunicja - 1;
+  const strzal = pierwszy.bron.sledziLadowanie ? poStrzale(item.system, wynik.ocena.sukcesy, pierwszy.bron.zaciecie) : null;
+  if (strzal) Object.assign(zmianyBroni, { "system.naladowanie": strzal.naladowanie, "system.zacieta": strzal.zacieta });
+  if (item && Object.keys(zmianyBroni).length) await item.update(zmianyBroni);
+  // Broń improwizowana rozpada się po 3 atakach (śledzi, nie usuwa: decyduje gracz albo MG).
+  if (item?.system.improwizowana) {
+    const ataki = (item.system.ataki ?? 0) + 1;
+    await item.update({ "system.ataki": ataki });
+    if (ataki >= ATAKI_IMPROWIZOWANEJ) await naCzat(game.i18n.format("EL.Czat.improwizowanaRozpad", { bron: item.name }), { aktor });
+  }
+  return wynik;
+}
+
+/**
+ * Jeden rzut ataku na `cele` i jego karta: okno (albo `gotowyWybor`), efekty z zaznaczonych pozycji, przyciski
+ * „Nałóż”. Bez kosztu i zużycia Celowania (robi to atakuj). `wspolne.wszystkieCele`: wszystkie cele ataku (numery celów
+ * z Ataku z Zaskoczenia dotyczą tej listy).
+ * @returns {Promise<{wynik: object, cele: object[], bron: object, jedenZnacznik: boolean}|null>}
+ */
+async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, linia = null, uwaga = "", podtytul = "", gotowyWybor = null } = {}) {
+  const { aktor, item, zdolnosc, okazyjny, koszt, ulgi, wiersze, zaskoczenie, wszystkieCele } = wspolne;
+  // Kopia broni: próg Zacięcia po atutach liczy się w każdym rzucie od nowa.
+  const bron = { ...wspolne.bron };
   const miejsce = await new Roll("1d6").evaluate();
   const efekty = { plaz: false, premiaObrazen: 0, premiaBroni: 0, typ: "", premiaPenetracji: 0, nadwyzka: 0, poziomyStanow: {}, stanyAtutow: [], preparaty: [] };
   // Atak Okazyjny: trafienie z Wystawieniem daje innym przycisk Ataku Okazyjnego na trafionego (czat/karty.mjs).
@@ -540,20 +611,22 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const nakladanie = [zdolnosc?.nakladanie, item?.uuid ? daneNakladania(aktor, item) : null].flat().filter(Boolean);
   // Wybrana Ofiara: zaznaczona pozycja sprawia, że atak zużywa tylko ostatni znacznik Celowania.
   let jedenZnacznik = false;
+  const atak = { bron, efekty, cele, miejsce: miejsce.total,
+    amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null,
+    nienaladowana: !!bron.sledziLadowanie && !item.system.ladowanie.naladowana };
 
   const wynik = await przeprowadzTest(aktor, {
     tytul: `${zdolnosc?.nazwa ?? game.i18n.localize(koszt === "reakcja" ? "EL.Atak.okazyjny" : "EL.Atak.tytul")}: ${bron.nazwa}`,
-    podtytul: cele.length ? cele.map(c => c.nazwa).join(", ") : game.i18n.localize("EL.Karta.brakCelu"),
-    wiersze: [...wierszeAtaku(aktor, item, bron, cele, { okazyjny, zdolnosc, polozenie, zaskoczenie }), ...wiersze, ...wierszeLinii, ...(ulgi.length ? wierszeUlg(aktor, ulgi, koszt) : [])],
-    szybki, rodzaj: "atak", trudnosc: false,
-    uwaga: [!cele.length ? game.i18n.localize("EL.Atak.bezCeluUwaga")
-      : cele.length > limitCelow ? game.i18n.format("EL.Atak.zaDuzoCelow", { ile: cele.length, limit: limitCelow }) : "", ...uwagi].filter(Boolean).join(" "),
+    podtytul,
+    wiersze: gotowyWybor ? gotowyWybor.wiersze
+      : [...wierszeAtaku(aktor, item, bron, cele, { okazyjny, zdolnosc, polozenie, zaskoczenie }), ...wiersze, ...wierszeLinii, ...(ulgi.length ? wierszeUlg(aktor, ulgi, koszt) : [])],
+    szybki, rodzaj: "atak", trudnosc: false, uwaga, gotowyWybor,
     przedRzutem: wybor => {
       for (const w of wybor.wiersze.filter(x => x.aktywne)) {
         if (w.efekt === "plaz") efekty.plaz = true;
         if (w.efekt === "strzalyZBliska" && efekty.linia) efekty.linia.bazowe = OBRAZENIA_STRZALOW_Z_BLISKA;
         // Atak z Zaskoczenia: cele, które według mapy nie spełniają warunku, bronią się zwykle.
-        if (w.efekt === "zaskoczenie") cele.forEach((c, i) => { if (!zaskoczenie?.bez?.has(i)) c.zZaskoczenia = true; });
+        if (w.efekt === "zaskoczenie") cele.forEach(c => { if (!zaskoczenie?.bez?.has(wszystkieCele.indexOf(c))) c.zZaskoczenia = true; });
         // Odsłonienie (Treser): atak towarzysza z flanki daje przycisk „Nałóż” z efektem zdolności właściciela.
         if (w.etykieta === "EL.Walka.flanka" || w.etykieta === "EL.Walka.polFlanka") dodajOdslonienie(aktor, nakladanie);
         if (w.efekt === "typObrazen") efekty.typ = w.typ;
@@ -599,41 +672,15 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
       }
       // Atuty obniżające próg Zacięcia (Rusznikarz): karta ataku i stan broni po strzale liczą się z nowym progiem.
       bron.zaciecie = progZacieciaPoAtutach(bron.zaciecie, wybor.wiersze);
+      // Atak jednym testem na kilka celów: kości z Celowania pierwszego celu (ostatnie kości puli) karta liczy tylko wobec
+      // niego (odpowiedzi graczy, gracze 3, docs/ODPOWIEDZI-GRACZY.md; czat/karty.mjs → wynikCelu).
+      const kosciCelowania = kosciCelowaniaPuli(wybor.wiersze, wybor.kosci);
+      if (kosciCelowania > 0) atak.kosciCelowania = kosciCelowania;
     },
-    dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), ...(zdolnosc?.obszar ? { obszar: zdolnosc.obszar } : {}), nakladanie, atak: { bron, efekty, cele, miejsce: miejsce.total,
-      amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null,
-      nienaladowana: !!bron.sledziLadowanie && !item.system.ladowanie.naladowana } },
+    dodatki: { img: bron.img, ...(zdolnosc?.opis ? { opis: zdolnosc.opis } : {}), ...(zdolnosc?.obszar ? { obszar: zdolnosc.obszar } : {}), nakladanie, atak },
     dodatkoweRzuty: [miejsce]
   });
-  if (!wynik) return null;
-
-  // Po ataku: Akcja (albo Reakcja, albo nic po uldze), amunicja, Celowanie na atakowanym celu (z Oznaczeniem zostaje 1).
-  const zmiany = {};
-  if (ulgi.length) koszt = kosztZWierszy(wynik.wybor?.wiersze ?? [], koszt).koszt;
-  if (koszt === "akcja") zmiany["system.akcje.wartosc"] = aktor.system.akcje.wartosc - 1;
-  else if (koszt === "reakcja") zmiany["system.reakcje.wartosc"] = aktor.system.reakcje.wartosc - 1;
-  const cele0 = aktor.system.walka.cele ?? [];
-  const celePo = atakBezCelowania(zdolnosc) ? cele0 : poAtaku(cele0, cele[0] ?? { token: "", aktor: "" }, { jedenZnacznik });
-  if (celePo !== cele0) zmiany["system.walka.cele"] = celePo;
-  // Potężny Atak działa na jeden atak, a z Niegasnącą Potęgą do końca tury (zeruje go nowaTura).
-  if (aktor.system.walka.poteznyAtak && !poteznyAtakNaTure(aktor.system.atuty ?? [])) zmiany["system.walka.poteznyAtak"] = 0;
-  // Zamach działa na jeden atak.
-  if (aktor.system.walka.zamach) zmiany["system.walka.zamach"] = false;
-  // Pamięć walki: Atak (Rozpęd, Błyskawiczne Ciosy…) i ulgi kosztu tej zdolności; jeden zapis razem z kosztem.
-  await zapiszDzialanie(aktor, ulgi, ["atak", ...(okazyjny ? ["atakOkazyjny"] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : [])], { zmiany });
-  // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach.
-  const zmianyBroni = {};
-  if (item && item.system.amunicja > 0) zmianyBroni["system.amunicja"] = item.system.amunicja - 1;
-  const strzal = bron.sledziLadowanie ? poStrzale(item.system, wynik.ocena.sukcesy, bron.zaciecie) : null;
-  if (strzal) Object.assign(zmianyBroni, { "system.naladowanie": strzal.naladowanie, "system.zacieta": strzal.zacieta });
-  if (item && Object.keys(zmianyBroni).length) await item.update(zmianyBroni);
-  // Broń improwizowana rozpada się po 3 atakach (śledzi, nie usuwa: decyduje gracz albo MG).
-  if (item?.system.improwizowana) {
-    const ataki = (item.system.ataki ?? 0) + 1;
-    await item.update({ "system.ataki": ataki });
-    if (ataki >= ATAKI_IMPROWIZOWANEJ) await naCzat(game.i18n.format("EL.Czat.improwizowanaRozpad", { bron: item.name }), { aktor });
-  }
-  return wynik;
+  return wynik ? { wynik, cele, bron, jedenZnacznik } : null;
 }
 
 /* ---------- Przeładowanie ---------- */
