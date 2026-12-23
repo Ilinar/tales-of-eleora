@@ -26,6 +26,13 @@ efekty:
     zaKazde: straconeZdrowie
     coIle: 4
     opcja: "Krwią i Blizną (Panorianin)"
+  # Ławica (Starorzeczny): +1 kość do Ataku i Obrony za każdego sojusznika obok (z mapy albo wpisanego).
+  - pula: atak
+    zaKazde: sojusznicyObok
+    opcja: "Ławica (Starorzeczny)"
+  - pula: obrona
+    zaKazde: sojusznicyObok
+    opcja: "Ławica (Starorzeczny)"
 wyborEkwipunku:
   - nazwa: Trofeum Przewodnika
     gdy: "Trofeum Przewodnika (Luborianin)"
@@ -84,6 +91,8 @@ Leorska pogoń za sławą pcha ich do brawurowych akcji. Rzeczniacy leorskiego p
 
 Otrzymujesz jedno z Luborskich Trofeów Przewodnika. Możesz wykupować Trofea.
 
+*W Foundry: wybrane trofeum trafia do ekwipunku. Trofeum z Wilka działa samo, gdy postać je nosi: atak z Półflanki na mapie liczy się w oknie ataku jak z Pełnej Flanki. Działanie pozostałych trofeów opisuje ich karta przedmiotu.*
+
 ### Odruch (Mazar)
 
 Na początku walki możesz za darmo użyć jednego z posiadanych preparatów alchemicznych. Raz na walkę możesz użyć tej zdolności ponownie, gdy po twoim ataku przeciwnik straci przytomność.
@@ -101,6 +110,8 @@ Raz na rundę, gdy masz otrzymać Przypadłość, możesz wykonać test Hartu o 
 ### Ławica (Starorzeczny)
 
 Otrzymujesz premię jednej kostki do Ataku i Obrony za każdego sąsiadującego sojusznika.
+
+*W Foundry: okna ataku i obrony mają pozycję „Ławica (Starorzeczny)” z liczbą sojuszników obok ciebie i dodają tyle kości. Gdy żetony stoją na mapie, system liczy żetony o tym samym nastawieniu co twój na polach obok; bez mapy wpisz liczbę sam. Liczbę możesz poprawić w oknie.*
 
 ### Dziki Ruch (Turianin)
 

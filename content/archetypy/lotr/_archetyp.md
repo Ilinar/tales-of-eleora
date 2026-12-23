@@ -1,10 +1,17 @@
 ---
 typ: archetyp
 nazwa: Łotr
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 1 – Cios w Plecy: atak wręcz z flanki to atak z Zaskoczenia (cel broni się jak Zaskoczony).
+  - skrypt: ciosWPlecy
+    odPoziomu: 1
 ---
 ## Poziom 1 – Cios w Plecy
 
 Twoje ataki z flanki są atakami z Zaskoczenia.
+
+*W Foundry: okno ataku wręcz ma pozycję „Atak z Zaskoczenia”. Gdy na mapie atakujesz z Pełnej Flanki albo z Półflanki, pozycja jest zaznaczona sama, a cel broni się jak Zaskoczony: bez Uniku i Parowania, a trafienie zadaje 1 obrażenie więcej. Bez żetonów na mapie zaznacz ją sam przy ataku z flanki.*
 
 ## Poziom 2 – Przemykanie
 

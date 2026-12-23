@@ -135,7 +135,8 @@ Kreator liczy z ceny zakupy, a przedmiotu bez ceny nie pokazuje na liście.
 
 Przedmiot może mieć `efekty`, tak samo jak atut (część „Atuty”). Działają, gdy postać go nosi, a w schowku
 nie (wzór: `przedmioty/trofeum-z-zubra.md`). Przy `stale: true` działają zawsze, a na karcie nie ma przełącznika „Noszony”. Przedmiot,
-który gracz wybrał w plemieniu, dostaje to sam.
+który gracz wybrał w plemieniu, dostaje to sam. Przedmiot może mieć też `skrypt` z listy skryptów atutów (część „Atuty”),
+który działa, gdy postać go nosi (wzór: `przedmioty/trofeum-z-wilka.md`, `skrypt: polflankaJakPelna`).
 
 ### Zaklęcie (`zaklecie`)
 `typMagii` (tekst, np. `Arkana` albo `Wiara`; grupuje zaklęcia na karcie), `poziom`, `trudnosc`, `wzmocnienia`
@@ -453,6 +454,17 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `chwilaNamyslu` | po Sterowaniu z listy reakcji pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/kawalerzysta/_archetyp.md` |
 | `gotowosc` | gdy po akcji Kleszcze postać i jej towarzysz trafią w tej turze tego samego przeciwnika, pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/wladca-bestii/psubrat.md` |
 | `krwaweRany` | gdy postać trafi przeciwnika, którego trafiła już w tej rundzie, karta ataku ma przycisk „Nałóż: Krwawienie” (1 poziom); liczą się trafienia z obrażeniami zadanymi z karty ataku | `archetypy/strzelec/stalomiot.md` |
+| `ciosWPlecy` | atak wręcz z flanki (z mapy) to atak z Zaskoczenia: pozycja „Atak z Zaskoczenia” w oknie ataku, cel broni się jak Zaskoczony | `archetypy/lotr/_archetyp.md` |
+| `przyczajonaCzapla` | atak wręcz na cel, który nie stoi obok (z mapy), to atak z Zaskoczenia | `archetypy/alchemik/mazari.md` |
+| `dziuraWCalym` | przeciwnik obok postaci jest dla niej w Pełni Flankowany, także bez sojusznika (pozycja „Flanka” w oknie ataku) | `archetypy/lotr/rzezimieszek.md` |
+| `zwierzecaFlanka` | gdy żeton Zwierzęcego Towarzysza stoi obok celu, atak wręcz postaci jest jak z Pełnej Flanki | `archetypy/wladca-bestii/_archetyp.md` |
+| `kociaFlanka` | gdy żeton Zwierzęcego Towarzysza stoi obok właściciela, atak towarzysza jest jak z Pełnej Flanki | `archetypy/wladca-bestii/pan-kotow.md` |
+| `polflankaJakPelna` | atak z Półflanki liczy się jak z Pełnej Flanki | `przedmioty/trofeum-z-wilka.md` |
+| `osaczenieZFlanki` | przeciwnik, przy którym postać stoi na Pełnej Flance, ma w oknie obrony karę Osaczenia | `archetypy/lotr/rzezimieszek.md` |
+| `osaczenieZTowarzyszem` | przeciwnik, przy którym postać i jej towarzysz stoją naprzeciw siebie (Pełna Flanka), ma w oknie obrony karę Osaczenia | `archetypy/wladca-bestii/psubrat.md` |
+| `nieuchwytny` | do Osaczenia postaci potrzeba 5 przeciwników obok zamiast 4 | `atuty/nieuchwytny.md` |
+| `odslonienieTowarzysza` | atak Zwierzęcego Towarzysza z flanki daje na karcie ataku przycisk „Nałóż” z efektem nakładanym (`czasowy`) tej zdolności właściciela | `archetypy/wladca-bestii/treser.md` |
+| `wypad` | zasięg broni białej (ostrzeżenie o celu poza zasięgiem) +1 m za każde 2 znaczniki Celowania na celu | `archetypy/wojownik/fechmistrz.md` |
 | `wPunkt` | przy trzecim trafieniu tego samego przeciwnika w rundzie karta ataku dolicza osobne obrażenia równe poziomowi jego Krwawienia, bez Pancerza | `archetypy/strzelec/stalomiot.md` |
 | `rozerwanie` | przy drugim trafieniu tego samego przeciwnika z broni palnej w turze karta ataku dolicza osobne obrażenia (2), bez Pancerza | `archetypy/kawalerzysta/harcownik.md` |
 | `zDwochNog` | gdy towarzysz postaci drugi raz w turze trafi tego samego przeciwnika, czat o tym pisze (stan nakłada gracz) | `archetypy/wladca-bestii/asan.md` |
@@ -468,7 +480,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | Rodzaj | Cel | Co robi | Pola dodatkowe |
 |---|---|---|---|
 | `pula` | `atak`, `obrona` (każda obrona), `unik`, `parowanie` (tylko ta reakcja), `test` (każdy test), `okrzyk` (rzut okrzyku), `magia` (test Magii: okno zaklęcia) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze`, `naPoziom`, `atak`, `prog`, `rodzajBroni`, `zaKazde`, `coIle` |
-| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok`, `splendor`, `inicjatywa`, `heroizmSesji`, `brawura`, `ciezarPancerza`, `zasiegDystansowy` | stała premia na karcie (`zaKazde` tylko z nazwą licznika, patrz niżej; `ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru, `inicjatywa` dochodzi do wyniku rzutu Inicjatywy, `heroizmSesji`: tyle Kości Heroizmu na sesję poza limitem z Woli, osobne pole na karcie z przyciskiem „Nowa sesja”; `brawura`: ile Kości Brawury postać dostaje na tydzień i po Odpoczynku, licznik na zakładce Bitwa; `ciezarPancerza` z wartością ujemną zmniejsza ciężar każdego założonego pancerza, nie poniżej 0; `zasiegDystansowy`: metry zasięgu broni dystansowej i miotanej, o które później zaczyna się kara za odległość) | `wartosc`, `naPoziom`, `zawsze`, `zaKazde`, `coIle` |
+| `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok`, `splendor`, `inicjatywa`, `heroizmSesji`, `brawura`, `ciezarPancerza`, `zasiegDystansowy`, `zasiegWrecz` | stała premia na karcie (`zaKazde` tylko z nazwą licznika, patrz niżej; `ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru, `inicjatywa` dochodzi do wyniku rzutu Inicjatywy, `heroizmSesji`: tyle Kości Heroizmu na sesję poza limitem z Woli, osobne pole na karcie z przyciskiem „Nowa sesja”; `brawura`: ile Kości Brawury postać dostaje na tydzień i po Odpoczynku, licznik na zakładce Bitwa; `ciezarPancerza` z wartością ujemną zmniejsza ciężar każdego założonego pancerza, nie poniżej 0; `zasiegDystansowy`: metry zasięgu broni dystansowej i miotanej, o które później zaczyna się kara za odległość; `zasiegWrecz`: metry zasięgu broni białej, od których okno ataku ostrzega o celu poza zasięgiem, z `rodzajBroni` tylko dla broni tego rodzaju) | `wartosc`, `naPoziom`, `zawsze`, `zaKazde`, `coIle` |
 | `limit` | `akcje`, `reakcje`, `celowanie` | więcej Akcji lub Reakcji na turę; `celowanie`: najwięcej poziomów Celowania na jednym przeciwniku (zwykle 3, wartość ujemna zmniejsza) | `wartosc`, `zawsze` |
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
 | `ochrona` | `fizyczne`, `obuchowe`, `zatrucie`, `krwawienie`, `podpalenie` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń); `krwawienie` i `podpalenie`: obrażenia ze stanu na koniec tury | `wartosc`, `zawsze` |
@@ -513,6 +525,12 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   (pierwszy taki rzut po tym zdarzeniu w tej turze; Analizę gracz pokazuje na czacie), `zaslonaWRundzie` (była Zasłona w tej
   rundzie), `zaslonaPoAtaku` (w ostatniej turze postaci była Zasłona po Ataku; działa do jej następnej tury),
   `brudneSztuczkiWRundzie` (Brudne Sztuczki z listy reakcji w tej rundzie), `czwartyOkrzyk` (to czwarty Okrzyk w turze).
+  Warunki z położenia żetonów na mapie (działają, gdy żetony stoją na bieżącej scenie, i tylko przy efektach okna rzutu: `pula`,
+  `bron`, `stan`, `obrazenia`, `celowanie`): wobec pierwszego celu ataku `flanka` (atak wręcz z Pełnej Flanki albo
+  Półflanki), `pelnaFlanka`, `celObok`, `celNieObok`, `celNieObokNaPoczatku` (cel nie stał obok na początku tury
+  postaci; Wojna Podjazdowa); własne otoczenie `samotny` (żaden sojusznik obok; Samotny Wilk), `przeciwnikObok` (Nogi za
+  pas), `flankujesz` (postać flankuje któregoś przeciwnika; Wszystko pod kontrolą). Sojusznicy to żetony o tym samym
+  nastawieniu (przyjazny, wrogi) co żeton postaci, przeciwnicy to żetony o przeciwnym.
   Wzory: `archetypy/herold/_archetyp.md`, `archetypy/wojownik/zbrojny.md`.
 - `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy). Działa przy `statystyka`, `zamiastZbroi` (Postawa Róży),
   `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”) i `bron` z celem `penetracja`, `nadwyzka` albo `obrazenia`
@@ -557,7 +575,9 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   `trafieniPrzeciwnicyTura` (różni przeciwnicy trafieni w tej turze), `trafienieDystansWalka` (trafienia atakiem dystansowym
   w tej walce), `sojusznicyOkrzykuTura` (sojusznicy, na których postać nałożyła swój Okrzyk w tej turze), `inneOkrzykiTura`
   (różne Okrzyki w tej turze), `metryTura` (droga żetonu w tej turze), `straconeZdrowie` (stracone punkty Zdrowia),
-  `przeciwnicyZCelowaniem` (przeciwnicy ze znacznikiem Celowania postaci). Trafienia liczą się po kliknięciu „Zadaj obrażenia”
+  `przeciwnicyZCelowaniem` (przeciwnicy ze znacznikiem Celowania postaci). Z mapy (tylko przy `pula` i `bron`, nie przy
+  `statystyka`): `metryDoCelu` (puste pola między postacią a celem ataku; Druga linia), `sojusznicyObok` (Ławica),
+  `flankowaniPrzeciwnicy` (W Ogniu Walki); bez żetonów na mapie gracz wpisuje liczbę sam. Trafienia liczą się po kliknięciu „Zadaj obrażenia”
   na karcie ataku. Przy `statystyka` (stała premia na karcie) `zaKazde` przyjmuje tylko nazwę licznika, np. Zasłona ciałem:
   `statystyka: pancerz` z `zaKazde: atakWlasnaTura`.
 - `nazwa` (tylko przy `darmowe`): nazwa przycisku na karcie. Bez niej przycisk nazywa się tak jak atut. Gdy atut ma

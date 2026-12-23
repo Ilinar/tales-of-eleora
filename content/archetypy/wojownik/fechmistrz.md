@@ -16,6 +16,9 @@ efekty:
     odPoziomu: 4
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 5 – Wypad: zasięg broni białej +1 m za każde 2 znaczniki Celowania na atakowanym celu.
+  - skrypt: wypad
+    odPoziomu: 5
   # Poziom 8 – Pojedynek: Parowanie +2 kości za każdy poziom twojego Celowania na atakującym.
   - skrypt: pojedynek
     odPoziomu: 8
@@ -41,6 +44,8 @@ Twoja Zasłona zwiększy twoją Obronę o 1 za każdego przeciwnika, na którym 
 ## Poziom 5 – Wypad
 
 Zasięg twojego ataku zwiększa się o 1 za każde dwa znaczniki Celowania, jakie masz na atakowanym przeciwniku. Ta zdolność wpływa też na zasięg Wojskowego Przygotowania.
+
+*W Foundry: gdy żetony stoją na mapie, okno ataku bronią białą ostrzega, jeśli cel stoi dalej niż zasięg broni; ten zasięg rośnie o 1 m za każde 2 twoje znaczniki Celowania na celu. Zasięg Wojskowego Przygotowania pilnujesz sam.*
 
 ## Poziom 6 – Podzielność Uwagi
 

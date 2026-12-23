@@ -2,6 +2,15 @@
 typ: typ
 nazwa: Harcownik
 archetyp: Kawalerzysta
+# Efekty zdolności (odPoziomu: poziom zdolności).
+efekty:
+  # Poziom 4 – Zasłona za towarzyszem: po Zasłonie +1 kość do Obrony za każdego sojusznika obok (z mapy; czy jest konno, sprawdza gracz).
+  - pula: obrona
+    wartosc: 1
+    zawsze: false
+    gdy: zaslona
+    zaKazde: sojusznicyObok
+    odPoziomu: 4
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 9 – Rozerwanie: drugie trafienie przeciwnika z broni palnej w turze zadaje 2 obrażenia więcej.
@@ -24,6 +33,8 @@ Aby użyć tej akcji, musisz dosiadać Wierzchowca. W ramach tej akcji Ruchu mo�
 ## Poziom 4 – Zasłona za towarzyszem
 
 Gdy używasz akcji Zasłona, dodaj jedną kostkę do swojej puli Obrony za każdego sprzymierzeńca dosiadającego Wierzchowca na sąsiadujących z tobą polach.
+
+*W Foundry: okno obrony ma pozycję „Zasłona za towarzyszem” z liczbą sojuszników, których żetony stoją na mapie obok twojego, i dodaje tyle kości. Po Zasłonie pozycja jest zaznaczona sama. System nie wie, kto dosiada Wierzchowca, a sam Wierzchowiec też liczy się jako sojusznik: popraw liczbę w oknie. Bez żetonów na mapie wpisz liczbę sam.*
 
 ## Poziom 5 – Karakol
 

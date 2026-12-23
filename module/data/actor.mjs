@@ -172,7 +172,9 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     this.atuty = dodajLiczby(wlaczWarunki(efekty.filter(e => !dlaTowarzysza(e)),
       { szal: !!this.parent?.stany?.szal, zaslona: !!this.zaslona?.uzyta, ...spelnione }), liczby);
     // Skrypty atutów i zdolności z poziomów (rules/skrypty.mjs), które działają stale: Specjalizacja w Broni: Krótka, Wybicie…
-    this.skrypty = skryptyAtutow(przedmioty.filter(i => i.type === "cecha" || i.type === "zdolnosc"));
+    // Noszony przedmiot też może mieć skrypt (Trofeum z Wilka); „aktywna” przedmiotu to „noszony”, więc liczy dzialaPrzedmiot.
+    this.skrypty = skryptyAtutow(przedmioty.filter(i => i.type === "cecha" || i.type === "zdolnosc"
+      || (i.type === "przedmiot" && i.system.skrypt && dzialaPrzedmiot(i.system))).map(i => i.type === "przedmiot" ? { name: i.name, id: i.id, system: { skrypt: i.system.skrypt } } : i));
     this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty) });
   }
 

@@ -14,6 +14,12 @@ czasowy:
         wartosc: 4
 # Efekty zdolności (odPoziomu: poziom zdolności).
 efekty:
+  # Poziom 2 – Wojna Podjazdowa: +2 kości do Ataku na cel, który nie stał obok na początku twojej tury (z mapy).
+  - pula: atak
+    wartosc: 2
+    zawsze: false
+    gdy: celNieObokNaPoczatku
+    odPoziomu: 2
   # Poziom 9 – Raz za razem: +2 przebicia Pancerza za każdy Atak wcześniej w tej turze.
   - bron: penetracja
     wartosc: 2
@@ -27,6 +33,8 @@ Od tej pory, zawsze gdy użyjesz reakcji Sterowania, możesz dobyć lub schować
 ## Poziom 2 – Wojna Podjazdowa
 
 Gdy Atakujesz przeciwnika, z którym nie sąsiadowałeś na początku swojej tury, dodaj 2 kostki do testu Ataku.
+
+*W Foundry: okno ataku ma pozycję „Wojna Podjazdowa” (+2 kości). Gdy żetony stoją na mapie, a twój żeton zaczął turę (początek jego drogi w tej turze) z dala od celu, pozycja jest zaznaczona sama. System bierze obecne pole celu, więc jeśli to cel podszedł do ciebie, popraw to w oknie. Bez żetonów na mapie zaznacz ją sam.*
 
 ## Poziom 3 – W ruchu
 

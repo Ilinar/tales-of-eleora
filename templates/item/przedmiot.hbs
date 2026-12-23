@@ -73,6 +73,7 @@
       <label>{{localize "EL.Splendor.nazwa"}} <input type="number" name="system.splendor" value="{{s.splendor}}"></label>
       {{#unless s.stale}}<label data-tooltip="EL.Przedmiot.noszonyOpis"><input type="checkbox" name="system.aktywna" {{checked s.aktywna}}> {{localize "EL.Przedmiot.noszony"}}</label>{{/unless}}
       <label data-tooltip="EL.Przedmiot.staleOpis"><input type="checkbox" name="system.stale" {{checked s.stale}}> {{localize "EL.Przedmiot.stale"}}</label>
+      <label class="pelny" data-tooltip="EL.Atut.skryptOpis">{{localize "EL.Atut.skrypt"}} <select name="system.skrypt">{{selectOptions opcjeSkryptow selected=s.skrypt}}</select></label>
     </div>
     {{/if}}
 

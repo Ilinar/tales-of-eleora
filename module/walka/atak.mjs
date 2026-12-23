@@ -21,6 +21,8 @@ import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji } from "../rules/celowanie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
+import { zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia } from "../rules/polozenie.mjs";
+import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, sasiadujaZetony } from "./polozenie.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
@@ -59,6 +61,12 @@ function daneBroni(item, aktor) {
   };
 }
 
+/** Czy atak idzie wręcz: bez broni, bestia albo broń inna niż dystansowa. */
+function atakWrecz(item, bron) {
+  const bezBroni = item ? item.system.bezBroni : !bron.bestia;
+  return bezBroni || !!bron.bestia || (item?.system.kategoria !== "dystansowa" && !(bron.rodzaje ?? []).includes("dystansowa"));
+}
+
 /** Opis wiersza okna ataku, który zmienia działanie broni (przebicie, poziomy stanu, nadwyżka). */
 function opisDzialania(w) {
   const f = (k, d) => game.i18n.format(k, d);
@@ -80,7 +88,7 @@ function opisDzialania(w) {
 }
 
 /** Wiersze puli ataku: atrybut + umiejętność + modyfikatory z karty + sytuacyjne (do zaznaczenia). */
-function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc = null } = {}) {
+function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc = null, polozenie = null, zaskoczenie = null } = {}) {
   const s = aktor.system;
   const mody = s.modDomyslne; // stałe kary i premie z zakładki „Ustawienia”
   const zeZnakiem = n => n < 0 ? `−${-n}` : n > 0 ? `+${n}` : "0";
@@ -175,11 +183,16 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   const ciemnosc = karaCiemnosci(s.atuty ?? [], mody.ciemnosc);
   // Przynęta (Sokolnik): właściciel trafił w tej turze, więc atak towarzysza liczy się jak z Pełnej Flanki.
   const przyneta = przynetaWlasciciela(aktor);
+  // Flanka z położenia żetonów (walka/polozenie.mjs): zaznaczona sama, opis mówi, kto flankuje albo który atut daje Pełną
+  // Flankę. Bez mapy obie pozycje zostają do zaznaczenia.
+  const fl = polozenie?.flanka ?? null;
+  const zMapy = opis => [L("EL.Walka.zMapy"), opis].filter(Boolean).join(": ");
   // Sytuacyjne (zasady walki). `efekt` zmienia obrażenia, `premiaObrazen` dodaje do obrażeń.
   w.push(
-    { etykieta: "EL.Walka.polFlanka", wartosc: s.walka.polFlankaAtak, aktywne: false, premiaObrazen: s.walka.polFlankaObr },
-    { etykieta: "EL.Walka.flanka", wartosc: s.walka.flankaAtak, aktywne: !!przyneta, premiaObrazen: s.walka.flankaObr,
-      ...(przyneta ? { opis: przyneta } : {}) },
+    { etykieta: "EL.Walka.polFlanka", wartosc: s.walka.polFlankaAtak, aktywne: fl === "pol", premiaObrazen: s.walka.polFlankaObr, wyklucza: "flanka",
+      ...(fl === "pol" ? { opis: zMapy(polozenie.flankaOpis) } : {}) },
+    { etykieta: "EL.Walka.flanka", wartosc: s.walka.flankaAtak, aktywne: !!przyneta || fl === "pelna", premiaObrazen: s.walka.flankaObr, wyklucza: "flanka",
+      ...(przyneta ? { opis: przyneta } : fl === "pelna" ? { opis: zMapy(polozenie.flankaOpis) } : {}) },
     ...dystans,
     { etykieta: "EL.Walka.przeszkoda", wartosc: mody.przeszkoda, aktywne: false },
     { etykieta: "EL.Walka.ciemnosc", wartosc: ciemnosc.wartosc, aktywne: false, ...(ciemnosc.zrodlo ? { opis: ciemnosc.zrodlo } : {}) },
@@ -194,7 +207,12 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
       : { etykieta: "EL.Rodzaj.szermiercza", wartosc: mody.szermiercza, opis: L("EL.Walka.szermierczaOpis") });
   }
   if (r.includes("kawaleryjska")) w.push({ etykieta: "EL.Walka.pieszo", wartosc: mody.kawaleryjska });
-  if (r.includes("drzewcowa")) w.push({ etykieta: "EL.Walka.sasiedniePole", wartosc: mody.drzewcowa, aktywne: false });
+  if (r.includes("drzewcowa")) w.push({ etykieta: "EL.Walka.sasiedniePole", wartosc: mody.drzewcowa, aktywne: !!polozenie?.obok,
+    ...(polozenie?.obok ? { opis: L("EL.Walka.zMapy") } : {}) });
+  // Atak z Zaskoczenia z położenia (Cios w Plecy: z flanki, Przyczajona Czapla: na cel, który nie stoi obok): cel broni
+  // się jak Zaskoczony. Bez mapy do zaznaczenia.
+  if (zaskoczenie) w.push({ etykieta: "EL.Walka.zZaskoczenia", wartosc: 0, aktywne: !!zaskoczenie.aktywne, efekt: "zaskoczenie", atut: true,
+    opis: [zaskoczenie.zrodlo, L("EL.Walka.zZaskoczeniaOpis")].join(": ") });
   if (r.includes("poltorareczna")) w.push({ etykieta: "EL.Walka.oburacz", wartosc: 0, aktywne: false, premiaBroni: mody.poltorareczna, opis: game.i18n.format("EL.Walka.oburaczOpis", { ile: zeZnakiem(mody.poltorareczna) }) });
   if (aktor.maStan("uraza")) w.push({ etykieta: "EL.Walka.uraza", wartosc: mody.uraza, aktywne: false });
 
@@ -205,12 +223,18 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // Efekty Akcji Dodatkowej bestii tylko w ataku z jej przycisku (efektyAtaku).
   const celAktor = cel.aktor ? fromUuidSync(cel.aktor, { strict: false }) : null;
   // U bestii także efekty jej właścicieli dla Zwierzęcego Towarzysza (`towarzysz: rzut`, rules/towarzysze.mjs).
-  const atuty = wlaczWarunki(efektyAtaku(efektyRzutu(aktor, game.actors), zdolnosc), {
+  // Położenie żetonów (walka/polozenie.mjs): flanka, sąsiedztwo z celem i własne otoczenie; bez mapy tych warunków nie ma.
+  const wlasne = warunkiWlasne(aktor);
+  const zPolozenia = polozenie ? { flanka: !!fl, pelnaFlanka: fl === "pelna", celObok: polozenie.obok, celNieObok: !polozenie.obok,
+    celNieObokNaPoczatku: !!polozenie.nieObokNaPoczatku } : {};
+  const atuty = dodajLiczbyPolozenia(wlaczWarunki(efektyAtaku(efektyRzutu(aktor, game.actors), zdolnosc), {
     celPowalony: !!celAktor?.maStan?.("powalenie"), celUnieruchomiony: !!celAktor?.maStan?.("unieruchomienie"),
-    celKrwawi: !!celAktor?.maStan?.("krwawienie"), celZaskoczony: !!(celAktor?.maStan?.("zaskoczenie") || celAktor?.maStan?.("rozproszenie")),
-    celBestia: celAktor?.type === "bestia", celCelowanie: (wpis?.poziom ?? 0) > 0 });
+    celKrwawi: !!celAktor?.maStan?.("krwawienie"),
+    celZaskoczony: !!(celAktor?.maStan?.("zaskoczenie") || celAktor?.maStan?.("rozproszenie") || zaskoczenie?.aktywne),
+    celBestia: celAktor?.type === "bestia", celCelowanie: (wpis?.poziom ?? 0) > 0, ...wlasne.spelnione, ...zPolozenia }),
+    { ...wlasne.liczby, ...(polozenie ? { metryDoCelu: polozenie.metryMiedzy } : {}) });
   const pule = puleAtrybutow(s);
-  const wrecz = bezBroni || bron.bestia || (item?.system.kategoria !== "dystansowa" && !r.includes("dystansowa"));
+  const wrecz = atakWrecz(item, bron);
   // `naturalna`: część ciała z mutacji (Kły, Szczypce, Łapa), atak bez broni białej (Szpony).
   const atak = { bezBroni, naturalna: !!item?.system.naturalna, wrecz, okazyjny, celowanie: p.celowanie };
   // Kości z atutów tylko przy pasującym ataku i broni; `naPoziom` może wskazać poziom umiejętności (Specjalizacja: Uniwersalna).
@@ -300,6 +324,59 @@ function zaznaczoneCele(aktor) {
 }
 
 /**
+ * Położenie żetonów przy ataku (walka/polozenie.mjs): `polozenie` wobec pierwszego celu (null bez mapy), `zaskoczenie`:
+ * pozycja Ataku z Zaskoczenia (Cios w Plecy, Przyczajona Czapla; null bez tych skryptów) z celami, które według mapy
+ * warunku nie spełniają (`bez`, numery celów), i `uwagi` do okna: cel poza zasięgiem broni białej, atak dystansowy
+ * na cel obok (śledzi, nie blokuje).
+ */
+function polozenieAtaku(aktor, item, bron, cele) {
+  const wrecz = atakWrecz(item, bron);
+  const zPolozenia = cele.map(c => polozenieWobecCelu(aktor, c, { wrecz }));
+  const polozenie = zPolozenia[0] ?? null;
+  const uwagi = [];
+  const L = (k, d) => game.i18n.format(k, d);
+  // Zasięg broni białej: pole „zasięg” broni (bez liczby, bez broni i u bestii 1 m) + atuty (Daleki Zasięg, Ciężka
+  // Kawaleria, Szyja Czapli) + Wypad: 1 m za każde 2 znaczniki Celowania na celu.
+  if (wrecz) {
+    const wypad = (aktor.system.skrypty ?? []).some(x => x.skrypt === "wypad");
+    zPolozenia.forEach((p, i) => {
+      if (!p) return;
+      const znaczniki = wypad ? Math.floor((znajdzWpis(aktor.system.walka.cele ?? [], cele[i])?.poziom ?? 0) / 2) : 0;
+      const zasieg = ((item && !item.system.bezBroni ? zasiegBroni(item.system.zasieg) : null) ?? 1)
+        + zasiegZAtutow(aktor.system.atuty ?? [], bron.rodzaje ?? []) + znaczniki;
+      if (!wZasiegu(p.A, p.C, zasieg, p.siatka)) uwagi.push(L("EL.Uwaga.pozaZasiegiem", { cel: cele[i].nazwa, zasieg, odleglosc: p.metry }));
+    });
+  } else {
+    for (const [i, p] of zPolozenia.entries()) if (p?.obok) uwagi.push(L("EL.Uwaga.dystansowyObok", { cel: cele[i].nazwa }));
+  }
+  const cios = wrecz ? (aktor.system.skrypty ?? []).find(x => x.skrypt === "ciosWPlecy") : null;
+  const czapla = wrecz ? (aktor.system.skrypty ?? []).find(x => x.skrypt === "przyczajonaCzapla") : null;
+  let zaskoczenie = null;
+  if (cios || czapla) {
+    const spelnia = p => (cios && !!p.flanka) || (czapla && !p.obok);
+    const bez = new Set(zPolozenia.flatMap((p, i) => p && !spelnia(p) ? [i] : []));
+    const wszystkie = [cios?.zrodlo, czapla?.zrodlo].filter(Boolean).join(", ");
+    const zrodlo = polozenie ? [cios && polozenie.flanka ? cios.zrodlo : "", czapla && !polozenie.obok ? czapla.zrodlo : ""].filter(Boolean).join(", ") : "";
+    zaskoczenie = { aktywne: !!polozenie && spelnia(polozenie), bez, zrodlo: zrodlo || wszystkie };
+  }
+  return { polozenie, zaskoczenie, uwagi };
+}
+
+/**
+ * Odsłonienie (Treser, skrypt `odslonienieTowarzysza` właściciela): atak Zwierzęcego Towarzysza z flanki dostaje przycisk
+ * „Nałóż” z efektem nakładanym tej zdolności właściciela (−1 do Obrony trafionego do początku tury właściciela).
+ */
+function dodajOdslonienie(aktor, nakladanie) {
+  if (aktor.type !== "bestia" || !game.actors) return;
+  for (const wl of wlascicieleTowarzysza(uuidSwiata(aktorSwiata(aktor, game.actors)), game.actors.contents)) {
+    for (const s of (wl.system?.skrypty ?? []).filter(x => x.skrypt === "odslonienieTowarzysza")) {
+      const d = daneNakladania(wl, wl.items.get(s.id));
+      if (d && !nakladanie.some(x => x.klucz === d.klucz)) nakladanie.push({ ...d, bron: true, prog: 0 });
+    }
+  }
+}
+
+/**
  * Atak bronią (albo bez broni, gdy `item` = null).
  * @param {Actor} aktor
  * @param {Item|null} item
@@ -318,6 +395,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   if (aktor.maStan("oslepienie") && cele.some(c => c.niesasiedni)) {
     ui.notifications.warn(game.i18n.localize("EL.Uwaga.oslepionyNiesasiedni"));
   }
+  // Położenie żetonów wobec pierwszego celu (flanka, sąsiedztwo, zasięg) i Atak z Zaskoczenia z położenia każdego celu.
+  const { polozenie, zaskoczenie, uwagi } = polozenieAtaku(aktor, item, bron, cele);
   // Najwięcej celów tego ataku (Zamach, Młyn): więcej zaznaczonych tylko ostrzega (śledzi, nie blokuje).
   const limitCelow = limitCelowAtaku({ zamach: aktor.system.walka.zamach, efekty: aktor.system.atuty ?? [], skrypt: zdolnosc?.skrypt ?? "" });
   const miejsce = await new Roll("1d6").evaluate();
@@ -338,13 +417,17 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const wynik = await przeprowadzTest(aktor, {
     tytul: `${zdolnosc?.nazwa ?? game.i18n.localize(koszt === "reakcja" ? "EL.Atak.okazyjny" : "EL.Atak.tytul")}: ${bron.nazwa}`,
     podtytul: cele.length ? cele.map(c => c.nazwa).join(", ") : game.i18n.localize("EL.Karta.brakCelu"),
-    wiersze: [...wierszeAtaku(aktor, item, bron, cele, { okazyjny, zdolnosc }), ...(ulgi.length ? wierszeUlg(aktor, ulgi, koszt) : [])],
+    wiersze: [...wierszeAtaku(aktor, item, bron, cele, { okazyjny, zdolnosc, polozenie, zaskoczenie }), ...(ulgi.length ? wierszeUlg(aktor, ulgi, koszt) : [])],
     szybki, rodzaj: "atak", trudnosc: false,
-    uwaga: !cele.length ? game.i18n.localize("EL.Atak.bezCeluUwaga")
-      : cele.length > limitCelow ? game.i18n.format("EL.Atak.zaDuzoCelow", { ile: cele.length, limit: limitCelow }) : "",
+    uwaga: [!cele.length ? game.i18n.localize("EL.Atak.bezCeluUwaga")
+      : cele.length > limitCelow ? game.i18n.format("EL.Atak.zaDuzoCelow", { ile: cele.length, limit: limitCelow }) : "", ...uwagi].filter(Boolean).join(" "),
     przedRzutem: wybor => {
       for (const w of wybor.wiersze.filter(x => x.aktywne)) {
         if (w.efekt === "plaz") efekty.plaz = true;
+        // Atak z Zaskoczenia: cele, które według mapy nie spełniają warunku, bronią się zwykle.
+        if (w.efekt === "zaskoczenie") cele.forEach((c, i) => { if (!zaskoczenie?.bez?.has(i)) c.zZaskoczenia = true; });
+        // Odsłonienie (Treser): atak towarzysza z flanki daje przycisk „Nałóż” z efektem zdolności właściciela.
+        if (w.etykieta === "EL.Walka.flanka" || w.etykieta === "EL.Walka.polFlanka") dodajOdslonienie(aktor, nakladanie);
         if (w.efekt === "typObrazen") efekty.typ = w.typ;
         efekty.premiaObrazen += w.premiaObrazen ?? 0;
         efekty.premiaBroni += w.premiaBroni ?? 0;
@@ -468,9 +551,19 @@ function wierszeObrony(aktor, reakcja, atakujacy = null, { zaskoczony = false } 
   if (s.modyfikatory.psychiczny) w.push({ etykieta: "EL.Mod.psychiczny", wartosc: s.modyfikatory.psychiczny });
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
   w.push(...wierszeStanow(aktor, ["wszystkie", "obrona"]));
+  // Osaczenie z położenia żetonów (walka/polozenie.mjs): co najmniej 4 przeciwników obok albo atut przeciwnika
+  // (Rzezimieszek, Psubrat). Zaznaczone samo; ze stanem Osaczenie z HUD kara już jest wyżej.
+  if (!aktor.maStan("osaczenie")) {
+    const o = osaczenieObroncy(aktor);
+    if (o?.osaczony) w.push({ etykieta: "EL.Stan.osaczenie.nazwa", wartosc: s.modDomyslne.stany?.osaczenie?.obrona ?? -2,
+      opis: [game.i18n.localize("EL.Walka.zMapy"), o.zrodlo || game.i18n.format("EL.Walka.opisOsaczenia", { ile: o.ile })].join(": ") });
+  }
   // Kości z atutów do każdej obrony albo tylko do tej reakcji; `rodzajBroni`: gdy postać ma założoną taką broń.
+  // Warunki i liczby z położenia postaci (Ławica, Zasłona za towarzyszem: sojusznicy obok).
   const rodzaje = aktor.items.filter(i => i.type === "bron" && i.system.zalozona).flatMap(i => i.system.rodzaje ?? []);
-  w.push(...wierszePuliZAtutow(efektyRzutu(aktor, game.actors), ["obrona", reakcja], puleIPoziomy(s), { rodzaje }));
+  const wlasne = warunkiWlasne(aktor);
+  w.push(...wierszePuliZAtutow(dodajLiczbyPolozenia(wlaczWarunki(efektyRzutu(aktor, game.actors), wlasne.spelnione), wlasne.liczby),
+    ["obrona", reakcja], puleIPoziomy(s), { rodzaje }));
   // Inny atrybut albo osobny test zamiast zwykłej premii Uniku lub Parowania (Zastawa, Wyślizg), do zaznaczenia.
   w.push(...zamianyObrony(s.atuty ?? [], { reakcja, pule: puleAtrybutow(s), atrybutUniku: s.unik?.atrybutRzutu ?? s.unik?.atrybut, parowanie: s.parowanie?.wartosc })
     .map(x => ({ ...x, opis: opisZamianyObrony(x), ...(x.liczba ? { liczba: { ...x.liczba,
@@ -524,11 +617,12 @@ export function minimumObrony(aktor) {
  * Oślepiony atakowany z niesąsiedniego pola i Rozproszony przy ataku (`atak`): jak Zaskoczony (bez Uniku i Parowania,
  * +1 obrażenie).
  */
-export function migawkaObrony(aktor, reakcja, niesasiedni = false, atak = true, atakujacy = "") {
+export function migawkaObrony(aktor, reakcja, niesasiedni = false, atak = true, atakujacy = "", zZaskoczenia = false) {
   return {
     reakcja, pancerz: aktor.system.pancerz.wartosc, odpornosc: aktor.system.odpornosc.wartosc,
     oszolomiony: aktor.maStan("oszolomienie"),
-    zaskoczony: zaskoczonyWObronie({
+    // `zZaskoczenia`: atakujący zaatakował z Zaskoczenia (Cios w Plecy, Przyczajona Czapla).
+    zaskoczony: zZaskoczenia || zaskoczonyWObronie({
       zaskoczenie: aktor.maStan("zaskoczenie"), oslepienie: aktor.maStan("oslepienie"), niesasiedni,
       rozproszenie: aktor.maStan("rozproszenie"), atak
     }),
@@ -578,8 +672,8 @@ function kontraMigawki(aktor) {
 
 /**
  * Przekierowanie (Awanturnik): po udanym Uniku obrońca (cel nr `i`) kieruje atak na przeciwnika, którego wskazał
- * (klawisz T). Karta ataku dostaje nowy cel z tym samym wynikiem ataku, a ten cel broni się jak zwykle. System nie
- * sprawdza, czy przeciwnik sąsiaduje z obrońcą (śledzi, nie blokuje).
+ * (klawisz T). Karta ataku dostaje nowy cel z tym samym wynikiem ataku, a ten cel broni się jak zwykle. Gdy na mapie
+ * przeciwnik nie stoi obok obrońcy, system tylko ostrzega (śledzi, nie blokuje).
  */
 export async function przekierujAtak(message, i) {
   const karta = kartaZWiadomosci(message);
@@ -589,6 +683,7 @@ export async function przekierujAtak(message, i) {
   if (!obronca?.isOwner) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
   const t = [...game.user.targets].find(x => x.actor && ![cel.aktor, karta.aktor].includes(x.actor.uuid));
   if (!t) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.przekierowanieBezCelu"));
+  if (sasiadujaZetony(obronca, t.document.uuid) === false) ui.notifications.warn(game.i18n.format("EL.Uwaga.przekierowanieNieObok", { cel: t.name }));
   const nowy = { token: t.document.uuid, aktor: t.actor.uuid, nazwa: t.name, img: t.document.texture.src,
     niesasiedni: false, odleglosc: null, odsloniecie: 0, obrona: null, zastosowano: {}, przekierowanyOd: cel.nazwa ?? obronca.name };
   await zmienKarte(message, { typ: "zastosowano", cel: i, klucz: "przekierowanie" });
@@ -661,15 +756,16 @@ async function zaplacZaObrone(aktor, reakcja, wiersze = []) {
  * @param {string} o.podtytul        przed czym się broni (podtytuł karty obrony)
  * @param {object} o.odpowiedz       {wiadomosc, cel, spor?}: gdzie Kość Heroizmu obrońcy poprawi wynik
  * @param {boolean} [o.niesasiedni]  atak z niesąsiedniego pola (Oślepienie)
+ * @param {boolean} [o.zZaskoczenia] atak z Zaskoczenia (Cios w Plecy, Przyczajona Czapla): obrońca jak Zaskoczony
  * @param {{token?: string, aktor: string}|null} [o.atakujacy]  kto atakuje (Celna Obrona: Celowanie na nim)
  * @param {boolean} [o.atak]         odpowiedź na atak (false: test sporny, w którym Rozproszenie nie działa)
  * @returns {Promise<object|null>} migawka obrony z sukcesami; null = zamknięte okno albo niedozwolona reakcja
  */
-export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, niesasiedni = false, szybki = false, atakujacy = null, atak = true }) {
+export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, niesasiedni = false, zZaskoczenia = false, szybki = false, atakujacy = null, atak = true }) {
   // Nieprzytomny się nie broni: każda reakcja działa jak „Bez obrony”.
   const nieprzytomny = aktor.maStan("nieprzytomnosc");
   if (nieprzytomny) reakcja = "brak";
-  const migawka = migawkaObrony(aktor, reakcja, niesasiedni, atak, atakujacy?.aktor ?? "");
+  const migawka = migawkaObrony(aktor, reakcja, niesasiedni, atak, atakujacy?.aktor ?? "", zZaskoczenia);
   const zuzywaReakcje = reakcja === "unik" || reakcja === "parowanie";
   if (migawka.zaskoczony && zuzywaReakcje) {
     ui.notifications.warn(game.i18n.localize("EL.Uwaga.zaskoczonyBezReakcji"));
@@ -728,7 +824,7 @@ export async function bronSie(message, i, reakcja, { szybki = false } = {}) {
   const aktor = await fromUuid(cel.aktor);
   if (!aktor?.isOwner) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
   const obrona = await odpowiedzObrona(aktor, reakcja, {
-    podtytul: karta.atak.bron.nazwa, odpowiedz: { wiadomosc: message.id, cel: i }, niesasiedni: cel.niesasiedni, szybki,
+    podtytul: karta.atak.bron.nazwa, odpowiedz: { wiadomosc: message.id, cel: i }, niesasiedni: cel.niesasiedni, zZaskoczenia: !!cel.zZaskoczenia, szybki,
     atakujacy: { token: karta.token ?? "", aktor: karta.aktor }
   });
   if (!obrona) return;

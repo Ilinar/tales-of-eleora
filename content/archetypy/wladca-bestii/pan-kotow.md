@@ -28,6 +28,9 @@ efekty:
     odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 7 – Kocia Flanka: gdy towarzysz stoi obok ciebie, jego atak wręcz jest jak z Pełnej Flanki (z mapy).
+  - skrypt: kociaFlanka
+    odPoziomu: 7
   # Poziom 10 – Kleszcze: ty i towarzysz trafiliście tego samego przeciwnika w turze, wiadomość w czacie o darmowym Skoku.
   - skrypt: kleszcze
     odPoziomu: 10
@@ -76,7 +79,7 @@ Gdy przeciwnik traci przytomność po ataku twoim bądź twojego Towarzysza, mo�
 
 Jeśli Lwi Towarzysz znajduje się na polu sąsiadującym z tobą, jego ataki traktuj tak, jakby atakował z Pełnej Flanki.
 
-*W Foundry: gdy towarzysz sąsiaduje z tobą, zaznacz w jego oknie ataku pozycję „Flanka”.*
+*W Foundry: gdy na mapie żeton Lwiego Towarzysza stoi obok twojego, okno jego ataku zaznacza samo pozycję „Flanka”. Bez żetonów na mapie zaznacz ją sam.*
 
 ## Poziom 8 – Przygotowane Natarcie
 

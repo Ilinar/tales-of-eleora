@@ -14,7 +14,7 @@ import {
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
-  LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci
+  LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia
 } from "../module/config.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
 
@@ -38,7 +38,8 @@ export const POLA = {
   },
   pancerz: { kategoria: { ...wybor(KATEGORIE_PANCERZA), pusty: true }, obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
-  przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" } },
+  przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" },
+    skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true } },
   cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, kosztAkcji: { typ: "koszt" }, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" } },
   // Archetyp i typ: „czasowy” to lista efektów nakładanych na cel, „skrypty” lista skryptów zdolności, a „warunki”
   // lista nazw sytuacji (przełącznik na karcie przy zdolności), każdy wpis z „odPoziomu” (sprawdzCzasowePoziomow,
@@ -348,8 +349,8 @@ function sprawdzEfekty(lista, def = {}) {
         wynik.prog = e.prog;
       }
       if (e.rodzajBroni !== undefined) {
-        if (!["zamianaUmiejetnosci", "pula", "bron"].includes(rodzaj) && !(rodzaj === "poteznyAtak" && wynik.cel === "pelnaSila")) {
-          throw new Error(`${gdzie}: „rodzajBroni” działa tylko przy „stan”, „pula”, „bron”, „zamianaUmiejetnosci” i „poteznyAtak: pelnaSila”`);
+        if (!["zamianaUmiejetnosci", "pula", "bron"].includes(rodzaj) && !(rodzaj === "poteznyAtak" && wynik.cel === "pelnaSila") && !(rodzaj === "statystyka" && wynik.cel === "zasiegWrecz")) {
+          throw new Error(`${gdzie}: „rodzajBroni” działa tylko przy „stan”, „pula”, „bron”, „zamianaUmiejetnosci”, „poteznyAtak: pelnaSila” i „statystyka: zasiegWrecz”`);
         }
         if (rodzaj === "pula" && !maRodzajBroniPuli(wynik)) throw new Error(`${gdzie}: „rodzajBroni” nie działa przy „pula: ${wynik.cel}”: ten rzut nie jest atakiem ani obroną`);
         if (rodzaj !== "zamianaUmiejetnosci") wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
@@ -420,8 +421,8 @@ function sprawdzEfekty(lista, def = {}) {
         throw new Error(`${gdzie}: „zaKazde” działa tylko przy „pula”, „statystyka” i przy „bron: ${ZA_KAZDE_BRONI.join("|")}”`);
       }
       // Stała premia nie ma okna do wpisania liczby: tylko liczba, którą system zna sam.
-      if (zaKazdeTylkoZPamieci(wynik) && !LICZNIKI_ZDARZEN[e.zaKazde]) {
-        throw new Error(`${gdzie}: przy „statystyka” w „zaKazde” podaj liczbę, którą system liczy sam: ${Object.keys(LICZNIKI_ZDARZEN).join(", ")}`);
+      if (zaKazdeTylkoZPamieci(wynik) && (!LICZNIKI_ZDARZEN[e.zaKazde] || LICZNIKI_ZDARZEN[e.zaKazde].polozenie)) {
+        throw new Error(`${gdzie}: przy „statystyka” w „zaKazde” podaj liczbę, którą system liczy sam z karty: ${Object.keys(LICZNIKI_ZDARZEN).filter(k => !LICZNIKI_ZDARZEN[k].polozenie).join(", ")} (liczby z mapy działają tylko przy kościach i broni)`);
       }
       if (!e.zaKazde) throw new Error(`${gdzie}: przy „coIle” podaj też „zaKazde”: co się liczy, np. „metry Szarży”`);
       if (e.naPoziom !== undefined) throw new Error(`${gdzie}: „zaKazde” i „naPoziom” nie działają razem`);
@@ -444,6 +445,9 @@ function sprawdzEfekty(lista, def = {}) {
       if (wynik.zawsze !== false) throw new Error(`${gdzie}: „gdy” działa tylko razem z „zawsze: false”`);
       if (WARUNKI_GDY[e.gdy].cel && !maGdyCelu(wynik)) {
         throw new Error(`${gdzie}: „gdy: ${e.gdy}” sprawdza cel ataku, więc działa tylko przy efektach okna ataku (pula poza obroną, bron, stan, obrazenia, celowanie)`);
+      }
+      if (WARUNKI_GDY[e.gdy].polozenie && !maGdyPolozenia(wynik)) {
+        throw new Error(`${gdzie}: „gdy: ${e.gdy}” sprawdza położenie żetonów w oknie rzutu, więc działa tylko przy „pula”, „bron”, „stan”, „obrazenia” i Celowaniu w ataku`);
       }
       wynik.gdy = e.gdy;
     }

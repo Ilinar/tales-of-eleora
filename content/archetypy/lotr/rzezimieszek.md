@@ -21,6 +21,12 @@ czasowy:
       - stan: zmeczenie
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 8 – Osaczenie: przeciwnik, przy którym stoisz na Pełnej Flance, jest Osaczony (−2 do jego Obrony).
+  - skrypt: osaczenieZFlanki
+    odPoziomu: 8
+  # Poziom 10 – Dziura w całym: przeciwnik obok ciebie jest w Pełni Flankowany, także bez sojusznika.
+  - skrypt: dziuraWCalym
+    odPoziomu: 10
   # Poziom 9 – Wystawienie: trafienie Atakiem Okazyjnym daje innym przycisk Ataku Okazyjnego na trafionego.
   - skrypt: wystawienie
     odPoziomu: 9
@@ -66,12 +72,16 @@ Gdy pierwszy raz w turze użyjesz Mirażu, jesteś traktowany tak, jakbyś wykon
 
 Gdy znajdujesz się na Pełnej Flance, flankowany przeciwnik zostaje Osaczony.
 
+*W Foundry: gdy na mapie stoisz przy przeciwniku, a twój uzbrojony sojusznik stoi naprzeciw ciebie (Pełna Flanka), okno obrony tego przeciwnika ma zaznaczoną karę Osaczenia (2 kości mniej). Z Dziurą w całym wystarczy, że stoisz obok niego. Bez żetonów na mapie nałóż mu stan Osaczenie ręcznie (HUD żetonu).*
+
 ## Poziom 9 – Wystawienie
 
 > Zawsze gdy trafisz przeciwnika Atakiem Okazyjnym, prowokuje on Ataki Okazyjne wszystkich sąsiadujących z nim postaci.
 
-*W Foundry: gdy twój Atak Okazyjny trafi, karta ataku ma przy trafionym przycisk „Atak Okazyjny” z jego imieniem. Przycisk widzą wszyscy gracze: kliknij go, mając zaznaczony swój żeton (albo bez zaznaczenia, wtedy działa twoja postać), a otworzy się okno Ataku Okazyjnego na tego przeciwnika, które zużywa Reakcję. Tego, kto stoi obok przeciwnika, system nie sprawdza.*
+*W Foundry: gdy twój Atak Okazyjny trafi, karta ataku ma przy trafionym przycisk „Atak Okazyjny” z jego imieniem. Przycisk widzą wszyscy gracze: kliknij go, mając zaznaczony swój żeton (albo bez zaznaczenia, wtedy działa twoja postać), a otworzy się okno Ataku Okazyjnego na tego przeciwnika, które zużywa Reakcję. Gdy żetony stoją na mapie, a przeciwnik jest poza zasięgiem twojej broni, okno ataku o tym ostrzega.*
 
 ## Poziom 10 – Dziura w całym
 
 Od tej pory przeciwnicy, z którymi sąsiadujesz, są traktowani tak, jakby byli w Pełni Flankowani – nawet jeśli twoi sojusznicy nie znajdują się na flance lub nikt inny nie stoi obok nich.
+
+*W Foundry: gdy na mapie atakujesz wręcz przeciwnika, który stoi obok ciebie, okno ataku zaznacza samo pozycję „Flanka”. Atuty, które liczą flankowanych przeciwników (W Ogniu Walki, Wszystko pod kontrolą), liczą wtedy każdego przeciwnika obok ciebie. Bez żetonów na mapie zaznacz „Flanka” sam.*

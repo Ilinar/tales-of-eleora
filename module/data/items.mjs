@@ -135,6 +135,7 @@ export class PrzedmiotData extends foundry.abstract.TypeDataModel {
       ilosc: liczba(1, { min: 0 }),
       splendor: liczba(0),
       efekty: efekty(),                         // działają, gdy przedmiot jest noszony (rules/atuty.mjs, dzialaPrzedmiot)
+      skrypt: tekst(),                          // klucz z config.SKRYPTY_ATUTOW, gdy przedmiot jest noszony (Trofeum z Wilka)
       aktywna: new f.BooleanField({ initial: true }),  // noszony
       stale: new f.BooleanField({ initial: false })    // działa zawsze, bez przełącznika (trofeum z narodzin)
     };

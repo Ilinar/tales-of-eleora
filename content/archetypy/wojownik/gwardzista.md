@@ -2,10 +2,24 @@
 typ: typ
 nazwa: Gwardzista
 archetyp: Wojownik
+# Efekty zdolności (odPoziomu: poziom zdolności).
+efekty:
+  # Poziom 1 – Druga linia: +1 kość do Ataku bronią białą za każdy metr między tobą a celem (z mapy albo wpisany).
+  - pula: atak
+    wartosc: 1
+    atak: wrecz
+    zaKazde: metryDoCelu
+    odPoziomu: 1
+  # Poziom 10 – Daleki Zasięg: zasięg broni białej +1 m.
+  - statystyka: zasiegWrecz
+    wartosc: 1
+    odPoziomu: 10
 ---
 ## Poziom 1 – Druga linia
 
 Za każdy metr między tobą a twoim przeciwnikiem dodaj 1 do swojej puli Ataku. Ten bonus dotyczy tylko broni białej.
+
+*W Foundry: okno ataku bronią białą ma pozycję „Druga linia” z liczbą metrów między tobą a celem i dodaje tyle kości. Gdy żetony stoją na mapie, system liczy puste pola między wami (cel na sąsiednim polu to 0 m). Bez żetonów na mapie wpisz liczbę sam. Liczbę możesz poprawić w oknie.*
 
 ## Poziom 2 – Mam cię!
 
@@ -43,3 +57,5 @@ Gdy używasz Przyjęcia, twoje Ataki Okazyjne otrzymują Redukcję Pancerza rów
 ## Poziom 10 – Daleki Zasięg
 
 W twoich rękach broń biała ma o jeden metr zasięgu więcej.
+
+*W Foundry: gdy żetony stoją na mapie, okno ataku bronią białą ostrzega, jeśli cel stoi dalej niż zasięg broni; ten zasięg jest o 1 m większy. Zasięg zapisany przy broni się nie zmienia.*

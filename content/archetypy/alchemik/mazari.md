@@ -10,6 +10,18 @@ efekty:
     opis: Po użyciu maści albo mikstury.
     droga: Baran
     odPoziomu: 1
+  # Czapla, poziom 3 – Szyja Czapli: zasięg broni białej +1 m po aktywacji tatuażu, do akcji Ruchu (przełącznik przy zdolności).
+  - statystyka: zasiegWrecz
+    wartosc: 1
+    zawsze: false
+    droga: Czapla
+    odPoziomu: 3
+  # Skorpion, poziom 5 – Natura Skorpiona: przy ataku z Pełnej Flanki +1 obrażenie za każdą dawkę trucizny na broni (liczbę wpisuje gracz).
+  - bron: obrazenia
+    wartosc: 1
+    zaKazde: dawki trucizny na broni lub dłoni (Pełna Flanka)
+    droga: Skorpion
+    odPoziomu: 5
   # Czapla, poziom 10 – Majestat Czapli: Intelekt do puli Ataku, gdy tatuaż jest aktywny.
   - pula: atak
     wartosc: 1
@@ -108,6 +120,9 @@ efekty:
     odPoziomu: 7
 # Nazwy sytuacji: przełącznik przy zdolności na karcie włącza jej efekty z „zawsze: false”.
 warunki:
+  - warunek: tatuaż aktywny, bez akcji Ruchu od tej pory
+    droga: Czapla
+    odPoziomu: 3
   - warunek: pod działaniem maści
     droga: Rak
     odPoziomu: 1
@@ -119,6 +134,10 @@ warunki:
     odPoziomu: 3
 # Skrypty zdolności dróg Mazari (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Czapla, poziom 7 – Przyczajona Czapla: atak wręcz na przeciwnika, który nie stoi obok, to atak z Zaskoczenia.
+  - skrypt: przyczajonaCzapla
+    droga: Czapla
+    odPoziomu: 7
   # Salamandra, poziom 1 – Tatuaż: natarcie ciała Oliwą (pozycja na liście akcji, jak atut Tatuaż Mazari: Salamandra).
   - skrypt: salamandra
     droga: Salamandra
@@ -222,6 +241,8 @@ Zawsze gdy używasz dowolnego preparatu alchemicznego, do końca tury twoje atak
 
 Zawsze gdy aktywujesz Tatuaż Czapli, zasięg twoich Ataków i Ataków Okazyjnych rośnie o 1 metr – ten bonus utrzymuje się do momentu wykonania akcji Ruchu.
 
+*W Foundry: po aktywacji tatuażu zaznacz przy zdolności w zakładce Archetyp „tatuaż aktywny, bez akcji Ruchu od tej pory”, a po akcji Ruchu odznacz. Wtedy, gdy żetony stoją na mapie, okno ataku ostrzega o celu poza zasięgiem broni dopiero o 1 m dalej.*
+
 ### Poziom 5 – Jedno Kłucie
 
 > **Jedno Kłucie **(akcja Ataku)
@@ -232,6 +253,8 @@ Zawsze gdy aktywujesz Tatuaż Czapli, zasięg twoich Ataków i Ataków Okazyjnyc
 ### Poziom 7 – Przyczajona Czapla
 
 Twoje Ataki na przeciwników, z którymi nie sąsiadujesz, są Atakami z Zaskoczenia
+
+*W Foundry: okno ataku wręcz ma pozycję „Atak z Zaskoczenia”. Gdy na mapie cel nie stoi obok ciebie (sięgasz go dłuższą bronią), pozycja jest zaznaczona sama, a cel broni się jak Zaskoczony: bez Uniku i Parowania, a trafienie zadaje 1 obrażenie więcej. Ataków dystansowych system tak nie liczy. Bez żetonów na mapie zaznacz ją sam.*
 
 ### Poziom 10 – Majestat Czapli
 
@@ -329,6 +352,8 @@ Twoje trafienia za pomocą gołych dłoni aktywują dwie dawki trucizny zamiast 
 ### Poziom 5 – Natura Skorpiona
 
 Gdy flankujesz przeciwnika (z Pełnej Flanki), twoje ataki zadają dodatkowe obrażenia równe liczbie dawek trucizny nałożonych na używaną broń lub dłoń.
+
+*W Foundry: okno ataku ma pozycję „Natura Skorpiona”. Przy ataku z Pełnej Flanki (gdy żetony stoją na mapie, okno zaznacza wtedy samo pozycję „Flanka”) wpisz w niej liczbę dawek trucizny na broni albo dłoni, a obrażenia wzrosną o tyle. System nie liczy dawek.*
 
 ### Poziom 7 – Żądło
 

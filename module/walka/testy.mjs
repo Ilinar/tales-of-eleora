@@ -5,11 +5,13 @@ import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { rzucPula } from "./rzut.mjs";
 import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, puleIPoziomy, wierszeHartuZAtutow, karaHartu, zamianyUmiejetnosciZAtutow,
-  wierszeTrudnosciZAtutow, trudnoscPoAtutach, napisTrudnosci, karaCiemnosci } from "../rules/atuty.mjs";
+  wierszeTrudnosciZAtutow, trudnoscPoAtutach, napisTrudnosci, karaCiemnosci, wlaczWarunki } from "../rules/atuty.mjs";
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
 import { odnowPoOdpoczynku } from "../rules/heroizm.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { efektyRzutu } from "../rules/towarzysze.mjs";
+import { dodajLiczbyPolozenia } from "../rules/polozenie.mjs";
+import { warunkiWlasne } from "./polozenie.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
 export function modGrupy(aktor, atrybut) {
@@ -52,7 +54,10 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
   }
   const pule = puleAtrybutow(s);
   // U bestii także efekty właścicieli dla Zwierzęcego Towarzysza (Wyczucie Sterowania: Sterowanie do Biegania).
-  wiersze.push(...wierszePuliZAtutow(efektyRzutu(aktor, game.actors), ["test", atrybut, umiejetnosc].filter(Boolean), puleIPoziomy(s)));
+  // Warunki z położenia żetonu (Nogi za pas: przeciwnik obok) zaznaczają pozycję same.
+  const wlasne = warunkiWlasne(aktor);
+  wiersze.push(...wierszePuliZAtutow(dodajLiczbyPolozenia(wlaczWarunki(efektyRzutu(aktor, game.actors), wlasne.spelnione), wlasne.liczby),
+    ["test", atrybut, umiejetnosc].filter(Boolean), puleIPoziomy(s)));
   if (umiejetnosc) {
     wiersze.push(...wierszeZamianyAtrybutu(s.atuty ?? [], { umiejetnosc, atrybut, pule }));
     wiersze.push(...wierszeZamianyUmiejetnosci(aktor, { umiejetnosc, atrybut }));

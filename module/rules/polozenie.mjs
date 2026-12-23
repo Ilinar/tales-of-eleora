@@ -1,0 +1,199 @@
+/**
+ * Położenie żetonów na mapie (podręcznik, „Walka”: sąsiedztwo, Flankowanie, Osaczenie, zasięg broni). Bez globali
+ * Foundry: żeton to prostokąt w polach siatki `{x, y, w, h}` (lewy górny róg i rozmiar), a siatka to
+ * `{typ, metryNaPole}`. Klej z Foundry jest w walka/polozenie.mjs.
+ *
+ * - Siatka kwadratowa (`kwadrat`): sąsiednie są pola stykające się bokiem albo rogiem; odległość liczy się w polach
+ *   po skosie tak samo jak prosto (pole obok = 1, przez jedno puste pole = 2).
+ * - Bez siatki (`brak`) i siatka heksagonalna (`heks`): odległość od środków żetonów (dla większych żetonów pomniejszona
+ *   o ich rozmiar), sąsiednie są żetony bliżej niż 1,5 pola, a flanka liczy się z kąta.
+ */
+
+import { LICZNIKI_ZDARZEN } from "../config.mjs";
+
+export const SIATKA_KWADRATOWA = "kwadrat";
+
+/** Najmniej przeciwników na sąsiednich polach, żeby postać była Osaczona (podręcznik, „Osaczenie”). */
+export const PROG_OSACZENIA = 4;
+
+/**
+ * „Za każdy metr między tobą a twoim przeciwnikiem” (Druga linia): liczymy puste pola między żetonami, więc przeciwnik
+ * obok to 0 m, a przez jedno pole 1 m. Zmiana na `false` liczy pełną odległość (przeciwnik obok = 1 m).
+ */
+export const METRY_MIEDZY_BEZ_POLA = true;
+
+/** Bez siatki: żetony bliżej niż tyle pól (od środków, po odjęciu rozmiaru) sąsiadują; pole po skosie (1,41) też. */
+const SASIEDZTWO_BEZ_SIATKI = 1.5;
+
+/** Kąty flanki bez siatki: naprzeciw atakującego ±22,5° to Pełna Flanka, dalej do ±67,5° Półflanka (jak na kratce). */
+const KAT_PELNEJ = 157.5, KAT_POL = 112.5;
+
+const n = v => Number(v) || 0;
+const kwadrat = siatka => (siatka?.typ ?? SIATKA_KWADRATOWA) === SIATKA_KWADRATOWA;
+const srodek = t => ({ x: n(t.x) + Math.max(1, n(t.w)) / 2, y: n(t.y) + Math.max(1, n(t.h)) / 2 });
+/** Prostokąt na kratce: zaokrąglony do całych pól, rozmiar co najmniej 1. */
+const naKratce = t => ({ x: Math.round(n(t.x)), y: Math.round(n(t.y)), w: Math.max(1, Math.round(n(t.w) || 1)), h: Math.max(1, Math.round(n(t.h) || 1)) });
+
+/**
+ * Odległość dwóch żetonów w polach. Kratka: najmniejsza liczba kroków (także po skosie) z pola jednego żetonu na pole
+ * drugiego; żetony obok siebie to 1, nakładające się 0. Bez siatki: odległość środków pomniejszona o rozmiar żetonów.
+ * @param {{x:number, y:number, w:number, h:number}} a
+ * @param {{x:number, y:number, w:number, h:number}} b
+ * @param {{typ?: string}} [siatka]
+ */
+export function odleglosc(a, b, siatka = {}) {
+  if (kwadrat(siatka)) {
+    const p = naKratce(a), q = naKratce(b);
+    const dx = Math.max(q.x - (p.x + p.w), p.x - (q.x + q.w));
+    const dy = Math.max(q.y - (p.y + p.h), p.y - (q.y + q.h));
+    if (dx < 0 && dy < 0) return 0;
+    return Math.max(dx, dy, 0) + 1;
+  }
+  const sa = srodek(a), sb = srodek(b);
+  const os = (d, r1, r2) => Math.max(0, Math.abs(d) - (Math.max(1, n(r1)) - 1) / 2 - (Math.max(1, n(r2)) - 1) / 2);
+  return Math.hypot(os(sa.x - sb.x, a.w, b.w), os(sa.y - sb.y, a.h, b.h));
+}
+
+/** Czy żetony sąsiadują (stoją na sąsiednich polach albo się nakładają). */
+export const sasiaduja = (a, b, siatka = {}) => kwadrat(siatka) ? odleglosc(a, b, siatka) <= 1 : odleglosc(a, b, siatka) < SASIEDZTWO_BEZ_SIATKI;
+
+/** Pola na metry (zwykle 1 pole = 1 m; skalę podaje scena). */
+export const naMetry = (pola, siatka = {}) => n(pola) * (n(siatka.metryNaPole) || 1);
+
+/** Metry między żetonami dla „za każdy metr między tobą a przeciwnikiem” (METRY_MIEDZY_BEZ_POLA). */
+export function metryMiedzy(a, b, siatka = {}) {
+  const pola = odleglosc(a, b, siatka);
+  return Math.max(0, Math.round(naMetry(METRY_MIEDZY_BEZ_POLA ? pola - 1 : pola, siatka) * 10) / 10);
+}
+
+/**
+ * Zasięg broni w metrach z pola `zasieg` (tekst, np. „1”, „2”, „3 m”): pierwsza liczba; null bez liczby.
+ * @param {string|number} tekst
+ */
+export function zasiegBroni(tekst) {
+  const m = String(tekst ?? "").replace(",", ".").match(/\d+(\.\d+)?/);
+  return m ? Number(m[0]) : null;
+}
+
+/**
+ * Czy cel jest w zasięgu broni białej: odległość w polach razy metry na pole nie większa niż zasięg.
+ * Bez siatki z zapasem pół pola (żetony rzadko stoją dokładnie co pole).
+ * @param {number} zasieg  metry (zasięg broni z premiami)
+ */
+export function wZasiegu(a, b, zasieg, siatka = {}) {
+  const pola = odleglosc(a, b, siatka);
+  const zapas = kwadrat(siatka) ? 0 : 0.5;
+  return naMetry(pola, siatka) <= n(zasieg) + naMetry(zapas, siatka) + 1e-6;
+}
+
+/**
+ * Premia do zasięgu broni białej z efektów `statystyka: zasiegWrecz` (Daleki Zasięg, Ciężka Kawaleria, Szyja Czapli).
+ * Efekt z `rodzajBroni` działa tylko przy broni tego rodzaju; `zawsze: false` tylko przy włączonej sytuacji na karcie.
+ * @param {object[]} efekty  efekty postaci (system.atuty)
+ * @param {string[]} rodzaje  rodzaje broni ataku
+ */
+export function zasiegZAtutow(efekty = [], rodzaje = []) {
+  return efekty.filter(e => e.rodzaj === "statystyka" && e.cel === "zasiegWrecz" && e.zawsze !== false)
+    .filter(e => !e.rodzajBroni || rodzaje.includes(e.rodzajBroni))
+    .reduce((s, e) => s + n(e.wartosc), 0);
+}
+
+/** Lepsza z dwóch flank: Pełna przed Półflanką przed żadną. */
+export const lepszaFlanka = (a, b) => (a === "pelna" || b === "pelna") ? "pelna" : (a === "pol" || b === "pol") ? "pol" : null;
+
+/**
+ * Pola Pełnej Flanki i Półflanki wokół celu na kratce. Pełna Flanka to pole przy celu w „centralnym punkcie
+ * naprzeciwko” atakującego: odbijamy środek atakującego względem środka celu i bierzemy najbliższe pole wokół celu
+ * (przy remisie każde z najbliższych). Półflanka to pola wokół celu, które stykają się bokiem z polem Pełnej Flanki.
+ * @returns {{pelna: {x:number, y:number}[], pol: {x:number, y:number}[]}}
+ */
+export function polaFlanki(atak, cel) {
+  const c = naKratce(cel);
+  const sc = srodek(c), sa = srodek(atak);
+  if (Math.abs(sa.x - sc.x) < 1e-6 && Math.abs(sa.y - sc.y) < 1e-6) return { pelna: [], pol: [] };
+  const px = 2 * sc.x - sa.x, py = 2 * sc.y - sa.y;
+  const wokol = [];
+  for (let i = c.x - 1; i <= c.x + c.w; i++) {
+    for (let j = c.y - 1; j <= c.y + c.h; j++) {
+      if (i >= c.x && i < c.x + c.w && j >= c.y && j < c.y + c.h) continue;
+      wokol.push({ x: i, y: j, d: Math.hypot(i + 0.5 - px, j + 0.5 - py) });
+    }
+  }
+  const min = Math.min(...wokol.map(p => p.d));
+  const pelna = wokol.filter(p => p.d <= min + 1e-6);
+  const pol = wokol.filter(p => !pelna.includes(p) && pelna.some(f => Math.abs(f.x - p.x) + Math.abs(f.y - p.y) === 1));
+  const bezD = l => l.map(({ x, y }) => ({ x, y }));
+  return { pelna: bezD(pelna), pol: bezD(pol) };
+}
+
+/** Czy żeton zajmuje to pole kratki. */
+const zajmuje = (t, p) => {
+  const r = naKratce(t);
+  return p.x >= r.x && p.x < r.x + r.w && p.y >= r.y && p.y < r.y + r.h;
+};
+
+/** Kąt (stopnie) między kierunkami od środka celu do dwóch żetonów. */
+function kat(cel, a, b) {
+  const s = srodek(cel), sa = srodek(a), sb = srodek(b);
+  const ax = sa.x - s.x, ay = sa.y - s.y, bx = sb.x - s.x, by = sb.y - s.y;
+  const d = Math.hypot(ax, ay) * Math.hypot(bx, by);
+  if (!d) return 0;
+  return Math.acos(Math.max(-1, Math.min(1, (ax * bx + ay * by) / d))) * 180 / Math.PI;
+}
+
+/**
+ * Flanka atakującego na celu (podręcznik, „Flankowanie”): sojusznik po drugiej stronie celu. Pełna Flanka, gdy stoi
+ * w centralnym punkcie naprzeciwko atakującego, Półflanka, gdy na polu obok niego. Sojusznik musi stać przy celu;
+ * to, że ma dobytą broń białą i jest przytomny, sprawdza ten, kto podaje listę.
+ * @param {object} atak  żeton atakującego
+ * @param {object} cel   żeton celu
+ * @param {object[]} sojusznicy  żetony sojuszników atakującego (bez niego samego)
+ * @returns {{rodzaj: "pelna"|"pol"|null, ktory: number}}  `ktory`: indeks sojusznika, który daje flankę (−1 bez flanki)
+ */
+export function flanka(atak, cel, sojusznicy = [], siatka = {}) {
+  let wynik = { rodzaj: null, ktory: -1 };
+  const lepszy = (rodzaj, i) => { if (lepszaFlanka(rodzaj, wynik.rodzaj) !== wynik.rodzaj) wynik = { rodzaj, ktory: i }; };
+  if (kwadrat(siatka)) {
+    const { pelna, pol } = polaFlanki(atak, cel);
+    sojusznicy.forEach((s, i) => {
+      if (pelna.some(p => zajmuje(s, p))) lepszy("pelna", i);
+      else if (pol.some(p => zajmuje(s, p))) lepszy("pol", i);
+    });
+    return wynik;
+  }
+  sojusznicy.forEach((s, i) => {
+    if (!sasiaduja(s, cel, siatka)) return;
+    const k = kat(cel, atak, s);
+    if (k >= KAT_PELNEJ) lepszy("pelna", i);
+    else if (k >= KAT_POL) lepszy("pol", i);
+  });
+  return wynik;
+}
+
+/** Ile z podanych żetonów sąsiaduje z tym żetonem. */
+export const ileObok = (t, inni = [], siatka = {}) => inni.filter(x => sasiaduja(t, x, siatka)).length;
+
+/**
+ * Osaczenie (podręcznik, „Osaczenie”): co najmniej `prog` przeciwników na sąsiednich polach.
+ * @returns {{osaczony: boolean, ile: number}}
+ */
+export function osaczenie(cel, przeciwnicy = [], siatka = {}, prog = PROG_OSACZENIA) {
+  const ile = ileObok(cel, przeciwnicy, siatka);
+  return { osaczony: ile >= prog, ile };
+}
+
+/**
+ * Ilu przeciwników postać flankuje: stoi przy przeciwniku, a któryś z jej sojuszników jest na Pełnej Flance albo
+ * Półflance (W Ogniu Walki, Wszystko pod kontrolą).
+ */
+export const ileFlankowanych = (ja, przeciwnicy = [], sojusznicy = [], siatka = {}) =>
+  przeciwnicy.filter(p => sasiaduja(ja, p, siatka) && flanka(ja, p, sojusznicy, siatka).rodzaj).length;
+
+/**
+ * Liczby z położenia dla `zaKazde` (LICZNIKI_ZDARZEN z polem `polozenie`): okno rzutu wpisuje je samo. Inne liczby
+ * (z pamięci walki) zostają bez zmian; brak liczby w `liczby` (np. walka bez mapy) zostawia liczbę do wpisania.
+ * @param {object[]} efekty
+ * @param {Record<string, number>} liczby  np. { metryDoCelu: 2, sojusznicyObok: 1 }
+ */
+export const dodajLiczbyPolozenia = (efekty = [], liczby = {}) =>
+  efekty.map(e => LICZNIKI_ZDARZEN[e.zaKazde]?.polozenie && Number.isFinite(liczby[e.zaKazde]) ? { ...e, ile: Math.max(0, Math.floor(liczby[e.zaKazde])) } : e);

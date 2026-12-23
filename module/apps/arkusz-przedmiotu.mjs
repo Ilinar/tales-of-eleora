@@ -1,7 +1,7 @@
 /** Arkusz przedmiotu: broń, pancerz, tarcza, przedmiot, cecha, zdolność, archetyp, typ, plemię, stan (jeden szablon z sekcjami zależnymi od typu). */
 import {
   SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO
 } from "../config.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
@@ -88,7 +88,8 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       opcjeNaPoziom: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta), ...(e.rodzaj === "pula" ? opcje(UMIEJETNOSCI, v => v.etykieta) : {}),
         ...(nakladany && ["statystyka", "pula"].includes(e.rodzaj) ? opcje(WARTOSCI_UZYWAJACEGO, v => v.etykieta) : {}) },
       // Kości do puli i pełna Siła Potężnego Ataku tylko przy broni tego rodzaju; próg Celowania przy „zużywa Celowanie”.
-      maRodzajBroni: maRodzajBroniPuli(e) || e.rodzaj === "bron" || (e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila"),
+      maRodzajBroni: maRodzajBroniPuli(e) || e.rodzaj === "bron" || (e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila")
+        || (e.rodzaj === "statystyka" && e.cel === "zasiegWrecz"),
       maProgCelowania: e.rodzaj === "pula" && e.atak === "celowanie",
       maTyp: e.rodzaj === "obrazenia" || e.rodzaj === "stan",
       // Przy stanie pusty typ znaczy „obrażenia każdego typu”, przy zmianie typu obrażeń: „brak”.
@@ -114,7 +115,7 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       // Ulga kosztu: tylko warunki pamięci walki (po Przygotowaniu…).
       maGdy: maZawsze(e, { cecha }) && e.zawsze === false,
       opcjeGdy: { "": game.i18n.localize("EL.Atut.gdy.brak"),
-        ...Object.fromEntries(Object.entries(WARUNKI_GDY).filter(([, w]) => (!w.cel || maGdyCelu(e)) && (e.rodzaj !== "ulga" || w.pamiec))
+        ...Object.fromEntries(Object.entries(WARUNKI_GDY).filter(([, w]) => (!w.cel || maGdyCelu(e)) && (!w.polozenie || maGdyPolozenia(e)) && (e.rodzaj !== "ulga" || w.pamiec))
           .map(([k, w]) => [k, game.i18n.localize(w.etykieta)])) },
       // Tylko efekt nakładany na cel może rosnąć z wynikiem, i tylko wtedy, gdy ma liczbę.
       maRosnie: nakladany && !bezLiczby
@@ -309,13 +310,15 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       // Pola stanu po trafieniu są ukryte przy innych rodzajach.
       if (e.rodzaj !== "stan") e.coIlePrzebic = 0;
       if (e.rodzaj !== "stan" && !(e.rodzaj === "pula" && e.atak === "celowanie")) e.prog = 0;
-      if (!["stan", "zamianaUmiejetnosci", "pula", "bron"].includes(e.rodzaj) && !(e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila")) e.rodzajBroni = "";
+      if (!["stan", "zamianaUmiejetnosci", "pula", "bron"].includes(e.rodzaj) && !(e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila")
+        && !(e.rodzaj === "statystyka" && e.cel === "zasiegWrecz")) e.rodzajBroni = "";
       if (e.rodzaj === "pula" && !maRodzajBroniPuli(e)) e.rodzajBroni = "";
       if (e.rodzaj !== "zamianaUmiejetnosci") e.nazwaBroni = "";
       if (!["zamiana", "zamianaUmiejetnosci"].includes(e.rodzaj)) e.atrybut = "";
       if (e.rodzaj !== "darmowe" || !ZASOBY[e.zasob]) e.zasob = "";
       // Automatyczny warunek tylko przy odznaczonym „zawsze”, a warunek celu tylko przy efektach okna ataku.
-      if (e.zawsze !== false || !WARUNKI_GDY[e.gdy] || (WARUNKI_GDY[e.gdy].cel && !maGdyCelu(e))) e.gdy = "";
+      if (e.zawsze !== false || !WARUNKI_GDY[e.gdy] || (WARUNKI_GDY[e.gdy].cel && !maGdyCelu(e))
+        || (WARUNKI_GDY[e.gdy].polozenie && !maGdyPolozenia(e))) e.gdy = "";
       if (e.rodzaj !== "zamianaUmiejetnosci" && !(e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel))
         && !(e.rodzaj === "darmowe" && DARMOWE_DZIALANIA[e.cel]?.wywolanie === "okrzyk")) e.umiejetnosc = "";
       // Koszt: Komenda (pusty = Akcja) albo ulga (pusty = darmowa); okres i nazwa ulgi tylko tam, gdzie są pola.

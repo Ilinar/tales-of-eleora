@@ -1267,8 +1267,8 @@ test("automatyczne warunki (pole „gdy”): Szał włącza premię, Unieruchomi
   assert.equal(maGdyCelu({ rodzaj: "pula", cel: "obrona" }), false);
   assert.equal(maGdyCelu({ rodzaj: "statystyka", cel: "pancerz" }), false);
   assert.deepEqual(Object.keys(WARUNKI_GDY).slice(0, 8), ["szal", "celPowalony", "celUnieruchomiony", "celKrwawi", "celZaskoczony", "celBestia", "celCelowanie", "zaslona"]);
-  // Pozostałe warunki sprawdza pamięć walki (test/pamiec-zdarzen.test.mjs).
-  assert.ok(Object.values(WARUNKI_GDY).slice(8).every(w => w.pamiec));
+  // Pozostałe warunki sprawdza pamięć walki (test/pamiec-zdarzen.test.mjs) albo położenie żetonów (test/polozenie.test.mjs).
+  assert.ok(Object.values(WARUNKI_GDY).slice(8).every(w => w.pamiec || w.polozenie));
 });
 
 import { celeZamachu, premiaDrugiegoCelu, limitCelowAtaku } from "../module/rules/atuty.mjs";

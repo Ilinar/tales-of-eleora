@@ -59,8 +59,11 @@ async function znajdzObronce(karta, message, odpowiedz) {
 const stanZKarty = (odpowiedz, aktor) =>
   (aktor.uuid === odpowiedz.aktor && odpowiedz.obronca) || stanObroncy(aktor, odpowiedz.reakcja ?? "obrona");
 
-/** Zaskoczony, także jako Oślepiony atakowany z niesąsiedniego pola (zależy od ataku, nie od rzutu obrony). */
-const zaskoczony = (stan, cel) => stan.migawka.zaskoczony || (stan.oslepiony && !!cel?.niesasiedni);
+/**
+ * Zaskoczony, także jako Oślepiony atakowany z niesąsiedniego pola i cel Ataku z Zaskoczenia (Cios w Plecy, Przyczajona
+ * Czapla). Zależy od ataku, nie od rzutu obrony.
+ */
+const zaskoczony = (stan, cel) => stan.migawka.zaskoczony || (stan.oslepiony && !!cel?.niesasiedni) || !!cel?.zZaskoczenia;
 
 /** Ustal obrońcę i jego miejsce na karcie. `uwaga`: klucz komunikatu, gdy rzutów nie wolno połączyć. */
 async function ustalObrone(karta, message, odpowiedz) {

@@ -14,12 +14,22 @@ czasowy:
         wartosc: 1
         naPoziom: zaslona
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+# Nazwy sytuacji: przełącznik przy zdolności na karcie włącza jej efekty z „zawsze: false”.
+warunki:
+  - warunek: dosiadasz Wierzchowca
+    odPoziomu: 10
 skrypty:
   # Poziom 4 – Osłanianie: po Zasłonie przycisk „Nałóż” z efektem tego poziomu.
   - skrypt: poZaslonie
     odPoziomu: 4
 # Efekty zdolności (odPoziomu: poziom zdolności).
 efekty:
+  # Poziom 10 – Ciężka Kawaleria: zasięg broni kawaleryjskiej +1 m, gdy dosiadasz Wierzchowca (przełącznik przy zdolności).
+  - statystyka: zasiegWrecz
+    wartosc: 1
+    rodzajBroni: kawaleryjska
+    zawsze: false
+    odPoziomu: 10
   # Poziom 9 – Morderczy Impet: przy ataku na cel z twoim Celowaniem +1 przebicia Pancerza za każdy metr w tej turze.
   - bron: penetracja
     wartosc: 1
@@ -74,3 +84,5 @@ Gdy atakujesz przeciwnika, na którym masz znacznik Celowania, twoja redukcja Pa
 ## Poziom 10 – Ciężka Kawaleria
 
 Gdy dosiadasz Wierzchowca, wszystkie bronie kawaleryjskie mają o 1 metr większy zasięg.
+
+*W Foundry: przy zdolności w zakładce Archetyp zaznacz „dosiadasz Wierzchowca”, gdy jedziesz konno. Wtedy, gdy żetony stoją na mapie, okno ataku bronią kawaleryjską ostrzega o celu poza zasięgiem dopiero o 1 m dalej. Zasięg zapisany przy broni się nie zmienia.*

@@ -395,7 +395,7 @@ export const EFEKTY_ATUTOW = {
   // czyli okno zaklęcia (walka/magia.mjs), np. Siła Mgły.
   pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", "magia", "hart", "zwinnosc", "odskok", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
-    "splendor", "inicjatywa", "heroizmSesji", "brawura", "ciezarPancerza", "zasiegDystansowy"] },
+    "splendor", "inicjatywa", "heroizmSesji", "brawura", "ciezarPancerza", "zasiegDystansowy", "zasiegWrecz"] },
   // Limit na turę (Akcje, Reakcje) i limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3).
   limit:      { cele: ["akcje", "reakcje", "celowanie"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },
@@ -551,7 +551,21 @@ export const WARUNKI_GDY = {
   zaslonaPoAtaku: { etykieta: "EL.Atut.gdy.zaslonaPoAtaku", pamiec: { po: "zaslona", okres: "wlasnaTura", wczesniej: "atak" } },
   brudneSztuczkiWRundzie: { etykieta: "EL.Atut.gdy.brudneSztuczkiWRundzie", pamiec: { po: "uzycie:brudne sztuczki", okres: "runda" } },
   pierwszyAtakPoAnalizie: { etykieta: "EL.Atut.gdy.pierwszyAtakPoAnalizie", pamiec: { po: "uzycie:analiza", okres: "tura", przed: ["atak"] } },
-  czwartyOkrzyk: { etykieta: "EL.Atut.gdy.czwartyOkrzyk", pamiec: { po: "okrzyk", okres: "tura", ile: 3 } }
+  czwartyOkrzyk: { etykieta: "EL.Atut.gdy.czwartyOkrzyk", pamiec: { po: "okrzyk", okres: "tura", ile: 3 } },
+  // Położenie żetonów na mapie (rules/polozenie.mjs, walka/polozenie.mjs): okno rzutu sprawdza je samo, gdy postać
+  // (i cel) mają żetony na bieżącej scenie; bez mapy pozycja zostaje do zaznaczenia. Działa tylko przy efektach okna
+  // rzutu (maGdyPolozenia). `cel`: położenie wobec pierwszego celu ataku (tylko okno ataku).
+  flanka: { etykieta: "EL.Atut.gdy.flanka", polozenie: true, cel: true },
+  pelnaFlanka: { etykieta: "EL.Atut.gdy.pelnaFlanka", polozenie: true, cel: true },
+  celObok: { etykieta: "EL.Atut.gdy.celObok", polozenie: true, cel: true },
+  celNieObok: { etykieta: "EL.Atut.gdy.celNieObok", polozenie: true, cel: true },
+  // Cel nie stał obok na początku tury atakującego (początek drogi żetonu w tej turze; Wojna Podjazdowa).
+  celNieObokNaPoczatku: { etykieta: "EL.Atut.gdy.celNieObokNaPoczatku", polozenie: true, cel: true },
+  // Żaden sojusznik nie stoi obok postaci (Samotny Wilk).
+  samotny: { etykieta: "EL.Atut.gdy.samotny", polozenie: true },
+  przeciwnikObok: { etykieta: "EL.Atut.gdy.przeciwnikObok", polozenie: true },
+  // Postać flankuje któregoś przeciwnika (Wszystko pod kontrolą).
+  flankujesz: { etykieta: "EL.Atut.gdy.flankujesz", polozenie: true }
 };
 
 /**
@@ -576,7 +590,12 @@ export const LICZNIKI_ZDARZEN = {
   inneOkrzykiTura: { etykieta: "EL.Atut.liczniki.inneOkrzykiTura", rozne: "okrzyk:", okres: "tura" },
   metryTura: { etykieta: "EL.Atut.liczniki.metryTura", postac: "metry" },
   straconeZdrowie: { etykieta: "EL.Atut.liczniki.straconeZdrowie", postac: "straconeZdrowie" },
-  przeciwnicyZCelowaniem: { etykieta: "EL.Atut.liczniki.przeciwnicyZCelowaniem", postac: "celowanie" }
+  przeciwnicyZCelowaniem: { etykieta: "EL.Atut.liczniki.przeciwnicyZCelowaniem", postac: "celowanie" },
+  // Z położenia żetonów (rules/polozenie.mjs): okno rzutu wpisuje je samo, gdy jest mapa; tylko przy kościach i działaniu
+  // broni, nie przy stałej premii na karcie.
+  metryDoCelu: { etykieta: "EL.Atut.liczniki.metryDoCelu", polozenie: true },
+  sojusznicyObok: { etykieta: "EL.Atut.liczniki.sojusznicyObok", polozenie: true },
+  flankowaniPrzeciwnicy: { etykieta: "EL.Atut.liczniki.flankowaniPrzeciwnicy", polozenie: true }
 };
 
 /** Okresy pamięci zdarzeń: tura, runda, ostatnia własna tura postaci (trwa w cudzych turach) i cała walka. */
@@ -585,6 +604,12 @@ export const OKRESY_PAMIECI = ["tura", "runda", "wlasnaTura", "walka"];
 /** Czy efekt może mieć warunek celu ataku (`gdy: celPowalony`…): tylko efekty, z których korzysta okno ataku. */
 export const maGdyCelu = e => ["pula", "bron", "stan", "obrazenia", "celowanie"].includes(e.rodzaj)
   && !(e.rodzaj === "pula" && CELE_OBRONY_PULI.includes(e.cel)) && !(e.rodzaj === "celowanie" && !CELOWANIE_W_ATAKU.includes(e.cel));
+
+/**
+ * Czy efekt może mieć warunek położenia żetonów (WARUNKI_GDY z `polozenie`): tylko efekty okna rzutu (kości, działanie
+ * broni, stan po trafieniu, Celowanie w ataku), bo położenie sprawdza okno, a nie karta postaci.
+ */
+export const maGdyPolozenia = e => ["pula", "bron", "stan", "obrazenia"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && CELOWANIE_W_ATAKU.includes(e.cel));
 
 /** Czy efekt może mieć `naPoziom` (wartość razy atrybut albo poziom umiejętności). */
 export const maNaPoziom = e => ["statystyka", "pula", "zamiastZbroi"].includes(e.rodzaj) || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel));
@@ -655,6 +680,21 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   Okazyjnego na atakującego (Mistrz Stada);
  * - `treningTowarzysza`: gdy Atak Okazyjny chybi Zwierzęcego Towarzysza tej postaci, karta ataku ma przycisk Ataku
  *   Okazyjnego na atakującego (Treser).
+ * Położenie żetonów (walka/polozenie.mjs, rules/polozenie.mjs); działają, gdy postacie mają żetony na bieżącej scenie:
+ * - `ciosWPlecy`: atak wręcz z flanki (Pełnej albo Półflanki) to atak z Zaskoczenia: pozycja okna ataku, zaznaczona
+ *   sama; cel broni się jak Zaskoczony (Łotr);
+ * - `przyczajonaCzapla`: atak na przeciwnika, który nie stoi obok, to atak z Zaskoczenia (Mazari, Droga Czapla);
+ * - `dziuraWCalym`: przeciwnik obok postaci jest dla niej w Pełni Flankowany, także bez sojusznika (Rzezimieszek);
+ * - `zwierzecaFlanka`: gdy Zwierzęcy Towarzysz stoi obok celu, atak postaci jest jak z Pełnej Flanki (Władca Bestii);
+ * - `kociaFlanka`: gdy Zwierzęcy Towarzysz stoi obok właściciela, atak towarzysza jest jak z Pełnej Flanki (Pan Kotów);
+ * - `polflankaJakPelna`: atak z Półflanki liczy się jak z Pełnej Flanki (Trofeum z Wilka, przedmiot);
+ * - `osaczenieZFlanki`: przeciwnik, przy którym postać stoi na Pełnej Flance, jest Osaczony (Rzezimieszek);
+ * - `osaczenieZTowarzyszem`: przeciwnik, przy którym postać i jej Zwierzęcy Towarzysz stoją na Pełnej Flance, jest
+ *   Osaczony (Psubrat);
+ * - `nieuchwytny`: do Osaczenia postaci potrzeba o jednego przeciwnika więcej (Nieuchwytny);
+ * - `wypad`: zasięg broni białej +1 m za każde 2 znaczniki Celowania na atakowanym celu (Fechmistrz);
+ * - `odslonienieTowarzysza`: atak Zwierzęcego Towarzysza z flanki daje na karcie ataku przycisk „Nałóż” z efektem
+ *   nakładanym zdolności (pole `czasowy`) na trafionego (Treser, Odsłonienie).
  * `zdolnosc`: skrypt zmienia zdolność o tej nazwie (pozycję z listy akcji albo efekt nakładany); `koniec`: nowy koniec
  * efektu nakładanego tej zdolności (KONIEC_EFEKTU).
  */
@@ -693,6 +733,17 @@ export const SKRYPTY_ATUTOW = {
   wystawienie: { etykieta: "EL.Atut.skrypty.wystawienie" },
   kontratak: { etykieta: "EL.Atut.skrypty.kontratak" },
   treningTowarzysza: { etykieta: "EL.Atut.skrypty.treningTowarzysza" },
+  ciosWPlecy: { etykieta: "EL.Atut.skrypty.ciosWPlecy" },
+  przyczajonaCzapla: { etykieta: "EL.Atut.skrypty.przyczajonaCzapla" },
+  dziuraWCalym: { etykieta: "EL.Atut.skrypty.dziuraWCalym" },
+  zwierzecaFlanka: { etykieta: "EL.Atut.skrypty.zwierzecaFlanka" },
+  kociaFlanka: { etykieta: "EL.Atut.skrypty.kociaFlanka" },
+  polflankaJakPelna: { etykieta: "EL.Atut.skrypty.polflankaJakPelna" },
+  osaczenieZFlanki: { etykieta: "EL.Atut.skrypty.osaczenieZFlanki" },
+  osaczenieZTowarzyszem: { etykieta: "EL.Atut.skrypty.osaczenieZTowarzyszem" },
+  nieuchwytny: { etykieta: "EL.Atut.skrypty.nieuchwytny" },
+  odslonienieTowarzysza: { etykieta: "EL.Atut.skrypty.odslonienieTowarzysza" },
+  wypad: { etykieta: "EL.Atut.skrypty.wypad" },
   // „Jesteś traktowany tak, jakbyś wykonał Przygotowanie” (rules/pamiec.mjs → przygotowaniaZeSkryptow): pamięć dostaje
   // Przygotowanie bez zmiany Akcji i Reakcji, gdy zaszło `zdarzenie` (`nr`: tylko to które w `okres`; `jesli`: tylko gdy
   // w tej turze zaszło też to zdarzenie).

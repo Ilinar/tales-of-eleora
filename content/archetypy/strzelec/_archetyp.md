@@ -7,6 +7,12 @@ efekty:
   - statystyka: zasiegDystansowy
     wartosc: 10
     odPoziomu: 2
+  # Poziom 4 – Nogi za pas: +2 kości do testów Biegania, gdy przeciwnik stoi obok (zaznacza się samo z mapy).
+  - pula: bieganie
+    wartosc: 2
+    zawsze: false
+    gdy: przeciwnikObok
+    odPoziomu: 4
 ---
 ## Poziom 1 – Oznaczenie
 
@@ -26,6 +32,8 @@ Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lu
 ## Poziom 4 – Nogi za pas
 
 Gdy przeciwnik stoi na polu sąsiadującym z tobą, otrzymujesz premię 2 kostek do testów Biegania w tej turze.
+
+*W Foundry: okno testu Biegania ma pozycję „Nogi za pas” (+2 kości). Gdy w chwili testu żeton przeciwnika stoi na mapie obok twojego, pozycja jest zaznaczona sama. Jeśli przeciwnik stał obok wcześniej w tej turze, a teraz już nie, albo żetonów nie ma na mapie, zaznacz ją sam.*
 
 ## Poziom 5 – W ogniu bitwy
 

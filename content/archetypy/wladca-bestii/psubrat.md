@@ -27,6 +27,9 @@ efekty:
     odPoziomu: 6
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 7 – Osaczenie: przeciwnik, którego flankujesz z towarzyszem z Pełnej Flanki, jest Osaczony (−2 do jego Obrony).
+  - skrypt: osaczenieZTowarzyszem
+    odPoziomu: 7
   # Poziom 10 – Gotowość!: po akcji Kleszcze oba ataki trafiły tego samego przeciwnika, to liczy się jak Przygotowanie.
   - skrypt: gotowosc
     odPoziomu: 10
@@ -75,7 +78,7 @@ Gdy atakujesz Przytrzymanego przeciwnika, otrzymujesz premię 2 kostek do trafie
 
 Jeśli ty i twój Psi Towarzysz flankujecie przeciwnika (jesteście na Pełnej Flance), zostaje on Osaczony.
 
-*W Foundry: system tego nie liczy. Nałóż stan Osaczenie na przeciwnika ręcznie (HUD żetonu).*
+*W Foundry: gdy na mapie ty i twój Psi Towarzysz stoicie przy przeciwniku naprzeciw siebie (Pełna Flanka), okno obrony tego przeciwnika ma zaznaczoną karę Osaczenia (2 kości mniej). Bez żetonów na mapie nałóż mu stan Osaczenie ręcznie (HUD żetonu).*
 
 ## Poziom 8 – Przygotowany Atak
 

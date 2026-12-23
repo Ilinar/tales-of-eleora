@@ -119,6 +119,18 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   `module/rules/skrypty.mjs` i `wynikCelu` w `module/czat/karty.mjs`.
 - **Metry przebyte w turze** system bierze z drogi żetonu, którą Foundry czyści na początku każdej tury, więc
   metrów w rundzie nie zna (Zawsze w ruchu liczy tylko bieżącą turę).
+- **Położenie żetonów na mapie** (etap 3.1):
+  - Półflanka to pola stykające się bokiem z polem Pełnej Flanki. Inna możliwość: także rogiem. Zmiana:
+    `polaFlanki` w `module/rules/polozenie.mjs`.
+  - Mapa z heksami liczy się jak mapa bez siatki: od środków żetonów. Zmiana: `siatkaSceny`
+    w `module/walka/polozenie.mjs`.
+  - Strony według nastawienia żetonu: przyjazny i wrogi, ukryty liczy się jak wrogi, neutralny nie ma stron. Zmiana:
+    `strona` i `strony` w `module/walka/polozenie.mjs`.
+  - Do flanki liczą się przytomni sojusznicy z dobytą bronią białą i bestie; postać z samymi pięściami (Pięściarz:
+    „możesz flankować bez broni”) się nie liczy. Zmiana: `uzbrojony` w `module/walka/polozenie.mjs`.
+  - Okno ataku ostrzega o celu poza zasięgiem broni białej, ale nie zna premii do zasięgu z Pchnięcia (atuty
+    z Pchnięciem), więc może ostrzec niepotrzebnie; ostrzeżenie niczego nie blokuje.
+  - Bez żetonów na scenie wszystko działa jak dotąd: pozycje zaznacza gracz.
 - **Drogi Mazari w oknie typu** można tylko czytać. Zdolność drogi poprawia się na karcie postaci, a zmiana wraca
   do typu. Inna możliwość: edycja poziomów dróg w oknie typu. Zmiana: `templates/item/przedmiot.hbs`.
 

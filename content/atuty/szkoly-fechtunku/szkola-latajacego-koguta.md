@@ -6,8 +6,10 @@ rodzaj: pozytywna
 koszt: 30
 efekty:
   - pula: atak
-    zaKazde: "akcja Ruchu w tej turze (atak z flanki)"
+    zaKazde: ruchTura
     rodzajBroni: szermiercza
+    zawsze: false
+    gdy: flanka
 ---
 Szkoła Latającego Koguta została stworzona z myślą o lżejszych i bardziej dynamicznych szermierzach. Adepci tej szkoły wykorzystują nagłe zmiany położenia, aby zaskoczyć przeciwnika i zaatakować w odsłonięte miejsce.
 
@@ -15,4 +17,4 @@ Otrzymujesz premię 1 kostki do ataków z flanki za każdą akcję Ruchu, któr�
 
 Aby móc korzystać z premii i Zdolności wynikających ze szkół, musisz używać Broni Szermierczej w głównej dłoni!
 
-*W Foundry: okno ataku ma pozycję „Szkoła Latającego Koguta”: przy ataku z flanki wpisz w niej, ile akcji Ruchu wykonałeś w tej turze, a system doda tyle kości.*
+*W Foundry: okno ataku ma pozycję „Szkoła Latającego Koguta” z liczbą akcji Ruchu w tej turze i dodaje tyle kości. Gdy na mapie atakujesz z flanki, pozycja jest zaznaczona sama; bez żetonów na mapie zaznacz ją przy ataku z flanki. Liczbę możesz poprawić w oknie.*

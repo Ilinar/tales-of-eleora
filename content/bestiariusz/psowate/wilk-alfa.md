@@ -46,11 +46,12 @@ cechy:
     opis: |-
       Posiadacz tej cechy zadaje dodatkowy punkt obrażeń, gdy atakuje z flanki.
 
-      *W Foundry: pozycja „Osaczenie” (+1 obrażenie) w oknie ataku, do zaznaczenia przy ataku z flanki.*
+      *W Foundry: pozycja „Osaczenie” (+1 obrażenie) w oknie ataku, zaznaczona sama, gdy żetony stoją na mapie, a bestia atakuje z Pełnej Flanki albo z Półflanki; bez mapy do zaznaczenia przy ataku z flanki.*
     efekty:
       - bron: obrazenia
         wartosc: 1
         zawsze: false
+        gdy: flanka
   - nazwa: Tropienie
     rodzaj: uzytkowa
     img: icons/creatures/abilities/paw-print-orange.webp

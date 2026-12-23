@@ -1,0 +1,160 @@
+// Położenie żetonów (etap 3.1): sąsiedztwo, odległość, zasięg broni białej, flanka, Osaczenie, liczby z mapy
+// i treść zdolności, które z nich korzystają.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { odleglosc, sasiaduja, metryMiedzy, naMetry, zasiegBroni, wZasiegu, zasiegZAtutow, polaFlanki, flanka, lepszaFlanka,
+  osaczenie, ileObok, ileFlankowanych, dodajLiczbyPolozenia, PROG_OSACZENIA } from "../module/rules/polozenie.mjs";
+import { liczbaZPamieci, potrzebujePamieci } from "../module/rules/pamiec.mjs";
+import { wlaczWarunki, wierszePuliZAtutow } from "../module/rules/atuty.mjs";
+import { WARUNKI_GDY, LICZNIKI_ZDARZEN, SKRYPTY_ATUTOW, maGdyPolozenia } from "../module/config.mjs";
+import { dokument, rozbierz } from "../tools/pola.mjs";
+
+const K = { typ: "kwadrat", metryNaPole: 1 };
+const B = { typ: "brak", metryNaPole: 1 };
+const z = (x, y, w = 1, h = 1) => ({ x, y, w, h });
+
+test("kratka: sąsiedztwo także po skosie, odległość w polach", () => {
+  assert.equal(odleglosc(z(0, 0), z(1, 0), K), 1);
+  assert.equal(odleglosc(z(0, 0), z(1, 1), K), 1);
+  assert.equal(odleglosc(z(0, 0), z(2, 1), K), 2);
+  assert.equal(odleglosc(z(0, 0), z(0, 0), K), 0);
+  assert.ok(sasiaduja(z(0, 0), z(1, 1), K));
+  assert.ok(!sasiaduja(z(0, 0), z(2, 0), K));
+});
+
+test("kratka: duże żetony liczą się od najbliższego pola", () => {
+  // Żeton 2×2 na (0,0) zajmuje pola 0–1; pole (2,1) stoi obok, (3,0) przez jedno pole.
+  assert.ok(sasiaduja(z(0, 0, 2, 2), z(2, 1), K));
+  assert.equal(odleglosc(z(0, 0, 2, 2), z(3, 0), K), 2);
+  assert.ok(sasiaduja(z(0, 0, 2, 2), z(-1, -1), K));
+});
+
+test("bez siatki: odległość od środków, sąsiedztwo poniżej 1,5 pola", () => {
+  assert.ok(sasiaduja(z(0, 0), z(1, 1), B));
+  assert.ok(!sasiaduja(z(0, 0), z(2, 0), B));
+  assert.ok(Math.abs(odleglosc(z(0, 0), z(3, 4), B) - 5) < 1e-9);
+  // Większy żeton: odległość pomniejszona o jego rozmiar.
+  assert.ok(sasiaduja(z(0, 0, 2, 2), z(2.2, 0.5), B));
+});
+
+test("metry: skala sceny i puste pola między żetonami (Druga linia)", () => {
+  assert.equal(naMetry(3, { metryNaPole: 1.5 }), 4.5);
+  assert.equal(metryMiedzy(z(0, 0), z(1, 0), K), 0);
+  assert.equal(metryMiedzy(z(0, 0), z(3, 0), K), 2);
+  assert.equal(metryMiedzy(z(0, 0), z(3, 0), { ...K, metryNaPole: 2 }), 4);
+});
+
+test("zasięg broni białej: pole broni, atuty z rodzajem broni i sytuacją", () => {
+  assert.equal(zasiegBroni("2"), 2);
+  assert.equal(zasiegBroni("3 m"), 3);
+  assert.equal(zasiegBroni("1,5"), 1.5);
+  assert.equal(zasiegBroni(""), null);
+  assert.ok(wZasiegu(z(0, 0), z(1, 1), 1, K));
+  assert.ok(!wZasiegu(z(0, 0), z(2, 0), 1, K));
+  assert.ok(wZasiegu(z(0, 0), z(2, 0), 2, K));
+  const efekty = [
+    { rodzaj: "statystyka", cel: "zasiegWrecz", wartosc: 1 },
+    { rodzaj: "statystyka", cel: "zasiegWrecz", wartosc: 1, rodzajBroni: "kawaleryjska" },
+    { rodzaj: "statystyka", cel: "zasiegWrecz", wartosc: 1, zawsze: false },
+    { rodzaj: "statystyka", cel: "zasiegDystansowy", wartosc: 10 }
+  ];
+  assert.equal(zasiegZAtutow(efekty, ["sieczna"]), 1);
+  assert.equal(zasiegZAtutow(efekty, ["kawaleryjska"]), 2);
+});
+
+test("flanka na kratce: Pełna naprzeciwko, Półflanka na polach obok niej", () => {
+  // Atakujący na lewo od celu (1,1): Pełna Flanka na prawo, Półflanka nad nią i pod nią.
+  const { pelna, pol } = polaFlanki(z(0, 1), z(1, 1));
+  assert.deepEqual(pelna, [{ x: 2, y: 1 }]);
+  assert.deepEqual(pol.sort((a, b) => a.y - b.y), [{ x: 2, y: 0 }, { x: 2, y: 2 }]);
+  assert.equal(flanka(z(0, 1), z(1, 1), [z(2, 1)], K).rodzaj, "pelna");
+  assert.equal(flanka(z(0, 1), z(1, 1), [z(2, 0)], K).rodzaj, "pol");
+  assert.equal(flanka(z(0, 1), z(1, 1), [z(1, 0)], K).rodzaj, null);
+  // Lepszy z dwóch sojuszników i jego numer.
+  assert.deepEqual(flanka(z(0, 1), z(1, 1), [z(2, 2), z(2, 1)], K), { rodzaj: "pelna", ktory: 1 });
+  // Po skosie: Pełna Flanka w przeciwległym rogu.
+  assert.equal(flanka(z(0, 0), z(1, 1), [z(2, 2)], K).rodzaj, "pelna");
+  assert.equal(flanka(z(0, 0), z(1, 1), [z(2, 1)], K).rodzaj, "pol");
+});
+
+test("flanka przy dużym celu: pola naprzeciwko wokół całego żetonu", () => {
+  // Cel 2×2 na (1,0); atakujący na lewo, przy górnej połowie (0,0): linia przez środek celu wychodzi w dolnej połowie
+  // po prawej, więc tam jest Pełna Flanka, a pole nad nią to Półflanka.
+  assert.equal(flanka(z(0, 0), z(1, 0, 2, 2), [z(3, 1)], K).rodzaj, "pelna");
+  assert.equal(flanka(z(0, 0), z(1, 0, 2, 2), [z(3, 0)], K).rodzaj, "pol");
+  assert.equal(flanka(z(0, 0), z(1, 0, 2, 2), [z(1, 2)], K).rodzaj, null);
+});
+
+test("flanka bez siatki z kąta, sojusznik musi stać przy celu", () => {
+  assert.equal(flanka(z(0, 0), z(1, 0), [z(2, 0)], B).rodzaj, "pelna");
+  assert.equal(flanka(z(0, 0), z(1, 0), [z(1.7, 0.8)], B).rodzaj, "pol");
+  assert.equal(flanka(z(0, 0), z(1, 0), [z(1, 1)], B).rodzaj, null);
+  assert.equal(flanka(z(0, 0), z(1, 0), [z(4, 0)], B).rodzaj, null);
+  assert.equal(lepszaFlanka("pol", null), "pol");
+  assert.equal(lepszaFlanka("pol", "pelna"), "pelna");
+});
+
+test("Osaczenie: co najmniej 4 przeciwników obok (Nieuchwytny: 5)", () => {
+  const cel = z(1, 1);
+  const wokol = [z(0, 0), z(1, 0), z(2, 0), z(0, 1), z(5, 5)];
+  assert.equal(ileObok(cel, wokol, K), 4);
+  assert.deepEqual(osaczenie(cel, wokol, K), { osaczony: true, ile: 4 });
+  assert.equal(osaczenie(cel, wokol, K, PROG_OSACZENIA + 1).osaczony, false);
+  assert.equal(osaczenie(cel, wokol.slice(0, 3), K).osaczony, false);
+});
+
+test("flankowani przeciwnicy: przy przeciwniku i z sojusznikiem na flance", () => {
+  const ja = z(0, 1);
+  const przeciwnicy = [z(1, 1), z(0, 3)];
+  assert.equal(ileFlankowanych(ja, przeciwnicy, [z(2, 1)], K), 1);
+  assert.equal(ileFlankowanych(ja, przeciwnicy, [], K), 0);
+});
+
+test("liczby z mapy trafiają do zaKazde, a pamięć walki ich nie liczy", () => {
+  const efekty = [
+    { rodzaj: "pula", cel: "atak", wartosc: 1, zaKazde: "metryDoCelu", zrodlo: "Druga linia" },
+    { rodzaj: "pula", cel: "atak", wartosc: 1, zaKazde: "atakTura", ile: 2, zrodlo: "X" },
+    { rodzaj: "pula", cel: "obrona", wartosc: 1, zaKazde: "sojusznicyObok", zrodlo: "Ławica" }
+  ];
+  const po = dodajLiczbyPolozenia(efekty, { metryDoCelu: 2.6 });
+  assert.equal(po[0].ile, 2);
+  assert.equal(po[1].ile, 2);
+  assert.equal(po[2].ile, undefined);
+  const w = wierszePuliZAtutow(po, ["atak"], {});
+  assert.equal(w.find(x => x.etykieta === "Druga linia").wartosc, 2);
+  for (const k of ["metryDoCelu", "sojusznicyObok", "flankowaniPrzeciwnicy"]) {
+    assert.ok(LICZNIKI_ZDARZEN[k].polozenie);
+    assert.equal(liczbaZPamieci({ zdarzenia: [] }, {}, k, {}), 0);
+  }
+  assert.equal(potrzebujePamieci([{ rodzaj: "pula", zaKazde: "sojusznicyObok" }], []), false);
+});
+
+test("warunki z mapy zaznaczają pozycję w oknie rzutu", () => {
+  for (const k of ["flanka", "pelnaFlanka", "celObok", "celNieObok", "celNieObokNaPoczatku", "samotny", "przeciwnikObok", "flankujesz"]) {
+    assert.ok(WARUNKI_GDY[k]?.polozenie, k);
+  }
+  const efekty = [{ rodzaj: "pula", cel: "atak", wartosc: 1, zawsze: false, gdy: "samotny", zrodlo: "Samotny Wilk" }];
+  assert.equal(wlaczWarunki(efekty, { samotny: true })[0].zawsze, true);
+  assert.equal(wlaczWarunki(efekty, {})[0].zawsze, false);
+  assert.ok(maGdyPolozenia({ rodzaj: "pula", cel: "obrona" }));
+  assert.ok(!maGdyPolozenia({ rodzaj: "statystyka", cel: "obrona" }));
+});
+
+const czytaj = sciezka => dokument(sciezka, rozbierz(fs.readFileSync(new URL(`../content/${sciezka}`, import.meta.url), "utf8")));
+
+test("treść: skrypty i efekty zdolności z położenia", () => {
+  for (const s of ["ciosWPlecy", "przyczajonaCzapla", "dziuraWCalym", "zwierzecaFlanka", "kociaFlanka", "polflankaJakPelna",
+    "osaczenieZFlanki", "osaczenieZTowarzyszem", "nieuchwytny", "odslonienieTowarzysza", "wypad"]) assert.ok(SKRYPTY_ATUTOW[s], s);
+  const wilk = czytaj("przedmioty/trofeum-z-wilka.md");
+  assert.equal(wilk.system.skrypt, "polflankaJakPelna");
+  assert.equal(czytaj("atuty/nieuchwytny.md").system.skrypt, "nieuchwytny");
+  assert.ok(czytaj("atuty/samotny-wilk.md").system.efekty.every(e => e.gdy === "samotny"));
+  assert.equal(czytaj("atuty/w-ogniu-walki.md").system.efekty[0].zaKazde, "flankowaniPrzeciwnicy");
+  // Pliki archetypów i typów z nowymi efektami wczytują się bez błędów.
+  for (const p of ["archetypy/wojownik/fechmistrz.md", "archetypy/wojownik/gwardzista.md", "archetypy/lotr/_archetyp.md",
+    "archetypy/lotr/rzezimieszek.md", "archetypy/strzelec/_archetyp.md", "archetypy/kawalerzysta/elear.md",
+    "archetypy/kawalerzysta/harcownik.md", "archetypy/kawalerzysta/turak.md", "archetypy/alchemik/mazari.md",
+    "archetypy/wladca-bestii/pan-kotow.md", "archetypy/wladca-bestii/psubrat.md", "archetypy/wladca-bestii/treser.md",
+    "archetypy/wladca-bestii/_archetyp.md", "plemiona/rzeczniacy.md"]) assert.doesNotThrow(() => czytaj(p), p);
+});

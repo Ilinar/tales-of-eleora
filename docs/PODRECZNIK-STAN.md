@@ -341,26 +341,26 @@ Przycisk Ataku Okazyjnego na karcie ataku widzi każdy gracz; sąsiedztwa i Przy
 
 ### 3.1 Położenie żetonów
 
-- [ ] Wojownik/Fechmistrz, poziom 5 – Wypad (`content/archetypy/wojownik/fechmistrz.md`): zasięg broni białej; także liczba znaczników Celowania
-- [ ] Wojownik/Gwardzista, poziom 1 – Druga linia (`content/archetypy/wojownik/gwardzista.md`): odległość do przeciwnika
-- [ ] Wojownik/Gwardzista, poziom 10 – Daleki Zasięg (`content/archetypy/wojownik/gwardzista.md`): zasięg broni białej
-- [ ] Łotr/Rzezimieszek, poziom 8 – Osaczenie (`content/archetypy/lotr/rzezimieszek.md`)
-- [ ] Łotr/Rzezimieszek, poziom 10 – Dziura w całym (`content/archetypy/lotr/rzezimieszek.md`)
-- [ ] Łotr, poziom 1 – Cios w Plecy (`content/archetypy/lotr/_archetyp.md`): flanka; atak z Zaskoczenia jak w etapie 4
-- [ ] Strzelec, poziom 4 – Nogi za pas (`content/archetypy/strzelec/_archetyp.md`): sąsiedztwo
-- [ ] Kawalerzysta/Elear, poziom 10 – Ciężka Kawaleria (`content/archetypy/kawalerzysta/elear.md`): zasięg broni białej
-- [ ] Kawalerzysta/Harcownik, poziom 4 – Zasłona za towarzyszem (`content/archetypy/kawalerzysta/harcownik.md`): sąsiadujący sojusznicy na Wierzchowcach
-- [ ] Kawalerzysta/Turak, poziom 2 – Wojna Podjazdowa (`content/archetypy/kawalerzysta/turak.md`): sąsiedztwo na początku tury
-- [ ] Alchemik/Mazari, Droga Czapla, poziom 3 – Szyja Czapli (`content/archetypy/alchemik/mazari.md`): zasięg broni białej
-- [ ] Alchemik/Mazari, Droga Czapla, poziom 7 – Przyczajona Czapla (`content/archetypy/alchemik/mazari.md`): brak sąsiedztwa
-- [ ] Alchemik/Mazari, Droga Skorpion, poziom 5 – Natura Skorpiona (`content/archetypy/alchemik/mazari.md`): Pełna Flanka
-- [ ] Władca Bestii/Pan Kotów, poziom 7 – Kocia Flanka (`content/archetypy/wladca-bestii/pan-kotow.md`)
-- [ ] Władca Bestii/Psubrat, poziom 7 – Osaczenie (`content/archetypy/wladca-bestii/psubrat.md`)
-- [ ] Władca Bestii/Treser, poziom 7 – Odsłonienie (`content/archetypy/wladca-bestii/treser.md`): flanka towarzysza; kara Obrony przez „Nałóż” (2.4)
-- [ ] Władca Bestii, poziom 7 – Zwierzęca Flanka (`content/archetypy/wladca-bestii/_archetyp.md`)
-- [ ] Plemię Luborianie – Trofeum Przewodnika (`content/plemiona/luborianie.md`): najdroższy wariant Wilk (Półflanka jak Pełna Flanka); pozostałe trofea poziom 0 albo opis; lista trofeów jest tylko na stronie
-- [ ] Plemię Rzeczniacy, pochodzenie – Trofeum Przewodnika (Luborianin) (`content/plemiona/rzeczniacy.md`): jak Trofeum Przewodnika Luborian; także efekty wyboru (1.5)
-- [ ] Plemię Rzeczniacy, pochodzenie – Ławica (Starorzeczny) (`content/plemiona/rzeczniacy.md`): sąsiadujący sojusznicy; także efekty wyboru (1.5)
+- [x] Wojownik/Fechmistrz, poziom 5 – Wypad (`content/archetypy/wojownik/fechmistrz.md`): zasięg broni białej; także liczba znaczników Celowania
+- [x] Wojownik/Gwardzista, poziom 1 – Druga linia (`content/archetypy/wojownik/gwardzista.md`): odległość do przeciwnika
+- [x] Wojownik/Gwardzista, poziom 10 – Daleki Zasięg (`content/archetypy/wojownik/gwardzista.md`): zasięg broni białej
+- [x] Łotr/Rzezimieszek, poziom 8 – Osaczenie (`content/archetypy/lotr/rzezimieszek.md`)
+- [x] Łotr/Rzezimieszek, poziom 10 – Dziura w całym (`content/archetypy/lotr/rzezimieszek.md`)
+- [x] Łotr, poziom 1 – Cios w Plecy (`content/archetypy/lotr/_archetyp.md`): flanka; atak z Zaskoczenia jak w etapie 4
+- [x] Strzelec, poziom 4 – Nogi za pas (`content/archetypy/strzelec/_archetyp.md`): sąsiedztwo
+- [x] Kawalerzysta/Elear, poziom 10 – Ciężka Kawaleria (`content/archetypy/kawalerzysta/elear.md`): zasięg broni białej
+- [x] Kawalerzysta/Harcownik, poziom 4 – Zasłona za towarzyszem (`content/archetypy/kawalerzysta/harcownik.md`): sąsiadujący sojusznicy na Wierzchowcach
+- [x] Kawalerzysta/Turak, poziom 2 – Wojna Podjazdowa (`content/archetypy/kawalerzysta/turak.md`): sąsiedztwo na początku tury
+- [x] Alchemik/Mazari, Droga Czapla, poziom 3 – Szyja Czapli (`content/archetypy/alchemik/mazari.md`): zasięg broni białej
+- [x] Alchemik/Mazari, Droga Czapla, poziom 7 – Przyczajona Czapla (`content/archetypy/alchemik/mazari.md`): brak sąsiedztwa
+- [x] Alchemik/Mazari, Droga Skorpion, poziom 5 – Natura Skorpiona (`content/archetypy/alchemik/mazari.md`): Pełna Flanka
+- [x] Władca Bestii/Pan Kotów, poziom 7 – Kocia Flanka (`content/archetypy/wladca-bestii/pan-kotow.md`)
+- [x] Władca Bestii/Psubrat, poziom 7 – Osaczenie (`content/archetypy/wladca-bestii/psubrat.md`)
+- [x] Władca Bestii/Treser, poziom 7 – Odsłonienie (`content/archetypy/wladca-bestii/treser.md`): flanka towarzysza; kara Obrony przez „Nałóż” (2.4)
+- [x] Władca Bestii, poziom 7 – Zwierzęca Flanka (`content/archetypy/wladca-bestii/_archetyp.md`)
+- [x] Plemię Luborianie – Trofeum Przewodnika (`content/plemiona/luborianie.md`): najdroższy wariant Wilk (Półflanka jak Pełna Flanka); pozostałe trofea poziom 0 albo opis; lista trofeów jest tylko na stronie
+- [x] Plemię Rzeczniacy, pochodzenie – Trofeum Przewodnika (Luborianin) (`content/plemiona/rzeczniacy.md`): jak Trofeum Przewodnika Luborian; także efekty wyboru (1.5)
+- [x] Plemię Rzeczniacy, pochodzenie – Ławica (Starorzeczny) (`content/plemiona/rzeczniacy.md`): sąsiadujący sojusznicy; także efekty wyboru (1.5)
 
 ### 3.2 „Rzuć” przy preparatach
 

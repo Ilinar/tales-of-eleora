@@ -24,7 +24,7 @@ Zawsze gdy używasz Ataku, Uniku bądź Parowania, w tej rundzie otrzymują one 
 
 Po udanym Uniku możesz przekierować Atak na sąsiadującego z tobą przeciwnika.
 
-*W Foundry: gdy po twoim Uniku atak chybi, karta ataku ma przycisk „Przekierowanie”. Najpierw wskaż sąsiadującego przeciwnika (klawisz T nad jego żetonem), potem kliknij przycisk. Przeciwnik pojawi się na karcie jako nowy cel i obroni się przed tym samym wynikiem ataku. System nie sprawdza, czy przeciwnik z tobą sąsiaduje.*
+*W Foundry: gdy po twoim Uniku atak chybi, karta ataku ma przycisk „Przekierowanie”. Najpierw wskaż sąsiadującego przeciwnika (klawisz T nad jego żetonem), potem kliknij przycisk. Przeciwnik pojawi się na karcie jako nowy cel i obroni się przed tym samym wynikiem ataku. Gdy żetony stoją na mapie, a wskazany przeciwnik nie stoi obok ciebie, system ostrzega, ale nie blokuje przekierowania.*
 
 ## Poziom 5 – Wszystko jest bronią!
 

@@ -52,3 +52,5 @@ Gdy znajdujesz się poza obszarami miejskimi, raz w tygodniu możesz wykonać da
 ## Cecha – Trofeum Przewodnika
 
 Po narodzinach dziecka rodzice młodego Luborianina udają się na łowy – upolowane przez nich zwierzę ma być jego duchowym przewodnikiem. Wybierasz jedno trofeum, które działa zawsze.
+
+*W Foundry: wybrane trofeum trafia do ekwipunku. Trofeum z Wilka działa samo, gdy postać je nosi: atak z Półflanki na mapie liczy się w oknie ataku jak z Pełnej Flanki. Działanie pozostałych trofeów opisuje ich karta przedmiotu.*

@@ -35,8 +35,21 @@ efekty:
     wartosc: 2
     towarzysz: bronSie
     odPoziomu: 6
+# Efekty nakładane przyciskiem „Nałóż” (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 7 – Odsłonienie: −1 kość do Obrony trafionego przeciwnika do początku twojej następnej tury.
+  - odPoziomu: 7
+    nazwa: Odsłonienie
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    efekty:
+      - pula: obrona
+        wartosc: -1
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 7 – Odsłonienie: atak towarzysza z flanki daje na karcie ataku przycisk „Nałóż” z efektem tego poziomu.
+  - skrypt: odslonienieTowarzysza
+    odPoziomu: 7
   # Poziom 9 – Trening Towarzysza: chybiony Atak Okazyjny na towarzysza daje innym przycisk Ataku Okazyjnego.
   - skrypt: treningTowarzysza
     odPoziomu: 9
@@ -86,7 +99,7 @@ Gdy w ramach akcji Ruszaj wykonasz tylko Podstawowy Ruch swojego Zwierzęcego To
 
 Gdy twój Zwierzęcy Towarzysz atakuje z flanki (Pełnej bądź Półflanki), jego ataki obniżają Obronę przeciwnika o 1 do początku twojej następnej tury.
 
-*W Foundry: system tego nie liczy. Zaznacz w oknie ataku towarzysza pozycję „Flanka” albo „Pół flanka”, a przeciwnikowi obniż Obronę ręcznie.*
+*W Foundry: gdy żetony stoją na mapie, okno ataku towarzysza zaznacza samo pozycję „Flanka” albo „Pół flanka”; bez mapy zaznacz ją sam. Przy zaznaczonej flance karta ataku towarzysza ma przy trafionym przycisk „Nałóż: Odsłonienie”: przeciwnik ma 1 kość mniej w oknie obrony do początku twojej następnej tury.*
 
 ## Poziom 8 – Kontrola
 

@@ -206,6 +206,13 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     Przyjęte: tylko Ataki wykonane wcześniej.
 84. **Przygotowana Prowokacja i Wyzywająca Postawa**: czy po Przygotowaniu darmowe są wszystkie takie Okrzyki, czy
     tylko pierwszy? Przyjęte: pozycja zaznacza się sama przy pierwszym, przy kolejnych gracz zaznacza ją sam.
+85. **Przyczajona Czapla** (Mazari, „Twoje Ataki na przeciwników, z którymi nie sąsiadujesz, są Atakami
+    z Zaskoczenia”): czy dotyczy też ataków dystansowych? Przyjęte: tylko ataków wręcz.
+86. **Osaczenie Rzezimieszka razem z Dziurą w całym**: czy każdy przeciwnik obok jest wtedy Osaczony? Przyjęte: tak.
+87. **Atak z Zaskoczenia** (Cios w Plecy, Przyczajona Czapla): czy działa jak stan Zaskoczenie (obrona bez Uniku
+    i Parowania, trafienie +1 obrażenie)? Przyjęte: tak.
+88. **Druga linia** (Gwardzista, „za każdy metr między tobą a przeciwnikiem”): przeciwnik obok to 0 m czy 1 m?
+    Przyjęte: 0 m, liczą się puste pola między wami.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: ogólny wzór względem Trudności (różnica sukcesów od Trudności?).

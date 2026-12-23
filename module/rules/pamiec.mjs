@@ -98,6 +98,8 @@ export function warunekPamieci(pamiec, klucze, w, dodatkowePrzed = []) {
 export function liczbaZPamieci(pamiec, klucze, klucz, postac = {}) {
   const d = LICZNIKI_ZDARZEN[klucz];
   if (!d) return 0;
+  // Liczby z położenia żetonów wpisuje dopiero okno rzutu (rules/polozenie.mjs → dodajLiczbyPolozenia).
+  if (d.polozenie) return 0;
   if (d.postac) return Math.max(0, Math.floor(n(postac[d.postac])));
   if (d.rozne) return Object.entries(wpisOkresu(pamiec, d.okres, klucze)?.ile ?? {}).filter(([k, v]) => k.startsWith(d.rozne) && n(v) > 0).length;
   const ile = d.zdarzenia.reduce((a, z) => a + ileZdarzen(pamiec, z, d.okres, klucze), 0);
@@ -125,7 +127,7 @@ export const dodajLiczby = (efekty = [], liczby = {}) =>
  * z niej korzysta. Inne postacie nie zapisują nic (mniej zapisów w świecie).
  */
 export function potrzebujePamieci(efekty = [], skrypty = []) {
-  return efekty.some(e => e?.rodzaj === "ulga" || WARUNKI_GDY[e?.gdy]?.pamiec || (LICZNIKI_ZDARZEN[e?.zaKazde] && !LICZNIKI_ZDARZEN[e.zaKazde].postac))
+  return efekty.some(e => e?.rodzaj === "ulga" || WARUNKI_GDY[e?.gdy]?.pamiec || (LICZNIKI_ZDARZEN[e?.zaKazde] && !LICZNIKI_ZDARZEN[e.zaKazde].postac && !LICZNIKI_ZDARZEN[e.zaKazde].polozenie))
     || skrypty.some(s => SKRYPTY_ATUTOW[s.skrypt]?.przygotowanie || SKRYPTY_ATUTOW[s.skrypt]?.pamiec);
 }
 

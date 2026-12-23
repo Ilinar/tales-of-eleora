@@ -52,6 +52,11 @@ efekty:
     koszt: darmowa
     okres: tura
     odPoziomu: 10
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 7 – Zwierzęca Flanka: gdy towarzysz stoi obok celu, twój atak wręcz jest jak z Pełnej Flanki (z mapy).
+  - skrypt: zwierzecaFlanka
+    odPoziomu: 7
 ---
 ### Zwierzęcy Towarzysz
 
@@ -120,7 +125,7 @@ Trenujesz swojego towarzysza. Możesz podnieść dwa wybrane przez siebie jego a
 
 Gdy twój towarzysz sąsiaduje z przeciwnikiem, twoje ataki traktowane są tak, jakbyś atakował z Pełnej Flanki.
 
-*W Foundry: gdy towarzysz sąsiaduje z twoim celem, zaznacz w oknie ataku pozycję „Flanka”.*
+*W Foundry: gdy na mapie żeton twojego Zwierzęcego Towarzysza stoi obok celu, okno twojego ataku wręcz zaznacza samo pozycję „Flanka”. Towarzysz musi być połączony z tobą w ramce „Towarzysze” na zakładce Archetyp. Przy ataku dystansowym albo bez żetonów na mapie zaznacz „Flanka” sam.*
 
 ## Poziom 8 – Wyostrzone Zmysły
 
