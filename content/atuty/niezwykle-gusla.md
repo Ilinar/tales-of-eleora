@@ -8,4 +8,4 @@ wymagania: "Archetyp: Guślarz"
 ---
 Zawsze gdy wykonujesz Gusła, możesz w ich trakcie wykonać akcję Interakcji.
 
-*W Foundry: system tego nie liczy: Interakcję w trakcie Guseł wykonaj sam. Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: system tego nie liczy: Interakcję w trakcie Guseł wykonaj sam..*

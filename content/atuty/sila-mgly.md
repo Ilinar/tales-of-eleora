@@ -13,4 +13,4 @@ efekty:
 ---
 Dodaj 2 kostki do testów Magii, jeśli znajdujesz się w obszarze Mgły.
 
-*W Foundry: okno zaklęcia ma pozycję „Siła Mgły” (+2 kości): zaznacz ją, gdy jesteś w obszarze Mgły. Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: okno zaklęcia ma pozycję „Siła Mgły” (+2 kości): zaznacz ją, gdy jesteś w obszarze Mgły..*

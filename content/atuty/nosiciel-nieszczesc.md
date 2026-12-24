@@ -7,4 +7,4 @@ koszt: 20
 ---
 Zawsze gdy postać, na którą Wyładowałeś Smutek, zaatakuje ciebie, prowokuje Ataki Okazyjne wszystkich sąsiadujących z nią postaci.
 
-*W Foundry: system tego nie liczy: Ataki Okazyjne sąsiadów wykonują ich gracze. Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: system tego nie liczy: Ataki Okazyjne sąsiadów wykonują ich gracze..*

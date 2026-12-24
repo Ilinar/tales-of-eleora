@@ -12,4 +12,4 @@ efekty:
 ---
 Od tej pory, gdy używasz Zasłony, możesz dodać do swojej Obrony poziom swojej Charyzmy zamiast bonusu wynikającego z Tarczy.
 
-*W Foundry: gdy użyjesz Zasłony, okno obrony ma pozycję „Charyzmatyczna Obrona”: system dolicza Charyzmę zamiast premii Tarczy w Zasłonie, a bez tarczy zamiast podstawowego 1. Pozycja jest zaznaczona sama, gdy Charyzma jest większa od tego, co zastępuje. Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: gdy użyjesz Zasłony, okno obrony ma pozycję „Charyzmatyczna Obrona”: system dolicza Charyzmę zamiast premii Tarczy w Zasłonie, a bez tarczy zamiast podstawowego 1. Pozycja jest zaznaczona sama, gdy Charyzma jest większa od tego, co zastępuje..*

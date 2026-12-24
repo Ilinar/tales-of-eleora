@@ -12,4 +12,4 @@ efekty:
 ---
 Po użyciu Anatemy możesz położyć na przeciwniku znacznik Celowania.
 
-*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Potępiony Cel”: kładzie znacznik Celowania i nie zużywa Akcji. Użyj go po Anatemie. Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Potępiony Cel”: kładzie znacznik Celowania i nie zużywa Akcji. Użyj go po Anatemie..*

@@ -27,4 +27,4 @@ efekty:
 ---
 Otrzymujesz jedno darmowe Wzmocnienie Inwokacji Obronnej za każdych dwóch sojuszników, z którymi sąsiadujesz.
 
-*W Foundry: okno Inwokacji Obronnej ma cztery pozycje „Bezpieczna Opoka”, każdą z jednym darmowym Wzmocnieniem. Zaznacz jedną za każdych dwóch sojuszników, z którymi sąsiadujesz. System nie liczy sojuszników obok ciebie. Darmowe Wzmocnienia dochodzą do tych z sukcesów, a karta w czacie podaje, ile było darmowych. Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: okno Inwokacji Obronnej ma cztery pozycje „Bezpieczna Opoka”, każdą z jednym darmowym Wzmocnieniem. Zaznacz jedną za każdych dwóch sojuszników, z którymi sąsiadujesz. System nie liczy sojuszników obok ciebie. Darmowe Wzmocnienia dochodzą do tych z sukcesów, a karta w czacie podaje, ile było darmowych..*

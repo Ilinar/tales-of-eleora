@@ -13,4 +13,4 @@ efekty:
 ---
 Dodaj Charyzmę do inkantacji Magii Umysłu.
 
-*W Foundry: okno Inkantacji zaklęcia Umysłu ma zaznaczoną pozycję „To mój czar…” z twoją Charyzmą. Przy zaklęciach innych rodzajów tej pozycji nie ma. Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: okno Inkantacji zaklęcia Umysłu ma zaznaczoną pozycję „To mój czar…” z twoją Charyzmą. Przy zaklęciach innych rodzajów tej pozycji nie ma..*

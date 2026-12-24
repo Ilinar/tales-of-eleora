@@ -11,4 +11,4 @@ efekty:
 ---
 Trudność twojego Uświęcenia spada o 1.
 
-*W Foundry: okno zaklęcia ma pozycję „Uświęcony” (Trudność −1): zaznacz ją przy Uświęceniu. Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: okno zaklęcia ma pozycję „Uświęcony” (Trudność −1): zaznacz ją przy Uświęceniu..*

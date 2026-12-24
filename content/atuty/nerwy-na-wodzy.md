@@ -15,4 +15,4 @@ efekty:
 ---
 Doskonale panujesz nad emocjami, niektórzy powiedzieliby, że jesteś wyprany z emocji. Otrzymujesz karę 1 kostki do testów Skupienia i Wyładowania, a trudność twoich Emanacji spada o 1.
 
-*W Foundry: okno zaklęcia ma dwie pozycje „Nerwy na wodzy”: −1 kość (zaznacz przy teście Skupienia i Wyładowania) i Trudność −1 (zaznacz przy Emanacji). Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: okno zaklęcia ma dwie pozycje „Nerwy na wodzy”: −1 kość (zaznacz przy teście Skupienia i Wyładowania) i Trudność −1 (zaznacz przy Emanacji)..*

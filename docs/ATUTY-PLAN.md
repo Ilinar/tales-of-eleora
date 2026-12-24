@@ -98,7 +98,7 @@ w swoich plikach.
 
 Zdolności magiczne i atuty o magii z obecnej strony: nowy rodzaj atutu `magiczna` (nowa sekcja na karcie:
 `RODZAJE_CECH` w `module/config.mjs`, `lang/pl.json`, szablon karty, folder w kompendium), efekty rodzajami, które
-obejmują zaklęcia (`module/walka/magia.mjs`). W opisie notatka, że tekst pochodzi sprzed przebudowy magii.
+obejmują zaklęcia (`module/walka/magia.mjs`).
 
 ## Podział pracy (Claude)
 

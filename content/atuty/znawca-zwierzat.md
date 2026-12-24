@@ -20,4 +20,4 @@ efekty:
 ---
 Używaj Zwierząt zamiast Arkanów do inkantacji w Formule Welesa.
 
-*W Foundry: okno Inkantacji Słowa Mocy ma dwie pozycje „Znawca Zwierząt”: jedną z poziomem Zwierząt i drugą z poziomem Arkanów na minusie. Przy słowach Formuły Welesa zaznacz obie. Liczą się same poziomy umiejętności, bez premii. Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: okno Inkantacji Słowa Mocy ma dwie pozycje „Znawca Zwierząt”: jedną z poziomem Zwierząt i drugą z poziomem Arkanów na minusie. Przy słowach Formuły Welesa zaznacz obie. Liczą się same poziomy umiejętności, bez premii..*

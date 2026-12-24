@@ -11,4 +11,4 @@ efekty:
 ---
 W turze, w której położysz dwa znaczniki Celowania, nie tracisz Koncentracji.
 
-*W Foundry: okno każdej Inkantacji ma pozycję „Magiczne Celowanie”. Zaznacz ją w turze, w której położysz dwa znaczniki Celowania, a Inkantacja nie zmniejszy Koncentracji. Gdy w takiej turze nie inkantujesz, a system na końcu tury zmniejszy Koncentrację, popraw modyfikator Koncentracji w ustawieniach magii. System nie liczy znaczników sam. Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: okno każdej Inkantacji ma pozycję „Magiczne Celowanie”. Zaznacz ją w turze, w której położysz dwa znaczniki Celowania, a Inkantacja nie zmniejszy Koncentracji. Gdy w takiej turze nie inkantujesz, a system na końcu tury zmniejszy Koncentrację, popraw modyfikator Koncentracji w ustawieniach magii. System nie liczy znaczników sam..*

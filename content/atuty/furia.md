@@ -12,4 +12,4 @@ efekty:
 ---
 Zawsze gdy wykonujesz reakcję Rozładowania Gniewu, możesz w jej ramach wykonać Atak Okazyjny.
 
-*W Foundry: najpierw kliknij „Rozładowanie” na liście reakcji albo w sekcji Dzika Magia i wybierz Gniew. Potem w zakładce Bitwa, w kolumnie „Darmowe”, kliknij „Furia”: przycisk otwiera okno Ataku Okazyjnego i nie zużywa drugiej Reakcji. Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: najpierw kliknij „Rozładowanie” na liście reakcji albo w sekcji Dzika Magia i wybierz Gniew. Potem w zakładce Bitwa, w kolumnie „Darmowe”, kliknij „Furia”: przycisk otwiera okno Ataku Okazyjnego i nie zużywa drugiej Reakcji..*

@@ -130,8 +130,9 @@ Kolejność ustalona z użytkownikiem 2026-12-16:
 
    Wszystkie atuty są w kompendium (stan: `docs/ATUTY-STAN.md`), także magiczne (rodzaj `magiczna`, osobna sekcja na
    karcie). Atuty magiczne liczą tylko to, co już ma okno zaklęcia i obrony: kości i Trudność testów Magii (cel `magia`),
-   Charyzmę zamiast premii Tarczy w Zasłonie (`zamiana: zaslona`), reakcje z ramek i darmowe działania. Reszta to opis
-   z dopiskiem, że tekst pochodzi sprzed przebudowy magii; po przebudowie trzeba je przejrzeć razem z etapami 4 i 5.
+   Charyzmę zamiast premii Tarczy w Zasłonie (`zamiana: zaslona`), reakcje z ramek i darmowe działania, a od etapu 5
+   podręcznika także to, co liczy magia w Foundry. Reszta to opis z dopiskiem „W Foundry”. Gdy autor przebuduje magię,
+   trzeba je przejrzeć razem z magią.
    Obszary na mapie (Pył, Oliwy, Petardy, Miny, Sztandar, Pieśń, stożki i linie) gracz kładzie z karty czatu albo
    z panelu „Obszary na mapie” w zakładce Bitwa; obszary zaklęć dojdą razem z magią. Jak dodawać:
    `docs/ATUTY-PROGRAMISTA.md`; co ile kosztuje i w jakiej kolejności: `docs/ATUTY-OCENA.md`. Premie zależne od sytuacji na start jako pozycja

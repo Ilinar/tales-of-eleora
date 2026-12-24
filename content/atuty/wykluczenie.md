@@ -10,4 +10,4 @@ Nie możesz kumulować przeciwnych sobie emocji – gdy kumulujesz Gniew nie mo�
 
 zasady działają również w drugą stronę).
 
-*W Foundry: system tego nie liczy. Gracz pilnuje, żeby nie kumulować naraz przeciwnych emocji. Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: system tego nie liczy. Gracz pilnuje, żeby nie kumulować naraz przeciwnych emocji..*
