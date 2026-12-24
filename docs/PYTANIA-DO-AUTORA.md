@@ -274,6 +274,15 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
      atakuje też sojuszników w Pyle? Przyjęte: każdy Pył, bez sojuszników.
 112. **Bomba Dymna** (Cień, poziom 2): czy rzut Pyłem w reakcji Zawsze pod ręką zastępuje preparat, czy jest
      dodatkowo? Przyjęte: zastępuje, reakcja to wtedy rzut Pyłem.
+113. **Mordercza Celność**: „zredukować 1 punkt Pancerza i Odporności” to 1 za każdy zużyty znacznik Celowania czy 1
+     łącznie? Przyjęte: 1 za każdy znacznik.
+114. **W drzazgi!**: gdy postać ma kilka broni improwizowanych naraz (np. w obu rękach), rozpada się tylko ta, której
+     obrażenia dały premię? Przyjęte: premia z najwyższych obrażeń, a przypomnienie wymienia wszystkie.
+115. **Barania Szarża**: zwalnia z Reakcji tylko Odepchnięcie czy każdą Brudną Sztuczkę przy Szarży? Przyjęte: pozycja
+     do zaznaczenia z opisem „Przy Szarży, tylko Odepchnięcie”.
+116. **Mistrz Wojny i Wściekły Atak**: „Atak” w opisie to tylko podstawowa akcja Atak czy każdy atak, także zdolnością
+     i Atakiem Okazyjnym? Przyjęte: każdy atak za Akcję, bez Ataków Okazyjnych.
+117. **Postrach Bitwy**: czy odzyskana Reakcja może przekroczyć limit Reakcji na turę? Przyjęte: może.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: Rozstrzygnięte (odpowiedzi graczy, gracze 1 · ZO-2): uproszczona tabela ze strony jest
@@ -500,15 +509,6 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     Czy Prawdziwa Siła i Pięść Bryzara zostają, skoro Własna Dłoń jest w części do usunięcia? Czy darmowe Wzmocnienia
     Bezpiecznej Opoki mają limit? Czy Pieśni Klingi to Pieśni Barda z Trudnością, czy zwykłe Ataki? Przyjęte: opis;
     opis; zostają z dopiskiem; najwyżej 4; opis.
-79. **Mordercza Celność**: „zredukować 1 punkt Pancerza i Odporności” to 1 za każdy zużyty znacznik Celowania czy 1
-    łącznie? Przyjęte: 1 za każdy znacznik.
-80. **W drzazgi!**: gdy postać ma kilka broni improwizowanych naraz (np. w obu rękach), rozpada się tylko ta, której
-    obrażenia dały premię? Przyjęte: premia z najwyższych obrażeń, a przypomnienie wymienia wszystkie.
-81. **Barania Szarża**: zwalnia z Reakcji tylko Odepchnięcie czy każdą Brudną Sztuczkę przy Szarży? Przyjęte: pozycja
-    do zaznaczenia z opisem „Przy Szarży, tylko Odepchnięcie”.
-82. **Mistrz Wojny i Wściekły Atak**: „Atak” w opisie to tylko podstawowa akcja Atak czy każdy atak, także zdolnością
-    i Atakiem Okazyjnym? Przyjęte: każdy atak za Akcję, bez Ataków Okazyjnych.
-83. **Postrach Bitwy**: czy odzyskana Reakcja może przekroczyć limit Reakcji na turę? Przyjęte: może.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

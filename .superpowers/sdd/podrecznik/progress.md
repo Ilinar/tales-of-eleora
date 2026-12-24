@@ -112,3 +112,5 @@
 - Testy e2e magii (c88a79d, ~190 sprawdzeń): 2 błędy, oba poprawione w 428cd30 i sprawdzone na 2b5d172. Przegląd etapu 5 odhaczony.
 - Zlecony projekt partii etapu 6 (general-purpose opus, tylko odczyt, wynik scratchpad/projekt-etap6.md).
 - 4.10h (nokaut, Mistrzowska Szermierka) i 4.10i (Ataki Okazyjne z karty) gotowe, 619 testów; wpisy (4.10h), (4.10i/k) przeniesione; Karcenie usunięte z DO-DECYZJI.
+- Worker 4.10: wysłane 4.10g i 4.10j.
+- Pytania 79–83 przeniesione do części Atuty i zdolności jako 113–117 (każda część ma własną numerację; nowe pytania o zdolności typów dopisuj tam).
