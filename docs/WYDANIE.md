@@ -1,46 +1,19 @@
 **Przed aktualizacją zrób kopię świata.**
 
 Nowe w tej wersji:
-- **Cała magia ze strony zasad:** wszystkie Słowa Mocy Arkanów, 60 Wezwań i 60 Litanii Wiary, Dzika Magia ze 131
-  Emanacjami i tabelami Wybuchu Mocy oraz 12 Pieśni Barda. Zdolności archetypów Mag, Kapłan, Guślarz i Czarownik razem
-  z ich typami (np. Bard, Dziki Mag, Mnich) oraz 50 atutów magicznych działają w systemie. Czego system nie liczy sam,
-  opisuje dopisek „W Foundry: …”. 33 zaklęcia i 3 Inwokacje mają na karcie w czacie przycisk „Połóż obszar”, który
-  kładzie obszar na mapie.
-- **Czas wolny:** ramka „Czas wolny (Okno)” na zakładce Postać liczy akcje w tygodniu i ma przyciski Odpoczynek,
-  Relacje, Poszukiwania, Opieka Medyczna, Praca i Trening. Praca dopisuje zarobek do sakiewki, a Trening obniża koszt
-  następnego poziomu w PD.
-- **Podróż:** przycisk „Podróż” w ramce Zdrowie na zakładce Bitwa otwiera okno, które liczy Zmęczenie według tempa,
-  także z wierzchowcem i pojazdem.
-- **Test ciągły:** ramka „Testy ciągłe” na zakładce Postać zbiera sukcesy z kolejnych prób.
-- **Oddanie inicjatywy:** w swojej turze kliknij reakcję „Oddanie inicjatywy” na liście akcji i wybierz postać. Tracker
-  walki przestawi cię za nią, a resztę tury dokończysz po niej. Oddania nie da się cofnąć: po pomyłce MG ustawia
-  kolejność ręcznie.
-- **Więcej zdolności typów działa samo,** np. po niektórych atakach i obronach karta w czacie ma przycisk Ataku
-  Okazyjnego, Okrzyki same nakładają swoje skutki, trucizna na broni ma dawki, a Atak z Zaskoczenia zaznacza się sam
-  według przebiegu walki.
-- **Władca Bestii według obecnej strony:** Szybkie Komendy są od poziomu 1, Trening Obronny od poziomu 2, a na
-  poziomie 4 jest Wyraźna Komenda. Po śmierci towarzysza nie ma już 5 obrażeń i testu Woli: w czacie pojawia się
-  przycisk „Dodaj cechę Osowiały”.
-- **Nowe ustawienia świata dla MG:** liczba akcji Okna w tygodniu, Ciężar w podróży i zasada domowa o powtórzonej
-  umiejętności startowej.
+- **Jeden wygląd całego systemu.** Pergamin, burgundowe tytuły i ramki z karty postaci mają teraz wszystkie okna
+  systemu (test, wybór, podróż, okna magii i obszarów, kreator), paski tytułu okien, wiadomości w czacie, podręcznik
+  w Foundry, okna kompendiów, tabele losowania i cały pasek boczny: czat, tracker walki, katalogi i ustawienia. Wygląd
+  jest taki sam w jasnym i w ciemnym motywie Foundry.
+- **Karta rzutu w czacie** nie ma już podwójnej ramki: pod nazwą postaci przez całą wiadomość biegnie burgundowy pas
+  z tytułem. Szept ma niebieską ramkę, a rzut „na ślepo” przerywaną.
 
-Poprawione po uwagach testerów:
-- **Wymagania atutów:** gdy postać ich nie spełnia, kreator i karta pokazują przy atucie czerwony trójkąt. Kreator
-  ostrzega też przy atrybutach i umiejętnościach. System niczego nie blokuje.
-- **Zasłony:** druga i każda następna Zasłona w tej samej turze dodaje do Obrony 1 i premie z atutów, bez premii
-  tarczy.
-- **Flanka:** okno ataku zaznacza ją tylko wtedy, gdy cel jest w zasięgu twojej broni białej. Do flanki liczy się
-  sojusznik z dobytą bronią białą, a bez niej tylko z atutem Pięściarz.
+Sprawdźcie, czy wszystkie napisy da się wygodnie przeczytać, szczególnie w trackerze walki, w spisie stron
+podręcznika i w oknach z wieloma polami, przy jasnym i przy ciemnym motywie. Co jest, co sprawdzić i jak zgłaszać
+błędy: [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
 
-Zasady według odpowiedzi doświadczonych graczy: jeden „Zatamuj” zdejmuje wszystkie Krwawienia, przy dokładnie 0 Zdrowia
-nie ma rany z tabeli, Łzę Svara można wydać jak Kość Heroizmu, a przy ataku na kilka celów kości Celowania liczą się
-tylko przy pierwszym celu.
-
-Prawie wszystko z tych list sprawdził automat w Foundry. Nie sprawdził jeszcze zmian we flance, Ciężaru w podróży,
-podróży woźnicy ani listy pacjentów Opieki Medycznej, która pokazuje postacie z żetonem na scenie, którą oglądasz,
-i wskazane klawiszem T. Automat nie zastąpi prawdziwej sesji, więc zgłaszajcie wszystko, co działa inaczej niż przy
-stole. Co jest, co sprawdzić i jak zgłaszać błędy:
-[docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
+Zmiany z wersji 0.12.0 (cała magia, czas wolny, podróż, test ciągły, Oddanie inicjatywy) są opisane w jej
+wydaniu na GitHubie.
 
 ## Aktualizacja
 1. Ekran startowy Foundry → **Systemy gry** → przy Tales of Eleora kliknij **Aktualizuj**.
