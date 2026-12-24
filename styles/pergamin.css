@@ -181,6 +181,7 @@
    ========================================================== */
 
 .application.eleora .window-content {
+  --color-text-emphatic: var(--el-tekst);
   font-size: 15px;
   line-height: 1.3;
 
@@ -207,6 +208,11 @@
   & :is(input, select, textarea):focus { outline: none; border-color: var(--el-akcent); box-shadow: 0 0 0 2px rgba(122, 31, 31, 0.25); }
   & ::placeholder { color: var(--el-podpowiedz); font-style: italic; }
   & select :is(option, optgroup) { background: var(--el-pole); color: var(--el-tekst); }
+  & :is(input[type="checkbox"], input[type="radio"]) {
+    --checkbox-background-color: var(--el-pole);
+    --checkbox-checked-color: var(--el-akcent);
+    --checkbox-checkmark-color: var(--el-na-akcencie);
+  }
   & :is(input[type="checkbox"], input[type="radio"]):not(:checked)::before { -webkit-text-stroke: 1px var(--el-ramka); }
   & :is(input[type="text"], input[type="number"], select, textarea):disabled { background: var(--el-wyliczone); border-style: dashed; }
   & fieldset { border: 1px solid var(--el-linia); border-radius: 4px; }
@@ -576,7 +582,7 @@
   & .journal-entry-page { font-family: var(--el-pismo); font-size: 16px; line-height: 1.4; color: var(--el-tekst); }
   & .journal-entry-page + .journal-entry-page { padding-top: 16px; border-top: 1px dotted var(--el-linia); }
   /* Tytuł strony i nagłówki pierwszego stopnia z zawijasami jak tytuły części karty w widoku „Wszystko”. */
-  & .journal-entry-page :is(.journal-page-header h1, h1) {
+  & .journal-entry-page .journal-page-header :is(h1, h2, h3) {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -587,14 +593,15 @@
     text-transform: uppercase;
     border: none;
   }
-  & .journal-entry-page :is(.journal-page-header h1, h1)::before,
-  & .journal-entry-page :is(.journal-page-header h1, h1)::after {
+  & .journal-entry-page .journal-page-header :is(h1, h2, h3)::before,
+  & .journal-entry-page .journal-page-header :is(h1, h2, h3)::after {
     content: "";
     flex: 0 1 160px;
     height: 28px;
     background: url("ozdobniki/zawijas.svg") right center / contain no-repeat;
   }
-  & .journal-entry-page :is(.journal-page-header h1, h1)::after { transform: scaleX(-1); }
+  & .journal-entry-page .journal-page-header :is(h1, h2, h3)::after { transform: scaleX(-1); }
+  & .journal-entry-page .journal-page-content h1 { font-size: 20px; text-align: center; border-bottom: 1px solid var(--el-ramka); }
   & .journal-entry-page h2 { font-size: 18px; border-bottom: 1px solid var(--el-ramka); }
   & .journal-entry-page h3 { font-size: 16px; border-bottom: 1px dotted var(--el-linia); }
   & .journal-entry-page :is(h4, h5, h6) { font-size: 14px; }
@@ -607,7 +614,7 @@
   & .directory-list .directory-item { border-bottom: 1px solid var(--el-linia); }
   & .directory-list .directory-item:hover { background: var(--el-wiersz); }
   & .directory-list .directory-item :is(.entry-name, .document-name) { font-family: var(--el-pismo); font-size: 15px; font-weight: 600; color: var(--el-tekst); }
-  & .directory-list .directory-item :is(.entry-name, .document-name) a:hover { color: var(--el-akcent); text-shadow: none; }
+  & .directory-list .directory-item :is(.entry-name, .document-name):is(:hover, :has(a:hover)) { color: var(--el-akcent); text-shadow: none; }
   & .directory-list .directory-item img { border: 1px solid var(--el-linia); border-radius: 3px; }
   & .folder > .folder-header { font-family: var(--el-naglowki); color: var(--el-na-akcencie); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); }
   & .folder > .folder-header:not([style*="background"]) { background: var(--el-guzik); border-color: var(--el-zloto); }
@@ -653,7 +660,8 @@
   & .combat-tracker .inline-control { --button-text-color: var(--el-szary); --button-hover-text-color: var(--el-akcent); }
   & .combat-tracker .inline-control.active { --button-text-color: var(--el-akcent); }
   & .combat-tracker .token-initiative { color: var(--el-akcent); font-family: var(--el-naglowki); font-weight: 700; }
-  & .combat-tracker .token-initiative button { filter: drop-shadow(0 0 2px rgba(43, 33, 24, 0.6)); }
+  & .combat-tracker .token-initiative button:not(:hover) { filter: invert(0.85) sepia(0.6) drop-shadow(0 0 1px rgba(251, 241, 214, 0.8)); }
+  & .combat-tracker .token-initiative button:hover { filter: drop-shadow(0 0 3px var(--el-akcent)); }
   & .combat-tracker .token-effect[src$=".svg"] { filter: brightness(0) opacity(0.75); }
   & .combat-controls button:not(.icon) { font-family: var(--el-naglowki); font-weight: 700; letter-spacing: 0.03em; }
   & .combat-controls button {
@@ -666,3 +674,20 @@
   & .combat-controls button > i { color: var(--el-zloto-jasne); }
 }
 .combat-sidebar.sidebar-popout .window-content { background: var(--el-tlo); }
+
+/* Pola i podświetlenie wierszy w trackerze: Foundry ustawia te zmienne na liście i na samym polu, nie na pasku. */
+.combat-sidebar .combat-tracker {
+  --entry-hover-bg: var(--el-wiersz);
+  --entry-active-bg: rgba(246, 238, 219, 0.6);
+  --active-input-bg-color: var(--el-pole);
+}
+:is(.application:is(.eleora-pergamin, .combat-sidebar.sidebar-popout) .window-content, .combat-sidebar, .chat-message) :is(input, select, textarea) {
+  --input-background-color: var(--el-pole);
+  --input-text-color: var(--el-tekst);
+  --input-border-color: var(--el-ramka);
+  --input-focus-outline-color: var(--el-akcent);
+  --input-placeholder-color: var(--el-podpowiedz);
+}
+
+/* Wysunięty czat: okno ma już ramkę, wiadomość nie dokłada drugiej. */
+.chat-popout .window-content .chat-message { border-width: 0 0 1px; border-radius: 0; box-shadow: none; }

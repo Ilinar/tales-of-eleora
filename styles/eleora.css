@@ -321,7 +321,7 @@
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
 }
 .eleora-karta > header :is(h3, .podtytul) { color: var(--el-na-akcencie); }
-.eleora-karta > header h3 { margin: 0; font-size: 15px; letter-spacing: 0.03em; border: none; }
+.chat-message .eleora-karta > header h3, .eleora-karta > header h3 { margin: 0; font-size: 15px; letter-spacing: 0.03em; border: none; }
 .eleora-karta header img { width: 36px; height: 36px; border: 1px solid var(--el-zloto); border-radius: 3px; background: var(--el-tlo-2); }
 .eleora-karta .podtytul { margin: 0; font-size: 0.8em; opacity: 0.9; }
 .eleora-karta .kosc {
