@@ -20,6 +20,7 @@ import { obrazeniaNaLinii, obrazeniaAtakuNaWylot } from "../rules/linia.mjs";
 import { leczenieOdpoczynku, skutekOdpoczynku } from "../rules/odpoczynek.mjs";
 import { zmeczenieKarty, zmeczenieZTempa } from "../rules/podroz.mjs";
 import { rozdzielLeczenie } from "../rules/okno.mjs";
+import { doliczPoZmianie, stanKartyCiaglego } from "../rules/ciagly.mjs";
 import { wynikiWobecCelu } from "../rules/celowanie.mjs";
 import { opisKoncaStanu, silaPostaci } from "./koniec-stanu.mjs";
 
@@ -226,7 +227,9 @@ function kontekst(karta) {
     // Podróż szybszym tempem: Zmęczenie z drogi i Ciężaru + brakujące sukcesy testu Krzepy (rules/podroz.mjs).
     ...(karta.podroz ? { podroz: kontekstPodrozy(karta.podroz, ocena) } : {}),
     // Opieka Medyczna: sukcesy testu Medycyny do rozdzielenia między pacjentów (rules/okno.mjs → rozdzielLeczenie).
-    ...(karta.opieka ? { opieka: kontekstOpieki(karta.opieka, ocena) } : {})
+    ...(karta.opieka ? { opieka: kontekstOpieki(karta.opieka, ocena) } : {}),
+    // Próba testu ciągłego: dopisane sukcesy, suma i cel (rules/ciagly.mjs → stanKartyCiaglego).
+    ...(karta.ciagly ? { ciagly: { ...karta.ciagly, ...stanKartyCiaglego(karta.ciagly), krytyczna: ocena.krytycznaPorazka } } : {})
   };
   // Okrzyk „przebicia”: zamiast Zaliczeń z sukcesów karta pokazuje przebicia każdego celu sporu.
   if (karta.okrzyk?.przebicia) ctx.przebiciaOkrzyku = true;
@@ -389,6 +392,16 @@ const OPERACJE = {
     karta.zmeczeniePrzyjete = cofnij ? 0 : Math.max(0, Number(ile) || 0);
   },
   /** Opieka Medyczna: punkt wyleczony u pacjenta `cel` (`klucz`: numer kliknięcia; `cofnij`: napis znika, punkt wraca do puli). */
+  /** Test ciągły: próba cofnięta prawym klikiem (nic nie dopisuje) albo przywrócona z `doliczone` liczonym od nowa. */
+  ciaglyCofniety(karta, { cofnij = true, doliczone = 0 } = {}) {
+    if (!karta.ciagly) return;
+    karta.ciagly.cofniete = cofnij;
+    if (!cofnij) karta.ciagly.doliczone = Math.max(0, Number(doliczone) || 0);
+  },
+  /** Test ciągły po Krytycznej porażce: MG zaczął go od nowa (suma przedmiotu wyzerowana). */
+  ciaglyOdNowa(karta) {
+    if (karta.ciagly) karta.ciagly.odNowa = true;
+  },
   opieka(karta, { cel, klucz, cofnij = false }) {
     const c = karta.opieka?.cele?.[cel];
     if (!c) return;
@@ -419,8 +432,30 @@ async function zapiszOperacje({ wiadomosc, op }) {
   if (!karta || !OPERACJE[op.typ]) return;
   const sukcesyPrzed = ocenKarte(karta).sukcesy;
   OPERACJE[op.typ](karta, op);
+  const roznica = dopiszDoCiaglego(karta, op);
   await zapiszKarte(message, karta);
   if (op.typ === "heroizm") await odblokujZaciecie(karta, sukcesyPrzed);
+  if (roznica) await zmienSumeCiaglego(karta, roznica);
+}
+
+/**
+ * Próba testu ciągłego, której sukcesy zmieniły się po rzucie (Kość Heroizmu, Wsparcie): karta dopisuje różnicę
+ * (rules/ciagly.mjs → doliczPoZmianie). Zwraca, o ile zmienić sumę przedmiotu. Cofnięta próba i próba po „Zacznij od
+ * nowa” niczego nie dopisują.
+ */
+function dopiszDoCiaglego(karta, op) {
+  const c = karta.ciagly;
+  if (!c || c.cofniete || c.odNowa || op.typ.startsWith("ciagly")) return 0;
+  const { doliczone, roznica } = doliczPoZmianie(c.doliczone, ocenKarte(karta).sukcesy);
+  c.doliczone = doliczone;
+  return roznica;
+}
+
+/** Zmień sumę przedmiotu „Test ciągły” z karty (nie mniej niż 0); `proby`: zmiana liczby prób. Usunięty test pomija. */
+export async function zmienSumeCiaglego(karta, roznica, { proby = 0 } = {}) {
+  const item = (await fromUuid(karta.aktor))?.items.get(karta.ciagly?.id);
+  if (!item?.isOwner) return;
+  await item.update({ "system.suma": Math.max(0, item.system.suma + roznica), ...(proby ? { "system.proby": Math.max(0, item.system.proby + proby) } : {}) });
 }
 
 /**
@@ -698,8 +733,19 @@ export function podepnijKarte(message, html) {
   }
   // Wiadomości sprzed przeniesienia Kości Heroizmu do menu mają ten przycisk zapisany w treści.
   html.querySelectorAll('[data-akcja="heroizm"]').forEach(el => el.remove());
+  // Przyciski tylko dla MG (test ciągły: „Zacznij od nowa”).
+  if (!game.user.isGM) html.querySelectorAll("[data-tylko-mg]").forEach(el => el.remove());
   // Napisy „Zadano obrażenia”, „Nałożono: …”: prawy klik cofa (czat/cofanie.mjs).
   podepnijNapisy(message, html);
+  // Wiersz próby testu ciągłego: prawy klik cofa dopisane sukcesy, drugi prawy klik dopisuje je znowu.
+  html.querySelectorAll("[data-ciagly]").forEach(el => el.addEventListener("contextmenu", ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    przelaczCiagly(message).catch(err => {
+      console.error(err);
+      ui.notifications.error(err.message);
+    });
+  }));
   html.querySelectorAll("[data-akcja]").forEach(el => el.addEventListener("click", ev => {
     ev.preventDefault();
     obsluzAkcje(message, el.dataset, ev).catch(err => {
@@ -750,6 +796,34 @@ export async function uzyjHeroizmu(message, { brawura = false, lza = false } = {
   }
 }
 
+/**
+ * Prawy klik na wierszu próby testu ciągłego (właściciel postaci albo MG): cofa dopisane sukcesy i próbę albo dopisuje je
+ * z powrotem według obecnych sukcesów karty.
+ */
+async function przelaczCiagly(message) {
+  const karta = kartaZWiadomosci(message);
+  const c = karta?.ciagly;
+  if (!c || c.odNowa) return;
+  const aktor = await fromUuid(karta.aktor);
+  if (!aktor?.isOwner) return;
+  if (!c.cofniete) {
+    await zmienKarte(message, { typ: "ciaglyCofniety", cofnij: true });
+    return zmienSumeCiaglego(karta, -(Number(c.doliczone) || 0), { proby: -1 });
+  }
+  const doliczone = Math.max(0, ocenKarte(karta).sukcesy);
+  await zmienKarte(message, { typ: "ciaglyCofniety", cofnij: false, doliczone });
+  return zmienSumeCiaglego(karta, doliczone, { proby: 1 });
+}
+
+/** „Zacznij od nowa” po Krytycznej porażce (MG): suma testu ciągłego wraca do 0, liczba prób zostaje. */
+async function ciaglyOdNowa(message) {
+  const karta = kartaZWiadomosci(message);
+  if (!game.user.isGM || !karta?.ciagly || karta.ciagly.odNowa) return;
+  const item = (await fromUuid(karta.aktor))?.items.get(karta.ciagly.id);
+  await zmienKarte(message, { typ: "ciaglyOdNowa" });
+  if (item) await item.update({ "system.suma": 0 });
+}
+
 async function obsluzAkcje(message, d, ev) {
   const karta = kartaZWiadomosci(message);
   switch (d.akcja) {
@@ -784,6 +858,7 @@ async function obsluzAkcje(message, d, ev) {
       return wykonajUMG("zmeczeniePodrozy", { wiadomosc: message.id });
     }
     case "opieka": return wykonajUMG("opieka", { wiadomosc: message.id, cel: Number(d.cel) });
+    case "ciaglyOdNowa": return ciaglyOdNowa(message);
     case "kontra": return wykonajUMG("kontra", { wiadomosc: message.id, cel: Number(d.cel) });
     case "przekieruj": {
       const { przekierujAtak } = await import("../walka/atak.mjs");

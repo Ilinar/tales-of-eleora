@@ -226,6 +226,20 @@
   {{/if}}
   {{/if}}
 
+  {{#if ciagly}}
+  <p class="ciagly{{#if ciagly.cofniete}} cofniety{{/if}}" data-ciagly data-tooltip="EL.Ciagly.cofnijOpis">
+    {{#if ciagly.odNowa}}{{localize "EL.Ciagly.kartaOdNowa" nazwa=ciagly.nazwa cel=ciagly.cel}}
+    {{else if ciagly.cofniete}}{{localize "EL.Ciagly.kartaCofnieta" nazwa=ciagly.nazwa}}
+    {{else}}{{localize "EL.Ciagly.karta" nazwa=ciagly.nazwa dodane=ciagly.dodane razem=ciagly.razem cel=ciagly.cel}}{{/if}}
+    <span class="rozbicie">{{localize "EL.Ciagly.proba" proba=ciagly.proba}}{{#if ciagly.okres}} ({{ciagly.okres}}){{/if}}</span>
+  </p>
+  {{#if ciagly.osiagniety}}<p class="ciagly osiagniety"><strong>{{localize "EL.Ciagly.osiagniety"}}</strong></p>{{/if}}
+  {{#if ciagly.krytyczna}}
+  <p class="ciagly">{{localize "EL.Ciagly.krytyczna"}}</p>
+  {{#unless ciagly.odNowa}}<div class="przyciski stopka" data-tylko-mg><button type="button" data-akcja="ciaglyOdNowa">{{localize "EL.Ciagly.odNowa"}}</button></div>{{/unless}}
+  {{/if}}
+  {{/if}}
+
   {{#if karta.okno}}
   {{#each karta.okno.linie}}<p class="okno-czasu">{{this}}</p>{{/each}}
   {{/if}}

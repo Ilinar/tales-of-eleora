@@ -31,6 +31,11 @@
     <label>{{localize "EL.Spor.przeciwnikRzuca"}} <select name="sporTest">{{selectOptions spor.opcje selected=spor.domyslny}}</select></label>
   </fieldset>
   {{/if}}
+  {{#if ciagle}}
+  <div class="pola">
+    <label data-tooltip="EL.Ciagly.doliczOpis">{{localize "EL.Ciagly.dolicz"}} <select name="ciagly">{{selectOptions ciagle}}</select></label>
+  </div>
+  {{/if}}
   {{#if uwaga}}<p class="uwaga">{{uwaga}}</p>{{/if}}
   {{#if trudnosc}}<p class="uwaga" data-bez-testu hidden>{{localize "EL.Test.bezTestu"}}</p>{{/if}}
   <p class="suma">{{localize "EL.Test.pula"}}: <strong data-suma>{{suma}}</strong> k6</p>

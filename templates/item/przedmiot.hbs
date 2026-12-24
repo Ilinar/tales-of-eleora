@@ -229,6 +229,16 @@
     {{#unless kosztPoprawny}}<p class="uwaga">{{localize "EL.Zdolnosc.zlyKoszt"}}</p>{{/unless}}
     {{/if}}
 
+    {{#if typ_ciagly}}
+    <div class="siatka-pol">
+      <label>{{localize "EL.Ciagly.test"}} <select name="system.test">{{selectOptions opcjeTestuCiaglego selected=s.test}}</select></label>
+      <label data-tooltip="EL.Ciagly.celOpis">{{localize "EL.Ciagly.cel"}} <input type="number" name="system.cel" value="{{s.cel}}" min="1"></label>
+      <label>{{localize "EL.Ciagly.suma"}} <input type="number" name="system.suma" value="{{s.suma}}" min="0"></label>
+      <label>{{localize "EL.Ciagly.proby"}} <input type="number" name="system.proby" value="{{s.proby}}" min="0"></label>
+      <label data-tooltip="EL.Ciagly.okresOpis">{{localize "EL.Ciagly.okres"}} <input type="text" name="system.okres" value="{{s.okres}}"></label>
+    </div>
+    {{/if}}
+
     {{#if typ_receptura}}
     <div class="siatka-pol">
       <label>{{localize "EL.Receptura.rodzajNazwa"}} <select name="system.rodzaj">{{selectOptions opcjeReceptur selected=s.rodzaj}}</select></label>

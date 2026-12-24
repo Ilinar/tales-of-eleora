@@ -13,6 +13,7 @@ import { maCzasowy, BEZ_LICZBY, KONIEC_EFEKTU, bezLiczby as efektBezLiczby } fro
 import { scal, zmianaPola } from "../rules/sciezki.mjs";
 import { maPoczatek } from "../rules/poczatek.mjs";
 import { TYPY_RZECZY, nazwyRzeczy, znajdzWKompendiach } from "../postac/rozwoj.mjs";
+import { opcjeTestow } from "../walka/spor.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -262,6 +263,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       atutOkrzyku: item.type === "okrzyk" && item.system.zrodlo ? item.actor?.items.get(item.system.zrodlo)?.name : null,
       opcjeWywolan: { "": game.i18n.localize("EL.Brak"), ...opcje(WYWOLANIA) },
       kosztPoprawny: item.type !== "akcja" || !!parsujKoszt(item.system.koszt),
+      // Test ciągły: umiejętność, sam atrybut albo statystyka (klucz jak w walka/spor.mjs → kluczTestu).
+      opcjeTestuCiaglego: item.type === "ciagly" ? opcjeTestow() : null,
       opcjeWszystkichUmiejetnosci: opcje(UMIEJETNOSCI, v => v.etykieta),
       ekwipunekPrzedmiotu: ["bron", "pancerz", "tarcza", "przedmiot"].includes(item.type),
       maPoziomy: item.type === "archetyp" || item.type === "typ",

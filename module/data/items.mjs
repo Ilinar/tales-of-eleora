@@ -435,6 +435,20 @@ export class EfektData extends foundry.abstract.TypeDataModel {
 }
 
 /**
+ * Test ciągły (zasady, „Test Ciągły”; rules/ciagly.mjs): `test` to klucz testu jak w walka/spor.mjs → kluczTestu
+ * („u:wiedza”, „a:sila”), `cel` to sukcesy potrzebne do końca, `suma` to sukcesy zebrane dotąd, `proby` to liczba prób,
+ * a `okres` to czas jednej próby jako tekst („1 dzień”). Ramka „Testy ciągłe” na zakładce Postać; bestie jej nie mają.
+ */
+export class CiaglyData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), test: tekst("u:wiedza"), cel: liczba(10, { min: 1 }), suma: liczba(0, { min: 0 }),
+      proby: liczba(0, { min: 0 }), okres: tekst("")
+    };
+  }
+}
+
+/**
  * Zdolność wpisana w poziom archetypu, typu albo drogi: nazwa, opis (HTML), efekty, efekt nakładany na cel, skrypt
  * (klucz z config.SKRYPTY_ATUTOW, „” = bez skryptu; rules/skrypty.mjs), warunek (nazwa sytuacji przełącznika na karcie)
  * i przedmioty: nazwy formuł, modlitw, słów, Emanacji, Pieśni albo zaklęć, które postać dostaje z kompendiów po

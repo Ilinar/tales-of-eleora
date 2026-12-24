@@ -253,7 +253,8 @@ export const IKONY_PRZEDMIOTOW = {
   receptura: "icons/consumables/potions/bottle-bulb-corked-green.webp",
   akcja: "icons/svg/clockwork.svg",
   zdolnosc: "icons/svg/upgrade.svg",
-  efekt: "icons/svg/aura.svg"
+  efekt: "icons/svg/aura.svg",
+  ciagly: "icons/sundries/misc/hourglass-wood.webp"
 };
 
 /**

@@ -570,6 +570,8 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     Fizycznych, czy pole magii mówi tylko, które rany goją się pierwsze? Przyjęte: zużyte sukcesy nie leczą drugi raz.
 95. **Opieka Medyczna**: czy „punkt życia” to tylko obrażenia Fizyczne, czy też Zatrucie albo Obuchowe? Przyjęte:
     tylko Fizyczne.
+96. **Test Ciągły i zwykły test**: czy Krytyczna porażka w zwykłym teście doliczonym do testu ciągłego niweczy całe
+    działanie tak samo jak w próbie testu ciągłego? Przyjęte: tak, decyduje MG.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

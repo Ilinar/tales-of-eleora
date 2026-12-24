@@ -652,6 +652,20 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** Opiekę Medyczną z pacjentem innego gracza (z MG i bez MG); cofanie punktu; Odpoczynek
   postaci leczonej magicznie; ostrzeżenie ponad limit; wygląd ramki na karcie i karty Opieki w ciemnym motywie.
 
+### Test ciągły (jeszcze niesprawdzony w Foundry)
+- **Ramka „Testy ciągłe”** na zakładce Postać. Przycisk „+” dodaje nowy test ciągły. W jego oknie wpisz nazwę, wybierz
+  test (umiejętność, atrybut albo statystykę), cel (ile sukcesów razem) i czas jednej próby, np. „1 dzień”. MG może też
+  przeciągnąć gotowy test ciągły na kartę gracza.
+- **Kość przy teście** otwiera zwykłe okno testu bez Trudności, z wierszem „Test ciągły: 7 / 15 sukcesów, próba 4
+  (1 dzień)”. Sukcesy dopisują się od razu, a karta w czacie pokazuje „+4, razem 11 / 15” i „Cel osiągnięty”.
+- **Zwykły test** tej samej umiejętności, atrybutu albo statystyki ma w oknie pole „Dolicz do testu ciągłego”.
+- Kość Heroizmu wydana później dopisuje różnicę. Prawy klik na wierszu testu ciągłego w czacie cofa próbę, drugi prawy
+  klik przywraca ją. Po Krytycznej porażce karta przypomina o zasadzie, a MG ma przycisk „Zacznij od nowa”, który
+  zeruje sumę. Test ciągły nie znika sam po osiągnięciu celu: usuń go z karty, gdy przestanie być potrzebny.
+- Testów ciągłych nie ma w Podręczniku. Przygotowuje je MG w swoim świecie, a „Wpisy z Foundry do Podręcznika” je pomija.
+- **Sprawdźcie szczególnie:** pole „Dolicz” w zwykłym teście; Kość Heroizmu i prawy klik po rzucie; przycisk „Zacznij
+  od nowa” (widzi go tylko MG); wygląd ramki i karty w czacie w ciemnym motywie.
+
 ## Jak przyjęliśmy niejasne zasady
 
 Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej, zgłoście to.

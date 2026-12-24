@@ -512,6 +512,13 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Cechy plemion w Oknie** (Współpraca, Niespokojna dusza, A co u ciebie?) to pozycje do zaznaczenia w oknie testu;
   Niespokojna dusza pokazuje się tylko, gdy żadna akcja w tym Oknie się nie powtarza. Zmiana: nagłówki YAML plemion
   i `celeOkna` w `module/walka/okno.mjs`.
+- **Test ciągły**: przedmiot postaci (ramka „Testy ciągłe” na zakładce Postać), a nie treść podręcznika: nie ma
+  kompendium, a import go pomija. Czas próby to zwykły tekst. Pole „Dolicz do testu ciągłego” jest w teście
+  umiejętności, atrybutu, statystyki i w Poszukiwaniach; dolicza wszystkie sukcesy, a Wsparcie i Kość Heroizmu po
+  rzucie dopisują różnicę. Prawy klik na wierszu w czacie cofa i przywraca próbę. Po Krytycznej porażce MG ma przycisk
+  „Zacznij od nowa” (zeruje sumę, liczba prób zostaje). Test po osiągnięciu celu nie znika sam. Inna możliwość:
+  kompendium gotowych testów, czas jako liczba, doliczanie tylko sukcesów ponad Trudność. Zmiana:
+  `module/rules/ciagly.mjs`, `przeprowadzTest` w `module/walka/testy.mjs`, `module/czat/karty.mjs`.
 - **Ciężar w podróży** (Zasada Alternatywna, włącza ją MG w ustawieniach świata): przy każdym naliczeniu (po 8
   godzinach, potem po każdych rozpoczętych 4) każdy rozpoczęty punkt Ciężaru ponad Udźwig daje 1 punkt Zmęczenia.
   Inna możliwość: zaokrąglać w dół, naliczać raz. Zmiana: `ciezarWPodrozy` i `PODROZ.ciezar`. Zwykłe przeciążenie

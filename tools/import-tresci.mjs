@@ -352,6 +352,8 @@ export function przedmiotNaPlik(wpis) {
   const nazwa = jednaLinia(wpis?.name);
   if (!nazwa) throw new Error("wpis nie ma nazwy");
   if (typ === "efekt") return { pominiety: "to efekt działający na postaci. Zapisz zaklęcie, okrzyk albo przedmiot, który go nakłada" };
+  // Test ciągły przygotowuje MG na swoją sesję (ramka „Testy ciągłe” na karcie postaci); Podręcznik ich nie ma.
+  if (typ === "ciagly") return { pominiety: "to test ciągły przygotowany przez MG na sesję. Podręcznik nie ma testów ciągłych, więc zostaje w Twoim świecie" };
   if (typ === "zdolnosc") {
     if (s.zrodlo) return { pominiety: "to kopia zdolności z archetypu albo typu. Przeciągnij do kompendium cały archetyp albo typ z karty postaci" };
     typ = "cecha";

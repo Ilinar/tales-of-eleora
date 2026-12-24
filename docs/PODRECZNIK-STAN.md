@@ -1304,12 +1304,12 @@ Pola, funkcje, pliki:
   i `templates/czat/karta.hbs` (wiersz i przycisk), ramka w `templates/actor/postac.hbs`, `module/apps/arkusz-postaci.mjs`.
 - Dane: nowy typ przedmiotu, istniejących danych nie zmienia, bez migracji. Bestie nie dostają ramki.
 
-- [ ] Typ przedmiotu „Test ciągły” i ramka „Testy ciągłe” na karcie
-- [ ] Rzut z ramki: okno testu bez Trudności, karta z postępem
-- [ ] Pole „Dolicz do testu ciągłego” w zwykłym oknie testu
-- [ ] Kość Heroizmu na karcie dopisuje różnicę; cofanie
-- [ ] Krytyczna porażka: napis i „Zacznij od nowa” dla MG
-- [ ] Dopisek *W Foundry* w `content/zasady/test-ciagly.md`
+- [x] Typ przedmiotu „Test ciągły” i ramka „Testy ciągłe” na karcie
+- [x] Rzut z ramki: okno testu bez Trudności, karta z postępem
+- [x] Pole „Dolicz do testu ciągłego” w zwykłym oknie testu
+- [x] Kość Heroizmu na karcie dopisuje różnicę; cofanie
+- [x] Krytyczna porażka: napis i „Zacznij od nowa” dla MG
+- [x] Dopisek *W Foundry* w `content/zasady/test-ciagly.md`
 
 **Wybory (6.4)**
 - **Test ciągły to przedmiot** (jak w WFRP4e). Inna możliwość: lista we fladze aktora z małym oknem do wpisania

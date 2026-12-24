@@ -116,6 +116,22 @@
     {{/each}}
   </section>
 
+  <section class="ramka testy-ciagle">
+    <h3 data-tooltip="EL.Ciagly.ramkaOpis">{{localize "EL.Ciagly.ramka"}} <a class="dodaj" data-action="itemUtworz" data-typ="ciagly" data-tooltip="EL.Ciagly.nowy"><i class="fa-solid fa-plus"></i></a></h3>
+    <ul class="lista-przedmiotow">
+      {{#each testyCiagle}}
+      <li class="draggable" data-item-id="{{item.id}}">
+        <img src="{{item.img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{item.name}}</span>
+        <span class="info{{#if osiagniety}} osiagniety{{/if}}">{{test}} · {{item.system.suma}} / {{item.system.cel}} · {{localize "EL.Ciagly.prob" ile=item.system.proby}}{{#if item.system.okres}} · {{item.system.okres}}{{/if}}</span>
+        <button type="button" class="rzut" data-action="rzutCiaglego" data-tooltip="EL.Ciagly.rzut" aria-label="{{localize 'EL.Ciagly.rzut'}}"><i class="fa-solid fa-dice-d6"></i></button>
+        <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+      </li>
+      {{else}}
+      <li class="wskazowka">{{localize "EL.Ciagly.brak"}}</li>
+      {{/each}}
+    </ul>
+  </section>
+
   <section class="ramka okno-czasu">
     <h3 data-tooltip="EL.Okno.opis">{{localize "EL.Okno.tytul"}}</h3>
     <div class="stat {{#if oknoCzasu.przekroczone}}przekroczone{{/if}}"><label>{{localize "EL.Okno.akcjeTygodnia"}}</label>

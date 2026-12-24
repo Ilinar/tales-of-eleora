@@ -76,7 +76,7 @@ export async function poszukiwania(aktor) {
     podtytul: `${L(UMIEJETNOSCI[umiejetnosc].etykieta)} · ${L(ATRYBUTY[atrybut].etykieta)}`,
     wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc, cele }),
     uwaga: L(`EL.Okno.poszukiwaniaTrudnosc.${rodzaj}`),
-    spor: null, umiejetnosc,
+    spor: null, umiejetnosc, doliczCiagly: true,
     dodatki: { test: { atrybut, umiejetnosc }, okno: { linie } }
   });
   if (wynik) await aktor.update({ "system.okno": okno });

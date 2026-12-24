@@ -40,13 +40,14 @@ const { DialogV2 } = foundry.applications.api;
  * @param {{cele:string, opcje:object, domyslny:string}} [a.spor]  propozycja testu spornego z zaznaczonymi celami
  * @param {{wartosc:number, poziom:number, trudnosc:number}} [a.wzmocnienia]  zaklęcie: pole Wzmocnień, które
  *                                     przelicza Trudność (Trudność + Poziom × Wzmocnienia)
- * @returns {Promise<{wiersze:object[], trudnosc:number, wsparcie:number, kosci:number, spor:string|null, wzmocnienia:number|null}|null>}
+ * @param {Record<string, string>|null} [a.ciagle]  pole „Dolicz do testu ciągłego”: id testu ciągłego → napis („” = nie)
+ * @returns {Promise<{wiersze:object[], trudnosc:number, wsparcie:number, kosci:number, spor:string|null, wzmocnienia:number|null, ciagly:string}|null>}
  */
-export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudnosc = 0, wsparcie = true, uwaga = "", spor = null, wzmocnienia = null }) {
+export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudnosc = 0, wsparcie = true, uwaga = "", spor = null, wzmocnienia = null, ciagle = null }) {
   const lista = jedenZGrupy(wiersze).map(w => ({ ...w, aktywne: w.aktywne !== false, nazwa: game.i18n.localize(w.etykieta),
     ...(w.liczba ? { opisLiczby: opisLiczby(w.liczba), wynik: wynikLiczby(w) } : {}) }));
   const content = await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/okna/test.hbs`, {
-    wiersze: lista, trudnosc, domyslnaTrudnosc, wsparcie, uwaga, spor, wzmocnienia, suma: sumaPuli(lista)
+    wiersze: lista, trudnosc, domyslnaTrudnosc, wsparcie, uwaga, spor, wzmocnienia, ciagle, suma: sumaPuli(lista)
   });
 
   const odczytaj = form => {
@@ -61,7 +62,8 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
     return {
       wiersze: w, trudnosc: Number(dane.trudnosc) || 0, wsparcie: wsp, kosci: sumaPuli(w),
       spor: spor && dane.spor ? dane.sporTest : null,
-      wzmocnienia: wzmocnienia ? Math.max(0, Number(dane.wzmocnienia) || 0) : null
+      wzmocnienia: wzmocnienia ? Math.max(0, Number(dane.wzmocnienia) || 0) : null,
+      ciagly: ciagle && dane.ciagly && Object.hasOwn(ciagle, dane.ciagly) ? dane.ciagly : ""
     };
   };
 
@@ -107,5 +109,5 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
 /** Wynik „bez okna” (Shift+klik): wszystkie źródła jak są. */
 export function bezOkna(wiersze, trudnosc = 0, wzmocnienia = null) {
   const w = jedenZGrupy(wiersze).map(x => ({ ...x, aktywne: x.aktywne !== false, nazwa: game.i18n.localize(x.etykieta) }));
-  return { wiersze: w, trudnosc, wsparcie: 0, kosci: sumaPuli(w), spor: null, wzmocnienia: wzmocnienia?.wartosc ?? null };
+  return { wiersze: w, trudnosc, wsparcie: 0, kosci: sumaPuli(w), spor: null, wzmocnienia: wzmocnienia?.wartosc ?? null, ciagly: "" };
 }

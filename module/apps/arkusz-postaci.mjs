@@ -14,7 +14,9 @@ import { rzutZaklecia, rzutOkrzyku, zerwijZaklecie, koniecZaklecia } from "../wa
 import { inkantujSlowo, zacznijFormule, zakonczFormule, daneSekcjiArkanow } from "../walka/arkana.mjs";
 import { inkantujModlitwe, doksologia, wywolanie, daneSekcjiWiary, maWiare } from "../walka/wiara.mjs";
 import { skupienieMocy, wyladowanieMocy, rozladowanieMocy, oczyszczenie, wybuchReczny, inkantujPiesn, daneSekcjiEmocji, maEmocje } from "../walka/emocje.mjs";
-import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
+import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek, testCiagly } from "../walka/testy.mjs";
+import { nazwaTestu } from "../walka/spor.mjs";
+import { stanKartyCiaglego } from "../rules/ciagly.mjs";
 import { podroz } from "../walka/podroz.mjs";
 import { relacje, poszukiwania, opieka, nowyTydzienOkna, noweOknoPostaci } from "../walka/okno.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
@@ -106,6 +108,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       wybuchMocy: ArkuszPostaci.#wybuchMocy,
       inkantujPiesn: ArkuszPostaci.#inkantujPiesn,
       rzutOkrzyku: ArkuszPostaci.#rzutOkrzyku,
+      rzutCiaglego: ArkuszPostaci.#rzutCiaglego,
       rzucPreparat: ArkuszPostaci.#rzucPreparat,
       truciznaNaBron: ArkuszPostaci.#truciznaNaBron,
       zmyjTrucizne: ArkuszPostaci.#zmyjTrucizne,
@@ -340,6 +343,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       akcjeKlasa: s.akcje.wartosc < 0 ? "przekroczone" : "",
       reakcjeKlasa: s.reakcje.wartosc < 0 ? "przekroczone" : "",
       zdrowieKlasa: s.zdrowie.value <= 0 ? "krytyczne" : "",
+      // Ramka „Testy ciągłe” (rules/ciagly.mjs): test, postęp „7 / 15”, liczba prób i czas jednej próby.
+      testyCiagle: typ("ciagly").map(i => ({ item: i, test: nazwaTestu(i.system.test),
+        osiagniety: stanKartyCiaglego({ sumaPrzed: i.system.suma, cel: i.system.cel }).osiagniety })),
       // Ramka „Czas wolny (Okno)” (walka/okno.mjs): licznik akcji w tygodniu wobec limitu z ustawień i akcje w tym Oknie.
       oknoCzasu: {
         akcje: s.okno?.akcje ?? 0, limit: game.settings.get(SYSTEM_ID, "akcjeOkna"),
@@ -693,6 +699,12 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const pusty = { receptura: "", nazwa: "", dawki: 0 };
     if (bron) await bron.update({ "system.trucizna": pusty });
     else await this.document.update({ [`system.dlonie.${gdzie}`]: pusty });
+  }
+
+  /** Próba testu ciągłego z ramki „Testy ciągłe” (walka/testy.mjs → testCiagly). */
+  static #rzutCiaglego(ev, el) {
+    const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
+    return item && testCiagly(this.document, item, { szybki: ev.shiftKey });
   }
 
   static #rzutOkrzyku(ev, el) {

@@ -1,7 +1,7 @@
 {
   "TYPES": {
     "Actor": { "postac": "Postać", "bn": "Bohater niezależny", "bestia": "Bestia" },
-    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / atut", "zdolnosc": "Zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "slowo": "Słowo Mocy", "formula": "Formuła", "modlitwa": "Modlitwa", "litania": "Litania", "emanacja": "Emanacja", "piesn": "Pieśń Barda", "receptura": "Receptura", "okrzyk": "Okrzyk", "akcja": "Akcja / reakcja", "efekt": "Efekt czasowy" }
+    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / atut", "zdolnosc": "Zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "slowo": "Słowo Mocy", "formula": "Formuła", "modlitwa": "Modlitwa", "litania": "Litania", "emanacja": "Emanacja", "piesn": "Pieśń Barda", "receptura": "Receptura", "okrzyk": "Okrzyk", "akcja": "Akcja / reakcja", "efekt": "Efekt czasowy", "ciagly": "Test ciągły" }
   },
   "EL": {
     "Brak": "Brak",
@@ -562,6 +562,37 @@
       "masc": "{nazwa} (sztuk: {ile})",
       "mascOpis": "+{ile} Zdrowia przy leczeniu po teście. Gdy liczysz sztuki, ubywa jedna.",
       "zuzyte": "Odpoczynek: zużyto {nazwa}"
+    },
+    "Ciagly": {
+      "ramka": "Testy ciągłe",
+      "ramkaOpis": "Test, który zbiera sukcesy z kolejnych prób, aż dojdą do celu wyznaczonego przez MG. Pojedyncza próba nie ma Trudności i nie da się jej oblać.",
+      "nowy": "Nowy test ciągły",
+      "brak": "Brak testów ciągłych. Dodaj test przyciskiem „+” albo przeciągnij go z panelu Przedmioty.",
+      "rzut": "Rzuć kolejną próbę",
+      "prob": "prób: {ile}",
+      "test": "Test",
+      "cel": "Cel (sukcesy)",
+      "celOpis": "Ile sukcesów trzeba zebrać we wszystkich próbach razem. To jest Trudność testu ciągłego.",
+      "suma": "Zebrane sukcesy",
+      "proby": "Liczba prób",
+      "okres": "Czas jednej próby",
+      "okresOpis": "Tekst, np. „1 dzień” albo „1 tura”.",
+      "tytul": "Test ciągły: {nazwa}",
+      "bezTestu": "Test ciągły „{nazwa}” nie ma wybranego testu. Wybierz go w oknie przedmiotu.",
+      "wOknie": "Test ciągły: {suma} / {cel} sukcesów, próba {proba}{okres}. Próba nie ma Trudności, liczą się wszystkie sukcesy.",
+      "okresNawias": " ({okres})",
+      "dolicz": "Dolicz do testu ciągłego",
+      "doliczOpis": "Sukcesy z tego testu dopiszą się do wybranego testu ciągłego i liczą się jako jego kolejna próba.",
+      "nieDoliczaj": "nie",
+      "opcja": "{nazwa} ({suma} / {cel})",
+      "karta": "Test ciągły „{nazwa}”: +{dodane}, razem {razem} / {cel}.",
+      "kartaCofnieta": "Test ciągły „{nazwa}”: próba cofnięta, nic nie dopisano.",
+      "kartaOdNowa": "Test ciągły „{nazwa}”: zaczęty od nowa, razem 0 / {cel}.",
+      "proba": "próba {proba}",
+      "cofnijOpis": "Prawy klik cofa dopisane sukcesy i próbę. Drugi prawy klik dopisuje je znowu.",
+      "osiagniety": "Cel osiągnięty",
+      "krytyczna": "Krytyczna porażka: zwykle przepada czas tej próby. MG może też kazać zacząć test od nowa.",
+      "odNowa": "Zacznij od nowa"
     },
     "Okno": {
       "tytul": "Czas wolny (Okno)",

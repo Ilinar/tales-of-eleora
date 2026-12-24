@@ -6,7 +6,8 @@ import { rzucPula } from "./rzut.mjs";
 import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, puleIPoziomy, wierszeHartuZAtutow, karaHartu, zamianyUmiejetnosciZAtutow,
   wierszeTrudnosciZAtutow, trudnoscPoAtutach, napisTrudnosci, karaCiemnosci, wlaczWarunki } from "../rules/atuty.mjs";
-import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
+import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow, testZKlucza } from "./spor.mjs";
+import { testyCiagleNa } from "../rules/ciagly.mjs";
 import { odnowPoOdpoczynku, wierszLzySzczescia, wydajZasob } from "../rules/heroizm.mjs";
 import { masciOdpoczynku, wybraneMasci } from "../rules/odpoczynek.mjs";
 import { celeOkna, poOdpoczynku } from "../rules/okno.mjs";
@@ -119,11 +120,16 @@ export function wierszeZamianyAtrybutu(efekty, test) {
  *   z `dodatki.test`; okrzyk podaje swoją)
  * @param {object} [o.gotowyWybor]   wybór bez okna, już ustalony (kolejny rzut Nacięcia: pozycje z okna pierwszego
  *   celu); `warunki` w nim to warunki na kartę
+ * @param {Item} [o.ciagly]          próba tego testu ciągłego (rzut z ramki „Testy ciągłe”)
+ * @param {boolean} [o.doliczCiagly] zwykły test z karty: okno ma pole „Dolicz do testu ciągłego”, gdy postać ma test
+ *   ciągły na ten test (`dodatki.test`)
  * @returns {Promise<{message: ChatMessage, karta: object, ocena: object, wybor: object}|null>}
  */
 export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, szybki = false, rodzaj = "test", prog = 4,
   trudnosc = true, domyslnaTrudnosc = 0, wzmocnienia = null, minimum = 0, dodatki = {}, przedRzutem = null,
-  dodatkoweRzuty = [], uwaga = "", spor = null, umiejetnosc = null, gotowyWybor = null }) {
+  dodatkoweRzuty = [], uwaga = "", spor = null, umiejetnosc = null, gotowyWybor = null, ciagly = null, doliczCiagly = false }) {
+  // Test ciągły (rules/ciagly.mjs): próba z ramki nie ma Trudności, a zwykły test może dopisać sukcesy do testu ciągłego.
+  if (ciagly) { trudnosc = false; uwaga = [uwaga, napisCiaglego(ciagly)].filter(Boolean).join(" "); }
   // Test sporny: tylko z okna (Shift+klik rzuca zwykły test), gdy są zaznaczone cele inne niż testujący.
   const cele = spor && !szybki && !gotowyWybor ? celeSporu(aktor) : [];
   // Atuty obniżające Hart przeciwnika (Przekonujący…): tylko gdy jest z kim się spierać.
@@ -138,9 +144,13 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   const lza = wierszLzySzczescia(aktor.system.skrypty, aktor.system.heroizm, aktor.system.atrybuty?.wola?.pula);
   if (lza) wiersze = [...wiersze, { ...lza, opis: game.i18n.format("EL.Test.lzaSzczesciaOpis", { ile: lza.lzaSzczescia, zostalo: aktor.system.heroizm.lzy }) }];
   const opcjeSporu = cele.length ? { cele: cele.map(c => c.nazwa).join(", "), opcje: opcjeTestow(), domyslny: spor } : null;
+  const ciagle = !ciagly && doliczCiagly && dodatki.test && !gotowyWybor ? testyCiagleNa(aktor.items, kluczTestu(dodatki.test)) : [];
+  const opcjeCiaglych = ciagle.length ? { "": game.i18n.localize("EL.Ciagly.nieDoliczaj"),
+    ...Object.fromEntries(ciagle.map(i => [i.id, game.i18n.format("EL.Ciagly.opcja", { nazwa: i.name, suma: i.system.suma, cel: i.system.cel })])) } : null;
   const wybor = gotowyWybor ? { ...gotowyWybor } : szybki ? bezOkna(wiersze, domyslnaTrudnosc, wzmocnienia)
-    : await oknoTestu({ tytul, wiersze, trudnosc, domyslnaTrudnosc, wzmocnienia, uwaga, wsparcie: rodzaj !== "obrona", spor: opcjeSporu });
+    : await oknoTestu({ tytul, wiersze, trudnosc, domyslnaTrudnosc, wzmocnienia, uwaga, wsparcie: rodzaj !== "obrona", spor: opcjeSporu, ciagle: opcjeCiaglych });
   if (!wybor) return null;
+  const testCiagly = ciagly ?? (wybor.ciagly ? aktor.items.get(wybor.ciagly) ?? null : null);
   wybor.trudnosc = trudnoscPoAtutach(wybor.trudnosc, wybor.wiersze);
   // Warunki zaznaczone w oknie (obrona warunkowa, właściwości ataku, bonusy, atuty „nie zawsze”): na kartę czatu.
   const warunki = gotowyWybor?.warunki ?? wybor.wiersze.filter((w, i) => w.aktywne && wiersze[i]?.aktywne === false && !w.bezWarunku).map(w => w.nazwa);
@@ -179,7 +189,14 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
     ...dodatki
   };
   if (minimum > wybor.kosci) karta.wiersze.push({ nazwa: game.i18n.localize("EL.Test.minimum"), wartosc: minimum - wybor.kosci });
+  // Próba testu ciągłego: karta pamięta sumę sprzed próby i ile dopisała (Heroizm po rzucie dopisze różnicę: czat/karty.mjs).
+  if (testCiagly) {
+    const s = testCiagly.system;
+    karta.ciagly = { id: testCiagly.id, nazwa: testCiagly.name, cel: s.cel, sumaPrzed: s.suma, proba: s.proby + 1, okres: s.okres,
+      doliczone: Math.max(0, ocenKarte(karta).sukcesy) };
+  }
   const message = await utworzKarte(karta, { aktor, rolls: [roll, ...dodatkoweRzuty] });
+  if (testCiagly) await testCiagly.update({ "system.suma": karta.ciagly.sumaPrzed + karta.ciagly.doliczone, "system.proby": karta.ciagly.proba });
   return { message, karta, ocena: ocenKarte(karta), wybor };
 }
 
@@ -206,7 +223,7 @@ export async function testUmiejetnosci(aktor, umiejetnosc, { szybki = false, spo
     tytul: game.i18n.localize(UMIEJETNOSCI[umiejetnosc].etykieta),
     podtytul: game.i18n.localize(ATRYBUTY[atrybut].etykieta),
     wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc }),
-    szybki, spor: spor ? kluczTestu({ atrybut, umiejetnosc }) : null,
+    szybki, spor: spor ? kluczTestu({ atrybut, umiejetnosc }) : null, doliczCiagly: true,
     dodatki: { test: { atrybut, umiejetnosc } }
   });
 }
@@ -221,6 +238,7 @@ export async function testAtrybutu(aktor, atrybut, { szybki = false, dodatki = {
     podtytul: podtytul || game.i18n.localize("EL.Test.samAtrybut"), domyslnaTrudnosc,
     wiersze: [...wierszeTestu(aktor, { atrybut, cele }), ...wiersze], przedRzutem,
     szybki, spor: dodatki.odpoczynek || dodatki.podroz ? null : kluczTestu({ atrybut }),
+    doliczCiagly: !dodatki.odpoczynek && !dodatki.podroz,
     dodatki: { test: { atrybut, umiejetnosc: null }, ...dodatki }
   });
 }
@@ -259,7 +277,7 @@ export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = n
   const wynik = await przeprowadzTest(aktor, {
     tytul: game.i18n.localize(def.etykieta), podtytul: podtytul ? game.i18n.localize(podtytul) : "",
     wiersze: [...wierszeStatystyki(aktor, klucz), ...(co.length ? wierszeUlg(aktor, co, "reakcja") : [])],
-    szybki, spor: kluczTestu({ statystyka: klucz }),
+    szybki, spor: kluczTestu({ statystyka: klucz }), doliczCiagly: true,
     dodatki: { test: { statystyka: klucz } }
   });
   if (wynik && naReakcje) {
@@ -268,6 +286,29 @@ export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = n
   }
   if (wynik && co.length) await zapiszDzialanie(aktor, co);
   return wynik;
+}
+
+/** „Test ciągły: 7 / 15 sukcesów, próba 4 (1 dzień).” pod listą w oknie próby. */
+function napisCiaglego(item) {
+  const s = item.system;
+  return game.i18n.format("EL.Ciagly.wOknie", { suma: s.suma, cel: s.cel, proba: s.proby + 1,
+    okres: s.okres ? game.i18n.format("EL.Ciagly.okresNawias", { okres: s.okres }) : "" });
+}
+
+/**
+ * Próba testu ciągłego z ramki „Testy ciągłe” (zasady, „Test Ciągły”): zwykłe okno testu tej umiejętności, atrybutu
+ * albo statystyki, bez Trudności. Sukcesy dopisują się do przedmiotu od razu po rzucie (przeprowadzTest).
+ * @param {Actor} aktor
+ * @param {Item} item  przedmiot „Test ciągły”
+ */
+export async function testCiagly(aktor, item, { szybki = false } = {}) {
+  const t = testZKlucza(item.system.test);
+  if (!t) return ui.notifications.warn(game.i18n.format("EL.Ciagly.bezTestu", { nazwa: item.name }));
+  const wiersze = t.statystyka ? wierszeStatystyki(aktor, t.statystyka) : wierszeTestu(aktor, t);
+  return przeprowadzTest(aktor, {
+    tytul: game.i18n.format("EL.Ciagly.tytul", { nazwa: item.name }), podtytul: nazwaTestu(item.system.test),
+    wiersze, szybki, spor: null, ciagly: item, dodatki: { test: t }
+  });
 }
 
 /** Specjalne Rzuty z Roll20: stała liczba kości i własny próg sukcesu. Zmęczenie i stany nadal działają. */
