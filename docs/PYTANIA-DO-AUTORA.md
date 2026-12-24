@@ -500,6 +500,8 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     Czy Prawdziwa Siła i Pięść Bryzara zostają, skoro Własna Dłoń jest w części do usunięcia? Czy darmowe Wzmocnienia
     Bezpiecznej Opoki mają limit? Czy Pieśni Klingi to Pieśni Barda z Trudnością, czy zwykłe Ataki? Przyjęte: opis;
     opis; zostają z dopiskiem; najwyżej 4; opis.
+79. **Mordercza Celność**: „zredukować 1 punkt Pancerza i Odporności” to 1 za każdy zużyty znacznik Celowania czy 1
+    łącznie? Przyjęte: 1 za każdy znacznik.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

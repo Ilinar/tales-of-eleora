@@ -100,3 +100,5 @@
 - 6a25c29 5.5b. Start 5.5e obszary w treści. Trwa 5.5c, 5.5d.
 - ea57ce6 5.5c Czarownik.
 - 00d57b8 5.5e obszary.
+- de78544 5.5d atuty; etap 5 treść i kod komplet. Start: reviewer kod etapu 5, reviewer treść etapu 5, e2e magii (wt-e2e-magia). Równolegle zaczynam porcję 2: 4.10b (worker).
+- 4.10b gotowe (Czyste Cięcia, Mordercza Celność, skrypt zabiSkok); worker: 596 testów; commit poniżej. Przegląd kodu etapu 5: 1 poważne (przedmioty poziomów przy kolizji nazw), 1 średnie (Koncentracja), 4 drobne — poprawiam sam.

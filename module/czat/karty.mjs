@@ -7,7 +7,7 @@ import { SYSTEM_ID, CZESCI_CIALA } from "../config.mjs";
 import { ocenTest, odmianaSukcesow } from "../rules/wynik.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
-import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany } from "../rules/obrazenia.mjs";
+import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany, penetracjaZPrzebic } from "../rules/obrazenia.mjs";
 import { cechyBroni } from "../rules/bron.mjs";
 import { preparatyCelu, obrazeniaKontry, atakiOkazyjne, skutkiTrafien } from "../rules/skrypty.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
@@ -78,6 +78,8 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   const e = karta.atak.efekty ?? {};
   // Ataki Okazyjne innych postaci (Wystawienie, Kontratak, Trening Towarzysza): przyciski na karcie.
   const okazje = atakiOkazyjne(e, o.okazje, r.trafienie);
+  // Mordercza Celność: Odporność celu mniejsza za zużyte Celowanie (we wszystkich obrażeniach tego ataku).
+  const minusOdpornosci = e.minusOdpornosci ?? 0;
   const zOkazji = okazje.length ? { okazje } : {};
   if (!r.trafienie) {
     // Chybienie: obrażenia dla atakującego ze zdolności obrońcy (Walnięcie Tarczą, Żółwia Przewaga) i przekierowanie
@@ -86,18 +88,20 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     const zObrony = { ...(kontra.length ? { kontra } : {}), ...(o.przekierowanie && o.reakcja === "unik" ? { przekierowanie: o.przekierowanie } : {}), ...zOkazji };
     // Przytłaczająca Siła: chybiony atak i tak zadaje obrażenia Obuchowe (połowa Siły), przez Odporność.
     if (!(e.pudlo > 0)) return { ...r, ...zObrony };
-    const pudlo = policzObrazenia({ typ: "obuchowe", bazowe: e.pudlo, odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona });
+    const pudlo = policzObrazenia({ typ: "obuchowe", bazowe: e.pudlo, odpornosc: o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona });
     return { ...r, obrazenia: [pudlo], stany: [], pudlo: true, ...zObrony };
   }
   // Rozpoznanie Gruntu: obrażenia broni 0 (zadają je tylko Przebicia i premie), a trafienie daje atakującemu Celowanie +1
   // na trafionym (przycisk na karcie). `bezObrazen`: zapis z kart ataku sprzed tej zmiany, liczony tak samo.
   const zerujBron = !!(e.zerujBron || e.bezObrazen);
   const celowanie = !!(e.celowaniePoTrafieniu || e.bezObrazen);
-  // Przebicie Pancerza: z broni (rodzaje + pole „penetracjaMod”) i z okna ataku (Precyzja, efekty atutów).
+  // Przebicie Pancerza: z broni (rodzaje + pole „penetracjaMod”), z okna ataku (Precyzja, efekty atutów) i z Przebić
+  // tego celu (Czyste Cięcia: efekt „bron: penetracjaPrzebic”, znany dopiero po obronie).
   const wspolne = {
     // Pierwsze otrzymane trafienie w walce: Pancerz z atutu (Rzemiosło: Garbarz, Płatnerz), zapisany przy obronie.
-    pancerz: o.pancerz + (o.pierwszePancerz ?? 0), odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona,
-    penetracja: (b.penetracja ?? 0) + (e.premiaPenetracji ?? 0), nadwyzka: (b.nadwyzka ?? 0) + (e.nadwyzka ?? 0)
+    pancerz: o.pancerz + (o.pierwszePancerz ?? 0), odpornosc: o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona,
+    penetracja: (b.penetracja ?? 0) + (e.premiaPenetracji ?? 0) + penetracjaZPrzebic(e.penetracjaPrzebic, r.przebicie),
+    nadwyzka: (b.nadwyzka ?? 0) + (e.nadwyzka ?? 0)
   };
   // Odrzucenie: Przebicia nie zwiększają obrażeń, tylko przesuwają przeciwnika (1 metr za każde, jak Odepchnięcie).
   // Jedno Kłucie: gdy penetracja zdejmuje cały Pancerz celu, Przebicia liczą się podwójnie.
@@ -122,7 +126,7 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   // Przebić, premii i penetracji broni.
   if (e.wyrwanie > 0) obrazenia.push({ ...policzObrazenia({ typ: "fizyczne", bazowe: e.wyrwanie, pancerz: wspolne.pancerz, ochrona: o.ochrona }), zrodlo: "wyrwanie" });
   // Akademia Wojenna w Żagwi: wybuch preparatu zadaje trafionemu osobne Obrażenie Fizyczne bez Pancerza.
-  if (e.rzut?.akademia > 0) obrazenia.push({ ...policzObrazenia({ typ: "fizyczne", bazowe: e.rzut.akademia, odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: "akademia" });
+  if (e.rzut?.akademia > 0) obrazenia.push({ ...policzObrazenia({ typ: "fizyczne", bazowe: e.rzut.akademia, odpornosc: o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: "akademia" });
   // Skrzydła: każda dodatkowa broń miotana zadaje podstawowe obrażenia broni, osobno przez Pancerz (Przebicia tylko
   // w głównej pozycji).
   if (!zerujBron && e.skrzydla > 0) {
@@ -132,13 +136,14 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   // Krwawe Rany, W Punkt, Rozerwanie: skutek zależny od wcześniejszych trafień tego przeciwnika (pamięć walki obrońcy).
   const skutki = skutkiTrafien(e, o, { palna: (b.rodzaje ?? []).includes("palna"), petarda: b.rzut?.rodzaj === "petarda" });
   for (const x of skutki.obrazenia) {
-    obrazenia.push({ ...policzObrazenia({ typ: typAtaku(karta), bazowe: x.bazowe, odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: x.zrodlo });
+    obrazenia.push({ ...policzObrazenia({ typ: typAtaku(karta), bazowe: x.bazowe, odpornosc: o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: x.zrodlo });
   }
   const stany = polaczStany(
     stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu, { wszystkie: b.poziomStanu ?? 0, ...(e.poziomyStanow ?? {}) }),
     stanyZAtutow(e.stanyAtutow, { zadane: glowne.wynik, typ: glowne.typDocelowy, przebicie: r.przebicie }), skutki.stany);
   return { ...r, obrazenia, stany, ...(celowanie ? { celowanie: true } : {}),
-    ...(e.odrzucenie ? { odrzucenie: r.przebicie } : {}), ...(podwojne ? { podwojnePrzebicia: true } : {}), ...zOkazji };
+    // Żabi Skok: Przebicia przesuwają atakującego, a nie cel.
+    ...(e.odrzucenie ? { odrzucenie: r.przebicie, ...(e.odrzucenieWlasne ? { odrzucenieWlasne: true } : {}) } : {}), ...(podwojne ? { podwojnePrzebicia: true } : {}), ...zOkazji };
 }
 
 /**
@@ -249,7 +254,7 @@ function kontekst(karta) {
           preparaty: preparatyCelu(karta.atak.efekty, wynik),
           // Obrażenia dla atakującego z obrony (przed jego Pancerzem i Odpornością).
           kontraOpis: wynik?.kontra?.map(k => ({ ...k, nazwa: game.i18n.localize(`EL.Obrazenia.${k.typ}`) })),
-          odrzucenieOpis: wynik?.odrzucenie ? game.i18n.format("EL.Karta.odrzucenie", { ile: wynik.odrzucenie }) : "",
+          odrzucenieOpis: wynik?.odrzucenie ? game.i18n.format(wynik.odrzucenieWlasne ? "EL.Karta.odrzucenieWlasne" : "EL.Karta.odrzucenie", { ile: wynik.odrzucenie }) : "",
           // Atak Okazyjny innych na trafionego (Wystawienie) albo na atakującego (Kontratak, Trening Towarzysza).
           okazjeOpis: wynik?.okazje?.map(x => ({ ...x, nazwa: x.przeciw === "cel" ? cel.nazwa
             : fromUuidSync(karta.aktor, { strict: false })?.name ?? "" }))

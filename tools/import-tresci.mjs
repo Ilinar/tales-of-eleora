@@ -103,6 +103,8 @@ function efektDoPliku(e, { cecha = false } = {}) {
   }
   if (rodzaj === "poteznyAtak" && e.cel === "pelnaSila" && e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
   if (rodzaj === "bron" && e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
+  // Czyste Cięcia: za ile Przebić jeden raz (1 to domyślne, więc bez pola).
+  if (rodzaj === "bron" && e.cel === "penetracjaPrzebic" && e.coIlePrzebic > 1) w.coIlePrzebic = e.coIlePrzebic;
   // Zasięg broni białej tylko dla broni tego rodzaju (Ciężka Kawaleria).
   if (rodzaj === "statystyka" && e.cel === "zasiegWrecz" && e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
   if (rodzaj === "stan") {

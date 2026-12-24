@@ -46,6 +46,11 @@ efekty:
     zawsze: false
     gdy: pierwszyAtakPoPrzygotowaniu
     odPoziomu: 8
+  # Poziom 9 – Czyste Cięcia: przebicie Pancerza +1 za każde 2 Przebicia w teście Ataku (karta ataku liczy po obronie).
+  - bron: penetracjaPrzebic
+    wartosc: 1
+    coIlePrzebic: 2
+    odPoziomu: 9
   # Poziom 7 – Szybka Zasłona: Zasłona zamiast Parowania w ramach reakcji (przycisk wśród darmowych działań;
   # Reakcję gracz odejmuje sam).
   - darmowe: zaslona
@@ -107,7 +112,7 @@ Po użyciu Przygotowania pierwszy Atak wywołuje Oszołomienie u przeciwników d
 
 Za każde dwa Przebicia w teście Ataku omijasz punkt Pancerza przeciwnika.
 
-*W Foundry: system tego nie liczy. Po trafieniu policz z karty ataku: za każde 2 Przebicia cel ma 1 punkt Pancerza mniej. Obrażenia, których Pancerz nie powinien był zatrzymać, MG dolicza celowi ręcznie na jego karcie.*
+*W Foundry: okno ataku ma pozycję „Czyste Cięcia”. Karta ataku po obronie celu liczy przebicie Pancerza o 1 większe za każde 2 Przebicia i zadaje obrażenia z tym przebiciem.*
 
 ## Poziom 10 – Rozbrajacz
 

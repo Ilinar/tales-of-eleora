@@ -99,6 +99,8 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       opcjeTypu: { "": game.i18n.localize(e.rodzaj === "stan" ? "EL.Atut.typKazdy" : "EL.Brak"), ...opcje(TYPY_OBRAZEN) },
       // Stan po trafieniu: próg obrażeń, rodzaj broni i poziom więcej za każde tyle Przebić.
       stan: e.rodzaj === "stan",
+      // Przebicie Pancerza za Przebicia (Czyste Cięcia): za ile Przebić jeden raz.
+      maCoIlePrzebicBroni: e.rodzaj === "bron" && e.cel === "penetracjaPrzebic",
       // Przy innej umiejętności: atrybut podany wprost w opisie atutu; pusty = atrybut tej umiejętności.
       maAtrybut: ["zamiana", "zamianaUmiejetnosci"].includes(e.rodzaj),
       // Inna umiejętność zamiast zwykłej: którą, i przy jakiej broni (rodzaj, fragment nazwy).
@@ -357,7 +359,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       // Pole „za każde” jest ukryte tam, gdzie nie działa, więc nie może zostać wypełnione.
       if (!maZaKazde(e)) e.zaKazde = "";
       // Pola stanu po trafieniu są ukryte przy innych rodzajach.
-      if (e.rodzaj !== "stan") e.coIlePrzebic = 0;
+      if (e.rodzaj !== "stan" && !(e.rodzaj === "bron" && e.cel === "penetracjaPrzebic")) e.coIlePrzebic = 0;
+      if (e.rodzaj === "bron" && e.cel === "penetracjaPrzebic") e.coIlePrzebic = Math.max(1, Math.floor(Number(e.coIlePrzebic) || 1));
       if (e.rodzaj !== "stan" || e.cel !== "unieruchomienie") e.silaUnieruchomienia = "";
       if (e.rodzaj !== "stan" && !(e.rodzaj === "pula" && e.atak === "celowanie")) e.prog = 0;
       if (!["stan", "zamianaUmiejetnosci", "pula", "bron"].includes(e.rodzaj) && !(e.rodzaj === "poteznyAtak" && e.cel === "pelnaSila")

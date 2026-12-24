@@ -171,6 +171,14 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Zdolności typów
 
+- **Mordercza Celność**: każdy zużyty poziom Celowania daje przebicie Pancerza +1 i Odporność celu −1. Inna
+  możliwość: −1 Pancerza i Odporności łącznie, gdy postać ma jakiekolwiek Celowanie. Zmiana: `wartosc`
+  w `content/archetypy/lotr/zabojca.md` albo `wierszeCelowaniaZAtutow` w `module/rules/atuty.mjs`.
+- **Czyste Cięcia**: przy ataku na kilka celów Przebicia liczą się wobec każdego celu osobno. Zmiana: `wynikCelu`
+  w `module/czat/karty.mjs`.
+- **Mniejsza Odporność** (Mordercza Celność) działa na wszystkie Obrażenia Obuchowe tego ataku, także na obrażenia
+  przy pudle z Przytłaczającej Siły. Inna możliwość: tylko główne trafienie. Zmiana: `wynikCelu`
+  w `module/czat/karty.mjs`.
 - **„Do końca tury” w cudzej turze** (W punkt, Okrzyk Obronny): system nie ma czasu „do końca tury, w której to się
   stało”, więc efekt znika na końcu tury tego, kto go użył; gdy użył go w cudzej turze, MG usuwa efekt sam. Inna
   możliwość: dodać taki czas trwania. Zmiana: `KONIEC_EFEKTU` i `ktoOdlicza` w `module/rules/efekty-czasowe.mjs`,

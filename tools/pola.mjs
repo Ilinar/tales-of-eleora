@@ -422,8 +422,17 @@ function sprawdzEfekty(lista, def = {}) {
       if (e.coIlePrzebic !== undefined) wynik.coIlePrzebic = calkowita("coIlePrzebic", 0);
       if (e.silaUnieruchomienia !== undefined) wynik.silaUnieruchomienia = silaUnieruchomienia(gdzie, wynik.cel, e.silaUnieruchomienia);
       if (e.rodzajBroni !== undefined) wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
+    } else if (rodzaj === "bron" && wynik.cel === "penetracjaPrzebic") {
+      // Czyste Cięcia: przebicie Pancerza „wartosc” za każde „coIlePrzebic” Przebić (bez pola: za każde).
+      if (e.coIlePrzebic !== undefined && (!Number.isInteger(e.coIlePrzebic) || e.coIlePrzebic < 1)) {
+        throw new Error(`${gdzie}: „coIlePrzebic” musi być liczbą całkowitą od 1 (jest: ${JSON.stringify(e.coIlePrzebic)})`);
+      }
+      wynik.coIlePrzebic = e.coIlePrzebic ?? 1;
+      if (e.prog !== undefined) throw new Error(`${gdzie}: „prog” działa tylko przy „stan” i przy „pula” z „atak: celowanie” (od ilu poziomów Celowania)`);
+      if (e.silaUnieruchomienia !== undefined) throw new Error(`${gdzie}: „silaUnieruchomienia” działa tylko przy „stan: unieruchomienie”`);
+      if (e.rodzajBroni !== undefined) wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
     } else {
-      if (e.coIlePrzebic !== undefined) throw new Error(`${gdzie}: „coIlePrzebic” działa tylko przy „stan”`);
+      if (e.coIlePrzebic !== undefined) throw new Error(`${gdzie}: „coIlePrzebic” działa tylko przy „stan” i „bron: penetracjaPrzebic”`);
       if (e.silaUnieruchomienia !== undefined) throw new Error(`${gdzie}: „silaUnieruchomienia” działa tylko przy „stan: unieruchomienie”`);
       if (e.prog !== undefined) {
         // Przy „pula” z „atak: celowanie”: od ilu poziomów Celowania (Orle Oko: 3).

@@ -223,6 +223,10 @@ skrypty:
   - skrypt: jednoKlucie
     droga: Czapla
     odPoziomu: 5
+  # Żaba, poziom 5 – Żabi Skok: Odrzucenie zaznaczone od razu, Przebicia przesuwają atakującego zamiast zwiększać obrażenia.
+  - skrypt: zabiSkok
+    droga: Żaba
+    odPoziomu: 5
   # Sokół, poziom 10 – Skrzydła: kilka broni miotanych w jednym Ataku (pozycja okna ataku z liczbą broni).
   - skrypt: skrzydla
     droga: Sokół
@@ -629,7 +633,7 @@ Zamiast nakładać truciznę, możesz wziąć ją do ust. Możesz wykonać truci
 > **Żabi Skok** (akcja Ataku)
 > Odbijasz się od przeciwnika obiema nogami, odskakując w wybranym przez siebie kierunku. Przebicia w tym Ataku nie zadają dodatkowych obrażeń, za to za każde przebicie możesz poruszyć się o 1 metr – nawet przez pola zajmowane przez inne postaci.
 
-*W Foundry: „Żabi Skok” na liście akcji otwiera okno ataku. Karta ataku dolicza Przebicia do obrażeń: zadaj tylko obrażenia bez Przebić, a swój żeton przesuń o tyle metrów, ile masz Przebić.*
+*W Foundry: „Żabi Skok” na liście akcji otwiera okno ataku z zaznaczoną pozycją „Żabi Skok”. Karta ataku liczy obrażenia bez Przebić i pisze, o ile metrów możesz się przesunąć. Swój żeton przesuń sam.*
 
 ### Poziom 7 – Żabie Wycofanie
 

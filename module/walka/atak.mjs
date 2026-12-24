@@ -83,7 +83,10 @@ function opisDzialania(w) {
     if (s.coIlePrzebic) czesci.push(f("EL.Walka.opisStanuPrzebicia", { ile: s.coIlePrzebic }));
     return czesci.join(", ");
   }
-  if (w.premiaPenetracji) return f("EL.Walka.opisPrzebicia", { ile: w.premiaPenetracji });
+  // Mordercza Celność: przebicie Pancerza i mniejsza Odporność w jednej pozycji.
+  if (w.premiaPenetracji || w.minusOdpornosci) return [w.premiaPenetracji && f("EL.Walka.opisPrzebicia", { ile: w.premiaPenetracji }),
+    w.minusOdpornosci && f("EL.Walka.opisOdpornosci", { ile: w.minusOdpornosci })].filter(Boolean).join(", ");
+  if (w.penetracjaPrzebic) return f("EL.Walka.opisPrzebiciaZPrzebic", { ile: w.penetracjaPrzebic.wartosc, co: w.penetracjaPrzebic.coIle });
   if (w.nadwyzka) return f("EL.Walka.opisNadwyzki", { ile: w.nadwyzka });
   if (w.premiaObrazen) return f("EL.Walka.opisObrazen", { ile: w.premiaObrazen });
   if (w.wyrwanie) return f("EL.Walka.opisWyrwania", { ile: w.wyrwanie });
@@ -288,14 +291,14 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     .map(x => ({ ...x, ...(x.liczba ? { liczba: { ...x.liczba, co: L(x.liczba.co) } } : {}),
       opis: x.pudlo ? game.i18n.format("EL.Walka.opisPudla", { ile: x.pudlo })
       : x.celowaniePoTrafieniu ? L("EL.Walka.opisCelowaniaPoTrafieniu") : x.podwojnePrzebicia ? L("EL.Walka.opisJednegoKlucia")
-      : x.zerujBron ? L("EL.Walka.opisZPrzebic") : x.odrzucenie ? L("EL.Walka.opisOdrzucenia") : x.skrzydla ? L("EL.Walka.opisSkrzydel") : "" })));
+      : x.zerujBron ? L("EL.Walka.opisZPrzebic") : x.odrzucenieWlasne ? L("EL.Walka.opisZabiSkok") : x.odrzucenie ? L("EL.Walka.opisOdrzucenia") : x.skrzydla ? L("EL.Walka.opisSkrzydel") : "" })));
   // Preparaty nałożone atutem (Podpalona Broń, Salamandra): efekt receptury na celu ataku.
   w.push(...wierszePreparatow(preparatyPostaci(aktor.items.contents), atak)
     .map(x => ({ ...x, opis: game.i18n.format(x.preparat.zawsze ? "EL.Walka.opisPreparatuZawsze" : "EL.Walka.opisPreparatu", { zrodlo: x.preparat.zrodlo }) })));
   // Celowanie z atutów: kości przy ataku na Oznaczony cel, obrażenia i przebicie za zużyte poziomy Celowania.
   // Pole `atak` efektu (Okazja do Strzału: tylko Atak Okazyjny) sprawdza rodzaj tego ataku.
   w.push(...wierszeCelowaniaZAtutow(atuty, { ...atak, oznaczony: p.oznaczenie })
-    .map(x => ({ ...x, opis: x.premiaObrazen || x.premiaPenetracji || x.wyrwanie ? opisDzialania(x)
+    .map(x => ({ ...x, opis: x.premiaObrazen || x.premiaPenetracji || x.minusOdpornosci || x.wyrwanie ? opisDzialania(x)
       : x.jedenZnacznik ? L("EL.Walka.opisJednegoZnacznika") : L("EL.Walka.oznaczenie") })));
   return w;
 }
@@ -641,6 +644,9 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
         efekty.premiaObrazen += w.premiaObrazen ?? 0;
         efekty.premiaBroni += w.premiaBroni ?? 0;
         efekty.premiaPenetracji += w.premiaPenetracji ?? 0;
+        // Czyste Cięcia: przebicie za Przebicia wobec każdego celu; Mordercza Celność: mniejsza Odporność celu (karty.mjs → wynikCelu).
+        if (w.penetracjaPrzebic) (efekty.penetracjaPrzebic ??= []).push(w.penetracjaPrzebic);
+        if (w.minusOdpornosci) efekty.minusOdpornosci = (efekty.minusOdpornosci ?? 0) + w.minusOdpornosci;
         efekty.nadwyzka += w.nadwyzka ?? 0;
         // Wyrwanie: osobne obrażenia Fizyczne po trafieniu (karty.mjs → wynikCelu).
         if (w.wyrwanie) efekty.wyrwanie = (efekty.wyrwanie ?? 0) + w.wyrwanie;
@@ -664,6 +670,8 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
         // Odrzucenie: Przebicia przesuwają przeciwnika zamiast zwiększać obrażenia; Jedno Kłucie: Przebicia podwójnie,
         // gdy atak omija cały Pancerz; Skrzydła: liczba dodatkowych broni miotanych (karty.mjs → wynikCelu).
         if (w.odrzucenie) efekty.odrzucenie = true;
+        // Żabi Skok: o tyle metrów przesuwa się atakujący, a nie cel.
+        if (w.odrzucenieWlasne) efekty.odrzucenieWlasne = true;
         if (w.podwojnePrzebicia) efekty.podwojnePrzebicia = true;
         if (w.skrzydla && w.liczba?.ile > 0) efekty.skrzydla = w.liczba.ile;
         if (w.jedenZnacznik) jedenZnacznik = true;

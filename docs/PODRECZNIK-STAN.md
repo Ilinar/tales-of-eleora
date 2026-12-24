@@ -790,15 +790,15 @@ drugiej Reakcji. Warunków (dwa ataki w turze, zatruty cel) system nie sprawdza,
 
 ### 4.10b Pancerz, Odporność i Przebicia w karcie ataku
 
-Nowy cel `bron: penetracjaPrzebic` z `coIle` (Czyste Cięcia: 1 punkt przebicia Pancerza za każde 2 Przebicia)
+Nowy cel `bron: penetracjaPrzebic` z `coIlePrzebic` (Czyste Cięcia: 1 punkt przebicia Pancerza za każde 2 Przebicia)
 dolicza karta ataku w `wynikCelu` (`module/czat/karty.mjs`), bo Przebicia są znane dopiero po rzucie. Nowy cel
 `celowanie: odpornosc` zmniejsza Odporność celu o wartość za każdy zużyty poziom Celowania, a `policzObrazenia`
 (`module/rules/obrazenia.mjs`) dostaje parametr zmniejszenia Odporności. Nowy skrypt `zabiSkok`: w ataku z tej
 zdolności pozycja Odrzucenia (`odrzucenie`) jest od razu zaznaczona, a karta pisze, o ile metrów może się ruszyć
 atakujący, a nie cel. Mały.
 
-- [ ] Wojownik/Zbrojny, poziom 9 – Czyste Cięcia (`content/archetypy/wojownik/zbrojny.md`)
-- [ ] Łotr/Zabójca, poziom 8 – Mordercza Celność (`content/archetypy/lotr/zabojca.md`)
+- [x] Wojownik/Zbrojny, poziom 9 – Czyste Cięcia (`content/archetypy/wojownik/zbrojny.md`)
+- [x] Łotr/Zabójca, poziom 8 – Mordercza Celność (`content/archetypy/lotr/zabojca.md`)
 - [x] Alchemik/Mazari, Droga Żaba, poziom 5 – Żabi Skok (`content/archetypy/alchemik/mazari.md`)
 
 ### 4.10c Zasłona przeciw jednej postaci

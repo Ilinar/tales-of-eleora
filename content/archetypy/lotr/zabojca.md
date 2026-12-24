@@ -23,8 +23,11 @@ efekty:
     zawsze: false
     gdy: celZaskoczony
     odPoziomu: 6
-  # Poziom 8 – Mordercza Celność: przebicie Pancerza +1 za każdy poziom Celowania (Odporność zostaje opisem).
+  # Poziom 8 – Mordercza Celność: przebicie Pancerza +1 i Odporność celu −1 za każdy poziom Celowania (jedna pozycja okna ataku).
   - celowanie: penetracja
+    wartosc: 1
+    odPoziomu: 8
+  - celowanie: odpornosc
     wartosc: 1
     odPoziomu: 8
   # Poziom 9 – Zmysł Zabójcy: darmowe Celowanie (jedno kliknięcie na każdego przeciwnika).
@@ -89,7 +92,7 @@ Zawsze gdy przeciwnik traci przytomność w wyniku twojego ataku, jesteś trakto
 
 Twoje znaczniki Celowania pozwalają ci zredukować 1 punkt Pancerza i Odporności. Jeśli używasz Precyzji, wynikające z niej bonusy sumują się z tą zdolnością.
 
-*W Foundry: gdy masz znaczniki Celowania na celu, okno ataku ma pozycję „Mordercza Celność”: przebicie Pancerza większe o 1 za każdy z nich. Odporność celu zmniejsz sam przy liczeniu obrażeń.*
+*W Foundry: gdy masz znaczniki Celowania na celu, okno ataku ma pozycję „Mordercza Celność”: za każdy z nich przebicie Pancerza jest większe o 1, a Odporność celu mniejsza o 1. Karta ataku sama liczy obrażenia z tymi zmianami.*
 
 ## Poziom 9 – Zmysł Zabójcy
 

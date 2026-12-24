@@ -52,7 +52,8 @@ export const obrazeniaPrzytlaczajacejSily = sila => Math.ceil(Math.max(0, Number
  * - Dwa Sztychy (atak z akcji atutu albo cechy bestii, `skrypt` zdolności; wiersz nosi nazwę akcji): obrażenia broni 0,
  *   zostają Przebicia (`zerujBron`: karta
  *   pomija też drugi typ obrażeń broni i premie do obrażeń broni, np. Oburącz);
- * - Rozpoznanie Gruntu (atak z akcji atutu): trafienie bez obrażeń, za to Celowanie +1.
+ * - Rozpoznanie Gruntu (atak z akcji atutu): trafienie bez obrażeń, za to Celowanie +1;
+ * - Żabi Skok (atak z akcji zdolności): Odrzucenie zaznaczone, a metry z Przebić są dla atakującego (`odrzucenieWlasne`).
  * @param {object[]} skrypty  skrypty postaci (skryptyAtutow)
  * @param {{skrypt?: string, nazwa?: string}|null} zdolnosc  zdolność, z której idzie atak
  * @param {{sila: number, obrazeniaBroni: number}} d
@@ -62,6 +63,9 @@ export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, ob
   // Odrzucenie (Strzelec Wyborowy): gracz decyduje przed Atakiem, więc pozycja do zaznaczenia.
   const odrzucenie = skrypty.find(s => s.skrypt === "odrzucenie");
   if (odrzucenie) w.push({ etykieta: odrzucenie.zrodlo, wartosc: 0, atut: true, aktywne: false, odrzucenie: true });
+  // Żabi Skok (Droga Żaba): atak z akcji zdolności, Odrzucenie zaznaczone od razu; Przebicia przesuwają atakującego.
+  if (zdolnosc?.skrypt === "zabiSkok") w.push({ etykieta: zdolnosc.nazwa || "EL.Atut.skrypty.zabiSkok", wartosc: 0, atut: true,
+    aktywne: true, odrzucenie: true, odrzucenieWlasne: true });
   // Skrzydła (Droga Sokół): przy broni miotanej liczba dodatkowych broni, 2 kości kary za każdą.
   const skrzydla = miotana && skrypty.find(s => s.skrypt === "skrzydla");
   if (skrzydla) w.push({ etykieta: skrzydla.zrodlo, wartosc: 0, atut: true, skrzydla: true,

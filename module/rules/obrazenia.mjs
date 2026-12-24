@@ -20,6 +20,7 @@ export function penetracjaBroni(rodzaje = [], dodatkowa = 0) {
  * @param {number} [a.premia=0]          np. flanka, Zaskoczenie, Półtoraręczna
  * @param {number} [a.pancerz=0]
  * @param {number} [a.odpornosc=0]
+ * @param {number} [a.minusOdpornosci=0] o tyle mniejsza Odporność celu przy Obuchowych, najwyżej do 0 (Mordercza Celność)
  * @param {number} [a.penetracja=0]     punkty Pancerza pomijane przy Fizycznych (Kolna, Palna, Precyzja…)
  * @param {number} [a.nadwyzka=0]       obrażenia za każdy punkt przebicia ponad Pancerz celu
  * @param {boolean} [a.oszolomiony=false]  Obuchowe zadane Oszołomionemu zamieniają się w Fizyczne
@@ -28,9 +29,9 @@ export function penetracjaBroni(rodzaje = [], dodatkowa = 0) {
  *   wartość ujemna dodaje obrażenia, gdy coś przechodzi przez Pancerz/Odporność (Słaba głowa: {obuchowe: -1})
  */
 export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pancerz = 0, odpornosc = 0,
-  penetracja = 0, nadwyzka = 0, oszolomiony = false, nieuniknione = false, ochrona = {} }) {
+  penetracja = 0, nadwyzka = 0, oszolomiony = false, nieuniknione = false, ochrona = {}, minusOdpornosci = 0 }) {
   let surowe = Math.max(0, (Number(bazowe) || 0) + (Number(przebicie) || 0) + (Number(premia) || 0));
-  let zPancerza = 0, zAtutu = 0, penetracjaUzyta = 0, zNadwyzki = 0, dodatekAtutu = 0;
+  let zPancerza = 0, zAtutu = 0, penetracjaUzyta = 0, zNadwyzki = 0, dodatekAtutu = 0, odpornoscZmniejszona = 0;
   if (!nieuniknione) {
     if (typ === "fizyczne") {
       const p = Math.max(0, Number(penetracja) || 0), pz = Math.max(0, Number(pancerz) || 0);
@@ -39,7 +40,11 @@ export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pa
       // Przebicie ponad Pancerz: `nadwyzka` obrażeń za każdy nadmiarowy punkt (pole broni albo efekt atutu).
       zNadwyzki = Math.max(0, p - pz) * Math.max(0, Number(nadwyzka) || 0);
       surowe += zNadwyzki;
-    } else if (typ === "obuchowe") zPancerza = Math.max(0, Number(odpornosc) || 0);
+    } else if (typ === "obuchowe") {
+      const od = Math.max(0, Number(odpornosc) || 0);
+      odpornoscZmniejszona = Math.min(od, Math.max(0, Number(minusOdpornosci) || 0));
+      zPancerza = od - odpornoscZmniejszona;
+    }
     zAtutu = Math.max(0, Number(ochrona?.[typ]) || 0);
   }
   const kara = -Math.min(0, Number(ochrona?.[typ]) || 0);
@@ -53,6 +58,8 @@ export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pa
     konwersja,
     surowe,
     penetracjaUzyta,
+    // Do opisu na karcie: o ile mniejsza była Odporność celu (Mordercza Celność).
+    odpornoscZmniejszona,
     zNadwyzki,
     dodatekAtutu,
     redukcja: Math.min(redukcja, surowe),
@@ -61,6 +68,17 @@ export function policzObrazenia({ typ, bazowe = 0, przebicie = 0, premia = 0, pa
     redukcjaAtutu: Math.min(zAtutu, Math.max(0, surowe - zPancerza)),
     wynik: Math.max(0, surowe - redukcja)
   };
+}
+
+/**
+ * Przebicie Pancerza z efektów liczonych po rzucie (efekt `bron: penetracjaPrzebic`, Czyste Cięcia): każdy wpis daje
+ * `wartosc` za każde pełne `coIle` Przebić ataku wobec tego celu.
+ * @param {{wartosc: number, coIle: number}[]} lista
+ * @param {number} przebicie  Przebicia ataku wobec celu
+ */
+export function penetracjaZPrzebic(lista = [], przebicie = 0) {
+  const p = Math.max(0, Number(przebicie) || 0);
+  return lista.reduce((s, x) => s + (Number(x.wartosc) || 0) * Math.floor(p / Math.max(1, Number(x.coIle) || 1)), 0);
 }
 
 /**

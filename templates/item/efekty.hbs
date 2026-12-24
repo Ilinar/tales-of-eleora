@@ -27,6 +27,7 @@
     {{#if zamianaUmiejetnosci}}<select name="{{../sciezka}}.efekty.{{@index}}.umiejetnosc" data-tooltip="EL.Atut.umiejetnoscZamiany">{{selectOptions @root.opcjeUmiejetnosciZBrakiem selected=umiejetnosc}}</select>
     <select name="{{../sciezka}}.efekty.{{@index}}.rodzajBroni" data-tooltip="EL.Atut.rodzajBroniZamiany">{{selectOptions @root.opcjeRodzajowBroniEfektu selected=rodzajBroni}}</select>
     <input type="text" name="{{../sciezka}}.efekty.{{@index}}.nazwaBroni" value="{{nazwaBroni}}" placeholder="{{localize 'EL.Atut.nazwaBroni'}}" data-tooltip="EL.Atut.nazwaBroniOpis">{{/if}}
+    {{#if maCoIlePrzebicBroni}}<label data-tooltip="EL.Atut.coIlePrzebicBroniOpis">{{localize "EL.Atut.coIlePrzebicBroni"}} <input type="number" name="{{../sciezka}}.efekty.{{@index}}.coIlePrzebic" value="{{coIlePrzebic}}" min="1" step="1"></label>{{/if}}
     {{#if maMnoznik}}<label data-tooltip="EL.Atut.mnoznikOpis">{{localize "EL.Atut.mnoznik"}} <input type="number" name="{{../sciezka}}.efekty.{{@index}}.mnoznik" value="{{mnoznik}}" min="0" step="1"></label>{{/if}}
     {{#if maRodzajBroni}}<select name="{{../sciezka}}.efekty.{{@index}}.rodzajBroni" data-tooltip="EL.Atut.rodzajBroniOpis">{{selectOptions @root.opcjeRodzajowBroniEfektu selected=rodzajBroni}}</select>{{/if}}
     {{#if maProgCelowania}}<label data-tooltip="EL.Atut.progCelowaniaOpis">{{localize "EL.Atut.progCelowania"}} <input type="number" name="{{../sciezka}}.efekty.{{@index}}.prog" value="{{prog}}" min="0" step="1"></label>{{/if}}

@@ -377,6 +377,7 @@ export function wierszeStanowZAtutow(efekty, atak = {}) {
 /**
  * Celowanie z atutów (efekt `celowanie`) jako wiersze okna ataku, tylko gdy pasują: `oznaczenie` (kości) przy ataku
  * na Oznaczony cel, `obrazenia` i `penetracja` (wartość × poziomy Celowania) przy ataku, który zużywa Celowanie,
+ * `odpornosc` (Odporność celu niższa o wartość × poziomy; dopisana do pozycji `penetracja` tego samego źródła),
  * `wyrwanie` (Wyrwanie): osobne obrażenia Fizyczne, wartość × poziomy Celowania, które Pancerz zmniejsza osobno.
  * `jedenZnacznik` (Wybrana Ofiara): pozycja bez kości; zaznaczona sprawia, że atak zużywa tylko ostatni znacznik
  * (walka/atak.mjs → poAtaku). Pole `atak` efektu: tylko przy takim ataku (Okazja do Strzału: okazyjny).
@@ -394,6 +395,13 @@ export function wierszeCelowaniaZAtutow(efekty, atak = {}) {
     if (e.cel === "oznaczenie" && oznaczony) w.push({ ...wiersz, wartosc: n(e.wartosc) });
     else if (e.cel === "obrazenia" && celowanie > 0) w.push({ ...wiersz, premiaObrazen: n(e.wartosc) * celowanie });
     else if (e.cel === "penetracja" && celowanie > 0) w.push({ ...wiersz, premiaPenetracji: n(e.wartosc) * celowanie });
+    else if (e.cel === "odpornosc" && celowanie > 0) {
+      // Mordercza Celność: Pancerz i Odporność z jednego źródła to jedna pozycja okna.
+      const ile = n(e.wartosc) * celowanie;
+      const para = w.find(x => x.etykieta === e.zrodlo && x.premiaPenetracji && !x.minusOdpornosci && x.aktywne === wiersz.aktywne);
+      if (para) para.minusOdpornosci = ile;
+      else w.push({ ...wiersz, minusOdpornosci: ile });
+    }
     else if (e.cel === "wyrwanie" && celowanie > 0) w.push({ ...wiersz, wyrwanie: n(e.wartosc) * celowanie });
     else if (e.cel === "jedenZnacznik" && celowanie > 1) w.push({ ...wiersz, jedenZnacznik: true });
   }
@@ -454,13 +462,15 @@ export function wierszeBroniZAtutow(efekty, atak = null, pule = {}) {
       const ile = n(e.wartosc) * (e.naPoziom ? n(pule[e.naPoziom]) : 1);
       const w = { etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true };
       if (e.cel === "penetracja") w.premiaPenetracji = ile;
+      // Czyste Cięcia: przebicie za Przebicia, liczone na karcie ataku po obronie (rules/obrazenia.mjs → penetracjaZPrzebic).
+      else if (e.cel === "penetracjaPrzebic") w.penetracjaPrzebic = { wartosc: ile, coIle: Math.max(1, n(e.coIlePrzebic) || 1) };
       else if (e.cel === "nadwyzka") w.nadwyzka = ile;
       else if (e.cel === "obrazenia") w.premiaObrazen = ile;
       else if (e.cel === "zaciecie") w.ulgaZaciecia = ile;
       else w.poziomStanu = { [e.cel]: ile };
       return wierszZaLiczbe(w, e);
     })
-    .filter(w => w.liczba || w.premiaPenetracji || w.nadwyzka || w.premiaObrazen || w.ulgaZaciecia
+    .filter(w => w.liczba || w.premiaPenetracji || w.penetracjaPrzebic || w.nadwyzka || w.premiaObrazen || w.ulgaZaciecia
       || Object.values(w.poziomStanu ?? {}).some(Boolean));
 }
 

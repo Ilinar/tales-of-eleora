@@ -647,9 +647,11 @@ export const EFEKTY_ATUTOW = {
   // (walka/walka.mjs → stanyNaKoniecTury), np. Utrata Nerki: krwawienie −1.
   ochrona:    { cele: Object.keys(TYPY_OBRAZEN) },
   // Działanie broni: dodatkowe przebicie Pancerza, poziomy stanu z broni, obrażenia za przebicie ponad Pancerz,
-  // dodatkowe obrażenia, `zaciecie`: próg Zacięcia broni palnej niższy o `wartosc` (Rusznikarz). Pole `atak`
-  // (WARUNKI_ATAKU) zawęża efekt do rodzaju ataku, a `rodzajBroni` do rodzaju broni.
-  bron:       { cele: ["penetracja", "krwawienie", "oszolomienie", "nadwyzka", "obrazenia", "zaciecie"] },
+  // dodatkowe obrażenia, `zaciecie`: próg Zacięcia broni palnej niższy o `wartosc` (Rusznikarz), `penetracjaPrzebic`:
+  // przebicie Pancerza `wartosc` za każde `coIlePrzebic` Przebić w teście Ataku, liczone na karcie ataku po rzucie
+  // (Czyste Cięcia; rules/obrazenia.mjs → penetracjaZPrzebic). Pole `atak` (WARUNKI_ATAKU) zawęża efekt do rodzaju
+  // ataku, a `rodzajBroni` do rodzaju broni.
+  bron:       { cele: ["penetracja", "krwawienie", "oszolomienie", "nadwyzka", "obrazenia", "zaciecie", "penetracjaPrzebic"] },
   reakcja:    { cele: null },
   // Test umiejętności (cel) innym atrybutem (pole `atrybut`), np. Zręczny Pięściarz: Walka Wręcz Zręcznością.
   // Cele `unik` i `parowanie` (rules/atuty.mjs → zamianyObrony): inny atrybut zamiast atrybutu Uniku albo premii
@@ -669,7 +671,9 @@ export const EFEKTY_ATUTOW = {
   // bez okresu działa samo zawsze. `zawsze: false`: gracz zaznacza sam (warunek w `opis`). Bez liczby.
   ulga:       { cele: ["okrzyk", "zdolnosc", "unik", "parowanie", "obrona", "komenda", "szybkaKomenda"] },
   // Celowanie (rules/atuty.mjs → wierszeCelowaniaZAtutow): `oznaczenie` +kości przy ataku na Oznaczony cel (Wyraźny
-  // Znak), `obrazenia`/`penetracja` +wartość za każdy poziom Celowania zużyty w ataku, `wyrwanie` osobne obrażenia
+  // Znak), `obrazenia`/`penetracja` +wartość za każdy poziom Celowania zużyty w ataku, `odpornosc`: Odporność celu
+  // niższa o wartość za każdy taki poziom (Mordercza Celność; z `penetracja` tego samego źródła to jedna pozycja okna),
+  // `wyrwanie` osobne obrażenia
   // Fizyczne (wartość za każdy zużyty poziom), które Pancerz zmniejsza osobno od trafienia (Wyrwanie), `obrona` +kości Obrony za każdy
   // poziom Celowania na atakującym (Celna Obrona), `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy
   // postać ma założoną broń z Precyzją (Wieczna Precyzja). Cele bez liczby (CELOWANIE_BEZ_LICZBY): `wieleOznaczen` (Oznaczenie
@@ -677,7 +681,7 @@ export const EFEKTY_ATUTOW = {
   // Podzielność Uwagi), `jedenZnacznik` (atak zużywa tylko ostatni znacznik, a premię daje za wszystkie, Wybrana
   // Ofiara; pozycja okna ataku, zwykle z `gdy: celZaskoczony`). Pole `atak` przy celach okna ataku (CELOWANIE_W_ATAKU):
   // tylko przy takim ataku (Okazja do Strzału: `penetracja` z `atak: okazyjny`).
-  celowanie:  { cele: ["oznaczenie", "obrazenia", "penetracja", "wyrwanie", "obrona", "precyzja", "wieleOznaczen", "drugiCel", "jedenZnacznik"] },
+  celowanie:  { cele: ["oznaczenie", "obrazenia", "penetracja", "odpornosc", "wyrwanie", "obrona", "precyzja", "wieleOznaczen", "drugiCel", "jedenZnacznik"] },
   // Koszt rozwoju (rules/rozwoj.mjs → zmianyKosztu): przy atrybucie `wartosc` to PD więcej za każdy poziom (Delikatny),
   // a `mnoznik` zastępuje zwykły mnożnik „× nowy poziom” (Łabędziej Krwi); `nowaUmiejetnosc`: PD więcej za naukę
   // umiejętności od zera (Stary).
@@ -764,7 +768,7 @@ export const WARTOSCI_UZYWAJACEGO = {
 export const CELOWANIE_BEZ_LICZBY = ["precyzja", "wieleOznaczen", "drugiCel", "jedenZnacznik"];
 const CELOWANIE_ZAWSZE = ["precyzja", "wieleOznaczen", "drugiCel"];
 /** Cele efektu „celowanie”, które są pozycjami okna ataku (mogą mieć `atak` i warunek celu `gdy`). */
-export const CELOWANIE_W_ATAKU = ["oznaczenie", "obrazenia", "penetracja", "wyrwanie", "jedenZnacznik"];
+export const CELOWANIE_W_ATAKU = ["oznaczenie", "obrazenia", "penetracja", "odpornosc", "wyrwanie", "jedenZnacznik"];
 
 /** Rodzaje efektów ze stałą premią na karcie: przy `zawsze: false` działają tylko przy włączonej sytuacji atutu albo zdolności postaci. */
 export const RODZAJE_STALE = ["statystyka", "ochrona", "limit", "pierwszeTrafienie"];
@@ -932,6 +936,8 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   się przesuwa (Strzelec Wyborowy);
  * - `jednoKlucie`: atak z akcji tej zdolności bez obrażeń broni; gdy omija cały Pancerz, Przebicia liczą się
  *   podwójnie (Mazari, Droga Czapla);
+ * - `zabiSkok`: atak z akcji tej zdolności ma zaznaczoną pozycję Odrzucenia: Przebicia nie zwiększają obrażeń, a karta
+ *   podaje, o ile metrów może się przesunąć atakujący (Mazari, Droga Żaba);
  * - `skrzydla`: pozycja okna ataku bronią miotaną z liczbą dodatkowych broni: 2 kości kary za każdą, a trafienie
  *   zadaje podstawowe obrażenia każdą bronią (Mazari, Droga Sokół);
  * - `poZaslonie`: po Zasłonie czat pokazuje przycisk „Nałóż” z efektem nakładanym zdolności (pole `czasowy`),
@@ -1037,6 +1043,7 @@ export const SKRYPTY_ATUTOW = {
   przekierowanie: { etykieta: "EL.Atut.skrypty.przekierowanie" },
   odrzucenie: { etykieta: "EL.Atut.skrypty.odrzucenie" },
   jednoKlucie: { etykieta: "EL.Atut.skrypty.jednoKlucie" },
+  zabiSkok: { etykieta: "EL.Atut.skrypty.zabiSkok" },
   skrzydla: { etykieta: "EL.Atut.skrypty.skrzydla" },
   poZaslonie: { etykieta: "EL.Atut.skrypty.poZaslonie" },
   mistrzowskaObrona: { etykieta: "EL.Atut.skrypty.mistrzowskaObrona", zdolnosc: "Obrona", koniec: "nastepnaTuraUzywajacego" },
