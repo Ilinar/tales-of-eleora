@@ -14,6 +14,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   niższy poziom nie działa w Emanacjach i Pieśniach. Zmiana: `module/rules/magia-zdolnosci.mjs`.
 - **Przedmioty z poziomu** (Podstawowa Formuła, Podstawowa Inwokacja i inne) dodają się raz, gdy postać osiąga poziom,
   i nie wracają po usunięciu; nie dublują przedmiotu o tej nazwie. Zmiana: `module/postac/rozwoj.mjs`.
+- **Obszary zaklęć w treści**: „3 sąsiadujące pola” to pas szeroki na 3 pola przed postacią; kwadrat to linia o tej
+  samej długości i szerokości; Emanacje mają rozmiar podstawowy (wzrost za Przesycenia zaznacza gracz). Zmiana: pole
+  `obszar` w plikach zaklęć.
 - **Obszar zaklęcia** trwa jedną turę; gracz przedłuża go w panelu „Obszary na mapie”. Gusła, Piętno i Łaska zostają
   ramką z opisem (Gusła i Piętno: +1 i +2 w polu „Ile razy”). Zmiana: `module/walka/obszary.mjs`, treść zdolności.
 - **Premia Instrumentu do Koncentracji** (Bard): tylko u postaci z Muzyką Duszy, sama; liczy się najlepszy noszony

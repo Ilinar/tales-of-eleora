@@ -12,6 +12,7 @@ czasowy:
     - typ: fizyczne
       wartosc: 3
       rosnie: true
+obszar: { ksztalt: linia, metry: 1, szerokosc: 3 }   # 3 sąsiadujące pola przed tobą: pas 3 m szeroki i 1 m długi; rośnie o 2 m za Przesycenie, a tego pole nie liczy (liczy tylko Wzmocnienia)
 ---
 Zadaje 3 Obrażenia Fizyczne na wszystkim postacią znajdujących się na 3 sąsiadujących z tobą polom.
 
@@ -19,6 +20,6 @@ Zadaje 3 Obrażenia Fizyczne na wszystkim postacią znajdujących się na 3 sąs
 
 **Przesycenie:** Każde wzmocnienie zwiększa zasięg Dzikiego Cięcia o 2 metry.
 
-*W Foundry: zaznacz postacie na trzech polach obok siebie i kliknij „Nałóż” na karcie Wyładowania: dostają obrażenia, a pole „Ile razy” ma liczbę Wzmocnień. Zasięg z Przesyceń zaznacza gracz.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż pas trzech pól przed sobą, a postacie w nim staną się celami. Potem kliknij „Nałóż” na karcie Wyładowania: dostają obrażenia, a pole „Ile razy” ma liczbę Wzmocnień. Zasięg z Przesyceń zaznacza gracz.*
 
 Źródło: Postać, część „Emanacje”.

@@ -19,6 +19,7 @@ czasowy:
     - statystyka: hart
       wartosc: 1
       rosnie: true
+obszar: { ksztalt: aura, metry: 1 }   # sąsiadujące postacie: aura o promieniu 1 m; rośnie o 1 m za Przesycenie, a tego pole nie liczy (liczy tylko Wzmocnienia)
 ---
 Wszystkie sąsiadujące z tobą postacie czują się przy tobie bezpieczne Zręcznosć i Hart rośnie o 1.
 
@@ -26,6 +27,6 @@ Wszystkie sąsiadujące z tobą postacie czują się przy tobie bezpieczne Zręc
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: zaznacz sąsiadujące postacie i kliknij „Nałóż” na karcie Wyładowania: mają kość więcej do testów ze Zręcznością i Hart wyższy o 1, a pole „Ile razy” ma liczbę Wzmocnień. Wyższa Zręczność nie zmienia wartości, które z niej wynikają (np. Uniku); tego pilnuje MG. Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 3 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania (aura o promieniu 1 metra wokół ciebie), a sąsiadujące postacie staną się celami (większy obszar z Przesyceń zaznacza gracz). Odznacz siebie i kliknij „Nałóż” na karcie Wyładowania: mają kość więcej do testów ze Zręcznością i Hart wyższy o 1, a pole „Ile razy” ma liczbę Wzmocnień. Wyższa Zręczność nie zmienia wartości, które z niej wynikają (np. Uniku); tego pilnuje MG. Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 3 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień.*
 
 Źródło: Postać, część „Emanacje”.

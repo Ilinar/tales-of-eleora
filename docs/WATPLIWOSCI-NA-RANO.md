@@ -62,3 +62,11 @@ w `docs/PYTANIA-DO-AUTORA.md`.
 - Ramka „Brzmienie Magii” (akcja Wyzwolenia) daje osobny przycisk, który zużywa Akcję; dopisek ostrzega, żeby nie
   klikać go razem z Wyładowaniem.
 
+## Obszary zaklęć (5.5e)
+
+- 33 zaklęcia mają przycisk „Połóż obszar”. Kwadrat zapisany jako linia o długości równej szerokości (rośnie tylko na
+  długość), więc Budowla i Sceneria zostały bez obszaru. Obszar Emanacji rośnie na stronie za Przesycenia, a system
+  liczy wzrost tylko za Wzmocnienia; dalszy zasięg zaznacza gracz. Do dopisania w kodzie, jeśli zechcesz: pole
+  `zaPrzesycenie`, kształt kwadratu i aura bez rzucającego (`module/walka/obszary.mjs`).
+- Najmniej pewny rozmiar: Rzeka Ognia („5 sąsiadujących pól”) zapisana jako pas 5 pól na 6 m.
+

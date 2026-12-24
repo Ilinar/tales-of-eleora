@@ -11,6 +11,7 @@ czasowy:
   stany:
     - stan: odsloniecie
       rosnie: true
+obszar: { ksztalt: aura, metry: 3 }   # w zasięgu 3 m od ciebie: aura o promieniu 3 m; Wzmocnienia nie powiększają obszaru
 ---
 Pieśń opowiada historię polowania na Srebrnego Jelenia.
 
@@ -18,6 +19,6 @@ Poprawna Inkantacja Pieśni o Srebrnym Jeleniu Skupia 2 Poziomy Smutku i 2 Pozio
 
 **Wzmocnienie:** Każde wzmocnienie nakłada na każdego przeciwnika w zasięgu 3 metrów 1 znacznik Odsłonięcia.
 
-*W Foundry: udana Pieśń sama dodaje Moc emocji w sekcji Dzika Magia. Gdy Pieśń ma Wzmocnienia, „Nałóż” na karcie kładzie na zaznaczonych przeciwnikach 1 znacznik Odsłonięcia za każde Wzmocnienie. Kto jest w zasięgu 3 metrów, zaznacza gracz.*
+*W Foundry: udana Pieśń sama dodaje Moc emocji w sekcji Dzika Magia. Gdy Pieśń ma Wzmocnienia, „Nałóż” na karcie kładzie na zaznaczonych przeciwnikach 1 znacznik Odsłonięcia za każde Wzmocnienie. Przycisk „Połóż obszar” na karcie kładzie aurę o promieniu 3 metrów wokół ciebie, a postacie w niej staną się celami; przed „Nałóż” odznacz siebie i sojuszników.*
 
 Źródło: Postać, typ Bard, „Pieśni Barda”.
