@@ -732,8 +732,12 @@ export class EleoraActor extends Actor {
     if (pamiec) await this.setFlag(SYSTEM_ID, "pamiec", JSON.stringify(pamiec));
   }
 
-  /** Klucze tury i rundy walki z pamięci (do liczenia zdarzeń); puste poza walką. */
-  #kluczeZdarzen(pamiec) {
+  /**
+   * Klucze tury i rundy walki z pamięci (do liczenia zdarzeń); puste poza walką. Nie metoda prywatna (#): Foundry woła
+   * prepareDerivedData już w konstruktorze bazowym (żeton niepowiązany, ActorDelta.applyDelta), zanim klasa doda swoje
+   * metody prywatne.
+   */
+  _kluczeZdarzen(pamiec) {
     const walka = pamiec ? game.combats.get(pamiec.walka) : null;
     // Własna tura: walczący w tej turze to ta postać.
     const wlasna = walka?.combatant && this.jestWalczacym(walka.combatant) ? kluczTury(walka) : null;
@@ -746,14 +750,14 @@ export class EleoraActor extends Actor {
    */
   licznikZdarzen() {
     const pamiec = this.pamiec;
-    const klucze = this.#kluczeZdarzen(pamiec);
+    const klucze = this._kluczeZdarzen(pamiec);
     return (zdarzenie, okres) => ileZdarzen(pamiec, zdarzenie, okres, klucze);
   }
 
   /** Warunek pamięci (rules/pamiec.mjs → warunekPamieci) jako funkcja (warunek, przed) => tak/nie; poza walką nie. */
   warunekZdarzen() {
     const pamiec = this.pamiec;
-    const klucze = this.#kluczeZdarzen(pamiec);
+    const klucze = this._kluczeZdarzen(pamiec);
     return (w, przed = []) => warunekPamieci(pamiec, klucze, w, przed);
   }
 
@@ -765,7 +769,7 @@ export class EleoraActor extends Actor {
     if (!game.combats) return null;
     const pamiec = this.pamiec;
     if (!pamiec) return null;
-    return { pamiec, klucze: this.#kluczeZdarzen(pamiec), metry: this.metryWTurze };
+    return { pamiec, klucze: this._kluczeZdarzen(pamiec), metry: this.metryWTurze };
   }
 
   /**
@@ -802,7 +806,7 @@ export class EleoraActor extends Actor {
       if (zmiany) await this.update(zmiany);
       return;
     }
-    const klucze = this.#kluczeZdarzen(pamiec);
+    const klucze = this._kluczeZdarzen(pamiec);
     let nowa = zapiszZdarzenia(pamiec, zdarzenia, klucze);
     const jak = przygotowaniaZeSkryptow(this.system.skrypty ?? [], zdarzenia, nowa, klucze);
     if (jak.length) nowa = zapiszZdarzenia(nowa, ["przygotowanie"], klucze);

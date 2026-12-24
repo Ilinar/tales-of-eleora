@@ -1030,7 +1030,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const nazwa = game.i18n.format("EL.Towarzysz.nazwaKopii", { bestia: actor.isToken ? actor.token.name : actor.name, postac: postac.name });
     let bestia;
     if (actor.pack) {
-      bestia = await game.actors.importFromCompendium(game.packs.get(actor.pack), actor.id);
+      // keepId: false, bo Foundry domyślnie zostawia id z kompendium i drugi import podmieniłby towarzysza innej postaci.
+      bestia = await game.actors.importFromCompendium(game.packs.get(actor.pack), actor.id, {}, { keepId: false });
       if (!bestia) return null;
       await bestia.update({ name: nazwa, "prototypeToken.name": nazwa, "prototypeToken.actorLink": true, "prototypeToken.appendNumber": false });
     } else {
