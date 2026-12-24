@@ -786,3 +786,12 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   gracz. Inna możliwość: pusta cena, wtedy trafią do grupy „Bez ceny”. Zmiana: pliki w `content/przedmioty/`.
 - **Grupa „Bez ceny” w kreatorze** pomija broń naturalną z mutacji i Pięści. Zmiana: `GRUPY_EKWIPUNKU`
   w `module/apps/kreator-postaci.mjs`.
+
+## Wygląd
+
+- **Pergamin poza naszymi oknami**: dostają go każda wiadomość w czacie, każdy dziennik i każda tabela losowania
+  w świecie, także te, które MG zrobił sam, bo system ma jeden wygląd. Okna kompendiów dostają go tylko dla kompendiów
+  systemu i modułu z treścią zasad. Inna możliwość: dziennik i tabele tylko z kompendiów systemu albo wszystkie
+  kompendia. Zmiana: `czyPergamin` w `module/wyglad.mjs`.
+- **Tracker walki** jest pergaminową kartą w ciemnym pasku bocznym; reszta paska bocznego (sceny, aktorzy,
+  ustawienia) zostaje w motywie Foundry. Zmiana: część „TRACKER WALKI” w `styles/pergamin.css`.

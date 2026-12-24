@@ -1366,6 +1366,13 @@ Zaklęcie trwa od pierwszej Inkantacji do końca albo Zerwania. Zerwanie przycho
 gdy postać zacznie inne zaklęcie, po nieudanej Inkantacji Wiary albo Dzikiej Magii i po kliknięciu „Zerwij” na karcie.
 Zdolność z ramką „Ofiarowanie” podnosi Koncentrację o `ofiarowanie` (Kapłan, Mnich, Biali Magowie).
 
+## Kolory i czcionki
+
+Karta postaci, okna, czat, podręcznik, kompendia i tracker walki biorą kolory z jednego bloku na początku pliku
+`styles/pergamin.css` (część zaczynająca się od `:root {`). Przy każdym kolorze jest komentarz, gdzie go widać.
+Zmienia się tylko wartość, np. `--el-akcent: #7a1f1f;` (burgund tytułów i przycisków), i od razu zmienia się w całym
+systemie. Czcionki to `--el-naglowki` (tytuły) i `--el-pismo` (tekst).
+
 ## Sprawdzenie u siebie (opcjonalnie)
 
 Kto ma Node.js, może w folderze projektu uruchomić `npm install`, a potem `npm run build-packs`. Komunikaty błędów

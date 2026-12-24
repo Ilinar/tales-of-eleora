@@ -52,6 +52,7 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
   Drugi komputer widzi tylko to, co jest w gicie: gotowy wynik pracy (listy, raporty, plany) zapisuj w `docs/`,
   nigdy tylko w `tmp/`, który zostaje na jednym komputerze. Pliki postępu w `.superpowers/sdd/` są w gicie
   i commitujesz je razem z pracą.
-- Kolory pergaminu (`--el-tekst`, `--el-szary`, `--el-akcent`) tylko w arkuszach: `.eleora:is(.arkusz-postaci,
-  .arkusz-przedmiotu)`, nigdy samo `.eleora`, bo okno testu i czat mają ciemne tło motywu Foundry. Po zmianie CSS
-  sprawdź czytelność okien (`templates/okna/test.hbs`) i czatu w ciemnym motywie.
+- Cały system ma wygląd karty postaci. Kolory, czcionki i wspólne elementy są w `styles/pergamin.css` (kolory tylko
+  ze zmiennych `--el-*` z bloku `:root`), układ części w `styles/eleora.css`. Nowe okno otwieraj przez
+  `oknoDialogu()` z `module/wyglad.mjs` (klasy `eleora themed theme-light`), inaczej dostanie ciemny motyw Foundry
+  i ciemne napisy wypadną na ciemnym tle. Po zmianie CSS sprawdź okna, czat i tracker przy ciemnym motywie interfejsu.

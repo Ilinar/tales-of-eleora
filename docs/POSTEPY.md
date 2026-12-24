@@ -773,15 +773,18 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
 - Lista czyści się po zakończeniu walki w trackerze i przy „Resetowaniu Modyfikatorów”. Usunięcie żetonu z mapy
   zdejmuje go ze wszystkich list Celowania (i z walki). Dawne pole Celowania zamienia się samo we wpis „Dowolny cel”.
 
-### Nowy wygląd karty i czatu (wersja 0.6.0, sprawdzony automatem)
+### Jeden wygląd całego systemu
 
 - Karta postaci, bestii i przedmiotu wygląda jak karta z Roll20: pergamin, burgundowe tytuły, ozdobne ramki
-  i czerwone przyciski. Pola i przyciski są tam, gdzie były.
-- W wąskim oknie kolumny na zakładce Bitwa przechodzą jedna pod drugą.
-- Karty na czacie mają jasne tło i burgundowy nagłówek także wtedy, gdy Foundry działa w ciemnym motywie.
-- Okno testu zostało w kolorach Foundry.
+  i czerwone przyciski. W wąskim oknie kolumny na zakładce Bitwa przechodzą jedna pod drugą.
+- Ten sam wygląd mają teraz wszystkie okna systemu (test, wybór, podróż, okna magii i obszarów, kreator),
+  pasek tytułu każdego okna (burgundowy zamiast czarnego), każda wiadomość w czacie, podręcznik w Foundry,
+  okna kompendiów systemu, tabele losowania i tracker walki. Działa tak samo przy jasnym i ciemnym motywie Foundry.
+- Karta rzutu w czacie nie ma już podwójnej ramki: burgundowy pas z tytułem biegnie przez całą wiadomość pod nazwą
+  postaci. Szept ma niebieską ramkę, rzut „na ślepo” przerywaną.
 
-Sprawdźcie, czy wszystkie napisy da się wygodnie przeczytać, w jasnym i w ciemnym motywie.
+Sprawdźcie, czy wszystkie napisy da się wygodnie przeczytać, szczególnie w trackerze walki, w spisie stron
+podręcznika i w oknach z wieloma polami, przy jasnym i przy ciemnym motywie.
 
 ### Drobne poprawki zakładki Bitwa (sprawdzone automatem)
 - Nagłówki tabel Ataki i Celowanie są czytelne (wcześniej ciemny tekst na ciemnym pasku).
