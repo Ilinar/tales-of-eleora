@@ -1047,3 +1047,46 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 203. **Stróżu Niebios, Niespodziewany**: czy premia do Sterowania działa na każdy test Sterowania? Przyjęte: tak.
 204. **Niepojęty Majestacie**: kiedy wraca utracona Koncentracja? Przyjęte: nie wraca sama.
 205. **Litania Pękniętej Ziemi**: jak długo trwa? Przyjęte: do następnej tury używającego.
+## Liczenie: położenie, ciąg dalszy
+
+206. **Uderzenie Fali**: jak długi jest stożek? Przyjęte: zasięg broni.
+207. **Litania Świętej Włóczni**: czy postaci na linii są zwykłymi celami ataku? Przyjęte: tak.
+208. **Radosna Ofiara**: czy działa tylko po wcześniejszym Ofiarowaniu? Przyjęte: system tego nie sprawdza, a postaci
+     neutralne pomija.
+
+## Liczenie: stan celu
+
+209. **Sowia Pułapka**: jak długo po Zasłonie przysługuje Atak z Zaskoczenia? Przyjęte: do końca własnej tury.
+210. **Taniec Śmierci**: czy Zaskoczenie musi być w tej samej turze co użycie? Przyjęte: przez całą walkę, przed
+     pierwszym atakiem.
+211. **Srebrny Księżyc**: co znaczy „Zasłonięty” cel? Przyjęte: cel z aktywną Zasłoną.
+212. **Obrona (Obrońca)**: „nie użył Reakcji obronnej” w tej turze czy w tej rundzie? Przyjęte: w turze.
+213. **Wyrok i Ruchome Cienie**: kiedy liczy się warunek 3 Celowań? Przyjęte: gdy przeciwnik ma 3 Celowania.
+214. **Litania Świętego Ognia**: jakiego rodzaju są obrażenia? Przyjęte: Fizyczne nieuniknione.
+215. **Rozszarpanie wilka**: czy 3 obrażenia przy 3 poziomach Krwawienia przechodzą przez Pancerz? Przyjęte: tak.
+216. **Krwawe Gusła**: czy obrażenia są nieuniknione? Przyjęte: tak.
+217. **Trofeum z Rysia**: czy trzeba go użyć na początku walki? Przyjęte: system liczy tylko 3 użycia w walce.
+218. **Widzę was**: czy działa tylko w rundzie Zasłony? Przyjęte: tak, a użycie kończy warunek do następnej Zasłony.
+
+## Liczenie: wynik ataku
+
+219. **Grzmot**: czy Ogłuszenie wymaga 5 obrażeń Ogłuszających, czy 5 obrażeń dowolnego rodzaju? Przyjęte: dowolnego.
+220. **Trucizna Kikimory**: czy 2 Obrażenia Fizyczne trucizny zmniejsza Pancerz? Przyjęte: nie, trucizna omija Pancerz
+     i Odporność.
+221. **Kietlicz**: czy dodatkowych bijaków jest najwyżej 3 i czy Pancerz zmniejsza każdy z nich? Przyjęte: najwyżej 3,
+     bez Pancerza, z Odpornością.
+222. **Wyczucie Momentu**: jak długo trwa Odsłonięcie? Przyjęte: dopóki ktoś go nie zdejmie.
+223. **Karniak**: czy liczy się chybienie każdego ataku przeciwnika pod wpływem Okrzyku, czy tylko ataku na Prowokatora?
+     Przyjęte: każdego ataku.
+224. **Litania Łamacza Światów**: „do końca rundy” to koniec rundy walki czy następna tura Kapłana? Przyjęte: następna
+     tura Kapłana.
+225. **Powrót do zdrowia (Brązowi Magowie)**: czy to Magiczne Leczenie? Przyjęte: zwykłe leczenie, bo zasada nie mówi
+     o „Wyleczonym Magią”.
+
+## Liczenie: zapisane zdarzenia
+
+226. **Świetlisty Znak**: czy „następna Inkantacja” liczy się tylko w tej samej turze? Przyjęte: tak.
+227. **Kontratak (Mistrz Stada)**: jak długo działa Przygotowanie? Przyjęte: do następnej tury Mistrza.
+228. **Mordercze Tempo**: czy „akcje Ataku” to też Ataki Okazyjne? Przyjęte: tak, każdy Atak.
+229. **Tu jestem**: czy zdolność jest znów dostępna po kolejnym Okrzyku? Przyjęte: tak.
+230. **Pchnięcie**: czy dwa takie efekty wydłużają zasięg o 2? Przyjęte: tak.
