@@ -39,7 +39,7 @@ etapu 5 całą magię.
 - [x] Etap 7.2: przedmioty, receptury i okrzyki ze strony (opisy słowo w słowo, 85 receptur z „Nałóż”, 17 nowych pozycji)
 - [x] Etap 7.3: wierzchowce i pojazdy (16 przedmiotów, chody i godziny podróży bez Zmęczenia w opisie)
 - [ ] Etap 7.4: zioła: strona ich nie opisuje (rozdział „Księga Bestii i Ziół” ma same bestie), czeka na autora
-- [x] Etap 7.5: Niezwykła Broń i Artefakty (24 bronie, tarcza Kaczątko, fajka Trupi Dech); Magiczna Księga bądź Modlitewnik przechodzi do etapu 5
+- [x] Etap 7.5: Niezwykła Broń i Artefakty (24 bronie, tarcza Kaczątko, fajka Trupi Dech); Magiczna Księga i Modlitewnik w `content/przedmioty/` (+2 kości do zaznaczenia w oknie Inkantacji)
 - [x] Przegląd etapu 7 (7.4 zioła czeka na autora)
 - [x] Etap 8: obszary na mapie (komputer z Foundry i WFRP4e)
 - [x] Przegląd etapu 8

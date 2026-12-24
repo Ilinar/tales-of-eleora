@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sumyAtutow, uwagiTworzenia, niewydanePd, dopiszNiewydane, TWORZENIE_DOMYSLNE } from "../module/rules/tworzenie.mjs";
+import { sumyAtutow, uwagiTworzenia, niewydanePd, dopiszNiewydane, brakiPoziomow, liczbaArchetypow, TWORZENIE_DOMYSLNE, USTAWIENIA_TWORZENIA } from "../module/rules/tworzenie.mjs";
 import { kosztPostaci } from "../module/rules/rozwoj.mjs";
 import { UMIEJETNOSCI } from "../module/config.mjs";
 
@@ -9,9 +9,9 @@ const komplet = [
   { type: "plemie", name: "P", system: {} }, { type: "stan", name: "S", system: { koszt: 0 } },
   { type: "typ", name: "T", system: { archetyp: "A", poziom: 1 } }
 ];
-const uwagi = ({ atrybuty = {}, umiejetnosci = {}, przedmioty = komplet, wartosc = 0, limity = TWORZENIE_DOMYSLNE } = {}) => uwagiTworzenia({
+const uwagi = ({ atrybuty = {}, umiejetnosci = {}, przedmioty = komplet, wartosc = 0, limity = TWORZENIE_DOMYSLNE, znane = null } = {}) => uwagiTworzenia({
   pd: { wartosc, koszty: kosztPostaci({ atrybuty, umiejetnosci, przedmioty }).grupy },
-  limity, atrybuty, umiejetnosci, definicje: UMIEJETNOSCI, przedmioty
+  limity, atrybuty, umiejetnosci, definicje: UMIEJETNOSCI, przedmioty, znane
 });
 const limity = (...cechy) => uwagi({ przedmioty: [...komplet, ...cechy] }).map(u => [u.klucz, u.grupa, u.suma]);
 
@@ -62,4 +62,42 @@ test("niewydane PD: bez zdobytych na sesjach, powtórne zakończenie w tym samym
   const raz = dopiszNiewydane([trening], "N", 30);
   assert.deepEqual(raz, [trening, { nazwa: "N", wartosc: 30, opis: "" }]);
   assert.equal(dopiszNiewydane(raz, "N", 5)[1].wartosc, 35);
+});
+
+test("braki poziomów: atrybut ponad limit, atrybut bez umiejętności, umiejętność ponad 2 × atrybut", () => {
+  const b = brakiPoziomow({
+    atrybuty: { sila: { wartosc: 4 }, zrecznosc: { wartosc: 2 }, wola: { wartosc: 3 }, intelekt: { wartosc: 1 } },
+    umiejetnosci: { atletyka: { poziom: 6 }, akrobatyka: { poziom: 1 }, alchemia: { poziom: 3 } },
+    definicje: UMIEJETNOSCI, maxAtrybut: 3
+  });
+  assert.deepEqual(b.atrybuty.sila, [{ klucz: "atrybut", atrybut: "sila", poziom: 4, limit: 3 }]);
+  assert.deepEqual(b.atrybuty.zrecznosc, [{ klucz: "podniesienie", atrybut: "zrecznosc", poziom: 2, potrzebny: 2 }]);
+  assert.deepEqual(b.atrybuty.wola, [], "Wola 3 mieści się w limicie i nie ma umiejętności");
+  assert.deepEqual(b.umiejetnosci.alchemia, [{ klucz: "umiejetnosc", umiejetnosc: "alchemia", poziom: 3, limit: 2 }]);
+  assert.deepEqual(b.umiejetnosci.atletyka, []);
+  // Po zakończeniu tworzenia (limit null) zostają tylko zasady rozwoju.
+  const poTworzeniu = brakiPoziomow({ atrybuty: { sila: { wartosc: 4 } }, umiejetnosci: { atletyka: { poziom: 6 } }, definicje: UMIEJETNOSCI });
+  assert.deepEqual(poTworzeniu.atrybuty.sila, []);
+});
+
+test("limity z postaci: najwyższy atrybut, poziom typu i liczba archetypów", () => {
+  assert.deepEqual(Object.values(USTAWIENIA_TWORZENIA).filter(k => !(k in TWORZENIE_DOMYSLNE)), []);
+  const limity = { ...TWORZENIE_DOMYSLNE, maxAtrybut: 4, maxPoziomTypu: 2, maxArchetypow: 1 };
+  assert.deepEqual(uwagi({ atrybuty: { wola: { wartosc: 4 } }, limity }), []);
+  assert.deepEqual(uwagi({ atrybuty: { wola: { wartosc: 5 } }, limity }).map(u => [u.klucz, u.limit]), [["atrybut", 4]]);
+  const typ2 = komplet.map(i => i.type === "typ" ? { ...i, system: { ...i.system, poziom: 2 } } : i);
+  assert.deepEqual(uwagi({ przedmioty: typ2, limity }), []);
+  const dwa = [...komplet, { type: "archetyp", name: "B", system: {} }, { type: "typ", name: "T2", system: { archetyp: "B", poziom: 1 } }];
+  assert.equal(liczbaArchetypow(dwa), 2);
+  assert.deepEqual(uwagi({ przedmioty: dwa }), []);
+  assert.deepEqual(uwagi({ przedmioty: dwa, limity }), [{ klucz: "archetypy", ile: 2, limit: 1 }]);
+});
+
+test("uwaga o niespełnionych wymaganiach atutu, tylko z listą znanych nazw", () => {
+  const znane = { plemie: ["Kharowie", "P"], stan: [], archetyp: [], typ: [], atut: [], umiejetnosci: Object.keys(UMIEJETNOSCI), atrybuty: [] };
+  const atut = { type: "cecha", name: "Napad", system: { rodzaj: "plemienna", koszt: 0, wymagania: "Plemię – Khar" } };
+  assert.deepEqual(uwagi({ przedmioty: [...komplet, atut] }), []);
+  assert.deepEqual(uwagi({ przedmioty: [...komplet, atut], znane }), [{ klucz: "wymagania", nazwa: "Napad", braki: "Plemię – Khar" }]);
+  const khar = komplet.map(i => i.type === "plemie" ? { ...i, name: "Kharowie" } : i);
+  assert.deepEqual(uwagi({ przedmioty: [...khar, atut], znane }), []);
 });

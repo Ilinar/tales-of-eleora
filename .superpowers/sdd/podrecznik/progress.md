@@ -10,6 +10,9 @@
 - Strony zasad pobrane do C:/Users/luczy/AppData/Local/Temp/claude/s/444193694721/scratchpad/strona/ (postac.html, i-zasady.html, x-ksiega-bestii-i-ziol.html); serwer zwraca 429 przy częstych zapytaniach.
 - Build-packs uruchamia tylko główna sesja.
 
+- 2026-12-24 noc: użytkownik daje wolną rękę (licencja Foundry, tokeny, czas), praca autonomiczna bez zatrzymywania. Kolejność: 1) testy w Foundry wg docs/PLAN-TESTOW-ODPOWIEDZI-GRACZY.md (automat e2e), 2) wykonanie planu „Poprawki po uwagach testerów (Sowa)” (~/.claude/plans/i-mo-e-jaki-komunikat-piped-curry-of-e2cd32e0-a104-4f3d-acdb-0be76e62c4b6.md), 3) porcje listy: reszta magii (5.4a, 5.4d, treść 5.2d–f, 5.3b–c, 5.4b–c, 5.5, przegląd etapu 5) → 4.10b–r + przegląd etapu 4 → etap 6 + przegląd. Porcjami: po każdej sprawdzenie w Foundry automatem.
+- Wątpliwości na później: docs/WATPLIWOSCI-NA-RANO.md (osobny plik). Bez push: zostajemy na tym komputerze do końca prac (użytkownik, 24.12). Tylko commity lokalne.
+
 ## Wpisy
 - Start: plan i pliki w docs/, CLAUDE.md i docs/PLAN.md bez „magia wstrzymana”.
 - Commit 499f0ed (plan, push). Agenci w toku: ocena zdolności typów (worker), projekt magii (general-purpose opus high), broń i pancerze 7.1 (worker).
@@ -81,3 +84,4 @@
 - Kolejność kodu (jeden agent kodu naraz): 5.2a → 5.3a → 5.4a → 5.4d (każda odblokowuje treść dla agentów od treści) → 4.10a–r → 5.5. Treść magii równolegle u 2–3 agentów.
 - Commit f9ff9f5 (wypchnięty): magia 5.2a (kod Arkanów, narzędzie magia-ze-strony, 5 wzorów), pytania 34–35 o magię, wybory, w STAN kolejność dalszej pracy i wybory z projektu 4.10 (plik 4.10-wpisy.md przeniesiony do STAN), POSTEPY: część „Zdolności typów, mapa i magia” i aktualne kompendia. 414/414, build OK (arkana: 5). Agenci zakończeni.
 - Użytkownik przenosi pracę na drugi komputer. Dalej według docs/PODRECZNIK-STAN.md (na górze kolejność). Ten plik zostaje tylko tutaj.
+- Noc: start 3 agentów: e2e Foundry wg PLAN-TESTOW-ODPOWIEDZI-GRACZY (general-purpose opus, worktree, serwer 30001), Sowa A+C (worker), Sowa B (worker). Push zablokowany przez auto mode i niepotrzebny.

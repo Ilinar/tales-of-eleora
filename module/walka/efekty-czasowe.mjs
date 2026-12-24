@@ -5,7 +5,7 @@
 import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, STANY, TYPY_OBRAZEN, WARTOSCI_UZYWAJACEGO } from "../config.mjs";
 import {
   maCzasowy, poTurze, ktoOdlicza, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, przebicieSporuOkrzyku,
-  liczbaRazy, pomnozEfekt, warunekZAtaku, wartosciUzywajacego, koniecPrzyUzyciu, razyDlaCelu, obrazeniaNakladane, razyZnane, nakladaSamo
+  liczbaRazy, pomnozEfekt, warunekZAtaku, wartosciUzywajacego, koniecPrzyUzyciu, razyDlaCelu, obrazeniaNakladane, razyZnane, nakladaSamo, stanyPoNalozeniu
 } from "../rules/efekty-czasowe.mjs";
 import { policzObrazenia } from "../rules/obrazenia.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
@@ -277,7 +277,12 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: 
 
 /** Zmiany na celu przy nałożeniu efektu. Zwraca, czy coś nałożono (Krwawienie ponad limit się nie liczy). */
 async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
-  const stany = stanyZEfektem(d).map(({ stan, poziom }) => ({ stan, poziom }));
+  // Ten sam efekt drugi raz (z innej wiadomości): liczy się od nowa, a stany z poziomami, które znikają same
+  // (Odsłonięcie z drugiego „Tam!”), dodają poziom do starego (rules/efekty-czasowe.mjs → stanyPoNalozeniu).
+  // Ponowne nałożenie z tej samej wiadomości (mocniejszy wynik) tylko wymienia wpis.
+  const stareEfekty = aktor.items.filter(i => i.type === "efekt" && i.system.klucz === d.klucz);
+  const stany = stanyPoNalozeniu(stanyZEfektem(d).map(({ stan, poziom }) => ({ stan, poziom })),
+    ponownie ? [] : stareEfekty.map(i => i.system), STANY);
   const maWpis = d.efekty.length > 0 || stany.length > 0;
   if (maWpis) {
     // Nałożony w turze tego aktora: ta tura się nie liczy (gdy liczy cel).
@@ -288,8 +293,7 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
       // `liczy`: postać, której tura odlicza efekt (reakcja w cudzej turze: ta, która miała turę).
       koniec: d.koniec ?? fromUuidSync(d.klucz, { strict: false })?.system?.czasowy?.koniec ?? "turaCelu", uzywajacy: d.liczy || d.aktor || ""
     };
-    // Ten sam efekt drugi raz: liczy się od nowa, zamiast się sumować.
-    const stare = aktor.items.filter(i => i.type === "efekt" && i.system.klucz === d.klucz).map(i => i.id);
+    const stare = stareEfekty.map(i => i.id);
     if (stare.length) await aktor.deleteEmbeddedDocuments("Item", stare);
     await aktor.createEmbeddedDocuments("Item", [{ name: d.nazwa, type: "efekt", img: d.img || IKONY_PRZEDMIOTOW.efekt, system }]);
   }

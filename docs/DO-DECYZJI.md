@@ -514,3 +514,25 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   tylko w kreatorze; żeby go zmienić, trzeba usunąć i dodać plemię albo stan. Inna możliwość: pytanie zaraz po
   dodaniu drugiego przedmiotu. Zmiana: `rozstrzygnijPowtorzonaStartowa` w `module/postac/rozwoj.mjs`, funkcje
   `powtorzoneStartowe` i dalsze w `module/rules/rozwoj.mjs`.
+
+## Uwagi testerów (Sowa)
+
+- **Kolejna Zasłona**: pierwsza daje pełną wartość, każda następna 1 i premie z atutów, bonusy i mod, bez premii
+  tarczy. Inne możliwości: kolejna daje samo 1 albo w ogóle się nie liczy. Zmiana: `lacznaZaslona`
+  w `module/rules/pochodne.mjs`.
+- **Bezpieczne Rozbicie** liczy się jak jedna Zasłona więcej. Inna możliwość: tylko gdy postać nie użyła jeszcze
+  Zasłony. Zmiana: `module/walka/zdolnosci.mjs`.
+- **Ponowne nałożenie stanu z poziomami** (Odsłonięcie, Inspiracja, Osłabienie, Zmrożenie, Podpalenie) z tego samego
+  źródła: poziomy się sumują do limitu stanu, czas od nowa. Inne możliwości: zostaje wyższy poziom albo każde
+  nałożenie to osobny wpis. Zmiana: `stanyPoNalozeniu` w `module/rules/efekty-czasowe.mjs`.
+- **Szermiercza przy innej broni albo tarczy w ręku**: pozycja odznaczona, gracz może ją zaznaczyć (szkoły
+  fechtunku). Inna możliwość: zaznaczać samoczynnie przy atutach Szkoły Łabędzia i Żmii. Zmiana: `inneWRekach`
+  w `module/rules/bron.mjs` i Szermiercza w `module/walka/atak.mjs`.
+- **Wymagania atutów czytane z tekstu pola „Wymagania”** (z odmianą nazw); nieznana nazwa albo niejasny zapis daje
+  brak ostrzeżenia. Nic nie blokuje (decyzja użytkownika). Inna możliwość: osobne pola wymagań. Zmiana:
+  `module/rules/wymagania.mjs`.
+- **Ostrzeżenia poziomów na karcie tylko na postaci gracza**, nie na BN-ie. Zmiana: `module/apps/arkusz-postaci.mjs`.
+- **Magiczna Księga i Modlitewnik** są w zwykłej grupie Przedmioty z ceną „2 G za poziom zaklęcia”; kwotę wpisuje
+  gracz. Inna możliwość: pusta cena, wtedy trafią do grupy „Bez ceny”. Zmiana: pliki w `content/przedmioty/`.
+- **Grupa „Bez ceny” w kreatorze** pomija broń naturalną z mutacji i Pięści. Zmiana: `GRUPY_EKWIPUNKU`
+  w `module/apps/kreator-postaci.mjs`.

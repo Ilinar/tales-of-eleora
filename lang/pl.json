@@ -109,9 +109,9 @@
       "bonusUmiejetnosci": "Bonus umiejętności",
       "samAtrybut": "Test atrybutu (× 2)",
       "minimum": "Minimum puli",
-      "zaKazde": "{premia} za: {co}",
-      "zaKazdeIle": "{premia} za każde {coIle}: {co}",
-      "ileOpis": "Wpisz, ile masz",
+      "zaKazde": "{premia} × {co}",
+      "zaKazdeIle": "{premia} za każde {coIle} {co}",
+      "ileOpis": "Wpisz, ile masz; premia po prawej liczy się sama",
       "lzaSzczesciaOpis": "wydaje 1 Łzę Svara; sukcesy +{ile} (Łez do wydania: {zostalo})",
       "bezTestu": "Trudność spadła do 0: ten test nie jest potrzebny, działanie udaje się bez rzutu."
     },
@@ -315,6 +315,7 @@
       "oburacz": "Oburącz (Półtoraręczna)",
       "oburaczOpis": "obrażenia {ile}",
       "szermierczaOpis": "tylko gdy nie używasz innej broni ani tarczy",
+      "szermierczaMasz": "masz też: {co}; zaznacz, jeśli twoja szkoła fechtunku na to pozwala",
       "uraza": "Uraza: cel inny niż źródło"
     },
 
@@ -836,7 +837,8 @@
       "wzrostOpis": "wzmocnienie wymaga o {ile} więcej sukcesów",
       "lista": "Okrzyki",
       "nowy": "Nowy okrzyk",
-      "rzut": "Okrzyk: test. Karta w czacie pokazuje Zaliczenia, czyli ile razy działa efekt. Przeciw Hartowi z zaznaczonym celem: test sporny. Shift: bez okna.",
+      "rzutReakcja": "Okrzyk jako Reakcja: odejmuje Reakcję zamiast Akcji. Shift: bez okna.",
+      "rzut": "Okrzyk (Akcja): test. Karta w czacie pokazuje Zaliczenia, czyli ile razy działa efekt. Przeciw Hartowi z zaznaczonym celem: test sporny. Shift: bez okna.",
       "brak": "Brak okrzyków. Kliknij +, żeby wybrać okrzyk z listy albo stworzyć własny.",
       "umiejetnosc": "Umiejętność",
       "wymagane": "Wymagane sukcesy",
@@ -874,7 +876,8 @@
     "Zaslona": {
       "nazwa": "Zasłona",
       "opis": "Akcja: do początku następnej tury Zasłona dodaje się do Obrony.",
-      "uzyta": "Zasłona użyta (wlicza się do Obrony)"
+      "ile": "Ile razy użyłeś Zasłony w tej turze (nowa tura zeruje). Pierwsza daje pełną Zasłonę, każda następna 1 + premie z atutów i bonusy, bez premii Tarczy.",
+      "ileRazy": "{ile}× w tej turze"
     },
     "Unik": { "atrybut": "Atrybut Uniku", "atrybutAtutu": "{zrodlo}: Unik liczy się z {atrybut}, nie z atrybutu wybranego tutaj." },
     "Pancerz": {
@@ -1278,6 +1281,7 @@
     "Rzut": {
       "tytul": "Rzut preparatem",
       "przycisk": "Rzuć preparat: ze wskazanym przeciwnikiem atak Alchemią przeciw jego Obronie, bez wskazanego rzut w miejsce (Trudność 4). Zużywa Akcję i jedną sztukę.",
+      "przyciskReakcja": "Rzuć preparat jako Reakcja: zużywa Reakcję zamiast Akcji i jedną sztukę.",
       "wMiejsce": "Rzut w miejsce, Alchemia",
       "odchylenieAtak": "Gdy rzut chybi, preparat spada obok: 1 m za każdy sukces brakujący do wyniku Obrony, w kierunku: {kierunek} (1k8: {k8}).",
       "odchylenie": "preparat spada {metry} m dalej, w kierunku: {kierunek} (1k8: {k8}).",
@@ -1640,6 +1644,9 @@
       "limitCech": "Limit PD na Cechy",
       "limitZdolnosci": "Limit PD na Zdolności",
       "limitAtutow": "Wspólny limit PD na Cechy i Zdolności",
+      "maxAtrybut": "Najwyższy poziom atrybutu",
+      "maxPoziomTypu": "Najwyższy poziom typu",
+      "maxArchetypow": "Najwięcej archetypów",
       "limityWskazowka": "Do Cech należą cechy plemienne i pozytywne, a do Zdolności: ogólne, bojowe i magiczne. Zmiana dotyczy tylko tej postaci. Wartości dla nowych postaci MG ustawia w ustawieniach gry.",
       "punkty": "Punkty Doświadczenia",
       "wydatki": "Wydatki",
@@ -1693,8 +1700,11 @@
         "ciezka": "Broń ciężka",
         "dystansowa": "Broń dystansowa",
         "pancerze": "Pancerze i tarcze",
-        "przedmioty": "Przedmioty"
+        "przedmioty": "Przedmioty",
+        "bezCeny": "Bez ceny (za zgodą MG)"
       },
+      "bezCenyWskazowka": "Tych rzeczy nie da się kupić za zwykłe pieniądze. Dodaj je tylko wtedy, gdy MG się zgodzi.",
+      "niespelnione": "Postać nie spełnia wymagań: {braki}",
       "poczatekStanu": "Dodaj to, co daje stan",
       "wlasnyAtut": "Dodaj własny atut, którego nie ma na liście",
       "nowyAtut": "Nowy atut",
@@ -1723,7 +1733,9 @@
         "atrybut": "{nazwa}: poziom {poziom}. Przy tworzeniu postaci atrybut może mieć najwyżej poziom {limit}.",
         "podniesienie": "{nazwa}: żeby mieć poziom {poziom}, postać musi mieć jedną z umiejętności tego atrybutu co najmniej na poziomie {potrzebny}.",
         "umiejetnosc": "{nazwa}: poziom {poziom}. Przy takim atrybucie umiejętność może mieć najwyżej poziom {limit}.",
-        "typ": "{nazwa}: poziom {poziom}. Przy tworzeniu postaci typ może mieć najwyżej poziom {limit}."
+        "typ": "{nazwa}: poziom {poziom}. Przy tworzeniu postaci typ może mieć najwyżej poziom {limit}.",
+        "archetypy": "Liczba archetypów: {ile}. Przy tworzeniu postaci może ich być najwyżej {limit}.",
+        "wymagania": "{nazwa}: postać nie spełnia wymagań ({braki})."
       },
       "zostaje": "Do zrobienia na karcie",
       "zaklecia": "Zaklęcia, receptury i okrzyki: dodaj je na karcie znakiem +, z listy albo własne.",
@@ -1789,6 +1801,7 @@
       "zamach": "{nazwa} przygotowuje Zamach: następny atak w tej turze obejmie do {ile} celów.",
       "przygotowanie": "{nazwa} używa Przygotowania (Akcja → Reakcja).",
       "zaslona": "{nazwa} używa Zasłony (+{wartosc} do Obrony do początku następnej tury).",
+      "zaslonaKolejna": "{nazwa} używa kolejnej Zasłony ({ile}. w tej turze): +{wartosc}, razem +{razem} do Obrony do początku następnej tury.",
       "zaslonaZamiana": "{atut}: okno obrony może policzyć {atrybut} zamiast premii Tarczy.",
       "celowanie": "{nazwa} celuje w: {cel} (Celowanie {poziom}).",
       "oznaczenie": "{nazwa} Oznacza cel: {cel} (Celowanie {poziom}).",
@@ -1935,6 +1948,12 @@
       "limitZdolnosciOpis": "Zdolności ogólne, bojowe i magiczne. Działa tak samo jak limit Cech.",
       "limitAtutow": "Tworzenie postaci: wspólny limit PD na Cechy i Zdolności",
       "limitAtutowOpis": "Cechy i Zdolności razem (podręcznik: 50). Działa tak samo jak limit Cech.",
+      "maxAtrybut": "Tworzenie postaci: najwyższy poziom atrybutu",
+      "maxAtrybutOpis": "Podręcznik: 3. Dotyczy nowych postaci, a w kreatorze można go zmienić dla jednej z nich. Wyższy atrybut kreator i karta oznaczają na czerwono, ale go nie blokują.",
+      "maxPoziomTypu": "Tworzenie postaci: najwyższy poziom typu",
+      "maxPoziomTypuOpis": "Podręcznik: 1. Działa tak samo jak najwyższy poziom atrybutu.",
+      "maxArchetypow": "Tworzenie postaci: najwięcej archetypów",
+      "maxArchetypowOpis": "Ile archetypów postać może mieć na start (ustalenie grupy: 2). Działa tak samo jak najwyższy poziom atrybutu.",
       "tabelaRan": "Tabela ran",
       "tabelaRanOpis": "Włączone: postać, która spada do 0 Zdrowia od obrażeń Fizycznych, krwawi aż do zatamowania albo uleczenia, a potem sprawdza się tabelę ran. Wyłączone (wariant dla początkujących): taka postać od razu ginie."
     }

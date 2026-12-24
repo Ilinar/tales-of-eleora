@@ -19,6 +19,32 @@ export function migrujTarcze(dane) {
   if (dane && n(dane.zaslona) > 0 && "parowanie" in dane && n(dane.parowanie) === 0) dane.parowanie = n(dane.zaslona);
   return dane;
 }
+/**
+ * Zasłona zapisana przed licznikiem (pole `uzyta`): `uzyta: true` to jedna Zasłona w tej turze. Zmienia przekazany
+ * obiekt; dane z polem `ile` zostają bez zmian.
+ * @param {{uzyta?: boolean, ile?: number}} zaslona  `system.zaslona` (źródło danych)
+ */
+export function migrujZaslone(zaslona) {
+  if (!zaslona || typeof zaslona !== "object" || !("uzyta" in zaslona)) return zaslona;
+  if (!("ile" in zaslona)) zaslona.ile = zaslona.uzyta ? 1 : 0;
+  delete zaslona.uzyta;
+  return zaslona;
+}
+
+/** Liczba Zasłon użytych w tej turze (stare `uzyta: true` = 1). */
+export const liczbaZaslon = zaslona => Math.max(0, Math.floor(n(zaslona?.ile)) || (zaslona?.uzyta ? 1 : 0));
+
+/**
+ * Łączna premia kolejnych Zasłon w jednej turze. Pierwsza: `wartosc` (premia tarczy albo podstawa + reszta). Każda
+ * następna: podstawa (1) + reszta, bo premię jednej tarczy dodaje się tylko raz na turę (walka.md). `reszta`: bonusy,
+ * atrybuty, mod i premie z atutów (Zasłona Lewakiem), liczone przy każdej Zasłonie.
+ * @param {{ile:number, wartosc:number, podstawa:number, reszta:number}} dane
+ */
+export function lacznaZaslona({ ile = 0, wartosc = 0, podstawa = 1, reszta = 0 } = {}) {
+  const k = Math.max(0, Math.floor(n(ile)));
+  return k ? n(wartosc) + (k - 1) * (n(podstawa) + n(reszta)) : 0;
+}
+
 const suma = lista => (lista ?? []).reduce((s, x) => s + n(typeof x === "object" ? x.wartosc : x), 0);
 
 /** Bazy Zdrowia z listy „Sposób naliczania Zdrowia”. */
@@ -86,8 +112,12 @@ export function policzPochodne(s, p = {}) {
   const zTarcza = tarcze.length > 0;
   s.zaslona.tarcza = tarcze.reduce((a, x) => a + n(x.zaslona), 0);
   s.zaslona.zastepowana = zTarcza ? s.zaslona.tarcza : n(s.zaslona.podstawa);
-  s.zaslona.wartosc = s.zaslona.zastepowana
-    + suma(s.zaslona.bonusy) + zAtrybutow(s.zaslona.atrybuty) + n(s.zaslona.mod) + za("zaslona");
+  s.zaslona.reszta = suma(s.zaslona.bonusy) + zAtrybutow(s.zaslona.atrybuty) + n(s.zaslona.mod) + za("zaslona");
+  s.zaslona.wartosc = s.zaslona.zastepowana + s.zaslona.reszta;
+  // Kolejne Zasłony w tej turze: `ile` użyć, `uzyta` (czy działa), `laczna` (premia do Obrony ze wszystkich).
+  s.zaslona.ile = liczbaZaslon(s.zaslona);
+  s.zaslona.uzyta = s.zaslona.ile > 0;
+  s.zaslona.laczna = lacznaZaslona({ ile: s.zaslona.ile, wartosc: s.zaslona.wartosc, podstawa: s.zaslona.podstawa, reszta: s.zaslona.reszta });
   s.parowanie.wartosc = (zTarcza ? tarcze.reduce((a, x) => a + n(x.parowanie), 0) : n(s.parowanie.podstawa))
     + suma(s.parowanie.bonusy) + zAtrybutow(s.parowanie.atrybuty) + n(s.parowanie.mod) + za("parowanie");
 

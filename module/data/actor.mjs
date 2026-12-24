@@ -3,7 +3,7 @@
  * Wartości wyliczane (pule, Zdrowie, Obrona…) dopisuje rules/pochodne.mjs w prepareDerivedData.
  */
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, AKCJE_NA_TURE, REAKCJE_NA_TURE, EMOCJE_PODSTAWOWE, dlaTowarzysza } from "../config.mjs";
-import { policzPochodne, policzPochodneBestii } from "../rules/pochodne.mjs";
+import { policzPochodne, policzPochodneBestii, migrujZaslone, liczbaZaslon } from "../rules/pochodne.mjs";
 import { efektyAtutow, dzialaPrzedmiot, wlaczWarunki } from "../rules/atuty.mjs";
 import { liczbaLez } from "../rules/heroizm.mjs";
 import { skryptyAtutow } from "../rules/skrypty.mjs";
@@ -62,6 +62,10 @@ export class PostacData extends foundry.abstract.TypeDataModel {
         limitCech: liczba(TWORZENIE_DOMYSLNE.limitCech, { min: 0 }),
         limitZdolnosci: liczba(TWORZENIE_DOMYSLNE.limitZdolnosci, { min: 0 }),
         limitAtutow: liczba(TWORZENIE_DOMYSLNE.limitAtutow, { min: 0 }),
+        // Najwyższy atrybut, poziom typu i liczba archetypów przy tworzeniu (kreator tylko ostrzega).
+        maxAtrybut: liczba(TWORZENIE_DOMYSLNE.maxAtrybut, { min: 0 }),
+        maxPoziomTypu: liczba(TWORZENIE_DOMYSLNE.maxPoziomTypu, { min: 0 }),
+        maxArchetypow: liczba(TWORZENIE_DOMYSLNE.maxArchetypow, { min: 0 }),
         zakonczone: new f.BooleanField({ initial: false })
       }),
 
@@ -75,7 +79,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       odpornosc: new f.SchemaField({ mod: liczba() }),
       // `warunkowe`: „Obrona Warunkowa” z Roll20 (kości do zaznaczenia w oknie obrony), `opis`: „Opis Obrony”.
       obrona: new f.SchemaField({ mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy(), warunkowe: bonusy(), opis: tekst() }),
-      zaslona: new f.SchemaField({ uzyta: new f.BooleanField({ initial: false }), podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
+      // `ile`: Zasłony użyte od początku tury (nowa tura zeruje); dawne pole `uzyta: true` = 1 (migrateData).
+      zaslona: new f.SchemaField({ ile: liczba(0, { min: 0 }), podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       parowanie: new f.SchemaField({ podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       unik: new f.SchemaField({ atrybut: tekst("zrecznosc"), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       // Sekcja „Wyzwolenie” z Roll20: Hart (Intelekt + Wola + Splendor), Zwinność (Siła + Zręczność), Odskok (Zwinność).
@@ -146,9 +151,10 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     };
   }
 
-  /** Stare pola Celowania (jedna liczba na każdy atak) → lista celów. */
+  /** Stare pola Celowania (jedna liczba na każdy atak) → lista celów; stare pole Zasłony `uzyta` → licznik `ile`. */
   static migrateData(dane) {
     migrujCelowanie(dane?.walka);
+    migrujZaslone(dane?.zaslona);
     return super.migrateData(dane);
   }
 
@@ -186,7 +192,7 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       celowanie: (this.walka?.cele ?? []).filter(c => (Number(c.poziom) || 0) > 0).length
     });
     this.atuty = dodajLiczby(wlaczWarunki(efekty.filter(e => !dlaTowarzysza(e)),
-      { szal: !!this.parent?.stany?.szal, zaslona: !!this.zaslona?.uzyta, ...spelnione }), liczby);
+      { szal: !!this.parent?.stany?.szal, zaslona: liczbaZaslon(this.zaslona) > 0, ...spelnione }), liczby);
     // Skrypty atutów i zdolności z poziomów (rules/skrypty.mjs), które działają stale: Specjalizacja w Broni: Krótka, Wybicie…
     // Noszony przedmiot też może mieć skrypt (Trofeum z Wilka); „aktywna” przedmiotu to „noszony”, więc liczy dzialaPrzedmiot.
     this.skrypty = skryptyAtutow(przedmioty.filter(i => i.type === "cecha" || i.type === "zdolnosc"

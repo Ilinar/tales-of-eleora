@@ -7,17 +7,25 @@ import { sumaPuli } from "../rules/pule.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
 import { policzWiersz, jedenZGrupy, testNiepotrzebny } from "../rules/atuty.mjs";
 
-/** „+1 k6 za każde 2: metry Szarży” – opis wiersza premii zależnej od liczby (rules/atuty.mjs, wierszZaLiczbe). */
-function opisLiczby({ co, coIle, baza }) {
-  const zeZnakiem = v => `${v < 0 ? "−" : "+"}${Math.abs(v)}`;
-  const premie = [
-    baza.wartosc && `${zeZnakiem(baza.wartosc)} k6`,
-    baza.premiaObrazen && game.i18n.format("EL.Walka.opisObrazen", { ile: baza.premiaObrazen }),
-    baza.premiaPenetracji && game.i18n.format("EL.Walka.opisPrzebicia", { ile: baza.premiaPenetracji }),
-    baza.nadwyzka && game.i18n.format("EL.Walka.opisNadwyzki", { ile: baza.nadwyzka })
+const zeZnakiem = v => `${v < 0 ? "−" : "+"}${Math.abs(v)}`;
+
+/** Premie wiersza jako tekst: „+1 k6, +2 obrażeń”. `k6: false`: kości bez dopisku „k6” (prawa kolumna okna). */
+function napisPremii(p, { k6 = true } = {}) {
+  return [
+    p.wartosc && (k6 ? `${zeZnakiem(p.wartosc)} k6` : zeZnakiem(p.wartosc)),
+    p.premiaObrazen && game.i18n.format("EL.Walka.opisObrazen", { ile: p.premiaObrazen }),
+    p.premiaPenetracji && game.i18n.format("EL.Walka.opisPrzebicia", { ile: p.premiaPenetracji }),
+    p.nadwyzka && game.i18n.format("EL.Walka.opisNadwyzki", { ile: p.nadwyzka })
   ].filter(Boolean).join(", ");
-  return game.i18n.format(coIle > 1 ? "EL.Test.zaKazdeIle" : "EL.Test.zaKazde", { premia: premie, co: game.i18n.localize(co), coIle });
 }
+
+/** „+1 k6 za każde 4 stracone punkty Zdrowia” – opis wiersza premii zależnej od liczby (rules/atuty.mjs, wierszZaLiczbe). */
+function opisLiczby({ co, coIle, baza }) {
+  return game.i18n.format(coIle > 1 ? "EL.Test.zaKazdeIle" : "EL.Test.zaKazde", { premia: napisPremii(baza), co: game.i18n.localize(co), coIle });
+}
+
+/** Prawa kolumna wiersza z liczbą: premia po wpisaniu liczby (kości ze znakiem, inne premie słownie), bez premii 0. */
+const wynikLiczby = w => napisPremii(w, { k6: false }) || "0";
 
 const { DialogV2 } = foundry.applications.api;
 
@@ -36,7 +44,7 @@ const { DialogV2 } = foundry.applications.api;
  */
 export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudnosc = 0, wsparcie = true, uwaga = "", spor = null, wzmocnienia = null }) {
   const lista = jedenZGrupy(wiersze).map(w => ({ ...w, aktywne: w.aktywne !== false, nazwa: game.i18n.localize(w.etykieta),
-    ...(w.liczba ? { opis: [opisLiczby(w.liczba), w.opis].filter(Boolean).join(", ") } : {}) }));
+    ...(w.liczba ? { opisLiczby: opisLiczby(w.liczba), wynik: wynikLiczby(w) } : {}) }));
   const content = await foundry.applications.handlebars.renderTemplate(`systems/${SYSTEM_ID}/templates/okna/test.hbs`, {
     wiersze: lista, trudnosc, domyslnaTrudnosc, wsparcie, uwaga, spor, wzmocnienia, suma: sumaPuli(lista)
   });
@@ -69,6 +77,11 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
       const odswiez = () => {
         const w = odczytaj(form);
         form.querySelector("[data-suma]").textContent = w.kosci;
+        // Wiersze z liczbą: premia po prawej liczy się od nowa po wpisaniu liczby w opisie.
+        for (const pole of form.querySelectorAll("[data-wynik]")) {
+          const x = w.wiersze[Number(pole.dataset.wynik)];
+          if (x) pole.textContent = wynikLiczby(x);
+        }
         // Atut zbił Trudność do 0 (Cyrulik, Dorożkarz): okno pisze, że test nie jest potrzebny.
         const bez = form.querySelector("[data-bez-testu]");
         if (bez) bez.hidden = !testNiepotrzebny(w.trudnosc, w.wiersze);

@@ -28,6 +28,8 @@ import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy, wybierzPrzedmiot 
 import { uuidSwiata, dodajTowarzysza, usunTowarzysza, bezWlasnosci, kosztWiezi } from "../rules/towarzysze.mjs";
 import { ARCHETYP_TOWARZYSZY, FORMY_MAGII, KOMPENDIA_DO_WYBORU } from "../config.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
+import { brakiPoziomow } from "../rules/tworzenie.mjs";
+import { sprawdzaczWymagan, opisBrakuPoziomu } from "../postac/wymagania.mjs";
 import { PREPARATY_DO_RZUTU } from "../rules/rzut.mjs";
 import { daneObszarow, regionObszaru, zaznaczZetonyObszaru, nalozZObszaru, przedluzObszar, usunObszar, polozZKarty } from "../walka/obszary.mjs";
 
@@ -162,15 +164,20 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const L = k => game.i18n.localize(k);
     const opcjeAtrybutow = Object.fromEntries(Object.entries(ATRYBUTY).map(([k, v]) => [k, L(v.etykieta)]));
 
+    // Czerwona ikona przy poziomie, który nie spełnia zasad (tylko postać gracza; limit atrybutu tylko w trakcie tworzenia).
+    const braki = aktor.type === "postac" ? brakiPoziomow({ atrybuty: s.atrybuty, umiejetnosci: s.umiejetnosci, definicje: UMIEJETNOSCI,
+      maxAtrybut: s.tworzenie.zakonczone ? null : s.tworzenie.maxAtrybut }) : null;
+    const ostrzezenie = lista => (lista ?? []).map(opisBrakuPoziomu).join(" ");
     const atrybuty = Object.entries(ATRYBUTY).map(([k, def]) => {
       const a = s.atrybuty[k];
       const mg = s.modyfikatory[def.grupa];
       return {
         klucz: k, nazwa: L(def.etykieta), ...a, grupa: def.grupa,
-        pulaTestu: a.pula * 2 + mg,
+        pulaTestu: a.pula * 2 + mg, ostrzezenie: ostrzezenie(braki?.atrybuty[k]),
         umiejetnosci: Object.entries(UMIEJETNOSCI).filter(([, u]) => u.atrybut === k).map(([uk, u]) => {
           const d = s.umiejetnosci[uk];
-          return { klucz: uk, nazwa: L(u.etykieta), ...d, pula: a.pula + mg + d.poziom + d.bonus, otwarte: this.#otwarte.has(`u-${uk}`) };
+          return { klucz: uk, nazwa: L(u.etykieta), ...d, pula: a.pula + mg + d.poziom + d.bonus, otwarte: this.#otwarte.has(`u-${uk}`),
+            ostrzezenie: ostrzezenie(braki?.umiejetnosci[uk]) };
         })
       };
     });
@@ -179,9 +186,11 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const typ = t => items.filter(i => i.type === t);
     // „Akcje dodatkowe” należą do bestii: na karcie postaci pokazujemy je tylko wtedy, gdy coś w nich jest.
     // Atut z efektami zależnymi od sytuacji ma przełącznik z jej nazwą (np. „pod działaniem maści”).
+    // Atut, którego wymagań postać nie spełnia: czerwona ikona z podpowiedzią (postac/wymagania.mjs), bez blokady.
+    const niespelnione = aktor.type === "postac" && typ("cecha").some(i => i.system.wymagania) ? await sprawdzaczWymagan(aktor) : () => "";
     const cechy = Object.entries(RODZAJE_CECH).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("cecha").filter(i => i.system.rodzaj === k)
       .map(i => ({ id: i.id, img: i.img, name: i.name, system: i.system,
-        sytuacja: sytuacjaPrzy(i) })) }))
+        sytuacja: sytuacjaPrzy(i), niespelnione: i.system.wymagania ? niespelnione(i.system.wymagania) : "" })) }))
       .filter(c => c.klucz !== "akcja" || c.lista.length);
     const przedmioty = Object.entries(MIEJSCA_PRZEDMIOTU).map(([k, l]) => ({ klucz: k, nazwa: L(l), lista: typ("przedmiot").filter(i => i.system.miejsce === k).map(i => {
       // Przełącznik „noszone” tam, gdzie coś zmienia: ubiór i ozdoby (Splendor, trofea) oraz przedmioty z efektami.
@@ -591,12 +600,15 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const item = this.document.items.get(el.closest("[data-item-id]")?.dataset.itemId);
     if (!item) return;
     const { rzucPreparat } = await import("../walka/preparaty.mjs");
-    return rzucPreparat(this.document, { receptura: item, szybki: ev.shiftKey });
+    // Przyciski A i R (data-koszt); bez kosztu na przycisku: Akcja.
+    return rzucPreparat(this.document, { receptura: item, szybki: ev.shiftKey, koszt: el.dataset.koszt === "reakcja" ? "reakcja" : "akcja" });
   }
 
   static #rzutOkrzyku(ev, el) {
     const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
-    return item && rzutOkrzyku(this.document, item, { szybki: ev.shiftKey });
+    // Przyciski A i R (data-koszt); bez kosztu na przycisku koszt z okrzyku.
+    const koszt = ["akcja", "reakcja"].includes(el.dataset.koszt) ? el.dataset.koszt : null;
+    return item && rzutOkrzyku(this.document, item, { szybki: ev.shiftKey, koszt });
   }
 
   /** Przyciski ataku: A zużywa Akcję, R (Atak Okazyjny) Reakcję. Karta bestii nie podaje kosztu: Akcja. */

@@ -103,8 +103,7 @@
         <li class="draggable" data-item-id="{{id}}">
           <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
           <span class="info">{{localize "EL.Zaklecie.poziom"}} {{system.poziom}} · {{localize "EL.Test.trudnosc"}} {{system.trudnosc}}{{#if system.wzmocnienia}} · {{localize "EL.Zaklecie.wzmocnienia"}} {{system.wzmocnienia}}{{/if}}</span>
-          <a class="rzut" data-action="rzutZaklecia" data-tooltip="EL.Zaklecie.rzut"><i class="fa-solid fa-dice-d6"></i></a>
-          <a class="rzut" data-action="rzutZaklecia" data-koszt="reakcja" data-tooltip="EL.Zaklecie.rzutReakcja"><i class="fa-solid fa-reply"></i></a>
+          <span class="akcja-reakcja"><button type="button" class="rzut" data-action="rzutZaklecia" data-koszt="akcja" data-tooltip="EL.Zaklecie.rzut" aria-label="{{localize 'EL.Zaklecie.rzut'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-akcja">A</span></button><button type="button" class="rzut" data-action="rzutZaklecia" data-koszt="reakcja" data-tooltip="EL.Zaklecie.rzutReakcja" aria-label="{{localize 'EL.Zaklecie.rzutReakcja'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-reakcja">R</span></button></span>
           <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
           <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
         </li>
@@ -127,7 +126,7 @@
           <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
           <span class="info">{{localize "EL.Zaklecie.poziom"}} {{system.poziom}}{{#if system.zatrucie}} · {{localize "EL.Zatrucie.nazwa"}} {{system.zatrucie}}{{/if}}</span>
           <input class="ilosc" type="number" value="{{system.ilosc}}" min="0" data-pole-itemu="system.ilosc" data-item-id="{{id}}" data-min="0" data-max="999" data-tooltip="EL.Przedmiot.ilosc">
-          {{#if ../rzut}}<a class="rzut" data-action="rzucPreparat" data-tooltip="EL.Rzut.przycisk"><i class="fa-solid fa-bomb"></i></a>{{/if}}
+          {{#if ../rzut}}<span class="akcja-reakcja"><button type="button" class="rzut" data-action="rzucPreparat" data-koszt="akcja" data-tooltip="EL.Rzut.przycisk" aria-label="{{localize 'EL.Rzut.przycisk'}}"><i class="fa-solid fa-bomb"></i> <span class="koszt koszt-akcja">A</span></button><button type="button" class="rzut" data-action="rzucPreparat" data-koszt="reakcja" data-tooltip="EL.Rzut.przyciskReakcja" aria-label="{{localize 'EL.Rzut.przyciskReakcja'}}"><i class="fa-solid fa-bomb"></i> <span class="koszt koszt-reakcja">R</span></button></span>{{/if}}
           <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
           <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
         </li>
@@ -145,7 +144,7 @@
         <li class="draggable" data-item-id="{{item.id}}">
           <img src="{{item.img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{item.name}}</span>
           <span class="info">{{umiejetnosc}}{{#if item.system.przeciw}} · {{localize "EL.Okrzyk.przeciwHart"}}{{/if}}</span>
-          <a class="rzut" data-action="rzutOkrzyku" data-tooltip="EL.Okrzyk.rzut"><i class="fa-solid fa-dice-d6"></i></a>
+          <span class="akcja-reakcja"><button type="button" class="rzut" data-action="rzutOkrzyku" data-koszt="akcja" data-tooltip="EL.Okrzyk.rzut" aria-label="{{localize 'EL.Okrzyk.rzut'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-akcja">A</span></button><button type="button" class="rzut" data-action="rzutOkrzyku" data-koszt="reakcja" data-tooltip="EL.Okrzyk.rzutReakcja" aria-label="{{localize 'EL.Okrzyk.rzutReakcja'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-reakcja">R</span></button></span>
           <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
           <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
         </li>
@@ -250,7 +249,7 @@
         {{> "systems/tales-of-eleora/templates/actor/czesci/atrybuty.hbs" sciezka="system.obrona.atrybuty" lista=s.obrona.atrybuty opcje=opcjeAtrybutow}}
       </details>
       <div class="stat"><label>{{localize "EL.Zaslona.nazwa"}}</label>
-        <input type="checkbox" name="system.zaslona.uzyta" {{checked s.zaslona.uzyta}} data-tooltip="EL.Zaslona.uzyta">
+        <input class="ile-zaslon" type="number" name="system.zaslona.ile" value="{{s.zaslona.ile}}" min="0" step="1" data-tooltip="EL.Zaslona.ile">
         <span class="wyliczone">{{s.zaslona.wartosc}}</span>
         <input class="mod" type="number" name="system.zaslona.mod" value="{{s.zaslona.mod}}" data-tooltip="EL.Arkusz.mod">
         <button type="button" data-action="akcja" data-akcja="zaslona" data-tooltip="EL.Zaslona.opis">{{localize "EL.Akcje.uzyj"}}</button></div>

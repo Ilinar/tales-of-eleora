@@ -92,6 +92,8 @@
 .eleora .rzut:hover, .eleora a[data-action]:hover { color: var(--el-akcent-jasny); text-shadow: none; }
 .eleora .wskazowka { font-size: 0.8em; color: var(--el-szary); margin: 0.2rem 0; }
 .eleora .przekroczone { color: var(--el-porazka) !important; font-weight: bold; }
+/* Czerwona ikona przy atucie, atrybucie albo umiejętności, które nie spełniają wymagań (kreator i karta, tło pergaminu). */
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .ostrzezenie-wymagan { color: var(--el-porazka); cursor: help; margin: 0 0.2rem; }
 .eleora .krytyczne .duza, .eleora .krytyczne .wyliczone { color: var(--el-porazka); }
 .eleora .ukryta { display: none !important; }
 .eleora .dodaj { font-size: 0.85em; color: var(--el-akcent); margin-left: 0.3rem; }
@@ -148,7 +150,7 @@
 
 /* Wiara: trwająca Litania, modlitwy i Litanie z Doksologią (templates/actor/czesci/magia-wiara.hbs) */
 .eleora .wiara .trwa-litania { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.3rem 0; font-size: 0.9em; }
-.eleora .wiara .trwa-litania span { flex: 1; }
+.eleora .wiara .trwa-litania > span:first-child { flex: 1; }
 .eleora .wiara .trwa-litania button, .eleora .wiara .litanie button.doksologia { flex: 0 0 auto; width: auto; padding: 0 0.6rem; line-height: 1.4rem; }
 .eleora .wiara .modlitwy li.nie-pasuje { opacity: 0.55; }
 .eleora .wiara .litanie li { flex-wrap: wrap; }
@@ -209,6 +211,9 @@
 .eleora .tabela-atakow button { width: auto; line-height: 1.6; padding: 0 0.5rem; }
 .eleora .tabela-atakow .akcja-reakcja { display: flex; gap: 0.25rem; }
 .eleora .tabela-atakow .akcja-reakcja button { flex: 0 0 auto; white-space: nowrap; }
+/* Przyciski A i R przy zaklęciach, Słowach Mocy, modlitwach, okrzykach i preparatach (jak przy broni). */
+.eleora :is(.lista-przedmiotow, .trwa-litania) .akcja-reakcja { display: inline-flex; flex: 0 0 auto; gap: 0.25rem; }
+.eleora :is(.lista-przedmiotow, .trwa-litania) .akcja-reakcja button { flex: 0 0 auto; width: auto; min-height: 20px; line-height: 1.5; padding: 0 0.4rem; white-space: nowrap; }
 .eleora .tabela-atakow .ladowanie { display: inline-block; margin-left: 0.4rem; padding: 0 0.35rem; border: 1px solid var(--el-ramka); border-radius: 3px; font-size: 0.85em; color: var(--el-szary); cursor: pointer; }
 .eleora .tabela-atakow .ladowanie.gotowa { color: var(--el-sukces); border-color: var(--el-sukces); }
 .eleora .tabela-atakow .ladowanie.zacieta { color: var(--el-porazka); border-color: var(--el-porazka); font-weight: bold; }
@@ -323,6 +328,9 @@
 .eleora-okno-testu .zrodla td.wartosc { width: 4em; }
 .eleora-okno-testu .zrodla td.wartosc input { width: 3.5em; text-align: center; }
 .eleora-okno-testu .zrodla .opis { font-size: 0.8em; opacity: 0.7; }
+/* Wiersz „za każde…”: liczba do wpisania w opisie, premia po prawej (kolory motywu, czytelne w ciemnym i jasnym). */
+.eleora-okno-testu .zrodla td.nazwa input.ile { width: 3em; height: 1.4em; padding: 0 0.1em; font-size: 0.85em; text-align: center; vertical-align: baseline; }
+.eleora-okno-testu .zrodla td.wynik { text-align: center; font-weight: bold; }
 .eleora-okno-testu .pola { display: flex; flex-direction: column; gap: 0.2rem; margin-top: 0.4rem; }
 .eleora-okno-testu .pola label { display: flex; justify-content: space-between; align-items: center; }
 .eleora-okno-testu .pola input { width: 4em; text-align: center; }

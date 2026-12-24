@@ -136,7 +136,9 @@ Pancerz: `kategoria` (typ pancerza: `lekki`, `sredni`, `ciezki`), `obrona`, `pan
 
 ### Przedmiot
 `miejsce` (podreczny, schowek, ubior, ozdoba), `ilosc`, `splendor`, `ciezar`, `cena` (np. `1 G 50 g`: duże G to Gryfy, małe g to grosze).
-Kreator liczy z ceny zakupy, a przedmiotu bez ceny nie pokazuje na liście.
+Kreator liczy z ceny zakupy. Broń, pancerz i przedmiot bez ceny kreator pokazuje w osobnej grupie „Bez ceny (za zgodą MG)”,
+poza bronią naturalną (`naturalna: true`, np. Kły z mutacji). Cenę, której kreator nie rozumie (np. „2 G za poziom zaklęcia”),
+pokazuje na liście, a po dodaniu prosi gracza o wpisanie kwoty.
 
 Przedmiot może mieć `efekty`, tak samo jak atut (część „Atuty”). Działają, gdy postać go nosi, a w schowku
 nie (wzór: `przedmioty/trofeum-z-zubra.md`). Przy `stale: true` działają zawsze, a na karcie nie ma przełącznika „Noszony”. Przedmiot,
@@ -586,6 +588,28 @@ Kreator i lista „+” na karcie pokazują tylko pusty atut, a w kompendium pus
 Nowy wariant wystarczy nazwać „Grupa: Wariant”. Nazwy bez dwukropka też działają: `warianty: Lęk przed` łapie
 „Lęk przed Magią”, `warianty: Stado` łapie „Stado Hyżar”. Pusty atut musi mieć co najmniej dwa warianty, inaczej
 `npm run build-packs` zgłosi błąd.
+
+**Wymagania** (`wymagania`): pisz tak jak na stronie zasad, a kreator i karta postaci same sprawdzą, czy postać je
+spełnia. Gdy nie spełnia, przy atucie pojawia się czerwona ikona z podpowiedzią, czego brakuje, a podsumowanie kreatora
+dopisuje uwagę. Nic nie jest blokowane. System rozumie taki zapis:
+
+- `Rodzaj – Nazwa`, gdzie rodzaj to `Plemię`, `Stan`, `Archetyp`, `Typ`, `Cecha` albo `Zdolność` (oba znaczą atut
+  albo zdolność z poziomu archetypu lub typu), `Umiejętność` albo `Atrybut`. Zamiast półpauzy może być dwukropek
+  (`Typ: Piroman`) albo sama spacja (`Plemię Mazar`);
+- sama nazwa atutu, np. `Szkoła Żmii`, `Kalectwo – Ślepota`, `Specjalizacja w broni Miotanej`;
+- poziom: `Umiejętność – Alchemia na 3 poziomie`, `Atrybut – Siła na poziomie 4`, `Typ – Kapelan, poziom 1`;
+- „i”: średnik, np. `Stan – Kmieć; Cecha – Bez grosza przy duszy`;
+- „albo”: `lub`, `albo` albo `bądź`, np. `Plemię – Mazar lub Typ – Mazari`. Druga nazwa bez rodzaju bierze rodzaj
+  z pierwszej: `Stan – Kmieć lub Mieszczanin`;
+- kilka atutów naraz po przecinku tylko po słowie w liczbie mnogiej: `Zdolności – Półmiecz, Specjalizacja w Broni Dwuręcznej`.
+
+Odmiana nazw nie przeszkadza: `Plemię – Khar` pasuje do Kharów, `Typ – Brązowy Mag` do Brązowych Magów, a wymaganie
+`Specjalizacja w Broni` spełnia każdy wariant tej specjalizacji. Nazwa musi jednak istnieć w kompendium albo w świecie.
+Gdy system nie rozumie zapisu, nie pokazuje ikony i nic nie sprawdza. Tak jest z nazwą, której nie zna (`Akcja – Wypad`,
+`Cecha – Dotknięty Mgłą – 5 poziomów Mutacji`), z przecinkiem po słowie w liczbie pojedynczej (`Archetyp – Mag, Czarownik`:
+nie wiadomo, czy to „i”, czy „albo”) i z drugą nazwą skróconą do jednego słowa (`Specjalizacja w broni Dystansowej lub
+Palnej`). Żeby system to sprawdzał, napisz pełne nazwy: `Archetyp – Mag lub Czarownik`, `Specjalizacja w broni Dystansowej
+lub Specjalizacja w broni Palnej`. Test `npm test` liczy, ile wymagań z `content/atuty` system rozumie.
 
 **Pytanie do nazwy** (`doNazwy`): gdy atut każe coś wybrać, a wybór nie zmienia działania (rodzaj Pancerza, emocja),
 wpisz pytanie, np. `doNazwy: "Jaki rodzaj Pancerza wybierasz?"`. Po dodaniu do postaci okno zada je, a odpowiedź

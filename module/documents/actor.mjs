@@ -539,7 +539,7 @@ export class EleoraActor extends Actor {
     await this.update({
       "system.akcje.wartosc": akcje,
       "system.reakcje.wartosc": reakcje,
-      "system.zaslona.uzyta": false,
+      "system.zaslona.ile": 0,
       "system.walka.poteznyAtak": 0,
       "system.walka.zamach": false,
       ...(this.system.magia ? { "system.magia.gestyGotowe": false } : {})
@@ -861,10 +861,14 @@ export class EleoraActor extends Actor {
    * `zdarzenia`: dalsze zdarzenia pamięci walki zapisane razem z „zaslona” (lista akcji: ulgi i „uzycie:<nazwa>”).
    */
   async uzyjZaslony({ koszt = "akcja", zdarzenia = [] } = {}) {
-    await this.update({ "system.zaslona.uzyta": true, ...this.#zuzycie(koszt) });
+    // Kolejna Zasłona w tej samej turze dodaje się do poprzednich (rules/pochodne.mjs → lacznaZaslona).
+    await this.update({ "system.zaslona.ile": (this.system.zaslona.ile ?? 0) + 1, ...this.#zuzycie(koszt) });
     // Charyzmatyczna Obrona: okno obrony może policzyć atrybut zamiast premii Tarczy, więc czat o tym przypomina.
     const zamiana = (this.system.atuty ?? []).find(e => e.rodzaj === "zamiana" && e.cel === "zaslona" && ATRYBUTY[e.atrybut]);
-    const tekst = game.i18n.format("EL.Czat.zaslona", { nazwa: this.name, wartosc: this.system.zaslona.wartosc })
+    const z = this.system.zaslona;
+    const tekst = (z.ile > 1
+      ? game.i18n.format("EL.Czat.zaslonaKolejna", { nazwa: this.name, ile: z.ile, wartosc: (Number(z.podstawa) || 0) + (Number(z.reszta) || 0), razem: z.laczna })
+      : game.i18n.format("EL.Czat.zaslona", { nazwa: this.name, wartosc: z.wartosc }))
       + (zamiana ? ` ${game.i18n.format("EL.Czat.zaslonaZamiana", { atut: zamiana.zrodlo ?? "", atrybut: game.i18n.localize(ATRYBUTY[zamiana.atrybut].etykieta) })}` : "");
     const skrypty = poZaslonie(this.system.skrypty ?? []);
     // Import w chwili użycia: walka/efekty-czasowe.mjs sięga do kart czatu, które importują dokumenty.

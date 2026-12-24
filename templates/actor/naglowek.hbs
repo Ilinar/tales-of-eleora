@@ -9,7 +9,7 @@
         <span class="male">{{localize "EL.Obrazenia.fizyczne"}} {{s.zdrowie.fizyczne}} · {{localize "EL.Obrazenia.obuchowe"}} {{s.zdrowie.obuchowe}}</span>
       </div>
       <div class="statystyka"><label>{{localize "EL.Obrona.nazwa"}}</label><a class="duza rzut" data-action="akcja" data-akcja="rzutObrony" data-reakcja="obrona" data-tooltip="EL.Obrona.rzut">{{s.obrona.wartosc}}</a>
-        <span class="male">{{#if s.zaslona.uzyta}}+{{s.zaslona.wartosc}} {{localize "EL.Zaslona.nazwa"}}{{else}}&nbsp;{{/if}}</span></div>
+        <span class="male">{{#if s.zaslona.uzyta}}+{{s.zaslona.laczna}} {{localize "EL.Zaslona.nazwa"}}{{#if (gt s.zaslona.ile 1)}} ({{s.zaslona.ile}}×){{/if}}{{else}}&nbsp;{{/if}}</span></div>
       <div class="statystyka"><label>{{localize "EL.Pancerz.nazwa"}} / {{localize "EL.Odpornosc"}}</label><span class="duza">{{s.pancerz.wartosc}} / {{s.odpornosc.wartosc}}</span></div>
       <div class="statystyka akcje">
         <label>{{localize "EL.Akcje.tura"}}</label>

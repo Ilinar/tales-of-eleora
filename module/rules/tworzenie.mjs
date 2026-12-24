@@ -1,24 +1,34 @@
 /**
  * Tworzenie postaci: wartości domyślne, sumy PD z limitami i lista uwag dla kreatora.
  * Zasady: https://talesofeleora.com/postac/ (200 PD, na Atuty najwyżej 50, atrybut najwyżej 3, 1 poziom typu).
+ * Limity można zmienić w ustawieniach świata i na postaci (krok 1 kreatora).
  * Uwagi tylko ostrzegają, niczego nie blokują. Bez globali Foundry (używają tego testy w Node).
  */
 import { czekajaceWybory } from "./plemie.mjs";
 import { zakupy } from "./zakupy.mjs";
+import { postacDoWymagan, sprawdzWymagania } from "./wymagania.mjs";
 
-/** Wartości początkowe ustawień świata i pól postaci. Wspólny limit jest z podręcznika, limity Cech i Zdolności własne. */
-export const TWORZENIE_DOMYSLNE = { pdStart: 200, limitCech: 50, limitZdolnosci: 50, limitAtutow: 50 };
+/**
+ * Wartości początkowe ustawień świata i pól postaci. Wspólny limit, najwyższy atrybut i poziom typu są z podręcznika,
+ * limity Cech i Zdolności oraz liczba archetypów to ustalenia grupy.
+ */
+export const TWORZENIE_DOMYSLNE = {
+  pdStart: 200, limitCech: 50, limitZdolnosci: 50, limitAtutow: 50, maxAtrybut: 3, maxPoziomTypu: 1, maxArchetypow: 2
+};
 
 /** Pole postaci (ścieżka w `system`) → ustawienie świata, z którego bierze je nowa postać. */
 export const USTAWIENIA_TWORZENIA = {
   "pd.start": "pdStart",
   "tworzenie.limitCech": "limitCech",
   "tworzenie.limitZdolnosci": "limitZdolnosci",
-  "tworzenie.limitAtutow": "limitAtutow"
+  "tworzenie.limitAtutow": "limitAtutow",
+  "tworzenie.maxAtrybut": "maxAtrybut",
+  "tworzenie.maxPoziomTypu": "maxPoziomTypu",
+  "tworzenie.maxArchetypow": "maxArchetypow"
 };
 
-export const MAX_ATRYBUT_TWORZENIA = 3;
-export const MAX_POZIOM_TYPU_TWORZENIA = 1;
+export const MAX_ATRYBUT_TWORZENIA = TWORZENIE_DOMYSLNE.maxAtrybut;
+export const MAX_POZIOM_TYPU_TWORZENIA = TWORZENIE_DOMYSLNE.maxPoziomTypu;
 
 /** Sumy grup atutów z limitami: Cechy, Zdolności i wszystkie razem. */
 export function sumyAtutow(koszty, limity) {
@@ -32,17 +42,55 @@ export function sumyAtutow(koszty, limity) {
 }
 
 /**
+ * Powody ostrzeżeń przy atrybutach i umiejętnościach (kreator, karta postaci, uwagi tworzenia):
+ * - `atrybut`: atrybut ponad limit tworzenia (bez sprawdzania, gdy `maxAtrybut` to null, np. po zakończeniu tworzenia);
+ * - `podniesienie`: atrybut wyższy niż 1, a żadna jego umiejętność nie ma 2 × (poziom − 1); Wola nie ma umiejętności;
+ * - `umiejetnosc`: umiejętność ponad 2 × jej atrybut.
+ * @returns {{atrybuty: Record<string, object[]>, umiejetnosci: Record<string, object[]>}}  klucz → lista powodów
+ */
+export function brakiPoziomow({ atrybuty, umiejetnosci, definicje, maxAtrybut = null }) {
+  const wynik = { atrybuty: {}, umiejetnosci: {} };
+  for (const [k, { wartosc }] of Object.entries(atrybuty)) {
+    const powody = wynik.atrybuty[k] = [];
+    if (maxAtrybut !== null && wartosc > maxAtrybut) powody.push({ klucz: "atrybut", atrybut: k, poziom: wartosc, limit: maxAtrybut });
+    // Atrybut wolno podnieść, gdy któraś jego umiejętność ma 2 × dotychczasowy poziom.
+    const powiazane = Object.keys(definicje).filter(u => definicje[u].atrybut === k);
+    const potrzebny = 2 * (wartosc - 1);
+    if (wartosc > 1 && powiazane.length && !powiazane.some(u => (umiejetnosci[u]?.poziom ?? 0) >= potrzebny)) {
+      powody.push({ klucz: "podniesienie", atrybut: k, poziom: wartosc, potrzebny });
+    }
+  }
+  for (const [k, { poziom }] of Object.entries(umiejetnosci)) {
+    const limit = 2 * (atrybuty[definicje[k]?.atrybut]?.wartosc ?? 0);
+    wynik.umiejetnosci[k] = poziom > limit ? [{ klucz: "umiejetnosc", umiejetnosc: k, poziom, limit }] : [];
+  }
+  return wynik;
+}
+
+/** Liczba archetypów: przedmioty archetypów i archetypy typów bez swojego przedmiotu (każdy liczy się raz). */
+export function liczbaArchetypow(przedmioty) {
+  const nazwy = new Set();
+  for (const i of przedmioty) {
+    if (i.type === "archetyp") nazwy.add(i.name);
+    else if (i.type === "typ") nazwy.add(i.system.archetyp || `typ:${i.name}`);
+  }
+  return nazwy.size;
+}
+
+/**
  * Uwagi do postaci w trakcie tworzenia.
  * @param {object} o
  * @param {{wartosc: number, koszty: object[]}} o.pd   wyliczone PD postaci
- * @param {object} o.limity                           limitCech, limitZdolnosci, limitAtutow
+ * @param {object} o.limity                           limitCech, limitZdolnosci, limitAtutow, maxAtrybut, maxPoziomTypu, maxArchetypow
  * @param {Record<string, {wartosc: number}>} o.atrybuty
  * @param {Record<string, {poziom: number}>} o.umiejetnosci
  * @param {Record<string, {atrybut: string}>} o.definicje  umiejętność → jej atrybut (config.UMIEJETNOSCI)
  * @param {Iterable<{type: string, name: string, system: object}>} o.przedmioty
+ * @param {object|null} [o.znane]  nazwy znane systemowi (rules/wymagania.mjs → znaneNazwy); bez nich wymagania atutów
+ *   nie są sprawdzane
  * @returns {{klucz: string, [pole: string]: any}[]}
  */
-export function uwagiTworzenia({ pd, limity, atrybuty, umiejetnosci, definicje, przedmioty }) {
+export function uwagiTworzenia({ pd, limity, atrybuty, umiejetnosci, definicje, przedmioty, znane = null }) {
   const uwagi = [];
   const lista = [...przedmioty];
   for (const typ of ["plemie", "stan", "typ"]) if (!lista.some(i => i.type === typ)) uwagi.push({ klucz: "brak", typ });
@@ -57,22 +105,21 @@ export function uwagiTworzenia({ pd, limity, atrybuty, umiejetnosci, definicje, 
   for (const { klucz, suma, limit, przekroczony } of sumyAtutow(pd.koszty, limity)) {
     if (przekroczony) uwagi.push({ klucz: "limit", grupa: klucz, suma, limit });
   }
-  for (const [k, { wartosc }] of Object.entries(atrybuty)) {
-    if (wartosc > MAX_ATRYBUT_TWORZENIA) uwagi.push({ klucz: "atrybut", atrybut: k, poziom: wartosc, limit: MAX_ATRYBUT_TWORZENIA });
-    // Atrybut wolno podnieść, gdy któraś jego umiejętność ma 2 × dotychczasowy poziom. Wola nie ma umiejętności.
-    const powiazane = Object.keys(definicje).filter(u => definicje[u].atrybut === k);
-    const potrzebny = 2 * (wartosc - 1);
-    if (wartosc > 1 && powiazane.length && !powiazane.some(u => (umiejetnosci[u]?.poziom ?? 0) >= potrzebny)) {
-      uwagi.push({ klucz: "podniesienie", atrybut: k, poziom: wartosc, potrzebny });
-    }
-  }
-  for (const [k, { poziom }] of Object.entries(umiejetnosci)) {
-    const limit = 2 * (atrybuty[definicje[k]?.atrybut]?.wartosc ?? 0);
-    if (poziom > limit) uwagi.push({ klucz: "umiejetnosc", umiejetnosc: k, poziom, limit });
-  }
+  const braki = brakiPoziomow({ atrybuty, umiejetnosci, definicje, maxAtrybut: limity.maxAtrybut ?? MAX_ATRYBUT_TWORZENIA });
+  for (const k of Object.keys(atrybuty)) uwagi.push(...braki.atrybuty[k]);
+  for (const k of Object.keys(umiejetnosci)) uwagi.push(...braki.umiejetnosci[k]);
+  const maxTypu = limity.maxPoziomTypu ?? MAX_POZIOM_TYPU_TWORZENIA;
   for (const i of lista) {
-    if (i.type === "typ" && i.system.poziom > MAX_POZIOM_TYPU_TWORZENIA) {
-      uwagi.push({ klucz: "typ", nazwa: i.name, poziom: i.system.poziom, limit: MAX_POZIOM_TYPU_TWORZENIA });
+    if (i.type === "typ" && i.system.poziom > maxTypu) uwagi.push({ klucz: "typ", nazwa: i.name, poziom: i.system.poziom, limit: maxTypu });
+  }
+  const ileArchetypow = liczbaArchetypow(lista), maxArchetypow = limity.maxArchetypow ?? TWORZENIE_DOMYSLNE.maxArchetypow;
+  if (ileArchetypow > maxArchetypow) uwagi.push({ klucz: "archetypy", ile: ileArchetypow, limit: maxArchetypow });
+  if (znane) {
+    const postac = postacDoWymagan(lista, { atrybuty, umiejetnosci });
+    for (const i of lista) {
+      if (i.type !== "cecha" || !i.system.wymagania) continue;
+      const { wynik, braki: brakujace } = sprawdzWymagania(i.system.wymagania, postac, znane);
+      if (wynik === "niespelnione") uwagi.push({ klucz: "wymagania", nazwa: i.name, braki: brakujace.join("; ") });
     }
   }
   return uwagi;

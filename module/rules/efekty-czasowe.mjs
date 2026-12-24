@@ -309,6 +309,24 @@ export function stanyEfektu(system, definicje) {
   return wynik;
 }
 
+/**
+ * Stany nowego efektu, gdy ten sam efekt (ten sam `klucz`) już jest na postaci. Stany z poziomami, które znikają same
+ * (`koniec: "wlasny"`, `max > 1`: Odsłonięcie, Inspiracja, Osłabienie, Zmrożenie, Podpalenie), dodają poziom do
+ * starego, do limitu stanu; drugie „Tam!” daje Odsłonięcie 2. Pozostałe stany, a także Krwawienie (liczy się osobno),
+ * zostają jak w nowym efekcie. Stare efekty się potem usuwa, więc czas liczy się od nowa.
+ * @param {{stan: string, poziom: number}[]} nowe  stany nakładanego efektu
+ * @param {object[]} stare  `system` starych efektów z tym samym kluczem (wyłączony nie dodaje poziomów)
+ * @param {Record<string, {max: number, koniec?: string}>} definicje  config.STANY
+ * @returns {{stan: string, poziom: number}[]}
+ */
+export function stanyPoNalozeniu(nowe = [], stare = [], definicje = {}) {
+  const sumuje = stan => stan !== "krwawienie" && definicje[stan]?.koniec === "wlasny" && definicje[stan].max > 1;
+  const bylo = {};
+  for (const system of stare) for (const [stan, poziom] of Object.entries(stanyEfektu(system, definicje))) bylo[stan] = (bylo[stan] ?? 0) + poziom;
+  return nowe.map(({ stan, poziom }) => sumuje(stan) && bylo[stan]
+    ? { stan, poziom: Math.min(definicje[stan].max, poziom + bylo[stan]) } : { stan, poziom });
+}
+
 /** Lista stanów efektu po ustawieniu jednego z nich na podany poziom (0 = bez tego stanu). */
 export function zmienListeStanow(stany = [], stan, poziom) {
   const reszta = stany.filter(s => s.stan !== stan);

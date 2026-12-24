@@ -394,6 +394,17 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 49. **Guślarz bez Doksologii i Wywołania**: czy może zakończyć Litanię inaczej? Przyjęte: tylko przez „Zerwij”
     albo ogólne „Zakończ zaklęcie”.
 50. **Nieudana Doksologia**: czy to Świętokradztwo jak każda nieudana Inkantacja Wiary? Przyjęte: tak.
+51. **Kolejna Zasłona w tej samej turze**: czy znów daje premię z atutu (np. +2 z Zasłony Lewakiem), czy premia
+    z atutu działa raz na turę jak premia tarczy? Czy daje „1”, skoro bonus tarczy już był, i czy liczy się inna
+    tarcza (Kałkan i Tarcza naraz)? Przyjęte: każda następna daje 1 i premie z atutów, bez tarczy.
+52. **Drugie „Tam!” na ten sam cel**: czy podnosi Odsłonięcie o poziom, czy tylko odnawia czas? To samo przy
+    Inspiracji, Osłabieniu i Zmrożeniu. Przyjęte: dodaje poziom do limitu stanu, czas od nowa.
+53. **Wymagania atutów, których system nie umie odczytać**: „Archetyp – Mag, Czarownik” (Niezrzeszony: Mag albo
+    Czarownik?), „Zdolność: Wolność od emocji, Spokojne Skupienie” (Siła Spokoju: obie czy jedna?), „Specjalizacja
+    w broni Półtoraręcznej i Tarczy” (dwie specjalizacje naraz?), „Akcja – Wypad” (Wypad nie jest atutem). Zapis
+    z „lub” albo średnikiem system sprawdzi sam. Przyjęte: przy tych atutach bez ostrzeżenia.
+54. **Magiczna Księga i Modlitewnik**: czy oba działają tak samo, także w walce („musisz mieć ją dobytą”)? Przyjęte:
+    tak, +2 kości do zaznaczenia w oknie Inkantacji.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

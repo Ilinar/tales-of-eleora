@@ -898,6 +898,38 @@ zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, kt�
 - [ ] Kreator, zakończenie: niewydane PD trafiają do „Ręcznych poprawek”. „Wróć do tworzenia” w kreatorze (zakładka
       Doświadczenie) oddaje te PD.
 
+Ostrzeżenia w kreatorze i na karcie po waszych uwagach (automat ich jeszcze nie sprawdzał):
+
+- [ ] Kreator, krok 1: nowe pola „Najwyższy poziom atrybutu” (3), „Najwyższy poziom typu” (1) i „Najwięcej archetypów” (2).
+      Te same wartości dla nowych postaci MG ustawia w ustawieniach gry. Trzeci archetyp daje uwagę w podsumowaniu.
+- [ ] Kreator, krok 6: Siła 3 bez żadnej umiejętności Siły na poziomie 4 świeci na czerwono, a po najechaniu
+      myszą widać dlaczego. Tak samo atrybut ponad limit i umiejętność ponad 2 × atrybut.
+- [ ] Karta, zakładka Postać: przy takim atrybucie albo umiejętności jest czerwony trójkąt z wyjaśnieniem.
+      Po zakończeniu tworzenia limit 3 przestaje obowiązywać, reszta zasad zostaje. Nic nie jest blokowane.
+- [ ] Atut, którego wymagań postać nie spełnia (np. Napad bez plemienia Kharów, Szkoła Żmii bez Szkoły Żmii),
+      ma czerwony trójkąt w kreatorze (lista do wyboru i dodane atuty) i na karcie, a podsumowanie kreatora
+      dopisuje uwagę. Atuty z wymaganiami, których system nie umie sprawdzić (np. „Akcja – Wypad”), są bez trójkąta.
+- [ ] Kreator, krok Ekwipunek: nowa grupa „Bez ceny (za zgodą MG)” z niezwykłą bronią (np. Glewia), artefaktami,
+      insygniami i wierzchowcami. Na liście przedmiotów są też Magiczna Księga i Modlitewnik: po dodaniu kreator
+      prosi o wpisanie ceny, a okno zaklęcia ma pozycję +2 kości do zaznaczenia przy znanym zaklęciu.
+
+Poprawki walki po waszych uwagach (automat ich jeszcze nie sprawdzał):
+
+- [ ] Zasłona dwa razy w turze: na karcie zamiast kratki jest liczba użyć, nagłówek pokazuje np. „+2 Zasłona (2×)”.
+      Z tarczą premia tarczy liczy się tylko przy pierwszej Zasłonie, każda następna daje 1 i premie z atutów
+      (Zasłona Lewakiem +2 przy każdej). Okno obrony pokazuje sumę. Nowa tura zeruje licznik. Balans Zbrojnego
+      daje 2 kości raz na turę, nawet po dwóch Zasłonach, bo tak mówi zasada.
+- [ ] Szabla z Nożem w ręku: w oknie ataku pozycja Szermiercza jest odznaczona z dopiskiem „masz też: Nóż”.
+      Sama Szabla albo Szabla z tarczą odłożoną: zaznaczona. Kałkan w użyciu też ją odznacza.
+- [ ] Okno ataku Panorianina (albo innej premii „za każde…”): liczba straconego Zdrowia jest małym polem w opisie,
+      a po prawej widać, ile kości to daje. Zmiana liczby od razu zmienia kości i sumę.
+- [ ] Dwa razy „Tam!” tej samej postaci na ten sam cel: Odsłonięcie 2, czas liczy się od drugiego okrzyku.
+      Tak samo sumują się Inspiracja, Osłabienie, Zmrożenie i Podpalenie z tego samego źródła.
+- [ ] Zaklęcia, Słowa Mocy, modlitwy, okrzyki i preparaty mają przyciski A i R jak broń. A zmniejsza Akcje,
+      R zmniejsza Reakcje.
+- [ ] Okrzyk z „Kości do puli → Hart”: po okrzyku rzut Hartu (przycisk na karcie albo Wyzwolenie) ma pozycję
+      okrzyku z kośćmi, zaznaczoną, do odznaczenia.
+
 **Zgłaszając błąd, napiszcie:** co klikaliście, czego się spodziewaliście i co się stało. Dołączcie zrzut ekranu.
 Jeśli pojawił się czerwony komunikat albo coś się nie otwiera, naciśnijcie F12, wybierzcie zakładkę „Console”
 i zróbcie zrzut czerwonych linii.

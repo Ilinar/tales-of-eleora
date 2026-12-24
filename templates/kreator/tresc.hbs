@@ -13,6 +13,9 @@
     <label>{{localize "EL.Kreator.limitCech"}} <input type="number" name="system.tworzenie.limitCech" value="{{s.tworzenie.limitCech}}" min="0"></label>
     <label>{{localize "EL.Kreator.limitZdolnosci"}} <input type="number" name="system.tworzenie.limitZdolnosci" value="{{s.tworzenie.limitZdolnosci}}" min="0"></label>
     <label>{{localize "EL.Kreator.limitAtutow"}} <input type="number" name="system.tworzenie.limitAtutow" value="{{s.tworzenie.limitAtutow}}" min="0"></label>
+    <label>{{localize "EL.Kreator.maxAtrybut"}} <input type="number" name="system.tworzenie.maxAtrybut" value="{{s.tworzenie.maxAtrybut}}" min="0"></label>
+    <label>{{localize "EL.Kreator.maxPoziomTypu"}} <input type="number" name="system.tworzenie.maxPoziomTypu" value="{{s.tworzenie.maxPoziomTypu}}" min="0"></label>
+    <label>{{localize "EL.Kreator.maxArchetypow"}} <input type="number" name="system.tworzenie.maxArchetypow" value="{{s.tworzenie.maxArchetypow}}" min="0"></label>
   </div>
   <p class="wskazowka">{{localize "EL.Kreator.limityWskazowka"}}</p>
   {{/if}}
@@ -75,6 +78,7 @@
     <ul class="lista-przedmiotow wybrane">
       {{#each posiadane}}
       <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-item-id="{{id}}">{{nazwa}}</span>
+        {{#if niespelnione}}<i class="fa-solid fa-triangle-exclamation ostrzezenie-wymagan" data-tooltip="{{niespelnione}}" aria-label="{{niespelnione}}"></i>{{/if}}
         <span class="info">{{rodzaj}} · {{#if ../negatywne}}+{{/if}}{{koszt}} PD</span>
         <a data-action="usun" data-item-id="{{id}}" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a></li>
       {{/each}}
@@ -85,6 +89,7 @@
         {{#each lista}}
         <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-uuid="{{uuid}}" data-tooltip="EL.Rozwoj.wybierz.opis">{{nazwa}}{{#if swiat}} ({{localize "EL.Rozwoj.wybierz.swiat"}}){{/if}}
           {{#if wymagania}}<span class="info">{{localize "EL.Kreator.wymaga"}}: {{wymagania}}</span>{{/if}}</span>
+          {{#if niespelnione}}<i class="fa-solid fa-triangle-exclamation ostrzezenie-wymagan" data-tooltip="{{niespelnione}}" aria-label="{{niespelnione}}"></i>{{/if}}
           <span class="info">{{rodzaj}} · {{#if kosztTekst}}{{kosztTekst}}{{else}}{{#if ../negatywne}}+{{/if}}{{koszt}} PD{{/if}}</span>
           <button type="button" data-action="dodajAtut" data-uuid="{{uuid}}">{{localize "EL.Dodaj"}}</button></li>
         {{/each}}
@@ -98,13 +103,13 @@
   <div class="kreator-atrybuty">
     {{#each atrybuty}}
     <section>
-      <div class="wiersz-poziomu glowny {{#if ponad}}przekroczone{{/if}}"><span class="nazwa">{{nazwa}}</span>
+      <div class="wiersz-poziomu glowny {{#if ponad}}przekroczone{{/if}}" {{#if powod}}data-tooltip="{{powod}}"{{/if}}><span class="nazwa">{{nazwa}}</span>
         <button type="button" data-action="poziom" data-atrybut="{{klucz}}" data-zmiana="-1" {{#if minimum}}disabled{{/if}} aria-label="{{localize 'EL.Kreator.obniz'}}"><i class="fa-solid fa-minus"></i></button>
         <strong class="poziom">{{poziom}}</strong>
         <button type="button" data-action="poziom" data-atrybut="{{klucz}}" data-zmiana="1" aria-label="{{localize 'EL.Kreator.podnies'}}"><i class="fa-solid fa-plus"></i></button>
         <span class="info" data-tooltip="EL.Kreator.kosztNastepnego">{{koszt}} PD</span></div>
       {{#each umiejetnosci}}
-      <div class="wiersz-poziomu {{#if ponad}}przekroczone{{/if}}"><span class="nazwa">{{nazwa}}{{#if start}} <span class="info" data-tooltip="EL.Kreator.startowyOpis">({{localize "EL.Kreator.startowy"}} {{start}})</span>{{/if}}</span>
+      <div class="wiersz-poziomu {{#if ponad}}przekroczone{{/if}}" {{#if powod}}data-tooltip="{{powod}}"{{/if}}><span class="nazwa">{{nazwa}}{{#if start}} <span class="info" data-tooltip="EL.Kreator.startowyOpis">({{localize "EL.Kreator.startowy"}} {{start}})</span>{{/if}}</span>
         <button type="button" data-action="poziom" data-umiejetnosc="{{klucz}}" data-zmiana="-1" {{#if minimum}}disabled{{/if}} aria-label="{{localize 'EL.Kreator.obniz'}}"><i class="fa-solid fa-minus"></i></button>
         <strong class="poziom">{{poziom}}</strong>
         <button type="button" data-action="poziom" data-umiejetnosc="{{klucz}}" data-zmiana="1" aria-label="{{localize 'EL.Kreator.podnies'}}"><i class="fa-solid fa-plus"></i></button>
@@ -126,6 +131,7 @@
     </ul>
     {{#each grupyEkwipunku}}
     <details data-id="ekwipunek-{{klucz}}"><summary>{{nazwa}} ({{lista.length}})</summary>
+      {{#if wskazowka}}<p class="wskazowka">{{wskazowka}}</p>{{/if}}
       <ul class="lista-przedmiotow">
         {{#each lista}}
         <li><img src="{{img}}" alt=""><span class="nazwa" data-action="opis" data-uuid="{{uuid}}" data-tooltip="EL.Rozwoj.wybierz.opis">{{nazwa}}{{#if swiat}} ({{localize "EL.Rozwoj.wybierz.swiat"}}){{/if}}</span>

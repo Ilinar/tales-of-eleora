@@ -39,8 +39,7 @@
     <li class="draggable{{#if niePasuje}} nie-pasuje{{/if}}" data-item-id="{{id}}" {{#if niePasuje}}data-tooltip="EL.Arkana.niePasuje"{{/if}}>
       <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
       <span class="info">{{#if grupa}}{{localize grupa}} · {{/if}}{{localize "EL.Zaklecie.poziom"}} {{poziom}} · {{#if spor}}{{localize "EL.Arkana.przeciwObronie"}}{{else}}{{localize "EL.Test.trudnosc"}} {{trudnosc}}{{/if}}</span>
-      <a class="rzut" data-action="inkantujSlowo" data-tooltip="EL.Arkana.inkantuj"><i class="fa-solid fa-dice-d6"></i></a>
-      <a class="rzut" data-action="inkantujSlowo" data-koszt="reakcja" data-tooltip="EL.Arkana.inkantujReakcja"><i class="fa-solid fa-reply"></i></a>
+      <span class="akcja-reakcja"><button type="button" class="rzut" data-action="inkantujSlowo" data-koszt="akcja" data-tooltip="EL.Arkana.inkantuj" aria-label="{{localize 'EL.Arkana.inkantuj'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-akcja">A</span></button><button type="button" class="rzut" data-action="inkantujSlowo" data-koszt="reakcja" data-tooltip="EL.Arkana.inkantujReakcja" aria-label="{{localize 'EL.Arkana.inkantujReakcja'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-reakcja">R</span></button></span>
       <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
       <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
     </li>

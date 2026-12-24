@@ -41,6 +41,7 @@
         {{#each lista}}
         <li class="draggable" data-item-id="{{id}}">
           <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+          {{#if niespelnione}}<i class="fa-solid fa-triangle-exclamation ostrzezenie-wymagan" data-tooltip="{{niespelnione}}" aria-label="{{niespelnione}}"></i>{{/if}}
           {{#if sytuacja}}<a data-action="itemPrzelacz" data-pole="sytuacja" class="sytuacja-atutu {{#if system.sytuacja}}wlaczona{{/if}}" data-tooltip="EL.Atut.sytuacjaOpis"><i class="fa-regular {{#if system.sytuacja}}fa-square-check{{else}}fa-square{{/if}}"></i> {{sytuacja}}</a>{{/if}}
           {{#if system.efekty.length}}<a data-action="itemPrzelacz" data-pole="aktywna" class="przelacznik {{#if system.aktywna}}wlaczony{{/if}}" data-tooltip="EL.Atut.aktywnaOpis"><i class="fa-solid {{#if system.aktywna}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>{{/if}}
           <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
@@ -64,7 +65,7 @@
       {{#each atrybuty}}
       <div class="atrybut grupa-{{grupa}}">
         <div class="atrybut-wiersz">
-          <a class="rzut nazwa" data-action="testAtrybutu" data-klucz="{{klucz}}" data-tooltip="EL.Arkusz.testAtrybutu"><i class="fa-solid fa-dice-d6"></i> {{nazwa}}</a>
+          <a class="rzut nazwa" data-action="testAtrybutu" data-klucz="{{klucz}}" data-tooltip="EL.Arkusz.testAtrybutu"><i class="fa-solid fa-dice-d6"></i> {{nazwa}}{{#if ostrzezenie}} <i class="fa-solid fa-triangle-exclamation ostrzezenie-wymagan" data-tooltip="{{ostrzezenie}}" aria-label="{{ostrzezenie}}"></i>{{/if}}</a>
           <input type="number" name="system.atrybuty.{{klucz}}.wartosc" value="{{wartosc}}" min="0" data-tooltip="EL.Arkusz.poziom">
           <input class="mod" type="number" name="system.atrybuty.{{klucz}}.mod" value="{{mod}}" data-tooltip="EL.Arkusz.mod">
           <span class="pula" data-tooltip="EL.Arkusz.pulaAtrybutu">{{pulaTestu}}k</span>
@@ -74,7 +75,7 @@
           <li>
             <details data-id="u-{{klucz}}">
               <summary>
-                <a class="rzut" data-action="testUmiejetnosci" data-klucz="{{klucz}}"><i class="fa-solid fa-dice-d6"></i> {{nazwa}}</a>
+                <a class="rzut" data-action="testUmiejetnosci" data-klucz="{{klucz}}"><i class="fa-solid fa-dice-d6"></i> {{nazwa}}{{#if ostrzezenie}} <i class="fa-solid fa-triangle-exclamation ostrzezenie-wymagan" data-tooltip="{{ostrzezenie}}" aria-label="{{ostrzezenie}}"></i>{{/if}}</a>
                 <input type="number" name="system.umiejetnosci.{{klucz}}.poziom" value="{{poziom}}" min="0" data-tooltip="EL.Arkusz.poziom">
                 <input class="mod" type="number" name="system.umiejetnosci.{{klucz}}.bonus" value="{{bonus}}" data-tooltip="EL.Test.bonusUmiejetnosci">
                 <span class="pula">{{pula}}k</span>

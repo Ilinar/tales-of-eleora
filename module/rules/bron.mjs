@@ -30,6 +30,20 @@ export function bronieDoAtaku(bronie) {
   };
 }
 
+/**
+ * Szermiercza („Gdy nie używasz żadnej innej broni ani tarczy (również zawieszonego kałkana)”): nazwy innych rzeczy
+ * w ręku postaci. Liczy się założona broń poza tą, którą postać atakuje, i poza atakami bez broni, oraz używana tarcza.
+ * Pusta lista: premia Szermierczej jest zaznaczona w oknie ataku.
+ * @param {{id?:string, name:string, type:string, system:{zalozona?:boolean, bezBroni?:boolean, uzywana?:boolean}}[]} przedmioty
+ * @param {string} [atakId]  id broni ataku
+ * @returns {string[]}
+ */
+export function inneWRekach(przedmioty, atakId = "") {
+  return przedmioty.filter(i => i.id !== atakId
+    && ((i.type === "bron" && i.system.zalozona && !i.system.bezBroni) || (i.type === "tarcza" && i.system.uzywana)))
+    .map(i => i.name);
+}
+
 /** Broń dystansowa: kategoria albo rodzaj „dystansowa”, także miotana (atak bez broni nigdy). */
 const dystansowa = s => !s.bezBroni && (s.kategoria === "dystansowa" || (s.rodzaje ?? []).some(r => r === "dystansowa" || r === "miotana"));
 /** Broń do Ataku Wręcz: bez broni albo każda poza dystansową z kategorii lub rodzaju (miotany nóż też tnie wręcz). */

@@ -5,7 +5,8 @@
  */
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_CECH } from "../config.mjs";
 import { kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, poziomyStartowe, grupaCechy, zmianyKosztu, pdZaPowtorzona } from "../rules/rozwoj.mjs";
-import { sumyAtutow, uwagiTworzenia, niewydanePd, dopiszNiewydane, MAX_ATRYBUT_TWORZENIA } from "../rules/tworzenie.mjs";
+import { sumyAtutow, uwagiTworzenia, niewydanePd, dopiszNiewydane, brakiPoziomow } from "../rules/tworzenie.mjs";
+import { znaneDoWymagan, sprawdzaczWymagan, opisBrakuPoziomu } from "../postac/wymagania.mjs";
 import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy, opisUmiejetnosci, zapytajOPoczatekStanu, dokonczWyborPlemienia, bezRzeczyStanu,
   powtorzoneNaPostaci, rozstrzygnijPowtorzonaStartowa } from "../postac/rozwoj.mjs";
 import { czekajaceWybory, znacznikPoczatku } from "../rules/plemie.mjs";
@@ -25,7 +26,9 @@ const GRUPY_EKWIPUNKU = {
   ciezka: { pack: "bron", typy: ["bron"], kategoria: "ciezka" },
   dystansowa: { pack: "bron", typy: ["bron"], kategoria: "dystansowa" },
   pancerze: { pack: "pancerze", typy: ["pancerz", "tarcza"] },
-  przedmioty: { pack: "przedmioty", typy: ["przedmiot"] }
+  przedmioty: { pack: "przedmioty", typy: ["przedmiot"] },
+  // Rzeczy bez ceny (niezwykła broń, artefakty, insygnia, wierzchowce): tylko za zgodą MG. Bez broni naturalnej z mutacji.
+  bezCeny: { pack: ["bron", "pancerze", "przedmioty"], typy: ["bron", "pancerz", "tarcza", "przedmiot"], bezCeny: true }
 };
 
 /** Grupy kroku „Atuty” i rodzaj, z którym powstaje własny atut. */
@@ -218,8 +221,11 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
 
   async #atuty() {
     const lista = await this.#lista("atuty", () => listaWyboru("atuty", "cecha", ["rodzaj", "koszt", "wymagania", "warianty"]));
+    // Niespełnione wymagania: czerwona ikona z podpowiedzią, bez blokady (rules/wymagania.mjs).
+    const niespelnione = await sprawdzaczWymagan(this.document);
     const opisz = (system, reszta) => ({
-      ...reszta, koszt: Math.abs(system.koszt ?? 0), wymagania: system.wymagania, rodzaj: L(RODZAJE_CECH[system.rodzaj] ?? RODZAJE_CECH.pozytywna)
+      ...reszta, koszt: Math.abs(system.koszt ?? 0), wymagania: system.wymagania, rodzaj: L(RODZAJE_CECH[system.rodzaj] ?? RODZAJE_CECH.pozytywna),
+      niespelnione: system.wymagania ? niespelnione(system.wymagania) : ""
     });
     // Cechy od plemienia nic nie kosztują i są w kroku „Plemię”.
     const posiadane = this.#posiadane("cecha").filter(i => i.system.rodzaj !== "akcja" && !znacznikPoczatku(i));
@@ -243,18 +249,21 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
   #atrybuty() {
     const s = this.document.system;
     const startowe = poziomyStartowe(this.document.items);
+    // Czerwony wiersz: atrybut ponad limit albo bez umiejętności do swojego poziomu, umiejętność ponad 2 × atrybut.
+    const braki = brakiPoziomow({ atrybuty: s.atrybuty, umiejetnosci: s.umiejetnosci, definicje: UMIEJETNOSCI, maxAtrybut: s.tworzenie.maxAtrybut });
+    const powod = lista => lista.map(opisBrakuPoziomu).join(" ");
     // Atuty zmieniające koszt rozwoju (Delikatny, Łabędziej Krwi, Stary).
     const zmiany = zmianyKosztu(s.atuty ?? []);
     return Object.entries(ATRYBUTY).map(([klucz, def]) => {
       const { wartosc } = s.atrybuty[klucz];
       const z = zmiany.atrybuty[klucz];
       return {
-        klucz, nazwa: L(def.etykieta), poziom: wartosc, minimum: wartosc <= 1, ponad: wartosc > MAX_ATRYBUT_TWORZENIA,
+        klucz, nazwa: L(def.etykieta), poziom: wartosc, minimum: wartosc <= 1, ponad: braki.atrybuty[klucz].length > 0, powod: powod(braki.atrybuty[klucz]),
         koszt: kosztAtrybutu(klucz, wartosc + 1, z) - kosztAtrybutu(klucz, wartosc, z),
         umiejetnosci: Object.entries(UMIEJETNOSCI).filter(([, u]) => u.atrybut === klucz).map(([k, u]) => {
           const { poziom } = s.umiejetnosci[k], start = startowe[k] ?? 0;
           return {
-            klucz: k, nazwa: L(u.etykieta), poziom, start, minimum: poziom <= start, ponad: poziom > 2 * wartosc,
+            klucz: k, nazwa: L(u.etykieta), poziom, start, minimum: poziom <= start, ponad: braki.umiejetnosci[k].length > 0, powod: powod(braki.umiejetnosci[k]),
             koszt: kosztUmiejetnosci(poziom + 1, start, { nowa: zmiany.nowaUmiejetnosc }) - kosztUmiejetnosci(poziom, start, { nowa: zmiany.nowaUmiejetnosc })
           };
         })
@@ -262,13 +271,18 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     });
   }
 
-  /** Rzeczy postaci z cenami, wydana suma z limitem stanu i lista rzeczy do dodania (tylko te, które mają cenę). */
+  /** Rzeczy postaci z cenami, wydana suma z limitem stanu i lista rzeczy do dodania (bez ceny w osobnej grupie, za zgodą MG). */
   async #ekwipunek() {
     const listy = await this.#lista("ekwipunek", async () => Object.fromEntries(await Promise.all(
-      Object.entries(GRUPY_EKWIPUNKU).map(async ([klucz, { pack, typy, kategoria }]) => {
-        const lista = (await Promise.all(typy.map(t => listaWyboru(pack, t, ["cena", "kategoria"])))).flat();
-        return [klucz, lista.filter(x => parsujCene(x.system.cena) !== 0 && (!kategoria || x.system.kategoria === kategoria))
-          .map(x => ({ ...x, cena: x.system.cena })).sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"))];
+      Object.entries(GRUPY_EKWIPUNKU).map(async ([klucz, { pack, typy, kategoria, bezCeny = false }]) => {
+        const paczki = [pack].flat();
+        // Jeden typ może leżeć w kilku kompendiach; przedmiot świata przychodzi z każdego wywołania, więc liczy się raz.
+        const wszystkie = (await Promise.all(paczki.flatMap(p => typy.map(t => listaWyboru(p, t, ["cena", "kategoria", "naturalna", "bezBroni"]))))).flat();
+        const lista = [...new Map(wszystkie.map(x => [x.uuid, x])).values()];
+        const pasuje = x => bezCeny ? parsujCene(x.system.cena) === 0 && !x.system.naturalna && !x.system.bezBroni
+          : parsujCene(x.system.cena) !== 0 && (!kategoria || x.system.kategoria === kategoria);
+        return [klucz, lista.filter(pasuje)
+          .map(x => ({ ...x, cena: bezCeny ? L("EL.Kreator.bezCeny") : x.system.cena })).sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"))];
       }))));
     const { suma, limit, przekroczony, pozycje } = zakupy(this.document.items);
     return {
@@ -277,11 +291,13 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
         pozycje: pozycje.map(p => ({ ...p, koszt: formatCeny(p.koszt) })).sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"))
       },
       pustaLista: !Object.values(listy).some(l => l.length),
-      grupyEkwipunku: Object.entries(listy).filter(([, l]) => l.length).map(([klucz, lista]) => ({ klucz, nazwa: L(`EL.Kreator.ekwipunek.${klucz}`), lista }))
+      grupyEkwipunku: Object.entries(listy).filter(([, l]) => l.length).map(([klucz, lista]) => ({
+        klucz, nazwa: L(`EL.Kreator.ekwipunek.${klucz}`), lista, wskazowka: GRUPY_EKWIPUNKU[klucz].bezCeny ? L("EL.Kreator.bezCenyWskazowka") : ""
+      }))
     };
   }
 
-  #koniec() {
+  async #koniec() {
     const s = this.document.system;
     const opisy = {
       brak: u => L(`EL.Kreator.uwaga.brak.${u.typ}`),
@@ -293,13 +309,16 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       atrybut: u => F("EL.Kreator.uwaga.atrybut", { ...u, nazwa: L(ATRYBUTY[u.atrybut].etykieta) }),
       podniesienie: u => F("EL.Kreator.uwaga.podniesienie", { ...u, nazwa: L(ATRYBUTY[u.atrybut].etykieta) }),
       umiejetnosc: u => F("EL.Kreator.uwaga.umiejetnosc", { ...u, nazwa: L(UMIEJETNOSCI[u.umiejetnosc].etykieta) }),
-      typ: u => F("EL.Kreator.uwaga.typ", u)
+      typ: u => F("EL.Kreator.uwaga.typ", u),
+      archetypy: u => F("EL.Kreator.uwaga.archetypy", u),
+      wymagania: u => F("EL.Kreator.uwaga.wymagania", u)
     };
     const niewydane = niewydanePd(s.pd);
     return {
       zakonczone: s.tworzenie.zakonczone,
       uwagi: uwagiTworzenia({
-        pd: s.pd, limity: s.tworzenie, atrybuty: s.atrybuty, umiejetnosci: s.umiejetnosci, definicje: UMIEJETNOSCI, przedmioty: this.document.items
+        pd: s.pd, limity: s.tworzenie, atrybuty: s.atrybuty, umiejetnosci: s.umiejetnosci, definicje: UMIEJETNOSCI, przedmioty: this.document.items,
+        znane: await znaneDoWymagan().catch(() => null)
       }).map(u => opisy[u.klucz](u)),
       niewydane, przepadaja: this.#przepadajaPd,
       niewydaneOpis: F("EL.Kreator.niewydane", { ile: niewydane })

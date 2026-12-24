@@ -26,7 +26,7 @@ import { zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasi
 import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, sasiadujaZetony, zetonyWokol } from "./polozenie.mjs";
 import { postacWPyle } from "./obszary-zdolnosci.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
-import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu } from "../rules/bron.mjs";
+import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
 const atakBestii = (aktor, item) => !item && aktor.type === "bestia";
@@ -213,9 +213,13 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   if (item?.system.improwizowana) w.push({ etykieta: "EL.Walka.improwizowana", wartosc: mody.improwizowana });
   if (r.includes("szermiercza")) {
     // Atut może zastąpić premię Szermierczej atrybutem (Łabędzie Skrzydła: Intuicja).
+    // Premia tylko bez innej broni i tarczy w ręku; inaczej pozycja odznaczona z listą, gracz może ją zaznaczyć
+    // (szkoły fechtunku, które na to pozwalają).
     const z = premiaSzermierczej(s.atuty ?? [], puleAtrybutow(s));
-    w.push(z ? { etykieta: "EL.Rodzaj.szermiercza", wartosc: z.wartosc, opis: `${L(ATRYBUTY[z.atrybut].etykieta)} (${z.zrodlo})` }
-      : { etykieta: "EL.Rodzaj.szermiercza", wartosc: mody.szermiercza, opis: L("EL.Walka.szermierczaOpis") });
+    const inne = inneWRekach(aktor.items.contents ?? [...aktor.items], item?.id ?? "");
+    const masz = inne.length ? game.i18n.format("EL.Walka.szermierczaMasz", { co: inne.join(", ") }) : "";
+    w.push(z ? { etykieta: "EL.Rodzaj.szermiercza", wartosc: z.wartosc, aktywne: !inne.length, opis: [`${L(ATRYBUTY[z.atrybut].etykieta)} (${z.zrodlo})`, masz].filter(Boolean).join(", ") }
+      : { etykieta: "EL.Rodzaj.szermiercza", wartosc: mody.szermiercza, aktywne: !inne.length, opis: masz || L("EL.Walka.szermierczaOpis") });
   }
   if (r.includes("kawaleryjska")) w.push({ etykieta: "EL.Walka.pieszo", wartosc: mody.kawaleryjska });
   if (r.includes("drzewcowa")) w.push({ etykieta: "EL.Walka.sasiedniePole", wartosc: mody.drzewcowa, aktywne: !!polozenie?.obok,
@@ -722,7 +726,9 @@ export async function przeladuj(aktor, item, { koszt = "akcja" } = {}) {
 function wierszeObrony(aktor, reakcja, atakujacy = null, { zaskoczony = false } = {}) {
   const s = aktor.system;
   const w = [{ etykieta: "EL.Obrona.nazwa", wartosc: s.obrona.wartosc }];
-  if (s.zaslona.uzyta) w.push({ etykieta: "EL.Zaslona.nazwa", wartosc: s.zaslona.wartosc });
+  // Kolejne Zasłony w tej turze sumują się (rules/pochodne.mjs → lacznaZaslona); opis podaje liczbę użyć.
+  if (s.zaslona.uzyta) w.push({ etykieta: "EL.Zaslona.nazwa", wartosc: s.zaslona.laczna ?? s.zaslona.wartosc,
+    ...(s.zaslona.ile > 1 ? { opis: game.i18n.format("EL.Zaslona.ileRazy", { ile: s.zaslona.ile }) } : {}) });
   if (reakcja === "unik") w.push({ etykieta: "EL.Reakcja.unik", wartosc: s.unik.wartosc });
   if (reakcja === "parowanie") w.push({ etykieta: "EL.Reakcja.parowanie", wartosc: s.parowanie.wartosc });
   if (s.modyfikatory.fizyczny) w.push({ etykieta: "EL.Mod.fizyczny", wartosc: s.modyfikatory.fizyczny });
