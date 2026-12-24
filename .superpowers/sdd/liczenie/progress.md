@@ -62,3 +62,9 @@ Plan: C:\Users\luczy\.claude\plans\co-jest-w-projekcie-radiant-pearl-of-c925c12a
   4. Ofensywna Analiza: do którego ataku trafiają kości za Przygotowania? Przyjęte: do pierwszego Ataku po Analizie, Przygotowania do końca rundy.
   5. Turacka Zasłona: zakaz obejmuje Ataki Okazyjne w cudzych turach? Przyjęte: tylko do końca tej tury.
   6. Wycofanie: maść przy Odpoczynku to „Preparat Alchemiczny”? Przyjęte: nie.
+- Worker F: 2.5 30/39 (3 → opis), zmiany w 5efab36. 900 testów. Zostało 9 → nowy worker H.
+- Pytania F (2.5) do dopisania (sekcja „Liczenie: ekwipunek i karta”):
+  1. Skalpel: kość do każdego testu Medycyny czy tylko do zabiegu Skalpelem? Przyjęte: do każdego, dopóki jest w Ekwipunku.
+  2. „Szabla” w Potężnym Cięciu i Kołowrocie obejmuje Wąsatą i Karabelę? Przyjęte: tak.
+  3. Tylko Włócznia: tylko Włócznia czy każda broń Drzewcowa? Przyjęte: każda Drzewcowa.
+  4. Zawsze przygotowany „w akcji Zaskoczenia” to dowolna runda? Przyjęte: tak, gracz klika sam.
