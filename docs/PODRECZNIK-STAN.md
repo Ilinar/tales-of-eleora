@@ -4,7 +4,7 @@ Plan i zasady pracy: `docs/PODRECZNIK-PLAN.md`. Po partii odhacz ją i jej pozyc
 treści działanie albo dopisek „W Foundry: …”.
 
 **Kolejność dalszej pracy.** Kod robi jeden agent naraz: 5.4a, 5.4d (każda odblokowuje treść swojej formy
-magii), potem 4.10b–r, potem 5.5, potem etap 6. Obok kodu idą partie samej treści (najpierw 5.2d–f, potem 5.3b–c
+magii), potem 4.10b–r, potem 5.5, potem etap 6. Obok kodu idą partie samej treści (5.3b–c
 i 5.4b–c), każda w swoim folderze, razem najwyżej trzech agentów. Przegląd etapu 4 obejmuje też 4.10, przegląd
 etapu 5 całą magię.
 
@@ -29,7 +29,7 @@ etapu 5 całą magię.
 - [x] Etap 5.2c: Arkana: Intencje (43 słowa)
 - [x] Etap 5.2d: Arkana: Projekcje Formy, Iluzji i Pętające (36 słów)
 - [x] Etap 5.2e: Arkana: Projekcje Transformacji, Słowa Wzrostu i Rozrostu (40 słów)
-- [ ] Etap 5.2f: Arkana: reszta Słów Mocy ze strony do `content/arkana/` (partie w `docs/MAGIA-PROJEKT.md`)
+- [x] Etap 5.2f: Arkana: Słowa Żywiołów, Kontroli, Rozkazu, Zaklinania i Wizji (24 słowa)
 - [x] Etap 5.3a: Wiara: kod (typy modlitwa i litania, sekcja Wiara na karcie, forma `wiara` w `magia-ze-strony`)
 - [ ] Etap 5.3b–c: Wiara: treść (5 Inwokacji, 60 Wezwań, 60 Litanii do `content/wiara/`)
 - [ ] Etap 5.4: Dzika Magia, Emanacje, Bard

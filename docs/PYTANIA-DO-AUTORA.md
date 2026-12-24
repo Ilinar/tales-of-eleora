@@ -427,6 +427,13 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 64. **Urwane i przeklejone opisy**: Chitynowy Pancerz (Wzmocnienie urywa się na „Każde wzmocnienie”), Rozrost
     (Wzmocnienie „zwiększa obrażenia o 1”, choć słowo nie zadaje obrażeń), Las (Wzmocnienie mówi o „Kolcach”),
     Żywe Drzewa („Jeśli Trzaśnięcie zada…”), Skóra Salamandry („powoduje, że płoniesz twoje ataki…”).
+65. **Słowa Kontroli**: jaką Siłę ma Unieruchomienie z Zaciskania u postaci, która go jeszcze nie miała? Czy nowe
+    Unieruchomienie z Poprawy Chwytu ma Siłę 2, a z Pętania 1? Przyjęte: Zaciskanie Siłą rzucającego, Poprawa Chwytu 2,
+    Pętanie 1.
+66. **Słowa Zaklinania i Rozkazu**: jak długo działają Słowa Zaklinania? Kto wybiera cel ataku przy Bij! i Broń! i czy
+    premia dotyczy tylko jednego Ataku? Kto wybiera kierunek przy Powietrzu? Czy połowa premii z Zasłony przy Obrona!
+    zaokrągla się w górę? Przyjęte: Zaklinanie do końca tury rzucającego; Bij! do końca tury; Broń! do przyjętego
+    Ataku; resztę rozlicza MG.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.
@@ -663,6 +670,12 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   nietoperza”, „Ogon jest są traktowane”, „wszystkich obszarze stożka 3 metrowego stożka”, „3 póle”, „Odrzucaja”,
   „to wszystkich rzutów akrobatyki” (Ogon Kota), „Te słowo” (Słowa Rozrostu), „pozwala wykonać kolejnych ruch” (Żywe
   Drzewa). W kompendium są słowo w słowo.
+- **Literówki w Słowach Żywiołów, Kontroli, Rozkazu i Zaklinania**: „Każe Wzmocnienie” (Słowa Rozkazu, Wyważenie);
+  „Wole Słowa”, „gdy twój co najmniej jedna postać” (wstęp do Słów Kontroli); „pozwala wydłuża” (Pociągnięcie);
+  „dotknięte Unieruchomione”, „4 obrażeń Ogłuszające” (Zgniatanie); „Cały obszar w dotknięty” (Woda); „zostają
+  Podpaleni” (Ogień); „zsumuj ruchu”, „Każde wymusza” (Powietrze); „premię z Zasłony i o 1” (Obrona!); „przyjęcia na
+  siebie”, „siadującą” (Broń!); „wymusza ataku” i nazwa bez wykrzyknika (Pilnuj); „i na Ataku” (Szarżuj!); „potraktuj
+  jakby również” (Powiększenie). W kompendium są słowo w słowo.
 
 ### Księga Bestii
 - **Bloki niezgodne ze wzorami**: Utopiec, Dorosła Kikimora i Królowa Kikimor (pozycje w części „Księga Bestii”).

@@ -1,0 +1,24 @@
+---
+# Słowo Mocy ze strony zasad. Szkielet z narzędzia magia-ze-strony: dopisz efekty w polu „czasowy”.
+typ: slowo
+nazwa: Wyważenie
+rodzajZaklecia: wplywu
+poziom: 1
+# Wyważenie: +1 kość do Ataku i 1 więcej za każde Wzmocnienie, do końca tury rzucającego (jak Na Dłoń).
+czasowy:
+  tury: 1
+  koniec: turaUzywajacego
+  efekty:
+    - pula: atak
+      wartosc: 1
+    - pula: atak
+      wartosc: 1
+      rosnie: true
+---
+Otrzymujesz premię 1 kostki do ataku.
+
+**Wzmocnienie:** Każe Wzmocnienie zwiększa premię o 1.
+
+*W Foundry: to Wolne Słowo nie zajmuje miejsca w formule. Słowa Zaklinania działają tylko w Formule Zaklinającej, a każde z nich wolno wypowiedzieć raz w formule; tego system nie sprawdza. Na karcie efektów formuły kliknij „Nałóż na siebie” przy Wyważeniu: masz kość więcej do Ataku i jeszcze jedną za każde Wzmocnienie (pole „Ile razy”). Czasu działania strona nie podaje, więc system liczy go jak Na Dłoń, do końca twojej tury.*
+
+Źródło: Postać, część „Magia Arkanów”.

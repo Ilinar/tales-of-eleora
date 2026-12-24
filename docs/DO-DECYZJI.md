@@ -22,6 +22,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Niedźwiedzia Łapa**: ramkę „**Zamach** (reakcja)” zapisano jako „**Zamach (reakcja)**”, żeby nie dawała
   przycisku każdemu magowi, który zna słowo; Zamach dostaje cel Przemiany z efektu. Zmiana:
   `content/arkana/projekcje-transformacji/niedzwiedzia-lapa.md`.
+- **Słowa Kontroli po skończonej formule** nie dostają karty z „Nałóż” (karta powstaje po Alokacji); gracz nakłada
+  stan z HUD żetonu. Inna możliwość: rodzaj słowa „poza formułą z kartą” w `module/rules/arkana.mjs`.
+- **Słowa Zaklinania** działają do końca tury rzucającego, jak Na Dłoń; Broń! do usunięcia po przyjętym Ataku.
+  Zmiana: `content/arkana/slowa-zaklinania/`, `slowa-rozkazu/bron.md`.
 - **Wiara, Wzmocnienia po rzucie**: liczbę Wzmocnień i „Nałóż” pokazuje druga karta pod kartą testu. Inna możliwość:
   „Nałóż” na samej karcie testu. Zmiana: `inkantujModlitwe` i `kartaWiary` w `module/walka/wiara.mjs`.
 - **„System nakłada sam” przy Arkanach i Wierze**: karta Wiary (powstaje tylko po udanej Inkantacji) i karta efektów
