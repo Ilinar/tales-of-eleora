@@ -1,15 +1,20 @@
 ---
 typ: archetyp
 nazwa: Czarownik
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
+  # Poziom 4 – Upust Emocji: limit Rozładowania rośnie o 2 (z 2 do 4 punktów Mocy).
   - limit: rozladowanie
     wartosc: 2
     odPoziomu: 4
+  # Poziom 8 – Potężne Rozładowanie: limit Rozładowania rośnie o kolejne 2 (do 6 punktów Mocy).
   - limit: rozladowanie
     wartosc: 2
     odPoziomu: 8
 ---
 Twoją umiejętnością magiczną jest Empatia. Od tego momentu postać może uczyć się Emanacji Mocy (twój poziom Intuicji określa poziom Emanacji, których możesz się uczyć) i otrzymuje dostęp do akcji Skupienie i Wyzwolenie Mocy:
+
+*W Foundry: w panelu Magia na zakładce Bitwa pojawia się sekcja Dzika Magia z Mocą czterech emocji, przyciskami Skupienia przy każdej emocji i przyciskiem „Wyładowanie” (tak system nazywa Wyzwolenie Mocy). W „Ustawieniach magii” wybierz Empatię jako umiejętność dodawaną do Mocy. Emanacje przeciągnij na kartę z kompendium „Dzika Magia” i na liście Emanacji przypisz każdą do poziomu Mocy.*
 
 ## Poziom 1 – Rozładowanie Mocy
 
@@ -26,13 +31,19 @@ Gdy używasz reakcji Rozładowanie, możesz wyzwolić efekt zależny od Rozłado
 
 - **Smutek**: Twój smutek udziela się jednej postaci w zasięgu 3 metrów – zostaje ona Unieruchomiona z Siłą 1 za każdy rozładowany punkt Mocy.
 
+*W Foundry: kliknij „Rozładowanie” na liście reakcji albo w sekcji Dzika Magia. Wybierz emocję i liczbę punktów: system zdejmie Moc, zużyje Reakcję, a karta w czacie poda skutek tej emocji. Skutek zastosuj sam (obrażenia, kości Obrony, ruch albo Unieruchomienie). Gdy żadna emocja nie ma już Mocy, zaklęcie się kończy.*
+
 ## Poziom 2 – Mieszanka Emocji
 
 Możesz skupiać kilka Emocji jednocześnie – w trakcie Wyzwolenia decydujesz, jaką emocję Wyzwolić. Pamiętaj, że dopóki nie Wyzwolisz, nie Rozładujesz bądź nie Oczyścisz wszystkich emocji (całej Mocy w każdej z emocji), inkantacja wciąż trwa, a ty musisz zachować Koncentrację.
 
+*W Foundry: z tą zdolnością okno Skupienia nie ostrzega, gdy inna emocja ma już Moc. Przy Wyładowaniu wybierz Emanację tej emocji, którą chcesz wyzwolić. Zaklęcie trwa, dopóki któraś emocja ma Moc.*
+
 ## Poziom 3 – Wzrost Mocy
 
 Podnieś poziom umiejętności Empatia o jeden Poziom.
+
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 4 – Upust Emocji
 
@@ -45,13 +56,19 @@ Od tej pory możesz Rozładować do 4 punktów Skupionej Mocy w ramach jednej re
 > **Oczyszczenie** (reakcja)
 > Ta reakcja pozwala ci oczyścić umysł z wybranej emocji – cała skumulowana przez ciebie Moc tej emocji znika.
 
+*W Foundry: kliknij „Oczyszczenie” na liście reakcji albo w sekcji Dzika Magia i wybierz emocję. Jej Moc spada do 0 bez Wybuchu Mocy, a system zużyje Reakcję. Gdy żadna emocja nie ma już Mocy, zaklęcie się kończy.*
+
 ## Poziom 6 – Wzrost Mocy
 
 Podnieś poziom umiejętności Empatia o jeden Poziom.
 
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+
 ## Poziom 7 – Świadoma Inkantacja
 
 Gdy wykonujesz akcję Inkantacji, nie prowokujesz Ataku Okazyjnego.
+
+*W Foundry: system nie liczy Ataków Okazyjnych za Inkantację. Przypomnij o tej zdolności MG, gdy przeciwnik chce cię zaatakować w trakcie Inkantacji.*
 
 ## Poziom 8 – Potężne Rozładowanie
 
@@ -63,6 +80,10 @@ Od tej pory możesz Rozładować do 6 punktów Skupionej Mocy w ramach jednej re
 
 Podnieś poziom umiejętności Empatia o jeden Poziom.
 
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+
 ## Poziom 10 – Kontrolowany Wybuch
 
 Zawsze gdy następuje Wybuch Mocy, możesz wylosować wynik dwa razy i wybrać ten, który bardziej ci odpowiada.
+
+*W Foundry: rzut na Wybuch Mocy (przycisk na karcie Zerwania albo „Wybuch Mocy” w sekcji Dzika Magia) losuje z tabeli dwa razy, a każda karta w czacie ma numer losowania. Wybierz jeden wynik i powiedz MG, który.*

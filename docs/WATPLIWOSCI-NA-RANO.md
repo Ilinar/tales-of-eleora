@@ -54,3 +54,11 @@ w `docs/PYTANIA-DO-AUTORA.md`.
 - **Ulubiony Kształt i Intuicyjna Przemiana** obniżają Trudność, a nie poziom słowa (koszt Wzmocnienia bez zmian),
   bo strona mówi o Trudności.
 
+## Czarownik (5.5c)
+
+- Zdolność Mnicha z poziomu 4 nazywa się „Oczyszczenie”, więc system pokazuje Mnichowi przycisk Oczyszczenia
+  Czarownika już od poziomu 4. Nie wiem, czy to ta sama akcja (pytanie 77). Jeśli nie, trzeba zmienić rozpoznawanie
+  zdolności po nazwie w `module/walka/emocje.mjs`.
+- Ramka „Brzmienie Magii” (akcja Wyzwolenia) daje osobny przycisk, który zużywa Akcję; dopisek ostrzega, żeby nie
+  klikać go razem z Wyładowaniem.
+

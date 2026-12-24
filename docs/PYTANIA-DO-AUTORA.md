@@ -489,6 +489,12 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     (Fałszywa Nuta), „Dance Macabre”, „Niekończące się tany” (Lirnik), „Nieunikniona dłoń”; Karcący Atak stoi poza
     ramką, a Upiorne Szepty są w ramce bez nazwy. Przyjęte: opis; brak; Łaska za Interakcję; gracz; do następnej tury;
     1; tak, gracz dopisuje.
+77. **Czarownik i jego typy**: Mnich 4 ma ramkę „Radosna Pomoc” jak poziom 2, a zdolność nazywa się „Oczyszczenie”:
+    jaka ma być nazwa ramki i czy to ta sama akcja co Oczyszczenie Czarownika? Mnich 10: „odzyskujesz 2 punkty
+    Wyładowanej Mocy” której emocji i czy zaklęcie trwa dalej? Wzmocnione Wyzwolenie (Mnich 5): czy znosi limit
+    Intuicji przy przypisaniu? Wulkan Emocji: czy Emanacja złożona to „więcej niż jedna Emocja”? Przeładowanie Mocą:
+    za każdą emocję z Mocą czy za każdy punkt? Duchowe wsparcie: czy 10 m dotyczy też reakcji z Radością? Przyjęte:
+    przycisk Oczyszczenie od Mnicha 4; ręcznie; nie; tak; za emocję; tak.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.
