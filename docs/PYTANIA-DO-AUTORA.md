@@ -416,6 +416,17 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     rozstrzyga MG.
 60. **Dłoń Bryzara** ma na stronie dwie wersje (typ Granatowych Magów: „zwiększa rozmiar dłoni o metr”, lista
     Projekcji: „zwiększa promień wielkość dłoni metr”). Która obowiązuje? Przyjęte: wersja z listy, słowo w słowo.
+61. **Przemiana (Projekcje Transformacji)**: czy kończy ją Zamknięcie, czy tylko Zerwanie („póki zaklęcie nie
+    zostanie zerwane”)? Słowa z „twoje” (Nogi Pumy, Szpony, Chitynowy Pancerz, Skóra Salamandry): zmieniają ciało
+    maga czy cel Alokacji? Przyjęte: efekt bez limitu tur na celu Przemiany, zdejmowany po końcu zaklęcia.
+62. **Rogi Welesa i Ogon Skorpiona**: czy ich Atak Okazyjny zużywa Reakcję i ile obrażeń zadają Rogi bez Wzmocnień?
+    Przyjęte: zużywa Reakcję, obrażenia z broni naturalnej.
+63. **Słowa Wzrostu**: czy Smagnięcie liczy obrażenia za każdy metr? O ile rośnie Trudność Akrobatyki z Gałęzi za
+    Wzmocnienie? Jak długo działa Krzaczasta Zasłona? Kiedy wolno wypowiedzieć Słowa Rozrostu jako Wolne Słowa?
+    Przyjęte: obrażenia za metr; Gałęzie i Rozrost rozlicza MG; Zasłona do końca rundy.
+64. **Urwane i przeklejone opisy**: Chitynowy Pancerz (Wzmocnienie urywa się na „Każde wzmocnienie”), Rozrost
+    (Wzmocnienie „zwiększa obrażenia o 1”, choć słowo nie zadaje obrażeń), Las (Wzmocnienie mówi o „Kolcach”),
+    Żywe Drzewa („Jeśli Trzaśnięcie zada…”), Skóra Salamandry („powoduje, że płoniesz twoje ataki…”).
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.
@@ -648,6 +659,10 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   „przedłuża zwiększa” (Stożek, Szlak, Trójząb, Gwiazda, Fala, Kontrolowana Sfera); „2 metr” (Stożek); „5 pola”
   (Szlak); „długości 3.,” (Fala); „10 projekcje” (Deszcz); „pozwala tworzy” (Ściana iluzji); „wykreowanie grupę”
   (Tłum); „bliską ją osobę” (Bliski); „rozszerzajacej” (Gwiazda). W kompendium są słowo w słowo.
+- **Literówki w Transformacjach i Słowach Wzrostu**: „Rodaj” (Kształt Bestii), „w czasie w czasie”, „uczy
+  nietoperza”, „Ogon jest są traktowane”, „wszystkich obszarze stożka 3 metrowego stożka”, „3 póle”, „Odrzucaja”,
+  „to wszystkich rzutów akrobatyki” (Ogon Kota), „Te słowo” (Słowa Rozrostu), „pozwala wykonać kolejnych ruch” (Żywe
+  Drzewa). W kompendium są słowo w słowo.
 
 ### Księga Bestii
 - **Bloki niezgodne ze wzorami**: Utopiec, Dorosła Kikimora i Królowa Kikimor (pozycje w części „Księga Bestii”).

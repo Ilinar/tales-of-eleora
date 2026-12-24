@@ -14,6 +14,14 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   przeciwnika (Zbrojny, Bestia, Oddział) i Bliski bez efektu w nagłówku, bo system zadałby je od razu; nakłada MG.
 - **Siła Projekcji Pętających** (Sznur, Łańcuch, Pole Łańcuchów, Żywe Łańcuchy) to Trudność Wyzwolenia i punkty życia
   projekcji, nie poziom stanu; Unieruchomienie do Wyzwolenia. Zmiana: pliki `content/arkana/projekcje-petajace/`.
+- **Projekcje Transformacji** działają bez limitu tur na celu Przemiany; gracz zdejmuje efekt po końcu zaklęcia.
+  Gwałtowny Wzrost daje kość do rzutów z Siłą zamiast poziomu Siły (efekt nakładany nie zmienia poziomu atrybutu).
+  Chitynowy Pancerz: +2 Zasłony i Parowania (tarcza 3 przy podstawie 1). Zmiana: `content/arkana/projekcje-transformacji/`.
+- **Nastie** (Walnięcie, Smagnięcie, Trzaśnięcie, Przyciśnięcie, Żywe Drzewa): obrażenia za metr ruchu konaru,
+  gracz wpisuje metry w polu „Ile razy”. Inna możliwość: osobne pole w kodzie. Zmiana: `content/arkana/slowa-wzrostu/`.
+- **Niedźwiedzia Łapa**: ramkę „**Zamach** (reakcja)” zapisano jako „**Zamach (reakcja)**”, żeby nie dawała
+  przycisku każdemu magowi, który zna słowo; Zamach dostaje cel Przemiany z efektu. Zmiana:
+  `content/arkana/projekcje-transformacji/niedzwiedzia-lapa.md`.
 - **Wiara, Wzmocnienia po rzucie**: liczbę Wzmocnień i „Nałóż” pokazuje druga karta pod kartą testu. Inna możliwość:
   „Nałóż” na samej karcie testu. Zmiana: `inkantujModlitwe` i `kartaWiary` w `module/walka/wiara.mjs`.
 - **„System nakłada sam” przy Arkanach i Wierze**: karta Wiary (powstaje tylko po udanej Inkantacji) i karta efektów
