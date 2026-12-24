@@ -1,16 +1,19 @@
 **Przed aktualizacją zrób kopię świata.**
 
-Nowe w tej wersji:
-- **Jeden wygląd całego systemu.** Pergamin, burgundowe tytuły i ramki z karty postaci mają teraz wszystkie okna
-  systemu (test, wybór, podróż, okna magii i obszarów, kreator), paski tytułu okien, wiadomości w czacie, podręcznik
-  w Foundry, okna kompendiów, tabele losowania i cały pasek boczny: czat, tracker walki, katalogi i ustawienia. Wygląd
-  jest taki sam w jasnym i w ciemnym motywie Foundry.
-- **Karta rzutu w czacie** nie ma już podwójnej ramki: pod nazwą postaci przez całą wiadomość biegnie burgundowy pas
-  z tytułem. Szept ma niebieską ramkę, a rzut „na ślepo” przerywaną.
+Poprawki wyglądu z wersji 0.13.0:
+- **Mniej czerwieni.** Części Foundry (pasek boczny, ustawienia, okno kompendium, podręcznik, tabele losowania) mają
+  jasne, kremowe przyciski z burgundowym napisem, a ikony zakładek paska są kremowe. Burgundowa jest tylko otwarta
+  zakładka. Czerwone przyciski zostały na kartach, w oknach systemu, w czacie i w trackerze walki.
+- **Czytelna lista kompendiów.** Nie ma już obrazków Foundry: każde kompendium to wiersz z ikoną i nazwą, a pod nią
+  nazwa pakietu. Okno kompendium ma u góry samą nazwę na pergaminie.
+- **Czytelne foldery** w pasku bocznym i w oknie kompendium: ciemniejszy pergamin i burgundowy napis. Folder z kolorem
+  nadanym przez MG zostaje w tym kolorze z jasnym napisem.
 
-Sprawdźcie, czy wszystkie napisy da się wygodnie przeczytać, szczególnie w trackerze walki, w spisie stron
-podręcznika i w oknach z wieloma polami, przy jasnym i przy ciemnym motywie. Co jest, co sprawdzić i jak zgłaszać
-błędy: [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
+Wersja 0.13.0 dała jeden wygląd całemu systemowi: pergamin, burgundowe tytuły i ramki z karty postaci mają wszystkie
+okna systemu, wiadomości w czacie, podręcznik i pasek boczny, tak samo w jasnym i w ciemnym motywie Foundry.
+
+Sprawdźcie, czy wszystkie napisy da się wygodnie przeczytać, przy jasnym i przy ciemnym motywie. Co jest, co sprawdzić
+i jak zgłaszać błędy: [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
 
 Zmiany z wersji 0.12.0 (cała magia, czas wolny, podróż, test ciągły, Oddanie inicjatywy) są opisane w jej
 wydaniu na GitHubie.

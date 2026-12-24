@@ -9,7 +9,11 @@ Plan: C:\Users\luczy\.claude\plans\co-jest-w-projekcie-radiant-pearl-of-c925c12a
 - Obszary: karta w czacie na początku tury stojącego i przy wejściu, przyciski Nałóż/Zadaj, bez automatu.
 - Usuwamy dopisek „Tekst atutu pochodzi sprzed przebudowy magii” (przebudowa tylko zapowiedziana).
 - Commit po partii, tylko własne pliki (druga sesja pracuje nad wyglądem); bez push i tagu. build-packs tylko główna sesja.
-- Foundry: przed uruchomieniem serwera pytać o licencję.
+- Foundry: licencji używać do woli (zgoda użytkownika 24.12), praca autonomiczna, wątpliwości do DO-DECYZJI i PYTANIA.
 
 ## Wpisy
 - Spis trzech agentów: scratchpad spis/archetypy.md, atuty-plemiona.md, magia-reszta.md (C:\Users\luczy\AppData\Local\Temp\claude\s\289857538429\scratchpad\spis\).
+- Użytkownik (24.12, ok. 11:15): licencji Foundry używać do woli, praca autonomiczna, wątpliwości do list (DO-DECYZJI, PYTANIA). „Wydaj to, co jest” → wydanie 0.13.0 (ec4a55c, tag v0.13.0, Action OK: system.json, system.zip, module.json, module.zip). WYDANIE.md: wygląd.
+- da763f9: dopisek o przebudowie magii usunięty z 58 atutów, PLAN.md, ATUTY-PLAN.md.
+- Wysłani: worker (lista docs/LICZENIE-STAN.md, główne drzewo, tylko ten plik) i worker etapu 3 (obszary, worktree; scalam sam).
+- Użytkownik: następny w kolejce plan „Mniej czerwieni i czytelne kompendia” (~/.claude/plans/ca-y-system-warhammera-jest-velvety-creek-of-ffd43cdd-995b-4a88-8161-6dec1336ac8e.md), po nim wydanie (0.13.1). Wysłany worker (tylko styles/pergamin.css i POSTEPY, Foundry z e2e wyglądu).
