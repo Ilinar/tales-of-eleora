@@ -35,7 +35,7 @@ Możesz uczyć się Wezwań i Litanii – twój poziom Charyzmy określa, jaki p
 > **Gusła **(reakcja)
 > Tej reakcji możesz użyć tylko w odpowiedzi na udaną inkantację Wezwania, aby dodać 1 Wzmocnienie wszystkim dotkniętym nim celom.
 
-*W Foundry: kliknij „Gusła” na liście reakcji. System zużyje Reakcję i pokaże opis w czacie. Na karcie Wezwania zwiększ pole „Ile razy” o 1, zaznacz wszystkie cele i kliknij „Nałóż” jeszcze raz. Ten sam efekt nałożony drugi raz zastępuje poprzedni, więc się nie sumuje.*
+*W Foundry: kliknij „Gusła” na liście reakcji. System zużyje Reakcję i pokaże opis w czacie. Na karcie Wezwania zwiększ pole „Ile razy” o 1, zaznacz wszystkie cele i kliknij „Nałóż” jeszcze raz. Nowy efekt zastąpi poprzedni, więc Wzmocnienia się nie sumują, a obrażenia Wezwania drugi raz nie dochodzą: różnicę obrażeń ze Wzmocnienia MG zadaje ręcznie.*
 
 ## Poziom 3 – Wzrost Mocy
 
@@ -48,7 +48,7 @@ Podnieś poziom umiejętności Blef o jeden Poziom.
 > **Piętno **(reakcja Guseł)
 > Tej reakcji możesz użyć tylko w odpowiedzi na udaną inkantację Wezwania – wybierz jedną postać dotkniętą twoim ostatnim Wezwaniem i dodaj do niego 2 Wzmocnienia.
 
-*W Foundry: kliknij „Piętno” na liście reakcji. System zużyje Reakcję i pokaże opis w czacie. Na karcie Wezwania zwiększ pole „Ile razy” o 2, zaznacz tylko wybraną postać i kliknij „Nałóż” jeszcze raz. Nowy efekt zastąpi poprzedni.*
+*W Foundry: kliknij „Piętno” na liście reakcji. System zużyje Reakcję i pokaże opis w czacie. Na karcie Wezwania zwiększ pole „Ile razy” o 2, zaznacz tylko wybraną postać i kliknij „Nałóż” jeszcze raz. Nowy efekt zastąpi poprzedni, ale obrażenia Wezwania drugi raz nie dochodzą: różnicę obrażeń z dodanych Wzmocnień MG zadaje ręcznie.*
 
 ## Poziom 5 – Guślarski Taniec
 

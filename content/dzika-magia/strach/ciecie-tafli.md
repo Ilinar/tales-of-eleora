@@ -24,6 +24,6 @@ Natychmiast po wyzwoleniu tego zaklęcia możesz wykonać Atak Okazyjny. Ten ata
 
 **Przesycenie:** Każde przesycenie zaklęcia zwiększa obszar ataku o 1 metr.
 
-*W Foundry: kliknij „Nałóż na siebie” na karcie Wyładowania (pole „Ile razy” ma liczbę Wzmocnień), a potem wykonaj Atak Okazyjny z karty postaci: do końca twojej tury przebija on więcej Pancerza. Obszar z Przesyceń rozstrzyga MG.*
+*W Foundry: kliknij „Nałóż na siebie” na karcie Wyładowania (pole „Ile razy” ma liczbę Wzmocnień), a potem wykonaj Atak Okazyjny z karty postaci: do końca twojej tury przebija on więcej Pancerza. Obszar z Przesyceń rozstrzyga MG. Przy ustawieniu świata „System nakłada sam” nie zaznaczaj przed rzutem na Emanację nikogo, bo system nałoży premię na zaznaczone postacie; przeciwnika zaznacz dopiero do Ataku Okazyjnego.*
 
 Źródło: Postać, część „Emanacje”.

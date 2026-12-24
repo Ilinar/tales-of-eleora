@@ -21,6 +21,6 @@ Tworzysz Nić która pęta najbliższą postać w odległości 3 metrów od cieb
 
 **Podniesienie:** Podniesienie powoduje spętanie kolejnej postacie w odległości 3 metrów od ostatniej spętanej postaci.
 
-*W Foundry: „Nałóż” na karcie Wyładowania daje zaznaczonej postaci stan Unieruchomienia z Siłą 3 i 3 więcej za każde Wzmocnienie. Siła to Trudność Wyzwolenia; pilnuje jej MG. Każde Podniesienie (Przesycenie) pęta kolejną postać w odległości 3 metrów od ostatniej: zaznacz ją i kliknij „Nałóż” jeszcze raz. Po udanym Wyzwoleniu usuń efekt z karty celu.*
+*W Foundry: „Nałóż” na karcie Wyładowania daje zaznaczonej postaci stan Unieruchomienia z Siłą 3 i 3 więcej za każde Wzmocnienie. Siła to Trudność Wyzwolenia; pilnuje jej MG. Każde Podniesienie (Przesycenie) pęta kolejną postać w odległości 3 metrów od ostatniej: zaznacz ją i kliknij „Nałóż na zaznaczone”. Ten przycisk jest na karcie tylko wtedy, gdy przy rzucie nikt nie był zaznaczony; inaczej Unieruchomienie nowej postaci MG nakłada ręcznie z HUD żetonu. Po udanym Wyzwoleniu usuń efekt z karty celu.*
 
 Źródło: Postać, część „Emanacje”.

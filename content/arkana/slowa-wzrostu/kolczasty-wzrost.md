@@ -14,6 +14,6 @@ To słowo pozwala stworzyć 3 niezależne Kolce – każdy z nich jest tworzony 
 
 **Wzmocnienie:** Każde wzmocnienie pozwala urosnąć każdemu ze stworzonych Kolców o 3 metry.
 
-*W Foundry: Pola Konarów zaznacz na mapie sam (rysunkiem albo kafelkiem). Postać, na której pole wchodzą Konary, przesuń ręcznie. Test Akrobatyki albo Atletyki o Trudności 2, potrzebny, żeby przejść przez Konary, postać rzuca z karty. Gdy Kolec wejdzie na pole postaci, zaznacz ją i kliknij „Nałóż” na karcie efektów formuły: dostaje 5 Obrażeń Fizycznych. Wzmocnienia tylko wydłużają Kolce, więc pole „Ile razy” niczego tu nie zmienia.*
+*W Foundry: Pola Konarów zaznacz na mapie sam (rysunkiem albo kafelkiem). Postać, na której pole wchodzą Konary, przesuń ręcznie. Test Akrobatyki albo Atletyki o Trudności 2, potrzebny, żeby przejść przez Konary, postać rzuca z karty. Gdy Kolec wejdzie na pole postaci, zaznacz ją i kliknij „Nałóż” na karcie efektów formuły: dostaje 5 Obrażeń Fizycznych. Wzmocnienia tylko wydłużają Kolce.*
 
 Źródło: Postać, część „Magia Arkanów”.

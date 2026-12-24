@@ -14,6 +14,6 @@ To słowo tworzy gałąź zakończoną ostrym kolcem. Tworzysz 3 pola Konarów, 
 
 **Wzmocnienie:** Każde wzmocnienie pozwala stworzyć kolejne 3 pole konarów sąsiadujące z ostatnio stworzonym. Jeśli Wzmacniasz to zaklęcie kilku krotnie twórz pola konarów jedno po drugim, zawsze tak aby nowe pole sąsiadowało ze stworzonym poprzednio, za każdym razem rozpatrz efekt tego słowa.
 
-*W Foundry: Pola Konarów zaznacz na mapie sam (rysunkiem albo kafelkiem). Postać, na której pole wchodzą Konary, przesuń ręcznie. Test Akrobatyki albo Atletyki o Trudności 2, potrzebny, żeby przejść przez Konary, postać rzuca z karty. Gdy Konary wejdą na pole postaci, zaznacz ją i kliknij „Nałóż” na karcie efektów formuły: dostaje 5 Obrażeń Fizycznych. Wzmocnienia dają tylko więcej pól Konarów, więc pole „Ile razy” niczego tu nie zmienia.*
+*W Foundry: Pola Konarów zaznacz na mapie sam (rysunkiem albo kafelkiem). Postać, na której pole wchodzą Konary, przesuń ręcznie. Test Akrobatyki albo Atletyki o Trudności 2, potrzebny, żeby przejść przez Konary, postać rzuca z karty. Gdy Konary wejdą na pole postaci, zaznacz ją i kliknij „Nałóż” na karcie efektów formuły: dostaje 5 Obrażeń Fizycznych. Wzmocnienia dają tylko więcej pól Konarów.*
 
 Źródło: Postać, część „Magia Arkanów”.

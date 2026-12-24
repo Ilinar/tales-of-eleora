@@ -50,8 +50,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Wezwania i Doksologie ze stanami** mają stan bez limitu tur (kończy się według zasad stanu); efekty premii trwają
   do następnej tury rzucającego. Nazwy robocze Litanii bez nazwy i z powtórzoną nazwą są w dopiskach „W Foundry”.
   Zmiana: pliki `content/wiara/`.
-- **Projekcje Formy i obszary Iluzji** nie kładą obszaru na mapie: gracz wyznacza obszar i zaznacza cele przed
-  „Nałóż”. Obszary zaklęć podpina partia 5.5 (`module/walka/obszary.mjs`). Iluzje z obrażeniami na początku tury
+- **Projekcje Formy i Iluzji bez przycisku „Połóż obszar”** (wszystkie poza Wiązką, Falą, Bliskim, Falującą
+  Ziemią, Labiryntem i Ścianą): gracz wyznacza obszar i zaznacza cele przed „Nałóż”. Obszar dopisuje się polem
+  `obszar:` w nagłówku pliku. Iluzje z obrażeniami na początku tury
   przeciwnika (Zbrojny, Bestia, Oddział) i Bliski bez efektu w nagłówku, bo system zadałby je od razu; nakłada MG.
 - **Siła Projekcji Pętających** (Sznur, Łańcuch, Pole Łańcuchów, Żywe Łańcuchy) to Trudność Wyzwolenia i punkty życia
   projekcji, nie poziom stanu; Unieruchomienie do Wyzwolenia. Zmiana: pliki `content/arkana/projekcje-petajace/`.

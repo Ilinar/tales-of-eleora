@@ -65,7 +65,7 @@ Ta inwokacja w swojej podstawowej wersji działa na polach sąsiadujących z ink
 
 Jeśli w poprzedniej turze wykonałeś dwa różne rodzaje Guseł, na początku swojej tury wywołujesz ostatnie Wezwanie.
 
-*W Foundry: na początku tury nałóż ostatnie Wezwanie jeszcze raz przyciskiem „Nałóż na zaznaczone” na jego karcie z poprzedniej tury. Czy padły dwa różne rodzaje Guseł, sprawdzasz sam.*
+*W Foundry: na początku tury nałóż ostatnie Wezwanie jeszcze raz. Karta z poprzedniej tury drugi raz nie zadziała na postać, która już ma z niej efekt, więc pokaż Wezwanie na czacie ikoną „Pokaż na czacie” w sekcji Wiara w panelu Magia, zaznacz cele i kliknij „Nałóż” na nowej karcie. Możesz też poprosić MG, żeby rozliczył Wezwanie ręcznie. Czy padły dwa różne rodzaje Guseł, sprawdzasz sam.*
 
 ## Poziom 6 – Celowy Fałsz
 
@@ -83,7 +83,7 @@ Gdy użyjesz akcji Tańca Śmierci na Unieruchomionych przeciwnikach, Wymuszony 
 
 Zawsze gdy twoje Echo zadziała, dodaj jedno wzmocnienie do wywołanego Wezwania.
 
-*W Foundry: przy Echu zwiększ pole „Ile razy” na karcie Wezwania o 1, zanim klikniesz „Nałóż na zaznaczone”.*
+*W Foundry: przy Echu zwiększ o 1 pole „Ile razy” na nowej karcie Wezwania (opis przy Echu), zanim klikniesz „Nałóż”.*
 
 ## Poziom 9 – Niekończące się tany
 
@@ -95,4 +95,4 @@ Efekty Hipnotycznego Brzmienia i Dance Macabre są dwa razy silniejsze.
 
 Twoje Hipnotyczne Brzmienie i Kojąca Melodia i Dance Macabre Wzmacniają Wezwania tak jak klasyczne Gusła.
 
-*W Foundry: po Hipnotycznym Brzmieniu albo Tańcu Śmierci zwiększ pole „Ile razy” na karcie Wezwania o 1 i nałóż efekt jeszcze raz na wszystkie cele. „Kojącej Melodii” strona nie opisuje: pytanie do autora.*
+*W Foundry: po Hipnotycznym Brzmieniu albo Tańcu Śmierci zwiększ pole „Ile razy” na karcie Wezwania o 1 i nałóż efekt jeszcze raz na wszystkie cele. Nowy efekt zastąpi poprzedni, ale obrażenia Wezwania drugi raz nie dochodzą: różnicę obrażeń ze Wzmocnienia MG zadaje ręcznie. „Kojącej Melodii” strona nie opisuje: pytanie do autora.*

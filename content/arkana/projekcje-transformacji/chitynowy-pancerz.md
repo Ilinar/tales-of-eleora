@@ -21,6 +21,6 @@ Twoje Ciało porasta chitynowy Pancerz dający ci 2 Pancerza i Odporności, pona
 
 **Wzmocnienie:** Każde wzmocnienie
 
-*W Foundry: zaznacz cel Przemiany i kliknij „Nałóż” na karcie efektów formuły: cel ma 2 Pancerza i 2 Odporności więcej, a Zasłonę i Parowanie o 2 wyższe, czyli 3 zamiast 1, jak z tarczą z premią 3. Gdy cel ma tarczę, popraw albo usuń tę premię w efekcie na jego karcie. Strona nie mówi, co daje Wzmocnienie, więc pole „Ile razy” niczego nie zmienia. Efekt nie ma limitu tur: usuń go z karty celu, gdy zaklęcie się skończy.*
+*W Foundry: zaznacz cel Przemiany i kliknij „Nałóż” na karcie efektów formuły: cel ma 2 Pancerza i 2 Odporności więcej, a Zasłonę i Parowanie o 2 wyższe, czyli 3 zamiast 1, jak z tarczą z premią 3. Gdy cel ma tarczę, popraw albo usuń tę premię w efekcie na jego karcie. Strona nie mówi, co daje Wzmocnienie. Efekt nie ma limitu tur: usuń go z karty celu, gdy zaklęcie się skończy.*
 
 Źródło: Postać, część „Magia Arkanów”.

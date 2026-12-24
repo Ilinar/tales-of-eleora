@@ -24,6 +24,6 @@ Natychmiast po wyzwoleniu tego zaklęcia możesz wykonać Atak Okazyjny. Ten ata
 
 **Przesycenie:** Każde przesycenie zaklęcia zwiększa obszar ataku o 1 metr.
 
-*W Foundry: kliknij „Nałóż na siebie” na karcie Wyładowania (pole „Ile razy” ma liczbę Wzmocnień), a potem wykonaj Atak Okazyjny z karty postaci. Do końca twojej tury Atak Okazyjny zadaje 1 obrażenie więcej i 2 więcej za każde Wzmocnienie. Gdy zada co najmniej 5 obrażeń Ogłuszających, nałóż przeciwnikowi ręcznie Oszołomienie (Ogłuszenie z opisu system traktuje jak Oszołomienie). Dodatkowe obrażenia mają typ broni; strona mówi o Ogłuszających, więc przy broni zadającej Fizyczne rozlicz to z MG. Obszar z Przesyceń rozstrzyga MG.*
+*W Foundry: kliknij „Nałóż na siebie” na karcie Wyładowania (pole „Ile razy” ma liczbę Wzmocnień), a potem wykonaj Atak Okazyjny z karty postaci. Do końca twojej tury Atak Okazyjny zadaje 1 obrażenie więcej i 2 więcej za każde Wzmocnienie. Gdy zada co najmniej 5 obrażeń Ogłuszających, nałóż przeciwnikowi ręcznie Oszołomienie (Ogłuszenie z opisu system traktuje jak Oszołomienie). Dodatkowe obrażenia mają typ broni; strona mówi o Ogłuszających, więc przy broni zadającej Fizyczne rozlicz to z MG. Obszar z Przesyceń rozstrzyga MG. Przy ustawieniu świata „System nakłada sam” nie zaznaczaj przed rzutem na Emanację nikogo, bo system nałoży premię na zaznaczone postacie; przeciwnika zaznacz dopiero do Ataku Okazyjnego.*
 
 Źródło: Postać, część „Emanacje”.

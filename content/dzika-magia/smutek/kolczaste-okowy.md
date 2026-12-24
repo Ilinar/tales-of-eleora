@@ -11,6 +11,6 @@ Postacie w obszarze zaklęcia oblekają kolczaste łańcuchy, za każdy metry kt
 
 **Przesycenie:** Za każde Przesycenie zwiększa obszar działania zaklęcia o 2 metry.
 
-*W Foundry: emanacja nie ma efektu do nałożenia. Za każdy metr ruchu opleciony postaci albo twój pozostałe postacie dostają 1 nieuniknione Obrażenie Fizyczne; rozlicza to MG. Zaklęcie trwa, dopóki cel się nie wyzwoli (Trudność Wyzwolenia 5 i 1 więcej za każde Wzmocnienie).*
+*W Foundry: emanacja nie ma efektu do nałożenia. Za każdy metr, o który przesunie się opleciona postać albo ty, pozostałe postacie dostają 1 nieuniknione Obrażenie Fizyczne; rozlicza to MG. Zaklęcie trwa, dopóki cel się nie wyzwoli (Trudność Wyzwolenia 5 i 1 więcej za każde Wzmocnienie).*
 
 Źródło: Postać, część „Emanacje”.

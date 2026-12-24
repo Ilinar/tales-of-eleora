@@ -21,6 +21,6 @@ Wszelkie Obrażenia zadawane przez zaklęcia i penetracje Pancerza lub Odpornoś
 
 **Wzmocnienie:** Każde Wzmocnienie powoduje premię jednej kostki do wszystkich Ataków w turze.
 
-*W Foundry: na karcie efektów kliknij „Nałóż na siebie” przy Na Dłoń: do końca twojej tury masz kość więcej do każdego Ataku za każde Wzmocnienie (pole „Ile razy”). Atak, który wyzwala zaklęcie, wykonaj z karty postaci. Obrażenia zaklęcia nałóż na trafiony cel przyciskiem „Nałóż” przy Intencji; łączenie ich z obrażeniami ataku i przebicia rozlicza gracz z MG.*
+*W Foundry: na karcie efektów kliknij „Nałóż na siebie” przy Na Dłoń: do końca twojej tury masz kość więcej do każdego Ataku za każde Wzmocnienie (pole „Ile razy”). Atak, który wyzwala zaklęcie, wykonaj z karty postaci. Obrażenia zaklęcia nałóż na trafiony cel przyciskiem „Nałóż” przy Intencji; łączenie ich z obrażeniami ataku i przebicia rozlicza gracz z MG. Przy ustawieniu świata „System nakłada sam” nie zaznaczaj przed rzutem nikogo, bo system nałoży efekty formuły na zaznaczone postacie; trafiony cel zaznacz dopiero przed kliknięciem „Nałóż” przy Intencji.*
 
 Źródło: Postać, część „Magia Arkanów”.

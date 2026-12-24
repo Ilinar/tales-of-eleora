@@ -19,6 +19,6 @@ Otrzymujesz premię 1 kostki do ataku.
 
 **Wzmocnienie:** Każe Wzmocnienie zwiększa premię o 1.
 
-*W Foundry: to Wolne Słowo nie zajmuje miejsca w formule. Słowa Zaklinania działają tylko w Formule Zaklinającej, a każde z nich wolno wypowiedzieć raz w formule; tego system nie sprawdza. Na karcie efektów formuły kliknij „Nałóż na siebie” przy Wyważeniu: masz kość więcej do Ataku i jeszcze jedną za każde Wzmocnienie (pole „Ile razy”). Czasu działania strona nie podaje, więc system liczy go jak Na Dłoń, do końca twojej tury.*
+*W Foundry: to Wolne Słowo nie zajmuje miejsca w formule. Słowa Zaklinania działają tylko w Formule Zaklinającej, a każde z nich wolno wypowiedzieć raz w formule; tego system nie sprawdza. Na karcie efektów formuły kliknij „Nałóż na siebie” przy Wyważeniu: masz kość więcej do Ataku i jeszcze jedną za każde Wzmocnienie (pole „Ile razy”). Czasu działania strona nie podaje, więc system liczy go jak Na Dłoń, do końca twojej tury. Przy ustawieniu świata „System nakłada sam” nie zaznaczaj przed rzutem nikogo, bo system nałoży efekt na zaznaczone postacie.*
 
 Źródło: Postać, część „Magia Arkanów”.

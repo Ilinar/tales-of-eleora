@@ -21,6 +21,6 @@ To zaklęcie służy do niszczenia przedmiotów, pozwala zadać 3 obrażenia dow
 
 **Przesycenie:** Każde przesycenie zaklęcia zwiększa obszar zaklęcia o 1 metr w wybranym kierunku.
 
-*W Foundry: „Nałóż” na karcie Wyładowania zadaje obrażenia zaznaczonemu przedmiotowi z pominięciem Pancerza, a pole „Ile razy” ma liczbę Wzmocnień. Działa tylko na przedmiot, który ma w Foundry żeton albo kartę; inne przedmioty rozlicza MG. Strona nie podaje typu obrażeń, więc wpis zadaje Fizyczne.*
+*W Foundry: „Nałóż” na karcie Wyładowania zadaje obrażenia zaznaczonemu przedmiotowi z pominięciem Pancerza, a pole „Ile razy” ma liczbę Wzmocnień. Działa tylko na przedmiot postawiony na mapie jako żeton postaci; inne przedmioty rozlicza MG. Strona nie podaje typu obrażeń, więc wpis zadaje Fizyczne.*
 
 Źródło: Postać, część „Emanacje”.

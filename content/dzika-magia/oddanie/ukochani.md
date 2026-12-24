@@ -8,6 +8,7 @@ wymaganaMoc:
   strach: 2
   radosc: 2
 # Ukochani: Rozproszenie dla postaci, która zaczyna turę obok Ukochanego (bez limitu tur, znika przy następnym ataku na nią).
+# „Nałóż” daje je postaci pierwszy raz, kolejne nakłada MG.
 czasowy:
   tury: 0
   stany:
@@ -20,6 +21,6 @@ Cienie są traktowani jako twoi sojusznicy gdy rozliczasz flankę lub Osaczenie.
 
 **Przesycenie:** Każde Przesycenie zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: Ukochanych postaw na mapie jako żetony. Gdy postać zaczyna turę obok Ukochanego, zaznacz ją i kliknij „Nałóż” na karcie Wyładowania: dostaje Rozproszenie, które znika samo przy następnym ataku na nią. Flankę, Osaczenie, Obronę Cieni ze Wzmocnień i ich zniknięcie po trafieniu rozstrzyga MG. Trudności oszacowania, czy postać jest prawdziwa, i dłuższego czasu działania ze Wzmocnień też pilnuje MG, a obszar z Przesyceń zaznacza gracz.*
+*W Foundry: Ukochanych postaw na mapie jako żetony. Gdy postać pierwszy raz zaczyna turę obok Ukochanego, zaznacz ją i kliknij „Nałóż” na karcie Wyładowania: dostaje Rozproszenie, które znika samo przy następnym ataku na nią. Przycisk działa na każdą postać raz, więc gdy ta postać znów zacznie turę obok Ukochanego, Rozproszenie daje jej MG z HUD żetonu. Flankę, Osaczenie, Obronę Cieni ze Wzmocnień i ich zniknięcie po trafieniu rozstrzyga MG. Trudności oszacowania, czy postać jest prawdziwa, i dłuższego czasu działania ze Wzmocnień też pilnuje MG, a obszar z Przesyceń zaznacza gracz.*
 
 Źródło: Postać, część „Emanacje”.

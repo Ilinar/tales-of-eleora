@@ -20,6 +20,6 @@ Efekty Wezwań i Doksologii w tej Inwokacji działają tylko na sojuszników cza
 
 **Wzmocnienie:** Każde wzmocnienie tej Inwokacji zwiększa o 1 Obronę postaci dotkniętych jej Wezwaniami.
 
-*W Foundry: Po udanej Inkantacji panel Magia pokazuje trwającą Litanię i liczbę Wzmocnień, a karta Inwokacji ma przycisk „Połóż obszar”: aura o promieniu 1 metra (pola sąsiadujące) idzie razem z twoim żetonem, a postacie w niej staną się celami. Gdy Inwokacja ma Wzmocnienia, odznacz przeciwników i kliknij „Nałóż” na karcie Inwokacji: ich Obrona rośnie o 1 za każde Wzmocnienie (pole „Ile razy”). Sojusznika, który wejdzie w obszar później, zaznacz i kliknij „Nałóż na zaznaczone”. Po końcu Litanii usuń efekt z kart. Wezwania tej Inwokacji nakładaj tylko na sojuszników.*
+*W Foundry: Po udanej Inkantacji panel Magia pokazuje trwającą Litanię i liczbę Wzmocnień, a karta Inwokacji ma przycisk „Połóż obszar”: aura o promieniu 1 metra (pola sąsiadujące) idzie razem z twoim żetonem, a postacie w niej staną się celami. Gdy Inwokacja ma Wzmocnienia, odznacz przeciwników i kliknij „Nałóż” na karcie Inwokacji: ich Obrona rośnie o 1 za każde Wzmocnienie (pole „Ile razy”). Sojusznika, który wejdzie w obszar później, zaznacz i kliknij „Nałóż na zaznaczone”. Po końcu Litanii usuń efekt z kart. Wezwania tej Inwokacji nakładaj tylko na sojuszników. Przy ustawieniu świata „System nakłada sam” zaznacz przed Inkantacją tylko sojuszników albo nikogo, bo system nałoży premię na zaznaczone postacie.*
 
 Źródło: Postać, typ Kapelan.

@@ -98,4 +98,4 @@ Za każde 3 postacie dotknięte twoimi Szeptami twoje Wezwania otrzymują 1 darm
 
 Na początku twojej tury ponawia się efekt twojego ostatniego Wezwania użytego w poprzedniej turze.
 
-*W Foundry: na początku tury nałóż ostatnie Wezwanie z poprzedniej tury jeszcze raz przyciskiem „Nałóż na zaznaczone” na jego karcie w czacie.*
+*W Foundry: na początku tury nałóż ostatnie Wezwanie z poprzedniej tury jeszcze raz. Jego stara karta w czacie drugi raz nie zadziała na postać, która już ma z niej efekt, więc pokaż Wezwanie na czacie ikoną „Pokaż na czacie” w sekcji Wiara w panelu Magia, zaznacz cele i kliknij „Nałóż” na nowej karcie. Możesz też poprosić MG, żeby rozliczył Wezwanie ręcznie.*

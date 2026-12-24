@@ -7,7 +7,7 @@ poziom: 4
 wymaganaMoc:
   gniew: 2
   smutek: 2
-# Popiół: 3 obrażenia Ogłuszające (w systemie typ obuchowe); „Nałóż” klikasz, gdy postać zaczyna turę w obszarze.
+# Popiół: 3 obrażenia Ogłuszające (w systemie typ obuchowe); „Nałóż” to pierwsza tura postaci w obszarze, kolejne rozlicza MG.
 czasowy:
   obrazenia:
     - typ: obuchowe
@@ -19,6 +19,6 @@ Twoja Pogarda przybiera postać wybuchu gęstego popiołu który opada na wszyst
 
 **Podniesienie:** Każde wzmocnienie zwiększa zasięg zaklęcia o 2 metr.
 
-*W Foundry: gdy postać zaczyna turę w obszarze zaklęcia, zaznacz ją i kliknij „Nałóż” na karcie Wyładowania: dostaje 3 obrażenia Ogłuszające. Ciemność w obszarze zaznacza MG. Wyższy poziom Ciemności i większy zasięg zaklęcia stosuje MG; strona zamieniła w ich opisach słowa „wzmocnienie” i „podniesienie” (pytanie do autora).*
+*W Foundry: gdy postać pierwszy raz zaczyna turę w obszarze zaklęcia, zaznacz ją i kliknij „Nałóż” na karcie Wyładowania: dostaje 3 obrażenia Ogłuszające. Przycisk działa na każdą postać raz, więc w kolejnych turach te obrażenia rozlicza na karcie postaci MG. Ciemność w obszarze zaznacza MG. Wyższy poziom Ciemności i większy zasięg zaklęcia stosuje MG; strona zamieniła w ich opisach słowa „wzmocnienie” i „podniesienie” (pytanie do autora).*
 
 Źródło: Postać, część „Emanacje”.

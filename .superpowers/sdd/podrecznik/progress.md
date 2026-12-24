@@ -105,3 +105,5 @@
 - Poprawki przeglądu kodu etapu 5 (1–4) w commicie; 5 i 6 do WATPLIWOSCI.
 - Przegląd treści etapu 5: teksty 440/440 zgodne ze stroną; 3 średnie (wielokrotne Nałóż na tę samą postać w ~15 dopiskach, Nałóż na siebie przy nakładaniu samoczynnym, Prześladowca bez Oszołomienia) + drobne. Decyzja: poprawiam dopiski (wzór Drzazgi), nie kod — worker w toku.
 - 4.10c (Przyjęcie) i 4.10d (Przedłużenie Pięści, W drzazgi!) gotowe, 603 testy, commit poniżej.
+- Worker 4.10: wysłane 4.10e i 4.10f.
+- Dopiski magii po przeglądzie treści: 35 plików + DO-DECYZJI, commit poniżej. Pnącza Krwawnicy zostały (format nie pozwala).
