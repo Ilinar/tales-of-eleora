@@ -457,6 +457,15 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     jest prawdziwa? Prześladowca: stanu „Ogłuszona” nie ma (Oszołomienie?). Wywyższenie, Działaj!, Wyostrzenie
     Zmysłów: Przesycenie zwiększa obszar zaklęcia, które ma jeden cel. Wiele Emanacji nie podaje czasu (Nosiciel,
     Trujące Błota, Ruchome Piaski, Zemsta, Dominacja ciała). Przyjęte: rozstrzyga nagłówek; stany do Wyzwolenia.
+71. **Emanacje podstawowe**: jaki jest czas podstawowy Zaklęć Umysłu, których Wzmocnienie „wydłuża czas działania
+    o 1 Turę”, skoro trwają do Wyzwolenia? Co znaczy „poziom Unieruchomienia” we Wzmocnieniu Emanacji bez
+    Unieruchomienia (Ociężałość, Uziemienie, Rozrzewnienie, Gorycz, Uścisk, Roztargnienie)? Pęta Smutku urywa się na
+    „test Hartu, nie”. Bezpieczna Przystań: Zręczność czy Zwinność? Pewność: o ile rośnie Hart? Pęknięcie: jaką karę
+    zwiększa Wzmocnienie? Grzmot: „Ogłuszy” to Oszołomienie? Szpony Śmierci i Raróg: jaki typ obrażeń? Tuba: co
+    znaczy Przesycenie „dotykając również postaci w obszarze”? Przesycenie z „Każde wzmocnienie” i Wzmocnienie
+    z „Podniesienie” (Dotyk Śmierci, Rzeka Ognia, Fala, Woda, Zmrożenie, Ślizg i inne): co rośnie od czego? Brak
+    Wzmocnienia u 12 Emanacji (m.in. Dotyk Śmierci, Raróg, Kraken), brak Przesycenia u Lekkości. Przyjęte: do
+    Wyzwolenia; pomijamy; Trudność 4; Zręczność i Hart +1; 1; pomijamy; Oszołomienie; Fizyczne; rozstrzyga nagłówek.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.
@@ -716,6 +725,13 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   (Przypływ Adrenaliny); „połóż na jeden znacznik” (Trema); „powoduje wydłuża” (Odpady); „spętanie kolejnej
   postacie”; „4 Igieł”, „2 punkt obrażeń”, „3 punkt Zatrucia”, „5 obrażenia Ogłuszające”, „6 Obrażenia Fizyczne”,
   „2 metr”; „Emanujesz potężna ilość” (Hańba); „zniknąć z oczy”; „ziemie” (Zgniecenie). W kompendium są słowo w słowo.
+- **Literówki w Emanacjach podstawowych**: Gniew: „Wpywu” (Wrzenie), „o 3..” (Trzask), „będzie zada”, „Popali”,
+  „na wszystkim postacią … polom”, „Każe wzmocnienie”, „obrażenia 4”, „5 punkt”, „nakładasz 3 Podpalasz”, „W twoje
+  dłoni”, „4 Obrażeń”, „pole na który”, „8 Obrażenia”, „zwiększa o zasięg”. Smutek: „poruszone zewnętrzne
+  działania”, „za każdy metry”, „w Obszarze”. Strach: „pozwala Zmraża”, „Zręcznosć”, „dodaj 3 ich Obrony”,
+  „odepchnięcia 4 2 metry”, „2 kostkę”, „penetracje”, „Do póki”, „o 5 metry”, „reakcje Ucieczki”. Radość: „premię
+  odległość”, „Rodzaj: Światła”, „1 kostek”, „obszar długość”, „zakończ się”, „Biegnące się”, „mogą … mogą”.
+  W kompendium są słowo w słowo.
 
 ### Księga Bestii
 - **Bloki niezgodne ze wzorami**: Utopiec, Dorosła Kikimora i Królowa Kikimor (pozycje w części „Księga Bestii”).

@@ -1,0 +1,29 @@
+---
+# Emanacja ze strony zasad. Szkielet z narzędzia magia-ze-strony: dopisz efekty w polu „czasowy”.
+typ: emanacja
+nazwa: Płomienny Zamach
+rodzajZaklecia: wplywu
+poziom: 2
+# Płomienny Zamach: do końca tury rzucającego jego Atak Okazyjny zadaje 1 obrażenie więcej i 1 więcej za każde
+# Wzmocnienie. Nakłada się na siebie. Podpalenie trafionego nakłada gracz (stan w efekcie na siebie nie działa).
+czasowy:
+  tury: 1
+  koniec: turaUzywajacego
+  efekty:
+    - bron: obrazenia
+      wartosc: 1
+      atak: okazyjny
+    - bron: obrazenia
+      wartosc: 1
+      rosnie: true
+      atak: okazyjny
+---
+Natychmiast po wyzwoleniu tego zaklęcia możesz wykonać Atak Okazyjny. Ten atak będzie zada dodatkowy punkt Obrażeń Fizycznych i Popali trafionego przeciwnika.
+
+**Wzmocnienie:** Każde wzmocnienie zaklęcia zwiększa obrażenia od ataku i poziom Podpalenia o 1.
+
+**Przesycenie:** Każde przesycenie zaklęcia zwiększa obszar ataku o 1 metr.
+
+*W Foundry: kliknij „Nałóż na siebie” na karcie Wyładowania (pole „Ile razy” ma liczbę Wzmocnień), a potem wykonaj Atak Okazyjny z karty postaci. Do końca twojej tury Atak Okazyjny zadaje 1 obrażenie więcej i 1 więcej za każde Wzmocnienie. Trafionemu przeciwnikowi nałóż ręcznie Podpalenie poziomu 1 i 1 poziom więcej za każde Wzmocnienie. Dodatkowe obrażenia mają typ broni. Obszar z Przesyceń rozstrzyga MG.*
+
+Źródło: Postać, część „Emanacje”.
