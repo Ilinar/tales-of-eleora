@@ -4,7 +4,7 @@ import {
   pasujeZawezenie, efektyZaklecia, wierszeInkantacji, darmoweZWierszy, zachowujeKoncentracje, obnizkaPoziomu, poziomPoObnizce, obszarZaklecia
 } from "../module/rules/magia-zdolnosci.mjs";
 import { limitRozladowania } from "../module/rules/emocje.mjs";
-import { przedmiotyPoziomow } from "../module/rules/rozwoj.mjs";
+import { przedmiotyPoziomow, naprawDanePrzedmiotow } from "../module/rules/rozwoj.mjs";
 import { maZawsze, maNaPoziom, maZawezenieZaklec, efektStaly, MAGIA } from "../module/config.mjs";
 import { maSytuacje } from "../module/rules/atuty.mjs";
 import { bezLiczby } from "../module/rules/efekty-czasowe.mjs";
@@ -105,6 +105,15 @@ test("przedmioty z poziomu: tylko z osiągniętych poziomów, raz na klucz, z in
     { klucz: "Wolni Magowie:1:Podstawowa Formuła", nazwa: "Podstawowa Formuła", posiada: true }
   ]);
   assert.deepEqual(przedmiotyPoziomow([{ archetyp: mag, typ: null, poziom: 3 }], { dane: ["Mag:1:Podstawowa Formuła"] }).map(p => p.nazwa), ["Coś"]);
+});
+
+test("naprawa flagi: zdejmuje klucz przedmiotu, który zastąpiła zdolność o tej samej nazwie", () => {
+  const dane = ["Granatowy Mag:2:Formuła Bryzara", "Mag:1:Podstawowa Formuła", "Mag:3:Usunięta"];
+  const przedmioty = [
+    { type: "zdolnosc", name: "Formuła Bryzara" },
+    { type: "zdolnosc", name: "Podstawowa Formuła" }, { type: "formula", name: "Podstawowa Formuła" }
+  ];
+  assert.deepEqual(naprawDanePrzedmiotow(dane, przedmioty), ["Mag:1:Podstawowa Formuła", "Mag:3:Usunięta"]);
 });
 
 test("plik: inkantacja z zawężeniem, przedmioty z poziomu i obszar zaklęcia; złe pola dają błąd po polsku", () => {

@@ -27,7 +27,7 @@ import { kompendium } from "../kompendia.mjs";
 import {
   FLAGA_POWTORZONE, powtorzoneStartowe, opcjePowtorzonej, rozstrzygnijPowtorzona, cofnijPowtorzona, zamianyDoCofniecia
 } from "../rules/rozwoj.mjs";
-import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie, grupaCechy, okrzykiZAtutow, przedmiotyPoziomow } from "../rules/rozwoj.mjs";
+import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie, grupaCechy, okrzykiZAtutow, przedmiotyPoziomow, naprawDanePrzedmiotow } from "../rules/rozwoj.mjs";
 import { pasujeDoFrazy } from "../rules/lista.mjs";
 import { czekajaceWybory, kluczWyboru, znacznikPoczatku, flagaPoczatku } from "../rules/plemie.mjs";
 import {
@@ -208,9 +208,15 @@ const FLAGA_PRZEDMIOTOW_POZIOMU = "przedmiotyPoziomow";
  * uzgadnianiu kolejna próba.
  */
 async function uzgodnijPrzedmiotyPoziomow(aktor) {
-  const dane = aktor.getFlag(SYSTEM_ID, FLAGA_PRZEDMIOTOW_POZIOMU) ?? [];
-  const lista = przedmiotyPoziomow(archetypyPostaci(aktor), { dane, posiadane: aktor.items.map(i => i.name) });
-  if (!lista.length) return;
+  const zapisane = aktor.getFlag(SYSTEM_ID, FLAGA_PRZEDMIOTOW_POZIOMU) ?? [];
+  const dane = naprawDanePrzedmiotow(zapisane, aktor.items.contents);
+  // Zdolność poziomu nosi czasem nazwę przyznawanego przedmiotu („Formuła Bryzara”), więc się nie liczy.
+  const posiadane = aktor.items.filter(i => i.type !== "zdolnosc").map(i => i.name);
+  const lista = przedmiotyPoziomow(archetypyPostaci(aktor), { dane, posiadane });
+  if (!lista.length) {
+    if (dane.length !== zapisane.length) await aktor.setFlag(SYSTEM_ID, FLAGA_PRZEDMIOTOW_POZIOMU, dane);
+    return;
+  }
   const nowe = [], dodane = [], brak = [];
   const nazwy = new Set();
   for (const p of lista) {

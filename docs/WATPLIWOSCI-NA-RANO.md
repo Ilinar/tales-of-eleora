@@ -78,3 +78,20 @@ w `docs/PYTANIA-DO-AUTORA.md`.
 - **Słowo Żywiołu jako Intencja** (Intencja Żywiołu): system uznaje Słowo Żywiołu zawsze za Wolne Słowo, więc w formule
   zamiast Intencji zerwie zaklęcie. Wymaga kodu w `ocenSlowo` (`module/rules/arkana.mjs`).
 
+
+## Przegląd kodu etapu 5
+
+Poprawione: przedmioty z poziomów (formuły i Inwokacje) nie powstawały, gdy zdolność poziomu miała tę samą nazwę,
+np. „Formuła Bryzara”; postacie, którym przez to przepadły, dostaną je przy następnym uzgodnieniu archetypu.
+Koncentracja nie spada już na stałe po Słowie spoza formuły, Skupieniu bez sukcesu i nieudanej Pieśni, gdy nic nie
+trwa. Karta pokazuje te same Wzmocnienia Emanacji złożonej co rzut. Słowo, które zrywa inne zaklęcie, daje jedną
+kartę Zerwania, a nie dwie.
+
+Zostało do decyzji:
+- **Pierwsze słowo nie na swoim miejscu.** Gdy nic nie trwa, a gracz zaczyna formułę słowem z innego miejsca, system
+  daje kartę Zerwania z obrażeniami. Inna możliwość: samo ostrzeżenie. Zmiana: koniec `inkantujSlowo`,
+  `module/walka/arkana.mjs`.
+- **Okno testu otwarte długo.** Gdy w tym czasie MG skończy turę i zaklęcie się zerwie, rzut dopisze krok do starego
+  stanu. Zdarza się rzadko, więc zostawiłem.
+- **Wybuch Mocy dwa razy.** Rzucony Wybuch zamienia się w napis, ale gdy MG i gracz klikną w tej samej chwili, powstaną
+  dwa rzuty. Zostawiłem, bo to rzadkie, a usunięcie drugiego rzutu z czatu jest łatwe.

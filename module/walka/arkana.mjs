@@ -163,7 +163,8 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
   const s = aktor.system;
   const zmiany = { ...kosztInkantacji(s, koszt) };
   if (gesty) zmiany["system.magia.gestyGotowe"] = false;
-  else if (!opcje.zachowaj) zmiany["system.magia.koncentracjaMod"] = s.magia.koncentracjaMod - MAGIA.spadekZaInkantacje;
+  // Słowo spoza formuły, gdy nic nie trwa, to zaklęcie, które od razu się kończy: Koncentracja nie spada.
+  else if (!opcje.zachowaj && !(poza && !s.magia.inkantacja?.forma)) zmiany["system.magia.koncentracjaMod"] = s.magia.koncentracjaMod - MAGIA.spadekZaInkantacje;
   let stan = null;
   if (poza) {
     if (s.magia.inkantacja?.forma) zmiany["system.magia.inkantacja.wTurze"] = true;
@@ -178,7 +179,8 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
   // Nieudane słowo i tak działa; rzucający dostaje obrażenia za brakujące sukcesy (w sporze: do wyniku Obrony).
   if (!spor && !zdany) await kartaObrazenZaBrak(aktor, item.name, obrazeniaZaPorazke(sukcesy, trudnosc));
   if (z.odchylenie) await kartaOdchylenia(aktor, item, { spor, sukcesy, trudnosc, k8: k8.total });
-  if (ocena.wynik === "poza") return zerwijZaklecie(aktor, "kolejnosc", { forma: "arkana" }).then(() => wynik);
+  // Inne zaklęcie już zerwało to słowo (wyżej), więc druga karta Zerwania nie powstaje.
+  if (ocena.wynik === "poza") return inne ? wynik : zerwijZaklecie(aktor, "kolejnosc", { forma: "arkana" }).then(() => wynik);
   if (poza || !stan) return wynik;
 
   const karta = kartaWyzwolenia(daneFormuly(formula), stan.kroki, { karta: stan.karta ?? 0, koniec: ocena.koniec });

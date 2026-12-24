@@ -69,6 +69,16 @@ async function zaplac(aktor, { koszt, zachowaj = false, gesty = false, inne = ""
   await aktor.update(zmiany);
 }
 
+/**
+ * Inkantacja, po której nic nie trwa (Skupienie bez sukcesu, nieudana Pieśń bez Mocy): Koncentracja, którą zabrało
+ * `zaplac`, wraca, bo bez trwającego zaklęcia nic by jej potem nie przywróciło.
+ */
+function oddajKoncentracje(aktor, { zachowaj, gesty }) {
+  const m = aktor.system.magia;
+  if (zachowaj || gesty || m.inkantacja?.forma) return {};
+  return { "system.magia.koncentracjaMod": m.koncentracjaMod + MAGIA.spadekZaInkantacje };
+}
+
 /** Stan Inkantacji po kroku Dzikiej Magii: krok dopisany do trwającego zaklęcia albo nowe zaklęcie „Dzika Magia”. */
 function inkantacjaPoKroku(aktor, krok) {
   const teraz = aktor.system.magia.inkantacja;
@@ -109,6 +119,7 @@ export async function skupienieMocy(aktor, emocja, { szybki = false, koszt = "ak
   const zmiany = { "system.magia.emocje": r.emocje };
   // Bez sukcesów nic się nie skupia, więc zaklęcie się nie zaczyna (trwające dostaje krok, bo była Inkantacja).
   if (czySkupiona(r.emocje)) zmiany["system.magia.inkantacja"] = inkantacjaPoKroku(aktor, krok);
+  else Object.assign(zmiany, oddajKoncentracje(aktor, { zachowaj: opcje.zachowaj, gesty }));
   await aktor.update(zmiany);
   await naCzat(`<p>${esc(F("EL.Emocje.kartaSkupienia", { nazwa: aktor.name, emocja: nazwaEmocji(emocja), ile: r.dodane, razem: r.razem }))}</p>`, { aktor });
   return wynik;
@@ -165,6 +176,7 @@ export async function inkantujPiesn(aktor, item, { szybki = false, koszt = "akcj
   const zmiany = { "system.magia.emocje": emocje };
   // Jak przy Skupieniu: nieudana Pieśń nie zaczyna zaklęcia, a trwające dostaje krok, bo była Inkantacja.
   if (czySkupiona(emocje)) zmiany["system.magia.inkantacja"] = inkantacjaPoKroku(aktor, krok);
+  else Object.assign(zmiany, oddajKoncentracje(aktor, { zachowaj: opcje.zachowaj, gesty }));
   await aktor.update(zmiany);
   if (!r.udana) {
     await naCzat(`<p>${esc(F("EL.Piesn.kartaNieudanej", { nazwa: aktor.name, piesn: item.name }))}</p>`, { aktor });
@@ -444,7 +456,7 @@ export function daneSekcjiEmocji(aktor) {
         id: i.id, name: i.name, img: i.img, poziom: i.system.poziom, przypisany,
         emocja: EMOCJE[i.system.emocja] ? `EL.Emocje.${i.system.emocja}` : "",
         wymagania: napisWymagan(i),
-        wzmocnienia: przypisany - i.system.poziom,
+        wzmocnienia: przypisany - poziomBazowy(i.system),
         // Przypisany poziom zostaje na liście, także gdy Intuicja potem spadła.
         opcje: [...new Set([...poziomyPrzypisania(poziomBazowy(i.system), intuicja), przypisany])].sort((a, b) => a - b)
           .map(p => ({ wartosc: p, wybrane: p === przypisany })),

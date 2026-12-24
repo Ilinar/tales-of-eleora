@@ -302,7 +302,7 @@ export function oczekiwaneZdolnosci(archetypy, bezNazwy = numer => `Poziom ${num
  * ręcznie nie wraca.
  * @param {{archetyp: object|null, typ: object|null, poziom: number}[]} archetypy  z `archetypyPostaci`
  * @param {{dane?: string[], posiadane?: string[]}} [o]  `dane`: klucze już danych przedmiotów (flaga postaci);
- *   `posiadane`: nazwy przedmiotów postaci
+ *   `posiadane`: nazwy przedmiotów postaci bez zdolności (zdolność poziomu bywa nazwana jak przyznawany przedmiot)
  * @returns {{klucz: string, nazwa: string, posiada: boolean}[]}  `posiada`: postać już ma przedmiot o tej nazwie
  */
 export function przedmiotyPoziomow(archetypy, { dane = [], posiadane = [] } = {}) {
@@ -323,6 +323,24 @@ export function przedmiotyPoziomow(archetypy, { dane = [], posiadane = [] } = {}
     }
   }
   return [...wynik.values()];
+}
+
+/**
+ * Klucze z flagi przedmiotów poziomów, które trzeba zdjąć, bo przedmiot nigdy nie powstał: zdolność poziomu o tej samej
+ * nazwie (np. „Formuła Bryzara”) liczyła się kiedyś jako posiadany przedmiot. Klucz znika, gdy postać ma zdolność
+ * o tej nazwie, a nie ma przedmiotu innego typu o tej nazwie.
+ * @param {string[]} dane  klucze „archetyp:poziom:nazwa” z flagi
+ * @param {{type: string, name: string}[]} przedmioty  przedmioty postaci
+ * @returns {string[]}  klucze, które zostają
+ */
+export function naprawDanePrzedmiotow(dane, przedmioty) {
+  const nazwa = x => String(x).trim().toLocaleLowerCase("pl");
+  const zdolnosci = new Set(przedmioty.filter(i => i.type === "zdolnosc").map(i => nazwa(i.name)));
+  const inne = new Set(przedmioty.filter(i => i.type !== "zdolnosc").map(i => nazwa(i.name)));
+  return dane.filter(k => {
+    const n = nazwa(String(k).split(":").slice(2).join(":"));
+    return !(zdolnosci.has(n) && !inne.has(n));
+  });
 }
 
 /** Równość danych bez względu na kolejność pól w obiektach. */
