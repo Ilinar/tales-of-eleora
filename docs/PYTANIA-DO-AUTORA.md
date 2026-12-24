@@ -685,8 +685,11 @@ z tym nie zgadzają: to błędy w blokach, do zgłoszenia autorowi.
 ## Zwierzęcy Towarzysze
 - **Wierzchowiec Asana**: Rozstrzygnięte (odpowiedzi graczy, gracze 19 · ZT-1): strona nie podaje statystyk; MG tworzy
   Wierzchowca jak nową bestię.
-- **Śmierć drugiej strony więzi**: Rozstrzygnięte (odpowiedzi graczy, gracze 16 · ZT-2): 5 obrażeń Ogłuszających,
-  nieuniknionych.
+- **Śmierć drugiej strony więzi**: Rozstrzygnięte (strona zasad, wersja z 23.12.2026; wcześniej odpowiedzi graczy,
+  gracze 16 · ZT-2): po śmierci Zwierzęcego Towarzysza właściciel dostaje cechę Osowiały (Intuicja niższa o 1
+  poziom, 2 tygodnie bez nowego towarzysza); śmierć właściciela nie ma skutku z więzi.
+- **Osowiały**: czy cecha mija po 2 tygodniach, czy 2 tygodnie trwa tylko zakaz nowego towarzysza, a Intuicja −1
+  zostaje? Przyjęte: cecha zostaje, a zdejmuje ją MG.
 - **Stado Mistrza Stada** („Ty i wszyscy twoi Zwierzęcy Towarzysze połączeni są Więzią Empatyczną”): komu przechodzi
   ból z Więzi, gdy obrażenia dostaje jeden towarzysz, a komu, gdy dostaje je właściciel? Czy towarzysze czują też
   ból siebie nawzajem? Przyjęte: obrażenie towarzysza czuje tylko właściciel, a obrażenie właściciela każdy towarzysz.

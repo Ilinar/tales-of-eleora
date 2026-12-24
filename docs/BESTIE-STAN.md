@@ -74,13 +74,12 @@ Gdy blok z podręcznika nie zgadza się z zasadami liczenia, bestia czeka na odp
 
 - [x] B1: miejsce „Towarzysze” na karcie postaci (przeciągnięcie bestii zapisuje powiązanie)
 - [x] B2: Komendy jako przyciski na liście akcji właściciela, z oknem ataku bestii
-- [x] B3: obrażenie z więzi (przycisk „Zadaj” dla drugiej strony) i test Woli przy śmierci jednej strony
+- [x] B3: obrażenie z więzi (przycisk „Zadaj” dla drugiej strony) i cecha Osowiały po śmierci towarzysza
 - [x] B4: koszt więzi wpisywany ręcznie w PD
 - [x] B5: zdolności Władcy Bestii, jego typów i atutów towarzyszy z efektami (Komendy z ramek, premie w oknach
   rzutu towarzysza, premia do Komendy Broń się)
 - [ ] Zdolności tylko z opisem i dopiskiem „W Foundry” (ruch żetonów, warunki z kolejności zdarzeń w turze, darmowe
-  Komendy i Reakcje, Ataki Okazyjne innych postaci, zmiany u przeciwnika): Trening Towarzysza, Trening Obronny,
-  Wyostrzone Zmysły, Bez Słów; Asan: Na grzbiet, Z dwóch nóg, Przygotowany Bieg, Rozgniatanie; Mistrz Stada: Więź
+  Komendy i Reakcje, Ataki Okazyjne innych postaci, zmiany u przeciwnika): Trening Towarzysza; Asan: Na grzbiet, Z dwóch nóg, Przygotowany Bieg, Rozgniatanie; Mistrz Stada: Więź
   Stada (limit), Taktyka Obronna, Wspólny Trening, Kontratak, Trening Stada; Pan Kotów: Odskok, Zespół, Znikające,
   Przygotowane Natarcie, Kleszcze; Psubrat: Podmiana, Goń!, Karcenie, Osaczenie, Przygotowany Atak, Krwawa Pogoń,
   Gotowość!; Sokolnik: Wspólny Cel, Wyrok, Lot śmierci, Do nieba, Kleszcze z nieba; Treser: Odsłonienie, Kontrola,

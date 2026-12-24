@@ -172,12 +172,22 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Zdolności typów
 
+- **Osowiały** (Władca Bestii, śmierć towarzysza): cecha w kompendium atutów (negatywna, 0 PD, Intuicja −1 poziom),
+  dodawana przyciskiem w wiadomości o śmierci, bez cofania prawym klikiem; druga śmierć nie daje drugiej cechy;
+  2 tygodnie bez nowego towarzysza tylko przypomina wiadomość. Inna możliwość: efekt czasowy, cecha dodawana sama,
+  ostrzeżenie przy przeciąganiu nowej bestii. Zmiana: `content/atuty/osowialy.md`, `nadajOsowialy`
+  w `module/walka/towarzysze.mjs`, `maCeche` w `module/rules/towarzysze.mjs`.
+- **Wyraźna Komenda** (Władca Bestii, poziom 4): dwie pozycje „+1 kość” w oknach ataku i testu towarzysza, które
+  gracz zaznacza po Komendzie; Obrona towarzysza bez premii. Inna możliwość: zaznaczone same przy ataku, premia też do
+  Obrony. Zmiana: `content/archetypy/wladca-bestii/_archetyp.md`, poziom 4.
 - **Zatrucie z preparatów**: „Nałóż” każdej receptury z Zatruciem dolicza je celowi, także receptury bez innych
   efektów; Pył przy każdym „Nałóż” z obszaru. Oliwa nie dolicza, bo Wodraczeń zatruwa Podpalonego na początku jego
   tury. „O 1 mniej Zatrucia” dotyczy mikstur i maści tego, kto ich używa albo je podaje; efekty się sumują, Zatrucie
   nie spada poniżej 0. Pęknięta Śledziona dodaje 1 Zatrucia także z preparatów. Inna możliwość: karta tylko
   przypomina o Zatruciu. Zmiana: `daneNakladania` w `module/walka/efekty-czasowe.mjs` i `zatrucieReceptury`
   w `module/rules/efekty-czasowe.mjs`.
+- **Głupik**: 2 obrażenia Ogłuszające przez Odporność przyciskiem „Nałóż”, bez wzrostu z liczbą dawek. Inna
+  możliwość: nieuniknione, rosnące z dawkami. Zmiana: `content/receptury/trucizny/glupik.md`.
 - **Dawki trucizny**: dawek ubywa przy „Nałóż” na karcie ataku (bez kliknięcia zostają na broni, cofnięcie ich nie
   przywraca). Truciznę można nałożyć na każdą założoną broń, także dystansową (zatrute pociski), domyślnie 3 dawki;
   dłonie tylko z Tatuażem Skorpiona. Zatrucie mnoży się przez liczbę dawek, a efekt receptury nakłada się raz. Mistrz

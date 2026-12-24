@@ -1083,10 +1083,11 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Zadaj Psu obrażenia z karty ataku: wiadomość ma przycisk „Zadaj 1 obrażenie Ogłuszające (więź): [postać]”.
       Kliknięcie zadaje postaci 1 Ogłuszające i przycisk dostaje znaczek ✓. Tak samo w drugą stronę. Gracz, który nie
       jest MG, też może kliknąć przycisk swojej postaci.
-- [ ] Oznacz Psa jako martwego (HUD żetonu albo tabela ran): czat pokazuje przyciski „Zadaj 5 obrażeń Ogłuszających (więź)”
-      i „Test Woli, trudność 3” dla postaci.
+- [ ] Oznacz Psa jako martwego (HUD żetonu albo tabela ran): czat pokazuje właścicielowi przycisk „Dodaj cechę
+      Osowiały”. Kliknięcie dodaje cechę (Intuicja niższa o 1 poziom), a przycisk zmienia się w napis.
 - [ ] Zdejmij Psu stan „martwy” i nałóż go znowu (albo przełącz wiersz karty rany): nie ma drugiej wiadomości o śmierci.
-      Po uleczeniu Psa powyżej 0 Zdrowia kolejna śmierć znowu ją pokazuje. Martwa postać nie dostaje przycisku 5 obrażeń.
+      Po uleczeniu Psa powyżej 0 Zdrowia kolejna śmierć znowu ją pokazuje. Śmierć właściciela nie daje wiadomości
+      towarzyszowi, a druga śmierć towarzysza nie dodaje drugiej cechy.
 - [ ] Szybkie podwójne kliknięcie przycisku więzi zadaje obrażenie tylko raz.
 - [ ] Okno atutu: rodzaj „Komenda Zwierzęcego Towarzysza” pokazuje cel, nazwę, „Płacisz” i opis. Sprawdźcie
       czytelność ramki „Zwierzęcy Towarzysze” i przycisków więzi w czacie w ciemnym motywie.
@@ -1190,7 +1191,6 @@ Bez tego te punkty zadziałają po staremu.
       i test nie jest potrzebny. Przy Trudności 2 tego napisu nie ma.
 - [ ] Rzemiosło: Garbarz z zaznaczonym „w przygotowanej skórzanej zbroi”: pierwsze trafienie liczy Pancerz +1, potem
       pole odznacza się samo, a następne trafienie liczy zwykły Pancerz.
-- [ ] Śmierć drugiej strony więzi: przycisk zadaje 5 nieuniknionych obrażeń Ogłuszających (Obuchowych), nie Fizycznych.
 - [ ] Stado Nastrok: w turze Zaskoczenia pozycja +2 kości jest też w oknie obrony.
 - [ ] Ustawienie świata „Zasada domowa: powtórzona umiejętność startowa” (MG, domyślnie wyłączone). Włączone: plemię
       i stan z tą samą umiejętnością (np. Atletyka). Kreator na kroku plemienia albo stanu pyta, co wziąć zamiast

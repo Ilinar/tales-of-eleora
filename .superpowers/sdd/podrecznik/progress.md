@@ -130,3 +130,4 @@
 - Uruchomione: reviewer kodu etapu 4 (4.10, kopia e5b90de), reviewer treści etapu 4, worker etapu 6 (6.2, brief scratchpad/brief-6.md). Stary worker 4.10 zakończony.
 - 6.2 (Podróż) gotowe, 679 testów, commit poniżej.
 - Przegląd etapu 4: kod 0 poważnych, 1 średnie (Celowanie na wszystkich wielokrotnie), 3 drobne; treść: wszystkie zdolności porównane, Władca Bestii niezgodny z obecną stroną (Osowiały, Wyraźna Komenda), 2 cechy plemion. Poprawki: worker 'Poprawki po przeglądzie etapu 4' (Władca Bestii, nokaut, Szermierka, trucizny, dopiski); Podnieś + plemiona → worker 6.3. Po poprawkach: testy e2e w Foundry (4.10k–r + Władca Bestii + 6.2).
+- Poprawki po przeglądzie etapu 4 w ef26c9d (czysta kopia: 683 testy). Dokumenty: BESTIE-STAN, POSTEPY, pytanie ZT-2 rozstrzygnięte stroną, nowe pytanie Osowiały, DO-DECYZJI. Listy dla autora (LISTA-DLA-AUTORA*) nie zmieniane z zasady. Przegląd etapu 4 zamknięty po testach e2e.

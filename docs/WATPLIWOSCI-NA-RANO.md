@@ -128,6 +128,6 @@ plemion.
 
 **Władca Bestii według obecnej strony.** Kopia strony z 23.12 ma inny tekst niż plik zrobiony wcześniej: Szybkie
 Komendy na poziomie 1, Trening Obronny na 2, nowa Wyraźna Komenda na 4, a po śmierci towarzysza postać dostaje cechę
-Osowiały (Intuicja −1, 2 tygodnie bez nowego towarzysza) zamiast 5 obrażeń i testu Woli. Przepisuję według strony,
+Osowiały (Intuicja −1, 2 tygodnie bez nowego towarzysza) zamiast 5 obrażeń i testu Woli. Przepisane według strony,
 razem z kodem więzi. Wygląda na to, że autor odpowiedział na pytanie o śmierć drugiej strony więzi zmianą strony.
 Sprawdź, czy tak to rozumiesz.
