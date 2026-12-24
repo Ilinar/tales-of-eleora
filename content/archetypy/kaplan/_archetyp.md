@@ -26,6 +26,18 @@ efekty:
     forma: wiara
     grupa: blogoslawienstwo
     odPoziomu: 10
+  # Poziom 3 – Wzrost Mocy: Perswazja o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: perswazja
+    odPoziomu: 3
+  # Poziom 6 – Wzrost Mocy: Perswazja o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: perswazja
+    odPoziomu: 6
+  # Poziom 9 – Wzrost Mocy: Perswazja o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: perswazja
+    odPoziomu: 9
 # Przedmioty z poziomem (z kompendium Wiara).
 przedmioty:
   # Poziom 1 – Ofiarowanie: archetyp daje Podstawową Inwokację od pierwszego poziomu.
@@ -59,7 +71,7 @@ Możesz uczyć się Wezwań i Litanii – twój poziom Charyzmy określa, jaki p
 
 Podnieś poziom umiejętności Perswazja o jeden Poziom.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Perswazja” przy tej zdolności. Karta podniesie poziom Perswazji o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 4 – Niosący Światło
 
@@ -77,7 +89,7 @@ Od tej pory, zawsze gdy uda ci się inkantacja Inwokacji, możesz dodać do niej
 
 Podnieś poziom umiejętności Perswazja o jeden Poziom.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Perswazja” przy tej zdolności. Karta podniesie poziom Perswazji o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 7 – Świadoma Inkantacja
 
@@ -95,7 +107,7 @@ Od tej pory, zawsze gdy uda ci się inkantacja Inwokacji, możesz dodać do niej
 
 Podnieś poziom umiejętności Perswazja o jeden Poziom.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Perswazja” przy tej zdolności. Karta podniesie poziom Perswazji o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 10 – Głos Boga
 

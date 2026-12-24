@@ -122,3 +122,5 @@
 - 4.10k (okazje ze sceny) i 4.10l (liczniki Okrzyków) gotowe, 642 testy.
 - Worker 4.10: wysłane 4.10m i 4.10n.
 - 4.10m (skutki Okrzyków) i 4.10n (Okrzyki z poziomu przez pole przedmioty) gotowe, 651 testów; naprawa flagi przedmiotów poziomu teraz jednorazowa (flaga przedmiotyPoziomowNaprawione).
+- Worker 4.10: wysłane 4.10o i 4.10p.
+- 4.10o (Rogi, Uścisk raka) i 4.10p (darmowy poziom: Trening Bojowy, Wzrost Mocy, też magiczne archetypy) gotowe, 659 testów; wpis Wzrost Mocy usunięty z DO-DECYZJI.

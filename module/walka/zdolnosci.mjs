@@ -3,14 +3,14 @@
  * Zasłona, rzut Obrony, okrzyk, zaklęcie…) uruchamia istniejący kod, który sam zużywa Akcję albo Reakcję.
  * Pozostałe zużywają koszt (śledzi, nie blokuje) i pokazują opis w czacie.
  */
-import { SYSTEM_ID, ZASOBY, LECZENIE_DZIALANIA, IKONY_PRZEDMIOTOW } from "../config.mjs";
+import { SYSTEM_ID, ZASOBY, LECZENIE_DZIALANIA, IKONY_PRZEDMIOTOW, ATRYBUTY } from "../config.mjs";
 import { WYCZERPANIE, wyczerpaniePoUzyciu } from "../rules/wyczerpanie.mjs";
 import { kompendium } from "../kompendia.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { toAtak, atakOkazyjnyZdolnosci, pozycjaAtakuPogoni } from "../rules/zdolnosci.mjs";
 import { bronieDoAtaku, bronieZasiegu } from "../rules/bron.mjs";
 import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
-import { testStatystyki, testUmiejetnosci } from "./testy.mjs";
+import { testStatystyki, testUmiejetnosci, przeprowadzTest, wierszeTestu } from "./testy.mjs";
 import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji, ofiarowanie } from "./magia.mjs";
 import { rozladowanieMocy, oczyszczenie } from "./emocje.mjs";
 import { wywolanie } from "./wiara.mjs";
@@ -264,6 +264,7 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     case "poteznyAtak": return zapisz(await aktor.poteznyAtak({ koszt: rodzaj }));
     case "zamach": return zapisz(await aktor.zamach({ koszt: rodzaj }));
     case "pogon": return zapisz(await pogon(aktor, z, rodzaj, { szybki }));
+    case "atakAtrybutem": return zapisz(await atakAtrybutem(aktor, z, item, rodzaj, { szybki }));
     case "akcjaZaReakcje": return zapisz(await akcjaZaReakcje(aktor, z, rodzaj, { ulga }));
     // Sztandar (Wbij albo podnieś), Pieśń, Obdarowanie: obszary Okrzyków (walka/obszary-okrzyki.mjs).
     case "sztandar": case "piesn": case "obdarowanie": return zapisz(await uzyjZdolnosciObszaru(aktor, z, rodzaj, { szybki }));
@@ -323,6 +324,27 @@ async function akcjaZaReakcje(aktor, z, rodzaj, { ulga = "" } = {}) {
     }]);
   }
   return kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: game.i18n.format("EL.Wyczerpanie.dopisek", { nazwa: aktor.name, poziom: dane.stany[0].poziom }) });
+}
+
+/** Atrybut testu w ataku testem atrybutu (Uścisk raka: test Siły). */
+const ATRYBUT_ATAKU_ATRYBUTEM = "sila";
+
+/**
+ * Atak testem atrybutu (Uścisk raka): test Siły bez okna ataku i bez testu spornego, potem koszt pozycji. Karta testu
+ * ma „Nałóż” z efektem zdolności (pole `czasowy`, np. 1 obrażenie Obuchowe z `rosnie`) dla celów zaznaczonych przed
+ * testem, pomnożonym przez sukcesy (rules/efekty-czasowe.mjs → ileRazy). Limitu użyć w turze system nie liczy.
+ */
+async function atakAtrybutem(aktor, z, item, rodzaj, { szybki = false } = {}) {
+  const atrybut = ATRYBUT_ATAKU_ATRYBUTEM;
+  const d = item ? daneNakladania(aktor, item) : null;
+  const test = await przeprowadzTest(aktor, {
+    tytul: z.nazwa, podtytul: game.i18n.localize(ATRYBUTY[atrybut].etykieta), wiersze: wierszeTestu(aktor, { atrybut }), szybki,
+    dodatki: { test: { atrybut, umiejetnosc: null }, atakAtrybutem: true, ...(d ? { nakladanie: [{ ...d, mimoPorazki: true }] } : {}) }
+  });
+  if (!test) return null;
+  if (rodzaj === "akcja") await aktor.uzyjAkcji();
+  else if (rodzaj === "reakcja") await aktor.uzyjReakcji();
+  return test;
 }
 
 /**

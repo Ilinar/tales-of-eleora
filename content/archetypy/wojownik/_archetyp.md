@@ -30,6 +30,18 @@ efekty:
     wartosc: 1
     zawsze: false
     odPoziomu: 5
+  # Poziom 3 – Trening Bojowy: jedna umiejętność bojowa do wyboru o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: bojowa
+    odPoziomu: 3
+  # Poziom 6 – Trening Bojowy: jedna umiejętność bojowa do wyboru o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: bojowa
+    odPoziomu: 6
+  # Poziom 9 – Trening Bojowy: jedna umiejętność bojowa do wyboru o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: bojowa
+    odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 10 – Mistrz Wojny: trafienie akcją Ataku daje na karcie przycisk Ataku Okazyjnego na wskazanego przeciwnika.
@@ -52,7 +64,7 @@ Jeśli użyłeś akcji Przygotowanie w czasie swojej tury, przeciwnicy poruszaj�
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 4 – Pewne Parowanie
 
@@ -70,7 +82,7 @@ Wybierz jeden rodzaj broni – gdy jej używasz, zadajesz o 1 większe obrażeni
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 7 – Pancerny
 
@@ -88,7 +100,7 @@ Twoje Parowanie i Zasłona dodają o 1 Obrony więcej.
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 10 – Mistrz Wojny
 

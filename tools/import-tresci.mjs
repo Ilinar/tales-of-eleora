@@ -81,6 +81,8 @@ function efektDoPliku(e, { cecha = false } = {}) {
   }
   // Darmowy Okrzyk: lista wyboru tylko Okrzyków tej umiejętności.
   if (rodzaj === "darmowe" && DARMOWE_DZIALANIA[e.cel]?.wywolanie === "okrzyk" && UMIEJETNOSCI[e.umiejetnosc]) w.umiejetnosc = e.umiejetnosc;
+  // Darmowy poziom umiejętności: grupa albo jedna umiejętność.
+  if (rodzaj === "kosztRozwoju" && e.cel === "darmowyPoziom" && e.umiejetnosc) w.umiejetnosc = e.umiejetnosc;
   // Komenda: koszt właściciela (pusty = Akcja).
   if (rodzaj === "komenda" && KOSZTY_KOMENDY.includes(e.koszt)) w.koszt = e.koszt;
   // Efekt dla Zwierzęcego Towarzysza (tylko przy rodzaju, który ten tryb dopuszcza).

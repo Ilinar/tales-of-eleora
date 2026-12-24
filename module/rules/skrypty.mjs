@@ -56,10 +56,15 @@ export const obrazeniaPrzytlaczajacejSily = sila => Math.ceil(Math.max(0, Number
  * - Żabi Skok (atak z akcji zdolności): Odrzucenie zaznaczone, a metry z Przebić są dla atakującego (`odrzucenieWlasne`).
  * @param {object[]} skrypty  skrypty postaci (skryptyAtutow)
  * @param {{skrypt?: string, nazwa?: string}|null} zdolnosc  zdolność, z której idzie atak
- * @param {{sila: number, obrazeniaBroni: number}} d
+ * - Rogi (Droga Baran): w ataku bez broni pozycja do zaznaczenia, która zastępuje obrażenia broni podwojoną Siłą
+ *   (`premiaBroni`: różnica; tylko z Szarży, czego system nie sprawdza).
+ * @param {{sila: number, obrazeniaBroni: number, miotana?: boolean, bezBroni?: boolean}} d
  */
-export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, obrazeniaBroni = 0, miotana = false } = {}) {
+export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, obrazeniaBroni = 0, miotana = false, bezBroni = false } = {}) {
   const w = [];
+  const rogi = bezBroni && skrypty.find(s => s.skrypt === "rogi");
+  if (rogi) w.push({ etykieta: rogi.zrodlo, wartosc: 0, atut: true, aktywne: false, rogi: true,
+    premiaBroni: obrazeniaRogow(sila) - (Number(obrazeniaBroni) || 0) });
   // Odrzucenie (Strzelec Wyborowy): gracz decyduje przed Atakiem, więc pozycja do zaznaczenia.
   const odrzucenie = skrypty.find(s => s.skrypt === "odrzucenie");
   if (odrzucenie) w.push({ etykieta: odrzucenie.zrodlo, wartosc: 0, atut: true, aktywne: false, odrzucenie: true });
@@ -88,6 +93,9 @@ export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, ob
     premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true, celowaniePoTrafieniu: true });
   return w;
 }
+
+/** Obrażenia Rogów (Droga Baran): podwojona Siła. */
+export const obrazeniaRogow = sila => 2 * Math.max(0, Number(sila) || 0);
 
 /** Kara w kościach za każdą dodatkową broń miotaną w jednym Ataku (Skrzydła). */
 export const KARA_SKRZYDEL = -2;

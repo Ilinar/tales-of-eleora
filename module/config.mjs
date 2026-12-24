@@ -192,6 +192,15 @@ export const STATYSTYKI_TESTU = {
 export const UMIEJETNOSCI_MAGII = ["arkana", "obrzadki", "empatia", "wystepy", "alchemia"];
 
 /**
+ * Grupy umiejętności do wyboru przy darmowym poziomie (efekt `kosztRozwoju: darmowyPoziom` z polem `umiejetnosc`):
+ * `bojowa` (Trening Bojowy) i `charyzma` (Wzrost Mocy Herolda: umiejętności Charyzmy bez umiejętności Magii).
+ */
+export const GRUPY_DARMOWEGO_POZIOMU = {
+  bojowa: ["alchemia", "bronCiezka", "bronLekka", "walkaWrecz"],
+  charyzma: Object.keys(UMIEJETNOSCI).filter(k => UMIEJETNOSCI[k].atrybut === "charyzma" && !UMIEJETNOSCI_MAGII.includes(k))
+};
+
+/**
  * Rodzaje receptur alchemicznych (lista „Typ receptury” z Roll20). `folder`: podfolder w content/receptury
  * i nazwa folderu w kompendium „Receptury”.
  */
@@ -702,8 +711,9 @@ export const EFEKTY_ATUTOW = {
   celowanie:  { cele: ["oznaczenie", "obrazenia", "penetracja", "odpornosc", "wyrwanie", "obrona", "precyzja", "wieleOznaczen", "drugiCel", "jedenZnacznik"] },
   // Koszt rozwoju (rules/rozwoj.mjs → zmianyKosztu): przy atrybucie `wartosc` to PD więcej za każdy poziom (Delikatny),
   // a `mnoznik` zastępuje zwykły mnożnik „× nowy poziom” (Łabędziej Krwi); `nowaUmiejetnosc`: PD więcej za naukę
-  // umiejętności od zera (Stary).
-  kosztRozwoju: { cele: [...Object.keys(ATRYBUTY), "nowaUmiejetnosc"] },
+  // umiejętności od zera (Stary); `darmowyPoziom`: jeden poziom umiejętności bez PD (Trening Bojowy, Wzrost Mocy), pole
+  // `umiejetnosc` to grupa z GRUPY_DARMOWEGO_POZIOMU albo jedna umiejętność; gracz podnosi ją przyciskiem przy zdolności.
+  kosztRozwoju: { cele: [...Object.keys(ATRYBUTY), "nowaUmiejetnosc", "darmowyPoziom"] },
   // Hart przeciwnika niższy o `wartosc`, gdy w teście spornym odpowiada Hartem (walka/spor.mjs). Cel: umiejętność
   // testującego (Przekonujący: perswazja) albo `test` (każdy test, np. Szantażysta).
   hartPrzeciwnika: { cele: ["test", ...Object.keys(UMIEJETNOSCI)] },
@@ -948,6 +958,8 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   (poziom 1 na 3 tury); liczą się obrażenia zadane z karty ataku (walka/pamiec.mjs);
  * - `tysiacCiec`: atak z akcji tego atutu: +Intuicja do puli, obrażenia broni 0, +1 obrażenie za każde wcześniejsze
  *   trafienie tego przeciwnika Tysiącem Cięć w tej walce;
+ * - `rogi`: w ataku bez broni pozycja okna ataku do zaznaczenia (tylko z Szarży, czego system nie sprawdza), która
+ *   zastępuje obrażenia broni podwojoną Siłą (Rogi, Droga Baran);
  * - `przytlaczajacaSila`: atak, który chybił, zadaje obrażenia Obuchowe równe połowie Siły (w górę), z przyciskiem
  *   „Zadaj obrażenia” na karcie ataku;
  * - `dwaSztychy`: atak z akcji tego atutu zadaje obrażenia równe Przebiciom (obrażenia broni 0); wiersz okna ataku
@@ -1100,6 +1112,7 @@ export const SKRYPTY_ATUTOW = {
   rozpruwanie: { etykieta: "EL.Atut.skrypty.rozpruwanie" },
   tysiacCiec: { etykieta: "EL.Atut.skrypty.tysiacCiec" },
   przytlaczajacaSila: { etykieta: "EL.Atut.skrypty.przytlaczajacaSila" },
+  rogi: { etykieta: "EL.Atut.skrypty.rogi" },
   dwaSztychy: { etykieta: "EL.Atut.skrypty.dwaSztychy" },
   rozpoznanieGruntu: { etykieta: "EL.Atut.skrypty.rozpoznanieGruntu" },
   mlyn: { etykieta: "EL.Atut.skrypty.mlyn" },

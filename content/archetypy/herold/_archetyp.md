@@ -26,6 +26,18 @@ efekty:
     zawsze: false
     gdy: pierwszyOkrzykPoPrzygotowaniu
     odPoziomu: 7
+  # Poziom 3 – Wzrost Mocy: jedna umiejętność Charyzmy bez Magii do wyboru o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: charyzma
+    odPoziomu: 3
+  # Poziom 6 – Wzrost Mocy: jedna umiejętność Charyzmy bez Magii do wyboru o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: charyzma
+    odPoziomu: 6
+  # Poziom 9 – Wzrost Mocy: jedna umiejętność Charyzmy bez Magii do wyboru o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: charyzma
+    odPoziomu: 9
 # Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
 czasowy:
   # Poziom 4 – Okrzyk Obronny: +1 Obrony do końca twojej tury za każdy użyty Okrzyk (liczba w polu „Ile razy”).
@@ -54,7 +66,7 @@ W ramach Okrzyków możesz poruszyć się o 1 metr.
 
 Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem Magii), o ile pozwala ci na to poziom atrybutu.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 4 – Okrzyk Obronny
 
@@ -72,7 +84,7 @@ Wzmocnienia twoich okrzyków wymagają 2 sukcesów.
 
 Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem Magii), o ile pozwala ci na to poziom atrybutu.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 7 – Przygotowanie Głosu
 
@@ -90,7 +102,7 @@ Od tej pory twoje okrzyki mogą mieć 2 cele.
 
 Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem Magii), o ile pozwala ci na to poziom atrybutu.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 10 – Przemowa
 

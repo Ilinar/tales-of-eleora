@@ -18,6 +18,18 @@ efekty:
     wartosc: 1
     atak: dystans
     odPoziomu: 10
+  # Poziom 3 – Trening Bojowy: jedna umiejętność bojowa do wyboru o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: bojowa
+    odPoziomu: 3
+  # Poziom 6 – Trening Bojowy: jedna umiejętność bojowa do wyboru o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: bojowa
+    odPoziomu: 6
+  # Poziom 9 – Trening Bojowy: jedna umiejętność bojowa do wyboru o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: bojowa
+    odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 8 – Na Przestrzał: 1 obrażenie dla postaci na linii strzału przed głównym celem.
@@ -41,7 +53,7 @@ Zasięg twoich broni dystansowych (w tym miotanych) zwiększa się o 10 metrów.
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 4 – Nogi za pas
 
@@ -59,7 +71,7 @@ Twoi towarzysze nie zasłaniają ci już Celu.
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 7 – Bezpieczne Ładowanie
 
@@ -77,7 +89,7 @@ Twoje ataki zadają 1 punkt obrażeń wszystkim przeciwnikom na linii strzału. 
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 10 – Mordercze strzały
 

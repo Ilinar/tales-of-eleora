@@ -872,6 +872,7 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `taniecMotyla` | atak z ramki na dowolnie wiele celów; przed oknem ataku system wskazuje jako cele żetony w obszarach Pyłu w zasięgu broni, bez sojuszników | `archetypy/alchemik/mazari.md` (Motyl) |
 | `zioniecie` | pozycja listy akcji to test Alchemii z wybraną Oliwą (zużywa sztukę); karta ma „Połóż obszar” ze stożkiem o długości 1 m za każdy sukces i „Nałóż na zaznaczone” z efektem Oliwy | `archetypy/alchemik/piroman.md` |
 | `trujacyRzyg` | jak `zioniecie`, ale z wybraną trucizną i bez zużycia sztuki | `archetypy/alchemik/mazari.md` (Żaba) |
+| `rogi` | w ataku bez broni okno ataku ma pozycję do zaznaczenia (tylko z Szarży), która zastępuje obrażenia broni podwojoną Siłą | `archetypy/alchemik/mazari.md` (Baran) |
 | `jezykPlomieni` | pozycja listy akcji to test Walki Wręcz; karta ma „Połóż obszar” z linią 1 m za każde 2 sukcesy i „Nałóż na zaznaczone” z efektem Oliwy z Tatuażu Salamandry (bez natarcia tylko ostrzeżenie) | `archetypy/alchemik/mazari.md` (Salamandra) |
 | `wybuchSalamandry` | karta natarcia Oliwą przy Tatuażu Salamandry ma też „Połóż obszar” z podstawową Oliwą na polu postaci | `archetypy/alchemik/mazari.md` (Salamandra) |
 | `kleszcze` | gdy postać i jej towarzysz trafią w tej turze tego samego przeciwnika, czat pisze o darmowej reakcji Skoku | `archetypy/wladca-bestii/pan-kotow.md` |
@@ -906,7 +907,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `pierwszyStan` | `krwawienie`, `podpalenie` | pierwsze `wartosc` poziomów tego stanu, które postać dostanie w walce, przepada (tylko w walce prowadzonej w Foundry) | `wartosc` |
 | `pierwszeTrafienie` | `pancerz`, `obrazenia` | przy pierwszym trafieniu w walce: `pancerz` więcej Pancerza przy otrzymanym, `obrazenia` więcej obrażeń przy zadanym; zużywa się po kliknięciu „Zadaj obrażenia” | `wartosc`, `zawsze` |
 | `zamiastZbroi` | `pancerz` | Pancerz równy tej wartości zamiast Pancerza z założonych pancerzy, gdy jest wyższy (nie sumuje się); zwykle w efekcie nakładanym (`czasowy`) z `naPoziom` | `wartosc`, `naPoziom` |
-| `kosztRozwoju` | atrybut, np. `krzepa`, albo `nowaUmiejetnosc` | zmienia koszt rozwoju w PD (karta i kreator postaci): przy atrybucie `wartosc` to PD więcej za każdy poziom, a `mnoznik` zastępuje zwykły koszt „10 × nowy poziom” (Wola 20); `nowaUmiejetnosc`: PD więcej za naukę umiejętności od zera | `wartosc`, `mnoznik` |
+| `kosztRozwoju` | atrybut, np. `krzepa`, `nowaUmiejetnosc` albo `darmowyPoziom` | zmienia koszt rozwoju w PD (karta i kreator postaci): przy atrybucie `wartosc` to PD więcej za każdy poziom, a `mnoznik` zastępuje zwykły koszt „10 × nowy poziom” (Wola 20); `nowaUmiejetnosc`: PD więcej za naukę umiejętności od zera; `darmowyPoziom` (tylko w poziomie archetypu i typu, bez liczby): jeden poziom umiejętności bez PD, `umiejetnosc` to grupa `bojowa` (Alchemia, Broń Ciężka, Broń Lekka, Walka Wręcz), `charyzma` (umiejętności Charyzmy bez Magii) albo jedna umiejętność; przy zdolności na karcie pojawia się przycisk „Podnieś” | `wartosc`, `mnoznik`, `umiejetnosc` |
 | `mutacja` | `poziom`, `bezKarZdrowia` | `poziom`: poziom mutacji Dotkniętego Mgłą w `wartosc`; karta odejmuje 2 Zdrowia za poziom i 1 Splendor za każde 2 poziomy wszystkich mutacji; `bezKarZdrowia` (Odmieniony): mutacje nie zabierają Zdrowia | `wartosc` (tylko `poziom`) |
 | `poziomAtrybutu` | atrybut, np. `sila` | atrybut wyższy o `wartosc` poziomów: liczy się do puli i wszystkiego, co z niej wynika (Olbrzym) | `wartosc` |
 | `zamach` | `dodatkowyCel`, `drugiCel` | Zamach (reakcja broni Zamach albo darmowe działanie `zamach`) obejmuje 2 cele: `dodatkowyCel` dodaje tyle celów, ile `wartosc`; `drugiCel` dodaje `wartosc` obrażeń drugiemu celowi | `wartosc` |
@@ -1166,6 +1167,13 @@ efekty:
 efekty:
   - kosztRozwoju: intuicja       # Łabędziej Krwi: Intuicja za 5 PD × nowy poziom
     mnoznik: 5
+```
+
+```yaml
+efekty:
+  - kosztRozwoju: darmowyPoziom  # Trening Bojowy: jedna umiejętność bojowa o 1 poziom bez PD
+    umiejetnosc: bojowa
+    odPoziomu: 3
 ```
 
 ```yaml

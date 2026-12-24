@@ -400,7 +400,11 @@ export class ZdolnoscData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(), czasowy: czasowy(), skrypt: tekst(),
       warunek: tekst(), sytuacja: new f.BooleanField({ initial: false }),
-      zrodlo: tekst(), poziom: liczba(0, { min: 0, max: 10 })
+      zrodlo: tekst(), poziom: liczba(0, { min: 0, max: 10 }),
+      // Darmowe poziomy umiejętności podniesione przyciskiem „Podnieś” (Trening Bojowy, Wzrost Mocy; rules/rozwoj.mjs →
+      // darmowePoziomy): pozycja nr i odpowiada i-temu efektowi `kosztRozwoju: darmowyPoziom`. Stan postaci, nie treść,
+      // więc synchronizacja z poziomem go nie nadpisuje, a import treści go pomija.
+      wybor: new f.ArrayField(new f.SchemaField({ umiejetnosc: tekst(), poziom: liczba(0, { min: 0 }) }))
     };
   }
 }

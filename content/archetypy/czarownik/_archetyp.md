@@ -11,6 +11,18 @@ efekty:
   - limit: rozladowanie
     wartosc: 2
     odPoziomu: 8
+  # Poziom 3 – Wzrost Mocy: Empatia o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: empatia
+    odPoziomu: 3
+  # Poziom 6 – Wzrost Mocy: Empatia o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: empatia
+    odPoziomu: 6
+  # Poziom 9 – Wzrost Mocy: Empatia o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: empatia
+    odPoziomu: 9
 ---
 Twoją umiejętnością magiczną jest Empatia. Od tego momentu postać może uczyć się Emanacji Mocy (twój poziom Intuicji określa poziom Emanacji, których możesz się uczyć) i otrzymuje dostęp do akcji Skupienie i Wyzwolenie Mocy:
 
@@ -43,7 +55,7 @@ Możesz skupiać kilka Emocji jednocześnie – w trakcie Wyzwolenia decydujesz,
 
 Podnieś poziom umiejętności Empatia o jeden Poziom.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Empatia” przy tej zdolności. Karta podniesie poziom Empatii o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 4 – Upust Emocji
 
@@ -62,7 +74,7 @@ Od tej pory możesz Rozładować do 4 punktów Skupionej Mocy w ramach jednej re
 
 Podnieś poziom umiejętności Empatia o jeden Poziom.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Empatia” przy tej zdolności. Karta podniesie poziom Empatii o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 7 – Świadoma Inkantacja
 
@@ -80,7 +92,7 @@ Od tej pory możesz Rozładować do 6 punktów Skupionej Mocy w ramach jednej re
 
 Podnieś poziom umiejętności Empatia o jeden Poziom.
 
-*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Empatia” przy tej zdolności. Karta podniesie poziom Empatii o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 10 – Kontrolowany Wybuch
 

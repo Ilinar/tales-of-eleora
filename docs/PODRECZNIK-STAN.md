@@ -978,8 +978,8 @@ obrażenia broni podwojoną Siłą. Ramka „Uścisk raka” dostaje w `WYWOLANI
 zamiast okna ataku test Siły (`module/walka/testy.mjs`), którego karta ma „Zadaj obrażenia” zaznaczonemu celowi: tyle
 obrażeń Obuchowych, ile sukcesów (pytanie 52). Limitu użyć w turze system nie liczy. Średni.
 
-- [ ] Alchemik/Mazari, Droga Baran, poziom 7 – Rogi (`content/archetypy/alchemik/mazari.md`)
-- [ ] Alchemik/Mazari, Droga Rak, poziom 5 – Uścisk Raka (`content/archetypy/alchemik/mazari.md`)
+- [x] Alchemik/Mazari, Droga Baran, poziom 7 – Rogi (`content/archetypy/alchemik/mazari.md`)
+- [x] Alchemik/Mazari, Droga Rak, poziom 5 – Uścisk Raka (`content/archetypy/alchemik/mazari.md`)
 
 ### 4.10p Darmowy poziom umiejętności
 
@@ -991,18 +991,18 @@ i przycisk „Podnieś”, który podnosi ją o 1 i zapisuje umiejętność i no
 poziom, a limitu z atrybutu nie sprawdza. Zmienia dane: nowe pole przedmiotu zdolności ma wartość domyślną, więc bez
 migracji; ten sam cel obsłuży Wzrost Mocy archetypów magicznych (stała umiejętność) w etapie 5.5. Średni.
 
-- [ ] Wojownik, poziom 3 – Trening Bojowy (`content/archetypy/wojownik/_archetyp.md`)
-- [ ] Wojownik, poziom 6 – Trening Bojowy (`content/archetypy/wojownik/_archetyp.md`)
-- [ ] Wojownik, poziom 9 – Trening Bojowy (`content/archetypy/wojownik/_archetyp.md`)
-- [ ] Strzelec, poziom 3 – Trening Bojowy (`content/archetypy/strzelec/_archetyp.md`)
-- [ ] Strzelec, poziom 6 – Trening Bojowy (`content/archetypy/strzelec/_archetyp.md`)
-- [ ] Strzelec, poziom 9 – Trening Bojowy (`content/archetypy/strzelec/_archetyp.md`)
-- [ ] Kawalerzysta, poziom 3 – Trening Bojowy (`content/archetypy/kawalerzysta/_archetyp.md`)
-- [ ] Kawalerzysta, poziom 6 – Trening Bojowy (`content/archetypy/kawalerzysta/_archetyp.md`)
-- [ ] Kawalerzysta, poziom 9 – Trening Bojowy (`content/archetypy/kawalerzysta/_archetyp.md`)
-- [ ] Herold, poziom 3 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
-- [ ] Herold, poziom 6 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
-- [ ] Herold, poziom 9 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
+- [x] Wojownik, poziom 3 – Trening Bojowy (`content/archetypy/wojownik/_archetyp.md`)
+- [x] Wojownik, poziom 6 – Trening Bojowy (`content/archetypy/wojownik/_archetyp.md`)
+- [x] Wojownik, poziom 9 – Trening Bojowy (`content/archetypy/wojownik/_archetyp.md`)
+- [x] Strzelec, poziom 3 – Trening Bojowy (`content/archetypy/strzelec/_archetyp.md`)
+- [x] Strzelec, poziom 6 – Trening Bojowy (`content/archetypy/strzelec/_archetyp.md`)
+- [x] Strzelec, poziom 9 – Trening Bojowy (`content/archetypy/strzelec/_archetyp.md`)
+- [x] Kawalerzysta, poziom 3 – Trening Bojowy (`content/archetypy/kawalerzysta/_archetyp.md`)
+- [x] Kawalerzysta, poziom 6 – Trening Bojowy (`content/archetypy/kawalerzysta/_archetyp.md`)
+- [x] Kawalerzysta, poziom 9 – Trening Bojowy (`content/archetypy/kawalerzysta/_archetyp.md`)
+- [x] Herold, poziom 3 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
+- [x] Herold, poziom 6 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
+- [x] Herold, poziom 9 – Wzrost Mocy (`content/archetypy/herold/_archetyp.md`)
 
 ### 4.10q Zatrucie z preparatów przy „Nałóż”
 
@@ -1087,11 +1087,9 @@ Zdolności okien czasu wolnego dostaną działanie razem z oknami w etapie 6.
 ### Wybory z projektu 4.10
 
 Po zrobieniu partii przenieś jej wpis do `docs/DO-DECYZJI.md` (część „Zdolności typów”), jeśli kod działa tak, jak
-wpis mówi. Po 4.10i usuń tam wpis „Karcenie (Psubrat) zostaje opisem”, po 4.10j wpis „Twoje ataki są z Zaskoczenia”,
-po 4.10p wpis „Wzrost Mocy” (z Treningiem Bojowym), a po 4.10q popraw w części „Partie etapów 1–4” zdanie
+wpis mówi. Po 4.10q popraw w części „Partie etapów 1–4” zdanie
 „Zatrucia z preparatu system nie nalicza sam”.
 
-- (4.10p) **Darmowy poziom umiejętności** (Trening Bojowy, Wzrost Mocy): przycisk „Podnieś” przy zdolności podnosi umiejętność o 1, a koszt PD maleje o 5 razy poziom po podniesieniu; limitu z atrybutu system nie sprawdza. Inna możliwość: podnosić poziom startowy umiejętności, co daje mniejszy rabat. Zmiana: `kosztPostaci` w `module/rules/rozwoj.mjs`.
 - (4.10q) **Zatrucie z preparatów**: „Nałóż” każdej receptury z Zatruciem dolicza je celowi; przycisk dostaje też receptura bez innych efektów. Inna możliwość: karta tylko przypomina o Zatruciu. Zmiana: `daneNakladania` w `module/walka/efekty-czasowe.mjs`.
 - (4.10r) **Dawki trucizny** to największa partia i idzie na końcu; nawet po niej skutki wielu trucizn zadaje się ręcznie, bo receptury trucizn nie mają efektów do „Nałóż”. Inna możliwość: zostawić opis.
 

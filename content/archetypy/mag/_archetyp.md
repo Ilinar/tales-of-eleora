@@ -14,6 +14,18 @@ efekty:
   - inkantacja: bezKoncentracji
     zawsze: false
     odPoziomu: 8
+  # Poziom 3 – Wzrost Mocy: Arkana o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: arkana
+    odPoziomu: 3
+  # Poziom 6 – Wzrost Mocy: Arkana o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: arkana
+    odPoziomu: 6
+  # Poziom 9 – Wzrost Mocy: Arkana o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: arkana
+    odPoziomu: 9
 # Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
 czasowy:
   # Poziom 4 – Bezpieczne Czarowanie: +1 kość do Obrony do początku twojej następnej tury.
@@ -55,7 +67,7 @@ Wybierz jedno ze znanych sobie Słów Mocy – od tej pory, zawsze gdy je Inkant
 
 Podnieś poziom umiejętności Arkana o jeden Poziom.
 
-*W Foundry: podnieś poziom Arkanów na karcie postaci sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Arkana” przy tej zdolności. Karta podniesie poziom Arkanów o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 4 – Bezpieczne Czarowanie
 
@@ -73,7 +85,7 @@ Możesz rzucać Wolne Słowa w reakcji.
 
 Podnieś poziom umiejętności Arkana o jeden Poziom.
 
-*W Foundry: podnieś poziom Arkanów na karcie postaci sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Arkana” przy tej zdolności. Karta podniesie poziom Arkanów o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 7 – Świadoma Inkantacja
 
@@ -91,7 +103,7 @@ Twoja druga akcja Inkantacji w rundzie, która powinna zużyć Koncentrację, ni
 
 Podnieś poziom umiejętności Arkana o jeden Poziom.
 
-*W Foundry: podnieś poziom Arkanów na karcie postaci sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Arkana” przy tej zdolności. Karta podniesie poziom Arkanów o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 10 – Nieugięta Wola
 

@@ -146,7 +146,8 @@ export function juzNalozono(nalozono = [], cel, nr = 0) {
 export const BEZ_LICZBY = ["reakcja", "obrazenia", "zamiana", "darmowe", "zamianaUmiejetnosci", "poteznyAtak", "komenda", "ulga"];
 /** Czy ten efekt nie ma liczby: rodzaj z BEZ_LICZBY albo cel bez liczby (Wieczna Precyzja, Polowanie, Nocny Łowca, inkantacja bez Koncentracji). */
 export const bezLiczby = e => BEZ_LICZBY.includes(e.rodzaj) || (e.rodzaj === "celowanie" && CELOWANIE_BEZ_LICZBY.includes(e.cel))
-  || (e.rodzaj === "ciemnosc" && e.cel === "bezKary") || (e.rodzaj === "inkantacja" && e.cel === "bezKoncentracji");
+  || (e.rodzaj === "ciemnosc" && e.cel === "bezKary") || (e.rodzaj === "inkantacja" && e.cel === "bezKoncentracji")
+  || (e.rodzaj === "kosztRozwoju" && e.cel === "darmowyPoziom");
 const efektRosnie = e => !!e.rosnie && !BEZ_LICZBY.includes(e.rodzaj);
 
 /** Czy coś w efekcie rośnie z wynikiem. */
@@ -190,6 +191,8 @@ export function ileRazy(karta, { sukcesy = 0, przebicie = null, coIle = 1 } = {}
   }
   if (karta.okrzyk) return karta.okrzyk.wymagane > 0 ? efektOkrzyku(sukcesy, karta.okrzyk.wymagane) : null;
   if (karta.zaklecie) return Math.max(0, Math.floor(Number(karta.zaklecie.wzmocnienia) || 0));
+  // Atak testem atrybutu (Uścisk raka): każdy sukces to jeden raz efektu.
+  if (karta.atakAtrybutem) return Math.max(0, Math.floor(Number(sukcesy) || 0));
   if (karta.atak) {
     if (przebicie === null || przebicie === undefined) return null;
     return Math.floor(Math.max(0, przebicie) / Math.max(1, Number(coIle) || 1));

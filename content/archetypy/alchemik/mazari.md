@@ -263,6 +263,20 @@ skrypty:
   - skrypt: trujacyRzyg
     droga: Żaba
     odPoziomu: 10
+  # Baran, poziom 7 – Rogi: w ataku bez broni pozycja okna ataku z obrażeniami równymi podwojonej Sile (tylko z Szarży).
+  - skrypt: rogi
+    droga: Baran
+    odPoziomu: 7
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Rak, poziom 5 – Uścisk Raka: test Siły zamiast okna ataku; „Nałóż” zadaje 1 obrażenie Obuchowe za każdy sukces.
+  - odPoziomu: 5
+    droga: Rak
+    nazwa: Uścisk raka
+    obrazenia:
+      - typ: obuchowe
+        wartosc: 1
+        rosnie: true
 ---
 ## Poziom 1 – Droga Mazari
 
@@ -348,7 +362,7 @@ Raz na Turę gdy wykonasz Szarżę, możesz w jej ramach wykonać darmowy atak w
 
 Wykonujesz potężne uderzenie obiema dłońmi jednocześnie – ten atak może być wykonany tylko z Szarży. Zadaje obrażenia równe twojej podwojonej Sile.
 
-*W Foundry: system tego nie liczy. Po Szarży zaatakuj pięściami, a przy trafieniu zadaj ręcznie obrażenia równe podwojonej Sile zamiast obrażeń z karty ataku.*
+*W Foundry: po Szarży zaatakuj pięściami i w oknie ataku zaznacz pozycję „Rogi (Baran)”. Karta ataku policzy obrażenia równe podwojonej Sile zamiast obrażeń pięści. Czy atak idzie z Szarży, system nie sprawdza.*
 
 ### Poziom 10 – Rozpędzony Baran
 
@@ -440,7 +454,7 @@ Gdy użyjesz Brudnej Sztuczki Schwytania, zadajesz pełne Obrażenia od Ataku.
 > **Uścisk raka** (akcja Ataku)
 > Tego Ataku możesz użyć w turze raz za każdy poziom Unieruchomienia, który nałożyłeś na wrogów. Wykonaj test Siły – za każdy sukces zadajesz jeden punkt obrażeń Ogłuszających.
 
-*W Foundry: „Uścisk raka” na liście akcji otwiera okno ataku, ale ten atak to test Siły. Zamknij okno, rzuć Siłę z karty postaci, zadaj ręcznie tyle obrażeń Ogłuszających, ile masz sukcesów, i odejmij sobie Akcję na karcie. Ile razy w turze możesz go użyć, system nie liczy.*
+*W Foundry: zaznacz przeciwnika i kliknij „Uścisk raka” na liście akcji. Otworzy się okno testu Siły, a rzut zużyje Akcję. Karta testu ma przycisk „Nałóż”, który zadaje zaznaczonemu przeciwnikowi 1 obrażenie Obuchowe za każdy sukces. Strona pisze o obrażeniach Ogłuszających, a system liczy je jako Obuchowe (pytanie do autora). Ile razy w turze możesz użyć tego ataku, system nie liczy.*
 
 ### Poziom 7 – Krok w Bok
 

@@ -9,7 +9,7 @@ import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
-import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, atakBezCelowania, preparatyPostaci,
+import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, obrazeniaRogow, atakBezCelowania, preparatyPostaci,
   wierszePreparatow, kontraObroncy, przekierowanieObroncy, celowanieOdInnych, wierszeObronyPrzeciw, okazjeObroncy, okazjeAtakujacego, efektyTrafien,
   okazjeZeSceny, bronPrzeladowana, SKRYPTY_OKAZJI_ZE_SCENY } from "../rules/skrypty.mjs";
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
@@ -342,9 +342,10 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // Skrypty zmieniające wynik ataku: obrażenia przy pudle, obrażenia z samych Przebić, Celowanie po trafieniu,
   // Przebicia zamiast obrażeń (Odrzucenie), podwójne Przebicia (Jedno Kłucie), kilka broni miotanych (Skrzydła).
   w.push(...wierszeWynikuAtaku(s.skrypty ?? [], zdolnosc, { sila: s.atrybuty.sila?.pula ?? 0, obrazeniaBroni: bron.obrazenia,
-    miotana: !bron.bestia && r.includes("miotana") })
+    miotana: !bron.bestia && r.includes("miotana"), bezBroni })
     .map(x => ({ ...x, ...(x.liczba ? { liczba: { ...x.liczba, co: L(x.liczba.co) } } : {}),
-      opis: x.pudlo ? game.i18n.format("EL.Walka.opisPudla", { ile: x.pudlo })
+      opis: x.rogi ? game.i18n.format("EL.Walka.opisRogow", { ile: obrazeniaRogow(s.atrybuty.sila?.pula ?? 0) })
+      : x.pudlo ? game.i18n.format("EL.Walka.opisPudla", { ile: x.pudlo })
       : x.celowaniePoTrafieniu ? L("EL.Walka.opisCelowaniaPoTrafieniu") : x.podwojnePrzebicia ? L("EL.Walka.opisJednegoKlucia")
       : x.zerujBron ? L("EL.Walka.opisZPrzebic") : x.odrzucenieWlasne ? L("EL.Walka.opisZabiSkok") : x.odrzucenie ? L("EL.Walka.opisOdrzucenia") : x.skrzydla ? L("EL.Walka.opisSkrzydel") : "" })));
   // Preparaty nałożone atutem (Podpalona Broń, Salamandra): efekt receptury na celu ataku.

@@ -172,6 +172,16 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Zdolności typów
 
+- **Darmowy poziom umiejętności** (Trening Bojowy, Wzrost Mocy; także Mag, Czarownik, Guślarz i Kapłan): przycisk
+  „Podnieś” przy zdolności podnosi umiejętność o 1, a karta nie liczy za ten poziom PD, dopóki umiejętność go ma;
+  limitu z atrybutu system nie sprawdza. Gdy postać straci poziom archetypu, umiejętność zostaje wyższa, ale liczy się
+  za pełne PD; poziom startowy z plemienia albo stanu rabatu nie daje. U Maga to zmiana: dotąd dopisek nie mówił, że
+  poziom Arkanów jest bez PD. Inna możliwość: podnosić poziom startowy (mniejszy rabat), obniżać umiejętność przy
+  utracie poziomu. Zmiana: `kosztPostaci` i `rabatyDarmowychPoziomow` w `module/rules/rozwoj.mjs`.
+- **Rogi i Uścisk raka** (Mazari): system nie sprawdza, czy Rogi idą z Szarży, i nie liczy użyć Uścisku raka w turze.
+  Uścisk raka to test Siły z przyciskiem „Nałóż” (1 obrażenie Obuchowe za sukces, przez Pancerz i Odporność), który
+  pamięć walki nie liczy jako ataku. Inna możliwość: osobna karta ataku, licznik użyć. Zmiana: `atakAtrybutem`
+  w `module/walka/zdolnosci.mjs` i `content/archetypy/alchemik/mazari.md`.
 - **Skutki Okrzyków** (Zagubienie, Rozbrojenie, Dorżnięcie): działają na każdą inną postać poza sojusznikiem (to samo
   nastawienie żetonu), bo inaczej Okrzyk Do Ataku osłabiałby sojuszników. Zagubienie podnosi Osłabienie do liczby
   twoich Okrzyków na postaci (najwyżej 3) i go nie zmniejsza. Dorżnięcie liczy tylko „Nałóż” w walce, wiadomość
@@ -418,11 +428,6 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Intuicją i Empatią albo Zręcznością i Ukrywaniem. Inna możliwość: sam dopisek. Zmiana: `content/plemiona/smolycze.md`.
 - **Odskok i Kleszcze** (Pan Kotów): darmowy Skok gracz wybiera sam w oknie kosztu Komendy; tego, czy atak chybił
   albo czy obaj trafiliście, system nie sprawdza. Zmiana: `content/archetypy/wladca-bestii/pan-kotow.md`.
-- **Wzrost Mocy** (Herold, poziomy 3, 6 i 9): gracz podnosi umiejętność i wpisuje ręczną poprawkę PD: minus 5 PD
-  razy nowy poziom, z powodem „Wzrost Mocy”. Inna możliwość: darmowy poziom umiejętności liczony przez kartę, co
-  wymaga kodu. Zmiana: `content/archetypy/herold/_archetyp.md`.
-  Tak samo Trening Bojowy u Wojownika, Strzelca i Kawalerzysty (u Kawalerzysty przy obu umiejętnościach). Zmiana:
-  dopiski w trzech plikach `_archetyp.md`.
 - **Zasadzka** (Łotr, poziom 5): +1 Akcja z przełącznikiem „w turze Zaskoczenia” na karcie; gracz zaznacza go
   w tej turze i odznacza po niej. Inna możliwość: gracz sam zmienia pole Akcje. Zmiana: efekt `limit: akcje`
   i `warunki` w `content/archetypy/lotr/_archetyp.md`.

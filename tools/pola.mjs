@@ -16,7 +16,7 @@ import {
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
   LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY,
   CELE_OBSZAROW, SILA_UNIERUCHOMIENIA, EMOCJE, EMOCJE_PODSTAWOWE, FOLDER_PIESNI, SYSTEM_ID,
-  FORMY_MAGII, GRUPY_ZAWEZENIA, ZAWEZENIA_ZAKLEC, maZawezenieZaklec, efektStaly, KSZTALTY_ZAKLEC
+  FORMY_MAGII, GRUPY_ZAWEZENIA, ZAWEZENIA_ZAKLEC, maZawezenieZaklec, efektStaly, KSZTALTY_ZAKLEC, GRUPY_DARMOWEGO_POZIOMU
 } from "../module/config.mjs";
 import { parsujBudowe } from "../module/rules/arkana.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
@@ -264,7 +264,9 @@ function sprawdzPole(klucz, def, wartosc) {
  * także atak), „- celowanie: precyzja|wieleOznaczen|drugiCel” (bez liczby, działają zawsze) albo „- celowanie: jedenZnacznik”
  * (bez liczby, zwykle z „zawsze: false” i „gdy: celZaskoczony”); limit Celowania na jednym przeciwniku: „- limit: celowanie”.
  * Koszt rozwoju: „- kosztRozwoju: krzepa” + wartosc (PD więcej za każdy poziom) i/lub mnoznik (zamiast 10 × nowy
- * poziom); „- kosztRozwoju: nowaUmiejetnosc” + wartosc (PD więcej za naukę umiejętności od zera).
+ * poziom); „- kosztRozwoju: nowaUmiejetnosc” + wartosc (PD więcej za naukę umiejętności od zera); „- kosztRozwoju:
+ * darmowyPoziom” + umiejetnosc (grupa bojowa|charyzma albo jedna umiejętność; bez liczby, tylko w poziomie archetypu
+ * i typu): jeden poziom umiejętności bez PD, gracz podnosi go przyciskiem „Podnieś” przy zdolności.
  * Reakcja obronna innym atrybutem: „- zamiana: unik|parowanie” + atrybut albo umiejetnosc (sukcesy osobnego testu).
  * Inna umiejętność zamiast zwykłej: „- zamianaUmiejetnosci: walkaWrecz” (albo „atak”: każdy atak bronią) + umiejetnosc
  * (którą testujesz zamiast niej), opcjonalnie rodzajBroni i nazwaBroni (fragment nazwy broni), wOkrzyku (true: tylko
@@ -367,12 +369,19 @@ function sprawdzEfekty(lista, def = {}) {
       wynik.zasob = e.zasob;
     }
     if (e.mnoznik !== undefined) {
-      if (rodzaj !== "kosztRozwoju" || wynik.cel === "nowaUmiejetnosc") throw new Error(`${gdzie}: „mnoznik” działa tylko przy „kosztRozwoju” z atrybutem`);
+      if (rodzaj !== "kosztRozwoju" || ["nowaUmiejetnosc", "darmowyPoziom"].includes(wynik.cel)) throw new Error(`${gdzie}: „mnoznik” działa tylko przy „kosztRozwoju” z atrybutem`);
       if (!Number.isInteger(e.mnoznik) || e.mnoznik < 0) throw new Error(`${gdzie}: „mnoznik” musi być liczbą całkowitą od 0 (jest: ${JSON.stringify(e.mnoznik)})`);
       wynik.mnoznik = e.mnoznik;
       if (e.wartosc === undefined) wynik.wartosc = 0;
     }
     if (rodzaj === "kosztRozwoju" && e.zawsze !== undefined) throw new Error(`${gdzie}: „kosztRozwoju” działa zawsze, usuń „zawsze”`);
+    // Darmowy poziom umiejętności (Trening Bojowy, Wzrost Mocy): grupa albo jedna umiejętność, bez liczby.
+    if (rodzaj === "kosztRozwoju" && wynik.cel === "darmowyPoziom") {
+      if (!def.poziomy) throw new Error(`${gdzie}: „kosztRozwoju: darmowyPoziom” działa tylko w poziomie archetypu albo typu (przycisk „Podnieś” jest przy zdolności z poziomu)`);
+      if (e.wartosc !== undefined) throw new Error(`${gdzie}: „kosztRozwoju: darmowyPoziom” nie ma liczby, usuń „wartosc” (każdy taki efekt to jeden poziom)`);
+      if (e.umiejetnosc === undefined) throw new Error(`${gdzie}: przy „kosztRozwoju: darmowyPoziom” podaj „umiejetnosc”: grupę (${Object.keys(GRUPY_DARMOWEGO_POZIOMU).join(", ")}) albo jedną umiejętność`);
+      wynik.umiejetnosc = sprawdzPole(`${gdzie}: umiejetnosc`, wybor({ ...GRUPY_DARMOWEGO_POZIOMU, ...UMIEJETNOSCI }), e.umiejetnosc);
+    }
     if (rodzaj === "inkantacja" && wynik.cel === "bezKoncentracji" && e.wartosc !== undefined) throw new Error(`${gdzie}: „inkantacja: bezKoncentracji” nie ma liczby, usuń „wartosc”`);
     // Zawężenie do zaklęć (rules/magia-zdolnosci.mjs → pasujeZawezenie): forma, grupa, rodzaj zaklęcia, nazwa.
     const zawezenie = ZAWEZENIA_ZAKLEC.filter(k => e[k] !== undefined);
@@ -475,8 +484,9 @@ function sprawdzEfekty(lista, def = {}) {
     } else {
       if (e.nazwaBroni !== undefined) throw new Error(`${gdzie}: „nazwaBroni” działa tylko przy „zamianaUmiejetnosci”`);
       if (e.wOkrzyku !== undefined) throw new Error(`${gdzie}: „wOkrzyku” działa tylko przy „zamianaUmiejetnosci”`);
-      if (e.umiejetnosc !== undefined && !(rodzaj === "zamiana" && ["unik", "parowanie"].includes(wynik.cel)) && rodzaj !== "darmowe") {
-        throw new Error(`${gdzie}: „umiejetnosc” działa tylko przy „zamianaUmiejetnosci”, „zamiana: unik|parowanie” i „darmowe: okrzyk|okrzykReakcja”`);
+      if (e.umiejetnosc !== undefined && !(rodzaj === "zamiana" && ["unik", "parowanie"].includes(wynik.cel)) && rodzaj !== "darmowe"
+        && !(rodzaj === "kosztRozwoju" && wynik.cel === "darmowyPoziom")) {
+        throw new Error(`${gdzie}: „umiejetnosc” działa tylko przy „zamianaUmiejetnosci”, „zamiana: unik|parowanie”, „darmowe: okrzyk|okrzykReakcja” i „kosztRozwoju: darmowyPoziom”`);
       }
     }
     if (rodzaj === "zamiana" && wynik.cel === "szermiercza") {

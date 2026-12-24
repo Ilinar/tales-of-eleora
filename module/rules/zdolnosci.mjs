@@ -111,7 +111,10 @@ export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty
   "Boom!": "boom",
   // Rozładowanie i Oczyszczenie (Czarownik): wybór emocji i karta skutku (walka/emocje.mjs); Wywołanie (Guślarz):
   // test zamykający Litanię (walka/wiara.mjs). Te same przyciski są w sekcji magii na karcie.
-  "Rozładowanie": "rozladowanie", "Oczyszczenie": "oczyszczenie", "Wywołanie": "wywolanie" };
+  "Rozładowanie": "rozladowanie", "Oczyszczenie": "oczyszczenie", "Wywołanie": "wywolanie",
+  // Uścisk raka (Mazari, Droga Rak): zamiast okna ataku test Siły, a „Nałóż” zadaje zaznaczonemu celowi obrażenia
+  // z pola `czasowy` zdolności tyle razy, ile sukcesów (walka/zdolnosci.mjs → atakAtrybutem).
+  "Uścisk raka": "atakAtrybutem" };
 
 /**
  * Pozycja listy akcji z efektu „reakcja”: nazwa (z efektu albo atutu), koszt i wbudowane działanie.

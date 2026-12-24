@@ -2,7 +2,7 @@
  * Efekty czasowe w grze: przyciski „Nałóż” na karcie czatu, osobny wpis na karcie postaci (Item „efekt”)
  * i odliczanie na końcu tury postaci, która ma efekt. Zasady odliczania: rules/efekty-czasowe.mjs.
  */
-import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, STANY, TYPY_OBRAZEN, WARTOSCI_UZYWAJACEGO } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, STANY, TYPY_OBRAZEN, WARTOSCI_UZYWAJACEGO, UMIEJETNOSCI, GRUPY_DARMOWEGO_POZIOMU } from "../config.mjs";
 import {
   maCzasowy, poTurze, ktoOdlicza, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, przebicieSporuOkrzyku,
   liczbaRazy, pomnozEfekt, warunekZAtaku, wartosciUzywajacego, koniecPrzyUzyciu, razyDlaCelu, obrazeniaNakladane, razyZnane, nakladaSamo, stanyPoNalozeniu
@@ -41,7 +41,9 @@ function opisEfektu(e) {
     case "celowanie": return e.cel === "precyzja" ? cel : `${cel} ${ile}`;
     case "hartPrzeciwnika": return F("EL.Efekt.hart", { ile: e.wartosc, cel });
     case "kosztRozwoju": {
-      // Koszt rozwoju: „Krzepa: +5 PD za poziom”, „Intuicja: 5 PD × nowy poziom”, „Nauka nowej umiejętności: +5 PD”.
+      // Koszt rozwoju: „Krzepa: +5 PD za poziom”, „Intuicja: 5 PD × nowy poziom”, „Nauka nowej umiejętności: +5 PD”,
+      // „Darmowy poziom umiejętności: Broń Ciężka”.
+      if (e.cel === "darmowyPoziom") return `${cel}: ${L(GRUPY_DARMOWEGO_POZIOMU[e.umiejetnosc] ? `EL.Rozwoj.grupaDarmowego.${e.umiejetnosc}` : UMIEJETNOSCI[e.umiejetnosc]?.etykieta ?? "")}`;
       const czesci = [];
       if (e.mnoznik > 0) czesci.push(F("EL.Efekt.kosztMnoznik", { mnoznik: e.mnoznik }));
       if (e.wartosc) czesci.push(F(e.cel === "nowaUmiejetnosc" ? "EL.Efekt.kosztNowej" : "EL.Efekt.koszt", { ile: `${e.wartosc < 0 ? "−" : "+"}${Math.abs(e.wartosc)}` }));

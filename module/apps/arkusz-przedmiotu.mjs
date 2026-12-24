@@ -3,7 +3,7 @@ import {
   SYSTEM_ID, ATRYBUTY, SILA_UNIERUCHOMIENIA, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC, RODZAJE_MODLITW, RODZAJE_LITANII, EMOCJE, EMOCJE_PODSTAWOWE,
-  FORMY_MAGII, GRUPY_ZAWEZENIA, maZawezenieZaklec, KSZTALTY_ZAKLEC, OBSZARY
+  FORMY_MAGII, GRUPY_ZAWEZENIA, maZawezenieZaklec, KSZTALTY_ZAKLEC, OBSZARY, GRUPY_DARMOWEGO_POZIOMU
 } from "../config.mjs";
 import { nazwaMiejsca } from "../rules/arkana.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
@@ -112,7 +112,11 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       // ataku i zużywa Reakcję.
       opcjeAtakuReakcji: e.rodzaj === "reakcja" ? Object.fromEntries(["", ...ATAKI_REAKCJI].map(k => [k, game.i18n.localize(`EL.Atut.atakReakcji.${k || "brak"}`)])) : null,
       // Koszt rozwoju atrybutu: mnożnik „× nowy poziom” zamiast zwykłego (0 = zwykły).
-      maMnoznik: e.rodzaj === "kosztRozwoju" && e.cel !== "nowaUmiejetnosc",
+      maMnoznik: e.rodzaj === "kosztRozwoju" && !["nowaUmiejetnosc", "darmowyPoziom"].includes(e.cel),
+      // Darmowy poziom umiejętności (Trening Bojowy, Wzrost Mocy): grupa umiejętności albo jedna umiejętność.
+      opcjeDarmowegoPoziomu: e.rodzaj === "kosztRozwoju" && e.cel === "darmowyPoziom" ? {
+        ...Object.fromEntries(Object.keys(GRUPY_DARMOWEGO_POZIOMU).map(k => [k, game.i18n.localize(`EL.Rozwoj.grupaDarmowego.${k}`)])),
+        ...opcje(UMIEJETNOSCI, v => v.etykieta) } : null,
       // Premia zależna od liczby: co się liczy i za ile sztuk jest jedna premia (gracz wpisuje liczbę w oknie rzutu).
       maZaKazde: maZaKazde(e),
       // Stała premia (statystyka, ochrona…) z „zawsze” odznaczonym działa tylko w atucie, z przełącznikiem sytuacji na karcie.
@@ -374,7 +378,9 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (e.zawsze !== false || !WARUNKI_GDY[e.gdy] || (WARUNKI_GDY[e.gdy].cel && !maGdyCelu(e))
         || (WARUNKI_GDY[e.gdy].polozenie && !maGdyPolozenia(e))) e.gdy = "";
       if (e.rodzaj !== "zamianaUmiejetnosci" && !(e.rodzaj === "zamiana" && ["unik", "parowanie"].includes(e.cel))
-        && !(e.rodzaj === "darmowe" && DARMOWE_DZIALANIA[e.cel]?.wywolanie === "okrzyk")) e.umiejetnosc = "";
+        && !(e.rodzaj === "darmowe" && DARMOWE_DZIALANIA[e.cel]?.wywolanie === "okrzyk")
+        && !(e.rodzaj === "kosztRozwoju" && e.cel === "darmowyPoziom")) e.umiejetnosc = "";
+      if (e.rodzaj === "kosztRozwoju" && e.cel === "darmowyPoziom" && !e.umiejetnosc) e.umiejetnosc = Object.keys(GRUPY_DARMOWEGO_POZIOMU)[0];
       // Koszt: Komenda (pusty = Akcja) albo ulga (pusty = darmowa); okres i nazwa ulgi tylko tam, gdzie są pola.
       if (e.rodzaj === "ulga") {
         if (!KOSZTY_ULGI[e.koszt]) e.koszt = "darmowa";
@@ -386,7 +392,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
         if (e.rodzaj !== "komenda") e.koszt = "";
         e.okres = "";
       }
-      if (e.rodzaj !== "kosztRozwoju" || e.cel === "nowaUmiejetnosc") e.mnoznik = 0;
+      if (e.rodzaj !== "kosztRozwoju" || ["nowaUmiejetnosc", "darmowyPoziom"].includes(e.cel)) e.mnoznik = 0;
       // Zawężenie do zaklęć tylko przy efektach magii.
       if (!maZawezenieZaklec(e)) for (const k of ["forma", "grupa", "rodzajZaklecia", "zaklecie"]) e[k] = "";
       if (!["obrazenia", "stan"].includes(e.rodzaj)) e.typ = "";

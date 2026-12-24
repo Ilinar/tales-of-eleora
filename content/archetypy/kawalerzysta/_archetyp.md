@@ -25,6 +25,27 @@ efekty:
     wartosc: 2
     zawsze: false
     odPoziomu: 7
+  # Poziom 3 – Trening Bojowy: Broń Ciężka i Broń Lekka o 1 poziom bez PD (dwa przyciski „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: bronCiezka
+    odPoziomu: 3
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: bronLekka
+    odPoziomu: 3
+  # Poziom 6 – Trening Bojowy: Broń Ciężka i Broń Lekka o 1 poziom bez PD (dwa przyciski „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: bronCiezka
+    odPoziomu: 6
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: bronLekka
+    odPoziomu: 6
+  # Poziom 9 – Trening Bojowy: Broń Ciężka i Broń Lekka o 1 poziom bez PD (dwa przyciski „Podnieś” przy zdolności).
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: bronCiezka
+    odPoziomu: 9
+  - kosztRozwoju: darmowyPoziom
+    umiejetnosc: bronLekka
+    odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 5 – Chwila namysłu: Sterowanie liczy się jak Przygotowanie.
@@ -48,7 +69,7 @@ Używając broni kawaleryjskiej, otrzymujesz premię 1 kostki do wszystkich atak
 
 Podnieś umiejętności Broń Ciężka i Broń Lekka o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: podnieś obie umiejętności na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom każdej z nich, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij przy tej zdolności oba przyciski, „Podnieś: Broń Ciężka” i „Podnieś: Broń Lekka”. Karta podniesie każdą z tych umiejętności o 1 poziom i nie policzy za te poziomy PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 4 – W Locie
 
@@ -66,7 +87,7 @@ Zawsze gdy używasz Sterowania, jesteś traktowany tak, jakbyś wykonał Przygot
 
 Podnieś umiejętności Broń Ciężka i Broń Lekka o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: podnieś obie umiejętności na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom każdej z nich, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij przy tej zdolności oba przyciski, „Podnieś: Broń Ciężka” i „Podnieś: Broń Lekka”. Karta podniesie każdą z tych umiejętności o 1 poziom i nie policzy za te poziomy PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 7 – Przewaga
 
@@ -84,7 +105,7 @@ Gdy dosiadasz Wierzchowca, dodaj 1 kostkę do Ataku za każde 3 przebyte w tej t
 
 Podnieś umiejętności Broń Ciężka i Broń Lekka o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: podnieś obie umiejętności na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom każdej z nich, z powodem „Trening Bojowy”. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij przy tej zdolności oba przyciski, „Podnieś: Broń Ciężka” i „Podnieś: Broń Lekka”. Karta podniesie każdą z tych umiejętności o 1 poziom i nie policzy za te poziomy PD. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 10 – Śmiertelna Prędkość
 

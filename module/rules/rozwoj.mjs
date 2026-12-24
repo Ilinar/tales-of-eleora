@@ -4,7 +4,7 @@
  * Bez globali Foundry (używają tego testy w Node).
  */
 
-import { SYSTEM_ID, UMIEJETNOSCI } from "../config.mjs";
+import { SYSTEM_ID, UMIEJETNOSCI, GRUPY_DARMOWEGO_POZIOMU } from "../config.mjs";
 import { maCzasowy } from "./efekty-czasowe.mjs";
 import { naliczonyPoczatek } from "./poczatek.mjs";
 
@@ -51,7 +51,7 @@ function kosztPoziomow(od, poziom, mnoznik, dodatek = 0) {
 export function zmianyKosztu(efekty = []) {
   const wynik = { atrybuty: {}, nowaUmiejetnosc: 0 };
   for (const e of efekty) {
-    if (e.rodzaj !== "kosztRozwoju") continue;
+    if (e.rodzaj !== "kosztRozwoju" || e.cel === "darmowyPoziom") continue;
     const ile = Number(e.wartosc) || 0;
     if (e.cel === "nowaUmiejetnosc") { wynik.nowaUmiejetnosc += ile; continue; }
     const a = wynik.atrybuty[e.cel] ??= { dodatek: 0, mnoznik: 0 };
@@ -76,6 +76,92 @@ export function kosztAtrybutu(klucz, poziom, { dodatek = 0, mnoznik = 0 } = {}) 
  */
 export function kosztUmiejetnosci(poziom, startowy = 0, { nowa = 0 } = {}) {
   return kosztPoziomow(startowy, poziom, 5) + (!(startowy > 0) && poziom >= 1 ? Math.max(0, nowa) : 0);
+}
+
+/*
+ * Darmowy poziom umiejętności (Trening Bojowy, Wzrost Mocy): efekt zdolności `kosztRozwoju: darmowyPoziom`, a w polu
+ * `umiejetnosc` grupa (config.GRUPY_DARMOWEGO_POZIOMU) albo jedna umiejętność. Każdy taki efekt to jedno podniesienie
+ * o 1 poziom. Gracz podnosi umiejętność przyciskiem „Podnieś” przy zdolności, a zdolność zapamiętuje w polu `wybor`
+ * (pozycja nr i = i-ty taki efekt) umiejętność i poziom po podniesieniu. Koszt umiejętności maleje o 5 PD razy ten
+ * poziom, dopóki umiejętność go ma. Limitu z poziomu atrybutu system nie sprawdza.
+ */
+
+/** Efekty darmowego poziomu wśród efektów zdolności, w kolejności. */
+export const efektyDarmowegoPoziomu = (efekty = []) => (efekty ?? []).filter(e => e.rodzaj === "kosztRozwoju" && e.cel === "darmowyPoziom");
+
+/** Umiejętności do wyboru przy jednym efekcie darmowego poziomu (pole `umiejetnosc`: grupa albo umiejętność). */
+export const opcjeDarmowegoPoziomu = umiejetnosc =>
+  GRUPY_DARMOWEGO_POZIOMU[umiejetnosc] ? [...GRUPY_DARMOWEGO_POZIOMU[umiejetnosc]] : UMIEJETNOSCI[umiejetnosc] ? [umiejetnosc] : [];
+
+/**
+ * Darmowe poziomy jednej zdolności do pokazania na karcie.
+ * @param {{efekty?: object[], wybor?: {umiejetnosc: string, poziom: number}[]}} system  dane zdolności
+ * @returns {{nr: number, opcje: string[], umiejetnosc: string, poziom: number}[]}  `poziom` > 0: już podniesiona
+ *   (`umiejetnosc` to wtedy wybrana); przy jednej opcji `umiejetnosc` jest od razu ustawiona
+ */
+export function darmowePoziomy(system = {}) {
+  return efektyDarmowegoPoziomu(system.efekty).map((e, nr) => {
+    const opcje = opcjeDarmowegoPoziomu(e.umiejetnosc);
+    const w = system.wybor?.[nr];
+    const poziom = poziomN(w?.poziom);
+    return { nr, opcje, umiejetnosc: poziom > 0 ? w.umiejetnosc : opcje.length === 1 ? opcje[0] : "", poziom };
+  });
+}
+
+/** Lista `wybor` bez dziur: pozycje do numeru `nr` włącznie. */
+const pelnaLista = (wybor = [], nr = 0) => Array.from({ length: Math.max((wybor ?? []).length, nr + 1) },
+  (_, i) => ({ umiejetnosc: wybor?.[i]?.umiejetnosc ?? "", poziom: poziomN(wybor?.[i]?.poziom) }));
+
+/**
+ * Podniesienie umiejętności darmowym poziomem nr `nr`.
+ * @param {object} system  dane zdolności (efekty, wybor)
+ * @param {number} nr
+ * @param {string} umiejetnosc  wybrana umiejętność; musi być wśród opcji tego efektu
+ * @param {number} obecny  obecny poziom tej umiejętności na karcie
+ * @returns {{umiejetnosc: string, poziom: number, wybor: object[]}|null}  nowy poziom umiejętności i nowa lista `wybor`;
+ *   null, gdy efektu nie ma, umiejętność nie pasuje albo ten poziom jest już wykorzystany
+ */
+export function podniesDarmowy(system, nr, umiejetnosc, obecny) {
+  const d = darmowePoziomy(system)[nr];
+  if (!d || d.poziom > 0 || !d.opcje.includes(umiejetnosc)) return null;
+  const poziom = poziomN(obecny) + 1;
+  const wybor = pelnaLista(system.wybor, nr);
+  wybor[nr] = { umiejetnosc, poziom };
+  return { umiejetnosc, poziom, wybor };
+}
+
+/**
+ * Cofnięcie darmowego poziomu nr `nr`: lista `wybor` bez niego i poziom umiejętności o 1 niższy, jeśli wciąż ma
+ * zapamiętany poziom (gdy gracz zmienił ją ręcznie, poziom zostaje).
+ * @returns {{umiejetnosc: string, poziom: number|null, wybor: object[]}|null}  `poziom`: null = bez zmiany
+ */
+export function cofnijDarmowy(system, nr, obecny) {
+  const d = darmowePoziomy(system)[nr];
+  if (!d || !(d.poziom > 0)) return null;
+  const wybor = pelnaLista(system.wybor, nr);
+  wybor[nr] = { umiejetnosc: "", poziom: 0 };
+  return { umiejetnosc: d.umiejetnosc, poziom: poziomN(obecny) === d.poziom ? d.poziom - 1 : null, wybor };
+}
+
+/**
+ * Rabat PD z darmowych poziomów: dla każdej umiejętności 5 PD razy każdy zapamiętany poziom, który umiejętność wciąż
+ * ma i który jest ponad jej poziomem startowym (ten sam poziom liczy się raz).
+ * @param {Iterable<{type: string, system: object}>} przedmioty  przedmioty postaci (liczą się zdolności z `wybor`)
+ * @param {Record<string, {poziom: number}>} umiejetnosci
+ * @param {Record<string, number>} [startowe]
+ * @returns {Record<string, number>}
+ */
+export function rabatyDarmowychPoziomow(przedmioty = [], umiejetnosci = {}, startowe = {}) {
+  const poziomy = {};
+  for (const i of przedmioty) {
+    if (i.type !== "zdolnosc") continue;
+    for (const d of darmowePoziomy(i.system)) {
+      if (!(d.poziom > 0) || !d.umiejetnosc) continue;
+      if (poziomN(umiejetnosci[d.umiejetnosc]?.poziom) < d.poziom || d.poziom <= poziomN(startowe[d.umiejetnosc])) continue;
+      (poziomy[d.umiejetnosc] ??= new Set()).add(d.poziom);
+    }
+  }
+  return Object.fromEntries(Object.entries(poziomy).map(([k, s]) => [k, 5 * [...s].reduce((a, p) => a + p, 0)]));
 }
 
 /** Cechy negatywne dają przy tworzeniu postaci łącznie najwyżej tyle PD. */
@@ -220,6 +306,7 @@ export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = []
   const lista = [...przedmioty];
   const zmiany = zmianyKosztu(efekty);
   const startowe = poziomyStartowe(lista);
+  const rabaty = rabatyDarmowychPoziomow(lista, umiejetnosci, startowe);
   const typy = lista.filter(i => i.type === "typ");
   // Jeden typ = jeden archetyp; archetyp, który nie ma jeszcze typu, też jest kolejnym archetypem.
   const archetypy = [...typy.map(t => t.system.archetyp || t.name),
@@ -228,7 +315,9 @@ export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = []
   const atuty = grupa => cechy.filter(i => grupaCechy(i.system.rodzaj) === grupa).map(i => ({ nazwa: i.name, koszt: i.system.koszt }));
   const pozycje = {
     atrybuty: Object.entries(atrybuty).map(([klucz, a]) => ({ klucz, poziom: a.wartosc, koszt: kosztAtrybutu(klucz, a.wartosc, zmiany.atrybuty[klucz]) })),
-    umiejetnosci: Object.entries(umiejetnosci).map(([klucz, u]) => ({ klucz, poziom: u.poziom, koszt: kosztUmiejetnosci(u.poziom, startowe[klucz], { nowa: zmiany.nowaUmiejetnosc }) })),
+    // Darmowe poziomy (Trening Bojowy, Wzrost Mocy) zmniejszają koszt umiejętności (rabatyDarmowychPoziomow).
+    umiejetnosci: Object.entries(umiejetnosci).map(([klucz, u]) => ({ klucz, poziom: u.poziom,
+      koszt: Math.max(0, kosztUmiejetnosci(u.poziom, startowe[klucz], { nowa: zmiany.nowaUmiejetnosc }) - (rabaty[klucz] ?? 0)) })),
     cechy: atuty("cechy"),
     zdolnosci: atuty("zdolnosci"),
     archetypy: archetypy.map((nazwa, i) => ({ nazwa, koszt: kosztArchetypu(i) })),

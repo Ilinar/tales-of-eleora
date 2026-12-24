@@ -21,7 +21,7 @@ import { naCzat } from "../czat/wiadomosci.mjs";
 import { opisaneCechy } from "../czat/karty.mjs";
 import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
-import { poziomyTypu, stanPoziomu, maZdolnosc } from "../rules/rozwoj.mjs";
+import { poziomyTypu, stanPoziomu, maZdolnosc, darmowePoziomy, efektyDarmowegoPoziomu, podniesDarmowy, cofnijDarmowy } from "../rules/rozwoj.mjs";
 import { moznaNalozyc, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { daneNakladania, opisEfektow, opisStanow, opisCzasuEfektu } from "../walka/efekty-czasowe.mjs";
 import { KreatorPostaci } from "./kreator-postaci.mjs";
@@ -120,6 +120,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       itemUsun: ArkuszPostaci.#itemUsun,
       itemPostuj: ArkuszPostaci.#itemPostuj,
       itemPrzelacz: ArkuszPostaci.#itemPrzelacz,
+      darmowyPodnies: ArkuszPostaci.#darmowyPodnies,
+      darmowyCofnij: ArkuszPostaci.#darmowyCofnij,
       poziomNaCzat: ArkuszPostaci.#poziomNaCzat,
       poziomEdytuj: ArkuszPostaci.#poziomEdytuj,
       efektTury: ArkuszPostaci.#efektTury,
@@ -421,6 +423,16 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     return { lista };
   }
 
+  /** Darmowe poziomy umiejętności przy zdolności (Trening Bojowy, Wzrost Mocy): przycisk „Podnieś” albo wybrana umiejętność. */
+  #darmowePrzy(zdolnosc) {
+    const nazwa = k => game.i18n.localize(UMIEJETNOSCI[k]?.etykieta ?? k);
+    return darmowePoziomy(zdolnosc.system).filter(d => d.opcje.length).map(d => ({ nr: d.nr, poziom: d.poziom,
+      podpis: d.poziom ? game.i18n.format("EL.Rozwoj.podniesiona", { umiejetnosc: nazwa(d.umiejetnosc), poziom: d.poziom }) : "",
+      // Przy jednej umiejętności (Kawalerzysta: dwa przyciski) jej nazwa stoi na przycisku.
+      etykieta: d.opcje.length === 1 ? `${game.i18n.localize("EL.Rozwoj.podnies")}: ${nazwa(d.opcje[0])}` : game.i18n.localize("EL.Rozwoj.podnies"),
+      opis: d.opcje.map(nazwa).join(", ") }));
+  }
+
   /** Blok zakładki Archetyp: kolumny poziomów archetypu i typu z oznaczeniem osiągniętych. */
   #blokArchetypu({ typ, archetyp, poziom }) {
     const id = typ?.id ?? archetyp.id;
@@ -429,7 +441,10 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const kolumna = item => poziomyTypu(item.system).filter(maZdolnosc).map(p => {
       const zdolnosc = this.document.items.find(i => i.type === "zdolnosc" && i.system.zrodlo === item.id && i.system.poziom === p.numer) ?? null;
       return { numer: p.numer, nazwa: p.nazwa, opis: foundry.utils.cleanHTML(p.opis), stan: stanPoziomu(p.numer, poziom), itemId: item.id,
-        bezEdycji: p.droga && p.numer > poziom, zdolnosc, sytuacja: zdolnosc ? sytuacjaPrzy(zdolnosc) : "" };
+        bezEdycji: p.droga && p.numer > poziom, zdolnosc, sytuacja: zdolnosc ? sytuacjaPrzy(zdolnosc) : "",
+        // Przełącznik efektów tylko przy efektach, które działają na karcie; darmowy poziom ma własny przycisk „Podnieś”.
+        przelacznik: !!zdolnosc && zdolnosc.system.efekty.length > efektyDarmowegoPoziomu(zdolnosc.system.efekty).length,
+        darmowe: zdolnosc ? this.#darmowePrzy(zdolnosc) : [] };
     });
     const kolA = archetyp ? kolumna(archetyp) : [];
     const kolT = typ ? kolumna(typ) : [];
@@ -889,6 +904,52 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
     const pole = el.dataset.pole;
     if (item) await item.update({ [`system.${pole}`]: !foundry.utils.getProperty(item.system, pole) });
+  }
+
+  /**
+   * „Podnieś” przy zdolności z darmowym poziomem (Trening Bojowy, Wzrost Mocy): przy kilku umiejętnościach okno wyboru,
+   * potem umiejętność o 1 poziom wyżej, a zdolność zapamiętuje wybór; koszt PD liczy kosztPostaci. Limitu z poziomu
+   * atrybutu karta nie sprawdza.
+   */
+  static async #darmowyPodnies(ev, el) {
+    ev.preventDefault(); // klik nie rozwija opisu poziomu
+    const aktor = this.document;
+    const item = aktor.items.get(el.closest("[data-zdolnosc-id]")?.dataset.zdolnoscId);
+    if (!item) return;
+    const nr = Number(el.dataset.nr);
+    const d = darmowePoziomy(item.system)[nr];
+    if (!d || d.poziom > 0) return;
+    let umiejetnosc = d.umiejetnosc;
+    if (!umiejetnosc) {
+      const e = foundry.utils.escapeHTML;
+      umiejetnosc = await foundry.applications.api.DialogV2.prompt({
+        window: { title: `${item.name}: ${game.i18n.localize("EL.Rozwoj.wybierzUmiejetnosc")}` },
+        content: `<p>${e(game.i18n.localize("EL.Rozwoj.podniesOpis"))}</p><select name="umiejetnosc">${d.opcje.map(k =>
+          `<option value="${k}">${e(game.i18n.localize(UMIEJETNOSCI[k]?.etykieta ?? k))} (${aktor.system.umiejetnosci[k]?.poziom ?? 0})</option>`).join("")}</select>`,
+        ok: { label: game.i18n.localize("EL.Rozwoj.podnies"), callback: (_, przycisk) => przycisk.form.elements.umiejetnosc.value },
+        rejectClose: false
+      });
+      if (!umiejetnosc) return;
+    }
+    const wynik = podniesDarmowy(item.system, nr, umiejetnosc, aktor.system.umiejetnosci[umiejetnosc]?.poziom);
+    if (!wynik) return;
+    await aktor.update({ [`system.umiejetnosci.${umiejetnosc}.poziom`]: wynik.poziom });
+    await item.update({ "system.wybor": wynik.wybor });
+  }
+
+  /** Cofnięcie darmowego poziomu: umiejętność traci ten poziom (jeśli wciąż go ma), a „Podnieś” wraca. */
+  static async #darmowyCofnij(ev, el) {
+    ev.preventDefault();
+    const aktor = this.document;
+    const item = aktor.items.get(el.closest("[data-zdolnosc-id]")?.dataset.zdolnoscId);
+    if (!item) return;
+    const nr = Number(el.dataset.nr);
+    const d = darmowePoziomy(item.system)[nr];
+    if (!d?.umiejetnosc) return;
+    const wynik = cofnijDarmowy(item.system, nr, aktor.system.umiejetnosci[d.umiejetnosc]?.poziom);
+    if (!wynik) return;
+    await item.update({ "system.wybor": wynik.wybor });
+    if (wynik.poziom !== null) await aktor.update({ [`system.umiejetnosci.${wynik.umiejetnosc}.poziom`]: wynik.poziom });
   }
 
   /** Przyciski z sekcji Bitwa (akcje, Zasłona, Odpoczynek, resety…). */
