@@ -14,6 +14,7 @@ import { testStatystyki, testUmiejetnosci, przeprowadzTest, wierszeTestu } from 
 import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji, ofiarowanie } from "./magia.mjs";
 import { rozladowanieMocy, oczyszczenie } from "./emocje.mjs";
 import { wywolanie } from "./wiara.mjs";
+import { biezacyUczestnik, wybierzCel, oddaj } from "./oddanie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { uzyjPreparatu, uzyjReceptury, rzucPreparat } from "./preparaty.mjs";
 import { uzyjKomendy } from "./towarzysze.mjs";
@@ -94,6 +95,27 @@ const nakladanieZdolnosci = (aktor, item) => item?.type === "bron" ? null : dane
  * `ulga`: źródło innego kosztu (efekt „ulga”, np. Wieczny Zamęt), wtedy koszt to „Wieczny Zamęt: Darmowa”;
  * `nakladanie`: dodatkowe efekty z przyciskiem „Nałóż” (daneNakladania), np. z atutu przy Komendzie (Pomocne Przeczucie).
  */
+/**
+ * Oddanie inicjatywy (walka/oddanie.mjs): tylko w turze tej postaci w trwającej walce. Wybór uczestnika, który działa
+ * jeszcze po niej, koszt (Reakcja), karta w czacie, a na końcu zapis w walce: tracker przestawia postać zaraz za
+ * wybranym i zaczyna turę następnego. Poza swoją turą tylko ostrzeżenie, bez kosztu.
+ */
+async function oddanieInicjatywy(aktor, z, rodzaj, { ulga = "" } = {}) {
+  const walka = game.combat;
+  const uczestnik = biezacyUczestnik(aktor, walka);
+  if (!uczestnik) {
+    ui.notifications.warn(game.i18n.localize("EL.Oddanie.tylkoWTurze"));
+    return null;
+  }
+  const cel = await wybierzCel(walka, uczestnik);
+  if (!cel) return null;
+  if (rodzaj === "akcja") await aktor.uzyjAkcji();
+  else if (rodzaj === "reakcja") await aktor.uzyjReakcji();
+  const karta = await kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: game.i18n.format("EL.Oddanie.dopisek", { cel: cel.name }) });
+  await oddaj(walka, uczestnik, cel);
+  return karta;
+}
+
 export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopisek = "", ulga = "", nakladanie: dodatkowe = [] } = {}) {
   const e = foundry.utils.escapeHTML;
   const koszt = ulga ? game.i18n.format("EL.Ulga.wiersz", { zrodlo: ulga, koszt: game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) })
@@ -266,6 +288,7 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     case "pogon": return zapisz(await pogon(aktor, z, rodzaj, { szybki }));
     case "atakAtrybutem": return zapisz(await atakAtrybutem(aktor, z, item, rodzaj, { szybki }));
     case "akcjaZaReakcje": return zapisz(await akcjaZaReakcje(aktor, z, rodzaj, { ulga }));
+    case "oddanieInicjatywy": return zapisz(await oddanieInicjatywy(aktor, z, rodzaj, { ulga }));
     // Sztandar (Wbij albo podnieś), Pieśń, Obdarowanie: obszary Okrzyków (walka/obszary-okrzyki.mjs).
     case "sztandar": case "piesn": case "obdarowanie": return zapisz(await uzyjZdolnosciObszaru(aktor, z, rodzaj, { szybki }));
     // Boom! (Saper): wybór Miny postaci na scenie i karta wybuchu (walka/obszary-petardy.mjs).

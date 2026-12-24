@@ -15,13 +15,20 @@
  *   jest Zaskoczony (stan nakładany przy starcie, zdejmowany w jego turze);
  * - Tura Zaskoczenia (flaga walki, runda 1): przygotowani mają 1 Akcję i 1 Reakcję, nieprzygotowani nic nie robią
  *   i są Zaskoczeni do swojej następnej tury, niezależnie od zasady domowej.
+ *
+ * Oddanie inicjatywy (walka/oddanie.mjs, kolejność w rules/inicjatywa.mjs): flaga uczestnika `oddanie` przestawia go
+ * w _sortCombatants zaraz za wybraną postać. Foundry v14 po zmianie kolejności zostawia numer tury, więc bieżącą turę
+ * dostaje następny uczestnik, a Foundry woła _onEndTurn oddającego i _onStartTurn następnego. Koniec tury oddającego
+ * i jego początek przy powrocie się nie liczą (rules/inicjatywa.turaCzeka): tura jeszcze trwa, Akcje nie wracają,
+ * Krwawienie nie liczy się dwa razy. Po zmianie rundy kolejność liczy się od nowa bez starych oddań (_onUpdate),
+ * a aktywny MG zdejmuje stare flagi na początku rundy.
  */
 import { SYSTEM_ID } from "../config.mjs";
 import { policzObrazenia, obrazeniaStanuPoAtutach } from "../rules/obrazenia.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { preparatyPostaci, bezObrazenPodpalenia } from "../rules/skrypty.mjs";
 import { krwawieniePoTurze } from "../rules/krwawienie.mjs";
-import { porownajInicjatywe, losRemisu, czyZaskoczony, idsDoRzutuInicjatywy } from "../rules/inicjatywa.mjs";
+import { porownajInicjatywe, losRemisu, czyZaskoczony, idsDoRzutuInicjatywy, turaCzeka, kolejnoscZOddaniem } from "../rules/inicjatywa.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wKolejceZastosowan } from "../czat/socket.mjs";
 import { bezCelu } from "../rules/celowanie.mjs";
@@ -31,6 +38,7 @@ import { odliczEfekty } from "./efekty-czasowe.mjs";
 import { odliczObszaryTury } from "./obszary.mjs";
 import { poczatekTuryMagii, koniecTuryMagii } from "./magia.mjs";
 import { poczatekTuryWiary } from "./wiara.mjs";
+import { oddanieUczestnika, oddanieZTrackera } from "./oddanie.mjs";
 import { zarejestrujDrugaTure, uczestnicyInicjatywy, uczestnikZeZnacznikami, pierwszaTuraId } from "./druga-tura.mjs";
 
 /** Uczestnik jako dane do porównania kolejności. */
@@ -65,11 +73,47 @@ async function odswiezZaskoczenie(walka, uczestnicy = walka.combatants) {
   }
 }
 
+/** Zwykła kolejność dwóch uczestników (bez oddań) w trybie inicjatywy z ustawień. */
+function porownajBazowo(a, b) {
+  if (game.settings.get(SYSTEM_ID, "trybInicjatywy") === "roll20") return Combat.prototype._sortCombatants(a, b);
+  return porownajInicjatywe(doPorownania(a), doPorownania(b));
+}
+
 export class EleoraCombat extends Combat {
-  /** Foundry woła to bez `this` (sort(this._sortCombatants)), więc tylko argumenty. */
+  /**
+   * Foundry woła to bez `this` (sort(this._sortCombatants)), więc tylko argumenty. Walkę bierze z uczestnika (także
+   * kopię walki, którą Foundry sortuje przed zapisem). Przy oddaniu inicjatywy kolejność całej walki liczy
+   * rules/inicjatywa.kolejnoscZOddaniem.
+   */
   _sortCombatants(a, b) {
-    if (game.settings.get(SYSTEM_ID, "trybInicjatywy") === "roll20") return Combat.prototype._sortCombatants(a, b);
-    return porownajInicjatywe(doPorownania(a), doPorownania(b));
+    const walka = a.parent;
+    const lista = walka?.combatants?.contents ?? [];
+    if (!lista.some(c => oddanieUczestnika(c))) return porownajBazowo(a, b);
+    const kolejnosc = kolejnoscZOddaniem(lista.map(c => ({ id: c.id, c, oddanie: oddanieUczestnika(c) })), (x, y) => porownajBazowo(x.c, y.c));
+    return kolejnosc.indexOf(a.id) - kolejnosc.indexOf(b.id);
+  }
+
+  /**
+   * Nowa runda: Foundry nie sortuje wtedy kolejki od nowa, więc oddania z poprzedniej rundy zostałyby w kolejności.
+   * Kolejka liczy się tu bez nich, zanim Foundry ustali bieżącego uczestnika i zdarzenia tur (setupTurns ruszyłby też
+   * zapamiętany stan tury, dlatego samo sortowanie).
+   */
+  _onUpdate(changed, options, userId) {
+    if ("round" in changed && !("combatants" in changed) && this.turns?.length) {
+      this.turns = this.combatants.contents.sort(this._sortCombatants);
+      if (this.turn !== null) this.turns.forEach((c, i) => { c.turnNumber = i; });
+    }
+    return super._onUpdate(changed, options, userId);
+  }
+
+  /** Początek rundy: aktywny MG zdejmuje flagi oddania z poprzednich rund (kolejność ich już nie liczy). */
+  async _onStartRound(context) {
+    await super._onStartRound(context);
+    const stare = this.combatants.filter(c => c.getFlag(SYSTEM_ID, "oddanie") && !oddanieUczestnika(c));
+    if (stare.length) {
+      await this.updateEmbeddedDocuments("Combatant", stare.map(c => ({ _id: c.id, [`flags.${SYSTEM_ID}.oddanie`]: null })), { turnEvents: false })
+        .catch(err => console.error(`${SYSTEM_ID} | oddanie inicjatywy: czyszczenie flag`, err));
+    }
   }
 
   /** Druga tura bestii (walka/druga-tura.mjs) nie rzuca sama: rzuca jej pierwsza tura, jeśli nie ma jeszcze wyniku. */
@@ -112,6 +156,11 @@ export class EleoraCombat extends Combat {
 
   async _onStartTurn(combatant, context) {
     await super._onStartTurn(combatant, context);
+    // Powrót po oddaniu inicjatywy: tura trwa dalej, więc bez odnowienia Akcji i bez efektów początku tury.
+    if (turaCzeka(combatant.getFlag(SYSTEM_ID, "oddanie"), context?.round ?? this.round)) {
+      await combatant.setFlag(SYSTEM_ID, "oddanie", { ...combatant.getFlag(SYSTEM_ID, "oddanie"), etap: "wrocil" });
+      return;
+    }
     const aktor = combatant.actor;
     // Błąd przy efektach nie może zatrzymać odnowienia Akcji.
     if (aktor) await odliczEfekty(this, aktor, "poczatek").catch(err => console.error(`${SYSTEM_ID} | efekty na początku tury`, err));
@@ -138,6 +187,8 @@ export class EleoraCombat extends Combat {
 
   async _onEndTurn(combatant, context) {
     await super._onEndTurn(combatant, context);
+    // Oddanie inicjatywy: tura nie skończyła się, tylko czeka; koniec liczy się po powrocie.
+    if (turaCzeka(combatant.getFlag(SYSTEM_ID, "oddanie"), context?.round ?? this.round)) return;
     const aktor = combatant.actor;
     if (!aktor) return;
     // Krwawienie i Podpalenie zmieniają pule jak przyciski z czatu: ta sama kolejka, żeby nie wpadły w środek ich zapisu
@@ -233,7 +284,8 @@ function przycisk({ ikona, tooltip, aktywny, akcja }) {
 
 /**
  * Hook renderCombatTracker: liczniki Akcji/Reakcji przy uczestnikach oraz (dla MG) przełącznik Tury Zaskoczenia
- * i znaczniki „Nieprzygotowany”, dostępne przed startem walki i w rundzie 1.
+ * i znaczniki „Nieprzygotowany”, dostępne przed startem walki i w rundzie 1. Przy uczestniku, który oddał inicjatywę,
+ * ikona „Oddał inicjatywę: po …”; MG ma przy bieżącym uczestniku przycisk oddania inicjatywy.
  */
 export function licznikiWTrackerze(app, html) {
   const root = html instanceof HTMLElement ? html : html[0];
@@ -270,9 +322,24 @@ export function licznikiWTrackerze(app, html) {
         + `<span class="${kl(s.reakcje.wartosc)}" data-tooltip="${game.i18n.localize("EL.Akcje.reakcje")}">R ${s.reakcje.wartosc}</span>`;
       (li.querySelector(".token-name") ?? li).append(el);
     }
+    // Oddanie inicjatywy: ikona z celem (widzą wszyscy) i przycisk MG przy bieżącym uczestniku.
+    li.querySelector(".eleora-oddanie")?.remove();
+    const oddanie = oddanieUczestnika(c);
+    const za = oddanie && walka.combatants.get(oddanie.za);
+    if (za) {
+      const ik = document.createElement("i");
+      ik.className = "fa-solid fa-hourglass-half eleora-oddanie";
+      ik.dataset.tooltip = game.i18n.format("EL.Oddanie.ikona", { cel: za.hidden && !game.user.isGM ? "?" : za.name });
+      (li.querySelector(".token-name") ?? li).append(ik);
+    }
+    if (game.user.isGM && walka.started && walka.combatant?.id === c.id) {
+      const b = przycisk({ ikona: "fa-forward", tooltip: "EL.Oddanie.przyciskMG", aktywny: false, akcja: () => oddanieZTrackera(walka, c) });
+      b.classList.add("eleora-oddanie");
+      (li.querySelector(".combatant-controls") ?? li.querySelector(".token-name") ?? li).prepend(b);
+    }
     // Druga tura bestii nie ma własnego znacznika: liczy się znacznik pierwszej.
     if (edycjaZaskoczenia && flagaTury && uczestnikZeZnacznikami(c) === c) {
-      li.querySelector(".eleora-zaskoczenie")?.remove();
+      li.querySelector(".eleora-zaskoczenie:not(.eleora-oddanie)")?.remove();
       const np = nieprzygotowany(c);
       const b = przycisk({
         ikona: "fa-user-clock", tooltip: "EL.Walka.nieprzygotowanyOpis", aktywny: np,

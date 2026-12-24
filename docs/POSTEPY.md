@@ -671,6 +671,18 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** zarobek po Kości Heroizmu wydanej po rzucie; cofanie sakiewki; Chłostę u postaci
   z Pancerzem; Krąg Walki (dwa okna testu po kolei); wygląd karty Pracy w ciemnym motywie.
 
+### Oddanie inicjatywy (jeszcze niesprawdzone w Foundry)
+- **Reakcja „Oddanie inicjatywy”** na liście akcji działa w turze postaci. Okno pokazuje uczestników, którzy w tej
+  rundzie działają jeszcze po niej (przed jej drugą turą, jeśli to bestia z dwiema turami). Po wyborze postać traci
+  Reakcję, tracker stawia ją zaraz za wybraną postacią i zaczyna turę następnego uczestnika.
+- Gdy znów przyjdzie kolej na tę postać, dokańcza turę z tym, co jej zostało: Akcje nie wracają, a Krwawienie,
+  Podpalenie i efekty końca tury liczą się raz, po dokończonej turze.
+- Przy takiej postaci tracker pokazuje klepsydrę z podpowiedzią „Oddał inicjatywę: po …”. W następnej rundzie postać
+  wraca na swoje miejsce według rzutu. Liczba inicjatywy się nie zmienia.
+- MG ma przy uczestniku, który ma teraz turę, przycisk ze strzałką: to samo oddanie inicjatywy za tego uczestnika.
+- **Sprawdźcie szczególnie:** Krwawienie u postaci, która oddała inicjatywę (ma zadać obrażenia raz); Akcje po
+  powrocie; bestię z dwiema turami; oba tryby inicjatywy w ustawieniach; oddanie przez gracza i przez MG; nową rundę.
+
 ### Trening w Oknie (jeszcze niesprawdzony w Foundry)
 - **Przycisk „Trening”** w ramce „Czas wolny (Okno)” pyta, co postać trenuje. Lista pokazuje każdą umiejętność
   i atrybut z następnym poziomem, jego kosztem i zebraną zniżką, np. „Atletyka 3 → 4: 20 PD, zniżka 3 z najwyżej 10”.
@@ -1271,7 +1283,6 @@ Bez tego te punkty zadziałają po staremu.
   Słów, Intencji, Projekcji ani obrażeń zaklęć. Opisy atutów magicznych pochodzą sprzed przebudowy magii przez autora.
 - Dzikiej Magii i Emanacji oraz części Słów Mocy Arkanów i wzorów Wiary. Zaklęcia można już wpisywać i rzucać jak
   na Roll20.
-- Reakcji „Oddanie inicjatywy”. Na razie MG może ręcznie przestawić kolejność w trackerze.
 - Skryptów z Roll20 (np. portretu na żeton). Pasek Zdrowia tokena bierze dane z karty.
 
 ## Plan

@@ -651,6 +651,19 @@
       "przyjeto": "Przyjęto obrażenia Fizyczne: {ile}",
       "cofnietoSakiewke": "z sakiewki zabrano {grosze} groszy"
     },
+    "Oddanie": {
+      "tytul": "Oddanie inicjatywy",
+      "opis": "{nazwa} kończy resztę swojej tury zaraz po wybranej postaci. W następnej rundzie wraca na swoje miejsce.",
+      "po": "Po kim",
+      "ok": "Oddaj inicjatywę",
+      "dopisek": "Reszta tury po: {cel}.",
+      "czat": "{nazwa} oddaje inicjatywę. Reszta tury po: {cel}.",
+      "ikona": "Oddał inicjatywę: po {cel}",
+      "przyciskMG": "Oddanie inicjatywy: reszta tury tego uczestnika po wybranej postaci (zużywa Reakcję)",
+      "brakCelow": "W tej rundzie nikt już nie działa po tej postaci, więc nie ma komu oddać inicjatywy.",
+      "tylkoWTurze": "Inicjatywę oddajesz w swojej turze w trwającej walce.",
+      "tylkoBiezacy": "Inicjatywę może oddać tylko uczestnik, który ma teraz turę."
+    },
     "Trening": {
       "opis": "Tydzień treningu. Rozwijasz umiejętność albo atrybut o 1 poziom (test obniża koszt w PD) albo uczysz się nowej zdolności, zaklęcia lub receptury.",
       "co": "Co trenujesz",
@@ -1274,7 +1287,8 @@
         "ofiarowanie": "Ofiarowanie (Koncentracja +2 przed Inkantacją)",
         "atakZaReakcje": "Atak za Reakcję (nie jest Atakiem Okazyjnym)",
         "pogon": "Pogoń (test Sterowania, potem Atak Okazyjny bez drugiej Reakcji)",
-        "akcjaZaReakcje": "Akcja w ramach reakcji (Reakcja → Akcja, poziom Wyczerpania)"
+        "akcjaZaReakcje": "Akcja w ramach reakcji (Reakcja → Akcja, poziom Wyczerpania)",
+        "oddanieInicjatywy": "Oddanie inicjatywy (przestawia kolejność w trackerze walki)"
       }
     },
     "Warianty": {

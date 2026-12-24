@@ -539,6 +539,13 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   zdolności to sama karta czatu. Inna możliwość: wpis w poprawkach PD, przeniesienie zniżki na następny poziom,
   zniżka na zapas. Zmiana: `module/rules/trening.mjs`, `rabatyTreningu` i `limitZnizki` w `module/rules/rozwoj.mjs`,
   `trening()` w `module/walka/okno.mjs`.
+- **Oddanie inicjatywy**: flaga uczestnika walki zamiast zmiany liczby inicjatywy; postać staje zaraz za wybraną
+  postacią, a w następnej rundzie wraca na swoje miejsce. Na liście celów są tylko postacie po niej w tej rundzie,
+  przed drugą turą tego samego aktora (pierwsza tura bestii kończy się przed drugą), bez pokonanych. Kilku oddających
+  za tym samym celem zachowuje zwykłą kolejność. Przycisk MG w trackerze też zużywa Reakcję i pisze w czacie. Koniec
+  tury przy oddaniu i początek przy powrocie system pomija, więc Krwawienie i Akcje liczą się raz. Inna możliwość:
+  dowolny cel po oddającym, przycisk MG tylko przestawia kolejkę. Zmiana: `module/rules/inicjatywa.mjs`,
+  `module/walka/oddanie.mjs` i `EleoraCombat` w `module/walka/walka.mjs`.
 - **Ciężar w podróży** (Zasada Alternatywna, włącza ją MG w ustawieniach świata): przy każdym naliczeniu (po 8
   godzinach, potem po każdych rozpoczętych 4) każdy rozpoczęty punkt Ciężaru ponad Udźwig daje 1 punkt Zmęczenia.
   Inna możliwość: zaokrąglać w dół, naliczać raz. Zmiana: `ciezarWPodrozy` i `PODROZ.ciezar`. Zwykłe przeciążenie

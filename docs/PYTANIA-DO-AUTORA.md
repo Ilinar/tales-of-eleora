@@ -583,6 +583,8 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     koszt” obejmuje zmiany z atutów (np. Delikatny)? Przyjęte: nie łączy się, nie przechodzi, koszt z atutami.
 98. **Trening na zapas**: czy można zbierać zniżkę na poziom dalszy niż następny (Atletyka 5 przy poziomie 3)?
     Przyjęte: nie, zawsze następny poziom.
+99. **Oddanie inicjatywy i druga tura bestii**: czy oddanie w pierwszej turze bestii może przesunąć jej resztę za jej
+    drugą turę? Przyjęte: nie, cel musi działać przed drugą turą.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

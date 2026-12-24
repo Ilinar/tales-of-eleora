@@ -1448,11 +1448,11 @@ Pola, funkcje, pliki:
 - Bez aktywnego MG kolejność w trackerze się zmieni, ale Foundry nie wywoła zdarzeń tur (tak jak przy całej
   automatyce walki).
 
-- [ ] Wywołanie `oddanieInicjatywy`: wybór postaci, zużycie Reakcji, flaga uczestnika
-- [ ] Kolejność w trackerze z oddaniem (oba tryby inicjatywy, druga tura bestii, łańcuch)
-- [ ] Koniec i początek tury pominięte przy oddaniu i powrocie
-- [ ] Powrót na swoje miejsce w następnej rundzie; ikona w trackerze
-- [ ] Oddanie inicjatywy (`content/akcje/oddanie-inicjatywy.md`): działanie i dopisek
+- [x] Wywołanie `oddanieInicjatywy`: wybór postaci, zużycie Reakcji, flaga uczestnika
+- [x] Kolejność w trackerze z oddaniem (oba tryby inicjatywy, druga tura bestii, łańcuch)
+- [x] Koniec i początek tury pominięte przy oddaniu i powrocie
+- [x] Powrót na swoje miejsce w następnej rundzie; ikona w trackerze
+- [x] Oddanie inicjatywy (`content/akcje/oddanie-inicjatywy.md`): działanie i dopisek
 
 **Wybory (6.7)**
 - **Flaga uczestnika zamiast zmiany liczby inicjatywy.** Inna możliwość: inicjatywa wybranej postaci minus 0,5

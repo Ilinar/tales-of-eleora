@@ -139,3 +139,6 @@
 - Worker etapu 6: wysłane 6.6.
 - Testy e2e 4.10k–r + Władca Bestii + 6.2 (93c1f90): 108/110; błąd 4.10k (okazje ze sceny przeciw sojusznikowi) poprawiony w commicie poniżej. Przegląd etapu 4 zamknięty.
 - 6.6 (Trening; poprawka cofania sakiewki z 6.5) gotowe, 715 testów.
+- Worker etapu 6: wysłane 6.7 (ostatnia). Potem: przegląd etapu 6 (kod + treść), poprawki, testy e2e 6.3–6.7 w Foundry.
+- Zlecone testy e2e 6.3–6.6 (kopia 4b040ac, zestaw 190-czas-wolny.mjs).
+- 6.7 (Oddanie inicjatywy) gotowe, 726 testów. Lista kroków do e2e: scratchpad/kroki-6.7.md. Wszystkie partie etapu 6 zrobione.

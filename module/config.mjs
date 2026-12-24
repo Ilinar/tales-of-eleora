@@ -288,7 +288,8 @@ export const WYWOLANIA = {
   ofiarowanie: "EL.Zdolnosc.wywolanie.ofiarowanie",
   atakZaReakcje: "EL.Zdolnosc.wywolanie.atakZaReakcje",
   pogon: "EL.Zdolnosc.wywolanie.pogon",
-  akcjaZaReakcje: "EL.Zdolnosc.wywolanie.akcjaZaReakcje"
+  akcjaZaReakcje: "EL.Zdolnosc.wywolanie.akcjaZaReakcje",
+  oddanieInicjatywy: "EL.Zdolnosc.wywolanie.oddanieInicjatywy"
 };
 
 /** Zdrowie odzyskiwane działaniem „leczenie” (Łza Życia). */
