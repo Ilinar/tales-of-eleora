@@ -63,4 +63,4 @@ Rozgniewani wpadają w niepowstrzymany szał bojowy. Beregowie mogą użyć reak
 
 Posiadane Bursztyny dają Beregom dużo pewności siebie. Za każdy posiadany bursztyn Bereg rozpoczyna przygodę z jedną kością Heroizmu. Zaczynasz grę z jedną Łzą Svara, następnie podczas gry możesz dokupić kolejne za 5 Gryfów każda. Łzy Svara odnawiają się co drugą akcję Odpoczynku.
 
-*W Foundry: postać zaczyna grę z jedną Łzą Svara w ekwipunku. Kolejne przeciągnij z kompendium przedmiotów. Licznik „Łzy Svara” w zakładce Bitwa pokazuje, ile Łez możesz wydać, a co drugi Odpoczynek odnawia je sam. Kości Heroizmu z Łez dolicz sobie sam na początku przygody.*
+*W Foundry: postać zaczyna grę z jedną Łzą Svara w ekwipunku. Kolejne przeciągnij z kompendium przedmiotów. Licznik „Łzy Svara” w zakładce Bitwa pokazuje, ile Łez możesz wydać, a co drugi Odpoczynek odnawia je sam. Łzę możesz też wydać jak Kość Heroizmu, poza limitem z Woli: prawy klik na karcie testu w czacie i „Wydaj Łzę Svara (jak Kość Heroizmu)”.*

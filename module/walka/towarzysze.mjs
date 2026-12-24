@@ -192,8 +192,9 @@ async function zadajZWiezi({ wiadomosc, uuid }, nadawca) {
   await message.setFlag(SYSTEM_ID, "wiezZrobione", [...zrobione, klucz]);
   const smierc = dane.smierc;
   const ile = smierc ? OBRAZENIA_SMIERCI : OBRAZENIA_WIEZI;
-  // Więź: Ogłuszające (licznik Obuchowych). Śmierć: Fizyczne (pytanie do autora, docs/PYTANIA-DO-AUTORA.md).
-  const typ = smierc ? "fizyczne" : "obuchowe";
+  // Więź i śmierć drugiej strony: nieuniknione Ogłuszające (licznik Obuchowych), bez Pancerza i Odporności. Śmierć:
+  // „5 obrażeń” to też Ogłuszające (odpowiedzi graczy, gracze 16, 20 i 23, docs/ODPOWIEDZI-GRACZY.md).
+  const typ = "obuchowe";
   const zmiany = await cel.zadajObrazenia([{ typ, typDocelowy: typ, wynik: ile }], { zrodlo: L("EL.Towarzysz.wiez"), wiez: false });
   await zapiszZastosowanie(message, { klucz: `wiez:${klucz}`, rodzaj: "wiez", kto: nadawca, aktor: cel, zmiany, dane: { klucz },
     opis: F("EL.Towarzysz.zadanoWiez", { nazwa: cel.name }) });

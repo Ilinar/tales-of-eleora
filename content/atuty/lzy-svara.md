@@ -9,4 +9,4 @@ warianty: Łzy Svara
 ---
 Tę cechę możesz wykupić zawsze, gdy kupujesz kolejną Łzę Svara – od tej pory ta Łza prócz dodawania ci kości Heroizmu może zostać wykorzystana w alternatywny sposób. Możesz mieć wiele Łez tego samego typu.
 
-*W Foundry: po dodaniu do postaci okno pyta o wariant.*
+*W Foundry: po dodaniu do postaci okno pyta o wariant. Każdą Łzę Svara możesz też wydać jak Kość Heroizmu, poza limitem z Woli: prawy klik na karcie testu w czacie i „Wydaj Łzę Svara (jak Kość Heroizmu)”. Łzę bierze ten sam licznik „Łzy Svara” w zakładce Bitwa, z którego korzystają warianty Łez.*

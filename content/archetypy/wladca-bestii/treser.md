@@ -99,7 +99,7 @@ Gdy w ramach akcji Ruszaj wykonasz tylko Podstawowy Ruch swojego Zwierzęcego To
 
 Gdy twój Zwierzęcy Towarzysz atakuje z flanki (Pełnej bądź Półflanki), jego ataki obniżają Obronę przeciwnika o 1 do początku twojej następnej tury.
 
-*W Foundry: gdy żetony stoją na mapie, okno ataku towarzysza zaznacza samo pozycję „Flanka” albo „Pół flanka”; bez mapy zaznacz ją sam. Przy zaznaczonej flance karta ataku towarzysza ma przy trafionym przycisk „Nałóż: Odsłonienie”: przeciwnik ma 1 kość mniej w oknie obrony do początku twojej następnej tury.*
+*W Foundry: gdy żetony stoją na mapie, okno ataku towarzysza zaznacza samo pozycję „Flanka” albo „Pół flanka”; bez mapy zaznacz ją sam. Przy zaznaczonej flance karta ataku towarzysza ma przy trafionym przycisk „Nałóż: Odsłonienie”: przeciwnik ma 1 kość mniej w oknie obrony do początku twojej następnej tury. Każdy taki atak obniża Obronę o kolejny 1: „Nałóż” z następnej karty ataku dodaje kolejny efekt, a nie zastępuje poprzedniego.*
 
 ## Poziom 8 – Kontrola
 

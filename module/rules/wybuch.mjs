@@ -52,7 +52,8 @@ export function obrazeniaWStrefie(wybuch, strefa, { pelnaMoc = false, mina = fal
 
 /**
  * Przyciski „Zadaj” karty wybuchu: dla każdego żetonu w strefie obrażenia receptury i punkt Akademii. Żetony poza
- * strefami (strefa 0) odpadają.
+ * strefami (strefa 0) odpadają. Punkt Akademii (1 Obrażenie Fizyczne bez Pancerza) dostaje każdy w obszarze wybuchu
+ * (odpowiedzi graczy, gracze 32, docs/ODPOWIEDZI-GRACZY.md).
  * @param {object} o
  * @param {object|null} [o.wybuch]  pole `wybuch` receptury (null: bez obrażeń receptury, np. Oliwa albo Pył)
  * @param {{aktor: string, nazwa: string, strefa: number}[]} o.cele  żetony w obszarze; Oliwa i Pył bez stref: strefa 1

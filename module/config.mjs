@@ -1023,7 +1023,10 @@ export const SKRYPTY_ATUTOW = {
   zioniecie: { etykieta: "EL.Atut.skrypty.zioniecie" },
   trujacyRzyg: { etykieta: "EL.Atut.skrypty.trujacyRzyg" },
   jezykPlomieni: { etykieta: "EL.Atut.skrypty.jezykPlomieni" },
-  wybuchSalamandry: { etykieta: "EL.Atut.skrypty.wybuchSalamandry" }
+  wybuchSalamandry: { etykieta: "EL.Atut.skrypty.wybuchSalamandry" },
+  // Łza Szczęścia: pozycja w oknie każdego testu, która wydaje Łzę Svara i dodaje Wola + 1 sukcesów
+  // (rules/heroizm.mjs → wierszLzySzczescia; odpowiedzi graczy, gracze 12 i 35, docs/ODPOWIEDZI-GRACZY.md).
+  lzaSzczescia: { etykieta: "EL.Atut.skrypty.lzaSzczescia" }
 };
 
 /**

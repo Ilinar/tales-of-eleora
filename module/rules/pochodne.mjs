@@ -160,7 +160,9 @@ export function policzPochodne(s, p = {}) {
   pd.poprawki = suma(pd.rozchody);
   pd.wydane = n(p.rozwoj?.razem) + pd.poprawki;
   pd.negatywne = n(p.rozwoj?.negatywne);
-  pd.max = n(pd.start) + pd.negatywne + n(pd.bonus) + pd.zdobyte;
+  // Zasada domowa: PD zamiast powtórzonej umiejętności startowej (rules/rozwoj.mjs → pdZPowtorzonych).
+  pd.powtorzone = n(p.rozwoj?.powtorzone);
+  pd.max = n(pd.start) + pd.negatywne + pd.powtorzone + n(pd.bonus) + pd.zdobyte;
   pd.wartosc = pd.max - pd.wydane;
   pd.poziom = Math.max(0, Math.floor((pd.max - 250) / 50));
 

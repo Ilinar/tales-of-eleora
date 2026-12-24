@@ -1,8 +1,10 @@
 /**
  * Pamięć walki po trafieniu (rules/pamiec.mjs): zapis trafień w pamięci trafionego, Rozpruwanie, Tysiąc Cięć
- * i zużycie premii za pierwsze trafienie. Liczą się tylko obrażenia zadane przyciskiem z karty ataku.
+ * i zużycie premii za pierwsze trafienie po przygotowaniu (pole przy atucie się odznacza). Liczą się tylko obrażenia
+ * zadane przyciskiem z karty ataku.
  */
-import { kluczTury, kluczRundy, zapiszTrafienie, zuzyjPierwsze, trafiliWTurze, zaleznyOdPamieci, ROZPRUWANIE } from "../rules/pamiec.mjs";
+import { kluczTury, kluczRundy, zapiszTrafienie, trafiliWTurze, zaleznyOdPamieci, ROZPRUWANIE } from "../rules/pamiec.mjs";
+import { atutyPierwszegoTrafienia } from "../rules/atuty.mjs";
 import { wlascicieleTowarzysza, uuidSwiata } from "../rules/towarzysze.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonaj, zarejestruj } from "../czat/socket.mjs";
@@ -19,6 +21,9 @@ export async function poTrafieniu(karta, cel, aktor, { nokaut = false } = {}) {
   const atakujacy = karta.aktor ? fromUuidSync(karta.aktor, { strict: false }) : null;
   // Premia za pierwsze trafienie atakującego (Rzemiosło: Miecznik) zużywa się u niego: zapis przez jego właściciela albo MG.
   if (efekty.pierwszeTrafienie && atakujacy) await wykonaj("zuzyjPierwsze", { aktor: karta.aktor, cel: "obrazenia" }, atakujacy.isOwner);
+  // Pancerz z przygotowanej zbroi (Garbarz, Płatnerz) zużywa się u trafionego, także poza walką w trackerze. Zapisuje ten,
+  // kto zadaje obrażenia (ma prawo zmieniać trafionego).
+  if (cel.obrona?.pierwszePancerz) await odznaczPrzygotowanie(aktor, "pancerz");
 
   // Pamięć atakującego: trafienie, trafiony przeciwnik, rodzaj broni i nokaut (Rozgromienie, Pióra, Przynęta…).
   const rodzaje = karta.atak.bron?.rodzaje ?? [];
@@ -28,9 +33,8 @@ export async function poTrafieniu(karta, cel, aktor, { nokaut = false } = {}) {
       ...(dystans ? ["trafienie:dystans"] : []), ...(nokaut ? ["nokaut"] : [])] }, atakujacy.isOwner);
   }
 
-  let pamiec = aktor.pamiec;
+  const pamiec = aktor.pamiec;
   if (!pamiec) return;
-  if (cel.obrona?.pierwszePancerz) pamiec = zuzyjPierwsze(pamiec, "pancerz");
   const walka = game.combats.get(pamiec.walka);
   const tura = kluczTury(walka);
   const w = zapiszTrafienie(pamiec, { od: karta.aktor, tura, runda: kluczRundy(walka), tysiacCiec: !!efekty.tysiacCiec,
@@ -95,13 +99,18 @@ function zapiszZdarzeniaAktora({ aktor, zdarzenia }) {
   });
 }
 
-/** Zużyj premię za pierwsze trafienie w walce (prośba do MG, gdy nie ma prawa do atakującego). */
+/**
+ * Premia za pierwsze trafienie po przygotowaniu się zużyła: pola przygotowania przy atutach z tą premią się odznaczają
+ * (rules/atuty.mjs → atutyPierwszegoTrafienia). Gracz zaznacza je znowu po kolejnym przygotowaniu.
+ */
+async function odznaczPrzygotowanie(aktor, cel) {
+  const ids = atutyPierwszegoTrafienia(aktor?.items ?? [], cel);
+  if (ids.length) await aktor.updateEmbeddedDocuments("Item", ids.map(_id => ({ _id, "system.sytuacja": false })));
+}
+
+/** Zużyj premię za pierwsze trafienie przygotowaną bronią (prośba do MG, gdy nie ma prawa do atakującego). */
 function zuzyj({ aktor, cel }) {
-  return wKolejceAktora(aktor, async () => {
-    const a = await fromUuid(aktor);
-    const pamiec = a?.pamiec;
-    if (pamiec) await a.zapiszPamiec(zuzyjPierwsze(pamiec, cel));
-  });
+  return wKolejceAktora(aktor, async () => odznaczPrzygotowanie(await fromUuid(aktor), cel));
 }
 
 /**

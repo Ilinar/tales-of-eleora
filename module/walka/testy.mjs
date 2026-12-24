@@ -7,7 +7,7 @@ import { utworzKarte, ocenKarte } from "../czat/karty.mjs";
 import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, puleIPoziomy, wierszeHartuZAtutow, karaHartu, zamianyUmiejetnosciZAtutow,
   wierszeTrudnosciZAtutow, trudnoscPoAtutach, napisTrudnosci, karaCiemnosci, wlaczWarunki } from "../rules/atuty.mjs";
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
-import { odnowPoOdpoczynku } from "../rules/heroizm.mjs";
+import { odnowPoOdpoczynku, wierszLzySzczescia, wydajZasob } from "../rules/heroizm.mjs";
 import { masciOdpoczynku, wybraneMasci } from "../rules/odpoczynek.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { efektyRzutu } from "../rules/towarzysze.mjs";
@@ -128,6 +128,9 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   // Atuty ułatwiające test (Cyrulik: Medycyna o 1 łatwiejsza): tylko w teście z karty (umiejętność, atrybut, statystyka).
   if (trudnosc && dodatki.test) wiersze = [...wiersze, ...wierszeTrudnosciZAtutow(aktor.system.atuty ?? [], ["test", dodatki.test.umiejetnosc].filter(Boolean))
     .map(w => ({ ...w, opis: game.i18n.format(napisTrudnosci(w.ulgaTrudnosci), { ile: Math.abs(w.ulgaTrudnosci) }) }))];
+  // Łza Szczęścia: przed każdym testem (także atakiem i obroną) wydaje Łzę i dodaje Wola + 1 sukcesów.
+  const lza = wierszLzySzczescia(aktor.system.skrypty, aktor.system.heroizm, aktor.system.atrybuty?.wola?.pula);
+  if (lza) wiersze = [...wiersze, { ...lza, opis: game.i18n.format("EL.Test.lzaSzczesciaOpis", { ile: lza.lzaSzczescia, zostalo: aktor.system.heroizm.lzy }) }];
   const opcjeSporu = cele.length ? { cele: cele.map(c => c.nazwa).join(", "), opcje: opcjeTestow(), domyslny: spor } : null;
   const wybor = gotowyWybor ? { ...gotowyWybor } : szybki ? bezOkna(wiersze, domyslnaTrudnosc, wzmocnienia)
     : await oknoTestu({ tytul, wiersze, trudnosc, domyslnaTrudnosc, wzmocnienia, uwaga, wsparcie: rodzaj !== "obrona", spor: opcjeSporu });
@@ -142,6 +145,17 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   }
   if (przedRzutem && (await przedRzutem(wybor)) === false) return null;
 
+  // Łza Szczęścia zaznaczona w oknie: wydaje Łzę dopiero teraz (zamknięte okno nic nie zabiera). Gdy w międzyczasie
+  // Łez zabrakło, test idzie bez niej.
+  let sukcesyLzy = 0;
+  if (wybor.wiersze.some(w => w.aktywne && w.lzaSzczescia)) {
+    const wydatek = wydajZasob(aktor.system.heroizm, "lza");
+    if (wydatek) {
+      await aktor.update({ [wydatek.pole]: wydatek.wartosc });
+      sukcesyLzy = wybor.wiersze.find(w => w.lzaSzczescia).lzaSzczescia;
+    } else ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakLez"));
+  }
+
   const kosci = Math.max(minimum, wybor.kosci);
   const { roll, wyniki } = await rzucPula(kosci, prog);
 
@@ -152,7 +166,8 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   const karta = {
     rodzaj, aktor: aktor.uuid, img: aktor.img, tytul, podtytul,
     wiersze: wybor.wiersze.filter(w => w.aktywne && w.wartosc).map(w => ({ nazwa: w.nazwa, wartosc: w.wartosc })),
-    wyniki, prog, trudnosc: wybor.trudnosc, dodatkowe: 0, heroizm: 0, warunki,
+    // Sukcesy z Łzy Szczęścia liczą się jak sukcesy z Kości Heroizmu (do wyniku i Przebić), z podpisem „Łzy Svara: 1”.
+    wyniki, prog, trudnosc: wybor.trudnosc, dodatkowe: sukcesyLzy, heroizm: 0, ...(sukcesyLzy ? { lzy: 1 } : {}), warunki,
     krytycznySukces: game.settings.get(SYSTEM_ID, "krytycznySukces"),
     zuzyte, zuzyteNazwy: zuzyte.map(id => game.i18n.localize(`EL.Stan.${id}.nazwa`)).join(", "),
     ...dodatki

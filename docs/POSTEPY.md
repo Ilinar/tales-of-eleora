@@ -364,7 +364,9 @@ Najważniejsze mechanizmy:
   po Odpoczynku; wydaje się je jak Kość Heroizmu z menu prawego przycisku na karcie testu w czacie („Użyj Kości
   Brawury”). Brawurowe Popisy i Akty Brawury to przyciski w grupie „Darmowe”.
 - **Łzy Svara (Beregowie)**: licznik „zostało / ile Łez w ekwipunku” na zakładce Bitwa. Warianty Łez (Łza Życia, Łza
-  Wściekłości…) to przyciski w grupie „Darmowe”, które wydają Łzę. Łzy wracają co drugi Odpoczynek.
+  Wściekłości…) to przyciski w grupie „Darmowe”, które wydają Łzę. Łzy wracają co drugi Odpoczynek. Każdą Łzę można też
+  wydać jak Kość Heroizmu, ponad limit Woli: prawy klik na karcie testu w czacie, „Wydaj Łzę Svara”. Łza Szczęścia to
+  pozycja w oknie testu: zaznaczona przed rzutem wydaje Łzę i dodaje Wola + 1 sukcesów (liczą się też do Przebić).
 - **Ataki na kilka celów**: reakcja broni Zamach (Miecz Dwuręczny, Miecznik, Mam Was!) przygotowuje następny atak
   na 2 cele, a Długie Cięcie na 3. Zaznacz żetony celów: jeden rzut, karta ataku pokazuje wynik i obronę dla każdego
   celu. Kości z Celowania pierwszego celu liczą się tylko wobec niego: przy pozostałych celach karta pomija je i pisze,
@@ -376,9 +378,12 @@ Najważniejsze mechanizmy:
 - **Koszt rozwoju** (Delikatny, Stary): karta liczy wydane PD z dopłatą z atutu.
 - **Pole „Skrypt” w oknie atutu**: lista gotowych działań dla atutów, których nie da się opisać efektami
   (Specjalizacja w Broni: Krótka, Wybicie, Rozpruwanie, Tysiąc Cięć).
-- **Pamięć walki**: w walce prowadzonej w trackerze Foundry system pamięta pierwsze trafienie (Rzemiosło: Garbarz,
-  Płatnerz, Miecznik), pierwszy poziom Krwawienia albo Podpalenia (Zaszczytne Blizny) i trafienia w tej samej turze
-  (Rozpruwanie, Tysiąc Cięć). Trafienie liczy się po kliknięciu „Zadaj obrażenia”. Z końcem walki pamięć znika.
+- **Pamięć walki**: w walce prowadzonej w trackerze Foundry system pamięta pierwszy poziom Krwawienia albo Podpalenia
+  (Zaszczytne Blizny) i trafienia w tej samej turze (Rozpruwanie, Tysiąc Cięć). Trafienie liczy się po kliknięciu
+  „Zadaj obrażenia”. Z końcem walki pamięć znika.
+- **Przygotowana zbroja i broń** (Rzemiosło: Garbarz, Płatnerz, Miecznik): premia działa raz, przy pierwszym trafieniu
+  po zaznaczeniu pola przygotowania, także poza trackerem. Po tym trafieniu pole odznacza się samo. Karacena liczy się
+  jako zbroja skórzana i stalowa.
 
 ### Efekty czasowe (zaklęcia, zdolności, mikstury)
 - Zaklęcie, okrzyk, receptura, atut, zdolność i broń mają w arkuszu część **„Efekt nakładany na cel”**: nazwa, ile tur trwa,
@@ -493,7 +498,9 @@ Turiański, Orzeł, Orzeł Biały – Srebrzyc, Kruk, Krugar, Bazyliszek, Strzyg
   właściciela do zaznaczenia. Przy kilku towarzyszach okienko pyta, którego dotyczy Komenda.
 - Więź Empatyczna: gdy jedna strona dostanie obrażenia przyciskiem „Zadaj obrażenia”, wiadomość w czacie ma przycisk
   „Zadaj 1 obrażenie Ogłuszające (więź)” dla drugiej strony. Gdy jedna strona zginie, czat pokazuje drugiej stronie
-  przyciski 5 obrażeń i testu Woli o trudności 3. Po porażce gracz sam obniża Intuicję o 1.
+  przyciski 5 nieuniknionych obrażeń Ogłuszających i testu Woli o trudności 3. Przy kilku towarzyszach (Więź Stada)
+  obrażenia właściciela bolą każdego towarzysza, a obrażenia towarzysza tylko właściciela; ból nie odbija się z powrotem.
+  Odsłonienie Tresera: każdy kolejny atak obniża Obronę o następny 1. Po porażce gracz sam obniża Intuicję o 1.
 - Zdolności z poziomów Władcy Bestii i jego typów (Asan, Mistrz Stada, Pan Kotów, Psubrat, Sokolnik, Treser,
   Żmijołap) działają w Foundry tam, gdzie się da. Komendy i reakcje z ramek (np. Skok, Przytrzymanie, Oślepienie,
   Okazja!, Oplecenie) są przyciskami na liście akcji; te z Atakiem otwierają okno ataku towarzysza. Premie dla
@@ -915,8 +922,8 @@ zamknąć i wrócić do niego później.
       Po usunięciu Szczęściarza kość na sesję znika i się jej nie wydaje.
 - [ ] Okno atutu: pole „Skrypt” ma listę do wyboru. Wybicie: po udanym Parowaniu czat pokazuje „Nałóż” dla
       atakującego. Specjalizacja w Broni: Krótka: atak bronią inną niż Krótka na postać z Krótką ma 1 kość mniej.
-- [ ] Pamięć walki (walka w trackerze): Rzemiosło: Miecznik z zaznaczonym „przygotowaną bronią” ma w oknie ataku
-      „Pierwsze trafienie w walce”, po zadaniu obrażeń pozycja znika, w nowej walce wraca. Zaszczytne Blizny: Krwawa
+- [ ] Rzemiosło: Miecznik z zaznaczonym „przygotowaną bronią” ma w oknie ataku premię, także bez walki w trackerze.
+      Po „Zadaj obrażenia” pole przy atucie odznacza się samo i następny atak premii nie ma. Zaszczytne Blizny: Krwawa
       Dziura: pierwsze Krwawienie w walce przepada z wpisem w czacie. Rozpruwanie: drugie „Zadaj obrażenia” temu samemu
       przeciwnikowi w jednej turze nakłada mu Krwawienie. Tysiąc Cięć: okno ataku ma Intuicję i obrażenia broni 0,
       a każdy następny Tysiąc Cięć w ten sam cel ma +1 obrażeń.
@@ -1011,7 +1018,7 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Zadaj Psu obrażenia z karty ataku: wiadomość ma przycisk „Zadaj 1 obrażenie Ogłuszające (więź): [postać]”.
       Kliknięcie zadaje postaci 1 Ogłuszające i przycisk dostaje znaczek ✓. Tak samo w drugą stronę. Gracz, który nie
       jest MG, też może kliknąć przycisk swojej postaci.
-- [ ] Oznacz Psa jako martwego (HUD żetonu albo tabela ran): czat pokazuje przyciski „Zadaj 5 obrażeń (więź)”
+- [ ] Oznacz Psa jako martwego (HUD żetonu albo tabela ran): czat pokazuje przyciski „Zadaj 5 obrażeń Ogłuszających (więź)”
       i „Test Woli, trudność 3” dla postaci.
 - [ ] Zdejmij Psu stan „martwy” i nałóż go znowu (albo przełącz wiersz karty rany): nie ma drugiej wiadomości o śmierci.
       Po uleczeniu Psa powyżej 0 Zdrowia kolejna śmierć znowu ją pokazuje. Martwa postać nie dostaje przycisku 5 obrażeń.
@@ -1087,6 +1094,23 @@ rozmiary z podręcznika.
 - [ ] Pył zajmuje 5 × 5 pól, a Oliwa 3 × 3.
 - [ ] Przyszpilenie albo Owinięcie: po „Nałóż: Unieruchomienie” napis podaje „do Wyzwolenia” i Siłę Unieruchomienia
       (przy Przyszpileniu Przebicia, przy Owinięciu Siłę atakującego). Pętla po „Nałóż” pisze w czacie to samo.
+
+### Zmiany według odpowiedzi doświadczonych graczy (sprawdzone testami zasad; sprawdźcie w Foundry)
+
+- [ ] Bereg z Łzą Svara: prawy klik na karcie testu w czacie ma „Wydaj Łzę Svara (jak Kość Heroizmu)”. Kliknięcie
+      dodaje kość do testu, a licznik Łez na zakładce Bitwa spada o 1. Bez Łez do wydania tej pozycji nie ma.
+- [ ] Łza Szczęścia: w oknie testu (także ataku i obrony) jest pozycja „Łzy Svara: Łza Szczęścia”. Zaznaczona
+      wydaje Łzę i dodaje Wola + 1 sukcesów; karta w czacie pisze „Łzy Svara: 1”.
+- [ ] Rzemiosło: Cyrulik: test Medycyny o Trudności 1 z zaznaczonym atutem. Okno pisze, że Trudność spadła do 0
+      i test nie jest potrzebny. Przy Trudności 2 tego napisu nie ma.
+- [ ] Rzemiosło: Garbarz z zaznaczonym „w przygotowanej skórzanej zbroi”: pierwsze trafienie liczy Pancerz +1, potem
+      pole odznacza się samo, a następne trafienie liczy zwykły Pancerz.
+- [ ] Śmierć drugiej strony więzi: przycisk zadaje 5 nieuniknionych obrażeń Ogłuszających (Obuchowych), nie Fizycznych.
+- [ ] Stado Nastrok: w turze Zaskoczenia pozycja +2 kości jest też w oknie obrony.
+- [ ] Ustawienie świata „Zasada domowa: powtórzona umiejętność startowa” (MG, domyślnie wyłączone). Włączone: plemię
+      i stan z tą samą umiejętnością (np. Atletyka). Kreator na kroku plemienia albo stanu pyta, co wziąć zamiast
+      powtórzenia: inną umiejętność tego samego atrybutu na niższym z dwóch poziomów albo PD (PD widać w budżecie jako
+      „Za powtórzoną umiejętność startową”). Usunięcie plemienia albo stanu cofa ten wybór.
 
 ## Czego jeszcze nie ma
 

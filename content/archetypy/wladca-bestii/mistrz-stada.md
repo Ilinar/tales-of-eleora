@@ -50,7 +50,7 @@ skrypty:
 
 Możesz mieć tylu Zwierzęcych Towarzyszy, ile wynosi twoja Intuicja. Ty i wszyscy twoi Zwierzęcy Towarzysze połączeni są Więzią Empatyczną – tworzą Stado.
 
-*W Foundry: ramka „Zwierzęcy Towarzysze” przyjmuje dowolnie wielu towarzyszy; limitu z Intuicji system nie pilnuje. Obrażenia z Więzi system liczy między tobą a każdym towarzyszem; między samymi towarzyszami dodaj je ręcznie.*
+*W Foundry: ramka „Zwierzęcy Towarzysze” przyjmuje dowolnie wielu towarzyszy; limitu z Intuicji system nie pilnuje. Gdy ty dostaniesz obrażenia, wiadomość w czacie ma przycisk obrażenia z więzi dla każdego towarzysza w Stadzie. Gdy obrażenia dostanie towarzysz, przycisk jest tylko dla ciebie, a pozostali towarzysze nic nie czują. Obrażenie z więzi nie wywołuje kolejnego.*
 
 ## Poziom 2 – Rozmieszczenie
 

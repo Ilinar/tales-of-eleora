@@ -78,6 +78,11 @@ Hooks.once("init", () => {
     choices: { podrecznik: "EL.Ustawienia.inicjatywaPodrecznik", roll20: "EL.Ustawienia.inicjatywaRoll20" },
     onChange: tryb => { ustawInicjatywe(tryb); game.combats?.forEach(c => c.setupTurns()); ui.combat?.render(); }
   });
+  // Zasada domowa: powtórzona umiejętność startowa (odpowiedzi graczy, gracze 13, docs/ODPOWIEDZI-GRACZY.md).
+  game.settings.register(SYSTEM_ID, "powtorzoneStartowe", {
+    name: "EL.Ustawienia.powtorzoneStartowe", hint: "EL.Ustawienia.powtorzoneStartoweOpis",
+    scope: "world", config: true, type: Boolean, default: false
+  });
   game.settings.register(SYSTEM_ID, "zaskoczenieNaStart", {
     name: "EL.Ustawienia.zaskoczenieNaStart", hint: "EL.Ustawienia.zaskoczenieNaStartOpis",
     scope: "world", config: true, type: Boolean, default: false

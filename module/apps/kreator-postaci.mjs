@@ -4,9 +4,10 @@
  * Przekroczone limity tylko ostrzegają. Sumy i uwagi liczy rules/tworzenie.mjs.
  */
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_CECH } from "../config.mjs";
-import { kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, poziomyStartowe, grupaCechy, zmianyKosztu } from "../rules/rozwoj.mjs";
+import { kosztArchetypu, kosztAtrybutu, kosztUmiejetnosci, poziomyStartowe, grupaCechy, zmianyKosztu, pdZaPowtorzona } from "../rules/rozwoj.mjs";
 import { sumyAtutow, uwagiTworzenia, niewydanePd, dopiszNiewydane, MAX_ATRYBUT_TWORZENIA } from "../rules/tworzenie.mjs";
-import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy, opisUmiejetnosci, zapytajOPoczatekStanu, dokonczWyborPlemienia, bezRzeczyStanu } from "../postac/rozwoj.mjs";
+import { archetypyPostaci, listaWyboru, listaPoczatku, dodajZListy, opisUmiejetnosci, zapytajOPoczatekStanu, dokonczWyborPlemienia, bezRzeczyStanu,
+  powtorzoneNaPostaci, rozstrzygnijPowtorzonaStartowa } from "../postac/rozwoj.mjs";
 import { czekajaceWybory, znacznikPoczatku } from "../rules/plemie.mjs";
 import { ukryjWarianty, wariantyPustego, kosztGrupy, czyPusty } from "../rules/warianty.mjs";
 import { zakupy, parsujCene, formatCeny } from "../rules/zakupy.mjs";
@@ -43,6 +44,7 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       wybierz: KreatorPostaci.#wybierz,
       poczatekStanu: KreatorPostaci.#poczatekStanu,
       wyborPlemienia: KreatorPostaci.#wyborPlemienia,
+      powtorzona: KreatorPostaci.#powtorzona,
       dodajRzecz: KreatorPostaci.#dodajRzecz,
       dodajAtut: KreatorPostaci.#dodajAtut,
       wlasnyAtut: KreatorPostaci.#wlasnyAtut,
@@ -133,7 +135,8 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     const { pd, tworzenie } = this.document.system;
     const grupa = klucz => ({ nazwa: L(`EL.PD.grupa.${klucz}`), suma: pd.koszty.find(g => g.klucz === klucz)?.razem ?? 0 });
     return {
-      zrodla: [["start", pd.start], ["negatywne", pd.negatywne], ["bonus", pd.bonus], ["zdobyte", pd.zdobyte]]
+      zrodla: [["start", pd.start], ["negatywne", pd.negatywne], ...(pd.powtorzone ? [["powtorzone", pd.powtorzone]] : []),
+        ["bonus", pd.bonus], ["zdobyte", pd.zdobyte]]
         .map(([k, ile]) => ({ nazwa: L(`EL.Kreator.zrodlo.${k}`), ile })),
       wydatki: [
         ...["stan", "archetypy", "typy"].map(grupa),
@@ -158,6 +161,15 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       poczatek: typ, wybrany, zKosztem: typ === "stan", pustaLista: !lista.length,
       doWyboruZeStanu: typ === "stan" && this.isEditable && wybrany?.system.wyborPoziom > 0,
       doWyboruZPlemienia: typ === "plemie" && this.isEditable && !!wybrany && czekajaceWybory(wybrany, this.document.items).length > 0,
+      // Zasada domowa (ustawienie świata): plemię i stan dają tę samą umiejętność (odpowiedzi graczy, gracze 13).
+      powtorzone: this.isEditable ? powtorzoneNaPostaci(this.document).map(w => ({
+        umiejetnosc: w.umiejetnosc,
+        tekst: F("EL.Kreator.powtorzone.opis", { nazwa: L(UMIEJETNOSCI[w.umiejetnosc]?.etykieta ?? w.umiejetnosc), wyzszy: w.wyzszy, poziom: w.poziom }),
+        opcje: [
+          ...w.opcje.map(k => ({ wartosc: k, nazwa: F("EL.Kreator.powtorzone.umiejetnosc", { nazwa: L(UMIEJETNOSCI[k].etykieta), poziom: w.poziom }) })),
+          { wartosc: "", nazwa: F("EL.Kreator.powtorzone.pd", { pd: pdZaPowtorzona(w.poziom) }) }
+        ]
+      })) : [],
       odPlemienia: typ === "plemie" && wybrany
         ? this.document.items.filter(i => znacznikPoczatku(i)?.zrodlo === wybrany.id).map(i => ({ id: i.id, nazwa: i.name, img: i.img, doZmiany: this.isEditable && !!znacznikPoczatku(i).wybor })) : [],
       lista: lista.filter(x => x.nazwa !== wybrany?.name).map(x => ({ ...x, daje: this.#coDaje(x.system) })),
@@ -328,6 +340,8 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     // Postać musi mieć imię: puste pole wraca do poprzedniego.
     const imie = this.element.querySelector("input[name=name]");
     imie?.addEventListener("change", () => { if (!imie.value.trim()) imie.value = this.document.name; });
+    // Wybór przy powtórzonej umiejętności zapisuje dopiero przycisk, nie formularz postaci.
+    for (const el of this.element.querySelectorAll("select[data-powtorzona]")) el.addEventListener("change", ev => ev.stopPropagation());
     // To pole należy do okna, nie do postaci.
     this.element.querySelector(".przepadaja")?.addEventListener("change", ev => {
       ev.stopPropagation();
@@ -372,6 +386,14 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
   static #wyborPlemienia() {
     const plemie = this.#posiadane("plemie")[0];
     if (this.isEditable && plemie) return dokonczWyborPlemienia(this.document, plemie);
+  }
+
+  /** Zasada domowa: zamiast powtórzonej umiejętności startowej inna umiejętność albo PD (wybór z listy obok przycisku). */
+  static #powtorzona(ev, el) {
+    if (!this.isEditable) return;
+    const zamiast = el.dataset.umiejetnosc;
+    const umiejetnosc = this.element.querySelector(`select[data-powtorzona="${zamiast}"]`)?.value ?? "";
+    return this.#poKolei(() => rozstrzygnijPowtorzonaStartowa(this.document, { zamiast, umiejetnosc }));
   }
 
   /** Rzecz z listy. Następna sztuka kupionego przedmiotu zwiększa ilość; rzecz od stanu albo plemienia zostaje osobno. */

@@ -1,11 +1,11 @@
 /**
- * Pamięć walki: co postać już zrobiła albo otrzymała w tej walce (pierwsze trafienie, pierwszy poziom stanu,
+ * Pamięć walki: co postać już zrobiła albo otrzymała w tej walce (pierwszy poziom stanu,
  * trafienia od jednego atakującego w turze, trafienia Tysiącem Cięć). Zapis jest we fladze aktora razem z id walki,
  * więc w nowej walce zaczyna się od zera, a poza trwającą walką pamięci nie ma (atuty z pamięcią wtedy nie działają).
  * Bez globali Foundry; odczyt i zapis robi aktor (documents/actor.mjs).
  *
  * We fladze jako tekst JSON (zapis jednym update zastępuje całość, zamiast scalać ze starą pamięcią).
- * Kształt: { walka, stany: {krwawienie: 1}, pierwsze: {pancerz: true}, tura: {klucz, od: {uuid: 2, "uuid:palna": 1}},
+ * Kształt: { walka, stany: {krwawienie: 1}, tura: {klucz, od: {uuid: 2, "uuid:palna": 1}},
  *   runda: {klucz, od}, tysiacCiec: {uuid: 1}, zdarzenia: {tura: {klucz, ile, kolejnosc, nr}, runda: {…}, walka: {ile, kolejnosc, nr}} }
  * Trafienia (`tura`, `tysiacCiec`) zapisuje trafiony, z uuid atakującego: zapisuje je ten, kto zadaje obrażenia
  * z karty ataku, a on ma prawo zmieniać trafionego.
@@ -183,18 +183,17 @@ export function pierwszyStan(efekty, pamiec, stan, poziom) {
 }
 
 /**
- * Premia przy pierwszym trafieniu w walce (efekt `pierwszeTrafienie`): `pancerz` przy otrzymanym, `obrazenia` przy
- * zadanym. Po wykorzystaniu (zuzyjPierwsze) już nie działa w tej walce. Efekt wyłączony (`zawsze: false` bez
- * włączonej sytuacji na karcie) się nie liczy.
+ * Premia przy pierwszym trafieniu po przygotowaniu zbroi albo broni (efekt `pierwszeTrafienie`, Garbarz, Płatnerz,
+ * Miecznik): `pancerz` przy otrzymanym, `obrazenia` przy zadanym. Działa, póki przy atucie jest zaznaczone pole
+ * przygotowania (sytuacja, efekt z `zawsze: false`), także poza walką w trackerze. Po pierwszym trafieniu pole odznacza
+ * się samo (rules/atuty.mjs → atutyPierwszegoTrafienia, walka/pamiec.mjs); premia raz po przygotowaniu, nie raz na walkę
+ * (odpowiedzi graczy, gracze 28, docs/ODPOWIEDZI-GRACZY.md).
  * @returns {{wartosc: number, zrodlo: string}}
  */
-export function premiaPierwszegoTrafienia(efekty, pamiec, cel) {
-  if (!pamiec || pamiec.pierwsze?.[cel]) return { wartosc: 0, zrodlo: "" };
-  const lista = efekty.filter(e => e.rodzaj === "pierwszeTrafienie" && e.cel === cel && e.zawsze !== false);
+export function premiaPierwszegoTrafienia(efekty, cel) {
+  const lista = (efekty ?? []).filter(e => e.rodzaj === "pierwszeTrafienie" && e.cel === cel && e.zawsze !== false);
   return { wartosc: lista.reduce((a, e) => a + n(e.wartosc), 0), zrodlo: lista.map(e => e.zrodlo).filter(Boolean).join(", ") };
 }
-
-export const zuzyjPierwsze = (pamiec, cel) => pamiec && ({ ...pamiec, pierwsze: { ...pamiec.pierwsze, [cel]: true } });
 
 /**
  * Trafienie otrzymane przez postać (obrażenia zadane z karty ataku).

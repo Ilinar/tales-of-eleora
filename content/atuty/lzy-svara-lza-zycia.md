@@ -17,4 +17,4 @@ Tę cechę możesz wykupić zawsze, gdy kupujesz kolejną Łzę Svara – od tej
 
 Po użyciu tej łzy natychmiast odzyskujesz 2 punkty życia.
 
-*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Łza Życia”: wydaje 1 Łzę Svara i leczy 2 punkty Zdrowia (najpierw obrażenia Fizyczne).*
+*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Łza Życia”: wydaje 1 Łzę Svara i leczy 2 punkty Zdrowia (najpierw obrażenia Fizyczne). Tę samą Łzę możesz zamiast tego wydać jak Kość Heroizmu (prawy klik na karcie testu w czacie).*

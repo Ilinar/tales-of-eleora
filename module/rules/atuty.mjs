@@ -76,6 +76,19 @@ export const wlaczWarunki = (efekty = [], spelnione = {}) =>
 export const maSytuacje = c => !!c.system?.warunek
   || (c.system?.efekty ?? []).some(e => e.zawsze === false && RODZAJE_STALE.includes(e.rodzaj));
 
+/**
+ * Atuty z zaznaczonym polem przygotowania, których premia za pierwsze trafienie (efekt `pierwszeTrafienie` z `cel`)
+ * właśnie się zużyła: po trafieniu pole się odznacza i trzeba je zaznaczyć znowu po kolejnym przygotowaniu (odpowiedzi
+ * graczy, gracze 28, docs/ODPOWIEDZI-GRACZY.md).
+ * @param {{id: string, type: string, system: object}[]} przedmioty  przedmioty postaci
+ * @param {"pancerz"|"obrazenia"} cel
+ * @returns {string[]}  id przedmiotów do odznaczenia
+ */
+export const atutyPierwszegoTrafienia = (przedmioty = [], cel) => [...przedmioty]
+  .filter(i => ["cecha", "zdolnosc"].includes(i.type) && i.system?.aktywna !== false && i.system?.sytuacja && maSytuacje(i)
+    && (i.system.efekty ?? []).some(e => e.rodzaj === "pierwszeTrafienie" && e.cel === cel && e.zawsze === false))
+  .map(i => i.id);
+
 /** Czy przedmiot działa (efekty, Splendor, reakcje z opisu): noszony i nie w schowku albo działający zawsze. */
 export const dzialaPrzedmiot = s => !!s.stale || (s.aktywna !== false && s.miejsce !== "schowek");
 
@@ -469,20 +482,30 @@ export const progZacieciaPoAtutach = (prog, wiersze = []) => n(prog) > 0 ? Math.
 export function wierszeTrudnosciZAtutow(efekty, cele) {
   return efekty.filter(e => e.rodzaj === "trudnosc" && n(e.wartosc) && cele.includes(e.cel))
     .map(e => ({ etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true,
-      [e.cel === "okrzyk" ? "ulgaOkrzyku" : "ulgaTrudnosci"]: n(e.wartosc) }));
+      [e.cel === "okrzyk" ? "ulgaOkrzyku" : "ulgaTrudnosci"]: n(e.wartosc),
+      // Ulga do testu umiejętności (Cyrulik, Dorożkarz) może zbić Trudność do 0 (trudnoscPoAtutach).
+      ...(UMIEJETNOSCI[e.cel] ? { doZera: true } : {}) }));
 }
 
 /**
- * Trudność testu po zaznaczonych atutach. Obniżenie (dodatnia ulga) najwyżej do 1, a test bez Trudności zostaje bez niej;
- * wzrost (ujemna ulga, Nieokiełznana Emocja) działa zawsze, także od Trudności 0.
+ * Trudność testu po zaznaczonych atutach. Obniżenie (dodatnia ulga) schodzi najwyżej do 1, a ulga do testu umiejętności
+ * (`doZera`: Cyrulik, Dorożkarz, „o 1 łatwiejsze”) do 0: wtedy test nie jest potrzebny (odpowiedzi graczy, gracze 27,
+ * docs/ODPOWIEDZI-GRACZY.md). Test bez Trudności zostaje bez niej; wzrost (ujemna ulga, Nieokiełznana Emocja) działa
+ * zawsze, także od Trudności 0.
  */
 export function trudnoscPoAtutach(trudnosc, wiersze = []) {
   const zaznaczone = wiersze.filter(w => w.aktywne !== false).map(w => n(w.ulgaTrudnosci));
   const ulga = zaznaczone.filter(x => x > 0).reduce((a, x) => a + x, 0);
   const wzrost = -zaznaczone.filter(x => x < 0).reduce((a, x) => a + x, 0);
   const t = n(trudnosc);
-  return (t > 0 ? Math.max(1, t - ulga) : t) + wzrost;
+  const dno = wiersze.some(w => w.aktywne !== false && n(w.ulgaTrudnosci) > 0 && w.doZera) ? 0 : 1;
+  return (t > 0 ? Math.max(dno, t - ulga) : t) + wzrost;
 }
+
+/**
+ * Czy test przestał być potrzebny: miał Trudność, a zaznaczone atuty obniżyły ją do 0 (okno testu o tym pisze).
+ */
+export const testNiepotrzebny = (trudnosc, wiersze = []) => n(trudnosc) > 0 && trudnoscPoAtutach(trudnosc, wiersze) <= 0;
 
 /** Klucz napisu wiersza Trudności z atutu: „Trudność −N” albo przy ujemnej uldze „Trudność +N” (z {ile} = Math.abs). */
 export const napisTrudnosci = ulga => n(ulga) < 0 ? "EL.Test.wzrostTrudnosci" : "EL.Test.ulgaTrudnosci";

@@ -1,6 +1,8 @@
 /**
  * Kości Heroizmu: zwykłe (najwyżej tyle, ile Woli) i kości na sesję poza tym limitem z atutów (`statystyka: heroizmSesji`,
- * Szczęściarz). Bez globali Foundry.
+ * Szczęściarz). Łzy Svara to także kości Heroizmu poza limitem, jak Kości Brawury: wydaje się je z tego samego licznika
+ * Łez co warianty Łez (`wydajZasob(…, "lza")`; odpowiedzi graczy, gracze 12 i 35, docs/ODPOWIEDZI-GRACZY.md).
+ * Bez globali Foundry.
  */
 import { NAZWA_LZY_SVARA, ZASOBY } from "../config.mjs";
 
@@ -24,6 +26,27 @@ export function wydajHeroizm({ wartosc = 0, sesji = 0, sesjiMax = Infinity } = {
 export function liczbaLez(items = []) {
   return [...items].filter(i => i.type === "przedmiot" && i.name?.trim() === NAZWA_LZY_SVARA)
     .reduce((s, i) => s + Math.max(1, Number(i.system?.ilosc) || 0), 0);
+}
+
+/**
+ * Łza Szczęścia (atut, skrypt `lzaSzczescia`): zamiast sukcesów równych Woli, jak z Kości Heroizmu, sukcesy równe
+ * Woli + 1 (odpowiedzi graczy, gracze 12 i 35, docs/ODPOWIEDZI-GRACZY.md).
+ */
+export const sukcesyLzySzczescia = wola => Math.max(0, Number(wola) || 0) + 1;
+
+/**
+ * Pozycja Łzy Szczęścia w oknie testu (Łzę używa się przed testem): odznaczona, bez liczby kości. Zaznaczona wydaje
+ * przy rzucie 1 Łzę Svara, a jej sukcesy liczą się jak wyrzucone (do wyniku i Przebić). Bez atutu albo bez Łez do
+ * wydania: null.
+ * @param {{skrypt: string, zrodlo?: string}[]} skrypty  skrypty postaci (system.skrypty)
+ * @param {{lzy?: number}} heroizm  system.heroizm z wyliczonymi Łzami do wydania
+ * @param {number} wola  pula Woli
+ */
+export function wierszLzySzczescia(skrypty = [], heroizm = {}, wola = 0) {
+  const s = (skrypty ?? []).find(x => x.skrypt === "lzaSzczescia");
+  if (!s || !((Number(heroizm?.lzy) || 0) > 0)) return null;
+  return { etykieta: s.zrodlo || "Łza Szczęścia", wartosc: 0, aktywne: false, atut: true, bezLiczby: true, bezWarunku: true,
+    lzaSzczescia: sukcesyLzySzczescia(wola) };
 }
 
 /**

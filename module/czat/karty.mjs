@@ -185,9 +185,10 @@ function kontekst(karta) {
   const ctx = {
     karta, ocena,
     sukcesySlowo: slowoSukces(ocena.sukcesy), heroizmSlowo: slowoSukces(karta.dodatkowe ?? 0),
-    // Podpis wydanych kości: Heroizmu i Brawury osobno.
+    // Podpis wydanych kości: Heroizmu, Brawury i Łez Svara osobno.
     kosciDodatkowe: [karta.heroizm && game.i18n.format("EL.Karta.kosciHeroizmu", { ile: karta.heroizm }),
-      karta.brawura && game.i18n.format("EL.Karta.kosciBrawury", { ile: karta.brawura })].filter(Boolean).join(", "),
+      karta.brawura && game.i18n.format("EL.Karta.kosciBrawury", { ile: karta.brawura }),
+      karta.lzy && game.i18n.format("EL.Karta.kosciLez", { ile: karta.lzy })].filter(Boolean).join(", "),
     kosci: karta.wyniki.map(w => ({ w, sukces: w >= prog })),
     wsparcie: (karta.wsparcie ?? []).map(w => ({ ...w, kosci: w.wyniki.map(x => ({ w: x, sukces: x >= prog })) })),
     moznaWesprzec: moznaWesprzec(karta),
@@ -285,10 +286,14 @@ export async function utworzKarte(karta, { aktor, rolls = [], rollMode } = {}) {
 const zTejKarty = (wynik, z) => !wynik.wiadomosc || !z || wynik.wiadomosc === z;
 
 const OPERACJE = {
-  /** Kość Heroizmu albo Kość Brawury (`brawura`): +sukcesy równe Woli; karta liczy je osobno do podpisu. */
-  heroizm(karta, { sukcesy, brawura = false }) {
+  /**
+   * Kość Heroizmu, Kość Brawury (`brawura`) albo Łza Svara wydana jak Kość Heroizmu (`lza`): +sukcesy równe Woli;
+   * karta liczy je osobno do podpisu.
+   */
+  heroizm(karta, { sukcesy, brawura = false, lza = false }) {
     karta.dodatkowe = (karta.dodatkowe ?? 0) + sukcesy;
     if (brawura) karta.brawura = (karta.brawura ?? 0) + 1;
+    else if (lza) karta.lzy = (karta.lzy ?? 0) + 1;
     else karta.heroizm = (karta.heroizm ?? 0) + 1;
   },
   /** Wynik obrony celu. Liczy się pierwsza obrona (druga mogła czekać w otwartym oknie). */
@@ -604,27 +609,32 @@ export function podepnijKarte(message, html) {
 
 /**
  * Wydaj Kość Heroizmu na rzut z tej karty (menu prawego przycisku, czat/menu-sporu.mjs). `brawura`: zamiast niej
- * Kość Brawury (Lwia Brawura: działa tak jak Kość Heroizmu).
+ * Kość Brawury (Lwia Brawura: działa tak jak Kość Heroizmu). `lza`: zamiast niej Łza Svara z licznika Łez, poza
+ * limitem z Woli („Łzy to kości Heroizmu poza limitem, jak Brawura”: odpowiedzi graczy, gracze 12 i 35,
+ * docs/ODPOWIEDZI-GRACZY.md). Gracz sam wybiera w menu, którą kość wydaje.
  */
-export async function uzyjHeroizmu(message, { brawura = false } = {}) {
+export async function uzyjHeroizmu(message, { brawura = false, lza = false } = {}) {
   const karta = kartaZWiadomosci(message);
   const aktor = await fromUuid(karta?.aktor);
   if (!aktor?.isOwner) return;
   // Najpierw kość na sesję poza limitem (Szczęściarz), potem zwykła.
-  const wydatek = brawura ? wydajZasob(aktor.system.heroizm, "brawura") : wydajHeroizm(aktor.system.heroizm);
-  if (!wydatek) return ui.notifications.warn(game.i18n.localize(brawura ? "EL.Uwaga.brakBrawury" : "EL.Uwaga.brakHeroizmu"));
+  const zasob = brawura ? "brawura" : lza ? "lza" : null;
+  const wydatek = zasob ? wydajZasob(aktor.system.heroizm, zasob) : wydajHeroizm(aktor.system.heroizm);
+  if (!wydatek) {
+    return ui.notifications.warn(game.i18n.localize(brawura ? "EL.Uwaga.brakBrawury" : lza ? "EL.Uwaga.brakLez" : "EL.Uwaga.brakHeroizmu"));
+  }
   const sukcesy = aktor.system.atrybuty.wola.pula;
   await aktor.update({ [wydatek.pole]: wydatek.wartosc });
   // Karta ataku przed zmianą i po niej (liczona tu, bo zapis może iść przez MG): odwrócone trafienie wysyła
   // jeszcze raz wiadomości obrońcy zależne od wyniku (Wybicie, Ropucha).
   let atakMsg = null, op = null;
-  if (karta.atak) { atakMsg = message; op = { typ: "heroizm", sukcesy, brawura }; }
+  if (karta.atak) { atakMsg = message; op = { typ: "heroizm", sukcesy, brawura, lza }; }
   else if (karta.odpowiedz && !karta.odpowiedz.spor) {
     atakMsg = game.messages.get(karta.odpowiedz.wiadomosc) ?? null;
     op = { typ: "obronaPlus", cel: karta.odpowiedz.cel, sukcesy, z: message.id };
   }
   const przed = atakMsg && kartaZWiadomosci(atakMsg);
-  await zmienKarte(message, { typ: "heroizm", sukcesy, brawura });
+  await zmienKarte(message, { typ: "heroizm", sukcesy, brawura, lza });
   // Heroizm na karcie obrony podnosi też obronę na karcie ataku.
   if (karta.odpowiedz) {
     const atak = game.messages.get(karta.odpowiedz.wiadomosc);

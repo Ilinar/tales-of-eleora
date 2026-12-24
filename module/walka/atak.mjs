@@ -266,8 +266,8 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     return { nazwa: c.nazwa, skrypty: a?.system?.skrypty ?? [],
       bronieCelu: (a?.items ?? []).filter(i => i.type === "bron" && i.system.zalozona).map(i => i.system.rodzaje) };
   }), r));
-  // Pamięć walki: premia za pierwsze trafienie w walce (Rzemiosło: Miecznik), zużywa się po zadaniu obrażeń.
-  const pierwsze = premiaPierwszegoTrafienia(atuty, aktor.pamiec, "obrazenia");
+  // Premia za pierwsze trafienie przygotowaną bronią (Rzemiosło: Miecznik): po zadaniu obrażeń pole przy atucie się odznacza.
+  const pierwsze = premiaPierwszegoTrafienia(atuty, "obrazenia");
   // Premia trafia tylko do pierwszego celu karty, któremu zadano obrażenia (czat/karty.mjs, wynikCelu).
   if (pierwsze.wartosc) w.push({ etykieta: "EL.Pamiec.pierwszeTrafienie", wartosc: 0, atut: true, premiaPierwszego: pierwsze.wartosc,
     pierwszeTrafienie: true, opis: [game.i18n.format("EL.Walka.opisObrazen", { ile: pierwsze.wartosc }), pierwsze.zrodlo].join(", ") });
@@ -473,13 +473,17 @@ function uwagiAtakuNaWielu(aktor, item, bron, cele, zPolozenia, zdolnosc, wrecz 
 /**
  * Odsłonienie (Treser, skrypt `odslonienieTowarzysza` właściciela): atak Zwierzęcego Towarzysza z flanki dostaje przycisk
  * „Nałóż” z efektem nakładanym tej zdolności właściciela (−1 do Obrony trafionego do początku tury właściciela).
+ * Każdy taki atak obniża Obronę o kolejny 1 (odpowiedzi graczy, gracze 16, 20 i 23, docs/ODPOWIEDZI-GRACZY.md): efekt
+ * z każdej karty ataku ma własny klucz, więc nie zastępuje efektu z wcześniejszego ataku, tylko dochodzi do niego.
  */
 function dodajOdslonienie(aktor, nakladanie) {
   if (aktor.type !== "bestia" || !game.actors) return;
   for (const wl of wlascicieleTowarzysza(uuidSwiata(aktorSwiata(aktor, game.actors)), game.actors.contents)) {
     for (const s of (wl.system?.skrypty ?? []).filter(x => x.skrypt === "odslonienieTowarzysza")) {
       const d = daneNakladania(wl, wl.items.get(s.id));
-      if (d && !nakladanie.some(x => x.klucz === d.klucz)) nakladanie.push({ ...d, bron: true, prog: 0 });
+      if (d && !nakladanie.some(x => x.klucz.startsWith(`${d.klucz}#`))) {
+        nakladanie.push({ ...d, klucz: `${d.klucz}#${foundry.utils.randomID()}`, bron: true, prog: 0 });
+      }
     }
   }
 }
@@ -801,8 +805,8 @@ export function migawkaObrony(aktor, reakcja, niesasiedni = false, atak = true, 
       rozproszenie: aktor.maStan("rozproszenie"), atak
     }),
     ochrona: ochronaZAtutow(aktor.system.atuty ?? []),
-    // Pancerz za pierwsze otrzymane trafienie w walce (Rzemiosło: Garbarz, Płatnerz); zużywa się po zadaniu obrażeń.
-    pierwszePancerz: premiaPierwszegoTrafienia(aktor.system.atuty ?? [], aktor.pamiec, "pancerz").wartosc,
+    // Pancerz przy pierwszym trafieniu w przygotowanej zbroi (Rzemiosło: Garbarz, Płatnerz); zużywa się po zadaniu obrażeń.
+    pierwszePancerz: premiaPierwszegoTrafienia(aktor.system.atuty ?? [], "pancerz").wartosc,
     // Zdolności obrońcy po chybionym ataku: obrażenia dla atakującego (Walnięcie Tarczą, Żółwia Przewaga) i przycisk
     // przekierowania po Uniku (Przekierowanie). Karta ataku liczy je z wyniku (czat/karty.mjs → wynikCelu).
     ...kontraMigawki(aktor),

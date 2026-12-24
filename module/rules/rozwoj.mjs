@@ -4,6 +4,7 @@
  * Bez globali Foundry (używają tego testy w Node).
  */
 
+import { SYSTEM_ID, UMIEJETNOSCI } from "../config.mjs";
 import { maCzasowy } from "./efekty-czasowe.mjs";
 import { naliczonyPoczatek } from "./poczatek.mjs";
 
@@ -126,6 +127,82 @@ export function cofnijStartowe(umiejetnosci, stare, inne = {}, kupione = {}) {
   return wynik;
 }
 
+/*
+ * Zasada domowa „powtórzona umiejętność startowa” (ustawienie świata `powtorzoneStartowe`, domyślnie wyłączone;
+ * odpowiedzi graczy, gracze 13, docs/ODPOWIEDZI-GRACZY.md). Bez niej, gdy plemię i stan dają tę samą umiejętność,
+ * postać ma wyższy z dwóch poziomów (poziomyStartowe). Z nią gracz w kreatorze wybiera zamiast tego inną umiejętność
+ * tego samego atrybutu na niższym z dwóch poziomów (umiejętność startowa) albo PD równe kosztowi tego poziomu.
+ * Wybór zapisuje się w przedmiocie (plemię albo stan), który dawał niższy poziom: jego lista umiejętności startowych
+ * dostaje nową umiejętność zamiast powtórzonej (albo ją traci przy PD), a flaga `powtorzone` pamięta zamianę, żeby
+ * usunięcie drugiego przedmiotu mogło ją cofnąć. PD z flagi liczy kosztPostaci (pole `powtorzone`).
+ */
+
+/** Flaga przedmiotu (plemię, stan) z zamianami powtórzonych umiejętności: [{zamiast, umiejetnosc, poziom, pd}]. */
+export const FLAGA_POWTORZONE = "powtorzone";
+
+const poziomN = v => Number(v) || 0;
+
+/**
+ * Umiejętności startowe, które dają i plemię, i stan.
+ * @param {{umiejetnosc: string, poziom: number}[]} plemie  umiejętności startowe plemienia
+ * @param {{umiejetnosc: string, poziom: number}[]} stan    umiejętności startowe stanu
+ * @returns {{umiejetnosc: string, poziom: number, wyzszy: number, gdzie: "plemie"|"stan"}[]}  `poziom`: niższy z dwóch;
+ *   `gdzie`: przedmiot z niższym poziomem (przy równych stan), w którym zapisze się wybór
+ */
+export function powtorzoneStartowe(plemie = [], stan = []) {
+  const wynik = [];
+  for (const s of stan ?? []) {
+    const p = (plemie ?? []).find(x => x.umiejetnosc === s.umiejetnosc);
+    if (!p || wynik.some(w => w.umiejetnosc === s.umiejetnosc)) continue;
+    const [a, b] = [poziomN(p.poziom), poziomN(s.poziom)];
+    wynik.push({ umiejetnosc: s.umiejetnosc, poziom: Math.min(a, b), wyzszy: Math.max(a, b), gdzie: a < b ? "plemie" : "stan" });
+  }
+  return wynik;
+}
+
+/**
+ * Umiejętności do wyboru zamiast powtórzonej: ten sam atrybut, bez niej samej i bez tych, które postać ma już jako
+ * startowe (`zajete`).
+ * @returns {string[]}  klucze umiejętności
+ */
+export function opcjePowtorzonej(umiejetnosc, zajete = [], umiejetnosci = UMIEJETNOSCI) {
+  const atrybut = umiejetnosci[umiejetnosc]?.atrybut;
+  if (!atrybut) return [];
+  return Object.entries(umiejetnosci).filter(([k, u]) => u.atrybut === atrybut && k !== umiejetnosc && !zajete.includes(k)).map(([k]) => k);
+}
+
+/** PD zamiast powtórzonej umiejętności: tyle, ile kosztuje jej poziom od zera. */
+export const pdZaPowtorzona = poziom => kosztUmiejetnosci(poziomN(poziom));
+
+/**
+ * Wybór gracza dla powtórzonej umiejętności, zapisany w przedmiocie z niższym poziomem.
+ * @param {{umiejetnosc: string, poziom: number}[]} lista  umiejętności startowe tego przedmiotu
+ * @param {{zamiast: string, umiejetnosc?: string, poziom: number}} w  `umiejetnosc`: nowa umiejętność; pusta = PD
+ * @returns {{umiejetnosci: object[], zapis: {zamiast: string, umiejetnosc: string, poziom: number, pd: number}}}
+ */
+export function rozstrzygnijPowtorzona(lista = [], { zamiast, umiejetnosc = "", poziom }) {
+  const p = poziomN(poziom);
+  const umiejetnosci = [...(lista ?? []).filter(u => u.umiejetnosc !== zamiast), ...(umiejetnosc ? [{ umiejetnosc, poziom: p }] : [])];
+  return { umiejetnosci, zapis: { zamiast, umiejetnosc, poziom: p, pd: umiejetnosc ? 0 : pdZaPowtorzona(p) } };
+}
+
+/** Lista umiejętności startowych przedmiotu po cofnięciu zamiany (`zapis` z rozstrzygnijPowtorzona). */
+export function cofnijPowtorzona(lista = [], zapis) {
+  const bez = (lista ?? []).filter(u => !(zapis.umiejetnosc && u.umiejetnosc === zapis.umiejetnosc));
+  return [...bez.filter(u => u.umiejetnosc !== zapis.zamiast), { umiejetnosc: zapis.zamiast, poziom: poziomN(zapis.poziom) }];
+}
+
+/** Zamiany do cofnięcia, gdy znika drugi przedmiot: te, których powtórzona umiejętność była w usuniętym. */
+export const zamianyDoCofniecia = (zapisy = [], usuniete = []) =>
+  (Array.isArray(zapisy) ? zapisy : []).filter(z => (usuniete ?? []).some(u => u.umiejetnosc === z.zamiast));
+
+/** PD z zamian powtórzonych umiejętności na PD (flagi plemienia i stanu). */
+export function pdZPowtorzonych(przedmioty = []) {
+  return [...przedmioty].filter(i => i.type === "plemie" || i.type === "stan")
+    .flatMap(i => { const z = i.flags?.[SYSTEM_ID]?.[FLAGA_POWTORZONE]; return Array.isArray(z) ? z : []; })
+    .reduce((a, z) => a + Math.max(0, poziomN(z.pd)), 0);
+}
+
 /**
  * Wszystko, na co postać wydała PD, policzone z jej karty.
  * Pozycja ma `klucz` (atrybut, umiejętność) albo `nazwa` (przedmiot), czasem `poziom`. Pozycje bez kosztu pomijamy.
@@ -135,8 +212,9 @@ export function cofnijStartowe(umiejetnosci, stare, inne = {}, kupione = {}) {
  * @param {Iterable<{type: string, name: string, system: object}>} [o.przedmioty]
  * @param {number} [o.mnoznik]  mnożnik kosztu poziomu typu
  * @param {object[]} [o.efekty]  efekty atutów: zmiany kosztu rozwoju (efekt `kosztRozwoju`)
- * @returns {{grupy: {klucz: string, razem: number, pozycje: object[]}[], razem: number, negatywne: number}}
- *   `negatywne`: PD, które dodają cechy negatywne (z limitem)
+ * @returns {{grupy: {klucz: string, razem: number, pozycje: object[]}[], razem: number, negatywne: number, powtorzone: number}}
+ *   `negatywne`: PD, które dodają cechy negatywne (z limitem); `powtorzone`: PD z zasady domowej o powtórzonej
+ *   umiejętności startowej (pdZPowtorzonych)
  */
 export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = [], mnoznik = MNOZNIK_TYPU, efekty = [] } = {}) {
   const lista = [...przedmioty];
@@ -161,7 +239,8 @@ export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = []
     klucz, razem: p.reduce((s, x) => s + x.koszt, 0), pozycje: p.filter(x => x.koszt)
   }));
   const negatywne = cechy.filter(i => i.system.rodzaj === "negatywna").reduce((s, i) => s + Math.abs(i.system.koszt), 0);
-  return { grupy, razem: grupy.reduce((s, g) => s + g.razem, 0), negatywne: Math.min(LIMIT_PD_NEGATYWNYCH, negatywne) };
+  return { grupy, razem: grupy.reduce((s, g) => s + g.razem, 0), negatywne: Math.min(LIMIT_PD_NEGATYWNYCH, negatywne),
+    powtorzone: pdZPowtorzonych(lista) };
 }
 
 /** Stan poziomu na karcie: osiągnięty, następny (do kupienia) albo dalszy. */

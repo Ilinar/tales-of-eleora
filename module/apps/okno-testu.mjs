@@ -5,7 +5,7 @@
 import { SYSTEM_ID } from "../config.mjs";
 import { sumaPuli } from "../rules/pule.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
-import { policzWiersz, jedenZGrupy } from "../rules/atuty.mjs";
+import { policzWiersz, jedenZGrupy, testNiepotrzebny } from "../rules/atuty.mjs";
 
 /** „+1 k6 za każde 2: metry Szarży” – opis wiersza premii zależnej od liczby (rules/atuty.mjs, wierszZaLiczbe). */
 function opisLiczby({ co, coIle, baza }) {
@@ -66,7 +66,13 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
     ok: { label: game.i18n.localize("EL.Test.rzuc"), icon: "fa-solid fa-dice-d6", callback: (event, button) => odczytaj(button.form) },
     render: (event, dialog) => {
       const form = dialog.element.tagName === "FORM" ? dialog.element : dialog.element.querySelector("form");
-      const odswiez = () => { form.querySelector("[data-suma]").textContent = odczytaj(form).kosci; };
+      const odswiez = () => {
+        const w = odczytaj(form);
+        form.querySelector("[data-suma]").textContent = w.kosci;
+        // Atut zbił Trudność do 0 (Cyrulik, Dorożkarz): okno pisze, że test nie jest potrzebny.
+        const bez = form.querySelector("[data-bez-testu]");
+        if (bez) bez.hidden = !testNiepotrzebny(w.trudnosc, w.wiersze);
+      };
       // Zamiany jednego rzutu (atrybut, umiejętność, broń Uniwersalna) wykluczają się: zaznaczenie jednej odznacza resztę.
       form.addEventListener("change", ev => {
         const grupa = ev.target.dataset?.wyklucza;
@@ -75,6 +81,7 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
       });
       form.addEventListener("input", odswiez);
       form.addEventListener("change", odswiez);
+      odswiez();
       // Zmiana Wzmocnień przelicza Trudność (gracz może ją potem jeszcze poprawić ręcznie).
       form.querySelector("[name=wzmocnienia]")?.addEventListener("input", ev => {
         const pole = form.querySelector("[name=trudnosc]");

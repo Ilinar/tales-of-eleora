@@ -72,6 +72,8 @@ Zwierzę, z którym wejdziesz w Więź Empatyczną to twój Zwierzęcy Towarzysz
 
 Za każdym razem, gdy jedna ze stron więzi empatycznej otrzyma obrażenia, druga również odczuwa psychiczny ból – otrzymuje 1 punkt nieuniknionych obrażeń Ogłuszających. Śmierć jednej ze stron więzi empatycznej jest dla drugiej strony utratą części samego siebie, często trauma jest tak silna, że może zabić przeżywającą ją istotę. Po śmierci jednej ze stron druga otrzymuje 5 obrażeń, a ponadto musi zdać test Woli o trudności 3 lub traci 1 punkt Intuicji.
 
+*W Foundry: gdy jedna strona więzi dostanie obrażenia, wiadomość w czacie ma dla drugiej strony przycisk, który zadaje jej 1 nieuniknione obrażenie Ogłuszające. Gdy jedna strona zginie, przycisk zadaje drugiej 5 nieuniknionych obrażeń Ogłuszających, a drugi przycisk otwiera test Woli o Trudności 3. Intuicję po nieudanym teście obniż sam na karcie.*
+
 ## Poziom 1 – Komendy
 
 Na pierwszym poziomie Władca Bestii uczy się dwóch podstawowych Komend: Atakuj i Ruszaj. Kolejnych Komend możesz nauczyć się, zdobywając kolejne poziomy w tym Archetypie lub wykupując specjalne zdolności. Część Komend może być użyta tylko przez konkretny gatunek zwierząt.

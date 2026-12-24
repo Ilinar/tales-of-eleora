@@ -181,6 +181,16 @@ export function zarejestrujMenuSporu() {
       },
       onClick: (event, li) => uzyjHeroizmu(wiadomosc(li), { brawura: true }).catch(zglosBlad)
     }, {
+      // Łza Svara jako Kość Heroizmu poza limitem z Woli (odpowiedzi graczy, gracze 12 i 35, docs/ODPOWIEDZI-GRACZY.md):
+      // tylko gdy postać ma Łzy do wydania.
+      label: "EL.Karta.wydajLze", icon: "fa-solid fa-droplet",
+      visible: li => {
+        const karta = widocznaKarta(wiadomosc(li));
+        const aktor = karta && fromUuidSync(karta.aktor, { strict: false });
+        return !!aktor?.isOwner && !karta.trybProg && (aktor.system.heroizm?.lzy ?? 0) > 0;
+      },
+      onClick: (event, li) => uzyjHeroizmu(wiadomosc(li), { lza: true }).catch(zglosBlad)
+    }, {
       label: "EL.Spor.rozpocznij", icon: "fa-solid fa-khanda",
       visible: li => !rozpoczeta() && moznaRozpoczacSpor(widocznaKarta(wiadomosc(li))),
       onClick: (event, li) => rozpocznij(wiadomosc(li))

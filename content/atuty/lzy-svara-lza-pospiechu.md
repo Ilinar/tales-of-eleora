@@ -17,4 +17,4 @@ Tę cechę możesz wykupić zawsze, gdy kupujesz kolejną Łzę Svara – od tej
 
 Wykorzystując tę łzę, możesz wykonać darmowy Ruch podczas swojej tury lub w ramach reakcji Odskoku.
 
-*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Łza Pośpiechu”: wydaje 1 Łzę Svara i ogłasza darmowy Ruch w czacie. Przesuń żeton sam.*
+*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Łza Pośpiechu”: wydaje 1 Łzę Svara i ogłasza darmowy Ruch w czacie. Przesuń żeton sam. Tę samą Łzę możesz zamiast tego wydać jak Kość Heroizmu (prawy klik na karcie testu w czacie).*

@@ -970,14 +970,16 @@ test("próg Zacięcia z atutów: wiersz tylko przy broni, która się zacina, ni
   assert.equal(progZacieciaPoAtutach(0, w), 0);
 });
 
-test("łatwiejszy test i okrzyk z atutów: Trudność i sukcesy na wzmocnienie najmniej 1", () => {
+test("łatwiejszy test i okrzyk z atutów: Trudność umiejętności do 0, sukcesy na wzmocnienie najmniej 1", () => {
   const e = efektyAtutow([atut("Cyrulik", [efekt("trudnosc", "medycyna", { zawsze: false })]), atut("Spokój", [efekt("trudnosc", "test")]),
     atut("Silny Krzyk", [efekt("trudnosc", "okrzyk")]), atut("Czwarta Nuta", [efekt("trudnosc", "okrzyk", { wartosc: 2, zawsze: false })])]);
   const test = wierszeTrudnosciZAtutow(e, ["test", "medycyna"]);
   assert.deepEqual(test.map(w => [w.etykieta, w.ulgaTrudnosci, w.aktywne]), [["Cyrulik", 1, false], ["Spokój", 1, true]]);
   assert.equal(wierszeTrudnosciZAtutow(e, ["test", "sterowanie"]).length, 1);
   assert.equal(trudnoscPoAtutach(3, test), 2);
-  assert.equal(trudnoscPoAtutach(2, test.map(w => ({ ...w, aktywne: true }))), 1);
+  // Cyrulik (ulga do Medycyny) zbija Trudność do 0: test nie jest potrzebny (odpowiedzi graczy, gracze 27).
+  assert.equal(trudnoscPoAtutach(2, test.map(w => ({ ...w, aktywne: true }))), 0);
+  assert.equal(trudnoscPoAtutach(2, [{ ...test[1], aktywne: true }, { ...test[1], aktywne: true }]), 1);
   assert.equal(trudnoscPoAtutach(0, test), 0);
   const okrzyk = wierszeTrudnosciZAtutow(e, ["okrzyk"]);
   assert.deepEqual(okrzyk.map(w => [w.ulgaOkrzyku, w.aktywne]), [[1, true], [2, false]]);
@@ -1087,7 +1089,7 @@ test("Wybicie: efekt do nałożenia tylko po Parowaniu, po którym atak chybił"
   assert.equal(poUdanymParowaniu(skrypty, { reakcja: "unik", trafienie: false }).length, 0);
 });
 
-import { odczytajPamiec, pamiecWalki, kluczTury, pierwszyStan, premiaPierwszegoTrafienia, zuzyjPierwsze, zapiszTrafienie, trafieniaTysiacaCiec } from "../module/rules/pamiec.mjs";
+import { odczytajPamiec, pamiecWalki, kluczTury, pierwszyStan, premiaPierwszegoTrafienia, zapiszTrafienie, trafieniaTysiacaCiec } from "../module/rules/pamiec.mjs";
 import { wierszeTysiacaCiec } from "../module/rules/skrypty.mjs";
 
 test("pamięć walki: zapis z innej walki się nie liczy, poza walką pamięci nie ma", () => {
@@ -1111,14 +1113,13 @@ test("Zaszczytne Blizny: pierwszy poziom stanu w walce przepada, kolejne już ni
   assert.equal(pierwszyStan(efekty, null, "krwawienie", 1).zignorowane, 0);
 });
 
-test("pierwsze trafienie w walce: premia do zużycia, wyłączony efekt się nie liczy", () => {
+test("pierwsze trafienie po przygotowaniu: premia przy włączonym efekcie, także poza walką", () => {
   const efekty = [{ rodzaj: "pierwszeTrafienie", cel: "pancerz", wartosc: 1, zrodlo: "Garbarz" },
     { rodzaj: "pierwszeTrafienie", cel: "pancerz", wartosc: 1, zrodlo: "Płatnerz", zawsze: false },
     { rodzaj: "pierwszeTrafienie", cel: "obrazenia", wartosc: 1, zrodlo: "Miecznik" }];
-  assert.deepEqual(premiaPierwszegoTrafienia(efekty, { walka: "w" }, "pancerz"), { wartosc: 1, zrodlo: "Garbarz" });
-  assert.equal(premiaPierwszegoTrafienia(efekty, zuzyjPierwsze({ walka: "w" }, "pancerz"), "pancerz").wartosc, 0);
-  assert.equal(premiaPierwszegoTrafienia(efekty, zuzyjPierwsze({ walka: "w" }, "pancerz"), "obrazenia").wartosc, 1);
-  assert.equal(premiaPierwszegoTrafienia(efekty, null, "obrazenia").wartosc, 0);
+  assert.deepEqual(premiaPierwszegoTrafienia(efekty, "pancerz"), { wartosc: 1, zrodlo: "Garbarz" });
+  assert.equal(premiaPierwszegoTrafienia(efekty, "obrazenia").wartosc, 1);
+  assert.equal(premiaPierwszegoTrafienia([], "obrazenia").wartosc, 0);
 });
 
 test("trafienia: liczone od atakującego w turze (Rozpruwanie) i Tysiącem Cięć w walce", () => {

@@ -485,3 +485,32 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   unieruchamiającego, bo jego ramka reakcji nie podaje Siły, choć reakcja Unieruchomienia na Kiścieniu i Bacie mówi
   „Siłą Unieruchomienia są twoje Przebicia”. Inna możliwość: Owinięcie z Przebiciami (`silaUnieruchomienia:
   przebicia` w `content/atuty/owiniecie.md`). Siła to pula Siły postaci w chwili pokazania karty.
+
+## Zmiany według odpowiedzi graczy
+
+Źródło: `docs/ODPOWIEDZI-GRACZY.md`. Poniżej wybory, których odpowiedzi nie rozstrzygały.
+
+- **„Wydaj Łzę Svara”** jest w menu prawego przycisku na karcie testu w czacie, obok Kości Heroizmu i Kości Brawury.
+  Karta pokazuje wtedy napis „Łzy Svara: N”. Inna możliwość: osobny przycisk na karcie. Zmiana: `menu-sporu.mjs`
+  i `uzyjHeroizmu` w `module/czat/karty.mjs`.
+- **Łza Szczęścia** jest pozycją w oknie każdego testu, także ataku, obrony, magii i pomocy, gdy postać ma Łzę do
+  wydania. Sukcesy dochodzą jak wyrzucone (liczą się do Przebić i progów). Inna możliwość: tylko testy umiejętności.
+  Zmiana: `przeprowadzTest` w `module/walka/testy.mjs`, `wierszLzySzczescia` w `module/rules/heroizm.mjs`.
+- **Trudność 0** daje tylko ulga do testu umiejętności (Cyrulik, Dorożkarz). Ulgi magii nadal schodzą najwyżej do 1.
+  Okno tylko pisze, że test nie jest potrzebny; rzut dalej jest możliwy. Inna możliwość: każda ulga do 0 albo
+  zamknięcie okna bez rzutu. Zmiana: `wierszeTrudnosciZAtutow` i `trudnoscPoAtutach` w `module/rules/atuty.mjs`.
+- **Odsłonienie Tresera** sumuje się bez górnej granicy: każdy atak dodaje osobny efekt −1 Obrony z tym samym czasem
+  trwania. Inna możliwość: górny limit. Zmiana: `dodajOdslonienie` w `module/walka/atak.mjs`.
+- **Przygotowanie zbroi i broni** (Garbarz, Płatnerz, Miecznik) odznacza się po pierwszym „Zadaj obrażenia”, także
+  przy 0 obrażeń po Pancerzu. Cofnięcie obrażeń prawym klikiem nie zaznacza pola z powrotem; gracz zaznacza je sam.
+  Zmiana: `poTrafieniu` i `odznaczPrzygotowanie` w `module/walka/pamiec.mjs`.
+- **Karacena z Garbarzem i Płatnerzem naraz**: obie premie się sumują (+2 Pancerza przy pierwszym trafieniu), bo
+  zbroja liczy się jako skórzana i stalowa. Inna możliwość: tylko +1. Zmiana: tekst atutów i ich efekty
+  `pierwszeTrafienie` w `content/atuty/rzemioslo-*.md`.
+- **Powtórzona umiejętność startowa** (zasada domowa, ustawienie świata). Wybór zapisuje się w przedmiocie (plemię
+  albo stan), który dawał niższy poziom, przy równych w stanie: jego lista umiejętności startowych dostaje nową
+  umiejętność zamiast powtórzonej, a flaga `powtorzone` pamięta zamianę. Do wyboru są umiejętności tego samego
+  atrybutu, których postać nie ma jako startowych. PD liczą się jako osobne źródło w budżecie kreatora. Wybór jest
+  tylko w kreatorze; żeby go zmienić, trzeba usunąć i dodać plemię albo stan. Inna możliwość: pytanie zaraz po
+  dodaniu drugiego przedmiotu. Zmiana: `rozstrzygnijPowtorzonaStartowa` w `module/postac/rozwoj.mjs`, funkcje
+  `powtorzoneStartowe` i dalsze w `module/rules/rozwoj.mjs`.

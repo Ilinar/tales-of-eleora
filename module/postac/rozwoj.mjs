@@ -6,6 +6,8 @@
  * - plemię → od razu umiejętności startowe, premie, cechy plemienne i przedmioty, potem pytania o to, co gracz wybiera;
  * - stan → ustawić umiejętności startowe (w tym jedną do wyboru), dodać startowy ekwipunek i sakiewkę?
  * Usunięcie albo zamiana plemienia i stanu cofa ich umiejętności startowe i premie, bo bez nich kosztowałyby PD.
+ * Zasada domowa o powtórzonej umiejętności startowej (rozstrzygnijPowtorzonaStartowa): usunięcie jednego z pary cofa
+ * zamianę zapisaną w drugim.
  * - atut, który coś daje albo zabiera na początku gry (rules/poczatek.mjs) → w trakcie tworzenia od razu, u gotowej
  *   postaci po pytaniu. Usunięcie go w trakcie tworzenia wszystko cofa, a potem tylko umiejętności startowe.
  * Z plemieniem znikają też jego cechy, a w trakcie tworzenia postaci także przedmioty i receptury, a ze stanem ekwipunek i sakiewka.
@@ -19,6 +21,9 @@
  */
 import { SYSTEM_ID, UMIEJETNOSCI, IKONY_PRZEDMIOTOW, KOMPENDIA_DO_WYBORU, RODZAJE_RECEPTUR } from "../config.mjs";
 import { kompendium } from "../kompendia.mjs";
+import {
+  FLAGA_POWTORZONE, powtorzoneStartowe, opcjePowtorzonej, rozstrzygnijPowtorzona, cofnijPowtorzona, zamianyDoCofniecia
+} from "../rules/rozwoj.mjs";
 import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie, grupaCechy, okrzykiZAtutow } from "../rules/rozwoj.mjs";
 import { pasujeDoFrazy } from "../rules/lista.mjs";
 import { czekajaceWybory, kluczWyboru, znacznikPoczatku, flagaPoczatku } from "../rules/plemie.mjs";
@@ -291,6 +296,20 @@ async function cofnij(aktor, item) {
   const tworzona = wTworzeniu(aktor);
   const rzeczy = aktor.items.filter(i => znacznikPoczatku(i)?.zrodlo === item.id && (i.type === "cecha" || tworzona));
   if (rzeczy.length) await aktor.deleteEmbeddedDocuments("Item", rzeczy.map(i => i.id));
+  // Zasada domowa: zamiany powtórzonej umiejętności zapisane w drugim przedmiocie pary wracają, bo nie ma już powtórzenia.
+  // Umiejętność wzięta zamiast powtórzonej cofa się jak startowa usuniętego przedmiotu.
+  const zastepcze = [];
+  for (const drugi of aktor.items.filter(i => (i.type === "plemie" || i.type === "stan") && i.type !== item.type)) {
+    const zapisy = drugi.flags?.[SYSTEM_ID]?.[FLAGA_POWTORZONE];
+    const doCofniecia = zamianyDoCofniecia(zapisy, item.system.umiejetnosci);
+    if (!doCofniecia.length) continue;
+    let lista = drugi.system.umiejetnosci.map(u => ({ umiejetnosc: u.umiejetnosc, poziom: u.poziom }));
+    for (const z of doCofniecia) {
+      lista = cofnijPowtorzona(lista, z);
+      if (z.umiejetnosc) zastepcze.push({ umiejetnosc: z.umiejetnosc, poziom: z.poziom });
+    }
+    await drugi.update({ "system.umiejetnosci": lista, [`flags.${SYSTEM_ID}.${FLAGA_POWTORZONE}`]: zapisy.filter(z => !doCofniecia.includes(z)) }, synchronizacja());
+  }
   const inne = poziomyStartowe(aktor.items.filter(i => i.type !== item.type));
   const um = aktor._source.system.umiejetnosci;
   const zmiany = {};
@@ -299,7 +318,7 @@ async function cofnij(aktor, item) {
     const atuty = naliczoneAtuty(aktor);
     Object.assign(zmiany, zmianaSakiewki(aktor, sakiewkaPoczatkowa(null, atuty) - sakiewkaPoczatkowa(item.system, atuty)));
   }
-  for (const [k, poziom] of Object.entries(cofnijStartowe(um, item.system.umiejetnosci, inne))) zmiany[`system.umiejetnosci.${k}.poziom`] = poziom;
+  for (const [k, poziom] of Object.entries(cofnijStartowe(um, [...item.system.umiejetnosci, ...zastepcze], inne))) zmiany[`system.umiejetnosci.${k}.poziom`] = poziom;
   // Premia bez nazwy albo ze zmienioną wartością może być własnym bonusem gracza, więc zostaje.
   const premie = (item.system.premie ?? []).filter(p => p.nazwa);
   for (const k of new Set(premie.map(p => p.umiejetnosc))) {
@@ -308,6 +327,50 @@ async function cofnij(aktor, item) {
     if (reszta.length < bonusy.length) zmiany[`system.umiejetnosci.${k}.bonusy`] = reszta;
   }
   if (Object.keys(zmiany).length) await aktor.update(zmiany);
+}
+
+/* ---------- Zasada domowa: powtórzona umiejętność startowa ---------- */
+
+/**
+ * Powtórzone umiejętności startowe postaci (plemię i stan dają tę samą) z umiejętnościami do wyboru zamiast nich.
+ * Zasada domowa, gdy ustawienie świata `powtorzoneStartowe` jest włączone (odpowiedzi graczy, gracze 13,
+ * docs/ODPOWIEDZI-GRACZY.md); bez niego pusta lista.
+ * @returns {{umiejetnosc: string, poziom: number, wyzszy: number, gdzie: string, opcje: string[]}[]}
+ */
+export function powtorzoneNaPostaci(aktor) {
+  if (!game.settings.get(SYSTEM_ID, "powtorzoneStartowe")) return [];
+  const plemie = aktor.items.find(i => i.type === "plemie");
+  const stan = aktor.items.find(i => i.type === "stan");
+  if (!plemie || !stan) return [];
+  const zajete = Object.keys(poziomyStartowe(aktor.items));
+  return powtorzoneStartowe(plemie.system.umiejetnosci, stan.system.umiejetnosci)
+    .map(w => ({ ...w, opcje: opcjePowtorzonej(w.umiejetnosc, zajete) }));
+}
+
+/**
+ * Wybór gracza dla powtórzonej umiejętności startowej: `umiejetnosc` (ten sam atrybut, niższy z dwóch poziomów)
+ * albo pusta = PD równe kosztowi tego poziomu. Zapis trafia do przedmiotu z niższym poziomem (lista umiejętności
+ * startowych i flaga `powtorzone`), więc cofnij() może go odwrócić po usunięciu drugiego przedmiotu.
+ * @returns {Promise<boolean>} czy zapisano
+ */
+export function rozstrzygnijPowtorzonaStartowa(aktor, { zamiast, umiejetnosc = "" }) {
+  return poKolei(aktor, async () => {
+    const w = powtorzoneNaPostaci(aktor).find(x => x.umiejetnosc === zamiast);
+    if (!w || (umiejetnosc && !w.opcje.includes(umiejetnosc))) return false;
+    const przedmiot = aktor.items.find(i => i.type === w.gdzie);
+    const lista = przedmiot.system.umiejetnosci.map(u => ({ umiejetnosc: u.umiejetnosc, poziom: u.poziom }));
+    const { umiejetnosci, zapis } = rozstrzygnijPowtorzona(lista, { zamiast, umiejetnosc, poziom: w.poziom });
+    const zapisy = przedmiot.flags?.[SYSTEM_ID]?.[FLAGA_POWTORZONE];
+    await przedmiot.update({
+      "system.umiejetnosci": umiejetnosci,
+      [`flags.${SYSTEM_ID}.${FLAGA_POWTORZONE}`]: [...(Array.isArray(zapisy) ? zapisy : []), zapis]
+    }, synchronizacja());
+    if (umiejetnosc) {
+      const zmiany = podniesUmiejetnosci(aktor, [{ umiejetnosc, poziom: w.poziom }]);
+      if (Object.keys(zmiany).length) await aktor.update(zmiany);
+    }
+    return true;
+  });
 }
 
 /* ---------- Atuty, które coś dają albo zabierają na początku gry ---------- */

@@ -9,7 +9,10 @@ import { sasiedniePola } from "./starcie.mjs";
 
 /** Obrażenie z więzi: 1 nieuniknione Ogłuszające (podręcznik, Więź Empatyczna). */
 export const OBRAZENIA_WIEZI = 1;
-/** Śmierć drugiej strony więzi: tyle obrażeń i test Woli o tej trudności. */
+/**
+ * Śmierć drugiej strony więzi: tyle nieuniknionych obrażeń Ogłuszających (odpowiedzi graczy, gracze 16, 20 i 23,
+ * docs/ODPOWIEDZI-GRACZY.md) i test Woli o tej trudności.
+ */
 export const OBRAZENIA_SMIERCI = 5;
 export const TRUDNOSC_WOLI_SMIERCI = 3;
 /** Klucz zrobionego przycisku więzi w wiadomości: jeden na drugą stronę i rodzaj (obrażenie z więzi albo śmierć). */
@@ -55,7 +58,9 @@ export const wlascicieleTowarzysza = (uuid, aktorzy = []) => [...aktorzy].filter
 
 /**
  * Druga strona więzi: dla postaci jej towarzysze, dla bestii jej właściciele (bez niej samej).
- * Towarzysze tego samego właściciela nie są ze sobą połączeni (Stado Mistrza Stada: pytanie do autora).
+ * Towarzysze tego samego właściciela nie są ze sobą połączeni. Stado Mistrza Stada: obrażenie towarzysza boli tylko
+ * właściciela, a obrażenie właściciela każdego towarzysza; ból z więzi nie wraca na pierwszą stronę (odpowiedzi graczy,
+ * gracze 15, 16, 20 i 23, docs/ODPOWIEDZI-GRACZY.md).
  * @param {{uuid: string, system?: {towarzysze?: string[]}}} aktor  aktor świata
  * @param {object[]} aktorzy  aktorzy świata
  * @returns {string[]} uuid drugich stron

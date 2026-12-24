@@ -17,4 +17,4 @@ Tę cechę możesz wykupić zawsze, gdy kupujesz kolejną Łzę Svara – od tej
 
 Używając tej łzy, możesz natychmiast uwolnić się od dowolnej Przypadłości.
 
-*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Łza Bezsilności”: wydaje 1 Łzę Svara i ogłasza to w czacie. Przypadłość zdejmij sam na karcie albo z tokena.*
+*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Łza Bezsilności”: wydaje 1 Łzę Svara i ogłasza to w czacie. Przypadłość zdejmij sam na karcie albo z tokena. Tę samą Łzę możesz zamiast tego wydać jak Kość Heroizmu (prawy klik na karcie testu w czacie).*

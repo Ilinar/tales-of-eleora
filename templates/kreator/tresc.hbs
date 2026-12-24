@@ -26,6 +26,11 @@
     </ul>
     {{#if doWyboruZeStanu}}<p><button type="button" data-action="poczatekStanu">{{localize "EL.Kreator.poczatekStanu"}}</button></p>{{/if}}
     {{#if doWyboruZPlemienia}}<p><button type="button" data-action="wyborPlemienia">{{localize "EL.Kreator.dokonczWybor"}}</button></p>{{/if}}
+    {{#each powtorzone}}
+    <p class="powtorzona">{{tekst}}
+      <select data-powtorzona="{{umiejetnosc}}">{{#each opcje}}<option value="{{wartosc}}">{{nazwa}}</option>{{/each}}</select>
+      <button type="button" data-action="powtorzona" data-umiejetnosc="{{umiejetnosc}}">{{localize "EL.Kreator.powtorzone.zatwierdz"}}</button></p>
+    {{/each}}
     {{#if odPlemienia.length}}
     <h4>{{localize "EL.Kreator.odPlemienia"}}</h4>
     <ul class="lista-przedmiotow od-plemienia">
