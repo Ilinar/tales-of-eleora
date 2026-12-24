@@ -21,6 +21,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   możliwość: drugi przycisk „Nałóż” z przeliczeniem. Zmiana: `wyladowanieMocy`, liczba
   w `MAGIA.emocje.przesyceniaNaWzmocnienie`.
 - **Przypisany poziom Emanacji**: od poziomu Emanacji do puli Intuicji, najwyżej 6. Zmiana: `poziomyPrzypisania`.
+- **Emanacje w polach** (Mdłości, Nosiciel, Popiół, Wulkan, Żar, Grzęzawisko, Trujące Błota, Senność, Ukochani):
+  „Nałóż” klika gracz albo MG przy każdym wejściu do pola lub początku tury w nim. Gorączka: „Nałóż” daje Osłabienie,
+  2 obrażenia na początku tury zadaje MG. Zawahanie (1 Smutku i 1 Strachu) i Fascynacja (1 Strachu i 1 Radości) mają
+  wymagania przyjęte do odpowiedzi autora. Zmiana: pliki `content/dzika-magia/`.
 - **Tabele Wybuchu Mocy** są w kompendium „Tabele losowania” w module z treścią; każdy wynik to nagłówek `## N – Nazwa`.
 - **Wezwania i Doksologie ze stanami** mają stan bez limitu tur (kończy się według zasad stanu); efekty premii trwają
   do następnej tury rzucającego. Nazwy robocze Litanii bez nazwy i z powtórzoną nazwą są w dopiskach „W Foundry”.

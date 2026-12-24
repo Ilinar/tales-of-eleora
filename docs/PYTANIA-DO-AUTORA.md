@@ -449,6 +449,14 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     (Oddanie, poziom 3 i 5) i dwie Inspiracje (Radość, poziom 1 i 3), a Trzask jest w Gniewie i w Entuzjazmie.
     Przy 12 Emanacjach poziom nie zgadza się z sumą wymagań (np. Igły Zgorszenia 5 zamiast 2, Wulkan 6 zamiast 2,
     Odrętwienie 3 zamiast 5). Który obowiązuje? Przyjęte: poziom z opisu Emanacji.
+70. **Emanacje złożone, przeklejone i niejasne opisy**: Grzęzawisko Osłabienia ma drugie „Wzmocnienie” z Ruchomych
+    Piasków; Moczary mają Podniesienie z Nici Zwątpienia, a Obojętność i Odrętwienie Podniesienie o Sile
+    Unieruchomienia, choć nikogo nie unieruchamiają; Popiół ma zamienione opisy Wzmocnienia i Podniesienia; opis
+    Wzmocnienia z Transu stoi też przy Animuszu, Błysku, Ekscytacji i Grzmocie; Przesycenie opisane słowem
+    „wzmocnienie” (Lawina Błotna i inne). Lojalność: czy „Osłona” to Zasłona i po co Trudność oszacowania, czy postać
+    jest prawdziwa? Prześladowca: stanu „Ogłuszona” nie ma (Oszołomienie?). Wywyższenie, Działaj!, Wyostrzenie
+    Zmysłów: Przesycenie zwiększa obszar zaklęcia, które ma jeden cel. Wiele Emanacji nie podaje czasu (Nosiciel,
+    Trujące Błota, Ruchome Piaski, Zemsta, Dominacja ciała). Przyjęte: rozstrzyga nagłówek; stany do Wyzwolenia.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.
@@ -702,6 +710,12 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   jeśli wykonał Ataku”; „Każde dwa przebyte pola … zwiększa”; „popalają”; „atakują w wszystkie postacie”; „darmową
   reakcje bojową”; „negatywne efekt dotykające”; „jedna darmową akcję”; „Litania Kładący do Snu”; „premię do obrony
   wynikające”; brak kropek na końcu kilku Doksologii. W kompendium są słowo w słowo.
+- **Literówki w Emanacjach złożonych**: „Ruchomy Piaski”; „Twója” (Bagno); „Czepion”; „anacznik” (Fascynacja);
+  „owodując”, „p stają” (Rozluźnienie); „Oślepija” (Błysk); „otrzymują zadają” (Animusz); „otrzymuje traci” (Zemsta);
+  „musi w wykonać” (Infamia, Wróg); „wykonują jaką pierwszą akcje” (Ohyda); „mogą natychmiast jedną akcję”
+  (Przypływ Adrenaliny); „połóż na jeden znacznik” (Trema); „powoduje wydłuża” (Odpady); „spętanie kolejnej
+  postacie”; „4 Igieł”, „2 punkt obrażeń”, „3 punkt Zatrucia”, „5 obrażenia Ogłuszające”, „6 Obrażenia Fizyczne”,
+  „2 metr”; „Emanujesz potężna ilość” (Hańba); „zniknąć z oczy”; „ziemie” (Zgniecenie). W kompendium są słowo w słowo.
 
 ### Księga Bestii
 - **Bloki niezgodne ze wzorami**: Utopiec, Dorosła Kikimora i Królowa Kikimor (pozycje w części „Księga Bestii”).
