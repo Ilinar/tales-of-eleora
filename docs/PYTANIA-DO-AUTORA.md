@@ -506,6 +506,9 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     obrażenia dały premię? Przyjęte: premia z najwyższych obrażeń, a przypomnienie wymienia wszystkie.
 81. **Barania Szarża**: zwalnia z Reakcji tylko Odepchnięcie czy każdą Brudną Sztuczkę przy Szarży? Przyjęte: pozycja
     do zaznaczenia z opisem „Przy Szarży, tylko Odepchnięcie”.
+82. **Mistrz Wojny i Wściekły Atak**: „Atak” w opisie to tylko podstawowa akcja Atak czy każdy atak, także zdolnością
+    i Atakiem Okazyjnym? Przyjęte: każdy atak za Akcję, bez Ataków Okazyjnych.
+83. **Postrach Bitwy**: czy odzyskana Reakcja może przekroczyć limit Reakcji na turę? Przyjęte: może.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

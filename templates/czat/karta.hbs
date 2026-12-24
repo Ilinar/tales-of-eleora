@@ -189,7 +189,7 @@
         {{/if}}
         {{#if okazjeOpis}}
         <div class="przyciski">
-          {{#each okazjeOpis}}<button type="button" data-akcja="okazyjny" data-cel="{{../i}}" data-przeciw="{{przeciw}}" data-tooltip="{{localize "EL.Karta.okazyjnyOpis" zrodlo=zrodlo}}"><i class="fa-solid fa-khanda"></i> {{localize "EL.Karta.okazyjny" nazwa=nazwa}}</button>{{/each}}
+          {{#each okazjeOpis}}{{#if kto}}<button type="button" data-akcja="okazyjny" data-cel="{{../i}}" data-przeciw="{{przeciw}}" data-kto="{{kto}}" data-wlasciciel="{{kto}}" data-tooltip="{{localize "EL.Karta.okazyjnyKtoOpis" zrodlo=zrodlo atakuje=atakuje}}"><i class="fa-solid fa-khanda"></i> {{localize "EL.Karta.okazyjnyZrodlo" nazwa=nazwa zrodlo=zrodlo}}</button>{{else}}<button type="button" data-akcja="okazyjny" data-cel="{{../i}}" data-przeciw="{{przeciw}}" data-tooltip="{{localize "EL.Karta.okazyjnyOpis" zrodlo=zrodlo}}"><i class="fa-solid fa-khanda"></i> {{localize "EL.Karta.okazyjnyZrodlo" nazwa=nazwa zrodlo=zrodlo}}</button>{{/if}}{{/each}}
         </div>
         {{/if}}
         {{#each preparaty}}

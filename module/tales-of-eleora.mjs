@@ -27,6 +27,7 @@ import { zarejestrujEfektyCzasowe, podepnijNakladanie, zarejestrujHookiEfektow }
 import { zarejestrujObszary, podepnijObszar } from "./walka/obszary.mjs";
 import "./walka/obszary-petardy.mjs";
 import { zarejestrujPamiec } from "./walka/pamiec.mjs";
+import { zarejestrujNokaut, podepnijPoNokaucie } from "./walka/nokaut.mjs";
 import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi, odnowWiez } from "./walka/towarzysze.mjs";
 import { zarejestrujMagie, podepnijSkutekMagii } from "./walka/magia.mjs";
 import { podepnijWybuchMocy, zarejestrujEmocje } from "./walka/emocje.mjs";
@@ -164,6 +165,7 @@ Hooks.once("init", () => {
   zarejestrujEfektyCzasowe();
   zarejestrujObszary();
   zarejestrujPamiec();
+  zarejestrujNokaut();
   zarejestrujTowarzyszy();
   zarejestrujMagie();
   zarejestrujEmocje();
@@ -203,6 +205,8 @@ Hooks.on("renderChatMessageHTML", podepnijNakladanie);
 // Przycisk „Połóż obszar” na karcie rzutu preparatem i innych kartach z obszarem (walka/obszary.mjs).
 Hooks.on("renderChatMessageHTML", podepnijObszar);
 Hooks.on("renderChatMessageHTML", podepnijWiez);
+// Przyciski wiadomości po nokaucie: Postrach Bitwy, Zmysł Zabójcy (walka/nokaut.mjs).
+Hooks.on("renderChatMessageHTML", podepnijPoNokaucie);
 // Przyciski skutku Zerwania zaklęcia i nieudanego słowa (walka/magia.mjs).
 Hooks.on("renderChatMessageHTML", podepnijSkutekMagii);
 // Przyciski „Rzuć na Wybuch Mocy” na karcie Zerwania Dzikiej Magii (walka/emocje.mjs).

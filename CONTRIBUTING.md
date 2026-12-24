@@ -787,6 +787,17 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `wystawienie` | gdy Atak Okazyjny postaci trafi, karta ataku ma przycisk „Atak Okazyjny” na ten cel dla innych postaci | `archetypy/lotr/rzezimieszek.md` |
 | `kontratak` | gdy ktoś zaatakuje postać albo jej towarzysza, karta ataku ma przycisk „Atak Okazyjny” na atakującego | `archetypy/wladca-bestii/mistrz-stada.md` |
 | `treningTowarzysza` | gdy Atak Okazyjny na towarzysza postaci chybi, karta ataku ma przycisk „Atak Okazyjny” na atakującego | `archetypy/wladca-bestii/treser.md` |
+| `wscieklyAtak` | po akcji Ataku postaci karta ataku ma przy celu przycisk „Atak Okazyjny” z nazwą zdolności: atakuje ta postać, ten sam cel | `archetypy/wojownik/berserker.md` |
+| `finta` | gdy atak postaci chybi celu, na którym miała przed atakiem co najmniej 2 poziomy Celowania, karta ma przy nim przycisk jej Ataku Okazyjnego | `archetypy/wojownik/fechmistrz.md` |
+| `mistrzWojny` | gdy akcja Ataku postaci trafi, karta ma przycisk jej Ataku Okazyjnego na przeciwnika wskazanego klawiszem T | `archetypy/wojownik/_archetyp.md` |
+| `riposta` | gdy Unik postaci się powiedzie, karta ataku przeciwnika ma przycisk jej Ataku Okazyjnego na atakującego | `archetypy/lotr/zawadiaka.md` |
+| `odpowiedz` | gdy ktoś atakuje postać, która użyła Zasłony, karta ataku po obronie ma przycisk jej Ataku Okazyjnego na atakującego | `archetypy/wojownik/zbrojny.md` |
+| `karcenie` | gdy ktoś atakuje towarzysza, na którym działa Komenda „Broń się” postaci, karta ataku po obronie ma przycisk jej Ataku Okazyjnego na atakującego | `archetypy/wladca-bestii/psubrat.md` |
+| `przygotowanyAtak` | gdy towarzysz trafi z karty ataku po Przygotowaniu postaci w tej turze, karta ma przy celu przycisk Ataku Okazyjnego postaci | `archetypy/wladca-bestii/psubrat.md` |
+| `mistrzowskaSzermierka` | gdy MG rozpocznie walkę, każdy wrogi uczestnik (żeton o nastawieniu przeciwnym do żetonu postaci) dostaje na liście postaci 1 poziom Celowania | `archetypy/wojownik/fechmistrz.md` |
+| `postrachBitwy` | gdy przeciwnik straci przytomność od obrażeń z karty ataku postaci, system oddaje jej 1 Reakcję, a czat pokazuje przycisk „Atak Okazyjny” | `archetypy/wojownik/berserker.md` |
+| `zmyslZabojcy` | gdy przeciwnik straci przytomność od obrażeń z karty ataku postaci, czat pokazuje przycisk „Celowanie na wszystkich”: 1 znacznik na każdym wrogim żetonie sceny | `archetypy/lotr/zabojca.md` |
+| `znikajace` | gdy przeciwnik straci przytomność od obrażeń z karty ataku postaci albo jej towarzysza, czat przypomina o Skoku | `archetypy/wladca-bestii/pan-kotow.md` |
 | `potrzask` | po pierwszej Zasłonie w turze pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/wojownik/obronca.md` |
 | `rozbrajacz` | po Rozbiciu z listy akcji pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/wojownik/zbrojny.md` |
 | `chwilaWytchnienia` | gdy postać pierwszy raz w turze pokaże Miraż na czacie (ikona przy zdolności), pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/lotr/rzezimieszek.md` |
@@ -847,8 +858,9 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `kleszcze` | gdy postać i jej towarzysz trafią w tej turze tego samego przeciwnika, czat pisze o darmowej reakcji Skoku | `archetypy/wladca-bestii/pan-kotow.md` |
 | `przyneta` | gdy postać trafi w tej turze przeciwnika, okno ataku jej towarzysza ma zaznaczoną pozycję „Flanka” | `archetypy/wladca-bestii/sokolnik.md` |
 
-Przycisk „Atak Okazyjny” widzi każdy gracz. Atakuje postać z jego zaznaczonego żetonu, a bez zaznaczenia jego postać
-z ustawień gracza.
+Przycisk „Atak Okazyjny” z `wystawienie`, `kontratak` i `treningTowarzysza` widzi każdy gracz. Atakuje postać z jego
+zaznaczonego żetonu, a bez zaznaczenia jego postać z ustawień gracza. Przycisk z pozostałych skryptów widzi tylko MG
+i właściciel postaci, która ma zdolność, i atakuje zawsze ta postać.
 
 **Efekty** sprawiają, że Foundry liczy atut samo. To lista: każda pozycja zaczyna się od `- `, potem rodzaj efektu
 i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.

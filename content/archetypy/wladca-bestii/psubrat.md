@@ -27,6 +27,13 @@ efekty:
     odPoziomu: 6
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 4 – Karcenie: atak na towarzysza z twoją Komendą Broń się daje na karcie przycisk twojego Ataku Okazyjnego.
+  - skrypt: karcenie
+    odPoziomu: 4
+  # Poziom 8 – Przygotowany Atak: trafienie towarzysza po twoim Przygotowaniu w tej turze daje przycisk twojego Ataku
+  # Okazyjnego na trafionego.
+  - skrypt: przygotowanyAtak
+    odPoziomu: 8
   # Poziom 7 – Osaczenie: przeciwnik, którego flankujesz z towarzyszem z Pełnej Flanki, jest Osaczony (−2 do jego Obrony).
   - skrypt: osaczenieZTowarzyszem
     odPoziomu: 7
@@ -59,7 +66,7 @@ Zawsze gdy wykonujesz akcję Ruchu lub Ataku albo reakcję Ataku Okazyjnego, mo�
 
 Po użyciu komendy Broń się przeciwnik, który atakuje twojego Psiego Towarzysza, prowokuje Atak Okazyjny.
 
-*W Foundry: system tego nie liczy. Atak Okazyjny wykonaj przyciskiem „Teraz” albo zwykłym przyciskiem broni.*
+*W Foundry: gdy ktoś zaatakuje Psiego Towarzysza, na którym działa twoja Komenda Broń się, karta ataku po obronie ma przycisk „Atak Okazyjny” z nazwą tej zdolności. Zużywa to twoją Reakcję. Zasięgu system nie sprawdza.*
 
 ## Poziom 5 – Rozszarpanie
 
@@ -84,7 +91,7 @@ Jeśli ty i twój Psi Towarzysz flankujecie przeciwnika (jesteście na Pełnej F
 
 Po użyciu Przygotowania, do końca tury, gdy twój Psi Towarzysz trafi przeciwnika za pomocą Ataku lub Przytrzymania, możesz wykonać Atak Okazyjny przeciw temu przeciwnikowi – jeśli ten przeciwnik jest w twoim zasięgu.
 
-*W Foundry: system tego nie liczy. Atak Okazyjny wykonaj zwykłym przyciskiem broni.*
+*W Foundry: gdy po twoim Przygotowaniu w tej turze Psi Towarzysz trafi przeciwnika Atakiem z karty, karta ma przy celu przycisk „Atak Okazyjny” z nazwą tej zdolności. Zużywa to twoją Reakcję. Zasięgu system nie sprawdza, a po Przytrzymaniu użyj zwykłego przycisku broni.*
 
 ## Poziom 9 – Krwawa Pogoń
 

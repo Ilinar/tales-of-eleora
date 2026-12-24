@@ -25,6 +25,7 @@ import { porownajInicjatywe, losRemisu, czyZaskoczony, idsDoRzutuInicjatywy } fr
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wKolejceZastosowan } from "../czat/socket.mjs";
 import { bezCelu } from "../rules/celowanie.mjs";
+import { wrodzyUczestnicy } from "../rules/nokaut.mjs";
 import { odliczEfekty } from "./efekty-czasowe.mjs";
 import { odliczObszaryTury } from "./obszary.mjs";
 import { poczatekTuryMagii, koniecTuryMagii } from "./magia.mjs";
@@ -80,8 +81,32 @@ export class EleoraCombat extends Combat {
   async startCombat() {
     if (game.user.isGM) {
       for (const c of this.combatants) if (zaskakuje(c)) await c.actor?.zaskoczPrzedTura?.();
+      await this.#mistrzowskaSzermierka().catch(err => console.error(`${SYSTEM_ID} | Celowanie na starcie walki`, err));
     }
     return super.startCombat();
+  }
+
+  /**
+   * Mistrzowska Szermierka (Fechmistrz, skrypt `mistrzowskaSzermierka`): każdy wrogi uczestnik walki (według
+   * nastawienia żetonów, rules/nokaut.mjs → wrodzyUczestnicy) zaczyna ją z 1 poziomem Celowania postaci.
+   */
+  async #mistrzowskaSzermierka() {
+    const uczestnicy = this.combatants.filter(c => c.actor).map(c => ({
+      token: c.token?.uuid ?? "", aktor: c.actor.uuid, nazwa: c.token?.name ?? c.name, img: c.token?.texture?.src ?? c.img ?? "",
+      nastawienie: c.token?.disposition ?? c.actor.prototypeToken?.disposition, ukryty: !!(c.hidden || c.token?.hidden),
+      pokonany: !!c.isDefeated
+    }));
+    const zrobieni = new Set();
+    for (const c of this.combatants) {
+      const aktor = c.actor;
+      const s = (aktor?.system?.skrypty ?? []).find(x => x.skrypt === "mistrzowskaSzermierka");
+      // Druga tura bestii to ta sama postać: Celowanie raz.
+      if (!s || zrobieni.has(aktor.uuid)) continue;
+      zrobieni.add(aktor.uuid);
+      const nastawienie = c.token?.disposition ?? aktor.prototypeToken?.disposition;
+      const cele = wrodzyUczestnicy(nastawienie, uczestnicy.filter(u => u.aktor !== aktor.uuid));
+      await aktor.celowanieNaWielu(cele, { zrodlo: s.zrodlo });
+    }
   }
 
   async _onStartTurn(combatant, context) {

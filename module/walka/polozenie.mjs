@@ -10,7 +10,7 @@
  * Odległość: metry na pole z jednostek sceny (rules/polozenie.mjs → metryNaPoleSceny).
  */
 import { SIATKA_KWADRATOWA, sasiaduja, odleglosc, metryMiedzy, naMetry, flanka, lepszaFlanka, ileObok, osaczenie, ileFlankowanych,
-  PROG_OSACZENIA, metryNaPoleSceny, widoczneZetony, wZasiegu } from "../rules/polozenie.mjs";
+  PROG_OSACZENIA, metryNaPoleSceny, widoczneZetony, wZasiegu, stronaNastawienia } from "../rules/polozenie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
 
 /** Siatka bieżącej sceny: kwadratowa albo „brak” (bez siatki i heksy liczą się od środków żetonów). */
@@ -44,7 +44,7 @@ export function prostokat(d, siatka = siatkaSceny()) {
 }
 
 /** Strona żetonu: 1 przyjazny, −1 wrogi (także ukryty), 0 neutralny. */
-const strona = t => Math.sign(Math.max(-1, Number(t.document?.disposition) || 0));
+const strona = t => stronaNastawienia(t.document?.disposition);
 
 /** Żeton aktora na bieżącej scenie (żeton niepowiązany to sam aktor). */
 export function zetonAktora(aktor) {
@@ -220,6 +220,16 @@ export function wskazaneDalejNiz(aktor, metry) {
   const A = prostokat(moj.document, siatka);
   return [...(game.user?.targets ?? [])].filter(t => t.actor !== aktor && t.scene === canvas.scene)
     .filter(t => !wZasiegu(A, prostokat(t.document, siatka), metry, siatka)).map(t => t.name);
+}
+
+/**
+ * Przytomni przeciwnicy postaci na bieżącej scenie według nastawienia żetonów, bez ukrytych przez MG (Zmysł Zabójcy).
+ * Zasięgu wzroku system nie sprawdza. null bez żetonu postaci.
+ * @returns {null|Token[]}
+ */
+export function wrogieZetony(aktor) {
+  const moj = zetonAktora(aktor);
+  return moj ? strony(moj).przeciwnicy : null;
 }
 
 /** Czy żeton celu sąsiaduje z żetonem obrońcy (Przekierowanie); null bez któregoś z żetonów. */

@@ -30,6 +30,11 @@ efekty:
     wartosc: 1
     zawsze: false
     odPoziomu: 5
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 10 – Mistrz Wojny: trafienie akcją Ataku daje na karcie przycisk Ataku Okazyjnego na wskazanego przeciwnika.
+  - skrypt: mistrzWojny
+    odPoziomu: 10
 ---
 ## Poziom 1 – Zawsze przygotowany
 
@@ -89,4 +94,4 @@ Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lu
 
 Zawsze gdy twój Atak trafi przeciwnika, możesz wykonać Atak Okazyjny na jednego z przeciwników znajdujących się w twoim zasięgu.
 
-*W Foundry: gdy twój Atak trafi, zaznacz przeciwnika w zasięgu i kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję. Czy atak trafił, system tu nie sprawdza.*
+*W Foundry: gdy twój Atak trafi, karta ataku ma przy celu przycisk „Atak Okazyjny” z nazwą tej zdolności. Wskaż przeciwnika w zasięgu (klawisz T nad jego żetonem) i kliknij przycisk. Zużywa to Reakcję. Zasięgu system nie sprawdza.*

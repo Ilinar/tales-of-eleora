@@ -875,10 +875,10 @@ w czacie z działaniami swoich skryptów: `postrachBitwy` (system oddaje 1 Reakc
 `zmyslZabojcy` (przycisk „Celowanie na wszystkich”: 1 znacznik na każdym wrogim żetonie sceny, zamiast obecnego
 przycisku na jeden cel) i `znikajace` (przypomnienie o Skoku, także gdy przytomność odebrał towarzysz). Średni.
 
-- [ ] Wojownik/Fechmistrz, poziom 10 – Mistrzowska Szermierka (`content/archetypy/wojownik/fechmistrz.md`)
-- [ ] Łotr/Zabójca, poziom 9 – Zmysł Zabójcy (`content/archetypy/lotr/zabojca.md`)
-- [ ] Wojownik/Berserker, poziom 10 – Postrach Bitwy (`content/archetypy/wojownik/berserker.md`)
-- [ ] Władca Bestii/Pan Kotów, poziom 6 – Znikające (`content/archetypy/wladca-bestii/pan-kotow.md`)
+- [x] Wojownik/Fechmistrz, poziom 10 – Mistrzowska Szermierka (`content/archetypy/wojownik/fechmistrz.md`)
+- [x] Łotr/Zabójca, poziom 9 – Zmysł Zabójcy (`content/archetypy/lotr/zabojca.md`)
+- [x] Wojownik/Berserker, poziom 10 – Postrach Bitwy (`content/archetypy/wojownik/berserker.md`)
+- [x] Władca Bestii/Pan Kotów, poziom 6 – Znikające (`content/archetypy/wladca-bestii/pan-kotow.md`)
 
 ### 4.10i Atak Okazyjny z karty po ataku i obronie
 
@@ -890,13 +890,13 @@ Komendy Broń się, klucz `komenda:<uuid>:obrona`) i `przygotowanyAtak` (trafien
 w tej turze). Do ostatniego potrzebne są skrypty właściciela atakującego, tak jak dziś skrypty właściciela obrońcy.
 Karta pokazuje przycisk „Atak Okazyjny” z nazwą zdolności, jak przy Kontrataku, i nie sprawdza zasięgu. Średni.
 
-- [ ] Wojownik/Berserker, poziom 3 – Wściekły Atak (`content/archetypy/wojownik/berserker.md`)
-- [ ] Wojownik/Fechmistrz, poziom 3 – Finta (`content/archetypy/wojownik/fechmistrz.md`)
-- [ ] Wojownik, poziom 10 – Mistrz Wojny (`content/archetypy/wojownik/_archetyp.md`)
-- [ ] Łotr/Zawadiaka, poziom 3 – Riposta (`content/archetypy/lotr/zawadiaka.md`)
-- [ ] Wojownik/Zbrojny, poziom 3 – Odpowiedź (`content/archetypy/wojownik/zbrojny.md`)
-- [ ] Władca Bestii/Psubrat, poziom 4 – Karcenie (`content/archetypy/wladca-bestii/psubrat.md`)
-- [ ] Władca Bestii/Psubrat, poziom 8 – Przygotowany Atak (`content/archetypy/wladca-bestii/psubrat.md`)
+- [x] Wojownik/Berserker, poziom 3 – Wściekły Atak (`content/archetypy/wojownik/berserker.md`)
+- [x] Wojownik/Fechmistrz, poziom 3 – Finta (`content/archetypy/wojownik/fechmistrz.md`)
+- [x] Wojownik, poziom 10 – Mistrz Wojny (`content/archetypy/wojownik/_archetyp.md`)
+- [x] Łotr/Zawadiaka, poziom 3 – Riposta (`content/archetypy/lotr/zawadiaka.md`)
+- [x] Wojownik/Zbrojny, poziom 3 – Odpowiedź (`content/archetypy/wojownik/zbrojny.md`)
+- [x] Władca Bestii/Psubrat, poziom 4 – Karcenie (`content/archetypy/wladca-bestii/psubrat.md`)
+- [x] Władca Bestii/Psubrat, poziom 8 – Przygotowany Atak (`content/archetypy/wladca-bestii/psubrat.md`)
 
 ### 4.10j Atak z Zaskoczenia, flanka i Oznaczenie z przebiegu walki
 
@@ -1093,8 +1093,6 @@ po 4.10p wpis „Wzrost Mocy” (z Treningiem Bojowym), a po 4.10q popraw w czę
 „Zatrucia z preparatu system nie nalicza sam”.
 
 - (4.10g) **Dziki Ruch**: znacznik Wyczerpania to 1 poziom Zmęczenia w jednym efekcie; każde użycie dodaje poziom i odnawia czas do końca następnej tury postaci, a na końcu znikają wszystkie poziomy naraz; liczą się do omdlenia przy 5 Zmęczenia. Inna możliwość: osobny licznik bez skutków Zmęczenia. Zmiana: darmowe działanie `akcjaZaReakcje`.
-- (4.10h) **Mistrzowska Szermierka i Zmysł Zabójcy**: przeciwnik to wrogi uczestnik walki albo wrogi żeton sceny według nastawienia żetonu; zasięgu wzroku system nie sprawdza. Postrach Bitwy oddaje Reakcję sam. Inna możliwość: tylko cele zaznaczone klawiszem T albo przycisk zamiast samoczynnego oddania Reakcji. Zmiana: `startCombat` w `module/walka/walka.mjs` i `poTrafieniu` w `module/walka/pamiec.mjs`.
-- (4.10i/k) **Odpowiedź i Zawiązanie Walką**: przycisk Ataku Okazyjnego pojawia się na karcie ataku po obronie, choć zasada każe rozpatrzyć go przed atakiem przeciwnika; obrażenia ataku gracz zadaje dopiero po swoim Ataku Okazyjnym. Inna możliwość: przycisk od razu przy celu, przed obroną. Zmiana: `okazjeObroncy` w `module/rules/skrypty.mjs` i `module/czat/karty.mjs`.
 - (4.10j) **Niespodziewany Strzał**: „nowy przeciwnik” to taki, którego postać w tej walce jeszcze nie atakowała. Inna możliwość: także przeciwnik, który dopiero dołączył do walki. Zmiana: zdarzenie `atak@<uuid celu>` w `module/rules/pamiec.mjs`.
 - (4.10j) **Wężowa Flanka**: wąż jest „Opleciony wokół ciebie”, gdy jego żeton stoi na polu właściciela. Inna możliwość: przełącznik na karcie. Zmiana: skrypt `wezowaFlanka` w `polozenieAtaku`, `module/walka/atak.mjs`.
 - (4.10l) **„Różne Okrzyki”** w Tu cię mam i Rozbrojeniu to efekty Okrzyków o różnych nazwach od każdego Herolda; Rozegranie, Poskromienie i Zagubienie liczą tylko twoje Okrzyki; Blask Odbity liczy sojuszników na scenie z twoim Okrzykiem po nazwie (Do Ataku, Do Obrony). Inna możliwość: wszędzie tylko twoje Okrzyki. Zmiana: funkcja liczników Okrzyków.

@@ -8,7 +8,7 @@ import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
 import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, atakBezCelowania, preparatyPostaci,
-  wierszePreparatow, kontraObroncy, przekierowanieObroncy, celowanieOdInnych, wierszeObronyPrzeciw, okazjeObroncy, efektyTrafien } from "../rules/skrypty.mjs";
+  wierszePreparatow, kontraObroncy, przekierowanieObroncy, celowanieOdInnych, wierszeObronyPrzeciw, okazjeObroncy, okazjeAtakujacego, efektyTrafien } from "../rules/skrypty.mjs";
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec, trafieniaOd, kluczTury, kluczRundy, zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
@@ -601,6 +601,9 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
     const wystawienie = (aktor.system.skrypty ?? []).find(x => x.skrypt === "wystawienie");
     if (wystawienie) efekty.wystawienie = wystawienie.zrodlo;
   }
+  // Wściekły Atak, Finta, Mistrz Wojny, Przygotowany Atak: przyciski Ataku Okazyjnego na karcie (czat/karty.mjs).
+  const okazje = okazjeAtaku(aktor, cele, { koszt, okazyjny });
+  if (okazje.length) efekty.okazjeAtakujacego = okazje;
   // Krwawe Rany, W Punkt, Rozerwanie: karta liczy skutek z trafień zapisanych u przeciwnika.
   Object.assign(efekty, efektyTrafien(aktor.system.skrypty ?? []));
   // Rzut preparatem: Przebicia bez obrażeń (poza Podpaleniem), Akademia w Żagwi (karty.mjs → wynikCelu).
@@ -860,11 +863,37 @@ export function trafieniaMigawki(aktor, atakujacy) {
   return { trafienia: trafieniaOd(pamiec, atakujacy, { tura: kluczTury(walka), runda: kluczRundy(walka) }), krwawienie: aktor.stany.krwawienie ?? 0 };
 }
 
+/**
+ * Ataki Okazyjne po obronie (rules/skrypty.mjs → okazjeObroncy): Kontratak, Trening Towarzysza, Riposta, Odpowiedź
+ * (Zasłona użyta w tej turze) i Karcenie (na towarzyszu działa Komenda Broń się właściciela, walka/towarzysze.mjs).
+ */
 function okazjeMigawki(aktor) {
   const wlasciciele = aktor.type === "bestia" && game.actors
     ? wlascicieleTowarzysza(uuidSwiata(aktorSwiata(aktor, game.actors)), game.actors.contents) : [];
-  const okazje = okazjeObroncy(aktor.system.skrypty ?? [], wlasciciele.map(w => w.system?.skrypty ?? []));
+  const zaslona = (aktor.system.zaslona?.ile ?? 0) > 0 || !!aktor.system.zaslona?.przeciw;
+  const bronSie = wlasciciele.filter(w => aktor.items.some(i => i.type === "efekt" && i.system.aktywna !== false
+    && i.system.klucz === `komenda:${w.uuid}:obrona`)).map(w => w.uuid);
+  const okazje = okazjeObroncy(aktor.system.skrypty ?? [], wlasciciele.map(w => w.system?.skrypty ?? []),
+    { obronca: aktor.uuid, wlasciciele: wlasciciele.map(w => w.uuid), zaslona, bronSie });
   return okazje.length ? { okazje } : {};
+}
+
+/**
+ * Ataki Okazyjne z karty po stronie atakującego (rules/skrypty.mjs → okazjeAtakujacego): Wściekły Atak, Finta, Mistrz
+ * Wojny i Przygotowany Atak właściciela atakującego towarzysza (Przygotowanie w tej turze). Finta potrzebuje Celowania
+ * sprzed ataku na każdym celu: pole celu `celowaniePrzed`.
+ */
+function okazjeAtaku(aktor, cele, { koszt, okazyjny }) {
+  const wlasciciele = aktor.type === "bestia" && game.actors
+    ? wlascicieleTowarzysza(uuidSwiata(aktorSwiata(aktor, game.actors)), game.actors.contents)
+      .filter(wl => (wl.system?.skrypty ?? []).some(x => x.skrypt === "przygotowanyAtak"))
+      .map(wl => ({ uuid: wl.uuid, skrypty: wl.system.skrypty, przygotowanie: wl.licznikZdarzen()("przygotowanie", "tura") > 0 }))
+    : [];
+  const okazje = okazjeAtakujacego(aktor.system.skrypty ?? [], { aktor: aktor.uuid, akcjaAtaku: koszt === "akcja" && !okazyjny, wlasciciele });
+  if (okazje.some(x => x.skrypt === "finta")) {
+    for (const c of cele) c.celowaniePrzed = znajdzWpis(aktor.system.walka.cele ?? [], c)?.poziom ?? 0;
+  }
+  return okazje;
 }
 
 function kontraMigawki(aktor) {

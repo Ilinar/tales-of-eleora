@@ -135,6 +135,23 @@ export function zasiegZAtutow(efekty = [], rodzaje = []) {
  */
 export const widoczneZetony = (zetony = []) => zetony.filter(t => !(t?.document ?? t)?.hidden);
 
+/** Strona z nastawienia żetonu (disposition): 1 przyjazny, −1 wrogi (także ukryty, −2), 0 neutralny. */
+export const stronaNastawienia = nastawienie => Math.sign(Math.max(-1, Number(nastawienie) || 0));
+
+/**
+ * Wrogowie postaci według nastawienia żetonów: ci o nastawieniu przeciwnym (wrogie wobec przyjaznego i odwrotnie,
+ * ukryte liczą się jak wrogie). Neutralna postać nie ma wrogów. Zasięgu wzroku system nie sprawdza.
+ * @template T
+ * @param {number} moje  nastawienie żetonu postaci
+ * @param {T[]} inni
+ * @param {(x: T) => number} nastawienie  nastawienie innego (domyślnie pole `disposition`)
+ * @returns {T[]}
+ */
+export function wrogowie(moje, inni = [], nastawienie = x => x?.disposition) {
+  const s = stronaNastawienia(moje);
+  return s ? inni.filter(x => stronaNastawienia(nastawienie(x)) === -s) : [];
+}
+
 /**
  * Flanka w oknie ataku: z mapy albo Pełna z Przynęty (Sokolnik) lub ze stanu Flankowanie celu (Omamienie), wtedy
  * lepsza z nich. `zPrzynety`: Pełną Flankę daje takie źródło (opis pozycji podaje je, a nie mapę).

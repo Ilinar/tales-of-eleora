@@ -30,10 +30,6 @@ efekty:
   - celowanie: odpornosc
     wartosc: 1
     odPoziomu: 8
-  # Poziom 9 – Zmysł Zabójcy: darmowe Celowanie (jedno kliknięcie na każdego przeciwnika).
-  - darmowe: celowanie
-    opis: Gdy po twoim ataku przeciwnik straci przytomność; kliknij raz na każdego przeciwnika w zasięgu wzroku.
-    odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 10 – Niewyczuwalna obecność: przeciwnik bez Intuicji w Obronie przed twoim atakiem z Zaskoczenia.
@@ -42,6 +38,9 @@ skrypty:
   # Poziom 7 – Cieniste przygotowanie: przeciwnik traci przytomność od twojego ataku, to liczy się jak Przygotowanie.
   - skrypt: cienistePrzygotowanie
     odPoziomu: 7
+  # Poziom 9 – Zmysł Zabójcy: po nokaucie od twojego ataku czat ma przycisk „Celowanie na wszystkich” (wrogie żetony sceny).
+  - skrypt: zmyslZabojcy
+    odPoziomu: 9
 ---
 ## Poziom 1 – Wybrana Ofiara
 
@@ -98,7 +97,7 @@ Twoje znaczniki Celowania pozwalają ci zredukować 1 punkt Pancerza i Odpornoś
 
 Gdy po twoim ataku przeciwnik straci przytomność, możesz natychmiast położyć znacznik Celowania na wszystkich przeciwnikach w zasięgu wzroku.
 
-*W Foundry: wśród darmowych działań jest przycisk „Zmysł Zabójcy”. Wskaż przeciwnika (klawisz T nad jego żetonem) i kliknij przycisk: kładzie jeden znacznik Celowania bez zużycia Akcji. Powtórz to dla każdego przeciwnika w zasięgu wzroku.*
+*W Foundry: gdy przeciwnik straci przytomność od obrażeń zadanych z karty twojego ataku, czat pokazuje przycisk „Celowanie na wszystkich”. Przycisk kładzie jeden znacznik Celowania na każdym wrogim żetonie sceny, bez zużycia Akcji. Zasięgu wzroku system nie sprawdza, więc znaczniki na przeciwnikach, których nie widzisz, zdejmij na karcie postaci.*
 
 ## Poziom 10 – Niewyczuwalna obecność
 

@@ -26,6 +26,9 @@ czasowy:
       - stan: rozproszenie
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 3 – Riposta: po udanym Uniku karta ataku ma przycisk Ataku Okazyjnego na atakującego.
+  - skrypt: riposta
+    odPoziomu: 3
   # Poziom 5 – Rytm: Atak Okazyjny po Uniku w tej samej turze liczy się jak Przygotowanie.
   - skrypt: rytm
     odPoziomu: 5
@@ -47,7 +50,7 @@ Możesz Przemykać przez pola, na których stoją wrogowie. Jeśli pierwszy prze
 
 Zawsze gdy twój Unik się powiedzie, możesz wykonać Atak Okazyjny na atakującego cię przeciwnika.
 
-*W Foundry: system tego nie sprawdza. Atak Okazyjny wykonaj przyciskiem „Atak Okazyjny” na liście reakcji.*
+*W Foundry: gdy twój Unik się powiedzie, karta ataku przeciwnika ma przycisk „Atak Okazyjny” z nazwą tej zdolności. Zużywa to Reakcję.*
 
 ## Poziom 4 – Gibkość
 

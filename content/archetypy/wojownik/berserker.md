@@ -34,9 +34,15 @@ efekty:
     odPoziomu: 2
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 3 – Wściekły Atak: po akcji Ataku karta ataku ma przycisk Ataku Okazyjnego na ten sam cel.
+  - skrypt: wscieklyAtak
+    odPoziomu: 3
   # Poziom 5 – Młyniec: atak na wszystkich w zasięgu broni białej (podpowiedź z mapy).
   - skrypt: mlyniec
     odPoziomu: 5
+  # Poziom 10 – Postrach Bitwy: po nokaucie od twojego ataku 1 Reakcja wraca, a czat ma przycisk Ataku Okazyjnego.
+  - skrypt: postrachBitwy
+    odPoziomu: 10
 czasowy:
   # Poziom 2 – Wywołanie Furii: Szał do końca twojej następnej tury („Nałóż na siebie” z karty zdolności w czacie).
   - odPoziomu: 2
@@ -62,7 +68,7 @@ Gdy używasz Przygotowania, możesz zdecydować, że twoja postać wpada w Szał
 
 Zawsze gdy wykonasz akcję Ataku, możesz wykonać Wściekły Atak – Atak Okazyjny na tego samego przeciwnika.
 
-*W Foundry: po akcji Ataku zostaw zaznaczonego tego samego przeciwnika i kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję jak każdy Atak Okazyjny.*
+*W Foundry: po akcji Ataku karta ataku ma przy celu przycisk „Atak Okazyjny” z nazwą tej zdolności. Kliknij go, gdy przeciwnik się obroni. Zużywa to Reakcję jak każdy Atak Okazyjny.*
 
 ## Poziom 4 – Zasłona ciałem
 
@@ -105,4 +111,4 @@ Gdy po raz pierwszy w turze używasz Przygotowania, twój Pancerz rośnie o 2 do
 
 Jeśli twój atak sprawił, że przeciwnik stracił przytomność, odzyskujesz jedną Reakcję i możesz wykonać Wściekły Atak (jako Atak Okazyjny) przeciwko kolejnemu przeciwnikowi w twoim zasięgu.
 
-*W Foundry: gdy przeciwnik straci przytomność od twojego ataku, oddaj Reakcję na karcie (pole Reakcje). Potem zaznacz kolejnego przeciwnika w zasięgu i kliknij „Atak Okazyjny” na liście reakcji.*
+*W Foundry: gdy przeciwnik straci przytomność od obrażeń zadanych z karty twojego ataku, system oddaje ci jedną Reakcję, a czat pokazuje przycisk „Atak Okazyjny”. Wskaż kolejnego przeciwnika w zasięgu (klawisz T nad jego żetonem) i kliknij przycisk.*

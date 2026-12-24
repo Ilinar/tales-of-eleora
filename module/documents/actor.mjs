@@ -668,6 +668,20 @@ export class EleoraActor extends Actor {
     return Math.max(0, poziom - bylo);
   }
 
+  /**
+   * Celowanie +1 na każdym z podanych przeciwników, bez kosztu (Mistrzowska Szermierka na początku walki, Zmysł Zabójcy
+   * po nokaucie). `cele`: wpisy {token, aktor, nazwa, img}; `zrodlo`: nazwa zdolności do wiadomości w czacie.
+   * @returns {Promise<boolean>} false bez celów
+   */
+  async celowanieNaWielu(cele, { zrodlo = "" } = {}) {
+    if (!cele?.length) return false;
+    const lista = dodajCelowanieWielu(this.system.walka.cele, cele, { limit: this.limitCelowania });
+    await this.update({ "system.walka.cele": lista });
+    const opis = cele.map(cel => game.i18n.format("EL.Czat.celZPoziomem", { cel: EleoraActor.nazwaCelu(cel), poziom: znajdzWpis(lista, cel).poziom }));
+    await naCzat(foundry.utils.escapeHTML(game.i18n.format("EL.Czat.celowanieZeZdolnosci", { zrodlo, nazwa: this.name, cele: opis.join(", ") })), { aktor: this });
+    return true;
+  }
+
   /** Najwięcej Celowania na jednym przeciwniku (zwykle 3, atuty zmieniają: limit „celowanie”). */
   get limitCelowania() {
     return this.system.walka?.maxCelowania ?? MAX_CELOWANIA;

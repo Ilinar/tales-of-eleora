@@ -110,3 +110,5 @@
 - 4.10e (Okrzyk: zasięg, cele, wOkrzyku) i 4.10f (ulgi akcji podstawowych) gotowe, 610 testów, commit poniżej. Wpisy (4.10f) przeniesione do DO-DECYZJI.
 - Worker 4.10: wysłane 4.10h i 4.10i.
 - Testy e2e magii (c88a79d, ~190 sprawdzeń): 2 błędy, oba poprawione w 428cd30 i sprawdzone na 2b5d172. Przegląd etapu 5 odhaczony.
+- Zlecony projekt partii etapu 6 (general-purpose opus, tylko odczyt, wynik scratchpad/projekt-etap6.md).
+- 4.10h (nokaut, Mistrzowska Szermierka) i 4.10i (Ataki Okazyjne z karty) gotowe, 619 testów; wpisy (4.10h), (4.10i/k) przeniesione; Karcenie usunięte z DO-DECYZJI.

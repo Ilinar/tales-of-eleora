@@ -172,6 +172,24 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Zdolności typów
 
+- **Mistrzowska Szermierka i Zmysł Zabójcy**: przeciwnik to wrogi uczestnik walki albo wrogi żeton sceny według
+  nastawienia żetonu (ukryte nastawienie liczy się jak wrogie); ukrytych przez MG, pokonanych i nieprzytomnych system
+  pomija, a zasięgu wzroku nie sprawdza. Kto dołączy do walki po starcie, Celowanie z Mistrzowskiej Szermierki dostaje
+  ręcznie. Wiadomość po nokaucie (Postrach Bitwy, Zmysł Zabójcy, Znikające) pojawia się tylko po obrażeniach zadanych
+  z karty ataku. Postrach Bitwy oddaje Reakcję sam, także ponad limit tury. Inna możliwość: tylko cele zaznaczone
+  klawiszem T, przycisk zamiast samoczynnego oddania Reakcji, Reakcja najwyżej do maksimum. Zmiana: `startCombat`
+  w `module/walka/walka.mjs` i `module/walka/nokaut.mjs`.
+- **Odpowiedź, Riposta i Zawiązanie Walką**: przycisk Ataku Okazyjnego pojawia się na karcie ataku po obronie, choć
+  zasada każe rozpatrzyć go przed atakiem przeciwnika; obrażenia ataku gracz zadaje dopiero po swoim Ataku
+  Okazyjnym. Odpowiedź liczy każdą działającą Zasłonę, także przeciw wskazanej postaci. Inna możliwość: przycisk od
+  razu przy celu, przed obroną; tylko zwykła Zasłona. Zmiana: `okazjeObroncy` w `module/rules/skrypty.mjs`
+  i `okazjeMigawki` w `module/walka/atak.mjs`.
+- **„Akcja Ataku”** (Wściekły Atak, Mistrz Wojny) to każdy atak, który kosztuje Akcję i nie jest Atakiem Okazyjnym,
+  także atak z ramki zdolności. Finta działa po każdym ataku, także Okazyjnym („twój atak”). Inna możliwość: tylko
+  podstawowa akcja Atak. Zmiana: `okazjeAtaku` w `module/walka/atak.mjs` i `okazjeAtakujacego`
+  w `module/rules/skrypty.mjs`.
+- **Przygotowany Atak po Przytrzymaniu** nie daje przycisku, bo Przytrzymanie nie tworzy karty ataku; gracz atakuje
+  zwykłym przyciskiem broni.
 - **Napad i Odruch po nokaucie**: darmowy Ruch (Napad) albo darmowa Interakcja (Odruch) wraca po każdym przeciwniku,
   który stracił przytomność od ataku postaci, a nie tylko raz na walkę. Wtedy system pyta o koszt z darmową pozycją
   zaznaczoną, więc przy kolejnym razie gracz wybiera zwykły koszt; bez nokautu nie pyta. Inna możliwość: osobny
@@ -359,8 +377,6 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Intuicją i Empatią albo Zręcznością i Ukrywaniem. Inna możliwość: sam dopisek. Zmiana: `content/plemiona/smolycze.md`.
 - **Odskok i Kleszcze** (Pan Kotów): darmowy Skok gracz wybiera sam w oknie kosztu Komendy; tego, czy atak chybił
   albo czy obaj trafiliście, system nie sprawdza. Zmiana: `content/archetypy/wladca-bestii/pan-kotow.md`.
-- **Karcenie** (Psubrat) zostaje opisem: gotowy skrypt kontrataku działa też przy ataku na właściciela, a zdolność
-  dotyczy tylko ataku na towarzysza.
 - **„Twoje ataki są z Zaskoczenia”** bez flanki na mapie (Cios znikąd, Zaskakujący Cios, Przewaga, Niespodziewany Strzał, Błyskawiczne Natarcie): gracz kładzie
   celowi stan Zaskoczenie z HUD-u żetonu przed atakiem i zdejmuje go po ataku. Inna możliwość: nowy warunek
   „pierwszy atak w turze”, co wymaga kodu. Zmiana: dopiski w `content/archetypy/lotr/_archetyp.md`, `awanturnik.md`

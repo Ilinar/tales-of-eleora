@@ -38,12 +38,18 @@ efekty:
     odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 3 – Finta: chybienie celu z co najmniej 2 Celowania sprzed ataku daje na karcie przycisk Ataku Okazyjnego na niego.
+  - skrypt: finta
+    odPoziomu: 3
   # Poziom 5 – Wypad: zasięg broni białej +1 m za każde 2 znaczniki Celowania na atakowanym celu.
   - skrypt: wypad
     odPoziomu: 5
   # Poziom 8 – Pojedynek: Parowanie +2 kości za każdy poziom twojego Celowania na atakującym.
   - skrypt: pojedynek
     odPoziomu: 8
+  # Poziom 10 – Mistrzowska Szermierka: na starcie walki 1 Celowanie na każdym wrogim uczestniku (nastawienie żetonu).
+  - skrypt: mistrzowskaSzermierka
+    odPoziomu: 10
 ---
 ## Poziom 1 – Perfekcyjna Celność
 
@@ -61,7 +67,7 @@ Po użyciu akcji Przygotowanie, do początku twojej następnej tury, każdy prze
 
 Gdy twój atak na przeciwnika, na którym miałeś co najmniej 2 poziomy Celowania, spudłuje, możesz wykonać Atak Okazyjny przeciw temu przeciwnikowi.
 
-*W Foundry: gdy atak chybi przeciwnika, na którym miałeś co najmniej 2 poziomy Celowania, kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję.*
+*W Foundry: gdy atak chybi przeciwnika, na którym przed atakiem miałeś co najmniej 2 poziomy Celowania, karta ataku ma przy nim przycisk „Atak Okazyjny” z nazwą tej zdolności. Zużywa to Reakcję.*
 
 ## Poziom 4 – Świadoma Zasłona
 
@@ -103,4 +109,4 @@ Gdy przeciwnik, którego trafisz, traci przytomność, możesz wykonać darmowe 
 
 Każdy przeciwnik rozpoczyna walkę z 1 poziomem Celowania.
 
-*W Foundry: na początku walki przeciągnij każdego przeciwnika na kartę postaci, żeby trafił na listę Celowania w zakładce Bitwa, i kliknij przy nim plus w kolumnie Celowanie.*
+*W Foundry: gdy MG rozpocznie walkę, każdy wrogi uczestnik walki dostaje na twojej liście Celowania 1 poziom. Wrogi to ten, którego żeton ma nastawienie przeciwne do twojego. Kto dołączy do walki później, tego przeciągnij na kartę postaci i kliknij przy nim plus w kolumnie Celowanie.*

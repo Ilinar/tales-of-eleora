@@ -45,6 +45,9 @@ skrypty:
   # Poziom 7 – Kocia Flanka: gdy towarzysz stoi obok ciebie, jego atak wręcz jest jak z Pełnej Flanki (z mapy).
   - skrypt: kociaFlanka
     odPoziomu: 7
+  # Poziom 6 – Znikające: po nokaucie od twojego ataku albo ataku towarzysza czat przypomina o Skoku.
+  - skrypt: znikajace
+    odPoziomu: 6
   # Poziom 10 – Kleszcze: ty i towarzysz trafiliście tego samego przeciwnika w turze, wiadomość w czacie o darmowym Skoku.
   - skrypt: kleszcze
     odPoziomu: 10
@@ -87,7 +90,7 @@ Gdy używasz akcji Ruch, możesz wykonać Podstawowy Ruch również swoim Kocim 
 
 Gdy przeciwnik traci przytomność po ataku twoim bądź twojego Towarzysza, możesz natychmiast wykonać reakcję Skoku lub odskoczyć na jedno z pól sąsiadujących z tobą – jeśli znajdujesz się w zasięgu Podstawowego Ruchu swojego Kociego Towarzysza.
 
-*W Foundry: system tego nie liczy. Użyj przycisku „Skok” albo przesuń żeton sam.*
+*W Foundry: gdy przeciwnik straci przytomność od obrażeń zadanych z karty ataku twojego albo twojego Towarzysza, czat przypomina o tej zdolności. Zasięgu Ruchu system nie sprawdza. Użyj przycisku „Skok” albo przesuń żeton sam.*
 
 ## Poziom 7 – Kocia Flanka
 

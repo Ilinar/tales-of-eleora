@@ -7,6 +7,7 @@ import { kluczTury, kluczRundy, zapiszTrafienie, trafiliWTurze, zaleznyOdPamieci
 import { atutyPierwszegoTrafienia } from "../rules/atuty.mjs";
 import { wlascicieleTowarzysza, uuidSwiata } from "../rules/towarzysze.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { poNokaucie } from "./nokaut.mjs";
 import { wykonaj, zarejestruj, uprawniony } from "../czat/socket.mjs";
 
 /**
@@ -14,7 +15,8 @@ import { wykonaj, zarejestruj, uprawniony } from "../czat/socket.mjs";
  * @param {object} karta  karta ataku
  * @param {object} cel    wpis celu z karty (z obroną)
  * @param {Actor} aktor   trafiony
- * @param {{nokaut?: boolean}} [o]  `nokaut`: trafiony stracił przytomność od tych obrażeń (Cieniste przygotowanie)
+ * @param {{nokaut?: boolean}} [o]  `nokaut`: trafiony stracił przytomność od tych obrażeń (Cieniste przygotowanie;
+ *   wiadomość po nokaucie z walka/nokaut.mjs: Postrach Bitwy, Zmysł Zabójcy, Znikające)
  */
 export async function poTrafieniu(karta, cel, aktor, { nokaut = false } = {}) {
   const efekty = karta.atak.efekty ?? {};
@@ -31,6 +33,7 @@ export async function poTrafieniu(karta, cel, aktor, { nokaut = false } = {}) {
   if (atakujacy) {
     await wykonaj("zapiszZdarzenia", { aktor: karta.aktor, zdarzenia: ["trafienie", `trafienie@${aktor.uuid}`,
       ...(dystans ? ["trafienie:dystans"] : []), ...(nokaut ? ["nokaut"] : [])] }, atakujacy.isOwner);
+    if (nokaut) await poNokaucie(atakujacy, aktor);
   }
 
   const pamiec = aktor.pamiec;

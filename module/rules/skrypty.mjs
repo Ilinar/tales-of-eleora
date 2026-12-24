@@ -277,41 +277,101 @@ export function wierszeObronyPrzeciw({ skryptyObroncy = [], skryptyAtakujacego =
 }
 
 /**
- * Skrypty po stronie obrońcy, które dają innym Atak Okazyjny na atakującego: Kontratak (obrońca albo właściciel
- * obrońcy-towarzysza ma skrypt) i Trening Towarzysza (właściciel obrońcy-towarzysza). Zapis w migawce obrony.
+ * Skrypty po stronie obrońcy, które dają Atak Okazyjny na atakującego. Zapis w migawce obrony; `kto`: uuid postaci,
+ * która atakuje (bez pola: każdy, kto stoi obok).
+ * - Kontratak (obrońca albo właściciel obrońcy-towarzysza): każdy;
+ * - Trening Towarzysza (właściciel obrońcy-towarzysza): każdy, gdy Atak Okazyjny chybi;
+ * - Riposta (obrońca): sam obrońca, gdy jego Unik się powiedzie (sprawdza atakiOkazyjne);
+ * - Odpowiedź (obrońca z użytą Zasłoną, `zaslona`): sam obrońca;
+ * - Karcenie (właściciel obrońcy-towarzysza, na którym działa jego Komenda Broń się, `bronSie`): ten właściciel.
  * @param {object[]} skryptyObroncy
  * @param {object[][]} skryptyWlascicieli  skrypty właścicieli, gdy obrońca jest Zwierzęcym Towarzyszem
- * @returns {{skrypt: string, zrodlo: string}[]}
+ * @param {{obronca?: string, wlasciciele?: string[], zaslona?: boolean, bronSie?: string[]}} [o]  `wlasciciele`: uuid
+ *   właścicieli w kolejności `skryptyWlascicieli`; `bronSie`: uuid właścicieli z Komendą Broń się na obrońcy
+ * @returns {{skrypt: string, zrodlo: string, kto?: string}[]}
  */
-export function okazjeObroncy(skryptyObroncy = [], skryptyWlascicieli = []) {
+export function okazjeObroncy(skryptyObroncy = [], skryptyWlascicieli = [], { obronca = "", wlasciciele = [], zaslona = false, bronSie = [] } = {}) {
   const wynik = [];
-  const dodaj = s => { if (s && !wynik.some(x => x.skrypt === s.skrypt)) wynik.push({ skrypt: s.skrypt, zrodlo: s.zrodlo }); };
+  const dodaj = (s, kto = "") => {
+    if (s && !wynik.some(x => x.skrypt === s.skrypt && (x.kto ?? "") === kto)) wynik.push({ skrypt: s.skrypt, zrodlo: s.zrodlo, ...(kto ? { kto } : {}) });
+  };
   dodaj(znajdz(skryptyObroncy, "kontratak"));
-  for (const skrypty of skryptyWlascicieli) {
+  if (obronca) {
+    dodaj(znajdz(skryptyObroncy, "riposta"), obronca);
+    if (zaslona) dodaj(znajdz(skryptyObroncy, "odpowiedz"), obronca);
+  }
+  skryptyWlascicieli.forEach((skrypty, i) => {
     dodaj(znajdz(skrypty, "kontratak"));
     dodaj(znajdz(skrypty, "treningTowarzysza"));
-  }
+    const wl = wlasciciele[i];
+    if (wl && bronSie.includes(wl)) dodaj(znajdz(skrypty, "karcenie"), wl);
+  });
+  return wynik;
+}
+
+/** Finta (Fechmistrz): Atak Okazyjny po chybieniu celu, na którym atakujący miał przed atakiem co najmniej tyle Celowania. */
+export const PROG_FINTY = 2;
+
+/**
+ * Skrypty po stronie atakującego, które dają Atak Okazyjny z karty ataku (zapis w efektach ataku: `okazjeAtakujacego`).
+ * `kto`: uuid postaci, która atakuje.
+ * - Wściekły Atak (Berserker): po akcji Ataku, na ten sam cel;
+ * - Finta (Fechmistrz): chybienie celu z co najmniej PROG_FINTY Celowania sprzed ataku (pole celu `celowaniePrzed`);
+ * - Mistrz Wojny (Wojownik): trafienie akcją Ataku, na dowolnego wskazanego przeciwnika;
+ * - Przygotowany Atak (Psubrat): trafienie Zwierzęcego Towarzysza po Przygotowaniu właściciela w tej turze, właściciel
+ *   atakuje trafionego.
+ * Akcja Ataku to atak, który kosztuje Akcję i nie jest Atakiem Okazyjnym (także z ramki zdolności).
+ * @param {object[]} skrypty  skrypty atakującego
+ * @param {{aktor?: string, akcjaAtaku?: boolean, wlasciciele?: {uuid: string, skrypty: object[], przygotowanie: boolean}[]}} [o]
+ * @returns {{skrypt: string, zrodlo: string, kto: string}[]}
+ */
+export function okazjeAtakujacego(skrypty = [], { aktor = "", akcjaAtaku = false, wlasciciele = [] } = {}) {
+  const wynik = [];
+  const dodaj = (s, kto) => { if (s && kto) wynik.push({ skrypt: s.skrypt, zrodlo: s.zrodlo, kto }); };
+  if (akcjaAtaku) dodaj(znajdz(skrypty, "wscieklyAtak"), aktor);
+  dodaj(znajdz(skrypty, "finta"), aktor);
+  if (akcjaAtaku) dodaj(znajdz(skrypty, "mistrzWojny"), aktor);
+  for (const wl of wlasciciele) if (wl.przygotowanie) dodaj(znajdz(wl.skrypty, "przygotowanyAtak"), wl.uuid);
   return wynik;
 }
 
 /**
- * Ataki Okazyjne innych postaci po obronie (przyciski na karcie ataku). `przeciw`: na kogo („cel” albo „atakujacy”).
+ * Ataki Okazyjne po obronie (przyciski na karcie ataku). `przeciw`: na kogo („cel”, „atakujacy” albo „dowolny”:
+ * przeciwnik wskazany klawiszem T); `kto`: uuid postaci, która atakuje (bez pola: każdy, kto stoi obok).
  * - Wystawienie (atakujący): Atak Okazyjny trafił, więc wszyscy wokół trafionego mogą go zaatakować;
  * - Kontratak (obrońca): każdy atak na członka Stada;
- * - Trening Towarzysza (obrońca): Atak Okazyjny chybił towarzysza.
- * Kilka źródeł przeciw tej samej postaci daje jedną pozycję z nazwami po przecinku.
- * @param {{okazyjny?: boolean, wystawienie?: string}} efekty  efekty ataku z karty
- * @param {{skrypt: string, zrodlo: string}[]} okazje  okazjeObroncy z migawki obrony
+ * - Trening Towarzysza (obrońca): Atak Okazyjny chybił towarzysza;
+ * - Riposta (obrońca): Unik się powiódł; Odpowiedź, Karcenie: zawsze (warunek sprawdza okazjeObroncy);
+ * - Wściekły Atak: zawsze; Finta: chybienie celu z co najmniej PROG_FINTY Celowania; Mistrz Wojny, Przygotowany Atak:
+ *   trafienie (okazjeAtakujacego).
+ * Kilka źródeł przeciw tej samej postaci dla tego samego atakującego daje jedną pozycję z nazwami po przecinku.
+ * System nie sprawdza zasięgu (śledzi, nie blokuje).
+ * @param {{okazyjny?: boolean, wystawienie?: string, okazjeAtakujacego?: object[]}} efekty  efekty ataku z karty
+ * @param {{skrypt: string, zrodlo: string, kto?: string}[]} okazje  okazjeObroncy z migawki obrony
  * @param {boolean} trafienie
- * @returns {{przeciw: "cel"|"atakujacy", zrodlo: string}[]}
+ * @param {{reakcja?: string, celowaniePrzed?: number}} [o]  reakcja obrońcy i Celowanie atakującego na celu sprzed ataku
+ * @returns {{przeciw: "cel"|"atakujacy"|"dowolny", zrodlo: string, kto?: string}[]}
  */
-export function atakiOkazyjne(efekty = {}, okazje = [], trafienie = false) {
-  const zrodla = { cel: [], atakujacy: [] };
-  if (efekty.okazyjny && efekty.wystawienie && trafienie) zrodla.cel.push(efekty.wystawienie);
-  for (const o of okazje ?? []) {
-    if (o.skrypt === "kontratak" || (o.skrypt === "treningTowarzysza" && efekty.okazyjny && !trafienie)) zrodla.atakujacy.push(o.zrodlo);
+export function atakiOkazyjne(efekty = {}, okazje = [], trafienie = false, { reakcja = "", celowaniePrzed = 0 } = {}) {
+  const zrodla = new Map();
+  const dodaj = (przeciw, zrodlo, kto = "") => {
+    const k = `${przeciw}|${kto}`;
+    if (!zrodla.has(k)) zrodla.set(k, { przeciw, kto, z: [] });
+    zrodla.get(k).z.push(zrodlo);
+  };
+  if (efekty.okazyjny && efekty.wystawienie && trafienie) dodaj("cel", efekty.wystawienie);
+  for (const o of efekty.okazjeAtakujacego ?? []) {
+    if (o.skrypt === "wscieklyAtak") dodaj("cel", o.zrodlo, o.kto);
+    else if (o.skrypt === "finta" && !trafienie && celowaniePrzed >= PROG_FINTY) dodaj("cel", o.zrodlo, o.kto);
+    else if (o.skrypt === "mistrzWojny" && trafienie) dodaj("dowolny", o.zrodlo, o.kto);
+    else if (o.skrypt === "przygotowanyAtak" && trafienie) dodaj("cel", o.zrodlo, o.kto);
   }
-  return Object.entries(zrodla).filter(([, z]) => z.length).map(([przeciw, z]) => ({ przeciw, zrodlo: [...new Set(z)].join(", ") }));
+  for (const o of okazje ?? []) {
+    if (o.skrypt === "kontratak" || (o.skrypt === "treningTowarzysza" && efekty.okazyjny && !trafienie)) dodaj("atakujacy", o.zrodlo);
+    else if (o.skrypt === "riposta" && reakcja === "unik" && !trafienie) dodaj("atakujacy", o.zrodlo, o.kto);
+    else if (o.skrypt === "odpowiedz" || o.skrypt === "karcenie") dodaj("atakujacy", o.zrodlo, o.kto);
+  }
+  return [...zrodla.values()].map(({ przeciw, kto, z }) => ({ przeciw, zrodlo: [...new Set(z)].join(", "), ...(kto ? { kto } : {}) }));
 }
 
 /** Dodatkowe obrażenia Rozerwania (Harcownik): drugie trafienie z broni palnej w tego samego przeciwnika w turze. */

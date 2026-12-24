@@ -1,0 +1,103 @@
+/**
+ * Wiadomość po nokaucie (rules/nokaut.mjs): przeciwnik stracił przytomność od obrażeń z karty ataku, a atakujący
+ * (albo właściciel atakującego Zwierzęcego Towarzysza) ma skrypt, który coś mu wtedy daje. Postrach Bitwy oddaje
+ * Reakcję od razu; przyciski „Atak Okazyjny” i „Celowanie na wszystkich” widzi MG i właściciel postaci.
+ * System niczego nie blokuje: przycisk Ataku Okazyjnego można kliknąć mimo braku Reakcji (śledzi, nie blokuje).
+ */
+import { SYSTEM_ID } from "../config.mjs";
+import { dzialaniaPoNokaucie, reakcjePoNokaucie } from "../rules/nokaut.mjs";
+import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
+import { naCzat } from "../czat/wiadomosci.mjs";
+import { wykonaj, zarejestruj, uprawniony } from "../czat/socket.mjs";
+import { wrogieZetony } from "./polozenie.mjs";
+
+const L = k => game.i18n.localize(k);
+const F = (k, d) => game.i18n.format(k, d);
+
+/**
+ * Po nokaucie z karty ataku (walka/pamiec.mjs → poTrafieniu): prośba o wiadomość do atakującego i do właścicieli,
+ * gdy atakował Zwierzęcy Towarzysz (Znikające). Pisze ją właściciel postaci albo MG.
+ * @param {Actor} atakujacy
+ * @param {Actor} trafiony
+ */
+export async function poNokaucie(atakujacy, trafiony) {
+  const prosby = [{ aktor: atakujacy, towarzysz: false }];
+  if (atakujacy.type === "bestia" && game.actors) {
+    for (const wl of wlascicieleTowarzysza(uuidSwiata(aktorSwiata(atakujacy, game.actors)), game.actors.contents)) prosby.push({ aktor: wl, towarzysz: true });
+  }
+  for (const p of prosby) {
+    if (!dzialaniaPoNokaucie(p.aktor.system?.skrypty, { towarzysz: p.towarzysz }).length) continue;
+    await wykonaj("poNokaucie", { aktor: p.aktor.uuid, trafiony: trafiony.uuid, towarzysz: p.towarzysz }, p.aktor.isOwner);
+  }
+}
+
+/** Obsługa prośby: Postrach Bitwy oddaje Reakcję, a czat dostaje wiadomość z działaniami i przyciskami. */
+async function wiadomoscPoNokaucie({ aktor, trafiony, towarzysz = false }, nadawca) {
+  if (!uprawniony(nadawca, aktor, trafiony)) return;
+  const a = await fromUuid(aktor);
+  if (!a) return;
+  const dzialania = dzialaniaPoNokaucie(a.system?.skrypty, { towarzysz });
+  if (!dzialania.length) return;
+  const reakcje = reakcjePoNokaucie(dzialania);
+  if (reakcje && a.system?.reakcje) await a.update({ "system.reakcje.wartosc": (a.system.reakcje.wartosc ?? 0) + reakcje });
+  const t = await fromUuid(trafiony);
+  const e = foundry.utils.escapeHTML;
+  const tytul = F(towarzysz ? "EL.Nokaut.tytulTowarzysz" : "EL.Nokaut.tytul", { nazwa: a.name, cel: t?.name ?? "" });
+  const wiersze = dzialania.map(d => `<p><strong>${e(d.zrodlo)}</strong>: ${e(F(`EL.Nokaut.${d.skrypt}`, { nazwa: a.name, reakcje: a.system?.reakcje?.wartosc ?? 0 }))}</p>`);
+  const przyciski = dzialania.filter(d => d.przycisk).map(d => ({ przycisk: d.przycisk, zrodlo: d.zrodlo }));
+  await naCzat(`<p>${e(tytul)}</p>${wiersze.join("")}`, { aktor: a, flagi: przyciski.length ? { poNokaucie: { aktor, przyciski } } : {} });
+}
+
+/** Celowanie na wszystkich (Zmysł Zabójcy): 1 znacznik na każdym wrogim żetonie bieżącej sceny, bez kosztu. */
+async function celowanieNaWszystkich(aktor, zrodlo) {
+  const zetony = wrogieZetony(aktor);
+  if (!zetony) { ui.notifications.warn(L("EL.Nokaut.bezZetonu")); return false; }
+  if (!zetony.length) { ui.notifications.warn(L("EL.Nokaut.brakWrogow")); return false; }
+  const cele = zetony.map(t => ({ token: t.document.uuid, aktor: t.actor.uuid, nazwa: t.name, img: t.document.texture?.src ?? "" }));
+  return aktor.celowanieNaWielu(cele, { zrodlo });
+}
+
+/** Hook renderChatMessageHTML: przyciski wiadomości po nokaucie dla MG i właściciela postaci. */
+export function podepnijPoNokaucie(message, html) {
+  const dane = message.getFlag(SYSTEM_ID, "poNokaucie");
+  if (!dane?.przyciski?.length) return;
+  const aktor = fromUuidSync(dane.aktor, { strict: false });
+  if (!aktor || !(game.user.isGM || aktor.isOwner)) return;
+  const zrobione = message.getFlag(SYSTEM_ID, "nokautZrobione") ?? [];
+  const div = document.createElement("div");
+  div.className = "eleora-nakladanie";
+  const rzad = document.createElement("div");
+  rzad.className = "przyciski";
+  for (const p of dane.przyciski) {
+    if (p.przycisk === "celowanie" && zrobione.includes("celowanie")) {
+      const napis = document.createElement("span");
+      napis.textContent = L("EL.Nokaut.celowanieZrobione");
+      rzad.append(napis);
+      continue;
+    }
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = L(p.przycisk === "okazyjny" ? "EL.Nokaut.okazyjny" : "EL.Nokaut.celowanie");
+    b.dataset.tooltip = p.zrodlo;
+    b.addEventListener("click", async ev => {
+      ev.preventDefault();
+      if (!aktor.isOwner) return ui.notifications.warn(L("EL.Uwaga.brakUprawnien"));
+      b.disabled = true;
+      try {
+        if (p.przycisk === "okazyjny") {
+          const { atakOkazyjny } = await import("./zdolnosci.mjs");
+          await atakOkazyjny(aktor, { szybki: ev.shiftKey });
+        } else if (await celowanieNaWszystkich(aktor, p.zrodlo) && message.isOwner) {
+          await message.setFlag(SYSTEM_ID, "nokautZrobione", [...zrobione, "celowanie"]);
+        }
+      } finally { b.disabled = false; }
+    });
+    rzad.append(b);
+  }
+  div.append(rzad);
+  (html.querySelector(".eleora-info") ?? html.querySelector(".message-content") ?? html).append(div);
+}
+
+export function zarejestrujNokaut() {
+  zarejestruj("poNokaucie", wiadomoscPoNokaucie);
+}

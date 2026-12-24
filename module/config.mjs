@@ -984,7 +984,26 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * - `kontratak`: gdy ktoś zaatakuje tę postać albo jej Zwierzęcego Towarzysza, karta ataku ma przycisk Ataku
  *   Okazyjnego na atakującego (Mistrz Stada);
  * - `treningTowarzysza`: gdy Atak Okazyjny chybi Zwierzęcego Towarzysza tej postaci, karta ataku ma przycisk Ataku
- *   Okazyjnego na atakującego (Treser).
+ *   Okazyjnego na atakującego (Treser);
+ * - `wscieklyAtak`: po akcji Ataku karta ataku ma przycisk Ataku Okazyjnego tej postaci na ten sam cel (Berserker);
+ * - `finta`: chybienie celu, na którym postać miała przed atakiem co najmniej 2 Celowania, daje przycisk jej Ataku
+ *   Okazyjnego na ten cel (Fechmistrz);
+ * - `mistrzWojny`: trafienie akcją Ataku daje przycisk Ataku Okazyjnego tej postaci na przeciwnika wskazanego
+ *   klawiszem T (Wojownik);
+ * - `riposta`: po udanym Uniku postaci karta ataku ma przycisk jej Ataku Okazyjnego na atakującego (Zawadiaka);
+ * - `odpowiedz`: atak na postać z użytą Zasłoną daje przycisk jej Ataku Okazyjnego na atakującego (Zbrojny);
+ * - `karcenie`: atak na Zwierzęcego Towarzysza z Komendą Broń się tej postaci daje przycisk jej Ataku Okazyjnego na
+ *   atakującego (Psubrat);
+ * - `przygotowanyAtak`: trafienie Zwierzęcego Towarzysza po Przygotowaniu postaci w tej turze daje przycisk jej Ataku
+ *   Okazyjnego na trafionego (Psubrat).
+ *   Przyciski pojawiają się po obronie, a zasięgu system nie sprawdza (rules/skrypty.mjs → atakiOkazyjne).
+ * Celowanie na wszystkich przeciwnikach i wiadomość po nokaucie (rules/nokaut.mjs, walka/nokaut.mjs; przeciwnik to
+ * wrogi żeton według nastawienia, zasięgu wzroku system nie sprawdza):
+ * - `mistrzowskaSzermierka`: na starcie walki 1 Celowanie na każdym wrogim uczestniku (Fechmistrz);
+ * - `postrachBitwy`: przeciwnik stracił przytomność od ataku postaci: 1 Reakcja wraca, czat ma przycisk Ataku
+ *   Okazyjnego (Berserker);
+ * - `zmyslZabojcy`: to samo zdarzenie, czat ma przycisk „Celowanie na wszystkich” (Zabójca);
+ * - `znikajace`: to samo zdarzenie, także od ataku Zwierzęcego Towarzysza: czat przypomina o Skoku (Pan Kotów).
  * Położenie żetonów (walka/polozenie.mjs, rules/polozenie.mjs); działają, gdy postacie mają żetony na bieżącej scenie:
  * - `ciosWPlecy`: atak wręcz z flanki (Pełnej albo Półflanki) to atak z Zaskoczenia: pozycja okna ataku, zaznaczona
  *   sama; cel broni się jak Zaskoczony (Łotr);
@@ -1083,6 +1102,13 @@ export const SKRYPTY_ATUTOW = {
   wystawienie: { etykieta: "EL.Atut.skrypty.wystawienie" },
   kontratak: { etykieta: "EL.Atut.skrypty.kontratak" },
   treningTowarzysza: { etykieta: "EL.Atut.skrypty.treningTowarzysza" },
+  wscieklyAtak: { etykieta: "EL.Atut.skrypty.wscieklyAtak" },
+  finta: { etykieta: "EL.Atut.skrypty.finta" },
+  mistrzWojny: { etykieta: "EL.Atut.skrypty.mistrzWojny" },
+  riposta: { etykieta: "EL.Atut.skrypty.riposta" },
+  odpowiedz: { etykieta: "EL.Atut.skrypty.odpowiedz" },
+  karcenie: { etykieta: "EL.Atut.skrypty.karcenie" },
+  przygotowanyAtak: { etykieta: "EL.Atut.skrypty.przygotowanyAtak" },
   ciosWPlecy: { etykieta: "EL.Atut.skrypty.ciosWPlecy" },
   przyczajonaCzapla: { etykieta: "EL.Atut.skrypty.przyczajonaCzapla" },
   dziuraWCalym: { etykieta: "EL.Atut.skrypty.dziuraWCalym" },
@@ -1142,6 +1168,10 @@ export const SKRYPTY_ATUTOW = {
   sztandar: { etykieta: "EL.Atut.skrypty.sztandar", pozycja: { nazwa: "Wbij albo podnieś Sztandar", koszt: "akcja Interakcji", wywolanie: "sztandar" } },
   silaSymbolu: { etykieta: "EL.Atut.skrypty.silaSymbolu" },
   celowaPiesn: { etykieta: "EL.Atut.skrypty.celowaPiesn" },
+  mistrzowskaSzermierka: { etykieta: "EL.Atut.skrypty.mistrzowskaSzermierka" },
+  postrachBitwy: { etykieta: "EL.Atut.skrypty.postrachBitwy" },
+  zmyslZabojcy: { etykieta: "EL.Atut.skrypty.zmyslZabojcy" },
+  znikajace: { etykieta: "EL.Atut.skrypty.znikajace" },
   // Obszary na mapie (walka/obszary-zdolnosci.mjs).
   bombaDymna: { etykieta: "EL.Atut.skrypty.bombaDymna" },
   ostrzePylu: { etykieta: "EL.Atut.skrypty.ostrzePylu" },

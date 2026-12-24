@@ -4,6 +4,9 @@ nazwa: Zbrojny
 archetyp: Wojownik
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 3 – Odpowiedź: po twojej Zasłonie karta ataku na ciebie ma przycisk Ataku Okazyjnego na atakującego.
+  - skrypt: odpowiedz
+    odPoziomu: 3
   # Poziom 4 – Rozbicie: lista akcji ostrzega, gdy wskazany przeciwnik nie stoi obok.
   - skrypt: celObok
     odPoziomu: 4
@@ -75,7 +78,7 @@ Gdy używasz Przygotowania, możesz wykonać Podstawowy Ruch.
 
 Po użyciu akcji Zasłona przeciwnicy, którzy cię atakują, prowokują Atak Okazyjny. Ten Atak Okazyjny rozpatrz przed rozpatrzeniem Ataku przeciwnika.
 
-*W Foundry: gdy po twojej Zasłonie przeciwnik cię atakuje, zaznacz go i kliknij „Atak Okazyjny” na liście reakcji, zanim się obronisz. Zużywa to Reakcję.*
+*W Foundry: gdy po twojej Zasłonie przeciwnik cię atakuje, karta jego ataku po twojej obronie ma przycisk „Atak Okazyjny” z nazwą tej zdolności. Kliknij go, zanim zadasz obrażenia z tej karty: twój Atak Okazyjny rozpatruje się przed atakiem przeciwnika. Zużywa to Reakcję.*
 
 ## Poziom 4 – Rozbicie
 

@@ -76,8 +76,8 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   const r = rozstrzygnijAtak({ sukcesyAtaku: ocena.sukcesy, obrona: o.sukcesy, automatyczneTrafienie: o.automatyczne });
   const b = karta.atak.bron;
   const e = karta.atak.efekty ?? {};
-  // Ataki Okazyjne innych postaci (Wystawienie, Kontratak, Trening Towarzysza): przyciski na karcie.
-  const okazje = atakiOkazyjne(e, o.okazje, r.trafienie);
+  // Ataki Okazyjne z karty (Wystawienie, Kontratak, Trening Towarzysza, Riposta, Finta, Mistrz Wojny…): przyciski.
+  const okazje = atakiOkazyjne(e, o.okazje, r.trafienie, { reakcja: o.reakcja, celowaniePrzed: cel.celowaniePrzed ?? 0 });
   // Mordercza Celność: Odporność celu mniejsza za zużyte Celowanie (we wszystkich obrażeniach tego ataku).
   const minusOdpornosci = e.minusOdpornosci ?? 0;
   const zOkazji = okazje.length ? { okazje } : {};
@@ -255,9 +255,12 @@ function kontekst(karta) {
           // Obrażenia dla atakującego z obrony (przed jego Pancerzem i Odpornością).
           kontraOpis: wynik?.kontra?.map(k => ({ ...k, nazwa: game.i18n.localize(`EL.Obrazenia.${k.typ}`) })),
           odrzucenieOpis: wynik?.odrzucenie ? game.i18n.format(wynik.odrzucenieWlasne ? "EL.Karta.odrzucenieWlasne" : "EL.Karta.odrzucenie", { ile: wynik.odrzucenie }) : "",
-          // Atak Okazyjny innych na trafionego (Wystawienie) albo na atakującego (Kontratak, Trening Towarzysza).
-          okazjeOpis: wynik?.okazje?.map(x => ({ ...x, nazwa: x.przeciw === "cel" ? cel.nazwa
-            : fromUuidSync(karta.aktor, { strict: false })?.name ?? "" }))
+          // Atak Okazyjny na trafionego (Wystawienie, Wściekły Atak…), na atakującego (Kontratak, Riposta…) albo na
+          // wskazanego przeciwnika (Mistrz Wojny). Przycisk z `kto` widzi MG i właściciel tej postaci.
+          okazjeOpis: wynik?.okazje?.map(x => ({ ...x, kto: x.kto ?? "",
+            nazwa: x.przeciw === "cel" ? cel.nazwa : x.przeciw === "dowolny" ? game.i18n.localize("EL.Karta.okazyjnyDowolny")
+              : fromUuidSync(karta.aktor, { strict: false })?.name ?? "",
+            atakuje: x.kto ? fromUuidSync(x.kto, { strict: false })?.name ?? "" : "" }))
         };
       })
     };
@@ -524,22 +527,27 @@ async function wyleczZKarty({ wiadomosc }, nadawca) {
  * z chwili kliknięcia (karta ataku nie zapisuje stanu atakującego).
  */
 /**
- * Atak Okazyjny z przycisku na karcie ataku (Wystawienie, Kontratak, Trening Towarzysza). Atakuje postać z zaznaczonego
- * żetonu użytkownika, a bez zaznaczenia jego postać; celem jest trafiony (`cel`) albo atakujący (`atakujacy`), którego
- * żeton na bieżącej scenie zostaje wskazany. Przycisk widzą wszyscy: system nie wie, kto stoi obok przeciwnika.
+ * Atak Okazyjny z przycisku na karcie ataku. Bez `kto` (Wystawienie, Kontratak, Trening Towarzysza) atakuje postać
+ * z zaznaczonego żetonu użytkownika, a bez zaznaczenia jego postać: przycisk widzą wszyscy, bo system nie wie, kto
+ * stoi obok przeciwnika. Z `kto` (Riposta, Finta, Karcenie…) atakuje ta postać. Celem jest trafiony (`cel`) albo
+ * atakujący (`atakujacy`), którego żeton na bieżącej scenie zostaje wskazany; przy `dowolny` (Mistrz Wojny) cel
+ * wskazuje gracz klawiszem T.
  */
-async function atakOkazyjnyZKarty(karta, i, przeciw, { szybki = false } = {}) {
+async function atakOkazyjnyZKarty(karta, i, przeciw, { szybki = false, kto = "" } = {}) {
   const c = karta.atak?.cele[i];
-  if (!c || !wynikCelu(karta, c)?.okazje?.some(x => x.przeciw === przeciw)) return;
-  const uuid = przeciw === "cel" ? c.aktor : karta.aktor;
-  const przeciwnik = fromUuidSync(uuid, { strict: false });
-  const aktor = canvas?.tokens?.controlled.find(t => t.actor && t.actor.uuid !== uuid)?.actor ?? game.user.character;
-  if (!aktor || aktor.uuid === uuid) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.okazyjnyBezPostaci"));
+  if (!c || !wynikCelu(karta, c)?.okazje?.some(x => x.przeciw === przeciw && (x.kto ?? "") === kto)) return;
+  const uuid = przeciw === "cel" ? c.aktor : przeciw === "atakujacy" ? karta.aktor : "";
+  const przeciwnik = uuid ? fromUuidSync(uuid, { strict: false }) : null;
+  const aktor = kto ? fromUuidSync(kto, { strict: false })
+    : canvas?.tokens?.controlled.find(t => t.actor && t.actor.uuid !== uuid)?.actor ?? game.user.character;
+  if (!aktor || (uuid && aktor.uuid === uuid)) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.okazyjnyBezPostaci"));
   if (!aktor.isOwner) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
-  const zeton = (przeciw === "cel" ? fromUuidSync(c.token ?? "", { strict: false })?.object : null)
-    ?? przeciwnik?.getActiveTokens?.(true).find(t => t.scene === canvas?.scene);
-  if (zeton) zeton.setTarget(true, { releaseOthers: true, groupSelection: false });
-  else ui.notifications.warn(game.i18n.localize("EL.Uwaga.okazyjnyBezZetonu"));
+  if (przeciwnik) {
+    const zeton = (przeciw === "cel" ? fromUuidSync(c.token ?? "", { strict: false })?.object : null)
+      ?? przeciwnik.getActiveTokens?.(true).find(t => t.scene === canvas?.scene);
+    if (zeton) zeton.setTarget(true, { releaseOthers: true, groupSelection: false });
+    else ui.notifications.warn(game.i18n.localize("EL.Uwaga.okazyjnyBezZetonu"));
+  }
   const { atakOkazyjny } = await import("../walka/zdolnosci.mjs");
   return atakOkazyjny(aktor, { szybki });
 }
@@ -687,7 +695,7 @@ async function obsluzAkcje(message, d, ev) {
       const { przekierujAtak } = await import("../walka/atak.mjs");
       return przekierujAtak(message, Number(d.cel));
     }
-    case "okazyjny": return atakOkazyjnyZKarty(karta, Number(d.cel), d.przeciw, { szybki: ev.shiftKey });
+    case "okazyjny": return atakOkazyjnyZKarty(karta, Number(d.cel), d.przeciw, { szybki: ev.shiftKey, kto: d.kto ?? "" });
     case "celowanie": {
       // Rozpoznanie Gruntu: atakujący dostaje Celowanie +1 na trafionym przeciwniku.
       const c = karta.atak?.cele[Number(d.cel)];
