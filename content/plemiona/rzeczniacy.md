@@ -38,6 +38,32 @@ efekty:
     wartosc: -1
     zaKazde: "użycie Najwierniejszych w tej walce"
     opcja: "Najwierniejsi (Smołycz)"
+  # Napad (Khar): pierwszy Ruch w walce bez Akcji (sam, przy przycisku „Ruch” na liście akcji).
+  - ulga: akcja
+    nazwa: Ruch
+    koszt: bezAkcji
+    okres: walka
+    opcja: "Napad (Khar)"
+  # Napad (Khar): po przeciwniku, który stracił przytomność od twojego ataku, następny Ruch też bez Akcji.
+  - ulga: akcja
+    nazwa: Ruch
+    koszt: bezAkcji
+    zawsze: false
+    gdy: poNokaucie
+    opcja: "Napad (Khar)"
+  # Odruch (Mazar): pierwsza Interakcja w walce bez Akcji (sama, przy przycisku „Interakcja” na liście akcji).
+  - ulga: akcja
+    nazwa: Interakcja
+    koszt: bezAkcji
+    okres: walka
+    opcja: "Odruch (Mazar)"
+  # Odruch (Mazar): po przeciwniku, który stracił przytomność od twojego ataku, następna Interakcja też bez Akcji.
+  - ulga: akcja
+    nazwa: Interakcja
+    koszt: bezAkcji
+    zawsze: false
+    gdy: poNokaucie
+    opcja: "Odruch (Mazar)"
 wyborEkwipunku:
   - nazwa: Trofeum Przewodnika
     gdy: "Trofeum Przewodnika (Luborianin)"
@@ -96,7 +122,7 @@ Rozgniewani wpadają w niepowstrzymany szał bojowy. Rzeczniacy pochodzący z Be
 
 Wiesz, kiedy wejść do Walki i kiedy z niej wyjść. Pierwsza akcja Ruchu w każdej walce nie zużywa akcji. Raz na walkę możesz aktywować tę zdolność ponownie (znów możesz wykonać darmową akcję Ruchu), gdy po twoim ataku przeciwnik straci przytomność.
 
-*W Foundry: system tego nie liczy. Pierwszą akcję Ruchu w walce wykonaj przyciskiem „Ruch” i oddaj sobie Akcję na karcie (pole Akcje w zakładce Bitwa). Gdy przeciwnik straci przytomność po twoim ataku, raz na walkę zrób tak jeszcze raz.*
+*W Foundry: pierwszą akcję Ruchu w walce wykonaj przyciskiem „Ruch” na liście akcji. Nie zużyje ona Akcji, a żeton przesuń sam. Gdy przeciwnik straci przytomność od twojego ataku, następny Ruch z listy też nie zużyje Akcji. Wtedy system zapyta o koszt z zaznaczoną pozycją „Napad (Khar): Darmowa”. Zasady pozwalają na to raz na walkę, więc przy kolejnym takim przeciwniku w tej walce wybierz zwykły koszt.*
 
 ### Lwia Brawura (Leorianin)
 
@@ -114,7 +140,7 @@ Otrzymujesz jedno z Luborskich Trofeów Przewodnika. Możesz wykupować Trofea.
 
 Na początku walki możesz za darmo użyć jednego z posiadanych preparatów alchemicznych. Raz na walkę możesz użyć tej zdolności ponownie, gdy po twoim ataku przeciwnik straci przytomność.
 
-*W Foundry: system tego nie liczy. Na początku walki użyj preparatu z panelu Alchemii jak zwykle i oddaj sobie zużytą akcję na karcie (pole Akcje albo Reakcje w zakładce Bitwa). Gdy przeciwnik straci przytomność po twoim ataku, raz na walkę zrób tak jeszcze raz.*
+*W Foundry: na początku walki użyj preparatu z panelu Alchemii jak zwykle, a potem kliknij „Interakcja” na liście akcji. Pierwsza Interakcja w walce nie zużyje Akcji. Gdy przeciwnik straci przytomność od twojego ataku, następna Interakcja też nie zużyje Akcji. Wtedy system zapyta o koszt z zaznaczoną pozycją „Odruch (Mazar): Darmowa”. Zasady pozwalają na to raz na walkę, więc przy kolejnym takim przeciwniku w tej walce wybierz zwykły koszt. Przycisk „Rzuć” przy Pyle, Petardzie i Oliwie zużywa Akcję albo Reakcję jak zwykle: oddaj ją sobie na karcie (pole Akcje albo Reakcje w zakładce Bitwa).*
 
 ### Krwią i Blizną (Panorianin)
 

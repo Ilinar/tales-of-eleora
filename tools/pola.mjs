@@ -251,9 +251,9 @@ function sprawdzPole(klucz, def, wartosc) {
  * Komenda Zwierzęcego Towarzysza: „- komenda: atak|atakBezLimitu|atakOkazyjny|obrona|przeczucie|opis” + „nazwa: …”
  * (pozycja na liście akcji właściciela; ramka o tej nazwie w treści daje opis), „koszt: akcja|reakcja|darmowa” i „opis”.
  * Darmowy Okrzyk (`darmowe: okrzyk|okrzykReakcja`): opcjonalnie „umiejetnosc” (lista wyboru tylko Okrzyków tej umiejętności).
- * Inny koszt działania: „- ulga: okrzyk|zdolnosc|unik|parowanie|obrona|komenda|szybkaKomenda” + „koszt:
- * reakcja|darmowa|bezAkcji|bezReakcji” (config.KOSZTY_ULGI), „nazwa” (zdolność: obowiązkowo, Komenda: opcjonalnie),
- * „okres: tura|runda” (tylko pierwsze takie działanie w okresie, a z „coIle: N” co N-te), „zawsze: false” (do zaznaczenia,
+ * Inny koszt działania: „- ulga: okrzyk|zdolnosc|akcja|unik|parowanie|obrona|komenda|szybkaKomenda” + „koszt:
+ * reakcja|darmowa|bezAkcji|bezReakcji” (config.KOSZTY_ULGI), „nazwa” (zdolność i podstawowa akcja: obowiązkowo, Komenda:
+ * opcjonalnie), „okres: tura|runda|walka” (tylko pierwsze takie działanie w okresie, a z „coIle: N” co N-te), „zawsze: false” (do zaznaczenia,
  * warunek w „opis”).
  * Efekt dla Zwierzęcego Towarzysza: „towarzysz: rzut” (pula, bron, stan w oknach rzutu towarzysza) albo „towarzysz: bronSie”
  * (statystyka, pula, ochrona w efekcie Komendy Broń się); właściciel z niego nie korzysta.
@@ -267,7 +267,8 @@ function sprawdzPole(klucz, def, wartosc) {
  * poziom); „- kosztRozwoju: nowaUmiejetnosc” + wartosc (PD więcej za naukę umiejętności od zera).
  * Reakcja obronna innym atrybutem: „- zamiana: unik|parowanie” + atrybut albo umiejetnosc (sukcesy osobnego testu).
  * Inna umiejętność zamiast zwykłej: „- zamianaUmiejetnosci: walkaWrecz” (albo „atak”: każdy atak bronią) + umiejetnosc
- * (którą testujesz zamiast niej), opcjonalnie rodzajBroni i nazwaBroni (fragment nazwy broni) i zawsze.
+ * (którą testujesz zamiast niej), opcjonalnie rodzajBroni i nazwaBroni (fragment nazwy broni), wOkrzyku (true: tylko
+ * w oknie Okrzyku) i zawsze.
  * Pola dodatkowe: wartosc (liczba), naPoziom (atrybut, przy statystyka i pula; w „czasowy” także parowanie, zaslona, zaslonaPolowa używającego), typ (typ obrażeń, obrazenia i stan),
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
  * atak (rodzaj ataku: bron, stan, pula i celowanie w oknie ataku; przy reakcji „okazyjny”, „wrecz” albo „dystans”), odPoziomu (1–10, tylko archetyp i typ), droga (nazwa
@@ -284,7 +285,7 @@ function sprawdzPole(klucz, def, wartosc) {
  */
 const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
   "prog", "rodzajBroni", "coIlePrzebic", "silaUnieruchomienia", "mnoznik", "odPoziomu", "rosnie",
-  "umiejetnosc", "nazwaBroni", "gdy", "zasob", "koszt", "towarzysz", "droga", "opcja", "okres", ...ZAWEZENIA_ZAKLEC];
+  "umiejetnosc", "nazwaBroni", "wOkrzyku", "gdy", "zasob", "koszt", "towarzysz", "droga", "opcja", "okres", ...ZAWEZENIA_ZAKLEC];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -326,15 +327,16 @@ function sprawdzEfekty(lista, def = {}) {
       wynik.rosnie = sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, e.rosnie);
     }
     if (e.opis !== undefined) wynik.opis = String(e.opis);
-    const ulgaZNazwa = rodzaj === "ulga" && ["zdolnosc", "komenda"].includes(wynik.cel);
+    const ulgaZNazwa = rodzaj === "ulga" && ["zdolnosc", "akcja", "komenda"].includes(wynik.cel);
     if (e.nazwa !== undefined) {
-      if (!["darmowe", "komenda"].includes(rodzaj) && !ulgaZNazwa) throw new Error(`${gdzie}: „nazwa” działa tylko przy „darmowe”, „komenda” i „ulga: zdolnosc|komenda” (w reakcji nazwa stoi po dwukropku: „- reakcja: Nazwa”)`);
+      if (!["darmowe", "komenda"].includes(rodzaj) && !ulgaZNazwa) throw new Error(`${gdzie}: „nazwa” działa tylko przy „darmowe”, „komenda” i „ulga: zdolnosc|akcja|komenda” (w reakcji nazwa stoi po dwukropku: „- reakcja: Nazwa”)`);
       wynik.nazwa = String(e.nazwa);
     }
     if (["darmowe", "komenda", "ulga"].includes(rodzaj) && e.wartosc !== undefined) throw new Error(`${gdzie}: „${rodzaj}” nie ma liczby, usuń „wartosc”`);
     if (rodzaj === "ulga") {
       // Inny koszt działania (rules/ulgi.mjs): zdolność po nazwie pozycji listy akcji, z czego na co, w jakim okresie.
       if (wynik.cel === "zdolnosc" && !wynik.nazwa.trim()) throw new Error(`${gdzie}: przy „ulga: zdolnosc” podaj „nazwa”: nazwę pozycji z listy akcji, np. „Pomocna Dłoń”`);
+      if (wynik.cel === "akcja" && !wynik.nazwa.trim()) throw new Error(`${gdzie}: przy „ulga: akcja” podaj „nazwa”: nazwę podstawowej akcji, np. „Ruch” albo „Interakcja”`);
       if (e.koszt === undefined) throw new Error(`${gdzie}: przy „ulga” podaj „koszt”: ${Object.keys(KOSZTY_ULGI).join(", ")}`);
       if (e.okres !== undefined) wynik.okres = sprawdzPole(`${gdzie}: okres`, wybor(Object.fromEntries(OKRESY_ULGI.map(k => [k, k]))), e.okres);
       if (e.coIle !== undefined) {
@@ -468,9 +470,15 @@ function sprawdzEfekty(lista, def = {}) {
         if (typeof e.nazwaBroni !== "string" || !e.nazwaBroni.trim()) throw new Error(`${gdzie}: „nazwaBroni” to fragment nazwy broni, np. „Szabla”`);
         wynik.nazwaBroni = e.nazwaBroni.trim();
       }
+      // Zamiana tylko w oknie Okrzyku (Prawdziwy Muzyk): zwykłe testy tej umiejętności jej nie pokazują.
+      if (e.wOkrzyku !== undefined) {
+        if (sprawdzPole(`${gdzie}: wOkrzyku`, { typ: "tak/nie" }, e.wOkrzyku)) wynik.wOkrzyku = true;
+        if (wynik.wOkrzyku && (wynik.cel === "atak" || e.rodzajBroni !== undefined || e.nazwaBroni !== undefined)) throw new Error(`${gdzie}: „wOkrzyku” nie łączy się z bronią („atak”, „rodzajBroni”, „nazwaBroni”)`);
+      }
       if (wynik.cel === "atak" && !wynik.rodzajBroni && !wynik.nazwaBroni) throw new Error(`${gdzie}: „zamianaUmiejetnosci: atak” zmienia każdy atak; podaj „rodzajBroni” albo „nazwaBroni”`);
     } else {
       if (e.nazwaBroni !== undefined) throw new Error(`${gdzie}: „nazwaBroni” działa tylko przy „zamianaUmiejetnosci”`);
+      if (e.wOkrzyku !== undefined) throw new Error(`${gdzie}: „wOkrzyku” działa tylko przy „zamianaUmiejetnosci”`);
       if (e.umiejetnosc !== undefined && !(rodzaj === "zamiana" && ["unik", "parowanie"].includes(wynik.cel)) && rodzaj !== "darmowe") {
         throw new Error(`${gdzie}: „umiejetnosc” działa tylko przy „zamianaUmiejetnosci”, „zamiana: unik|parowanie” i „darmowe: okrzyk|okrzykReakcja”`);
       }

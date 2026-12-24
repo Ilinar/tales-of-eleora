@@ -150,6 +150,14 @@ efekty:
     opis: Po dwóch atakach dystansowych w tej turze Podstawowy Ruch.
     droga: Sokół
     odPoziomu: 3
+  # Baran, poziom 3 – Barania Szarża: przy Szarży Brudne Sztuczki bez Reakcji (pozycja do zaznaczenia w pytaniu o koszt).
+  - ulga: akcja
+    nazwa: Brudne Sztuczki
+    koszt: bezReakcji
+    zawsze: false
+    opis: Przy Szarży, tylko Odepchnięcie.
+    droga: Baran
+    odPoziomu: 3
   # Tygrys, poziom 7 – Krwawy Zew: Krwawy Skok za Reakcję zamiast Akcji (pozycja kosztu w oknie ataku).
   - ulga: zdolnosc
     nazwa: Krwawy Skok
@@ -328,7 +336,7 @@ Zawsze gdy używasz maści bądź mikstury, możesz natychmiast wykonać darmow�
 
 Gdy używasz Szarży, możesz wykonać darmową Brudną Sztuczkę Odepchnięcia.
 
-*W Foundry: system tego nie liczy. Przy Szarży kliknij „Brudne Sztuczki” na liście reakcji, wybierz Odepchnięcie i oddaj sobie Reakcję na karcie (pole Reakcje w zakładce Bitwa).*
+*W Foundry: przy Szarży kliknij „Brudne Sztuczki” na liście reakcji i w pytaniu o koszt zaznacz „Barania Szarża (Baran): Darmowa”: przycisk nie zużyje Reakcji. Odepchnięcie rozstrzygnij sam i przesuń żetony.*
 
 ### Poziom 5 – Z główki
 

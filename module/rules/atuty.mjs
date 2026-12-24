@@ -261,17 +261,20 @@ export function jedenZGrupy(wiersze) {
  * (Szkoła Dębu: szabla Bronią Ciężką to Siła + Broń Ciężka). Pole `atrybut` efektu: atrybut podany wprost w opisie
  * atutu („Atrybut+Umiejętność”) zamiast atrybutu umiejętności. Cel „atak” pasuje do każdego ataku bronią.
  * Pola zawężające: `rodzajBroni` (Alchemiczny Strzelec: palna), `nazwaBroni` (fragment nazwy, Szkoła Dębu: Szabla);
- * efekt z nimi działa tylko w oknie ataku. Wiersz jest zaznaczony, gdy daje więcej kości (`zawsze: false`: nigdy).
+ * efekt z nimi działa tylko w oknie ataku. Pole `wOkrzyku` (Prawdziwy Muzyk): zamiana tylko w oknie Okrzyku; zwykły test
+ * jej nie pokazuje, a okno Okrzyku dokłada ją osobno (`wOkrzyku: true` w teście zwraca tylko takie zamiany).
+ * Wiersz jest zaznaczony, gdy daje więcej kości (`zawsze: false`: nigdy).
  * @param {object[]} efekty
  * @param {{umiejetnosc:string, atrybut:string, bron?:{nazwa?:string, rodzaje?:string[]}|null,
- *   pula:(atrybut:string, umiejetnosc:string)=>number}} test  `bron` tylko przy ataku; `pula` liczy kości testu
+ *   pula:(atrybut:string, umiejetnosc:string)=>number, wOkrzyku?:boolean}} test  `bron` tylko przy ataku; `pula` liczy kości testu
  * @returns {{etykieta:string, wartosc:number, aktywne:boolean, atut:true, umiejetnosc:string, atrybut:string, zamiast:string}[]}
  */
-export function zamianyUmiejetnosciZAtutow(efekty, { umiejetnosc, atrybut, bron = null, pula }) {
+export function zamianyUmiejetnosciZAtutow(efekty, { umiejetnosc, atrybut, bron = null, pula, wOkrzyku = false }) {
   if (!umiejetnosc || !UMIEJETNOSCI[umiejetnosc]) return [];
   const nazwa = String(bron?.nazwa ?? "").toLowerCase();
   return efekty.filter(e => e.rodzaj === "zamianaUmiejetnosci" && UMIEJETNOSCI[e.umiejetnosc] && e.umiejetnosc !== umiejetnosc)
     .filter(e => e.cel === umiejetnosc || (e.cel === "atak" && bron))
+    .filter(e => !!e.wOkrzyku === wOkrzyku)
     .filter(e => !e.rodzajBroni || (bron?.rodzaje ?? []).includes(e.rodzajBroni))
     .filter(e => !e.nazwaBroni || (bron && nazwa.includes(String(e.nazwaBroni).toLowerCase())))
     .map(e => {

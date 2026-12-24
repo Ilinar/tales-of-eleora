@@ -72,7 +72,7 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       maUmiejetnoscOkrzyku: e.rodzaj === "darmowe" && DARMOWE_DZIALANIA[e.cel]?.wywolanie === "okrzyk",
       // Inny koszt działania: nazwa (zdolność, Komenda), z czego na co, okres i co które działanie (config.KOSZTY_ULGI).
       ulga: e.rodzaj === "ulga",
-      maNazweUlgi: e.rodzaj === "ulga" && ["zdolnosc", "komenda"].includes(e.cel),
+      maNazweUlgi: e.rodzaj === "ulga" && ["zdolnosc", "akcja", "komenda"].includes(e.cel),
       opcjeKosztuUlgi: e.rodzaj === "ulga" ? Object.fromEntries(Object.keys(KOSZTY_ULGI).map(k => [k, game.i18n.localize(`EL.Atut.kosztUlgi.${k}`)])) : null,
       opcjeOkresu: e.rodzaj === "ulga" ? { "": game.i18n.localize("EL.Atut.okres.zawsze"),
         ...Object.fromEntries(OKRESY_ULGI.map(k => [k, game.i18n.localize(`EL.Atut.okres.${k}`)])) } : null,
@@ -367,6 +367,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
         && !(e.rodzaj === "statystyka" && e.cel === "zasiegWrecz")) e.rodzajBroni = "";
       if (e.rodzaj === "pula" && !maRodzajBroniPuli(e)) e.rodzajBroni = "";
       if (e.rodzaj !== "zamianaUmiejetnosci") e.nazwaBroni = "";
+      if (e.rodzaj !== "zamianaUmiejetnosci" || e.cel === "atak") e.wOkrzyku = false;
       if (!["zamiana", "zamianaUmiejetnosci"].includes(e.rodzaj)) e.atrybut = "";
       if (e.rodzaj !== "darmowe" || !ZASOBY[e.zasob]) e.zasob = "";
       // Automatyczny warunek tylko przy odznaczonym „zawsze”, a warunek celu tylko przy efektach okna ataku.
@@ -377,7 +378,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       // Koszt: Komenda (pusty = Akcja) albo ulga (pusty = darmowa); okres i nazwa ulgi tylko tam, gdzie są pola.
       if (e.rodzaj === "ulga") {
         if (!KOSZTY_ULGI[e.koszt]) e.koszt = "darmowa";
-        if (!["zdolnosc", "komenda"].includes(e.cel)) e.nazwa = "";
+        if (!["zdolnosc", "akcja", "komenda"].includes(e.cel)) e.nazwa = "";
         if (!OKRESY_ULGI.includes(e.okres)) e.okres = "";
         if (!e.okres) e.coIle = 1;
         if (!WARUNKI_GDY[e.gdy]?.pamiec) e.gdy = "";

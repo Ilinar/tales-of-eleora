@@ -16,8 +16,8 @@ const norm = s => String(s ?? "").replace(/\s+/g, " ").trim().toLocaleLowerCase(
 
 /**
  * @typedef {{cel: string, nazwa?: string, grupa?: string, klucz?: string}} Dzialanie
- *   `cel`: okrzyk | zdolnosc | unik | parowanie | obrona | komenda | szybkaKomenda (cele efektu „ulga”);
- *   `nazwa`: nazwa pozycji listy akcji albo Komendy; `grupa`: grupa pozycji listy akcji (rules/zdolnosci.mjs);
+ *   `cel`: okrzyk | zdolnosc | akcja | unik | parowanie | obrona | komenda | szybkaKomenda (cele efektu „ulga”);
+ *   `nazwa`: nazwa pozycji listy akcji, podstawowej akcji (`akcja`: Ruch, Zasłona, Odskok…) albo Komendy; `grupa`: grupa pozycji listy akcji (rules/zdolnosci.mjs);
  *   ulga „zdolnosc” dotyczy tylko zdolności archetypów i typów (grupa „archetyp”), więc atut o tej samej nazwie
  *   (Prowokacja) jej nie dostaje; `klucz`: klucz licznika, gdy inny niż cel (Szybka Komenda liczy
  *   się osobno dla każdego towarzysza: „szybkaKomenda:<uuid>”)
@@ -34,23 +34,24 @@ const zArchetypu = c => c.cel !== "zdolnosc" || !c.grupa || c.grupa === "archety
 /** Klucz licznika, który sprawdza efekt przy tym działaniu: z nazwą efektu liczą się tylko działania o tej nazwie. */
 const kluczEfektu = (e, c) => e.nazwa ? `${c.cel}:${norm(e.nazwa)}` : (c.klucz || c.cel);
 
-/** Efekt pasuje do działania: ten sam cel i (gdy efekt ma nazwę) ta sama nazwa; „zdolnosc” zawsze z nazwą. */
-const pasuje = (e, c) => e.cel === c.cel && zArchetypu(c) && (e.nazwa ? norm(e.nazwa) === norm(c.nazwa) : e.cel !== "zdolnosc");
+/** Efekt pasuje do działania: ten sam cel i (gdy efekt ma nazwę) ta sama nazwa; „zdolnosc” i „akcja” zawsze z nazwą. */
+const pasuje = (e, c) => e.cel === c.cel && zArchetypu(c) && (e.nazwa ? norm(e.nazwa) === norm(c.nazwa) : !["zdolnosc", "akcja"].includes(e.cel));
 
 /**
  * Ulgi kosztu dla działania.
  * @param {object[]} efekty  efekty atutów postaci (efektyAtutow: z `zrodlo`)
  * @param {Dzialanie[]} co   czym jest działanie
  * @param {"akcja"|"reakcja"|"darmowa"} koszt  zwykły koszt
- * @param {(klucz: string, okres: string) => number} [ile]  ile takich działań już było w tej turze („tura”) albo
- *   rundzie („runda”); bez pamięci (poza walką) 0
+ * @param {(klucz: string, okres: string) => number} [ile]  ile takich działań już było w tej turze („tura”), rundzie
+ *   („runda”) albo walce („walka”); bez pamięci (poza walką) 0
  * @param {(warunek: object, przed: string[]) => boolean} [warunek]  warunek pamięci (rules/pamiec.mjs → warunekPamieci);
  *   ulga z `gdy` (Przygotowanie Pieśni: `gdy: poPrzygotowaniu`) działa sama, gdy warunek jest spełniony, a od tej chwili
  *   nie było jeszcze tego działania (`przed`: klucz działania)
- * @returns {{zrodlo: string, opis: string, koszt: string, warunkowa: boolean, wykorzystana: boolean, auto: boolean}[]}
+ * @returns {{zrodlo: string, opis: string, koszt: string, warunkowa: boolean, wykorzystana: boolean, auto: boolean, pytaj: boolean}[]}
  *   `koszt`: koszt po zmianie; `warunkowa`: gracz zaznacza sam (`zawsze: false` albo zamiana na Reakcję, czyli wybór);
  *   `wykorzystana`: okres już minął dla tego działania (np. to drugi Okrzyk w turze); `auto`: zaznaczona od razu
- *   (najwyżej jedna: pierwsza darmowa, potem pierwsza za Reakcję). Najpierw darmowe.
+ *   (najwyżej jedna: pierwsza darmowa, potem pierwsza za Reakcję); `pytaj`: zaznaczona sama, ale działanie bez rzutu
+ *   i tak pyta o koszt (warunek z `pytaj`, WARUNKI_GDY). Najpierw darmowe.
  */
 export function ulgiKosztu(efekty = [], co = [], koszt = "akcja", ile = () => 0, warunek = () => false) {
   const wynik = [];
@@ -67,8 +68,10 @@ export function ulgiKosztu(efekty = [], co = [], koszt = "akcja", ile = () => 0,
     }
     const wPamieci = WARUNKI_GDY[e.gdy]?.pamiec;
     const spelniony = e.zawsze === false && !!wPamieci && !!warunek(wPamieci, [kluczEfektu(e, c)]);
+    // Warunek z `pytaj` (po nokaucie): bez spełnionego warunku ulgi nie ma, a ze spełnionym działanie pyta o koszt.
+    if (e.zawsze === false && wPamieci?.pytaj && !spelniony) continue;
     wynik.push({ zrodlo: e.zrodlo ?? "", opis: e.opis ?? "", koszt: k.na, warunkowa: (e.zawsze === false && !spelniony) || k.na === "reakcja",
-      wykorzystana, auto: false });
+      wykorzystana, auto: false, pytaj: !!(wPamieci?.pytaj && spelniony) });
   }
   wynik.sort((a, b) => (a.koszt === "darmowa" ? 0 : 1) - (b.koszt === "darmowa" ? 0 : 1));
   const auto = wynik.find(u => !u.warunkowa && !u.wykorzystana);

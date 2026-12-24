@@ -25,14 +25,15 @@ const html = () => new f.HTMLField({ required: true, blank: true, initial: "" })
  * `silaUnieruchomienia`: przy stanie Unieruchomienie skąd jego Siła (config.SILA_UNIERUCHOMIENIA, „” = Siła unieruchamiającego).
  * `mnoznik`: koszt rozwoju atrybutu (rodzaj „kosztRozwoju”) jako mnoznik × nowy poziom (0 = zwykły).
  * `umiejetnosc`, `nazwaBroni`: inna umiejętność zamiast zwykłej (rodzaj „zamianaUmiejetnosci”) i fragment nazwy broni,
- * przy której działa (`rodzajBroni` też zawęża tę zamianę).
+ * przy której działa (`rodzajBroni` też zawęża tę zamianę). `wOkrzyku`: ta zamiana tylko w oknie Okrzyku, nie w zwykłym
+ * teście (Prawdziwy Muzyk, Rozdwojony Język).
  */
 const efekty = () => new f.ArrayField(new f.SchemaField({
   rodzaj: tekst("pula"), cel: tekst("atak"), wartosc: liczba(1),
   naPoziom: tekst(), typ: tekst(), zawsze: new f.BooleanField({ initial: true }),
   nazwa: tekst(), opis: tekst(), atrybut: tekst(), atak: tekst(), zaKazde: tekst(), coIle: liczba(1, { min: 1 }),
   prog: liczba(0, { min: 0 }), rodzajBroni: tekst(), coIlePrzebic: liczba(0, { min: 0 }), mnoznik: liczba(0, { min: 0 }),
-  umiejetnosc: tekst(), nazwaBroni: tekst(),
+  umiejetnosc: tekst(), nazwaBroni: tekst(), wOkrzyku: new f.BooleanField({ initial: false }),
   silaUnieruchomienia: tekst(), // „stan” z celem „unieruchomienie”: skąd Siła Unieruchomienia (config.SILA_UNIERUCHOMIENIA)
   zasob: tekst(), // „darmowe”: co wydaje użycie (config.ZASOBY)
   koszt: tekst(), // „komenda”: co płaci właściciel (config.KOSZTY_KOMENDY, pusty = akcja); „ulga”: co się zmienia (config.KOSZTY_ULGI)

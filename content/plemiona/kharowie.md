@@ -17,6 +17,18 @@ premie:
     nazwa: "Zbójecka Gęba: napad albo ucieczka"
     wartosc: 2
 ekwipunek: ["Czekota"]
+efekty:
+  # Napad: pierwszy Ruch w walce bez Akcji (sam, przy przycisku „Ruch” na liście akcji).
+  - ulga: akcja
+    nazwa: Ruch
+    koszt: bezAkcji
+    okres: walka
+  # Napad: po przeciwniku, który stracił przytomność od twojego ataku, następny Ruch też bez Akcji.
+  - ulga: akcja
+    nazwa: Ruch
+    koszt: bezAkcji
+    zawsze: false
+    gdy: poNokaucie
 ---
 Kharowie to plemię zamieszkujące góry na południowym krańcu Panleorii. Ziemie Kharów na zachodzie graniczą z Zębami, a od wschodu ze Spalonym Morzem. Kraj Kharów został przyłączony do Panleorii jako ostatni, na mocy hołdu lennego złożonego Casmirowi przez księcia Kharu – Dratwę XVI Uległego. Dlatego Kharowie ze wszystkich plemion Panleorii najmocniej czują swoją odrębność, a ich język najbardziej różni się od języków pozostałych panleorskich plemion.
 
@@ -54,4 +66,4 @@ Aby stać się dorosłym, Khar musi pójść na tołhaj – a więc sprawdzić s
 
 Wiesz, kiedy wejść do Walki i kiedy z niej wyjść. Pierwsza akcja Ruchu w każdej walce nie zużywa akcji. Raz na walkę możesz aktywować tę zdolność ponownie (znów możesz wykonać darmową akcję Ruchu), gdy po twoim ataku przeciwnik straci przytomność.
 
-*W Foundry: system tego nie liczy. Pierwszą akcję Ruchu w walce wykonaj przyciskiem „Ruch” i oddaj sobie Akcję na karcie (pole Akcje w zakładce Bitwa). Gdy przeciwnik straci przytomność po twoim ataku, raz na walkę zrób tak jeszcze raz.*
+*W Foundry: pierwszą akcję Ruchu w walce wykonaj przyciskiem „Ruch” na liście akcji. Nie zużyje ona Akcji, a żeton przesuń sam. Gdy przeciwnik straci przytomność od twojego ataku, następny Ruch z listy też nie zużyje Akcji. Wtedy system zapyta o koszt z zaznaczoną pozycją „Kharowie: Darmowa”. Zasady pozwalają na to raz na walkę, więc przy kolejnym takim przeciwniku w tej walce wybierz zwykły koszt.*

@@ -188,8 +188,9 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     return wynik;
   }
 
-  // Inny koszt z efektu „ulga” (Błyskawiczna Pomoc, Wieczny Zamęt…): sam albo do wyboru w oknie.
-  const co = [{ cel: "zdolnosc", nazwa: z.nazwa, grupa: z.grupa }];
+  // Inny koszt z efektu „ulga” (Błyskawiczna Pomoc, Wieczny Zamęt…): sam albo do wyboru w oknie. Podstawowa akcja
+  // (Ruch, Zasłona, Interakcja…) to też „akcja” o swojej nazwie (Napad: pierwszy Ruch w walce bez Akcji).
+  const co = [{ cel: "zdolnosc", nazwa: z.nazwa, grupa: z.grupa }, ...(z.grupa === "podstawowe" ? [{ cel: "akcja", nazwa: z.nazwa }] : [])];
   let ulga = "";
   if ((rodzaj === "akcja" || rodzaj === "reakcja") && !BEZ_ULG.includes(z.wywolanie)) {
     const wybrany = await wybierzKoszt(aktor, co, rodzaj, { szybki });
@@ -267,7 +268,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     // Boom! (Saper): wybór Miny postaci na scenie i karta wybuchu (walka/obszary-petardy.mjs).
     case "boom": return zapisz(await boom(aktor, z, rodzaj, { szybki }));
     case "unik": case "parowanie": return rzutObrony(aktor, z.wywolanie, { szybki });
-    case "odskok": return testStatystyki(aktor, "odskok", { szybki });
+    // Odskok płaci Reakcję po rzucie; ulgi (Czmychnięcie, Trofeum z Jelenia) to pozycje kosztu w oknie rzutu.
+    case "odskok": return testStatystyki(aktor, "odskok", { szybki, ulgi: co.filter(c => c.cel === "akcja") });
     // Preparat w walce (Podpalona Broń, Tatuaż Mazari): wybór receptury i efekt na postaci.
     case "preparat": return item && zapisz(await uzyjPreparatu(aktor, item, { koszt: rodzaj, szybki }));
     case "wyzwolenie":

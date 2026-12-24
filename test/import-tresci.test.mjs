@@ -564,15 +564,19 @@ test("inny koszt działania (ulga) i darmowy Okrzyk wracają z Foundry bez zmian
   const ulga = e => efekt({ rodzaj: "ulga", cel: "okrzyk", wartosc: 1, koszt: "darmowa", okres: "", coIle: 1, ...e });
   const efekty = [ulga({ okres: "tura", coIle: 3 }), ulga({ cel: "zdolnosc", nazwa: "Pieśń", zawsze: false, opis: "Po Przygotowaniu.", gdy: "flanka" }),
     ulga({ cel: "komenda", koszt: "bezReakcji", okres: "runda" }),
-    efekt({ rodzaj: "darmowe", cel: "okrzykReakcja", wartosc: 1, umiejetnosc: "perswazja" })];
+    efekt({ rodzaj: "darmowe", cel: "okrzykReakcja", wartosc: 1, umiejetnosc: "perswazja" }),
+    ulga({ cel: "akcja", nazwa: "Ruch", koszt: "bezAkcji", okres: "walka" }),
+    ulga({ cel: "akcja", nazwa: "Ruch", koszt: "bezAkcji", zawsze: false, gdy: "poNokaucie" })];
   const atut = { name: "Melodia", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 10, efekty, czasowy: czasowy() } };
   assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
   const tresc = fs.readFileSync(path.join(dir, "atuty/melodia.md"), "utf8");
   assert.match(tresc, /- ulga: okrzyk\n\s+koszt: darmowa\n\s+okres: tura\n\s+coIle: 3/);
-  assert.doesNotMatch(tresc, /wartosc|gdy/);
+  assert.doesNotMatch(tresc, /wartosc|gdy: flanka/);
   assert.deepEqual(czytaj(dir, "atuty/melodia.md").system.efekty.map(e => [e.rodzaj, e.cel, e.nazwa, e.koszt ?? "", e.okres ?? "", e.coIle ?? 1, e.zawsze, e.umiejetnosc ?? ""]),
     [["ulga", "okrzyk", "", "darmowa", "tura", 3, true, ""], ["ulga", "zdolnosc", "Pieśń", "darmowa", "", 1, false, ""],
-      ["ulga", "komenda", "", "bezReakcji", "runda", 1, true, ""], ["darmowe", "okrzykReakcja", "", "", "", 1, true, "perswazja"]]);
+      ["ulga", "komenda", "", "bezReakcji", "runda", 1, true, ""], ["darmowe", "okrzykReakcja", "", "", "", 1, true, "perswazja"],
+      ["ulga", "akcja", "Ruch", "bezAkcji", "walka", 1, true, ""], ["ulga", "akcja", "Ruch", "bezAkcji", "", 1, false, ""]]);
+  assert.equal(czytaj(dir, "atuty/melodia.md").system.efekty[5].gdy, "poNokaucie");
   const plik = e => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e] }, opis: "" });
   assert.throws(() => plik({ ulga: "okrzyk" }), /podaj „koszt”/);
   assert.throws(() => plik({ ulga: "okrzyk", koszt: "akcja" }), /koszt/);
@@ -580,7 +584,8 @@ test("inny koszt działania (ulga) i darmowy Okrzyk wracają z Foundry bez zmian
   assert.throws(() => plik({ ulga: "unik", koszt: "darmowa", nazwa: "X" }), /„nazwa” działa tylko/);
   assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", wartosc: 1 }), /„ulga” nie ma liczby/);
   assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", coIle: 3 }), /„coIle” przy „ulga” działa tylko z „okres”/);
-  assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", okres: "walka" }), /okres/);
+  assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", okres: "dzien" }), /okres/);
+  assert.throws(() => plik({ ulga: "akcja", koszt: "bezAkcji" }), /przy „ulga: akcja” podaj „nazwa”/);
   assert.throws(() => plik({ ulga: "okrzyk", koszt: "darmowa", zawsze: false, gdy: "szal" }), /przy „ulga” działa tylko warunek pamięci walki/);
   assert.equal(plik({ ulga: "okrzyk", koszt: "darmowa", zawsze: false, gdy: "poPrzygotowaniu" }).system.efekty[0].gdy, "poPrzygotowaniu");
   assert.throws(() => plik({ pula: "atak", okres: "tura" }), /„okres” działa tylko przy „ulga”/);
@@ -618,11 +623,13 @@ test("inna umiejętność zamiast zwykłej wraca z Foundry bez zmian; błędy w 
   const dir = katalog(t);
   const efekty = [efekt({ rodzaj: "zamianaUmiejetnosci", cel: "bronLekka", umiejetnosc: "bronCiezka", nazwaBroni: "Szabla", rodzajBroni: "" }),
     efekt({ rodzaj: "zamianaUmiejetnosci", cel: "atak", umiejetnosc: "alchemia", rodzajBroni: "palna", nazwaBroni: "" }),
-    efekt({ rodzaj: "zamianaUmiejetnosci", cel: "blef", umiejetnosc: "wystepy", zawsze: false, rodzajBroni: "", nazwaBroni: "" })];
+    efekt({ rodzaj: "zamianaUmiejetnosci", cel: "blef", umiejetnosc: "wystepy", zawsze: false, rodzajBroni: "", nazwaBroni: "" }),
+    efekt({ rodzaj: "zamianaUmiejetnosci", cel: "perswazja", umiejetnosc: "wystepy", rodzajBroni: "", nazwaBroni: "", wOkrzyku: true })];
   const atut = { name: "Fechmistrz", type: "cecha", system: { opis: "", rodzaj: "bojowa", koszt: 30, efekty, czasowy: czasowy() } };
   assert.deepEqual(importuj(eksport(atut), { tresc: dir }).bledy, []);
   assert.deepEqual(czytaj(dir, "atuty/fechmistrz.md").system.efekty.map(e => [e.cel, e.umiejetnosc, e.rodzajBroni ?? "", e.nazwaBroni ?? "", e.zawsze]),
-    [["bronLekka", "bronCiezka", "", "Szabla", true], ["atak", "alchemia", "palna", "", true], ["blef", "wystepy", "", "", false]]);
+    [["bronLekka", "bronCiezka", "", "Szabla", true], ["atak", "alchemia", "palna", "", true], ["blef", "wystepy", "", "", false], ["perswazja", "wystepy", "", "", true]]);
+  assert.deepEqual(czytaj(dir, "atuty/fechmistrz.md").system.efekty.map(e => !!e.wOkrzyku), [false, false, false, true]);
   const plik = e => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [e] }, opis: "" });
   assert.throws(() => plik({ zamianaUmiejetnosci: "blef" }), /podaj „umiejetnosc”/);
   assert.throws(() => plik({ zamianaUmiejetnosci: "blef", umiejetnosc: "blef" }), /musi być inna/);
@@ -630,6 +637,8 @@ test("inna umiejętność zamiast zwykłej wraca z Foundry bez zmian; błędy w 
   assert.throws(() => plik({ zamianaUmiejetnosci: "atak", umiejetnosc: "alchemia" }), /podaj „rodzajBroni” albo „nazwaBroni”/);
   assert.throws(() => plik({ zamianaUmiejetnosci: "blef", umiejetnosc: "wystepy", wartosc: 2 }), /nie ma liczby/);
   assert.throws(() => plik({ pula: "atak", umiejetnosc: "blef" }), /„umiejetnosc” działa tylko przy „zamianaUmiejetnosci”/);
+  assert.throws(() => plik({ pula: "atak", wOkrzyku: true }), /„wOkrzyku” działa tylko przy „zamianaUmiejetnosci”/);
+  assert.throws(() => plik({ zamianaUmiejetnosci: "bronLekka", umiejetnosc: "wystepy", rodzajBroni: "palna", wOkrzyku: true }), /nie łączy się z bronią/);
   assert.throws(() => plik({ statystyka: "pancerz", rodzajBroni: "palna" }), /„rodzajBroni” działa tylko przy „stan”, „pula”/);
 });
 

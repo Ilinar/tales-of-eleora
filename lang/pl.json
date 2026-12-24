@@ -942,6 +942,8 @@
       "wybierz": "Okrzyk",
       "rzuc": "Rzuć",
       "brakNaKarcie": "Postać nie ma żadnego Okrzyku. Dodaj Okrzyk na karcie postaci (zakładka Bitwa).",
+      "zaDuzoCelow": "Zaznaczonych celów: {ile}, a Okrzyk może mieć najwyżej {limit}.",
+      "pozaZasiegiem": "Dalej niż {zasieg} m: {cele}.",
       "przebicia": "Liczy przebicia",
       "przebiciaOpis": "W teście spornym efekt rośnie z przebić każdego celu (ile sukcesów więcej od jego Hartu), co tyle przebić, ile podaje pole Wymagane sukcesy (0 lub 1: każde przebicie). Bez celu liczbę wpisujesz przy Nałóż.",
       "przebiciaCelu": "Przebicia",
@@ -1090,6 +1092,7 @@
         "celCelowanie": "Gdy masz na celu ataku znacznik Celowania",
         "zaslona": "Gdy użyłeś Zasłony (do początku twojej następnej tury)",
         "poPrzygotowaniu": "Po Przygotowaniu w tej turze",
+        "poNokaucie": "Po przeciwniku, który stracił przytomność od twojego ataku",
         "przygotowanieWRundzie": "Po Przygotowaniu w tej rundzie",
         "pierwszyAtakPoPrzygotowaniu": "Pierwszy Atak po Przygotowaniu w tej turze",
         "pierwszyOkrzykPoPrzygotowaniu": "Pierwszy Okrzyk po Przygotowaniu w tej turze",
@@ -1279,7 +1282,7 @@
         "zaklecieOpis": "Efekt działa tylko przy zaklęciu o tej nazwie (wielkość liter nie ma znaczenia). Puste pole: każde zaklęcie."
       },
       "celUlgi": {
-        "okrzyk": "Okrzyk", "zdolnosc": "Zdolność z listy akcji (po nazwie)", "unik": "Unik", "parowanie": "Parowanie",
+        "okrzyk": "Okrzyk", "zdolnosc": "Zdolność z listy akcji (po nazwie)", "akcja": "Podstawowa akcja (po nazwie, np. Ruch)", "unik": "Unik", "parowanie": "Parowanie",
         "obrona": "Reakcja Obronna (Unik albo Parowanie)", "komenda": "Komenda (każda albo po nazwie)",
         "szybkaKomenda": "Szybka Komenda (za Reakcję, osobno dla każdego towarzysza)"
       },
@@ -1288,7 +1291,7 @@
       "kosztUlgi": { "reakcja": "Reakcja zamiast Akcji", "darmowa": "darmowe", "bezAkcji": "bez Akcji", "bezReakcji": "bez Reakcji" },
       "okresEtykieta": "Kiedy",
       "okresOpis": "Za każdym razem albo tylko przy pierwszym takim działaniu w turze lub rundzie (z polem „co” przy co N-tym). System liczy działania w pamięci walki.",
-      "okres": { "zawsze": "za każdym razem", "tura": "pierwsze w turze", "runda": "pierwsze w rundzie" },
+      "okres": { "zawsze": "za każdym razem", "tura": "pierwsze w turze", "runda": "pierwsze w rundzie", "walka": "pierwsze w walce" },
       "coIleUlgi": "co",
       "coIleUlgiOpis": "Co które działanie w okresie, np. 3: co trzeci Okrzyk w turze. 1: tylko pierwsze.",
       "nazwaUlgi": { "zdolnosc": "Nazwa zdolności z listy akcji", "komenda": "Nazwa Komendy (pusta: każda)" },
@@ -1343,6 +1346,8 @@
       "rodzajBroniZamiany": "Tylko przy ataku bronią tego rodzaju. Przy innej broni i w zwykłym teście zamiany nie ma w oknie.",
       "nazwaBroni": "nazwa broni",
       "nazwaBroniOpis": "Tylko przy ataku bronią, której nazwa zawiera ten tekst (np. Szabla). Puste: każda broń.",
+      "wOkrzyku": "tylko w Okrzyku",
+      "wOkrzykuOpis": "Zamiana pojawia się tylko w oknie Okrzyku, a nie w zwykłych testach tej umiejętności.",
       "zamianaUmiejetnosciOpis": "rzut: {atrybut} + {umiejetnosc}",
       "atakOpis": "Przy jakim ataku działa efekt",
       "atakReakcji": { "brak": "zwykła reakcja", "okazyjny": "Atak Okazyjny", "wrecz": "Atak Wręcz za Reakcję", "dystans": "Atak Dystansowy za Reakcję", "opis": "Atak Okazyjny: przycisk otwiera okno ataku i zużywa Reakcję. Atak Wręcz albo Dystansowy za Reakcję: tak samo, ale atak nie liczy się jako Atak Okazyjny, a okno wyboru broni pokazuje tylko broń tego rodzaju." },
@@ -1370,7 +1375,7 @@
         "nowaUmiejetnosc": "Nauka nowej umiejętności (od zera)",
         "okrzyk": "Okrzyki", "magia": "Testy Magii (okno zaklęcia)", "okrzykWzmocnienie": "Okrzyki (mniej sukcesów na wzmocnienie)", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)",
         "heroizmSesji": "Kości Heroizmu na sesję poza limitem", "brawura": "Kości Brawury",
-        "ciezarPancerza": "Ciężar każdego założonego pancerza (ujemna wartość zmniejsza)", "zasiegDystansowy": "Zasięg broni dystansowej (metry)", "zasiegWrecz": "Zasięg broni białej (metry)", "koncentracja": "Koncentracja",
+        "ciezarPancerza": "Ciężar każdego założonego pancerza (ujemna wartość zmniejsza)", "zasiegDystansowy": "Zasięg broni dystansowej (metry)", "zasiegWrecz": "Zasięg broni białej (metry)", "zasiegOkrzyku": "Zasięg Okrzyków (metry ponad 3)", "celeOkrzyku": "Cele jednego Okrzyku (ponad 1)", "koncentracja": "Koncentracja",
         "obszarPylu": "Obszar Pyłu (metry)", "obszarOliwy": "Obszar Oliwy (metry)", "strefyPetardy": "Każda strefa Petardy (metry)", "czasPylu": "Czas Pyłu (tury)", "czasOliwy": "Czas Oliwy (tury)",
         "bezKary": "Bez kary za Ciemność", "mniejszaKara": "Mniejsza kara za Ciemność (o tyle)",
         "pelneCelowanie": "Celowanie (3 znaczniki)", "szal": "Szał", "leczenie": "Leczenie (2 Zdrowia)", "zaciecie": "Próg Zacięcia broni palnej (niższy o)"

@@ -21,6 +21,13 @@ czasowy:
       - stan: zmeczenie
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
+  # Poziom 4 – Czmychnięcie: po udanym Uniku Odskok bez Reakcji (pozycja do zaznaczenia w oknie Odskoku).
+  - ulga: akcja
+    nazwa: Odskok
+    koszt: bezReakcji
+    zawsze: false
+    opis: Po udanym Uniku.
+    odPoziomu: 4
   # Poziom 1 – Podstępny Atak: +1 obrażenie przy ataku z Zaskoczenia (zaznacza się samo przy Zaskoczonym celu).
   - bron: obrazenia
     wartosc: 1
@@ -64,7 +71,7 @@ Jeśli przeciwnik w twoim zasięgu został trafiony przez postać tworzącą z t
 
 Zawsze gdy twój Unik się powiedzie, możesz natychmiast wykonać darmowy Odskok (reakcja Odskoku).
 
-*W Foundry: system tego nie liczy. Odskok wykonaj przyciskiem z listy reakcji i oddaj Reakcję na karcie (pole Reakcje).*
+*W Foundry: po udanym Uniku kliknij „Odskok” na liście reakcji i w oknie rzutu zaznacz pozycję „Czmychnięcie: Darmowa”: Odskok nie zużyje Reakcji.*
 
 ## Poziom 5 – Znienacka
 

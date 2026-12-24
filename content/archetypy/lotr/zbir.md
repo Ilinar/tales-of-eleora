@@ -4,6 +4,11 @@ nazwa: Zbir
 archetyp: Łotr
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
+  # Poziom 3 – Brudne Sztuczki: przycisk „Brudne Sztuczki” z listy reakcji bez Reakcji (sam).
+  - ulga: akcja
+    nazwa: Brudne Sztuczki
+    koszt: bezReakcji
+    odPoziomu: 3
   # Poziom 10 – Wir Pięści: pierwszy Grad Ciosów w turze bez Reakcji (pozycja kosztu w oknie ataku).
   - ulga: zdolnosc
     nazwa: Grad Ciosów
@@ -52,7 +57,7 @@ Zawsze gdy wykonujesz akcję Ruchu, możesz wykonać darmowy Atak traktowany jak
 
 Nie musisz wykonywać reakcji, aby wykonać Brudne Sztuczki – zawsze gdy wykonujesz atak bez broni, możesz zdecydować, że będzie Brudną Sztuczką.
 
-*W Foundry: system tego nie liczy. Przed takim atakiem możesz kliknąć „Brudne Sztuczki” na liście reakcji i oddać Reakcję na karcie (pole Reakcje): wtedy Kombinacja zaznaczy się sama.*
+*W Foundry: przed atakiem bez broni kliknij „Brudne Sztuczki” na liście reakcji. Przycisk nie zużyje Reakcji, a Kombinacja zaznaczy się sama.*
 
 ## Poziom 4 – Garda
 

@@ -72,7 +72,7 @@ function efektDoPliku(e, { cecha = false } = {}) {
   if (["darmowe", "komenda"].includes(rodzaj) && e.nazwa) w.nazwa = e.nazwa;
   // Inny koszt działania: nazwa zdolności albo Komendy, z czego na co, okres i co które działanie.
   if (rodzaj === "ulga") {
-    if (["zdolnosc", "komenda"].includes(e.cel) && e.nazwa) w.nazwa = e.nazwa;
+    if (["zdolnosc", "akcja", "komenda"].includes(e.cel) && e.nazwa) w.nazwa = e.nazwa;
     w.koszt = KOSZTY_ULGI[e.koszt] ? e.koszt : "darmowa";
     if (OKRESY_ULGI.includes(e.okres)) {
       w.okres = e.okres;
@@ -118,6 +118,7 @@ function efektDoPliku(e, { cecha = false } = {}) {
     w.umiejetnosc = e.umiejetnosc;
     if (e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
     if (e.nazwaBroni) w.nazwaBroni = e.nazwaBroni;
+    if (e.wOkrzyku) w.wOkrzyku = true;
   }
   // „zawsze: false” tylko tam, gdzie działa (stała premia: tylko w atucie); inaczej budowanie by go odrzuciło.
   if (e.zawsze === false && maZawsze(e, { cecha })) {

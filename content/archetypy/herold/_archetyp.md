@@ -3,6 +3,14 @@ typ: archetyp
 nazwa: Herold
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
+  # Poziom 1 – Doniosły Głos: Okrzyki sięgają 3 metry dalej (okno Okrzyku ostrzega o celach poza zasięgiem).
+  - statystyka: zasiegOkrzyku
+    wartosc: 3
+    odPoziomu: 1
+  # Poziom 8 – Dwa Słowa: Okrzyk może mieć 2 cele (okno Okrzyku ostrzega, gdy zaznaczysz więcej).
+  - limit: celeOkrzyku
+    wartosc: 1
+    odPoziomu: 8
   # Poziom 5 – Silny Krzyk: wzmocnienie okrzyku wymaga 2 sukcesów zamiast 3.
   - trudnosc: okrzyk
     wartosc: 1
@@ -34,7 +42,7 @@ czasowy:
 
 Twoje Okrzyki otrzymują dodatkowe 3 metry zasięgu.
 
-*W Foundry: zasięgu Okrzyków system nie mierzy. Licz zasięg sam, z tymi 3 metrami więcej.*
+*W Foundry: Okrzyk sięga 6 metrów zamiast 3. Gdy zaznaczony klawiszem T cel stoi dalej, okno Okrzyku wypisze go pod listą pozycji. Rzutu to nie blokuje. Bez żetonów na mapie licz zasięg sam.*
 
 ## Poziom 2 – Przybycie
 
@@ -76,7 +84,7 @@ Po użyciu Przygotowania otrzymasz 3 kostki do następnego Okrzyku.
 
 Od tej pory twoje okrzyki mogą mieć 2 cele.
 
-*W Foundry: przed rzutem Okrzyku zaznacz klawiszem T dwa cele. Karta w czacie ma przycisk „Nałóż” przy każdym z nich. System nie sprawdza, ile celów zaznaczyłeś.*
+*W Foundry: przed rzutem Okrzyku zaznacz klawiszem T dwa cele. Karta w czacie ma przycisk „Nałóż” przy każdym z nich. Gdy zaznaczysz więcej celów, okno Okrzyku ostrzeże o tym pod listą pozycji, ale rzutu nie zablokuje.*
 
 ## Poziom 9 – Wzrost Mocy
 

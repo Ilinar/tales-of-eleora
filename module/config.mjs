@@ -368,6 +368,12 @@ export const DARMOWE_DZIALANIA = {
 };
 
 /** Cele efektu „darmowe”, które kosztują Reakcję (pozycja w grupie reakcji, nie darmowych). */
+/**
+ * Okrzyk bez zdolności: zasięg w metrach i liczba celów (rules/okrzyki.mjs). Więcej dają `statystyka: zasiegOkrzyku`
+ * i `limit: celeOkrzyku`; okno Okrzyku tylko ostrzega.
+ */
+export const OKRZYK = { zasieg: 3, cele: 1 };
+
 export const DARMOWE_ZA_REAKCJE = ["oznaczenieReakcja", "okrzykReakcja", "preparatReakcja"];
 
 /** Rodzaje receptur, których preparat się rzuca (wymaga Ataku): nie ma ich na liście „Zawsze pod ręką”. */
@@ -444,8 +450,11 @@ export const KOSZTY_ULGI = {
   bezAkcji:   { z: ["akcja"], na: "darmowa" },
   bezReakcji: { z: ["reakcja"], na: "darmowa" }
 };
-/** Pole `okres` efektu „ulga”: działa samo przy pierwszym takim działaniu w turze albo w rundzie (z `coIle`: co które). */
-export const OKRESY_ULGI = ["tura", "runda"];
+/**
+ * Pole `okres` efektu „ulga”: działa samo przy pierwszym takim działaniu w turze, rundzie albo całej walce (z `coIle`:
+ * co które).
+ */
+export const OKRESY_ULGI = ["tura", "runda", "walka"];
 
 /**
  * Komendy Zwierzęcego Towarzysza (cel efektu „komenda”, walka/towarzysze.mjs): co robi przycisk na liście akcji
@@ -638,13 +647,14 @@ export const EFEKTY_ATUTOW = {
   // czyli okno zaklęcia (walka/magia.mjs), np. Siła Mgły.
   pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", "magia", "hart", "zwinnosc", "odskok", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
-    "splendor", "inicjatywa", "heroizmSesji", "brawura", "ciezarPancerza", "zasiegDystansowy", "zasiegWrecz", "koncentracja",
+    "splendor", "inicjatywa", "heroizmSesji", "brawura", "ciezarPancerza", "zasiegDystansowy", "zasiegWrecz", "zasiegOkrzyku", "koncentracja",
     // Obszary na mapie (OBSZARY): metry obszaru Pyłu i Oliwy, metry każdej strefy Petardy, tury Pyłu i Oliwy.
     ...CELE_OBSZAROW] },
   // Limit na turę (Akcje, Reakcje), limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3)
   // i `rozladowanie`: o tyle więcej punktów Mocy w jednym Rozładowaniu (Upust Emocji +2, Potężne Rozładowanie jeszcze
-  // +2; rules/emocje.mjs → limitRozladowania).
-  limit:      { cele: ["akcje", "reakcje", "celowanie", "rozladowanie"] },
+  // +2; rules/emocje.mjs → limitRozladowania). `celeOkrzyku`: cele jednego Okrzyku ponad 1; liczy się najwyższa wartość,
+  // nie suma (Dwa Słowa 1, Trzecia Komenda 2; rules/okrzyki.mjs → zasiegICeleOkrzyku).
+  limit:      { cele: ["akcje", "reakcje", "celowanie", "rozladowanie", "celeOkrzyku"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },
   // Mniej (wartość ujemna: więcej) otrzymanych obrażeń danego typu; Krwawienie i Podpalenie: obrażenia na koniec tury
   // (walka/walka.mjs → stanyNaKoniecTury), np. Utrata Nerki: krwawienie −1.
@@ -668,11 +678,12 @@ export const EFEKTY_ATUTOW = {
   darmowe:    { cele: Object.keys(DARMOWE_DZIALANIA) },
   // Inny koszt działania, które już jest (rules/ulgi.mjs): okno rzutu albo pytanie przed użyciem ma pozycję kosztu.
   // Cel: `okrzyk` (każdy Okrzyk), `zdolnosc` (pozycja listy akcji o nazwie z pola `nazwa`, np. Grad Ciosów), `unik`,
-  // `parowanie`, `obrona` (Unik albo Parowanie), `komenda` (każda albo o nazwie z `nazwa`), `szybkaKomenda` (Komenda
+  // `parowanie`, `obrona` (Unik albo Parowanie), `akcja` (podstawowa akcja z listy o nazwie z pola `nazwa`: Ruch, Zasłona,
+  // Brudne Sztuczki, Odskok, Interakcja), `komenda` (każda albo o nazwie z `nazwa`), `szybkaKomenda` (Komenda
   // za Reakcję, liczona osobno dla każdego towarzysza). `koszt` (KOSZTY_ULGI): co się zmienia. `okres` (OKRESY_ULGI):
   // działa samo przy pierwszym takim działaniu w turze albo rundzie, a z `coIle` przy co którymś (Swobodna Melodia);
   // bez okresu działa samo zawsze. `zawsze: false`: gracz zaznacza sam (warunek w `opis`). Bez liczby.
-  ulga:       { cele: ["okrzyk", "zdolnosc", "unik", "parowanie", "obrona", "komenda", "szybkaKomenda"] },
+  ulga:       { cele: ["okrzyk", "zdolnosc", "akcja", "unik", "parowanie", "obrona", "komenda", "szybkaKomenda"] },
   // Celowanie (rules/atuty.mjs → wierszeCelowaniaZAtutow): `oznaczenie` +kości przy ataku na Oznaczony cel (Wyraźny
   // Znak), `obrazenia`/`penetracja` +wartość za każdy poziom Celowania zużyty w ataku, `odpornosc`: Odporność celu
   // niższa o wartość za każdy taki poziom (Mordercza Celność; z `penetracja` tego samego źródła to jedna pozycja okna),
@@ -829,6 +840,11 @@ export const WARUNKI_GDY = {
   brudneSztuczkiWRundzie: { etykieta: "EL.Atut.gdy.brudneSztuczkiWRundzie", pamiec: { po: "uzycie:brudne sztuczki", okres: "runda" } },
   pierwszyAtakPoAnalizie: { etykieta: "EL.Atut.gdy.pierwszyAtakPoAnalizie", pamiec: { po: "uzycie:analiza", okres: "tura", przed: ["atak"] } },
   czwartyOkrzyk: { etykieta: "EL.Atut.gdy.czwartyOkrzyk", pamiec: { po: "okrzyk", okres: "tura", ile: 3 } },
+  // Przeciwnik stracił przytomność od ataku postaci w tej walce (zdarzenie „nokaut”, walka/pamiec.mjs → poTrafieniu). Przy
+  // „ulga” działa raz po każdym takim nokaucie: do następnego tańszego działania (Napad, Odruch). `pytaj`: ulga z tym
+  // warunkiem jest tylko wtedy, gdy warunek jest spełniony, a wtedy działanie pyta o koszt z nią zaznaczoną (zasada daje
+  // ją raz na walkę, więc przy kolejnym nokaucie gracz wybiera zwykły koszt; rules/ulgi.mjs → ulgiKosztu).
+  poNokaucie: { etykieta: "EL.Atut.gdy.poNokaucie", pamiec: { po: "nokaut", okres: "walka", pytaj: true } },
   // Położenie żetonów na mapie (rules/polozenie.mjs, walka/polozenie.mjs): okno rzutu sprawdza je samo, gdy postać
   // (i cel) mają żetony na bieżącej scenie; bez mapy pozycja zostaje do zaznaczenia. Działa tylko przy efektach okna
   // rzutu (maGdyPolozenia). `cel`: położenie wobec pierwszego celu ataku (tylko okno ataku).

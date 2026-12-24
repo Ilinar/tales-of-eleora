@@ -172,6 +172,23 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Zdolności typów
 
+- **Napad i Odruch po nokaucie**: darmowy Ruch (Napad) albo darmowa Interakcja (Odruch) wraca po każdym przeciwniku,
+  który stracił przytomność od ataku postaci, a nie tylko raz na walkę. Wtedy system pyta o koszt z darmową pozycją
+  zaznaczoną, więc przy kolejnym razie gracz wybiera zwykły koszt; bez nokautu nie pyta. Inna możliwość: osobny
+  licznik „raz na walkę”. Zmiana: `pytaj` w `WARUNKI_GDY.poNokaucie` (`module/config.mjs`) i `ulgiKosztu`
+  w `module/rules/ulgi.mjs`.
+- **Odruch**: darmowa jest pierwsza Interakcja z listy akcji w walce; preparat rzucany przyciskiem „Rzuć” (Pył,
+  Petarda, Oliwa) gracz rozlicza sam. Inna możliwość: ta sama ulga przy „Rzuć”. Zmiana: `content/plemiona/mazowie.md`,
+  `rzeczniacy.md` i `rzucPreparat` w `module/walka/preparaty.mjs`.
+- **Trofeum z Jelenia**: do „pierwszego Odskoku w walce” liczy się każdy Odskok, także ten, przy którym gracz odznaczył
+  darmową pozycję. Inna możliwość: liczyć tylko darmowe. Zmiana: `ulgiKosztu` w `module/rules/ulgi.mjs`.
+- **Szybka Zasłona**: zamiast osobnego przycisku każde kliknięcie „Zasłona” u Zbrojnego od 7 poziomu pyta o koszt
+  z pozycją „Szybka Zasłona: Reakcja”. Odskok z zakładki Bitwa karty nie ma pozycji kosztu, ma je tylko Odskok z listy
+  reakcji. Zmiana: `#testStatystyki` w `module/apps/arkusz-postaci.mjs`.
+- **Limit celów i zasięg Okrzyku**: liczy się najwyższy limit celów (Trzecia Komenda daje 3, a nie 1+1+1). Okno
+  Okrzyku tylko ostrzega: przy zbyt wielu zaznaczonych celach i przy celu dalej niż zasięg (liczba pól razy metry na
+  pole); bez mapy i przy Pieśni nie ostrzega. Inna możliwość: sumowanie limitów. Zmiana: `zasiegICeleOkrzyku`
+  w `module/rules/okrzyki.mjs` i `wskazaneDalejNiz` w `module/walka/polozenie.mjs`.
 - **Przyjęcie**: Zasłona przeciw jednej postaci liczy się jak kolejna Zasłona w tej turze (bez innych Zasłon pełna
   wartość, po nich podstawa plus reszta) i zapisuje się w pamięci walki jak Zasłona, więc działają atuty „po
   Zasłonie”. Drugie użycie w turze zmienia wskazaną postać. Inna możliwość: zawsze pełna wartość, lista kilku postaci.

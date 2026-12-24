@@ -828,11 +828,11 @@ ostrzega, gdy zaznaczonych celów jest więcej niż limit albo cel stoi dalej ni
 z `module/rules/polozenie.mjs`); niczego nie blokuje, a „Nałóż” dalej trafia w zaznaczone żetony. Nowe pole efektu
 `wOkrzyku: true` przy `zamianaUmiejetnosci` pokazuje zamianę tylko w oknie Okrzyku, a nie w zwykłych testach. Mały.
 
-- [ ] Herold, poziom 1 – Doniosły Głos (`content/archetypy/herold/_archetyp.md`)
-- [ ] Herold, poziom 8 – Dwa Słowa (`content/archetypy/herold/_archetyp.md`)
-- [ ] Herold/Dowódca, poziom 10 – Trzecia Komenda (`content/archetypy/herold/dowodca.md`)
-- [ ] Herold/Minstrel, poziom 1 – Prawdziwy Muzyk (`content/archetypy/herold/minstrel.md`)
-- [ ] Herold/Wichrzyciel, poziom 1 – Rozdwojony Język (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Herold, poziom 1 – Doniosły Głos (`content/archetypy/herold/_archetyp.md`)
+- [x] Herold, poziom 8 – Dwa Słowa (`content/archetypy/herold/_archetyp.md`)
+- [x] Herold/Dowódca, poziom 10 – Trzecia Komenda (`content/archetypy/herold/dowodca.md`)
+- [x] Herold/Minstrel, poziom 1 – Prawdziwy Muzyk (`content/archetypy/herold/minstrel.md`)
+- [x] Herold/Wichrzyciel, poziom 1 – Rozdwojony Język (`content/archetypy/herold/wichrzyciel.md`)
 
 ### 4.10f Ulga dla akcji podstawowych
 
@@ -844,16 +844,16 @@ Odskok, który dziś nie pyta o koszt (`BEZ_ULG`), dostaje pozycje kosztu w okni
 z `gdy: poNokaucie`, Odruch tak samo przy Interakcji, a Szybka Zasłona zamiast przycisku darmowej Zasłony dostaje
 Zasłonę za Reakcję w pytaniu o koszt. Mały do średniego.
 
-- [ ] Herold/Wichrzyciel, poziom 9 – Zawsze w Ruchu (`content/archetypy/herold/wichrzyciel.md`)
-- [ ] Plemię Kharowie – Napad (`content/plemiona/kharowie.md`)
-- [ ] Plemię Rzeczniacy, pochodzenie – Napad (Khar) (`content/plemiona/rzeczniacy.md`)
-- [ ] Plemię Mazowie – Odruch (`content/plemiona/mazowie.md`)
-- [ ] Plemię Rzeczniacy, pochodzenie – Odruch (Mazar) (`content/plemiona/rzeczniacy.md`)
-- [ ] Łotr/Zbir, poziom 3 – Brudne Sztuczki (`content/archetypy/lotr/zbir.md`)
-- [ ] Alchemik/Mazari, Droga Baran, poziom 3 – Barania Szarża (`content/archetypy/alchemik/mazari.md`)
-- [ ] Wojownik/Zbrojny, poziom 7 – Szybka Zasłona (`content/archetypy/wojownik/zbrojny.md`)
-- [ ] Łotr/Rzezimieszek, poziom 4 – Czmychnięcie (`content/archetypy/lotr/rzezimieszek.md`)
-- [ ] Przedmiot – Trofeum z Jelenia (`content/przedmioty/trofeum-z-jelenia.md`)
+- [x] Herold/Wichrzyciel, poziom 9 – Zawsze w Ruchu (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Plemię Kharowie – Napad (`content/plemiona/kharowie.md`)
+- [x] Plemię Rzeczniacy, pochodzenie – Napad (Khar) (`content/plemiona/rzeczniacy.md`)
+- [x] Plemię Mazowie – Odruch (`content/plemiona/mazowie.md`)
+- [x] Plemię Rzeczniacy, pochodzenie – Odruch (Mazar) (`content/plemiona/rzeczniacy.md`)
+- [x] Łotr/Zbir, poziom 3 – Brudne Sztuczki (`content/archetypy/lotr/zbir.md`)
+- [x] Alchemik/Mazari, Droga Baran, poziom 3 – Barania Szarża (`content/archetypy/alchemik/mazari.md`)
+- [x] Wojownik/Zbrojny, poziom 7 – Szybka Zasłona (`content/archetypy/wojownik/zbrojny.md`)
+- [x] Łotr/Rzezimieszek, poziom 4 – Czmychnięcie (`content/archetypy/lotr/rzezimieszek.md`)
+- [x] Przedmiot – Trofeum z Jelenia (`content/przedmioty/trofeum-z-jelenia.md`)
 
 ### 4.10g Darmowe działania z plemienia: Dziki Ruch
 
@@ -1092,8 +1092,6 @@ wpis mówi. Po 4.10i usuń tam wpis „Karcenie (Psubrat) zostaje opisem”, po 
 po 4.10p wpis „Wzrost Mocy” (z Treningiem Bojowym), a po 4.10q popraw w części „Partie etapów 1–4” zdanie
 „Zatrucia z preparatu system nie nalicza sam”.
 
-- (4.10f) **Napad i Odruch po nokaucie**: darmowe działanie wraca po każdym przeciwniku, który stracił przytomność od ataku postaci, a nie tylko raz na walkę; przy kolejnym razie gracz sam odznacza pozycję. Inna możliwość: osobny licznik „raz na walkę”. Zmiana: warunek `poNokaucie` w `WARUNKI_GDY`, `module/config.mjs`.
-- (4.10f) **Odruch**: darmowa jest pierwsza Interakcja w walce; preparat rzucany (Pył, Petarda) gracz rozlicza sam. Inna możliwość: ta sama ulga także przy „Rzuć” w panelu Alchemii. Zmiana: `content/plemiona/mazowie.md`, `rzeczniacy.md` i `rzucPreparat` w `module/walka/preparaty.mjs`.
 - (4.10g) **Dziki Ruch**: znacznik Wyczerpania to 1 poziom Zmęczenia w jednym efekcie; każde użycie dodaje poziom i odnawia czas do końca następnej tury postaci, a na końcu znikają wszystkie poziomy naraz; liczą się do omdlenia przy 5 Zmęczenia. Inna możliwość: osobny licznik bez skutków Zmęczenia. Zmiana: darmowe działanie `akcjaZaReakcje`.
 - (4.10h) **Mistrzowska Szermierka i Zmysł Zabójcy**: przeciwnik to wrogi uczestnik walki albo wrogi żeton sceny według nastawienia żetonu; zasięgu wzroku system nie sprawdza. Postrach Bitwy oddaje Reakcję sam. Inna możliwość: tylko cele zaznaczone klawiszem T albo przycisk zamiast samoczynnego oddania Reakcji. Zmiana: `startCombat` w `module/walka/walka.mjs` i `poTrafieniu` w `module/walka/pamiec.mjs`.
 - (4.10i/k) **Odpowiedź i Zawiązanie Walką**: przycisk Ataku Okazyjnego pojawia się na karcie ataku po obronie, choć zasada każe rozpatrzyć go przed atakiem przeciwnika; obrażenia ataku gracz zadaje dopiero po swoim Ataku Okazyjnym. Inna możliwość: przycisk od razu przy celu, przed obroną. Zmiana: `okazjeObroncy` w `module/rules/skrypty.mjs` i `module/czat/karty.mjs`.

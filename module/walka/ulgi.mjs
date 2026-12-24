@@ -31,14 +31,15 @@ export function wierszeUlg(aktor, co, koszt) {
 
 /**
  * Koszt działania bez rzutu. Bez ulg: zwykły. Ulga bez warunku działa sama; gdy jest ulga warunkowa (albo zamiana na
- * Reakcję), okno pyta, z zaznaczoną pozycją, która działa sama (Shift: bez pytania).
+ * Reakcję) albo ulga, która działa sama z pytaniem (`pytaj`: Napad po nokaucie), okno pyta, z zaznaczoną pozycją, która
+ * działa sama (Shift: bez pytania).
  * @returns {Promise<{koszt: string, zrodlo: string}|null>}  null: okno zamknięte
  */
 export async function wybierzKoszt(aktor, co, koszt, { szybki = false } = {}) {
   const ulgi = ulgiAktora(aktor, co, koszt);
   const auto = ulgi.find(u => u.auto);
   const bezZmian = auto ? { koszt: auto.koszt, zrodlo: auto.zrodlo } : { koszt, zrodlo: "" };
-  if (szybki || !ulgi.some(u => u.warunkowa)) return bezZmian;
+  if (szybki || !ulgi.some(u => u.warunkowa || (u.auto && u.pytaj))) return bezZmian;
   const opcje = [{ koszt, zrodlo: "", nazwa: F("EL.Ulga.zwykly", { koszt: L(`EL.Zdolnosc.rodzaj.${koszt}`) }), opis: "", wybrana: !auto },
     ...ulgi.map(u => ({ koszt: u.koszt, zrodlo: u.zrodlo, nazwa: nazwaUlgi(u), opis: opisUlgi(u), wybrana: u.auto }))];
   const content = `<p>${e(L("EL.Ulga.pytanie"))}</p>` + opcje.map((o, i) =>

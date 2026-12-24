@@ -21,6 +21,18 @@ premie:
     wartosc: 2
 # Bagienna Alchemia: znajomość wszystkich receptur 1 poziomu.
 recepturyPoziom: 1
+efekty:
+  # Odruch: pierwsza Interakcja w walce bez Akcji (sama, przy przycisku „Interakcja” na liście akcji).
+  - ulga: akcja
+    nazwa: Interakcja
+    koszt: bezAkcji
+    okres: walka
+  # Odruch: po przeciwniku, który stracił przytomność od twojego ataku, następna Interakcja też bez Akcji.
+  - ulga: akcja
+    nazwa: Interakcja
+    koszt: bezAkcji
+    zawsze: false
+    gdy: poNokaucie
 ---
 Mazowie to lud zamieszkujący Mazar – krainę jezior i bagien na wschodnim brzegu Wesali, na wschód od Panorii. Ich ziemie od Leorii oddziela rzeka Batog. Choć ziemie Mazów graniczą ze Skrajcem, oddzielają je od niego nieprzebyte moczary, więc zagrożenia płynące z Moskaru czy ze Stepów Ur nie stanowią dla Mazów problemu.
 
@@ -58,4 +70,4 @@ Wieki pracy z ziołami i trującymi stworzeniami zamieszkującymi bagna Mazaru s
 
 Na początku walki możesz za darmo użyć jednego z posiadanych preparatów alchemicznych. Raz na walkę możesz użyć tej zdolności ponownie, gdy po twoim ataku przeciwnik straci przytomność.
 
-*W Foundry: system tego nie liczy. Na początku walki użyj preparatu z panelu Alchemii jak zwykle i oddaj sobie zużytą akcję na karcie (pole Akcje albo Reakcje w zakładce Bitwa). Gdy przeciwnik straci przytomność po twoim ataku, raz na walkę zrób tak jeszcze raz.*
+*W Foundry: na początku walki użyj preparatu z panelu Alchemii jak zwykle, a potem kliknij „Interakcja” na liście akcji. Pierwsza Interakcja w walce nie zużyje Akcji. Gdy przeciwnik straci przytomność od twojego ataku, następna Interakcja też nie zużyje Akcji. Wtedy system zapyta o koszt z zaznaczoną pozycją „Mazowie: Darmowa”. Zasady pozwalają na to raz na walkę, więc przy kolejnym takim przeciwniku w tej walce wybierz zwykły koszt. Przycisk „Rzuć” przy Pyle, Petardzie i Oliwie zużywa Akcję albo Reakcję jak zwykle: oddaj ją sobie na karcie (pole Akcje albo Reakcje w zakładce Bitwa).*

@@ -51,10 +51,11 @@ efekty:
     wartosc: 1
     coIlePrzebic: 2
     odPoziomu: 9
-  # Poziom 7 – Szybka Zasłona: Zasłona zamiast Parowania w ramach reakcji (przycisk wśród darmowych działań;
-  # Reakcję gracz odejmuje sam).
-  - darmowe: zaslona
-    opis: Zamiast Parowania, w ramach reakcji. Odejmij Reakcję na karcie (pole Reakcje).
+  # Poziom 7 – Szybka Zasłona: Zasłona za Reakcję zamiast Akcji (pozycja w pytaniu o koszt przy przycisku „Zasłona”).
+  - ulga: akcja
+    nazwa: Zasłona
+    koszt: reakcja
+    opis: Zamiast Parowania.
     odPoziomu: 7
 ---
 ## Poziom 1 – Balans
@@ -100,7 +101,7 @@ Rozbicie jednocześnie dodaje teraz bonus z Zasłony do twojej Obrony i nakłada
 
 Zamiast Parowania możesz wykonać Zasłonę w ramach reakcji.
 
-*W Foundry: wśród darmowych działań jest przycisk „Szybka Zasłona”. Działa jak Zasłona i nie zużywa Akcji. Reakcję odejmij sam na karcie (pole Reakcje).*
+*W Foundry: kliknij „Zasłona” na liście akcji i w pytaniu o koszt wybierz „Szybka Zasłona: Reakcja”. Zasłona zużyje wtedy Reakcję zamiast Akcji.*
 
 ## Poziom 8 – Ogłuszenie
 

@@ -33,17 +33,20 @@ efekty:
     wartosc: 2
     zaKazde: inneOkrzykiTura
     odPoziomu: 6
-  # Poziom 1 – Prawdziwy Muzyk: Występy zamiast Perswazji, Blefu i Zastraszania przy Okrzykach (pozycja do zaznaczenia).
+  # Poziom 1 – Prawdziwy Muzyk: Występy zamiast Perswazji, Blefu i Zastraszania, tylko w oknie Okrzyku (pozycja do zaznaczenia).
   - zamianaUmiejetnosci: perswazja
     umiejetnosc: wystepy
+    wOkrzyku: true
     zawsze: false
     odPoziomu: 1
   - zamianaUmiejetnosci: blef
     umiejetnosc: wystepy
+    wOkrzyku: true
     zawsze: false
     odPoziomu: 1
   - zamianaUmiejetnosci: zastraszanie
     umiejetnosc: wystepy
+    wOkrzyku: true
     zawsze: false
     odPoziomu: 1
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
@@ -56,7 +59,7 @@ skrypty:
 
 Przy Okrzykach możesz korzystać z Występów zamiast odpowiedniej Umiejętności.
 
-*W Foundry: okno Okrzyku opartego na Perswazji, Blefie albo Zastraszaniu ma pozycję „Prawdziwy Muzyk” z różnicą kości między Występami a tą umiejętnością. Zaznacz ją, gdy Występy dają więcej kości. Ta pozycja pojawia się też w zwykłych testach tych umiejętności, ale tam jej nie zaznaczaj.*
+*W Foundry: okno Okrzyku opartego na Perswazji, Blefie albo Zastraszaniu ma pozycję „Prawdziwy Muzyk” z różnicą kości między Występami a tą umiejętnością. Zaznacz ją, gdy Występy dają więcej kości. W zwykłych testach tych umiejętności tej pozycji nie ma.*
 
 ## Poziom 2 – Pieśń
 

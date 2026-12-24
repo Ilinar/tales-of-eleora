@@ -12,7 +12,10 @@ import { masciOdpoczynku, wybraneMasci } from "../rules/odpoczynek.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { efektyRzutu } from "../rules/towarzysze.mjs";
 import { dodajLiczbyPolozenia } from "../rules/polozenie.mjs";
-import { warunkiWlasne } from "./polozenie.mjs";
+import { warunkiWlasne, wskazaneDalejNiz } from "./polozenie.mjs";
+import { zasiegICeleOkrzyku, uwagiOkrzyku } from "../rules/okrzyki.mjs";
+import { kosztZWierszy } from "../rules/ulgi.mjs";
+import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
 export function modGrupy(aktor, atrybut) {
@@ -72,7 +75,7 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
  * tego atrybutu i umiejętności oraz (w teście, nie w ataku) stany zależne od grupy atrybutu. Używa jej też okno ataku
  * (walka/atak.mjs) z `bron`: wtedy działają też efekty z celem „atak” i zawężeniem do broni.
  */
-export function wierszeZamianyUmiejetnosci(aktor, { umiejetnosc, atrybut, bron = null }) {
+export function wierszeZamianyUmiejetnosci(aktor, { umiejetnosc, atrybut, bron = null, wOkrzyku = false }) {
   const s = aktor.system, atuty = s.atuty ?? [];
   if (!atuty.some(e => e.rodzaj === "zamianaUmiejetnosci")) return [];
   const pule = puleAtrybutow(s);
@@ -81,7 +84,7 @@ export function wierszeZamianyUmiejetnosci(aktor, { umiejetnosc, atrybut, bron =
     + (Number(modGrupy(aktor, atr).wartosc) || 0) + suma(wierszePuliZAtutow(atuty, [atr, um], pule))
     + (bron ? 0 : suma(wierszeStanow(aktor, zakresyTestu(ATRYBUTY[atr].grupa, um))));
   const L = k => game.i18n.localize(k);
-  return zamianyUmiejetnosciZAtutow(atuty, { umiejetnosc, atrybut, bron, pula }).map(w => ({
+  return zamianyUmiejetnosciZAtutow(atuty, { umiejetnosc, atrybut, bron, pula, wOkrzyku }).map(w => ({
     ...w, opis: game.i18n.format("EL.Atut.zamianaUmiejetnosciOpis", { atrybut: L(ATRYBUTY[w.atrybut].etykieta), umiejetnosc: L(UMIEJETNOSCI[w.umiejetnosc].etykieta) })
   }));
 }
@@ -128,6 +131,8 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   // Atuty ułatwiające test (Cyrulik: Medycyna o 1 łatwiejsza): tylko w teście z karty (umiejętność, atrybut, statystyka).
   if (trudnosc && dodatki.test) wiersze = [...wiersze, ...wierszeTrudnosciZAtutow(aktor.system.atuty ?? [], ["test", dodatki.test.umiejetnosc].filter(Boolean))
     .map(w => ({ ...w, opis: game.i18n.format(napisTrudnosci(w.ulgaTrudnosci), { ile: Math.abs(w.ulgaTrudnosci) }) }))];
+  // Okno Okrzyku (dodatki.okrzyk, walka/magia.mjs → rzutOkrzyku): zamiany tylko dla Okrzyków i ostrzeżenia o celach.
+  if (dodatki.okrzyk && !gotowyWybor) ({ wiersze, uwaga } = dodatkiOkrzyku(aktor, wiersze, uwaga, umiejetnosc, szybki));
   // Łza Szczęścia: przed każdym testem (także atakiem i obroną) wydaje Łzę i dodaje Wola + 1 sukcesów.
   const lza = wierszLzySzczescia(aktor.system.skrypty, aktor.system.heroizm, aktor.system.atrybuty?.wola?.pula);
   if (lza) wiersze = [...wiersze, { ...lza, opis: game.i18n.format("EL.Test.lzaSzczesciaOpis", { ile: lza.lzaSzczescia, zostalo: aktor.system.heroizm.lzy }) }];
@@ -177,6 +182,22 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   return { message, karta, ocena: ocenKarte(karta), wybor };
 }
 
+/**
+ * Okno Okrzyku: zamiany umiejętności z `wOkrzyku` (Prawdziwy Muzyk, Rozdwojony Język; atrybutem umiejętności Okrzyku)
+ * i ostrzeżenie, gdy wskazanych celów jest więcej niż limit albo cel stoi dalej niż zasięg (rules/okrzyki.mjs). Bez
+ * ostrzeżeń, gdy Okrzyk idzie na obszar (zaznaczona Pieśń: cele bierze z obszaru) albo bez okna (Shift).
+ */
+function dodatkiOkrzyku(aktor, wiersze, uwaga, umiejetnosc, szybki) {
+  const atrybut = UMIEJETNOSCI[umiejetnosc]?.atrybut;
+  const zamiany = atrybut ? wierszeZamianyUmiejetnosci(aktor, { umiejetnosc, atrybut, wOkrzyku: true }) : [];
+  if (szybki || wiersze.some(w => w.aktywne && w.obszarOkrzyku)) return { wiersze: [...wiersze, ...zamiany], uwaga };
+  const { zasieg, cele } = zasiegICeleOkrzyku(aktor.system.atuty ?? []);
+  const wskazane = [...(game.user?.targets ?? [])].filter(t => t.actor !== aktor).length;
+  const uwagi = uwagiOkrzyku({ wskazane, daleko: wskazane ? wskazaneDalejNiz(aktor, zasieg) : [], zasieg, cele })
+    .map(u => game.i18n.format(u.klucz, u.dane));
+  return { wiersze: [...wiersze, ...zamiany], uwaga: [uwaga, ...uwagi].filter(Boolean).join(" ") };
+}
+
 /** Test umiejętności; `spor: false`: zwykły test także przy wskazanych celach (Pogoń: Sterowanie, a cel to atak). */
 export async function testUmiejetnosci(aktor, umiejetnosc, { szybki = false, spor = true } = {}) {
   const atrybut = UMIEJETNOSCI[umiejetnosc].atrybut;
@@ -222,18 +243,26 @@ export function wierszeStatystyki(aktor, klucz) {
 
 /**
  * Rzut statystyki z karty. Odskok zużywa Reakcję (śledzi, nie blokuje).
- * `reakcja` nadpisuje zużycie Reakcji (Wyzwolenie z listy), `podtytul` to klucz tłumaczenia.
+ * `reakcja` nadpisuje zużycie Reakcji (Wyzwolenie z listy), `podtytul` to klucz tłumaczenia. `ulgi`: czym jest
+ * działanie dla efektów „ulga” (Odskok z listy akcji: `{cel: "akcja", nazwa}`); okno dostaje pozycje kosztu, a po rzucie
+ * działanie trafia do pamięci walki (które to w walce).
  */
-export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = null, podtytul = "" } = {}) {
+export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = null, podtytul = "", ulgi = [] } = {}) {
   const def = STATYSTYKI_TESTU[klucz];
   if (!def) return null;
+  const naReakcje = !!(reakcja ?? def.reakcja);
+  const co = naReakcje ? ulgi ?? [] : [];
   const wynik = await przeprowadzTest(aktor, {
     tytul: game.i18n.localize(def.etykieta), podtytul: podtytul ? game.i18n.localize(podtytul) : "",
-    wiersze: wierszeStatystyki(aktor, klucz),
+    wiersze: [...wierszeStatystyki(aktor, klucz), ...(co.length ? wierszeUlg(aktor, co, "reakcja") : [])],
     szybki, spor: kluczTestu({ statystyka: klucz }),
     dodatki: { test: { statystyka: klucz } }
   });
-  if (wynik && (reakcja ?? def.reakcja)) await aktor.uzyjReakcji();
+  if (wynik && naReakcje) {
+    const { koszt } = kosztZWierszy(wynik.wybor?.wiersze ?? [], "reakcja");
+    if (koszt === "reakcja") await aktor.uzyjReakcji();
+  }
+  if (wynik && co.length) await zapiszDzialanie(aktor, co);
   return wynik;
 }
 

@@ -4,19 +4,27 @@ nazwa: Wichrzyciel
 archetyp: Herold
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
+  # Poziom 9 – Zawsze w Ruchu: pierwszy Ruch w turze bez Akcji (sam, przy przycisku „Ruch” na liście akcji).
+  - ulga: akcja
+    nazwa: Ruch
+    koszt: bezAkcji
+    okres: tura
+    odPoziomu: 9
   # Poziom 6 – Wieczny Zamęt: pierwszy Zamęt w turze darmowy (pozycja kosztu w oknie Okrzyku z Zamętu).
   - ulga: zdolnosc
     nazwa: Zamęt
     koszt: darmowa
     okres: tura
     odPoziomu: 6
-  # Poziom 1 – Rozdwojony Język: Okrzyki na Blef testowane Zastraszaniem i na odwrót (pozycja do zaznaczenia).
+  # Poziom 1 – Rozdwojony Język: Okrzyki na Blef testowane Zastraszaniem i na odwrót, tylko w oknie Okrzyku (pozycja do zaznaczenia).
   - zamianaUmiejetnosci: blef
     umiejetnosc: zastraszanie
+    wOkrzyku: true
     zawsze: false
     odPoziomu: 1
   - zamianaUmiejetnosci: zastraszanie
     umiejetnosc: blef
+    wOkrzyku: true
     zawsze: false
     odPoziomu: 1
   # Poziom 7 – Przygotowanie do Ruchu: po Przygotowaniu w tej turze Ruch o 2 metry dłuższy (włącza się sam w walce).
@@ -30,7 +38,7 @@ efekty:
 
 Możesz używać Okrzyków wymagających Blefu za pomocą Zastraszania i na odwrót.
 
-*W Foundry: okno Okrzyku opartego na Blefie ma pozycję „Rozdwojony Język” z różnicą kości między Zastraszaniem a Blefem, a okno Okrzyku opartego na Zastraszaniu odwrotnie. Zaznacz ją, gdy druga umiejętność daje więcej kości. Ta pozycja pojawia się też w zwykłych testach Blefu i Zastraszania, ale tam jej nie zaznaczaj.*
+*W Foundry: okno Okrzyku opartego na Blefie ma pozycję „Rozdwojony Język” z różnicą kości między Zastraszaniem a Blefem, a okno Okrzyku opartego na Zastraszaniu odwrotnie. Zaznacz ją, gdy druga umiejętność daje więcej kości. W zwykłych testach Blefu i Zastraszania tej pozycji nie ma.*
 
 ## Poziom 2 – Zamęt
 
@@ -79,7 +87,7 @@ Jeśli twój Okrzyk dotyka co najmniej dwóch celów, możesz skopiować efekt j
 
 Pierwszy ruch w każdej turze jest darmowy.
 
-*W Foundry: przesuń żeton sam. Gdy pierwszy ruch w turze zużył Akcję, oddaj ją na karcie (pole Akcje).*
+*W Foundry: pierwszy Ruch w turze wykonaj przyciskiem „Ruch” na liście akcji. W trakcie walki nie zużyje on Akcji, a żeton przesuń sam.*
 
 ## Poziom 10 – Rozbrojenie
 

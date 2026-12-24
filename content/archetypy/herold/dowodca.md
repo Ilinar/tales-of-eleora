@@ -4,6 +4,10 @@ nazwa: Dowódca
 archetyp: Herold
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
+  # Poziom 10 – Trzecia Komenda: Okrzyk może mieć 3 cele (najwyższy limit, nie suma z Dwoma Słowami).
+  - limit: celeOkrzyku
+    wartosc: 2
+    odPoziomu: 10
   # Poziom 3 – Dowodzenie Polowe: Okrzyki oparte na Perswazji w ramach reakcji (przycisk na liście reakcji).
   - darmowe: okrzykReakcja
     umiejetnosc: perswazja
@@ -97,4 +101,4 @@ Otrzymujesz premię 2 kostek do Okrzyku za każdego sojusznika dotkniętego w te
 
 Twoje Okrzyki mogą mieć 3 cele.
 
-*W Foundry: przed rzutem Okrzyku zaznacz klawiszem T trzy cele. Karta w czacie ma przycisk „Nałóż” przy każdym z nich. System nie sprawdza, ile celów zaznaczyłeś.*
+*W Foundry: przed rzutem Okrzyku zaznacz klawiszem T trzy cele. Karta w czacie ma przycisk „Nałóż” przy każdym z nich. Gdy zaznaczysz więcej celów, okno Okrzyku ostrzeże o tym pod listą pozycji, ale rzutu nie zablokuje.*
