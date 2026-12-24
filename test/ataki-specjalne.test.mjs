@@ -216,3 +216,17 @@ test("Nacięcie: osobny test na każdy cel z Celowaniem tego celu", async () => 
   // Inspiracja działa dalej, dopóki postać ma znacznik.
   assert.equal(wierszeDlaCelu(wybrane, []).find(x => x.etykieta === "Inspiracja").aktywne, true);
 });
+
+test("Nacięcie: Łza Szczęścia i premia za pierwsze trafienie tylko przy pierwszym celu", async () => {
+  const { wierszeDlaCelu } = await import("../module/rules/celowanie.mjs");
+  const wybrane = [
+    { etykieta: "Siła", wartosc: 3, aktywne: true },
+    { etykieta: "EL.Atut.skrypty.lzaSzczescia", wartosc: 0, aktywne: true, lzaSzczescia: 4 },
+    { etykieta: "EL.Pamiec.pierwszeTrafienie", wartosc: 0, aktywne: true, pierwszeTrafienie: true, premiaPierwszego: 2 }
+  ];
+  const w = wierszeDlaCelu(wybrane, []);
+  assert.deepEqual(w.map(x => [x.etykieta, x.aktywne]), [
+    ["Siła", true], ["EL.Atut.skrypty.lzaSzczescia", false], ["EL.Pamiec.pierwszeTrafienie", false]]);
+  // Okno pierwszego celu się nie zmienia.
+  assert.equal(wybrane[1].aktywne, true);
+});

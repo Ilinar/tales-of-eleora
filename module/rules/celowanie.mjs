@@ -153,8 +153,11 @@ export function wynikiWobecCelu(wyniki, kosciCelowania = 0, nr = 0) {
  */
 export function wierszeDlaCelu(wybrane, wierszeCelu, { maStan = () => true } = {}) {
   const odznaczone = new Set(wybrane.filter(w => w.zCelowania && w.aktywne === false).map(w => w.etykieta));
+  // Łza Szczęścia (jedna Łza na jeden test) i premia za pierwsze trafienie po przygotowaniu (raz po przygotowaniu,
+  // gracze 28) liczą się tylko w rzucie na pierwszy cel.
+  const jednorazowa = w => w.lzaSzczescia || w.pierwszeTrafienie;
   const wspolne = wybrane.filter(w => !w.zCelowania)
-    .map(w => w.aktywne && w.zuzywa && w.stan && !maStan(w.stan) ? { ...w, aktywne: false } : w);
+    .map(w => w.aktywne && (jednorazowa(w) || (w.zuzywa && w.stan && !maStan(w.stan))) ? { ...w, aktywne: false } : w);
   const celowanie = wierszeCelu.filter(w => w.zCelowania)
     .map(w => ({ ...w, aktywne: w.aktywne !== false && !odznaczone.has(w.etykieta) }));
   return [...wspolne, ...celowanie];

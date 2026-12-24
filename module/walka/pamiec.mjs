@@ -7,7 +7,7 @@ import { kluczTury, kluczRundy, zapiszTrafienie, trafiliWTurze, zaleznyOdPamieci
 import { atutyPierwszegoTrafienia } from "../rules/atuty.mjs";
 import { wlascicieleTowarzysza, uuidSwiata } from "../rules/towarzysze.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { wykonaj, zarejestruj } from "../czat/socket.mjs";
+import { wykonaj, zarejestruj, uprawniony } from "../czat/socket.mjs";
 
 /**
  * Po zadaniu obrażeń z karty ataku. Wywołuje ten, kto zadaje obrażenia (ma prawo zmieniać trafionego).
@@ -20,7 +20,7 @@ export async function poTrafieniu(karta, cel, aktor, { nokaut = false } = {}) {
   const efekty = karta.atak.efekty ?? {};
   const atakujacy = karta.aktor ? fromUuidSync(karta.aktor, { strict: false }) : null;
   // Premia za pierwsze trafienie atakującego (Rzemiosło: Miecznik) zużywa się u niego: zapis przez jego właściciela albo MG.
-  if (efekty.pierwszeTrafienie && atakujacy) await wykonaj("zuzyjPierwsze", { aktor: karta.aktor, cel: "obrazenia" }, atakujacy.isOwner);
+  if (efekty.pierwszeTrafienie && atakujacy) await wykonaj("zuzyjPierwsze", { aktor: karta.aktor, cel: "obrazenia", trafiony: aktor.uuid }, atakujacy.isOwner);
   // Pancerz z przygotowanej zbroi (Garbarz, Płatnerz) zużywa się u trafionego, także poza walką w trackerze. Zapisuje ten,
   // kto zadaje obrażenia (ma prawo zmieniać trafionego).
   if (cel.obrona?.pierwszePancerz) await odznaczPrzygotowanie(aktor, "pancerz");
@@ -108,8 +108,12 @@ async function odznaczPrzygotowanie(aktor, cel) {
   if (ids.length) await aktor.updateEmbeddedDocuments("Item", ids.map(_id => ({ _id, "system.sytuacja": false })));
 }
 
-/** Zużyj premię za pierwsze trafienie przygotowaną bronią (prośba do MG, gdy nie ma prawa do atakującego). */
-function zuzyj({ aktor, cel }) {
+/**
+ * Zużyj premię za pierwsze trafienie przygotowaną bronią (prośba do MG, gdy nie ma prawa do atakującego). Prosić może
+ * MG albo właściciel atakującego albo trafionego (obrażenia zadaje ten, kto może zmieniać trafionego).
+ */
+function zuzyj({ aktor, cel, trafiony }, nadawca) {
+  if (!uprawniony(nadawca, aktor, trafiony)) return;
   return wKolejceAktora(aktor, async () => odznaczPrzygotowanie(await fromUuid(aktor), cel));
 }
 

@@ -146,13 +146,14 @@ function opisNakladania(d, krwawienia = d.stany.filter(krwawi)) {
 
 /**
  * Jak kończą się stany efektu bez limitu tur (odpowiedzi graczy, gracze 9, docs/ODPOWIEDZI-GRACZY.md): „do Wyzwolenia”
- * albo „dopóki postać go nie usunie”; Unieruchomienie podaje też Siłę (bez niej w źródle: Siła używającego).
+ * albo „dopóki postać go nie usunie”; Unieruchomienie podaje też Siłę (bez niej w źródle: Siła używającego; „przebicia”:
+ * Przebicia ataku na ten cel, `d.przebicie` z przeliczDlaCelu).
  * Jeden stan bez innych efektów: sam opis końca, kilka: „Stan: koniec” po średnikach.
  */
 function opisKoncowBezCzasu(d) {
   const stany = stanyZEfektem(d);
   const sila = silaPostaci(d.aktor);
-  const wpisy = stany.map(s => ({ s, koniec: opisKoncaStanu(s.stan, { silaUnieruchomienia: s.silaUnieruchomienia ?? "", silaAtakujacego: sila }) }))
+  const wpisy = stany.map(s => ({ s, koniec: opisKoncaStanu(s.stan, { silaUnieruchomienia: s.silaUnieruchomienia ?? "", przebicie: d.przebicie ?? null, silaAtakujacego: sila }) }))
     .filter(w => w.koniec);
   if (stany.length === 1 && !d.efekty?.length) return wpisy[0]?.koniec ?? "";
   return wpisy.map(w => `${L(`EL.Stan.${w.s.stan}.nazwa`)}: ${w.koniec}`).join("; ");
@@ -185,7 +186,12 @@ const pustyEfekt = d => !d.efekty?.length && !d.stany?.length && !obrazeniaNakla
  * @returns {{dane: object, razy: number|null, reczny: boolean, znany: boolean, klucz: string, pusty: boolean}}
  */
 function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
-  if (!rosnie(d)) return { dane: d, razy: null, reczny: false, znany: true, klucz: kluczNalozenia(cel, nr), pusty: pustyEfekt(d) };
+  // Unieruchomienie o Sile równej Przebiciom: opis końca stanu podaje Przebicia ataku na ten cel.
+  const silaZPrzebic = stanyZEfektem(d).some(s => s.silaUnieruchomienia === "przebicia");
+  if (!rosnie(d)) {
+    const dane = silaZPrzebic ? { ...d, przebicie: przebicieCelu(message, cel) } : d;
+    return { dane, razy: null, reczny: false, znany: true, klucz: kluczNalozenia(cel, nr), pusty: pustyEfekt(d) };
+  }
   const karta = message?.getFlag(SYSTEM_ID, "karta") ?? null;
   const ocena = karta ? ocenKarte(karta) : null;
   let przebicie = null;
@@ -199,9 +205,19 @@ function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
   const zKarty = ileRazy(karta, { sukcesy: ocena?.sukcesy ?? 0, przebicie, coIle: d.coIle }, d);
   // Liczba zapisana w ramce (`razy`) wypełnia pole „Ile razy”, ale człowiek może ją poprawić.
   const { razy, reczny } = razyDlaCelu({ zKarty, ramka: d, reczne });
-  const dane = pomnozEfekt(d, razy, STANY);
+  const pomnozony = pomnozEfekt(d, razy, STANY);
+  const dane = silaZPrzebic ? { ...pomnozony, przebicie } : pomnozony;
   const znany = razyZnane({ reczny }, d);
   return { dane, razy, reczny, znany, klucz: kluczNalozenia(cel, nr, znany ? razy : null), pusty: pustyEfekt(dane) };
+}
+
+/** Przebicia ataku z karty na cel (0 przy chybieniu, null bez karty ataku albo bez tego celu). */
+function przebicieCelu(message, cel) {
+  const karta = message?.getFlag(SYSTEM_ID, "karta");
+  const celAtaku = karta?.atak?.cele.find(c => c.aktor === cel);
+  if (!celAtaku) return null;
+  const wynik = wynikCelu(karta, celAtaku, ocenKarte(karta));
+  return wynik ? (wynik.trafienie ? wynik.przebicie : 0) : null;
 }
 
 /**
@@ -496,6 +512,8 @@ function ramkaNakladania(message, html, d, nr) {
   // Okrzyk „przebicia”: jak atak, każdy cel ma swoje przebicia.
   const poCelach = naAtak || !!message.getFlag(SYSTEM_ID, "karta")?.okrzyk?.przebicia;
   const rosnacy = rosnie(d);
+  // Unieruchomienie o Sile równej Przebiciom: na karcie ataku opis podaje Przebicia każdego celu.
+  const silaZPrzebic = naAtak && stanyZEfektem(d).some(s => s.silaUnieruchomienia === "przebicia");
 
   const pole = document.createElement("input");
   pole.type = "number";
@@ -546,7 +564,7 @@ function ramkaNakladania(message, html, d, nr) {
   // bez przycisków).
   const pokazOpis = () => {
     let tekst;
-    if (!rosnacy) tekst = opisNakladania(d);
+    if (!rosnacy && !silaZPrzebic) tekst = opisNakladania(d);
     else if (poCelach && cele.length) tekst = cele.map(c => `${c.nazwa} (${opisNakladania(dlaCelu(c.aktor).dane)})`).join("; ");
     else tekst = opisNakladania(dlaCelu("").dane);
     opisTekst.textContent = tekst ? `: ${tekst}` : "";

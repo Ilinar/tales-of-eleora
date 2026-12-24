@@ -24,3 +24,15 @@ Plan: `C:\Users\luczy\.claude\plans\dla-autora-odpowiedzi-od-glistening-eclipse-
   skończyła (5e150f7), pliki wolne.
 - Trzech `worker` (opus, medium) w osobnych kopiach repo: 1) A Zatamuj, B tabela ran, E stany bez czasu, J rozmiary;
   2) C Celowanie przy kilku celach, D Nacięcie; 3) F Łzy, G towarzysze, H atuty, I zasada domowa. Dokumenty robię sam.
+- Dokumenty zrobione, commit f1443e4 (ODPOWIEDZI-GRACZY, LISTA-DLA-AUTORA-GRACZE, PYTANIA, ZASADY-NOTATKI,
+  ATUTY-PROJEKT-POZIOM-3, CLAUDE.md). Do poprawy po raportach agentów: wpisy „System: zmiana” w ODPOWIEDZI-GRACZY
+  przy 23 (Odsłonienie) i 32 (Akademia), jeśli agent zostawi sam opis.
+- C, D: commit 5ae72e6 (514 testów). A, B, E, J: commit 83d56af (520 testów; konflikty w karty.mjs i POSTEPY
+  rozwiązane, obie strony). Owinięcie liczy Siłę unieruchamiającego (zgodnie z gracze 9). Czeka agent F, G, H, I.
+- F, G, H, I: commit 95077a6 (534 testy, build-packs OK; konflikty DO-DECYZJI, POSTEPY i test rozwiązane, test agenta 3
+  w test/odpowiedzi-graczy-atuty.test.mjs). Opisy w ODPOWIEDZI-GRACZY dopasowane do kodu: b30681c.
+- Przegląd całości `reviewer` (opus, high) uruchomiony na 68f56a8..95077a6.
+- Przegląd: 1 średni (Nacięcie z Łzą Szczęścia zabierało Łzę na każdy cel), 3 drobne (premia Miecznika na każdej karcie
+  Nacięcia, „zuzyjPierwsze” bez sprawdzenia nadawcy, brak liczby Przebić w opisie Unieruchomienia), 1 informacja (stare
+  światy mają stare kopie Łzy Szczęścia, Stada Nastrok, Przyszpilenia i Gryfa). Wszystkie poprawione sam, 535 testów,
+  notatka w POSTEPY. Zostaje: sprawdzenie w Foundry (punkty w POSTEPY), pytania 20, 30, 33 do autora.

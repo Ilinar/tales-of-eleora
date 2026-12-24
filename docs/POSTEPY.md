@@ -1097,10 +1097,16 @@ rozmiary z podręcznika.
 
 ### Zmiany według odpowiedzi doświadczonych graczy (sprawdzone testami zasad; sprawdźcie w Foundry)
 
+W świecie założonym wcześniej postacie mają stare kopie zmienionych wpisów. Usuńcie z postaci i dodajcie na nowo
+z kompendium atuty Łza Szczęścia, Stado Nastrok i Przyszpilenie, a bestię Gryf przeciągnijcie z kompendium jeszcze raz.
+Bez tego te punkty zadziałają po staremu.
+
 - [ ] Bereg z Łzą Svara: prawy klik na karcie testu w czacie ma „Wydaj Łzę Svara (jak Kość Heroizmu)”. Kliknięcie
       dodaje kość do testu, a licznik Łez na zakładce Bitwa spada o 1. Bez Łez do wydania tej pozycji nie ma.
 - [ ] Łza Szczęścia: w oknie testu (także ataku i obrony) jest pozycja „Łzy Svara: Łza Szczęścia”. Zaznaczona
       wydaje Łzę i dodaje Wola + 1 sukcesów; karta w czacie pisze „Łzy Svara: 1”.
+- [ ] Nacięcie na dwa cele z zaznaczoną Łzą Szczęścia: schodzi jedna Łza, a sukcesy z niej ma tylko karta pierwszego
+      celu. Tak samo premia Miecznika za pierwsze trafienie liczy się tylko przy pierwszym celu.
 - [ ] Rzemiosło: Cyrulik: test Medycyny o Trudności 1 z zaznaczonym atutem. Okno pisze, że Trudność spadła do 0
       i test nie jest potrzebny. Przy Trudności 2 tego napisu nie ma.
 - [ ] Rzemiosło: Garbarz z zaznaczonym „w przygotowanej skórzanej zbroi”: pierwsze trafienie liczy Pancerz +1, potem
