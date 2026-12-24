@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 import { sukcesyLzySzczescia, wierszLzySzczescia, wydajZasob } from "../module/rules/heroizm.mjs";
-import { stronyWiezi, OBRAZENIA_SMIERCI } from "../module/rules/towarzysze.mjs";
+import { stronyWiezi } from "../module/rules/towarzysze.mjs";
 import { efektyAtutow, wierszeTrudnosciZAtutow, trudnoscPoAtutach, testNiepotrzebny, atutyPierwszegoTrafienia } from "../module/rules/atuty.mjs";
 import { premiaPierwszegoTrafienia } from "../module/rules/pamiec.mjs";
 import {
@@ -56,10 +56,6 @@ test("Więź Stada: obrażenia właściciela bolą każdego towarzysza, obrażen
   const aktorzy = [wlasciciel, t1, t2];
   assert.deepEqual(stronyWiezi(wlasciciel, aktorzy).sort(), ["Actor.t1", "Actor.t2"]);
   assert.deepEqual(stronyWiezi(t1, aktorzy), ["Actor.w"], "towarzysz nie rani drugiego towarzysza");
-});
-
-test("Śmierć drugiej strony więzi: 5 obrażeń", () => {
-  assert.equal(OBRAZENIA_SMIERCI, 5);
 });
 
 /* ---------- H1: Cyrulik i Dorożkarz (gracze 27) ---------- */

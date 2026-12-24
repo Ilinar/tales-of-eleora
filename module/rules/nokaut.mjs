@@ -15,16 +15,16 @@ import { wrogowie } from "./polozenie.mjs";
  */
 
 /**
- * Wrodzy uczestnicy walki według nastawienia żetonów (rules/polozenie.mjs → wrogowie), bez ukrytych przez MG
- * i pokonanych, każdy żeton raz (druga tura bestii to ten sam żeton). Zasięgu wzroku system nie sprawdza.
+ * Wrodzy uczestnicy walki według nastawienia żetonów (rules/polozenie.mjs → wrogowie), bez ukrytych przez MG,
+ * pokonanych i nieprzytomnych, każdy żeton raz (druga tura bestii to ten sam żeton). Zasięgu wzroku system nie sprawdza.
  * @param {number} nastawienie  nastawienie żetonu postaci
  * @param {{token: string, aktor: string, nazwa: string, img?: string, nastawienie: number, ukryty?: boolean,
- *   pokonany?: boolean}[]} uczestnicy
+ *   pokonany?: boolean, nieprzytomny?: boolean}[]} uczestnicy
  * @returns {{token: string, aktor: string, nazwa: string, img: string}[]}  wpisy celów Celowania
  */
 export function wrodzyUczestnicy(nastawienie, uczestnicy = []) {
   const wynik = [];
-  for (const u of wrogowie(nastawienie, uczestnicy.filter(u => !u.ukryty && !u.pokonany), u => u.nastawienie)) {
+  for (const u of wrogowie(nastawienie, uczestnicy.filter(u => !u.ukryty && !u.pokonany && !u.nieprzytomny), u => u.nastawienie)) {
     if (wynik.some(w => (w.token && w.token === u.token) || (!w.token && !u.token && w.aktor === u.aktor))) continue;
     wynik.push({ token: u.token ?? "", aktor: u.aktor ?? "", nazwa: u.nazwa ?? "", img: u.img ?? "" });
   }
@@ -56,3 +56,17 @@ export function dzialaniaPoNokaucie(skrypty = [], { towarzysz = false } = {}) {
 
 /** Ile Reakcji oddają działania po nokaucie (Postrach Bitwy: 1). */
 export const reakcjePoNokaucie = (dzialania = []) => dzialania.reduce((s, d) => s + (d.reakcja ?? 0), 0);
+
+/**
+ * Czy przycisk „Celowanie na wszystkich” z wiadomości po nokaucie może jeszcze zadziałać: wiadomość ma ten przycisk,
+ * a znacznik „zrobione” go nie ma. Liczy MG w kolejce zastosowań tuż przed zapisem znacznika (walka/nokaut.mjs),
+ * więc drugie kliknięcie nie położy Celowania drugi raz.
+ * @param {{przyciski?: {przycisk: string, zrodlo?: string}[]}|null} dane  flaga `poNokaucie` wiadomości
+ * @param {string[]} [zrobione]  flaga `nokautZrobione`
+ * @returns {{zrodlo: string}|null}  źródło do wpisu w czacie albo null
+ */
+export function celowanieDoZrobienia(dane, zrobione = []) {
+  const p = (dane?.przyciski ?? []).find(x => x?.przycisk === "celowanie");
+  if (!p || (zrobione ?? []).includes("celowanie")) return null;
+  return { zrodlo: p.zrodlo ?? "" };
+}

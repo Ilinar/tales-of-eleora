@@ -32,8 +32,8 @@ test("wymagania z content/atuty: system rozumie prawie wszystkie, a reszta nie d
   const nieznane = wyniki.filter(([, w]) => w === "nieznane").map(([t]) => t);
   // Pusta postać nie spełnia żadnego rozpoznanego wymagania.
   assert.ok(wyniki.every(([, w]) => w === "niespelnione" || w === "nieznane"));
-  assert.equal(teksty.length, 247);
-  assert.equal(teksty.length - nieznane.length, 239);
+  assert.equal(teksty.length, 248);
+  assert.equal(teksty.length - nieznane.length, 240);
   assert.deepEqual([...new Set(nieznane)].sort(), [
     "Akcja – Wypad", "Archetyp – Mag, Czarownik", "Cecha – Dotknięty Mgłą – 5 poziomów Mutacji",
     "Specjalizacja w broni Dystansowej lub Palnej", "Specjalizacja w broni Półtoraręcznej i Tarczy",

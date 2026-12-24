@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 import { SKRYPTY_ATUTOW } from "../module/config.mjs";
 import { wrogowie, stronaNastawienia } from "../module/rules/polozenie.mjs";
-import { wrodzyUczestnicy, dzialaniaPoNokaucie, reakcjePoNokaucie } from "../module/rules/nokaut.mjs";
+import { wrodzyUczestnicy, dzialaniaPoNokaucie, reakcjePoNokaucie, celowanieDoZrobienia } from "../module/rules/nokaut.mjs";
 
 const TRESC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "content");
 const tresc = sciezka => dokument(sciezka, rozbierz(fs.readFileSync(path.join(TRESC, sciezka), "utf8")));
@@ -62,4 +62,17 @@ test("skrypty partii 4.10h są w config i na właściwych poziomach treści", ()
   assert.equal(zabojca.skrypt, "zmyslZabojcy");
   // Przycisk „Celowanie na wszystkich” zastępuje darmowe Celowanie na jeden cel.
   assert.ok(!(zabojca.efekty ?? []).some(e => e.rodzaj === "darmowe"));
+});
+
+test("Celowanie na wszystkich po nokaucie działa raz: drugi raz znacznik „zrobione” je blokuje", () => {
+  const dane = { aktor: "Actor.z", przyciski: [{ przycisk: "okazyjny", zrodlo: "Postrach Bitwy" }, { przycisk: "celowanie", zrodlo: "Zmysł Zabójcy" }] };
+  assert.deepEqual(celowanieDoZrobienia(dane, []), { zrodlo: "Zmysł Zabójcy" });
+  assert.equal(celowanieDoZrobienia(dane, ["celowanie"]), null);
+  assert.equal(celowanieDoZrobienia({ przyciski: [{ przycisk: "okazyjny" }] }, []), null, "wiadomość bez tego przycisku");
+  assert.equal(celowanieDoZrobienia(null), null);
+});
+
+test("Mistrzowska Szermierka: nieprzytomny wróg nie dostaje Celowania", () => {
+  const u = (token, reszta = {}) => ({ token, aktor: `Actor.${token}`, nazwa: token, nastawienie: -1, ...reszta });
+  assert.deepEqual(wrodzyUczestnicy(1, [u("a"), u("b", { nieprzytomny: true }), u("c", { pokonany: true })]).map(w => w.token), ["a"]);
 });

@@ -10,12 +10,13 @@ import { sasiedniePola } from "./starcie.mjs";
 /** Obrażenie z więzi: 1 nieuniknione Ogłuszające (podręcznik, Więź Empatyczna). */
 export const OBRAZENIA_WIEZI = 1;
 /**
- * Śmierć drugiej strony więzi: tyle nieuniknionych obrażeń Ogłuszających (odpowiedzi graczy, gracze 16, 20 i 23,
- * docs/ODPOWIEDZI-GRACZY.md) i test Woli o tej trudności.
+ * Śmierć Zwierzęcego Towarzysza (podręcznik, Władca Bestii, poziom 1): właściciel dostaje cechę o tej nazwie
+ * (Intuicja −1 poziom, atut `content/atuty/osowialy.md`) i przez tyle tygodni nie łączy się z nowym towarzyszem
+ * (system tylko przypomina).
  */
-export const OBRAZENIA_SMIERCI = 5;
-export const TRUDNOSC_WOLI_SMIERCI = 3;
-/** Klucz zrobionego przycisku więzi w wiadomości: jeden na drugą stronę i rodzaj (obrażenie z więzi albo śmierć). */
+export const CECHA_SMIERCI = "Osowiały";
+export const TYGODNIE_BEZ_TOWARZYSZA = 2;
+/** Klucz zrobionego przycisku więzi w wiadomości: jeden na drugą stronę i rodzaj (obrażenie z więzi albo śmierć towarzysza). */
 export const kluczWiezi = (uuid, smierc) => `${uuid}:${smierc ? "smierc" : "wiez"}`;
 
 /**
@@ -122,6 +123,29 @@ export function pozycjePrzeczucia(wlasciciele = []) {
     .slice(0, 1).map(e => ({ nazwa: e.nazwa || e.zrodlo || "", wlasciciel: w.name, wartosc: Number(w.system?.atrybuty?.intuicja?.pula) || 0 })))
     .filter(p => p.wartosc);
 }
+
+/**
+ * Kto po śmierci aktora dostaje cechę Osowiały: właściciele, gdy zmarł Zwierzęcy Towarzysz, jako [{uuid, nazwa}].
+ * Śmierć właściciela nie daje niczego towarzyszom (podręcznik mówi tylko o śmierci towarzysza). Żeton niepowiązany nie
+ * jest niczyim towarzyszem (uuidSwiata).
+ * @param {{id: string, uuid?: string, pack?: string|null, isToken?: boolean}} aktor  zmarły
+ * @param {{get: (id: string) => object|undefined, contents: object[]}} aktorzy  game.actors
+ */
+export function osieroceniWlasciciele(aktor, aktorzy) {
+  if (!aktor || !aktorzy) return [];
+  const swiat = aktorSwiata(aktor, aktorzy);
+  return wlascicieleTowarzysza(uuidSwiata(swiat), aktorzy.contents ?? [])
+    .filter(a => uuidSwiata(a) !== uuidSwiata(swiat))
+    .map(a => ({ uuid: uuidSwiata(a), nazwa: a.name }));
+}
+
+/**
+ * Czy postać ma już cechę o tej nazwie (drugi przycisk „Osowiały” nie dodaje drugiej cechy; kara do Intuicji się nie
+ * sumuje).
+ * @param {{type: string, name: string}[]} przedmioty
+ * @param {string} nazwa
+ */
+export const maCeche = (przedmioty = [], nazwa = CECHA_SMIERCI) => [...przedmioty].some(i => i.type === "cecha" && i.name === nazwa);
 
 /**
  * Druga strona więzi aktora jako [{uuid, nazwa}]. Żeton niepowiązany nie ma więzi (uuidSwiata). Usunięci aktorzy

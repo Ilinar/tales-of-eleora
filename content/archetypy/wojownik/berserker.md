@@ -68,7 +68,7 @@ Gdy używasz Przygotowania, możesz zdecydować, że twoja postać wpada w Szał
 
 Zawsze gdy wykonasz akcję Ataku, możesz wykonać Wściekły Atak – Atak Okazyjny na tego samego przeciwnika.
 
-*W Foundry: po akcji Ataku karta ataku ma przy celu przycisk „Atak Okazyjny” z nazwą tej zdolności. Kliknij go, gdy przeciwnik się obroni. Zużywa to Reakcję jak każdy Atak Okazyjny.*
+*W Foundry: po akcji Ataku karta ataku ma przy celu przycisk „Atak Okazyjny” z nazwą tej zdolności. Przycisk pojawia się po obronie przeciwnika, także gdy go trafiłeś. Zużywa to Reakcję jak każdy Atak Okazyjny.*
 
 ## Poziom 4 – Zasłona ciałem
 

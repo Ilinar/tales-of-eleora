@@ -7,14 +7,14 @@ import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "../czat/socket.mjs";
 import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../czat/cofanie.mjs";
 import {
-  partnerzyWiezi, policzAtakKomendy, efektyOdWlascicieli, kluczWiezi, odnowicSmierc, OBRAZENIA_WIEZI, OBRAZENIA_SMIERCI, TRUDNOSC_WOLI_SMIERCI,
-  sasiedniCzlonkowie
+  policzAtakKomendy, efektyOdWlascicieli, kluczWiezi, odnowicSmierc, OBRAZENIA_WIEZI, CECHA_SMIERCI,
+  TYGODNIE_BEZ_TOWARZYSZA, osieroceniWlasciciele, maCeche, sasiedniCzlonkowie
 } from "../rules/towarzysze.mjs";
+import { kompendium } from "../kompendia.mjs";
 import { atakuj, polaZetonu } from "./atak.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { efektyRzucajacego } from "../rules/efekty-czasowe.mjs";
 import { puleAtrybutow } from "../rules/atuty.mjs";
-import { testAtrybutu } from "./testy.mjs";
 import { kartaZdolnosci } from "./zdolnosci.mjs";
 import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
@@ -176,11 +176,10 @@ function nakladanieSplotu(aktor, towarzysz, z, splot) {
 /* ---------- Więź Empatyczna ---------- */
 
 /**
- * Prośba (u aktywnego MG, bez MG lokalnie): obrażenia z więzi albo ze śmierci drugiej strony. Klucz liczy się tu.
- * Prosić może MG albo właściciel tej drugiej strony. Najpierw zapis „zrobione”, potem obrażenia, a prośby idą po kolei
- * (kolejka zastosowań, czat/socket.mjs),
- * więc dwa kliknięcia naraz nie zadają obrażeń dwa razy. Cel to aktor świata (towarzysz ma żeton powiązany),
- * niezależnie od sceny, którą ogląda MG.
+ * Prośba (u aktywnego MG, bez MG lokalnie): obrażenie z więzi albo cecha Osowiały po śmierci towarzysza. Klucz liczy
+ * się tu. Prosić może MG albo właściciel tej drugiej strony. Najpierw zapis „zrobione”, potem obrażenia albo cecha,
+ * a prośby idą po kolei (kolejka zastosowań, czat/socket.mjs), więc dwa kliknięcia naraz nie zrobią tego dwa razy.
+ * Cel to aktor świata (towarzysz ma żeton powiązany), niezależnie od sceny, którą ogląda MG.
  */
 async function zadajZWiezi({ wiadomosc, uuid }, nadawca) {
   const message = game.messages.get(wiadomosc);
@@ -194,15 +193,31 @@ async function zadajZWiezi({ wiadomosc, uuid }, nadawca) {
   if (!autorWiarygodny(message, dane.od)) return;
   // Bez MG w grze gracz zadaje u siebie: musi móc zmienić postać i wiadomość, inaczej przycisk zostaje.
   if (!cel?.zadajObrazenia || !uprawniony(nadawca, uuid) || !wykonawcaMoze(uuid) || !wiadomoscDoZapisu(message)) return;
+  // Śmierć: cecha tylko dla postaci (wiadomości sprzed zmiany zasad miały przyciski też dla towarzysza zmarłej postaci).
+  if (dane.smierc && cel.type === "bestia") return;
   await message.setFlag(SYSTEM_ID, "wiezZrobione", [...zrobione, klucz]);
-  const smierc = dane.smierc;
-  const ile = smierc ? OBRAZENIA_SMIERCI : OBRAZENIA_WIEZI;
-  // Więź i śmierć drugiej strony: nieuniknione Ogłuszające (licznik Obuchowych), bez Pancerza i Odporności. Śmierć:
-  // „5 obrażeń” to też Ogłuszające (odpowiedzi graczy, gracze 16, 20 i 23, docs/ODPOWIEDZI-GRACZY.md).
+  if (dane.smierc) return nadajOsowialy(cel);
+  // Więź: nieuniknione Ogłuszające (licznik Obuchowych), bez Pancerza i Odporności.
   const typ = "obuchowe";
-  const zmiany = await cel.zadajObrazenia([{ typ, typDocelowy: typ, wynik: ile }], { zrodlo: L("EL.Towarzysz.wiez"), wiez: false });
+  const zmiany = await cel.zadajObrazenia([{ typ, typDocelowy: typ, wynik: OBRAZENIA_WIEZI }], { zrodlo: L("EL.Towarzysz.wiez"), wiez: false });
   await zapiszZastosowanie(message, { klucz: `wiez:${klucz}`, rodzaj: "wiez", kto: nadawca, aktor: cel, zmiany, dane: { klucz },
     opis: F("EL.Towarzysz.zadanoWiez", { nazwa: cel.name }) });
+}
+
+/**
+ * Cecha Osowiały na postaci po śmierci jej towarzysza: wpis z kompendium atutów (Intuicja −1 poziom), a bez kompendium
+ * (moduł z treścią wyłączony) ta sama cecha zbudowana tutaj. Postać, która już ją ma, nie dostaje drugiej.
+ */
+async function nadajOsowialy(cel) {
+  if (maCeche(cel.items, CECHA_SMIERCI)) return;
+  const pack = kompendium("atuty");
+  const wpis = pack ? (await pack.getIndex()).find(e => e.type === "cecha" && e.name === CECHA_SMIERCI) : null;
+  const dane = wpis ? (await pack.getDocument(wpis._id))?.toObject() : null;
+  if (dane) delete dane._id;
+  await cel.createEmbeddedDocuments("Item", [dane ?? {
+    name: CECHA_SMIERCI, type: "cecha", img: "icons/svg/downgrade.svg",
+    system: { rodzaj: "negatywna", koszt: 0, efekty: [{ rodzaj: "poziomAtrybutu", cel: "intuicja", wartosc: -1 }] }
+  }]);
 }
 
 export function zarejestrujTowarzyszy() {
@@ -214,8 +229,8 @@ export function zarejestrujTowarzyszy() {
 }
 
 /**
- * Wiadomość o obrażeniach albo śmierci jednej strony więzi: przyciski dla drugiej strony (widzi je MG i właściciel
- * drugiej strony). System sam nic nie zadaje: decyduje gracz albo MG.
+ * Wiadomość o obrażeniach jednej strony więzi albo o śmierci towarzysza: przyciski dla drugiej strony (widzi je MG
+ * i właściciel drugiej strony). System sam nic nie zadaje ani nie dodaje: decyduje gracz albo MG.
  */
 export function podepnijWiez(message, html) {
   const dane = message.getFlag(SYSTEM_ID, "wiez");
@@ -243,14 +258,13 @@ export function podepnijWiez(message, html) {
     const partner = fromUuidSync(p.uuid, { strict: false });
     if (!game.user.isGM && !partner?.isOwner) continue;
     const zadaj = () => wykonajUMG("wiez", { wiadomosc: message.id, uuid: p.uuid });
-    const napis = F("EL.Towarzysz.zadanoWiez", { nazwa: p.nazwa });
     const klucz = kluczWiezi(p.uuid, dane.smierc);
     if (dane.smierc) {
-      dodaj(F("EL.Towarzysz.przyciskSmierci", { ile: OBRAZENIA_SMIERCI, nazwa: p.nazwa }), klucz, zadaj, napis);
-      if (partner?.isOwner) dodaj(F("EL.Towarzysz.przyciskWoli", { trudnosc: TRUDNOSC_WOLI_SMIERCI, nazwa: p.nazwa }), null,
-        () => testAtrybutu(partner, "wola", { domyslnaTrudnosc: TRUDNOSC_WOLI_SMIERCI, podtytul: L("EL.Towarzysz.wiez") }));
+      // Wiadomości sprzed zmiany zasad: śmierć postaci nie daje niczego jej towarzyszowi.
+      if (partner?.type === "bestia") continue;
+      dodaj(F("EL.Towarzysz.przyciskOsowialy", { nazwa: p.nazwa }), klucz, zadaj, F("EL.Towarzysz.dodanoOsowialy", { nazwa: p.nazwa }));
     } else {
-      dodaj(F("EL.Towarzysz.przyciskWiezi", { ile: OBRAZENIA_WIEZI, nazwa: p.nazwa }), klucz, zadaj, napis);
+      dodaj(F("EL.Towarzysz.przyciskWiezi", { ile: OBRAZENIA_WIEZI, nazwa: p.nazwa }), klucz, zadaj, F("EL.Towarzysz.zadanoWiez", { nazwa: p.nazwa }));
     }
   }
   if (!przyciski.children.length) return;
@@ -259,19 +273,20 @@ export function podepnijWiez(message, html) {
 }
 
 /**
- * Śmierć jednej strony więzi (stan „martwy”: tabela ran, umieranie bez tabeli, HUD): wiadomość z przyciskami dla
- * żyjących drugich stron. Pisze ją użytkownik, który oznaczył śmierć. Flaga „smiercWiezi” na zmarłym nie pozwala
- * ogłosić tej samej śmierci drugi raz (przełączanie wiersza karty rany); znika dopiero po uleczeniu (odnowWiez).
+ * Śmierć Zwierzęcego Towarzysza (stan „martwy”: tabela ran, umieranie bez tabeli, HUD): wiadomość z przyciskiem
+ * „Osowiały” dla żyjących właścicieli i przypomnieniem o 2 tygodniach bez nowego towarzysza. Śmierć właściciela nie
+ * daje wiadomości. Pisze ją użytkownik, który oznaczył śmierć. Flaga „smiercWiezi” na zmarłym nie pozwala ogłosić tej
+ * samej śmierci drugi raz (przełączanie wiersza karty rany); znika dopiero po uleczeniu (odnowWiez).
  */
 export async function smiercWiezi(efekt, opcje, userId) {
   if (userId !== game.user.id || !efekt.statuses?.has("martwy")) return;
   const aktor = efekt.parent;
   if (!(aktor instanceof Actor) || aktor.getFlag(SYSTEM_ID, "smiercWiezi")) return;
-  const partnerzy = partnerzyWiezi(aktor, game.actors)
+  const partnerzy = osieroceniWlasciciele(aktor, game.actors)
     .filter(p => !fromUuidSync(p.uuid, { strict: false })?.statuses?.has("martwy"));
   if (!partnerzy.length) return;
   await aktor.setFlag(SYSTEM_ID, "smiercWiezi", true);
-  await naCzat(`<p>${e(F("EL.Towarzysz.smierc", { nazwa: aktor.name }))}</p><p><em>${e(F("EL.Towarzysz.smiercWskazowka", { ile: OBRAZENIA_SMIERCI, trudnosc: TRUDNOSC_WOLI_SMIERCI }))}</em></p>`,
+  await naCzat(`<p>${e(F("EL.Towarzysz.smierc", { nazwa: aktor.name }))}</p><p><em>${e(F("EL.Towarzysz.smiercWskazowka", { cecha: CECHA_SMIERCI, tygodnie: TYGODNIE_BEZ_TOWARZYSZA }))}</em></p>`,
     { aktor, flagi: { wiez: { od: aktor.uuid, partnerzy, smierc: true } } });
 }
 

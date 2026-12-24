@@ -5,10 +5,10 @@
  * System niczego nie blokuje: przycisk Ataku Okazyjnego można kliknąć mimo braku Reakcji (śledzi, nie blokuje).
  */
 import { SYSTEM_ID } from "../config.mjs";
-import { dzialaniaPoNokaucie, reakcjePoNokaucie } from "../rules/nokaut.mjs";
+import { dzialaniaPoNokaucie, reakcjePoNokaucie, celowanieDoZrobienia } from "../rules/nokaut.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { wykonaj, zarejestruj, uprawniony } from "../czat/socket.mjs";
+import { wykonaj, zarejestruj, uprawniony, wykonajUMG, zarejestrujWKolejce, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "../czat/socket.mjs";
 import { wrogieZetony } from "./polozenie.mjs";
 
 const L = k => game.i18n.localize(k);
@@ -48,13 +48,32 @@ async function wiadomoscPoNokaucie({ aktor, trafiony, towarzysz = false }, nadaw
   await naCzat(`<p>${e(tytul)}</p>${wiersze.join("")}`, { aktor: a, flagi: przyciski.length ? { poNokaucie: { aktor, przyciski } } : {} });
 }
 
-/** Celowanie na wszystkich (Zmysł Zabójcy): 1 znacznik na każdym wrogim żetonie bieżącej sceny, bez kosztu. */
-async function celowanieNaWszystkich(aktor, zrodlo) {
+/**
+ * Celowanie na wszystkich (Zmysł Zabójcy): wrogie żetony liczy klikający na swojej scenie, a znacznik „zrobione”
+ * i Celowanie (1 znacznik na każdym, bez kosztu) robi MG w kolejce zastosowań (bez MG w grze sam klikający).
+ * Wiadomość pisze zwykle MG, więc gracz nie zapisałby znacznika sam i przycisk wracałby po każdym kliknięciu.
+ */
+async function celowanieNaWszystkich(message, aktor) {
   const zetony = wrogieZetony(aktor);
-  if (!zetony) { ui.notifications.warn(L("EL.Nokaut.bezZetonu")); return false; }
-  if (!zetony.length) { ui.notifications.warn(L("EL.Nokaut.brakWrogow")); return false; }
+  if (!zetony) return ui.notifications.warn(L("EL.Nokaut.bezZetonu"));
+  if (!zetony.length) return ui.notifications.warn(L("EL.Nokaut.brakWrogow"));
   const cele = zetony.map(t => ({ token: t.document.uuid, aktor: t.actor.uuid, nazwa: t.name, img: t.document.texture?.src ?? "" }));
-  return aktor.celowanieNaWielu(cele, { zrodlo });
+  await wykonajUMG("nokautCelowanie", { wiadomosc: message.id, cele });
+}
+
+/** Obsługa prośby (u aktywnego MG, w kolejce): znacznik czytany od nowa, zapis, potem Celowanie. */
+async function nokautCelowanie({ wiadomosc, cele = [] }, nadawca) {
+  const message = game.messages.get(wiadomosc);
+  const dane = message?.getFlag(SYSTEM_ID, "poNokaucie");
+  if (!dane?.aktor || !autorWiarygodny(message, dane.aktor) || !uprawniony(nadawca, dane.aktor)) return;
+  const zrobione = message.getFlag(SYSTEM_ID, "nokautZrobione") ?? [];
+  const zadanie = celowanieDoZrobienia(dane, zrobione);
+  if (!zadanie || !wykonawcaMoze(dane.aktor) || !wiadomoscDoZapisu(message)) return;
+  const aktor = await fromUuid(dane.aktor);
+  const lista = (Array.isArray(cele) ? cele : []).filter(c => c?.aktor && fromUuidSync(c.aktor, { strict: false }));
+  if (!aktor?.celowanieNaWielu || !lista.length) return;
+  await message.setFlag(SYSTEM_ID, "nokautZrobione", [...zrobione, "celowanie"]);
+  await aktor.celowanieNaWielu(lista, { zrodlo: zadanie.zrodlo });
 }
 
 /** Hook renderChatMessageHTML: przyciski wiadomości po nokaucie dla MG i właściciela postaci. */
@@ -87,8 +106,8 @@ export function podepnijPoNokaucie(message, html) {
         if (p.przycisk === "okazyjny") {
           const { atakOkazyjny } = await import("./zdolnosci.mjs");
           await atakOkazyjny(aktor, { szybki: ev.shiftKey });
-        } else if (await celowanieNaWszystkich(aktor, p.zrodlo) && message.isOwner) {
-          await message.setFlag(SYSTEM_ID, "nokautZrobione", [...zrobione, "celowanie"]);
+        } else {
+          await celowanieNaWszystkich(message, aktor);
         }
       } finally { b.disabled = false; }
     });
@@ -100,4 +119,5 @@ export function podepnijPoNokaucie(message, html) {
 
 export function zarejestrujNokaut() {
   zarejestruj("poNokaucie", wiadomoscPoNokaucie);
+  zarejestrujWKolejce("nokautCelowanie", nokautCelowanie);
 }

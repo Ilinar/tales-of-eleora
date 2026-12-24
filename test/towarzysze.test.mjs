@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   uuidSwiata, aktorSwiata, dodajTowarzysza, usunTowarzysza, wlascicieleTowarzysza, stronyWiezi, bezWlasnosci, kosztWiezi,
-  policzAtakKomendy, pozycjePrzeczucia, kluczWiezi, odnowicSmierc, partnerzyWiezi, efektyOdWlascicieli, efektyRzutu
+  policzAtakKomendy, pozycjePrzeczucia, kluczWiezi, odnowicSmierc, partnerzyWiezi, efektyOdWlascicieli, efektyRzutu,
+  osieroceniWlasciciele, maCeche, CECHA_SMIERCI, TYGODNIE_BEZ_TOWARZYSZA
 } from "../module/rules/towarzysze.mjs";
 import { dlaTowarzysza } from "../module/config.mjs";
 
@@ -121,10 +122,50 @@ test("więź: klucz przycisku liczy się z uuid i rodzaju; ogłoszona śmierć w
   assert.equal(odnowicSmierc({ ogloszona: false, martwy: false, zdrowie: 3 }), false);
 });
 
+test("śmierć towarzysza: Osowiały dostają tylko właściciele, śmierć właściciela nie daje nic", () => {
+  const ala = postac("ala", ["Actor.wilk", "Actor.kot"]);
+  const ola = postac("ola", ["Actor.wilk"]);
+  const wilk = bestia("wilk"), kot = bestia("kot");
+  const aktorzy = kolekcja([ala, ola, wilk, kot]);
+  assert.deepEqual(osieroceniWlasciciele(wilk, aktorzy), [{ uuid: "Actor.ala", nazwa: "ala" }, { uuid: "Actor.ola", nazwa: "ola" }]);
+  assert.deepEqual(osieroceniWlasciciele(ala, aktorzy), [], "właściciel nie jest niczyim towarzyszem");
+  // Żeton niepowiązany z tego samego wzoru (wrogi Wilk) nie jest towarzyszem.
+  assert.deepEqual(osieroceniWlasciciele({ id: "wilk", uuid: "Scene.s.Token.t.Actor.wilk", isToken: true }, aktorzy), []);
+  // Żeton powiązany to ten sam aktor świata.
+  assert.deepEqual(osieroceniWlasciciele({ id: "kot", uuid: "Actor.kot" }, aktorzy).map(p => p.uuid), ["Actor.ala"]);
+  assert.deepEqual(osieroceniWlasciciele(null, aktorzy), []);
+  assert.equal(CECHA_SMIERCI, "Osowiały");
+  assert.equal(TYGODNIE_BEZ_TOWARZYSZA, 2);
+});
+
+test("cecha Osowiały nie dochodzi drugi raz", () => {
+  assert.equal(maCeche([{ type: "cecha", name: "Osowiały" }]), true);
+  assert.equal(maCeche([{ type: "efekt", name: "Osowiały" }, { type: "cecha", name: "Lęk" }]), false);
+  assert.equal(maCeche(), false);
+});
+
 test("efekt dla towarzysza tylko przy pasującym rodzaju: stare pole po zmianie rodzaju działa u właściciela", () => {
   assert.equal(dlaTowarzysza({ rodzaj: "pula", towarzysz: "rzut" }), true);
   assert.equal(dlaTowarzysza({ rodzaj: "statystyka", towarzysz: "bronSie" }), true);
   assert.equal(dlaTowarzysza({ rodzaj: "limit", towarzysz: "rzut" }), false);
   assert.equal(dlaTowarzysza({ rodzaj: "statystyka", towarzysz: "rzut" }), false);
   assert.equal(dlaTowarzysza({ rodzaj: "pula", towarzysz: "" }), false);
+});
+
+test("Władca Bestii według strony: Szybkie Komendy od 1, Trening Obronny od 2, Wyraźna Komenda od 4; Osowiały obniża Intuicję", async () => {
+  const fs = await import("node:fs");
+  const { dokument, rozbierz } = await import("../tools/pola.mjs");
+  const tresc = p => dokument(p, rozbierz(fs.readFileSync(new URL(`../content/${p}`, import.meta.url), "utf8")));
+  const wb = tresc("archetypy/wladca-bestii/_archetyp.md").system;
+  const nazwy = wb.poziomy.map(p => p.nazwa);
+  assert.deepEqual(nazwy.slice(0, 4), ["Zwierzęcy Towarzysz", "Trening Obronny", "Trening Towarzysza", "Wyraźna Komenda"]);
+  const naPoziomie = n => wb.poziomy[n - 1].efekty;
+  assert.deepEqual(naPoziomie(1).filter(e => e.rodzaj === "komenda").map(e => e.nazwa), ["Atakuj", "Ruszaj", "Broń się", "Przeczucie", "Teraz", "Znikaj"]);
+  assert.ok(naPoziomie(2).some(e => e.rodzaj === "ulga" && e.cel === "szybkaKomenda"));
+  assert.deepEqual(naPoziomie(4).map(e => [e.rodzaj, e.cel, e.wartosc, e.zawsze, e.towarzysz]),
+    [["pula", "atak", 1, false, "rzut"], ["pula", "test", 1, false, "rzut"]]);
+  const os = tresc("atuty/osowialy.md");
+  assert.equal(os.name, CECHA_SMIERCI);
+  assert.equal(os.system.rodzaj, "negatywna");
+  assert.deepEqual(os.system.efekty.map(e => [e.rodzaj, e.cel, e.wartosc]), [["poziomAtrybutu", "intuicja", -1]]);
 });

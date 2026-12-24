@@ -52,7 +52,8 @@ export function zetonAktora(aktor) {
   return aktor.getActiveTokens?.(true).find(t => t.scene === canvas.scene) ?? null;
 }
 
-const przytomny = t => !t.actor?.maStan?.("nieprzytomnosc");
+/** Czy postać żetonu (albo uczestnika walki: też ma `actor`) jest przytomna. */
+export const przytomny = t => !t.actor?.maStan?.("nieprzytomnosc");
 
 /**
  * Czy postać ma dobytą broń białą (warunek liczenia do flanki): założona broń inna niż dystansowa, bez Pięści

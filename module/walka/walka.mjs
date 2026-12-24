@@ -26,6 +26,7 @@ import { naCzat } from "../czat/wiadomosci.mjs";
 import { wKolejceZastosowan } from "../czat/socket.mjs";
 import { bezCelu } from "../rules/celowanie.mjs";
 import { wrodzyUczestnicy } from "../rules/nokaut.mjs";
+import { przytomny } from "./polozenie.mjs";
 import { odliczEfekty } from "./efekty-czasowe.mjs";
 import { odliczObszaryTury } from "./obszary.mjs";
 import { poczatekTuryMagii, koniecTuryMagii } from "./magia.mjs";
@@ -94,7 +95,7 @@ export class EleoraCombat extends Combat {
     const uczestnicy = this.combatants.filter(c => c.actor).map(c => ({
       token: c.token?.uuid ?? "", aktor: c.actor.uuid, nazwa: c.token?.name ?? c.name, img: c.token?.texture?.src ?? c.img ?? "",
       nastawienie: c.token?.disposition ?? c.actor.prototypeToken?.disposition, ukryty: !!(c.hidden || c.token?.hidden),
-      pokonany: !!c.isDefeated
+      pokonany: !!c.isDefeated, nieprzytomny: !przytomny(c)
     }));
     const zrobieni = new Set();
     for (const c of this.combatants) {

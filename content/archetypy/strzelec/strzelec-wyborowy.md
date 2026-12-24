@@ -72,7 +72,7 @@ Możesz wykonywać Ataki Dystansowe na postacie sąsiadujące.
 
 Zawsze gdy oznaczony przez ciebie przeciwnik wykonuje Atak, możesz wykonać przeciw niemu Atak Okazyjny, jeśli znajduje się w twoim zasięgu, a twoja broń jest przeładowana.
 
-*W Foundry: gdy Oznaczony przez ciebie przeciwnik atakuje, a twoja założona broń dystansowa jest naładowana, karta jego ataku ma po obronie przycisk twojego Ataku Okazyjnego. Zużywa on Reakcję. Twój żeton musi stać na bieżącej scenie. Czy przeciwnik jest w twoim zasięgu, sprawdzasz sam.*
+*W Foundry: gdy Oznaczony przez ciebie przeciwnik atakuje, a twoja założona broń dystansowa jest naładowana albo nie wymaga Przeładowania, karta jego ataku ma po obronie przycisk twojego Ataku Okazyjnego. Zużywa on Reakcję. Twój żeton musi stać na bieżącej scenie. Czy przeciwnik jest w twoim zasięgu, sprawdzasz sam.*
 
 ## Poziom 3 – Zasiek
 
@@ -96,7 +96,7 @@ W ramach Przeładowania możesz wykonać Atak na sąsiadującego z tobą przeciw
 
 Zawsze gdy używasz Zasłony, możesz Oznaczyć wszystkich sąsiadujących z tobą przeciwników; od tej pory nie masz limitu oznaczeń.
 
-*W Foundry: nowe Oznaczenie nie zdejmuje poprzednich. Po Zasłonie zaznacz na mapie sąsiadujących przeciwników i kliknij na zakładce Bitwa, wśród darmowych działań, przycisk „Widzę was”: każdy z nich zostaje Oznaczony, bez znacznika Celowania. System nie sprawdza, czy użyłeś Zasłony ani czy przeciwnicy sąsiadują z tobą.*
+*W Foundry: nowe Oznaczenie nie zdejmuje poprzednich. Po Zasłonie zaznacz na mapie sąsiadujących przeciwników i w zakładce Bitwa kliknij wśród darmowych działań przycisk „Widzę was”: każdy z nich zostaje Oznaczony, bez znacznika Celowania. System nie sprawdza, czy użyłeś Zasłony ani czy przeciwnicy sąsiadują z tobą.*
 
 ## Poziom 7 – Przygotowanie do Strzału
 

@@ -458,7 +458,7 @@ W ramach tego Ataku Wręcz możesz zaatakować wszystkie pola pokryte Pyłem w t
 
 Gdy przeciwnik znajduje się pod wpływem Pyłu, efekt pyłu aktywuje się ponownie na początku następnej tury.
 
-*W Foundry: na początku następnej tury przeciwnika, który jest pod wpływem twojego Pyłu, zaznacz jego żeton i kliknij jeszcze raz „Nałóż na zaznaczone” przy tym Pyle w panelu „Obszary na mapie” albo „Nałóż” na karcie, z której nałożyłeś Pył. System tego nie przypomina.*
+*W Foundry: na początku następnej tury przeciwnika, który jest pod wpływem twojego Pyłu, zaznacz jego żeton i kliknij jeszcze raz „Nałóż na zaznaczone” przy tym Pyle w panelu „Obszary na mapie”. Przycisk „Nałóż” na karcie rzutu drugi raz na tę samą postać nie zadziała. System tego nie przypomina.*
 
 ## Droga – Rak
 
