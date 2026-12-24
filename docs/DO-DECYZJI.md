@@ -9,6 +9,11 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Magia
 
+- **Projekcje Formy i obszary Iluzji** nie kładą obszaru na mapie: gracz wyznacza obszar i zaznacza cele przed
+  „Nałóż”. Obszary zaklęć podpina partia 5.5 (`module/walka/obszary.mjs`). Iluzje z obrażeniami na początku tury
+  przeciwnika (Zbrojny, Bestia, Oddział) i Bliski bez efektu w nagłówku, bo system zadałby je od razu; nakłada MG.
+- **Siła Projekcji Pętających** (Sznur, Łańcuch, Pole Łańcuchów, Żywe Łańcuchy) to Trudność Wyzwolenia i punkty życia
+  projekcji, nie poziom stanu; Unieruchomienie do Wyzwolenia. Zmiana: pliki `content/arkana/projekcje-petajace/`.
 - **Wiara, Wzmocnienia po rzucie**: liczbę Wzmocnień i „Nałóż” pokazuje druga karta pod kartą testu. Inna możliwość:
   „Nałóż” na samej karcie testu. Zmiana: `inkantujModlitwe` i `kartaWiary` w `module/walka/wiara.mjs`.
 - **„System nakłada sam” przy Arkanach i Wierze**: karta Wiary (powstaje tylko po udanej Inkantacji) i karta efektów

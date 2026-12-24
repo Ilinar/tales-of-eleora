@@ -27,7 +27,8 @@ etapu 5 całą magię.
 - [x] Etap 5.2a: Arkana: kod (typy Słowo Mocy i Formuła, sekcja Arkana na karcie, narzędzie `magia-ze-strony`)
 - [x] Etap 5.2b: Arkana: 10 Formuł, Słowa Alokacji i Słowa Formuły
 - [x] Etap 5.2c: Arkana: Intencje (43 słowa)
-- [ ] Etap 5.2d–f: Arkana: reszta Słów Mocy ze strony do `content/arkana/` (partie w `docs/MAGIA-PROJEKT.md`)
+- [x] Etap 5.2d: Arkana: Projekcje Formy, Iluzji i Pętające (36 słów)
+- [ ] Etap 5.2e–f: Arkana: reszta Słów Mocy ze strony do `content/arkana/` (partie w `docs/MAGIA-PROJEKT.md`)
 - [x] Etap 5.3a: Wiara: kod (typy modlitwa i litania, sekcja Wiara na karcie, forma `wiara` w `magia-ze-strony`)
 - [ ] Etap 5.3b–c: Wiara: treść (5 Inwokacji, 60 Wezwań, 60 Litanii do `content/wiara/`)
 - [ ] Etap 5.4: Dzika Magia, Emanacje, Bard

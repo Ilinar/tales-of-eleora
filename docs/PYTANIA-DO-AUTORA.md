@@ -405,6 +405,17 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     z „lub” albo średnikiem system sprawdzi sam. Przyjęte: przy tych atutach bez ostrzeżenia.
 54. **Magiczna Księga i Modlitewnik**: czy oba działają tak samo, także w walce („musisz mieć ją dobytą”)? Przyjęte:
     tak, +2 kości do zaznaczenia w oknie Inkantacji.
+55. **Rozmiary Projekcji Formy**: jaki jest podstawowy rozmiar Sfery, Kontrolowanej Sfery i Stożka, a jaka długość
+    i szerokość Cięcia? Jak duży jest obszar Niebezpieczeństwa? Przyjęte: ustala MG.
+56. **Gwiazda**: Wzmocnienie mówi „zasięg Fali”. Czy chodzi o ramiona Gwiazdy? Przyjęte: ramiona dłuższe o 3 m.
+57. **Baldachim Cieni**: obszar 3 × 3 m czy „metr na metr”? Wzmocnienie nie ma czasownika („Każde wzmocnienie obszar
+    zaklęcia o 3 metry”). Przyjęte: 3 × 3 m, Wzmocnienie powiększa o 3 m.
+58. **Bestia** (iluzja): jakiego rodzaju są „5 obrażeń” i czy Wzmocnienie ma podnosić tylko Trudność? **Broń**
+    (iluzja): ile zadaje „atak tą bronią”? Przyjęte: rozlicza MG.
+59. **Nić i Pajęczyna**: czy Unieruchamiają jak Sznur i jaką Siłę ma Nić bez Wzmocnień? Przyjęte: bez stanu, skutek
+    rozstrzyga MG.
+60. **Dłoń Bryzara** ma na stronie dwie wersje (typ Granatowych Magów: „zwiększa rozmiar dłoni o metr”, lista
+    Projekcji: „zwiększa promień wielkość dłoni metr”). Która obowiązuje? Przyjęte: wersja z listy, słowo w słowo.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.
@@ -633,6 +644,10 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   Przeniesienie); Przeniesienie „cel bądź o dodatkowe”; Nacisk i Bariera „do końcu rundy”; Zmiażdżenie „bonus wraca
   bo następnym”; Rozproszenie „staje zostaje rozproszony”, „otrzymywać karę”; Spojrzenie „pozwala w spojrzeć”; Wizja
   „2 sukces”; Intencje Destrukcji „2 punkt”, „5 punkt”, „10 punkt”. W kompendium są słowo w słowo.
+- **Literówki w Projekcjach**: „Pustej Fromuły” (wstęp do Iluzji); „przerwa jej działanie” (wstęp do Pętających);
+  „przedłuża zwiększa” (Stożek, Szlak, Trójząb, Gwiazda, Fala, Kontrolowana Sfera); „2 metr” (Stożek); „5 pola”
+  (Szlak); „długości 3.,” (Fala); „10 projekcje” (Deszcz); „pozwala tworzy” (Ściana iluzji); „wykreowanie grupę”
+  (Tłum); „bliską ją osobę” (Bliski); „rozszerzajacej” (Gwiazda). W kompendium są słowo w słowo.
 
 ### Księga Bestii
 - **Bloki niezgodne ze wzorami**: Utopiec, Dorosła Kikimora i Królowa Kikimor (pozycje w części „Księga Bestii”).
