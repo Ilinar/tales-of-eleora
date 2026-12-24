@@ -74,7 +74,7 @@ Zawsze gdy Przemykasz przez pole zajmowane przez sojusznika, zarówno ty, jak i 
 
 Jeśli przeciwnik w twoim zasięgu został trafiony przez postać tworzącą z tobą flankę, możesz wykonać przeciw niemu Atak Okazyjny.
 
-*W Foundry: gdy sojusznik trafi przeciwnika, a według mapy twój żeton stoi z jego żetonem we flance wobec tego przeciwnika, karta ataku ma przycisk twojego Ataku Okazyjnego na trafionego. Bez żetonów na mapie użyj przycisku „Atak Okazyjny” na liście reakcji.*
+*W Foundry: gdy sojusznik trafi przeciwnika atakiem wręcz z bliska (cel w zasięgu jego broni białej), a według mapy twój żeton stoi z jego żetonem we flance wobec tego przeciwnika, karta ataku ma przycisk twojego Ataku Okazyjnego na trafionego. Bez żetonów na mapie użyj przycisku „Atak Okazyjny” na liście reakcji.*
 
 ## Poziom 4 – Czmychnięcie
 
@@ -86,7 +86,7 @@ Zawsze gdy twój Unik się powiedzie, możesz natychmiast wykonać darmowy Odsko
 
 Zawsze gdy kończysz ruch na Pełnej Flance, możesz natychmiast wykonać Atak Okazyjny.
 
-*W Foundry: gdy skończysz ruch żetonu na Pełnej Flance przeciwnika (sojusznik z bronią białą po drugiej stronie), czat dostaje kartę z przyciskiem „Atak Okazyjny” na tego przeciwnika. Przycisk zużywa Reakcję. Działa z żetonami na mapie (siatka kwadratowa albo bez siatki; na heksach nie). Bez mapy użyj „Atak Okazyjny” z listy reakcji.*
+*W Foundry: gdy skończysz ruch żetonu na Pełnej Flance przeciwnika w zasięgu twojej broni białej (sojusznik z bronią białą po drugiej stronie), czat dostaje kartę z przyciskiem „Atak Okazyjny” na tego przeciwnika. Przycisk zużywa Reakcję. Działa z żetonami na mapie (siatka kwadratowa albo bez siatki; na heksach nie). Bez mapy użyj „Atak Okazyjny” z listy reakcji.*
 
 ## Poziom 6 – W punkt
 

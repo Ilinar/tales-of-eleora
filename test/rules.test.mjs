@@ -9,7 +9,7 @@ import { policzObrazenia, penetracjaBroni, zastosujObrazenia, rozdzielZatrucie, 
 import { policzPochodne, policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { UMIEJETNOSCI } from "../module/config.mjs";
 import { zamianyZaslony, wierszePuliZAtutow as puleZAtutow, wierszeTrudnosciZAtutow as trudnosciZAtutow, trudnoscPoAtutach as trudnoscPo, napisTrudnosci } from "../module/rules/atuty.mjs";
-import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY, kosciInicjatywy, losRemisu, porownajInicjatywe, czyZaskoczony, turyBestii, inicjatywaDrugiejTury, idsDoRzutuInicjatywy } from "../module/rules/inicjatywa.mjs";
+import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY, kosciInicjatywy, losRemisu, porownajInicjatywe, czyZaskoczony, turyBestii, inicjatywaDrugiejTury, idsDoRzutuInicjatywy, pierwszaRundaPostaci } from "../module/rules/inicjatywa.mjs";
 
 /** Minimalny `system` postaci, jak z DataModelu. */
 function postac(atr = {}) {
@@ -1445,4 +1445,12 @@ test("Zamaszysty Atak bestii: 3 cele bez kary do obrażeń, Dwa Sztychy z cechy 
   const w = wierszeWynikuAtaku([], { skrypt: "dwaSztychy", nazwa: "Unieruchomienie" }, { obrazeniaBroni: 3 });
   assert.equal(w[0].etykieta, "Unieruchomienie");
   assert.equal(wierszeWynikuAtaku([], { skrypt: "dwaSztychy" }, { obrazeniaBroni: 3 })[0].etykieta, "EL.Atut.skrypty.obrazeniaZPrzebic");
+});
+
+test("pierwsza runda: zaskoczona postać ma ją w rundzie 2 (Gniew Morza, Zawsze przygotowany)", () => {
+  assert.equal(pierwszaRundaPostaci({ runda: 1 }), true);
+  assert.equal(pierwszaRundaPostaci({ runda: 2 }), false);
+  assert.equal(pierwszaRundaPostaci({ runda: 2, turaZaskoczenia: true, nieprzygotowany: true }), true);
+  assert.equal(pierwszaRundaPostaci({ runda: 2, turaZaskoczenia: true, nieprzygotowany: false }), false);
+  assert.equal(pierwszaRundaPostaci({ runda: 3, turaZaskoczenia: true, nieprzygotowany: true }), false);
 });

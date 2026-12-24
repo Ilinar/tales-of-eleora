@@ -185,6 +185,8 @@ export async function rzutZaklecia(aktor, item, { szybki = false, koszt = "akcja
 
 /** Koszt Inkantacji: Akcja albo Reakcja (śledzi, nie blokuje). */
 export function kosztInkantacji(s, koszt) {
+  // Darmowa (ulga, np. Nałożenie Dłoni z darmowym kosztem): bez Akcji i Reakcji.
+  if (koszt === "darmowa") return {};
   return koszt === "reakcja" ? { "system.reakcje.wartosc": s.reakcje.wartosc - 1 } : { "system.akcje.wartosc": s.akcje.wartosc - 1 };
 }
 

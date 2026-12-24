@@ -8,7 +8,7 @@ import { SYSTEM_ID, ZASOBY, LECZENIE_DZIALANIA, IKONY_PRZEDMIOTOW, ATRYBUTY } fr
 import { WYCZERPANIE, wyczerpaniePoUzyciu } from "../rules/wyczerpanie.mjs";
 import { kompendium } from "../kompendia.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { toAtak, atakOkazyjnyZdolnosci, pozycjaAtakuPogoni } from "../rules/zdolnosci.mjs";
+import { toAtak, atakOkazyjnyZdolnosci, pozycjaAtakuPogoni, pozycjaAtakuOkazyjnego } from "../rules/zdolnosci.mjs";
 import { bronieDoAtaku, bronieZasiegu, bronStrozyciela } from "../rules/bron.mjs";
 import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
 import { testStatystyki, testUmiejetnosci, przeprowadzTest, wierszeTestu } from "./testy.mjs";
@@ -267,7 +267,7 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
   };
 
   // Nałożenie Dłoni (Kapelan): test Magii jako Inkantacja Wiary i karta leczenia za sukcesy (walka/wiara.mjs).
-  if (item?.system?.skrypt === "nalozenieDloni") return zapisz(await nalozenieDloni(aktor, item, { szybki, koszt: rodzaj === "reakcja" ? "reakcja" : "akcja" }));
+  if (item?.system?.skrypt === "nalozenieDloni") return zapisz(await nalozenieDloni(aktor, item, { szybki, koszt: ["reakcja", "darmowa"].includes(rodzaj) ? rodzaj : "akcja" }));
   // Preparat w ramach reakcji (Zawsze pod ręką): wybór receptury, zużycie i karta z przyciskiem „Nałóż”.
   if (z.wywolanie === "uzyciePreparatu") return zapisz(await uzyjReceptury(aktor, z, { koszt: rodzaj, szybki, ulga }));
 
@@ -566,8 +566,7 @@ async function pogon(aktor, z, rodzaj, { szybki = false } = {}) {
 export function atakOkazyjny(aktor, { szybki = false, darmowy = false } = {}) {
   const nazwa = game.i18n.localize("EL.Atak.okazyjny");
   // Darmowy Atak Okazyjny (Litania Walki z Olbrzymami): okno ataku bez kosztu Reakcji.
-  return uzyjZdolnosci(aktor, { nazwa, koszt: darmowy ? { rodzaj: "darmowa", nazwa: "", tekst: game.i18n.localize("EL.Karta.okazyjnyDarmowyKoszt") }
-    : { rodzaj: "reakcja", nazwa: "Ataku Okazyjnego", tekst: nazwa }, opis: "", grupa: "podstawowe", wywolanie: "atak" }, { szybki });
+  return uzyjZdolnosci(aktor, pozycjaAtakuOkazyjnego(nazwa, { darmowy, tekstDarmowy: game.i18n.localize("EL.Karta.okazyjnyDarmowyKoszt") }), { szybki });
 }
 
 /**

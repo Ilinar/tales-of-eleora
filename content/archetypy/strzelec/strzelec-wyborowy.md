@@ -84,7 +84,7 @@ Zawsze gdy oznaczony przez ciebie przeciwnik wykonuje Atak, możesz wykonać prz
 
 Na początku tury możesz wykonać darmową akcję Zasłony, jeśli w poprzedniej turze nie wykonałeś akcji Ruchu.
 
-*W Foundry: wśród darmowych działań jest przycisk „Zasiek”. Kliknij go na początku tury: działa jak Zasłona i nie zużywa Akcji. W walce przycisk jest podświetlony, gdy w twojej poprzedniej turze nie było akcji Ruchu z listy, aż go użyjesz; w innym wypadku użycie tylko ostrzega. Przesunięcia żetonu bez akcji Ruchu system nie liczy jako Ruchu. Tego, że to początek tury, pilnujesz sam.*
+*W Foundry: wśród darmowych działań jest przycisk „Zasiek”. Kliknij go na początku tury: działa jak Zasłona i nie zużywa Akcji. W walce przycisk jest podświetlony, gdy w twojej poprzedniej turze nie było akcji Ruchu z listy ani nie przesunąłeś żetonu, aż go użyjesz; w innym wypadku użycie tylko ostrzega. Tego, że to początek tury, pilnujesz sam.*
 
 ## Poziom 4 – Odrzucenie
 
@@ -96,7 +96,7 @@ Przed Atakiem możesz zdecydować, by przebicia w twoim ataku, zamiast zwiększy
 
 W ramach Przeładowania możesz wykonać Atak na sąsiadującego z tobą przeciwnika Przeładowywaną bronią, atak ten zadaje obrażenia Ogłuszające równe liczbie wyrzuconych Przebić. Jeśli twoja broń dystansowa pozwala na atak wręcz, zadaj jej podstawowe obrażenia.
 
-*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Walnięcie Kolbą”: otwiera okno ataku, które nie zużywa Akcji. Okno ma pozycję „Walnięcie Kolbą”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Gdy twoja broń pozwala na atak wręcz, odznacz tę pozycję. Okno ostrzega, gdy cel nie stoi obok ciebie (żetony na mapie). Typ obrażeń (Ogłuszające) rozliczasz sam: system nie ma takiego typu.*
+*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Walnięcie Kolbą”: otwiera okno ataku, które nie zużywa Akcji. Okno ma pozycję „Walnięcie Kolbą”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Gdy twoja broń pozwala na atak wręcz, odznacz tę pozycję. Okno ostrzega, gdy cel nie stoi obok ciebie (żetony na mapie). Dopóki pozycja jest zaznaczona, atak zadaje obrażenia Obuchowe, bo system nie ma osobnego typu Ogłuszające.*
 
 ## Poziom 6 – Widzę was
 

@@ -21,8 +21,9 @@ import { punktyNaDrodze } from "../rules/obszary-skutki.mjs";
 import { siatkaSceny, prostokat, przytomny, wrogieNaScenie, warunkiWlasne } from "./polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { znajdzWpis } from "../rules/celowanie.mjs";
-import { polozeniePoRuchu } from "./polozenie-ruchu.mjs";
+import { polozeniePoRuchu, cofnijRuch } from "./polozenie-ruchu.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { pierwszaRundaWalki } from "./druga-tura.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -45,8 +46,9 @@ export function warunekPozycjiListy(aktor) {
   // Celowanie postaci i wskazany cel (Ruchome Cienie, Wyrok, Znak Śmierci; rules/wymagania-celu.mjs).
   // Założona broń: Szabla, walka wręcz, dwuręczna bez własnego Potężnego Ataku (rules/bron.mjs → warunkiBroni).
   const pozaPamiecia = () => inne ??= { ...warunkiWlasne(aktor).spelnione, ...warunkiZMetrow(aktor), ...warunkiWskazanego(aktor), ...warunkiBroni(aktor.items),
-    // Pierwsza runda walki, w której jest postać (walka z pamięci, nie `game.combat`; Zawsze przygotowany).
-    pierwszaRunda: game.combats?.get(aktor.pamiec.walka)?.round === 1, turaSojusznika: turaSojusznika(aktor) };
+    // Pierwsza runda walki, w której jest postać (walka z pamięci, nie `game.combat`; Zawsze przygotowany); zaskoczona
+    // postać ma ją w rundzie 2 (walka/druga-tura.mjs).
+    pierwszaRunda: pierwszaRundaWalki(game.combats?.get(aktor.pamiec.walka), aktor), turaSojusznika: turaSojusznika(aktor) };
   return z => {
     const d = WARUNKI_GDY[z?.gdy];
     if (!d) return null;
@@ -240,15 +242,19 @@ async function ruchNadpobudliwosci(zeton, walka) {
 let kolejka = Promise.resolve();
 
 /**
- * Trwająca walka żetonu: na jego scenie albo z nim wśród walczących (walka bez sceny), na końcu bieżąca. Samo
- * game.combat to walka sceny, którą MG akurat ogląda, więc przy innej scenie nie wystarcza.
+ * Trwająca walka żetonu: na jego scenie albo z nim wśród walczących (walka bez sceny). Samo game.combat to walka
+ * sceny, którą MG akurat ogląda, więc się nie liczy.
  */
 const walkaZetonu = zeton => game.combats?.find(c => c.started && (c.scene?.id ?? c.scene) === zeton.parent?.id)
-  ?? game.combats?.find(c => c.started && c.combatants.some(k => k.tokenId === zeton.id && k.sceneId === zeton.parent?.id))
-  ?? (game.combat?.started ? game.combat : null);
+  ?? game.combats?.find(c => c.started && c.combatants.some(k => k.tokenId === zeton.id && k.sceneId === zeton.parent?.id));
 
 Hooks.on("moveToken", (zeton, ruch) => {
-  if (!game.user.isActiveGM || ruch?.method === "undo") return;
+  if (!game.user.isActiveGM) return;
+  // Ctrl+Z: cofnij skutki ostatniego ruchu tego żetonu (efekty po odejściu od sąsiada, jednorazowe zapisy pamięci).
+  if (ruch?.method === "undo") {
+    kolejka = kolejka.then(() => cofnijRuch(zeton)).catch(err => console.error(`${SYSTEM_ID} | cofnięcie ruchu`, err));
+    return;
+  }
   const walka = walkaZetonu(zeton);
   if (!walka) return;
   if (!ruch?.passed?.waypoints?.length || !zeton.actor) return;
@@ -258,7 +264,7 @@ Hooks.on("moveToken", (zeton, ruch) => {
     await ruchNadpobudliwosci(zeton, walka);
     await prowokacjeRuchu(zeton, droga);
     // Położenie po ruchu (partia 2.1): Postawa Czapli, Przyczajony w dymie, Postawa Strzelecka, Kontrola, Znienacka, Pogoń, Zamęt.
-    await polozeniePoRuchu(zeton, droga);
+    await polozeniePoRuchu(zeton, droga, walka);
   }).catch(err => console.error(`${SYSTEM_ID} | akcje po ruchu`, err));
 });
 

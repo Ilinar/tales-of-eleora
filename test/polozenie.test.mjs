@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { odleglosc, sasiaduja, metryMiedzy, naMetry, zasiegBroni, wZasiegu, zasiegZAtutow, polaFlanki, flanka, lepszaFlanka,
   osaczenie, ileObok, ileFlankowanych, dodajLiczbyPolozenia, celeBezSasiada, PROG_OSACZENIA, metryNaPoleSceny, widoczneZetony, flankaAtaku,
-  naLinii, metryZJednostekSceny } from "../module/rules/polozenie.mjs";
+  naLinii, metryZJednostekSceny, flankaZBliska, zbierzPolaObok, straznikKart, wStozku, pasujeWybor } from "../module/rules/polozenie.mjs";
 import { karaDystansu } from "../module/rules/bron.mjs";
 
 test("odległość do kary za dystans w metrach: scena w stopach liczy pola, scena w metrach swoją skalę", () => {
@@ -236,4 +236,52 @@ test("żeton 0,5 bez siatki ma środek w połowie swojego boku", () => {
   // Dwa żetony 0,5 obok siebie bez siatki: środki 0,5 pola od siebie.
   assert.ok(Math.abs(odleglosc(z(0, 0, 0.5, 0.5), z(0.5, 0, 0.5, 0.5), B) - 0.5) < 1e-9);
   assert.equal(naLinii(z(0, 0), z(4, 0), z(2, 0.6, 0.5, 0.5)).naLinii, false, "mały żeton nad linią");
+});
+
+test("flanka z bliska (Znienacka, Okazja): atakujący daleko w rzędzie nie flankuje", () => {
+  // Atakujący 5 pól od celu w tym samym rzędzie, sojusznik po drugiej stronie celu.
+  assert.equal(flanka(z(0, 1), z(5, 1), [z(6, 1)], K).rodzaj, "pelna", "sama flanka patrzy tylko na kierunek");
+  assert.equal(flankaZBliska(z(0, 1), z(5, 1), [z(6, 1)], K, 1).rodzaj, null);
+  assert.equal(flankaZBliska(z(4, 1), z(5, 1), [z(6, 1)], K, 1).rodzaj, "pelna");
+  // Broń z zasięgiem 2 m flankuje o pole dalej.
+  assert.equal(flankaZBliska(z(3, 1), z(5, 1), [z(6, 1)], K, 2).rodzaj, "pelna");
+  assert.equal(flankaZBliska(z(3, 1), z(5, 1), [z(6, 1)], K, 1).rodzaj, null);
+  // Bez siatki: sąsiad tak, daleko nie.
+  assert.equal(flankaZBliska(z(4, 1), z(5, 1), [z(6, 1)], B, 1).rodzaj, "pelna");
+  assert.equal(flankaZBliska(z(0, 1), z(5, 1), [z(6, 1)], B, 1).rodzaj, null);
+});
+
+test("Pętla przez całą turę i karta raz na turę (ruch klawiaturą)", () => {
+  const zebrane = new Map();
+  const cel = z(5, 5);
+  // Trzy ruchy po jednym polu wokół celu: (4,4) → (5,4) → (6,4) → (6,5).
+  assert.equal(zbierzPolaObok(zebrane, "a|c|t1", [z(4, 4), z(5, 4)], cel, K), 1);
+  assert.equal(zbierzPolaObok(zebrane, "a|c|t1", [z(5, 4), z(6, 4)], cel, K), 2);
+  assert.equal(zbierzPolaObok(zebrane, "a|c|t1", [z(6, 4), z(5, 4)], cel, K), 2, "to samo pole drugi raz się nie liczy");
+  assert.equal(zbierzPolaObok(zebrane, "a|c|t1", [z(5, 4), z(6, 5)], cel, K), 3);
+  assert.equal(zbierzPolaObok(zebrane, "a|c|t2", [z(6, 5), z(6, 6)], cel, K), 1, "nowa tura liczy od nowa");
+  const raz = straznikKart();
+  assert.equal(raz("petla|a|c|t1"), true);
+  assert.equal(raz("petla|a|c|t1"), false);
+  assert.equal(raz("petla|a|c|t2"), true);
+});
+
+test("stożek bez siatki: zapas pół pola; na heksach szerszy kąt", () => {
+  // Żeton 3,4 pola przed atakującym (bez siatki środek nie trafia równo w pole), stożek 3 m.
+  const a = z(0, 0), ku = z(1, 0), p = z(3.4, 0);
+  assert.equal(wStozku(a, ku, z(4, 0), 3, K), false, "na kratce bez zapasu");
+  assert.equal(wStozku(a, ku, { x: 3.4, y: 0, w: 1, h: 1 }, 3, B), true);
+  assert.equal(wStozku(a, ku, z(5, 0), 3, B), false);
+  // 55° od osi: poza stożkiem 90°, w stożku 120° (heksy).
+  const bok = { x: Math.cos(55 * Math.PI / 180) * 2, y: Math.sin(55 * Math.PI / 180) * 2, w: 1, h: 1 };
+  assert.equal(wStozku(a, ku, bok, 3, B), false);
+  assert.equal(wStozku(a, ku, bok, 3, { typ: "heks", metryNaPole: 1 }), true);
+});
+
+test("Lęk przed bronią: słowo „broń” w wyborze się pomija", () => {
+  assert.equal(pasujeWybor("Broń palna", ["Muszkiet", "Palna"]), true);
+  assert.equal(pasujeWybor("bronią palną", ["Palna"]), true);
+  assert.equal(pasujeWybor("Topory", ["Topór"]), true);
+  assert.equal(pasujeWybor("Broń palna", ["Miecz", "Biała"]), false);
+  assert.equal(pasujeWybor("Broń", ["Palna"]), false);
 });

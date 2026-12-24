@@ -253,6 +253,13 @@ export function flanka(atak, cel, sojusznicy = [], siatka = {}) {
 }
 
 /**
+ * Flanka, którą atakujący tworzy z sojusznikiem (Znienacka, Okazja): atakujący musi mieć cel w zasięgu broni białej
+ * (`zasieg` w metrach; sąsiad zawsze), bo z daleka nikogo nie flankuje. Dalej jak `flanka`.
+ */
+export const flankaZBliska = (atak, cel, sojusznicy = [], siatka = {}, zasieg = 1) =>
+  wZasiegu(atak, cel, zasieg, siatka) ? flanka(atak, cel, sojusznicy, siatka) : { rodzaj: null, ktory: -1 };
+
+/**
  * Numery celów, które nie stoją obok żadnego innego celu (Cięcie, Zamaszysty Atak: pola sąsiadujące ze sobą).
  * Przy jednym celu nie ma czego sprawdzać.
  */
@@ -352,22 +359,25 @@ export function naLiniiMiedzy(a, c, inne = []) {
 /**
  * Czy żeton `p` stoi w stożku od żetonu `a` w stronę żetonu `ku` (Garłacz, Kosa: trzy pola przed atakującym).
  * Kąt stożka liczymy od środka `a` (domyślnie 90°, jak obszar stożka na mapie), długość w metrach jak zasięg broni:
- * odległość w polach razy metry na pole. Żeton na polu atakującego nie stoi w stożku.
+ * odległość w polach razy metry na pole. Żeton na polu atakującego nie stoi w stożku. Poza siatką kwadratową długość ma zapas pół
+ * pola (jak `wZasiegu`), a na heksach domyślny kąt to 120° (trzy sąsiednie heksy przed atakującym).
  * @param {object} a  prostokąt atakującego
  * @param {object} ku  prostokąt, w którego stronę idzie stożek (pierwszy cel)
  * @param {object} p  sprawdzany prostokąt
  * @param {number} metry  długość stożka
  * @param {object} [siatka]
- * @param {number} [kat]  kąt rozwarcia w stopniach
+ * @param {number} [kat]  kąt rozwarcia w stopniach (domyślnie 90°, na heksach 120°)
  */
-export function wStozku(a, ku, p, metry, siatka = {}, kat = 90) {
+export function wStozku(a, ku, p, metry, siatka = {}, kat = siatka?.typ === "heks" ? 120 : 90) {
   if (!a || !ku || !p || naTymPolu(a, p, siatka)) return false;
   const A = srodek(a), K = srodek(ku), P = srodek(p);
   const kx = K.x - A.x, ky = K.y - A.y, px = P.x - A.x, py = P.y - A.y;
   const dk = Math.hypot(kx, ky), dp = Math.hypot(px, py);
   if (!dk || !dp) return false;
   const cos = (kx * px + ky * py) / (dk * dp);
-  return cos >= Math.cos((n(kat) / 2) * Math.PI / 180) - 1e-6 && naMetry(odleglosc(a, p, siatka), siatka) <= n(metry) + 1e-6;
+  const zapas = kwadrat(siatka) ? 0 : 0.5;
+  return cos >= Math.cos((n(kat) / 2) * Math.PI / 180) - 1e-6
+    && naMetry(odleglosc(a, p, siatka), siatka) <= n(metry) + naMetry(zapas, siatka) + 1e-6;
 }
 
 /**
@@ -381,10 +391,40 @@ export function mijaneNaDrodze(pola = [], inne = [], siatka = {}) {
   return inne.flatMap((p, i) => droga.some(q => sasiaduja(q, p, siatka)) ? [i] : []);
 }
 
+/** Pola drogi (bez startu) obok żetonu `p` jako klucze "x,y". */
+const polaObok = (pola, p, siatka) =>
+  pola.slice(1).filter(q => sasiaduja(q, p, siatka) && !naTymPolu(q, p, siatka)).map(q => `${Math.round(n(q.x))},${Math.round(n(q.y))}`);
+
 /** Ile różnych pól drogi (bez startu) sąsiaduje z żetonem `p` (Pętla: ruch po 3 polach obok przeciwnika). */
 export function polaDrogiObok(pola = [], p, siatka = {}) {
-  const klucze = new Set(pola.slice(1).filter(q => sasiaduja(q, p, siatka) && !naTymPolu(q, p, siatka)).map(q => `${Math.round(n(q.x))},${Math.round(n(q.y))}`));
-  return klucze.size;
+  return new Set(polaObok(pola, p, siatka)).size;
+}
+
+/**
+ * Pętla przez całą turę („w jednej turze poruszysz się po 3 polach”): dopisuje pola tego ruchu obok przeciwnika do pól
+ * zebranych pod kluczem (postać, przeciwnik, tura) i zwraca, ile ich jest. Ruch klawiaturą to wiele ruchów po jednym polu.
+ * Przeciwnik, który sam się przesunął, ma pola liczone względem miejsca, w którym stał przy każdym ruchu.
+ * @param {Map<string, Set<string>>} zebrane
+ */
+export function zbierzPolaObok(zebrane, klucz, pola = [], p, siatka = {}) {
+  const zbior = zebrane.get(klucz) ?? new Set();
+  for (const k of polaObok(pola, p, siatka)) zbior.add(k);
+  zebrane.set(klucz, zbior);
+  return zbior.size;
+}
+
+/**
+ * Strażnik kart po ruchu: funkcja, która dla danego klucza (skrypt, postać, cel, tura) zwraca true tylko za pierwszym
+ * razem. Ruch klawiaturą to wiele ruchów po jednym polu, a karta ma przyjść raz. `max`: po tylu kluczach zapis zaczyna się od nowa.
+ */
+export function straznikKart(max = 2000) {
+  const byly = new Set();
+  return klucz => {
+    if (byly.has(klucz)) return false;
+    if (byly.size >= max) byly.clear();
+    byly.add(klucz);
+    return true;
+  };
 }
 
 /**
@@ -419,11 +459,12 @@ export const wyborZNazwy = nazwa => normPl(/\(([^)]+)\)\s*$/.exec(String(nazwa ?
 /**
  * Czy tekst wyboru pasuje do którejś nazwy: każde słowo wyboru (od 3 liter) ma w nazwie słowo o tych samych pierwszych
  * literach (do 4, nie więcej niż długość krótszego słowa), bez wielkości liter i polskich znaków („topory” pasuje do „Topór”, „wilki” do „Wilk”).
+ * Słowo „broń” (i jego odmiany) w wyborze się pomija, bo rodzaj broni ma krótką etykietę („Broń palna” pasuje do „Palna”).
  */
 export function pasujeWybor(wybor, nazwy = []) {
   const rdzen = s => normPl(s).normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l").split(/[^\p{L}]+/u).filter(x => x.length >= 3);
   const zgodne = (a, b) => { const k = Math.min(4, a.length, b.length); return a.slice(0, k) === b.slice(0, k); };
-  const w = rdzen(wybor);
+  const w = rdzen(wybor).filter(x => !/^bron/.test(x));
   if (!w.length) return false;
   return nazwy.some(n => { const r = rdzen(n); return w.every(x => r.some(y => zgodne(x, y))); });
 }

@@ -446,8 +446,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         zaMaloZwierzat: koszt.zaMaloZwierzat ? game.i18n.format("EL.Towarzysz.zaMaloZwierzat", { trudnosc: b.system.bestia?.trudnosc ?? 0, poziom: zwierzeta }) : ""
       };
     });
-    // Limit z Intuicji (Więź Stada, Sfora): ostrzeżenie pod listą, nie blokada.
-    const lim = limitTowarzyszy({ skrypty: s.skrypty ?? [], intuicja: s.atrybuty?.intuicja?.pula,
+    // Limit z poziomu Intuicji bez premii z efektów (Więź Stada, Sfora; jak limit umiejętności): ostrzeżenie, nie blokada.
+    const lim = limitTowarzyszy({ skrypty: s.skrypty ?? [], intuicja: s.atrybuty?.intuicja?.wartosc,
       trudnosci: lista.filter(b => !b.brak).map(b => b.trudnosc) });
     const uwagi = [lim.ponadLimit ? game.i18n.format("EL.Towarzysz.ponadLimit", { ile: lista.filter(b => !b.brak).length, limit: lim.limit }) : "",
       lim.zaTrudne ? game.i18n.format("EL.Towarzysz.zaTrudne", { ile: lim.zaTrudne, trudnosc: TRUDNOSC_SFORY }) : ""].filter(Boolean);

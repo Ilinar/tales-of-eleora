@@ -370,8 +370,8 @@ export function strozeObok(aktor) {
  * Postacie i obszary, które zasłaniają atak dystansowy na cel (podręcznik, „Zasłonięcie”): żetony na linii strzału
  * między atakującym a celem (rules/polozenie.mjs → naLiniiMiedzy) i obszar Pyłu Węgielnego, w którym stoi cel.
  * null bez żetonów na bieżącej scenie.
- * @returns {null|{postacie: string[], pyl: boolean, dym: boolean, dymAtakujacy: boolean}}  `dym`: cel w Zasłonie Dymnej,
- *   `dymAtakujacy`: atakujący w niej stoi
+ * @returns {null|{postacie: string[], zetony: {token: string, nazwa: string}[], pyl: boolean, dym: boolean}}  `dym`: cel w Zasłonie Dymnej
+ *   (kara dotyczy ataku na postać w obszarze, nie ataku z obszaru)
  */
 export function zaslonieciaCelu(aktor, cel) {
   const siatka = siatkaSceny();
@@ -379,10 +379,11 @@ export function zaslonieciaCelu(aktor, cel) {
   const jego = cel?.token ? fromUuidSync(cel.token, { strict: false })?.object : null;
   if (!siatka || !moj || !jego || jego.scene !== canvas.scene) return null;
   const A = prostokat(moj.document, siatka), C = prostokat(jego.document, siatka);
-  const inne = zetonySceny([moj, jego]).filter(przytomny).map(t => ({ ...prostokat(t.document, siatka), nazwa: t.name }));
+  const inne = zetonySceny([moj, jego]).filter(przytomny).map(t => ({ ...prostokat(t.document, siatka), nazwa: t.name, token: t.document.uuid }));
   const nazwyCelu = nazwyObszarowZetonu(jego);
-  return { postacie: naLiniiMiedzy(A, C, inne).map(t => t.nazwa), pyl: nazwyCelu.has(norm("Pył Węgielny")),
-    dym: nazwyCelu.has(norm("Zasłona Dymna")), dymAtakujacy: wObszarzeONazwie(moj, "Zasłona Dymna") };
+  const naLinii = naLiniiMiedzy(A, C, inne);
+  return { postacie: naLinii.map(t => t.nazwa), zetony: naLinii.map(t => ({ token: t.token, nazwa: t.nazwa })), pyl: nazwyCelu.has(norm("Pył Węgielny")),
+    dym: nazwyCelu.has(norm("Zasłona Dymna")) };
 }
 
 /**

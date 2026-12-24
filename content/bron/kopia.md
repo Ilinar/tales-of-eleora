@@ -22,4 +22,4 @@ Kopie, w Panleorii często nazywane Drzewami, są podstawową bronią Elearów i
 - Kopia jest bronią jednorazową – zwykle po udanym trafieniu pęka, pozostając w przeciwniku, choć zdarza się, że na jedną kopię udaje się nabić nawet kilku wrogów. Po trafieniu rzuć kostką – sukces oznacza, że kopia się nie złamała. W przypadku porażki kopia zostaje złamana.
 - Używając kopii, masz dostęp do reakcji Pchnięcie.
 
-*W Foundry: zasięg broni to 4 metry, jak w tabeli broni. Po trafieniu karta ataku ma przycisk rzutu k6: wynik od 1 do 3 łamie kopię (z Kopiejnikiem tylko 1 i 2). Złamaną kopię usuń z ekwipunku sam.*
+*W Foundry: zasięg broni to 4 metry, jak w tabeli broni. Po trafieniu karta ataku ma przycisk rzutu k6 (znika po rzucie): wynik od 1 do 3 łamie kopię (z Kopiejnikiem tylko 1 i 2). Złamaną kopię usuń z ekwipunku sam.*

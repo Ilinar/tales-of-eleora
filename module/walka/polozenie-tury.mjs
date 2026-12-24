@@ -10,7 +10,7 @@
  */
 import { SYSTEM_ID, RODZAJE_BRONI, RODZAJE_RECEPTUR } from "../config.mjs";
 import { sasiaduja, wyborZNazwy, pasujeWybor } from "../rules/polozenie.mjs";
-import { siatkaSceny, prostokat, wrogieNaScenie, podZaklecieUmyslu, zetonAktora } from "./polozenie.mjs";
+import { siatkaSceny, prostokat, wrogieNaScenie, podZaklecieUmyslu, zetonWWalce } from "./polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 
 const F = (k, d) => game.i18n.format(k, d);
@@ -80,8 +80,8 @@ export async function koniecTuryPolozenia(combatant) {
 /**
  * Lęk przed Magią i Lęk przed Alchemią: postacie stojące obok żetonu `aktor` albo obok żetonów `miejsca` (uuid żetonów
  * celów rzutu preparatem), które mają skrypt `skrypt` z wyborem w nawiasie nazwy atutu pasującym do którejś z `nazwy`.
- * Czat przypomina każdej z nich o Ucieczce. Liczy z bieżącej sceny klienta, który używa magii albo preparatu (to on
- * wysyła kartę); bez mapy albo na heksach nic nie robi. Ta sama para (bojący się i sprawca) dostaje przypomnienie
+ * Czat przypomina każdej z nich o Ucieczce. Liczy na scenie żetonu postaci (przy `bezSiebie` na scenie pierwszego celu),
+ * nie na scenie oglądanej przez klienta; bez żetonu albo na heksach nic nie robi. Ta sama para (bojący się i sprawca) dostaje przypomnienie
  * najwyżej raz na LEK_PRZERWA_MS, bo każde Słowo formuły Arkanów to osobna Inkantacja.
  * @param {Actor} aktor  kto wyzwala magię albo używa preparatu
  * @param {"lekPrzedMagia"|"lekPrzedAlchemia"} skrypt
@@ -94,13 +94,15 @@ const ostatnieLeki = new Map();
 
 export async function przypomnijLek(aktor, skrypt, nazwy, { miejsca = [], co = "", bezSiebie = false } = {}) {
   try {
-    const siatka = siatkaSceny();
-    if (!siatka || siatka.typ === "heks" || !canvas?.scene) return;
-    const moj = bezSiebie ? null : zetonAktora(aktor)?.document ?? null;
-    const zrodla = [moj, ...miejsca.map(u => fromUuidSync(u, { strict: false })).filter(d => d?.parent === canvas.scene)].filter(Boolean);
+    const moj = bezSiebie ? null : zetonWWalce(aktor);
+    const cele = miejsca.map(u => fromUuidSync(u, { strict: false })).filter(d => d?.parent);
+    const scena = moj?.parent ?? cele[0]?.parent ?? null;
+    const siatka = scena ? siatkaSceny(scena) : null;
+    if (!siatka || siatka.typ === "heks") return;
+    const zrodla = [moj, ...cele.filter(d => d.parent === scena)].filter(Boolean);
     if (!zrodla.length) return;
     const P = zrodla.map(d => ({ id: d.id, R: prostokat(d, siatka) }));
-    for (const t of canvas.scene.tokens) {
+    for (const t of scena.tokens) {
       const a = t.actor;
       if (!a || a === aktor || t.hidden || a.maStan?.("nieprzytomnosc")) continue;
       const lek = (a.system.skrypty ?? []).find(s => s.skrypt === skrypt && pasujeWybor(wyborZNazwy(s.zrodlo), nazwy));

@@ -1129,3 +1129,16 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 248. **Odrzucenie (Granatowi Magowie)**: strona mówi „reakcja Pchnięcia”, a Pchnięcie jest akcją Inkantacji. Czy chodzi
      o tę akcję? Przyjęte: tak.
 249. **Prószenie**: czy Pył rzucony na puste pole też zużywa jedną z 4 dawek? Przyjęte: tak.
+
+## Liczenie: po przeglądzie etapu 2
+
+250. **Powrót do zdrowia w teście spornym**: czy wszystkie sukcesy liczą się jako Przebicia (Trudność 0)? Przyjęte: tak.
+251. **Gniew Morza użyty po własnej turze**: czy trwa co najmniej do następnej własnej tury? Przyjęte: tak, nie mija
+     wcześniej.
+252. **Pierwsza runda po Turze Zaskoczenia**: czy postać zaskoczona ma „pierwszą rundę” w drugiej rundzie walki
+     (Beregowie, Rzeczniacy, Zawsze przygotowany)? Przyjęte: tak.
+253. **Pętla**: czy pola obok przeciwnika liczą się z całej tury? Przyjęte: tak.
+254. **Atak w kształcie** (Garłacz, Błyskawica): czy inny cel tego samego ataku zasłania cel? Przyjęte: nie.
+255. **Zniknięcie (Wargin)**: czy „3 metry” to pełna odległość, czy tylko wolne pola między żetonami? Przyjęte: pełna
+     odległość.
+256. **Taktyka Obronna**: czy premia znika, gdy towarzysz odejdzie od wybranego? Przyjęte: zostaje.

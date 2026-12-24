@@ -23,6 +23,9 @@ export function odczytajPamiec(flaga) {
   try { return JSON.parse(flaga); } catch { return null; }
 }
 
+/** Zdarzenie zapisane na początku własnej tury (Zasiek): tura bez innych zdarzeń też ma swój wpis `wlasnaTura`. */
+export const ZDARZENIE_POCZATKU_TURY = "poczatekTury";
+
 /** Pamięć dla tej walki: zapis z innej walki się nie liczy. `walka`: id trwającej walki; poza walką null. */
 export const pamiecWalki = (flaga, walka = "") => !walka ? null : flaga?.walka === walka ? flaga : { walka };
 
@@ -60,6 +63,33 @@ export function zapiszZdarzenia(pamiec, zdarzenia, { tura, runda, wlasna = null 
   const poprzednia = wlasna && stara && stara.klucz !== wlasna ? stara : pamiec.zdarzenia?.poprzedniaWlasnaTura;
   return { ...pamiec, zdarzenia: { ...pamiec.zdarzenia, tura: dodaj("tura", tura), runda: dodaj("runda", runda),
     wlasnaTura: dodaj("wlasnaTura", wlasna), walka: dodaj("walka"), ...(poprzednia ? { poprzedniaWlasnaTura: poprzednia } : {}) } };
+}
+
+/**
+ * Cofnięcie zdarzeń zapisanych przy ruchu żetonu (Ctrl+Z: Postawa Czapli, Zasiek, Zamęt, Zniknięcie): każde zdarzenie
+ * odejmuje się raz we wpisach tury, rundy, własnej tury i walki, ale tylko we wpisach z kluczami z chwili zapisu
+ * (późniejsza tura zostaje bez zmian). Zdarzenie, którego licznik spadł do zera, znika też z kolejności.
+ * @param {object|null} pamiec
+ * @param {string[]} zdarzenia
+ * @param {{tura?: string|null, runda?: string|null, wlasna?: string|null}} klucze  klucze z chwili zapisu
+ * @returns {object|null}  nowa pamięć
+ */
+export function cofnijZdarzenia(pamiec, zdarzenia = [], klucze = {}) {
+  if (!pamiec?.zdarzenia || !zdarzenia.length) return pamiec;
+  const kluczOkresu = { tura: klucze.tura, runda: klucze.runda, wlasnaTura: klucze.wlasna };
+  const nowe = { ...pamiec.zdarzenia };
+  for (const okres of ["tura", "runda", "wlasnaTura", "walka"]) {
+    const wpis = nowe[okres];
+    if (!wpis || (okres !== "walka" && (!kluczOkresu[okres] || wpis.klucz !== kluczOkresu[okres]))) continue;
+    const ile = { ...wpis.ile }, kolejnosc = { ...wpis.kolejnosc };
+    for (const z of zdarzenia) {
+      if (!n(ile[z])) continue;
+      ile[z] = n(ile[z]) - 1;
+      if (!ile[z]) { delete ile[z]; delete kolejnosc[z]; }
+    }
+    nowe[okres] = { ...wpis, ile, kolejnosc };
+  }
+  return { ...pamiec, zdarzenia: nowe };
 }
 
 /**
@@ -110,8 +140,15 @@ export function warunekPamieci(pamiec, klucze, w, dodatkowePrzed = []) {
     const wpisUzycia = w.teraz ? wpisOkresu(pamiec, w.teraz, klucze) : wpis;
     return !!pamiec && w.bez.every(z => !n(wpis?.ile?.[z])) && dodatkowePrzed.every(z => !n(wpisUzycia?.ile?.[z]));
   }
-  // `rozne`: tyle różnych zdarzeń z tym początkiem (Krwawy Zew: Krwawe Skoki na różnych przeciwników).
-  if (w.rozne) return Object.entries(wpis?.ile ?? {}).filter(([k, v]) => k.startsWith(w.rozne) && n(v) > 0).length >= Math.max(1, n(w.min));
+  // `rozne`: tyle różnych zdarzeń z tym początkiem (Krwawy Zew: Krwawe Skoki na różnych przeciwników). Samo użycie
+  // pozycji (`dodatkowePrzed`) po ostatnim z nich kończy warunek (Kołowrót: raz po ataku Szablą i Puklerzem).
+  if (w.rozne) {
+    const zgodne = Object.entries(wpis?.ile ?? {}).filter(([k, v]) => k.startsWith(w.rozne) && n(v) > 0).map(([k]) => k);
+    if (zgodne.length < Math.max(1, n(w.min))) return false;
+    const k = wpis?.kolejnosc ?? {};
+    const po = Math.max(0, ...zgodne.map(z => n(k[z])));
+    return dodatkowePrzed.every(z => n(k[z]) < po);
+  }
   const lista = w.powtorzenie
     ? Object.keys(wpis?.ile ?? {}).filter(z => z.startsWith(w.powtorzenie) && n(wpis.ile[z]) >= Math.max(2, n(w.min)))
     : [w.po].flat().filter(Boolean);

@@ -63,7 +63,7 @@ Rozgniewani wpadają w niepowstrzymany szał bojowy. Beregowie mogą użyć reak
 > **Gniew Morza** (reakcja)
 > W pierwszej turze każdej walki możesz zdecydować się użyć tej reakcji – jeśli jej użyjesz, wpadasz w Szał. Pod wpływem Gniewu Morza postać nie musi wykonywać akcji ataku, bądź ruchu na początku swojej tury, jednak jeśli przez całą rundę nie wykona akcji ataku, Gniew Morza się kończy.
 
-*W Foundry: przycisk „Gniew Morza” na liście reakcji w zakładce Bitwa zużywa Reakcję i kładzie na postać efekt „Gniew Morza” ze stanem Szał. W walce przycisk jest podświetlony w pierwszej rundzie; później użycie tylko ostrzega. Na początku twojej tury system sprawdza, czy od poprzedniej twojej tury zaatakowałeś: jeśli nie, zdejmuje efekt i pisze o tym w czacie. Atak liczy się z przycisków ataku na karcie.*
+*W Foundry: przycisk „Gniew Morza” na liście reakcji w zakładce Bitwa zużywa Reakcję i kładzie na postać efekt „Gniew Morza” ze stanem Szał. W walce przycisk jest podświetlony w pierwszej rundzie (gdy byłeś zaskoczony w Turze Zaskoczenia, także w drugiej); później użycie tylko ostrzega. Na początku twojej tury system sprawdza, czy od poprzedniej twojej tury zaatakowałeś: jeśli nie, zdejmuje efekt i pisze o tym w czacie. Gdy użyjesz reakcji po swojej turze w rundzie, najbliższa twoja tura efektu jeszcze nie zdejmuje. Atak liczy się z przycisków ataku na karcie.*
 
 ## Cecha – Łzy Svara
 

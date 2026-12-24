@@ -1064,8 +1064,9 @@ export const WARUNKI_GDY = {
   dwaZnacznikiCelowania: { etykieta: "EL.Atut.gdy.dwaZnacznikiCelowania", pamiec: { po: "znacznikCelowania", okres: "tura", min: 2 } },
   // Dwa Krwawe Skoki na różnych przeciwników w tej turze (walka/atak.mjs zapisuje „uzycie:<zdolność>@<cel>”; Krwawy Zew).
   dwaKrwaweSkoki: { etykieta: "EL.Atut.gdy.dwaKrwaweSkoki", pamiec: { rozne: "uzycie:krwawy skok@", okres: "tura", min: 2 } },
-  // Bez akcji Ruchu z listy w poprzedniej własnej turze, pozycja jeszcze nieużyta w tej (Zasiek).
-  bezRuchuWPoprzedniejTurze: { etykieta: "EL.Atut.gdy.bezRuchuWPoprzedniejTurze", pamiec: { bez: ["uzycie:ruch"], okres: "poprzedniaWlasnaTura", teraz: "tura" } },
+  // Bez Ruchu w poprzedniej własnej turze (akcja Ruchu z listy albo przesunięty żeton), pozycja jeszcze nieużyta w tej
+  // (Zasiek). Wpis każdej własnej tury zapisuje się na jej początku (walka/walka.mjs), więc tura bez zdarzeń też się liczy.
+  bezRuchuWPoprzedniejTurze: { etykieta: "EL.Atut.gdy.bezRuchuWPoprzedniejTurze", pamiec: { bez: ["uzycie:ruch", "ruchZetonu"], okres: "poprzedniaWlasnaTura", teraz: "tura" } },
   // Był już Okrzyk w tej walce, a od niego pozycja nieużyta; `okrzyk: "inny"`: okno wyboru ostrzega, gdy to ten sam Okrzyk
   // co poprzedni (walka/magia.mjs → okrzykZPozycji; Wolność Artystyczna).
   innyOkrzyk: { etykieta: "EL.Atut.gdy.innyOkrzyk", pamiec: { po: "okrzyk", okres: "walka" }, okrzyk: "inny" },

@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { zdolnosciPostaci } from "../module/rules/zdolnosci.mjs";
 import { oczekiwaneZdolnosci } from "../module/rules/rozwoj.mjs";
-import { warunekPamieci, zapiszZdarzenia, przygotowaniaZeSkryptow, zdarzeniaPochodne, ostatnieZdarzenie, okrzykiDoPowtorzenia, liczbaZPamieci, ustawWPamieci } from "../module/rules/pamiec.mjs";
+import { warunekPamieci, zapiszZdarzenia, przygotowaniaZeSkryptow, zdarzeniaPochodne, ostatnieZdarzenie, okrzykiDoPowtorzenia, liczbaZPamieci, ustawWPamieci, cofnijZdarzenia } from "../module/rules/pamiec.mjs";
 import { ulgiKosztu } from "../module/rules/ulgi.mjs";
 import { WARUNKI_GDY } from "../module/config.mjs";
 import { dokument, rozbierz } from "../tools/pola.mjs";
@@ -112,6 +112,13 @@ test("Zasiek: bez akcji Ruchu w poprzedniej własnej turze, raz w tej", () => {
   const nowa = zapiszZdarzenia(bezRuchu, ["uzycie:ruch"], t2);
   assert.equal(warunekPamieci(nowa, t2, w, ["uzycie:zasiek"]), true);
   assert.equal(warunekPamieci(zapiszZdarzenia(nowa, ["uzycie:zasiek"], t2), t2, w, ["uzycie:zasiek"]), false);
+  // Przesunięty żeton liczy się jak Ruch.
+  assert.equal(warunekPamieci(zapiszZdarzenia({ walka: "w" }, ["ruchZetonu"], t1), t2, w, ["uzycie:zasiek"]), false);
+  // Tura bez zdarzeń (sam wpis z początku tury) jest poprzednią turą, a nie tura z Ruchem sprzed niej.
+  const t3 = { tura: "w|3|0", runda: "w|3", wlasna: "w|3|0" };
+  const pustaT2 = zapiszZdarzenia(zRuchem, ["poczatekTury"], t2);
+  const startT3 = zapiszZdarzenia(pustaT2, ["poczatekTury"], t3);
+  assert.equal(warunekPamieci(startT3, t3, w, ["uzycie:zasiek"]), true);
   const pozycja = listaTypu("archetypy/strzelec/strzelec-wyborowy.md", 3).find(z => z.opis.includes("akcji Ruchu"));
   assert.equal(pozycja?.gdy, "bezRuchuWPoprzedniejTurze");
 });
@@ -163,4 +170,22 @@ test("Ofensywna Analiza: Przygotowania po Analizie w rundzie; Improwizacja i Wol
   assert.equal(WARUNKI_GDY.innyOkrzyk.okrzyk, "inny");
   const min = listaTypu("archetypy/herold/minstrel.md", 3).find(z => z.opis.includes("inny niż poprzedni"));
   assert.equal(min?.gdy, "innyOkrzyk");
+});
+
+test("Ctrl+Z ruchu: zapis ruchu znika z pamięci tej tury, późniejsza tura bez zmian", () => {
+  const w = WARUNKI_GDY.poPrzygotowaniuBezRuchu.pamiec;
+  const t1 = { tura: "w|1|0", runda: "w|1", wlasna: "w|1|0" };
+  const poRuchu = zapiszZdarzenia(zapiszZdarzenia({ walka: "w" }, ["przygotowanie"], t1), ["ruchZetonu"], t1);
+  assert.equal(warunekPamieci(poRuchu, t1, w), false);
+  const cofniete = cofnijZdarzenia(poRuchu, ["ruchZetonu"], t1);
+  assert.equal(warunekPamieci(cofniete, t1, w), true);
+  assert.equal(cofniete.zdarzenia.walka.ile.ruchZetonu, undefined);
+  assert.equal(cofniete.zdarzenia.tura.ile.przygotowanie, 1);
+  // Dwa ruchy, jeden cofnięty: licznik spada o 1.
+  const dwa = zapiszZdarzenia(poRuchu, ["ruchZetonu"], t1);
+  assert.equal(cofnijZdarzenia(dwa, ["ruchZetonu"], t1).zdarzenia.tura.ile.ruchZetonu, 1);
+  // Klucze z innej tury nie ruszają wpisu tury.
+  const inna = cofnijZdarzenia(poRuchu, ["ruchZetonu"], { tura: "w|2|0", runda: "w|2", wlasna: "w|2|0" });
+  assert.equal(inna.zdarzenia.tura.ile.ruchZetonu, 1);
+  assert.equal(inna.zdarzenia.walka.ile.ruchZetonu, undefined, "walka liczy się zawsze");
 });

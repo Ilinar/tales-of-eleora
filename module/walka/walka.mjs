@@ -23,7 +23,8 @@
  * Krwawienie nie liczy się dwa razy. Po zmianie rundy kolejność liczy się od nowa bez starych oddań (_onUpdate),
  * a aktywny MG zdejmuje stare flagi na początku rundy.
  */
-import { SYSTEM_ID } from "../config.mjs";
+import { SYSTEM_ID, WARUNKI_GDY } from "../config.mjs";
+import { ZDARZENIE_POCZATKU_TURY } from "../rules/pamiec.mjs";
 import { policzObrazenia, obrazeniaStanuPoAtutach } from "../rules/obrazenia.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { preparatyPostaci, bezObrazenPodpalenia, efektParalizu } from "../rules/skrypty.mjs";
@@ -47,7 +48,7 @@ import { poczatekTuryWiary } from "./wiara.mjs";
 import { poczatekTuryZdarzenMagii } from "./zdarzenia-magii.mjs";
 import { oddanieUczestnika, oddanieZTrackera, zaKimStoi } from "./oddanie.mjs";
 import { zarejestrujDrugaTure, uczestnicyInicjatywy, uczestnikZeZnacznikami, pierwszaTuraId } from "./druga-tura.mjs";
-import { poczatekTuryPolozenia, koniecTuryPolozenia } from "./polozenie-tury.mjs";
+import { poczatekTuryPolozenia, koniecTuryPolozenia, FLAGA_BEZ_PRZECIWNIKA } from "./polozenie-tury.mjs";
 
 /** Uczestnik jako dane do porównania kolejności. */
 function doPorownania(c) {
@@ -204,7 +205,7 @@ export class EleoraCombat extends Combat {
 
   /**
    * Paraliż Bojowy (atut, skrypt `paralizBojowy`): postać zaczyna walkę Unieruchomiona z Siłą z config.SKRYPTY_ATUTOW
-   * (efekt bez limitu tur; zdejmuje go Wyzwolenie albo gracz). Efekt z poprzedniej walki zastępuje nowy. Karta w czacie.
+   * (efekt bez limitu tur, do końca walki; wcześniej zdejmuje go Wyzwolenie albo gracz). Efekt z poprzedniej walki zastępuje nowy. Karta w czacie.
    */
   async #paralizBojowy() {
     const zrobieni = new Set();
@@ -246,6 +247,9 @@ export class EleoraCombat extends Combat {
     if (aktor) await poczatekTuryPolozenia(combatant).catch(err => console.error(`${SYSTEM_ID} | położenie na początku tury`, err));
     // Gniew Morza mija po rundzie bez ataku postaci (walka/zdarzenia-zapisane.mjs).
     if (aktor) await poczatekTuryGniewuMorza(this, aktor).catch(err => console.error(`${SYSTEM_ID} | Gniew Morza na początku tury`, err));
+    // Zasiek: wpis tej tury w pamięci walki, żeby następna tura widziała ją jako poprzednią także wtedy, gdy nic w niej nie zaszło.
+    if (aktor?.pamiec && (aktor.system.atuty ?? []).some(x => WARUNKI_GDY[x.gdy]?.pamiec?.okres === "poprzedniaWlasnaTura"))
+      await aktor.zapiszZdarzenia([ZDARZENIE_POCZATKU_TURY], { wszystkie: true }).catch(err => console.error(`${SYSTEM_ID} | pamięć na początku tury`, err));
     if (!aktor?.system?.akcje) return;
     // Tura Zaskoczenia to runda 1 walki z włączoną flagą.
     if (this.getFlag(SYSTEM_ID, "turaZaskoczenia") && context?.round === 1) {
@@ -307,6 +311,8 @@ export function zarejestrujHookiWalki() {
       c.actor?.wyczyscPamiec?.();
       // Analiza (Alchemik 4): wybrani przeciwnicy liczą się do końca walki.
       if (c.actor?.system?.wybory?.analiza?.length) c.actor.update({ "system.wybory.analiza": [] });
+      // Szkoła Łasicy: koniec tury bez przeciwnika obok nie przechodzi do następnej walki.
+      if (c.actor?.getFlag(SYSTEM_ID, FLAGA_BEZ_PRZECIWNIKA) !== undefined) c.actor.unsetFlag(SYSTEM_ID, FLAGA_BEZ_PRZECIWNIKA);
     }
   });
   // Usunięty żeton znika z list Celowania (aktorzy ze świata i niepowiązane żetony na scenach)

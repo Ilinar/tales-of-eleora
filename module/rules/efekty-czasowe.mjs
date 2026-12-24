@@ -407,6 +407,28 @@ export function stanyEfektu(system, definicje) {
 }
 
 /**
+ * Stany ze wszystkich efektów postaci: `suma` poziomów zwykłych wpisów (do limitu stanu) i `minimum` z wpisów
+ * `bezPoziomu` (Pętanie, Poprawa Chwytu, Nić Zwątpienia na już Unieruchomionym): taki wpis nie dodaje poziomu, tylko
+ * trzyma stan co najmniej na swoim poziomie, także gdy starsze źródło minie.
+ * @param {object[]} systemy  dane efektów (item.system)
+ * @returns {{suma: Object<string, number>, minimum: Object<string, number>}}
+ */
+export function sumaStanow(systemy = [], definicje = {}) {
+  const suma = {}, minimum = {};
+  for (const system of systemy) {
+    if (system?.aktywna === false) continue;
+    const lista = system?.stany ?? [];
+    for (const { stan, poziom } of lista.filter(s => s.bezPoziomu)) {
+      if (stan === "krwawienie" || !definicje[stan] || !(poziom > 0)) continue;
+      minimum[stan] = Math.min(definicje[stan].max, Math.max(minimum[stan] ?? 0, poziom));
+    }
+    for (const [stan, p] of Object.entries(stanyEfektu({ ...system, stany: lista.filter(s => !s.bezPoziomu) }, definicje)))
+      suma[stan] = Math.min(definicje[stan].max, (suma[stan] ?? 0) + p);
+  }
+  return { suma, minimum };
+}
+
+/**
  * Stany nowego efektu, gdy ten sam efekt (ten sam `klucz`) już jest na postaci. Stany z poziomami, które znikają same
  * (`koniec: "wlasny"`, `max > 1`: Odsłonięcie, Inspiracja, Osłabienie, Zmrożenie, Podpalenie), dodają poziom do
  * starego, do limitu stanu; drugie „Tam!” daje Odsłonięcie 2. Pozostałe stany, a także Krwawienie (liczy się osobno),

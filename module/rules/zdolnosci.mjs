@@ -160,6 +160,18 @@ export function pozycjaAtakuPogoni(z) {
 }
 
 /**
+ * Atak Okazyjny z przycisku na karcie ataku (Wystawienie, Kontratak, Litania Walki z Olbrzymami): pozycja okna ataku.
+ * Darmowy (bez Reakcji) ma w koszcie nazwę „Ataku Okazyjnego”, żeby `atakOkazyjnyZdolnosci` liczył go jako Atak
+ * Okazyjny (zdarzenie, limit, Nagły Atak).
+ * @param {string} nazwa  nazwa pozycji (EL.Atak.okazyjny)
+ * @param {{darmowy?: boolean, tekstDarmowy?: string}} [opcje]
+ */
+export function pozycjaAtakuOkazyjnego(nazwa, { darmowy = false, tekstDarmowy = "" } = {}) {
+  return { nazwa, koszt: darmowy ? { rodzaj: "darmowa", nazwa: "Ataku Okazyjnego", tekst: tekstDarmowy }
+    : { rodzaj: "reakcja", nazwa: "Ataku Okazyjnego", tekst: nazwa }, opis: "", grupa: "podstawowe", wywolanie: "atak" };
+}
+
+/**
  * Pozycja listy akcji z efektu „darmowe” (config.DARMOWE_DZIALANIA): nazwa (z efektu albo atutu), koszt „darmowa”
  * i wbudowane działanie; `zasob`: co wydaje użycie (config.ZASOBY) albo null; `umiejetnosc`: Okrzyki tej umiejętności
  * na liście wyboru (cele okrzyk i okrzykReakcja, np. Dowodzenie Polowe: Perswazja). null, gdy cel jest nieznany.

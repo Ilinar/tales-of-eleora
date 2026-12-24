@@ -109,7 +109,7 @@
       {{#if przekierowanyOd}}<p class="bez-obrazen">{{localize "EL.Karta.przekierowanyOd" nazwa=przekierowanyOd}}</p>{{/if}}
       {{#if bezKosciCelowania}}<p class="bez-obrazen">{{bezKosciCelowania}}</p>{{/if}}
       {{!-- Trzecie Oko (Strzyga): test Hartu atakującego bez Celowania na celu; porażka odbiera Akcję. --}}
-      {{#if trzecieOko}}<div class="przyciski" data-wlasciciel="{{@root.karta.aktor}}"><button type="button" data-akcja="trzecieOko" data-cel="{{i}}" data-tooltip="{{localize 'EL.Karta.trzecieOkoOpis' zrodlo=trzecieOko}}"><i class="fa-solid fa-eye"></i> {{localize "EL.Karta.trzecieOko" zrodlo=trzecieOko}}</button></div>{{/if}}
+      {{#if trzecieOko}}{{#unless zastosowano.trzecieOko}}<div class="przyciski" data-wlasciciel="{{@root.karta.aktor}}"><button type="button" data-akcja="trzecieOko" data-cel="{{i}}" data-tooltip="{{localize 'EL.Karta.trzecieOkoOpis' zrodlo=trzecieOko}}"><i class="fa-solid fa-eye"></i> {{localize "EL.Karta.trzecieOko" zrodlo=trzecieOko}}</button></div>{{/unless}}{{/if}}
 
       {{#unless obrona}}
       <div class="przyciski" data-wlasciciel="{{aktor}}">

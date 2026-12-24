@@ -245,8 +245,10 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       koniecTuryBezPrzeciwnika: !!this.parent?.getFlag?.(SYSTEM_ID, "bezPrzeciwnikaNaKoniecTury") } : {};
     // Na postaci trwa efekt maści (receptura rodzaju „masc” z „Nałóż”), a postać nie używa tarczy: Tatuaż Raka.
     const mascBezTarczy = !tarcze.length && przedmioty.some(i => i.type === "efekt" && i.system?.aktywna !== false && i.flags?.[SYSTEM_ID]?.rodzajPreparatu === "masc");
-    // Premia oddana innej postaci (Analiza Bitewna): dopóki tamta ma efekt, pozycja jest odznaczona.
-    const premiaNieOddana = !Object.keys(this.parent?.getFlag?.(SYSTEM_ID, "oddanePremie") ?? {}).length;
+    // Premia oddana innej postaci (Analiza Bitewna): dopóki tamta ma efekt, pozycja jest odznaczona. Wpis postaci, której
+    // już nie ma (usunięty aktor albo żeton), się nie liczy; przed wczytaniem świata liczy się każdy.
+    const premiaNieOddana = !Object.values(this.parent?.getFlag?.(SYSTEM_ID, "oddanePremie") ?? {})
+      .some(uuid => !globalThis.game?.ready || !!globalThis.fromUuidSync?.(uuid, { strict: false }));
     this.atuty = dodajLiczby(wlaczWarunki(efekty.filter(e => !dlaTowarzysza(e)),
       { szal: !!this.parent?.stany?.szal, zaslona: liczbaZaslon(this.zaslona) > 0, premiaNieOddana, mascBezTarczy,
         bezSkupionejEmocji: !Object.values(this.magia?.emocje ?? {}).some(v => (Number(v) || 0) > 0), ...spelnione, ...zMetrow }), liczby);

@@ -72,7 +72,7 @@ W ramach Komendy możesz wykonać jedną z Akcji Dodatkowych wybranego przez sie
 
 Gdy używasz akcji Broń się na jednym z członków Stada, wszyscy sąsiadujący z nim członkowie stada otrzymują ten sam bonus do Obrony.
 
-*W Foundry: Komenda „Broń się” nakłada premię na wybranego towarzysza i na każdego twojego towarzysza, którego żeton stoi na polu sąsiednim z jego żetonem na bieżącej scenie. Gdy członek Stada odejdzie od wybranego, system sam zdejmuje mu premię i pisze o tym w czacie (w walce). Wybrany zachowuje premię.*
+*W Foundry: Komenda „Broń się” nakłada premię na wybranego towarzysza i na każdego twojego towarzysza, którego żeton stoi na polu sąsiednim z jego żetonem na bieżącej scenie. Premia zostaje do końca czasu Komendy, także gdy członek Stada potem odejdzie od wybranego.*
 
 ## Poziom 5 – Nawałnica
 

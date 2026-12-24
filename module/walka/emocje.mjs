@@ -288,9 +288,10 @@ export async function wyladowanieMocy(aktor, { szybki = false, koszt = "akcja" }
   }
   // Rosnąca część efektu mnoży się przez Wzmocnienia, a przy `razyZ: przesycenia` przez Przesycenia (Żywa Woda).
   const nakladanie0 = daneNakladania(aktor, item, { razy: z.razyZ === "przesycenia" ? r.przesycenia : wz.wzmocnienia });
-  // Dźwięk Emocji (Bard): cele obok Barda dostają jedno Wzmocnienie więcej; Radosna Ofiara: tylko sojusznicy.
+  // Dźwięk Emocji (Bard): cele obok Barda dostają jedno Wzmocnienie więcej; Radosna Ofiara: tylko sojusznicy. Efekt, który
+  // rośnie z Przesyceń (Żywa Woda), od Wzmocnienia nie rośnie, więc bez tej premii.
   const nakladanie = nakladanie0 ? { ...nakladanie0,
-    ...(maZdolnosc(aktor, ZDOLNOSCI_BARDA.dzwiekEmocji) ? { wzmocnienieSasiadow: ZDOLNOSCI_BARDA.dzwiekEmocji } : {}),
+    ...(maZdolnosc(aktor, ZDOLNOSCI_BARDA.dzwiekEmocji) && z.razyZ !== "przesycenia" ? { wzmocnienieSasiadow: ZDOLNOSCI_BARDA.dzwiekEmocji } : {}),
     ...(opcje.tylkoSojusznicy ? { tylkoSojusznicy: true } : {}) } : null;
   if (!nakladanie) tekst.push(`<p><em>${esc(L("EL.Wiara.bezEfektu"))}</em></p>`);
   const obszar = obszarNaKarte(aktor, item, wz.wzmocnienia, nakladanie);

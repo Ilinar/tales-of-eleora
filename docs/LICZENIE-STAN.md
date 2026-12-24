@@ -42,7 +42,7 @@ Pozycje, przy których rodzaj pracy nie jest pewny:
 - [x] Etap 2.5: ekwipunek, karta postaci i pierwsza tura walki (A)
 - [x] Etap 2.6: limity rozwoju na karcie (A)
 - [x] Etap 2.7: zasady formuł i emocji (A)
-- [ ] Przegląd etapu 2
+- [x] Przegląd etapu 2
 - [x] Etap 3.1: obszary na mapie (D)
 - [x] Etap 3.2: skutki na początku tury z efektu na postaci (D)
 - [x] Przegląd etapu 3
@@ -205,9 +205,9 @@ Narzędzia są w `module/rules/polozenie.mjs` (`sasiaduja`, `metryMiedzy`, `wZas
 - [x] Strzelec/Snajper, poziom 5 – Idealny Moment (`content/archetypy/strzelec/snajper.md`): sprawdzić zasięg broni, przeładowanie i liczbę znaczników Celowania przed „Idealnym Momentem”.
 - [x] Strzelec/Snajper, poziom 8 – Na Wylot (`content/archetypy/strzelec/snajper.md`): sprawdzić, czy atak nie jest Zasłonięty, z linii strzału między żetonami.
 - [x] Strzelec/Strzelec Wyborowy, poziom 2 – Odpowiedz strzałem! (`content/archetypy/strzelec/strzelec-wyborowy.md`): sprawdzić, czy Oznaczony przeciwnik jest w zasięgu broni (`wZasiegu`), zanim pokaże przycisk Ataku Okazyjnego.
-- [x] Strzelec/Strzelec Wyborowy, poziom 5 – Walnięcie Kolbą (`content/archetypy/strzelec/strzelec-wyborowy.md`): sprawdzić, czy przeciwnik sąsiaduje, i ustawić obrażenia jako Ogłuszające.
+- [x] Strzelec/Strzelec Wyborowy, poziom 5 – Walnięcie Kolbą (`content/archetypy/strzelec/strzelec-wyborowy.md`): sprawdzić, czy przeciwnik sąsiaduje, i ustawić obrażenia jako Ogłuszające (system liczy je jako Obuchowe).
 - [x] Strzelec/Zwiadowca, poziom 3 – Dobijający strzał (`content/archetypy/strzelec/zwiadowca.md`): sprawdzić zasięg broni do trafionego przeciwnika, zanim pokaże przycisk Ataku Okazyjnego.
-- [x] Władca Bestii/Mistrz Stada, poziom 4 – Taktyka Obronna (`content/archetypy/wladca-bestii/mistrz-stada.md`): na początku tury zdjąć premię „Broń się” towarzyszowi, który odszedł od chronionego.
+- [x] Władca Bestii/Mistrz Stada, poziom 4 – Taktyka Obronna (`content/archetypy/wladca-bestii/mistrz-stada.md`): premia „Broń się” dla towarzyszy obok wybranego zostaje, gdy potem odejdą (zasady mówią tylko o sąsiadach w chwili Komendy; wybór w docs/DO-DECYZJI.md).
 - [x] Władca Bestii/Pan Kotów, poziom 6 – Znikające (`content/archetypy/wladca-bestii/pan-kotow.md`): sprawdzić zasięg Ruchu do miejsca skoku i ostrzec, gdy jest za daleko.
 - [x] Władca Bestii/Psubrat, poziom 4 – Karcenie (`content/archetypy/wladca-bestii/psubrat.md`): sprawdzić zasięg broni do atakującego, zanim pokaże przycisk Ataku Okazyjnego.
 - [x] Władca Bestii/Psubrat, poziom 8 – Przygotowany Atak (`content/archetypy/wladca-bestii/psubrat.md`): sprawdzić zasięg broni do trafionego przeciwnika, zanim pokaże przycisk Ataku Okazyjnego.
@@ -215,7 +215,7 @@ Narzędzia są w `module/rules/polozenie.mjs` (`sasiaduja`, `metryMiedzy`, `wZas
 - [x] Władca Bestii/Treser, poziom 8 – Kontrola (`content/archetypy/wladca-bestii/treser.md`): sprawdzić warunki „Okazji!” z położenia żetonów i podsunąć przycisk tylko wtedy.
 - [x] Władca Bestii/Treser, poziom 9 – Trening Towarzysza (`content/archetypy/wladca-bestii/treser.md`): pokazać przycisk Ataku Okazyjnego tylko postaci, która stoi obok towarzysza.
 - [x] Wojownik/Fechmistrz, poziom 5 – Wypad (`content/archetypy/wojownik/fechmistrz.md`): liczyć zasięg Wojskowego Przygotowania z broni i znaczników Celowania tak jak przy ataku.
-- [x] Wojownik/Obrońca, poziom 8 – Bezpieczeństwo (`content/archetypy/wojownik/obronca.md`): na początku tury zdjąć efekt Zasłony sojusznikowi, który odszedł z sąsiedniego pola.
+- [x] Wojownik/Obrońca, poziom 8 – Bezpieczeństwo (`content/archetypy/wojownik/obronca.md`): po ruchu zdjąć efekt Zasłony sojusznikowi, który odszedł z sąsiedniego pola; cofnięcie ruchu (Ctrl+Z) przywraca efekt.
 - [x] Archetyp Wojownik, poziom 2 – Wojskowe Przygotowanie (`content/archetypy/wojownik/_archetyp.md`): gdy po Przygotowaniu przeciwnik rusza się w zasięgu broni białej albo z niego wychodzi, podsunąć Atak Okazyjny.
 - [x] Archetyp Wojownik, poziom 10 – Mistrz Wojny (`content/archetypy/wojownik/_archetyp.md`): sprawdzić, czy wskazany przeciwnik jest w zasięgu broni (`wZasiegu`), i ostrzec, gdy nie jest.
 - [x] Strzelec/Łowca, poziom 3 – Postawa Strzelecka (`content/archetypy/strzelec/lowca.md`): gdy po Przygotowaniu Oznaczony przeciwnik rusza się w zasięgu przeładowanej broni, podsunąć Atak Okazyjny.
@@ -256,7 +256,7 @@ Narzędzia są w `module/rules/polozenie.mjs` (`sasiaduja`, `metryMiedzy`, `wZas
 - [x] Bestia – Bazyliszek, cecha Stożek Jadu (`content/bestiariusz/odmience/bazyliszek.md`): zaznaczyć postacie w stożku jako cele i dać przycisk „Zadaj” z 2 obrażeniami.
 - [x] Bestia – Brzeżyk Stróżujący, cecha Stróż (`content/bestiariusz/psowate/brzezyk-strozujacy.md`): w oknie obrony sojusznika stojącego obok bestii doliczać 1 punkt Obrony.
 - [x] Receptura – Pył Węgielny (`content/receptury/pyly/pyl-wegielny.md`): przy ataku dystansowym na żeton w obszarze Pyłu (`zetonWObszarze`) zaznaczyć samo „Przeszkodę”.
-- [x] Receptura – Zasłona Dymna (`content/receptury/pyly/zaslona-dymna.md`): przy ataku na żeton w obszarze albo z obszaru zaznaczyć karę samo.
+- [x] Receptura – Zasłona Dymna (`content/receptury/pyly/zaslona-dymna.md`): przy ataku na żeton w obszarze zaznaczyć karę samo (atak z obszaru na postać poza nim kary nie ma).
 - [x] Receptura – Flakon Oddechu (`content/receptury/pyly/flakon-oddechu.md`): przy Inkantacji w obszarze zaznaczyć karę w oknie zaklęcia samo.
 - [x] Receptura – Pył z Czarnej Stali (`content/receptury/pyly/pyl-z-czarnej-stali.md`): przy Inkantacji w obszarze zaznaczyć premię w oknie zaklęcia samo.
 #### 2.2 Stan celu i własny stan (A)
@@ -356,7 +356,7 @@ Pamięć walki już te zdarzenia zapisuje (`atak`, `przygotowanie`, `zaslona`, `
 - [x] Mag/Granatowi Magowie, poziom 7 – Odrzucenie (`content/archetypy/mag/granatowi-magowie.md`): po Przygotowaniu podsunąć Pchnięcie na wszystkie postacie wokół (`ileObok`).
 - [x] Mag/Szarzy Magowie, poziom 10 – Nieustające Omamy (`content/archetypy/mag/szarzy-magowie.md`): zapisywać zdarzenie z tej zdolności jako `przygotowanie`.
 - [x] Strzelec/Stalomiot, poziom 5 – Mordercze Tempo (`content/archetypy/strzelec/stalomiot.md`): pilnować warunku „Morderczego Tempa” z liczby ataków w turze (`atakTura`).
-- [x] Strzelec/Strzelec Wyborowy, poziom 3 – Zasiek (`content/archetypy/strzelec/strzelec-wyborowy.md`): na początku tury sprawdzić, czy w poprzedniej turze nie było akcji Ruchu, i dopiero wtedy pokazać „Zasiek”.
+- [x] Strzelec/Strzelec Wyborowy, poziom 3 – Zasiek (`content/archetypy/strzelec/strzelec-wyborowy.md`): na początku tury sprawdzić, czy w poprzedniej turze nie było akcji Ruchu (z listy albo przesunięciem żetonu), i dopiero wtedy pokazać „Zasiek”.
 - [x] Władca Bestii/Asan, poziom 3 – Wyczucie Sterowania (`content/archetypy/wladca-bestii/asan.md`): zaznaczać „Wyczucie Sterowania”, gdy w tej turze była reakcja Sterowania (`akcja:sterowanie`).
 - [x] Wojownik/Fechmistrz, poziom 2 – Szermiercze Skupienie (`content/archetypy/wojownik/fechmistrz.md`): pokazywać „Szermiercze Skupienie” tylko po Przygotowaniu (`poPrzygotowaniu`) przy prowokującym przeciwniku.
 - [x] Kawalerzysta/Turak, poziom 4 – Turacka Zasłona (`content/archetypy/kawalerzysta/turak.md`): sprawdzać warunek Turackiej Zasłony z pamięci walki i zdejmować premię zgodnie z opisem.
@@ -395,7 +395,7 @@ Warunek wynika z założonej broni, rodzaju broni, posiadanych przedmiotów, Moc
 - [x] Władca Bestii/Mistrz Stada, poziom 1 – Więź Stada (`content/archetypy/wladca-bestii/mistrz-stada.md`): sprawdzić liczbę towarzyszy w ramce z limitem z Intuicji i ostrzec przy przekroczeniu.
 - [x] Archetyp Wojownik, poziom 1 – Zawsze przygotowany (`content/archetypy/wojownik/_archetyp.md`): pokazywać „Zawsze przygotowany” tylko w pierwszej turze walki albo przy akcji Zaskoczenia.
 - [x] Atut – Sfora (`content/atuty/sfora.md`): sprawdzić liczbę i Trudność towarzyszy w ramce z limitem z Intuicji i ostrzec przy przekroczeniu.
-- [x] Atut – Paraliż Bojowy (`content/atuty/paraliz-bojowy.md`): na początku walki nałożyć sama Unieruchomienie z Siłą 3.
+- [x] Atut – Paraliż Bojowy (`content/atuty/paraliz-bojowy.md`): na początku walki nałożyć sama Unieruchomienie z Siłą 3 do końca walki.
 - [x] Atut – Potężne Cięcie (`content/atuty/szkoly-fechtunku/potezne-ciecie.md`): pokazywać Potężny Atak z tej techniki tylko przy założonej Szabli.
 - [x] Atut – Szkoła Młyna (`content/atuty/szkoly-fechtunku/szkola-mlyna.md`): dodać Puklerz jako broń do ataku i zostawić pozycję „Szermiercza” przy Puklerzu.
 - [x] Atut – Tatuaż Mazari: Rak (`content/atuty/tatuaz-mazari-rak.md`): zaznaczać „pod działaniem maści” samo, gdy na postaci trwa efekt maści.
@@ -704,7 +704,7 @@ Atut: Napędzony Szałem: zdanie „podczas Szału zamiast ataku możesz Rozład
 
 ### Poprawka ręczna i rzadkie przypadki (17)
 
-Mazari: droga Motyl, Efekt Motyla (10) (drugie działanie Pyłu na tę samą postać: system nie powtarza efektu, który już na niej jest, a Pyły nie mają listy skutków do powtórzenia), Jady bestii Czad (Jad Czada), Turiańska Śmieszka (Jad Śmieszki) i Złocień Królewski (Jad Złocienia) (trafienie cechą bestii nie zostawia na ofierze efektu, który karta na początku tury mogłaby znaleźć), Mazari: droga Sokół, Skrzydła (10) (różne bronie w jednym teście), Róża Cieni: Dotyk Róży (3) (wynik Ataku Wręcz z Alokacji), Sokolnik: Oślepienie (5) (Przebicia jako obrażenia), Szeptun: Szepty (1) (przypadłość opisana jako zasada), Wiara: Boska Opatrzności, Wiara: Mocy Promieniejąca, Róża Cieni: Potęga Manipulacji (2) (system nie prowadzi testu wyzwolenia spod Zaklęć Umysłu), Sprawność Bojowa: Język Ognia (system nie liczy obrażeń z reakcji broni Więcej Prochu), Szeptun: Zdradzieckie Podszepty (6) (system nie zapisuje, kto jest pod wpływem Guseł w tej turze), Dowódca: Przegrupowanie (7) (system nie wie, który przeciwnik właśnie stracił przytomność obok Dowódcy), Arkana: Jad Bazylisza (Zionięcie dochodzi do Ataku Wręcz raz na turę, a stożek rośnie z sukcesami tego ataku), Atut: Niekontrolowany Szał (system nie odróżnia Gniewu Morza od zwykłego Szału: oba to ten sam stan Szał, więc od trzeciej tury nic się na karcie nie zmienia), Brązowi Magowie: Zwierzęca Gotowość (7) (system nie wie, które akcje postać dostała z Przemiany: forma bestii z Kształtu Bestii nie daje pozycji na liście akcji, więc nie ma czego liczyć).
+Mazari: droga Motyl, Efekt Motyla (10) (drugie działanie Pyłu na tę samą postać: system nie powtarza efektu, który już na niej jest, a Pyły nie mają listy skutków do powtórzenia), Jady bestii Czad (Jad Czada), Turiańska Śmieszka (Jad Śmieszki) i Złocień Królewski (Jad Złocienia) (trafienie cechą bestii nie zostawia na ofierze efektu, który karta na początku tury mogłaby znaleźć), Mazari: droga Sokół, Skrzydła (10) (różne bronie w jednym teście), Róża Cieni: Dotyk Róży (3) (wynik Ataku Wręcz z Alokacji), Sokolnik: Oślepienie (5) (Przebicia jako obrażenia), Szeptun: Szepty (1) (przypadłość opisana jako zasada), Wiara: Boska Opatrzności, Wiara: Mocy Promieniejąca, Róża Cieni: Potęga Manipulacji (2) (system nie prowadzi testu wyzwolenia spod Zaklęć Umysłu), Sprawność Bojowa: Język Ognia (system nie liczy obrażeń z reakcji broni Więcej Prochu), Szeptun: Zdradzieckie Podszepty (6) (system nie zapisuje, kto jest pod wpływem Guseł w tej turze), Dowódca: Przegrupowanie (7) (system nie wie, który przeciwnik właśnie stracił przytomność obok Dowódcy), Arkana: Jad Bazylisza (Zionięcie dochodzi do Ataku Wręcz raz na turę, a stożek rośnie z sukcesami tego ataku), Atut: Niekontrolowany Szał (Gniew Morza jest osobnym efektem ze stanem Szał, który mija po rundzie bez ataku; po zamianie w zwykły Szał przestałby mijać, ale zasady nie mówią, czy „3 tura” liczy się od początku walki, czy od wejścia w Gniew, więc zostaje opisem), Brązowi Magowie: Zwierzęca Gotowość (7) (system nie wie, które akcje postać dostała z Przemiany: forma bestii z Kształtu Bestii nie daje pozycji na liście akcji, więc nie ma czego liczyć).
 
 ### Gracz dodaje albo zakłada rzeczy na karcie (9)
 

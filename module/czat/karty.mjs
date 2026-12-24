@@ -145,11 +145,11 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   // Krwawe Rany, W Punkt, Rozerwanie: skutek zależny od wcześniejszych trafień tego przeciwnika (pamięć walki obrońcy).
   const skutki = skutkiTrafien(e, o, { palna: (b.rodzaje ?? []).includes("palna"), petarda: b.rzut?.rodzaj === "petarda" });
   for (const x of skutki.obrazenia) {
-    obrazenia.push({ ...policzObrazenia({ typ: typAtaku(karta), bazowe: x.bazowe, odpornosc: o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: x.zrodlo });
+    obrazenia.push({ ...policzObrazenia({ typ: typAtaku(karta), bazowe: x.bazowe, odpornosc: e.bezOchrony ? 0 : o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: x.zrodlo });
   }
-  // Kietlicz: dodatkowe bijaki za Przebicia, osobna pozycja bez Pancerza.
+  // Kietlicz: dodatkowe bijaki za Przebicia, osobna pozycja bez Pancerza (atak bez ochrony: też bez Odporności).
   const bijaki = e.kietlicz ? obrazeniaKietlicza(r.przebicie) : 0;
-  if (bijaki > 0) obrazenia.push({ ...policzObrazenia({ typ: typAtaku(karta), bazowe: bijaki, odpornosc: o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: "kietlicz" });
+  if (bijaki > 0) obrazenia.push({ ...policzObrazenia({ typ: typAtaku(karta), bazowe: bijaki, odpornosc: e.bezOchrony ? 0 : o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: "kietlicz" });
   // Litania Wypalonej Ziemi: tyle Zatrucia, ile Obrażeń Fizycznych zadają wszystkie części ataku (po Pancerzu).
   const zatrucie = zatrucieZaFizyczne(o, obrazenia);
   if (zatrucie > 0) obrazenia.push({ ...policzObrazenia({ typ: "zatrucie", bazowe: zatrucie, nieuniknione: true }), zrodlo: "wypalonaZiemia" });
@@ -384,7 +384,7 @@ function kontekst(karta) {
     };
     // Kopia (skrypt broni `kopia`): po trafieniu przycisk rzutu k6 na złamanie; Kopiejnik obniża próg (czat/karty.mjs → kopiaZKarty).
     const kopia = karta.atak.efekty?.kopia;
-    if (kopia && ctx.atak.cele.some(c => c.wynik?.trafienie)) ctx.atak.kopiaOpis = { ...kopia,
+    if (kopia && !karta.atak.kopiaRzucona && ctx.atak.cele.some(c => c.wynik?.trafienie)) ctx.atak.kopiaOpis = { ...kopia,
       podpowiedz: game.i18n.format("EL.Karta.kopiaOpis", { nazwa: kopia.nazwa, prog: kopia.prog }) };
   }
   return ctx;
@@ -459,6 +459,10 @@ const OPERACJE = {
       if (cofnij) { if (karta.atak.pierwszyCel === cel) delete karta.atak.pierwszyCel; }
       else if (karta.atak.pierwszyCel === undefined && wynikCelu(karta, c)?.trafienie) karta.atak.pierwszyCel = cel;
     }
+  },
+  /** Kopia: rzut na złamanie już wykonany, przycisk znika. */
+  kopiaRzucona(karta) {
+    if (karta.atak) karta.atak.kopiaRzucona = true;
   },
   /** Pamięć walki po trafieniu tego celu już zapisana: po cofnięciu i ponownym zadaniu obrażeń nie liczy się drugi raz. */
   pamiecZapisana(karta, { cel }) {
@@ -859,8 +863,14 @@ async function atakOkazyjnyZKarty(karta, i, przeciw, { szybki = false, kto = "",
  */
 async function kopiaZKarty(message, karta) {
   const kopia = karta.atak?.efekty?.kopia;
-  const aktor = kopia && await fromUuid(karta.aktor);
+  if (!kopia || karta.atak.kopiaRzucona || !karta.atak.cele.some(c => wynikCelu(karta, c)?.trafienie)) return;
+  const aktor = await fromUuid(karta.aktor);
   if (!aktor?.isOwner) return;
+  // Raz na kartę: znacznik przed rzutem, więc dwuklik nie rzuca dwa razy.
+  const id = kluczZajecia(message, -1, "kopia");
+  if (zajete.has(id)) return;
+  zajete.add(id);
+  await zmienKarte(message, { typ: "kopiaRzucona" });
   const rzut = await new Roll("1d6").evaluate();
   const zlamana = kopiaPeka(rzut.total, kopia.prog);
   await rzut.toMessage({ speaker: ChatMessage.implementation.getSpeaker({ actor: aktor }),
@@ -870,17 +880,25 @@ async function kopiaZKarty(message, karta) {
 
 /**
  * Trzecie Oko (Strzyga, skrypt `trzecieOko`): atakujący bez Celowania na celu robi test Hartu o Trudności 2, a po porażce
- * traci Akcję (śledzi, nie blokuje: przycisk zostaje, a Akcję można przywrócić na karcie postaci).
+ * traci Akcję (śledzi, nie blokuje: Akcję można przywrócić na karcie postaci). Raz na cel: po teście przycisk znika;
+ * zamknięte okno testu go zostawia.
  */
-async function trzecieOkoZKarty(karta, i, { szybki = false } = {}) {
+async function trzecieOkoZKarty(message, karta, i, { szybki = false } = {}) {
   const c = karta.atak?.cele[i];
-  if (!c?.trzecieOko) return;
+  if (!c?.trzecieOko || c.zastosowano?.trzecieOko) return;
+  const id = kluczZajecia(message, i, "trzecieOko");
+  if (zajete.has(id)) return;
   const aktor = await fromUuid(karta.aktor);
   if (!aktor?.isOwner) return;
   const { testStatystyki } = await import("../walka/testy.mjs");
-  const wynik = await testStatystyki(aktor, "hart", { szybki, reakcja: false, trudnosc: 2, podtytul: "EL.Karta.trzecieOkoPodtytul" });
-  if (wynik && !wynik.ocena?.zdany) await aktor.uzyjAkcji();
-  return wynik;
+  zajete.add(id);
+  try {
+    const wynik = await testStatystyki(aktor, "hart", { szybki, reakcja: false, trudnosc: 2, podtytul: "EL.Karta.trzecieOkoPodtytul" });
+    if (!wynik) return null;
+    await zmienKarte(message, { typ: "zastosowano", cel: i, klucz: "trzecieOko" });
+    if (!wynik.ocena?.zdany) await aktor.uzyjAkcji();
+    return wynik;
+  } finally { zajete.delete(id); }
 }
 
 export async function zadajKontre({ wiadomosc, cel }, nadawca) {
@@ -1103,7 +1121,7 @@ async function obsluzAkcje(message, d, ev) {
       return przekierujAtak(message, Number(d.cel));
     }
     case "kopia": return kopiaZKarty(message, karta);
-    case "trzecieOko": return trzecieOkoZKarty(karta, Number(d.cel), { szybki: ev.shiftKey });
+    case "trzecieOko": return trzecieOkoZKarty(message, karta, Number(d.cel), { szybki: ev.shiftKey });
     case "okazyjny": return atakOkazyjnyZKarty(karta, Number(d.cel), d.przeciw, { szybki: ev.shiftKey, kto: d.kto ?? "", zrodlo: d.zrodlo ?? "", pozycja: d.pozycja ?? "" });
     case "celowanie": {
       // Rozpoznanie Gruntu: atakujący dostaje Celowanie +1 na trafionym przeciwniku.

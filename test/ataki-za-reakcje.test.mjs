@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 import { przedmiotNaPlik, doPorownania } from "../tools/import-tresci.mjs";
 import { daneEksportu } from "../module/rules/eksport.mjs";
-import { zdolnosciPostaci, grupujZdolnosci, toAtak, pozycjaReakcji, atakOkazyjnyZdolnosci, pozycjaAtakuPogoni } from "../module/rules/zdolnosci.mjs";
+import { zdolnosciPostaci, grupujZdolnosci, toAtak, pozycjaReakcji, atakOkazyjnyZdolnosci, pozycjaAtakuPogoni, pozycjaAtakuOkazyjnego } from "../module/rules/zdolnosci.mjs";
 import { oczekiwaneZdolnosci } from "../module/rules/rozwoj.mjs";
 import { bronieZasiegu } from "../module/rules/bron.mjs";
 
@@ -111,4 +111,13 @@ test("efekt „reakcja” z „atak” na poziomie typu i drogi: z pliku do zdol
   assert.throws(() => plik({ efekty: [{ reakcja: "X", atak: "celowanie", odPoziomu: 1 }] }), /„okazyjny”.*„wrecz” albo „dystans”/);
   assert.throws(() => dokument("plemiona/x.md", { naglowek: { typ: "plemie", nazwa: "X", efekty: [{ reakcja: "R" }] }, opis: "## Cecha – A\n\nx" }),
     /„reakcja” w plemieniu działa tylko z „gdy”/);
+});
+
+test("darmowy Atak Okazyjny z karty (Litania Walki z Olbrzymami) liczy się jako Atak Okazyjny", () => {
+  const darmowy = pozycjaAtakuOkazyjnego("Atak Okazyjny", { darmowy: true, tekstDarmowy: "darmowy" });
+  assert.deepEqual([darmowy.koszt.rodzaj, darmowy.koszt.tekst, darmowy.wywolanie], ["darmowa", "darmowy", "atak"]);
+  assert.equal(atakOkazyjnyZdolnosci(darmowy, darmowy.koszt.rodzaj), true);
+  const zwykly = pozycjaAtakuOkazyjnego("Atak Okazyjny");
+  assert.equal(zwykly.koszt.rodzaj, "reakcja");
+  assert.equal(atakOkazyjnyZdolnosci(zwykly, zwykly.koszt.rodzaj), true);
 });

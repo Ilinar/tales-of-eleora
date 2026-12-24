@@ -56,7 +56,7 @@ skrypty:
 
 > W pierwszej turze walki, bądź w akcji Zaskoczenia, możesz wykonać darmową reakcję Dobycia.
 
-*W Foundry: wśród darmowych działań jest przycisk „Zawsze przygotowany”. Kliknij go zamiast Dobycia: nie zużywa Reakcji. Broń wyjmij na karcie jak zwykle. W pierwszej rundzie walki system sam podświetla tę pozycję. Przy akcji Zaskoczenia w późniejszej rundzie kliknij ją mimo braku podświetlenia.*
+*W Foundry: wśród darmowych działań jest przycisk „Zawsze przygotowany”. Kliknij go zamiast Dobycia: nie zużywa Reakcji. Broń wyjmij na karcie jak zwykle. W pierwszej rundzie walki system sam podświetla tę pozycję (gdy byłeś zaskoczony w Turze Zaskoczenia, w drugiej rundzie, w której masz pierwszą turę). Przy akcji Zaskoczenia w późniejszej rundzie kliknij ją mimo braku podświetlenia.*
 
 ## Poziom 2 – Wojskowe Przygotowanie
 

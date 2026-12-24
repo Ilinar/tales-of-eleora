@@ -9,7 +9,7 @@ import { dzialaniaPoNokaucie, reakcjePoNokaucie, celowanieDoZrobienia } from "..
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonaj, zarejestruj, uprawniony, wykonajUMG, zarejestrujWKolejce, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "../czat/socket.mjs";
-import { wrogieZetony, zetonAktora, siatkaSceny, prostokat } from "./polozenie.mjs";
+import { wrogieZetony, zetonWWalce, siatkaSceny, prostokat } from "./polozenie.mjs";
 import { metryMiedzy } from "../rules/polozenie.mjs";
 
 const L = k => game.i18n.localize(k);
@@ -51,16 +51,16 @@ async function wiadomoscPoNokaucie({ aktor, trafiony, towarzysz = false }, nadaw
 
 /**
  * Znikające: czy postać stoi w zasięgu Podstawowego Ruchu swojego Zwierzęcego Towarzysza (najbliższy towarzysz z żetonem
- * na bieżącej scenie, metry między żetonami jak przy zasięgu: rules/polozenie.mjs → metryMiedzy). "" bez mapy, bez żetonów albo bez wartości Ruchu.
+ * na scenie żetonu postaci, nie na scenie oglądanej przez klienta; metry między żetonami jak przy zasięgu: rules/polozenie.mjs → metryMiedzy). "" bez mapy, bez żetonów albo bez wartości Ruchu.
  */
 function zasiegKota(a) {
-  const siatka = siatkaSceny();
-  const moj = zetonAktora(a);
-  if (!siatka || !moj) return "";
+  const moj = zetonWWalce(a);
+  const siatka = moj?.parent ? siatkaSceny(moj.parent) : null;
+  if (!siatka) return "";
   const uuidy = new Set(a.system?.towarzysze ?? []);
-  const P = prostokat(moj.document, siatka);
-  const koty = (canvas.tokens?.placeables ?? []).filter(t => t.actor && (uuidy.has(t.actor.uuid) || uuidy.has(`Actor.${t.document.actorId}`)))
-    .map(t => ({ nazwa: t.name, ruch: Number(t.actor.system?.ruch?.wartosc) || 0, metry: metryMiedzy(P, prostokat(t.document, siatka), siatka) }))
+  const P = prostokat(moj, siatka);
+  const koty = [...moj.parent.tokens].filter(t => t.actor && (uuidy.has(t.actor.uuid) || uuidy.has(`Actor.${t.actorId}`)))
+    .map(t => ({ nazwa: t.name, ruch: Number(t.actor.system?.ruch?.wartosc) || 0, metry: metryMiedzy(P, prostokat(t, siatka), siatka) }))
     .filter(k => k.ruch > 0).sort((x, y) => x.metry - y.metry);
   const k = koty[0];
   if (!k) return "";

@@ -1189,7 +1189,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Stożek Kosy i Garłacza**: 90° od atakującego w stronę pierwszego celu; Kosa ma długość zasięgu broni, Garłacz 2 m
   (pole `metryKsztaltu`). Dłuższy stożek Garłacza z sukcesów ocenia gracz. Zmiana: `wStozku` w `module/rules/polozenie.mjs`.
 - **Walnięcie Kolbą** rozpoznawane po nazwie pozycji listy akcji (`KOLBA` w `module/walka/atak.mjs`): okno ostrzega,
-  gdy cel nie stoi obok, zamiast ostrzegać o ataku dystansowym na cel obok.
+  gdy cel nie stoi obok, zamiast ostrzegać o ataku dystansowym na cel obok. Obrażenia Ogłuszające system liczy jako
+  Obuchowe, bo nie ma osobnego typu; inne możliwości: dodać typ Ogłuszające albo zostawić typ broni. Zmiana: wiersz
+  „dwaSztychy” w `wierszeWynikuAtaku` w `module/rules/skrypty.mjs`.
 - **Lęk przed rodzajem broni i typem Bestii**: wybór z nawiasu w nazwie atutu porównywany z nazwą broni, rodzajem broni
   albo typem i nazwą Bestii po pierwszych literach słów („topory” pasuje do „Topór”). Zmiana: `pasujeWybor`
   w `module/rules/polozenie.mjs`.
@@ -1216,14 +1218,24 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   i `LEK_MAGII` w `module/walka/zdarzenia-magii.mjs`.
 - **Daleki Zasięg bestii**: efekt `statystyka: zasiegWrecz` +1 m, czyli zasięg ataku bestii 2 m. Kolczeń ma w opisie
   „cechę Zasięg”, a w danych Daleki Zasięg; system liczy +1 m.
-- **Pętla**: system liczy pola obok przeciwnika w jednym ruchu żetonu, nie sumę kilku ruchów w tej samej turze. Inna
-  możliwość: zapisywać pola w pamięci walki przez całą turę. Zmiana: `petla` i `PETLA_POLA` w
+- **Pętla**: system sumuje pola obok przeciwnika ze wszystkich ruchów żetonu w tej samej turze (ruch klawiaturą to
+  wiele ruchów po jednym polu) i przypomina raz na turę. Pola zbiera MG w pamięci przeglądarki, więc po odświeżeniu
+  strony liczenie w tej turze zaczyna się od nowa. Inna możliwość: liczyć tylko jeden ruch żetonu. Zmiana: `petla`
+  i `PETLA_POLA` w `module/walka/polozenie-ruchu.mjs`, `zbierzPolaObok` w `module/rules/polozenie.mjs`.
+- **Karty po ruchu raz na turę**: Przyczajony w dymie, Postawa Strzelecka, Kontrola, Pognębienie, Pogoń, Pętla i
+  Znienacka przychodzą najwyżej raz na turę dla tej samej pary postaci, choćby żeton ruszył się kilka razy. Ruch cofnięty
+  przez Ctrl+Z i powtórzony nie daje drugiej karty. Inna możliwość: karta po każdym ruchu (tak było, ale ruch
+  klawiaturą dawał kilka kart). Zmiana: `straznikKart` w `module/rules/polozenie.mjs` i `polozeniePoRuchu` w
   `module/walka/polozenie-ruchu.mjs`.
-- **Bezpieczeństwo i Taktyka Obronna**: gdy po ruchu dowolnego żetonu właściciel efektu nie stoi obok postaci, od której
-  efekt zależy, system sam zdejmuje efekt i pisze o tym w czacie (zamiast tylko przypomnieć). Bezpieczeństwo rozpoznaje
-  po nazwie efektu i skrypcie `poZaslonie` nakładającego, bo poziom 8 Obrońcy ma już jeden skrypt. Taktyka Obronna
-  zdejmuje premię sąsiadom wybranego towarzysza, a wybrany ją zachowuje. Zmiana: `odejsciaOdSasiada` i
-  `EFEKTY_OBOK_NAKLADAJACEGO` w `module/walka/polozenie-ruchu.mjs`, flaga `przy` w `module/walka/towarzysze.mjs`.
+- **Bezpieczeństwo**: gdy po ruchu dowolnego żetonu sojusznik nie stoi obok Obrońcy, system sam zdejmuje mu efekt
+  i pisze o tym w czacie (zamiast tylko przypomnieć), bo zasady mówią „dopóki zajmują sąsiadujące pole”. Cofnięcie
+  ruchu przez Ctrl+Z przywraca efekt (MG pamięta zdjęte efekty ostatnich ruchów w pamięci przeglądarki). Rozpoznaje
+  po nazwie efektu i skrypcie `poZaslonie` nakładającego, bo poziom 8 Obrońcy ma już jeden skrypt. Zmiana:
+  `odejsciaOdSasiada`, `cofnijRuch` i `EFEKTY_OBOK_NAKLADAJACEGO` w `module/walka/polozenie-ruchu.mjs`.
+- **Taktyka Obronna: premia zostaje po odejściu.** Zasady mówią, że premię dostają członkowie Stada sąsiadujący
+  z wybranym, ale nie, że tracą ją po odejściu (inaczej niż Bezpieczeństwo). System sprawdza sąsiedztwo tylko przy
+  Komendzie. Inna możliwość: zdejmować premię po odejściu od wybranego (było tak wcześniej). Zmiana:
+  `ZDEJMIJ_PO_ODEJSCIU_PRZY` w `module/walka/polozenie-ruchu.mjs` (flaga `przy` w `module/walka/towarzysze.mjs`).
 - **Stożek Jadu bazyliszka**: przycisk „Zadaj obrażenia” liczy 2 obrażenia zamiast obrażeń bestii, z typem zwykłego ataku
   bestii (Fizyczne), a Przebicia dochodzą jak przy każdym ataku. Strona zasad nie podaje typu ani tego, czy Przebicia się
   liczą. Zmiana: `KSZTALTY_ZDOLNOSCI` w `module/config.mjs`.
@@ -1237,8 +1249,13 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Zmiana: `przeciwnicyWIluzjach` w `module/walka/polozenie.mjs`.
 - **Znikające**: „w zasięgu Podstawowego Ruchu Kociego Towarzysza” system liczy jako metry między żetonem postaci
   a najbliższym jej towarzyszem, nie większe niż Ruch towarzysza. Zmiana: `zasiegKota` w `module/walka/nokaut.mjs`.
-- **Zniknięcie Wargina**: „pole o 3 metry od najbliższego przeciwnika” system czyta jako „co najmniej 3 m”. Liczy pierwszy
-  ruch żetonu po Skoku w tej turze. Zmiana: `ZNIKNIECIE_METRY` w `module/walka/polozenie-ruchu.mjs`.
+- **Zniknięcie Wargina**: „pole o 3 metry od najbliższego przeciwnika” system czyta jako „co najmniej 3 m”, licząc pełną
+  odległość jak przy Niespodziewanym wypadzie (pole obok przeciwnika to 1 m, więc między nimi zostają 2 wolne pola).
+  Inna możliwość: liczyć tylko wolne pola między żetonami (`metryMiedzy`), wtedy trzeba odskoczyć o pole dalej. Liczy pierwszy
+  ruch żetonu po Skoku w tej turze. Zmiana: `ZNIKNIECIE_METRY` i funkcja `znikniecie` w `module/walka/polozenie-ruchu.mjs`.
+- **Przeszkoda przy ataku w kształcie** (Błyskawica, Garłacz, Kosa): wskazane cele tego samego ataku nie zasłaniają się
+  nawzajem, więc „Przeszkoda” nie zaznacza się sama, gdy na linii stoi tylko inny cel; Garłacz nie ostrzega o celu obok.
+  Inna możliwość: liczyć każdy cel bliżej jako Zasłonięcie. Zmiana: `wierszeZaslony` i `polozenieAtaku` w `module/walka/atak.mjs`.
 - **Rozładowanie Radości**: ostrzeżenie o zasięgu 3 m (z Duchowym wsparciem 10 m) dotyczy postaci wskazanych przed
   kliknięciem. Zmiana: `ZASIEG_RADOSCI` w `module/walka/emocje.mjs`.
 - **Uderzenie Fali: stożek ma długość zasięgu broni**, bo strona podaje tylko, że Przesycenie wydłuża go o 1 metr.
@@ -1534,6 +1551,15 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   „przez całą rundę”; system porównuje liczbę Ataków w walce z zapisaną przy poprzedniej turze. Użycie poza pierwszą
   rundą walki tylko ostrzega. Inna możliwość: sprawdzać na końcu rundy. Zmiana: `poczatekTuryGniewuMorza`
   w `module/walka/zdarzenia-zapisane.mjs`, `gniewMorzaMija` w `module/rules/zdarzenia-zapisane.mjs`.
+- **Gniew Morza użyty po własnej turze** (reakcja w cudzej turze, gdy postać miała już turę w tej rundzie): najbliższa
+  tura postaci efektu nie zdejmuje, tylko od niej liczy się runda bez ataku, bo postać nie miała jeszcze okazji
+  zaatakować. Inna możliwość: liczyć rundę od chwili użycia (efekt mógł zniknąć, zanim postać zaatakowała). Zmiana:
+  `mialTure` w `module/walka/zdarzenia-zapisane.mjs`, `poTurze` w `efektGniewuMorza` i `gniewMorzaMija`
+  (`module/rules/zdarzenia-zapisane.mjs`).
+- **Pierwsza runda przy Turze Zaskoczenia** (warunek `pierwszaRunda`: Gniew Morza, Zawsze przygotowany): postać
+  nieprzygotowana (znacznik MG w trackerze) ma pierwszą rundę w rundzie 2, bo dopiero wtedy ma pierwszą turę; pozostali
+  w rundzie 1. Inna możliwość: zawsze runda 1. Zmiana: `pierwszaRundaPostaci` w `module/rules/inicjatywa.mjs`,
+  `pierwszaRundaWalki` w `module/walka/druga-tura.mjs`.
 - **Gniew Morza i Pchnięcie (Odrzucenie) system rozpoznaje po nazwie pozycji na liście akcji.** Inna możliwość: osobne
   pole `wywolanie` w treści. Zmiana: `module/walka/zdolnosci.mjs` (przed `uzyjAkcji`).
 - **Redest: Rozkojarzenie trwa do końca następnej tury postaci**, bo system nie ma chwili „koniec rundy”. Strona mówi
@@ -1617,9 +1643,11 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   1–2. Kopiejnik też tylko po trafieniu. System nie usuwa kopii, robi to gracz. Gdzie zmienić: `PROG_KOPII` i
   `PROG_KOPIEJNIKA` w `module/rules/skrypty.mjs`.
 - **Powrót do zdrowia (Brązowi Magowie).** Wybrano: zwykłe leczenie (nie Wyleczone Magią, bo zasada tego nie mówi),
-  tylko na rzucającego, liczba to Przebicia testu Słowa Zamknięcia. Inna możliwość: `typ: leczenie` (Magiczne
-  Leczenie). Gdzie zmienić: `content/archetypy/mag/brazowi-magowie.md`, `kartaPowrotuDoZdrowia` w
-  `module/walka/arkana.mjs`.
+  tylko na rzucającego, liczba to Przebicia testu Słowa Zamknięcia. Gdy Słowo Zamknięcia idzie w sporze (cel broni
+  się), Trudność wynosi 0, więc Przebiciami są wszystkie sukcesy: leczenie idzie na rzucającego, a karta powstaje,
+  zanim cel się obroni. Inne możliwości: `typ: leczenie` (Magiczne Leczenie); w sporze liczyć sukcesy ponad wynik
+  Obrony celu (karta dopiero po obronie). Gdzie zmienić: `content/archetypy/mag/brazowi-magowie.md`,
+  `kartaPowrotuDoZdrowia` w `module/walka/arkana.mjs`.
 - **Nałożenie Dłoni (Kapelan).** Wybrano: test Magii o Trudności 0 jako Inkantacja Wiary (Koncentracja, Gesty,
   Świętokradztwo przy porażce, podtrzymanie trwającej Litanii); bez Litanii okno ostrzega. Gdzie zmienić:
   `nalozenieDloni` w `module/walka/wiara.mjs`, `NALOZENIE_DLONI_CO_ILE` w `module/rules/wiara.mjs`.

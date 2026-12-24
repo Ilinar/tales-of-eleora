@@ -6,7 +6,7 @@ import { naCzat } from "../czat/wiadomosci.mjs";
 import { byloFizyczne, najnizszeZdrowie } from "../rules/rany.mjs";
 import { utworzKarteRany } from "../czat/rana.mjs";
 import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudnoscTamowania, podniesienieKrwawienia } from "../rules/krwawienie.mjs";
-import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
+import { stanyEfektu, sumaStanow, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
 import { dodajCelowanie, dodajCelowanieWielu, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
 import { celowanieJakPrecyzja, celeZamachu, wieleOznaczen, celeAkcjiCelowania } from "../rules/atuty.mjs";
 import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapiszZdarzenia, ileZdarzen, zdarzeniaOkresu, potrzebujePamieci, warunekPamieci,
@@ -16,6 +16,7 @@ import { pamiecTowarzysza } from "../rules/zaskoczenie.mjs";
 import { poZaslonie } from "../rules/skrypty.mjs";
 import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
 import { metryZJednostekSceny } from "../rules/polozenie.mjs";
+import { klucznikWRece } from "../rules/bron.mjs";
 import { kluczDzialania } from "../rules/zdarzenia-akcji.mjs";
 import { dodajSprawce } from "../rules/sprawcy.mjs";
 import { zapisZmian, odwrocenie, cofnijCelowanie, opisCofniecia } from "../rules/cofanie.mjs";
@@ -78,10 +79,10 @@ export class EleoraActor extends Actor {
       if (e.disabled || e.getFlag(SYSTEM_ID, "efekt")) continue;
       for (const id of e.statuses) if (id in STANY) wynik[id] = Math.max(wynik[id] ?? 0, EleoraActor.poziomEfektu(e));
     }
-    for (const i of this.items) {
-      if (i.type !== "efekt") continue;
-      for (const [id, p] of Object.entries(stanyEfektu(i.system, STANY))) wynik[id] = Math.min(STANY[id].max, (wynik[id] ?? 0) + p);
-    }
+    // Wpis `bezPoziomu` (Pętanie na już Unieruchomionym) nie dodaje poziomu, tylko trzyma stan.
+    const { suma, minimum } = sumaStanow(this.items.filter(i => i.type === "efekt").map(i => i.system), STANY);
+    for (const [id, p] of Object.entries(suma)) wynik[id] = Math.min(STANY[id].max, (wynik[id] ?? 0) + p);
+    for (const [id, p] of Object.entries(minimum)) wynik[id] = Math.max(wynik[id] ?? 0, p);
     if (wynik.krwawienie) wynik.krwawienie = obrazeniaKrwawienia(this.krwawienia);
     return wynik;
   }
@@ -968,9 +969,8 @@ export class EleoraActor extends Actor {
     const premia = Math.ceil((this.system.atrybuty.sila?.pula ?? 0) / 2);
     await this.update({ "system.walka.poteznyAtak": premia, ...this.#zuzycie(koszt) });
     await naCzat(game.i18n.format("EL.Czat.poteznyAtak", { nazwa: this.name, premia }), { aktor: this });
-    // Klucznik (broń ze skryptem `klucznik`, nie w schowku): razem z Potężnym Atakiem darmowa Precyzja (wybór celu).
-    if (this.items.some(i => i.type === "bron" && i.system?.skrypt === "klucznik" && i.system?.miejsce !== "schowek" && i.system?.aktywna !== false))
-      await this.precyzja({ koszt: "darmowa" });
+    // Klucznik w ręku: razem z Potężnym Atakiem darmowa Precyzja (wybór celu).
+    if (klucznikWRece(this.items.contents)) await this.precyzja({ koszt: "darmowa" });
   }
 
   /** Reakcja broni Zamach: następny atak w tej turze obejmuje kilka celów (`koszt: "darmowa"`: Miecznik, Mam Was!). */

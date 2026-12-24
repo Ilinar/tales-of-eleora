@@ -12,7 +12,7 @@
  * Druga tura nie rzuca własnej inicjatywy (EleoraCombat.rollInitiative → rules/inicjatywa.idsDoRzutuInicjatywy).
  */
 import { SYSTEM_ID } from "../config.mjs";
-import { inicjatywaDrugiejTury } from "../rules/inicjatywa.mjs";
+import { inicjatywaDrugiejTury, pierwszaRundaPostaci } from "../rules/inicjatywa.mjs";
 
 /** Id pierwszej tury, jeśli uczestnik to druga tura; inaczej null. */
 export const pierwszaTuraId = c => c.getFlag(SYSTEM_ID, "drugaTura") ?? null;
@@ -22,6 +22,17 @@ export const pierwszaTuraId = c => c.getFlag(SYSTEM_ID, "drugaTura") ?? null;
  * pierwsza tura, a gdy pierwszej już nie ma, sama druga tura; dla każdego innego uczestnika on sam.
  */
 export const uczestnikZeZnacznikami = c => (pierwszaTuraId(c) && c.parent?.combatants.get(pierwszaTuraId(c))) || c;
+
+/**
+ * Pierwsza runda walki dla postaci (rules/inicjatywa.mjs → pierwszaRundaPostaci): przy Turze Zaskoczenia nieprzygotowana
+ * postać (znacznik MG w trackerze) ma ją w rundzie 2.
+ */
+export function pierwszaRundaWalki(walka, aktor) {
+  if (!walka?.started) return false;
+  const c = walka.combatants.find(k => aktor?.jestWalczacym?.(k));
+  return pierwszaRundaPostaci({ runda: walka.round, turaZaskoczenia: !!walka.getFlag(SYSTEM_ID, "turaZaskoczenia"),
+    nieprzygotowany: !!c && !!uczestnikZeZnacznikami(c).getFlag(SYSTEM_ID, "nieprzygotowany") });
+}
 
 /** Pola pierwszej tury, które druga tura przejmuje (ukrycie w kolejce, pokonanie). */
 export const POLA_Z_PIERWSZEJ_TURY = ["hidden", "defeated"];

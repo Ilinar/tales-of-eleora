@@ -6,12 +6,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 import { WARUNKI_GDY, LICZNIKI_ZDARZEN, SKRYPTY_ATUTOW } from "../module/config.mjs";
-import { brakujacaSila, warunkiBroni, zdarzeniaMlyna } from "../module/rules/bron.mjs";
+import { brakujacaSila, warunkiBroni, zdarzeniaMlyna, klucznikWRece } from "../module/rules/bron.mjs";
 import { warunekPamieci } from "../module/rules/pamiec.mjs";
 import { limitTowarzyszy } from "../module/rules/towarzysze.mjs";
 import { dawkiNaBron } from "../module/rules/trucizny.mjs";
 import { uwagiReakcjiInkantacji } from "../module/rules/zdarzenia-magii.mjs";
 import { wlaczWarunki } from "../module/rules/atuty.mjs";
+import { wierszeWynikuAtaku, obrazeniaFizyczne } from "../module/rules/skrypty.mjs";
 
 const TRESC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "content");
 const wpis = plik => dokument(plik, rozbierz(fs.readFileSync(path.join(TRESC, plik), "utf8")));
@@ -57,6 +58,10 @@ test("Kołowrót: atak Szablą i Puklerzem w tej rundzie, w dowolnej kolejności
   const w = WARUNKI_GDY.kolowrot.pamiec;
   assert.equal(warunekPamieci(pamiec({ "atak:mlyn:szabla": 1, "atak:mlyn:puklerz": 1 }), klucze, w), true);
   assert.equal(warunekPamieci(pamiec({ "atak:mlyn:szabla": 2 }), klucze, w), false);
+  // Po użyciu Kołowrotu pozycja gaśnie, aż do kolejnego ataku z pary.
+  const zKolejnoscia = kol => ({ walka: "w", zdarzenia: { runda: { klucz: "w|1", ile: { "atak:mlyn:szabla": 1, "atak:mlyn:puklerz": 1, "uzycie:kołowrót": 1 }, kolejnosc: kol } } });
+  assert.equal(warunekPamieci(zKolejnoscia({ "atak:mlyn:szabla": 1, "atak:mlyn:puklerz": 2, "uzycie:kołowrót": 3 }), klucze, w, ["uzycie:kołowrót"]), false);
+  assert.equal(warunekPamieci(zKolejnoscia({ "atak:mlyn:szabla": 4, "atak:mlyn:puklerz": 2, "uzycie:kołowrót": 3 }), klucze, w, ["uzycie:kołowrót"]), true);
 });
 
 test("liczniki z karty: tarcze z Ciężarem, kość z Pancerza, emocje z Mocą", () => {
@@ -139,6 +144,7 @@ test("Paraliż Bojowy: Unieruchomienie z Siłą 3 bez limitu tur", () => {
   const e = efektParalizu({ zrodlo: "Paraliż Bojowy", id: "a1" });
   assert.deepEqual(e.system.stany, [{ stan: "unieruchomienie", poziom: 1, sila: 3 }]);
   assert.equal(e.system.tury, 0);
+  assert.equal(e.system.trwaDo, "walka", "znika z końcem walki");
   assert.equal(e.system.klucz, "paralizBojowy:a1");
   assert.equal(wpis("atuty/paraliz-bojowy.md").system.skrypt, "paralizBojowy");
 });
@@ -179,4 +185,24 @@ test("Pierwszy i Ostatni: Inicjatywa niższa o 1 i o 1 za każde Wzmocnienie", (
   assert.deepEqual(inicjatywaPoObnizeniu(1, null), { po: 0, ile: 1 });
   assert.equal(SKRYPTY_ATUTOW.obnizenieInicjatywy.inicjatywa, 1);
   assert.deepEqual(wpis("wiara/przeklenstwa/pierwszy-i-ostatni.md").system.czasowy.skrypty, ["obnizenieInicjatywy"]);
+});
+
+test("Klucznik: darmowa Precyzja przy Potężnym Ataku tylko z łukiem w ręku", () => {
+  const luk = zalozona => ({ type: "bron", system: { skrypt: "klucznik", zalozona } });
+  assert.equal(klucznikWRece([luk(true)]), true);
+  assert.equal(klucznikWRece([luk(false)]), false);
+  assert.equal(klucznikWRece([{ type: "bron", system: { skrypt: "", zalozona: true } }]), false);
+  assert.equal(wpis("bron/artefakty/klucznik.md").system.skrypt, "klucznik");
+});
+
+test("Walnięcie Kolbą: obrażenia z Przebić typu Obuchowe (Ogłuszające); Dwa Sztychy bez zmiany typu", () => {
+  const [kolba] = wierszeWynikuAtaku([], { skrypt: "dwaSztychy", nazwa: "Walnięcie Kolbą" }, { obrazeniaBroni: 5 });
+  assert.deepEqual([kolba.premiaBroni, kolba.efekt, kolba.typ], [-5, "typObrazen", "obuchowe"]);
+  const [sztych] = wierszeWynikuAtaku([], { skrypt: "dwaSztychy", nazwa: "Dwa Sztychy" }, { obrazeniaBroni: 5 });
+  assert.equal(sztych.efekt, undefined);
+});
+
+test("Obrażenia Fizyczne liczone po typie docelowym (Wypalona Ziemia i próg „Nałóż”)", () => {
+  assert.equal(obrazeniaFizyczne([{ typ: "obuchowe", typDocelowy: "fizyczne", wynik: 2 }, { typ: "fizyczne", wynik: 3 }, { typ: "zatrucie", typDocelowy: "zatrucie", wynik: 4 }]), 5);
+  assert.equal(obrazeniaFizyczne(undefined), 0);
 });

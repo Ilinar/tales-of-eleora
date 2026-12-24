@@ -47,6 +47,14 @@ export function czyZaskoczony({ domowa = false, turaZaskoczenia = false, nieprzy
   return !!domowa || (!!turaZaskoczenia && !!nieprzygotowany && runda <= 1);
 }
 
+/**
+ * Czy to pierwsza runda walki dla postaci (warunek `pierwszaRunda`: Gniew Morza, Zawsze przygotowany): runda 1, a postać
+ * nieprzygotowana na Turę Zaskoczenia ma pierwszą turę dopiero w rundzie 2, więc dla niej także runda 2.
+ * @param {{runda?: number, turaZaskoczenia?: boolean, nieprzygotowany?: boolean}} a
+ */
+export const pierwszaRundaPostaci = ({ runda = 0, turaZaskoczenia = false, nieprzygotowany = false } = {}) =>
+  runda === 1 || (!!turaZaskoczenia && !!nieprzygotowany && runda === 2);
+
 const liczba = v => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
 
 /**

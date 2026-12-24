@@ -125,6 +125,10 @@ test("Gniew Morza: efekt z Szałem mija po rundzie bez ataku", () => {
   assert.equal(gniewMorzaMija({ runda: 1, ataki: 2 }, { runda: 2, ataki: 3 }), false);
   // Następna tura bez ataku: mija.
   assert.equal(gniewMorzaMija({ runda: 1, ataki: 2 }, { runda: 2, ataki: 2 }), true);
+  // Reakcja po własnej turze: najbliższa tura jeszcze nie kończy Gniewu, dopiero runda po niej bez ataku.
+  const poTurze = efektGniewuMorza({ nazwa: "G", zrodlo: "G", runda: 1, ataki: 2, poTurze: true }).flags["tales-of-eleora"].gniewMorza;
+  assert.equal(gniewMorzaMija(poTurze, { runda: 2, ataki: 2 }), false);
+  assert.equal(gniewMorzaMija({ runda: 2, ataki: 2, poTurze: false }, { runda: 3, ataki: 2 }), true);
 });
 
 test("Prószenie: co czwarta garść ubywa sztuki Pyłu, nie poniżej zera", () => {

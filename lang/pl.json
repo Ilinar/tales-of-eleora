@@ -2180,7 +2180,8 @@
       "lekUcieczka": "{kto} stoi obok, gdy {sprawca} używa: {co}. {kto} musi wykonać reakcję Ucieczki ({zrodlo}).",
       "petla": "{kto} przechodzi po {ile} polach obok postaci {cel}: może użyć reakcji Pętla ({zrodlo}) z listy reakcji.",
       "znikniecie": "{kto} kończy Skok {metry} m od najbliższego przeciwnika ({zrodlo}): może od razu wykonać test Ukrywania.",
-      "odejscie": "{kto} nie stoi już obok postaci {przy}, więc efekt {efekt} zniknął. Jeśli to pomyłka, nałóż go ponownie z czatu."
+      "odejscie": "{kto} nie stoi już obok postaci {przy}, więc efekt {efekt} zniknął. Jeśli to pomyłka, nałóż go ponownie z czatu.",
+      "powrotEfektu": "Ruch cofnięty, więc {kto} znów ma efekt {efekt}."
     },
     "ZdarzeniaZapisane": {
       "gniewMorza": "Gniew Morza",

@@ -5,6 +5,7 @@
 <div class="wpis">
   <select name="{{../sciezka}}.stany.{{@index}}.stan">{{selectOptions ../opcje selected=stan}}</select>
   <input type="number" name="{{../sciezka}}.stany.{{@index}}.poziom" value="{{poziom}}" min="1" data-tooltip="{{#if (eq stan 'krwawienie')}}EL.Krwawienie.poziomOpis{{else}}EL.Efekt.poziomStanu{{/if}}"{{#if (eq stan "krwawienie")}} max="3"{{/if}}>
+  {{#if bezPoziomu}}<input type="hidden" name="{{../sciezka}}.stany.{{@index}}.bezPoziomu" value="true">{{/if}}
   {{#if (eq stan "krwawienie")}}<label data-tooltip="EL.Krwawienie.turyOpis">{{localize "EL.Krwawienie.tury"}} <input type="number" name="{{../sciezka}}.stany.{{@index}}.tury" value="{{tury}}" min="1"></label>{{/if}}
   {{#if ../sila}}{{#if (eq stan "unieruchomienie")}}<label data-tooltip="EL.KoniecStanu.zrodloOpis">{{localize "EL.KoniecStanu.zrodlo"}} <select name="{{../sciezka}}.stany.{{@index}}.silaUnieruchomienia">{{selectOptions @root.opcjeSilyUnieruchomienia selected=silaUnieruchomienia}}</select></label>{{/if}}{{/if}}
   {{#if ../silaLiczba}}{{#if (eq stan "unieruchomienie")}}<label data-tooltip="EL.Efekt.silaOpis">{{localize "EL.Efekt.sila"}} <input type="number" name="{{../sciezka}}.stany.{{@index}}.sila" value="{{sila}}" min="0"></label>{{/if}}{{/if}}

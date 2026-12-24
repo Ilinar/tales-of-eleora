@@ -95,7 +95,10 @@ export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, ob
     premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true, podwojnePrzebicia: true });
   if (zdolnosc?.skrypt === "dwaSztychy") {
     // Podpis: nazwa akcji (Dwa Sztychy, Wczepienie bestii); bez niej ogólny „Obrażenia z Przebić”.
-    w.push({ etykieta: zdolnosc.nazwa || "EL.Atut.skrypty.obrazeniaZPrzebic", wartosc: 0, atut: true, premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true });
+    // Walnięcie Kolbą: obrażenia Ogłuszające (w systemie typ Obuchowe), dopóki pozycja jest zaznaczona.
+    const kolba = String(zdolnosc.nazwa ?? "").trim().toLocaleLowerCase("pl") === "walnięcie kolbą";
+    w.push({ etykieta: zdolnosc.nazwa || "EL.Atut.skrypty.obrazeniaZPrzebic", wartosc: 0, atut: true, premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true,
+      ...(kolba ? { efekt: "typObrazen", typ: "obuchowe" } : {}) });
   }
   // Zamaszysty Atak (Niedźwiedzia Łapa): 2 obrażenia mniej; Macki: kara 2 kości. Zamaszysty Atak bestii
   // (`zamaszystyAtakBestii`) zmienia tylko liczbę celów (rules/atuty.mjs → limitCelowAtaku), więc wiersza nie ma.
@@ -551,8 +554,14 @@ export const stanyPrzyPudle = (efekty = {}) => (efekty.podpaleniePrzyPudle ? [{ 
  * @param {{zatruciePoFizycznych?: string}} obrona
  * @param {{wynik: number, typDocelowy?: string, typ: string}[]} obrazenia
  */
-export const zatrucieZaFizyczne = (obrona = {}, obrazenia = []) => (obrona?.zatruciePoFizycznych
-  ? obrazenia.filter(o => (o.typDocelowy ?? o.typ) === "fizyczne").reduce((s, o) => s + (Number(o.wynik) || 0), 0) : 0);
+export const zatrucieZaFizyczne = (obrona = {}, obrazenia = []) => (obrona?.zatruciePoFizycznych ? obrazeniaFizyczne(obrazenia) : 0);
+
+/**
+ * Obrażenia Fizyczne po Pancerzu ze wszystkich części ataku: typ po zamianie (`typDocelowy`, np. Obuchowe liczone jako
+ * Fizyczne), a bez niego typ pozycji. Jedno liczenie dla Litanii Wypalonej Ziemi i progu `fizyczne` przy „Nałóż”.
+ */
+export const obrazeniaFizyczne = (obrazenia = []) =>
+  (obrazenia ?? []).filter(o => (o.typDocelowy ?? o.typ) === "fizyczne").reduce((s, o) => s + (Number(o.wynik) || 0), 0);
 
 /** Kietlicz: każde Przebicie to dodatkowy bijak za tyle obrażeń, najwyżej tyle bijaków (broń ma 4, jeden trafia zwykle). */
 export const KIETLICZ = { obrazenia: 2, bijaki: 3 };
@@ -609,7 +618,7 @@ export function skutkiTrafien(efekty = {}, obrona = {}, { palna = false, petarda
 export function efektParalizu(s, sila = SKRYPTY_ATUTOW.paralizBojowy?.sila ?? 3) {
   return { name: s.zrodlo, type: "efekt", img: "icons/svg/downgrade.svg",
     system: { efekty: [], stany: [{ stan: "unieruchomienie", poziom: 1, sila }], tury: 0, koniec: "turaCelu", zrodlo: s.zrodlo,
-      klucz: `paralizBojowy:${s.id ?? ""}`, aktywna: true, uzywajacy: "" } };
+      klucz: `paralizBojowy:${s.id ?? ""}`, aktywna: true, uzywajacy: "", trwaDo: "walka" } };
 }
 
 /**

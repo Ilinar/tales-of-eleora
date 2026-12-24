@@ -12,7 +12,7 @@ import { policzObrazenia } from "../rules/obrazenia.mjs";
 import { znajdzWpis } from "../rules/celowanie.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { leczenieMagiczne } from "../rules/magia.mjs";
-import { koniecZeSkryptow } from "../rules/skrypty.mjs";
+import { koniecZeSkryptow, obrazeniaFizyczne } from "../rules/skrypty.mjs";
 import { daneKrwawienia } from "../rules/krwawienie.mjs";
 import { puleAtrybutow } from "../rules/atuty.mjs";
 import { rozstrzygnijSpor } from "../rules/starcie.mjs";
@@ -33,7 +33,8 @@ import { normalizuj } from "../rules/arkana.mjs";
 import { EMOCJE, MAGIA, LECZENIA, ZDEJMOWANIE, SKRYPTY_ATUTOW } from "../config.mjs";
 import { inicjatywaPoObnizeniu } from "../rules/inicjatywa.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
-import { zetonAktora, sasiadujaZetony } from "./polozenie.mjs";
+import { zetonWWalce, siatkaSceny, prostokat } from "./polozenie.mjs";
+import { sasiaduja } from "../rules/polozenie.mjs";
 import {
   wyboryEfektu, zastosujWyborAtrybutow, wyborStanow, planZdejmowania, zastosujLeczenie, przedluzeniaZeSkryptow, trwanieEfektu, efektyKonczace,
   odpornoscNaStan, planPodnoszenia, premiaObrazenZaklec, obrazeniaZPremia, utrataKoncentracji, dodanieSily, trwaToZaklecie, premiaSasiadow, trafiaCelWyladowania, oddajePremie, zaczepienieBezZnaku, SWIETLISTY_ZNAK
@@ -195,8 +196,11 @@ function daneLaski(aktor, item) {
 function sasiadUzywajacego(d, cel) {
   if (!d.wzmocnienieSasiadow || !d.aktor || !cel || d.aktor === cel) return null;
   const uzywajacy = fromUuidSync(d.aktor, { strict: false }), celAktor = fromUuidSync(cel, { strict: false });
-  const zeton = celAktor ? zetonAktora(celAktor)?.document?.uuid : null;
-  return uzywajacy && zeton ? sasiadujaZetony(uzywajacy, zeton) : null;
+  // Żetony ze sceny, na której stoją (walka postaci), nie ze sceny oglądanej przez klikającego.
+  const a = uzywajacy ? zetonWWalce(uzywajacy) : null, c = celAktor ? zetonWWalce(celAktor) : null;
+  if (!a || !c || a.parent !== c.parent) return null;
+  const siatka = siatkaSceny(a.parent);
+  return siatka ? sasiaduja(prostokat(a, siatka), prostokat(c, siatka), siatka) : null;
 }
 
 const celZLaska = (d, cel) => !!(d.laska?.length && cel && maLaske(d.laska, fromUuidSync(cel, { strict: false })?.items ?? []));
@@ -555,7 +559,7 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: 
   // Nieustająca Radość (Mnich 10): Emanacja wpłynęła na sojusznika, więc rzucający odzyskuje 2 punkty Mocy.
   if (!ponownie) await nieustajacaRadosc(d, aktor);
   // Pierwszy i Ostatni (skrypt efektu `obnizenieInicjatywy`): wynik Inicjatywy celu w trackerze spada.
-  if (!ponownie && (d.skrypty ?? []).includes("obnizenieInicjatywy")) await obnizInicjatywe(aktor, d);
+  if (!ponownie && (d.skrypty ?? []).includes("obnizenieInicjatywy")) await obnizInicjatywe(aktor, d, `${message.id}:${kluczWiadomosci}`);
   // Trucizna z broni (walka/trucizny.mjs): dawki ubywają raz, przy pierwszym nałożeniu na ten cel z tej karty.
   if ((d.trucizna || d.wstrzas) && !ponownie) await poNalozeniuTrucizny(d, aktor, razy);
   // Aktywacja tatuażu w pamięci walki używającego (Wyostrzone Zmysły: jak Przygotowanie).
@@ -571,15 +575,18 @@ const NIEUSTAJACA_RADOSC = normalizuj("Nieustająca Radość");
 /**
  * Obniżenie Inicjatywy celu (Pierwszy i Ostatni): o 1 i o 1 więcej za każde Wzmocnienie z karty (`razy` ramki), w walce,
  * w której cel jest (po scenie jego żetonu). Bez walki albo bez wyniku Inicjatywy nic. Tracker sam ustawia nową
- * kolejność; prawy klik „Cofnij” na karcie tej zmiany nie cofa.
+ * kolejność; prawy klik „Cofnij” na karcie tej zmiany nie cofa, a ponowne „Nałóż” z tej samej karty (`zKarty`: wiadomość
+ * i ramka) drugi raz Inicjatywy nie obniża (znacznik we fladze walczącego).
  */
-async function obnizInicjatywe(aktor, d) {
+async function obnizInicjatywe(aktor, d, zKarty = "") {
   const walka = walkaAktora(aktor);
-  const uczestnicy = walka ? walka.combatants.filter(c => Number.isFinite(c.initiative) && (aktor.jestWalczacym?.(c) ?? c.actor?.uuid === aktor.uuid)) : [];
+  const uczestnicy = walka ? walka.combatants.filter(c => Number.isFinite(c.initiative) && (aktor.jestWalczacym?.(c) ?? c.actor?.uuid === aktor.uuid)
+    && !(zKarty && (c.getFlag(SYSTEM_ID, "obnizonaInicjatywa") ?? []).includes(zKarty))) : [];
   if (!uczestnicy.length) return;
   const podstawa = SKRYPTY_ATUTOW.obnizenieInicjatywy?.inicjatywa ?? 1;
   const zmiany = uczestnicy.map(c => ({ c, przed: c.initiative, ...inicjatywaPoObnizeniu(c.initiative, d.razy ?? 0, podstawa) }));
-  await walka.updateEmbeddedDocuments("Combatant", zmiany.map(z => ({ _id: z.c.id, initiative: z.po })));
+  await walka.updateEmbeddedDocuments("Combatant", zmiany.map(z => ({ _id: z.c.id, initiative: z.po,
+    ...(zKarty ? { [`flags.${SYSTEM_ID}.obnizonaInicjatywa`]: [...(z.c.getFlag(SYSTEM_ID, "obnizonaInicjatywa") ?? []), zKarty] } : {}) })));
   const e = foundry.utils.escapeHTML;
   await naCzat(F("EL.Efekt.obnizenieInicjatywy", { nazwa: e(aktor.name), efekt: e(d.nazwa), przed: zmiany[0].przed, po: zmiany[0].po, ile: zmiany[0].ile }), { aktor });
 }
@@ -622,12 +629,13 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
   const sila = s => silaStanu(s, d);
   // silaDodaj: cel już Unieruchomiony, więc Siła rośnie (Pętanie, Poprawa Chwytu, Nić Zwątpienia). Nowy wpis dostaje całą
   // Siłę (dotychczasową i dodaną), bo Siła to najwyższa liczba ze źródeł: gdy starsze źródło minie, dodana Siła zostaje
-  // z tym efektem. Gdy żaden efekt celu nie zna Siły, stan wchodzi zwykle, z własną Siłą.
+  // z tym efektem. Wpis ma `bezPoziomu`: poziom stanu się nie podnosi (actor.stany). Gdy żaden efekt celu nie zna Siły,
+  // stan wchodzi zwykle, z własną Siłą.
   const silaPrzed = ponownie ? 0 : aktor.silaUnieruchomienia;
   const dodanaSila = dodanieSily(stanyZEfektem(d).filter(s => !odporne.has(s.stan)), silaPrzed, sila);
   const doDodania = dodanaSila?.stan ?? null;
   const stany = stanyPoNalozeniu(stanyZEfektem(d).filter(s => !odporne.has(s.stan))
-    .map(s => ({ stan: s.stan, poziom: s.poziom, ...(s === doDodania ? { sila: dodanaSila.po } : sila(s) > 0 ? { sila: sila(s) } : {}) })),
+    .map(s => ({ stan: s.stan, poziom: s.poziom, ...(s === doDodania ? { sila: dodanaSila.po, bezPoziomu: true } : sila(s) > 0 ? { sila: sila(s) } : {}) })),
     ponownie ? [] : stareEfekty.map(i => i.system), STANY);
   // Zmiana Siły bez nowego stanu (Wyzwolenie po porażce): null, gdy żaden efekt celu nie zna Siły.
   const zmianaSily = !ponownie && Number(d.zmianaSily) ? await aktor.zmienSileUnieruchomienia(Number(d.zmianaSily)) : null;
@@ -952,7 +960,7 @@ function stanKarty(message, d) {
     const wynik = wynikCelu(karta, c, ocena);
     // `fizyczne`: Obrażenia Fizyczne po Pancerzu ze wszystkich części ataku (trucizna działa od 1).
     return { aktor: c.aktor, trafiony: !!wynik?.trafienie, obrazenia: wynik?.obrazenia?.[0]?.wynik ?? 0,
-      fizyczne: (wynik?.obrazenia ?? []).filter(o => o.typ === "fizyczne").reduce((s, o) => s + (Number(o.wynik) || 0), 0),
+      fizyczne: obrazeniaFizyczne(wynik?.obrazenia),
       ...(d.oznaczony ? { oznaczony: !!znajdzWpis(celeUzywajacego, c)?.oznaczenie } : {}) };
   });
   return { zdany, cele: celeNakladania({ zdany, spor, sporZMenu: !!karta.spor?.zMenu, atak, prog: d.prog, kazdyCel: !!d.kazdyCel, fizyczne: !!d.fizyczne,

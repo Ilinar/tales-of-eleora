@@ -14,25 +14,27 @@ export const KLUCZ_GNIEWU_MORZA = "gniewMorza";
 
 /**
  * Wpis efektu Gniewu Morza: Szał bez limitu tur, a we fladze runda i liczba ataków postaci w tej walce z chwili
- * zapisu (początek jej tury albo użycie reakcji).
- * @param {{nazwa: string, zrodlo: string, img?: string, runda: number, ataki: number}} d
+ * zapisu (początek jej tury albo użycie reakcji). `poTurze`: reakcja użyta, gdy postać miała już turę w tej rundzie,
+ * więc najbliższa jej tura jeszcze nie kończy Gniewu (postać musi mieć okazję zaatakować).
+ * @param {{nazwa: string, zrodlo: string, img?: string, runda: number, ataki: number, poTurze?: boolean}} d
  */
-export function efektGniewuMorza({ nazwa, zrodlo, img = "", runda, ataki }) {
+export function efektGniewuMorza({ nazwa, zrodlo, img = "", runda, ataki, poTurze = false }) {
   return {
     name: nazwa, type: "efekt", ...(img ? { img } : {}),
     system: { efekty: [], stany: [{ stan: "szal", poziom: 1 }], tury: 0, swiezy: false, zrodlo, klucz: KLUCZ_GNIEWU_MORZA,
       aktywna: true, koniec: "turaCelu", uzywajacy: "", jednorazowy: "", trwaDo: "", trwaZeStanem: "", skrypty: [KLUCZ_GNIEWU_MORZA] },
-    flags: { [SYSTEM_ID]: { gniewMorza: { runda: n(runda), ataki: n(ataki) } } }
+    flags: { [SYSTEM_ID]: { gniewMorza: { runda: n(runda), ataki: n(ataki), ...(poTurze ? { poTurze: true } : {}) } } }
   };
 }
 
 /**
  * Czy Gniew Morza mija na początku tury postaci: od zapisu minęła runda (inny numer rundy), a liczba jej ataków w tej
- * walce się nie zmieniła. Inaczej zapis przesuwa się na tę turę.
- * @param {{runda: number, ataki: number}} zapis  z flagi efektu
+ * walce się nie zmieniła. Inaczej zapis przesuwa się na tę turę. Zapis z `poTurze` (reakcja po własnej turze) nie mija
+ * w najbliższej turze, tylko się na nią przesuwa.
+ * @param {{runda: number, ataki: number, poTurze?: boolean}} zapis  z flagi efektu
  * @param {{runda: number, ataki: number}} teraz
  */
-export const gniewMorzaMija = (zapis, teraz) => n(teraz?.runda) > n(zapis?.runda) && n(teraz?.ataki) <= n(zapis?.ataki);
+export const gniewMorzaMija = (zapis, teraz) => !zapis?.poTurze && n(teraz?.runda) > n(zapis?.runda) && n(teraz?.ataki) <= n(zapis?.ataki);
 
 /** Co ile Prószeń ubywa 1 sztuki Pyłu (Mazari, Motyl 3). */
 export const PROSZENIE_CO_ILE = 4;

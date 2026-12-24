@@ -11,6 +11,7 @@ import { zdarzenieUzycia, zPamieci } from "../rules/pamiec.mjs";
 import { zetonyWokol, prostokat, przytomny, wrogieNaScenie } from "./polozenie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { pierwszaRundaWalki } from "./druga-tura.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -22,6 +23,9 @@ const efektGniewu = aktor => aktor?.items?.find(i => i.type === "efekt" && i.sys
 /** Ataki postaci w tej walce (pamięć walki; 0 poza walką). */
 const atakiWWalce = aktor => aktor.licznikZdarzen?.()("atak", "walka") ?? 0;
 
+/** Czy postać miała już w tej rundzie swoją turę (jej walczący stoi w kolejce przed bieżącym). */
+const mialTure = (walka, aktor) => !!walka?.started && (walka.turns ?? []).some((c, i) => i < walka.turn && aktor.jestWalczacym?.(c));
+
 /**
  * Reakcja Gniew Morza: postać wpada w Szał (efekt „Gniew Morza” bez limitu tur, zamiast poprzedniego). Efekt mija sam
  * na początku tury postaci, gdy przez rundę nie zaatakowała (poczatekTuryGniewuMorza). Zwraca dopisek do karty.
@@ -31,8 +35,9 @@ export async function gniewMorza(aktor) {
   const stary = efektGniewu(aktor);
   if (stary) await stary.delete();
   await aktor.createEmbeddedDocuments("Item", [efektGniewuMorza({ nazwa: L("EL.ZdarzeniaZapisane.gniewMorza"),
-    zrodlo: `${aktor.name}: ${L("EL.ZdarzeniaZapisane.gniewMorza")}`, img: IKONY_PRZEDMIOTOW.efekt, runda: walka?.round ?? 0, ataki: atakiWWalce(aktor) })]);
-  return F(walka && walka.round !== 1 ? "EL.ZdarzeniaZapisane.gniewMorzaNiePierwsza" : "EL.ZdarzeniaZapisane.gniewMorzaSzal", { nazwa: aktor.name });
+    zrodlo: `${aktor.name}: ${L("EL.ZdarzeniaZapisane.gniewMorza")}`, img: IKONY_PRZEDMIOTOW.efekt, runda: walka?.round ?? 0, ataki: atakiWWalce(aktor),
+    poTurze: mialTure(walka, aktor) })]);
+  return F(walka && !pierwszaRundaWalki(walka, aktor) ? "EL.ZdarzeniaZapisane.gniewMorzaNiePierwsza" : "EL.ZdarzeniaZapisane.gniewMorzaSzal", { nazwa: aktor.name });
 }
 
 /**
@@ -47,7 +52,7 @@ export async function poczatekTuryGniewuMorza(walka, aktor) {
   if (gniewMorzaMija(zapis, teraz)) {
     await efekt.delete();
     await naCzat(`<p>${e(F("EL.ZdarzeniaZapisane.gniewMorzaKoniec", { nazwa: aktor.name }))}</p>`, { aktor });
-  } else if (teraz.runda !== zapis.runda) await efekt.setFlag(SYSTEM_ID, "gniewMorza", teraz);
+  } else if (teraz.runda !== zapis.runda || zapis.poTurze) await efekt.setFlag(SYSTEM_ID, "gniewMorza", { ...teraz, poTurze: false });
 }
 
 /**

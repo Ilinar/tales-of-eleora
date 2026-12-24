@@ -310,6 +310,25 @@ test("Siła dodana do Unieruchomienia trafia do nowego wpisu, więc nie znika z 
   assert.equal(dodanieSily([{ stan: "unieruchomienie", poziom: 1, sila: 3 }], 4), null);
 });
 
+test("Pętanie na już Unieruchomionym: rośnie Siła, poziom stanu zostaje", async () => {
+  const { sumaStanow } = await import("../module/rules/efekty-czasowe.mjs");
+  const { silaUnieruchomienia, planZmianySily } = await import("../module/rules/efekty-rodzaje.mjs");
+  const lancuch = { stany: [{ stan: "unieruchomienie", poziom: 1, sila: 6 }] };
+  const petanie = { stany: [{ stan: "unieruchomienie", poziom: 1, sila: 8, bezPoziomu: true }] };
+  const oba = sumaStanow([lancuch, petanie], STANY);
+  assert.equal(Math.max(oba.suma.unieruchomienie ?? 0, oba.minimum.unieruchomienie ?? 0), 1);
+  assert.equal(silaUnieruchomienia([{ system: lancuch }, { system: petanie }]), 8);
+  // Łańcuch zdjęty: Pętanie trzyma stan z całą Siłą.
+  const sam = sumaStanow([petanie], STANY);
+  assert.deepEqual([sam.suma.unieruchomienie, sam.minimum.unieruchomienie], [undefined, 1]);
+  // Zwykłe dwa źródła dalej się sumują.
+  assert.equal(sumaStanow([lancuch, lancuch], STANY).suma.unieruchomienie, 2);
+  // Wyzwolenie obniża Siłę i zostawia znacznik wpisu.
+  const plan = planZmianySily([{ id: "a", system: lancuch }, { id: "b", system: petanie }], -3);
+  assert.equal(plan.po, 5);
+  assert.equal(plan.zmiany.find(z => z.id === "b").stany[0].bezPoziomu, true);
+});
+
 test("trwanie do końca zaklęcia: liczy się tylko zaklęcie, z którego jest efekt", async () => {
   const { trwaToZaklecie } = await import("../module/rules/efekty-rodzaje.mjs");
   const ink = { forma: "arkana", zrodlo: "F1", kroki: [{ przedmiot: "S1", wiadomosc: "M1" }] };
