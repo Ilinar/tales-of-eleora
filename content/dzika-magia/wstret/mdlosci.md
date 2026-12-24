@@ -7,11 +7,11 @@ poziom: 3
 wymaganaMoc:
   gniew: 1
   smutek: 2
-# Mdłości: 3 punkty Zatrucia; „Nałóż” to pierwsza tura postaci, kolejne rozlicza MG.
-czasowy:
-  obrazenia:
-    - typ: zatrucie
-      wartosc: 3
+# Mdłości: „Nałóż” daje postaci znacznik zaklęcia; 3 punkty Zatrucia przychodzą kartą na początku każdej jej tury.
+skutkiObszaru:
+  poczatekTuryEfektu:
+    - obrazenia: 3
+      typ: zatrucie
 ---
 Na początku każdej tury postacie pod wpływem zaklęcia otrzymują 3 punkt Zatrucia.
 
@@ -19,6 +19,6 @@ Na początku każdej tury postacie pod wpływem zaklęcia otrzymują 3 punkt Zat
 
 **Podniesienie:** Podniesienie tego zaklęcia zwiększa obszar działania o 1 metr.
 
-*W Foundry: gdy postać pod wpływem zaklęcia zaczyna pierwszą turę, zaznacz ją i kliknij „Nałóż” na karcie Wyładowania: dostaje 3 punkty Zatrucia. Przycisk działa na każdą postać raz, więc w kolejnych turach 3 punkty Zatrucia dopisuje na karcie postaci MG. Trudności Wyzwolenia i dłuższego czasu działania ze Wzmocnień pilnuje MG, a obszar z Podniesień (Przesyceń) zaznacza gracz.*
+*W Foundry: zaznacz postacie pod wpływem zaklęcia i kliknij „Nałóż” na karcie Wyładowania: dostają efekt zaklęcia. Na początku każdej tury takiej postaci w walce czat pokazuje kartę z przyciskiem „Nałóż”: 3 punkty Zatrucia. Gdy postać się wyzwoli albo zaklęcie się skończy, usuń efekt z karty postaci. Trudności Wyzwolenia i dłuższego czasu działania ze Wzmocnień pilnuje MG, a obszar z Podniesień (Przesyceń) zaznacza gracz.*
 
 Źródło: Postać, część „Emanacje”.

@@ -960,3 +960,19 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
      system liczy każde trafienie, a gracz poprawia premię sam.
 160. **Litania Uświęcenia, poziom 5**: „automatycznie unikają następnego Ataku”: czy postać w ogóle się nie broni (nie
      zużywa Reakcji), czy Atak po prostu chybia bez względu na obronę? Przyjęte: obrona idzie zwykłym trybem, a Atak chybia.
+
+## Liczenie: obszary
+
+161. **Emanacje bez rozmiaru obszaru** (Kurz / Piach w Oczy, Popiół, Grzęzawisko Osłabienia, Trujące Błota, Wulkan,
+     Przygniatający Presja): jaki obszar mają bez Przesyceń? Przyjęte: koło o promieniu 1 m.
+162. **Bestia (Projekcja Iluzji)**: jakiego rodzaju są jej 5 obrażeń? Przyjęte: Fizyczne, jak u Zbrojnego.
+163. **Potężny Uchwyt** (Hiena, Warg): jakiego rodzaju są obrażenia równe Sile? Przyjęte: Fizyczne.
+164. **Mdłości**: czy pierwsze 3 punkty Zatrucia postać dostaje od razu przy rzucie, czy dopiero na początku swojej tury?
+     Przyjęte: na początku tury.
+165. **Śluz Damokosza** (cecha bestii, słowo i maść): czy to leczenie liczy się do limitu Magicznego Leczenia? Czy leczy
+     też Obrażenia Ogłuszające? Przyjęte: liczy się do limitu, leczy najpierw Fizyczne, potem Ogłuszające.
+166. **Ukochani**: czy Rozproszenie dostaje postać, która zaczyna turę obok dowolnego Ukochanego, czy tylko obok swojego?
+     Przyjęte: obok swojego.
+167. **Oddział**: czy Zbrojni atakują postać, która zaczyna turę obok kilku z nich, raz czy osobno każdy? Przyjęte: raz.
+168. **Bomba Odłamkowa**: gdzie są „rogi zasięgu”: rogi kwadratu o boku równym zasięgowi rzutu czy rogi obszaru wybuchu
+     Petardy Wybuchowej w miejscu uderzenia?

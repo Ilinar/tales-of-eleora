@@ -8,13 +8,17 @@
  * do flagi Regionu (`skutki`). Listy według chwili (MOMENTY_SKUTKOW), każda pozycja to jeden skutek:
  * - `efekt: true` — efekt źródła (pole `czasowy`, przycisk „Nałóż” jak na karcie rzutu);
  * - `stan` (+ `poziom`, `tury`) — stan jako osobny efekt; przy Unieruchomieniu `opis` podaje Siłę;
- * - `obrazenia` + `typ` (+ `nieuniknione`) — obrażenia przyciskiem „Nałóż”;
+ * - `obrazenia` + `typ` (+ `nieuniknione`) — obrażenia przyciskiem „Nałóż”; `typ: leczenie` leczy (Magiczne Leczenie);
  * - `test` (atrybut albo umiejętność) + `trudnosc` (+ `opis`, np. „przed ruchem”) — przycisk testu dla właściciela postaci;
  * - `zdejmij` — stan do zdjęcia przyciskiem (tylko po wyjściu);
  * - sam `opis` — przypomnienie bez przycisku.
+ * `sasiedzi: true` przy stanie albo obrażeniach (tylko `poczatekTuryEfektu`): przycisk „Nałóż” dla postaci obok tej,
+ * która ma efekt, a nie dla niej (Nosiciel).
  * `raz: true`: skutki wejścia i ruchu dostaje każda postać tylko raz (Żar); flaga Regionu pamięta ją w `dotknieci`.
+ * `razWRundzie: true`: skutki wejścia i ruchu każda postać dostaje raz na rundę walki (Grzęzawisko Osłabienia: „po raz
+ * pierwszy w rundzie wchodzi”); flaga Regionu pamięta „postać|walka:runda” w `dotknieciRunda`. Poza walką bez limitu.
  */
-import { ATRYBUTY, UMIEJETNOSCI, STANY, TYPY_OBRAZEN } from "../config.mjs";
+import { ATRYBUTY, UMIEJETNOSCI, STANY, TYPY_OBRAZEN_NAKLADANYCH } from "../config.mjs";
 import { TURY_KRWAWIENIA } from "./krwawienie.mjs";
 
 const n = v => Number(v) || 0;
@@ -26,15 +30,28 @@ const n = v => Number(v) || 0;
  * - `poczatekTury`, `koniecTury`: tura postaci zaczyna się albo kończy, gdy żeton stoi w obszarze;
  * - `wyjscie`: żeton wyszedł z obszaru (także po przejściu przez niego);
  * - `poczatekTuryEfektu`: początek tury postaci, która ma efekt tego źródła, także poza obszarem (Oliwa z Cykuty:
- *   „Podpaleni do momentu ugaszenia na początku każdej tury…”). Efekt znika po ugaszeniu, więc karta też.
+ *   „Podpaleni do momentu ugaszenia na początku każdej tury…”). Efekt znika po ugaszeniu, więc karta też;
+ * - `poczatekTuryUzywajacego`: początek tury postaci, która nałożyła efekt tego źródła: karta dla każdej postaci, która
+ *   ma ten efekt i jego stan (Schwytanie hieny: „Schwytani przez ciebie… na początku twojej tury”);
+ * - `poczatekTuryWlasnej`: początek tury postaci, która ma tę cechę na karcie (Śluz Damokosza leczy samego Damokosza).
  */
-export const MOMENTY_SKUTKOW = ["wejscie", "ruch", "poczatekTury", "koniecTury", "wyjscie", "poczatekTuryEfektu"];
+export const MOMENTY_SKUTKOW = ["wejscie", "ruch", "poczatekTury", "koniecTury", "wyjscie", "poczatekTuryEfektu", "poczatekTuryUzywajacego",
+  "poczatekTuryWlasnej"];
+
+/**
+ * Chwile, w których źródło działa przez efekt na postaci: „Nałóż” zostawia na niej wpis efektu także wtedy, gdy pole
+ * `czasowy` nie ma stanów ani efektów (Mdłości: sam znacznik „pod wpływem zaklęcia”), bo karta szuka tego wpisu.
+ */
+export const MOMENTY_EFEKTU = ["poczatekTuryEfektu", "poczatekTuryUzywajacego"];
 
 /** Chwile, w których działa `raz` (każda postać tylko raz). */
 const MOMENTY_RAZ = ["wejscie", "ruch"];
 
 /** Pola jednego skutku w pliku treści. */
-export const POLA_SKUTKU = ["efekt", "stan", "poziom", "tury", "obrazenia", "typ", "nieuniknione", "test", "trudnosc", "zdejmij", "opis"];
+export const POLA_SKUTKU = ["efekt", "stan", "poziom", "tury", "obrazenia", "typ", "nieuniknione", "sasiedzi", "test", "trudnosc", "zdejmij", "opis"];
+
+/** Typy obrażeń skutku: typy obrażeń i `leczenie` (config.TYPY_OBRAZEN_NAKLADANYCH). */
+export const TYPY_SKUTKU = TYPY_OBRAZEN_NAKLADANYCH;
 
 /** Rodzaj skutku z jego pól: efekt, stan, obrazenia, test, zdejmij, opis albo null (pusty wpis). */
 export function rodzajSkutku(s) {
@@ -52,11 +69,12 @@ export function rodzajSkutku(s) {
 function czystySkutek(s) {
   const rodzaj = rodzajSkutku(s);
   const opis = String(s?.opis ?? "").trim();
+  const sasiedzi = s?.sasiedzi ? { sasiedzi: true } : {};
   switch (rodzaj) {
     case "efekt": return { efekt: true };
     case "zdejmij": return { zdejmij: String(s.zdejmij) };
-    case "stan": return { stan: String(s.stan), poziom: Math.max(1, n(s.poziom) || 1), ...(n(s.tury) > 0 ? { tury: n(s.tury) } : {}), ...(opis ? { opis } : {}) };
-    case "obrazenia": return { obrazenia: n(s.obrazenia), typ: s.typ || "fizyczne", ...(s.nieuniknione ? { nieuniknione: true } : {}) };
+    case "stan": return { stan: String(s.stan), poziom: Math.max(1, n(s.poziom) || 1), ...(n(s.tury) > 0 ? { tury: n(s.tury) } : {}), ...sasiedzi, ...(opis ? { opis } : {}) };
+    case "obrazenia": return { obrazenia: n(s.obrazenia), typ: s.typ || "fizyczne", ...(s.nieuniknione ? { nieuniknione: true } : {}), ...sasiedzi };
     case "test": return { test: String(s.test), trudnosc: Math.max(0, n(s.trudnosc)), ...(opis ? { opis } : {}) };
     case "opis": return { opis };
     default: return null;
@@ -77,25 +95,58 @@ export function skutkiDoFlagi(skutki) {
   }
   if (!Object.keys(w).length) return null;
   if (skutki.raz) w.raz = true;
+  if (skutki.razWRundzie) w.razWRundzie = true;
   return w;
 }
+
+/** Czy źródło działa przez efekt na postaci (MOMENTY_EFEKTU), więc „Nałóż” ma zostawić wpis efektu. */
+export const dzialaPrzezEfekt = skutki => MOMENTY_EFEKTU.some(m => skutkiDoFlagi(skutki)?.[m]?.length);
 
 /** Czy źródło ma choć jeden skutek obszaru. */
 export const maSkutki = skutki => !!skutkiDoFlagi(skutki);
 
+/** Wpis `dotknieciRunda`: postać i runda walki („walka:runda”). */
+const wpisRundy = (uuid, runda) => `${uuid}|${runda}`;
+
 /**
  * Skutki obszaru (flaga Regionu) w danej chwili dla postaci `uuid`. Przy `raz` postać, która już je dostała
- * (`flaga.dotknieci`), nie dostaje ich drugi raz.
+ * (`flaga.dotknieci`), nie dostaje ich drugi raz; przy `razWRundzie` nie dostaje ich drugi raz w tej samej rundzie.
  * @param {object} flaga  flaga obszaru (rules/obszary.mjs → flagaObszaru)
  * @param {string} moment  MOMENTY_SKUTKOW
  * @param {string} [uuid]  postać w obszarze
+ * @param {string} [runda]  bieżąca runda walki („walka:runda”), pusta poza walką
  */
-export function skutkiZFlagi(flaga, moment, uuid = "") {
+export function skutkiZFlagi(flaga, moment, uuid = "", runda = "") {
   const lista = flaga?.skutki?.[moment];
   if (!Array.isArray(lista) || !lista.length) return [];
   if (flaga.skutki.raz && MOMENTY_RAZ.includes(moment) && uuid && (flaga.dotknieci ?? []).includes(uuid)) return [];
+  if (flaga.skutki.razWRundzie && MOMENTY_RAZ.includes(moment) && uuid && runda
+    && (flaga.dotknieciRunda ?? []).includes(wpisRundy(uuid, runda))) return [];
   return lista;
 }
+
+/**
+ * Czy obszar ma `razWRundzie` i postać dostała teraz w walce skutki wejścia albo ruchu: wtedy jej wpis z tą rundą
+ * trafia do `dotknieciRunda` (starszy wpis tej postaci znika).
+ * @returns {string[]|null}  nowa lista `dotknieciRunda` albo null (bez zmiany)
+ */
+export function dotknieciRundaPo(flaga, uuid, momenty = [], runda = "") {
+  if (!flaga?.skutki?.razWRundzie || !uuid || !runda || !momenty.some(m => MOMENTY_RAZ.includes(m) && flaga.skutki[m]?.length)) return null;
+  const stare = flaga.dotknieciRunda ?? [];
+  const wpis = wpisRundy(uuid, runda);
+  return stare.includes(wpis) ? null : [...stare.filter(x => !x.startsWith(`${uuid}|`)), wpis];
+}
+
+/**
+ * Czy efekt na postaci jeszcze działa: efekt ze stanami tylko wtedy, gdy postać ma choć jeden z nich („do momentu
+ * ugaszenia”: Podpalenie; Schwytanie: Unieruchomienie), efekt bez stanów zawsze (znacznik Mdłości).
+ * @param {{stan: string}[]} stany  stany efektu
+ * @param {(stan: string) => boolean} maStan
+ */
+export const efektTrwa = (stany = [], maStan = () => false) => !stany?.length || stany.some(x => maStan(x?.stan));
+
+/** Czy przedmiot o tym uuid (klucz efektu na postaci) należy do postaci `aktor` (uuid): Schwytanie tej hieny. */
+export const przedmiotPostaci = (klucz, aktor) => !!klucz && !!aktor && String(klucz).startsWith(`${aktor}.Item.`);
 
 /** Czy obszar ma skutki ruchu (wejście, ruch w środku albo wyjście), więc trzeba śledzić żetony po ruchu. */
 export const maSkutkiRuchu = flaga => ["wejscie", "ruch", "wyjscie"].some(m => flaga?.skutki?.[m]?.length);
@@ -252,14 +303,21 @@ export function rodzajTestu(test) {
  * @param {string} o.aktor  uuid właściciela obszaru (używający efektu)
  * @param {string} o.klucz  klucz efektu na postaci (ten sam przy każdym nałożeniu z tego obszaru: wpis się wymienia)
  * @param {object[]} [o.nakladanie]  efekt źródła (flaga obszaru `nakladanie`) dla skutku `efekt`
+ * @param {{aktor: string, nazwa: string}[]} [o.sasiedzi]  postacie obok tej z karty (skutki z `sasiedzi: true`)
  * @returns {{nakladanie: object[], testy: object[], zdejmij: object[], opisy: string[]}}
  */
-export function przyciskiSkutkow(skutki = [], { cel, nazwa = "", aktor = "", klucz = "", nakladanie = [] } = {}) {
+export function przyciskiSkutkow(skutki = [], { cel, nazwa = "", aktor = "", klucz = "", nakladanie = [], sasiedzi = [] } = {}) {
   const w = { nakladanie: [], testy: [], zdejmij: [], opisy: [] };
   const cele = cel ? [{ aktor: cel.aktor, nazwa: cel.nazwa }] : [];
+  const obok = (sasiedzi ?? []).filter(x => x?.aktor).map(x => ({ aktor: x.aktor, nazwa: x.nazwa ?? "" }));
   // Efekt z obszaru: tylko na postać z karty, bez „Nałóż na siebie” (pole `tylkoCele`, walka/efekty-czasowe.mjs).
-  const wpis = d => ({ nazwa, img: "", aktor, zrodlo: nazwa, tury: 0, koniec: "turaCelu", liczy: aktor, coIle: 1, efekty: [], stany: [], obrazenia: [], ...d, cele, tylkoCele: true });
+  const wpis = (d, naKogo = cele) => ({ nazwa, img: "", aktor, zrodlo: nazwa, tury: 0, koniec: "turaCelu", liczy: aktor, coIle: 1, efekty: [], stany: [], obrazenia: [], ...d,
+    cele: naKogo, tylkoCele: true });
+  // Nosiciel: skutek dla postaci obok; gdy nikt nie stoi obok, nie ma przycisku ani opisu tego skutku.
+  const nikogoObok = !obok.length && skutki.some(s => s?.sasiedzi);
   skutki.forEach((s, i) => {
+    const naKogo = s?.sasiedzi ? obok : cele;
+    if (s?.sasiedzi && !obok.length) return;
     switch (rodzajSkutku(s)) {
       case "efekt":
         for (const d of nakladanie ?? []) if (d) w.nakladanie.push({ ...d, cele, tylkoCele: true });
@@ -268,13 +326,13 @@ export function przyciskiSkutkow(skutki = [], { cel, nazwa = "", aktor = "", klu
         if (!(s.stan in STANY)) break;
         const stan = { stan: s.stan, poziom: Math.max(1, n(s.poziom) || 1), tury: TURY_KRWAWIENIA,
           ...(s.stan === "unieruchomienie" && s.opis ? { silaUnieruchomienia: "opis" } : {}) };
-        w.nakladanie.push(wpis({ klucz: `${klucz}:stan:${s.stan}`, tury: n(s.tury), stany: [stan] }));
+        w.nakladanie.push(wpis({ klucz: `${klucz}:stan:${s.stan}`, tury: n(s.tury), stany: [stan] }, naKogo));
         if (s.opis) w.opisy.push(s.opis);
         break;
       }
       case "obrazenia":
         w.nakladanie.push(wpis({ klucz: `${klucz}:obrazenia:${i}`,
-          obrazenia: [{ typ: TYPY_OBRAZEN[s.typ] ? s.typ : "fizyczne", wartosc: n(s.obrazenia), nieuniknione: !!s.nieuniknione, rosnie: false }] }));
+          obrazenia: [{ typ: TYPY_SKUTKU.includes(s.typ) ? s.typ : "fizyczne", wartosc: n(s.obrazenia), nieuniknione: !!s.nieuniknione, rosnie: false }] }, naKogo));
         break;
       case "test":
         if (rodzajTestu(s.test)) w.testy.push({ test: s.test, trudnosc: Math.max(0, n(s.trudnosc)), opis: s.opis ?? "", zrodlo: nazwa });
@@ -283,7 +341,7 @@ export function przyciskiSkutkow(skutki = [], { cel, nazwa = "", aktor = "", klu
         if (s.zdejmij in STANY) w.zdejmij.push({ stan: s.zdejmij, klucze: (nakladanie ?? []).map(d => d?.klucz).filter(Boolean), zrodlo: nazwa });
         break;
       case "opis":
-        w.opisy.push(s.opis);
+        if (!nikogoObok) w.opisy.push(s.opis);
         break;
     }
   });

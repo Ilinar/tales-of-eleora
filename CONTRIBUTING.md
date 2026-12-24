@@ -402,7 +402,7 @@ Wzory: `arkana/projekcje-formy/wiazka.md`, `arkana/projekcje-formy/fala.md`, `wi
 Gdy strona nie podaje rozmiaru bez Wzmocnień (Sfera, Stożek), pomiń pole i opisz obszar w tekście.
 
 ### Skutki obszaru w czacie (`skutkiObszaru`)
-Receptura (Pył, Oliwa, Petarda) i każde zaklęcie z polem `obszar` mogą mieć pole `skutkiObszaru`. Gdy obszar leży
+Receptura (Pył, Oliwa, Petarda, Maść), każde zaklęcie i cecha bestii mogą mieć pole `skutkiObszaru`. Gdy obszar leży
 na mapie, a żeton postaci do niego wchodzi, porusza się w nim, z niego wychodzi albo zaczyna lub kończy w nim turę
 w walce, czat pokazuje kartę z przyciskami. System niczego nie nakłada sam: MG albo gracz klika, jeśli skutek działa.
 
@@ -412,18 +412,27 @@ Listy według chwili (każda opcjonalna, co najmniej jedna):
 - `poczatekTury`, `koniecTury`: tura postaci w walce zaczyna się albo kończy, gdy żeton stoi w obszarze;
 - `wyjscie`: żeton wyszedł z obszaru;
 - `poczatekTuryEfektu`: początek tury postaci, która ma efekt tego źródła, także poza obszarem (Oliwa z Cykuty:
-  „do momentu ugaszenia na początku każdej tury”); karta przychodzi, dopóki postać ma któryś stan z tego efektu.
+  „do momentu ugaszenia na początku każdej tury”); karta przychodzi, dopóki postać ma któryś stan z tego efektu;
+- `poczatekTuryUzywajacego`: początek tury postaci, która nałożyła efekt; karta idzie osobno do każdej postaci z tym
+  efektem (Schwytanie hieny: obrażenia dla Schwytanego, dopóki jest Unieruchomiony);
+- `poczatekTuryWlasnej`: tylko w cesze bestii, początek tury samej bestii, bez efektu i obszaru (Śluz Damokosza).
+
+Gdy źródło ma listę `poczatekTuryEfektu` albo `poczatekTuryUzywajacego`, „Nałóż” zostawia na postaci efekt także
+wtedy, gdy pole `czasowy` jest puste albo go nie ma (Mdłości). Taki efekt trwa do zdjęcia, a karta go szuka.
 
 Pozycja listy to jeden skutek (dwa skutki w jednej pozycji zatrzymują budowę z błędem; każdy zapisz od nowego „- ”):
 - `efekt: true`: efekt z pola `czasowy` (przycisk „Nałóż”); receptura bez pola `czasowy` i bez `zatrucie` nie może
   go mieć;
 - `stan` (+ `poziom`, `tury`): stan jako osobny efekt; przy `unieruchomienie` pole `opis` podaje Siłę (`opis: Siła 5`);
-- `obrazenia` + `typ` (`fizyczne`, `obuchowe`, `podpalenie`, `krwawienie`, `zatrucie`) (+ `nieuniknione: true`);
+- `obrazenia` + `typ` (`fizyczne`, `obuchowe`, `podpalenie`, `krwawienie`, `zatrucie`, `leczenie`) (+ `nieuniknione: true`);
+  `leczenie` liczy się jak Magiczne Leczenie; `sasiedzi: true` (przy stanie albo obrażeniach w `poczatekTuryEfektu`)
+  daje przycisk postaciom obok postaci z efektem, a nie jej samej (Nosiciel);
 - `test` (atrybut albo umiejętność, np. `wola`) + `trudnosc` (+ `opis`): przycisk testu dla właściciela postaci;
 - `zdejmij` (nazwa stanu): przycisk „Zdejmij”, tylko w liście `wyjscie`;
 - sam `opis`: przypomnienie bez przycisku.
 
-`raz: true`: skutki `wejscie` i `ruch` każda postać dostaje tylko raz (Żar).
+`raz: true`: skutki `wejscie` i `ruch` każda postać dostaje tylko raz (Żar). `razWRundzie: true`: te same skutki
+każda postać dostaje raz na rundę walki (Grzęzawisko Osłabienia).
 
 Petarda i Mina nie dają kart przy ruchu (`wejscie`, `ruch`, `wyjscie`): Petardę rozlicza karta wybuchu, a Minę
 przycisk „Wybuch”, gdy żeton wejdzie na jej pole.
@@ -437,7 +446,8 @@ skutkiObszaru:
 ```
 
 Wzory: `receptury/pyly/pyl-z-szamury.md`, `receptury/oliwy/oliwa-z-cykuty.md`, `receptury/pyly/pyl-z-rusalki.md`,
-`dzika-magia/wstret/zar.md`.
+`dzika-magia/wstret/zar.md`, `dzika-magia/wstret/mdlosci.md`, `dzika-magia/wstret/nosiciel.md`,
+`bestiariusz/psowate/hiena.md` (Schwytanie), `bestiariusz/gady/damokosz.md`.
 
 ### Tabela losowania (`tabela`)
 Plik w `content/tabele/` staje się tabelą losowania w Foundry. Tekst przed pierwszym wynikiem to opis tabeli. Każdy

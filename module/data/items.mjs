@@ -60,17 +60,19 @@ const obszarZaklecia = () => new f.SchemaField({
  * Skutki obszaru dla postaci, która w nim stoi, wchodzi albo z niego wychodzi (rules/obszary-skutki.mjs; karta w czacie
  * z przyciskami, walka/obszary-skutki.mjs). Listy według chwili (MOMENTY_SKUTKOW), w każdej pozycji jeden skutek:
  * `efekt` (efekt z pola „czasowy”), `stan` + `poziom` (+ `tury`), `obrazenia` + `typ` (+ `nieuniknione`), `test` +
- * `trudnosc`, `zdejmij` (stan) albo sam `opis`. `raz`: skutki wejścia i ruchu dostaje każda postać tylko raz.
+ * `trudnosc`, `zdejmij` (stan) albo sam `opis`; `sasiedzi`: przycisk dla postaci obok tej z efektem. `raz`: skutki wejścia
+ * i ruchu dostaje każda postać tylko raz, `razWRundzie`: raz na rundę walki.
  */
 const skutekObszaru = () => new f.SchemaField({
   efekt: new f.BooleanField({ initial: false }), stan: tekst(), poziom: liczba(1, { min: 1 }), tury: liczba(0, { min: 0 }),
-  obrazenia: liczba(0, { min: 0 }), typ: tekst(), nieuniknione: new f.BooleanField({ initial: false }),
+  obrazenia: liczba(0, { min: 0 }), typ: tekst(), nieuniknione: new f.BooleanField({ initial: false }), sasiedzi: new f.BooleanField({ initial: false }),
   test: tekst(), trudnosc: liczba(0, { min: 0 }), zdejmij: tekst(), opis: tekst()
 });
 const skutkiObszaru = () => new f.SchemaField({
   wejscie: new f.ArrayField(skutekObszaru()), ruch: new f.ArrayField(skutekObszaru()), poczatekTury: new f.ArrayField(skutekObszaru()),
   koniecTury: new f.ArrayField(skutekObszaru()), wyjscie: new f.ArrayField(skutekObszaru()), poczatekTuryEfektu: new f.ArrayField(skutekObszaru()),
-  raz: new f.BooleanField({ initial: false })
+  poczatekTuryUzywajacego: new f.ArrayField(skutekObszaru()), poczatekTuryWlasnej: new f.ArrayField(skutekObszaru()),
+  raz: new f.BooleanField({ initial: false }), razWRundzie: new f.BooleanField({ initial: false })
 });
 
 /**
@@ -230,7 +232,8 @@ export class CechaData extends foundry.abstract.TypeDataModel {
       // `okrzyk`: nazwa okrzyku z kompendium „Okrzyki”, który atut dodaje na kartę postaci (postac/rozwoj.mjs).
       okrzyk: tekst(),
       aktywna: new f.BooleanField({ initial: true }), sytuacja: new f.BooleanField({ initial: false }),
-      efekty: efekty(), czasowy: czasowy(), poczatek: poczatek()
+      // `skutkiObszaru`: karta w czacie na początku tury (cecha bestii: Śluz Damokosza, Schwytanie hieny).
+      efekty: efekty(), czasowy: czasowy(), poczatek: poczatek(), skutkiObszaru: skutkiObszaru()
     };
   }
 

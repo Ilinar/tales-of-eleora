@@ -718,10 +718,49 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Panel „Obszary na mapie”** przy Pyle i Oliwie pyta o recepturę postaci tego rodzaju: obszar dostaje jej efekt
   i skutki jak z karty rzutu. „Bez receptury” kładzie pusty obszar. Petarda z panelu nie ma liczb wybuchu (kładzie
   się ją z karty rzutu). Zmiana: `polozZKarty` w `module/walka/obszary.mjs`.
-- **Bez karty zostały**: Zionięcie i Trujący Rzyg (stożek bez skutków po położeniu), Ognista Ścieżka (nie ma obszaru
-  na mapie), Nić Zwątpienia (nie dotyczy obszaru), Litanie Pękniętej, Wypalonej Ziemi i Świętego Ognia (Doksologia
-  ma cele, nie obszar), Konary i Efekt Motyla (Mazari; system nie śledzi, kto działał w Pyle w poprzedniej turze).
-  Inna możliwość: pole `obszar` i `skutkiObszaru` w ich plikach, gdy autor opisze obszar.
+- **Rozmiar emanacji bez podanego obszaru** (Kurz / Piach w Oczy, Popiół, Grzęzawisko Osłabienia, Trujące Błota,
+  Wulkan, Przygniatający Presja): koło o promieniu 1 m, jak przy Żarze. Większy obszar z Przesyceń zaznacza gracz.
+  Inna możliwość: inny promień. Zmiana: pole `obszar` w plikach w `content/dzika-magia/` (pytanie do autora).
+- **Grzęzawisko Osłabienia i Trujące Błota**: karta przy wejściu raz na rundę walki na postać (`razWRundzie`), a na
+  początku tury zawsze. Poza walką każde wejście daje kartę. Inna możliwość: wejście i początek tury liczone razem
+  raz na rundę. Zmiana: `razWRundzie` w treści, `skutkiZFlagi` i `dotknieciRundaPo` w
+  `module/rules/obszary-skutki.mjs`.
+- **Miecz Gniewu**: karta przy każdym wejściu w aurę i ruchu w niej z przyciskiem 4 Obrażeń Fizycznych; czy ostrze
+  trafiło, rozstrzyga MG. Aura jedzie z żetonem maga, więc gdy to mag podejdzie, karty nie ma. Zmiana:
+  `content/dzika-magia/gniew/miecz-gniewu.md`.
+- **Iluzje Zbrojny, Oddział i Bestia**: sąsiedztwo to koło wokół iluzji (1 m, 3 m dla pola 5 na 5 metrów, 2 m dla
+  Bestii 2 na 2 metry). Karta przychodzi każdemu, kto zacznie turę w kole; czy to przeciwnik i czy użył reakcji
+  obronnej, ocenia klikający. Oddział jako koło to przybliżenie. Bestia zadaje Obrażenia Fizyczne (strona nie podaje
+  rodzaju). Inna możliwość: osobny obszar dla każdego Zbrojnego. Zmiana: pola `obszar` i `skutkiObszaru`
+  w `content/arkana/projekcje-iluzji/`.
+- **Znacznik zaklęcia na postaci** (Mdłości, Ukochani, Nosiciel, Przerażenie, Śluz Damokosza, Maść ze Śluzu
+  Damokosza): „Nałóż” zostawia na postaci efekt bez skutków, gdy źródło ma listę `poczatekTuryEfektu` albo
+  `poczatekTuryUzywajacego`; na początku tury karta go szuka. Taki efekt nie ma limitu tur i zdejmuje go gracz.
+  Mdłości nie zadają już Zatrucia przy nałożeniu: pierwsze 3 punkty przychodzą kartą na początku tury. Zmiana:
+  `daneNakladania` w `module/walka/efekty-czasowe.mjs`.
+- **Leczenie z karty** (Śluz Damokosza: bestia, słowo i maść) liczy się jak Magiczne Leczenie: najpierw Obrażenia
+  Fizyczne, potem Obuchowe, do limitu Magicznego Leczenia. Bestia też ma ten limit. Inna możliwość: leczenie bez
+  limitu albo tylko Obrażeń Fizycznych. Zmiana: typ `leczenie` w `przyciskiSkutkow`
+  (`module/rules/obszary-skutki.mjs`) i `zadajObrazeniaEfektu` w `module/walka/efekty-czasowe.mjs`.
+- **Potężny Uchwyt** (Hiena, Warg) i **Oplątanie Damokosza**: karta na początku tury bestii dla każdej postaci, która
+  ma od niej efekt Schwytania albo Oplątania i nadal jest Unieruchomiona. Obrażenia Hieny i Warga są Fizyczne (strona
+  nie podaje rodzaju). Zmiana: lista `poczatekTuryUzywajacego` cechy w `content/bestiariusz/`,
+  `kartyUzywajacego` w `module/walka/obszary-skutki.mjs`.
+- **Wzmocnienia na kartach** (Nosiciel, Śluz Damokosza, Zbrojny, Przygniatający Presja): przycisk ma liczbę bez
+  Wzmocnień, a dodatek z nich podaje opis na karcie i dolicza gracz. Zmiana: kod musiałby zapamiętać liczbę Wzmocnień
+  w efekcie albo w obszarze.
+- **Obdarowanie**: gdy postać wejdzie w obszar Sztandaru innego właściciela, karta ma przycisk reakcji, który klika MG
+  albo właściciel Chorążego; przycisk wskazuje tę postać jako cel. Bez żetonu na otwartej scenie przycisk tylko
+  ostrzega. Zmiana: `reakcjaObdarowania` i `uzyjReakcji` w `module/walka/obszary-skutki.mjs`.
+- **Rozproszenie (słowo)**: kara 2 kości do Percepcji jest do zaznaczenia w oknie testu (poza walką), a w walce
+  przychodzi karta ze znacznikiem Rozproszenia. Zmiana: `content/arkana/intencje-umyslu/rozproszenie.md`.
+- **Bez karty zostały**: Zionięcie i Trujący Rzyg (stożek bez skutków po położeniu), Ognista Ścieżka (podpalone pola
+  nie są obszarem na mapie), Bomba Odłamkowa (strona nie mówi, gdzie są rogi zasięgu), Nić Zwątpienia (nie dotyczy
+  obszaru), Litanie Pękniętej, Wypalonej Ziemi i Świętego Ognia (Doksologia ma cele, nie obszar), Konary i Efekt
+  Motyla (Mazari; system nie powtarza efektu Pyłu, który już jest na postaci). Jady Czada, Turiańskiej Śmieszki
+  i Złocienia Królewskiego też nie mają karty, bo trafienie cechą bestii nie zostawia efektu na ofierze, a Płonąca
+  Skóra Ognistej Salamandry to przełącznik bez czasu trwania. Inna możliwość: pole `obszar` i `skutkiObszaru` w ich
+  plikach, gdy autor opisze obszar, a dla jadów efekt nakładany z trafienia.
 
 ## Okrzyki
 

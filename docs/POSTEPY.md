@@ -654,6 +654,17 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   Oliwa z Cykuty, z Kleszcznika, Szara Śmierć i Wodraczeń (początek każdej tury, dopóki postać się pali, także poza
   obszarem), Żar (pierwszy ruch w obszarze, raz na postać), Mina. Do tego zdolności: Dusząca Mieszanka i Wysokie
   Stężenie Cienia oraz Topienie i Uchwyt Wody Błękitnych Czarodziejek (karta pisze, kiedy działają).
+- **Emanacje i iluzje z obszarem:** Kurz / Piach w Oczy i Wulkan (wejście i początek tury), Popiół, Gorączka
+  i Przygniatający Presja (początek tury), Grzęzawisko Osłabienia i Trujące Błota (początek tury, a wejście raz na
+  rundę), Miecz Gniewu (wejście w aurę i ruch w niej: przycisk 4 Obrażeń Fizycznych, jeśli ostrze trafi), Zbrojny,
+  Oddział i Bestia (początek tury w kole wokół iluzji). Emanacje bez podanego rozmiaru kładą koło o promieniu 1 m.
+- **Zaklęcia, maść i bestie bez obszaru:** po „Nałóż” postać ma efekt zaklęcia, a na początku każdej jej tury w walce
+  przychodzi karta: Mdłości (3 punkty Zatrucia), Ukochani i Rozproszenie (znacznik Rozproszenia), Nosiciel (Zatrucie dla
+  postaci obok), Śluz Damokosza i Maść ze Śluzu Damokosza (leczenie), Przerażenie i Sokole Oczy (przypomnienie). Hiena
+  i Warg na początku swojej tury dostają kartę obrażeń dla każdego Schwytanego, a Damokosz kartę leczenia dla siebie
+  i dla każdego Oplecionego. Gdy zaklęcie się skończy, usuńcie efekt z karty postaci.
+- **Obdarowanie Chorążego:** gdy postać wejdzie w obszar cudzego Sztandaru, karta ma przycisk „Obdarowanie”. Klika go
+  MG albo gracz Chorążego: przycisk wskazuje tę postać jako cel i używa reakcji.
 - **Czego nie ma:** karty nie dostaje żeton, pod który obszar położono albo przeciągnięto (efekt nałóż przyciskiem na
   karcie rzutu albo w panelu „Obszary na mapie”). Druga tura bestii, tura pominiętego pokonanego i cofnięcie ruchu
   (Ctrl+Z) nie dają karty. Kartę ukrytego żetonu widzi tylko MG. Wysokie Stężenie zapamiętuje wyjście z Pyłu tylko
@@ -662,7 +673,8 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** przejście żetonu przez Pył i Oliwę (karta wejścia i wyjścia), początek tury w Oliwie,
   Żar przy drugim ruchu (karta nie wraca) i przy kilku żetonach przesuniętych naraz, przejście przez pole Miny i obok
   niego, zejście Sapera z pola świeżo zostawionej Miny (karty nie ma), „Zdejmij” i jego cofnięcie prawym klikiem,
-  kartę u gracza i u MG.
+  kartę u gracza i u MG, drugie wejście w Grzęzawisko w tej samej rundzie (karta nie wraca), Nosiciela bez nikogo obok
+  (karty nie ma), Schwytanie hieny po zdjęciu Unieruchomienia (karty nie ma), przycisk „Obdarowanie” u gracza Chorążego.
 
 ### System pamięta czary w walce
 - **Atak Okazyjny za Inkantację.** Gdy mag inkantuje (zaklęcie, Słowo, Formuła, modlitwa, Emocja) obok uzbrojonego

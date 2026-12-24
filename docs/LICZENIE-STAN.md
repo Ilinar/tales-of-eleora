@@ -43,8 +43,8 @@ Pozycje, przy których rodzaj pracy nie jest pewny:
 - [ ] Etap 2.6: limity rozwoju na karcie (A)
 - [ ] Etap 2.7: zasady formuł i emocji (A)
 - [ ] Przegląd etapu 2
-- [ ] Etap 3.1: obszary na mapie (D; mechanizm kart w czacie i część pozycji są gotowe)
-- [ ] Etap 3.2: skutki na początku tury z efektu na postaci (D; oliwy są gotowe)
+- [x] Etap 3.1: obszary na mapie (D)
+- [x] Etap 3.2: skutki na początku tury z efektu na postaci (D)
 - [ ] Przegląd etapu 3
 - [ ] Etap 4.1: efekt podnosi albo obniża poziom atrybutu (E)
 - [ ] Etap 4.2: efekt zdejmuje stan, leczy albo zmniejsza Zatrucie (E)
@@ -505,50 +505,43 @@ Gdy postać zaczyna albo kończy turę w obszarze na mapie, wchodzi do niego alb
 - [x] Receptura – Oliwa z Szamury (`content/receptury/oliwy/oliwa-z-szamury.md`): wejście do obszaru: „Nałóż: Oślepienie”; wyjście z dymu: zdjęcie Oślepienia. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
 - [x] Alchemik/Cień, poziom 7 – Dusząca Mieszanka (`content/archetypy/alchemik/cien.md`): początek tury przeciwnika w obszarze dwóch różnych Pyłów Cienia: karta z „Zadaj” (3 obrażenia Ogłuszające). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
 - [x] Alchemik/Cień, poziom 8 – Wysokie Stężenie (`content/archetypy/alchemik/cien.md`): początek tury postaci, która wyszła z obszaru Pyłu Cienia: karta z „Nałóż” z efektem tego Pyłu. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
-- [ ] Alchemik/Mazari, droga Motyl, poziom 10 – Efekt Motyla (`content/archetypy/alchemik/mazari.md`): początek następnej tury przeciwnika pod wpływem Pyłu: karta z „Nałóż” z efektem Pyłu jeszcze raz.
 - [x] Alchemik/Saper, poziom 2 – Mina (`content/archetypy/alchemik/saper.md`): wejście przeciwnika na pole Miny albo początek tury na nim: karta z wybuchem Miny. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
-- [ ] Receptura – Bomba Odłamkowa (`content/receptury/petardy/bomba-odlamkowa.md`): wybuch: zaznaczyć żetony w promieniu i dać „Zadaj” z obrażeniami Petard.
 - [x] Mag/Błękitne Czarodziejki, poziom 4 – Topienie (`content/archetypy/mag/blekitne-czarodziejki.md`): koniec tury przeciwnika w obszarze: karta z „Zadaj” (2 obrażenia Ogłuszające). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
 - [x] Mag/Błękitne Czarodziejki, poziom 9 – Uchwyt Wody (`content/archetypy/mag/blekitne-czarodziejki.md`): początek tury przeciwnika w obszarze: karta z „Nałóż: Unieruchomienie” z Siłą 1 i 1 więcej za każde Wzmocnienie Słowa Woda. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
-- [ ] Herold/Chorąży, poziom 7 – Obdarowanie (`content/archetypy/herold/chorazy.md`): wejście postaci w obszar Sztandaru: czat podsuwa reakcję „Obdarowanie” z tą postacią jako celem.
-- [ ] Dzika magia – Ognista Ścieżka (`content/dzika-magia/gniew/ognista-sciezka.md`): wejście na podpalone pole: karta z „Nałóż: Podpalenie” (pola trzeba najpierw położyć jako obszar).
+- [x] Herold/Chorąży, poziom 7 – Obdarowanie (`content/archetypy/herold/chorazy.md`): wejście postaci w obszar Sztandaru: czat podsuwa reakcję „Obdarowanie” z tą postacią jako celem. Zrobione: przycisk reakcji na karcie w czacie i nowa notatka „W Foundry”.
 - [x] Dzika magia – Żar (`content/dzika-magia/wstret/zar.md`): pierwszy ruch w obszarze: karta z „Nałóż: Podpalenie” (2 poziomy). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
-- [ ] Dzika magia – Kurz / Piach w Oczy (`content/dzika-magia/smutek/kurz-piach-w-oczy.md`): wejście do obszaru: karta z „Nałóż: Oślepienie” do końca tury.
-- [ ] Dzika magia – Popiół (`content/dzika-magia/wstret/popiol.md`): pierwszy początek tury w obszarze: karta z „Zadaj” (3 obrażenia Ogłuszające).
-- [ ] Dzika magia – Grzęzawisko Osłabienia (`content/dzika-magia/zwatpienie/grzezawisko-oslabienia.md`): pierwszy początek tury albo wejście w rundzie: karta z „Nałóż: Osłabienie” (1).
-- [ ] Dzika magia – Trujące Błota (`content/dzika-magia/zwatpienie/trujace-blota.md`): pierwszy początek tury albo wejście na pole: karta z „Nałóż” (2 punkty Zatrucia i 2 więcej za Wzmocnienie).
-- [ ] Dzika magia – Wulkan (`content/dzika-magia/wstret/wulkan.md`): pierwszy początek tury albo wejście na pole: karta z „Zadaj” (5 Obrażeń Fizycznych).
-- [ ] Dzika magia – Miecz Gniewu (`content/dzika-magia/gniew/miecz-gniewu.md`): wejście postaci w aurę 1 m: czat podsuwa atak ostrzem na tę postać.
-- [ ] Dzika magia – Ukochani (`content/dzika-magia/oddanie/ukochani.md`): pierwszy początek tury obok Ukochanego: karta z „Nałóż: Rozproszenie”.
-- [ ] Dzika magia – Nosiciel (`content/dzika-magia/wstret/nosiciel.md`): początek tury wybranej postaci: zaznaczyć jej sąsiadów i dać „Nałóż” (4 punkty Zatrucia).
-- [ ] Arkana – Zbrojny (`content/arkana/projekcje-iluzji/zbrojny.md`): początek tury przeciwnika obok Zbrojnego: karta z „Zadaj” (3) i przyciskiem reakcji obronnej.
-- [ ] Arkana – Oddział (`content/arkana/projekcje-iluzji/oddzial.md`): początek tury przeciwnika obok któregoś Zbrojnego z Oddziału: karta z „Zadaj” (3) i przyciskiem reakcji obronnej.
-- [ ] Arkana – Bestia (`content/arkana/projekcje-iluzji/bestia.md`): początek tury przeciwnika obok Bestii: karta z „Zadaj” (5) i przyciskiem reakcji obronnej.
-- [ ] Dzika magia – Gorączka (`content/dzika-magia/wstret/goraczka.md`): początek tury postaci w aurze: karta z „Zadaj” (2 obrażenia Ogłuszające).
-- [ ] Dzika magia – Mdłości (`content/dzika-magia/wstret/mdlosci.md`): pierwszy początek tury postaci pod wpływem zaklęcia: karta z „Nałóż” (3 punkty Zatrucia).
-- [ ] Dzika magia – Przygniatający Presja (`content/dzika-magia/smutek/przygniatajacy-presja.md`): początek tury postaci w obszarze: karta z „Nałóż” (1 punkt Zmęczenia).
+- [x] Dzika magia – Kurz / Piach w Oczy (`content/dzika-magia/smutek/kurz-piach-w-oczy.md`): wejście do obszaru: karta z „Nałóż: Oślepienie” do końca tury. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Dzika magia – Popiół (`content/dzika-magia/wstret/popiol.md`): pierwszy początek tury w obszarze: karta z „Zadaj” (3 obrażenia Ogłuszające). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Dzika magia – Grzęzawisko Osłabienia (`content/dzika-magia/zwatpienie/grzezawisko-oslabienia.md`): pierwszy początek tury albo wejście w rundzie: karta z „Nałóż: Osłabienie” (1). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Dzika magia – Trujące Błota (`content/dzika-magia/zwatpienie/trujace-blota.md`): pierwszy początek tury albo wejście na pole: karta z „Nałóż” (2 punkty Zatrucia i 2 więcej za Wzmocnienie). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Dzika magia – Wulkan (`content/dzika-magia/wstret/wulkan.md`): pierwszy początek tury albo wejście na pole: karta z „Zadaj” (5 Obrażeń Fizycznych). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Dzika magia – Miecz Gniewu (`content/dzika-magia/gniew/miecz-gniewu.md`): wejście postaci w aurę 1 m: czat podsuwa atak ostrzem na tę postać. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Dzika magia – Ukochani (`content/dzika-magia/oddanie/ukochani.md`): pierwszy początek tury obok Ukochanego: karta z „Nałóż: Rozproszenie”. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Dzika magia – Nosiciel (`content/dzika-magia/wstret/nosiciel.md`): początek tury wybranej postaci: zaznaczyć jej sąsiadów i dać „Nałóż” (4 punkty Zatrucia). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Arkana – Zbrojny (`content/arkana/projekcje-iluzji/zbrojny.md`): początek tury przeciwnika obok Zbrojnego: karta z „Zadaj” (3) i przyciskiem reakcji obronnej. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Arkana – Oddział (`content/arkana/projekcje-iluzji/oddzial.md`): początek tury przeciwnika obok któregoś Zbrojnego z Oddziału: karta z „Zadaj” (3) i przyciskiem reakcji obronnej. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Arkana – Bestia (`content/arkana/projekcje-iluzji/bestia.md`): początek tury przeciwnika obok Bestii: karta z „Zadaj” (5) i przyciskiem reakcji obronnej. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Dzika magia – Gorączka (`content/dzika-magia/wstret/goraczka.md`): początek tury postaci w aurze: karta z „Zadaj” (2 obrażenia Ogłuszające). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Dzika magia – Mdłości (`content/dzika-magia/wstret/mdlosci.md`): pierwszy początek tury postaci pod wpływem zaklęcia: karta z „Nałóż” (3 punkty Zatrucia). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Dzika magia – Przygniatający Presja (`content/dzika-magia/smutek/przygniatajacy-presja.md`): początek tury postaci w obszarze: karta z „Nałóż” (1 punkt Zmęczenia). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
 - [ ] Arkana – Deszcz (`content/arkana/projekcje-formy/deszcz.md`): liczyć pola Deszczu (projekcje 1×1 m), które trafiły każdy żeton, i nakładać efekt projekcji tyle razy. Przeniesione z partii 1.5: liczenie pól to praca obszarów na mapie; powtórne „Nałóż” (pole `wielokrotny`) już działa.
 
 #### 3.2 Skutki na początku tury z efektu na postaci, bez obszaru (D)
 
-Ten sam rodzaj karty w czacie, ale wyzwala ją efekt na postaci, nie obszar na mapie. Dla oliw działa lista `poczatekTuryEfektu` w `module/walka/obszary-skutki.mjs`; pozostałe pozycje potrzebują podobnego wpisu dla efektów z bestii, zaklęć i maści.
+Ten sam rodzaj karty w czacie, ale wyzwala ją efekt na postaci, nie obszar na mapie: listy `poczatekTuryEfektu` (początek tury postaci z efektem), `poczatekTuryUzywajacego` (początek tury postaci, która nałożyła efekt) i `poczatekTuryWlasnej` (cecha bestii działa na początku jej tury) w `module/walka/obszary-skutki.mjs`.
 
 - [x] Receptura – Oliwa z Cykuty (`content/receptury/oliwy/oliwa-z-cykuty.md`): początek tury płonącej postaci: karta z „Nałóż” (Unieruchomienie i Zatrucie). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
 - [x] Receptura – Oliwa z Kleszcznika (`content/receptury/oliwy/oliwa-z-kleszcznika.md`): początek tury płonącej postaci: karta z „Nałóż: Krwawienie”. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
 - [x] Receptura – Szara Śmierć (`content/receptury/oliwy/szara-smierc.md`): początek tury płonącej postaci: karta z „Nałóż” (punkt Zmęczenia). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
 - [x] Receptura – Wodraczeń (`content/receptury/oliwy/wodraczen.md`): początek tury płonącej postaci: karta z „Nałóż” (Zatrucie). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
-- [ ] Bestia – Hiena, cecha Potężny Uchwyt (`content/bestiariusz/psowate/hiena.md`): początek tury hieny: karta z „Zadaj” (obrażenia równe Sile) dla każdego Schwytanego przez nią; kto schwytał, zapisuje już stan nałożony przyciskiem na karcie ataku (sprawcy stanu, partia 1.3).
-- [ ] Bestia – Warg, cecha Potężny Uchwyt (`content/bestiariusz/psowate/warg.md`): początek tury warga: karta z „Zadaj” (obrażenia równe Sile) dla każdego Schwytanego przez niego; wymaga zapisu, kto schwytał.
-- [ ] Bestia – Damokosz, cecha Śluz Damokosza (`content/bestiariusz/gady/damokosz.md`): początek tury Damokosza: karta z leczeniem 2 Obrażeń Fizycznych dla niego i oplecionych postaci.
-- [ ] Receptura – Maść ze Śluzu Damokosza (`content/receptury/masci/masc-z-sluzu-damokosza.md`): początek tury: karta z leczeniem 1 punktu Obrażeń Fizycznych.
-- [ ] Arkana – Śluz Damokosza (`content/arkana/projekcje-transformacji/sluz-damokosza.md`): początek tury celu: karta z leczeniem (3 punkty i 3 więcej za każde Wzmocnienie).
-- [ ] Bestia – Czad, cecha Jad Czada (`content/bestiariusz/hybrydy/czad.md`): początek każdej z 3 następnych tur trafionego: karta z „Zadaj” (1 Obrażenie Fizyczne).
-- [ ] Arkana – Rozproszenie (`content/arkana/intencje-umyslu/rozproszenie.md`): początek tury celu w walce: karta z „Nałóż: Rozproszenie”.
-- [ ] Arkana – Przerażenie (`content/arkana/intencje-umyslu/przerazenie.md`): początek tury celu: przypomnienie o reakcji Ucieczki z przyciskiem.
-- [ ] Arkana – Sokole Oczy (`content/arkana/projekcje-transformacji/sokole-oczy.md`): początek tury celu: przycisk darmowego Celowania raz na turę.
-- [ ] Bestia – Turiańska Śmieszka, cecha Jad Śmieszki (`content/bestiariusz/gady/turianska-smieszka.md`): początek następnej tury ofiary: karta z „Zadaj” (2 obrażenia od jadu).
-- [ ] Bestia – Złocień Królewski, cecha Jad Złocienia (`content/bestiariusz/gady/zlocien-krolewski.md`): przez 3 kolejne tury ofiary: karta z 1 obrażeniem Ogłuszającym i odnowieniem Oszołomienia.
-- [ ] Bestia – Ognista Salamandra, cecha Płonąca Skóra (`content/bestiariusz/naznaczeni/ognista-salamandra.md`): pole „płonie” odliczane samo przez 3 tury, zamiast liczenia przez MG.
+- [x] Bestia – Hiena, cecha Potężny Uchwyt (`content/bestiariusz/psowate/hiena.md`): początek tury hieny: karta z „Zadaj” (obrażenia równe Sile) dla każdego Schwytanego przez nią; wymaga zapisu, kto schwytał (partia 1.3). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Bestia – Warg, cecha Potężny Uchwyt (`content/bestiariusz/psowate/warg.md`): początek tury warga: karta z „Zadaj” (obrażenia równe Sile) dla każdego Schwytanego przez niego; wymaga zapisu, kto schwytał. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Bestia – Damokosz, cecha Śluz Damokosza (`content/bestiariusz/gady/damokosz.md`): początek tury Damokosza: karta z leczeniem 2 Obrażeń Fizycznych dla niego i oplecionych postaci. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Receptura – Maść ze Śluzu Damokosza (`content/receptury/masci/masc-z-sluzu-damokosza.md`): początek tury: karta z leczeniem 1 punktu Obrażeń Fizycznych. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Arkana – Śluz Damokosza (`content/arkana/projekcje-transformacji/sluz-damokosza.md`): początek tury celu: karta z leczeniem (3 punkty i 3 więcej za każde Wzmocnienie). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Arkana – Rozproszenie (`content/arkana/intencje-umyslu/rozproszenie.md`): początek tury celu w walce: karta z „Nałóż: Rozproszenie”. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Arkana – Przerażenie (`content/arkana/intencje-umyslu/przerazenie.md`): początek tury celu: przypomnienie o reakcji Ucieczki z przyciskiem. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
+- [x] Arkana – Sokole Oczy (`content/arkana/projekcje-transformacji/sokole-oczy.md`): początek tury celu: przycisk darmowego Celowania raz na turę. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
 ### Etap 4: nowe rodzaje efektów (E)
 
 Tych pozycji nie da się zrobić samym warunkiem ani zdarzeniem, bo efekty w systemie (`module/data/` i obsługa „Nałóż”) nie umieją dziś tego, czego wymaga opis. Każda partia to jeden nowy rodzaj efektu; po jego dodaniu pozycje przechodzą na zwykłe „Nałóż”.
@@ -682,13 +675,13 @@ System nie zna wysokości żetonu: Krugar, Kruk, Orzeł Biały – Srebrzyc, Orz
 
 Bryczka, Dyliżans, Fura, Karawan, Karoca, Kolaska, Tabor Cyntiański, Wóz Taborowy i 8 koni z ekwipunku. Harcownik: Zasłona za towarzyszem (4): system nie wie, kto dosiada Wierzchowca, a zapis jeźdźca na karcie wierzchowca to osobna funkcja wierzchowców; okno obrony liczy sojuszników obok, a gracz poprawia liczbę.
 
-### Obszar albo pola zaznacza gracz, bo system nie ma ich danych (9)
+### Obszar albo pola zaznacza gracz, bo system nie ma ich danych (11)
 
-Saper: Potężny Wybuch (8), Bard: Brzmienie Magii (3), Kapelan: Święta Aura (6), Żerca: Poświęcona Ziemia (1), Żerca: Krzewiciel (7), Zabójca: Zmysł Zabójcy (9), Zieloni Magowie: Potężne Uderzenie (8), Zieloni Magowie: Pełen Rozkwit (9), Zieloni Magowie: Niepowstrzymany Wzrost (10).
+Dzika magia: Ognista Ścieżka (podpalone pola wybiera gracz po drodze, a system nie zapisuje drogi jako obszaru), Receptura: Bomba Odłamkowa (pięć wybuchów w rogach zasięgu, a strona nie mówi, jak wyznaczyć rogi), Saper: Potężny Wybuch (8), Bard: Brzmienie Magii (3), Kapelan: Święta Aura (6), Żerca: Poświęcona Ziemia (1), Żerca: Krzewiciel (7), Zabójca: Zmysł Zabójcy (9), Zieloni Magowie: Potężne Uderzenie (8), Zieloni Magowie: Pełen Rozkwit (9), Zieloni Magowie: Niepowstrzymany Wzrost (10).
 
-### Efekt bez czasu trwania zdejmuje gracz (2)
+### Efekt bez czasu trwania zdejmuje gracz (3)
 
-Medyk Bojowy: Wsparcie (4), Wichrzyciel: Podtrzymanie (5).
+Medyk Bojowy: Wsparcie (4), Wichrzyciel: Podtrzymanie (5), Bestia Ognista Salamandra: Płonąca Skóra (pole „płonie” to przełącznik na karcie bez czasu trwania; 3 tury liczy MG).
 
 ### Poza walką, w kreatorze albo w czasie fabularnym (34)
 
@@ -720,9 +713,9 @@ Pyły, przy których strona nie mówi, czy działają na postać, która wejdzie
 
 Pył Alastrowy, Pył z Bielunia, Pył Pieprzowy, Pył z Dusiołka, Pył z Parzenicy, Pył z Sennika, Pył z Szałwii Wieszczej, Uśmiech Mory.
 
-### Poprawka ręczna i rzadkie przypadki (6)
+### Poprawka ręczna i rzadkie przypadki (10)
 
-Mazari: droga Sokół, Skrzydła (10) (różne bronie w jednym teście), Róża Cieni: Dotyk Róży (3) (wynik Ataku Wręcz z Alokacji), Sokolnik: Oślepienie (5) (Przebicia jako obrażenia), Szeptun: Szepty (1) (przypadłość opisana jako zasada), Wiara: Boska Opatrzności, Wiara: Mocy Promieniejąca.
+Mazari: droga Motyl, Efekt Motyla (10) (drugie działanie Pyłu na tę samą postać: system nie powtarza efektu, który już na niej jest, a Pyły nie mają listy skutków do powtórzenia), Jady bestii Czad (Jad Czada), Turiańska Śmieszka (Jad Śmieszki) i Złocień Królewski (Jad Złocienia) (trafienie cechą bestii nie zostawia na ofierze efektu, który karta na początku tury mogłaby znaleźć), Mazari: droga Sokół, Skrzydła (10) (różne bronie w jednym teście), Róża Cieni: Dotyk Róży (3) (wynik Ataku Wręcz z Alokacji), Sokolnik: Oślepienie (5) (Przebicia jako obrażenia), Szeptun: Szepty (1) (przypadłość opisana jako zasada), Wiara: Boska Opatrzności, Wiara: Mocy Promieniejąca.
 
 ### Gracz dodaje albo zakłada rzeczy na karcie (8)
 
@@ -751,13 +744,13 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 2.5 Ekwipunek, karta, pierwsza tura | 42 | 0 |
 | 2.6 Limity rozwoju | 25 | 0 |
 | 2.7 Formuły i emocje | 21 | 0 |
-| 3.1 Obszary na mapie | 33 | 14 |
-| 3.2 Początek tury z efektu na postaci | 16 | 4 |
+| 3.1 Obszary na mapie | 30 | 29 |
+| 3.2 Początek tury z efektu na postaci | 12 | 12 |
 | 4.1 Atrybuty | 25 | 0 |
 | 4.2 Zdejmowanie stanu i leczenie | 22 | 0 |
 | 4.3 Odporność | 4 | 0 |
 | 4.4 Siła Unieruchomienia | 11 | 0 |
 | 4.5 Koncentracja | 3 | 0 |
 | 4.6 Inne efekty | 9 | 0 |
-| **Razem do zrobienia (A, B, D, E)** | **492** | **111** |
-| Zostaje opisem (C) | 301 | |
+| **Razem do zrobienia (A, B, D, E)** | **485** | **134** |
+| Zostaje opisem (C) | 308 | |

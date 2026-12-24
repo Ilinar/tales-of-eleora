@@ -71,7 +71,7 @@ Zawsze gdy postać wchodzi w obszar twojego Sztandaru, możesz wykonać na niej 
 > **Obdarowanie** (reakcja)
 > W ramach reakcji możesz nałożyć efekty wszystkich Okrzyków użytych w tej turze na Sztandar.
 
-*W Foundry: wskaż klawiszem T postać, która weszła w obszar Sztandaru, i użyj reakcji „Obdarowanie” z listy reakcji. Karta w czacie ma przyciski „Nałóż” wszystkich udanych Okrzyków na Sztandar od początku twojej ostatniej tury. System pamięta je tylko w walce i nie sprawdza, czy postać weszła w obszar.*
+*W Foundry: gdy inna postać wejdzie w obszar twojego Sztandaru, czat pokazuje kartę z przyciskiem „Obdarowanie”. Kliknąć go może MG albo właściciel Chorążego: przycisk wskazuje tę postać jako cel i używa reakcji z twojej listy akcji. Karta reakcji ma przyciski „Nałóż” wszystkich udanych Okrzyków na Sztandar od początku twojej ostatniej tury. System pamięta je tylko w walce. Karta nie przychodzi, gdy to ty podejdziesz Sztandarem do postaci: wtedy wskaż ją klawiszem T i użyj „Obdarowania” z listy reakcji.*
 
 ## Poziom 8 –
 

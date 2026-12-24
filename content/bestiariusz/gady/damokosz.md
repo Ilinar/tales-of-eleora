@@ -54,7 +54,11 @@ cechy:
     opis: |-
       Na początku tury Damokosza wylecz 2 punkty Obrażeń Fizycznych jemu i oplecionym przez niego postaciom.
 
-      *W Foundry: system tego nie liczy. Na początku tury Damokosza MG zmniejsza Obrażenia Fizyczne o 2 na jego karcie i na kartach oplecionych postaci.*
+      *W Foundry: na początku tury Damokosza w walce czat pokazuje kartę z przyciskiem „Nałóż”: leczenie 2 punktów dla niego samego. Każda Opleciona przez niego postać, która ma efekt Oplątania i nadal jest Unieruchomiona, dostaje osobną kartę z takim samym przyciskiem. System liczy to leczenie jak Magiczne Leczenie: najpierw leczy Obrażenia Fizyczne, potem Obuchowe, i nie leczy ponad limit Magicznego Leczenia postaci.*
+    skutkiObszaru:
+      poczatekTuryWlasnej:
+        - obrazenia: 2
+          typ: leczenie
   - nazwa: Oplątanie
     rodzaj: akcja
     kosztAkcji: reakcja
@@ -68,6 +72,11 @@ cechy:
       tury: 0
       stany:
         - stan: unieruchomienie
+    # Śluz Damokosza: leczenie 2 punktów Oplecionej postaci na początku tury Damokosza.
+    skutkiObszaru:
+      poczatekTuryUzywajacego:
+        - obrazenia: 2
+          typ: leczenie
   - nazwa: Duszenie
     rodzaj: akcja
     kosztAkcji: akcja

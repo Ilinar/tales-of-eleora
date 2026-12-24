@@ -7,11 +7,16 @@ poziom: 4
 wymaganaMoc:
   gniew: 2
   smutek: 2
-# Popiół: 3 obrażenia Ogłuszające (w systemie typ obuchowe); „Nałóż” to pierwsza tura postaci w obszarze, kolejne rozlicza MG.
+# Popiół: 3 obrażenia Ogłuszające (w systemie typ obuchowe) dla każdego, kto zaczyna turę w obszarze.
 czasowy:
   obrazenia:
     - typ: obuchowe
       wartosc: 3
+obszar: { ksztalt: kolo, metry: 1 }   # strona nie podaje rozmiaru: koło o promieniu 1 m (przyjęte); rośnie o 2 m, a tego pole nie liczy
+# Karta w czacie na początku tury postaci, która stoi w popiele.
+skutkiObszaru:
+  poczatekTury:
+    - efekt: true
 ---
 Twoja Pogarda przybiera postać wybuchu gęstego popiołu który opada na wszystko dookoła. Obszar zaklęcia staje się Ciemnością, a każdy kto rozpoczyna turę w jego obszarze otrzymuje 3 Obrażenia Ogłuszające.
 
@@ -19,6 +24,6 @@ Twoja Pogarda przybiera postać wybuchu gęstego popiołu który opada na wszyst
 
 **Podniesienie:** Każde wzmocnienie zwiększa zasięg zaklęcia o 2 metr.
 
-*W Foundry: gdy postać pierwszy raz zaczyna turę w obszarze zaklęcia, zaznacz ją i kliknij „Nałóż” na karcie Wyładowania: dostaje 3 obrażenia Ogłuszające. Przycisk działa na każdą postać raz, więc w kolejnych turach te obrażenia rozlicza na karcie postaci MG. Ciemność w obszarze zaznacza MG. Wyższy poziom Ciemności i większy zasięg zaklęcia stosuje MG; strona zamieniła w ich opisach słowa „wzmocnienie” i „podniesienie” (pytanie do autora).*
+*W Foundry: karta Wyładowania ma przycisk „Połóż obszar” (koło o promieniu 1 m, bo strona nie podaje rozmiaru). Gdy postać zaczyna turę w walce w tym obszarze, czat pokazuje kartę z przyciskiem „Nałóż”: dostaje 3 obrażenia Ogłuszające. Karta przychodzi na początku każdej jej tury w popiele. Ciemność w obszarze zaznacza MG. Wyższy poziom Ciemności i większy zasięg zaklęcia stosuje MG; strona zamieniła w ich opisach słowa „wzmocnienie” i „podniesienie” (pytanie do autora).*
 
 Źródło: Postać, część „Emanacje”.

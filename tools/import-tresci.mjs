@@ -186,6 +186,7 @@ function skutkiObszaruDoPliku(v) {
     if (s[m]) w[m] = s[m].map(({ poziom, ...x }) => (x.stan && poziom !== 1 ? { ...x, poziom } : x));
   }
   if (s.raz) w.raz = true;
+  if (s.razWRundzie) w.razWRundzie = true;
   return w;
 }
 

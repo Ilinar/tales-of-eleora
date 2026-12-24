@@ -17,6 +17,7 @@ import { rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
 import { etykietaCelu } from "../apps/arkusz-przedmiotu.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { dzialaPrzezEfekt } from "../rules/obszary-skutki.mjs";
 import { poNalozeniuOkrzyku } from "./okrzyki.mjs";
 import { poNalozeniuTrucizny } from "./trucizny.mjs";
 import { tatuazePostaci, aktywowaneTatuaze, mniejZatruciaTatuazu, obrazeniaPoTatuazu, zdarzeniaTatuazy } from "../rules/tatuaze.mjs";
@@ -108,18 +109,24 @@ export function daneNakladania(aktor, item, { razy = null } = {}) {
   const czasowy = item?.system?.czasowy;
   // Receptura dolicza celowi swoje Zatrucie jako obrażenia typu Zatrucie, więc „Nałóż” ma też receptura bez innych efektów.
   const zatrucie = item?.type === "receptura" ? zatrucieReceptury(item.system, aktor.system?.atuty ?? []) : 0;
-  if (!maCzasowy(czasowy) && !(zatrucie > 0)) return null;
+  // Źródło, które działa na początku tury przez efekt na postaci (Mdłości, Śluz Damokosza): „Nałóż” zostawia wpis
+  // efektu także bez stanów i efektów, bo karta w czacie go szuka (walka/obszary-skutki.mjs).
+  const znacznik = dzialaPrzezEfekt(item?.system?.skutkiObszaru);
+  if (!maCzasowy(czasowy) && !(zatrucie > 0) && !znacznik) return null;
   const zeSkryptu = item.type === "zdolnosc" ? koniecZeSkryptow(aktor.system?.skrypty ?? [], item.name) : null;
   const koniec = zeSkryptu ?? czasowy?.koniec ?? "turaCelu";
   const liczy = koniec === "turaBiezaca" ? "" : aktor.uuid;
   const pule = { ...puleAtrybutow(aktor.system), ...wartosciUzywajacego(aktor.system) };
   return {
     nazwa: czasowy?.nazwa || item.name, img: item.img, klucz: item.uuid, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${item.name}`,
-    tury: czasowy?.tury ?? 0, koniec, liczy, coIle: czasowy?.coIle ?? 1, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy?.efekty ?? []), pule),
+    // Sam znacznik (bez pola „czasowy” w treści) trwa do zdjęcia: domyślna 1 tura ze schematu by go od razu zdjęła.
+    tury: maCzasowy(czasowy) ? czasowy?.tury ?? 0 : 0, koniec, liczy, coIle: czasowy?.coIle ?? 1, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy?.efekty ?? []), pule),
     stany: foundry.utils.deepClone(czasowy?.stany ?? []),
     obrazenia: [...foundry.utils.deepClone(czasowy?.obrazenia ?? []),
       ...(zatrucie > 0 ? [{ typ: "zatrucie", wartosc: zatrucie, nieuniknione: false, rosnie: false }] : [])], ...(Number.isInteger(razy) ? { razy: Math.max(0, razy) } : {}),
     ...(item.type === "bron" ? { bron: true, prog: item.system.progEfektu } : {}),
+    // Źródło ze skutkami na początku tury (skutkiObszaru: poczatekTuryEfektu i podobne): wpis zostaje jako znacznik.
+    ...(znacznik ? { znacznik: true } : {}),
     // Receptura: rodzaj (Alchemiczna Skóra liczy efekty, które aktywowały tatuaż) i Tatuaże Mazari używającego (aktywacja
     // przy nałożeniu, Nowy Tatuaż: mniej Zatrucia na sobie; rules/tatuaze.mjs).
     ...(item.type === "receptura" ? daneTatuazy(aktor, item) : {}),
@@ -382,6 +389,7 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
   const stareEfekty = aktor.items.filter(i => i.type === "efekt" && i.system.klucz === d.klucz);
   const stany = stanyPoNalozeniu(stanyZEfektem(d).map(({ stan, poziom }) => ({ stan, poziom })),
     ponownie ? [] : stareEfekty.map(i => i.system), STANY);
+  // Znacznik (Łaska, Szepty, źródło kart na początku tury) i jednorazowy znacznik: wpis efektu bez stanów i efektów.
   const maWpis = d.efekty.length > 0 || stany.length > 0 || bezEfektow(d);
   if (maWpis) {
     // Nałożony w turze tego aktora: ta tura się nie liczy (gdy liczy cel).
