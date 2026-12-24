@@ -96,3 +96,87 @@ test("Inkantacja w reakcji przy słowie bez zdolności: ostrzeżenie", () => {
   assert.equal(uwagiReakcjiInkantacji([{ skrypt: "zaczepienieWSobie", zrodlo: "Z" }], { koszt: "reakcja", nazwa: "Na Siebie" })
     .some(u => u.klucz === "EL.ZdarzeniaMagii.reakcjaBezZdolnosci"), false);
 });
+
+// Dokończenie partii 2.5: Mnich, Okrzyk Obronny, Paraliż Bojowy, Dwugłos, Stróżyciel, Litania Słusznej Odpowiedzi,
+// Pierwszy i Ostatni.
+import { rozladowaniePozycji, najwiecejZPozycji } from "../module/rules/emocje.mjs";
+import { razyOkrzykuObronnego } from "../module/rules/okrzyki.mjs";
+import { efektParalizu, atakDoObrony } from "../module/rules/skrypty.mjs";
+import { bronStrozyciela, efektParowaniaStrozyciela, premiaParowaniaStrozyciela, KLUCZ_PAROWANIA_STROZYCIELA } from "../module/rules/bron.mjs";
+import { inicjatywaPoObnizeniu } from "../module/rules/inicjatywa.mjs";
+
+const poziomTresci = (plik, nr) => wpis(plik).system.poziomy[nr - 1];
+
+test("Mnich: Rozładowanie z pozycji listy akcji zdejmuje Moc Radości", () => {
+  const emocje = { gniew: 0, strach: 0, radosc: 3, smutek: 0 };
+  assert.deepEqual(rozladowaniePozycji(emocje, SKRYPTY_ATUTOW.radosnaPomoc.rozladowanie), { emocje: { ...emocje, radosc: 2 }, zdjete: 1, brakuje: 0 });
+  assert.deepEqual(rozladowaniePozycji({ radosc: 1 }, SKRYPTY_ATUTOW.radosneOczyszczenie.rozladowanie).brakuje, 1);
+  // Uzdrowienie: liczba gracza, najwyżej limit Rozładowania i Moc.
+  assert.equal(rozladowaniePozycji(emocje, SKRYPTY_ATUTOW.radosneUzdrowienie.rozladowanie, { wybrane: 5, limit: 2 }).zdjete, 2);
+  assert.equal(rozladowaniePozycji(emocje, { emocja: "radosc", ile: 0 }, { wybrane: 2, limit: 4 }).emocje.radosc, 1);
+  assert.equal(najwiecejZPozycji(emocje, "radosc", 2), 2);
+  assert.equal(najwiecejZPozycji({ radosc: 1 }, "radosc", 4), 1);
+  assert.equal(najwiecejZPozycji({}, "radosc", 4), 0);
+  const plik = "archetypy/czarownik/mnich.md";
+  assert.equal(poziomTresci(plik, 2).skrypt, "radosnaPomoc");
+  assert.equal(poziomTresci(plik, 4).skrypt, "radosneOczyszczenie");
+  assert.equal(poziomTresci(plik, 4).czasowy.zdejmij[0].stan, "wybrany");
+  assert.equal(poziomTresci(plik, 6).skrypt, "radosneUzdrowienie");
+  assert.equal(poziomTresci(plik, 6).czasowy.obrazenia[0].rosnie, true);
+});
+
+test("Okrzyk Obronny: liczba Okrzyków w turze z tym, skrypt z pamięcią", () => {
+  assert.equal(razyOkrzykuObronnego(0), 1);
+  assert.equal(razyOkrzykuObronnego(1), 2);
+  assert.equal(razyOkrzykuObronnego(undefined), 1);
+  assert.equal(SKRYPTY_ATUTOW.okrzykObronny.pamiec, true);
+  const p = poziomTresci("archetypy/herold/_archetyp.md", 4);
+  assert.equal(p.skrypt, "okrzykObronny");
+  assert.equal(p.czasowy.koniec, "turaUzywajacego");
+});
+
+test("Paraliż Bojowy: Unieruchomienie z Siłą 3 bez limitu tur", () => {
+  const e = efektParalizu({ zrodlo: "Paraliż Bojowy", id: "a1" });
+  assert.deepEqual(e.system.stany, [{ stan: "unieruchomienie", poziom: 1, sila: 3 }]);
+  assert.equal(e.system.tury, 0);
+  assert.equal(e.system.klucz, "paralizBojowy:a1");
+  assert.equal(wpis("atuty/paraliz-bojowy.md").system.skrypt, "paralizBojowy");
+});
+
+test("Litania Słusznej Odpowiedzi: Atak do poziomu Obrony z Zasłoną", () => {
+  assert.equal(atakDoObrony(4, 6, 0), 2);
+  assert.equal(atakDoObrony(4, 6, 2), 4);
+  assert.equal(atakDoObrony(8, 6, 1), 0);
+  assert.deepEqual(wpis("wiara/litanie-uswiecenia/litania-slusznej-odpowiedzi.md").system.czasowy.skrypty, ["slusznaOdpowiedz"]);
+});
+
+test("Dwugłos: Biały Łuk z wymaganą Siłą i podwójnym strzałem", () => {
+  const s = wpis("bron/artefakty/dwuglos.md").system;
+  assert.equal(s.wymaganaSila, 4);
+  assert.equal(s.skrypt, "podwojnyStrzal");
+});
+
+test("Stróżyciel: +1 Parowania w ręku, premia z Parowania do następnej tury", () => {
+  const s = wpis("bron/artefakty/strozyciel.md").system;
+  assert.equal(s.efektyWRece, true);
+  assert.equal(s.efekty[0].cel, "parowanie");
+  assert.equal(s.skrypt, "strozyciel");
+  const b = (zalozona, skrypt = "strozyciel") => ({ type: "bron", name: "Stróżyciel", system: { zalozona, skrypt } });
+  assert.equal(bronStrozyciela([b(false)]), null);
+  assert.ok(bronStrozyciela([b(true)]));
+  const e = efektParowaniaStrozyciela({ nazwa: "S: P", zrodlo: "Stróżyciel", wartosc: 3, uzywajacy: "A", flaga: "x" });
+  assert.equal(e.system.klucz, KLUCZ_PAROWANIA_STROZYCIELA);
+  assert.equal(e.system.koniec, "nastepnaTuraUzywajacego");
+  assert.deepEqual(e.system.efekty, []);
+  assert.deepEqual(premiaParowaniaStrozyciela([e], "unik", "x"), { zrodlo: "Stróżyciel", wartosc: 3 });
+  assert.equal(premiaParowaniaStrozyciela([e], "parowanie", "x"), null);
+  assert.equal(premiaParowaniaStrozyciela([], "obrona", "x"), null);
+});
+
+test("Pierwszy i Ostatni: Inicjatywa niższa o 1 i o 1 za każde Wzmocnienie", () => {
+  assert.deepEqual(inicjatywaPoObnizeniu(10, 0), { po: 9, ile: 1 });
+  assert.deepEqual(inicjatywaPoObnizeniu(10, 2), { po: 7, ile: 3 });
+  assert.deepEqual(inicjatywaPoObnizeniu(1, null), { po: 0, ile: 1 });
+  assert.equal(SKRYPTY_ATUTOW.obnizenieInicjatywy.inicjatywa, 1);
+  assert.deepEqual(wpis("wiara/przeklenstwa/pierwszy-i-ostatni.md").system.czasowy.skrypty, ["obnizenieInicjatywy"]);
+});

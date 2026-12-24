@@ -126,3 +126,10 @@ export function skutkiOkrzyku(skrypty = [], { twoje = 0, rozne = 0, oslabienie =
 export const podtrzymaneEfekty = (efekty = [], twojeOkrzyki = []) => efekty
   .filter(e => e && e.aktywna !== false && twojeOkrzyki.includes(e.klucz) && n(e.tury) > 0)
   .map(e => ({ _id: e.id, "system.tury": n(e.tury) + 1 }));
+
+/**
+ * Okrzyk Obronny (Herold 4, skrypt `okrzykObronny`): „Ile razy” efektu na karcie Okrzyku to Okrzyki postaci w tej turze
+ * razem z tym (nowy efekt zastępuje poprzedni). Poza walką (bez pamięci) 1.
+ * @param {number} wczesniej  Okrzyki zapisane w tej turze przed tym
+ */
+export const razyOkrzykuObronnego = (wczesniej = 0) => Math.max(0, Math.floor(Number(wczesniej) || 0)) + 1;

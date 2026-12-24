@@ -118,20 +118,23 @@ function sasiedziZetonu(zeton) {
  * efektu, np. Oliwa z Cykuty). Efekt znika po ugaszeniu, więc karta też. Skutki z `sasiedzi` (Nosiciel) mają
  * przyciski dla postaci obok jej żetonu.
  */
-function wpisyEfektow(aktor, zeton) {
+function wpisyEfektow(aktor, zeton, moment = "poczatekTuryEfektu") {
   const wpisy = [];
   for (const i of aktor.items) {
     if (i.type !== "efekt" || !i.system.klucz) continue;
     // „Do momentu ugaszenia”: efekt ze stanami działa, dopóki postać ma choć jeden z nich (Podpalenie).
     if (!efektTrwa(i.system.stany ?? [], s => !!aktor.maStan?.(s))) continue;
     const zrodlo = aktorZUuid(i.system.klucz);
-    const lista = skutkiDoFlagi(zrodlo?.system?.skutkiObszaru)?.poczatekTuryEfektu ?? [];
+    const lista = skutkiDoFlagi(zrodlo?.system?.skutkiObszaru)?.[moment] ?? [];
     if (!lista.length || wpisy.some(w => w.klucz === `efekt:${i.system.klucz}`)) continue;
     wpisy.push({ tytul: i.name, aktor: i.system.uzywajacy || zrodlo.parent?.uuid || "", klucz: `efekt:${i.system.klucz}`, skutki: lista, nakladanie: [],
       ...(lista.some(s => s.sasiedzi) ? { sasiedzi: sasiedziZetonu(zeton) } : {}) });
   }
   return wpisy;
 }
+
+/** Czy postać nie ruszyła się w tej turze: droga żetonu 0 m i bez akcji Ruchu w pamięci walki. */
+const bezRuchuWTurze = aktor => !(Number(aktor.metryWTurze) > 0) && !(aktor.licznikZdarzen?.()("uzycie:ruch", "tura") > 0);
 
 /** Wpisy z cech postaci, które działają na początku jej własnej tury (`poczatekTuryWlasnej`: Śluz Damokosza). */
 function wpisyWlasne(aktor) {
@@ -236,6 +239,9 @@ export async function skutkiTury(uczestnik, moment = "poczatekTury", context = {
     }
     wpisy.push(...wpisyZdolnosci(zeton, regiony, moment));
   }
+  // Koniec tury bez ruchu (żeton nie przebył drogi, w pamięci nie ma akcji Ruchu): efekty z `koniecTuryEfektuBezRuchu`
+  // (Redest: Rozkojarzenie).
+  if (moment === "koniecTury" && bezRuchuWTurze(aktor)) wpisy.push(...wpisyEfektow(aktor, zeton, "koniecTuryEfektuBezRuchu"));
   const klucz = moment === "koniecTury" ? "EL.Obszar.Skutki.koniecTury" : "EL.Obszar.Skutki.poczatekTury";
   const karta = wpisy.length ? await wyslijKarte(zeton, aktor, F(klucz, { nazwa }), wpisy) : null;
   if (moment !== "poczatekTury") return karta;

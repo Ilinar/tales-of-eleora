@@ -33,10 +33,21 @@ efekty:
   - pula: obrona
     zaKazde: sojusznicyObok
     opcja: "Ławica (Starorzeczny)"
-  # Najwierniejsi (Smołycz): −1 kość do Hartu za każde użycie w tej walce (liczbę wpisuje gracz w oknie Hartu).
+  # Gniew Rzeki (Bereg): reakcja Gniew Morza z ramki podświetlona w pierwszej rundzie walki; użycie kładzie Szał,
+  # który mija po rundzie bez ataku.
+  - reakcja: Gniew Morza
+    gdy: pierwszaRunda
+    opcja: "Gniew Rzeki (Bereg)"
+  # Najwierniejsi (Smołycz): darmowy test Hartu o Trudności 2 przed Przypadłością (podświetlony raz na rundę)
+  # i −1 kość do Hartu za każde użycie w tej walce (liczy pamięć walki).
+  - darmowe: unikPrzypadlosci
+    nazwa: Najwierniejsi
+    opis: Raz na rundę, gdy masz otrzymać Przypadłość, test Hartu o Trudności 2; zdany unika jej.
+    gdy: razNaRunde
+    opcja: "Najwierniejsi (Smołycz)"
   - pula: hart
     wartosc: -1
-    zaKazde: "użycie Najwierniejszych w tej walce"
+    zaKazde: unikPrzypadlosciWalka
     opcja: "Najwierniejsi (Smołycz)"
   # A co u ciebie?: Plotkowanie w czasie Odpoczynku, kara 2 kostek w obu testach (pozycje do zaznaczenia).
   - pula: odpoczynek
@@ -131,7 +142,7 @@ Rozgniewani wpadają w niepowstrzymany szał bojowy. Rzeczniacy pochodzący z Be
 > **Gniew Morza** (reakcja)
 > W pierwszej turze każdej walki możesz zdecydować się użyć tej reakcji – jeśli jej użyjesz, wpadasz w Szał. Pod wpływem Gniewu Morza postać nie musi wykonywać akcji ataku, bądź ruchu na początku swojej tury, jednak jeśli przez całą rundę nie wykona akcji ataku, Gniew Morza się kończy.
 
-*W Foundry: przycisk „Gniew Morza” na liście reakcji w zakładce Bitwa zużywa Reakcję i pisze w czacie. Stan Szał nałóż sobie sam (HUD żetonu). System nie sprawdza, czy to pierwsza tura walki, i nie kończy Gniewu Morza: zdejmij Szał, gdy przez całą rundę nie zaatakujesz. Łzę Svara kup jak Bereg: przeciągnij ją z kompendium przedmiotów. Licznik „Łzy Svara” w zakładce Bitwa pokazuje, ile Łez możesz wydać, a co drugi Odpoczynek odnawia je sam. Łzę możesz też wydać jak Kość Heroizmu, poza limitem z Woli: prawy klik na karcie testu w czacie i „Wydaj Łzę Svara (jak Kość Heroizmu)”.*
+*W Foundry: przycisk „Gniew Morza” na liście reakcji w zakładce Bitwa zużywa Reakcję i kładzie na postać efekt „Gniew Morza” ze stanem Szał. W walce przycisk jest podświetlony w pierwszej rundzie; później użycie tylko ostrzega. Na początku twojej tury system sprawdza, czy od poprzedniej twojej tury zaatakowałeś: jeśli nie, zdejmuje efekt i pisze o tym w czacie. Atak liczy się z przycisków ataku na karcie. Łzę Svara kup jak Bereg: przeciągnij ją z kompendium przedmiotów. Licznik „Łzy Svara” w zakładce Bitwa pokazuje, ile Łez możesz wydać, a co drugi Odpoczynek odnawia je sam. Łzę możesz też wydać jak Kość Heroizmu, poza limitem z Woli: prawy klik na karcie testu w czacie i „Wydaj Łzę Svara (jak Kość Heroizmu)”.*
 
 ### Napad (Khar)
 
@@ -167,7 +178,7 @@ Rzeczniacy panorskiego pochodzenia walczą do końca, a z każdą raną ich dete
 
 Raz na rundę, gdy masz otrzymać Przypadłość, możesz wykonać test Hartu o trudności 2 – jeśli go zdasz, unikasz jej. Po każdym użyciu tej zdolności otrzymujesz karę 1 kostki do Hartu do końca walki.
 
-*W Foundry: gdy masz otrzymać Przypadłość, rzuć Hart z karty postaci; test zdajesz przy co najmniej 2 sukcesach. Okno Hartu ma pozycję „Najwierniejsi (Smołycz)”: wpisz w niej, ile razy użyłeś tej zdolności w tej walce, a system odejmie tyle kości. Tego, że zdolność działa raz na rundę, system nie sprawdza, a Przypadłość zdejmij albo pomiń sam.*
+*W Foundry: gdy masz otrzymać Przypadłość, kliknij „Najwierniejsi” wśród darmowych działań: otwiera test Hartu o Trudności 2, a czat pisze, czy unikasz Przypadłości. W walce przycisk jest podświetlony, dopóki nie użyjesz go w tej rundzie; drugie użycie w rundzie tylko ostrzega. Okno Hartu ma pozycję „Najwierniejsi (Smołycz)”, która sama odejmuje 1 kość za każde użycie w tej walce. Przypadłość zdejmij albo pomiń sam.*
 
 ### Ławica (Starorzeczny)
 

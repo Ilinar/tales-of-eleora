@@ -1558,6 +1558,18 @@ i ostrzegają przed użyciem, niczego nie blokują.
 - [ ] Turak: atak w tej samej turze po Turackiej Zasłonie pokazuje ostrzeżenie.
 - [ ] Pajęcze Odnóża: darmowy atak podświetlony do pierwszego użycia w turze. Litania Świętej Krucjaty: po „Nałóż”
       dotknięty dostaje kości do Ataku i Obrony za przebyte metry.
+- [ ] Beregowie i Rzeczniacy z Beregu: Gniew Morza podświetlony w pierwszej rundzie, kładzie efekt z Szałem, a ten
+      znika na początku tury po rundzie bez ataku (czat o tym pisze).
+- [ ] Rzeczniacy (Najwierniejsi) i Smołycze: przycisk „Najwierniejsi” wśród darmowych otwiera test Hartu o Trudności 2,
+      jest podświetlony raz na rundę, a okno Hartu samo odejmuje kości za użycia w tej walce.
+- [ ] Mazari, droga Żmija: Moment Słabości podświetlony po truciźnie z karty ataku w tej turze. Asan: Wyczucie Sterowania
+      zaznacza się po Sterowaniu w rundzie. Prószenie: co czwarte zmniejsza Ilość Pyłu o 1. Salamandra (poziom 7):
+      po minięciu przeciwnika z preparatem czat daje „Nałóż”.
+- [ ] Klucznik: Potężny Atak daje też Precyzję. Prowokator: Rozegranie liczy Okrzyki atakującego w oknie obrony.
+- [ ] Granatowi Magowie (poziom 7): Pchnięcie po Przygotowaniu wskazuje postacie wokół. Rzezimieszek (poziom 2): sojusznik,
+      który przejdzie przez pole Rzezimieszka, dostaje kartę Mirażu. Wichrzyciel (poziom 8): „Połącz Okrzyki” na karcie.
+- [ ] Redest: postać, która w turze się nie ruszyła, dostaje na koniec tury Rozkojarzenie. Litania Nadchodzącego Gniewu:
+      dotknięty ma Atak Okazyjny podświetlony po Szarży.
 - **Sprawdźcie szczególnie:** czy podświetlenia znikają w następnej turze i czy liczą się tylko działania tej postaci.
 
 ### System sam liczy wynik ataku (do sprawdzenia przy stole)
@@ -1626,6 +1638,18 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i t
       ponad 3).
 - [ ] Kieł: trucizna nałożona na Kieł ma jedną dawkę więcej.
 - [ ] Więcej Prochu (Saper) przy Broni Palnej: okno ataku ma pozycję +2 obrażeń, zaznaczoną po reakcji w tej turze.
+- [ ] Mnich: Radosna Pomoc zdejmuje 1 Moc Radości, Oczyszczenie 2 (a „Nałóż” zdejmuje wybraną Przypadłość),
+      Uzdrowienie pyta, ile Mocy zdjąć, i wpisuje tę liczbę w „Ile razy”. Przy za małej Mocy ostrzeżenie.
+- [ ] Okrzyk Obronny (Herold): po każdym Okrzyku, także nieudanym, przycisk „Nałóż” na siebie; przy drugim Okrzyku
+      w turze „Ile razy” ma 2.
+- [ ] Paraliż Bojowy: gdy MG rozpocznie walkę, postać ma efekt Unieruchomienia z Siłą 3.
+- [ ] Litania Słusznej Odpowiedzi: po „Nałóż” okno ataku dotkniętego ma zaznaczony wiersz, który podnosi Atak do jego
+      Obrony z użytą Zasłoną.
+- [ ] Dwugłos: okno ataku ma wiersz „podwójny strzał”; po zaznaczeniu obrażenia broni rosną o 4, a atak bierze
+      o jedną Akcję więcej.
+- [ ] Stróżyciel w ręku: +1 Parowania; po Parowaniu kolejne obrony do następnej tury mają wiersz z tą wartością;
+      Obrona sojusznika ostrzega, gdy cel stoi dalej niż zasięg broni.
+- [ ] Pierwszy i Ostatni: „Nałóż” obniża Inicjatywę celu w trackerze o 1 (i o 1 za każde Wzmocnienie).
 - **Sprawdźcie szczególnie:** czy podświetlenie pozycji listy akcji znika po końcu pierwszej rundy i po zmianie tury,
       i czy ostrzeżenie o towarzyszach odświeża się po zmianie Intuicji.
 

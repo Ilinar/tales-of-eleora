@@ -599,3 +599,22 @@ export function skutkiTrafien(efekty = {}, obrona = {}, { palna = false, petarda
   if (efekty.rozerwanie && palna && t.palnaTura === 1) wynik.obrazenia.push({ zrodlo: "rozerwanie", nazwa: efekty.rozerwanie, bazowe: OBRAZENIA_ROZERWANIA });
   return wynik;
 }
+
+/**
+ * Efekt Paraliżu Bojowego na starcie walki (skrypt `paralizBojowy`): Unieruchomienie z Siłą z config.SKRYPTY_ATUTOW,
+ * bez limitu tur (`tury: 0`), z kluczem atutu (efekt z poprzedniej walki zastępuje nowy).
+ * @param {{zrodlo: string, id?: string}} s  wpis skryptu (skryptyAtutow)
+ * @returns {{name: string, type: "efekt", img: string, system: object}}  dane przedmiotu efektu
+ */
+export function efektParalizu(s, sila = SKRYPTY_ATUTOW.paralizBojowy?.sila ?? 3) {
+  return { name: s.zrodlo, type: "efekt", img: "icons/svg/downgrade.svg",
+    system: { efekty: [], stany: [{ stan: "unieruchomienie", poziom: 1, sila }], tury: 0, koniec: "turaCelu", zrodlo: s.zrodlo,
+      klucz: `paralizBojowy:${s.id ?? ""}`, aktywna: true, uzywajacy: "" } };
+}
+
+/**
+ * Litania Słusznej Odpowiedzi (skrypt `slusznaOdpowiedz`): ile kości dodać, żeby Atak (atrybut i umiejętność) doszedł do
+ * Obrony postaci z premią z użytej Zasłony. 0, gdy Atak już jest równy albo wyższy.
+ */
+export const atakDoObrony = (atak = 0, obrona = 0, zaslona = 0) =>
+  Math.max(0, (Number(obrona) || 0) + Math.max(0, Number(zaslona) || 0) - (Number(atak) || 0));

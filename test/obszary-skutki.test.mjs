@@ -275,7 +275,7 @@ test("raz w rundzie: Grzęzawisko działa na postać raz na rundę, na wejście 
 });
 
 test("efekt na postaci: znacznik, trwanie, źródło i sąsiedzi Nosiciela", () => {
-  assert.deepEqual(MOMENTY_EFEKTU, ["poczatekTuryEfektu", "poczatekTuryUzywajacego"]);
+  assert.deepEqual(MOMENTY_EFEKTU, ["poczatekTuryEfektu", "poczatekTuryUzywajacego", "koniecTuryEfektuBezRuchu"]);
   assert.equal(dzialaPrzezEfekt({ poczatekTuryEfektu: [{ obrazenia: 3, typ: "zatrucie" }] }), true);
   assert.equal(dzialaPrzezEfekt({ poczatekTuryUzywajacego: [{ obrazenia: 4, typ: "fizyczne" }] }), true);
   assert.equal(dzialaPrzezEfekt({ poczatekTury: [{ efekt: true }], poczatekTuryWlasnej: [{ obrazenia: 2, typ: "leczenie" }] }), false);

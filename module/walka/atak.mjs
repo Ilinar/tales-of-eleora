@@ -38,10 +38,11 @@ import { zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni } from ".
 import { bronPrzewagi, warunkiZMetrow } from "./zdarzenia-akcji.mjs";
 import { nalozylKtos, seriaPoAtaku } from "../rules/sprawcy.mjs";
 import { atakUstami, zuzyjZUst } from "../rules/tatuaze.mjs";
-import { poUzyciuPreparatu, nakladaniePoTrafieniu } from "../rules/skrypty.mjs";
+import { poUzyciuPreparatu, nakladaniePoTrafieniu, atakDoObrony } from "../rules/skrypty.mjs";
 import { znacznikObrony, mocPoAtaku, wierszLaknienia, laknieniePoObronie, zaznaczAnalize } from "./znaczniki.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
-import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach, brakujacaSila, zdarzeniaMlyna } from "../rules/bron.mjs";
+import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach, brakujacaSila, zdarzeniaMlyna,
+  bronStrozyciela, efektParowaniaStrozyciela, premiaParowaniaStrozyciela, KLUCZ_PAROWANIA_STROZYCIELA } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
 const atakBestii = (aktor, item) => !item && aktor.type === "bestia";
@@ -88,6 +89,15 @@ function daneBroni(item, aktor) {
  * albo atakujący w oknie obrony) i inne postacie na bieżącej scenie z twoim Okrzykiem Do Ataku albo Do Obrony. Puste, gdy
  * postać nie ma takich efektów.
  */
+/**
+ * Obrona bez karty ataku (okno Uniku albo Parowania z karty postaci): atakujący to postać, której tura trwa w walce
+ * obrońcy (documents/actor.mjs → idWalki, nie walka widoku). null poza walką albo w jego własnej turze (Rozegranie).
+ */
+function atakujacyZWalki(aktor) {
+  const kto = game.combats?.get(aktor?.idWalki ?? "")?.combatant?.actor;
+  return kto && kto.uuid !== aktor.uuid ? kto.uuid : null;
+}
+
 function liczbyOkrzykow(aktor, uuidInnego) {
   const klucze = [...new Set((aktor.system.atuty ?? []).map(e => e.zaKazde).filter(k => LICZNIKI_ZDARZEN[k]?.okno))];
   if (!klucze.length) return {};
@@ -177,6 +187,15 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   if (um) {
     w.push({ etykieta: UMIEJETNOSCI[um].etykieta, wartosc: s.umiejetnosci[um].poziom });
     if (s.umiejetnosci[um].bonus) w.push({ etykieta: "EL.Test.bonusUmiejetnosci", wartosc: s.umiejetnosci[um].bonus });
+  }
+  // Litania Słusznej Odpowiedzi (skrypt efektu Doksologii): Atak (atrybut i umiejętność) rośnie do Obrony z premią
+  // z użytej Zasłony; pozycja zaznaczona, gracz może ją odznaczyć (rules/skrypty.mjs → atakDoObrony).
+  const sluszna = (s.skrypty ?? []).find(x => x.skrypt === "slusznaOdpowiedz");
+  if (sluszna) {
+    const zaslona = s.zaslona?.uzyta ? (s.zaslona.laczna ?? s.zaslona.wartosc ?? 0) : 0;
+    const ile = atakDoObrony(w.reduce((a, x) => a + (Number(x.wartosc) || 0), 0), s.obrona?.wartosc ?? 0, zaslona);
+    if (ile > 0) w.push({ etykieta: sluszna.zrodlo, wartosc: ile, aktywne: true, atut: true,
+      opis: game.i18n.format("EL.Walka.slusznaOdpowiedz", { obrona: (s.obrona?.wartosc ?? 0) + zaslona }) });
   }
   const mg = modGrupy(aktor, atrybut);
   if (mg.wartosc) w.push(mg);
@@ -310,6 +329,13 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   const prochu = r.includes("palna") ? (s.skrypty ?? []).find(x => x.skrypt === "wiecejProchu") : null;
   if (prochu) w.push({ etykieta: prochu.zrodlo || "Więcej Prochu", wartosc: 0, premiaObrazen: PREMIA_WIECEJ_PROCHU,
     aktywne: aktor.licznikZdarzen()(zdarzenieUzycia("Więcej Prochu"), "tura") > 0, opis: game.i18n.format("EL.Walka.opisObrazen", { ile: PREMIA_WIECEJ_PROCHU }) });
+  // Dwugłos (skrypt broni `podwojnyStrzal`): dwie strzały naraz za dodatkowe Ładowanie. Pozycja do zaznaczenia: drugi raz
+  // obrażenia podstawowe broni, a po ataku jedna Akcja więcej (atakuj → zaznaczone `podwojnyStrzal`).
+  if (item?.system?.skrypt === "podwojnyStrzal") {
+    const ile = Number(item.system.obrazenia) || 0;
+    w.push({ etykieta: game.i18n.format("EL.Walka.podwojnyStrzalNazwa", { bron: item.name }), wartosc: 0, aktywne: false, premiaBroni: ile,
+      podwojnyStrzal: true, opis: game.i18n.format("EL.Walka.podwojnyStrzal", { ile }) });
+  }
   if (aktor.maStan("uraza")) w.push({ etykieta: "EL.Walka.uraza", wartosc: mody.uraza, aktywne: false });
 
   // Atuty: kości do ataku (cel „atak”, umiejętność albo atrybut ataku), zamiana atrybutu umiejętności (Zręczny
@@ -917,6 +943,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   // Akcje i reakcje (walka/zdarzenia-akcji.mjs): Atak Okazyjny tą bronią, reakcja ataku, „W drzazgi!” (Mocne uderzenia)
   // i Brudna Sztuczka z okna ataku (Kombinacja).
   const zaznaczone = (wynik.wybor?.wiersze ?? []).filter(w => w.aktywne);
+  // Podwójny strzał (Dwugłos): dodatkowe Ładowanie to jedna Akcja więcej (śledzi, nie blokuje).
+  if (zaznaczone.some(w => w.podwojnyStrzal)) zmiany["system.akcje.wartosc"] = (zmiany["system.akcje.wartosc"] ?? aktor.system.akcje.wartosc) - 1;
   // Atak dystansowy osobno (`atak:dystans`): Pikujący Sokół po dwóch takich atakach w turze (WARUNKI_GDY.dwaAtakiDystansowe).
   await zapiszDzialanie(aktor, ulgi, ["atak", ...(atakWrecz(item, bron) ? [] : ["atak:dystans"]), ...zdarzeniaMlyna(item?.name), ...(okazyjny ? ["atakOkazyjny", zdarzenieOkazjiBroni(item?.id)] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : []),
     ...(koszt === "reakcja" ? [zdarzenieReakcjiAtaku(okazyjny, zdolnosc?.nazwa)] : []),
@@ -1158,6 +1186,11 @@ function wierszeObrony(aktor, reakcja, atakujacy = null, { zaskoczony = false } 
     opis: fromUuidSync(s.zaslona.przeciw, { strict: false })?.name ?? "" });
   if (reakcja === "unik") w.push({ etykieta: "EL.Reakcja.unik", wartosc: s.unik.wartosc });
   if (reakcja === "parowanie") w.push({ etykieta: "EL.Reakcja.parowanie", wartosc: s.parowanie.wartosc });
+  // Stróżyciel: premia z Parowania tą bronią trwa do początku następnej tury postaci; nowe Parowanie daje swoją
+  // (rules/bron.mjs → premiaParowaniaStrozyciela, parowanieStrozyciela niżej).
+  const strozyciel = premiaParowaniaStrozyciela(aktor.items.contents ?? [...aktor.items], reakcja, SYSTEM_ID);
+  if (strozyciel) w.push({ etykieta: strozyciel.zrodlo, wartosc: strozyciel.wartosc, aktywne: true, atut: true,
+    opis: game.i18n.localize("EL.Walka.parowanieStrozyciela") });
   if (s.modyfikatory.fizyczny) w.push({ etykieta: "EL.Mod.fizyczny", wartosc: s.modyfikatory.fizyczny });
   if (s.modyfikatory.psychiczny) w.push({ etykieta: "EL.Mod.psychiczny", wartosc: s.modyfikatory.psychiczny });
   if (s.modyfikatory.globalny) w.push({ etykieta: "EL.Mod.globalny", wartosc: s.modyfikatory.globalny });
@@ -1183,7 +1216,7 @@ function wierszeObrony(aktor, reakcja, atakujacy = null, { zaskoczony = false } 
   const wlasne = warunkiWlasne(aktor);
   // Okrzyki na postaciach (Rozegranie: twoje Okrzyki na atakującym, Blask Odbity: sojusznicy z twoim Okrzykiem Do Obrony).
   w.push(...wierszePuliZAtutow(dodajLiczbyPolozenia(wlaczWarunki(efektyRzutu(aktor, game.actors), wlasne.spelnione),
-    { ...wlasne.liczby, ...liczbyOkrzykow(aktor, atakujacy?.aktor) }),
+    { ...wlasne.liczby, ...liczbyOkrzykow(aktor, atakujacy?.aktor || atakujacyZWalki(aktor)) }),
     ["obrona", reakcja], puleIPoziomy(s), { rodzaje }));
   // Inny atrybut albo osobny test zamiast zwykłej premii Uniku lub Parowania (Zastawa, Wyślizg), do zaznaczenia.
   w.push(...zamianyObrony(s.atuty ?? [], { reakcja, pule: puleAtrybutow(s), atrybutUniku: s.unik?.atrybutRzutu ?? s.unik?.atrybut, parowanie: s.parowanie?.wartosc })
@@ -1475,6 +1508,21 @@ async function zaplacZaObrone(aktor, reakcja, wiersze = []) {
   if (kosztZWierszy(wiersze, "reakcja").koszt === "reakcja") await aktor.uzyjReakcji();
   // „reakcja:unik” także przy darmowym Uniku z ulgi: to ta sama reakcja (Sowia Strategia, Nadpobudliwość).
   await zapiszDzialanie(aktor, ulgiObrony(reakcja), [zdarzenieReakcji(reakcja)]);
+  if (reakcja === "parowanie") await parowanieStrozyciela(aktor);
+}
+
+/**
+ * Parowanie ze Stróżycielem w ręku (skrypt broni `strozyciel`) w trwającej walce: efekt-znacznik z premią Parowania
+ * do początku następnej tury postaci; poprzedni znika. System nie wie, którą bronią postać parowała: liczy się
+ * założony Stróżyciel.
+ */
+async function parowanieStrozyciela(aktor) {
+  const bron = bronStrozyciela(aktor.items.contents ?? [...aktor.items]);
+  if (!bron || !aktor.idWalki) return;
+  const stare = aktor.items.filter(i => i.type === "efekt" && i.system.klucz === KLUCZ_PAROWANIA_STROZYCIELA).map(i => i.id);
+  if (stare.length) await aktor.deleteEmbeddedDocuments("Item", stare);
+  await aktor.createEmbeddedDocuments("Item", [efektParowaniaStrozyciela({ nazwa: `${bron.name}: ${game.i18n.localize("EL.Reakcja.parowanie")}`,
+    zrodlo: bron.name, wartosc: aktor.system.parowanie?.wartosc ?? 0, uzywajacy: aktor.uuid, flaga: SYSTEM_ID })]);
 }
 
 /**

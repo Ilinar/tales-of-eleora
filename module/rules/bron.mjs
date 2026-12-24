@@ -209,3 +209,34 @@ export function poPrzeladowaniu(s, zmiana = 1) {
   if (st.zacieta && ile >= st.potrzeba) return { naladowanie: s.przeladowanie, zacieta: false };
   return { naladowanie: ile, zacieta: st.zacieta };
 }
+
+/** Założona broń ze skryptem `strozyciel` (Stróżyciel) albo null. */
+export const bronStrozyciela = (items = []) =>
+  items.find(i => i.type === "bron" && i.system?.zalozona && i.system?.skrypt === "strozyciel") ?? null;
+
+/** Klucz efektu, który trzyma premię z Parowania Stróżycielem do początku następnej tury postaci. */
+export const KLUCZ_PAROWANIA_STROZYCIELA = "strozyciel:parowanie";
+
+/**
+ * Efekt po Parowaniu ze Stróżycielem w ręku: sam znacznik (bez efektów, więc Obrona się nie zmienia) z premią
+ * Parowania we fladze, do początku następnej tury postaci (`nastepnaTuraUzywajacego`, liczy ona sama).
+ * @param {{nazwa: string, zrodlo: string, wartosc: number, uzywajacy: string, flaga: string}} o  `flaga`: SYSTEM_ID
+ */
+export function efektParowaniaStrozyciela({ nazwa, zrodlo, wartosc, uzywajacy, flaga }) {
+  return { name: nazwa, type: "efekt", img: "icons/svg/shield.svg", flags: { [flaga]: { parowanie: Math.max(0, Number(wartosc) || 0) } },
+    system: { efekty: [], stany: [], tury: 1, koniec: "nastepnaTuraUzywajacego", uzywajacy, zrodlo, klucz: KLUCZ_PAROWANIA_STROZYCIELA, aktywna: true } };
+}
+
+/**
+ * Premia z wcześniejszego Parowania Stróżycielem w oknie obrony: tylko przy obronie innej niż nowe Parowanie (ono daje
+ * swoją premię jeszcze raz). null bez trwającego efektu albo z premią 0.
+ * @param {{system: {klucz?: string, aktywna?: boolean, zrodlo?: string}, flags?: object, type: string}[]} efekty
+ * @param {string} reakcja  obrona | unik | parowanie
+ * @param {string} flaga  SYSTEM_ID
+ */
+export function premiaParowaniaStrozyciela(efekty = [], reakcja = "obrona", flaga = "") {
+  if (reakcja === "parowanie") return null;
+  const e = efekty.find(i => i.type === "efekt" && i.system?.klucz === KLUCZ_PAROWANIA_STROZYCIELA && i.system?.aktywna !== false);
+  const wartosc = Number(e?.flags?.[flaga]?.parowanie) || 0;
+  return wartosc > 0 ? { zrodlo: e.system.zrodlo || e.name || "", wartosc } : null;
+}

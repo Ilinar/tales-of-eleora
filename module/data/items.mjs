@@ -72,6 +72,7 @@ const skutkiObszaru = () => new f.SchemaField({
   wejscie: new f.ArrayField(skutekObszaru()), ruch: new f.ArrayField(skutekObszaru()), poczatekTury: new f.ArrayField(skutekObszaru()),
   koniecTury: new f.ArrayField(skutekObszaru()), wyjscie: new f.ArrayField(skutekObszaru()), poczatekTuryEfektu: new f.ArrayField(skutekObszaru()),
   poczatekTuryUzywajacego: new f.ArrayField(skutekObszaru()), poczatekTuryWlasnej: new f.ArrayField(skutekObszaru()),
+  koniecTuryEfektuBezRuchu: new f.ArrayField(skutekObszaru()),
   raz: new f.BooleanField({ initial: false }), razWRundzie: new f.BooleanField({ initial: false })
 });
 

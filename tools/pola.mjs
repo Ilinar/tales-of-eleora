@@ -324,8 +324,9 @@ function sprawdzEfekty(lista, def = {}) {
     const zle = Object.keys(e).filter(k => k !== rodzaj && !POLA_EFEKTU.includes(k));
     if (zle.length) throw new Error(`${gdzie}: nieznane pole „${zle[0]}”. Dozwolone: ${POLA_EFEKTU.join(", ")}`);
     const wynik = { rodzaj, cel: "", wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "", atrybut: "", atak: "" };
-    if (rodzaj === "reakcja" && def.plemie) {
-      throw new Error(`${gdzie}: „reakcja” nie działa w plemieniu. Opisz reakcję w treści ramką „> **Nazwa** (reakcja)”, a sama trafi na listę akcji`);
+    // W plemieniu „reakcja” tylko z „gdy”: warunek dla ramki o tej nazwie z treści (Gniew Morza w pierwszej rundzie).
+    if (rodzaj === "reakcja" && def.plemie && !e.gdy) {
+      throw new Error(`${gdzie}: „reakcja” w plemieniu działa tylko z „gdy” (warunek ramki o tej nazwie). Samą reakcję opisz w treści ramką „> **Nazwa** (reakcja)”, a sama trafi na listę akcji`);
     }
     if (rodzaj === "komenda" && def.plemie) throw new Error(`${gdzie}: „komenda” nie działa w plemieniu (Komendy mają Władca Bestii i atuty)`);
     if (def.nakladany && ["celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "komenda", "inkantacja", "okno"].includes(rodzaj)) {

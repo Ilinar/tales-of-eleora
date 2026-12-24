@@ -214,3 +214,15 @@ export function przedOddaniem(kolejka, biezacy, cel) {
   const i = kolejka.indexOf(cel);
   return i > biezacy ? kolejka.slice(biezacy + 1, i + 1) : [cel];
 }
+
+/**
+ * Obniżenie Inicjatywy efektem (skrypt efektu `obnizenieInicjatywy`, Pierwszy i Ostatni): o `podstawa` (1) i o 1 więcej
+ * za każde Wzmocnienie. Wynik w trackerze może zejść poniżej zera.
+ * @param {number} inicjatywa  wynik w trackerze
+ * @param {number} wzmocnienia  liczba Wzmocnień z karty (null = 0)
+ * @returns {{po: number, ile: number}}
+ */
+export function inicjatywaPoObnizeniu(inicjatywa, wzmocnienia = 0, podstawa = 1) {
+  const ile = Math.max(0, Math.floor(Number(podstawa) || 0)) + Math.max(0, Math.floor(Number(wzmocnienia) || 0));
+  return { po: (Number(inicjatywa) || 0) - ile, ile };
+}

@@ -201,3 +201,22 @@ export function rozladuj(emocje, emocja, ile, limit = MAGIA.emocje.rozladowanie)
   wynik[emocja] -= zdjete;
   return { emocje: wynik, zdjete };
 }
+
+/**
+ * Rozładowanie z pozycji listy akcji (skrypt z polem `rozladowanie`, config.SKRYPTY_ATUTOW: Radosna Pomoc, Oczyszczenie
+ * i Uzdrowienie Mnicha). Stała liczba punktów (`ile` > 0) zdejmuje tyle, ile jest, a `brakuje` mówi, ilu zabrakło
+ * (śledzi, nie blokuje). `ile: 0`: liczba wybrana przez gracza (`wybrane`), najwyżej limit Rozładowania i Moc emocji.
+ * @param {Record<string, number>} emocje
+ * @param {{emocja: string, ile?: number}} rozladowanie
+ * @param {{wybrane?: number, limit?: number}} [o]
+ * @returns {{emocje: Record<string, number>, zdjete: number, brakuje: number}}
+ */
+export function rozladowaniePozycji(emocje, { emocja, ile = 0 } = {}, { wybrane = 0, limit = MAGIA.emocje.rozladowanie } = {}) {
+  const stala = n(ile) > 0;
+  const r = rozladuj(emocje, emocja, stala ? n(ile) : n(wybrane), stala ? n(ile) : n(limit));
+  return { ...r, brakuje: stala ? n(ile) - r.zdjete : 0 };
+}
+
+/** Najwięcej punktów do wyboru przy Rozładowaniu z pozycji (`ile: 0`): limit Rozładowania i Moc emocji. */
+export const najwiecejZPozycji = (emocje, emocja, limit = MAGIA.emocje.rozladowanie) =>
+  Math.max(0, Math.min(n(limit), mocEmocji(emocje)[emocja] ?? 0));

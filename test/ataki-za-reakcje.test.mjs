@@ -110,5 +110,5 @@ test("efekt „reakcja” z „atak” na poziomie typu i drogi: z pliku do zdol
 
   assert.throws(() => plik({ efekty: [{ reakcja: "X", atak: "celowanie", odPoziomu: 1 }] }), /„okazyjny”.*„wrecz” albo „dystans”/);
   assert.throws(() => dokument("plemiona/x.md", { naglowek: { typ: "plemie", nazwa: "X", efekty: [{ reakcja: "R" }] }, opis: "## Cecha – A\n\nx" }),
-    /„reakcja” nie działa w plemieniu/);
+    /„reakcja” w plemieniu działa tylko z „gdy”/);
 });

@@ -20,7 +20,7 @@ import { efektOkrzyku } from "../rules/magia.mjs";
 import { etykietaCelu } from "../apps/arkusz-przedmiotu.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { dzialaPrzezEfekt } from "../rules/obszary-skutki.mjs";
-import { poNalozeniuOkrzyku } from "./okrzyki.mjs";
+import { poNalozeniuOkrzyku, maPolaczenie, polaczenie } from "./okrzyki.mjs";
 import { poNalozeniuTrucizny } from "./trucizny.mjs";
 import { tatuazePostaci, aktywowaneTatuaze, mniejZatruciaTatuazu, obrazeniaPoTatuazu, zdarzeniaTatuazy } from "../rules/tatuaze.mjs";
 import { opisKoncaStanu, silaPostaci } from "../czat/koniec-stanu.mjs";
@@ -30,7 +30,8 @@ import { zapiszZastosowanie, zarejestrujRodzajCofania, wpisyZastosowan, utworzNa
 import { kluczPowtorzenia, ilePowtorzen, maLaske, emocjaOdzyskana, relacjaZetonow, MOC_NIEUSTAJACEJ_RADOSCI } from "../rules/znaczniki.mjs";
 import { czyWezwanie } from "../rules/wiara.mjs";
 import { normalizuj } from "../rules/arkana.mjs";
-import { EMOCJE, MAGIA, LECZENIA, ZDEJMOWANIE } from "../config.mjs";
+import { EMOCJE, MAGIA, LECZENIA, ZDEJMOWANIE, SKRYPTY_ATUTOW } from "../config.mjs";
+import { inicjatywaPoObnizeniu } from "../rules/inicjatywa.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 import { zetonAktora, sasiadujaZetony } from "./polozenie.mjs";
 import {
@@ -553,6 +554,8 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: 
   await wykonaj("nalozono", { wiadomosc: message.id, klucz: kluczWiadomosci }, message.isOwner);
   // Nieustająca Radość (Mnich 10): Emanacja wpłynęła na sojusznika, więc rzucający odzyskuje 2 punkty Mocy.
   if (!ponownie) await nieustajacaRadosc(d, aktor);
+  // Pierwszy i Ostatni (skrypt efektu `obnizenieInicjatywy`): wynik Inicjatywy celu w trackerze spada.
+  if (!ponownie && (d.skrypty ?? []).includes("obnizenieInicjatywy")) await obnizInicjatywe(aktor, d);
   // Trucizna z broni (walka/trucizny.mjs): dawki ubywają raz, przy pierwszym nałożeniu na ten cel z tej karty.
   if ((d.trucizna || d.wstrzas) && !ponownie) await poNalozeniuTrucizny(d, aktor, razy);
   // Aktywacja tatuażu w pamięci walki używającego (Wyostrzone Zmysły: jak Przygotowanie).
@@ -564,6 +567,22 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: 
 }
 
 const NIEUSTAJACA_RADOSC = normalizuj("Nieustająca Radość");
+
+/**
+ * Obniżenie Inicjatywy celu (Pierwszy i Ostatni): o 1 i o 1 więcej za każde Wzmocnienie z karty (`razy` ramki), w walce,
+ * w której cel jest (po scenie jego żetonu). Bez walki albo bez wyniku Inicjatywy nic. Tracker sam ustawia nową
+ * kolejność; prawy klik „Cofnij” na karcie tej zmiany nie cofa.
+ */
+async function obnizInicjatywe(aktor, d) {
+  const walka = walkaAktora(aktor);
+  const uczestnicy = walka ? walka.combatants.filter(c => Number.isFinite(c.initiative) && (aktor.jestWalczacym?.(c) ?? c.actor?.uuid === aktor.uuid)) : [];
+  if (!uczestnicy.length) return;
+  const podstawa = SKRYPTY_ATUTOW.obnizenieInicjatywy?.inicjatywa ?? 1;
+  const zmiany = uczestnicy.map(c => ({ c, przed: c.initiative, ...inicjatywaPoObnizeniu(c.initiative, d.razy ?? 0, podstawa) }));
+  await walka.updateEmbeddedDocuments("Combatant", zmiany.map(z => ({ _id: z.c.id, initiative: z.po })));
+  const e = foundry.utils.escapeHTML;
+  await naCzat(F("EL.Efekt.obnizenieInicjatywy", { nazwa: e(aktor.name), efekt: e(d.nazwa), przed: zmiany[0].przed, po: zmiany[0].po, ile: zmiany[0].ile }), { aktor });
+}
 
 /** Nastawienie żetonu aktora na bieżącej scenie (albo z prototypu). */
 function nastawienie(aktor) {
@@ -916,6 +935,8 @@ function stanKarty(message, d) {
   // poPorazce: efekt nieudanego testu (Wyzwolenie obniża Siłę Unieruchomienia o sukcesy porażki).
   // Okrzyk bez wymaganych sukcesów (`wymagane: 0`, Tam!) działa także bez sukcesu, bo zasady nie każą rzucać.
   const zdanyTest = karta.atak || d.mimoPorazki || karta.okrzyk?.wymagane === 0 ? true : d.poPorazce ? !ocena.zdany : ocena.zdany;
+  // Efekt na samego używającego bez względu na wynik (Okrzyk Obronny na karcie Okrzyku): bez sporu i Zaliczeń.
+  if (d.mimoPorazki && d.tylkoCele && !karta.atak) return { zdany: true, cele: d.cele };
   // Okrzyk „za każde N sukcesów” bez choćby jednego Zaliczenia: działa tylko na cele, z którymi wygrał spór
   // (sama stała część efektu), bez „Nałóż na siebie” i „na zaznaczone”.
   // Okrzyk „przebicia” liczy efekt z przebić każdego celu, więc Zaliczeń z sukcesów nie sprawdza.
@@ -1189,6 +1210,8 @@ function ramkaNakladania(message, html, d, nr) {
     });
   }
   if (naSiebie) dodaj(L("EL.Efekt.nalozNaSiebie"), () => naCel(d.aktor), d.aktor, L("EL.Efekt.nalozonoNaSiebie"));
+  // Połączenie (Wichrzyciel 8): Okrzyk na co najmniej dwóch celach, kopia efektu z jednego na pozostałe (walka/okrzyki.mjs).
+  if (uzywa && maPolaczenie(d, cele.length)) dodaj(L("EL.Okrzyk.polaczenie"), () => polaczenie(d, cele));
   // Nałożone bez własnego przycisku (na zaznaczone cele, samoczynnie, z obszaru): też napis, który cofa prawy klik.
   for (const w of wpisy) {
     if (zNapisem.has(w.dane?.cel) || wpisCelu(w.dane?.cel) !== w) continue;

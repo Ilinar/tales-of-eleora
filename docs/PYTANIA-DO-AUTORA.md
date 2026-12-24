@@ -1111,3 +1111,21 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 239. **Tylko Włócznia**: czy atut dotyczy tylko Włóczni, czy każdej broni Drzewcowej (Rohatyna, Glewia)? Przyjęte: każdej
      Drzewcowej.
 240. **Zawsze przygotowany**: czy „w akcji Zaskoczenia” oznacza dowolną rundę walki? Przyjęte: tak, gracz klika sam.
+241. **Litania Słusznej Odpowiedzi**: czy „Atak równy Obronie” dotyczy podstawowej puli (atrybut i umiejętność), czy całej
+     puli z premiami? Przyjęte: podstawowej, a premie dochodzą ponad to.
+242. **Stróżyciel**: czy kolejne Parowania w tej samej rundzie sumują przedłużoną premię, czy obowiązuje ostatnie? Czy
+     liczy się tylko parowanie Stróżycielem? Przyjęte: obowiązuje ostatnie Parowanie, a liczy się Stróżyciel w ręku.
+243. **Pierwszy i Ostatni**: czy obniżona Inicjatywa zmienia kolejność już w bieżącej rundzie? Przyjęte: tak, od razu.
+244. **Okrzyk Obronny**: czy do „drugiego Okrzyku w turze” liczą się Okrzyki nieudane albo przegrane w teście spornym?
+     Przyjęte: tak.
+245. **Dwugłos**: czy podwójny strzał to jedno dodatkowe Ładowanie i podwójne obrażenia podstawowe przy jednym teście
+     trafienia? Czy Dwugłos wymaga Siły 4 jak inne Białe Łuki? Przyjęte: tak i tak.
+
+## Liczenie: zapisane zdarzenia, ciąg dalszy
+
+246. **Gniew Morza**: czy „cała runda” bez ataku to czas od jednej tury postaci do jej następnej tury? Przyjęte: tak,
+     system sprawdza to na początku jej tury.
+247. **Redest**: „do końca rundy”. Przyjęte: stan trwa do końca następnej tury postaci.
+248. **Odrzucenie (Granatowi Magowie)**: strona mówi „reakcja Pchnięcia”, a Pchnięcie jest akcją Inkantacji. Czy chodzi
+     o tę akcję? Przyjęte: tak.
+249. **Prószenie**: czy Pył rzucony na puste pole też zużywa jedną z 4 dawek? Przyjęte: tak.

@@ -49,6 +49,11 @@ czasowy:
       - statystyka: obrona
         wartosc: 1
         rosnie: true
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 4 – Okrzyk Obronny: karta każdego Okrzyku ma „Nałóż” z tym efektem na Herolda, „Ile razy” = Okrzyki w tej turze.
+  - skrypt: okrzykObronny
+    odPoziomu: 4
 ---
 ## Poziom 1 – Doniosły Głos
 
@@ -72,7 +77,7 @@ Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem M
 
 Każdy użyty Okrzyk zwiększa twoją Obronę o 1 do końca Tury.
 
-*W Foundry: po Okrzyku kliknij przy Okrzyku Obronnym w zakładce Archetyp ikonę „Pokaż na czacie”, a w czacie „Nałóż na siebie”: Obrona +1 do końca twojej tury. Po drugim Okrzyku w tej turze zrób to jeszcze raz i wpisz 2 w polu „Ile razy”, bo nowy efekt zastępuje poprzedni. Gdy krzyczysz w cudzej turze (reakcja Okrzyku), efekt trwa do końca twojej następnej tury; usuń go wtedy z karty sam na końcu tamtej tury.*
+*W Foundry: karta każdego Okrzyku (także nieudanego) ma przycisk „Nałóż” z Okrzykiem Obronnym na ciebie. System wpisuje w polu „Ile razy” liczbę twoich Okrzyków w tej turze razem z tym: po drugim Okrzyku 2, a nowy efekt zastępuje poprzedni. Efekt trwa do końca twojej tury, a po Okrzyku w cudzej turze do końca twojej następnej tury.*
 
 ## Poziom 5 – Silny Krzyk
 

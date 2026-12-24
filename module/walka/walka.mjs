@@ -26,7 +26,7 @@
 import { SYSTEM_ID } from "../config.mjs";
 import { policzObrazenia, obrazeniaStanuPoAtutach } from "../rules/obrazenia.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
-import { preparatyPostaci, bezObrazenPodpalenia } from "../rules/skrypty.mjs";
+import { preparatyPostaci, bezObrazenPodpalenia, efektParalizu } from "../rules/skrypty.mjs";
 import { krwawieniePoTurze } from "../rules/krwawienie.mjs";
 import { porownajInicjatywe, losRemisu, czyZaskoczony, idsDoRzutuInicjatywy, turaCzeka, kolejnoscZOddaniem } from "../rules/inicjatywa.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -37,6 +37,7 @@ import { przytomny } from "./polozenie.mjs";
 import { odliczEfekty, koniecEfektowWalki } from "./efekty-czasowe.mjs";
 import { odliczObszaryTury } from "./obszary.mjs";
 import { skutkiTury } from "./obszary-skutki.mjs";
+import { poczatekTuryGniewuMorza } from "./zdarzenia-zapisane.mjs";
 // Akcje i reakcje w pamięci walki: hooki ruchu żetonów i broni (moduł zapisuje je sam).
 import "./zdarzenia-akcji.mjs";
 import "./sprawcy.mjs";
@@ -173,6 +174,7 @@ export class EleoraCombat extends Combat {
     if (game.user.isGM) {
       for (const c of this.combatants) if (zaskakuje(c)) await c.actor?.zaskoczPrzedTura?.();
       await this.#mistrzowskaSzermierka().catch(err => console.error(`${SYSTEM_ID} | Celowanie na starcie walki`, err));
+      await this.#paralizBojowy().catch(err => console.error(`${SYSTEM_ID} | Paraliż Bojowy na starcie walki`, err));
     }
     return super.startCombat();
   }
@@ -200,6 +202,25 @@ export class EleoraCombat extends Combat {
     }
   }
 
+  /**
+   * Paraliż Bojowy (atut, skrypt `paralizBojowy`): postać zaczyna walkę Unieruchomiona z Siłą z config.SKRYPTY_ATUTOW
+   * (efekt bez limitu tur; zdejmuje go Wyzwolenie albo gracz). Efekt z poprzedniej walki zastępuje nowy. Karta w czacie.
+   */
+  async #paralizBojowy() {
+    const zrobieni = new Set();
+    for (const c of this.combatants) {
+      const aktor = c.actor;
+      const s = (aktor?.system?.skrypty ?? []).find(x => x.skrypt === "paralizBojowy");
+      if (!s || zrobieni.has(aktor.uuid)) continue;
+      zrobieni.add(aktor.uuid);
+      const dane = efektParalizu(s);
+      const stare = aktor.items.filter(i => i.type === "efekt" && i.system.klucz === dane.system.klucz).map(i => i.id);
+      if (stare.length) await aktor.deleteEmbeddedDocuments("Item", stare);
+      await aktor.createEmbeddedDocuments("Item", [dane]);
+      await naCzat(`<p>${foundry.utils.escapeHTML(game.i18n.format("EL.Atut.paralizNaStarcie", { nazwa: aktor.name, zrodlo: s.zrodlo, sila: dane.system.stany[0].sila }))}</p>`, { aktor });
+    }
+  }
+
   async _onStartTurn(combatant, context) {
     await super._onStartTurn(combatant, context);
     // Powrót po oddaniu inicjatywy: tura trwa dalej, więc bez odnowienia Akcji i bez efektów początku tury.
@@ -223,6 +244,8 @@ export class EleoraCombat extends Combat {
     if (aktor && !pierwszaTuraId(combatant)) await poczatekTuryZdarzenMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | zdarzenia magii na początku tury`, err));
     // Położenie na początku tury (walka/polozenie-tury.mjs): Szkoła Łasicy, Smycz, Lęk przed bronią i Bestią.
     if (aktor) await poczatekTuryPolozenia(combatant).catch(err => console.error(`${SYSTEM_ID} | położenie na początku tury`, err));
+    // Gniew Morza mija po rundzie bez ataku postaci (walka/zdarzenia-zapisane.mjs).
+    if (aktor) await poczatekTuryGniewuMorza(this, aktor).catch(err => console.error(`${SYSTEM_ID} | Gniew Morza na początku tury`, err));
     if (!aktor?.system?.akcje) return;
     // Tura Zaskoczenia to runda 1 walki z włączoną flagą.
     if (this.getFlag(SYSTEM_ID, "turaZaskoczenia") && context?.round === 1) {

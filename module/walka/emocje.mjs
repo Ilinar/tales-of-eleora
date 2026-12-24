@@ -11,7 +11,7 @@
  * dopóki którakolwiek emocja ma Moc. A/R przy Pieśni Barda to test Magii z Występami przeciw Trudności Pieśni: udana
  * skupia Moc emocji jak Skupienie (rules/bard.mjs → piesn), a karta ma „Nałóż” z liczbą Wzmocnień.
  */
-import { MAGIA, FORMY_MAGII, EMOCJE, EMOCJE_PODSTAWOWE, ZDOLNOSCI_EMOCJI, ZDOLNOSCI_BARDA, SYSTEM_ID } from "../config.mjs";
+import { MAGIA, FORMY_MAGII, EMOCJE, EMOCJE_PODSTAWOWE, ZDOLNOSCI_EMOCJI, ZDOLNOSCI_BARDA, SYSTEM_ID, SKRYPTY_ATUTOW } from "../config.mjs";
 import { przeprowadzTest } from "./testy.mjs";
 import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji, obszarNaKarte } from "./magia.mjs";
 import { zapiszInkantacje } from "./zdarzenia-magii.mjs";
@@ -20,7 +20,7 @@ import { poInkantacji } from "../rules/magia.mjs";
 import {
   mocEmocji, czySkupiona, skupienie, inneSkupione, poziomBazowy, poziomPrzypisany, poziomyPrzypisania, pasujeEmanacja,
   pasujaceEmanacje, trudnoscWyladowania, wyladowanie, wzmocnieniaEmanacji, emocjePoWyladowaniu, limitRozladowania, rozladuj,
-  czyZlozona, przeciwnaSkupiona
+  czyZlozona, przeciwnaSkupiona, rozladowaniePozycji, najwiecejZPozycji
 } from "../rules/emocje.mjs";
 import { normalizuj } from "../rules/arkana.mjs";
 import { piesn, dodajMoc, emocjePiesni, cosDoNalozenia } from "../rules/bard.mjs";
@@ -334,11 +334,7 @@ export async function rozladowanieMocy(aktor, { wylaczenie = "" } = {}) {
   // Wyłączenie (atut): za każdy rozładowany punkt jedna postać wyłączona z Wyładowania zamiast skutku Rozładowania.
   // Radość: wskazana postać w zasięgu 3 m, z Duchowym wsparciem (Mnich, skrypt `duchoweWsparcie`) 10 m (śledzi, nie blokuje).
   const wsparcie = wybor.emocja === "radosc" ? (aktor.system.skrypty ?? []).find(s => s.skrypt === "duchoweWsparcie") : null;
-  if (wybor.emocja === "radosc" && !wylaczenie) {
-    const zasieg = wsparcie ? ZASIEG_RADOSCI.wsparcie : ZASIEG_RADOSCI.zwykly;
-    const dalej = wskazaneDalejNiz(aktor, zasieg);
-    if (dalej.length) ui.notifications.warn(F("EL.Emocje.radoscPozaZasiegiem", { zasieg, cele: dalej.join(", ") }));
-  }
+  if (wybor.emocja === "radosc" && !wylaczenie) ostrzezZasiegRadosci(aktor, wsparcie);
   const skutek = wylaczenie ? F("EL.Znacznik.wylaczenie", { zrodlo: wylaczenie, ile: r.zdjete })
     : [F(`EL.Emocje.skutekRozladowania.${wybor.emocja}`, { ile: r.zdjete, obrazenia: 2 * r.zdjete }),
       wsparcie ? F("EL.Emocje.duchoweWsparcie", { zrodlo: wsparcie.zrodlo, zasieg: ZASIEG_RADOSCI.wsparcie }) : ""].filter(Boolean).join(" ");
@@ -346,6 +342,51 @@ export async function rozladowanieMocy(aktor, { wylaczenie = "" } = {}) {
     + `<p>${esc(skutek)}</p>`, { aktor });
   if (!czySkupiona(r.emocje) && aktor.system.magia.inkantacja?.forma === "emocje") await koniecZaklecia(aktor);
   return r;
+}
+
+/** Ostrzeżenie, gdy wskazana postać stoi poza zasięgiem Rozładowania Radości (3 m, z Duchowym wsparciem 10 m). */
+function ostrzezZasiegRadosci(aktor, wsparcie) {
+  const zasieg = wsparcie ? ZASIEG_RADOSCI.wsparcie : ZASIEG_RADOSCI.zwykly;
+  const dalej = wskazaneDalejNiz(aktor, zasieg);
+  if (dalej.length) ui.notifications.warn(F("EL.Emocje.radoscPozaZasiegiem", { zasieg, cele: dalej.join(", ") }));
+}
+
+/**
+ * Rozładowanie z pozycji listy akcji (skrypt zdolności z polem `rozladowanie`, config.SKRYPTY_ATUTOW: Radosna Pomoc,
+ * Oczyszczenie i Uzdrowienie Mnicha). Stała liczba punktów schodzi bez okna; przy za małej Mocy ostrzeżenie, a pozycja
+ * działa dalej (śledzi, nie blokuje). `ile: 0`: okno z liczbą punktów (najwyżej limit Rozładowania i Moc emocji), a
+ * zdjęte punkty idą do „Ile razy” na karcie zdolności. Reakcję płaci pozycja listy, nie ta funkcja.
+ * @returns {Promise<{dopisek?: string, razy?: number}|null>}  null: okno zamknięte; pusty obiekt: pozycja bez skryptu
+ */
+export async function rozladowanieZPozycji(aktor, item) {
+  const s = SKRYPTY_ATUTOW[item?.system?.skrypt]?.rozladowanie;
+  if (!s || !aktor.system.magia?.emocje) return {};
+  const emocje = aktor.system.magia.emocje;
+  const limit = limitRozladowania(nazwyZdolnosci(aktor), aktor.system.atuty ?? []);
+  let wybrane = 0;
+  if (!(s.ile > 0)) {
+    const najwiecej = najwiecejZPozycji(emocje, s.emocja, limit);
+    if (najwiecej > 0) {
+      const odp = await foundry.applications.api.DialogV2.wait(oknoDialogu({
+        window: { title: item.name },
+        content: `<label>${esc(F("EL.Emocje.ilePunktowEmocji", { emocja: nazwaEmocji(s.emocja), limit: najwiecej }))} <input type="number" name="ile" min="1" max="${najwiecej}" value="${najwiecej}"></label>`,
+        buttons: [{ action: "ok", label: L("EL.Emocje.rozladowanie"), default: true,
+          callback: (ev, b) => Number(b.form?.elements.ile?.value) || 0 }],
+        rejectClose: false
+      }));
+      if (!odp) return null;
+      wybrane = odp;
+    }
+  }
+  const r = rozladowaniePozycji(emocje, s, { wybrane, limit });
+  if (r.brakuje > 0 || (!(s.ile > 0) && !r.zdjete)) {
+    ui.notifications.warn(F("EL.Emocje.zaMaloMocy", { zrodlo: item.name, emocja: nazwaEmocji(s.emocja), ile: s.ile > 0 ? s.ile : 1 }));
+  }
+  if (r.zdjete) await aktor.update({ "system.magia.emocje": r.emocje });
+  if (s.emocja === "radosc") ostrzezZasiegRadosci(aktor, (aktor.system.skrypty ?? []).find(x => x.skrypt === "duchoweWsparcie"));
+  if (r.zdjete && !czySkupiona(r.emocje) && aktor.system.magia.inkantacja?.forma === "emocje") await koniecZaklecia(aktor);
+  return { dopisek: F("EL.Emocje.rozladowanieZPozycji", { emocja: nazwaEmocji(s.emocja), ile: r.zdjete, zostalo: mocEmocji(r.emocje)[s.emocja] ?? 0 }),
+    ...(s.ile > 0 ? {} : { razy: r.zdjete }) };
 }
 
 /**

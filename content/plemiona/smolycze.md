@@ -24,10 +24,15 @@ efekty:
   - zamianaUmiejetnosci: blef
     umiejetnosc: ukrywanie
     zawsze: false
-  # Najwierniejsi: −1 kość do Hartu za każde udane użycie w tej walce (liczbę wpisuje gracz w oknie Hartu).
+  # Najwierniejsi: darmowy test Hartu o Trudności 2 przed Przypadłością (podświetlony raz na rundę)
+  # i −1 kość do Hartu za każde udane użycie w tej walce (liczy pamięć walki).
+  - darmowe: unikPrzypadlosci
+    nazwa: Najwierniejsi
+    opis: Raz na rundę, gdy masz otrzymać Przypadłość, test Hartu o Trudności 2; zdany unika jej.
+    gdy: razNaRunde
   - pula: hart
     wartosc: -1
-    zaKazde: "udane użycie Najwierniejszych w tej walce"
+    zaKazde: udanyUnikPrzypadlosciWalka
 ekwipunek: ["Maska Pylarza"]
 ---
 Smołycze to lud zamieszkujący Czarne Klify – brzeg Spalonego Morza – i to właśnie smolistej wodzie tego wypalonego magią morza zawdzięczają swoje miano. To najbardziej tajemniczy i skryty ze wszystkich ludów zamieszkujących Panleorię, a właściwie jej najbardziej nieprzystępne tereny, spowite trującym dymem – Oddechem – unoszącym się znad śmiertelnie niebezpiecznego, pożerającego każdą żywą istotę morza. Większość Smołyczy nigdy nie zdejmuje z twarzy charakterystycznych, niepokojących masek, dzięki którym mogą oddychać nawet pośród zatrutych oparów Spalonego Morza.
@@ -66,4 +71,4 @@ Gdy wykonujesz akcję Plotkowania, nie dajesz się zauważyć – możesz ją wy
 
 Przez lata na brzegu Spalonego Morza Smołycze opierali się śmiertelnemu niebezpieczeństwu Oddechu tylko dzięki sile swojego Hartu. Raz na rundę, gdy masz otrzymać Przypadłość, możesz wykonać test Hartu o trudności 2 – jeśli go zdasz, unikasz jej. Po każdym udanym użyciu tej zdolności otrzymujesz karę 1 kostki do Hartu do końca walki.
 
-*W Foundry: gdy masz otrzymać Przypadłość, rzuć Hart z karty postaci; test zdajesz przy co najmniej 2 sukcesach. Okno Hartu ma pozycję „Smołycze”: wpisz w niej, ile razy w tej walce udało ci się uniknąć Przypadłości, a system odejmie tyle kości. Tego, że zdolność działa raz na rundę, system nie sprawdza, a Przypadłość zdejmij albo pomiń sam.*
+*W Foundry: gdy masz otrzymać Przypadłość, kliknij „Najwierniejsi” wśród darmowych działań: otwiera test Hartu o Trudności 2, a czat pisze, czy unikasz Przypadłości. W walce przycisk jest podświetlony, dopóki nie użyjesz go w tej rundzie; drugie użycie w rundzie tylko ostrzega. Okno Hartu ma pozycję „Smołycze”, która sama odejmuje 1 kość za każde udane użycie w tej walce. Przypadłość zdejmij albo pomiń sam.*

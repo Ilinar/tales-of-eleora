@@ -4,6 +4,12 @@ nazwa: Mnich
 archetyp: Czarownik
 # Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
 czasowy:
+  # Poziom 4 – Oczyszczenie (ramka „Radosna Pomoc”): zdejmuje całkowicie jedną wybraną Przypadłość z każdego celu.
+  - odPoziomu: 4
+    nazwa: Oczyszczenie
+    zdejmij:
+      - stan: wybrany
+        poziom: 1
   # Poziom 6 – Uzdrowienie: leczy 1 punkt Obrażeń za każdy rozładowany punkt Radości (liczbę wpisuje gracz w „Ile razy”).
   - odPoziomu: 6
     nazwa: Uzdrowienie
@@ -21,6 +27,15 @@ czasowy:
         wartosc: 2
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 2 – Radosna Pomoc: pozycja na liście reakcji zdejmuje 1 punkt Mocy Radości.
+  - skrypt: radosnaPomoc
+    odPoziomu: 2
+  # Poziom 4 – Oczyszczenie (ramka „Radosna Pomoc”): pozycja zdejmuje 2 punkty Mocy Radości.
+  - skrypt: radosneOczyszczenie
+    odPoziomu: 4
+  # Poziom 6 – Uzdrowienie: pozycja pyta, ile punktów Radości rozładować, i wpisuje je w „Ile razy”.
+  - skrypt: radosneUzdrowienie
+    odPoziomu: 6
   # Poziom 7 – Duchowe wsparcie: Rozładowanie Radości sięga 10 m zamiast 3 m.
   - skrypt: duchoweWsparcie
     odPoziomu: 7
@@ -37,7 +52,7 @@ skrypty:
 > **Radosna Pomoc** (reakcja Rozładowania)
 > Możesz rozładować jeden punkt Radości, aby wykonać akcję Interakcji.
 
-*W Foundry: kliknij „Radosna Pomoc” na liście reakcji. System zużyje Reakcję i pokaże opis w czacie. Moc Radości zmniejsz o 1 sam w sekcji Dzika Magia. Interakcję wykonaj bez klikania akcji na liście, bo ta zużyłaby Akcję.*
+*W Foundry: kliknij „Radosna Pomoc” na liście reakcji. System zużyje Reakcję, zmniejszy Moc Radości o 1 i pokaże w czacie opis oraz Moc, która została. Gdy skupionej Radości nie ma, system ostrzeże, ale pozycja zadziała. Interakcję wykonaj bez klikania akcji na liście, bo ta zużyłaby Akcję.*
 
 ## Poziom 3 – Radosna Ofiara
 
@@ -50,7 +65,7 @@ Po użyciu akcji Ofiarowania możesz zdecydować, by twoje Wyładowanie dotyczy�
 > **Radosna Pomoc** (reakcja Rozładowania)
 > Możesz rozładować dwa punkty Radości, aby zdjąć (całkowicie) jedną przypadłość z sąsiadujących z tobą postaci i z siebie.
 
-*W Foundry: na liście reakcji są dwie pozycje „Radosna Pomoc”, bo strona nadaje tej ramce tę samą nazwę co na poziomie 2. Kliknij tę z poziomu 4: system zużyje Reakcję i pokaże opis w czacie. Moc Radości zmniejsz o 2 sam w sekcji Dzika Magia, a przypadłość zdejmij z kart postaci sam. Przycisk „Oczyszczenie” w sekcji Dzika Magia to inna reakcja (Czarownik, poziom 5): zeruje Moc jednej emocji.*
+*W Foundry: na liście reakcji są dwie pozycje „Radosna Pomoc”, bo strona nadaje tej ramce tę samą nazwę co na poziomie 2. Kliknij tę z poziomu 4: system zużyje Reakcję, zmniejszy Moc Radości o 2, a karta w czacie ma przycisk „Nałóż”. Zaznacz siebie i sąsiadujące postacie, kliknij „Nałóż” i przy każdej wybierz Przypadłość: znika w całości. Przycisk „Oczyszczenie” w sekcji Dzika Magia to inna reakcja (Czarownik, poziom 5): zeruje Moc jednej emocji.*
 
 ## Poziom 5 – Wzmocnione Wyzwolenie
 
@@ -63,7 +78,7 @@ Inkantując Wyładowanie, możesz zdecydować się wyładować Emanację dowolne
 > **Uzdrowienie **(reakcja Rozładowania)
 > W ramach tego Rozładowania możesz uleczyć jednej sąsiadującej z tobą postaci 1 punkt Obrażeń za każdy rozładowany punkt Radości.
 
-*W Foundry: kliknij „Uzdrowienie” na liście reakcji. System zużyje Reakcję, a karta w czacie ma przycisk „Nałóż”. Wpisz w polu „Ile razy” liczbę rozładowanych punktów Radości, zaznacz postać i kliknij „Nałóż”: leczenie dolicza się do jej Magicznego Leczenia. Moc Radości zmniejsz sam w sekcji Dzika Magia.*
+*W Foundry: kliknij „Uzdrowienie” na liście reakcji. Okno zapyta, ile punktów Radości rozładować (najwyżej tyle, ile pozwala Rozładowanie i ile Radości jest skupionej). System zmniejszy Moc Radości o tę liczbę, zużyje Reakcję i wpisze ją w pole „Ile razy” przy przycisku „Nałóż”. Zaznacz postać i kliknij „Nałóż”: leczenie dolicza się do jej Magicznego Leczenia.*
 
 ## Poziom 7 – Duchowe wsparcie
 

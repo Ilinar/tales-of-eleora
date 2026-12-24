@@ -8,6 +8,7 @@ import { okrzykiNaPostaci, skutkiOkrzyku, zdarzenieOkrzykuNa, okrzykiNaCeluWTurz
 import { stronaNastawienia } from "../rules/polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonaj, wykonajUMG, zarejestruj, uprawniony } from "../czat/socket.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -155,6 +156,66 @@ async function darmowyAtak(aktor, { cel, zrodlo }, { szybki = false } = {}) {
   return uzyjZdolnosci(aktor, z, { szybki });
 }
 
+/* ---------- Połączenie (Wichrzyciel 8) ---------- */
+
+/**
+ * Czy karta Okrzyku daje przycisk Połączenia: efekt pochodzi z Okrzyku postaci ze skryptem `polaczenie`, a Okrzyk
+ * dotyka co najmniej dwóch celów z karty (walka/efekty-czasowe.mjs → ramkaNakladania).
+ * @param {{klucz: string, aktor: string}} d  dane „Nałóż”
+ * @param {number} ileCelow
+ */
+export function maPolaczenie(d, ileCelow) {
+  if (ileCelow < 2 || fromUuidSync(d?.klucz ?? "", { strict: false })?.type !== "okrzyk") return false;
+  return !!skrypt(fromUuidSync(d.aktor ?? "", { strict: false }), "polaczenie");
+}
+
+/**
+ * Przycisk Połączenia: okno wyboru jednego z efektów twoich Okrzyków na celach z karty, potem kopia tego efektu na
+ * pozostałe cele (prośba do MG, bo to cudze karty).
+ * @param {{aktor: string}} d
+ * @param {{aktor: string, nazwa: string}[]} cele
+ */
+export async function polaczenie(d, cele) {
+  const krzyczacy = fromUuidSync(d.aktor, { strict: false });
+  const twoje = twojeOkrzyki(krzyczacy);
+  const opcje = cele.flatMap(c => efektyOkrzykow(fromUuidSync(c.aktor, { strict: false })).filter(x => twoje.includes(x.klucz))
+    .map(x => ({ cel: c, efekt: `${c.aktor}.Item.${x.id}`, etykieta: F("EL.Okrzyk.polaczenieOpcja", { okrzyk: x.nazwa, cel: c.nazwa }) })));
+  if (!opcje.length) return ui.notifications.warn(L("EL.Okrzyk.polaczenieBrak"));
+  const nr = opcje.length === 1 ? 0 : await foundry.applications.api.DialogV2.wait(oknoDialogu({
+    window: { title: skrypt(krzyczacy, "polaczenie")?.zrodlo ?? L("EL.Okrzyk.polaczenie") }, rejectClose: false,
+    content: `<p>${e(L("EL.Okrzyk.polaczeniePytanie"))}</p><select name="nr">${opcje.map((o, i) => `<option value="${i}">${e(o.etykieta)}</option>`).join("")}</select>`,
+    buttons: [{ action: "ok", label: L("EL.Okrzyk.polaczenie"), default: true, callback: (ev, b) => Number(b.form?.elements.nr?.value ?? 0) }]
+  }));
+  if (nr === null || nr === undefined || !opcje[nr]) return;
+  const wybor = opcje[nr];
+  await wykonajUMG("polaczenieOkrzyku", { aktor: d.aktor, efekt: wybor.efekt, cele: cele.filter(c => c.aktor !== wybor.cel.aktor).map(c => c.aktor) });
+}
+
+/**
+ * U MG: kopia efektu Okrzyku (`efekt`: uuid przedmiotu efektu na celu) na `cele`; ten sam Okrzyk na celu zostaje
+ * zastąpiony. Prośbę może wysłać MG albo właściciel krzyczącego.
+ */
+async function polaczenieOkrzyku({ aktor, efekt, cele = [] }, nadawca) {
+  if (!uprawniony(nadawca, aktor)) return;
+  const krzyczacy = await fromUuid(aktor);
+  const zrodlo = await fromUuid(efekt);
+  if (!krzyczacy || zrodlo?.type !== "efekt" || !twojeOkrzyki(krzyczacy).includes(zrodlo.system.klucz)) return;
+  const kopia = zrodlo.toObject();
+  delete kopia._id;
+  const nazwy = [];
+  for (const u of cele) {
+    const cel = await fromUuid(u);
+    if (!cel?.items) continue;
+    const stare = cel.items.filter(i => i.type === "efekt" && i.system.klucz === zrodlo.system.klucz).map(i => i.id);
+    if (stare.length) await cel.deleteEmbeddedDocuments("Item", stare);
+    await cel.createEmbeddedDocuments("Item", [foundry.utils.deepClone(kopia)]);
+    nazwy.push(cel.name);
+  }
+  if (nazwy.length) await naCzat(`<p>${e(F("EL.Okrzyk.polaczenieCzat", { zrodlo: skrypt(krzyczacy, "polaczenie")?.zrodlo ?? "", efekt: zrodlo.name,
+    z: zrodlo.parent?.name ?? "", cele: nazwy.join(", ") }))}</p>`, { aktor: krzyczacy });
+}
+
 export function zarejestrujOkrzyki() {
   zarejestruj("podtrzymajOkrzyki", podtrzymajOkrzyki);
+  zarejestruj("polaczenieOkrzyku", polaczenieOkrzyku);
 }

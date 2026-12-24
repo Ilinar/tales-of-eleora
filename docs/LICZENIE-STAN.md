@@ -38,8 +38,8 @@ Pozycje, przy których rodzaj pracy nie jest pewny:
 - [x] Etap 2.1: położenie żetonów na mapie (A)
 - [x] Etap 2.2: stan celu i własny stan (A)
 - [x] Etap 2.3: wynik ataku: trafienie, chybienie, zranienie (A)
-- [ ] Etap 2.4: warunki i liczniki z zapisanych już zdarzeń (A, po etapie 1)
-- [ ] Etap 2.5: ekwipunek, karta postaci i pierwsza tura walki (A)
+- [x] Etap 2.4: warunki i liczniki z zapisanych już zdarzeń (A, po etapie 1)
+- [x] Etap 2.5: ekwipunek, karta postaci i pierwsza tura walki (A)
 - [x] Etap 2.6: limity rozwoju na karcie (A)
 - [x] Etap 2.7: zasady formuł i emocji (A)
 - [ ] Przegląd etapu 2
@@ -335,30 +335,29 @@ Pamięć walki już te zdarzenia zapisuje (`atak`, `przygotowanie`, `zaslona`, `
 
 - [x] Łotr/Zbir, poziom 5 – Grad Ciosów (`content/archetypy/lotr/zbir.md`): pokazywać „Grad Ciosów” tylko po Brudnych Sztuczkach w tej rundzie (`brudneSztuczkiWRundzie`).
 - [x] Władca Bestii/Mistrz Stada, poziom 8 – Kontratak (`content/archetypy/wladca-bestii/mistrz-stada.md`): pokazywać przycisk Kontrataku tylko po Przygotowaniu w tej rundzie (`przygotowanieWRundzie`).
-- [ ] Alchemik/Mazari, droga Salamandra, poziom 7 – Marsz Ognia (`content/archetypy/alchemik/mazari.md`): liczyć z drogi żetonu przeciwników, obok których Mazari przeszedł, i zaznaczyć ich jako cele natarcia Oliwą.
+- [x] Alchemik/Mazari, droga Salamandra, poziom 7 – Marsz Ognia (`content/archetypy/alchemik/mazari.md`): liczyć z drogi żetonu przeciwników, obok których Mazari przeszedł, i zaznaczyć ich jako cele natarcia Oliwą.
 - [x] Alchemik/Mazari, droga Sokół, poziom 3 – Szybowanie (`content/archetypy/alchemik/mazari.md`): pokazywać „Szybowanie” dopiero po drugim ataku dystansowym w turze (`atakTura`).
 - [x] Alchemik/Mazari, droga Tygrys, poziom 7 – Krwawy Zew (`content/archetypy/alchemik/mazari.md`): liczyć Krwawe Skoki na różnych przeciwnikach w turze (`trafieniPrzeciwnicyTura`) i zaznaczać koszt przy trzecim.
-- [ ] Alchemik/Mazari, droga Żmija, poziom 5 – Moment Słabości (`content/archetypy/alchemik/mazari.md`): sprawdzać warunek „Momentu Słabości” z pamięci walki i pokazywać przycisk tylko wtedy.
+- [x] Alchemik/Mazari, droga Żmija, poziom 5 – Moment Słabości (`content/archetypy/alchemik/mazari.md`): sprawdzać warunek „Momentu Słabości” z pamięci walki i pokazywać przycisk tylko wtedy.
 - [x] Alchemik/Mazari, droga Żółw, poziom 7 – Żółwie Tępo (`content/archetypy/alchemik/mazari.md`): pokazywać „Żółwie Tępo” tylko w turze bez akcji Ruchu (`ruchWlasnaTura` równe 0).
 - [x] Alchemik/Mazari, droga Żmija, poziom 3 – Atak Żmii (`content/archetypy/alchemik/mazari.md`): pokazywać „Atak Żmii” przy Ataku z Zaskoczenia i raz na turę z `zdarzenieUzycia`.
-- [ ] Alchemik/Mazari, droga Motyl, poziom 3 – Prószenie (Prószenie ) (`content/archetypy/alchemik/mazari.md`): liczyć Prószenia (`uzycie:proszenie`) i co czwarte odejmować sama Ilość Pyłu.
+- [x] Alchemik/Mazari, droga Motyl, poziom 3 – Prószenie (Prószenie ) (`content/archetypy/alchemik/mazari.md`): liczyć Prószenia (`uzycie:proszenie`) i co czwarte odejmować sama Ilość Pyłu.
 - [x] Alchemik/Medyk Bojowy, poziom 2 – Bieg Medyka (`content/archetypy/alchemik/medyk-bojowy.md`): pokazywać „Bieg Medyka” tylko w turze z akcją Ruchu (`ruchTura`).
 - [x] Archetyp Alchemik, poziom 7 – Wycofanie (`content/archetypy/alchemik/_archetyp.md`): pokazywać „Wycofanie” tylko po użyciu Preparatu w tej turze.
 - [x] Archetyp Alchemik, poziom 8 – Ofensywna Analiza (`content/archetypy/alchemik/_archetyp.md`): dodawać kości „Ofensywnej Analizy” za każde Przygotowanie w tej turze, nie tylko za pierwsze.
 - [x] Herold/Minstrel, poziom 3 – Wolność Artystyczna (`content/archetypy/herold/minstrel.md`): sprawdzać z pamięci walki, czy Okrzyk jest inny niż poprzedni (`okrzyk:<nazwa>`).
 - [x] Herold/Minstrel, poziom 9 – Improwizacja (`content/archetypy/herold/minstrel.md`): liczyć różne Okrzyki od początku rundy, nie tylko w bieżącej turze (`inneOkrzykiTura` za rundę).
-- [ ] Herold/Prowokator, poziom 4 – Rozegranie (`content/archetypy/herold/prowokator.md`): wpisywać liczbę Okrzyków na atakującym (`twojeOkrzykiNaCelu`) we wszystkich oknach obrony, nie tylko z karty ataku.
+- [x] Herold/Prowokator, poziom 4 – Rozegranie (`content/archetypy/herold/prowokator.md`): wpisywać liczbę Okrzyków na atakującym (`twojeOkrzykiNaCelu`) we wszystkich oknach obrony, nie tylko z karty ataku.
 - [x] Herold/Prowokator, poziom 8 – Tu jestem (`content/archetypy/herold/prowokator.md`): sprawdzać, czy użyto już dwóch Okrzyków w turze, zanim pokaże „Tu jestem”.
-- [ ] Herold/Wichrzyciel, poziom 8 – Połączenie (`content/archetypy/herold/wichrzyciel.md`): sprawdzać z pamięci walki, czy Okrzyk dotknął co najmniej dwóch celów, i dać przycisk przeniesienia efektu.
+- [x] Herold/Wichrzyciel, poziom 8 – Połączenie (`content/archetypy/herold/wichrzyciel.md`): sprawdzać z pamięci walki, czy Okrzyk dotknął co najmniej dwóch celów, i dać przycisk przeniesienia efektu.
 - [x] Archetyp Kawalerzysta, poziom 1 – Szybkie sterowanie (`content/archetypy/kawalerzysta/_archetyp.md`): pilnować limitu „raz na turę” dla Szybkiego sterowania z `zdarzenieUzycia`.
-- [ ] Łotr/Rzezimieszek, poziom 2 – Miraż (`content/archetypy/lotr/rzezimieszek.md`): pokazywać przycisk Mirażu na karcie po Przemknięciu (`akcja:przemkniecie`).
+- [x] Łotr/Rzezimieszek, poziom 2 – Miraż (`content/archetypy/lotr/rzezimieszek.md`): pokazywać przycisk Mirażu na karcie po Przemknięciu (`akcja:przemkniecie`).
 - [x] Mag/Biali Magowie, poziom 6 – Świetlisty Znak (Świetlisty Znak ) (`content/archetypy/mag/biali-magowie.md`): po „Świetlistym Znaku” w tej turze zaznaczać pozycję w oknie następnej Inkantacji.
-- [ ] Mag/Brązowi Magowie, poziom 7 – Zwierzęca Gotowość (`content/archetypy/mag/brazowi-magowie.md`): zapisywać zdarzenie z tej zdolności jako `przygotowanie`.
-- [ ] Mag/Granatowi Magowie, poziom 7 – Odrzucenie (`content/archetypy/mag/granatowi-magowie.md`): po Przygotowaniu podsunąć Pchnięcie na wszystkie postacie wokół (`ileObok`).
+- [x] Mag/Granatowi Magowie, poziom 7 – Odrzucenie (`content/archetypy/mag/granatowi-magowie.md`): po Przygotowaniu podsunąć Pchnięcie na wszystkie postacie wokół (`ileObok`).
 - [x] Mag/Szarzy Magowie, poziom 10 – Nieustające Omamy (`content/archetypy/mag/szarzy-magowie.md`): zapisywać zdarzenie z tej zdolności jako `przygotowanie`.
 - [x] Strzelec/Stalomiot, poziom 5 – Mordercze Tempo (`content/archetypy/strzelec/stalomiot.md`): pilnować warunku „Morderczego Tempa” z liczby ataków w turze (`atakTura`).
 - [x] Strzelec/Strzelec Wyborowy, poziom 3 – Zasiek (`content/archetypy/strzelec/strzelec-wyborowy.md`): na początku tury sprawdzić, czy w poprzedniej turze nie było akcji Ruchu, i dopiero wtedy pokazać „Zasiek”.
-- [ ] Władca Bestii/Asan, poziom 3 – Wyczucie Sterowania (`content/archetypy/wladca-bestii/asan.md`): zaznaczać „Wyczucie Sterowania”, gdy w tej turze była reakcja Sterowania (`akcja:sterowanie`).
+- [x] Władca Bestii/Asan, poziom 3 – Wyczucie Sterowania (`content/archetypy/wladca-bestii/asan.md`): zaznaczać „Wyczucie Sterowania”, gdy w tej turze była reakcja Sterowania (`akcja:sterowanie`).
 - [x] Wojownik/Fechmistrz, poziom 2 – Szermiercze Skupienie (`content/archetypy/wojownik/fechmistrz.md`): pokazywać „Szermiercze Skupienie” tylko po Przygotowaniu (`poPrzygotowaniu`) przy prowokującym przeciwniku.
 - [x] Kawalerzysta/Turak, poziom 4 – Turacka Zasłona (`content/archetypy/kawalerzysta/turak.md`): sprawdzać warunek Turackiej Zasłony z pamięci walki i zdejmować premię zgodnie z opisem.
 - [x] Atut – Czekota: Wymach (`content/atuty/czekota-wymach.md`): po Pchnięciu w tej turze (`akcja:pchniecie`) nie ostrzegać o celu najwyżej 1 m poza zasięgiem.
@@ -368,15 +367,15 @@ Pamięć walki już te zdarzenia zapisuje (`atak`, `przygotowanie`, `zaslona`, `
 - [x] Atut – Sprawność Bojowa: Długie Pchnięcie (`content/atuty/sprawnosc-bojowa-dlugie-pchniecie.md`): po Pchnięciu w tej turze nie ostrzegać o celu najwyżej 1 m poza zasięgiem.
 - [x] Atut – Magiczne Celowanie (`content/atuty/magiczne-celowanie.md`): zaznaczać pozycję, gdy w tej turze położono dwa znaczniki Celowania (`akcja:celowanie` liczone w turze).
 - [x] Atut – Ślizg (`content/atuty/szkoly-fechtunku/slizg.md`): liczyć ataki w turze (`atakTura`) i pokazywać przycisk Ślizgu tylko przy spełnionym warunku.
-- [ ] Broń – Klucznik (`content/bron/artefakty/klucznik.md`): przy Potężnym Ataku Klucznikiem dodawać kość Celowania i obniżać Pancerz celu o 1.
+- [x] Broń – Klucznik (`content/bron/artefakty/klucznik.md`): przy Potężnym Ataku Klucznikiem dodawać kość Celowania i obniżać Pancerz celu o 1.
 - [x] Arkana – Pajęcze Odnóża (`content/arkana/projekcje-transformacji/pajecze-odnoza.md`): liczyć ataki z darmowego ataku w turze i pilnować limitu z Wzmocnień.
 - [x] Wiara – Litania Świętej Krucjaty (`content/wiara/litanie-uswiecenia/litania-swietej-krucjaty.md`): liczyć przebyte metry w turze (`metryTura`) i wpisywać premię do Obrony i Ataku.
-- [ ] Wiara – Litania Nadchodzącego Gniewu (`content/wiara/litanie-uswiecenia/litania-nadchodzacego-gniewu.md`): po Szarży w tej turze pokazać dotkniętym przycisk Ataku Okazyjnego.
-- [ ] Receptura – Redest (`content/receptury/mikstury/redest.md`): na końcu tury bez ruchu (`ruchWlasnaTura` równe 0) dać przycisk „Nałóż: Rozkojarzenie”.
-- [ ] Plemię – Beregowie, Gniew Morza (`content/plemiona/beregowie.md`): pokazywać „Gniew Morza” tylko w pierwszej turze walki, nakładać Szał sam i zdejmować go po rundzie bez ataku (`atakRunda`).
-- [ ] Plemię – Rzeczniacy, Gniew Morza (`content/plemiona/rzeczniacy.md`): to samo co u Beregów: pierwsza tura walki, Szał nałożony sam i zdjęty po rundzie bez ataku.
-- [ ] Plemię – Rzeczniacy, Najwierniejsi (Smołycz) (`content/plemiona/rzeczniacy.md`): liczyć użycia „Najwierniejszych” w walce i wpisywać je w okno Hartu, pilnując limitu raz na rundę.
-- [ ] Plemię – Smołycze, Cecha – Najwierniejsi (`content/plemiona/smolycze.md`): liczyć udane uniknięcia Przypadłości w walce i wpisywać je w okno Hartu, pilnując limitu raz na rundę.
+- [x] Wiara – Litania Nadchodzącego Gniewu (`content/wiara/litanie-uswiecenia/litania-nadchodzacego-gniewu.md`): po Szarży w tej turze pokazać dotkniętym przycisk Ataku Okazyjnego.
+- [x] Receptura – Redest (`content/receptury/mikstury/redest.md`): na końcu tury bez ruchu (`ruchWlasnaTura` równe 0) dać przycisk „Nałóż: Rozkojarzenie”.
+- [x] Plemię – Beregowie, Gniew Morza (`content/plemiona/beregowie.md`): pokazywać „Gniew Morza” tylko w pierwszej turze walki, nakładać Szał sam i zdejmować go po rundzie bez ataku (`atakRunda`).
+- [x] Plemię – Rzeczniacy, Gniew Morza (`content/plemiona/rzeczniacy.md`): to samo co u Beregów: pierwsza tura walki, Szał nałożony sam i zdjęty po rundzie bez ataku.
+- [x] Plemię – Rzeczniacy, Najwierniejsi (Smołycz) (`content/plemiona/rzeczniacy.md`): liczyć użycia „Najwierniejszych” w walce i wpisywać je w okno Hartu, pilnując limitu raz na rundę.
+- [x] Plemię – Smołycze, Cecha – Najwierniejsi (`content/plemiona/smolycze.md`): liczyć udane uniknięcia Przypadłości w walce i wpisywać je w okno Hartu, pilnując limitu raz na rundę.
 #### 2.5 Ekwipunek, karta postaci i pierwsza tura walki (A)
 
 Warunek wynika z założonej broni, rodzaju broni, posiadanych przedmiotów, Mocy na karcie albo numeru tury w walce.
@@ -385,18 +384,18 @@ Warunek wynika z założonej broni, rodzaju broni, posiadanych przedmiotów, Moc
 - [x] Alchemik/Mazari, droga Rak, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): zaznaczać „pod działaniem maści” samo, gdy na postaci trwa efekt maści.
 - [x] Alchemik/Mazari, droga Tygrys, poziom 3 – Pazury (Potężny Atak) (`content/archetypy/alchemik/mazari.md`): pokazywać pozycję Potężnego Ataku z Pazurów tylko przy ataku wręcz.
 - [x] Czarownik/Dziki Mag, poziom 2 – Przeładowanie Mocą (`content/archetypy/czarownik/dziki-mag.md`): policzyć emocje, które mają Moc, i dopisać tyle metrów do ruchu w czacie.
-- [ ] Czarownik/Mnich, poziom 2 – Radosna Pomoc (`content/archetypy/czarownik/mnich.md`): przy Radosnej Pomocy odjąć sama 1 punkt Mocy Radości.
-- [ ] Czarownik/Mnich, poziom 4 – Oczyszczenie (Radosna Pomoc) (`content/archetypy/czarownik/mnich.md`): przy Oczyszczeniu odjąć sama 2 punkty Mocy Radości i dać przycisk zdjęcia przypadłości.
-- [ ] Czarownik/Mnich, poziom 6 – Uzdrowienie (Uzdrowienie ) (`content/archetypy/czarownik/mnich.md`): wpisać w „Ile razy” rozładowane punkty Radości i odjąć je z Mocy sama.
+- [x] Czarownik/Mnich, poziom 2 – Radosna Pomoc (`content/archetypy/czarownik/mnich.md`): przy Radosnej Pomocy odjąć sama 1 punkt Mocy Radości.
+- [x] Czarownik/Mnich, poziom 4 – Oczyszczenie (Radosna Pomoc) (`content/archetypy/czarownik/mnich.md`): przy Oczyszczeniu odjąć sama 2 punkty Mocy Radości i dać przycisk zdjęcia przypadłości.
+- [x] Czarownik/Mnich, poziom 6 – Uzdrowienie (Uzdrowienie ) (`content/archetypy/czarownik/mnich.md`): wpisać w „Ile razy” rozładowane punkty Radości i odjąć je z Mocy sama.
 - [x] Herold/Dowódca, poziom 3 – Dowodzenie Polowe (`content/archetypy/herold/dowodca.md`): sprawdzić z trackera walki, czy trwa tura sojusznika, zanim pokaże „Dowodzenie Polowe”.
-- [ ] Archetyp Herold, poziom 4 – Okrzyk Obronny (`content/archetypy/herold/_archetyp.md`): po drugim Okrzyku w turze podnieść Okrzyk Obronny do 2 sama, a przy Okrzyku w cudzej turze ustawić czas do końca następnej tury.
+- [x] Archetyp Herold, poziom 4 – Okrzyk Obronny (`content/archetypy/herold/_archetyp.md`): po drugim Okrzyku w turze podnieść Okrzyk Obronny do 2 sama, a przy Okrzyku w cudzej turze ustawić czas do końca następnej tury.
 - [x] Mag/Biali Magowie, poziom 2 – Zaczepienie w sobie (`content/archetypy/mag/biali-magowie.md`): pokazywać Inkantację w reakcji przy słowie Na Siebie tylko postaci z tą zdolnością.
 - [x] Mag/Brązowi Magowie, poziom 5 – Nieustająca Przemiana (`content/archetypy/mag/brazowi-magowie.md`): pokazywać Inkantację w reakcji przy słowie Transformacji tylko postaci z tą zdolnością.
 - [x] Archetyp Mag, poziom 5 – Szybki Prefiks (`content/archetypy/mag/_archetyp.md`): pokazywać Inkantację w reakcji przy Wolnym Słowie tylko postaci z tą zdolnością.
 - [x] Władca Bestii/Mistrz Stada, poziom 1 – Więź Stada (`content/archetypy/wladca-bestii/mistrz-stada.md`): sprawdzić liczbę towarzyszy w ramce z limitem z Intuicji i ostrzec przy przekroczeniu.
 - [x] Archetyp Wojownik, poziom 1 – Zawsze przygotowany (`content/archetypy/wojownik/_archetyp.md`): pokazywać „Zawsze przygotowany” tylko w pierwszej turze walki albo przy akcji Zaskoczenia.
 - [x] Atut – Sfora (`content/atuty/sfora.md`): sprawdzić liczbę i Trudność towarzyszy w ramce z limitem z Intuicji i ostrzec przy przekroczeniu.
-- [ ] Atut – Paraliż Bojowy (`content/atuty/paraliz-bojowy.md`): na początku walki nałożyć sama Unieruchomienie z Siłą 3.
+- [x] Atut – Paraliż Bojowy (`content/atuty/paraliz-bojowy.md`): na początku walki nałożyć sama Unieruchomienie z Siłą 3.
 - [x] Atut – Potężne Cięcie (`content/atuty/szkoly-fechtunku/potezne-ciecie.md`): pokazywać Potężny Atak z tej techniki tylko przy założonej Szabli.
 - [x] Atut – Szkoła Młyna (`content/atuty/szkoly-fechtunku/szkola-mlyna.md`): dodać Puklerz jako broń do ataku i zostawić pozycję „Szermiercza” przy Puklerzu.
 - [x] Atut – Tatuaż Mazari: Rak (`content/atuty/tatuaz-mazari-rak.md`): zaznaczać „pod działaniem maści” samo, gdy na postaci trwa efekt maści.
@@ -410,16 +409,16 @@ Warunek wynika z założonej broni, rodzaju broni, posiadanych przedmiotów, Moc
 - [x] Broń – Biała Harfa (`content/bron/artefakty/biala-harfa.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
 - [x] Broń – Biały Łuk (`content/bron/artefakty/bialy-luk.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
 - [x] Broń – Błyskawica (`content/bron/artefakty/blyskawica.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
-- [ ] Broń – Dwugłos (`content/bron/artefakty/dwuglos.md`): liczyć podwójny strzał: dodatkowe Przeładowanie i drugie 4 obrażenia przy trafieniu.
+- [x] Broń – Dwugłos (`content/bron/artefakty/dwuglos.md`): liczyć podwójny strzał: dodatkowe Przeładowanie i drugie 4 obrażenia przy trafieniu.
 - [x] Broń – Klucznik (`content/bron/artefakty/klucznik.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
 - [x] Broń – Srebrny Księżyc (`content/bron/artefakty/srebrny-ksiezyc.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
-- [ ] Broń – Stróżyciel (`content/bron/artefakty/strozyciel.md`): doliczać punkt Parowania, Obronę sojusznika i dłuższe działanie Parowania przy założonym Stróżycielu.
+- [x] Broń – Stróżyciel (`content/bron/artefakty/strozyciel.md`): doliczać punkt Parowania, Obronę sojusznika i dłuższe działanie Parowania przy założonym Stróżycielu.
 - [x] Broń – Kieł (`content/bron/niezwykla/kiel.md`): przy nakładaniu trucizny bronią Kieł doliczać sama dodatkową dawkę.
 - [x] Broń – Skalpel (`content/bron/niezwykla/skalpel.md`): dodawać 1 kość do testu Medycyny, gdy Skalpel jest w Ekwipunku.
 - [x] Broń – Wąsata (`content/bron/niezwykla/wasata.md`): dodawać 1 kość do Parowania przy założonej Wąsatej.
 - [x] Broń – Karabela (`content/bron/niezwykla/karabela.md`): doliczać punkt Splendoru, dopóki Karabela jest w Ekwipunku.
-- [ ] Wiara – Litania Słusznej Odpowiedzi (`content/wiara/litanie-uswiecenia/litania-slusznej-odpowiedzi.md`): wpisywać w okno ataku dotkniętych wartość Obrony z premią z Zasłony.
-- [ ] Wiara – Pierwszy i Ostatni (`content/wiara/przeklenstwa/pierwszy-i-ostatni.md`): obniżać wynik Inicjatywy celu w trackerze walki przyciskiem z karty Wezwania.
+- [x] Wiara – Litania Słusznej Odpowiedzi (`content/wiara/litanie-uswiecenia/litania-slusznej-odpowiedzi.md`): wpisywać w okno ataku dotkniętych wartość Obrony z premią z Zasłony.
+- [x] Wiara – Pierwszy i Ostatni (`content/wiara/przeklenstwa/pierwszy-i-ostatni.md`): obniżać wynik Inicjatywy celu w trackerze walki przyciskiem z karty Wezwania.
 
 #### 2.6 Limity rozwoju na karcie (A)
 
@@ -703,9 +702,9 @@ Charakternik: Przeklęty Dotyk (1): strona nie wyjaśnia, ile Przebić daje Wzmo
 
 Atut: Napędzony Szałem: zdanie „podczas Szału zamiast ataku możesz Rozładować bądź Wyzwolić Gniew” nie mówi, czy Szał zmusza do ataku w każdej turze, ani co się dzieje, gdy postać w Szale nie zaatakuje. Premia +2 kości w Szale już działa; ataku w Szale system nie sprawdza.
 
-### Poprawka ręczna i rzadkie przypadki (16)
+### Poprawka ręczna i rzadkie przypadki (17)
 
-Mazari: droga Motyl, Efekt Motyla (10) (drugie działanie Pyłu na tę samą postać: system nie powtarza efektu, który już na niej jest, a Pyły nie mają listy skutków do powtórzenia), Jady bestii Czad (Jad Czada), Turiańska Śmieszka (Jad Śmieszki) i Złocień Królewski (Jad Złocienia) (trafienie cechą bestii nie zostawia na ofierze efektu, który karta na początku tury mogłaby znaleźć), Mazari: droga Sokół, Skrzydła (10) (różne bronie w jednym teście), Róża Cieni: Dotyk Róży (3) (wynik Ataku Wręcz z Alokacji), Sokolnik: Oślepienie (5) (Przebicia jako obrażenia), Szeptun: Szepty (1) (przypadłość opisana jako zasada), Wiara: Boska Opatrzności, Wiara: Mocy Promieniejąca, Róża Cieni: Potęga Manipulacji (2) (system nie prowadzi testu wyzwolenia spod Zaklęć Umysłu), Sprawność Bojowa: Język Ognia (system nie liczy obrażeń z reakcji broni Więcej Prochu), Szeptun: Zdradzieckie Podszepty (6) (system nie zapisuje, kto jest pod wpływem Guseł w tej turze), Dowódca: Przegrupowanie (7) (system nie wie, który przeciwnik właśnie stracił przytomność obok Dowódcy), Arkana: Jad Bazylisza (Zionięcie dochodzi do Ataku Wręcz raz na turę, a stożek rośnie z sukcesami tego ataku), Atut: Niekontrolowany Szał (system nie odróżnia Gniewu Morza od zwykłego Szału: oba to ten sam stan Szał, więc od trzeciej tury nic się na karcie nie zmienia).
+Mazari: droga Motyl, Efekt Motyla (10) (drugie działanie Pyłu na tę samą postać: system nie powtarza efektu, który już na niej jest, a Pyły nie mają listy skutków do powtórzenia), Jady bestii Czad (Jad Czada), Turiańska Śmieszka (Jad Śmieszki) i Złocień Królewski (Jad Złocienia) (trafienie cechą bestii nie zostawia na ofierze efektu, który karta na początku tury mogłaby znaleźć), Mazari: droga Sokół, Skrzydła (10) (różne bronie w jednym teście), Róża Cieni: Dotyk Róży (3) (wynik Ataku Wręcz z Alokacji), Sokolnik: Oślepienie (5) (Przebicia jako obrażenia), Szeptun: Szepty (1) (przypadłość opisana jako zasada), Wiara: Boska Opatrzności, Wiara: Mocy Promieniejąca, Róża Cieni: Potęga Manipulacji (2) (system nie prowadzi testu wyzwolenia spod Zaklęć Umysłu), Sprawność Bojowa: Język Ognia (system nie liczy obrażeń z reakcji broni Więcej Prochu), Szeptun: Zdradzieckie Podszepty (6) (system nie zapisuje, kto jest pod wpływem Guseł w tej turze), Dowódca: Przegrupowanie (7) (system nie wie, który przeciwnik właśnie stracił przytomność obok Dowódcy), Arkana: Jad Bazylisza (Zionięcie dochodzi do Ataku Wręcz raz na turę, a stożek rośnie z sukcesami tego ataku), Atut: Niekontrolowany Szał (system nie odróżnia Gniewu Morza od zwykłego Szału: oba to ten sam stan Szał, więc od trzeciej tury nic się na karcie nie zmienia), Brązowi Magowie: Zwierzęca Gotowość (7) (system nie wie, które akcje postać dostała z Przemiany: forma bestii z Kształtu Bestii nie daje pozycji na liście akcji, więc nie ma czego liczyć).
 
 ### Gracz dodaje albo zakłada rzeczy na karcie (9)
 
@@ -730,8 +729,8 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 2.1 Położenie żetonów | 73 | 73 |
 | 2.2 Stan celu i własny stan | 32 | 32 |
 | 2.3 Wynik ataku | 30 | 30 |
-| 2.4 Zapisane zdarzenia | 44 | 28 |
-| 2.5 Ekwipunek, karta, pierwsza tura | 39 | 30 |
+| 2.4 Zapisane zdarzenia | 43 | 43 |
+| 2.5 Ekwipunek, karta, pierwsza tura | 39 | 39 |
 | 2.6 Limity rozwoju | 25 | 25 |
 | 2.7 Formuły i emocje | 20 | 20 |
 | 3.1 Obszary na mapie | 30 | 29 |
@@ -742,5 +741,5 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 4.4 Siła Unieruchomienia | 11 | 11 |
 | 4.5 Koncentracja | 3 | 3 |
 | 4.6 Inne efekty | 9 | 9 |
-| **Razem do zrobienia (A, B, D, E)** | **470** | **444** |
-| Zostaje opisem (C) | 323 | |
+| **Razem do zrobienia (A, B, D, E)** | **469** | **468** |
+| Zostaje opisem (C) | 324 | |

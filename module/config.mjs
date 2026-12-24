@@ -356,8 +356,14 @@ export const WYWOLANIA = {
   dobycie: "EL.Zdolnosc.wywolanie.dobycie",
   jakUnik: "EL.Zdolnosc.wywolanie.jakUnik",
   // +1 Akcja (darmowa akcja z Litanii Boskiej Mocy, walka/zdolnosci.mjs).
-  dodatkowaAkcja: "EL.Zdolnosc.wywolanie.dodatkowaAkcja"
+  dodatkowaAkcja: "EL.Zdolnosc.wywolanie.dodatkowaAkcja",
+  // Test Hartu przed Przypadłością (Najwierniejsi, walka/zdarzenia-akcji.mjs → unikPrzypadlosci).
+  unikPrzypadlosci: "EL.Zdolnosc.wywolanie.unikPrzypadlosci"
 };
+
+/** Unik przed Przypadłością (Najwierniejsi): Trudność testu Hartu i zdarzenie w pamięci walki (z „:udany” przy zdanym). */
+export const TRUDNOSC_UNIKU_PRZYPADLOSCI = 2;
+export const ZDARZENIE_UNIKU_PRZYPADLOSCI = "unikPrzypadlosci";
 
 /** Zdrowie odzyskiwane działaniem „leczenie” (Łza Życia). */
 export const LECZENIE_DZIALANIA = 2;
@@ -449,6 +455,8 @@ export const DARMOWE_DZIALANIA = {
   // Postać jest traktowana tak, jakby wykonała Unik (Mignięcie przy Wymuszonym Ruchu): zdarzenie „unik” w pamięci walki
   // bez rzutu i bez Reakcji (Gibkość, Rytm).
   jakUnik:       { koszt: "darmowy Unik", wywolanie: "jakUnik" },
+  // Test Hartu o Trudności 2 przed Przypadłością (Najwierniejsi): zdarzenia „unikPrzypadlosci” i „…:udany” liczą karę.
+  unikPrzypadlosci: { koszt: "darmowe działanie", wywolanie: "unikPrzypadlosci" },
   // Preparat z panelu Alchemii bez zużycia akcji (Szkolenie Mazari: po Dobyciu preparatu).
   preparat:      { koszt: "darmowe działanie", wywolanie: "uzyciePreparatu" },
   // Jednorazowe znaczniki z Litanii (pole czasowy.jednorazowy: uzycie): +1 Akcja (Boska Moc), Przygotowanie bez Akcji
@@ -1038,6 +1046,8 @@ export const WARUNKI_GDY = {
   trofeumRysia: { etykieta: "EL.Atut.gdy.trofeumRysia", pamiec: { po: "uzycie:trofeum z rysia", okres: "walka", max: 3 } },
   // Pozycja „darmowe” nie była jeszcze użyta w tej turze (`bez` z samym użyciem; Atak Żmii, Szybkie sterowanie).
   razNaTure: { etykieta: "EL.Atut.gdy.razNaTure", pamiec: { bez: [], okres: "tura" } },
+  // To samo raz na rundę (Najwierniejsi).
+  razNaRunde: { etykieta: "EL.Atut.gdy.razNaRunde", pamiec: { bez: [], okres: "runda" } },
   // Co najmniej dwa Okrzyki (Tu jestem) albo dwa Ataki (Mordercze Tempo) w tej turze.
   dwaOkrzykiWTurze: { etykieta: "EL.Atut.gdy.dwaOkrzykiWTurze", pamiec: { po: "okrzyk", okres: "tura", min: 2 } },
   dwaAtakiWTurze: { etykieta: "EL.Atut.gdy.dwaAtakiWTurze", pamiec: { po: "atak", okres: "tura", min: 2 } },
@@ -1061,6 +1071,12 @@ export const WARUNKI_GDY = {
   innyOkrzyk: { etykieta: "EL.Atut.gdy.innyOkrzyk", pamiec: { po: "okrzyk", okres: "walka" }, okrzyk: "inny" },
   // Preparat użyty w tej turze (zdarzenie „preparat”: rzut, natarcie, podanie, trucizna, Mina; Wycofanie).
   poPreparacie: { etykieta: "EL.Atut.gdy.poPreparacie", pamiec: { po: "preparat", okres: "tura" } },
+  // Sterowanie (też Szybkie sterowanie, ZDARZENIA_POCHODNE) w tej rundzie: efekt dla towarzysza zaznaczony w jego oknie
+  // (Wyczucie Sterowania, data/actor.mjs → atutyTowarzysza).
+  poSterowaniu: { etykieta: "EL.Atut.gdy.poSterowaniu", pamiec: { po: "uzycie:sterowanie", okres: "runda" } },
+  // Twój atak zatruł przeciwnika w tej turze (zdarzenie „trucizna”, walka/trucizny.mjs → poNalozeniuTrucizny), a Atak
+  // Okazyjny jeszcze nie padł (Moment Słabości).
+  poZatruciuCelu: { etykieta: "EL.Atut.gdy.poZatruciuCelu", pamiec: { po: "trucizna", okres: "tura", przed: ["atakOkazyjny"] } },
   // Przygotowanie w ostatniej turze postaci, do początku następnej (Szermiercze Skupienie).
   przygotowanieDoNastepnejTury: { etykieta: "EL.Atut.gdy.przygotowanieDoNastepnejTury", pamiec: { po: "przygotowanie", okres: "wlasnaTura" } },
   // Przeciwnik stracił przytomność od ataku postaci w tej walce (zdarzenie „nokaut”, walka/pamiec.mjs → poTrafieniu). Przy
@@ -1172,6 +1188,9 @@ export const LICZNIKI_ZDARZEN = {
   atakRunda: { etykieta: "EL.Atut.liczniki.atakRunda", zdarzenia: ["atak"], okres: "runda" },
   atakWlasnaTura: { etykieta: "EL.Atut.liczniki.atakWlasnaTura", zdarzenia: ["atak"], okres: "wlasnaTura" },
   unikRunda: { etykieta: "EL.Atut.liczniki.unikRunda", zdarzenia: ["unik"], okres: "runda" },
+  // Użycia i udane użycia Najwierniejszych w tej walce (walka/zdarzenia-akcji.mjs → unikPrzypadlosci): kara do Hartu.
+  unikPrzypadlosciWalka: { etykieta: "EL.Atut.liczniki.unikPrzypadlosciWalka", zdarzenia: ["unikPrzypadlosci"], okres: "walka" },
+  udanyUnikPrzypadlosciWalka: { etykieta: "EL.Atut.liczniki.udanyUnikPrzypadlosciWalka", zdarzenia: ["unikPrzypadlosci:udany"], okres: "walka" },
   zaslonaParowanieRunda: { etykieta: "EL.Atut.liczniki.zaslonaParowanieRunda", zdarzenia: ["zaslona", "parowanie"], okres: "runda" },
   przeladowanieRunda: { etykieta: "EL.Atut.liczniki.przeladowanieRunda", zdarzenia: ["przeladowanie"], okres: "runda" },
   ruchTura: { etykieta: "EL.Atut.liczniki.ruchTura", zdarzenia: ["uzycie:ruch"], okres: "tura", ruch: true },
@@ -1568,6 +1587,8 @@ export const SKRYPTY_ATUTOW = {
   // Szkoła Młyna: Puklerz w ręku nie odbiera premii Szermierczej, a atak bronią o nazwie „Puklerz” ją dostaje (walka/atak.mjs).
   szkolaMlyna: { etykieta: "EL.Atut.skrypty.szkolaMlyna" },
   kietlicz: { etykieta: "EL.Atut.skrypty.kietlicz" },
+  // Klucznik (broń): Potężny Atak daje od razu darmową Precyzję (documents/actor.mjs → poteznyAtak).
+  klucznik: { etykieta: "EL.Atut.skrypty.klucznik" },
   ciosWPlecy: { etykieta: "EL.Atut.skrypty.ciosWPlecy" },
   przyczajonaCzapla: { etykieta: "EL.Atut.skrypty.przyczajonaCzapla" },
   dziuraWCalym: { etykieta: "EL.Atut.skrypty.dziuraWCalym" },
@@ -1638,6 +1659,27 @@ export const SKRYPTY_ATUTOW = {
   znikniecie: { etykieta: "EL.Atut.skrypty.znikniecie", pamiec: true },
   // Duchowe wsparcie (Mnich): Rozładowanie Radości sięga 10 m zamiast 3 m (walka/emocje.mjs → rozladowanieMocy).
   duchoweWsparcie: { etykieta: "EL.Atut.skrypty.duchoweWsparcie" },
+  // Rozładowanie z pozycji listy akcji (`rozladowanie`: emocja i liczba punktów; `ile: 0` = gracz wpisuje liczbę, a ona
+  // trafia do „Ile razy” na karcie): Radosna Pomoc, Oczyszczenie i Uzdrowienie Mnicha (walka/emocje.mjs → rozladowanieZPozycji).
+  radosnaPomoc: { etykieta: "EL.Atut.skrypty.radosnaPomoc", rozladowanie: { emocja: "radosc", ile: 1 } },
+  radosneOczyszczenie: { etykieta: "EL.Atut.skrypty.radosneOczyszczenie", rozladowanie: { emocja: "radosc", ile: 2 } },
+  radosneUzdrowienie: { etykieta: "EL.Atut.skrypty.radosneUzdrowienie", rozladowanie: { emocja: "radosc", ile: 0 } },
+  // Okrzyk Obronny (Herold 4): karta każdego Okrzyku ma „Nałóż na siebie” z efektem tego poziomu; „Ile razy” to liczba
+  // Okrzyków w tej turze, a w cudzej turze efekt trwa do końca następnej tury postaci (walka/magia.mjs → rzutOkrzyku).
+  okrzykObronny: { etykieta: "EL.Atut.skrypty.okrzykObronny", pamiec: true },
+  // Paraliż Bojowy (atut): na starcie walki postać dostaje Unieruchomienie z Siłą `sila` (walka/walka.mjs → startCombat).
+  paralizBojowy: { etykieta: "EL.Atut.skrypty.paralizBojowy", sila: 3 },
+  // Litania Słusznej Odpowiedzi (skrypt efektu Doksologii): okno ataku dotkniętego podnosi Atak (atrybut i umiejętność)
+  // do jego Obrony z premią z użytej Zasłony (walka/atak.mjs → wierszeAtaku, rules/skrypty.mjs → atakDoObrony).
+  slusznaOdpowiedz: { etykieta: "EL.Atut.skrypty.slusznaOdpowiedz" },
+  // Dwugłos (broń): okno ataku ma pozycję podwójnego strzału: drugi raz obrażenia podstawowe broni i jedna Akcja więcej.
+  podwojnyStrzal: { etykieta: "EL.Atut.skrypty.podwojnyStrzal" },
+  // Stróżyciel (broń, założona): reakcja Obrona sięga sojusznika w zasięgu broni (ostrzeżenie dopiero dalej), a premia
+  // z Parowania zostaje w oknie obrony do początku następnej tury postaci (walka/atak.mjs → parowanieStrozyciela).
+  strozyciel: { etykieta: "EL.Atut.skrypty.strozyciel" },
+  // Pierwszy i Ostatni (skrypt efektu Wezwania): „Nałóż” obniża wynik Inicjatywy celu w trackerze o `inicjatywa` i o 1
+  // za każde Wzmocnienie z karty (walka/efekty-czasowe.mjs → obnizInicjatywe, rules/inicjatywa.mjs).
+  obnizenieInicjatywy: { etykieta: "EL.Atut.skrypty.obnizenieInicjatywy", inicjatywa: 1 },
   flankaBezBroni: { etykieta: "EL.Atut.skrypty.flankaBezBroni" },
   osaczenieZFlanki: { etykieta: "EL.Atut.skrypty.osaczenieZFlanki" },
   osaczenieZTowarzyszem: { etykieta: "EL.Atut.skrypty.osaczenieZTowarzyszem" },
@@ -1684,6 +1726,16 @@ export const SKRYPTY_ATUTOW = {
   potrzask: { etykieta: "EL.Atut.skrypty.potrzask", przygotowanie: { zdarzenie: "zaslona", okres: "tura", nr: 1 } },
   rozbrajacz: { etykieta: "EL.Atut.skrypty.rozbrajacz", przygotowanie: { zdarzenie: "uzycie:rozbicie" } },
   chwilaWytchnienia: { etykieta: "EL.Atut.skrypty.chwilaWytchnienia", przygotowanie: { zdarzenie: "uzycie:miraż", okres: "tura", nr: 1 } },
+  // Efekt Gniewu Morza (walka/zdarzenia-zapisane.mjs): dopóki trwa, postać zapisuje swoje ataki, bo bez ataku przez rundę
+  // efekt mija.
+  gniewMorza: { etykieta: "EL.Atut.skrypty.gniewMorza", pamiec: true },
+  // Miraż (Rzezimieszek) i Marsz Ognia (Mazari): karty po ruchu żetonu (walka/zdarzenia-zapisane.mjs → zdarzeniaPoRuchu).
+  miraz: { etykieta: "EL.Atut.skrypty.miraz" },
+  marszOgnia: { etykieta: "EL.Atut.skrypty.marszOgnia" },
+  // Połączenie (Wichrzyciel): karta Okrzyku z co najmniej dwoma celami ma przycisk kopii efektu (walka/okrzyki.mjs).
+  polaczenie: { etykieta: "EL.Atut.skrypty.polaczenie" },
+  // Odrzucenie (Granatowi Magowie): Pchnięcie po Przygotowaniu w tej turze wskazuje postacie na wszystkich polach wokół.
+  odrzuceniePchnieciem: { etykieta: "EL.Atut.skrypty.odrzuceniePchnieciem" },
   cienistePrzygotowanie: { etykieta: "EL.Atut.skrypty.cienistePrzygotowanie", przygotowanie: { zdarzenie: "nokaut" } },
   rytm: { etykieta: "EL.Atut.skrypty.rytm", przygotowanie: { zdarzenie: "atakOkazyjny", jesli: "unik" } },
   blyskawiczneCiosy: { etykieta: "EL.Atut.skrypty.blyskawiczneCiosy", przygotowanie: { zdarzenie: "atak", okres: "runda", nr: 2 } },

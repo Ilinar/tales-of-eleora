@@ -48,6 +48,9 @@ skrypty:
   - skrypt: podtrzymanie
     odPoziomu: 5
   # Poziom 10 – Rozbrojenie: po „Nałóż” twojego Okrzyku postać z 4 różnymi Okrzykami dostaje Oszołomienie.
+  # Poziom 8 – Połączenie: karta Okrzyku z co najmniej dwoma celami ma przycisk „Połączenie: skopiuj Okrzyk”.
+  - skrypt: polaczenie
+    odPoziomu: 8
   - skrypt: rozbrojenie
     odPoziomu: 10
 ---
@@ -98,7 +101,7 @@ Po użyciu Przygotowania twój Ruch nie prowokuje Ataków Okazyjnych i jest o 2 
 
 Jeśli twój Okrzyk dotyka co najmniej dwóch celów, możesz skopiować efekt jednego z twoich Okrzyków z jednego celu na pozostałe.
 
-*W Foundry: MG przeciąga efekt Okrzyku z karty jednego celu na karty pozostałych celów. System nie sprawdza, czy Okrzyk dotknął co najmniej dwóch celów.*
+*W Foundry: gdy karta twojego Okrzyku w czacie ma co najmniej dwa cele, pod przyciskami „Nałóż” jest przycisk „Połączenie: skopiuj Okrzyk”. Wybierz w oknie efekt jednego z twoich Okrzyków na jednym z tych celów: system skopiuje go na pozostałe cele z karty, z tym samym czasem trwania, a ten sam Okrzyk na celu zastąpi. Najpierw nałóż efekt choć na jeden cel.*
 
 ## Poziom 9 – Zawsze w Ruchu
 

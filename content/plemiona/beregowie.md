@@ -20,6 +20,9 @@ ekwipunek: ["Łza Svara"]
 efekty:
   # Krąg Walki: w ramach Pracy także Plotkowanie, oba testy z karą 2 kości (pole w oknie Pracy).
   - okno: plotkowanieWPracy
+  # Gniew Morza: reakcja z ramki podświetlona w pierwszej rundzie walki; użycie kładzie Szał, który mija po rundzie bez ataku.
+  - reakcja: Gniew Morza
+    gdy: pierwszaRunda
 ---
 Beregowie to plemię zamieszkujące wybrzeże Bladego Morza, okalającego Panleorię od północy. Ich ziemie graniczą od południa z Luborem, Panorią i Mazarem. Jako lud morza Beregowie są najlepszymi żeglarzami i pływakami w Panleorii.
 
@@ -60,7 +63,7 @@ Rozgniewani wpadają w niepowstrzymany szał bojowy. Beregowie mogą użyć reak
 > **Gniew Morza** (reakcja)
 > W pierwszej turze każdej walki możesz zdecydować się użyć tej reakcji – jeśli jej użyjesz, wpadasz w Szał. Pod wpływem Gniewu Morza postać nie musi wykonywać akcji ataku, bądź ruchu na początku swojej tury, jednak jeśli przez całą rundę nie wykona akcji ataku, Gniew Morza się kończy.
 
-*W Foundry: przycisk „Gniew Morza” na liście reakcji w zakładce Bitwa zużywa Reakcję i pisze w czacie. Stan Szał nałóż sobie sam (HUD żetonu). System nie sprawdza, czy to pierwsza tura walki, i nie kończy Gniewu Morza: zdejmij Szał, gdy przez całą rundę nie zaatakujesz.*
+*W Foundry: przycisk „Gniew Morza” na liście reakcji w zakładce Bitwa zużywa Reakcję i kładzie na postać efekt „Gniew Morza” ze stanem Szał. W walce przycisk jest podświetlony w pierwszej rundzie; później użycie tylko ostrzega. Na początku twojej tury system sprawdza, czy od poprzedniej twojej tury zaatakowałeś: jeśli nie, zdejmuje efekt i pisze o tym w czacie. Atak liczy się z przycisków ataku na karcie.*
 
 ## Cecha – Łzy Svara
 

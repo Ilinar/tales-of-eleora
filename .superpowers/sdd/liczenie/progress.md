@@ -57,3 +57,5 @@ Plan: C:\Users\luczy\.claude\plans\co-jest-w-projekcie-radiant-pearl-of-c925c12a
 - Worker C: 2.4 28/44 (Napędzony Szałem → czeka na autora; Zwierzęca Gotowość do opisu, jeszcze nie przeniesiona). 891 testów. Zostało 16 → nowy worker G (kontekst C za duży).
 - Worker F: 2.5 30/39 (3 → opis), zmiany w 5efab36. 900 testów. Zostało 9 → nowy worker H.
 - Pytania dopisane jako 231–240.
+- Worker H: 2.5 39/39. 897/907 — 10 testów pada przez `reakcja: Gniew Morza` w efektach plemion (rzeczniacy, smolycze, beregowie — praca G w toku). Commit po raporcie G.
+- Worker G: 2.4 43/43 (Zwierzęca Gotowość → opis). Etap 2 gotowy: 469 pozycji, 468 zrobione (otwarty tylko Deszcz w 3.1), 324 opisem. 916 testów, build OK. Pytania 241–249. Do przejrzenia: powód „Niekontrolowany Szał” w opisie nieaktualny (Gniew Morza to teraz osobny efekt). Dalej: przegląd etapu 2 (3 recenzentów równolegle) i e2e etapów 2+4.

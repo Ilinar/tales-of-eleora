@@ -142,6 +142,8 @@ export async function przedAtakiemZObszarem(aktor, zdolnosc, bron, { szybki = fa
     const receptura = await recepturaRodzaju(aktor, "pyl", zdolnosc.nazwa, szybki);
     if (receptura === false) return false;
     const pyl = receptura ? daneNakladania(aktor, receptura) : null;
+    // Garść z tego Pyłu: po ataku licznik Prószeń, co czwarte ubywa sztuki (walka/zdarzenia-zapisane.mjs → garscPylu).
+    if (receptura) zdolnosc.pylProszenia = receptura.id;
     // Efekt Pyłu tylko na trafionym (jak efekt broni), a obszar to pole, na którym stoi cel.
     if (pyl) zdolnosc.nakladanie = [zdolnosc.nakladanie, { ...pyl, bron: true, prog: 0 }].flat().filter(Boolean);
     zdolnosc.obszar = daneObszaruKarty(aktor, { rodzaj: "pyl", nazwa: receptura?.name ?? "", zrodlo: zdolnosc.nazwa,

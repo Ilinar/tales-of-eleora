@@ -37,6 +37,9 @@ skrypty:
   # Poziom 6 – Powalenie: reakcja wskazuje cele ostatniej Intencji i ostrzega przy innej Intencji niż Odrzucenie, Przyciągnięcie albo Przeniesienie.
   - skrypt: powalenieIntencji
     odPoziomu: 6
+  # Poziom 7 – Odrzucenie: Pchnięcie po Przygotowaniu w tej turze wskazuje postacie na wszystkich polach wokół.
+  - skrypt: odrzuceniePchnieciem
+    odPoziomu: 7
 ---
 Bractwo Magów założone przez Arcymaga Bryzara ma swoją siedzibę w Beregu. Granatowi specjalizują się w kilkukrotnych alokacjach czarów.
 
@@ -104,7 +107,7 @@ Postać, która wyrwie się z Unieruchomienia, przestaje podlegać efektowi zakl
 
 Jeśli w tej turze wykonałeś Przygotowanie, twoja reakcja Pchnięcia zadziała na wszystkich polach dookoła ciebie.
 
-*W Foundry: system tego nie liczy. Po Przygotowaniu użyj Pchnięcia z listy akcji i przesuń postacie ze wszystkich pól wokół siebie.*
+*W Foundry: gdy w tej turze wykonałeś Przygotowanie, przycisk „Pchnięcie” na liście akcji sam wskazuje postacie na polach wokół twojego żetonu, a karta w czacie je wymienia. Przesuń je sam. Zasady mówią o „reakcji Pchnięcia”, a Pchnięcie jest akcją Inkantacji; system liczy to przy Pchnięciu z listy akcji.*
 
 ## Poziom 8 – Mistrzostwo Przenoszenia
 

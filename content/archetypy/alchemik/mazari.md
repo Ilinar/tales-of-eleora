@@ -212,6 +212,7 @@ efekty:
   - reakcja: Moment Słabości
     atak: okazyjny
     opis: Gdy twój Atak zatruje przeciwnika, Atak Okazyjny przeciw niemu.
+    gdy: poZatruciuCelu
     droga: Żmija
     odPoziomu: 5
   # Sokół, poziom 5 – Pikujący Sokół: przycisk Ataku Wręcz za Reakcję (nie jest Atakiem Okazyjnym), okno ataku z bronią białą.
@@ -291,6 +292,10 @@ skrypty:
     droga: Salamandra
     odPoziomu: 5
   # Salamandra, poziom 10 – Wybuch: karta natarcia Oliwą ma przycisk „Połóż obszar” podstawowej Oliwy.
+  # Salamandra, poziom 7 – Marsz Ognia: ruch obok przeciwników, gdy trwa natarcie Oliwą, daje kartę z „Nałóż” tej Oliwy na nich.
+  - skrypt: marszOgnia
+    droga: Salamandra
+    odPoziomu: 7
   - skrypt: wybuchSalamandry
     droga: Salamandra
     odPoziomu: 10
@@ -491,7 +496,7 @@ Tatuaż Motyla przyciąga do siebie unoszące się w powietrzu drobiny Pyłu, ak
 > **Prószenie **(akcja Ataku)
 > W ramach tego Ataku Wręcz prócz uderzenia przeciwnika bierzesz też garść Pyłu, którą rzucasz w twarz trafionemu przeciwnikowi – natychmiast wywołując na nim efekt pyłu i pokrywając Pyłem pole, na którym się znajduje. Pył używany w ten sposób starcza na 4 Prószenia. Tej akcji możesz użyć również, aby rzucić pył na jedno wybrane sąsiadujące z tobą pole, nawet jeśli nie ma na nim żadnego przeciwnika – w ten sposób zużywasz jedną ze wspomnianych wyżej dawek Pyłu.
 
-*W Foundry: kliknij „Prószenie” na liście akcji i wybierz Pył, gdy masz kilka. Okno ataku działa jak przy zwykłym Ataku Wręcz. Po trafieniu karta ataku ma przycisk „Nałóż” z efektem Pyłu na trafionym oraz przycisk „Połóż obszar”, który kładzie Pył na jedno pole: połóż go na polu przeciwnika. Bez wskazanego przeciwnika połóż obszar na wybranym polu obok siebie. Dawek system nie liczy: co czwarte Prószenie zmniejsz Ilość Pyłu w panelu Alchemii sam.*
+*W Foundry: kliknij „Prószenie” na liście akcji i wybierz Pył, gdy masz kilka. Okno ataku działa jak przy zwykłym Ataku Wręcz. Po trafieniu karta ataku ma przycisk „Nałóż” z efektem Pyłu na trafionym oraz przycisk „Połóż obszar”, który kładzie Pył na jedno pole: połóż go na polu przeciwnika. Bez wskazanego przeciwnika połóż obszar na wybranym polu obok siebie. System liczy Prószenia z każdym Pyłem osobno: co czwarte zmniejsza Ilość tego Pyłu w panelu Alchemii o 1 i pisze o tym w czacie. Prószenie bez ataku (Pył rzucony na puste pole obok) wykonaj tak samo z listy akcji, bez wskazanego przeciwnika: też się liczy.*
 
 ### Poziom 5 – Lot motyla
 
@@ -571,7 +576,7 @@ W ramach tego ataku strząsasz z siebie płonącą oliwę na przeciwników przed
 
 Gdy twoje ciało jest natarte Oliwą, wyzwalasz efekt oliwy na każdym przeciwniku, obok którego się poruszasz.
 
-*W Foundry: po ruchu zaznacz przeciwników, obok których przeszedłeś, i kliknij „Nałóż na zaznaczone” na karcie natarcia Oliwą (wiadomość z Tatuażu Salamandry). Ruchu system nie śledzi.*
+*W Foundry: gdy w walce przesuniesz żeton, a trwa natarcie Oliwą z Tatuażu Salamandry, system sprawdza drogę żetonu na mapie. Jeśli przeszedłeś obok przeciwników, w czacie pojawia się karta z ich imionami i przyciskiem „Nałóż” efektu tej Oliwy na każdego z nich. Liczy się każde przesunięcie żetonu osobno; na mapie z heksami system tego nie sprawdza.*
 
 ### Poziom 10 – Wybuch
 
@@ -765,7 +770,7 @@ Raz na turę, gdy Atakujesz z Zaskoczenia, możesz w ramach Ataku wykonać Podst
 
 Zawsze gdy twój Atak zatruje przeciwnika, możesz wykonać przeciw niemu Atak Okazyjny.
 
-*W Foundry: kliknij „Moment Słabości” na liście reakcji: otwiera okno Ataku Okazyjnego i zużywa Reakcję. Atuty działające przy Ataku Okazyjnym działają też tutaj. Tego, czy twój atak zatruł przeciwnika, system nie sprawdza.*
+*W Foundry: kliknij „Moment Słabości” na liście reakcji: otwiera okno Ataku Okazyjnego i zużywa Reakcję. Atuty działające przy Ataku Okazyjnym działają też tutaj. W walce przycisk się podświetla, gdy w tej turze nałożono z karty twojego ataku truciznę na przeciwnika (przycisk „Nałóż” przy truciźnie), a Ataku Okazyjnego jeszcze nie było. Obrażenia od zatrucia bez trucizny z broni się nie liczą.*
 
 ### Poziom 7 – Jad
 

@@ -214,7 +214,6 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     // i Komenda Broń się (rules/towarzysze.mjs).
     // Pole „towarzysz” zostawione po zmianie rodzaju efektu (np. pula → limit) nie wyłącza efektu u właściciela.
     const efekty = efektyAtutow(zEfektami);
-    this.atutyTowarzysza = efekty.filter(dlaTowarzysza);
     // Pamięć walki (rules/pamiec.mjs): warunki „po Przygotowaniu”, „po Ataku”… i liczby dla `zaKazde` (Ataki w tej rundzie,
     // metry w tej turze). Poza walką warunki pamięci nie działają, a liczby z pamięci są 0.
     const walka = this.parent?.stanPamieciWalki?.() ?? null;
@@ -236,6 +235,9 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       // Tatuaże Mazari na karcie i te, które teraz działają (rules/tatuaze.mjs).
       ...this._tatuaze(przedmioty)
     });
+    // Efekty dla towarzysza z warunkiem z pamięci właściciela (Wyczucie Sterowania: po Sterowaniu w tej rundzie) są
+    // zaznaczone w oknie towarzysza, gdy warunek jest spełniony.
+    this.atutyTowarzysza = wlaczWarunki(efekty.filter(dlaTowarzysza), spelnione);
     // Szarża i rozpęd z metrów przebytych w tej turze (rules/polozenie.mjs → poSzarzy; Trofeum z Dzika: skrypt `krotkaSzarza`)
     // i koniec ostatniej tury bez przeciwnika obok (flaga od MG, walka/polozenie-tury.mjs). Poza walką tych warunków nie ma.
     const krotka = przedmioty.some(i => i.type === "przedmiot" && i.system?.skrypt === "krotkaSzarza" && dzialaPrzedmiot(i.system));

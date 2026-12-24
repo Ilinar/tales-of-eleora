@@ -858,11 +858,12 @@ export class EleoraActor extends Actor {
   }
 
   /**
-   * Czy postać zapisuje własne zdarzenia w pamięci walki (rules/pamiec.mjs → potrzebujePamieci). Zwierzęcy Towarzysz także
+   * Czy postać zapisuje własne zdarzenia w pamięci walki (rules/pamiec.mjs → potrzebujePamieci; też z efektów dla
+   * towarzysza z warunkiem, Wyczucie Sterowania). Zwierzęcy Towarzysz także
    * wtedy, gdy właściciel ma skrypt z warunkiem z jego pamięci (Lot śmierci, Skrycie: rules/zaskoczenie.mjs).
    */
   get zapisujeZdarzenia() {
-    if (potrzebujePamieci(this.system.atuty ?? [], this.system.skrypty ?? [])) return true;
+    if (potrzebujePamieci([...(this.system.atuty ?? []), ...(this.system.atutyTowarzysza ?? [])], this.system.skrypty ?? [])) return true;
     if (this.type !== "bestia" || !game.actors) return false;
     return wlascicieleTowarzysza(uuidSwiata(aktorSwiata(this, game.actors)), game.actors.contents)
       .some(w => pamiecTowarzysza(w.system?.skrypty ?? []));
@@ -967,6 +968,9 @@ export class EleoraActor extends Actor {
     const premia = Math.ceil((this.system.atrybuty.sila?.pula ?? 0) / 2);
     await this.update({ "system.walka.poteznyAtak": premia, ...this.#zuzycie(koszt) });
     await naCzat(game.i18n.format("EL.Czat.poteznyAtak", { nazwa: this.name, premia }), { aktor: this });
+    // Klucznik (broń ze skryptem `klucznik`, nie w schowku): razem z Potężnym Atakiem darmowa Precyzja (wybór celu).
+    if (this.items.some(i => i.type === "bron" && i.system?.skrypt === "klucznik" && i.system?.miejsce !== "schowek" && i.system?.aktywna !== false))
+      await this.precyzja({ koszt: "darmowa" });
   }
 
   /** Reakcja broni Zamach: następny atak w tej turze obejmuje kilka celów (`koszt: "darmowa"`: Miecznik, Mam Was!). */

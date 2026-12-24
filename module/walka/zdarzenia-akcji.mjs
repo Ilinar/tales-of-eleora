@@ -11,7 +11,7 @@
  * Moduł zapisuje hooki sam przy imporcie (walka/walka.mjs).
  */
 import { warunkiCelowania } from "../rules/wymagania-celu.mjs";
-import { SYSTEM_ID, WARUNKI_GDY } from "../config.mjs";
+import { SYSTEM_ID, WARUNKI_GDY, TRUDNOSC_UNIKU_PRZYPADLOSCI, ZDARZENIE_UNIKU_PRZYPADLOSCI } from "../config.mjs";
 import { zdarzenieUzycia, zPamieci } from "../rules/pamiec.mjs";
 import { polaDrogi, prowokacjaRuchu, dodajMetry, przedmiotyDobycia, limitDobycia, ruchJakoDzialanie, DZIALANIE_RUCHU } from "../rules/zdarzenia-akcji.mjs";
 import { wZasiegu, zasiegBroni, zasiegZAtutow, metryZJednostekSceny, poSzarzy } from "../rules/polozenie.mjs";
@@ -86,6 +86,20 @@ export function ostrzezenieWarunku(aktor, z) {
 export async function jakUnik(aktor, z, karta) {
   await aktor.zapiszZdarzenia(["unik", zdarzenieUzycia(z.nazwa)], { wszystkie: true });
   return karta(F("EL.ZdarzeniaAkcji.jakUnik", { nazwa: aktor.name }));
+}
+
+/**
+ * Unik przed Przypadłością (Najwierniejsi, Smołycze): test Hartu o Trudności TRUDNOSC_UNIKU_PRZYPADLOSCI bez Reakcji.
+ * Pamięć walki dostaje „unikPrzypadlosci” i przy zdanym teście „unikPrzypadlosci:udany”: z nich liczy się kara do Hartu
+ * do końca walki (LICZNIKI_ZDARZEN). Przypadłość zdejmuje albo pomija gracz.
+ */
+export async function unikPrzypadlosci(aktor, z, karta) {
+  const { testStatystyki } = await import("./testy.mjs");
+  const wynik = await testStatystyki(aktor, "hart", { trudnosc: TRUDNOSC_UNIKU_PRZYPADLOSCI, reakcja: false, podtytul: z.nazwa });
+  if (!wynik) return null;
+  const zdany = !!wynik.ocena?.zdany;
+  await aktor.zapiszZdarzenia([ZDARZENIE_UNIKU_PRZYPADLOSCI, ...(zdany ? [`${ZDARZENIE_UNIKU_PRZYPADLOSCI}:udany`] : []), zdarzenieUzycia(z.nazwa)], { wszystkie: true });
+  return karta(F(zdany ? "EL.ZdarzeniaAkcji.unikPrzypadlosciUdany" : "EL.ZdarzeniaAkcji.unikPrzypadlosciNieudany", { nazwa: aktor.name }));
 }
 
 /** Typy akcji do wyboru przy Postawie Sowy (bez Ataku). */

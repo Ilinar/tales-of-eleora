@@ -36,13 +36,13 @@ const n = v => Number(v) || 0;
  * - `poczatekTuryWlasnej`: początek tury postaci, która ma tę cechę na karcie (Śluz Damokosza leczy samego Damokosza).
  */
 export const MOMENTY_SKUTKOW = ["wejscie", "ruch", "poczatekTury", "koniecTury", "wyjscie", "poczatekTuryEfektu", "poczatekTuryUzywajacego",
-  "poczatekTuryWlasnej"];
+  "poczatekTuryWlasnej", "koniecTuryEfektuBezRuchu"];
 
 /**
  * Chwile, w których źródło działa przez efekt na postaci: „Nałóż” zostawia na niej wpis efektu także wtedy, gdy pole
  * `czasowy` nie ma stanów ani efektów (Mdłości: sam znacznik „pod wpływem zaklęcia”), bo karta szuka tego wpisu.
  */
-export const MOMENTY_EFEKTU = ["poczatekTuryEfektu", "poczatekTuryUzywajacego"];
+export const MOMENTY_EFEKTU = ["poczatekTuryEfektu", "poczatekTuryUzywajacego", "koniecTuryEfektuBezRuchu"];
 
 /** Chwile, w których działa `raz` (każda postać tylko raz). */
 const MOMENTY_RAZ = ["wejscie", "ruch"];

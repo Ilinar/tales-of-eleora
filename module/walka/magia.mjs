@@ -28,6 +28,7 @@ import { wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawca
 import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../czat/cofanie.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
+import { razyOkrzykuObronnego } from "../rules/okrzyki.mjs";
 import { zdarzenieOkrzyku, zdarzenieUzycia, zPamieci, okrzykiDoPowtorzenia, ostatnieZdarzenie } from "../rules/pamiec.mjs";
 import { wierszeObszaruOkrzyku, obszarOkrzyku, zapamietajOkrzykSztandaru } from "./obszary-okrzyki.mjs";
 import { daneObszaruKarty } from "./obszary.mjs";
@@ -411,6 +412,9 @@ export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = null, p
       okrzyk.wymagane = wymaganePoAtutach(o.wymagane, wybor.wiersze);
       // Na Sztandar albo Pieśń: obszar na mapie, a cele „Nałóż” to żetony w nim (walka/obszary-okrzyki.mjs).
       obszar = await obszarOkrzyku(aktor, item, wybor.wiersze, nakladanie);
+      // Okrzyk Obronny (Herold 4): „Nałóż na siebie” po obszarze, bo cele z obszaru go nie dotyczą.
+      const obronny = nakladanieOkrzykuObronnego(aktor);
+      if (obronny) nakladanie.push(obronny);
     },
     spor: o.przeciw === "hart" ? "s:hart" : null, umiejetnosc,
     // Lista „Nałóż” zmieniana w miejscu przed rzutem (cele z obszaru, Siła Symbolu).
@@ -426,6 +430,19 @@ export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = null, p
   await zapiszDzialanie(aktor, co, [zdarzenieOkrzyku(item.name), ...(pozycja ? [zdarzenieUzycia(pozycja)] : [])],
     { ostatnie: { zaplatanie: okrzykiDoPowtorzenia(zPamieci(aktor.pamiec, "zaplatanie") ?? [], item.name) } });
   return wynik;
+}
+
+/**
+ * Okrzyk Obronny (Herold 4, skrypt `okrzykObronny`): efekt tej zdolności tylko na Heroldzie, także po nieudanym
+ * Okrzyku (każdy użyty Okrzyk się liczy). „Ile razy” to Okrzyki w tej turze z tym (rules/okrzyki.mjs →
+ * razyOkrzykuObronnego). Efekt trwa do końca tury Herolda: w cudzej turze to koniec jego następnej tury.
+ */
+function nakladanieOkrzykuObronnego(aktor) {
+  const s = (aktor.system.skrypty ?? []).find(x => x.skrypt === "okrzykObronny");
+  const d = s ? daneNakladania(aktor, aktor.items.get(s.id)) : null;
+  if (!d) return null;
+  return { ...d, razy: razyOkrzykuObronnego(aktor.licznikZdarzen?.()("okrzyk", "tura") ?? 0),
+    cele: [{ aktor: aktor.uuid, nazwa: aktor.name }], tylkoCele: true, mimoPorazki: true };
 }
 
 /**

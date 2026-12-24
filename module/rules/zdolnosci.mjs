@@ -203,6 +203,8 @@ export function pozycjaKomendy(efekt, nazwaAtutu) {
  */
 export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], towarzysz = false } = {}) {
   const lista = [];
+  // Warunek z efektu „reakcja” plemienia dla ramki o tej nazwie w cesze tego plemienia (Gniew Morza u Beregów).
+  const warunkiRamek = new Map();
   const dodaj = (z, { zrodlo, poziom = null, grupa, itemId = null, kluczId = itemId, ...reszta }) => {
     const klucz = `${kluczId ?? grupa}:${poziom ?? ""}:${z.nazwa}`;
     if (lista.some(x => x.klucz === klucz)) return;
@@ -251,6 +253,7 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
         // przycisku (Grad Ciosów po Brudnych Sztuczkach, Szybkie sterowanie raz na turę).
         const ramka = gdy.gdy && lista.find(x => x.zrodlo === (opcje.zrodlo ?? item.name) && x.nazwa === r.nazwa && x.koszt?.rodzaj === "reakcja");
         if (ramka) { ramka.gdy = gdy.gdy; continue; }
+        if (gdy.gdy && item.type === "plemie") { warunkiRamek.set(r.nazwa, gdy.gdy); continue; }
         dodaj({ nazwa: r.nazwa, koszt: r.koszt, opis },
           { zrodlo: item.name, grupa, itemId: item.id, ...opcje,
             ...(r.klucz ? { kluczId: `${opcje.kluczId ?? item.id}${r.klucz}`, wywolanie: r.wywolanie } : {}),
@@ -332,6 +335,7 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
         zOpisu(item, grupa);
     }
   }
+  for (const z of lista) if (!z.gdy && z.koszt?.rodzaj === "reakcja" && warunkiRamek.has(z.nazwa)) z.gdy = warunkiRamek.get(z.nazwa);
   for (const z of lista) z.opisTekst = bezZnacznikow(z.opis);
   return lista;
 }

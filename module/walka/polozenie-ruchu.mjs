@@ -14,6 +14,7 @@
  *   przypomina o teście Ukrywania.
  * - Bezpieczeństwo (Obrońca) i Taktyka Obronna (Mistrz Stada): efekt, który trwa, dopóki postać stoi obok innej,
  *   znika, gdy po ruchu którejkolwiek z nich przestają sąsiadować.
+ * - Miraż (Rzezimieszek) i Marsz Ognia (Mazari): walka/zdarzenia-zapisane.mjs.
  * Karty tylko śledzą: niczego nie zużywają i nie blokują.
  */
 import { WARUNKI_GDY, SYSTEM_ID } from "../config.mjs";
@@ -26,6 +27,7 @@ import { premieStatystyk, puleAtrybutow } from "../rules/atuty.mjs";
 import { siatkaSceny, prostokat, przytomny, wrogieNaScenie, uzbrojony } from "./polozenie.mjs";
 import { obszaryNaScenie } from "./obszary.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { zdarzeniaPoRuchu } from "./zdarzenia-zapisane.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -135,6 +137,8 @@ export async function polozeniePoRuchu(zeton, droga) {
   await zamet(zeton, pola, siatka);
   await petla(zeton, pola, siatka);
   await znikniecie(zeton, siatka);
+  // Miraż i Marsz Ognia (walka/zdarzenia-zapisane.mjs).
+  await zdarzeniaPoRuchu(zeton, pola, siatka);
   await odejsciaOdSasiada(zeton.parent, siatka);
 }
 

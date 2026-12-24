@@ -9,11 +9,11 @@ import { WYCZERPANIE, wyczerpaniePoUzyciu } from "../rules/wyczerpanie.mjs";
 import { kompendium } from "../kompendia.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { toAtak, atakOkazyjnyZdolnosci, pozycjaAtakuPogoni } from "../rules/zdolnosci.mjs";
-import { bronieDoAtaku, bronieZasiegu } from "../rules/bron.mjs";
+import { bronieDoAtaku, bronieZasiegu, bronStrozyciela } from "../rules/bron.mjs";
 import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
 import { testStatystyki, testUmiejetnosci, przeprowadzTest, wierszeTestu } from "./testy.mjs";
 import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji, ofiarowanie, wierszeZaklecia } from "./magia.mjs";
-import { rozladowanieMocy, oczyszczenie } from "./emocje.mjs";
+import { rozladowanieMocy, oczyszczenie, rozladowanieZPozycji } from "./emocje.mjs";
 import { wywolanie, nalozenieDloni } from "./wiara.mjs";
 import { biezacyUczestnik, oddajInicjatywe } from "./oddanie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
@@ -26,17 +26,18 @@ import { wydajZasob, dodajBrawure } from "../rules/heroizm.mjs";
 import { zaslonaPrzyZdolnosci } from "../rules/skrypty.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { zdarzeniaDzialania } from "../rules/ulgi.mjs";
-import { wskazaneNieObok, przeciwnicyWIluzjach, wrogieZetony, sasiadujaZetony } from "./polozenie.mjs";
+import { wskazaneNieObok, wskazaneDalejNiz, przeciwnicyWIluzjach, wrogieZetony, sasiadujaZetony } from "./polozenie.mjs";
 import { uzyjZdolnosciObszaru } from "./obszary-okrzyki.mjs";
 import { czyZdolnoscZObszarem, zdolnoscZObszarem, przedAtakiemZObszarem } from "./obszary-zdolnosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 import { zapiszGuslo, poWyzwoleniu, przedPowaleniem } from "./zdarzenia-magii.mjs";
 import { jestGuslem } from "../rules/zdarzenia-magii.mjs";
-import { ostrzezenieWarunku, jakUnik, dobycie, wyborPostawySowy } from "./zdarzenia-akcji.mjs";
+import { ostrzezenieWarunku, jakUnik, unikPrzypadlosci, dobycie, wyborPostawySowy } from "./zdarzenia-akcji.mjs";
 import { zdarzenieReakcji } from "../rules/zdarzenia-akcji.mjs";
 import { ostrzezenieUsciskuRaka } from "./sprawcy.mjs";
 import { zdejmujePoUzyciu } from "../rules/znaczniki.mjs";
 import { normalizuj } from "../rules/arkana.mjs";
+import { gniewMorza, odrzucenie, garscPylu } from "./zdarzenia-zapisane.mjs";
 
 let podstawowe = [];
 
@@ -98,7 +99,7 @@ async function przeladujZListy(aktor, z, item, { szybki }) {
 }
 
 /** Efekt nakładany przez zdolność. Efekt broni dokłada sam atak, więc tu go nie ma. */
-const nakladanieZdolnosci = (aktor, item) => item?.type === "bron" ? null : daneNakladania(aktor, item);
+const nakladanieZdolnosci = (aktor, item, opcje = {}) => item?.type === "bron" ? null : daneNakladania(aktor, item, opcje);
 
 /**
  * Karta czatu zdolności: nazwa, koszt, źródło, opis; `dopisek`: tekst pod opisem (np. ile jest Kości Brawury);
@@ -122,7 +123,7 @@ async function oddanieInicjatywy(aktor, z, rodzaj, { ulga = "" } = {}) {
   return cel ? karta : null;
 }
 
-export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopisek = "", ulga = "", nakladanie: dodatkowe = [] } = {}) {
+export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopisek = "", ulga = "", nakladanie: dodatkowe = [], razy = null } = {}) {
   const e = foundry.utils.escapeHTML;
   const koszt = ulga ? game.i18n.format("EL.Ulga.wiersz", { zrodlo: ulga, koszt: game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) })
     : z.koszt.rodzaj === "wybor" ? game.i18n.localize(`EL.Zdolnosc.rodzaj.${rodzaj}`) : z.koszt.tekst;
@@ -132,7 +133,8 @@ export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopise
   const info = [koszt, zasob, etykietaZrodla(z)].filter(Boolean).join(" · ");
   const opis = z.opis ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(z.opis, { relativeTo: aktor }) : "";
   // Obrażenia z polem `pozycja` tylko na karcie tej pozycji (Duszenie i Ugryzienie: jeden poziom, dwie Komendy).
-  const nakladanie = [nakladanieDlaPozycji(nakladanieZdolnosci(aktor, aktor.items.get(z.itemId)), z.nazwa), ...dodatkowe].filter(Boolean).map(d => ({ ...d, uzycie: true }));
+  // `razy`: „Ile razy” z działania pozycji (Uzdrowienie Mnicha: rozładowane punkty Radości).
+  const nakladanie = [nakladanieDlaPozycji(nakladanieZdolnosci(aktor, aktor.items.get(z.itemId), { razy }), z.nazwa), ...dodatkowe].filter(Boolean).map(d => ({ ...d, uzycie: true }));
   // `uzycie`: to użycie zdolności, a nie sam opis wysłany na czat (liczy się przy samoczynnym nakładaniu).
   // Jeden efekt jako obiekt, jak w starszych wiadomościach; kilka jako lista.
   return naCzat(`<h3>${e(z.nazwa)}</h3><p><em>${e(info)}</em></p>${opis}${dopisek ? `<p>${e(dopisek)}</p>` : ""}`,
@@ -234,6 +236,8 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
     const ulgi = zdolnosc ? [{ cel: "zdolnosc", nazwa: z.nazwa, grupa: z.grupa }] : z.grupa === "podstawowe" ? [{ cel: "akcja", nazwa: z.nazwa }] : [];
     const wynik = await atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc, okazyjny, ulgi });
     if (wynik) await zaplac();
+    // Prószenie: co czwarta garść zmniejsza Ilość Pyłu (walka/zdarzenia-zapisane.mjs).
+    if (wynik && zdolnosc?.pylProszenia) await garscPylu(aktor, zdolnosc.pylProszenia);
     return wynik;
   }
 
@@ -308,10 +312,14 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
   // Przyjęcie: Zasłona przeciw postaci wskazanej klawiszem T; bez wskazanej nic nie zabiera.
   const celZaslony = z.wywolanie === "zaslonaPrzeciw" ? [...(game.user.targets ?? [])].map(t => t.actor).find(Boolean) : null;
   if (z.wywolanie === "zaslonaPrzeciw" && !celZaslony) return ui.notifications.warn(game.i18n.localize("EL.Efekt.brakCelu"));
+  // Rozładowanie z pozycji (Radosna Pomoc, Oczyszczenie, Uzdrowienie Mnicha): Moc emocji schodzi sama, a przy Uzdrowieniu
+  // wybrana liczba punktów trafia do „Ile razy” na karcie (walka/emocje.mjs → rozladowanieZPozycji). Zamknięte okno nic nie zabiera.
+  const rozladowanie = await rozladowanieZPozycji(aktor, item);
+  if (rozladowanie === null) return null;
   await zaplacZDopiskiem();
 
   // Ofiarowanie: Koncentracja rośnie przed Inkantacją; wynik dopisany do karty zdolności poniżej.
-  let dopisekMagii = "";
+  let dopisekMagii = rozladowanie.dopisek ?? "";
   switch (z.wywolanie) {
     case "ofiarowanie": dopisekMagii = await ofiarowanie(aktor); break;
     // Darmowe Przygotowanie (Litania Wiecznego Stróża): +1 Reakcja bez Akcji.
@@ -346,6 +354,7 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
     case "odskok": return testStatystyki(aktor, "odskok", { szybki, ulgi: co.filter(c => c.cel === "akcja"), uwaga: uwagaOdskoku(aktor) });
     // Mignięcie: jakby Unik (zdarzenie „unik” w pamięci walki), bez rzutu i bez Reakcji.
     case "jakUnik": return jakUnik(aktor, z, dopisek => kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek }));
+    case "unikPrzypadlosci": return unikPrzypadlosci(aktor, z, dopisek => kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek }));
     // Dobycie: wybór broni i tarcz do ręki (Podwójne Dobycie: dwie rzeczy).
     case "dobycie": {
       const opis = await dobycie(aktor, z, { szybki });
@@ -384,8 +393,16 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
   // Przerażające Wizje (Szarzy Magowie): przeciwnicy w obszarach Iluzji postaci; z Koszmarem wskazani wszyscy.
   if (item?.system?.skrypt === "przerazajaceWizje") dopisekMagii = [dopisekMagii, przerazajaceWizje(aktor, z)].filter(Boolean).join(" ");
   if (item?.system?.skrypt === "celObok") {
-    for (const cel of wskazaneNieObok(aktor)) ui.notifications.warn(game.i18n.format("EL.Uwaga.celNieObok", { zrodlo: z.nazwa, cel }));
+    // Stróżyciel w ręku (skrypt broni `strozyciel`): reakcja Obrona sięga sojusznika w zasięgu tej broni.
+    const strozyciel = normalizuj(z.nazwa) === normalizuj("Obrona") ? bronStrozyciela(aktor.items.contents ?? [...aktor.items]) : null;
+    const zasieg = strozyciel ? Math.max(1, Number.parseFloat(strozyciel.system.zasieg) || 1) : 0;
+    if (strozyciel) for (const cel of wskazaneDalejNiz(aktor, zasieg)) ui.notifications.warn(game.i18n.format("EL.Uwaga.celPozaZasiegiemBroni", { zrodlo: z.nazwa, cel, bron: strozyciel.name, zasieg }));
+    else for (const cel of wskazaneNieObok(aktor)) ui.notifications.warn(game.i18n.format("EL.Uwaga.celNieObok", { zrodlo: z.nazwa, cel }));
   }
+  // Gniew Morza (Beregowie, Rzeczniacy z Beregu): Szał w efekcie, który mija po rundzie bez ataku; Odrzucenie (Granatowi
+  // Magowie): Pchnięcie po Przygotowaniu wskazuje postacie na wszystkich polach wokół (walka/zdarzenia-zapisane.mjs).
+  if (normalizuj(z.nazwa) === normalizuj("Gniew Morza")) dopisekMagii = [dopisekMagii, await gniewMorza(aktor)].filter(Boolean).join(" ");
+  if (normalizuj(z.nazwa) === normalizuj("Pchnięcie")) dopisekMagii = [dopisekMagii, odrzucenie(aktor)].filter(Boolean).join(" ");
   if (rodzaj === "akcja") await aktor.uzyjAkcji();
   else if (rodzaj === "reakcja") await aktor.uzyjReakcji();
   // Bezpieczne Rozbicie: Rozbicie liczy się jak użycie Zasłony (premia w oknie obrony do następnej tury; kolejna się dodaje).
@@ -397,7 +414,7 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
   // Krwawe Gusła (Szeptun 7): karta Guseł ma też „Nałóż” z efektem tej zdolności (obrażenia od Krwawienia celu).
   const krwawe = jestGuslem(z) ? (aktor.system.skrypty ?? []).filter(x => x.skrypt === "krwaweGusla")
     .map(x => daneNakladania(aktor, aktor.items.get(x.id))).filter(Boolean) : [];
-  return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga, nakladanie: [...(glos?.nakladanie ?? []), ...krwawe],
+  return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga, razy: rozladowanie.razy, nakladanie: [...(glos?.nakladanie ?? []), ...krwawe],
     dopisek: [zaslona ? game.i18n.format("EL.Atut.skrypty.zaslonaPrzyZdolnosci", { zrodlo: zaslona.zrodlo, wartosc: aktor.system.zaslona.ile > 1 ? aktor.system.zaslona.laczna : aktor.system.zaslona.wartosc }) : "", dopisekMagii]
       .filter(Boolean).join(" ") }));
 }

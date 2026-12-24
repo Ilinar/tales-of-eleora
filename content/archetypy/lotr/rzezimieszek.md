@@ -51,6 +51,9 @@ skrypty:
   # Poziom 9 – Wystawienie: trafienie Atakiem Okazyjnym daje innym przycisk Ataku Okazyjnego na trafionego.
   - skrypt: wystawienie
     odPoziomu: 9
+  # Poziom 2 – Miraż: droga żetonu przez pole sojusznika daje kartę Mirażu z „Nałóż” dla niego (raz na rundę za sojusznika).
+  - skrypt: miraz
+    odPoziomu: 2
   # Poziom 7 – Chwila wytchnienia: pierwszy Miraż w turze (pokazany na czacie) liczy się jak Przygotowanie.
   - skrypt: chwilaWytchnienia
     odPoziomu: 7
@@ -65,7 +68,7 @@ Gdy atakujesz przeciwnika z Zaskoczenia, twoje ataki zadają dodatkowy punkt obr
 
 Zawsze gdy Przemykasz przez pole zajmowane przez sojusznika, zarówno ty, jak i on otrzymujecie premię 1 kostki do Obrony; ta premia utrzymuje się do początku twojej następnej tury. Bonus za przejście przez jednego sojusznika może być naliczony raz na rundę.
 
-*W Foundry: po Przemknięciu zaznacz sojusznika i kliknij przy Mirażu w zakładce Archetyp ikonę „Pokaż na czacie”. Karta w czacie ma przyciski „Nałóż” dla sojusznika i „Nałóż na siebie”: każdy z was dostaje 1 kość do Obrony do początku twojej następnej tury. Tego, że premia za jednego sojusznika liczy się raz na rundę, system nie sprawdza.*
+*W Foundry: gdy w walce przesuniesz żeton przez pole sojusznika (żeton o tym samym nastawieniu), w czacie pojawia się karta Mirażu z przyciskami „Nałóż” dla tego sojusznika i „Nałóż na siebie”: każdy z was dostaje 1 kość do Obrony do początku twojej następnej tury. Za tego samego sojusznika karta przychodzi raz na rundę. Bez mapy zaznacz sojusznika i kliknij przy Mirażu w zakładce Archetyp ikonę „Pokaż na czacie”. Na mapie z heksami system drogi nie sprawdza.*
 
 ## Poziom 3 – Okazja
 

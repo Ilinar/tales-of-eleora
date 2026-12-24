@@ -14,10 +14,11 @@ efekty:
     wartosc: 2
     zawsze: false
     odPoziomu: 2
-  # Poziom 3 – Wyczucie Sterowania: twoje Sterowanie w teście Biegania Wierzchowca (do zaznaczenia w jego oknie).
+  # Poziom 3 – Wyczucie Sterowania: twoje Sterowanie w teście Biegania Wierzchowca (w jego oknie, zaznaczone po twoim Sterowaniu w tej rundzie).
   - pula: bieganie
     naPoziom: sterowanie
     zawsze: false
+    gdy: poSterowaniu
     towarzysz: rzut
     odPoziomu: 3
   # Poziom 5 – Kopnięcie: Atak Wierzchowcem przy Sterowaniu.
@@ -70,7 +71,7 @@ Gdy dosiadasz swojego Wierzchowca, użycie Przeczucia zwiększa twoją Obronę o
 
 Gdy jedziesz podstawowym chodem, nie musisz wykonywać reakcji Sterowania; gdy ją wykonasz, możesz dodać swoją umiejętność Sterowanie do testów Biegania Wierzchowca.
 
-*W Foundry: okno testu Biegania Wierzchowca ma pozycję „Wyczucie Sterowania (twoje imię)” z poziomem twojego Sterowania. Zaznacz ją, gdy wykonałeś reakcję Sterowania. Reakcji Sterowania przy podstawowym chodzie system nie pilnuje.*
+*W Foundry: okno testu Biegania Wierzchowca ma pozycję „Wyczucie Sterowania (twoje imię)” z poziomem twojego Sterowania. W walce pozycja jest zaznaczona sama, gdy w tej rundzie użyłeś Sterowania albo Szybkiego sterowania z listy akcji; poza walką zaznacz ją sam. Reakcji Sterowania przy podstawowym chodzie system nie pilnuje.*
 
 ## Poziom 4 – Na grzbiet
 

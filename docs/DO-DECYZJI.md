@@ -1530,6 +1530,33 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Litania Świętej Krucjaty: premia za całą drogę żetonu**: Atak za metry w tej turze, Obrona za metry w tej rundzie
   (obrona jest zwykle w cudzej turze), 1 kość za każde 2 metry, do początku następnej tury rzucającego. Strona mówi
   „w następnym ruchu” i nie podaje, czy chodzi o kości. Zmiana: `czasowy` w treści Litanii.
+- **Gniew Morza mija na początku własnej tury postaci, gdy od jej poprzedniej tury nie było Ataku z karty.** Strona mówi
+  „przez całą rundę”; system porównuje liczbę Ataków w walce z zapisaną przy poprzedniej turze. Użycie poza pierwszą
+  rundą walki tylko ostrzega. Inna możliwość: sprawdzać na końcu rundy. Zmiana: `poczatekTuryGniewuMorza`
+  w `module/walka/zdarzenia-zapisane.mjs`, `gniewMorzaMija` w `module/rules/zdarzenia-zapisane.mjs`.
+- **Gniew Morza i Pchnięcie (Odrzucenie) system rozpoznaje po nazwie pozycji na liście akcji.** Inna możliwość: osobne
+  pole `wywolanie` w treści. Zmiana: `module/walka/zdolnosci.mjs` (przed `uzyjAkcji`).
+- **Redest: Rozkojarzenie trwa do końca następnej tury postaci**, bo system nie ma chwili „koniec rundy”. Strona mówi
+  „do końca rundy”. Zmiana: `skutkiObszaru.koniecTuryEfektuBezRuchu` w `content/receptury/mikstury/redest.md`.
+- **Odrzucenie (Granatowi Magowie) działa przy akcji Pchnięcie**: strona mówi „reakcja Pchnięcia”, a Pchnięcie to akcja
+  Inkantacji. System tylko wskazuje postacie wokół. Zmiana: skrypt `odrzuceniePchnieciem`.
+- **Miraż: przejście sojusznika przez pole postaci to Przemknięcie**, sojusznik to żeton o tym samym nastawieniu, raz na
+  rundę na każdego sojusznika. Zmiana: `zdarzeniaPoRuchu` w `module/walka/zdarzenia-zapisane.mjs`.
+- **Marsz Ognia: każdy ruch żetonu liczy się osobno**; przeciwnik obok drogi dostaje kartę przy każdym ruchu, który go
+  minie. Zmiana: `marszOgnia` w `module/walka/zdarzenia-zapisane.mjs`.
+- **Prószenie: jedna sztuka Pyłu starcza na 4 Prószenia; co czwarte zmniejsza Ilość tego Pyłu o 1.** Liczy każde
+  Prószenie, także bez celu, osobno dla każdej receptury. Zmiana: `garscPylu` i `PROSZENIE_CO_ILE`.
+- **Połączenie (Wichrzyciel): kopiuje cały efekt Okrzyku z jednego celu na pozostałych** i zastępuje u nich ten sam
+  Okrzyk. Zmiana: `polaczenieOkrzyku` w `module/walka/okrzyki.mjs`.
+- **Najwierniejsi: Rzeczniacy liczą każde użycie, Smołycze tylko udane**, jak mówi strona każdego plemienia. Zmiana:
+  liczniki `unikPrzypadlosciWalka` i `udanyUnikPrzypadlosciWalka`.
+- **Moment Słabości: liczy się tylko trucizna nałożona z karty ataku.** Zmiana: `poZatruciuCelu` w `module/config.mjs`.
+- **Klucznik: darmowa Precyzja, gdy broń nie leży w schowku**; tego, czy postać trzyma ją w ręku, system nie sprawdza.
+  Zmiana: `poteznyAtak` w `module/documents/actor.mjs`.
+- **Rozegranie: atakujący to postać, której tura trwa**, gdy okno obrony nie zna atakującego. Zmiana: `atakujacyZWalki`
+  w `module/walka/atak.mjs`.
+- **Plemię z efektem `reakcja` i `gdy` daje warunek ramce o tej nazwie z cechy plemienia** (Gniew Morza u Beregów), bez
+  drugiego przycisku. Zmiana: `warunkiRamek` w `module/rules/zdolnosci.mjs`.
 
 ## Liczenie: wynik ataku
 
@@ -1639,3 +1666,29 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   `BRONIE_DODATKOWEJ_DAWKI` w `module/rules/trucizny.mjs`.
 - **Więcej Prochu przy Broni Palnej: ta sama pozycja +2 obrażeń co przy Petardzie**, zaznaczona po reakcji w tej turze.
   Gdzie zmienić: `wierszeAtaku` w `module/walka/atak.mjs`, `PREMIA_WIECEJ_PROCHU` w `module/rules/rzut.mjs`.
+- **Mnich (Radosna Pomoc, Oczyszczenie, Uzdrowienie): użycie pozycji z listy akcji zdejmuje Moc Radości.** Przy za
+  małej Mocy okno ostrzega i pozwala użyć pozycji. Uzdrowienie pyta, ile Mocy zdjąć: najwyżej limit Rozładowania
+  i skupiona Moc Radości; ta liczba trafia do „Ile razy” przy „Nałóż”. Oczyszczenie zdejmuje każdemu celowi jedną
+  wybraną Przypadłość. Inna możliwość: blokada bez Mocy. Gdzie zmienić: `rozladowanie` przy skryptach `radosnaPomoc`,
+  `radosneOczyszczenie`, `radosneUzdrowienie` w `module/config.mjs`, `rozladowanieZPozycji` w `module/walka/emocje.mjs`.
+- **Okrzyk Obronny: liczba Okrzyków w tej turze, także nieudanych**, plus bieżący. Przycisk „Nałóż” na siebie
+  pojawia się też przy nieudanym Okrzyku. Czas trwania z treści (`turaUzywajacego`) obejmuje Okrzyk w cudzej turze:
+  efekt trwa do końca następnej tury Herolda. Inna możliwość: liczyć tylko udane Okrzyki. Gdzie zmienić:
+  `razyOkrzykuObronnego` w `module/rules/okrzyki.mjs`, `nakladanieOkrzykuObronnego` w `module/walka/magia.mjs`.
+- **Paraliż Bojowy: efekt Unieruchomienia z Siłą 3 bez limitu tur**, nakładany, gdy MG rozpocznie walkę. Postać
+  zdejmuje go Wyzwoleniem albo ręcznie. Walka rozpoczęta bez MG albo dołączenie w trakcie walki efektu nie dają.
+  Gdzie zmienić: `efektParalizu` w `module/rules/skrypty.mjs`, `#paralizBojowy` w `module/walka/walka.mjs`.
+- **Litania Słusznej Odpowiedzi: „Atak” to atrybut i umiejętność ataku** (u bestii Siła, Zręczność i modyfikator),
+  podniesione do Obrony z użytą Zasłoną; pozostałe premie okna ataku dochodzą ponad to. Działa do następnej tury
+  użytkownika. Inna możliwość: wyrównać do Obrony całą pulę ze wszystkimi premiami. Gdzie zmienić: wiersz
+  `slusznaOdpowiedz` w `wierszeAtaku` (`module/walka/atak.mjs`), `atakDoObrony` w `module/rules/skrypty.mjs`.
+- **Dwugłos: wiersz „podwójny strzał” w oknie ataku, domyślnie niezaznaczony.** Po zaznaczeniu dodaje Obrażenia broni
+  (drugi pocisk) i bierze o jedną Akcję więcej na drugie Przeładowanie. Dopisano `wymaganaSila: 4` jak u innych
+  Białych Łuków. Gdzie zmienić: `wierszeAtaku` i `atakuj` w `module/walka/atak.mjs`, `content/bron/artefakty/dwuglos.md`.
+- **Stróżyciel: Parowanie liczy się z bronią w ręku**, bo system nie wie, którą bronią postać parowała. Premia
+  z Parowania trwa do początku następnej tury postaci; nowe Parowanie zastępuje poprzednie, nie sumuje się. Obrona
+  sojusznika ostrzega, gdy cel stoi dalej niż zasięg Stróżyciela. Gdzie zmienić: `efektParowaniaStrozyciela`
+  i `premiaParowaniaStrozyciela` w `module/rules/bron.mjs`, `parowanieStrozyciela` w `module/walka/atak.mjs`.
+- **Pierwszy i Ostatni: „Nałóż” obniża wynik Inicjatywy w trackerze o 1 i o 1 za każde Wzmocnienie**, a tracker
+  sam ustawia nową kolejność, także w bieżącej rundzie. „Cofnij” nałożenia Inicjatywy nie przywraca. Gdzie zmienić:
+  `inicjatywaPoObnizeniu` w `module/rules/inicjatywa.mjs`, `obnizInicjatywe` w `module/walka/efekty-czasowe.mjs`.

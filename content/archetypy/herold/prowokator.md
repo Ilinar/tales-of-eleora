@@ -85,7 +85,7 @@ Nietrafione Ataki przeciwników pod wpływem twoich Okrzyków prowokują twój A
 
 Otrzymujesz dodatkową kostkę Obrony za każdy twój Okrzyk na przeciwniku.
 
-*W Foundry: okno Uniku i Parowania ma pozycję „Rozegranie”, a każdy twój Okrzyk na atakującym daje w niej 1 kość. Gdy bronisz się z karty jego ataku, okno samo wpisuje, ile twoich Okrzyków na nim działa. W innym oknie obrony wpisz tę liczbę sam.*
+*W Foundry: okno Uniku i Parowania ma pozycję „Rozegranie”, a każdy twój Okrzyk na atakującym daje w niej 1 kość. Gdy bronisz się z karty jego ataku, okno samo wpisuje, ile twoich Okrzyków na nim działa. W oknie obrony otwartym z karty postaci w walce liczy Okrzyki na postaci, której tura właśnie trwa; poza walką wpisz tę liczbę sam.*
 
 ## Poziom 5 – Gotowość
 
