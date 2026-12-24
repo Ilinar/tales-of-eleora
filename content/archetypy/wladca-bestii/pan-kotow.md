@@ -90,7 +90,7 @@ Gdy używasz akcji Ruch, możesz wykonać Podstawowy Ruch również swoim Kocim 
 
 Gdy przeciwnik traci przytomność po ataku twoim bądź twojego Towarzysza, możesz natychmiast wykonać reakcję Skoku lub odskoczyć na jedno z pól sąsiadujących z tobą – jeśli znajdujesz się w zasięgu Podstawowego Ruchu swojego Kociego Towarzysza.
 
-*W Foundry: gdy przeciwnik straci przytomność od obrażeń zadanych z karty ataku twojego albo twojego Towarzysza, czat przypomina o tej zdolności. Zasięgu Ruchu system nie sprawdza. Użyj przycisku „Skok” albo przesuń żeton sam.*
+*W Foundry: gdy przeciwnik straci przytomność od obrażeń zadanych z karty ataku twojego albo twojego Towarzysza, czat przypomina o tej zdolności i pisze, czy stoisz w zasięgu Ruchu najbliższego Kociego Towarzysza (żetony na bieżącej scenie). Użyj przycisku „Skok” albo przesuń żeton sam.*
 
 ## Poziom 7 – Kocia Flanka
 

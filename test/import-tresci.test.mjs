@@ -152,7 +152,7 @@ test("pole czasowy w pliku: błędy po polsku", () => {
   assert.throws(() => plik({ stany: [{ stan: "szal", tury: 2 }] }), /ma tylko krwawienie/);
   assert.throws(() => plik({ efekty: [{ pula: "ataki" }] }), /czasowy: efekty, pozycja 1/);
   assert.throws(() => plik({ tury: -1, stany: [{ stan: "szal" }] }), /tury/);
-  assert.throws(() => plik({ tury: 2 }), /podaj „efekty”, „stany”, „obrazenia” albo „zdejmij”/);
+  assert.throws(() => plik({ tury: 2 }), /podaj „efekty”, „stany”, „obrazenia”, „zdejmij” albo „podnies”/);
   assert.throws(() => plik({ czas: 2 }), /nieznane pole „czas”/);
 });
 
@@ -180,6 +180,16 @@ test("pole czasowy: zdejmowanie stanów, trwanie, leczenie rodzajów i wybór at
   assert.match(p.tresc, /trwaDo: walka/);
   assert.match(p.tresc, /trwaZeStanem: podpalenie/);
   assert.match(p.tresc, /zdejmij:\n {4}- stan: krwawienie\n {4}- stan: zmrozenie\n {6}poziom: 2\n/);
+  // Siła Unieruchomienia w stanie i podnoszenie stanów: plik → wpis → plik bez zmian; złe użycie daje błąd po polsku.
+  const sila = plik({ tury: 0, stany: [{ stan: "unieruchomienie", sila: 2, silaRosnie: 2, silaDodaj: true }],
+    podnies: [{ stan: "posiadane" }, { stan: "posiadane", poziom: 1, rosnie: true }] });
+  assert.deepEqual(sila.system.czasowy.podnies, [{ stan: "posiadane", poziom: 1 }, { stan: "posiadane", poziom: 1, rosnie: true }]);
+  const ps = przedmiotNaPlik(daneEksportu([sila]).wpisy[0]);
+  assert.deepEqual(doPorownania(dokument("receptury/x.md", rozbierz(ps.tresc))), doPorownania(sila));
+  assert.throws(() => plik({ stany: [{ stan: "oslabienie", sila: 2 }] }), /„sila” działa tylko przy stanie unieruchomienie/);
+  assert.throws(() => plik({ stany: [{ stan: "unieruchomienie", sila: 2, silaUnieruchomienia: "opis" }] }), /nie oba/);
+  assert.throws(() => plik({ podnies: [{ stan: "wszystkie" }] }), /podnies, pozycja 1: nieznany stan/);
+  assert.equal(plik({ obrazenia: [{ typ: "utrataKoncentracji", wartosc: 1 }] }).system.czasowy.obrazenia[0].typ, "utrataKoncentracji");
 });
 
 test("efekt nakładany na cel na poziomie archetypu i typu: z pliku do zdolności i z powrotem", () => {

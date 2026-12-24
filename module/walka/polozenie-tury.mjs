@@ -8,9 +8,9 @@
  * - Lęk przed rodzajem broni i typem Bestii: początek tury obok takiego przeciwnika daje kartę z przypomnieniem
  *   o Odskoku (rodzaj albo typ w nawiasie w nazwie atutu, wpisany przy dodaniu atutu do postaci).
  */
-import { SYSTEM_ID, RODZAJE_BRONI } from "../config.mjs";
+import { SYSTEM_ID, RODZAJE_BRONI, RODZAJE_RECEPTUR } from "../config.mjs";
 import { sasiaduja, wyborZNazwy, pasujeWybor } from "../rules/polozenie.mjs";
-import { siatkaSceny, prostokat, wrogieNaScenie, podZaklecieUmyslu } from "./polozenie.mjs";
+import { siatkaSceny, prostokat, wrogieNaScenie, podZaklecieUmyslu, zetonAktora } from "./polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 
 const F = (k, d) => game.i18n.format(k, d);
@@ -28,6 +28,10 @@ function zetonISiatka(combatant) {
 
 /** Przeciwnicy stojący obok żetonu (dokumenty). */
 const wrogowieObok = ({ zeton, siatka, Z }) => wrogieNaScenie(zeton).filter(t => sasiaduja(Z, prostokat(t, siatka), siatka));
+
+/** Lęk przed Alchemią: nazwy do porównania z wyborem (nazwa receptury, jej rodzaj i folder, np. „Petardy”). */
+export const nazwyPreparatu = receptura => [receptura.name, RODZAJE_RECEPTUR[receptura.system.rodzaj]?.nazwaFolderu ?? "",
+  RODZAJE_RECEPTUR[receptura.system.rodzaj] ? game.i18n.localize(RODZAJE_RECEPTUR[receptura.system.rodzaj].etykieta) : ""].filter(Boolean);
 
 /** Nazwy broni przeciwnika do porównania z wyborem: nazwy założonych broni i etykiety ich rodzajów. */
 function nazwyBroni(aktor) {
@@ -71,4 +75,44 @@ export async function koniecTuryPolozenia(combatant) {
   if (!m) return;
   if (!wrogowieObok(m).length) await aktor.setFlag(SYSTEM_ID, FLAGA_BEZ_PRZECIWNIKA, true);
   else if (aktor.getFlag(SYSTEM_ID, FLAGA_BEZ_PRZECIWNIKA) !== undefined) await aktor.unsetFlag(SYSTEM_ID, FLAGA_BEZ_PRZECIWNIKA);
+}
+
+/**
+ * Lęk przed Magią i Lęk przed Alchemią: postacie stojące obok żetonu `aktor` albo obok żetonów `miejsca` (uuid żetonów
+ * celów rzutu preparatem), które mają skrypt `skrypt` z wyborem w nawiasie nazwy atutu pasującym do którejś z `nazwy`.
+ * Czat przypomina każdej z nich o Ucieczce. Liczy z bieżącej sceny klienta, który używa magii albo preparatu (to on
+ * wysyła kartę); bez mapy albo na heksach nic nie robi. Ta sama para (bojący się i sprawca) dostaje przypomnienie
+ * najwyżej raz na LEK_PRZERWA_MS, bo każde Słowo formuły Arkanów to osobna Inkantacja.
+ * @param {Actor} aktor  kto wyzwala magię albo używa preparatu
+ * @param {"lekPrzedMagia"|"lekPrzedAlchemia"} skrypt
+ * @param {string[]} nazwy  nazwy rodzaju magii albo preparatu do porównania z wyborem
+ * @param {{miejsca?: string[], co?: string, bezSiebie?: boolean}} [o]  `co`: nazwa zaklęcia albo preparatu do wiadomości;
+ *   `bezSiebie`: liczą się tylko `miejsca` (preparat rzucony w cele), nie pole tego, kto go używa
+ */
+const LEK_PRZERWA_MS = 60_000;
+const ostatnieLeki = new Map();
+
+export async function przypomnijLek(aktor, skrypt, nazwy, { miejsca = [], co = "", bezSiebie = false } = {}) {
+  try {
+    const siatka = siatkaSceny();
+    if (!siatka || siatka.typ === "heks" || !canvas?.scene) return;
+    const moj = bezSiebie ? null : zetonAktora(aktor)?.document ?? null;
+    const zrodla = [moj, ...miejsca.map(u => fromUuidSync(u, { strict: false })).filter(d => d?.parent === canvas.scene)].filter(Boolean);
+    if (!zrodla.length) return;
+    const P = zrodla.map(d => ({ id: d.id, R: prostokat(d, siatka) }));
+    for (const t of canvas.scene.tokens) {
+      const a = t.actor;
+      if (!a || a === aktor || t.hidden || a.maStan?.("nieprzytomnosc")) continue;
+      const lek = (a.system.skrypty ?? []).find(s => s.skrypt === skrypt && pasujeWybor(wyborZNazwy(s.zrodlo), nazwy));
+      if (!lek) continue;
+      const R = prostokat(t, siatka);
+      if (!P.some(p => p.id !== t.id && sasiaduja(R, p.R, siatka))) continue;
+      const klucz = `${skrypt}|${t.uuid}|${aktor.uuid}`;
+      if (Date.now() - (ostatnieLeki.get(klucz) ?? 0) < LEK_PRZERWA_MS) continue;
+      ostatnieLeki.set(klucz, Date.now());
+      await naCzat(`<p>${e(F("EL.Polozenie.lekUcieczka", { kto: t.name, sprawca: aktor.name, co: co || nazwy[0] || "", zrodlo: lek.zrodlo }))}</p>`, { aktor: a });
+    }
+  } catch (err) {
+    console.error(`${SYSTEM_ID} | Lęk przed Magią albo Alchemią`, err);
+  }
 }

@@ -1010,3 +1010,40 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 181. **Dominacja Ciała**: jak długo trwa? Przyjęte: bez czasu, zdejmuje ją gracz.
 182. **Negatywna Przypadłość**: czy to każdy stan poza Inspiracją, czy krótsza lista? Przyjęte: każdy stan poza Inspiracją.
 183. **Napar ze Słonego Czystka**: czy zdejmuje także efekty maści i oliw, czy tylko mikstur? Przyjęte: tylko mikstur.
+
+## Liczenie: położenie
+
+184. **Garłacz**: czy przed atakiem obszarowym nie da się też Uciekać ani łączyć obron? Przyjęte: system ostrzega przy
+     Uniku i Parowaniu, niczego nie blokuje.
+185. **Błyskawica z Na Przestrzał**: czy obrażenia na linii się sumują? Przyjęte: liczy się większa wartość.
+186. **Rogi (Dotknięty Mgłą)**: czy liczą się metry tylko przed atakiem, czy cała droga w turze? Przyjęte: cała droga
+     w turze.
+187. **Lęk przed Magią**: czy dotyczy też zwykłych zaklęć z karty i postaci każdej strony? Przyjęte: tylko formuł
+     (Inkantacji), postaci każdej strony.
+188. **Daleki Zasięg** (Kolczeń Leśny): czy to ta sama cecha, którą opis nazywa „Zasięg”? Przyjęte: +1 m zasięgu wręcz.
+189. **Bezpieczeństwo i Taktyka Obronna**: czy efekt znika od razu, gdy sojusznik odejdzie? Przyjęte: tak.
+190. **Stożek Jadu (Bazyliszek)**: jakiego rodzaju są 2 obrażenia i czy dochodzą do nich Przebicia? Przyjęte: Fizyczne,
+     Przebicia dochodzą.
+191. **W Niebo (Sokolnik)**: jak długo ptak zostaje w powietrzu? Przyjęte: do początku następnej tury właściciela albo do
+     Komendy Pikuj.
+192. **Zniknięcie (Wargin)**: „o 3 metry od najbliższego przeciwnika” to dokładnie 3 m czy co najmniej 3 m? Przyjęte: co
+     najmniej 3 m.
+193. **Pętla**: czy 3 pola obok przeciwnika liczą się z kilku ruchów w jednej turze? Przyjęte: z jednego ruchu.
+194. **Rozładowanie Radości bez Duchowego wsparcia**: czy zasięg to 3 m? Przyjęte: 3 m.
+
+## Liczenie: odporność, Siła Unieruchomienia i inne efekty
+
+195. **Lojalność i Zemsta**: czy „Osłona” to Odporność? Przyjęte: tak.
+196. **Maść ze Śluzu Salamandry Ognistej i Nadzieja Żaka**: jak długo działają? Przyjęte: do usunięcia.
+197. **Litania Lotu Raroga**: czy odporność na „negatywne efekty” obejmuje tylko stany, czy też obrażenia i kary?
+     Przyjęte: tylko stany.
+198. **Siła Unieruchomienia**: czy wyzwolenie to test Zwinności z Trudnością równą Sile? Przyjęte: tak; test Hartu bez
+     zmian.
+199. **Siła Unieruchomienia spada do 0**: czy cel jest wolny? Przyjęte: tak.
+200. **Kilka źródeł Unieruchomienia naraz**: czy liczy się najwyższa Siła? Przyjęte: tak.
+201. **Siła bez podanej liczby**: czy to Siła unieruchamiającego z chwili nałożenia? Przyjęte: tak.
+202. **Animusz**: czy premia do obrażeń zaklęć działa na każde zaklęcie i czy Wzmocnienie ją mnoży? Przyjęte: działa przy
+     zaklęciach z przyciskiem „Nałóż”, Wzmocnienie mnoży.
+203. **Stróżu Niebios, Niespodziewany**: czy premia do Sterowania działa na każdy test Sterowania? Przyjęte: tak.
+204. **Niepojęty Majestacie**: kiedy wraca utracona Koncentracja? Przyjęte: nie wraca sama.
+205. **Litania Pękniętej Ziemi**: jak długo trwa? Przyjęte: do następnej tury używającego.

@@ -106,6 +106,8 @@ function efektDoPliku(e, { cecha = false } = {}) {
   }
   if (rodzaj === "poteznyAtak" && e.cel === "pelnaSila" && e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
   if (rodzaj === "bron" && e.rodzajBroni) w.rodzajBroni = e.rodzajBroni;
+  // Działanie broni i stan po trafieniu tylko przy broni o tej nazwie (Dotknięty Mgłą: Rogi).
+  if (["bron", "stan"].includes(rodzaj) && e.nazwaBroni) w.nazwaBroni = e.nazwaBroni;
   // Czyste Cięcia: za ile Przebić jeden raz (1 to domyślne, więc bez pola).
   if (rodzaj === "bron" && e.cel === "penetracjaPrzebic" && e.coIlePrzebic > 1) w.coIlePrzebic = e.coIlePrzebic;
   // Zasięg broni białej tylko dla broni tego rodzaju (Ciężka Kawaleria).
@@ -153,7 +155,10 @@ function czasowyDoPliku(c, domyslny = "turaCelu") {
   if ((c.coIle ?? 1) !== 1) w.coIle = c.coIle;
   if (c.efekty?.length) w.efekty = c.efekty.map(e => efektDoPliku(e));
   if (c.stany?.length) w.stany = c.stany.map(s => ({ stan: s.stan, poziom: s.poziom, ...(s.stan === "krwawienie" && { tury: s.tury }), ...(s.rosnie && { rosnie: true }),
-    ...(s.stan === "unieruchomienie" && s.silaUnieruchomienia && { silaUnieruchomienia: s.silaUnieruchomienia }) }));
+    ...(s.stan === "unieruchomienie" && s.silaUnieruchomienia && { silaUnieruchomienia: s.silaUnieruchomienia }),
+    // Siła Unieruchomienia zapisana w stanie: liczba, wzrost za „Ile razy” i dodawanie do istniejącego stanu.
+    ...(s.stan === "unieruchomienie" && s.sila > 0 && { sila: s.sila }), ...(s.stan === "unieruchomienie" && s.silaRosnie > 0 && { silaRosnie: s.silaRosnie }),
+    ...(s.stan === "unieruchomienie" && s.silaDodaj && { silaDodaj: true }) }));
   if (c.obrazenia?.length) w.obrazenia = c.obrazenia.map(o => ({ typ: o.typ, wartosc: o.wartosc, ...(o.rosnie && { rosnie: true }), ...(o.nieuniknione && { nieuniknione: true }) }));
   // Jednorazowy znacznik, powtórne „Nałóż” i efekt bez liczb (rules/znaczniki.mjs).
   if (c.jednorazowy) w.jednorazowy = c.jednorazowy;
@@ -161,6 +166,8 @@ function czasowyDoPliku(c, domyslny = "turaCelu") {
   if (c.znacznik) w.znacznik = true;
   // Zdejmowanie stanów przy nałożeniu i czas trwania do końca zaklęcia, walki albo stanu (rules/efekty-rodzaje.mjs).
   if (c.zdejmij?.length) w.zdejmij = c.zdejmij.map(z => ({ stan: z.stan, ...(z.poziom && { poziom: z.poziom }), ...(z.rosnie && { rosnie: true }) }));
+  // Podniesienie poziomów stanów celu (Przeklinający Wrogów).
+  if (c.podnies?.length) w.podnies = c.podnies.map(z => ({ stan: z.stan, poziom: z.poziom, ...(z.rosnie && { rosnie: true }) }));
   if (c.trwaDo) w.trwaDo = c.trwaDo;
   if (c.trwaZeStanem) w.trwaZeStanem = c.trwaZeStanem;
   return w;

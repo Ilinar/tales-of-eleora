@@ -5,6 +5,7 @@
  * Obliczenia: rules/skrypty.mjs.
  */
 import { IKONY_PRZEDMIOTOW, PREPARATY_ATUTOW, RODZAJE_RECEPTUR, OBSZAR_PREPARATU } from "../config.mjs";
+import { przypomnijLek, nazwyPreparatu } from "./polozenie-tury.mjs";
 import { preparatyPostaci, preparatyObroncy } from "../rules/skrypty.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
@@ -125,6 +126,8 @@ export async function uzyjReceptury(aktor, z, { koszt = "reakcja", szybki = fals
   if (receptura.system.rodzaj === "trucizna") return truciznaNaBron(aktor, receptura, { koszt, szybki, zrodlo: z.nazwa });
   if (koszt === "akcja") await aktor.uzyjAkcji();
   else if (koszt === "reakcja") await aktor.uzyjReakcji();
+  // Lęk przed Alchemią: preparat użyty na polu postaci, więc przypomnienie dla tych, którzy stoją obok niej.
+  await przypomnijLek(aktor, "lekPrzedAlchemia", nazwyPreparatu(receptura), { co: receptura.name });
   // Sztuki przy sobie: 0 znaczy, że postać ich nie liczy (śledzi, nie blokuje), więc nic nie ubywa.
   const ilosc = receptura.system.ilosc ?? 0;
   if (ilosc > 0) await receptura.update({ "system.ilosc": ilosc - 1 });
@@ -251,6 +254,8 @@ export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z =
   const nazwa = z?.nazwa ? `${z.nazwa}: ${receptura.name}` : receptura.name;
   const k8 = await new Roll("1d8").evaluate();
   const cele = [...game.user.targets].filter(t => t.actor && t.actor !== aktor);
+  // Lęk przed Alchemią: preparat rzucony w cele pada przy nich (rzut w miejsce: obszar kładzie się później, bez przypomnienia).
+  if (cele.length) await przypomnijLek(aktor, "lekPrzedAlchemia", nazwyPreparatu(receptura), { miejsca: cele.map(t => t.document.uuid), co: receptura.name, bezSiebie: true });
 
   // Przyciski „Nałóż”: efekt receptury, zdolności Piromana przy Oliwie, Zaskoczenie ze Zmyłki.
   const naCele = cele.map(t => ({ aktor: t.actor.uuid, nazwa: t.name }));

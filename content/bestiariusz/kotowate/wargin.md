@@ -66,10 +66,11 @@ cechy:
   - nazwa: Zniknięcie
     rodzaj: bojowa
     img: icons/svg/aura.svg
+    skrypt: znikniecie
     opis: |-
       Jeśli twój skok zakończył się na polu znajdującym się o 3 metry od najbliższego przeciwnika, możesz natychmiast wykonać test Ukrywania, aby zniknąć z oczu przeciwnikom.
 
-      *W Foundry: system tego nie liczy. Odległość od przeciwników sprawdzasz sam, a test Ukrywania wykonujesz z karty.*
+      *W Foundry: po akcji Skoku z listy akcji pierwszy ruch żetonu w tej turze, zakończony co najmniej 3 m od najbliższego przeciwnika, daje w czacie przypomnienie o teście Ukrywania (żetony na mapie, w walce). Test wykonujesz z karty.*
   - nazwa: Skok
     rodzaj: akcja
     kosztAkcji: reakcja

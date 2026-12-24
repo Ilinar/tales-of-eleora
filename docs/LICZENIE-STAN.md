@@ -16,7 +16,7 @@ Gdy pozycja jednak zostaje opisem, przenieś ją do części „Zostaje opisem�
 `docs/DO-DECYZJI.md`, a pytania o zasady do `docs/PYTANIA-DO-AUTORA.md`.
 
 Jedna zdolność może stać w dwóch partiach, gdy jej dopisek ma dwie luki (na przykład Klucznik w 2.4 i 2.5, Srebrny
-Księżyc w 2.2 i 2.5, Błyskawica w 2.1 i 2.5). Paraliż Bojowy z 2.5 czeka na Siłę Unieruchomienia z 4.4.
+Księżyc w 2.2 i 2.5, Błyskawica w 2.1 i 2.5). Paraliż Bojowy z 2.5 może już korzystać z Siły Unieruchomienia zapisanej w stanie (4.4).
 
 Pozycje, przy których rodzaj pracy nie jest pewny:
 
@@ -48,10 +48,10 @@ Pozycje, przy których rodzaj pracy nie jest pewny:
 - [x] Przegląd etapu 3
 - [x] Etap 4.1: efekt podnosi albo obniża poziom atrybutu (E)
 - [x] Etap 4.2: efekt zdejmuje stan, leczy albo zmniejsza Zatrucie (E)
-- [ ] Etap 4.3: odporność na stan przez pewien czas (E)
-- [ ] Etap 4.4: Siła Unieruchomienia zapisana w stanie (E)
-- [ ] Etap 4.5: Koncentracja jako efekt (E)
-- [ ] Etap 4.6: inne rodzaje efektów (E)
+- [x] Etap 4.3: odporność na stan przez pewien czas (E)
+- [x] Etap 4.4: Siła Unieruchomienia zapisana w stanie (E)
+- [x] Etap 4.5: Koncentracja jako efekt (E)
+- [x] Etap 4.6: inne rodzaje efektów (E)
 - [ ] Przegląd etapu 4
 
 ## Pozycje według partii
@@ -187,12 +187,11 @@ Zasada dla całego etapu: system sprawdza warunek i proponuje przycisk albo zazn
 Narzędzia są w `module/rules/polozenie.mjs` (`sasiaduja`, `metryMiedzy`, `wZasiegu`, `ileObok`, `naLinii`, `celeNaLinii`) i `module/walka/obszary.mjs` (`zetonWObszarze`, `zetonyWObszarze`).
 
 - [x] Alchemik/Cień, poziom 3 – Przyczajony w dymie (`content/archetypy/alchemik/cien.md`): gdy przeciwnik rusza się w obszarze Pyłu Cienia (`zetonWObszarze`), pokazać przycisk Ataku Okazyjnego.
-- [ ] Alchemik/Cień, poziom 4 – Niosący Pył (`content/archetypy/alchemik/cien.md`): po „Niosącym Pyle” sprawdzić, czy żeton stoi w Pyle, i przesunąć obszar o 3 m razem z żetonem.
 - [x] Alchemik/Mazari, droga Baran, poziom 5 – Z główki (`content/archetypy/alchemik/mazari.md`): sprawdzić z przebytych metrów i celu obok, czy był to atak po Szarży, i zaznaczyć pozycję w oknie.
 - [x] Alchemik/Mazari, droga Baran, poziom 7 – Rogi (`content/archetypy/alchemik/mazari.md`): sprawdzić z metrów w turze (`metryTura`), czy atak idzie po Szarży, i zaznaczyć „Rogi (Baran)”.
 - [x] Alchemik/Mazari, droga Sokół, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): gdy działa mikstura, nie dodawać kary za zasłoniętego przeciwnika w oknie ataku.
 - [x] Alchemik/Mazari, droga Sokół, poziom 5 – Pikujący Sokół (`content/archetypy/alchemik/mazari.md`): sprawdzić drugi atak dystansowy w turze (`atakTura`) i cel w zasięgu broni białej, potem podsunąć „Pikujący Sokół”.
-- [ ] Czarownik/Mnich, poziom 7 – Duchowe wsparcie (`content/archetypy/czarownik/mnich.md`): sprawdzić zasięg 10 m Rozładowania (`metryMiedzy`) i ostrzec przy celu dalej.
+- [x] Czarownik/Mnich, poziom 7 – Duchowe wsparcie (`content/archetypy/czarownik/mnich.md`): sprawdzić zasięg 10 m Rozładowania (`metryMiedzy`) i ostrzec przy celu dalej.
 - [ ] Czarownik/Bard, poziom 9 – Dźwięk Emocji (`content/archetypy/czarownik/bard.md`): przy „Nałóż” z Wyładowania sama zwiększyć „Ile razy” o 1 dla postaci sąsiadujących z Bardem.
 - [ ] Czarownik/Mnich, poziom 3 – Radosna Ofiara (`content/archetypy/czarownik/mnich.md`): przy „Nałóż” z Wyładowania wybrać sama tylko sojuszników spośród celów i postaci w obszarze.
 - [ ] Guślarz/Szeptun, poziom 6 – Zdradzieckie Podszepty (`content/archetypy/guslarz/szeptun.md`): liczyć Flankę i Osaczenie także od postaci pod wpływem Szeptów, które stoją obok celu.
@@ -203,62 +202,62 @@ Narzędzia są w `module/rules/polozenie.mjs` (`sasiaduja`, `metryMiedzy`, `wZas
 - [x] Łotr/Rzezimieszek, poziom 5 – Znienacka (`content/archetypy/lotr/rzezimieszek.md`): sprawdzić, gdzie skończył się ruch (obok przeciwnika), i podsunąć Atak Okazyjny.
 - [x] Mag/Róża Cieni, poziom 7 – Smycz (`content/archetypy/mag/roza-cieni.md`): na początku tury sprawdzić, czy Róża stoi obok postaci z jej Zaklęciem Umysłu, i zapisać `przygotowanie`.
 - [x] Mag/Róża Cieni, poziom 8 – Niewinność (`content/archetypy/mag/roza-cieni.md`): w oknie ataku na Różę ostrzec, gdy sąsiaduje ona z postacią pod jej Zaklęciem Umysłu.
-- [ ] Mag/Szarzy Magowie, poziom 3 – Przerażające Wizje (`content/archetypy/mag/szarzy-magowie.md`): zaznaczyć jako cele postacie w obszarze Iluzji (`zetonyWObszarze`) i przypomnieć im o Ucieczce.
-- [ ] Mag/Szarzy Magowie, poziom 9 – Koszmar (`content/archetypy/mag/szarzy-magowie.md`): zaznaczyć wszystkich przeciwników w obszarze Iluzji i dać przycisk Ucieczki na karcie.
-- [ ] Strzelec/Snajper, poziom 5 – Idealny Moment (`content/archetypy/strzelec/snajper.md`): sprawdzić zasięg broni, przeładowanie i liczbę znaczników Celowania przed „Idealnym Momentem”.
+- [x] Mag/Szarzy Magowie, poziom 3 – Przerażające Wizje (`content/archetypy/mag/szarzy-magowie.md`): zaznaczyć jako cele postacie w obszarze Iluzji (`zetonyWObszarze`) i przypomnieć im o Ucieczce.
+- [x] Mag/Szarzy Magowie, poziom 9 – Koszmar (`content/archetypy/mag/szarzy-magowie.md`): zaznaczyć wszystkich przeciwników w obszarze Iluzji i dać przycisk Ucieczki na karcie.
+- [x] Strzelec/Snajper, poziom 5 – Idealny Moment (`content/archetypy/strzelec/snajper.md`): sprawdzić zasięg broni, przeładowanie i liczbę znaczników Celowania przed „Idealnym Momentem”.
 - [x] Strzelec/Snajper, poziom 8 – Na Wylot (`content/archetypy/strzelec/snajper.md`): sprawdzić, czy atak nie jest Zasłonięty, z linii strzału między żetonami.
 - [x] Strzelec/Strzelec Wyborowy, poziom 2 – Odpowiedz strzałem! (`content/archetypy/strzelec/strzelec-wyborowy.md`): sprawdzić, czy Oznaczony przeciwnik jest w zasięgu broni (`wZasiegu`), zanim pokaże przycisk Ataku Okazyjnego.
 - [x] Strzelec/Strzelec Wyborowy, poziom 5 – Walnięcie Kolbą (`content/archetypy/strzelec/strzelec-wyborowy.md`): sprawdzić, czy przeciwnik sąsiaduje, i ustawić obrażenia jako Ogłuszające.
 - [x] Strzelec/Zwiadowca, poziom 3 – Dobijający strzał (`content/archetypy/strzelec/zwiadowca.md`): sprawdzić zasięg broni do trafionego przeciwnika, zanim pokaże przycisk Ataku Okazyjnego.
-- [ ] Władca Bestii/Mistrz Stada, poziom 4 – Taktyka Obronna (`content/archetypy/wladca-bestii/mistrz-stada.md`): na początku tury zdjąć premię „Broń się” towarzyszowi, który odszedł od chronionego.
-- [ ] Władca Bestii/Pan Kotów, poziom 6 – Znikające (`content/archetypy/wladca-bestii/pan-kotow.md`): sprawdzić zasięg Ruchu do miejsca skoku i ostrzec, gdy jest za daleko.
+- [x] Władca Bestii/Mistrz Stada, poziom 4 – Taktyka Obronna (`content/archetypy/wladca-bestii/mistrz-stada.md`): na początku tury zdjąć premię „Broń się” towarzyszowi, który odszedł od chronionego.
+- [x] Władca Bestii/Pan Kotów, poziom 6 – Znikające (`content/archetypy/wladca-bestii/pan-kotow.md`): sprawdzić zasięg Ruchu do miejsca skoku i ostrzec, gdy jest za daleko.
 - [x] Władca Bestii/Psubrat, poziom 4 – Karcenie (`content/archetypy/wladca-bestii/psubrat.md`): sprawdzić zasięg broni do atakującego, zanim pokaże przycisk Ataku Okazyjnego.
 - [x] Władca Bestii/Psubrat, poziom 8 – Przygotowany Atak (`content/archetypy/wladca-bestii/psubrat.md`): sprawdzić zasięg broni do trafionego przeciwnika, zanim pokaże przycisk Ataku Okazyjnego.
-- [ ] Władca Bestii/Sokolnik, poziom 2 – W Niebo (`content/archetypy/wladca-bestii/sokolnik.md`): sprawdzić zasięg ataków Sokoła po „W Niebo” (`metryMiedzy`).
+- [x] Władca Bestii/Sokolnik, poziom 2 – W Niebo (`content/archetypy/wladca-bestii/sokolnik.md`): sprawdzić zasięg ataków Sokoła po „W Niebo” (`metryMiedzy`).
 - [x] Władca Bestii/Treser, poziom 8 – Kontrola (`content/archetypy/wladca-bestii/treser.md`): sprawdzić warunki „Okazji!” z położenia żetonów i podsunąć przycisk tylko wtedy.
 - [x] Władca Bestii/Treser, poziom 9 – Trening Towarzysza (`content/archetypy/wladca-bestii/treser.md`): pokazać przycisk Ataku Okazyjnego tylko postaci, która stoi obok towarzysza.
 - [x] Wojownik/Fechmistrz, poziom 5 – Wypad (`content/archetypy/wojownik/fechmistrz.md`): liczyć zasięg Wojskowego Przygotowania z broni i znaczników Celowania tak jak przy ataku.
-- [ ] Wojownik/Obrońca, poziom 8 – Bezpieczeństwo (`content/archetypy/wojownik/obronca.md`): na początku tury zdjąć efekt Zasłony sojusznikowi, który odszedł z sąsiedniego pola.
+- [x] Wojownik/Obrońca, poziom 8 – Bezpieczeństwo (`content/archetypy/wojownik/obronca.md`): na początku tury zdjąć efekt Zasłony sojusznikowi, który odszedł z sąsiedniego pola.
 - [x] Archetyp Wojownik, poziom 2 – Wojskowe Przygotowanie (`content/archetypy/wojownik/_archetyp.md`): gdy po Przygotowaniu przeciwnik rusza się w zasięgu broni białej albo z niego wychodzi, podsunąć Atak Okazyjny.
 - [x] Archetyp Wojownik, poziom 10 – Mistrz Wojny (`content/archetypy/wojownik/_archetyp.md`): sprawdzić, czy wskazany przeciwnik jest w zasięgu broni (`wZasiegu`), i ostrzec, gdy nie jest.
 - [x] Strzelec/Łowca, poziom 3 – Postawa Strzelecka (`content/archetypy/strzelec/lowca.md`): gdy po Przygotowaniu Oznaczony przeciwnik rusza się w zasięgu przeładowanej broni, podsunąć Atak Okazyjny.
 - [x] Atut – Bezpieczna Opoka (`content/atuty/bezpieczna-opoka.md`): zaznaczyć tyle pozycji „Bezpieczna Opoka”, ile jest par sojuszników sąsiadujących z rzucającym (`ileObok`).
 - [x] Atut – Sprawność Bojowa: Szeroki Zamach (`content/atuty/sprawnosc-bojowa-szeroki-zamach.md`): sprawdzić, czy drugi cel Zamachu stoi w zasięgu i obok pierwszego.
 - [x] Atut – Sprawność Bojowa: Potężny Zamach (`content/atuty/sprawnosc-bojowa-potezny-zamach.md`): sprawdzić zasięg do celów Zamachu z położenia żetonów.
-- [ ] Atut – Lęk przed Alchemią (`content/atuty/lek-przed-alchemia.md`): gdy obok postaci ktoś użyje preparatu wybranego rodzaju, przypomnieć w czacie o Ucieczce.
-- [ ] Atut – Lęk przed Magią (`content/atuty/lek-przed-magia.md`): gdy obok postaci ktoś wyzwoli wybraną Magię, przypomnieć w czacie o Ucieczce.
+- [x] Atut – Lęk przed Alchemią (`content/atuty/lek-przed-alchemia.md`): gdy obok postaci ktoś użyje preparatu wybranego rodzaju, przypomnieć w czacie o Ucieczce.
+- [x] Atut – Lęk przed Magią (`content/atuty/lek-przed-magia.md`): gdy obok postaci ktoś wyzwoli wybraną Magię, przypomnieć w czacie o Ucieczce.
 - [x] Atut – Lęk przed rodzajem broni (`content/atuty/lek-przed-rodzajem-broni.md`): na początku tury sprawdzić, czy obok stoi przeciwnik z wybraną bronią, i przypomnieć o Odskoku.
 - [x] Atut – Lęk przed typem Bestii (`content/atuty/lek-przed-typem-bestii.md`): na początku tury sprawdzić, czy obok stoi Bestia wybranego typu, i przypomnieć o Odskoku.
-- [ ] Atut – Wyczulone Zmysły (`content/atuty/wyczulone-zmysly.md`): gdy postać jest Oślepiona, ostrzec przy ataku na cel poza sąsiednim polem i liczyć atak z dalszego pola jak z Zaskoczenia.
+- [x] Atut – Wyczulone Zmysły (`content/atuty/wyczulone-zmysly.md`): gdy postać jest Oślepiona, ostrzec przy ataku na cel poza sąsiednim polem i liczyć atak z dalszego pola jak z Zaskoczenia.
 - [x] Atut – Okrążenie (`content/atuty/szkoly-fechtunku/okrazenie.md`): zaznaczyć „Flankę” z położenia żetonów także na polach, które daje ta technika.
-- [ ] Atut – Pętla (`content/atuty/szkoly-fechtunku/petla.md`): sprawdzić zasięg do celu Pętli przed nałożeniem Unieruchomienia.
+- [x] Atut – Pętla (`content/atuty/szkoly-fechtunku/petla.md`): sprawdzić zasięg do celu Pętli przed nałożeniem Unieruchomienia.
 - [x] Atut – Szkoła Dzika (`content/atuty/szkoly-fechtunku/szkola-dzika.md`): wpisać w pozycję „Szkoła Dzika” metry przebyte w tej turze (`metryTura`).
 - [x] Atut – Szkoła Łasicy (`content/atuty/szkoly-fechtunku/szkola-lasicy.md`): na końcu tury sprawdzić, czy obok nie ma przeciwnika, i zaznaczać „Szkołę Łasicy” w oknie obrony.
 - [x] Atut – Postawa Czapli (`content/atuty/szkoly-fechtunku/postawa-czapli.md`): po Przygotowaniu włączyć przełącznik sama i wyłączać go po Ruchu albo na początku następnej tury.
 - [ ] Atut – Sprawność Bojowa: Język Ognia (`content/atuty/sprawnosc-bojowa-jezyk-ognia.md`): wyznaczyć linię strzału (`celeNaLinii`) i dać przycisk obrażeń z Więcej Prochu dla postaci na niej.
-- [ ] Atut – Dotknięty Mgłą: Rogi (`content/atuty/dotkniety-mgla-rogi.md`): wpisać przebyte metry w okno ataku Rogami i dać „Nałóż: Powalenie” po 4 metrach.
-- [ ] Atut – Niespodziewany wypad (`content/atuty/niespodziewany-wypad.md`): sprawdzić z przebytych metrów (co najmniej 2) warunek i zaznaczyć Zaskoczenie w oknie ataku.
+- [x] Atut – Dotknięty Mgłą: Rogi (`content/atuty/dotkniety-mgla-rogi.md`): wpisać przebyte metry w okno ataku Rogami i dać „Nałóż: Powalenie” po 4 metrach.
+- [x] Atut – Niespodziewany wypad (`content/atuty/niespodziewany-wypad.md`): sprawdzić z przebytych metrów (co najmniej 2) warunek i zaznaczyć Zaskoczenie w oknie ataku.
 - [x] Atut – Siła Mgły (`content/atuty/sila-mgly.md`): zaznaczać „Siłę Mgły”, gdy żeton stoi w obszarze Mgły na mapie.
 - [x] Pancerz – Kaczątko (`content/pancerze/kaczatko.md`): liczyć Osaczenie i sąsiadów z położenia żetonów zgodnie z opisem tarczy.
 - [x] Broń – Kosa (`content/bron/niezwykla/kosa.md`): zaznaczyć jako cele postacie na trzech polach przed atakującym.
-- [ ] Broń – Garłacz (`content/bron/garlacz.md`): zaznaczyć jako cele postacie w stożku i nie dawać im Uniku ani Parowania.
-- [ ] Broń – Błyskawica (`content/bron/artefakty/blyskawica.md`): wyznaczyć postacie na linii strzału (`celeNaLinii`) i dać przycisk „Zadaj” z 4 obrażeniami.
-- [ ] Przedmiot – Trofeum z Dzika (`content/przedmioty/trofeum-z-dzika.md`): sprawdzić długość Szarży z przebytych metrów i obniżyć wymóg zgodnie z trofeum.
+- [x] Broń – Garłacz (`content/bron/garlacz.md`): zaznaczyć jako cele postacie w stożku i nie dawać im Uniku ani Parowania.
+- [x] Broń – Błyskawica (`content/bron/artefakty/blyskawica.md`): wyznaczyć postacie na linii strzału (`celeNaLinii`) i dać przycisk „Zadaj” z 4 obrażeniami.
+- [x] Przedmiot – Trofeum z Dzika (`content/przedmioty/trofeum-z-dzika.md`): sprawdzić długość Szarży z przebytych metrów i obniżyć wymóg zgodnie z trofeum.
 - [ ] Dzika magia – Uderzenie Fali (`content/dzika-magia/strach/uderzenie-fali.md`): zaznaczyć postacie w stożku jako cele ataku.
 - [ ] Arkana – Jad Bazylisza (`content/arkana/projekcje-transformacji/jad-bazylisza.md`): zaznaczyć postacie w stożku Zionięcia jako cele i pilnować jednego użycia w turze.
 - [x] Dzika magia – Osamotnienie (`content/dzika-magia/smutek/osamotnienie.md`): w oknie ataku nie liczyć Flanki ani Osaczenia dla postaci w obszarze Emanacji.
 - [ ] Wiara – Litania Świętej Włóczni (`content/wiara/litanie-uswiecenia/litania-swietej-wloczni.md`): wybrać sama postacie na linii Włóczni jako cele.
-- [ ] Bestia – Damokosz, cecha Daleki Zasięg (`content/bestiariusz/gady/damokosz.md`): ostrzec w oknie ataku, gdy cel stoi poza Dalekim Zasięgiem bestii.
-- [ ] Bestia – Kolczeń Leśny, cecha Daleki Zasięg (`content/bestiariusz/gady/kolczen-lesny.md`): ostrzec w oknie ataku, gdy cel stoi poza zasięgiem z cechy Zasięg.
-- [ ] Bestia – Stalownik, cecha Daleki Zasięg (`content/bestiariusz/gady/stalownik.md`): ostrzec w oknie ataku, gdy cel stoi poza zasięgiem z cechy Zasięg.
-- [ ] Bestia – Turiańska Śmieszka, cecha Daleki Zasięg (`content/bestiariusz/gady/turianska-smieszka.md`): ostrzec w oknie ataku, gdy cel stoi poza zasięgiem z cechy Zasięg.
-- [ ] Bestia – Złocień Królewski, cecha Daleki Zasięg (`content/bestiariusz/gady/zlocien-krolewski.md`): ostrzec w oknie ataku, gdy cel stoi poza zasięgiem z cechy Zasięg.
-- [ ] Bestia – Żytnik, cecha Daleki Zasięg (`content/bestiariusz/gady/zytnik.md`): ostrzec w oknie ataku, gdy cel stoi poza zasięgiem z cechy Zasięg.
+- [x] Bestia – Damokosz, cecha Daleki Zasięg (`content/bestiariusz/gady/damokosz.md`): ostrzec w oknie ataku, gdy cel stoi poza Dalekim Zasięgiem bestii.
+- [x] Bestia – Kolczeń Leśny, cecha Daleki Zasięg (`content/bestiariusz/gady/kolczen-lesny.md`): ostrzec w oknie ataku, gdy cel stoi poza zasięgiem z cechy Zasięg.
+- [x] Bestia – Stalownik, cecha Daleki Zasięg (`content/bestiariusz/gady/stalownik.md`): ostrzec w oknie ataku, gdy cel stoi poza zasięgiem z cechy Zasięg.
+- [x] Bestia – Turiańska Śmieszka, cecha Daleki Zasięg (`content/bestiariusz/gady/turianska-smieszka.md`): ostrzec w oknie ataku, gdy cel stoi poza zasięgiem z cechy Zasięg.
+- [x] Bestia – Złocień Królewski, cecha Daleki Zasięg (`content/bestiariusz/gady/zlocien-krolewski.md`): ostrzec w oknie ataku, gdy cel stoi poza zasięgiem z cechy Zasięg.
+- [x] Bestia – Żytnik, cecha Daleki Zasięg (`content/bestiariusz/gady/zytnik.md`): ostrzec w oknie ataku, gdy cel stoi poza zasięgiem z cechy Zasięg.
 - [x] Bestia – Pantera, cecha Zaskakujący Skok (`content/bestiariusz/kotowate/pantera.md`): sprawdzić z położenia i przebytych metrów warunek Zaskakującego Skoku i zaznaczyć Zaskoczenie w oknie ataku.
 - [x] Bestia – Wargin, cecha Zaskakujący Skok (`content/bestiariusz/kotowate/wargin.md`): sprawdzić warunek Zaskakującego Skoku i zaznaczyć Zaskoczenie w oknie ataku.
-- [ ] Bestia – Wargin, cecha Zniknięcie (`content/bestiariusz/kotowate/wargin.md`): sprawdzić odległość do przeciwników przed testem Ukrywania przy Zniknięciu.
+- [x] Bestia – Wargin, cecha Zniknięcie (`content/bestiariusz/kotowate/wargin.md`): sprawdzić odległość do przeciwników przed testem Ukrywania przy Zniknięciu.
 - [x] Bestia – Wilk, cecha Otoczenie (`content/bestiariusz/wilk.md`): zaznaczać Zaskoczenie, gdy cel otaczają wilki z watahy (`ileObok`).
-- [ ] Bestia – Bazyliszek, cecha Stożek Jadu (`content/bestiariusz/odmience/bazyliszek.md`): zaznaczyć postacie w stożku jako cele i dać przycisk „Zadaj” z 2 obrażeniami.
+- [x] Bestia – Bazyliszek, cecha Stożek Jadu (`content/bestiariusz/odmience/bazyliszek.md`): zaznaczyć postacie w stożku jako cele i dać przycisk „Zadaj” z 2 obrażeniami.
 - [x] Bestia – Brzeżyk Stróżujący, cecha Stróż (`content/bestiariusz/psowate/brzezyk-strozujacy.md`): w oknie obrony sojusznika stojącego obok bestii doliczać 1 punkt Obrony.
 - [x] Receptura – Pył Węgielny (`content/receptury/pyly/pyl-wegielny.md`): przy ataku dystansowym na żeton w obszarze Pyłu (`zetonWObszarze`) zaznaczyć samo „Przeszkodę”.
 - [x] Receptura – Zasłona Dymna (`content/receptury/pyly/zaslona-dymna.md`): przy ataku na żeton w obszarze albo z obszaru zaznaczyć karę samo.
@@ -604,44 +603,44 @@ Dziś „Nałóż” umie tylko dodać stan albo obrażenia, a zdjęcie stanu, l
 
 #### 4.3 Odporność na stan przez pewien czas (E)
 
-- [ ] Receptura – Maść ze Śluzu Salamandry Ognistej (`content/receptury/masci/masc-ze-sluzu-salamandry-ognistej.md`): efekt, który nie dopuszcza Podpalenia, Zmrożenia i Krwawienia na posmarowanej postaci.
-- [ ] Wiara – Litania Gładzącego Rany (`content/wiara/litanie-uswiecenia/litania-gladzacego-rany.md`): efekt, który do końca rundy nie dopuszcza Krwawienia na dotkniętych.
-- [ ] Wiara – Litania Lotu Raroga (`content/wiara/litanie-uswiecenia/litania-lotu-raroga.md`): efekt, który do końca rundy nie dopuszcza negatywnych efektów na dotkniętych.
-- [ ] Wiara – Litania Światła w Mroku (`content/wiara/litanie-uswiecenia/litania-swiatla-w-mroku.md`): efekt, który do końca rundy nie dopuszcza stanu Zaskoczenie na dotkniętych.
+- [x] Receptura – Maść ze Śluzu Salamandry Ognistej (`content/receptury/masci/masc-ze-sluzu-salamandry-ognistej.md`): efekt, który nie dopuszcza Podpalenia, Zmrożenia i Krwawienia na posmarowanej postaci.
+- [x] Wiara – Litania Gładzącego Rany (`content/wiara/litanie-uswiecenia/litania-gladzacego-rany.md`): efekt, który do końca rundy nie dopuszcza Krwawienia na dotkniętych.
+- [x] Wiara – Litania Lotu Raroga (`content/wiara/litanie-uswiecenia/litania-lotu-raroga.md`): efekt, który do końca rundy nie dopuszcza negatywnych efektów na dotkniętych.
+- [x] Wiara – Litania Światła w Mroku (`content/wiara/litanie-uswiecenia/litania-swiatla-w-mroku.md`): efekt, który do końca rundy nie dopuszcza stanu Zaskoczenie na dotkniętych.
 
 #### 4.4 Siła Unieruchomienia zapisana w stanie (E)
 
-Dziś Siłę (Trudność Wyzwolenia) pamięta MG. Stan Unieruchomienie ma ją przechowywać, test Wyzwolenia ma ją brać jako Trudność i obniżać o sukcesy nieudanego testu.
+Stan Unieruchomienie przechowuje Siłę (Trudność Wyzwolenia), test Wyzwolenia bierze ją jako Trudność i obniża o sukcesy nieudanego testu.
 
-- [ ] Receptura – Bazyleum (`content/receptury/masci/bazyleum.md`): Siła 4 zapisana w stanie z maści i użyta przy próbie uwolnienia.
-- [ ] Receptura – Petarda Uklejcowa (`content/receptury/petardy/petarda-uklejcowa.md`): Siła ze strefy wybuchu zapisana w stanie każdego celu.
-- [ ] Arkana – Pętanie (`content/arkana/slowa-kontroli/petanie.md`): podnoszenie Siły istniejącego Unieruchomienia zamiast nakładania nowego.
-- [ ] Arkana – Poprawa Chwytu (`content/arkana/slowa-kontroli/poprawa-chwytu.md`): podnoszenie Siły Unieruchomienia u postaci dotkniętych Projekcją.
-- [ ] Arkana – Pędy (`content/arkana/slowa-wzrostu/pedy.md`): Siła 2 i 2 za każde Wzmocnienie zapisana w stanie.
-- [ ] Wiara – Paraliżująca Potęgo (`content/wiara/przeklenstwa/paralizujaca-potego.md`): Siła z Wezwania zapisana w stanie.
-- [ ] Arkana – Stój! (`content/arkana/slowa-rozkazu/stoj.md`): Siła ze Słowa Rozkazu zapisana w stanie.
-- [ ] Arkana – Łańcuch (`content/arkana/projekcje-petajace/lancuch.md`): Siła projekcji (3 i 3 za Wzmocnienie) zapisana w stanie.
-- [ ] Arkana – Pole Łańcuchów (`content/arkana/projekcje-petajace/pole-lancuchow.md`): Siła projekcji zapisana w stanie każdego celu w obszarze.
-- [ ] Arkana – Żywe Łańcuchy (`content/arkana/projekcje-petajace/zywe-lancuchy.md`): Siła projekcji (6 i 6 za Wzmocnienie) zapisana w stanie każdego celu.
-- [ ] Dzika magia – Nić Zwątpienia (`content/dzika-magia/zwatpienie/nic-zwatpienia.md`): przy powtórnym „Nałóż” na tę samą postać dodawać Siłę Unieruchomienia zamiast odrzucać efekt. Przeniesione z partii 1.5: wymaga Siły zapisanej w stanie.
+- [x] Receptura – Bazyleum (`content/receptury/masci/bazyleum.md`): Siła 4 zapisana w stanie z maści i użyta przy próbie uwolnienia.
+- [x] Receptura – Petarda Uklejcowa (`content/receptury/petardy/petarda-uklejcowa.md`): Siła ze strefy wybuchu zapisana w stanie każdego celu.
+- [x] Arkana – Pętanie (`content/arkana/slowa-kontroli/petanie.md`): podnoszenie Siły istniejącego Unieruchomienia zamiast nakładania nowego.
+- [x] Arkana – Poprawa Chwytu (`content/arkana/slowa-kontroli/poprawa-chwytu.md`): podnoszenie Siły Unieruchomienia u postaci dotkniętych Projekcją.
+- [x] Arkana – Pędy (`content/arkana/slowa-wzrostu/pedy.md`): Siła 2 i 2 za każde Wzmocnienie zapisana w stanie.
+- [x] Wiara – Paraliżująca Potęgo (`content/wiara/przeklenstwa/paralizujaca-potego.md`): Siła z Wezwania zapisana w stanie.
+- [x] Arkana – Stój! (`content/arkana/slowa-rozkazu/stoj.md`): Siła ze Słowa Rozkazu zapisana w stanie.
+- [x] Arkana – Łańcuch (`content/arkana/projekcje-petajace/lancuch.md`): Siła projekcji (3 i 3 za Wzmocnienie) zapisana w stanie.
+- [x] Arkana – Pole Łańcuchów (`content/arkana/projekcje-petajace/pole-lancuchow.md`): Siła projekcji zapisana w stanie każdego celu w obszarze.
+- [x] Arkana – Żywe Łańcuchy (`content/arkana/projekcje-petajace/zywe-lancuchy.md`): Siła projekcji (6 i 6 za Wzmocnienie) zapisana w stanie każdego celu.
+- [x] Dzika magia – Nić Zwątpienia (`content/dzika-magia/zwatpienie/nic-zwatpienia.md`): przy powtórnym „Nałóż” na tę samą postać dodawać Siłę Unieruchomienia zamiast odrzucać efekt. Przeniesione z partii 1.5: wymaga Siły zapisanej w stanie.
 
 #### 4.5 Koncentracja jako efekt (E)
 
-- [ ] Receptura – Maść z Korzenia Życia (`content/receptury/masci/masc-z-korzenia-zycia.md`): efekt dodający Koncentrację.
-- [ ] Receptura – Maść z Wszechleka (`content/receptury/masci/masc-z-wszechleka.md`): efekt dodający Koncentrację.
-- [ ] Wiara – Niepojęty Majestacie (`content/wiara/przeklenstwa/niepojety-majestacie.md`): efekt odbierający punkty Koncentracji postaciom w obszarze.
+- [x] Receptura – Maść z Korzenia Życia (`content/receptury/masci/masc-z-korzenia-zycia.md`): efekt dodający Koncentrację.
+- [x] Receptura – Maść z Wszechleka (`content/receptury/masci/masc-z-wszechleka.md`): efekt dodający Koncentrację.
+- [x] Wiara – Niepojęty Majestacie (`content/wiara/przeklenstwa/niepojety-majestacie.md`): efekt odbierający punkty Koncentracji postaciom w obszarze.
 
 #### 4.6 Inne rodzaje efektów (E)
 
-- [ ] Dzika magia – Animusz (`content/dzika-magia/entuzjazm/animusz.md`): efekt dodający 2 obrażenia do ataków i zaklęć.
-- [ ] Dzika magia – Lojalność (`content/dzika-magia/oddanie/lojalnosc.md`): efekt podnoszący Pancerz i Osłonę postaci do wartości rzucającego.
-- [ ] Dzika magia – Zemsta (`content/dzika-magia/wstret/zemsta.md`): efekt odbierający postaci cały Pancerz i Odporność.
-- [ ] Wiara – Litania Niepowstrzymanego Gniewu (`content/wiara/litanie-uswiecenia/litania-niepowstrzymanego-gniewu.md`): efekt, przy którym Ataki dotkniętych pomijają Pancerz i Odporność celu.
-- [ ] Wiara – Litania Pękniętej Ziemi (`content/wiara/litanie-klatwy/litania-peknietej-ziemi.md`): efekt odbierający dotkniętym premię do Obrony z Pancerza.
-- [ ] Wiara – Przeklinający Wrogów (`content/wiara/przeklenstwa/przeklinajacy-wrogow.md`): efekt podnoszący naraz o 1 poziom każdą Przypadłość celu.
-- [ ] Wiara – Gładzicielu Nierównych (`content/wiara/przeklenstwa/gladzicielu-nierownych.md`): efekt z wyborem atrybutu przy Inkantacji (kara do testów tym atrybutem).
-- [ ] Wiara – Stróżu Niebios (`content/wiara/blogoslawienstwa/strozu-niebios.md`): efekt dodający premię do testu Sterowania w reakcji.
-- [ ] Wiara – Niespodziewany (`content/wiara/przeklenstwa/niespodziewany.md`): efekt dodający karę do testu Sterowania w reakcji.
+- [x] Dzika magia – Animusz (`content/dzika-magia/entuzjazm/animusz.md`): efekt dodający 2 obrażenia do ataków i zaklęć.
+- [x] Dzika magia – Lojalność (`content/dzika-magia/oddanie/lojalnosc.md`): efekt podnoszący Pancerz i Osłonę postaci do wartości rzucającego.
+- [x] Dzika magia – Zemsta (`content/dzika-magia/wstret/zemsta.md`): efekt odbierający postaci cały Pancerz i Odporność.
+- [x] Wiara – Litania Niepowstrzymanego Gniewu (`content/wiara/litanie-uswiecenia/litania-niepowstrzymanego-gniewu.md`): efekt, przy którym Ataki dotkniętych pomijają Pancerz i Odporność celu.
+- [x] Wiara – Litania Pękniętej Ziemi (`content/wiara/litanie-klatwy/litania-peknietej-ziemi.md`): efekt odbierający dotkniętym premię do Obrony z Pancerza.
+- [x] Wiara – Przeklinający Wrogów (`content/wiara/przeklenstwa/przeklinajacy-wrogow.md`): efekt podnoszący naraz o 1 poziom każdą Przypadłość celu.
+- [x] Wiara – Gładzicielu Nierównych (`content/wiara/przeklenstwa/gladzicielu-nierownych.md`): efekt z wyborem atrybutu przy Inkantacji (kara do testów tym atrybutem).
+- [x] Wiara – Stróżu Niebios (`content/wiara/blogoslawienstwa/strozu-niebios.md`): efekt dodający premię do testu Sterowania w reakcji.
+- [x] Wiara – Niespodziewany (`content/wiara/przeklenstwa/niespodziewany.md`): efekt dodający karę do testu Sterowania w reakcji.
 
 ## Zostaje opisem
 
@@ -654,11 +653,11 @@ Główna droga działa, a gracz zaznacza pozycję sam tylko w innej sytuacji.
 
 Cień: Ostrze Pyłu (5), Mazari: droga Czapla, Przyczajona Czapla (7), Minstrel: Przygotowanie Pieśni (7), Oprawca: Wyzywająca Postawa (7), Prowokator: Przygotowana Prowokacja (7), Archetyp Herold: Doniosły Głos (1), Turak: Wojna Podjazdowa (2), Turak: Błyskawiczne Natarcie (5), Rzezimieszek: Podstępny Atak (1), Rzezimieszek: Osaczenie (8), Rzezimieszek: Dziura w całym (10), Zabójca: Wybrana Ofiara (1), Zabójca: Głębokie Rany (6), Zabójca: Niewyczuwalna obecność (10), Archetyp Łotr: Cios w Plecy (1), Archetyp Łotr: Zaskakujący Atak (7), Archetyp Łotr: Cios znikąd (10), Snajper: Niespodziewany Strzał (10), Zwiadowca: Strzały z bliska (8), Archetyp Strzelec: Nogi za pas (4), Pan Kotów: Kocia Flanka (7), Psubrat: Osaczenie (7), Sokolnik: Lot śmierci (8), Treser: Odsłonienie (7), Żmijołap: Skrycie (4), Żmijołap: Wężowa Flanka (7), Archetyp Władca Bestii: Zwierzęca Flanka (7), Archetyp Władca Bestii: Wyostrzone Zmysły (8), Gwardzista: Druga linia (1), Gwardzista: Przyjęcie (4).
 
-### Gracz przesuwa żeton albo obszar (101)
+### Gracz przesuwa żeton albo obszar (102)
 
 Ruch, zamiana miejsc, odepchnięcie, Wymuszony Ruch. System nie przesuwa żetonów sam.
 
-Archetypy i typy (58): Cień: Zniknąć w Pyle (6), Mazari: droga Baran, Tatuaż (1), Mazari: droga Baran, Barania Szarża (3), Mazari: droga Motyl, Lot motyla (5), Mazari: droga Rak, Krok w Bok (7), Mazari: droga Tygrys, Krwawy Skok (5), Mazari: droga Żaba, Żabi Skok (5), Bard: Taniec Barda (7), Charakternik: Przeklęty Krok (2), Lirnik: Taniec Śmierci (3), Lirnik: Rozerwanie (7), Archetyp Guślarz: Guślarski Taniec (5), Chorąży: Do Sztandaru! (2), Dowódca: Natarcie (2), Dowódca: Odwrót (6), Oprawca: Raban (2), Oprawca: Pogoń (8), Wichrzyciel: Zawsze w Ruchu (9), Archetyp Herold: Przybycie (2), Kapelan: Przynoszący Słowo (2), Archetyp Kapłan: Niosący Światło (4), Elear: Niepowstrzymana Szarża (5), Elear: Wyparowanie (6), Harcownik: Ucieczka (6), Zabójca: Wyjście z cienia (2), Zawadiaka: Zamiana (1), Zawadiaka: Wymuszenie (2), Zawadiaka: Zawadiacki Przygotowanie (8), Zbir: Przepychanie (6), Archetyp Łotr: Przemykanie (2), Fioletowi Magowie: Inkantacja w Ruchu (2), Granatowi Magowie: Pchnięcie (4), Róża Cieni: Jak Cień (4), Wolni Magowie: Własna Droga (1), Zieloni Magowie: Jeździec Konarów (4), Snajper: Zmiana Pozycji (4), Stalomiot: Pozycjonowanie (3), Strzelec Wyborowy: Odrzucenie (4), Strzelec Wyborowy: Odrzucający Strzał (8), Zwiadowca: Przemieszczenie (7), Asan: Na grzbiet (4), Asan: Przygotowany Bieg (8), Mistrz Stada: Rozmieszczenie (2), Pan Kotów: Koci Skok (1), Pan Kotów: Odskok (2), Pan Kotów: Zespół (3), Psubrat: Podmiana (2), Psubrat: Goń! (3), Psubrat: Krwawa Pogoń (9), Sokolnik: Pikowanie (3), Sokolnik: Kleszcze z nieba (10), Berserker: Rozpęd (6), Gwardzista: Odepchnięcie (6), Gwardzista: Bezpieczny Dystans (7), Obrońca: Ruchoma twierdza (4), Zbrojny: Metoda (2), Zieloni Magowie: Drzewna Tarcza (5).
+Archetypy i typy (59): Cień: Niosący Pył (4) (system nie przesuwa obszaru Pyłu razem z żetonem), Cień: Zniknąć w Pyle (6), Mazari: droga Baran, Tatuaż (1), Mazari: droga Baran, Barania Szarża (3), Mazari: droga Motyl, Lot motyla (5), Mazari: droga Rak, Krok w Bok (7), Mazari: droga Tygrys, Krwawy Skok (5), Mazari: droga Żaba, Żabi Skok (5), Bard: Taniec Barda (7), Charakternik: Przeklęty Krok (2), Lirnik: Taniec Śmierci (3), Lirnik: Rozerwanie (7), Archetyp Guślarz: Guślarski Taniec (5), Chorąży: Do Sztandaru! (2), Dowódca: Natarcie (2), Dowódca: Odwrót (6), Oprawca: Raban (2), Oprawca: Pogoń (8), Wichrzyciel: Zawsze w Ruchu (9), Archetyp Herold: Przybycie (2), Kapelan: Przynoszący Słowo (2), Archetyp Kapłan: Niosący Światło (4), Elear: Niepowstrzymana Szarża (5), Elear: Wyparowanie (6), Harcownik: Ucieczka (6), Zabójca: Wyjście z cienia (2), Zawadiaka: Zamiana (1), Zawadiaka: Wymuszenie (2), Zawadiaka: Zawadiacki Przygotowanie (8), Zbir: Przepychanie (6), Archetyp Łotr: Przemykanie (2), Fioletowi Magowie: Inkantacja w Ruchu (2), Granatowi Magowie: Pchnięcie (4), Róża Cieni: Jak Cień (4), Wolni Magowie: Własna Droga (1), Zieloni Magowie: Jeździec Konarów (4), Snajper: Zmiana Pozycji (4), Stalomiot: Pozycjonowanie (3), Strzelec Wyborowy: Odrzucenie (4), Strzelec Wyborowy: Odrzucający Strzał (8), Zwiadowca: Przemieszczenie (7), Asan: Na grzbiet (4), Asan: Przygotowany Bieg (8), Mistrz Stada: Rozmieszczenie (2), Pan Kotów: Koci Skok (1), Pan Kotów: Odskok (2), Pan Kotów: Zespół (3), Psubrat: Podmiana (2), Psubrat: Goń! (3), Psubrat: Krwawa Pogoń (9), Sokolnik: Pikowanie (3), Sokolnik: Kleszcze z nieba (10), Berserker: Rozpęd (6), Gwardzista: Odepchnięcie (6), Gwardzista: Bezpieczny Dystans (7), Obrońca: Ruchoma twierdza (4), Zbrojny: Metoda (2), Zieloni Magowie: Drzewna Tarcza (5).
 
 Arkana (18): Kontrola, Przeniesienie, Skrzydła Kruka, Powietrze; Konary: Kolczasty Wzrost, Kolec, Konar, Las, Pień, Przyciśnięcie, Rozgałęzienie, Smagnięcie, Trzaśnięcie, Walec, Walnięcie, Żywe Drzewa; iluzje, które gracz stawia na mapie: Tłum, Postać.
 
@@ -736,7 +735,7 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 1.4 Tatuaże Mazari i trucizny | 13 | 13 |
 | 1.5 Znaczniki, powtórne „Nałóż”, Moc | 22 | 22 |
 | 1.6 Zapamiętane wybory | 6 | 6 |
-| 2.1 Położenie żetonów | 78 | 44 |
+| 2.1 Położenie żetonów | 77 | 69 |
 | 2.2 Stan celu i własny stan | 33 | 0 |
 | 2.3 Wynik ataku | 33 | 0 |
 | 2.4 Zapisane zdarzenia | 45 | 0 |
@@ -747,9 +746,9 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 3.2 Początek tury z efektu na postaci | 12 | 12 |
 | 4.1 Atrybuty | 25 | 25 |
 | 4.2 Zdejmowanie stanu i leczenie | 21 | 21 |
-| 4.3 Odporność | 4 | 0 |
-| 4.4 Siła Unieruchomienia | 11 | 0 |
-| 4.5 Koncentracja | 3 | 0 |
-| 4.6 Inne efekty | 9 | 0 |
-| **Razem do zrobienia (A, B, D, E)** | **483** | **268** |
-| Zostaje opisem (C) | 310 | |
+| 4.3 Odporność | 4 | 4 |
+| 4.4 Siła Unieruchomienia | 11 | 11 |
+| 4.5 Koncentracja | 3 | 3 |
+| 4.6 Inne efekty | 9 | 9 |
+| **Razem do zrobienia (A, B, D, E)** | **482** | **320** |
+| Zostaje opisem (C) | 311 | |

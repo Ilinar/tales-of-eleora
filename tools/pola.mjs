@@ -39,6 +39,8 @@ export const POLA = {
     rodzaje: lista(RODZAJE_BRONI), progStanu: liczba, poziomStanu: liczba, penetracjaMod: liczba, nadwyzkaPenetracji: liczba, zasieg: tekst, amunicja: liczba, przeladowanie: liczba, progZaciecia: liczba, modStaly: liczba,
     // Atak w kształcie (walka/atak.mjs): „stozek” albo „linia” i długość stożka w metrach (0 = zasięg broni).
     ksztaltAtaku: { typ: "wybor", opcje: ["stozek", "linia"], pusty: true }, metryKsztaltu: liczba,
+    // „obszarowy: true”: atak obszarowy (Garłacz), cele bez Uniku i Parowania (karta ataku ostrzega).
+    obszarowy: { typ: "tak/nie" },
     reakcje: tekst, cena: tekst, ciezar: liczba, improwizowana: { typ: "tak/nie" }, naturalna: { typ: "tak/nie" },
     // „laknienie: true”: Łaknienie Krwi (Krwiopijca, walka/znaczniki.mjs): premia na broni rośnie z trafieniami.
     laknienie: { typ: "tak/nie" },
@@ -428,10 +430,10 @@ function sprawdzEfekty(lista, def = {}) {
       // Premia równa atrybutowi (statystyka, pula, bron z liczbą), a przy „pula” także poziomowi umiejętności
       // (Specjalizacja w Broni: Uniwersalna: poziom Broni Ciężkiej do ataku Bronią Lekką).
       if (!maNaPoziom(wynik)) {
-        throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka”, „pula”, „zamiastZbroi”, „bron: ${ZA_KAZDE_BRONI.join("|")}”, „trudnosc: magia” i „inkantacja: wzmocnienie|poziom”`);
+        throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka”, „pula”, „zamiastZbroi”, „statystykaCoNajmniej”, „bron: ${ZA_KAZDE_BRONI.join("|")}”, „trudnosc: magia” i „inkantacja: wzmocnienie|poziom”`);
       }
       // W efekcie nakładanym przy „statystyka” i „pula” także Parowanie albo Zasłona używającego (Obrona, Rozbicie).
-      const uzywajacego = def.nakladany && ["statystyka", "pula"].includes(rodzaj) ? WARTOSCI_UZYWAJACEGO : {};
+      const uzywajacego = def.nakladany && ["statystyka", "pula", "statystykaCoNajmniej"].includes(rodzaj) ? WARTOSCI_UZYWAJACEGO : {};
       wynik.naPoziom = sprawdzPole(`${gdzie}: naPoziom`, wybor({ ...ATRYBUTY, ...(rodzaj === "pula" ? UMIEJETNOSCI : {}), ...uzywajacego }), e.naPoziom);
     }
     if (rodzaj === "obrazenia") {
@@ -510,8 +512,14 @@ function sprawdzEfekty(lista, def = {}) {
         if (wynik.wOkrzyku && (wynik.cel === "atak" || e.rodzajBroni !== undefined || e.nazwaBroni !== undefined)) throw new Error(`${gdzie}: „wOkrzyku” nie łączy się z bronią („atak”, „rodzajBroni”, „nazwaBroni”)`);
       }
       if (wynik.cel === "atak" && !wynik.rodzajBroni && !wynik.nazwaBroni) throw new Error(`${gdzie}: „zamianaUmiejetnosci: atak” zmienia każdy atak; podaj „rodzajBroni” albo „nazwaBroni”`);
+    } else if (e.nazwaBroni !== undefined && ["bron", "stan"].includes(rodzaj)) {
+      // Działanie broni i stan po trafieniu tylko przy ataku bronią o tej nazwie (Dotknięty Mgłą: Rogi).
+      if (typeof e.nazwaBroni !== "string" || !e.nazwaBroni.trim()) throw new Error(`${gdzie}: „nazwaBroni” to fragment nazwy broni, np. „Rogi”`);
+      wynik.nazwaBroni = e.nazwaBroni.trim();
+      if (e.wOkrzyku !== undefined) throw new Error(`${gdzie}: „wOkrzyku” działa tylko przy „zamianaUmiejetnosci”`);
+      if (e.umiejetnosc !== undefined) throw new Error(`${gdzie}: „umiejetnosc” nie działa przy „${rodzaj}”`);
     } else {
-      if (e.nazwaBroni !== undefined) throw new Error(`${gdzie}: „nazwaBroni” działa tylko przy „zamianaUmiejetnosci”`);
+      if (e.nazwaBroni !== undefined) throw new Error(`${gdzie}: „nazwaBroni” działa tylko przy „zamianaUmiejetnosci”, „bron” i „stan”`);
       if (e.wOkrzyku !== undefined) throw new Error(`${gdzie}: „wOkrzyku” działa tylko przy „zamianaUmiejetnosci”`);
       if (e.umiejetnosc !== undefined && !(rodzaj === "zamiana" && ["unik", "parowanie"].includes(wynik.cel)) && rodzaj !== "darmowe"
         && !(rodzaj === "kosztRozwoju" && wynik.cel === "darmowyPoziom")) {
@@ -674,9 +682,10 @@ function sprawdzWybuch(wartosc) {
   return w;
 }
 
-const POLA_CZASOWEGO = ["nazwa", "tury", "koniec", "coIle", "efekty", "stany", "obrazenia", "jednorazowy", "wielokrotny", "znacznik", "zdejmij", "trwaDo", "trwaZeStanem"];
+const POLA_CZASOWEGO = ["nazwa", "tury", "koniec", "coIle", "efekty", "stany", "obrazenia", "jednorazowy", "wielokrotny", "znacznik", "zdejmij", "podnies", "trwaDo", "trwaZeStanem"];
+const POLA_PODNIES = ["stan", "poziom", "rosnie"];
 const POLA_ZDEJMIJ = ["stan", "poziom", "rosnie"];
-const POLA_STANU = ["stan", "poziom", "tury", "rosnie", "silaUnieruchomienia"];
+const POLA_STANU = ["stan", "poziom", "tury", "rosnie", "silaUnieruchomienia", "sila", "silaRosnie", "silaDodaj"];
 
 /** Skąd Siła Unieruchomienia (config.SILA_UNIERUCHOMIENIA): pole tylko przy stanie Unieruchomienie. */
 function silaUnieruchomienia(gdzie, stan, wartosc) {
@@ -696,6 +705,10 @@ const POLA_OBRAZEN = ["typ", "wartosc", "rosnie", "nieuniknione"];
  * „znacznik: true”: efekt bez liczb, sama nazwa na postaci (Łaska, Szepty), więc działa bez efektów i stanów.
  * „zdejmij”: lista stanów zdejmowanych przy nałożeniu: stan (z STANY albo wybór z ZDEJMOWANIE), poziom (0 = cały stan), rosnie.
  * „trwaDo” (TRWANIE_EFEKTU): efekt trwa do końca zaklęcia albo walki używającego; „trwaZeStanem”: znika razem z tym stanem.
+ * „podnies”: lista stanów celu podnoszonych o poziom przy nałożeniu: stan (z STANY albo „posiadane”: każda Przypadłość
+ * celu z poziomami), poziom, rosnie.
+ * Przy stanie unieruchomienie: „sila” (Siła Unieruchomienia zapisana w stanie), „silaRosnie” (tyle Siły za każde „Ile
+ * razy”) i „silaDodaj: true” (cel już Unieruchomiony: Siła rośnie zamiast nowego stanu).
  */
 function sprawdzCzasowy(wartosc, def = {}) {
   if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error("pole „czasowy” musi mieć pod sobą wcięte wiersze, np. „  tury: 2”");
@@ -720,8 +733,14 @@ function sprawdzCzasowy(wartosc, def = {}) {
     if (poziom > STANY[s.stan].max) throw new Error(`${gdzie}: „${s.stan}” ma najwyżej poziom ${STANY[s.stan].max}`);
     const rosnie = s.rosnie !== undefined && sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, s.rosnie);
     const sila = s.silaUnieruchomienia !== undefined && silaUnieruchomienia(gdzie, s.stan, s.silaUnieruchomienia);
+    // Siła zapisana w stanie (Pędy, Łańcuch): liczba, rośnie za Wzmocnienie, a przy Unieruchomionym celu się dodaje.
+    for (const k of ["sila", "silaRosnie", "silaDodaj"]) if (s[k] !== undefined && s.stan !== "unieruchomienie") throw new Error(`${gdzie}: „${k}” działa tylko przy stanie unieruchomienie`);
+    if ((s.sila !== undefined || s.silaRosnie !== undefined) && s.silaUnieruchomienia !== undefined) throw new Error(`${gdzie}: podaj „sila” albo „silaUnieruchomienia”, nie oba`);
+    const silaLiczba = s.sila === undefined ? 0 : calkowita(`${gdzie}: „sila”`, s.sila, 0);
+    const silaRosnie = s.silaRosnie === undefined ? 0 : calkowita(`${gdzie}: „silaRosnie”`, s.silaRosnie, 0);
+    const silaDodaj = s.silaDodaj !== undefined && sprawdzPole(`${gdzie}: silaDodaj`, { typ: "tak/nie" }, s.silaDodaj);
     return { stan: s.stan, poziom, tury: calkowita(`${gdzie}: „tury”`, s.tury ?? TURY_KRWAWIENIA, 1), ...(rosnie && { rosnie }),
-      ...(sila && { silaUnieruchomienia: sila }) };
+      ...(sila && { silaUnieruchomienia: sila }), ...(silaLiczba && { sila: silaLiczba }), ...(silaRosnie && { silaRosnie }), ...(silaDodaj && { silaDodaj }) };
   });
   if (!Array.isArray(wartosc.obrazenia ?? [])) throw new Error("czasowy: „obrazenia” muszą być listą: każda pozycja zaczyna się od „- typ: …”");
   const obrazenia = (wartosc.obrazenia ?? []).map((o, i) => {
@@ -749,6 +768,17 @@ function sprawdzCzasowy(wartosc, def = {}) {
     if (rosnie && !poziom) throw new Error(`${gdzie}: „rosnie” działa tylko z „poziom” większym od 0`);
     return { stan: z.stan, poziom, ...(rosnie && { rosnie }) };
   });
+  if (!Array.isArray(wartosc.podnies ?? [])) throw new Error("czasowy: „podnies” musi być listą: każda pozycja zaczyna się od „- stan: …”");
+  const podnoszone = [...Object.keys(STANY), "posiadane"];
+  const podnies = (wartosc.podnies ?? []).map((z, i) => {
+    const gdzie = `czasowy: podnies, pozycja ${i + 1}`;
+    if (!z || typeof z !== "object" || Array.isArray(z)) throw new Error(`${gdzie}: zapis musi wyglądać np. tak: „- stan: posiadane” i pod spodem „  poziom: 1”`);
+    const obce = Object.keys(z).find(k => !POLA_PODNIES.includes(k));
+    if (obce) throw new Error(`${gdzie}: nieznane pole „${obce}”. Dozwolone: ${POLA_PODNIES.join(", ")}`);
+    if (!podnoszone.includes(z.stan)) throw new Error(`${gdzie}: nieznany stan „${z.stan}”. Dozwolone: ${podnoszone.join(", ")}`);
+    const rosnie = z.rosnie !== undefined && sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, z.rosnie);
+    return { stan: z.stan, poziom: calkowita(`${gdzie}: „poziom”`, z.poziom ?? 1, 1), ...(rosnie && { rosnie }) };
+  });
   const trwaDo = wartosc.trwaDo === undefined ? "" : sprawdzPole("czasowy: trwaDo", { typ: "wybor", opcje: TRWANIE_EFEKTU.filter(Boolean) }, wartosc.trwaDo);
   const trwaZeStanem = wartosc.trwaZeStanem === undefined ? "" : sprawdzPole("czasowy: trwaZeStanem", { typ: "wybor", opcje: Object.keys(STANY) }, wartosc.trwaZeStanem);
   const jednorazowy = wartosc.jednorazowy === undefined ? "" : sprawdzPole("czasowy: jednorazowy", { typ: "wybor", opcje: JEDNORAZOWE }, wartosc.jednorazowy);
@@ -758,14 +788,14 @@ function sprawdzCzasowy(wartosc, def = {}) {
     throw new Error("czasowy: „jednorazowy: uzycie” znika po użyciu pozycji listy akcji, więc efekt musi mieć „darmowe” albo „reakcja”");
   }
   const bezEfektow = znacznik || JEDNORAZOWE_BEZ_EFEKTOW.includes(jednorazowy);
-  if (!efekty.length && !stany.length && !obrazenia.length && !zdejmij.length && !bezEfektow) throw new Error("czasowy: podaj „efekty”, „stany”, „obrazenia” albo „zdejmij”, bo bez nich nie ma czego nałożyć na cel");
+  if (!efekty.length && !stany.length && !obrazenia.length && !zdejmij.length && !podnies.length && !bezEfektow) throw new Error("czasowy: podaj „efekty”, „stany”, „obrazenia”, „zdejmij” albo „podnies”, bo bez nich nie ma czego nałożyć na cel");
   const koniec = wartosc.koniec ?? def.koniec ?? "turaCelu";
   if (!KONIEC_EFEKTU.includes(koniec)) throw new Error(`czasowy: nieznana wartość „koniec: ${koniec}”. Dozwolone: ${KONIEC_EFEKTU.join(", ")}`);
   return {
     nazwa: String(wartosc.nazwa ?? ""), tury: calkowita("czasowy: „tury”", wartosc.tury ?? 1, 0), koniec,
     ...(wartosc.coIle !== undefined && { coIle: calkowita("czasowy: „coIle”", wartosc.coIle, 1) }), efekty, stany,
     ...(obrazenia.length && { obrazenia }), ...(jednorazowy && { jednorazowy }), ...(wielokrotny && { wielokrotny }), ...(znacznik && { znacznik }),
-    ...(zdejmij.length && { zdejmij }), ...(trwaDo && { trwaDo }), ...(trwaZeStanem && { trwaZeStanem })
+    ...(zdejmij.length && { zdejmij }), ...(podnies.length && { podnies }), ...(trwaDo && { trwaDo }), ...(trwaZeStanem && { trwaZeStanem })
   };
 }
 

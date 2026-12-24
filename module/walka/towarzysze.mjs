@@ -4,6 +4,7 @@
  */
 import { SYSTEM_ID, IKONY_PRZEDMIOTOW, KOMENDY } from "../config.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { FLAGA_PRZY } from "./polozenie-ruchu.mjs";
 import { wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "../czat/socket.mjs";
 import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../czat/cofanie.mjs";
 import {
@@ -107,7 +108,8 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
     // Taktyka Obronna (Mistrz Stada): także towarzysze, których żetony sąsiadują z żetonem wybranego (bieżąca scena).
     const taktyka = skrypty.find(x => x.skrypt === "taktykaObronna");
     const sasiedzi = taktyka ? sasiedniTowarzysze(towarzysz, towarzysze).filter(t => t.isOwner) : [];
-    for (const t of [towarzysz, ...sasiedzi]) await bronSie(aktor, t, z.nazwa);
+    // Sąsiedzi dostają flagę `przy` (wybrany towarzysz): efekt znika, gdy odejdą od jego żetonu (walka/polozenie-ruchu.mjs).
+    for (const t of [towarzysz, ...sasiedzi]) await bronSie(aktor, t, z.nazwa, t === towarzysz ? "" : towarzysz.uuid);
     // Pamięć towarzysza: Skrycie (Żmijołap) liczy jego pierwszy atak po Broń się (rules/zaskoczenie.mjs).
     for (const t of [towarzysz, ...sasiedzi]) await t.zapiszZdarzenia(uzycie);
     // Bezpieczny Splot (Żmijołap): przycisk „Nałóż” z premią Broń się dla oplatanej postaci (wskazanej).
@@ -134,9 +136,9 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
 
 /**
  * Efekt Komendy Broń się na towarzyszu: Obrona + Intuicja towarzysza do początku następnej tury właściciela.
- * Drugi raz zastępuje pierwszy.
+ * Drugi raz zastępuje pierwszy. `przy`: uuid wybranego towarzysza, gdy efekt dostaje sąsiad z Taktyki Obronnej.
  */
-async function bronSie(aktor, towarzysz, nazwa) {
+async function bronSie(aktor, towarzysz, nazwa, przy = "") {
   const klucz = `komenda:${aktor.uuid}:obrona`;
   const stare = towarzysz.items.filter(i => i.type === "efekt" && i.system.klucz === klucz).map(i => i.id);
   if (stare.length) await towarzysz.deleteEmbeddedDocuments("Item", stare);
@@ -147,7 +149,8 @@ async function bronSie(aktor, towarzysz, nazwa) {
       efekty: [{ rodzaj: "statystyka", cel: "obrona", wartosc: 1, naPoziom: "intuicja" },
         ...efektyOdWlascicieli([aktor], "bronSie").map(({ zrodlo, ...e }) => e)], stany: [], tury: 1, swiezy: false,
       zrodlo: `${aktor.name}: ${nazwa}`, klucz, aktywna: true, koniec: "nastepnaTuraUzywajacego", uzywajacy: aktor.uuid
-    }
+    },
+    ...(przy ? { flags: { [SYSTEM_ID]: { [FLAGA_PRZY]: przy } } } : {})
   }]);
 }
 

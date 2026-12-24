@@ -4,18 +4,20 @@ typ: slowo
 nazwa: Pętanie
 rodzajZaklecia: kontroli
 poziom: 3
-# Pętanie: stan Unieruchomienia dla postaci, która go jeszcze nie ma, do Wyzwolenia (bez limitu tur).
-# Siła (1 i 1 więcej za każde Wzmocnienie) to Trudność Wyzwolenia, nie poziom stanu.
+# Pętanie: Unieruchomienie do Wyzwolenia (bez limitu tur) z Siłą 1 i 1 więcej za każde Wzmocnienie;
+# postać już Unieruchomiona dostaje tyle Siły zamiast nowego stanu (silaDodaj).
 czasowy:
   tury: 0
   stany:
     - stan: unieruchomienie
-      silaUnieruchomienia: opis
+      sila: 1
+      silaRosnie: 1
+      silaDodaj: true
 ---
 Wybierz jedną postać dotkniętą twoim Słowem Pętającym Unieruchamiasz ją lub zwiększasz siłę już istniejącego Unieruchomienia o 1.
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa siłę Unieruchomienia o 1.
 
-*W Foundry: to Wolne Słowo nie zajmuje miejsca w formule. Użyj go, gdy choć jedna postać jest dotknięta twoim Słowem Pętającym. Gdy wybrana postać nie jest jeszcze Unieruchomiona, zaznacz ją i kliknij „Nałóż”: dostaje stan Unieruchomienia z Siłą 1 i 1 więcej za każde Wzmocnienie. Postaci już Unieruchomionej nie nakładaj go drugi raz, bo wzrośnie poziom stanu; MG podnosi jej Siłę Unieruchomienia o tyle samo. Siła to Trudność Wyzwolenia; pilnuje jej MG. W trwającej Formule Pętającej przycisk „Nałóż” przy tym słowie jest na następnej karcie efektów, po kolejnej Intencji albo Zamknięciu. Gdy formuła już się skończyła, system karty nie pokaże: wtedy nałóż stan z HUD żetonu. Po udanym Wyzwoleniu usuń efekt z karty celu.*
+*W Foundry: to Wolne Słowo nie zajmuje miejsca w formule. Użyj go, gdy choć jedna postać jest dotknięta twoim Słowem Pętającym. Zaznacz wybraną postać i kliknij „Nałóż”: dostaje stan Unieruchomienia z Siłą 1 i 1 więcej za każde Wzmocnienie, a gdy jest już Unieruchomiona, jej Siła Unieruchomienia rośnie o tyle samo (gdy żaden efekt nie zapisał jej Siły, dostaje nowy stan z tą Siłą). Siła zapisuje się w stanie i widać ją w opisie efektu na karcie postaci. Test Zwinności Unieruchomionej postaci (Wyzwolenie) bierze ją jako Trudność, a pod wynikiem jest „Nałóż”: po udanym teście zdejmuje Unieruchomienie, po nieudanym obniża Siłę o liczbę sukcesów. W trwającej Formule Pętającej przycisk „Nałóż” przy tym słowie jest na następnej karcie efektów, po kolejnej Intencji albo Zamknięciu. Gdy formuła już się skończyła, system karty nie pokaże: wtedy nałóż stan z HUD żetonu.*
 
 Źródło: Postać, część „Magia Arkanów”.

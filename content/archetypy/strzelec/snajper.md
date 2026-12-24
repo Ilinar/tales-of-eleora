@@ -72,7 +72,7 @@ Gdy trafiasz przeciwnika z co najmniej 3 znacznikami Celowania, możesz natychmi
 
 Zawsze gdy położysz na przeciwniku trzeci znacznik Celowania, możesz natychmiast wykonać przeciw niemu darmowy Atak, jeśli jest w zasięgu twojej broni, a ona jest przeładowana.
 
-*W Foundry: wśród darmowych działań jest przycisk „Idealny Moment”, który otwiera okno ataku i nie zużywa Akcji. Zasięg, przeładowanie i liczbę znaczników sprawdzasz sam.*
+*W Foundry: wśród darmowych działań jest przycisk „Idealny Moment”, który otwiera okno ataku i nie zużywa Akcji. Okno ostrzega, gdy na celu leży mniej niż 3 twoje znaczniki Celowania albo cel stoi poza zasięgiem broni (żetony na mapie), a karta ataku pisze, gdy broń nie była naładowana.*
 
 ## Poziom 6 – Punkt Witalny
 

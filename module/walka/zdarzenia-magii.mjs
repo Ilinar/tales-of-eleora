@@ -20,6 +20,7 @@ import {
 import { kluczTury, zPamieci } from "../rules/pamiec.mjs";
 import { przyciskiSkutkow } from "../rules/obszary-skutki.mjs";
 import { wrogieZetony, sasiadujaZetony, uzbrojony, zetonAktora } from "./polozenie.mjs";
+import { przypomnijLek } from "./polozenie-tury.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonaj } from "../czat/socket.mjs";
@@ -46,8 +47,12 @@ function uzbrojeniObok(aktor) {
   return wrogowie.filter(t => sasiadujaZetony(aktor, t.document.uuid) && uzbrojony(t.actor));
 }
 
+/** Lęk przed Magią: nazwy rodzaju Magii dla formy Inkantacji (zwykłe zaklęcie z karty nie ma rodzaju, więc go pomija). */
+const LEK_MAGII = { arkana: ["Magia Arkaniczna", "Arkana"], wiara: ["Magia Święta", "Wiara"], emocje: ["Magia Dzika", "Emocje"] };
+
 /**
- * Po Inkantacji (udanej i nieudanej, po zapłaceniu kosztu). Poza walką nic.
+ * Po Inkantacji (udanej i nieudanej, po zapłaceniu kosztu). Lęk przed Magią postaci obok działa też poza walką
+ * (LEK_MAGII: rodzaj Magii z formy); reszta poza walką nic.
  * @param {Actor} aktor
  * @param {object} o
  * @param {string} o.forma  arkana | wiara | emocje | proste
@@ -62,6 +67,7 @@ function uzbrojeniObok(aktor) {
 export async function zapiszInkantacje(aktor, { forma, rodzaj = "", grupa = "", grupy = [], rodzajZaklecia = "", koszt = "akcja",
   litaniaBezOkazji = "", ostatnie = null } = {}) {
   try {
+    if (LEK_MAGII[forma]) await przypomnijLek(aktor, "lekPrzedMagia", LEK_MAGII[forma]);
     if (!aktor?.pamiec) return;
     const obok = uzbrojeniObok(aktor);
     const wszyscyObok = wrogieZetony(aktor)?.filter(t => sasiadujaZetony(aktor, t.document.uuid)) ?? [];

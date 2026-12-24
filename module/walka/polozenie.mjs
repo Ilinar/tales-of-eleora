@@ -13,7 +13,8 @@ import { SIATKA_KWADRATOWA, sasiaduja, naTymPolu, odleglosc, metryMiedzy, naMetr
   PROG_OSACZENIA, metryNaPoleSceny, widoczneZetony, wZasiegu, stronaNastawienia, naLiniiMiedzy, wStozku } from "../rules/polozenie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
 import { WARUNKI_GDY } from "../config.mjs";
-import { obszaryNaScenie, flagaRegionu, wObszarze } from "./obszary.mjs";
+import { obszaryNaScenie, flagaRegionu, wObszarze, zetonyWObszarze } from "./obszary.mjs";
+import { zPamieci } from "../rules/pamiec.mjs";
 
 /* ---------- Obszary o nazwie (Mgła, Pyły, Osamotnienie) ---------- */
 
@@ -437,4 +438,30 @@ export function podZaklecieUmyslu(rzucajacy, zeton) {
   if (!umyslu.size) return [];
   return [...zeton.parent.tokens].filter(t => t.id !== zeton.id && t.actor
     && t.actor.items.some(i => i.type === "efekt" && i.system?.aktywna !== false && umyslu.has(i.system?.zrodlo)));
+}
+
+/**
+ * Przeciwnicy w obszarach Zaklęć Iluzji postaci na bieżącej scenie (Przerażające Wizje, Koszmar). Obszar Iluzji to obszar
+ * tej postaci, którego nazwa albo źródło jest Iluzją z pamięci walki (Pusta Formuła, Podtrzymanie Złudzeń) albo
+ * zaklęciem postaci z rodzajem „iluzji” lub Słowem z Projekcji Iluzji. Bez przytomnych i ukrytych. null bez żetonu
+ * postaci na bieżącej scenie.
+ * @returns {TokenDocument[]|null}
+ */
+export function przeciwnicyWIluzjach(aktor) {
+  const moj = zetonAktora(aktor);
+  if (!moj || moj.scene !== canvas.scene) return null;
+  const s = stronaNastawienia(moj.document.disposition);
+  const nazwy = new Set([...(zPamieci(aktor.pamiec, "iluzje") ?? []),
+    ...aktor.items.filter(i => i.system?.rodzajZaklecia === "iluzji" || i.system?.grupa === "projekcje-iluzji").map(i => i.name)]
+    .map(x => String(x).trim().toLocaleLowerCase("pl")));
+  const iluzji = obszaryNaScenie({ aktor }).filter(r => {
+    const f = flagaRegionu(r);
+    return [f?.nazwa, f?.zrodlo].some(x => x && nazwy.has(String(x).trim().toLocaleLowerCase("pl")));
+  });
+  const wynik = new Map();
+  for (const r of iluzji) for (const d of zetonyWObszarze(r, { widoczne: true })) {
+    if (d.id === moj.document.id || !d.actor || !przytomny(d) || !s || stronaNastawienia(d.disposition) !== -s) continue;
+    wynik.set(d.id, d);
+  }
+  return [...wynik.values()];
 }

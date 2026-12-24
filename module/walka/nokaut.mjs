@@ -9,7 +9,8 @@ import { dzialaniaPoNokaucie, reakcjePoNokaucie, celowanieDoZrobienia } from "..
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonaj, zarejestruj, uprawniony, wykonajUMG, zarejestrujWKolejce, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "../czat/socket.mjs";
-import { wrogieZetony } from "./polozenie.mjs";
+import { wrogieZetony, zetonAktora, siatkaSceny, prostokat } from "./polozenie.mjs";
+import { metryMiedzy } from "../rules/polozenie.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -43,9 +44,27 @@ async function wiadomoscPoNokaucie({ aktor, trafiony, towarzysz = false }, nadaw
   const t = await fromUuid(trafiony);
   const e = foundry.utils.escapeHTML;
   const tytul = F(towarzysz ? "EL.Nokaut.tytulTowarzysz" : "EL.Nokaut.tytul", { nazwa: a.name, cel: t?.name ?? "" });
-  const wiersze = dzialania.map(d => `<p><strong>${e(d.zrodlo)}</strong>: ${e(F(`EL.Nokaut.${d.skrypt}`, { nazwa: a.name, reakcje: a.system?.reakcje?.wartosc ?? 0 }))}</p>`);
+  const wiersze = dzialania.map(d => `<p><strong>${e(d.zrodlo)}</strong>: ${e(F(`EL.Nokaut.${d.skrypt}`, { nazwa: a.name, reakcje: a.system?.reakcje?.wartosc ?? 0 }))}${d.skrypt === "znikajace" ? ` ${e(zasiegKota(a))}` : ""}</p>`);
   const przyciski = dzialania.filter(d => d.przycisk).map(d => ({ przycisk: d.przycisk, zrodlo: d.zrodlo }));
   await naCzat(`<p>${e(tytul)}</p>${wiersze.join("")}`, { aktor: a, flagi: przyciski.length ? { poNokaucie: { aktor, przyciski } } : {} });
+}
+
+/**
+ * Znikające: czy postać stoi w zasięgu Podstawowego Ruchu swojego Zwierzęcego Towarzysza (najbliższy towarzysz z żetonem
+ * na bieżącej scenie, metry między żetonami jak przy zasięgu: rules/polozenie.mjs → metryMiedzy). "" bez mapy, bez żetonów albo bez wartości Ruchu.
+ */
+function zasiegKota(a) {
+  const siatka = siatkaSceny();
+  const moj = zetonAktora(a);
+  if (!siatka || !moj) return "";
+  const uuidy = new Set(a.system?.towarzysze ?? []);
+  const P = prostokat(moj.document, siatka);
+  const koty = (canvas.tokens?.placeables ?? []).filter(t => t.actor && (uuidy.has(t.actor.uuid) || uuidy.has(`Actor.${t.document.actorId}`)))
+    .map(t => ({ nazwa: t.name, ruch: Number(t.actor.system?.ruch?.wartosc) || 0, metry: metryMiedzy(P, prostokat(t.document, siatka), siatka) }))
+    .filter(k => k.ruch > 0).sort((x, y) => x.metry - y.metry);
+  const k = koty[0];
+  if (!k) return "";
+  return F(k.metry <= k.ruch + 1e-6 ? "EL.Nokaut.znikajaceWZasiegu" : "EL.Nokaut.znikajacePozaZasiegiem", { towarzysz: k.nazwa, metry: Math.round(k.metry * 10) / 10, ruch: k.ruch });
 }
 
 /**

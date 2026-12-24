@@ -8,7 +8,8 @@
  * Migawka: { max: Zdrowie maksymalne; fizyczne, obuchowe, zatrucie, magia: liczby; osobne: { id stanu → poziom } (stany
  * nałożone osobno, bez Krwawienia i bez stanów z efektów czasowych); zmeczenie: poziom Zmęczenia ze wszystkich źródeł;
  * krwawienia: id efektów Krwawienia; krwawieniaDane: { id → {poziom, tury} }; efekty: { id → dane przedmiotu „efekt” }; umierajacy, martwy: tak/nie;
- * krwawienieUmierania: id Krwawienia, które zaczęło umieranie (albo null); pamiec: tekst albo null }.
+ * krwawienieUmierania: id Krwawienia, które zaczęło umieranie (albo null); pamiec: tekst albo null; koncentracjaMod: zmiana
+ * Koncentracji do końca zaklęcia (system.magia.koncentracjaMod) }.
  */
 import { indeksWpisu } from "./celowanie.mjs";
 
@@ -46,6 +47,9 @@ export function zapisZmian(przed = {}, po = {}, { zdjecie = false } = {}) {
   const usuniete = Object.keys(efektyPrzed).filter(id => !(id in efektyPo)).map(id => efektyPrzed[id]);
   if (nowe.length) zapis.noweEfekty = nowe;
   if (usuniete.length) zapis.usunieteEfekty = usuniete;
+  // Utrata Koncentracji z efektu (Niepojęty Majestacie): o ile zmienił się koncentracjaMod.
+  const koncentracja = liczba(po.koncentracjaMod) - liczba(przed.koncentracjaMod);
+  if (koncentracja) zapis.koncentracja = koncentracja;
   if (!przed.umierajacy && po.umierajacy) zapis.umieranie = true;
   if (!przed.martwy && po.martwy) zapis.martwy = true;
   if ((przed.pamiec ?? null) !== (po.pamiec ?? null)) zapis.pamiec = { przed: przed.pamiec ?? null, po: po.pamiec ?? null };
@@ -103,6 +107,8 @@ export function odwrocenie(zapis = {}, obecna = {}) {
   const wynik = { pule: {}, stany: {}, usunKrwawienia: [], usunEfekty: [], przywrocEfekty: [], przywrocKrwawienia: [], zmienEfekty: [],
     zdejmijNieprzytomnosc: false, zdejmijUmieranie: false, zdejmijMartwy: false, przypomnij: false };
   for (const [k, d] of Object.entries(zapis.pule ?? {})) wynik.pule[k] = Math.max(0, liczba(obecna[k]) - d);
+  // koncentracjaMod bywa ujemny (Inkantacja), więc bez dolnej granicy 0.
+  if (zapis.koncentracja) wynik.koncentracjaMod = liczba(obecna.koncentracjaMod) - zapis.koncentracja;
   for (const [id, d] of Object.entries(zapis.stany ?? {})) {
     if (id === "nieprzytomnosc") continue;
     const jest = liczba(obecna.osobne?.[id]);

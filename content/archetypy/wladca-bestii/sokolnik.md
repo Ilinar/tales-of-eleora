@@ -40,6 +40,9 @@ skrypty:
   # Poziom 1 – Wspólny Cel: okno ataku ptaka liczy twoje Celowanie na celu i go nie zużywa.
   - skrypt: celowanieTowarzysza
     odPoziomu: 1
+  # Poziom 2 – W Niebo: po tej Komendzie atak inny niż dystansowy na ptaka ostrzega, że ptak jest w powietrzu.
+  - skrypt: wNiebo
+    odPoziomu: 2
   # Poziom 7 – Przynęta: po twoim trafieniu w tej turze okno ataku ptaka ma zaznaczoną Flankę.
   - skrypt: przyneta
     odPoziomu: 7
@@ -60,7 +63,7 @@ skrypty:
 > **W Niebo** (reakcja)
 > Tej reakcji możesz użyć na końcu swojej tury. W ramach tej reakcji twój Ptasi Towarzysz wzlatuje w niebo – pozostając poza zasięgiem ataków innych niż Dystansowe.
 
-*W Foundry: przycisk „W Niebo” na liście akcji (reakcja Komendy) ogłasza je w czacie. Zasięgu ataków system nie pilnuje.*
+*W Foundry: przycisk „W Niebo” na liście akcji (reakcja Komendy) ogłasza je w czacie. Do początku twojej następnej tury, póki nie użyjesz Pikuj, okno ataku innego niż dystansowy na twojego ptaka ostrzega, że go nie sięga (w walce).*
 
 ## Poziom 3 – Pikowanie
 

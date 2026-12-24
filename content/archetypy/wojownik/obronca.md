@@ -112,7 +112,7 @@ Twój bonus z Parowania rośnie o 1 za każdą akcję Zasłony i reakcję Parowa
 
 Po użyciu akcji Zasłony, do końca tury, sąsiadujący z tobą sojusznicy (dopóki zajmują sąsiadujące pole) otrzymują połowę (zaokrąglając w górę) wynikającego z niej bonusu.
 
-*W Foundry: zaznacz sąsiadujących sojuszników i użyj Zasłony. Wiadomość o Zasłonie ma przycisk „Nałóż”: każdy z nich dostaje w oknie obrony połowę twojej Zasłony (w górę) w kościach, do końca twojej tury. Gdy sojusznik odejdzie z sąsiedniego pola, usuń mu efekt z karty; system tego nie pilnuje.*
+*W Foundry: zaznacz sąsiadujących sojuszników i użyj Zasłony. Wiadomość o Zasłonie ma przycisk „Nałóż”: każdy z nich dostaje w oknie obrony połowę twojej Zasłony (w górę) w kościach, do końca twojej tury. Gdy sojusznik albo ty odejdziecie z sąsiednich pól, system sam zdejmuje mu efekt i pisze o tym w czacie (żetony na mapie, w walce).*
 
 ## Poziom 9 – Potężne Walnięcie
 

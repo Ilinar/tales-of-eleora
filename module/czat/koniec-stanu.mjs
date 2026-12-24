@@ -20,7 +20,7 @@ export function opisKoncaStanu(id, o = {}) {
   const czesci = [];
   if (koniec) czesci.push(game.i18n.localize(`EL.KoniecStanu.${koniec}`));
   if (sila) {
-    const klucz = sila.skad === "opis" ? "opis" : `${sila.skad}${sila.wartosc === null ? "Bez" : ""}`;
+    const klucz = sila.skad === "opis" || sila.skad === "liczba" ? sila.skad : `${sila.skad}${sila.wartosc === null ? "Bez" : ""}`;
     czesci.push(game.i18n.format(`EL.KoniecStanu.sila.${klucz}`, { ile: sila.wartosc }));
   }
   return czesci.join(", ");

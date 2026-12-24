@@ -1138,7 +1138,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** Lewy klik: +1 poziom stanu, prawy (contextmenu) obsługiwany w _onRender przez data-action też. */
   static async #stan(ev, el) {
     const zmiana = Number(el.dataset.zmiana) || 1;
-    return this.document.zmienStan(el.dataset.stan, zmiana);
+    // Klik na karcie to decyzja gracza albo MG: odporność na stan (efekt `odpornoscNaStan`) go nie zatrzymuje.
+    return this.document.zmienStan(el.dataset.stan, zmiana, { reczny: true });
   }
 
   /** Ręczna zmiana poziomu Celowania na wpisie listy celów (0–3, bez kosztu akcji). */

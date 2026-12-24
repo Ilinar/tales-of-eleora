@@ -158,3 +158,111 @@ test("pule z efektu: poziom atrybutu podnosi pulę i Zdrowie z Krzepy, atrybut r
   assert.equal(bestia.atrybuty.sila.pula, 6, "liczba bestii plus poziom z innego efektu");
   assert.equal(bestia.zdrowie.max, bez.zdrowie.max, "Życie nie ulega zmianie");
 });
+
+test("odporność na stan: stan z listy, negatywne bez stanów pozytywnych, źródła po nazwie", async () => {
+  const { odpornoscNaStan } = await import("../module/rules/efekty-rodzaje.mjs");
+  const { STANY_POZYTYWNE } = await import("../module/config.mjs");
+  const atuty = [e("odpornoscNaStan", "krwawienie", 1, { zrodlo: "Maść" }), e("odpornoscNaStan", "krwawienie", 1, { zrodlo: "Litania" })];
+  assert.deepEqual(odpornoscNaStan(atuty, "krwawienie"), ["Maść", "Litania"]);
+  assert.equal(odpornoscNaStan(atuty, "zmrozenie"), null);
+  const raroga = [e("odpornoscNaStan", "negatywne", 1, { zrodlo: "Lot Raroga" })];
+  assert.deepEqual(odpornoscNaStan(raroga, "oslabienie"), ["Lot Raroga"]);
+  if (STANY_POZYTYWNE.length) assert.equal(odpornoscNaStan(raroga, STANY_POZYTYWNE[0]), null, "stan pozytywny wchodzi");
+  assert.equal(odpornoscNaStan([e("odpornoscNaStan", "krwawienie", 1, { zawsze: false })], "krwawienie"), null, "warunkowa nie działa sama");
+  assert.equal(odpornoscNaStan(atuty, "nieznany"), null);
+});
+
+test("Siła Unieruchomienia: najwyższa ze źródeł, spadek obniża źródła ponad nową Siłę, wzrost podnosi najsilniejsze", async () => {
+  const { silaUnieruchomienia, planZmianySily } = await import("../module/rules/efekty-rodzaje.mjs");
+  const ef = (id, sila, aktywna = true) => ({ id, system: { aktywna, stany: [{ stan: "unieruchomienie", poziom: 1, sila }] } });
+  const efekty = [ef("a", 4), ef("b", 6), ef("c", 9, false), { id: "d", system: { stany: [{ stan: "oslabienie", poziom: 1 }] } }];
+  assert.equal(silaUnieruchomienia(efekty), 6, "wyłączony efekt się nie liczy");
+  const spadek = planZmianySily(efekty, -3);
+  assert.equal(spadek.przed, 6);
+  assert.equal(spadek.po, 3);
+  assert.deepEqual(spadek.zmiany.map(z => [z.id, z.stany[0].sila]), [["a", 3], ["b", 3]]);
+  const wzrost = planZmianySily(efekty, 2);
+  assert.deepEqual(wzrost.zmiany.map(z => [z.id, z.stany[0].sila]), [["b", 8]]);
+  assert.equal(planZmianySily(efekty, -10).po, -4, "Siła 0 i mniej: postać się wyzwala");
+  assert.equal(planZmianySily([ef("x", 0)], -1), null, "Siła nieznana");
+});
+
+test("Siła w efekcie nakładanym: rośnie o silaRosnie za każdy raz, zostaje przy zmianie listy stanów", async () => {
+  const { zmienListeStanow, stanyPoNalozeniu } = await import("../module/rules/efekty-czasowe.mjs");
+  const d = { efekty: [], stany: [{ stan: "unieruchomienie", poziom: 1, sila: 2, silaRosnie: 2, silaDodaj: true }] };
+  assert.ok(rosnie(d), "Siła rosnąca to część rosnąca");
+  assert.deepEqual(pomnozEfekt(d, 3, STANY).stany, [{ stan: "unieruchomienie", poziom: 1, sila: 8, silaDodaj: true }]);
+  assert.deepEqual(pomnozEfekt({ efekty: [], stany: [{ stan: "unieruchomienie", poziom: 1, silaRosnie: 1 }] }, 5, STANY).stany[0].sila, 5, "strefa Petardy");
+  assert.deepEqual(zmienListeStanow([{ stan: "unieruchomienie", poziom: 2, sila: 4 }], "unieruchomienie", 1), [{ stan: "unieruchomienie", poziom: 1, sila: 4 }]);
+  assert.equal(stanyPoNalozeniu([{ stan: "unieruchomienie", poziom: 1, sila: 3 }], [], STANY)[0].sila, 3);
+});
+
+test("podnoszenie stanów: każda Przypadłość z poziomami, którą cel ma, albo wskazany stan; rośnie z Wzmocnieniami", async () => {
+  const { planPodnoszenia } = await import("../module/rules/efekty-rodzaje.mjs");
+  const { STANY_POZYTYWNE } = await import("../module/config.mjs");
+  const stany = { oslabienie: 1, zmrozenie: 2, powalenie: 1, krwawienie: 0 };
+  const zPoziomami = Object.keys(stany).filter(id => STANY[id]?.max > 1 && stany[id] > 0 && !STANY_POZYTYWNE.includes(id));
+  const podnies = pomnozEfekt({ efekty: [], stany: [], podnies: [{ stan: "posiadane", poziom: 1 }, { stan: "posiadane", poziom: 1, rosnie: true }] }, 2, STANY).podnies;
+  assert.deepEqual(planPodnoszenia(podnies, stany), Object.fromEntries(zPoziomami.map(id => [id, 3])));
+  assert.deepEqual(planPodnoszenia([{ stan: "oslabienie", poziom: 2 }], {}), { oslabienie: 2 });
+  assert.ok(maCzasowy({ podnies: [{ stan: "posiadane", poziom: 1 }] }));
+});
+
+test("Pancerz i Odporność z efektów: co najmniej jak rzucającego, bez nich wygrywa; Obrona bez premii z pancerzy", async () => {
+  const { policzPochodne } = await import("../module/rules/pochodne.mjs");
+  const { ATRYBUTY } = await import("../module/config.mjs");
+  const postac = () => ({
+    atrybuty: Object.fromEntries(Object.keys(ATRYBUTY).map(k => [k, { wartosc: 2, mod: 0 }])),
+    zdrowie: { fizyczne: 0, obuchowe: 0, sposob: "czlowiek", atrybuty: [], bonusy: [], mutacje1: 0, mutacje2: 0 },
+    zatrucie: { atrybuty: [], bonusy: [] },
+    pancerz: { mod: 0 }, odpornosc: { mod: 0 }, obrona: { mod: 0, atrybuty: [], bonusy: [] },
+    zaslona: { podstawa: 1, mod: 0, atrybuty: [], bonusy: [] },
+    parowanie: { podstawa: 1, mod: 0, atrybuty: [], bonusy: [] },
+    unik: { atrybut: "zrecznosc", mod: 0, atrybuty: [], bonusy: [] },
+    ruch: { sposob: "podstawowy", atrybut: "", bonusy: [] },
+    ciezar: { wlasny: 0, mod: 0 }, splendor: { bazowy: 0 }, heroizm: { wartosc: 0 },
+    pd: { start: 0, bonus: 0, przychody: [], rozchody: [] }
+  });
+  const pancerze = [{ pancerz: 3, odpornosc: 1, obrona: 2 }];
+  const bez = policzPochodne(postac(), { pancerze });
+  const lojalnosc = policzPochodne(postac(), { pancerze, atuty: [e("statystykaCoNajmniej", "pancerz", 5), e("statystykaCoNajmniej", "odpornosc", 0)] });
+  assert.equal(lojalnosc.pancerz.wartosc, 5);
+  assert.equal(lojalnosc.odpornosc.wartosc, 1, "wyższa własna zostaje");
+  const zemsta = policzPochodne(postac(), { pancerze, atuty: [e("bezPremii", "pancerz", 1), e("bezPremii", "odpornosc", 1), e("statystykaCoNajmniej", "pancerz", 5)] });
+  assert.equal(zemsta.pancerz.wartosc, 0);
+  assert.equal(zemsta.odpornosc.wartosc, 0);
+  const ziemia = policzPochodne(postac(), { pancerze, atuty: [e("bezPremii", "obronaPancerza", 1)] });
+  assert.equal(ziemia.obrona.wartosc, bez.obrona.wartosc - 2);
+  assert.equal(ziemia.pancerz.wartosc, 3);
+});
+
+test("obrażenia zaklęć z premią, utrata Koncentracji i ramki Wyzwolenia", async () => {
+  const { obrazeniaZPremia, premiaObrazenZaklec, utrataKoncentracji, ramkiWyzwolenia } = await import("../module/rules/efekty-rodzaje.mjs");
+  assert.equal(premiaObrazenZaklec([e("obrazeniaZaklec", "wszystkie", 2), e("obrazeniaZaklec", "wszystkie", 1, { zawsze: false })]), 2);
+  assert.deepEqual(obrazeniaZPremia([{ typ: "leczenie", wartosc: 2 }, { typ: "fizyczne", wartosc: 3 }], 2),
+    [{ typ: "leczenie", wartosc: 2 }, { typ: "fizyczne", wartosc: 5 }]);
+  assert.deepEqual(obrazeniaZPremia([{ typ: "odtrucie", wartosc: 2 }], 2), [{ typ: "odtrucie", wartosc: 2 }], "samo leczenie bez premii");
+  assert.equal(utrataKoncentracji(3, 5), 3, "Koncentracja nie spada poniżej 0");
+  assert.equal(utrataKoncentracji(4, 2), 2);
+  assert.equal(utrataKoncentracji(-1, 2), 0);
+  const [udany, porazka] = ramkiWyzwolenia({ uuid: "A", nazwa: "Ola", tytul: "W", tytulPorazki: "P" });
+  assert.deepEqual(udany.zdejmij, [{ stan: "unieruchomienie", poziom: 0 }]);
+  assert.deepEqual(udany.cele, [{ aktor: "A", nazwa: "Ola" }]);
+  assert.equal(porazka.poPorazce, true);
+  assert.equal(porazka.zmianaSily, "sukcesy");
+  assert.notEqual(udany.klucz, porazka.klucz);
+});
+
+test("cofanie utraty Koncentracji: zapis różnicy koncentracjaMod i powrót bez dolnej granicy 0", () => {
+  const przed = { koncentracjaMod: -2 }, po = { koncentracjaMod: -5 };
+  const zapis = zapisZmian(przed, po);
+  assert.equal(zapis.koncentracja, -3);
+  assert.equal(odwrocenie(zapis, po).koncentracjaMod, -2);
+  assert.equal("koncentracjaMod" in odwrocenie(zapisZmian(przed, przed), przed), false);
+});
+
+test("koniec Unieruchomienia: Siła zapisana w stanie ma pierwszeństwo przed źródłem", async () => {
+  const { koniecStanu } = await import("../module/rules/koniec-stanu.mjs");
+  assert.deepEqual(koniecStanu("unieruchomienie", { sila: 4, silaUnieruchomienia: "przebicia", przebicie: 2 }).sila, { skad: "liczba", wartosc: 4 });
+  assert.deepEqual(koniecStanu("unieruchomienie", { sila: 0, silaUnieruchomienia: "przebicia", przebicie: 2 }).sila, { skad: "przebicia", wartosc: 2 });
+});

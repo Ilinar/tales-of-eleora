@@ -364,6 +364,13 @@ export function pasujeDoAtaku(warunek, { bezBroni = false, naturalna = false, wr
 }
 
 /**
+ * Czy efekt z `nazwaBroni` (fragment nazwy, bez wielkości liter) pasuje do broni ataku (`atak.nazwa`); bez pola zawsze.
+ * Działanie broni i stan po trafieniu tylko przy tej broni (Dotknięty Mgłą: Rogi).
+ */
+export const pasujeNazwaBroni = (e, atak) => !e.nazwaBroni
+  || String(atak?.nazwa ?? "").toLowerCase().includes(String(e.nazwaBroni).toLowerCase());
+
+/**
  * Stany po trafieniu z atutów (efekt `stan`) jako wiersze okna ataku (0 kości) z polem `stanAtutu`; karta ataku liczy
  * je po trafieniu (rules/obrazenia.mjs → stanyZAtutow). Wiersz jest tylko przy pasującym ataku (`atak`) i broni
  * (`rodzajBroni`), żeby nie zaśmiecać innych okien. `zawsze: false` = do zaznaczenia.
@@ -372,7 +379,7 @@ export function pasujeDoAtaku(warunek, { bezBroni = false, naturalna = false, wr
  */
 export function wierszeStanowZAtutow(efekty, atak = {}) {
   return efekty.filter(e => e.rodzaj === "stan" && e.cel)
-    .filter(e => pasujeDoAtaku(e.atak, atak) && (!e.rodzajBroni || (atak.rodzaje ?? []).includes(e.rodzajBroni)))
+    .filter(e => pasujeDoAtaku(e.atak, atak) && (!e.rodzajBroni || (atak.rodzaje ?? []).includes(e.rodzajBroni)) && pasujeNazwaBroni(e, atak))
     .map(e => ({
       etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true,
       stanAtutu: { id: e.cel, poziom: Math.max(1, n(e.wartosc)), prog: n(e.prog), typ: e.typ ?? "", coIlePrzebic: n(e.coIlePrzebic),
@@ -461,6 +468,7 @@ export function wierszeBroniZAtutow(efekty, atak = null, pule = {}) {
     .filter(e => !e.atak || (atak && pasujeDoAtaku(e.atak, atak)))
     // `rodzajBroni`: tylko przy ataku bronią tego rodzaju (Akademia Techniczna w Krygu: palna).
     .filter(e => !e.rodzajBroni || (atak?.rodzaje ?? []).includes(e.rodzajBroni))
+    .filter(e => pasujeNazwaBroni(e, atak))
     // Próg Zacięcia tylko przy broni, która może się zaciąć (atak.zaciecie: jej próg, 0 = nie zacina się).
     .filter(e => e.cel !== "zaciecie" || n(atak?.zaciecie) > 0)
     .map(e => {
@@ -473,10 +481,12 @@ export function wierszeBroniZAtutow(efekty, atak = null, pule = {}) {
       else if (e.cel === "nadwyzka") w.nadwyzka = ile;
       else if (e.cel === "obrazenia") w.premiaObrazen = ile;
       else if (e.cel === "zaciecie") w.ulgaZaciecia = ile;
+      // Litania Niepowstrzymanego Gniewu: atak pomija Pancerz i Odporność celu (czat/karty.mjs → wynikCelu).
+      else if (e.cel === "nieuniknione") w.bezOchrony = true;
       else w.poziomStanu = { [e.cel]: ile };
       return wierszZaLiczbe(w, e);
     })
-    .filter(w => w.liczba || w.premiaPenetracji || w.penetracjaPrzebic || w.nadwyzka || w.premiaObrazen || w.ulgaZaciecia
+    .filter(w => w.liczba || w.premiaPenetracji || w.penetracjaPrzebic || w.nadwyzka || w.premiaObrazen || w.ulgaZaciecia || w.bezOchrony
       || Object.values(w.poziomStanu ?? {}).some(Boolean));
 }
 

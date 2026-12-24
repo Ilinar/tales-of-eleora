@@ -1,4 +1,5 @@
-{{!-- Lista stanów do wyboru (stan, poziom; Krwawienie także tury). sciezka: gdzie leży pole „stany”, opcje: stany do wyboru. --}}
+{{!-- Lista stanów do wyboru (stan, poziom; Krwawienie także tury). sciezka: gdzie leży pole „stany”, opcje: stany do wyboru.
+     silaLiczba: Siła Unieruchomienia zapisana w stanie; sila: także skąd Siła, wzrost za „Ile razy” i dodawanie (efekt nakładany). --}}
 <h4>{{localize "EL.Efekt.stany"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="{{sciezka}}.stany" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
 {{#each stany}}
 <div class="wpis">
@@ -6,6 +7,9 @@
   <input type="number" name="{{../sciezka}}.stany.{{@index}}.poziom" value="{{poziom}}" min="1" data-tooltip="{{#if (eq stan 'krwawienie')}}EL.Krwawienie.poziomOpis{{else}}EL.Efekt.poziomStanu{{/if}}"{{#if (eq stan "krwawienie")}} max="3"{{/if}}>
   {{#if (eq stan "krwawienie")}}<label data-tooltip="EL.Krwawienie.turyOpis">{{localize "EL.Krwawienie.tury"}} <input type="number" name="{{../sciezka}}.stany.{{@index}}.tury" value="{{tury}}" min="1"></label>{{/if}}
   {{#if ../sila}}{{#if (eq stan "unieruchomienie")}}<label data-tooltip="EL.KoniecStanu.zrodloOpis">{{localize "EL.KoniecStanu.zrodlo"}} <select name="{{../sciezka}}.stany.{{@index}}.silaUnieruchomienia">{{selectOptions @root.opcjeSilyUnieruchomienia selected=silaUnieruchomienia}}</select></label>{{/if}}{{/if}}
+  {{#if ../silaLiczba}}{{#if (eq stan "unieruchomienie")}}<label data-tooltip="EL.Efekt.silaOpis">{{localize "EL.Efekt.sila"}} <input type="number" name="{{../sciezka}}.stany.{{@index}}.sila" value="{{sila}}" min="0"></label>{{/if}}{{/if}}
+  {{#if ../sila}}{{#if (eq stan "unieruchomienie")}}<label data-tooltip="EL.Efekt.silaRosnieOpis">{{localize "EL.Efekt.silaRosnie"}} <input type="number" name="{{../sciezka}}.stany.{{@index}}.silaRosnie" value="{{silaRosnie}}" min="0"></label>
+  <label data-tooltip="EL.Efekt.silaDodajOpis"><input type="checkbox" name="{{../sciezka}}.stany.{{@index}}.silaDodaj" {{checked silaDodaj}}> {{localize "EL.Efekt.silaDodaj"}}</label>{{/if}}{{/if}}
   {{#if ../rosnie}}<label data-tooltip="{{@root.rosnieOpis}}"><input type="checkbox" name="{{../sciezka}}.stany.{{@index}}.rosnie" {{checked rosnie}}> {{localize "EL.Efekt.rosnie"}}</label>{{/if}}
   <a data-action="usunWpis" data-sciezka="{{../sciezka}}.stany" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
 </div>

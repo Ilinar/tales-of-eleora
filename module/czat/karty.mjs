@@ -105,7 +105,8 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   // tego celu (Czyste Cięcia: efekt „bron: penetracjaPrzebic”, znany dopiero po obronie).
   const wspolne = {
     // Pierwsze otrzymane trafienie w walce: Pancerz z atutu (Rzemiosło: Garbarz, Płatnerz), zapisany przy obronie.
-    pancerz: o.pancerz + (o.pierwszePancerz ?? 0), odpornosc: o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona,
+    // Atak, który pomija Pancerz i Odporność (efekt `bron: nieuniknione`, Litania Niepowstrzymanego Gniewu).
+    pancerz: e.bezOchrony ? 0 : o.pancerz + (o.pierwszePancerz ?? 0), odpornosc: e.bezOchrony ? 0 : o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona,
     penetracja: (b.penetracja ?? 0) + (e.premiaPenetracji ?? 0) + penetracjaZPrzebic(e.penetracjaPrzebic, r.przebicie),
     nadwyzka: (b.nadwyzka ?? 0) + (e.nadwyzka ?? 0)
   };
@@ -170,7 +171,8 @@ function wynikNaLinii(karta, cel, ocena) {
   const bazowe = obrazeniaNaLinii(cel.linia, e.linia, { oznaczony: !!cel.oznaczony, obrazeniaBroni: b.obrazenia + (e.premiaBroni ?? 0), surowePierwszego });
   const obrazenia = [{ ...policzObrazenia({ typ: typAtaku(karta), bazowe, pancerz: o.pancerz + (o.pierwszePancerz ?? 0),
     odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona, penetracja: (b.penetracja ?? 0) + (e.premiaPenetracji ?? 0) }),
-    zrodlo: cel.linia === "wylot" ? "naWylot" : "naPrzestrzal" }];
+    // Bez Na Przestrzał linię daje broń (Błyskawica): inny podpis obrażeń.
+    zrodlo: cel.linia === "wylot" ? "naWylot" : e.linia?.zBroni ? "liniaBroni" : "naPrzestrzal" }];
   const stany = cel.linia === "przestrzal" ? skutkiTrafien({ krwaweDziury: e.krwaweDziury }, o, { przestrzal: true }).stany : [];
   return { trafienie: true, przebicie: 0, obrazenia, stany, linia: cel.linia };
 }
@@ -333,6 +335,7 @@ function kontekst(karta) {
           ...cel, i, wynik,
           bezKosciCelowania: bezKosci ? game.i18n.format("EL.Karta.bezKosciCelowania", { ile: bezKosci, sukcesy: ocenKarte(karta, i).sukcesy }) : "",
           bezParowania: b.bezParowania,
+          obszarowy: !!b.obszarowy && !cel.linia,
           obrazeniaOpis: wynik?.obrazenia?.map(o => ({
             ...o,
             nazwa: game.i18n.localize(`EL.Obrazenia.${o.typDocelowy}`),

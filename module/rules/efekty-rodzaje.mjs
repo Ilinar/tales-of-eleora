@@ -188,3 +188,144 @@ export function efektyKonczace(efekty = [], { trwaDo, uzywajacy = "" } = {}) {
  * @param {number} poziom  jego nowy poziom w tym efekcie
  */
 export const konczySieZeStanem = (system = {}, stan = "", poziom = 0) => !!system?.trwaZeStanem && system.trwaZeStanem === stan && !(n(poziom) > 0);
+
+/* ---------- Odporność na stan ---------- */
+
+/**
+ * Czy postać jest odporna na stan (efekt `odpornoscNaStan`: stan z STANY albo `negatywne`, czyli każda Przypadłość
+ * spoza STANY_POZYTYWNE).
+ * @param {object[]} efekty  efekty postaci (system.atuty: atuty, zdolności, efekty czasowe)
+ * @param {string} stan  id stanu
+ * @returns {string[]|null}  nazwy źródeł odporności (pusta lista: źródło bez nazwy); null: postać nie jest odporna
+ */
+export function odpornoscNaStan(efekty = [], stan = "") {
+  if (!(stan in STANY)) return null;
+  const pasuje = e => e?.rodzaj === "odpornoscNaStan" && e.zawsze !== false
+    && (e.cel === stan || (e.cel === "negatywne" && !STANY_POZYTYWNE.includes(stan)));
+  const zrodla = (efekty ?? []).filter(pasuje);
+  return zrodla.length ? [...new Set(zrodla.map(e => e.zrodlo || ""))].filter(Boolean) : null;
+}
+
+/* ---------- Siła Unieruchomienia ---------- */
+
+/**
+ * Siła Unieruchomienia z efektów czasowych postaci: najwyższa liczba `sila` przy stanie Unieruchomienie w aktywnych
+ * efektach (0: żaden efekt jej nie zna, np. stan z HUD albo z ataku).
+ * @param {{id?: string, system: {aktywna?: boolean, stany?: {stan: string, poziom: number, sila?: number}[]}}[]} efekty
+ */
+export function silaUnieruchomienia(efekty = []) {
+  let sila = 0;
+  for (const i of efekty ?? []) {
+    if (i?.system?.aktywna === false) continue;
+    for (const s of i?.system?.stany ?? []) if (s?.stan === "unieruchomienie" && n(s.poziom) > 0) sila = Math.max(sila, n(s.sila));
+  }
+  return sila;
+}
+
+/**
+ * Zmiana Siły Unieruchomienia (Wyzwolenie: −sukcesy; Pętanie, Poprawa Chwytu: +Siła). Siła to najwyższa liczba ze
+ * źródeł; po zmianie źródła powyżej nowej Siły dostają nową wartość, a przy wzroście rośnie najsilniejsze źródło.
+ * @returns {{przed: number, po: number, zmiany: {id: string, stany: object[]}[]}|null}  null: żadne źródło nie zna Siły;
+ *   `po` ≤ 0 znaczy, że postać się wyzwala (stan znika w całości)
+ */
+export function planZmianySily(efekty = [], zmiana = 0) {
+  const przed = silaUnieruchomienia(efekty);
+  if (!(przed > 0)) return null;
+  const po = przed + Math.trunc(n(zmiana));
+  const zmiany = [];
+  let podniesione = false;
+  for (const i of efekty ?? []) {
+    if (i?.system?.aktywna === false) continue;
+    const stany = i?.system?.stany ?? [];
+    let zmienione = false;
+    const nowe = stany.map(s => {
+      if (s?.stan !== "unieruchomienie" || !(n(s.sila) > 0)) return s;
+      if (po < przed && n(s.sila) > po) { zmienione = true; return { ...s, sila: Math.max(0, po) }; }
+      if (po > przed && !podniesione && n(s.sila) === przed) { podniesione = zmienione = true; return { ...s, sila: po }; }
+      return s;
+    });
+    if (zmienione) zmiany.push({ id: i.id, stany: nowe });
+  }
+  return { przed, po, zmiany };
+}
+
+/* ---------- Pancerz i Odporność z efektów ---------- */
+
+/** Najniższe wartości Pancerza i Odporności z efektów `statystykaCoNajmniej` (Lojalność): { pancerz?, odpornosc? }. */
+export function statystykiCoNajmniej(efekty = []) {
+  const w = {};
+  for (const e of efekty ?? []) {
+    if (e?.rodzaj !== "statystykaCoNajmniej" || e.zawsze === false) continue;
+    w[e.cel] = Math.max(w[e.cel] ?? -Infinity, n(e.wartosc));
+  }
+  return w;
+}
+
+/** Co postać traci przez efekty `bezPremii` (Zemsta, Litania Pękniętej Ziemi): zbiór celów. */
+export const bezPremii = (efekty = []) => new Set((efekty ?? []).filter(e => e?.rodzaj === "bezPremii" && e.zawsze !== false).map(e => e.cel));
+
+/** Premia do obrażeń zaklęć z efektów `obrazeniaZaklec` (Animusz). */
+export const premiaObrazenZaklec = (efekty = []) => (efekty ?? [])
+  .filter(e => e?.rodzaj === "obrazeniaZaklec" && e.zawsze !== false).reduce((a, e) => a + n(e.wartosc), 0);
+
+/**
+ * Obrażenia zaklęcia z premią: pierwsza pozycja, która zadaje obrażenia (nie leczy), rośnie o `premia`.
+ * @param {{typ: string, wartosc: number}[]} obrazenia
+ * @param {number} premia
+ * @param {string[]} leczenia  typy, które leczą (klucze config.LECZENIA)
+ */
+export function obrazeniaZPremia(obrazenia = [], premia = 0, leczenia = Object.keys(LECZENIA)) {
+  if (!n(premia)) return obrazenia;
+  const i = (obrazenia ?? []).findIndex(o => o.typ !== "leczenie" && !leczenia.includes(o.typ) && (n(o.wartosc) > 0 || o.rosnie));
+  if (i < 0) return obrazenia;
+  return obrazenia.map((o, k) => (k === i ? { ...o, wartosc: n(o.wartosc) + n(premia) } : o));
+}
+
+/* ---------- Podnoszenie stanów ---------- */
+
+/**
+ * Nowe poziomy stanów z pola `podnies` (Przeklinający Wrogów): `stan` z STANY albo `posiadane` (każda Przypadłość
+ * z poziomami, którą cel ma, poza STANY_POZYTYWNE), o `poziom`. Krwawienie podaje się zmianą (nowe Krwawienie).
+ * @param {{stan: string, poziom?: number}[]} podnies  pozycje po pomnożeniu
+ * @param {Record<string, number>} stany  stany celu (id → poziom)
+ * @returns {Record<string, number>}  id → o ile podnieść
+ */
+export function planPodnoszenia(podnies = [], stany = {}) {
+  const w = {};
+  for (const p of podnies ?? []) {
+    const ile = Math.max(0, n(p?.poziom));
+    if (!ile) continue;
+    const ids = p.stan === "posiadane"
+      ? Object.keys(stany ?? {}).filter(id => STANY[id]?.max > 1 && n(stany[id]) > 0 && !STANY_POZYTYWNE.includes(id))
+      : p.stan in STANY ? [p.stan] : [];
+    for (const id of ids) w[id] = (w[id] ?? 0) + ile;
+  }
+  return w;
+}
+
+/* ---------- Utrata Koncentracji ---------- */
+
+/**
+ * Ile punktów Koncentracji traci postać (Niepojęty Majestacie): najwyżej tyle, ile ma, bo Koncentracja nie spada
+ * poniżej 0.
+ * @param {number} koncentracja  obecna Koncentracja postaci
+ * @param {number} ile  utrata z efektu
+ */
+export const utrataKoncentracji = (koncentracja = 0, ile = 0) => Math.max(0, Math.min(Math.floor(n(ile)), Math.floor(n(koncentracja))));
+
+/* ---------- Wyzwolenie z Unieruchomienia ---------- */
+
+/**
+ * Ramki „Nałóż” pod testem Wyzwolenia z Unieruchomienia (walka/testy.mjs): po udanym teście stan znika, po nieudanym
+ * Siła Unieruchomienia spada o sukcesy (`zmianaSily: "sukcesy"`, liczy walka/efekty-czasowe.mjs → przeliczDlaCelu).
+ * Obie działają tylko na samą postać.
+ * @param {{uuid: string, nazwa: string, img?: string, tytul: string, tytulPorazki: string}} o
+ */
+export function ramkiWyzwolenia({ uuid, nazwa, img = "", tytul, tytulPorazki }) {
+  const wspolne = { img, aktor: uuid, zrodlo: nazwa, tury: 0, koniec: "turaCelu", liczy: uuid, coIle: 1, efekty: [], stany: [],
+    obrazenia: [], cele: [{ aktor: uuid, nazwa }], tylkoCele: true };
+  return [
+    { ...wspolne, nazwa: tytul, klucz: `wyzwolenie:${uuid}`, zdejmij: [{ stan: "unieruchomienie", poziom: 0 }] },
+    { ...wspolne, nazwa: tytulPorazki, klucz: `wyzwolenie-porazka:${uuid}`, poPorazce: true, zmianaSily: "sukcesy" }
+  ];
+}

@@ -20,6 +20,7 @@ import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { zdarzenieReakcji } from "../rules/zdarzenia-akcji.mjs";
 import { nadpobudliwosc } from "./zdarzenia-akcji.mjs";
+import { ramkiWyzwolenia } from "../rules/efekty-rodzaje.mjs";
 import { znacznikiJednorazowe, wierszZnacznikaTestu, zuzywaZnacznikTestu } from "../rules/znaczniki.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
@@ -295,11 +296,17 @@ export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = n
   if (!def) return null;
   const naReakcje = !!(reakcja ?? def.reakcja);
   const co = naReakcje ? ulgi ?? [] : [];
+  // Wyzwolenie z Unieruchomienia o znanej Sile (zapisanej w efekcie czasowym): Siła to Trudność, a pod wynikiem są
+  // przyciski „Nałóż”: zdjęcie stanu po udanym teście albo obniżenie Siły o sukcesy po nieudanym.
+  const sila = klucz === "zwinnosc" ? aktor.silaUnieruchomienia ?? 0 : 0;
+  const wyzwolenie = sila > 0 ? { domyslnaTrudnosc: sila } : {};
+  const nakladanie = sila > 0 ? { nakladanie: ramkiWyzwolenia({ uuid: aktor.uuid, nazwa: aktor.name, img: aktor.img,
+    tytul: game.i18n.localize("EL.Sila.wyzwolenie"), tytulPorazki: game.i18n.localize("EL.Sila.wyzwoleniePorazka") }) } : {};
   const wynik = await przeprowadzTest(aktor, {
     tytul: game.i18n.localize(def.etykieta), podtytul: podtytul ? game.i18n.localize(podtytul) : "",
     wiersze: [...wierszeStatystyki(aktor, klucz), ...(co.length ? wierszeUlg(aktor, co, "reakcja") : [])],
     szybki, spor: kluczTestu({ statystyka: klucz }), doliczCiagly: true, uwaga,
-    dodatki: { test: { statystyka: klucz } }, dzialanie: naReakcje ? zdarzenieReakcji(reakcjaStatystyki(klucz)) : null
+    ...wyzwolenie, dodatki: { test: { statystyka: klucz }, ...nakladanie }, dzialanie: naReakcje ? zdarzenieReakcji(reakcjaStatystyki(klucz)) : null
   });
   if (wynik && naReakcje) {
     const { koszt } = kosztZWierszy(wynik.wybor?.wiersze ?? [], "reakcja");

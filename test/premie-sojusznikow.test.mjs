@@ -54,9 +54,9 @@ test("Parowanie i Zasłona używającego tylko w efekcie nakładanym", () => {
   assert.throws(() => atut({ efekty: [{ bron: "obrazenia", wartosc: 1, naPoziom: "parowanie" }] }), /naPoziom/);
 });
 
-test("wartości używającego: Parowanie, Zasłona i połowa Zasłony w górę", () => {
-  assert.deepEqual(wartosciUzywajacego({ parowanie: { wartosc: 3 }, zaslona: { wartosc: 5 } }), { parowanie: 3, zaslona: 5, zaslonaPolowa: 3 });
-  assert.deepEqual(wartosciUzywajacego({}), { parowanie: 0, zaslona: 0, zaslonaPolowa: 0 });
+test("wartości używającego: Parowanie, Zasłona, połowa Zasłony w górę, Pancerz i Odporność", () => {
+  assert.deepEqual(wartosciUzywajacego({ parowanie: { wartosc: 3 }, zaslona: { wartosc: 5 }, pancerz: { wartosc: 2 } }), { parowanie: 3, zaslona: 5, zaslonaPolowa: 3, pancerz: 2, odpornosc: 0 });
+  assert.deepEqual(wartosciUzywajacego({}), { parowanie: 0, zaslona: 0, zaslonaPolowa: 0, pancerz: 0, odpornosc: 0 });
 });
 
 test("koniec bieżącej tury liczy postać, która ma turę; inne końce bez zmian", () => {

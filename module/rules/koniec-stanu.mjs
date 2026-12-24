@@ -11,16 +11,18 @@ import { STANY } from "../config.mjs";
  * @param {string} id  klucz stanu (config.STANY)
  * @param {{silaUnieruchomienia?: string, przebicie?: number|null, silaAtakujacego?: number|null}} [o]
  *   `silaUnieruchomienia`: config.SILA_UNIERUCHOMIENIA („” = źródło jej nie podaje); `przebicie`: Przebicia ataku
- *   (null, gdy nieznane); `silaAtakujacego`: Siła unieruchamiającego (null, gdy nieznana)
- * @returns {{koniec: "wyzwolenie"|"usuniecie"|null, sila: null|{skad: "przebicia"|"opis"|"sila", wartosc: number|null}}}
+ *   (null, gdy nieznane); `silaAtakujacego`: Siła unieruchamiającego (null, gdy nieznana); `sila`: Siła zapisana w stanie
+ *   (liczba z treści, Pędy, Łańcuch; ma pierwszeństwo)
+ * @returns {{koniec: "wyzwolenie"|"usuniecie"|null, sila: null|{skad: "liczba"|"przebicia"|"opis"|"sila", wartosc: number|null}}}
  *   `koniec` null: opis stanu sam mówi, kiedy znika (Krwawienie, Osłabienie, Powalenie…)
  */
-export function koniecStanu(id, { silaUnieruchomienia = "", przebicie = null, silaAtakujacego = null } = {}) {
+export function koniecStanu(id, { silaUnieruchomienia = "", przebicie = null, silaAtakujacego = null, sila = 0 } = {}) {
   const def = STANY[id];
   if (!def) return { koniec: null, sila: null };
   const koniec = def.koniec === "wyzwolenie" ? "wyzwolenie" : def.koniec === "wlasny" ? null : "usuniecie";
   if (id !== "unieruchomienie") return { koniec, sila: null };
   const liczba = v => Number.isFinite(Number(v)) && v !== null && v !== "" ? Number(v) : null;
+  if (Number(sila) > 0) return { koniec, sila: { skad: "liczba", wartosc: Number(sila) } };
   if (silaUnieruchomienia === "przebicia") return { koniec, sila: { skad: "przebicia", wartosc: liczba(przebicie) } };
   if (silaUnieruchomienia === "opis") return { koniec, sila: { skad: "opis", wartosc: null } };
   return { koniec, sila: { skad: "sila", wartosc: liczba(silaAtakujacego) } };

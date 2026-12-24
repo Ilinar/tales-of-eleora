@@ -4,17 +4,18 @@ typ: slowo
 nazwa: Łańcuch
 poziom: 3
 # Łańcuch: stan Unieruchomienia do Wyzwolenia albo zniszczenia (bez limitu tur, do usunięcia ręcznie).
-# Siła (3 i 3 więcej za każde Wzmocnienie) to Trudność Wyzwolenia i punkty życia projekcji, nie poziom stanu.
+# Siła (3 i 3 więcej za każde Wzmocnienie) to Trudność Wyzwolenia (zapisana w stanie) i punkty życia projekcji, nie poziom stanu.
 czasowy:
   tury: 0
   stany:
     - stan: unieruchomienie
-      silaUnieruchomienia: opis
+      sila: 3
+      silaRosnie: 3
 ---
 Projekcja tworzy Łańcuch który pęta przeciwnika Unieruchamiając go z Siłą 3. Łańcuch jest trudny do zniszczenia – posiada 5 punktów Pancerza.
 
 **Wzmocnienie:** Każde wzmocnienie Łańcucha zwiększa jego Siłę o 3.
 
-*W Foundry: zaznacz cel i kliknij „Nałóż” na karcie efektów formuły: cel dostaje stan Unieruchomienia. Siła projekcji to 3 i 3 więcej za każde Wzmocnienie: tyle wynosi Trudność Wyzwolenia i tyle punktów życia ma projekcja (ma też 5 punktów Pancerza); pilnuje tego MG. Gdy cel się wyzwoli albo ktoś zniszczy projekcję, usuń efekt z karty celu.*
+*W Foundry: zaznacz cel i kliknij „Nałóż” na karcie efektów formuły: cel dostaje stan Unieruchomienia z Siłą 3 i 3 więcej za każde Wzmocnienie. Siła zapisuje się w stanie i widać ją w opisie efektu na karcie postaci. Test Zwinności Unieruchomionej postaci (Wyzwolenie) bierze ją jako Trudność, a pod wynikiem jest „Nałóż”: po udanym teście zdejmuje Unieruchomienie, po nieudanym obniża Siłę o liczbę sukcesów. Tyle samo punktów życia ma projekcja (ma też 5 punktów Pancerza); pilnuje ich MG. Gdy ktoś zniszczy projekcję, usuń efekt z karty celu.*
 
 Źródło: Postać, część „Magia Arkanów”.

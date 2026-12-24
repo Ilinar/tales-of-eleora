@@ -31,7 +31,8 @@ import { normalizuj } from "../rules/arkana.mjs";
 import { EMOCJE, MAGIA, LECZENIA, ZDEJMOWANIE } from "../config.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 import {
-  wyboryEfektu, zastosujWyborAtrybutow, wyborStanow, planZdejmowania, zastosujLeczenie, przedluzeniaZeSkryptow, trwanieEfektu, efektyKonczace
+  wyboryEfektu, zastosujWyborAtrybutow, wyborStanow, planZdejmowania, zastosujLeczenie, przedluzeniaZeSkryptow, trwanieEfektu, efektyKonczace,
+  odpornoscNaStan, planPodnoszenia, premiaObrazenZaklec, obrazeniaZPremia, utrataKoncentracji
 } from "../rules/efekty-rodzaje.mjs";
 
 const L = k => game.i18n.localize(k);
@@ -60,6 +61,11 @@ function opisEfektu(e) {
       if (e.wartosc) czesci.push(F(e.cel === "nowaUmiejetnosc" ? "EL.Efekt.kosztNowej" : "EL.Efekt.koszt", { ile: `${e.wartosc < 0 ? "−" : "+"}${Math.abs(e.wartosc)}` }));
       return `${cel}: ${czesci.join(", ")}`;
     }
+    case "odpornoscNaStan": return F("EL.Efekt.odpornosc", { stan: cel });
+    case "statystykaCoNajmniej": return F("EL.Efekt.coNajmniej", { cel, ile: `${Math.abs(e.wartosc)}${razy}` });
+    case "bezPremii": return F("EL.Efekt.bezPremii", { cel });
+    case "obrazeniaZaklec": return `${L("EL.Atut.rodzaj.obrazeniaZaklec")} ${ile}`;
+    case "bron": return e.cel === "nieuniknione" ? cel : `${L("EL.Atut.rodzaj.bron")}: ${cel} ${ile}`;
     case "stan": return F("EL.Efekt.stan", { stan: e.wartosc > 1 ? `${cel} ${e.wartosc}` : cel });
     case "zamiastZbroi": return F("EL.Efekt.zamiastZbroi", { cel, ile: `${Math.abs(e.wartosc)}${razy}` });
     case "zamiana": return `${cel}: ${L(ATRYBUTY[e.atrybut]?.etykieta ?? "")}`;
@@ -126,7 +132,7 @@ export function daneNakladania(aktor, item, { razy = null } = {}) {
     // Sam znacznik (bez pola „czasowy” w treści) trwa do zdjęcia: domyślna 1 tura ze schematu by go od razu zdjęła.
     tury: maCzasowy(czasowy) ? czasowy?.tury ?? 0 : 0, koniec, liczy, coIle: czasowy?.coIle ?? 1, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy?.efekty ?? []), pule),
     stany: foundry.utils.deepClone(czasowy?.stany ?? []),
-    obrazenia: [...foundry.utils.deepClone(czasowy?.obrazenia ?? []),
+    obrazenia: [...obrazeniaZPremia(foundry.utils.deepClone(czasowy?.obrazenia ?? []), TYPY_ZAKLEC.includes(item.type) ? premiaObrazenZaklec(aktor.system?.atuty ?? []) : 0),
       ...(zatrucie > 0 ? [{ typ: "zatrucie", wartosc: zatrucie, nieuniknione: false, rosnie: false }] : [])], ...(Number.isInteger(razy) ? { razy: Math.max(0, razy) } : {}),
     ...(item.type === "bron" ? { bron: true, prog: item.system.progEfektu } : {}),
     // Źródło ze skutkami na początku tury (skutkiObszaru: poczatekTuryEfektu i podobne): wpis zostaje jako znacznik.
@@ -140,6 +146,8 @@ export function daneNakladania(aktor, item, { razy = null } = {}) {
     // Zdejmowanie stanów przy nałożeniu, trwanie do końca zaklęcia albo walki i efekt, który znika ze stanem
     // (rules/efekty-rodzaje.mjs). Skrypt postaci może przedłużyć efekt zdolności (Pomazaniec Boży, Nieustająca Łaska).
     ...(czasowy?.zdejmij?.length ? { zdejmij: foundry.utils.deepClone(czasowy.zdejmij) } : {}),
+    // Podniesienie poziomów stanów celu (Przeklinający Wrogów; rules/efekty-rodzaje.mjs → planPodnoszenia).
+    ...(czasowy?.podnies?.length ? { podnies: foundry.utils.deepClone(czasowy.podnies) } : {}),
     ...(czasowy?.trwaDo ? { trwaDo: czasowy.trwaDo } : {}), ...(czasowy?.trwaZeStanem ? { trwaZeStanem: czasowy.trwaZeStanem } : {}),
     ...daneTrwania(aktor, item),
     // Wezwanie rzucającego ze Świętym Pasterzem albo Podwójnym Błogosławieństwem: postać z jego Łaską ma „Ile razy” + 1.
@@ -147,6 +155,9 @@ export function daneNakladania(aktor, item, { razy = null } = {}) {
     cele: [...game.user.targets].filter(t => t.actor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }))
   };
 }
+
+/** Rodzaje przedmiotów, które są zaklęciami (premia do obrażeń zaklęć z efektu `obrazeniaZaklec`, Animusz). */
+const TYPY_ZAKLEC = ["zaklecie", "slowo", "formula", "modlitwa", "litania", "emanacja", "piesn", "ciagly"];
 
 /** Przedłużenia efektu zdolności ze skryptów postaci (pusto, gdy ich nie ma). */
 function daneTrwania(aktor, item) {
@@ -182,8 +193,10 @@ function daneTatuazy(aktor, item) {
 }
 
 /** Nakładany stan słowami. Krwawienie ma poziom i czas, inne stany sam poziom (przy 1 pominięty). */
-function opisStanu({ stan, poziom, tury }) {
+function opisStanu({ stan, poziom, tury, sila = 0 }) {
   const nazwa = L(`EL.Stan.${stan}.nazwa`);
+  // Unieruchomienie z zapisaną Siłą (Trudność Wyzwolenia): „Unieruchomienie (Siła 4)”.
+  if (stan === "unieruchomienie" && Number(sila) > 0) return F("EL.Efekt.stanZSila", { stan: poziom > 1 ? `${nazwa} ${poziom}` : nazwa, ile: sila });
   if (stan !== "krwawienie") return poziom > 1 ? `${nazwa} (${poziom})` : nazwa;
   const k = daneKrwawienia({ poziom, tury });
   return `${nazwa} (${k.poziom}), ${opisTur(k.tury)}`;
@@ -208,7 +221,7 @@ function opisObrazen(lista = []) {
 
 /** Co nakłada przedmiot, słowami: obrażenia, efekty i stany ze wspólnym czasem, potem Krwawienia. */
 function opisNakladania(d, krwawienia = d.stany.filter(krwawi)) {
-  const obrazenia = [opisObrazen(d.obrazenia), opisZdejmowania(d.zdejmij)].filter(Boolean).join("; ");
+  const obrazenia = [opisObrazen(d.obrazenia), opisZdejmowania(d.zdejmij), opisPodnoszenia(d.podnies), opisZmianySily(d.zmianaSily)].filter(Boolean).join("; ");
   const wspolne = [opisEfektow(d.efekty), opisStanow(stanyZEfektem(d))].filter(Boolean);
   // Przed kliknięciem „Nałóż” nie wiadomo, czyja tura odliczy `turaBiezaca`: opis mówi „na koniec bieżącej tury”.
   let czas = d.koniec === "turaBiezaca" && !d.liczy && d.tury > 0 ? `${opisTur(d.tury)} (${L("EL.Efekt.koniecOpcja.turaBiezaca")})`
@@ -221,6 +234,20 @@ function opisNakladania(d, krwawienia = d.stany.filter(krwawi)) {
   if (trwaDo) czas = F("EL.Efekt.trwaDoCzas", { do: L(`EL.Efekt.trwaDoOpcja.${trwaDo}`), czas });
   if (d.trwaZeStanem) czas = `${czas}, ${F("EL.Efekt.trwaZeStanemCzas", { stan: L(`EL.Stan.${d.trwaZeStanem}.nazwa`) })}`;
   return [obrazenia, wspolne.length ? [...wspolne, czas].join(", ") : "", ...krwawienia.map(opisStanu)].filter(Boolean).join("; ");
+}
+
+/** Podnoszone stany słowami: „podnosi o 1: każdą Przypadłość celu”. */
+function opisPodnoszenia(lista = []) {
+  const czesci = (lista ?? []).filter(x => x.poziom > 0).map(x => F("EL.Podnies.pozycja", { ile: x.poziom,
+    co: x.stan === "posiadane" ? L("EL.Podnies.posiadane") : L(`EL.Stan.${x.stan}.nazwa`) }));
+  return czesci.length ? F("EL.Podnies.opis", { stany: czesci.join(", ") }) : "";
+}
+
+/** Zmiana Siły Unieruchomienia słowami (Wyzwolenie po nieudanym teście: „Siła Unieruchomienia −2”). */
+function opisZmianySily(zmiana) {
+  const ile = Number(zmiana);
+  if (!Number.isFinite(ile) || !ile) return "";
+  return F("EL.Sila.opis", { ile: `${ile < 0 ? "−" : "+"}${Math.abs(ile)}` });
 }
 
 /** Zdejmowane stany słowami: „zdejmuje: Krwawienie, Zmrożenie −2, 1 wybraną Przypadłość, efekty mikstur”. */
@@ -245,7 +272,7 @@ function opisZdejmowania(lista = []) {
 function opisKoncowBezCzasu(d) {
   const stany = stanyZEfektem(d);
   const sila = silaPostaci(d.aktor);
-  const wpisy = stany.map(s => ({ s, koniec: opisKoncaStanu(s.stan, { silaUnieruchomienia: s.silaUnieruchomienia ?? "", przebicie: d.przebicie ?? null, silaAtakujacego: sila }) }))
+  const wpisy = stany.map(s => ({ s, koniec: opisKoncaStanu(s.stan, { silaUnieruchomienia: s.silaUnieruchomienia ?? "", przebicie: d.przebicie ?? null, silaAtakujacego: sila, sila: s.sila ?? 0 }) }))
     .filter(w => w.koniec);
   if (stany.length === 1 && !d.efekty?.length) return wpisy[0]?.koniec ?? "";
   return wpisy.map(w => `${L(`EL.Stan.${w.s.stan}.nazwa`)}: ${w.koniec}`).join("; ");
@@ -270,7 +297,8 @@ const daneZWiadomosci = message =>
 /** Czy po przeliczeniu nie zostało nic do nałożenia (efekty, stany, obrażenia i leczenie). */
 const pustyEfekt = d => {
   const o = obrazeniaNakladane(d.obrazenia);
-  return !d.efekty?.length && !d.stany?.length && !o.obrazenia.length && !o.leczenie && !o.leczenia.length && !d.zdejmij?.length && !bezEfektow(d);
+  return !d.efekty?.length && !d.stany?.length && !o.obrazenia.length && !o.leczenie && !o.leczenia.length && !d.zdejmij?.length && !bezEfektow(d)
+    && !(d.podnies ?? []).some(x => x.poziom > 0) && !(Number(d.zmianaSily) || 0);
 };
 /** Efekt, który działa bez liczb: znacznik (Łaska, Szepty) albo jednorazowy znacznik testu lub obrony. */
 const bezEfektow = d => !!(d.znacznik || d.jednorazowy === "test" || d.jednorazowy === "obrona");
@@ -283,6 +311,11 @@ const bezEfektow = d => !!(d.znacznik || d.jednorazowy === "test" || d.jednorazo
  * @returns {{dane: object, razy: number|null, reczny: boolean, znany: boolean, klucz: string, pusty: boolean}}
  */
 function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
+  // Wyzwolenie po porażce (walka/testy.mjs): Siła Unieruchomienia spada o sukcesy nieudanego testu.
+  if (d.zmianaSily === "sukcesy") {
+    const karta = message?.getFlag(SYSTEM_ID, "karta");
+    d = { ...d, zmianaSily: -(karta ? ocenKarte(karta).sukcesy ?? 0 : 0) };
+  }
   // Unieruchomienie o Sile równej Przebiciom: opis końca stanu podaje Przebicia ataku na ten cel.
   const silaZPrzebic = stanyZEfektem(d).some(s => s.silaUnieruchomienia === "przebicia");
   if (!rosnie(d)) {
@@ -357,7 +390,7 @@ async function wyborPrzyNalozeniu(dane, cel, pamiec = {}) {
 /** Okno wyboru atrybutów: jeden atrybut z listy albo liczba przy każdym (Wzmocniona Przemiana, Kształt Bestii). */
 async function oknoAtrybutow(nazwa, wybory) {
   const pola = wybory.map((w, i) => {
-    const etykieta = esc(`${L(`EL.Atut.rodzaj.${w.rodzaj}`)}${w.rodzaj === "poziomAtrybutu" ? ` ${w.wartosc < 0 ? "−" : "+"}${Math.abs(w.wartosc)}` : ""}`);
+    const etykieta = esc(`${L(`EL.Atut.rodzaj.${w.rodzaj}`)}${["poziomAtrybutu", "pula"].includes(w.rodzaj) ? ` ${w.wartosc < 0 ? "−" : "+"}${Math.abs(w.wartosc)}${w.rodzaj === "pula" ? " k6" : ""}` : ""}`);
     if (w.tryb === "jeden") {
       const opcje = w.atrybuty.map(a => `<option value="${a}">${esc(L(ATRYBUTY[a].etykieta))}</option>`).join("");
       return `<label>${etykieta} <select name="w${i}">${opcje}</select></label>`;
@@ -459,7 +492,7 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: 
   const d = tatuaze.length && cel === d0.aktor && d0.zatrucieTatuazu > 0
     ? { ...d0, obrazenia: obrazeniaPoTatuazu(d0.obrazenia, d0.zatrucieTatuazu) } : d0;
   // Zapis zmian celu (efekt, stany, Krwawienia, obrażenia i leczenie) do cofnięcia prawym klikiem (czat/cofanie.mjs).
-  const { zmiany, wynik: nalozony } = await aktor.zapiszZmiany(() => nalozZmiany(message, aktor, d, { samo, ponownie }), { zdjecie: !!d.zdejmij?.length });
+  const { zmiany, wynik: nalozony } = await aktor.zapiszZmiany(() => nalozZmiany(message, aktor, d, { samo, ponownie }), { zdjecie: !!(d.zdejmij?.length || d.zmianaSily || d.stany?.some(s => s.silaDodaj)) });
   if (!nalozony) return false;
   await zapiszZastosowanie(message, { klucz: `efekt:${kluczWiadomosci}`, rodzaj: "efekt", kto: nadawca, aktor, zmiany,
     dane: { cel, nr, klucz: kluczWiadomosci }, opis: F("EL.Karta.stanNalozony", { stan: d.nazwa }) });
@@ -507,8 +540,23 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
   // (Odsłonięcie z drugiego „Tam!”), dodają poziom do starego (rules/efekty-czasowe.mjs → stanyPoNalozeniu).
   // Ponowne nałożenie z tej samej wiadomości (mocniejszy wynik) tylko wymienia wpis.
   const stareEfekty = aktor.items.filter(i => i.type === "efekt" && i.system.klucz === d.klucz);
-  const stany = stanyPoNalozeniu(stanyZEfektem(d).map(({ stan, poziom }) => ({ stan, poziom })),
+  // Odporność celu na stan (efekt `odpornoscNaStan`): ten stan nie wchodzi, a czat mówi dlaczego (actor.odpornyNa).
+  const odporne = new Set(d.stany.map(s => s.stan).filter(id => odpornoscNaStan(aktor.system.atuty ?? [], id)));
+  if (!ponownie) for (const id of odporne) await aktor.odpornyNa(id);
+  // Siła Unieruchomienia (Trudność Wyzwolenia) zapisana w stanie efektu (actor.silaUnieruchomienia).
+  const sila = s => silaStanu(s, d);
+  // silaDodaj: cel już Unieruchomiony, więc Siła rośnie zamiast nowego stanu (Pętanie, Poprawa Chwytu, Nić Zwątpienia).
+  // Gdy żaden efekt celu nie zna Siły, stan wchodzi zwykle, z własną Siłą.
+  const doDodania = !ponownie && aktor.maStan("unieruchomienie")
+    ? stanyZEfektem(d).find(s => s.stan === "unieruchomienie" && s.silaDodaj && sila(s) > 0 && !odporne.has(s.stan)) : null;
+  const dodanaSila = doDodania ? await aktor.zmienSileUnieruchomienia(sila(doDodania)) : null;
+  const stany = stanyPoNalozeniu(stanyZEfektem(d).filter(s => !odporne.has(s.stan) && !(dodanaSila && s === doDodania))
+    .map(s => ({ stan: s.stan, poziom: s.poziom, ...(sila(s) > 0 ? { sila: sila(s) } : {}) })),
     ponownie ? [] : stareEfekty.map(i => i.system), STANY);
+  // Zmiana Siły bez nowego stanu (Wyzwolenie po porażce): null, gdy żaden efekt celu nie zna Siły.
+  const zmianaSily = !ponownie && Number(d.zmianaSily) ? await aktor.zmienSileUnieruchomienia(Number(d.zmianaSily)) : null;
+  // Podniesienie poziomów stanów celu (Przeklinający Wrogów): jak każdy otrzymany stan, więc odporność też działa.
+  const podniesione = ponownie ? [] : await podniesStany(aktor, d);
   // Znacznik (Łaska, Szepty, źródło kart na początku tury) i jednorazowy znacznik: wpis efektu bez stanów i efektów.
   const maWpis = d.efekty.length > 0 || stany.length > 0 || bezEfektow(d);
   // Zdejmowanie stanów (przed nowym wpisem, żeby nie zdjąć tego, co właśnie nakłada). Przy ponownym nałożeniu
@@ -536,7 +584,7 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
   }
   // Czwarte Krwawienie się nie nakłada, więc nie trafia do opisu; gdy nic nie weszło, przycisk zostaje.
   const krwawienia = [];
-  if (!ponownie) for (const s of d.stany.filter(krwawi)) if (await aktor.nalozKrwawienie(s)) krwawienia.push(s);
+  if (!ponownie) for (const s of d.stany.filter(krwawi)) if (!odporne.has(s.stan) && await aktor.nalozKrwawienie(s)) krwawienia.push(s);
   // Obrażenia i leczenie (zaklęcia): od razu, bez wpisu na postaci. Przy ponownym nałożeniu mocniejszego wyniku
   // drugi raz nie dochodzą, tak jak Krwawienia.
   const zadane = ponownie ? false : await zadajObrazeniaEfektu(aktor, d);
@@ -545,11 +593,22 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
     await naCzat(F(zdjete.length ? "EL.Zdejmij.czat" : "EL.Zdejmij.brak", { nazwa: e(aktor.name), efekt: e(d.nazwa), stany: e(zdjete.join(", ")) }),
       { aktor, whisper: samo && message.whisper.length ? [...message.whisper] : null });
   }
-  if (!maWpis && !krwawienia.length && !zadane && !zdjete.length && !ponownie) return false;
+  const e = foundry.utils.escapeHTML;
+  const ukryte = samo && message.whisper.length ? [...message.whisper] : null;
+  if (dodanaSila || zmianaSily) {
+    const w = dodanaSila ?? zmianaSily;
+    await naCzat(F(w.po > 0 ? "EL.Sila.czat" : "EL.Sila.wyzwolony", { nazwa: e(aktor.name), efekt: e(d.nazwa), przed: w.przed, po: w.po }), { aktor, whisper: ukryte });
+  } else if (!ponownie && Number(d.zmianaSily)) {
+    await naCzat(F("EL.Sila.nieznana", { nazwa: e(aktor.name), efekt: e(d.nazwa), ile: Math.abs(Number(d.zmianaSily)) }), { aktor, whisper: ukryte });
+  }
+  if (podniesione.length) await naCzat(F("EL.Podnies.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), stany: e(podniesione.join(", ")) }), { aktor, whisper: ukryte });
+  const cosZmienione = dodanaSila || Number(d.zmianaSily) || podniesione.length || odporne.size;
+  if (!maWpis && !krwawienia.length && !zadane && !zdjete.length && !ponownie && !cosZmienione) return false;
   if (maWpis || krwawienia.length) {
-    const e = foundry.utils.escapeHTML;
     // Obrażenia mają własny komunikat (aktor.zadajObrazenia, Magiczne Leczenie).
-    await naCzat(F("EL.Efekt.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), opis: e(opisNakladania({ ...d, obrazenia: [] }, krwawienia)) }),
+    await naCzat(F("EL.Efekt.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), opis: e(opisNakladania({ ...d, obrazenia: [], podnies: [], zmianaSily: 0,
+      // Bez stanów, na które cel jest odporny, i bez Siły dodanej do istniejącego Unieruchomienia (mają własny komunikat).
+      stany: d.stany.filter(s => !odporne.has(s.stan) && !(dodanaSila && s === doDodania)) }, krwawienia)) }),
       // Samoczynnie po rzucie ukrytym: komunikat widzą tylko ci, którzy widzą rzut.
       { aktor, whisper: samo && message.whisper.length ? [...message.whisper] : null });
     if (!ponownie) {
@@ -559,6 +618,31 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
     }
   }
   return true;
+}
+
+/**
+ * Siła Unieruchomienia nakładanego stanu: liczba z treści (`sila`, po pomnożeniu), Przebicia ataku („przebicia”) albo
+ * Siła używającego (źródło jej nie podaje). „opis”: Siłę zna tylko opis, więc 0 (pamięta ją MG).
+ */
+function silaStanu(s, d) {
+  if (s.stan !== "unieruchomienie") return 0;
+  if (Number(s.sila) > 0) return Number(s.sila);
+  if (s.silaUnieruchomienia === "opis") return 0;
+  if (s.silaUnieruchomienia === "przebicia") return Math.max(0, Number(d.przebicie) || 0);
+  return Math.max(0, Number(silaPostaci(d.aktor)) || 0);
+}
+
+/** Podnieś stany celu z pola `podnies` (rules/efekty-rodzaje.mjs → planPodnoszenia). Zwraca zmiany słowami. */
+async function podniesStany(aktor, d) {
+  if (!d.podnies?.length) return [];
+  const opisy = [];
+  for (const [id, ile] of Object.entries(planPodnoszenia(d.podnies, aktor.stany))) {
+    const przed = aktor.stany[id] ?? 0;
+    await aktor.zmienStan(id, ile, { otrzymany: true, autor: d.aktor ?? "" });
+    const po = aktor.stany[id] ?? 0;
+    if (po > przed) opisy.push(`${L(`EL.Stan.${id}.nazwa`)} ${przed} → ${po}`);
+  }
+  return opisy;
 }
 
 /**
@@ -638,6 +722,7 @@ export async function zadajObrazeniaEfektu(aktor, d) {
  */
 async function leczRodzaj(aktor, { typ, wartosc }, d) {
   const def = LECZENIA[typ];
+  if (def?.koncentracja) return odbierzKoncentracje(aktor, wartosc, d);
   const s = aktor.system;
   const z = s.zdrowie;
   const w = zastosujLeczenie({ max: z.max, magia: z.magia, fizyczne: z.fizyczne, obuchowe: z.obuchowe, zatrucie: s.zatrucie?.wartosc ?? 0 }, typ, wartosc);
@@ -653,6 +738,19 @@ async function leczRodzaj(aktor, { typ, wartosc }, d) {
 }
 
 const n = v => Number(v) || 0;
+
+/**
+ * Utrata punktów Koncentracji (Niepojęty Majestacie): spada `koncentracjaMod`, więc punkty wracają z końcem albo
+ * Zerwaniem zaklęcia postaci, a Koncentracja nie spada poniżej 0 (rules/efekty-rodzaje.mjs → utrataKoncentracji).
+ */
+async function odbierzKoncentracje(aktor, wartosc, d) {
+  const m = aktor.system.magia;
+  const e = foundry.utils.escapeHTML;
+  const ile = m ? utrataKoncentracji(m.koncentracja, wartosc) : 0;
+  if (ile) await aktor.update({ "system.magia.koncentracjaMod": n(m.koncentracjaMod) - ile });
+  await naCzat(F(ile ? "EL.Leczenie.utrataKoncentracji.czat" : "EL.Leczenie.utrataKoncentracji.brak",
+    { nazwa: e(aktor.name), ile, zrodlo: e(d.zrodlo ?? d.nazwa) }), { aktor });
+}
 
 /**
  * Siła grupy (Dowódca): sojusznik dotknięty Okrzykiem w tej turze trafia do pamięci krzyczącego. Liczy się efekt
@@ -751,7 +849,8 @@ function stanKarty(message, d) {
   if (!karta) return zAtakuSpelniony(d) ? { zdany: true, cele: d.cele } : { zdany: false, cele: [] };
   const ocena = ocenKarte(karta);
   // mimoPorazki: efekt działa niezależnie od wyniku testu (rzut preparatem w miejsce spada zawsze, tylko się odchyla).
-  const zdanyTest = karta.atak || d.mimoPorazki ? true : ocena.zdany;
+  // poPorazce: efekt nieudanego testu (Wyzwolenie obniża Siłę Unieruchomienia o sukcesy porażki).
+  const zdanyTest = karta.atak || d.mimoPorazki ? true : d.poPorazce ? !ocena.zdany : ocena.zdany;
   // Okrzyk „za każde N sukcesów” bez choćby jednego Zaliczenia: działa tylko na cele, z którymi wygrał spór
   // (sama stała część efektu), bez „Nałóż na siebie” i „na zaznaczone”.
   // Okrzyk „przebicia” liczy efekt z przebić każdego celu, więc Zaliczeń z sukcesów nie sprawdza.

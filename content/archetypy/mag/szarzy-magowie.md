@@ -35,6 +35,12 @@ skrypty:
   # Poziom 6 – Namacalne Iluzje: okno Słowa Żywiołu za Reakcję pisze, czy trwa Pusta Formuła.
   - skrypt: namacalneIluzje
     odPoziomu: 6
+  # Poziom 3 – Przerażające Wizje: karta reakcji wypisuje przeciwników w obszarach twoich Iluzji.
+  - skrypt: przerazajaceWizje
+    odPoziomu: 3
+  # Poziom 9 – Koszmar: Przerażające Wizje wskazują wszystkich przeciwników w obszarach Iluzji.
+  - skrypt: koszmar
+    odPoziomu: 9
 ---
 Magowie Mgły, zwani też Szalonymi, to niewielkie bractwo magów specjalizujących się w magii Iluzji; swoją siedzibę mają wysoko w górach Kharmoru.
 
@@ -57,7 +63,7 @@ Możesz użyć Wolnego Słowa – Podtrzymanie w ramach reakcji na początku swo
 > **Przerażające Wizje** (reakcja)
 > Tej reakcji możesz użyć na końcu swojej tury, gdy co najmniej jeden przeciwnik znajduje się w obszarze twojego Zaklęcia Iluzji. Wybrany przeciwnik musi natychmiast wykonać reakcję Ucieczki.
 
-*W Foundry: „Przerażające Wizje” są na liście reakcji: zużywają Reakcję i piszą w czacie. Reakcję Ucieczki wykonuje przeciwnik, a pilnuje tego MG. Tego, kto stoi w obszarze Iluzji, system nie sprawdza.*
+*W Foundry: „Przerażające Wizje” są na liście reakcji: zużywają Reakcję i piszą w czacie. Karta wypisuje przeciwników, którzy stoją w obszarach twoich Iluzji na mapie (obszar Słowa z Pustej Formuły albo zaklęcia Iluzji), a jedynego z nich wskazuje jako cel. Gdy nikt tam nie stoi, system ostrzega, ale reakcji nie przerywa. Reakcję Ucieczki wykonuje przeciwnik, a pilnuje tego MG.*
 
 ## Poziom 4 – Szkoła Iluzji
 
@@ -94,7 +100,7 @@ Gdy używasz Zaklęć Iluzji, dodaj 3 kostki do testów inkantacji Projekcji.
 
 Gdy używasz Przerażających Wizji, ich efekt wpływa na wszystkich przeciwników w obszarze zaklęcia.
 
-*W Foundry: system tego nie liczy. Reakcję Ucieczki wykonują wszyscy przeciwnicy w obszarze Iluzji, a pilnuje tego MG.*
+*W Foundry: karta Przerażających Wizji pisze, że Ucieczkę wykonują wszyscy przeciwnicy w obszarach twoich Iluzji, i wskazuje ich jako cele (żetony na mapie). Reakcje Ucieczki wykonują oni, a pilnuje tego MG.*
 
 ## Poziom 10 – Nieustające Omamy
 

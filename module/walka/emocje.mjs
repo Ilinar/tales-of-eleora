@@ -31,6 +31,7 @@ import { naCzat } from "../czat/wiadomosci.mjs";
 import { kompendium } from "../kompendia.mjs";
 import { wykonaj, zarejestruj, uprawniony } from "../czat/socket.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { wskazaneDalejNiz } from "./polozenie.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -306,6 +307,9 @@ async function wybierzEmocje(aktor, { tytul, limit = 0 }) {
   }));
 }
 
+/** Zasięg Rozładowania Radości w metrach: zwykły i z Duchowym wsparciem (Mnich, poziom 7). */
+export const ZASIEG_RADOSCI = { zwykly: 3, wsparcie: 10 };
+
 /**
  * Rozładowanie (reakcja Czarownika 1): zdejmuje do limitu punktów Mocy jednej emocji, a karta podaje efekt tej emocji
  * (Gniew obrażenia Ogłuszające, Strach kości Obrony, Radość ruch, Smutek Unieruchomienie). Efekt stosuje gracz.
@@ -319,8 +323,16 @@ export async function rozladowanieMocy(aktor, { wylaczenie = "" } = {}) {
   if (!r.zdjete) return null;
   await aktor.update({ "system.magia.emocje": r.emocje, ...kosztInkantacji(aktor.system, "reakcja") });
   // Wyłączenie (atut): za każdy rozładowany punkt jedna postać wyłączona z Wyładowania zamiast skutku Rozładowania.
+  // Radość: wskazana postać w zasięgu 3 m, z Duchowym wsparciem (Mnich, skrypt `duchoweWsparcie`) 10 m (śledzi, nie blokuje).
+  const wsparcie = wybor.emocja === "radosc" ? (aktor.system.skrypty ?? []).find(s => s.skrypt === "duchoweWsparcie") : null;
+  if (wybor.emocja === "radosc" && !wylaczenie) {
+    const zasieg = wsparcie ? ZASIEG_RADOSCI.wsparcie : ZASIEG_RADOSCI.zwykly;
+    const dalej = wskazaneDalejNiz(aktor, zasieg);
+    if (dalej.length) ui.notifications.warn(F("EL.Emocje.radoscPozaZasiegiem", { zasieg, cele: dalej.join(", ") }));
+  }
   const skutek = wylaczenie ? F("EL.Znacznik.wylaczenie", { zrodlo: wylaczenie, ile: r.zdjete })
-    : F(`EL.Emocje.skutekRozladowania.${wybor.emocja}`, { ile: r.zdjete, obrazenia: 2 * r.zdjete });
+    : [F(`EL.Emocje.skutekRozladowania.${wybor.emocja}`, { ile: r.zdjete, obrazenia: 2 * r.zdjete }),
+      wsparcie ? F("EL.Emocje.duchoweWsparcie", { zrodlo: wsparcie.zrodlo, zasieg: ZASIEG_RADOSCI.wsparcie }) : ""].filter(Boolean).join(" ");
   await naCzat(`<p>${esc(F("EL.Emocje.kartaRozladowania", { nazwa: aktor.name, emocja: nazwaEmocji(wybor.emocja), ile: r.zdjete }))}</p>`
     + `<p>${esc(skutek)}</p>`, { aktor });
   if (!czySkupiona(r.emocje) && aktor.system.magia.inkantacja?.forma === "emocje") await koniecZaklecia(aktor);

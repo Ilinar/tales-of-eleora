@@ -20,7 +20,7 @@ import { kluczDzialania } from "../rules/zdarzenia-akcji.mjs";
 import { dodajSprawce } from "../rules/sprawcy.mjs";
 import { zapisZmian, odwrocenie, cofnijCelowanie, opisCofniecia } from "../rules/cofanie.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
-import { konczySieZeStanem } from "../rules/efekty-rodzaje.mjs";
+import { konczySieZeStanem, odpornoscNaStan, silaUnieruchomienia, planZmianySily } from "../rules/efekty-rodzaje.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -239,7 +239,8 @@ export class EleoraActor extends Actor {
    * jakby była Zaskoczona”). Ręcznie nałożonego Zaskoczenia nie dotyka.
    */
   async zaskoczPrzedTura() {
-    if (!this.maStan("zaskoczenie")) await this.ustawStan("zaskoczenie", 1, { auto: true });
+    // Odporność na Zaskoczenie (Litania Światła w Mroku): walka go nie nakłada.
+    if (!this.maStan("zaskoczenie") && !odpornoscNaStan(this.system.atuty ?? [], "zaskoczenie")) await this.ustawStan("zaskoczenie", 1, { auto: true });
   }
 
   /** Zdejmij Zaskoczenie, jeśli nałożyła je walka (ręczne zostaje). */
@@ -253,9 +254,12 @@ export class EleoraActor extends Actor {
    * poziomie, minus odejmuje poziomy od tych, które skończą się najwcześniej.
    * `otrzymany`: stan przychodzi z zewnątrz (nie np. Podpalenie rosnące na koniec tury), więc liczą się atuty
    * `pierwszyStan`. Poziomy, które przepadły przez atut, też liczą się jako nałożone.
+   * Stan otrzymany, na który postać ma odporność (efekt `odpornoscNaStan`), nie wchodzi; czat o tym pisze. `reczny`:
+   * zmiana z HUD żetonu, decyzja MG, więc odporność jej nie zatrzymuje.
    * @returns {Promise<number|false>} nowy poziom; false, gdy Krwawienia nie da się już nałożyć
    */
-  async zmienStan(id, zmiana, { otrzymany = true, autor = "" } = {}) {
+  async zmienStan(id, zmiana, { otrzymany = true, autor = "", reczny = false } = {}) {
+    if (otrzymany && !reczny && zmiana > 0 && await this.odpornyNa(id)) return this.stany[id] ?? 0;
     // Pierwsze poziomy stanu w walce mogą przepaść (Zaszczytne Blizny); Krwawienie sprawdza nalozKrwawienie.
     if (otrzymany && id !== "krwawienie" && zmiana > 0) {
       zmiana = await this.#pominPierwszyStan(id, zmiana);
@@ -270,7 +274,7 @@ export class EleoraActor extends Actor {
       return this.stany[id] ?? 0;
     }
     if (id !== "krwawienie") return this.ustawStan(id, (this.stany[id] ?? 0) + zmiana);
-    if (zmiana > 0) return await this.nalozKrwawienie({ poziom: zmiana }) ? this.stany[id] ?? 0 : false;
+    if (zmiana > 0) return await this.nalozKrwawienie({ poziom: zmiana, ...(reczny ? { reczny: true } : {}) }) ? this.stany[id] ?? 0 : false;
     for (let i = 0; i < -zmiana; i++) {
       const po = odejmijPoziom(this.krwawienia);
       if (!po) break;
@@ -294,6 +298,9 @@ export class EleoraActor extends Actor {
   }
 
   async #nalozKrwawienie(dane) {
+    // Odporność na Krwawienie (Maść ze Śluzu Salamandry, Litania Gładzącego Rany): Krwawienie nie wchodzi, ale liczy się
+    // jak nałożone (przycisk nie zostaje). Ręcznie z HUD żetonu wchodzi.
+    if (!dane.bezAtutow && !dane.reczny && await this.odpornyNa("krwawienie")) return true;
     if (!dane.bezAtutow) {
       const poziom = await this.#pominPierwszyStan("krwawienie", daneKrwawienia(dane).poziom);
       if (!poziom) return true;
@@ -332,7 +339,7 @@ export class EleoraActor extends Actor {
   async toggleStatusEffect(statusId, { active, overlay = false } = {}) {
     const def = STANY[statusId];
     if (!def) return super.toggleStatusEffect(statusId, { active, overlay });
-    if (def.max > 1) return this.zmienStan(statusId, overlay ? -1 : 1);
+    if (def.max > 1) return this.zmienStan(statusId, overlay ? -1 : 1, { reczny: true });
     await this.#usunOsieroconeIkony(statusId);
     const jest = this.maStan(statusId);
     const cel = active ?? !jest;
@@ -426,7 +433,8 @@ export class EleoraActor extends Actor {
       krwawieniaDane: Object.fromEntries(this.krwawienia.map(k => [k.id, { poziom: k.poziom, tury: k.tury }])), efekty,
       umierajacy: !!this.umierajacy, krwawienieUmierania: this.umierajacy?.krwawienie ?? null,
       martwy: !!this.statuses?.has("martwy"),
-      pamiec: pamiec === undefined || pamiec === null ? null : String(pamiec)
+      pamiec: pamiec === undefined || pamiec === null ? null : String(pamiec),
+      koncentracjaMod: this.system.magia?.koncentracjaMod ?? 0
     };
   }
 
@@ -465,6 +473,7 @@ export class EleoraActor extends Actor {
       if (c.cofniete) { zmiany["system.walka.cele"] = c.lista; celowanie = c.cofniete; }
     }
     if (o.pamiec?.wartosc) zmiany[`flags.${SYSTEM_ID}.pamiec`] = o.pamiec.wartosc;
+    if ("koncentracjaMod" in o && this.system.magia) zmiany["system.magia.koncentracjaMod"] = o.koncentracjaMod;
     // Umieranie znika przed Zdrowiem i Krwawieniami: inaczej hooki uznają postać za uleczoną albo zatamowaną
     // (tales-of-eleora.mjs) i zdejmują Krwawienia z broni oraz rzucają na tabelę ran.
     if (o.zdejmijUmieranie) await krok("umieranie", () => this.unsetFlag(SYSTEM_ID, "umierajacy"));
@@ -886,6 +895,38 @@ export class EleoraActor extends Actor {
    * Efekt `pierwszyStan` (Zaszczytne Blizny): pierwsze poziomy stanu w walce przepadają, z wpisem na czacie.
    * @returns {Promise<number>} ile poziomów nałożyć
    */
+  /**
+   * Czy postać jest odporna na stan (efekt `odpornoscNaStan`, rules/efekty-rodzaje.mjs). Gdy tak, czat pisze, że stan nie
+   * wszedł i dlaczego.
+   */
+  async odpornyNa(id) {
+    const zrodla = odpornoscNaStan(this.system.atuty ?? [], id);
+    if (!zrodla) return false;
+    const e = foundry.utils.escapeHTML;
+    await naCzat(game.i18n.format("EL.OdpornoscNaStan.czat", { nazwa: e(this.name), stan: game.i18n.localize(`EL.Stan.${id}.nazwa`),
+      zrodlo: e(zrodla.join(", ") || game.i18n.localize("EL.OdpornoscNaStan.efekt")) }), { aktor: this });
+    return true;
+  }
+
+  /** Siła Unieruchomienia z efektów czasowych postaci (0: nieznana; rules/efekty-rodzaje.mjs → silaUnieruchomienia). */
+  get silaUnieruchomienia() {
+    return this.maStan("unieruchomienie") ? silaUnieruchomienia(this.items.filter(i => i.type === "efekt")) : 0;
+  }
+
+  /**
+   * Zmień Siłę Unieruchomienia o `zmiana` (Wyzwolenie: −sukcesy, Pętanie: +Siła). Siła 0 albo mniej: postać się wyzwala,
+   * stan znika ze wszystkich źródeł.
+   * @returns {Promise<{przed: number, po: number}|null>}  null: żaden efekt nie zna Siły
+   */
+  async zmienSileUnieruchomienia(zmiana) {
+    if (!this.maStan("unieruchomienie")) return null;
+    const plan = planZmianySily(this.items.filter(i => i.type === "efekt"), zmiana);
+    if (!plan) return null;
+    if (plan.po <= 0) await this.ustawStan("unieruchomienie", 0);
+    else if (plan.zmiany.length) await this.updateEmbeddedDocuments("Item", plan.zmiany.map(z => ({ _id: z.id, "system.stany": z.stany })));
+    return { przed: plan.przed, po: Math.max(0, plan.po) };
+  }
+
   async #pominPierwszyStan(id, poziom) {
     const w = pierwszyStan(this.system.atuty ?? [], this.pamiec, id, poziom);
     if (!w.zignorowane) return poziom;

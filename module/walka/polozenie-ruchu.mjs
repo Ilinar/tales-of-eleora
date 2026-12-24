@@ -9,13 +9,18 @@
  * - Znienacka (Rzezimieszek): ruch zakończony na Pełnej Flance przeciwnika daje kartę z Atakiem Okazyjnym na niego.
  * - Pogoń (Turak): przeciwnik wychodzi z zasięgu broni białej postaci, czat przypomina o reakcji Pogoń.
  * - Zamęt (Wichrzyciel): pierwszy ruch po reakcji Zamęt wypisuje postacie mijane po drodze.
+ * - Pętla (atut): ruch po co najmniej 3 polach obok przeciwnika przypomina o reakcji Pętla.
+ * - Zniknięcie (Wargin): pierwszy ruch po Skoku w tej turze, zakończony co najmniej 3 m od najbliższego przeciwnika,
+ *   przypomina o teście Ukrywania.
+ * - Bezpieczeństwo (Obrońca) i Taktyka Obronna (Mistrz Stada): efekt, który trwa, dopóki postać stoi obok innej,
+ *   znika, gdy po ruchu którejkolwiek z nich przestają sąsiadować.
  * Karty tylko śledzą: niczego nie zużywają i nie blokują.
  */
-import { WARUNKI_GDY } from "../config.mjs";
+import { WARUNKI_GDY, SYSTEM_ID } from "../config.mjs";
 import { polaDrogi } from "../rules/zdarzenia-akcji.mjs";
 import { punktyNaDrodze } from "../rules/obszary-skutki.mjs";
 import { wZasiegu, zasiegBroni, zasiegZAtutow, flanka, stronaNastawienia, widoczneZetony, ruchWZasiegu, wyjscieZZasiegu,
-  mijaneNaDrodze } from "../rules/polozenie.mjs";
+  mijaneNaDrodze, polaDrogiObok, sasiaduja, metryMiedzy } from "../rules/polozenie.mjs";
 import { bronPrzeladowana } from "../rules/skrypty.mjs";
 import { premieStatystyk, puleAtrybutow } from "../rules/atuty.mjs";
 import { siatkaSceny, prostokat, przytomny, wrogieNaScenie, uzbrojony } from "./polozenie.mjs";
@@ -121,6 +126,89 @@ export async function polozeniePoRuchu(zeton, droga) {
   }
   await znienacka(zeton, siatka);
   await zamet(zeton, pola, siatka);
+  await petla(zeton, pola, siatka);
+  await znikniecie(zeton, siatka);
+  await odejsciaOdSasiada(zeton.parent, siatka);
+}
+
+/** Pętla: tyle różnych pól drogi obok przeciwnika wystarcza do reakcji (atut Pętla). */
+export const PETLA_POLA = 3;
+
+/**
+ * Pętla: ruch po co najmniej PETLA_POLA polach sąsiadujących z przeciwnikiem. Liczy jeden ruch żetonu, nie sumę ruchów
+ * w turze (docs/DO-DECYZJI.md, „Liczenie: położenie”).
+ */
+async function petla(zeton, pola, siatka) {
+  const aktor = zeton.actor;
+  const s = skrypt(aktor, "petla");
+  if (!s) return;
+  for (const t of wrogieNaScenie(zeton)) {
+    if (!t.actor || !przytomny(t)) continue;
+    const ile = polaDrogiObok(pola, prostokat(t, siatka), siatka);
+    if (ile >= PETLA_POLA) await naCzat(`<p>${e(F("EL.Polozenie.petla", { kto: aktor.name, cel: t.name, ile, zrodlo: s.zrodlo }))}</p>`, { aktor });
+  }
+}
+
+/** Zniknięcie: najmniejsza odległość do najbliższego przeciwnika po Skoku (metry między żetonami). */
+export const ZNIKNIECIE_METRY = 3;
+
+/**
+ * Zniknięcie (bestia, skrypt `znikniecie`): pierwszy ruch żetonu po Skoku w tej turze (pamięć walki) kończy się co
+ * najmniej ZNIKNIECIE_METRY od najbliższego przytomnego przeciwnika, więc czat przypomina o teście Ukrywania.
+ */
+async function znikniecie(zeton, siatka) {
+  const aktor = zeton.actor;
+  const s = skrypt(aktor, "znikniecie");
+  if (!s || !aktor.pamiec) return;
+  if (!aktor.warunekZdarzen()({ po: "uzycie:skok", okres: "tura", przed: ["ruchZnikniecia"] })) return;
+  await aktor.zapiszZdarzenia(["ruchZnikniecia"], { wszystkie: true });
+  const A = prostokat(zeton, siatka);
+  const wrogie = wrogieNaScenie(zeton).filter(t => t.actor && przytomny(t)).map(t => metryMiedzy(A, prostokat(t, siatka), siatka));
+  const najblizej = wrogie.length ? Math.min(...wrogie) : Infinity;
+  if (najblizej + 1e-6 < ZNIKNIECIE_METRY) return;
+  await naCzat(`<p>${e(F("EL.Polozenie.znikniecie", { kto: zeton.name, zrodlo: s.zrodlo, metry: Number.isFinite(najblizej) ? najblizej : "—" }))}</p>`, { aktor });
+}
+
+/** Flaga efektu z uuid postaci, obok której trzeba stać, żeby efekt trwał (Taktyka Obronna: wybrany towarzysz). */
+export const FLAGA_PRZY = "przy";
+
+/**
+ * Efekty po Zasłonie (skrypt `poZaslonie` nakładającego), które trwają, dopóki właściciel stoi obok nakładającego.
+ * Poziom archetypu ma jeden skrypt, a poziom 8 Obrońcy ma już `poZaslonie`, więc rozpoznaje je nazwa efektu.
+ */
+export const EFEKTY_OBOK_NAKLADAJACEGO = ["Bezpieczeństwo"];
+
+/**
+ * Postać, obok której musi stać właściciel efektu: flaga FLAGA_PRZY albo efekt z EFEKTY_OBOK_NAKLADAJACEGO (wtedy
+ * nakładający). null, gdy efekt nie zależy od sąsiedztwa.
+ */
+function kotwicaEfektu(ef) {
+  const przy = ef.getFlag?.(SYSTEM_ID, FLAGA_PRZY);
+  if (przy) return { uuid: przy, zrodlo: ef.name };
+  const u = ef.system?.uzywajacy;
+  const kto = u ? fromUuidSync(u, { strict: false }) : null;
+  return EFEKTY_OBOK_NAKLADAJACEGO.includes(ef.name) && skrypt(kto, "poZaslonie") ? { uuid: u, zrodlo: ef.name } : null;
+}
+
+/** Żeton postaci o tym uuid na liście (także niepołączony żeton tej postaci ze świata). */
+const zetonPostaci = (zetony, uuid) => zetony.find(t => t.actor?.uuid === uuid || `Actor.${t.actorId}` === uuid) ?? null;
+
+/**
+ * Bezpieczeństwo, Taktyka Obronna: efekt trwa, dopóki jego właściciel stoi obok wskazanej postaci. Po każdym ruchu na
+ * scenie zdejmuje efekty tych, którzy przestali sąsiadować, i pisze o tym w czacie. Bez żetonu tej postaci na scenie
+ * efekt zostaje.
+ */
+async function odejsciaOdSasiada(scena, siatka) {
+  const zetony = [...scena.tokens].filter(t => t.actor);
+  for (const t of zetony) {
+    for (const ef of t.actor.items.filter(i => i.type === "efekt")) {
+      const k = kotwicaEfektu(ef);
+      const przy = k ? zetonPostaci(zetony, k.uuid) : null;
+      if (!przy || przy === t || sasiaduja(prostokat(t, siatka), prostokat(przy, siatka), siatka)) continue;
+      await ef.delete();
+      await naCzat(`<p>${e(F("EL.Polozenie.odejscie", { kto: t.name, przy: przy.name, efekt: ef.name }))}</p>`, { aktor: t.actor });
+    }
+  }
 }
 
 /** Postawa Czapli: ruch żetonu kończy warunek „po Przygotowaniu, bez Ruchu”. */

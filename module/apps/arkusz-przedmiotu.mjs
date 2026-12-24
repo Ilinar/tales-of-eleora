@@ -35,6 +35,9 @@ export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" || rodzaj ==
   : rodzaj === "okno" ? `EL.Atut.celOkna.${cel}`
   : rodzaj === "darmowe" && cel === "okrzyk" ? "EL.Atut.cel.okrzykDarmowy"
   : rodzaj === "ochrona" ? `EL.Obrazenia.${cel}`
+  // Odporność na stan: stan z listy albo `negatywne` (Litania Lotu Raroga); obrażenia zaklęć: każde zaklęcie (Animusz).
+  : rodzaj === "odpornoscNaStan" && cel !== "negatywne" ? `EL.Stan.${cel}.nazwa`
+  : rodzaj === "obrazeniaZaklec" ? "EL.Atut.cel.wszystkieZaklecia"
   : rodzaj === "trudnosc" && cel === "okrzyk" ? "EL.Atut.cel.okrzykWzmocnienie"
   : cel === "nowaUmiejetnosc" ? "EL.Atut.cel.nowaUmiejetnosc"
   : ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
@@ -255,6 +258,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeObrazenNakladanych: Object.fromEntries(TYPY_OBRAZEN_NAKLADANYCH.map(k => [k, game.i18n.localize(TYPY_OBRAZEN[k] ?? `EL.Leczenie.${k}.nazwa`)])),
       // Zdejmowanie stanów przy nałożeniu (stan albo wybór gracza) i czas trwania efektu do końca zaklęcia albo walki.
       opcjeZdejmowania: { ...opcjeStanow(Object.keys(STANY)), ...Object.fromEntries(Object.keys(ZDEJMOWANIE).map(k => [k, game.i18n.localize(`EL.Zdejmij.${k}`)])) },
+      // Podnoszenie stanów celu (Przeklinający Wrogów): stan albo każda Przypadłość celu.
+      opcjePodnoszenia: { posiadane: game.i18n.localize("EL.Podnies.posiadane"), ...opcjeStanow(Object.keys(STANY)) },
       opcjeTrwania: Object.fromEntries(TRWANIE_EFEKTU.map(k => [k, game.i18n.localize(`EL.Efekt.trwaDoOpcja.${k || "tury"}`)])),
       opcjeTrwaniaZeStanem: { "": game.i18n.localize("EL.Brak"), ...opcjeStanow(Object.keys(STANY)) },
       // Krwawienie liczy własne tury i ma osobne wpisy, więc nie należy do efektu czasowego.

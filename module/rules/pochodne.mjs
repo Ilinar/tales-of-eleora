@@ -7,6 +7,7 @@ import { kosciInicjatywy, turyBestii } from "./inicjatywa.mjs";
 import { MAX_CELOWANIA } from "./celowanie.mjs";
 import { premieStatystyk, premieLimitow, atrybutUnikuZAtutow, pancerzZamiastZbroi, mutacjeZAtutow, premieAtrybutow, atrybutyRowne } from "./atuty.mjs";
 import { policzMagie, poziomAlchemii } from "./magia.mjs";
+import { statystykiCoNajmniej, bezPremii } from "./efekty-rodzaje.mjs";
 
 const n = v => Number(v) || 0;
 
@@ -120,9 +121,17 @@ export function policzPochodne(s, p = {}) {
   const zbroja = Math.max(pancerze.reduce((a, x) => a + n(x.pancerz), 0), pancerzZamiastZbroi(p.atuty ?? [], pule));
   s.pancerz.wartosc = zbroja + n(s.pancerz.mod) + za("pancerz");
   s.odpornosc.wartosc = pancerze.reduce((a, x) => a + n(x.odpornosc), 0) + n(s.odpornosc.mod) + za("odpornosc");
+  // Efekty: Pancerz i Odporność co najmniej tyle co rzucającego (Lojalność), a bez nich w ogóle (Zemsta; wygrywa).
+  const coNajmniej = statystykiCoNajmniej(p.atuty ?? []);
+  const bez = bezPremii(p.atuty ?? []);
+  for (const k of ["pancerz", "odpornosc"]) {
+    if (k in coNajmniej) s[k].wartosc = Math.max(s[k].wartosc, coNajmniej[k]);
+    if (bez.has(k)) s[k].wartosc = 0;
+  }
 
   // Obrona = Zręczność + Intuicja + Obrona pancerzy + bonusy + atrybuty + mod.
-  s.obrona.wartosc = pule.zrecznosc + pule.intuicja + pancerze.reduce((a, x) => a + n(x.obrona), 0)
+  // Bez premii do Obrony z Pancerza (Litania Pękniętej Ziemi).
+  s.obrona.wartosc = pule.zrecznosc + pule.intuicja + (bez.has("obronaPancerza") ? 0 : pancerze.reduce((a, x) => a + n(x.obrona), 0))
     + suma(s.obrona.bonusy) + zAtrybutow(s.obrona.atrybuty) + n(s.obrona.mod) + za("obrona");
 
   // Zasłona i Parowanie: „1 lub bonus wynikający z Tarczy” (walka.md): bez tarczy podstawa (1), z używaną tarczą jej

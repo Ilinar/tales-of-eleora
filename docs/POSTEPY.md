@@ -743,6 +743,35 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** znikanie przycisków Litanii po użyciu, liczbę Akcji i Reakcji po nich, Moc po obronie
   z żetonami obok i bez nich, Łaskę przy Wezwaniu i Łaknienie po trafieniu i pudle.
 
+### Położenie żetonów na mapie
+- **Szarża z drogi żetonu:** gdy żeton przebył w tej turze co najmniej 5 m (z Trofeum z Dzika 3 m), same zaznaczają się
+  Rogi (Baran), Z główki i pozycje „po Szarży”. Rogi z mutacji dostają 1 obrażenie za każde 2 m i Powalenie od 4 m.
+  Szkoła Dzika wpisuje metry sama.
+- **Flanka, sojusznicy i obszary z mapy:** Okrążenie, Otoczenie wilków, Kaczątko (Osaczenie i sąsiedzi), Stróż Brzeżyka,
+  Bezpieczna Opoka (sojusznicy obok), Siła Mgły i Pyły (Węgielny, Czarna Stal, Flakon Oddechu, Zasłona Dymna) zaznaczają
+  pozycje w oknie same.
+- **Ataki w kształcie:** Garłacz i Kosa wypisują postacie w stożku, a Błyskawica na linii strzału; postać wskazana
+  na linii Błyskawicy ma przycisk „Na linii” z 4 obrażeniami. Karta ataku Garłaczem pisze, że ataku nie da się Unikać
+  ani Parować.
+- **Zaskoczenie z położenia:** Zaskakujący Skok, Niespodziewany wypad (cel co najmniej 2 m dalej), a Oślepiony
+  z Wyczulonymi Zmysłami broni się zwykle przed atakiem z odległości równej Intuicji.
+- **Karty po ruchu i na początku tury:** karty w czacie po ruchu wroga (Przyczajony w dymie, Postawa Strzelecka,
+  Kontrola, Znienacka, Pogoń, Wojskowe Przygotowanie), Zamęt z mijanymi postaciami, Smycz, przypomnienie o Odskoku
+  z Lęku przed bronią i Bestią, a o Ucieczce z Lęku przed Magią i Alchemią, gdy ktoś obok inkantuje albo użyje
+  preparatu. Zasięg broni sprawdzają też Odpowiedz strzałem!, Dobijający strzał, Karcenie i Mistrz Wojny, a bestie
+  z Dalekim Zasięgiem sięgają 2 m.
+- **Efekty, które trwają tylko obok kogoś:** Bezpieczeństwo (Obrońca) i premia Broń się z Taktyki Obronnej znikają same,
+  gdy po ruchu żetonu postać nie stoi już obok, a czat o tym pisze.
+- **Więcej przypomnień z mapy:** Pętla po 3 polach obok przeciwnika, Zniknięcie Wargina po Skoku z dala od wrogów,
+  Znikające (czy stoisz w zasięgu Ruchu kota), Przerażające Wizje i Koszmar (przeciwnicy w obszarach Iluzji), zasięg
+  Rozładowania Radości (3 m, z Duchowym wsparciem 10 m), W Niebo (ptak w powietrzu), Idealny Moment (3 znaczniki
+  Celowania) i Stożek Jadu bazyliszka (stożek 3 m, 2 obrażenia).
+- **Sprawdźcie szczególnie:** Szarżę po 3 i 5 metrach z Trofeum z Dzika i bez; Rogi po 2 i 4 metrach; obronę
+  przed Garłaczem Unikiem (ostrzeżenie) i przycisk „Na linii” po strzale Błyskawicą; atak na Oślepionego z Wyczulonymi
+  Zmysłami z bliska i z daleka; przypomnienie o Ucieczce przy formule Arkanów (raz, nie przy każdym Słowie) i przy
+  Petardzie rzuconej w cel obok bojącego się; karty po ruchu u MG oglądającego inną scenę; zdjęcie Bezpieczeństwa,
+  gdy odejdzie sojusznik albo sam Obrońca; Przerażające Wizje z obszarem Iluzji położonym z karty Pustej Formuły.
+
 ### Limity rozwoju i wolne PD przy Treningu
 - **Darmowy poziom ponad limit:** umiejętność może mieć najwyżej 2 × poziom swojego atrybutu. Gdy „Podnieś” (Trening
   Bojowy, Wzrost Mocy i podobne) przekroczy ten limit, przycisk ma znak ostrzeżenia, opcja w oknie wyboru ma dopisek,
@@ -781,6 +810,22 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** okienka wyboru atrybutu i stanu przy jasnym i ciemnym motywie, pule i Zdrowie po końcu
   Potu Jaryły, zniknięcie Kształtu Bestii po słowie Zamknięcia, leczenie u postaci z pełnym Zdrowiem, cofanie
   zdjęcia Krwawienia i efektów mikstur prawym klikiem oraz zniknięcie Oliwy po zgaszeniu Podpalenia.
+
+### Odporność na stany, Siła Unieruchomienia i inne efekty
+- **Odporność na stan:** Maść ze Śluzu Salamandry Ognistej, Nadzieja Żaka, Litanie Gładzącego Rany, Lotu Raroga
+  i Światła w Mroku chronią przed stanem: postać go nie dostaje (z „Nałóż”, ataku ani końca tury), a czat to pisze.
+  Kliknięcie ikony na karcie i w HUD działa dalej, żeby MG mógł poprawić stan ręcznie.
+- **Siła Unieruchomienia:** Słowa i Projekcje Pętające, Pędy, Stój, Bazyleum, Petarda Uklejcowa i inne zapisują
+  w Unieruchomieniu Siłę, którą widać na karcie efektu. Test Zwinności Unieruchomionego ma tę Trudność, a jego karta
+  ma przyciski „Wyzwolenie” i „Nieudane wyzwolenie” (Siła maleje o sukcesy, przy 0 stan znika). Pętanie i Poprawa
+  Chwytu na już Unieruchomionym podnoszą Siłę.
+- **Koncentracja i inne:** Maści z Korzenia Życia i z Wszechleka podnoszą Koncentrację, Niepojęty Majestacie ją
+  zabiera. Animusz dodaje obrażenia broni i zaklęć, Lojalność daje Pancerz i Odporność co najmniej równe liczbie,
+  Zemsta i Litania Pękniętej Ziemi je zerują, a ataki z Litanią Niepowstrzymanego Gniewu pomijają Pancerz i Odporność.
+  Przeklinający Wrogów podnosi stany, które cel już ma. Wszystko cofa prawy klik na „Nałożono”.
+- **Sprawdźcie szczególnie:** czat odporności przy ataku z Krwawieniem; przyciski Wyzwolenia pod testem Zwinności
+  i Siłę po nieudanym; Pętanie na już Unieruchomionym; strefy Petardy Uklejcowej; Koncentrację po cofnięciu
+  Niepojętego; Pancerz i Odporność na karcie z Lojalnością i Zemstą; atak z Gniewem; cofnięcie Przeklinającego.
 
 ### Podróż (sprawdzona automatem w Foundry poza Ciężarem w podróży i woźnicą)
 - **Przycisk „Podróż”** na zakładce Bitwa, w ramce Zdrowie obok „Odpoczynku”. Okno pyta o godziny w drodze, sposób

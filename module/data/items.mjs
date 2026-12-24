@@ -94,8 +94,10 @@ const czasowy = (typ = "") => new f.SchemaField({
   nazwa: tekst(), tury: liczba(1, { min: 0 }), koniec: koniec(domyslnyKoniec(typ)), efekty: efekty(), coIle: liczba(1, { min: 1 }),
   stany: new f.ArrayField(new f.SchemaField({
     stan: tekst("krwawienie"), poziom: liczba(1, { min: 1 }), tury: liczba(TURY_KRWAWIENIA, { min: 1 }), rosnie: new f.BooleanField({ initial: false }),
-    // Przy Unieruchomieniu: skąd jego Siła (config.SILA_UNIERUCHOMIENIA, „” = Siła unieruchamiającego).
-    silaUnieruchomienia: tekst()
+    // Przy Unieruchomieniu: skąd jego Siła (config.SILA_UNIERUCHOMIENIA, „” = Siła unieruchamiającego), Siła podana
+    // liczbą (`sila`, 0 = nie podano), ile Siły więcej za każde Wzmocnienie (`silaRosnie`) i czy przy celu już
+    // Unieruchomionym Siła rośnie zamiast nowego poziomu stanu (`silaDodaj`: Pętanie, Poprawa Chwytu).
+    silaUnieruchomienia: tekst(), sila: liczba(0, { min: 0 }), silaRosnie: liczba(0, { min: 0 }), silaDodaj: new f.BooleanField({ initial: false })
   })),
   obrazenia: new f.ArrayField(new f.SchemaField({
     typ: tekst("fizyczne"), wartosc: liczba(1, { min: 0 }),
@@ -105,6 +107,11 @@ const czasowy = (typ = "") => new f.SchemaField({
   wielokrotny: new f.BooleanField({ initial: false }), znacznik: new f.BooleanField({ initial: false }),
   zdejmij: new f.ArrayField(new f.SchemaField({
     stan: tekst("zmeczenie"), poziom: liczba(0, { min: 0 }), rosnie: new f.BooleanField({ initial: false })
+  })),
+  // Stany celu podnoszone o `poziom` przy nałożeniu (`stan` z config.STANY albo „posiadane”: każda jego Przypadłość
+  // z poziomami; rules/efekty-rodzaje.mjs → planPodnoszenia).
+  podnies: new f.ArrayField(new f.SchemaField({
+    stan: tekst("posiadane"), poziom: liczba(1, { min: 1 }), rosnie: new f.BooleanField({ initial: false })
   })),
   trwaDo: trwaDo(), trwaZeStanem: tekst()
 });
@@ -133,6 +140,8 @@ export class BronData extends foundry.abstract.TypeDataModel {
       // Atak w kształcie (walka/atak.mjs → uwagiKsztaltu): „stozek” (Garłacz, Kosa: stożek 90° w stronę pierwszego celu,
       // długość `metryKsztaltu`, 0 = zasięg broni) albo „linia” (Błyskawica: postacie na linii strzału do celu); „” = zwykły atak.
       ksztaltAtaku: tekst(), metryKsztaltu: ulamek(0),
+      // Atak obszarowy (Garłacz): cele nie Unikają ani nie Parują; karta ataku o tym pisze, a Unik i Parowanie tylko ostrzegają.
+      obszarowy: new f.BooleanField({ initial: false }),
       amunicja: liczba(0, { min: 0 }),          // 0 = broń bez amunicji
       przeladowanie: liczba(0, { min: 0 }),     // ile akcji trwa Przeładowanie (0 = broń się nie ładuje)
       naladowanie: liczba(0, { min: 0 }),       // ile akcji ładowania już wykonano (nowa broń: 0, nienaładowana)
@@ -485,7 +494,8 @@ export class EfektData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), aktywna: new f.BooleanField({ initial: true }), efekty: efekty(),
-      stany: new f.ArrayField(new f.SchemaField({ stan: tekst("oszolomienie"), poziom: liczba(1, { min: 1 }) })),
+      // `sila`: Siła Unieruchomienia tego źródła (0 = nieznana; rules/efekty-rodzaje.mjs → silaUnieruchomienia).
+      stany: new f.ArrayField(new f.SchemaField({ stan: tekst("oszolomienie"), poziom: liczba(1, { min: 1 }), sila: liczba(0, { min: 0 }) })),
       tury: liczba(1, { min: 0 }), swiezy: new f.BooleanField({ initial: false }), zrodlo: tekst(), klucz: tekst(),
       koniec: koniec(), uzywajacy: tekst(),
       // Do końca zaklęcia albo walki używającego (config.TRWANIE_EFEKTU) i stan, z którym efekt znika (rules/efekty-rodzaje.mjs).
@@ -523,7 +533,7 @@ const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czaso
   przedmioty: new f.ArrayField(new f.StringField({ required: true, blank: false })) });
 
 const poziomy = () => new f.ArrayField(new f.SchemaField(zdolnosc()), {
-  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [], obrazenia: [], jednorazowy: "", wielokrotny: false, znacznik: false, zdejmij: [], trwaDo: "", trwaZeStanem: "" }, skrypt: "", warunek: "", przedmioty: [] }))
+  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [], obrazenia: [], jednorazowy: "", wielokrotny: false, znacznik: false, zdejmij: [], podnies: [], trwaDo: "", trwaZeStanem: "" }, skrypt: "", warunek: "", przedmioty: [] }))
 });
 
 /**

@@ -16,4 +16,4 @@ ksztaltAtaku: "linia"
 - Błyskawica jest Białym Łukiem ze wszystkimi jego zasadami.
 - Gdy korzystasz z Błyskawicy, wszystkie postacie na linii strzału (pomiędzy tobą a celem) otrzymują podstawowe obrażenia od broni.
 
-*W Foundry: Błyskawica liczy się jak Biały Łuk. Okno ataku wypisuje postacie stojące na linii strzału między tobą a celem (żetony na mapie): każdej z nich zadaj 4 obrażenia podstawowe sam. Wymaganej Siły na poziomie 4 system nie sprawdza.*
+*W Foundry: Błyskawica liczy się jak Biały Łuk. Wskaż jako cele najpierw główny cel, a potem postacie stojące na linii strzału między tobą a nim: okno ataku wypisuje te, których nie wskazałeś (żetony na mapie). Na karcie ataku każda postać na linii ma przycisk „Na linii”, który liczy jej 4 obrażenia podstawowe przez Pancerz, bez testu Obrony. Wymaganej Siły na poziomie 4 system nie sprawdza.*

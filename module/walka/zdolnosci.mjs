@@ -24,7 +24,7 @@ import { wydajZasob, dodajBrawure } from "../rules/heroizm.mjs";
 import { zaslonaPrzyZdolnosci } from "../rules/skrypty.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { zdarzeniaDzialania } from "../rules/ulgi.mjs";
-import { wskazaneNieObok } from "./polozenie.mjs";
+import { wskazaneNieObok, przeciwnicyWIluzjach } from "./polozenie.mjs";
 import { uzyjZdolnosciObszaru } from "./obszary-okrzyki.mjs";
 import { czyZdolnoscZObszarem, zdolnoscZObszarem, przedAtakiemZObszarem } from "./obszary-zdolnosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
@@ -371,6 +371,8 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
   // Zdolność na postać obok (skrypt `celObok`, Obrona): ostrzeżenie, gdy wskazana postać nie stoi obok (śledzi, nie blokuje).
   // Powalenie (Granatowi Magowie): cele ostatniej Intencji wskazane same, ostrzeżenie przy innej Intencji.
   if (item?.system?.skrypt === "powalenieIntencji") przedPowaleniem(aktor);
+  // Przerażające Wizje (Szarzy Magowie): przeciwnicy w obszarach Iluzji postaci; z Koszmarem wskazani wszyscy.
+  if (item?.system?.skrypt === "przerazajaceWizje") dopisekMagii = [dopisekMagii, przerazajaceWizje(aktor, z)].filter(Boolean).join(" ");
   if (item?.system?.skrypt === "celObok") {
     for (const cel of wskazaneNieObok(aktor)) ui.notifications.warn(game.i18n.format("EL.Uwaga.celNieObok", { zrodlo: z.nazwa, cel }));
   }
@@ -385,6 +387,25 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
   return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga, nakladanie: glos?.nakladanie ?? [],
     dopisek: [zaslona ? game.i18n.format("EL.Atut.skrypty.zaslonaPrzyZdolnosci", { zrodlo: zaslona.zrodlo, wartosc: aktor.system.zaslona.ile > 1 ? aktor.system.zaslona.laczna : aktor.system.zaslona.wartosc }) : "", dopisekMagii]
       .filter(Boolean).join(" ") }));
+}
+
+/**
+ * Przerażające Wizje: dopisek z przeciwnikami w obszarach Iluzji postaci (walka/polozenie.mjs → przeciwnicyWIluzjach).
+ * Jeden przeciwnik albo Koszmar (skrypt `koszmar`: Ucieczka dla wszystkich) wskazuje ich jako cele. Bez żetonu na
+ * bieżącej scenie nic (jak dotąd); bez przeciwnika w Iluzji ostrzeżenie (śledzi, nie blokuje).
+ */
+function przerazajaceWizje(aktor, z) {
+  const w = przeciwnicyWIluzjach(aktor);
+  if (w === null) return "";
+  const F = (k, d) => game.i18n.format(k, d);
+  if (!w.length) {
+    ui.notifications.warn(F("EL.Iluzja.wizjeNikt", { zrodlo: z.nazwa }));
+    return F("EL.Iluzja.wizjeNikt", { zrodlo: z.nazwa });
+  }
+  const koszmar = (aktor.system.skrypty ?? []).find(s => s.skrypt === "koszmar");
+  if (koszmar || w.length === 1) canvas.tokens.setTargets(w.map(d => d.id));
+  const kto = w.map(d => d.name).join(", ");
+  return koszmar ? F("EL.Iluzja.koszmar", { zrodlo: koszmar.zrodlo, kto }) : F("EL.Iluzja.wizje", { zrodlo: z.nazwa, kto });
 }
 
 /**

@@ -71,3 +71,19 @@ test("Zawiązanie i Dobijający nie dają przycisku przeciw sojusznikowi", () =>
   assert.deepEqual(okazjeZeSceny([{ ...p, sojusznicyCelow: [true] }], { akcjaAtaku: true, ileCelow: 1 })[0].map(x => x.skrypt),
     ["zawiazanieWalka"], "trafiony sojusznik: bez Dobijającego");
 });
+
+test("Zasięg broni z mapy: Odpowiedz strzałem! i Dobijający strzał tylko w zasięgu, bez mapy jak dotąd", () => {
+  const odp = { kto: "Actor.s", skrypty: [s("odpowiedzStrzalem")], oznaczylAtakujacego: true, przeladowana: true, celem: [false], zasieg: 20 };
+  assert.equal(okazjeZeSceny([{ ...odp, metryDoAtakujacego: 20 }], { ileCelow: 1 })[0].length, 1, "na granicy zasięgu");
+  assert.deepEqual(okazjeZeSceny([{ ...odp, metryDoAtakujacego: 21 }], { ileCelow: 1 }), [[]], "atakujący dalej niż zasięg");
+  assert.equal(okazjeZeSceny([{ ...odp, metryDoAtakujacego: null }], { ileCelow: 1 })[0].length, 1, "bez mapy przycisk jest");
+  assert.equal(okazjeZeSceny([{ ...odp, zasieg: null, metryDoAtakujacego: 99 }], { ileCelow: 1 })[0].length, 1, "broń bez liczby zasięgu");
+  const dob = { kto: "Actor.z", skrypty: [s("dobijajacyStrzal")], przeladowana: true, celem: [false, false], zasieg: 5, metryDoCelow: [5, 8] };
+  assert.deepEqual(okazjeZeSceny([dob], { ileCelow: 2 }).map(x => x.length), [1, 0], "trafiony w 10 m, ale poza zasięgiem broni");
+});
+
+test("Wystawienie po trafieniu Atakiem Okazyjnym: przycisk dla postaci obok trafionego", () => {
+  assert.deepEqual(atakiOkazyjne({ okazyjny: true, wystawienie: "Wystawienie" }, [], true),
+    [{ przeciw: "cel", zrodlo: "Wystawienie", obok: true }]);
+  assert.deepEqual(atakiOkazyjne({ okazyjny: true, wystawienie: "Wystawienie" }, [], false), [], "chybienie bez przycisku");
+});

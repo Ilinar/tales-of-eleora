@@ -1195,6 +1195,52 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   w `module/rules/polozenie.mjs`.
 - **Trening Towarzysza i Kontratak** mają osobne przyciski na karcie ataku, bo tylko przycisk Treningu sprawdza, czy
   klikający stoi obok towarzysza.
+- **Garłacz: Unik i Parowanie tylko ostrzegają.** Karta ataku bronią z `obszarowy: true` pisze przy celach, że ataku nie
+  da się Unikać ani Parować, a kliknięcie Uniku albo Parowania pokazuje ostrzeżenie i rzut idzie dalej (system śledzi,
+  nie blokuje). Obrona połączona z gotowego rzutu w menu czatu nie ostrzega. Inna możliwość: ukryć oba przyciski jak
+  Parowanie przy broni Rzemieniowej. Zmiana: `bronSie` w `module/walka/atak.mjs` i `templates/czat/karta.hbs`.
+- **Błyskawica jak Na Przestrzał.** Postacie wskazane po głównym celu i stojące na linii strzału dostają przycisk
+  „Na linii” z 4 obrażeniami przez Pancerz, bez testu Obrony. Z Na Przestrzał liczą się większe obrażenia (4), nie
+  suma. Zmiana: `efektyLinii` w `module/rules/linia.mjs`.
+- **Rogi (mutacja) liczą metry całej tury**, także drogę po ataku, jak Szkoła Dzika; Powalenie od 4 m. Pozycje są tylko
+  przy broni o nazwie zawierającej „Rogi” (`nazwaBroni`). Zmiana: efekty w `content/atuty/dotkniety-mgla-rogi.md`.
+- **Wyczulone Zmysły w obronie**: odległość od atakującego mierzona od środka do środka żetonu (jak kara za dystans);
+  w jej zasięgu Oślepiony broni się zwykle. Zmiana: `zaznaczoneCele` w `module/walka/atak.mjs`.
+- **Niespodziewany wypad**: Zaskoczenie przy każdym ataku wręcz na cel co najmniej 2 m dalej (pola siatki), bez
+  sprawdzania, czy zasięg dał Wypad. Zmiana: `NIESPODZIEWANY_WYPAD_METRY` w `module/walka/atak.mjs`.
+- **Lęk przed Magią i Alchemią.** Magię liczy każda Inkantacja: Słowo Mocy to Magia Arkaniczna, modlitwa i Litania
+  Magia Święta, zaklęcia Dzikiej Magii Magia Dzika; zwykłe zaklęcie z karty pomija, bo nie ma rodzaju. Ta sama para
+  postaci dostaje przypomnienie najwyżej raz na minutę (formuła Arkanów to kilka Słów). Preparat liczy się obok
+  używającego z listy akcji albo obok celów rzutu; rzutu w miejsce i obszaru położonego później system nie sprawdza.
+  „Obok” dotyczy każdej postaci, nie tylko przeciwnika. Zmiana: `przypomnijLek` w `module/walka/polozenie-tury.mjs`
+  i `LEK_MAGII` w `module/walka/zdarzenia-magii.mjs`.
+- **Daleki Zasięg bestii**: efekt `statystyka: zasiegWrecz` +1 m, czyli zasięg ataku bestii 2 m. Kolczeń ma w opisie
+  „cechę Zasięg”, a w danych Daleki Zasięg; system liczy +1 m.
+- **Pętla**: system liczy pola obok przeciwnika w jednym ruchu żetonu, nie sumę kilku ruchów w tej samej turze. Inna
+  możliwość: zapisywać pola w pamięci walki przez całą turę. Zmiana: `petla` i `PETLA_POLA` w
+  `module/walka/polozenie-ruchu.mjs`.
+- **Bezpieczeństwo i Taktyka Obronna**: gdy po ruchu dowolnego żetonu właściciel efektu nie stoi obok postaci, od której
+  efekt zależy, system sam zdejmuje efekt i pisze o tym w czacie (zamiast tylko przypomnieć). Bezpieczeństwo rozpoznaje
+  po nazwie efektu i skrypcie `poZaslonie` nakładającego, bo poziom 8 Obrońcy ma już jeden skrypt. Taktyka Obronna
+  zdejmuje premię sąsiadom wybranego towarzysza, a wybrany ją zachowuje. Zmiana: `odejsciaOdSasiada` i
+  `EFEKTY_OBOK_NAKLADAJACEGO` w `module/walka/polozenie-ruchu.mjs`, flaga `przy` w `module/walka/towarzysze.mjs`.
+- **Stożek Jadu bazyliszka**: przycisk „Zadaj obrażenia” liczy 2 obrażenia zamiast obrażeń bestii, z typem zwykłego ataku
+  bestii (Fizyczne), a Przebicia dochodzą jak przy każdym ataku. Strona zasad nie podaje typu ani tego, czy Przebicia się
+  liczą. Zmiana: `KSZTALTY_ZDOLNOSCI` w `module/config.mjs`.
+- **Idealny Moment**: okno ostrzega, gdy na pierwszym celu leży mniej niż 3 znaczniki Celowania. Nie sprawdza, czy
+  trzeci znacznik położono właśnie teraz. Zasięg i przeładowanie sprawdza jak przy każdym ataku. Zmiana:
+  `IDEALNY_MOMENT` w `module/walka/atak.mjs`.
+- **W Niebo**: ptak jest w powietrzu od użycia W Niebo do początku następnej tury właściciela albo do Komendy Pikuj.
+  Strona zasad nie mówi, jak długo ptak zostaje w górze. Zmiana: `W_NIEBO` i `uwagiWNiebo` w `module/walka/atak.mjs`.
+- **Przerażające Wizje i Koszmar**: obszar Iluzji to obszar postaci na mapie o nazwie Iluzji z pamięci walki (Pusta
+  Formuła), zaklęcia z rodzajem „iluzji” albo Słowa z Projekcji Iluzji. Iluzji bez obszaru na mapie system nie widzi.
+  Zmiana: `przeciwnicyWIluzjach` w `module/walka/polozenie.mjs`.
+- **Znikające**: „w zasięgu Podstawowego Ruchu Kociego Towarzysza” system liczy jako metry między żetonem postaci
+  a najbliższym jej towarzyszem, nie większe niż Ruch towarzysza. Zmiana: `zasiegKota` w `module/walka/nokaut.mjs`.
+- **Zniknięcie Wargina**: „pole o 3 metry od najbliższego przeciwnika” system czyta jako „co najmniej 3 m”. Liczy pierwszy
+  ruch żetonu po Skoku w tej turze. Zmiana: `ZNIKNIECIE_METRY` w `module/walka/polozenie-ruchu.mjs`.
+- **Rozładowanie Radości**: ostrzeżenie o zasięgu 3 m (z Duchowym wsparciem 10 m) dotyczy postaci wskazanych przed
+  kliknięciem. Zmiana: `ZASIEG_RADOSCI` w `module/walka/emocje.mjs`.
 
 ## Liczenie: atrybuty z efektu
 
@@ -1248,7 +1294,8 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Napar ze Słonego Czystka zdejmuje efekty mikstur**, czyli efekty na karcie nałożone z receptury rodzaju „mikstura”;
   maści i oliwy zostają. Zmniejszenie o 3 poza walką (akcja Okna) gracz dolicza sam. Zmiana: `ZDEJMOWANIE`
   w `module/config.mjs`.
-- **Nadzieja Żaka** zdejmuje Zmęczenie, ale nowego jeszcze nie blokuje: to rodzaj efektu z partii 4.3 (odporność).
+- **Nadzieja Żaka** zdejmuje Zmęczenie i daje odporność na nowe, bez limitu tur, bo strona nie podaje czasu działania.
+  Inna możliwość: liczba tur od autora. Zmiana: pole `czasowy` w pliku mikstury.
 - **Kara z Napoju z Zakrzypu bez czasu**: strona nie podaje, jak długo trwa, więc efekt nie ma limitu tur. Kara obejmuje
   dziesięć umiejętności z Siły, Zręczności i Krzepy, także ataki bronią. Zmiana: plik mikstury.
 - **Oczyszczający Podmuch powtarza się kliknięciem**: „Nałóż” działa wiele razy, a powtórkę na początku tury
@@ -1259,3 +1306,69 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Zmiana: `konczySieZeStanem` w `module/rules/efekty-rodzaje.mjs`, `#zmienStanEfektu` w `module/documents/actor.mjs`.
 - **Litania Przynoszącego Zmianę została opisem**: które obszary czarów i alchemii leżą w zasięgu Doksologii,
   rozstrzyga gracz i usuwa je z mapy sam. Inna możliwość: przycisk, który usuwa wszystkie obszary w zasięgu Inwokacji.
+
+## Liczenie: odporność na stan
+
+- **Odporność blokuje tylko nowe stany** (efekt `odpornoscNaStan`): stan, który postać już ma, zostaje. Blokuje stany
+  z przycisków w czacie, z ataków, z Okrzyków i z zaklęć, Krwawienie i Zaskoczenie na początku walki. Stan dodany
+  ręcznie (klik na karcie postaci, menu żetonu) wchodzi, bo to decyzja gracza albo MG. Inna możliwość: zdejmować przy
+  nałożeniu odporności także stany, które postać już ma. Zmiana: `zmienStan` i `odpornyNa` w
+  `module/documents/actor.mjs`, `nalozZmiany` w `module/walka/efekty-czasowe.mjs`.
+- **Litania Lotu Raroga chroni przed stanami negatywnymi**, czyli każdym stanem poza Inspiracją (`negatywne`,
+  config.STANY_POZYTYWNE). Kary z efektów, które nie są stanami (mniej kości, niższy atrybut), nadal działają. Inna
+  możliwość: wyłączać też takie efekty. Zmiana: `odpornoscNaStan` w `module/rules/efekty-rodzaje.mjs`.
+- **„Do końca rundy” to do początku następnej tury rzucającego** (Litanie Gładzącego Rany, Lotu Raroga, Światła
+  w Mroku), jak w innych Litaniach. Zmiana: `koniec` w plikach Litanii.
+- **Maść ze Śluzu Salamandry Ognistej i Nadzieja Żaka nie mają limitu tur**, bo strona nie podaje czasu działania.
+  Efekt zdejmuje się ręcznie. Zmiana: pole `czasowy.tury` w plikach receptur.
+
+## Liczenie: Siła Unieruchomienia
+
+- **Siła leży w stanie efektu** (pole `sila` przy Unieruchomieniu w efekcie na postaci). Gdy kilka efektów
+  unieruchamia postać, liczy się najwyższa Siła. Inna możliwość: suma Sił. Zmiana: `silaUnieruchomienia`
+  w `module/rules/efekty-rodzaje.mjs`.
+- **Źródło bez liczby zapisuje Siłę unieruchamiającego** (jego pulę Siły w chwili nałożenia), a „przebicia” zapisuje
+  Przebicia ataku. „Według opisu” nie zapisuje nic i Siły pilnuje MG. Zmiana: `silaStanu`
+  w `module/walka/efekty-czasowe.mjs`.
+- **Wyzwolenie z Unieruchomienia to test Zwinności**: przy znanej Sile okno testu ma ją jako Trudność, a pod wynikiem
+  jest „Nałóż”. Udany test zdejmuje Unieruchomienie w całości (wszystkie poziomy ze wszystkich źródeł), nieudany obniża
+  Siłę o liczbę sukcesów. Test Hartu (Wyzwolenie z Przerażenia i Szału) tego nie robi. Zmiana: `testStatystyki`
+  w `module/walka/testy.mjs`, `ramkiWyzwolenia` w `module/rules/efekty-rodzaje.mjs`.
+- **Siła 0 wyzwala postać**: gdy nieudane Wyzwolenia zbiją Siłę do 0, Unieruchomienie znika. Inna możliwość: Siła 0
+  znaczy, że następny test Wyzwolenia ma Trudność 0. Zmiana: `zmienSileUnieruchomienia`
+  w `module/documents/actor.mjs`.
+- **Spadek Siły obniża każde źródło ponad nową Siłę**, a wzrost (Pętanie, Poprawa Chwytu, Nić Zwątpienia) podnosi
+  najsilniejsze źródło. Gdy żaden efekt celu nie zna Siły (stan z menu żetonu), nowy efekt wchodzi jako osobny stan
+  z własną Siłą. Zmiana: `planZmianySily` w `module/rules/efekty-rodzaje.mjs`.
+- **Petarda Uklejcowa** zapisuje Siłę strefy przez pole `wybuch.razy` (6, 5, 4) i `silaRosnie: 1`. Zmiana: plik
+  petardy.
+
+## Liczenie: Koncentracja i inne efekty
+
+- **Niepojęty Majestacie odbiera Koncentrację do końca zaklęcia postaci**: punkty spadają tak jak przy Inkantacji
+  (`koncentracjaMod`) i wracają, gdy jej zaklęcie się skończy albo zostanie zerwane. Postać bez trwającego zaklęcia
+  odzyska je dopiero po końcu następnego. Inna możliwość: punkty wracają po turze albo po walce. Zmiana: typ
+  `utrataKoncentracji` w `LECZENIA` (`module/config.mjs`), `odbierzKoncentracje` w
+  `module/walka/efekty-czasowe.mjs`.
+- **Animusz dokłada obrażenia do ataków i do zaklęć z przyciskiem „Nałóż”**: efekt `bron: obrazenia` liczy się przy
+  każdym ataku (także zaklęciem, które atakuje), a `obrazeniaZaklec` dokłada 2 do pierwszej pozycji obrażeń zaklęcia
+  rzucanego przez postać z efektem. Efekt trwa do końca zaklęcia rzucającego. Wzmocnienie zostaje opisem (pytanie do
+  autora). Zmiana: `daneNakladania` w `module/walka/efekty-czasowe.mjs`, plik Emanacji.
+- **Lojalność: „Osłona” to Odporność**, bo karta nie ma statystyki o tej nazwie (Zasłona to obrona tarczą). Pancerz
+  i Odporność celu rosną do wartości rzucającego z chwili nałożenia, wyższe zostają. Efekt trwa do końca zaklęcia
+  rzucającego. Inna możliwość: Zasłona zamiast Odporności. Zmiana: plik Emanacji (efekt `statystykaCoNajmniej`).
+- **Zemsta zeruje Pancerz i Odporność** (efekt `bezPremii`) bez limitu tur, bo strona nie podaje czasu; `bezPremii`
+  wygrywa z `statystykaCoNajmniej`. Zmiana: `policzPochodne` w `module/rules/pochodne.mjs`.
+- **Litania Pękniętej Ziemi** odbiera tylko premię do Obrony z noszonych pancerzy; Pancerz zostaje. Czas: do końca
+  rundy (strona go nie podaje). Zmiana: plik Litanii.
+- **Litania Niepowstrzymanego Gniewu** zeruje Pancerz i Odporność celu w obrażeniach Ataków dotkniętych (efekt
+  `bron: nieuniknione`); ochrona z atutów celu działa dalej. Inna możliwość: także bez ochrony z atutów. Zmiana:
+  `wynikCelu` w `module/czat/karty.mjs`.
+- **Przeklinający Wrogów podnosi każdy stan z poziomami, który cel ma** (pole `podnies`, `posiadane`), poza
+  Inspiracją; Krwawienie dostaje nowe Krwawienie. Stany bez poziomów (np. Powalenie) się nie zmieniają. Zmiana:
+  `planPodnoszenia` w `module/rules/efekty-rodzaje.mjs`.
+- **Gładzicielu Nierównych: atrybut wybiera klikający „Nałóż”**, osobno przy każdym kliknięciu (przy „na zaznaczone”
+  raz dla wszystkich). Kara do obrony przy Zręczności i Intuicji zostaje do wpisania w oknie obrony. Zmiana: plik
+  Wezwania.
+- **Stróżu Niebios i Niespodziewany działają na każdy test Sterowania w tym czasie**, bo system nie odróżnia testu
+  w reakcji od innego. Inna możliwość: Sterowanie zostaje opisem. Zmiana: pliki Wezwań.

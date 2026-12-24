@@ -9,10 +9,13 @@ czasowy:
   tury: 0
   stany:
     - stan: unieruchomienie
-      silaUnieruchomienia: opis
+      silaRosnie: 1
+# Siła ze strefy wybuchu: 6, 5 i 4 (Siła rośnie o 1 za każde „Ile razy” strefy).
+wybuch:
+  razy: [6, 5, 4]
 ---
 Ta petarda Unieruchamia wszystkich w zasięgu z Siłą:<br>1 – 6<br>2 – 5<br>3 – 4
 
 Narzędzia: Kociołek<br>Reagenty: 2x Czarny Proch, 4x Łodyga Uklejca
 
-*W Foundry: po położeniu obszaru karta wybuchu wypisuje, kto stoi w której strefie, i ma „Nałóż” Unieruchomienia. Siłę Unieruchomienia ze strefy celu uwzględnij przy próbie uwolnienia.*
+*W Foundry: po położeniu obszaru karta wybuchu wypisuje, kto stoi w której strefie, i ma osobne „Nałóż” Unieruchomienia dla każdej strefy, z Siłą tej strefy. Siła zapisuje się w stanie i widać ją w opisie efektu na karcie postaci. Test Zwinności Unieruchomionej postaci (Wyzwolenie) bierze ją jako Trudność, a pod wynikiem jest „Nałóż”: po udanym teście zdejmuje Unieruchomienie, po nieudanym obniża Siłę o liczbę sukcesów.*

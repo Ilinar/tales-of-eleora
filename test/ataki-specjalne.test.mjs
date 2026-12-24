@@ -47,6 +47,15 @@ test("efekty linii ze skryptów i role celów", () => {
   assert.deepEqual(roleNaLinii(["glowny", "przestrzal", "wylot"], wylot), ["", "", "wylot"], "bez Na Przestrzał postacie przed celem atakuje się zwykle");
 });
 
+test("broń z linią strzału (Błyskawica): postacie przed celem dostają jej podstawowe obrażenia", () => {
+  const sama = efektyLinii([], { zrodlo: "Błyskawica", obrazenia: 4 });
+  assert.deepEqual(sama, { przestrzal: "Błyskawica", bazowe: 4, zBroni: true });
+  assert.deepEqual(roleNaLinii(["glowny", "przestrzal"], sama), ["", "przestrzal"]);
+  assert.equal(obrazeniaNaLinii("przestrzal", sama), 4);
+  const zPrzestrzalem = efektyLinii([{ skrypt: "naPrzestrzal", zrodlo: "NP" }], { zrodlo: "Błyskawica", obrazenia: 4 });
+  assert.deepEqual(zPrzestrzalem, { przestrzal: "NP, Błyskawica", bazowe: 4 }, "większe z obu obrażeń");
+});
+
 test("obrażenia na linii: 1, Strzały z bliska 2, Po nogach na Oznaczonym, Na Wylot połowa w dół", () => {
   const l = { przestrzal: "NP", bazowe: 1 };
   assert.equal(obrazeniaNaLinii("przestrzal", l), 1);

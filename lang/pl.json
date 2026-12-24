@@ -156,10 +156,11 @@
       "czekaNaObrone": "Czeka na reakcję obrońcy…",
       "naLinii": "Na linii strzału",
       "naLiniiOpis": "Ta postać stoi na linii strzału, więc nie broni się i nie traci Reakcji. Kliknij, żeby policzyć jej obrażenia.",
+      "obszarowy": "Atak obszarowy: tego ataku nie da się Unikać ani Parować. Można się bronić albo Uciec z obszaru.",
       "trafienie": "Trafienie",
       "chybienie": "Chybienie",
       "przyPudle": "obrażenia przy chybieniu",
-      "zrodloObrazen": { "akademia": "Wybuch (Akademia w Żagwi)", "wyrwanie": "Wyrwanie", "skrzydla": "Kolejna broń (Skrzydła)", "wPunkt": "W Punkt (Krwawienie)", "rozerwanie": "Rozerwanie", "naPrzestrzal": "Na Przestrzał (linia strzału)", "naWylot": "Na Wylot (połowa obrażeń)" },
+      "zrodloObrazen": { "akademia": "Wybuch (Akademia w Żagwi)", "wyrwanie": "Wyrwanie", "skrzydla": "Kolejna broń (Skrzydła)", "wPunkt": "W Punkt (Krwawienie)", "rozerwanie": "Rozerwanie", "naPrzestrzal": "Na Przestrzał (linia strzału)", "naWylot": "Na Wylot (połowa obrażeń)", "liniaBroni": "Linia strzału (podstawowe obrażenia broni)" },
       "odrzucenie": "Odrzucenie: przeciwnik przesuwa się o {ile} m w kierunku, który wybierasz. Przesuń jego żeton.",
       "odrzucenieWlasne": "Możesz przesunąć się o {ile} m w wybranym kierunku, także przez pola zajęte przez inne postacie. Przesuń swój żeton.",
       "podwojnePrzebicia": "Atak omija cały Pancerz: Przebicia liczą się podwójnie.",
@@ -258,6 +259,7 @@
 
     "Walka": {
       "opisZaciecia": "próg Zacięcia −{ile}",
+      "opisBezOchrony": "bez Pancerza i Odporności celu",
       "opisPrzebicia": "przebicie Pancerza +{ile}",
       "opisPrzebiciaZPrzebic": "przebicie Pancerza +{ile} za każde {co} Przebicia (karta liczy po obronie)",
       "opisOdpornosci": "Odporność celu −{ile}",
@@ -967,6 +969,8 @@
         "radosc": "Radość: wybrana postać w zasięgu 3 metrów (albo ty) może przesunąć się o {ile} m.",
         "smutek": "Smutek: jedna postać w zasięgu 3 metrów zostaje Unieruchomiona z Siłą {ile}."
       },
+      "radoscPozaZasiegiem": "Rozładowanie Radości sięga {zasieg} m, a dalej stoją: {cele}.",
+      "duchoweWsparcie": "{zrodlo}: zasięg Rozładowań Radości to {zasieg} m.",
       "oczyszczenie": "Oczyszczenie",
       "oczyszczenieOpis": "Reakcja: cała Moc wybranej emocji znika, bez Wybuchu Mocy",
       "kartaOczyszczenia": "{nazwa} oczyszcza umysł: Moc emocji {emocja} znika.",
@@ -1513,6 +1517,16 @@
         "poteznyZamach": "Potężny Zamach: okno ataku wypisuje postacie wokół celu",
         "lekPrzedBronia": "Lęk przed rodzajem broni: przypomnienie o Odskoku na początku tury",
         "lekPrzedBestia": "Lęk przed typem Bestii: przypomnienie o Odskoku na początku tury",
+        "niespodziewanyWypad": "Niespodziewany wypad: atak wręcz na cel co najmniej 2 m dalej jest z Zaskoczenia",
+        "lekPrzedMagia": "Lęk przed Magią: przypomnienie o Ucieczce, gdy obok ktoś inkantuje",
+        "lekPrzedAlchemia": "Lęk przed Alchemią: przypomnienie o Ucieczce, gdy obok ktoś użyje preparatu",
+        "petla": "Pętla: ruch po 3 polach obok przeciwnika przypomina o reakcji",
+        "stozekJadu": "Stożek Jadu: atak w stożku 3 m za 2 obrażenia",
+        "wNiebo": "W Niebo: atak inny niż dystansowy na ptaka w powietrzu ostrzega",
+        "przerazajaceWizje": "Przerażające Wizje: wypisuje przeciwników w obszarach twoich Iluzji",
+        "koszmar": "Koszmar: Przerażające Wizje obejmują wszystkich przeciwników w Iluzjach",
+        "znikniecie": "Zniknięcie: ruch po Skoku z dala od przeciwników przypomina o Ukrywaniu",
+        "duchoweWsparcie": "Duchowe wsparcie: Rozładowanie Radości sięga 10 m",
         "osaczenieZFlanki": "Osaczenie (Rzezimieszek): przeciwnik, przy którym stoisz na Pełnej Flance, jest Osaczony",
         "osaczenieZTowarzyszem": "Osaczenie (Psubrat): przeciwnik, którego flankujesz z towarzyszem z Pełnej Flanki, jest Osaczony",
         "nieuchwytny": "Nieuchwytny: do Osaczenia potrzeba o jednego przeciwnika więcej",
@@ -1668,7 +1682,9 @@
         "komenda": "Komenda Zwierzęcego Towarzysza",
         "ulga": "Inny koszt działania",
         "inkantacja": "Inkantacja zaklęć",
-        "okno": "Akcja Okna"
+        "okno": "Akcja Okna",
+        "odpornoscNaStan": "Odporność na stan", "statystykaCoNajmniej": "Pancerz albo Odporność co najmniej",
+        "bezPremii": "Bez Pancerza, Odporności albo Obrony z Pancerza", "obrazeniaZaklec": "Dodatkowe obrażenia zaklęć"
       },
       "celInkantacji": {
         "bezKoncentracji": "Bez Koncentracji", "wzmocnienie": "Darmowe Wzmocnienia", "poziom": "Niższy poziom zaklęcia"
@@ -1765,6 +1781,8 @@
       "cel": {
         "rozladowanie": "Rozładowania na scenę",
         "wybrany": "atrybut wybrany przy nałożeniu", "wybranyFizyczny": "atrybut fizyczny wybrany przy nałożeniu",
+        "negatywne": "każda Przypadłość negatywna", "obronaPancerza": "Obrona z Pancerza", "nieuniknione": "Ataki pomijają Pancerz i Odporność celu",
+        "wszystkieZaklecia": "Każde zaklęcie",
         "fizyczneLiczby": "atrybuty fizyczne (liczby wpisane przy nałożeniu)",
         "poziom": "Poziom mutacji", "bezKarZdrowia": "Mutacje bez utraty Zdrowia", "dodatkowyCel": "Zamach: więcej celów", "drugiCel": "Zamach: obrażenia drugiego celu", "zamach": "Zamach",
         "pelnaSila": "Premia równa Sile zamiast połowy", "naTure": "Premia na wszystkie ataki do końca tury",
@@ -1847,6 +1865,11 @@
       "ugryzienie": "Tylko gdy atak był ugryzieniem.",
       "brakDoUzycia": "Postać nie zna żadnej receptury, której można użyć bez Ataku. Dodaj recepturę do karty postaci.",
       "zostalo": "zostało: {ile}"
+    },
+    "Iluzja": {
+      "wizjeNikt": "{zrodlo}: w obszarach twoich Iluzji nie stoi żaden przeciwnik (żetony na mapie). System nie przerywa reakcji.",
+      "wizje": "{zrodlo}: w obszarach twoich Iluzji stoją przeciwnicy: {kto}. Wybrany z nich musi wykonać reakcję Ucieczki.",
+      "koszmar": "{zrodlo}: reakcję Ucieczki muszą wykonać wszyscy przeciwnicy w obszarach twoich Iluzji: {kto}."
     },
     "Obszar": {
       "panel": "Obszary na mapie",
@@ -2015,7 +2038,11 @@
       "zamet": "{kto} mija podczas Ruchu po Zamęcie ({zrodlo}): {mijane}. Okrzyk dotyka tych z nich, których wskazuje jego opis; zaznacz ich jako cele albo nałóż efekt z czatu.",
       "nikt": "nikogo",
       "smycz": "{kto} zaczyna turę obok postaci {cel} pod swoim Zaklęciem Umysłu ({zrodlo}): system liczy to jak Przygotowanie.",
-      "lek": "{kto} zaczyna turę obok przeciwnika {przeciwnik} ({zrodlo}) i musi wykonać reakcję Odskoku."
+      "lek": "{kto} zaczyna turę obok przeciwnika {przeciwnik} ({zrodlo}) i musi wykonać reakcję Odskoku.",
+      "lekUcieczka": "{kto} stoi obok, gdy {sprawca} używa: {co}. {kto} musi wykonać reakcję Ucieczki ({zrodlo}).",
+      "petla": "{kto} przechodzi po {ile} polach obok postaci {cel}: może użyć reakcji Pętla ({zrodlo}) z listy reakcji.",
+      "znikniecie": "{kto} kończy Skok {metry} m od najbliższego przeciwnika ({zrodlo}): może od razu wykonać test Ukrywania.",
+      "odejscie": "{kto} nie stoi już obok postaci {przy}, więc efekt {efekt} zniknął. Jeśli to pomyłka, nałóż go ponownie z czatu."
     },
     "ZdarzeniaAkcji": {
       "warunekSpelniony": "Warunek spełniony: {warunek}.",
@@ -2121,6 +2148,8 @@
       "postrachBitwy": "{nazwa} odzyskuje 1 Reakcję (Reakcje: {reakcje}) i może wykonać Wściekły Atak jako Atak Okazyjny na kolejnego przeciwnika w zasięgu. Wskaż go klawiszem T i kliknij „Atak Okazyjny”.",
       "zmyslZabojcy": "{nazwa} może położyć znacznik Celowania na wszystkich przeciwnikach w zasięgu wzroku. Przycisk kładzie go na każdym wrogim żetonie sceny, a zasięgu wzroku nie sprawdza.",
       "znikajace": "{nazwa} może natychmiast wykonać reakcję Skoku albo odskoczyć na jedno z pól obok siebie, jeśli stoi w zasięgu Podstawowego Ruchu Kociego Towarzysza. Żeton przesuń sam.",
+      "znikajaceWZasiegu": "{towarzysz} stoi {metry} m dalej, a jego Ruch to {ruch} m: warunek jest spełniony.",
+      "znikajacePozaZasiegiem": "{towarzysz} stoi {metry} m dalej, a jego Ruch to {ruch} m: warunek nie jest spełniony.",
       "okazyjny": "Atak Okazyjny",
       "celowanie": "Celowanie na wszystkich",
       "celowanieZrobione": "Celowanie położone",
@@ -2141,7 +2170,10 @@
       "brak": "Nic teraz nie działa. Efekty zaklęć i zdolności pojawiają się tu po kliknięciu „Nałóż” w czacie.",
       "nakladany": "Efekt nakładany na cel",
       "nakladanyOpis": "Po użyciu w czacie pojawi się przycisk „Nałóż”. Cel dostanie na karcie osobny wpis, który sam zniknie po podanej liczbie tur razem z nałożonymi stanami. Krwawienie ma własną liczbę tur. Mnożnik atrybutu liczy się z atrybutu rzucającego, a Parowanie i Zasłona z karty tego, kto użył.",
-      "wartoscUzywajacego": { "parowanie": "Parowanie używającego", "zaslona": "Zasłona używającego", "zaslonaPolowa": "połowa Zasłony używającego (w górę)" },
+      "wartoscUzywajacego": { "parowanie": "Parowanie używającego", "zaslona": "Zasłona używającego", "zaslonaPolowa": "połowa Zasłony używającego (w górę)",
+        "pancerz": "Pancerz używającego", "odpornosc": "Odporność używającego" },
+      "stanZSila": "{stan} (Siła {ile})",
+      "odpornosc": "odporność na: {stan}", "coNajmniej": "{cel} co najmniej {ile}", "bezPremii": "bez: {cel}",
       "nazwa": "Nazwa efektu", "nazwaPodpowiedz": "jak przedmiot",
       "tury": "Ile tur trwa",
       "turyOpis": "Ile razy minie tura wybrana w polu „Kończy się”. 0: bez limitu, do usunięcia ręcznie.",
@@ -2197,6 +2229,11 @@
       "zdejmij": "Zdejmowane stany",
       "zdejmijOpis": "Stany, które cel traci od razu po kliknięciu „Nałóż”. Poziom 0 zdejmuje cały stan, liczba zdejmuje tyle poziomów. Przy wybranej Przypadłości klikający wybiera stan w okienku. „Efekty mikstur”: znikają efekty mikstur na celu. Prawy klik na napisie „Nałożono” przywraca zdjęte stany.",
       "zdejmijPoziom": "Ile poziomów zdjąć (0: cały stan)",
+      "sila": "Siła", "silaOpis": "Siła Unieruchomienia zapisana w stanie: Trudność testu Wyzwolenia. 0: Siła według pola „Siła Unieruchomienia”.",
+      "silaRosnie": "Siła za raz", "silaRosnieOpis": "O tyle rośnie Siła za każde „Ile razy” (Wzmocnienie, Zaliczenie).",
+      "silaDodaj": "Dodaje Siłę", "silaDodajOpis": "Gdy cel jest już Unieruchomiony, Siła jego Unieruchomienia rośnie o tę liczbę zamiast nowego stanu.",
+      "podnies": "Podnoszenie stanów", "podniesOpis": "Stany, które cel dostaje o poziom wyżej od razu po kliknięciu „Nałóż”. „Każda Przypadłość celu”: każdy stan z poziomami, który cel już ma. Odporność celu działa. Prawy klik na napisie „Nałożono” cofa zmianę.",
+      "podniesPoziom": "O ile poziomów",
       "wyborTytul": "{nazwa}: wybór",
       "wyborRozdziel": "Rozdziel {ile} między atrybuty (0: bez zmiany).",
       "wyborLiczby": "Wpisz atrybuty fizyczne bestii (0: zostaje własny).",
@@ -2208,8 +2245,25 @@
       "leczenieZwykle": { "nazwa": "Leczenie (niemagiczne)", "co": "obrażenia" },
       "leczenieZwykleOgluszajacych": { "nazwa": "Leczenie obrażeń Obuchowych (niemagiczne)", "co": "obrażenia Obuchowe" },
       "odtrucie": { "nazwa": "Mniej Zatrucia", "co": "Zatrucie" },
+      "utrataKoncentracji": { "nazwa": "Utrata Koncentracji", "co": "Koncentracja",
+        "czat": "{nazwa} traci {ile} Koncentracji do końca albo Zerwania swojego zaklęcia ({zrodlo}).",
+        "brak": "{nazwa} nie ma Koncentracji do stracenia ({zrodlo})." },
       "czat": "{nazwa}: {co} −{ile} ({zrodlo}).",
       "brak": "{nazwa}: {co} bez zmian, bo nie ma czego leczyć ({zrodlo})."
+    },
+    "OdpornoscNaStan": {
+      "czat": "{nazwa} nie dostaje stanu {stan}: ma na niego odporność ({zrodlo}).", "efekt": "efekt"
+    },
+    "Sila": {
+      "opis": "Siła Unieruchomienia {ile}",
+      "czat": "{nazwa}: Siła Unieruchomienia {przed} → {po} ({efekt}).",
+      "wyzwolony": "{nazwa} wyzwala się: Siła Unieruchomienia spadła do 0 ({efekt}).",
+      "nieznana": "{nazwa}: żaden efekt nie zapisał Siły Unieruchomienia, więc MG sam obniża ją o {ile} ({efekt}).",
+      "wyzwolenie": "Wyzwolenie z Unieruchomienia", "wyzwoleniePorazka": "Wyzwolenie: niższa Siła Unieruchomienia"
+    },
+    "Podnies": {
+      "opis": "podnosi: {stany}", "pozycja": "{co} +{ile}", "posiadane": "każdą Przypadłość celu",
+      "czat": "{nazwa}: {stany} ({efekt})."
     },
     "Zdejmij": {
       "wybrany": "wybrana Przypadłość", "negatywny": "wybrana Przypadłość negatywna", "mikstury": "efekty mikstur",
@@ -2224,7 +2278,7 @@
       "sila": {
         "przebicia": "Siła Unieruchomienia {ile} (Przebicia)", "przebiciaBez": "Siła Unieruchomienia: Przebicia ataku",
         "sila": "Siła Unieruchomienia {ile} (Siła unieruchamiającego)", "silaBez": "Siła Unieruchomienia: Siła unieruchamiającego",
-        "opis": "Siła Unieruchomienia według opisu źródła"
+        "opis": "Siła Unieruchomienia według opisu źródła", "liczba": "Siła Unieruchomienia {ile}"
       },
       "zrodlo": "Siła Unieruchomienia",
       "zrodloOpis": "Skąd Siła Unieruchomienia. Puste: źródło jej nie podaje, więc to Siła unieruchamiającego.",
@@ -2602,6 +2656,9 @@
       "okazyjnyBezPostaci": "Zaznacz żeton postaci, która wykonuje Atak Okazyjny, albo przypisz sobie postać w ustawieniach gracza.",
       "okazyjnyBezZetonu": "Przeciwnika nie ma na tej scenie. Wskaż go sam (klawisz T nad żetonem).",
       "juzObroniony": "Ten cel już się obronił.",
+      "obszarowyBezUniku": "Atak z broni {bron} jest obszarowy: zasady nie pozwalają go Unikać ani Parować. System nie przerywa rzutu, więc o wyniku zdecyduj z MG.",
+      "wNiebo": "{cel} wzleciał w niebo (W Niebo, {kto}): sięgają go tylko ataki Dystansowe.",
+      "idealnyMoment": "{zrodlo}: na celu {cel} leży {ile} twoich znaczników Celowania, a darmowy Atak przysługuje po położeniu {potrzeba}.",
       "zaskoczonyBezReakcji": "Zaskoczona postać (także Rozproszona albo Oślepiona, atakowana z niesąsiedniego pola) nie może użyć reakcji obronnej.",
       "oslepionyNiesasiedni": "Oślepiona postać może atakować tylko przeciwników, z którymi sąsiaduje na początku rundy.",
       "oslepionyPozaWyczuciem": "{zrodlo}: Oślepiona postać wyczuwa pola do {metry} m, a dalej stoją: {cele}.",
@@ -2611,7 +2668,7 @@
       "niewinnosc": "{zrodlo}: {cel} stoi obok postaci pod jej Zaklęciem Umysłu ({kto}), więc nie może być celem Ataku.",
       "naWylotZasloniety": "{zrodlo}: atak jest Zasłonięty ({co}), więc obrażenia nie przechodzą na postać za celem.",
       "wStozkuBroni": "{bron}: w stożku ({metry} m) stoją też {kto}. Wskaż ich (klawisz T), jeśli atak ma ich objąć.",
-      "naLiniiBroni": "{bron}: na linii strzału stoją {kto}. Każdy z nich dostaje podstawowe obrażenia broni ({obrazenia}); zadaj je sam.",
+      "naLiniiBroni": "{bron}: na linii strzału stoją {kto}. Każdy z nich dostaje podstawowe obrażenia broni ({obrazenia}): wskaż ich jako cele, a karta ataku policzy im obrażenia przyciskiem „Na linii”.",
       "pozaStozkiem": "{bron}: {cel} nie stoi w stożku od ciebie w stronę pierwszego celu.",
       "szerokiZamach": "{zrodlo}: między celami Zamachu stoi {kto}.",
       "poteznyZamach": "{zrodlo}: te same dodatkowe obrażenia dostają postacie wokół celu: {kto}."

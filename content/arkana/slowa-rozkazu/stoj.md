@@ -6,17 +6,18 @@ rodzajZaklecia: wplywu
 poziom: 1
 pozaFormula: true
 # Stój!: stan Unieruchomienia do Wyzwolenia (bez limitu tur, do usunięcia ręcznie).
-# Siła (1 i 1 więcej za każde Wzmocnienie) to Trudność Wyzwolenia, nie poziom stanu.
+# Siła (1 i 1 więcej za każde Wzmocnienie) to Trudność Wyzwolenia, zapisana w stanie; nie poziom stanu.
 czasowy:
   tury: 0
   stany:
     - stan: unieruchomienie
-      silaUnieruchomienia: opis
+      sila: 1
+      silaRosnie: 1
 ---
 Unieruchamiasz jedną postać będącą pod wpływem twojego Zaklęcia Umysłu z Siłą 1.
 
 **Wzmocnienie:** Każe Wzmocnienie zwiększa Siłę Unieruchomienia o 1.
 
-*W Foundry: Słowa Rozkazu nie są częścią formuły: rzuć je z sekcji Arkana na karcie, gdy choć jedna postać jest pod wpływem twojego Zaklęcia Umysłu. Zaznacz postać i kliknij „Nałóż” na karcie słowa w czacie: dostaje stan Unieruchomienia. Siła to 1 i 1 więcej za każde Wzmocnienie: tyle wynosi Trudność Wyzwolenia z Unieruchomienia; pilnuje jej MG. Po każdym słowie Rozkazu Trudność Wyzwolenia tej postaci spod twojego Zaklęcia Umysłu spada o 1, a gdy dojdzie do 0, postać od razu się wyzwala; pilnuje tego MG. Po udanym Wyzwoleniu z Unieruchomienia usuń efekt z karty celu.*
+*W Foundry: Słowa Rozkazu nie są częścią formuły: rzuć je z sekcji Arkana na karcie, gdy choć jedna postać jest pod wpływem twojego Zaklęcia Umysłu. Zaznacz postać i kliknij „Nałóż” na karcie słowa w czacie: dostaje stan Unieruchomienia z Siłą 1 i 1 więcej za każde Wzmocnienie. Siła zapisuje się w stanie i widać ją w opisie efektu na karcie postaci. Test Zwinności Unieruchomionej postaci (Wyzwolenie) bierze ją jako Trudność, a pod wynikiem jest „Nałóż”: po udanym teście zdejmuje Unieruchomienie, po nieudanym obniża Siłę o liczbę sukcesów. Po każdym słowie Rozkazu Trudność Wyzwolenia tej postaci spod twojego Zaklęcia Umysłu spada o 1, a gdy dojdzie do 0, postać od razu się wyzwala; pilnuje tego MG.*
 
 Źródło: Postać, część „Magia Arkanów”.

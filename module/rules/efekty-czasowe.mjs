@@ -38,7 +38,7 @@ export function zatrucieReceptury(system = {}, efekty = []) {
  * (Łaska, Szepty) i jednorazowy znacznik testu albo obrony (rules/znaczniki.mjs) też coś nakładają: samą nazwę na postaci.
  */
 export const maCzasowy = czasowy => !!(czasowy?.efekty?.length || czasowy?.stany?.length || czasowy?.obrazenia?.length
-  || czasowy?.zdejmij?.length || czasowy?.znacznik || czasowy?.jednorazowy === "test" || czasowy?.jednorazowy === "obrona");
+  || czasowy?.zdejmij?.length || czasowy?.podnies?.length || czasowy?.znacznik || czasowy?.jednorazowy === "test" || czasowy?.jednorazowy === "obrona");
 
 /**
  * Efekty z mnożnikiem `naPoziom` przeliczone na stałą wartość: liczy się atrybut rzucającego, nie celu.
@@ -58,7 +58,9 @@ export function efektyRzucajacego(efekty = [], pule = {}) {
  */
 export function wartosciUzywajacego(system = {}) {
   const zaslona = Math.max(0, Number(system.zaslona?.wartosc) || 0);
-  return { parowanie: Math.max(0, Number(system.parowanie?.wartosc) || 0), zaslona, zaslonaPolowa: Math.ceil(zaslona / 2) };
+  return { parowanie: Math.max(0, Number(system.parowanie?.wartosc) || 0), zaslona, zaslonaPolowa: Math.ceil(zaslona / 2),
+    // Lojalność: Pancerz i Odporność celu podnoszą się do wartości rzucającego (efekt `statystykaCoNajmniej`).
+    pancerz: Math.max(0, Number(system.pancerz?.wartosc) || 0), odpornosc: Math.max(0, Number(system.odpornosc?.wartosc) || 0) };
 }
 
 /**
@@ -182,8 +184,8 @@ export const bezLiczby = e => BEZ_LICZBY.includes(e.rodzaj) || (e.rodzaj === "ce
 const efektRosnie = e => !!e.rosnie && !BEZ_LICZBY.includes(e.rodzaj);
 
 /** Czy coś w efekcie rośnie z wynikiem. */
-export const rosnie = d => !!(d?.efekty?.some(efektRosnie) || d?.stany?.some(s => s.rosnie) || d?.obrazenia?.some(o => o.rosnie)
-  || d?.zdejmij?.some(z => z.rosnie));
+export const rosnie = d => !!(d?.efekty?.some(efektRosnie) || d?.stany?.some(s => s.rosnie || Number(s.silaRosnie) > 0)
+  || d?.obrazenia?.some(o => o.rosnie) || d?.zdejmij?.some(z => z.rosnie) || d?.podnies?.some(z => z.rosnie));
 
 /**
  * Czy efekt z tej wiadomości ma już na celu wynik co najmniej tak dobry jak `razy`. Zapis bez mnożnika (efekt bez
@@ -306,13 +308,17 @@ export function pomnozEfekt(d, razy, definicje = {}) {
       const { rosnie, ...reszta } = e;
       return efektRosnie(e) ? { ...reszta, wartosc: e.wartosc * ile } : reszta;
     });
+  // Siła Unieruchomienia rośnie o `silaRosnie` za każdy raz (Pętanie, Łańcuch, strefy Petardy Uklejcowej).
   const stany = (d.stany ?? []).filter(s => !s.rosnie || ile)
-    .map(({ rosnie, ...s }) => rosnie ? { ...s, poziom: Math.min(definicje[s.stan]?.max ?? Infinity, s.poziom * ile) } : s);
+    .map(({ rosnie, silaRosnie, ...s }) => ({ ...s, ...(rosnie ? { poziom: Math.min(definicje[s.stan]?.max ?? Infinity, s.poziom * ile) } : {}),
+      ...(Number(silaRosnie) > 0 ? { sila: (Number(s.sila) || 0) + Number(silaRosnie) * ile } : {}) }));
   const obrazenia = (d.obrazenia ?? []).filter(o => !o.rosnie || ile)
     .map(({ rosnie, ...o }) => rosnie ? { ...o, wartosc: (Number(o.wartosc) || 0) * ile } : o);
   const zdejmij = (d.zdejmij ?? []).filter(z => !z.rosnie || ile)
     .map(({ rosnie, ...z }) => rosnie && Number(z.poziom) > 0 ? { ...z, poziom: Number(z.poziom) * ile } : z);
-  return { ...d, efekty, stany, ...(d.obrazenia ? { obrazenia } : {}), ...(d.zdejmij ? { zdejmij } : {}) };
+  const podnies = (d.podnies ?? []).filter(z => !z.rosnie || ile)
+    .map(({ rosnie, ...z }) => rosnie ? { ...z, poziom: (Number(z.poziom) || 0) * ile } : z);
+  return { ...d, efekty, stany, ...(d.obrazenia ? { obrazenia } : {}), ...(d.zdejmij ? { zdejmij } : {}), ...(d.podnies ? { podnies } : {}) };
 }
 
 /**
@@ -374,14 +380,17 @@ export function stanyPoNalozeniu(nowe = [], stare = [], definicje = {}) {
   const sumuje = stan => stan !== "krwawienie" && definicje[stan]?.koniec === "wlasny" && definicje[stan].max > 1;
   const bylo = {};
   for (const system of stare) for (const [stan, poziom] of Object.entries(stanyEfektu(system, definicje))) bylo[stan] = (bylo[stan] ?? 0) + poziom;
-  return nowe.map(({ stan, poziom }) => sumuje(stan) && bylo[stan]
-    ? { stan, poziom: Math.min(definicje[stan].max, poziom + bylo[stan]) } : { stan, poziom });
+  // Inne pola stanu (Siła Unieruchomienia `sila`) zostają jak w nowym efekcie.
+  return nowe.map(s => sumuje(s.stan) && bylo[s.stan]
+    ? { ...s, poziom: Math.min(definicje[s.stan].max, s.poziom + bylo[s.stan]) } : { ...s });
 }
 
 /** Lista stanów efektu po ustawieniu jednego z nich na podany poziom (0 = bez tego stanu). */
 export function zmienListeStanow(stany = [], stan, poziom) {
   const reszta = stany.filter(s => s.stan !== stan);
-  return poziom > 0 ? [...reszta, { stan, poziom }] : reszta;
+  // Siła Unieruchomienia zostaje przy zmianie poziomu.
+  const sila = Number(stany.find(s => s.stan === stan)?.sila) || 0;
+  return poziom > 0 ? [...reszta, { stan, poziom, ...(sila > 0 ? { sila } : {}) }] : reszta;
 }
 
 /**

@@ -51,7 +51,10 @@ cechy:
     opis: |-
       Ta cecha zwiększa zasięg posiadacza o dodatkowy metr.
 
-      *W Foundry: system nie liczy zasięgu ataku, pilnuje go MG.*
+      *W Foundry: zasięg ataku bestii to 2 m zamiast 1. Gdy żetony stoją na mapie, okno ataku ostrzega o celu dalej niż 2 m.*
+    efekty:
+      - statystyka: zasiegWrecz
+        wartosc: 1
   - nazwa: Żytni Kamuflaż
     rodzaj: bojowa
     img: icons/svg/mystery-man.svg

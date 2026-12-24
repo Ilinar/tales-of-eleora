@@ -19,6 +19,11 @@ czasowy:
     efekty:
       - pula: obrona
         wartosc: 2
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 7 – Duchowe wsparcie: Rozładowanie Radości sięga 10 m zamiast 3 m.
+  - skrypt: duchoweWsparcie
+    odPoziomu: 7
 ---
 ## Poziom 1 – Ofiarowanie
 
@@ -64,7 +69,7 @@ Inkantując Wyładowanie, możesz zdecydować się wyładować Emanację dowolne
 
 Możesz używać rozładowań Radości na odległość 10 metrów. Oczyszczenie użyte na odległość dotknie tylko jednej postaci.
 
-*W Foundry: system nie sprawdza zasięgu Rozładowań. Odległość 10 metrów i jedną postać przy Oczyszczeniu na odległość pilnuj sam.*
+*W Foundry: Przy Rozładowaniu Radości karta podaje zasięg 10 m, a system ostrzega, gdy wskazana postać stoi dalej (żetony na mapie). Jedną postać przy Oczyszczeniu na odległość pilnuj sam.*
 
 ## Poziom 8 – Aura Bezpieczeństwa
 

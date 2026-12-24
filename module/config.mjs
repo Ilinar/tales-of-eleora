@@ -77,7 +77,10 @@ export const LECZENIA = {
   leczenieOgluszajacych:       { magiczne: true, tylko: "obuchowe" },
   leczenieZwykle:              {},
   leczenieZwykleOgluszajacych: { tylko: "obuchowe" },
-  odtrucie:                    { zatrucie: true }
+  odtrucie:                    { zatrucie: true },
+  // Nie leczenie, tylko utrata punktów Koncentracji celu (Niepojęty Majestacie): spadają jak przy Inkantacji
+  // (system.magia.koncentracjaMod), więc wracają z końcem albo Zerwaniem jego zaklęcia; Koncentracja nie spada poniżej 0.
+  utrataKoncentracji:          { koncentracja: true }
 };
 
 /** Typy obrażeń w efekcie nakładanym (pole `czasowy.obrazenia`): typy z TYPY_OBRAZEN i rodzaje leczenia z LECZENIA. */
@@ -115,8 +118,14 @@ export const WYBORY_ATRYBUTU = {
   wybranyFizyczny: { tryb: "jeden", atrybuty: FIZYCZNE },
   fizyczneLiczby:  { tryb: "liczby", atrybuty: FIZYCZNE }
 };
-/** Rodzaje efektu, w których cel może być wyborem z WYBORY_ATRYBUTU. */
-export const RODZAJE_Z_WYBOREM = ["poziomAtrybutu", "atrybutRowny"];
+/** Rodzaje efektu, w których cel może być wyborem z WYBORY_ATRYBUTU (`pula`: kości do testów z wybranym atrybutem). */
+export const RODZAJE_Z_WYBOREM = ["poziomAtrybutu", "atrybutRowny", "pula"];
+
+/**
+ * Odporność na stan (efekt `odpornoscNaStan`, rules/efekty-rodzaje.mjs → odpornoscNaStan): oprócz stanu z STANY cel
+ * `negatywne` chroni przed każdą Przypadłością spoza STANY_POZYTYWNE (Litania Lotu Raroga).
+ */
+export const ODPORNOSCI_ZBIORCZE = ["negatywne"];
 
 /**
  * Rodzaje (cechy) broni z karty Roll20. Pola liczbowe są używane przez automatykę:
@@ -747,7 +756,7 @@ export const EFEKTY_ATUTOW = {
   // ataku i broni (w obronie: założonej), `prog` przy `atak: celowanie`: od ilu poziomów Celowania (Orle Oko).
   // Cele `hart`, `zwinnosc`, `odskok`: rzut tej statystyki (Hart i Zwinność także w Wyzwoleniu). Cel `magia`: test Magii,
   // czyli okno zaklęcia (walka/magia.mjs), np. Siła Mgły.
-  pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", "magia", "hart", "zwinnosc", "odskok", "okno", "oknoBezPowtorzen", "odpoczynek", "plotkowanie", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
+  pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", "magia", "hart", "zwinnosc", "odskok", "okno", "oknoBezPowtorzen", "odpoczynek", "plotkowanie", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI), "wybrany", "wybranyFizyczny"] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
     "splendor", "inicjatywa", "heroizmSesji", "brawura", "ciezarPancerza", "zasiegDystansowy", "zasiegWrecz", "zasiegOkrzyku", "koncentracja",
     // `zatrucieMikstur`: o tyle mniej Zatrucia z mikstur i maści, które postać używa albo podaje (przy „Nałóż” receptury;
@@ -771,7 +780,8 @@ export const EFEKTY_ATUTOW = {
   // przebicie Pancerza `wartosc` za każde `coIlePrzebic` Przebić w teście Ataku, liczone na karcie ataku po rzucie
   // (Czyste Cięcia; rules/obrazenia.mjs → penetracjaZPrzebic). Pole `atak` (WARUNKI_ATAKU) zawęża efekt do rodzaju
   // ataku, a `rodzajBroni` do rodzaju broni.
-  bron:       { cele: ["penetracja", "krwawienie", "oszolomienie", "nadwyzka", "obrazenia", "zaciecie", "penetracjaPrzebic"] },
+  // `nieuniknione` (bez liczby): obrażenia ataku pomijają cały Pancerz i Odporność celu (Litania Niepowstrzymanego Gniewu).
+  bron:       { cele: ["penetracja", "krwawienie", "oszolomienie", "nadwyzka", "obrazenia", "zaciecie", "penetracjaPrzebic", "nieuniknione"] },
   reakcja:    { cele: null },
   // Test umiejętności (cel) innym atrybutem (pole `atrybut`), np. Zręczny Pięściarz: Walka Wręcz Zręcznością.
   // Cele `unik` i `parowanie` (rules/atuty.mjs → zamianyObrony): inny atrybut zamiast atrybutu Uniku albo premii
@@ -837,6 +847,18 @@ export const EFEKTY_ATUTOW = {
   // bestii). Poziomy z `poziomAtrybutu` dochodzą do niego, a Zdrowie dalej liczy się z Krzepy postaci. Tylko w efekcie
   // nakładanym, zwykle z celem `fizyczneLiczby` (klikający wpisuje liczby).
   atrybutRowny: { cele: [...Object.keys(ATRYBUTY), "fizyczneLiczby"] },
+  // Stan nie wchodzi na postać (rules/efekty-rodzaje.mjs → odpornoscNaStan; documents/actor.mjs): stan z STANY albo
+  // `negatywne` (ODPORNOSCI_ZBIORCZE). Bez liczby. Stan nałożony ręcznie z HUD żetonu wchodzi mimo to (decyzja MG).
+  odpornoscNaStan: { cele: [...Object.keys(STANY), ...ODPORNOSCI_ZBIORCZE] },
+  // Pancerz albo Odporność co najmniej `wartosc` (Lojalność: do wartości rzucającego, `naPoziom: pancerz|odpornosc`
+  // w efekcie nakładanym; rules/efekty-rodzaje.mjs → statystykiCoNajmniej).
+  statystykaCoNajmniej: { cele: ["pancerz", "odpornosc"] },
+  // Bez liczby: postać traci cały Pancerz, całą Odporność albo premię do Obrony z pancerzy (Zemsta, Litania Pękniętej
+  // Ziemi; rules/efekty-rodzaje.mjs → bezPremii).
+  bezPremii: { cele: ["pancerz", "odpornosc", "obronaPancerza"] },
+  // Obrażenia zaklęć z przycisku „Nałóż” większe o `wartosc` (Animusz): dochodzą do pierwszej pozycji obrażeń zaklęcia
+  // postaci, która ma efekt (walka/efekty-czasowe.mjs → daneNakladania).
+  obrazeniaZaklec: { cele: ["wszystkie"] },
   // Trudność testu niższa o `wartosc` (rules/atuty.mjs → wierszeTrudnosciZAtutow): cel to umiejętność (Cyrulik: medycyna)
   // albo `test` (każdy test); `okrzyk`: wzmocnienie okrzyku („za każde N sukcesów”) wymaga o tyle sukcesów mniej,
   // najmniej 1 (Silny Krzyk); `magia`: Trudność w oknie zaklęcia (Uświęcony; ujemna `wartosc` podnosi Trudność).
@@ -917,7 +939,9 @@ export const ZA_KAZDE_BRONI = ["obrazenia", "penetracja", "nadwyzka"];
 export const WARTOSCI_UZYWAJACEGO = {
   parowanie: { etykieta: "EL.Efekt.wartoscUzywajacego.parowanie" },
   zaslona: { etykieta: "EL.Efekt.wartoscUzywajacego.zaslona" },
-  zaslonaPolowa: { etykieta: "EL.Efekt.wartoscUzywajacego.zaslonaPolowa" }
+  zaslonaPolowa: { etykieta: "EL.Efekt.wartoscUzywajacego.zaslonaPolowa" },
+  pancerz: { etykieta: "EL.Efekt.wartoscUzywajacego.pancerz" },
+  odpornosc: { etykieta: "EL.Efekt.wartoscUzywajacego.odpornosc" }
 };
 
 /** Czy efekt może mieć premię zależną od liczby (`zaKazde`, rules/atuty.mjs → wierszZaLiczbe). */
@@ -928,6 +952,14 @@ const CELOWANIE_ZAWSZE = ["precyzja", "wieleOznaczen", "drugiCel"];
 export const CELOWANIE_W_ATAKU = ["oznaczenie", "obrazenia", "penetracja", "odpornosc", "wyrwanie", "jedenZnacznik"];
 
 /** Rodzaje efektów ze stałą premią na karcie: przy `zawsze: false` działają tylko przy włączonej sytuacji atutu albo zdolności postaci. */
+/**
+ * Ataki z akcji w kształcie (skrypt zdolności → kształt): `ksztalt` jak pole broni `ksztaltAtaku` („stozek”, „linia”),
+ * `metry`: długość stożka, `obrazenia`: stałe obrażenia zamiast podstawowych obrażeń broni (walka/atak.mjs → ksztaltAtaku).
+ */
+export const KSZTALTY_ZDOLNOSCI = {
+  stozekJadu: { ksztalt: "stozek", metry: 3, obrazenia: 2 }
+};
+
 export const RODZAJE_STALE = ["statystyka", "ochrona", "limit", "pierwszeTrafienie"];
 
 const RODZAJE_Z_ZAWSZE = ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci", "trudnosc", "ulga", "inkantacja", ...RODZAJE_STALE];
@@ -1118,7 +1150,7 @@ export const maGdyCelu = e => ["pula", "bron", "stan", "obrazenia", "celowanie"]
 export const maGdyPolozenia = e => ["pula", "bron", "stan", "obrazenia", "darmowe", "reakcja", "inkantacja"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && CELOWANIE_W_ATAKU.includes(e.cel));
 
 /** Czy efekt może mieć `naPoziom` (wartość razy atrybut albo poziom umiejętności). */
-export const maNaPoziom = e => ["statystyka", "pula", "zamiastZbroi"].includes(e.rodzaj) || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel))
+export const maNaPoziom = e => ["statystyka", "pula", "zamiastZbroi", "statystykaCoNajmniej"].includes(e.rodzaj) || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel))
   // Zaklęcia: Trudność albo poziom niższe o atrybut (Intuicyjna Przemiana), darmowe Wzmocnienia równe atrybutowi.
   || (e.rodzaj === "trudnosc" && e.cel === "magia") || (e.rodzaj === "inkantacja" && e.cel !== "bezKoncentracji");
 
@@ -1420,6 +1452,26 @@ export const SKRYPTY_ATUTOW = {
   // (rodzaj broni albo typ Bestii w nawiasie w nazwie atutu).
   lekPrzedBronia: { etykieta: "EL.Atut.skrypty.lekPrzedBronia" },
   lekPrzedBestia: { etykieta: "EL.Atut.skrypty.lekPrzedBestia" },
+  // Lęk przed Magią i Alchemią (walka/polozenie-tury.mjs → przypomnijLek): Inkantacja tego rodzaju Magii albo użycie
+  // takiego preparatu obok postaci (rzut: obok celów) daje kartę z przypomnieniem o Ucieczce (rodzaj w nawiasie w nazwie atutu).
+  // Niespodziewany wypad: atak wręcz na cel co najmniej 2 m dalej (zasięg z Wypadu) to atak z Zaskoczenia (walka/atak.mjs).
+  niespodziewanyWypad: { etykieta: "EL.Atut.skrypty.niespodziewanyWypad" },
+  lekPrzedMagia: { etykieta: "EL.Atut.skrypty.lekPrzedMagia" },
+  lekPrzedAlchemia: { etykieta: "EL.Atut.skrypty.lekPrzedAlchemia" },
+  // Pętla: ruch po co najmniej 3 polach obok przeciwnika przypomina w czacie o reakcji Pętla (walka/polozenie-ruchu.mjs).
+  petla: { etykieta: "EL.Atut.skrypty.petla" },
+  // Stożek Jadu (bazyliszek): atak z akcji obejmuje postacie w stożku 3 m i zadaje 2 obrażenia (KSZTALTY_ZDOLNOSCI).
+  stozekJadu: { etykieta: "EL.Atut.skrypty.stozekJadu" },
+  // W Niebo (Sokolnik): po tej Komendzie okno ataku innego niż dystansowy na ptaka ostrzega, że go nie sięga (walka/atak.mjs).
+  wNiebo: { etykieta: "EL.Atut.skrypty.wNiebo", pamiec: true },
+  // Przerażające Wizje i Koszmar (Szarzy Magowie): karta reakcji wypisuje przeciwników w obszarach Iluzji postaci,
+  // a z Koszmarem wskazuje ich wszystkich (walka/zdolnosci.mjs, walka/polozenie.mjs → przeciwnicyWIluzjach).
+  przerazajaceWizje: { etykieta: "EL.Atut.skrypty.przerazajaceWizje" },
+  koszmar: { etykieta: "EL.Atut.skrypty.koszmar" },
+  // Zniknięcie (Wargin): ruch po Skoku zakończony co najmniej 3 m od przeciwników przypomina o Ukrywaniu (walka/polozenie-ruchu.mjs).
+  znikniecie: { etykieta: "EL.Atut.skrypty.znikniecie", pamiec: true },
+  // Duchowe wsparcie (Mnich): Rozładowanie Radości sięga 10 m zamiast 3 m (walka/emocje.mjs → rozladowanieMocy).
+  duchoweWsparcie: { etykieta: "EL.Atut.skrypty.duchoweWsparcie" },
   flankaBezBroni: { etykieta: "EL.Atut.skrypty.flankaBezBroni" },
   osaczenieZFlanki: { etykieta: "EL.Atut.skrypty.osaczenieZFlanki" },
   osaczenieZTowarzyszem: { etykieta: "EL.Atut.skrypty.osaczenieZTowarzyszem" },

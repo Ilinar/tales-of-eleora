@@ -8,12 +8,15 @@ wymaganaMoc:
   smutek: 2
   strach: 1
 # Nić Zwątpienia: stan Unieruchomienia do Wyzwolenia (bez limitu tur). Siła (3 i 3 więcej za każde Wzmocnienie)
-# to Trudność Wyzwolenia, nie poziom stanu.
+# to Trudność Wyzwolenia, zapisana w stanie. Kolejne „Nałóż” na postać już Unieruchomioną dodaje Siłę.
 czasowy:
   tury: 0
+  wielokrotny: true
   stany:
     - stan: unieruchomienie
-      silaUnieruchomienia: opis
+      sila: 3
+      silaRosnie: 3
+      silaDodaj: true
 ---
 Tworzysz Nić która pęta najbliższą postać w odległości 3 metrów od ciebie. Każda postać dotknięta nicią zostaje Unieruchomiona z Siłą 3.
 
@@ -21,6 +24,6 @@ Tworzysz Nić która pęta najbliższą postać w odległości 3 metrów od cieb
 
 **Podniesienie:** Podniesienie powoduje spętanie kolejnej postacie w odległości 3 metrów od ostatniej spętanej postaci.
 
-*W Foundry: „Nałóż” na karcie Wyładowania daje zaznaczonej postaci stan Unieruchomienia z Siłą 3 i 3 więcej za każde Wzmocnienie. Siła to Trudność Wyzwolenia; pilnuje jej MG. Każde Podniesienie (Przesycenie) pęta kolejną postać w odległości 3 metrów od ostatniej: zaznacz ją i kliknij „Nałóż na zaznaczone”. Ten przycisk jest na karcie tylko wtedy, gdy przy rzucie nikt nie był zaznaczony; inaczej Unieruchomienie nowej postaci MG nakłada ręcznie z HUD żetonu. Po udanym Wyzwoleniu usuń efekt z karty celu.*
+*W Foundry: „Nałóż” na karcie Wyładowania daje zaznaczonej postaci stan Unieruchomienia z Siłą 3 i 3 więcej za każde Wzmocnienie. Siła zapisuje się w stanie i widać ją w opisie efektu na karcie postaci. Test Zwinności Unieruchomionej postaci (Wyzwolenie) bierze ją jako Trudność, a pod wynikiem jest „Nałóż”: po udanym teście zdejmuje Unieruchomienie, po nieudanym obniża Siłę o liczbę sukcesów. Każde Podniesienie (Przesycenie) pęta kolejną postać w odległości 3 metrów od ostatniej: zaznacz ją i kliknij „Nałóż na zaznaczone”. Przycisk działa wiele razy: kolejne „Nałóż” na postać już Unieruchomioną dodaje jej Siłę zamiast nowego stanu, a prawy klik na napisie cofa ostatnie nałożenie.*
 
 Źródło: Postać, część „Emanacje”.

@@ -15,16 +15,23 @@ export const NA_WYLOT_METRY = 2;
 const n = v => Number(v) || 0;
 
 /**
- * Efekty strzału przez linię ze skryptów postaci (do efektów karty ataku). null bez Na Przestrzał i Na Wylot.
+ * Efekty strzału przez linię ze skryptów postaci (do efektów karty ataku). null bez Na Przestrzał, Na Wylot i broni
+ * z linią strzału.
  * `przestrzal`: źródło Na Przestrzał (null bez niego: postacie przed głównym celem nie dostają obrażeń).
+ * `bronLinii`: broń z `ksztaltAtaku: linia` (Błyskawica): postacie na linii strzału dostają jej podstawowe obrażenia,
+ * także bez Na Przestrzał (z nim: większe z obu).
  * @param {object[]} skrypty  system.skrypty postaci
+ * @param {{zrodlo: string, obrazenia: number}|null} [bronLinii]
  * @returns {null|{przestrzal: string|null, bazowe: number, poNogach?: string, naWylot?: string}}
  */
-export function efektyLinii(skrypty = []) {
+export function efektyLinii(skrypty = [], bronLinii = null) {
   const ma = nazwa => skrypty.find(s => s?.skrypt === nazwa) ?? null;
   const przestrzal = ma("naPrzestrzal"), naWylot = ma("naWylot"), poNogach = ma("poNogach");
-  if (!przestrzal && !naWylot) return null;
-  return { przestrzal: przestrzal ? przestrzal.zrodlo ?? "" : null, bazowe: OBRAZENIA_NA_PRZESTRZAL,
+  if (!przestrzal && !naWylot && !bronLinii) return null;
+  const zrodloPrzestrzalu = [przestrzal ? przestrzal.zrodlo ?? "" : null, bronLinii?.zrodlo ?? null].filter(z => z !== null);
+  return { przestrzal: zrodloPrzestrzalu.length ? zrodloPrzestrzalu.filter(Boolean).join(", ") : null,
+    bazowe: Math.max(przestrzal ? OBRAZENIA_NA_PRZESTRZAL : 0, n(bronLinii?.obrazenia)),
+    ...(bronLinii && !przestrzal ? { zBroni: true } : {}),
     ...(poNogach ? { poNogach: poNogach.zrodlo ?? "" } : {}), ...(naWylot ? { naWylot: naWylot.zrodlo ?? "" } : {}) };
 }
 
