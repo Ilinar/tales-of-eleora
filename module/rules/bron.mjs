@@ -103,16 +103,26 @@ export function cechyBroni({ rodzaje = [], progStanu = 0, zaciecie = 0 } = {}) {
 export const ATAKI_IMPROWIZOWANEJ = 3;
 
 /**
+ * Podstawowe obrażenia założonej broni improwizowanej (licznik `obrazeniaImprowizowanej`, W drzazgi!): przy kilku
+ * najwyższe, bez takiej broni 0.
+ * @param {{type: string, system: {improwizowana?: boolean, zalozona?: boolean, obrazenia?: number}}[]} przedmioty
+ */
+export const obrazeniaImprowizowanej = (przedmioty = []) => Math.max(0, ...[...przedmioty]
+  .filter(i => i.type === "bron" && i.system?.improwizowana && i.system.zalozona !== false).map(i => Number(i.system.obrazenia) || 0));
+
+/**
  * Wiersze zamiany umiejętności (do zaznaczenia w oknie ataku): Uniwersalna = jako broń Lekka albo Ciężka,
  * Krótka = test Walki Wręcz. Wartość to różnica poziomów umiejętności (nowa − obecna), a z `atrybut` i `pule`
  * także różnica atrybutów: test idzie atrybutem nowej umiejętności (Uniwersalna jako Ciężka: Siła + Broń Ciężka).
  * @param {string} um                 umiejętność broni
  * @param {string[]} rodzaje
  * @param {Record<string, number>} poziomy  poziom (z bonusem) umiejętności postaci
- * @param {{atrybut?: string, pule?: Record<string, number>}} [test]  atrybut ataku i pule atrybutów postaci
- * @returns {{zamiana: string, etykieta: string, wartosc: number, atrybut?: string}[]}
+ * Przedłużenie Pięści (`improwizowana`: atak bronią improwizowaną postaci z tym skryptem): Walka Wręcz przy każdej
+ * innej umiejętności broni, zaznaczona (`aktywne`), gdy daje co najmniej tyle kości.
+ * @param {{atrybut?: string, pule?: Record<string, number>, improwizowana?: boolean}} [test]  atrybut ataku i pule atrybutów postaci
+ * @returns {{zamiana: string, etykieta: string, wartosc: number, atrybut?: string, aktywne?: boolean}[]}
  */
-export function zamianyUmiejetnosci(um, rodzaje = [], poziomy = {}, { atrybut = "", pule = null } = {}) {
+export function zamianyUmiejetnosci(um, rodzaje = [], poziomy = {}, { atrybut = "", pule = null, improwizowana = false } = {}) {
   const w = [];
   const zAtrybutem = nowa => {
     const nowy = UMIEJETNOSCI[nowa]?.atrybut;
@@ -126,6 +136,10 @@ export function zamianyUmiejetnosci(um, rodzaje = [], poziomy = {}, { atrybut = 
   }
   if (rodzaje.includes("krotka") && um && um !== "walkaWrecz") {
     w.push({ zamiana: "walkaWrecz", etykieta: "EL.Walka.krotkaWrecz", wartosc: roznica("walkaWrecz"), ...atr("walkaWrecz") });
+  } else if (improwizowana && um !== "walkaWrecz") {
+    // Przedłużenie Pięści: broń improwizowana dowolnego rodzaju testem Walki Wręcz; zaznaczone, gdy test nie jest gorszy.
+    const wartosc = roznica("walkaWrecz");
+    w.push({ zamiana: "walkaWrecz", etykieta: "EL.Walka.improwizowanaWrecz", wartosc, aktywne: wartosc >= 0, ...atr("walkaWrecz") });
   }
   return w;
 }

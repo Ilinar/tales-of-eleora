@@ -25,6 +25,7 @@ import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efek
 import { zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku, metryZJednostekSceny } from "../rules/polozenie.mjs";
 import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, sasiadujaZetony, zetonyWokol } from "./polozenie.mjs";
 import { postacWPyle } from "./obszary-zdolnosci.mjs";
+import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach } from "../rules/bron.mjs";
 
@@ -166,7 +167,9 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   const poziomy = Object.fromEntries(["bronLekka", "bronCiezka", "walkaWrecz"]
     .map(k => [k, (s.umiejetnosci[k]?.poziom ?? 0) + (s.umiejetnosci[k]?.bonus ?? 0)]));
   // Test idzie atrybutem nowej umiejętności (Uniwersalna jako Ciężka: Siła), więc wiersz liczy też różnicę atrybutów.
-  for (const z of zamianyUmiejetnosci(um, r, poziomy, { atrybut, pule: puleAtrybutow(s) })) w.push({ etykieta: z.etykieta, wartosc: z.wartosc, aktywne: false, wyklucza: "zamiana",
+  // Przedłużenie Pięści: broń improwizowana testem Walki Wręcz, bez kary za broń improwizowaną.
+  const przedluzenie = !!item?.system.improwizowana && !!skryptPostaci(aktor, "przedluzeniePiesci");
+  for (const z of zamianyUmiejetnosci(um, r, poziomy, { atrybut, pule: puleAtrybutow(s), improwizowana: przedluzenie })) w.push({ etykieta: z.etykieta, wartosc: z.wartosc, aktywne: !!z.aktywne, wyklucza: "zamiana",
     ...(z.atrybut ? { opis: game.i18n.format("EL.Walka.zamianaAtrybutu", { atrybut: L(ATRYBUTY[z.atrybut].etykieta) }) } : {}) });
 
   // Dystans: kara za każde pełne 20 m. Z pozycji żetonów (pierwszy cel), a bez nich do zaznaczenia ręcznie.
@@ -213,7 +216,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     { etykieta: "EL.Walka.plaz", wartosc: mody.plaz, aktywne: false, efekt: "plaz", opis: L("EL.Walka.plazOpis") },
     ...drugaBron
   );
-  if (item?.system.improwizowana) w.push({ etykieta: "EL.Walka.improwizowana", wartosc: mody.improwizowana });
+  if (item?.system.improwizowana && !przedluzenie) w.push({ etykieta: "EL.Walka.improwizowana", wartosc: mody.improwizowana });
   if (r.includes("szermiercza")) {
     // Atut może zastąpić premię Szermierczej atrybutem (Łabędzie Skrzydła: Intuicja).
     // Premia tylko bez innej broni i tarczy w ręku; inaczej pozycja odznaczona z listą, gracz może ją zaznaczyć
@@ -570,6 +573,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const strzal = pierwszy.bron.sledziLadowanie ? poStrzale(item.system, wynik.ocena.sukcesy, pierwszy.bron.zaciecie) : null;
   if (strzal) Object.assign(zmianyBroni, { "system.naladowanie": strzal.naladowanie, "system.zacieta": strzal.zacieta });
   if (item && Object.keys(zmianyBroni).length) await item.update(zmianyBroni);
+  await przypomnijRozpad(aktor, wynik.wybor?.wiersze);
   // Broń improwizowana rozpada się po 3 atakach (śledzi, nie usuwa: decyduje gracz albo MG).
   if (item?.system.improwizowana) {
     const ataki = (item.system.ataki ?? 0) + 1;
@@ -737,6 +741,10 @@ function wierszeObrony(aktor, reakcja, atakujacy = null, { zaskoczony = false } 
   // Kolejne Zasłony w tej turze sumują się (rules/pochodne.mjs → lacznaZaslona); opis podaje liczbę użyć.
   if (s.zaslona.uzyta) w.push({ etykieta: "EL.Zaslona.nazwa", wartosc: s.zaslona.laczna ?? s.zaslona.wartosc,
     ...(s.zaslona.ile > 1 ? { opis: game.i18n.format("EL.Zaslona.ileRazy", { ile: s.zaslona.ile }) } : {}) });
+  // Przyjęcie: Zasłona tylko przeciw jednej postaci; zaznaczona przy jej ataku, bez znanego atakującego do zaznaczenia.
+  const przeciw = zaslonaPrzeciwWObronie(s.zaslona, atakujacy?.aktor || null);
+  if (przeciw) w.push({ etykieta: "EL.Zaslona.przeciw", wartosc: przeciw.wartosc, aktywne: przeciw.aktywne,
+    opis: fromUuidSync(s.zaslona.przeciw, { strict: false })?.name ?? "" });
   if (reakcja === "unik") w.push({ etykieta: "EL.Reakcja.unik", wartosc: s.unik.wartosc });
   if (reakcja === "parowanie") w.push({ etykieta: "EL.Reakcja.parowanie", wartosc: s.parowanie.wartosc });
   if (s.modyfikatory.fizyczny) w.push({ etykieta: "EL.Mod.fizyczny", wartosc: s.modyfikatory.fizyczny });
@@ -927,6 +935,7 @@ export async function rzutObrony(aktor, reakcja = "obrona", { szybki = false } =
     dodatki: { opis: opisObrony(aktor), reakcja, obronca: stanObroncy(aktor, reakcja) }
   });
   if (wynik && reakcjaZuzywa) await zaplacZaObrone(aktor, reakcja, wynik.wybor?.wiersze);
+  if (wynik) await przypomnijRozpad(aktor, wynik.wybor?.wiersze);
   return wynik;
 }
 
@@ -1005,7 +1014,18 @@ export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, nie
     obrona = { ...migawka, sukcesy: wynik.ocena.sukcesy, wiadomosc: wynik.message.id };
   }
   if (zuzywaReakcje) await zaplacZaObrone(aktor, reakcja, wybraneWiersze);
+  await przypomnijRozpad(aktor, wybraneWiersze);
   return obrona;
+}
+
+/**
+ * W drzazgi!: zaznaczona pozycja z premią z broni improwizowanej (licznik z `rozpad`, rules/atuty.mjs → wierszZaLiczbe)
+ * niszczy tę broń. Czat przypomina o tym po rzucie; broni nie usuwa (decyduje gracz albo MG).
+ */
+async function przypomnijRozpad(aktor, wiersze = []) {
+  if (!(wiersze ?? []).some(w => w.aktywne && w.rozpadImprowizowanej)) return;
+  const bronie = aktor.items.filter(i => i.type === "bron" && i.system.improwizowana && i.system.zalozona !== false).map(i => i.name);
+  await naCzat(game.i18n.format("EL.Czat.wDrzazgi", { nazwa: aktor.name, bron: bronie.join(", ") || game.i18n.localize("EL.Walka.improwizowana") }), { aktor });
 }
 
 /**

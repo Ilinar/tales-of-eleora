@@ -119,6 +119,8 @@ export function wierszZaLiczbe(w, e) {
   const licznik = LICZNIKI_ZDARZEN[e.zaKazde];
   // Liczba z pamięci zostawia „zawsze: false” do zaznaczenia (Impet: tylko na Wierzchowcu); liczbę wpisaną ręcznie gracz już wybrał.
   const wiersz = { ...w, ...Object.fromEntries(Object.keys(baza).map(k => [k, 0])), aktywne: licznik ? w.aktywne !== false : true,
+    // W drzazgi!: zaznaczona pozycja niszczy broń improwizowaną (przypomnienie w czacie po rzucie).
+    ...(licznik?.rozpad ? { rozpadImprowizowanej: true } : {}),
     liczba: { co: licznik ? licznik.etykieta : e.zaKazde, coIle: Math.max(1, n(e.coIle) || 1), ile: 0, baza } };
   return licznik && e.ile !== undefined ? policzWiersz(wiersz, e.ile) : wiersz;
 }

@@ -116,7 +116,7 @@ export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopise
  */
 const BEZ_ULG = ["unik", "parowanie", "odskok", "wyzwolenie", "bieg", "przygotowanie", "magiczneGesty", "rozladowanie", "oczyszczenie", "wywolanie"];
 
-const WLASNY_KOMUNIKAT = ["przygotowanie", "zaslona", "celowanie", "oznaczenie", "oznaczenieWszystkich", "magiczneGesty", "precyzja", "poteznyAtak", "zamach"];
+const WLASNY_KOMUNIKAT = ["przygotowanie", "zaslona", "zaslonaPrzeciw", "celowanie", "oznaczenie", "oznaczenieWszystkich", "magiczneGesty", "precyzja", "poteznyAtak", "zamach"];
 
 /**
  * Użyj zdolności z listy.
@@ -241,6 +241,9 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     if (ok) await zaplacZDopiskiem();
     return zapisz(ok);
   }
+  // Przyjęcie: Zasłona przeciw postaci wskazanej klawiszem T; bez wskazanej nic nie zabiera.
+  const celZaslony = z.wywolanie === "zaslonaPrzeciw" ? [...(game.user.targets ?? [])].map(t => t.actor).find(Boolean) : null;
+  if (z.wywolanie === "zaslonaPrzeciw" && !celZaslony) return ui.notifications.warn(game.i18n.localize("EL.Efekt.brakCelu"));
   await zaplacZDopiskiem();
 
   // Ofiarowanie: Koncentracja rośnie przed Inkantacją; wynik dopisany do karty zdolności poniżej.
@@ -250,6 +253,7 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     case "przygotowanie": return aktor.przygotowanie();
     // Jeden zapis pamięci: „zaslona” razem z ulgami i użyciem pozycji.
     case "zaslona": return aktor.uzyjZaslony({ koszt: rodzaj, zdarzenia: [...zdarzeniaDzialania(co), zdarzenieUzycia(z.nazwa)] });
+    case "zaslonaPrzeciw": return aktor.uzyjZaslonyPrzeciw({ koszt: rodzaj, cel: celZaslony, zdarzenia: [...zdarzeniaDzialania(co), zdarzenieUzycia(z.nazwa)] });
     case "magiczneGesty": return aktor.magiczneGesty();
     // Magia: działania same płacą Reakcję albo Akcję i piszą w czacie.
     case "rozladowanie": return rozladowanieMocy(aktor);

@@ -8,14 +8,16 @@ efekty:
   - darmowe: inne
     opis: Podczas Ruchu podnieś broń albo przedmiot z pola, po którym przechodzisz.
     odPoziomu: 2
-  # Poziom 3 – W drzazgi!: obrażenia i kości Obrony równe podstawowym obrażeniom Broni Improwizowanej (liczbę wpisuje gracz).
+  # Poziom 3 – W drzazgi!: obrażenia i kości Obrony równe podstawowym obrażeniom założonej Broni Improwizowanej (liczbę wpisuje system), do zaznaczenia; po rzucie czat przypomina o zniszczeniu broni.
   - bron: obrazenia
     wartosc: 1
-    zaKazde: podstawowe obrażenia Broni Improwizowanej
+    zaKazde: obrazeniaImprowizowanej
+    zawsze: false
     odPoziomu: 3
   - pula: obrona
     wartosc: 1
-    zaKazde: podstawowe obrażenia Broni Improwizowanej
+    zaKazde: obrazeniaImprowizowanej
+    zawsze: false
     odPoziomu: 3
   # Poziom 9 – Szybka Wymiana: darmowe podniesienie albo wyciągnięcie broni (opis w czacie).
   - darmowe: inne
@@ -27,6 +29,9 @@ efekty:
     odPoziomu: 10
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 1 – Przedłużenie Pięści: broń improwizowana bez kary, z pozycją testu Walki Wręcz w oknie ataku.
+  - skrypt: przedluzeniePiesci
+    odPoziomu: 1
   # Poziom 4 – Przekierowanie: po udanym Uniku przycisk przekierowania ataku na karcie ataku.
   - skrypt: przekierowanie
     odPoziomu: 4
@@ -35,7 +40,7 @@ skrypty:
 
 Gdy korzystasz z Broni Improwizowanej, niezależnie od jej rodzaju możesz korzystać z umiejętności Walka Wręcz w testach Ataku. Korzystając z Broni Improwizowanej, nie otrzymujesz kar.
 
-*W Foundry: na zakładce Ustawienia, w ramce „Broń”, wpisz 0 przy „Broń improwizowana”, a okno ataku przestanie odejmować kości. W oknie broni improwizowanej wybierz umiejętność Walka Wręcz.*
+*W Foundry: przy ataku bronią improwizowaną okno ataku nie odejmuje kości kary. Ma też pozycję „Przedłużenie Pięści: test Walki Wręcz”, zaznaczoną od razu, gdy Walka Wręcz daje ci nie mniej kości niż umiejętność broni. Odznacz ją, jeśli wolisz umiejętność broni.*
 
 ## Poziom 2 – Zgarnięcie
 
@@ -47,7 +52,7 @@ Podczas Ruchu możesz w ramach darmowej reakcji Dobycia podnieść z pól, po kt
 
 Zawsze gdy używasz Ataku, Uniku bądź Parowania, w tej rundzie otrzymują one bonus do obrażeń lub Obrony równy podstawowym obrażeniom używanej Broni Improwizowanej. Jeśli to zrobisz, twoja Broń Improwizowana zostaje zniszczona.
 
-*W Foundry: okno ataku i okno obrony mają pozycję „W drzazgi!”. Wpisz w niej podstawowe obrażenia broni improwizowanej: atak zada tyle obrażeń więcej, a obrona dostanie tyle kości więcej. Potem usuń zniszczoną broń z karty.*
+*W Foundry: okno ataku i okno obrony mają pozycję „W drzazgi!” do zaznaczenia. System wpisuje w niej podstawowe obrażenia założonej broni improwizowanej, a przy kilku takich broniach najwyższe z nich. Zaznacz pozycję, a atak zada tyle obrażeń więcej albo obrona dostanie tyle kości więcej. Po rzucie czat przypomni, że broń się rozpadła. Usuń ją wtedy z karty.*
 
 ## Poziom 4 – Przekierowanie
 

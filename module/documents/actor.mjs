@@ -13,6 +13,7 @@ import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapis
   przygotowaniaZeSkryptow } from "../rules/pamiec.mjs";
 import { partnerzyWiezi } from "../rules/towarzysze.mjs";
 import { poZaslonie } from "../rules/skrypty.mjs";
+import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
 import { metryZJednostekSceny } from "../rules/polozenie.mjs";
 import { zapisZmian, odwrocenie, cofnijCelowanie, opisCofniecia } from "../rules/cofanie.mjs";
 
@@ -540,6 +541,7 @@ export class EleoraActor extends Actor {
       "system.akcje.wartosc": akcje,
       "system.reakcje.wartosc": reakcje,
       "system.zaslona.ile": 0,
+      "system.zaslona.przeciw": "",
       "system.walka.poteznyAtak": 0,
       "system.walka.zamach": false,
       ...(this.system.magia ? { "system.magia.gestyGotowe": false } : {})
@@ -879,6 +881,20 @@ export class EleoraActor extends Actor {
     const { daneNakladania } = skrypty.length ? await import("../walka/efekty-czasowe.mjs") : {};
     const nakladanie = skrypty.map(x => daneNakladania(this, this.items.get(x.id))).filter(Boolean);
     await naCzat(tekst, { aktor: this, ...(nakladanie.length ? { nakladanie: nakladanie.map(d => ({ ...d, uzycie: true })) } : {}) });
+    await this.zapiszZdarzenia(["zaslona", ...zdarzenia]);
+  }
+
+  /**
+   * Zasłona przeciw jednej postaci (Przyjęcie): do początku następnej tury okno obrony dodaje ją tylko przy ataku tej
+   * postaci (rules/pochodne.mjs → zaslonaPrzeciwWObronie). Kolejne użycie zmienia postać. Liczy się jak Zasłona
+   * dla pamięci walki (np. Balans).
+   * @param {{koszt?: string, zdarzenia?: string[], cel: {uuid: string, name: string}}} o
+   */
+  async uzyjZaslonyPrzeciw({ koszt = "darmowa", zdarzenia = [], cel }) {
+    await this.update({ "system.zaslona.przeciw": cel.uuid, ...this.#zuzycie(koszt) });
+    const z = this.system.zaslona;
+    const premia = zaslonaPrzeciwWObronie(z, cel.uuid)?.wartosc ?? z.wartosc;
+    await naCzat(game.i18n.format("EL.Czat.zaslonaPrzeciw", { nazwa: this.name, cel: cel.name, wartosc: premia }), { aktor: this });
     await this.zapiszZdarzenia(["zaslona", ...zdarzenia]);
   }
 

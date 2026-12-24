@@ -171,6 +171,15 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Zdolności typów
 
+- **Przyjęcie**: Zasłona przeciw jednej postaci liczy się jak kolejna Zasłona w tej turze (bez innych Zasłon pełna
+  wartość, po nich podstawa plus reszta) i zapisuje się w pamięci walki jak Zasłona, więc działają atuty „po
+  Zasłonie”. Drugie użycie w turze zmienia wskazaną postać. Inna możliwość: zawsze pełna wartość, lista kilku postaci.
+  Zmiana: `zaslonaPrzeciwWObronie` w `module/rules/pochodne.mjs` i `uzyjZaslonyPrzeciw` w `module/documents/actor.mjs`.
+- **Przedłużenie Pięści**: pozycja „test Walki Wręcz” jest zaznaczona sama tylko wtedy, gdy nie pogarsza testu,
+  jak przy broni Krótkiej. Inna możliwość: zawsze Walka Wręcz. Zmiana: `zamianyUmiejetnosci` w `module/rules/bron.mjs`.
+- **W drzazgi!**: przy kilku założonych broniach improwizowanych liczą się najwyższe podstawowe obrażenia; po rzucie
+  czat przypomina, że broń się rozpadła, ale jej nie usuwa. Inna możliwość: broń, którą się atakuje, i przycisk „Usuń
+  broń”. Zmiana: `obrazeniaImprowizowanej` w `module/rules/bron.mjs` i `przypomnijRozpad` w `module/walka/atak.mjs`.
 - **Mordercza Celność**: każdy zużyty poziom Celowania daje przebicie Pancerza +1 i Odporność celu −1. Inna
   możliwość: −1 Pancerza i Odporności łącznie, gdy postać ma jakiekolwiek Celowanie. Zmiana: `wartosc`
   w `content/archetypy/lotr/zabojca.md` albo `wierszeCelowaniaZAtutow` w `module/rules/atuty.mjs`.

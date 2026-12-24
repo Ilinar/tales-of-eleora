@@ -103,3 +103,5 @@
 - de78544 5.5d atuty; etap 5 treść i kod komplet. Start: reviewer kod etapu 5, reviewer treść etapu 5, e2e magii (wt-e2e-magia). Równolegle zaczynam porcję 2: 4.10b (worker).
 - 4.10b gotowe (Czyste Cięcia, Mordercza Celność, skrypt zabiSkok); worker: 596 testów; commit poniżej. Przegląd kodu etapu 5: 1 poważne (przedmioty poziomów przy kolizji nazw), 1 średnie (Koncentracja), 4 drobne — poprawiam sam.
 - Poprawki przeglądu kodu etapu 5 (1–4) w commicie; 5 i 6 do WATPLIWOSCI.
+- Przegląd treści etapu 5: teksty 440/440 zgodne ze stroną; 3 średnie (wielokrotne Nałóż na tę samą postać w ~15 dopiskach, Nałóż na siebie przy nakładaniu samoczynnym, Prześladowca bez Oszołomienia) + drobne. Decyzja: poprawiam dopiski (wzór Drzazgi), nie kod — worker w toku.
+- 4.10c (Przyjęcie) i 4.10d (Przedłużenie Pięści, W drzazgi!) gotowe, 603 testy, commit poniżej.

@@ -46,6 +46,21 @@ export function lacznaZaslona({ ile = 0, wartosc = 0, podstawa = 1, reszta = 0 }
   return k ? n(wartosc) + (k - 1) * (n(podstawa) + n(reszta)) : 0;
 }
 
+/**
+ * Zasłona przeciw jednej postaci (Przyjęcie, `system.zaslona.przeciw`: uuid aktora) jako pozycja okna obrony. Liczy się
+ * jak kolejna Zasłona w tej turze: bez innych Zasłon pełna `wartosc`, po nich podstawa + reszta. Zaznaczona, gdy okno
+ * zna atakującego i to ta postać; bez atakującego do zaznaczenia; przeciw innej postaci jej nie ma.
+ * @param {{przeciw?: string, ile?: number, wartosc?: number, podstawa?: number, reszta?: number}} zaslona  `system.zaslona` po wyliczeniu
+ * @param {string|null} atakujacy  uuid aktora atakującego albo null, gdy okno go nie zna
+ * @returns {{wartosc: number, aktywne: boolean}|null}
+ */
+export function zaslonaPrzeciwWObronie(zaslona = {}, atakujacy = null) {
+  if (!zaslona.przeciw || (atakujacy && atakujacy !== zaslona.przeciw)) return null;
+  const ile = liczbaZaslon(zaslona);
+  const dane = { wartosc: zaslona.wartosc, podstawa: zaslona.podstawa, reszta: zaslona.reszta };
+  return { wartosc: lacznaZaslona({ ...dane, ile: ile + 1 }) - lacznaZaslona({ ...dane, ile }), aktywne: !!atakujacy };
+}
+
 const suma = lista => (lista ?? []).reduce((s, x) => s + n(typeof x === "object" ? x.wartosc : x), 0);
 
 /** Bazy Zdrowia z listy „Sposób naliczania Zdrowia”. */

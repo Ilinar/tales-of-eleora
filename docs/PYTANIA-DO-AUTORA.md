@@ -502,6 +502,8 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     opis; zostają z dopiskiem; najwyżej 4; opis.
 79. **Mordercza Celność**: „zredukować 1 punkt Pancerza i Odporności” to 1 za każdy zużyty znacznik Celowania czy 1
     łącznie? Przyjęte: 1 za każdy znacznik.
+80. **W drzazgi!**: gdy postać ma kilka broni improwizowanych naraz (np. w obu rękach), rozpada się tylko ta, której
+    obrażenia dały premię? Przyjęte: premia z najwyższych obrażeń, a przypomnienie wymienia wszystkie.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

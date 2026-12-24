@@ -12,6 +12,7 @@ import { stanPamieci, dodajLiczby } from "../rules/pamiec.mjs";
 import { kosztPostaci, MNOZNIK_TYPU } from "../rules/rozwoj.mjs";
 import { TWORZENIE_DOMYSLNE } from "../rules/tworzenie.mjs";
 import { migrujCelowanie } from "../rules/celowanie.mjs";
+import { obrazeniaImprowizowanej } from "../rules/bron.mjs";
 
 const f = foundry.data.fields;
 const liczba = (initial = 0, opcje = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...opcje });
@@ -81,7 +82,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       // `warunkowe`: „Obrona Warunkowa” z Roll20 (kości do zaznaczenia w oknie obrony), `opis`: „Opis Obrony”.
       obrona: new f.SchemaField({ mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy(), warunkowe: bonusy(), opis: tekst() }),
       // `ile`: Zasłony użyte od początku tury (nowa tura zeruje); dawne pole `uzyta: true` = 1 (migrateData).
-      zaslona: new f.SchemaField({ ile: liczba(0, { min: 0 }), podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
+      // `przeciw`: uuid aktora, przeciw któremu działa Zasłona z Przyjęcia (nowa tura czyści; rules/pochodne.mjs).
+      zaslona: new f.SchemaField({ ile: liczba(0, { min: 0 }), przeciw: tekst(), podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       parowanie: new f.SchemaField({ podstawa: liczba(1), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       unik: new f.SchemaField({ atrybut: tekst("zrecznosc"), mod: liczba(), atrybuty: atrybutyBonusowe(), bonusy: bonusy() }),
       // Sekcja „Wyzwolenie” z Roll20: Hart (Intelekt + Wola + Splendor), Zwinność (Siła + Zręczność), Odskok (Zwinność).
@@ -190,7 +192,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     const { spelnione, liczby } = stanPamieci(walka?.pamiec ?? null, walka?.klucze ?? {}, {
       metry: walka?.metry ?? 0,
       straconeZdrowie: (Number(this.zdrowie?.fizyczne) || 0) + (Number(this.zdrowie?.obuchowe) || 0),
-      celowanie: (this.walka?.cele ?? []).filter(c => (Number(c.poziom) || 0) > 0).length
+      celowanie: (this.walka?.cele ?? []).filter(c => (Number(c.poziom) || 0) > 0).length,
+      obrazeniaImprowizowanej: obrazeniaImprowizowanej(przedmioty)
     });
     this.atuty = dodajLiczby(wlaczWarunki(efekty.filter(e => !dlaTowarzysza(e)),
       { szal: !!this.parent?.stany?.szal, zaslona: liczbaZaslon(this.zaslona) > 0, ...spelnione }), liczby);

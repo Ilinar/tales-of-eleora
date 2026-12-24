@@ -255,6 +255,7 @@ export const WYWOLANIA = {
   atak: "EL.Zdolnosc.wywolanie.atak",
   przygotowanie: "EL.Zdolnosc.wywolanie.przygotowanie",
   zaslona: "EL.Zdolnosc.wywolanie.zaslona",
+  zaslonaPrzeciw: "EL.Zdolnosc.wywolanie.zaslonaPrzeciw",
   celowanie: "EL.Zdolnosc.wywolanie.celowanie",
   oznaczenie: "EL.Zdolnosc.wywolanie.oznaczenie",
   unik: "EL.Zdolnosc.wywolanie.unik",
@@ -347,6 +348,8 @@ export const DARMOWE_DZIALANIA = {
   precyzja:      { koszt: "darmowa reakcja Precyzji", wywolanie: "precyzja" },
   poteznyAtak:   { koszt: "darmowy Potężny Atak", wywolanie: "poteznyAtak" },
   zaslona:       { koszt: "darmowa Zasłona", wywolanie: "zaslona" },
+  // Zasłona tylko przeciw postaci wskazanej klawiszem T (Przyjęcie; okno obrony liczy ją przy ataku tej postaci).
+  zaslonaPrzeciw: { koszt: "darmowa Zasłona", wywolanie: "zaslonaPrzeciw" },
   przeladowanie: { koszt: "darmowe Przeładowanie", wywolanie: "przeladowanie" },
   zamach:        { koszt: "darmowy Zamach", wywolanie: "zamach" },
   // Celowanie od razu do limitu na wybranym przeciwniku (Brawurowy Popis: Widzę twój słaby punkt!).
@@ -865,6 +868,9 @@ export const LICZNIKI_ZDARZEN = {
   metryTura: { etykieta: "EL.Atut.liczniki.metryTura", postac: "metry" },
   straconeZdrowie: { etykieta: "EL.Atut.liczniki.straconeZdrowie", postac: "straconeZdrowie" },
   przeciwnicyZCelowaniem: { etykieta: "EL.Atut.liczniki.przeciwnicyZCelowaniem", postac: "celowanie" },
+  // Podstawowe obrażenia założonej broni improwizowanej (rules/bron.mjs → obrazeniaImprowizowanej). `rozpad`: zaznaczona
+  // pozycja niszczy tę broń, więc po rzucie czat o tym przypomina (W drzazgi!).
+  obrazeniaImprowizowanej: { etykieta: "EL.Atut.liczniki.obrazeniaImprowizowanej", postac: "obrazeniaImprowizowanej", rozpad: true },
   // Z położenia żetonów (rules/polozenie.mjs): okno rzutu wpisuje je samo, gdy jest mapa; tylko przy kościach i działaniu
   // broni, nie przy stałej premii na karcie.
   metryDoCelu: { etykieta: "EL.Atut.liczniki.metryDoCelu", polozenie: true },
@@ -936,6 +942,8 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   się przesuwa (Strzelec Wyborowy);
  * - `jednoKlucie`: atak z akcji tej zdolności bez obrażeń broni; gdy omija cały Pancerz, Przebicia liczą się
  *   podwójnie (Mazari, Droga Czapla);
+ * - `przedluzeniePiesci`: w ataku bronią improwizowaną okno ma pozycję testu Walką Wręcz (zaznaczoną, gdy nie jest gorsza)
+ *   i nie odejmuje kary za broń improwizowaną (Awanturnik);
  * - `zabiSkok`: atak z akcji tej zdolności ma zaznaczoną pozycję Odrzucenia: Przebicia nie zwiększają obrażeń, a karta
  *   podaje, o ile metrów może się przesunąć atakujący (Mazari, Droga Żaba);
  * - `skrzydla`: pozycja okna ataku bronią miotaną z liczbą dodatkowych broni: 2 kości kary za każdą, a trafienie
@@ -1044,6 +1052,7 @@ export const SKRYPTY_ATUTOW = {
   odrzucenie: { etykieta: "EL.Atut.skrypty.odrzucenie" },
   jednoKlucie: { etykieta: "EL.Atut.skrypty.jednoKlucie" },
   zabiSkok: { etykieta: "EL.Atut.skrypty.zabiSkok" },
+  przedluzeniePiesci: { etykieta: "EL.Atut.skrypty.przedluzeniePiesci" },
   skrzydla: { etykieta: "EL.Atut.skrypty.skrzydla" },
   poZaslonie: { etykieta: "EL.Atut.skrypty.poZaslonie" },
   mistrzowskaObrona: { etykieta: "EL.Atut.skrypty.mistrzowskaObrona", zdolnosc: "Obrona", koniec: "nastepnaTuraUzywajacego" },

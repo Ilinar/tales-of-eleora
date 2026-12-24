@@ -14,9 +14,10 @@ efekty:
   - statystyka: zasiegWrecz
     wartosc: 1
     odPoziomu: 10
-  # Poziom 4 – Przyjęcie: darmowa Zasłona po trafieniu Atakiem Okazyjnym (premia tylko przeciw tej postaci).
-  - darmowe: zaslona
-    opis: Po trafieniu przeciwnika Atakiem Okazyjnym. Premia liczy się tylko przeciw atakom tej postaci.
+  # Poziom 4 – Przyjęcie: darmowa Zasłona przeciw wskazanej postaci po trafieniu jej Atakiem Okazyjnym (okno obrony
+  # liczy ją tylko przy atakach tej postaci).
+  - darmowe: zaslonaPrzeciw
+    opis: Po trafieniu przeciwnika Atakiem Okazyjnym. Wskaż go klawiszem T; premia liczy się tylko przeciw jego atakom.
     odPoziomu: 4
   # Poziom 9 – Przebijanie: przy Przyjęciu Atak Okazyjny przebija tyle Pancerza, ile metrów przeciwnik przebył w tym Ruchu
   # (liczbę wpisuje gracz).
@@ -54,7 +55,7 @@ Kiedy opuszczasz pole sąsiadujące z przeciwnikiem, możesz wykonać przeciw ni
 
 Gdy trafiasz przeciwnika Atakiem Okazyjnym, jesteś traktowany tak, jakbyś wykonał przeciw niemu Zasłonę – bonus z niej wlicza się tylko do ataków tej postaci.
 
-*W Foundry: wśród darmowych działań jest przycisk „Przyjęcie”. Kliknij go po trafieniu Atakiem Okazyjnym: działa jak Zasłona i nie zużywa Akcji. Okno obrony doda Zasłonę przy każdym ataku, więc gdy atakuje cię inna postać, odznacz w nim pozycję „Zasłona”.*
+*W Foundry: wśród darmowych działań jest przycisk „Przyjęcie”. Po trafieniu Atakiem Okazyjnym wskaż tego przeciwnika klawiszem T i kliknij przycisk: działa jak Zasłona tylko przeciw niemu i nie zużywa Akcji. Gdy bronisz się przyciskiem z karty jego ataku, okno obrony samo doda pozycję „Zasłona przeciw jednej postaci”. Przy ataku innej postaci tej pozycji nie ma. Gdy okno nie wie, kto atakuje, pozycja czeka na zaznaczenie.*
 
 ## Poziom 5 – Szpica
 

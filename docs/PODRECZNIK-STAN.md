@@ -808,18 +808,18 @@ Nowe pole aktora `system.zaslona.przeciw` (uuid postaci, domyślnie puste, zeruj
 gdy zna atakującego (obrona przyciskiem z karty ataku) i to ta postać; bez atakującego pozycja czeka na zaznaczenie.
 Zmienia dane aktora: nowe pole ma wartość domyślną, więc bez migracji. Mały.
 
-- [ ] Wojownik/Gwardzista, poziom 4 – Przyjęcie (`content/archetypy/wojownik/gwardzista.md`)
+- [x] Wojownik/Gwardzista, poziom 4 – Przyjęcie (`content/archetypy/wojownik/gwardzista.md`)
 
 ### 4.10d Broń improwizowana
 
-Nowy skrypt `przedluzeniePiesci`: w ataku bronią z polem `improwizowana` okno ataku bierze Walkę Wręcz i pomija karę
-za broń improwizowaną (`wierszeAtaku`, `module/walka/atak.mjs`), bez zmiany ustawień na karcie. Nowy licznik
+Nowy skrypt `przedluzeniePiesci`: w ataku bronią z polem `improwizowana` okno ataku ma pozycję Walki Wręcz
+(zaznaczoną, gdy nie pogarsza testu) i pomija karę za broń improwizowaną (`wierszeAtaku`, `module/walka/atak.mjs`), bez zmiany ustawień na karcie. Nowy licznik
 `obrazeniaImprowizowanej` w `LICZNIKI_ZDARZEN` podaje podstawowe obrażenia założonej broni improwizowanej, więc
 pozycja „W drzazgi!” w oknie ataku i obrony wypełnia się sama. Po zaznaczeniu tej pozycji karta w czacie przypomina,
 że broń się rozpadła. Mały.
 
-- [ ] Łotr/Awanturnik, poziom 1 – Przedłużenie Pięści (`content/archetypy/lotr/awanturnik.md`)
-- [ ] Łotr/Awanturnik, poziom 3 – W drzazgi! (`content/archetypy/lotr/awanturnik.md`)
+- [x] Łotr/Awanturnik, poziom 1 – Przedłużenie Pięści (`content/archetypy/lotr/awanturnik.md`)
+- [x] Łotr/Awanturnik, poziom 3 – W drzazgi! (`content/archetypy/lotr/awanturnik.md`)
 
 ### 4.10e Okno Okrzyku: zasięg, liczba celów i umiejętność
 

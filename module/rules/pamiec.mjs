@@ -93,7 +93,7 @@ export function warunekPamieci(pamiec, klucze, w, dodatkowePrzed = []) {
 
 /**
  * Liczba dla `zaKazde` z klucza LICZNIKI_ZDARZEN (bez liczb ze stanu postaci: te podaje `postac`).
- * @param {{metry?: number, straconeZdrowie?: number, celowanie?: number}} [postac]
+ * @param {{metry?: number, straconeZdrowie?: number, celowanie?: number, obrazeniaImprowizowanej?: number}} [postac]
  */
 export function liczbaZPamieci(pamiec, klucze, klucz, postac = {}) {
   const d = LICZNIKI_ZDARZEN[klucz];
