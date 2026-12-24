@@ -127,3 +127,4 @@
 - Worker 4.10: wysłane 4.10q i 4.10r (ostatnie).
 - Testy e2e 4.10b–j (5265361): 94/94, konsola czysta. Do poprawy po 4.10r: (1) napis „wykorzystana” w pytaniu o koszt mówi „w tej turze albo rundzie” także przy okresie walka (lang/pl.json ~963, module/walka/ulgi.mjs:16); (2) Flanka zaznacza się przy ataku z daleka (module/walka/polozenie.mjs ~110–131, też Wężowa Flanka).
 - 4.10q (Zatrucie z preparatów) i 4.10r (dawki trucizny) gotowe, 672 testy. Wszystkie partie 4.10 zrobione; część Wybory z projektu 4.10 usunięta. Następnie: dwie drobne poprawki z testów e2e, potem przegląd etapu 4.
+- Uruchomione: reviewer kodu etapu 4 (4.10, kopia e5b90de), reviewer treści etapu 4, worker etapu 6 (6.2, brief scratchpad/brief-6.md). Stary worker 4.10 zakończony.
