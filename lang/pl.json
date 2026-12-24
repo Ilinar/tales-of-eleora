@@ -1820,6 +1820,10 @@
         "wybuch": "Wybuch: {nazwa}",
         "wybuchOpis": "Mina wybucha: karta w czacie wypisuje, kto stoi w której strefie, a Mina znika z mapy.",
         "brakMiny": "Tej Miny nie ma już na mapie.",
+        "poczatekTuryUzywajacego": "{nazwa} zaczyna turę: skutki dla postaci {cel}",
+        "obdarowanieOpis": "{nazwa} wchodzi w obszar Sztandaru. {kto} może użyć reakcji Obdarowania na tej postaci.",
+        "reakcjaOpis": "Wskazuje tę postać jako cel (jak klawisz T) i używa reakcji z listy akcji właściciela obszaru.",
+        "reakcjaBezZetonu": "Tego żetonu nie ma na otwartej scenie. Otwórz scenę z tym żetonem albo wskaż cel sam (klawisz T) i użyj reakcji z listy akcji.",
         "warunek": {
           "topienie": "Działa tylko wtedy, gdy Projekcję wzmocnił Żywioł Wody.",
           "uchwytWody": "Działa tylko wtedy, gdy Projekcję wzmocniło Słowo Woda."

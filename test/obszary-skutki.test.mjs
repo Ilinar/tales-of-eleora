@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 import {
   MOMENTY_SKUTKOW, rodzajSkutku, skutkiDoFlagi, maSkutki, skutkiZFlagi, maSkutkiRuchu, dotknieciPo, ruchWzgledemObszaru,
-  punktyNaDrodze, SKUTKI_ZDOLNOSCI, skutkiZdolnosci, rodzajTestu, przyciskiSkutkow, OBSZARY_ZAKLEC
+  punktyNaDrodze, SKUTKI_ZDOLNOSCI, skutkiZdolnosci, rodzajTestu, przyciskiSkutkow, OBSZARY_ZAKLEC,
+  dotknieciRundaPo, efektTrwa, przedmiotPostaci, dzialaPrzezEfekt, MOMENTY_EFEKTU
 } from "../module/rules/obszary-skutki.mjs";
 import { flagaObszaru } from "../module/rules/obszary.mjs";
 import { SKRYPTY_ATUTOW, OBSZARY, STANY } from "../module/config.mjs";
@@ -171,4 +172,81 @@ test("pola treści: zły zapis skutków zatrzymuje budowę z czytelnym błędem"
   blad("skutkiObszaru:\n  potem:\n    - efekt: true", /nieznane pole „potem”/);
   blad("skutkiObszaru:\n  wejscie:\n    - test: nieMa", /atrybut albo umiejętność/);
   blad("skutkiObszaru:\n  raz: true", /choć jedną listę/);
+});
+
+test("raz w rundzie: Grzęzawisko działa na postać raz na rundę, na wejście i na początek tury osobno", () => {
+  const f = { skutki: { razWRundzie: true, wejscie: [{ efekt: true }], poczatekTury: [{ efekt: true }] }, dotknieciRunda: ["Actor.b|w1:2"] };
+  assert.equal(skutkiZFlagi(f, "wejscie", "Actor.a", "w1:2").length, 1);
+  assert.equal(skutkiZFlagi(f, "wejscie", "Actor.b", "w1:2").length, 0, "druga karta w tej samej rundzie nie przychodzi");
+  assert.equal(skutkiZFlagi(f, "wejscie", "Actor.b", "w1:3").length, 1, "nowa runda: znowu działa");
+  assert.equal(skutkiZFlagi(f, "poczatekTury", "Actor.b", "w1:2").length, 1, "początek tury nie liczy się do zapisu");
+  assert.deepEqual(dotknieciRundaPo(f, "Actor.b", ["wejscie"], "w1:3"), ["Actor.b|w1:3"], "stary wpis tej postaci znika");
+  assert.deepEqual(dotknieciRundaPo(f, "Actor.a", ["wejscie"], "w1:2"), ["Actor.b|w1:2", "Actor.a|w1:2"]);
+  assert.equal(dotknieciRundaPo(f, "Actor.b", ["wejscie"], "w1:2"), null, "już zapisana");
+  assert.equal(dotknieciRundaPo(f, "Actor.a", ["wejscie"], ""), null, "poza walką nic nie zapisuje");
+  assert.equal(dotknieciRundaPo({ skutki: { wejscie: [{ efekt: true }] } }, "Actor.a", ["wejscie"], "w1:2"), null, "bez razWRundzie nic nie zapisuje");
+});
+
+test("efekt na postaci: znacznik, trwanie, źródło i sąsiedzi Nosiciela", () => {
+  assert.deepEqual(MOMENTY_EFEKTU, ["poczatekTuryEfektu", "poczatekTuryUzywajacego"]);
+  assert.equal(dzialaPrzezEfekt({ poczatekTuryEfektu: [{ obrazenia: 3, typ: "zatrucie" }] }), true);
+  assert.equal(dzialaPrzezEfekt({ poczatekTuryUzywajacego: [{ obrazenia: 4, typ: "fizyczne" }] }), true);
+  assert.equal(dzialaPrzezEfekt({ poczatekTury: [{ efekt: true }], poczatekTuryWlasnej: [{ obrazenia: 2, typ: "leczenie" }] }), false);
+  assert.equal(dzialaPrzezEfekt(null), false);
+  assert.equal(efektTrwa([], () => false), true, "znacznik bez stanów trwa do zdjęcia");
+  assert.equal(efektTrwa([{ stan: "unieruchomienie" }], s => s === "unieruchomienie"), true);
+  assert.equal(efektTrwa([{ stan: "unieruchomienie" }], () => false), false, "Schwytanie bez Unieruchomienia: karty nie ma");
+  assert.equal(przedmiotPostaci("Actor.h.Item.s", "Actor.h"), true);
+  assert.equal(przedmiotPostaci("Scene.a.Token.t.Actor.h.Item.s", "Scene.a.Token.t.Actor.h"), true);
+  assert.equal(przedmiotPostaci("Actor.hx.Item.s", "Actor.h"), false);
+  assert.equal(przedmiotPostaci("", "Actor.h"), false);
+  const cel = { aktor: "Actor.n", nazwa: "Nosiciel" };
+  const skutki = [{ opis: "Obok" }, { obrazenia: 4, typ: "zatrucie", sasiedzi: true }];
+  const p = przyciskiSkutkow(skutki, { cel, nazwa: "Nosiciel", klucz: "k", sasiedzi: [{ aktor: "Actor.x", nazwa: "X" }, { aktor: "Actor.y", nazwa: "Y" }] });
+  assert.equal(p.nakladanie.length, 1);
+  assert.deepEqual(p.nakladanie[0].cele, [{ aktor: "Actor.x", nazwa: "X" }, { aktor: "Actor.y", nazwa: "Y" }], "przycisk na sąsiadów, nie na Nosiciela");
+  const pusto = przyciskiSkutkow(skutki, { cel, nazwa: "Nosiciel", klucz: "k" });
+  assert.deepEqual([pusto.nakladanie, pusto.opisy], [[], []], "nikt nie stoi obok: karty nie ma");
+  const lecz = przyciskiSkutkow([{ obrazenia: 2, typ: "leczenie" }], { cel, nazwa: "Śluz", klucz: "k" });
+  assert.deepEqual(lecz.nakladanie[0].obrazenia, [{ typ: "leczenie", wartosc: 2, nieuniknione: false, rosnie: false }]);
+});
+
+test("treść: emanacje, iluzje, zaklęcia na postaci i bestie mają skutki", () => {
+  const skutki = plik => skutkiDoFlagi(wczytaj(plik).skutkiObszaru);
+  for (const plik of ["dzika-magia/smutek/kurz-piach-w-oczy.md", "dzika-magia/wstret/popiol.md", "dzika-magia/wstret/wulkan.md",
+    "dzika-magia/zwatpienie/grzezawisko-oslabienia.md", "dzika-magia/zwatpienie/trujace-blota.md", "dzika-magia/smutek/przygniatajacy-presja.md",
+    "arkana/projekcje-iluzji/zbrojny.md", "arkana/projekcje-iluzji/oddzial.md", "arkana/projekcje-iluzji/bestia.md"]) {
+    assert.equal(wczytaj(plik).obszar.ksztalt, "kolo", plik);
+    assert.ok(skutki(plik)?.poczatekTury?.length, plik);
+  }
+  assert.equal(skutki("dzika-magia/zwatpienie/grzezawisko-oslabienia.md").razWRundzie, true);
+  assert.deepEqual(skutki("dzika-magia/wstret/goraczka.md").poczatekTury, [{ obrazenia: 2, typ: "obuchowe" }]);
+  assert.deepEqual(skutki("dzika-magia/gniew/miecz-gniewu.md").ruch.at(-1), { obrazenia: 4, typ: "fizyczne" });
+  assert.deepEqual(skutki("arkana/projekcje-iluzji/bestia.md").poczatekTury.at(-1), { obrazenia: 5, typ: "fizyczne" });
+  assert.deepEqual(skutki("dzika-magia/wstret/mdlosci.md").poczatekTuryEfektu, [{ obrazenia: 3, typ: "zatrucie" }]);
+  assert.deepEqual(skutki("dzika-magia/wstret/nosiciel.md").poczatekTuryEfektu.at(-1), { obrazenia: 4, typ: "zatrucie", sasiedzi: true });
+  assert.deepEqual(skutki("dzika-magia/oddanie/ukochani.md").poczatekTuryEfektu.at(-1), { stan: "rozproszenie", poziom: 1 });
+  assert.deepEqual(skutki("arkana/projekcje-transformacji/sluz-damokosza.md").poczatekTuryEfektu.at(-1), { obrazenia: 3, typ: "leczenie" });
+  assert.deepEqual(skutki("receptury/masci/masc-z-sluzu-damokosza.md").poczatekTuryEfektu, [{ obrazenia: 1, typ: "leczenie" }]);
+  assert.deepEqual(skutki("arkana/intencje-umyslu/rozproszenie.md").poczatekTuryEfektu, [{ stan: "rozproszenie", poziom: 1 }]);
+  for (const plik of ["arkana/intencje-umyslu/przerazenie.md", "arkana/projekcje-transformacji/sokole-oczy.md"]) {
+    assert.equal(rodzajSkutku(skutki(plik).poczatekTuryEfektu[0]), "opis", plik);
+  }
+  const cecha = (plik, nazwa) => dokument(plik, rozbierz(fs.readFileSync(path.join(TRESC, plik), "utf8"))).items.find(i => i.name === nazwa)?.system;
+  for (const [plik, sila] of [["bestiariusz/psowate/hiena.md", 4], ["bestiariusz/psowate/warg.md", 5]]) {
+    const schwytanie = cecha(plik, "Schwytanie");
+    assert.equal(schwytanie.czasowy.stany[0].stan, "unieruchomienie", plik);
+    assert.deepEqual(skutkiDoFlagi(schwytanie.skutkiObszaru), { poczatekTuryUzywajacego: [{ obrazenia: sila, typ: "fizyczne" }] }, plik);
+  }
+  assert.deepEqual(skutkiDoFlagi(cecha("bestiariusz/gady/damokosz.md", "Śluz Damokosza").skutkiObszaru), { poczatekTuryWlasnej: [{ obrazenia: 2, typ: "leczenie" }] });
+  assert.deepEqual(skutkiDoFlagi(cecha("bestiariusz/gady/damokosz.md", "Oplątanie").skutkiObszaru), { poczatekTuryUzywajacego: [{ obrazenia: 2, typ: "leczenie" }] });
+  for (const k of ["poczatekTuryUzywajacego", "obdarowanieOpis", "reakcjaOpis", "reakcjaBezZetonu"]) assert.ok(lang.EL.Obszar.Skutki[k], k);
+});
+
+test("pola treści: sąsiedzi i raz w rundzie mają czytelne błędy", () => {
+  const blad = (yaml, wzor) => assert.throws(() => dokument("x.md", rozbierz(`---\ntyp: receptura\nnazwa: X\nrodzaj: pyl\n${yaml}\n---\n`)), wzor);
+  blad("skutkiObszaru:\n  poczatekTury:\n    - obrazenia: 2\n      typ: fizyczne\n      sasiedzi: true", /sasiedzi.*poczatekTuryEfektu/);
+  blad("skutkiObszaru:\n  poczatekTuryEfektu:\n    - opis: X\n      sasiedzi: true", /sasiedzi/);
+  blad("skutkiObszaru:\n  razWRundzie: tak\n  wejscie:\n    - efekt: true", /razWRundzie musi mieć wartość true albo false/);
+  blad("skutkiObszaru:\n  wejscie:\n    - obrazenia: 2\n      typ: nieMa", /nieznany typ obrażeń/);
 });

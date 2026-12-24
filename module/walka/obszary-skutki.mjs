@@ -14,10 +14,11 @@
  */
 import { SYSTEM_ID, STANY, ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
 import {
-  skutkiDoFlagi, skutkiZFlagi, maSkutkiRuchu, dotknieciPo, ruchWzgledemObszaru, punktyNaDrodze, skutkiZdolnosci, przyciskiSkutkow, rodzajTestu,
-  kluczPrzycisku, SKUTKI_ZDOLNOSCI
+  skutkiDoFlagi, skutkiZFlagi, maSkutkiRuchu, dotknieciPo, dotknieciRundaPo, ruchWzgledemObszaru, punktyNaDrodze, skutkiZdolnosci, przyciskiSkutkow,
+  rodzajTestu, kluczPrzycisku, efektTrwa, przedmiotPostaci, SKUTKI_ZDOLNOSCI
 } from "../rules/obszary-skutki.mjs";
-import { stronaNastawienia } from "../rules/polozenie.mjs";
+import { stronaNastawienia, sasiaduja } from "../rules/polozenie.mjs";
+import { prostokat, siatkaSceny } from "./polozenie.mjs";
 import { srodekKsztaltu } from "../rules/obszary.mjs";
 import { flagaRegionu, obszaryNaScenie, wObszarze } from "./obszary.mjs";
 import { wybuchMiny } from "./obszary-petardy.mjs";
@@ -92,23 +93,63 @@ function wpisyZdolnosci(zeton, regiony, moment) {
   });
 }
 
+/** Postacie, których żetony stoją obok żetonu (bez niego samego i bez żetonów bez postaci). */
+function sasiedziZetonu(zeton) {
+  if (!zeton?.parent || !canvas?.ready || canvas.scene?.id !== zeton.parent.id) return [];
+  const siatka = siatkaSceny();
+  const A = prostokat(zeton, siatka);
+  return zeton.parent.tokens.filter(t => t.id !== zeton.id && t.actor && sasiaduja(A, prostokat(t, siatka), siatka ?? {}))
+    .map(t => ({ aktor: t.actor.uuid, nazwa: t.name }));
+}
+
 /**
  * Wpisy z efektów na postaci, które działają na początku jej tury (pole `skutkiObszaru.poczatekTuryEfektu` źródła
- * efektu, np. Oliwa z Cykuty). Efekt znika po ugaszeniu, więc karta też.
+ * efektu, np. Oliwa z Cykuty). Efekt znika po ugaszeniu, więc karta też. Skutki z `sasiedzi` (Nosiciel) mają
+ * przyciski dla postaci obok jej żetonu.
  */
-function wpisyEfektow(aktor) {
+function wpisyEfektow(aktor, zeton) {
   const wpisy = [];
   for (const i of aktor.items) {
     if (i.type !== "efekt" || !i.system.klucz) continue;
     // „Do momentu ugaszenia”: efekt ze stanami działa, dopóki postać ma choć jeden z nich (Podpalenie).
-    const stany = i.system.stany ?? [];
-    if (stany.length && !stany.some(x => aktor.maStan?.(x.stan))) continue;
+    if (!efektTrwa(i.system.stany ?? [], s => !!aktor.maStan?.(s))) continue;
     const zrodlo = aktorZUuid(i.system.klucz);
     const lista = skutkiDoFlagi(zrodlo?.system?.skutkiObszaru)?.poczatekTuryEfektu ?? [];
     if (!lista.length || wpisy.some(w => w.klucz === `efekt:${i.system.klucz}`)) continue;
-    wpisy.push({ tytul: i.name, aktor: i.system.uzywajacy || zrodlo.parent?.uuid || "", klucz: `efekt:${i.system.klucz}`, skutki: lista, nakladanie: [] });
+    wpisy.push({ tytul: i.name, aktor: i.system.uzywajacy || zrodlo.parent?.uuid || "", klucz: `efekt:${i.system.klucz}`, skutki: lista, nakladanie: [],
+      ...(lista.some(s => s.sasiedzi) ? { sasiedzi: sasiedziZetonu(zeton) } : {}) });
   }
   return wpisy;
+}
+
+/** Wpisy z cech postaci, które działają na początku jej własnej tury (`poczatekTuryWlasnej`: Śluz Damokosza). */
+function wpisyWlasne(aktor) {
+  return aktor.items.filter(i => i.type === "cecha" && i.system.aktywna !== false)
+    .map(i => ({ i, lista: skutkiDoFlagi(i.system.skutkiObszaru)?.poczatekTuryWlasnej ?? [] }))
+    .filter(x => x.lista.length)
+    .map(({ i, lista }) => ({ tytul: i.name, aktor: aktor.uuid, klucz: `wlasna:${i.uuid}`, skutki: lista, nakladanie: [] }));
+}
+
+/**
+ * Początek tury postaci, która nałożyła efekt (`poczatekTuryUzywajacego` źródła: Schwytanie hieny, Oplątanie
+ * Damokosza): osobna karta dla każdej postaci na scenie, która ma ten efekt i jego stan.
+ */
+async function kartyUzywajacego(aktor, zeton) {
+  const scena = zeton?.parent ?? game.scenes?.active;
+  if (!scena) return;
+  for (const t of scena.tokens) {
+    const ofiara = t.actor;
+    if (!ofiara || ofiara.uuid === aktor.uuid) continue;
+    const wpisy = [];
+    for (const i of ofiara.items) {
+      if (i.type !== "efekt" || !przedmiotPostaci(i.system.klucz, aktor.uuid)) continue;
+      if (!efektTrwa(i.system.stany ?? [], s => !!ofiara.maStan?.(s))) continue;
+      const lista = skutkiDoFlagi(aktorZUuid(i.system.klucz)?.system?.skutkiObszaru)?.poczatekTuryUzywajacego ?? [];
+      if (!lista.length || wpisy.some(w => w.klucz === `uzywajacy:${i.system.klucz}`)) continue;
+      wpisy.push({ tytul: i.name, aktor: aktor.uuid, klucz: `uzywajacy:${i.system.klucz}`, skutki: lista, nakladanie: [] });
+    }
+    if (wpisy.length) await wyslijKarte(t, ofiara, F("EL.Obszar.Skutki.poczatekTuryUzywajacego", { nazwa: zeton?.name ?? aktor.name, cel: t.name }), wpisy);
+  }
 }
 
 /* ---------- Karta w czacie ---------- */
@@ -118,15 +159,16 @@ function wpisyEfektow(aktor) {
  * @param {TokenDocument|null} zeton
  * @param {Actor} aktor
  * @param {string} naglowek
- * @param {object[]} wpisy  {tytul, aktor, klucz, skutki, nakladanie, opis?}
- * @param {{miny?: object[]}} [o]  Miny na drodze: {scena, region, nazwa, aktor}
+ * @param {object[]} wpisy  {tytul, aktor, klucz, skutki, nakladanie, opis?, sasiedzi?}
+ * @param {{miny?: object[], reakcje?: object[]}} [o]  Miny na drodze: {scena, region, nazwa, aktor}; reakcje właścicieli
+ *   obszarów na tę postać (Obdarowanie): {aktor, wywolanie, nazwa, opis, scena, zeton}
  */
-async function wyslijKarte(zeton, aktor, naglowek, wpisy, { miny = [] } = {}) {
+async function wyslijKarte(zeton, aktor, naglowek, wpisy, { miny = [], reakcje = [] } = {}) {
   const cel = { aktor: aktor.uuid, nazwa: zeton?.name ?? aktor.name };
   const nakladanie = [], testy = [], zdejmij = [];
   const czesci = [];
   for (const w of wpisy) {
-    const p = przyciskiSkutkow(w.skutki, { cel, nazwa: w.tytul, aktor: w.aktor, klucz: w.klucz, nakladanie: w.nakladanie });
+    const p = przyciskiSkutkow(w.skutki, { cel, nazwa: w.tytul, aktor: w.aktor, klucz: w.klucz, nakladanie: w.nakladanie, sasiedzi: w.sasiedzi ?? [] });
     if (!p.nakladanie.length && !p.testy.length && !p.zdejmij.length && !p.opisy.length && !w.opis) continue;
     nakladanie.push(...p.nakladanie);
     testy.push(...p.testy.map(t => ({ ...t, wlasciciel: w.aktor })));
@@ -135,13 +177,14 @@ async function wyslijKarte(zeton, aktor, naglowek, wpisy, { miny = [] } = {}) {
     czesci.push(`<p><strong>${e(w.tytul)}</strong>${opisy.length ? `: ${e(opisy.join(" "))}` : ""}</p>`);
   }
   for (const m of miny) czesci.push(`<p><strong>${e(m.nazwa)}</strong>: ${e(L("EL.Obszar.Skutki.minaOpis"))}</p>`);
+  for (const r of reakcje) czesci.push(`<p><strong>${e(r.nazwa)}</strong>: ${e(r.opis)}</p>`);
   if (!czesci.length) return null;
   const tresc = `<h3>${e(naglowek)}</h3>${czesci.join("")}<p><em>${e(L("EL.Obszar.Skutki.wskazowka"))}</em></p>`;
-  const przyciski = testy.length || zdejmij.length || miny.length;
+  const przyciski = testy.length || zdejmij.length || miny.length || reakcje.length;
   return naCzat(tresc, {
     aktor, whisper: zeton?.hidden ? game.users.filter(u => u.isGM).map(u => u.id) : null,
     nakladanie: nakladanie.length ? nakladanie : null,
-    flagi: przyciski ? { [FLAGA]: { cel: cel.aktor, nazwa: cel.nazwa, testy, zdejmij, miny } } : {}
+    flagi: przyciski ? { [FLAGA]: { cel: cel.aktor, nazwa: cel.nazwa, testy, zdejmij, miny, reakcje } } : {}
   });
 }
 
@@ -170,8 +213,10 @@ export async function skutkiTury(uczestnik, moment = "poczatekTury") {
     wpisy.push(...wpisyZdolnosci(zeton, regiony, moment));
   }
   if (moment === "poczatekTury") {
-    wpisy.push(...wpisyEfektow(aktor));
+    wpisy.push(...wpisyEfektow(aktor, zeton), ...wpisyWlasne(aktor));
     if (zeton) wpisy.push(...await pylPoWyjsciu(zeton));
+    // Karty dla postaci, na które ta postać nałożyła efekt (Schwytanie hieny), idą osobno, każda do swojej postaci.
+    await kartyUzywajacego(aktor, zeton);
   }
   if (!wpisy.length) return null;
   const klucz = moment === "koniecTury" ? "EL.Obszar.Skutki.koniecTury" : "EL.Obszar.Skutki.poczatekTury";
@@ -188,6 +233,21 @@ async function pylPoWyjsciu(zeton) {
 }
 
 /* ---------- Ruch żetonu ---------- */
+
+/**
+ * Reakcja Obdarowanie (Chorąży, poziom 7) właściciela Sztandaru z jego listy akcji: {aktor, wywolanie, nazwa} albo
+ * null, gdy jej nie ma. Import w chwili użycia, jak w walka/oddanie.mjs (lista akcji zależy od kodu postaci).
+ */
+async function reakcjaObdarowania(uuid) {
+  const wlasciciel = aktorZUuid(uuid);
+  if (!wlasciciel) return null;
+  const { zdolnosciPostaci } = await import("../rules/zdolnosci.mjs");
+  const { podstawoweAkcje } = await import("./zdolnosci.mjs");
+  const { archetypyPostaci } = await import("../postac/rozwoj.mjs");
+  const z = zdolnosciPostaci({ archetypy: archetypyPostaci(wlasciciel), items: wlasciciel.items.contents, podstawowe: podstawoweAkcje() })
+    .find(x => x.wywolanie === "obdarowanie");
+  return z ? { aktor: uuid, wywolanie: "obdarowanie", nazwa: z.nazwa } : null;
+}
 
 /** Odcinki drogi żetonu w obszarze (typy: 1 wejście, −1 wyjście, 0 ruch w środku); błąd Foundry: brak odcinków. */
 function odcinki(zeton, region, droga) {
@@ -219,7 +279,10 @@ async function poRuchu(zeton, ruch) {
   const scena = zeton.parent;
   if (!aktor || !scena || !ruch?.passed?.waypoints?.length) return;
   const droga = [ruch.origin, ...ruch.passed.waypoints].filter(Boolean);
-  const wejscia = [], wyjscia = [], miny = [], poWyjsciu = [];
+  const wejscia = [], wyjscia = [], miny = [], poWyjsciu = [], reakcje = [];
+  // Runda walki na tej scenie (Grzęzawisko: „po raz pierwszy w rundzie”); poza walką pusta, więc bez limitu.
+  const walka = game.combats?.find(c => c.started && (c.scene?.id ?? c.scene) === scena.id) ?? (game.combat?.started ? game.combat : null);
+  const runda = walka ? `${walka.id}:${walka.round}` : "";
   for (const r of obszaryNaScenie({}, scena)) {
     if (przypietyDo(r, zeton)) continue;
     const f = flagaRegionu(r);
@@ -228,19 +291,24 @@ async function poRuchu(zeton, ruch) {
       continue;
     }
     const wysokie = f.rodzaj === "pyl" && skryptPostaci(aktorZUuid(f.aktor), WYSOKIE_STEZENIE);
-    if (!maSkutkiRuchu(f) && !wysokie) continue;
+    const obdarowanie = f.rodzaj === "sztandar" && f.aktor !== aktor.uuid ? await reakcjaObdarowania(f.aktor) : null;
+    if (!maSkutkiRuchu(f) && !wysokie && !obdarowanie) continue;
     const typy = odcinki(zeton, r, droga);
     if (!typy.length) continue;
     const co = ruchWzgledemObszaru(typy, wObszarze(zeton, r));
+    if (obdarowanie && co.wejscie) reakcje.push({ ...obdarowanie, scena: scena.id, zeton: zeton.id, obszar: r.name,
+      opis: F("EL.Obszar.Skutki.obdarowanieOpis", { kto: aktorZUuid(f.aktor)?.name ?? "", nazwa: zeton.name ?? aktor.name }) });
     const momenty = [];
     // Wejście i ruch w obszarze to jedna karta: przy `raz` (Żar) liczą się razem.
-    const naWejscie = [...(co.wejscie ? skutkiZFlagi(f, "wejscie", aktor.uuid) : []), ...(co.ruch ? skutkiZFlagi(f, "ruch", aktor.uuid) : [])];
+    const naWejscie = [...(co.wejscie ? skutkiZFlagi(f, "wejscie", aktor.uuid, runda) : []), ...(co.ruch ? skutkiZFlagi(f, "ruch", aktor.uuid, runda) : [])];
     if (co.wejscie) momenty.push("wejscie");
     if (co.ruch) momenty.push("ruch");
     const w = wpisObszaru(r, f, naWejscie);
     if (w) wejscia.push({ ...w, weszla: co.wejscie });
     const dotknieci = w ? dotknieciPo(f, aktor.uuid, momenty) : null;
     if (dotknieci) await r.update({ [`flags.${SYSTEM_ID}.obszar.dotknieci`]: dotknieci });
+    const wRundzie = w ? dotknieciRundaPo(f, aktor.uuid, momenty, runda) : null;
+    if (wRundzie) await r.update({ [`flags.${SYSTEM_ID}.obszar.dotknieciRunda`]: wRundzie });
     if (co.wyjscie) {
       const wy = wpisObszaru(r, f, skutkiZFlagi(f, "wyjscie", aktor.uuid));
       if (wy) wyjscia.push(wy);
@@ -253,10 +321,10 @@ async function poRuchu(zeton, ruch) {
     await zeton.setFlag(SYSTEM_ID, PO_WYJSCIU, [...stare, ...poWyjsciu]);
   }
   const nazwa = zeton.name ?? aktor.name;
-  if (wejscia.length || miny.length) {
-    const obszary = [...wejscia.map(w => w.tytul), ...miny.map(m => m.nazwa)].join(", ");
-    const klucz = miny.length || wejscia.some(w => w.weszla) ? "EL.Obszar.Skutki.wejscie" : "EL.Obszar.Skutki.ruch";
-    await wyslijKarte(zeton, aktor, F(klucz, { nazwa, obszary }), wejscia, { miny });
+  if (wejscia.length || miny.length || reakcje.length) {
+    const obszary = [...wejscia.map(w => w.tytul), ...miny.map(m => m.nazwa), ...reakcje.map(r => r.obszar)].filter(Boolean).join(", ");
+    const klucz = miny.length || reakcje.length || wejscia.some(w => w.weszla) ? "EL.Obszar.Skutki.wejscie" : "EL.Obszar.Skutki.ruch";
+    await wyslijKarte(zeton, aktor, F(klucz, { nazwa, obszary }), wejscia, { miny, reakcje });
   }
   if (wyjscia.length) await wyslijKarte(zeton, aktor, F("EL.Obszar.Skutki.wyjscie", { nazwa, obszary: wyjscia.map(w => w.tytul).join(", ") }), wyjscia);
 }
@@ -297,6 +365,23 @@ async function zdejmijStan({ wiadomosc, nr }, nadawca) {
   await message.setFlag(SYSTEM_ID, ZROBIONE, [...zrobione, klucz]);
   await zapiszZastosowanie(message, { klucz: `skutekObszaru:${klucz}`, rodzaj: "skutekObszaru", kto: nadawca, aktor, zmiany, dane: { klucz },
     opis: F("EL.Obszar.Skutki.zdjeto", { stan: L(`EL.Stan.${z.stan}.nazwa`) }) });
+}
+
+/**
+ * Reakcja właściciela obszaru z karty (Obdarowanie): postać z karty staje się jedynym wskazanym celem klikającego
+ * (jak klawisz T), a potem rusza pozycja z listy akcji właściciela, z jej kosztem i kartą w czacie.
+ */
+async function uzyjReakcji(wlasciciel, r) {
+  const zeton = canvas?.scene?.id === r.scena ? canvas.tokens?.get(r.zeton) : null;
+  // Bez żetonu na otwartej scenie reakcja by nie miała celu: ostrzeżenie zamiast zużycia Reakcji.
+  if (!zeton) return ui.notifications.warn(L("EL.Obszar.Skutki.reakcjaBezZetonu"));
+  zeton.setTarget(true, { releaseOthers: true });
+  const { zdolnosciPostaci } = await import("../rules/zdolnosci.mjs");
+  const { uzyjZdolnosci, podstawoweAkcje } = await import("./zdolnosci.mjs");
+  const { archetypyPostaci } = await import("../postac/rozwoj.mjs");
+  const z = zdolnosciPostaci({ archetypy: archetypyPostaci(wlasciciel), items: wlasciciel.items.contents, podstawowe: podstawoweAkcje() })
+    .find(x => x.wywolanie === r.wywolanie);
+  if (z) await uzyjZdolnosci(wlasciciel, z);
 }
 
 /** Przycisk karty skutków. */
@@ -348,6 +433,11 @@ export function podepnijSkutkiObszaru(message, html) {
       if (!region) return ui.notifications.warn(L("EL.Obszar.Skutki.brakMiny"));
       await wybuchMiny(region);
     }));
+  });
+  (s.reakcje ?? []).forEach(r => {
+    const wlasciciel = aktorZUuid(r.aktor);
+    if (!wlasciciel || !(game.user.isGM || wlasciciel.isOwner)) return;
+    przyciski.append(przycisk(r.nazwa, L("EL.Obszar.Skutki.reakcjaOpis"), () => uzyjReakcji(wlasciciel, r)));
   });
   if (!przyciski.children.length) return;
   const div = document.createElement("div");

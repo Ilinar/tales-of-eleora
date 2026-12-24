@@ -59,7 +59,7 @@ cechy:
     opis: |-
       Schwytani przez ciebie wrogowie otrzymują obrażenia równe twojej Sile na początku twojej tury.
 
-      *W Foundry: system tego nie liczy. Na początku tury hieny MG zadaje każdemu Schwytanemu przez nią przeciwnikowi 4 obrażenia (Siła hieny).*
+      *W Foundry: na początku tury hieny w walce czat pokazuje osobną kartę dla każdego przeciwnika, który ma od niej efekt Schwytania i nadal jest Unieruchomiony. Karta ma przycisk „Nałóż”: 4 Obrażenia Fizyczne (Siła hieny; strona nie podaje rodzaju, przyjęte Fizyczne). Gdy Unieruchomienie zniknie, karta nie przychodzi.*
   - nazwa: Schwytanie
     rodzaj: akcja
     kosztAkcji: reakcja
@@ -73,6 +73,11 @@ cechy:
       tury: 0
       stany:
         - stan: unieruchomienie
+    # Potężny Uchwyt: obrażenia równe Sile na początku tury bestii, dla każdego Schwytanego przez nią.
+    skutkiObszaru:
+      poczatekTuryUzywajacego:
+        - obrazenia: 4
+          typ: fizyczne
   - nazwa: Rozszarpanie
     rodzaj: akcja
     kosztAkcji: akcja Interakcji

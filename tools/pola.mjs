@@ -20,7 +20,7 @@ import {
 } from "../module/config.mjs";
 import { parsujBudowe } from "../module/rules/arkana.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
-import { MOMENTY_SKUTKOW, POLA_SKUTKU, rodzajSkutku, rodzajTestu } from "../module/rules/obszary-skutki.mjs";
+import { MOMENTY_SKUTKOW, POLA_SKUTKU, TYPY_SKUTKU, rodzajSkutku, rodzajTestu } from "../module/rules/obszary-skutki.mjs";
 
 const liczba = { typ: "liczba" };
 const tekst = { typ: "tekst" };
@@ -45,7 +45,8 @@ export const POLA = {
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" },
     podroz: liczba, podrozWoznica: liczba, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true } },
-  cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, kosztAkcji: { typ: "koszt" }, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, warianty: tekst, doNazwy: tekst, okrzyk: tekst, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" } },
+  cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, kosztAkcji: { typ: "koszt" }, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, warianty: tekst, doNazwy: tekst, okrzyk: tekst, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" },
+    skutkiObszaru: SKUTKI },
   // Archetyp i typ: „czasowy” to lista efektów nakładanych na cel, „skrypty” lista skryptów zdolności, a „warunki”
   // lista nazw sytuacji (przełącznik na karcie przy zdolności), każdy wpis z „odPoziomu” (sprawdzCzasowePoziomow,
   // sprawdzWpisyPoziomow). W typie wpis z „droga” trafia do poziomu tej drogi. Efekty poziomów mogą mieć „zawsze: false”
@@ -124,7 +125,7 @@ export const POLA = {
  */
 export const POLA_BESTII = ["typBestii", "wystepowanie", "trudnosc", "atrybuty", "akcje", "reakcje", "pancerz", "odpornosc", "premie", "cechy", "sprawdz"];
 /** Pola cechy bestii poza nazwa, rodzaj, opis i img: te same co w atucie (POLA.cecha), bez kosztu w PD, wymagań i początku gry. */
-export const POLA_CECHY_BESTII = ["efekty", "warunek", "skrypt", "czasowy", "kosztAkcji"];
+export const POLA_CECHY_BESTII = ["efekty", "warunek", "skrypt", "czasowy", "kosztAkcji", "skutkiObszaru"];
 /** Grupy Księgi Bestii: podfolder content/bestiariusz → folder w kompendium (i grupa bestii z pliku w katalogu głównym). */
 export const GRUPY_BESTII = {
   gady: "Gady", psowate: "Psowate", kotowate: "Kotowate", ptaki: "Ptaki", robactwo: "Robactwo",
@@ -792,18 +793,21 @@ function sprawdzObszar(klucz, wartosc) {
 }
 
 /**
- * Skutki obszaru (pole „skutkiObszaru”, rules/obszary-skutki.mjs): listy według chwili (MOMENTY_SKUTKOW) i „raz: true”.
- * Każda pozycja to jeden skutek: „efekt: true”, „stan” (+ „poziom”, „tury”, „opis”), „obrazenia” + „typ”
- * (+ „nieuniknione”), „test” + „trudnosc” (+ „opis”), „zdejmij” albo sam „opis”. Wynik ma wszystkie pola schematu.
+ * Skutki obszaru (pole „skutkiObszaru”, rules/obszary-skutki.mjs): listy według chwili (MOMENTY_SKUTKOW), „raz: true”
+ * i „razWRundzie: true”. Każda pozycja to jeden skutek: „efekt: true”, „stan” (+ „poziom”, „tury”, „opis”), „obrazenia”
+ * + „typ” (+ „nieuniknione”), „test” + „trudnosc” (+ „opis”), „zdejmij” albo sam „opis”; „sasiedzi: true” przy stanie
+ * albo obrażeniach w „poczatekTuryEfektu”. Wynik ma wszystkie pola schematu.
  */
 function sprawdzSkutkiObszaru(klucz, wartosc) {
   if (typeof wartosc !== "object" || wartosc === null || Array.isArray(wartosc)) {
     throw new Error(`pole „${klucz}” musi mieć pod sobą wcięte wiersze, np. „  wejscie:” i pod nim „    - efekt: true”`);
   }
-  const zle = Object.keys(wartosc).find(k => k !== "raz" && !MOMENTY_SKUTKOW.includes(k));
-  if (zle) throw new Error(`${klucz}: nieznane pole „${zle}”. Dozwolone: ${[...MOMENTY_SKUTKOW, "raz"].join(", ")}`);
-  if (wartosc.raz !== undefined && typeof wartosc.raz !== "boolean") throw new Error(`${klucz}.raz musi mieć wartość true albo false`);
-  const w = { raz: !!wartosc.raz };
+  const zle = Object.keys(wartosc).find(k => !["raz", "razWRundzie"].includes(k) && !MOMENTY_SKUTKOW.includes(k));
+  if (zle) throw new Error(`${klucz}: nieznane pole „${zle}”. Dozwolone: ${[...MOMENTY_SKUTKOW, "raz", "razWRundzie"].join(", ")}`);
+  for (const k of ["raz", "razWRundzie"]) {
+    if (wartosc[k] !== undefined && typeof wartosc[k] !== "boolean") throw new Error(`${klucz}.${k} musi mieć wartość true albo false`);
+  }
+  const w = { raz: !!wartosc.raz, razWRundzie: !!wartosc.razWRundzie };
   for (const m of MOMENTY_SKUTKOW) {
     const lista = wartosc[m] ?? [];
     if (!Array.isArray(lista)) throw new Error(`${klucz}.${m} musi być listą: każda pozycja zaczyna się od „- ”, np. „- efekt: true”`);
@@ -818,7 +822,11 @@ function sprawdzSkutkiObszaru(klucz, wartosc) {
       if (s.stan && !STANY[s.stan]) throw new Error(`${gdzie}: nieznany stan „${s.stan}”. Dozwolone: ${Object.keys(STANY).join(", ")}`);
       if (s.zdejmij && !STANY[s.zdejmij]) throw new Error(`${gdzie}: nieznany stan „${s.zdejmij}”. Dozwolone: ${Object.keys(STANY).join(", ")}`);
       if (s.zdejmij && m !== "wyjscie") throw new Error(`${gdzie}: „zdejmij” działa tylko w liście „wyjscie”`);
-      if (s.typ && !TYPY_OBRAZEN[s.typ]) throw new Error(`${gdzie}: nieznany typ obrażeń „${s.typ}”. Dozwolone: ${Object.keys(TYPY_OBRAZEN).join(", ")}`);
+      if (s.typ && !TYPY_SKUTKU.includes(s.typ)) throw new Error(`${gdzie}: nieznany typ obrażeń „${s.typ}”. Dozwolone: ${TYPY_SKUTKU.join(", ")}`);
+      if (s.sasiedzi !== undefined && typeof s.sasiedzi !== "boolean") throw new Error(`${gdzie}: „sasiedzi” musi mieć wartość true albo false`);
+      if (s.sasiedzi && (m !== "poczatekTuryEfektu" || !["stan", "obrazenia"].includes(rodzaj))) {
+        throw new Error(`${gdzie}: „sasiedzi” działa tylko przy stanie albo obrażeniach w liście „poczatekTuryEfektu”`);
+      }
       if (s.test && !rodzajTestu(s.test)) throw new Error(`${gdzie}: „test” to atrybut albo umiejętność, np. wola, atletyka (jest: „${s.test}”)`);
       for (const k of ["poziom", "tury", "obrazenia", "trudnosc"]) {
         if (s[k] !== undefined && (!Number.isInteger(s[k]) || s[k] < 0)) throw new Error(`${gdzie}: „${k}” musi być liczbą całkowitą od 0 (jest: ${JSON.stringify(s[k])})`);
@@ -826,7 +834,7 @@ function sprawdzSkutkiObszaru(klucz, wartosc) {
       if (s.nieuniknione !== undefined && typeof s.nieuniknione !== "boolean") throw new Error(`${gdzie}: „nieuniknione” musi mieć wartość true albo false`);
       return {
         efekt: !!s.efekt, stan: s.stan ?? "", poziom: Math.max(1, s.poziom ?? 1), tury: s.tury ?? 0, obrazenia: s.obrazenia ?? 0,
-        typ: s.typ ?? "", nieuniknione: !!s.nieuniknione, test: s.test ?? "", trudnosc: s.trudnosc ?? 0, zdejmij: s.zdejmij ?? "",
+        typ: s.typ ?? "", nieuniknione: !!s.nieuniknione, sasiedzi: !!s.sasiedzi, test: s.test ?? "", trudnosc: s.trudnosc ?? 0, zdejmij: s.zdejmij ?? "",
         opis: String(s.opis ?? "")
       };
     });

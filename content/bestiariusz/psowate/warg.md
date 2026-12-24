@@ -75,7 +75,7 @@ cechy:
     opis: |-
       Schwytani przez ciebie wrogowie otrzymują obrażenia równe twojej Sile na początku twojej tury.
 
-      *W Foundry: system tego nie liczy. Na początku tury warga MG zadaje każdemu Schwytanemu przez niego przeciwnikowi 5 obrażeń (Siła warga).*
+      *W Foundry: na początku tury warga w walce czat pokazuje osobną kartę dla każdego przeciwnika, który ma od niej efekt Schwytania i nadal jest Unieruchomiony. Karta ma przycisk „Nałóż”: 5 Obrażeń Fizycznych (Siła warga; strona nie podaje rodzaju, przyjęte Fizyczne). Gdy Unieruchomienie zniknie, karta nie przychodzi.*
   - nazwa: Tropienie
     rodzaj: uzytkowa
     img: icons/creatures/abilities/paw-print-orange.webp
@@ -105,6 +105,11 @@ cechy:
       tury: 0
       stany:
         - stan: unieruchomienie
+    # Potężny Uchwyt: obrażenia równe Sile na początku tury bestii, dla każdego Schwytanego przez nią.
+    skutkiObszaru:
+      poczatekTuryUzywajacego:
+        - obrazenia: 5
+          typ: fizyczne
   - nazwa: Rozszarpanie
     rodzaj: akcja
     kosztAkcji: akcja Interakcji

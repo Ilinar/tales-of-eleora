@@ -7,11 +7,11 @@ poziom: 4
 wymaganaMoc:
   strach: 2
   radosc: 2
-# Ukochani: Rozproszenie dla postaci, która zaczyna turę obok Ukochanego (bez limitu tur, znika przy następnym ataku na nią).
-# „Nałóż” daje je postaci pierwszy raz, kolejne nakłada MG.
-czasowy:
-  tury: 0
-  stany:
+# Ukochani: „Nałóż” daje postaci znacznik zaklęcia bez skutków. Na początku każdej jej tury czat pokazuje kartę
+# z przyciskiem Rozproszenia (znika samo przy następnym ataku na nią), jeśli stoi obok Ukochanego.
+skutkiObszaru:
+  poczatekTuryEfektu:
+    - opis: Rozproszenie tylko wtedy, gdy postać zaczyna turę obok swojego Ukochanego.
     - stan: rozproszenie
 ---
 Obok każdej postaci w obszarze zaklęcia pojawia się iluzoryczna postać kochanej przez nią osoby (miłości życia, rodzica, rodzeństwa a może dziecka?) – ty możesz wybrać na którym polu. Ukochani to Cienie z tym wyjątkiem, że osoby zaczynające turę w ich sąsiedztwie są Rozproszone.
@@ -21,6 +21,6 @@ Cienie są traktowani jako twoi sojusznicy gdy rozliczasz flankę lub Osaczenie.
 
 **Przesycenie:** Każde Przesycenie zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: Ukochanych postaw na mapie jako żetony. Gdy postać pierwszy raz zaczyna turę obok Ukochanego, zaznacz ją i kliknij „Nałóż” na karcie Wyładowania: dostaje Rozproszenie, które znika samo przy następnym ataku na nią. Przycisk działa na każdą postać raz, więc gdy ta postać znów zacznie turę obok Ukochanego, Rozproszenie daje jej MG z HUD żetonu. Flankę, Osaczenie, Obronę Cieni ze Wzmocnień i ich zniknięcie po trafieniu rozstrzyga MG. Trudności oszacowania, czy postać jest prawdziwa, i dłuższego czasu działania ze Wzmocnień też pilnuje MG, a obszar z Przesyceń zaznacza gracz.*
+*W Foundry: Ukochanych postaw na mapie jako żetony. Zaznacz postacie w obszarze zaklęcia i kliknij „Nałóż” na karcie Wyładowania: dostają efekt zaklęcia bez skutków. Na początku każdej tury takiej postaci w walce czat pokazuje kartę z przyciskiem „Nałóż”: Rozproszenie, które znika samo przy następnym ataku na nią. Kliknij go, jeśli postać stoi obok swojego Ukochanego. Gdy zaklęcie się skończy, usuń efekt z karty postaci. Flankę, Osaczenie, Obronę Cieni ze Wzmocnień i ich zniknięcie po trafieniu rozstrzyga MG. Trudności oszacowania, czy postać jest prawdziwa, i dłuższego czasu działania ze Wzmocnień też pilnuje MG, a obszar z Przesyceń zaznacza gracz.*
 
 Źródło: Postać, część „Emanacje”.

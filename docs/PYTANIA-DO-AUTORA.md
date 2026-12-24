@@ -895,3 +895,16 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
      rzuty, także tym samym Pyłem? Przyjęte: dwa osobne rzuty.
 133. **Miękinog**: czy Powala każdego, kto wejdzie do obszaru i zacznie w nim turę, czy tylko w chwili rzutu?
      Przyjęte: przy wejściu i na początku tury.
+200. **Emanacje bez rozmiaru obszaru** (Kurz / Piach w Oczy, Popiół, Grzęzawisko Osłabienia, Trujące Błota, Wulkan,
+     Przygniatający Presja): jaki obszar mają bez Przesyceń? Przyjęte: koło o promieniu 1 m.
+201. **Bestia (Projekcja Iluzji)**: jakiego rodzaju są jej 5 obrażeń? Przyjęte: Fizyczne, jak u Zbrojnego.
+202. **Potężny Uchwyt** (Hiena, Warg): jakiego rodzaju są obrażenia równe Sile? Przyjęte: Fizyczne.
+203. **Mdłości**: czy pierwsze 3 punkty Zatrucia postać dostaje od razu przy rzucie, czy dopiero na początku swojej tury?
+     Przyjęte: na początku tury.
+204. **Śluz Damokosza** (cecha bestii, słowo i maść): czy to leczenie liczy się do limitu Magicznego Leczenia? Czy leczy
+     też Obrażenia Ogłuszające? Przyjęte: liczy się do limitu, leczy najpierw Fizyczne, potem Ogłuszające.
+205. **Ukochani**: czy Rozproszenie dostaje postać, która zaczyna turę obok dowolnego Ukochanego, czy tylko obok swojego?
+     Przyjęte: obok swojego.
+206. **Oddział**: czy Zbrojni atakują postać, która zaczyna turę obok kilku z nich, raz czy osobno każdy? Przyjęte: raz.
+207. **Bomba Odłamkowa**: gdzie są „rogi zasięgu”: rogi kwadratu o boku równym zasięgowi rzutu czy rogi obszaru wybuchu
+     Petardy Wybuchowej w miejscu uderzenia?

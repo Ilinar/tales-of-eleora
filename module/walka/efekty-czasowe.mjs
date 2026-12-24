@@ -17,6 +17,7 @@ import { rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
 import { etykietaCelu } from "../apps/arkusz-przedmiotu.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { dzialaPrzezEfekt } from "../rules/obszary-skutki.mjs";
 import { poNalozeniuOkrzyku } from "./okrzyki.mjs";
 import { poNalozeniuTrucizny } from "./trucizny.mjs";
 import { opisKoncaStanu, silaPostaci } from "../czat/koniec-stanu.mjs";
@@ -103,18 +104,22 @@ export function daneNakladania(aktor, item, { razy = null } = {}) {
   const czasowy = item?.system?.czasowy;
   // Receptura dolicza celowi swoje Zatrucie jako obrażenia typu Zatrucie, więc „Nałóż” ma też receptura bez innych efektów.
   const zatrucie = item?.type === "receptura" ? zatrucieReceptury(item.system, aktor.system?.atuty ?? []) : 0;
-  if (!maCzasowy(czasowy) && !(zatrucie > 0)) return null;
+  // Źródło, które działa na początku tury przez efekt na postaci (Mdłości, Śluz Damokosza): „Nałóż” zostawia wpis
+  // efektu także bez stanów i efektów, bo karta w czacie go szuka (walka/obszary-skutki.mjs).
+  const znacznik = dzialaPrzezEfekt(item?.system?.skutkiObszaru);
+  if (!maCzasowy(czasowy) && !(zatrucie > 0) && !znacznik) return null;
   const zeSkryptu = item.type === "zdolnosc" ? koniecZeSkryptow(aktor.system?.skrypty ?? [], item.name) : null;
   const koniec = zeSkryptu ?? czasowy?.koniec ?? "turaCelu";
   const liczy = koniec === "turaBiezaca" ? "" : aktor.uuid;
   const pule = { ...puleAtrybutow(aktor.system), ...wartosciUzywajacego(aktor.system) };
   return {
     nazwa: czasowy?.nazwa || item.name, img: item.img, klucz: item.uuid, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${item.name}`,
-    tury: czasowy?.tury ?? 0, koniec, liczy, coIle: czasowy?.coIle ?? 1, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy?.efekty ?? []), pule),
+    // Sam znacznik (bez pola „czasowy” w treści) trwa do zdjęcia: domyślna 1 tura ze schematu by go od razu zdjęła.
+    tury: maCzasowy(czasowy) ? czasowy?.tury ?? 0 : 0, koniec, liczy, coIle: czasowy?.coIle ?? 1, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy?.efekty ?? []), pule),
     stany: foundry.utils.deepClone(czasowy?.stany ?? []),
     obrazenia: [...foundry.utils.deepClone(czasowy?.obrazenia ?? []),
       ...(zatrucie > 0 ? [{ typ: "zatrucie", wartosc: zatrucie, nieuniknione: false, rosnie: false }] : [])], ...(Number.isInteger(razy) ? { razy: Math.max(0, razy) } : {}),
-    ...(item.type === "bron" ? { bron: true, prog: item.system.progEfektu } : {}),
+    ...(item.type === "bron" ? { bron: true, prog: item.system.progEfektu } : {}), ...(znacznik ? { znacznik: true } : {}),
     cele: [...game.user.targets].filter(t => t.actor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }))
   };
 }
@@ -188,7 +193,7 @@ const daneZWiadomosci = message =>
   listaNakladania(message?.getFlag(SYSTEM_ID, "karta")?.nakladanie ?? message?.getFlag(SYSTEM_ID, "nakladanie"));
 
 /** Czy po przeliczeniu nie zostało nic do nałożenia (efekty, stany, obrażenia i leczenie). */
-const pustyEfekt = d => !d.efekty?.length && !d.stany?.length && !obrazeniaNakladane(d.obrazenia).obrazenia.length && !obrazeniaNakladane(d.obrazenia).leczenie;
+const pustyEfekt = d => !d.znacznik && !d.efekty?.length && !d.stany?.length && !obrazeniaNakladane(d.obrazenia).obrazenia.length && !obrazeniaNakladane(d.obrazenia).leczenie;
 
 /**
  * Efekt dla jednego celu po przeliczeniu rosnącej części według aktualnej karty (Zaliczenia, Wzmocnienia, przebicia).
@@ -297,7 +302,8 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
   const stareEfekty = aktor.items.filter(i => i.type === "efekt" && i.system.klucz === d.klucz);
   const stany = stanyPoNalozeniu(stanyZEfektem(d).map(({ stan, poziom }) => ({ stan, poziom })),
     ponownie ? [] : stareEfekty.map(i => i.system), STANY);
-  const maWpis = d.efekty.length > 0 || stany.length > 0;
+  // Znacznik (pole `znacznik`, daneNakladania): wpis efektu bez stanów i efektów, który szuka karta na początku tury.
+  const maWpis = d.efekty.length > 0 || stany.length > 0 || !!d.znacznik;
   if (maWpis) {
     // Nałożony w turze tego aktora: ta tura się nie liczy (gdy liczy cel).
     const swiezy = d.tury > 0 && game.combats.some(c => c.started && c.combatant?.actor?.uuid === aktor.uuid);
