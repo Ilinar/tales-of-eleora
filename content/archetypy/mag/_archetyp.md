@@ -2,13 +2,31 @@
 typ: archetyp
 nazwa: Mag
 wymagania: Zdolność – Czytanie i Pisanie
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
+  # Poziom 2 – Ulubione Słowo: +2 kości przy Inkantacji wybranego Słowa Mocy (pozycja do zaznaczenia w oknie).
   - pula: magia
     wartosc: 2
     zawsze: false
     forma: arkana
     odPoziomu: 2
+  # Poziom 8 – Ciągłość Inkantacji: druga Inkantacja w rundzie nie zużywa Koncentracji (pozycja do zaznaczenia w oknie).
+  - inkantacja: bezKoncentracji
+    zawsze: false
+    odPoziomu: 8
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 4 – Bezpieczne Czarowanie: +1 kość do Obrony do początku twojej następnej tury.
+  - odPoziomu: 4
+    nazwa: Bezpieczne Czarowanie
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    efekty:
+      - pula: obrona
+        wartosc: 1
+# Przedmioty z kompendium dodawane raz, gdy postać osiągnie poziom.
 przedmioty:
+  # Poziom 1: Podstawowa Formuła z kompendium Arkana.
   - przedmioty: [Podstawowa Formuła]
     odPoziomu: 1
 ---
@@ -25,6 +43,8 @@ Początkujący adepci magii, aby lepiej się skupić i dokładnie wypowiedzieć 
 > **Magiczne Gesty **(reakcja)
 > Gdy wykonujesz akcję Inkantacji, możesz wykonać tę reakcję, aby akcja ta nie zmniejszała Koncentracji.
 
+*W Foundry: kliknij „Magiczne Gesty” na liście reakcji przed Inkantacją. Przycisk zużywa Reakcję, a następna Inkantacja nie zmniejszy Koncentracji. Drugie kliknięcie przed Inkantacją cofa gesty i oddaje Reakcję.*
+
 ## Poziom 2 – Ulubione Słowo
 
 Wybierz jedno ze znanych sobie Słów Mocy – od tej pory, zawsze gdy je Inkantujesz, otrzymujesz premię 2 kostek do testu.
@@ -35,30 +55,46 @@ Wybierz jedno ze znanych sobie Słów Mocy – od tej pory, zawsze gdy je Inkant
 
 Podnieś poziom umiejętności Arkana o jeden Poziom.
 
+*W Foundry: podnieś poziom Arkanów na karcie postaci sam.*
+
 ## Poziom 4 – Bezpieczne Czarowanie
 
 Gdy Inkantujesz Słowo Mocy, dodaj premię 1 kostki do swojej Obrony do początku twojej następnej tury.
+
+*W Foundry: po Inkantacji Słowa Mocy kliknij przy tej zdolności w zakładce Archetyp ikonę „Pokaż na czacie”, a potem w czacie „Nałóż na siebie”. Premia trwa do początku twojej następnej tury. Kolejne nałożenie nie dodaje drugiej kości, tylko odnawia czas.*
 
 ## Poziom 5 – Szybki Prefiks
 
 Możesz rzucać Wolne Słowa w reakcji.
 
+*W Foundry: przy Wolnym Słowie kliknij przycisk Inkantacji w reakcji (R). System nie sprawdza, czy masz tę zdolność.*
+
 ## Poziom 6 – Wzrost Mocy
 
 Podnieś poziom umiejętności Arkana o jeden Poziom.
+
+*W Foundry: podnieś poziom Arkanów na karcie postaci sam.*
 
 ## Poziom 7 – Świadoma Inkantacja
 
 Gdy wykonujesz akcję Inkantacji, nie prowokujesz Ataku Okazyjnego.
 
+*W Foundry: system nie pilnuje Ataków Okazyjnych. Przypomnij o tej zdolności MG, gdy przeciwnik chce cię tak zaatakować w czasie Inkantacji.*
+
 ## Poziom 8 – Ciągłość Inkantacji
 
 Twoja druga akcja Inkantacji w rundzie, która powinna zużyć Koncentrację, nie zużywa jej.
+
+*W Foundry: okno Inkantacji ma pozycję „Ciągłość Inkantacji”, która zachowuje Koncentrację. Zaznacz ją przy drugiej Inkantacji w rundzie; system nie liczy, która to Inkantacja.*
 
 ## Poziom 9 – Wzrost Mocy
 
 Podnieś poziom umiejętności Arkana o jeden Poziom.
 
+*W Foundry: podnieś poziom Arkanów na karcie postaci sam.*
+
 ## Poziom 10 – Nieugięta Wola
 
 Gdy używasz Zduszenia, nie musisz wykonywać testu – od teraz zawsze możesz Zdusić tyle Obrażeń, ile masz poziomów Woli.
+
+*W Foundry: system nie zna Zduszenia. Zmniejsz otrzymane obrażenia o poziom Woli sam, bez testu.*

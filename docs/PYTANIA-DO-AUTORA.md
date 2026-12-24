@@ -471,6 +471,13 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 73. **Zdolności magiczne**: czy Kapłan i Guślarz dostają Podstawową Inwokację od razu z archetypem? Czy „niższy
     poziom” (Szkoła Iluzji i podobne) dotyczy też Emanacji? Czy Głos Boga dotyczy też Wezwań Przekleństw? Przyjęte:
     tak; nie; nie.
+74. **Zdolności Maga**: jak działa Zduszenie (Mag, poziom 10)? Czy Atak Okazyjny po Alokacji (Magia i Miecz) i Magiczne
+    Gesty w ramach reakcji broni (Skupienie na Broni) kosztują osobną Reakcję? Czy „słowo Bariery” (Magiczna Zasłona)
+    to Intencja Bariera i jak je inkantować bez formuły? Gdzie Stożek staje w budowie „Intencja > Alokacja Na Dłoń”
+    (Fala Uderzeniowa)? Czy „traktowany jak po Przygotowaniu” (Nowa Forma, Zwierzęca Gotowość, Taktyka Magiczna) daje
+    też Reakcję? Czy „poprzednia tura” Maga Bojowego to ostatnia tura postaci? Literówki: „Poprawna Składania”,
+    „Wzmocniona Przemiany”. Przyjęte: opis; Reakcja zużyta, MG może oddać; tak, opis; system zrywa formułę, opis;
+    tylko zdolności „po Przygotowaniu”; tak.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

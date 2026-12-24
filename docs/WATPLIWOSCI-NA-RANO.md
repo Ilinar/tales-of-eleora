@@ -45,3 +45,12 @@ w `docs/PYTANIA-DO-AUTORA.md`.
 - Na liście zawężenia efektu w oknie przedmiotu grupy słów są pokazane kluczami (np. `intencje-kinetyczne`), bez
   polskich nazw. To wygoda autora treści; poprawię przy okazji, jeśli zostanie czas.
 
+## Zdolności Maga (5.5a)
+
+- **Fala Uderzeniowa** (Fioletowi Magowie, poziom 8): Stożek w Formule Zaklinającej to dla systemu słowo spoza budowy,
+  więc system zrywa zaklęcie. Dopisek uprzedza gracza. Naprawa wymaga kodu, który pozwoli zdolności wpuścić jedną
+  Projekcję do formuły (`ocenSlowo` w `module/rules/arkana.mjs`); zostawiłem na później, bo pytanie 74 do autora
+  pyta, gdzie Stożek staje w budowie.
+- **Ulubiony Kształt i Intuicyjna Przemiana** obniżają Trudność, a nie poziom słowa (koszt Wzmocnienia bez zmian),
+  bo strona mówi o Trudności.
+

@@ -2,6 +2,49 @@
 typ: typ
 nazwa: Brązowi Magowie
 archetyp: Mag
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 2 – Ludzki Intelekt: Intelekt do testów Walki Wręcz w Przemianie (działa po zaznaczeniu warunku na karcie).
+  - pula: walkaWrecz
+    wartosc: 1
+    naPoziom: intelekt
+    zawsze: false
+    odPoziomu: 2
+  # Poziom 4 – Ulubiony Kształt: Trudność wybranego Słowa Transformacji o 2 niższa (pozycja do zaznaczenia w oknie).
+  - trudnosc: magia
+    wartosc: 2
+    zawsze: false
+    forma: arkana
+    grupa: projekcje-transformacji
+    odPoziomu: 4
+  # Poziom 10 – Intuicyjna Przemiana: Trudność Słów Transformacji niższa o poziom Intuicji.
+  - trudnosc: magia
+    wartosc: 1
+    naPoziom: intuicja
+    forma: arkana
+    grupa: projekcje-transformacji
+    odPoziomu: 10
+# Warunki do zaznaczenia na karcie (zakładka Archetyp, przy zdolności).
+warunki:
+  # Poziom 2 – Ludzki Intelekt: działa tylko w Przemianie.
+  - warunek: w Przemianie
+    odPoziomu: 2
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 3 – Nieuchwytna Forma: +2 Obrony za każde słowo Transformacji do końca rundy (liczbę wpisuje gracz przy „Nałóż”).
+  - odPoziomu: 3
+    nazwa: Nieuchwytna Forma
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    efekty:
+      - statystyka: obrona
+        wartosc: 2
+        rosnie: true
+# Przedmioty z kompendium dodawane raz, gdy postać osiągnie poziom.
+przedmioty:
+  # Poziom 1 – Magia Przemiany: Intencja Przemiana i Formuła Welesa z kompendium Arkana.
+  - przedmioty: [Przemiana, Formuła Welesa]
+    odPoziomu: 1
 ---
 ## Poziom 1 – Magia Przemiany
 
@@ -23,38 +66,58 @@ Ta intencja pozwala przemienić dotkniętego zaklęciem bądź jego część (np
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa Koncentrację Maga o 1.
 
+*W Foundry: postać dostaje z kompendium Intencję Przemiana i Formułę Welesa, gdy osiągnie ten poziom. Słowa Transformacji dodaj na kartę sam z kompendium „Arkana”.*
+
 ## Poziom 2 – Ludzki Intelekt
 
 Gdy używasz Walki Wręcz w ramach Przemiany, możesz dodać swój Intelekt do testów Ataku.
+
+*W Foundry: zaznacz przy tej zdolności w zakładce Archetyp pole „w Przemianie”, gdy jesteś przemieniony. Wtedy testy Walki Wręcz dostają tyle kości, ile masz Intelektu. Po końcu Przemiany odznacz pole.*
 
 ## Poziom 3 – Nieuchwytna Forma
 
 Każde użycie słowa transformacji zwiększa twoją Obronę o 2 do końca rundy.
 
+*W Foundry: po słowie Transformacji kliknij przy tej zdolności w zakładce Archetyp ikonę „Pokaż na czacie”, wpisz w czacie, ile słów Transformacji wypowiedziałeś w tej rundzie, i kliknij „Nałóż na siebie”. Nowe nałożenie zastępuje stare, więc za każdym razem wpisuj całą liczbę.*
+
 ## Poziom 4 – Ulubiony Kształt
 
 Każdy Brązowy Mag prędzej czy później wybiera jedno słowo Transformacji (lub jeden rodzaj bestii w przypadku słowa Kształt Bestii), które staje się jego ulubionym. Wybierz dowolne słowo Transformacji – jego trudność jest o 2 mniejsza.
+
+*W Foundry: okno Inkantacji Słowa Transformacji ma pozycję „Ulubiony Kształt” (Trudność −2). Zaznacz ją przy wybranym słowie. Jeśli wpiszesz nazwę słowa w polu „Nazwa zaklęcia” efektu tej zdolności na karcie, pozycja pojawi się tylko przy tym słowie.*
 
 ## Poziom 5 – Nieustająca Przemiana
 
 Jeśli jesteś pod wpływem Przemiany, możesz w ramach reakcji Inkantować jedno ze słów Transformacji.
 
+*W Foundry: przy słowie Transformacji kliknij przycisk Inkantacji w reakcji (R). System nie sprawdza, czy masz tę zdolność.*
+
 ## Poziom 6 – Wzmocniona Przemiany
 
 Za każde Wzmocnienie słowa Przemiana możesz na czas trwania przemiany podnieść o jeden poziom jeden ze swoich atrybutów fizycznych (Siła, Zręczność, Krzepa).
+
+*W Foundry: system tego nie liczy. Podnieś wybrane atrybuty na karcie sam na czas Przemiany i przywróć je po jej końcu.*
 
 ## Poziom 7 – Zwierzęca Gotowość
 
 Zawsze gdy użyjesz dwóch różnych akcji, do których dostęp otrzymujesz w wyniku Przemiany, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
 
+*W Foundry: system tego nie liczy. Zdolności „po Przygotowaniu” stosuj wtedy tak, jakbyś je wykonał.*
+
 ## Poziom 8 – Znajomość Kształtów
 
 Możesz przemienić się w bestie o 2 poziomy wyższe, niż wskazuje twój Intelekt.
+
+*W Foundry: system nie sprawdza poziomu bestii przy Kształcie Bestii. Pilnujesz tego ty i MG.*
 
 ## Poziom 9 – Powrót do zdrowia
 
 Gdy Zamykasz formułę Welesa, za każde przebicie w teście inkantacji odzyskujesz 1 punkt życia.
 
+*W Foundry: system tego nie liczy. Po Zamknięciu policz przebicia z karty testu w czacie i odejmij tyle obrażeń na karcie postaci.*
+
 ## Poziom 10 – Intuicyjna Przemiana
 
 Od tej pory Trudność Słów Transformacji jest pomniejszona o Poziom twojej Intuicji.
+
+*W Foundry: okno Inkantacji Słowa Transformacji obniża Trudność o poziom Intuicji (najniżej do 1).*
