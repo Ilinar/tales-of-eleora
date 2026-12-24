@@ -1,17 +1,21 @@
 ---
 typ: archetyp
 nazwa: Kapłan
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
+  # Poziom 5 – Potężna Inwokacja: 1 darmowe Wzmocnienie każdej Inwokacji (pozycja w oknie Inkantacji).
   - inkantacja: wzmocnienie
     wartosc: 1
     forma: wiara
     grupa: inwokacja
     odPoziomu: 5
+  # Poziom 8 – Potężna Inwokacja: drugie darmowe Wzmocnienie Inwokacji (razem z poziomem 5 dwa).
   - inkantacja: wzmocnienie
     wartosc: 1
     forma: wiara
     grupa: inwokacja
     odPoziomu: 8
+  # Poziom 10 – Głos Boga: 1 darmowe Wzmocnienie Błogosławieństw, czyli Inwokacji i Wezwań Błogosławieństwa.
   - inkantacja: wzmocnienie
     wartosc: 1
     forma: wiara
@@ -22,7 +26,9 @@ efekty:
     forma: wiara
     grupa: blogoslawienstwo
     odPoziomu: 10
+# Przedmioty z poziomem (z kompendium Wiara).
 przedmioty:
+  # Poziom 1 – Ofiarowanie: archetyp daje Podstawową Inwokację od pierwszego poziomu.
   - przedmioty: [Podstawowa Inwokacja]
     odPoziomu: 1
 ---
@@ -33,25 +39,33 @@ Możesz uczyć się Wezwań i Litanii – twój poziom Charyzmy określa, jaki p
 > **Święta Magia**
 > Gdy inkantujesz Wezwania, ich efekt (w podstawowej formie – bez wzmocnień) jest ponawiany na początku każdej twojej tury aż do zamknięcia zaklęcia. Kapłan nie może skończyć Inkantacji inaczej niż za pomocą Doksologii.
 
-*W Foundry: postać dostaje Podstawową Inwokację z kompendium, gdy osiągnie pierwszy poziom Kapłana.*
+*W Foundry: postać dostaje Podstawową Inwokację z kompendium, gdy osiągnie pierwszy poziom Kapłana. Gdy trwa Litania, na początku każdej twojej tury czat pokazuje kartę z przyciskiem „Nałóż” przy każdym wypowiedzianym Wezwaniu, bez Wzmocnień: zaznacz cele i nałóż Wezwania jeszcze raz. Okno Doksologii ostrzega, gdy Wezwania nie padły w kolejności Litanii.*
 
 ## Poziom 1 – Ofiarowanie
 
 > **Ofiarowanie **(akcja Interakcji)
 > Ta akcja pozwala ci złożyć ofiarę Svarowi. Możesz jej użyć tylko przed rozpoczęciem inkantacji zaklęcia – twoja Koncentracja rośnie o 2.
 
+*W Foundry: na liście akcji jest przycisk „Ofiarowanie”. Kliknij go przed pierwszą Inkantacją zaklęcia: Koncentracja rośnie o 2, a karta w czacie podaje nową wartość. Gdy zaklęcie już trwa, karta o tym pisze, a Koncentracja się nie zmienia.*
+
 ## Poziom 2 – Łaska
 
 > **Łaska** (reakcja)
 > Możesz wykonać tę reakcję, aby na jedną rundę podnieść o 2 poziomy jeden dowolny atrybut jednej postaci.
 
+*W Foundry: kliknij „Łaska” na liście reakcji. System zużyje Reakcję i pokaże opis w czacie. Atrybut wybranej postaci podnieś o 2 na jej karcie, a po rundzie przywróć poprzednią wartość.*
+
 ## Poziom 3 – Wzrost Mocy
 
 Podnieś poziom umiejętności Perswazja o jeden Poziom.
 
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+
 ## Poziom 4 – Niosący Światło
 
 Zawsze gdy Inwokujesz Litanię, możesz wykonać darmowy Podstawowy Ruch. Ten Ruch wykonaj po rozliczeniu akcji inkantacji.
+
+*W Foundry: po Inwokacji przesuń żeton sam. Ten ruch nie zużywa Akcji, więc nie klikaj akcji Ruchu na liście.*
 
 ## Poziom 5 – Potężna Inwokacja
 
@@ -63,9 +77,13 @@ Od tej pory, zawsze gdy uda ci się inkantacja Inwokacji, możesz dodać do niej
 
 Podnieś poziom umiejętności Perswazja o jeden Poziom.
 
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+
 ## Poziom 7 – Świadoma Inkantacja
 
 Gdy wykonujesz akcję Inkantacji, nie prowokujesz Ataku Okazyjnego.
+
+*W Foundry: system nie sprawdza Ataków Okazyjnych przy Inkantacji. Pilnuje tego MG: przeciwnik nie wykonuje wtedy na tobie Ataku Okazyjnego.*
 
 ## Poziom 8 – Potężna Inwokacja
 
@@ -76,6 +94,8 @@ Od tej pory, zawsze gdy uda ci się inkantacja Inwokacji, możesz dodać do niej
 ## Poziom 9 – Wzrost Mocy
 
 Podnieś poziom umiejętności Perswazja o jeden Poziom.
+
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 10 – Głos Boga
 

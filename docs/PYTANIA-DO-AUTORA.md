@@ -482,6 +482,13 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     czy Alokacja „Na Dotyk” to „Na Dłoń”? Potężne Uderzenie (Zieloni 8): „Przywalenie” to Walnięcie czy
     Przyciśnięcie? Czy Iluzoryczny Cios po Przygotowaniu (Natarcie Iluzji) zużywa Reakcję? Literówka: „nie może spać
     poniżej 1” (Arcypętanie). Przyjęte: opis; Na Dłoń; opis; tak.
+76. **Kapłan i Guślarz**: co znaczy w Przeklętym Dotyku „liczba Przebić równa ilorazowi Poziomu Litanii”? Jaka jest
+    Trudność Nałożenia Dłoni (Leczące Dłonie ją obniżają)? Ukojenie: Łaska za Akcję Interakcji czy dodatkowa
+    Interakcja? Egida: kto wybiera Atak albo Obronę? Jak długo trwa premia Przeklętego Plonu? Jaki poziom Krwawienia
+    daje Wrzask do Ucha? Czy przy 6 postaciach Zbiorowe Omamy dają 2 Wzmocnienia? Literówki: „nie będzie podlega”
+    (Fałszywa Nuta), „Dance Macabre”, „Niekończące się tany” (Lirnik), „Nieunikniona dłoń”; Karcący Atak stoi poza
+    ramką, a Upiorne Szepty są w ramce bez nazwy. Przyjęte: opis; brak; Łaska za Interakcję; gracz; do następnej tury;
+    1; tak, gracz dopisuje.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

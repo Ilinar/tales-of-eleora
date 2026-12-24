@@ -1,9 +1,18 @@
 ---
 typ: archetyp
 nazwa: Guślarz
+# Przedmioty z poziomem (z kompendium Wiara).
 przedmioty:
+  # Poziom 1 – Wywołanie: archetyp daje Podstawową Inwokację od pierwszego poziomu.
   - przedmioty: [Podstawowa Inwokacja]
     odPoziomu: 1
+# Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
+efekty:
+  # Poziom 10 – Trans: w turze z Gusłami Inkantacja nie zmniejsza Koncentracji (do zaznaczenia w oknie).
+  - inkantacja: bezKoncentracji
+    zawsze: false
+    forma: wiara
+    odPoziomu: 10
 ---
 Guślarze, tak jak Kapłani, posługują się Magią Wiary – ich umiejętnością magiczną są Obrządki.
 
@@ -12,47 +21,67 @@ Możesz uczyć się Wezwań i Litanii – twój poziom Charyzmy określa, jaki p
 > **Nieświęta Magia**
 > Guślarze wykorzystują Litanie w formach niezgodnych z naukami Kościoła – inkantując Litanie, nie musisz przestrzegać kolejności wypowiadanych Wezwań.
 
-*W Foundry: postać dostaje Podstawową Inwokację z kompendium, gdy osiągnie pierwszy poziom Guślarza.*
+*W Foundry: postać dostaje Podstawową Inwokację z kompendium, gdy osiągnie pierwszy poziom Guślarza. Okno Doksologii sprawdza tylko, czy trzy ostatnie Wezwania pasują do Litanii, bez kolejności.*
 
 ## Poziom 1 – Wywołanie
 
 > **Wywołanie** (akcja Inkantacji)
 > Wywołanie to akcja zamykająca Inkantację – jej trudność jest równa liczbie Wezwań wypowiedzianych podczas Inkantacji. Wykonując ją, ponownie wywołujesz efekt każdego z wypowiedzianych wezwań w ich podstawowym wymiarze (bez wzmocnień).
 
+*W Foundry: przycisk „Wywołanie” jest na liście akcji i w sekcji Wiara w panelu Magia. Okno testu ma Trudność równą liczbie Wezwań wypowiedzianych w Litanii. Po udanym teście karta w czacie ma „Nałóż” przy każdym Wezwaniu, bez Wzmocnień, a Litania się kończy.*
+
 ## Poziom 2 – Gusła
 
 > **Gusła **(reakcja)
 > Tej reakcji możesz użyć tylko w odpowiedzi na udaną inkantację Wezwania, aby dodać 1 Wzmocnienie wszystkim dotkniętym nim celom.
 
+*W Foundry: kliknij „Gusła” na liście reakcji. System zużyje Reakcję i pokaże opis w czacie. Na karcie Wezwania zwiększ pole „Ile razy” o 1, zaznacz wszystkie cele i kliknij „Nałóż” jeszcze raz. Ten sam efekt nałożony drugi raz zastępuje poprzedni, więc się nie sumuje.*
+
 ## Poziom 3 – Wzrost Mocy
 
 Podnieś poziom umiejętności Blef o jeden Poziom.
+
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
 
 ## Poziom 4 – Piętno
 
 > **Piętno **(reakcja Guseł)
 > Tej reakcji możesz użyć tylko w odpowiedzi na udaną inkantację Wezwania – wybierz jedną postać dotkniętą twoim ostatnim Wezwaniem i dodaj do niego 2 Wzmocnienia.
 
+*W Foundry: kliknij „Piętno” na liście reakcji. System zużyje Reakcję i pokaże opis w czacie. Na karcie Wezwania zwiększ pole „Ile razy” o 2, zaznacz tylko wybraną postać i kliknij „Nałóż” jeszcze raz. Nowy efekt zastąpi poprzedni.*
+
 ## Poziom 5 – Guślarski Taniec
 
 Zawsze gdy wykonujesz akcję Guseł, możesz wykonać Podstawowy Ruch.
+
+*W Foundry: po Gusłach przesuń żeton sam. Ten ruch nie zużywa Akcji, więc nie klikaj akcji Ruchu na liście.*
 
 ## Poziom 6 – Wzrost Mocy
 
 Podnieś poziom umiejętności Blef o jeden Poziom.
 
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+
 ## Poziom 7 – Świadoma Inkantacja
 
 Gdy wykonujesz akcję Inkantacji, nie prowokujesz Ataku Okazyjnego.
+
+*W Foundry: system nie sprawdza Ataków Okazyjnych przy Inkantacji. Pilnuje tego MG: przeciwnik nie wykonuje wtedy na tobie Ataku Okazyjnego.*
 
 ## Poziom 8 – Potężne Piętno
 
 Gdy używasz Piętna, dodaj 3 zamiast 2 Wzmocnień do ostatniego Wezwania.
 
+*W Foundry: przy Piętnie zwiększ pole „Ile razy” na karcie Wezwania o 3 zamiast o 2.*
+
 ## Poziom 9 – Wzrost Mocy
 
 Podnieś poziom umiejętności Blef o jeden Poziom.
 
+*W Foundry: podnieś umiejętność na karcie. Karta doliczy koszt do wydanych PD, więc w zakładce Doświadczenie dodaj ręczną poprawkę: minus 5 PD razy nowy poziom umiejętności, z powodem „Wzrost Mocy”. Limit z poziomu atrybutu sprawdź sam.*
+
 ## Poziom 10 – Trans
 
 W turze, w której używasz akcji Guseł, nie tracisz Koncentracji.
+
+*W Foundry: okno Inkantacji Wiary ma pozycję „Trans”. Zaznacz ją w turze, w której używasz Guseł albo zamierzasz ich użyć: Koncentracja nie spadnie.*
