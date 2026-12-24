@@ -168,6 +168,21 @@
     </div>
     {{/if}}
 
+    {{#if typ_emanacja}}
+    <div class="siatka-pol">
+      <label data-tooltip="EL.Emocje.emocjaOpis">{{localize "EL.Emocje.emocja"}} <select name="system.emocja">{{selectOptions opcjeEmocji selected=s.emocja}}</select></label>
+      <label>{{localize "EL.Arkana.rodzajZaklecia"}} <select name="system.rodzajZaklecia">{{selectOptions opcjeRodzajowZaklec selected=s.rodzajZaklecia}}</select></label>
+      <label>{{localize "EL.Zaklecie.poziom"}} <input type="number" name="system.poziom" value="{{s.poziom}}" min="0"></label>
+      <label data-tooltip="EL.Emocje.przypisanyOpis">{{localize "EL.Emocje.przypisany"}} <input type="number" name="system.przypisanyPoziom" value="{{s.przypisanyPoziom}}" min="0"></label>
+      {{#if emocjaZlozona}}
+      {{#each skladnikiEmocji}}
+      <label data-tooltip="EL.Emocje.wymaganaMocOpis">{{localize "EL.Emocje.wymaganaMoc"}}: {{localize etykieta}} <input type="number" name="system.wymaganaMoc.{{klucz}}" value="{{wartosc}}" min="0"></label>
+      {{/each}}
+      {{/if}}
+      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+    </div>
+    {{/if}}
+
     {{#if typ_okrzyk}}
     <div class="siatka-pol">
       <label>{{localize "EL.Bron.atrybut"}} <select name="system.atrybut">{{selectOptions opcjeAtrybutow selected=s.atrybut}}</select></label>

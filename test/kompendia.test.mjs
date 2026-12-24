@@ -67,6 +67,24 @@ test("kompendium Wiary: w module z treścią, foldery Inwokacji, Wezwań i Litan
   assert.equal(KOMPENDIA_DO_WYBORU.litania.pack, "wiara");
 });
 
+test("kompendia Dzikiej Magii i tabel: w module z treścią, foldery emocji z nazwami", async () => {
+  const fsm = await import("node:fs");
+  const modul = JSON.parse(fsm.readFileSync(new URL("../core/module.json", import.meta.url), "utf8"));
+  assert.equal(modul.packs.find(p => p.name === "dzika-magia")?.type, "Item");
+  const tabele = modul.packs.find(p => p.name === "tabele");
+  assert.equal(tabele?.type, "RollTable");
+  assert.ok(modul.packFolders[0].packs.includes("dzika-magia"));
+  assert.ok(modul.packFolders[0].packs.includes("tabele"));
+  const { nazwaPodfolderu } = await import("../tools/build-packs.mjs");
+  assert.equal(nazwaPodfolderu("dzika-magia", "radosc"), "Radość");
+  assert.equal(nazwaPodfolderu("dzika-magia", "zwatpienie"), "Zwątpienie");
+  for (const w of fsm.readdirSync(new URL("../content/dzika-magia/", import.meta.url), { withFileTypes: true }).filter(d => d.isDirectory())) {
+    assert.notEqual(nazwaPodfolderu("dzika-magia", w.name), w.name, w.name);
+  }
+  const { KOMPENDIA_DO_WYBORU } = await import("../module/config.mjs");
+  assert.equal(KOMPENDIA_DO_WYBORU.emanacja.pack, "dzika-magia");
+});
+
 
 test("pusty atut i jego warianty w podfolderze grupy, błąd przy mniej niż dwóch wariantach", async () => {
   const { grupujWarianty, folderAtutu } = await import("../tools/build-packs.mjs");

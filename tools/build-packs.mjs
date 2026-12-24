@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
-import { RODZAJE_RECEPTUR, RODZAJE_CECH, GRUPY_SLOW, FOLDER_FORMUL, FOLDERY_WIARY } from "../module/config.mjs";
+import { RODZAJE_RECEPTUR, RODZAJE_CECH, GRUPY_SLOW, FOLDER_FORMUL, FOLDERY_WIARY, EMOCJE } from "../module/config.mjs";
 import { czyPusty, czyWariant } from "../module/rules/warianty.mjs";
 import { id, rozbierz, dokument, GRUPY_BESTII } from "./pola.mjs";
 
@@ -44,7 +44,8 @@ if (powtorzone.length) {
 const PAKIET_FOLDERU = {
   bron: "bron", pancerze: "pancerze", przedmioty: "przedmioty", cechy: "przedmioty", atuty: "atuty", zasady: "zasady", bestiariusz: "bestiariusz",
   archetypy: "archetypy", plemiona: "plemiona", stany: "plemiona", zaklecia: "zaklecia",
-  receptury: "receptury", okrzyki: "okrzyki", akcje: "akcje", arkana: "arkana", wiara: "wiara"
+  receptury: "receptury", okrzyki: "okrzyki", akcje: "akcje", arkana: "arkana", wiara: "wiara",
+  "dzika-magia": "dzika-magia", tabele: "tabele"
 };
 /** Foldery w kompendium dla całych folderów treści (podfoldery archetypów dostają folder automatycznie). */
 const FOLDER_W_KOMPENDIUM = { plemiona: "Plemiona", stany: "Stany" };
@@ -60,7 +61,8 @@ const NAZWY_PODFOLDEROW = {
   "przedmioty/pojazdy": "Pojazdy",
   ...Object.fromEntries(Object.entries(GRUPY_SLOW).map(([k, g]) => [`arkana/${k}`, g.nazwaFolderu])),
   [`arkana/${FOLDER_FORMUL.folder}`]: FOLDER_FORMUL.nazwaFolderu,
-  ...Object.fromEntries(Object.entries(FOLDERY_WIARY).map(([k, f]) => [`wiara/${k}`, f.nazwaFolderu]))
+  ...Object.fromEntries(Object.entries(FOLDERY_WIARY).map(([k, f]) => [`wiara/${k}`, f.nazwaFolderu])),
+  ...Object.fromEntries(Object.entries(EMOCJE).map(([k, e]) => [`dzika-magia/${k}`, e.nazwaFolderu]))
 };
 /** Nazwa folderu w kompendium dla podfolderu treści (np. arkana/slowa-alokacji → „Słowa Alokacji”). */
 export const nazwaPodfolderu = (folder, podfolder) => NAZWY_PODFOLDEROW[`${folder}/${podfolder}`] ?? podfolder;
@@ -126,7 +128,7 @@ function dopiszStaty(d) {
     coreVersion: WERSJA_FOUNDRY, systemId: SYSTEM.id, systemVersion: SYSTEM.version,
     createdTime: null, modifiedTime: null, lastModifiedBy: null
   };
-  for (const osadzone of [d.items, d.pages, d.effects]) for (const o of osadzone ?? []) dopiszStaty(o);
+  for (const osadzone of [d.items, d.pages, d.effects, d.results]) for (const o of osadzone ?? []) dopiszStaty(o);
 }
 
 /** Pliki .md folderu treści razem z podfolderami: [{ plik, podfolder }]. */

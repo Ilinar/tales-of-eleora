@@ -1,7 +1,7 @@
 {
   "TYPES": {
     "Actor": { "postac": "Postać", "bn": "Bohater niezależny", "bestia": "Bestia" },
-    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / atut", "zdolnosc": "Zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "slowo": "Słowo Mocy", "formula": "Formuła", "modlitwa": "Modlitwa", "litania": "Litania", "receptura": "Receptura", "okrzyk": "Okrzyk", "akcja": "Akcja / reakcja", "efekt": "Efekt czasowy" }
+    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / atut", "zdolnosc": "Zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "slowo": "Słowo Mocy", "formula": "Formuła", "modlitwa": "Modlitwa", "litania": "Litania", "emanacja": "Emanacja", "receptura": "Receptura", "okrzyk": "Okrzyk", "akcja": "Akcja / reakcja", "efekt": "Efekt czasowy" }
   },
   "EL": {
     "Brak": "Brak",
@@ -625,9 +625,10 @@
         "nieudana": "Inkantacja się nie udała.",
         "kolejnosc": "Słowo padło w złej kolejności.",
         "swietokradztwo": "Świętokradztwo: Inkantacja Wiary się nie udała. Rzucający dostaje 1 punkt Zmęczenia.",
-        "inwokacja": "W trakcie Litanii padła nowa Inwokacja."
+        "inwokacja": "W trakcie Litanii padła nowa Inwokacja.",
+        "brakEmanacji": "Do skupionej Mocy nie pasuje żadna Emanacja."
       },
-      "skutekWybuch": "Skutek: Wybuch Mocy. Rzuć 1k6 w tabeli Wybuchu Mocy skupionej emocji.",
+      "skutekWybuch": "Skutek: Wybuch Mocy. Rzuć w tabeli Wybuchu Mocy każdej skupionej emocji.",
       "koniecCzat": "{nazwa}: zaklęcie „{zaklecie}” się kończy, Koncentracja wraca do wartości wyjściowej.",
       "spadekCzat": "{nazwa}: tura bez Inkantacji, Koncentracja spada o {ile} (teraz {koncentracja}).",
       "ofiarowanieTrwa": "Zaklęcie „{zaklecie}” już trwa, a Ofiarowanie działa tylko przed rozpoczęciem Inkantacji. Koncentracja się nie zmienia.",
@@ -657,6 +658,63 @@
       "adnotacjeOpis": "Pokazywane na karcie każdej Inkantacji",
       "bezTypu": "Zaklęcia",
       "brakZaklec": "Brak zaklęć. Kliknij +, żeby wybrać zaklęcie z listy albo stworzyć własne."
+    },
+    "Emocje": {
+      "dzikaMagia": "Dzika Magia",
+      "gniew": "Gniew", "smutek": "Smutek", "strach": "Strach", "radosc": "Radość",
+      "wstret": "Wstręt", "zwatpienie": "Zwątpienie", "oddanie": "Oddanie", "entuzjazm": "Entuzjazm",
+      "emocja": "Emocja",
+      "emocjaOpis": "Emocja, z której Emanacja bierze Moc. Wstręt, Zwątpienie, Oddanie i Entuzjazm wymagają Mocy dwóch emocji.",
+      "mocOpis": "Skupiona Moc tej emocji. Możesz ją poprawić ręcznie.",
+      "skupienie": "Skupienie",
+      "skupienieTytul": "Skupienie: {emocja}",
+      "skupienieOpis": "Test Magii bez Trudności: każdy sukces to 1 punkt Mocy",
+      "skupienieAkcja": "Skupienie za Akcję: test Magii, każdy sukces dodaje tej emocji 1 punkt Mocy",
+      "skupienieReakcja": "Skupienie za Reakcję",
+      "uwagaMieszanka": "Masz już skupioną Moc innej emocji ({emocje}). Bez Mieszanki Emocji skupiasz naraz tylko jedną emocję.",
+      "kartaSkupienia": "{nazwa} skupia Moc: {emocja} +{ile}, razem {razem}.",
+      "wyladowanie": "Wyładowanie",
+      "wyladowanieTytul": "Wyładowanie: {nazwa}",
+      "wyladowanieOpis": "Wybierz Emanację, która pasuje do skupionej Mocy. Trudność jest równa tej Mocy.",
+      "wyladowanieBezEmanacji": "Do skupionej Mocy nie pasuje żadna Emanacja: Wyładowanie wywoła Wybuch Mocy.",
+      "wyladowanieReakcja": "Wyładowanie za Reakcję",
+      "wybierzEmanacje": "Wybierz Emanację",
+      "brakMocy": "Żadna emocja nie ma skupionej Mocy.",
+      "brakEmanacji": "Do skupionej Mocy nie pasuje żadna Emanacja, więc Wyładowanie wywoła Wybuch Mocy. Wyładować mimo to?",
+      "brakNaLiscie": "Brak Emanacji. Kliknij +, żeby wybrać Emanację z listy albo stworzyć własną.",
+      "kartaWyladowania": "{nazwa} wyładowuje Emanację „{emanacja}”. Wzmocnienia: {wzmocnienia}, Przesycenia: {przesycenia}.",
+      "dzikaEmanacja": "Dzika Emanacja: za każde {co} Przesycenia możesz raz Wzmocnić Emanację (najwyżej {ile} razy). Wtedy popraw pole „Ile razy”.",
+      "rozladowanie": "Rozładowanie",
+      "rozladowanieOpis": "Reakcja: zdejmij punkty Mocy jednej emocji i wyzwól jej efekt. W nawiasie najwięcej punktów naraz.",
+      "ilePunktow": "Ile punktów (najwyżej {limit})",
+      "kartaRozladowania": "{nazwa} rozładowuje Moc: {emocja} −{ile}.",
+      "skutekRozladowania": {
+        "gniew": "Gniew: moc uderza w sąsiednie pole (atak obszarowy) i zadaje każdemu, kto na nim stoi, {obrazenia} obrażeń Ogłuszających.",
+        "strach": "Strach: do końca tury dostajesz {ile} kości do testów Obrony.",
+        "radosc": "Radość: wybrana postać w zasięgu 3 metrów (albo ty) może przesunąć się o {ile} m.",
+        "smutek": "Smutek: jedna postać w zasięgu 3 metrów zostaje Unieruchomiona z Siłą {ile}."
+      },
+      "oczyszczenie": "Oczyszczenie",
+      "oczyszczenieOpis": "Reakcja: cała Moc wybranej emocji znika, bez Wybuchu Mocy",
+      "kartaOczyszczenia": "{nazwa} oczyszcza umysł: Moc emocji {emocja} znika.",
+      "wybuch": "Wybuch Mocy",
+      "wybuchOpisPrzycisku": "Rzut na tabelę Wybuchu Mocy wybranej emocji, gdy system nie rzucił sam",
+      "skumulowanaMoc": "Skumulowana Moc",
+      "rzucWybuch": "Rzuć",
+      "rzucWybuchEmocji": "Rzuć na Wybuch Mocy: {emocja} (Moc {moc})",
+      "rzucWybuchTabela": "{emocja} (Moc {moc}): rzuć w tabeli {tabela}",
+      "wybuchRzucony": "Wybuch Mocy rzucony: {emocja}",
+      "wybuchOpis": "Wybuch Mocy ({emocja}), Skumulowana Moc {moc}.",
+      "kontrolowanyWybuch": "Kontrolowany Wybuch: losowanie {numer} z 2, wybierz jedno.",
+      "brakTabeli": "Brak kompendium z tabelami Wybuchu Mocy: odczytaj wynik w Podręczniku.",
+      "listaEmanacji": "Lista Emanacji",
+      "dodajEmanacje": "Dodaj Emanację",
+      "poziomMocy": "Poziom Mocy",
+      "pasuje": "Pasuje do skupionej Mocy",
+      "przypisany": "Przypisany poziom",
+      "przypisanyOpis": "Poziom Mocy, do którego przypisujesz Emanację: od jej poziomu do Intuicji. Każdy poziom ponad jej własny to 1 Wzmocnienie. 0: jej własny poziom.",
+      "wymaganaMoc": "Wymagana Moc",
+      "wymaganaMocOpis": "Ile punktów Mocy tej emocji trzeba skupić, żeby wyładować Emanację"
     },
     "Wiara": {
       "litania": "Litania",
@@ -1468,6 +1526,7 @@
       "rosnieOpis": {
         "okrzyk": "Zaznaczone: liczy się tyle razy, ile Zaliczeń dał okrzyk (przy 2 Zaliczeniach Atak +1 daje +2). Gdy okrzyk nie liczy Zaliczeń (0 w polu wymaganych sukcesów), liczbę wpisuje się w czacie przy przycisku „Nałóż”. Bez zaznaczenia działa raz.",
         "zaklecie": "Zaznaczone: liczy się tyle razy, ile Wzmocnień wybrano przy rzucie. Bez Wzmocnień tej części nie ma. Bez zaznaczenia działa raz.",
+        "emanacja": "Zaznaczone: liczy się tyle razy, ile Wzmocnień ma Emanacja (przypisany poziom minus jej poziom). Bez Wzmocnień tej części nie ma. Bez zaznaczenia działa raz.",
         "wiara": "Zaznaczone: liczy się tyle razy, ile Wzmocnień dała Inkantacja (sukcesy wyrzucone ponad Poziom modlitwy, liczone pełnymi Poziomami). Bez Wzmocnień tej części nie ma. Bez zaznaczenia działa raz.",
         "bron": "Zaznaczone: liczy się raz za każde tyle przebić na tym celu, ile podaje pole „Za każde ile przebić”. Bez zaznaczenia działa raz.",
         "inne": "Zaznaczone: liczy się tyle razy, ile wpiszesz w czacie przy przycisku „Nałóż”. Gdy zdolność jest atakiem, raz za każde tyle przebić na tym celu, ile podaje pole „Za każde ile przebić”. Bez zaznaczenia działa raz."
@@ -1550,7 +1609,7 @@
         "plemie": "Wybierz plemię", "stan": "Wybierz stan", "ok": "Wybierz", "zmien": "Wybierz inne z listy",
         "opis": "Pokaż opis", "swiat": "z tego świata",
         "bron": "Wybierz broń", "pancerz": "Wybierz pancerz", "tarcza": "Wybierz tarczę", "przedmiot": "Wybierz przedmiot",
-        "cecha": "Wybierz cechę", "zaklecie": "Wybierz zaklęcie", "slowo": "Wybierz Słowo Mocy", "formula": "Wybierz formułę", "modlitwa": "Wybierz modlitwę", "litania": "Wybierz Litanię", "receptura": "Wybierz recepturę", "okrzyk": "Wybierz okrzyk",
+        "cecha": "Wybierz cechę", "zaklecie": "Wybierz zaklęcie", "slowo": "Wybierz Słowo Mocy", "formula": "Wybierz formułę", "modlitwa": "Wybierz modlitwę", "litania": "Wybierz Litanię", "emanacja": "Wybierz Emanację", "receptura": "Wybierz recepturę", "okrzyk": "Wybierz okrzyk",
         "typ": "Wybierz typ archetypu",
         "wlasny": "Stwórz własny wpis", "szukaj": "Szukaj", "nicNiePasuje": "Nic nie pasuje."
       },

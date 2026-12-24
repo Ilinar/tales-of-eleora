@@ -9,7 +9,7 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, GRUPY_SLOW, FOLDER_FORMUL, folderWiary, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, UMIEJETNOSCI, ATAKI_REAKCJI } from "../module/config.mjs";
+import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, GRUPY_SLOW, FOLDER_FORMUL, folderWiary, EMOCJE, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, UMIEJETNOSCI, ATAKI_REAKCJI } from "../module/config.mjs";
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
 import { maCzasowy, BEZ_LICZBY, bezLiczby } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
@@ -21,7 +21,7 @@ const TRESC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "
 const FOLDERY = {
   bron: "bron", pancerz: "pancerze", tarcza: "pancerze", przedmiot: "przedmioty", cecha: "atuty", archetyp: "archetypy", typ: "archetypy",
   plemie: "plemiona", stan: "stany", zaklecie: "zaklecia", receptura: "receptury", okrzyk: "okrzyki", akcja: "akcje", bestia: "bestiariusz",
-  slowo: "arkana", formula: "arkana", modlitwa: "wiara", litania: "wiara"
+  slowo: "arkana", formula: "arkana", modlitwa: "wiara", litania: "wiara", emanacja: "dzika-magia"
 };
 const IKONA_PRZEDMIOTU = "icons/svg/item-bag.svg";
 const IKONA_BESTII = "icons/svg/mystery-man.svg";
@@ -33,7 +33,8 @@ const IKONA_BESTII = "icons/svg/mystery-man.svg";
 export const POLA_ZAWSZE = {
   bron: ["kategoria", "umiejetnosc", "atrybut", "obrazenia", "typObrazen", "zasieg"],
   przedmiot: ["miejsce", "ilosc"], cecha: ["rodzaj"], zaklecie: ["poziom", "trudnosc"], receptura: ["rodzaj", "poziom"],
-  okrzyk: ["atrybut", "umiejetnosc", "wymagane"], akcja: ["koszt"], typ: ["archetyp"], slowo: ["poziom"], modlitwa: ["poziom"], litania: ["poziom"]
+  okrzyk: ["atrybut", "umiejetnosc", "wymagane"], akcja: ["koszt"], typ: ["archetyp"], slowo: ["poziom"], modlitwa: ["poziom"], litania: ["poziom"],
+  emanacja: ["poziom"]
 };
 
 const LITERY = { ł: "l", Ł: "l" };
@@ -204,6 +205,11 @@ function naglowekZPol(typ, s) {
           ...(def.plemie ? lista(s.wybory).flatMap(w => lista(w.opcje).flatMap(o => lista(o.efekty).map(e => ({ ...efektDoPliku(e, { cecha: true }), opcja: o.nazwa })))) : [])];
     } else if (def.typ === "czasowy") v = czasowyDoPliku(v, def.koniec);
     else if (def.typ === "wybuch") v = wybuchDoPliku(v);
+    // Emanacja złożona: tylko emocje z punktami („{ smutek: 1, gniew: 1 }”), podstawowa nic.
+    else if (def.typ === "wymaganaMoc") {
+      v = Object.fromEntries(Object.entries(v ?? {}).filter(([, n]) => n > 0));
+      if (!Object.keys(v).length) continue;
+    }
     // Archetyp i typ: efekt nakładany na cel i skrypt z każdego poziomu (także drogi), który go ma, z numerem poziomu
     // („coIle” liczy tylko atak bronią albo atutem). Numer i droga idą na początek wpisu, żeby plik dało się czytać.
     else if (def.typ === "czasowePoziomow") {
@@ -385,6 +391,12 @@ export function przedmiotNaPlik(wpis) {
     const podfolder = folderWiary(typ, rodzaj);
     if (!podfolder) throw new Error(`${typ === "litania" ? "Litania" : "Modlitwa"} nie ma rodzaju („${rodzaj ?? ""}”), więc nie wiadomo, do którego folderu content/wiara/ trafi. Ustaw rodzaj w oknie przedmiotu albo weź wpis z kompendium „Wiara”`);
     folder += `/${podfolder}`;
+  }
+  // Dzika Magia: Emanacja do folderu swojej emocji (Gniew, Wstręt…).
+  if (typ === "emanacja") {
+    if (!EMOCJE[s.emocja]) throw new Error(`Emanacja nie ma emocji („${s.emocja ?? ""}”), więc nie wiadomo, do którego folderu content/dzika-magia/ trafi. Ustaw emocję w oknie przedmiotu albo weź wpis z kompendium „Dzika Magia”`);
+    folder += `/${s.emocja}`;
+    if (s.przypisanyPoziom) ostrzezenia.push(`przypisany poziom ${s.przypisanyPoziom} wybiera gracz na karcie, więc plik go nie zapisuje`);
   }
   const tresc = `---\n${yaml.dump(naglowek, { lineWidth: -1, quotingType: '"', noRefs: true })}---\n${opis}\n`;
   return { folder, plik: typ === "archetyp" ? "_archetyp.md" : `${nazwaPliku(nazwa)}.md`, tresc, ostrzezenia };

@@ -85,3 +85,7 @@
 - Commit f9ff9f5 (wypchnięty): magia 5.2a (kod Arkanów, narzędzie magia-ze-strony, 5 wzorów), pytania 34–35 o magię, wybory, w STAN kolejność dalszej pracy i wybory z projektu 4.10 (plik 4.10-wpisy.md przeniesiony do STAN), POSTEPY: część „Zdolności typów, mapa i magia” i aktualne kompendia. 414/414, build OK (arkana: 5). Agenci zakończeni.
 - Użytkownik przenosi pracę na drugi komputer. Dalej według docs/PODRECZNIK-STAN.md (na górze kolejność). Ten plik zostaje tylko tutaj.
 - Noc: start 3 agentów: e2e Foundry wg PLAN-TESTOW-ODPOWIEDZI-GRACZY (general-purpose opus, worktree, serwer 30001), Sowa A+C (worker), Sowa B (worker). Push zablokowany przez auto mode i niepotrzebny.
+- fae3407: Sowa A+B+C zacommitowane (549 testów). Start: reviewer Sowa (migracja zasłony!), worker 5.4a kod Dzikiej Magii, worker 5.2d, worker 5.2e. e2e odpowiedzi graczy nadal trwa.
+- eb4c5e7: 5.2d zacommitowana. Start worker 5.2f.
+- a8835cd 5.2e, ce99381 poprawki po przeglądzie Sowy (pkt 1-4,8; 5-7 w WATPLIWOSCI), c2dbcd0 5.2f — Arkana komplet (168). Start worker 5.3b, worker 5.3c. Trwa: 5.4a kod, e2e.
+- f5a4516: Wiara 5.3b–c (125 wpisów, 550 testów w czystej kopii). Czekam na 5.4a kod i e2e.

@@ -220,6 +220,7 @@ export const KOMPENDIA_DO_WYBORU = {
   // `poleRodzaju`: pole, po którym „+” z `data-rodzaj` zawęża listę (Inwokacje, Błogosławieństwa, Przekleństwa).
   modlitwa:  { pack: "wiara",      pola: ["rodzajModlitwy", "poziom"], poleRodzaju: "rodzajModlitwy" },
   litania:   { pack: "wiara",      pola: ["rodzajLitanii", "poziom"] },
+  emanacja:  { pack: "dzika-magia", pola: ["emocja", "poziom"] },
   receptura: { pack: "receptury",  pola: ["rodzaj", "poziom"] },
   okrzyk:    { pack: "okrzyki",    pola: ["umiejetnosc"] },
   typ:       { pack: "archetypy",  pola: ["archetyp"] }
@@ -236,6 +237,7 @@ export const IKONY_PRZEDMIOTOW = {
   formula: "icons/svg/book.svg",
   modlitwa: "icons/svg/angel.svg",
   litania: "icons/svg/holy-shield.svg",
+  emanacja: "icons/svg/fire.svg",
   okrzyk: "icons/magic/sonic/scream-wail-shout-teal.webp",
   receptura: "icons/consumables/potions/bottle-bulb-corked-green.webp",
   akcja: "icons/svg/clockwork.svg",
@@ -483,8 +485,9 @@ export const MAGIA = {
   arkana: { obrazeniaZaBrak: 1, zerwanie: { obrazenia: 3, typ: "fizyczne", nieuniknione: true } },
   // Wiara: Trudność każdej Doksologii; Świętokradztwo: 1 poziom Zmęczenia.
   wiara: { trudnoscDoksologii: 3, zerwanie: { stan: "zmeczenie", poziom: 1 } },
-  // Dzika Magia: skutek Zerwania to Wybuch Mocy (rzut w tabeli emocji).
-  emocje: { przesyceniaNaWzmocnienie: 3, zerwanie: { wybuch: true } },
+  // Dzika Magia: ile Przesyceń daje jedno Wzmocnienie (Dzika Emanacja, Dziki Mag 3); ile punktów Mocy zdejmuje jedno
+  // Rozładowanie bez Upustu Emocji; skutek Zerwania to Wybuch Mocy (rzut 1k6 w tabeli emocji).
+  emocje: { przesyceniaNaWzmocnienie: 3, rozladowanie: 2, zerwanie: { wybuch: true } },
   // Nauka zaklęć: koszt w PD i atrybut, który musi być co najmniej równy poziomowi zaklęcia.
   nauka: { pd: 5, atrybut: { arkana: "intelekt", wiara: "charyzma", emocje: "intuicja" } }
 };
@@ -556,8 +559,38 @@ export const RODZAJE_WEZWAN = ["blogoslawienstwo", "przeklenstwo"];
 /** Rodzaje Litanii. */
 export const RODZAJE_LITANII = ["uswiecenie", "klatwa"];
 
-/** Emocje Dzikiej Magii, w których postać skupia Moc (pole `system.magia.emocje`). */
+/**
+ * Emocje Dzikiej Magii (docs/MAGIA-PROJEKT.md, „Dzika Magia i Emanacje”). Klucz to podfolder content/dzika-magia/<emocja>
+ * i folder w kompendium „dzika-magia” (`nazwaFolderu`); budowanie bierze z folderu emocję Emanacji, więc w pliku jej
+ * nie ma. Emocja złożona ma `z`: dwie sąsiednie emocje podstawowe, z których powstaje („Wstręt – Gniew ze Smutkiem”).
+ * Postać skupia Moc tylko w emocjach podstawowych (pole `system.magia.emocje`).
+ */
+export const EMOCJE = {
+  gniew:      { nazwaFolderu: "Gniew" },
+  smutek:     { nazwaFolderu: "Smutek" },
+  strach:     { nazwaFolderu: "Strach" },
+  radosc:     { nazwaFolderu: "Radość" },
+  wstret:     { nazwaFolderu: "Wstręt",     z: ["gniew", "smutek"] },
+  zwatpienie: { nazwaFolderu: "Zwątpienie", z: ["smutek", "strach"] },
+  oddanie:    { nazwaFolderu: "Oddanie",    z: ["strach", "radosc"] },
+  entuzjazm:  { nazwaFolderu: "Entuzjazm",  z: ["radosc", "gniew"] }
+};
+/** Emocje, w których postać skupia Moc (pole `system.magia.emocje`), i ich tabele Wybuchu Mocy. */
 export const EMOCJE_PODSTAWOWE = ["gniew", "smutek", "strach", "radosc"];
+/** Emocje złożone: Emanacja wymaga punktów dwóch emocji podstawowych (pole `wymaganaMoc`). */
+export const EMOCJE_ZLOZONE = Object.keys(EMOCJE).filter(k => EMOCJE[k].z);
+/**
+ * Zdolności Czarownika, które zmieniają sekcję Dzikiej Magii, po nazwie zdolności na karcie (poziom archetypu albo
+ * typu). `rozladowanie`: limit punktów jednego Rozładowania (bez żadnej z tych zdolności: MAGIA.emocje.rozladowanie).
+ */
+export const ZDOLNOSCI_EMOCJI = {
+  rozladowanie: "Rozładowanie Mocy",
+  mieszanka: "Mieszanka Emocji",
+  oczyszczenie: "Oczyszczenie",
+  kontrolowanyWybuch: "Kontrolowany Wybuch",
+  dzikaEmanacja: "Dzika Emanacja",
+  limitRozladowania: { "Upust Emocji": 4, "Potężne Rozładowanie": 6 }
+};
 
 /**
  * Efekty atutów (punkty zaczepienia). Atut (Item „cecha”) ma listę efektów {rodzaj, cel, wartosc, …};

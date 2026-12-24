@@ -4,14 +4,17 @@
  * „czasowy”) uzupełnia potem człowiek. Istniejących plików NIGDY nie nadpisuje.
  *
  * Formy są w FORMY niżej: każda ma funkcję, która ze strony robi listę wpisów { typ, nazwa, grupa, plik, naglowek,
- * opis }, i katalog docelowy. Są formy „arkana” (Słowa Mocy i Formuły, content/arkana/<grupa>/) i „wiara” (Inwokacje,
- * Wezwania i Litanie, content/wiara/<folder>/); Emanacje i Pieśni dopisuje się jako kolejne pozycje FORMY.
+ * opis }, i katalog docelowy. Są formy „arkana” (Słowa Mocy i Formuły, content/arkana/<grupa>/), „wiara” (Inwokacje,
+ * Wezwania i Litanie, content/wiara/<folder>/), „emanacje” (Emanacje Dzikiej Magii, content/dzika-magia/<emocja>/)
+ * i „tabele” (tabele Wybuchu Mocy, content/tabele/); Pieśni Barda dopisuje się jako kolejną pozycję FORMY.
  *
  * Użycie:
  *   npm run magia-ze-strony -- --forma arkana --lista                         lista wpisów, ich plików i błędów
  *   npm run magia-ze-strony -- --forma arkana --grupa slowa-alokacji          szkielety jednej grupy (klucz albo nazwa)
  *   npm run magia-ze-strony -- --forma arkana --nazwy "Uderzenie,Pocisk"      szkielety wybranych wpisów
  *   npm run magia-ze-strony -- --forma wiara --grupa blogoslawienstwa         Wezwania jednego folderu content/wiara/
+ *   npm run magia-ze-strony -- --forma emanacje --grupa gniew                  Emanacje jednej emocji
+ *   npm run magia-ze-strony -- --forma tabele --lista                          tabele Wybuchu Mocy
  * Opcje: --plik <strona.html> (zamiast pobierania), --cel <katalog> (zamiast content/<forma>, np. do próby).
  */
 import fs from "node:fs";
@@ -21,7 +24,7 @@ import yaml from "js-yaml";
 import { rozbierz, dokument } from "./pola.mjs";
 import { nazwaPliku } from "./import-tresci.mjs";
 import { blokNaMarkdown, tekst } from "./atuty-ze-strony.mjs";
-import { GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY } from "../module/config.mjs";
+import { GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY, EMOCJE, EMOCJE_PODSTAWOWE } from "../module/config.mjs";
 import { parsujBudowe, normalizuj } from "../module/rules/arkana.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -397,20 +400,164 @@ export function wyciagnijWiare(html) {
   return { wpisy, uwagi };
 }
 
+/* ---------- Dzika Magia ---------- */
+
+/** Nazwa emocji ze strony („Wstręt”) → klucz config.EMOCJE. */
+const KLUCZ_EMOCJI = Object.fromEntries(Object.entries(EMOCJE).map(([k, e]) => [normalizuj(e.nazwaFolderu), k]));
+/** Dopełniacz w wymaganiach („1 Smutku”, „3Radości”) → emocja podstawowa. */
+const EMOCJA_WYMAGAN = { gniewu: "gniew", smutku: "smutek", strachu: "strach", radosci: "radosc" };
+/** Literówki rodzaju zaklęcia na stronie: poprawiamy i zgłaszamy. */
+const POPRAWKI_RODZAJU = { wpywu: "wplywu" };
+/** Cyfry rzymskie numerów w tabelach Wybuchu Mocy. */
+const RZYMSKIE = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
+
+/** Strona bez stopki: skrypty w stopce mają w tekście akapity „<p>”, które dopisałyby się do ostatniego wpisu. */
+const bezStopki = html => html.split(/<footer\b/i)[0];
+
+/**
+ * Dane Emanacji z h5 („Rodzaj: Zaklęcie Wpływu<br>Poziom: 1” albo „Poziom: 2<br>Wymagania:<br>1 Smutku<br>1 Gniewu<br>
+ * Rodzaj: Zaklęcie Umysłu”). Zwraca też uwagi o literówkach.
+ */
+function daneEmanacji(t) {
+  const poziom = /Poziom:\s*(\d+)/i.exec(t);
+  if (!poziom) return null;
+  const uwagi = [];
+  const r = /Rodzaj:\s*(?:Zaklęcie\s+)?([^\s.<]+)/i.exec(t);
+  let rodzaj = r ? normalizuj(r[1]) : "";
+  if (POPRAWKI_RODZAJU[rodzaj]) { uwagi.push(`rodzaj „${r[1]}” poprawiony na „${POPRAWKI_RODZAJU[rodzaj]}”`); rodzaj = POPRAWKI_RODZAJU[rodzaj]; }
+  if (r && !/Rodzaj:\s*Zaklęcie/i.test(t)) uwagi.push(`rodzaj bez słowa „Zaklęcie” („Rodzaj: ${r[1]}”)`);
+  if (rodzaj && !RODZAJE_ZAKLEC.includes(rodzaj)) { uwagi.push(`nieznany rodzaj „${r[1]}”`); rodzaj = ""; }
+  if (!r) uwagi.push("brak rodzaju zaklęcia");
+  const wymaganaMoc = {};
+  for (const m of t.matchAll(/(\d+)\s*(Gniewu|Smutku|Strachu|Radości)/gi)) {
+    const k = EMOCJA_WYMAGAN[normalizuj(m[2])];
+    wymaganaMoc[k] = (wymaganaMoc[k] ?? 0) + Number(m[1]);
+  }
+  if (Object.keys(wymaganaMoc).length && !/Wymagania:/i.test(t)) uwagi.push("wymagania bez nagłówka „Wymagania:”");
+  return { poziom: Number(poziom[1]), rodzajZaklecia: rodzaj, wymaganaMoc, uwagi };
+}
+
+/**
+ * Emanacje z części „Emanacje”: sekcja emocji (h4 part-title), część poziomu („Poziom 1 – Spokój”, h2 albo h3), Emanacja
+ * (h4 z nazwą, h5 z danymi, opis z „Wzmocnienie:” i „Przesycenie:” albo „Podniesienie:”). Zgłasza: poziom inny niż
+ * część, sumę wymagań inną niż poziom, brak wymagań przy emocji złożonej, brak Wzmocnienia albo Przesycenia, literówki.
+ * @param {string} html  cała strona „Postać”
+ * @returns {{wpisy: object[], uwagi: string[]}}
+ */
+export function wyciagnijEmanacje(html) {
+  const uwagi = [];
+  const lista = bloki(bezStopki(html));
+  const start = czescStrony(lista, "Emanacje");
+  if (start < 0) throw new Error("nie ma na stronie części „Emanacje” (<h3 class=\"part-title\">Emanacje)");
+  const wpisy = [];
+  let emocja = "", czesc = 0;
+  for (let i = start + 1; i < lista.length; i++) {
+    const b = lista[i];
+    if (!czyNaglowek(b)) continue;
+    const t = tekstBloku(b);
+    if (/part-title/.test(b.klasy)) {
+      if (b.znacznik !== "h4") break; // następna część strony
+      emocja = KLUCZ_EMOCJI[normalizuj(t)] ?? "";
+      if (!emocja) uwagi.push(`nieznana emocja „${t}”: jej Emanacje pominięte`);
+      czesc = 0;
+      continue;
+    }
+    const p = /^Poziom\s+(\d+)\s*[–-]/i.exec(t);
+    if (p) { czesc = Number(p[1]); continue; }
+    if (b.znacznik !== "h4" || !emocja || !t) continue;
+    // Dane w h5 pod nazwą, a w części Emanacji w akapicie („Rodzaj: … Poziom: 1”).
+    const pod = lista[i + 1];
+    const daneTekst = pod && (pod.znacznik === "h5" || (pod.znacznik === "p" && /^\s*(Rodzaj|Poziom):/i.test(tekst(pod.html)))) ? tekst(pod.html) : "";
+    const dane = daneEmanacji(daneTekst);
+    if (!dane) { uwagi.push(`Emanacja „${t}” (${emocja}): nie znalazłem poziomu pod nagłówkiem`); continue; }
+    const { opis, koniec } = opisDo(lista, i + 2);
+    const gdzie = `Emanacja „${t}” (${emocja})`;
+    for (const u of dane.uwagi) uwagi.push(`${gdzie}: ${u}`);
+    if (czesc && dane.poziom !== czesc) uwagi.push(`${gdzie}: Poziom ${dane.poziom}, a leży w części „Poziom ${czesc}” (plik bierze Poziom z opisu)`);
+    const z = EMOCJE[emocja].z;
+    const wymaga = Object.keys(dane.wymaganaMoc);
+    if (z) {
+      const suma = Object.values(dane.wymaganaMoc).reduce((a, v) => a + v, 0);
+      if (wymaga.length !== 2 || !z.every(k => wymaga.includes(k))) uwagi.push(`${gdzie}: wymagania nie podają obu emocji (${z.join(", ")})`);
+      else if (suma !== dane.poziom) uwagi.push(`${gdzie}: suma wymagań ${suma} (${wymaga.map(k => `${dane.wymaganaMoc[k]} ${k}`).join(", ")}) nie równa się Poziomowi ${dane.poziom}`);
+    } else if (wymaga.length) uwagi.push(`${gdzie}: emocja podstawowa ma wymagania, plik je pomija`);
+    const caly = opis.join("\n");
+    if (!/\*\*Wzmocnienie/i.test(caly)) uwagi.push(`${gdzie}: nie ma „Wzmocnienie:”`);
+    if (!/\*\*(Przesycenie|Podniesienie)/i.test(caly)) uwagi.push(`${gdzie}: nie ma „Przesycenie:” ani „Podniesienie:”`);
+    const naglowek = { typ: "emanacja", nazwa: t };
+    if (dane.rodzajZaklecia) naglowek.rodzajZaklecia = dane.rodzajZaklecia;
+    naglowek.poziom = dane.poziom;
+    if (z && wymaga.length) naglowek.wymaganaMoc = Object.fromEntries(z.filter(k => dane.wymaganaMoc[k]).map(k => [k, dane.wymaganaMoc[k]]));
+    wpisy.push({ typ: "emanacja", nazwa: t, grupa: emocja, plik: `${emocja}/${nazwaPliku(t)}.md`, naglowek, opis });
+    i = koniec - 1;
+  }
+  const pliki = new Map();
+  for (const x of wpisy) {
+    if (pliki.has(x.plik)) uwagi.push(`„${x.nazwa}” i „${pliki.get(x.plik)}” dają ten sam plik ${x.plik}`);
+    pliki.set(x.plik, x.nazwa);
+  }
+  return { wpisy, uwagi };
+}
+
+/**
+ * Tabele Wybuchu Mocy z części „Dzika Magia”: h2 „Wybuch Mocy”, h3 z emocją, h4 „I – Wybuch Ognia”, akapity wyniku.
+ * Tekst słowo w słowo (z literówkami strony).
+ * @param {string} html  cała strona „Postać”
+ * @returns {{wpisy: object[], uwagi: string[]}}
+ */
+export function wyciagnijTabele(html) {
+  const uwagi = [];
+  const lista = bloki(bezStopki(html));
+  const start = lista.findIndex(b => b.znacznik === "h2" && normalizuj(tekstBloku(b)) === "wybuch mocy");
+  if (start < 0) throw new Error("nie ma na stronie nagłówka „Wybuch Mocy” (h2)");
+  const wpisy = [];
+  let tabela = null;
+  for (let i = start + 1; i < lista.length; i++) {
+    const b = lista[i];
+    if (!czyNaglowek(b)) continue;
+    const t = tekstBloku(b);
+    if (/part-title/.test(b.klasy) || b.znacznik === "h2") break;
+    if (b.znacznik === "h3") {
+      const emocja = KLUCZ_EMOCJI[normalizuj(t)];
+      if (!EMOCJE_PODSTAWOWE.includes(emocja)) { uwagi.push(`tabela „${t}”: to nie emocja podstawowa, pomijam`); tabela = null; continue; }
+      tabela = { typ: "tabela", nazwa: `Wybuch Mocy: ${t}`, grupa: emocja, plik: `wybuch-mocy-${nazwaPliku(t)}.md`,
+        naglowek: { typ: "tabela", nazwa: `Wybuch Mocy: ${t}`, emocja }, opis: [], wyniki: 0 };
+      wpisy.push(tabela);
+      continue;
+    }
+    const m = b.znacznik === "h4" && /^([IVX]+)\s*[–-]\s*(.+)$/.exec(t);
+    if (!m || !tabela) continue;
+    const numer = RZYMSKIE[m[1]];
+    if (numer !== tabela.wyniki + 1) uwagi.push(`${tabela.nazwa}: wynik „${t}” ma numer ${numer}, a oczekiwany ${tabela.wyniki + 1}`);
+    tabela.wyniki = numer;
+    const { opis, koniec } = opisDo(lista, i + 1);
+    if (!opis.length) uwagi.push(`${tabela.nazwa}: wynik „${t}” nie ma opisu`);
+    tabela.opis.push(`## ${numer} – ${m[2]}`, ...opis);
+    i = koniec - 1;
+  }
+  for (const x of wpisy) if (x.wyniki !== 6) uwagi.push(`${x.nazwa}: wyników jest ${x.wyniki}, a kość ma 6 ścianek`);
+  return { wpisy, uwagi };
+}
+
 /** Formy magii, które narzędzie umie wyciągnąć: funkcja i katalog w content/ (folder kompendium). */
 export const FORMY = {
   arkana: { wyciagnij: wyciagnijArkana, katalog: "arkana", zrodlo: "Postać, część „Magia Arkanów”" },
-  wiara: { wyciagnij: wyciagnijWiare, katalog: "wiara", zrodlo: "Postać, część „Magia Wiary”" }
+  wiara: { wyciagnij: wyciagnijWiare, katalog: "wiara", zrodlo: "Postać, część „Magia Wiary”" },
+  emanacje: { wyciagnij: wyciagnijEmanacje, katalog: "dzika-magia", zrodlo: "Postać, część „Emanacje”" },
+  tabele: { wyciagnij: wyciagnijTabele, katalog: "tabele", zrodlo: "Postać, część „Dzika Magia”, „Wybuch Mocy”" }
 };
 
 /** Treść pliku: nagłówek (z komentarzem, skąd pochodzi) i opis. */
 export function plikWpisu(x, forma = "arkana") {
   const { naglowek } = x;
   const dump = yaml.dump(naglowek, { lineWidth: -1, quotingType: "\"", noRefs: true });
-  const co = { formula: "Formuła", modlitwa: "Modlitwa", litania: "Litania" }[x.typ] ?? "Słowo Mocy";
-  const opis = [...x.opis, `Źródło: ${x.zrodlo ?? FORMY[forma].zrodlo}.`].join("\n\n");
+  const co = { formula: "Formuła", modlitwa: "Modlitwa", litania: "Litania", emanacja: "Emanacja", tabela: "Tabela" }[x.typ] ?? "Słowo Mocy";
+  const zrodlo = `Źródło: ${x.zrodlo ?? FORMY[forma].zrodlo}.`;
+  // Tabela: tekst po ostatnim wyniku należy do niego, więc źródło idzie na początek (opis tabeli).
+  const opis = (x.typ === "tabela" ? [zrodlo, ...x.opis] : [...x.opis, zrodlo]).join("\n\n");
   const co2 = x.typ === "formula" ? "sprawdź budowę, wymagania i opis"
-    : x.typ === "litania" ? "sprawdź Wezwania i dopisz efekt Doksologii w polu „czasowy”" : "dopisz efekty w polu „czasowy”";
+    : x.typ === "litania" ? "sprawdź Wezwania i dopisz efekt Doksologii w polu „czasowy”"
+      : x.typ === "tabela" ? "sprawdź numery i tekst wyników" : "dopisz efekty w polu „czasowy”";
   return `---\n# ${co} ze strony zasad. Szkielet z narzędzia magia-ze-strony: ${co2}.\n${dump}---\n${opis}\n`;
 }
 
@@ -467,7 +614,8 @@ export function zapisz(wpisy, katalog, forma = "arkana") {
 /** Wpisy pasujące do --grupa (klucz folderu albo nazwa grupy) i --nazwy (bez wielkości liter i polskich znaków). */
 export function wybierz(wpisy, { grupy = [], nazwy = [] } = {}) {
   const g = new Set(grupy.map(nazwaPliku)), n = new Set(nazwy.map(nazwaPliku));
-  const nazwaGrupy = k => GRUPY_SLOW[k]?.nazwaFolderu ?? FOLDERY_WIARY[k]?.nazwaFolderu ?? (k === FOLDER_FORMUL.folder ? FOLDER_FORMUL.nazwaFolderu : k);
+  const nazwaGrupy = k => GRUPY_SLOW[k]?.nazwaFolderu ?? FOLDERY_WIARY[k]?.nazwaFolderu ?? EMOCJE[k]?.nazwaFolderu
+    ?? (k === FOLDER_FORMUL.folder ? FOLDER_FORMUL.nazwaFolderu : k);
   return wpisy.filter(x => (!g.size || g.has(x.grupa) || g.has(nazwaPliku(nazwaGrupy(x.grupa)))) && (!n.size || n.has(nazwaPliku(x.nazwa))));
 }
 
@@ -483,7 +631,7 @@ async function main() {
   if (nieznana || !FORMY[forma] || (!lista && !grupy.length && !nazwy.length)) {
     if (nieznana) console.error(`Nieznana opcja ${nieznana}.`);
     if (!FORMY[forma]) console.error(`Nieznana forma „${forma}”. Narzędzie zna: ${Object.keys(FORMY).join(", ")}.`);
-    console.error("Użycie: npm run magia-ze-strony -- [--forma arkana|wiara] [--plik strona.html] [--cel katalog] (--lista | --grupa <klucz> | --nazwy \"A,B\")");
+    console.error("Użycie: npm run magia-ze-strony -- [--forma arkana|wiara|emanacje|tabele] [--plik strona.html] [--cel katalog] (--lista | --grupa <klucz> | --nazwy \"A,B\")");
     process.exit(1);
   }
   const plik = wartosc("--plik");

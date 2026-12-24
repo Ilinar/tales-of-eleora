@@ -15,7 +15,7 @@ import {
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
   LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY,
-  CELE_OBSZAROW, SILA_UNIERUCHOMIENIA
+  CELE_OBSZAROW, SILA_UNIERUCHOMIENIA, EMOCJE, EMOCJE_PODSTAWOWE, SYSTEM_ID
 } from "../module/config.mjs";
 import { parsujBudowe } from "../module/rules/arkana.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
@@ -82,6 +82,15 @@ export const POLA = {
     czasowy: { typ: "czasowy", koniec: domyslnyKoniec("modlitwa") }
   },
   litania: { poziom: liczba, wezwania: { typ: "nazwy", wymagane: true }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("litania") } },
+  // Dzika Magia: plik leży w content/dzika-magia/<emocja>/ (config.EMOCJE); emocję bierze budowanie z folderu.
+  // `wymaganaMoc`: tylko przy emocji złożonej, punkty obu jej emocji, np. { smutek: 1, gniew: 1 }.
+  emanacja: {
+    rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, wymagania: tekst,
+    wymaganaMoc: { typ: "wymaganaMoc" }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("emanacja") }
+  },
+  // Tabela losowania (RollTable, content/tabele/): wyniki to nagłówki „## 1 – Nazwa” z tekstem pod spodem.
+  // `formula`: rzut („” = 1k<liczba wyników>); `emocja`: tabela Wybuchu Mocy tej emocji (rules/emocje.mjs).
+  tabela: { formula: tekst, emocja: { typ: "wybor", opcje: EMOCJE_PODSTAWOWE, pusty: true } },
   dziennik: {},
   bestia: {} // pola bestii sprawdza dokumentBestii() niżej
 };
@@ -149,6 +158,17 @@ function sprawdzPole(klucz, def, wartosc) {
     }
     case "czasowy": return sprawdzCzasowy(wartosc, def);
     case "wybuch": return sprawdzWybuch(wartosc);
+    case "wymaganaMoc": {
+      // „wymaganaMoc: { smutek: 1, gniew: 1 }” → wszystkie cztery emocje podstawowe, brakujące = 0
+      if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error(`pole „${klucz}” zapisz w nawiasach { }, np. { smutek: 1, gniew: 1 }`);
+      const zle = Object.keys(wartosc).find(k => !EMOCJE_PODSTAWOWE.includes(k));
+      if (zle) throw new Error(`${klucz}: nieznana emocja „${zle}”. Dozwolone: ${EMOCJE_PODSTAWOWE.join(", ")}`);
+      return Object.fromEntries(EMOCJE_PODSTAWOWE.map(k => {
+        const v = wartosc[k] ?? 0;
+        if (!Number.isInteger(v) || v < 0) throw new Error(`${klucz}.${k} musi być liczbą całkowitą od 0 (jest: ${JSON.stringify(v)})`);
+        return [k, v];
+      }));
+    }
     case "czasowePoziomow": return sprawdzCzasowePoziomow(wartosc);
     case "skryptyPoziomow": return sprawdzWpisyPoziomow(wartosc, WPISY_POZIOMOW.skrypty);
     case "warunkiPoziomow": return sprawdzWpisyPoziomow(wartosc, WPISY_POZIOMOW.warunki);
@@ -895,6 +915,71 @@ function miejsceWWierze(sciezka, typ) {
   return typ === "litania" ? { rodzajLitanii: folder.rodzaj } : { rodzajModlitwy: folder.rodzaj };
 }
 
+/**
+ * Emanacja: plik musi leżeć w content/dzika-magia/<emocja>/ (config.EMOCJE). Zwraca pole `emocja` do system.
+ */
+function miejsceWDzikiejMagii(sciezka) {
+  const czesci = sciezka.replace(/\\/g, "/").split("/");
+  const emocja = czesci[0] === "dzika-magia" && czesci.length === 3 ? czesci[1] : null;
+  if (!EMOCJE[emocja]) throw new Error(`Emanacja musi leżeć w folderze emocji: content/dzika-magia/<emocja>/. Emocje: ${Object.keys(EMOCJE).join(", ")}`);
+  return { emocja };
+}
+
+/** Emanacja złożona wymaga punktów obu swoich emocji (`wymaganaMoc`), podstawowa żadnych. */
+function sprawdzWymaganaMoc(system) {
+  const wymaga = Object.entries(system.wymaganaMoc ?? {}).filter(([, v]) => v > 0).map(([k]) => k);
+  const z = EMOCJE[system.emocja].z;
+  if (!z) {
+    if (wymaga.length) throw new Error(`Emanacja emocji podstawowej (${system.emocja}) wymaga Mocy równej poziomowi: usuń „wymaganaMoc”`);
+    return;
+  }
+  if (wymaga.length !== 2 || !z.every(k => wymaga.includes(k))) {
+    throw new Error(`Emanacja emocji „${system.emocja}” potrzebuje „wymaganaMoc” z obiema jej emocjami, np. { ${z[0]}: 1, ${z[1]}: 1 }`);
+  }
+}
+
+const WYNIK_TABELI = /^##\s+(\d+)(?:\s*[–—-]\s*(\d+))?\s*[–—.-]\s*(.+)$/;
+
+/**
+ * Tabela losowania: tekst przed pierwszym wynikiem to opis, każdy wynik to nagłówek „## 1 – Nazwa” (albo „## 1–2 –
+ * Nazwa” dla kilku wyników kości) z tekstem pod spodem. Zwraca RollTable z wynikami tekstowymi.
+ */
+function dokumentTabeli(_id, nazwa, img, reszta, opis) {
+  const flagi = {};
+  for (const [k, v] of Object.entries(reszta)) {
+    const def = POLA.tabela[k];
+    if (!def) throw new Error(`nieznane pole „${k}” dla typu „tabela”. Dozwolone: ${Object.keys(POLA.tabela).join(", ")}`);
+    flagi[k] = sprawdzPole(k, def, v);
+  }
+  const wstep = [];
+  const wyniki = [];
+  for (const linia of opis.replace(/\r\n/g, "\n").split("\n")) {
+    const m = WYNIK_TABELI.exec(linia.trim());
+    if (m) wyniki.push({ od: Number(m[1]), do: Number(m[2] ?? m[1]), nazwa: m[3].trim(), linie: [] });
+    else if (/^##\s/.test(linia.trim())) throw new Error(`nagłówek „${linia.trim()}” to nie wynik tabeli. Wzór: „## 1 – Nazwa” albo „## 1–2 – Nazwa”`);
+    else (wyniki.at(-1)?.linie ?? wstep).push(linia);
+  }
+  if (!wyniki.length) throw new Error("tabela nie ma wyników: każdy wynik zacznij nagłówkiem „## 1 – Nazwa”");
+  let nastepny = 1;
+  for (const w of wyniki) {
+    if (w.od !== nastepny || w.do < w.od) throw new Error(`wynik „${w.nazwa}”: oczekiwany numer ${nastepny}, a jest ${w.od}${w.do !== w.od ? `–${w.do}` : ""}. Wyniki numeruj po kolei od 1`);
+    nastepny = w.do + 1;
+  }
+  const formula = flagi.formula || `1d${nastepny - 1}`;
+  return {
+    _id, _key: `!tables!${_id}`, name: nazwa, img: img ?? "icons/svg/d20-grey.svg", description: markdown(wstep.join("\n")),
+    formula, replacement: true, displayRoll: true,
+    flags: flagi.emocja ? { [SYSTEM_ID]: { emocja: flagi.emocja } } : {},
+    results: wyniki.map(w => {
+      const rid = id(`${_id}-${w.od}`);
+      return {
+        _id: rid, _key: `!tables.results!${_id}.${rid}`, type: "text", name: w.nazwa, img: "icons/svg/d20-black.svg",
+        description: markdown(w.linie.join("\n")), weight: w.do - w.od + 1, range: [w.od, w.do], drawn: false
+      };
+    })
+  };
+}
+
 export function dokument(sciezka, { naglowek, opis }) {
   const { typ, nazwa, img, ...reszta } = naglowek;
   if (!typ || !Object.hasOwn(POLA, typ)) throw new Error(`pole „typ” musi być jednym z: ${Object.keys(POLA).join(", ")}`);
@@ -903,6 +988,7 @@ export function dokument(sciezka, { naglowek, opis }) {
   const html = markdown(opis);
 
   if (typ === "bestia") return dokumentBestii(_id, nazwa, img, reszta, html);
+  if (typ === "tabela") return dokumentTabeli(_id, nazwa, img, reszta, opis);
 
   if (typ === "dziennik") {
     const pid = id(_id + "-strona");
@@ -924,6 +1010,7 @@ export function dokument(sciezka, { naglowek, opis }) {
   if (typ === "plemie") Object.assign(system, podzielPlemie(opis));
   if (typ === "slowo" || typ === "formula") Object.assign(system, miejsceWArkanach(sciezka, typ));
   if (typ === "modlitwa" || typ === "litania") Object.assign(system, miejsceWWierze(sciezka, typ));
+  if (typ === "emanacja") Object.assign(system, miejsceWDzikiejMagii(sciezka));
   for (const [k, v] of Object.entries(reszta)) {
     const def = POLA[typ][k];
     if (!def) throw new Error(`nieznane pole „${k}” dla typu „${typ}”. Dozwolone: ${Object.keys(POLA[typ]).join(", ")}`);
@@ -933,6 +1020,7 @@ export function dokument(sciezka, { naglowek, opis }) {
     if (def.wymagane && !system[k]) throw new Error(`brak pola „${k}”`);
   }
   if (typ === "litania" && !system.wezwania.filter(Boolean).length) throw new Error("pole „wezwania” nie może być puste: podaj nazwy Wezwań po kolei, np. [Ukazujący Prawdę, Pokonujący Przeszkody, Bieżący Wśród Błękitu]");
+  if (typ === "emanacja") sprawdzWymaganaMoc(system);
   if (typ === "archetyp" || typ === "typ") efektyDoPoziomow(system);
   if (typ === "plemie") efektyDoOpcji(system);
   for (const w of system.wyborEkwipunku ?? []) {

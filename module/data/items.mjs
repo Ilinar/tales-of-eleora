@@ -290,6 +290,27 @@ export class LitaniaData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/**
+ * Emanacja (Dzika Magia, docs/MAGIA-PROJEKT.md). `emocja`: klucz z config.EMOCJE (budowanie bierze go z podfolderu
+ * content/dzika-magia); `wymaganaMoc`: przy emocji złożonej ile punktów Mocy każdej z dwóch emocji trzeba skupić
+ * (przy podstawowej same zera, wymaga Mocy równej poziomowi). `przypisanyPoziom`: poziom, który postać przypisała
+ * Emanacji (0 = jej własny); różnica z `poziom` to Wzmocnienia (rules/emocje.mjs). `czasowy`: efekt nakładany po
+ * udanym Wyładowaniu, część z `rosnie` rośnie z Wzmocnieniami.
+ */
+export class EmanacjaData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), emocja: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
+      wymaganaMoc: new f.SchemaField({
+        gniew: liczba(0, { min: 0 }), smutek: liczba(0, { min: 0 }),
+        strach: liczba(0, { min: 0 }), radosc: liczba(0, { min: 0 })
+      }),
+      poziom: liczba(1, { min: 0 }), przypisanyPoziom: liczba(0, { min: 0 }),
+      czasowy: czasowy("emanacja")
+    };
+  }
+}
+
 /** Receptura alchemiczna (karta Roll20: sekcja Alchemia). `ilosc`: ile sztuk postać ma przy sobie. */
 export class RecepturaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {

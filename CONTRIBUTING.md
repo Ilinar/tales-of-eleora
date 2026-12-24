@@ -94,6 +94,8 @@ Otrzymujesz 1 punkt Pancerza.
 | `zaklecia/` | `zaklecie` | zaklęcia (folder na razie pusty) |
 | `receptury/<rodzaj>/` | `receptura` | receptury alchemiczne, podfolder na rodzaj (`mikstury`, `masci`, `oliwy`, `trucizny`, `pyly`, `petardy`, `zastrzyki`, `race`, `inne`) |
 | `okrzyki/` | `okrzyk` | okrzyki |
+| `dzika-magia/<emocja>/` | `emanacja` | Emanacje Dzikiej Magii, podfolder na emocję (`gniew`, `smutek`, `strach`, `radosc`, `wstret`, `zwatpienie`, `oddanie`, `entuzjazm`) |
+| `tabele/` | `tabela` | tabele losowania, np. Wybuch Mocy (kompendium „Tabele losowania”) |
 | `akcje/` | `akcja` | podstawowe akcje i reakcje z zasad (lista na zakładce Bitwa) |
 | `bestiariusz/` | `bestia` | bestie z Księgi Bestii (wzór: `wilk.md`, z komentarzami) |
 | `zasady/` | `dziennik` | strony zasad (tylko `nazwa` i opis) |
@@ -297,6 +299,64 @@ Dotknięci Doksologią są niewrażliwi na Trudny Teren
 Szkielety ze strony zasad tworzy `npm run magia-ze-strony -- --forma wiara --lista` (lista z uwagami, np. o Litanii
 bez nazwy), `--grupa <folder>` albo `--nazwy "Płynący Powoli"`. Narzędzie nie nadpisuje istniejących plików.
 W szkielecie sprawdź opis i Wezwania, potem dopisz `czasowy`.
+
+### Dzika Magia: Emanacja (`emanacja`)
+Każda Emanacja to osobny plik w `content/dzika-magia/<emocja>/`. **Folder decyduje o emocji**, więc w pliku nie ma
+pola `emocja`. Gracz dodaje Emanacje na kartę z kompendium „Dzika Magia” i przypisuje każdą do poziomu Mocy
+w sekcji Dzika Magia w panelu Magia. Przy Wyładowaniu karta podpowiada Emanacje, które pasują do skupionej Mocy,
+a po udanym czat pokazuje kartę z liczbą Wzmocnień i przyciskiem „Nałóż”.
+
+Pola:
+- `poziom`: Poziom ze strony. Przypisanie do wyższego poziomu Mocy wybiera gracz na karcie; różnica to Wzmocnienia;
+- `rodzajZaklecia`: jak w Słowie Mocy (`wplywu`, `umyslu`, `destrukcji`…); pomiń, gdy strona go nie podaje;
+- `wymaganaMoc`: tylko przy emocji złożonej (Wstręt, Zwątpienie, Oddanie, Entuzjazm) i wtedy wymagane: ile Mocy
+  musi mieć każda z jej dwóch emocji, np. `{ gniew: 1, smutek: 1 }` przy Wstręcie. Emocja podstawowa tego pola nie ma;
+- `wymagania`: inne wymagania tekstem;
+- `czasowy`: efekt nakładany przyciskiem „Nałóż”, jak przy Słowie Mocy. Bez `koniec` efekt trwa do następnej tury
+  rzucającego. Część z `rosnie: true` rośnie za każde Wzmocnienie.
+
+```markdown
+---
+typ: emanacja
+nazwa: Izolacja
+rodzajZaklecia: umyslu
+poziom: 2
+wymaganaMoc:
+  gniew: 1
+  smutek: 1
+---
+Rzucając to zaklęcie wybierz jedną postać…
+```
+
+Wzory: `dzika-magia/gniew/ogien.md` (stan rosnący z Wzmocnieniami), `dzika-magia/gniew/lanca-gniewu.md`
+(obrażenia) i `dzika-magia/wstret/izolacja.md` (emocja złożona). Szkielety ze strony zasad tworzy
+`npm run magia-ze-strony -- --forma emanacje --lista` (lista z uwagami, np. o poziomie innym niż część strony albo
+o sumie wymagań innej niż Poziom), `--grupa gniew` albo `--nazwy "Ogień"`.
+
+### Tabela losowania (`tabela`)
+Plik w `content/tabele/` staje się tabelą losowania w Foundry. Tekst przed pierwszym wynikiem to opis tabeli. Każdy
+wynik zaczyna się nagłówkiem `## numer – nazwa` (kilka wyników kości: `## 2–3 – nazwa`), a tekst pod nim to treść
+wyniku. Wyniki numeruj po kolei od 1.
+
+Pola:
+- `formula`: kość, np. `1d6`; pomiń, a system weźmie kość od 1 do ostatniego numeru;
+- `emocja`: przy tabeli Wybuchu Mocy emocja podstawowa (`gniew`, `smutek`, `strach`, `radosc`). Po niej przycisk
+  na karcie czatu znajduje tabelę, więc każda emocja ma dokładnie jedną.
+
+```markdown
+---
+typ: tabela
+nazwa: "Wybuch Mocy: Gniew"
+emocja: gniew
+---
+Źródło: Postać, część „Dzika Magia”, „Wybuch Mocy”.
+
+## 1 – Wybuch Ognia
+
+Tekst wyniku…
+```
+
+Tabele Wybuchu Mocy ze strony tworzy `npm run magia-ze-strony -- --forma tabele`.
 
 ### Receptura (`receptura`)
 `rodzaj` (mikstura, masc, oliwa, trucizna, pyl, zastrzyk, petarda, raca, inne), `poziom`, `zatrucie`, `ilosc`
@@ -1125,6 +1185,8 @@ liczbie jest komentarz, co znaczy. Zmienia się tylko wartość po dwukropku, a 
 | `arkana.obrazeniaZaBrak` | obrażenia za każdy brakujący sukces nieudanego Słowa Mocy | 1 | |
 | `arkana.zerwanie` | skutek Zerwania Arkanów: `obrazenia`, `typ`, `nieuniknione` | 3 nieuniknione Fizyczne | |
 | `wiara.zerwanie` | skutek Świętokradztwa: `stan` i `poziom` | 1 poziom Zmęczenia | |
+| `emocje.przesyceniaNaWzmocnienie` | ile Przesyceń Wyładowania daje jedno Wzmocnienie z Dziką Emanacją | 3 | |
+| `emocje.rozladowanie` | najwięcej punktów Mocy jednego Rozładowania bez Upustu Emocji i Potężnego Rozładowania | 2 | |
 
 Zaklęcie trwa od pierwszej Inkantacji do końca albo Zerwania. Zerwanie przychodzi, gdy Koncentracja spadnie poniżej 0,
 gdy postać zacznie inne zaklęcie, po nieudanej Inkantacji Wiary albo Dzikiej Magii i po kliknięciu „Zerwij” na karcie.

@@ -9,6 +9,19 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Magia
 
+- **Dzika Magia, czas Emanacji**: efekt do następnej tury rzucającego. Inna możliwość: do końca tury celu. Zmiana:
+  `domyslnyKoniec` w `module/rules/efekty-czasowe.mjs`.
+- **Skupienie i Wyładowanie** kosztują Akcję albo Reakcję i obniżają Koncentrację o 1, jak inne Inkantacje. Skupienie
+  z 0 sukcesów nie zaczyna zaklęcia. Inna możliwość: Skupienie bez spadku Koncentracji. Zmiana: `zaplac`
+  w `module/walka/emocje.mjs`.
+- **Nieudane Wyładowanie**: Zerwanie i osobny Wybuch Mocy dla każdej skupionej emocji; nieudana Emanacja złożona daje
+  jeden Wybuch z sumą Mocy, a gracz wybiera tabelę jednej z emocji. Wyładowanie bez pasującej Emanacji pyta
+  o potwierdzenie i zrywa zaklęcie bez testu. Zmiana: `wybuchyPoZerwaniu` w `module/rules/emocje.mjs`.
+- **Dzika Emanacja** (Przesycenia na Wzmocnienia, 3 za 1) to podpowiedź na karcie; „Ile razy” poprawia gracz. Inna
+  możliwość: drugi przycisk „Nałóż” z przeliczeniem. Zmiana: `wyladowanieMocy`, liczba
+  w `MAGIA.emocje.przesyceniaNaWzmocnienie`.
+- **Przypisany poziom Emanacji**: od poziomu Emanacji do puli Intuicji, najwyżej 6. Zmiana: `poziomyPrzypisania`.
+- **Tabele Wybuchu Mocy** są w kompendium „Tabele losowania” w module z treścią; każdy wynik to nagłówek `## N – Nazwa`.
 - **Wezwania i Doksologie ze stanami** mają stan bez limitu tur (kończy się według zasad stanu); efekty premii trwają
   do następnej tury rzucającego. Nazwy robocze Litanii bez nazwy i z powtórzoną nazwą są w dopiskach „W Foundry”.
   Zmiana: pliki `content/wiara/`.

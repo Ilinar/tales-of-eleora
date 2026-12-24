@@ -13,6 +13,7 @@ import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } fr
 import { rzutZaklecia, rzutOkrzyku, zerwijZaklecie, koniecZaklecia } from "../walka/magia.mjs";
 import { inkantujSlowo, zacznijFormule, zakonczFormule, daneSekcjiArkanow } from "../walka/arkana.mjs";
 import { inkantujModlitwe, doksologia, wywolanie, daneSekcjiWiary, maWiare } from "../walka/wiara.mjs";
+import { skupienieMocy, wyladowanieMocy, rozladowanieMocy, oczyszczenie, wybuchReczny, daneSekcjiEmocji, maEmocje } from "../walka/emocje.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
 import { PIESCI, bronieDoAtaku, poPrzeladowaniu } from "../rules/bron.mjs";
@@ -96,6 +97,11 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       inkantujModlitwe: ArkuszPostaci.#inkantujModlitwe,
       doksologia: ArkuszPostaci.#doksologia,
       wywolanie: ArkuszPostaci.#wywolanie,
+      skupienie: ArkuszPostaci.#skupienie,
+      wyladowanie: ArkuszPostaci.#wyladowanie,
+      rozladowanie: ArkuszPostaci.#rozladowanie,
+      oczyszczenie: ArkuszPostaci.#oczyszczenie,
+      wybuchMocy: ArkuszPostaci.#wybuchMocy,
       rzutOkrzyku: ArkuszPostaci.#rzutOkrzyku,
       rzucPreparat: ArkuszPostaci.#rzucPreparat,
       atak: ArkuszPostaci.#atak,
@@ -236,6 +242,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       || archetypyPostaci(aktor).some(w => FORMY_MAGII.arkana.archetypy.includes(w.archetyp?.name)) ? daneSekcjiArkanow(aktor) : null;
     // Sekcja Wiary: dla Kapłana i Guślarza albo postaci, która ma modlitwę lub litanię.
     const wiara = maWiare(aktor) ? daneSekcjiWiary(aktor) : null;
+    // Sekcja Dzikiej Magii: dla Czarownika albo postaci, która ma Emanację.
+    const emocje = maEmocje(aktor) ? daneSekcjiEmocji(aktor) : null;
     const receptury = Object.entries(RODZAJE_RECEPTUR)
       .map(([k, r]) => ({ nazwa: L(r.etykieta), rzut: PREPARATY_DO_RZUTU.includes(k), lista: typ("receptura").filter(i => (RODZAJE_RECEPTUR[i.system.rodzaj] ? i.system.rodzaj : "inne") === k) }))
       .filter(g => g.lista.length);
@@ -271,7 +279,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     // Wybrany panel: najpierw stan arkusza (obserwator), potem flaga postaci.
     let panelWalki = this.#panel ?? aktor.getFlag(SYSTEM_ID, "panelWalki");
     if (!PANELE_WALKI[panelWalki]) panelWalki = "ataki";
-    const liczby = { ataki: bronieZalozone.length + (bezBroni ? 1 : 0), magia: typ("zaklecie").length + typ("slowo").length + typ("formula").length + typ("modlitwa").length + typ("litania").length, alchemia: typ("receptura").length, okrzyki: okrzyki.length };
+    const liczby = { ataki: bronieZalozone.length + (bezBroni ? 1 : 0), magia: typ("zaklecie").length + typ("slowo").length + typ("formula").length + typ("modlitwa").length + typ("litania").length + typ("emanacja").length, alchemia: typ("receptura").length, okrzyki: okrzyki.length };
     const panele = Object.entries(PANELE_WALKI).map(([klucz, etykieta]) => ({ klucz, nazwa: L(etykieta), liczba: liczby[klucz], aktywny: klucz === panelWalki }));
 
     const zZasad = pole => s.schema.getField(pole).getInitialValue({});
@@ -309,7 +317,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       // Na zakładce Postać tylko w trakcie tworzenia; postać z PD z sesji jest już w grze.
       kreatorNaPostaci: this.isEditable && !s.tworzenie.zakonczone && s.pd.zdobyte <= 0,
       atrybuty, bronie, bronieZalozone, bezBroni,
-      brakZalozonej: zwykleBronie.length > 0 && !zwykleBronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, stanyAktywne, stanyPozostale, zaklecia, trwaZaklecie, arkana, wiara, sekcjeMagii: !!(arkana || wiara), receptury,
+      brakZalozonej: zwykleBronie.length > 0 && !zwykleBronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, stanyAktywne, stanyPozostale, zaklecia, trwaZaklecie, arkana, wiara, emocje, sekcjeMagii: !!(arkana || wiara || emocje), receptury,
       okrzyki,
       opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },
       ...this.#listaZdolnosci(items),
@@ -593,6 +601,31 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** „Wywołanie” (A albo R) w sekcji Wiary: Guślarz zamyka Litanię, ponawiając każde Wezwanie bez Wzmocnień. */
   static #wywolanie(ev, el) {
     return wywolanie(this.document, { szybki: ev.shiftKey, koszt: el.dataset.koszt === "reakcja" ? "reakcja" : "akcja" });
+  }
+
+  /** A albo R przy emocji w sekcji Dzikiej Magii: Skupienie Mocy (walka/emocje.mjs → skupienieMocy). */
+  static #skupienie(ev, el) {
+    return skupienieMocy(this.document, el.dataset.emocja, { szybki: ev.shiftKey, koszt: el.dataset.koszt === "reakcja" ? "reakcja" : "akcja" });
+  }
+
+  /** „Wyładowanie” (A albo R): wybór pasującej Emanacji i test przeciw Trudności równej skupionej Mocy. */
+  static #wyladowanie(ev, el) {
+    return wyladowanieMocy(this.document, { szybki: ev.shiftKey, koszt: el.dataset.koszt === "reakcja" ? "reakcja" : "akcja" });
+  }
+
+  /** „Rozładowanie” (reakcja Czarownika): zdejmuje punkty Mocy jednej emocji. */
+  static #rozladowanie() {
+    return rozladowanieMocy(this.document);
+  }
+
+  /** „Oczyszczenie” (reakcja Czarownika): Moc wybranej emocji wraca do 0. */
+  static #oczyszczenie() {
+    return oczyszczenie(this.document);
+  }
+
+  /** „Wybuch Mocy”: ręczny rzut na tabelę Wybuchu wybranej emocji. */
+  static #wybuchMocy() {
+    return wybuchReczny(this.document);
   }
 
   /** „Rzuć” przy Oliwie, Pyle i Petardzie w panelu Alchemii (walka/preparaty.mjs → rzucPreparat). */

@@ -20,6 +20,7 @@ import { wierszePuliZAtutow, puleAtrybutow, puleIPoziomy, wierszeTrudnosciZAtuto
 import {
   trudnoscZaklecia, poTurzeMagii, poInkantacji, zmianyKoncaZaklecia, formaZTypuMagii, skutekZerwania, skutekNieudanej
 } from "../rules/magia.mjs";
+import { wybuchyPoZerwaniu } from "../rules/emocje.mjs";
 import { daneNakladania, zadajObrazeniaEfektu } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "../czat/socket.mjs";
@@ -141,23 +142,30 @@ function formaSkutku(aktor, inkantacja) {
  * „Zerwij”, koniec tury przy Koncentracji poniżej 0, nowa Inkantacja innego zaklęcia i nieudana Inkantacja Wiary albo
  * Dzikiej Magii. Kolejne formy (zła kolejność słów, nowa Inwokacja) wołają je z własnym powodem.
  * @param {Actor} aktor
- * @param {"reczne"|"koncentracja"|"nowe"|"nieudana"|"kolejnosc"} powod
- * @param {{forma?: string}} [o]  forma skutku, gdy nie wynika ze stanu (nieudana Inkantacja bez trwającego zaklęcia)
+ * Przy Dzikiej Magii karta ma przyciski „Rzuć na Wybuch Mocy” (walka/emocje.mjs → podepnijWybuchMocy): po jednym dla
+ * każdej skupionej emocji, a dla Emanacji złożonej, która się nie udała, jeden z wyborem tabeli (rules/emocje.mjs →
+ * wybuchyPoZerwaniu).
+ * @param {"reczne"|"koncentracja"|"nowe"|"nieudana"|"kolejnosc"|"brakEmanacji"} powod
+ * @param {{forma?: string, emanacja?: {emocja: string}|null}} [o]  forma skutku, gdy nie wynika ze stanu (nieudana
+ *   Inkantacja bez trwającego zaklęcia); emanacja: Emanacja z nieudanego Wyładowania
  */
-export async function zerwijZaklecie(aktor, powod = "reczne", { forma = null } = {}) {
+export async function zerwijZaklecie(aktor, powod = "reczne", { forma = null, emanacja = null } = {}) {
   const m = aktor.system.magia;
   if (!m) return null;
   const ink = m.inkantacja ?? {};
   const doSkutku = forma ?? formaSkutku(aktor, ink);
-  // Moc emocji przed wyzerowaniem: Wybuch Mocy dla każdej skupionej emocji (partia 5.4a).
+  // Moc emocji przed wyzerowaniem: Wybuch Mocy dla każdej skupionej emocji.
   const emocje = { ...(m.emocje ?? {}) };
   await aktor.update(zmianyKoncaZaklecia(ink.forma || doSkutku));
   const skutek = skutekZerwania(doSkutku);
   const nazwa = ink.nazwa || L("EL.Magia.zaklecie");
   const tekst = [`<p>${F("EL.Magia.zerwanieCzat", { nazwa: esc(aktor.name), zaklecie: esc(nazwa) })} ${esc(L(`EL.Magia.powod.${powod}`))}</p>`];
-  if (skutek?.wybuch) tekst.push(`<p>${esc(L("EL.Magia.skutekWybuch"))}</p>`);
-  return naCzat(tekst.join(""), { aktor,
-    flagi: skutek && (skutek.obrazenia || skutek.stan) ? { skutekMagii: { aktor: aktor.uuid, obrazenia: skutek.obrazenia, stan: skutek.stan, ...(skutek.wybuch ? { wybuch: true, emocje } : {}) } } : {} });
+  const wybuchy = skutek?.wybuch ? wybuchyPoZerwaniu(emocje, { emanacja }) : [];
+  if (wybuchy.length) tekst.push(`<p>${esc(L("EL.Magia.skutekWybuch"))}</p>`);
+  const flagi = {};
+  if (skutek && (skutek.obrazenia || skutek.stan)) flagi.skutekMagii = { aktor: aktor.uuid, obrazenia: skutek.obrazenia, stan: skutek.stan };
+  if (wybuchy.length) flagi.wybuchMocy = { aktor: aktor.uuid, wybuchy };
+  return naCzat(tekst.join(""), { aktor, flagi });
 }
 
 /**

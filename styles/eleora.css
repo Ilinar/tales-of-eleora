@@ -162,6 +162,18 @@
 .eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .wiara .wezwania-litanii li { border-color: var(--el-szary); color: var(--el-szary); }
 .eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .wiara .wezwania-litanii li.padlo { border-color: var(--el-akcent); color: var(--el-akcent); }
 .eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .wiara .litanie li.pasuje { border-left: 3px solid var(--el-akcent); }
+/* Dzika Magia: Moc czterech emocji ze Skupieniem, przyciski Wyładowania i reakcji, Lista Emanacji. */
+.eleora .emocje .moc-emocji { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3rem 0.8rem; margin: 0.3rem 0; }
+.eleora .emocje .emocja { display: flex; align-items: center; gap: 0.3rem; }
+.eleora .emocje .emocja label { flex: 1; }
+.eleora .emocje .emocja input { flex: 0 0 3rem; width: 3rem; text-align: center; }
+.eleora .emocje :is(.emocja, .przyciski-emocji) .akcja-reakcja { display: inline-flex; flex: 0 0 auto; gap: 0.25rem; }
+.eleora .emocje :is(.emocja, .przyciski-emocji) button { flex: 0 0 auto; width: auto; min-height: 20px; line-height: 1.5; padding: 0 0.5rem; white-space: nowrap; }
+.eleora .emocje .przyciski-emocji { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; }
+.eleora .emocje h5 { margin: 0.3rem 0 0.1rem; font-size: 0.85em; }
+.eleora .emocje .emanacje select.przypisany { flex: 0 0 3.2rem; width: 3.2rem; height: 1.4rem; }
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .emocje h5 { color: var(--el-szary); }
+.eleora:is(.arkusz-postaci, .arkusz-przedmiotu) .emocje .emanacje li.pasuje { border-left: 3px solid var(--el-akcent); font-weight: bold; }
 
 /* Zakładka Ustawienia: domyślne modyfikatory */
 .eleora .siatka-ustawien { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.25rem 1rem; }

@@ -1,0 +1,395 @@
+/**
+ * Dzika Magia w Foundry (docs/MAGIA-PROJEKT.md, część 2 „Dzika Magia i Emanacje”): Skupienie, Wyładowanie,
+ * Rozładowanie, Oczyszczenie i Wybuch Mocy. Zasady (Moc emocji, pasujące Emanacje, Trudność, Wzmocnienia,
+ * Przesycenia, Wybuchy po Zerwaniu, limit Rozładowania) są w rules/emocje.mjs; wspólny stan Inkantacji, koszt,
+ * Zerwanie i koniec zaklęcia w walka/magia.mjs.
+ *
+ * Przebieg: A/R przy emocji to Skupienie (test Magii bez Trudności, sukcesy dochodzą do Mocy emocji). A/R przy
+ * „Wyładowanie” wybiera Emanację spośród pasujących do Mocy i robi test przeciw Trudności równej tej Mocy. Udane:
+ * karta z „Nałóż” (Ile razy = Wzmocnienia), Przesycenia z przebić, wyładowane emocje wracają do 0. Porażka albo brak
+ * pasującej Emanacji: Zerwanie, a karta Zerwania ma „Rzuć na Wybuch Mocy” dla każdej skupionej emocji. Zaklęcie trwa,
+ * dopóki którakolwiek emocja ma Moc.
+ */
+import { MAGIA, FORMY_MAGII, EMOCJE, EMOCJE_PODSTAWOWE, ZDOLNOSCI_EMOCJI, SYSTEM_ID } from "../config.mjs";
+import { przeprowadzTest } from "./testy.mjs";
+import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji } from "./magia.mjs";
+import { poInkantacji } from "../rules/magia.mjs";
+import {
+  mocEmocji, czySkupiona, skupienie, inneSkupione, poziomPrzypisany, poziomyPrzypisania, pasujeEmanacja,
+  pasujaceEmanacje, trudnoscWyladowania, wyladowanie, wzmocnieniaEmanacji, emocjePoWyladowaniu, limitRozladowania, rozladuj,
+  czyZlozona
+} from "../rules/emocje.mjs";
+import { normalizuj } from "../rules/arkana.mjs";
+import { archetypyPostaci } from "../postac/rozwoj.mjs";
+import { daneNakladania } from "./efekty-czasowe.mjs";
+import { naCzat } from "../czat/wiadomosci.mjs";
+import { kompendium } from "../kompendia.mjs";
+import { wykonaj, zarejestruj, uprawniony } from "../czat/socket.mjs";
+
+const L = k => game.i18n.localize(k);
+const F = (k, d) => game.i18n.format(k, d);
+const esc = t => foundry.utils.escapeHTML(String(t ?? ""));
+const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
+const nazwaEmocji = k => L(`EL.Emocje.${k}`);
+
+/** Czy postać ma zdolność (archetypu, typu albo atut) o tej nazwie. */
+export function maZdolnosc(aktor, nazwa) {
+  const szukana = normalizuj(nazwa);
+  return aktor.items.some(i => ["zdolnosc", "cecha"].includes(i.type) && normalizuj(i.name) === szukana);
+}
+
+/** Nazwy zdolności i atutów postaci (limit Rozładowania). */
+const nazwyZdolnosci = aktor => aktor.items.filter(i => ["zdolnosc", "cecha"].includes(i.type)).map(i => i.name);
+
+/** Inne trwające zaklęcie (Arkana, Wiara, proste), które Inkantacja Dzikiej Magii zerwie. */
+function inneZaklecie(aktor) {
+  const ink = aktor.system.magia?.inkantacja;
+  return ink?.forma && ink.forma !== "emocje" ? (ink.nazwa || L("EL.Magia.zaklecie")) : "";
+}
+
+/** Emanacja jako dane do zasad (rules/emocje.mjs). */
+const daneEmanacji = i => ({
+  id: i.id, emocja: i.system.emocja, poziom: i.system.poziom, przypisanyPoziom: i.system.przypisanyPoziom,
+  wymaganaMoc: i.system.wymaganaMoc
+});
+
+/**
+ * Koszt Inkantacji Dzikiej Magii po rzucie: Zerwanie innego zaklęcia (gdy trwało), −1 Akcji albo Reakcji i −1
+ * Koncentracji (poza Magicznymi Gestami i „Zachowaj Koncentrację”).
+ */
+async function zaplac(aktor, { koszt, zachowaj = false, gesty = false, inne = "" }) {
+  if (inne) await zerwijZaklecie(aktor, "nowe");
+  const s = aktor.system;
+  const zmiany = { ...kosztInkantacji(s, koszt) };
+  if (gesty) zmiany["system.magia.gestyGotowe"] = false;
+  else if (!zachowaj) zmiany["system.magia.koncentracjaMod"] = s.magia.koncentracjaMod - MAGIA.spadekZaInkantacje;
+  await aktor.update(zmiany);
+}
+
+/** Stan Inkantacji po kroku Dzikiej Magii: krok dopisany do trwającego zaklęcia albo nowe zaklęcie „Dzika Magia”. */
+function inkantacjaPoKroku(aktor, krok) {
+  const teraz = aktor.system.magia.inkantacja;
+  return poInkantacji(teraz?.forma === "emocje" ? teraz : null, { forma: "emocje", nazwa: L("EL.Emocje.dzikaMagia"), krok }).inkantacja;
+}
+
+/**
+ * Skupienie (A albo R przy emocji): test Magii bez Trudności, każdy sukces to 1 punkt Mocy tej emocji. Bez
+ * Mieszanki Emocji okno ostrzega, gdy inna emocja ma już Moc; rzut działa.
+ * @param {Actor} aktor
+ * @param {string} emocja  emocja podstawowa
+ * @param {{szybki?: boolean, koszt?: "akcja"|"reakcja"}} [o]
+ */
+export async function skupienieMocy(aktor, emocja, { szybki = false, koszt = "akcja" } = {}) {
+  if (!EMOCJE_PODSTAWOWE.includes(emocja)) return null;
+  const m = aktor.system.magia;
+  const inne = inneZaklecie(aktor);
+  const pozostale = inneSkupione(m.emocje, emocja);
+  const uwagi = [
+    inne && F("EL.Magia.uwagaZerwanie", { nazwa: inne }),
+    pozostale.length && !maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.mieszanka)
+      && F("EL.Emocje.uwagaMieszanka", { emocje: pozostale.map(nazwaEmocji).join(", ") })
+  ];
+  const opcje = { zachowaj: false };
+  const gesty = !!m.gestyGotowe;
+  const wynik = await przeprowadzTest(aktor, {
+    tytul: F("EL.Emocje.skupienieTytul", { emocja: nazwaEmocji(emocja) }),
+    podtytul: L("EL.Emocje.skupienieOpis"), szybki, trudnosc: false,
+    wiersze: wierszeZaklecia(aktor, { system: {} }),
+    uwaga: uwagi.filter(Boolean).join(" "),
+    przedRzutem: wybor => { opcje.zachowaj = wybor.wiersze.some(w => w.zachowaj && w.aktywne); }
+  });
+  if (!wynik) return null;
+  await zaplac(aktor, { koszt, zachowaj: opcje.zachowaj, gesty, inne });
+  const r = skupienie(aktor.system.magia.emocje, emocja, wynik.ocena.sukcesy);
+  const krok = { nazwa: L("EL.Emocje.skupienie"), rodzaj: "skupienie", emocja, sukcesy: r.dodane, udany: r.dodane > 0,
+    wiadomosc: wynik.message?.id ?? "" };
+  const zmiany = { "system.magia.emocje": r.emocje };
+  // Bez sukcesów nic się nie skupia, więc zaklęcie się nie zaczyna (trwające dostaje krok, bo była Inkantacja).
+  if (czySkupiona(r.emocje)) zmiany["system.magia.inkantacja"] = inkantacjaPoKroku(aktor, krok);
+  await aktor.update(zmiany);
+  await naCzat(`<p>${esc(F("EL.Emocje.kartaSkupienia", { nazwa: aktor.name, emocja: nazwaEmocji(emocja), ile: r.dodane, razem: r.razem }))}</p>`, { aktor });
+  return wynik;
+}
+
+/** Okno wyboru Emanacji, gdy pasuje kilka. */
+async function wybierzEmanacje(aktor, lista) {
+  if (lista.length === 1) return lista[0];
+  const opcje = lista.map(i => `<option value="${i.id}">${esc(i.name)} (${esc(nazwaEmocji(i.system.emocja))}, ${esc(L("EL.Zaklecie.poziom"))} ${i.system.poziom})</option>`).join("");
+  const id = await foundry.applications.api.DialogV2.wait({
+    window: { title: L("EL.Emocje.wybierzEmanacje") },
+    content: `<label>${esc(L("TYPES.Item.emanacja"))} <select name="emanacja">${opcje}</select></label>`,
+    buttons: [{ action: "ok", label: L("EL.Emocje.wyladowanie"), default: true, callback: (ev, b) => b.form?.elements.emanacja?.value ?? null }],
+    rejectClose: false
+  });
+  return id ? aktor.items.get(id) ?? null : null;
+}
+
+/**
+ * Wyładowanie (A albo R): wybór Emanacji spośród pasujących do Mocy, test przeciw Trudności równej tej Mocy. Udane:
+ * karta z „Nałóż” (Wzmocnienia z przypisanego poziomu), Przesycenia, wyładowane emocje wracają do 0, a gdy żadna
+ * emocja nie ma już Mocy, zaklęcie się kończy. Porażka albo brak pasującej Emanacji: Zerwanie z Wybuchem Mocy.
+ * @param {Actor} aktor
+ * @param {{szybki?: boolean, koszt?: "akcja"|"reakcja"}} [o]
+ */
+export async function wyladowanieMocy(aktor, { szybki = false, koszt = "akcja" } = {}) {
+  const m = aktor.system.magia;
+  if (!czySkupiona(m.emocje)) { ui.notifications.warn(L("EL.Emocje.brakMocy")); return null; }
+  const emanacje = aktor.items.filter(i => i.type === "emanacja");
+  const pasujace = emanacje.filter(i => pasujeEmanacja(m.emocje, daneEmanacji(i)));
+  if (!pasujace.length) {
+    // „Gdy do poziomu skupionej mocy nie ma dopasowanej żadnej Emanacji … następuje Wybuch Mocy.”
+    const ok = await foundry.applications.api.DialogV2.confirm({
+      window: { title: L("EL.Emocje.wyladowanie") }, content: `<p>${esc(L("EL.Emocje.brakEmanacji"))}</p>`, rejectClose: false
+    });
+    if (!ok) return null;
+    await aktor.update(kosztInkantacji(aktor.system, koszt));
+    await zerwijZaklecie(aktor, "brakEmanacji", { forma: "emocje" });
+    return null;
+  }
+  const item = await wybierzEmanacje(aktor, pasujace);
+  if (!item) return null;
+  const z = item.system;
+  const trudnosc = trudnoscWyladowania(m.emocje, daneEmanacji(item));
+  const inne = inneZaklecie(aktor);
+  const opcje = { zachowaj: false };
+  const gesty = !!m.gestyGotowe;
+  const opis = [await wzbogac(z.opis, item)];
+  const adnotacje = m.adnotacje?.trim();
+  if (adnotacje) opis.push(`<p><em>${esc(adnotacje)}</em></p>`);
+  const wynik = await przeprowadzTest(aktor, {
+    tytul: F("EL.Emocje.wyladowanieTytul", { nazwa: item.name }), szybki,
+    podtytul: [nazwaEmocji(z.emocja), `${L("EL.Zaklecie.poziom")} ${poziomPrzypisany(z)}`].join(" · "),
+    wiersze: wierszeZaklecia(aktor, item),
+    uwaga: inne ? F("EL.Magia.uwagaZerwanie", { nazwa: inne }) : "",
+    domyslnaTrudnosc: trudnosc,
+    przedRzutem: wybor => { opcje.zachowaj = wybor.wiersze.some(w => w.zachowaj && w.aktywne); },
+    dodatki: { img: item.img, opis: opis.join("") }
+  });
+  if (!wynik) return null;
+  await zaplac(aktor, { koszt, zachowaj: opcje.zachowaj, gesty, inne });
+  const { sukcesy, trudnosc: wymagana } = wynik.ocena;
+  const r = wyladowanie({ sukcesy, trudnosc: wymagana, emanacja: item });
+  if (!r.udane) {
+    await zerwijZaklecie(aktor, "nieudana", { forma: "emocje", emanacja: { emocja: z.emocja } });
+    return wynik;
+  }
+  const wz = wzmocnieniaEmanacji(z, r.przesycenia);
+  const emocje = emocjePoWyladowaniu(aktor.system.magia.emocje, z);
+  const krok = { przedmiot: item.id, nazwa: item.name, rodzaj: "wyladowanie", emocja: z.emocja, wzmocnienia: wz.wzmocnienia,
+    sukcesy, trudnosc: wymagana, udany: true, wiadomosc: wynik.message?.id ?? "" };
+  await aktor.update({ "system.magia.emocje": emocje, "system.magia.inkantacja": inkantacjaPoKroku(aktor, krok) });
+
+  const tekst = [`<p>${esc(F("EL.Emocje.kartaWyladowania", { nazwa: aktor.name, emanacja: item.name, wzmocnienia: wz.wzmocnienia, przesycenia: r.przesycenia }))}</p>`];
+  if (wz.mozliwe > 0 && maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.dzikaEmanacja)) {
+    tekst.push(`<p><em>${esc(F("EL.Emocje.dzikaEmanacja", { co: MAGIA.emocje.przesyceniaNaWzmocnienie, ile: wz.mozliwe }))}</em></p>`);
+  }
+  const nakladanie = daneNakladania(aktor, item, { razy: wz.wzmocnienia });
+  if (!nakladanie) tekst.push(`<p><em>${esc(L("EL.Wiara.bezEfektu"))}</em></p>`);
+  // `uzycie`: przy ustawieniu „System nakłada sam” efekt trafia na zaznaczone cele bez klikania, jak w Wierze.
+  await naCzat(tekst.join(""), { aktor, nakladanie: nakladanie ? [{ ...nakladanie, uzycie: true }] : null });
+  if (!czySkupiona(emocje)) await koniecZaklecia(aktor);
+  return wynik;
+}
+
+/** Okno wyboru emocji ze skupioną Mocą i (przy Rozładowaniu) liczby punktów. */
+async function wybierzEmocje(aktor, { tytul, limit = 0 }) {
+  const m = mocEmocji(aktor.system.magia.emocje);
+  const skupione = EMOCJE_PODSTAWOWE.filter(k => m[k] > 0);
+  if (!skupione.length) { ui.notifications.warn(L("EL.Emocje.brakMocy")); return null; }
+  const opcje = skupione.map(k => `<option value="${k}">${esc(nazwaEmocji(k))} (${m[k]})</option>`).join("");
+  const ile = limit ? `<label>${esc(F("EL.Emocje.ilePunktow", { limit }))} <input type="number" name="ile" min="1" max="${limit}" value="${limit}"></label>` : "";
+  return foundry.applications.api.DialogV2.wait({
+    window: { title: tytul },
+    content: `<label>${esc(L("EL.Emocje.emocja"))} <select name="emocja">${opcje}</select></label>${ile}`,
+    buttons: [{ action: "ok", label: tytul, default: true,
+      callback: (ev, b) => ({ emocja: b.form?.elements.emocja?.value, ile: Number(b.form?.elements.ile?.value) || 0 }) }],
+    rejectClose: false
+  });
+}
+
+/**
+ * Rozładowanie (reakcja Czarownika 1): zdejmuje do limitu punktów Mocy jednej emocji, a karta podaje efekt tej emocji
+ * (Gniew obrażenia Ogłuszające, Strach kości Obrony, Radość ruch, Smutek Unieruchomienie). Efekt stosuje gracz.
+ * @param {Actor} aktor
+ */
+export async function rozladowanieMocy(aktor) {
+  const limit = limitRozladowania(nazwyZdolnosci(aktor));
+  const wybor = await wybierzEmocje(aktor, { tytul: L("EL.Emocje.rozladowanie"), limit });
+  if (!wybor?.emocja) return null;
+  const r = rozladuj(aktor.system.magia.emocje, wybor.emocja, wybor.ile, limit);
+  if (!r.zdjete) return null;
+  await aktor.update({ "system.magia.emocje": r.emocje, ...kosztInkantacji(aktor.system, "reakcja") });
+  await naCzat(`<p>${esc(F("EL.Emocje.kartaRozladowania", { nazwa: aktor.name, emocja: nazwaEmocji(wybor.emocja), ile: r.zdjete }))}</p>`
+    + `<p>${esc(F(`EL.Emocje.skutekRozladowania.${wybor.emocja}`, { ile: r.zdjete, obrazenia: 2 * r.zdjete }))}</p>`, { aktor });
+  if (!czySkupiona(r.emocje) && aktor.system.magia.inkantacja?.forma === "emocje") await koniecZaklecia(aktor);
+  return r;
+}
+
+/**
+ * Oczyszczenie (reakcja Czarownika 5): Moc wybranej emocji wraca do 0 bez Wybuchu.
+ * @param {Actor} aktor
+ */
+export async function oczyszczenie(aktor) {
+  const wybor = await wybierzEmocje(aktor, { tytul: L("EL.Emocje.oczyszczenie") });
+  if (!wybor?.emocja) return null;
+  const emocje = { ...mocEmocji(aktor.system.magia.emocje), [wybor.emocja]: 0 };
+  await aktor.update({ "system.magia.emocje": emocje, ...kosztInkantacji(aktor.system, "reakcja") });
+  await naCzat(`<p>${esc(F("EL.Emocje.kartaOczyszczenia", { nazwa: aktor.name, emocja: nazwaEmocji(wybor.emocja) }))}</p>`, { aktor });
+  if (!czySkupiona(emocje) && aktor.system.magia.inkantacja?.forma === "emocje") await koniecZaklecia(aktor);
+  return emocje;
+}
+
+/** Tabela Wybuchu Mocy emocji z kompendium „tabele” (flaga `emocja`); null, gdy jej nie ma. */
+async function tabelaWybuchu(emocja) {
+  const pack = kompendium("tabele");
+  if (!pack) return null;
+  const pole = `flags.${SYSTEM_ID}.emocja`;
+  const indeks = await pack.getIndex({ fields: [pole] });
+  const wpis = indeks.find(e => foundry.utils.getProperty(e, pole) === emocja);
+  return wpis ? pack.getDocument(wpis._id) : null;
+}
+
+/**
+ * Rzut na Wybuch Mocy: losowanie z tabeli emocji (1k6), Skumulowana Moc w opisie karty. Z Kontrolowanym Wybuchem
+ * (Czarownik 10) dwa losowania, a gracz wybiera jedno. Bez kompendium z tabelami: sam rzut 1k6.
+ * @param {Actor} aktor
+ * @param {string} emocja  emocja podstawowa (tabela)
+ * @param {number} moc     Skumulowana Moc
+ */
+export async function rzutWybuchu(aktor, emocja, moc) {
+  const tabela = await tabelaWybuchu(emocja);
+  const kontrolowany = maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.kontrolowanyWybuch);
+  const ile = kontrolowany ? 2 : 1;
+  const speaker = ChatMessage.getSpeaker({ actor: aktor });
+  for (let i = 1; i <= ile; i++) {
+    const flavor = [F("EL.Emocje.wybuchOpis", { emocja: nazwaEmocji(emocja), moc }),
+      kontrolowany ? F("EL.Emocje.kontrolowanyWybuch", { numer: i }) : ""].filter(Boolean).join(" ");
+    if (tabela) {
+      const { roll, results } = await tabela.roll();
+      await tabela.toMessage(results, { roll, messageData: { speaker, flavor } });
+    } else {
+      const roll = await new Roll("1d6").evaluate();
+      await roll.toMessage({ speaker, flavor: `${flavor} ${L("EL.Emocje.brakTabeli")}` });
+    }
+  }
+}
+
+/**
+ * „Wybuch Mocy” w sekcji: ręczny rzut na tabelę (np. gdy MG zerwał zaklęcie poza systemem). Okno pyta o emocję
+ * i Skumulowaną Moc (domyślnie emocja z największą Mocą).
+ */
+export async function wybuchReczny(aktor) {
+  const m = mocEmocji(aktor.system.magia?.emocje);
+  const najwieksza = EMOCJE_PODSTAWOWE.reduce((a, k) => (m[k] > m[a] ? k : a), EMOCJE_PODSTAWOWE[0]);
+  const opcje = EMOCJE_PODSTAWOWE.map(k => `<option value="${k}"${k === najwieksza ? " selected" : ""}>${esc(nazwaEmocji(k))}</option>`).join("");
+  const wybor = await foundry.applications.api.DialogV2.wait({
+    window: { title: L("EL.Emocje.wybuch") },
+    content: `<label>${esc(L("EL.Emocje.emocja"))} <select name="emocja">${opcje}</select></label>`
+      + `<label>${esc(L("EL.Emocje.skumulowanaMoc"))} <input type="number" name="moc" min="0" value="${m[najwieksza]}"></label>`,
+    buttons: [{ action: "ok", label: L("EL.Emocje.rzucWybuch"), default: true,
+      callback: (ev, b) => ({ emocja: b.form?.elements.emocja?.value, moc: Number(b.form?.elements.moc?.value) || 0 }) }],
+    rejectClose: false
+  });
+  if (!wybor?.emocja) return null;
+  return rzutWybuchu(aktor, wybor.emocja, wybor.moc);
+}
+
+/** Prośba do MG: zapisz na karcie Zerwania, że ten Wybuch już rzucono (przycisk zamienia się w napis). */
+export function zarejestrujEmocje() {
+  zarejestruj("wybuchRzucony", async ({ wiadomosc, numer }, nadawca) => {
+    const message = game.messages.get(wiadomosc);
+    const dane = message?.getFlag(SYSTEM_ID, "wybuchMocy");
+    if (!dane || !uprawniony(nadawca, dane.aktor)) return;
+    const rzucone = message.getFlag(SYSTEM_ID, "wybuchyRzucone") ?? [];
+    if (!rzucone.includes(numer)) await message.setFlag(SYSTEM_ID, "wybuchyRzucone", [...rzucone, numer]);
+  });
+}
+
+/**
+ * Hook renderChatMessageHTML: na karcie Zerwania Dzikiej Magii przyciski „Rzuć na Wybuch Mocy”, po jednym dla każdej
+ * skupionej emocji; przy Emanacji złożonej po jednym dla każdej z dwóch tabel (gracz wybiera). Widzą je MG
+ * i właściciel rzucającego. Rzucony Wybuch zostaje napisem.
+ */
+export function podepnijWybuchMocy(message, html) {
+  const dane = message.getFlag(SYSTEM_ID, "wybuchMocy");
+  if (!dane || !message.isContentVisible) return;
+  const aktor = fromUuidSync(dane.aktor, { strict: false });
+  if (!aktor || (!game.user.isGM && !aktor.isOwner)) return;
+  const rzucone = message.getFlag(SYSTEM_ID, "wybuchyRzucone") ?? [];
+  const div = document.createElement("div");
+  div.className = "eleora-nakladanie";
+  const przyciski = document.createElement("div");
+  przyciski.className = "przyciski";
+  (dane.wybuchy ?? []).forEach((w, numer) => {
+    if (rzucone.includes(numer)) {
+      const napis = document.createElement("span");
+      napis.className = "napis";
+      napis.textContent = F("EL.Emocje.wybuchRzucony", { emocja: nazwaEmocji(w.emocja) });
+      return przyciski.append(napis);
+    }
+    for (const tabela of w.tabele ?? []) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = F(czyZlozona(w.emocja) ? "EL.Emocje.rzucWybuchTabela" : "EL.Emocje.rzucWybuchEmocji",
+        { emocja: nazwaEmocji(w.emocja), tabela: nazwaEmocji(tabela), moc: w.moc });
+      b.addEventListener("click", async ev => {
+        ev.preventDefault();
+        for (const x of przyciski.querySelectorAll("button")) x.disabled = true;
+        try {
+          await rzutWybuchu(aktor, tabela, w.moc);
+          await wykonaj("wybuchRzucony", { wiadomosc: message.id, numer }, message.isOwner);
+        } catch (err) { console.error(err); ui.notifications.error(err.message); }
+      });
+      przyciski.append(b);
+    }
+  });
+  if (!przyciski.children.length) return;
+  div.append(przyciski);
+  (html.querySelector(".eleora-info") ?? html.querySelector(".message-content") ?? html).append(div);
+}
+
+/** „Smutek 1 · Gniew 1”: wymagana Moc Emanacji złożonej. */
+function napisWymagan(i) {
+  return Object.entries(i.system.wymaganaMoc ?? {}).filter(([, v]) => v > 0).map(([k, v]) => `${nazwaEmocji(k)} ${v}`).join(" · ");
+}
+
+/**
+ * Dane sekcji „Dzika Magia” na karcie postaci: Moc czterech emocji, przyciski zdolności i Lista Emanacji według
+ * przypisanego poziomu (z wyborem poziomu od poziomu Emanacji do Intuicji); pasujące do Mocy są wyróżnione.
+ */
+export function daneSekcjiEmocji(aktor) {
+  const m = mocEmocji(aktor.system.magia?.emocje);
+  const intuicja = aktor.system.atrybuty?.intuicja?.pula ?? 0;
+  const emanacje = aktor.items.filter(i => i.type === "emanacja")
+    .sort((a, b) => a.system.poziom - b.system.poziom || a.name.localeCompare(b.name, "pl"))
+    .map(i => {
+      const przypisany = poziomPrzypisany(i.system);
+      return {
+        id: i.id, name: i.name, img: i.img, poziom: i.system.poziom, przypisany,
+        emocja: EMOCJE[i.system.emocja] ? `EL.Emocje.${i.system.emocja}` : "",
+        wymagania: napisWymagan(i),
+        wzmocnienia: przypisany - i.system.poziom,
+        // Przypisany poziom zostaje na liście, także gdy Intuicja potem spadła.
+        opcje: [...new Set([...poziomyPrzypisania(i.system.poziom, intuicja), przypisany])].sort((a, b) => a - b)
+          .map(p => ({ wartosc: p, wybrane: p === przypisany })),
+        pasuje: pasujeEmanacja(m, daneEmanacji(i))
+      };
+    });
+  const poziomy = [...new Set(emanacje.map(e => e.przypisany))].sort((a, b) => a - b)
+    .map(p => ({ poziom: p, lista: emanacje.filter(e => e.przypisany === p) }));
+  return {
+    emocje: EMOCJE_PODSTAWOWE.map(k => ({ klucz: k, etykieta: `EL.Emocje.${k}`, moc: m[k] })),
+    skupiona: czySkupiona(m),
+    pasujace: pasujaceEmanacje(m, emanacje.map(e => daneEmanacji(aktor.items.get(e.id)))).length,
+    rozladowanie: maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.rozladowanie),
+    limitRozladowania: limitRozladowania(nazwyZdolnosci(aktor)),
+    oczyszczenie: maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.oczyszczenie),
+    poziomy
+  };
+}
+
+/** Czy pokazać sekcję Dzikiej Magii: postać ma Emanację albo archetyp Dzikiej Magii (Czarownik). */
+export function maEmocje(aktor) {
+  return aktor.items.some(i => FORMY_MAGII.emocje.typy.includes(i.type))
+    || archetypyPostaci(aktor).some(w => FORMY_MAGII.emocje.archetypy.includes(w.archetyp?.name));
+}

@@ -18,12 +18,14 @@
     { "name": "zaklecia", "label": "Zaklęcia", "path": "packs/zaklecia", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" },
     { "name": "arkana", "label": "Arkana: Słowa Mocy i Formuły", "path": "packs/arkana", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" },
     { "name": "wiara", "label": "Wiara: Inwokacje, Wezwania i Litanie", "path": "packs/wiara", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" },
+    { "name": "dzika-magia", "label": "Dzika Magia: Emanacje i Pieśni", "path": "packs/dzika-magia", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" },
+    { "name": "tabele", "label": "Tabele losowania", "path": "packs/tabele", "type": "RollTable", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
     { "name": "receptury", "label": "Receptury alchemiczne", "path": "packs/receptury", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" },
     { "name": "okrzyki", "label": "Okrzyki", "path": "packs/okrzyki", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" },
     { "name": "bestiariusz", "label": "Bestiariusz", "path": "packs/bestiariusz", "type": "Actor", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }, "system": "tales-of-eleora" }
   ],
   "packFolders": [
-    { "name": "Tales of Eleora", "sorting": "m", "packs": ["archetypy", "plemiona", "zaklecia", "arkana", "wiara", "receptury", "okrzyki", "bron", "pancerze", "przedmioty", "atuty", "bestiariusz"] }
+    { "name": "Tales of Eleora", "sorting": "m", "packs": ["archetypy", "plemiona", "zaklecia", "arkana", "wiara", "dzika-magia", "tabele", "receptury", "okrzyki", "bron", "pancerze", "przedmioty", "atuty", "bestiariusz"] }
   ],
   "url": "https://github.com/Ilinar/tales-of-eleora",
   "manifest": "https://github.com/Ilinar/tales-of-eleora/releases/latest/download/module.json"

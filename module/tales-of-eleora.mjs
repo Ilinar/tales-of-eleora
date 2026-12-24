@@ -6,7 +6,7 @@ import { SYSTEM_ID, CORE_ID, STANY } from "./config.mjs";
 import { PostacData, BestiaData } from "./data/actor.mjs";
 import {
   BronData, PancerzData, TarczaData, PrzedmiotData, CechaData, ZdolnoscData, EfektData, ArchetypData, TypData, PlemieData, StanData, ZaklecieData,
-  RecepturaData, OkrzykData, AkcjaData, SlowoData, FormulaData, ModlitwaData, LitaniaData
+  RecepturaData, OkrzykData, AkcjaData, SlowoData, FormulaData, ModlitwaData, LitaniaData, EmanacjaData
 } from "./data/items.mjs";
 import { zarejestrujRozwoj, uzgodnijZdolnosci } from "./postac/rozwoj.mjs";
 import { zarejestrujNowaPostac } from "./postac/nowa-postac.mjs";
@@ -29,6 +29,7 @@ import "./walka/obszary-petardy.mjs";
 import { zarejestrujPamiec } from "./walka/pamiec.mjs";
 import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi, odnowWiez } from "./walka/towarzysze.mjs";
 import { zarejestrujMagie, podepnijSkutekMagii } from "./walka/magia.mjs";
+import { podepnijWybuchMocy, zarejestrujEmocje } from "./walka/emocje.mjs";
 import { TWORZENIE_DOMYSLNE } from "./rules/tworzenie.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
@@ -42,7 +43,7 @@ Hooks.once("init", () => {
     bron: BronData, pancerz: PancerzData, tarcza: TarczaData, przedmiot: PrzedmiotData, cecha: CechaData, zdolnosc: ZdolnoscData,
     archetyp: ArchetypData, typ: TypData, plemie: PlemieData, stan: StanData, zaklecie: ZaklecieData,
     receptura: RecepturaData, okrzyk: OkrzykData, akcja: AkcjaData, efekt: EfektData, slowo: SlowoData, formula: FormulaData,
-    modlitwa: ModlitwaData, litania: LitaniaData
+    modlitwa: ModlitwaData, litania: LitaniaData, emanacja: EmanacjaData
   };
   CONFIG.Combat.documentClass = EleoraCombat;
   CONFIG.Actor.trackableAttributes = {
@@ -148,6 +149,7 @@ Hooks.once("init", () => {
     `systems/${SYSTEM_ID}/templates/actor/czesci/akcje-cechy.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/magia-arkana.hbs`,
     `systems/${SYSTEM_ID}/templates/actor/czesci/magia-wiara.hbs`,
+    `systems/${SYSTEM_ID}/templates/actor/czesci/magia-emocje.hbs`,
     `systems/${SYSTEM_ID}/templates/item/efekty.hbs`,
     `systems/${SYSTEM_ID}/templates/item/nakladany.hbs`,
     `systems/${SYSTEM_ID}/templates/item/poczatek.hbs`,
@@ -164,6 +166,7 @@ Hooks.once("init", () => {
   zarejestrujPamiec();
   zarejestrujTowarzyszy();
   zarejestrujMagie();
+  zarejestrujEmocje();
   zarejestrujNowaPostac();
   zarejestrujEksport();
 
@@ -202,6 +205,8 @@ Hooks.on("renderChatMessageHTML", podepnijObszar);
 Hooks.on("renderChatMessageHTML", podepnijWiez);
 // Przyciski skutku Zerwania zaklęcia i nieudanego słowa (walka/magia.mjs).
 Hooks.on("renderChatMessageHTML", podepnijSkutekMagii);
+// Przyciski „Rzuć na Wybuch Mocy” na karcie Zerwania Dzikiej Magii (walka/emocje.mjs).
+Hooks.on("renderChatMessageHTML", podepnijWybuchMocy);
 // Śmierć jednej strony Więzi Empatycznej: przyciski obrażeń i testu Woli dla drugiej (walka/towarzysze.mjs).
 Hooks.on("createActiveEffect", smiercWiezi);
 // Uleczona strona więzi znów może zginąć z ogłoszeniem (flaga „smiercWiezi”).

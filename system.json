@@ -37,7 +37,8 @@
       "slowo": { "htmlFields": ["opis"] },
       "formula": { "htmlFields": ["opis"] },
       "modlitwa": { "htmlFields": ["opis"] },
-      "litania": { "htmlFields": ["opis"] }
+      "litania": { "htmlFields": ["opis"] },
+      "emanacja": { "htmlFields": ["opis"] }
     }
   },
   "relationships": {

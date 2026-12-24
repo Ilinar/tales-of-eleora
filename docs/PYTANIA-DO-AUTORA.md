@@ -444,6 +444,11 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     bez podanego czasu (Oszołomienie, Paraliż, Nieprzytomność)? Z jakich rodzajów obrażeń wybiera się w Litanii
     Stojącego w Zenicie (poziom 3)? Czy Pancerz daje premię do Obrony (Pękniętej Ziemi)? Przyjęte: opis; dwie różne;
     stan do zdjęcia według zasad stanu; wybiera gracz; opis.
+69. **Emanacje bez wymagań i z powtórzonymi nazwami**: Zawahanie (Zwątpienie) i Fascynacja (Oddanie) leżą wśród
+    emocji złożonych, ale nie podają wymagań: ile Mocy której emocji potrzebują? Są dwie różne Emanacje Poświęcenie
+    (Oddanie, poziom 3 i 5) i dwie Inspiracje (Radość, poziom 1 i 3), a Trzask jest w Gniewie i w Entuzjazmie.
+    Przy 12 Emanacjach poziom nie zgadza się z sumą wymagań (np. Igły Zgorszenia 5 zamiast 2, Wulkan 6 zamiast 2,
+    Odrętwienie 3 zamiast 5). Który obowiązuje? Przyjęte: poziom z opisu Emanacji.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

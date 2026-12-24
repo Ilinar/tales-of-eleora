@@ -69,10 +69,12 @@ export function koniecPrzyUzyciu(koniec = "turaCelu", uzywajacy = "", biezacy = 
 }
 
 /**
- * Domyślny koniec efektu: okrzyk, Wezwanie i Doksologia (modlitwa, litania) trwają do końca rundy, czyli do początku
- * następnej tury tego, kto ich użył („Efekty inkantacji Wezwania utrzymują się zawsze jedną rundę”).
+ * Domyślny koniec efektu: okrzyk, Wezwanie, Doksologia i Emanacja (modlitwa, litania, emanacja) trwają do końca rundy,
+ * czyli do początku następnej tury tego, kto ich użył („Efekty inkantacji Wezwania utrzymują się zawsze jedną rundę”;
+ * Emanacje: docs/MAGIA-PROJEKT.md, pytanie 17).
  */
-export const domyslnyKoniec = typ => ["okrzyk", "modlitwa", "litania"].includes(typ) ? "nastepnaTuraUzywajacego" : "turaCelu";
+export const domyslnyKoniec = typ =>
+  ["okrzyk", "modlitwa", "litania", "emanacja"].includes(typ) ? "nastepnaTuraUzywajacego" : "turaCelu";
 
 /**
  * Czyja tura odlicza efekt i w którym momencie. Martwa postać zostaje w inicjatywie, więc jej tury dalej liczą.

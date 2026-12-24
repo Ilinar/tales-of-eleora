@@ -32,7 +32,7 @@ test("cała treść projektu: plik → wpis → plik daje te same dane", () => {
   for (const w of fs.readdirSync(TRESC, { recursive: true }).filter(w => w.endsWith(".md"))) {
     const sciezka = w.replace(/\\/g, "/");
     const d = dokument(sciezka, rozbierz(fs.readFileSync(path.join(TRESC, w), "utf8")));
-    if (d.pages) continue; // strony zasad to nie przedmioty
+    if (d.pages || d.results) continue; // strony zasad i tabele losowania to nie przedmioty
     const p = przedmiotNaPlik(daneEksportu([d]).wpisy[0]);
     const po = dokument(sciezka, rozbierz(p.tresc));
     assert.deepEqual(doPorownania(po), doPorownania(d), sciezka);
@@ -75,7 +75,8 @@ test("POLA_ZAWSZE zgadza się z wartościami domyślnymi modeli danych", async (
   const modele = {
     bron: m.BronData, pancerz: m.PancerzData, tarcza: m.TarczaData, przedmiot: m.PrzedmiotData, cecha: m.CechaData, archetyp: m.ArchetypData,
     typ: m.TypData, plemie: m.PlemieData, stan: m.StanData, zaklecie: m.ZaklecieData, receptura: m.RecepturaData, okrzyk: m.OkrzykData, akcja: m.AkcjaData,
-    slowo: m.SlowoData, formula: m.FormulaData, modlitwa: m.ModlitwaData, litania: m.LitaniaData
+    slowo: m.SlowoData, formula: m.FormulaData, modlitwa: m.ModlitwaData, litania: m.LitaniaData,
+    emanacja: m.EmanacjaData
   };
   for (const [typ, M] of Object.entries(modele)) {
     const schemat = M.defineSchema();
@@ -997,6 +998,28 @@ test("Wiara: plik w złym folderze i Litania bez Wezwań to błąd budowania", (
   assert.equal(plik("wiara/litanie-klatwy/x.md", { typ: "litania", nazwa: "X", wezwania: ["A", "B", "C"] }).system.rodzajLitanii, "klatwa");
   assert.throws(() => plik("wiara/litanie-klatwy/x.md", { typ: "litania", nazwa: "X" }), /wezwania/);
   assert.throws(() => plik("wiara/litanie-klatwy/x.md", { typ: "litania", nazwa: "X", wezwania: [] }), /wezwania/);
+});
+
+const emanacja = (name, emocja, system = {}) => ({
+  name, type: "emanacja", img: "icons/svg/fire.svg",
+  system: { opis: "<p>Opis.</p>", emocja, rodzajZaklecia: "", wymagania: "", wymaganaMoc: { gniew: 0, smutek: 0, strach: 0, radosc: 0 },
+    poziom: 1, przypisanyPoziom: 0, czasowy: czasowy({ koniec: "nastepnaTuraUzywajacego" }), ...system }
+});
+
+test("Dzika Magia: Emanacja trafia do folderu swojej emocji, złożona zachowuje wymaganą Moc", t => {
+  const dir = katalog(t);
+  const izolacja = emanacja("Izolacja", "wstret", { poziom: 2, rodzajZaklecia: "umyslu", wymaganaMoc: { gniew: 1, smutek: 1, strach: 0, radosc: 0 } });
+  const r = importuj(eksport(emanacja("Ogień", "gniew", { przypisanyPoziom: 3 }), izolacja), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  assert.deepEqual(r.zapisane.sort(), ["dzika-magia/gniew/ogien.md", "dzika-magia/wstret/izolacja.md"]);
+  const tekst = fs.readFileSync(path.join(dir, "dzika-magia/wstret/izolacja.md"), "utf8");
+  assert.match(tekst, /wymaganaMoc:\n {2}gniew: 1\n {2}smutek: 1\n/);
+  assert.doesNotMatch(tekst, /emocja:|strach:|przypisanyPoziom:/);
+  assert.deepEqual(czytaj(dir, "dzika-magia/wstret/izolacja.md").system.wymaganaMoc, { gniew: 1, smutek: 1, strach: 0, radosc: 0 });
+  // Przypisany poziom to wybór gracza na karcie, nie treść zasad.
+  assert.equal("przypisanyPoziom" in czytaj(dir, "dzika-magia/gniew/ogien.md").system, false);
+  assert.doesNotMatch(fs.readFileSync(path.join(dir, "dzika-magia/gniew/ogien.md"), "utf8"), /wymaganaMoc/);
+  assert.match(importuj(eksport(emanacja("Nowa", "")), { tresc: dir }).bledy[0], /emocj/i);
 });
 
 test("premie obszarów na mapie (Pył, Oliwa, strefy Petardy) wracają z Foundry bez zmian; w efekcie nakładanym to błąd", t => {

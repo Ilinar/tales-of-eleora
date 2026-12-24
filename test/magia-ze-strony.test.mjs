@@ -243,3 +243,82 @@ test("magia ze strony: Arkana nie widzą nagłówków w cytatach", () => {
 </div></section><section><h3 class="part-title">Magia Wiary</h3></section>`;
   assert.deepEqual(wyciagnijArkana(html).wpisy, []);
 });
+
+const HTML_DZIKIEJ = `
+<section><h3 class="part-title">Dzika Magia</h3><div>
+<h2 class="wp-block-heading">Wybuch Mocy</h2>
+<p class="wp-block-paragraph">Wstęp o Wybuchu.</p>
+<h3 class="wp-block-heading">Gniew</h3>
+<h4 class="wp-block-heading">I – Wybuch Ognia</h4><p class="wp-block-paragraph">Pali.</p>
+<h4 class="wp-block-heading">III – Grom</h4><p class="wp-block-paragraph">Grzmi.</p>
+<h3 class="wp-block-heading">Wstręt</h3>
+<h4 class="wp-block-heading">I – Nic</h4><p class="wp-block-paragraph">X.</p>
+<h2 class="wp-block-heading">Rozładowanie Mocy</h2>
+</div></section>
+<section><h3 class="part-title">Emanacje</h3><div>
+<h4 class="part-title">Gniew</h4>
+<h2 class="wp-block-heading">Poziom 1 – Iskra</h2>
+<h4 class="wp-block-heading">Ogień</h4>
+<h5 class="wp-block-heading">Rodzaj: Zaklęcie Wpływu<br>Poziom: 1</h5>
+<p class="wp-block-paragraph">Podpala pole.</p>
+<p class="wp-block-paragraph"><strong>Wzmocnienie:</strong> Podpalenie rośnie o 1.</p>
+<p class="wp-block-paragraph"><strong>Przesycenie:</strong> Obszar rośnie o 1 metr.</p>
+<h4 class="wp-block-heading">Wrzenie</h4>
+<p class="wp-block-paragraph">Rodzaj: Zaklęcie Wpywu<br>Poziom: 2</p>
+<p class="wp-block-paragraph">Wrze.</p>
+<h4 class="part-title">Wstręt</h4>
+<h3 class="wp-block-heading">Poziom 2 – Odraza</h3>
+<h4 class="wp-block-heading">Izolacja</h4>
+<h5 class="wp-block-heading">Poziom: 2<br>Wymagania:<br>1 Smutku<br>1 Gniewu<br>Rodzaj: Zaklęcie Umysłu</h5>
+<p class="wp-block-paragraph">Izoluje.</p>
+<p class="wp-block-paragraph"><strong>Wzmocnienie:</strong> Dłużej.</p>
+<p class="wp-block-paragraph"><strong>Podniesienie:</strong> Szerzej.</p>
+<h4 class="wp-block-heading">Zawahanie</h4>
+<h5 class="wp-block-heading">Rodzaj: Zaklęcie Umysłu<br>Poziom: 3</h5>
+<p class="wp-block-paragraph">Waha się.</p>
+</div></section>
+<section><h3 class="part-title">Ekwipunek</h3></section>
+<footer><script>var a = "<p>śmieci</p>";</script></footer>`;
+
+test("magia ze strony: Emanacje z poziomem, rodzajem, wymaganą Mocą i uwagami o stronie", async () => {
+  const { wyciagnijEmanacje } = await import("../tools/magia-ze-strony.mjs");
+  const { wpisy, uwagi } = wyciagnijEmanacje(HTML_DZIKIEJ);
+  const w = nazwa => wpisy.find(x => x.nazwa === nazwa);
+  assert.deepEqual(wpisy.map(x => x.plik), ["gniew/ogien.md", "gniew/wrzenie.md", "wstret/izolacja.md", "wstret/zawahanie.md"]);
+  assert.deepEqual(w("Ogień").naglowek, { typ: "emanacja", nazwa: "Ogień", rodzajZaklecia: "wplywu", poziom: 1 });
+  assert.deepEqual(w("Ogień").opis, ["Podpala pole.", "**Wzmocnienie:** Podpalenie rośnie o 1.", "**Przesycenie:** Obszar rośnie o 1 metr."]);
+  // Dane w akapicie zamiast h5 i literówka rodzaju.
+  assert.equal(w("Wrzenie").naglowek.rodzajZaklecia, "wplywu");
+  assert.equal(w("Wrzenie").naglowek.poziom, 2);
+  assert.deepEqual(w("Izolacja").naglowek, { typ: "emanacja", nazwa: "Izolacja", rodzajZaklecia: "umyslu", poziom: 2, wymaganaMoc: { gniew: 1, smutek: 1 } });
+  const ma = re => assert.ok(uwagi.some(u => re.test(u)), `${re}\n${uwagi.join("\n")}`);
+  ma(/„Wrzenie” \(gniew\): rodzaj „Wpywu” poprawiony/);
+  ma(/„Wrzenie” \(gniew\): Poziom 2, a leży w części „Poziom 1”/);
+  ma(/„Wrzenie” \(gniew\): nie ma „Wzmocnienie:”/);
+  ma(/„Zawahanie” \(wstret\): wymagania nie podają obu emocji/);
+  assert.ok(!uwagi.some(u => /Izolacja|Ogień/.test(u)), uwagi.join("\n"));
+  assert.ok(!wpisy.some(x => x.opis.join(" ").includes("śmieci")), "stopka strony nie trafia do opisu");
+  // Szkielety: bez wymagań złożona nie przechodzi budowania, reszta tak.
+  assert.equal(bladWpisu(w("Ogień"), "emanacje"), null);
+  assert.equal(bladWpisu(w("Izolacja"), "emanacje"), null);
+  assert.match(bladWpisu(w("Zawahanie"), "emanacje"), /wymaganaMoc/);
+  assert.match(plikWpisu(w("Ogień"), "emanacje"), /^---\n# Emanacja ze strony zasad\./);
+  assert.deepEqual(wybierz(wpisy, { grupy: ["Wstręt"] }).map(x => x.nazwa), ["Izolacja", "Zawahanie"]);
+});
+
+test("magia ze strony: tabele Wybuchu Mocy z numerami rzymskimi", async () => {
+  const { wyciagnijTabele } = await import("../tools/magia-ze-strony.mjs");
+  const { wpisy, uwagi } = wyciagnijTabele(HTML_DZIKIEJ);
+  assert.equal(wpisy.length, 1);
+  const t = wpisy[0];
+  assert.equal(t.plik, "wybuch-mocy-gniew.md");
+  assert.deepEqual(t.naglowek, { typ: "tabela", nazwa: "Wybuch Mocy: Gniew", emocja: "gniew" });
+  assert.deepEqual(t.opis, ["## 1 – Wybuch Ognia", "Pali.", "## 3 – Grom", "Grzmi."]);
+  assert.ok(uwagi.some(u => /„III – Grom” ma numer 3, a oczekiwany 2/.test(u)), uwagi.join("\n"));
+  assert.ok(uwagi.some(u => /„Wstręt”: to nie emocja podstawowa/.test(u)), uwagi.join("\n"));
+  assert.ok(uwagi.some(u => /wyników jest 3, a kość ma 6/.test(u)), uwagi.join("\n"));
+  // Źródło na początku: tekst po ostatnim wyniku należy do niego. Numery z luką nie przechodzą budowania.
+  assert.match(plikWpisu(t, "tabele"), /---\nŹródło: Postać, część „Dzika Magia”, „Wybuch Mocy”\.\n\n## 1 – Wybuch Ognia/);
+  assert.match(bladWpisu(t, "tabele"), /oczekiwany numer 2/);
+  assert.equal(bladWpisu({ ...t, opis: ["## 1 – A", "a", "## 2 – B", "b"] }, "tabele"), null);
+});

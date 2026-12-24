@@ -393,7 +393,8 @@ Przesycenie zostaje w opisie; karta podaje liczbę Przesyceń.
 każde Wzmocnienie, np. `{ gniew: 1 }`), `czasowy` (efekt z `rosnie` za każde Wzmocnienie, np. Obrona sojuszników +1).
 
 **Tabele Wybuchu Mocy**: cztery tabele losowania Foundry (RollTable, 1k6) zbudowane z
-`content/tabele/wybuch-mocy-<emocja>.md` (lista numerowana: nazwa wyniku i tekst).
+`content/tabele/wybuch-mocy-<emocja>.md`: każdy wynik to nagłówek „## numer – nazwa” z tekstem pod spodem, pole
+`emocja` wskazuje tabelę przyciskowi na karcie czatu.
 
 **Pliki**: `content/dzika-magia/<emocja>/` (osiem folderów) i `content/dzika-magia/piesni-barda/`.
 **Kompendia**: nowe `dzika-magia` („Dzika Magia: Emanacje i Pieśni”) i `tabele` („Tabele losowania”, typ RollTable)
@@ -581,14 +582,11 @@ e) Projekcje Transformacji, Słowa Wzrostu i Rozrostu (40); f) Słowa Żywiołó
 
 **5.3b–c Wiara: treść**: b) 5 Inwokacji i 60 Wezwań; c) 60 Litanii.
 
-**5.4a Dzika Magia: kod**
-- Typ `emanacja`, kompendia `dzika-magia` i `tabele` (nowy typ treści `tabela` → RollTable w `tools/build-packs.mjs`),
-  `templates/actor/czesci/magia-emocje.hbs`, `module/rules/emocje.mjs`, `module/walka/emocje.mjs`, cztery tabele
-  Wybuchu Mocy.
-- Testy: `skupienie`, `mocEmanacji` (podstawowa i złożona), `pasujaceEmanacje`, `wyladowanie` (udane, nieudane, brak
-  Emanacji → Wybuch), Wzmocnienia z przypisanego poziomu i z Przesyceń, `wybuchyPoZerwaniu` przy kilku emocjach.
-
-**5.4b–c Emanacje: treść**: b) podstawowe (70); c) złożone (61).
+**5.4b–c Emanacje: treść**: b) podstawowe (70); c) złożone (61). Szkielety: `npm run magia-ze-strony -- --forma
+emanacje --grupa <emocja>`; wzory `dzika-magia/gniew/ogien.md`, `lanca-gniewu.md` i `wstret/izolacja.md` już są.
+Narzędzie zgłasza na stronie: Zawahanie i Fascynację bez wymagań (budowanie ich odrzuci, potrzebna decyzja autora),
+powtórzone nazwy w jednej emocji (Poświęcenie w Oddaniu, Inspiracja w Radości), Poziom inny niż część strony albo
+inny niż suma wymagań przy kilkunastu Emanacjach (pełna lista: `--lista`) i 24 Emanacje bez „Wzmocnienie:”.
 
 **5.4d Bard**: typ `piesn` (w kompendium `dzika-magia`, folder „Pieśni Barda”), okno Pieśni z Występami, 12 Pieśni,
 premia Instrumentu do Koncentracji (Pieśniarz). Test: `piesn(sukcesy, trudnosc, piesn)` (punkty emocji

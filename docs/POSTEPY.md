@@ -531,7 +531,7 @@ Turiański, Orzeł, Orzeł Biały – Srebrzyc, Kruk, Krugar, Bazyliszek, Strzyg
 - Broń: 65 pozycji, w tym Niezwykła Broń i Artefakty. Pancerze i tarcze: 14.
 - Przedmioty: 76, w tym trofea, wierzchowce i pojazdy. Receptury alchemiczne: 108. Okrzyki: 20.
 - Arkana: 69 pozycji, czyli 10 Formuł i 59 Słów Mocy w folderach grup. Wiara: na razie 4 wzory (Podstawowa Inwokacja, Bieżący Wśród Błękitu, Płynący
-  Powoli, Litania Niepowstrzymanego Wędrowca). Zaklęcia: puste.
+  Powoli, Litania Niepowstrzymanego Wędrowca). Dzika Magia: na razie 3 wzory Emanacji (Ogień, Lanca Gniewu, Izolacja). Tabele losowania: 4 tabele Wybuchu Mocy. Zaklęcia: puste.
 - Akcje (lista akcji i reakcji) i Zasady (stany, rodzaje broni, utrata przytomności i tabela ran).
 
 Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony zasad.
@@ -566,12 +566,19 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   je z sukcesów) i przycisk „Nałóż”. Kapłan na początku każdej swojej tury dostaje kartę „Wezwania trwają”, a Guślarz
   ze zdolnością Wywołanie ma taki przycisk na pasku Litanii. Nieudana Inkantacja Wiary zrywa Litanię i daje przycisk
   „Przyjmij Zmęczenie”.
+- **Dzika Magia.** Czarownik i typy Dzikiej Magii mają w panelu Magia sekcję Dzika Magia: Moc czterech emocji
+  (Gniew, Smutek, Strach, Radość) z przyciskami Skupienia (Akcja albo Reakcja), przycisk Wyładowania i Listę Emanacji
+  według poziomów Mocy. Każdą Emanację z kompendium Dzika Magia przypisuje się do poziomu (od jej poziomu do Intuicji),
+  a te, które pasują do skupionej Mocy, są wyróżnione. Udane Wyładowanie daje kartę z liczbą Wzmocnień i przyciskiem
+  „Nałóż”. Nieudane albo bez pasującej Emanacji zrywa zaklęcie, a karta ma przyciski „Rzuć na Wybuch Mocy” dla każdej
+  skupionej emocji. Postać ze zdolnościami Rozładowanie Mocy i Oczyszczenie ma ich przyciski.
 - **Sprawdźcie szczególnie:** flankę i zasięg na siatce kwadratowej, na heksach i bez siatki, przy dużych żetonach
   i na scenie z innym rozmiarem pola niż 1 m; zdolności, które liczą metry ruchu w turze (np. Wojna Podjazdowa);
   flanki Władcy Bestii, gdy żeton towarzysza nie jest połączony z kartą; skutek Zerwania u gracza i MG; spadek
   Koncentracji na końcu tury (także przy dwóch turach bestii); formułę Arkanów od pierwszego do ostatniego słowa
   i test sporny „Na Kogoś”; Litanię Kapłana od Inwokacji do Doksologii i kartę „Wezwania trwają”; wygląd przycisku
-  „Rzuć”, paska „Trwa”, sekcji Arkana i Wiara oraz nowych kart czatu w ciemnym motywie.
+  „Rzuć”, paska „Trwa”, sekcji Arkana, Wiara i Dzika Magia oraz nowych kart czatu w ciemnym motywie; Skupienie,
+  Wyładowanie i rzut na Wybuch Mocy u gracza i MG.
 - Jak przyjęliśmy niejasne zasady i wybory działania: [docs/DO-DECYZJI.md](DO-DECYZJI.md) i
   [docs/PYTANIA-DO-AUTORA.md](PYTANIA-DO-AUTORA.md).
 

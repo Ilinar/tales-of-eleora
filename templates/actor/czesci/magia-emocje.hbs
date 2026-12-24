@@ -1,0 +1,44 @@
+{{!-- Sekcja Dzikiej Magii w panelu Magia: Moc emocji ze Skupieniem, Wyładowanie i reakcje Czarownika, Lista Emanacji (walka/emocje.mjs → daneSekcjiEmocji). --}}
+<section class="emocje">
+  <h4>{{localize "EL.Emocje.dzikaMagia"}}</h4>
+  <div class="moc-emocji">
+    {{#each emocje.emocje}}
+    <div class="emocja">
+      <label for="emocja-{{klucz}}-{{@root.aktor.id}}">{{localize etykieta}}</label>
+      <input type="number" id="emocja-{{klucz}}-{{@root.aktor.id}}" name="system.magia.emocje.{{klucz}}" value="{{moc}}" min="0" data-tooltip="EL.Emocje.mocOpis">
+      <span class="akcja-reakcja"><button type="button" class="rzut" data-action="skupienie" data-emocja="{{klucz}}" data-koszt="akcja" data-tooltip="EL.Emocje.skupienieAkcja" aria-label="{{localize 'EL.Emocje.skupienieAkcja'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-akcja">A</span></button><button type="button" class="rzut" data-action="skupienie" data-emocja="{{klucz}}" data-koszt="reakcja" data-tooltip="EL.Emocje.skupienieReakcja" aria-label="{{localize 'EL.Emocje.skupienieReakcja'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-reakcja">R</span></button></span>
+    </div>
+    {{/each}}
+  </div>
+  <div class="przyciski-emocji">
+    <span class="akcja-reakcja"><button type="button" class="wyladowanie" data-action="wyladowanie" data-koszt="akcja" data-tooltip="{{#if emocje.pasujace}}EL.Emocje.wyladowanieOpis{{else}}EL.Emocje.wyladowanieBezEmanacji{{/if}}" {{#unless emocje.skupiona}}disabled{{/unless}}><span class="koszt koszt-akcja">A</span> {{localize "EL.Emocje.wyladowanie"}}</button><button type="button" class="rzut" data-action="wyladowanie" data-koszt="reakcja" data-tooltip="EL.Emocje.wyladowanieReakcja" aria-label="{{localize 'EL.Emocje.wyladowanieReakcja'}}" {{#unless emocje.skupiona}}disabled{{/unless}}><span class="koszt koszt-reakcja">R</span></button></span>
+    {{#if emocje.rozladowanie}}
+    <button type="button" data-action="rozladowanie" data-tooltip="EL.Emocje.rozladowanieOpis" {{#unless emocje.skupiona}}disabled{{/unless}}><span class="koszt koszt-reakcja">R</span> {{localize "EL.Emocje.rozladowanie"}} ({{emocje.limitRozladowania}})</button>
+    {{/if}}
+    {{#if emocje.oczyszczenie}}
+    <button type="button" data-action="oczyszczenie" data-tooltip="EL.Emocje.oczyszczenieOpis" {{#unless emocje.skupiona}}disabled{{/unless}}><span class="koszt koszt-reakcja">R</span> {{localize "EL.Emocje.oczyszczenie"}}</button>
+    {{/if}}
+    <button type="button" data-action="wybuchMocy" data-tooltip="EL.Emocje.wybuchOpisPrzycisku"><i class="fa-solid fa-burst"></i> {{localize "EL.Emocje.wybuch"}}</button>
+  </div>
+
+  <h4>{{localize "EL.Emocje.listaEmanacji"}}
+    <a class="dodaj" data-action="itemDodaj" data-typ="emanacja" data-tooltip="EL.Emocje.dodajEmanacje"><i class="fa-solid fa-plus"></i></a></h4>
+  {{#each emocje.poziomy}}
+  <h5>{{localize "EL.Emocje.poziomMocy"}} {{poziom}}</h5>
+  <ul class="lista-przedmiotow emanacje">
+    {{#each lista}}
+    <li class="draggable{{#if pasuje}} pasuje{{/if}}" data-item-id="{{id}}" {{#if pasuje}}data-tooltip="EL.Emocje.pasuje"{{/if}}>
+      <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+      <span class="info">{{#if emocja}}{{localize emocja}} · {{/if}}{{localize "EL.Zaklecie.poziom"}} {{poziom}}{{#if wymagania}} · {{wymagania}}{{/if}}{{#if wzmocnienia}} · {{localize "EL.Zaklecie.wzmocnienia"}} {{wzmocnienia}}{{/if}}</span>
+      <select class="przypisany" data-pole-itemu="system.przypisanyPoziom" data-item-id="{{id}}" data-tooltip="EL.Emocje.przypisanyOpis" aria-label="{{localize 'EL.Emocje.przypisany'}}">
+        {{#each opcje}}<option value="{{wartosc}}" {{#if wybrane}}selected{{/if}}>{{wartosc}}</option>{{/each}}
+      </select>
+      <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+      <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+    </li>
+    {{/each}}
+  </ul>
+  {{else}}
+  <p class="wskazowka">{{localize "EL.Emocje.brakNaLiscie"}}</p>
+  {{/each}}
+</section>
