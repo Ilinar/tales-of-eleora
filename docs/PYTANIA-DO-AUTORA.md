@@ -434,6 +434,16 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     premia dotyczy tylko jednego Ataku? Kto wybiera kierunek przy Powietrzu? Czy połowa premii z Zasłony przy Obrona!
     zaokrągla się w górę? Przyjęte: Zaklinanie do końca tury rzucającego; Bij! do końca tury; Broń! do przyjętego
     Ataku; resztę rozlicza MG.
+67. **Wezwania Wiary**: czy „Ogłuszenie” Świętego Młota to Oszołomienie? Czy Wytrzymałość w Światku Słabości to limit
+    Zatrucia? Jak działa obniżenie Inicjatywy w trakcie walki (Pierwszy i Ostatni)? Kiedy wybiera się atrybut
+    w Gładzicielu Nierównych? Czy Promienna Włócznio wydłuża też zasięg broni dystansowej? Czy Inspiracja
+    z Nieustającego Natchnienia trwa rundę, czy do wykorzystania? Przyjęte: Oszołomienie; tak; opis; gracz wybiera;
+    tylko broń biała; jedna runda.
+68. **Litanie**: co zmienia „mogą być celem Interakcji” (Litania Odrzuconych)? Czy „Litania Zrzucenia Kajdan”
+    (poziom 2) i „Litania Zrzucenia Kajdanów” (poziom 3) to dwie różne Litanie? Jak długo działają stany z Doksologii
+    bez podanego czasu (Oszołomienie, Paraliż, Nieprzytomność)? Z jakich rodzajów obrażeń wybiera się w Litanii
+    Stojącego w Zenicie (poziom 3)? Czy Pancerz daje premię do Obrony (Pękniętej Ziemi)? Przyjęte: opis; dwie różne;
+    stan do zdjęcia według zasad stanu; wybiera gracz; opis.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.
@@ -676,6 +686,17 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   Podpaleni” (Ogień); „zsumuj ruchu”, „Każde wymusza” (Powietrze); „premię z Zasłony i o 1” (Obrona!); „przyjęcia na
   siebie”, „siadującą” (Broń!); „wymusza ataku” i nazwa bez wykrzyknika (Pilnuj); „i na Ataku” (Szarżuj!); „potraktuj
   jakby również” (Powiększenie). W kompendium są słowo w słowo.
+- **Literówki w Wezwaniach**: nazwy Wezwań niezgodne z tytułem (Błogosławiona Opoko: „Wezwania Świętej Zbroi”,
+  Świetlista Tarcza: „Świetlistego Dysku”, Promienna Włócznio: „Świetlistej Włóczni”); „Wezwania tej Litanii” zamiast
+  „tego Wezwania” (Kojący Zmierzch i inne); „Zamrożenia” zamiast „Zmrożenia”; „pozawala”; „ma ich życzenie”; „Do
+  póki”, „zdań test”, „Postać która poza obszar” (Szepty); „zwiększa premię o wydłuża” (Mocy Promieniejąca);
+  „zmniejszają dają karę”; „zwiększa pozwala”; brak czasownika we Wzmocnieniu Niepojętego Majestacie i Rzucającego
+  Cień; „Pancerz i Odporność 1”; „premię” zamiast „karę” (Nieprzenikniony Ojcze, Bezlitosny Obserwatorze); złe
+  odmiany liczebników („2 dodatkowy punkt”, „2 obrażenie”, „5 Obrażenia Fizyczne”). W kompendium są słowo w słowo.
+- **Literówki w Litaniach**: „.Dotknięci” (Spętanych); „3 poziom Unieruchomienia”; „darmową akcje Ruchu”; „reakcji
+  jeśli wykonał Ataku”; „Każde dwa przebyte pola … zwiększa”; „popalają”; „atakują w wszystkie postacie”; „darmową
+  reakcje bojową”; „negatywne efekt dotykające”; „jedna darmową akcję”; „Litania Kładący do Snu”; „premię do obrony
+  wynikające”; brak kropek na końcu kilku Doksologii. W kompendium są słowo w słowo.
 
 ### Księga Bestii
 - **Bloki niezgodne ze wzorami**: Utopiec, Dorosła Kikimora i Królowa Kikimor (pozycje w części „Księga Bestii”).

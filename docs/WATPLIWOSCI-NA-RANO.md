@@ -15,3 +15,10 @@ w `docs/PYTANIA-DO-AUTORA.md`.
 - **Przyciski A/R przy okrzyku** zawsze biorą koszt z przycisku, także przy okrzykach, które według zasad są reakcją
   (3 okrzyki). Śledzi, nie blokuje; tylko lista akcji bierze koszt z okrzyku.
 
+## Wiara
+
+- **Kapłan ponawia Przekleństwa ze stanem co turę**, a ponowne nałożenie stanu z poziomami dodaje poziom (poprawka po
+  uwagach Sowy). Zmrożenie albo Osłabienie z Przekleństwa urośnie więc o poziom w każdej turze Kapłana, do limitu
+  stanu. Tak wynika z obu zasad naraz, ale może być za mocne. Prostsza możliwość: karta „Wezwania trwają” odnawia
+  czas, a poziomu nie dodaje. Zmiana: `poczatekTuryWiary` w `module/walka/wiara.mjs` albo `stanyPoNalozeniu`.
+
