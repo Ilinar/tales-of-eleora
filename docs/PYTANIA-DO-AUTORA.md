@@ -1091,3 +1091,23 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 228. **Mordercze Tempo**: czy „akcje Ataku” to też Ataki Okazyjne? Przyjęte: tak, każdy Atak.
 229. **Tu jestem**: czy zdolność jest znów dostępna po kolejnym Okrzyku? Przyjęte: tak.
 230. **Pchnięcie**: czy dwa takie efekty wydłużają zasięg o 2? Przyjęte: tak.
+231. **Napędzony Szałem**: czy Szał zmusza do ataku w każdej turze i co się dzieje, gdy postać w Szale nie zaatakuje?
+     Na razie atut zostaje opisem: premia działa, a ataku system nie sprawdza.
+232. **Zasiek**: czy przesunięcie żetonu bez akcji Ruchu też liczy się jako Ruch? Przyjęte: liczy się tylko Ruch z listy
+     akcji.
+233. **Litania Świętej Krucjaty**: czy „Obronę i Atak o 1” to kości i czy „następny ruch” to cała droga w turze?
+     Przyjęte: kości, cała droga żetonu w turze.
+234. **Ofensywna Analiza**: do którego ataku trafiają kości za Przygotowania? Przyjęte: do pierwszego Ataku po Analizie,
+     a Przygotowania liczą się do końca rundy.
+235. **Turacka Zasłona**: czy zakaz ataku obejmuje Ataki Okazyjne w cudzych turach? Przyjęte: zakaz trwa do końca tej
+     tury.
+236. **Wycofanie**: czy maść nałożona przy Odpoczynku to też „Preparat Alchemiczny”? Przyjęte: nie.
+
+## Liczenie: ekwipunek i karta
+
+237. **Skalpel**: czy daje kość do każdego testu Medycyny, czy tylko do zabiegu Skalpelem? Przyjęte: do każdego, dopóki
+     jest w Ekwipunku.
+238. **Potężne Cięcie i Kołowrót**: czy „Szabla” obejmuje Wąsatą i Karabelę? Przyjęte: tak.
+239. **Tylko Włócznia**: czy atut dotyczy tylko Włóczni, czy każdej broni Drzewcowej (Rohatyna, Glewia)? Przyjęte: każdej
+     Drzewcowej.
+240. **Zawsze przygotowany**: czy „w akcji Zaskoczenia” oznacza dowolną rundę walki? Przyjęte: tak, gracz klika sam.
