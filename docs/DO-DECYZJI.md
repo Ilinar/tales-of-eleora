@@ -172,6 +172,17 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Zdolności typów
 
+- **Skutki Okrzyków** (Zagubienie, Rozbrojenie, Dorżnięcie): działają na każdą inną postać poza sojusznikiem (to samo
+  nastawienie żetonu), bo inaczej Okrzyk Do Ataku osłabiałby sojuszników. Zagubienie podnosi Osłabienie do liczby
+  twoich Okrzyków na postaci (najwyżej 3) i go nie zmniejsza. Dorżnięcie liczy tylko „Nałóż” w walce, wiadomość
+  pojawia się raz na turę. Podtrzymanie przedłuża efekty raz na turę, tylko w walce, a cofnięcie obrażeń ich nie
+  skraca. Inna możliwość: wszystkie postacie, dokładanie znaczników przy każdym „Nałóż”, przedłużanie po każdym
+  trafieniu. Zmiana: `module/walka/okrzyki.mjs` i `skutkiOkrzyku` w `module/rules/okrzyki.mjs`.
+- **Okrzyki z poziomu** (Do Obrony!, Do Ataku!, Trafna Obelga) trafiają na kartę po osiągnięciu poziomu i znikają przy
+  jego cofnięciu; inne przedmioty z poziomu (formuły, Inwokacje) zostają. Okrzyk usunięty ręcznie nie wraca. Postacie
+  zrobione wcześniej dostaną Okrzyk po ponownym przeciągnięciu typu. Inna możliwość: migracja, która doda je
+  wszystkim; usuwanie wszystkich przedmiotów z poziomu. Zmiana: `ZNIKAJA_Z_POZIOMEM` w `module/rules/rozwoj.mjs`
+  i `uzgodnij` w `module/postac/rozwoj.mjs`.
 - **Atak Okazyjny postaci spoza ataku** (Zawiązanie Walką, Odpowiedz strzałem!, Dobijający strzał): przycisk pojawia
   się na karcie ataku po obronie (kliknij go przed „Zadaj obrażenia”) i wymaga żetonów na scenie; bez mapy gracz
   bierze Atak Okazyjny z listy reakcji. „Przeładowana broń” to założona broń dystansowa naładowana albo bez

@@ -17,6 +17,7 @@ import { rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { efektOkrzyku } from "../rules/magia.mjs";
 import { etykietaCelu } from "../apps/arkusz-przedmiotu.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { poNalozeniuOkrzyku } from "./okrzyki.mjs";
 import { opisKoncaStanu, silaPostaci } from "../czat/koniec-stanu.mjs";
 import { kartaZWiadomosci, ocenKarte, wynikCelu, zadajZKarty } from "../czat/karty.mjs";
 import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, wKolejceZastosowan, uprawniony, autorWiarygodny, wykonawcaMoze } from "../czat/socket.mjs";
@@ -312,7 +313,11 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
     await naCzat(F("EL.Efekt.czat", { nazwa: e(aktor.name), efekt: e(d.nazwa), opis: e(opisNakladania({ ...d, obrazenia: [] }, krwawienia)) }),
       // Samoczynnie po rzucie ukrytym: komunikat widzą tylko ci, którzy widzą rzut.
       { aktor, whisper: samo && message.whisper.length ? [...message.whisper] : null });
-    if (!ponownie) await zapiszSojusznikaOkrzyku(d, aktor);
+    if (!ponownie) {
+      await zapiszSojusznikaOkrzyku(d, aktor);
+      // Zagubienie, Rozbrojenie, Dorżnięcie (walka/okrzyki.mjs): w zapisie zmian celu, więc cofają się razem z efektem.
+      await poNalozeniuOkrzyku(d, aktor);
+    }
   }
   return true;
 }

@@ -613,10 +613,12 @@ warunki:
 ```
 
 - Przedmioty, które postać dostaje razem z poziomem (Podstawowa Formuła Maga, Podstawowa Inwokacja Kapłana, Formuła
-  bractwa, Inwokacja typu), zapisuje się jako listę `przedmioty`: każda pozycja ma listę nazw `przedmioty` i `odPoziomu`.
+  bractwa, Inwokacja typu, Okrzyk Herolda), zapisuje się jako listę `przedmioty`: każda pozycja ma listę nazw `przedmioty` i `odPoziomu`.
   Poziom musi mieć nazwę w treści. Gdy postać osiągnie ten poziom (także w kreatorze), system szuka przedmiotów po nazwie
-  w kompendiach Arkana, Wiara, Dzika Magia i Zaklęcia i dodaje je na kartę raz. Usunięty przez gracza nie wraca, a gdy
-  postać już ma przedmiot o tej nazwie, drugiego nie dostaje. Wzory: `archetypy/mag/_archetyp.md`, `archetypy/kaplan/_archetyp.md`.
+  w kompendiach Arkana, Wiara, Dzika Magia, Zaklęcia i Okrzyki i dodaje je na kartę raz. Usunięty przez gracza nie wraca, a gdy
+  postać już ma przedmiot o tej nazwie, drugiego nie dostaje. Okrzyk z poziomu znika z karty, gdy postać straci ten poziom
+  albo typ, i wraca po ponownym osiągnięciu poziomu; formuły i inne przedmioty zostają. Wzory: `archetypy/mag/_archetyp.md`,
+  `archetypy/kaplan/_archetyp.md`, Okrzyki: `archetypy/herold/dowodca.md`.
 
 ```yaml
 przedmioty:
@@ -825,6 +827,10 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `zwierzecaFlanka` | gdy żeton Zwierzęcego Towarzysza stoi obok celu, atak wręcz postaci jest jak z Pełnej Flanki | `archetypy/wladca-bestii/_archetyp.md` |
 | `kociaFlanka` | gdy żeton Zwierzęcego Towarzysza stoi obok właściciela, atak towarzysza jest jak z Pełnej Flanki | `archetypy/wladca-bestii/pan-kotow.md` |
 | `tuCieMam` | okno Ataku Okazyjnego pisze, ile Okrzyków o różnych nazwach działa na każdy cel (od 3 Atak Okazyjny jest darmowy) | `archetypy/herold/prowokator.md` |
+| `zagubienie` | po „Nałóż” twojego Okrzyku na postać spoza twoich sojuszników ta postać ma tyle Osłabienia, ile twoich Okrzyków na nią działa (najwyżej 3) | `archetypy/herold/wichrzyciel.md` |
+| `rozbrojenie` | po „Nałóż” twojego Okrzyku na postać spoza twoich sojuszników: 4 Okrzyki o różnych nazwach na niej dają Oszołomienie | `archetypy/herold/wichrzyciel.md` |
+| `dorzniecie` | w walce drugi różny twój Okrzyk w tej turze na tę samą postać spoza twoich sojuszników daje wiadomość z przyciskiem darmowego ataku, raz na turę | `archetypy/herold/oprawca.md` |
+| `podtrzymanie` | w walce po obrażeniach z karty ataku efekty twoich Okrzyków na wszystkich postaciach trwają o turę dłużej, raz na turę | `archetypy/herold/wichrzyciel.md` |
 | `wezowaFlanka` | gdy żeton Zwierzęcego Towarzysza stoi na polu właściciela (Oplecenie), atak towarzysza jest jak z Pełnej Flanki | `archetypy/wladca-bestii/zmijolap.md` |
 | `polflankaJakPelna` | atak z Półflanki liczy się jak z Pełnej Flanki | `przedmioty/trofeum-z-wilka.md` |
 | `osaczenieZFlanki` | przeciwnik, przy którym postać stoi na Pełnej Flance, ma w oknie obrony karę Osaczenia | `archetypy/lotr/rzezimieszek.md` |

@@ -925,6 +925,11 @@
       }
     },
     "Okrzyk": {
+      "zagubienie": "{zrodlo}: {nazwa} ma Osłabienie {poziom}.",
+      "rozbrojenie": "{zrodlo}: na {nazwa} działają 4 różne Okrzyki, więc dostaje Oszołomienie.",
+      "dorzniecie": "{zrodlo}: {nazwa} dotknął w tej turze postać {cel} dwoma różnymi Okrzykami i może ją zaatakować za darmo, raz na turę.",
+      "dorzniecieAtak": "Darmowy atak",
+      "podtrzymanie": "{zrodlo}: efekty Okrzyków postaci {nazwa} trwają o turę dłużej (postacie: {ile}).",
       "ulgaOpis": "wzmocnienie wymaga o {ile} mniej sukcesów",
       "wzrostOpis": "wzmocnienie wymaga o {ile} więcej sukcesów",
       "lista": "Okrzyki",
@@ -1214,6 +1219,10 @@
         "celObok": "Zdolność na postać obok: lista akcji ostrzega, gdy wskazana postać nie stoi obok",
         "wezowaFlanka": "Wężowa Flanka: gdy towarzysz stoi na twoim polu, atakuje jak z Pełnej Flanki",
         "tuCieMam": "Tu cię mam: okno Ataku Okazyjnego pisze, ile różnych Okrzyków działa na cel",
+        "zagubienie": "Zagubienie: twój Okrzyk daje Osłabienie za każdy twój Okrzyk na postaci",
+        "rozbrojenie": "Rozbrojenie: 4 różne Okrzyki na postaci dają Oszołomienie",
+        "dorzniecie": "Dorżnięcie: wiadomość z darmowym atakiem po dwóch różnych Okrzykach w turze",
+        "podtrzymanie": "Podtrzymanie: po trafieniu efekty twoich Okrzyków trwają o turę dłużej",
         "ciosZnikad": "Cios znikąd: pierwszy atak w turze to Atak z Zaskoczenia",
         "przewaga": "Przewaga: atak Bronią Improwizowaną po Zgarnięciu w tej turze to Atak z Zaskoczenia",
         "zaskakujacyCios": "Zaskakujący Cios: atak z Gradu Ciosów to Atak z Zaskoczenia",

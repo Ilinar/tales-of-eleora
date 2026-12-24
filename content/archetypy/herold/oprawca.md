@@ -35,6 +35,11 @@ efekty:
   - darmowe: atakOkazyjny
     opis: Pognębienie, gdy Przerażony przeciwnik rusza się w zasięgu twojej broni.
     odPoziomu: 10
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 9 – Dorżnięcie: po drugim różnym Okrzyku nałożonym w tej turze na tę samą postać wiadomość z darmowym atakiem (raz na turę).
+  - skrypt: dorzniecie
+    odPoziomu: 9
 ---
 ## Poziom 1 – Wyzwanie
 
@@ -88,7 +93,7 @@ W ramach Okrzyku możesz wykonać akcję Ruchu – musi się ona kończyć na po
 
 Jeśli dotknąłeś przeciwnika dwoma różnymi Okrzykami w jednej turze, możesz natychmiast wykonać na niego darmowy Atak – w ten sposób możesz wykonać tylko jeden darmowy atak na turę.
 
-*W Foundry: wśród darmowych działań jest przycisk „Dorżnięcie”, który otwiera okno ataku i nie zużywa Akcji. Czy cel ma na sobie dwa różne twoje Okrzyki z tej tury i czy to pierwszy taki atak w turze, sprawdzasz sam.*
+*W Foundry: gdy w walce nałożysz przyciskiem „Nałóż” drugi różny Okrzyk w tej turze na tego samego przeciwnika, czat pokaże wiadomość z przyciskiem „Darmowy atak”. Przycisk wskazuje go jako cel i otwiera okno ataku, które nie zużywa Akcji. Wiadomość pojawia się raz na turę. Ten sam atak daje przycisk „Dorżnięcie” wśród darmowych działań.*
 
 ## Poziom 10 – Rzeźnia
 

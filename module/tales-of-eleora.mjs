@@ -28,6 +28,7 @@ import { zarejestrujObszary, podepnijObszar } from "./walka/obszary.mjs";
 import "./walka/obszary-petardy.mjs";
 import { zarejestrujPamiec } from "./walka/pamiec.mjs";
 import { zarejestrujNokaut, podepnijPoNokaucie } from "./walka/nokaut.mjs";
+import { zarejestrujOkrzyki, podepnijDorzniecie } from "./walka/okrzyki.mjs";
 import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi, odnowWiez } from "./walka/towarzysze.mjs";
 import { zarejestrujMagie, podepnijSkutekMagii } from "./walka/magia.mjs";
 import { podepnijWybuchMocy, zarejestrujEmocje } from "./walka/emocje.mjs";
@@ -166,6 +167,7 @@ Hooks.once("init", () => {
   zarejestrujObszary();
   zarejestrujPamiec();
   zarejestrujNokaut();
+  zarejestrujOkrzyki();
   zarejestrujTowarzyszy();
   zarejestrujMagie();
   zarejestrujEmocje();
@@ -207,6 +209,8 @@ Hooks.on("renderChatMessageHTML", podepnijObszar);
 Hooks.on("renderChatMessageHTML", podepnijWiez);
 // Przyciski wiadomości po nokaucie: Postrach Bitwy, Zmysł Zabójcy (walka/nokaut.mjs).
 Hooks.on("renderChatMessageHTML", podepnijPoNokaucie);
+// Przycisk darmowego ataku w wiadomości o Dorżnięciu (walka/okrzyki.mjs).
+Hooks.on("renderChatMessageHTML", podepnijDorzniecie);
 // Przyciski skutku Zerwania zaklęcia i nieudanego słowa (walka/magia.mjs).
 Hooks.on("renderChatMessageHTML", podepnijSkutekMagii);
 // Przyciski „Rzuć na Wybuch Mocy” na karcie Zerwania Dzikiej Magii (walka/emocje.mjs).

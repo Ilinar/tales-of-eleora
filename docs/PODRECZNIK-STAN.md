@@ -955,22 +955,21 @@ twoich Okrzykach z tej tury pisze wiadomość z przyciskiem darmowego ataku (raz
 trafieniu (`poTrafieniu`) efekty twoich Okrzyków na wszystkich postaciach trwają o turę dłużej. Zmiany na kartach
 cudzych postaci idą tą samą drogą co dziś „Nałóż”. Średni.
 
-- [ ] Herold/Wichrzyciel, poziom 4 – Zagubienie (`content/archetypy/herold/wichrzyciel.md`)
-- [ ] Herold/Wichrzyciel, poziom 10 – Rozbrojenie (`content/archetypy/herold/wichrzyciel.md`)
-- [ ] Herold/Oprawca, poziom 9 – Dorżnięcie (`content/archetypy/herold/oprawca.md`)
-- [ ] Herold/Wichrzyciel, poziom 5 – Podtrzymanie (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Herold/Wichrzyciel, poziom 4 – Zagubienie (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Herold/Wichrzyciel, poziom 10 – Rozbrojenie (`content/archetypy/herold/wichrzyciel.md`)
+- [x] Herold/Oprawca, poziom 9 – Dorżnięcie (`content/archetypy/herold/oprawca.md`)
+- [x] Herold/Wichrzyciel, poziom 5 – Podtrzymanie (`content/archetypy/herold/wichrzyciel.md`)
 
 ### 4.10n Okrzyki dodawane z poziomem
 
-Nowe pole poziomu `okrzyk` w nagłówku archetypu i typu: nazwa Okrzyku z kompendium okrzyków (`tools/pola.mjs`,
-`module/data/items.mjs`, `tools/import-tresci.mjs`). `uzgodnij` w `module/postac/rozwoj.mjs` dodaje kopię Okrzyku
+Okrzyk z poziomu idzie polem poziomu `przedmioty` (kompendium okrzyków jest na liście szukania), bez nowego pola. `uzgodnij` w `module/postac/rozwoj.mjs` dodaje kopię Okrzyku
 z kompendium (przez `kompendium()`) z flagą poziomu, gdy postać go osiągnie, i usuwa ją przy cofnięciu; Okrzyku
 dodanego ręcznie nie rusza. Zmienia dane: nowe pole poziomów ma wartość domyślną, więc bez migracji, ale postacie
 zrobione wcześniej dostaną Okrzyk dopiero po ponownym przeciągnięciu typu na kartę. Średni.
 
-- [ ] Herold/Dowódca, poziom 4 – Do Obrony! (`content/archetypy/herold/dowodca.md`)
-- [ ] Herold/Dowódca, poziom 5 – Do Ataku! (`content/archetypy/herold/dowodca.md`)
-- [ ] Herold/Prowokator, poziom 1 – Trafna Obelga (`content/archetypy/herold/prowokator.md`)
+- [x] Herold/Dowódca, poziom 4 – Do Obrony! (`content/archetypy/herold/dowodca.md`)
+- [x] Herold/Dowódca, poziom 5 – Do Ataku! (`content/archetypy/herold/dowodca.md`)
+- [x] Herold/Prowokator, poziom 1 – Trafna Obelga (`content/archetypy/herold/prowokator.md`)
 
 ### 4.10o Ataki z obrażeniami z Siły
 
@@ -1092,7 +1091,6 @@ wpis mówi. Po 4.10i usuń tam wpis „Karcenie (Psubrat) zostaje opisem”, po 
 po 4.10p wpis „Wzrost Mocy” (z Treningiem Bojowym), a po 4.10q popraw w części „Partie etapów 1–4” zdanie
 „Zatrucia z preparatu system nie nalicza sam”.
 
-- (4.10n) **Okrzyki z poziomu** (Do Obrony!, Do Ataku!, Trafna Obelga) trafiają na kartę po osiągnięciu poziomu i znikają przy jego cofnięciu; postacie zrobione wcześniej dostaną je po ponownym przeciągnięciu typu. Inna możliwość: migracja, która doda je wszystkim. Zmiana: `uzgodnij` w `module/postac/rozwoj.mjs`.
 - (4.10p) **Darmowy poziom umiejętności** (Trening Bojowy, Wzrost Mocy): przycisk „Podnieś” przy zdolności podnosi umiejętność o 1, a koszt PD maleje o 5 razy poziom po podniesieniu; limitu z atrybutu system nie sprawdza. Inna możliwość: podnosić poziom startowy umiejętności, co daje mniejszy rabat. Zmiana: `kosztPostaci` w `module/rules/rozwoj.mjs`.
 - (4.10q) **Zatrucie z preparatów**: „Nałóż” każdej receptury z Zatruciem dolicza je celowi; przycisk dostaje też receptura bez innych efektów. Inna możliwość: karta tylko przypomina o Zatruciu. Zmiana: `daneNakladania` w `module/walka/efekty-czasowe.mjs`.
 - (4.10r) **Dawki trucizny** to największa partia i idzie na końcu; nawet po niej skutki wielu trucizn zadaje się ręcznie, bo receptury trucizn nie mają efektów do „Nałóż”. Inna możliwość: zostawić opis.

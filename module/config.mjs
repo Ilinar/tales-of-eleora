@@ -1156,6 +1156,16 @@ export const SKRYPTY_ATUTOW = {
   celObok: { etykieta: "EL.Atut.skrypty.celObok" },
   // Tu cię mam (Prowokator): okno Ataku Okazyjnego pisze, ile różnych Okrzyków działa na cel (rules/okrzyki.mjs).
   tuCieMam: { etykieta: "EL.Atut.skrypty.tuCieMam" },
+  // Skutki twojego Okrzyku po „Nałóż” na inną postać (walka/okrzyki.mjs → poNalozeniuOkrzyku): Zagubienie (Wichrzyciel)
+  // daje Osłabienie równe liczbie twoich Okrzyków na niej (najwyżej 3), Rozbrojenie (Wichrzyciel) Oszołomienie przy
+  // 4 Okrzykach o różnych nazwach, a Dorżnięcie (Oprawca) pisze wiadomość z darmowym atakiem, gdy w tej turze
+  // dotknąłeś jej dwoma różnymi Okrzykami (raz na turę, z pamięci walki).
+  zagubienie: { etykieta: "EL.Atut.skrypty.zagubienie" },
+  rozbrojenie: { etykieta: "EL.Atut.skrypty.rozbrojenie" },
+  dorzniecie: { etykieta: "EL.Atut.skrypty.dorzniecie", pamiec: true },
+  // Podtrzymanie (Wichrzyciel): po trafieniu z karty ataku efekty twoich Okrzyków na wszystkich postaciach trwają o turę
+  // dłużej, raz na turę (walka/okrzyki.mjs → podtrzymanieOkrzykow).
+  podtrzymanie: { etykieta: "EL.Atut.skrypty.podtrzymanie", pamiec: true },
   wezowaFlanka: { etykieta: "EL.Atut.skrypty.wezowaFlanka" },
   // Atak z Zaskoczenia z przebiegu walki (rules/zaskoczenie.mjs): `pamiec`: warunek pamięci walki (rules/pamiec.mjs →
   // warunekPamieci), `zdolnosc`: tylko atak z ramki o tej nazwie, `improwizowana`: tylko Bronią Improwizowaną,

@@ -325,6 +325,23 @@ export function przedmiotyPoziomow(archetypy, { dane = [], posiadane = [] } = {}
   return [...wynik.values()];
 }
 
+/** Typy przedmiotów z poziomu, które znikają z karty, gdy postać traci ten poziom (Okrzyki Herolda). */
+export const ZNIKAJA_Z_POZIOMEM = ["okrzyk"];
+
+/**
+ * Przedmioty z poziomu, które trzeba zdjąć, bo postać nie ma już tego poziomu (cofnięty poziom, usunięty typ). Liczą się
+ * tylko przedmioty dodane z poziomu (`klucz`: klucz „archetyp:poziom:nazwa” z flagi przedmiotu) o typie z
+ * ZNIKAJA_Z_POZIOMEM; ich klucz wypada z flagi postaci, więc po ponownym osiągnięciu poziomu przedmiot wraca.
+ * @param {{archetyp: object|null, typ: object|null, poziom: number}[]} archetypy  z `archetypyPostaci`
+ * @param {{id: string, type: string, klucz?: string}[]} przedmioty  przedmioty postaci z kluczem poziomu
+ * @returns {{usun: string[], klucze: string[]}}  id przedmiotów i klucze do zdjęcia z flagi
+ */
+export function przedmiotyPonadPoziom(archetypy, przedmioty = []) {
+  const osiagniete = new Set(przedmiotyPoziomow(archetypy).map(p => p.klucz));
+  const zbedne = przedmioty.filter(i => i.klucz && ZNIKAJA_Z_POZIOMEM.includes(i.type) && !osiagniete.has(i.klucz));
+  return { usun: zbedne.map(i => i.id), klucze: [...new Set(zbedne.map(i => i.klucz))] };
+}
+
 /**
  * Klucze z flagi przedmiotów poziomów, które trzeba zdjąć, bo przedmiot nigdy nie powstał: zdolność poziomu o tej samej
  * nazwie (np. „Formuła Bryzara”) liczyła się kiedyś jako posiadany przedmiot. Klucz znika, gdy postać ma zdolność

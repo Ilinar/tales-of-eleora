@@ -734,7 +734,7 @@ const WPISY_POZIOMOW = {
   warunki: { lista: "warunki", pole: "warunek", wzor: "- warunek: pod działaniem maści", co: "warunek",
     sprawdz: (gdzie, v) => typeof v === "string" ? v.trim() : v === undefined ? "" : (() => { throw new Error(`${gdzie}: „warunek” to tekst, np. „pod działaniem maści”`); })(),
     brak: () => "To nazwa sytuacji, np. „pod działaniem maści”" },
-  // Przedmioty z kompendiów magii po osiągnięciu poziomu: jedna nazwa albo lista nazw.
+  // Przedmioty z kompendiów magii i Okrzyków po osiągnięciu poziomu: jedna nazwa albo lista nazw.
   przedmioty: { lista: "przedmioty", pole: "przedmioty", wzor: "- przedmioty: [Podstawowa Formuła]", co: "listę przedmiotów",
     sprawdz: (gdzie, v) => {
       if (v === undefined) return "";
@@ -742,7 +742,7 @@ const WPISY_POZIOMOW = {
       if (!nazwy.length || nazwy.some(x => typeof x !== "string" || !x)) throw new Error(`${gdzie}: „przedmioty” to nazwa albo lista nazw, np. „[Podstawowa Formuła]”`);
       return nazwy;
     },
-    brak: () => "To nazwy formuł, modlitw, słów, Emanacji, Pieśni albo zaklęć z kompendiów, np. „[Podstawowa Formuła]”" }
+    brak: () => "To nazwy formuł, modlitw, słów, Emanacji, Pieśni, zaklęć albo Okrzyków z kompendiów, np. „[Podstawowa Formuła]”" }
 };
 
 /** Pola obszaru zaklęcia (pole „obszar”, config.KSZTALTY_ZAKLEC). */

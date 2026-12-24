@@ -33,6 +33,17 @@ efekty:
     zawsze: false
     gdy: poPrzygotowaniu
     odPoziomu: 7
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 4 – Zagubienie: po „Nałóż” twojego Okrzyku postać ma Osłabienie równe liczbie twoich Okrzyków na niej (najwyżej 3).
+  - skrypt: zagubienie
+    odPoziomu: 4
+  # Poziom 5 – Podtrzymanie: po trafieniu z karty ataku efekty twoich Okrzyków trwają o turę dłużej (raz na turę).
+  - skrypt: podtrzymanie
+    odPoziomu: 5
+  # Poziom 10 – Rozbrojenie: po „Nałóż” twojego Okrzyku postać z 4 różnymi Okrzykami dostaje Oszołomienie.
+  - skrypt: rozbrojenie
+    odPoziomu: 10
 ---
 ## Poziom 1 – Rozdwojony Język
 
@@ -57,13 +68,13 @@ Gdy przeciwnik zostaje trafiony przez twojego sojusznika, prowokuje twój Atak O
 
 Zawsze gdy twój Okrzyk dotyka jakiejś postaci, połóż na niej znacznik Osłabienia za każdy twój Okrzyk, który na nią wpływa.
 
-*W Foundry: gdy twój Okrzyk dotknie postaci, dodaj jej z HUD-u żetonu Osłabienie, po jednym poziomie za każdy twój Okrzyk, który na nią działa.*
+*W Foundry: gdy nałożysz efekt swojego Okrzyku przyciskiem „Nałóż” na postać, która nie jest twoim sojusznikiem, dostaje ona tyle poziomów Osłabienia, ile twoich Okrzyków na nią działa (najwyżej 3). Osłabienia, które już ma, system nie zmniejsza. Sojusznik to postać, której żeton ma to samo nastawienie co twój. Okrzyk bez efektu do nałożenia tego nie robi: wtedy dodaj Osłabienie z HUD-u żetonu.*
 
 ## Poziom 5 – Podtrzymanie
 
 Gdy trafiasz przeciwnika Atakiem, efekt twoich Okrzyków zostaje przedłużony do następnej tury.
 
-*W Foundry: gdy trafisz przeciwnika, na karcie każdej postaci z twoim Okrzykiem kliknij plus przy efekcie tego Okrzyku: efekt potrwa o turę dłużej. Na kartach postaci, których nie masz, zrobi to MG.*
+*W Foundry: gdy w walce zadasz obrażenia przyciskiem z karty ataku, efekty twoich Okrzyków na wszystkich postaciach potrwają o turę dłużej. System robi to raz na turę i pisze o tym w czacie. Efektów bez liczby tur nie zmienia.*
 
 ## Poziom 6 – Wieczny Zamęt
 
@@ -93,4 +104,4 @@ Pierwszy ruch w każdej turze jest darmowy.
 
 Przeciwnik pod wpływem 4 różnych Okrzyków jest Ogłuszony.
 
-*W Foundry: gdy przeciwnik ma na sobie 4 różne Okrzyki, dodaj mu z HUD-u żetonu Oszołomienie. Strona pisze „Ogłuszony”, a takiego stanu nie ma: pytanie do autora.*
+*W Foundry: gdy nałożysz efekt swojego Okrzyku przyciskiem „Nałóż” na przeciwnika, a działają na niego już 4 Okrzyki o różnych nazwach, dostaje on Oszołomienie. Liczą się też Okrzyki innych Heroldów. Strona pisze „Ogłuszony”, a takiego stanu nie ma: pytanie do autora.*

@@ -2,6 +2,14 @@
 typ: typ
 nazwa: Dowódca
 archetyp: Herold
+# Przedmioty z poziomu: Okrzyki z kompendium Okrzyki trafiają na kartę po osiągnięciu poziomu i znikają przy jego cofnięciu.
+przedmioty:
+  # Poziom 4 – Do Obrony!: typ daje ten Okrzyk.
+  - przedmioty: [Do Obrony]
+    odPoziomu: 4
+  # Poziom 5 – Do Ataku!: typ daje ten Okrzyk.
+  - przedmioty: [Do Ataku]
+    odPoziomu: 5
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
   # Poziom 10 – Trzecia Komenda: Okrzyk może mieć 3 cele (najwyższy limit, nie suma z Dwoma Słowami).
@@ -63,7 +71,7 @@ Poznajesz Okrzyk Do Obrony:
 
 Do Obrony – Wykonaj test Perswazji o trudności 3 – jeśli się powiedzie, twój sojusznik może wykonać darmową Zasłonę. Za każde 3 sukcesy dodaj 1 punkt Obrony temu sojusznikowi.
 
-*W Foundry: przeciągnij Okrzyk „Do Obrony” z kompendium Okrzyki na kartę postaci. Poziom go nie dodaje sam.*
+*W Foundry: Okrzyk „Do Obrony” sam trafia na kartę postaci, gdy osiągnie ona ten poziom, i znika, gdy go straci. Postać, która miała ten poziom przed tą zmianą, dostanie Okrzyk po ponownym przeciągnięciu typu na kartę. Możesz też przeciągnąć go sam z kompendium Okrzyki.*
 
 ## Poziom 5 – Do Ataku!
 
@@ -71,7 +79,7 @@ Poznajesz Okrzyk Do Ataku:
 
 Do Ataku – Wykonaj test Perswazji o trudności 3 – jeśli się powiedzie, twój sojusznik może wykonać darmowy Atak. Za każde 2 sukcesy dodaj 1 punkt premii do tego Ataku.
 
-*W Foundry: przeciągnij Okrzyk „Do Ataku” z kompendium Okrzyki na kartę postaci. Poziom go nie dodaje sam.*
+*W Foundry: Okrzyk „Do Ataku” sam trafia na kartę postaci, gdy osiągnie ona ten poziom, i znika, gdy go straci. Postać, która miała ten poziom przed tą zmianą, dostanie Okrzyk po ponownym przeciągnięciu typu na kartę. Możesz też przeciągnąć go sam z kompendium Okrzyki.*
 
 ## Poziom 6 – Odwrót
 

@@ -68,3 +68,61 @@ export function sojusznicyZOkrzykiem(postacie = [], twojeOkrzyki = [], nazwa = "
   return postacie.filter(p => (p.efekty ?? []).some(e => e && e.aktywna !== false && twojeOkrzyki.includes(e.klucz)
     && nazwaOkrzyku(e.nazwa) === szukana)).length;
 }
+
+/* ---------- Skutki Okrzyków po nałożeniu i po trafieniu (partia 4.10m) ---------- */
+
+/** Zagubienie (Wichrzyciel): najwyżej tyle poziomów Osłabienia (limit stanu). */
+export const ZAGUBIENIE_MAX = 3;
+/** Rozbrojenie (Wichrzyciel): tyle Okrzyków o różnych nazwach daje Oszołomienie. */
+export const ROZBROJENIE_OKRZYKI = 4;
+/** Dorżnięcie (Oprawca): tyle twoich Okrzyków o różnych nazwach w jednej turze na tym samym przeciwniku. */
+export const DORZNIECIE_OKRZYKI = 2;
+
+/** Zdarzenie pamięci krzyczącego: jego Okrzyk o tej nazwie dotknął postaci `klucz` (Dorżnięcie). */
+export const zdarzenieOkrzykuNa = (klucz, nazwa) => `okrzyk@${klucz}:${nazwaOkrzyku(nazwa)}`;
+
+/**
+ * Ile twoich Okrzyków o różnych nazwach dotknęło postaci `klucz` w tej turze.
+ * @param {string[]} nazwy  nazwy Okrzyków z twojej karty
+ * @param {(zdarzenie: string, okres: string) => number} licznik  licznik zdarzeń krzyczącego (actor.licznikZdarzen)
+ * @param {string} klucz  uuid dotkniętej postaci
+ */
+export const okrzykiNaCeluWTurze = (nazwy = [], licznik, klucz) =>
+  new Set(nazwy.map(nazwaOkrzyku).filter(x => x && licznik(zdarzenieOkrzykuNa(klucz, x), "tura") > 0)).size;
+
+/**
+ * Skutki skryptów krzyczącego po nałożeniu jego Okrzyku na inną postać. Sojusznik (żeton po tej samej stronie, rules/polozenie.mjs
+ * → stronaNastawienia) nie dostaje żadnego z nich:
+ * - `zagubienie`: Osłabienie równe liczbie twoich Okrzyków na tej postaci (najwyżej ZAGUBIENIE_MAX); stan tylko rośnie
+ *   (`oslabienie`: ile poziomów dołożyć);
+ * - `rozbrojenie`: Oszołomienie, gdy działa na nią co najmniej ROZBROJENIE_OKRZYKI Okrzyków o różnych nazwach i jeszcze go nie ma;
+ * - `dorzniecie`: wiadomość z darmowym atakiem, gdy w tej turze dotknąłeś jej DORZNIECIE_OKRZYKI różnymi Okrzykami,
+ *   raz na turę (`bylo`: Dorżnięcie zaproponowane już w tej turze).
+ * @param {object[]} skrypty  skrypty krzyczącego
+ * @param {{twoje: number, rozne: number, oslabienie?: number, oszolomiony?: boolean, wTurze?: number, bylo?: boolean, sojusznik?: boolean}} cel
+ * @returns {{oslabienie: {zrodlo: string, ile: number, poziom: number}|null, oszolomienie: {zrodlo: string}|null, dorzniecie: {zrodlo: string}|null}}
+ */
+export function skutkiOkrzyku(skrypty = [], { twoje = 0, rozne = 0, oslabienie = 0, oszolomiony = false, wTurze = 0, bylo = false, sojusznik = false } = {}) {
+  const s = nazwa => (skrypty ?? []).find(x => x?.skrypt === nazwa) ?? null;
+  const w = { oslabienie: null, oszolomienie: null, dorzniecie: null };
+  if (sojusznik) return w;
+  const zag = s("zagubienie");
+  const poziom = Math.min(ZAGUBIENIE_MAX, n(twoje));
+  if (zag && poziom > n(oslabienie)) w.oslabienie = { zrodlo: zag.zrodlo, ile: poziom - n(oslabienie), poziom };
+  const roz = s("rozbrojenie");
+  if (roz && !oszolomiony && n(rozne) >= ROZBROJENIE_OKRZYKI) w.oszolomienie = { zrodlo: roz.zrodlo };
+  const dor = s("dorzniecie");
+  if (dor && !bylo && n(wTurze) >= DORZNIECIE_OKRZYKI) w.dorzniecie = { zrodlo: dor.zrodlo };
+  return w;
+}
+
+/**
+ * Podtrzymanie (Wichrzyciel): po trafieniu efekty twoich Okrzyków trwają o turę dłużej. Efekty bez liczby tur (do
+ * końca sceny, zdjęcie ręczne) i wyłączone się nie zmieniają.
+ * @param {{id: string, klucz: string, tury: number, aktywna?: boolean}[]} efekty  efekty czasowe jednej postaci
+ * @param {string[]} twojeOkrzyki  uuid Okrzyków z twojej karty
+ * @returns {{_id: string, "system.tury": number}[]}  zmiany do updateEmbeddedDocuments
+ */
+export const podtrzymaneEfekty = (efekty = [], twojeOkrzyki = []) => efekty
+  .filter(e => e && e.aktywna !== false && twojeOkrzyki.includes(e.klucz) && n(e.tury) > 0)
+  .map(e => ({ _id: e.id, "system.tury": n(e.tury) + 1 }));

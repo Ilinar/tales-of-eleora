@@ -4,6 +4,7 @@
  */
 import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY, LICZNIKI_ZDARZEN } from "../config.mjs";
 import { okrzykiNaPostaci, sojusznicyZOkrzykiem, TU_CIE_MAM_OKRZYKI } from "../rules/okrzyki.mjs";
+import { efektyOkrzykow, twojeOkrzyki } from "./okrzyki.mjs";
 import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
@@ -70,14 +71,6 @@ function daneBroni(item, aktor) {
   };
 }
 
-/** Wpisy efektów na postaci do liczenia Okrzyków (rules/okrzyki.mjs): klucz, nazwa przedmiotu, który go nałożył, i czy to Okrzyk. */
-function efektyOkrzykow(aktor) {
-  return (aktor?.items ?? []).filter(i => i.type === "efekt" && i.system.klucz).map(i => {
-    const zrodlo = fromUuidSync(i.system.klucz, { strict: false });
-    return { klucz: i.system.klucz, nazwa: zrodlo?.name ?? i.name, okrzyk: zrodlo?.type === "okrzyk", aktywna: i.system.aktywna };
-  });
-}
-
 /**
  * Liczby z Okrzyków na postaciach dla `zaKazde` (LICZNIKI_ZDARZEN z polem `okno`): twoje Okrzyki na `uuidInnego` (cel ataku
  * albo atakujący w oknie obrony) i inne postacie na bieżącej scenie z twoim Okrzykiem Do Ataku albo Do Obrony. Puste, gdy
@@ -86,7 +79,7 @@ function efektyOkrzykow(aktor) {
 function liczbyOkrzykow(aktor, uuidInnego) {
   const klucze = [...new Set((aktor.system.atuty ?? []).map(e => e.zaKazde).filter(k => LICZNIKI_ZDARZEN[k]?.okno))];
   if (!klucze.length) return {};
-  const twoje = aktor.items.filter(i => i.type === "okrzyk").map(i => i.uuid);
+  const twoje = twojeOkrzyki(aktor);
   const liczby = {};
   if (klucze.includes("twojeOkrzykiNaCelu") && uuidInnego) {
     const inny = fromUuidSync(uuidInnego, { strict: false });

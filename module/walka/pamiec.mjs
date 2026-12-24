@@ -8,6 +8,7 @@ import { atutyPierwszegoTrafienia } from "../rules/atuty.mjs";
 import { wlascicieleTowarzysza, uuidSwiata } from "../rules/towarzysze.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { poNokaucie } from "./nokaut.mjs";
+import { podtrzymanieOkrzykow } from "./okrzyki.mjs";
 import { wykonaj, zarejestruj, uprawniony } from "../czat/socket.mjs";
 
 /**
@@ -34,6 +35,8 @@ export async function poTrafieniu(karta, cel, aktor, { nokaut = false } = {}) {
     await wykonaj("zapiszZdarzenia", { aktor: karta.aktor, zdarzenia: ["trafienie", `trafienie@${aktor.uuid}`,
       ...(dystans ? ["trafienie:dystans"] : []), ...(nokaut ? ["nokaut"] : [])] }, atakujacy.isOwner);
     if (nokaut) await poNokaucie(atakujacy, aktor);
+    // Podtrzymanie (Wichrzyciel): efekty Okrzyków atakującego trwają o turę dłużej (walka/okrzyki.mjs).
+    await podtrzymanieOkrzykow(atakujacy);
   }
 
   const pamiec = aktor.pamiec;

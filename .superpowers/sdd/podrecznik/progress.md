@@ -120,3 +120,5 @@
 - Worker 4.10: wysłane 4.10k i 4.10l.
 - Zlecone testy e2e 4.10b–j w Foundry (general-purpose opus, kopia 5265361, zestaw 170-zdolnosci-410.mjs).
 - 4.10k (okazje ze sceny) i 4.10l (liczniki Okrzyków) gotowe, 642 testy.
+- Worker 4.10: wysłane 4.10m i 4.10n.
+- 4.10m (skutki Okrzyków) i 4.10n (Okrzyki z poziomu przez pole przedmioty) gotowe, 651 testów; naprawa flagi przedmiotów poziomu teraz jednorazowa (flaga przedmiotyPoziomowNaprawione).

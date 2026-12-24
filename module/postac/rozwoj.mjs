@@ -17,7 +17,8 @@
  * zrobiona w samej zdolności zapisuje się też w jej archetypie albo typie, więc obie wersje są zawsze takie same.
  *
  * Poziom archetypu albo typu z polem `przedmioty` (Podstawowa Formuła, Podstawowa Inwokacja) daje te przedmioty
- * z kompendiów magii po osiągnięciu poziomu (`uzgodnijPrzedmiotyPoziomow`), każdy raz: usunięty ręcznie nie wraca.
+ * z kompendiów magii albo Okrzyków po osiągnięciu poziomu (`uzgodnijPrzedmiotyPoziomow`), każdy raz: usunięty ręcznie
+ * nie wraca. Okrzyk z poziomu (Do Obrony!, Trafna Obelga) znika, gdy postać straci ten poziom.
  *
  * Atut z polem `okrzyk` (Pomoc, Przerażenie…) dodaje ten okrzyk z kompendium „Okrzyki” na kartę, a usunięty atut go
  * zabiera (`uzgodnijOkrzyki`). Okrzyk przeciągnięty ręcznie nie należy do żadnego atutu i zostaje.
@@ -27,7 +28,8 @@ import { kompendium } from "../kompendia.mjs";
 import {
   FLAGA_POWTORZONE, powtorzoneStartowe, opcjePowtorzonej, rozstrzygnijPowtorzona, cofnijPowtorzona, zamianyDoCofniecia
 } from "../rules/rozwoj.mjs";
-import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie, grupaCechy, okrzykiZAtutow, przedmiotyPoziomow, naprawDanePrzedmiotow } from "../rules/rozwoj.mjs";
+import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie, grupaCechy, okrzykiZAtutow, przedmiotyPoziomow, naprawDanePrzedmiotow,
+  przedmiotyPonadPoziom } from "../rules/rozwoj.mjs";
 import { pasujeDoFrazy } from "../rules/lista.mjs";
 import { czekajaceWybory, kluczWyboru, znacznikPoczatku, flagaPoczatku } from "../rules/plemie.mjs";
 import {
@@ -65,6 +67,10 @@ export function zarejestrujRozwoj() {
     if (item.type === "zdolnosc" && item.parent instanceof Actor && !opcje.eleoraSynchronizacja) item.updateSource({ "system.zrodlo": "", "system.poziom": 0 });
     // Okrzyk przeciągnięty ręcznie (także z innej postaci) nie należy do atutu tej postaci.
     if (item.type === "okrzyk" && item.parent instanceof Actor && !opcje.eleoraSynchronizacja && item.system.zrodlo) item.updateSource({ "system.zrodlo": "" });
+    // Przedmiot z poziomu przeciągnięty ręcznie (także z innej postaci) nie należy do poziomu tej postaci.
+    if (item.parent instanceof Actor && !opcje.eleoraSynchronizacja && item.getFlag(SYSTEM_ID, FLAGA_PRZEDMIOTU_POZIOMU)) {
+      item.updateSource({ [`flags.${SYSTEM_ID}.${FLAGA_PRZEDMIOTU_POZIOMU}`]: null });
+    }
     // Kopia z innej postaci: na tej karcie jeszcze niczego nie dała.
     if (item.parent instanceof Actor && naliczone(item)) item.updateSource({ [`flags.${SYSTEM_ID}.${FLAGA_NALICZONE}`]: false });
   });
@@ -198,21 +204,36 @@ async function uzgodnij(aktor) {
 }
 
 /** Kompendia, w których szukamy przedmiotów z poziomów archetypu i typu (pole `przedmioty`). */
-const KOMPENDIA_PRZEDMIOTOW_POZIOMU = ["arkana", "wiara", "dzika-magia", "zaklecia"];
+const KOMPENDIA_PRZEDMIOTOW_POZIOMU = ["arkana", "wiara", "dzika-magia", "zaklecia", "okrzyki"];
 /** Flaga postaci: klucze przedmiotów z poziomów, które już dostała (rules/rozwoj.mjs → przedmiotyPoziomow). */
 const FLAGA_PRZEDMIOTOW_POZIOMU = "przedmiotyPoziomow";
+/** Flaga postaci: jednorazowa naprawa `przedmiotyPoziomow` (rules/rozwoj.mjs → naprawDanePrzedmiotow) już zrobiona. */
+const FLAGA_NAPRAWY_PRZEDMIOTOW = "przedmiotyPoziomowNaprawione";
+/** Flaga przedmiotu: klucz poziomu, z którego go dodano (rules/rozwoj.mjs → przedmiotyPonadPoziom). */
+const FLAGA_PRZEDMIOTU_POZIOMU = "przedmiotPoziomu";
 
 /**
  * Przedmioty z osiągniętych poziomów (pole poziomu `przedmioty`): brakujące z kompendiów magii, każdy raz. Przedmiot,
  * który postać już ma (ta sama nazwa), tylko się zapisuje jako dany. Brak w kompendium: ostrzeżenie, a przy następnym
- * uzgadnianiu kolejna próba.
+ * uzgadnianiu kolejna próba. Okrzyk z poziomu, którego postać już nie ma, znika, a jego klucz wypada z flagi.
  */
 async function uzgodnijPrzedmiotyPoziomow(aktor) {
-  const zapisane = aktor.getFlag(SYSTEM_ID, FLAGA_PRZEDMIOTOW_POZIOMU) ?? [];
-  const dane = naprawDanePrzedmiotow(zapisane, aktor.items.contents);
+  const archetypy = archetypyPostaci(aktor);
+  let zapisane = aktor.getFlag(SYSTEM_ID, FLAGA_PRZEDMIOTOW_POZIOMU) ?? [];
+  const ponad = przedmiotyPonadPoziom(archetypy, aktor.items.map(i => ({ id: i.id, type: i.type, klucz: i.getFlag(SYSTEM_ID, FLAGA_PRZEDMIOTU_POZIOMU) })));
+  if (ponad.usun.length) {
+    await aktor.deleteEmbeddedDocuments("Item", ponad.usun, synchronizacja());
+    zapisane = zapisane.filter(k => !ponad.klucze.includes(k));
+    await aktor.setFlag(SYSTEM_ID, FLAGA_PRZEDMIOTOW_POZIOMU, zapisane);
+  }
+  // Jednorazowa naprawa flagi z czasów, gdy zdolność o tej samej nazwie liczyła się jako przedmiot; potem ręcznie
+  // usunięty przedmiot nie wraca.
+  const naprawa = !aktor.getFlag(SYSTEM_ID, FLAGA_NAPRAWY_PRZEDMIOTOW);
+  const dane = naprawa ? naprawDanePrzedmiotow(zapisane, aktor.items.contents) : zapisane;
+  if (naprawa) await aktor.setFlag(SYSTEM_ID, FLAGA_NAPRAWY_PRZEDMIOTOW, true);
   // Zdolność poziomu nosi czasem nazwę przyznawanego przedmiotu („Formuła Bryzara”), więc się nie liczy.
   const posiadane = aktor.items.filter(i => i.type !== "zdolnosc").map(i => i.name);
-  const lista = przedmiotyPoziomow(archetypyPostaci(aktor), { dane, posiadane });
+  const lista = przedmiotyPoziomow(archetypy, { dane, posiadane });
   if (!lista.length) {
     if (dane.length !== zapisane.length) await aktor.setFlag(SYSTEM_ID, FLAGA_PRZEDMIOTOW_POZIOMU, dane);
     return;
@@ -226,6 +247,7 @@ async function uzgodnijPrzedmiotyPoziomow(aktor) {
     if (!wzor) { brak.push(p.nazwa); continue; }
     const d = wzor.toObject();
     delete d._id;
+    foundry.utils.setProperty(d, `flags.${SYSTEM_ID}.${FLAGA_PRZEDMIOTU_POZIOMU}`, p.klucz);
     nowe.push(d);
     nazwy.add(p.nazwa.toLocaleLowerCase("pl"));
     dodane.push(p.klucz);

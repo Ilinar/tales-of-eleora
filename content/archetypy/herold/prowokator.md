@@ -2,6 +2,11 @@
 typ: typ
 nazwa: Prowokator
 archetyp: Herold
+# Przedmioty z poziomu: Okrzyk z kompendium Okrzyki trafia na kartę po osiągnięciu poziomu i znika przy jego cofnięciu.
+przedmioty:
+  # Poziom 1 – Trafna Obelga: typ daje ten Okrzyk.
+  - przedmioty: [Trafna Obelga]
+    odPoziomu: 1
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
   # Poziom 2 – Prowokacja: Okrzyk w ramach reakcji po ruchu obok przeciwnika (przycisk na liście reakcji).
@@ -54,7 +59,7 @@ skrypty:
 
 Trafna Obelga – Wykonaj test sporny Blefu przeciw Hartowi postaci – jeśli się powiedzie, postać wpada w Szał; jeśli jesteś w jej zasięgu, Atak spowodowany Szałem musi być wymierzony w ciebie. Za każde 3 sukcesy zmniejsz Atak postaci o 1.
 
-*W Foundry: przeciągnij Okrzyk „Trafna Obelga” z kompendium Okrzyki na kartę postaci. Poziom go nie dodaje sam.*
+*W Foundry: Okrzyk „Trafna Obelga” sam trafia na kartę postaci razem z typem i znika, gdy postać straci typ. Postać, która miała ten typ przed tą zmianą, dostanie Okrzyk po ponownym przeciągnięciu typu na kartę. Możesz też przeciągnąć go sam z kompendium Okrzyki.*
 
 ## Poziom 2 – Prowokacja
 
