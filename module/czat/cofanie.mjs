@@ -22,7 +22,11 @@ const F = (k, d) => game.i18n.format(k, d);
 const e = s => foundry.utils.escapeHTML(String(s ?? ""));
 const mistrzowie = () => game.users.filter(u => u.isGM).map(u => u.id);
 
-/** Rodzaj → `async (message, wpis) => …`: przywróć przycisk po cofnięciu (np. zdejmij „zastosowano” z karty). */
+/**
+ * Rodzaj → `async (message, wpis) => …`: przywróć przycisk po cofnięciu (np. zdejmij „zastosowano” z karty). Gdy
+ * przycisk zmienił coś spoza migawki postaci (sakiewka, zniżka z Treningu), funkcja cofa to sama i zwraca napis
+ * (albo listę napisów) do wiadomości o cofnięciu.
+ */
 const rodzaje = {};
 export function zarejestrujRodzajCofania(rodzaj, fn) {
   rodzaje[rodzaj] = fn;
@@ -109,8 +113,9 @@ export const cofnietoSamo = (message, klucz) => (message?.getFlag(SYSTEM_ID, "co
  * Wpis w czacie o cofnięciu: kto, co i u kogo, a potem to, co naprawdę wróciło (`o`: rules/cofanie.mjs →
  * opisCofniecia), czy pamięć walki została, przypomnienie o tabeli ran i o przytomności po cofniętym leczeniu.
  */
-function tekstCofniecia(uzytkownik, zapis, o) {
+function tekstCofniecia(uzytkownik, zapis, o, dopiski = []) {
   const czesci = [
+    ...dopiski,
     ...o.pule.map(p => `${L(`EL.Cofanie.pula.${p.typ}`)} ${p.zmiana > 0 ? "+" : "−"}${Math.abs(p.zmiana)}`),
     ...(o.stany.length ? [F("EL.Cofanie.zdjeteStany", { stany: o.stany.map(id => L(`EL.Stan.${id}.nazwa`)).join(", ") })] : []),
     ...(o.krwawienia ? [F("EL.Cofanie.zdjeteKrwawienia", { ile: o.krwawienia })] : []),
@@ -157,13 +162,14 @@ async function cofnij({ wiadomosc, klucz }, nadawca) {
   await aktor.setFlag(SYSTEM_ID, ZAPISY, bezWpisu(lista, zapis.klucz));
   if (message.isOwner) await message.setFlag(SYSTEM_ID, FLAGA, bezWpisu(wpisyZastosowan(message), klucz));
   const { opis, bledy } = await aktor.cofnijZmiany(zapis.zmiany ?? {});
+  let dopiski = [];
   try {
-    await rodzaje[zapis.rodzaj]?.(message, { ...zapis, klucz: zapis.przycisk });
+    dopiski = [await rodzaje[zapis.rodzaj]?.(message, { ...zapis, klucz: zapis.przycisk }, aktor)].flat().filter(t => typeof t === "string" && t);
   } catch (err) {
     console.error(`${SYSTEM_ID} | cofanie: przycisk`, err);
     bledy.push("przycisk");
   }
-  await naCzat(tekstCofniecia(uzytkownik, zapis, opis), { aktor });
+  await naCzat(tekstCofniecia(uzytkownik, zapis, opis, dopiski), { aktor });
   if (bledy.length) {
     const kroki = [...new Set(bledy)].map(k => L(`EL.Cofanie.krok.${k}`)).join(", ");
     await naCzat(e(F("EL.Cofanie.bledy", { nazwa: zapis.nazwa, kroki })), { whisper: mistrzowie() });

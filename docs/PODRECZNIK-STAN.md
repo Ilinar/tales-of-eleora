@@ -1400,9 +1400,9 @@ Pola, funkcje, pliki:
 - `module/walka/okno.mjs` (okno i przebieg), `lang/pl.json`, `content/zasady/czas-wolny.md` (dopisek).
 - Dane: wpis w istniejącym polu `pd.rozchody`, bez nowych pól i bez migracji.
 
-- [ ] Trening umiejętności i atrybutu: zniżka PD z limitem połowy kosztu
-- [ ] Trening nowej zdolności, zaklęcia albo receptury: karta czatu
-- [ ] Dopisek *W Foundry* w `content/zasady/czas-wolny.md`
+- [x] Trening umiejętności i atrybutu: zniżka PD z limitem połowy kosztu
+- [x] Trening nowej zdolności, zaklęcia albo receptury: karta czatu
+- [x] Dopisek *W Foundry* w `content/zasady/czas-wolny.md`
 
 **Wybory (6.6)**
 - **Zniżka od razu w poprawkach PD**, jeden wpis na umiejętność i poziom. Inna możliwość: zniżka czeka we fladze

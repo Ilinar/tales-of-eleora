@@ -21,6 +21,8 @@ import { leczenieOdpoczynku, skutekOdpoczynku } from "../rules/odpoczynek.mjs";
 import { zmeczenieKarty, zmeczenieZTempa } from "../rules/podroz.mjs";
 import { rozdzielLeczenie, zarobekPracy, walki, kradziez, dodajDoSakiewki } from "../rules/okno.mjs";
 import { doliczPoZmianie, stanKartyCiaglego } from "../rules/ciagly.mjs";
+import { znizkaTreningu, zebranaZnizka, dopiszZnizke } from "../rules/trening.mjs";
+import { FLAGA_TRENINGI } from "../rules/rozwoj.mjs";
 import { wynikiWobecCelu } from "../rules/celowanie.mjs";
 import { opisKoncaStanu, silaPostaci } from "./koniec-stanu.mjs";
 
@@ -237,6 +239,26 @@ export function kontekstPracy(karta, ocena = ocenKarte(karta)) {
   return { linie, grosze, obrazenia, dodano: Number(p.dodano) || 0, przyjete: Number(p.przyjete) || 0 };
 }
 
+/**
+ * Trening w Oknie (rules/trening.mjs): zniżka z tego treningu, zebrana razem i limit. Liczy się z sukcesów w chwili
+ * wyświetlenia (Kość Heroizmu po rzucie się liczy); po zapisaniu karta pokazuje zapisaną zniżkę.
+ * @returns {{linie: string[], ile: number, zapisano: number}}
+ */
+export function kontekstTreningu(karta, ocena = ocenKarte(karta)) {
+  const t = karta.trening;
+  const F = (k, d) => game.i18n.format(k, d), L = k => game.i18n.localize(k);
+  const zapisano = Number(t.zapisano) || 0;
+  const w = znizkaTreningu({ koszt: t.koszt, dotychczas: t.dotychczas, sukcesy: ocena.sukcesy });
+  const cel = { nazwa: t.nazwa, obecny: t.poziom - 1, poziom: t.poziom };
+  const linie = [];
+  if (zapisano) linie.push(F("EL.Trening.wynik", { ...cel, ile: zapisano, razem: Math.min(w.limit, (Number(t.dotychczas) || 0) + zapisano), limit: w.limit }));
+  else if (!w.udany) linie.push(L("EL.Trening.nieudany"));
+  else if (!w.ile) linie.push(F("EL.Trening.pelnyLimit", { ...cel, limit: w.limit }));
+  else linie.push(F("EL.Trening.wynik", { ...cel, ile: w.ile, razem: w.razem, limit: w.limit }));
+  if (w.udany || zapisano) linie.push(F("EL.Trening.przypomnienie", cel));
+  return { linie, ile: zapisano ? 0 : w.ile, zapisano };
+}
+
 /** Opieka Medyczna: pula, ile zostało i pacjenci z kluczami wyleczonych punktów (każdy napis cofa jeden punkt). */
 function kontekstOpieki(opieka, ocena) {
   const cele = (opieka.cele ?? []).map((c, i) => ({ i, nazwa: c.nazwa, klucze: c.klucze ?? [] }));
@@ -268,6 +290,8 @@ function kontekst(karta) {
     ...(karta.opieka ? { opieka: kontekstOpieki(karta.opieka, ocena) } : {}),
     // Praca w Oknie: zarobek, obrażenia z Walk, kara za Kradzież, poziomy substancji z Alchemii (rules/okno.mjs).
     ...(karta.praca ? { praca: kontekstPracy(karta, ocena) } : {}),
+    // Trening w Oknie: zniżka PD na następny poziom (rules/trening.mjs).
+    ...(karta.trening ? { trening: kontekstTreningu(karta, ocena) } : {}),
     // Próba testu ciągłego: dopisane sukcesy, suma i cel (rules/ciagly.mjs → stanKartyCiaglego).
     ...(karta.ciagly ? { ciagly: { ...karta.ciagly, ...stanKartyCiaglego(karta.ciagly), krytyczna: ocena.krytycznaPorazka } } : {})
   };
@@ -445,6 +469,10 @@ const OPERACJE = {
   praca(karta, { pole, ile = 0, cofnij = false } = {}) {
     if (!karta.praca || !["dodano", "przyjete"].includes(pole)) return;
     karta.praca[pole] = cofnij ? 0 : Math.max(0, Number(ile) || 0);
+  },
+  /** Trening w Oknie: zapisana zniżka (`cofnij`: przycisk wraca). */
+  trening(karta, { ile = 0, cofnij = false } = {}) {
+    if (karta.trening) karta.trening.zapisano = cofnij ? 0 : Math.max(0, Number(ile) || 0);
   },
   /** Opieka Medyczna: punkt wyleczony u pacjenta `cel` (`klucz`: numer kliknięcia; `cofnij`: napis znika, punkt wraca do puli). */
   opieka(karta, { cel, klucz, cofnij = false }) {
@@ -677,9 +705,33 @@ async function sakiewkaZKarty({ wiadomosc }, nadawca) {
   const { grosze } = kontekstPracy(karta);
   if (!grosze) return;
   await zmienKarte(message, { typ: "praca", pole: "dodano", ile: grosze });
-  const { zmiany } = await aktor.zapiszZmiany(() => aktor.update({ "system.sakiewka": dodajDoSakiewki(aktor.system.sakiewka, grosze) }));
-  await zapiszZastosowanie(message, { klucz: "sakiewka", rodzaj: "sakiewka", kto: nadawca, aktor, zmiany,
+  // Sakiewki nie ma w migawce postaci: cofnięcie odejmuje grosze samo (rodzaj „sakiewka” niżej).
+  await aktor.update({ "system.sakiewka": dodajDoSakiewki(aktor.system.sakiewka, grosze) });
+  await zapiszZastosowanie(message, { klucz: "sakiewka", rodzaj: "sakiewka", kto: nadawca, aktor, dane: { grosze },
     opis: game.i18n.format("EL.Praca.dodano", { grosze }) });
+}
+
+/**
+ * Trening w Oknie: przycisk „Zapisz zniżkę”. Zniżka liczy się przy kliknięciu z sukcesów karty i zniżki zebranej na ten
+ * poziom we fladze postaci (inna karta mogła ją w międzyczasie zwiększyć), z limitem połowy kosztu poziomu. Koszt PD
+ * zmniejsza rules/rozwoj.mjs → rabatyTreningu, gdy postać ma ten poziom. Prawy klik na napisie cofa zniżkę.
+ */
+async function treningZKarty({ wiadomosc }, nadawca) {
+  const message = game.messages.get(wiadomosc);
+  const karta = message && kartaZWiadomosci(message);
+  const t = karta?.trening;
+  if (!t || t.zapisano) return;
+  if (!autorWiarygodny(message, karta.aktor)) return;
+  const aktor = await fromUuid(karta.aktor);
+  if (!aktor?.system?.pd || !uprawniony(nadawca, karta.aktor) || !wiadomoscDoZapisu(message)) return;
+  const cel = { rodzaj: t.rodzaj, klucz: t.klucz, poziom: t.poziom };
+  const treningi = aktor.getFlag(SYSTEM_ID, FLAGA_TRENINGI) ?? [];
+  const { ile } = znizkaTreningu({ koszt: t.koszt, dotychczas: zebranaZnizka(treningi, cel), sukcesy: ocenKarte(karta).sukcesy });
+  if (!ile) return;
+  await zmienKarte(message, { typ: "trening", ile });
+  await aktor.setFlag(SYSTEM_ID, FLAGA_TRENINGI, dopiszZnizke(treningi, cel, ile));
+  await zapiszZastosowanie(message, { klucz: "trening", rodzaj: "trening", kto: nadawca, aktor, dane: { ...cel, ile },
+    opis: game.i18n.format("EL.Trening.zapisano", { ile }) });
 }
 
 /**
@@ -791,6 +843,7 @@ export function zarejestrujKarty() {
   zarejestrujWKolejce("opieka", opiekaZKarty);
   zarejestrujWKolejce("sakiewka", sakiewkaZKarty);
   zarejestrujWKolejce("obrazeniaPracy", obrazeniaPracyZKarty);
+  zarejestrujWKolejce("trening", treningZKarty);
   // Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk karty wraca do użycia.
   zarejestrujRodzajCofania("atak", async (message, { dane }) => {
     zajete.delete(kluczZajecia(message, dane.cel, dane.klucz));
@@ -802,7 +855,21 @@ export function zarejestrujKarty() {
   zarejestrujRodzajCofania("wylecz", message => zmienKarte(message, { typ: "wyleczono", cofnij: true }));
   zarejestrujRodzajCofania("zmeczeniePodrozy", message => zmienKarte(message, { typ: "zmeczeniePrzyjete", cofnij: true }));
   zarejestrujRodzajCofania("opieka", (message, { dane }) => zmienKarte(message, { typ: "opieka", cel: dane.cel, klucz: dane.klucz, cofnij: true }));
-  zarejestrujRodzajCofania("sakiewka", message => zmienKarte(message, { typ: "praca", pole: "dodano", cofnij: true }));
+  // Sakiewka i zniżka z Treningu są poza migawką postaci: cofa je sam rodzaj i podaje napis do wiadomości o cofnięciu.
+  zarejestrujRodzajCofania("sakiewka", async (message, { dane }, aktor) => {
+    const grosze = Number(dane?.grosze ?? kartaZWiadomosci(message)?.praca?.dodano) || 0;
+    await zmienKarte(message, { typ: "praca", pole: "dodano", cofnij: true });
+    if (!grosze || !aktor?.system?.sakiewka) return;
+    await aktor.update({ "system.sakiewka": dodajDoSakiewki(aktor.system.sakiewka, -grosze) });
+    return game.i18n.format("EL.Praca.cofnietoSakiewke", { grosze });
+  });
+  zarejestrujRodzajCofania("trening", async (message, { dane }, aktor) => {
+    await zmienKarte(message, { typ: "trening", cofnij: true });
+    const ile = Number(dane?.ile) || 0;
+    if (!ile || !aktor) return;
+    await aktor.setFlag(SYSTEM_ID, FLAGA_TRENINGI, dopiszZnizke(aktor.getFlag(SYSTEM_ID, FLAGA_TRENINGI) ?? [], dane, -ile));
+    return game.i18n.format("EL.Trening.cofnieto", { ile });
+  });
   zarejestrujRodzajCofania("obrazeniaPracy", message => zmienKarte(message, { typ: "praca", pole: "przyjete", cofnij: true }));
 }
 
@@ -949,6 +1016,7 @@ async function obsluzAkcje(message, d, ev) {
     case "ciaglyOdNowa": return ciaglyOdNowa(message);
     case "sakiewka": return karta.praca?.dodano ? undefined : wykonajUMG("sakiewka", { wiadomosc: message.id });
     case "obrazeniaPracy": return karta.praca?.przyjete ? undefined : wykonajUMG("obrazeniaPracy", { wiadomosc: message.id });
+    case "trening": return karta.trening?.zapisano ? undefined : wykonajUMG("trening", { wiadomosc: message.id });
     case "kontra": return wykonajUMG("kontra", { wiadomosc: message.id, cel: Number(d.cel) });
     case "przekieruj": {
       const { przekierujAtak } = await import("../walka/atak.mjs");

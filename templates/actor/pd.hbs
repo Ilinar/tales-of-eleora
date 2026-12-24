@@ -30,7 +30,7 @@
       {{#each pdKoszty}}
       <details class="koszty-pd" data-id="pd-{{klucz}}">
         <summary><span>{{nazwa}}</span> <strong>{{razem}}</strong></summary>
-        <ul>{{#each pozycje}}<li><span>{{nazwa}}</span> <span>{{koszt}}</span></li>{{/each}}</ul>
+        <ul>{{#each pozycje}}<li><span>{{nazwa}}{{#if trening}} <small data-tooltip="EL.PD.zTreninguOpis">({{localize "EL.PD.zTreningu" ile=trening}})</small>{{/if}}</span> <span>{{koszt}}</span></li>{{/each}}</ul>
       </details>
       {{/each}}
       <h4>{{localize "EL.PD.poprawki"}} ({{s.pd.poprawki}}) <a class="dodaj" data-action="dodajWpis" data-sciezka="system.pd.rozchody" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>

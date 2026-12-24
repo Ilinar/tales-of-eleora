@@ -36,7 +36,7 @@ Dzięki jednej akcji treningu możesz nauczyć się dowolnej zdolności, zaklęc
 
 Gdy rozwijasz Umiejętność bądź Atrybut, możesz wykonać akcje treningu, by zmniejszyć jego koszt. Wykonaj test rozwijanej umiejętności bądź atrybutu – za każdy sukces zmniejsz koszt rozwoju o 1 punkt doświadczenia – gdy wyrzucisz 0 sukcesów, trening się nie udaje. Koszt nie może spaść poniżej połowy podstawowego kosztu danej umiejętności. Taki trening można rozpocząć przed zdobyciem wymaganych punktów doświadczenia, lecz podczas ostatniej akcji treningu gracz musi już mieć ich odpowiednią liczbę. Trening nie musi być ciągły.
 
-*W Foundry: test rzuca się zwykłym testem z karty postaci. Karta liczy pełny koszt rozwoju, więc zniżkę gracz i MG uwzględniają sami, np. dopisując zaoszczędzone PD do zdobytego doświadczenia na zakładce Doświadczenie. Licznik akcji Okna w ramce „Czas wolny (Okno)” na zakładce Postać zwiększ o 1.*
+*W Foundry: kliknij „Trening” w ramce „Czas wolny (Okno)” na zakładce Postać i wybierz umiejętność albo atrybut. Okno pokazuje koszt następnego poziomu i zebraną już zniżkę. Po teście kliknij na karcie w czacie „Zapisz zniżkę”. Zniżka obniża koszt poziomu na zakładce Doświadczenie, gdy postać go zdobędzie. Gdy postać dostanie ten poziom za darmo, np. z Treningu Bojowego, zniżka przepada. Przy nauce nowej zdolności, zaklęcia lub receptury wpisz jej nazwę, a potem dodaj ją na karcie postaci. Każdy trening zwiększa licznik akcji Okna. Czy postać ma już PD na poziom, sprawdzasz sam.*
 
 ### Relacje
 

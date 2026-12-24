@@ -9,7 +9,7 @@ import { liczbaLez } from "../rules/heroizm.mjs";
 import { premiaInstrumentu } from "../rules/bard.mjs";
 import { skryptyAtutow } from "../rules/skrypty.mjs";
 import { stanPamieci, dodajLiczby } from "../rules/pamiec.mjs";
-import { kosztPostaci, MNOZNIK_TYPU } from "../rules/rozwoj.mjs";
+import { kosztPostaci, MNOZNIK_TYPU, FLAGA_TRENINGI } from "../rules/rozwoj.mjs";
 import { TWORZENIE_DOMYSLNE } from "../rules/tworzenie.mjs";
 import { migrujCelowanie } from "../rules/celowanie.mjs";
 import { obrazeniaImprowizowanej } from "../rules/bron.mjs";
@@ -218,6 +218,7 @@ export class PostacData extends foundry.abstract.TypeDataModel {
   _policz(przedmioty) {
     const rozwoj = kosztPostaci({
       atrybuty: this.atrybuty, umiejetnosci: this.umiejetnosci, przedmioty: this.parent?.items ?? [], efekty: przedmioty.atuty ?? [],
+      treningi: this.parent?.flags?.[SYSTEM_ID]?.[FLAGA_TRENINGI] ?? [],
       mnoznik: Number(game.settings.get(SYSTEM_ID, "kosztPoziomuTypu")) || MNOZNIK_TYPU
     });
     policzPochodne(this, { ...przedmioty, rozwoj });

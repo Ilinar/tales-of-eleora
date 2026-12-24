@@ -531,6 +531,14 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   nie sprawdza. Trochę boli… i Krąg Walki działają przy każdym rodzaju Pracy z okna Pracy, ale nie przy Opiece
   Medycznej. Bagienna Alchemia tylko w Alchemii z okna Pracy. Zmiana: `EFEKTY_ATUTOW.okno` w `module/config.mjs`
   i `praca()` w `module/walka/okno.mjs`.
+- **Trening**: zniżka PD trafia do flagi postaci (nie do ręcznych poprawek PD) i obniża koszt poziomu dopiero wtedy,
+  gdy postać go ma; nie działa na poziomie startowym ani na poziomie podniesionym za darmo (Trening Bojowy, Wzrost
+  Mocy), tam zostaje we fladze i wraca po cofnięciu darmowego poziomu. Limit to połowa kosztu razem ze zmianami
+  z atutów, zaokrąglona tak, by koszt był co najmniej połową w górę (15 PD: zniżka najwyżej 7). Zniżka zawsze na
+  następny poziom; zapisuje ją przycisk na karcie (liczy Kość Heroizmu po rzucie, prawy klik cofa). Nauka nowej
+  zdolności to sama karta czatu. Inna możliwość: wpis w poprawkach PD, przeniesienie zniżki na następny poziom,
+  zniżka na zapas. Zmiana: `module/rules/trening.mjs`, `rabatyTreningu` i `limitZnizki` w `module/rules/rozwoj.mjs`,
+  `trening()` w `module/walka/okno.mjs`.
 - **Ciężar w podróży** (Zasada Alternatywna, włącza ją MG w ustawieniach świata): przy każdym naliczeniu (po 8
   godzinach, potem po każdych rozpoczętych 4) każdy rozpoczęty punkt Ciężaru ponad Udźwig daje 1 punkt Zmęczenia.
   Inna możliwość: zaokrąglać w dół, naliczać raz. Zmiana: `ciezarWPodrozy` i `PODROZ.ciezar`. Zwykłe przeciążenie

@@ -671,6 +671,23 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** zarobek po Kości Heroizmu wydanej po rzucie; cofanie sakiewki; Chłostę u postaci
   z Pancerzem; Krąg Walki (dwa okna testu po kolei); wygląd karty Pracy w ciemnym motywie.
 
+### Trening w Oknie (jeszcze niesprawdzony w Foundry)
+- **Przycisk „Trening”** w ramce „Czas wolny (Okno)” pyta, co postać trenuje. Lista pokazuje każdą umiejętność
+  i atrybut z następnym poziomem, jego kosztem i zebraną zniżką, np. „Atletyka 3 → 4: 20 PD, zniżka 3 z najwyżej 10”.
+  Trening liczy się jako akcja Okna.
+- Po teście karta w czacie podaje zniżkę z tego treningu i ile zebrano razem. Przy 0 sukcesów trening się nie udaje.
+  Koszt nie spada poniżej połowy, więc przy 15 PD zniżka wynosi najwyżej 7.
+- **„Zapisz zniżkę”** na karcie zapisuje ją na postaci. Koszt na zakładce Doświadczenie maleje dopiero wtedy, gdy
+  postać ma ten poziom, a pozycja pokazuje „zniżka z Treningu”. Trening przed zdobyciem PD po prostu czeka.
+- Gdy postać dostanie ten sam poziom za darmo (Trening Bojowy, Wzrost Mocy), zniżka z Treningu przepada: poziom
+  i tak nic nie kosztuje.
+- **Nauka** nowej zdolności, zaklęcia albo receptury: wpisz nazwę, a karta w czacie przypomni, żeby dodać ją na
+  karcie postaci. Bez testu.
+- Prawy klik na napisie „Zapisano zniżkę” cofa zniżkę. Cofnięcie „Dodaj do sakiewki” przy Pracy zabiera grosze
+  z sakiewki.
+- **Sprawdźcie szczególnie:** zniżkę po Kości Heroizmu wydanej po rzucie; dwa treningi tego samego poziomu; podniesienie
+  umiejętności i koszt na zakładce Doświadczenie; trening Woli (20 PD za poziom); cofanie zniżki i sakiewki.
+
 ### Test ciągły (jeszcze niesprawdzony w Foundry)
 - **Ramka „Testy ciągłe”** na zakładce Postać. Przycisk „+” dodaje nowy test ciągły. W jego oknie wpisz nazwę, wybierz
   test (umiejętność, atrybut albo statystykę), cel (ile sukcesów razem) i czas jednej próby, np. „1 dzień”. MG może też

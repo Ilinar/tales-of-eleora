@@ -648,7 +648,33 @@
       "dodano": "Dodano do sakiewki: {grosze} groszy",
       "przyjmij": "Przyjmij obrażenia Fizyczne: {ile}",
       "przyjmijOpis": "Obrażenia idą bez Pancerza i Odporności.",
-      "przyjeto": "Przyjęto obrażenia Fizyczne: {ile}"
+      "przyjeto": "Przyjęto obrażenia Fizyczne: {ile}",
+      "cofnietoSakiewke": "z sakiewki zabrano {grosze} groszy"
+    },
+    "Trening": {
+      "opis": "Tydzień treningu. Rozwijasz umiejętność albo atrybut o 1 poziom (test obniża koszt w PD) albo uczysz się nowej zdolności, zaklęcia lub receptury.",
+      "co": "Co trenujesz",
+      "nauka": "Nowa zdolność, zaklęcie albo receptura (bez testu)",
+      "nazwa": "Czego się uczysz",
+      "nazwaPodpowiedz": "np. Trening Bojowy",
+      "grupaAtrybuty": "Atrybuty",
+      "grupaUmiejetnosci": "Umiejętności",
+      "cel": "{nazwa} {obecny} → {poziom}: {koszt} PD, zniżka {zebrane} z najwyżej {limit}",
+      "dalej": "Dalej",
+      "tytul": "Trening: {nazwa}",
+      "uwaga": "Każdy sukces obniża koszt poziomu {poziom} o 1 PD, najwyżej do połowy kosztu. Przy 0 sukcesów trening się nie udaje.",
+      "wynik": "Trening ({nazwa} {obecny} → {poziom}): −{ile} PD, razem −{razem} z najwyżej −{limit}.",
+      "nieudany": "Trening się nie udaje (0 sukcesów).",
+      "pelnyLimit": "Zniżka na {nazwa} {poziom} jest już pełna (−{limit} PD). Ten trening jej nie zwiększa.",
+      "przypomnienie": "Zniżka obniży koszt, gdy podniesiesz {nazwa} na {poziom}. Przed ostatnim treningiem postać musi mieć PD na ten poziom.",
+      "zapisz": "Zapisz zniżkę: −{ile} PD",
+      "zapiszOpis": "Zniżka zostaje na karcie postaci i obniża koszt poziomu, gdy postać go zdobędzie. Gdy postać podniesie ten poziom darmowym poziomem (Trening Bojowy, Wzrost Mocy), zniżka przepada, bo poziom i tak nic nie kosztuje.",
+      "zapisano": "Zapisano zniżkę: −{ile} PD",
+      "cofnieto": "zniżka z Treningu mniejsza o {ile} PD",
+      "naukaTytul": "Trening: nauka",
+      "naukaCzat": "Trening: nauka „{nazwa}”. Dodaj ją na karcie postaci i zapłać jej koszt w PD.",
+      "naukaBezNazwy": "Trening: nauka nowej zdolności, zaklęcia albo receptury. Dodaj ją na karcie postaci i zapłać jej koszt w PD.",
+      "brakCelu": "Nie ma czego trenować: żaden atrybut ani umiejętność nie ma płatnego następnego poziomu."
     },
     "Okno": {
       "tytul": "Czas wolny (Okno)",
@@ -664,7 +690,6 @@
       "noweOkno": "Nowe Okno",
       "noweOknoOpis": "Jak nowy tydzień, a do tego czyści listę akcji w tym Oknie.",
       "noweOknoCzat": "Nowe Okno: licznik akcji od zera, Odpoczynek znów darmowy, lista akcji wyczyszczona.",
-      "wskazowka": "Trening: rzuć zwykły test z karty postaci i zwiększ licznik akcji o 1.",
       "akcje": { "relacje": "Relacje", "poszukiwania": "Poszukiwania", "opieka": "Opieka Medyczna", "praca": "Praca", "trening": "Trening" },
       "licz": "Licz jako akcję Okna",
       "liczOpis": "Odznacz, gdy MG pozwolił na tę akcję poza limitem albo gdy pozwala na nią cecha (np. „A co u ciebie?”).",
@@ -2187,6 +2212,8 @@
       "wydaneOpis": "Karta liczy to sama. Umiejętności startowe z plemienia i stanu są darmowe. Jeśli postać dostała atut za darmo, wpisz w nim koszt 0.",
       "poprawki": "Ręczne poprawki",
       "poprawkiOpis": "Liczba ujemna zmniejsza wydane PD (np. trening z mistrzem −20), dodatnia je zwiększa.",
+      "zTreningu": "zniżka z Treningu −{ile}",
+      "zTreninguOpis": "Zniżki zapisane przyciskiem na karcie Treningu w czacie. Prawy klik na napisie „Zapisano zniżkę” w czacie cofa zniżkę.",
       "grupa": {
         "atrybuty": "Atrybuty", "umiejetnosci": "Umiejętności", "cechy": "Cechy", "zdolnosci": "Zdolności", "archetypy": "Archetypy",
         "typy": "Poziomy typów", "stan": "Stan"

@@ -78,6 +78,26 @@ export function kosztUmiejetnosci(poziom, startowy = 0, { nowa = 0 } = {}) {
   return kosztPoziomow(startowy, poziom, 5) + (!(startowy > 0) && poziom >= 1 ? Math.max(0, nowa) : 0);
 }
 
+/**
+ * Koszt jednego poziomu: ile PD kosztuje podniesienie atrybutu albo umiejętności z `poziom` − 1 na `poziom`, z tymi
+ * samymi zmianami kosztu z atutów co kosztAtrybutu i kosztUmiejetnosci. Poziom, który postać ma za darmo (atrybut 1,
+ * umiejętność do poziomu startowego), kosztuje 0.
+ * @param {"atrybut"|"umiejetnosc"} rodzaj
+ * @param {string} klucz
+ * @param {number} poziom  poziom po podniesieniu
+ * @param {{zmiany?: ReturnType<typeof zmianyKosztu>, startowy?: number}} [o]
+ */
+export function kosztPoziomu(rodzaj, klucz, poziom, { zmiany = zmianyKosztu(), startowy = 0 } = {}) {
+  const p = poziomN(poziom);
+  if (p < 1) return 0;
+  if (rodzaj === "atrybut") return kosztAtrybutu(klucz, p, zmiany.atrybuty[klucz]) - kosztAtrybutu(klucz, p - 1, zmiany.atrybuty[klucz]);
+  const nowa = { nowa: zmiany.nowaUmiejetnosc };
+  return kosztUmiejetnosci(p, startowy, nowa) - kosztUmiejetnosci(p - 1, startowy, nowa);
+}
+
+/** Koszt następnego poziomu (obecny + 1); kosztPoziomu. */
+export const kosztNastepnegoPoziomu = (rodzaj, klucz, obecny, o = {}) => kosztPoziomu(rodzaj, klucz, poziomN(obecny) + 1, o);
+
 /*
  * Darmowy poziom umiejętności (Trening Bojowy, Wzrost Mocy): efekt zdolności `kosztRozwoju: darmowyPoziom`, a w polu
  * `umiejetnosc` grupa (config.GRUPY_DARMOWEGO_POZIOMU) albo jedna umiejętność. Każdy taki efekt to jedno podniesienie
@@ -152,6 +172,15 @@ export function cofnijDarmowy(system, nr, obecny) {
  * @returns {Record<string, number>}
  */
 export function rabatyDarmowychPoziomow(przedmioty = [], umiejetnosci = {}, startowe = {}) {
+  return Object.fromEntries(Object.entries(darmoweUmiejetnosci(przedmioty, umiejetnosci, startowe))
+    .map(([k, s]) => [k, 5 * [...s].reduce((a, p) => a + p, 0)]));
+}
+
+/**
+ * Poziomy umiejętności opłacone darmowym poziomem (te same warunki co rabatyDarmowychPoziomow).
+ * @returns {Record<string, Set<number>>}
+ */
+export function darmoweUmiejetnosci(przedmioty = [], umiejetnosci = {}, startowe = {}) {
   const poziomy = {};
   for (const i of przedmioty) {
     if (i.type !== "zdolnosc") continue;
@@ -161,7 +190,48 @@ export function rabatyDarmowychPoziomow(przedmioty = [], umiejetnosci = {}, star
       (poziomy[d.umiejetnosc] ??= new Set()).add(d.poziom);
     }
   }
-  return Object.fromEntries(Object.entries(poziomy).map(([k, s]) => [k, 5 * [...s].reduce((a, p) => a + p, 0)]));
+  return poziomy;
+}
+
+/*
+ * Zniżka z Treningu (zasady, „Czas wolny (Okna)” → „Trening”; okno i przebieg w walka/okno.mjs, liczenie zniżki
+ * w rules/trening.mjs). Zebrane zniżki leżą we fladze postaci `treningi`: lista { rodzaj: "atrybut"|"umiejetnosc",
+ * klucz, poziom, pd }, jeden wpis na cel i poziom. Zniżka zmniejsza koszt tego poziomu dopiero wtedy, gdy postać go ma
+ * (trening przed zdobyciem PD czeka), najwyżej o połowę kosztu poziomu. Poziom opłacony darmowym poziomem (Trening
+ * Bojowy, Wzrost Mocy) albo poziom startowy nic nie kosztuje, więc zniżka z Treningu go nie dotyczy i się nie sumuje.
+ */
+
+/** Flaga postaci z zebranymi zniżkami z Treningu. */
+export const FLAGA_TRENINGI = "treningi";
+
+/** Najwyższa zniżka na poziom: koszt nie spada poniżej połowy (w górę), np. 15 PD → najwyżej 7. */
+export const limitZnizki = koszt => Math.floor(Math.max(0, poziomN(koszt)) / 2);
+
+/**
+ * Zniżki z Treningu, które naprawdę zmniejszają koszt: dla każdego atrybutu i umiejętności suma po poziomach, które
+ * postać ma, które są płatne (ponad startowe, nie z darmowego poziomu) i z limitem połowy kosztu poziomu.
+ * @param {{rodzaj: string, klucz: string, poziom: number, pd: number}[]} treningi  flaga `treningi`
+ * @param {object} o
+ * @param {Record<string, {wartosc: number}>} [o.atrybuty]
+ * @param {Record<string, {poziom: number}>} [o.umiejetnosci]
+ * @param {Record<string, number>} [o.startowe]
+ * @param {Record<string, Set<number>>} [o.darmowe]  darmoweUmiejetnosci
+ * @param {ReturnType<typeof zmianyKosztu>} [o.zmiany]
+ * @returns {{atrybut: Record<string, number>, umiejetnosc: Record<string, number>}}
+ */
+export function rabatyTreningu(treningi = [], { atrybuty = {}, umiejetnosci = {}, startowe = {}, darmowe = {}, zmiany = zmianyKosztu() } = {}) {
+  const wynik = { atrybut: {}, umiejetnosc: {} };
+  for (const t of Array.isArray(treningi) ? treningi : []) {
+    const poziom = poziomN(t?.poziom);
+    const pd = Math.max(0, poziomN(t?.pd));
+    if (!pd || poziom < 1 || !(t.rodzaj in wynik)) continue;
+    const obecny = poziomN(t.rodzaj === "atrybut" ? atrybuty[t.klucz]?.wartosc : umiejetnosci[t.klucz]?.poziom);
+    if (obecny < poziom || (t.rodzaj === "umiejetnosc" && darmowe[t.klucz]?.has(poziom))) continue;
+    const koszt = kosztPoziomu(t.rodzaj, t.klucz, poziom, { zmiany, startowy: startowe[t.klucz] });
+    const ile = Math.min(pd, limitZnizki(koszt));
+    if (ile > 0) wynik[t.rodzaj][t.klucz] = (wynik[t.rodzaj][t.klucz] ?? 0) + ile;
+  }
+  return wynik;
 }
 
 /** Cechy negatywne dają przy tworzeniu postaci łącznie najwyżej tyle PD. */
@@ -298,15 +368,19 @@ export function pdZPowtorzonych(przedmioty = []) {
  * @param {Iterable<{type: string, name: string, system: object}>} [o.przedmioty]
  * @param {number} [o.mnoznik]  mnożnik kosztu poziomu typu
  * @param {object[]} [o.efekty]  efekty atutów: zmiany kosztu rozwoju (efekt `kosztRozwoju`)
+ * @param {object[]} [o.treningi]  zniżki z Treningu (flaga `treningi`, rabatyTreningu); pozycja dostaje `trening`
  * @returns {{grupy: {klucz: string, razem: number, pozycje: object[]}[], razem: number, negatywne: number, powtorzone: number}}
  *   `negatywne`: PD, które dodają cechy negatywne (z limitem); `powtorzone`: PD z zasady domowej o powtórzonej
  *   umiejętności startowej (pdZPowtorzonych)
  */
-export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = [], mnoznik = MNOZNIK_TYPU, efekty = [] } = {}) {
+export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = [], mnoznik = MNOZNIK_TYPU, efekty = [], treningi = [] } = {}) {
   const lista = [...przedmioty];
   const zmiany = zmianyKosztu(efekty);
   const startowe = poziomyStartowe(lista);
+  const darmowe = darmoweUmiejetnosci(lista, umiejetnosci, startowe);
   const rabaty = rabatyDarmowychPoziomow(lista, umiejetnosci, startowe);
+  const trening = rabatyTreningu(treningi, { atrybuty, umiejetnosci, startowe, darmowe, zmiany });
+  const zTreningiem = (p, ile) => ile ? { ...p, koszt: Math.max(0, p.koszt - ile), trening: ile } : p;
   const typy = lista.filter(i => i.type === "typ");
   // Jeden typ = jeden archetyp; archetyp, który nie ma jeszcze typu, też jest kolejnym archetypem.
   const archetypy = [...typy.map(t => t.system.archetyp || t.name),
@@ -314,10 +388,12 @@ export function kosztPostaci({ atrybuty = {}, umiejetnosci = {}, przedmioty = []
   const cechy = lista.filter(i => i.type === "cecha" && i.system.rodzaj !== "akcja");
   const atuty = grupa => cechy.filter(i => grupaCechy(i.system.rodzaj) === grupa).map(i => ({ nazwa: i.name, koszt: i.system.koszt }));
   const pozycje = {
-    atrybuty: Object.entries(atrybuty).map(([klucz, a]) => ({ klucz, poziom: a.wartosc, koszt: kosztAtrybutu(klucz, a.wartosc, zmiany.atrybuty[klucz]) })),
-    // Darmowe poziomy (Trening Bojowy, Wzrost Mocy) zmniejszają koszt umiejętności (rabatyDarmowychPoziomow).
-    umiejetnosci: Object.entries(umiejetnosci).map(([klucz, u]) => ({ klucz, poziom: u.poziom,
-      koszt: Math.max(0, kosztUmiejetnosci(u.poziom, startowe[klucz], { nowa: zmiany.nowaUmiejetnosc }) - (rabaty[klucz] ?? 0)) })),
+    atrybuty: Object.entries(atrybuty).map(([klucz, a]) => zTreningiem({ klucz, poziom: a.wartosc,
+      koszt: kosztAtrybutu(klucz, a.wartosc, zmiany.atrybuty[klucz]) }, trening.atrybut[klucz])),
+    // Darmowe poziomy (Trening Bojowy, Wzrost Mocy) zmniejszają koszt umiejętności (rabatyDarmowychPoziomow),
+    // a zniżki z Treningu koszt atrybutów i umiejętności (rabatyTreningu).
+    umiejetnosci: Object.entries(umiejetnosci).map(([klucz, u]) => zTreningiem({ klucz, poziom: u.poziom,
+      koszt: Math.max(0, kosztUmiejetnosci(u.poziom, startowe[klucz], { nowa: zmiany.nowaUmiejetnosc }) - (rabaty[klucz] ?? 0)) }, trening.umiejetnosc[klucz])),
     cechy: atuty("cechy"),
     zdolnosci: atuty("zdolnosci"),
     archetypy: archetypy.map((nazwa, i) => ({ nazwa, koszt: kosztArchetypu(i) })),

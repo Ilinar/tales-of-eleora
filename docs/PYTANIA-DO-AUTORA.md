@@ -578,6 +578,11 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     tylko Fizyczne.
 96. **Test Ciągły i zwykły test**: czy Krytyczna porażka w zwykłym teście doliczonym do testu ciągłego niweczy całe
     działanie tak samo jak w próbie testu ciągłego? Przyjęte: tak, decyduje MG.
+97. **Trening i darmowy poziom**: czy zniżkę z Treningu można połączyć z darmowym poziomem z Treningu Bojowego albo
+    Wzrostu Mocy na tym samym poziomie? Jeśli nie, czy zebrana zniżka przechodzi na następny poziom? Czy „podstawowy
+    koszt” obejmuje zmiany z atutów (np. Delikatny)? Przyjęte: nie łączy się, nie przechodzi, koszt z atutami.
+98. **Trening na zapas**: czy można zbierać zniżkę na poziom dalszy niż następny (Atletyka 5 przy poziomie 3)?
+    Przyjęte: nie, zawsze następny poziom.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

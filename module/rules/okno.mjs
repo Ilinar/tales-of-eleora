@@ -13,7 +13,7 @@
  */
 import { ZAROBEK_OKNA, MIEJSCA_KRADZIEZY, NARZEDZIA_ALCHEMII, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE } from "../config.mjs";
 
-/** Akcje Okna, które liczy karta (Trening dochodzi w kolejnej partii). */
+/** Akcje Okna, które liczy karta. */
 export const AKCJE_OKNA = ["relacje", "poszukiwania", "opieka", "praca", "trening"];
 
 /** Rodzaje Poszukiwań: umiejętność testu (zasady: Handlowanie, Wiedza, Blef). */

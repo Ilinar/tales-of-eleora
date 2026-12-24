@@ -267,4 +267,14 @@
   </div>
   {{/if}}
   {{/if}}
+
+  {{#if trening}}
+  {{#each trening.linie}}<p class="okno-czasu">{{this}}</p>{{/each}}
+  {{#if (or trening.zapisano trening.ile)}}
+  <div class="przyciski stopka" data-wlasciciel="{{karta.aktor}}">
+    {{#if trening.zapisano}}<span class="zastosowano" data-cofnij="trening">{{localize "EL.Trening.zapisano" ile=trening.zapisano}}</span>
+    {{else}}<button type="button" data-akcja="trening" data-tooltip="EL.Trening.zapiszOpis">{{localize "EL.Trening.zapisz" ile=trening.ile}}</button>{{/if}}
+  </div>
+  {{/if}}
+  {{/if}}
 </div>

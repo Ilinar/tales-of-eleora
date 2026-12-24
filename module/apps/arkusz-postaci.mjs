@@ -18,7 +18,7 @@ import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczyn
 import { nazwaTestu } from "../walka/spor.mjs";
 import { stanKartyCiaglego } from "../rules/ciagly.mjs";
 import { podroz } from "../walka/podroz.mjs";
-import { relacje, poszukiwania, opieka, praca, nowyTydzienOkna, noweOknoPostaci } from "../walka/okno.mjs";
+import { relacje, poszukiwania, opieka, praca, trening, nowyTydzienOkna, noweOknoPostaci } from "../walka/okno.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
 import { PIESCI, bronieDoAtaku, poPrzeladowaniu } from "../rules/bron.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -362,7 +362,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const nazwy = { atrybuty: ATRYBUTY, umiejetnosci: UMIEJETNOSCI };
     return this.document.system.pd.koszty.filter(g => g.pozycje.length).map(g => ({
       klucz: g.klucz, nazwa: L(`EL.PD.grupa.${g.klucz}`), razem: g.razem,
-      pozycje: g.pozycje.map(p => ({ nazwa: `${p.nazwa ?? L(nazwy[g.klucz][p.klucz].etykieta)} ${p.poziom ?? ""}`.trim(), koszt: p.koszt }))
+      pozycje: g.pozycje.map(p => ({ nazwa: `${p.nazwa ?? L(nazwy[g.klucz][p.klucz].etykieta)} ${p.poziom ?? ""}`.trim(), koszt: p.koszt, trening: p.trening ?? 0 }))
     }));
   }
 
@@ -1031,6 +1031,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "relacje": return relacje(a);
       case "poszukiwania": return poszukiwania(a);
       case "praca": return praca(a);
+      case "trening": return trening(a);
       case "opieka": return opieka(a);
       case "nowyTydzien": return nowyTydzienOkna(a);
       case "noweOkno": return noweOknoPostaci(a);

@@ -6,12 +6,16 @@
  * na wyjątek, Plotkowanie z „A co u ciebie?”). Licznik śledzi, nie blokuje: akcja ponad limit tylko ostrzega.
  * Praca: Praca Zarobkowa, Walki, Kradzież i Alchemia (liczenie w rules/okno.mjs); zarobek trafia do sakiewki, a obrażenia
  * na postać przyciskami na karcie czatu (czat/karty.mjs → sakiewkaZKarty, obrazeniaPracyZKarty).
+ * Trening: test umiejętności albo atrybutu obniża koszt następnego poziomu (rules/trening.mjs); zniżkę zapisuje
+ * przycisk na karcie czatu (czat/karty.mjs → treningZKarty). Nauka nowej zdolności, zaklęcia albo receptury: bez testu.
  */
 import { SYSTEM_ID, UMIEJETNOSCI, ATRYBUTY, MIEJSCA_KRADZIEZY } from "../config.mjs";
 import {
   POSZUKIWANIA, poAkcjiOkna, celeOkna, nowyTydzien, noweOkno, rodzajePracy, umiejetnosciPracy, rzemiosloDla, maEfektOkna,
   narzedziaAlchemii, sukcesyAlchemii
 } from "../rules/okno.mjs";
+import { celeTreningu } from "../rules/trening.mjs";
+import { poziomyStartowe, FLAGA_TRENINGI } from "../rules/rozwoj.mjs";
 import { przeprowadzTest, wierszeTestu } from "./testy.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 
@@ -227,6 +231,54 @@ export async function opieka(aktor) {
     wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc, cele: celeOkna(aktor.system.okno, "praca") }),
     spor: null, umiejetnosc,
     dodatki: { test: { atrybut, umiejetnosc }, opieka: { cele, nastepny: 0 }, okno: { linie: [L("EL.Okno.opiekaOdpoczynek"), ...linie] } }
+  });
+  if (wynik) await aktor.update({ "system.okno": okno });
+  return wynik;
+}
+
+/**
+ * Trening: wybór celu (atrybut albo umiejętność z kosztem następnego poziomu i zebraną zniżką) albo nauki nowej
+ * zdolności, zaklęcia lub receptury. Cel idzie do zwykłego okna testu; karta w czacie liczy zniżkę i ma przycisk
+ * „Zapisz zniżkę”. Nauka daje tylko kartę czatu. Czy postać ma PD na poziom, system nie sprawdza.
+ */
+export async function trening(aktor) {
+  const s = aktor.system;
+  const cele = celeTreningu({ atrybuty: s.atrybuty, umiejetnosci: s.umiejetnosci, efekty: s.atuty ?? [],
+    startowe: poziomyStartowe(aktor.items), treningi: aktor.getFlag(SYSTEM_ID, FLAGA_TRENINGI) ?? [] });
+  const nazwa = c => L((c.rodzaj === "atrybut" ? ATRYBUTY : UMIEJETNOSCI)[c.klucz].etykieta);
+  const opcja = c => `<option value="${c.rodzaj}:${c.klucz}">${esc(F("EL.Trening.cel", { ...c, nazwa: nazwa(c) }))}</option>`;
+  const grupa = (rodzaj, etykieta) => {
+    const lista = cele.filter(c => c.rodzaj === rodzaj);
+    return lista.length ? `<optgroup label="${esc(L(etykieta))}">${lista.map(opcja).join("")}</optgroup>` : "";
+  };
+  const pola = `<label>${esc(L("EL.Trening.co"))} <select name="cel"><option value="nauka">${esc(L("EL.Trening.nauka"))}</option>
+    ${grupa("umiejetnosc", "EL.Trening.grupaUmiejetnosci")}${grupa("atrybut", "EL.Trening.grupaAtrybuty")}</select></label>
+    <label>${esc(L("EL.Trening.nazwa"))} <input type="text" name="nazwa" placeholder="${esc(L("EL.Trening.nazwaPodpowiedz"))}"></label>`;
+  const d = await oknoAkcji({ tytul: L("EL.Okno.akcje.trening"), opis: L("EL.Trening.opis"), pola, ok: L("EL.Trening.dalej"), ikona: "fa-solid fa-dumbbell" });
+  if (!d) return null;
+  const cel = cele.find(c => `${c.rodzaj}:${c.klucz}` === d.cel);
+  const { okno, linie } = poAkcji(aktor, "trening", !!d.liczy);
+
+  if (!cel) {
+    const tytul = String(d.nazwa ?? "").trim();
+    await aktor.update({ "system.okno": okno });
+    const tekst = [tytul ? F("EL.Trening.naukaCzat", { nazwa: tytul }) : L("EL.Trening.naukaBezNazwy"), ...linie];
+    return naCzat(`<h3>${esc(L("EL.Trening.naukaTytul"))}</h3>${tekst.map(t => `<p>${esc(t)}</p>`).join("")}`, { aktor });
+  }
+
+  const atrybut = cel.rodzaj === "atrybut" ? cel.klucz : UMIEJETNOSCI[cel.klucz].atrybut;
+  const umiejetnosc = cel.rodzaj === "umiejetnosc" ? cel.klucz : null;
+  const wynik = await przeprowadzTest(aktor, {
+    tytul: F("EL.Trening.tytul", { nazwa: nazwa(cel) }),
+    podtytul: umiejetnosc ? `${L(UMIEJETNOSCI[umiejetnosc].etykieta)} · ${L(ATRYBUTY[atrybut].etykieta)}` : L("EL.Test.samAtrybut"),
+    wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc, cele: celeOkna(s.okno, "trening") }),
+    uwaga: F("EL.Trening.uwaga", { poziom: cel.poziom }),
+    spor: null, umiejetnosc, doliczCiagly: true,
+    dodatki: {
+      test: { atrybut, umiejetnosc },
+      trening: { rodzaj: cel.rodzaj, klucz: cel.klucz, nazwa: nazwa(cel), poziom: cel.poziom, koszt: cel.koszt, dotychczas: cel.zebrane, zapisano: 0 },
+      okno: { linie }
+    }
   });
   if (wynik) await aktor.update({ "system.okno": okno });
   return wynik;

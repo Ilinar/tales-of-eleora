@@ -138,3 +138,4 @@
 - 6.5 (Praca w Oknie + cechy plemion do Okna, Arcyalchemia) gotowe, 706 testów; Receptury Alchemika i Hukówka zostają opisem. Następne: 6.6, potem 6.7.
 - Worker etapu 6: wysłane 6.6.
 - Testy e2e 4.10k–r + Władca Bestii + 6.2 (93c1f90): 108/110; błąd 4.10k (okazje ze sceny przeciw sojusznikowi) poprawiony w commicie poniżej. Przegląd etapu 4 zamknięty.
+- 6.6 (Trening; poprawka cofania sakiewki z 6.5) gotowe, 715 testów.
