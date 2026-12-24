@@ -148,3 +148,4 @@
 - Przegląd treści etapu 6 (170f669): tekst ze strony zgodny słowo w słowo; 2 średnie (dopiski Leorian i Turian nieaktualne po 6.5–6.6: Praca i Trening same dodają kość), 17 drobnych (odmiana „tego wierzchowca”, dopiski czas-wolny/podroz/oddanie/test-ciagly, lang Panorianie, DO-DECYZJI 514/516/525/535, POSTEPY). Do zlecenia workerowi po poprawkach kodu.
 - 66e056e: poprawki po przeglądzie kodu etapu 6 (punkty 1–9), 730 testów. Wysłane: testy e2e 6.7 z czystej kopii 66e056e (kroki w scratchpad/kroki-6.7.md) i poprawki treści 1–19 (worker-sonnet).
 - Poprawki treści etapu 6 (1–19) zrobione, 730 testów; dodatkowo POSTEPY: nazwa pozycji Rzemiosła.
+- Testy e2e 6.7 i poprawek (66e056e): 102/102, konsola czysta. Etap 6 i przegląd etapu 6 odhaczone, POSTEPY nagłówki, WATPLIWOSCI, CLAUDE.md status. Porcja 3 zamknięta.

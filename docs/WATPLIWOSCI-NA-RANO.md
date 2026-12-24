@@ -138,3 +138,24 @@ Sprawdź, czy tak to rozumiesz.
 sojusznikowi) jest poprawiony: postać o tym samym nastawieniu żetonu co atakujący albo trafiony nie dostaje przycisku.
 Nie sprawdzone w Foundry: Żądło, Jad, Nacięcie, Ciężar w podróży, woźnica, Trafna Obelga z poziomu, klikanie trucizn
 kontem gracza, zasięg Okrzyków. Godziny na kartach czatu są po angielsku („21 s ago”), bo tak pisze samo Foundry.
+
+## Etap 6: czas wolny, podróż, test ciągły, Oddanie inicjatywy
+
+Zrobione wszystkie partie 6.1–6.7 i przegląd kodu i treści. Testy w Foundry: czas wolny, test ciągły, Praca i Trening
+128 ze 128 sprawdzeń, Oddanie inicjatywy po poprawkach 102 ze 102; konsola bez błędów, okna czytelne w ciemnym
+motywie. Wybory, które warto przejrzeć, są w `docs/DO-DECYZJI.md`, część „Czas wolny i podróż”.
+
+Do rozważenia:
+- **Okno Opieki Medycznej** pokazuje jako możliwych pacjentów wszystkie postacie graczy w świecie. Przy kilku
+  drużynach w jednym świecie lista robi się długa. Inna możliwość: tylko postacie z żetonem na bieżącej scenie.
+- **Cofnięcie oddania inicjatywy przez MG** (prawy klik na klepsydrze) nie cofa początku tury, który przy oddaniu
+  dostał następny uczestnik. Gdy ten uczestnik ma efekty „na początek tury”, policzą się dwa razy. Dlatego cofać
+  trzeba zaraz po pomyłce.
+- **Gracz z wyłączoną mapą** (ustawienie Foundry „wyłącz płótno”) nie widzi bieżącej walki, bo Foundry wiąże walkę
+  ze sceną. Oddanie inicjatywy i inne akcje, które sprawdzają turę, tylko ostrzegają. To działanie Foundry; można
+  dopisać uwagę dla testerów.
+- „Następna runda” kliknięta przez drugiego MG (nie aktywnego) przy oddanej inicjatywie może pomieszać kolejność
+  zdarzeń tur. Przy jednym MG to nie występuje.
+
+Nie sprawdzone w Foundry: oddanie bez aktywnego MG, Podpalenie i Koncentracja magii przy oddaniu, Ciężar w podróży
+i woźnica.

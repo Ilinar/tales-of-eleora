@@ -625,7 +625,7 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   (prośba idzie do MG); Sztandar jadący z żetonem i wbity; znikanie obszarów na początku tury rzucającego; kartę
   wybuchu Petardy i Minę; stożek i linię; wygląd przycisków i panelu w ciemnym motywie.
 
-### Podróż (jeszcze niesprawdzona w Foundry)
+### Podróż (sprawdzona automatem w Foundry poza Ciężarem w podróży i woźnicą)
 - **Przycisk „Podróż”** na zakładce Bitwa, w ramce Zdrowie obok „Odpoczynku”. Okno pyta o godziny w drodze, sposób
   (pieszo, cudzym koniem, pojazdem jako pasażer albo woźnica, a także wierzchowce i pojazdy z ekwipunku postaci pod
   własną nazwą) i tempo. Od razu pokazuje, ile Zmęczenia wyjdzie i jaki to mniej więcej dystans.
@@ -637,7 +637,7 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   z kompendium od nowa, bo stare kopie w świecie nie mają liczby godzin); przyjęcie Zmęczenia przez gracza i przez MG;
   Kość Heroizmu po teście tempa; 5. punkt Zmęczenia razem z Wyczerpaniem (utrata przytomności); wygląd okna w ciemnym motywie.
 
-### Czas wolny (Okna) (jeszcze niesprawdzony w Foundry)
+### Czas wolny (Okna) (sprawdzony automatem w Foundry)
 - **Ramka „Czas wolny (Okno)”** na zakładce Postać: licznik akcji Okna w tym tygodniu (limit ustawia MG w ustawieniach
   świata, domyślnie 1), znacznik Odpoczynku w tym tygodniu i lista akcji w tym Oknie. Licznik niczego nie blokuje:
   akcja ponad limit tylko ostrzega w czacie. „Nowy tydzień” zeruje licznik i znacznik i odnawia Kości Brawury, a „Nowe
@@ -652,7 +652,7 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** Opiekę Medyczną z pacjentem innego gracza (z MG i bez MG); cofanie punktu; Odpoczynek
   postaci leczonej magicznie; ostrzeżenie ponad limit; wygląd ramki na karcie i karty Opieki w ciemnym motywie; pozycje Współpraca (Leorianie) i Niespokojna dusza (Turianie) w testach Pracy i Treningu.
 
-### Praca w Oknie (jeszcze niesprawdzona w Foundry)
+### Praca w Oknie (sprawdzona automatem w Foundry)
 - **Przycisk „Praca”** w ramce „Czas wolny (Okno)” pyta o rodzaj: Praca Zarobkowa, Walki, Kradzież albo Alchemia,
   potem o umiejętność, a przy Kradzieży o miejsce. Praca liczy się jako akcja Okna.
 - **Praca Zarobkowa:** umiejętność niebojowa, 5 groszy za sukces. Gdy postać ma Rzemiosło z tą umiejętnością, okno
@@ -670,7 +670,7 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** zarobek po Kości Heroizmu wydanej po rzucie; cofanie sakiewki; Chłostę u postaci
   z Pancerzem; Krąg Walki (dwa okna testu po kolei); wygląd karty Pracy w ciemnym motywie; pozycje Współpraca (Leorianie) i Niespokojna dusza (Turianie) w testach Pracy i Treningu.
 
-### Oddanie inicjatywy (jeszcze niesprawdzone w Foundry)
+### Oddanie inicjatywy (sprawdzone automatem w Foundry)
 - **Reakcja „Oddanie inicjatywy”** na liście akcji działa w turze postaci. Okno pokazuje uczestników, którzy w tej
   rundzie działają jeszcze po niej (przed jej drugą turą, jeśli to bestia z dwiema turami). Po wyborze postać traci
   Reakcję, tracker stawia ją zaraz za wybraną postacią i zaczyna turę następnego uczestnika.
@@ -686,7 +686,7 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   powrocie; bestię z dwiema turami; oba tryby inicjatywy w ustawieniach; oddanie przez gracza i przez MG; nową rundę, także „następną rundę” w środku
   rundy i przy „pomijaj pokonanych”; usunięcie wybranej postaci z walki; cofnięcie oddania.
 
-### Trening w Oknie (jeszcze niesprawdzony w Foundry)
+### Trening w Oknie (sprawdzony automatem w Foundry)
 - **Przycisk „Trening”** w ramce „Czas wolny (Okno)” pyta, co postać trenuje. Lista pokazuje każdą umiejętność
   i atrybut z następnym poziomem, jego kosztem i zebraną zniżką, np. „Atletyka 3 → 4: 20 PD, zniżka 3 z najwyżej 10”.
   Trening liczy się jako akcja Okna.
@@ -703,7 +703,7 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** zniżkę po Kości Heroizmu wydanej po rzucie; dwa treningi tego samego poziomu; podniesienie
   umiejętności i koszt na zakładce Doświadczenie; trening Woli (20 PD × nowy poziom); cofanie zniżki i sakiewki.
 
-### Test ciągły (jeszcze niesprawdzony w Foundry)
+### Test ciągły (sprawdzony automatem w Foundry)
 - **Ramka „Testy ciągłe”** na zakładce Postać. Przycisk „+” dodaje nowy test ciągły. W jego oknie wpisz nazwę, wybierz
   test (umiejętność, atrybut albo statystykę), cel (ile sukcesów razem) i czas jednej próby, np. „1 dzień”. MG może też
   przeciągnąć gotowy test ciągły na kartę gracza.

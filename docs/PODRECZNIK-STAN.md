@@ -3,8 +3,7 @@
 Plan i zasady pracy: `docs/PODRECZNIK-PLAN.md`. Po partii odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach
 treści działanie albo dopisek „W Foundry: …”.
 
-**Kolejność dalszej pracy.** Kod robi jeden agent naraz: reszta partii 4.10 i przegląd etapu 4, potem etap 6 (porcje z przerwą na testy w Foundry). Obok kodu idą partie samej treści, każda w swoim folderze, razem najwyżej trzech agentów. Przegląd etapu 4 obejmuje też 4.10, przegląd
-etapu 5 całą magię.
+**Kolejność dalszej pracy.** Wszystkie etapy są zrobione poza ziołami (7.4), które czekają na autora zasad.
 
 ## Etapy i partie
 
@@ -19,7 +18,7 @@ etapu 5 całą magię.
 - [x] Etap 3.3: ataki specjalne
 - [x] Przegląd etapu 3
 - [x] Etap 4: zdolności bez nowego kodu (partia na archetyp)
-- [ ] Etap 4.10: dodatki w kodzie dla zdolności, które w etapie 4 zostały opisem (część „Kandydaci do nowego kodu z etapu 4”)
+- [x] Etap 4.10: dodatki w kodzie dla zdolności, które w etapie 4 zostały opisem (część „Kandydaci do nowego kodu z etapu 4”)
 - [x] Przegląd etapu 4
 - [x] Etap 5.1: wspólne zasady magii
 - [x] Etap 5.2a: Arkana: kod (typy Słowo Mocy i Formuła, sekcja Arkana na karcie, narzędzie `magia-ze-strony`)
@@ -35,8 +34,8 @@ etapu 5 całą magię.
 - [x] Etap 5.4d: Bard (Pieśni z Występami, premia Instrumentu do Koncentracji)
 - [x] Etap 5.5: zdolności archetypów magicznych i atuty magiczne (kod, Mag, Kapłan, Guślarz, Czarownik, 50 atutów, obszary zaklęć)
 - [x] Przegląd etapu 5
-- [ ] Etap 6: czas wolny, podróż, test ciągły, Oddanie inicjatywy
-- [ ] Przegląd etapu 6
+- [x] Etap 6: czas wolny, podróż, test ciągły, Oddanie inicjatywy
+- [x] Przegląd etapu 6
 - [x] Etap 7.1: broń i pancerze ze strony (opisy i reakcje broni słowo w słowo, opisy pancerzy i tarcz)
 - [x] Etap 7.2: przedmioty, receptury i okrzyki ze strony (opisy słowo w słowo, 85 receptur z „Nałóż”, 17 nowych pozycji)
 - [x] Etap 7.3: wierzchowce i pojazdy (16 przedmiotów, chody i godziny podróży bez Zmęczenia w opisie)

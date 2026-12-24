@@ -5,8 +5,8 @@ Zasady są publicznie na https://talesofeleora.com. Grupa gra obecnie na Roll20.
 
 ## Status
 - Wydana wersja jest w `system.json`; gotowe są etapy 1, 2, 2b (reszta karty Roll20), 3 (lista akcji i reakcji), 6 (kreator postaci) i poprawki broni, sprawdzone
-  automatem w Foundry v14. Zakres, decyzje i kolejność dalszych etapów są w `docs/PLAN.md`. Trwająca praca (zdolności typów,
-  magia, czas wolny, ekwipunek): `docs/PODRECZNIK-PLAN.md`, postęp w `docs/PODRECZNIK-STAN.md`. Magię robimy według obecnej
+  automatem w Foundry v14. Zakres, decyzje i kolejność dalszych etapów są w `docs/PLAN.md`. Podręcznik w Foundry (zdolności typów,
+  magia, czas wolny, ekwipunek; zostały zioła, które czekają na autora): `docs/PODRECZNIK-PLAN.md`, postęp w `docs/PODRECZNIK-STAN.md`. Magię robimy według obecnej
   strony, a liczby, które autor zapowiedział zmienić, trzymamy w jednym miejscu. Wątpliwości nie zatrzymują pracy: rozsądny
   wybór, a wątpliwość do `docs/DO-DECYZJI.md` (co wybrano, inne możliwości, gdzie zmienić). Wyciąg zasad:
   `docs/ZASADY-NOTATKI.md`; atuty: plan w `docs/ATUTY-PLAN.md`, postęp
