@@ -6,7 +6,7 @@ import { SYSTEM_ID, CORE_ID, STANY } from "./config.mjs";
 import { PostacData, BestiaData } from "./data/actor.mjs";
 import {
   BronData, PancerzData, TarczaData, PrzedmiotData, CechaData, ZdolnoscData, EfektData, ArchetypData, TypData, PlemieData, StanData, ZaklecieData,
-  RecepturaData, OkrzykData, AkcjaData, SlowoData, FormulaData, ModlitwaData, LitaniaData, EmanacjaData
+  RecepturaData, OkrzykData, AkcjaData, SlowoData, FormulaData, ModlitwaData, LitaniaData, EmanacjaData, PiesnData
 } from "./data/items.mjs";
 import { zarejestrujRozwoj, uzgodnijZdolnosci } from "./postac/rozwoj.mjs";
 import { zarejestrujNowaPostac } from "./postac/nowa-postac.mjs";
@@ -43,7 +43,7 @@ Hooks.once("init", () => {
     bron: BronData, pancerz: PancerzData, tarcza: TarczaData, przedmiot: PrzedmiotData, cecha: CechaData, zdolnosc: ZdolnoscData,
     archetyp: ArchetypData, typ: TypData, plemie: PlemieData, stan: StanData, zaklecie: ZaklecieData,
     receptura: RecepturaData, okrzyk: OkrzykData, akcja: AkcjaData, efekt: EfektData, slowo: SlowoData, formula: FormulaData,
-    modlitwa: ModlitwaData, litania: LitaniaData, emanacja: EmanacjaData
+    modlitwa: ModlitwaData, litania: LitaniaData, emanacja: EmanacjaData, piesn: PiesnData
   };
   CONFIG.Combat.documentClass = EleoraCombat;
   CONFIG.Actor.trackableAttributes = {

@@ -13,7 +13,7 @@ import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } fr
 import { rzutZaklecia, rzutOkrzyku, zerwijZaklecie, koniecZaklecia } from "../walka/magia.mjs";
 import { inkantujSlowo, zacznijFormule, zakonczFormule, daneSekcjiArkanow } from "../walka/arkana.mjs";
 import { inkantujModlitwe, doksologia, wywolanie, daneSekcjiWiary, maWiare } from "../walka/wiara.mjs";
-import { skupienieMocy, wyladowanieMocy, rozladowanieMocy, oczyszczenie, wybuchReczny, daneSekcjiEmocji, maEmocje } from "../walka/emocje.mjs";
+import { skupienieMocy, wyladowanieMocy, rozladowanieMocy, oczyszczenie, wybuchReczny, inkantujPiesn, daneSekcjiEmocji, maEmocje } from "../walka/emocje.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
 import { PIESCI, bronieDoAtaku, poPrzeladowaniu } from "../rules/bron.mjs";
@@ -102,6 +102,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       rozladowanie: ArkuszPostaci.#rozladowanie,
       oczyszczenie: ArkuszPostaci.#oczyszczenie,
       wybuchMocy: ArkuszPostaci.#wybuchMocy,
+      inkantujPiesn: ArkuszPostaci.#inkantujPiesn,
       rzutOkrzyku: ArkuszPostaci.#rzutOkrzyku,
       rzucPreparat: ArkuszPostaci.#rzucPreparat,
       atak: ArkuszPostaci.#atak,
@@ -279,7 +280,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     // Wybrany panel: najpierw stan arkusza (obserwator), potem flaga postaci.
     let panelWalki = this.#panel ?? aktor.getFlag(SYSTEM_ID, "panelWalki");
     if (!PANELE_WALKI[panelWalki]) panelWalki = "ataki";
-    const liczby = { ataki: bronieZalozone.length + (bezBroni ? 1 : 0), magia: typ("zaklecie").length + typ("slowo").length + typ("formula").length + typ("modlitwa").length + typ("litania").length + typ("emanacja").length, alchemia: typ("receptura").length, okrzyki: okrzyki.length };
+    const liczby = { ataki: bronieZalozone.length + (bezBroni ? 1 : 0), magia: typ("zaklecie").length + typ("slowo").length + typ("formula").length + typ("modlitwa").length + typ("litania").length + typ("emanacja").length + typ("piesn").length, alchemia: typ("receptura").length, okrzyki: okrzyki.length };
     const panele = Object.entries(PANELE_WALKI).map(([klucz, etykieta]) => ({ klucz, nazwa: L(etykieta), liczba: liczby[klucz], aktywny: klucz === panelWalki }));
 
     const zZasad = pole => s.schema.getField(pole).getInitialValue({});
@@ -626,6 +627,12 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** „Wybuch Mocy”: ręczny rzut na tabelę Wybuchu wybranej emocji. */
   static #wybuchMocy() {
     return wybuchReczny(this.document);
+  }
+
+  /** A albo R przy Pieśni Barda: test Magii z Występami przeciw Trudności Pieśni (walka/emocje.mjs → inkantujPiesn). */
+  static #inkantujPiesn(ev, el) {
+    const item = this.document.items.get(el.closest("[data-item-id]")?.dataset.itemId);
+    return inkantujPiesn(this.document, item, { szybki: ev.shiftKey, koszt: el.dataset.koszt === "reakcja" ? "reakcja" : "akcja" });
   }
 
   /** „Rzuć” przy Oliwie, Pyle i Petardzie w panelu Alchemii (walka/preparaty.mjs → rzucPreparat). */

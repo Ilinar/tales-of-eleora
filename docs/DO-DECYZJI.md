@@ -9,6 +9,13 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Magia
 
+- **Premia Instrumentu do Koncentracji** (Bard): tylko u postaci z Muzyką Duszy, sama; liczy się najlepszy noszony
+  przedmiot z kośćmi do Występów albo atut Pieśniarz, bez sumowania; Muzyk nie jest Instrumentem. Kości Instrumentu
+  są też w oknie Pieśni do zaznaczenia. Zmiana: `premiaInstrumentu` w `module/rules/bard.mjs`, `inkantujPiesn`
+  w `module/walka/emocje.mjs`.
+- **Pieśni**: efekt „do końca tury” kończy się z końcem tury Barda; Ciągłość Pieśni zaznacza się sama przy tej samej
+  Pieśni; Mistrzostwo daje +2 Wzmocnienia przy udanej; nieudana Pieśń kosztuje Akcję i Koncentrację, bez Wybuchu.
+  Zmiana: `MAGIA.bard` w `module/config.mjs`, `inkantujPiesn`.
 - **Dzika Magia, czas Emanacji**: efekt do następnej tury rzucającego. Inna możliwość: do końca tury celu. Zmiana:
   `domyslnyKoniec` w `module/rules/efekty-czasowe.mjs`.
 - **Skupienie i Wyładowanie** kosztują Akcję albo Reakcję i obniżają Koncentrację o 1, jak inne Inkantacje. Skupienie

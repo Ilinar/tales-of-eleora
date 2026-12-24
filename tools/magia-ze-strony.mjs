@@ -6,7 +6,7 @@
  * Formy są w FORMY niżej: każda ma funkcję, która ze strony robi listę wpisów { typ, nazwa, grupa, plik, naglowek,
  * opis }, i katalog docelowy. Są formy „arkana” (Słowa Mocy i Formuły, content/arkana/<grupa>/), „wiara” (Inwokacje,
  * Wezwania i Litanie, content/wiara/<folder>/), „emanacje” (Emanacje Dzikiej Magii, content/dzika-magia/<emocja>/)
- * i „tabele” (tabele Wybuchu Mocy, content/tabele/); Pieśni Barda dopisuje się jako kolejną pozycję FORMY.
+ * „tabele” (tabele Wybuchu Mocy, content/tabele/) i „piesni” (Pieśni Barda, content/dzika-magia/piesni-barda/).
  *
  * Użycie:
  *   npm run magia-ze-strony -- --forma arkana --lista                         lista wpisów, ich plików i błędów
@@ -15,6 +15,7 @@
  *   npm run magia-ze-strony -- --forma wiara --grupa blogoslawienstwa         Wezwania jednego folderu content/wiara/
  *   npm run magia-ze-strony -- --forma emanacje --grupa gniew                  Emanacje jednej emocji
  *   npm run magia-ze-strony -- --forma tabele --lista                          tabele Wybuchu Mocy
+ *   npm run magia-ze-strony -- --forma piesni --lista                          Pieśni Barda
  * Opcje: --plik <strona.html> (zamiast pobierania), --cel <katalog> (zamiast content/<forma>, np. do próby).
  */
 import fs from "node:fs";
@@ -24,7 +25,7 @@ import yaml from "js-yaml";
 import { rozbierz, dokument } from "./pola.mjs";
 import { nazwaPliku } from "./import-tresci.mjs";
 import { blokNaMarkdown, tekst } from "./atuty-ze-strony.mjs";
-import { GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY, EMOCJE, EMOCJE_PODSTAWOWE } from "../module/config.mjs";
+import { GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY, EMOCJE, EMOCJE_PODSTAWOWE, FOLDER_PIESNI } from "../module/config.mjs";
 import { parsujBudowe, normalizuj } from "../module/rules/arkana.mjs";
 
 const KORZEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -539,19 +540,74 @@ export function wyciagnijTabele(html) {
   return { wpisy, uwagi };
 }
 
+/** „2 Poziomy Smutku i 2 Poziomy Gniewu” → { smutek: 2, gniew: 2 } (dopełniacz emocji, liczba przed „Poziom”). */
+function punktyZTekstu(t) {
+  const wynik = {};
+  for (const m of String(t).matchAll(/(\d+)\s*Poziom\S*\s+(Gniewu|Smutku|Strachu|Radości)/gi)) {
+    const k = EMOCJA_WYMAGAN[normalizuj(m[2])];
+    wynik[k] = (wynik[k] ?? 0) + Number(m[1]);
+  }
+  return wynik;
+}
+
+/**
+ * Pieśni Barda z opisu typu Bard: h2 „Pieśni Barda” (w cytacie), Pieśń (h4 z nazwą, h5 „Trudność: 2”, akapity). Z akapitu
+ * „Poprawna Inkantacja … Skupia 2 Poziomy Radości” bierze `skupia`, z „Wzmocnienie: … pozwala skupić 1 Poziom Gniewu”
+ * `zaWzmocnienie`. Zgłasza Pieśń bez Trudności, bez „Skupia”, bez „Wzmocnienie:” i bez opisu historii.
+ * @param {string} html  cała strona „Postać”
+ * @returns {{wpisy: object[], uwagi: string[]}}
+ */
+export function wyciagnijPiesni(html) {
+  const uwagi = [];
+  // Na stronie Pieśni leżą w cytacie razem z nagłówkami.
+  const lista = bloki(bezStopki(html), { naglowkiWCytatach: true });
+  const start = lista.findIndex(b => b.znacznik === "h2" && normalizuj(tekstBloku(b)) === "piesni barda");
+  if (start < 0) throw new Error("nie ma na stronie nagłówka „Pieśni Barda” (h2)");
+  const wpisy = [];
+  for (let i = start + 1; i < lista.length; i++) {
+    const b = lista[i];
+    if (!czyNaglowek(b)) continue;
+    if (b.znacznik === "h2" || /part-title/.test(b.klasy)) break;
+    const nazwa = tekstBloku(b);
+    if (b.znacznik !== "h4" || !nazwa) continue;
+    const gdzie = `Pieśń „${nazwa}”`;
+    const pod = lista[i + 1];
+    const t = pod && ["h5", "p"].includes(pod.znacznik) ? tekstBloku(pod) : "";
+    const trudnosc = Number(/Trudność:\s*(\d+)/i.exec(t)?.[1] ?? 0);
+    if (!trudnosc) uwagi.push(`${gdzie}: nie znalazłem Trudności pod nagłówkiem`);
+    const { opis, koniec } = opisDo(lista, trudnosc ? i + 2 : i + 1);
+    const caly = opis.join("\n");
+    const zdanie = /Skupia([^\n]*)/i.exec(caly)?.[1] ?? "";
+    const skupia = punktyZTekstu(zdanie.split(/\ba także\b/i)[0]);
+    const wzm = /\*\*Wzmocnienie:?\s*\*\*([^\n]*)/i.exec(caly)?.[1] ?? "";
+    const zaWzmocnienie = /skupić/i.test(wzm) ? punktyZTekstu(wzm) : {};
+    if (!Object.keys(skupia).length) uwagi.push(`${gdzie}: nie znalazłem, co skupia („Skupia N Poziomy …”)`);
+    if (!wzm) uwagi.push(`${gdzie}: nie ma „Wzmocnienie:”`);
+    if (!opis.some(o => !/Skupia|\*\*Wzmocnienie/i.test(o))) uwagi.push(`${gdzie}: nie ma opisu (historii Pieśni)`);
+    const naglowek = { typ: "piesn", nazwa };
+    if (trudnosc) naglowek.trudnosc = trudnosc;
+    if (Object.keys(skupia).length) naglowek.skupia = skupia;
+    if (Object.keys(zaWzmocnienie).length) naglowek.zaWzmocnienie = zaWzmocnienie;
+    wpisy.push({ typ: "piesn", nazwa, grupa: FOLDER_PIESNI.folder, plik: `${FOLDER_PIESNI.folder}/${nazwaPliku(nazwa)}.md`, naglowek, opis });
+    i = koniec - 1;
+  }
+  return { wpisy, uwagi };
+}
+
 /** Formy magii, które narzędzie umie wyciągnąć: funkcja i katalog w content/ (folder kompendium). */
 export const FORMY = {
   arkana: { wyciagnij: wyciagnijArkana, katalog: "arkana", zrodlo: "Postać, część „Magia Arkanów”" },
   wiara: { wyciagnij: wyciagnijWiare, katalog: "wiara", zrodlo: "Postać, część „Magia Wiary”" },
   emanacje: { wyciagnij: wyciagnijEmanacje, katalog: "dzika-magia", zrodlo: "Postać, część „Emanacje”" },
-  tabele: { wyciagnij: wyciagnijTabele, katalog: "tabele", zrodlo: "Postać, część „Dzika Magia”, „Wybuch Mocy”" }
+  tabele: { wyciagnij: wyciagnijTabele, katalog: "tabele", zrodlo: "Postać, część „Dzika Magia”, „Wybuch Mocy”" },
+  piesni: { wyciagnij: wyciagnijPiesni, katalog: "dzika-magia", zrodlo: "Postać, typ Bard, „Pieśni Barda”" }
 };
 
 /** Treść pliku: nagłówek (z komentarzem, skąd pochodzi) i opis. */
 export function plikWpisu(x, forma = "arkana") {
   const { naglowek } = x;
   const dump = yaml.dump(naglowek, { lineWidth: -1, quotingType: "\"", noRefs: true });
-  const co = { formula: "Formuła", modlitwa: "Modlitwa", litania: "Litania", emanacja: "Emanacja", tabela: "Tabela" }[x.typ] ?? "Słowo Mocy";
+  const co = { formula: "Formuła", modlitwa: "Modlitwa", litania: "Litania", emanacja: "Emanacja", piesn: "Pieśń Barda", tabela: "Tabela" }[x.typ] ?? "Słowo Mocy";
   const zrodlo = `Źródło: ${x.zrodlo ?? FORMY[forma].zrodlo}.`;
   // Tabela: tekst po ostatnim wyniku należy do niego, więc źródło idzie na początek (opis tabeli).
   const opis = (x.typ === "tabela" ? [zrodlo, ...x.opis] : [...x.opis, zrodlo]).join("\n\n");
@@ -615,7 +671,7 @@ export function zapisz(wpisy, katalog, forma = "arkana") {
 export function wybierz(wpisy, { grupy = [], nazwy = [] } = {}) {
   const g = new Set(grupy.map(nazwaPliku)), n = new Set(nazwy.map(nazwaPliku));
   const nazwaGrupy = k => GRUPY_SLOW[k]?.nazwaFolderu ?? FOLDERY_WIARY[k]?.nazwaFolderu ?? EMOCJE[k]?.nazwaFolderu
-    ?? (k === FOLDER_FORMUL.folder ? FOLDER_FORMUL.nazwaFolderu : k);
+    ?? (k === FOLDER_FORMUL.folder ? FOLDER_FORMUL.nazwaFolderu : k === FOLDER_PIESNI.folder ? FOLDER_PIESNI.nazwaFolderu : k);
   return wpisy.filter(x => (!g.size || g.has(x.grupa) || g.has(nazwaPliku(nazwaGrupy(x.grupa)))) && (!n.size || n.has(nazwaPliku(x.nazwa))));
 }
 
@@ -631,7 +687,7 @@ async function main() {
   if (nieznana || !FORMY[forma] || (!lista && !grupy.length && !nazwy.length)) {
     if (nieznana) console.error(`Nieznana opcja ${nieznana}.`);
     if (!FORMY[forma]) console.error(`Nieznana forma „${forma}”. Narzędzie zna: ${Object.keys(FORMY).join(", ")}.`);
-    console.error("Użycie: npm run magia-ze-strony -- [--forma arkana|wiara|emanacje|tabele] [--plik strona.html] [--cel katalog] (--lista | --grupa <klucz> | --nazwy \"A,B\")");
+    console.error("Użycie: npm run magia-ze-strony -- [--forma arkana|wiara|emanacje|tabele|piesni] [--plik strona.html] [--cel katalog] (--lista | --grupa <klucz> | --nazwy \"A,B\")");
     process.exit(1);
   }
   const plik = wartosc("--plik");

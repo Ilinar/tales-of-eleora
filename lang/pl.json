@@ -1,7 +1,7 @@
 {
   "TYPES": {
     "Actor": { "postac": "Postać", "bn": "Bohater niezależny", "bestia": "Bestia" },
-    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / atut", "zdolnosc": "Zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "slowo": "Słowo Mocy", "formula": "Formuła", "modlitwa": "Modlitwa", "litania": "Litania", "emanacja": "Emanacja", "receptura": "Receptura", "okrzyk": "Okrzyk", "akcja": "Akcja / reakcja", "efekt": "Efekt czasowy" }
+    "Item": { "bron": "Broń", "pancerz": "Pancerz", "tarcza": "Tarcza", "przedmiot": "Przedmiot", "cecha": "Cecha / atut", "zdolnosc": "Zdolność", "archetyp": "Archetyp", "typ": "Typ archetypu", "plemie": "Plemię", "stan": "Stan", "zaklecie": "Zaklęcie", "slowo": "Słowo Mocy", "formula": "Formuła", "modlitwa": "Modlitwa", "litania": "Litania", "emanacja": "Emanacja", "piesn": "Pieśń Barda", "receptura": "Receptura", "okrzyk": "Okrzyk", "akcja": "Akcja / reakcja", "efekt": "Efekt czasowy" }
   },
   "EL": {
     "Brak": "Brak",
@@ -604,7 +604,7 @@
       "mocMod": "Modyfikator Mocy",
       "bonusMocy": "Bonus do Mocy",
       "koncentracja": "Koncentracja",
-      "koncentracjaOpis": "Koncentracja = atrybut Koncentracji (zwykle Wola) + bonusy + modyfikator. Każda Inkantacja odejmuje 1, a w trakcie zaklęcia także tura bez Inkantacji.",
+      "koncentracjaOpis": "Koncentracja = atrybut Koncentracji (zwykle Wola) + bonusy + premia Instrumentu u Barda + modyfikator. Każda Inkantacja odejmuje 1, a w trakcie zaklęcia także tura bez Inkantacji.",
       "koncentracjaMod": "Modyfikator Koncentracji (Inkantacja i tura bez Inkantacji odejmują po 1, koniec zaklęcia go zeruje)",
       "reset": "Zakończ zaklęcie",
       "resetOpis": "Zakończ trwające zaklęcie: Koncentracja wraca do wartości wyjściowej (modyfikator Koncentracji wraca do 0).",
@@ -658,6 +658,28 @@
       "adnotacjeOpis": "Pokazywane na karcie każdej Inkantacji",
       "bezTypu": "Zaklęcia",
       "brakZaklec": "Brak zaklęć. Kliknij +, żeby wybrać zaklęcie z listy albo stworzyć własne."
+    },
+    "Piesn": {
+      "lista": "Pieśni Barda",
+      "dodaj": "Dodaj Pieśń Barda",
+      "brak": "Brak Pieśni. Kliknij +, żeby wybrać Pieśń z listy albo stworzyć własną.",
+      "trudnosc": "Trudność",
+      "trudnoscOpis": "Trudność testu Pieśni. Każdy sukces ponad nią daje Wzmocnienie.",
+      "skupia": "Skupia",
+      "skupiaOpis": "Ile Mocy tej emocji skupia udana Pieśń.",
+      "zaWzmocnienie": "Za Wzmocnienie",
+      "zaWzmocnienieOpis": "Ile Mocy tej emocji dochodzi za każde Wzmocnienie Pieśni.",
+      "zaWzmocnienieKrotko": "za każde Wzmocnienie:",
+      "akcja": "Pieśń za Akcję: test Magii z Występami przeciw Trudności Pieśni; udana skupia Moc emocji",
+      "reakcja": "Pieśń za Reakcję",
+      "tytul": "Pieśń: {nazwa}",
+      "ciagloscOpis": "Ciągłość Pieśni: zaznacz, gdy śpiewasz tę samą Pieśń co w poprzedniej akcji.",
+      "kartaNieudanej": "{nazwa}: Pieśń „{piesn}” nie wyszła, więc Moc się nie skupia.",
+      "karta": "{nazwa} śpiewa Pieśń „{piesn}”. Wzmocnienia: {wzmocnienia}. Skupiona Moc: {moc}.",
+      "emocjaRazem": "{emocja} +{ile} (razem {razem})",
+      "mistrzostwo": "Mistrzostwo Pieśni dodało {ile} darmowe Wzmocnienia.",
+      "instrument": "Premia Instrumentu do Koncentracji",
+      "instrumentOpis": "Muzyka Duszy: do Koncentracji dochodzi premia najlepszego noszonego Instrumentu (Prosty 1, Zaawansowany 2), a z atutem Pieśniarz także głosu (1). Instrument w schowku się nie liczy."
     },
     "Emocje": {
       "dzikaMagia": "Dzika Magia",
@@ -1527,6 +1549,7 @@
         "okrzyk": "Zaznaczone: liczy się tyle razy, ile Zaliczeń dał okrzyk (przy 2 Zaliczeniach Atak +1 daje +2). Gdy okrzyk nie liczy Zaliczeń (0 w polu wymaganych sukcesów), liczbę wpisuje się w czacie przy przycisku „Nałóż”. Bez zaznaczenia działa raz.",
         "zaklecie": "Zaznaczone: liczy się tyle razy, ile Wzmocnień wybrano przy rzucie. Bez Wzmocnień tej części nie ma. Bez zaznaczenia działa raz.",
         "emanacja": "Zaznaczone: liczy się tyle razy, ile Wzmocnień ma Emanacja (przypisany poziom minus jej poziom). Bez Wzmocnień tej części nie ma. Bez zaznaczenia działa raz.",
+        "piesn": "Zaznaczone: liczy się tyle razy, ile Wzmocnień dała Pieśń (sukcesy ponad Trudność, z Mistrzostwem Pieśni o 2 więcej). Bez Wzmocnień tej części nie ma. Bez zaznaczenia działa raz.",
         "wiara": "Zaznaczone: liczy się tyle razy, ile Wzmocnień dała Inkantacja (sukcesy wyrzucone ponad Poziom modlitwy, liczone pełnymi Poziomami). Bez Wzmocnień tej części nie ma. Bez zaznaczenia działa raz.",
         "bron": "Zaznaczone: liczy się raz za każde tyle przebić na tym celu, ile podaje pole „Za każde ile przebić”. Bez zaznaczenia działa raz.",
         "inne": "Zaznaczone: liczy się tyle razy, ile wpiszesz w czacie przy przycisku „Nałóż”. Gdy zdolność jest atakiem, raz za każde tyle przebić na tym celu, ile podaje pole „Za każde ile przebić”. Bez zaznaczenia działa raz."
@@ -1609,7 +1632,7 @@
         "plemie": "Wybierz plemię", "stan": "Wybierz stan", "ok": "Wybierz", "zmien": "Wybierz inne z listy",
         "opis": "Pokaż opis", "swiat": "z tego świata",
         "bron": "Wybierz broń", "pancerz": "Wybierz pancerz", "tarcza": "Wybierz tarczę", "przedmiot": "Wybierz przedmiot",
-        "cecha": "Wybierz cechę", "zaklecie": "Wybierz zaklęcie", "slowo": "Wybierz Słowo Mocy", "formula": "Wybierz formułę", "modlitwa": "Wybierz modlitwę", "litania": "Wybierz Litanię", "emanacja": "Wybierz Emanację", "receptura": "Wybierz recepturę", "okrzyk": "Wybierz okrzyk",
+        "cecha": "Wybierz cechę", "zaklecie": "Wybierz zaklęcie", "slowo": "Wybierz Słowo Mocy", "formula": "Wybierz formułę", "modlitwa": "Wybierz modlitwę", "litania": "Wybierz Litanię", "emanacja": "Wybierz Emanację", "piesn": "Wybierz Pieśń Barda", "receptura": "Wybierz recepturę", "okrzyk": "Wybierz okrzyk",
         "typ": "Wybierz typ archetypu",
         "wlasny": "Stwórz własny wpis", "szukaj": "Szukaj", "nicNiePasuje": "Nic nie pasuje."
       },

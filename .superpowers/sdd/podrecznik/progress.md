@@ -89,3 +89,7 @@
 - eb4c5e7: 5.2d zacommitowana. Start worker 5.2f.
 - a8835cd 5.2e, ce99381 poprawki po przeglądzie Sowy (pkt 1-4,8; 5-7 w WATPLIWOSCI), c2dbcd0 5.2f — Arkana komplet (168). Start worker 5.3b, worker 5.3c. Trwa: 5.4a kod, e2e.
 - f5a4516: Wiara 5.3b–c (125 wpisów, 550 testów w czystej kopii). Czekam na 5.4a kod i e2e.
+- dc76cb5: 5.4a kod Dzikiej Magii (567 testów). Start worker 5.4d Bard, 5.4b, 5.4c. e2e trwa. Potem: 5.5 (a–d) i przegląd etapu 5, test Foundry porcji magii.
+- dcb14c8: poprawki 2 błędów z e2e (keepId towarzysza, #kluczeZdarzen). e2e plan odpowiedzi graczy: 25/25 działa. UWAGA: wcześniej przez pomyłkę usunąłem worktree 'wt' agenta e2e (komenda po ';'); używać unikalnych nazw (wt-sesja).
+- d8bee03: 5.4c. Do zrobienia po 5.4b/5.4d: Wzmocnienia z przypisania od max(poziom, suma wymagań) w rules/emocje.mjs.
+- 5ab21c7: 5.4b (131 Emanacji razem, 567 testów w czystej kopii). Czeka: 5.4d Bard, e2e Sowa. Potem: poprawka Wzmocnień Emanacji, 5.5a–d, przegląd etapu 5, e2e magii.

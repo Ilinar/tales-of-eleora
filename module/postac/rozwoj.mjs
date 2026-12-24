@@ -915,6 +915,7 @@ export function infoNaLiscie(typ, s) {
     case "zaklecie": return [s.typMagii, `${L("EL.Zaklecie.poziom")} ${s.poziom ?? 1}`].filter(Boolean).join(" · ");
     case "okrzyk": return s.umiejetnosc ? nazwaUmiejetnosci(s.umiejetnosc) : "";
     case "modlitwa": case "litania": return `${L("EL.Zaklecie.poziom")} ${s.poziom ?? 1}`;
+    case "piesn": return `${L("EL.Piesn.trudnosc")} ${s.trudnosc ?? 1}`;
     case "emanacja": return [s.emocja ? L(`EL.Emocje.${s.emocja}`) : "", `${L("EL.Zaklecie.poziom")} ${s.poziom ?? 1}`].filter(Boolean).join(" · ");
     case "typ": return s.archetyp ?? "";
     default: return s.cena ?? "";

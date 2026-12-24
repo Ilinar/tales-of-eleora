@@ -322,3 +322,47 @@ test("magia ze strony: tabele Wybuchu Mocy z numerami rzymskimi", async () => {
   assert.match(bladWpisu(t, "tabele"), /oczekiwany numer 2/);
   assert.equal(bladWpisu({ ...t, opis: ["## 1 – A", "a", "## 2 – B", "b"] }, "tabele"), null);
 });
+
+const HTML_PIESNI = `
+<section><h3 class="part-title">Typy</h3><div>
+<h2 class="wp-block-heading">Bard</h2>
+<p class="wp-block-paragraph">Poznajesz swoją pierwszą Pieśń Barda.</p>
+<blockquote class="wp-block-quote">
+<h2 class="wp-block-heading">Pieśni Barda</h2>
+<h4 class="wp-block-heading">Pieśń o Wędrówce</h4>
+<h5 class="wp-block-heading">Trudność: 2</h5>
+<p class="wp-block-paragraph">Opowieść o braciach.</p>
+<p class="wp-block-paragraph">Poprawna Inkantacja Pieśni o Wędrówce Skupia 2 Poziomy Radości.</p>
+<p class="wp-block-paragraph"><strong>Wzmocnienie: </strong>Każde wzmocnienie zwiększa Ruch o 1 metr.</p>
+<h4 class="wp-block-heading">Pieśń o Siłaczu</h4>
+<h5 class="wp-block-heading">Trudność: 5</h5>
+<p class="wp-block-paragraph">Opowieść o siłaczu.</p>
+<p class="wp-block-paragraph">Poprawna Inkantacja Skupia 2 Poziomy Smutku i 2 Poziomy Gniewu, a także daje Szał.</p>
+<p class="wp-block-paragraph"><strong>Wzmocnienie: </strong>Każde wzmocnienie pozwala skupić dodatkowo 1 Poziom Smutku i 1 Poziom Gniewu.</p>
+<h4 class="wp-block-heading">Pieśń o Szarży</h4>
+<p class="wp-block-paragraph">Skupia 1 Poziom Gniewu.</p>
+</blockquote>
+<h2 class="wp-block-heading">Czarownik</h2>
+<h4 class="wp-block-heading">Nie pieśń</h4>
+</div></section>
+<footer><script>var a = "<p>śmieci</p>";</script></footer>`;
+
+test("magia ze strony: Pieśni Barda z cytatu, z Trudnością, skupianą Mocą i Mocą za Wzmocnienie", async () => {
+  const { wyciagnijPiesni } = await import("../tools/magia-ze-strony.mjs");
+  const { wpisy, uwagi } = wyciagnijPiesni(HTML_PIESNI);
+  const w = nazwa => wpisy.find(x => x.nazwa === nazwa);
+  assert.deepEqual(wpisy.map(x => x.plik), ["piesni-barda/piesn-o-wedrowce.md", "piesni-barda/piesn-o-silaczu.md", "piesni-barda/piesn-o-szarzy.md"]);
+  assert.deepEqual(w("Pieśń o Wędrówce").naglowek, { typ: "piesn", nazwa: "Pieśń o Wędrówce", trudnosc: 2, skupia: { radosc: 2 } });
+  assert.deepEqual(w("Pieśń o Siłaczu").naglowek, { typ: "piesn", nazwa: "Pieśń o Siłaczu", trudnosc: 5,
+    skupia: { smutek: 2, gniew: 2 }, zaWzmocnienie: { smutek: 1, gniew: 1 } });
+  assert.deepEqual(w("Pieśń o Wędrówce").opis[0], "Opowieść o braciach.");
+  const ma = re => assert.ok(uwagi.some(u => re.test(u)), `${re}\n${uwagi.join("\n")}`);
+  ma(/„Pieśń o Szarży”: nie znalazłem Trudności/);
+  ma(/„Pieśń o Szarży”: nie ma „Wzmocnienie:”/);
+  ma(/„Pieśń o Szarży”: nie ma opisu/);
+  assert.ok(!uwagi.some(u => /Wędrówce|Siłaczu/.test(u)), uwagi.join("\n"));
+  assert.equal(bladWpisu(w("Pieśń o Wędrówce"), "piesni"), null);
+  assert.match(bladWpisu(w("Pieśń o Szarży"), "piesni"), /trudnosc/);
+  assert.match(plikWpisu(w("Pieśń o Siłaczu"), "piesni"), /^---\n# Pieśń Barda ze strony zasad\./);
+  assert.throws(() => wyciagnijPiesni("<section><h2>Inne</h2></section>"), /Pieśni Barda/);
+});

@@ -76,7 +76,7 @@ test("POLA_ZAWSZE zgadza się z wartościami domyślnymi modeli danych", async (
     bron: m.BronData, pancerz: m.PancerzData, tarcza: m.TarczaData, przedmiot: m.PrzedmiotData, cecha: m.CechaData, archetyp: m.ArchetypData,
     typ: m.TypData, plemie: m.PlemieData, stan: m.StanData, zaklecie: m.ZaklecieData, receptura: m.RecepturaData, okrzyk: m.OkrzykData, akcja: m.AkcjaData,
     slowo: m.SlowoData, formula: m.FormulaData, modlitwa: m.ModlitwaData, litania: m.LitaniaData,
-    emanacja: m.EmanacjaData
+    emanacja: m.EmanacjaData, piesn: m.PiesnData
   };
   for (const [typ, M] of Object.entries(modele)) {
     const schemat = M.defineSchema();
@@ -1020,6 +1020,29 @@ test("Dzika Magia: Emanacja trafia do folderu swojej emocji, złożona zachowuje
   assert.equal("przypisanyPoziom" in czytaj(dir, "dzika-magia/gniew/ogien.md").system, false);
   assert.doesNotMatch(fs.readFileSync(path.join(dir, "dzika-magia/gniew/ogien.md"), "utf8"), /wymaganaMoc/);
   assert.match(importuj(eksport(emanacja("Nowa", "")), { tresc: dir }).bledy[0], /emocj/i);
+});
+
+const piesn = (name, system = {}) => ({
+  name, type: "piesn", img: "icons/svg/sound.svg",
+  system: { opis: "<p>Opis.</p>", wymagania: "", trudnosc: 2, skupia: { gniew: 0, smutek: 0, strach: 0, radosc: 2 },
+    zaWzmocnienie: { gniew: 1, smutek: 0, strach: 0, radosc: 0 }, czasowy: czasowy({ koniec: "turaBiezaca" }), ...system }
+});
+
+test("Dzika Magia: Pieśń Barda trafia do folderu Pieśni, zera w punktach emocji znikają", t => {
+  const dir = katalog(t);
+  const r = importuj(eksport(piesn("Pieśń o Powrocie Rawity")), { tresc: dir });
+  assert.deepEqual(r.bledy, []);
+  assert.deepEqual(r.zapisane, ["dzika-magia/piesni-barda/piesn-o-powrocie-rawity.md"]);
+  const tekst = fs.readFileSync(path.join(dir, r.zapisane[0]), "utf8");
+  assert.match(tekst, /trudnosc: 2\n/);
+  assert.match(tekst, /skupia:\n {2}radosc: 2\n/);
+  assert.match(tekst, /zaWzmocnienie:\n {2}gniew: 1\n/);
+  assert.doesNotMatch(tekst, /smutek|strach/);
+  const s = czytaj(dir, r.zapisane[0]).system;
+  assert.deepEqual(s.skupia, { gniew: 0, smutek: 0, strach: 0, radosc: 2 });
+  assert.deepEqual(s.zaWzmocnienie, { gniew: 1, smutek: 0, strach: 0, radosc: 0 });
+  // Pusty efekt czasowy (koniec domyślny dla Pieśni) nie trafia do pliku.
+  assert.doesNotMatch(tekst, /czasowy/);
 });
 
 test("premie obszarów na mapie (Pył, Oliwa, strefy Petardy) wracają z Foundry bez zmian; w efekcie nakładanym to błąd", t => {

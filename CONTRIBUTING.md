@@ -95,6 +95,7 @@ Otrzymujesz 1 punkt Pancerza.
 | `receptury/<rodzaj>/` | `receptura` | receptury alchemiczne, podfolder na rodzaj (`mikstury`, `masci`, `oliwy`, `trucizny`, `pyly`, `petardy`, `zastrzyki`, `race`, `inne`) |
 | `okrzyki/` | `okrzyk` | okrzyki |
 | `dzika-magia/<emocja>/` | `emanacja` | Emanacje Dzikiej Magii, podfolder na emocję (`gniew`, `smutek`, `strach`, `radosc`, `wstret`, `zwatpienie`, `oddanie`, `entuzjazm`) |
+| `dzika-magia/piesni-barda/` | `piesn` | Pieśni Barda |
 | `tabele/` | `tabela` | tabele losowania, np. Wybuch Mocy (kompendium „Tabele losowania”) |
 | `akcje/` | `akcja` | podstawowe akcje i reakcje z zasad (lista na zakładce Bitwa) |
 | `bestiariusz/` | `bestia` | bestie z Księgi Bestii (wzór: `wilk.md`, z komentarzami) |
@@ -332,6 +333,37 @@ Wzory: `dzika-magia/gniew/ogien.md` (stan rosnący z Wzmocnieniami), `dzika-magi
 (obrażenia) i `dzika-magia/wstret/izolacja.md` (emocja złożona). Szkielety ze strony zasad tworzy
 `npm run magia-ze-strony -- --forma emanacje --lista` (lista z uwagami, np. o poziomie innym niż część strony albo
 o sumie wymagań innej niż Poziom), `--grupa gniew` albo `--nazwy "Ogień"`.
+
+### Dzika Magia: Pieśń Barda (`piesn`)
+Każda Pieśń to osobny plik w `content/dzika-magia/piesni-barda/` (w kompendium „Dzika Magia” folder „Pieśni Barda”).
+Bard śpiewa ją przyciskiem A albo R w sekcji Dzika Magia: test Magii z Występami przeciw Trudności Pieśni. Udana
+Pieśń sama dodaje Moc emocji, a każde przebicie Trudności to Wzmocnienie.
+
+Pola:
+- `trudnosc`: Trudność ze strony;
+- `skupia`: ile Mocy których emocji skupia udana Pieśń, np. `{ radosc: 2 }` (wymagane);
+- `zaWzmocnienie`: ile Mocy dochodzi za każde Wzmocnienie, gdy strona tak mówi („pozwala skupić dodatkowo…”);
+- `wymagania`: wymagania tekstem;
+- `czasowy`: efekt nakładany przyciskiem „Nałóż”. Bez `koniec` trwa do końca tury, w której Bard zaśpiewał.
+  Część z `rosnie: true` rośnie za każde Wzmocnienie, np. Obrona sojuszników +1 za Wzmocnienie.
+
+```markdown
+---
+typ: piesn
+nazwa: Pieśń o Złamanej Tarczy
+trudnosc: 3
+skupia:
+  smutek: 3
+czasowy:
+  efekty:
+    - statystyka: obrona
+      wartosc: -1
+      rosnie: true
+---
+Opowieść o…
+```
+
+Szkielety ze strony zasad tworzy `npm run magia-ze-strony -- --forma piesni --lista` albo `--grupa piesni-barda`.
 
 ### Tabela losowania (`tabela`)
 Plik w `content/tabele/` staje się tabelą losowania w Foundry. Tekst przed pierwszym wynikiem to opis tabeli. Każdy
@@ -1187,6 +1219,8 @@ liczbie jest komentarz, co znaczy. Zmienia się tylko wartość po dwukropku, a 
 | `wiara.zerwanie` | skutek Świętokradztwa: `stan` i `poziom` | 1 poziom Zmęczenia | |
 | `emocje.przesyceniaNaWzmocnienie` | ile Przesyceń Wyładowania daje jedno Wzmocnienie z Dziką Emanacją | 3 | |
 | `emocje.rozladowanie` | najwięcej punktów Mocy jednego Rozładowania bez Upustu Emocji i Potężnego Rozładowania | 2 | |
+| `bard.ciagloscPiesni` | premia do testu Pieśni, gdy poprzednia Inkantacja Barda była tą samą Pieśnią (Ciągłość Pieśni) | 2 | |
+| `bard.mistrzostwoPiesni` | darmowe Wzmocnienia udanej Pieśni (Mistrzostwo Pieśni) | 2 | |
 
 Zaklęcie trwa od pierwszej Inkantacji do końca albo Zerwania. Zerwanie przychodzi, gdy Koncentracja spadnie poniżej 0,
 gdy postać zacznie inne zaklęcie, po nieudanej Inkantacji Wiary albo Dzikiej Magii i po kliknięciu „Zerwij” na karcie.

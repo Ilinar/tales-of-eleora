@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compilePack } from "@foundryvtt/foundryvtt-cli";
-import { RODZAJE_RECEPTUR, RODZAJE_CECH, GRUPY_SLOW, FOLDER_FORMUL, FOLDERY_WIARY, EMOCJE } from "../module/config.mjs";
+import { RODZAJE_RECEPTUR, RODZAJE_CECH, GRUPY_SLOW, FOLDER_FORMUL, FOLDERY_WIARY, EMOCJE, FOLDER_PIESNI } from "../module/config.mjs";
 import { czyPusty, czyWariant } from "../module/rules/warianty.mjs";
 import { id, rozbierz, dokument, GRUPY_BESTII } from "./pola.mjs";
 
@@ -62,7 +62,8 @@ const NAZWY_PODFOLDEROW = {
   ...Object.fromEntries(Object.entries(GRUPY_SLOW).map(([k, g]) => [`arkana/${k}`, g.nazwaFolderu])),
   [`arkana/${FOLDER_FORMUL.folder}`]: FOLDER_FORMUL.nazwaFolderu,
   ...Object.fromEntries(Object.entries(FOLDERY_WIARY).map(([k, f]) => [`wiara/${k}`, f.nazwaFolderu])),
-  ...Object.fromEntries(Object.entries(EMOCJE).map(([k, e]) => [`dzika-magia/${k}`, e.nazwaFolderu]))
+  ...Object.fromEntries(Object.entries(EMOCJE).map(([k, e]) => [`dzika-magia/${k}`, e.nazwaFolderu])),
+  [`dzika-magia/${FOLDER_PIESNI.folder}`]: FOLDER_PIESNI.nazwaFolderu
 };
 /** Nazwa folderu w kompendium dla podfolderu treści (np. arkana/slowa-alokacji → „Słowa Alokacji”). */
 export const nazwaPodfolderu = (folder, podfolder) => NAZWY_PODFOLDEROW[`${folder}/${podfolder}`] ?? podfolder;

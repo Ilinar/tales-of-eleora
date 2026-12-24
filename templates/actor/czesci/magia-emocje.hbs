@@ -1,4 +1,4 @@
-{{!-- Sekcja Dzikiej Magii w panelu Magia: Moc emocji ze Skupieniem, Wyładowanie i reakcje Czarownika, Lista Emanacji (walka/emocje.mjs → daneSekcjiEmocji). --}}
+{{!-- Sekcja Dzikiej Magii w panelu Magia: Moc emocji ze Skupieniem, Wyładowanie i reakcje Czarownika, Lista Emanacji i Pieśni Barda (walka/emocje.mjs → daneSekcjiEmocji). --}}
 <section class="emocje">
   <h4>{{localize "EL.Emocje.dzikaMagia"}}</h4>
   <div class="moc-emocji">
@@ -41,4 +41,25 @@
   {{else}}
   <p class="wskazowka">{{localize "EL.Emocje.brakNaLiscie"}}</p>
   {{/each}}
+
+  {{#if emocje.pokazPiesni}}
+  <h4>{{localize "EL.Piesn.lista"}}
+    <a class="dodaj" data-action="itemDodaj" data-typ="piesn" data-tooltip="EL.Piesn.dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+  {{#if emocje.bard}}
+  <p class="wskazowka" data-tooltip="EL.Piesn.instrumentOpis">{{localize "EL.Piesn.instrument"}}: +{{emocje.premiaInstrumentu}}</p>
+  {{/if}}
+  <ul class="lista-przedmiotow piesni">
+    {{#each emocje.piesni}}
+    <li class="draggable" data-item-id="{{id}}">
+      <img src="{{img}}" alt=""><span class="nazwa" data-action="itemEdytuj">{{name}}</span>
+      <span class="info">{{localize "EL.Piesn.trudnosc"}} {{trudnosc}}{{#if skupia}} · {{skupia}}{{/if}}{{#if zaWzmocnienie}} · <span data-tooltip="EL.Piesn.zaWzmocnienieOpis">{{localize "EL.Piesn.zaWzmocnienieKrotko"}} {{zaWzmocnienie}}</span>{{/if}}</span>
+      <span class="akcja-reakcja"><button type="button" class="rzut" data-action="inkantujPiesn" data-koszt="akcja" data-tooltip="EL.Piesn.akcja" aria-label="{{localize EL.Piesn.akcja}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-akcja">A</span></button><button type="button" class="rzut" data-action="inkantujPiesn" data-koszt="reakcja" data-tooltip="EL.Piesn.reakcja" aria-label="{{localize EL.Piesn.reakcja}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-reakcja">R</span></button></span>
+      <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
+      <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
+    </li>
+    {{else}}
+    <li class="wskazowka">{{localize "EL.Piesn.brak"}}</li>
+    {{/each}}
+  </ul>
+  {{/if}}
 </section>

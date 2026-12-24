@@ -6,6 +6,7 @@ import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, STANY, MODYFIKATORY_DOMYSLNE, AKCJE_
 import { policzPochodne, policzPochodneBestii, migrujZaslone, liczbaZaslon } from "../rules/pochodne.mjs";
 import { efektyAtutow, dzialaPrzedmiot, wlaczWarunki } from "../rules/atuty.mjs";
 import { liczbaLez } from "../rules/heroizm.mjs";
+import { premiaInstrumentu } from "../rules/bard.mjs";
 import { skryptyAtutow } from "../rules/skrypty.mjs";
 import { stanPamieci, dodajLiczby } from "../rules/pamiec.mjs";
 import { kosztPostaci, MNOZNIK_TYPU } from "../rules/rozwoj.mjs";
@@ -197,7 +198,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     // Noszony przedmiot też może mieć skrypt (Trofeum z Wilka); „aktywna” przedmiotu to „noszony”, więc liczy dzialaPrzedmiot.
     this.skrypty = skryptyAtutow(przedmioty.filter(i => i.type === "cecha" || i.type === "zdolnosc"
       || (i.type === "przedmiot" && i.system.skrypt && dzialaPrzedmiot(i.system))).map(i => i.type === "przedmiot" ? { name: i.name, id: i.id, system: { skrypt: i.system.skrypt } } : i));
-    this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty) });
+    // Premia Instrumentu do Koncentracji Barda (Muzyka Duszy): najlepszy noszony Instrument albo głos z Pieśniarzem.
+    this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty), instrument: premiaInstrumentu(przedmioty) });
   }
 
   /** Wyliczenia właściwe dla typu (postać/BN albo bestia). */

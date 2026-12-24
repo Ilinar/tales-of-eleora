@@ -17,9 +17,6 @@ pomieszały się numery odpowiedzi. Nowe pytanie dopisz tutaj, trafi do następn
 
 Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochodzą z https://talesofeleora.com.
 
-- **Pieśniarz**: system nie dolicza Bardowi premii do Koncentracji. Poprawka przyjdzie razem z magią (etap 5
-  w `docs/PODRECZNIK-PLAN.md`).
-
 ## Atuty i zdolności
 
 1. **Słaba głowa** (+1 otrzymane obrażenie Ogłuszające): czy działa też wtedy, gdy Odporność pochłonęła całe
@@ -352,7 +349,7 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     rzucającego).
 28. **Pieśń Barda**: czy test to zwykły test Występów (atrybut i Występy), czy test Magii z Występami (z Koncentracją
     i premiami do Mocy)? Co się dzieje, gdy się nie uda? Przyjęte: test Magii z Występami zamiast umiejętności magii;
-    nieudana Pieśń nic nie skupia i nie wywołuje Wybuchu. (Premia Pieśniarza do Koncentracji: „Do poprawki w systemie”.)
+    nieudana Pieśń nic nie skupia i nie wywołuje Wybuchu.
 29. **Umiejętność magiczna a Wzrost Mocy**: Guślarz ma umiejętność Obrządki, a Wzrost Mocy podnosi Blef; Kapłan ma
     Obrządki, a Wzrost Mocy podnosi Perswazję. Czy tak ma być? Przyjęte: tak, jak na stronie (gracz podnosi sam).
 30. **Przekleństwa w Litanii Uświęcenia**: zasady pozwalają mówić dowolne Wezwania, a Żerca (poziom 3, Potępienie)
@@ -466,6 +463,11 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     z „Podniesienie” (Dotyk Śmierci, Rzeka Ognia, Fala, Woda, Zmrożenie, Ślizg i inne): co rośnie od czego? Brak
     Wzmocnienia u 12 Emanacji (m.in. Dotyk Śmierci, Raróg, Kraken), brak Przesycenia u Lekkości. Przyjęte: do
     Wyzwolenia; pomijamy; Trudność 4; Zręczność i Hart +1; 1; pomijamy; Oszołomienie; Fizyczne; rozstrzyga nagłówek.
+72. **Bard**: „Pieśń Skrzydlatych Jeźdźców” czy „Pieśń o Skrzydlatych Jeźdźcach”? Czy „Pieśń o Szarży Racisława” ma
+    nie mieć opisu? Czy kości Instrumentu do Występów liczą się w teście Pieśni razem z premią Instrumentu
+    w Koncentracji? Czy atut Muzyk daje premię Instrumentu? Jakim Instrumentem jest Biała Harfa? Komu Spalenie Siłacza
+    daje Szał i jak długo trwa Odsłonięcie ze Srebrnego Jelenia? Przyjęte: nazwa z nagłówka; tak; tak; nie; do
+    ustalenia przez MG; celom „Nałóż”, do zdjęcia.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

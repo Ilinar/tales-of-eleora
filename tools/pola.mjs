@@ -15,7 +15,7 @@ import {
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
   LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY,
-  CELE_OBSZAROW, SILA_UNIERUCHOMIENIA, EMOCJE, EMOCJE_PODSTAWOWE, SYSTEM_ID
+  CELE_OBSZAROW, SILA_UNIERUCHOMIENIA, EMOCJE, EMOCJE_PODSTAWOWE, FOLDER_PIESNI, SYSTEM_ID
 } from "../module/config.mjs";
 import { parsujBudowe } from "../module/rules/arkana.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
@@ -86,7 +86,14 @@ export const POLA = {
   // `wymaganaMoc`: tylko przy emocji złożonej, punkty obu jej emocji, np. { smutek: 1, gniew: 1 }.
   emanacja: {
     rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, wymagania: tekst,
-    wymaganaMoc: { typ: "wymaganaMoc" }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("emanacja") }
+    wymaganaMoc: { typ: "punktyEmocji" }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("emanacja") }
+  },
+  // Pieśń Barda: plik leży w content/dzika-magia/piesni-barda/ (config.FOLDER_PIESNI). `skupia`: Moc emocji z udanej
+  // Pieśni, np. { radosc: 2 }; `zaWzmocnienie`: Moc za każde Wzmocnienie, np. { gniew: 1 }. Bez `koniec` efekt trwa do
+  // końca tury, w której Pieśń zaśpiewano.
+  piesn: {
+    trudnosc: liczba, skupia: { typ: "punktyEmocji", wymagane: true }, zaWzmocnienie: { typ: "punktyEmocji" }, wymagania: tekst,
+    czasowy: { typ: "czasowy", koniec: domyslnyKoniec("piesn") }
   },
   // Tabela losowania (RollTable, content/tabele/): wyniki to nagłówki „## 1 – Nazwa” z tekstem pod spodem.
   // `formula`: rzut („” = 1k<liczba wyników>); `emocja`: tabela Wybuchu Mocy tej emocji (rules/emocje.mjs).
@@ -158,8 +165,8 @@ function sprawdzPole(klucz, def, wartosc) {
     }
     case "czasowy": return sprawdzCzasowy(wartosc, def);
     case "wybuch": return sprawdzWybuch(wartosc);
-    case "wymaganaMoc": {
-      // „wymaganaMoc: { smutek: 1, gniew: 1 }” → wszystkie cztery emocje podstawowe, brakujące = 0
+    case "punktyEmocji": {
+      // „wymaganaMoc: { smutek: 1, gniew: 1 }”, „skupia: { radosc: 2 }” → wszystkie cztery emocje podstawowe, brakujące = 0
       if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error(`pole „${klucz}” zapisz w nawiasach { }, np. { smutek: 1, gniew: 1 }`);
       const zle = Object.keys(wartosc).find(k => !EMOCJE_PODSTAWOWE.includes(k));
       if (zle) throw new Error(`${klucz}: nieznana emocja „${zle}”. Dozwolone: ${EMOCJE_PODSTAWOWE.join(", ")}`);
@@ -925,6 +932,20 @@ function miejsceWDzikiejMagii(sciezka) {
   return { emocja };
 }
 
+/** Pieśń Barda: plik musi leżeć w content/dzika-magia/piesni-barda/. */
+function miejscePiesni(sciezka) {
+  const czesci = sciezka.replace(/\\/g, "/").split("/");
+  if (czesci[0] !== "dzika-magia" || czesci[1] !== FOLDER_PIESNI.folder || czesci.length !== 3) {
+    throw new Error(`Pieśń Barda musi leżeć w folderze content/dzika-magia/${FOLDER_PIESNI.folder}/`);
+  }
+}
+
+/** Pieśń Barda musi coś skupiać i mieć Trudność. */
+function sprawdzPiesn(system) {
+  if (!Object.values(system.skupia ?? {}).some(v => v > 0)) throw new Error("Pieśń Barda musi skupiać Moc co najmniej jednej emocji, np. „skupia: { radosc: 2 }”");
+  if (!(system.trudnosc > 0)) throw new Error("Pieśń Barda potrzebuje „trudnosc” większej od 0");
+}
+
 /** Emanacja złożona wymaga punktów obu swoich emocji (`wymaganaMoc`), podstawowa żadnych. */
 function sprawdzWymaganaMoc(system) {
   const wymaga = Object.entries(system.wymaganaMoc ?? {}).filter(([, v]) => v > 0).map(([k]) => k);
@@ -1011,6 +1032,7 @@ export function dokument(sciezka, { naglowek, opis }) {
   if (typ === "slowo" || typ === "formula") Object.assign(system, miejsceWArkanach(sciezka, typ));
   if (typ === "modlitwa" || typ === "litania") Object.assign(system, miejsceWWierze(sciezka, typ));
   if (typ === "emanacja") Object.assign(system, miejsceWDzikiejMagii(sciezka));
+  if (typ === "piesn") miejscePiesni(sciezka);
   for (const [k, v] of Object.entries(reszta)) {
     const def = POLA[typ][k];
     if (!def) throw new Error(`nieznane pole „${k}” dla typu „${typ}”. Dozwolone: ${Object.keys(POLA[typ]).join(", ")}`);
@@ -1021,6 +1043,7 @@ export function dokument(sciezka, { naglowek, opis }) {
   }
   if (typ === "litania" && !system.wezwania.filter(Boolean).length) throw new Error("pole „wezwania” nie może być puste: podaj nazwy Wezwań po kolei, np. [Ukazujący Prawdę, Pokonujący Przeszkody, Bieżący Wśród Błękitu]");
   if (typ === "emanacja") sprawdzWymaganaMoc(system);
+  if (typ === "piesn") sprawdzPiesn(system);
   if (typ === "archetyp" || typ === "typ") efektyDoPoziomow(system);
   if (typ === "plemie") efektyDoOpcji(system);
   for (const w of system.wyborEkwipunku ?? []) {

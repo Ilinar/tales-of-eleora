@@ -391,6 +391,10 @@ Przesycenie zostaje w opisie; karta podaje liczbę Przesyceń.
 
 **Przedmiot `piesn`** (Pieśń Barda): `trudnosc`, `skupia` (np. `{ radosc: 2 }`), `zaWzmocnienie` (punkty emocji za
 każde Wzmocnienie, np. `{ gniew: 1 }`), `czasowy` (efekt z `rosnie` za każde Wzmocnienie, np. Obrona sojuszników +1).
+Efekt Pieśni trwa do końca tury, w której ją zaśpiewano (`koniec: turaBiezaca`). Premia Instrumentu do Koncentracji
+(Bard z „Muzyką Duszy”): najlepszy noszony przedmiot z kośćmi do Występów albo atut „Pieśniarz”, bez sumowania
+(`premiaInstrumentu` w `module/rules/bard.mjs`). „Ciągłość Pieśni” (+2 do testu, gdy poprzednia Inkantacja była tą
+samą Pieśnią) i „Mistrzostwo Pieśni” (+2 Wzmocnienia przy udanej) liczy okno Pieśni; liczby w `MAGIA.bard`.
 
 **Tabele Wybuchu Mocy**: cztery tabele losowania Foundry (RollTable, 1k6) zbudowane z
 `content/tabele/wybuch-mocy-<emocja>.md`: każdy wynik to nagłówek „## numer – nazwa” z tekstem pod spodem, pole
@@ -588,10 +592,6 @@ Narzędzie zgłasza na stronie: Zawahanie i Fascynację bez wymagań (budowanie 
 powtórzone nazwy w jednej emocji (Poświęcenie w Oddaniu, Inspiracja w Radości), Poziom inny niż część strony albo
 inny niż suma wymagań przy kilkunastu Emanacjach (pełna lista: `--lista`) i 24 Emanacje bez „Wzmocnienie:”.
 
-**5.4d Bard**: typ `piesn` (w kompendium `dzika-magia`, folder „Pieśni Barda”), okno Pieśni z Występami, 12 Pieśni,
-premia Instrumentu do Koncentracji (Pieśniarz). Test: `piesn(sukcesy, trudnosc, piesn)` (punkty emocji
-i Wzmocnienia).
-
 **5.5 Zdolności i atuty**: a) Mag i typy; b) Kapłan, Guślarz i typy; c) Czarownik i typy; d) 49 atutów magicznych.
 Nowy rodzaj efektu `inkantacja` (cele `bezKoncentracji`, `wzmocnienie`, `poziom`), cel `rozladowanie` w `limit`,
 pole `przedmioty` w poziomach archetypu i typu. Testy każdego nowego celu w `test/rules.test.mjs` albo osobnym pliku
@@ -664,7 +664,6 @@ Do odpowiedzi system działa tak, jak opisuje „Przyjęte”.
     Światła”. Czy tak ma być (ważne dla Specjalizacji Magicznej)? Przyjęte: tak.
 
 Pytanie o przebicia w Arkanach jest już w `docs/PYTANIA-DO-AUTORA.md` („Zasady ogólne, walka i magia”, punkt 2).
-Uwaga „Pieśniarz” z części „Do poprawki w systemie” znika po partii 5.4d.
 
 ## 8. Wybory do decyzji użytkownika
 

@@ -531,7 +531,7 @@ Turiański, Orzeł, Orzeł Biały – Srebrzyc, Kruk, Krugar, Bazyliszek, Strzyg
 - Broń: 65 pozycji, w tym Niezwykła Broń i Artefakty. Pancerze i tarcze: 14.
 - Przedmioty: 76, w tym trofea, wierzchowce i pojazdy. Receptury alchemiczne: 108. Okrzyki: 20.
 - Arkana: 69 pozycji, czyli 10 Formuł i 59 Słów Mocy w folderach grup. Wiara: na razie 4 wzory (Podstawowa Inwokacja, Bieżący Wśród Błękitu, Płynący
-  Powoli, Litania Niepowstrzymanego Wędrowca). Dzika Magia: na razie 3 wzory Emanacji (Ogień, Lanca Gniewu, Izolacja). Tabele losowania: 4 tabele Wybuchu Mocy. Zaklęcia: puste.
+  Powoli, Litania Niepowstrzymanego Wędrowca). Dzika Magia: na razie 3 wzory Emanacji (Ogień, Lanca Gniewu, Izolacja). Pieśni Barda: 12. Tabele losowania: 4 tabele Wybuchu Mocy. Zaklęcia: puste.
 - Akcje (lista akcji i reakcji) i Zasady (stany, rodzaje broni, utrata przytomności i tabela ran).
 
 Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony zasad.
@@ -572,13 +572,19 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   a te, które pasują do skupionej Mocy, są wyróżnione. Udane Wyładowanie daje kartę z liczbą Wzmocnień i przyciskiem
   „Nałóż”. Nieudane albo bez pasującej Emanacji zrywa zaklęcie, a karta ma przyciski „Rzuć na Wybuch Mocy” dla każdej
   skupionej emocji. Postać ze zdolnościami Rozładowanie Mocy i Oczyszczenie ma ich przyciski.
+- **Pieśni Barda.** Bard ma pod Listą Emanacji listę Pieśni z przyciskami A i R. Pieśń to test Magii z Występami
+  zamiast umiejętności magii, przeciw Trudności Pieśni. Udana sama dodaje Moc emocji (z Wzmocnieniami, gdy Pieśń tak
+  mówi), a czat pokazuje kartę z przyciskiem „Nałóż”, gdy Pieśń daje efekt (np. Obrona sojuszników do końca tury).
+  Nieudana nic nie skupia. Bard z Instrumentem (albo atutem Pieśniarz) ma premię Instrumentu w Koncentracji, a okno
+  Pieśni dolicza Ciągłość i Mistrzostwo Pieśni.
 - **Sprawdźcie szczególnie:** flankę i zasięg na siatce kwadratowej, na heksach i bez siatki, przy dużych żetonach
   i na scenie z innym rozmiarem pola niż 1 m; zdolności, które liczą metry ruchu w turze (np. Wojna Podjazdowa);
   flanki Władcy Bestii, gdy żeton towarzysza nie jest połączony z kartą; skutek Zerwania u gracza i MG; spadek
   Koncentracji na końcu tury (także przy dwóch turach bestii); formułę Arkanów od pierwszego do ostatniego słowa
   i test sporny „Na Kogoś”; Litanię Kapłana od Inwokacji do Doksologii i kartę „Wezwania trwają”; wygląd przycisku
   „Rzuć”, paska „Trwa”, sekcji Arkana, Wiara i Dzika Magia oraz nowych kart czatu w ciemnym motywie; Skupienie,
-  Wyładowanie i rzut na Wybuch Mocy u gracza i MG.
+  Wyładowanie i rzut na Wybuch Mocy u gracza i MG; Pieśń Barda z Instrumentem i bez niego oraz dwie Pieśni z rzędu
+  (Ciągłość Pieśni).
 - Jak przyjęliśmy niejasne zasady i wybory działania: [docs/DO-DECYZJI.md](DO-DECYZJI.md) i
   [docs/PYTANIA-DO-AUTORA.md](PYTANIA-DO-AUTORA.md).
 

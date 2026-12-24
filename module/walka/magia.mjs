@@ -32,13 +32,20 @@ import { wierszeObszaruOkrzyku, obszarOkrzyku, zapamietajOkrzykSztandaru } from 
 
 const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
 
-/** Wiersze puli Inkantacji. Kości Gestów tylko po reakcji Magiczne Gesty; zachowanie Koncentracji do zaznaczenia. */
-export function wierszeZaklecia(aktor, item) {
+/**
+ * Wiersze puli Inkantacji. Kości Gestów tylko po reakcji Magiczne Gesty; zachowanie Koncentracji do zaznaczenia.
+ * `umiejetnosc`: inna umiejętność zamiast umiejętności magii (Pieśń Barda: Występy); wtedy w oknie są też kości
+ * z atutów i przedmiotów do tej umiejętności (Instrument, Muzyk), do zaznaczenia jak w teście umiejętności.
+ */
+export function wierszeZaklecia(aktor, item, { umiejetnosc = null } = {}) {
   const s = aktor.system;
   const m = s.magia;
   const w = [];
   if (ATRYBUTY[m.atrybut]) w.push({ etykieta: ATRYBUTY[m.atrybut].etykieta, wartosc: s.atrybuty[m.atrybut].pula });
-  if (UMIEJETNOSCI[m.umiejetnosc]) w.push({ etykieta: UMIEJETNOSCI[m.umiejetnosc].etykieta, wartosc: m.umiejetnoscPoziom });
+  if (UMIEJETNOSCI[umiejetnosc]) {
+    const u = s.umiejetnosci?.[umiejetnosc];
+    w.push({ etykieta: UMIEJETNOSCI[umiejetnosc].etykieta, wartosc: (Number(u?.poziom) || 0) + (Number(u?.bonus) || 0) });
+  } else if (UMIEJETNOSCI[m.umiejetnosc]) w.push({ etykieta: UMIEJETNOSCI[m.umiejetnosc].etykieta, wartosc: m.umiejetnoscPoziom });
   for (const k of m.atrybuty ?? []) if (ATRYBUTY[k]) w.push({ etykieta: ATRYBUTY[k].etykieta, wartosc: s.atrybuty[k].pula });
   for (const b of m.bonusyMocy ?? []) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa || "EL.Magia.bonusMocy", wartosc: b.wartosc });
   if (m.mocMod) w.push({ etykieta: "EL.Magia.mocMod", wartosc: m.mocMod });
@@ -50,7 +57,7 @@ export function wierszeZaklecia(aktor, item) {
   w.push(...wierszeStanow(aktor, ["wszystkie", "psychiczne"]));
   // Kości z atutów do każdego testu i do testów Magii (cel `magia`, np. Siła Mgły), a także atuty, które zmieniają
   // Trudność testów Magii (Uświęcony); okno odejmuje je od Trudności (walka/testy.mjs → trudnoscPoAtutach).
-  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", "magia"], puleIPoziomy(s)));
+  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", "magia", ...(UMIEJETNOSCI[umiejetnosc] ? [umiejetnosc] : [])], puleIPoziomy(s)));
   w.push(...wierszeTrudnosciZAtutow(s.atuty ?? [], ["test", "magia"])
     .map(x => ({ ...x, opis: game.i18n.format(napisTrudnosci(x.ulgaTrudnosci), { ile: Math.abs(x.ulgaTrudnosci) }) })));
   const gesty = (m.gesty ?? []).reduce((a, b) => a + (Number(b.wartosc) || 0), 0);

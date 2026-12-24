@@ -8,9 +8,10 @@
  * „Wyładowanie” wybiera Emanację spośród pasujących do Mocy i robi test przeciw Trudności równej tej Mocy. Udane:
  * karta z „Nałóż” (Ile razy = Wzmocnienia), Przesycenia z przebić, wyładowane emocje wracają do 0. Porażka albo brak
  * pasującej Emanacji: Zerwanie, a karta Zerwania ma „Rzuć na Wybuch Mocy” dla każdej skupionej emocji. Zaklęcie trwa,
- * dopóki którakolwiek emocja ma Moc.
+ * dopóki którakolwiek emocja ma Moc. A/R przy Pieśni Barda to test Magii z Występami przeciw Trudności Pieśni: udana
+ * skupia Moc emocji jak Skupienie (rules/bard.mjs → piesn), a karta ma „Nałóż” z liczbą Wzmocnień.
  */
-import { MAGIA, FORMY_MAGII, EMOCJE, EMOCJE_PODSTAWOWE, ZDOLNOSCI_EMOCJI, SYSTEM_ID } from "../config.mjs";
+import { MAGIA, FORMY_MAGII, EMOCJE, EMOCJE_PODSTAWOWE, ZDOLNOSCI_EMOCJI, ZDOLNOSCI_BARDA, SYSTEM_ID } from "../config.mjs";
 import { przeprowadzTest } from "./testy.mjs";
 import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji } from "./magia.mjs";
 import { poInkantacji } from "../rules/magia.mjs";
@@ -20,6 +21,7 @@ import {
   czyZlozona
 } from "../rules/emocje.mjs";
 import { normalizuj } from "../rules/arkana.mjs";
+import { piesn, dodajMoc, emocjePiesni, cosDoNalozenia } from "../rules/bard.mjs";
 import { archetypyPostaci } from "../postac/rozwoj.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -108,6 +110,70 @@ export async function skupienieMocy(aktor, emocja, { szybki = false, koszt = "ak
   if (czySkupiona(r.emocje)) zmiany["system.magia.inkantacja"] = inkantacjaPoKroku(aktor, krok);
   await aktor.update(zmiany);
   await naCzat(`<p>${esc(F("EL.Emocje.kartaSkupienia", { nazwa: aktor.name, emocja: nazwaEmocji(emocja), ile: r.dodane, razem: r.razem }))}</p>`, { aktor });
+  return wynik;
+}
+
+/** „Radość 2 · Gniew 1”: punkty emocji (pola `skupia` i `zaWzmocnienie` Pieśni, Moc dodana przez Pieśń). */
+const napisPunktow = punkty => EMOCJE_PODSTAWOWE.filter(k => (punkty?.[k] ?? 0) > 0).map(k => `${nazwaEmocji(k)} ${punkty[k]}`).join(" · ");
+
+/**
+ * Pieśń Barda (A albo R przy Pieśni): test Magii z Występami zamiast umiejętności magii, przeciw Trudności Pieśni
+ * (pytanie 28 do autora). Ciągłość Pieśni dodaje kości, gdy poprzednia Inkantacja była tą samą Pieśnią; Mistrzostwo
+ * Pieśni dodaje darmowe Wzmocnienia. Udana: Moc emocji rośnie o `skupia` i `zaWzmocnienie` za każde Wzmocnienie
+ * (przebicie), karta z „Nałóż” (Ile razy = Wzmocnienia). Nieudana nic nie skupia i nie wywołuje Wybuchu Mocy.
+ * @param {Actor} aktor
+ * @param {Item} item  Pieśń
+ * @param {{szybki?: boolean, koszt?: "akcja"|"reakcja"}} [o]
+ */
+export async function inkantujPiesn(aktor, item, { szybki = false, koszt = "akcja" } = {}) {
+  if (item?.type !== "piesn") return null;
+  const m = aktor.system.magia;
+  const z = item.system;
+  const inne = inneZaklecie(aktor);
+  const ostatni = m.inkantacja?.forma === "emocje" ? m.inkantacja.kroki?.at(-1) : null;
+  const wiersze = wierszeZaklecia(aktor, item, { umiejetnosc: "wystepy" });
+  // Ciągłość Pieśni (Bard 6): zaznaczona sama, gdy poprzednia Inkantacja była tą samą Pieśnią; poza tym do zaznaczenia.
+  if (maZdolnosc(aktor, ZDOLNOSCI_BARDA.ciagloscPiesni)) {
+    wiersze.push({ etykieta: ZDOLNOSCI_BARDA.ciagloscPiesni, wartosc: MAGIA.bard.ciagloscPiesni,
+      aktywne: ostatni?.rodzaj === "piesn" && ostatni.przedmiot === item.id, opis: L("EL.Piesn.ciagloscOpis") });
+  }
+  const darmowe = maZdolnosc(aktor, ZDOLNOSCI_BARDA.mistrzostwoPiesni) ? MAGIA.bard.mistrzostwoPiesni : 0;
+  const opcje = { zachowaj: false };
+  const gesty = !!m.gestyGotowe;
+  const opis = [await wzbogac(z.opis, item)];
+  const adnotacje = m.adnotacje?.trim();
+  if (adnotacje) opis.push(`<p><em>${esc(adnotacje)}</em></p>`);
+  const wynik = await przeprowadzTest(aktor, {
+    tytul: F("EL.Piesn.tytul", { nazwa: item.name }), szybki,
+    podtytul: [L("EL.Umiejetnosc.wystepy"), napisPunktow(z.skupia)].filter(Boolean).join(" · "),
+    wiersze,
+    uwaga: inne ? F("EL.Magia.uwagaZerwanie", { nazwa: inne }) : "",
+    domyslnaTrudnosc: z.trudnosc,
+    przedRzutem: wybor => { opcje.zachowaj = wybor.wiersze.some(w => w.zachowaj && w.aktywne); },
+    dodatki: { img: item.img, opis: opis.join("") }
+  });
+  if (!wynik) return null;
+  await zaplac(aktor, { koszt, zachowaj: opcje.zachowaj, gesty, inne });
+  const { sukcesy, trudnosc: wymagana } = wynik.ocena;
+  const r = piesn(sukcesy, wymagana, z, { darmowe });
+  const krok = { przedmiot: item.id, nazwa: item.name, rodzaj: "piesn", wzmocnienia: r.wzmocnienia, sukcesy, trudnosc: wymagana,
+    udany: r.udana, wiadomosc: wynik.message?.id ?? "" };
+  const emocje = dodajMoc(aktor.system.magia.emocje, r.punkty);
+  const zmiany = { "system.magia.emocje": emocje };
+  // Jak przy Skupieniu: nieudana Pieśń nie zaczyna zaklęcia, a trwające dostaje krok, bo była Inkantacja.
+  if (czySkupiona(emocje)) zmiany["system.magia.inkantacja"] = inkantacjaPoKroku(aktor, krok);
+  await aktor.update(zmiany);
+  if (!r.udana) {
+    await naCzat(`<p>${esc(F("EL.Piesn.kartaNieudanej", { nazwa: aktor.name, piesn: item.name }))}</p>`, { aktor });
+    return wynik;
+  }
+  const dodane = emocjePiesni(z).filter(k => r.punkty[k] > 0)
+    .map(k => F("EL.Piesn.emocjaRazem", { emocja: nazwaEmocji(k), ile: r.punkty[k], razem: emocje[k] })).join(", ");
+  const tekst = [`<p>${esc(F("EL.Piesn.karta", { nazwa: aktor.name, piesn: item.name, wzmocnienia: r.wzmocnienia, moc: dodane }))}</p>`];
+  if (darmowe) tekst.push(`<p><em>${esc(F("EL.Piesn.mistrzostwo", { ile: darmowe }))}</em></p>`);
+  const nakladanie = cosDoNalozenia(z.czasowy, r.wzmocnienia) ? daneNakladania(aktor, item, { razy: r.wzmocnienia }) : null;
+  // `uzycie`: przy ustawieniu „System nakłada sam” efekt trafia na zaznaczone cele bez klikania, jak przy Wyładowaniu.
+  await naCzat(tekst.join(""), { aktor, nakladanie: nakladanie ? [{ ...nakladanie, uzycie: true }] : null });
   return wynik;
 }
 
@@ -377,6 +443,12 @@ export function daneSekcjiEmocji(aktor) {
     });
   const poziomy = [...new Set(emanacje.map(e => e.przypisany))].sort((a, b) => a - b)
     .map(p => ({ poziom: p, lista: emanacje.filter(e => e.przypisany === p) }));
+  // Pieśni Barda: od najłatwiejszej; przy każdej Trudność, co skupia i co daje Wzmocnienie.
+  const piesni = aktor.items.filter(i => i.type === "piesn")
+    .sort((a, b) => a.system.trudnosc - b.system.trudnosc || a.name.localeCompare(b.name, "pl"))
+    .map(i => ({ id: i.id, name: i.name, img: i.img, trudnosc: i.system.trudnosc, skupia: napisPunktow(i.system.skupia),
+      zaWzmocnienie: napisPunktow(i.system.zaWzmocnienie) }));
+  const bard = maZdolnosc(aktor, ZDOLNOSCI_BARDA.muzykaDuszy);
   return {
     emocje: EMOCJE_PODSTAWOWE.map(k => ({ klucz: k, etykieta: `EL.Emocje.${k}`, moc: m[k] })),
     skupiona: czySkupiona(m),
@@ -384,7 +456,12 @@ export function daneSekcjiEmocji(aktor) {
     rozladowanie: maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.rozladowanie),
     limitRozladowania: limitRozladowania(nazwyZdolnosci(aktor)),
     oczyszczenie: maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.oczyszczenie),
-    poziomy
+    poziomy,
+    piesni,
+    // Lista Pieśni widać u Barda (Muzyka Duszy) i u postaci, która ma choć jedną Pieśń.
+    pokazPiesni: bard || piesni.length > 0,
+    bard,
+    premiaInstrumentu: aktor.system.magia?.premiaInstrumentu ?? 0
   };
 }
 

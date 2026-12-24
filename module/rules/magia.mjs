@@ -26,16 +26,20 @@ export function koncentracjaDoMocy(koncentracja, tryb = MAGIA.koncentracjaWMocy)
  * Dopisuje do `s.magia`: `koncentracja`, `koncentracjaWMocy`, `umiejetnoscPoziom`, `moc`. Pule atrybutów muszą
  * być już policzone.
  * - Koncentracja = atrybut Koncentracji (zwykle Wola) + bonusy + premia z atutów i efektów (`statystyka: koncentracja`)
+ *   + premia Instrumentu Barda (Muzyka Duszy, rules/bard.mjs → premiaInstrumentu)
  *   + `koncentracjaMod` (spada przy Inkantacji, wraca do 0 po końcu albo Zerwaniu zaklęcia);
  * - Moc = atrybut magii + umiejętność magii (poziom + bonus) + atrybuty dodatkowe + bonusy Mocy + `mocMod`
  *   + Koncentracja według MAGIA.koncentracjaWMocy (koncentracjaDoMocy).
  * @param {object} s  system aktora
- * @param {{premiaKoncentracji?: number}} [o]  premia z efektów `statystyka: koncentracja` (rules/pochodne.mjs)
+ * @param {{premiaKoncentracji?: number, premiaInstrumentu?: number}} [o]  premia z efektów `statystyka: koncentracja`
+ *   (rules/pochodne.mjs) i premia Instrumentu Barda (zapisana też w `premiaInstrumentu`, do pokazania na karcie)
  */
-export function policzMagie(s, { premiaKoncentracji = 0 } = {}) {
+export function policzMagie(s, { premiaKoncentracji = 0, premiaInstrumentu = 0 } = {}) {
   const m = s.magia;
   if (!m) return null;
-  m.koncentracja = pula(s, m.atrybutKoncentracji) + suma(m.bonusyKoncentracji) + n(premiaKoncentracji) + n(m.koncentracjaMod);
+  m.premiaInstrumentu = n(premiaInstrumentu);
+  m.koncentracja = pula(s, m.atrybutKoncentracji) + suma(m.bonusyKoncentracji) + n(premiaKoncentracji) + m.premiaInstrumentu
+    + n(m.koncentracjaMod);
   m.koncentracjaWMocy = koncentracjaDoMocy(m.koncentracja);
   m.umiejetnoscPoziom = poziomUmiejetnosci(s, m.umiejetnosc);
   m.moc = pula(s, m.atrybut) + m.umiejetnoscPoziom + (m.atrybuty ?? []).reduce((a, k) => a + pula(s, k), 0)

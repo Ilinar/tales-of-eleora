@@ -311,6 +311,26 @@ export class EmanacjaData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/** Punkty Mocy czterech emocji podstawowych (Pieśń Barda: `skupia`, `zaWzmocnienie`). */
+const punktyEmocji = () => new f.SchemaField({
+  gniew: liczba(0, { min: 0 }), smutek: liczba(0, { min: 0 }), strach: liczba(0, { min: 0 }), radosc: liczba(0, { min: 0 })
+});
+
+/**
+ * Pieśń Barda (Dzika Magia, docs/MAGIA-PROJEKT.md, „Bard”). `trudnosc`: Trudność testu Pieśni; `skupia`: ile Mocy
+ * każdej emocji skupia udana Pieśń; `zaWzmocnienie`: ile Mocy dochodzi za każde Wzmocnienie (przebicie Trudności);
+ * `czasowy`: efekt nakładany po udanej Pieśni, część z `rosnie` rośnie z Wzmocnieniami (rules/bard.mjs).
+ */
+export class PiesnData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      opis: html(), wymagania: tekst(), trudnosc: liczba(1, { min: 0 }),
+      skupia: punktyEmocji(), zaWzmocnienie: punktyEmocji(),
+      czasowy: czasowy("piesn")
+    };
+  }
+}
+
 /** Receptura alchemiczna (karta Roll20: sekcja Alchemia). `ilosc`: ile sztuk postać ma przy sobie. */
 export class RecepturaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {

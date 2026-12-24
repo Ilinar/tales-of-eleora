@@ -183,6 +183,18 @@
     </div>
     {{/if}}
 
+    {{#if typ_piesn}}
+    <div class="siatka-pol">
+      <label data-tooltip="EL.Piesn.trudnoscOpis">{{localize "EL.Piesn.trudnosc"}} <input type="number" name="system.trudnosc" value="{{s.trudnosc}}" min="0"></label>
+      {{#each punktyPiesni}}
+      {{#each emocje}}
+      <label data-tooltip="{{../opis}}">{{localize ../etykieta}}: {{localize etykieta}} <input type="number" name="system.{{../pole}}.{{klucz}}" value="{{wartosc}}" min="0"></label>
+      {{/each}}
+      {{/each}}
+      <label class="pelny">{{localize "EL.Atut.wymagania"}} <input type="text" name="system.wymagania" value="{{s.wymagania}}"></label>
+    </div>
+    {{/if}}
+
     {{#if typ_okrzyk}}
     <div class="siatka-pol">
       <label>{{localize "EL.Bron.atrybut"}} <select name="system.atrybut">{{selectOptions opcjeAtrybutow selected=s.atrybut}}</select></label>

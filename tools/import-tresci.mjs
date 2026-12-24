@@ -9,7 +9,7 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, GRUPY_SLOW, FOLDER_FORMUL, folderWiary, EMOCJE, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, UMIEJETNOSCI, ATAKI_REAKCJI } from "../module/config.mjs";
+import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, GRUPY_SLOW, FOLDER_FORMUL, folderWiary, EMOCJE, FOLDER_PIESNI, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, UMIEJETNOSCI, ATAKI_REAKCJI } from "../module/config.mjs";
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
 import { maCzasowy, BEZ_LICZBY, bezLiczby } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
@@ -21,7 +21,7 @@ const TRESC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "
 const FOLDERY = {
   bron: "bron", pancerz: "pancerze", tarcza: "pancerze", przedmiot: "przedmioty", cecha: "atuty", archetyp: "archetypy", typ: "archetypy",
   plemie: "plemiona", stan: "stany", zaklecie: "zaklecia", receptura: "receptury", okrzyk: "okrzyki", akcja: "akcje", bestia: "bestiariusz",
-  slowo: "arkana", formula: "arkana", modlitwa: "wiara", litania: "wiara", emanacja: "dzika-magia"
+  slowo: "arkana", formula: "arkana", modlitwa: "wiara", litania: "wiara", emanacja: "dzika-magia", piesn: "dzika-magia"
 };
 const IKONA_PRZEDMIOTU = "icons/svg/item-bag.svg";
 const IKONA_BESTII = "icons/svg/mystery-man.svg";
@@ -34,7 +34,7 @@ export const POLA_ZAWSZE = {
   bron: ["kategoria", "umiejetnosc", "atrybut", "obrazenia", "typObrazen", "zasieg"],
   przedmiot: ["miejsce", "ilosc"], cecha: ["rodzaj"], zaklecie: ["poziom", "trudnosc"], receptura: ["rodzaj", "poziom"],
   okrzyk: ["atrybut", "umiejetnosc", "wymagane"], akcja: ["koszt"], typ: ["archetyp"], slowo: ["poziom"], modlitwa: ["poziom"], litania: ["poziom"],
-  emanacja: ["poziom"]
+  emanacja: ["poziom"], piesn: ["trudnosc"]
 };
 
 const LITERY = { ł: "l", Ł: "l" };
@@ -205,8 +205,8 @@ function naglowekZPol(typ, s) {
           ...(def.plemie ? lista(s.wybory).flatMap(w => lista(w.opcje).flatMap(o => lista(o.efekty).map(e => ({ ...efektDoPliku(e, { cecha: true }), opcja: o.nazwa })))) : [])];
     } else if (def.typ === "czasowy") v = czasowyDoPliku(v, def.koniec);
     else if (def.typ === "wybuch") v = wybuchDoPliku(v);
-    // Emanacja złożona: tylko emocje z punktami („{ smutek: 1, gniew: 1 }”), podstawowa nic.
-    else if (def.typ === "wymaganaMoc") {
+    // Punkty emocji (wymagana Moc Emanacji złożonej, Moc z Pieśni Barda): tylko emocje z punktami („{ smutek: 1, gniew: 1 }”).
+    else if (def.typ === "punktyEmocji") {
       v = Object.fromEntries(Object.entries(v ?? {}).filter(([, n]) => n > 0));
       if (!Object.keys(v).length) continue;
     }
@@ -398,6 +398,8 @@ export function przedmiotNaPlik(wpis) {
     folder += `/${s.emocja}`;
     if (s.przypisanyPoziom) ostrzezenia.push(`przypisany poziom ${s.przypisanyPoziom} wybiera gracz na karcie, więc plik go nie zapisuje`);
   }
+  // Pieśń Barda do folderu Pieśni.
+  if (typ === "piesn") folder += `/${FOLDER_PIESNI.folder}`;
   const tresc = `---\n${yaml.dump(naglowek, { lineWidth: -1, quotingType: '"', noRefs: true })}---\n${opis}\n`;
   return { folder, plik: typ === "archetyp" ? "_archetyp.md" : `${nazwaPliku(nazwa)}.md`, tresc, ostrzezenia };
 }

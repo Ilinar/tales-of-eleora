@@ -221,6 +221,7 @@ export const KOMPENDIA_DO_WYBORU = {
   modlitwa:  { pack: "wiara",      pola: ["rodzajModlitwy", "poziom"], poleRodzaju: "rodzajModlitwy" },
   litania:   { pack: "wiara",      pola: ["rodzajLitanii", "poziom"] },
   emanacja:  { pack: "dzika-magia", pola: ["emocja", "poziom"] },
+  piesn:     { pack: "dzika-magia", pola: ["trudnosc"] },
   receptura: { pack: "receptury",  pola: ["rodzaj", "poziom"] },
   okrzyk:    { pack: "okrzyki",    pola: ["umiejetnosc"] },
   typ:       { pack: "archetypy",  pola: ["archetyp"] }
@@ -238,6 +239,7 @@ export const IKONY_PRZEDMIOTOW = {
   modlitwa: "icons/svg/angel.svg",
   litania: "icons/svg/holy-shield.svg",
   emanacja: "icons/svg/fire.svg",
+  piesn: "icons/svg/sound.svg",
   okrzyk: "icons/magic/sonic/scream-wail-shout-teal.webp",
   receptura: "icons/consumables/potions/bottle-bulb-corked-green.webp",
   akcja: "icons/svg/clockwork.svg",
@@ -488,6 +490,8 @@ export const MAGIA = {
   // Dzika Magia: ile Przesyceń daje jedno Wzmocnienie (Dzika Emanacja, Dziki Mag 3); ile punktów Mocy zdejmuje jedno
   // Rozładowanie bez Upustu Emocji; skutek Zerwania to Wybuch Mocy (rzut 1k6 w tabeli emocji).
   emocje: { przesyceniaNaWzmocnienie: 3, rozladowanie: 2, zerwanie: { wybuch: true } },
+  // Bard: kości za Ciągłość Pieśni (ta sama Pieśń co w poprzedniej akcji) i darmowe Wzmocnienia z Mistrzostwa Pieśni.
+  bard: { ciagloscPiesni: 2, mistrzostwoPiesni: 2 },
   // Nauka zaklęć: koszt w PD i atrybut, który musi być co najmniej równy poziomowi zaklęcia.
   nauka: { pd: 5, atrybut: { arkana: "intelekt", wiara: "charyzma", emocje: "intuicja" } }
 };
@@ -590,6 +594,20 @@ export const ZDOLNOSCI_EMOCJI = {
   kontrolowanyWybuch: "Kontrolowany Wybuch",
   dzikaEmanacja: "Dzika Emanacja",
   limitRozladowania: { "Upust Emocji": 4, "Potężne Rozładowanie": 6 }
+};
+/** Podfolder content/dzika-magia z Pieśniami Barda (typ `piesn`) i nazwa jego folderu w kompendium „dzika-magia”. */
+export const FOLDER_PIESNI = { folder: "piesni-barda", nazwaFolderu: "Pieśni Barda" };
+/**
+ * Bard (docs/MAGIA-PROJEKT.md, „Bard”), po nazwie zdolności albo atutu na karcie. `muzykaDuszy`: zdolność, z którą
+ * premia Instrumentu dochodzi do Koncentracji (rules/bard.mjs → premiaInstrumentu); `glos`: atut, z którym głos jest
+ * Instrumentem Prostym; `ciagloscPiesni`, `mistrzostwoPiesni`: zdolności, które zmieniają test Pieśni (liczby
+ * w MAGIA.bard).
+ */
+export const ZDOLNOSCI_BARDA = {
+  muzykaDuszy: "Muzyka Duszy",
+  glos: "Pieśniarz",
+  ciagloscPiesni: "Ciągłość Pieśni",
+  mistrzostwoPiesni: "Mistrzostwo Pieśni"
 };
 
 /**

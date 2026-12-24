@@ -2,7 +2,7 @@
 import {
   SYSTEM_ID, ATRYBUTY, SILA_UNIERUCHOMIENIA, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
-  KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC, RODZAJE_MODLITW, RODZAJE_LITANII, EMOCJE
+  KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC, RODZAJE_MODLITW, RODZAJE_LITANII, EMOCJE, EMOCJE_PODSTAWOWE
 } from "../config.mjs";
 import { nazwaMiejsca } from "../rules/arkana.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
@@ -210,7 +210,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       efekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type) ? efektyDoEdycji(item.system.efekty, false, przelacznikSytuacji(item)) : [],
       czasowy: czasowyDoEdycji(item.system.czasowy, "system", item.name),
       // Co mnoży część efektu, która rośnie z wynikiem; przy ataku (broń, atut, zdolność) liczą się przebicia.
-      rosnieOpis: `EL.Efekt.rosnieOpis.${item.type === "slowo" ? "zaklecie" : ["modlitwa", "litania"].includes(item.type) ? "wiara" : item.type === "emanacja" ? "emanacja" : ["okrzyk", "zaklecie", "bron"].includes(item.type) ? item.type : "inne"}`,
+      rosnieOpis: `EL.Efekt.rosnieOpis.${item.type === "slowo" ? "zaklecie" : ["modlitwa", "litania"].includes(item.type) ? "wiara" : item.type === "emanacja" ? "emanacja" : item.type === "piesn" ? "piesn" : ["okrzyk", "zaklecie", "bron"].includes(item.type) ? item.type : "inne"}`,
       // Arkana: Słowo Mocy (grupa, rodzaj zaklęcia, spór) i Formuła (podgląd miejsc z budowy).
       opcjeGrupSlow: Object.fromEntries(Object.keys(GRUPY_SLOW).map(k => [k, game.i18n.localize(`EL.Arkana.grupa.${k}`)])),
       opcjeRodzajowZaklec: { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(RODZAJE_ZAKLEC.map(k => [k, game.i18n.localize(`EL.Arkana.rodzajeZaklec.${k}`)])) },
@@ -220,6 +220,9 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       // Dzika Magia: emocja Emanacji (zwykle z folderu treści); przy złożonej wymagana Moc obu jej emocji.
       opcjeEmocji: { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(Object.keys(EMOCJE).map(k => [k, game.i18n.localize(`EL.Emocje.${k}`)])) },
       emocjaZlozona: !!EMOCJE[item.system.emocja]?.z,
+      // Pieśń Barda: punkty emocji za samą Pieśń i za każde Wzmocnienie.
+      punktyPiesni: item.type === "piesn" ? ["skupia", "zaWzmocnienie"].map(pole => ({ pole, etykieta: `EL.Piesn.${pole}`, opis: `EL.Piesn.${pole}Opis`,
+        emocje: EMOCJE_PODSTAWOWE.map(k => ({ klucz: k, etykieta: `EL.Emocje.${k}`, wartosc: item.system[pole]?.[k] ?? 0 })) })) : [],
       skladnikiEmocji: (EMOCJE[item.system.emocja]?.z ?? []).map(k => ({ klucz: k, etykieta: `EL.Emocje.${k}`, wartosc: item.system.wymaganaMoc?.[k] ?? 0 })),
       wezwaniaLitanii: item.type === "litania" ? (item.system.wezwania ?? []).join(", ") : "",
       opcjeSporuSlowa: { "": game.i18n.localize("EL.Arkana.sporBrak"), obrona: game.i18n.localize("EL.Arkana.przeciwObronie") },

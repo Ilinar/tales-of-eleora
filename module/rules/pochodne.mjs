@@ -63,7 +63,7 @@ export function bazaZdrowia(sposob, pule) {
  * @param {object} [p] przedmioty: pancerze (założone), tarcze (używane), ciezar (suma ciężaru przedmiotów
  *                     liczonych do obciążenia), splendor (suma z ubioru i ozdób), atuty (efekty aktywnych
  *                     atutów z rules/atuty.efektyAtutow), rozwoj (wynik rules/rozwoj.kosztPostaci), lzy (liczba Łez Svara,
- *                     rules/heroizm.liczbaLez)
+ *                     rules/heroizm.liczbaLez), instrument (premia Instrumentu Barda, rules/bard.premiaInstrumentu)
  * @returns {object}   ten sam `s` z dopisanymi wartościami
  */
 export function policzPochodne(s, p = {}) {
@@ -156,7 +156,7 @@ export function policzPochodne(s, p = {}) {
     + zAtrybutow(s.odskok.atrybuty) + suma(s.odskok.bonusy) + za("odskok");
 
   // Magia (Moc, Koncentracja z premią „statystyka: koncentracja”) i Poziom Alchemii.
-  policzMagie(s, { premiaKoncentracji: za("koncentracja") });
+  policzMagie(s, { premiaKoncentracji: za("koncentracja"), premiaInstrumentu: p.instrument?.wartosc ?? 0 });
   s.alchemia ??= {};
   s.alchemia.poziom = poziomAlchemii(s);
 

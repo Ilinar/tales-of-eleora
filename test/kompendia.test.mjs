@@ -83,6 +83,8 @@ test("kompendia Dzikiej Magii i tabel: w module z treścią, foldery emocji z na
   }
   const { KOMPENDIA_DO_WYBORU } = await import("../module/config.mjs");
   assert.equal(KOMPENDIA_DO_WYBORU.emanacja.pack, "dzika-magia");
+  assert.equal(KOMPENDIA_DO_WYBORU.piesn.pack, "dzika-magia");
+  assert.equal(nazwaPodfolderu("dzika-magia", "piesni-barda"), "Pieśni Barda");
 });
 
 
