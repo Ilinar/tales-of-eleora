@@ -190,8 +190,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Darmowy poziom umiejętności** (Trening Bojowy, Wzrost Mocy; także Mag, Czarownik, Guślarz i Kapłan): przycisk
   „Podnieś” przy zdolności podnosi umiejętność o 1, a karta nie liczy za ten poziom PD, dopóki umiejętność go ma;
   limitu z atrybutu system nie sprawdza. Gdy postać straci poziom archetypu, umiejętność zostaje wyższa, ale liczy się
-  za pełne PD; poziom startowy z plemienia albo stanu rabatu nie daje. U Maga to zmiana: dotąd dopisek nie mówił, że
-  poziom Arkanów jest bez PD. Inna możliwość: podnosić poziom startowy (mniejszy rabat), obniżać umiejętność przy
+  za pełne PD; poziom startowy z plemienia albo stanu rabatu nie daje. Inna możliwość: podnosić poziom startowy (mniejszy rabat), obniżać umiejętność przy
   utracie poziomu. Zmiana: `kosztPostaci` i `rabatyDarmowychPoziomow` w `module/rules/rozwoj.mjs`.
 - **Rogi i Uścisk raka** (Mazari): system nie sprawdza, czy Rogi idą z Szarży, i nie liczy użyć Uścisku raka w turze.
   Uścisk raka to test Siły z przyciskiem „Nałóż” (1 obrażenie Obuchowe za sukces, przez Pancerz i Odporność), który
@@ -306,10 +305,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   `content/archetypy/wojownik/obronca.md` i `content/archetypy/strzelec/zwiadowca.md`.
 - **Pancerny** zmniejsza o 1 ciężar każdego założonego pancerza (nie niżej niż 0), tylko w obciążeniu postaci. Inna
   możliwość: raz −1 od całego obciążenia. Zmiana: `policzPochodne` w `module/rules/pochodne.mjs`.
-- **Taniec Stalomiota i Krwią i Blizną** gracz włącza sam: przełącznik „po ruchu w tej turze” (+1 Obrony, bez
-  sumowania za kolejne ruchy) i liczba straconych punktów życia w oknie rzutu. System może je liczyć sam po partii
-  2.6 (pamięć zdarzeń) albo z paska życia. Zmiana: `content/archetypy/strzelec/stalomiot.md`,
-  `content/plemiona/rzeczniacy.md`.
+- **Taniec Stalomiota i Krwią i Blizną**: Obrona +1 za każdy Ruch w ostatniej własnej turze, a kości z paska Zdrowia
+  (liczbę w oknie można poprawić). Zmiana: `content/archetypy/strzelec/stalomiot.md`, `content/plemiona/panorianie.md`
+  i `rzeczniacy.md`.
 - **„1 punkt Pancerza” w Tatuażu Żółwia i Skorupie** to ochrona przed obrażeniami Fizycznymi i Obuchowymi, jak
   w atucie Tatuaż Mazari: Żółw. Inna możliwość: osobna wartość Pancerza. Zmiana: `content/archetypy/alchemik/mazari.md`.
 - **Widzę was** to przycisk wśród darmowych działań, który Oznacza wszystkich zaznaczonych przeciwników; system nie

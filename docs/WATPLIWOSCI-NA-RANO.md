@@ -118,3 +118,16 @@ Do rozważenia: **Flanka przy ataku z daleka.** Okno ataku zaznacza Flankę, gdy
 nawet jeśli atakujący stoi 7 pól dalej (okno wtedy ostrzega, że cel jest poza zasięgiem). Funkcja nie zna zasięgu
 broni (Długa sięga dalej), więc zostawiłem. Inna możliwość: Flanka tylko, gdy atakujący stoi obok celu albo w zasięgu
 broni. Zmiana: `polozenieWobecCelu` w `module/walka/polozenie.mjs`.
+
+## Przegląd etapu 4
+
+Kod partii 4.10: bez poważnych błędów. Poprawiane: wielokrotne „Celowanie na wszystkich” po nokaucie, Celowanie
+Mistrzowskiej Szermierki na nieprzytomnych, podwójne kliknięcie „Podnieś”, trucizny bez efektu, które nie traciły
+dawek. Treść: wszystkie zdolności porównane ze stroną skryptem; tekst się zgadza poza Władcą Bestii i dwiema cechami
+plemion.
+
+**Władca Bestii według obecnej strony.** Kopia strony z 23.12 ma inny tekst niż plik zrobiony wcześniej: Szybkie
+Komendy na poziomie 1, Trening Obronny na 2, nowa Wyraźna Komenda na 4, a po śmierci towarzysza postać dostaje cechę
+Osowiały (Intuicja −1, 2 tygodnie bez nowego towarzysza) zamiast 5 obrażeń i testu Woli. Przepisuję według strony,
+razem z kodem więzi. Wygląda na to, że autor odpowiedział na pytanie o śmierć drugiej strony więzi zmianą strony.
+Sprawdź, czy tak to rozumiesz.
