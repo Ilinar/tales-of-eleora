@@ -143,3 +143,6 @@
 - Zlecone testy e2e 6.3–6.6 (kopia 4b040ac, zestaw 190-czas-wolny.mjs).
 - 6.7 (Oddanie inicjatywy) gotowe, 726 testów. Lista kroków do e2e: scratchpad/kroki-6.7.md. Wszystkie partie etapu 6 zrobione.
 - Uruchomione przeglądy etapu 6 (kod na 170f669, treść). Testy e2e 6.3–6.6 trwają; po nich e2e 6.7 według kroki-6.7.md.
+- Przegląd kodu etapu 6: 3 poważne + 3 średnie (głównie 6.7: usunięcie celu oddania, okno otwarte przy zmianie tury, pomijaj pokonanych, następna runda w środku, łańcuch a druga tura; test ciągły prawy klik poza kolejką) + drobne → worker etapu 6 poprawia.
+- Testy e2e 6.3–6.6 (4b040ac): 128/128, konsola czysta. Uwagi: okno Opieki pokazuje wszystkie postacie graczy (89 w świecie testowym); POSTEPY „trening Woli (20 PD za poziom)” do doprecyzowania (20 × nowy poziom).
+- Przegląd treści etapu 6 (170f669): tekst ze strony zgodny słowo w słowo; 2 średnie (dopiski Leorian i Turian nieaktualne po 6.5–6.6: Praca i Trening same dodają kość), 17 drobnych (odmiana „tego wierzchowca”, dopiski czas-wolny/podroz/oddanie/test-ciagly, lang Panorianie, DO-DECYZJI 514/516/525/535, POSTEPY). Do zlecenia workerowi po poprawkach kodu.
