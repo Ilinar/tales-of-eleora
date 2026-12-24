@@ -11,7 +11,7 @@ Jak czytać wpisy:
 
 ## Kolejność prac
 
-Limity bestii z Intuicją (8) robimy przy spisywaniu bestii. Formuły zaklęć (13) to osobna praca.
+Limity bestii z Intuicją (8) czekają, aż autor przepisze bestie do podręcznika.
 
 ## C. Karta bestii (`templates/actor/bestia.hbs`)
 
@@ -23,10 +23,3 @@ Limity bestii z Intuicją (8) robimy przy spisywaniu bestii. Formuły zaklęć (
    - Stan w kodzie: oba limity MG wpisuje ręcznie.
    - **Decyzja użytkownika:** odłożone do czasu spisywania bestii. To nowa zasada; powinna być w podręczniku, ale bestie
      nie są tam jeszcze przepisane.
-
-## D. Przedmioty i efekty
-
-13. **Formuły zaklęć: osobna praca, po poprawkach z tej listy.** W magii arkanicznej i podobnych efekt zależy od
-    poprzednich elementów formuły, więc system musi umieć je odczytać.
-    - **Decyzja użytkownika:** składanie formuł można przygotować niezależnie od zmian, które autor wprowadza w magii.
-      Liczby (Poziomy, Trudności) muszą dać się łatwo podmienić, gdy przyjdą nowe zasady.

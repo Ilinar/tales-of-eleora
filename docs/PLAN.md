@@ -1,8 +1,8 @@
 # Tales of Eleora — system dla Foundry VTT: plan
 
-Status: **etapy 1, 2, 2b, 3 i 6 wydane** (rdzeń; kreator postaci; archetypy, typy, plemiona, stany; reszta starej karty
-z Roll20; lista akcji i reakcji; poprawki broni), sprawdzone automatem w Foundry v14, czekają na testy przy stole
-(postępy dla testerów: `docs/POSTEPY.md`). Wzór karty z Roll20 (HTML z sheetworkerami, bez CSS) jest w `_ref/roll20/sheet.html`.
+Status: **wszystkie etapy wydane** razem z podręcznikiem w Foundry (zdolności typów, magia, czas wolny, podróż,
+ekwipunek), sprawdzone automatem w Foundry v14, czekają na testy przy stole (postępy dla testerów:
+`docs/POSTEPY.md`). Brakuje ziół, które czekają na autora. Wzór karty z Roll20 (HTML z sheetworkerami, bez CSS) jest w `_ref/roll20/sheet.html`.
 
 ## Cel
 
@@ -71,11 +71,9 @@ Najdziwniejsze atuty dostają krótki skrypt.
 
 ## Etapy
 
-### Duże prace do zrobienia, w kolejności
+### Do zrobienia
 
-1. **Podręcznik w Foundry** (`docs/PODRECZNIK-PLAN.md`, postęp w `docs/PODRECZNIK-STAN.md`): zdolności typów
-   i plemion z działaniem (także położenie żetonów i „Rzuć” przy preparatach), magia w obecnym kształcie (formuły,
-   Litanie, magia emocji), czas wolny i podróż, test ciągły, Oddanie inicjatywy, ekwipunek i zioła ze strony.
+1. **Zioła** (etap 7.4 w `docs/PODRECZNIK-STAN.md`): strona zasad ich nie opisuje, czekają na autora.
 2. **Poprawki i życzenia z testów** (`docs/UWAGI-Z-TESTOW.md`).
 
 Kolejność ustalona z użytkownikiem 2026-12-16:
@@ -459,14 +457,8 @@ potwierdzenia z autorem. Kość Heroizmu, która podniesie wynik strzału do pro
 
 ## Otwarte sprawy
 
-- [x] HTML karty z Roll20 → `_ref/roll20/sheet.html`.
-- [x] CSS karty z Roll20 → `_ref/roll20/sheet.css`. Wygląd karty i czatu jest na nim wzorowany.
 - [ ] Imię lub nick autora zasad do `authors` oraz jego login GitHub (collaborator).
-- [ ] Dokończyć lekturę: koniec rozdziału magii (Wiara, Alokacje, Dzika Magia, Emanacje), Statystyki dosłownie,
-      Ekwipunek (cechy broni, pancerze).
 - [ ] Niejasności do wyjaśnienia z autorem: `docs/PYTANIA-DO-AUTORA.md`.
-- [x] Reakcja „Oddanie inicjatywy”: przeczytać jej tekst dosłownie (jest w `content/akcje/oddanie-inicjatywy.md`).
-- [ ] Reakcja „Oddanie inicjatywy” w trackerze walki: partia 6.7 w `docs/PODRECZNIK-STAN.md`.
 - [ ] Opisy podstawowych akcji (`content/akcje/`) są streszczeniem strony zasad: autor może wkleić tekst dosłowny.
 - [ ] Moduł przygody do pf2e od znajomego użytkownika: wzór struktury przygody (Adventure + kompendia), jeśli go udostępni.
 - [ ] Potwierdzić z autorem zgodę na publiczne repo z treścią zasad (README już ją deklaruje).

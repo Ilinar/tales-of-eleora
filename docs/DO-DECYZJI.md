@@ -697,6 +697,12 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Wpis o cofnięciu** jest jawny dla wszystkich, także przy rzucie ukrytym. Inna możliwość: tylko dla MG. Zmiana:
   `cofnij` w `module/czat/cofanie.mjs`.
 
+## Atuty
+
+- **Pięściarz** daje premię tylko przy ataku pięściami. Inna możliwość: tak jak Szpony, przy każdym ataku bez broni,
+  także Kłami, Szczypcami i Łapą (pytanie 49 do autora). Zmiana: `atak: bezBroni` na `atak: bezBroniBialej`
+  w `content/atuty/piesciarz.md`.
+
 ## Atuty z wariantami
 
 - **Podfoldery grup w kompendium.** Pusty atut i jego warianty leżą w jednym folderze („Cechy negatywne › Kalectwo”).
