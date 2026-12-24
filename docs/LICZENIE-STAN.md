@@ -30,8 +30,8 @@ Pozycje, przy których rodzaj pracy nie jest pewny:
 
 - [x] Etap 1.1: Inkantacje i zaklęcia (B)
 - [x] Etap 1.2: akcje i reakcje, których system nie zapisuje (B)
-- [ ] Etap 1.3: kto powalił i kto unieruchomił (B)
-- [ ] Etap 1.4: Tatuaże Mazari i trucizny (B)
+- [x] Etap 1.3: kto powalił i kto unieruchomił (B)
+- [x] Etap 1.4: Tatuaże Mazari i trucizny (B)
 - [ ] Etap 1.5: jednorazowe znaczniki, powtórne „Nałóż” i Moc po zdarzeniu (B)
 - [ ] Etap 1.6: zapamiętane wybory (B)
 - [ ] Przegląd etapu 1
@@ -116,31 +116,31 @@ Zdarzenia (`module/rules/zdarzenia-magii.mjs`, zapis i karty w `module/walka/zda
 
 #### 1.3 Kto powalił i kto unieruchomił (B)
 
-Nowe zdarzenia: `powalenie@cel` z autorem oraz autor stanu Unieruchomienie zapisany w samym stanie.
+Nowe zdarzenia: `powalenie` i `powalenie@cel` u atakującego (przycisk stanu na karcie ataku), `powalony@cel` u wrogów Powalonego (każde Powalenie na scenie) i Seria w pamięci walki; sprawcy stanu (kto ile poziomów nałożył) we fladze stanu nałożonego z karty ataku.
 
-- [ ] Strzelec/Łowca, poziom 10 – Łowy (`content/archetypy/strzelec/lowca.md`): liczyć Powalenia w rundzie (nowy licznik `powaleniaRunda`) i wpisywać tę liczbę w pozycję „Łowy”.
-- [ ] Strzelec/Snajper, poziom 3 – Seria (`content/archetypy/strzelec/snajper.md`): liczyć Powalenia w Serii i wpisywać tę liczbę w pozycję „Seria”.
-- [ ] Władca Bestii/Psubrat, poziom 6 – Wystawienie (`content/archetypy/wladca-bestii/psubrat.md`): zapisać w stanie Unieruchomienie, kto go nałożył, i zaznaczać „Wystawienie” tylko wtedy, gdy był to pies.
-- [ ] Alchemik/Mazari, droga Rak, poziom 5 – Uścisk Raka (Uścisk raka) (`content/archetypy/alchemik/mazari.md`): zapisać w stanie, że Unieruchomienie pochodzi z Uścisku Raka, i liczyć z niego dalsze skutki.
-- [ ] Atut – Sprawność Bojowa: Szybkie Unieruchomienie (`content/atuty/sprawnosc-bojowa-szybkie-unieruchomienie.md`): zapisać darmowe Unieruchomienie jako zdarzenie i liczyć je raz na rundę.
+- [x] Strzelec/Łowca, poziom 10 – Łowy (`content/archetypy/strzelec/lowca.md`): liczyć Powalenia w rundzie (nowy licznik `powaleniaRunda`) i wpisywać tę liczbę w pozycję „Łowy”.
+- [x] Strzelec/Snajper, poziom 3 – Seria (`content/archetypy/strzelec/snajper.md`): liczyć Powalenia w Serii i wpisywać tę liczbę w pozycję „Seria”.
+- [x] Władca Bestii/Psubrat, poziom 6 – Wystawienie (`content/archetypy/wladca-bestii/psubrat.md`): zapisać w stanie Unieruchomienie, kto go nałożył, i zaznaczać „Wystawienie” tylko wtedy, gdy był to pies.
+- [x] Alchemik/Mazari, droga Rak, poziom 5 – Uścisk Raka (Uścisk raka) (`content/archetypy/alchemik/mazari.md`): zapisać w stanie, że Unieruchomienie pochodzi z Uścisku Raka, i liczyć z niego dalsze skutki.
+- [x] Atut – Sprawność Bojowa: Szybkie Unieruchomienie (`content/atuty/sprawnosc-bojowa-szybkie-unieruchomienie.md`): zapisać darmowe Unieruchomienie jako zdarzenie i liczyć je raz na rundę.
 
 #### 1.4 Tatuaże Mazari i trucizny (B)
 
-Nowe zdarzenia: aktywacja tatuażu, Dobycie preparatu, dawki trucizny w ustach i ostatnia użyta trucizna.
+Nowe zdarzenia: `tatuaz` i `tatuaz:<droga>` (aktywacja tatuażu), `nalozenieTrucizny`, ostatnia trucizna w pamięci walki; pole `usta` postaci z dawkami w ustach; liczba ataków w efekcie Podpalonej Broni.
 
-- [ ] Alchemik/Mazari, poziom 2 – Szkolenie Mazari (`content/archetypy/alchemik/mazari.md`): dodać zdarzenie Dobycia preparatu i po nim przycisk użycia preparatu bez zużycia akcji.
-- [ ] Alchemik/Mazari, poziom 6 – Wyostrzone Zmysły (`content/archetypy/alchemik/mazari.md`): zapisać aktywację tatuażu jako `przygotowanie`, żeby zadziałały zdolności „po Przygotowaniu”.
-- [ ] Alchemik/Mazari, poziom 8 – Nowy Tatuaż (`content/archetypy/alchemik/mazari.md`): przy aktywacji tatuażu odejmować sama mniejsze Zatrucie.
-- [ ] Alchemik/Mazari, poziom 9 – Alchemiczna Skóra (`content/archetypy/alchemik/mazari.md`): liczyć aktywne tatuaże i doliczać Pancerz sama.
-- [ ] Alchemik/Mazari, poziom 4 – Nowy Tatuaż (`content/archetypy/alchemik/mazari.md`): policzyć Tatuaże Mazari na karcie i doliczać sama premię 2 do Zatrucia za każdy inny tatuaż.
-- [ ] Alchemik/Mazari, droga Żaba, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): liczyć dawki w ustach jako zasób na karcie i odejmować je przy ataku Kłami.
-- [ ] Alchemik/Mazari, droga Żaba, poziom 3 – Oplucie (`content/archetypy/alchemik/mazari.md`): odejmować dawkę przy Opluciu i pomijać ostrzeżenie o zasięgu 10 m.
-- [ ] Alchemik/Mazari, droga Żaba, poziom 10 – Trujący Rzyg (`content/archetypy/alchemik/mazari.md`): odejmować dawkę przy Trującym Rzygu z zasobu dawek w ustach.
-- [ ] Alchemik/Mazari, droga Żmija, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): odejmować dawkę przy Ugryzieniu z zasobu dawek w ustach.
-- [ ] Alchemik/Mazari, droga Żmija, poziom 10 – Gruczoły Jadowe (`content/archetypy/alchemik/mazari.md`): zapamiętać ostatnią użytą truciznę (zdarzenie `trucizna` ma już nazwę) i dać na karcie Ugryzienia przycisk, który ją aktywuje na trafionym.
-- [ ] Atut – Tatuaż Mazari: Żaba (`content/atuty/tatuaz-mazari-zaba.md`): liczyć dawki w ustach przy ataku Kłami i nie ostrzegać o zasięgu do 10 m.
-- [ ] Atut – Tatuaż Mazari: Żmija (`content/atuty/tatuaz-mazari-zmija.md`): liczyć dawki w ustach przy ukąszeniu i nie ostrzegać o zasięgu.
-- [ ] Atut – Podpalona Broń (`content/atuty/podpalona-bron.md`): liczyć Podpalenia z jednej oliwy (do 3) i zdjąć efekt po trzecim.
+- [x] Alchemik/Mazari, poziom 2 – Szkolenie Mazari (`content/archetypy/alchemik/mazari.md`): dodać zdarzenie Dobycia preparatu i po nim przycisk użycia preparatu bez zużycia akcji.
+- [x] Alchemik/Mazari, poziom 6 – Wyostrzone Zmysły (`content/archetypy/alchemik/mazari.md`): zapisać aktywację tatuażu jako `przygotowanie`, żeby zadziałały zdolności „po Przygotowaniu”.
+- [x] Alchemik/Mazari, poziom 8 – Nowy Tatuaż (`content/archetypy/alchemik/mazari.md`): przy aktywacji tatuażu odejmować sama mniejsze Zatrucie.
+- [x] Alchemik/Mazari, poziom 9 – Alchemiczna Skóra (`content/archetypy/alchemik/mazari.md`): liczyć aktywne tatuaże i doliczać Pancerz sama.
+- [x] Alchemik/Mazari, poziom 4 – Nowy Tatuaż (`content/archetypy/alchemik/mazari.md`): policzyć Tatuaże Mazari na karcie i doliczać sama premię 2 do Zatrucia za każdy inny tatuaż.
+- [x] Alchemik/Mazari, droga Żaba, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): liczyć dawki w ustach jako zasób na karcie i odejmować je przy ataku Kłami.
+- [x] Alchemik/Mazari, droga Żaba, poziom 3 – Oplucie (`content/archetypy/alchemik/mazari.md`): odejmować dawkę przy Opluciu i pomijać ostrzeżenie o zasięgu 10 m.
+- [x] Alchemik/Mazari, droga Żaba, poziom 10 – Trujący Rzyg (`content/archetypy/alchemik/mazari.md`): odejmować dawkę przy Trującym Rzygu z zasobu dawek w ustach.
+- [x] Alchemik/Mazari, droga Żmija, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): odejmować dawkę przy Ugryzieniu z zasobu dawek w ustach.
+- [x] Alchemik/Mazari, droga Żmija, poziom 10 – Gruczoły Jadowe (`content/archetypy/alchemik/mazari.md`): zapamiętać ostatnią użytą truciznę (zdarzenie `trucizna` ma już nazwę) i dać na karcie Ugryzienia przycisk, który ją aktywuje na trafionym.
+- [x] Atut – Tatuaż Mazari: Żaba (`content/atuty/tatuaz-mazari-zaba.md`): liczyć dawki w ustach przy ataku Kłami i nie ostrzegać o zasięgu do 10 m.
+- [x] Atut – Tatuaż Mazari: Żmija (`content/atuty/tatuaz-mazari-zmija.md`): liczyć dawki w ustach przy ukąszeniu i nie ostrzegać o zasięgu.
+- [x] Atut – Podpalona Broń (`content/atuty/podpalona-bron.md`): liczyć Podpalenia z jednej oliwy (do 3) i zdjąć efekt po trzecim.
 #### 1.5 Jednorazowe znaczniki, powtórne „Nałóż” i Moc po zdarzeniu (B)
 
 Litanie dają dotkniętym jednorazowy znacznik (darmowa akcja, chybiony atak), który znika po użyciu. Wyładowania trafiające kilka razy ten sam cel potrzebują, żeby „Nałóż” działało na cel więcej niż raz. Atuty dodające Moc potrzebują zdarzenia, po którym system sam dopisze punkty.
@@ -543,7 +543,7 @@ Ten sam rodzaj karty w czacie, ale wyzwala ją efekt na postaci, nie obszar na m
 - [x] Receptura – Oliwa z Kleszcznika (`content/receptury/oliwy/oliwa-z-kleszcznika.md`): początek tury płonącej postaci: karta z „Nałóż: Krwawienie”. Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
 - [x] Receptura – Szara Śmierć (`content/receptury/oliwy/szara-smierc.md`): początek tury płonącej postaci: karta z „Nałóż” (punkt Zmęczenia). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
 - [x] Receptura – Wodraczeń (`content/receptury/oliwy/wodraczen.md`): początek tury płonącej postaci: karta z „Nałóż” (Zatrucie). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
-- [ ] Bestia – Hiena, cecha Potężny Uchwyt (`content/bestiariusz/psowate/hiena.md`): początek tury hieny: karta z „Zadaj” (obrażenia równe Sile) dla każdego Schwytanego przez nią; wymaga zapisu, kto schwytał (partia 1.3).
+- [ ] Bestia – Hiena, cecha Potężny Uchwyt (`content/bestiariusz/psowate/hiena.md`): początek tury hieny: karta z „Zadaj” (obrażenia równe Sile) dla każdego Schwytanego przez nią; kto schwytał, zapisuje już stan nałożony przyciskiem na karcie ataku (sprawcy stanu, partia 1.3).
 - [ ] Bestia – Warg, cecha Potężny Uchwyt (`content/bestiariusz/psowate/warg.md`): początek tury warga: karta z „Zadaj” (obrażenia równe Sile) dla każdego Schwytanego przez niego; wymaga zapisu, kto schwytał.
 - [ ] Bestia – Damokosz, cecha Śluz Damokosza (`content/bestiariusz/gady/damokosz.md`): początek tury Damokosza: karta z leczeniem 2 Obrażeń Fizycznych dla niego i oplecionych postaci.
 - [ ] Receptura – Maść ze Śluzu Damokosza (`content/receptury/masci/masc-z-sluzu-damokosza.md`): początek tury: karta z leczeniem 1 punktu Obrażeń Fizycznych.
@@ -675,7 +675,7 @@ Archetypy i typy (58): Cień: Zniknąć w Pyle (6), Mazari: droga Baran, Tatuaż
 
 Arkana (18): Kontrola, Przeniesienie, Skrzydła Kruka, Powietrze; Konary: Kolczasty Wzrost, Kolec, Konar, Las, Pień, Przyciśnięcie, Rozgałęzienie, Smagnięcie, Trzaśnięcie, Walec, Walnięcie, Żywe Drzewa; iluzje, które gracz stawia na mapie: Tłum, Postać.
 
-Atuty (16): Alfa (zamiana miejsc członków Sfory; premia z Wystawienia zaznacza się sama przy Unieruchomionym celu, a kto go unieruchomił, sprawdzi partia 1.3), Akrobatyczne Podniesienie, Czekota: Hak, Gnany Radością, Lewitacja, Odciągnięcie, Pozycjonowanie, Przyjazny Splot, Ruchome Iluzje, Lot Koguta, Odlot, Skok Łasicy, Żelazna Defilada, Tatuaż Mazari: Baran, Tatuaż Mazari: Motyl, Sprawność Bojowa: Szybki Krok.
+Atuty (16): Alfa (zamiana miejsc członków Sfory; premia z Wystawienia zaznacza się sama przy celu Unieruchomionym przez członka Sfory), Akrobatyczne Podniesienie, Czekota: Hak, Gnany Radością, Lewitacja, Odciągnięcie, Pozycjonowanie, Przyjazny Splot, Ruchome Iluzje, Lot Koguta, Odlot, Skok Łasicy, Żelazna Defilada, Tatuaż Mazari: Baran, Tatuaż Mazari: Motyl, Sprawność Bojowa: Szybki Krok.
 
 Dzika magia (4): Lot, Uniesienie, Fala, Ślizg (Strach). Bestie (2): Upiór, Wąpierz. Inne (3): Okrzyk Do Sztandaru, Plemię Kharowie, Receptura Petarda Odpychająca.
 
@@ -745,8 +745,8 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 |---|---|---|
 | 1.1 Inkantacje i zaklęcia | 27 | 27 |
 | 1.2 Akcje i reakcje | 19 | 19 |
-| 1.3 Kto powalił i kto unieruchomił | 5 | 0 |
-| 1.4 Tatuaże Mazari i trucizny | 13 | 0 |
+| 1.3 Kto powalił i kto unieruchomił | 5 | 5 |
+| 1.4 Tatuaże Mazari i trucizny | 13 | 13 |
 | 1.5 Znaczniki, powtórne „Nałóż”, Moc | 24 | 0 |
 | 1.6 Zapamiętane wybory | 11 | 0 |
 | 2.1 Położenie żetonów | 78 | 1 |
@@ -764,5 +764,5 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 4.4 Siła Unieruchomienia | 10 | 0 |
 | 4.5 Koncentracja | 3 | 0 |
 | 4.6 Inne efekty | 9 | 0 |
-| **Razem do zrobienia (A, B, D, E)** | **497** | **65** |
+| **Razem do zrobienia (A, B, D, E)** | **497** | **83** |
 | Zostaje opisem (C) | 296 | |

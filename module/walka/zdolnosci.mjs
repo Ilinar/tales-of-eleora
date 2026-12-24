@@ -31,6 +31,7 @@ import { oknoDialogu } from "../wyglad.mjs";
 import { zapiszGuslo, poWyzwoleniu, przedPowaleniem } from "./zdarzenia-magii.mjs";
 import { ostrzezenieWarunku, jakUnik, dobycie, wyborPostawySowy } from "./zdarzenia-akcji.mjs";
 import { zdarzenieReakcji } from "../rules/zdarzenia-akcji.mjs";
+import { ostrzezenieUsciskuRaka } from "./sprawcy.mjs";
 
 let podstawowe = [];
 
@@ -152,6 +153,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   const item = z.itemId ? aktor.items.get(z.itemId) : null;
   // Pozycja z warunkiem z pamięci walki (Płynny Ruch po Dobyciu): bez warunku tylko ostrzeżenie.
   ostrzezenieWarunku(aktor, z);
+  // Uścisk Raka: ile razy w turze, według nałożonych Unieruchomień (walka/sprawcy.mjs).
+  if (item?.system?.skrypt === "usciskRaka") ostrzezenieUsciskuRaka(aktor, z);
   if (z.uzycie === "okrzyk") return item && rzutOkrzyku(aktor, item, { szybki });
   if (z.uzycie === "zaklecie") return item && rzutZaklecia(aktor, item, { szybki });
   // Okrzyk z pozycji (Wybrany Okrzyk, Drwina, ramka Zamęt): wybór Okrzyku i rzut z kosztem pozycji.
@@ -215,7 +218,9 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
 
   // Inny koszt z efektu „ulga” (Błyskawiczna Pomoc, Wieczny Zamęt…): sam albo do wyboru w oknie. Podstawowa akcja
   // (Ruch, Zasłona, Interakcja…) to też „akcja” o swojej nazwie (Napad: pierwszy Ruch w walce bez Akcji).
-  const co = [{ cel: "zdolnosc", nazwa: z.nazwa, grupa: z.grupa }, ...(z.grupa === "podstawowe" ? [{ cel: "akcja", nazwa: z.nazwa }] : [])];
+  // Reakcja broni w ręku to też „reakcjaBojowa” o swojej nazwie (Szybkie Unieruchomienie: pierwsze w turze darmowe).
+  const co = [{ cel: "zdolnosc", nazwa: z.nazwa, grupa: z.grupa }, ...(z.grupa === "podstawowe" ? [{ cel: "akcja", nazwa: z.nazwa }] : []),
+    ...(item?.type === "bron" && z.koszt?.rodzaj === "reakcja" ? [{ cel: "reakcjaBojowa", nazwa: z.nazwa }] : [])];
   let ulga = "";
   if ((rodzaj === "akcja" || rodzaj === "reakcja") && !BEZ_ULG.includes(z.wywolanie)) {
     const wybrany = await wybierzKoszt(aktor, co, rodzaj, { szybki });

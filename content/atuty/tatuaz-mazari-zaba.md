@@ -16,4 +16,4 @@ Gdy wykupujesz tę Cechę, możesz wybrać jeden z poniższych tatuaży:
 
 Zamiast nakładać truciznę, możesz wziąć ją do ust. Możesz wykonać trucizną tyle ataków dystansowych, ile dawek wziąłeś do ust. Te ataki są traktowane jak Ataki Wręcz, mają zasięg 10 metrów i gdy trafią zatruwają przeciwnika. Przebicia w tych atakach potraktuj jako obrażenia.
 
-*W Foundry: do ataków trucizną z ust użyj broni „Kły” z kompendium Broń: to Atak Wręcz z 0 obrażeń, więc trafienie zadaje tyle obrażeń, ile Przebić. Zasięgu 10 metrów system nie sprawdza, a dawki w ustach i zatrucie przeciwnika liczysz sam.*
+*W Foundry: przycisk „Nałóż na broń” przy truciźnie w panelu Alchemii pozwala wybrać usta; dawki w ustach widać w ramce Ataki (zakładka Bitwa) przy ataku bez broni. Do ataków trucizną z ust użyj broni „Kły” z kompendium Broń: to Atak Wręcz z 0 obrażeń, więc trafienie zadaje tyle obrażeń, ile Przebić. Okno ataku ma pozycję trucizny z ust, atak sięga 10 metrów i zużywa jedną dawkę, także przy pudle, a „Nałóż” trucizny na karcie ataku zatruwa trafionego.*

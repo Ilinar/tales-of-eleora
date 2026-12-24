@@ -59,6 +59,6 @@ export async function wybierzKoszt(aktor, co, koszt, { szybki = false } = {}) {
  * Zapisz działanie w pamięci walki: klucze ulg (zdarzeniaDzialania) i `dodatkowe` zdarzenia (np. „atak”, „uzycie:ruch”).
  * Zapisuje tylko postać, która korzysta z pamięci (actor.zapiszZdarzenia). `zmiany`: inne zmiany postaci w tym samym zapisie.
  */
-export async function zapiszDzialanie(aktor, co, dodatkowe = [], { zmiany = null } = {}) {
-  await aktor.zapiszZdarzenia([...zdarzeniaDzialania(co), ...dodatkowe], { zmiany });
+export async function zapiszDzialanie(aktor, co, dodatkowe = [], { zmiany = null, ostatnie = null } = {}) {
+  await aktor.zapiszZdarzenia([...zdarzeniaDzialania(co), ...dodatkowe], { zmiany, ostatnie });
 }

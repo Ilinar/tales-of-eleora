@@ -14,6 +14,8 @@ import { kosztPostaci, MNOZNIK_TYPU, FLAGA_TRENINGI } from "../rules/rozwoj.mjs"
 import { TWORZENIE_DOMYSLNE } from "../rules/tworzenie.mjs";
 import { migrujCelowanie } from "../rules/celowanie.mjs";
 import { obrazeniaImprowizowanej } from "../rules/bron.mjs";
+import { liczbaSerii } from "../rules/sprawcy.mjs";
+import { tatuazePostaci, liczbaAktywnychTatuazy } from "../rules/tatuaze.mjs";
 
 const f = foundry.data.fields;
 const liczba = (initial = 0, opcje = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...opcje });
@@ -158,6 +160,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       alchemia: new f.SchemaField({ mod: liczba() }),
       // Trucizna na gołych dłoniach (Mazari, Tatuaż Skorpiona): receptura, nazwa i dawki każdej dłoni (rules/trucizny.mjs).
       dlonie: new f.SchemaField({ prawa: trucizna(), lewa: trucizna() }),
+      // Trucizna w ustach (Tatuaż Mazari: Żaba, rules/tatuaze.mjs): `wziete` to dawki w chwili wzięcia do ust.
+      usta: new f.SchemaField({ receptura: tekst(), nazwa: tekst(), dawki: liczba(0, { min: 0 }), wziete: liczba(0, { min: 0 }) }),
 
       // Zwierzęcy Towarzysze: uuid aktorów świata (rules/towarzysze.mjs). Bestia nie ma tego pola.
       towarzysze: new f.ArrayField(new f.StringField({ required: true, blank: false })),
@@ -208,7 +212,11 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       metryRunda: Math.max(metryWRundzie(zPamieci(walka?.pamiec, "metryRundy"), walka?.klucze?.runda ?? null), walka?.metry ?? 0),
       straconeZdrowie: (Number(this.zdrowie?.fizyczne) || 0) + (Number(this.zdrowie?.obuchowe) || 0),
       celowanie: (this.walka?.cele ?? []).filter(c => (Number(c.poziom) || 0) > 0).length,
-      obrazeniaImprowizowanej: obrazeniaImprowizowanej(przedmioty)
+      obrazeniaImprowizowanej: obrazeniaImprowizowanej(przedmioty),
+      // Seria (Snajper): Powalenia z kolejnych ataków (rules/sprawcy.mjs).
+      powaleniaSeria: liczbaSerii(zPamieci(walka?.pamiec, "seria")),
+      // Tatuaże Mazari na karcie i te, które teraz działają (rules/tatuaze.mjs).
+      ...this._tatuaze(przedmioty)
     });
     this.atuty = dodajLiczby(wlaczWarunki(efekty.filter(e => !dlaTowarzysza(e)),
       { szal: !!this.parent?.stany?.szal, zaslona: liczbaZaslon(this.zaslona) > 0, ...spelnione }), liczby);
@@ -218,6 +226,24 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       || (i.type === "przedmiot" && i.system.skrypt && dzialaPrzedmiot(i.system))).map(i => i.type === "przedmiot" ? { name: i.name, id: i.id, system: { skrypt: i.system.skrypt } } : i));
     // Premia Instrumentu do Koncentracji Barda (Muzyka Duszy): najlepszy noszony Instrument albo głos z Pieśniarzem.
     this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty), instrument: premiaInstrumentu(przedmioty) });
+  }
+
+  /**
+   * Tatuaże Mazari: ile ich postać ma (Nowy Tatuaż) i ile działa (Alchemiczna Skóra): trwa efekt preparatu, który je
+   * aktywował (receptura z „Nałóż”, preparat atutu), albo trucizna leży na broni, dłoni lub w ustach.
+   */
+  _tatuaze(przedmioty) {
+    const drogi = tatuazePostaci(przedmioty);
+    if (!drogi.length) return { tatuazeMazari: 0, tatuazeAktywne: 0 };
+    const efekty = przedmioty.filter(i => i.type === "efekt" && i.system?.aktywna !== false);
+    const miejsca = [
+      ...(przedmioty.some(i => i.type === "bron" && i.system?.zalozona && (Number(i.system.trucizna?.dawki) || 0) > 0) ? ["bron"] : []),
+      ...["prawa", "lewa"].filter(k => (Number(this.dlonie?.[k]?.dawki) || 0) > 0),
+      ...((Number(this.usta?.dawki) || 0) > 0 ? ["usta"] : [])
+    ];
+    return { tatuazeMazari: drogi.length, tatuazeAktywne: liczbaAktywnychTatuazy(drogi, {
+      rodzajeEfektow: efekty.map(i => i.flags?.[SYSTEM_ID]?.rodzajPreparatu).filter(Boolean),
+      preparaty: efekty.map(i => i.system?.preparat?.skrypt).filter(Boolean), miejscaTrucizny: miejsca }) };
   }
 
   /** Wyliczenia właściwe dla typu (postać/BN albo bestia). */

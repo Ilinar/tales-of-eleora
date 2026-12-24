@@ -15,7 +15,8 @@ import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { wydajHeroizm, wydajZasob } from "../rules/heroizm.mjs";
 import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "./socket.mjs";
 import { zapiszZastosowanie, zarejestrujRodzajCofania, podepnijNapisy, oznaczCofnieteSamo, cofnietoSamo } from "./cofanie.mjs";
-import { poTrafieniu } from "../walka/pamiec.mjs";
+import { poTrafieniu, poPowaleniu } from "../walka/pamiec.mjs";
+import { uuidSwiata } from "../rules/towarzysze.mjs";
 import { obrazeniaNaLinii, obrazeniaAtakuNaWylot } from "../rules/linia.mjs";
 import { leczenieOdpoczynku, skutekOdpoczynku } from "../rules/odpoczynek.mjs";
 import { zmeczenieKarty, zmeczenieZTempa } from "../rules/podroz.mjs";
@@ -612,13 +613,17 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null, samo = false },
   const wynik = wynikCelu(karta, c);
   const poziom = wynik.stany?.find(s => s.id === stan)?.poziom ?? 1;
   const przytomny = !aktor.maStan("nieprzytomnosc");
+  // Sprawca stanu (rules/sprawcy.mjs): kto Unieruchomił (Wystawienie, Alfa, Uścisk Raka).
+  const atakujacy = karta.aktor ? fromUuidSync(karta.aktor, { strict: false }) : null;
   const { zmiany, wynik: nowyPoziom } = await aktor.zapiszZmiany(async () => {
     // Stan z broni: tyle poziomów, ile wynika z broni i atutów (np. 3 Krwawienia).
-    if (stan) return aktor.zmienStan(stan, poziom);
+    if (stan) return aktor.zmienStan(stan, poziom, { autor: atakujacy ? uuidSwiata(atakujacy) : "" });
     await aktor.zadajObrazenia(wynik.obrazenia, { zrodlo: karta.atak.bron.nazwa, miejsce: karta.atak.miejsce });
   });
   // Czwarte Krwawienie się nie nakłada: przycisk zostaje do użycia.
   if (stan && nowyPoziom === false) return zwolnij(message, cel, klucz);
+  // Powalenie z karty ataku: pamięć atakującego (Seria Snajpera; walka/pamiec.mjs).
+  if (stan === "powalenie" && atakujacy) await poPowaleniu(karta.aktor, aktor, message.id);
   // Pamięć walki po trafieniu (pierwsze trafienie, Rozpruwanie, Tysiąc Cięć, trafienia atakującego): poza zapisem zmian,
   // raz na cel. Najpierw znacznik na karcie, potem pamięć: przerwane wywołanie nie policzy trafienia drugi raz.
   if (!stan && wynik.trafienie && !c.pamiecZapisana) {

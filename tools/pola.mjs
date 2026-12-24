@@ -16,7 +16,7 @@ import {
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
   LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY,
   CELE_OBSZAROW, SILA_UNIERUCHOMIENIA, EMOCJE, EMOCJE_PODSTAWOWE, FOLDER_PIESNI, SYSTEM_ID,
-  FORMY_MAGII, GRUPY_ZAWEZENIA, ZAWEZENIA_ZAKLEC, maZawezenieZaklec, efektStaly, KSZTALTY_ZAKLEC, GRUPY_DARMOWEGO_POZIOMU, OKNO_BEZ_LICZBY
+  FORMY_MAGII, GRUPY_ZAWEZENIA, ZAWEZENIA_ZAKLEC, maZawezenieZaklec, efektStaly, KSZTALTY_ZAKLEC, GRUPY_DARMOWEGO_POZIOMU, OKNO_BEZ_LICZBY, CELE_ULGI_Z_NAZWA
 } from "../module/config.mjs";
 import { parsujBudowe } from "../module/rules/arkana.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
@@ -258,7 +258,7 @@ function sprawdzPole(klucz, def, wartosc) {
  * Komenda Zwierzęcego Towarzysza: „- komenda: atak|atakBezLimitu|atakOkazyjny|obrona|przeczucie|opis” + „nazwa: …”
  * (pozycja na liście akcji właściciela; ramka o tej nazwie w treści daje opis), „koszt: akcja|reakcja|darmowa” i „opis”.
  * Darmowy Okrzyk (`darmowe: okrzyk|okrzykReakcja`): opcjonalnie „umiejetnosc” (lista wyboru tylko Okrzyków tej umiejętności).
- * Inny koszt działania: „- ulga: okrzyk|zdolnosc|akcja|unik|parowanie|obrona|komenda|szybkaKomenda” + „koszt:
+ * Inny koszt działania: „- ulga: okrzyk|zdolnosc|akcja|unik|parowanie|obrona|komenda|szybkaKomenda|reakcjaBojowa” + „koszt:
  * reakcja|darmowa|bezAkcji|bezReakcji” (config.KOSZTY_ULGI), „nazwa” (zdolność i podstawowa akcja: obowiązkowo, Komenda:
  * opcjonalnie), „okres: tura|runda|walka” (tylko pierwsze takie działanie w okresie, a z „coIle: N” co N-te), „zawsze: false” (do zaznaczenia,
  * warunek w „opis”).
@@ -335,9 +335,9 @@ function sprawdzEfekty(lista, def = {}) {
       wynik.rosnie = sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, e.rosnie);
     }
     if (e.opis !== undefined) wynik.opis = String(e.opis);
-    const ulgaZNazwa = rodzaj === "ulga" && ["zdolnosc", "akcja", "komenda"].includes(wynik.cel);
+    const ulgaZNazwa = rodzaj === "ulga" && CELE_ULGI_Z_NAZWA.includes(wynik.cel);
     if (e.nazwa !== undefined) {
-      if (!["darmowe", "komenda", "pula"].includes(rodzaj) && !ulgaZNazwa) throw new Error(`${gdzie}: „nazwa” działa tylko przy „darmowe”, „komenda”, „pula” i „ulga: zdolnosc|akcja|komenda” (w reakcji nazwa stoi po dwukropku: „- reakcja: Nazwa”)`);
+      if (!["darmowe", "komenda", "pula"].includes(rodzaj) && !ulgaZNazwa) throw new Error(`${gdzie}: „nazwa” działa tylko przy „darmowe”, „komenda”, „pula” i „ulga: zdolnosc|akcja|komenda|reakcjaBojowa” (w reakcji nazwa stoi po dwukropku: „- reakcja: Nazwa”)`);
       wynik.nazwa = String(e.nazwa);
     }
     if (["darmowe", "komenda", "ulga"].includes(rodzaj) && e.wartosc !== undefined) throw new Error(`${gdzie}: „${rodzaj}” nie ma liczby, usuń „wartosc”`);

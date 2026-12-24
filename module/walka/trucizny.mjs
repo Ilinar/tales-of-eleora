@@ -11,6 +11,10 @@ import {
   zdarzenieTrucizny, zdarzenieWstrzasu, ZDARZENIE_AKTYWACJI, OBRAZENIA_WSTRZASU, ZATRUCIE_DO_KRWIOBIEGU
 } from "../rules/trucizny.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { zPamieci } from "../rules/pamiec.mjs";
+import {
+  tatuazePostaci, aktywowaneTatuaze, zdarzeniaTatuazy, wezDoUst, atakUstami, ugryzienieZmii, ZDARZENIE_NALOZENIA_TRUCIZNY
+} from "../rules/tatuaze.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -23,6 +27,8 @@ const nazwaMiejsca = (aktor, gdzie, bronId = "") => gdzie === "bron" ? (aktor.it
  * Nałóż truciznę na broń albo dłoń: wybór miejsca i liczby dawek (domyślnie buteleczka, 3 dawki), koszt (śledzi,
  * nie blokuje), −1 sztuka receptury, gdy postać je liczy, i wiadomość w czacie. Broń: założona, poza atakami bez broni.
  * Dłonie tylko ze skryptem `truciznaNaDlonie` (Tatuaż Skorpiona); z `jednomierne` druga dłoń dostaje tyle samo dawek.
+ * Usta tylko z Tatuażem Mazari: Żaba (rules/tatuaze.mjs → wezDoUst). Pamięć walki dostaje nałożenie trucizny, ostatnią
+ * truciznę (Ugryzienie Żmii) i aktywowane Tatuaże Mazari.
  * @param {Actor} aktor
  * @param {Item} receptura  trucizna
  * @param {{koszt?: "akcja"|"reakcja"|"darmowa", szybki?: boolean, zrodlo?: string}} [o]  `zrodlo`: nazwa pozycji listy
@@ -36,6 +42,8 @@ export async function truciznaNaBron(aktor, receptura, { koszt = "akcja", szybki
   if (skrypt(aktor, "truciznaNaDlonie") && aktor.system.dlonie) {
     for (const k of ["prawa", "lewa"]) miejsca.push({ klucz: k, nazwa: L(`EL.Trucizna.${k}`), stan: aktor.system.dlonie[k] });
   }
+  const drogi = tatuazePostaci(aktor.items);
+  if (drogi.includes("Żaba") && aktor.system.usta) miejsca.push({ klucz: "usta", nazwa: L("EL.Trucizna.usta"), stan: aktor.system.usta });
   if (!miejsca.length) {
     ui.notifications.warn(L("EL.Trucizna.brakMiejsca"));
     return null;
@@ -57,7 +65,11 @@ export async function truciznaNaBron(aktor, receptura, { koszt = "akcja", szybki
   const t = { receptura: receptura.id, nazwa: receptura.name };
   const dawki = Math.max(1, Math.floor(wybor.dawki));
   let gdzie;
-  if (wybor.gdzie.startsWith("bron:")) {
+  const miejsce = wybor.gdzie.startsWith("bron:") ? "bron" : wybor.gdzie;
+  if (miejsce === "usta") {
+    await aktor.update({ "system.usta": wezDoUst(aktor.system.usta, t, dawki) });
+    gdzie = L("EL.Trucizna.usta");
+  } else if (wybor.gdzie.startsWith("bron:")) {
     const bron = aktor.items.get(wybor.gdzie.slice(5));
     if (!bron) return null;
     await bron.update({ "system.trucizna": nalozTrucizne(bron.system.trucizna, t, dawki) });
@@ -73,6 +85,9 @@ export async function truciznaNaBron(aktor, receptura, { koszt = "akcja", szybki
   }
   if (koszt === "akcja") await aktor.uzyjAkcji();
   else if (koszt === "reakcja") await aktor.uzyjReakcji();
+  // Pamięć walki: nałożenie trucizny i ostatnia trucizna (Ugryzienie Żmii) oraz Tatuaże Mazari, które to miejsce aktywuje.
+  await aktor.zapiszZdarzenia([ZDARZENIE_NALOZENIA_TRUCIZNY, ...zdarzeniaTatuazy(aktywowaneTatuaze(drogi, { trucizna: miejsce }))],
+    { wszystkie: drogi.length > 0, ostatnie: drogi.length ? { trucizna: t } : null });
   // Sztuki przy sobie: 0 znaczy, że postać ich nie liczy (śledzi, nie blokuje).
   const ilosc = receptura.system.ilosc ?? 0;
   if (ilosc > 0) await receptura.update({ "system.ilosc": ilosc - 1 });
@@ -92,19 +107,31 @@ export async function truciznaNaBron(aktor, receptura, { koszt = "akcja", szybki
 export function wierszeTrucizny(aktor, item, { bezBroni = false, cel = {}, celowanie = 0, zdolnosc = null } = {}) {
   const zrodla = zrodlaTrucizny({ bron: item && !bezBroni ? { id: item.id, trucizna: item.system.trucizna } : null,
     bezBroni, dlonie: skrypt(aktor, "truciznaNaDlonie") ? aktor.system.dlonie : null });
+  // Trucizna w ustach (Żaba): atak Kłami albo Opluciem idzie nią, jedna dawka na atak (zużywa ją atakuj).
+  const usta = aktor.system.usta;
+  const ustami = (Number(usta?.dawki) || 0) > 0 && atakUstami({ bron: item ? { naturalna: !!item.system.naturalna, nazwa: item.name } : null, zdolnosc: zdolnosc?.nazwa ?? "" });
+  if (ustami) zrodla.unshift({ gdzie: "usta", bron: "", receptura: usta.receptura, nazwa: usta.nazwa, dawki: 1 });
+  // Ugryzienie Żmii: ostatnio nałożona trucizna, bez zużycia dawek; zaznaczone po nałożeniu trucizny w tej turze
+  // albo z Gruczołami Jadowymi.
+  const ostatnia = ugryzienieZmii(zdolnosc?.nazwa) ? zPamieci(aktor.pamiec, "trucizna") : null;
+  const zmija = ostatnia?.nazwa ? { gdzie: "zmija", bron: "", receptura: ostatnia.receptura ?? "", nazwa: ostatnia.nazwa, dawki: 1,
+    aktywne: !!skrypt(aktor, "gruczolyJadowe") || (aktor.zdarzeniaTury?.()[ZDARZENIE_NALOZENIA_TRUCIZNY] ?? 0) > 0 } : null;
+  if (zmija) zrodla.unshift(zmija);
   if (!zrodla.length) return [];
   const szczypce = skrypt(aktor, "szczypce"), uklucie = skrypt(aktor, "uklucie"), jad = skrypt(aktor, "jad");
   const wstrzas = skrypt(aktor, "wstrzas"), krew = skrypt(aktor, "doKrwiobiegu"), mistrz = skrypt(aktor, "mistrzTrucia");
   const zadlo = zdolnosc?.skrypt === "zadlo" && bezBroni;
   const tura = (jad || wstrzas) && cel.aktor ? aktor.zdarzeniaTury() : {};
   const wiersze = zrodla.map((z, i) => {
-    const aktywowane = dawkiAktywowane({ dawki: z.dawki, bezBroni, szczypce: !!szczypce, uklucie: !!uklucie, celowanie, zadlo });
+    const zUst = z.gdzie === "usta" || z.gdzie === "zmija";
+    const aktywowane = zUst ? 1 : dawkiAktywowane({ dawki: z.dawki, bezBroni, szczypce: !!szczypce, uklucie: !!uklucie, celowanie, zadlo });
     const dodatkowa = jad && cel.aktor ? dawkaJadu(tura[zdarzenieTrucizny(cel.aktor, z.nazwa)] ?? 0, aktywowane) : 0;
     const zWstrzasem = !!wstrzas && wstrzasTrucizn(tura, cel.aktor, z.nazwa);
     const skad = [szczypce && bezBroni && !zadlo ? szczypce.zrodlo : "", uklucie && celowanie >= 2 && !zadlo ? uklucie.zrodlo : "", zadlo ? zdolnosc.nazwa : "",
       dodatkowa ? jad.zrodlo : "", mistrz ? mistrz.zrodlo : ""].filter(Boolean);
     return {
-      etykieta: F("EL.Trucizna.wiersz", { nazwa: z.nazwa, gdzie: nazwaMiejsca(aktor, z.gdzie, z.bron) }), wartosc: 0, atut: true, aktywne: i === 0,
+      etykieta: F("EL.Trucizna.wiersz", { nazwa: z.nazwa, gdzie: nazwaMiejsca(aktor, z.gdzie, z.bron) }), wartosc: 0, atut: true,
+      aktywne: z.gdzie === "zmija" ? z.aktywne : i === (zmija ? 1 : 0),
       trucizna: { ...z, aktywowane, jad: dodatkowa, mistrz: !!mistrz, wstrzas: zWstrzasem ? wstrzas.zrodlo : "" },
       opis: [F("EL.Trucizna.opisWiersza", { ile: aktywowane + dodatkowa, jest: z.dawki }), ...skad,
         zWstrzasem ? F("EL.Trucizna.opisWstrzasu", { zrodlo: wstrzas.zrodlo, ile: OBRAZENIA_WSTRZASU }) : ""].filter(Boolean).join(", ")
@@ -171,7 +198,8 @@ export async function poNalozeniuTrucizny(d, cel, razy) {
   // Bez rosnącej części (receptura bez Zatrucia) karta nie liczy „Ile razy”: liczba dawek z okna ataku.
   const ile = Math.max(0, Number.isInteger(razy) ? razy : Number.isInteger(d.razy) ? d.razy : 1);
   const zuzyte = zuzycieDawek(Math.max(0, ile - (t.jad ?? 0)), { mistrzTrucia: t.mistrz });
-  if (zuzyte > 0 && atakujacy.isOwner) {
+  // Trucizna z ust (dawkę zużył już atak) i Ugryzienie Żmii (pozostałość w tatuażu) dawek nie zużywają.
+  if (zuzyte > 0 && atakujacy.isOwner && t.gdzie !== "usta" && t.gdzie !== "zmija") {
     if (t.gdzie === "bron") {
       const bron = atakujacy.items.get(t.bron);
       if (bron) await bron.update({ "system.trucizna": zuzyjDawki(bron.system.trucizna, t, zuzyte) });

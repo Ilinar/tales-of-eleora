@@ -39,6 +39,7 @@ import { odliczObszaryTury } from "./obszary.mjs";
 import { skutkiTury } from "./obszary-skutki.mjs";
 // Akcje i reakcje w pamięci walki: hooki ruchu żetonów i broni (moduł zapisuje je sam).
 import "./zdarzenia-akcji.mjs";
+import "./sprawcy.mjs";
 import { poczatekTuryMagii, koniecTuryMagii } from "./magia.mjs";
 import { poczatekTuryWiary } from "./wiara.mjs";
 import { poczatekTuryZdarzenMagii } from "./zdarzenia-magii.mjs";

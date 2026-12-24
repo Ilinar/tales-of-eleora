@@ -698,6 +698,24 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** kartę Ataku Okazyjnego po ruchu wroga (u MG i gracza), okno Dobycia, metry Zawsze w ruchu
   po ruchach w kilku turach i podświetlenie przycisków na liście akcji.
 
+### System pamięta, kto powalił i kto unieruchomił
+- **Same się liczą:** Łowy (różni przeciwnicy Powaleni w tej rundzie) i Seria Snajpera (Powalenia z kolejnych ataków).
+  Wystawienie Psubrata i premia Alfy zaznaczają się tylko wtedy, gdy Unieruchomienie nałożył Zwierzęcy Towarzysz
+  przyciskiem stanu na karcie swojego ataku. Uścisk Raka ostrzega, gdy w turze użyjesz go więcej razy, niż nałożyłeś
+  poziomów Unieruchomienia. Szybkie Unieruchomienie: pierwsza reakcja broni „Unieruchomienie” w turze nie zużywa Reakcji.
+- **Sprawdźcie szczególnie:** Powalenie z karty ataku i z HUD-u (Łowy liczą oba, Seria tylko z karty) oraz Wystawienie
+  przy stanie nałożonym przez psa i ręcznie.
+
+### Tatuaże Mazari i trucizny
+- **Same się liczą:** Wytrzymałość +2 za każdy Tatuaż Mazari na karcie, Pancerz za każdy działający tatuaż, o 1 mniej
+  Zatrucia z preparatu, który aktywuje tatuaż (poziom 8), i aktywacja tatuażu jak Przygotowanie (Wyostrzone Zmysły).
+- **Trucizna w ustach (Żaba):** „Nałóż na broń” pozwala wybrać usta. Atak Kłami albo Oplucie zużywa dawkę i sięga 10 m,
+  a Trujący Rzyg bierze truciznę z ust i je opróżnia. Ugryzienie Żmii ma pozycję ostatnio nałożonej trucizny.
+- **Szkolenie Mazari:** po Dobyciu wśród darmowych działań podświetla się przycisk preparatu bez Akcji.
+- **Podpalona Broń:** po trzecim ataku z oliwą efekt znika sam.
+- **Sprawdźcie szczególnie:** Wytrzymałość i Pancerz Mazari po dodaniu atutu tatuażu, dawki w ustach w ramce Ataki,
+  zasięg Kłów z trucizną i zniknięcie Podpalonej Broni po trzech atakach.
+
 ### Podróż (sprawdzona automatem w Foundry poza Ciężarem w podróży i woźnicą)
 - **Przycisk „Podróż”** na zakładce Bitwa, w ramce Zdrowie obok „Odpoczynku”. Okno pyta o godziny w drodze, sposób
   (pieszo, cudzym koniem, pojazdem jako pasażer albo woźnica, a także wierzchowce i pojazdy z ekwipunku postaci pod

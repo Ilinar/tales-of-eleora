@@ -3,7 +3,7 @@ import {
   SYSTEM_ID, ATRYBUTY, SILA_UNIERUCHOMIENIA, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC, RODZAJE_MODLITW, RODZAJE_LITANII, EMOCJE, EMOCJE_PODSTAWOWE,
-  FORMY_MAGII, GRUPY_ZAWEZENIA, maZawezenieZaklec, KSZTALTY_ZAKLEC, OBSZARY, GRUPY_DARMOWEGO_POZIOMU
+  FORMY_MAGII, GRUPY_ZAWEZENIA, maZawezenieZaklec, KSZTALTY_ZAKLEC, OBSZARY, GRUPY_DARMOWEGO_POZIOMU, CELE_ULGI_Z_NAZWA
 } from "../config.mjs";
 import { nazwaMiejsca } from "../rules/arkana.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
@@ -74,7 +74,7 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
       maUmiejetnoscOkrzyku: e.rodzaj === "darmowe" && DARMOWE_DZIALANIA[e.cel]?.wywolanie === "okrzyk",
       // Inny koszt działania: nazwa (zdolność, Komenda), z czego na co, okres i co które działanie (config.KOSZTY_ULGI).
       ulga: e.rodzaj === "ulga",
-      maNazweUlgi: e.rodzaj === "ulga" && ["zdolnosc", "akcja", "komenda"].includes(e.cel),
+      maNazweUlgi: e.rodzaj === "ulga" && CELE_ULGI_Z_NAZWA.includes(e.cel),
       opcjeKosztuUlgi: e.rodzaj === "ulga" ? Object.fromEntries(Object.keys(KOSZTY_ULGI).map(k => [k, game.i18n.localize(`EL.Atut.kosztUlgi.${k}`)])) : null,
       opcjeOkresu: e.rodzaj === "ulga" ? { "": game.i18n.localize("EL.Atut.okres.zawsze"),
         ...Object.fromEntries(OKRESY_ULGI.map(k => [k, game.i18n.localize(`EL.Atut.okres.${k}`)])) } : null,
@@ -388,7 +388,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       // Koszt: Komenda (pusty = Akcja) albo ulga (pusty = darmowa); okres i nazwa ulgi tylko tam, gdzie są pola.
       if (e.rodzaj === "ulga") {
         if (!KOSZTY_ULGI[e.koszt]) e.koszt = "darmowa";
-        if (!["zdolnosc", "akcja", "komenda"].includes(e.cel)) e.nazwa = "";
+        if (!CELE_ULGI_Z_NAZWA.includes(e.cel)) e.nazwa = "";
         if (!OKRESY_ULGI.includes(e.okres)) e.okres = "";
         if (!e.okres) e.coIle = 1;
         if (!WARUNKI_GDY[e.gdy]?.pamiec) e.gdy = "";

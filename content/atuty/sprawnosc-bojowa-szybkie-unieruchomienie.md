@@ -5,7 +5,11 @@ img: icons/svg/combat.svg
 rodzaj: bojowa
 koszt: 20
 efekty:
-  - darmowe: inne
+  # Pierwsza Reakcja Bojowa Unieruchomienie w turze bez Reakcji (pozycja kosztu w pytaniu o koszt, zaznaczona sama).
+  - ulga: reakcjaBojowa
+    nazwa: Unieruchomienie
+    koszt: bezReakcji
+    okres: tura
     opis: "Pierwsze Unieruchomienie w każdej turze."
 ---
 Sprawność Bojowa to zdolność, która pozwala wzmocnić jedną z wybranych Reakcji Bojowych – czyli tych wynikających z używanej broni. Każda postać może mieć tylko jedną Sprawność Bojową przypisaną do konkretnej Reakcji Bojowej, za to może mieć kilka Sprawności dla różnych Reakcji Bojowych.
@@ -16,4 +20,4 @@ Sprawność Bojowa to zdolność, która pozwala wzmocnić jedną z wybranych Re
 
 Pierwsze Unieruchomienie w każdej turze jest darmowe.
 
-*W Foundry: w zakładce Bitwa, w kolumnie „Darmowe”, jest przycisk „Sprawność Bojowa: Szybkie Unieruchomienie”: ogłasza w czacie darmowe Unieruchomienie i nie zużywa Reakcji. System nie liczy Unieruchomień w turze: użyj go tylko przy pierwszym.*
+*W Foundry: gdy klikniesz Reakcję Bojową „Unieruchomienie” przy broni na liście reakcji, pierwsze użycie w turze nie zużywa Reakcji: system liczy Unieruchomienia z tej listy w turze sam. Unieruchomienia nałożonego inaczej (ręcznie z HUD-u żetonu) nie liczy.*

@@ -12,6 +12,7 @@ const n = v => Number(v) || 0;
  * - `obszar`: rodzaj z config.OBSZARY; `umiejetnosc`: umiejętność testu;
  * - `sukcesyNaMetr`: ile sukcesów daje metr długości (Zionięcie: 1, Język Płomieni: 2);
  * - `receptura`: rodzaj receptury, z której jest efekt (wybór, gdy postać zna kilka); `zuzywa`: test zużywa sztukę;
+ * - `usta`: trucizna z ust postaci (pole `usta`, rules/tatuaze.mjs), które test opróżnia;
  * - `preparat`: efekt z preparatu na postaci (config.PREPARATY_ATUTOW) zamiast receptury (Język Płomieni: Oliwa,
  *   którą postać jest natarta).
  */
@@ -19,7 +20,7 @@ export const ZDOLNOSCI_Z_OBSZAREM = {
   // Zionięcie (Piroman, Połykacz Ognia): Oliwa w ustach, stożek 1 m za każdy sukces testu Alchemii.
   zioniecie: { obszar: "stozek", umiejetnosc: "alchemia", sukcesyNaMetr: 1, receptura: "oliwa", zuzywa: true },
   // Trujący Rzyg (Mazari, Droga Żaba): trucizna wzięta wcześniej do ust, więc sztuka nie ubywa.
-  trujacyRzyg: { obszar: "stozek", umiejetnosc: "alchemia", sukcesyNaMetr: 1, receptura: "trucizna", zuzywa: false },
+  trujacyRzyg: { obszar: "stozek", umiejetnosc: "alchemia", sukcesyNaMetr: 1, receptura: "trucizna", zuzywa: false, usta: true },
   // Język Płomieni (Mazari, Droga Salamandra): linia 1 m za każde 2 sukcesy testu Walki Wręcz.
   jezykPlomieni: { obszar: "linia", umiejetnosc: "walkaWrecz", sukcesyNaMetr: 2, preparat: "salamandra" }
 };

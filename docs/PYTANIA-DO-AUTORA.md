@@ -928,3 +928,22 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
      w czasie tego ruchu? Przyjęte: gracz klika przycisk sam, kiedy uzna, że to Wymuszenie.
 147. **Postawa Róży**: czy każde kolejne użycie w tej samej turze dodaje następny punkt Pancerza? Przyjęte: tylko drugie.
 148. **Postawa Sowy**: jak długo trwa postawa? Przyjęte: do początku następnej tury postaci.
+
+## Liczenie: powalenia i unieruchomienia
+
+149. **Łowy** (Łowca 10): czy liczą się przeciwnicy Powaleni przez kogokolwiek, czy tylko przez Łowcę? Przyjęte: przez
+     kogokolwiek.
+150. **Seria** (Snajper 3): czy Serię przerywa każdy atak bez Powalenia, czy tylko strzał? I czy liczy się Powalenie
+     z ataku wręcz? Przyjęte: przerywa każdy atak Snajpera bez Powalenia, a liczy się Powalenie z każdego jego ataku.
+151. **Alfa**: członkowie Sfory dostają premię z Wystawienia. Czy liczy się cel Unieruchomiony przez innego członka
+     Sfory, przez samego Psubrata, czy przez kogokolwiek? Przyjęte: przez członka Sfory, bez Psubrata.
+152. **Uścisk Raka** (Mazari, Rak 5): „raz za każdy poziom Unieruchomienia, który nałożyłeś na wrogów”: czy liczą się
+     poziomy, które trwają teraz, czy wszystkie nałożone w tej turze albo walce? Przyjęte: te, które trwają teraz.
+
+## Liczenie: tatuaże i trucizny
+
+153. **Aktywacja Tatuaży Mazari**: czy Wąż aktywuje się tylko maścią nałożoną na kogoś innego, a Czapla każdym
+     preparatem? Czy Baran aktywuje się maścią i miksturą tylko na sobie? Przyjęte: tak, jak w tych pytaniach.
+154. **Nowy Tatuaż** (Mazari 8): „o 1 mniej zatrucia od trucizn”, gdy tatuaż aktywuje trucizna: chodzi o trucizny, którymi
+     ktoś zatruwa postać, czy o truciznę, którą postać nakłada sama? Przyjęte: system tego zdania nie liczy.
+155. **Trujący Rzyg** (Mazari, Żaba 10): czy atak zużywa całą truciznę z ust, czy jedną dawkę? Przyjęte: całą.

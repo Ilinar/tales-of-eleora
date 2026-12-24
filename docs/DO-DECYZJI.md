@@ -953,7 +953,62 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   `kluczDzialania` w `module/rules/zdarzenia-akcji.mjs`.
 - **Dobycie** dotyczy broni i tarcz; preparaty i przedmioty gracz zmienia sam. Więcej rzeczy niż limit tylko ostrzega.
   Zmiana: `przedmiotyDobycia` w `module/rules/zdarzenia-akcji.mjs`.
-- **Alfa** zostaje opisem: zamiana miejsc to przesunięcie żetonów, a premia z Wystawienia już zaznacza się sama przy
-  Unieruchomionym celu. Kto unieruchomił cel, sprawdzi partia 1.3.
+- **Alfa** zostaje opisem w części o ruchu: zamiana miejsc to przesunięcie żetonów. Premię z Wystawienia opisuje część
+  „Liczenie: powalenia i unieruchomienia”.
 - **Bycza Szarża i Wzbicie** otwierają okno ataku z kosztem akcji (skrypty `atakZAkcji`, `atakObszarowyZAkcji`).
   Bycza Szarża jest atakiem za Reakcję, nie Atakiem Okazyjnym. Warunku 4 metrów w linii prostej system nie sprawdza.
+
+## Liczenie: powalenia i unieruchomienia
+
+- **Kto nałożył stan**: stan nałożony przyciskiem na karcie ataku zapisuje we fladze `sprawcy`, kto ile poziomów nałożył
+  (uuid świata atakującego). Stan nałożony ręcznie z HUD-u żetonu, z efektu albo z okna stanu nie ma sprawcy. Inne
+  możliwości: pytać przy nakładaniu ręcznym, kto nałożył. Zmiana: `#ustawOsobny` w `module/documents/actor.mjs`,
+  `zadajZKarty` w `module/czat/karty.mjs`.
+- **Łowy** liczą różnych przeciwników, którzy dostali Powalenie w tej rundzie, od kogokolwiek, także Powalenie nałożone
+  ręcznie. „Przeciwnik” to żeton wrogi wobec Łowcy na tej samej scenie (`wrogieZetony`). Inne możliwości: tylko
+  Powalenia z ataków Łowcy (zdarzenie `powalenie@cel` już jest). Zmiana: `poPowaleniu` w `module/walka/sprawcy.mjs`,
+  licznik `powaleniPrzeciwnicyRunda` w `module/config.mjs` (pytanie 149).
+- **Seria** trwa, póki każdy kolejny atak Snajpera ma na swojej karcie Powalenie z przycisku stanu; atak bez Powalenia
+  ją przerywa. System nie sprawdza, czy atak był strzałem, i nie liczy Powalenia z HUD-u. Inne możliwości: przerywać
+  Serię tylko atakiem dystansowym. Zmiana: `seriaPoAtaku`, `seriaPoPowaleniu` w `module/rules/sprawcy.mjs` (pytanie 150).
+- **Wystawienie i Alfa** zaznaczają się same, gdy Unieruchomienie celu nałożył Zwierzęcy Towarzysz postaci, a w oknie
+  towarzysza (Alfa) on sam albo inny towarzysz tego samego właściciela. Unieruchomienie nałożone przez samego
+  Psubrata się nie liczy. Inne możliwości: przy Alfie liczyć też właściciela. Zmiana: `uuidySfory` w
+  `module/walka/atak.mjs` (pytanie 151).
+- **Uścisk Raka**: limit to suma poziomów Unieruchomienia nałożonych przez postać na wrogów na scenie, ale nie więcej,
+  niż stan ma teraz. Przekroczenie tylko ostrzega. Inne możliwości: liczyć poziomy nałożone w tej turze. Zmiana:
+  `limitUsciskuRaka` w `module/rules/sprawcy.mjs` (pytanie 152).
+- **Szybkie Unieruchomienie** to ulga „pierwsza Reakcja Bojowa Unieruchomienie w turze bez Reakcji” (`ulga:
+  reakcjaBojowa`). Działa przy kliknięciu reakcji broni na liście reakcji. Zmiana: efekt w
+  `content/atuty/sprawnosc-bojowa-szybkie-unieruchomienie.md`.
+
+## Liczenie: tatuaże i trucizny
+
+- **Które tatuaże ma postać**: droga typu Mazari i atuty „Tatuaż Mazari: …” (oraz Tatuaż Skorpiona). Lista aktywacji
+  jest w `TATUAZE_MAZARI` (`module/config.mjs`): maść i mikstura na siebie (Baran), każda receptura (Czapla), maść na
+  siebie (Rak, Żółw, Tygrys), mikstura (Sokół), maść na innych (Wąż), preparat atutu (Salamandra, Ropucha), trucizna na
+  dłoni (Skorpion), w ustach (Żaba) i gdziekolwiek (Żmija). Motyl nie ma aktywacji. Zmiana: `TATUAZE_MAZARI` (pytanie 153).
+- **Nowy Tatuaż (poziom 4)**: Wytrzymałość +2 za każdy tatuaż na karcie, od poziomu 4. Dawne stałe +4 i +2 na poziomach
+  4 i 8 zastąpił ten licznik, więc tatuaż z poziomu 4 i 8 trzeba dodać na kartę jako atut. Zmiana: efekt w
+  `content/archetypy/alchemik/mazari.md`.
+- **Nowy Tatuaż (poziom 8)**: o 1 mniej Zatrucia, gdy „Nałóż” preparatu, który aktywuje tatuaż, trafia na samą postać.
+  Zdania o truciznach system nie liczy (pytanie 154). Zmiana: `statystyka: zatrucieTatuazu`, `obrazeniaPoTatuazu`
+  w `module/rules/tatuaze.mjs`.
+- **Alchemiczna Skóra**: tatuaż działa, póki na karcie trwa efekt preparatu, który go aktywował, albo trucizna leży
+  w miejscu, które go aktywuje. Receptura z samym Zatruciem nie zostawia efektu, więc się nie liczy. Zmiana:
+  `_tatuaze` w `module/data/actor.mjs`, `liczbaAktywnychTatuazy` w `module/rules/tatuaze.mjs`.
+- **Szkolenie Mazari**: przycisk „Szkolenie Mazari: preparat” wśród darmowych działań, podświetlony po Dobyciu w tej
+  turze. System nie sprawdza, co dobyto. Zmiana: `darmowe: preparat` w `content/archetypy/alchemik/mazari.md`.
+- **Wyostrzone Zmysły**: aktywacja to zdarzenie `tatuaz`, pierwsze w turze liczy się jak Przygotowanie. Zmiana:
+  `wyostrzoneZmysly` w `SKRYPTY_ATUTOW`.
+- **Trucizna w ustach**: miejsce „Usta” w „Nałóż na broń” tylko z Tatuażem Żaby. Inna trucizna zastępuje starą. Atak
+  Kłami (broń naturalna) albo Opluciem zużywa jedną dawkę przy ataku, także przy pudle, i sięga 10 m. Zmiana:
+  `TRUCIZNA_W_USTACH` w `module/config.mjs`, `wezDoUst`, `zuzyjZUst` w `module/rules/tatuaze.mjs`.
+- **Trujący Rzyg** bierze truciznę z ust i opróżnia je całe; z pustymi albo zaczętymi ustami tylko ostrzega. Inne
+  możliwości: zużywać jedną dawkę (pytanie 155). Zmiana: `zdolnoscZObszarem` w `module/walka/obszary-zdolnosci.mjs`.
+- **Ugryzienie Żmii** ma pozycję ostatnio nałożonej trucizny („Nałóż na broń”), jedna dawka na trafionym, bez
+  zużycia dawek z broni. Zaznaczona sama po nałożeniu trucizny w tej turze albo z Gruczołami Jadowymi. Lista pozycji
+  w planie mówiła o dawkach w ustach przy Ugryzieniu; zasady Żmii mówią o nakładanej truciźnie, więc przyjęliśmy to.
+  Zmiana: `UGRYZIENIE_ZMII` w `module/config.mjs`, `wierszeTrucizny` w `module/walka/trucizny.mjs`.
+- **Podpalona Broń**: oliwa starcza na 3 ataki z zaznaczoną pozycją, potem efekt znika. System liczy ataki, nie nałożone
+  Podpalenia. Zmiana: `uzycia` w `PREPARATY_ATUTOW`, `poUzyciuPreparatu` w `module/rules/skrypty.mjs`.

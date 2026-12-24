@@ -9,7 +9,7 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, GRUPY_SLOW, FOLDER_FORMUL, folderWiary, EMOCJE, FOLDER_PIESNI, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, UMIEJETNOSCI, ATAKI_REAKCJI, ZAWEZENIA_ZAKLEC, maZawezenieZaklec, KSZTALTY_ZAKLEC } from "../module/config.mjs";
+import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, GRUPY_SLOW, FOLDER_FORMUL, folderWiary, EMOCJE, FOLDER_PIESNI, ZA_KAZDE_BRONI, STANY, maZawsze, maZaKazde, maWarunekAtaku, maNaPoziom, WARUNKI_GDY, maGdyCelu, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, UMIEJETNOSCI, ATAKI_REAKCJI, ZAWEZENIA_ZAKLEC, maZawezenieZaklec, KSZTALTY_ZAKLEC, CELE_ULGI_Z_NAZWA } from "../module/config.mjs";
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
 import { maCzasowy, BEZ_LICZBY, bezLiczby } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
@@ -73,7 +73,7 @@ function efektDoPliku(e, { cecha = false } = {}) {
   if (["darmowe", "komenda", "pula"].includes(rodzaj) && e.nazwa) w.nazwa = e.nazwa;
   // Inny koszt działania: nazwa zdolności albo Komendy, z czego na co, okres i co które działanie.
   if (rodzaj === "ulga") {
-    if (["zdolnosc", "akcja", "komenda"].includes(e.cel) && e.nazwa) w.nazwa = e.nazwa;
+    if (CELE_ULGI_Z_NAZWA.includes(e.cel) && e.nazwa) w.nazwa = e.nazwa;
     w.koszt = KOSZTY_ULGI[e.koszt] ? e.koszt : "darmowa";
     if (OKRESY_ULGI.includes(e.okres)) {
       w.okres = e.okres;

@@ -118,14 +118,26 @@ efekty:
     opis: Gdy w tej turze nie wykonałeś akcji Ruchu.
     droga: Żółw
     odPoziomu: 7
-  # Poziom 4 – Nowy Tatuaż: Wytrzymałość +4 (po 2 za tatuaż drogi i za nowy tatuaż).
-  - statystyka: zatrucie
-    wartosc: 4
-    odPoziomu: 4
-  # Poziom 8 – Nowy Tatuaż: Wytrzymałość +2 za trzeci tatuaż.
+  # Poziom 4 – Nowy Tatuaż: Wytrzymałość +2 za każdy Tatuaż Mazari na karcie (droga i atuty „Tatuaż Mazari: …”).
   - statystyka: zatrucie
     wartosc: 2
+    zaKazde: tatuazeMazari
+    odPoziomu: 4
+  # Poziom 8 – Nowy Tatuaż: o 1 mniej Zatrucia z preparatu, który aktywuje twój tatuaż („Nałóż” na sobie).
+  - statystyka: zatrucieTatuazu
+    wartosc: 1
     odPoziomu: 8
+  # Poziom 9 – Alchemiczna Skóra: 1 punkt Pancerza za każdy działający Tatuaż Mazari.
+  - statystyka: pancerz
+    wartosc: 1
+    zaKazde: tatuazeAktywne
+    odPoziomu: 9
+  # Poziom 2 – Szkolenie Mazari: preparat z panelu Alchemii bez Akcji po Dobyciu.
+  - darmowe: preparat
+    nazwa: "Szkolenie Mazari: preparat"
+    opis: Po Dobyciu preparatu, który aktywuje Tatuaż Mazari.
+    gdy: poDobyciu
+    odPoziomu: 2
   # Wąż, poziom 10 – Medycyna Węża: maści i mikstury, które używasz, dają przy „Nałóż” o 1 mniej Zatrucia.
   - statystyka: zatrucieMikstur
     wartosc: 1
@@ -292,6 +304,17 @@ skrypty:
   - skrypt: jad
     droga: Żmija
     odPoziomu: 7
+  # Poziom 6 – Wyostrzone Zmysły: pierwsza w turze aktywacja tatuażu liczy się jak Przygotowanie.
+  - skrypt: wyostrzoneZmysly
+    odPoziomu: 6
+  # Rak, poziom 5 – Uścisk Raka: ostrzeżenie, gdy użyć w turze więcej razy niż poziomów Unieruchomienia nałożonych na wrogów.
+  - skrypt: usciskRaka
+    droga: Rak
+    odPoziomu: 5
+  # Żmija, poziom 10 – Gruczoły Jadowe: Ugryzienie z ostatnią trucizną zaznaczone także bez nakładania trucizny.
+  - skrypt: gruczolyJadowe
+    droga: Żmija
+    odPoziomu: 10
 # Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
 czasowy:
   # Rak, poziom 5 – Uścisk Raka: test Siły zamiast okna ataku; „Nałóż” zadaje 1 obrażenie Obuchowe za każdy sukces.
@@ -313,7 +336,7 @@ Na tym poziomie wybierasz pierwszy Tatuaż Mazari z poniższej listy – wybiera
 
 Zawsze gdy dobywasz Preparatu Alchemicznego, który aktywuje Tatuaż Mazari, możesz go natychmiast użyć.
 
-*W Foundry: Dobycia system nie liczy. Preparat, który aktywuje tatuaż, użyj od razu po Dobyciu: pokaż go na czacie z panelu Alchemii (zakładka Bitwa) i kliknij „Nałóż”. Za samo użycie nie odejmuj sobie akcji.*
+*W Foundry: po Dobyciu (przycisk „Dobycie” na liście akcji) wśród darmowych działań w zakładce Bitwa jest przycisk „Szkolenie Mazari: preparat”: wybierz preparat, a czat pokaże go z przyciskiem „Nałóż”, bez zużycia Akcji. Tego, czy dobyty był właśnie ten preparat i czy aktywuje tatuaż, system nie sprawdza.*
 
 ## Poziom 3 – Droga Mazari
 
@@ -325,7 +348,7 @@ Poznajesz kolejną umiejętność Drogi Mazari
 
 Wybierz kolejny Tatuaż Mazari. Każdy Tatuaż Mazari zwiększa twoją Wytrzymałość o 2.
 
-*W Foundry: Wytrzymałość na karcie rośnie o 4: po 2 za tatuaż twojej drogi i za nowy. Nowy tatuaż przeciągnij z kompendium atutów (atuty „Tatuaż Mazari: …”) i w oknie atutu wpisz koszt 0 PD. Za każdy inny Tatuaż Mazari dopisz premię 2 w szczegółach Zatrucia (zakładka Bitwa).*
+*W Foundry: nowy tatuaż przeciągnij z kompendium atutów (atuty „Tatuaż Mazari: …”) i w oknie atutu wpisz koszt 0 PD. Wytrzymałość na karcie rośnie sama o 2 za każdy Tatuaż Mazari: tatuaż twojej drogi i każdy atut „Tatuaż Mazari: …” (także Tatuaż Skorpiona).*
 
 ## Poziom 5 – Droga Mazari
 
@@ -337,7 +360,7 @@ Poznajesz kolejną umiejętność Drogi Mazari.
 
 Gdy pierwszy raz w turze aktywujesz Tatuaż Mazari, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
 
-*W Foundry: system nie widzi, kiedy aktywujesz Tatuaż Mazari. Zdolności „po Przygotowaniu” stosuj wtedy tak, jakbyś je wykonał.*
+*W Foundry: w walce pierwsza w turze aktywacja tatuażu liczy się jak Przygotowanie, a czat o tym pisze. System widzi aktywację, gdy klikniesz „Nałóż” preparatu, który ją daje (maść albo mikstura na siebie, maść na innych przy Wężu), nałożysz truciznę przyciskiem „Nałóż na broń” w miejsce, które aktywuje tatuaż, albo użyjesz Tatuażu Salamandry czy Ropuchy. Pyłu Motyla system nie widzi.*
 
 ## Poziom 7 – Droga Mazari
 
@@ -349,13 +372,13 @@ Poznajesz kolejną umiejętność Drogi Mazari.
 
 Wybierz kolejny Tatuaż Mazari. Gdy aktywujesz tatuaż za pomocą preparatu, otrzymujesz o 1 mniej zatrucia. Jeśli twój tatuaż aktywowany jest za pomocą trucizny, otrzymujesz o 1 mniej zatrucia od trucizn.
 
-*W Foundry: Wytrzymałość na karcie rośnie o kolejne 2. Nowy tatuaż dodaj tak jak na poziomie 4. Mniejszego Zatrucia przy aktywacji tatuażu system nie liczy, więc wpisuj o 1 mniej sam.*
+*W Foundry: nowy tatuaż dodaj tak jak na poziomie 4. Gdy klikasz „Nałóż” na sobie przy preparacie, który aktywuje twój tatuaż, system dolicza o 1 mniej Zatrucia. Mniejszego Zatrucia od trucizn przy tatuażu aktywowanym trucizną system nie liczy (pytanie do autora).*
 
 ## Poziom 9 – Alchemiczna Skóra
 
 Za każdy aktywowany Tatuaż Mazari otrzymujesz 1 punkt Pancerza.
 
-*W Foundry: system nie liczy aktywnych Tatuaży Mazari. Dolicz Pancerz sam.*
+*W Foundry: Pancerz na karcie rośnie sam o 1 za każdy działający tatuaż. Tatuaż działa, póki na karcie jest efekt preparatu, który go aktywował (maść albo mikstura nałożona przyciskiem „Nałóż”, Tatuaż Salamandry, Tatuaż Ropuchy), albo trucizna leży w miejscu, które go aktywuje (broń, dłoń, usta). Preparat tylko z Zatruciem, bez efektu na karcie, i Pyłu Motyla system nie widzi.*
 
 ## Poziom 10 – Droga Mazari
 
@@ -479,7 +502,7 @@ Gdy użyjesz Brudnej Sztuczki Schwytania, zadajesz pełne Obrażenia od Ataku.
 > **Uścisk raka** (akcja Ataku)
 > Tego Ataku możesz użyć w turze raz za każdy poziom Unieruchomienia, który nałożyłeś na wrogów. Wykonaj test Siły – za każdy sukces zadajesz jeden punkt obrażeń Ogłuszających.
 
-*W Foundry: zaznacz przeciwnika i kliknij „Uścisk raka” na liście akcji. Otworzy się okno testu Siły, a rzut zużyje Akcję. Karta testu ma przycisk „Nałóż”, który zadaje zaznaczonemu przeciwnikowi 1 obrażenie Obuchowe za każdy sukces. Strona pisze o obrażeniach Ogłuszających, a system liczy je jako Obuchowe (pytanie do autora). Ile razy w turze możesz użyć tego ataku, system nie liczy.*
+*W Foundry: zaznacz przeciwnika i kliknij „Uścisk raka” na liście akcji. Otworzy się okno testu Siły, a rzut zużyje Akcję. Karta testu ma przycisk „Nałóż”, który zadaje zaznaczonemu przeciwnikowi 1 obrażenie Obuchowe za każdy sukces. Strona pisze o obrażeniach Ogłuszających, a system liczy je jako Obuchowe (pytanie do autora). Gdy w tej turze użyłeś już Uścisku tyle razy, ile poziomów Unieruchomienia nałożyłeś na wrogów na tej scenie, system ostrzega (nie blokuje). Liczą się poziomy nałożone przyciskiem stanu na karcie twojego ataku; stanu nałożonego ręcznie z HUD-u żetonu system nie przypisuje tobie.*
 
 ### Poziom 7 – Krok w Bok
 
@@ -666,14 +689,14 @@ Używane przez ciebie Maści i Mikstury nakładają o jeden mniej Zatrucia.
 
 Zamiast nakładać truciznę, możesz wziąć ją do ust. Możesz wykonać trucizną tyle ataków dystansowych, ile dawek wziąłeś do ust. Te ataki są traktowane jak Ataki Wręcz, mają zasięg 10 metrów i gdy trafią zatruwają przeciwnika. Przebicia w tych atakach potraktuj jako obrażenia.
 
-*W Foundry: system nie liczy dawek w ustach. Atakuj pięściami albo bronią „Kły” z kompendium Broń i pomiń ostrzeżenie o celu poza zasięgiem, bo ten atak sięga 10 metrów. Karta ataku dolicza obrażenia broni: zadaj tylko tyle, ile masz Przebić. Truciznę na trafionym aktywuj sam.*
+*W Foundry: przycisk „Nałóż na broń” przy truciźnie w panelu Alchemii pozwala wybrać usta. Dawki w ustach widać w ramce Ataki (zakładka Bitwa) przy ataku bez broni; kliknięcie w nie opróżnia usta. Atakuj bronią „Kły” z kompendium Broń: okno ataku ma wtedy pozycję trucizny z ust, atak sięga 10 metrów i zużywa jedną dawkę, także przy pudle, a „Nałóż” trucizny na karcie ataku zatruwa trafionego. Karta ataku dolicza obrażenia broni: zadaj tylko tyle, ile masz Przebić.*
 
 ### Poziom 3 – Oplucie
 
 > **Oplucie** (reakcja)
 > Tej reakcji możesz użyć w odpowiedzi na Atak przeciwnika. Spluwasz trzymaną w ustach trucizną w ramach Ataku Wręcz. Jeśli trafisz, aktywujesz truciznę, a Przebicia w tym ataku potraktuj jako obrażenia.
 
-*W Foundry: „Oplucie” na liście reakcji otwiera okno ataku i zużywa Reakcję. Okno ma pozycję „Oplucie”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Atakuj pięściami albo bronią „Kły” z kompendium Broń. Truciznę na trafionym aktywujesz sam, a dawki w ustach liczysz sam.*
+*W Foundry: „Oplucie” na liście reakcji otwiera okno ataku i zużywa Reakcję. Okno ma pozycję „Oplucie”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Atakuj pięściami albo bronią „Kły” z kompendium Broń. Gdy masz truciznę w ustach, okno ma jej pozycję, atak sięga 10 metrów i zużywa dawkę, a „Nałóż” trucizny na karcie ataku zatruwa trafionego.*
 
 ### Poziom 5 – Żabi Skok
 
@@ -693,7 +716,7 @@ Zawsze gdy używasz Żabiego Skoku, możesz wykonać reakcję Oplucia na sąsiad
 > **Trujący Rzyg** (akcja Ataku)
 > Tej akcji możesz użyć tylko wtedy, gdy wziąłeś truciznę do ust i nie zużyłeś jeszcze żadnej dawki. Ten atak ma kształt stożka – wykonaj test Alchemii; za każdy sukces w tym teście zasięg stożka zwiększa się o jeden metr. Wszyscy w zasięgu tego ataku zostają zatruci trucizną, którą miałeś w ustach.
 
-*W Foundry: kliknij „Trujący Rzyg” na liście akcji i wybierz truciznę, gdy masz kilka. Okno liczy test Alchemii, a postać zużywa Akcję; sztuka trucizny nie ubywa, bo wziąłeś ją do ust wcześniej. Czat podaje długość stożka (1 m za każdy sukces) i ma przyciski „Połóż obszar” i „Nałóż”. Połóż stożek od swojego żetonu: żetony w środku zostaną zaznaczone, a „Nałóż na zaznaczone” wywoła na nich efekt trucizny. Tego, czy masz w ustach nieużytą truciznę, system nie sprawdza.*
+*W Foundry: kliknij „Trujący Rzyg” na liście akcji. Gdy masz truciznę w ustach, system bierze ją i po teście opróżnia usta; bez niej wybierasz truciznę spośród receptur. Okno liczy test Alchemii, a postać zużywa Akcję; sztuka trucizny nie ubywa, bo wziąłeś ją do ust wcześniej. Czat podaje długość stożka (1 m za każdy sukces) i ma przyciski „Połóż obszar” i „Nałóż”. Połóż stożek od swojego żetonu: żetony w środku zostaną zaznaczone, a „Nałóż na zaznaczone” wywoła na nich efekt trucizny. Gdy usta są puste albo zużyłeś już z nich dawkę, system ostrzega (nie blokuje).*
 
 ## Droga – Żmija
 
@@ -701,7 +724,7 @@ Zawsze gdy używasz Żabiego Skoku, możesz wykonać reakcję Oplucia na sąsiad
 
 Zawsze gdy nakładasz Truciznę, możesz natychmiast wykonać Ugryzienie, czyli darmowy Atak Wręcz zębami. Przebicia w tym ataku potraktuj jako Obrażenia Fizyczne; jeśli uda ci się zadać choć jeden punkt obrażeń, aktywujesz nakładaną Truciznę.
 
-*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Ugryzienie”: otwiera okno ataku, które nie zużywa Akcji. Okno ma pozycję „Ugryzienie”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Atakuj pięściami albo bronią „Kły” z kompendium Broń; typ obrażeń zostaje taki, jaki ma broń. Truciznę na trafionym aktywujesz sam.*
+*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Ugryzienie”: otwiera okno ataku, które nie zużywa Akcji. Okno ma pozycję „Ugryzienie”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Atakuj pięściami albo bronią „Kły” z kompendium Broń; typ obrażeń zostaje taki, jaki ma broń. Okno ma też pozycję ostatnio nałożonej trucizny, zaznaczoną, gdy w tej turze nałożyłeś truciznę przyciskiem „Nałóż na broń”; „Nałóż” trucizny na karcie ataku zatruwa trafionego jedną dawką i nie zużywa dawek z broni.*
 
 ### Poziom 3 – Atak Żmii
 
@@ -725,7 +748,7 @@ Gdy w jednej turze nałożysz jednemu przeciwnikowi dwie dawki tej samej Trucizn
 
 Możesz użyć Ugryzienia na początku każdej Tury – twój tatuaż przechowuje pozostałość ostatniej użytej trucizny.
 
-*W Foundry: na początku każdej tury możesz użyć przycisku „Ugryzienie” wśród darmowych działań, także bez nakładania Trucizny. Truciznę z ostatniego użycia aktywuj na trafionym sam.*
+*W Foundry: na początku każdej tury możesz użyć przycisku „Ugryzienie” wśród darmowych działań, także bez nakładania Trucizny. Okno ataku ma zaznaczoną pozycję ostatnio nałożonej trucizny (z tej walki), a „Nałóż” trucizny na karcie ataku zatruwa nią trafionego. Tego, że to początek tury, system nie sprawdza.*
 
 ## Droga – Żółw
 

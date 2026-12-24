@@ -19,6 +19,7 @@ import { etykietaCelu } from "../apps/arkusz-przedmiotu.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { poNalozeniuOkrzyku } from "./okrzyki.mjs";
 import { poNalozeniuTrucizny } from "./trucizny.mjs";
+import { tatuazePostaci, aktywowaneTatuaze, mniejZatruciaTatuazu, obrazeniaPoTatuazu, zdarzeniaTatuazy } from "../rules/tatuaze.mjs";
 import { opisKoncaStanu, silaPostaci } from "../czat/koniec-stanu.mjs";
 import { kartaZWiadomosci, ocenKarte, wynikCelu, zadajZKarty } from "../czat/karty.mjs";
 import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, wKolejceZastosowan, uprawniony, autorWiarygodny, wykonawcaMoze } from "../czat/socket.mjs";
@@ -115,8 +116,18 @@ export function daneNakladania(aktor, item, { razy = null } = {}) {
     obrazenia: [...foundry.utils.deepClone(czasowy?.obrazenia ?? []),
       ...(zatrucie > 0 ? [{ typ: "zatrucie", wartosc: zatrucie, nieuniknione: false, rosnie: false }] : [])], ...(Number.isInteger(razy) ? { razy: Math.max(0, razy) } : {}),
     ...(item.type === "bron" ? { bron: true, prog: item.system.progEfektu } : {}),
+    // Receptura: rodzaj (Alchemiczna Skóra liczy efekty, które aktywowały tatuaż) i Tatuaże Mazari używającego (aktywacja
+    // przy nałożeniu, Nowy Tatuaż: mniej Zatrucia na sobie; rules/tatuaze.mjs).
+    ...(item.type === "receptura" ? daneTatuazy(aktor, item) : {}),
     cele: [...game.user.targets].filter(t => t.actor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }))
   };
+}
+
+/** Rodzaj receptury i Tatuaże Mazari używającego dla „Nałóż” (puste, gdy postać tatuaży nie ma). */
+function daneTatuazy(aktor, item) {
+  const tatuaze = tatuazePostaci(aktor.items ?? []);
+  return { rodzajPreparatu: item.system.rodzaj ?? "",
+    ...(tatuaze.length ? { tatuaze, zatrucieTatuazu: mniejZatruciaTatuazu(aktor.system?.atuty ?? []) } : {}) };
 }
 
 /** Nakładany stan słowami. Krwawienie ma poziom i czas, inne stany sam poziom (przy 1 pominięty). */
@@ -275,9 +286,14 @@ function naloz(dane, nadawca) {
  * które się sumują, drugi raz nie dochodzą.
  */
 async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: kluczWiadomosci, razy = null }, ponownie = false, nadawca = game.user.id) {
-  const d = koniecWChwiliNalozenia(dane);
+  const d0 = koniecWChwiliNalozenia(dane);
   const aktor = await fromUuid(cel);
   if (!aktor?.system?.zdrowie) return false;
+  // Tatuaże Mazari używającego, które aktywuje ta receptura na tym celu (rules/tatuaze.mjs); na sobie Nowy Tatuaż
+  // zmniejsza Zatrucie z preparatu.
+  const tatuaze = d0.tatuaze?.length && !ponownie ? aktywowaneTatuaze(d0.tatuaze, { rodzaj: d0.rodzajPreparatu, naSobie: cel === d0.aktor }) : [];
+  const d = tatuaze.length && cel === d0.aktor && d0.zatrucieTatuazu > 0
+    ? { ...d0, obrazenia: obrazeniaPoTatuazu(d0.obrazenia, d0.zatrucieTatuazu) } : d0;
   // Zapis zmian celu (efekt, stany, Krwawienia, obrażenia i leczenie) do cofnięcia prawym klikiem (czat/cofanie.mjs).
   const { zmiany, wynik: nalozony } = await aktor.zapiszZmiany(() => nalozZmiany(message, aktor, d, { samo, ponownie }));
   if (!nalozony) return false;
@@ -286,6 +302,11 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: 
   await wykonaj("nalozono", { wiadomosc: message.id, klucz: kluczWiadomosci }, message.isOwner);
   // Trucizna z broni (walka/trucizny.mjs): dawki ubywają raz, przy pierwszym nałożeniu na ten cel z tej karty.
   if ((d.trucizna || d.wstrzas) && !ponownie) await poNalozeniuTrucizny(d, aktor, razy);
+  // Aktywacja tatuażu w pamięci walki używającego (Wyostrzone Zmysły: jak Przygotowanie).
+  if (tatuaze.length && d.aktor) {
+    const uzywajacy = await fromUuid(d.aktor);
+    if (uzywajacy) await wykonaj("zapiszZdarzenia", { aktor: d.aktor, zdarzenia: zdarzeniaTatuazy(tatuaze) }, uzywajacy.isOwner);
+  }
   return true;
 }
 
@@ -309,7 +330,9 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
     };
     const stare = stareEfekty.map(i => i.id);
     if (stare.length) await aktor.deleteEmbeddedDocuments("Item", stare);
-    await aktor.createEmbeddedDocuments("Item", [{ name: d.nazwa, type: "efekt", img: d.img || IKONY_PRZEDMIOTOW.efekt, system }]);
+    // Rodzaj receptury: Alchemiczna Skóra liczy tatuaże, które ten efekt aktywował (data/actor.mjs).
+    await aktor.createEmbeddedDocuments("Item", [{ name: d.nazwa, type: "efekt", img: d.img || IKONY_PRZEDMIOTOW.efekt, system,
+      ...(d.rodzajPreparatu ? { flags: { [SYSTEM_ID]: { rodzajPreparatu: d.rodzajPreparatu } } } : {}) }]);
   }
   // Czwarte Krwawienie się nie nakłada, więc nie trafia do opisu; gdy nic nie weszło, przycisk zostaje.
   const krwawienia = [];

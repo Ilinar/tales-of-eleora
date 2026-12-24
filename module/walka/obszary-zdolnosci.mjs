@@ -8,6 +8,7 @@ import { UMIEJETNOSCI, RODZAJE_RECEPTUR } from "../config.mjs";
 import { ZDOLNOSCI_Z_OBSZAREM, metryZSukcesow, celeTanca } from "../rules/obszary-zdolnosci.mjs";
 import { preparatyPostaci } from "../rules/skrypty.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
+import { pelneUsta, zuzyjZUst } from "../rules/tatuaze.mjs";
 import { zasiegBroni, zasiegZAtutow } from "../rules/polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
@@ -69,8 +70,12 @@ export async function zdolnoscZObszarem(aktor, z, skrypt, { szybki = false } = {
   const cfg = ZDOLNOSCI_Z_OBSZAREM[skrypt];
   if (!cfg) return null;
   let receptura = null, nakladanie = null, opis = "", nazwaEfektu = "";
+  // Trujący Rzyg: trucizna z ust, tylko póki nie zużyto z niej dawki (śledzi, nie blokuje: samo ostrzeżenie).
+  const usta = cfg.usta ? aktor.system.usta : null;
+  if (usta && !pelneUsta(usta)) ui.notifications.warn(F((Number(usta.dawki) || 0) > 0 ? "EL.Trucizna.ustaZaczete" : "EL.Trucizna.ustaPuste", { zrodlo: z.nazwa }));
+  const zUst = (Number(usta?.dawki) || 0) > 0 ? aktor.items.get(usta.receptura) : null;
   if (cfg.receptura) {
-    receptura = await recepturaRodzaju(aktor, cfg.receptura, z.nazwa, szybki);
+    receptura = zUst ?? await recepturaRodzaju(aktor, cfg.receptura, z.nazwa, szybki);
     if (!receptura) return null;
     nakladanie = daneNakladania(aktor, receptura);
     opis = samTekst(receptura.system.opis);
@@ -99,6 +104,8 @@ export async function zdolnoscZObszarem(aktor, z, skrypt, { szybki = false } = {
   const zmiany = {};
   if (rodzaj === "akcja") zmiany["system.akcje.wartosc"] = aktor.system.akcje.wartosc - 1;
   else if (rodzaj === "reakcja") zmiany["system.reakcje.wartosc"] = aktor.system.reakcje.wartosc - 1;
+  // Trujący Rzyg wypluwa całą truciznę z ust.
+  if (usta && (Number(usta.dawki) || 0) > 0) zmiany["system.usta"] = zuzyjZUst(usta, usta.dawki);
   await zapiszDzialanie(aktor, [], ["atak", zdarzenieUzycia(z.nazwa)], { zmiany });
   // Sztuki przy sobie: 0 znaczy, że postać ich nie liczy.
   const ilosc = receptura?.system.ilosc ?? 0;

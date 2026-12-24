@@ -3,7 +3,8 @@
  * i zużycie premii za pierwsze trafienie po przygotowaniu (pole przy atucie się odznacza). Liczą się tylko obrażenia
  * zadane przyciskiem z karty ataku.
  */
-import { kluczTury, kluczRundy, zapiszTrafienie, trafiliWTurze, zaleznyOdPamieci, ROZPRUWANIE } from "../rules/pamiec.mjs";
+import { kluczTury, kluczRundy, zapiszTrafienie, trafiliWTurze, zaleznyOdPamieci, ROZPRUWANIE, zPamieci } from "../rules/pamiec.mjs";
+import { zdarzeniePowalenia, seriaPoPowaleniu } from "../rules/sprawcy.mjs";
 import { atutyPierwszegoTrafienia } from "../rules/atuty.mjs";
 import { wlascicieleTowarzysza, uuidSwiata } from "../rules/towarzysze.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -98,10 +99,32 @@ function wKolejceAktora(uuid, fn) {
 }
 
 /** Zapisz zdarzenia postaci (prośba do MG, gdy nie ma prawa do atakującego): trafienia z karty ataku. */
-function zapiszZdarzeniaAktora({ aktor, zdarzenia }) {
+function zapiszZdarzeniaAktora({ aktor, zdarzenia, ostatnie = null }) {
   return wKolejceAktora(aktor, async () => {
     const a = await fromUuid(aktor);
-    await a?.zapiszZdarzenia(zdarzenia, { wszystkie: false });
+    await a?.zapiszZdarzenia(zdarzenia, { wszystkie: false, ostatnie });
+  });
+}
+
+/**
+ * Powalenie z karty ataku (czat/karty.mjs → zadajZKarty): pamięć atakującego dostaje „powalenie” i „powalenie@<cel>”,
+ * a Seria (Snajper, rules/sprawcy.mjs) rośnie, gdy to Powalenie z jego ostatniego ataku. Zapis przez właściciela
+ * atakującego albo MG, w kolejce jego zapisów.
+ * @param {string} aktor  uuid atakującego
+ * @param {Actor} cel     Powalony
+ * @param {string} wiadomosc  id karty ataku
+ */
+export async function poPowaleniu(aktor, cel, wiadomosc) {
+  const a = fromUuidSync(aktor, { strict: false });
+  if (a) await wykonaj("powalenieZKarty", { aktor, cel: cel.uuid, wiadomosc }, a.isOwner);
+}
+
+function zapiszPowalenie({ aktor, cel, wiadomosc }) {
+  return wKolejceAktora(aktor, async () => {
+    const a = await fromUuid(aktor);
+    if (!a) return;
+    const seria = seriaPoPowaleniu(zPamieci(a.pamiec, "seria"), wiadomosc);
+    await a.zapiszZdarzenia(["powalenie", zdarzeniePowalenia(cel)], { ostatnie: seria ? { seria } : null });
   });
 }
 
@@ -138,6 +161,7 @@ function odswiez(aktorzy) {
 export function zarejestrujPamiec() {
   zarejestruj("zuzyjPierwsze", zuzyj);
   zarejestruj("zapiszZdarzenia", zapiszZdarzeniaAktora);
+  zarejestruj("powalenieZKarty", zapiszPowalenie);
   Hooks.on("updateCombat", (walka, zmiany) => {
     if ("turn" in zmiany || "round" in zmiany) odswiez(walka.combatants.map(c => c.actor));
   });

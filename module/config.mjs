@@ -385,6 +385,8 @@ export const DARMOWE_DZIALANIA = {
   // Postać jest traktowana tak, jakby wykonała Unik (Mignięcie przy Wymuszonym Ruchu): zdarzenie „unik” w pamięci walki
   // bez rzutu i bez Reakcji (Gibkość, Rytm).
   jakUnik:       { koszt: "darmowy Unik", wywolanie: "jakUnik" },
+  // Preparat z panelu Alchemii bez zużycia akcji (Szkolenie Mazari: po Dobyciu preparatu).
+  preparat:      { koszt: "darmowe działanie", wywolanie: "uzyciePreparatu" },
   inne:          { koszt: "darmowe działanie", wywolanie: null }
 };
 
@@ -476,6 +478,9 @@ export const KOSZTY_ULGI = {
  * co które).
  */
 export const OKRESY_ULGI = ["tura", "runda", "walka"];
+
+/** Cele efektu „ulga”, które mają nazwę działania w polu `nazwa` (zdolność, podstawowa akcja, Komenda, reakcja broni). */
+export const CELE_ULGI_Z_NAZWA = ["zdolnosc", "akcja", "komenda", "reakcjaBojowa"];
 
 /**
  * Komendy Zwierzęcego Towarzysza (cel efektu „komenda”, walka/towarzysze.mjs): co robi przycisk na liście akcji
@@ -692,6 +697,8 @@ export const EFEKTY_ATUTOW = {
     // `zatrucieMikstur`: o tyle mniej Zatrucia z mikstur i maści, które postać używa albo podaje (przy „Nałóż” receptury;
     // rules/efekty-czasowe.mjs → zatrucieReceptury), np. Perfekcyjne Podanie.
     "zatrucieMikstur",
+    // `zatrucieTatuazu`: o tyle mniej Zatrucia z preparatu, który aktywuje Tatuaż Mazari postaci (Nowy Tatuaż, poziom 8).
+    "zatrucieTatuazu",
     // Obszary na mapie (OBSZARY): metry obszaru Pyłu i Oliwy, metry każdej strefy Petardy, tury Pyłu i Oliwy.
     ...CELE_OBSZAROW] },
   // Limit na turę (Akcje, Reakcje), limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3)
@@ -727,7 +734,8 @@ export const EFEKTY_ATUTOW = {
   // za Reakcję, liczona osobno dla każdego towarzysza). `koszt` (KOSZTY_ULGI): co się zmienia. `okres` (OKRESY_ULGI):
   // działa samo przy pierwszym takim działaniu w turze albo rundzie, a z `coIle` przy co którymś (Swobodna Melodia);
   // bez okresu działa samo zawsze. `zawsze: false`: gracz zaznacza sam (warunek w `opis`). Bez liczby.
-  ulga:       { cele: ["okrzyk", "zdolnosc", "akcja", "unik", "parowanie", "obrona", "komenda", "szybkaKomenda"] },
+  // `reakcjaBojowa`: reakcja broni w ręku o nazwie z `nazwa` (Sprawność Bojowa: Szybkie Unieruchomienie).
+  ulga:       { cele: ["okrzyk", "zdolnosc", "akcja", "unik", "parowanie", "obrona", "komenda", "szybkaKomenda", "reakcjaBojowa"] },
   // Celowanie (rules/atuty.mjs → wierszeCelowaniaZAtutow): `oznaczenie` +kości przy ataku na Oznaczony cel (Wyraźny
   // Znak), `obrazenia`/`penetracja` +wartość za każdy poziom Celowania zużyty w ataku, `odpornosc`: Odporność celu
   // niższa o wartość za każdy taki poziom (Mordercza Celność; z `penetracja` tego samego źródła to jedna pozycja okna),
@@ -889,6 +897,9 @@ export const WARUNKI_GDY = {
   szal: { etykieta: "EL.Atut.gdy.szal", stan: "szal" },
   celPowalony: { etykieta: "EL.Atut.gdy.celPowalony", stan: "powalenie", cel: true },
   celUnieruchomiony: { etykieta: "EL.Atut.gdy.celUnieruchomiony", stan: "unieruchomienie", cel: true },
+  // Unieruchomienie celu nałożył z karty ataku twój Zwierzęcy Towarzysz albo (u towarzysza) ktoś z jego Sfory
+  // (sprawcy zapisani w stanie, rules/sprawcy.mjs; Wystawienie, Alfa). Nałożone ręcznie się nie liczy.
+  celUnieruchomionyPrzezTowarzysza: { etykieta: "EL.Atut.gdy.celUnieruchomionyPrzezTowarzysza", cel: true },
   celKrwawi: { etykieta: "EL.Atut.gdy.celKrwawi", stan: "krwawienie", cel: true },
   // Cel ataku ma jakiekolwiek obrażenia Fizyczne albo Obuchowe (rules/rany.mjs → maRany; Łaknienie Krwi bestii).
   celZraniony: { etykieta: "EL.Atut.gdy.celZraniony", cel: true },
@@ -982,6 +993,14 @@ export const LICZNIKI_ZDARZEN = {
   metryTura: { etykieta: "EL.Atut.liczniki.metryTura", postac: "metry" },
   // Metry z całej rundy: ruchy żetonu zapisane w pamięci walki (walka/zdarzenia-akcji.mjs; Zawsze w ruchu).
   metryRunda: { etykieta: "EL.Atut.liczniki.metryRunda", postac: "metryRunda" },
+  // Różni przeciwnicy Powaleni w tej rundzie przez kogokolwiek (walka/sprawcy.mjs zapisuje „powalony@<uuid>”; Łowy).
+  powaleniPrzeciwnicyRunda: { etykieta: "EL.Atut.liczniki.powaleniPrzeciwnicyRunda", rozne: "powalony@", okres: "runda" },
+  // Przeciwnicy Powaleni z kart twoich kolejnych ataków (Seria Snajpera, rules/sprawcy.mjs). `pamiec`: liczba ze stanu
+  // postaci, ale postać i tak zapisuje zdarzenia w pamięci walki.
+  powaleniaSeria: { etykieta: "EL.Atut.liczniki.powaleniaSeria", postac: "powaleniaSeria", pamiec: true },
+  // Tatuaże Mazari na karcie i te z nich, które działają (rules/tatuaze.mjs).
+  tatuazeMazari: { etykieta: "EL.Atut.liczniki.tatuazeMazari", postac: "tatuazeMazari" },
+  tatuazeAktywne: { etykieta: "EL.Atut.liczniki.tatuazeAktywne", postac: "tatuazeAktywne" },
   straconeZdrowie: { etykieta: "EL.Atut.liczniki.straconeZdrowie", postac: "straconeZdrowie" },
   przeciwnicyZCelowaniem: { etykieta: "EL.Atut.liczniki.przeciwnicyZCelowaniem", postac: "celowanie" },
   // Podstawowe obrażenia założonej broni improwizowanej (rules/bron.mjs → obrazeniaImprowizowanej). `rozpad`: zaznaczona
@@ -1441,8 +1460,49 @@ export const SKRYPTY_ATUTOW = {
   // zużywa koszt akcji, a efekt akcji ma przycisk „Nałóż” na karcie ataku.
   atakZAkcji: { etykieta: "EL.Atut.skrypty.atakZAkcji" },
   // To samo dla ataku obszarowego (Wzbicie): atak obejmuje wszystkich wskazanych.
-  atakObszarowyZAkcji: { etykieta: "EL.Atut.skrypty.atakObszarowyZAkcji" }
+  atakObszarowyZAkcji: { etykieta: "EL.Atut.skrypty.atakObszarowyZAkcji" },
+  // Uścisk Raka (Mazari, Rak): użycie ostrzega, gdy w tej turze było już tyle Uścisków, ile poziomów Unieruchomienia
+  // postać nałożyła na innych (rules/sprawcy.mjs → limitUsciskuRaka).
+  usciskRaka: { etykieta: "EL.Atut.skrypty.usciskRaka", pamiec: true },
+  // Wyostrzone Zmysły (Mazari): pierwsza w turze aktywacja Tatuażu Mazari liczy się jak Przygotowanie (rules/tatuaze.mjs).
+  wyostrzoneZmysly: { etykieta: "EL.Atut.skrypty.wyostrzoneZmysly", przygotowanie: { zdarzenie: "tatuaz", okres: "tura", nr: 1 } },
+  // Gruczoły Jadowe (Mazari, Żmija): pozycja ostatniej użytej trucizny w oknie Ugryzienia jest zaznaczona w każdej turze.
+  gruczolyJadowe: { etykieta: "EL.Atut.skrypty.gruczolyJadowe" }
 };
+
+/**
+ * Tatuaże Mazari (rules/tatuaze.mjs): co je aktywuje. Klucz to nazwa drogi (pole „Droga” typu Mazari) i nazwa po
+ * dwukropku w atucie „Tatuaż Mazari: …” (Tatuaż Skorpiona to Skorpion).
+ * - `receptury`: rodzaje receptur (RODZAJE_RECEPTUR), których „Nałóż” aktywuje tatuaż; `gdzie`: na kim (`siebie`,
+ *   `inni` albo `oba`);
+ * - `preparat`: preparat atutu (PREPARATY_ATUTOW), który go aktywuje (natarcie Oliwą, wypita trucizna);
+ * - `trucizna`: miejsca, gdzie nałożona trucizna go aktywuje (`bron`, `prawa`, `lewa`, `usta`).
+ * Tatuaż działa (Alchemiczna Skóra), dopóki trwa efekt takiego preparatu na postaci albo trucizna jest w tym miejscu.
+ * Motyl (Pył obok postaci) nie ma tu aktywacji: system jej nie widzi.
+ */
+export const TATUAZE_MAZARI = {
+  Baran: { receptury: ["masc", "mikstura"], gdzie: "siebie" },
+  Czapla: { receptury: Object.keys(RODZAJE_RECEPTUR), gdzie: "oba" },
+  Rak: { receptury: ["masc"], gdzie: "siebie" },
+  "Żółw": { receptury: ["masc"], gdzie: "siebie" },
+  Tygrys: { receptury: ["masc"], gdzie: "siebie" },
+  "Sokół": { receptury: ["mikstura"], gdzie: "siebie" },
+  "Wąż": { receptury: ["masc"], gdzie: "inni" },
+  Salamandra: { preparat: "salamandra" },
+  Ropucha: { preparat: "ropucha" },
+  Skorpion: { trucizna: ["prawa", "lewa"] },
+  "Żaba": { trucizna: ["usta"] },
+  "Żmija": { trucizna: ["bron", "prawa", "lewa", "usta"] },
+  Motyl: {}
+};
+
+/**
+ * Trucizna w ustach (Mazari, Żaba): atak tą bronią naturalną albo z tej zdolności zużywa dawkę z ust i sięga `zasieg` metrów.
+ */
+export const TRUCIZNA_W_USTACH = { bronie: ["Kły"], zdolnosci: ["Oplucie"], zasieg: 10 };
+
+/** Ugryzienie Żmii (Mazari, Żmija i atut): okno ataku z tej pozycji listy akcji ma pozycję ostatnio nałożonej trucizny. */
+export const UGRYZIENIE_ZMII = ["Ugryzienie", "Żmija: ukąszenie"];
 
 /**
  * Nazwy z zasad, których szukają zdarzenia magii (walka/zdarzenia-magii.mjs): Intencje, po których działa reakcja
@@ -1466,7 +1526,8 @@ export const SLOWO_LANCUCHA = "Łańcuch";
  */
 export const PREPARATY_ATUTOW = {
   // Podpalona Broń: reakcja, do końca tury (bieżącej, także cudzej) ataki wyzwalają efekt oliwy.
-  podpalonaBron: { rodzaj: "oliwa", koszt: "reakcja", tury: 1, koniec: "turaUzywajacego", turaBiezaca: true, przyAtaku: "kazdy" },
+  // `uzycia`: tyle ataków z zaznaczonym preparatem, potem efekt znika sam (oliwa starcza na 3 Podpalenia).
+  podpalonaBron: { rodzaj: "oliwa", koszt: "reakcja", tury: 1, koniec: "turaUzywajacego", turaBiezaca: true, przyAtaku: "kazdy", uzycia: 3 },
   // Tatuaż Mazari: Salamandra: oliwa działa 3 tury (do początku trzeciej tury używającego).
   salamandra: { rodzaj: "oliwa", koszt: "akcja", tury: 3, koniec: "nastepnaTuraUzywajacego", przyAtaku: "wrecz", zawsze: true,
     gdyAtakowany: "kazdy", bezPodpalenia: true },

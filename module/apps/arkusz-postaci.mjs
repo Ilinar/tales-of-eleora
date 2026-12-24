@@ -285,9 +285,10 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const bezBroni = doAtaku.wbudowane
       ? { img: PIESCI.img, zasieg: PIESCI.system.zasieg, pula: pulaBroni(PIESCI.system), obrazenia: opisObrazen(PIESCI.system) } : null;
     const zwykleBronie = bronie.filter(b => !b.item.system.bezBroni);
-    // Trucizna na dłoniach (Tatuaż Skorpiona): przy atakach bez broni.
-    const truciznaDloni = ["prawa", "lewa"].filter(k => s.dlonie?.[k]?.dawki > 0)
-      .map(k => ({ gdzie: k, tekst: `${L(`EL.Trucizna.${k}`)}: ${s.dlonie[k].nazwa} (${s.dlonie[k].dawki})` }));
+    // Trucizna na dłoniach (Tatuaż Skorpiona) i w ustach (Tatuaż Żaby): przy atakach bez broni.
+    const truciznaDloni = [...["prawa", "lewa"].filter(k => s.dlonie?.[k]?.dawki > 0)
+      .map(k => ({ gdzie: k, tekst: `${L(`EL.Trucizna.${k}`)}: ${s.dlonie[k].nazwa} (${s.dlonie[k].dawki})` })),
+    ...(s.usta?.dawki > 0 ? [{ gdzie: "usta", tekst: `${L("EL.Trucizna.usta")}: ${s.usta.nazwa} (${s.usta.dawki})` }] : [])];
     const okrzyki = typ("okrzyk").map(i => ({
       item: i, umiejetnosc: L(UMIEJETNOSCI[i.system.umiejetnosc]?.etykieta ?? ATRYBUTY[i.system.atrybut]?.etykieta ?? "")
     }));
@@ -695,13 +696,14 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #zmyjTrucizne(ev, el) {
     const gdzie = el.dataset.gdzie;
     const bron = gdzie === "bron" ? this.document.items.get(el.dataset.itemId) : null;
-    const stan = bron ? bron.system.trucizna : this.document.system.dlonie?.[gdzie];
+    const stan = bron ? bron.system.trucizna : gdzie === "usta" ? this.document.system.usta : this.document.system.dlonie?.[gdzie];
     if (!stan?.dawki) return;
     const ok = await foundry.applications.api.DialogV2.confirm(oknoDialogu({ window: { title: stan.nazwa || game.i18n.localize("EL.Trucizna.nazwa") },
       content: `<p>${foundry.utils.escapeHTML(game.i18n.format("EL.Trucizna.zmyjPytanie", { nazwa: stan.nazwa, ile: stan.dawki }))}</p>`, rejectClose: false }));
     if (!ok) return;
     const pusty = { receptura: "", nazwa: "", dawki: 0 };
     if (bron) await bron.update({ "system.trucizna": pusty });
+    else if (gdzie === "usta") await this.document.update({ "system.usta": { ...pusty, wziete: 0 } });
     else await this.document.update({ [`system.dlonie.${gdzie}`]: pusty });
   }
 

@@ -2,7 +2,7 @@
  * Atak → obrona (wzór WFRP4e). Atakujący zaznacza cele i rzuca; karta ataku ma przy każdym celu przyciski reakcji
  * dla właściciela celu. Wynik obrony wraca na kartę ataku, która liczy trafienie, Przebicie i obrażenia.
  */
-import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY, LICZNIKI_ZDARZEN } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY, LICZNIKI_ZDARZEN, TRUCIZNA_W_USTACH } from "../config.mjs";
 import { okrzykiNaPostaci, sojusznicyZOkrzykiem, TU_CIE_MAM_OKRZYKI } from "../rules/okrzyki.mjs";
 import { efektyOkrzykow, twojeOkrzyki } from "./okrzyki.mjs";
 import { sumaPuli } from "../rules/pule.mjs";
@@ -14,7 +14,7 @@ import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wiersze
   okazjeZeSceny, bronPrzeladowana, SKRYPTY_OKAZJI_ZE_SCENY } from "../rules/skrypty.mjs";
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { wierszeTrucizny, nakladanieTrucizny } from "./trucizny.mjs";
-import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec, trafieniaOd, kluczTury, kluczRundy, zdarzenieUzycia } from "../rules/pamiec.mjs";
+import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec, trafieniaOd, kluczTury, kluczRundy, zdarzenieUzycia, zPamieci } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, zamianyZaslony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
   poteznyAtakNaTure, wlaczWarunki, celeZamachu, premiaDrugiegoCelu, limitCelowAtaku, osobnyTestNaCel, efektyAtaku, karaCiemnosci, premieStatystyk } from "../rules/atuty.mjs";
@@ -33,6 +33,9 @@ import { zrodlaZPrzebiegu, skryptyPrzebiegu, pozycjaZaskoczenia, zdarzeniaAtakuN
 import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
 import { zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni } from "../rules/zdarzenia-akcji.mjs";
 import { bronPrzewagi } from "./zdarzenia-akcji.mjs";
+import { nalozylKtos, seriaPoAtaku } from "../rules/sprawcy.mjs";
+import { atakUstami, zuzyjZUst } from "../rules/tatuaze.mjs";
+import { poUzyciuPreparatu } from "../rules/skrypty.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach } from "../rules/bron.mjs";
 
@@ -305,6 +308,8 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     celNieObokNaPoczatku: !!polozenie.nieObokNaPoczatku } : {};
   const atuty = dodajLiczbyPolozenia(wlaczWarunki(efektyAtaku(efektyRzutu(aktor, game.actors), zdolnosc), {
     celPowalony: !!celAktor?.maStan?.("powalenie"), celUnieruchomiony: !!celAktor?.maStan?.("unieruchomienie"),
+    // Unieruchomienie nałożył Zwierzęcy Towarzysz (Wystawienie, Alfa): sprawcy zapisani w stanie (rules/sprawcy.mjs).
+    celUnieruchomionyPrzezTowarzysza: !!celAktor?.maStan?.("unieruchomienie") && nalozylKtos(celAktor.sprawcyStanu?.("unieruchomienie"), uuidySfory(aktor)),
     celKrwawi: !!celAktor?.maStan?.("krwawienie"), celZraniony: maRany(celAktor?.system),
     celZaskoczony: !!(celAktor?.maStan?.("zaskoczenie") || celAktor?.maStan?.("rozproszenie") || zaskoczenie?.aktywne),
     celBestia: celAktor?.type === "bestia", celCelowanie: (wpis?.poziom ?? 0) > 0, ...wlasne.spelnione, ...zPolozenia }),
@@ -357,7 +362,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // Trucizna na broni albo dłoniach (walka/trucizny.mjs): pozycja z liczbą aktywowanych dawek i przyciskiem „Nałóż”.
   const trucizny = wierszeTrucizny(aktor, item, { bezBroni, cel, celowanie: wpis?.poziom ?? 0, zdolnosc });
   // Tatuaż Skorpiona: z trucizną na dłoniach atak bez broni zadaje Obrażenia Fizyczne, więc jego pozycja jest zaznaczona.
-  const tatuaz = trucizny.some(x => x.trucizna && x.trucizna.gdzie !== "bron") ? skryptPostaci(aktor, "truciznaNaDlonie") : null;
+  const tatuaz = trucizny.some(x => x.trucizna && (x.trucizna.gdzie === "prawa" || x.trucizna.gdzie === "lewa")) ? skryptPostaci(aktor, "truciznaNaDlonie") : null;
   if (tatuaz) for (const x of w) if (x.efekt === "typObrazen" && x.etykieta === tatuaz.zrodlo) x.aktywne = true;
   w.push(...trucizny);
   // Celowanie z atutów: kości przy ataku na Oznaczony cel, obrażenia i przebicie za zużyte poziomy Celowania.
@@ -421,11 +426,19 @@ const skryptPostaci = (aktor, nazwa) => (aktor.system.skrypty ?? []).find(x => x
  * (Daleki Zasięg, Ciężka Kawaleria, Szyja Czapli) + Wypad: 1 m za każde 2 znaczniki Celowania na tym celu.
  * @param {{token?: string, aktor?: string}} cel
  */
-function zasiegWrecz(aktor, item, bron, cel) {
+function zasiegWrecz(aktor, item, bron, cel, zdolnosc = null) {
   const wypad = (aktor.system.skrypty ?? []).some(x => x.skrypt === "wypad");
   const znaczniki = wypad ? Math.floor((znajdzWpis(aktor.system.walka.cele ?? [], cel)?.poziom ?? 0) / 2) : 0;
-  return ((item && !item.system.bezBroni ? zasiegBroni(item.system.zasieg) : null) ?? 1)
+  const zasieg = ((item && !item.system.bezBroni ? zasiegBroni(item.system.zasieg) : null) ?? 1)
     + zasiegZAtutow(aktor.system.atuty ?? [], bron.rodzaje ?? []) + znaczniki;
+  // Trucizna w ustach (Żaba): atak Kłami z dawką w ustach i Oplucie sięgają 10 m (rules/tatuaze.mjs).
+  return ustamiZDawka(aktor, item, zdolnosc) ? Math.max(zasieg, TRUCIZNA_W_USTACH.zasieg) : zasieg;
+}
+
+/** Atak trucizną z ust: Kły albo Oplucie, gdy w ustach jest dawka (Oplucie bez dawki: zasięg zwykły). */
+function ustamiZDawka(aktor, item, zdolnosc = null) {
+  return (Number(aktor.system.usta?.dawki) || 0) > 0
+    && atakUstami({ bron: item ? { naturalna: !!item.system.naturalna, nazwa: item.name } : null, zdolnosc: zdolnosc?.nazwa ?? "" });
 }
 
 /**
@@ -445,7 +458,7 @@ function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null) {
   if (wrecz) {
     zPolozenia.forEach((p, i) => {
       if (!p) return;
-      const zasieg = zasiegWrecz(aktor, item, bron, cele[i]);
+      const zasieg = zasiegWrecz(aktor, item, bron, cele[i], zdolnosc);
       if (wZasiegu(p.A, p.C, zasieg, p.siatka)) return;
       uwagi.push(L("EL.Uwaga.pozaZasiegiem", { cel: cele[i].nazwa, zasieg, odleglosc: p.metry }));
       p.flanka = null;
@@ -658,6 +671,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   if (aktor.system.walka.poteznyAtak && !poteznyAtakNaTure(aktor.system.atuty ?? [])) zmiany["system.walka.poteznyAtak"] = 0;
   // Zamach działa na jeden atak.
   if (aktor.system.walka.zamach) zmiany["system.walka.zamach"] = false;
+  // Trucizna w ustach (Żaba): atak z jej pozycją zużywa dawkę, także przy pudle.
+  if (rzuty.some(r => (r.wynik.wybor?.wiersze ?? []).some(w => w.aktywne && w.trucizna?.gdzie === "usta"))) zmiany["system.usta"] = zuzyjZUst(aktor.system.usta);
   // Pamięć walki: Atak (Rozpęd, Błyskawiczne Ciosy…) i ulgi kosztu tej zdolności; jeden zapis razem z kosztem.
   // Atak na każdy cel (`atak@<cel>`): Niespodziewany Strzał liczy cele, których postać jeszcze nie atakowała.
   // Akcje i reakcje (walka/zdarzenia-akcji.mjs): Atak Okazyjny tą bronią, reakcja ataku, „W drzazgi!” (Mocne uderzenia)
@@ -667,7 +682,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
     ...(koszt === "reakcja" ? [zdarzenieReakcjiAtaku(okazyjny, zdolnosc?.nazwa)] : []),
     ...(zaznaczone.some(w => w.rozpadImprowizowanej) ? ["wDrzazgi"] : []),
     ...(zaznaczone.some(w => w.brudnaSztuczka) ? [zdarzenieUzycia("Brudne Sztuczki")] : []),
-    ...zdarzeniaAtakuNaCele(cele)], { zmiany });
+    ...zdarzeniaAtakuNaCele(cele)], { zmiany, ostatnie: ostatniePoAtaku(aktor, pierwszy) });
   // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach (z pierwszego rzutu).
   const zmianyBroni = {};
   if (item && item.system.amunicja > 0) zmianyBroni["system.amunicja"] = item.system.amunicja - 1;
@@ -675,6 +690,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   if (strzal) Object.assign(zmianyBroni, { "system.naladowanie": strzal.naladowanie, "system.zacieta": strzal.zacieta });
   if (item && Object.keys(zmianyBroni).length) await item.update(zmianyBroni);
   await przypomnijRozpad(aktor, wynik.wybor?.wiersze);
+  await policzUzyciaPreparatow(aktor, zaznaczone);
   // Broń improwizowana rozpada się po 3 atakach (śledzi, nie usuwa: decyduje gracz albo MG).
   if (item?.system.improwizowana) {
     const ataki = (item.system.ataki ?? 0) + 1;
@@ -682,6 +698,39 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
     if (ataki >= ATAKI_IMPROWIZOWANEJ) await naCzat(game.i18n.format("EL.Czat.improwizowanaRozpad", { bron: item.name }), { aktor });
   }
   return wynik;
+}
+
+/**
+ * Preparat atutu z limitem ataków (Podpalona Broń: oliwa na 3 Podpalenia): atak z zaznaczoną pozycją liczy się w efekcie,
+ * a po ostatnim efekt znika z karty i czat o tym pisze (rules/skrypty.mjs → poUzyciuPreparatu).
+ */
+async function policzUzyciaPreparatow(aktor, zaznaczone) {
+  for (const w of zaznaczone.filter(x => x.preparat?.uzycia > 0 && x.preparat.efekt)) {
+    const efekt = aktor.items.get(w.preparat.efekt);
+    if (!efekt) continue;
+    const { uzycia, koniec } = poUzyciuPreparatu(efekt.getFlag(SYSTEM_ID, "uzycia"), w.preparat.uzycia);
+    if (koniec) {
+      await efekt.delete();
+      await naCzat(game.i18n.format("EL.Preparat.koniecUzyc", { nazwa: efekt.name, ile: w.preparat.uzycia }), { aktor });
+    } else await efekt.setFlag(SYSTEM_ID, "uzycia", uzycia);
+  }
+}
+
+/**
+ * Uuid świata Zwierzęcych Towarzyszy postaci; u towarzysza on sam i inni towarzysze jego właścicieli (Sfora: Alfa).
+ */
+function uuidySfory(aktor) {
+  if (aktor.type !== "bestia") return aktor.system.towarzysze ?? [];
+  const ja = uuidSwiata(aktor);
+  return [ja, ...wlascicieleTowarzysza(ja, game.actors).flatMap(w => w.system?.towarzysze ?? [])];
+}
+
+/** Wartości zapamiętane po ataku: Seria Snajpera zaczyna się od nowa albo trwa (rules/sprawcy.mjs). */
+function ostatniePoAtaku(aktor, pierwszy) {
+  const o = {};
+  const id = pierwszy.wynik.message?.id;
+  if (id && (aktor.system.atuty ?? []).some(e => e.zaKazde === "powaleniaSeria")) o.seria = seriaPoAtaku(zPamieci(aktor.pamiec, "seria"), id);
+  return Object.keys(o).length ? o : null;
 }
 
 /**

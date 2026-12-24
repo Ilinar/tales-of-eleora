@@ -21,10 +21,10 @@ efekty:
     wartosc: 1
     zaKazde: przeladowanieRunda
     odPoziomu: 1
-  # Poziom 10 – Łowy: 2 obrażenia za każdego przeciwnika Powalonego w tej rundzie (liczbę wpisuje gracz).
+  # Poziom 10 – Łowy: 2 obrażenia za każdego przeciwnika Powalonego w tej rundzie (system liczy Powalenia sam).
   - bron: obrazenia
     wartosc: 2
-    zaKazde: przeciwnicy Powaleni w tej rundzie
+    zaKazde: powaleniPrzeciwnicyRunda
     odPoziomu: 10
   # Poziom 5 – Błyskawiczne Ładowanie: darmowe Przeładowanie po trafieniu Atakiem Okazyjnym.
   - darmowe: przeladowanie
@@ -103,4 +103,4 @@ Twoje Ataki Okazyjne omijają jeden punkt Pancerza za każdy znacznik Celowania 
 
 Zadajesz 2 dodatkowe punkty Obrażeń za każdego przeciwnika Powalonego w tej rundzie.
 
-*W Foundry: okno ataku ma pozycję „Łowy”: wpisz, ilu przeciwników Powalono w tej rundzie, a system doda 2 obrażenia za każdego. Powaleń system nie liczy.*
+*W Foundry: okno ataku ma pozycję „Łowy” z liczbą różnych przeciwników, którzy dostali stan Powalenie w tej rundzie walki, i dodaje 2 obrażenia za każdego. Liczą się Powalenia od wszystkich, także nałożone ręcznie z HUD-u żetonu, ale tylko przeciwników z tej samej sceny. Gdy liczba się nie zgadza, popraw ją w oknie.*

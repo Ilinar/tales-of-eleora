@@ -17,6 +17,7 @@ import { poZaslonie } from "../rules/skrypty.mjs";
 import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
 import { metryZJednostekSceny } from "../rules/polozenie.mjs";
 import { kluczDzialania } from "../rules/zdarzenia-akcji.mjs";
+import { dodajSprawce } from "../rules/sprawcy.mjs";
 import { zapisZmian, odwrocenie, cofnijCelowanie, opisCofniecia } from "../rules/cofanie.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 
@@ -96,6 +97,11 @@ export class EleoraActor extends Actor {
     return this.effects.find(e => e.statuses.has(id) && !e.getFlag(SYSTEM_ID, "efekt"));
   }
 
+  /** Kto nałożył stan nałożony osobno ({ uuid świata: ile poziomów }; rules/sprawcy.mjs); pusto, gdy nie wiadomo. */
+  sprawcyStanu(id) {
+    return this.efektStanu(id)?.getFlag(SYSTEM_ID, "sprawcy") ?? {};
+  }
+
   /** Efekty czasowe, które dają ten stan: { id przedmiotu, poziom, tury }. */
   #stanZEfektow(id) {
     return this.items.filter(i => i.type === "efekt")
@@ -131,10 +137,12 @@ export class EleoraActor extends Actor {
   }
 
   /** Stan nałożony osobno (ręcznie, przez walkę albo obrażenia): ustaw poziom, 0 usuwa. */
-  async #ustawOsobny(id, p, { auto = false } = {}) {
+  async #ustawOsobny(id, p, { auto = false, autor = "", ile = 0 } = {}) {
     const efekt = this.efektStanu(id);
     if (p <= 0) return efekt?.delete();
     const flagi = { [`flags.${SYSTEM_ID}.poziom`]: p };
+    // Kto nałożył ile poziomów (rules/sprawcy.mjs): Wystawienie, Alfa, Uścisk Raka.
+    if (autor && ile > 0) flagi[`flags.${SYSTEM_ID}.sprawcy`] = dodajSprawce(efekt?.getFlag(SYSTEM_ID, "sprawcy") ?? {}, autor, ile);
     // Stan nałożony automatycznie przez walkę (np. Zaskoczenie przed pierwszą turą) walka też sama zdejmie.
     if (auto && !efekt) flagi[`flags.${SYSTEM_ID}.auto`] = true;
     if (efekt) {
@@ -243,7 +251,7 @@ export class EleoraActor extends Actor {
    * `pierwszyStan`. Poziomy, które przepadły przez atut, też liczą się jako nałożone.
    * @returns {Promise<number|false>} nowy poziom; false, gdy Krwawienia nie da się już nałożyć
    */
-  async zmienStan(id, zmiana, { otrzymany = true } = {}) {
+  async zmienStan(id, zmiana, { otrzymany = true, autor = "" } = {}) {
     // Pierwsze poziomy stanu w walce mogą przepaść (Zaszczytne Blizny); Krwawienie sprawdza nalozKrwawienie.
     if (otrzymany && id !== "krwawienie" && zmiana > 0) {
       zmiana = await this.#pominPierwszyStan(id, zmiana);
@@ -253,7 +261,7 @@ export class EleoraActor extends Actor {
       // Nowy stan nakłada się osobno, nawet gdy taki sam daje już efekt czasowy: zostaje, kiedy tamten minie.
       if (!STANY[id]) return 0;
       const efekt = this.efektStanu(id);
-      await this.#ustawOsobny(id, Math.min(STANY[id].max, (efekt ? EleoraActor.poziomEfektu(efekt) : 0) + zmiana));
+      await this.#ustawOsobny(id, Math.min(STANY[id].max, (efekt ? EleoraActor.poziomEfektu(efekt) : 0) + zmiana), { autor, ile: zmiana });
       if (id === "zmeczenie" && this.stany.zmeczenie >= 5) await this.#omdlejZeZmeczenia();
       return this.stany[id] ?? 0;
     }

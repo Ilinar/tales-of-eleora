@@ -191,8 +191,21 @@ export function wierszePreparatow(preparaty = [], { wrecz = false } = {}) {
     return k === "kazdy" || (k === "wrecz" && wrecz);
   }).map(p => ({
     etykieta: p.nazwa, wartosc: 0, atut: true,
-    preparat: { nazwa: p.nazwa, opis: p.opis, zrodlo: p.zrodlo, receptura: p.receptura, zawsze: !!PREPARATY_ATUTOW[p.skrypt].zawsze }
+    preparat: { nazwa: p.nazwa, opis: p.opis, zrodlo: p.zrodlo, receptura: p.receptura, zawsze: !!PREPARATY_ATUTOW[p.skrypt].zawsze,
+      // `uzycia`: limit ataków z tym preparatem (Podpalona Broń), liczony w efekcie `efekt` (walka/atak.mjs).
+      efekt: p.efekt ?? "", uzycia: PREPARATY_ATUTOW[p.skrypt].uzycia ?? 0 }
   }));
+}
+
+/**
+ * Preparat po ataku z jego pozycją: ile ataków już było i czy to ostatni (`limit` z PREPARATY_ATUTOW[].uzycia; 0 = bez limitu).
+ * @param {number} bylo  ataki zapisane w efekcie przed tym
+ * @param {number} limit
+ * @returns {{uzycia: number, koniec: boolean}}
+ */
+export function poUzyciuPreparatu(bylo, limit) {
+  const uzycia = Math.max(0, Math.floor(Number(bylo) || 0)) + 1;
+  return { uzycia, koniec: limit > 0 && uzycia >= limit };
 }
 
 /**

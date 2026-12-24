@@ -139,7 +139,7 @@ export const dodajLiczby = (efekty = [], liczby = {}) =>
  * z niej korzysta. Inne postacie nie zapisują nic (mniej zapisów w świecie).
  */
 export function potrzebujePamieci(efekty = [], skrypty = []) {
-  return efekty.some(e => e?.rodzaj === "ulga" || WARUNKI_GDY[e?.gdy]?.pamiec || (LICZNIKI_ZDARZEN[e?.zaKazde] && !LICZNIKI_ZDARZEN[e.zaKazde].postac && !LICZNIKI_ZDARZEN[e.zaKazde].polozenie && !LICZNIKI_ZDARZEN[e.zaKazde].okno))
+  return efekty.some(e => e?.rodzaj === "ulga" || WARUNKI_GDY[e?.gdy]?.pamiec || LICZNIKI_ZDARZEN[e?.zaKazde]?.pamiec || (LICZNIKI_ZDARZEN[e?.zaKazde] && !LICZNIKI_ZDARZEN[e.zaKazde].postac && !LICZNIKI_ZDARZEN[e.zaKazde].polozenie && !LICZNIKI_ZDARZEN[e.zaKazde].okno))
     || skrypty.some(s => SKRYPTY_ATUTOW[s.skrypt]?.przygotowanie || SKRYPTY_ATUTOW[s.skrypt]?.pamiec);
 }
 

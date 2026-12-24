@@ -18,6 +18,7 @@ import { recepturyPodReka } from "../rules/obszary-zdolnosci.mjs";
 import { obszarWybuchu } from "./obszary-zdolnosci.mjs";
 import { bronRzutu, nakladaniePiromana, odchyleniePreparatu, KIERUNKI_K8, TRUDNOSC_RZUTU, PREMIA_WIECEJ_PROCHU, OBRAZENIA_AKADEMII } from "../rules/rzut.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { tatuazePostaci, aktywowaneTatuaze, zdarzeniaTatuazy } from "../rules/tatuaze.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -78,6 +79,9 @@ export async function uzyjPreparatu(aktor, atut, { koszt = "akcja", szybki = fal
     system: { efekty: [], stany: [], tury: cfg.tury, swiezy: false, zrodlo: `${aktor.name}: ${atut.name}`, klucz, aktywna: true,
       koniec: cfg.koniec, uzywajacy: liczacy, preparat }
   }]);
+  // Tatuaż Mazari aktywowany tym preparatem (Salamandra, Ropucha): pamięć walki (Wyostrzone Zmysły, rules/tatuaze.mjs).
+  const tatuaze = zdarzeniaTatuazy(aktywowaneTatuaze(tatuazePostaci(aktor.items), { preparat: atut.system.skrypt }));
+  if (tatuaze.length) await aktor.zapiszZdarzenia(tatuaze);
   const czas = cfg.tury > 0 ? F("EL.Efekt.ileTur", { ile: cfg.tury }) : L("EL.Efekt.bezLimitu");
   // Tatuaż Salamandry: przycisk „Nałóż” efektu oliwy na zaznaczonych (Marsz Ognia: przeciwnicy, obok których postać
   // przejdzie), a z Wybuchem przycisk „Połóż obszar” podstawowej Oliwy (walka/obszary-zdolnosci.mjs).

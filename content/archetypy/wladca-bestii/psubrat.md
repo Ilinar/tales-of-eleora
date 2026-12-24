@@ -19,11 +19,11 @@ efekty:
     nazwa: Rozszarpanie
     koszt: reakcja
     odPoziomu: 5
-  # Poziom 6 – Wystawienie: +2 kości do twojego Ataku na Unieruchomionego przeciwnika (zaznacza się samo).
+  # Poziom 6 – Wystawienie: +2 kości do twojego Ataku na przeciwnika Unieruchomionego przez psa (zaznacza się samo).
   - pula: atak
     wartosc: 2
     zawsze: false
-    gdy: celUnieruchomiony
+    gdy: celUnieruchomionyPrzezTowarzysza
     odPoziomu: 6
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
@@ -79,7 +79,7 @@ Po użyciu komendy Broń się przeciwnik, który atakuje twojego Psiego Towarzys
 
 Gdy atakujesz Przytrzymanego przeciwnika, otrzymujesz premię 2 kostek do trafienia.
 
-*W Foundry: okno ataku ma pozycję „Wystawienie” (+2 kości). Zaznacza się sama, gdy cel ma stan Unieruchomienie; system nie sprawdza, czy unieruchomił go pies.*
+*W Foundry: okno ataku ma pozycję „Wystawienie” (+2 kości). Zaznacza się sama, gdy cel ma stan Unieruchomienie nałożony przez twojego Zwierzęcego Towarzysza przyciskiem stanu na karcie jego ataku. Stan nałożony ręcznie z HUD-u żetonu się nie liczy: wtedy zaznacz pozycję sam.*
 
 ## Poziom 7 – Osaczenie
 
