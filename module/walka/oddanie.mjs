@@ -8,6 +8,7 @@
  */
 import { SYSTEM_ID } from "../config.mjs";
 import { aktywneOddanie, celeOddania, mozeOddacZa, przedOddaniem, celOddania } from "../rules/inicjatywa.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -55,7 +56,7 @@ async function wybierzCel(walka, uczestnik) {
     return null;
   }
   const opcje = cele.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
-  const id = await foundry.applications.api.DialogV2.prompt({
+  const id = await foundry.applications.api.DialogV2.prompt(oknoDialogu({
     window: { title: L("EL.Oddanie.tytul") },
     classes: ["eleora", "eleora-okno-testu"],
     position: { width: 380 },
@@ -63,7 +64,7 @@ async function wybierzCel(walka, uczestnik) {
       <div class="pola"><label>${esc(L("EL.Oddanie.po"))} <select name="cel">${opcje}</select></label></div></div>`,
     rejectClose: false,
     ok: { label: L("EL.Oddanie.ok"), icon: "fa-solid fa-forward", callback: (ev, przycisk) => przycisk.form.elements.cel.value }
-  });
+  }));
   return id ? walka.combatants.get(id) ?? null : null;
 }
 

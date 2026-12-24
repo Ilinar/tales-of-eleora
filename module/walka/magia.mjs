@@ -33,6 +33,7 @@ import { daneObszaruKarty } from "./obszary.mjs";
 import {
   efektyZaklecia, wierszeInkantacji, darmoweZWierszy, zachowujeKoncentracje, obnizkaPoziomu, poziomPoObnizce, obszarZaklecia
 } from "../rules/magia-zdolnosci.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
 
@@ -422,13 +423,13 @@ export async function okrzykZPozycji(aktor, z, { szybki = false, koszt = z.koszt
   if (!szybki && lista.length > 1) {
     const e = foundry.utils.escapeHTML;
     const opcje = lista.map(i => `<option value="${i.id}">${e(i.name)}</option>`).join("");
-    const id = await foundry.applications.api.DialogV2.wait({
+    const id = await foundry.applications.api.DialogV2.wait(oknoDialogu({
       window: { title: z.nazwa || game.i18n.localize("TYPES.Item.okrzyk") },
       content: `<label>${game.i18n.localize("EL.Okrzyk.wybierz")} <select name="okrzyk">${opcje}</select></label>`,
       buttons: [{ action: "ok", label: game.i18n.localize("EL.Okrzyk.rzuc"), default: true,
         callback: (ev, b) => b.form?.elements.okrzyk?.value ?? null }],
       rejectClose: false
-    });
+    }));
     if (!id) return null;
     item = aktor.items.get(id) ?? item;
   }

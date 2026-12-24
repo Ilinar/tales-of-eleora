@@ -10,6 +10,7 @@ import { SYSTEM_ID, PODROZ } from "../config.mjs";
 import { sposobyPodrozy, podsumowaniePodrozy } from "../rules/podroz.mjs";
 import { testAtrybutu } from "./testy.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -63,7 +64,7 @@ export async function podroz(aktor) {
     return { sposob, tempo, liczCiezar, ...podsumowaniePodrozy({ godziny, bezZmeczenia: sposob.bezZmeczenia, tempo, nadwyzka, liczCiezar }) };
   };
 
-  const w = await foundry.applications.api.DialogV2.prompt({
+  const w = await foundry.applications.api.DialogV2.prompt(oknoDialogu({
     window: { title: L("EL.Podroz.tytul") },
     classes: ["eleora", "eleora-okno-testu"],
     position: { width: 420 },
@@ -78,7 +79,7 @@ export async function podroz(aktor) {
       form.addEventListener("change", odswiez);
       odswiez();
     }
-  });
+  }));
   if (!w) return null;
 
   const tempo = L(`EL.Podroz.tempoNazwa.${w.tempo}`);

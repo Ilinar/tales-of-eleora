@@ -37,6 +37,7 @@ import { brakiPoziomow } from "../rules/tworzenie.mjs";
 import { sprawdzaczWymagan, opisBrakuPoziomu } from "../postac/wymagania.mjs";
 import { PREPARATY_DO_RZUTU } from "../rules/rzut.mjs";
 import { daneObszarow, regionObszaru, zaznaczZetonyObszaru, nalozZObszaru, przedluzObszar, usunObszar, polozZKarty } from "../walka/obszary.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -84,7 +85,7 @@ const sytuacjaPrzy = i => maSytuacje(i) ? (i.system.warunek || game.i18n.localiz
 
 export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
-    classes: ["eleora", "arkusz-postaci"],
+    classes: ["eleora", "themed", "theme-light", "arkusz-postaci"],
     position: { width: 860, height: 820 },
     window: { resizable: true },
     form: { submitOnChange: true },
@@ -693,8 +694,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const bron = gdzie === "bron" ? this.document.items.get(el.dataset.itemId) : null;
     const stan = bron ? bron.system.trucizna : this.document.system.dlonie?.[gdzie];
     if (!stan?.dawki) return;
-    const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: stan.nazwa || game.i18n.localize("EL.Trucizna.nazwa") },
-      content: `<p>${foundry.utils.escapeHTML(game.i18n.format("EL.Trucizna.zmyjPytanie", { nazwa: stan.nazwa, ile: stan.dawki }))}</p>`, rejectClose: false });
+    const ok = await foundry.applications.api.DialogV2.confirm(oknoDialogu({ window: { title: stan.nazwa || game.i18n.localize("EL.Trucizna.nazwa") },
+      content: `<p>${foundry.utils.escapeHTML(game.i18n.format("EL.Trucizna.zmyjPytanie", { nazwa: stan.nazwa, ile: stan.dawki }))}</p>`, rejectClose: false }));
     if (!ok) return;
     const pusty = { receptura: "", nazwa: "", dawki: 0 };
     if (bron) await bron.update({ "system.trucizna": pusty });
@@ -819,12 +820,12 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #itemUsun(ev, el) {
     const item = this.document.items.get(el.closest("[data-item-id]").dataset.itemId);
     if (!item) return;
-    const ok = await foundry.applications.api.DialogV2.confirm({
+    const ok = await foundry.applications.api.DialogV2.confirm(oknoDialogu({
       window: { title: game.i18n.localize("EL.Usun") },
       content: `<p>${game.i18n.format("EL.UsunPytanie", { nazwa: foundry.utils.escapeHTML(item.name) })}</p>`
         + (["archetyp", "typ"].includes(item.type) ? `<p class="wskazowka">${game.i18n.localize("EL.Archetyp.usunZdolnosci")}</p>` : "")
         + (["plemie", "stan"].includes(item.type) ? `<p class="wskazowka">${game.i18n.localize(`EL.Rozwoj.usunPoczatek.${item.type}`)}</p>` : "")
-    });
+    }));
     if (ok) await item.delete();
   }
 
@@ -970,13 +971,13 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     let umiejetnosc = d.umiejetnosc;
     if (!umiejetnosc) {
       const e = foundry.utils.escapeHTML;
-      umiejetnosc = await foundry.applications.api.DialogV2.prompt({
+      umiejetnosc = await foundry.applications.api.DialogV2.prompt(oknoDialogu({
         window: { title: `${item.name}: ${game.i18n.localize("EL.Rozwoj.wybierzUmiejetnosc")}` },
         content: `<p>${e(game.i18n.localize("EL.Rozwoj.podniesOpis"))}</p><select name="umiejetnosc">${d.opcje.map(k =>
           `<option value="${k}">${e(game.i18n.localize(UMIEJETNOSCI[k]?.etykieta ?? k))} (${aktor.system.umiejetnosci[k]?.poziom ?? 0})</option>`).join("")}</select>`,
         ok: { label: game.i18n.localize("EL.Rozwoj.podnies"), callback: (_, przycisk) => przycisk.form.elements.umiejetnosc.value },
         rejectClose: false
-      });
+      }));
       if (!umiejetnosc) return;
     }
     // Szybki podwójny klik: drugi czeka, aż skończy się pierwszy zapis, i nie podnosi drugi raz (zajęty poziom).
@@ -1064,10 +1065,10 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
         await a.update({ "system.zdrowie.fizyczne": 0, "system.zdrowie.obuchowe": 0, "system.zdrowie.magia": 0, "system.zatrucie.wartosc": 0 });
         return naCzat(game.i18n.format("EL.Czat.resetZdrowia", { nazwa: a.name }), { aktor: a });
       case "przywrocUstawienia": {
-        const ok = await foundry.applications.api.DialogV2.confirm({
+        const ok = await foundry.applications.api.DialogV2.confirm(oknoDialogu({
           window: { title: game.i18n.localize("EL.ModDomyslne.przywroc") },
           content: `<p>${game.i18n.localize("EL.ModDomyslne.przywrocPytanie")}</p>`
-        });
+        }));
         if (!ok) return;
         const pola = ramkiUstawien().flatMap(r => r.pola);
         return a.update(Object.fromEntries(pola.map(p => [`system.${p.pole}`, a.system.schema.getField(p.pole).getInitialValue({})])));

@@ -17,6 +17,7 @@ import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { recepturyPodReka } from "../rules/obszary-zdolnosci.mjs";
 import { obszarWybuchu } from "./obszary-zdolnosci.mjs";
 import { bronRzutu, nakladaniePiromana, odchyleniePreparatu, KIERUNKI_K8, TRUDNOSC_RZUTU, PREMIA_WIECEJ_PROCHU, OBRAZENIA_AKADEMII } from "../rules/rzut.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -32,12 +33,12 @@ function samTekst(html) {
 /** Okno wyboru receptury (gdy postać zna kilka pasujących). */
 export async function wybierzRecepture(atut, receptury) {
   const opcje = receptury.map(r => `<option value="${r.id}">${e(r.name)}</option>`).join("");
-  return foundry.applications.api.DialogV2.wait({
+  return foundry.applications.api.DialogV2.wait(oknoDialogu({
     window: { title: atut.name },
     content: `<label>${L("EL.Preparat.wybierz")} <select name="receptura">${opcje}</select></label>`,
     buttons: [{ action: "ok", label: L("EL.Zdolnosc.uzyj"), default: true, callback: (ev, przycisk) => przycisk.form?.elements.receptura?.value ?? null }],
     rejectClose: false
-  });
+  }));
 }
 
 /**
@@ -179,12 +180,12 @@ async function wyborPetardy(receptura, skrypty, { szybki = false } = {}) {
   const buttons = [{ action: "rzut", label: L("EL.Obszar.Mina.rzut"), default: true }];
   if (zaplon) buttons.push({ action: "mina", label: L("EL.Obszar.Mina.rzutMina") });
   if (mina) buttons.push({ action: "zostaw", label: L("EL.Obszar.Mina.zostaw") });
-  return foundry.applications.api.DialogV2.wait({
+  return foundry.applications.api.DialogV2.wait(oknoDialogu({
     window: { title: receptura.name },
     content: `<p>${e(L("EL.Obszar.Mina.wybor"))}</p>`,
     buttons,
     rejectClose: false
-  });
+  }));
 }
 
 /**

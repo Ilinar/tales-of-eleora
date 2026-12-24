@@ -145,7 +145,7 @@ function czasowyDoEdycji(czasowy, sciezka, nazwaPrzedmiotu) {
 
 export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
   static DEFAULT_OPTIONS = {
-    classes: ["eleora", "arkusz-przedmiotu"],
+    classes: ["eleora", "themed", "theme-light", "arkusz-przedmiotu"],
     position: { width: 520, height: "auto" },
     window: { resizable: true },
     form: { submitOnChange: true },

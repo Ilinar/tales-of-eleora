@@ -38,6 +38,7 @@ import {
 import { formatCeny } from "../rules/zakupy.mjs";
 import { brawuraPoZmianieLimitu } from "../rules/heroizm.mjs";
 import { ukryjWarianty, wariantyPustego, kosztGrupy, czyPusty } from "../rules/warianty.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -293,10 +294,10 @@ function zapiszWArchetypie(aktor, item, zmiany) {
   });
 }
 
-const zapytajOZamiane = (stare, item) => DialogV2.confirm({
+const zapytajOZamiane = (stare, item) => DialogV2.confirm(oknoDialogu({
   window: { title: L(`TYPES.Item.${item.type}`) }, rejectClose: false,
   content: `<p>${F("EL.Rozwoj.zastapic", { stare: foundry.utils.escapeHTML(stare.map(i => i.name).join(", ")), nowe: foundry.utils.escapeHTML(item.name) })}</p>`
-});
+}));
 
 /**
  * Gdy aktor ma już taki przedmiot: zapytaj, czy zastąpić. Tak → usuń stare; nie → usuń nowy.
@@ -547,10 +548,10 @@ async function zapytajOPoczatekAtutu(aktor, item) {
   const stan = p.bezUmiejetnosciStanu ? stanPostaci(aktor) : null;
   if (stan?.system.umiejetnosci.length) wiersze.push(F("EL.Poczatek.pytanie.umiejetnosciStanu", { lista: E(opisUmiejetnosci(stan.system.umiejetnosci)) }));
   if (!wiersze.length) return false;
-  return DialogV2.confirm({
+  return DialogV2.confirm(oknoDialogu({
     window: { title: item.name }, rejectClose: false,
     content: `<p>${L("EL.Poczatek.pytanie.wstep")}</p><ul>${wiersze.map(w => `<li>${w}</li>`).join("")}</ul>`
-  });
+  }));
 }
 
 /** Atut zmieniony w swoim oknie na karcie tworzonej postaci (np. własny atut z kreatora): cofnij stare skutki i nalicz nowe. */
@@ -694,7 +695,7 @@ async function zapytajOWybor(item, wybor) {
     return { nazwa: o.nazwa, img: doc?.img, opis: czysty(doc?.system.opis ?? o.opis) };
   }));
   if (!item.parent?.items.has(item.id)) return null;
-  return DialogV2.prompt({
+  return DialogV2.prompt(oknoDialogu({
     window: { title: `${item.name}: ${wybor.nazwa}` },
     classes: ["eleora", "eleora-okno-wyboru"],
     position: { width: 480 },
@@ -702,7 +703,7 @@ async function zapytajOWybor(item, wybor) {
     rejectClose: false,
     render: (ev, okno) => { oknaPoczatku.set(item.uuid, okno); },
     ok: { label: L("EL.Rozwoj.wybierz.ok"), icon: "fa-solid fa-check", callback: (ev, przycisk) => przycisk.form.elements.wybor.value }
-  });
+  }));
 }
 
 /** Wybrana cecha albo przedmiot na kartę. Zwraca false, gdy nic nie doszło (nie ma go w kompendium, plemię zniknęło). */
@@ -791,13 +792,13 @@ async function pytajOPoczatekStanu(aktor, item, zEkwipunkiem) {
     czesci.push(`<p><label><input type="checkbox" name="ekwipunek" ${zEkwipunkiem ? "checked" : ""}> ${
       F("EL.Rozwoj.ekwipunekStanu", { lista: E(bezZabranych(aktor, item).join(", ")) || "—", ...sakiewka })}</label></p>`);
   }
-  const odp = await DialogV2.confirm({
+  const odp = await DialogV2.confirm(oknoDialogu({
     window: { title: item.name }, content: czesci.join(""), rejectClose: false,
     render: (ev, okno) => { oknaPoczatku.set(item.uuid, okno); },
     yes: { callback: (ev, przycisk) => ({
       wybrana: przycisk.form.elements.umiejetnosc?.value ?? "", ekwipunek: !!przycisk.form.elements.ekwipunek?.checked
     }) }
-  });
+  }));
   // Inna osoba mogła w tym czasie dodać to samo: wybór umiejętności jest już wtedy wykorzystany.
   if (odp && aktor.items.has(item.id) && item.system.wyborPoziom === wyborPoziom) await zastosujStan(aktor, item, odp);
 }
@@ -918,7 +919,7 @@ const LISTA_Z_SZUKANIEM = 11;
  */
 export async function oknoListy({ tytul, lista, wlasny = false, etykietaWlasnego = "EL.Rozwoj.wybierz.wlasny" }) {
   const szukanie = lista.length >= LISTA_Z_SZUKANIEM;
-  return DialogV2.wait({
+  return DialogV2.wait(oknoDialogu({
     window: { title: tytul },
     classes: ["eleora", "eleora-okno-wyboru"],
     position: { width: 380 },
@@ -940,7 +941,7 @@ export async function oknoListy({ tytul, lista, wlasny = false, etykietaWlasnego
       const pole = okno.element.querySelector(".eleora-szukaj");
       pole?.addEventListener("input", () => filtrujListe(okno.element, pole.value));
     }
-  });
+  }));
 }
 
 /** Ukryj pozycje, które nie pasują do frazy. Zaznaczona jest zawsze widoczna; gdy nie ma żadnej, nie da się wybrać. */

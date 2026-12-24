@@ -11,7 +11,7 @@ const T = `systems/${SYSTEM_ID}/templates/actor`;
 
 export class ArkuszBestii extends ArkuszPostaci {
   static DEFAULT_OPTIONS = {
-    classes: ["eleora", "arkusz-postaci", "arkusz-bestii"],
+    classes: ["eleora", "themed", "theme-light", "arkusz-postaci", "arkusz-bestii"],
     position: { width: 640, height: 780 }
   };
 

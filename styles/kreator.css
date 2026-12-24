@@ -1,4 +1,4 @@
-/* Kreator postaci. Kolory bierze z arkusza postaci (klasa .arkusz-postaci w styles/eleora.css), tu jest sam układ. */
+/* Kreator postaci. Kolory i wspólne elementy bierze z styles/pergamin.css (okno ma klasę .eleora), tu jest sam układ. */
 .eleora.kreator-postaci .window-content {
   display: grid;
   grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 250px;

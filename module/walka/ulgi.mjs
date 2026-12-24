@@ -4,6 +4,7 @@
  * zapis w pamięci walki, żeby następne wiedziało, które to w turze i rundzie.
  */
 import { ulgiKosztu, zdarzeniaDzialania } from "../rules/ulgi.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -45,10 +46,10 @@ export async function wybierzKoszt(aktor, co, koszt, { szybki = false } = {}) {
     ...ulgi.map(u => ({ koszt: u.koszt, zrodlo: u.zrodlo, nazwa: nazwaUlgi(u), opis: opisUlgi(u), wybrana: u.auto }))];
   const content = `<p>${e(L("EL.Ulga.pytanie"))}</p>` + opcje.map((o, i) =>
     `<label class="ulga"><input type="radio" name="ulga" value="${i}"${o.wybrana ? " checked" : ""}> ${e(o.nazwa)}${o.opis ? ` <em>(${e(o.opis)})</em>` : ""}</label>`).join("<br>");
-  const nr = await foundry.applications.api.DialogV2.wait({
+  const nr = await foundry.applications.api.DialogV2.wait(oknoDialogu({
     window: { title: L("EL.Ulga.tytul") }, content, rejectClose: false,
     buttons: [{ action: "ok", label: L("EL.Zdolnosc.uzyj"), default: true, callback: (ev, b) => Number(b.form?.elements.ulga?.value ?? 0) }]
-  });
+  }));
   if (nr === null || nr === undefined) return null;
   const o = opcje[nr] ?? opcje[0];
   return { koszt: o.koszt, zrodlo: o.zrodlo };

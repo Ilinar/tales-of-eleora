@@ -22,6 +22,7 @@ import { siatkaSceny, prostokat } from "./polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonaj, zarejestruj, wykonajUMG } from "../czat/socket.mjs";
 import { hakiObszaru } from "./obszary-haki.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -147,7 +148,7 @@ async function oknoObszaru(dane) {
     : pole("metry", L(["stozek", "linia"].includes(cfg.ksztalt) ? "EL.Obszar.dlugosc" : "EL.Obszar.promien"), dane.metry);
   const content = `<p class="wskazowka">${e(L("EL.Obszar.jakKlasc"))}</p>${rozmiar}${pole("tury", L("EL.Obszar.tury"), dane.tury, 1)}`;
   const liczba = (v, d) => { const x = Number(v); return Number.isFinite(x) && x >= 0 ? x : d; };
-  return foundry.applications.api.DialogV2.wait({
+  return foundry.applications.api.DialogV2.wait(oknoDialogu({
     window: { title: dane.nazwa },
     content,
     buttons: [{
@@ -159,7 +160,7 @@ async function oknoObszaru(dane) {
       }
     }],
     rejectClose: false
-  });
+  }));
 }
 
 /**
@@ -388,12 +389,12 @@ export const regionObszaru = id => canvas?.scene?.regions.get(id) ?? null;
 /** Okno wyboru rodzaju i kładzenie obszaru z karty postaci (bez efektu do nałożenia). */
 export async function polozZKarty(aktor) {
   const opcje = Object.entries(OBSZARY).map(([k, c]) => `<option value="${k}">${e(L(c.etykieta))}</option>`).join("");
-  const rodzaj = await foundry.applications.api.DialogV2.wait({
+  const rodzaj = await foundry.applications.api.DialogV2.wait(oknoDialogu({
     window: { title: L("EL.Obszar.nowy") },
     content: `<div class="form-group"><label>${e(L("EL.Obszar.rodzaj"))}</label><select name="rodzaj">${opcje}</select></div>`,
     buttons: [{ action: "ok", label: L("EL.Obszar.dalej"), default: true, callback: (ev, przycisk) => przycisk.form?.elements.rodzaj?.value ?? null }],
     rejectClose: false
-  });
+  }));
   if (!rodzaj) return null;
   return polozObszar(aktor, { rodzaj, zrodlo: aktor?.name ?? "" });
 }
@@ -458,9 +459,9 @@ export function podepnijObszar(message, html) {
   b.addEventListener("click", async ev => {
     ev.preventDefault();
     if (message.getFlag(SYSTEM_ID, FLAGA_POLOZONO)) {
-      const dalej = await foundry.applications.api.DialogV2.confirm({
+      const dalej = await foundry.applications.api.DialogV2.confirm(oknoDialogu({
         window: { title: L("EL.Obszar.ponownieTytul") }, content: `<p>${e(L("EL.Obszar.ponownieTresc"))}</p>`, rejectClose: false
-      });
+      }));
       if (!dalej) return;
     }
     b.disabled = true;

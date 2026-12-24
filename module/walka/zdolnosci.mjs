@@ -27,6 +27,7 @@ import { zdarzeniaDzialania } from "../rules/ulgi.mjs";
 import { wskazaneNieObok } from "./polozenie.mjs";
 import { uzyjZdolnosciObszaru } from "./obszary-okrzyki.mjs";
 import { czyZdolnoscZObszarem, zdolnoscZObszarem, przedAtakiemZObszarem } from "./obszary-zdolnosci.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 let podstawowe = [];
 
@@ -62,9 +63,9 @@ async function zapytaj(z, { wyborRodzaju, bronie, bezBroni = true }) {
     ? [{ action: "akcja", label: L("EL.Zdolnosc.rodzaj.akcja"), default: true, callback: odczytaj("akcja") },
       { action: "reakcja", label: L("EL.Zdolnosc.rodzaj.reakcja"), callback: odczytaj("reakcja") }]
     : [{ action: "ok", label: L("EL.Zdolnosc.uzyj"), default: true, callback: odczytaj(z.koszt.rodzaj) }];
-  return foundry.applications.api.DialogV2.wait({
+  return foundry.applications.api.DialogV2.wait(oknoDialogu({
     window: { title: z.nazwa }, content: `${tekst}${select}`, buttons, rejectClose: false
-  });
+  }));
 }
 
 /**
@@ -377,11 +378,11 @@ async function pogon(aktor, z, rodzaj, { szybki = false } = {}) {
   if (!test) return null;
   if (rodzaj === "akcja") await aktor.uzyjAkcji();
   else if (rodzaj === "reakcja") await aktor.uzyjReakcji();
-  const atak = szybki || await foundry.applications.api.DialogV2.confirm({
+  const atak = szybki || await foundry.applications.api.DialogV2.confirm(oknoDialogu({
     window: { title: z.nazwa }, modal: false, rejectClose: false,
     content: `<p>${game.i18n.format("EL.Pogon.ruch", { ile: test.ocena?.sukcesy ?? 0 })}</p>`,
     yes: { label: game.i18n.localize("EL.Pogon.atak") }, no: { label: game.i18n.localize("EL.Pogon.bezAtaku") }
-  });
+  }));
   if (!atak) return test;
   return uzyjZdolnosci(aktor, pozycjaAtakuPogoni(z), { szybki });
 }

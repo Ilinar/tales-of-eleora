@@ -36,7 +36,7 @@ const GRUPY_ATUTOW = { cechy: "pozytywna", zdolnosci: "bojowa", negatywne: "nega
 
 export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
-    classes: ["eleora", "arkusz-postaci", "kreator-postaci"],
+    classes: ["eleora", "themed", "theme-light", "arkusz-postaci", "kreator-postaci"],
     position: { width: 960, height: 720 },
     window: { resizable: true, icon: "fa-solid fa-hat-wizard" },
     sheetConfig: false, ownershipConfig: false, canImport: false,

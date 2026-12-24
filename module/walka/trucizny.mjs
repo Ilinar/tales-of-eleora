@@ -10,6 +10,7 @@ import {
   DAWKI_BUTELKI, nalozTrucizne, zuzyjDawki, dawkiAktywowane, zuzycieDawek, dawkaJadu, wstrzasTrucizn, zrodlaTrucizny,
   zdarzenieTrucizny, zdarzenieWstrzasu, ZDARZENIE_AKTYWACJI, OBRAZENIA_WSTRZASU, ZATRUCIE_DO_KRWIOBIEGU
 } from "../rules/trucizny.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -42,7 +43,7 @@ export async function truciznaNaBron(aktor, receptura, { koszt = "akcja", szybki
   let wybor = { gdzie: miejsca[0].klucz, dawki: DAWKI_BUTELKI };
   if (!szybki) {
     const opis = m => m.stan?.dawki > 0 ? `${m.nazwa} (${m.stan.nazwa}: ${m.stan.dawki})` : m.nazwa;
-    wybor = await foundry.applications.api.DialogV2.wait({
+    wybor = await foundry.applications.api.DialogV2.wait(oknoDialogu({
       window: { title: `${zrodlo || L("EL.Trucizna.nalozNaBron")}: ${receptura.name}` },
       content: `<label>${L("EL.Trucizna.gdzie")} <select name="gdzie">${miejsca.map(m => `<option value="${m.klucz}">${e(opis(m))}</option>`).join("")}</select></label>`
         + `<label>${L("EL.Trucizna.dawki")} <input type="number" name="dawki" value="${DAWKI_BUTELKI}" min="1" max="99" step="1"></label>`
@@ -50,7 +51,7 @@ export async function truciznaNaBron(aktor, receptura, { koszt = "akcja", szybki
       buttons: [{ action: "ok", label: L("EL.Trucizna.naloz"), default: true,
         callback: (ev, przycisk) => ({ gdzie: przycisk.form?.elements.gdzie?.value ?? "", dawki: Number(przycisk.form?.elements.dawki?.value) || 0 }) }],
       rejectClose: false
-    });
+    }));
     if (!wybor?.gdzie || !(wybor.dawki > 0)) return null;
   }
   const t = { receptura: receptura.id, nazwa: receptura.name };

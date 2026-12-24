@@ -18,6 +18,7 @@ import { celeTreningu } from "../rules/trening.mjs";
 import { poziomyStartowe, FLAGA_TRENINGI } from "../rules/rozwoj.mjs";
 import { przeprowadzTest, wierszeTestu } from "./testy.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -46,14 +47,14 @@ function poAkcji(aktor, akcja, liczy) {
 async function oknoAkcji({ tytul, opis, pola = "", ok, ikona }) {
   const content = `<div class="eleora-test eleora-okno-czasu"><p class="uwaga">${esc(opis)}</p><div class="pola">${pola}
     <label data-tooltip="${esc(L("EL.Okno.liczOpis"))}">${esc(L("EL.Okno.licz"))} <input type="checkbox" name="liczy" checked></label></div></div>`;
-  return foundry.applications.api.DialogV2.prompt({
+  return foundry.applications.api.DialogV2.prompt(oknoDialogu({
     window: { title: tytul },
     classes: ["eleora", "eleora-okno-testu"],
     position: { width: 420 },
     content,
     rejectClose: false,
     ok: { label: ok, icon: ikona, callback: (ev, przycisk) => new foundry.applications.ux.FormDataExtended(przycisk.form).object }
-  });
+  }));
 }
 
 /** Relacje: +1 Kość Heroizmu i wpis w czacie. Ponad limit Kości z Woli tylko ostrzega (Kość zostaje dopisana). */
@@ -103,14 +104,14 @@ const wierszKary = etykieta => ({ etykieta, wartosc: KARA_CECHY, aktywne: true }
 
 /** Okno wyboru bez „Licz jako akcję Okna” (drugi krok Pracy). */
 async function oknoWyboru({ tytul, opis, pola, ok, ikona }) {
-  return foundry.applications.api.DialogV2.prompt({
+  return foundry.applications.api.DialogV2.prompt(oknoDialogu({
     window: { title: tytul },
     classes: ["eleora", "eleora-okno-testu"],
     position: { width: 420 },
     content: `<div class="eleora-test eleora-okno-czasu">${opis ? `<p class="uwaga">${esc(opis)}</p>` : ""}<div class="pola">${pola}</div></div>`,
     rejectClose: false,
     ok: { label: ok, icon: ikona, callback: (ev, przycisk) => new foundry.applications.ux.FormDataExtended(przycisk.form).object }
-  });
+  }));
 }
 
 const opcjeListy = (klucze, etykieta) => klucze.map(k => `<option value="${k}">${esc(etykieta(k))}</option>`).join("");

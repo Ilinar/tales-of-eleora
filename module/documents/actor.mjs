@@ -17,6 +17,7 @@ import { poZaslonie } from "../rules/skrypty.mjs";
 import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
 import { metryZJednostekSceny } from "../rules/polozenie.mjs";
 import { zapisZmian, odwrocenie, cofnijCelowanie, opisCofniecia } from "../rules/cofanie.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -592,13 +593,13 @@ export class EleoraActor extends Actor {
       ? `<select name="cel">${zetony.map((t, i) => `<option value="${i}">${e(t.name)}</option>`).join("")}</select>`
       : zetony.map((t, i) => `<label><input type="checkbox" name="cel${i}"${i < maks ? " checked" : ""}> ${e(t.name)}</label>`).join("<br>");
     const opis = jeden ? game.i18n.localize("EL.Celowanie.wybierzCelOpis") : game.i18n.format("EL.Celowanie.wybierzCeleOpis", { ile: maks });
-    const wybrane = await foundry.applications.api.DialogV2.prompt({
+    const wybrane = await foundry.applications.api.DialogV2.prompt(oknoDialogu({
       window: { title: game.i18n.localize("EL.Celowanie.wybierzCel") },
       content: `<p>${opis}</p>${pola}`,
       ok: { label: game.i18n.localize("EL.Celowanie.celuj"), callback: (ev, przycisk) => jeden ? [Number(przycisk.form.elements.cel.value)]
         : zetony.map((_, i) => i).filter(i => przycisk.form.elements[`cel${i}`].checked) },
       rejectClose: false
-    });
+    }));
     if (!wybrane?.length) return null;
     if (wybrane.length > maks) ui.notifications.warn(game.i18n.format("EL.Celowanie.zaDuzoCelow", { ile: maks }));
     return wybrane.slice(0, maks).map(i => cel(zetony[i]));

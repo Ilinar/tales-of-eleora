@@ -18,6 +18,7 @@ import { puleAtrybutow } from "../rules/atuty.mjs";
 import { kartaZdolnosci } from "./zdolnosci.mjs";
 import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -32,12 +33,12 @@ export function towarzyszePostaci(aktor) {
 async function wybierzTowarzysza(towarzysze, nazwa) {
   if (towarzysze.length < 2) return towarzysze[0] ?? null;
   const opcje = towarzysze.map(t => `<option value="${t.uuid}">${e(t.name)}</option>`).join("");
-  const uuid = await foundry.applications.api.DialogV2.wait({
+  const uuid = await foundry.applications.api.DialogV2.wait(oknoDialogu({
     window: { title: nazwa },
     content: `<label>${L("EL.Towarzysz.ktory")} <select name="towarzysz">${opcje}</select></label>`,
     buttons: [{ action: "ok", label: L("EL.Zdolnosc.uzyj"), default: true, callback: (ev, b) => b.form.elements.towarzysz.value }],
     rejectClose: false
-  });
+  }));
   return towarzysze.find(t => t.uuid === uuid) ?? null;
 }
 

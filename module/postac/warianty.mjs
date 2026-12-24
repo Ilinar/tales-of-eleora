@@ -11,6 +11,7 @@ import { listaWyboru, oknoListy, infoNaLiscie, WLASNY_WPIS } from "./rozwoj.mjs"
 import {
   wariantyZListy, nazwaZDopiskiem, nazwaWlasnegoWariantu, tekstWariantu, kosztWlasnego, opisWlasnegoWariantu
 } from "../rules/warianty.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -91,13 +92,13 @@ async function wybierzWariant(item, przedrostek, opcje) {
 
 /** Okno z jednym polem tekstowym; null po zamknięciu. */
 async function zapytajOTekst(tytul, pytanie) {
-  const wynik = await DialogV2.prompt({
+  const wynik = await DialogV2.prompt(oknoDialogu({
     window: { title: tytul },
     classes: ["eleora"],
     position: { width: 380 },
     content: `<label class="eleora-pytanie">${foundry.utils.escapeHTML(pytanie)}<input type="text" name="tekst" autofocus></label>`,
     rejectClose: false,
     ok: { label: L("EL.Warianty.ok"), icon: "fa-solid fa-check", callback: (ev, przycisk) => przycisk.form.elements.tekst.value }
-  });
+  }));
   return wynik ?? null;
 }

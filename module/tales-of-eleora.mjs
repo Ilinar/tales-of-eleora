@@ -18,6 +18,7 @@ import { ArkuszPrzedmiotu } from "./apps/arkusz-przedmiotu.mjs";
 import { EleoraCombat, licznikiWTrackerze, zarejestrujHookiWalki } from "./walka/walka.mjs";
 import { FORMULY_INICJATYWY, MIEJSCA_INICJATYWY } from "./rules/inicjatywa.mjs";
 import { inicjujSocket } from "./czat/socket.mjs";
+import { zarejestrujWyglad } from "./wyglad.mjs";
 import { zarejestrujKarty, podepnijKarte } from "./czat/karty.mjs";
 import { zarejestrujCofanie } from "./czat/cofanie.mjs";
 import { zarejestrujMenuSporu } from "./czat/menu-sporu.mjs";
@@ -170,6 +171,7 @@ Hooks.once("init", () => {
     `systems/${SYSTEM_ID}/templates/czat/cechy-broni.hbs`
   ]);
 
+  zarejestrujWyglad();
   zarejestrujKarty();
   zarejestrujCofanie();
   zarejestrujMenuSporu();

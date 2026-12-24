@@ -6,6 +6,7 @@ import { SYSTEM_ID } from "../config.mjs";
 import { sumaPuli } from "../rules/pule.mjs";
 import { trudnoscZaklecia } from "../rules/magia.mjs";
 import { policzWiersz, jedenZGrupy, testNiepotrzebny } from "../rules/atuty.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const zeZnakiem = v => `${v < 0 ? "−" : "+"}${Math.abs(v)}`;
 
@@ -67,7 +68,7 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
     };
   };
 
-  return DialogV2.prompt({
+  return DialogV2.prompt(oknoDialogu({
     window: { title: tytul },
     classes: ["eleora", "eleora-okno-testu"],
     position: { width: 380 },
@@ -103,7 +104,7 @@ export async function oknoTestu({ tytul, wiersze, trudnosc = true, domyslnaTrudn
         if (pole) pole.value = trudnoscZaklecia(wzmocnienia, Number(ev.target.value) || 0);
       });
     }
-  });
+  }));
 }
 
 /** Wynik „bez okna” (Shift+klik): wszystkie źródła jak są. */

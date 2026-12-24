@@ -22,6 +22,7 @@ import {
 } from "../rules/arkana.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -65,12 +66,12 @@ async function formulaDlaSlowa(aktor, szybki) {
   if (!formuly.length) { ui.notifications.warn(L("EL.Arkana.brakFormuly")); return null; }
   if (formuly.length === 1 || szybki) return formuly[0];
   const opcje = formuly.map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join("");
-  const id = await foundry.applications.api.DialogV2.wait({
+  const id = await foundry.applications.api.DialogV2.wait(oknoDialogu({
     window: { title: L("EL.Arkana.wybierzFormule") },
     content: `<label>${esc(L("TYPES.Item.formula"))} <select name="formula">${opcje}</select></label>`,
     buttons: [{ action: "ok", label: L("EL.Arkana.zacznij"), default: true, callback: (ev, b) => b.form?.elements.formula?.value ?? null }],
     rejectClose: false
-  });
+  }));
   return id ? aktor.items.get(id) ?? null : null;
 }
 

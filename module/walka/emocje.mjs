@@ -28,6 +28,7 @@ import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { kompendium } from "../kompendia.mjs";
 import { wykonaj, zarejestruj, uprawniony } from "../czat/socket.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -197,12 +198,12 @@ export async function inkantujPiesn(aktor, item, { szybki = false, koszt = "akcj
 async function wybierzEmanacje(aktor, lista) {
   if (lista.length === 1) return lista[0];
   const opcje = lista.map(i => `<option value="${i.id}">${esc(i.name)} (${esc(nazwaEmocji(i.system.emocja))}, ${esc(L("EL.Zaklecie.poziom"))} ${i.system.poziom})</option>`).join("");
-  const id = await foundry.applications.api.DialogV2.wait({
+  const id = await foundry.applications.api.DialogV2.wait(oknoDialogu({
     window: { title: L("EL.Emocje.wybierzEmanacje") },
     content: `<label>${esc(L("TYPES.Item.emanacja"))} <select name="emanacja">${opcje}</select></label>`,
     buttons: [{ action: "ok", label: L("EL.Emocje.wyladowanie"), default: true, callback: (ev, b) => b.form?.elements.emanacja?.value ?? null }],
     rejectClose: false
-  });
+  }));
   return id ? aktor.items.get(id) ?? null : null;
 }
 
@@ -220,9 +221,9 @@ export async function wyladowanieMocy(aktor, { szybki = false, koszt = "akcja" }
   const pasujace = emanacje.filter(i => pasujeEmanacja(m.emocje, daneEmanacji(i)));
   if (!pasujace.length) {
     // „Gdy do poziomu skupionej mocy nie ma dopasowanej żadnej Emanacji … następuje Wybuch Mocy.”
-    const ok = await foundry.applications.api.DialogV2.confirm({
+    const ok = await foundry.applications.api.DialogV2.confirm(oknoDialogu({
       window: { title: L("EL.Emocje.wyladowanie") }, content: `<p>${esc(L("EL.Emocje.brakEmanacji"))}</p>`, rejectClose: false
-    });
+    }));
     if (!ok) return null;
     await aktor.update(kosztInkantacji(aktor.system, koszt));
     await zerwijZaklecie(aktor, "brakEmanacji", { forma: "emocje" });
@@ -286,13 +287,13 @@ async function wybierzEmocje(aktor, { tytul, limit = 0 }) {
   if (!skupione.length) { ui.notifications.warn(L("EL.Emocje.brakMocy")); return null; }
   const opcje = skupione.map(k => `<option value="${k}">${esc(nazwaEmocji(k))} (${m[k]})</option>`).join("");
   const ile = limit ? `<label>${esc(F("EL.Emocje.ilePunktow", { limit }))} <input type="number" name="ile" min="1" max="${limit}" value="${limit}"></label>` : "";
-  return foundry.applications.api.DialogV2.wait({
+  return foundry.applications.api.DialogV2.wait(oknoDialogu({
     window: { title: tytul },
     content: `<label>${esc(L("EL.Emocje.emocja"))} <select name="emocja">${opcje}</select></label>${ile}`,
     buttons: [{ action: "ok", label: tytul, default: true,
       callback: (ev, b) => ({ emocja: b.form?.elements.emocja?.value, ile: Number(b.form?.elements.ile?.value) || 0 }) }],
     rejectClose: false
-  });
+  }));
 }
 
 /**
@@ -370,14 +371,14 @@ export async function wybuchReczny(aktor) {
   const m = mocEmocji(aktor.system.magia?.emocje);
   const najwieksza = EMOCJE_PODSTAWOWE.reduce((a, k) => (m[k] > m[a] ? k : a), EMOCJE_PODSTAWOWE[0]);
   const opcje = EMOCJE_PODSTAWOWE.map(k => `<option value="${k}"${k === najwieksza ? " selected" : ""}>${esc(nazwaEmocji(k))}</option>`).join("");
-  const wybor = await foundry.applications.api.DialogV2.wait({
+  const wybor = await foundry.applications.api.DialogV2.wait(oknoDialogu({
     window: { title: L("EL.Emocje.wybuch") },
     content: `<label>${esc(L("EL.Emocje.emocja"))} <select name="emocja">${opcje}</select></label>`
       + `<label>${esc(L("EL.Emocje.skumulowanaMoc"))} <input type="number" name="moc" min="0" value="${m[najwieksza]}"></label>`,
     buttons: [{ action: "ok", label: L("EL.Emocje.rzucWybuch"), default: true,
       callback: (ev, b) => ({ emocja: b.form?.elements.emocja?.value, moc: Number(b.form?.elements.moc?.value) || 0 }) }],
     rejectClose: false
-  });
+  }));
   if (!wybor?.emocja) return null;
   return rzutWybuchu(aktor, wybor.emocja, wybor.moc);
 }

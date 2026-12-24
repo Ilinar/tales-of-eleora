@@ -18,6 +18,7 @@ import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../cz
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { pozycjeWybuchu, nakladanieStref, obrazeniaPozycji, kluczWybuchu, PREMIA_MINY, STREFA_PREMII_MINY } from "../rules/wybuch.mjs";
 import { PENETRACJA_PELNEJ_MOCY, OBRAZENIA_AKADEMII } from "../rules/rzut.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -204,12 +205,12 @@ export async function wybuchMiny(region, { tytul = "" } = {}) {
 /** Okno wyboru Miny, gdy postać ma kilka na scenie. */
 async function wybierzMine(miny, tytul) {
   const opcje = miny.map((r, i) => `<option value="${r.id}">${i + 1}. ${e(r.name)}</option>`).join("");
-  return foundry.applications.api.DialogV2.wait({
+  return foundry.applications.api.DialogV2.wait(oknoDialogu({
     window: { title: tytul },
     content: `<div class="form-group"><label>${e(L("EL.Obszar.Mina.wybierz"))}</label><select name="mina">${opcje}</select></div>`,
     buttons: [{ action: "ok", label: L("EL.Obszar.Mina.odpal"), default: true, callback: (ev, przycisk) => przycisk.form?.elements.mina?.value ?? null }],
     rejectClose: false
-  });
+  }));
 }
 
 /**
