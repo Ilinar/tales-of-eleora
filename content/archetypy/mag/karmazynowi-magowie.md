@@ -2,6 +2,46 @@
 typ: typ
 nazwa: Karmazynowi Magowie
 archetyp: Mag
+efekty:
+  # Poziom 2 – Chwytanie: +3 kości do Inkantacji Alokacji Na Kogoś.
+  - pula: magia
+    wartosc: 3
+    forma: arkana
+    zaklecie: Na Kogoś
+    odPoziomu: 2
+  # Poziom 4 – Uczucie Siły: +1 kość do Inkantacji za każdego Unieruchomionego przez postać przeciwnika (liczbę wpisuje gracz).
+  - pula: magia
+    wartosc: 1
+    zaKazde: Unieruchomiony przez ciebie przeciwnik
+    forma: arkana
+    odPoziomu: 4
+  # Poziom 5 – Pełna Kontrola: Wolne Słowa Kontroli nie zmniejszają Koncentracji.
+  - inkantacja: bezKoncentracji
+    forma: arkana
+    grupa: slowa-kontroli
+    odPoziomu: 5
+  # Poziom 7 – Napięcie: +3 kości do Wolnych Słów Kontroli po Przygotowaniu (pozycja do zaznaczenia).
+  - pula: magia
+    wartosc: 3
+    zawsze: false
+    forma: arkana
+    grupa: slowa-kontroli
+    odPoziomu: 7
+  # Poziom 10 – Arcypętanie: Projekcje Pętające i Słowa Kontroli mają Poziom niższy o 1 (najniżej 1).
+  - inkantacja: poziom
+    wartosc: 1
+    forma: arkana
+    grupa: projekcje-petajace
+    odPoziomu: 10
+  - inkantacja: poziom
+    wartosc: 1
+    forma: arkana
+    grupa: slowa-kontroli
+    odPoziomu: 10
+przedmioty:
+  # Poziom 3 – Formuła Pętająca.
+  - przedmioty: [Formuła Pętająca]
+    odPoziomu: 3
 ---
 Należący do prywatnej służby Casmira magowie ci specjalizują się w zaklęciach pętających.
 
@@ -9,9 +49,13 @@ Należący do prywatnej służby Casmira magowie ci specjalizują się w zaklęc
 
 Adepci Karmazynowego Bractwa otrzymują dostęp do tylko im znanych projekcji opracowanych z myślą o pętaniu przeciwników. Masz dostęp do Projekcji Pętających i Wolnych Słów Kontroli.
 
+*W Foundry: słowa, których postać się uczy, przeciągnij na kartę z kompendium „Arkana” (foldery „Projekcje Pętające” i „Słowa Kontroli”). System nie sprawdza, kto może się ich uczyć.*
+
 ## Poziom 2 – Chwytanie
 
 Karmazynowi Magowie otrzymują premię 3 kości do testów Alokacji – Na Kogoś.
+
+*W Foundry: okno Inkantacji Słowa Na Kogoś samo dolicza 3 kości (pozycja „Chwytanie”).*
 
 ## Poziom 3 – Formuła Pętająca
 
@@ -25,30 +69,46 @@ Formułę kończy utrata przytomności lub Wyzwolenie się ostatniego Unieruchom
 
 > **Projekcja > Alokacja > Intencja (+) > Zamknięcie**
 
+*W Foundry: postać dostaje Formułę Pętającą z kompendium „Arkana”, gdy osiągnie ten poziom. Tego, czy projekcją jest Łańcuch albo Pole Łańcuchów, i powtórzonych Intencji system nie sprawdza. Gdy ostatni Unieruchomiony się wyzwoli albo stracisz przytomność, kliknij „Zerwij” przy formule.*
+
 ## Poziom 4 – Uczucie Siły
 
 Otrzymujesz jedną kostkę do Inkantacji za każdego Unieruchomionego przez ciebie przeciwnika.
+
+*W Foundry: okno Inkantacji Słowa Mocy ma pozycję „Uczucie Siły” z polem na liczbę. Wpisz w nim, ilu przeciwników Unieruchomiłeś, a okno doda tyle kości.*
 
 ## Poziom 5 – Pełna Kontrola
 
 Twoje Wolne Słowa Kontroli nie zmniejszają twojej Koncentracji.
 
+*W Foundry: przy Inkantacji Słowa Kontroli okno zaznacza pozycję „Pełna Kontrola”: zaklęcie trwa, a Koncentracja nie spada.*
+
 ## Poziom 6 – Zaciskające się więzy
 
 Każdy przeciwnik Unieruchomiony twoim Łańcuchem otrzymuje 1 punkt nieuniknionych obrażeń Ogłuszających za każdy poziom Unieruchomienia za każdym razem, gdy używa reakcji Wyzwolenia.
+
+*W Foundry: system tego nie liczy. Gdy przeciwnik spróbuje się wyzwolić z twojego Łańcucha, odejmij mu obrażenia sam (w systemie obrażenia Ogłuszające nazywają się Obuchowe).*
 
 ## Poziom 7 – Napięcie
 
 Gdy używasz akcji Przygotowania, otrzymujesz premię 3 kostek do inkantacji Wolnych Słów Kontroli.
 
+*W Foundry: okno Inkantacji Słowa Kontroli ma pozycję „Napięcie” (+3 kości). Zaznacz ją po Przygotowaniu.*
+
 ## Poziom 8 – Pewny Chwyt
 
 Twoje inkantacje Na Kogoś są traktowane jako ataki z Zaskoczenia.
+
+*W Foundry: system tego nie liczy. Przed Inkantacją Na Kogoś połóż celowi stan Zaskoczenie z HUD-u żetonu, żeby bronił się jak Zaskoczony, a po teście go zdejmij.*
 
 ## Poziom 9 – Swoboda Działania
 
 Pierwsze Wolne Słowo Kontroli w turze możesz inkantować bez wykorzystywania akcji.
 
+*W Foundry: system tego nie liczy. Po pierwszym Słowie Kontroli w turze oddaj sobie Akcję na karcie (pole Akcje w zakładce Bitwa).*
+
 ## Poziom 10 – Arcypętanie
 
 Poziom twoich słów Pętających i słów Kontroli spada o 1 – nie może spać poniżej 1.
+
+*W Foundry: okno Inkantacji Projekcji Pętającej i Słowa Kontroli pokazuje poziom niższy o 1 (najniżej 1) i od niego liczy Trudność oraz koszt Wzmocnienia.*

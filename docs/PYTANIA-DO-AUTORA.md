@@ -478,6 +478,10 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     też Reakcję? Czy „poprzednia tura” Maga Bojowego to ostatnia tura postaci? Literówki: „Poprawna Składania”,
     „Wzmocniona Przemiany”. Przyjęte: opis; Reakcja zużyta, MG może oddać; tak, opis; system zrywa formułę, opis;
     tylko zdolności „po Przygotowaniu”; tak.
+75. **Typy Maga**: Odrzucenie (Granatowi 7) mówi o „reakcji Pchnięcia”, a Pchnięcie jest akcją Inkantacji. Dotyk Róży:
+    czy Alokacja „Na Dotyk” to „Na Dłoń”? Potężne Uderzenie (Zieloni 8): „Przywalenie” to Walnięcie czy
+    Przyciśnięcie? Czy Iluzoryczny Cios po Przygotowaniu (Natarcie Iluzji) zużywa Reakcję? Literówka: „nie może spać
+    poniżej 1” (Arcypętanie). Przyjęte: opis; Na Dłoń; opis; tak.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

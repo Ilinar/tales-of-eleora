@@ -3,10 +3,30 @@ typ: typ
 nazwa: Szarzy Magowie
 archetyp: Mag
 efekty:
+  # Poziom 4 – Szkoła Iluzji: Zaklęcia Iluzji mają Poziom niższy o 1 (najniżej 1).
   - inkantacja: poziom
     wartosc: 1
     rodzajZaklecia: iluzji
     odPoziomu: 4
+  # Poziom 8 – Potężne Widmo: +3 kości do Inkantacji Projekcji Iluzji.
+  - pula: magia
+    wartosc: 3
+    forma: arkana
+    grupa: projekcje-iluzji
+    odPoziomu: 8
+# Poziom 5 – Iluzoryczny Cios: przycisk „Nałóż” zadaje tyle obrażeń Ogłuszających (w systemie Obuchowe), ile przebić
+# wpisze gracz.
+czasowy:
+  - odPoziomu: 5
+    nazwa: Iluzoryczny Cios
+    obrazenia:
+      - typ: obuchowe
+        wartosc: 1
+        rosnie: true
+przedmioty:
+  # Poziom 1 – Pusta Formuła.
+  - przedmioty: [Pusta Formuła]
+    odPoziomu: 1
 ---
 Magowie Mgły, zwani też Szalonymi, to niewielkie bractwo magów specjalizujących się w magii Iluzji; swoją siedzibę mają wysoko w górach Kharmoru.
 
@@ -16,14 +36,20 @@ Wśród Magów Mgły wciąż trwa debata, czy Pustą Formułę można nazwać Fo
 
 > **Projekcja > Alokacja**
 
+*W Foundry: postać dostaje Pustą Formułę z kompendium „Arkana”, gdy osiągnie ten poziom.*
+
 ## Poziom 2 – Podtrzymanie Złudzeń
 
 Możesz użyć Wolnego Słowa – Podtrzymanie w ramach reakcji na początku swojej tury, aby podtrzymać wszystkie swoje aktywne Iluzje rzucone w ramach Pustej Formuły.
+
+*W Foundry: na początku tury inkantuj Podtrzymanie przyciskiem R w sekcji Arkana. Które Iluzje trwają, system nie śledzi.*
 
 ## Poziom 3 – Przerażające Wizje
 
 > **Przerażające Wizje** (reakcja)
 > Tej reakcji możesz użyć na końcu swojej tury, gdy co najmniej jeden przeciwnik znajduje się w obszarze twojego Zaklęcia Iluzji. Wybrany przeciwnik musi natychmiast wykonać reakcję Ucieczki.
+
+*W Foundry: „Przerażające Wizje” są na liście reakcji: zużywają Reakcję i piszą w czacie. Reakcję Ucieczki wykonuje przeciwnik, a pilnuje tego MG. Tego, kto stoi w obszarze Iluzji, system nie sprawdza.*
 
 ## Poziom 4 – Szkoła Iluzji
 
@@ -36,22 +62,34 @@ Zaklęcia Iluzji mają dla ciebie o 1 niższy Poziom.
 > **Iluzoryczny Cios** (reakcja)
 > Tej reakcji możesz użyć na początku swojej tury, gdy co najmniej jeden przeciwnik znajduje się w obszarze twojego Zaklęcia Iluzji (bądź w przypadku iluzji Żywej Postaci z nią sąsiaduje). Wykonaj test Magii przeciw podwójnej Intuicji wszystkich przeciwników – twoje przebicia to zadane w ten sposób obrażenia Ogłuszające.
 
+*W Foundry: „Iluzoryczny Cios” jest na liście reakcji: zużywa Reakcję i pisze w czacie. Test Magii rzuć pulą Mocy przy stole i porównaj go z podwójną Intuicją każdego przeciwnika. Potem zaznacz żeton przeciwnika, wpisz przy przycisku „Nałóż” liczbę przebić na nim i kliknij. Przeciwnik dostaje tyle obrażeń Obuchowych (w systemie tak nazywają się obrażenia Ogłuszające).*
+
 ## Poziom 6 – Namacalne Iluzje
 
 Gdy używasz Pustej Formuły, możesz Inkantować Słowo Żywiołu w ramach reakcji.
+
+*W Foundry: inkantuj Słowo Żywiołu przyciskiem R w sekcji Arkana. Tego, czy trwa Pusta Formuła, system nie sprawdza.*
 
 ## Poziom 7 – Natarcie Iluzji
 
 Zawsze gdy używasz Przygotowania, możesz natychmiast wykonać Iluzoryczny Cios.
 
+*W Foundry: system nie łączy tego z Przygotowaniem. Po Przygotowaniu kliknij „Iluzoryczny Cios” na liście reakcji. Jeśli MG uzna, że ten Cios nie kosztuje Reakcji, oddaj ją sobie na karcie (pole Reakcje w zakładce Bitwa).*
+
 ## Poziom 8 – Potężne Widmo
 
 Gdy używasz Zaklęć Iluzji, dodaj 3 kostki do testów inkantacji Projekcji.
+
+*W Foundry: okno Inkantacji Projekcji Iluzji samo dolicza 3 kości (pozycja „Potężne Widmo”).*
 
 ## Poziom 9 – Koszmar
 
 Gdy używasz Przerażających Wizji, ich efekt wpływa na wszystkich przeciwników w obszarze zaklęcia.
 
+*W Foundry: system tego nie liczy. Reakcję Ucieczki wykonują wszyscy przeciwnicy w obszarze Iluzji, a pilnuje tego MG.*
+
 ## Poziom 10 – Nieustające Omamy
 
 Po użyciu Podtrzymania Złudzeń jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
+
+*W Foundry: system tego nie liczy. Zdolności „po Przygotowaniu” stosuj wtedy tak, jakbyś je wykonał.*

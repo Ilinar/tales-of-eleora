@@ -3,14 +3,33 @@ typ: typ
 nazwa: Wolni Magowie
 archetyp: Mag
 efekty:
+  # Poziom 2 – Wolne Słowa: Wolne Słowa nie zmniejszają Koncentracji.
   - inkantacja: bezKoncentracji
     forma: arkana
     grupa: wolne
     odPoziomu: 2
+  # Poziom 3 – Magia Eksperymentalna: +1 kość za każde Wzmocnienie Słowa Mocy (liczbę wpisuje gracz).
+  - pula: magia
+    wartosc: 1
+    zaKazde: Wzmocnienie tego Słowa Mocy
+    forma: arkana
+    odPoziomu: 3
+  # Poziom 8 – Mieszanie Zaklęć: +1 kość za każdy Rodzaj Zaklęcia inkantowany w tej Formule (liczbę wpisuje gracz).
+  - pula: magia
+    wartosc: 1
+    zaKazde: Rodzaj Zaklęcia w tej Formule
+    forma: arkana
+    odPoziomu: 8
+przedmioty:
+  # Poziom 5 – Wolna Formuła.
+  - przedmioty: [Wolna Formuła]
+    odPoziomu: 5
 ---
 ## Poziom 1 – Własna Droga
 
 Wybierz jeden rodzaj zaklęć – zawsze gdy inkantujesz Słowo tego rodzaju, możesz wykonać Podstawowy Ruch.
+
+*W Foundry: system tego nie liczy. Wybrany rodzaj zaklęć zapisz w opisie zdolności, a żeton przesuń sam, bez odejmowania akcji.*
 
 ## Poziom 2 – Wolne Słowa
 
@@ -22,9 +41,13 @@ Rzucając Wolne Słowa, nie tracisz Koncentracji.
 
 Za każde Wzmocnienie Słowa Mocy otrzymujesz premię 1 kostki do testu Inkantacji.
 
+*W Foundry: okno Inkantacji Słowa Mocy ma pozycję „Magia Eksperymentalna” z polem na liczbę. Wpisz w nim, ile Wzmocnień ma to słowo, a okno doda tyle kości.*
+
 ## Poziom 4 – Nowe Słowo
 
 Na początku każdej sesji możesz wybrać jedno nieznane słowo – z poziomu, który możesz poznać. Możesz używać go tak, jakbyś je znał. Na końcu sesji możesz zdecydować się go nauczyć – nie musisz używać akcji treningu.
+
+*W Foundry: system tego nie śledzi. Na początku sesji przeciągnij wybrane słowo na kartę z kompendium „Arkana”, a na końcu sesji usuń je, jeśli nie chcesz się go nauczyć.*
 
 ## Poziom 5 – Wolna Formuła
 
@@ -39,22 +62,34 @@ Ta formuła ma otwartą budowę – aby ją zakończyć, musisz użyć Słowa Za
 
 > **Intencja (+) > Projekcja > Alokacja (+)**
 
+*W Foundry: postać dostaje Wolną Formułę z kompendium „Arkana”, gdy osiągnie ten poziom. Trzech ograniczeń system nie sprawdza.*
+
 ## Poziom 6 – Wyzwolona Magia
 
 Na tym poziomie Wolny Mag może w swych badaniach odkryć jedną z tajemnic wielkich Bractw Magicznych. Wybierz jeden z pozostałych typów Maga – otrzymujesz zdolność z pierwszego poziomu tego typu. Pamiętaj, że używanie tajemnych zdolności, zaklęć bądź formuł innych bractw magicznych będzie traktowane jako kradzież i najczęściej spotka się z ich wrogością.
+
+*W Foundry: system nie dodaje zdolności innego typu. Słowo albo formułę z wybranej zdolności przeciągnij na kartę z kompendium „Arkana”, a resztę stosuj według opisu tego typu.*
 
 ## Poziom 7 – Domknięcie
 
 Zawsze gdy kończysz Formułę (czy to przez alokację, słowo zamknięcia, czy po prostu zrywając zaklęcie), jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
 
+*W Foundry: system tego nie liczy. Zdolności „po Przygotowaniu” stosuj wtedy tak, jakbyś je wykonał.*
+
 ## Poziom 8 – Mieszanie Zaklęć
 
 Za każdy inkantowany Rodzaj Zaklęcia otrzymujesz premię jednej kostki do wszystkich Słów Mocy w czasie tej Formuły.
+
+*W Foundry: okno Inkantacji Słowa Mocy ma pozycję „Mieszanie Zaklęć” z polem na liczbę. Wpisz w nim, ile różnych Rodzajów Zaklęć inkantowałeś w tej Formule, a okno doda tyle kości.*
 
 ## Poziom 9 – Błyskawiczne Inkantacje
 
 Jeśli wykonałeś dwie akcje inkantacji w ciągu tury, do jej końca możesz inkantować w ramach reakcji.
 
+*W Foundry: inkantuj słowo przyciskiem R w sekcji Arkana. Tego, czy wykonałeś już dwie Inkantacje, system nie sprawdza.*
+
 ## Poziom 10 – Poza Granice
 
 Za każde 4 Wzmocnienia zmniejsz Poziom zaklęcia o 1 (Poziom zaklęcia nie może być mniejszy niż 1).
+
+*W Foundry: system tego nie liczy. Przy co najmniej 4 Wzmocnieniach policz Trudność od niższego Poziomu i wpisz ją sam w polu „Trudność” okna Inkantacji.*
