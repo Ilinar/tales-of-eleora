@@ -3,7 +3,8 @@
  * Zasłona, rzut Obrony, okrzyk, zaklęcie…) uruchamia istniejący kod, który sam zużywa Akcję albo Reakcję.
  * Pozostałe zużywają koszt (śledzi, nie blokuje) i pokazują opis w czacie.
  */
-import { SYSTEM_ID, ZASOBY, LECZENIE_DZIALANIA } from "../config.mjs";
+import { SYSTEM_ID, ZASOBY, LECZENIE_DZIALANIA, IKONY_PRZEDMIOTOW } from "../config.mjs";
+import { WYCZERPANIE, wyczerpaniePoUzyciu } from "../rules/wyczerpanie.mjs";
 import { kompendium } from "../kompendia.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { toAtak, atakOkazyjnyZdolnosci, pozycjaAtakuPogoni } from "../rules/zdolnosci.mjs";
@@ -263,6 +264,7 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     case "poteznyAtak": return zapisz(await aktor.poteznyAtak({ koszt: rodzaj }));
     case "zamach": return zapisz(await aktor.zamach({ koszt: rodzaj }));
     case "pogon": return zapisz(await pogon(aktor, z, rodzaj, { szybki }));
+    case "akcjaZaReakcje": return zapisz(await akcjaZaReakcje(aktor, z, rodzaj, { ulga }));
     // Sztandar (Wbij albo podnieś), Pieśń, Obdarowanie: obszary Okrzyków (walka/obszary-okrzyki.mjs).
     case "sztandar": case "piesn": case "obdarowanie": return zapisz(await uzyjZdolnosciObszaru(aktor, z, rodzaj, { szybki }));
     // Boom! (Saper): wybór Miny postaci na scenie i karta wybuchu (walka/obszary-petardy.mjs).
@@ -295,6 +297,32 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga,
     dopisek: [zaslona ? game.i18n.format("EL.Atut.skrypty.zaslonaPrzyZdolnosci", { zrodlo: zaslona.zrodlo, wartosc: aktor.system.zaslona.ile > 1 ? aktor.system.zaslona.laczna : aktor.system.zaslona.wartosc }) : "", dopisekMagii]
       .filter(Boolean).join(" ") }));
+}
+
+/**
+ * Akcja w ramach reakcji (Dziki Ruch): −1 Reakcja (koszt pozycji), +1 Akcja i kolejny poziom Zmęczenia w efekcie
+ * „Wyczerpanie” (rules/wyczerpanie.mjs), który trwa do końca następnej tury postaci. Drugie użycie w tej samej turze
+ * tylko ostrzega (śledzi, nie blokuje).
+ */
+async function akcjaZaReakcje(aktor, z, rodzaj, { ulga = "" } = {}) {
+  const stary = aktor.items.find(i => i.type === "efekt" && i.system.klucz === WYCZERPANIE.klucz);
+  const walka = game.combat;
+  const wTurze = !!walka?.started && walka.combatant?.actor?.uuid === aktor.uuid;
+  if (wTurze && stary?.system.swiezy) ui.notifications.warn(game.i18n.format("EL.Wyczerpanie.drugiRaz", { zrodlo: z.nazwa }));
+  const dane = wyczerpaniePoUzyciu(stary?.system ?? null, { wTurze });
+  const zmiany = { "system.akcje.wartosc": aktor.system.akcje.wartosc + 1 };
+  if (rodzaj === "reakcja") zmiany["system.reakcje.wartosc"] = aktor.system.reakcje.wartosc - 1;
+  await aktor.update(zmiany);
+  if (stary) {
+    await stary.update({ "system.stany": dane.stany, "system.tury": dane.tury, "system.swiezy": dane.swiezy, "system.aktywna": true });
+  } else {
+    await aktor.createEmbeddedDocuments("Item", [{
+      name: game.i18n.localize("EL.Wyczerpanie.nazwa"), type: "efekt", img: IKONY_PRZEDMIOTOW.efekt,
+      system: { efekty: [], stany: dane.stany, tury: dane.tury, swiezy: dane.swiezy, koniec: dane.koniec, zrodlo: `${aktor.name}: ${z.nazwa}`,
+        klucz: WYCZERPANIE.klucz, aktywna: true, uzywajacy: "" }
+    }]);
+  }
+  return kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: game.i18n.format("EL.Wyczerpanie.dopisek", { nazwa: aktor.name, poziom: dane.stany[0].poziom }) });
 }
 
 /**

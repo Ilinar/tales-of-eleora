@@ -107,6 +107,8 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
     const taktyka = skrypty.find(x => x.skrypt === "taktykaObronna");
     const sasiedzi = taktyka ? sasiedniTowarzysze(towarzysz, towarzysze).filter(t => t.isOwner) : [];
     for (const t of [towarzysz, ...sasiedzi]) await bronSie(aktor, t, z.nazwa);
+    // Pamięć towarzysza: Skrycie (Żmijołap) liczy jego pierwszy atak po Broń się (rules/zaskoczenie.mjs).
+    for (const t of [towarzysz, ...sasiedzi]) await t.zapiszZdarzenia(uzycie);
     // Bezpieczny Splot (Żmijołap): przycisk „Nałóż” z premią Broń się dla oplatanej postaci (wskazanej).
     const splot = skrypty.find(x => x.skrypt === "bezpiecznySplot");
     await zaplac(aktor, rodzaj);
@@ -119,6 +121,9 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
 
   await zaplac(aktor, rodzaj);
   await zapiszDzialanie(aktor, co, uzycie);
+  // Pamięć towarzysza: Lot śmierci (Sokolnik) liczy jego pierwszy atak po Pikuj (rules/zaskoczenie.mjs). Zapisuje tylko
+  // towarzysz, którego właściciel ma taki skrypt (actor.mjs → zapisujeZdarzenia).
+  if (towarzysz.isOwner) await towarzysz.zapiszZdarzenia(uzycie);
   const przeczucie = z.komenda === "przeczucie" ? ` ${F("EL.Towarzysz.przeczucieWskazowka", { nazwa: towarzysz.name })}` : "";
   // Pomocne Przeczucie (Żmijołap): efekt nakładany atutu (Intuicja do Obrony oplatanego sojusznika) z przyciskiem „Nałóż”.
   const pomocne = z.komenda === "przeczucie" ? (aktor.system.skrypty ?? []).filter(x => x.skrypt === "pomocnePrzeczucie")

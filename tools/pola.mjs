@@ -278,7 +278,6 @@ function sprawdzPole(klucz, def, wartosc) {
  * @param {object[]} lista
  * @param {{poziomy?: boolean, plemie?: boolean, nakladany?: boolean}} [def]  poziomy: archetyp albo typ (wolno „odPoziomu”);
  *   plemie: bez „reakcja” (reakcję opisuje się ramką w treści, trafia sama na listę akcji);
- *   plemie: bez „darmowe” (lista akcji nie czyta efektów plemienia);
  *   nakladany: efekt nakładany na cel (wolno „rosnie”);
  *   cecha: atut albo poziom archetypu i typu (stała premia może mieć „zawsze: false”, bo włącza ją przełącznik
  *   sytuacji na karcie)
@@ -299,9 +298,6 @@ function sprawdzEfekty(lista, def = {}) {
     const wynik = { rodzaj, cel: "", wartosc: 1, naPoziom: "", typ: "", zawsze: true, nazwa: "", opis: "", atrybut: "", atak: "" };
     if (rodzaj === "reakcja" && def.plemie) {
       throw new Error(`${gdzie}: „reakcja” nie działa w plemieniu. Opisz reakcję w treści ramką „> **Nazwa** (reakcja)”, a sama trafi na listę akcji`);
-    }
-    if (rodzaj === "darmowe" && def.plemie) {
-      throw new Error(`${gdzie}: „darmowe” nie działa w plemieniu. Opisz darmowe działanie w treści ramką „> **Nazwa** (darmowa akcja)”`);
     }
     if (rodzaj === "komenda" && def.plemie) throw new Error(`${gdzie}: „komenda” nie działa w plemieniu (Komendy mają Władca Bestii i atuty)`);
     if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu", "komenda", "inkantacja"].includes(rodzaj)) {

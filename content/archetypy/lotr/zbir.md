@@ -40,6 +40,9 @@ skrypty:
   # Poziom 7 – Błyskawiczne ciosy: drugi Atak w rundzie liczy się jak Przygotowanie.
   - skrypt: blyskawiczneCiosy
     odPoziomu: 7
+  # Poziom 8 – Zaskakujący Cios: atak z Gradu Ciosów to atak z Zaskoczenia (pozycja zaznacza się sama).
+  - skrypt: zaskakujacyCios
+    odPoziomu: 8
 ---
 ## Poziom 1 – Kombinacja
 
@@ -89,7 +92,7 @@ Gdy wykonasz co najmniej dwa Ataki w jednej rundzie, jesteś traktowany tak, jak
 
 Twoje ataki w ramach Gradu Ciosów są Atakami z Zaskoczenia.
 
-*W Foundry: przed Gradem Ciosów nałóż na cel stan Zaskoczenie (HUD żetonu), a po ataku go zdejmij. Cel broni się wtedy jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same.*
+*W Foundry: okno ataku z przycisku „Grad Ciosów” ma zaznaczoną pozycję „Atak z Zaskoczenia”: cel broni się jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same.*
 
 ## Poziom 9 – Rozgromienie
 

@@ -28,6 +28,9 @@ skrypty:
   # Poziom 9 – W Punkt: trzecie trafienie przeciwnika w rundzie zadaje tyle obrażeń więcej, ile ma on poziomów Krwawienia.
   - skrypt: wPunkt
     odPoziomu: 9
+  # Poziom 10 – Mordercze strzały: Krwawiący przeciwnik liczy się jako Oznaczony (premie przy Oznaczonym celu, 1 Celowanie zostaje po ataku).
+  - skrypt: morderczeStrzaly
+    odPoziomu: 10
 ---
 ## Poziom 1 – Żonglerka Żelazem
 
@@ -88,4 +91,4 @@ Gdy trafiasz przeciwnika trzeci raz w rundzie, zadaj mu tyle dodatkowych obraże
 
 Wszystkich Krwawiących przeciwników traktuj tak, jakby byli Oznaczeni.
 
-*W Foundry: gdy przeciwnik Krwawi, zaznacz mu w zakładce Bitwa, na liście Celowania, kolumnę Oznaczenie. Jeśli go tam nie ma, przeciągnij go na kartę. Gdy przestanie Krwawić, odznacz ją.*
+*W Foundry: gdy cel ataku Krwawi, okno ataku traktuje go jak Oznaczonego, więc premie za atak na Oznaczony cel zaznaczają się same. Po ataku zostaje mu 1 znacznik Celowania, jeśli jakiś miał. Kolumny Oznaczenie na liście Celowania nie musisz zaznaczać.*

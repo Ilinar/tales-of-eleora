@@ -43,6 +43,9 @@ skrypty:
   # Poziom 7 – Przynęta: po twoim trafieniu w tej turze okno ataku ptaka ma zaznaczoną Flankę.
   - skrypt: przyneta
     odPoziomu: 7
+  # Poziom 8 – Lot śmierci: pierwszy atak ptaka po Komendzie Pikuj to atak z Zaskoczenia (pozycja w oknie ataku ptaka).
+  - skrypt: lotSmierci
+    odPoziomu: 8
 ---
 *W Foundry: Ptasiego Towarzysza weź z kompendium Bestiariusz, z folderu Ptaki. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -95,7 +98,7 @@ Jeśli twój Atak trafi przeciwnika, do końca tury wszystkie Ataki twojego Ptas
 
 Po użyciu Pikowania następny Atak twojego Ptasiego Towarzysza będzie Atakiem z Zaskoczenia.
 
-*W Foundry: system tego nie liczy. Przed tym Atakiem nałóż na cel stan Zaskoczenie (HUD żetonu).*
+*W Foundry: po Komendzie „Pikuj” okno następnego ataku ptaka ma zaznaczoną pozycję „Atak z Zaskoczenia”: cel broni się jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same. Działa to, gdy ptak jest na liście walki. Inaczej zaznacz tę pozycję sam.*
 
 ## Poziom 9 – Do nieba
 

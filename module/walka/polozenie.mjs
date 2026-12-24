@@ -9,7 +9,7 @@
  * cel (rules/polozenie.mjs → widoczneZetony).
  * Odległość: metry na pole z jednostek sceny (rules/polozenie.mjs → metryNaPoleSceny).
  */
-import { SIATKA_KWADRATOWA, sasiaduja, odleglosc, metryMiedzy, naMetry, flanka, lepszaFlanka, ileObok, osaczenie, ileFlankowanych,
+import { SIATKA_KWADRATOWA, sasiaduja, naTymPolu, odleglosc, metryMiedzy, naMetry, flanka, lepszaFlanka, ileObok, osaczenie, ileFlankowanych,
   PROG_OSACZENIA, metryNaPoleSceny, widoczneZetony, wZasiegu, stronaNastawienia } from "../rules/polozenie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
 
@@ -119,11 +119,16 @@ export function polozenieWobecCelu(aktor, cel, { wrecz = true } = {}) {
     const zwierzeca = skrypt(aktor, "zwierzecaFlanka");
     if (zwierzeca && rodzaj !== "pelna" && zetonyTowarzyszy(aktor).some(t => t !== jego && przytomny(t)
       && sasiaduja(prostokat(t.document, siatka), C, siatka))) { rodzaj = "pelna"; opis = zwierzeca.zrodlo; }
-    // Kocia Flanka (skrypt właściciela): towarzysz stoi obok właściciela.
+    // Kocia Flanka (skrypt właściciela): towarzysz stoi obok właściciela. Wężowa Flanka: towarzysz stoi na polu właściciela
+    // (Opleciony wokół niego).
     for (const w of wlasciciele(aktor)) {
       const kocia = skrypt(w.aktor, "kociaFlanka");
       if (kocia && rodzaj !== "pelna" && w.zeton && sasiaduja(prostokat(w.zeton.document, siatka), A, siatka)) {
         rodzaj = "pelna"; opis = `${kocia.zrodlo} (${w.aktor.name})`;
+      }
+      const wezowa = skrypt(w.aktor, "wezowaFlanka");
+      if (wezowa && rodzaj !== "pelna" && w.zeton && naTymPolu(prostokat(w.zeton.document, siatka), A, siatka)) {
+        rodzaj = "pelna"; opis = `${wezowa.zrodlo} (${w.aktor.name})`;
       }
     }
     // Trofeum z Wilka: Półflanka liczy się jak Pełna Flanka.

@@ -43,6 +43,11 @@ efekty:
     wartosc: 1
     zawsze: false
     odPoziomu: 10
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 5 – Błyskawiczne Natarcie: pierwszy atak po tej akcji Ruchu to atak z Zaskoczenia (pozycja zaznacza się sama).
+  - skrypt: blyskawiczneNatarcie
+    odPoziomu: 5
 ---
 ## Poziom 1 – Wymiana rynsztunku
 
@@ -76,7 +81,7 @@ Gdy używasz tej akcji Ruchu, możesz za darmo wykonać reakcję Pchnięcia bąd
 > **Błyskawiczne Natarcie** (akcja Ruchu)
 > Po wykonaniu tej akcji ruchu twój następny Atak będzie atakiem z Zaskoczenia.
 
-*W Foundry: kliknij „Błyskawiczne Natarcie” na liście akcji: zużywa to Akcję. Przed następnym Atakiem dodaj celowi z HUD-u żetonu Zaskoczenie, a po ataku je zdejmij.*
+*W Foundry: kliknij „Błyskawiczne Natarcie” na liście akcji: zużywa to Akcję. W walce okno twojego następnego ataku ma zaznaczoną pozycję „Atak z Zaskoczenia”: cel broni się jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same. Gdy postaci nie ma na liście walki, zaznacz tę pozycję sam.*
 
 ## Poziom 6 – Luźny Szyk
 

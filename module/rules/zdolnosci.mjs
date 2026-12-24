@@ -284,7 +284,9 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
     const grupa = GRUPA_TYPU[item.type] ?? "wlasne";
     switch (item.type) {
       case "archetyp": case "typ": case "zdolnosc": break;
-      case "cecha": case "efekt":
+      // Plemię też: ramki w treści i efekty „darmowe” całego plemienia (Dziki Ruch). Efekty cechy do wyboru są
+      // w cesze na postaci.
+      case "cecha": case "efekt": case "plemie":
         zEfektow(item, grupa);
         break;
       case "bron":

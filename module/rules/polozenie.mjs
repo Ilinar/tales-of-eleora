@@ -59,6 +59,12 @@ export function odleglosc(a, b, siatka = {}) {
 /** Czy żetony sąsiadują (stoją na sąsiednich polach albo się nakładają). */
 export const sasiaduja = (a, b, siatka = {}) => kwadrat(siatka) ? odleglosc(a, b, siatka) <= 1 : odleglosc(a, b, siatka) < SASIEDZTWO_BEZ_SIATKI;
 
+/**
+ * Czy żetony stoją na tym samym polu (Wężowa Flanka: wąż Opleciony wokół właściciela). Kratka: pola żetonów się nakładają;
+ * bez siatki i na heksach środki są bliżej niż pół pola (po odjęciu rozmiaru).
+ */
+export const naTymPolu = (a, b, siatka = {}) => kwadrat(siatka) ? odleglosc(a, b, siatka) === 0 : odleglosc(a, b, siatka) < 0.5;
+
 /** Jednostki sceny, które są metrami (pole „jednostki siatki” sceny, małe litery). */
 const JEDNOSTKI_METRY = ["m", "m.", "metr", "metry", "metrów", "metrow", "meter", "meters", "metre", "metres"];
 

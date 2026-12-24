@@ -46,6 +46,14 @@ efekty:
     zawsze: false
     opis: Gdy ty albo twój Zwierzęcy Towarzysz sprawicie, że przeciwnik straci przytomność.
     odPoziomu: 6
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 4 – Skrycie: pierwszy atak węża po Komendzie Broń się w tej turze to atak z Zaskoczenia (pozycja w oknie ataku węża).
+  - skrypt: skrycie
+    odPoziomu: 4
+  # Poziom 7 – Wężowa Flanka: gdy żeton węża stoi na twoim polu, jego atak jest jak z Pełnej Flanki (z mapy).
+  - skrypt: wezowaFlanka
+    odPoziomu: 7
 ---
 *W Foundry: Wężowego Towarzysza weź z kompendium Bestiariusz, z folderu Gady. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp karty postaci.*
 
@@ -73,7 +81,7 @@ Gdy twój Wężowy Towarzysz jest Opleciony wokół ciebie, możesz wykonać Prz
 
 > Po użyciu akcji Broń się następny Atak twojego Wężowego Towarzysza w tej turze będzie atakiem z Zaskoczenia.
 
-*W Foundry: system tego nie liczy. Przed tym Atakiem nałóż na cel stan Zaskoczenie (HUD żetonu).*
+*W Foundry: po Komendzie „Broń się” okno następnego ataku węża w tej samej turze ma zaznaczoną pozycję „Atak z Zaskoczenia”: cel broni się jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same. Działa to, gdy wąż jest na liście walki. Inaczej zaznacz tę pozycję sam.*
 
 ## Poziom 5 – Duszenie / Ugryzienie
 
@@ -95,7 +103,7 @@ Gdy twój Wężowy Towarzysz jest Opleciony wokół ciebie, możesz wykonać Prz
 
 Gdy twój Wężowy Towarzysz jest Opleciony wokół ciebie, wszystkie jego ataki są Atakami z Pełnej Flanki.
 
-*W Foundry: gdy wąż jest Opleciony wokół ciebie, zaznacz w jego oknie ataku pozycję „Flanka”.*
+*W Foundry: gdy wąż jest Opleciony wokół ciebie, postaw jego żeton na swoim polu. Okno ataku węża ma wtedy zaznaczoną pozycję „Flanka” (Pełna Flanka). Bez żetonów na mapie zaznacz ją sam.*
 
 ## Poziom 8 – Uścisk
 

@@ -35,6 +35,9 @@ skrypty:
   # Poziom 4 – Przekierowanie: po udanym Uniku przycisk przekierowania ataku na karcie ataku.
   - skrypt: przekierowanie
     odPoziomu: 4
+  # Poziom 8 – Przewaga: atak Bronią Improwizowaną po Zgarnięciu w tej turze to atak z Zaskoczenia (pozycja zaznacza się sama).
+  - skrypt: przewaga
+    odPoziomu: 8
 ---
 ## Poziom 1 – Przedłużenie Pięści
 
@@ -82,7 +85,7 @@ Gdy podczas Zgarnięcia podniesiesz zwykłą broń, możesz potraktować ją jak
 
 Wszystkie twoje ataki właśnie podniesioną Bronią Improwizowaną są Atakami z Zaskoczenia.
 
-*W Foundry: system nie wie, kiedy podniosłeś broń. Przed takim atakiem nałóż na cel stan Zaskoczenie (HUD żetonu), a po ataku go zdejmij. Cel broni się wtedy jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same.*
+*W Foundry: gdy w tej turze użyjesz przycisku „Zgarnięcie”, okno ataku Bronią Improwizowaną ma zaznaczoną pozycję „Atak z Zaskoczenia”: cel broni się jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same. System nie sprawdza, czy atakujesz właśnie podniesioną bronią. Gdy postaci nie ma na liście walki, zaznacz tę pozycję sam.*
 
 ## Poziom 9 – Szybka Wymiana
 

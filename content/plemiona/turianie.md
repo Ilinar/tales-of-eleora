@@ -19,6 +19,13 @@ premie:
   - umiejetnosc: handel
     nazwa: "Uparty jak byk: bronisz swojego zdania"
     wartosc: 2
+# Efekty plemienia.
+efekty:
+  # Dziki Ruch: raz w turze akcja w ramach reakcji (Reakcja → Akcja), 1 poziom Zmęczenia w efekcie „Wyczerpanie”
+  # do końca następnej tury (pozycja na liście reakcji).
+  - darmowe: akcjaZaReakcje
+    nazwa: Dziki Ruch
+    opis: Raz podczas swojej tury. Każde użycie dodaje 1 poziom Wyczerpania do końca następnej tury.
 ---
 Turianie to lud stepu, zamieszkujący wielki step na wschód od Mazaru i Leorii. Ich ziemie graniczą ze Skrajcem – dzikimi polami zamieszkanymi przez awanturników i renegatów, oddzielającymi Panleorię od Moskaru i stepów Ur. Ich miano pochodzi od turów, które hodują i z których żyją.
 
@@ -56,4 +63,4 @@ Jeśli żadna z twoich akcji okien się nie powtarza, otrzymujesz premię 1 kost
 
 Raz podczas swojej tury możesz wykonać akcję w ramach reakcji. Po użyciu otrzymujesz znacznik Wyczerpania do końca następnej tury. Jeśli użyjesz tej zdolności ponownie, mając już znacznik Wyczerpania, dodaj kolejny. Gdy tracisz znacznik Wyczerpania, tracisz wszystkie.
 
-*W Foundry: system tego nie liczy. Po akcji wykonanej w ramach reakcji popraw na karcie pola Akcje i Reakcje (zakładka Bitwa). Znacznik Wyczerpania działa jak punkt Zmęczenia, więc dodaj sobie 1 poziom stanu Zmęczenie (HUD żetonu), a na końcu następnej tury zdejmij wszystkie poziomy dodane za Wyczerpanie.*
+*W Foundry: na liście reakcji (zakładka Bitwa) kliknij „Dziki Ruch”. Ubywa Reakcja, wraca Akcja, a postać dostaje efekt „Wyczerpanie” z 1 poziomem Zmęczenia. Każde kolejne użycie dodaje w nim poziom i przedłuża go do końca twojej następnej tury, a gdy efekt minie, znikają wszystkie poziomy naraz. Poziomy liczą się do Zmęczenia, więc przy 5 poziomach postać traci przytomność.*

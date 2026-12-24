@@ -283,6 +283,10 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 116. **Mistrz Wojny i Wściekły Atak**: „Atak” w opisie to tylko podstawowa akcja Atak czy każdy atak, także zdolnością
      i Atakiem Okazyjnym? Przyjęte: każdy atak za Akcję, bez Ataków Okazyjnych.
 117. **Postrach Bitwy**: czy odzyskana Reakcja może przekroczyć limit Reakcji na turę? Przyjęte: może.
+118. **Cios znikąd** (Łotr, poziom 10): czy „pierwszy atak w każdej turze” obejmuje Atak Okazyjny w turze
+     przeciwnika? Przyjęte: tak.
+119. **Przewaga** (Awanturnik, poziom 8): czy „właśnie podniesiona” broń to tylko pierwszy atak po Zgarnięciu, czy
+     wszystkie ataki tą bronią w tej turze? Przyjęte: każdy atak Bronią Improwizowaną w turze Zgarnięcia.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: Rozstrzygnięte (odpowiedzi graczy, gracze 1 · ZO-2): uproszczona tabela ze strony jest

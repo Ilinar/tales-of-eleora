@@ -87,12 +87,14 @@ export function premiaAtaku(wpis, odsloniecie = 0, limit = MAX_CELOWANIA) {
  * (i wpis zostaje), bez — wpis znika. Inne wpisy bez zmian.
  * `jedenZnacznik` (Wybrana Ofiara): atak zużywa tylko ostatni znacznik, więc zostaje o 1 poziom mniej (z Oznaczeniem
  * co najmniej tyle, ile zostawia Oznaczenie); wpis bez Celowania i Oznaczenia znika.
+ * `oznaczony`: cel liczy się jako Oznaczony bez znacznika Oznaczenia (Mordercze strzały: Krwawiący przeciwnik), więc też
+ * zostaje mu 1 Celowanie, ale bez Celowania wpis znika.
  */
-export function poAtaku(lista, cel, { jedenZnacznik = false } = {}) {
+export function poAtaku(lista, cel, { jedenZnacznik = false, oznaczony = false } = {}) {
   const i = indeksWpisu(lista, cel);
   if (i < 0) return lista;
   const w = lista[i];
-  const zostaje = w.oznaczenie ? Math.min(w.poziom, 1) : 0;
+  const zostaje = w.oznaczenie || oznaczony ? Math.min(w.poziom, 1) : 0;
   const poziom = jedenZnacznik ? Math.max(zostaje, w.poziom - 1) : zostaje;
   if (!w.oznaczenie && poziom <= 0) return lista.filter((_, j) => j !== i);
   return lista.map((x, j) => j === i ? { ...x, poziom, precyzja: 0 } : x);

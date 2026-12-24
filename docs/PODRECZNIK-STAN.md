@@ -863,8 +863,8 @@ oddaje Akcję i nakłada na siebie efekt „Wyczerpanie” ze stałym kluczem. K
 i odnawia czas do końca następnej tury postaci, a gdy efekt się skończy, znikają wszystkie poziomy naraz. Mały do
 średniego.
 
-- [ ] Plemię Turianie – Dziki Ruch (`content/plemiona/turianie.md`)
-- [ ] Plemię Rzeczniacy, pochodzenie – Dziki Ruch (Turianin) (`content/plemiona/rzeczniacy.md`)
+- [x] Plemię Turianie – Dziki Ruch (`content/plemiona/turianie.md`)
+- [x] Plemię Rzeczniacy, pochodzenie – Dziki Ruch (Turianin) (`content/plemiona/rzeczniacy.md`)
 
 ### 4.10h Celowanie na wszystkich przeciwnikach i wiadomość po nokaucie
 
@@ -909,15 +909,15 @@ jest z Zaskoczenia) oraz `wezowaFlanka` (żeton węża na polu właściciela daj
 sprawia, że Krwawiący cel liczy się jak Oznaczony przez tę postać; wszystkie te pozycje okna zaznaczają się same,
 a stanu Zaskoczenie z HUD-u nie trzeba już kłaść. Średni.
 
-- [ ] Łotr, poziom 10 – Cios znikąd (`content/archetypy/lotr/_archetyp.md`)
-- [ ] Łotr/Awanturnik, poziom 8 – Przewaga (`content/archetypy/lotr/awanturnik.md`)
-- [ ] Łotr/Zbir, poziom 8 – Zaskakujący Cios (`content/archetypy/lotr/zbir.md`)
-- [ ] Strzelec/Snajper, poziom 10 – Niespodziewany Strzał (`content/archetypy/strzelec/snajper.md`)
-- [ ] Kawalerzysta/Turak, poziom 5 – Błyskawiczne Natarcie (`content/archetypy/kawalerzysta/turak.md`)
-- [ ] Władca Bestii/Sokolnik, poziom 8 – Lot śmierci (`content/archetypy/wladca-bestii/sokolnik.md`)
-- [ ] Władca Bestii/Żmijołap, poziom 4 – Skrycie (`content/archetypy/wladca-bestii/zmijolap.md`)
-- [ ] Władca Bestii/Żmijołap, poziom 7 – Wężowa Flanka (`content/archetypy/wladca-bestii/zmijolap.md`)
-- [ ] Strzelec/Stalomiot, poziom 10 – Mordercze strzały (`content/archetypy/strzelec/stalomiot.md`)
+- [x] Łotr, poziom 10 – Cios znikąd (`content/archetypy/lotr/_archetyp.md`)
+- [x] Łotr/Awanturnik, poziom 8 – Przewaga (`content/archetypy/lotr/awanturnik.md`)
+- [x] Łotr/Zbir, poziom 8 – Zaskakujący Cios (`content/archetypy/lotr/zbir.md`)
+- [x] Strzelec/Snajper, poziom 10 – Niespodziewany Strzał (`content/archetypy/strzelec/snajper.md`)
+- [x] Kawalerzysta/Turak, poziom 5 – Błyskawiczne Natarcie (`content/archetypy/kawalerzysta/turak.md`)
+- [x] Władca Bestii/Sokolnik, poziom 8 – Lot śmierci (`content/archetypy/wladca-bestii/sokolnik.md`)
+- [x] Władca Bestii/Żmijołap, poziom 4 – Skrycie (`content/archetypy/wladca-bestii/zmijolap.md`)
+- [x] Władca Bestii/Żmijołap, poziom 7 – Wężowa Flanka (`content/archetypy/wladca-bestii/zmijolap.md`)
+- [x] Strzelec/Stalomiot, poziom 10 – Mordercze strzały (`content/archetypy/strzelec/stalomiot.md`)
 
 ### 4.10k Atak Okazyjny dla postaci spoza ataku
 
@@ -1092,9 +1092,6 @@ wpis mówi. Po 4.10i usuń tam wpis „Karcenie (Psubrat) zostaje opisem”, po 
 po 4.10p wpis „Wzrost Mocy” (z Treningiem Bojowym), a po 4.10q popraw w części „Partie etapów 1–4” zdanie
 „Zatrucia z preparatu system nie nalicza sam”.
 
-- (4.10g) **Dziki Ruch**: znacznik Wyczerpania to 1 poziom Zmęczenia w jednym efekcie; każde użycie dodaje poziom i odnawia czas do końca następnej tury postaci, a na końcu znikają wszystkie poziomy naraz; liczą się do omdlenia przy 5 Zmęczenia. Inna możliwość: osobny licznik bez skutków Zmęczenia. Zmiana: darmowe działanie `akcjaZaReakcje`.
-- (4.10j) **Niespodziewany Strzał**: „nowy przeciwnik” to taki, którego postać w tej walce jeszcze nie atakowała. Inna możliwość: także przeciwnik, który dopiero dołączył do walki. Zmiana: zdarzenie `atak@<uuid celu>` w `module/rules/pamiec.mjs`.
-- (4.10j) **Wężowa Flanka**: wąż jest „Opleciony wokół ciebie”, gdy jego żeton stoi na polu właściciela. Inna możliwość: przełącznik na karcie. Zmiana: skrypt `wezowaFlanka` w `polozenieAtaku`, `module/walka/atak.mjs`.
 - (4.10l) **„Różne Okrzyki”** w Tu cię mam i Rozbrojeniu to efekty Okrzyków o różnych nazwach od każdego Herolda; Rozegranie, Poskromienie i Zagubienie liczą tylko twoje Okrzyki; Blask Odbity liczy sojuszników na scenie z twoim Okrzykiem po nazwie (Do Ataku, Do Obrony). Inna możliwość: wszędzie tylko twoje Okrzyki. Zmiana: funkcja liczników Okrzyków.
 - (4.10n) **Okrzyki z poziomu** (Do Obrony!, Do Ataku!, Trafna Obelga) trafiają na kartę po osiągnięciu poziomu i znikają przy jego cofnięciu; postacie zrobione wcześniej dostaną je po ponownym przeciągnięciu typu. Inna możliwość: migracja, która doda je wszystkim. Zmiana: `uzgodnij` w `module/postac/rozwoj.mjs`.
 - (4.10p) **Darmowy poziom umiejętności** (Trening Bojowy, Wzrost Mocy): przycisk „Podnieś” przy zdolności podnosi umiejętność o 1, a koszt PD maleje o 5 razy poziom po podniesieniu; limitu z atrybutu system nie sprawdza. Inna możliwość: podnosić poziom startowy umiejętności, co daje mniejszy rabat. Zmiana: `kosztPostaci` w `module/rules/rozwoj.mjs`.

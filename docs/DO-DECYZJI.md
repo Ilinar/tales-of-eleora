@@ -172,6 +172,24 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Zdolności typów
 
+- **Dziki Ruch**: znacznik Wyczerpania to 1 poziom Zmęczenia w jednym efekcie; każde użycie dodaje poziom i odnawia
+  czas do końca następnej tury postaci (użyte poza własną turą: do końca najbliższej własnej), a na końcu znikają
+  wszystkie poziomy naraz; liczą się do omdlenia przy 5 Zmęczenia. Drugie użycie w tej samej turze tylko ostrzega.
+  Inna możliwość: osobny licznik bez skutków Zmęczenia, odmowa drugiego użycia. Zmiana: `akcjaZaReakcje`
+  w `module/walka/zdolnosci.mjs` i `module/rules/wyczerpanie.mjs`.
+- **Atak z Zaskoczenia z przebiegu walki** (Cios znikąd, Zaskakujący Cios, Przewaga, Niespodziewany Strzał,
+  Błyskawiczne Natarcie, Lot śmierci, Skrycie): pozycja okna ataku zaznacza się sama, gdy postać (albo towarzysz) jest
+  na liście walki; poza walką gracz zaznacza ją sam. Cios znikąd liczy pierwszy atak w każdej turze, także cudzej;
+  Przewaga wymaga Zgarnięcia w tej turze i ataku dowolną Bronią Improwizowaną; Błyskawiczne Natarcie i Lot śmierci
+  trwają do pierwszego ataku, także w następnej rundzie; każdy atak, także Okazyjny, kończy warunek „następny Atak”.
+  „Nowy przeciwnik” Niespodziewanego Strzału to taki, którego postać w tej walce jeszcze nie atakowała. Inna
+  możliwość: tylko własna tura, tylko pierwszy atak po Zgarnięciu, tylko ta tura. Zmiana: skrypty w `SKRYPTY_ATUTOW`
+  (`module/config.mjs`) i `module/rules/zaskoczenie.mjs`.
+- **Wężowa Flanka**: wąż jest „Opleciony wokół ciebie”, gdy jego żeton stoi na polu właściciela; okno ataku węża ma
+  wtedy zaznaczoną Pełną Flankę. Inna możliwość: przełącznik na karcie. Zmiana: `wezowaFlanka`
+  w `module/walka/polozenie.mjs`.
+- **Mordercze strzały**: Krwawiący cel liczy się jak Oznaczony i po ataku zostaje na nim 1 znacznik Celowania, jak
+  przy Oznaczeniu. Inna możliwość: tylko premie w oknie. Zmiana: `poAtaku` w `module/walka/atak.mjs`.
 - **Mistrzowska Szermierka i Zmysł Zabójcy**: przeciwnik to wrogi uczestnik walki albo wrogi żeton sceny według
   nastawienia żetonu (ukryte nastawienie liczy się jak wrogie); ukrytych przez MG, pokonanych i nieprzytomnych system
   pomija, a zasięgu wzroku nie sprawdza. Kto dołączy do walki po starcie, Celowanie z Mistrzowskiej Szermierki dostaje
@@ -377,10 +395,6 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Intuicją i Empatią albo Zręcznością i Ukrywaniem. Inna możliwość: sam dopisek. Zmiana: `content/plemiona/smolycze.md`.
 - **Odskok i Kleszcze** (Pan Kotów): darmowy Skok gracz wybiera sam w oknie kosztu Komendy; tego, czy atak chybił
   albo czy obaj trafiliście, system nie sprawdza. Zmiana: `content/archetypy/wladca-bestii/pan-kotow.md`.
-- **„Twoje ataki są z Zaskoczenia”** bez flanki na mapie (Cios znikąd, Zaskakujący Cios, Przewaga, Niespodziewany Strzał, Błyskawiczne Natarcie): gracz kładzie
-  celowi stan Zaskoczenie z HUD-u żetonu przed atakiem i zdejmuje go po ataku. Inna możliwość: nowy warunek
-  „pierwszy atak w turze”, co wymaga kodu. Zmiana: dopiski w `content/archetypy/lotr/_archetyp.md`, `awanturnik.md`
-  i `zbir.md`.
 - **Wzrost Mocy** (Herold, poziomy 3, 6 i 9): gracz podnosi umiejętność i wpisuje ręczną poprawkę PD: minus 5 PD
   razy nowy poziom, z powodem „Wzrost Mocy”. Inna możliwość: darmowy poziom umiejętności liczony przez kartę, co
   wymaga kodu. Zmiana: `content/archetypy/herold/_archetyp.md`.

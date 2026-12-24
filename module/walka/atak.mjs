@@ -25,6 +25,7 @@ import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efek
 import { zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku, metryZJednostekSceny } from "../rules/polozenie.mjs";
 import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, sasiadujaZetony, zetonyWokol } from "./polozenie.mjs";
 import { postacWPyle } from "./obszary-zdolnosci.mjs";
+import { zrodlaZPrzebiegu, skryptyPrzebiegu, pozycjaZaskoczenia, zdarzeniaAtakuNaCele, oznaczenieZKrwawienia } from "../rules/zaskoczenie.mjs";
 import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach } from "../rules/bron.mjs";
@@ -65,6 +66,13 @@ function daneBroni(item, aktor) {
     // Rzut preparatem (rules/rzut.mjs → bronRzutu): karta ataku liczy jego skutek (walka/preparaty.mjs).
     ...(s.rzut ? { rzut: s.rzut } : {})
   };
+}
+
+/** Mordercze strzały (Stalomiot): czy cel Krwawi, a postać ma ten skrypt; wtedy cel liczy się jako Oznaczony. */
+function oznaczonyZKrwawienia(aktor, cel) {
+  const skrypty = aktor.system.skrypty ?? [];
+  if (!cel?.aktor || !skrypty.some(s => s.skrypt === "morderczeStrzaly")) return false;
+  return !!oznaczenieZKrwawienia(skrypty, !!fromUuidSync(cel.aktor, { strict: false })?.maStan?.("krwawienie"));
 }
 
 /** Czy atak idzie wręcz: bez broni, bestia albo broń inna niż dystansowa. */
@@ -127,6 +135,8 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // Rozpoznanie Gruntu: atak bez premii z Celowania (także Odsłonięcia, Precyzji i atutów przy Oznaczonym celu).
   const p = atakBezCelowania(zdolnosc) ? { ...premiaAtaku(wpis, 0, aktor.limitCelowania), celowanie: 0, odsloniecie: 0, precyzja: 0, oznaczenie: false }
     : premiaAtaku(wpis, cel.odsloniecie ?? 0, aktor.limitCelowania);
+  // Mordercze strzały: Krwawiący cel liczy się jako Oznaczony (kości z atutów przy Oznaczonym celu).
+  if (!atakBezCelowania(zdolnosc) && oznaczonyZKrwawienia(aktor, cel)) p.oznaczenie = true;
   const naKogo = wpis?.nazwa || (wpis ? L("EL.Celowanie.dowolnyCel") : "");
   if (p.celowanie) w.push({ etykieta: "EL.Walka.celowanie", wartosc: p.celowanie * mody.celowanie, opis: naKogo, zCelowania: true });
   if (p.odsloniecie) w.push({ etykieta: "EL.Stan.odsloniecie.nazwa", wartosc: p.odsloniecie * mody.celowanie, opis: cel.nazwa ?? "", zCelowania: true });
@@ -230,8 +240,8 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   if (r.includes("kawaleryjska")) w.push({ etykieta: "EL.Walka.pieszo", wartosc: mody.kawaleryjska });
   if (r.includes("drzewcowa")) w.push({ etykieta: "EL.Walka.sasiedniePole", wartosc: mody.drzewcowa, aktywne: !!polozenie?.obok,
     ...(polozenie?.obok ? { opis: L("EL.Walka.zMapy") } : {}) });
-  // Atak z Zaskoczenia z położenia (Cios w Plecy: z flanki, Przyczajona Czapla: na cel, który nie stoi obok): cel broni
-  // się jak Zaskoczony. Bez mapy do zaznaczenia.
+  // Atak z Zaskoczenia z położenia (Cios w Plecy: z flanki, Przyczajona Czapla: na cel, który nie stoi obok) i z przebiegu
+  // walki (Cios znikąd, Grad Ciosów Zbira…, rules/zaskoczenie.mjs): cel broni się jak Zaskoczony. Bez mapy i poza walką do zaznaczenia.
   if (zaskoczenie) w.push({ etykieta: "EL.Walka.zZaskoczenia", wartosc: 0, aktywne: !!zaskoczenie.aktywne, efekt: "zaskoczenie", atut: true,
     opis: [zaskoczenie.zrodlo, L("EL.Walka.zZaskoczeniaOpis")].join(": ") });
   if (r.includes("poltorareczna")) w.push({ etykieta: "EL.Walka.oburacz", wartosc: 0, aktywne: false, premiaBroni: mody.poltorareczna, opis: game.i18n.format("EL.Walka.oburaczOpis", { ile: zeZnakiem(mody.poltorareczna) }) });
@@ -368,8 +378,8 @@ function zasiegWrecz(aktor, item, bron, cel) {
 
 /**
  * Położenie żetonów przy ataku (walka/polozenie.mjs): `polozenie` wobec pierwszego celu (null bez mapy), `zaskoczenie`:
- * pozycja Ataku z Zaskoczenia (Cios w Plecy, Przyczajona Czapla, Ostrze Pyłu; null bez tych skryptów) z celami, które według mapy
- * warunku nie spełniają (`bez`, numery celów), i `uwagi` do okna: cel poza zasięgiem broni białej, atak dystansowy
+ * pozycja Ataku z Zaskoczenia (Cios w Plecy, Przyczajona Czapla, Ostrze Pyłu i warunki z przebiegu walki; null bez tych
+ * skryptów) z celami, które według mapy i pamięci walki warunku nie spełniają (`bez`, numery celów), i `uwagi` do okna: cel poza zasięgiem broni białej, atak dystansowy
  * na cel obok, Półmiecz na cel, który nie stoi obok, Cięcie i Zamaszysty Atak na cele, które nie stoją obok ciebie albo
  * obok siebie (śledzi, nie blokuje).
  */
@@ -427,16 +437,32 @@ function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null) {
   // Warunek dotyczy atakującego, a nie celu: zaznaczona ręcznie pozycja działa na wszystkie cele.
   const ostrze = (aktor.system.skrypty ?? []).find(x => x.skrypt === "ostrzePylu") ?? null;
   const wPyle = !!ostrze && postacWPyle(aktor);
-  let zaskoczenie = null;
-  if (cios || czapla || ostrze) {
-    const spelnia = p => (cios && !!p.flanka) || (czapla && !p.obok) || wPyle;
-    const bez = new Set(cios || czapla ? zPolozenia.flatMap((p, i) => p && !spelnia(p) ? [i] : []) : []);
-    const wszystkie = [cios?.zrodlo, czapla?.zrodlo, ostrze?.zrodlo].filter(Boolean).join(", ");
-    const zrodlo = [polozenie && cios && polozenie.flanka ? cios.zrodlo : "", polozenie && czapla && !polozenie.obok ? czapla.zrodlo : "",
-      wPyle ? ostrze.zrodlo : ""].filter(Boolean).join(", ");
-    zaskoczenie = { aktywne: (!!polozenie && spelnia(polozenie)) || wPyle, bez, zrodlo: zrodlo || wszystkie };
-  }
-  return { polozenie, zaskoczenie, uwagi, linia };
+  // Ocena każdego celu: spełnia (true), nie spełnia (false), nie wiadomo bez mapy (null); rules/zaskoczenie.mjs.
+  const wszystkieCele = zPolozenia.length ? zPolozenia : [null];
+  const zMapy = ocena => wszystkieCele.map(p => p ? ocena(p) : null);
+  const zrodla = [
+    ...(cios ? [{ zrodlo: cios.zrodlo, cele: zMapy(p => !!p.flanka) }] : []),
+    ...(czapla ? [{ zrodlo: czapla.zrodlo, cele: zMapy(p => !p.obok) }] : []),
+    ...(ostrze ? [{ zrodlo: ostrze.zrodlo, cele: wszystkieCele.map(() => wPyle || null) }] : []),
+    ...zaskoczenieZPrzebiegu(aktor, item, cele, zdolnosc)
+  ];
+  return { polozenie, zaskoczenie: pozycjaZaskoczenia(zrodla), uwagi, linia };
+}
+
+/**
+ * Atak z Zaskoczenia z przebiegu walki (skrypty z polem `zaskoczenie`, rules/zaskoczenie.mjs): Cios znikąd, Przewaga,
+ * Zaskakujący Cios, Niespodziewany Strzał, Błyskawiczne Natarcie, a w ataku Zwierzęcego Towarzysza Lot śmierci i Skrycie
+ * jego właściciela. Warunki z pamięci walki atakującego; poza walką „nie wiadomo” (pozycja do zaznaczenia).
+ */
+function zaskoczenieZPrzebiegu(aktor, item, cele, zdolnosc) {
+  const wlasciciele = aktor.type === "bestia" && game.actors
+    ? wlascicieleTowarzysza(uuidSwiata(aktorSwiata(aktor, game.actors)), game.actors.contents).map(w => ({ nazwa: w.name, skrypty: w.system?.skrypty ?? [] }))
+    : [];
+  const skrypty = skryptyPrzebiegu(aktor.system.skrypty ?? [], wlasciciele);
+  if (!skrypty.length) return [];
+  const wWalce = !!aktor.pamiec;
+  return zrodlaZPrzebiegu(skrypty, { warunek: wWalce ? aktor.warunekZdarzen() : null, licznik: wWalce ? aktor.licznikZdarzen() : null,
+    zdolnosc: zdolnosc?.nazwa ?? "", improwizowana: !!item?.system?.improwizowana, cele });
 }
 
 /**
@@ -559,14 +585,17 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   else if (koszt === "reakcja") zmiany["system.reakcje.wartosc"] = aktor.system.reakcje.wartosc - 1;
   const cele0 = aktor.system.walka.cele ?? [];
   const celePo = atakBezCelowania(zdolnosc) ? cele0
-    : rzuty.reduce((lista, r) => poAtaku(lista, r.cele[0] ?? { token: "", aktor: "" }, { jedenZnacznik: r.jedenZnacznik }), cele0);
+    : rzuty.reduce((lista, r) => poAtaku(lista, r.cele[0] ?? { token: "", aktor: "" },
+      { jedenZnacznik: r.jedenZnacznik, oznaczony: oznaczonyZKrwawienia(aktor, r.cele[0]) }), cele0);
   if (celePo !== cele0) zmiany["system.walka.cele"] = celePo;
   // Potężny Atak działa na jeden atak, a z Niegasnącą Potęgą do końca tury (zeruje go nowaTura).
   if (aktor.system.walka.poteznyAtak && !poteznyAtakNaTure(aktor.system.atuty ?? [])) zmiany["system.walka.poteznyAtak"] = 0;
   // Zamach działa na jeden atak.
   if (aktor.system.walka.zamach) zmiany["system.walka.zamach"] = false;
   // Pamięć walki: Atak (Rozpęd, Błyskawiczne Ciosy…) i ulgi kosztu tej zdolności; jeden zapis razem z kosztem.
-  await zapiszDzialanie(aktor, ulgi, ["atak", ...(okazyjny ? ["atakOkazyjny"] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : [])], { zmiany });
+  // Atak na każdy cel (`atak@<cel>`): Niespodziewany Strzał liczy cele, których postać jeszcze nie atakowała.
+  await zapiszDzialanie(aktor, ulgi, ["atak", ...(okazyjny ? ["atakOkazyjny"] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : []),
+    ...zdarzeniaAtakuNaCele(cele)], { zmiany });
   // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach (z pierwszego rzutu).
   const zmianyBroni = {};
   if (item && item.system.amunicja > 0) zmianyBroni["system.amunicja"] = item.system.amunicja - 1;
@@ -616,7 +645,7 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
     cele.forEach((c, i) => {
       if (!linia[i]) return;
       c.linia = linia[i];
-      if (efekty.linia.poNogach !== undefined) c.oznaczony = !!znajdzWpis(aktor.system.walka.cele ?? [], c)?.oznaczenie;
+      if (efekty.linia.poNogach !== undefined) c.oznaczony = !!znajdzWpis(aktor.system.walka.cele ?? [], c)?.oznaczenie || oznaczonyZKrwawienia(aktor, c);
     });
     // Strzały z bliska (Zwiadowca): pozycja okna, zaznaczona, gdy główny cel stoi według mapy nie dalej niż 10 m.
     const bliska = linia.includes("przestrzal") ? skryptPostaci(aktor, "strzalyZBliska") : null;

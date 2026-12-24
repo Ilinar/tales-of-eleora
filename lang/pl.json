@@ -1049,7 +1049,8 @@
         "brawura": "+1 Kość Brawury",
         "ofiarowanie": "Ofiarowanie (Koncentracja +2 przed Inkantacją)",
         "atakZaReakcje": "Atak za Reakcję (nie jest Atakiem Okazyjnym)",
-        "pogon": "Pogoń (test Sterowania, potem Atak Okazyjny bez drugiej Reakcji)"
+        "pogon": "Pogoń (test Sterowania, potem Atak Okazyjny bez drugiej Reakcji)",
+        "akcjaZaReakcje": "Akcja w ramach reakcji (Reakcja → Akcja, poziom Wyczerpania)"
       }
     },
     "Warianty": {
@@ -1205,6 +1206,15 @@
         "wypad": "Wypad: zasięg broni białej +1 m za każde 2 znaczniki Celowania na celu",
         "polmiecz": "Półmiecz: po Precyzji atak bronią dwuręczną tylko na przeciwnika obok, okno ataku o tym przypomina",
         "celObok": "Zdolność na postać obok: lista akcji ostrzega, gdy wskazana postać nie stoi obok",
+        "wezowaFlanka": "Wężowa Flanka: gdy towarzysz stoi na twoim polu, atakuje jak z Pełnej Flanki",
+        "ciosZnikad": "Cios znikąd: pierwszy atak w turze to Atak z Zaskoczenia",
+        "przewaga": "Przewaga: atak Bronią Improwizowaną po Zgarnięciu w tej turze to Atak z Zaskoczenia",
+        "zaskakujacyCios": "Zaskakujący Cios: atak z Gradu Ciosów to Atak z Zaskoczenia",
+        "niespodziewanyStrzal": "Niespodziewany Strzał: pierwszy atak na przeciwnika w tej walce to Atak z Zaskoczenia",
+        "blyskawiczneNatarcie": "Błyskawiczne Natarcie: pierwszy atak po tej akcji to Atak z Zaskoczenia",
+        "lotSmierci": "Lot śmierci: pierwszy atak towarzysza po Komendzie Pikuj to Atak z Zaskoczenia",
+        "skrycie": "Skrycie: pierwszy atak towarzysza po Komendzie Broń się w tej turze to Atak z Zaskoczenia",
+        "morderczeStrzaly": "Mordercze strzały: Krwawiący przeciwnik liczy się jako Oznaczony",
         "podpalenie": "Podpalenie: atak Oliwą z ręki, Przebicia zadają Obrażenia Fizyczne",
         "chlust": "Chlust: Podpalenie obejmuje do 3 celów obok ciebie i obok siebie",
         "falaGoraca": "Fala Gorąca: 1 poziom Podpalenia za każde 2 Przebicia przy trafieniu Oliwą",
@@ -1383,7 +1393,7 @@
         "penetracja": "Przebicie Pancerza (punkty)", "krwawienie": "Krwawienie z broni (poziomy)",
         "oszolomienie": "Oszołomienie z broni (poziomy)", "nadwyzka": "Obrażenia za przebicie ponad Pancerz", "penetracjaPrzebic": "Przebicie Pancerza za Przebicia w ataku",
         "obrazenia": "Dodatkowe obrażenia",
-        "atakOkazyjny": "Atak Okazyjny", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie", "oznaczenieReakcja": "Oznaczenie w ramach reakcji", "okrzykDarmowy": "Okrzyk (darmowy)", "okrzykReakcja": "Okrzyk w ramach reakcji", "preparatReakcja": "Preparat w ramach reakcji", "oznaczenieWszystkich": "Oznaczenie wszystkich wskazanych", "precyzja": "Precyzja",
+        "atakOkazyjny": "Atak Okazyjny", "celowanie": "Celowanie", "oznaczenie": "Oznaczenie", "oznaczenieReakcja": "Oznaczenie w ramach reakcji", "okrzykDarmowy": "Okrzyk (darmowy)", "okrzykReakcja": "Okrzyk w ramach reakcji", "preparatReakcja": "Preparat w ramach reakcji", "akcjaZaReakcje": "Akcja w ramach reakcji (Wyczerpanie)", "oznaczenieWszystkich": "Oznaczenie wszystkich wskazanych", "precyzja": "Precyzja",
         "poteznyAtak": "Potężny Atak", "przeladowanie": "Przeładowanie", "inne": "Inne (opis w czacie)",
         "nowaUmiejetnosc": "Nauka nowej umiejętności (od zera)",
         "okrzyk": "Okrzyki", "magia": "Testy Magii (okno zaklęcia)", "okrzykWzmocnienie": "Okrzyki (mniej sukcesów na wzmocnienie)", "splendor": "Splendor", "inicjatywa": "Inicjatywa (do wyniku)",
@@ -1559,6 +1569,11 @@
       "jakPrzygotowanie": "{zrodlo}: {nazwa} jest traktowany tak, jakby wykonał Przygotowanie.",
       "zDwochNog": "{zrodlo}: towarzysz drugi raz w tej turze trafił tego samego przeciwnika ({nazwa}). Przeciwnik zostaje Ogłuszony; nałóż stan ręcznie.",
       "kleszcze": "{zrodlo}: {nazwa} i towarzysz trafili w tej turze tego samego przeciwnika ({cel}). {nazwa} może wykonać darmową reakcję Skoku."
+    },
+    "Wyczerpanie": {
+      "nazwa": "Wyczerpanie",
+      "dopisek": "{nazwa} wykonuje akcję w ramach reakcji (Reakcja → Akcja). Wyczerpanie: {poziom} (poziomy Zmęczenia do końca następnej tury, potem znikają wszystkie naraz).",
+      "drugiRaz": "{zrodlo}: zasady pozwalają na to raz w turze."
     },
     "Nokaut": {
       "tytul": "{cel} traci przytomność od ataku postaci {nazwa}.",

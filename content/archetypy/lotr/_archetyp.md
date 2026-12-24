@@ -46,6 +46,9 @@ skrypty:
   # Poziom 1 – Cios w Plecy: atak wręcz z flanki to atak z Zaskoczenia (cel broni się jak Zaskoczony).
   - skrypt: ciosWPlecy
     odPoziomu: 1
+  # Poziom 10 – Cios znikąd: pierwszy atak w turze to atak z Zaskoczenia (w walce pozycja zaznacza się sama).
+  - skrypt: ciosZnikad
+    odPoziomu: 10
 ---
 ## Poziom 1 – Cios w Plecy
 
@@ -87,7 +90,7 @@ Twój Podstawowy Ruch jest o 1 metr dłuższy.
 
 Otrzymujesz premię 2 kostek do ataków z Zaskoczenia.
 
-*W Foundry: okno ataku ma pozycję „Zaskakujący Atak” (+2 kości). Zaznacza się sama, gdy cel jest Zaskoczony albo Rozproszony albo gdy na mapie atakujesz wręcz z flanki (Cios w Plecy). W innym ataku z Zaskoczenia zaznacz ją sam.*
+*W Foundry: okno ataku ma pozycję „Zaskakujący Atak” (+2 kości). Zaznacza się sama, gdy cel jest Zaskoczony albo Rozproszony albo gdy okno samo zaznacza pozycję „Atak z Zaskoczenia” (na przykład Cios w Plecy na mapie albo Cios znikąd w walce). W innym ataku z Zaskoczenia zaznacz ją sam.*
 
 ## Poziom 8 – Niezwykły Instynkt
 
@@ -105,4 +108,4 @@ Twój Podstawowy Ruch jest o 1 metr dłuższy.
 
 Twój pierwszy atak w każdej turze jest Atakiem z Zaskoczenia.
 
-*W Foundry: system nie liczy ataków w turze. Przed pierwszym atakiem w turze nałóż na cel stan Zaskoczenie (HUD żetonu), a po ataku go zdejmij. Cel broni się wtedy jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same.*
+*W Foundry: w walce okno twojego pierwszego ataku w każdej turze ma zaznaczoną pozycję „Atak z Zaskoczenia”: cel broni się jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same. Gdy postaci nie ma na liście walki, zaznacz tę pozycję sam.*

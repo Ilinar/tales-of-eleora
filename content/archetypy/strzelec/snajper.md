@@ -40,6 +40,9 @@ skrypty:
   # Poziom 8 – Na Wylot: połowa obrażeń dla postaci za głównym celem (do 2 m).
   - skrypt: naWylot
     odPoziomu: 8
+  # Poziom 10 – Niespodziewany Strzał: atak na przeciwnika, którego w tej walce jeszcze nie atakowałeś, to atak z Zaskoczenia.
+  - skrypt: niespodziewanyStrzal
+    odPoziomu: 10
 ---
 ## Poziom 1 – Snajperskie Przeładowanie
 
@@ -99,4 +102,4 @@ Za każdy punkt Redukcji Pancerza powyżej Pancerza przeciwnika zadajesz dodatko
 
 Zawsze gdy wykonujesz pierwszy atak na nowego przeciwnika, potraktuj go jako Zaskoczonego.
 
-*W Foundry: przed pierwszym atakiem na nowego przeciwnika dodaj mu z HUD-u żetonu Zaskoczenie, a po ataku je zdejmij.*
+*W Foundry: w walce okno ataku na przeciwnika, którego jeszcze nie atakowałeś, ma zaznaczoną pozycję „Atak z Zaskoczenia”: cel broni się jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same. Przy ataku na kilku przeciwników jak Zaskoczeni bronią się tylko ci, których atakujesz pierwszy raz. Gdy postaci nie ma na liście walki, zaznacz tę pozycję sam.*

@@ -11,7 +11,8 @@ import { dodajCelowanie, dodajCelowanieWielu, znajdzWpis, kosciPrecyzji, MAX_CEL
 import { celowanieJakPrecyzja, celeZamachu, wieleOznaczen, celeAkcjiCelowania } from "../rules/atuty.mjs";
 import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapiszZdarzenia, ileZdarzen, potrzebujePamieci, warunekPamieci,
   przygotowaniaZeSkryptow } from "../rules/pamiec.mjs";
-import { partnerzyWiezi } from "../rules/towarzysze.mjs";
+import { partnerzyWiezi, wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
+import { pamiecTowarzysza } from "../rules/zaskoczenie.mjs";
 import { poZaslonie } from "../rules/skrypty.mjs";
 import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
 import { metryZJednostekSceny } from "../rules/polozenie.mjs";
@@ -804,9 +805,15 @@ export class EleoraActor extends Actor {
     } catch { return 0; }
   }
 
-  /** Czy postać zapisuje własne zdarzenia w pamięci walki (rules/pamiec.mjs → potrzebujePamieci). */
+  /**
+   * Czy postać zapisuje własne zdarzenia w pamięci walki (rules/pamiec.mjs → potrzebujePamieci). Zwierzęcy Towarzysz także
+   * wtedy, gdy właściciel ma skrypt z warunkiem z jego pamięci (Lot śmierci, Skrycie: rules/zaskoczenie.mjs).
+   */
   get zapisujeZdarzenia() {
-    return potrzebujePamieci(this.system.atuty ?? [], this.system.skrypty ?? []);
+    if (potrzebujePamieci(this.system.atuty ?? [], this.system.skrypty ?? [])) return true;
+    if (this.type !== "bestia" || !game.actors) return false;
+    return wlascicieleTowarzysza(uuidSwiata(aktorSwiata(this, game.actors)), game.actors.contents)
+      .some(w => pamiecTowarzysza(w.system?.skrypty ?? []));
   }
 
   /**

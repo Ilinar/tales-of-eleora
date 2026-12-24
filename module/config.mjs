@@ -277,7 +277,8 @@ export const WYWOLANIA = {
   uzyciePreparatu: "EL.Zdolnosc.wywolanie.uzyciePreparatu",
   ofiarowanie: "EL.Zdolnosc.wywolanie.ofiarowanie",
   atakZaReakcje: "EL.Zdolnosc.wywolanie.atakZaReakcje",
-  pogon: "EL.Zdolnosc.wywolanie.pogon"
+  pogon: "EL.Zdolnosc.wywolanie.pogon",
+  akcjaZaReakcje: "EL.Zdolnosc.wywolanie.akcjaZaReakcje"
 };
 
 /** Zdrowie odzyskiwane działaniem „leczenie” (Łza Życia). */
@@ -364,17 +365,20 @@ export const DARMOWE_DZIALANIA = {
   okrzykReakcja: { koszt: "reakcja Okrzyku", wywolanie: "okrzyk" },
   // Preparat z panelu Alchemii w ramach reakcji (Zawsze pod ręką): wybór receptury bez rzucanych (PREPARATY_RZUCANE).
   preparatReakcja: { koszt: "reakcja Interakcji", wywolanie: "uzyciePreparatu" },
+  // Akcja w ramach reakcji (Dziki Ruch, plemię Turianie): −1 Reakcja, +1 Akcja i 1 poziom Zmęczenia w efekcie
+  // „Wyczerpanie” do końca następnej tury postaci (rules/wyczerpanie.mjs).
+  akcjaZaReakcje: { koszt: "reakcja", wywolanie: "akcjaZaReakcje" },
   inne:          { koszt: "darmowe działanie", wywolanie: null }
 };
 
 /** Cele efektu „darmowe”, które kosztują Reakcję (pozycja w grupie reakcji, nie darmowych). */
+export const DARMOWE_ZA_REAKCJE = ["oznaczenieReakcja", "okrzykReakcja", "preparatReakcja", "akcjaZaReakcje"];
+
 /**
  * Okrzyk bez zdolności: zasięg w metrach i liczba celów (rules/okrzyki.mjs). Więcej dają `statystyka: zasiegOkrzyku`
  * i `limit: celeOkrzyku`; okno Okrzyku tylko ostrzega.
  */
 export const OKRZYK = { zasieg: 3, cele: 1 };
-
-export const DARMOWE_ZA_REAKCJE = ["oznaczenieReakcja", "okrzykReakcja", "preparatReakcja"];
 
 /** Rodzaje receptur, których preparat się rzuca (wymaga Ataku): nie ma ich na liście „Zawsze pod ręką”. */
 export const PREPARATY_RZUCANE = ["pyl", "petarda", "raca"];
@@ -1017,6 +1021,19 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   Osaczony (Psubrat);
  * - `nieuchwytny`: do Osaczenia postaci potrzeba o jednego przeciwnika więcej (Nieuchwytny);
  * - `wypad`: zasięg broni białej +1 m za każde 2 znaczniki Celowania na atakowanym celu (Fechmistrz);
+ * - `wezowaFlanka`: gdy żeton Zwierzęcego Towarzysza stoi na polu właściciela (Oplecenie), atak towarzysza jest jak
+ *   z Pełnej Flanki (Żmijołap).
+ * Atak z Zaskoczenia z przebiegu walki (pole `zaskoczenie`, rules/zaskoczenie.mjs): pozycja okna ataku „Atak
+ * z Zaskoczenia”, zaznaczona sama, gdy warunek jest spełniony (bez walki do zaznaczenia):
+ * - `ciosZnikad`: pierwszy atak w turze (Łotr);
+ * - `przewaga`: atak Bronią Improwizowaną po Zgarnięciu w tej turze (Awanturnik);
+ * - `zaskakujacyCios`: atak z ramki Grad Ciosów (Zbir);
+ * - `niespodziewanyStrzal`: atak na cel, którego postać jeszcze nie atakowała w tej walce (Snajper);
+ * - `blyskawiczneNatarcie`: pierwszy atak po akcji Błyskawiczne Natarcie (Turak);
+ * - `lotSmierci`, `skrycie` (`towarzysz`: skrypt właściciela w ataku towarzysza): pierwszy atak towarzysza po Komendzie
+ *   Pikuj, a po Komendzie Broń się tylko w tej samej turze (Sokolnik, Żmijołap);
+ * - `morderczeStrzaly`: Krwawiący przeciwnik jest dla postaci Oznaczony: kości z atutów przy Oznaczonym celu, Po nogach,
+ *   a po ataku zostaje mu 1 znacznik Celowania (Stalomiot).
  * Rzut preparatem (przycisk „Rzuć” w panelu Alchemii, rules/rzut.mjs, walka/preparaty.mjs):
  * - `podpalenie`: pozycja listy akcji to atak Oliwą z ręki (wręcz); Przebicia zadają Obrażenia Fizyczne (Piroman);
  * - `chlust`: Podpalenie obejmuje do 3 celów obok ciebie i obok siebie (Piroman);
@@ -1122,6 +1139,19 @@ export const SKRYPTY_ATUTOW = {
   wypad: { etykieta: "EL.Atut.skrypty.wypad" },
   polmiecz: { etykieta: "EL.Atut.skrypty.polmiecz" },
   celObok: { etykieta: "EL.Atut.skrypty.celObok" },
+  wezowaFlanka: { etykieta: "EL.Atut.skrypty.wezowaFlanka" },
+  // Atak z Zaskoczenia z przebiegu walki (rules/zaskoczenie.mjs): `pamiec`: warunek pamięci walki (rules/pamiec.mjs →
+  // warunekPamieci), `zdolnosc`: tylko atak z ramki o tej nazwie, `improwizowana`: tylko Bronią Improwizowaną,
+  // `nowyCel`: cel jeszcze nie atakowany w tej walce. `towarzysz`: skrypt właściciela, warunek z pamięci jego towarzysza.
+  ciosZnikad: { etykieta: "EL.Atut.skrypty.ciosZnikad", pamiec: true, zaskoczenie: { pamiec: { po: "atak", okres: "tura", ile: 0 } } },
+  przewaga: { etykieta: "EL.Atut.skrypty.przewaga", pamiec: true, zaskoczenie: { improwizowana: true, pamiec: { po: "uzycie:zgarnięcie", okres: "tura" } } },
+  zaskakujacyCios: { etykieta: "EL.Atut.skrypty.zaskakujacyCios", zaskoczenie: { zdolnosc: "Grad Ciosów" } },
+  niespodziewanyStrzal: { etykieta: "EL.Atut.skrypty.niespodziewanyStrzal", pamiec: true, zaskoczenie: { nowyCel: true } },
+  blyskawiczneNatarcie: { etykieta: "EL.Atut.skrypty.blyskawiczneNatarcie", pamiec: true,
+    zaskoczenie: { pamiec: { po: "uzycie:błyskawiczne natarcie", okres: "walka", przed: ["atak"] } } },
+  lotSmierci: { etykieta: "EL.Atut.skrypty.lotSmierci", towarzysz: true, zaskoczenie: { pamiec: { po: "uzycie:pikuj", okres: "walka", przed: ["atak"] } } },
+  skrycie: { etykieta: "EL.Atut.skrypty.skrycie", towarzysz: true, zaskoczenie: { pamiec: { po: "uzycie:broń się", okres: "tura", przed: ["atak"] } } },
+  morderczeStrzaly: { etykieta: "EL.Atut.skrypty.morderczeStrzaly" },
   // „Jesteś traktowany tak, jakbyś wykonał Przygotowanie” (rules/pamiec.mjs → przygotowaniaZeSkryptow): pamięć dostaje
   // Przygotowanie bez zmiany Akcji i Reakcji, gdy zaszło `zdarzenie` (`nr`: tylko to które w `okres`; `jesli`: tylko gdy
   // w tej turze zaszło też to zdarzenie).
