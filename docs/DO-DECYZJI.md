@@ -424,6 +424,11 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Czas wolny i podróż
 
+- **Gdzie tekst zasad**: czas wolny, podróż i test ciągły to trzy dzienniki w kompendium „Zasady” systemu, po jednej
+  stronie na temat. „Magiczne Leczenie” stoi pod Odpoczynkiem, a zdania o Zestawie i Pracowni Alchemicznej są cytatem
+  pod Alchemią, z dopiskiem, skąd pochodzą. Przykłady z części „Okna” są cytatem kursywą. Inna możliwość: kompendium
+  w module `core/`, jeden dziennik z osobnymi stronami, Narzędzia tylko w opisach przedmiotów. Zmiana:
+  `content/zasady/czas-wolny.md`, `podroz.md`, `test-ciagly.md`.
 ## Ekwipunek i zioła
 
 - **Przyciski tarcz na liście akcji.** Kałkan i Pawęż mają w opisie ramki „Zawieszenie” i „Osadzenie”, więc na

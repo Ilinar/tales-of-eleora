@@ -50,7 +50,7 @@
   },
   "packs": [
     { "name": "akcje", "label": "Akcje i reakcje", "path": "packs/akcje", "type": "Item", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
-    { "name": "zasady", "label": "Zasady: stany i rodzaje broni", "path": "packs/zasady", "type": "JournalEntry", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } }
+    { "name": "zasady", "label": "Zasady", "path": "packs/zasady", "type": "JournalEntry", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } }
   ],
   "packFolders": [
     { "name": "Tales of Eleora", "sorting": "m", "packs": ["akcje", "zasady"] }

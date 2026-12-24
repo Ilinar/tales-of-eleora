@@ -465,8 +465,8 @@ potwierdzenia z autorem. Kość Heroizmu, która podniesie wynik strzału do pro
 - [ ] Dokończyć lekturę: koniec rozdziału magii (Wiara, Alokacje, Dzika Magia, Emanacje), Statystyki dosłownie,
       Ekwipunek (cechy broni, pancerze).
 - [ ] Niejasności do wyjaśnienia z autorem: `docs/PYTANIA-DO-AUTORA.md`.
-- [ ] Reakcja „Oddanie inicjatywy” (obniża Inicjatywę do końca rundy, reszta tury za wybraną postacią):
-      najpierw przeczytać jej tekst dosłownie, potem wdrożyć.
+- [x] Reakcja „Oddanie inicjatywy”: przeczytać jej tekst dosłownie (jest w `content/akcje/oddanie-inicjatywy.md`).
+- [ ] Reakcja „Oddanie inicjatywy” w trackerze walki: partia 6.7 w `docs/PODRECZNIK-STAN.md`.
 - [ ] Opisy podstawowych akcji (`content/akcje/`) są streszczeniem strony zasad: autor może wkleić tekst dosłowny.
 - [ ] Moduł przygody do pf2e od znajomego użytkownika: wzór struktury przygody (Adventure + kompendia), jeśli go udostępni.
 - [ ] Potwierdzić z autorem zgodę na publiczne repo z treścią zasad (README już ją deklaruje).

@@ -696,6 +696,13 @@ z tym nie zgadzają: to błędy w blokach, do zgłoszenia autorowi.
 Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano przy danej pozycji.
 
 ### Zasady ogólne i walka
+- **Kradzież, tabela**: w kolumnie Nagroda Miasto i Bogata dzielnica mają same liczby „20” i „30”, bez „g”; Kara
+  w Miasteczku bez kropki, „Kalectwo Utrata ręki” bez dwukropka. Przykład daje 40 groszy za 4 sukcesy w Miasteczku,
+  czyli 10g za sukces, czego tabela nie mówi (pytanie 90).
+- **Czas wolny i podróż, drobne**: brak przecinków w „Aby znaleźć przedmiot danego poziomu musisz”, „gdy wyrzucisz
+  4 sukcesy w teście Alchemii możesz”, „test Woli by sprawdzić”, „za każdą kostkę, na której nie wypadnie sukces
+  otrzymuje”; „możesz wykonać akcje treningu” (akcję?); „punkty zmęczenia” małą literą w Zasadzie Alternatywnej;
+  zdanie o Zestawie Alchemicznym bez kropki.
 - **Wola czy Odporność**: Atrybuty mówią, że Wola zmniejsza obrażenia Ogłuszające, a Statystyki i Walka, że robi to
   Odporność ze zbroi. System liczy Odporność.
 - **Ogłuszenie**: zasady nie mają takiego stanu. Specjalizacja w broni Obuchowej „wywołuje Ogłuszenie”, a sama broń

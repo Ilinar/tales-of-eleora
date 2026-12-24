@@ -115,3 +115,4 @@
 - Worker 4.10: wysłane 4.10g i 4.10j.
 - Pytania 79–83 przeniesione do części Atuty i zdolności jako 113–117 (każda część ma własną numerację; nowe pytania o zdolności typów dopisuj tam).
 - Projekt etapu 6 wpisany do PODRECZNIK-STAN (## Etap 6: partie, 6.1–6.7), pytania 79–93 w części Zasady ogólne. 6.1 (sama treść) zlecam obok 4.10.
+- 6.1 gotowe (3 dzienniki zasad, tekst Oddania inicjatywy, etykieta „Zasady”), commit poniżej.

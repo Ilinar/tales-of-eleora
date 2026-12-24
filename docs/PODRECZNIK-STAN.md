@@ -1162,11 +1162,11 @@ Pliki i fragmenty strony:
 Czego nie robić: akcji Okna nie zapisywać jako `typ: akcja` w `content/akcje/`, bo to kompendium buduje listę akcji
 walki na zakładce Bitwa (koszt z nagłówka staje się przyciskiem).
 
-- [ ] Dziennik „Czas wolny (Okna)” (`content/zasady/czas-wolny.md`)
-- [ ] Dziennik „Podróż i obozowisko” (`content/zasady/podroz.md`)
-- [ ] Dziennik „Test Ciągły” (`content/zasady/test-ciagly.md`)
-- [ ] Tekst dosłowny Oddania inicjatywy (`content/akcje/oddanie-inicjatywy.md`)
-- [ ] Etykieta kompendium „Zasady” w `system.json`; w `docs/PLAN.md` odhaczyć „najpierw przeczytać jej tekst dosłownie”
+- [x] Dziennik „Czas wolny (Okna)” (`content/zasady/czas-wolny.md`)
+- [x] Dziennik „Podróż i obozowisko” (`content/zasady/podroz.md`)
+- [x] Dziennik „Test Ciągły” (`content/zasady/test-ciagly.md`)
+- [x] Tekst dosłowny Oddania inicjatywy (`content/akcje/oddanie-inicjatywy.md`)
+- [x] Etykieta kompendium „Zasady” w `system.json`; w `docs/PLAN.md` odhaczyć „najpierw przeczytać jej tekst dosłownie”
 
 **Wybory (6.1)**
 - **Gdzie tekst**: trzy dzienniki w kompendium `zasady` systemu. Inna możliwość: kompendium w module `core/`

@@ -1,0 +1,114 @@
+---
+typ: dziennik
+nazwa: Czas wolny (Okna)
+---
+Podczas waszych przygód mogą, a nawet powinny pojawić się przerwy między intensywnymi wydarzeniami – takie przerwy nazywamy Oknami. Podczas tych przerw postacie graczy będą mogły odpocząć, aby się wyleczyć, spotkać się z rodziną i przyjaciółmi, zamówić nowy sprzęt, potrenować czy zająć się swoją pracą.
+
+Zwykle w każdym tygodniu Okna postać wykonuje jeden darmowy odpoczynek, a ponadto może wykonać jedną akcję Okna. Jeśli wasza kampania jest bardziej intensywna, Mistrz Gry może zdecydować, aby w danym tygodniu postać mogła wykonać 2 lub więcej akcji.
+
+Jeśli wasza kampania dzieje się szybko, Mistrz Gry może zdecydować, że podczas każdego dłuższego odpoczynku (nocleg, obozowanie) gracze mogą podjąć jedną akcję (z wyjątkiem pracy).
+
+*W Foundry: akcje Okna w tygodniu liczy MG albo gracz sam.*
+
+Oto akcje, które postacie graczy mogą wykonać w wolnym czasie:
+
+### Odpoczynek
+
+W ramach tej akcji postać skupia się na odpoczynku i regeneracji. Podczas Odpoczynku postać leczy wszystkie Obrażenia Ogłuszające oraz wykonuje test Krzepy i leczy tyle punktów Obrażeń Fizycznych i Zatrucia, ile wyrzuciła sukcesów. Ponadto postać musi wykonać tę akcję, jeśli chce się poddać opiece lekarskiej.
+
+Jeśli postać była leczona magicznie, w pierwszej kolejności leczone są te obrażenia.
+
+#### Magiczne Leczenie
+
+Podczas gry postać może zostać uleczona w nienaturalny sposób, niemal natychmiastowo – za pomocą magii lub alchemii. Jeśli tak się zdarzy, ilość wyleczonych w ten sposób obrażeń zapisz w oknie Magicznego Leczenia. Jeśli podczas Odpoczynku będziesz leczył obrażenia – w pierwszej kolejności musisz wyleczyć obrażenia zapisane w oknie Magicznego Leczenia.
+
+Magiczne leczenie niemal natychmiast zasklepia rany i odbudowuje tkankę, ale tkanka ta jest sztuczna, obca dla leczonego i musi zostać nadbudowana przez jego organizm. Wyleczone w ten sposób rany pokrywają się błękitnymi lub srebrnymi bliznami, które z czasem, podczas naturalnego leczenia, tracą swój nienaturalny kolor.
+
+*Ze strony zasad, rozdział „I – Zasady”, część „Obrona i Życie”.*
+
+*W Foundry: przycisk „Odpoczynek” w ramce „Zdrowie” na zakładce Bitwa kasuje obrażenia Ogłuszające i rzuca test Krzepy, a przycisk na karcie testu w czacie leczy obrażenia Fizyczne. Okno Magicznego Leczenia to pole „Wyleczone magicznie” w tej samej ramce: sukcesy najpierw zmniejszają to pole, więc gracz poprawia je i obrażenia Fizyczne ręcznie. Zatrucie gracz też zmniejsza sam.*
+
+### Trening
+
+Postać może poświęcić swój czas na trening, w czasie którego może rozwinąć umiejętność bądź nauczyć się nowej, wytrenować któryś z atrybutów lub zdolności – a może zdobyć nową cechę. Pamiętaj, że zdobycie cechy powinno być związane z wydarzeniami podczas Przygód.
+
+Dzięki jednej akcji treningu możesz nauczyć się dowolnej zdolności, zaklęcia lub receptury, a także rozwinąć umiejętność lub atrybut o 1 poziom.
+
+Gdy rozwijasz Umiejętność bądź Atrybut, możesz wykonać akcje treningu, by zmniejszyć jego koszt. Wykonaj test rozwijanej umiejętności bądź atrybutu – za każdy sukces zmniejsz koszt rozwoju o 1 punkt doświadczenia – gdy wyrzucisz 0 sukcesów, trening się nie udaje. Koszt nie może spaść poniżej połowy podstawowego kosztu danej umiejętności. Taki trening można rozpocząć przed zdobyciem wymaganych punktów doświadczenia, lecz podczas ostatniej akcji treningu gracz musi już mieć ich odpowiednią liczbę. Trening nie musi być ciągły.
+
+*W Foundry: test rzuca się zwykłym testem z karty postaci. Karta liczy pełny koszt rozwoju, więc zniżkę gracz i MG uwzględniają sami, np. dopisując zaoszczędzone PD do zdobytego doświadczenia na zakładce Doświadczenie.*
+
+### Relacje
+
+Możesz poświęcić tydzień na skupienie się na relacjach – na rodzinie, partnerze, pracy społecznej, poznawaniu nowych ludzi itd. Zamiast relacji twoja postać może się skupić na swoim hobby, badaniach lub dowolnym innym działaniu, które przybliża ją do celu.
+
+Każda akcja poświęcona relacjom pozwala uzyskać 1 Kość Heroizmu.
+
+*W Foundry: gracz dopisuje Kość Heroizmu w ramce „Heroizm” na zakładce Bitwa.*
+
+### Poszukiwania
+
+Postać może poświęcić czas na poszukiwanie osób, przedmiotów lub informacji.
+
+#### Szukanie przedmiotów
+
+Większość przedmiotów codziennego użytku jest dość łatwa do znalezienia, a ich zakup wiąże się ze zwykłą transakcją, jednak przedmioty od 3 poziomu Trudności są rzadkie lub niemal zupełnie niedostępne. Aby znaleźć przedmiot danego poziomu musisz wyrzucić w teście Handlowania tyle sukcesów, ile wynosi Trudność tego przedmiotu.
+
+#### Szperanie w księgach
+
+Gdy szukasz jakiejś informacji, możesz zanurzyć się w księgach – czy to w posiadanych przez siebie, czy udostępnionych przez właściciela bądź jedną z nielicznych panleorskich bibliotek. W takim przypadku wykonaj test umiejętności Wiedza (bądź innej wybranej przez Mistrza Gry, jeśli szukasz informacji na jakiś konkretny temat) o ustalonej przez Mistrza Gry trudności.
+
+#### Plotkowanie
+
+Alternatywną formą poszukiwań jest Plotkowanie, czyli rozpytywanie ludzi i poruszanie siatki kontaktów. Gdy szukasz informacji w ten sposób, wykonaj test Blefu o ustalonej przez Mistrza Gry trudności.
+
+*W Foundry: gracz rzuca zwykły test tej umiejętności z karty postaci, a Trudność ustala MG.*
+
+### Praca
+
+Postać może poświęcić się pracy zarobkowej – wybierz, jaką pracą ma się zająć.
+
+#### Praca Zarobkowa
+
+Wybierz jedną z umiejętności niebojowych i wykonaj jej test – za każdy sukces zarabiasz 5 groszy. Mistrz Gry może też podpowiedzieć ci, co w danej okolicy można robić dla zarobku – nie zawsze twoja najlepsza umiejętność będzie możliwa do wykorzystania.
+
+> *Na przykład postać postanawia zostać myśliwym: udaje się na łowy, wykonuje test Percepcji i wyrzuca 5 sukcesów – na koniec tygodnia zarobiła 25 groszy.*
+
+Może się zdarzyć, że twoja postać jest w czymś profesjonalistą (posiada cechę Rzemiosło) – wtedy zarobki z takiej pracy pomnóż przez dwa.
+
+> *Na przykład postać jest z zawodu kowalem i postanawia skupić się na swej pracy: wykonuje test Atletyki, wyrzucając 3 sukcesy – na koniec tygodnia zarabia 30 groszy.*
+
+#### Alchemia
+
+Podobnie jak Medycyna, Alchemia może być używana zarówno do zarabiania pieniędzy, jak i do warzenia mikstur na własne potrzeby – w takim przypadku postać powinna wykonać test Alchemii; za każdy sukces w tym teście może wykonać substancję 1 poziomu.
+
+> *Na przykład gdy wyrzucisz 4 sukcesy w teście Alchemii możesz wykonać 4 substancje 1 poziomu, dwie 2 poziomu lub jedną 4 poziomu.*
+
+Narzędzia Alchemiczne dają premię do tego testu:
+
+> **Zestaw Alchemiczny**: Gdy tworzysz preparaty podczas Okien, korzystając z Zestawu Alchemicznego, otrzymujesz premię 2 kostek do testów Alchemii
+> **Pracownia Alchemiczna**: Gdy tworzysz preparaty podczas Okien, korzystając z Pracowni Alchemicznej, otrzymujesz premię 5 kostek do testów Alchemii.
+
+*Ze strony zasad, rozdział „II – Postać”, część „Narzędzia Alchemiczne”.*
+
+#### Kradzież
+
+Twoja postać może zdecydować się na próbę kradzieży – najpierw zdecyduj, gdzie chcesz kraść, a następnie wykonaj test Kradzieży o odpowiedniej trudności, jeśli go zdasz, kradzież udaje się i zarabiasz odpowiednią liczbę groszy, jeśli nie – zostajesz złapany i otrzymujesz karę.
+
+<table><tbody><tr><td>Typ</td><td>Nagroda</td><td>Trudność</td><td>Kara</td></tr><tr><td>Przedmieścia/Wieś</td><td>5g</td><td>1</td><td>Chłosta – utrata połowy maksymalnych punktów życia.</td></tr><tr><td>Miasteczko</td><td>10g</td><td>2</td><td>Więzienie – jedno Okno za brakujący sukces</td></tr><tr><td>Miasto</td><td>20</td><td>3</td><td>Więzienie – 2 Okna za brakujący sukces.</td></tr><tr><td>Bogata dzielnica/Dwór</td><td>30</td><td>4</td><td>Obcięcie Ręki – Kalectwo Utrata ręki</td></tr></tbody></table>
+
+> *Na przykład postać decyduje się wybrać na rabunek w miasteczku i wykonuje test Kradzieży na 8 kostkach. Udało jej się wyrzucić 4 sukcesy, więc na koniec tygodnia zarabia 40 groszy. Gdyby wyrzuciła tylko 1 sukces – przez jedno Okno siedziałaby w więzieniu.*
+
+#### Walki
+
+Twoja postać może zdecydować się na udział w nielegalnych walkach bądź turniejach – w takim przypadku wykonuje test umiejętności bojowej (broń ciężka, broń lekka, walka wręcz) i za każdy sukces zarabia 10 groszy, za każdą kostkę, na której nie wypadnie sukces otrzymuje 1 punkt Obrażeń Fizycznych.
+
+> *Na przykład postać postanawia wziąć udział w nielegalnych walkach, wykonuje test Broni Ciężkiej na 8 kostkach. Udało jej się wyrzucić 4 sukcesy, więc na koniec tygodnia zarabia 40 groszy i otrzymuje 4 Obrażenia Fizyczne.*
+
+*W Foundry (Praca): gracz rzuca zwykły test z karty postaci, liczy zarobek sam i wpisuje go do sakiewki na zakładce Ekwipunek. Premię Narzędzi Alchemicznych wpisuje w oknie testu jako dodatkowe kości, a obrażenia z Walk zadaje sobie ręcznie.*
+
+#### Opieka Medyczna
+
+Prócz używania Medycyny do Pracy Zarobkowej możesz jej używać do opieki nad rannymi towarzyszami. Wykonaj test Medycyny – za każdy sukces możesz uleczyć jeden punkt życia jednej postaci; sukcesy możesz dowolnie rozdzielić między pacjentów, którymi się opiekujesz.
+
+*W Foundry: gracz rzuca test Medycyny z karty postaci, a wyleczone punkty gracze albo MG odejmują od obrażeń na kartach pacjentów ręcznie.*
