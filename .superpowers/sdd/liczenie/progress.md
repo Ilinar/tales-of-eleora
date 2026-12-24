@@ -17,3 +17,5 @@ Plan: C:\Users\luczy\.claude\plans\co-jest-w-projekcie-radiant-pearl-of-c925c12a
 - da763f9: dopisek o przebudowie magii usunięty z 58 atutów, PLAN.md, ATUTY-PLAN.md.
 - Wysłani: worker (lista docs/LICZENIE-STAN.md, główne drzewo, tylko ten plik) i worker etapu 3 (obszary, worktree; scalam sam).
 - Użytkownik: następny w kolejce plan „Mniej czerwieni i czytelne kompendia” (~/.claude/plans/ca-y-system-warhammera-jest-velvety-creek-of-ffd43cdd-995b-4a88-8161-6dec1336ac8e.md), po nim wydanie (0.13.1). Wysłany worker (tylko styles/pergamin.css i POSTEPY, Foundry z e2e wyglądu).
+- ee5c222 wygląd (mniej czerwieni, kompendia, foldery; e2e: 200 37/37, 202 35/37 — dwa niezaliczone to zielone/szare napisy w kartach rzutów 4,35 < 4,5, poza zakresem; zrzuty tmp/wyglad/). Wydanie 0.13.1 (58801a5, tag, Action OK).
+- 0bf40dd: konwerter Markdown — nagłówek tuż nad listą i listy numerowane (tabela ran w podręczniku miała surowe „####”). Pójdzie w następnym wydaniu.
