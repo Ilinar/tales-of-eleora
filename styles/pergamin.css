@@ -150,6 +150,26 @@
   color-scheme: light;
 }
 
+/* Foundry ustawia kolory przycisków na samym przycisku, więc zmienne trzeba podać przyciskom, nie oknu.
+   Przyciski z samą ikoną zostają bez tła, tylko z burgundową ikoną. */
+:is(.application:is(.eleora, .eleora-pergamin, .combat-sidebar.sidebar-popout) .window-content, .combat-sidebar, .chat-message)
+  :is(button, a.button):not(.inline-control, .icon, .ui-control, .header-control) {
+  --button-background-color: var(--el-akcent);
+  --button-text-color: var(--el-na-akcencie);
+  --button-border-color: var(--el-zloto);
+  --button-hover-background-color: var(--el-akcent-jasny);
+  --button-hover-text-color: var(--el-na-akcencie);
+  --button-hover-border-color: var(--el-zloto-jasne);
+  --button-focus-outline-color: var(--el-zloto);
+}
+:is(.application:is(.eleora, .eleora-pergamin, .combat-sidebar.sidebar-popout) .window-content, .combat-sidebar, .chat-message)
+  :is(button, a.button):is(.inline-control, .icon, .ui-control) {
+  --button-text-color: var(--el-akcent);
+  --button-hover-text-color: var(--el-akcent-jasny);
+  --button-hover-background-color: var(--el-wiersz);
+  --button-focus-outline-color: var(--el-zloto);
+}
+
 .application:is(.eleora, .eleora-pergamin, .combat-sidebar.sidebar-popout) .window-content {
   background: var(--el-tlo);
   color: var(--el-tekst);
@@ -635,10 +655,8 @@
   & .combat-tracker .token-initiative { color: var(--el-akcent); font-family: var(--el-naglowki); font-weight: 700; }
   & .combat-tracker .token-initiative button { filter: drop-shadow(0 0 2px rgba(43, 33, 24, 0.6)); }
   & .combat-tracker .token-effect[src$=".svg"] { filter: brightness(0) opacity(0.75); }
+  & .combat-controls button:not(.icon) { font-family: var(--el-naglowki); font-weight: 700; letter-spacing: 0.03em; }
   & .combat-controls button {
-    font-family: var(--el-naglowki);
-    font-weight: 700;
-    letter-spacing: 0.03em;
     color: var(--el-na-akcencie);
     background: var(--el-guzik);
     border: 1px solid var(--el-zloto);
