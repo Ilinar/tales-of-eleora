@@ -34,7 +34,7 @@ Pozycje, przy których rodzaj pracy nie jest pewny:
 - [x] Etap 1.4: Tatuaże Mazari i trucizny (B)
 - [x] Etap 1.5: jednorazowe znaczniki, powtórne „Nałóż” i Moc po zdarzeniu (B)
 - [x] Etap 1.6: zapamiętane wybory (B)
-- [ ] Przegląd etapu 1
+- [x] Przegląd etapu 1
 - [ ] Etap 2.1: położenie żetonów na mapie (A)
 - [ ] Etap 2.2: stan celu i własny stan (A)
 - [ ] Etap 2.3: wynik ataku: trafienie, chybienie, zranienie (A)
@@ -45,7 +45,7 @@ Pozycje, przy których rodzaj pracy nie jest pewny:
 - [ ] Przegląd etapu 2
 - [x] Etap 3.1: obszary na mapie (D)
 - [x] Etap 3.2: skutki na początku tury z efektu na postaci (D)
-- [ ] Przegląd etapu 3
+- [x] Przegląd etapu 3
 - [ ] Etap 4.1: efekt podnosi albo obniża poziom atrybutu (E)
 - [ ] Etap 4.2: efekt zdejmuje stan, leczy albo zmniejsza Zatrucie (E)
 - [ ] Etap 4.3: odporność na stan przez pewien czas (E)
