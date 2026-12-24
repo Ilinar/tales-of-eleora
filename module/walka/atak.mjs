@@ -288,7 +288,8 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     w.push(z ? { etykieta: "EL.Rodzaj.szermiercza", wartosc: z.wartosc, aktywne: !inne.length, opis: [`${L(ATRYBUTY[z.atrybut].etykieta)} (${z.zrodlo})`, masz].filter(Boolean).join(", ") }
       : { etykieta: "EL.Rodzaj.szermiercza", wartosc: mody.szermiercza, aktywne: !inne.length, opis: masz || L("EL.Walka.szermierczaOpis") });
   }
-  if (r.includes("kawaleryjska")) w.push({ etykieta: "EL.Walka.pieszo", wartosc: mody.kawaleryjska });
+  // System nie wie, czy atakujący siedzi na koniu: karę za walkę pieszo zaznacza gracz.
+  if (r.includes("kawaleryjska")) w.push({ etykieta: "EL.Walka.pieszo", wartosc: mody.kawaleryjska, aktywne: false });
   if (r.includes("drzewcowa")) w.push({ etykieta: "EL.Walka.sasiedniePole", wartosc: mody.drzewcowa, aktywne: !!polozenie?.obok,
     ...(polozenie?.obok ? { opis: L("EL.Walka.zMapy") } : {}) });
   // Atak z Zaskoczenia z położenia (Cios w Plecy: z flanki, Przyczajona Czapla: na cel, który nie stoi obok) i z przebiegu

@@ -54,7 +54,8 @@ const efektyPostaci = aktor => (aktor?.items ?? []).filter(i => i.type === "efek
 const aktorZUuid = uuid => (uuid && fromUuidSync(uuid, { strict: false })) || null;
 
 /** Obszar przypięty do tego żetonu (aura zaklęcia, Sztandar): jedzie z nim, więc nie działa na samego właściciela. */
-const przypietyDo = (region, zeton) => region.attachment?.token === zeton.id;
+// W v14 attachment.token to dokument żetonu (samo id jest tylko w _source), więc przyjmujemy oba.
+const przypietyDo = (region, zeton) => (region.attachment?.token?.id ?? region.attachment?.token) === zeton.id;
 
 /** Obszary systemu na scenie żetonu, w których żeton stoi (bez przypiętych do niego). */
 function obszaryZetonu(zeton) {
