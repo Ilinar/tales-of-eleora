@@ -281,7 +281,7 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   const zaslona = zaslonaPrzyZdolnosci(aktor.system.skrypty ?? [], z.nazwa);
   if (zaslona) await aktor.update({ "system.zaslona.ile": (aktor.system.zaslona.ile ?? 0) + 1 });
   return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga,
-    dopisek: [zaslona ? game.i18n.format("EL.Atut.skrypty.zaslonaPrzyZdolnosci", { zrodlo: zaslona.zrodlo, wartosc: aktor.system.zaslona.wartosc }) : "", dopisekMagii]
+    dopisek: [zaslona ? game.i18n.format("EL.Atut.skrypty.zaslonaPrzyZdolnosci", { zrodlo: zaslona.zrodlo, wartosc: aktor.system.zaslona.ile > 1 ? aktor.system.zaslona.laczna : aktor.system.zaslona.wartosc }) : "", dopisekMagii]
       .filter(Boolean).join(" ") }));
 }
 

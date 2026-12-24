@@ -102,3 +102,14 @@ test("Okrzyk z kośćmi do Hartu: pozycja w rzucie Hartu, zaznaczona, do odznacz
   assert.deepEqual(w.map(x => [x.etykieta, x.wartosc, x.aktywne]), [["Do Boju!", 2, true]]);
   assert.deepEqual(wierszePuliZAtutow(e, ["test", "zwinnosc"]), []);
 });
+
+test("po przeglądzie: token z uzyta i ile 0 zachowuje Zasłonę; Kły nie wyłączają Szermierczej", async () => {
+  const { migrujZaslone } = await import("../module/rules/pochodne.mjs");
+  const { inneWRekach } = await import("../module/rules/bron.mjs");
+  assert.equal(migrujZaslone({ uzyta: true, ile: 0 }).ile, 1);
+  assert.equal(migrujZaslone({ uzyta: false, ile: 2 }).ile, 2);
+  assert.deepEqual(inneWRekach([
+    { id: "s", name: "Szabla", type: "bron", system: { zalozona: true } },
+    { id: "k", name: "Kły", type: "bron", system: { zalozona: true, naturalna: true } }
+  ], "s"), []);
+});

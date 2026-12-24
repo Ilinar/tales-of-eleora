@@ -26,7 +26,8 @@ export function migrujTarcze(dane) {
  */
 export function migrujZaslone(zaslona) {
   if (!zaslona || typeof zaslona !== "object" || !("uzyta" in zaslona)) return zaslona;
-  if (!("ile" in zaslona)) zaslona.ile = zaslona.uzyta ? 1 : 0;
+  // Token niepołączony: Foundry składa jego stare `uzyta` z `ile: 0` aktora, więc `uzyta: true` wygrywa z zerem.
+  if (!("ile" in zaslona) || (zaslona.uzyta && !Number(zaslona.ile))) zaslona.ile = zaslona.uzyta ? 1 : 0;
   delete zaslona.uzyta;
   return zaslona;
 }

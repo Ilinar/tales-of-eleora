@@ -166,7 +166,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
 
     // Czerwona ikona przy poziomie, który nie spełnia zasad (tylko postać gracza; limit atrybutu tylko w trakcie tworzenia).
     const braki = aktor.type === "postac" ? brakiPoziomow({ atrybuty: s.atrybuty, umiejetnosci: s.umiejetnosci, definicje: UMIEJETNOSCI,
-      maxAtrybut: s.tworzenie.zakonczone ? null : s.tworzenie.maxAtrybut }) : null;
+      maxAtrybut: !s.tworzenie.zakonczone && (Number(s.pd?.zdobyte) || 0) <= 0 ? s.tworzenie.maxAtrybut : null }) : null;
     const ostrzezenie = lista => (lista ?? []).map(opisBrakuPoziomu).join(" ");
     const atrybuty = Object.entries(ATRYBUTY).map(([k, def]) => {
       const a = s.atrybuty[k];

@@ -32,7 +32,8 @@ export function bronieDoAtaku(bronie) {
 
 /**
  * Szermiercza („Gdy nie używasz żadnej innej broni ani tarczy (również zawieszonego kałkana)”): nazwy innych rzeczy
- * w ręku postaci. Liczy się założona broń poza tą, którą postać atakuje, i poza atakami bez broni, oraz używana tarcza.
+ * w ręku postaci. Liczy się założona broń poza tą, którą postać atakuje, poza atakami bez broni i bronią naturalną
+ * (Kły, Szczypce), oraz używana tarcza.
  * Pusta lista: premia Szermierczej jest zaznaczona w oknie ataku.
  * @param {{id?:string, name:string, type:string, system:{zalozona?:boolean, bezBroni?:boolean, uzywana?:boolean}}[]} przedmioty
  * @param {string} [atakId]  id broni ataku
@@ -40,7 +41,7 @@ export function bronieDoAtaku(bronie) {
  */
 export function inneWRekach(przedmioty, atakId = "") {
   return przedmioty.filter(i => i.id !== atakId
-    && ((i.type === "bron" && i.system.zalozona && !i.system.bezBroni) || (i.type === "tarcza" && i.system.uzywana)))
+    && ((i.type === "bron" && i.system.zalozona && !i.system.bezBroni && !i.system.naturalna) || (i.type === "tarcza" && i.system.uzywana)))
     .map(i => i.name);
 }
 
