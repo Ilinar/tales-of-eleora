@@ -149,3 +149,4 @@
 - 66e056e: poprawki po przeglądzie kodu etapu 6 (punkty 1–9), 730 testów. Wysłane: testy e2e 6.7 z czystej kopii 66e056e (kroki w scratchpad/kroki-6.7.md) i poprawki treści 1–19 (worker-sonnet).
 - Poprawki treści etapu 6 (1–19) zrobione, 730 testów; dodatkowo POSTEPY: nazwa pozycji Rzemiosła.
 - Testy e2e 6.7 i poprawek (66e056e): 102/102, konsola czysta. Etap 6 i przegląd etapu 6 odhaczone, POSTEPY nagłówki, WATPLIWOSCI, CLAUDE.md status. Porcja 3 zamknięta.
+- Wydanie 0.12.0 (24cfe08, tag v0.12.0): push main + tag, Action OK. Decyzje użytkownika 24.12 rano: Flanka tylko w zasięgu + Pięściarz (83be763); bez cofania oddania, Opieka z bieżącej sceny (fc893b2); Władca Bestii zostaje wg nowej strony.
