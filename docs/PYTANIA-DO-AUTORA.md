@@ -110,8 +110,8 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     trzech strefach: pole wybuchu, pola o 1 kratkę dalej, pola o 2 kratki dalej.
 34. **Licencjonowany Mag**: Rozstrzygnięte (odpowiedzi graczy, gracze 26 · AT-76): chodzi o Arkana na 2 poziomie;
     „Magia” to stare brzmienie.
-35. **Zastępcze Zmysły**: Ślepota nie daje kary do Percepcji, więc cecha daje tylko Intuicję +1 (odpowiedzi graczy,
-    gracze 33 · AT-79). Dla autora: czy koszt i działanie cechy mają zostać?
+35. **Zastępcze Zmysły**: Ślepota nie daje kary do Percepcji, więc cecha daje w praktyce tylko Intuicję +1. Czy koszt
+    i działanie cechy mają zostać takie, jak są?
 36. **Stado Nastrok**: Rozstrzygnięte (odpowiedzi graczy, gracze 36 · AT-83): +2 kości do wszystkich testów w turze
     Zaskoczenia, także do Obrony.
 37. **Osłabiona Odporność** i **Podatność na Trucizny** dają to samo (Wytrzymałość −2), a mają inny bonus PD. Czy to zamierzone? Przyjęte: tak, obie odejmują 2.
@@ -518,9 +518,9 @@ z tym nie zgadzają: to błędy w blokach, do zgłoszenia autorowi.
   Wierzchowca jak nową bestię.
 - **Śmierć drugiej strony więzi**: Rozstrzygnięte (odpowiedzi graczy, gracze 16 · ZT-2): 5 obrażeń Ogłuszających,
   nieuniknionych.
-- **Stado Mistrza Stada** („Ty i wszyscy twoi Zwierzęcy Towarzysze połączeni są Więzią Empatyczną”): gracze (gracze 20
-  · ZT-3) grają tak: obrażenie towarzysza daje ból tylko właścicielowi, a obrażenie właściciela każdemu towarzyszowi.
-  Tak działa system. Gracze proszą autora o potwierdzenie.
+- **Stado Mistrza Stada** („Ty i wszyscy twoi Zwierzęcy Towarzysze połączeni są Więzią Empatyczną”): komu przechodzi
+  ból z Więzi, gdy obrażenia dostaje jeden towarzysz, a komu, gdy dostaje je właściciel? Czy towarzysze czują też
+  ból siebie nawzajem? Przyjęte: obrażenie towarzysza czuje tylko właściciel, a obrażenie właściciela każdy towarzysz.
 - **Treser, poziom 9 „Trening Towarzysza”**: nazwa jest taka jak przy podnoszeniu atrybutów, a tekst mówi o Atakach
   Okazyjnych sąsiadów, gdy przeciwnik spudłuje. Czy nazwa albo tekst są pomyłką? Przyjęte: działa tekst.
 - **Pan Kotów, Kocia Flanka**: Rozstrzygnięte (odpowiedzi graczy, gracze 21 · ZT-6): działa z każdym Kocim

@@ -206,7 +206,8 @@ function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
   // Liczba zapisana w ramce (`razy`) wypełnia pole „Ile razy”, ale człowiek może ją poprawić.
   const { razy, reczny } = razyDlaCelu({ zKarty, ramka: d, reczne });
   const pomnozony = pomnozEfekt(d, razy, STANY);
-  const dane = silaZPrzebic ? { ...pomnozony, przebicie } : pomnozony;
+  // Bez karty ataku (reakcja Unieruchomienie, np. Gryfa) liczba wpisana w polu „Ile razy” to Przebicia.
+  const dane = silaZPrzebic ? { ...pomnozony, przebicie: przebicie ?? razy } : pomnozony;
   const znany = razyZnane({ reczny }, d);
   return { dane, razy, reczny, znany, klucz: kluczNalozenia(cel, nr, znany ? razy : null), pusty: pustyEfekt(dane) };
 }

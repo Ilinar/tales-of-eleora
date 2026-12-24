@@ -1097,6 +1097,8 @@ rozmiary z podręcznika.
 
 ### Zmiany według odpowiedzi doświadczonych graczy (sprawdzone testami zasad; sprawdźcie w Foundry)
 
+Plan testów krok po kroku, z postaciami do przygotowania: `docs/PLAN-TESTOW-ODPOWIEDZI-GRACZY.md`.
+
 W świecie założonym wcześniej postacie mają stare kopie zmienionych wpisów. Usuńcie z postaci i dodajcie na nowo
 z kompendium atuty Łza Szczęścia, Stado Nastrok i Przyszpilenie, a bestię Gryf przeciągnijcie z kompendium jeszcze raz.
 Bez tego te punkty zadziałają po staremu.
