@@ -966,7 +966,8 @@
       "pytanie": "Co płacisz za to działanie?",
       "wiersz": "{zrodlo}: {koszt}",
       "zwykly": "Zwykły koszt: {koszt}",
-      "wykorzystana": "w tej turze albo rundzie już była"
+      "wykorzystana": "w tej turze albo rundzie już była",
+      "wykorzystanaWalka": "w tej walce już była"
     },
     "Bieg": {
       "nazwa": "Bieg",

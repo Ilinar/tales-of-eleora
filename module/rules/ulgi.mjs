@@ -49,7 +49,7 @@ const pasuje = (e, c) => e.cel === c.cel && zArchetypu(c) && (e.nazwa ? norm(e.n
  *   nie było jeszcze tego działania (`przed`: klucz działania)
  * @returns {{zrodlo: string, opis: string, koszt: string, warunkowa: boolean, wykorzystana: boolean, auto: boolean, pytaj: boolean}[]}
  *   `koszt`: koszt po zmianie; `warunkowa`: gracz zaznacza sam (`zawsze: false` albo zamiana na Reakcję, czyli wybór);
- *   `wykorzystana`: okres już minął dla tego działania (np. to drugi Okrzyk w turze); `auto`: zaznaczona od razu
+ *   `wykorzystana`: okres już minął dla tego działania (np. to drugi Okrzyk w turze), wtedy `okres` mówi który; `auto`: zaznaczona od razu
  *   (najwyżej jedna: pierwsza darmowa, potem pierwsza za Reakcję); `pytaj`: zaznaczona sama, ale działanie bez rzutu
  *   i tak pyta o koszt (warunek z `pytaj`, WARUNKI_GDY). Najpierw darmowe.
  */
@@ -71,7 +71,7 @@ export function ulgiKosztu(efekty = [], co = [], koszt = "akcja", ile = () => 0,
     // Warunek z `pytaj` (po nokaucie): bez spełnionego warunku ulgi nie ma, a ze spełnionym działanie pyta o koszt.
     if (e.zawsze === false && wPamieci?.pytaj && !spelniony) continue;
     wynik.push({ zrodlo: e.zrodlo ?? "", opis: e.opis ?? "", koszt: k.na, warunkowa: (e.zawsze === false && !spelniony) || k.na === "reakcja",
-      wykorzystana, auto: false, pytaj: !!(wPamieci?.pytaj && spelniony) });
+      wykorzystana, ...(wykorzystana ? { okres: e.okres } : {}), auto: false, pytaj: !!(wPamieci?.pytaj && spelniony) });
   }
   wynik.sort((a, b) => (a.koszt === "darmowa" ? 0 : 1) - (b.koszt === "darmowa" ? 0 : 1));
   const auto = wynik.find(u => !u.warunkowa && !u.wykorzystana);

@@ -12,8 +12,9 @@ const e = s => foundry.utils.escapeHTML(String(s ?? ""));
 /** Ulgi kosztu postaci dla działania (licznik z pamięci walki). */
 export const ulgiAktora = (aktor, co, koszt) => ulgiKosztu(aktor.system.atuty ?? [], co, koszt, aktor.licznikZdarzen(), aktor.warunekZdarzen());
 
-/** Opis pozycji ulgi: warunek z efektu i informacja, że w tej turze albo rundzie już jej nie ma. */
-const opisUlgi = u => [u.opis, u.wykorzystana && L("EL.Ulga.wykorzystana")].filter(Boolean).join(" · ");
+/** Opis pozycji ulgi: warunek z efektu i informacja, że w tej turze, rundzie albo walce już jej nie ma. */
+const opisUlgi = u => [u.opis, u.wykorzystana && L(u.okres === "walka" ? "EL.Ulga.wykorzystanaWalka" : "EL.Ulga.wykorzystana")]
+  .filter(Boolean).join(" · ");
 
 /** Nazwa pozycji: „Przemowa: Darmowa”. */
 const nazwaUlgi = u => F("EL.Ulga.wiersz", { zrodlo: u.zrodlo, koszt: L(`EL.Zdolnosc.rodzaj.${u.koszt}`) });
