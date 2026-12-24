@@ -47,11 +47,22 @@ export function skupienie(emocje, emocja, sukcesy) {
 export const inneSkupione = (emocje = {}, emocja = "") => EMOCJE_PODSTAWOWE.filter(k => k !== emocja && n(emocje[k]) > 0);
 
 /**
- * Poziom, do którego przypisano Emanację: przypisany (nie niższy niż jej własny) albo jej własny (0 = nie wybrano).
+ * Najniższy poziom, do którego da się przypisać Emanację: jej poziom, a przy złożonej co najmniej suma wymaganej Mocy
+ * obu emocji. Na stronie część Emanacji złożonych ma poziom niższy niż suma wymagań (Igły Zgorszenia: poziom 2,
+ * wymagania 5; pytanie 69 do autora); bez tego różnica liczyłaby się jako darmowe Wzmocnienia.
+ */
+export function poziomBazowy({ poziom = 1, wymaganaMoc = {} } = {}) {
+  const suma = Object.values(wymaganaMoc ?? {}).reduce((s, v) => s + n(v), 0);
+  return Math.max(n(poziom), suma);
+}
+
+/**
+ * Poziom, do którego przypisano Emanację: przypisany (nie niższy niż poziom bazowy) albo bazowy (0 = nie wybrano).
  * Wzmocnienia to różnica tych poziomów.
  */
-export function poziomPrzypisany({ poziom = 1, przypisanyPoziom = 0 } = {}) {
-  return Math.max(n(poziom), n(przypisanyPoziom) || n(poziom));
+export function poziomPrzypisany(emanacja = {}) {
+  const baza = poziomBazowy(emanacja);
+  return Math.max(baza, n(emanacja.przypisanyPoziom) || baza);
 }
 
 /**
@@ -107,7 +118,7 @@ export function wyladowanie({ sukcesy = 0, trudnosc = 0, emanacja = null } = {})
 }
 
 /**
- * Wzmocnienia Emanacji: przypisany poziom minus jej poziom, a z Dziką Emanacją (Dziki Mag 3) jeszcze po jednym za
+ * Wzmocnienia Emanacji: przypisany poziom minus poziom bazowy (poziomBazowy), a z Dziką Emanacją (Dziki Mag 3) jeszcze po jednym za
  * każde MAGIA.emocje.przesyceniaNaWzmocnienie wymienionych Przesyceń.
  * @param {{poziom: number, przypisanyPoziom?: number}} emanacja
  * @param {number} przesycenia  Przesycenia z Wyładowania
@@ -116,7 +127,7 @@ export function wyladowanie({ sukcesy = 0, trudnosc = 0, emanacja = null } = {})
  *   zostały; mozliwe: najwięcej Wzmocnień, które dałaby wymiana wszystkich Przesyceń
  */
 export function wzmocnieniaEmanacji(emanacja = {}, przesycenia = 0, { zamien = 0, coIle = MAGIA.emocje.przesyceniaNaWzmocnienie } = {}) {
-  const zPoziomu = poziomPrzypisany(emanacja) - n(emanacja.poziom);
+  const zPoziomu = poziomPrzypisany(emanacja) - poziomBazowy(emanacja);
   const co = Math.max(1, n(coIle));
   const p = n(przesycenia);
   const zaPrzesycenia = Math.floor(Math.min(n(zamien), p) / co);

@@ -177,3 +177,13 @@ test("treść: cztery tabele Wybuchu Mocy po 6 wyników i wzorcowe Emanacje", ()
   assert.equal(czytaj("dzika-magia/gniew/lanca-gniewu.md").system.czasowy.obrazenia[1].wartosc, 3);
   assert.equal(czytaj("dzika-magia/wstret/izolacja.md").system.wymaganaMoc.smutek, 1);
 });
+
+test("Emanacja złożona z wymaganiami ponad poziom: bez darmowych Wzmocnień", async () => {
+  const { poziomBazowy, poziomPrzypisany, wzmocnieniaEmanacji, pasujeEmanacja } = await import("../module/rules/emocje.mjs");
+  const igly = { emocja: "wstret", poziom: 2, wymaganaMoc: { gniew: 3, smutek: 2 } };
+  assert.equal(poziomBazowy(igly), 5);
+  assert.equal(poziomPrzypisany(igly), 5);
+  assert.equal(wzmocnieniaEmanacji(igly, 0).wzmocnienia, 0);
+  assert.equal(wzmocnieniaEmanacji({ ...igly, przypisanyPoziom: 6 }, 0).wzmocnienia, 1);
+  assert.equal(poziomBazowy({ emocja: "gniew", poziom: 3 }), 3);
+});

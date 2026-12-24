@@ -16,7 +16,7 @@ import { przeprowadzTest } from "./testy.mjs";
 import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji } from "./magia.mjs";
 import { poInkantacji } from "../rules/magia.mjs";
 import {
-  mocEmocji, czySkupiona, skupienie, inneSkupione, poziomPrzypisany, poziomyPrzypisania, pasujeEmanacja,
+  mocEmocji, czySkupiona, skupienie, inneSkupione, poziomBazowy, poziomPrzypisany, poziomyPrzypisania, pasujeEmanacja,
   pasujaceEmanacje, trudnoscWyladowania, wyladowanie, wzmocnieniaEmanacji, emocjePoWyladowaniu, limitRozladowania, rozladuj,
   czyZlozona
 } from "../rules/emocje.mjs";
@@ -436,7 +436,7 @@ export function daneSekcjiEmocji(aktor) {
         wymagania: napisWymagan(i),
         wzmocnienia: przypisany - i.system.poziom,
         // Przypisany poziom zostaje na liście, także gdy Intuicja potem spadła.
-        opcje: [...new Set([...poziomyPrzypisania(i.system.poziom, intuicja), przypisany])].sort((a, b) => a - b)
+        opcje: [...new Set([...poziomyPrzypisania(poziomBazowy(i.system), intuicja), przypisany])].sort((a, b) => a - b)
           .map(p => ({ wartosc: p, wybrane: p === przypisany })),
         pasuje: pasujeEmanacja(m, daneEmanacji(i))
       };

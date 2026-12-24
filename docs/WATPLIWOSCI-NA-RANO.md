@@ -36,6 +36,7 @@ w `docs/PYTANIA-DO-AUTORA.md`.
 - **Emanacje z wymaganiami większymi niż poziom** (Igły Zgorszenia: poziom 2, wymagania razem 5; Wulkan 2 i 6; Wróg,
   Zemsta, Ruchome Piaski, Bezradność, Grzęzawisko, Senność, Lojalność, Trans). Karta podpowiada Emanację dopiero po
   przypisaniu do poziomu równego sumie wymagań, a różnica liczy się jako darmowe Wzmocnienia (Igły od razu +12
-  obrażeń). Zmieniam to tak, że darmowe Wzmocnienia liczą się od większej z dwóch liczb: poziomu albo sumy wymagań.
+  obrażeń). Zmieniłem to: najniższy poziom przypisania i darmowe Wzmocnienia liczą się od większej z dwóch liczb,
+  poziomu albo sumy wymagań (`poziomBazowy` w `module/rules/emocje.mjs`).
   Pytanie 69 do autora mówi, który poziom obowiązuje.
 
