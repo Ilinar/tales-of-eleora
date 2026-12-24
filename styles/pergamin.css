@@ -79,7 +79,7 @@
    i wysunięty tracker walki.
    ========================================================== */
 
-.application:is(.eleora, .eleora-pergamin, .combat-sidebar.sidebar-popout) {
+.application:is(.eleora, .eleora-pergamin, .sidebar-popout:not(.compendium-directory:not(.eleora-pergamin))) {
   --background: var(--el-tlo);
   --color-border: var(--el-zloto);
   --color-header-background: var(--el-akcent);
@@ -114,8 +114,10 @@
    TREŚĆ OKIEN: zmienne Foundry, żeby jego własne części (pola, przyciski, listy) też były w kolorach karty
    ========================================================== */
 
-.application:is(.eleora, .eleora-pergamin, .combat-sidebar.sidebar-popout) .window-content,
+.application:is(.eleora, .eleora-pergamin, .sidebar-popout:not(.compendium-directory:not(.eleora-pergamin))) .window-content,
 .combat-sidebar,
+#sidebar .sidebar-tab,
+.application.sidebar-popout:not(.compendium-directory:not(.eleora-pergamin)),
 .chat-message {
   --color-text-primary: var(--el-tekst);
   --color-text-secondary: var(--el-szary);
@@ -152,7 +154,7 @@
 
 /* Foundry ustawia kolory przycisków na samym przycisku, więc zmienne trzeba podać przyciskom, nie oknu.
    Przyciski z samą ikoną zostają bez tła, tylko z burgundową ikoną. */
-:is(.application:is(.eleora, .eleora-pergamin, .combat-sidebar.sidebar-popout) .window-content, .combat-sidebar, .chat-message)
+:is(.application:is(.eleora, .eleora-pergamin, .sidebar-popout:not(.compendium-directory:not(.eleora-pergamin))) .window-content, .combat-sidebar, #sidebar .sidebar-tab, .application.sidebar-popout:not(.compendium-directory:not(.eleora-pergamin)), .chat-message)
   :is(button, a.button):not(.inline-control, .icon, .ui-control, .header-control) {
   --button-background-color: var(--el-akcent);
   --button-text-color: var(--el-na-akcencie);
@@ -162,7 +164,7 @@
   --button-hover-border-color: var(--el-zloto-jasne);
   --button-focus-outline-color: var(--el-zloto);
 }
-:is(.application:is(.eleora, .eleora-pergamin, .combat-sidebar.sidebar-popout) .window-content, .combat-sidebar, .chat-message)
+:is(.application:is(.eleora, .eleora-pergamin, .sidebar-popout:not(.compendium-directory:not(.eleora-pergamin))) .window-content, .combat-sidebar, #sidebar .sidebar-tab, .application.sidebar-popout:not(.compendium-directory:not(.eleora-pergamin)), .chat-message)
   :is(button, a.button):is(.inline-control, .icon, .ui-control) {
   --button-text-color: var(--el-akcent);
   --button-hover-text-color: var(--el-akcent-jasny);
@@ -170,7 +172,7 @@
   --button-focus-outline-color: var(--el-zloto);
 }
 
-.application:is(.eleora, .eleora-pergamin, .combat-sidebar.sidebar-popout) .window-content {
+.application:is(.eleora, .eleora-pergamin, .sidebar-popout:not(.compendium-directory:not(.eleora-pergamin))) .window-content {
   background: var(--el-tlo);
   color: var(--el-tekst);
   font-family: var(--el-pismo);
@@ -628,10 +630,10 @@
 
 /* ==========================================================
    TRACKER WALKI (pasek boczny i wysunięte okno)
-   Lista walczących na pergaminie, jak wiadomości czatu w ciemnym pasku bocznym.
+   Tło i ramkę daje zakładka paska bocznego; tu linie między częściami, wiersze i przyciski rundy.
    ========================================================== */
 
-/* Trzy części trackera (nagłówek, lista, przyciski rundy) składają się w jedną pergaminową kartę. */
+/* Nagłówek, lista i przyciski rundy oddzielone cienkimi liniami. */
 .combat-sidebar:not(.sidebar-popout),
 .combat-sidebar.sidebar-popout .window-content { gap: 0; padding: 4px; }
 .combat-sidebar {
@@ -641,11 +643,9 @@
     color: var(--el-tekst);
     font-family: var(--el-pismo);
     background: var(--el-tlo);
-    border-inline: 1px solid var(--el-zloto);
   }
-  & .combat-tracker-header { padding-bottom: 6px; border-top: 2px solid var(--el-zloto); border-bottom: 1px solid var(--el-linia); border-radius: 5px 5px 0 0; }
-  & .combat-controls { padding-top: 8px; border-top: 1px solid var(--el-linia); border-bottom: 2px solid var(--el-zloto); border-radius: 0 0 5px 5px; }
-  & .combat-controls:empty { display: block; min-height: 6px; padding: 0; }
+  & .combat-tracker-header { padding-bottom: 6px; border-bottom: 1px solid var(--el-ramka); }
+  & .combat-controls { padding-top: 8px; border-top: 1px solid var(--el-ramka); }
   & .combat-tracker-header .encounter-name { font-family: var(--el-naglowki); font-weight: 700; color: var(--el-akcent); }
   & .combat-tracker-header .encounter-title { font-family: var(--el-naglowki); color: var(--el-akcent); }
   & .combat-tracker-header :is(.inline-control, button.icon) { --button-text-color: var(--el-akcent); --button-background-color: transparent; --button-border-color: transparent; --button-hover-text-color: var(--el-akcent-jasny); --button-hover-background-color: var(--el-wiersz); }
@@ -681,7 +681,7 @@
   --entry-active-bg: rgba(246, 238, 219, 0.6);
   --active-input-bg-color: var(--el-pole);
 }
-:is(.application:is(.eleora-pergamin, .combat-sidebar.sidebar-popout) .window-content, .combat-sidebar, .chat-message) :is(input, select, textarea) {
+:is(.application:is(.eleora-pergamin, .sidebar-popout:not(.compendium-directory:not(.eleora-pergamin))) .window-content, .combat-sidebar, #sidebar .sidebar-tab, .application.sidebar-popout:not(.compendium-directory:not(.eleora-pergamin)), .chat-message) :is(input, select, textarea) {
   --input-background-color: var(--el-pole);
   --input-text-color: var(--el-tekst);
   --input-border-color: var(--el-ramka);
@@ -691,3 +691,68 @@
 
 /* Wysunięty czat: okno ma już ramkę, wiadomość nie dokłada drugiej. */
 .chat-popout .window-content .chat-message { border-width: 0 0 1px; border-radius: 0; box-shadow: none; }
+
+/* ==========================================================
+   PASEK BOCZNY: wszystkie zakładki (czat, sceny, aktorzy, przedmioty, dzienniki, tabele, karty, makra,
+   muzyka, kompendia, ustawienia), pasek ikon zakładek i okna wysunięte z paska.
+   ========================================================== */
+
+#sidebar .sidebar-tab,
+.application.sidebar-popout:not(.compendium-directory:not(.eleora-pergamin)) {
+  --sidebar-background: var(--el-tlo);
+  --sidebar-separator: 1px solid var(--el-linia);
+  --sidebar-entry-hover-bg: var(--el-wiersz);
+  --sidebar-folder-color: var(--el-tlo-2);
+  font-family: var(--el-pismo);
+  color: var(--el-tekst);
+}
+#sidebar .sidebar-tab:not(.chat-sidebar) { background: var(--el-tlo); border: 1px solid var(--el-zloto); border-right: none; }
+/* Czat: wiadomości leżą na ciemniejszym pergaminie, żeby każda była osobną kartką. */
+#sidebar .chat-sidebar { background: var(--el-tlo-2); border: 1px solid var(--el-zloto); border-right: none; border-radius: 5px 0 0 5px; }
+.chat-sidebar #chat-message {
+  --background-color: var(--el-pole);
+  --border-color: var(--el-zloto);
+  --text-color: var(--el-tekst);
+  --input-text-color: var(--el-tekst);
+  --input-placeholder-color: var(--el-podpowiedz);
+}
+.chat-sidebar #chat-message > .editor-container { font-family: var(--el-pismo); font-size: 15px; }
+.chat-sidebar #chat-message menu { --button-text-color: var(--el-akcent); background: var(--el-tlo-2); border-color: var(--el-linia); }
+
+/* Pasek ikon zakładek i przyciski sterowania w pasku (tryb rzutu w czacie). */
+#sidebar .ui-control {
+  --control-bg-color: var(--el-akcent);
+  --control-border-color: var(--el-zloto);
+  --control-icon-color: var(--el-na-akcencie);
+  --control-hover-bg-color: var(--el-akcent-jasny);
+  --control-hover-border-color: var(--el-zloto-jasne);
+  --control-hover-icon-color: #fff;
+  --control-active-bg-color: var(--el-akcent-jasny);
+  --control-active-border-color: var(--el-zloto-jasne);
+  --control-active-icon-color: var(--el-zloto-jasne);
+  --control-button-border-color: var(--el-zloto);
+  --control-button-hover-bg-color: var(--el-akcent-jasny);
+  --control-button-hover-border-color: var(--el-zloto-jasne);
+}
+
+/* Katalogi: nagłówek z wyszukiwarką, wpisy, foldery. */
+:is(#sidebar .sidebar-tab, .application.sidebar-popout:not(.compendium-directory:not(.eleora-pergamin))) {
+  & .directory-header { border-bottom: 1px solid var(--el-ramka); }
+  & .directory-header .action-buttons button:not(.icon, .inline-control) { font-family: var(--el-naglowki); font-size: 12px; font-weight: 700; letter-spacing: 0.03em; }
+  & .directory-item .entry-name { font-family: var(--el-pismo); font-size: 15px; font-weight: 600; color: var(--el-tekst); }
+  & .directory-item.entry:hover .entry-name { color: var(--el-akcent); text-shadow: none; }
+  & .directory-item img { border-right: 1px solid var(--el-linia); }
+  & .directory-item:is(.context, .active)::after { border-color: var(--el-akcent); }
+  & .directory-item.folder,
+  & .directory-item.folder .directory-item { border-color: var(--el-linia); }
+  & li.folder > .folder-header { font-family: var(--el-naglowki); font-weight: 700; letter-spacing: 0.02em; }
+  /* Folder bez własnego koloru: ciemniejszy pergamin z burgundowym napisem; z kolorem ustawionym przez MG zostaje jasny napis. */
+  & li.folder > .folder-header:not([style*="background"]) { color: var(--el-akcent); text-shadow: none; border-bottom: 1px solid var(--el-linia); }
+  & li.folder > .folder-header:not([style*="background"]) .create-button { --button-text-color: var(--el-akcent); }
+  & li.folder > .folder-header:not([style*="background"]) .create-button.icon-plus::after { background: var(--el-akcent); color: var(--el-na-akcencie); }
+  & .directory-footer { border-top: 1px solid var(--el-linia); }
+  & :is(h2, h3, h4) { font-family: var(--el-naglowki); color: var(--el-akcent); }
+}
+/* Zakładka ustawień: nagłówki części i przyciski jak na karcie. */
+#sidebar #settings :is(h2, h4, .divider) { font-family: var(--el-naglowki); color: var(--el-akcent); border-color: var(--el-zloto); }
+#sidebar #settings button:not(.icon, .inline-control) { font-family: var(--el-naglowki); font-weight: 700; letter-spacing: 0.02em; }

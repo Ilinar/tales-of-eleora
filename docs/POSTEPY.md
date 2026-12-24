@@ -779,7 +779,7 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
   i czerwone przyciski. W wąskim oknie kolumny na zakładce Bitwa przechodzą jedna pod drugą.
 - Ten sam wygląd mają teraz wszystkie okna systemu (test, wybór, podróż, okna magii i obszarów, kreator),
   pasek tytułu każdego okna (burgundowy zamiast czarnego), każda wiadomość w czacie, podręcznik w Foundry,
-  okna kompendiów systemu, tabele losowania i tracker walki. Działa tak samo przy jasnym i ciemnym motywie Foundry.
+  okna kompendiów systemu, tabele losowania i cały pasek boczny (czat, tracker walki, katalogi, ustawienia). Działa tak samo przy jasnym i ciemnym motywie Foundry.
 - Karta rzutu w czacie nie ma już podwójnej ramki: burgundowy pas z tytułem biegnie przez całą wiadomość pod nazwą
   postaci. Szept ma niebieską ramkę, rzut „na ślepo” przerywaną.
 
