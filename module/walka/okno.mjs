@@ -244,14 +244,16 @@ export async function opieka(aktor) {
 /**
  * Trening: wybór celu (atrybut albo umiejętność z kosztem następnego poziomu i zebraną zniżką) albo nauki nowej
  * zdolności, zaklęcia lub receptury. Cel idzie do zwykłego okna testu; karta w czacie liczy zniżkę i ma przycisk
- * „Zapisz zniżkę”. Nauka daje tylko kartę czatu. Czy postać ma PD na poziom, system nie sprawdza.
+ * „Zapisz zniżkę”. Nauka daje tylko kartę czatu. Gdy postaci brakuje wolnych PD na poziom (po zebranej zniżce), lista
+ * celów i karta w czacie to mówią; system nie blokuje treningu.
  */
 export async function trening(aktor) {
   const s = aktor.system;
   const cele = celeTreningu({ atrybuty: s.atrybuty, umiejetnosci: s.umiejetnosci, efekty: s.atuty ?? [],
-    startowe: poziomyStartowe(aktor.items), treningi: aktor.getFlag(SYSTEM_ID, FLAGA_TRENINGI) ?? [] });
+    startowe: poziomyStartowe(aktor.items), treningi: aktor.getFlag(SYSTEM_ID, FLAGA_TRENINGI) ?? [], wolne: Number(s.pd?.wartosc) || 0 });
   const nazwa = c => L((c.rodzaj === "atrybut" ? ATRYBUTY : UMIEJETNOSCI)[c.klucz].etykieta);
-  const opcja = c => `<option value="${c.rodzaj}:${c.klucz}">${esc(F("EL.Trening.cel", { ...c, nazwa: nazwa(c) }))}</option>`;
+  const opcja = c => `<option value="${c.rodzaj}:${c.klucz}">${esc(F("EL.Trening.cel", { ...c, nazwa: nazwa(c) }))}${
+    c.brakuje ? esc(F("EL.Trening.celBrakPd", { brakuje: c.brakuje })) : ""}</option>`;
   const grupa = (rodzaj, etykieta) => {
     const lista = cele.filter(c => c.rodzaj === rodzaj);
     return lista.length ? `<optgroup label="${esc(L(etykieta))}">${lista.map(opcja).join("")}</optgroup>` : "";
@@ -281,7 +283,8 @@ export async function trening(aktor) {
     spor: null, umiejetnosc, doliczCiagly: true,
     dodatki: {
       test: { atrybut, umiejetnosc },
-      trening: { rodzaj: cel.rodzaj, klucz: cel.klucz, nazwa: nazwa(cel), poziom: cel.poziom, koszt: cel.koszt, dotychczas: cel.zebrane, zapisano: 0 },
+      trening: { rodzaj: cel.rodzaj, klucz: cel.klucz, nazwa: nazwa(cel), poziom: cel.poziom, koszt: cel.koszt, dotychczas: cel.zebrane, zapisano: 0,
+        wolne: Number(s.pd?.wartosc) || 0 },
       okno: { linie }
     }
   });

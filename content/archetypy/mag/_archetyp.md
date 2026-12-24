@@ -74,7 +74,7 @@ Wybierz jedno ze znanych sobie Słów Mocy – od tej pory, zawsze gdy je Inkant
 
 Podnieś poziom umiejętności Arkana o jeden Poziom.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś: Arkana” przy tej zdolności. Karta podniesie poziom Arkanów o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Arkana” przy tej zdolności. Karta podniesie poziom Arkanów o 1 i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 4 – Bezpieczne Czarowanie
 
@@ -92,7 +92,7 @@ Możesz rzucać Wolne Słowa w reakcji.
 
 Podnieś poziom umiejętności Arkana o jeden Poziom.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś: Arkana” przy tej zdolności. Karta podniesie poziom Arkanów o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Arkana” przy tej zdolności. Karta podniesie poziom Arkanów o 1 i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 7 – Świadoma Inkantacja
 
@@ -110,7 +110,7 @@ Twoja druga akcja Inkantacji w rundzie, która powinna zużyć Koncentrację, ni
 
 Podnieś poziom umiejętności Arkana o jeden Poziom.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś: Arkana” przy tej zdolności. Karta podniesie poziom Arkanów o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Arkana” przy tej zdolności. Karta podniesie poziom Arkanów o 1 i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 10 – Nieugięta Wola
 

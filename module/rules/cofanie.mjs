@@ -7,7 +7,7 @@
  *
  * Migawka: { max: Zdrowie maksymalne; fizyczne, obuchowe, zatrucie, magia: liczby; osobne: { id stanu → poziom } (stany
  * nałożone osobno, bez Krwawienia i bez stanów z efektów czasowych); zmeczenie: poziom Zmęczenia ze wszystkich źródeł;
- * krwawienia: id efektów Krwawienia; efekty: { id → dane przedmiotu „efekt” }; umierajacy, martwy: tak/nie;
+ * krwawienia: id efektów Krwawienia; krwawieniaDane: { id → {poziom, tury} }; efekty: { id → dane przedmiotu „efekt” }; umierajacy, martwy: tak/nie;
  * krwawienieUmierania: id Krwawienia, które zaczęło umieranie (albo null); pamiec: tekst albo null }.
  */
 import { indeksWpisu } from "./celowanie.mjs";
@@ -23,10 +23,13 @@ const liczba = v => Number(v) || 0;
 /**
  * Zapis zmian jednego kliknięcia: różnica dwóch migawek tej samej postaci. Stany liczą się tylko dodane (poziomy
  * w górę), Krwawienia i efekty czasowe po id, Nieprzytomność razem z innymi stanami.
+ * `zdjecie`: kliknięcie zdejmuje stany (efekt z polem „zdejmij”, rules/efekty-rodzaje.mjs), więc zapis ma też część
+ * `zdjete`: o ile spadły stany nałożone osobno, Krwawienia sprzed zmiany, które zniknęły albo osłabły, i efekty czasowe,
+ * którym ubyło stanów (dane sprzed zmiany).
  * @returns {{pule?: object, stany?: object, krwawienia?: string[], noweEfekty?: object[], usunieteEfekty?: object[],
- *   umieranie?: true, martwy?: true, pamiec?: object}}
+ *   umieranie?: true, martwy?: true, pamiec?: object, zdjete?: {stany?: object, krwawienia?: object[], efekty?: object[]}}}
  */
-export function zapisZmian(przed = {}, po = {}) {
+export function zapisZmian(przed = {}, po = {}, { zdjecie = false } = {}) {
   const zapis = {};
   for (const k of PULE) {
     const d = liczba(po[k]) - liczba(przed[k]);
@@ -46,7 +49,29 @@ export function zapisZmian(przed = {}, po = {}) {
   if (!przed.umierajacy && po.umierajacy) zapis.umieranie = true;
   if (!przed.martwy && po.martwy) zapis.martwy = true;
   if ((przed.pamiec ?? null) !== (po.pamiec ?? null)) zapis.pamiec = { przed: przed.pamiec ?? null, po: po.pamiec ?? null };
+  if (zdjecie) {
+    const zdjete = zdjeteStany(przed, po);
+    if (Object.keys(zdjete).length) zapis.zdjete = zdjete;
+  }
   return zapis;
+}
+
+/** Co zdjęło kliknięcie ze zdejmowaniem stanów (część `zdjete` zapisu zmian). */
+function zdjeteStany(przed, po) {
+  const wynik = {};
+  for (const [id, p] of Object.entries(przed.osobne ?? {})) {
+    const d = liczba(p) - liczba(po.osobne?.[id]);
+    if (d > 0) (wynik.stany ??= {})[id] = d;
+  }
+  const krwawienia = Object.entries(przed.krwawieniaDane ?? {}).filter(([id, k]) => {
+    const teraz = po.krwawieniaDane?.[id];
+    return !teraz || liczba(teraz.poziom) < liczba(k.poziom);
+  }).map(([id, k]) => ({ id, poziom: liczba(k.poziom), tury: liczba(k.tury) }));
+  if (krwawienia.length) wynik.krwawienia = krwawienia;
+  const efekty = Object.entries(przed.efekty ?? {}).filter(([id, e]) => id in (po.efekty ?? {})
+    && JSON.stringify(e?.system?.stany ?? []) !== JSON.stringify(po.efekty[id]?.system?.stany ?? [])).map(([, e]) => e);
+  if (efekty.length) wynik.efekty = efekty;
+  return wynik;
 }
 
 /** Czy zapis niczego nie zmienił (np. obrażenia 0). */
@@ -68,10 +93,14 @@ const dotykaPrzytomnosci = zapis => ["fizyczne", "obuchowe"].some(k => zapis.pul
  *   Krwawienie umierania, gdy umieranie znika;
  * - usunEfekty: efekty z kliknięcia, które nadal są; przywrocEfekty: efekty, które kliknięcie zastąpiło, tylko gdy
  *   efekt z kliknięcia nadal był na postaci (sam nie minął);
- * - pamiec: { wartosc } do przywrócenia, gdy od kliknięcia nikt jej nie zmieniła (inaczej brak pola).
+ * - pamiec: { wartosc } do przywrócenia, gdy od kliknięcia nikt jej nie zmieniła (inaczej brak pola);
+ * - przy zapisie ze zdejmowaniem (`zdjete`): stany osobne wracają o tyle, ile zdjęło kliknięcie (`stany`, razem
+ *   z cofaniem dodanych), przywrocKrwawienia: Krwawienia sprzed kliknięcia (`id` istniejącego, które osłabło, albo
+ *   nowe w miejsce zdjętego), przywrocEfekty: efekty zdjęte przez kliknięcie, których nie ma, zmienEfekty: efekty, którym
+ *   kliknięcie zdjęło stan, dostają listę stanów sprzed kliknięcia.
  */
 export function odwrocenie(zapis = {}, obecna = {}) {
-  const wynik = { pule: {}, stany: {}, usunKrwawienia: [], usunEfekty: [], przywrocEfekty: [],
+  const wynik = { pule: {}, stany: {}, usunKrwawienia: [], usunEfekty: [], przywrocEfekty: [], przywrocKrwawienia: [], zmienEfekty: [],
     zdejmijNieprzytomnosc: false, zdejmijUmieranie: false, zdejmijMartwy: false, przypomnij: false };
   for (const [k, d] of Object.entries(zapis.pule ?? {})) wynik.pule[k] = Math.max(0, liczba(obecna[k]) - d);
   for (const [id, d] of Object.entries(zapis.stany ?? {})) {
@@ -103,8 +132,15 @@ export function odwrocenie(zapis = {}, obecna = {}) {
 
   wynik.usunEfekty = (zapis.noweEfekty ?? []).map(e => e.id).filter(id => id in (obecna.efekty ?? {}));
   // Stary efekt wraca tylko w miejsce efektu z kliknięcia, który cofnięcie właśnie zdejmuje (nie minął sam).
-  wynik.przywrocEfekty = wynik.usunEfekty.length
+  wynik.przywrocEfekty = wynik.usunEfekty.length || zapis.zdjete
     ? (zapis.usunieteEfekty ?? []).filter(e => e?._id && !(e._id in (obecna.efekty ?? {}))) : [];
+  const zdjete = zapis.zdjete ?? {};
+  for (const [id, d] of Object.entries(zdjete.stany ?? {})) wynik.stany[id] = (wynik.stany[id] ?? liczba(obecna.osobne?.[id])) + d;
+  const krwawieniaTeraz = obecna.krwawieniaDane ?? {};
+  wynik.przywrocKrwawienia = (zdjete.krwawienia ?? []).filter(k => k.id in krwawieniaTeraz ? liczba(krwawieniaTeraz[k.id].poziom) < k.poziom : true)
+    .map(k => (k.id in krwawieniaTeraz ? { ...k } : { poziom: k.poziom, tury: k.tury }));
+  wynik.zmienEfekty = (zdjete.efekty ?? []).filter(e => e?._id && e._id in (obecna.efekty ?? {}))
+    .map(e => ({ id: e._id, stany: e.system?.stany ?? [] }));
   if (zapis.pamiec && (obecna.pamiec ?? null) === zapis.pamiec.po) wynik.pamiec = { wartosc: zapis.pamiec.przed };
   return wynik;
 }
@@ -207,7 +243,13 @@ export function zapisDoCofniecia(lista = [], { wiadomosc, klucz, uzytkownik, mg 
  */
 export function opisCofniecia(o = {}, obecna = {}, zapis = {}, { celowanie = 0 } = {}) {
   const nazwy = Object.fromEntries((zapis.noweEfekty ?? []).map(e => [e.id, e.nazwa]));
+  // Zdjęte kliknięciem i przywrócone (tylko przy zapisie ze zdejmowaniem): stany osobne, Krwawienia i efekty.
+  const przywrocone = [...Object.entries(o.stany ?? {}).filter(([id, p]) => p > liczba(obecna.osobne?.[id])).map(([id]) => id),
+    ...((o.przywrocKrwawienia ?? []).length ? ["krwawienie"] : [])];
+  const przywroconeEfekty = zapis.zdjete ? [...(o.przywrocEfekty ?? []).map(e => e.name),
+    ...(o.zmienEfekty ?? []).map(e => obecna.efekty?.[e.id]?.name)].filter(Boolean) : [];
   return {
+    ...(przywrocone.length && { przywrocone }), ...(przywroconeEfekty.length && { przywroconeEfekty }),
     pule: Object.entries(o.pule ?? {}).map(([typ, v]) => ({ typ, zmiana: v - liczba(obecna[typ]) })).filter(p => p.zmiana),
     stany: [...Object.entries(o.stany ?? {}).filter(([id, p]) => p < liczba(obecna.osobne?.[id])).map(([id]) => id),
       ...(o.zdejmijNieprzytomnosc ? ["nieprzytomnosc"] : [])],

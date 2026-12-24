@@ -7,6 +7,7 @@ zatrucie: 0
 cena: "40 g"
 czasowy:
   tury: 0
+  trwaZeStanem: podpalenie
   efekty:
     - pula: test
       wartosc: -1
@@ -22,4 +23,4 @@ Ta Oliwa wydziela otępiający dym – każdy w jego obszarze zostaje Podpalony.
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: Oleum, 10x Kwiat Sennika
 
-*W Foundry: usuń efekt po ugaszeniu.*
+*W Foundry: efekt Oliwy (z karą do testów) znika sam, gdy postać przestanie się palić, także po ugaszeniu ręcznym na karcie albo na żetonie.*

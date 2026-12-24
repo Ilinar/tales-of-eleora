@@ -7,6 +7,7 @@ zatrucie: 0
 cena: "50 g"
 czasowy:
   tury: 0
+  trwaZeStanem: podpalenie
   stany:
     - stan: podpalenie
     - stan: rozkojarzenie
@@ -20,4 +21,4 @@ Ta Oliwa wydziela duszący dym – każdy w jego obszarze zostaje Podpalony. Pod
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: Oleum, 4x Szyszka Dusiołka
 
-*W Foundry: po ugaszeniu usuń cały efekt, bo Rozkojarzenie samo nie zniknie.*
+*W Foundry: cały efekt Oliwy (z Rozkojarzeniem) znika sam, gdy postać przestanie się palić, także po ugaszeniu ręcznym na karcie albo na żetonie.*

@@ -41,6 +41,9 @@ efekty:
     odPoziomu: 7
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 3 – Postawa Strzelecka: po Przygotowaniu ruch Oznaczonego w zasięgu naładowanej broni daje kartę z Atakiem Okazyjnym.
+  - skrypt: postawaStrzelecka
+    odPoziomu: 3
   # Poziom 8 – Po nogach: Oznaczeni na linii strzału dostają podstawowe obrażenia broni.
   - skrypt: poNogach
     odPoziomu: 8
@@ -61,7 +64,7 @@ Od tej pory możesz Oznaczyć dowolną liczbę przeciwników. Możesz wykonać O
 
 Po wykonaniu Przygotowania możesz wykonać Atak Okazyjny na Oznaczonego przeciwnika, który poruszy się w zasięgu twojej broni, jeśli twoja broń jest przeładowana.
 
-*W Foundry: gdy po twoim Przygotowaniu Oznaczony przeciwnik rusza się w zasięgu twojej przeładowanej broni, zaznacz go i kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję. Warunki sprawdzasz sam.*
+*W Foundry: gdy po twoim Przygotowaniu Oznaczony przez ciebie przeciwnik przesunie żeton w zasięgu twojej naładowanej broni dystansowej, czat dostaje kartę z przyciskiem „Atak Okazyjny” na niego. Przycisk zużywa Reakcję. Działa z żetonami na mapie (siatka kwadratowa albo bez siatki; na heksach nie). Bez mapy zaznacz przeciwnika i kliknij „Atak Okazyjny” na liście reakcji.*
 
 ## Poziom 4 – Wyczekanie
 

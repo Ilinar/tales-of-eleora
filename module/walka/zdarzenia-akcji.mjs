@@ -13,10 +13,13 @@
 import { SYSTEM_ID, WARUNKI_GDY } from "../config.mjs";
 import { zdarzenieUzycia, zPamieci } from "../rules/pamiec.mjs";
 import { polaDrogi, prowokacjaRuchu, dodajMetry, przedmiotyDobycia, limitDobycia, ruchJakoDzialanie, DZIALANIE_RUCHU } from "../rules/zdarzenia-akcji.mjs";
-import { wZasiegu, zasiegBroni, zasiegZAtutow, metryZJednostekSceny } from "../rules/polozenie.mjs";
+import { wZasiegu, zasiegBroni, zasiegZAtutow, metryZJednostekSceny, poSzarzy } from "../rules/polozenie.mjs";
+import { dzialaPrzedmiot } from "../rules/atuty.mjs";
 import { punktyNaDrodze } from "../rules/obszary-skutki.mjs";
-import { siatkaSceny, prostokat, przytomny, wrogieNaScenie } from "./polozenie.mjs";
+import { siatkaSceny, prostokat, przytomny, wrogieNaScenie, warunkiWlasne } from "./polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { znajdzWpis } from "../rules/celowanie.mjs";
+import { polozeniePoRuchu } from "./polozenie-ruchu.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
@@ -34,11 +37,23 @@ const skrypt = (aktor, klucz) => (aktor?.system?.skrypty ?? []).find(s => s.skry
 export function warunekPozycjiListy(aktor) {
   if (!aktor?.pamiec) return () => null;
   const warunek = aktor.warunekZdarzen();
+  // Warunki spoza pamięci: z metrów w tej turze (Z główki po Szarży) i z położenia żetonu (Prowokacja: przeciwnik obok).
+  // Bez żetonu na mapie warunku położenia nie ma, więc pozycja wygląda jak dotąd.
+  let inne = null;
+  const pozaPamiecia = () => inne ??= { ...warunkiWlasne(aktor).spelnione, ...warunkiZMetrow(aktor) };
   return z => {
-    const w = WARUNKI_GDY[z?.gdy]?.pamiec;
-    if (!w) return null;
-    return !!warunek(w, z.koszt?.rodzaj === "darmowa" ? [zdarzenieUzycia(z.nazwa)] : []);
+    const d = WARUNKI_GDY[z?.gdy];
+    if (!d) return null;
+    if (!d.pamiec) return z.gdy in pozaPamiecia() ? !!pozaPamiecia()[z.gdy] : null;
+    return !!warunek(d.pamiec, z.koszt?.rodzaj === "darmowa" ? [zdarzenieUzycia(z.nazwa)] : []);
   };
+}
+
+/** Warunki z metrów przebytych w tej turze (`poSzarzy`, `przebyteCzteryMetry`), jak przy karcie postaci (data/actor.mjs). */
+export function warunkiZMetrow(aktor) {
+  const metry = Number(aktor.metryWTurze) || 0;
+  const krotka = aktor.items.some(i => i.type === "przedmiot" && i.system?.skrypt === "krotkaSzarza" && dzialaPrzedmiot(i.system));
+  return { poSzarzy: poSzarzy(metry, { krotka }), przebyteCzteryMetry: metry >= 4 };
 }
 
 /** Ostrzeżenie przy użyciu pozycji, której warunek nie jest spełniony (gracz i tak może jej użyć). */
@@ -139,8 +154,10 @@ async function prowokacjeRuchu(zeton, droga) {
     const g = t.actor;
     if (!g || g === zeton.actor || !przytomny(t) || !skrypt(g, "wojskowePrzygotowanie") || !g.pamiec) continue;
     if (!g.warunekZdarzen()({ po: "przygotowanie", okres: "wlasnaTura" })) continue;
-    const zasieg = zasiegWrecz(g);
-    if (zasieg === null) continue;
+    const bazowy = zasiegWrecz(g);
+    if (bazowy === null) continue;
+    // Wypad (Fechmistrz): 1 m więcej za każde 2 znaczniki Celowania strażnika na ruszającym się, jak w oknie ataku.
+    const zasieg = bazowy + (skrypt(g, "wypad") ? Math.floor((znajdzWpis(g.system.walka?.cele ?? [], { token: zeton.uuid, aktor: zeton.actor?.uuid ?? "" })?.poziom ?? 0) / 2) : 0);
     const G = prostokat(t, siatka);
     const mamCie = skrypt(g, "mamCie");
     const powod = prowokacjaRuchu(pola.map(p => wZasiegu(p, G, zasieg, siatka)), { wejscie: !!mamCie });
@@ -201,6 +218,8 @@ Hooks.on("moveToken", (zeton, ruch) => {
     await metryRundy(zeton, droga);
     await ruchNadpobudliwosci(zeton, walka);
     await prowokacjeRuchu(zeton, droga);
+    // Położenie po ruchu (partia 2.1): Postawa Czapli, Przyczajony w dymie, Postawa Strzelecka, Kontrola, Znienacka, Pogoń, Zamęt.
+    await polozeniePoRuchu(zeton, droga);
   }).catch(err => console.error(`${SYSTEM_ID} | akcje po ruchu`, err));
 });
 

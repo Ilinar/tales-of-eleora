@@ -35,11 +35,12 @@ cechy:
       - ciemnosc: bezKary
   - nazwa: Zaskakujący Skok
     rodzaj: bojowa
+    skrypt: zaskakujacySkok
     img: icons/svg/terror.svg
     opis: |-
       Jeśli twój skok zakończył się na polu sąsiadującym z przeciwnikiem – twój następny atak na tego przeciwnika w tej turze będzie Atakiem z zaskoczenia.
 
-      *W Foundry: system tego nie liczy. Przed takim atakiem nałóż przeciwnikowi stan Zaskoczenie na żetonie i zdejmij go po ataku.*
+      *W Foundry: po akcji Skoku z listy akcji pierwszy atak w tej turze na przeciwnika stojącego obok ma zaznaczony Atak z Zaskoczenia (żetony na mapie). Bez mapy nałóż przeciwnikowi stan Zaskoczenie przed atakiem i zdejmij go po ataku.*
   - nazwa: Skok
     rodzaj: akcja
     kosztAkcji: reakcja

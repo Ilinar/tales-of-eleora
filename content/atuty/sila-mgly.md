@@ -10,7 +10,8 @@ efekty:
   - pula: magia
     wartosc: 2
     zawsze: false
+    gdy: wMgle
 ---
 Dodaj 2 kostki do testów Magii, jeśli znajdujesz się w obszarze Mgły.
 
-*W Foundry: okno zaklęcia ma pozycję „Siła Mgły” (+2 kości): zaznacz ją, gdy jesteś w obszarze Mgły..*
+*W Foundry: okno zaklęcia ma pozycję „Siła Mgły” (+2 kości). Zaznacza się sama, gdy twój żeton stoi w obszarze zaklęcia Mgła położonym na mapie; bez takiego obszaru zaznacz ją sam.*

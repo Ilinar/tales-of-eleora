@@ -10,7 +10,7 @@ import { daneEksportu } from "../module/rules/eksport.mjs";
 import { GRUPY_DARMOWEGO_POZIOMU } from "../module/config.mjs";
 import { bezLiczby } from "../module/rules/efekty-czasowe.mjs";
 import {
-  oczekiwaneZdolnosci, darmowePoziomy, podniesDarmowy, cofnijDarmowy, rabatyDarmowychPoziomow, kosztPostaci, zmianyKosztu
+  oczekiwaneZdolnosci, darmowePoziomy, podniesDarmowy, cofnijDarmowy, rabatyDarmowychPoziomow, kosztPostaci, zmianyKosztu, limitZAtrybutu, limitDarmowego
 } from "../module/rules/rozwoj.mjs";
 
 const TRESC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "content");
@@ -115,4 +115,15 @@ test("plik → Foundry → plik: darmowy poziom wraca z umiejętnością; złe z
   assert.throws(() => plik([{ kosztRozwoju: "darmowyPoziom", umiejetnosc: "bojowa", mnoznik: 5, odPoziomu: 3 }]), /mnoznik/);
   assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: [{ kosztRozwoju: "darmowyPoziom", umiejetnosc: "bojowa" }] }, opis: "" }),
     /tylko w poziomie archetypu albo typu/);
+});
+
+test("limit z poziomu atrybutu przy „Podnieś”: najwyżej 2 × atrybut, ostrzeżenie zamiast blokady", () => {
+  const atrybuty = { sila: { wartosc: 2 }, intuicja: { wartosc: 1 } };
+  assert.equal(limitZAtrybutu("bronCiezka", atrybuty), 4);
+  assert.deepEqual(limitDarmowego("bronCiezka", 3, atrybuty), { poziom: 4, limit: 4, ponad: false });
+  assert.deepEqual(limitDarmowego("bronCiezka", 4, atrybuty), { poziom: 5, limit: 4, ponad: true });
+  assert.deepEqual(limitDarmowego("empatia", 2, atrybuty), { poziom: 3, limit: 2, ponad: true });
+  // Podniesienie ponad limit i tak się udaje (system śledzi, nie blokuje).
+  const z = { efekty: [darmowy("empatia")], wybor: [] };
+  assert.equal(podniesDarmowy(z, 0, "empatia", 2).poziom, 3);
 });

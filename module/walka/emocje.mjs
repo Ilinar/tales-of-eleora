@@ -20,7 +20,7 @@ import { poInkantacji } from "../rules/magia.mjs";
 import {
   mocEmocji, czySkupiona, skupienie, inneSkupione, poziomBazowy, poziomPrzypisany, poziomyPrzypisania, pasujeEmanacja,
   pasujaceEmanacje, trudnoscWyladowania, wyladowanie, wzmocnieniaEmanacji, emocjePoWyladowaniu, limitRozladowania, rozladuj,
-  czyZlozona
+  czyZlozona, przeciwnaSkupiona
 } from "../rules/emocje.mjs";
 import { normalizuj } from "../rules/arkana.mjs";
 import { piesn, dodajMoc, emocjePiesni, cosDoNalozenia } from "../rules/bard.mjs";
@@ -92,7 +92,7 @@ function inkantacjaPoKroku(aktor, krok) {
 
 /**
  * Skupienie (A albo R przy emocji): test Magii bez Trudności, każdy sukces to 1 punkt Mocy tej emocji. Bez
- * Mieszanki Emocji okno ostrzega, gdy inna emocja ma już Moc; rzut działa.
+ * Mieszanki Emocji okno ostrzega, gdy inna emocja ma już Moc, a z Wykluczeniem, gdy Moc ma emocja przeciwna; rzut działa.
  * @param {Actor} aktor
  * @param {string} emocja  emocja podstawowa
  * @param {{szybki?: boolean, koszt?: "akcja"|"reakcja"}} [o]
@@ -102,7 +102,10 @@ export async function skupienieMocy(aktor, emocja, { szybki = false, koszt = "ak
   const m = aktor.system.magia;
   const inne = inneZaklecie(aktor);
   const pozostale = inneSkupione(m.emocje, emocja);
+  // Wykluczenie (cecha Czarownika, skrypt `wykluczenie`): przeciwna emocja ma już Moc. Ostrzeżenie, rzut działa.
+  const przeciwna = (aktor.system.skrypty ?? []).some(s => s.skrypt === "wykluczenie") ? przeciwnaSkupiona(m.emocje, emocja) : "";
   const uwagi = [
+    przeciwna && F("EL.Emocje.uwagaWykluczenie", { emocja: nazwaEmocji(emocja), przeciwna: nazwaEmocji(przeciwna) }),
     inne && F("EL.Magia.uwagaZerwanie", { nazwa: inne }),
     pozostale.length && !maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.mieszanka)
       && F("EL.Emocje.uwagaMieszanka", { emocje: pozostale.map(nazwaEmocji).join(", ") })
@@ -277,7 +280,8 @@ export async function wyladowanieMocy(aktor, { szybki = false, koszt = "akcja" }
   if (wz.mozliwe > 0 && maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.dzikaEmanacja)) {
     tekst.push(`<p><em>${esc(F("EL.Emocje.dzikaEmanacja", { co: MAGIA.emocje.przesyceniaNaWzmocnienie, ile: wz.mozliwe }))}</em></p>`);
   }
-  const nakladanie = daneNakladania(aktor, item, { razy: wz.wzmocnienia });
+  // Rosnąca część efektu mnoży się przez Wzmocnienia, a przy `razyZ: przesycenia` przez Przesycenia (Żywa Woda).
+  const nakladanie = daneNakladania(aktor, item, { razy: z.razyZ === "przesycenia" ? r.przesycenia : wz.wzmocnienia });
   if (!nakladanie) tekst.push(`<p><em>${esc(L("EL.Wiara.bezEfektu"))}</em></p>`);
   const obszar = obszarNaKarte(aktor, item, wz.wzmocnienia, nakladanie);
   // `uzycie`: przy ustawieniu „System nakłada sam” efekt trafia na zaznaczone cele bez klikania, jak w Wierze.

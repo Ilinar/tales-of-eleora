@@ -74,7 +74,7 @@ Twoje Oznaczenie działa również na twoich sojuszników – każdy z nich jest
 
 Gdy przeciwnik w odległości 10 metrów od ciebie zostanie trafiony przez inną postać, możesz wykonać Atak Okazyjny. Tej reakcji możesz użyć tylko wtedy, gdy twoja broń jest przeładowana, a przeciwnik znajduje się w twoim zasięgu.
 
-*W Foundry: gdy inna postać trafi przeciwnika, który na mapie stoi do 10 metrów od ciebie, a twoja założona broń dystansowa jest naładowana albo nie wymaga Przeładowania, karta jej ataku ma przy trafionym przycisk twojego Ataku Okazyjnego. Zużywa on Reakcję. Czy przeciwnik jest w twoim zasięgu, sprawdzasz sam. Bez żetonów na mapie zaznacz go i kliknij „Atak Okazyjny” na liście reakcji.*
+*W Foundry: gdy inna postać trafi przeciwnika, który na mapie stoi do 10 metrów od ciebie i w zasięgu twojej broni, a twoja założona broń dystansowa jest naładowana albo nie wymaga Przeładowania, karta jej ataku ma przy trafionym przycisk twojego Ataku Okazyjnego. Zużywa on Reakcję. Bez żetonów na mapie zaznacz go i kliknij „Atak Okazyjny” na liście reakcji.*
 
 ## Poziom 4 – Szybki Odskok
 

@@ -120,6 +120,8 @@ function tekstCofniecia(uzytkownik, zapis, o, dopiski = []) {
     ...(o.stany.length ? [F("EL.Cofanie.zdjeteStany", { stany: o.stany.map(id => L(`EL.Stan.${id}.nazwa`)).join(", ") })] : []),
     ...(o.krwawienia ? [F("EL.Cofanie.zdjeteKrwawienia", { ile: o.krwawienia })] : []),
     ...(o.efekty.length ? [F("EL.Cofanie.zdjeteEfekty", { efekty: o.efekty.join(", ") })] : []),
+    ...(o.przywrocone?.length ? [F("EL.Cofanie.przywroconeStany", { stany: o.przywrocone.map(id => L(`EL.Stan.${id}.nazwa`)).join(", ") })] : []),
+    ...(o.przywroconeEfekty?.length ? [F("EL.Cofanie.przywroconeEfekty", { efekty: o.przywroconeEfekty.join(", ") })] : []),
     ...(o.celowanie ? [F("EL.Cofanie.celowanie", { ile: o.celowanie })] : []),
     ...(o.martwy ? [L("EL.Cofanie.zyje")] : []),
     ...(o.pamiecZostala ? [L("EL.Cofanie.pamiecZostala")] : [])

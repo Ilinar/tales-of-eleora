@@ -67,7 +67,7 @@ Jeśli użyłeś akcji Przygotowanie w czasie swojej tury, przeciwnicy poruszaj�
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 4 – Pewne Parowanie
 
@@ -85,7 +85,7 @@ Wybierz jeden rodzaj broni – gdy jej używasz, zadajesz o 1 większe obrażeni
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 7 – Pancerny
 
@@ -103,10 +103,10 @@ Twoje Parowanie i Zasłona dodają o 1 Obrony więcej.
 
 Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lub Walka Wręcz) o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 10 – Mistrz Wojny
 
 Zawsze gdy twój Atak trafi przeciwnika, możesz wykonać Atak Okazyjny na jednego z przeciwników znajdujących się w twoim zasięgu.
 
-*W Foundry: gdy twój Atak trafi, karta ataku ma przy celu przycisk „Atak Okazyjny” z nazwą tej zdolności. Wskaż przeciwnika w zasięgu (klawisz T nad jego żetonem) i kliknij przycisk. Zużywa to Reakcję. Zasięgu system nie sprawdza.*
+*W Foundry: gdy twój Atak trafi, karta ataku ma przy celu przycisk „Atak Okazyjny” z nazwą tej zdolności. Wskaż przeciwnika (klawisz T nad jego żetonem) i kliknij przycisk. Zużywa to Reakcję. Okno Ataku Okazyjnego ostrzega, gdy wskazany przeciwnik stoi poza zasięgiem twojej broni (żetony na mapie).*

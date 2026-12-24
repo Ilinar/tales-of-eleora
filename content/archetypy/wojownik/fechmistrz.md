@@ -79,7 +79,7 @@ Twoja Zasłona zwiększy twoją Obronę o 1 za każdego przeciwnika, na którym 
 
 Zasięg twojego ataku zwiększa się o 1 za każde dwa znaczniki Celowania, jakie masz na atakowanym przeciwniku. Ta zdolność wpływa też na zasięg Wojskowego Przygotowania.
 
-*W Foundry: gdy żetony stoją na mapie, okno ataku bronią białą ostrzega, jeśli cel stoi dalej niż zasięg broni; ten zasięg rośnie o 1 m za każde 2 twoje znaczniki Celowania na celu. Zasięg Wojskowego Przygotowania pilnujesz sam.*
+*W Foundry: gdy żetony stoją na mapie, okno ataku bronią białą ostrzega, jeśli cel stoi dalej niż zasięg broni; ten zasięg rośnie o 1 m za każde 2 twoje znaczniki Celowania na celu. Tak samo liczy się zasięg Wojskowego Przygotowania, gdy przeciwnik rusza się obok ciebie.*
 
 ## Poziom 6 – Podzielność Uwagi
 

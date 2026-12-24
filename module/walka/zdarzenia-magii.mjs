@@ -146,7 +146,8 @@ export function podepnijOkazjeMagii(message, html) {
 /**
  * Ostrzeżenia w oknie Inkantacji Słowa Mocy (śledzi, nie blokuje): Inkantacja za Reakcję ze zdolności z warunkiem
  * (Błyskawiczne Inkantacje, Namacalne Iluzje, Ostatni Rozkaz, Podtrzymanie Złudzeń), słowo, które pada tylko po innych
- * (pole `poSlowach`, Wodne Oko), i Alokacja na cel, który ta formuła trafiła już w tej turze (Formuła Bryzara).
+ * (pole `poSlowach`, Wodne Oko), i Alokacja na cel, który ta formuła trafiła już w tej turze (Formuła Bryzara). Formuła
+ * z polem `celRazNaTure` (Mokoszy: `projekcja`) sprawdza tak samo cele słowa tego rodzaju (pamięć `celeRazNaTure`).
  * @returns {string[]}
  */
 export function uwagiSlowa(aktor, item, { koszt = "akcja", formula = null, rodzaj = "" } = {}) {
@@ -168,6 +169,10 @@ export function uwagiSlowa(aktor, item, { koszt = "akcja", formula = null, rodza
     const powtorzeni = powtorzeniCele(wskazaneCele(), trafieniAlokacja(zPamieci(pamiec, "alokacje"), { tura, formula: formula.id }));
     if (powtorzeni.length) uwagi.push(F("EL.ZdarzeniaMagii.alokacjaPowtorzona", { cele: powtorzeni.join(", ") }));
   }
+  if (rodzaj && formula && pamiec && formula.system?.celRazNaTure === rodzaj) {
+    const powtorzeni = powtorzeniCele(wskazaneCele(), trafieniAlokacja(zPamieci(pamiec, "celeRazNaTure"), { tura, formula: formula.id }));
+    if (powtorzeni.length) uwagi.push(F("EL.ZdarzeniaMagii.celRazNaTure", { cele: powtorzeni.join(", "), formula: formula.name }));
+  }
   return uwagi;
 }
 
@@ -182,6 +187,9 @@ export function ostatnieSlowa(aktor, item, { rodzaj = "", formula = null } = {})
   const cele = wskazaneCele();
   const o = { slowo: { nazwa: item.name, tura } };
   if (rodzaj === "alokacja" && formula) o.alokacje = dopiszAlokacje(zPamieci(pamiec, "alokacje"), { tura, formula: formula.id, cele });
+  if (rodzaj && formula && formula.system?.celRazNaTure === rodzaj) {
+    o.celeRazNaTure = dopiszAlokacje(zPamieci(pamiec, "celeRazNaTure"), { tura, formula: formula.id, cele });
+  }
   if (rodzaj === "intencja") o.intencja = { nazwa: item.name, cele: cele.map(c => c.token), tura };
   if (norm(item.name) === norm(SLOWO_PODTRZYMANIA) && skrypt(aktor, "podtrzymanieZludzen")) {
     const doPodtrzymania = zPamieci(pamiec, "iluzjeDoPodtrzymania") ?? [];

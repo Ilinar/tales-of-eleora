@@ -18,6 +18,9 @@ efekty:
     odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 3 – Przyczajony w dymie: ruch przeciwnika po twoim Pyle daje kartę z Atakiem Okazyjnym.
+  - skrypt: przyczajonyWDymie
+    odPoziomu: 3
   # Poziom 9 – Rozmycie: Gra Cieni liczy się jak Przygotowanie.
   - skrypt: rozmycie
     odPoziomu: 9
@@ -60,7 +63,7 @@ Gdy używasz zdolności Zawsze pod ręką, możesz w ramach tej samej reakcji rz
 
 Przeciwnicy poruszający się po obszarze twojego Pyłu prowokują twój Atak Okazyjny.
 
-*W Foundry: gdy przeciwnik porusza się po obszarze twojego Pyłu, kliknij „Atak Okazyjny” na liście reakcji. Ruchu przeciwnika system nie sprawdza.*
+*W Foundry: gdy przeciwnik przesunie żeton po obszarze twojego Pyłu na mapie, czat dostaje kartę z przyciskiem „Atak Okazyjny” dla ciebie. Przycisk otwiera okno ataku na tego przeciwnika i zużywa Reakcję. Działa z żetonami na mapie (siatka kwadratowa albo bez siatki; na heksach nie). Bez mapy kliknij „Atak Okazyjny” na liście reakcji.*
 
 ## Poziom 4 – Niosący Pył
 

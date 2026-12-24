@@ -15,13 +15,14 @@
  * Eksperyment z Roll20 wróci jako zdolność typu.
  */
 import { ATRYBUTY, UMIEJETNOSCI, MAGIA, SYSTEM_ID } from "../config.mjs";
+import { warunkiWlasne } from "./polozenie.mjs";
 import { przeprowadzTest, wierszeStanow, wierszeTestu } from "./testy.mjs";
 import { wierszePuliZAtutow, puleAtrybutow, puleIPoziomy, wierszeTrudnosciZAtutow, wymaganePoAtutach, napisTrudnosci, wlaczWarunki } from "../rules/atuty.mjs";
 import {
   trudnoscZaklecia, poTurzeMagii, poInkantacji, zmianyKoncaZaklecia, formaZTypuMagii, skutekZerwania, skutekNieudanej
 } from "../rules/magia.mjs";
 import { wybuchyPoZerwaniu } from "../rules/emocje.mjs";
-import { daneNakladania, zadajObrazeniaEfektu } from "./efekty-czasowe.mjs";
+import { daneNakladania, zadajObrazeniaEfektu, koniecEfektowZaklecia } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "../czat/socket.mjs";
 import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../czat/cofanie.mjs";
@@ -80,7 +81,10 @@ export function obszarNaKarte(aktor, item, wzmocnienia = 0, nakladanie = []) {
 export function wierszeZaklecia(aktor, item, { umiejetnosc = null, kontekst = {} } = {}) {
   const s = aktor.system;
   // Warunki z danych zaklęcia (`gdy` z `zaklecie`, rules/zdarzenia-magii.mjs): Pierwsza Emocja zaznacza się sama.
-  const efekty = wlaczWarunki(efektyDlaZaklecia(aktor, kontekst), warunkiZaklecia(kontekst, { pierwszaEmocja: s.magia?.pierwszaEmocja ?? "" }));
+  // Położenie żetonu (walka/polozenie.mjs → warunkiWlasne): obszar Mgły, Flakonu Oddechu, Pyłu z Czarnej Stali i sojusznicy
+  // obok (Bezpieczna Opoka); bez żetonu te pozycje zostają do zaznaczenia.
+  const efekty = wlaczWarunki(efektyDlaZaklecia(aktor, kontekst), { ...warunkiWlasne(aktor).spelnione,
+    ...warunkiZaklecia(kontekst, { pierwszaEmocja: s.magia?.pierwszaEmocja ?? "" }) });
   const m = s.magia;
   const w = [];
   if (ATRYBUTY[m.atrybut]) w.push({ etykieta: ATRYBUTY[m.atrybut].etykieta, wartosc: s.atrybuty[m.atrybut].pula });
@@ -220,6 +224,8 @@ export async function zerwijZaklecie(aktor, powod = "reczne", { forma = null, em
   const emocje = { ...(m.emocje ?? {}) };
   await aktor.update(zmianyKoncaZaklecia(ink.forma || doSkutku));
   await zapiszKoniecFormuly(aktor, ink);
+  // Efekty „do końca zaklęcia” (Gwałtowny Wzrost, Kształt Bestii) znikają razem z zaklęciem.
+  if (ink.forma) await koniecEfektowZaklecia(aktor);
   const skutek = skutekZerwania(doSkutku);
   const nazwa = ink.nazwa || L("EL.Magia.zaklecie");
   const tekst = [`<p>${F("EL.Magia.zerwanieCzat", { nazwa: esc(aktor.name), zaklecie: esc(nazwa) })} ${esc(L(`EL.Magia.powod.${powod}`))}</p>`];
@@ -239,6 +245,7 @@ export async function koniecZaklecia(aktor) {
   const ink = aktor.system.magia?.inkantacja ?? {};
   await aktor.update(zmianyKoncaZaklecia(ink.forma));
   await zapiszKoniecFormuly(aktor, ink);
+  if (ink.forma) await koniecEfektowZaklecia(aktor);
   const tekst = ink.forma ? F("EL.Magia.koniecCzat", { nazwa: esc(aktor.name), zaklecie: esc(ink.nazwa || L("EL.Magia.zaklecie")) })
     : F("EL.Czat.resetKoncentracji", { nazwa: esc(aktor.name) });
   return naCzat(tekst, { aktor });

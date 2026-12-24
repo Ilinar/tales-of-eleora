@@ -50,13 +50,25 @@ export function policzMagie(s, { premiaKoncentracji = 0, premiaInstrumentu = 0 }
 /**
  * Trudność Inkantacji = Trudność zaklęcia + dodatek za każde Wzmocnienie: Poziom zaklęcia (tryb „poziom”, strona
  * zasad) albo stała liczba (tryb „stala”, zapowiedź autora). Tryb i liczba z MAGIA.
- * @param {{trudnosc?: number, poziom?: number}} zaklecie
+ * Poza Granice (Wolni Magowie 10, `pozaGranice`: co ile Wzmocnień): Poziom niższy o 1 za każde tyle Wzmocnień, najniżej
+ * 1; od niego liczy się dodatek za Wzmocnienia, a przy `zPoziomu` (zaklęcie bez własnej Trudności) także Trudność.
+ * @param {{trudnosc?: number, poziom?: number, pozaGranice?: number, zPoziomu?: boolean}} zaklecie
  * @param {number} wzmocnienia
  * @param {{tryb?: "poziom"|"stala", stala?: number}} [o]
  */
-export function trudnoscZaklecia({ trudnosc = 0, poziom = 0 } = {}, wzmocnienia = 0, { tryb = MAGIA.wzmocnienie, stala = MAGIA.wzmocnienieStale } = {}) {
-  const zaKazde = tryb === "stala" ? n(stala) : n(poziom);
-  return Math.max(0, n(trudnosc) + zaKazde * Math.max(0, n(wzmocnienia)));
+export function trudnoscZaklecia({ trudnosc = 0, poziom = 0, pozaGranice = 0, zPoziomu = false } = {}, wzmocnienia = 0, { tryb = MAGIA.wzmocnienie, stala = MAGIA.wzmocnienieStale } = {}) {
+  const w = Math.max(0, n(wzmocnienia));
+  const p = n(pozaGranice) > 0 ? poziomPozaGranicami(poziom, w, pozaGranice) : n(poziom);
+  const baza = n(pozaGranice) > 0 && zPoziomu ? p : n(trudnosc);
+  const zaKazde = tryb === "stala" ? n(stala) : p;
+  return Math.max(0, baza + zaKazde * w);
+}
+
+/** Poza Granice: Poziom zaklęcia niższy o 1 za każde `coIle` Wzmocnień, najniżej 1 (Poziom 1 i niższy bez zmian). */
+export function poziomPozaGranicami(poziom, wzmocnienia, coIle) {
+  const p = n(poziom), co = n(coIle);
+  if (p <= 1 || co <= 0) return p;
+  return Math.max(1, p - Math.floor(Math.max(0, n(wzmocnienia)) / co));
 }
 
 /* ---------- Inkantacja, koniec i Zerwanie zaklęcia ---------- */

@@ -11,7 +11,7 @@ import { toAtak, atakOkazyjnyZdolnosci, pozycjaAtakuPogoni } from "../rules/zdol
 import { bronieDoAtaku, bronieZasiegu } from "../rules/bron.mjs";
 import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
 import { testStatystyki, testUmiejetnosci, przeprowadzTest, wierszeTestu } from "./testy.mjs";
-import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji, ofiarowanie } from "./magia.mjs";
+import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji, ofiarowanie, wierszeZaklecia } from "./magia.mjs";
 import { rozladowanieMocy, oczyszczenie } from "./emocje.mjs";
 import { wywolanie } from "./wiara.mjs";
 import { biezacyUczestnik, oddajInicjatywe } from "./oddanie.mjs";
@@ -324,6 +324,7 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
     case "zamach": return zapisz(await aktor.zamach({ koszt: rodzaj }));
     case "pogon": return zapisz(await pogon(aktor, z, rodzaj, { szybki }));
     case "atakAtrybutem": return zapisz(await atakAtrybutem(aktor, z, item, rodzaj, { szybki }));
+    case "kontrczarowanie": return zapisz(await kontrczarowanie(aktor, z, item, rodzaj, { szybki }));
     case "akcjaZaReakcje": return zapisz(await akcjaZaReakcje(aktor, z, rodzaj, { ulga }));
     case "oddanieInicjatywy": return zapisz(await oddanieInicjatywy(aktor, z, rodzaj, { ulga }));
     // Sztandar (Wbij albo podnieś), Pieśń, Obdarowanie: obszary Okrzyków (walka/obszary-okrzyki.mjs).
@@ -451,6 +452,26 @@ async function atakAtrybutem(aktor, z, item, rodzaj, { szybki = false } = {}) {
   const test = await przeprowadzTest(aktor, {
     tytul: z.nazwa, podtytul: game.i18n.localize(ATRYBUTY[atrybut].etykieta), wiersze: wierszeTestu(aktor, { atrybut }), szybki,
     dodatki: { test: { atrybut, umiejetnosc: null }, atakAtrybutem: true, ...(d ? { nakladanie: [{ ...d, mimoPorazki: true }] } : {}) }
+  });
+  if (!test) return null;
+  if (rodzaj === "akcja") await aktor.uzyjAkcji();
+  else if (rodzaj === "reakcja") await aktor.uzyjReakcji();
+  return test;
+}
+
+/**
+ * Kontrczarowanie (atut Maga): test Magii z puli Mocy (bez Trudności i bez Inkantacji, więc bez zachowania
+ * Koncentracji), a „Nałóż” z pola `czasowy` atutu daje zaznaczonemu przeciwnikowi karę: rosnący wpis razy sukcesy
+ * (rules/efekty-czasowe.mjs → ileRazy, `kontrczarowanie`; przeciw Własnemu Językowi co 2 sukcesy).
+ */
+async function kontrczarowanie(aktor, z, item, rodzaj, { szybki = false } = {}) {
+  const d = item ? daneNakladania(aktor, item) : null;
+  const wiersze = wierszeZaklecia(aktor, { system: {} }, { kontekst: { forma: "", nazwa: z.nazwa, grupy: ["kontrczarowanie"], rodzajZaklecia: "" } })
+    .filter(w => !w.zachowaj);
+  const test = await przeprowadzTest(aktor, {
+    tytul: z.nazwa, podtytul: game.i18n.localize("EL.Kontrczarowanie.podtytul"), wiersze, szybki, trudnosc: false,
+    uwaga: game.i18n.localize("EL.Kontrczarowanie.uwaga"),
+    dodatki: { kontrczarowanie: true, ...(d ? { nakladanie: [{ ...d, mimoPorazki: true }] } : {}) }
   });
   if (!test) return null;
   if (rodzaj === "akcja") await aktor.uzyjAkcji();

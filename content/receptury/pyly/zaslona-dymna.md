@@ -10,4 +10,4 @@ Zasłona Dymna tworzy gęsty dym zasłaniający wszystko w jego obszarze – ka�
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: 1x Węgiel Alchemiczny, 1x Pył z Szamury
 
-*W Foundry: karę dla atakujących zaznacz w oknie ataku.*
+*W Foundry: gdy obszar leży na mapie, okno ataku na postać w nim ma zaznaczoną pozycję „Zasłona Dymna” (−3 kości). Tego, czy strzelasz przez dym, system nie sprawdza.*

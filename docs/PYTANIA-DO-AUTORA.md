@@ -976,3 +976,37 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 167. **Oddział**: czy Zbrojni atakują postać, która zaczyna turę obok kilku z nich, raz czy osobno każdy? Przyjęte: raz.
 168. **Bomba Odłamkowa**: gdzie są „rogi zasięgu”: rogi kwadratu o boku równym zasięgowi rzutu czy rogi obszaru wybuchu
      Petardy Wybuchowej w miejscu uderzenia?
+
+## Liczenie: formuły
+
+169. **Mieszanie Żywiołów**: czy bez tego atutu postać może inkantować tylko jedno Słowo Żywiołów w jednej formule?
+     Strona mówi to tylko pośrednio, w opisie atutu. Przyjęte: bez atutu jedno słowo, z atutem dwa.
+170. **Poza Granice (Wolni Magowie, poziom 10)**: czy 4 Wzmocnienia liczy się dla każdego słowa osobno, czy razem dla
+     całej formuły? Czy niższy Poziom obniża tylko Trudność, czy też inne rzeczy zależne od Poziomu? Przyjęte: każde słowo
+     osobno, zmienia się tylko Trudność.
+171. **Kontrczarowanie**: jak długo działa kara kości: w jednym teście Magii przeciwnika czy w każdym do końca jego tury?
+     Czy kontrczarujący rzuca przed rzutem przeciwnika, czy kara może odjąć kości już po jego rzucie? Przyjęte: do końca
+     tury przeciwnika, rzut przed jego rzutem.
+172. **Wolna Formuła**: czy zakaz Alokacji „kilka razy w jedno miejsce” obejmuje też Alokacje w różnych turach?
+     Przyjęte: system ostrzega tylko w tej samej turze.
+173. **Intencja Żywiołu**: czy Słowo Żywiołu może zająć miejsce Intencji ze stałym słowem (Przemiana u Welesa, Nasycenie
+     u Dziewanny), czy tylko zwykłej Intencji? Przyjęte: tylko zwykłej.
+174. **Pięść Bryzara**: z jakiego atrybutu liczyć Intencję Własna Dłoń? Czy to słowo zostaje w zasadach, skoro strona
+     oznacza je do usunięcia? Na razie atut zostaje opisem.
+
+## Liczenie: atrybuty, leczenie i zdejmowanie stanów
+
+175. **Czasowe podniesienie Krzepy** (Pot Jaryły, Potęgo Nieopisana, Łaska): czy podnosi też Zdrowie maksymalne i limit
+     Zatrucia? Jeśli tak, co dzieje się z ranami, gdy efekt minie? Przyjęte: Zdrowie i limit rosną razem z Krzepą, a po
+     końcu efektu spadają.
+176. **Mikstura Lecząca i Mikstura Ożywiająca**: czy liczą się do limitu Magicznego Leczenia? Przyjęte: nie.
+177. **Napój z Zakrzypu**: jak długo trwa kara −1 kości? Przyjęte: bez limitu czasu, zdejmuje ją gracz.
+178. **Oczyszczający Podmuch**: jak długo trwa? Czy powtarza się w każdej turze rzucającego, czy działa raz? Przyjęte:
+     działa przy każdym kliknięciu „Nałóż”.
+179. **Pomazaniec Boży i Nieustająca Łaska**: czy przedłużają całą Łaskę, razem z premią do atrybutu, czy tylko jej część?
+     Przyjęte: całą Łaskę.
+180. **Kształt Bestii**: czy premie do atrybutów z innych źródeł (Olbrzym, błogosławieństwa) dochodzą do atrybutów bestii,
+     czy przepadają? Przyjęte: dochodzą.
+181. **Dominacja Ciała**: jak długo trwa? Przyjęte: bez czasu, zdejmuje ją gracz.
+182. **Negatywna Przypadłość**: czy to każdy stan poza Inspiracją, czy krótsza lista? Przyjęte: każdy stan poza Inspiracją.
+183. **Napar ze Słonego Czystka**: czy zdejmuje także efekty maści i oliw, czy tylko mikstur? Przyjęte: tylko mikstur.

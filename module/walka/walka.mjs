@@ -34,7 +34,7 @@ import { wKolejceZastosowan } from "../czat/socket.mjs";
 import { bezCelu } from "../rules/celowanie.mjs";
 import { wrodzyUczestnicy } from "../rules/nokaut.mjs";
 import { przytomny } from "./polozenie.mjs";
-import { odliczEfekty } from "./efekty-czasowe.mjs";
+import { odliczEfekty, koniecEfektowWalki } from "./efekty-czasowe.mjs";
 import { odliczObszaryTury } from "./obszary.mjs";
 import { skutkiTury } from "./obszary-skutki.mjs";
 // Akcje i reakcje w pamięci walki: hooki ruchu żetonów i broni (moduł zapisuje je sam).
@@ -46,6 +46,7 @@ import { poczatekTuryWiary } from "./wiara.mjs";
 import { poczatekTuryZdarzenMagii } from "./zdarzenia-magii.mjs";
 import { oddanieUczestnika, oddanieZTrackera, zaKimStoi } from "./oddanie.mjs";
 import { zarejestrujDrugaTure, uczestnicyInicjatywy, uczestnikZeZnacznikami, pierwszaTuraId } from "./druga-tura.mjs";
+import { poczatekTuryPolozenia, koniecTuryPolozenia } from "./polozenie-tury.mjs";
 
 /** Uczestnik jako dane do porównania kolejności. */
 function doPorownania(c) {
@@ -220,6 +221,8 @@ export class EleoraCombat extends Combat {
     // Echo (Lirnik) i przypomnienie o Iluzjach (Szarzy Magowie): walka/zdarzenia-magii.mjs. Tylko w pierwszej turze
     // postaci w rundzie (jak skutkiTury): druga tura bestii nie liczy Guseł od nowa i nie powtarza przypomnienia.
     if (aktor && !pierwszaTuraId(combatant)) await poczatekTuryZdarzenMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | zdarzenia magii na początku tury`, err));
+    // Położenie na początku tury (walka/polozenie-tury.mjs): Szkoła Łasicy, Smycz, Lęk przed bronią i Bestią.
+    if (aktor) await poczatekTuryPolozenia(combatant).catch(err => console.error(`${SYSTEM_ID} | położenie na początku tury`, err));
     if (!aktor?.system?.akcje) return;
     // Tura Zaskoczenia to runda 1 walki z włączoną flagą.
     if (this.getFlag(SYSTEM_ID, "turaZaskoczenia") && context?.round === 1) {
@@ -251,6 +254,8 @@ export class EleoraCombat extends Combat {
     // Spokojne Skupienie, Wolność od Emocji: 2 punkty Mocy wybranej emocji (walka/emocje.mjs).
     await mocNaKoniecTuryPostaci(aktor).catch(err => console.error(`${SYSTEM_ID} | Moc na końcu tury`, err));
     await skutkiTury(combatant, "koniecTury", context).catch(err => console.error(`${SYSTEM_ID} | skutki obszarów na końcu tury`, err));
+    // Szkoła Łasicy: koniec tury bez przeciwnika obok (walka/polozenie-tury.mjs).
+    await koniecTuryPolozenia(combatant).catch(err => console.error(`${SYSTEM_ID} | położenie na końcu tury`, err));
   }
 }
 
@@ -270,6 +275,8 @@ export function zarejestrujHookiWalki() {
   });
   Hooks.on("deleteCombat", walka => {
     if (!game.user.isActiveGM) return;
+    // Efekty „do końca walki” (Pomazaniec Boży: Łaska na sobie) znikają razem z walką.
+    koniecEfektowWalki(walka).catch(err => console.error(`${SYSTEM_ID} | koniec efektów walki`, err));
     for (const c of walka.combatants) {
       c.actor?.zdejmijAutoZaskoczenie?.();
       // Celowanie i Oznaczenie trwają do końca walki, tak samo pamięć walki (atuty „pierwszy raz w walce”).

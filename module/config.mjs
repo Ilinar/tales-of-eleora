@@ -67,10 +67,56 @@ export const TYPY_OBRAZEN = {
 };
 
 /**
- * Typy obrażeń w efekcie nakładanym (pole `czasowy.obrazenia`): typy z TYPY_OBRAZEN i `leczenie` (Magiczne Leczenie,
- * rules/magia.mjs → leczenieMagiczne).
+ * Rodzaje leczenia w efekcie nakładanym (rules/efekty-rodzaje.mjs → zastosujLeczenie): `magiczne` dolicza się do
+ * Magicznego Leczenia i nie leczy ponad jego limit; `tylko: "obuchowe"` leczy same Obrażenia Ogłuszające (na karcie:
+ * Obuchowe), bez niego najpierw Fizyczne; `zatrucie` zmniejsza Zatrucie. `leczenie` (magia) liczy dawna funkcja
+ * rules/magia.mjs → leczenieMagiczne. Mikstury nie są magią, więc leczą bez limitu Magicznego Leczenia.
  */
-export const TYPY_OBRAZEN_NAKLADANYCH = [...Object.keys(TYPY_OBRAZEN), "leczenie"];
+export const LECZENIA = {
+  leczenie:                    { magiczne: true },
+  leczenieOgluszajacych:       { magiczne: true, tylko: "obuchowe" },
+  leczenieZwykle:              {},
+  leczenieZwykleOgluszajacych: { tylko: "obuchowe" },
+  odtrucie:                    { zatrucie: true }
+};
+
+/** Typy obrażeń w efekcie nakładanym (pole `czasowy.obrazenia`): typy z TYPY_OBRAZEN i rodzaje leczenia z LECZENIA. */
+export const TYPY_OBRAZEN_NAKLADANYCH = [...Object.keys(TYPY_OBRAZEN), ...Object.keys(LECZENIA)];
+
+/**
+ * Zdejmowanie w efekcie nakładanym (pole `czasowy.zdejmij`, rules/efekty-rodzaje.mjs → planZdejmowania): oprócz stanu
+ * z STANY pozycja może mieć jeden z tych kluczy. `wybor`: klikający „Nałóż” wybiera z Przypadłości celu (wszystkich
+ * albo negatywnych), `poziom` mówi ile; `efekty`: zdejmuje efekty receptur tego rodzaju (Napar ze Słonego Czystka).
+ */
+export const ZDEJMOWANIE = {
+  wybrany:   { wybor: "wszystkie" },
+  negatywny: { wybor: "negatywne" },
+  mikstury:  { efekty: "mikstura" }
+};
+
+/** Przypadłości, które pomagają postaci: wybór negatywnej Przypadłości ich nie pokazuje. */
+export const STANY_POZYTYWNE = ["inspiracja"];
+
+/**
+ * Jak długo trwa efekt nakładany oprócz tur (pole `trwaDo`; rules/efekty-rodzaje.mjs → trwanieEfektu): `zaklecie` do
+ * końca zaklęcia tego, kto użył (zerwanie, Zamknięcie, Doksologia), `walka` do końca walki. Gdy w chwili „Nałóż”
+ * zaklęcie albo walka nie trwa, efekt liczy zwykłe tury.
+ */
+export const TRWANIE_EFEKTU = ["", "zaklecie", "walka"];
+
+/**
+ * Cele efektu `poziomAtrybutu` i `atrybutRowny`, które wybiera klikający „Nałóż” (rules/efekty-rodzaje.mjs →
+ * zastosujWyborAtrybutow): `jeden` — jeden atrybut z listy dla całej wartości (Łaska, Zerwanie Barier), `liczby` —
+ * liczba przy każdym atrybucie z listy (Wzmocniona Przemiana: poziomy z Wzmocnień; Kształt Bestii: atrybuty bestii).
+ */
+const FIZYCZNE = Object.keys(ATRYBUTY).filter(k => ATRYBUTY[k].grupa === "fizyczny");
+export const WYBORY_ATRYBUTU = {
+  wybrany:         { tryb: "jeden", atrybuty: Object.keys(ATRYBUTY) },
+  wybranyFizyczny: { tryb: "jeden", atrybuty: FIZYCZNE },
+  fizyczneLiczby:  { tryb: "liczby", atrybuty: FIZYCZNE }
+};
+/** Rodzaje efektu, w których cel może być wyborem z WYBORY_ATRYBUTU. */
+export const RODZAJE_Z_WYBOREM = ["poziomAtrybutu", "atrybutRowny"];
 
 /**
  * Rodzaje (cechy) broni z karty Roll20. Pola liczbowe są używane przez automatykę:
@@ -542,7 +588,10 @@ export const MAGIA = {
   // O ile rośnie Koncentracja po Ofiarowaniu (Kapłan, Mnich, Biali Magowie).
   ofiarowanie: 2,
   // Arkana: obrażenia za każdy brakujący sukces nieudanego Słowa Mocy; skutek Zerwania: 3 nieuniknione Fizyczne.
-  arkana: { obrazeniaZaBrak: 1, zerwanie: { obrazenia: 3, typ: "fizyczne", nieuniknione: true } },
+  // Słowa Żywiołów w jednej formule: bez atutu i z Mieszaniem Żywiołów (okno ostrzega ponad limit); Poza Granice
+  // (Wolni Magowie 10): Poziom niższy o 1 za każde tyle Wzmocnień; Własny Język: tyle sukcesów Kontrczarowania na 1 kość kary.
+  arkana: { obrazeniaZaBrak: 1, zerwanie: { obrazenia: 3, typ: "fizyczne", nieuniknione: true },
+    slowaZywiolow: 1, slowaZywiolowMieszanie: 2, pozaGranice: 4, wlasnyJezyk: 2 },
   // Wiara: Trudność każdej Doksologii; Świętokradztwo: 1 poziom Zmęczenia.
   wiara: { trudnoscDoksologii: 3, zerwanie: { stan: "zmeczenie", poziom: 1 } },
   // Dzika Magia: ile Przesyceń daje jedno Wzmocnienie (Dzika Emanacja, Dziki Mag 3); ile punktów Mocy zdejmuje jedno
@@ -782,7 +831,12 @@ export const EFEKTY_ATUTOW = {
   mutacja: { cele: ["poziom", "bezKarZdrowia"] },
   // Atrybut wyższy (niższy przy ujemnej `wartosc`) o tyle poziomów (rules/atuty.mjs → premieAtrybutow; pole `atrybut` ma już efekt `zamiana`): liczy się do
   // puli i wszystkiego, co z niej wynika (Olbrzym: Siła +1).
-  poziomAtrybutu: { cele: Object.keys(ATRYBUTY) },
+  // W efekcie nakładanym cel może być wyborem (WYBORY_ATRYBUTU): klikający „Nałóż” wybiera atrybut albo wpisuje liczby.
+  poziomAtrybutu: { cele: [...Object.keys(ATRYBUTY), "wybrany", "wybranyFizyczny", "fizyczneLiczby"] },
+  // Atrybut równy `wartosc` zamiast poziomu z karty (rules/atuty.mjs → atrybutyRowne; Kształt Bestii: atrybuty fizyczne
+  // bestii). Poziomy z `poziomAtrybutu` dochodzą do niego, a Zdrowie dalej liczy się z Krzepy postaci. Tylko w efekcie
+  // nakładanym, zwykle z celem `fizyczneLiczby` (klikający wpisuje liczby).
+  atrybutRowny: { cele: [...Object.keys(ATRYBUTY), "fizyczneLiczby"] },
   // Trudność testu niższa o `wartosc` (rules/atuty.mjs → wierszeTrudnosciZAtutow): cel to umiejętność (Cyrulik: medycyna)
   // albo `test` (każdy test); `okrzyk`: wzmocnienie okrzyku („za każde N sukcesów”) wymaga o tyle sukcesów mniej,
   // najmniej 1 (Silny Krzyk); `magia`: Trudność w oknie zaklęcia (Uświęcony; ujemna `wartosc` podnosi Trudność).
@@ -974,7 +1028,29 @@ export const WARUNKI_GDY = {
   samotny: { etykieta: "EL.Atut.gdy.samotny", polozenie: true },
   przeciwnikObok: { etykieta: "EL.Atut.gdy.przeciwnikObok", polozenie: true },
   // Postać flankuje któregoś przeciwnika (Wszystko pod kontrolą).
-  flankujesz: { etykieta: "EL.Atut.gdy.flankujesz", polozenie: true }
+  flankujesz: { etykieta: "EL.Atut.gdy.flankujesz", polozenie: true },
+  // Obszary na mapie (walka/polozenie.mjs → warunkiWlasne): żeton postaci stoi w obszarze o tej nazwie. Obszar z karty
+  // Emanacji, Inkantacji albo rzutu preparatem nosi nazwę zaklęcia albo receptury. Bez żetonu pozycja zostaje do zaznaczenia.
+  wMgle: { etykieta: "EL.Atut.gdy.wMgle", polozenie: true, obszar: "Mgła" },
+  wFlakonieOddechu: { etykieta: "EL.Atut.gdy.wFlakonieOddechu", polozenie: true, obszar: "Flakon Oddechu" },
+  wPyleCzarnejStali: { etykieta: "EL.Atut.gdy.wPyleCzarnejStali", polozenie: true, obszar: "Pył z Czarnej Stali" },
+  // Co najmniej tylu sojuszników stoi obok postaci (Bezpieczna Opoka: jedno darmowe Wzmocnienie za każdych dwóch).
+  dwochSojusznikowObok: { etykieta: "EL.Atut.gdy.dwochSojusznikowObok", polozenie: true, sojusznicyObok: 2 },
+  czterechSojusznikowObok: { etykieta: "EL.Atut.gdy.czterechSojusznikowObok", polozenie: true, sojusznicyObok: 4 },
+  szesciuSojusznikowObok: { etykieta: "EL.Atut.gdy.szesciuSojusznikowObok", polozenie: true, sojusznicyObok: 6 },
+  osmiuSojusznikowObok: { etykieta: "EL.Atut.gdy.osmiuSojusznikowObok", polozenie: true, sojusznicyObok: 8 },
+  // `postac`: warunek ze stanu postaci, który liczy karta postaci (data/actor.mjs) i lista akcji.
+  // Metry przebyte w tej turze (droga żetonu, data/actor.mjs; rules/polozenie.mjs → poSzarzy): co najmniej 5 m (z Trofeum
+  // z Dzika 3 m) to Szarża, co najmniej 4 m to rozpęd Rogów. System nie sprawdza linii prostej ani tego, czy cel stoi obok.
+  poSzarzy: { etykieta: "EL.Atut.gdy.poSzarzy", postac: true },
+  przebyteCzteryMetry: { etykieta: "EL.Atut.gdy.przebyteCzteryMetry", postac: true },
+  // Postać skończyła swoją ostatnią turę bez przeciwnika na sąsiednim polu (zapis MG na końcu tury, walka/polozenie-tury.mjs;
+  // Szkoła Łasicy). Trwa do początku jej następnej tury.
+  koniecTuryBezPrzeciwnika: { etykieta: "EL.Atut.gdy.koniecTuryBezPrzeciwnika", postac: true },
+  // Dwa ataki dystansowe w tej turze (zdarzenie „atak:dystans”, walka/atak.mjs; Pikujący Sokół).
+  dwaAtakiDystansowe: { etykieta: "EL.Atut.gdy.dwaAtakiDystansowe", pamiec: { po: "atak:dystans", okres: "tura", min: 2 } },
+  // Przygotowanie w twojej ostatniej turze i od niego bez Ruchu (akcja Ruchu albo przesunięty żeton; Postawa Czapli).
+  poPrzygotowaniuBezRuchu: { etykieta: "EL.Atut.gdy.poPrzygotowaniuBezRuchu", pamiec: { po: "przygotowanie", okres: "wlasnaTura", przed: ["uzycie:ruch", "ruchZetonu"] } }
 };
 
 /**
@@ -1035,9 +1111,11 @@ export const maGdyCelu = e => ["pula", "bron", "stan", "obrazenia", "celowanie"]
 
 /**
  * Czy efekt może mieć warunek położenia żetonów (WARUNKI_GDY z `polozenie`): tylko efekty okna rzutu (kości, działanie
- * broni, stan po trafieniu, Celowanie w ataku), bo położenie sprawdza okno, a nie karta postaci.
+ * broni, stan po trafieniu, Celowanie w ataku), bo położenie sprawdza okno, a nie karta postaci; do tego pozycje listy
+ * akcji (`darmowe`, `reakcja`), które lista podświetla, gdy warunek jest spełniony (walka/zdarzenia-akcji.mjs), i darmowe
+ * Wzmocnienia w oknie zaklęcia (`inkantacja`, Bezpieczna Opoka).
  */
-export const maGdyPolozenia = e => ["pula", "bron", "stan", "obrazenia"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && CELOWANIE_W_ATAKU.includes(e.cel));
+export const maGdyPolozenia = e => ["pula", "bron", "stan", "obrazenia", "darmowe", "reakcja", "inkantacja"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && CELOWANIE_W_ATAKU.includes(e.cel));
 
 /** Czy efekt może mieć `naPoziom` (wartość razy atrybut albo poziom umiejętności). */
 export const maNaPoziom = e => ["statystyka", "pula", "zamiastZbroi"].includes(e.rodzaj) || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel))
@@ -1101,6 +1179,9 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * - `poZaslonie`: po Zasłonie czat pokazuje przycisk „Nałóż” z efektem nakładanym zdolności (pole `czasowy`),
  *   np. połowa Zasłony dla sojuszników (Bezpieczeństwo), Zasłona dla Wierzchowca (Osłanianie);
  * - `mistrzowskaObrona`: efekt nakładany zdolności „Obrona” trwa do początku następnej tury używającego (Obrońca);
+ * - `pomazaniecBozy`: Łaska nałożona na siebie trwa do końca walki (Paladyn); `nieustajacaLaska`: Łaska nałożona
+ *   w czasie zaklęcia (Litanii) trwa do jego końca (Żerca). Pole `przedluzenie` { gdy, trwaDo }:
+ *   rules/efekty-rodzaje.mjs → przedluzeniaZeSkryptow i trwanieEfektu;
  * - `bezpieczneRozbicie`: zdolność „Rozbicie” dodaje też Zasłonę do Obrony używającego (Zbrojny);
  * - `wspolneOznaczenie`: kto atakuje przeciwnika Oznaczonego przez tę postać, a nie ma na nim Celowania, dostaje
  *   w oknie ataku pozycję za 1 Celowanie (Zwiadowca, Wspólny Cel);
@@ -1269,6 +1350,8 @@ export const SKRYPTY_ATUTOW = {
   skrzydla: { etykieta: "EL.Atut.skrypty.skrzydla" },
   poZaslonie: { etykieta: "EL.Atut.skrypty.poZaslonie" },
   mistrzowskaObrona: { etykieta: "EL.Atut.skrypty.mistrzowskaObrona", zdolnosc: "Obrona", koniec: "nastepnaTuraUzywajacego" },
+  pomazaniecBozy: { etykieta: "EL.Atut.skrypty.pomazaniecBozy", zdolnosc: "Łaska", przedluzenie: { gdy: "naSiebie", trwaDo: "walka" } },
+  nieustajacaLaska: { etykieta: "EL.Atut.skrypty.nieustajacaLaska", zdolnosc: "Łaska", przedluzenie: { gdy: "", trwaDo: "zaklecie" } },
   bezpieczneRozbicie: { etykieta: "EL.Atut.skrypty.bezpieczneRozbicie", zdolnosc: "Rozbicie" },
   wspolneOznaczenie: { etykieta: "EL.Atut.skrypty.wspolneOznaczenie" },
   celowanieTowarzysza: { etykieta: "EL.Atut.skrypty.celowanieTowarzysza" },
@@ -1296,6 +1379,47 @@ export const SKRYPTY_ATUTOW = {
   zwierzecaFlanka: { etykieta: "EL.Atut.skrypty.zwierzecaFlanka" },
   kociaFlanka: { etykieta: "EL.Atut.skrypty.kociaFlanka" },
   polflankaJakPelna: { etykieta: "EL.Atut.skrypty.polflankaJakPelna" },
+  // Położenie żetonów (partia 2.1, walka/polozenie.mjs, walka/polozenie-ruchu.mjs, walka/polozenie-tury.mjs):
+  // Trofeum z Dzika: Szarża wymaga 3 m zamiast 5 (warunek `poSzarzy`).
+  krotkaSzarza: { etykieta: "EL.Atut.skrypty.krotkaSzarza" },
+  // Kaczątko (tarcza w użyciu): użytkownik nie może zostać Osaczony (okno obrony nie daje kary Osaczenia), a jego użyta
+  // Zasłona daje 1 kość Obrony więcej za każdego przeciwnika obok.
+  nieOsaczony: { etykieta: "EL.Atut.skrypty.nieOsaczony" },
+  // Okrążenie: pole ataku, które tworzy flankę z polem początku tury, daje flankę w oknie ataku.
+  okrazenie: { etykieta: "EL.Atut.skrypty.okrazenie" },
+  // Otoczenie (Wilk): atak z flanki po ruchu w tej turze to atak z Zaskoczenia.
+  otoczenie: { etykieta: "EL.Atut.skrypty.otoczenie" },
+  // Zaskakujący Skok (Pantera, Wargin): pierwszy atak po Skoku w tej turze na przeciwnika obok to atak z Zaskoczenia.
+  zaskakujacySkok: { etykieta: "EL.Atut.skrypty.zaskakujacySkok", pamiec: true },
+  // Przyczajony w dymie (Cień): przeciwnik, który rusza się po obszarze Pyłu postaci, daje kartę z jej Atakiem Okazyjnym.
+  przyczajonyWDymie: { etykieta: "EL.Atut.skrypty.przyczajonyWDymie" },
+  // Postawa Strzelecka (Łowca): po Przygotowaniu Oznaczony przeciwnik, który rusza się w zasięgu naładowanej broni
+  // dystansowej, daje kartę z Atakiem Okazyjnym.
+  postawaStrzelecka: { etykieta: "EL.Atut.skrypty.postawaStrzelecka", pamiec: true },
+  // Kontrola (Treser): po Przygotowaniu ruch przeciwnika w zasięgu ataku towarzysza daje kartę z przypomnieniem o Okazji!.
+  kontrola: { etykieta: "EL.Atut.skrypty.kontrola", pamiec: true },
+  // Znienacka (Rzezimieszek): ruch zakończony na Pełnej Flance przeciwnika daje kartę z Atakiem Okazyjnym na niego.
+  znienacka: { etykieta: "EL.Atut.skrypty.znienacka" },
+  // Pogoń (Turak): przeciwnik, który wychodzi z zasięgu broni białej postaci, daje kartę z przypomnieniem o Pogoni.
+  pogon: { etykieta: "EL.Atut.skrypty.pogon" },
+  // Zamęt (Wichrzyciel): pierwszy ruch po reakcji Zamęt wypisuje w czacie postacie mijane po drodze.
+  zamet: { etykieta: "EL.Atut.skrypty.zamet", pamiec: true },
+  // Smycz (Róża Cieni): początek tury obok postaci pod twoim Zaklęciem Umysłu zapisuje Przygotowanie w pamięci walki.
+  smycz: { etykieta: "EL.Atut.skrypty.smycz", pamiec: true },
+  // Niewinność (Róża Cieni): okno ataku na postać ostrzega, gdy stoi ona obok postaci pod jej Zaklęciem Umysłu.
+  niewinnosc: { etykieta: "EL.Atut.skrypty.niewinnosc" },
+  // Stróż (Brzeżyk Stróżujący): sojusznik obok bestii ma w oknie obrony 1 punkt Obrony więcej.
+  stroz: { etykieta: "EL.Atut.skrypty.stroz" },
+  // Wyczulone Zmysły: Oślepiony atakuje bez ostrzeżenia cele w odległości (w metrach) równej Intuicji.
+  wyczuloneZmysly: { etykieta: "EL.Atut.skrypty.wyczuloneZmysly" },
+  // Szeroki Zamach: okno ataku z Zamachem ostrzega, gdy między celami stoi inna postać.
+  szerokiZamach: { etykieta: "EL.Atut.skrypty.szerokiZamach" },
+  // Potężny Zamach: atak po tej reakcji w tej turze wypisuje postacie wokół celu, które dostają te same obrażenia.
+  poteznyZamach: { etykieta: "EL.Atut.skrypty.poteznyZamach", pamiec: true },
+  // Lęk przed rodzajem broni i typem Bestii: na początku tury obok takiego przeciwnika czat przypomina o Odskoku
+  // (rodzaj broni albo typ Bestii w nawiasie w nazwie atutu).
+  lekPrzedBronia: { etykieta: "EL.Atut.skrypty.lekPrzedBronia" },
+  lekPrzedBestia: { etykieta: "EL.Atut.skrypty.lekPrzedBestia" },
   flankaBezBroni: { etykieta: "EL.Atut.skrypty.flankaBezBroni" },
   osaczenieZFlanki: { etykieta: "EL.Atut.skrypty.osaczenieZFlanki" },
   osaczenieZTowarzyszem: { etykieta: "EL.Atut.skrypty.osaczenieZTowarzyszem" },
@@ -1443,6 +1567,14 @@ export const SKRYPTY_ATUTOW = {
   podtrzymanieZludzen: { etykieta: "EL.Atut.skrypty.podtrzymanieZludzen", pamiec: true },
   namacalneIluzje: { etykieta: "EL.Atut.skrypty.namacalneIluzje" },
   blyskawiczneInkantacje: { etykieta: "EL.Atut.skrypty.blyskawiczneInkantacje", pamiec: true },
+  // Formuły i emocje (walka/arkana.mjs, walka/emocje.mjs, walka/zdolnosci.mjs): Pewny Chwyt (Karmazynowi Magowie 8)
+  // i Poza Granice (Wolni Magowie 10); atuty Intencja Żywiołu, Mieszanie Żywiołów, Własny Język, Wykluczenie.
+  pewnyChwyt: { etykieta: "EL.Atut.skrypty.pewnyChwyt" },
+  pozaGranice: { etykieta: "EL.Atut.skrypty.pozaGranice" },
+  intencjaZywiolu: { etykieta: "EL.Atut.skrypty.intencjaZywiolu" },
+  mieszanieZywiolow: { etykieta: "EL.Atut.skrypty.mieszanieZywiolow" },
+  wlasnyJezyk: { etykieta: "EL.Atut.skrypty.wlasnyJezyk" },
+  wykluczenie: { etykieta: "EL.Atut.skrypty.wykluczenie" },
   // Akcje i reakcje w pamięci walki (walka/zdarzenia-akcji.mjs, rules/zdarzenia-akcji.mjs).
   // Rozmycie (Cień): reakcja Gra Cieni liczy się jak Przygotowanie.
   rozmycie: { etykieta: "EL.Atut.skrypty.rozmycie", przygotowanie: { zdarzenie: "uzycie:gra cieni" } },

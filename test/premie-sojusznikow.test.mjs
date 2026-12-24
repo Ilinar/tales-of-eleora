@@ -103,8 +103,9 @@ test("Ataki Okazyjne innych: Wystawienie, Kontratak i Trening Towarzysza", () =>
   assert.deepEqual(okazje, [{ skrypt: "kontratak", zrodlo: "Kontratak" }, { skrypt: "treningTowarzysza", zrodlo: "Trening" }]);
   assert.deepEqual(okazjeObroncy([skrypt("treningTowarzysza")]), []);
   assert.deepEqual(atakiOkazyjne({}, okazje, true), [{ przeciw: "atakujacy", zrodlo: "Kontratak" }]);
-  assert.deepEqual(atakiOkazyjne({ okazyjny: true }, okazje, false), [{ przeciw: "atakujacy", zrodlo: "Kontratak, Trening" }]);
-  assert.deepEqual(atakiOkazyjne({ okazyjny: true, wystawienie: "Wystawienie" }, [], true), [{ przeciw: "cel", zrodlo: "Wystawienie" }]);
+  // Trening Towarzysza osobno: jego przycisk sprawdza, czy klikający stoi obok towarzysza (`obok`).
+  assert.deepEqual(atakiOkazyjne({ okazyjny: true }, okazje, false), [{ przeciw: "atakujacy", zrodlo: "Kontratak" }, { przeciw: "atakujacy", zrodlo: "Trening", obok: true }]);
+  assert.deepEqual(atakiOkazyjne({ okazyjny: true, wystawienie: "Wystawienie" }, [], true), [{ przeciw: "cel", zrodlo: "Wystawienie", obok: true }]);
   assert.deepEqual(atakiOkazyjne({ okazyjny: true, wystawienie: "Wystawienie" }, [], false), []);
   assert.deepEqual(atakiOkazyjne({ wystawienie: "Wystawienie" }, [], true), []);
 });
@@ -113,7 +114,7 @@ test("karta ataku podaje Ataki Okazyjne po obronie", () => {
   const karta = { atak: { bron: { obrazenia: 4, typ: "fizyczne", rodzaje: [] }, efekty: { okazyjny: true, wystawienie: "Wystawienie" }, cele: [] } };
   const obrona = { sukcesy: 0, pancerz: 0, odpornosc: 0, ochrona: {}, reakcja: "obrona", okazje: [{ skrypt: "kontratak", zrodlo: "Kontratak" }] };
   assert.deepEqual(wynikCelu(karta, { obrona }, { sukcesy: 3 }).okazje,
-    [{ przeciw: "cel", zrodlo: "Wystawienie" }, { przeciw: "atakujacy", zrodlo: "Kontratak" }]);
+    [{ przeciw: "cel", zrodlo: "Wystawienie", obok: true }, { przeciw: "atakujacy", zrodlo: "Kontratak" }]);
   assert.equal(wynikCelu({ atak: { ...karta.atak, efekty: {} } }, { obrona: { ...obrona, okazje: [] } }, { sukcesy: 3 }).okazje, undefined);
 });
 

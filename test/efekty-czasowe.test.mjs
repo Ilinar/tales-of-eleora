@@ -226,8 +226,10 @@ test("obrażenia nakładane sumują się według typu i nieuniknionych, leczenie
   assert.deepEqual(obrazeniaNakladane([
     { typ: "obuchowe", wartosc: 2 }, { typ: "obuchowe", wartosc: 3 }, { typ: "fizyczne", wartosc: 1, nieuniknione: true },
     { typ: "fizyczne", wartosc: 0 }, { typ: "leczenie", wartosc: 2 }, { typ: "leczenie", wartosc: 1 }
-  ]), { obrazenia: [{ typ: "obuchowe", wartosc: 5, nieuniknione: false }, { typ: "fizyczne", wartosc: 1, nieuniknione: true }], leczenie: 3 });
-  assert.deepEqual(obrazeniaNakladane(), { obrazenia: [], leczenie: 0 });
+  ]), { obrazenia: [{ typ: "obuchowe", wartosc: 5, nieuniknione: false }, { typ: "fizyczne", wartosc: 1, nieuniknione: true }], leczenie: 3, leczenia: [] });
+  assert.deepEqual(obrazeniaNakladane(), { obrazenia: [], leczenie: 0, leczenia: [] });
+  assert.deepEqual(obrazeniaNakladane([{ typ: "odtrucie", wartosc: 2 }, { typ: "leczenieZwykle", wartosc: 0 }, { typ: "leczenieZwykle", wartosc: 5 }]).leczenia,
+    [{ typ: "odtrucie", wartosc: 2 }, { typ: "leczenieZwykle", wartosc: 5 }], "zwykłe leczenie i odtrucie osobno, zera pomija");
 });
 
 test("liczba razy z danych ramki: ma pierwszeństwo przed kartą, człowiek może ją poprawić", () => {

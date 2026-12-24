@@ -60,7 +60,7 @@ Możesz skupiać kilka Emocji jednocześnie – w trakcie Wyzwolenia decydujesz,
 
 Podnieś poziom umiejętności Empatia o jeden Poziom.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś: Empatia” przy tej zdolności. Karta podniesie poziom Empatii o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Empatia” przy tej zdolności. Karta podniesie poziom Empatii o 1 i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 4 – Upust Emocji
 
@@ -79,7 +79,7 @@ Od tej pory możesz Rozładować do 4 punktów Skupionej Mocy w ramach jednej re
 
 Podnieś poziom umiejętności Empatia o jeden Poziom.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś: Empatia” przy tej zdolności. Karta podniesie poziom Empatii o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Empatia” przy tej zdolności. Karta podniesie poziom Empatii o 1 i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 7 – Świadoma Inkantacja
 
@@ -97,7 +97,7 @@ Od tej pory możesz Rozładować do 6 punktów Skupionej Mocy w ramach jednej re
 
 Podnieś poziom umiejętności Empatia o jeden Poziom.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś: Empatia” przy tej zdolności. Karta podniesie poziom Empatii o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Empatia” przy tej zdolności. Karta podniesie poziom Empatii o 1 i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 10 – Kontrolowany Wybuch
 

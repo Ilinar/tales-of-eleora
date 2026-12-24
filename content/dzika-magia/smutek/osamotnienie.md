@@ -11,6 +11,6 @@ Postacie w obszarze zaklęcia nie mogą Flankować ani Osaczać przeciwników.
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa obszar jego działania o jeden metr.
 
-*W Foundry: emanacja nie ma efektu do nałożenia. Flankowanie i Osaczenie postaci w obszarze rozstrzyga MG: okno ataku nie wie o tej Emanacji, więc gracz odznacza w nim premię z flanki. Zaklęcie trwa, dopóki cel się nie wyzwoli (Trudność Wyzwolenia 2 i 1 więcej za każde Wzmocnienie).*
+*W Foundry: emanacja nie ma efektu do nałożenia. Gdy obszar zaklęcia leży na mapie, okno ataku nie liczy Flanki postaci, która stoi w obszarze, i ostrzega o tym, a okno obrony nie liczy Osaczenia od przeciwników w obszarze. Zaklęcie trwa, dopóki cel się nie wyzwoli (Trudność Wyzwolenia 2 i 1 więcej za każde Wzmocnienie).*
 
 Źródło: Postać, część „Emanacje”.

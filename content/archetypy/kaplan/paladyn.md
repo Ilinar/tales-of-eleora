@@ -16,6 +16,9 @@ efekty:
     odPoziomu: 7
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 4 – Pomazaniec Boży: Łaska nałożona na siebie trwa do końca walki.
+  - skrypt: pomazaniecBozy
+    odPoziomu: 4
   # Poziom 7 – Święty Ferwor: po drugim Wezwaniu w turze karta z przyciskiem Ataku Okazyjnego.
   - skrypt: swietyFerwor
     odPoziomu: 7
@@ -50,7 +53,7 @@ W czasie Inwokacji Bojowej możesz w ramach reakcji wykonać Wezwanie Przeklinaj
 
 Gdy używasz Łaski na sobie, trwa ona do końca walki.
 
-*W Foundry: podniesiony atrybut przywróć dopiero po walce. System tego nie pilnuje.*
+*W Foundry: gdy w walce klikasz „Nałóż na siebie” przy Łasce, efekt nie liczy tur i znika, gdy MG zakończy walkę. Poza walką Łaska trwa zwykłą rundę.*
 
 ## Poziom 5 – Uświęcony Atak
 

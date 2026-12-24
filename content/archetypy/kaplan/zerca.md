@@ -23,6 +23,11 @@ efekty:
     wartosc: 1
     zaKazde: sojusznik dotknięty twoim Wezwaniem w tej turze
     odPoziomu: 10
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 4 – Nieustająca Łaska: Łaska nałożona w czasie Litanii trwa do jej końca.
+  - skrypt: nieustajacaLaska
+    odPoziomu: 4
 ---
 ## Poziom 1 – Poświęcona Ziemia
 
@@ -47,7 +52,7 @@ Podczas inkantacji Litanii Uświęcającej rzucane Przekleństwa nie zakłócaj�
 
 Łaska użyta w czasie trwania Litanii utrzymuje się na swoim celu do końca jej trwania.
 
-*W Foundry: podniesiony atrybut przywróć dopiero po końcu Litanii. System tego nie pilnuje.*
+*W Foundry: gdy klikasz „Nałóż” przy Łasce w czasie Litanii, efekt nie liczy tur i znika po Doksologii albo zerwaniu zaklęcia. Bez trwającej Litanii Łaska trwa zwykłą rundę.*
 
 ## Poziom 5 – Egzorta
 
@@ -77,7 +82,7 @@ Gdy w czasie jednej tury Inkantujesz dwa Wezwania, otrzymujesz dwa darmowe Wzmoc
 
 Gdy dwie bądź więcej postaci obdarzonych przez ciebie Łaską sąsiaduje ze sobą, podwój efekt Łaski.
 
-*W Foundry: podnieś atrybut tych postaci o 4 zamiast o 2. Sąsiedztwo sprawdza MG.*
+*W Foundry: efekt Łaski podnosi atrybut o 2. Tym postaciom podnieś ten sam atrybut o kolejne 2 sam. Sąsiedztwo sprawdza MG.*
 
 ## Poziom 10 – Siła Wspólnoty
 

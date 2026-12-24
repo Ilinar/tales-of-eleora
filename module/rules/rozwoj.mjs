@@ -103,8 +103,27 @@ export const kosztNastepnegoPoziomu = (rodzaj, klucz, obecny, o = {}) => kosztPo
  * `umiejetnosc` grupa (config.GRUPY_DARMOWEGO_POZIOMU) albo jedna umiejętność. Każdy taki efekt to jedno podniesienie
  * o 1 poziom. Gracz podnosi umiejętność przyciskiem „Podnieś” przy zdolności, a zdolność zapamiętuje w polu `wybor`
  * (pozycja nr i = i-ty taki efekt) umiejętność i poziom po podniesieniu. Koszt umiejętności maleje o 5 PD razy ten
- * poziom, dopóki umiejętność go ma. Limitu z poziomu atrybutu system nie sprawdza.
+ * poziom, dopóki umiejętność go ma. Limit z poziomu atrybutu (najwyżej 2 × atrybut) karta sprawdza przy „Podnieś”
+ * (limitDarmowego): ostrzega i oznacza przycisk, ale podnosi (system śledzi, nie blokuje).
  */
+
+/** Najwyższy poziom umiejętności przy obecnym atrybucie: 2 × atrybut (rozdz. II „Postać”, koszty PD). */
+export const limitZAtrybutu = (umiejetnosc, atrybuty = {}) =>
+  2 * poziomN(atrybuty?.[UMIEJETNOSCI[umiejetnosc]?.atrybut]?.wartosc);
+
+/**
+ * Limit przy darmowym podniesieniu umiejętności (Trening Bojowy, Wzrost Mocy: „jeśli poziom twoich atrybutów na to
+ * pozwala”): poziom po podniesieniu i limit z atrybutu.
+ * @param {string} umiejetnosc
+ * @param {number} obecny  obecny poziom umiejętności
+ * @param {Record<string, {wartosc: number}>} atrybuty
+ * @returns {{poziom: number, limit: number, ponad: boolean}}  `ponad`: podniesienie przekroczy limit
+ */
+export function limitDarmowego(umiejetnosc, obecny, atrybuty = {}) {
+  const poziom = poziomN(obecny) + 1;
+  const limit = limitZAtrybutu(umiejetnosc, atrybuty);
+  return { poziom, limit, ponad: poziom > limit };
+}
 
 /** Efekty darmowego poziomu wśród efektów zdolności, w kolejności. */
 export const efektyDarmowegoPoziomu = (efekty = []) => (efekty ?? []).filter(e => e.rodzaj === "kosztRozwoju" && e.cel === "darmowyPoziom");

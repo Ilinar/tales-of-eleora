@@ -4,7 +4,9 @@ typ: emanacja
 nazwa: Żywa Woda
 rodzajZaklecia: umyslu
 poziom: 3
-# Żywa Woda: +1 kość do Parowania i Uniku do Wyzwolenia (bez limitu tur, do usunięcia ręcznie).
+# Rosnące wpisy efektu liczą Przesycenia, nie Wzmocnienia.
+razyZ: przesycenia
+# Żywa Woda: +1 kość do Parowania i Uniku do Wyzwolenia (bez limitu tur, do usunięcia ręcznie) i +1 za każde Przesycenie.
 czasowy:
   tury: 0
   efekty:
@@ -12,6 +14,12 @@ czasowy:
       wartosc: 1
     - pula: unik
       wartosc: 1
+    - pula: parowanie
+      wartosc: 1
+      rosnie: true
+    - pula: unik
+      wartosc: 1
+      rosnie: true
 ---
 Postacie w obszarze zaklęcia otrzymują premię jednej kostki do testów Parowania i Uniku.
 
@@ -19,6 +27,6 @@ Postacie w obszarze zaklęcia otrzymują premię jednej kostki do testów Parowa
 
 **Przesycenie:** Każde Przesycenie dodaje 1 dodatkową kostkę do obrony w trakcie Parowania bądź Uniku.
 
-*W Foundry: zaznacz postacie w obszarze i kliknij „Nałóż” na karcie Wyładowania: mają kość więcej do Parowania i Uniku. Kość więcej za każde Przesycenie dodaje gracz w oknie rzutu. Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 3 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień.*
+*W Foundry: zaznacz postacie w obszarze i kliknij „Nałóż” na karcie Wyładowania: mają kość więcej do Parowania i Uniku i jeszcze jedną za każde Przesycenie z rzutu Wyładowania (system liczy je sam). Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 3 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień.*
 
 Źródło: Postać, część „Emanacje”.

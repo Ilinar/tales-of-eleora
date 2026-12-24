@@ -743,6 +743,45 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** znikanie przycisków Litanii po użyciu, liczbę Akcji i Reakcji po nich, Moc po obronie
   z żetonami obok i bez nich, Łaskę przy Wezwaniu i Łaknienie po trafieniu i pudle.
 
+### Limity rozwoju i wolne PD przy Treningu
+- **Darmowy poziom ponad limit:** umiejętność może mieć najwyżej 2 × poziom swojego atrybutu. Gdy „Podnieś” (Trening
+  Bojowy, Wzrost Mocy i podobne) przekroczy ten limit, przycisk ma znak ostrzeżenia, opcja w oknie wyboru ma dopisek,
+  a po kliknięciu karta ostrzega. Poziom i tak rośnie.
+- **Trening w Oknie:** lista poziomów pisze, ile PD brakuje na dany poziom, a karta w czacie po teście porównuje wolne
+  PD z ceną po zniżce. Trening można zacząć bez PD.
+- **Sprawdźcie szczególnie:** znak przy „Podnieś” u postaci z niskim atrybutem, okno wyboru z kilkoma umiejętnościami
+  i kartę Treningu u postaci, której brakuje PD, i u takiej, która ma ich dość.
+
+### Formuły Arkanów i emocje
+- **Okno Inkantacji ostrzega** (słowo i tak możesz inkantować): powtórzona Intencja w Formule Rarogona, Pętającej
+  i Wolnej, powtórzona Projekcja w Formule Mokoszy, powtórzone Słowo Transformacji (Welesa) i Słowo Zaklinania
+  (Zaklinająca), Projekcja inna niż Łańcuch albo Pole Łańcuchów (Pętająca), Słowo Zaklinania poza Formułą
+  Zaklinającą, Przez Wodę bez Spojrzenia, drugie Słowo Żywiołów w formule (z Mieszaniem Żywiołów trzecie) i cel,
+  który Formuła Mokoszy trafiła już w tej turze.
+- **Same się liczą:** Intencja Żywiołu (Słowo Żywiołu zajmuje miejsce Intencji), Pewny Chwyt (cel Na Kogoś broni się
+  bez Uniku i Parowania), Poza Granice (Trudność od niższego Poziomu co 4 Wzmocnienia), kość obrony za każde
+  Przesycenie Żywej Wody. Wykluczenie ostrzega przy Skupieniu przeciwnej emocji.
+- **Kontrczarowanie** z listy reakcji otwiera test Magii; „Nałóż” na karcie daje przeciwnikowi karę kości w teście
+  Magii do końca tury (przeciw Własnemu Językowi 1 kość za 2 sukcesy).
+- **Sprawdźcie szczególnie:** Słowo Żywiołu z Intencją Żywiołu i bez, Pewny Chwyt z obroną celu u innego gracza,
+  Trudność w oknie przy 4 i 8 Wzmocnieniach z Poza Granice, Kontrczarowanie nałożone, zanim przeciwnik otworzy okno
+  zaklęcia, i Parowanie po Żywej Wodzie z Przesyceniami.
+
+### Efekty zmieniają atrybuty, leczą i zdejmują stany
+- **Atrybut z efektu:** błogosławieństwa, maści i mikstury, które podnoszą atrybut (Pot Jaryły, Potęgo Nieopisana,
+  Łaska Kapłana i inne), podnoszą go na karcie, a pule, Unik, Udźwig i Zdrowie liczą się z nowej wartości. Po końcu
+  efektu wszystko wraca. Gdy atrybut wybiera gracz, „Nałóż” otwiera okienko wyboru. Kształt Bestii i Wzmocniona
+  Przemiana pytają o liczby dla Siły, Zręczności i Krzepy, a efekt znika z końcem albo zerwaniem zaklęcia.
+- **Leczenie i odtrucie z przycisku:** mikstury lecznicze, Antidotum, Kojący Zmierzch i inne leczą albo zmniejszają
+  Zatrucie, a czat pisze, ile cel odzyskał. Mikstury nie liczą się do limitu Magicznego Leczenia.
+- **Zdejmowanie stanów:** „Nałóż” zdejmuje Zmęczenie, Krwawienie, Podpalenie, wybraną Przypadłość albo efekty mikstur
+  (Napar ze Słonego Czystka). Prawy klik na napisie „Nałożono” przywraca zdjęte stany.
+- **Paladyn i Żerca:** Łaska nałożona na siebie w walce trwa do końca walki (Pomazaniec Boży), a nałożona w czasie
+  Litanii do jej końca (Nieustająca Łaska). Oliwy znikają, gdy zgaśnie ich Podpalenie.
+- **Sprawdźcie szczególnie:** okienka wyboru atrybutu i stanu przy jasnym i ciemnym motywie, pule i Zdrowie po końcu
+  Potu Jaryły, zniknięcie Kształtu Bestii po słowie Zamknięcia, leczenie u postaci z pełnym Zdrowiem, cofanie
+  zdjęcia Krwawienia i efektów mikstur prawym klikiem oraz zniknięcie Oliwy po zgaszeniu Podpalenia.
+
 ### Podróż (sprawdzona automatem w Foundry poza Ciężarem w podróży i woźnicą)
 - **Przycisk „Podróż”** na zakładce Bitwa, w ramce Zdrowie obok „Odpoczynku”. Okno pyta o godziny w drodze, sposób
   (pieszo, cudzym koniem, pojazdem jako pasażer albo woźnica, a także wierzchowce i pojazdy z ekwipunku postaci pod

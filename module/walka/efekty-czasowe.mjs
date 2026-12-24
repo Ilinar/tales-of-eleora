@@ -28,7 +28,11 @@ import { zapiszZastosowanie, zarejestrujRodzajCofania, wpisyZastosowan, utworzNa
 import { kluczPowtorzenia, ilePowtorzen, maLaske, emocjaOdzyskana, relacjaZetonow, MOC_NIEUSTAJACEJ_RADOSCI } from "../rules/znaczniki.mjs";
 import { czyWezwanie } from "../rules/wiara.mjs";
 import { normalizuj } from "../rules/arkana.mjs";
-import { EMOCJE } from "../config.mjs";
+import { EMOCJE, MAGIA, LECZENIA, ZDEJMOWANIE } from "../config.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
+import {
+  wyboryEfektu, zastosujWyborAtrybutow, wyborStanow, planZdejmowania, zastosujLeczenie, przedluzeniaZeSkryptow, trwanieEfektu, efektyKonczace
+} from "../rules/efekty-rodzaje.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -133,10 +137,22 @@ export function daneNakladania(aktor, item, { razy = null } = {}) {
     // Jednorazowy znacznik, powtórne „Nałóż” i efekt bez liczb (rules/znaczniki.mjs).
     ...(czasowy?.jednorazowy ? { jednorazowy: czasowy.jednorazowy } : {}), ...(czasowy?.wielokrotny ? { wielokrotny: true } : {}),
     ...(czasowy?.znacznik ? { znacznik: true } : {}),
+    // Zdejmowanie stanów przy nałożeniu, trwanie do końca zaklęcia albo walki i efekt, który znika ze stanem
+    // (rules/efekty-rodzaje.mjs). Skrypt postaci może przedłużyć efekt zdolności (Pomazaniec Boży, Nieustająca Łaska).
+    ...(czasowy?.zdejmij?.length ? { zdejmij: foundry.utils.deepClone(czasowy.zdejmij) } : {}),
+    ...(czasowy?.trwaDo ? { trwaDo: czasowy.trwaDo } : {}), ...(czasowy?.trwaZeStanem ? { trwaZeStanem: czasowy.trwaZeStanem } : {}),
+    ...daneTrwania(aktor, item),
     // Wezwanie rzucającego ze Świętym Pasterzem albo Podwójnym Błogosławieństwem: postać z jego Łaską ma „Ile razy” + 1.
     ...daneLaski(aktor, item),
     cele: [...game.user.targets].filter(t => t.actor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }))
   };
+}
+
+/** Przedłużenia efektu zdolności ze skryptów postaci (pusto, gdy ich nie ma). */
+function daneTrwania(aktor, item) {
+  if (item?.type !== "zdolnosc") return {};
+  const przedluzenia = przedluzeniaZeSkryptow(aktor.system?.skrypty ?? [], item.name);
+  return przedluzenia.length ? { przedluzenia } : {};
 }
 
 /** Zdolności, które dają postaci z Łaską rzucającego darmowe Wzmocnienie Wezwania (Kapelan 10, Żerca 6). */
@@ -184,6 +200,7 @@ const stanyZEfektem = d => d.stany.filter(s => !krwawi(s) && s.stan in STANY);
 function opisObrazen(lista = []) {
   return (lista ?? []).filter(o => o.wartosc > 0 || o.rosnie).map(o => {
     if (o.typ === "leczenie") return F("EL.Efekt.leczenieOpis", { ile: o.wartosc });
+    if (o.typ in LECZENIA) return `${L(`EL.Leczenie.${o.typ}.nazwa`)} ${o.wartosc}`;
     const tekst = `${o.wartosc} ${L(TYPY_OBRAZEN[o.typ] ?? o.typ)}`;
     return o.nieuniknione ? `${tekst} (${L("EL.Efekt.nieuniknione")})` : tekst;
   }).join(", ");
@@ -191,7 +208,7 @@ function opisObrazen(lista = []) {
 
 /** Co nakłada przedmiot, słowami: obrażenia, efekty i stany ze wspólnym czasem, potem Krwawienia. */
 function opisNakladania(d, krwawienia = d.stany.filter(krwawi)) {
-  const obrazenia = opisObrazen(d.obrazenia);
+  const obrazenia = [opisObrazen(d.obrazenia), opisZdejmowania(d.zdejmij)].filter(Boolean).join("; ");
   const wspolne = [opisEfektow(d.efekty), opisStanow(stanyZEfektem(d))].filter(Boolean);
   // Przed kliknięciem „Nałóż” nie wiadomo, czyja tura odliczy `turaBiezaca`: opis mówi „na koniec bieżącej tury”.
   let czas = d.koniec === "turaBiezaca" && !d.liczy && d.tury > 0 ? `${opisTur(d.tury)} (${L("EL.Efekt.koniecOpcja.turaBiezaca")})`
@@ -199,7 +216,24 @@ function opisNakladania(d, krwawienia = d.stany.filter(krwawi)) {
   // Bez limitu tur: stany mówią, jak się kończą (same stany: zamiast „bez limitu tur”).
   const konce = d.tury > 0 ? "" : opisKoncowBezCzasu(d);
   if (konce) czas = d.efekty?.length ? `${czas}; ${konce}` : konce;
+  // Do końca zaklęcia albo walki; gdy nie ma czego się trzymać, zwykły czas (rules/efekty-rodzaje.mjs → trwanieEfektu).
+  const trwaDo = d.trwaDo || d.przedluzenia?.[0]?.trwaDo;
+  if (trwaDo) czas = F("EL.Efekt.trwaDoCzas", { do: L(`EL.Efekt.trwaDoOpcja.${trwaDo}`), czas });
+  if (d.trwaZeStanem) czas = `${czas}, ${F("EL.Efekt.trwaZeStanemCzas", { stan: L(`EL.Stan.${d.trwaZeStanem}.nazwa`) })}`;
   return [obrazenia, wspolne.length ? [...wspolne, czas].join(", ") : "", ...krwawienia.map(opisStanu)].filter(Boolean).join("; ");
+}
+
+/** Zdejmowane stany słowami: „zdejmuje: Krwawienie, Zmrożenie −2, 1 wybraną Przypadłość, efekty mikstur”. */
+function opisZdejmowania(lista = []) {
+  const czesci = (lista ?? []).map(z => {
+    const def = ZDEJMOWANIE[z.stan];
+    if (def?.efekty) return L(`EL.Zdejmij.${z.stan}`);
+    if (def?.wybor) return F("EL.Zdejmij.wyborIle", { ile: Math.max(1, z.poziom || 0), co: L(`EL.Zdejmij.${z.stan}`) });
+    if (!(z.stan in STANY)) return "";
+    const nazwa = L(`EL.Stan.${z.stan}.nazwa`);
+    return z.poziom > 0 ? `${nazwa} −${z.poziom}` : nazwa;
+  }).filter(Boolean);
+  return czesci.length ? F("EL.Zdejmij.opis", { stany: czesci.join(", ") }) : "";
 }
 
 /**
@@ -234,8 +268,10 @@ const daneZWiadomosci = message =>
   listaNakladania(message?.getFlag(SYSTEM_ID, "karta")?.nakladanie ?? message?.getFlag(SYSTEM_ID, "nakladanie"));
 
 /** Czy po przeliczeniu nie zostało nic do nałożenia (efekty, stany, obrażenia i leczenie). */
-const pustyEfekt = d => !d.efekty?.length && !d.stany?.length && !obrazeniaNakladane(d.obrazenia).obrazenia.length && !obrazeniaNakladane(d.obrazenia).leczenie
-  && !bezEfektow(d);
+const pustyEfekt = d => {
+  const o = obrazeniaNakladane(d.obrazenia);
+  return !d.efekty?.length && !d.stany?.length && !o.obrazenia.length && !o.leczenie && !o.leczenia.length && !d.zdejmij?.length && !bezEfektow(d);
+};
 /** Efekt, który działa bez liczb: znacznik (Łaska, Szepty) albo jednorazowy znacznik testu lub obrony. */
 const bezEfektow = d => !!(d.znacznik || d.jednorazowy === "test" || d.jednorazowy === "obrona");
 
@@ -263,7 +299,9 @@ function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
   }
   // Okrzyk „przebicia”: przebicia celu sporu (przewaga wygranego sporu).
   if (karta?.okrzyk?.przebicia) przebicie = przebicieSporuOkrzyku(karta, cel, ocena?.sukcesy ?? 0);
-  const zKarty = ileRazy(karta, { sukcesy: ocena?.sukcesy ?? 0, przebicie, coIle: d.coIle }, d);
+  // Kontrczarowanie przeciw postaci z Własnym Językiem: kara dopiero co MAGIA.arkana.wlasnyJezyk sukcesy.
+  const coIle = karta?.kontrczarowanie && maSkryptCelu(cel, "wlasnyJezyk") ? MAGIA.arkana.wlasnyJezyk : d.coIle;
+  const zKarty = ileRazy(karta, { sukcesy: ocena?.sukcesy ?? 0, przebicie, coIle }, d);
   // Liczba zapisana w ramce (`razy`) wypełnia pole „Ile razy”, ale człowiek może ją poprawić.
   const { razy: razyBez, reczny } = razyDlaCelu({ zKarty, ramka: d, reczne });
   // Łaska rzucającego na celu: jedno darmowe Wzmocnienie Wezwania (Święty Pasterz, Podwójnie Błogosławiony).
@@ -274,6 +312,86 @@ function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
   const znany = razyZnane({ reczny }, d);
   return { dane, razy, reczny, znany, klucz: kluczNalozenia(cel, nr, znany ? razy : null), pusty: pustyEfekt(dane) };
 }
+
+/**
+ * Wybór klikającego (atrybut efektu, Przypadłości do zdjęcia; rules/efekty-rodzaje.mjs) w przeliczonym efekcie.
+ * Null, gdy efekt wymaga wyboru, a prośba go nie ma.
+ */
+function zWyborem(p, { cel, wybor = null }) {
+  const potrzeba = potrzebnyWybor(p.dane, cel);
+  if (!potrzeba) return p;
+  if (!wybor) return null;
+  const efekty = zastosujWyborAtrybutow(p.dane.efekty, wybor.atrybuty ?? {});
+  return { ...p, dane: { ...p.dane, efekty, wybraneStany: Array.isArray(wybor.stany) ? wybor.stany : [] } };
+}
+
+/** O co trzeba zapytać przy nałożeniu na cel: wybory atrybutów i Przypadłości celu do wyboru (null: o nic). */
+function potrzebnyWybor(dane, cel) {
+  const atrybuty = wyboryEfektu(dane.efekty);
+  const stany = dane.zdejmij?.length ? wyborStanow(dane.zdejmij, fromUuidSync(cel, { strict: false })?.stany ?? {}) : { ile: 0, dostepne: [] };
+  const zeStanami = stany.ile > 0 && stany.dostepne.length > 0;
+  return atrybuty.length || zeStanami ? { atrybuty, stany: zeStanami ? stany : null } : null;
+}
+
+const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
+
+/**
+ * Okna wyboru przed „Nałóż” (u klikającego). `pamiec.atrybuty`: wybór atrybutów raz na kilka celów („na zaznaczone”).
+ * @returns {Promise<object|null|undefined>} wybór, null przy anulowaniu, undefined, gdy nie trzeba pytać
+ */
+async function wyborPrzyNalozeniu(dane, cel, pamiec = {}) {
+  const potrzeba = potrzebnyWybor(dane, cel);
+  if (!potrzeba) return undefined;
+  if (potrzeba.atrybuty.length && !pamiec.atrybuty) {
+    pamiec.atrybuty = await oknoAtrybutow(dane.nazwa, potrzeba.atrybuty);
+    if (!pamiec.atrybuty) return null;
+  }
+  let stany = [];
+  if (potrzeba.stany) {
+    stany = await oknoStanow(dane.nazwa, nazwaAktora(cel), potrzeba.stany);
+    if (!stany) return null;
+  }
+  return { atrybuty: pamiec.atrybuty ?? {}, stany };
+}
+
+/** Okno wyboru atrybutów: jeden atrybut z listy albo liczba przy każdym (Wzmocniona Przemiana, Kształt Bestii). */
+async function oknoAtrybutow(nazwa, wybory) {
+  const pola = wybory.map((w, i) => {
+    const etykieta = esc(`${L(`EL.Atut.rodzaj.${w.rodzaj}`)}${w.rodzaj === "poziomAtrybutu" ? ` ${w.wartosc < 0 ? "−" : "+"}${Math.abs(w.wartosc)}` : ""}`);
+    if (w.tryb === "jeden") {
+      const opcje = w.atrybuty.map(a => `<option value="${a}">${esc(L(ATRYBUTY[a].etykieta))}</option>`).join("");
+      return `<label>${etykieta} <select name="w${i}">${opcje}</select></label>`;
+    }
+    const podpowiedz = w.rodzaj === "poziomAtrybutu" ? F("EL.Efekt.wyborRozdziel", { ile: Math.abs(w.wartosc) }) : L("EL.Efekt.wyborLiczby");
+    const liczby = w.atrybuty.map(a => `<label>${esc(L(ATRYBUTY[a].etykieta))} <input type="number" name="w${i}-${a}" value="0" min="0" max="99"></label>`).join("");
+    return `<fieldset><legend>${etykieta}</legend><p class="wskazowka">${esc(podpowiedz)}</p><div class="siatka-pol">${liczby}</div></fieldset>`;
+  }).join("");
+  return foundry.applications.api.DialogV2.wait(oknoDialogu({
+    window: { title: F("EL.Efekt.wyborTytul", { nazwa }) },
+    content: pola,
+    buttons: [{ action: "ok", label: L("EL.Efekt.nalozWybor"), default: true, callback: (ev, b) => {
+      const el = b.form?.elements;
+      return Object.fromEntries(wybory.map((w, i) => [w.klucz, w.tryb === "jeden" ? el?.[`w${i}`]?.value
+        : Object.fromEntries(w.atrybuty.map(a => [a, Math.max(0, Math.floor(Number(el?.[`w${i}-${a}`]?.value) || 0))]))]));
+    } }],
+    rejectClose: false
+  }));
+}
+
+/** Okno wyboru Przypadłości do zdjęcia z celu (najwyżej `ile`). */
+async function oknoStanow(nazwa, celNazwa, { ile, dostepne }) {
+  const pola = dostepne.map(id => `<label><input type="checkbox" name="stan" value="${id}"> ${esc(L(`EL.Stan.${id}.nazwa`))}</label>`).join("<br>");
+  return foundry.applications.api.DialogV2.wait(oknoDialogu({
+    window: { title: F("EL.Efekt.wyborTytul", { nazwa }) },
+    content: `<p>${esc(F("EL.Zdejmij.wyborOpis", { ile, nazwa: celNazwa }))}</p>${pola}`,
+    buttons: [{ action: "ok", label: L("EL.Efekt.nalozWybor"), default: true,
+      callback: (ev, b) => [...(b.form?.querySelectorAll('input[name="stan"]:checked') ?? [])].map(x => x.value).slice(0, ile) }],
+    rejectClose: false
+  }));
+}
+
+/** Czy postać celu (uuid aktora) ma skrypt zdolności. */
+const maSkryptCelu = (cel, skrypt) => (fromUuidSync(cel)?.system?.skrypty ?? []).some(s => s.skrypt === skrypt);
 
 /** Przebicia ataku z karty na cel (0 przy chybieniu, null bez karty ataku albo bez tego celu). */
 function przebicieCelu(message, cel) {
@@ -307,7 +425,9 @@ function naloz(dane, nadawca) {
     if (dane.samo && cofnietoSamo(message, kluczNalozenia(dane.cel, nr))) return;
     // Dane efektu są we flagach wiadomości: liczą się tylko wiadomości MG albo właściciela używającego (albo celu).
     if (!autorWiarygodny(message, d.aktor, dane.cel)) return;
-    const p0 = przeliczDlaCelu(message, d, nr, dane.cel, dane.razy);
+    const p0 = zWyborem(przeliczDlaCelu(message, d, nr, dane.cel, dane.razy), dane);
+    // Wybór atrybutu albo Przypadłości zna tylko klikający: bez niego (samoczynnie, z obszaru) przycisk zostaje.
+    if (!p0) return;
     const nalozono = [...(message.getFlag(SYSTEM_ID, "nalozono") ?? []), ...(wykonane.get(message.id) ?? [])];
     // Efekt wielokrotny (Wybuch, Igły, odbicia Błyskawicy): każde kliknięcie to kolejne nałożenie z własnym zapisem.
     const p = d.wielokrotny ? { ...p0, klucz: kluczPowtorzenia(nalozono, kluczNalozenia(dane.cel, nr)) } : p0;
@@ -339,7 +459,7 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: 
   const d = tatuaze.length && cel === d0.aktor && d0.zatrucieTatuazu > 0
     ? { ...d0, obrazenia: obrazeniaPoTatuazu(d0.obrazenia, d0.zatrucieTatuazu) } : d0;
   // Zapis zmian celu (efekt, stany, Krwawienia, obrażenia i leczenie) do cofnięcia prawym klikiem (czat/cofanie.mjs).
-  const { zmiany, wynik: nalozony } = await aktor.zapiszZmiany(() => nalozZmiany(message, aktor, d, { samo, ponownie }));
+  const { zmiany, wynik: nalozony } = await aktor.zapiszZmiany(() => nalozZmiany(message, aktor, d, { samo, ponownie }), { zdjecie: !!d.zdejmij?.length });
   if (!nalozony) return false;
   await zapiszZastosowanie(message, { klucz: `efekt:${kluczWiadomosci}`, rodzaj: "efekt", kto: nadawca, aktor, zmiany,
     dane: { cel, nr, klucz: kluczWiadomosci }, opis: F("EL.Karta.stanNalozony", { stan: d.nazwa }) });
@@ -391,15 +511,22 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
     ponownie ? [] : stareEfekty.map(i => i.system), STANY);
   // Znacznik (Łaska, Szepty, źródło kart na początku tury) i jednorazowy znacznik: wpis efektu bez stanów i efektów.
   const maWpis = d.efekty.length > 0 || stany.length > 0 || bezEfektow(d);
+  // Zdejmowanie stanów (przed nowym wpisem, żeby nie zdjąć tego, co właśnie nakłada). Przy ponownym nałożeniu
+  // mocniejszego wyniku drugi raz nie zdejmuje.
+  const zdjete = ponownie ? [] : await zdejmijStany(aktor, d);
   if (maWpis) {
+    // Do końca zaklęcia albo walki używającego: bez liczenia tur (rules/efekty-rodzaje.mjs → trwanieEfektu).
+    const trwanie = trwanieEfektu(d, warunkiTrwania(aktor, d));
     // Nałożony w turze tego aktora: ta tura się nie liczy (gdy liczy cel).
-    const swiezy = d.tury > 0 && game.combats.some(c => c.started && c.combatant?.actor?.uuid === aktor.uuid);
+    const swiezy = trwanie.tury > 0 && game.combats.some(c => c.started && c.combatant?.actor?.uuid === aktor.uuid);
     const system = {
-      efekty: d.efekty, stany, tury: d.tury, swiezy, zrodlo: d.zrodlo, klucz: d.klucz, aktywna: true,
+      efekty: d.efekty, stany, tury: trwanie.tury, swiezy, zrodlo: d.zrodlo, klucz: d.klucz, aktywna: true,
       // Wiadomość sprzed pola „koniec”: wartość z przedmiotu, który nakłada efekt.
-      // `liczy`: postać, której tura odlicza efekt (reakcja w cudzej turze: ta, która miała turę).
-      koniec: d.koniec ?? fromUuidSync(d.klucz, { strict: false })?.system?.czasowy?.koniec ?? "turaCelu", uzywajacy: d.liczy || d.aktor || "",
-      jednorazowy: d.jednorazowy ?? ""
+      // `liczy`: postać, której tura odlicza efekt (reakcja w cudzej turze: ta, która miała turę). Efekt do końca
+      // zaklęcia pamięta rzucającego, bo kończy go jego zaklęcie.
+      koniec: d.koniec ?? fromUuidSync(d.klucz, { strict: false })?.system?.czasowy?.koniec ?? "turaCelu",
+      uzywajacy: (trwanie.trwaDo ? d.aktor : d.liczy || d.aktor) || "",
+      jednorazowy: d.jednorazowy ?? "", trwaDo: trwanie.trwaDo, trwaZeStanem: d.trwaZeStanem ?? ""
     };
     const stare = stareEfekty.map(i => i.id);
     if (stare.length) await aktor.deleteEmbeddedDocuments("Item", stare);
@@ -413,7 +540,12 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
   // Obrażenia i leczenie (zaklęcia): od razu, bez wpisu na postaci. Przy ponownym nałożeniu mocniejszego wyniku
   // drugi raz nie dochodzą, tak jak Krwawienia.
   const zadane = ponownie ? false : await zadajObrazeniaEfektu(aktor, d);
-  if (!maWpis && !krwawienia.length && !zadane && !ponownie) return false;
+  if (d.zdejmij?.length && !ponownie) {
+    const e = foundry.utils.escapeHTML;
+    await naCzat(F(zdjete.length ? "EL.Zdejmij.czat" : "EL.Zdejmij.brak", { nazwa: e(aktor.name), efekt: e(d.nazwa), stany: e(zdjete.join(", ")) }),
+      { aktor, whisper: samo && message.whisper.length ? [...message.whisper] : null });
+  }
+  if (!maWpis && !krwawienia.length && !zadane && !zdjete.length && !ponownie) return false;
   if (maWpis || krwawienia.length) {
     const e = foundry.utils.escapeHTML;
     // Obrażenia mają własny komunikat (aktor.zadajObrazenia, Magiczne Leczenie).
@@ -430,14 +562,57 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
 }
 
 /**
+ * Warunki trwania efektu na celu: czy to postać, która użyła, czy jej zaklęcie trwa (Inkantacja) i czy jest w walce
+ * (walka szukana po scenie jej żetonu, nie przez game.combat).
+ */
+function warunkiTrwania(aktor, d) {
+  const uzywajacy = d.aktor ? fromUuidSync(d.aktor, { strict: false }) : null;
+  return {
+    naSiebie: !!d.aktor && d.aktor === aktor.uuid,
+    zaklecie: !!uzywajacy?.system?.magia?.inkantacja?.forma,
+    walka: !!uzywajacy && walkaAktora(uzywajacy) !== null
+  };
+}
+
+/** Trwająca walka, w której jest aktor: najpierw ta na scenie jego żetonu, potem każda inna, w której ma uczestnika. */
+function walkaAktora(aktor) {
+  const scena = aktor.token?.parent?.id ?? aktor.getActiveTokens?.()?.[0]?.document?.parent?.id ?? null;
+  const jest = c => c.started && c.combatants.some(x => x.actor?.uuid === aktor.uuid);
+  return game.combats.find(c => jest(c) && (!scena || c.scene?.id === scena)) ?? game.combats.find(jest) ?? null;
+}
+
+/**
+ * Zdejmij stany z pola „zdejmij” (rules/efekty-rodzaje.mjs → planZdejmowania): poziomy stanów ze wszystkich źródeł
+ * (actor.ustawStan) i efekty mikstur. Zwraca zdjęte rzeczy słowami do czatu.
+ */
+async function zdejmijStany(aktor, d) {
+  if (!d.zdejmij?.length) return [];
+  const przed = aktor.stany;
+  const plan = planZdejmowania(d.zdejmij, przed, d.wybraneStany ?? []);
+  const opisy = [];
+  for (const [id, p] of Object.entries(plan.stany)) {
+    await aktor.ustawStan(id, p);
+    const po = aktor.stany[id] ?? 0;
+    if (po < przed[id]) opisy.push(po > 0 ? `${L(`EL.Stan.${id}.nazwa`)} ${przed[id]} → ${po}` : L(`EL.Stan.${id}.nazwa`));
+  }
+  for (const rodzaj of plan.efekty) {
+    const efekty = aktor.items.filter(i => i.type === "efekt" && i.getFlag(SYSTEM_ID, "rodzajPreparatu") === rodzaj && i.system.klucz !== d.klucz);
+    if (!efekty.length) continue;
+    await aktor.deleteEmbeddedDocuments("Item", efekty.map(i => i.id));
+    opisy.push(...efekty.map(i => i.name));
+  }
+  return opisy;
+}
+
+/**
  * Obrażenia i leczenie z efektu nakładanego (pole `czasowy.obrazenia`). Obrażenia przechodzą przez Pancerz, Odporność
  * i ochronę z atutów celu (rules/obrazenia.mjs → policzObrazenia), chyba że są nieuniknione; potem aktor.zadajObrazenia.
  * Leczenie dolicza się do Magicznego Leczenia (rules/magia.mjs → leczenieMagiczne) i nie leczy ponad jego limit.
  * @returns {Promise<boolean>} czy coś zadano albo wyleczono (albo choć próbowano: limit leczenia też jest wynikiem)
  */
 export async function zadajObrazeniaEfektu(aktor, d) {
-  const { obrazenia, leczenie } = obrazeniaNakladane(d.obrazenia);
-  if (!obrazenia.length && !leczenie) return false;
+  const { obrazenia, leczenie, leczenia } = obrazeniaNakladane(d.obrazenia);
+  if (!obrazenia.length && !leczenie && !leczenia.length) return false;
   const s = aktor.system;
   if (obrazenia.length) {
     const wspolne = { pancerz: s.pancerz?.wartosc ?? 0, odpornosc: s.odpornosc?.wartosc ?? 0, oszolomiony: aktor.maStan?.("oszolomienie") ?? false,
@@ -453,8 +628,31 @@ export async function zadajObrazeniaEfektu(aktor, d) {
     await naCzat(F(w.wyleczone ? "EL.Efekt.leczenieCzat" : "EL.Efekt.leczenieLimit",
       { nazwa: e(aktor.name), ile: w.wyleczone, suma: w.magia, max: z.max, zrodlo: e(d.zrodlo ?? d.nazwa) }), { aktor });
   }
+  for (const l of leczenia) await leczRodzaj(aktor, l, d);
   return true;
 }
+
+/**
+ * Leczenie jednego rodzaju z config.LECZENIA (Ogłuszające, mikstury, Zatrucie; rules/efekty-rodzaje.mjs → zastosujLeczenie)
+ * z komunikatem w czacie: ile wyleczono, a gdy nic, czemu (limit Magicznego Leczenia albo nie ma czego leczyć).
+ */
+async function leczRodzaj(aktor, { typ, wartosc }, d) {
+  const def = LECZENIA[typ];
+  const s = aktor.system;
+  const z = s.zdrowie;
+  const w = zastosujLeczenie({ max: z.max, magia: z.magia, fizyczne: z.fizyczne, obuchowe: z.obuchowe, zatrucie: s.zatrucie?.wartosc ?? 0 }, typ, wartosc);
+  if (w.wyleczone) {
+    await aktor.update(def.zatrucie ? { "system.zatrucie.wartosc": w.zatrucie }
+      : { "system.zdrowie.fizyczne": w.fizyczne, "system.zdrowie.obuchowe": w.obuchowe, "system.zdrowie.magia": w.magia });
+  }
+  const e = foundry.utils.escapeHTML;
+  const limit = !w.wyleczone && def.magiczne && (z.fizyczne || z.obuchowe) && n(z.magia) >= n(z.max);
+  const klucz = w.wyleczone ? "EL.Leczenie.czat" : limit ? "EL.Efekt.leczenieLimit" : "EL.Leczenie.brak";
+  await naCzat(F(klucz, { nazwa: e(aktor.name), ile: w.wyleczone, co: L(`EL.Leczenie.${typ}.co`), suma: w.magia, max: z.max,
+    zrodlo: e(d.zrodlo ?? d.nazwa) }), { aktor });
+}
+
+const n = v => Number(v) || 0;
 
 /**
  * Siła grupy (Dowódca): sojusznik dotknięty Okrzykiem w tej turze trafia do pamięci krzyczącego. Liczy się efekt
@@ -483,6 +681,7 @@ function oznaczNalozony({ wiadomosc, klucz }) {
 export function zarejestrujEfektyCzasowe() {
   zarejestrujWKolejce("nalozEfekt", naloz);
   zarejestruj("nalozono", oznaczNalozony);
+  zarejestruj("zdejmijTrwajace", zdejmijTrwajace);
   // Cofnięcie prawym klikiem (czat/cofanie.mjs): zapis „już nałożono” znika i przycisk „Nałóż” wraca.
   // Znacznik samoczynnego nakładania przed zdjęciem „już nałożono”: zmiana wiadomości uruchamia nakładanie, które musi
   // go już widzieć.
@@ -503,6 +702,33 @@ export function zarejestrujEfektyCzasowe() {
     else wykonane.delete(message.id);
   });
 }
+
+/**
+ * Zdejmij efekty, które trwają do końca zaklęcia albo walki (pole „trwaDo”, rules/efekty-rodzaje.mjs → efektyKonczace).
+ * Zaklęcie: efekty, które nałożył ten rzucający (`uzywajacy`), u wszystkich postaci. Walka: efekty uczestników
+ * (`aktorzy`: uuid) i efekty, które nałożył któryś z nich. Wykonuje aktywny MG; zdjęte trafiają do czatu.
+ */
+async function zdejmijTrwajace({ trwaDo, uzywajacy = "", aktorzy = [] }, nadawca = game.user.id) {
+  if (trwaDo === "zaklecie" && !uprawniony(nadawca, uzywajacy)) return;
+  if (trwaDo === "walka" && !game.users.get(nadawca)?.isGM) return;
+  const uczestnicy = new Set(aktorzy);
+  for (const a of wszyscyAktorzy()) {
+    const efekty = a.items.filter(i => i.type === "efekt");
+    const ids = trwaDo === "zaklecie" ? efektyKonczace(efekty, { trwaDo, uzywajacy })
+      : efektyKonczace(efekty, { trwaDo }).filter(id => uczestnicy.has(a.uuid) || uczestnicy.has(a.items.get(id)?.system.uzywajacy));
+    if (!ids.length) continue;
+    const nazwy = ids.map(id => a.items.get(id)?.name).filter(Boolean).join(", ");
+    await a.deleteEmbeddedDocuments("Item", ids);
+    const e = foundry.utils.escapeHTML;
+    await naCzat(F("EL.Efekt.minal", { nazwa: e(a.name), efekty: e(nazwy) }), { aktor: a });
+  }
+}
+
+/** Koniec zaklęcia postaci (walka/magia.mjs): jej efekty „do końca zaklęcia” znikają (u aktywnego MG). */
+export const koniecEfektowZaklecia = aktor => wykonajUMG("zdejmijTrwajace", { trwaDo: "zaklecie", uzywajacy: aktor.uuid });
+
+/** Koniec walki (walka/walka.mjs, u aktywnego MG): efekty „do końca walki” jej uczestników znikają. */
+export const koniecEfektowWalki = walka => zdejmijTrwajace({ trwaDo: "walka", aktorzy: uczestnicyWalki(walka) });
 
 /** Nałóż efekt z czatu na cel: wykonuje aktywny MG (jedna kolejka z obrażeniami, czat/socket.mjs). */
 export const nalozZCzatu = dane => wykonajUMG("nalozEfekt", dane);
@@ -695,7 +921,13 @@ function ramkaNakladania(message, html, d, nr) {
   odswiez.push(pokazOpis);
   pole.addEventListener("input", () => odswiez.forEach(f => f()));
 
-  const naCel = async uuid => nalozZCzatu({ wiadomosc: message.id, cel: uuid, nr, razy: razyZPola() });
+  // Efekt z wyborem (atrybut, Przypadłości do zdjęcia): okno przed nałożeniem; `pamiec` trzyma wybór atrybutów dla
+  // kolejnych celów „na zaznaczone”.
+  const naCel = async (uuid, pamiec = {}) => {
+    const wybor = await wyborPrzyNalozeniu(dlaCelu(uuid).dane, uuid, pamiec);
+    if (wybor === null) return;
+    return nalozZCzatu({ wiadomosc: message.id, cel: uuid, nr, razy: razyZPola(), ...(wybor ? { wybor } : {}) });
+  };
   // Wpisy zastosowań tego efektu (czat/cofanie.mjs): po nałożeniu przycisk zmienia się w napis, a prawy klik go cofa.
   const wpisy = wpisyZastosowan(message).filter(w => w.rodzaj === "efekt" && (w.dane?.nr ?? 0) === nr);
   const wpisCelu = uuid => wpisy.filter(w => w.dane?.cel === uuid).at(-1) ?? null;
@@ -733,7 +965,8 @@ function ramkaNakladania(message, html, d, nr) {
     dodaj(L("EL.Efekt.nalozZaznaczone"), async () => {
       const wybrane = [...game.user.targets].filter(t => t.actor);
       if (!wybrane.length) return ui.notifications.warn(L("EL.Efekt.brakCelu"));
-      for (const t of wybrane) await naCel(t.actor.uuid);
+      const pamiec = {};
+      for (const t of wybrane) await naCel(t.actor.uuid, pamiec);
     });
   }
   if (naSiebie) dodaj(L("EL.Efekt.nalozNaSiebie"), () => naCel(d.aktor), d.aktor, L("EL.Efekt.nalozonoNaSiebie"));

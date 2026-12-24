@@ -1,4 +1,4 @@
-{{!-- Efekt nakładany na cel: nazwa, czas, efekty, stany, obrażenia i leczenie. Kontekst: pole „czasowy” z listami do edycji; sciezka: gdzie leży. --}}
+{{!-- Efekt nakładany na cel: nazwa, czas, efekty, stany, obrażenia, leczenie i zdejmowanie stanów. Kontekst: pole „czasowy” z listami do edycji; sciezka: gdzie leży. --}}
 <details class="efekt-nakladany" data-id="{{sciezka}}">
   <summary>{{localize "EL.Efekt.nakladany"}}{{#if ma}}: <strong>{{opis}}</strong>{{/if}}</summary>
   <p class="wskazowka">{{localize "EL.Efekt.nakladanyOpis"}}</p>
@@ -7,6 +7,8 @@
     <label data-tooltip="EL.Efekt.turyOpis">{{localize "EL.Efekt.tury"}} <input type="number" name="{{sciezka}}.tury" value="{{tury}}" min="0"></label>
     <label data-tooltip="EL.Efekt.koniecOpis">{{localize "EL.Efekt.koniec"}} <select name="{{sciezka}}.koniec">{{selectOptions @root.opcjeKonca selected=koniec}}</select></label>
     {{#if @root.typ_bron}}<label data-tooltip="EL.Efekt.progOpis">{{localize "EL.Efekt.prog"}} <input type="number" name="system.progEfektu" value="{{@root.s.progEfektu}}" min="0"></label>{{/if}}
+    <label data-tooltip="EL.Efekt.trwaDoOpis">{{localize "EL.Efekt.trwaDo"}} <select name="{{sciezka}}.trwaDo">{{selectOptions @root.opcjeTrwania selected=trwaDo}}</select></label>
+    <label data-tooltip="EL.Efekt.trwaZeStanemOpis">{{localize "EL.Efekt.trwaZeStanem"}} <select name="{{sciezka}}.trwaZeStanem">{{selectOptions @root.opcjeTrwaniaZeStanem selected=trwaZeStanem}}</select></label>
     {{#if @root.maCoIle}}<label data-tooltip="EL.Efekt.coIleOpis">{{localize "EL.Efekt.coIle"}} <input type="number" name="{{sciezka}}.coIle" value="{{coIle}}" min="1"></label>{{/if}}
   </div>
   {{> "systems/tales-of-eleora/templates/item/efekty.hbs"}}
@@ -19,6 +21,15 @@
     <label data-tooltip="EL.Efekt.nieuniknioneOpis"><input type="checkbox" name="{{../sciezka}}.obrazenia.{{@index}}.nieuniknione" {{checked nieuniknione}}> {{localize "EL.Efekt.nieuniknione"}}</label>
     <label data-tooltip="{{@root.rosnieOpis}}"><input type="checkbox" name="{{../sciezka}}.obrazenia.{{@index}}.rosnie" {{checked rosnie}}> {{localize "EL.Efekt.rosnie"}}</label>
     <a data-action="usunWpis" data-sciezka="{{../sciezka}}.obrazenia" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+  </div>
+  {{/each}}
+  <h4 data-tooltip="EL.Efekt.zdejmijOpis">{{localize "EL.Efekt.zdejmij"}} <a class="dodaj" data-action="dodajWpis" data-sciezka="{{sciezka}}.zdejmij" data-tooltip="EL.Dodaj"><i class="fa-solid fa-plus"></i></a></h4>
+  {{#each zdejmij}}
+  <div class="wpis">
+    <select name="{{../sciezka}}.zdejmij.{{@index}}.stan">{{selectOptions @root.opcjeZdejmowania selected=stan}}</select>
+    <input type="number" name="{{../sciezka}}.zdejmij.{{@index}}.poziom" value="{{poziom}}" min="0" data-tooltip="EL.Efekt.zdejmijPoziom">
+    <label data-tooltip="{{@root.rosnieOpis}}"><input type="checkbox" name="{{../sciezka}}.zdejmij.{{@index}}.rosnie" {{checked rosnie}}> {{localize "EL.Efekt.rosnie"}}</label>
+    <a data-action="usunWpis" data-sciezka="{{../sciezka}}.zdejmij" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
   </div>
   {{/each}}
 </details>

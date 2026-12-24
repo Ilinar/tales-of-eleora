@@ -66,7 +66,7 @@ Zawsze gdy wykonujesz akcję Ruchu lub Ataku albo reakcję Ataku Okazyjnego, mo�
 
 Po użyciu komendy Broń się przeciwnik, który atakuje twojego Psiego Towarzysza, prowokuje Atak Okazyjny.
 
-*W Foundry: gdy ktoś zaatakuje Psiego Towarzysza, na którym działa twoja Komenda Broń się, karta ataku po obronie ma przycisk „Atak Okazyjny” z nazwą tej zdolności. Zużywa to twoją Reakcję. Zasięgu system nie sprawdza.*
+*W Foundry: gdy ktoś zaatakuje Psiego Towarzysza, na którym działa twoja Komenda Broń się, karta ataku po obronie ma przycisk „Atak Okazyjny” z nazwą tej zdolności. Zużywa to twoją Reakcję. Okno Ataku Okazyjnego ostrzega, gdy atakujący stoi poza zasięgiem twojej broni (żetony na mapie).*
 
 ## Poziom 5 – Rozszarpanie
 
@@ -91,7 +91,7 @@ Jeśli ty i twój Psi Towarzysz flankujecie przeciwnika (jesteście na Pełnej F
 
 Po użyciu Przygotowania, do końca tury, gdy twój Psi Towarzysz trafi przeciwnika za pomocą Ataku lub Przytrzymania, możesz wykonać Atak Okazyjny przeciw temu przeciwnikowi – jeśli ten przeciwnik jest w twoim zasięgu.
 
-*W Foundry: gdy po twoim Przygotowaniu w tej turze Psi Towarzysz trafi przeciwnika Atakiem z karty, karta ma przy celu przycisk „Atak Okazyjny” z nazwą tej zdolności. Zużywa to twoją Reakcję. Zasięgu system nie sprawdza, a po Przytrzymaniu użyj zwykłego przycisku broni.*
+*W Foundry: gdy po twoim Przygotowaniu w tej turze Psi Towarzysz trafi przeciwnika Atakiem z karty, karta ma przy celu przycisk „Atak Okazyjny” z nazwą tej zdolności. Zużywa to twoją Reakcję. Okno Ataku Okazyjnego ostrzega, gdy przeciwnik stoi poza zasięgiem twojej broni (żetony na mapie). Po Przytrzymaniu użyj zwykłego przycisku broni.*
 
 ## Poziom 9 – Krwawa Pogoń
 

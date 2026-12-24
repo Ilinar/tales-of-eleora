@@ -5,7 +5,7 @@
 import { ATRYBUTY, AKCJE_NA_TURE, REAKCJE_NA_TURE } from "../config.mjs";
 import { kosciInicjatywy, turyBestii } from "./inicjatywa.mjs";
 import { MAX_CELOWANIA } from "./celowanie.mjs";
-import { premieStatystyk, premieLimitow, atrybutUnikuZAtutow, pancerzZamiastZbroi, mutacjeZAtutow, premieAtrybutow } from "./atuty.mjs";
+import { premieStatystyk, premieLimitow, atrybutUnikuZAtutow, pancerzZamiastZbroi, mutacjeZAtutow, premieAtrybutow, atrybutyRowne } from "./atuty.mjs";
 import { policzMagie, poziomAlchemii } from "./magia.mjs";
 
 const n = v => Number(v) || 0;
@@ -85,12 +85,14 @@ export function policzPochodne(s, p = {}) {
   const pancerze = p.pancerze ?? [];
   const tarcze = p.tarcze ?? [];
 
-  // Pule atrybutów = wartość + Mod + poziomy z atutów (Olbrzym).
+  // Pule atrybutów = wartość + Mod + poziomy z atutów i efektów (Olbrzym, błogosławieństwa, mikstury). Efekt
+  // `atrybutRowny` (Kształt Bestii) zastępuje wartość atrybutu liczbą.
   const zAtutow = premieAtrybutow(p.atuty ?? []);
+  const rowne = atrybutyRowne(p.atuty ?? []);
   const pule = {};
   for (const k of Object.keys(ATRYBUTY)) {
     const a = s.atrybuty[k];
-    a.pula = n(a.wartosc) + n(a.mod) + n(zAtutow[k]);
+    a.pula = n(k in rowne ? rowne[k] : a.wartosc) + n(a.mod) + n(zAtutow[k]);
     pule[k] = a.pula;
   }
   const zAtrybutow = lista => (lista ?? []).reduce((acc, k) => acc + (pule[k] ?? 0), 0);
@@ -100,16 +102,18 @@ export function policzPochodne(s, p = {}) {
   // Mutacje z atutów (Dotknięty Mgłą): Zdrowie i Splendor niżej.
   s.mutacje = mutacjeZAtutow(p.atuty ?? []);
 
-  // Zdrowie: Krzepa² + baza + atrybuty + bonusy − mutacje. Krzepa bez Moda, jak w Roll20.
+  // Zdrowie: Krzepa² + baza + atrybuty + bonusy − mutacje. Krzepa bez Moda, jak w Roll20, ale z poziomami z atutów
+  // i efektów (Pot Jaryły: +2 Krzepy). Krzepa równa liczbie z Kształtu Bestii nie zmienia Zdrowia („Życie nie ulega zmianie”).
+  const krzepa = n(s.atrybuty.krzepa.wartosc) + n(zAtutow.krzepa);
   // Ręczne pola mutacji (z Roll20) liczą się tylko u postaci bez atutów mutacji, żeby nie odjąć Zdrowia dwa razy.
   const z = s.zdrowie;
   const mutacjeReczne = s.mutacje.poziomy ? 0 : n(z.mutacje1) + 2 * n(z.mutacje2);
-  z.max = n(s.atrybuty.krzepa.wartosc) ** 2 + bazaZdrowia(z.sposob, pule) + zAtrybutow(z.atrybuty)
+  z.max = krzepa ** 2 + bazaZdrowia(z.sposob, pule) + zAtrybutow(z.atrybuty)
     + suma(z.bonusy) - mutacjeReczne - s.mutacje.zdrowie + za("zdrowie");
   z.value = z.max - n(z.fizyczne) - n(z.obuchowe);
 
   // Zatrucie (Wytrzymałość): 2 × Krzepa + bonusy.
-  s.zatrucie.max = 2 * n(s.atrybuty.krzepa.wartosc) + suma(s.zatrucie.bonusy) + zAtrybutow(s.zatrucie.atrybuty) + za("zatrucie");
+  s.zatrucie.max = 2 * krzepa + suma(s.zatrucie.bonusy) + zAtrybutow(s.zatrucie.atrybuty) + za("zatrucie");
 
   // Pancerz i Odporność: suma z założonych pancerzy + modyfikator ręczny.
   // Pancerz zamiast zbroi (Postawa Róży): zastępuje Pancerz z pancerzy, gdy jest wyższy.

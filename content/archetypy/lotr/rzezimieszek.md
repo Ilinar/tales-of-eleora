@@ -36,6 +36,9 @@ efekty:
     odPoziomu: 1
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 5 – Znienacka: ruch zakończony na Pełnej Flance daje kartę z Atakiem Okazyjnym.
+  - skrypt: znienacka
+    odPoziomu: 5
   # Poziom 8 – Osaczenie: przeciwnik, przy którym stoisz na Pełnej Flance, jest Osaczony (−2 do jego Obrony).
   - skrypt: osaczenieZFlanki
     odPoziomu: 8
@@ -77,7 +80,7 @@ Zawsze gdy twój Unik się powiedzie, możesz natychmiast wykonać darmowy Odsko
 
 Zawsze gdy kończysz ruch na Pełnej Flance, możesz natychmiast wykonać Atak Okazyjny.
 
-*W Foundry: system nie sprawdza, gdzie skończyłeś ruch. Atak Okazyjny wykonaj przyciskiem „Atak Okazyjny” na liście reakcji.*
+*W Foundry: gdy skończysz ruch żetonu na Pełnej Flance przeciwnika (sojusznik z bronią białą po drugiej stronie), czat dostaje kartę z przyciskiem „Atak Okazyjny” na tego przeciwnika. Przycisk zużywa Reakcję. Działa z żetonami na mapie (siatka kwadratowa albo bez siatki; na heksach nie). Bez mapy użyj „Atak Okazyjny” z listy reakcji.*
 
 ## Poziom 6 – W punkt
 

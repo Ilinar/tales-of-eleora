@@ -3,14 +3,15 @@
 typ: slowo
 nazwa: Gwałtowny Wzrost
 poziom: 5
-# Gwałtowny Wzrost: +1 kość do rzutów z Siłą (zamiast poziomu Siły, którego efekt nakładany nie podnosi),
-# +1 metr Zasięgu broni białej i +1 metr Ruchu, każde o 1 więcej za każde Wzmocnienie; do końca zaklęcia (bez limitu tur).
+# Gwałtowny Wzrost: Siła o 1 poziom wyższa, +1 metr Zasięgu broni białej i +1 metr Ruchu, każde o 1 więcej
+# za każde Wzmocnienie; do końca zaklęcia.
 czasowy:
   tury: 0
+  trwaDo: zaklecie
   efekty:
-    - pula: sila
+    - poziomAtrybutu: sila
       wartosc: 1
-    - pula: sila
+    - poziomAtrybutu: sila
       wartosc: 1
       rosnie: true
     - statystyka: zasiegWrecz
@@ -28,6 +29,6 @@ To słowo powoduje, że cele nim dotknięte gwałtownie rosną – ich Siła ro�
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa bonus do Siły, Zasięgu i Podstawowego Ruchu o 1.
 
-*W Foundry: zaznacz cele i kliknij „Nałóż” na karcie efektów formuły: każdy cel ma kość więcej do rzutów z Siłą, Zasięg broni białej i Ruch o 1 metr większe, a za każde Wzmocnienie jeszcze po 1 (pole „Ile razy” ma liczbę Wzmocnień tego słowa). Efekt nie podnosi samego poziomu Siły, więc to, co karta liczy z Siły (np. obrażenia broni), popraw ręcznie. Efekt nie ma limitu tur: usuń go z karty celu, gdy zaklęcie się skończy.*
+*W Foundry: zaznacz cele i kliknij „Nałóż” na karcie efektów formuły: każdy cel ma Siłę wyższą o 1 poziom, Zasięg broni białej i Ruch o 1 metr większe, a za każde Wzmocnienie jeszcze po 1 (pole „Ile razy” ma liczbę Wzmocnień tego słowa). Karta sama przelicza to, co wynika z Siły. Efekt znika, gdy zaklęcie się skończy (słowo Zamknięcia albo zerwanie). Gdy w chwili kliknięcia zaklęcie już się skończyło, efekt nie ma limitu tur: usuń go z karty celu sam.*
 
 Źródło: Postać, część „Magia Arkanów”.

@@ -201,6 +201,10 @@ Pola słowa:
 - `pozaFormula: tak`: słowo działa samo, bez formuły (Słowa Rozkazu);
 - `poSlowach`: lista nazw słów, po których to słowo może paść, np. `[Spojrzenie, Wizja]` (Wodne Oko). W walce okno
   Inkantacji ostrzega, gdy w tej turze tuż przed nim padło inne słowo;
+- `formuly`: lista nazw formuł, w których wolno inkantować to słowo, np. `[Formuła Zaklinająca]` (Słowa Zaklinania).
+  Okno Inkantacji ostrzega przy innej formule i przy słowie poza formułą;
+- `wymagaSlow`: lista nazw słów, z których co najmniej jedno musi już paść w tej formule, np. `[Spojrzenie]`
+  (Przez Wodę). Okno Inkantacji ostrzega, gdy żadne nie padło;
 - `wymagania`: tekst, np. `Typ – Granatowy Mag`;
 - `czasowy`: efekt słowa nakładany przyciskiem „Nałóż” (opis w części „Efekt nakładany na cel”). Część z `rosnie: true`
   rośnie za każde Wzmocnienie. Gdy słowo nie ma efektu, który system umie nałożyć, pomiń to pole i opisz działanie
@@ -236,6 +240,14 @@ Pola formuły:
 - `wyzwala`: zwykle pomiń. System sam wie z budowy, po którym słowie pokazać efekty. Wpisz `alokacja`, `projekcja`
   albo `intencja` tylko wtedy, gdy formuła ma działać inaczej;
 - `przerwanie: tak`: formułę wolno zakończyć w dowolnym miejscu;
+- `bezPowtorzen`: rodzaje słów (`intencja`, `projekcja`, `alokacja`, `wolne`) albo grupy (nazwa folderu, np.
+  `projekcje-transformacji`), których to samo słowo nie może paść w formule drugi raz, np. `[intencja]`. Okno
+  Inkantacji ostrzega przy powtórzeniu;
+- `projekcje`: lista nazw Projekcji, które formuła przyjmuje, np. `[Łańcuch, Pole Łańcuchów]`. Okno ostrzega przy
+  innej Projekcji;
+- `celRazNaTure`: `projekcja` albo `intencja`: każde słowo tego rodzaju trafia cele formuły, a okno ostrzega, gdy
+  wskazany cel ta formuła trafiła już w tej turze (Formuła Mokoszy). Alokację na ten sam cel w turze okno sprawdza
+  w każdej formule bez tego pola;
 - `wymagania`: kto zna formułę, np. `Typ – Błękitne Czarodziejki, poziom 3`.
 
 ```markdown
@@ -330,7 +342,8 @@ Pola:
   musi mieć każda z jej dwóch emocji, np. `{ gniew: 1, smutek: 1 }` przy Wstręcie. Emocja podstawowa tego pola nie ma;
 - `wymagania`: inne wymagania tekstem;
 - `czasowy`: efekt nakładany przyciskiem „Nałóż”, jak przy Słowie Mocy. Bez `koniec` efekt trwa do następnej tury
-  rzucającego. Część z `rosnie: true` rośnie za każde Wzmocnienie.
+  rzucającego. Część z `rosnie: true` rośnie za każde Wzmocnienie;
+- `razyZ: przesycenia`: część z `rosnie: true` rośnie za każde Przesycenie zamiast Wzmocnienia (Żywa Woda).
 
 ```markdown
 ---
@@ -540,6 +553,12 @@ czasowy:
       wartosc: 1
       rosnie: true         # +1 za każde Wzmocnienie (Zaliczenie, przebicie)
       nieuniknione: true   # bez Pancerza i Odporności celu (nie przy leczeniu)
+  zdejmij:                 # stany, które cel traci zaraz po nałożeniu
+    - stan: krwawienie     # stan z listy stanów albo: wybrany, negatywny, mikstury (patrz niżej)
+      poziom: 1            # bez tego pola albo 0: cały stan
+      rosnie: true         # +1 poziom za każde Wzmocnienie (tylko z poziomem)
+  trwaDo: zaklecie         # zaklecie albo walka (patrz niżej); bez tego pola liczą się tury
+  trwaZeStanem: podpalenie # efekt znika, gdy ten stan z tego efektu spadnie do 0 (Oliwy)
   coIle: 2                 # tylko w broni i atucie: rośnie raz za każde 2 przebicia (bez tego pola: za każde)
   jednorazowy: uzycie      # efekt znika po jednym użyciu (patrz niżej): uzycie, test albo obrona
   wielokrotny: true        # „Nałóż” działa na ten sam cel wiele razy (kilka wybuchów, igieł, odbić)
@@ -562,6 +581,24 @@ wskazany (odbicia Błyskawicy, kolejne drzazgi).
 Obrażenia z `obrazenia` przechodzą przez Pancerz albo Odporność celu, chyba że mają `nieuniknione: true`. Leczenie
 (`typ: leczenie`) dolicza się do Magicznego Leczenia celu: gdy suma wyleczona magią dojdzie do jego Zdrowia, magia
 przestaje go leczyć. Efekt może mieć same `obrazenia`, bez `efekty` i `stany`; wtedy `tury` nie mają znaczenia.
+Inne rodzaje leczenia w `obrazenia` (`typ`): `leczenieOgluszajacych` (Magiczne Leczenie tylko z obrażeń Obuchowych,
+Kojący Zmierzch), `leczenieZwykle` (leczenie bez limitu Magicznego Leczenia, mikstury), `leczenieZwykleOgluszajacych`
+(to samo, tylko z obrażeń Obuchowych) i `odtrucie` (o tyle mniej Zatrucia, Antidotum). Czat pisze, ile cel odzyskał.
+
+`zdejmij` zdejmuje stany zaraz po kliknięciu „Nałóż”: stan z listy stanów (np. `zmeczenie`, `krwawienie`,
+`podpalenie`), `wybrany` (gracz wybiera w okienku jeden stan celu i cel traci go w całości), `negatywny` (to samo,
+ale bez Inspiracji) albo `mikstury` (cel traci efekty mikstur, bez poziomu). Prawy klik na napisie „Nałożono” cofa
+nałożenie i przywraca zdjęte stany. Efekt może mieć samo `zdejmij`.
+
+`trwaDo` zastępuje tury: `zaklecie` (do końca albo zerwania zaklęcia tego, kto nałożył; gdy jego zaklęcie już się
+skończyło, liczą się `tury`), `walka` (do usunięcia walki z trackera). `trwaZeStanem` to stan z `stany` tego samego
+efektu: gdy jego poziom spadnie do 0 (gaszenie Podpalenia, zdjęcie ikony), znika cały efekt.
+
+Efekt `poziomAtrybutu` (atrybut wyższy o tyle poziomów, karta przelicza z niego pule) działa też w `czasowy`. Zamiast
+atrybutu może mieć cel do wyboru przy kliknięciu: `wybrany` (dowolny atrybut), `wybranyFizyczny` (Siła, Zręczność albo
+Krzepa) albo `fizyczneLiczby` (okienko pyta o liczbę poziomów dla każdego atrybutu fizycznego, Wzmocniona Przemiana).
+Efekt `atrybutRowny` (tylko w `czasowy`) ustawia atrybut na liczbę wpisaną w okienku, bez `wartosc` (Kształt Bestii:
+`atrybutRowny: fizyczneLiczby`); 0 zostawia atrybut postaci.
 
 `koniec` mówi, kiedy mija tura efektu:
 - `turaCelu`: na koniec tury postaci, która ma efekt (np. stany, „cel do końca swojej tury”);
@@ -867,6 +904,8 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `zabiSkok` | atak z ramki tej zdolności: pozycja Odrzucenia jest zaznaczona od razu, Przebicia nie zwiększają obrażeń, a karta ataku pisze, o ile metrów może się przesunąć atakujący | `archetypy/alchemik/mazari.md` |
 | `skrzydla` | przy ataku bronią miotaną okno ataku ma pozycję z liczbą dodatkowych broni: 2 kości kary za każdą, a po trafieniu karta dolicza za każdą osobną pozycję z podstawowymi obrażeniami broni | `archetypy/alchemik/mazari.md` |
 | `poZaslonie` | po użyciu Zasłony czat pokazuje przycisk „Nałóż” z efektem nakładanym tej zdolności (`czasowy`) | `archetypy/wojownik/obronca.md` |
+| `pomazaniecBozy` | Łaska (zdolność Kapłana) nałożona na samą postać w walce trwa do usunięcia walki z trackera | `archetypy/kaplan/paladyn.md` |
+| `nieustajacaLaska` | Łaska nałożona w czasie Litanii postaci trwa do końca tej Litanii | `archetypy/kaplan/zerca.md` |
 | `mistrzowskaObrona` | efekt nakładany zdolności „Obrona” trwa do początku następnej tury tego, kto jej użył | `archetypy/wojownik/obronca.md` |
 | `bezpieczneRozbicie` | użycie zdolności „Rozbicie” zużywa też Zasłonę i dodaje ją do Obrony postaci do początku jej następnej tury | `archetypy/wojownik/zbrojny.md` |
 | `wspolneOznaczenie` | kto atakuje cel Oznaczony przez tę postać, ma w oknie ataku pozycję z 1 Celowaniem (gdy nie ma własnego Celowania na tym celu) | `archetypy/strzelec/zwiadowca.md` |
@@ -1002,6 +1041,12 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `podtrzymanieZludzen` | słowa z kart efektów Pustej Formuły to Iluzje postaci; na początku tury czat je wypisuje, a bez Słowa Podtrzymanie w tej turze system o nich zapomina | `archetypy/mag/szarzy-magowie.md` |
 | `namacalneIluzje` | okno Słowa Żywiołu za Reakcję pisze, czy trwa Pusta Formuła | `archetypy/mag/szarzy-magowie.md` |
 | `blyskawiczneInkantacje` | okno Inkantacji za Reakcję pisze, ile Inkantacji było w tej turze (wystarczą dwie) | `archetypy/mag/wolni-magowie.md` |
+| `pewnyChwyt` | cel Słowa Na Kogoś broni się jak Zaskoczony (bez Uniku i Parowania), bez nakładania stanu | `archetypy/mag/karmazynowi-magowie.md` |
+| `pozaGranice` | okno Słowa Mocy liczy Trudność od Poziomu niższego o 1 za każde `MAGIA.arkana.pozaGranice` Wzmocnień (najniżej 1) | `archetypy/mag/wolni-magowie.md` |
+| `intencjaZywiolu` | Słowo Żywiołu zajmuje następne zwykłe miejsce Intencji w formule | `atuty/intencja-zywiolu.md` |
+| `mieszanieZywiolow` | okno Inkantacji ostrzega dopiero ponad `MAGIA.arkana.slowaZywiolowMieszanie` Słów Żywiołów w formule | `atuty/mieszanie-zywiolow.md` |
+| `wlasnyJezyk` | kara z Kontrczarowania przeciw tej postaci: 1 kość za każde `MAGIA.arkana.wlasnyJezyk` sukcesy | `atuty/wlasny-jezyk.md` |
+| `wykluczenie` | okno Skupienia Mocy ostrzega, gdy przeciwna emocja ma już Moc (Gniew i Strach, Smutek i Radość) | `atuty/wykluczenie.md` |
 | `rozmycie` | reakcja Gra Cieni (pozycja listy reakcji) liczy się jak Przygotowanie | `archetypy/alchemik/cien.md` |
 | `wojskowePrzygotowanie` | po Przygotowaniu w turze postaci ruch przeciwnika po polach w zasięgu jej broni białej albo wyjście z zasięgu daje kartę z przyciskiem Ataku Okazyjnego (mapa z kwadratami albo bez siatki) | `archetypy/wojownik/_archetyp.md` |
 | `mamCie` | przy `wojskowePrzygotowanie` także wejście w zasięg daje kartę; okno Ataku Okazyjnego nie ostrzega przed drugim atakiem tą samą bronią w rundzie | `archetypy/wojownik/gwardzista.md` |
@@ -1046,7 +1091,8 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `zamiastZbroi` | `pancerz` | Pancerz równy tej wartości zamiast Pancerza z założonych pancerzy, gdy jest wyższy (nie sumuje się); zwykle w efekcie nakładanym (`czasowy`) z `naPoziom` | `wartosc`, `naPoziom` |
 | `kosztRozwoju` | atrybut, np. `krzepa`, `nowaUmiejetnosc` albo `darmowyPoziom` | zmienia koszt rozwoju w PD (karta i kreator postaci): przy atrybucie `wartosc` to PD więcej za każdy poziom, a `mnoznik` zastępuje zwykły koszt „10 × nowy poziom” (Wola 20); `nowaUmiejetnosc`: PD więcej za naukę umiejętności od zera; `darmowyPoziom` (tylko w poziomie archetypu i typu, bez liczby): jeden poziom umiejętności bez PD, `umiejetnosc` to grupa `bojowa` (Alchemia, Broń Ciężka, Broń Lekka, Walka Wręcz), `charyzma` (umiejętności Charyzmy bez Magii) albo jedna umiejętność; przy zdolności na karcie pojawia się przycisk „Podnieś” | `wartosc`, `mnoznik`, `umiejetnosc` |
 | `mutacja` | `poziom`, `bezKarZdrowia` | `poziom`: poziom mutacji Dotkniętego Mgłą w `wartosc`; karta odejmuje 2 Zdrowia za poziom i 1 Splendor za każde 2 poziomy wszystkich mutacji; `bezKarZdrowia` (Odmieniony): mutacje nie zabierają Zdrowia | `wartosc` (tylko `poziom`) |
-| `poziomAtrybutu` | atrybut, np. `sila` | atrybut wyższy o `wartosc` poziomów: liczy się do puli i wszystkiego, co z niej wynika (Olbrzym) | `wartosc` |
+| `poziomAtrybutu` | atrybut, np. `sila`; w `czasowy` także `wybrany`, `wybranyFizyczny`, `fizyczneLiczby` (wybór przy „Nałóż”) | atrybut wyższy o `wartosc` poziomów: liczy się do puli i wszystkiego, co z niej wynika (Olbrzym) | `wartosc` |
+| `atrybutRowny` | atrybut albo `fizyczneLiczby`; tylko w `czasowy` | atrybut równy liczbie wpisanej przy „Nałóż” (0: bez zmiany); poziomy z innych efektów dochodzą, Zdrowie zostaje z własnej Krzepy (Kształt Bestii) | |
 | `zamach` | `dodatkowyCel`, `drugiCel` | Zamach (reakcja broni Zamach albo darmowe działanie `zamach`) obejmuje 2 cele: `dodatkowyCel` dodaje tyle celów, ile `wartosc`; `drugiCel` dodaje `wartosc` obrażeń drugiemu celowi | `wartosc` |
 | `poteznyAtak` | `pelnaSila`, `naTure` | `pelnaSila`: premia z Potężnego Ataku równa całej Sile zamiast połowy; `naTure`: premia działa na wszystkie ataki do końca tury | `rodzajBroni` (tylko `pelnaSila`) |
 | `stan` | stan z karty postaci, np. `krwawienie`, `oszolomienie`, `powalenie`, `unieruchomienie`, `odsloniecie` | po trafieniu karta ataku pokazuje przycisk „Nałóż: stan” (gracz albo MG klika, system nie nakłada sam) | `wartosc` (poziom), `prog`, `typ`, `atak`, `rodzajBroni`, `coIlePrzebic`, `zawsze` |
@@ -1478,6 +1524,10 @@ liczbie jest komentarz, co znaczy. Zmienia się tylko wartość po dwukropku, a 
 | `ofiarowanie` | o ile rośnie Koncentracja po Ofiarowaniu | 2 | |
 | `arkana.obrazeniaZaBrak` | obrażenia za każdy brakujący sukces nieudanego Słowa Mocy | 1 | |
 | `arkana.zerwanie` | skutek Zerwania Arkanów: `obrazenia`, `typ`, `nieuniknione` | 3 nieuniknione Fizyczne | |
+| `arkana.slowaZywiolow` | ile Słów Żywiołów w jednej formule bez Mieszania Żywiołów (więcej: okno ostrzega) | 1 | |
+| `arkana.slowaZywiolowMieszanie` | to samo z atutem Mieszanie Żywiołów | 2 | |
+| `arkana.pozaGranice` | co ile Wzmocnień Poza Granice obniża Poziom słowa o 1 | 4 | |
+| `arkana.wlasnyJezyk` | ile sukcesów Kontrczarowania daje 1 kość kary przeciw Własnemu Językowi | 2 | |
 | `wiara.zerwanie` | skutek Świętokradztwa: `stan` i `poziom` | 1 poziom Zmęczenia | |
 | `emocje.przesyceniaNaWzmocnienie` | ile Przesyceń Wyładowania daje jedno Wzmocnienie z Dziką Emanacją | 3 | |
 | `emocje.rozladowanie` | najwięcej punktów Mocy jednego Rozładowania bez Upustu Emocji i Potężnego Rozładowania | 2 | |

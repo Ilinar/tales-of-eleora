@@ -41,11 +41,12 @@ premie:
 cechy:
   - nazwa: Otoczenie
     rodzaj: bojowa
+    skrypt: otoczenie
     img: icons/creatures/abilities/wolf-heads-swirl-purple.webp
     opis: |-
       Jeśli po wykonaniu ruchu znajdujesz się na Flance (Pełnej lub Półflance), twój atak jest Atakiem z zaskoczenia.
 
-      *W Foundry: system tego nie liczy. Przed takim atakiem nałóż przeciwnikowi stan Zaskoczenie na żetonie i zdejmij go po ataku.*
+      *W Foundry: gdy wilk przesunął w tej turze żeton i atakuje z Flanki (Pełnej albo Półflanki), okno ataku ma zaznaczony Atak z Zaskoczenia (żetony na mapie). Bez mapy nałóż przeciwnikowi stan Zaskoczenie przed atakiem i zdejmij go po ataku.*
   - nazwa: Tropienie
     rodzaj: uzytkowa
     img: icons/creatures/abilities/paw-print-orange.webp

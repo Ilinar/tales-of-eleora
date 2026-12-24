@@ -117,7 +117,9 @@ export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty
   "Uścisk raka": "atakAtrybutem",
   // Wyłączenie (atut): Rozładowanie, a karta mówi, ile postaci wyłączyć z Wyładowania (walka/emocje.mjs); Dodatkowy Głos
   // (Szeptun 2): „Nałóż” Szeptów na dodatkowy cel (walka/zdolnosci.mjs → dodatkowyGlos).
-  "Wyłączenie": "wylaczenie", "Dodatkowy Głos": "dodatkowyGlos" };
+  "Wyłączenie": "wylaczenie", "Dodatkowy Głos": "dodatkowyGlos",
+  // Kontrczarowanie (atut Maga): test Magii, a „Nałóż” daje przeciwnikowi karę za każdy sukces (walka/zdolnosci.mjs).
+  "Kontrczarowanie": "kontrczarowanie" };
 
 /**
  * Pozycja listy akcji z efektu „reakcja”: nazwa (z efektu albo atutu), koszt i wbudowane działanie.

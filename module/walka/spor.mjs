@@ -96,9 +96,10 @@ export async function bronSieWSporze(message, i, reakcja, { szybki = false } = {
   const { karta, aktor } = await czekajacyCel(message, i) ?? {};
   if (!aktor) return;
   const { odpowiedzObrona } = await import("./atak.mjs");
+  // `zZaskoczenia`: Inkantacja Na Kogoś z Pewnym Chwytem (walka/arkana.mjs) liczy się jak atak z Zaskoczenia.
   const obrona = await odpowiedzObrona(aktor, reakcja, {
     podtytul: game.i18n.format("EL.Spor.odpowiedzNa", { nazwa: karta.tytul }),
-    odpowiedz: { wiadomosc: message.id, cel: i, spor: true }, szybki, atak: false
+    odpowiedz: { wiadomosc: message.id, cel: i, spor: true }, szybki, atak: false, zZaskoczenia: !!karta.zZaskoczenia
   });
   if (!obrona) return;
   // Bez rzutu (brak obrony, stały próg) też trzeba coś wpisać: inaczej Kość Heroizmu z porzuconego rzutu zmieniłaby wynik.

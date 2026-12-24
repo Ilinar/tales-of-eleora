@@ -40,6 +40,16 @@ czasowy:
       - statystyka: obrona
         wartosc: 2
         rosnie: true
+  # Poziom 6 – Wzmocniona Przemiany: za każde Wzmocnienie Przemiany 1 poziom atrybutu fizycznego (rozdział wpisuje
+  # gracz przy „Nałóż”) do końca zaklęcia.
+  - odPoziomu: 6
+    nazwa: Wzmocniona Przemiana
+    tury: 0
+    trwaDo: zaklecie
+    efekty:
+      - poziomAtrybutu: fizyczneLiczby
+        wartosc: 1
+        rosnie: true
 # Przedmioty z kompendium dodawane raz, gdy postać osiągnie poziom.
 przedmioty:
   # Poziom 1 – Magia Przemiany: Intencja Przemiana i Formuła Welesa z kompendium Arkana.
@@ -96,7 +106,7 @@ Jeśli jesteś pod wpływem Przemiany, możesz w ramach reakcji Inkantować jedn
 
 Za każde Wzmocnienie słowa Przemiana możesz na czas trwania przemiany podnieść o jeden poziom jeden ze swoich atrybutów fizycznych (Siła, Zręczność, Krzepa).
 
-*W Foundry: system tego nie liczy. Podnieś wybrane atrybuty na karcie sam na czas Przemiany i przywróć je po jej końcu.*
+*W Foundry: po Inkantacji Przemiany kliknij przy tej zdolności w zakładce Archetyp ikonę „Pokaż na czacie”, wpisz w czacie w polu „Ile razy” liczbę Wzmocnień Przemiany i kliknij „Nałóż na siebie”. W okienku rozdziel poziomy między Siłę, Zręczność i Krzepę: karta sama przeliczy to, co z nich wynika, a efekt zniknie, gdy zaklęcie się skończy albo zostanie zerwane.*
 
 ## Poziom 7 – Zwierzęca Gotowość
 

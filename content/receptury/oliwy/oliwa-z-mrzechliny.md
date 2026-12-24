@@ -7,6 +7,7 @@ zatrucie: 0
 cena: "2 G"
 czasowy:
   tury: 0
+  trwaZeStanem: podpalenie
   stany:
     - stan: podpalenie
       poziom: 2
@@ -21,4 +22,4 @@ Oliwa z Mrzechliny działa analogicznie do Oliwy Ognistej z tym że Podpaleni ni
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: Oleum, 9x Kielich Mrzechliny
 
-*W Foundry: po ugaszeniu usuń cały efekt, bo Osłabienie samo nie zniknie.*
+*W Foundry: cały efekt Oliwy (z Osłabieniem) znika sam, gdy postać przestanie się palić, także po ugaszeniu ręcznym na karcie albo na żetonie.*

@@ -7,7 +7,7 @@
  */
 import { efektOkrzyku } from "./magia.mjs";
 import { rozstrzygnijSpor } from "./starcie.mjs";
-import { CELOWANIE_BEZ_LICZBY, OKNO_BEZ_LICZBY } from "../config.mjs";
+import { CELOWANIE_BEZ_LICZBY, OKNO_BEZ_LICZBY, LECZENIA } from "../config.mjs";
 
 /** Rodzaje receptur, których Zatrucie zmniejsza `statystyka: zatrucieMikstur` (Perfekcyjne Podanie, Medycyna Węża). */
 export const RODZAJE_ZATRUCIA_MIKSTUR = ["mikstura", "masc"];
@@ -34,11 +34,11 @@ export function zatrucieReceptury(system = {}, efekty = []) {
 }
 
 /**
- * Czy przedmiot ma co nałożyć na cel (efekty, stany albo obrażenia i leczenie). Znacznik bez liczb (Łaska, Szepty)
- * i jednorazowy znacznik testu albo obrony (rules/znaczniki.mjs) też coś nakładają: samą nazwę na postaci.
+ * Czy przedmiot ma co nałożyć na cel (efekty, stany, obrażenia i leczenie albo stany do zdjęcia). Znacznik bez liczb
+ * (Łaska, Szepty) i jednorazowy znacznik testu albo obrony (rules/znaczniki.mjs) też coś nakładają: samą nazwę na postaci.
  */
 export const maCzasowy = czasowy => !!(czasowy?.efekty?.length || czasowy?.stany?.length || czasowy?.obrazenia?.length
-  || czasowy?.znacznik || czasowy?.jednorazowy === "test" || czasowy?.jednorazowy === "obrona");
+  || czasowy?.zdejmij?.length || czasowy?.znacznik || czasowy?.jednorazowy === "test" || czasowy?.jednorazowy === "obrona");
 
 /**
  * Efekty z mnożnikiem `naPoziom` przeliczone na stałą wartość: liczy się atrybut rzucającego, nie celu.
@@ -182,7 +182,8 @@ export const bezLiczby = e => BEZ_LICZBY.includes(e.rodzaj) || (e.rodzaj === "ce
 const efektRosnie = e => !!e.rosnie && !BEZ_LICZBY.includes(e.rodzaj);
 
 /** Czy coś w efekcie rośnie z wynikiem. */
-export const rosnie = d => !!(d?.efekty?.some(efektRosnie) || d?.stany?.some(s => s.rosnie) || d?.obrazenia?.some(o => o.rosnie));
+export const rosnie = d => !!(d?.efekty?.some(efektRosnie) || d?.stany?.some(s => s.rosnie) || d?.obrazenia?.some(o => o.rosnie)
+  || d?.zdejmij?.some(z => z.rosnie));
 
 /**
  * Czy efekt z tej wiadomości ma już na celu wynik co najmniej tak dobry jak `razy`. Zapis bez mnożnika (efekt bez
@@ -224,6 +225,8 @@ export function ileRazy(karta, { sukcesy = 0, przebicie = null, coIle = 1 } = {}
   if (karta.zaklecie) return Math.max(0, Math.floor(Number(karta.zaklecie.wzmocnienia) || 0));
   // Atak testem atrybutu (Uścisk raka): każdy sukces to jeden raz efektu.
   if (karta.atakAtrybutem) return Math.max(0, Math.floor(Number(sukcesy) || 0));
+  // Kontrczarowanie: każdy sukces (przeciw Własnemu Językowi co `coIle` sukcesy) to jedna kość kary w teście Magii.
+  if (karta.kontrczarowanie) return Math.floor(Math.max(0, Number(sukcesy) || 0) / Math.max(1, Number(coIle) || 1));
   if (karta.atak) {
     if (przebicie === null || przebicie === undefined) return null;
     return Math.floor(Math.max(0, przebicie) / Math.max(1, Number(coIle) || 1));
@@ -290,7 +293,8 @@ export function nakladaSamo(ramka, p, { karta = false } = {}) {
 
 /**
  * Efekt z rosnącą częścią pomnożoną `razy` razy. Przy 0 rosnące wpisy odpadają, poziom stanu nie przekracza limitu.
- * Obrażenia i leczenie z `rosnie` mnożą się tak samo. Wynik nie ma pola `rosnie`: na karcie celu są gotowe liczby.
+ * Obrażenia i leczenie z `rosnie` mnożą się tak samo, a zdejmowanie stanu z `rosnie` zdejmuje `poziom` × razy poziomów
+ * (pozycja z poziomem 0, czyli cały stan, przy 0 razy odpada). Wynik nie ma pola `rosnie`: na karcie celu są gotowe liczby.
  * @param {{efekty?: object[], stany?: object[], obrazenia?: object[]}} d
  * @param {number} razy
  * @param {Record<string, {max: number}>} definicje  config.STANY
@@ -306,28 +310,37 @@ export function pomnozEfekt(d, razy, definicje = {}) {
     .map(({ rosnie, ...s }) => rosnie ? { ...s, poziom: Math.min(definicje[s.stan]?.max ?? Infinity, s.poziom * ile) } : s);
   const obrazenia = (d.obrazenia ?? []).filter(o => !o.rosnie || ile)
     .map(({ rosnie, ...o }) => rosnie ? { ...o, wartosc: (Number(o.wartosc) || 0) * ile } : o);
-  return { ...d, efekty, stany, ...(d.obrazenia ? { obrazenia } : {}) };
+  const zdejmij = (d.zdejmij ?? []).filter(z => !z.rosnie || ile)
+    .map(({ rosnie, ...z }) => rosnie && Number(z.poziom) > 0 ? { ...z, poziom: Number(z.poziom) * ile } : z);
+  return { ...d, efekty, stany, ...(d.obrazenia ? { obrazenia } : {}), ...(d.zdejmij ? { zdejmij } : {}) };
 }
 
 /**
  * Obrażenia i leczenie z efektu nakładanego, zsumowane: obrażenia według typu i tego, czy są nieuniknione (każda
- * pozycja przechodzi osobno przez Pancerz albo Odporność celu), leczenie jedną liczbą. Pozycje z 0 odpadają.
+ * pozycja przechodzi osobno przez Pancerz albo Odporność celu), Magiczne Leczenie (`leczenie`) jedną liczbą, inne
+ * rodzaje leczenia z config.LECZENIA (Ogłuszające, mikstury, Zatrucie) według rodzaju. Pozycje z 0 odpadają.
  * @param {{typ: string, wartosc: number, nieuniknione?: boolean}[]} lista  `obrazenia` po pomnozEfekt
- * @returns {{obrazenia: {typ: string, wartosc: number, nieuniknione: boolean}[], leczenie: number}}
+ * @returns {{obrazenia: {typ: string, wartosc: number, nieuniknione: boolean}[], leczenie: number, leczenia: {typ: string, wartosc: number}[]}}
  */
 export function obrazeniaNakladane(lista = []) {
-  const obrazenia = [];
+  const obrazenia = [], leczenia = [];
   let leczenie = 0;
   for (const o of lista ?? []) {
     const wartosc = Math.max(0, Math.floor(Number(o.wartosc) || 0));
     if (!wartosc) continue;
     if (o.typ === "leczenie") { leczenie += wartosc; continue; }
+    if (o.typ in LECZENIA) {
+      const jest = leczenia.find(x => x.typ === o.typ);
+      if (jest) jest.wartosc += wartosc;
+      else leczenia.push({ typ: o.typ, wartosc });
+      continue;
+    }
     const nieuniknione = !!o.nieuniknione;
     const jest = obrazenia.find(x => x.typ === o.typ && x.nieuniknione === nieuniknione);
     if (jest) jest.wartosc += wartosc;
     else obrazenia.push({ typ: o.typ, wartosc, nieuniknione });
   }
-  return { obrazenia, leczenie };
+  return { obrazenia, leczenie, leczenia };
 }
 
 /* ---------- Stany z efektów ---------- */

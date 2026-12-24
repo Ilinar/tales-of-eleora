@@ -69,7 +69,7 @@ Używając broni kawaleryjskiej, otrzymujesz premię 1 kostki do wszystkich atak
 
 Podnieś umiejętności Broń Ciężka i Broń Lekka o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: w zakładce Archetyp kliknij przy tej zdolności oba przyciski, „Podnieś: Broń Ciężka” i „Podnieś: Broń Lekka”. Karta podniesie każdą z tych umiejętności o 1 poziom i nie policzy za te poziomy PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij przy tej zdolności oba przyciski, „Podnieś: Broń Ciężka” i „Podnieś: Broń Lekka”. Karta podniesie każdą z tych umiejętności o 1 poziom i nie policzy za te poziomy PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 4 – W Locie
 
@@ -87,7 +87,7 @@ Zawsze gdy używasz Sterowania, jesteś traktowany tak, jakbyś wykonał Przygot
 
 Podnieś umiejętności Broń Ciężka i Broń Lekka o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: w zakładce Archetyp kliknij przy tej zdolności oba przyciski, „Podnieś: Broń Ciężka” i „Podnieś: Broń Lekka”. Karta podniesie każdą z tych umiejętności o 1 poziom i nie policzy za te poziomy PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij przy tej zdolności oba przyciski, „Podnieś: Broń Ciężka” i „Podnieś: Broń Lekka”. Karta podniesie każdą z tych umiejętności o 1 poziom i nie policzy za te poziomy PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 7 – Przewaga
 
@@ -105,7 +105,7 @@ Gdy dosiadasz Wierzchowca, dodaj 1 kostkę do Ataku za każde 3 przebyte w tej t
 
 Podnieś umiejętności Broń Ciężka i Broń Lekka o 1 poziom, jeśli poziom twoich atrybutów na to pozwala.
 
-*W Foundry: w zakładce Archetyp kliknij przy tej zdolności oba przyciski, „Podnieś: Broń Ciężka” i „Podnieś: Broń Lekka”. Karta podniesie każdą z tych umiejętności o 1 poziom i nie policzy za te poziomy PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij przy tej zdolności oba przyciski, „Podnieś: Broń Ciężka” i „Podnieś: Broń Lekka”. Karta podniesie każdą z tych umiejętności o 1 poziom i nie policzy za te poziomy PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 10 – Śmiertelna Prędkość
 

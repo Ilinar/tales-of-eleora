@@ -66,7 +66,7 @@ W ramach Okrzyków możesz poruszyć się o 1 metr.
 
 Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem Magii), o ile pozwala ci na to poziom atrybutu.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 4 – Okrzyk Obronny
 
@@ -84,7 +84,7 @@ Wzmocnienia twoich okrzyków wymagają 2 sukcesów.
 
 Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem Magii), o ile pozwala ci na to poziom atrybutu.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 7 – Przygotowanie Głosu
 
@@ -102,7 +102,7 @@ Od tej pory twoje okrzyki mogą mieć 2 cele.
 
 Podnieś poziom jednej z umiejętności przypisanych do Charyzmy (z wyjątkiem Magii), o ile pozwala ci na to poziom atrybutu.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś” przy tej zdolności i wybierz umiejętność. Karta podniesie ją o 1 poziom i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 10 – Przemowa
 

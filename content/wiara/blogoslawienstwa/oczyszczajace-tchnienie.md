@@ -4,11 +4,19 @@ typ: modlitwa
 nazwa: Oczyszczające Tchnienie
 rodzajZaklecia: swiatla
 poziom: 5
+# Oczyszczające Tchnienie: Zatrucie o 1 mniejsze i o 1 więcej za każde Wzmocnienie.
+czasowy:
+  obrazenia:
+    - typ: odtrucie
+      wartosc: 1
+    - typ: odtrucie
+      wartosc: 1
+      rosnie: true
 ---
 Wezwania tej Litanii, usuwają 1 punkt Zatrucia.
 
 **Wzmocnienie:** Każde wzmocnienie usuwa dodatkowy punkt Zatrucia.
 
-*W Foundry: Wezwanie nie ma przycisku „Nałóż”. System nie umie zmniejszać Zatrucia efektem. Zmniejsz ręcznie Zatrucie każdej postaci w obszarze o 1 i o 1 więcej za każde Wzmocnienie (liczbę Wzmocnień pokazuje karta w czacie). U Kapłana, który trzyma kolejność Litanii, karta „Wezwania trwają” przypomina o tym Wezwaniu na początku każdej jego tury, aż do Doksologii: zastosuj je wtedy jeszcze raz, bez Wzmocnień.*
+*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: Zatrucie każdej postaci spada o 1 i o 1 więcej za każde Wzmocnienie (pole „Ile razy”). U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
 
 Źródło: Postać, część „Magia Wiary”.

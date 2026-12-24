@@ -57,13 +57,13 @@ export const obrazeniaPrzytlaczajacejSily = sila => Math.ceil(Math.max(0, Number
  * @param {object[]} skrypty  skrypty postaci (skryptyAtutow)
  * @param {{skrypt?: string, nazwa?: string}|null} zdolnosc  zdolność, z której idzie atak
  * - Rogi (Droga Baran): w ataku bez broni pozycja do zaznaczenia, która zastępuje obrażenia broni podwojoną Siłą
- *   (`premiaBroni`: różnica; tylko z Szarży, czego system nie sprawdza).
- * @param {{sila: number, obrazeniaBroni: number, miotana?: boolean, bezBroni?: boolean}} d
+ *   (`premiaBroni`: różnica; tylko z Szarży: zaznaczona sama, gdy `poSzarzy`, rules/polozenie.mjs).
+ * @param {{sila: number, obrazeniaBroni: number, miotana?: boolean, bezBroni?: boolean, poSzarzy?: boolean}} d
  */
-export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, obrazeniaBroni = 0, miotana = false, bezBroni = false } = {}) {
+export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, obrazeniaBroni = 0, miotana = false, bezBroni = false, poSzarzy = false } = {}) {
   const w = [];
   const rogi = bezBroni && skrypty.find(s => s.skrypt === "rogi");
-  if (rogi) w.push({ etykieta: rogi.zrodlo, wartosc: 0, atut: true, aktywne: false, rogi: true,
+  if (rogi) w.push({ etykieta: rogi.zrodlo, wartosc: 0, atut: true, aktywne: !!poSzarzy, rogi: true,
     premiaBroni: obrazeniaRogow(sila) - (Number(obrazeniaBroni) || 0) });
   // Odrzucenie (Strzelec Wyborowy): gracz decyduje przed Atakiem, więc pozycja do zaznaczenia.
   const odrzucenie = skrypty.find(s => s.skrypt === "odrzucenie");
@@ -387,11 +387,13 @@ export const bronPrzeladowana = (bronie = []) => bronie.some(b => !(Number(b.prz
  *   ma przeładowaną broń, także gdy atakuje ją samą; na atakującego;
  * - Dobijający strzał (Zwiadowca, `dobijajacyStrzal`): cel stoi najwyżej DOBIJAJACY_STRZAL_METRY od postaci (z mapy),
  *   postać ma przeładowaną broń i nie jest tym celem; na trafionego (trafienie sprawdza atakiOkazyjne).
- * Zasięgu broni system nie sprawdza (śledzi, nie blokuje). Zawiązanie i Dobijający dotyczą przeciwnika: sojusznik
+ * Zasięg broni dystansowej (`zasieg`, metry; null: bez liczby) sprawdza mapa: Odpowiedz strzałem! bez przycisku, gdy
+ * atakujący stoi dalej (`metryDoAtakujacego`), Dobijający, gdy trafiony stoi dalej; bez mapy przycisk jest jak dotąd.
+ * Zawiązanie i Dobijający dotyczą przeciwnika: sojusznik
  * atakującego (Zawiązanie) albo trafionego (Dobijający), czyli żeton o tym samym nastawieniu, przycisku nie daje.
  * @param {{kto: string, skrypty: object[], celem?: boolean[], obokAtakujacego?: boolean|null, zaslona?: boolean,
  *   oznaczylAtakujacego?: boolean, przeladowana?: boolean, metryDoCelow?: (number|null)[],
- *   sojusznikAtakujacego?: boolean, sojusznicyCelow?: boolean[]}[]} postacie
+ *   sojusznikAtakujacego?: boolean, sojusznicyCelow?: boolean[], zasieg?: number|null, metryDoAtakujacego?: number|null}[]} postacie
  *   `celem`: czy postać to dany cel ataku; `metryDoCelow`: metry do każdego celu (null bez mapy)
  * @param {{akcjaAtaku?: boolean, ileCelow?: number}} [o]
  * @returns {{skrypt: string, zrodlo: string, kto: string}[][]}  lista dla każdego celu
@@ -404,14 +406,15 @@ export function okazjeZeSceny(postacie = [], { akcjaAtaku = false, ileCelow = 0 
     const celem = i => !!p.celem?.[i];
     const zawiazanie = akcjaAtaku && p.obokAtakujacego === true && p.zaslona && !(p.celem ?? []).some(Boolean) && !p.sojusznikAtakujacego
       ? znajdz(p.skrypty, "zawiazanieWalka") : null;
-    const odpowiedz = p.oznaczylAtakujacego && p.przeladowana ? znajdz(p.skrypty, "odpowiedzStrzalem") : null;
+    const wZasiegu = m => m === null || m === undefined || !(Number(p.zasieg) > 0) || m <= Number(p.zasieg) + 1e-6;
+    const odpowiedz = p.oznaczylAtakujacego && p.przeladowana && wZasiegu(p.metryDoAtakujacego) ? znajdz(p.skrypty, "odpowiedzStrzalem") : null;
     const dobijajacy = p.przeladowana ? znajdz(p.skrypty, "dobijajacyStrzal") : null;
     for (let i = 0; i < ileCelow; i++) {
       dodaj(i, zawiazanie);
       // Odpowiedz strzałem! także wtedy, gdy Oznaczony atakuje tę postać.
       dodaj(i, odpowiedz);
       const m = p.metryDoCelow?.[i];
-      if (dobijajacy && !celem(i) && !p.sojusznicyCelow?.[i] && m !== null && m !== undefined && m <= DOBIJAJACY_STRZAL_METRY) dodaj(i, dobijajacy);
+      if (dobijajacy && !celem(i) && !p.sojusznicyCelow?.[i] && m !== null && m !== undefined && m <= DOBIJAJACY_STRZAL_METRY && wZasiegu(m)) dodaj(i, dobijajacy);
     }
   }
   return wynik;
@@ -435,16 +438,18 @@ export function okazjeZeSceny(postacie = [], { akcjaAtaku = false, ileCelow = 0 
  * @param {boolean} trafienie
  * @param {{reakcja?: string, celowaniePrzed?: number, zeSceny?: object[]}} [o]  reakcja obrońcy, Celowanie atakującego
  *   na celu sprzed ataku i okazje postaci spoza ataku dla tego celu (okazjeZeSceny)
- * @returns {{przeciw: "cel"|"atakujacy"|"dowolny", zrodlo: string, kto?: string}[]}
+ * Wystawienie i Trening Towarzysza mają `obok`: atakuje postać, która stoi obok celu tej karty (trafionego albo
+ * towarzysza); przycisk ostrzega, gdy według mapy nie stoi (czat/karty.mjs → atakOkazyjnyZKarty).
+ * @returns {{przeciw: "cel"|"atakujacy"|"dowolny", zrodlo: string, kto?: string, obok?: boolean}[]}
  */
 export function atakiOkazyjne(efekty = {}, okazje = [], trafienie = false, { reakcja = "", celowaniePrzed = 0, zeSceny = [] } = {}) {
   const zrodla = new Map();
-  const dodaj = (przeciw, zrodlo, kto = "") => {
-    const k = `${przeciw}|${kto}`;
-    if (!zrodla.has(k)) zrodla.set(k, { przeciw, kto, z: [] });
+  const dodaj = (przeciw, zrodlo, kto = "", obok = false) => {
+    const k = `${przeciw}|${kto}|${obok}`;
+    if (!zrodla.has(k)) zrodla.set(k, { przeciw, kto, obok, z: [] });
     zrodla.get(k).z.push(zrodlo);
   };
-  if (efekty.okazyjny && efekty.wystawienie && trafienie) dodaj("cel", efekty.wystawienie);
+  if (efekty.okazyjny && efekty.wystawienie && trafienie) dodaj("cel", efekty.wystawienie, "", true);
   for (const o of efekty.okazjeAtakujacego ?? []) {
     if (o.skrypt === "wscieklyAtak") dodaj("cel", o.zrodlo, o.kto);
     else if (o.skrypt === "finta" && !trafienie && celowaniePrzed >= PROG_FINTY) dodaj("cel", o.zrodlo, o.kto);
@@ -452,7 +457,8 @@ export function atakiOkazyjne(efekty = {}, okazje = [], trafienie = false, { rea
     else if (o.skrypt === "przygotowanyAtak" && trafienie) dodaj("cel", o.zrodlo, o.kto);
   }
   for (const o of okazje ?? []) {
-    if (o.skrypt === "kontratak" || (o.skrypt === "treningTowarzysza" && efekty.okazyjny && !trafienie)) dodaj("atakujacy", o.zrodlo);
+    if (o.skrypt === "kontratak") dodaj("atakujacy", o.zrodlo);
+    else if (o.skrypt === "treningTowarzysza" && efekty.okazyjny && !trafienie) dodaj("atakujacy", o.zrodlo, "", true);
     else if (o.skrypt === "riposta" && reakcja === "unik" && !trafienie) dodaj("atakujacy", o.zrodlo, o.kto);
     else if (o.skrypt === "odpowiedz" || o.skrypt === "karcenie") dodaj("atakujacy", o.zrodlo, o.kto);
   }
@@ -460,7 +466,7 @@ export function atakiOkazyjne(efekty = {}, okazje = [], trafienie = false, { rea
     if (o.skrypt === "zawiazanieWalka" || o.skrypt === "odpowiedzStrzalem") dodaj("atakujacy", o.zrodlo, o.kto);
     else if (o.skrypt === "dobijajacyStrzal" && trafienie) dodaj("cel", o.zrodlo, o.kto);
   }
-  return [...zrodla.values()].map(({ przeciw, kto, z }) => ({ przeciw, zrodlo: [...new Set(z)].join(", "), ...(kto ? { kto } : {}) }));
+  return [...zrodla.values()].map(({ przeciw, kto, obok, z }) => ({ przeciw, zrodlo: [...new Set(z)].join(", "), ...(kto ? { kto } : {}), ...(obok ? { obok } : {}) }));
 }
 
 /** Dodatkowe obrażenia Rozerwania (Harcownik): drugie trafienie z broni palnej w tego samego przeciwnika w turze. */

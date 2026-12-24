@@ -32,6 +32,9 @@ skrypty:
   # Poziom 9 – Błyskawiczne Inkantacje: okno Inkantacji za Reakcję pisze, ile Inkantacji było w tej turze.
   - skrypt: blyskawiczneInkantacje
     odPoziomu: 9
+  # Poziom 10 – Poza Granice: co 4 Wzmocnienia Poziom słowa niższy o 1 (najniżej 1), od niego Trudność.
+  - skrypt: pozaGranice
+    odPoziomu: 10
 ---
 ## Poziom 1 – Własna Droga
 
@@ -100,4 +103,4 @@ Jeśli wykonałeś dwie akcje inkantacji w ciągu tury, do jej końca możesz in
 
 Za każde 4 Wzmocnienia zmniejsz Poziom zaklęcia o 1 (Poziom zaklęcia nie może być mniejszy niż 1).
 
-*W Foundry: system tego nie liczy. Przy co najmniej 4 Wzmocnieniach policz Trudność od niższego Poziomu i wpisz ją sam w polu „Trudność” okna Inkantacji.*
+*W Foundry: w oknie Inkantacji Słowa Mocy pole Wzmocnień liczy Trudność od Poziomu niższego o 1 za każde 4 Wzmocnienia (najniżej Poziom 1). Liczy każde słowo osobno, z Wzmocnień tego słowa. Słowa Na Kogoś nie mają Trudności, więc tam nic się nie zmienia.*

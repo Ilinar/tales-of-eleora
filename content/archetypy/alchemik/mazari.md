@@ -147,6 +147,7 @@ efekty:
   - darmowe: atak
     nazwa: Z główki
     opis: Raz na turę, w ramach Szarży, atak wręcz głową.
+    gdy: poSzarzy
     droga: Baran
     odPoziomu: 5
   # Rak, poziom 7 – Krok w Bok: przycisk darmowego ruchu o 2 metry po Akcji Ataku.
@@ -205,6 +206,7 @@ efekty:
   - reakcja: Pikujący Sokół
     atak: wrecz
     opis: Po dwóch atakach dystansowych w tej turze, Atak Wręcz na sąsiadującego przeciwnika.
+    gdy: dwaAtakiDystansowe
     droga: Sokół
     odPoziomu: 5
   # Motyl, poziom 1 – Tatuaż: Pył kładziony na mapie trwa o 1 turę dłużej.
@@ -404,13 +406,13 @@ Gdy używasz Szarży, możesz wykonać darmową Brudną Sztuczkę Odepchnięcia.
 
 Raz na Turę gdy wykonasz Szarżę, możesz w jej ramach wykonać darmowy atak wręcz (głową).
 
-*W Foundry: wśród darmowych działań w zakładce Bitwa jest przycisk „Z główki”: otwiera okno ataku, które nie zużywa Akcji. Atakuj pięściami. System nie sprawdza Szarży ani tego, że to raz na turę.*
+*W Foundry: wśród darmowych działań w zakładce Bitwa jest przycisk „Z główki”: otwiera okno ataku, które nie zużywa Akcji. Atakuj pięściami. Przycisk jest podświetlony, gdy twój żeton przebył w tej turze co najmniej 5 metrów (Szarża); linii prostej i tego, że to raz na turę, system nie sprawdza.*
 
 ### Poziom 7 – Rogi
 
 Wykonujesz potężne uderzenie obiema dłońmi jednocześnie – ten atak może być wykonany tylko z Szarży. Zadaje obrażenia równe twojej podwojonej Sile.
 
-*W Foundry: po Szarży zaatakuj pięściami i w oknie ataku zaznacz pozycję „Rogi (Baran)”. Karta ataku policzy obrażenia równe podwojonej Sile zamiast obrażeń pięści. Czy atak idzie z Szarży, system nie sprawdza.*
+*W Foundry: po Szarży zaatakuj pięściami. Pozycja „Rogi (Baran)” w oknie ataku zaznacza się sama, gdy twój żeton przebył w tej turze co najmniej 5 metrów, a karta ataku liczy obrażenia równe podwojonej Sile zamiast obrażeń pięści. Bez mapy zaznacz ją sam.*
 
 ### Poziom 10 – Rozpędzony Baran
 
@@ -589,7 +591,7 @@ Gdy nakładasz Truciznę na jedną z dłoni, druga jest traktowana tak, jakbyś 
 
 Gdy jesteś pod wpływem mikstur, twój wzrok wyostrza się – nie otrzymujesz kary do ataków dystansowych, gdy twój przeciwnik jest zasłonięty.
 
-*W Foundry: system sam nie dodaje kary za zasłoniętego przeciwnika. Gdy działa na ciebie mikstura, nie wpisuj tej kary w oknie ataku.*
+*W Foundry: gdy działa na ciebie mikstura, okno ataku dystansowego nie zaznacza samo „Przeszkody” za postacie na linii strzału i podpisuje, że to dzięki tatuażowi.*
 
 ### Poziom 3 – Szybowanie
 
@@ -601,7 +603,7 @@ Gdy wykonasz dwa ataki dystansowe w ciągu jednej tury, możesz wykonać Podstaw
 
 Jeśli wykonałeś w ciągu tury dwa ataki dystansowe, w ramach reakcji możesz wykonać Atak Wręcz na sąsiadującego przeciwnika.
 
-*W Foundry: po drugim ataku dystansowym w turze kliknij „Pikujący Sokół” na liście reakcji: otwiera okno ataku i zużywa Reakcję. Do wyboru jest tylko broń biała i atak bez broni. To nie jest Atak Okazyjny, więc atuty działające przy Ataku Okazyjnym go nie wzmacniają. Tego, czy wykonałeś dwa ataki dystansowe i czy przeciwnik stoi obok, system nie sprawdza.*
+*W Foundry: kliknij „Pikujący Sokół” na liście reakcji: otwiera okno ataku i zużywa Reakcję. Przycisk jest podświetlony po dwóch atakach dystansowych w tej turze. Do wyboru jest tylko broń biała i atak bez broni. To nie jest Atak Okazyjny, więc atuty działające przy Ataku Okazyjnym go nie wzmacniają. Okno ataku ostrzega, gdy cel nie stoi w zasięgu broni (żetony na mapie).*
 
 ### Poziom 7 – Pióra
 

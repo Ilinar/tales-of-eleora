@@ -16,6 +16,7 @@ import { migrujCelowanie } from "../rules/celowanie.mjs";
 import { obrazeniaImprowizowanej } from "../rules/bron.mjs";
 import { liczbaSerii } from "../rules/sprawcy.mjs";
 import { tatuazePostaci, liczbaAktywnychTatuazy } from "../rules/tatuaze.mjs";
+import { poSzarzy } from "../rules/polozenie.mjs";
 
 const f = foundry.data.fields;
 const liczba = (initial = 0, opcje = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...opcje });
@@ -225,8 +226,13 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       // Tatuaże Mazari na karcie i te, które teraz działają (rules/tatuaze.mjs).
       ...this._tatuaze(przedmioty)
     });
+    // Szarża i rozpęd z metrów przebytych w tej turze (rules/polozenie.mjs → poSzarzy; Trofeum z Dzika: skrypt `krotkaSzarza`)
+    // i koniec ostatniej tury bez przeciwnika obok (flaga od MG, walka/polozenie-tury.mjs). Poza walką tych warunków nie ma.
+    const krotka = przedmioty.some(i => i.type === "przedmiot" && i.system?.skrypt === "krotkaSzarza" && dzialaPrzedmiot(i.system));
+    const zMetrow = walka ? { poSzarzy: poSzarzy(walka.metry, { krotka }), przebyteCzteryMetry: (Number(walka.metry) || 0) >= 4,
+      koniecTuryBezPrzeciwnika: !!this.parent?.getFlag?.(SYSTEM_ID, "bezPrzeciwnikaNaKoniecTury") } : {};
     this.atuty = dodajLiczby(wlaczWarunki(efekty.filter(e => !dlaTowarzysza(e)),
-      { szal: !!this.parent?.stany?.szal, zaslona: liczbaZaslon(this.zaslona) > 0, ...spelnione }), liczby);
+      { szal: !!this.parent?.stany?.szal, zaslona: liczbaZaslon(this.zaslona) > 0, ...spelnione, ...zMetrow }), liczby);
     // Skrypty atutów i zdolności z poziomów (rules/skrypty.mjs), które działają stale: Specjalizacja w Broni: Krótka, Wybicie…
     // Noszony przedmiot też może mieć skrypt (Trofeum z Wilka); „aktywna” przedmiotu to „noszony”, więc liczy dzialaPrzedmiot.
     this.skrypty = skryptyAtutow(przedmioty.filter(i => i.type === "cecha" || i.type === "zdolnosc"

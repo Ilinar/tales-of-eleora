@@ -58,7 +58,7 @@ Możesz uczyć się Wezwań i Litanii – twój poziom Charyzmy określa, jaki p
 
 Podnieś poziom umiejętności Blef o jeden Poziom.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś: Blef” przy tej zdolności. Karta podniesie poziom Blefu o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Blef” przy tej zdolności. Karta podniesie poziom Blefu o 1 i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 4 – Piętno
 
@@ -77,7 +77,7 @@ Zawsze gdy wykonujesz akcję Guseł, możesz wykonać Podstawowy Ruch.
 
 Podnieś poziom umiejętności Blef o jeden Poziom.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś: Blef” przy tej zdolności. Karta podniesie poziom Blefu o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Blef” przy tej zdolności. Karta podniesie poziom Blefu o 1 i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 7 – Świadoma Inkantacja
 
@@ -95,7 +95,7 @@ Gdy używasz Piętna, dodaj 3 zamiast 2 Wzmocnień do ostatniego Wezwania.
 
 Podnieś poziom umiejętności Blef o jeden Poziom.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś: Blef” przy tej zdolności. Karta podniesie poziom Blefu o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Blef” przy tej zdolności. Karta podniesie poziom Blefu o 1 i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 10 – Trans
 

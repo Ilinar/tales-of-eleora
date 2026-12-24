@@ -55,11 +55,12 @@ cechy:
       *W Foundry: premia „Tropienie (podążanie śladem)” (+3 kości) przy teście Percepcji, do zaznaczenia w oknie testu.*
   - nazwa: Stróż
     rodzaj: bojowa
+    skrypt: stroz
     img: icons/equipment/shield/buckler-boss-iron-wood-brown.webp
     opis: |-
       Sojusznicy zajmujący pola sąsiadujące z posiadaczem tej cechy otrzymują premię 1 punktu Obrony.
 
-      *W Foundry: system tego nie liczy. Sojusznik stojący obok tej bestii dolicza sobie 1 punkt Obrony sam.*
+      *W Foundry: okno obrony sojusznika, który stoi na polu obok tej bestii, ma zaznaczoną pozycję „Stróż” (+1 kość). Bez mapy sojusznik dolicza ją sobie sam.*
   - nazwa: Schwytanie
     rodzaj: akcja
     kosztAkcji: reakcja

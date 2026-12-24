@@ -8,9 +8,9 @@ cena: "3 G"
 czasowy:
   tury: 0
   efekty:
-    - pula: sila
+    - poziomAtrybutu: sila
       wartosc: 3
-    - pula: zrecznosc
+    - poziomAtrybutu: zrecznosc
       wartosc: 3
     - statystyka: pancerz
       wartosc: 3
@@ -24,4 +24,4 @@ Mikstura z Mordowiju jest niezwykle rzadka i może być stosowana zarówno jako 
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: Ekstrakt z Mordowiju
 
-*W Foundry: zmiana poziomu atrybutu działa jako kostki do testów tym atrybutem; wartości z niego liczone (np. Zdrowie, Udźwig, obrażenia) popraw ręcznie, jeśli trzeba.*
+*W Foundry: kliknij „Nałóż” na karcie receptury: poziomy atrybutów zmieniają się na czas działania, a karta sama przelicza to, co z nich wynika (pule, Zdrowie z Krzepy, Udźwig z Siły, Unik ze Zręczności). Gdy efekt minie albo go usuniesz, poziomy wracają. Efekt nie ma limitu tur: usuń go z karty, gdy mikstura przestanie działać.*

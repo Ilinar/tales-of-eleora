@@ -7,6 +7,7 @@ zatrucie: 0
 cena: "60 g"
 czasowy:
   tury: 0
+  trwaZeStanem: podpalenie
   stany:
     - stan: podpalenie
       poziom: 2
@@ -21,4 +22,4 @@ Oliwa z Bielunia pali się równie mocno jak Ognista Oliwa – Podpalając z si�
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: Oleum, 5x Kwiat Bielunia
 
-*W Foundry: po ugaszeniu usuń cały efekt, bo Rozproszenie samo nie zniknie.*
+*W Foundry: cały efekt Oliwy (z Rozproszeniem) znika sam, gdy postać przestanie się palić, także po ugaszeniu ręcznym na karcie albo na żetonie.*

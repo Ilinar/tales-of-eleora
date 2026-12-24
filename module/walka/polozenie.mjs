@@ -10,8 +10,33 @@
  * Odległość: metry na pole z jednostek sceny (rules/polozenie.mjs → metryNaPoleSceny).
  */
 import { SIATKA_KWADRATOWA, sasiaduja, naTymPolu, odleglosc, metryMiedzy, naMetry, flanka, lepszaFlanka, ileObok, osaczenie, ileFlankowanych,
-  PROG_OSACZENIA, metryNaPoleSceny, widoczneZetony, wZasiegu, stronaNastawienia } from "../rules/polozenie.mjs";
+  PROG_OSACZENIA, metryNaPoleSceny, widoczneZetony, wZasiegu, stronaNastawienia, naLiniiMiedzy, wStozku } from "../rules/polozenie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
+import { WARUNKI_GDY } from "../config.mjs";
+import { obszaryNaScenie, flagaRegionu, wObszarze } from "./obszary.mjs";
+
+/* ---------- Obszary o nazwie (Mgła, Pyły, Osamotnienie) ---------- */
+
+const norm = s => String(s ?? "").trim().toLocaleLowerCase("pl");
+
+/**
+ * Nazwy obszarów na mapie (flaga regionu `nazwa`, małymi literami), w których stoi żeton. Obszar z karty Emanacji,
+ * Inkantacji albo rzutu preparatem nosi nazwę zaklęcia albo receptury (walka/obszary.mjs → daneObszaruKarty).
+ * @param {TokenDocument|Token|null} zeton
+ * @returns {Set<string>}
+ */
+export function nazwyObszarowZetonu(zeton) {
+  const d = zeton?.document ?? zeton;
+  if (!d?.parent) return new Set();
+  return new Set(obszaryNaScenie({}, d.parent).filter(r => wObszarze(d, r)).map(r => norm(flagaRegionu(r)?.nazwa)).filter(Boolean));
+}
+
+/** Czy żeton stoi w obszarze o tej nazwie (bez względu na wielkość liter). */
+export const wObszarzeONazwie = (zeton, nazwa) => nazwyObszarowZetonu(zeton).has(norm(nazwa));
+
+/** Osamotnienie (Dzika Magia, Smutek): postać w tym obszarze nie flankuje i nie osacza. */
+export const OSAMOTNIENIE = "Osamotnienie";
+const osamotniony = t => wObszarzeONazwie(t, OSAMOTNIENIE);
 
 /**
  * Siatka sceny: kwadratowa albo „brak” (bez siatki i heksy liczą się od środków żetonów). Bez argumentu bieżąca scena
@@ -117,10 +142,19 @@ export function polozenieWobecCelu(aktor, cel, { wrecz = true } = {}) {
   const obok = sasiaduja(A, C, siatka);
   const pola = odleglosc(A, C, siatka);
   let rodzaj = null, opis = "";
-  if (wrecz) {
-    const sojusznicy = strony(moj, [jego]).sojusznicy.filter(t => uzbrojony(t.actor));
+  // Osamotnienie: atakujący w obszarze tej Emanacji nie flankuje, a sojusznik w nim nie daje flanki.
+  const samotnyAtakujacy = wrecz && osamotniony(moj);
+  if (wrecz && !samotnyAtakujacy) {
+    const sojusznicy = strony(moj, [jego]).sojusznicy.filter(t => uzbrojony(t.actor) && !osamotniony(t));
     const f = flanka(A, C, sojusznicy.map(t => prostokat(t.document, siatka)), siatka);
     if (f.rodzaj) { rodzaj = f.rodzaj; opis = sojusznicy[f.ktory]?.name ?? ""; }
+    // Okrążenie (Szkoła Latającego Koguta): pole ataku tworzy flankę z polem, z którego postać zaczęła turę.
+    const okrazenie = skrypt(aktor, "okrazenie");
+    const start = okrazenie ? polePoczatkuTury(moj, siatka) : null;
+    if (start && rodzaj !== "pelna" && !naTymPolu(start, A, siatka)) {
+      const f2 = flanka(A, C, [start], siatka).rodzaj;
+      if (f2 && lepszaFlanka(rodzaj, f2) !== rodzaj) { rodzaj = lepszaFlanka(rodzaj, f2); opis = okrazenie.zrodlo; }
+    }
     // Dziura w całym: przeciwnik obok jest w Pełni Flankowany bez sojusznika.
     const dziura = skrypt(aktor, "dziuraWCalym");
     if (dziura && obok && rodzaj !== "pelna") { rodzaj = "pelna"; opis = dziura.zrodlo; }
@@ -145,7 +179,14 @@ export function polozenieWobecCelu(aktor, cel, { wrecz = true } = {}) {
     if (wilk && rodzaj === "pol") { rodzaj = "pelna"; opis = [opis, wilk.zrodlo].filter(Boolean).join(", "); }
   }
   return { obok, pola, metry: Math.round(naMetry(pola, siatka) * 10) / 10, metryMiedzy: metryMiedzy(A, C, siatka),
-    flanka: rodzaj, flankaOpis: opis, nieObokNaPoczatku: nieObokNaPoczatku(moj, C, siatka), siatka, A, C };
+    flanka: rodzaj, flankaOpis: opis, nieObokNaPoczatku: nieObokNaPoczatku(moj, C, siatka), siatka, A, C,
+    ...(samotnyAtakujacy ? { osamotnienie: true } : {}) };
+}
+
+/** Pole żetonu na początku tury: pierwszy punkt drogi w tej turze (Foundry czyści historię ruchu na początku tury); null bez ruchu. */
+function polePoczatkuTury(moj, siatka) {
+  const start = moj.document.movementHistory?.[0];
+  return start ? prostokat({ x: start.x, y: start.y, width: start.width ?? moj.document.width, height: start.height ?? moj.document.height }, siatka) : null;
 }
 
 /**
@@ -181,7 +222,12 @@ export function polozenieWlasne(aktor) {
 export function warunkiWlasne(aktor) {
   const p = polozenieWlasne(aktor);
   if (!p) return { spelnione: {}, liczby: {} };
-  return { spelnione: { samotny: p.samotny, przeciwnikObok: p.przeciwnikObok, flankujesz: p.flankowaniPrzeciwnicy > 0 },
+  // Obszary o nazwie (WARUNKI_GDY z polem `obszar`): Mgła, Flakon Oddechu, Pył z Czarnej Stali.
+  const nazwy = nazwyObszarowZetonu(zetonAktora(aktor));
+  const obszary = Object.fromEntries(Object.entries(WARUNKI_GDY).filter(([, w]) => w.obszar && !w.cel).map(([k, w]) => [k, nazwy.has(norm(w.obszar))]));
+  // Pary sojuszników obok (Bezpieczna Opoka: darmowe Wzmocnienie za każdych dwóch).
+  const pary = Object.fromEntries(Object.entries(WARUNKI_GDY).filter(([, w]) => w.sojusznicyObok).map(([k, w]) => [k, p.sojusznicyObok >= w.sojusznicyObok]));
+  return { spelnione: { samotny: p.samotny, przeciwnikObok: p.przeciwnikObok, flankujesz: p.flankowaniPrzeciwnicy > 0, ...obszary, ...pary },
     liczby: { sojusznicyObok: p.sojusznicyObok, flankowaniPrzeciwnicy: p.flankowaniPrzeciwnicy } };
 }
 
@@ -198,9 +244,14 @@ export function osaczenieObroncy(aktor) {
   const D = prostokat(moj.document, siatka);
   const { przeciwnicy } = strony(moj);
   const prog = PROG_OSACZENIA + (skrypt(aktor, "nieuchwytny") ? 1 : 0);
-  const o = osaczenie(D, przeciwnicy.map(t => prostokat(t.document, siatka)), siatka, prog);
+  // Kaczątko (tarcza w ręku, skrypt `nieOsaczony`): użytkownik nie może zostać Osaczony.
+  const kaczatko = tarczaNieOsaczona(aktor);
+  if (kaczatko) return { osaczony: false, ile: ileObok(D, przeciwnicy.map(t => prostokat(t.document, siatka)), siatka), prog, zrodlo: kaczatko };
+  // Osamotnienie: przeciwnik w obszarze tej Emanacji nie osacza.
+  const osaczajacy = przeciwnicy.filter(t => !osamotniony(t));
+  const o = osaczenie(D, osaczajacy.map(t => prostokat(t.document, siatka)), siatka, prog);
   if (o.osaczony) return { ...o, prog, zrodlo: "" };
-  for (const p of przeciwnicy) {
+  for (const p of osaczajacy) {
     const P = prostokat(p.document, siatka);
     if (!sasiaduja(P, D, siatka)) continue;
     const zFlanki = skrypt(p.actor, "osaczenieZFlanki");
@@ -292,4 +343,98 @@ export function zetonyWokol(aktor) {
   if (!siatka || !moj) return null;
   return { siatka, A: prostokat(moj.document, siatka),
     zetony: zetonySceny([moj]).filter(przytomny).map(t => ({ token: t.document.uuid, nazwa: t.name, P: prostokat(t.document, siatka) })) };
+}
+
+/** Nazwa tarczy w ręku postaci, której użytkownik nie może zostać Osaczony (skrypt `nieOsaczony`, Kaczątko); "" bez niej. */
+export function tarczaNieOsaczona(aktor) {
+  const t = (aktor?.items ?? []).find(i => i.type === "tarcza" && i.system?.uzywana && i.system?.skrypt === "nieOsaczony");
+  return t?.name ?? "";
+}
+
+/**
+ * Stróże obok obrońcy (cecha Stróż, Brzeżyk Stróżujący, skrypt `stroz`): sojusznicze żetony na sąsiednich polach
+ * z tym skryptem; każdy daje 1 kość Obrony. null bez żetonu obrońcy na bieżącej scenie.
+ * @returns {null|{nazwa: string, zrodlo: string}[]}
+ */
+export function strozeObok(aktor) {
+  const siatka = siatkaSceny();
+  const moj = zetonAktora(aktor);
+  if (!siatka || !moj) return null;
+  const D = prostokat(moj.document, siatka);
+  return strony(moj).sojusznicy.filter(t => sasiaduja(prostokat(t.document, siatka), D, siatka))
+    .flatMap(t => { const s = skrypt(t.actor, "stroz"); return s ? [{ nazwa: t.name, zrodlo: s.zrodlo }] : []; });
+}
+
+/**
+ * Postacie i obszary, które zasłaniają atak dystansowy na cel (podręcznik, „Zasłonięcie”): żetony na linii strzału
+ * między atakującym a celem (rules/polozenie.mjs → naLiniiMiedzy) i obszar Pyłu Węgielnego, w którym stoi cel.
+ * null bez żetonów na bieżącej scenie.
+ * @returns {null|{postacie: string[], pyl: boolean, dym: boolean, dymAtakujacy: boolean}}  `dym`: cel w Zasłonie Dymnej,
+ *   `dymAtakujacy`: atakujący w niej stoi
+ */
+export function zaslonieciaCelu(aktor, cel) {
+  const siatka = siatkaSceny();
+  const moj = zetonAktora(aktor);
+  const jego = cel?.token ? fromUuidSync(cel.token, { strict: false })?.object : null;
+  if (!siatka || !moj || !jego || jego.scene !== canvas.scene) return null;
+  const A = prostokat(moj.document, siatka), C = prostokat(jego.document, siatka);
+  const inne = zetonySceny([moj, jego]).filter(przytomny).map(t => ({ ...prostokat(t.document, siatka), nazwa: t.name }));
+  const nazwyCelu = nazwyObszarowZetonu(jego);
+  return { postacie: naLiniiMiedzy(A, C, inne).map(t => t.nazwa), pyl: nazwyCelu.has(norm("Pył Węgielny")),
+    dym: nazwyCelu.has(norm("Zasłona Dymna")), dymAtakujacy: wObszarzeONazwie(moj, "Zasłona Dymna") };
+}
+
+/**
+ * Inne żetony w stożku od postaci w stronę celu (Garłacz, Kosa; rules/polozenie.mjs → wStozku) albo na linii strzału do
+ * celu (Błyskawica). null bez żetonów na bieżącej scenie.
+ * @param {"stozek"|"linia"} ksztalt
+ * @returns {null|{token: string, nazwa: string}[]}
+ */
+export function zetonyWKsztalcie(aktor, cel, ksztalt, metry) {
+  const siatka = siatkaSceny();
+  const moj = zetonAktora(aktor);
+  const jego = cel?.token ? fromUuidSync(cel.token, { strict: false })?.object : null;
+  if (!siatka || !moj || !jego || jego.scene !== canvas.scene) return null;
+  const A = prostokat(moj.document, siatka), C = prostokat(jego.document, siatka);
+  const inne = zetonySceny([moj, jego]).filter(przytomny).map(t => ({ ...prostokat(t.document, siatka), token: t.document.uuid, nazwa: t.name }));
+  const w = ksztalt === "linia" ? naLiniiMiedzy(A, C, inne) : inne.filter(t => wStozku(A, C, t, metry, siatka));
+  return w.map(t => ({ token: t.token, nazwa: t.nazwa }));
+}
+
+/**
+ * Nazwy żetonów stojących na linii między dwoma żetonami (Szeroki Zamach: między celami nie może stać inna postać);
+ * null bez obu żetonów na bieżącej scenie.
+ */
+export function miedzyZetonami(tokenA, tokenB) {
+  const siatka = siatkaSceny();
+  const a = tokenA ? fromUuidSync(tokenA, { strict: false })?.object : null;
+  const b = tokenB ? fromUuidSync(tokenB, { strict: false })?.object : null;
+  if (!siatka || !a || !b || a.scene !== canvas.scene || b.scene !== canvas.scene) return null;
+  const inne = zetonySceny([a, b]).filter(przytomny).map(t => ({ ...prostokat(t.document, siatka), nazwa: t.name }));
+  return naLiniiMiedzy(prostokat(a.document, siatka), prostokat(b.document, siatka), inne).map(t => t.nazwa);
+}
+
+/** Nazwy żetonów (bez postaci) stojących obok żetonu celu (Potężny Zamach: obrażenia dla wszystkich wokół celu); null bez mapy. */
+export function obokZetonu(aktor, tokenUuid) {
+  const siatka = siatkaSceny();
+  const moj = zetonAktora(aktor);
+  const jego = tokenUuid ? fromUuidSync(tokenUuid, { strict: false })?.object : null;
+  if (!siatka || !jego || jego.scene !== canvas.scene) return null;
+  const C = prostokat(jego.document, siatka);
+  return zetonySceny([jego, ...(moj ? [moj] : [])]).filter(przytomny).filter(t => sasiaduja(prostokat(t.document, siatka), C, siatka)).map(t => t.name);
+}
+
+/**
+ * Postacie pod Zaklęciem Umysłu rzucającego (Smycz, Niewinność): żetony na scenie żetonu rzucającego z efektem
+ * czasowym, którego źródło to „<rzucający>: <zaklęcie>”, a to zaklęcie na karcie rzucającego ma rodzaj „umyslu”.
+ * @param {Actor} rzucajacy
+ * @param {TokenDocument} zeton  żeton rzucającego (dokument)
+ * @returns {TokenDocument[]}
+ */
+export function podZaklecieUmyslu(rzucajacy, zeton) {
+  if (!rzucajacy || !zeton?.parent) return [];
+  const umyslu = new Set(rzucajacy.items.filter(i => i.system?.rodzajZaklecia === "umyslu").map(i => `${rzucajacy.name}: ${i.name}`));
+  if (!umyslu.size) return [];
+  return [...zeton.parent.tokens].filter(t => t.id !== zeton.id && t.actor
+    && t.actor.items.some(i => i.type === "efekt" && i.system?.aktywna !== false && umyslu.has(i.system?.zrodlo)));
 }

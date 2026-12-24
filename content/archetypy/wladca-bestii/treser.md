@@ -47,6 +47,9 @@ czasowy:
         wartosc: -1
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 8 – Kontrola: po Przygotowaniu ruch przeciwnika w zasięgu towarzysza przypomina w czacie o Okazji!.
+  - skrypt: kontrola
+    odPoziomu: 8
   # Poziom 7 – Odsłonienie: atak towarzysza z flanki daje na karcie ataku przycisk „Nałóż” z efektem tego poziomu.
   - skrypt: odslonienieTowarzysza
     odPoziomu: 7
@@ -105,13 +108,13 @@ Gdy twój Zwierzęcy Towarzysz atakuje z flanki (Pełnej bądź Półflanki), je
 
 Po użyciu Przygotowania możesz użyć Okazji! zawsze, gdy przeciwnik porusza się po polach w zasięgu ataku twojego Zwierzęcego Towarzysza.
 
-*W Foundry: użyj przycisku „Okazja!”. Warunków system nie sprawdza.*
+*W Foundry: gdy po twoim Przygotowaniu przeciwnik przesunie żeton w zasięgu ataku twojego Zwierzęcego Towarzysza, czat przypomina, że możesz użyć Okazji!. Użyj przycisku „Okazja!”. Działa z żetonami na mapie (siatka kwadratowa albo bez siatki; na heksach nie).*
 
 ## Poziom 9 – Trening Towarzysza
 
 Jeśli Atak Okazyjny przeciwnika nie trafi twojego Zwierzęcego Towarzysza, każda sąsiadująca z nim postać może wykonać przeciw niemu Atak Okazyjny.
 
-*W Foundry: gdy Atak Okazyjny przeciwnika chybi twojego Zwierzęcego Towarzysza, karta ataku ma przycisk „Atak Okazyjny” z imieniem atakującego. Przycisk widzą wszyscy gracze: kliknij go, mając zaznaczony swój żeton (albo bez zaznaczenia, wtedy działa twoja postać), a otworzy się okno Ataku Okazyjnego na tego przeciwnika, które zużywa Reakcję. Tego, kto stoi obok towarzysza, system nie sprawdza.*
+*W Foundry: gdy Atak Okazyjny przeciwnika chybi twojego Zwierzęcego Towarzysza, karta ataku ma przycisk „Atak Okazyjny” z imieniem atakującego. Przycisk widzą wszyscy gracze: kliknij go, mając zaznaczony swój żeton (albo bez zaznaczenia, wtedy działa twoja postać), a otworzy się okno Ataku Okazyjnego na tego przeciwnika, które zużywa Reakcję. Gdy twój żeton nie stoi obok towarzysza, system ostrzega, ale nie blokuje.*
 
 ## Poziom 10 – Rozproszenie
 

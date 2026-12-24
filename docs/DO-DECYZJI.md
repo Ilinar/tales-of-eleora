@@ -1126,3 +1126,136 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Zostały opisem**: Harcownik, Zasłona za towarzyszem (system nie zna jeźdźca; zapis jeźdźca to osobna funkcja
   wierzchowców) oraz Trening Towarzysza i Wspólny Trening (atrybuty towarzysza wpisuje się raz przy awansie, a karta
   towarzysza jest zapisem wyboru). Inne możliwości: pole jeźdźca na karcie wierzchowca, lista podniesionych atrybutów.
+
+## Liczenie: limity rozwoju
+
+- **Limit z poziomu atrybutu przy „Podnieś”** (Trening Bojowy, Wzrost Mocy i inne darmowe poziomy): umiejętność może
+  mieć najwyżej 2 × poziom swojego atrybutu. Gdy podniesienie przekroczy limit, przycisk ma znak ostrzeżenia, opcja
+  w oknie wyboru ma dopisek „ponad limit z atrybutu”, a po kliknięciu karta ostrzega, ale poziom podnosi. Inne
+  możliwości: wyłączony przycisk albo pytanie przed podniesieniem. Zmiana: `limitDarmowego` w `module/rules/rozwoj.mjs`,
+  `#darmowePrzy` w `module/apps/arkusz-postaci.mjs`.
+- **Trening a wolne PD**: okno Treningu pisze przy poziomie, ile PD brakuje, a karta w czacie po teście porównuje wolne
+  PD z ceną poziomu po zniżce z zebranych sukcesów (także tego treningu). Wolne PD system bierze z chwili otwarcia
+  okna. Trening można zacząć bez PD. Karta sprzed tej zmiany pokazuje dawne przypomnienie. Inne możliwości: sprawdzać
+  przy wydaniu PD, blokować trening bez PD. Zmiana: `pdNaPoziom`, `celeTreningu` w `module/rules/trening.mjs`,
+  `kontekstTreningu` w `module/czat/karty.mjs`.
+
+## Liczenie: formuły i emocje
+
+- **Jedno Słowo Żywiołów w formule bez atutu**: strona nie mówi tego wprost, wynika to z opisu Mieszania Żywiołów („dwa
+  słowa Żywiołów podczas jednej Formuły”). Okno ostrzega przy drugim słowie bez atutu i przy trzecim z atutem. Inna
+  możliwość: bez limitu bez atutu. Zmiana: `MAGIA.arkana.slowaZywiolow` i `slowaZywiolowMieszanie` w `module/config.mjs`.
+- **Intencja Żywiołu**: Słowo Żywiołu zajmuje miejsce Intencji tylko wtedy, gdy następne miejsce formuły to zwykła
+  Intencja (bez stałego słowa, jak Przemiana). Inaczej zostaje Wolnym Słowem. Inna możliwość: pytać gracza
+  przy każdym Słowie Żywiołu, czy ma być Intencją. Zmiana: `ocenSlowo` w
+  `module/rules/arkana.mjs`.
+- **Poza Granice**: liczy się dla każdego słowa osobno, z Wzmocnień tego słowa, i zmienia tylko Trudność w oknie (gdy
+  Trudność słowa wynika z Poziomu, także podstawę). Słowa Na Kogoś nie mają Trudności, więc tam nic się nie zmienia.
+  Inne możliwości: suma Wzmocnień całej formuły, niższy Poziom także dla zdolności zależnych od Poziomu. Zmiana:
+  `poziomPozaGranicami` i `trudnoscZaklecia` w `module/rules/magia.mjs`, `MAGIA.arkana.pozaGranice`.
+- **Pewny Chwyt**: cel Słowa Na Kogoś, który kliknie obronę na karcie, broni się jak Zaskoczony (bez Uniku i Parowania),
+  ale nie dostaje stanu Zaskoczenie. Inna możliwość: nakładać stan na czas testu. Zmiana: `inkantujSlowo` w
+  `module/walka/arkana.mjs` (`zZaskoczenia` na karcie), `bronSieWSporze` w `module/walka/spor.mjs`.
+- **Kontrczarowanie**: kara trwa do końca bieżącej tury (tury inkantującego przeciwnika) i działa w każdym jego teście
+  Magii w tej turze. Działa w oknie, które przeciwnik otworzy po „Nałóż”, więc kontrczarujący rzuca przed nim. Własny
+  Język: 1 kość kary za 2 sukcesy; Trudność rozpoznania (+2) zostaje opisem. Inne możliwości: kara tylko na jeden
+  test, odjęcie kości już po rzucie przeciwnika. Zmiana: `kontrczarowanie` w `module/walka/zdolnosci.mjs`, `czasowy`
+  w `content/atuty/kontrczarowanie.md`, `MAGIA.arkana.wlasnyJezyk`.
+- **Wolna Formuła, Alokacja w to samo miejsce**: okno ostrzega przy Alokacji na cel, który formuła trafiła w tej
+  turze. Alokacji w puste miejsce bez celu i w różnych turach system nie porównuje. Inna możliwość: zapisywać pola
+  Alokacji na mapie. Zmiana: `uwagiSlowa` w `module/walka/zdarzenia-magii.mjs`.
+- **Formuła Mokoszy, ta sama Intencja na celu w turze**: każda Projekcja to nowe trafienie celów Intencją, więc okno
+  ostrzega przy Projekcji, gdy wskazany cel formuła trafiła już w tej turze (pole `celRazNaTure: projekcja`). Zmiana:
+  `uwagiSlowa`, `ostatnieSlowa` w `module/walka/zdarzenia-magii.mjs`.
+- **Wykluczenie**: ostrzeżenie przy Skupieniu Mocy, gdy przeciwna emocja ma już Moc; system nie zdejmuje Mocy i nie
+  sprawdza Emanacji złożonych. Zmiana: `przeciwnaSkupiona` w `module/rules/emocje.mjs`.
+- **Żywa Woda**: kość za każde Przesycenie idzie przez nowe pole Emanacji `razyZ: przesycenia`; Wzmocnienia (dłuższy
+  czas, Trudność Wyzwolenia) nadal pilnuje MG. Zmiana: `wyladowanieMocy` w `module/walka/emocje.mjs`.
+- **Pięść Bryzara została opisem**: słowa Własna Dłoń nie ma w kompendium (strona oznacza je do usunięcia), więc nie
+  wiadomo, z jakiego atrybutu liczyć pulę Uderzenia. Inna możliwość: pole z atrybutem do wyboru w oknie.
+
+## Liczenie: położenie
+
+- **Szarża liczona z metrów całej drogi w turze**: Z główki i Rogi (Baran) uznają Szarżę, gdy żeton przebył w tej turze
+  co najmniej 5 m (strona zasad; `docs/ZASADY-NOTATKI.md` podaje jeszcze 4 m). Linii prostej, ostatniego odcinka
+  i tego, czy cel stoi obok, system nie sprawdza. Inna możliwość: liczyć tylko ostatni prosty odcinek drogi. Zmiana:
+  `SZARZA_METRY` i `poSzarzy` w `module/rules/polozenie.mjs`.
+- **Szkoła Dzika liczy wszystkie metry tury**, nie tylko Szarży (licznik `metryTura`); gracz poprawia liczbę w oknie.
+  Zmiana: `zaKazde` w `content/atuty/szkoly-fechtunku/szkola-dzika.md`.
+- **„Przeszkoda” z mapy tylko od postaci i Pyłu Węgielnego**: okno ataku dystansowego zaznacza ją, gdy na linii strzału
+  stoi żeton albo cel stoi w Pyle Węgielnym. Terenu (ściany, drzewa) system nie zna. Zmiana: `wierszeZaslony`
+  w `module/walka/atak.mjs`.
+- **Zasłona Dymna**: −3 kości zaznaczone, gdy cel stoi w obszarze; strzał przez dym do postaci za nim nie jest sprawdzany.
+- **Stożek Kosy i Garłacza**: 90° od atakującego w stronę pierwszego celu; Kosa ma długość zasięgu broni, Garłacz 2 m
+  (pole `metryKsztaltu`). Dłuższy stożek Garłacza z sukcesów ocenia gracz. Zmiana: `wStozku` w `module/rules/polozenie.mjs`.
+- **Walnięcie Kolbą** rozpoznawane po nazwie pozycji listy akcji (`KOLBA` w `module/walka/atak.mjs`): okno ostrzega,
+  gdy cel nie stoi obok, zamiast ostrzegać o ataku dystansowym na cel obok.
+- **Lęk przed rodzajem broni i typem Bestii**: wybór z nawiasu w nazwie atutu porównywany z nazwą broni, rodzajem broni
+  albo typem i nazwą Bestii po pierwszych literach słów („topory” pasuje do „Topór”). Zmiana: `pasujeWybor`
+  w `module/rules/polozenie.mjs`.
+- **Trening Towarzysza i Kontratak** mają osobne przyciski na karcie ataku, bo tylko przycisk Treningu sprawdza, czy
+  klikający stoi obok towarzysza.
+
+## Liczenie: atrybuty z efektu
+
+- **Efekt podnosi poziom atrybutu, nie dodaje kości**: błogosławieństwa, maści i mikstury mają w polu „czasowy” rodzaj
+  `poziomAtrybutu` zamiast `pula`, więc karta przelicza pule, Unik, Udźwig i resztę wartości z atrybutu, a po końcu
+  efektu wszystko wraca. Zmiana: pliki w `content/` (pole `czasowy.efekty`).
+- **Zdrowie i Zatrucie rosną z Krzepą z efektu**: Zdrowie maksymalne i tor Zatrucia liczą się z Krzepy razem
+  z poziomami z atutów i efektów (bez Moda, jak dotąd). Pot Jaryły (+2 Krzepy) przy Krzepie 2 podnosi Zdrowie o 12;
+  po końcu efektu maksimum spada, a otrzymane obrażenia zostają. Inna możliwość: Zdrowie tylko z wartości Krzepy, bez
+  efektów. Zmiana: `krzepa` w `policzPochodne`, `module/rules/pochodne.mjs`.
+- **Atrybut wybiera klikający „Nałóż”**: cel `wybrany`, `wybranyFizyczny` i `fizyczneLiczby` (config.WYBORY_ATRYBUTU)
+  otwierają okienko przed nałożeniem. Przy „Nałóż na zaznaczone” okienko pyta raz dla wszystkich celów. Samo nakładanie
+  (ustawienie świata) i obszar takiego efektu nie nakładają, przycisk czeka na kliknięcie. Inna możliwość: wybór
+  zapisany przy rzucie. Zmiana: `wyborPrzyNalozeniu` i `zWyborem` w `module/walka/efekty-czasowe.mjs`.
+- **Kształt Bestii zastępuje wartość atrybutu** (`atrybutRowny`), a poziomy z atutów i innych efektów (Olbrzym,
+  błogosławieństwa) dochodzą do liczby bestii. Zdrowie zostaje z własnej Krzepy („Życie nie ulega zmianie”). 0 w okienku
+  zostawia własny atrybut. Inna możliwość: liczba bestii bez żadnych premii. Zmiana: `atrybutyRowne`
+  w `module/rules/atuty.mjs`, `policzPochodne` w `module/rules/pochodne.mjs`.
+- **„Do końca zaklęcia” trzyma się Inkantacji rzucającego** (pole `trwaDo: zaklecie`): efekt znika przy końcu albo
+  zerwaniu zaklęcia tego, kto go nałożył. W Arkanach zaklęcie trwa tylko w formule bez zamknięcia po jednym słowie
+  (Formuła Welesa do słowa Zamknięcia); gdy w chwili kliknięcia zaklęcie już się skończyło, efekt dostaje zwykłe tury
+  z pola „tury” (u Gwałtownego Wzrostu i Kształtu Bestii 0, czyli bez limitu). Zmiana: `trwanieEfektu`
+  w `module/rules/efekty-rodzaje.mjs`, `koniecEfektowZaklecia` w `module/walka/efekty-czasowe.mjs`.
+- **Pomazaniec Boży i Nieustająca Łaska to skrypty** (`pomazaniecBozy`, `nieustajacaLaska`): Łaska na sobie w walce
+  trwa do usunięcia walki z trackera, a Łaska w czasie Litanii do jej końca. Poza walką i bez Litanii Łaska trwa zwykłą
+  rundę. Zmiana: `przedluzenie` w `SKRYPTY_ATUTOW`, `module/config.mjs`.
+- **Wzmocniona Przemiany i Zerwanie Barier rozdzielają poziomy w okienku**: przy Wzmocnionej Przemianie gracz wpisuje
+  w „Ile razy” liczbę Wzmocnień Przemiany, a w okienku rozkłada je na Siłę, Zręczność i Krzepę; system nie sprawdza, czy
+  suma się zgadza. Zerwanie Barier trwa do końca tury rzucającego. Zmiana: pliki treści.
+- **Dominacja ciała bez czasu**: strona nie podaje czasu działania, więc efekt nie ma limitu tur; Przesycenia gracz
+  dopisuje sam. Zmiana: `content/dzika-magia/entuzjazm/dominacja-ciala.md`.
+- **Spadek Siły po Maści z Jarygwy** zostaje ręczny: system nie nakłada drugiego efektu po końcu pierwszego.
+
+## Liczenie: leczenie i zdejmowanie stanu
+
+- **Nowe rodzaje leczenia** w polu `czasowy.obrazenia` (config.LECZENIA): `leczenieOgluszajacych` (magiczne, tylko
+  obrażenia Obuchowe), `leczenieZwykle` i `leczenieZwykleOgluszajacych` (alchemia, bez limitu Magicznego Leczenia),
+  `odtrucie` (mniej Zatrucia). Zmiana: `LECZENIA` w `module/config.mjs`, `zastosujLeczenie`
+  w `module/rules/efekty-rodzaje.mjs`.
+- **Mikstura Lecząca i Ożywiająca to nie Magiczne Leczenie**: leczą bez limitu Zdrowia maksymalnego, bo alchemia nie
+  jest magią. Inna możliwość: liczyć je do Magicznego Leczenia (wtedy typ `leczenie` i `leczenieOgluszajacych`).
+  Zmiana: pole `czasowy.obrazenia` w plikach mikstur.
+- **Zdejmowanie stanu z przycisku** (pole `czasowy.zdejmij`): poziom 0 zdejmuje cały stan ze wszystkich źródeł, liczba
+  zdejmuje tyle poziomów (Krwawienie od tych, które skończą się najwcześniej). Prawy klik na napisie „Nałożono”
+  przywraca zdjęte stany, Krwawienia i efekty. Zmiana: `planZdejmowania` w `module/rules/efekty-rodzaje.mjs`,
+  `zdjeteStany` i `odwrocenie` w `module/rules/cofanie.mjs`.
+- **„Negatywna Przypadłość” to każdy stan poza Inspiracją** (config.STANY_POZYTYWNE). Inna możliwość: krótsza lista
+  stanów negatywnych od autora. Zmiana: `STANY_POZYTYWNE` w `module/config.mjs`.
+- **Wybrana Przypadłość znika w całości**, nie o jeden poziom (Oczyszczający Płomieniu, Litania Niepokalanego Blasku).
+  Inna możliwość: zdjąć jeden poziom. Zmiana: `planZdejmowania` w `module/rules/efekty-rodzaje.mjs`.
+- **Napar ze Słonego Czystka zdejmuje efekty mikstur**, czyli efekty na karcie nałożone z receptury rodzaju „mikstura”;
+  maści i oliwy zostają. Zmniejszenie o 3 poza walką (akcja Okna) gracz dolicza sam. Zmiana: `ZDEJMOWANIE`
+  w `module/config.mjs`.
+- **Nadzieja Żaka** zdejmuje Zmęczenie, ale nowego jeszcze nie blokuje: to rodzaj efektu z partii 4.3 (odporność).
+- **Kara z Napoju z Zakrzypu bez czasu**: strona nie podaje, jak długo trwa, więc efekt nie ma limitu tur. Kara obejmuje
+  dziesięć umiejętności z Siły, Zręczności i Krzepy, także ataki bronią. Zmiana: plik mikstury.
+- **Oczyszczający Podmuch powtarza się kliknięciem**: „Nałóż” działa wiele razy, a powtórkę na początku tury
+  rzucającego klika gracz. Pył i palące się pola usuwa z mapy sam. Inna możliwość: karta na początku tury, jak przy
+  Wezwaniach Kapłana. Zmiana: `wielokrotny` w pliku Emanacji.
+- **Oliwa znika razem z Podpaleniem** (pole `trwaZeStanem`): cały efekt Oliwy, także Rozproszenie, Rozkojarzenie,
+  Osłabienie i kara z Sennika, znika, gdy Podpalenie z tego efektu spadnie do 0 (gaszenie, zdjęcie ikony, Woda).
+  Zmiana: `konczySieZeStanem` w `module/rules/efekty-rodzaje.mjs`, `#zmienStanEfektu` w `module/documents/actor.mjs`.
+- **Litania Przynoszącego Zmianę została opisem**: które obszary czarów i alchemii leżą w zasięgu Doksologii,
+  rozstrzyga gracz i usuwa je z mapy sam. Inna możliwość: przycisk, który usuwa wszystkie obszary w zasięgu Inwokacji.

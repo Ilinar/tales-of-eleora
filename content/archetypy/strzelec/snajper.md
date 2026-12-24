@@ -90,7 +90,7 @@ Gdy twój atak Powala przeciwnika, możesz natychmiast wykonać akcję Przełado
 
 Gdy twój Atak Dystansowy nie jest w żaden sposób Zasłonięty, możesz zadać połowę obrażeń następnej postaci na linii strzału – jeśli znajduje się nie dalej niż 2 metry od pierwszego trafionego.
 
-*W Foundry: najpierw wskaż główny cel, potem postać za nim na linii strzału. Ta postać się nie broni: kliknij przy niej „Na linii strzału”, a gdy główny cel odpowie na atak i zostanie trafiony, karta pokaże połowę (w dół) jego obrażeń przed Pancerzem, zmniejszoną przez Pancerz tej postaci. Działa tylko z mapą: system sprawdza, czy postać stoi na linii za głównym celem i nie dalej niż 2 metry od niego. Tego, czy atak nie jest Zasłonięty, system nie sprawdza.*
+*W Foundry: najpierw wskaż główny cel, potem postać za nim na linii strzału. Ta postać się nie broni: kliknij przy niej „Na linii strzału”, a gdy główny cel odpowie na atak i zostanie trafiony, karta pokaże połowę (w dół) jego obrażeń przed Pancerzem, zmniejszoną przez Pancerz tej postaci. Działa tylko z mapą: system sprawdza, czy postać stoi na linii za głównym celem i nie dalej niż 2 metry od niego, a okno ataku ostrzega, gdy na linii strzału stoi ktoś albo cel stoi w Pyle Węgielnym (atak Zasłonięty).*
 
 ## Poziom 9 – Snajperska Precyzja
 

@@ -20,6 +20,7 @@ import { kluczDzialania } from "../rules/zdarzenia-akcji.mjs";
 import { dodajSprawce } from "../rules/sprawcy.mjs";
 import { zapisZmian, odwrocenie, cofnijCelowanie, opisCofniecia } from "../rules/cofanie.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { konczySieZeStanem } from "../rules/efekty-rodzaje.mjs";
 
 export class EleoraActor extends Actor {
 
@@ -159,11 +160,14 @@ export class EleoraActor extends Actor {
     if (!this.efektStanu("nieprzytomnosc")) await this.#ustawOsobny("nieprzytomnosc", 1);
   }
 
-  /** Zmień poziom stanu w efekcie czasowym. Efekt, w którym nic nie zostało, znika. */
+  /**
+   * Zmień poziom stanu w efekcie czasowym. Efekt, w którym nic nie zostało, znika; efekt z `trwaZeStanem` znika razem
+   * z tym stanem (Oliwa po ugaszeniu Podpalenia).
+   */
   async #zmienStanEfektu(item, id, poziom) {
     if (!item) return;
     const stany = zmienListeStanow(item.system.toObject().stany, id, poziom);
-    if (!stany.length && !item.system.efekty.length) return item.delete();
+    if ((!stany.length && !item.system.efekty.length) || konczySieZeStanem(item.system, id, poziom)) return item.delete();
     return item.update({ "system.stany": stany });
   }
 
@@ -418,7 +422,8 @@ export class EleoraActor extends Actor {
     return {
       max: z.max ?? 0,
       fizyczne: z.fizyczne ?? 0, obuchowe: z.obuchowe ?? 0, zatrucie: this.system.zatrucie?.wartosc ?? 0, magia: z.magia ?? 0,
-      osobne, zmeczenie: this.stany.zmeczenie ?? 0, krwawienia: this.krwawienia.map(k => k.id), efekty,
+      osobne, zmeczenie: this.stany.zmeczenie ?? 0, krwawienia: this.krwawienia.map(k => k.id),
+      krwawieniaDane: Object.fromEntries(this.krwawienia.map(k => [k.id, { poziom: k.poziom, tury: k.tury }])), efekty,
       umierajacy: !!this.umierajacy, krwawienieUmierania: this.umierajacy?.krwawienie ?? null,
       martwy: !!this.statuses?.has("martwy"),
       pamiec: pamiec === undefined || pamiec === null ? null : String(pamiec)
@@ -427,12 +432,13 @@ export class EleoraActor extends Actor {
 
   /**
    * Wykonaj `fn` i zwróć zapis zmian tej postaci (rules/cofanie.mjs → zapisZmian) razem z wynikiem `fn`.
+   * `zdjecie`: `fn` może zdejmować stany, więc zapis pamięta też, co zdjęto (cofnięcie przywraca).
    * @returns {Promise<{zmiany: object, wynik: any}>}
    */
-  async zapiszZmiany(fn) {
+  async zapiszZmiany(fn, { zdjecie = false } = {}) {
     const przed = this.migawka();
     const wynik = await fn();
-    return { zmiany: zapisZmian(przed, this.migawka()), wynik };
+    return { zmiany: zapisZmian(przed, this.migawka(), { zdjecie }), wynik };
   }
 
   /**
@@ -473,6 +479,13 @@ export class EleoraActor extends Actor {
     if (krwawienia.length) await krok("krwawienie", () => this.deleteEmbeddedDocuments("ActiveEffect", krwawienia));
     if (o.usunEfekty.length) await krok("efekty", () => this.deleteEmbeddedDocuments("Item", o.usunEfekty));
     if (o.przywrocEfekty.length) await krok("efekty", () => this.createEmbeddedDocuments("Item", o.przywrocEfekty, { keepId: true }));
+    // Zdjęte kliknięciem (efekt z polem „zdejmij”): efekty dostają stany sprzed kliknięcia, Krwawienia wracają.
+    const zmienEfekty = o.zmienEfekty.filter(e => this.items.has(e.id)).map(e => ({ _id: e.id, "system.stany": e.stany }));
+    if (zmienEfekty.length) await krok("efekty", () => this.updateEmbeddedDocuments("Item", zmienEfekty));
+    for (const k of o.przywrocKrwawienia) {
+      await krok("krwawienie", () => (k.id && this.effects.has(k.id) ? this.zmienKrwawienie(k.id, { poziom: k.poziom, tury: k.tury })
+        : this.nalozKrwawienie({ poziom: k.poziom, tury: k.tury, bezAtutow: true })));
+    }
     if (o.zdejmijMartwy) await krok("martwy", () => this.toggleStatusEffect("martwy", { active: false }));
     return { o, opis: opisCofniecia(o, obecna, zapis, { celowanie }), bledy };
   }

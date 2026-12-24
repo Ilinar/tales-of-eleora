@@ -26,7 +26,7 @@ import { opisaneCechy } from "../czat/karty.mjs";
 import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
 import { zapiszAnalize } from "../walka/znaczniki.mjs";
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
-import { poziomyTypu, stanPoziomu, maZdolnosc, darmowePoziomy, efektyDarmowegoPoziomu, podniesDarmowy, cofnijDarmowy } from "../rules/rozwoj.mjs";
+import { poziomyTypu, stanPoziomu, maZdolnosc, darmowePoziomy, efektyDarmowegoPoziomu, podniesDarmowy, cofnijDarmowy, limitDarmowego } from "../rules/rozwoj.mjs";
 import { moznaNalozyc, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { daneNakladania, opisEfektow, opisStanow, opisCzasuEfektu } from "../walka/efekty-czasowe.mjs";
 import { KreatorPostaci } from "./kreator-postaci.mjs";
@@ -452,11 +452,18 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** Darmowe poziomy umiejętności przy zdolności (Trening Bojowy, Wzrost Mocy): przycisk „Podnieś” albo wybrana umiejętność. */
   #darmowePrzy(zdolnosc) {
     const nazwa = k => game.i18n.localize(UMIEJETNOSCI[k]?.etykieta ?? k);
-    return darmowePoziomy(zdolnosc.system).filter(d => d.opcje.length).map(d => ({ nr: d.nr, poziom: d.poziom,
-      podpis: d.poziom ? game.i18n.format("EL.Rozwoj.podniesiona", { umiejetnosc: nazwa(d.umiejetnosc), poziom: d.poziom }) : "",
-      // Przy jednej umiejętności (Kawalerzysta: dwa przyciski) jej nazwa stoi na przycisku.
-      etykieta: d.opcje.length === 1 ? `${game.i18n.localize("EL.Rozwoj.podnies")}: ${nazwa(d.opcje[0])}` : game.i18n.localize("EL.Rozwoj.podnies"),
-      opis: d.opcje.map(nazwa).join(", ") }));
+    const s = this.document.system;
+    return darmowePoziomy(zdolnosc.system).filter(d => d.opcje.length).map(d => {
+      // Limit z poziomu atrybutu: przycisk dostaje ikonę ostrzeżenia, a podpowiedź mówi, która umiejętność go przekroczy.
+      const ponad = d.poziom ? [] : d.opcje.map(k => ({ k, ...limitDarmowego(k, s.umiejetnosci[k]?.poziom, s.atrybuty) })).filter(x => x.ponad)
+        .map(x => game.i18n.format("EL.Rozwoj.ponadLimit", { umiejetnosc: nazwa(x.k), poziom: x.poziom, limit: x.limit }));
+      return { nr: d.nr, poziom: d.poziom,
+        podpis: d.poziom ? game.i18n.format("EL.Rozwoj.podniesiona", { umiejetnosc: nazwa(d.umiejetnosc), poziom: d.poziom }) : "",
+        // Przy jednej umiejętności (Kawalerzysta: dwa przyciski) jej nazwa stoi na przycisku.
+        etykieta: d.opcje.length === 1 ? `${game.i18n.localize("EL.Rozwoj.podnies")}: ${nazwa(d.opcje[0])}` : game.i18n.localize("EL.Rozwoj.podnies"),
+        ponadLimit: ponad.length > 0,
+        opis: [d.opcje.map(nazwa).join(", "), ...ponad].join(" ") };
+    });
   }
 
   /** Blok zakładki Archetyp: kolumny poziomów archetypu i typu z oznaczeniem osiągniętych. */
@@ -982,7 +989,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       umiejetnosc = await foundry.applications.api.DialogV2.prompt(oknoDialogu({
         window: { title: `${item.name}: ${game.i18n.localize("EL.Rozwoj.wybierzUmiejetnosc")}` },
         content: `<p>${e(game.i18n.localize("EL.Rozwoj.podniesOpis"))}</p><select name="umiejetnosc">${d.opcje.map(k =>
-          `<option value="${k}">${e(game.i18n.localize(UMIEJETNOSCI[k]?.etykieta ?? k))} (${aktor.system.umiejetnosci[k]?.poziom ?? 0})</option>`).join("")}</select>`,
+          `<option value="${k}">${e(game.i18n.localize(UMIEJETNOSCI[k]?.etykieta ?? k))} (${aktor.system.umiejetnosci[k]?.poziom ?? 0})${
+            limitDarmowego(k, aktor.system.umiejetnosci[k]?.poziom, aktor.system.atrybuty).ponad ? `, ${e(game.i18n.localize("EL.Rozwoj.ponadLimitKrotko"))}` : ""}</option>`).join("")}</select>`,
         ok: { label: game.i18n.localize("EL.Rozwoj.podnies"), callback: (_, przycisk) => przycisk.form.elements.umiejetnosc.value },
         rejectClose: false
       }));
@@ -1000,6 +1008,10 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       // Najpierw zapamiętaj wybór, potem podnieś umiejętność.
       await item.update({ "system.wybor": wynik.wybor });
       await aktor.update({ [`system.umiejetnosci.${umiejetnosc}.poziom`]: wynik.poziom });
+      // Limit z poziomu atrybutu: ostrzeżenie, nie blokada (karta i tak oznaczy umiejętność czerwoną ikoną).
+      const limit = limitDarmowego(umiejetnosc, wynik.poziom - 1, aktor.system.atrybuty);
+      if (limit.ponad) ui.notifications.warn(game.i18n.format("EL.Rozwoj.ponadLimit", {
+        umiejetnosc: game.i18n.localize(UMIEJETNOSCI[umiejetnosc]?.etykieta ?? umiejetnosc), poziom: limit.poziom, limit: limit.limit }));
     } finally {
       ArkuszPostaci.#podnoszone.delete(klucz);
     }

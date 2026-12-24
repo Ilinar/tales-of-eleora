@@ -22,7 +22,7 @@ import { leczenieOdpoczynku, skutekOdpoczynku } from "../rules/odpoczynek.mjs";
 import { zmeczenieKarty, zmeczenieZTempa } from "../rules/podroz.mjs";
 import { rozdzielLeczenie, zarobekPracy, walki, kradziez, dodajDoSakiewki } from "../rules/okno.mjs";
 import { doliczPoZmianie, stanKartyCiaglego } from "../rules/ciagly.mjs";
-import { znizkaTreningu, zebranaZnizka, dopiszZnizke } from "../rules/trening.mjs";
+import { znizkaTreningu, zebranaZnizka, dopiszZnizke, pdNaPoziom } from "../rules/trening.mjs";
 import { FLAGA_TRENINGI } from "../rules/rozwoj.mjs";
 import { wynikiWobecCelu } from "../rules/celowanie.mjs";
 import { opisKoncaStanu, silaPostaci } from "./koniec-stanu.mjs";
@@ -256,7 +256,13 @@ export function kontekstTreningu(karta, ocena = ocenKarte(karta)) {
   else if (!w.udany) linie.push(L("EL.Trening.nieudany"));
   else if (!w.ile) linie.push(F("EL.Trening.pelnyLimit", { ...cel, limit: w.limit }));
   else linie.push(F("EL.Trening.wynik", { ...cel, ile: w.ile, razem: w.razem, limit: w.limit }));
-  if (w.udany || zapisano) linie.push(F("EL.Trening.przypomnienie", cel));
+  // Wolne PD z chwili otwarcia okna (starsze karty ich nie mają: wtedy samo przypomnienie).
+  if (t.wolne === undefined || t.wolne === null) { if (w.udany || zapisano) linie.push(F("EL.Trening.przypomnienie", cel)); }
+  else {
+    const razem = zapisano ? Math.min(w.limit, (Number(t.dotychczas) || 0) + zapisano) : w.razem;
+    const pd = pdNaPoziom({ koszt: t.koszt, zebrane: razem, wolne: t.wolne });
+    linie.push(F(pd.brakuje ? "EL.Trening.brakPd" : "EL.Trening.maPd", { ...cel, ...pd, wolne: Number(t.wolne) || 0 }));
+  }
   return { linie, ile: zapisano ? 0 : w.ile, zapisano };
 }
 
@@ -794,15 +800,23 @@ async function opiekaZKarty({ wiadomosc, cel }, nadawca) {
  * atakujący (`atakujacy`), którego żeton na bieżącej scenie zostaje wskazany; przy `dowolny` (Mistrz Wojny) cel
  * wskazuje gracz klawiszem T.
  */
-async function atakOkazyjnyZKarty(karta, i, przeciw, { szybki = false, kto = "" } = {}) {
+async function atakOkazyjnyZKarty(karta, i, przeciw, { szybki = false, kto = "", zrodlo = "" } = {}) {
   const c = karta.atak?.cele[i];
-  if (!c || !wynikCelu(karta, c)?.okazje?.some(x => x.przeciw === przeciw && (x.kto ?? "") === kto)) return;
+  // Kilka przycisków przeciw temu samemu (Kontratak i Trening Towarzysza): wybór po źródle przycisku.
+  const pasuja = c ? (wynikCelu(karta, c)?.okazje ?? []).filter(x => x.przeciw === przeciw && (x.kto ?? "") === kto) : [];
+  const okazja = pasuja.find(x => zrodlo && x.zrodlo === zrodlo) ?? pasuja[0] ?? null;
+  if (!okazja) return;
   const uuid = przeciw === "cel" ? c.aktor : przeciw === "atakujacy" ? karta.aktor : "";
   const przeciwnik = uuid ? fromUuidSync(uuid, { strict: false }) : null;
   const aktor = kto ? fromUuidSync(kto, { strict: false })
     : canvas?.tokens?.controlled.find(t => t.actor && t.actor.uuid !== uuid)?.actor ?? game.user.character;
   if (!aktor || (uuid && aktor.uuid === uuid)) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.okazyjnyBezPostaci"));
   if (!aktor.isOwner) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakUprawnien"));
+  // Wystawienie, Trening Towarzysza: atakuje ten, kto stoi obok celu karty (z mapy; bez mapy bez ostrzeżenia).
+  if (okazja.obok && c.token) {
+    const { sasiadujaZetony } = await import("../walka/polozenie.mjs");
+    if (sasiadujaZetony(aktor, c.token) === false) ui.notifications.warn(game.i18n.format("EL.Uwaga.okazjaNieObok", { kto: aktor.name, cel: c.nazwa ?? "" }));
+  }
   if (przeciwnik) {
     const zeton = (przeciw === "cel" ? fromUuidSync(c.token ?? "", { strict: false })?.object : null)
       ?? przeciwnik.getActiveTokens?.(true).find(t => t.scene === canvas?.scene);
@@ -1032,7 +1046,7 @@ async function obsluzAkcje(message, d, ev) {
       const { przekierujAtak } = await import("../walka/atak.mjs");
       return przekierujAtak(message, Number(d.cel));
     }
-    case "okazyjny": return atakOkazyjnyZKarty(karta, Number(d.cel), d.przeciw, { szybki: ev.shiftKey, kto: d.kto ?? "" });
+    case "okazyjny": return atakOkazyjnyZKarty(karta, Number(d.cel), d.przeciw, { szybki: ev.shiftKey, kto: d.kto ?? "", zrodlo: d.zrodlo ?? "" });
     case "celowanie": {
       // Rozpoznanie Gruntu: atakujący dostaje Celowanie +1 na trafionym przeciwniku.
       const c = karta.atak?.cele[Number(d.cel)];

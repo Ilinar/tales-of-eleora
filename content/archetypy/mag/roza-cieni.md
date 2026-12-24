@@ -19,6 +19,12 @@ czasowy:
         nieuniknione: true
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 7 – Smycz: początek tury obok postaci pod twoim Zaklęciem Umysłu liczy się jak Przygotowanie.
+  - skrypt: smycz
+    odPoziomu: 7
+  # Poziom 8 – Niewinność: okno ataku na ciebie ostrzega, gdy stoisz obok postaci pod twoim Zaklęciem Umysłu.
+  - skrypt: niewinnosc
+    odPoziomu: 8
   # Poziom 1 – Ukryta Inkantacja: po akcji Ukrycie w tej turze Inkantacja nie prowokuje Ataku Okazyjnego.
   - skrypt: ukrytaInkantacja
     odPoziomu: 1
@@ -71,13 +77,13 @@ Gdy postać próbuje się Wyzwolić spod twoich Zaklęć Umysłu, możesz zadać
 
 Gdy rozpoczynasz turę na polu sąsiadującym z postacią pod wpływem twojego Zaklęcia Umysłu, jesteś traktowana tak, jakbyś wykonała akcję Przygotowania.
 
-*W Foundry: system tego nie liczy. Zdolności „po Przygotowaniu” stosuj wtedy tak, jakbyś je wykonała.*
+*W Foundry: gdy zaczynasz turę obok postaci, na której trwa efekt twojego Zaklęcia Umysłu, system zapisuje Przygotowanie w tej turze i pisze o tym w czacie. Zdolności „po Przygotowaniu” działają wtedy same. Działa z żetonami na mapie (siatka kwadratowa albo bez siatki; na heksach nie).*
 
 ## Poziom 8 – Niewinność
 
 Gdy sąsiadujesz z postacią pod wpływem twojego Zaklęcia Umysłu, nie możesz być celem Ataków.
 
-*W Foundry: system tego nie sprawdza. Pilnuje tego MG.*
+*W Foundry: okno ataku na ciebie ostrzega, gdy stoisz obok postaci, na której trwa efekt twojego Zaklęcia Umysłu. Ataku nie blokuje: pilnuje tego MG. Działa z żetonami na mapie (siatka kwadratowa albo bez siatki; na heksach nie).*
 
 ## Poziom 9 – Nierozerwalny Uścisk
 

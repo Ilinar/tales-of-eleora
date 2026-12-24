@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { znizkaTreningu, zebranaZnizka, dopiszZnizke, celeTreningu } from "../module/rules/trening.mjs";
+import { znizkaTreningu, zebranaZnizka, dopiszZnizke, celeTreningu, pdNaPoziom } from "../module/rules/trening.mjs";
 import { kosztPoziomu, kosztNastepnegoPoziomu, limitZnizki, rabatyTreningu, kosztPostaci, zmianyKosztu } from "../module/rules/rozwoj.mjs";
 
 const KORZEN = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -53,8 +53,8 @@ test("cele okna: następny poziom, koszt, zebrana zniżka i limit; poziomy bez k
   const cele = celeTreningu({ atrybuty: { krzepa: { wartosc: 2 } }, umiejetnosci: { atletyka: { poziom: 3 }, blef: { poziom: 0 } },
     startowe: { blef: 1 }, treningi: [{ rodzaj: "umiejetnosc", klucz: "atletyka", poziom: 4, pd: 3 }] });
   assert.deepEqual(cele, [
-    { rodzaj: "atrybut", klucz: "krzepa", obecny: 2, poziom: 3, koszt: 30, limit: 15, zebrane: 0 },
-    { rodzaj: "umiejetnosc", klucz: "atletyka", obecny: 3, poziom: 4, koszt: 20, limit: 10, zebrane: 3 }
+    { rodzaj: "atrybut", klucz: "krzepa", obecny: 2, poziom: 3, koszt: 30, limit: 15, zebrane: 0, brakuje: 0 },
+    { rodzaj: "umiejetnosc", klucz: "atletyka", obecny: 3, poziom: 4, koszt: 20, limit: 10, zebrane: 3, brakuje: 0 }
   ]);
 });
 
@@ -108,4 +108,16 @@ test("interfejs: przycisk w ramce Czas wolny, karta czatu z przyciskiem zniżki 
   const klucze = [...new Set([...kod.matchAll(/EL\.(Trening\.[A-Za-z]+|PD\.zTreningu[A-Za-z]*|Praca\.cofnietoSakiewke)/g)].map(m => m[1]))];
   assert.ok(klucze.length > 10);
   for (const k of klucze) assert.equal(typeof k.split(".").reduce((o, x) => o?.[x], pl.EL), "string", `brak EL.${k}`);
+});
+
+test("PD na trenowany poziom: cena po zniżce i brakujące PD (ostrzeżenie, nie blokada)", () => {
+  assert.deepEqual(pdNaPoziom({ koszt: 20, zebrane: 7, wolne: 10 }), { cena: 13, brakuje: 3 });
+  assert.deepEqual(pdNaPoziom({ koszt: 20, zebrane: 10, wolne: 10 }), { cena: 10, brakuje: 0 });
+  assert.deepEqual(pdNaPoziom({ koszt: 20, wolne: -5 }), { cena: 20, brakuje: 25 }, "przekroczone PD: brakuje więcej");
+  const cele = celeTreningu({ atrybuty: { krzepa: { wartosc: 2 } }, umiejetnosci: { atletyka: { poziom: 3 } },
+    treningi: [{ rodzaj: "umiejetnosc", klucz: "atletyka", poziom: 4, pd: 5 }], wolne: 12 });
+  assert.equal(cele.find(c => c.klucz === "atletyka").brakuje, 3, "Atletyka 4: 20 PD − 5 zniżki = 15, postać ma 12");
+  assert.equal(cele.find(c => c.klucz === "krzepa").brakuje, 18, "Krzepa 3: 30 PD, postać ma 12");
+  // Bez wolnych PD (wywołanie bez sprawdzania) nic nie brakuje.
+  assert.equal(celeTreningu({ umiejetnosci: { atletyka: { poziom: 3 } } })[0].brakuje, 0);
 });

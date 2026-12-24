@@ -152,8 +152,34 @@ test("pole czasowy w pliku: błędy po polsku", () => {
   assert.throws(() => plik({ stany: [{ stan: "szal", tury: 2 }] }), /ma tylko krwawienie/);
   assert.throws(() => plik({ efekty: [{ pula: "ataki" }] }), /czasowy: efekty, pozycja 1/);
   assert.throws(() => plik({ tury: -1, stany: [{ stan: "szal" }] }), /tury/);
-  assert.throws(() => plik({ tury: 2 }), /podaj „efekty”, „stany” albo „obrazenia”/);
+  assert.throws(() => plik({ tury: 2 }), /podaj „efekty”, „stany”, „obrazenia” albo „zdejmij”/);
   assert.throws(() => plik({ czas: 2 }), /nieznane pole „czas”/);
+});
+
+test("pole czasowy: zdejmowanie stanów, trwanie, leczenie rodzajów i wybór atrybutu", () => {
+  const plik = c => dokument("receptury/x.md", { naglowek: { typ: "receptura", nazwa: "X", czasowy: c }, opis: "" });
+  const z = plik({ zdejmij: [{ stan: "zmeczenie" }, { stan: "zmrozenie", poziom: 1, rosnie: true }, { stan: "mikstury" }] }).system.czasowy;
+  assert.deepEqual(z.zdejmij, [{ stan: "zmeczenie", poziom: 0 }, { stan: "zmrozenie", poziom: 1, rosnie: true }, { stan: "mikstury", poziom: 0 }]);
+  assert.throws(() => plik({ zdejmij: [{ stan: "nic" }] }), /zdejmij, pozycja 1: nieznany stan „nic”/);
+  assert.throws(() => plik({ zdejmij: [{ stan: "zmeczenie", rosnie: true }] }), /„rosnie” działa tylko z „poziom”/);
+  assert.throws(() => plik({ zdejmij: [{ stan: "mikstury", poziom: 1 }] }), /bez „poziom” i „rosnie”/);
+  const t = plik({ tury: 0, trwaDo: "zaklecie", trwaZeStanem: "podpalenie", stany: [{ stan: "podpalenie" }] }).system.czasowy;
+  assert.equal(t.trwaDo, "zaklecie");
+  assert.equal(t.trwaZeStanem, "podpalenie");
+  assert.throws(() => plik({ trwaDo: "rundy", stany: [{ stan: "szal" }] }), /trwaDo/);
+  assert.equal(plik({ obrazenia: [{ typ: "odtrucie", wartosc: 4 }] }).system.czasowy.obrazenia[0].typ, "odtrucie");
+  assert.throws(() => plik({ obrazenia: [{ typ: "leczenieZwykle", wartosc: 1, nieuniknione: true }] }), /tylko przy obrażeniach/);
+  assert.equal(plik({ efekty: [{ poziomAtrybutu: "wybrany", wartosc: 2 }] }).system.czasowy.efekty[0].cel, "wybrany");
+  assert.equal(plik({ efekty: [{ atrybutRowny: "fizyczneLiczby" }] }).system.czasowy.efekty[0].rodzaj, "atrybutRowny");
+  const atut = n => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", efekty: n }, opis: "" });
+  assert.throws(() => atut([{ poziomAtrybutu: "wybrany" }]), /działa tylko w efekcie nakładanym/);
+  assert.throws(() => atut([{ atrybutRowny: "sila", wartosc: 3 }]), /działa tylko w efekcie nakładanym/);
+  // Plik → wpis → plik: nowe pola wracają do pliku.
+  const p = przedmiotNaPlik(daneEksportu([plik({ tury: 0, trwaDo: "walka", trwaZeStanem: "podpalenie", stany: [{ stan: "podpalenie" }],
+    zdejmij: [{ stan: "krwawienie" }, { stan: "zmrozenie", poziom: 2 }] })]).wpisy[0]);
+  assert.match(p.tresc, /trwaDo: walka/);
+  assert.match(p.tresc, /trwaZeStanem: podpalenie/);
+  assert.match(p.tresc, /zdejmij:\n {4}- stan: krwawienie\n {4}- stan: zmrozenie\n {6}poziom: 2\n/);
 });
 
 test("efekt nakładany na cel na poziomie archetypu i typu: z pliku do zdolności i z powrotem", () => {

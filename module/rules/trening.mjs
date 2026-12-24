@@ -43,24 +43,38 @@ export function dopiszZnizke(treningi, cel, ile) {
 }
 
 /**
- * Cele Treningu do okna: atrybuty i umiejętności z następnym poziomem, jego kosztem i zebraną zniżką. Poziom, który
- * postać dostanie za darmo (startowy), odpada.
+ * PD na trenowany poziom (zasady: „podczas ostatniej akcji treningu gracz musi już mieć ich odpowiednią liczbę”):
+ * cena poziomu po zebranej zniżce i ile PD brakuje do niej postaci. System tylko ostrzega.
+ * @param {{koszt: number, zebrane?: number, wolne: number}} o  koszt poziomu, zebrana zniżka, wolne PD postaci
+ * @returns {{cena: number, brakuje: number}}
+ */
+export function pdNaPoziom({ koszt, zebrane = 0, wolne }) {
+  const cena = Math.max(0, liczba(koszt) - Math.max(0, liczba(zebrane)));
+  return { cena, brakuje: Math.max(0, cena - liczba(wolne)) };
+}
+
+/**
+ * Cele Treningu do okna: atrybuty i umiejętności z następnym poziomem, jego kosztem, zebraną zniżką i PD, których
+ * brakuje na ten poziom (`brakuje`, liczone tylko z podanym `wolne`: wolne PD postaci). Poziom, który postać dostanie
+ * za darmo (startowy), odpada.
  * @param {object} o
  * @param {Record<string, {wartosc: number}>} o.atrybuty
  * @param {Record<string, {poziom: number}>} o.umiejetnosci
  * @param {object[]} [o.efekty]    efekty atutów (zmiany kosztu)
  * @param {Record<string, number>} [o.startowe]
  * @param {object[]} [o.treningi]  flaga `treningi`
- * @returns {{rodzaj: string, klucz: string, obecny: number, poziom: number, koszt: number, zebrane: number, limit: number}[]}
+ * @param {number|null} [o.wolne]  wolne PD postaci (system.pd.wartosc); null: bez sprawdzania
+ * @returns {{rodzaj: string, klucz: string, obecny: number, poziom: number, koszt: number, zebrane: number, limit: number, brakuje: number}[]}
  */
-export function celeTreningu({ atrybuty = {}, umiejetnosci = {}, efekty = [], startowe = {}, treningi = [] } = {}) {
+export function celeTreningu({ atrybuty = {}, umiejetnosci = {}, efekty = [], startowe = {}, treningi = [], wolne = null } = {}) {
   const zmiany = zmianyKosztu(efekty);
   const cel = (rodzaj, klucz, obecny) => {
     const poziom = liczba(obecny) + 1;
     const koszt = kosztNastepnegoPoziomu(rodzaj, klucz, obecny, { zmiany, startowy: startowe[klucz] });
     const limit = limitZnizki(koszt);
-    return { rodzaj, klucz, obecny: liczba(obecny), poziom, koszt, limit,
-      zebrane: Math.min(limit, zebranaZnizka(treningi, { rodzaj, klucz, poziom })) };
+    const zebrane = Math.min(limit, zebranaZnizka(treningi, { rodzaj, klucz, poziom }));
+    return { rodzaj, klucz, obecny: liczba(obecny), poziom, koszt, limit, zebrane,
+      brakuje: wolne === null ? 0 : pdNaPoziom({ koszt, zebrane, wolne }).brakuje };
   };
   return [
     ...Object.entries(atrybuty).map(([k, a]) => cel("atrybut", k, a?.wartosc)),

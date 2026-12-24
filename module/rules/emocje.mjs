@@ -46,6 +46,15 @@ export function skupienie(emocje, emocja, sukcesy) {
  */
 export const inneSkupione = (emocje = {}, emocja = "") => EMOCJE_PODSTAWOWE.filter(k => k !== emocja && n(emocje[k]) > 0);
 
+/** Pary emocji przeciwnych z atutu Wykluczenie (Gniew i Strach, Smutek i Radość; w obie strony). */
+export const PRZECIWNE_EMOCJE = { gniew: "strach", strach: "gniew", smutek: "radosc", radosc: "smutek" };
+
+/** Emocja przeciwna do skupianej, jeśli ma już Moc (Wykluczenie: nie wolno ich kumulować naraz), albo "". */
+export const przeciwnaSkupiona = (emocje = {}, emocja = "") => {
+  const p = PRZECIWNE_EMOCJE[emocja];
+  return p && n(emocje?.[p]) > 0 ? p : "";
+};
+
 /**
  * Najniższy poziom, do którego da się przypisać Emanację: jej poziom, a przy złożonej co najmniej suma wymaganej Mocy
  * obu emocji. Na stronie część Emanacji złożonych ma poziom niższy niż suma wymagań (Igły Zgorszenia: poziom 2,

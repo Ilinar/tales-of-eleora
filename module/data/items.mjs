@@ -4,7 +4,7 @@ import { stanLadowania } from "../rules/bron.mjs";
 import { TURY_KRWAWIENIA } from "../rules/krwawienie.mjs";
 import { KONIEC_EFEKTU, domyslnyKoniec } from "../rules/efekty-czasowe.mjs";
 import { JEDNORAZOWE } from "../rules/znaczniki.mjs";
-import { RODZAJE_BRONI } from "../config.mjs";
+import { RODZAJE_BRONI, TRWANIE_EFEKTU } from "../config.mjs";
 import { migrujTarcze } from "../rules/pochodne.mjs";
 import { parsujBudowe, rodzajSlowa } from "../rules/arkana.mjs";
 
@@ -84,7 +84,11 @@ const skutkiObszaru = () => new f.SchemaField({
  * `nieuniknione`: bez Pancerza i Odporności, `rosnie`: mnoży się przez wynik jak efekt).
  * `jednorazowy` (rules/znaczniki.mjs): efekt znika po użyciu swojej pozycji, po teście albo przy obronie;
  * `wielokrotny`: „Nałóż” działa na ten sam cel wiele razy; `znacznik`: efekt bez liczb, sama nazwa na postaci.
+ * `zdejmij`: stany zdejmowane przy nałożeniu (`stan` z config.STANY albo wybór z config.ZDEJMOWANIE, `poziom` 0 = cały
+ * stan, `rosnie`: mnoży się przez wynik). `trwaDo` (config.TRWANIE_EFEKTU): efekt trwa do końca zaklęcia albo walki
+ * używającego zamiast liczby tur; `trwaZeStanem`: efekt znika, gdy cel straci ten stan (Oliwa: Podpalenie).
  */
+const trwaDo = () => new f.StringField({ required: true, blank: true, initial: "", choices: TRWANIE_EFEKTU });
 const koniec = (initial = "turaCelu") => new f.StringField({ required: true, blank: false, initial, choices: KONIEC_EFEKTU });
 const czasowy = (typ = "") => new f.SchemaField({
   nazwa: tekst(), tury: liczba(1, { min: 0 }), koniec: koniec(domyslnyKoniec(typ)), efekty: efekty(), coIle: liczba(1, { min: 1 }),
@@ -98,7 +102,11 @@ const czasowy = (typ = "") => new f.SchemaField({
     rosnie: new f.BooleanField({ initial: false }), nieuniknione: new f.BooleanField({ initial: false })
   })),
   jednorazowy: new f.StringField({ required: true, blank: true, initial: "", choices: ["", ...JEDNORAZOWE] }),
-  wielokrotny: new f.BooleanField({ initial: false }), znacznik: new f.BooleanField({ initial: false })
+  wielokrotny: new f.BooleanField({ initial: false }), znacznik: new f.BooleanField({ initial: false }),
+  zdejmij: new f.ArrayField(new f.SchemaField({
+    stan: tekst("zmeczenie"), poziom: liczba(0, { min: 0 }), rosnie: new f.BooleanField({ initial: false })
+  })),
+  trwaDo: trwaDo(), trwaZeStanem: tekst()
 });
 
 /** Wspólne pola ekwipunku. */
@@ -122,6 +130,9 @@ export class BronData extends foundry.abstract.TypeDataModel {
       penetracjaMod: liczba(),                  // przebicie Pancerza ponad rodzaje (Kolna 1, Palna 2)
       nadwyzkaPenetracji: liczba(0, { min: 0 }), // obrażenia za każdy punkt przebicia ponad Pancerz celu (0 = brak)
       zasieg: tekst("1"),
+      // Atak w kształcie (walka/atak.mjs → uwagiKsztaltu): „stozek” (Garłacz, Kosa: stożek 90° w stronę pierwszego celu,
+      // długość `metryKsztaltu`, 0 = zasięg broni) albo „linia” (Błyskawica: postacie na linii strzału do celu); „” = zwykły atak.
+      ksztaltAtaku: tekst(), metryKsztaltu: ulamek(0),
       amunicja: liczba(0, { min: 0 }),          // 0 = broń bez amunicji
       przeladowanie: liczba(0, { min: 0 }),     // ile akcji trwa Przeładowanie (0 = broń się nie ładuje)
       naladowanie: liczba(0, { min: 0 }),       // ile akcji ładowania już wykonano (nowa broń: 0, nienaładowana)
@@ -168,7 +179,9 @@ export class TarczaData extends foundry.abstract.TypeDataModel {
     return {
       ...ekwipunek(),
       zaslona: liczba(0), parowanie: liczba(0),
-      uzywana: new f.BooleanField({ initial: true })
+      uzywana: new f.BooleanField({ initial: true }),
+      // `skrypt`: klucz z config.SKRYPTY_ATUTOW, gdy tarcza jest w użyciu (Kaczątko: `nieOsaczony`).
+      skrypt: tekst()
     };
   }
 
@@ -277,6 +290,10 @@ export class SlowoData extends foundry.abstract.TypeDataModel {
       odchylenie: new f.BooleanField({ initial: false }), pozaFormula: new f.BooleanField({ initial: false }),
       // Słowo, które pada tylko zaraz po jednym z tych (Wodne Oko po Spojrzeniu albo Wizji): okno Inkantacji ostrzega.
       poSlowach: new f.ArrayField(new f.StringField({ required: true, blank: true })),
+      // Słowo tylko w tych formułach (Słowa Zaklinania: Formuła Zaklinająca) i słowo, przed którym w tej samej formule
+      // musiało paść jedno z podanych (Przez Wodę: Spojrzenie). Okno Inkantacji ostrzega (rules/arkana.mjs → uwagiFormuly).
+      formuly: new f.ArrayField(new f.StringField({ required: true, blank: true })),
+      wymagaSlow: new f.ArrayField(new f.StringField({ required: true, blank: true })),
       czasowy: czasowy(), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
   }
@@ -289,13 +306,20 @@ export class SlowoData extends foundry.abstract.TypeDataModel {
 /**
  * Formuła (Arkana). `budowa`: zapis ze strony, np. „Projekcja > Alokacja > Intencja (+) > Zamknięcie”; `wyzwala`:
  * po słowie jakiego rodzaju powstaje karta efektów („” = alokacja); `przerwanie`: formułę wolno skończyć w dowolnym
- * miejscu (Pusta Formuła). Pochodne: `miejsca` i `bledyBudowy` (rules/arkana.mjs → parsujBudowe).
+ * miejscu (Pusta Formuła). Ograniczenia, przy których okno Inkantacji ostrzega (rules/arkana.mjs → uwagiFormuly):
+ * `bezPowtorzen`: rodzaje słów albo grupy (GRUPY_SLOW), które nie mogą paść drugi raz w formule; `projekcje`: jedyne
+ * dozwolone Projekcje; `celRazNaTure`: rodzaj słowa, przy którym okno ostrzega o celu trafionym już w tej turze przez
+ * tę formułę (Mokoszy: Projekcja; przy Alokacji okno ostrzega zawsze). Pochodne: `miejsca` i `bledyBudowy`
+ * (rules/arkana.mjs → parsujBudowe).
  */
 export class FormulaData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       opis: html(), wymagania: tekst(), budowa: tekst(), wyzwala: tekst(),
-      przerwanie: new f.BooleanField({ initial: false })
+      przerwanie: new f.BooleanField({ initial: false }),
+      bezPowtorzen: new f.ArrayField(new f.StringField({ required: true, blank: true })),
+      projekcje: new f.ArrayField(new f.StringField({ required: true, blank: true })),
+      celRazNaTure: tekst()
     };
   }
 
@@ -357,6 +381,8 @@ export class EmanacjaData extends foundry.abstract.TypeDataModel {
         strach: liczba(0, { min: 0 }), radosc: liczba(0, { min: 0 })
       }),
       poziom: liczba(1, { min: 0 }), przypisanyPoziom: liczba(0, { min: 0 }),
+      // `razyZ: przesycenia`: część efektu z `rosnie` rośnie za każde Przesycenie, nie za Wzmocnienie (Żywa Woda).
+      razyZ: tekst(),
       czasowy: czasowy("emanacja"), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
   }
@@ -462,6 +488,8 @@ export class EfektData extends foundry.abstract.TypeDataModel {
       stany: new f.ArrayField(new f.SchemaField({ stan: tekst("oszolomienie"), poziom: liczba(1, { min: 1 }) })),
       tury: liczba(1, { min: 0 }), swiezy: new f.BooleanField({ initial: false }), zrodlo: tekst(), klucz: tekst(),
       koniec: koniec(), uzywajacy: tekst(),
+      // Do końca zaklęcia albo walki używającego (config.TRWANIE_EFEKTU) i stan, z którym efekt znika (rules/efekty-rodzaje.mjs).
+      trwaDo: trwaDo(), trwaZeStanem: tekst(),
       // Jednorazowy znacznik (rules/znaczniki.mjs): „uzycie”, „test” albo „obrona”; „” = zwykły efekt.
       jednorazowy: tekst(),
       // Preparat alchemiczny nałożony atutem (config.PREPARATY_ATUTOW, walka/preparaty.mjs): skrypt atutu, nazwa
@@ -495,7 +523,7 @@ const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czaso
   przedmioty: new f.ArrayField(new f.StringField({ required: true, blank: false })) });
 
 const poziomy = () => new f.ArrayField(new f.SchemaField(zdolnosc()), {
-  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [], obrazenia: [], jednorazowy: "", wielokrotny: false, znacznik: false }, skrypt: "", warunek: "", przedmioty: [] }))
+  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [], obrazenia: [], jednorazowy: "", wielokrotny: false, znacznik: false, zdejmij: [], trwaDo: "", trwaZeStanem: "" }, skrypt: "", warunek: "", przedmioty: [] }))
 });
 
 /**

@@ -8,17 +8,17 @@ cena: "5 G"
 czasowy:
   tury: 0
   efekty:
-    - pula: charyzma
+    - poziomAtrybutu: charyzma
       wartosc: 2
-    - pula: intuicja
+    - poziomAtrybutu: intuicja
       wartosc: 2
-    - pula: intelekt
+    - poziomAtrybutu: intelekt
       wartosc: 2
-    - pula: wola
+    - poziomAtrybutu: wola
       wartosc: 2
 ---
 Trzecie Oko to niezwykle potężna mikstura pozwalająca na krótki czas przyspieszyć pracę mózgu – postać, która ją wypije, otrzymuje dwa poziomy Charyzmy, Intuicji, Intelektu i Woli.
 
 Narzędzia: Zestaw Alchemiczny
 
-*W Foundry: zmiana poziomu atrybutu działa jako kostki do testów tym atrybutem; wartości z niego liczone (np. Zdrowie, Udźwig, obrażenia) popraw ręcznie, jeśli trzeba.*
+*W Foundry: kliknij „Nałóż” na karcie receptury: poziomy atrybutów zmieniają się na czas działania, a karta sama przelicza to, co z nich wynika (pule, Zdrowie z Krzepy, Udźwig z Siły, Unik ze Zręczności). Gdy efekt minie albo go usuniesz, poziomy wracają. Efekt nie ma limitu tur: usuń go z karty, gdy mikstura przestanie działać.*

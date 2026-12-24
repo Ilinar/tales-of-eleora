@@ -16,7 +16,7 @@ import {
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
   LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY,
-  CELE_OBSZAROW, SILA_UNIERUCHOMIENIA, EMOCJE, EMOCJE_PODSTAWOWE, FOLDER_PIESNI, SYSTEM_ID,
+  CELE_OBSZAROW, SILA_UNIERUCHOMIENIA, EMOCJE, EMOCJE_PODSTAWOWE, FOLDER_PIESNI, SYSTEM_ID, LECZENIA, ZDEJMOWANIE, TRWANIE_EFEKTU, WYBORY_ATRYBUTU, RODZAJE_Z_WYBOREM,
   FORMY_MAGII, GRUPY_ZAWEZENIA, ZAWEZENIA_ZAKLEC, maZawezenieZaklec, efektStaly, KSZTALTY_ZAKLEC, GRUPY_DARMOWEGO_POZIOMU, OKNO_BEZ_LICZBY, CELE_ULGI_Z_NAZWA
 } from "../module/config.mjs";
 import { parsujBudowe } from "../module/rules/arkana.mjs";
@@ -37,6 +37,8 @@ export const POLA = {
     obrazenia: liczba, obrazeniaAtrybut: { ...wybor(ATRYBUTY), pusty: true }, typObrazen: { ...wybor(TYPY_OBRAZEN), pole: "typ" },
     drugiTyp: { ...wybor(TYPY_OBRAZEN), pusty: true }, drugieObrazenia: liczba,
     rodzaje: lista(RODZAJE_BRONI), progStanu: liczba, poziomStanu: liczba, penetracjaMod: liczba, nadwyzkaPenetracji: liczba, zasieg: tekst, amunicja: liczba, przeladowanie: liczba, progZaciecia: liczba, modStaly: liczba,
+    // Atak w kształcie (walka/atak.mjs): „stozek” albo „linia” i długość stożka w metrach (0 = zasięg broni).
+    ksztaltAtaku: { typ: "wybor", opcje: ["stozek", "linia"], pusty: true }, metryKsztaltu: liczba,
     reakcje: tekst, cena: tekst, ciezar: liczba, improwizowana: { typ: "tak/nie" }, naturalna: { typ: "tak/nie" },
     // „laknienie: true”: Łaknienie Krwi (Krwiopijca, walka/znaczniki.mjs): premia na broni rośnie z trafieniami.
     laknienie: { typ: "tak/nie" },
@@ -45,7 +47,7 @@ export const POLA = {
     modyfikatory: { typ: "modyfikatory" }
   },
   pancerz: { kategoria: { ...wybor(KATEGORIE_PANCERZA), pusty: true }, obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
-  tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
+  tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true } },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" },
     podroz: liczba, podrozWoznica: liczba, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true } },
   cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, kosztAkcji: { typ: "koszt" }, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, warianty: tekst, doNazwy: tekst, okrzyk: tekst, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" },
@@ -82,11 +84,15 @@ export const POLA = {
   slowo: {
     rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, trudnosc: liczba,
     spor: { typ: "wybor", opcje: ["obrona"], pusty: true }, odchylenie: { typ: "tak/nie" }, pozaFormula: { typ: "tak/nie" },
-    poSlowach: { typ: "nazwy" }, wymagania: tekst, czasowy: { typ: "czasowy" }, obszar: { typ: "obszar" }, skutkiObszaru: SKUTKI
+    poSlowach: { typ: "nazwy" }, formuly: { typ: "nazwy" }, wymagaSlow: { typ: "nazwy" },
+    wymagania: tekst, czasowy: { typ: "czasowy" }, obszar: { typ: "obszar" }, skutkiObszaru: SKUTKI
   },
   formula: {
     wymagania: tekst, budowa: { typ: "budowa", wymagane: true },
-    wyzwala: { typ: "wybor", opcje: ["alokacja", "projekcja", "intencja"], pusty: true }, przerwanie: { typ: "tak/nie" }
+    wyzwala: { typ: "wybor", opcje: ["alokacja", "projekcja", "intencja"], pusty: true }, przerwanie: { typ: "tak/nie" },
+    // Ograniczenia, przy których okno Inkantacji ostrzega (rules/arkana.mjs → uwagiFormuly).
+    bezPowtorzen: { typ: "lista", opcje: ["intencja", "projekcja", "alokacja", "wolne", ...Object.keys(GRUPY_SLOW)] },
+    projekcje: { typ: "nazwy" }, celRazNaTure: { typ: "wybor", opcje: ["projekcja", "intencja"], pusty: true }
   },
   // Wiara: plik leży w content/wiara/<folder>/ (FOLDERY_WIARY); rodzaj modlitwy i litanii bierze budowanie z folderu.
   modlitwa: {
@@ -100,7 +106,8 @@ export const POLA = {
   // `wymaganaMoc`: tylko przy emocji złożonej, punkty obu jej emocji, np. { smutek: 1, gniew: 1 }.
   emanacja: {
     rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, wymagania: tekst,
-    wymaganaMoc: { typ: "punktyEmocji" }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("emanacja") }, obszar: { typ: "obszar" }, skutkiObszaru: SKUTKI
+    wymaganaMoc: { typ: "punktyEmocji" }, razyZ: { typ: "wybor", opcje: ["przesycenia"], pusty: true },
+    czasowy: { typ: "czasowy", koniec: domyslnyKoniec("emanacja") }, obszar: { typ: "obszar" }, skutkiObszaru: SKUTKI
   },
   // Pieśń Barda: plik leży w content/dzika-magia/piesni-barda/ (config.FOLDER_PIESNI). `skupia`: Moc emocji z udanej
   // Pieśni, np. { radosc: 2 }; `zaWzmocnienie`: Moc za każde Wzmocnienie, np. { gniew: 1 }. Bez `koniec` efekt trwa do
@@ -313,13 +320,17 @@ function sprawdzEfekty(lista, def = {}) {
       throw new Error(`${gdzie}: „reakcja” nie działa w plemieniu. Opisz reakcję w treści ramką „> **Nazwa** (reakcja)”, a sama trafi na listę akcji`);
     }
     if (rodzaj === "komenda" && def.plemie) throw new Error(`${gdzie}: „komenda” nie działa w plemieniu (Komendy mają Władca Bestii i atuty)`);
-    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu", "komenda", "inkantacja", "okno"].includes(rodzaj)) {
+    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "komenda", "inkantacja", "okno"].includes(rodzaj)) {
       throw new Error(`${gdzie}: „${rodzaj}” nie działa w efekcie nakładanym na cel (pole „czasowy”), tylko u tego, kto ma atut`);
     }
     const cele = EFEKTY_ATUTOW[rodzaj].cele;
     if (cele) {
       if (!cele.includes(e[rodzaj])) throw new Error(`${gdzie}: „${rodzaj}: ${e[rodzaj]}” – nieznany cel. Dozwolone: ${cele.join(", ")}`);
       wynik.cel = e[rodzaj];
+      // Wybór atrybutu przy nałożeniu (config.WYBORY_ATRYBUTU) i atrybut równy liczbie istnieją tylko w efekcie nakładanym.
+      if (!def.nakladany && (rodzaj === "atrybutRowny" || (RODZAJE_Z_WYBOREM.includes(rodzaj) && wynik.cel in WYBORY_ATRYBUTU))) {
+        throw new Error(`${gdzie}: „${rodzaj}: ${wynik.cel}” działa tylko w efekcie nakładanym na cel (pole „czasowy”), bo atrybut wybiera się przy nałożeniu`);
+      }
       // Rozmiar i czas obszarów na mapie liczą się u tego, kto kładzie obszar (walka/obszary.mjs), nie u celu.
       if (def.nakladany && rodzaj === "statystyka" && wynik.cel === "zatrucieMikstur") {
         throw new Error(`${gdzie}: „statystyka: zatrucieMikstur” działa tylko u postaci, która używa albo podaje preparat (atut, zdolność), nie w efekcie nakładanym na cel (pole „czasowy”)`);
@@ -567,16 +578,17 @@ function sprawdzEfekty(lista, def = {}) {
     if (e.gdy !== undefined) {
       // Automatyczny warunek: zaznacza pozycję albo włącza premię, która bez niego jest do zaznaczenia.
       if (!WARUNKI_GDY[e.gdy]) throw new Error(`${gdzie}: „gdy: ${e.gdy}” – nieznany warunek. Dozwolone: ${Object.keys(WARUNKI_GDY).join(", ")}`);
-      // Pozycja listy akcji („darmowe”, „reakcja”) z warunkiem pamięci walki: lista podświetla przycisk, gdy warunek
-      // jest spełniony (walka/zdarzenia-akcji.mjs), więc „zawsze: false” nie jest potrzebne.
+      // Pozycja listy akcji („darmowe”, „reakcja”) z warunkiem pamięci walki albo własnym warunkiem postaci (położenie jej
+      // żetonu, metry w turze): lista podświetla przycisk, gdy warunek jest spełniony (walka/zdarzenia-akcji.mjs), więc
+      // „zawsze: false” nie jest potrzebne. Warunku celu ataku lista nie zna.
       const pozycjaListy = ["darmowe", "reakcja"].includes(rodzaj);
-      if (pozycjaListy && !WARUNKI_GDY[e.gdy].pamiec) throw new Error(`${gdzie}: przy „${rodzaj}” działa tylko warunek pamięci walki (${Object.keys(WARUNKI_GDY).filter(k => WARUNKI_GDY[k].pamiec).join(", ")})`);
+      if (pozycjaListy && (WARUNKI_GDY[e.gdy].cel || WARUNKI_GDY[e.gdy].zaklecie || WARUNKI_GDY[e.gdy].stan)) throw new Error(`${gdzie}: przy „${rodzaj}” działa tylko warunek pamięci walki albo warunek samej postaci (bez celu ataku i zaklęcia)`);
       if (wynik.zawsze !== false && !pozycjaListy) throw new Error(`${gdzie}: „gdy” działa tylko razem z „zawsze: false”`);
       if (WARUNKI_GDY[e.gdy].cel && !maGdyCelu(wynik)) {
         throw new Error(`${gdzie}: „gdy: ${e.gdy}” sprawdza cel ataku, więc działa tylko przy efektach okna ataku (pula poza obroną, bron, stan, obrazenia, celowanie)`);
       }
       if (WARUNKI_GDY[e.gdy].polozenie && !maGdyPolozenia(wynik)) {
-        throw new Error(`${gdzie}: „gdy: ${e.gdy}” sprawdza położenie żetonów w oknie rzutu, więc działa tylko przy „pula”, „bron”, „stan”, „obrazenia” i Celowaniu w ataku`);
+        throw new Error(`${gdzie}: „gdy: ${e.gdy}” sprawdza położenie żetonów w oknie rzutu, więc działa tylko przy „pula”, „bron”, „stan”, „obrazenia”, Celowaniu w ataku, pozycjach listy akcji („darmowe”, „reakcja”) i „inkantacja”`);
       }
       if (WARUNKI_GDY[e.gdy].zaklecie && !maZawezenieZaklec(wynik)) {
         throw new Error(`${gdzie}: „gdy: ${e.gdy}” sprawdza inkantowane zaklęcie, więc działa tylko przy „inkantacja” i przy „pula” albo „trudnosc” z celem „magia”`);
@@ -662,7 +674,8 @@ function sprawdzWybuch(wartosc) {
   return w;
 }
 
-const POLA_CZASOWEGO = ["nazwa", "tury", "koniec", "coIle", "efekty", "stany", "obrazenia", "jednorazowy", "wielokrotny", "znacznik"];
+const POLA_CZASOWEGO = ["nazwa", "tury", "koniec", "coIle", "efekty", "stany", "obrazenia", "jednorazowy", "wielokrotny", "znacznik", "zdejmij", "trwaDo", "trwaZeStanem"];
+const POLA_ZDEJMIJ = ["stan", "poziom", "rosnie"];
 const POLA_STANU = ["stan", "poziom", "tury", "rosnie", "silaUnieruchomienia"];
 
 /** Skąd Siła Unieruchomienia (config.SILA_UNIERUCHOMIENIA): pole tylko przy stanie Unieruchomienie. */
@@ -681,6 +694,8 @@ const POLA_OBRAZEN = ["typ", "wartosc", "rosnie", "nieuniknione"];
  * (test) albo przy następnej obronie przed Atakiem (obrona); „test” i „obrona” działają bez efektów.
  * „wielokrotny: true”: „Nałóż” działa na ten sam cel wiele razy (kilka wybuchów, igieł, odbić).
  * „znacznik: true”: efekt bez liczb, sama nazwa na postaci (Łaska, Szepty), więc działa bez efektów i stanów.
+ * „zdejmij”: lista stanów zdejmowanych przy nałożeniu: stan (z STANY albo wybór z ZDEJMOWANIE), poziom (0 = cały stan), rosnie.
+ * „trwaDo” (TRWANIE_EFEKTU): efekt trwa do końca zaklęcia albo walki używającego; „trwaZeStanem”: znika razem z tym stanem.
  */
 function sprawdzCzasowy(wartosc, def = {}) {
   if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error("pole „czasowy” musi mieć pod sobą wcięte wiersze, np. „  tury: 2”");
@@ -717,9 +732,25 @@ function sprawdzCzasowy(wartosc, def = {}) {
     if (!TYPY_OBRAZEN_NAKLADANYCH.includes(o.typ)) throw new Error(`${gdzie}: nieznany typ „${o.typ}”. Dozwolone: ${TYPY_OBRAZEN_NAKLADANYCH.join(", ")}`);
     const rosnie = o.rosnie !== undefined && sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, o.rosnie);
     const nieuniknione = o.nieuniknione !== undefined && sprawdzPole(`${gdzie}: nieuniknione`, { typ: "tak/nie" }, o.nieuniknione);
-    if (nieuniknione && o.typ === "leczenie") throw new Error(`${gdzie}: „nieuniknione” działa tylko przy obrażeniach, nie przy leczeniu`);
+    if (nieuniknione && (o.typ === "leczenie" || o.typ in LECZENIA)) throw new Error(`${gdzie}: „nieuniknione” działa tylko przy obrażeniach, nie przy leczeniu`);
     return { typ: o.typ, wartosc: calkowita(`${gdzie}: „wartosc”`, o.wartosc ?? 1, 0), ...(rosnie && { rosnie }), ...(nieuniknione && { nieuniknione }) };
   });
+  if (!Array.isArray(wartosc.zdejmij ?? [])) throw new Error("czasowy: „zdejmij” musi być listą: każda pozycja zaczyna się od „- stan: …”");
+  const zdejmowalne = [...Object.keys(STANY), ...Object.keys(ZDEJMOWANIE)];
+  const zdejmij = (wartosc.zdejmij ?? []).map((z, i) => {
+    const gdzie = `czasowy: zdejmij, pozycja ${i + 1}`;
+    if (!z || typeof z !== "object" || Array.isArray(z)) throw new Error(`${gdzie}: zapis musi wyglądać np. tak: „- stan: zmeczenie” i pod spodem „  poziom: 1”`);
+    const obce = Object.keys(z).find(k => !POLA_ZDEJMIJ.includes(k));
+    if (obce) throw new Error(`${gdzie}: nieznane pole „${obce}”. Dozwolone: ${POLA_ZDEJMIJ.join(", ")}`);
+    if (!zdejmowalne.includes(z.stan)) throw new Error(`${gdzie}: nieznany stan „${z.stan}”. Dozwolone: ${zdejmowalne.join(", ")}`);
+    if (z.stan === "mikstury" && (z.poziom !== undefined || z.rosnie !== undefined)) throw new Error(`${gdzie}: „mikstury” zdejmuje całe efekty mikstur, bez „poziom” i „rosnie”`);
+    const poziom = calkowita(`${gdzie}: „poziom”`, z.poziom ?? 0, 0);
+    const rosnie = z.rosnie !== undefined && sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, z.rosnie);
+    if (rosnie && !poziom) throw new Error(`${gdzie}: „rosnie” działa tylko z „poziom” większym od 0`);
+    return { stan: z.stan, poziom, ...(rosnie && { rosnie }) };
+  });
+  const trwaDo = wartosc.trwaDo === undefined ? "" : sprawdzPole("czasowy: trwaDo", { typ: "wybor", opcje: TRWANIE_EFEKTU.filter(Boolean) }, wartosc.trwaDo);
+  const trwaZeStanem = wartosc.trwaZeStanem === undefined ? "" : sprawdzPole("czasowy: trwaZeStanem", { typ: "wybor", opcje: Object.keys(STANY) }, wartosc.trwaZeStanem);
   const jednorazowy = wartosc.jednorazowy === undefined ? "" : sprawdzPole("czasowy: jednorazowy", { typ: "wybor", opcje: JEDNORAZOWE }, wartosc.jednorazowy);
   const wielokrotny = wartosc.wielokrotny !== undefined && sprawdzPole("czasowy: wielokrotny", { typ: "tak/nie" }, wartosc.wielokrotny);
   const znacznik = wartosc.znacznik !== undefined && sprawdzPole("czasowy: znacznik", { typ: "tak/nie" }, wartosc.znacznik);
@@ -727,13 +758,14 @@ function sprawdzCzasowy(wartosc, def = {}) {
     throw new Error("czasowy: „jednorazowy: uzycie” znika po użyciu pozycji listy akcji, więc efekt musi mieć „darmowe” albo „reakcja”");
   }
   const bezEfektow = znacznik || JEDNORAZOWE_BEZ_EFEKTOW.includes(jednorazowy);
-  if (!efekty.length && !stany.length && !obrazenia.length && !bezEfektow) throw new Error("czasowy: podaj „efekty”, „stany” albo „obrazenia”, bo bez nich nie ma czego nałożyć na cel");
+  if (!efekty.length && !stany.length && !obrazenia.length && !zdejmij.length && !bezEfektow) throw new Error("czasowy: podaj „efekty”, „stany”, „obrazenia” albo „zdejmij”, bo bez nich nie ma czego nałożyć na cel");
   const koniec = wartosc.koniec ?? def.koniec ?? "turaCelu";
   if (!KONIEC_EFEKTU.includes(koniec)) throw new Error(`czasowy: nieznana wartość „koniec: ${koniec}”. Dozwolone: ${KONIEC_EFEKTU.join(", ")}`);
   return {
     nazwa: String(wartosc.nazwa ?? ""), tury: calkowita("czasowy: „tury”", wartosc.tury ?? 1, 0), koniec,
     ...(wartosc.coIle !== undefined && { coIle: calkowita("czasowy: „coIle”", wartosc.coIle, 1) }), efekty, stany,
-    ...(obrazenia.length && { obrazenia }), ...(jednorazowy && { jednorazowy }), ...(wielokrotny && { wielokrotny }), ...(znacznik && { znacznik })
+    ...(obrazenia.length && { obrazenia }), ...(jednorazowy && { jednorazowy }), ...(wielokrotny && { wielokrotny }), ...(znacznik && { znacznik }),
+    ...(zdejmij.length && { zdejmij }), ...(trwaDo && { trwaDo }), ...(trwaZeStanem && { trwaZeStanem })
   };
 }
 

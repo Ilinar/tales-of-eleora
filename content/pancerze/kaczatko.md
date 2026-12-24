@@ -5,6 +5,7 @@ img: "icons/equipment/shield/buckler-boss-iron-wood-brown.webp"
 zaslona: 1
 parowanie: 3
 ciezar: 0
+skrypt: nieOsaczony
 ---
 Kaczątko to – wydawałoby się – zwyczajny puklerz, jakich wiele krąży po świecie, a jednak ma niezwykłą historię. W czasach pierwszych szermierzy Szkoły Młyna należał do Mirosława, siódmego ucznia i zarazem siódmego syna założyciela szkoły, Mirodara. Mirosław nie był najlepszym szermierzem, a sama technika Szkoły Młyna go nie interesowała – gdy tylko mógł, wymykał się ze szkoły nad płynącą przez Kryg Omyję. W czasie jednej ze swych ucieczek zauważył na rzece samotne kaczątko atakowane przez grupę mew, próbujących je zadusić. Niewiele myśląc rzucił w stronę mew swój puklerz, ratując przy tym kaczkę. Ku jego zdumieniu puklerz odbił się od tafli wody niczym płaski kamień puszczany na kaczkę, przebywając całą rzekę i zatrzymując się na drugim brzegu.
 
@@ -17,4 +18,4 @@ Puklerz został zagubiony w czasie Pierwszej Inwazji Gobbarytów na Bereg, wraz 
 - Użytkownik Kaczątka nie może zostać Osaczony.
 - Gdy korzystasz z Kaczątka, twoja Zasłona dodaje 1 punkt więcej do Obrony za każdego przeciwnika, z którym sąsiadujesz.
 
-*W Foundry: Kaczątko liczy się jak Puklerz. Jako broń to osobna broń: dodaj na kartę własną broń z rodzajami Uniwersalna, Krótka i Miotana, 2 obrażeniami i typem obrażeń Obuchowe. System nie pilnuje, że użytkownik nie może zostać Osaczony (nie nakładaj mu tego stanu), i nie dodaje do Zasłony punktów za sąsiadujących przeciwników: uwzględnij je sam.*
+*W Foundry: Kaczątko liczy się jak Puklerz. Jako broń to osobna broń: dodaj na kartę własną broń z rodzajami Uniwersalna, Krótka i Miotana, 2 obrażeniami i typem obrażeń Obuchowe. Gdy tarcza jest w użyciu, okno obrony nie liczy Osaczenia z mapy, a przy użytej Zasłonie dodaje 1 kość za każdego przeciwnika na sąsiednim polu (żetony na mapie). Stanu Osaczenie nie nakładaj ręcznie.*

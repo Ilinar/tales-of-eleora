@@ -45,13 +45,17 @@ przedmioty:
     odPoziomu: 1
 # Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
 czasowy:
-  # Poziom 2 – Łaska: znacznik „Łaska” na postaci do początku następnej tury Kapłana (Święty Pasterz, Podwójnie
-  # Błogosławiony: darmowe Wzmocnienie Wezwań dla postaci z Łaską). Atrybut podnosi gracz.
+  # Poziom 2 – Łaska: wybrany przy „Nałóż” atrybut o 2 poziomy wyższy do początku następnej tury Kapłana, razem
+  # ze znacznikiem „Łaska” (Święty Pasterz, Podwójnie Błogosławiony: darmowe Wzmocnienie Wezwań dla postaci z Łaską).
+  # Pomazaniec Boży i Nieustająca Łaska przedłużają ten efekt skryptem.
   - odPoziomu: 2
     nazwa: Łaska
     tury: 1
     koniec: nastepnaTuraUzywajacego
     znacznik: true
+    efekty:
+      - poziomAtrybutu: wybrany
+        wartosc: 2
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 7 – Świadoma Inkantacja: karta Ataku Okazyjnego po Inkantacji pisze, że ta zdolność go wyklucza.
@@ -79,13 +83,13 @@ Możesz uczyć się Wezwań i Litanii – twój poziom Charyzmy określa, jaki p
 > **Łaska** (reakcja)
 > Możesz wykonać tę reakcję, aby na jedną rundę podnieść o 2 poziomy jeden dowolny atrybut jednej postaci.
 
-*W Foundry: wskaż postać klawiszem T i kliknij „Łaska” na liście reakcji. System zużyje Reakcję, a karta w czacie ma przycisk „Nałóż”, który daje tej postaci efekt „Łaska” do początku twojej następnej tury. Z tego efektu korzystają Święty Pasterz (Kapelan) i Podwójnie Błogosławiony (Żerca). Atrybut wybranej postaci podnieś o 2 na jej karcie, a po rundzie przywróć poprzednią wartość.*
+*W Foundry: wskaż postać klawiszem T i kliknij „Łaska” na liście reakcji. System zużyje Reakcję, a karta w czacie ma przycisk „Nałóż”, który daje tej postaci efekt „Łaska” do początku twojej następnej tury. Po kliknięciu „Nałóż” wybierz atrybut: jest wyższy o 2 poziomy, a karta postaci sama przelicza to, co z niego wynika. Gdy efekt minie, poziom wraca. Z tego efektu korzystają Święty Pasterz (Kapelan) i Podwójnie Błogosławiony (Żerca).*
 
 ## Poziom 3 – Wzrost Mocy
 
 Podnieś poziom umiejętności Perswazja o jeden Poziom.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś: Perswazja” przy tej zdolności. Karta podniesie poziom Perswazji o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Perswazja” przy tej zdolności. Karta podniesie poziom Perswazji o 1 i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 4 – Niosący Światło
 
@@ -103,7 +107,7 @@ Od tej pory, zawsze gdy uda ci się inkantacja Inwokacji, możesz dodać do niej
 
 Podnieś poziom umiejętności Perswazja o jeden Poziom.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś: Perswazja” przy tej zdolności. Karta podniesie poziom Perswazji o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Perswazja” przy tej zdolności. Karta podniesie poziom Perswazji o 1 i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 7 – Świadoma Inkantacja
 
@@ -121,7 +125,7 @@ Od tej pory, zawsze gdy uda ci się inkantacja Inwokacji, możesz dodać do niej
 
 Podnieś poziom umiejętności Perswazja o jeden Poziom.
 
-*W Foundry: w zakładce Archetyp kliknij „Podnieś: Perswazja” przy tej zdolności. Karta podniesie poziom Perswazji o 1 i nie policzy za ten poziom PD. Limit z poziomu atrybutu sprawdź sam.*
+*W Foundry: w zakładce Archetyp kliknij „Podnieś: Perswazja” przy tej zdolności. Karta podniesie poziom Perswazji o 1 i nie policzy za ten poziom PD. Umiejętność może mieć najwyżej 2 × poziom swojego atrybutu: gdy podniesienie przekroczy ten limit, przycisk ma znak ostrzeżenia, a karta po kliknięciu ostrzeże, ale poziom podniesie.*
 
 ## Poziom 10 – Głos Boga
 

@@ -5,6 +5,7 @@ import {
   KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC, RODZAJE_MODLITW, RODZAJE_LITANII, EMOCJE, EMOCJE_PODSTAWOWE,
   FORMY_MAGII, GRUPY_ZAWEZENIA, maZawezenieZaklec, KSZTALTY_ZAKLEC, OBSZARY, GRUPY_DARMOWEGO_POZIOMU, CELE_ULGI_Z_NAZWA
 } from "../config.mjs";
+import { ZDEJMOWANIE, TRWANIE_EFEKTU } from "../config.mjs";
 import { nazwaMiejsca } from "../rules/arkana.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
 import { parsujKoszt } from "../rules/zdolnosci.mjs";
@@ -39,7 +40,7 @@ export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" || rodzaj ==
   : ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
 
 /** Rodzaje, które nie mają sensu w efekcie nakładanym na cel (stan po trafieniu i Celowanie działają u atakującego, koszt rozwoju na karcie). */
-const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu", "komenda", "inkantacja", "okno"];
+const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "komenda", "inkantacja", "okno"];
 
 /**
  * Atut, cecha bestii i zdolność (także jej poziom w archetypie i typie) mają przełącznik sytuacji na karcie: tylko tam
@@ -251,7 +252,11 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       opcjeStanow: opcjeStanow(Object.keys(STANY)),
       opcjeKonca: Object.fromEntries(KONIEC_EFEKTU.map(k => [k, game.i18n.localize(`EL.Efekt.koniecOpcja.${k}`)])),
       // Obrażenia i leczenie w efekcie nakładanym (pole „czasowy.obrazenia”).
-      opcjeObrazenNakladanych: Object.fromEntries(TYPY_OBRAZEN_NAKLADANYCH.map(k => [k, game.i18n.localize(TYPY_OBRAZEN[k] ?? "EL.Efekt.leczenie")])),
+      opcjeObrazenNakladanych: Object.fromEntries(TYPY_OBRAZEN_NAKLADANYCH.map(k => [k, game.i18n.localize(TYPY_OBRAZEN[k] ?? `EL.Leczenie.${k}.nazwa`)])),
+      // Zdejmowanie stanów przy nałożeniu (stan albo wybór gracza) i czas trwania efektu do końca zaklęcia albo walki.
+      opcjeZdejmowania: { ...opcjeStanow(Object.keys(STANY)), ...Object.fromEntries(Object.keys(ZDEJMOWANIE).map(k => [k, game.i18n.localize(`EL.Zdejmij.${k}`)])) },
+      opcjeTrwania: Object.fromEntries(TRWANIE_EFEKTU.map(k => [k, game.i18n.localize(`EL.Efekt.trwaDoOpcja.${k || "tury"}`)])),
+      opcjeTrwaniaZeStanem: { "": game.i18n.localize("EL.Brak"), ...opcjeStanow(Object.keys(STANY)) },
       // Krwawienie liczy własne tury i ma osobne wpisy, więc nie należy do efektu czasowego.
       opcjeStanowEfektu: opcjeStanow(Object.keys(STANY).filter(k => k !== "krwawienie")),
       zrodloZdolnosci: item.type === "zdolnosc" ? item.actor?.items.get(item.system.zrodlo)?.name : null,

@@ -45,6 +45,9 @@ efekty:
     odPoziomu: 10
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 8 – Pogoń: przeciwnik wychodzi z zasięgu twojej broni białej, czat przypomina o reakcji.
+  - skrypt: pogon
+    odPoziomu: 8
   # Poziom 5 – Błyskawiczne Natarcie: pierwszy atak po tej akcji Ruchu to atak z Zaskoczenia (pozycja zaznacza się sama).
   - skrypt: blyskawiczneNatarcie
     odPoziomu: 5
@@ -100,7 +103,7 @@ Zawsze gdy chowasz broń w czasie Sterowania, możesz wykonać nią darmowy Atak
 > **Pogoń **(reakcja)
 > Tej reakcji możesz użyć zawsze, gdy przeciwnik opuści zasięg twojej broni. W ramach tej reakcji wykonaj test Sterowania – możesz najpierw poruszyć się o liczbę metrów równą liczbie sukcesów, a następnie wykonać Atak Okazyjny przeciwko temu przeciwnikowi, jeśli jest w zasięgu twojej broni.
 
-*W Foundry: kliknij „Pogoń” na liście reakcji. Najpierw rzucasz test Sterowania, a po rzucie system zużywa Reakcję i pyta o Atak Okazyjny. Zanim odpowiesz, przesuń żeton najwyżej o tyle metrów, ile masz sukcesów. Gdy przeciwnik jest w zasięgu twojej broni, kliknij „Atak Okazyjny”: okno ataku nie zużywa drugiej Reakcji, bo atak należy do Pogoni. Gdy nie jest, kliknij „Bez ataku”. Tego, czy przeciwnik opuścił zasięg twojej broni, system nie sprawdza.*
+*W Foundry: gdy przeciwnik przesunie żeton poza zasięg twojej broni białej, czat przypomina, że możesz użyć Pogoni. Kliknij „Pogoń” na liście reakcji. Najpierw rzucasz test Sterowania, a po rzucie system zużywa Reakcję i pyta o Atak Okazyjny. Zanim odpowiesz, przesuń żeton najwyżej o tyle metrów, ile masz sukcesów. Okno Ataku Okazyjnego ostrzega, gdy przeciwnik jest poza zasięgiem broni; atak nie zużywa drugiej Reakcji. Gdy przeciwnik jest za daleko, kliknij „Bez ataku”. Działa z żetonami na mapie (siatka kwadratowa albo bez siatki; na heksach nie).*
 
 ## Poziom 9 – Raz za razem
 

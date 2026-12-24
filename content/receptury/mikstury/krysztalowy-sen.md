@@ -8,11 +8,11 @@ cena: "2 G"
 czasowy:
   tury: 0
   efekty:
-    - pula: intelekt
+    - poziomAtrybutu: intelekt
       wartosc: 1
-    - pula: intuicja
+    - poziomAtrybutu: intuicja
       wartosc: 1
-    - pula: wola
+    - poziomAtrybutu: wola
       wartosc: 1
   stany:
     - stan: unieruchomienie
@@ -25,4 +25,4 @@ Postać po spożyciu Kryształowego Snu otrzymuje 1 poziom w Intelekcie, Intuicj
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: Esencja z Wadeszu
 
-*W Foundry: zmiana poziomu atrybutu działa jako kostki do testów tym atrybutem; wartości z niego liczone (np. Zdrowie, Udźwig, obrażenia) popraw ręcznie, jeśli trzeba. Siłę Unieruchomienia (10) uwzględnij przy próbie uwolnienia.*
+*W Foundry: kliknij „Nałóż” na karcie receptury: poziomy atrybutów zmieniają się na czas działania, a karta sama przelicza to, co z nich wynika (pule, Zdrowie z Krzepy, Udźwig z Siły, Unik ze Zręczności). Gdy efekt minie albo go usuniesz, poziomy wracają. Efekt nie ma limitu tur: usuń go z karty, gdy mikstura przestanie działać. Siłę Unieruchomienia (10) uwzględnij przy próbie uwolnienia.*

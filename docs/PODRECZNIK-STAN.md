@@ -1388,8 +1388,8 @@ W ramce „Czas wolny” przycisk „Trening”. Okno pyta, co postać trenuje:
   kolejny trening tego samego celu zwiększa ten wpis aż do limitu;
 - **nowa zdolność, zaklęcie albo receptura**: bez testu, karta czatu „Trening: nauka …” z nazwą wpisaną przez gracza.
 
-Każdy trening to akcja Okna (licznik z 6.3). System nie sprawdza, czy postać ma już PD na poziom ani czy podniosła go
-w Oknie; to tylko przypomina karta.
+Każdy trening to akcja Okna (licznik z 6.3). Gdy postaci brakuje wolnych PD na poziom po zniżce, okno i karta to mówią
+(`pdNaPoziom`), ale treningu nie blokują. Czy postać podniosła poziom w Oknie, system nie sprawdza.
 
 Pola, funkcje, pliki:
 - Czysta funkcja w nowym `module/rules/trening.mjs` z testem `test/trening.test.mjs`: `znizkaTreningu({ koszt,

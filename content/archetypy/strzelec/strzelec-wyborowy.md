@@ -72,7 +72,7 @@ Możesz wykonywać Ataki Dystansowe na postacie sąsiadujące.
 
 Zawsze gdy oznaczony przez ciebie przeciwnik wykonuje Atak, możesz wykonać przeciw niemu Atak Okazyjny, jeśli znajduje się w twoim zasięgu, a twoja broń jest przeładowana.
 
-*W Foundry: gdy Oznaczony przez ciebie przeciwnik atakuje, a twoja założona broń dystansowa jest naładowana albo nie wymaga Przeładowania, karta jego ataku ma po obronie przycisk twojego Ataku Okazyjnego. Zużywa on Reakcję. Twój żeton musi stać na bieżącej scenie. Czy przeciwnik jest w twoim zasięgu, sprawdzasz sam.*
+*W Foundry: gdy Oznaczony przez ciebie przeciwnik atakuje, a twoja założona broń dystansowa jest naładowana albo nie wymaga Przeładowania, karta jego ataku ma po obronie przycisk twojego Ataku Okazyjnego. Zużywa on Reakcję. Twój żeton musi stać na bieżącej scenie; gdy przeciwnik stoi dalej niż zasięg twojej broni, przycisku nie ma.*
 
 ## Poziom 3 – Zasiek
 
@@ -90,7 +90,7 @@ Przed Atakiem możesz zdecydować, by przebicia w twoim ataku, zamiast zwiększy
 
 W ramach Przeładowania możesz wykonać Atak na sąsiadującego z tobą przeciwnika Przeładowywaną bronią, atak ten zadaje obrażenia Ogłuszające równe liczbie wyrzuconych Przebić. Jeśli twoja broń dystansowa pozwala na atak wręcz, zadaj jej podstawowe obrażenia.
 
-*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Walnięcie Kolbą”: otwiera okno ataku, które nie zużywa Akcji. Okno ma pozycję „Walnięcie Kolbą”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Gdy twoja broń pozwala na atak wręcz, odznacz tę pozycję. Typ obrażeń (Ogłuszające) i sąsiedztwo przeciwnika rozliczasz sam.*
+*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Walnięcie Kolbą”: otwiera okno ataku, które nie zużywa Akcji. Okno ma pozycję „Walnięcie Kolbą”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Gdy twoja broń pozwala na atak wręcz, odznacz tę pozycję. Okno ostrzega, gdy cel nie stoi obok ciebie (żetony na mapie). Typ obrażeń (Ogłuszające) rozliczasz sam: system nie ma takiego typu.*
 
 ## Poziom 6 – Widzę was
 

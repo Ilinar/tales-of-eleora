@@ -12,9 +12,10 @@ czasowy:
     - pula: magia
       wartosc: -4
       zawsze: false
+      gdy: wFlakonieOddechu
 ---
 Flakon Oddechu – charakterystycznego czarnego oparu unoszącego się nad Spalonym Morzem – działa analogicznie do pyłów. Każdy, kto znajduje się w jego obszarze otrzymuje karę 4 kostek do testów Magii podczas Inkantacji.
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: Esencja Oddechu
 
-*W Foundry: karę zaznacz w oknie zaklęcia przy Inkantacji.*
+*W Foundry: po „Nałóż” okno zaklęcia ma pozycję z karą. Zaznacza się sama, gdy żeton stoi w obszarze tego pyłu na mapie; bez obszaru zaznacz ją przy Inkantacji sam.*

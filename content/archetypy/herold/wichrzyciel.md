@@ -35,6 +35,9 @@ efekty:
     odPoziomu: 7
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 2 – Zamęt: pierwszy ruch żetonu po Zamęcie wypisuje w czacie mijane postacie.
+  - skrypt: zamet
+    odPoziomu: 2
   # Poziom 4 – Zagubienie: po „Nałóż” twojego Okrzyku postać ma Osłabienie równe liczbie twoich Okrzyków na niej (najwyżej 3).
   - skrypt: zagubienie
     odPoziomu: 4
@@ -56,7 +59,7 @@ Możesz używać Okrzyków wymagających Blefu za pomocą Zastraszania i na odwr
 **Zamęt** (reakcja)
 W ramach reakcji możesz wykonać Okrzyk – dotknie on każdej postaci (wskazanej w opisie Okrzyku), którą miniesz (przejdziesz po polach sąsiadujących lub zajmowanych przez nią) podczas następnego Ruchu.
 
-*W Foundry: przycisk „Zamęt” na liście reakcji otwiera wybór Okrzyku, a rzut zużywa Reakcję. Postacie, które miniesz podczas Ruchu, wskazujesz sam: zaznacz je jako cele albo nałóż na nie efekt z czatu.*
+*W Foundry: przycisk „Zamęt” na liście reakcji otwiera wybór Okrzyku, a rzut zużywa Reakcję. Gdy potem przesuniesz żeton, czat wypisze postacie, które minąłeś (pola obok nich albo ich pole). Zaznacz te, których dotyczy Okrzyk, jako cele albo nałóż na nie efekt z czatu. Działa z żetonami na mapie (siatka kwadratowa albo bez siatki; na heksach nie).*
 
 ## Poziom 3 – Szansa
 

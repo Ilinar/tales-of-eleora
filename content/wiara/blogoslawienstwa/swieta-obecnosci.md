@@ -4,14 +4,14 @@ typ: modlitwa
 nazwa: Święta Obecności
 rodzajZaklecia: swiatla
 poziom: 5
-# Święta Obecności: +1 kość do rzutów z Intuicją przez rundę i 1 więcej za każde Wzmocnienie (zamiast poziomu Intuicji, którego efekt nakładany nie podnosi).
+# Święta Obecności: Intuicja o 1 poziom wyższa przez rundę i o 1 więcej za każde Wzmocnienie.
 czasowy:
   tury: 1
   koniec: nastepnaTuraUzywajacego
   efekty:
-    - pula: intuicja
+    - poziomAtrybutu: intuicja
       wartosc: 1
-    - pula: intuicja
+    - poziomAtrybutu: intuicja
       wartosc: 1
       rosnie: true
 ---
@@ -19,6 +19,6 @@ To Wezwanie podnosi Intuicję o 1 poziom.
 
 **Wzmocnienie:** Każde wzmocnienie zwiększa premię o 1.
 
-*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: mają kość więcej do rzutów z Intuicją do początku twojej następnej tury. Pole „Ile razy” ma liczbę Wzmocnień. Efekt nie podnosi samego poziomu Intuicji, więc to, co karta liczy z Intuicji, popraw ręcznie. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
+*W Foundry: zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie, która pojawi się po udanej Inkantacji: do początku twojej następnej tury mają Intuicję wyższą o 1 poziom, a karta sama przelicza to, co z niej wynika. Pole „Ile razy” ma liczbę Wzmocnień. Gdy efekt minie, poziom wraca. U Kapłana, który trzyma kolejność Litanii, karta z przyciskiem „Nałóż” wraca na początku każdej jego tury, aż do Doksologii, bez Wzmocnień.*
 
 Źródło: Postać, część „Magia Wiary”.

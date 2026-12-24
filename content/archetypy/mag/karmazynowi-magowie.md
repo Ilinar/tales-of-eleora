@@ -50,6 +50,9 @@ skrypty:
   # Poziom 9 – Swoboda Działania: pierwsze Słowo Kontroli w turze za Akcję oddaje ją od razu.
   - skrypt: swobodaDzialania
     odPoziomu: 9
+  # Poziom 8 – Pewny Chwyt: cel Inkantacji Na Kogoś broni się jak przy ataku z Zaskoczenia.
+  - skrypt: pewnyChwyt
+    odPoziomu: 8
 ---
 Należący do prywatnej służby Casmira magowie ci specjalizują się w zaklęciach pętających.
 
@@ -77,7 +80,7 @@ Formułę kończy utrata przytomności lub Wyzwolenie się ostatniego Unieruchom
 
 > **Projekcja > Alokacja > Intencja (+) > Zamknięcie**
 
-*W Foundry: postać dostaje Formułę Pętającą z kompendium „Arkana”, gdy osiągnie ten poziom. Tego, czy projekcją jest Łańcuch albo Pole Łańcuchów, i powtórzonych Intencji system nie sprawdza. Gdy ostatni Unieruchomiony się wyzwoli albo stracisz przytomność, kliknij „Zerwij” przy formule.*
+*W Foundry: postać dostaje Formułę Pętającą z kompendium „Arkana”, gdy osiągnie ten poziom. Okno Inkantacji ostrzega, gdy Projekcją nie jest Łańcuch ani Pole Łańcuchów i gdy Intencja padła już w tej formule (słowo możesz inkantować). Gdy ostatni Unieruchomiony się wyzwoli albo stracisz przytomność, kliknij „Zerwij” przy formule.*
 
 ## Poziom 4 – Uczucie Siły
 
@@ -107,7 +110,7 @@ Gdy używasz akcji Przygotowania, otrzymujesz premię 3 kostek do inkantacji Wol
 
 Twoje inkantacje Na Kogoś są traktowane jako ataki z Zaskoczenia.
 
-*W Foundry: system tego nie liczy. Przed Inkantacją Na Kogoś połóż celowi stan Zaskoczenie z HUD-u żetonu, żeby bronił się jak Zaskoczony, a po teście go zdejmij.*
+*W Foundry: okno Inkantacji Słowa Na Kogoś pisze o Pewnym Chwycie, a cel, który kliknie obronę na karcie, broni się jak Zaskoczony (bez Uniku i Parowania). Stanu Zaskoczenie system mu nie nakłada.*
 
 ## Poziom 9 – Swoboda Działania
 

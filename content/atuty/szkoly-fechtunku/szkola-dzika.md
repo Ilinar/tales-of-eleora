@@ -6,7 +6,7 @@ rodzaj: pozytywna
 koszt: 30
 efekty:
   - pula: atak
-    zaKazde: "metry Szarży"
+    zaKazde: metryTura
     rodzajBroni: szermiercza
     coIle: 2
 ---
@@ -14,4 +14,4 @@ Dodaj 1 kostkę do Ataku za każde 2 metry przebyte podczas Szarży. Możesz Sza
 
 Aby móc korzystać z premii i Zdolności wynikających ze szkół, musisz używać Broni Szermierczej w głównej dłoni!
 
-*W Foundry: okno ataku ma pozycję „Szkoła Dzika”: wpisz w niej, ile metrów przebyłeś w Szarży, a system doda 1 kość za każde 2 metry. Gdzie kończysz Szarżę, pilnujesz sam.*
+*W Foundry: okno ataku ma pozycję „Szkoła Dzika”: system wpisuje w niej metry, które twój żeton przebył w tej turze, i dodaje 1 kość za każde 2 metry. Liczy całą drogę, nie tylko Szarżę: gdy szedłeś też inaczej, popraw liczbę w oknie.*

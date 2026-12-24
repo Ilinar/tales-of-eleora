@@ -332,3 +332,98 @@ export function celeNaLinii(ja, zetony = [], { siatka = {}, zaGlownymMetry = nul
   }
   return wynik;
 }
+
+/**
+ * Postacie, które zasłaniają atak dystansowy (podręcznik, „Zasłonięcie”: każda postać albo przeszkoda na linii strzału):
+ * żetony z `inne`, przez które przechodzi linia od środka `a` do środka `c`, przed `c`.
+ * @param {object} a  prostokąt atakującego
+ * @param {object} c  prostokąt celu
+ * @param {object[]} inne  prostokąty pozostałych żetonów (bez atakującego i celu; mogą mieć dodatkowe pola, np. nazwę)
+ */
+export function naLiniiMiedzy(a, c, inne = []) {
+  if (!a || !c) return [];
+  const doCelu = naLinii(a, c, c).wzdluz;
+  return inne.filter(p => {
+    const l = naLinii(a, c, p);
+    return l.naLinii && l.wzdluz < doCelu - 1e-6;
+  });
+}
+
+/**
+ * Czy żeton `p` stoi w stożku od żetonu `a` w stronę żetonu `ku` (Garłacz, Kosa: trzy pola przed atakującym).
+ * Kąt stożka liczymy od środka `a` (domyślnie 90°, jak obszar stożka na mapie), długość w metrach jak zasięg broni:
+ * odległość w polach razy metry na pole. Żeton na polu atakującego nie stoi w stożku.
+ * @param {object} a  prostokąt atakującego
+ * @param {object} ku  prostokąt, w którego stronę idzie stożek (pierwszy cel)
+ * @param {object} p  sprawdzany prostokąt
+ * @param {number} metry  długość stożka
+ * @param {object} [siatka]
+ * @param {number} [kat]  kąt rozwarcia w stopniach
+ */
+export function wStozku(a, ku, p, metry, siatka = {}, kat = 90) {
+  if (!a || !ku || !p || naTymPolu(a, p, siatka)) return false;
+  const A = srodek(a), K = srodek(ku), P = srodek(p);
+  const kx = K.x - A.x, ky = K.y - A.y, px = P.x - A.x, py = P.y - A.y;
+  const dk = Math.hypot(kx, ky), dp = Math.hypot(px, py);
+  if (!dk || !dp) return false;
+  const cos = (kx * px + ky * py) / (dk * dp);
+  return cos >= Math.cos((n(kat) / 2) * Math.PI / 180) - 1e-6 && naMetry(odleglosc(a, p, siatka), siatka) <= n(metry) + 1e-6;
+}
+
+/**
+ * Postacie mijane na drodze żetonu (Zamęt: przejście po polach obok postaci albo przez jej pole): numery żetonów
+ * z `inne`, które sąsiadują z którymś polem drogi poza polem startu.
+ * @param {object[]} pola  pola drogi jako prostokąty (pierwsze to start)
+ * @param {object[]} inne  prostokąty innych żetonów
+ */
+export function mijaneNaDrodze(pola = [], inne = [], siatka = {}) {
+  const droga = pola.slice(1);
+  return inne.flatMap((p, i) => droga.some(q => sasiaduja(q, p, siatka)) ? [i] : []);
+}
+
+/** Ile różnych pól drogi (bez startu) sąsiaduje z żetonem `p` (Pętla: ruch po 3 polach obok przeciwnika). */
+export function polaDrogiObok(pola = [], p, siatka = {}) {
+  const klucze = new Set(pola.slice(1).filter(q => sasiaduja(q, p, siatka) && !naTymPolu(q, p, siatka)).map(q => `${Math.round(n(q.x))},${Math.round(n(q.y))}`));
+  return klucze.size;
+}
+
+/**
+ * Szarża (podręcznik, „Szarża”): ruch kończy się odcinkiem co najmniej 5 metrów w linii prostej; Trofeum z Dzika
+ * (skrypt `krotkaSzarza`) obniża wymóg do 3 metrów. System liczy metry całej drogi żetonu w tej turze, nie sam ostatni
+ * odcinek (docs/DO-DECYZJI.md, „Liczenie: położenie”).
+ */
+export const SZARZA_METRY = 5;
+export const SZARZA_METRY_KROTKA = 3;
+
+/** Czy przebyte w tej turze metry wystarczają na Szarżę (`krotka`: Trofeum z Dzika). */
+export const poSzarzy = (metry, { krotka = false } = {}) => n(metry) + 1e-6 >= (krotka ? SZARZA_METRY_KROTKA : SZARZA_METRY);
+
+/**
+ * Czy ruch odbywał się w zasięgu (Postawa Strzelecka, Kontrola: przeciwnik „porusza się w zasięgu”): droga ma co
+ * najmniej dwa pola, a któreś z nich jest w zasięgu.
+ * @param {boolean[]} wZasiegu  dla każdego pola drogi (pierwsze to start), czy jest w zasięgu
+ */
+export const ruchWZasiegu = (wZasiegu = []) => wZasiegu.length > 1 && wZasiegu.some(Boolean);
+
+/** Czy ruch wyprowadził z zasięgu (Pogoń: przeciwnik „opuści zasięg twojej broni”): pole w zasięgu, po nim pole poza nim. */
+export const wyjscieZZasiegu = (wZasiegu = []) => wZasiegu.some((w, i) => i > 0 && !!wZasiegu[i - 1] && !w);
+
+const normPl = s => String(s ?? "").trim().toLocaleLowerCase("pl");
+
+/**
+ * Wybór z nazwy atutu: tekst w nawiasie na końcu („Lęk przed rodzajem broni (Topory)” → „topory”); "" bez nawiasu.
+ * @param {string} nazwa
+ */
+export const wyborZNazwy = nazwa => normPl(/\(([^)]+)\)\s*$/.exec(String(nazwa ?? ""))?.[1]);
+
+/**
+ * Czy tekst wyboru pasuje do którejś nazwy: każde słowo wyboru (od 3 liter) ma w nazwie słowo o tych samych pierwszych
+ * literach (do 4, nie więcej niż długość krótszego słowa), bez wielkości liter i polskich znaków („topory” pasuje do „Topór”, „wilki” do „Wilk”).
+ */
+export function pasujeWybor(wybor, nazwy = []) {
+  const rdzen = s => normPl(s).normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l").split(/[^\p{L}]+/u).filter(x => x.length >= 3);
+  const zgodne = (a, b) => { const k = Math.min(4, a.length, b.length); return a.slice(0, k) === b.slice(0, k); };
+  const w = rdzen(wybor);
+  if (!w.length) return false;
+  return nazwy.some(n => { const r = rdzen(n); return w.every(x => r.some(y => zgodne(x, y))); });
+}

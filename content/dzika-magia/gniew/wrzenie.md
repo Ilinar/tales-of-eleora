@@ -4,6 +4,14 @@ typ: emanacja
 nazwa: Wrzenie
 rodzajZaklecia: wplywu
 poziom: 1
+# Wrzenie: zdejmuje 1 poziom Zmrożenia i 1 więcej za każde Wzmocnienie.
+czasowy:
+  zdejmij:
+    - stan: zmrozenie
+      poziom: 1
+    - stan: zmrozenie
+      poziom: 1
+      rosnie: true
 ---
 Możesz natychmiast rozgrzać postać bądź przedmiot. Podnosząc jego temperaturę o 10 stopni lub zdejmując 1 poziom Zmrożenia
 
@@ -11,6 +19,6 @@ Możesz natychmiast rozgrzać postać bądź przedmiot. Podnosząc jego temperat
 
 **Przesycenie:** Każde przesycenie zaklęcia zwiększa obszar zaklęcia o 1 metr w wybranym kierunku.
 
-*W Foundry: emanacja nie ma efektu do nałożenia. System nie zdejmuje stanu z efektu nakładanego: zdejmij z karty celu 1 poziom Zmrożenia i 1 więcej za każde Wzmocnienie (liczbę Wzmocnień pokazuje karta w czacie). Temperaturę i obszar rozstrzyga MG.*
+*W Foundry: wskaż cel klawiszem T i kliknij „Nałóż” na karcie Wyładowania: cel traci 1 poziom Zmrożenia i 1 więcej za każde Wzmocnienie (pole „Ile razy”). Temperaturę i obszar rozstrzyga MG.*
 
 Źródło: Postać, część „Emanacje”.

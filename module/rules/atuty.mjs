@@ -596,5 +596,15 @@ export function premieAtrybutow(efekty = []) {
   return w;
 }
 
+/**
+ * Atrybuty ustawione na liczbę przez efekt (`atrybutRowny`, Kształt Bestii: atrybuty fizyczne bestii). Przy kilku
+ * takich efektach na ten sam atrybut liczy się najwyższa liczba.
+ */
+export function atrybutyRowne(efekty = []) {
+  const w = {};
+  for (const e of efekty) if (e.rodzaj === "atrybutRowny" && e.zawsze !== false) w[e.cel] = Math.max(w[e.cel] ?? -Infinity, n(e.wartosc));
+  return w;
+}
+
 /** Czy premia z Potężnego Ataku zostaje po ataku do końca tury (`poteznyAtak: naTure`, Niegasnąca Potęga). */
 export const poteznyAtakNaTure = efekty => efekty.some(e => e.rodzaj === "poteznyAtak" && e.cel === "naTure");

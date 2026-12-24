@@ -18,7 +18,7 @@ import { darmoweZWierszy, zachowujeKoncentracje } from "../rules/magia-zdolnosci
 import { poInkantacji } from "../rules/magia.mjs";
 import {
   ocenSlowo, kartaWyzwolenia, trudnoscSlowa, trudnoscPodstawowa, obrazeniaZaPorazke, odchylenieSlowa, nastepneMiejsca, nazwaMiejsca,
-  moznaZakonczyc, parsujBudowe
+  moznaZakonczyc, parsujBudowe, uwagiFormuly
 } from "../rules/arkana.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -36,7 +36,27 @@ export const FLAGA_FORMULY = "formulaArkanow";
 /** Miejsca formuły: z danych pochodnych, a gdy ich nie ma (dane surowe), z budowy. */
 export const miejscaFormuly = formula => formula?.system?.miejsca ?? parsujBudowe(formula?.system?.budowa ?? "").miejsca;
 const daneFormuly = formula => ({ miejsca: miejscaFormuly(formula), wyzwala: formula?.system?.wyzwala ?? "", przerwanie: !!formula?.system?.przerwanie });
-const daneSlowa = item => ({ nazwa: item.name, grupa: item.system.grupa, pozaFormula: item.system.pozaFormula });
+const daneSlowa = item => ({ nazwa: item.name, grupa: item.system.grupa, pozaFormula: item.system.pozaFormula,
+  formuly: item.system.formuly ?? [], wymagaSlow: item.system.wymagaSlow ?? [] });
+const maSkrypt = (aktor, nazwa) => (aktor.system.skrypty ?? []).some(s => s.skrypt === nazwa);
+/** Opcje oceny słowa z atutów postaci: Intencja Żywiołu (Słowo Żywiołu na miejscu Intencji). */
+const opcjeOceny = aktor => ({ zywiolJakoIntencja: maSkrypt(aktor, "intencjaZywiolu") });
+/** Ograniczenia formuły do uwagiFormuly (powtórzenia, dozwolone Projekcje). */
+const ograniczeniaFormuly = formula => formula ? { nazwa: formula.name, bezPowtorzen: formula.system.bezPowtorzen ?? [],
+  projekcje: formula.system.projekcje ?? [] } : null;
+
+/**
+ * Ostrzeżenia o ograniczeniach formuły i słowa (rules/arkana.mjs → uwagiFormuly): powtórzone słowo, Projekcja spoza
+ * listy formuły, słowo spoza swoich formuł albo bez wymaganego słowa i za dużo Słów Żywiołów (Mieszanie Żywiołów).
+ * Kroki dostają grupę słowa z przedmiotu na karcie. Słowo w złej kolejności ma już swoje ostrzeżenie.
+ */
+function uwagiOgraniczen(aktor, item, { formula, kroki, ocena, poza }) {
+  if (ocena.wynik === "poza") return [];
+  const krokiFormuly = ocena.wynik === "nowa" ? [] : kroki.map(k => ({ ...k, grupa: aktor.items.get(k.przedmiot)?.system?.grupa ?? "" }));
+  const limitZywiolow = maSkrypt(aktor, "mieszanieZywiolow") ? MAGIA.arkana.slowaZywiolowMieszanie : MAGIA.arkana.slowaZywiolow;
+  return uwagiFormuly(poza ? null : ograniczeniaFormuly(formula), krokiFormuly, daneSlowa(item), { rodzaj: ocena.rodzaj, limitZywiolow })
+    .map(u => F(u.klucz, u.dane));
+}
 
 /** Trwająca formuła Arkanów (przedmiot na karcie) albo null. */
 export function trwajacaFormula(aktor) {
@@ -110,7 +130,7 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
   if (!poza && !formula) return null;
   const miejsca = formula ? miejscaFormuly(formula) : [];
   const kroki = trwa ? ink.kroki ?? [] : [];
-  const ocena = ocenSlowo({ miejsca }, kroki, daneSlowa(item));
+  const ocena = ocenSlowo({ miejsca }, kroki, daneSlowa(item), opcjeOceny(aktor));
   // Inne zaklęcie (proste, Wiara…) trwa: słowo formuły je zrywa. Słowo poza formułą niczego nie zrywa.
   const inne = !poza && ink?.forma && ink.forma !== "arkana" ? (ink.nazwa || L("EL.Magia.zaklecie")) : "";
   const spor = z.spor === "obrona";
@@ -131,7 +151,13 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
   const obszar = poza ? obszarNaKarte(aktor, item, 0, nakladanie) : null;
   // Zdarzenia magii (walka/zdarzenia-magii.mjs): Inkantacja za Reakcję ze zdolności z warunkiem, Wodne Oko, Bryzar.
   const rodzaj = ocena.rodzaj || z.rodzaj || "";
-  const uwagi = uwagiSlowa(aktor, item, { koszt, formula, rodzaj });
+  const uwagi = [...uwagiOgraniczen(aktor, item, { formula, kroki: inne ? [] : kroki, ocena, poza }), ...uwagiSlowa(aktor, item, { koszt, formula, rodzaj })];
+  // Pewny Chwyt (Karmazynowi Magowie 8): Inkantacja Na Kogoś jak atak z Zaskoczenia, więc cel broni się jak Zaskoczony.
+  const zZaskoczenia = spor && maSkrypt(aktor, "pewnyChwyt");
+  if (zZaskoczenia) uwagi.push(L("EL.Arkana.pewnyChwyt"));
+  // Poza Granice (Wolni Magowie 10): co 4 Wzmocnienia Poziom słowa niższy o 1, więc pole Wzmocnień liczy Trudność od niego.
+  const pozaGranice = !spor && maSkrypt(aktor, "pozaGranice") ? MAGIA.arkana.pozaGranice : 0;
+  if (pozaGranice) uwagi.push(F("EL.Arkana.pozaGranice", { ile: pozaGranice }));
 
   const wynik = await przeprowadzTest(aktor, {
     tytul: item.name,
@@ -140,7 +166,8 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
     uwaga: [uwagaPrzedRzutem(ocena, formula, miejsca, kroki, inne), ...uwagi].filter(Boolean).join(" "),
     // Na Kogoś: test sporny przeciw Obronie celu (cel odpowiada przyciskiem obrony na karcie), więc bez Trudności.
     domyslnaTrudnosc: spor ? 0 : trudnoscSlowa(zp, 0),
-    wzmocnienia: { wartosc: 0, poziom: zp.poziom, trudnosc: spor ? 0 : trudnoscPodstawowa(zp) },
+    wzmocnienia: { wartosc: 0, poziom: zp.poziom, trudnosc: spor ? 0 : trudnoscPodstawowa(zp),
+      ...(pozaGranice ? { pozaGranice, zPoziomu: !(Number(zp.trudnosc) > 0) } : {}) },
     spor: spor ? "s:zwinnosc" : null,
     przedRzutem: wybor => {
       opcje.zachowaj = zachowujeKoncentracje(wybor.wiersze);
@@ -150,7 +177,7 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
       info.zachowaj = opcje.zachowaj;
       if (obszar) Object.assign(obszar, obszarNaKarte(aktor, item, info.wzmocnienia, nakladanie));
     },
-    dodatki: { img: item.img, opis: opis.join(""), zaklecie: info,
+    dodatki: { img: item.img, opis: opis.join(""), zaklecie: info, ...(zZaskoczenia ? { zZaskoczenia: true } : {}),
       // Pole „Ile razy” bierze Wzmocnienia z karty testu (zaklecie.wzmocnienia).
       ...(poza ? { nakladanie } : {}), ...(obszar ? { obszar } : {}) },
     dodatkoweRzuty: k8 ? [k8] : []
@@ -292,7 +319,7 @@ export function daneSekcjiArkanow(aktor) {
     lista: aktor.items.filter(i => i.type === "slowo" && (GRUPY_SLOW[i.system.grupa]?.rodzaj ?? "wolne") === r)
       .sort((a, b) => a.system.poziom - b.system.poziom || a.name.localeCompare(b.name, "pl"))
       .map(i => {
-        const wynik = miejsca ? ocenSlowo({ miejsca }, kroki, daneSlowa(i)).wynik : "pasuje";
+        const wynik = miejsca ? ocenSlowo({ miejsca }, kroki, daneSlowa(i), opcjeOceny(aktor)).wynik : "pasuje";
         return {
           id: i.id, name: i.name, img: i.img, poziom: i.system.poziom, trudnosc: trudnoscPodstawowa(i.system),
           grupa: GRUPY_SLOW[i.system.grupa] ? `EL.Arkana.grupa.${i.system.grupa}` : "", spor: i.system.spor === "obrona",

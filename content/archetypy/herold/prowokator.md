@@ -12,6 +12,7 @@ efekty:
   # Poziom 2 – Prowokacja: Okrzyk w ramach reakcji po ruchu obok przeciwnika (przycisk na liście reakcji).
   - darmowe: okrzykReakcja
     opis: Gdy kończysz ruch na polu sąsiadującym z przeciwnikiem; Okrzyk na tego przeciwnika.
+    gdy: przeciwnikObok
     odPoziomu: 2
   # Poziom 5 – Gotowość: darmowa Reakcja Obronna (pozycja kosztu w oknie Uniku i Parowania).
   - ulga: obrona
@@ -65,7 +66,7 @@ Trafna Obelga – Wykonaj test sporny Blefu przeciw Hartowi postaci – jeśli s
 
 Gdy kończysz ruch na polu sąsiadującym z przeciwnikiem, możesz wykonać na niego Okrzyk w ramach reakcji.
 
-*W Foundry: na liście reakcji jest przycisk „Prowokacja”. Wybierasz w nim Okrzyk, a rzut zużywa Reakcję. System nie sprawdza, czy skończyłeś ruch obok przeciwnika.*
+*W Foundry: na liście reakcji jest przycisk „Prowokacja”. Wybierasz w nim Okrzyk, a rzut zużywa Reakcję. Przycisk jest podświetlony, gdy twój żeton stoi obok przeciwnika; bez mapy wygląda jak zwykle.*
 
 ## Poziom 3 – Karniak
 
