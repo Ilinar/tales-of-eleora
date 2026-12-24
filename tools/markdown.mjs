@@ -8,16 +8,21 @@ const inline = s => s
   .replace(/(^|[^*])\*(?!\s)(.+?)\*/g, "$1<em>$2</em>");
 
 /**
- * Prosty Markdown → HTML: akapity, **pogrubienie**, *kursywa*, nagłówki #, listy „- ”, cytaty „> ”
- * (ramki z reakcjami i akcjami). HTML przechodzi bez zmian.
+ * Prosty Markdown → HTML: akapity, **pogrubienie**, *kursywa*, nagłówki #, listy „- ” i „1. ”, cytaty „> ”
+ * (ramki z reakcjami i akcjami). Nagłówek może stać tuż nad listą albo akapitem, bez pustej linii. HTML przechodzi
+ * bez zmian.
  */
 export function markdown(md) {
   return md.trim().split(/\n\s*\n/).filter(Boolean).map(blok => {
     const linie = blok.split("\n");
     if (linie.every(l => /^\s*[-*] /.test(l))) return `<ul>${linie.map(l => `<li>${inline(l.replace(/^\s*[-*] /, ""))}</li>`).join("")}</ul>`;
+    if (linie.every(l => /^\s*\d+\. /.test(l))) return `<ol>${linie.map(l => `<li>${inline(l.replace(/^\s*\d+\. /, ""))}</li>`).join("")}</ol>`;
     if (linie.every(l => /^>/.test(l))) return `<blockquote><p>${linie.map(l => inline(l.replace(/^>\s?/, ""))).join("<br>")}</p></blockquote>`;
-    const h = /^(#{1,4}) (.*)$/.exec(blok);
-    if (h && linie.length === 1) return `<h${h[1].length + 1}>${inline(h[2])}</h${h[1].length + 1}>`;
+    const h = /^(#{1,4}) (.*)$/.exec(linie[0]);
+    if (h) {
+      const naglowek = `<h${h[1].length + 1}>${inline(h[2])}</h${h[1].length + 1}>`;
+      return linie.length === 1 ? naglowek : `${naglowek}\n${markdown(linie.slice(1).join("\n"))}`;
+    }
     if (/^\s*</.test(blok)) return blok;
     return `<p>${inline(linie.join("<br>"))}</p>`;
   }).join("\n");
