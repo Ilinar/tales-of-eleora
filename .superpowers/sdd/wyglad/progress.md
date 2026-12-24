@@ -16,3 +16,4 @@ Plan: `C:\Users\luczy\.claude\plans\ca-y-system-warhammera-jest-velvety-creek-of
 - Przegląd całej zmiany zlecony agentowi reviewer (opus, high). Czeka: sprawdzenie wyglądu w Foundry (zgoda + licencja).
 - Foundry: zrzuty 37/37 (ciemny i jasny motyw), tmp/wyglad/. Poprawione przyciski Foundry (zmienne na przycisku) i ikony w trackerze. Serwer zatrzymany.
 - Przegląd: poprawione pola wyboru (zmienne na polu), pola i podświetlenie trackera, kostka inicjatywy, pas karty czatu, hover w kompendium, wysunięty czat, zawijasy tylko przy tytule strony podręcznika. Tych poprawek nie oglądałem w Foundry.
+- Pasek boczny: zrzuty wszystkich zakładek w obu motywach; poprawione tytuły kart w czacie (reguła nagłówków katalogów), nazwy scen, menu edytora czatu, nagłówki ustawień. Pola wyboru na karcie sprawdzone. Serwer zatrzymany.

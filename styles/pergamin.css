@@ -718,6 +718,7 @@
 }
 .chat-sidebar #chat-message > .editor-container { font-family: var(--el-pismo); font-size: 15px; }
 .chat-sidebar #chat-message menu { --button-text-color: var(--el-akcent); background: var(--el-tlo-2); border-color: var(--el-linia); }
+.chat-sidebar #chat-message menu :is(button, span, label, i) { color: var(--el-akcent); }
 
 /* Pasek ikon zakładek i przyciski sterowania w pasku (tryb rzutu w czacie). */
 #sidebar .ui-control {
@@ -751,8 +752,14 @@
   & li.folder > .folder-header:not([style*="background"]) .create-button { --button-text-color: var(--el-akcent); }
   & li.folder > .folder-header:not([style*="background"]) .create-button.icon-plus::after { background: var(--el-akcent); color: var(--el-na-akcencie); }
   & .directory-footer { border-top: 1px solid var(--el-linia); }
-  & :is(h2, h3, h4) { font-family: var(--el-naglowki); color: var(--el-akcent); }
+  &.directory :is(.directory-header, .directory-footer) :is(h2, h3, h4) { font-family: var(--el-naglowki); color: var(--el-akcent); }
 }
 /* Zakładka ustawień: nagłówki części i przyciski jak na karcie. */
 #sidebar #settings :is(h2, h4, .divider) { font-family: var(--el-naglowki); color: var(--el-akcent); border-color: var(--el-zloto); }
-#sidebar #settings button:not(.icon, .inline-control) { font-family: var(--el-naglowki); font-weight: 700; letter-spacing: 0.02em; }
+#sidebar #settings :is(button, a.button):not(.icon, .inline-control) { font-family: var(--el-naglowki); font-weight: 700; letter-spacing: 0.02em; }
+#sidebar #settings h4.divider { font-size: 17px; letter-spacing: 0.02em; }
+/* Sceny: nazwa na miniaturze zostaje jasna z cieniem; scena bez miniatury ma ciemniejszy pergamin i burgundową nazwę. */
+#sidebar .scenes-sidebar .scene { background: var(--el-tlo-2); border-top: 1px solid var(--el-linia); }
+#sidebar .scenes-sidebar .scene .entry-name { font-family: var(--el-naglowki); font-weight: 700; color: var(--el-na-akcencie); text-shadow: 0 0 4px #000, 1px 1px 2px #000; }
+#sidebar .scenes-sidebar .scene:not(:has(> img)) .entry-name { color: var(--el-akcent); text-shadow: none; box-shadow: none; }
+#sidebar .scenes-sidebar .directory-item.entry:hover { background: var(--el-wiersz); }
