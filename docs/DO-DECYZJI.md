@@ -172,6 +172,21 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Zdolności typów
 
+- **Zatrucie z preparatów**: „Nałóż” każdej receptury z Zatruciem dolicza je celowi, także receptury bez innych
+  efektów; Pył przy każdym „Nałóż” z obszaru. Oliwa nie dolicza, bo Wodraczeń zatruwa Podpalonego na początku jego
+  tury. „O 1 mniej Zatrucia” dotyczy mikstur i maści tego, kto ich używa albo je podaje; efekty się sumują, Zatrucie
+  nie spada poniżej 0. Pęknięta Śledziona dodaje 1 Zatrucia także z preparatów. Inna możliwość: karta tylko
+  przypomina o Zatruciu. Zmiana: `daneNakladania` w `module/walka/efekty-czasowe.mjs` i `zatrucieReceptury`
+  w `module/rules/efekty-czasowe.mjs`.
+- **Dawki trucizny**: dawek ubywa przy „Nałóż” na karcie ataku (bez kliknięcia zostają na broni, cofnięcie ich nie
+  przywraca). Truciznę można nałożyć na każdą założoną broń, także dystansową (zatrute pociski), domyślnie 3 dawki;
+  dłonie tylko z Tatuażem Skorpiona. Zatrucie mnoży się przez liczbę dawek, a efekt receptury nakłada się raz. Mistrz
+  Trucia czytany dosłownie: przy jednej aktywowanej dawce broń nic nie traci. Wstrząs zadaje 3 obrażenia Obuchowe
+  przez Odporność. Jad, Wstrząs i Ukłucie liczą się wobec pierwszego celu; Jad, Wstrząs i Do Krwiobiegu działają
+  tylko w trwającej walce. Szybkiego Trucia system nie sprawdza. Wiele skutków trucizn nadal zadaje się ręcznie, bo
+  receptury trucizn nie mają efektów do „Nałóż”. Inna możliwość: dawki ubywają przy trafieniu, zawsze co najmniej
+  jedna, tylko broń biała, każda dawka nakłada cały efekt. Zmiana: `module/rules/trucizny.mjs` i
+  `module/walka/trucizny.mjs`.
 - **Darmowy poziom umiejętności** (Trening Bojowy, Wzrost Mocy; także Mag, Czarownik, Guślarz i Kapłan): przycisk
   „Podnieś” przy zdolności podnosi umiejętność o 1, a karta nie liczy za ten poziom PD, dopóki umiejętność go ma;
   limitu z atrybutu system nie sprawdza. Gdy postać straci poziom archetypu, umiejętność zostaje wyższa, ale liczy się

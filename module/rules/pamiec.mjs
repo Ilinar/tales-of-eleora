@@ -71,6 +71,9 @@ function wpisOkresu(pamiec, okres, klucze) {
   return klucze?.[okres] && wpis.klucz === klucze[okres] ? wpis : null;
 }
 
+/** Wszystkie liczniki zdarzeń z tej tury, rundy albo walki ({zdarzenie: ile}); pusto poza walką (Wstrząs: różne trucizny na celu). */
+export const zdarzeniaOkresu = (pamiec, okres, klucze) => ({ ...(wpisOkresu(pamiec, okres, klucze)?.ile ?? {}) });
+
 /** Ile razy zdarzenie zaszło w tej turze („tura”), rundzie („runda”) albo walce („walka”); 0 poza walką. */
 export function ileZdarzen(pamiec, zdarzenie, okres, klucze) {
   return n(wpisOkresu(pamiec, okres, klucze)?.ile?.[zdarzenie]);

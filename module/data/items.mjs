@@ -112,7 +112,9 @@ export class BronData extends foundry.abstract.TypeDataModel {
       bezBroni: new f.BooleanField({ initial: false }), // atak bez broni (Pięści, kopniak): działa jak atak bez broni z zasad
       naturalna: new f.BooleanField({ initial: false }), // część ciała z mutacji (Kły, Szczypce, Niedźwiedzia Łapa): atak bez broni białej
       czasowy: czasowy(),                       // efekt nakładany na trafiony cel
-      progEfektu: liczba(0, { min: 0 })         // od ilu zadanych obrażeń (0 = po każdym trafieniu)
+      progEfektu: liczba(0, { min: 0 }),        // od ilu zadanych obrażeń (0 = po każdym trafieniu)
+      // Trucizna nałożona na broń (rules/trucizny.mjs): stan tej postaci, a nie treść broni, więc bez pola w tools/pola.mjs.
+      trucizna: new f.SchemaField({ receptura: tekst(), nazwa: tekst(), dawki: liczba(0, { min: 0 }) })
     };
   }
 

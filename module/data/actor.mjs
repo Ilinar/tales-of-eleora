@@ -20,6 +20,8 @@ const ulamek = (initial = 0) => new f.NumberField({ required: true, nullable: fa
 const tekst = (initial = "") => new f.StringField({ required: true, blank: true, initial });
 /** Lista nazwanych bonusów {nazwa, wartosc}, jak sloty „+ Dodaj bonus” w Roll20. */
 const bonusy = () => new f.ArrayField(new f.SchemaField({ nazwa: tekst(), wartosc: liczba() }));
+/** Trucizna na broni albo dłoni (rules/trucizny.mjs): id receptury postaci, nazwa trucizny i dawki, które zostały. */
+export const trucizna = () => new f.SchemaField({ receptura: tekst(), nazwa: tekst(), dawki: liczba(0, { min: 0 }) });
 /** Lista kluczy atrybutów dodawanych do wartości (sloty „+ Dodaj atrybut” w Roll20). */
 const atrybutyBonusowe = () => new f.ArrayField(new f.StringField({ required: true, blank: true, initial: "" }));
 
@@ -145,6 +147,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
         emocje: new f.SchemaField(Object.fromEntries(EMOCJE_PODSTAWOWE.map(k => [k, liczba(0, { min: 0 })])))
       }),
       alchemia: new f.SchemaField({ mod: liczba() }),
+      // Trucizna na gołych dłoniach (Mazari, Tatuaż Skorpiona): receptura, nazwa i dawki każdej dłoni (rules/trucizny.mjs).
+      dlonie: new f.SchemaField({ prawa: trucizna(), lewa: trucizna() }),
 
       // Zwierzęcy Towarzysze: uuid aktorów świata (rules/towarzysze.mjs). Bestia nie ma tego pola.
       towarzysze: new f.ArrayField(new f.StringField({ required: true, blank: false })),

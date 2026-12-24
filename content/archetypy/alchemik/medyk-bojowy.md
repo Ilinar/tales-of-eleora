@@ -20,6 +20,10 @@ efekty:
     wartosc: 1
     zaKazde: sukcesy z Chirurgicznej Precyzji
     odPoziomu: 3
+  # Poziom 9 – Perfekcyjne Podanie: mikstury i maści, które używasz albo podajesz, dają przy „Nałóż” o 1 mniej Zatrucia.
+  - statystyka: zatrucieMikstur
+    wartosc: 1
+    odPoziomu: 9
   # Poziom 2 – Bieg Medyka: Dobycie produktu alchemicznego bez Reakcji, razem z akcją Ruchu (przycisk wśród darmowych działań).
   - darmowe: inne
     opis: Dobycie produktu alchemicznego w ramach akcji Ruchu.
@@ -102,7 +106,7 @@ Od tej pory bonus z Analizy traktuj jako pasywną premię do Obrony – ten bonu
 
 Używane i podawane przez ciebie mikstury i maści mają o 1 mniej Zatrucia.
 
-*W Foundry: system tego nie liczy. Gdy dopisujesz postaci Zatrucie z mikstury albo maści, którą użyłeś albo podałeś, wpisz o 1 mniej.*
+*W Foundry: gdy używasz albo podajesz miksturę lub maść, przycisk „Nałóż” na jej karcie dolicza celowi o 1 mniej Zatrucia.*
 
 ## Poziom 10 – Błyskawiczna Pomoc
 

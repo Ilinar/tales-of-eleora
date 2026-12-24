@@ -124,3 +124,6 @@
 - 4.10m (skutki Okrzyków) i 4.10n (Okrzyki z poziomu przez pole przedmioty) gotowe, 651 testów; naprawa flagi przedmiotów poziomu teraz jednorazowa (flaga przedmiotyPoziomowNaprawione).
 - Worker 4.10: wysłane 4.10o i 4.10p.
 - 4.10o (Rogi, Uścisk raka) i 4.10p (darmowy poziom: Trening Bojowy, Wzrost Mocy, też magiczne archetypy) gotowe, 659 testów; wpis Wzrost Mocy usunięty z DO-DECYZJI.
+- Worker 4.10: wysłane 4.10q i 4.10r (ostatnie).
+- Testy e2e 4.10b–j (5265361): 94/94, konsola czysta. Do poprawy po 4.10r: (1) napis „wykorzystana” w pytaniu o koszt mówi „w tej turze albo rundzie” także przy okresie walka (lang/pl.json ~963, module/walka/ulgi.mjs:16); (2) Flanka zaznacza się przy ataku z daleka (module/walka/polozenie.mjs ~110–131, też Wężowa Flanka).
+- 4.10q (Zatrucie z preparatów) i 4.10r (dawki trucizny) gotowe, 672 testy. Wszystkie partie 4.10 zrobione; część Wybory z projektu 4.10 usunięta. Następnie: dwie drobne poprawki z testów e2e, potem przegląd etapu 4.

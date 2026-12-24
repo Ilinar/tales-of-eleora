@@ -661,6 +661,9 @@ export const EFEKTY_ATUTOW = {
   pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", "magia", "hart", "zwinnosc", "odskok", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
     "splendor", "inicjatywa", "heroizmSesji", "brawura", "ciezarPancerza", "zasiegDystansowy", "zasiegWrecz", "zasiegOkrzyku", "koncentracja",
+    // `zatrucieMikstur`: o tyle mniej Zatrucia z mikstur i maści, które postać używa albo podaje (przy „Nałóż” receptury;
+    // rules/efekty-czasowe.mjs → zatrucieReceptury), np. Perfekcyjne Podanie.
+    "zatrucieMikstur",
     // Obszary na mapie (OBSZARY): metry obszaru Pyłu i Oliwy, metry każdej strefy Petardy, tury Pyłu i Oliwy.
     ...CELE_OBSZAROW] },
   // Limit na turę (Akcje, Reakcje), limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3)
@@ -1103,6 +1106,20 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   z przyciskiem „Nałóż” Oliwy z Tatuażu Salamandry (Mazari, Droga Salamandra);
  * - `wybuchSalamandry`: karta natarcia Oliwą (Tatuaż Salamandry) ma przycisk „Połóż obszar” Oliwy (Mazari, Droga
  *   Salamandra).
+ * Dawki trucizny na broni i dłoniach (rules/trucizny.mjs, walka/trucizny.mjs; przycisk „Nałóż na broń” w panelu Alchemii):
+ * - `truciznaNaDlonie`: „Nałóż na broń” pozwala wybrać też prawą albo lewą dłoń, a atak bez broni aktywuje truciznę
+ *   z dłoni (Mazari, Tatuaż Skorpiona);
+ * - `szczypce`: trafienie bez broni aktywuje 2 dawki zamiast 1 (Mazari, Szczypce);
+ * - `zadlo`: atak z ramki tej zdolności aktywuje wszystkie dawki dłoni (Mazari, Żądło);
+ * - `jednomierne`: trucizna nałożona na jedną dłoń trafia też na drugą w tej samej liczbie dawek (Mazari, Jednomierne
+ *   nakładanie);
+ * - `jad`: atak, który dobija do 2 dawek tej samej trucizny na jednym celu w turze, daje trzecią (Mazari, Jad);
+ * - `uklucie`: +1 aktywowana dawka za każde 2 znaczniki Celowania na celu (Truciciel, Ukłucie);
+ * - `doKrwiobiegu`: pierwszy atak z trucizną po reakcji Do Krwiobiegu w tej turze zadaje 2 Zatrucia więcej: pozycja okna
+ *   ataku, zaznaczona sama (Truciciel);
+ * - `wstrzas`: atak z trucizną inną niż ta, którą cel dostał od ciebie w tej turze, daje drugi przycisk „Nałóż”
+ *   z 3 obrażeniami Ogłuszającymi (Truciciel, Wstrząs);
+ * - `mistrzTrucia`: aktywacja zużywa o 1 dawkę mniej (Truciciel, Mistrz Trucia).
  * `zdolnosc`: skrypt zmienia zdolność o tej nazwie (pozycję z listy akcji albo efekt nakładany); `koniec`: nowy koniec
  * efektu nakładanego tej zdolności (KONIEC_EFEKTU).
  */
@@ -1228,6 +1245,16 @@ export const SKRYPTY_ATUTOW = {
   szpica: { etykieta: "EL.Atut.skrypty.szpica" },
   przeszywajacePchniecie: { etykieta: "EL.Atut.skrypty.przeszywajacePchniecie" },
   naciecie: { etykieta: "EL.Atut.skrypty.naciecie" },
+  // Dawki trucizny (rules/trucizny.mjs): Mazari (Skorpion, Żmija) i Truciciel. `pamiec`: warunek z pamięci walki.
+  truciznaNaDlonie: { etykieta: "EL.Atut.skrypty.truciznaNaDlonie" },
+  szczypce: { etykieta: "EL.Atut.skrypty.szczypce" },
+  zadlo: { etykieta: "EL.Atut.skrypty.zadlo" },
+  jednomierne: { etykieta: "EL.Atut.skrypty.jednomierne" },
+  jad: { etykieta: "EL.Atut.skrypty.jad", pamiec: true },
+  uklucie: { etykieta: "EL.Atut.skrypty.uklucie" },
+  doKrwiobiegu: { etykieta: "EL.Atut.skrypty.doKrwiobiegu", pamiec: true },
+  wstrzas: { etykieta: "EL.Atut.skrypty.wstrzas", pamiec: true },
+  mistrzTrucia: { etykieta: "EL.Atut.skrypty.mistrzTrucia" },
   naPrzestrzal: { etykieta: "EL.Atut.skrypty.naPrzestrzal" },
   poNogach: { etykieta: "EL.Atut.skrypty.poNogach" },
   krwaweDziury: { etykieta: "EL.Atut.skrypty.krwaweDziury" },

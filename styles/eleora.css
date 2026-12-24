@@ -228,6 +228,7 @@
 .eleora :is(.lista-przedmiotow, .trwa-litania) .akcja-reakcja button { flex: 0 0 auto; width: auto; min-height: 20px; line-height: 1.5; padding: 0 0.4rem; white-space: nowrap; }
 .eleora .tabela-atakow .ladowanie { display: inline-block; margin-left: 0.4rem; padding: 0 0.35rem; border: 1px solid var(--el-ramka); border-radius: 3px; font-size: 0.85em; color: var(--el-szary); cursor: pointer; }
 .eleora .tabela-atakow .ladowanie.gotowa { color: var(--el-sukces); border-color: var(--el-sukces); }
+.eleora .tabela-atakow .trucizna { display: inline-block; margin-left: 0.4rem; padding: 0 0.35rem; border: 1px solid var(--el-ramka); border-radius: 3px; font-size: 0.85em; color: var(--el-szary); cursor: pointer; }
 .eleora .tabela-atakow .ladowanie.zacieta { color: var(--el-porazka); border-color: var(--el-porazka); font-weight: bold; }
 /* Celowanie: lista przeciwników */
 .eleora .przyciski-celowania { display: flex; gap: 0.3rem; margin-bottom: 0.3rem; }

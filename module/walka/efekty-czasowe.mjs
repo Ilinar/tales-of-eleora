@@ -4,7 +4,7 @@
  */
 import { SYSTEM_ID, ATRYBUTY, IKONY_PRZEDMIOTOW, STANY, TYPY_OBRAZEN, WARTOSCI_UZYWAJACEGO, UMIEJETNOSCI, GRUPY_DARMOWEGO_POZIOMU } from "../config.mjs";
 import {
-  maCzasowy, poTurze, ktoOdlicza, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, przebicieSporuOkrzyku,
+  maCzasowy, zatrucieReceptury, poTurze, ktoOdlicza, celeNakladania, efektyRzucajacego, listaNakladania, kluczNalozenia, juzNalozono, nalozonoCoNajmniej, rosnie, ileRazy, przebicieSporuOkrzyku,
   liczbaRazy, pomnozEfekt, warunekZAtaku, wartosciUzywajacego, koniecPrzyUzyciu, razyDlaCelu, obrazeniaNakladane, razyZnane, nakladaSamo, stanyPoNalozeniu
 } from "../rules/efekty-czasowe.mjs";
 import { policzObrazenia } from "../rules/obrazenia.mjs";
@@ -18,6 +18,7 @@ import { efektOkrzyku } from "../rules/magia.mjs";
 import { etykietaCelu } from "../apps/arkusz-przedmiotu.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { poNalozeniuOkrzyku } from "./okrzyki.mjs";
+import { poNalozeniuTrucizny } from "./trucizny.mjs";
 import { opisKoncaStanu, silaPostaci } from "../czat/koniec-stanu.mjs";
 import { kartaZWiadomosci, ocenKarte, wynikCelu, zadajZKarty } from "../czat/karty.mjs";
 import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, wKolejceZastosowan, uprawniony, autorWiarygodny, wykonawcaMoze } from "../czat/socket.mjs";
@@ -98,15 +99,19 @@ export function opisCzasuEfektu(system) {
  */
 export function daneNakladania(aktor, item, { razy = null } = {}) {
   const czasowy = item?.system?.czasowy;
-  if (!maCzasowy(czasowy)) return null;
+  // Receptura dolicza celowi swoje Zatrucie jako obrażenia typu Zatrucie, więc „Nałóż” ma też receptura bez innych efektów.
+  const zatrucie = item?.type === "receptura" ? zatrucieReceptury(item.system, aktor.system?.atuty ?? []) : 0;
+  if (!maCzasowy(czasowy) && !(zatrucie > 0)) return null;
   const zeSkryptu = item.type === "zdolnosc" ? koniecZeSkryptow(aktor.system?.skrypty ?? [], item.name) : null;
-  const koniec = zeSkryptu ?? czasowy.koniec ?? "turaCelu";
+  const koniec = zeSkryptu ?? czasowy?.koniec ?? "turaCelu";
   const liczy = koniec === "turaBiezaca" ? "" : aktor.uuid;
   const pule = { ...puleAtrybutow(aktor.system), ...wartosciUzywajacego(aktor.system) };
   return {
-    nazwa: czasowy.nazwa || item.name, img: item.img, klucz: item.uuid, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${item.name}`,
-    tury: czasowy.tury, koniec, liczy, coIle: czasowy.coIle ?? 1, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy.efekty), pule), stany: foundry.utils.deepClone(czasowy.stany),
-    obrazenia: foundry.utils.deepClone(czasowy.obrazenia ?? []), ...(Number.isInteger(razy) ? { razy: Math.max(0, razy) } : {}),
+    nazwa: czasowy?.nazwa || item.name, img: item.img, klucz: item.uuid, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${item.name}`,
+    tury: czasowy?.tury ?? 0, koniec, liczy, coIle: czasowy?.coIle ?? 1, efekty: efektyRzucajacego(foundry.utils.deepClone(czasowy?.efekty ?? []), pule),
+    stany: foundry.utils.deepClone(czasowy?.stany ?? []),
+    obrazenia: [...foundry.utils.deepClone(czasowy?.obrazenia ?? []),
+      ...(zatrucie > 0 ? [{ typ: "zatrucie", wartosc: zatrucie, nieuniknione: false, rosnie: false }] : [])], ...(Number.isInteger(razy) ? { razy: Math.max(0, razy) } : {}),
     ...(item.type === "bron" ? { bron: true, prog: item.system.progEfektu } : {}),
     cele: [...game.user.targets].filter(t => t.actor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }))
   };
@@ -267,7 +272,7 @@ function naloz(dane, nadawca) {
  * `ponownie`: ten efekt z tej wiadomości już trafił na cel (słabszy wynik), więc wpis się wymienia, a Krwawienia,
  * które się sumują, drugi raz nie dochodzą.
  */
-async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: kluczWiadomosci }, ponownie = false, nadawca = game.user.id) {
+async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: kluczWiadomosci, razy = null }, ponownie = false, nadawca = game.user.id) {
   const d = koniecWChwiliNalozenia(dane);
   const aktor = await fromUuid(cel);
   if (!aktor?.system?.zdrowie) return false;
@@ -277,6 +282,8 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: 
   await zapiszZastosowanie(message, { klucz: `efekt:${kluczWiadomosci}`, rodzaj: "efekt", kto: nadawca, aktor, zmiany,
     dane: { cel, nr, klucz: kluczWiadomosci }, opis: F("EL.Karta.stanNalozony", { stan: d.nazwa }) });
   await wykonaj("nalozono", { wiadomosc: message.id, klucz: kluczWiadomosci }, message.isOwner);
+  // Trucizna z broni (walka/trucizny.mjs): dawki ubywają raz, przy pierwszym nałożeniu na ten cel z tej karty.
+  if ((d.trucizna || d.wstrzas) && !ponownie) await poNalozeniuTrucizny(d, aktor, razy);
   return true;
 }
 
@@ -432,9 +439,11 @@ function stanKarty(message, d) {
   }));
   const atak = karta.atak?.cele.map(c => {
     const wynik = wynikCelu(karta, c, ocena);
-    return { aktor: c.aktor, trafiony: !!wynik?.trafienie, obrazenia: wynik?.obrazenia?.[0]?.wynik ?? 0 };
+    // `fizyczne`: Obrażenia Fizyczne po Pancerzu ze wszystkich części ataku (trucizna działa od 1).
+    return { aktor: c.aktor, trafiony: !!wynik?.trafienie, obrazenia: wynik?.obrazenia?.[0]?.wynik ?? 0,
+      fizyczne: (wynik?.obrazenia ?? []).filter(o => o.typ === "fizyczne").reduce((s, o) => s + (Number(o.wynik) || 0), 0) };
   });
-  return { zdany, cele: celeNakladania({ zdany, spor, sporZMenu: !!karta.spor?.zMenu, atak, prog: d.prog, kazdyCel: !!d.kazdyCel }, d.cele) };
+  return { zdany, cele: celeNakladania({ zdany, spor, sporZMenu: !!karta.spor?.zMenu, atak, prog: d.prog, kazdyCel: !!d.kazdyCel, fizyczne: !!d.fizyczne }, d.cele) };
 }
 
 /* ---------- Samoczynne nakładanie (ustawienie świata „nakladanieEfektow”) ---------- */

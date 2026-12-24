@@ -105,6 +105,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       inkantujPiesn: ArkuszPostaci.#inkantujPiesn,
       rzutOkrzyku: ArkuszPostaci.#rzutOkrzyku,
       rzucPreparat: ArkuszPostaci.#rzucPreparat,
+      truciznaNaBron: ArkuszPostaci.#truciznaNaBron,
+      zmyjTrucizne: ArkuszPostaci.#zmyjTrucizne,
       atak: ArkuszPostaci.#atak,
       naladuj: ArkuszPostaci.#naladuj,
       ladowanie: ArkuszPostaci.#ladowanie,
@@ -248,7 +250,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     // Sekcja Dzikiej Magii: dla Czarownika albo postaci, która ma Emanację.
     const emocje = maEmocje(aktor) ? daneSekcjiEmocji(aktor) : null;
     const receptury = Object.entries(RODZAJE_RECEPTUR)
-      .map(([k, r]) => ({ nazwa: L(r.etykieta), rzut: PREPARATY_DO_RZUTU.includes(k), lista: typ("receptura").filter(i => (RODZAJE_RECEPTUR[i.system.rodzaj] ? i.system.rodzaj : "inne") === k) }))
+      .map(([k, r]) => ({ nazwa: L(r.etykieta), rzut: PREPARATY_DO_RZUTU.includes(k), trucizna: k === "trucizna", lista: typ("receptura").filter(i => (RODZAJE_RECEPTUR[i.system.rodzaj] ? i.system.rodzaj : "inne") === k) }))
       .filter(g => g.lista.length);
 
     const plemie = typ("plemie")[0] ?? null;
@@ -276,6 +278,9 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const bezBroni = doAtaku.wbudowane
       ? { img: PIESCI.img, zasieg: PIESCI.system.zasieg, pula: pulaBroni(PIESCI.system), obrazenia: opisObrazen(PIESCI.system) } : null;
     const zwykleBronie = bronie.filter(b => !b.item.system.bezBroni);
+    // Trucizna na dłoniach (Tatuaż Skorpiona): przy atakach bez broni.
+    const truciznaDloni = ["prawa", "lewa"].filter(k => s.dlonie?.[k]?.dawki > 0)
+      .map(k => ({ gdzie: k, tekst: `${L(`EL.Trucizna.${k}`)}: ${s.dlonie[k].nazwa} (${s.dlonie[k].dawki})` }));
     const okrzyki = typ("okrzyk").map(i => ({
       item: i, umiejetnosc: L(UMIEJETNOSCI[i.system.umiejetnosc]?.etykieta ?? ATRYBUTY[i.system.atrybut]?.etykieta ?? "")
     }));
@@ -319,7 +324,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       edytowalny: this.isEditable,
       // Na zakładce Postać tylko w trakcie tworzenia; postać z PD z sesji jest już w grze.
       kreatorNaPostaci: this.isEditable && !s.tworzenie.zakonczone && s.pd.zdobyte <= 0,
-      atrybuty, bronie, bronieZalozone, bezBroni,
+      atrybuty, bronie, bronieZalozone, bezBroni, truciznaDloni,
       brakZalozonej: zwykleBronie.length > 0 && !zwykleBronie.some(b => b.item.system.zalozona), cechy, przedmioty, stany, stanyAktywne, stanyPozostale, zaklecia, trwaZaklecie, arkana, wiara, emocje, sekcjeMagii: !!(arkana || wiara || emocje), receptury,
       okrzyki,
       opcjeUmiejetnosciMagii: { "": L("EL.Brak"), ...Object.fromEntries(UMIEJETNOSCI_MAGII.map(k => [k, L(UMIEJETNOSCI[k].etykieta)])) },
@@ -657,6 +662,28 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     const { rzucPreparat } = await import("../walka/preparaty.mjs");
     // Przyciski A i R (data-koszt); bez kosztu na przycisku: Akcja.
     return rzucPreparat(this.document, { receptura: item, szybki: ev.shiftKey, koszt: el.dataset.koszt === "reakcja" ? "reakcja" : "akcja" });
+  }
+
+  /** „Nałóż na broń” przy truciźnie w panelu Alchemii (walka/trucizny.mjs → truciznaNaBron). */
+  static async #truciznaNaBron(ev, el) {
+    const item = this.document.items.get(el.closest("[data-item-id]")?.dataset.itemId);
+    if (!item) return;
+    const { truciznaNaBron } = await import("../walka/trucizny.mjs");
+    return truciznaNaBron(this.document, item, { szybki: ev.shiftKey, koszt: el.dataset.koszt === "reakcja" ? "reakcja" : "akcja" });
+  }
+
+  /** Klik w truciznę przy broni albo dłoni w ramce Ataki: po potwierdzeniu broń (dłoń) jest czysta. */
+  static async #zmyjTrucizne(ev, el) {
+    const gdzie = el.dataset.gdzie;
+    const bron = gdzie === "bron" ? this.document.items.get(el.dataset.itemId) : null;
+    const stan = bron ? bron.system.trucizna : this.document.system.dlonie?.[gdzie];
+    if (!stan?.dawki) return;
+    const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: stan.nazwa || game.i18n.localize("EL.Trucizna.nazwa") },
+      content: `<p>${foundry.utils.escapeHTML(game.i18n.format("EL.Trucizna.zmyjPytanie", { nazwa: stan.nazwa, ile: stan.dawki }))}</p>`, rejectClose: false });
+    if (!ok) return;
+    const pusty = { receptura: "", nazwa: "", dawki: 0 };
+    if (bron) await bron.update({ "system.trucizna": pusty });
+    else await this.document.update({ [`system.dlonie.${gdzie}`]: pusty });
   }
 
   static #rzutOkrzyku(ev, el) {

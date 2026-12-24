@@ -126,6 +126,11 @@ efekty:
   - statystyka: zatrucie
     wartosc: 2
     odPoziomu: 8
+  # Wąż, poziom 10 – Medycyna Węża: maści i mikstury, które używasz, dają przy „Nałóż” o 1 mniej Zatrucia.
+  - statystyka: zatrucieMikstur
+    wartosc: 1
+    droga: Wąż
+    odPoziomu: 10
   # Baran, poziom 5 – Z główki: darmowy atak wręcz głową w Szarży (okno ataku bez Akcji).
   - darmowe: atak
     nazwa: Z główki
@@ -266,6 +271,26 @@ skrypty:
   # Baran, poziom 7 – Rogi: w ataku bez broni pozycja okna ataku z obrażeniami równymi podwojonej Sile (tylko z Szarży).
   - skrypt: rogi
     droga: Baran
+    odPoziomu: 7
+  # Skorpion, poziom 1 – Tatuaż: trucizna na dłoniach („Nałóż na broń” pozwala wybrać dłoń, atak bez broni ją aktywuje).
+  - skrypt: truciznaNaDlonie
+    droga: Skorpion
+    odPoziomu: 1
+  # Skorpion, poziom 3 – Szczypce: trafienie bez broni aktywuje 2 dawki trucizny.
+  - skrypt: szczypce
+    droga: Skorpion
+    odPoziomu: 3
+  # Skorpion, poziom 7 – Żądło: atak z tej akcji aktywuje wszystkie dawki trucizny z dłoni.
+  - skrypt: zadlo
+    droga: Skorpion
+    odPoziomu: 7
+  # Skorpion, poziom 10 – Jednomierne nakładanie: trucizna nałożona na jedną dłoń trafia też na drugą.
+  - skrypt: jednomierne
+    droga: Skorpion
+    odPoziomu: 10
+  # Żmija, poziom 7 – Jad: atak, który dobija do 2 dawek tej samej trucizny na celu w turze, daje trzecią.
+  - skrypt: jad
+    droga: Żmija
     odPoziomu: 7
 # Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
 czasowy:
@@ -508,32 +533,32 @@ Gdy nacierasz swoje ciało Oliwą, możesz zdecydować, by efekt oliwy został w
 
 Potrafisz nałożyć truciznę na gołe dłonie – jeśli to zrobisz, twoje ataki wręcz zadają Obrażenia Fizyczne.
 
-*W Foundry: okno ataku bez broni ma pozycję „Tatuaż (Skorpion)”. Zaznacz ją, gdy masz truciznę na dłoniach: obrażenia ataku staną się Fizyczne. Dawek trucizny system nie liczy.*
+*W Foundry: przycisk „Nałóż na broń” przy truciźnie w panelu Alchemii pozwala wybrać prawą albo lewą dłoń. Gdy dłoń ma truciznę, okno ataku bez broni ma pozycję tej trucizny i od razu zaznaczoną pozycję „Tatuaż (Skorpion)”, więc obrażenia ataku stają się Fizyczne. „Nałóż” trucizny na karcie ataku zużywa dawki z dłoni.*
 
 ### Poziom 3 – Szczypce
 
 Twoje trafienia za pomocą gołych dłoni aktywują dwie dawki trucizny zamiast jednej.
 
-*W Foundry: system nie liczy dawek trucizny. Przy trafieniu gołymi dłońmi aktywuj sam dwie dawki.*
+*W Foundry: pozycja trucizny w oknie ataku bez broni aktywuje dwie dawki, a „Nałóż” trucizny na karcie ataku zużywa obie.*
 
 ### Poziom 5 – Natura Skorpiona
 
 Gdy flankujesz przeciwnika (z Pełnej Flanki), twoje ataki zadają dodatkowe obrażenia równe liczbie dawek trucizny nałożonych na używaną broń lub dłoń.
 
-*W Foundry: okno ataku ma pozycję „Natura Skorpiona”. Przy ataku z Pełnej Flanki (gdy żetony stoją na mapie, okno zaznacza wtedy samo pozycję „Flanka”) wpisz w niej liczbę dawek trucizny na broni albo dłoni, a obrażenia wzrosną o tyle. System nie liczy dawek.*
+*W Foundry: okno ataku ma pozycję „Natura Skorpiona”. Przy ataku z Pełnej Flanki (gdy żetony stoją na mapie, okno zaznacza wtedy samo pozycję „Flanka”) wpisz w niej liczbę dawek trucizny na broni albo dłoni, a obrażenia wzrosną o tyle. Liczbę dawek znajdziesz przy broni albo przy ataku bez broni w ramce Ataki.*
 
 ### Poziom 7 – Żądło
 
 > **Żądło** (akcja Ataku)
 > Ten atak, jeśli trafi, wyzwala wszystkie dawki Trucizny nałożone na użytą w nim dłoń.
 
-*W Foundry: „Żądło” na liście akcji otwiera okno ataku. Po trafieniu aktywuj sam wszystkie dawki trucizny z tej dłoni.*
+*W Foundry: „Żądło” na liście akcji otwiera okno ataku. Atakuj bez broni: pozycja trucizny dłoni aktywuje wtedy wszystkie jej dawki, a „Nałóż” trucizny na karcie ataku zużywa je wszystkie. Gdy obie dłonie mają truciznę, zostaw zaznaczoną tylko pozycję dłoni, którą atakujesz.*
 
 ### Poziom 10 – Jednomierne nakładanie
 
 Gdy nakładasz Truciznę na jedną z dłoni, druga jest traktowana tak, jakbyś nałożył na nią tę samą liczbę dawek trucizny.
 
-*W Foundry: system nie liczy dawek trucizny. Po nałożeniu trucizny na jedną dłoń licz tyle samo dawek na drugiej.*
+*W Foundry: gdy nakładasz truciznę na jedną dłoń przyciskiem „Nałóż na broń”, druga dłoń dostaje tyle samo dawek tej trucizny.*
 
 ## Droga – Sokół
 
@@ -633,7 +658,7 @@ Gdy nakładasz na siebie Maść, wszyscy sąsiadujący z tobą sojusznicy otrzym
 
 Używane przez ciebie Maści i Mikstury nakładają o jeden mniej Zatrucia.
 
-*W Foundry: system tego nie liczy. Gdy dopisujesz Zatrucie z twojej maści albo mikstury, wpisz o 1 mniej.*
+*W Foundry: gdy używasz maści albo mikstury, przycisk „Nałóż” na jej karcie dolicza celowi o 1 mniej Zatrucia.*
 
 ## Droga – Żaba
 
@@ -694,7 +719,7 @@ Zawsze gdy twój Atak zatruje przeciwnika, możesz wykonać przeciw niemu Atak O
 
 Gdy w jednej turze nałożysz jednemu przeciwnikowi dwie dawki tej samej Trucizny, jest on traktowany tak, jakby otrzymał też trzecią.
 
-*W Foundry: system nie liczy dawek trucizny. Po drugiej dawce tej samej Trucizny w turze aktywuj sam trzecią.*
+*W Foundry: gdy atak dobija do dwóch dawek tej samej Trucizny na jednym przeciwniku w tej turze, pozycja trucizny w oknie ataku liczy też trzecią dawkę, a „Nałóż” dolicza jej Zatrucie. Trzecia dawka nie ubywa z broni. System liczy to tylko w walce, z przebiegu tury.*
 
 ### Poziom 10 – Gruczoły Jadowe
 

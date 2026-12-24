@@ -27,7 +27,9 @@
           <tr class="draggable" data-item-id="{{item.id}}">
             <td><img src="{{item.img}}" alt=""></td>
             <td><a class="nazwa" data-action="itemEdytuj">{{item.name}}</a>
-              {{#with item.system.ladowanie}}{{#if laduje}}<a class="ladowanie{{#if zacieta}} zacieta{{/if}}{{#if naladowana}} gotowa{{/if}}" data-action="ladowanie" data-item-id="{{../item.id}}" data-tooltip="EL.Bron.stanLadowania">{{#if zacieta}}{{localize "EL.Bron.zacieta"}} {{/if}}{{#if naladowana}}{{localize "EL.Bron.naladowana"}}{{else}}{{ile}}/{{potrzeba}}{{/if}}</a>{{/if}}{{/with}}</td>
+              {{#with item.system.ladowanie}}{{#if laduje}}<a class="ladowanie{{#if zacieta}} zacieta{{/if}}{{#if naladowana}} gotowa{{/if}}" data-action="ladowanie" data-item-id="{{../item.id}}" data-tooltip="EL.Bron.stanLadowania">{{#if zacieta}}{{localize "EL.Bron.zacieta"}} {{/if}}{{#if naladowana}}{{localize "EL.Bron.naladowana"}}{{else}}{{ile}}/{{potrzeba}}{{/if}}</a>{{/if}}{{/with}}
+              {{#if item.system.bezBroni}}{{#each @root.truciznaDloni}}<a class="trucizna" data-action="zmyjTrucizne" data-gdzie="{{gdzie}}" data-tooltip="EL.Trucizna.zmyj">{{tekst}}</a>{{/each}}
+              {{else}}{{#with item.system.trucizna}}{{#if dawki}}<a class="trucizna" data-action="zmyjTrucizne" data-gdzie="bron" data-item-id="{{../item.id}}" data-tooltip="EL.Trucizna.zmyj">{{nazwa}} ({{dawki}})</a>{{/if}}{{/with}}{{/if}}</td>
             <td>{{pula}}k</td>
             <td>{{obrazeniaTekst}}</td>
             <td>{{item.system.zasieg}}</td>
@@ -50,7 +52,8 @@
           {{#if bezBroni}}
           <tr>
             <td><img src="{{bezBroni.img}}" alt=""></td>
-            <td>{{#if edytowalny}}<a class="nazwa" data-action="piesciEdytuj" data-tooltip="EL.Bron.piesciEdytuj">{{localize "EL.Bron.bezBroni"}}</a>{{else}}{{localize "EL.Bron.bezBroni"}}{{/if}}</td>
+            <td>{{#if edytowalny}}<a class="nazwa" data-action="piesciEdytuj" data-tooltip="EL.Bron.piesciEdytuj">{{localize "EL.Bron.bezBroni"}}</a>{{else}}{{localize "EL.Bron.bezBroni"}}{{/if}}
+              {{#each truciznaDloni}}<a class="trucizna" data-action="zmyjTrucizne" data-gdzie="{{gdzie}}" data-tooltip="EL.Trucizna.zmyj">{{tekst}}</a>{{/each}}</td>
             <td>{{bezBroni.pula}}k</td><td>{{bezBroni.obrazenia}}</td><td>{{bezBroni.zasieg}}</td><td></td>
             <td>
               <div class="akcja-reakcja">
@@ -128,6 +131,7 @@
           <span class="info">{{localize "EL.Zaklecie.poziom"}} {{system.poziom}}{{#if system.zatrucie}} · {{localize "EL.Zatrucie.nazwa"}} {{system.zatrucie}}{{/if}}</span>
           <input class="ilosc" type="number" value="{{system.ilosc}}" min="0" data-pole-itemu="system.ilosc" data-item-id="{{id}}" data-min="0" data-max="999" data-tooltip="EL.Przedmiot.ilosc">
           {{#if ../rzut}}<span class="akcja-reakcja"><button type="button" class="rzut" data-action="rzucPreparat" data-koszt="akcja" data-tooltip="EL.Rzut.przycisk" aria-label="{{localize 'EL.Rzut.przycisk'}}"><i class="fa-solid fa-bomb"></i> <span class="koszt koszt-akcja">A</span></button><button type="button" class="rzut" data-action="rzucPreparat" data-koszt="reakcja" data-tooltip="EL.Rzut.przyciskReakcja" aria-label="{{localize 'EL.Rzut.przyciskReakcja'}}"><i class="fa-solid fa-bomb"></i> <span class="koszt koszt-reakcja">R</span></button></span>{{/if}}
+          {{#if ../trucizna}}<span class="akcja-reakcja"><button type="button" class="rzut" data-action="truciznaNaBron" data-koszt="akcja" data-tooltip="EL.Trucizna.przycisk" aria-label="{{localize 'EL.Trucizna.przycisk'}}"><i class="fa-solid fa-flask"></i> <span class="koszt koszt-akcja">A</span></button><button type="button" class="rzut" data-action="truciznaNaBron" data-koszt="reakcja" data-tooltip="EL.Trucizna.przyciskReakcja" aria-label="{{localize 'EL.Trucizna.przyciskReakcja'}}"><i class="fa-solid fa-flask"></i> <span class="koszt koszt-reakcja">R</span></button></span>{{/if}}
           <a data-action="itemPostuj" data-tooltip="EL.Postuj"><i class="fa-solid fa-comment"></i></a>
           <a data-action="itemUsun" data-tooltip="EL.Usun"><i class="fa-solid fa-trash"></i></a>
         </li>

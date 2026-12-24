@@ -9,6 +9,30 @@ import { efektOkrzyku } from "./magia.mjs";
 import { rozstrzygnijSpor } from "./starcie.mjs";
 import { CELOWANIE_BEZ_LICZBY } from "../config.mjs";
 
+/** Rodzaje receptur, których Zatrucie zmniejsza `statystyka: zatrucieMikstur` (Perfekcyjne Podanie, Medycyna Węża). */
+export const RODZAJE_ZATRUCIA_MIKSTUR = ["mikstura", "masc"];
+
+/**
+ * Rodzaje receptur, których Zatrucie nie wchodzi przy „Nałóż”: Oliwa (Wodraczeń) zatruwa Podpalonego na początku każdej
+ * jego tury, a nie przy trafieniu.
+ */
+export const RODZAJE_BEZ_ZATRUCIA_PRZY_NALOZENIU = ["oliwa"];
+
+/**
+ * Zatrucie, które receptura dolicza celowi przy „Nałóż” (pole `zatrucie`). Przy miksturze i maści efekty
+ * `statystyka: zatrucieMikstur` postaci, która preparat używa albo podaje, zmniejszają je o swoją wartość, nie poniżej 0.
+ * @param {{zatrucie?: number, rodzaj?: string}} system  dane receptury
+ * @param {object[]} [efekty]  efekty używającego (system.atuty)
+ */
+export function zatrucieReceptury(system = {}, efekty = []) {
+  if (RODZAJE_BEZ_ZATRUCIA_PRZY_NALOZENIU.includes(system?.rodzaj)) return 0;
+  const zatrucie = Math.max(0, Number(system?.zatrucie) || 0);
+  if (!zatrucie || !RODZAJE_ZATRUCIA_MIKSTUR.includes(system.rodzaj)) return zatrucie;
+  const mniej = (efekty ?? []).filter(e => e.rodzaj === "statystyka" && e.cel === "zatrucieMikstur" && e.zawsze !== false)
+    .reduce((s, e) => s + (Number(e.wartosc) || 0), 0);
+  return Math.max(0, zatrucie - mniej);
+}
+
 /** Czy przedmiot ma co nałożyć na cel (efekty, stany albo obrażenia i leczenie). */
 export const maCzasowy = czasowy => !!(czasowy?.efekty?.length || czasowy?.stany?.length || czasowy?.obrazenia?.length);
 
@@ -99,12 +123,15 @@ export function ktoOdlicza({ koniec = "turaCelu", uzywajacy = "" } = {}, uczestn
  * `prog`: atak musi zadać co najmniej tyle obrażeń (0 = wystarczy trafienie).
  * `sporZMenu`: spór dołączony po rzucie (czat/menu-sporu.mjs) dotyczy tylko tych, którzy odpowiedzieli.
  * `kazdyCel`: efekt działa na każdy cel ataku, także chybiony (preparat Salamandry).
+ * `fizyczne`: atak musi zadać celowi co najmniej 1 Obrażenie Fizyczne (trucizna na broni, rules/trucizny.mjs).
  * @param {{zdany: boolean, spor?: {aktor: string, wygrany: boolean}[]|null, sporZMenu?: boolean,
- *   atak?: {aktor: string, trafiony: boolean, obrazenia?: number}[]|null, prog?: number, kazdyCel?: boolean}} o
+ *   atak?: {aktor: string, trafiony: boolean, obrazenia?: number, fizyczne?: number}[]|null, prog?: number, kazdyCel?: boolean,
+ *   fizyczne?: boolean}} o
  * @param {{aktor: string, nazwa: string}[]} cele  cele zaznaczone przy użyciu
  */
-export function celeNakladania({ zdany, spor = null, sporZMenu = false, atak = null, prog = 0, kazdyCel = false }, cele = []) {
-  if (atak) return cele.filter(c => atak.some(a => a.aktor === c.aktor && (kazdyCel || (a.trafiony && (a.obrazenia ?? 0) >= prog))));
+export function celeNakladania({ zdany, spor = null, sporZMenu = false, atak = null, prog = 0, kazdyCel = false, fizyczne = false }, cele = []) {
+  if (atak) return cele.filter(c => atak.some(a => a.aktor === c.aktor
+    && (kazdyCel || (a.trafiony && (a.obrazenia ?? 0) >= prog && (!fizyczne || (a.fizyczne ?? 0) >= 1)))));
   if (spor) return cele.filter(c => spor.find(s => s.aktor === c.aktor)?.wygrany ?? (sporZMenu && zdany));
   return zdany ? cele : [];
 }

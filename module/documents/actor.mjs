@@ -9,7 +9,7 @@ import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudn
 import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
 import { dodajCelowanie, dodajCelowanieWielu, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
 import { celowanieJakPrecyzja, celeZamachu, wieleOznaczen, celeAkcjiCelowania } from "../rules/atuty.mjs";
-import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapiszZdarzenia, ileZdarzen, potrzebujePamieci, warunekPamieci,
+import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapiszZdarzenia, ileZdarzen, zdarzeniaOkresu, potrzebujePamieci, warunekPamieci,
   przygotowaniaZeSkryptow } from "../rules/pamiec.mjs";
 import { partnerzyWiezi, wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
 import { pamiecTowarzysza } from "../rules/zaskoczenie.mjs";
@@ -769,6 +769,12 @@ export class EleoraActor extends Actor {
     const pamiec = this.pamiec;
     const klucze = this._kluczeZdarzen(pamiec);
     return (zdarzenie, okres) => ileZdarzen(pamiec, zdarzenie, okres, klucze);
+  }
+
+  /** Liczniki wszystkich zdarzeń tej tury ({zdarzenie: ile}); pusto poza walką (rules/pamiec.mjs → zdarzeniaOkresu). */
+  zdarzeniaTury() {
+    const pamiec = this.pamiec;
+    return zdarzeniaOkresu(pamiec, "tura", this._kluczeZdarzen(pamiec));
   }
 
   /** Warunek pamięci (rules/pamiec.mjs → warunekPamieci) jako funkcja (warunek, przed) => tak/nie; poza walką nie. */

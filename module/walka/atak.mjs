@@ -13,6 +13,7 @@ import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wiersze
   wierszePreparatow, kontraObroncy, przekierowanieObroncy, celowanieOdInnych, wierszeObronyPrzeciw, okazjeObroncy, okazjeAtakujacego, efektyTrafien,
   okazjeZeSceny, bronPrzeladowana, SKRYPTY_OKAZJI_ZE_SCENY } from "../rules/skrypty.mjs";
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
+import { wierszeTrucizny, nakladanieTrucizny } from "./trucizny.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec, trafieniaOd, kluczTury, kluczRundy, zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, zamianyZaslony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
@@ -351,6 +352,12 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   // Preparaty nałożone atutem (Podpalona Broń, Salamandra): efekt receptury na celu ataku.
   w.push(...wierszePreparatow(preparatyPostaci(aktor.items.contents), atak)
     .map(x => ({ ...x, opis: game.i18n.format(x.preparat.zawsze ? "EL.Walka.opisPreparatuZawsze" : "EL.Walka.opisPreparatu", { zrodlo: x.preparat.zrodlo }) })));
+  // Trucizna na broni albo dłoniach (walka/trucizny.mjs): pozycja z liczbą aktywowanych dawek i przyciskiem „Nałóż”.
+  const trucizny = wierszeTrucizny(aktor, item, { bezBroni, cel, celowanie: wpis?.poziom ?? 0, zdolnosc });
+  // Tatuaż Skorpiona: z trucizną na dłoniach atak bez broni zadaje Obrażenia Fizyczne, więc jego pozycja jest zaznaczona.
+  const tatuaz = trucizny.some(x => x.trucizna && x.trucizna.gdzie !== "bron") ? skryptPostaci(aktor, "truciznaNaDlonie") : null;
+  if (tatuaz) for (const x of w) if (x.efekt === "typObrazen" && x.etykieta === tatuaz.zrodlo) x.aktywne = true;
+  w.push(...trucizny);
   // Celowanie z atutów: kości przy ataku na Oznaczony cel, obrażenia i przebicie za zużyte poziomy Celowania.
   // Pole `atak` efektu (Okazja do Strzału: tylko Atak Okazyjny) sprawdza rodzaj tego ataku.
   w.push(...wierszeCelowaniaZAtutow(atuty, { ...atak, oznaczony: p.oznaczenie })
@@ -715,7 +722,12 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
       : [...wierszeAtaku(aktor, item, bron, cele, { okazyjny, zdolnosc, polozenie, zaskoczenie }), ...wiersze, ...wierszeLinii, ...(ulgi.length ? wierszeUlg(aktor, ulgi, koszt) : [])],
     szybki, rodzaj: "atak", trudnosc: false, uwaga, gotowyWybor,
     przedRzutem: wybor => {
+      const trucizny = [];
+      let doKrwiobiegu = 0;
       for (const w of wybor.wiersze.filter(x => x.aktywne)) {
+        // Trucizna broni albo dłoni: przyciski „Nałóż” dopisane po pętli (Do Krwiobiegu dochodzi do pierwszej).
+        if (w.trucizna) trucizny.push(w.trucizna);
+        if (w.doKrwiobiegu) doKrwiobiegu = w.doKrwiobiegu;
         if (w.efekt === "plaz") efekty.plaz = true;
         if (w.efekt === "strzalyZBliska" && efekty.linia) efekty.linia.bazowe = OBRAZENIA_STRZALOW_Z_BLISKA;
         // Atak z Zaskoczenia: cele, które według mapy nie spełniają warunku, bronią się zwykle.
@@ -768,6 +780,7 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
           efekty.poziomyStanow[stan] = Math.max(efekty.poziomyStanow[stan] ?? 0, ile);
         }
       }
+      trucizny.forEach((t, i) => nakladanie.push(...nakladanieTrucizny(aktor, t, { doKrwiobiegu: i === 0 ? doKrwiobiegu : 0 })));
       // Atuty obniżające próg Zacięcia (Rusznikarz): karta ataku i stan broni po strzale liczą się z nowym progiem.
       bron.zaciecie = progZacieciaPoAtutach(bron.zaciecie, wybor.wiersze);
       // Atak jednym testem na kilka celów: kości z Celowania pierwszego celu (ostatnie kości puli) karta liczy tylko wobec

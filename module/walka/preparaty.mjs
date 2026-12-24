@@ -8,6 +8,7 @@ import { IKONY_PRZEDMIOTOW, PREPARATY_ATUTOW, RODZAJE_RECEPTUR, OBSZAR_PREPARATU
 import { preparatyPostaci, preparatyObroncy } from "../rules/skrypty.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
+import { truciznaNaBron } from "./trucizny.mjs";
 import { atakuj } from "./atak.mjs";
 import { daneObszaruKarty } from "./obszary.mjs";
 import { zostawMine } from "./obszary-petardy.mjs";
@@ -93,7 +94,7 @@ export async function uzyjPreparatu(aktor, atut, { koszt = "akcja", szybki = fal
  * rzucanymi (config.PREPARATY_RZUCANE: wymagają Ataku), koszt (śledzi, nie blokuje), −1 sztuka, gdy postać ma ich
  * kilka na karcie, i karta w czacie z opisem i przyciskiem „Nałóż” efektu receptury. Na kogo działa, decyduje gracz.
  * Bomba Dymna (Cień, skrypt `bombaDymna`): na liście są też Pyły, a wybrany Pył idzie do rzutu preparatem (rzucPreparat)
- * w ramach tej samej reakcji, z przyciskiem „Połóż obszar”.
+ * w ramach tej samej reakcji, z przyciskiem „Połóż obszar”. Wybrana trucizna idzie na broń albo dłoń (walka/trucizny.mjs).
  * @param {Actor} aktor
  * @param {{nazwa: string}} z  pozycja listy akcji
  * @param {{koszt?: "akcja"|"reakcja"|"darmowa", szybki?: boolean, ulga?: string}} [o]  `ulga`: źródło innego kosztu
@@ -115,6 +116,8 @@ export async function uzyjReceptury(aktor, z, { koszt = "reakcja", szybki = fals
   }
   // Bomba Dymna: Pył się rzuca (w przeciwnika albo w miejsce); koszt i sztukę liczy rzut.
   if (receptura.system.rodzaj === "pyl") return rzucPreparat(aktor, { receptura, z, szybki, koszt });
+  // Trucizna idzie na broń albo dłoń (Szybkie Trucie, Truciciel): koszt i sztukę liczy nałożenie (walka/trucizny.mjs).
+  if (receptura.system.rodzaj === "trucizna") return truciznaNaBron(aktor, receptura, { koszt, szybki, zrodlo: z.nazwa });
   if (koszt === "akcja") await aktor.uzyjAkcji();
   else if (koszt === "reakcja") await aktor.uzyjReakcji();
   // Sztuki przy sobie: 0 znaczy, że postać ich nie liczy (śledzi, nie blokuje), więc nic nie ubywa.

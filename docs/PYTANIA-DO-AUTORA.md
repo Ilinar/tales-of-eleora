@@ -287,6 +287,10 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
      przeciwnika? Przyjęte: tak.
 119. **Przewaga** (Awanturnik, poziom 8): czy „właśnie podniesiona” broń to tylko pierwszy atak po Zgarnięciu, czy
      wszystkie ataki tą bronią w tej turze? Przyjęte: każdy atak Bronią Improwizowaną w turze Zgarnięcia.
+120. **Mistrz Trucia** (Truciciel): czy przy jednej aktywowanej dawce broń naprawdę nic nie traci (wtedy trucizna
+     starcza bez końca)? Przyjęte: tak, dosłownie.
+121. **Wstrząs** (Truciciel): czy Odporność zmniejsza jego obrażenia Ogłuszające? Przyjęte: tak, jak Obuchowe.
+122. **Trucizna na broni dystansowej**: czy trafia na pociski (po dawce na strzał)? Przyjęte: tak, jak na broń białą.
 
 ## Zasady ogólne, walka i magia
 1. **Tabela wyników testu**: Rozstrzygnięte (odpowiedzi graczy, gracze 1 · ZO-2): uproszczona tabela ze strony jest

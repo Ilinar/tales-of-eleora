@@ -61,7 +61,9 @@ Zasady oceny:
 - Atak Okazyjny, który zdolność pozwala wykonać, gracz robi przyciskiem broni; system nie sprawdza warunku.
 - Ruch i zamianę miejsc żetonów robi gracz. Zasięgu i liczby celów okrzyku system nie sprawdza: „Nałóż” trafia
   w zaznaczone żetony.
-- Zatrucia z preparatu system nie nalicza sam, więc „o 1 mniej Zatrucia” zostaje opisem.
+- „Nałóż” receptury dolicza celowi jej Zatrucie (bez Oliwy), a „o 1 mniej Zatrucia” z mikstur i maści liczy efekt
+  `statystyka: zatrucieMikstur` (Perfekcyjne Podanie, Medycyna Węża). Mniejsze Zatrucie przy aktywacji tatuażu Mazari
+  zostaje opisem.
 - Okrzyki, których zdolność uczy (Do Obrony!, Do Ataku!, Trafna Obelga), trafiają do kompendium okrzyków
   (`content/okrzyki/`), a Do Sztandaru! do etapu 8.
 
@@ -1011,8 +1013,8 @@ obrażenia typu Zatrucie, także przy recepturze bez innych efektów, więc przy
 cel `statystyka: zatrucieMikstur` zmniejsza Zatrucie z mikstur i maści, które ta postać używa albo podaje (nie poniżej
 0). Zmienia grę wszystkim graczom: Zatrucia z preparatów nie trzeba już wpisywać ręcznie. Średni.
 
-- [ ] Alchemik/Medyk Bojowy, poziom 9 – Perfekcyjne Podanie (`content/archetypy/alchemik/medyk-bojowy.md`)
-- [ ] Alchemik/Mazari, Droga Wąż, poziom 10 – Medycyna Węża (`content/archetypy/alchemik/mazari.md`)
+- [x] Alchemik/Medyk Bojowy, poziom 9 – Perfekcyjne Podanie (`content/archetypy/alchemik/medyk-bojowy.md`)
+- [x] Alchemik/Mazari, Droga Wąż, poziom 10 – Medycyna Węża (`content/archetypy/alchemik/mazari.md`)
 
 ### 4.10r Dawki trucizny na broni i dłoniach
 
@@ -1023,14 +1025,14 @@ dawkę; zdolności zmieniają liczbę dawek albo dodają skutek, np. Wstrząs: p
 różnych truciznach w turze. Zmienia dane: nowe pole trucizny w broni i nowe pole dłoni w aktorze, oba z wartością
 domyślną, więc bez migracji. Duży.
 
-- [ ] Alchemik/Truciciel, poziom 1 – Ukłucie (`content/archetypy/alchemik/truciciel.md`)
-- [ ] Alchemik/Truciciel, poziom 3 – Do Krwiobiegu (`content/archetypy/alchemik/truciciel.md`)
-- [ ] Alchemik/Truciciel, poziom 8 – Wstrząs (`content/archetypy/alchemik/truciciel.md`)
-- [ ] Alchemik/Truciciel, poziom 10 – Mistrz Trucia (`content/archetypy/alchemik/truciciel.md`)
-- [ ] Alchemik/Mazari, Droga Skorpion, poziom 3 – Szczypce (`content/archetypy/alchemik/mazari.md`)
-- [ ] Alchemik/Mazari, Droga Skorpion, poziom 7 – Żądło (`content/archetypy/alchemik/mazari.md`)
-- [ ] Alchemik/Mazari, Droga Skorpion, poziom 10 – Jednomierne nakładanie (`content/archetypy/alchemik/mazari.md`)
-- [ ] Alchemik/Mazari, Droga Żmija, poziom 7 – Jad (`content/archetypy/alchemik/mazari.md`)
+- [x] Alchemik/Truciciel, poziom 1 – Ukłucie (`content/archetypy/alchemik/truciciel.md`)
+- [x] Alchemik/Truciciel, poziom 3 – Do Krwiobiegu (`content/archetypy/alchemik/truciciel.md`)
+- [x] Alchemik/Truciciel, poziom 8 – Wstrząs (`content/archetypy/alchemik/truciciel.md`)
+- [x] Alchemik/Truciciel, poziom 10 – Mistrz Trucia (`content/archetypy/alchemik/truciciel.md`)
+- [x] Alchemik/Mazari, Droga Skorpion, poziom 3 – Szczypce (`content/archetypy/alchemik/mazari.md`)
+- [x] Alchemik/Mazari, Droga Skorpion, poziom 7 – Żądło (`content/archetypy/alchemik/mazari.md`)
+- [x] Alchemik/Mazari, Droga Skorpion, poziom 10 – Jednomierne nakładanie (`content/archetypy/alchemik/mazari.md`)
+- [x] Alchemik/Mazari, Droga Żmija, poziom 7 – Jad (`content/archetypy/alchemik/mazari.md`)
 
 ### Zostają opisem
 
@@ -1083,15 +1085,6 @@ Zdolności okien czasu wolnego dostaną działanie razem z oknami w etapie 6.
 - [ ] Alchemik, poziom 10 – Arcyalchemia (`content/archetypy/alchemik/_archetyp.md`)
 - [x] Alchemik/Piroman, poziom 1 – Oleum (`content/archetypy/alchemik/piroman.md`)
 - [ ] Alchemik/Saper, poziom 1 – Hukówka (`content/archetypy/alchemik/saper.md`)
-
-### Wybory z projektu 4.10
-
-Po zrobieniu partii przenieś jej wpis do `docs/DO-DECYZJI.md` (część „Zdolności typów”), jeśli kod działa tak, jak
-wpis mówi. Po 4.10q popraw w części „Partie etapów 1–4” zdanie
-„Zatrucia z preparatu system nie nalicza sam”.
-
-- (4.10q) **Zatrucie z preparatów**: „Nałóż” każdej receptury z Zatruciem dolicza je celowi; przycisk dostaje też receptura bez innych efektów. Inna możliwość: karta tylko przypomina o Zatruciu. Zmiana: `daneNakladania` w `module/walka/efekty-czasowe.mjs`.
-- (4.10r) **Dawki trucizny** to największa partia i idzie na końcu; nawet po niej skutki wielu trucizn zadaje się ręcznie, bo receptury trucizn nie mają efektów do „Nałóż”. Inna możliwość: zostawić opis.
 
 ## Etap 6: partie
 

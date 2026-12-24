@@ -310,6 +310,9 @@ function sprawdzEfekty(lista, def = {}) {
       if (!cele.includes(e[rodzaj])) throw new Error(`${gdzie}: „${rodzaj}: ${e[rodzaj]}” – nieznany cel. Dozwolone: ${cele.join(", ")}`);
       wynik.cel = e[rodzaj];
       // Rozmiar i czas obszarów na mapie liczą się u tego, kto kładzie obszar (walka/obszary.mjs), nie u celu.
+      if (def.nakladany && rodzaj === "statystyka" && wynik.cel === "zatrucieMikstur") {
+        throw new Error(`${gdzie}: „statystyka: zatrucieMikstur” działa tylko u postaci, która używa albo podaje preparat (atut, zdolność), nie w efekcie nakładanym na cel (pole „czasowy”)`);
+      }
       if (def.nakladany && rodzaj === "statystyka" && CELE_OBSZAROW.includes(wynik.cel)) {
         throw new Error(`${gdzie}: „statystyka: ${wynik.cel}” działa tylko u postaci, która kładzie obszar (atut, zdolność), nie w efekcie nakładanym na cel (pole „czasowy”)`);
       }
