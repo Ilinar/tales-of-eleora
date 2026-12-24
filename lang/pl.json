@@ -1520,7 +1520,11 @@
         "mistrzowskaSzermierka": "Mistrzowska Szermierka: na starcie walki 1 Celowanie na każdym wrogim uczestniku",
         "postrachBitwy": "Postrach Bitwy: po nokaucie od twojego ataku 1 Reakcja wraca, a czat ma przycisk Ataku Okazyjnego",
         "zmyslZabojcy": "Zmysł Zabójcy: po nokaucie od twojego ataku czat ma przycisk „Celowanie na wszystkich”",
-        "znikajace": "Znikające: po nokaucie od twojego ataku albo ataku towarzysza czat przypomina o Skoku"
+        "znikajace": "Znikające: po nokaucie od twojego ataku albo ataku towarzysza czat przypomina o Skoku",
+        "duszacaMieszanka": "Dusząca Mieszanka: przeciwnik, który zaczyna turę w dwóch twoich Pyłach, dostaje kartę z 3 obrażeniami Obuchowymi",
+        "wysokieStezenie": "Wysokie Stężenie: twój Pył działa jeszcze raz na początku tury postaci, która z niego wyszła",
+        "topienie": "Topienie: przeciwnik, który kończy turę w twojej Projekcji, dostaje kartę z 2 obrażeniami Obuchowymi",
+        "uchwytWody": "Uchwyt Wody: przeciwnik, który zaczyna turę w twojej Projekcji, dostaje kartę z Unieruchomieniem"
       },
       "warunekOpis": "Kiedy działają efekty z odznaczonym „Działa zawsze”, np. „pod działaniem maści”. Na karcie postaci przy atucie albo zdolności pojawia się pole z tą nazwą do zaznaczenia.",
       "sytuacjaDomyslna": "warunek spełniony",
@@ -1797,6 +1801,29 @@
         "odpal": "Odpal",
         "wybuch": "Wybuch",
         "wybuchOpis": "Mina wybucha: karta w czacie wypisuje, kto stoi w której strefie, a Mina znika z mapy. Kliknij, gdy ktoś wejdzie na Minę."
+      },
+      "Skutki": {
+        "poczatekTury": "{nazwa} zaczyna turę w obszarze",
+        "koniecTury": "{nazwa} kończy turę w obszarze",
+        "wejscie": "{nazwa} wchodzi do obszaru: {obszary}",
+        "ruch": "{nazwa} porusza się w obszarze: {obszary}",
+        "wyjscie": "{nazwa} wychodzi z obszaru: {obszary}",
+        "wObszarach": "Obszary: {obszary}.",
+        "wysokieStezenie": "{zrodlo}: Pył działa jeszcze raz na początku tury po wyjściu z obszaru.",
+        "minaOpis": "Żeton przeszedł przez pole Miny. Jeśli Mina ma wybuchnąć, kliknij „Wybuch”.",
+        "wskazowka": "System niczego nie nakłada sam. Kliknij przycisk, jeśli skutek działa.",
+        "test": "Test: {test} (Trudność {trudnosc})",
+        "testBez": "Test: {test}",
+        "zdejmij": "Zdejmij {stan}: {nazwa}",
+        "zdejmijOpis": "{zrodlo}: postać wyszła z obszaru, więc stan znika. Prawy klik na napisie po zdjęciu cofa zmianę.",
+        "zdjeto": "Zdjęto: {stan}",
+        "wybuch": "Wybuch: {nazwa}",
+        "wybuchOpis": "Mina wybucha: karta w czacie wypisuje, kto stoi w której strefie, a Mina znika z mapy.",
+        "brakMiny": "Tej Miny nie ma już na mapie.",
+        "warunek": {
+          "topienie": "Działa tylko wtedy, gdy Projekcję wzmocnił Żywioł Wody.",
+          "uchwytWody": "Działa tylko wtedy, gdy Projekcję wzmocniło Słowo Woda."
+        }
       },
       "Pyl": {
         "nazwa": "Pył",

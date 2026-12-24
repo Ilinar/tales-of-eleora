@@ -11,6 +11,11 @@ czasowy:
     - stan: podpalenie
       poziom: 2
     - stan: rozproszenie
+skutkiObszaru:
+  wejscie:
+    - efekt: true
+  poczatekTury:
+    - efekt: true
 ---
 Oliwa z Bielunia pali się równie mocno jak Ognista Oliwa – Podpalając z siłą 2. Ponadto Podpaleni zostają Rozproszeni.
 

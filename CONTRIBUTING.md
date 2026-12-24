@@ -393,6 +393,40 @@ obszar: { ksztalt: linia, metry: 3, zaWzmocnienie: 3, szerokosc: 5 }   # Fala: p
 Wzory: `arkana/projekcje-formy/wiazka.md`, `arkana/projekcje-formy/fala.md`, `wiara/inwokacje/podstawowa-inwokacja.md`.
 Gdy strona nie podaje rozmiaru bez Wzmocnień (Sfera, Stożek), pomiń pole i opisz obszar w tekście.
 
+### Skutki obszaru w czacie (`skutkiObszaru`)
+Receptura (Pył, Oliwa, Petarda) i każde zaklęcie z polem `obszar` mogą mieć pole `skutkiObszaru`. Gdy obszar leży
+na mapie, a żeton postaci do niego wchodzi, porusza się w nim, z niego wychodzi albo zaczyna lub kończy w nim turę
+w walce, czat pokazuje kartę z przyciskami. System niczego nie nakłada sam: MG albo gracz klika, jeśli skutek działa.
+
+Listy według chwili (każda opcjonalna, co najmniej jedna):
+- `wejscie`: żeton wszedł do obszaru albo przez niego przeszedł;
+- `ruch`: żeton poruszył się w obszarze albo do niego wszedł;
+- `poczatekTury`, `koniecTury`: tura postaci w walce zaczyna się albo kończy, gdy żeton stoi w obszarze;
+- `wyjscie`: żeton wyszedł z obszaru;
+- `poczatekTuryEfektu`: początek tury postaci, która ma efekt tego źródła, także poza obszarem (Oliwa z Cykuty:
+  „do momentu ugaszenia na początku każdej tury”); karta przychodzi, dopóki postać ma któryś stan z tego efektu.
+
+Pozycja listy to jeden skutek:
+- `efekt: true`: efekt z pola `czasowy` (przycisk „Nałóż”);
+- `stan` (+ `poziom`, `tury`): stan jako osobny efekt; przy `unieruchomienie` pole `opis` podaje Siłę (`opis: Siła 5`);
+- `obrazenia` + `typ` (`fizyczne`, `obuchowe`, `podpalenie`, `krwawienie`, `zatrucie`) (+ `nieuniknione: true`);
+- `test` (atrybut albo umiejętność, np. `wola`) + `trudnosc` (+ `opis`): przycisk testu dla właściciela postaci;
+- `zdejmij` (nazwa stanu): przycisk „Zdejmij”, tylko w liście `wyjscie`;
+- sam `opis`: przypomnienie bez przycisku.
+
+`raz: true`: skutki `wejscie` i `ruch` każda postać dostaje tylko raz (Żar).
+
+```yaml
+skutkiObszaru:
+  wejscie:
+    - efekt: true
+  wyjscie:
+    - zdejmij: oslepienie
+```
+
+Wzory: `receptury/pyly/pyl-z-szamury.md`, `receptury/oliwy/oliwa-z-cykuty.md`, `receptury/pyly/pyl-z-rusalki.md`,
+`dzika-magia/wstret/zar.md`.
+
 ### Tabela losowania (`tabela`)
 Plik w `content/tabele/` staje się tabelą losowania w Foundry. Tekst przed pierwszym wynikiem to opis tabeli. Każdy
 wynik zaczyna się nagłówkiem `## numer – nazwa` (kilka wyników kości: `## 2–3 – nazwa`), a tekst pod nim to treść
@@ -900,6 +934,10 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `mistrzTrucia` | „Nałóż” trucizny zużywa o 1 dawkę mniej, niż aktywował atak | `archetypy/alchemik/truciciel.md` |
 | `jezykPlomieni` | pozycja listy akcji to test Walki Wręcz; karta ma „Połóż obszar” z linią 1 m za każde 2 sukcesy i „Nałóż na zaznaczone” z efektem Oliwy z Tatuażu Salamandry (bez natarcia tylko ostrzeżenie) | `archetypy/alchemik/mazari.md` (Salamandra) |
 | `wybuchSalamandry` | karta natarcia Oliwą przy Tatuażu Salamandry ma też „Połóż obszar” z podstawową Oliwą na polu postaci | `archetypy/alchemik/mazari.md` (Salamandra) |
+| `duszacaMieszanka` | przeciwnik, który w walce zaczyna turę w dwóch różnych obszarach Pyłu postaci, dostaje kartę w czacie z „Nałóż” 3 obrażeń Obuchowych | `archetypy/alchemik/cien.md` |
+| `wysokieStezenie` | żeton, który wyszedł z obszaru Pyłu postaci, dostaje na początku swojej tury kartę z „Nałóż” efektu tego Pyłu | `archetypy/alchemik/cien.md` |
+| `topienie` | przeciwnik, który w walce kończy turę w obszarze zaklęcia postaci, dostaje kartę z „Nałóż” 2 obrażeń Obuchowych i uwagą o Żywiole Wody | `archetypy/mag/blekitne-czarodziejki.md` |
+| `uchwytWody` | przeciwnik, który w walce zaczyna turę w obszarze zaklęcia postaci, dostaje kartę z „Nałóż” Unieruchomienia i uwagą o Słowie Woda | `archetypy/mag/blekitne-czarodziejki.md` |
 | `kleszcze` | gdy postać i jej towarzysz trafią w tej turze tego samego przeciwnika, czat pisze o darmowej reakcji Skoku | `archetypy/wladca-bestii/pan-kotow.md` |
 | `przyneta` | gdy postać trafi w tej turze przeciwnika, okno ataku jej towarzysza ma zaznaczoną pozycję „Flanka” | `archetypy/wladca-bestii/sokolnik.md` |
 

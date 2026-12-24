@@ -13,6 +13,7 @@ import { ATRYBUTY, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW, RODZAJE_RECEPTUR, GRUPY_SLO
 import { FORMAT_EKSPORTU, WERSJA_EKSPORTU } from "../module/rules/eksport.mjs";
 import { maCzasowy, BEZ_LICZBY, bezLiczby } from "../module/rules/efekty-czasowe.mjs";
 import { maPoczatek } from "../module/rules/poczatek.mjs";
+import { skutkiDoFlagi, MOMENTY_SKUTKOW } from "../module/rules/obszary-skutki.mjs";
 import { POLA, POLA_CECHY_BESTII, dokument, rozbierz } from "./pola.mjs";
 import { oczyscHtml } from "./html.mjs";
 
@@ -167,6 +168,21 @@ function wybuchDoPliku(v) {
   return w.obrazenia !== undefined || w.razy !== undefined || w.tury !== undefined ? w : undefined;
 }
 
+/**
+ * Skutki obszaru (receptura, zaklęcia): tylko niepuste listy, każdy skutek z polami swojego rodzaju (poziom 1 pominięty).
+ * Bez żadnego skutku: bez pola.
+ */
+function skutkiObszaruDoPliku(v) {
+  const s = skutkiDoFlagi(v);
+  if (!s) return undefined;
+  const w = {};
+  for (const m of MOMENTY_SKUTKOW) {
+    if (s[m]) w[m] = s[m].map(({ poziom, ...x }) => (x.stan && poziom !== 1 ? { ...x, poziom } : x));
+  }
+  if (s.raz) w.raz = true;
+  return w;
+}
+
 /** Umiejętności startowe do pliku: { umiejętność: poziom }. Wpisana dwa razy: liczy się wyższy poziom. */
 function umiejetnosciDoPliku(v) {
   const u = {};
@@ -212,6 +228,7 @@ function naglowekZPol(typ, s) {
           ...(def.plemie ? lista(s.wybory).flatMap(w => lista(w.opcje).flatMap(o => lista(o.efekty).map(e => ({ ...efektDoPliku(e, { cecha: true }), opcja: o.nazwa })))) : [])];
     } else if (def.typ === "czasowy") v = czasowyDoPliku(v, def.koniec);
     else if (def.typ === "wybuch") v = wybuchDoPliku(v);
+    else if (def.typ === "skutkiObszaru") v = skutkiObszaruDoPliku(v);
     // Punkty emocji (wymagana Moc Emanacji złożonej, Moc z Pieśni Barda): tylko emocje z punktami („{ smutek: 1, gniew: 1 }”).
     else if (def.typ === "punktyEmocji") {
       v = Object.fromEntries(Object.entries(v ?? {}).filter(([, n]) => n > 0));

@@ -654,6 +654,55 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Tatuażu Salamandry ma też „Nałóż na zaznaczone” z efektem Oliwy (do Marszu Ognia). Zmiana:
   `module/walka/preparaty.mjs`, `uzyjPreparatu`.
 
+## Obszary: karty w czacie
+
+- **Karta zamiast samego nakładania**: gdy żeton wchodzi do obszaru, wychodzi z niego albo zaczyna lub kończy w nim
+  turę w walce, czat pokazuje kartę z przyciskami „Nałóż”, testem, „Zdejmij” albo „Wybuch”. System nic nie nakłada
+  sam. Inna możliwość: nakładać od razu, a przycisk tylko cofa. Zmiana: `module/walka/obszary-skutki.mjs`.
+- **Kartę wysyła tylko aktywny MG** i tylko w walce (początek i koniec tury); poza walką liczy się tylko ruch żetonu.
+  Druga tura bestii i powrót po oddaniu inicjatywy karty nie dają. Ukryty żeton: karta tylko dla MG. Zmiana:
+  `skutkiTury` w `module/walka/obszary-skutki.mjs`, wywołania w `module/walka/walka.mjs`.
+- **Ruch liczy się tylko po przesunięciu żetonu.** Obszar położony albo przeciągnięty na stojący żeton nie daje karty
+  wejścia ani wyjścia (efekt nakłada przycisk na karcie rzutu albo w panelu „Obszary na mapie”). Obszar przypięty do
+  żetonu (aura, Sztandar) nie działa na jego właściciela. Zmiana: `poRuchu` w `module/walka/obszary-skutki.mjs`.
+- **Wejście i ruch w obszarze to jedna karta**; przejście przez obszar daje kartę wejścia i kartę wyjścia. Inna
+  możliwość: osobna karta na każdy obszar. Zmiana: `poRuchu`, `ruchWzgledemObszaru` w `module/rules/obszary-skutki.mjs`.
+- **Pyły bez podanej chwili** (Pieprzowy, Alastrowy, z Bielunia, z Dusiołka, z Parzenicy, z Sennika, z Szałwii
+  Wieszczej, Uśmiech Mory) nie mają skutków obszaru: działają przy rzucie przyciskiem „Nałóż”. Pył Śnieżny działa na
+  początku tury, Lebiody i Bylicy, z Kleszcznika i z Szamury przy wejściu, z Rusałki i Miękinog przy wejściu i na
+  początku tury. Inna możliwość: wejście dla każdego Pyłu. Zmiana: pole `skutkiObszaru` w `content/receptury/pyly/`
+  (pytanie do autora).
+- **Pyły z modyfikatorami okna** (Węgielny, Zasłona Dymna, Flakon Oddechu, z Czarnej Stali) nie mają karty: premię
+  albo karę zaznacza gracz w oknie testu. Zmiana: pole `skutkiObszaru` (pozycja `opis` dałaby samo przypomnienie).
+- **Wszystkie Oliwy oprócz Oleum** działają przy wejściu i na początku tury, jak Ognista Oliwa („analogicznie”).
+  Oleum podpala tylko trafione pole. Zmiana: `content/receptury/oliwy/`.
+- **Oślepienie z Szamury** (Pył i Oliwa) znika po wyjściu z obszaru: karta ma przycisk „Zdejmij”. Przy Pyle strona
+  tego nie mówi wprost. Stan znika z efektu tego obszaru, a gdy postać go nie ma, w całości. Zmiana:
+  `content/receptury/pyly/pyl-z-szamury.md`, `zdejmijStan` w `module/walka/obszary-skutki.mjs`.
+- **„Do momentu ugaszenia na początku każdej tury”** (Oliwa z Cykuty, z Kleszcznika, Szara Śmierć, Wodraczeń): karta
+  przychodzi na początku tury postaci, która ma efekt tej Oliwy i choć jeden jego stan (Podpalenie), także poza
+  obszarem. Zmiana: lista `poczatekTuryEfektu` i `wpisyEfektow` w `module/walka/obszary-skutki.mjs`.
+- **Pył z Rusałki**: test Woli o Trudności 3 przy wejściu i na początku tury; przy każdym kolejnym ruchu gracz klika
+  przycisk testu jeszcze raz. Porażki system nie rozlicza. Zmiana: `content/receptury/pyly/pyl-z-rusalki.md`.
+- **Żar**: koło o promieniu 1 m (strona nie podaje rozmiaru), karta raz na postać przy pierwszym ruchu w obszarze;
+  kolejne ruchy rozlicza MG. Inna możliwość: karta przy każdym ruchu (usuń `raz: true`). Zmiana:
+  `content/dzika-magia/wstret/zar.md`.
+- **Dusząca Mieszanka** liczy dwa różne obszary Pyłu postaci, także z tej samej receptury. Inna możliwość: tylko
+  dwa różne rodzaje Pyłu. Zmiana: `SKUTKI_ZDOLNOSCI` w `module/rules/obszary-skutki.mjs` i `skutkiZdolnosci`.
+- **Przeciwnik** to żeton o innym nastawieniu niż żeton właściciela obszaru (bez żetonu: nastawienie z prototypu).
+  Neutralny nie jest przeciwnikiem. Zmiana: `wpisyZdolnosci` w `module/walka/obszary-skutki.mjs`.
+- **Topienie i Uchwyt Wody**: system nie wie, czy Projekcję wzmocnił Żywioł albo Słowo Woda, więc karta przychodzi
+  przy każdym obszarze zaklęcia Błękitnej Czarodziejki z uwagą o warunku. Siłę Uchwytu Wody liczy gracz. Inna
+  możliwość: pole na karcie zaklęcia „wzmocnione Wodą”. Zmiana: `SKUTKI_ZDOLNOSCI`.
+- **Wysokie Stężenie**: żeton, który wyszedł z Pyłu Cienia, dostaje kartę z efektem tego Pyłu na początku swojej
+  najbliższej tury w walce, raz. Zmiana: `pylPoWyjsciu` w `module/walka/obszary-skutki.mjs`.
+- **Mina**: karta z przyciskiem „Wybuch” przychodzi, gdy droga żetonu przechodzi przez pole Miny (środek obszaru),
+  nie przez pola wokół. Zmiana: `przezPoleMiny` w `module/walka/obszary-skutki.mjs`.
+- **Bez karty zostały**: Zionięcie i Trujący Rzyg (stożek bez skutków po położeniu), Ognista Ścieżka (nie ma obszaru
+  na mapie), Nić Zwątpienia (nie dotyczy obszaru), Litanie Pękniętej, Wypalonej Ziemi i Świętego Ognia (Doksologia
+  ma cele, nie obszar), Konary i Efekt Motyla (Mazari; system nie śledzi, kto działał w Pyle w poprzedniej turze).
+  Inna możliwość: pole `obszar` i `skutkiObszaru` w ich plikach, gdy autor opisze obszar.
+
 ## Okrzyki
 
 - **Przywołanie i Prowokacja** to test sporny przeciw Hartowi celu, a zasady mówią „o trudności podwójnej Woli

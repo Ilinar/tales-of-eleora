@@ -9,6 +9,11 @@ czasowy:
   tury: 0
   stany:
     - stan: powalenie
+skutkiObszaru:
+  wejscie:
+    - efekt: true
+  poczatekTury:
+    - efekt: true
 ---
 Miękinog wywołuje słabość w nogach – każdy w jego obszarze zostaje Powalony.
 

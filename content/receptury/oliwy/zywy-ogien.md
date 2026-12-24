@@ -10,6 +10,11 @@ czasowy:
   stany:
     - stan: podpalenie
       poziom: 10
+skutkiObszaru:
+  wejscie:
+    - efekt: true
+  poczatekTury:
+    - efekt: true
 ---
 Żywy Ogień to prawie niemożliwy do ugaszenia płomień – Podpala z siłą 10.
 

@@ -12,6 +12,11 @@ czasowy:
       wartosc: -1
   stany:
     - stan: podpalenie
+skutkiObszaru:
+  wejscie:
+    - efekt: true
+  poczatekTury:
+    - efekt: true
 ---
 Ta Oliwa wydziela otępiający dym – każdy w jego obszarze zostaje Podpalony. Trafieni Oliwą z Sennika prócz obrażeń od Podpalenia otrzymują karę 1 kostki do wszystkich testów umiejętności do momentu ugaszenia.
 

@@ -7,12 +7,18 @@ poziom: 2
 wymaganaMoc:
   gniew: 1
   smutek: 1
-# Żar: 2 poziomy Podpalenia (bez limitu tur, mija według zasad stanu); „Nałóż” to pierwszy ruch postaci w obszarze, kolejne rozlicza MG.
+# Żar: 2 poziomy Podpalenia (bez limitu tur, mija według zasad stanu).
 czasowy:
   tury: 0
   stany:
     - stan: podpalenie
       poziom: 2
+obszar: { ksztalt: kolo, metry: 1 }   # strona nie podaje rozmiaru: koło o promieniu 1 m (przyjęte); rośnie o 1 m za Przesycenie, a tego pole nie liczy
+# Karta w czacie, gdy żeton porusza się w obszarze: każda postać dostaje ją raz.
+skutkiObszaru:
+  raz: true
+  ruch:
+    - efekt: true
 ---
 Twoja niechęć materializuje się w formie rozżarzonych kawałków bazaltu – na czas trwania zaklęcia każdy kto porusza się w jego obszarze otrzymuje 2 poziomy Podpalenia.
 
@@ -20,6 +26,6 @@ Twoja niechęć materializuje się w formie rozżarzonych kawałków bazaltu –
 
 **Przesycenie:** Każde przesycenie zwiększa zasięg zaklęcia o 1 metr.
 
-*W Foundry: gdy postać pierwszy raz poruszy się w obszarze zaklęcia, zaznacz ją i kliknij „Nałóż” na karcie Wyładowania: dostaje 2 poziomy Podpalenia. Przycisk działa na każdą postać raz, więc przy kolejnych ruchach w obszarze Podpalenie dodaje MG z HUD żetonu. Dłuższego czasu działania ze Wzmocnień pilnuje MG, a zasięg z Przesyceń zaznacza gracz.*
+*W Foundry: karta Wyładowania ma przycisk „Połóż obszar” (koło o promieniu 1 m, bo strona nie podaje rozmiaru). Gdy żeton pierwszy raz porusza się w tym obszarze albo do niego wchodzi, czat pokazuje kartę z przyciskiem „Nałóż”: postać dostaje 2 poziomy Podpalenia. Każda postać dostaje tę kartę raz. Przy kolejnych ruchach w obszarze Podpalenie dodaje MG z HUD żetonu. Dłuższego czasu działania ze Wzmocnień pilnuje MG, a zasięg z Przesyceń zaznacza gracz.*
 
 Źródło: Postać, część „Emanacje”.

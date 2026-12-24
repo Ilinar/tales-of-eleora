@@ -9,6 +9,9 @@ czasowy:
   tury: 0
   stany:
     - stan: inspiracja
+skutkiObszaru:
+  wejscie:
+    - efekt: true
 ---
 Każdy, kto znajdzie się w obszarze otrzymuje 1 Inspirację.
 

@@ -10,6 +10,11 @@ czasowy:
   koniec: turaUzywajacego
   stany:
     - stan: zmrozenie
+skutkiObszaru:
+  wejscie:
+    - efekt: true
+  poczatekTury:
+    - efekt: true
 ---
 Oliwa z Marzanki zdaje się palić podobnie jak inne, lecz jej płomienie są pozorne. Zamiast Podpalać, Zmraża dotkniętych jej „płomieniami”.
 

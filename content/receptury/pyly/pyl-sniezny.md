@@ -10,6 +10,9 @@ czasowy:
   koniec: turaUzywajacego
   stany:
     - stan: zmrozenie
+skutkiObszaru:
+  poczatekTury:
+    - efekt: true
 ---
 Pył w efekcie reakcji chemicznej wywołuje gwałtowne oziębienie – każdy, kto zaczyna turę w obszarze pyłu otrzymuje 1 poziom Zmrożenia.
 
