@@ -51,6 +51,8 @@ function opisEfektu(e) {
     case "zamiana": return `${cel}: ${L(ATRYBUTY[e.atrybut]?.etykieta ?? "")}`;
     // Ciemność: „Bez kary za Ciemność” albo „Mniejsza kara za Ciemność (o tyle) 1”.
     case "ciemnosc": return e.cel === "bezKary" ? cel : `${cel} ${Math.abs(e.wartosc)}`;
+    // Inkantacja: „Bez Koncentracji”, „Darmowe Wzmocnienia 2”, „Niższy poziom zaklęcia 1”.
+    case "inkantacja": return e.cel === "bezKoncentracji" ? cel : `${cel} ${Math.abs(e.wartosc)}${razy}`;
     default: return `${L(`EL.Atut.rodzaj.${e.rodzaj}`)}: ${cel} ${ile}`;
   }
 }

@@ -12,7 +12,8 @@
  */
 import { MAGIA, FORMY_MAGII, RODZAJE_MODLITW } from "../config.mjs";
 import { przeprowadzTest } from "./testy.mjs";
-import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji } from "./magia.mjs";
+import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji, poziomDlaPostaci, obszarNaKarte } from "./magia.mjs";
+import { darmoweZWierszy, zachowujeKoncentracje } from "../rules/magia-zdolnosci.mjs";
 import { poInkantacji } from "../rules/magia.mjs";
 import {
   wzmocnieniaWiary, trudnoscModlitwy, trudnoscDoksologii, trudnoscWywolania, ocenModlitwe, pasujeLitania, wezwaniaLitanii,
@@ -57,22 +58,24 @@ function krokiLitanii(aktor) {
  * @param {string[]} o.uwagi  ostrzeżenia w oknie testu
  * @param {"nowe"|"inwokacja"|null} o.zerwij  powód Zerwania trwającego zaklęcia po rzucie
  * @param {boolean} [o.koncentracja=true]  czy Inkantacja odejmuje Koncentrację (bez trwającej Litanii Doksologia nie)
- * @returns {Promise<{wynik: object, zdany: boolean, sukcesy: number, trudnosc: number}|null>}  null: okno zamknięto
- *   albo Inkantacja się nie udała (Świętokradztwo już rozliczone)
+ * @param {object} [o.kontekst]  inkantowane zaklęcie dla efektów zawężonych (walka/magia.mjs → efektyDlaZaklecia)
+ * @returns {Promise<{wynik: object, zdany: boolean, sukcesy: number, trudnosc: number, darmowe: number}|null>}  null: okno
+ *   zamknięto albo Inkantacja się nie udała (Świętokradztwo już rozliczone); `darmowe`: darmowe Wzmocnienia z okna
  */
-async function inkantacjaWiary(aktor, { item, tytul, podtytul, trudnosc, uwagi = [], zerwij = null, koncentracja = true, szybki = false, koszt = "akcja" }) {
+async function inkantacjaWiary(aktor, { item, tytul, podtytul, trudnosc, uwagi = [], zerwij = null, koncentracja = true, szybki = false, koszt = "akcja",
+  kontekst = { forma: "wiara" } }) {
   const m = aktor.system.magia;
   const gesty = !!m.gestyGotowe;
-  const opcje = { zachowaj: false };
+  const opcje = { zachowaj: false, darmowe: 0 };
   const opis = item ? [await wzbogac(item.system.opis, item)] : [];
   const adnotacje = m.adnotacje?.trim();
   if (adnotacje) opis.push(`<p><em>${esc(adnotacje)}</em></p>`);
   const wynik = await przeprowadzTest(aktor, {
     tytul, podtytul, szybki,
-    wiersze: wierszeZaklecia(aktor, item ?? { system: {} }),
+    wiersze: wierszeZaklecia(aktor, item ?? { system: {} }, { kontekst }),
     uwaga: uwagi.filter(Boolean).join(" "),
     domyslnaTrudnosc: trudnosc,
-    przedRzutem: wybor => { opcje.zachowaj = wybor.wiersze.some(w => w.zachowaj && w.aktywne); },
+    przedRzutem: wybor => { opcje.zachowaj = zachowujeKoncentracje(wybor.wiersze); opcje.darmowe = darmoweZWierszy(wybor.wiersze); },
     dodatki: { img: item?.img, opis: opis.join("") }
   });
   if (!wynik) return null;
@@ -90,7 +93,7 @@ async function inkantacjaWiary(aktor, { item, tytul, podtytul, trudnosc, uwagi =
     await zerwijZaklecie(aktor, "swietokradztwo", { forma: "wiara" });
     return null;
   }
-  return { wynik, zdany, sukcesy, trudnosc: wymagana };
+  return { wynik, zdany, sukcesy, trudnosc: wymagana, darmowe: opcje.darmowe };
 }
 
 /** Ostrzeżenie o innym trwającym zaklęciu (proste, Arkana…), które ta Inkantacja zerwie. */
@@ -120,15 +123,20 @@ export async function inkantujModlitwe(aktor, item, { szybki = false, koszt = "a
     !inwokacja && ocena.bezInwokacji && L("EL.Wiara.uwagaBezInwokacji")
   ];
   const rodzaj = RODZAJE_MODLITW.includes(z.rodzajModlitwy) ? L(`EL.Wiara.rodzajModlitwy.${z.rodzajModlitwy}`) : "";
+  // Zawężenie efektów (Potężna Inwokacja, Głos Boga): rodzaj modlitwy, „wezwanie”, rodzaj zaklęcia, nazwa.
+  const kontekst = { forma: "wiara", nazwa: item.name, rodzajZaklecia: z.rodzajZaklecia ?? "",
+    grupy: [z.rodzajModlitwy, czyWezwanie(z.rodzajModlitwy) ? "wezwanie" : ""].filter(Boolean) };
+  const poziom = poziomDlaPostaci(aktor, z.poziom, kontekst);
   const r = await inkantacjaWiary(aktor, {
-    item, tytul: item.name, szybki, koszt, uwagi,
-    podtytul: [rodzaj, `${L("EL.Zaklecie.poziom")} ${z.poziom}`].filter(Boolean).join(" · "),
-    trudnosc: trudnoscModlitwy(z),
+    item, tytul: item.name, szybki, koszt, uwagi, kontekst,
+    podtytul: [rodzaj, poziom.napis].filter(Boolean).join(" · "),
+    trudnosc: trudnoscModlitwy({ ...z, poziom: poziom.poziom }),
     zerwij: inne ? "nowe" : ocena.zrywa ? "inwokacja" : null
   });
   if (!r) return null;
 
-  const wzmocnienia = wzmocnieniaWiary(r.sukcesy, z.poziom);
+  // Wzmocnienia z sukcesów (według poziomu dla tej postaci) i darmowe z atutów i zdolności.
+  const wzmocnienia = wzmocnieniaWiary(r.sukcesy, poziom.poziom) + r.darmowe;
   const krok = { przedmiot: item.id, nazwa: item.name, rodzaj: z.rodzajModlitwy, miejsce: 0, wzmocnienia, sukcesy: r.sukcesy,
     trudnosc: r.trudnosc, udany: true, wiadomosc: r.wynik.message?.id ?? "" };
   // Inwokacja zaczyna nową Litanię; Wezwanie dopisuje się do trwającej (bez niej zaczyna Litanię bez Inwokacji).
@@ -142,22 +150,23 @@ export async function inkantujModlitwe(aktor, item, { szybki = false, koszt = "a
 
   const naglowek = inwokacja ? F("EL.Wiara.kartaInwokacji", { nazwa: aktor.name, inwokacja: item.name })
     : F("EL.Wiara.kartaWezwania", { nazwa: aktor.name, wezwanie: item.name });
+  const nakladanie = daneNakladania(aktor, item, { razy: wzmocnienia });
   await kartaWiary(aktor, `${naglowek} ${F("EL.Wiara.wzmocnienia", { ile: wzmocnienia })}`,
-    [daneNakladania(aktor, item, { razy: wzmocnienia })], { bezEfektuOpis: !inwokacja });
+    [nakladanie], { bezEfektuOpis: !inwokacja, obszar: obszarNaKarte(aktor, item, wzmocnienia, nakladanie) });
   return r.wynik;
 }
 
 /**
  * Karta po udanej Inkantacji: tekst i ramki „Nałóż” (pomija przedmioty bez efektu). `bezEfektuOpis`: dopisek, że
- * efekt trzeba zastosować z opisu.
+ * efekt trzeba zastosować z opisu; `obszar`: przycisk „Połóż obszar” (walka/magia.mjs → obszarNaKarte).
  */
-async function kartaWiary(aktor, tekst, nakladanie = [], { bezEfektuOpis = true, samo = true } = {}) {
+async function kartaWiary(aktor, tekst, nakladanie = [], { bezEfektuOpis = true, samo = true, obszar = null } = {}) {
   // `uzycie`: karta powstaje tylko po udanej Inkantacji (wiadomość bez karty testu), więc przy ustawieniu „System
   // nakłada sam” efekty trafiają na zaznaczone cele bez klikania (walka/efekty-czasowe.mjs → nalozSamo).
   // `samo: false` (Wywołanie): efekty tylko z kliknięcia.
   const lista = nakladanie.filter(Boolean).map(d => (samo ? { ...d, uzycie: true } : d));
   const html = `<p>${esc(tekst)}</p>` + (lista.length || !bezEfektuOpis ? "" : `<p><em>${esc(L("EL.Wiara.bezEfektu"))}</em></p>`);
-  return naCzat(html, { aktor, nakladanie: lista.length ? lista : null });
+  return naCzat(html, { aktor, nakladanie: lista.length ? lista : null, flagi: obszar ? { obszar } : {} });
 }
 
 /**
@@ -179,15 +188,18 @@ export async function doksologia(aktor, litania, { szybki = false, koszt = "akcj
     !kroki.length ? L("EL.Wiara.uwagaBezLitanii")
       : !pasuje && F(kaplan ? "EL.Wiara.uwagaNiePasujeKaplan" : "EL.Wiara.uwagaNiePasuje", { wezwania: z.wezwania.join(" › ") })
   ];
+  const kontekst = { forma: "wiara", nazwa: litania.name, grupy: ["doksologia", z.rodzajLitanii].filter(Boolean), rodzajZaklecia: "" };
+  const poziom = poziomDlaPostaci(aktor, z.poziom, kontekst);
   const r = await inkantacjaWiary(aktor, {
-    item: litania, tytul: F("EL.Wiara.doksologiaTytul", { nazwa: litania.name }), szybki, koszt, uwagi,
-    podtytul: [L("EL.Wiara.doksologia"), `${L("EL.Zaklecie.poziom")} ${z.poziom}`].join(" · "),
+    item: litania, tytul: F("EL.Wiara.doksologiaTytul", { nazwa: litania.name }), szybki, koszt, uwagi, kontekst,
+    podtytul: [L("EL.Wiara.doksologia"), poziom.napis].join(" · "),
     trudnosc: trudnoscDoksologii(), zerwij: inne ? "nowe" : null, koncentracja: kroki.length > 0
   });
   if (!r) return null;
-  const wzmocnienia = wzmocnieniaWiary(r.sukcesy, z.poziom);
+  const wzmocnienia = wzmocnieniaWiary(r.sukcesy, poziom.poziom) + r.darmowe;
+  const nakladanie = daneNakladania(aktor, litania, { razy: wzmocnienia });
   await kartaWiary(aktor, `${F("EL.Wiara.kartaDoksologii", { nazwa: aktor.name, litania: litania.name })} ${F("EL.Wiara.wzmocnienia", { ile: wzmocnienia })}`,
-    [daneNakladania(aktor, litania, { razy: wzmocnienia })]);
+    [nakladanie], { obszar: obszarNaKarte(aktor, litania, wzmocnienia, nakladanie) });
   if (krokiLitanii(aktor).length) await koniecZaklecia(aktor);
   return r.wynik;
 }
@@ -203,7 +215,7 @@ export async function wywolanie(aktor, { szybki = false, koszt = "akcja" } = {})
   const wezwania = wezwaniaLitanii(kroki);
   if (!wezwania.length) { ui.notifications.warn(L("EL.Wiara.brakWezwan")); return null; }
   const r = await inkantacjaWiary(aktor, {
-    item: null, tytul: L("EL.Wiara.wywolanie"), szybki, koszt,
+    item: null, tytul: L("EL.Wiara.wywolanie"), szybki, koszt, kontekst: { forma: "wiara", nazwa: "", grupy: ["wywolanie"], rodzajZaklecia: "" },
     podtytul: wezwania.map(k => k.nazwa).join(" › "),
     trudnosc: trudnoscWywolania(kroki)
   });

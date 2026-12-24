@@ -2,6 +2,11 @@
 typ: typ
 nazwa: Wolni Magowie
 archetyp: Mag
+efekty:
+  - inkantacja: bezKoncentracji
+    forma: arkana
+    grupa: wolne
+    odPoziomu: 2
 ---
 ## Poziom 1 – Własna Droga
 
@@ -10,6 +15,8 @@ Wybierz jeden rodzaj zaklęć – zawsze gdy inkantujesz Słowo tego rodzaju, mo
 ## Poziom 2 – Wolne Słowa
 
 Rzucając Wolne Słowa, nie tracisz Koncentracji.
+
+*W Foundry: przy Inkantacji Wolnego Słowa okno zaznacza pozycję „Wolne Słowa”: zaklęcie trwa, a Koncentracja nie spada.*
 
 ## Poziom 3 – Magia Eksperymentalna
 

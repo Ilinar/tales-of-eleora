@@ -16,6 +16,9 @@
  * zmianie archetypu albo typu `uzgodnijZdolnosci` dodaje brakujące, poprawia zmienione i usuwa zbędne. Zmiana
  * zrobiona w samej zdolności zapisuje się też w jej archetypie albo typie, więc obie wersje są zawsze takie same.
  *
+ * Poziom archetypu albo typu z polem `przedmioty` (Podstawowa Formuła, Podstawowa Inwokacja) daje te przedmioty
+ * z kompendiów magii po osiągnięciu poziomu (`uzgodnijPrzedmiotyPoziomow`), każdy raz: usunięty ręcznie nie wraca.
+ *
  * Atut z polem `okrzyk` (Pomoc, Przerażenie…) dodaje ten okrzyk z kompendium „Okrzyki” na kartę, a usunięty atut go
  * zabiera (`uzgodnijOkrzyki`). Okrzyk przeciągnięty ręcznie nie należy do żadnego atutu i zostaje.
  */
@@ -24,7 +27,7 @@ import { kompendium } from "../kompendia.mjs";
 import {
   FLAGA_POWTORZONE, powtorzoneStartowe, opcjePowtorzonej, rozstrzygnijPowtorzona, cofnijPowtorzona, zamianyDoCofniecia
 } from "../rules/rozwoj.mjs";
-import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie, grupaCechy, okrzykiZAtutow } from "../rules/rozwoj.mjs";
+import { poziomyStartowe, cofnijStartowe, oczekiwaneZdolnosci, roznicaZdolnosci, zapiszWPoziomie, grupaCechy, okrzykiZAtutow, przedmiotyPoziomow } from "../rules/rozwoj.mjs";
 import { pasujeDoFrazy } from "../rules/lista.mjs";
 import { czekajaceWybory, kluczWyboru, znacznikPoczatku, flagaPoczatku } from "../rules/plemie.mjs";
 import {
@@ -191,6 +194,39 @@ async function uzgodnij(aktor) {
       type: "zdolnosc", img: IKONY_PRZEDMIOTOW.zdolnosc, system: { zrodlo: z.zrodlo, poziom: z.poziom }
     })), synchronizacja());
   }
+  await uzgodnijPrzedmiotyPoziomow(aktor);
+}
+
+/** Kompendia, w których szukamy przedmiotów z poziomów archetypu i typu (pole `przedmioty`). */
+const KOMPENDIA_PRZEDMIOTOW_POZIOMU = ["arkana", "wiara", "dzika-magia", "zaklecia"];
+/** Flaga postaci: klucze przedmiotów z poziomów, które już dostała (rules/rozwoj.mjs → przedmiotyPoziomow). */
+const FLAGA_PRZEDMIOTOW_POZIOMU = "przedmiotyPoziomow";
+
+/**
+ * Przedmioty z osiągniętych poziomów (pole poziomu `przedmioty`): brakujące z kompendiów magii, każdy raz. Przedmiot,
+ * który postać już ma (ta sama nazwa), tylko się zapisuje jako dany. Brak w kompendium: ostrzeżenie, a przy następnym
+ * uzgadnianiu kolejna próba.
+ */
+async function uzgodnijPrzedmiotyPoziomow(aktor) {
+  const dane = aktor.getFlag(SYSTEM_ID, FLAGA_PRZEDMIOTOW_POZIOMU) ?? [];
+  const lista = przedmiotyPoziomow(archetypyPostaci(aktor), { dane, posiadane: aktor.items.map(i => i.name) });
+  if (!lista.length) return;
+  const nowe = [], dodane = [], brak = [];
+  const nazwy = new Set();
+  for (const p of lista) {
+    // Ta sama nazwa z dwóch poziomów: jeden przedmiot.
+    if (p.posiada || nazwy.has(p.nazwa.toLocaleLowerCase("pl"))) { dodane.push(p.klucz); continue; }
+    const wzor = await znajdzWKompendiach(p.nazwa, KOMPENDIA_PRZEDMIOTOW_POZIOMU);
+    if (!wzor) { brak.push(p.nazwa); continue; }
+    const d = wzor.toObject();
+    delete d._id;
+    nowe.push(d);
+    nazwy.add(p.nazwa.toLocaleLowerCase("pl"));
+    dodane.push(p.klucz);
+  }
+  if (nowe.length) await aktor.createEmbeddedDocuments("Item", nowe, { ...synchronizacja(), eleoraBezPytan: true });
+  if (dodane.length) await aktor.setFlag(SYSTEM_ID, FLAGA_PRZEDMIOTOW_POZIOMU, [...dane, ...dodane]);
+  if (brak.length) ui.notifications.warn(F("EL.Rozwoj.brakPrzedmiotuPoziomu", { lista: brak.join(", ") }));
 }
 
 /**

@@ -163,11 +163,18 @@ export function wybuchyPoZerwaniu(emocje = {}, { emanacja = null } = {}) {
 }
 
 /**
- * Najwięcej punktów jednego Rozładowania: MAGIA.emocje.rozladowanie, a z Upustem Emocji albo Potężnym Rozładowaniem
- * więcej (ZDOLNOSCI_EMOCJI.limitRozladowania; liczy się największy).
+ * Najwięcej punktów jednego Rozładowania: MAGIA.emocje.rozladowanie i suma efektów `limit: rozladowanie` (Upust
+ * Emocji +2, Potężne Rozładowanie +2). Postać bez takich efektów (zdolności sprzed tych efektów): po nazwach zdolności
+ * (ZDOLNOSCI_EMOCJI.limitRozladowania; liczy się największy).
  * @param {string[]} zdolnosci  nazwy zdolności postaci
+ * @param {object[]} [efekty]  efekty atutów i zdolności postaci (system.atuty)
  */
-export function limitRozladowania(zdolnosci = []) {
+export function limitRozladowania(zdolnosci = [], efekty = []) {
+  const zEfektow = efekty.filter(e => e.rodzaj === "limit" && e.cel === "rozladowanie");
+  if (zEfektow.length) {
+    const suma = zEfektow.filter(e => e.zawsze !== false).reduce((a, e) => a + (Number(e.wartosc) || 0), 0);
+    return Math.max(1, MAGIA.emocje.rozladowanie + suma);
+  }
   const nazwy = new Set(zdolnosci.map(z => String(z).trim().toLowerCase()));
   return Object.entries(ZDOLNOSCI_EMOCJI.limitRozladowania)
     .filter(([nazwa]) => nazwy.has(nazwa.toLowerCase()))

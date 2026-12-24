@@ -599,6 +599,10 @@
     },
     "Magia": {
       "nazwa": "Magia",
+      "bezKoncentracjiOpis": "Ta inkantacja nie kosztuje Koncentracji: zaklęcie trwa, a Koncentracja zostaje bez zmian.",
+      "darmoweOpis": "Darmowe Wzmocnienia: {ile}. Dochodzą do wybranych w polu „Ile razy” i nie podnoszą Trudności.",
+      "wTymDarmowe": "w tym darmowe:",
+      "poziomDlaCiebie": "(dla ciebie poziom {poziom})",
       "moc": "Moc",
       "mocOpis": "Moc = atrybut magii + umiejętność magii + atrybuty dodatkowe + bonusy Mocy + modyfikator + Koncentracja. To pula Inkantacji.",
       "mocMod": "Modyfikator Mocy",
@@ -1250,7 +1254,19 @@
         "poziomAtrybutu": "Wyższy atrybut",
         "ciemnosc": "Kara za Ciemność",
         "komenda": "Komenda Zwierzęcego Towarzysza",
-        "ulga": "Inny koszt działania"
+        "ulga": "Inny koszt działania",
+        "inkantacja": "Inkantacja zaklęć"
+      },
+      "celInkantacji": {
+        "bezKoncentracji": "Bez Koncentracji", "wzmocnienie": "Darmowe Wzmocnienia", "poziom": "Niższy poziom zaklęcia"
+      },
+      "zawezenie": {
+        "kazdaForma": "Każda forma magii", "kazdaGrupa": "Każda grupa", "kazdyRodzaj": "Każdy rodzaj zaklęcia",
+        "zaklecie": "Nazwa zaklęcia",
+        "formaOpis": "Efekt działa tylko przy tej formie magii (Arkana, Wiara, Dzika Magia, zwykłe zaklęcia).",
+        "grupaOpis": "Efekt działa tylko przy tej grupie: grupie lub rodzaju Słowa Mocy, rodzaju modlitwy lub Litanii, Wywołaniu, Skupieniu, Pieśni, Wyładowaniu albo emocji.",
+        "rodzajOpis": "Efekt działa tylko przy zaklęciu tego rodzaju (np. iluzji).",
+        "zaklecieOpis": "Efekt działa tylko przy zaklęciu o tej nazwie (wielkość liter nie ma znaczenia). Puste pole: każde zaklęcie."
       },
       "celUlgi": {
         "okrzyk": "Okrzyk", "zdolnosc": "Zdolność z listy akcji (po nazwie)", "unik": "Unik", "parowanie": "Parowanie",
@@ -1321,6 +1337,7 @@
       "progCelowania": "od poziomów Celowania",
       "progCelowaniaOpis": "Ile poziomów Celowania musi zużyć atak, żeby efekt działał (np. 3). 0: wystarczy jeden.",
       "cel": {
+        "rozladowanie": "Rozładowania na scenę",
         "poziom": "Poziom mutacji", "bezKarZdrowia": "Mutacje bez utraty Zdrowia", "dodatkowyCel": "Zamach: więcej celów", "drugiCel": "Zamach: obrażenia drugiego celu", "zamach": "Zamach",
         "pelnaSila": "Premia równa Sile zamiast połowy", "naTure": "Premia na wszystkie ataki do końca tury",
         "szermiercza": "Premia broni Szermierczej",
@@ -1380,6 +1397,14 @@
     },
     "Obszar": {
       "panel": "Obszary na mapie",
+      "Zaklecie": {
+        "kolo": "Koło zaklęcia", "aura": "Aura zaklęcia", "stozek": "Stożek zaklęcia", "linia": "Linia zaklęcia",
+        "koniec": "{nazwa}: zaklęcie się skończyło, obszar znika z mapy.",
+        "ksztalt": "Obszar", "ksztaltOpis": "Kształt obszaru zaklęcia. Karta czatu dostaje przycisk „Połóż obszar”. Aura idzie razem z żetonem rzucającego.",
+        "metry": "Rozmiar (m)", "metryOpis": "Promień koła i aury albo długość stożka i linii, w metrach, bez Wzmocnień.",
+        "zaWzmocnienie": "Za Wzmocnienie (m)", "zaWzmocnienieOpis": "O ile metrów rośnie obszar za każde Wzmocnienie.",
+        "szerokosc": "Szerokość (m)", "szerokoscOpis": "Szerokość linii w metrach (puste: 1 m)."
+      },
       "brak": "Ta postać nie ma obszarów na tej scenie.",
       "nowy": "Połóż obszar na mapie",
       "rodzaj": "Rodzaj obszaru",
@@ -1588,6 +1613,8 @@
     },
     "Archetyp": {
       "tytul": "Archetyp i Typ",
+      "przedmioty": "Przedmioty z poziomu",
+      "przedmiotyOpis": "Nazwy przedmiotów z kompendiów (np. Formuła, Inwokacja) po przecinku. Postać dostaje je raz, gdy osiągnie ten poziom.",
       "wskazowka": "Postać nie ma jeszcze archetypu. Kliknij „Dodaj archetyp” i wybierz typ z listy (archetyp dojdzie sam) albo stwórz własny archetyp.",
       "przeciagnij": "Kolejny archetyp: kliknij „Dodaj archetyp” i wybierz jego typ z listy albo stwórz własny archetyp. Każdy następny archetyp kosztuje o 50 PD więcej.",
       "archetyp": "Archetyp",
@@ -1623,6 +1650,7 @@
       "blad": "Nie udało się zapisać pliku. Spróbuj jeszcze raz."
     },
     "Rozwoj": {
+      "brakPrzedmiotuPoziomu": "Nie znaleziono w kompendiach przedmiotów z poziomu: {lista}. Dodaj je ręcznie.",
       "zastapic": "Postać ma już: {stare}. Zastąpić to przez „{nowe}”?",
       "ekwipunekStanu": "Dodaj startowy ekwipunek stanu ({lista}) i ustaw sakiewkę na {gryfy} G i {grosze} g",
       "brakEkwipunku": "Nie znaleziono w kompendiach: {lista}. Dodaj ręcznie.",

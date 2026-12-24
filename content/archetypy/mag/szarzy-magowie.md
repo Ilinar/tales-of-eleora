@@ -2,6 +2,11 @@
 typ: typ
 nazwa: Szarzy Magowie
 archetyp: Mag
+efekty:
+  - inkantacja: poziom
+    wartosc: 1
+    rodzajZaklecia: iluzji
+    odPoziomu: 4
 ---
 Magowie Mgły, zwani też Szalonymi, to niewielkie bractwo magów specjalizujących się w magii Iluzji; swoją siedzibę mają wysoko w górach Kharmoru.
 
@@ -23,6 +28,8 @@ Możesz użyć Wolnego Słowa – Podtrzymanie w ramach reakcji na początku swo
 ## Poziom 4 – Szkoła Iluzji
 
 Zaklęcia Iluzji mają dla ciebie o 1 niższy Poziom.
+
+*W Foundry: okno Inkantacji Słowa Iluzji pokazuje poziom niższy o 1 (najniżej 1) i od niego liczy Trudność oraz koszt Wzmocnienia.*
 
 ## Poziom 5 – Iluzoryczny Cios
 

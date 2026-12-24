@@ -93,3 +93,5 @@
 - dcb14c8: poprawki 2 błędów z e2e (keepId towarzysza, #kluczeZdarzen). e2e plan odpowiedzi graczy: 25/25 działa. UWAGA: wcześniej przez pomyłkę usunąłem worktree 'wt' agenta e2e (komenda po ';'); używać unikalnych nazw (wt-sesja).
 - d8bee03: 5.4c. Do zrobienia po 5.4b/5.4d: Wzmocnienia z przypisania od max(poziom, suma wymagań) w rules/emocje.mjs.
 - 5ab21c7: 5.4b (131 Emanacji razem, 567 testów w czystej kopii). Czeka: 5.4d Bard, e2e Sowa. Potem: poprawka Wzmocnień Emanacji, 5.5a–d, przegląd etapu 5, e2e magii.
+- 764d52d 5.4d Bard, c83b4d0 poziom bazowy Emanacji (579 testów). Start worker 5.5-kod (inkantacja, rozladowanie, przedmioty, obszary zaklęć, wzory). Potem treść 5.5a–d (3 naraz), przegląd etapu 5, e2e magii.
+- e2e Sowa + 4.10a + regresje: 83/83 działa (zestaw 150-sowa.mjs). Drobne do zrobienia po 5.5-kod: ramka pola liczby w oknie testu w ciemnym motywie (styles/eleora.css, okno testu, zrzut out/150-13-okno-ciemne.png).

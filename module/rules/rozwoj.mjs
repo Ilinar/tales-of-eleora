@@ -265,9 +265,9 @@ export function poziomyTypu(typ, nazwaDrogi = typ.droga) {
   return (typ.poziomy ?? []).map((p, i) => {
     const numer = i + 1;
     const gdzie = poziomDrogi(typ, numer, nazwaDrogi);
-    if (!gdzie) return { numer, nazwa: p.nazwa, opis: p.opis, efekty: p.efekty ?? [], czasowy: p.czasowy, skrypt: p.skrypt ?? "", warunek: p.warunek ?? "", droga: false };
+    if (!gdzie) return { numer, nazwa: p.nazwa, opis: p.opis, efekty: p.efekty ?? [], czasowy: p.czasowy, skrypt: p.skrypt ?? "", warunek: p.warunek ?? "", przedmioty: p.przedmioty ?? [], droga: false };
     const droga = typ.drogi[gdzie.d], z = droga.poziomy[gdzie.p];
-    return { numer, nazwa: `${z.nazwa} (${droga.nazwa})`, opis: z.opis, efekty: z.efekty ?? [], czasowy: z.czasowy, skrypt: z.skrypt ?? "", warunek: z.warunek ?? "", droga: true };
+    return { numer, nazwa: `${z.nazwa} (${droga.nazwa})`, opis: z.opis, efekty: z.efekty ?? [], czasowy: z.czasowy, skrypt: z.skrypt ?? "", warunek: z.warunek ?? "", przedmioty: z.przedmioty ?? [], droga: true };
   });
 }
 
@@ -289,6 +289,36 @@ export function oczekiwaneZdolnosci(archetypy, bezNazwy = numer => `Poziom ${num
         if (p.numer > poziom || !maZdolnosc(p)) continue;
         const zrodlo = item.id;
         wynik.set(`${zrodlo}:${p.numer}`, { zrodlo, poziom: p.numer, nazwa: p.nazwa || bezNazwy(p.numer), opis: p.opis ?? "", efekty: p.efekty, czasowy: p.czasowy, skrypt: p.skrypt, warunek: p.warunek });
+      }
+    }
+  }
+  return [...wynik.values()];
+}
+
+/**
+ * Przedmioty z osiągniętych poziomów archetypów i typów (pole poziomu `przedmioty`: Podstawowa Formuła Maga,
+ * Podstawowa Inwokacja Kapłana), których postać jeszcze nie dostała. Każdy przedmiot postać dostaje raz: klucz
+ * „archetyp:poziom:nazwa” trafia do `dane` także wtedy, gdy postać już ma przedmiot o tej nazwie, więc usunięty
+ * ręcznie nie wraca.
+ * @param {{archetyp: object|null, typ: object|null, poziom: number}[]} archetypy  z `archetypyPostaci`
+ * @param {{dane?: string[], posiadane?: string[]}} [o]  `dane`: klucze już danych przedmiotów (flaga postaci);
+ *   `posiadane`: nazwy przedmiotów postaci
+ * @returns {{klucz: string, nazwa: string, posiada: boolean}[]}  `posiada`: postać już ma przedmiot o tej nazwie
+ */
+export function przedmiotyPoziomow(archetypy, { dane = [], posiadane = [] } = {}) {
+  const juz = new Set(dane);
+  const ma = new Set(posiadane.map(x => String(x).trim().toLocaleLowerCase("pl")));
+  const wynik = new Map();
+  for (const { archetyp, typ, poziom } of archetypy) {
+    for (const item of [archetyp, typ]) {
+      if (!item) continue;
+      for (const p of poziomyTypu(item.system)) {
+        if (p.numer > poziom) continue;
+        for (const nazwa of p.przedmioty ?? []) {
+          const klucz = `${item.name}:${p.numer}:${nazwa}`;
+          if (!nazwa?.trim() || juz.has(klucz) || wynik.has(klucz)) continue;
+          wynik.set(klucz, { klucz, nazwa: nazwa.trim(), posiada: ma.has(nazwa.trim().toLocaleLowerCase("pl")) });
+        }
       }
     }
   }

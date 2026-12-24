@@ -42,7 +42,7 @@
   {{#if przebiciaOkrzyku}}<p class="okrzyk-info">{{localize "EL.Okrzyk.przebiciaInfo"}}</p>{{/if}}
   {{#if karta.okrzyk.auto}}<p class="okrzyk-info">{{localize "EL.Okrzyk.auto"}}: {{karta.okrzyk.auto}}</p>{{/if}}
   {{/if}}
-  {{#if karta.zaklecie}}<p class="zaklecie-info">{{localize "EL.Zaklecie.wzmocnienia"}}: {{karta.zaklecie.wzmocnienia}}{{#if karta.zaklecie.gesty}} · {{localize "EL.Magia.gestyReakcja"}}{{/if}}{{#if karta.zaklecie.zachowaj}} · {{localize "EL.Magia.zachowaj"}}{{/if}}</p>{{/if}}
+  {{#if karta.zaklecie}}<p class="zaklecie-info">{{localize "EL.Zaklecie.wzmocnienia"}}: {{karta.zaklecie.wzmocnienia}}{{#if karta.zaklecie.darmowe}} ({{localize "EL.Magia.wTymDarmowe"}} {{karta.zaklecie.darmowe}}){{/if}}{{#if karta.zaklecie.gesty}} · {{localize "EL.Magia.gestyReakcja"}}{{/if}}{{#if karta.zaklecie.zachowaj}} · {{localize "EL.Magia.zachowaj"}}{{/if}}</p>{{/if}}
   {{#if karta.warunki.length}}<p class="warunki-karty"><strong>{{localize "EL.Karta.warunki"}}:</strong> {{#each karta.warunki}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</p>{{/if}}
   {{#if karta.opis}}<div class="opis-karty">{{{karta.opis}}}</div>{{/if}}
 

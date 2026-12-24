@@ -1,6 +1,13 @@
 ---
 typ: archetyp
 nazwa: Czarownik
+efekty:
+  - limit: rozladowanie
+    wartosc: 2
+    odPoziomu: 4
+  - limit: rozladowanie
+    wartosc: 2
+    odPoziomu: 8
 ---
 Twoją umiejętnością magiczną jest Empatia. Od tego momentu postać może uczyć się Emanacji Mocy (twój poziom Intuicji określa poziom Emanacji, których możesz się uczyć) i otrzymuje dostęp do akcji Skupienie i Wyzwolenie Mocy:
 
@@ -31,6 +38,8 @@ Podnieś poziom umiejętności Empatia o jeden Poziom.
 
 Od tej pory możesz Rozładować do 4 punktów Skupionej Mocy w ramach jednej reakcji.
 
+*W Foundry: przycisk „Rozładowanie” pozwala zdjąć do 4 punktów Mocy naraz.*
+
 ## Poziom 5 – Oczyszczenie
 
 > **Oczyszczenie** (reakcja)
@@ -47,6 +56,8 @@ Gdy wykonujesz akcję Inkantacji, nie prowokujesz Ataku Okazyjnego.
 ## Poziom 8 – Potężne Rozładowanie
 
 Od tej pory możesz Rozładować do 6 punktów Skupionej Mocy w ramach jednej reakcji.
+
+*W Foundry: przycisk „Rozładowanie” pozwala zdjąć do 6 punktów Mocy naraz.*
 
 ## Poziom 9 – Wzrost Mocy
 

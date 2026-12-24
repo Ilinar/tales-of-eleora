@@ -13,7 +13,8 @@
  */
 import { SYSTEM_ID, MAGIA, GRUPY_SLOW } from "../config.mjs";
 import { przeprowadzTest } from "./testy.mjs";
-import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji, kartaObrazenZaBrak } from "./magia.mjs";
+import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji, kartaObrazenZaBrak, poziomDlaPostaci, obszarNaKarte } from "./magia.mjs";
+import { darmoweZWierszy, zachowujeKoncentracje } from "../rules/magia-zdolnosci.mjs";
 import { poInkantacji } from "../rules/magia.mjs";
 import {
   ocenSlowo, kartaWyzwolenia, trudnoscSlowa, trudnoscPodstawowa, obrazeniaZaPorazke, odchylenieSlowa, nastepneMiejsca, nazwaMiejsca,
@@ -118,25 +119,35 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
   const adnotacje = m.adnotacje?.trim();
   if (adnotacje) opis.push(`<p><em>${esc(adnotacje)}</em></p>`);
   const k8 = z.odchylenie ? await new Roll("1d8").evaluate() : null;
+  // Zawężenie efektów (Wolne Słowa, Telekineza, Szkoła Iluzji): grupa i rodzaj słowa, rodzaj zaklęcia, nazwa.
+  const kontekst = { forma: "arkana", nazwa: item.name, grupy: [z.grupa, z.rodzaj ?? GRUPY_SLOW[z.grupa]?.rodzaj].filter(Boolean),
+    rodzajZaklecia: z.rodzajZaklecia ?? "" };
+  const poziom = poziomDlaPostaci(aktor, z.poziom, kontekst);
+  const zp = { ...z, poziom: poziom.poziom };
+  // Słowo poza formułą działa od razu: jego „Nałóż” i obszar są na karcie testu (obszar zmieniany w przedRzutem).
+  const nakladanie = poza ? daneNakladania(aktor, item) : null;
+  const obszar = poza ? obszarNaKarte(aktor, item, 0, nakladanie) : null;
 
   const wynik = await przeprowadzTest(aktor, {
     tytul: item.name,
-    podtytul: [formula?.name, miejsceSlownie(ocena, miejsca), `${L("EL.Zaklecie.poziom")} ${z.poziom}`].filter(Boolean).join(" · "),
-    wiersze: wierszeZaklecia(aktor, item), szybki,
+    podtytul: [formula?.name, miejsceSlownie(ocena, miejsca), poziom.napis].filter(Boolean).join(" · "),
+    wiersze: wierszeZaklecia(aktor, item, { kontekst }), szybki,
     uwaga: uwagaPrzedRzutem(ocena, formula, miejsca, kroki, inne),
     // Na Kogoś: test sporny przeciw Obronie celu (cel odpowiada przyciskiem obrony na karcie), więc bez Trudności.
-    domyslnaTrudnosc: spor ? 0 : trudnoscSlowa(z, 0),
-    wzmocnienia: { wartosc: 0, poziom: z.poziom, trudnosc: spor ? 0 : trudnoscPodstawowa(z) },
+    domyslnaTrudnosc: spor ? 0 : trudnoscSlowa(zp, 0),
+    wzmocnienia: { wartosc: 0, poziom: zp.poziom, trudnosc: spor ? 0 : trudnoscPodstawowa(zp) },
     spor: spor ? "s:zwinnosc" : null,
     przedRzutem: wybor => {
-      opcje.zachowaj = wybor.wiersze.some(w => w.zachowaj && w.aktywne);
-      info.wzmocnienia = wybor.wzmocnienia ?? 0;
+      opcje.zachowaj = zachowujeKoncentracje(wybor.wiersze);
+      // Darmowe Wzmocnienia (Telekineza…) dochodzą do wpisanych, ale nie podnoszą Trudności.
+      info.darmowe = darmoweZWierszy(wybor.wiersze);
+      info.wzmocnienia = (wybor.wzmocnienia ?? 0) + info.darmowe;
       info.zachowaj = opcje.zachowaj;
+      if (obszar) Object.assign(obszar, obszarNaKarte(aktor, item, info.wzmocnienia, nakladanie));
     },
     dodatki: { img: item.img, opis: opis.join(""), zaklecie: info,
-      // Słowo poza formułą (Słowa Rozkazu) działa od razu, więc „Nałóż” jest na jego karcie.
       // Pole „Ile razy” bierze Wzmocnienia z karty testu (zaklecie.wzmocnienia).
-      ...(poza ? { nakladanie: daneNakladania(aktor, item) } : {}) },
+      ...(poza ? { nakladanie } : {}), ...(obszar ? { obszar } : {}) },
     dodatkoweRzuty: k8 ? [k8] : []
   });
   if (!wynik) return null;
@@ -193,7 +204,9 @@ async function kartaOdchylenia(aktor, item, { spor, sukcesy, trudnosc, k8 }) {
 
 /**
  * Karta efektów formuły: lista słów (nowe od poprzedniej karty pogrubione) i ramka „Nałóż” przy każdym słowie, które
- * ma efekt; pole „Ile razy” ma Wzmocnienia słowa (darmowe Wzmocnienia z innych słów gracz dopisuje w tym polu).
+ * ma efekt; pole „Ile razy” ma Wzmocnienia słowa razem z darmowymi z atutów i zdolności (darmowe Wzmocnienia z innych
+ * słów gracz dopisuje w tym polu). Ostatnie nowe słowo z obszarem (Projekcja Formy: pole `obszar`) daje przycisk
+ * „Połóż obszar” z efektami nowych słów.
  */
 export async function kartaEfektow(aktor, formula, { slowa, nowe }) {
   const wiersze = slowa.map((k, i) => {
@@ -214,7 +227,10 @@ export async function kartaEfektow(aktor, formula, { slowa, nowe }) {
   }).filter(Boolean);
   const tekst = `<p>${esc(F("EL.Arkana.kartaEfektow", { nazwa: aktor.name, formula: formula.name }))}</p><ul>${wiersze.join("")}</ul>`
     + (nakladanie.length ? "" : `<p><em>${esc(L("EL.Arkana.bezEfektow"))}</em></p>`);
-  return naCzat(tekst, { aktor, nakladanie: nakladanie.length ? nakladanie : null });
+  const nowePrzedmioty = slowa.slice(nowe).map(k => ({ k, item: aktor.items.get(k.przedmiot) })).filter(x => x.item);
+  const zObszarem = nowePrzedmioty.findLast(x => obszarNaKarte(aktor, x.item));
+  const obszar = zObszarem ? obszarNaKarte(aktor, zObszarem.item, zObszarem.k.wzmocnienia, nakladanie.filter(d => d.uzycie).map(({ uzycie, ...d }) => d)) : null;
+  return naCzat(tekst, { aktor, nakladanie: nakladanie.length ? nakladanie : null, flagi: obszar ? { obszar } : {} });
 }
 
 /**

@@ -37,7 +37,9 @@ się pod spodem.
    - statystyki na karcie: `module/rules/pochodne.mjs` (`premieStatystyk`);
    - okno testu: `module/walka/testy.mjs` (`wierszeTestu`, `wierszeStatystyki`);
    - okno ataku i obrony: `module/walka/atak.mjs` (`wierszeAtaku`, `wierszeObrony`);
-   - okno zaklęcia: `module/walka/magia.mjs`;
+   - okno zaklęcia: `module/walka/magia.mjs` (`wierszeZaklecia` z kontekstem zaklęcia: forma, nazwa, grupy, rodzaj);
+     efekty magii zawężone do zaklęcia, `inkantacja` (bez Koncentracji, darmowe Wzmocnienia, niższy poziom) i obszar
+     zaklęcia liczą czyste funkcje z `module/rules/magia-zdolnosci.mjs`;
    - otrzymywane obrażenia: `module/rules/obrazenia.mjs` (`policzObrazenia`, pole `ochrona`).
 7. **Edycja w Foundry**: arkusz atutu (`module/apps/arkusz-przedmiotu.mjs`, `efektyDoEdycji`,
    szablon `templates/item/przedmiot.hbs`) pokazuje przy każdym rodzaju tylko pasujące pola. Arkusz archetypu,

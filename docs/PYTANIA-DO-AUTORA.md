@@ -468,6 +468,9 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     w Koncentracji? Czy atut Muzyk daje premię Instrumentu? Jakim Instrumentem jest Biała Harfa? Komu Spalenie Siłacza
     daje Szał i jak długo trwa Odsłonięcie ze Srebrnego Jelenia? Przyjęte: nazwa z nagłówka; tak; tak; nie; do
     ustalenia przez MG; celom „Nałóż”, do zdjęcia.
+73. **Zdolności magiczne**: czy Kapłan i Guślarz dostają Podstawową Inwokację od razu z archetypem? Czy „niższy
+    poziom” (Szkoła Iluzji i podobne) dotyczy też Emanacji? Czy Głos Boga dotyczy też Wezwań Przekleństw? Przyjęte:
+    tak; nie; nie.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

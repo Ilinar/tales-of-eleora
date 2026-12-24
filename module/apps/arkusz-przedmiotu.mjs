@@ -2,7 +2,8 @@
 import {
   SYSTEM_ID, ATRYBUTY, SILA_UNIERUCHOMIENIA, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
-  KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC, RODZAJE_MODLITW, RODZAJE_LITANII, EMOCJE, EMOCJE_PODSTAWOWE
+  KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC, RODZAJE_MODLITW, RODZAJE_LITANII, EMOCJE, EMOCJE_PODSTAWOWE,
+  FORMY_MAGII, GRUPY_ZAWEZENIA, maZawezenieZaklec, KSZTALTY_ZAKLEC, OBSZARY
 } from "../config.mjs";
 import { nazwaMiejsca } from "../rules/arkana.mjs";
 import { zapamietajEdytory, przywrocEdytory, przewijajDoEdytora, zapiszOpis } from "./edytor-opisu.mjs";
@@ -28,6 +29,7 @@ export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" || rodzaj ==
   : rodzaj === "celowanie" ? `EL.Atut.celCelowania.${cel}`
   : rodzaj === "komenda" ? `EL.Atut.celKomendy.${cel}`
   : rodzaj === "ulga" ? `EL.Atut.celUlgi.${cel}`
+  : rodzaj === "inkantacja" ? `EL.Atut.celInkantacji.${cel}`
   : rodzaj === "darmowe" && cel === "okrzyk" ? "EL.Atut.cel.okrzykDarmowy"
   : rodzaj === "ochrona" ? `EL.Obrazenia.${cel}`
   : rodzaj === "trudnosc" && cel === "okrzyk" ? "EL.Atut.cel.okrzykWzmocnienie"
@@ -35,7 +37,7 @@ export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" || rodzaj ==
   : ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
 
 /** Rodzaje, które nie mają sensu w efekcie nakładanym na cel (stan po trafieniu i Celowanie działają u atakującego, koszt rozwoju na karcie). */
-const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu", "komenda"];
+const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu", "komenda", "inkantacja"];
 
 /**
  * Atut, cecha bestii i zdolność (także jej poziom w archetypie i typie) mają przełącznik sytuacji na karcie: tylko tam
@@ -120,7 +122,9 @@ function efektyDoEdycji(efekty, nakladany = false, cecha = false) {
         ...Object.fromEntries(Object.entries(WARUNKI_GDY).filter(([, w]) => (!w.cel || maGdyCelu(e)) && (!w.polozenie || maGdyPolozenia(e)) && (e.rodzaj !== "ulga" || w.pamiec))
           .map(([k, w]) => [k, game.i18n.localize(w.etykieta)])) },
       // Tylko efekt nakładany na cel może rosnąć z wynikiem, i tylko wtedy, gdy ma liczbę.
-      maRosnie: nakladany && !bezLiczby
+      maRosnie: nakladany && !bezLiczby,
+      // Efekt magii (inkantacja, kości i Trudność magii) można zawęzić do formy, grupy, rodzaju albo nazwy zaklęcia.
+      maZawezenie: maZawezenieZaklec(e)
     };
   });
 }
@@ -205,6 +209,10 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
         .map(k => [k === "brak" ? "" : k, game.i18n.localize(`EL.KoniecStanu.zrodloOpcja.${k}`)])),
       opcjeRodzajowBroniEfektu: { "": game.i18n.localize("EL.Atut.rodzajBroniKazda"), ...opcje(RODZAJE_BRONI, v => v.etykieta) },
       opcjeUmiejetnosciZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(UMIEJETNOSCI, v => v.etykieta) },
+      // Zawężenie efektu magii: forma, grupa (Słów, modlitw, litanii, emocji…) i rodzaj zaklęcia.
+      opcjeFormyMagii: { "": game.i18n.localize("EL.Atut.zawezenie.kazdaForma"), ...Object.fromEntries(Object.entries(FORMY_MAGII).map(([k, v]) => [k, game.i18n.localize(v.etykieta ?? v)])) },
+      opcjeGrupyZawezenia: { "": game.i18n.localize("EL.Atut.zawezenie.kazdaGrupa"), ...Object.fromEntries(GRUPY_ZAWEZENIA.map(k => [k, k])) },
+      opcjeRodzajuZawezenia: { "": game.i18n.localize("EL.Atut.zawezenie.kazdyRodzaj"), ...Object.fromEntries(RODZAJE_ZAKLEC.map(k => [k, game.i18n.localize(`EL.Arkana.rodzajeZaklec.${k}`)])) },
       opcjeAtrybutowZBrakiem: { "": game.i18n.localize("EL.Brak"), ...opcje(ATRYBUTY, v => v.etykieta) },
       maEfekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type),
       efekty: ["cecha", "zdolnosc", "efekt", "przedmiot"].includes(item.type) ? efektyDoEdycji(item.system.efekty, false, przelacznikSytuacji(item)) : [],
@@ -224,6 +232,9 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       punktyPiesni: item.type === "piesn" ? ["skupia", "zaWzmocnienie"].map(pole => ({ pole, etykieta: `EL.Piesn.${pole}`, opis: `EL.Piesn.${pole}Opis`,
         emocje: EMOCJE_PODSTAWOWE.map(k => ({ klucz: k, etykieta: `EL.Emocje.${k}`, wartosc: item.system[pole]?.[k] ?? 0 })) })) : [],
       skladnikiEmocji: (EMOCJE[item.system.emocja]?.z ?? []).map(k => ({ klucz: k, etykieta: `EL.Emocje.${k}`, wartosc: item.system.wymaganaMoc?.[k] ?? 0 })),
+      // Obszar zaklęcia: kształt, rozmiar i przyrost za Wzmocnienie (przycisk „Połóż obszar” na karcie czatu).
+      maObszarZaklecia: ["zaklecie", "slowo", "modlitwa", "litania", "emanacja", "piesn"].includes(item.type),
+      opcjeKsztaltuZaklecia: { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(Object.entries(KSZTALTY_ZAKLEC).map(([k, o]) => [k, game.i18n.localize(OBSZARY[o].etykieta)])) },
       wezwaniaLitanii: item.type === "litania" ? (item.system.wezwania ?? []).join(", ") : "",
       opcjeSporuSlowa: { "": game.i18n.localize("EL.Arkana.sporBrak"), obrona: game.i18n.localize("EL.Arkana.przeciwObronie") },
       opcjeWyzwala: { "": game.i18n.localize("EL.Arkana.wyzwalaZBudowy"), ...Object.fromEntries(["alokacja", "projekcja", "intencja"].map(k => [k, game.i18n.localize(`EL.Arkana.rodzaj.${k}`)])) },
@@ -249,7 +260,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       ekwipunekPrzedmiotu: ["bron", "pancerz", "tarcza", "przedmiot"].includes(item.type),
       maPoziomy: item.type === "archetyp" || item.type === "typ",
       poziomyEdycja: (item.system.poziomy ?? []).map((p, i) => ({
-        ...p, numer: i + 1, podglad: czysty(p.opis), efekty: efektyDoEdycji(p.efekty, false, true), sciezka: `system.poziomy.${i}`,
+        ...p, numer: i + 1, podglad: czysty(p.opis), przedmiotyTekst: (p.przedmioty ?? []).join(", "), efekty: efektyDoEdycji(p.efekty, false, true), sciezka: `system.poziomy.${i}`,
         czasowy: czasowyDoEdycji(p.czasowy, `system.poziomy.${i}`, p.nazwa)
       })),
       drogi: (item.system.drogi ?? []).map(d => ({ ...d, opis: czysty(d.opis), poziomy: d.poziomy.map(p => ({ ...p, opis: czysty(p.opis) })) })),
@@ -332,6 +343,11 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       delete dane.wezwaniaTekst;
     }
     const s = dane.system ?? {};
+    // Poziom archetypu i typu: przedmioty dodawane po osiągnięciu poziomu, wpisane w jednym polu po przecinku.
+    for (const p of Array.isArray(s.poziomy) ? s.poziomy : []) if (p && "przedmiotyTekst" in p) {
+      p.przedmioty = String(p.przedmiotyTekst ?? "").split(",").map(t => t.trim()).filter(Boolean);
+      delete p.przedmiotyTekst;
+    }
     const wlasne = new Set([s, ...(s.poziomy ?? [])].flatMap(x => x.efekty ?? []));
     for (const e of [s, ...(s.poziomy ?? [])].flatMap(x => [...(x.efekty ?? []), ...(x.czasowy?.efekty ?? [])])) {
       const cele = EFEKTY_ATUTOW[e.rodzaj]?.cele;
@@ -367,6 +383,8 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
         e.okres = "";
       }
       if (e.rodzaj !== "kosztRozwoju" || e.cel === "nowaUmiejetnosc") e.mnoznik = 0;
+      // Zawężenie do zaklęć tylko przy efektach magii.
+      if (!maZawezenieZaklec(e)) for (const k of ["forma", "grupa", "rodzajZaklecia", "zaklecie"]) e[k] = "";
       if (!["obrazenia", "stan"].includes(e.rodzaj)) e.typ = "";
       if (!maWarunekAtaku(e) && !(e.rodzaj === "reakcja" && ATAKI_REAKCJI.includes(e.atak))) e.atak = "";
       // Pole „zawsze” jest ukryte tam, gdzie odznaczone by nie działało (stała premia poza atutem, Szermiercza).

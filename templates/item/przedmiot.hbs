@@ -195,6 +195,17 @@
     </div>
     {{/if}}
 
+    {{#if maObszarZaklecia}}
+    <div class="siatka-pol">
+      <label data-tooltip="EL.Obszar.Zaklecie.ksztaltOpis">{{localize "EL.Obszar.Zaklecie.ksztalt"}} <select name="system.obszar.ksztalt">{{selectOptions opcjeKsztaltuZaklecia selected=s.obszar.ksztalt}}</select></label>
+      {{#if s.obszar.ksztalt}}
+      <label data-tooltip="EL.Obszar.Zaklecie.metryOpis">{{localize "EL.Obszar.Zaklecie.metry"}} <input type="number" name="system.obszar.metry" value="{{s.obszar.metry}}" min="0" step="any"></label>
+      <label data-tooltip="EL.Obszar.Zaklecie.zaWzmocnienieOpis">{{localize "EL.Obszar.Zaklecie.zaWzmocnienie"}} <input type="number" name="system.obszar.zaWzmocnienie" value="{{s.obszar.zaWzmocnienie}}" min="0" step="any"></label>
+      {{#if (eq s.obszar.ksztalt "linia")}}<label data-tooltip="EL.Obszar.Zaklecie.szerokoscOpis">{{localize "EL.Obszar.Zaklecie.szerokosc"}} <input type="number" name="system.obszar.szerokosc" value="{{s.obszar.szerokosc}}" min="0" step="any"></label>{{/if}}
+      {{/if}}
+    </div>
+    {{/if}}
+
     {{#if typ_okrzyk}}
     <div class="siatka-pol">
       <label>{{localize "EL.Bron.atrybut"}} <select name="system.atrybut">{{selectOptions opcjeAtrybutow selected=s.atrybut}}</select></label>
@@ -252,7 +263,8 @@
       <prose-mirror toggled name="{{sciezka}}.opis" value="{{opis}}" {{#unless @root.edytowalny}}disabled{{/unless}}>{{{podglad}}}</prose-mirror>
       <button type="button" class="zapisz-opis" data-action="zapiszOpis"><i class="fa-solid fa-floppy-disk"></i> {{localize "EL.Arkusz.zapiszOpis"}}</button>
       <div class="siatka-pol"><label class="pelny" data-tooltip="EL.Atut.skryptOpis">{{localize "EL.Atut.skrypt"}} <select name="{{sciezka}}.skrypt">{{selectOptions @root.opcjeSkryptow selected=skrypt}}</select></label>
-        <label class="pelny" data-tooltip="EL.Atut.warunekOpis">{{localize "EL.Atut.warunek"}} <input type="text" name="{{sciezka}}.warunek" value="{{warunek}}" placeholder="{{localize 'EL.Atut.sytuacjaDomyslna'}}"></label></div>
+        <label class="pelny" data-tooltip="EL.Atut.warunekOpis">{{localize "EL.Atut.warunek"}} <input type="text" name="{{sciezka}}.warunek" value="{{warunek}}" placeholder="{{localize 'EL.Atut.sytuacjaDomyslna'}}"></label>
+        <label class="pelny" data-tooltip="EL.Archetyp.przedmiotyOpis">{{localize "EL.Archetyp.przedmioty"}} <input type="text" name="{{sciezka}}.przedmiotyTekst" value="{{przedmiotyTekst}}" placeholder="Podstawowa Formuła"></label></div>
       {{> "systems/tales-of-eleora/templates/item/efekty.hbs"}}
       {{#with czasowy}}{{> "systems/tales-of-eleora/templates/item/nakladany.hbs"}}{{/with}}
     </details>

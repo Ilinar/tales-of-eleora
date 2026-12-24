@@ -40,3 +40,8 @@ w `docs/PYTANIA-DO-AUTORA.md`.
   poziomu albo sumy wymagań (`poziomBazowy` w `module/rules/emocje.mjs`).
   Pytanie 69 do autora mówi, który poziom obowiązuje.
 
+## Zdolności magiczne (kod 5.5)
+
+- Na liście zawężenia efektu w oknie przedmiotu grupy słów są pokazane kluczami (np. `intencje-kinetyczne`), bez
+  polskich nazw. To wygoda autora treści; poprawię przy okazji, jeśli zostanie czas.
+

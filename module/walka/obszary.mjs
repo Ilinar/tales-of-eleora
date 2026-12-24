@@ -175,13 +175,14 @@ async function oknoObszaru(dane) {
  * @param {number} [o.poziom]  poziom zdolności dla rozmiaru według poziomu (Sztandar)
  * @param {number|null} [o.tury]  czas zamiast liczonego z OBSZARY i efektów
  * @param {TokenDocument|null} [o.przypnij]  żeton: emanacja wokół niego, przypięta (jedzie z nim), bez kładzenia myszą
+ * @param {number|null} [o.szerokosc]  szerokość linii w metrach zamiast domyślnej rodzaju (Fala: 5)
  * @param {boolean} [o.pytaj]  okienko rozmiaru przed kładzeniem
  * @param {string} [o.uzywajacy]  uuid postaci, której tura odlicza czas (domyślnie `aktor`)
  * @param {object} [o.dodatki]  dodatkowe pola flagi (np. `wiadomosc`: id karty czatu, z której położono obszar)
  * @returns {Promise<RegionDocument|null>}  null: anulowano albo MG nie utworzył obszaru
  */
 export async function polozObszar(aktor, { rodzaj, nazwa = "", zrodlo = "", nakladanie = [], metry = null, poziom = 0, tury = null, przypnij = null,
-  pytaj = true, uzywajacy = "", dodatki = {}, rotacja = 0 } = {}) {
+  szerokosc = null, pytaj = true, uzywajacy = "", dodatki = {}, rotacja = 0 } = {}) {
   const cfg = OBSZARY[rodzaj];
   if (!cfg) return null;
   if (!canvas?.ready || !canvas.scene) {
@@ -211,7 +212,7 @@ export async function polozObszar(aktor, { rodzaj, nazwa = "", zrodlo = "", nakl
     aktor: aktor?.uuid ?? "", nazwa: dane.nazwa, rodzaj, zrodlo: dane.zrodlo, nakladanie: dane.nakladanie, tury: dane.tury,
     uzywajacy: uzywajacy || aktor?.uuid || "", strefy: dane.strefy, metry: dane.metry, klucz: foundry.utils.randomID(), dodatki: dane.dodatki
   });
-  const ksztalt = ksztaltObszaru({ ksztalt: zeton ? "emanacja" : cfg.ksztalt, metry: dane.metry, kat: cfg.kat, szerokosc: cfg.szerokosc, rotacja: dane.rotacja },
+  const ksztalt = ksztaltObszaru({ ksztalt: zeton ? "emanacja" : cfg.ksztalt, metry: dane.metry, kat: cfg.kat, szerokosc: szerokosc ?? cfg.szerokosc, rotacja: dane.rotacja },
     siatka, zeton ? { zeton: zeton._source ?? zeton } : {});
   const poziomSceny = canvas.level?.id ?? null;
   const dokument = {
@@ -401,13 +402,15 @@ export async function polozZKarty(aktor) {
 
 /**
  * Dane przycisku „Połóż obszar” na karcie czatu: w `dodatki.obszar` testu, w `zdolnosc.obszar` ataku albo we flagach
- * `obszar` wiadomości z naCzat (`flagi: { obszar }`).
+ * `obszar` wiadomości z naCzat (`flagi: { obszar }`). `szerokosc`: szerokość linii zamiast domyślnej; `przypnij`:
+ * obszar wokół żetonu postaci na scenie (aura zaklęcia), bez kładzenia myszą.
  * @param {Actor} aktor
- * @param {{rodzaj: string, nazwa?: string, zrodlo?: string, nakladanie?: object|object[], metry?: number|null, poziom?: number}} o
+ * @param {{rodzaj: string, nazwa?: string, zrodlo?: string, nakladanie?: object|object[], metry?: number|null, poziom?: number,
+ *   szerokosc?: number|null, przypnij?: boolean}} o
  */
-export function daneObszaruKarty(aktor, { rodzaj, nazwa = "", zrodlo = "", nakladanie = [], metry = null, poziom = 0 } = {}) {
+export function daneObszaruKarty(aktor, { rodzaj, nazwa = "", zrodlo = "", nakladanie = [], metry = null, poziom = 0, szerokosc = null, przypnij = false } = {}) {
   if (!OBSZARY[rodzaj]) return null;
-  return { aktor: aktor.uuid, rodzaj, nazwa, zrodlo, metry, poziom,
+  return { aktor: aktor.uuid, rodzaj, nazwa, zrodlo, metry, poziom, ...(szerokosc ? { szerokosc } : {}), ...(przypnij ? { przypnij: true } : {}),
     nakladanie: [nakladanie].flat().filter(Boolean).map(({ cele, ...d }) => ({ ...d, cele: [] })) };
 }
 
@@ -462,8 +465,10 @@ export function podepnijObszar(message, html) {
     }
     b.disabled = true;
     try {
+      // Aura zaklęcia: wokół żetonu postaci na tej scenie (bez żetonu: kładzenie myszą).
+      const zeton = o.przypnij ? aktor?.getActiveTokens?.(false, true)?.[0] ?? null : null;
       await polozObszar(aktor ?? null, { rodzaj: o.rodzaj, nazwa: o.nazwa, zrodlo: o.zrodlo, nakladanie: o.nakladanie ?? [], metry: o.metry ?? null,
-        poziom: o.poziom ?? 0, dodatki: { wiadomosc: message.id } });
+        poziom: o.poziom ?? 0, szerokosc: o.szerokosc ?? null, przypnij: zeton, dodatki: { wiadomosc: message.id } });
     } catch (err) { console.error(err); ui.notifications.error(err.message); } finally { b.disabled = false; }
   });
   przyciski.append(b);

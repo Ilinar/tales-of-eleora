@@ -29,16 +29,53 @@ import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { zdarzenieOkrzyku, zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { wierszeObszaruOkrzyku, obszarOkrzyku, zapamietajOkrzykSztandaru } from "./obszary-okrzyki.mjs";
+import { daneObszaruKarty } from "./obszary.mjs";
+import {
+  efektyZaklecia, wierszeInkantacji, darmoweZWierszy, zachowujeKoncentracje, obnizkaPoziomu, poziomPoObnizce, obszarZaklecia
+} from "../rules/magia-zdolnosci.mjs";
 
 const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
+
+/**
+ * Efekty atutów i zdolności w oknie tego zaklęcia (rules/magia-zdolnosci.mjs → efektyZaklecia): bez efektów zawężonych
+ * do innych zaklęć.
+ * @param {Actor} aktor
+ * @param {{forma: string, nazwa?: string, grupy?: string[], rodzajZaklecia?: string}} kontekst  inkantowane zaklęcie
+ */
+export const efektyDlaZaklecia = (aktor, kontekst) => efektyZaklecia(aktor.system.atuty ?? [], kontekst, puleIPoziomy(aktor.system));
+
+/**
+ * Poziom zaklęcia dla tej postaci po efektach `inkantacja: poziom` (Szkoła Iluzji) i napis do okna: „Poziom 3”
+ * albo „Poziom 3 (dla ciebie 2)”.
+ * @returns {{poziom: number, napis: string}}
+ */
+export function poziomDlaPostaci(aktor, poziom, kontekst) {
+  const nowy = poziomPoObnizce(poziom, obnizkaPoziomu(efektyDlaZaklecia(aktor, kontekst)));
+  const napis = `${L("EL.Zaklecie.poziom")} ${poziom}` + (nowy !== Number(poziom) ? ` ${F("EL.Magia.poziomDlaCiebie", { poziom: nowy })}` : "");
+  return { poziom: nowy, napis };
+}
+
+/**
+ * Dane przycisku „Połóż obszar” zaklęcia z polem `obszar` (rules/magia-zdolnosci.mjs → obszarZaklecia); null bez
+ * obszaru. Rozmiar rośnie z Wzmocnieniami, a efekty z „Nałóż” idą razem z obszarem.
+ */
+export function obszarNaKarte(aktor, item, wzmocnienia = 0, nakladanie = []) {
+  const o = obszarZaklecia(item?.system?.obszar, wzmocnienia);
+  if (!o) return null;
+  return daneObszaruKarty(aktor, { rodzaj: o.rodzaj, nazwa: item.name, zrodlo: `${aktor.name}: ${item.name}`, nakladanie, metry: o.metry,
+    szerokosc: o.szerokosc, przypnij: o.przypnij });
+}
 
 /**
  * Wiersze puli Inkantacji. Kości Gestów tylko po reakcji Magiczne Gesty; zachowanie Koncentracji do zaznaczenia.
  * `umiejetnosc`: inna umiejętność zamiast umiejętności magii (Pieśń Barda: Występy); wtedy w oknie są też kości
  * z atutów i przedmiotów do tej umiejętności (Instrument, Muzyk), do zaznaczenia jak w teście umiejętności.
+ * `kontekst`: inkantowane zaklęcie (efektyDlaZaklecia); efekty zawężone do innych zaklęć nie mają pozycji. Efekty
+ * `inkantacja` dają pozycje „bez utraty Koncentracji” i darmowych Wzmocnień (rules/magia-zdolnosci.mjs).
  */
-export function wierszeZaklecia(aktor, item, { umiejetnosc = null } = {}) {
+export function wierszeZaklecia(aktor, item, { umiejetnosc = null, kontekst = {} } = {}) {
   const s = aktor.system;
+  const efekty = efektyDlaZaklecia(aktor, kontekst);
   const m = s.magia;
   const w = [];
   if (ATRYBUTY[m.atrybut]) w.push({ etykieta: ATRYBUTY[m.atrybut].etykieta, wartosc: s.atrybuty[m.atrybut].pula });
@@ -57,11 +94,12 @@ export function wierszeZaklecia(aktor, item, { umiejetnosc = null } = {}) {
   w.push(...wierszeStanow(aktor, ["wszystkie", "psychiczne"]));
   // Kości z atutów do każdego testu i do testów Magii (cel `magia`, np. Siła Mgły), a także atuty, które zmieniają
   // Trudność testów Magii (Uświęcony); okno odejmuje je od Trudności (walka/testy.mjs → trudnoscPoAtutach).
-  w.push(...wierszePuliZAtutow(s.atuty ?? [], ["test", "magia", ...(UMIEJETNOSCI[umiejetnosc] ? [umiejetnosc] : [])], puleIPoziomy(s)));
-  w.push(...wierszeTrudnosciZAtutow(s.atuty ?? [], ["test", "magia"])
+  w.push(...wierszePuliZAtutow(efekty, ["test", "magia", ...(UMIEJETNOSCI[umiejetnosc] ? [umiejetnosc] : [])], puleIPoziomy(s)));
+  w.push(...wierszeTrudnosciZAtutow(efekty, ["test", "magia"])
     .map(x => ({ ...x, opis: game.i18n.format(napisTrudnosci(x.ulgaTrudnosci), { ile: Math.abs(x.ulgaTrudnosci) }) })));
   const gesty = (m.gesty ?? []).reduce((a, b) => a + (Number(b.wartosc) || 0), 0);
   if (m.gestyGotowe && gesty) w.push({ etykieta: "EL.Magia.gesty", wartosc: gesty });
+  w.push(...wierszeInkantacji(efekty, { gesty: !!m.gestyGotowe, tekst: F }));
   if (!m.gestyGotowe) w.push({ etykieta: "EL.Magia.zachowaj", wartosc: 0, aktywne: false, zachowaj: true, bezWarunku: true, opis: game.i18n.localize("EL.Magia.zachowajOpis") });
   return w;
 }
@@ -83,21 +121,31 @@ export async function rzutZaklecia(aktor, item, { szybki = false, koszt = "akcja
   const opis = [await wzbogac(z.opis, item)];
   const adnotacje = aktor.system.magia.adnotacje?.trim();
   if (adnotacje) opis.push(`<p><em>${foundry.utils.escapeHTML(adnotacje)}</em></p>`);
+  const kontekst = { forma: "proste", nazwa: item.name, grupy: [], rodzajZaklecia: "" };
+  // Niższy poziom (Szkoła Iluzji…) zmienia Trudność za każde Wzmocnienie.
+  const poziom = poziomDlaPostaci(aktor, z.poziom, kontekst);
+  const zp = { ...z, poziom: poziom.poziom };
+  const nakladanie = daneNakladania(aktor, item);
+  // Obszar na karcie: rozmiar liczony w przedRzutem z Wzmocnień z okna (obiekt zmieniany w miejscu, bo karta go kopiuje).
+  const obszar = obszarNaKarte(aktor, item, z.wzmocnienia, nakladanie);
 
   const wynik = await przeprowadzTest(aktor, {
     tytul: item.name,
-    podtytul: [z.typMagii, `${L("EL.Zaklecie.poziom")} ${z.poziom}`].filter(Boolean).join(" · "),
-    wiersze: wierszeZaklecia(aktor, item), szybki,
+    podtytul: [z.typMagii, poziom.napis].filter(Boolean).join(" · "),
+    wiersze: wierszeZaklecia(aktor, item, { kontekst }), szybki,
     uwaga: inne ? game.i18n.format("EL.Magia.uwagaZerwanie", { nazwa: trwa.nazwa || L("EL.Magia.zaklecie") }) : "",
-    domyslnaTrudnosc: trudnoscZaklecia(z, z.wzmocnienia),
-    wzmocnienia: { wartosc: z.wzmocnienia, poziom: z.poziom, trudnosc: z.trudnosc },
+    domyslnaTrudnosc: trudnoscZaklecia(zp, z.wzmocnienia),
+    wzmocnienia: { wartosc: z.wzmocnienia, poziom: zp.poziom, trudnosc: z.trudnosc },
     przedRzutem: wybor => {
-      opcje.zachowaj = wybor.wiersze.some(w => w.zachowaj && w.aktywne);
-      info.wzmocnienia = wybor.wzmocnienia ?? z.wzmocnienia;
+      opcje.zachowaj = zachowujeKoncentracje(wybor.wiersze);
+      // Darmowe Wzmocnienia (Telekineza…) dochodzą do wpisanych, ale nie podnoszą Trudności.
+      info.darmowe = darmoweZWierszy(wybor.wiersze);
+      info.wzmocnienia = (wybor.wzmocnienia ?? z.wzmocnienia) + info.darmowe;
       info.zachowaj = opcje.zachowaj;
+      if (obszar) Object.assign(obszar, obszarNaKarte(aktor, item, info.wzmocnienia, nakladanie));
     },
     // `info` jest uzupełniane w przedRzutem, zanim karta powstanie.
-    dodatki: { img: item.img, opis: opis.join(""), zaklecie: info, nakladanie: daneNakladania(aktor, item) }
+    dodatki: { img: item.img, opis: opis.join(""), zaklecie: info, nakladanie, ...(obszar ? { obszar } : {}) }
   });
   if (!wynik) return null;
 

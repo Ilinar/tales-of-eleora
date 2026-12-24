@@ -37,6 +37,10 @@
     {{#if maRosnie}}<label data-tooltip="{{@root.rosnieOpis}}"><input type="checkbox" name="{{../sciezka}}.efekty.{{@index}}.rosnie" {{checked rosnie}}> {{localize "EL.Efekt.rosnie"}}</label>{{/if}}
     {{#if maZawsze}}<label data-tooltip="EL.Atut.zawszeOpis"><input type="checkbox" name="{{../sciezka}}.efekty.{{@index}}.zawsze" {{checked zawsze}}> {{localize "EL.Atut.zawsze"}}</label>{{/if}}
     {{#if maGdy}}<select name="{{../sciezka}}.efekty.{{@index}}.gdy" data-tooltip="EL.Atut.gdy.opis">{{selectOptions opcjeGdy selected=gdy}}</select>{{/if}}
+    {{#if maZawezenie}}<select name="{{../sciezka}}.efekty.{{@index}}.forma" data-tooltip="EL.Atut.zawezenie.formaOpis">{{selectOptions @root.opcjeFormyMagii selected=forma}}</select>
+    <select name="{{../sciezka}}.efekty.{{@index}}.grupa" data-tooltip="EL.Atut.zawezenie.grupaOpis">{{selectOptions @root.opcjeGrupyZawezenia selected=grupa}}</select>
+    <select name="{{../sciezka}}.efekty.{{@index}}.rodzajZaklecia" data-tooltip="EL.Atut.zawezenie.rodzajOpis">{{selectOptions @root.opcjeRodzajuZawezenia selected=rodzajZaklecia}}</select>
+    <input type="text" name="{{../sciezka}}.efekty.{{@index}}.zaklecie" value="{{zaklecie}}" placeholder="{{localize 'EL.Atut.zawezenie.zaklecie'}}" data-tooltip="EL.Atut.zawezenie.zaklecieOpis">{{/if}}
     {{#if opcjeTowarzysza}}<label data-tooltip="EL.Atut.towarzysz.opis">{{localize "EL.Atut.towarzysz.etykieta"}} <select name="{{../sciezka}}.efekty.{{@index}}.towarzysz">{{selectOptions opcjeTowarzysza selected=towarzysz}}</select></label>{{/if}}
     <a data-action="usunWpis" data-sciezka="{{../sciezka}}.efekty" data-indeks="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
   </div>

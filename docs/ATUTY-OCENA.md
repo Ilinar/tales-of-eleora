@@ -19,7 +19,7 @@ Foundry samo policzyło skutek atutu.
 | **1** | Trzeba dopisać mały nowy rodzaj efektu albo nowy cel istniejącego rodzaju. Jeden taki dodatek obsługuje wiele atutów. |
 | **2** | Średnia praca: efekt działa na rzuty innej postaci (przeciwnika albo sojusznika), system musi coś pamiętać przez kilka tur, albo atak kończy się inaczej niż zwykle. |
 | **3** | Nowa większa część systemu: Zwierzęcy Towarzysze, Kości Brawury i Łzy Svara, ataki na wiele celów, obszary na mapie (Pył, Oliwy, Miny, Sztandar), pełne liczenie mutacji i kalectw. |
-| **M** | Magia. Autor przebudowuje magię, więc tych pozycji nie ruszamy. |
+| **M** | Magia. Kod magii jest gotowy: okno zaklęcia każdej formy, kości i Trudność magii zawężone do formy, grupy, rodzaju albo nazwy zaklęcia, efekt `inkantacja` (bez utraty Koncentracji, darmowe Wzmocnienia, niższy poziom), limit Rozładowań, przedmioty z poziomu i obszar zaklęcia na mapie (`CONTRIBUTING.md`). Pozycja M to zwykle praca nad treścią jak przy poziomie 0; dokładną ocenę każdej daje partia treści atutów magicznych. |
 | **T** | Działa tylko przy tworzeniu postaci (start z umiejętnością, pieniędzmi, przedmiotem). Pieniądze, rzeczy i umiejętności startowe ustawia się w polu `poczatek`; atrybuty i zaklęcia na start wymagają jeszcze kodu. |
 | **F** | Bez kodu: zasada fabularna, czas gry poza walką (tydzień, Okno, sesja), majątek albo rzemiosło. |
 
@@ -320,7 +320,7 @@ szacunek z dokładnością do kilku pozycji.
 
 ### Zdolności magiczne
 
-Prawie wszystkie zależą od zasad magii, które autor przebudowuje, więc mają poziom **M**: Bezpieczna Opoka,
+Prawie wszystkie zależą od zasad magii, więc mają poziom **M** (treść z gotowymi mechanizmami magii, ocena każdej przy partii treści atutów magicznych): Bezpieczna Opoka,
 Chowaniec (do tego Zwierzęcy Towarzysz, czyli 3), Empatyczne Skupienie, Forma Podróżna, Furia, Gnany Radością,
 Intencja Żywiołu, Intuicyjne Czarowanie, Kontrczarowanie, Kontrola Łańcucha, Latający Oręż, Lewitacja, Magiczne
 Celowanie, Magiczny Strzelec, Magiczne Sztuczki, Miotacz, Mieszanie Żywiołów, Napędzony Szałem, Niezwykłe Gusła,
@@ -446,7 +446,7 @@ Od tego, co daje najwięcej przy najmniejszej pracy:
 2. **Poziom 2:** premia dla sojuszników (głównie Wojownik, Łotr, Strzelec).
 3. **Poziom 3 po decyzji użytkownika:** Zwierzęcy Towarzysze to najwięcej pracy, ale też jedyna droga do Władcy Bestii
    (72 zdolności); obszary na mapie dotyczą głównie Alchemika.
-4. **M** po przebudowie magii przez autora, **T** polem `poczatek`, a atrybuty i zaklęcia na start po dopisaniu kodu. **F** zostają opisami.
+4. **M** w partii treści atutów magicznych, **T** polem `poczatek`, a atrybuty i zaklęcia na start po dopisaniu kodu. **F** zostają opisami.
 
 ## Czego nie odczytałem albo co jest niepewne
 

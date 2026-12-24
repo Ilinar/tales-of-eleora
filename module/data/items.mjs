@@ -39,8 +39,20 @@ const efekty = () => new f.ArrayField(new f.SchemaField({
   okres: tekst(), // „ulga”: działa sama przy pierwszym działaniu w turze albo rundzie (config.OKRESY_ULGI, „” = zawsze)
   towarzysz: tekst(), // efekt działa u Zwierzęcego Towarzysza, nie u właściciela (config.TOWARZYSZ_EFEKTU)
   gdy: tekst(), // automatyczny warunek efektu z „zawsze: false” (config.WARUNKI_GDY)
-  rosnie: new f.BooleanField({ initial: false }) // tylko w efekcie nakładanym: mnoży się przez wynik (rules/efekty-czasowe.mjs)
+  rosnie: new f.BooleanField({ initial: false }), // tylko w efekcie nakładanym: mnoży się przez wynik (rules/efekty-czasowe.mjs)
+  // Zawężenie efektu zaklęć („inkantacja”, „pula: magia”, „trudnosc: magia”; config.ZAWEZENIA_ZAKLEC): forma magii,
+  // grupa (config.GRUPY_ZAWEZENIA), rodzaj zaklęcia (config.RODZAJE_ZAKLEC) i nazwa zaklęcia; „” = każde.
+  forma: tekst(), grupa: tekst(), rodzajZaklecia: tekst(), zaklecie: tekst()
 }));
+
+/**
+ * Obszar zaklęcia na mapie (przycisk „Połóż obszar” na karcie czatu; config.KSZTALTY_ZAKLEC): `ksztalt` („” = bez
+ * obszaru), `metry` (promień albo długość bez Wzmocnień), `zaWzmocnienie` (metry więcej za każde Wzmocnienie),
+ * `szerokosc` (tylko linia, 0 = 1 m).
+ */
+const obszarZaklecia = () => new f.SchemaField({
+  ksztalt: tekst(), metry: ulamek(0), zaWzmocnienie: ulamek(0), szerokosc: ulamek(0)
+});
 
 /**
  * Efekt czasowy, który przedmiot nakłada na cel przyciskiem w czacie (rules/efekty-czasowe.mjs): efekty na tyle tur
@@ -211,7 +223,7 @@ export class ZaklecieData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), typMagii: tekst(),
       poziom: liczba(1, { min: 0 }), trudnosc: liczba(1, { min: 0 }),
-      wzmocnienia: liczba(0, { min: 0 }), mod: liczba(), czasowy: czasowy()
+      wzmocnienia: liczba(0, { min: 0 }), mod: liczba(), czasowy: czasowy(), obszar: obszarZaklecia()
     };
   }
 }
@@ -230,7 +242,7 @@ export class SlowoData extends foundry.abstract.TypeDataModel {
       opis: html(), grupa: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
       poziom: liczba(1, { min: 0 }), trudnosc: liczba(0, { min: 0 }), spor: tekst(),
       odchylenie: new f.BooleanField({ initial: false }), pozaFormula: new f.BooleanField({ initial: false }),
-      czasowy: czasowy()
+      czasowy: czasowy(), obszar: obszarZaklecia()
     };
   }
 
@@ -270,7 +282,7 @@ export class ModlitwaData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), rodzajModlitwy: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
       poziom: liczba(1, { min: 0 }), trudnosc: liczba(0, { min: 0 }),
-      czasowy: czasowy("modlitwa")
+      czasowy: czasowy("modlitwa"), obszar: obszarZaklecia()
     };
   }
 }
@@ -285,7 +297,7 @@ export class LitaniaData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), rodzajLitanii: tekst(), poziom: liczba(1, { min: 0 }),
       wezwania: new f.ArrayField(new f.StringField({ required: true, blank: true })),
-      czasowy: czasowy("litania")
+      czasowy: czasowy("litania"), obszar: obszarZaklecia()
     };
   }
 }
@@ -306,7 +318,7 @@ export class EmanacjaData extends foundry.abstract.TypeDataModel {
         strach: liczba(0, { min: 0 }), radosc: liczba(0, { min: 0 })
       }),
       poziom: liczba(1, { min: 0 }), przypisanyPoziom: liczba(0, { min: 0 }),
-      czasowy: czasowy("emanacja")
+      czasowy: czasowy("emanacja"), obszar: obszarZaklecia()
     };
   }
 }
@@ -326,7 +338,7 @@ export class PiesnData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), wymagania: tekst(), trudnosc: liczba(1, { min: 0 }),
       skupia: punktyEmocji(), zaWzmocnienie: punktyEmocji(),
-      czasowy: czasowy("piesn")
+      czasowy: czasowy("piesn"), obszar: obszarZaklecia()
     };
   }
 }
@@ -414,12 +426,15 @@ export class EfektData extends foundry.abstract.TypeDataModel {
 
 /**
  * Zdolność wpisana w poziom archetypu, typu albo drogi: nazwa, opis (HTML), efekty, efekt nakładany na cel, skrypt
- * (klucz z config.SKRYPTY_ATUTOW, „” = bez skryptu; rules/skrypty.mjs) i warunek (nazwa sytuacji przełącznika na karcie).
+ * (klucz z config.SKRYPTY_ATUTOW, „” = bez skryptu; rules/skrypty.mjs), warunek (nazwa sytuacji przełącznika na karcie)
+ * i przedmioty: nazwy formuł, modlitw, słów, Emanacji, Pieśni albo zaklęć, które postać dostaje z kompendiów po
+ * osiągnięciu poziomu (postac/rozwoj.mjs → uzgodnijPrzedmiotyPoziomow).
  */
-const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czasowy: czasowy(), skrypt: tekst(), warunek: tekst() });
+const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czasowy: czasowy(), skrypt: tekst(), warunek: tekst(),
+  przedmioty: new f.ArrayField(new f.StringField({ required: true, blank: false })) });
 
 const poziomy = () => new f.ArrayField(new f.SchemaField(zdolnosc()), {
-  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [], obrazenia: [] }, skrypt: "", warunek: "" }))
+  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [], obrazenia: [] }, skrypt: "", warunek: "", przedmioty: [] }))
 });
 
 /**

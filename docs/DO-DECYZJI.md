@@ -9,6 +9,13 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Magia
 
+- **Zdolności magiczne w oknie Inkantacji**: Ulubione Słowo to pozycja do zaznaczenia (albo tylko przy słowie
+  wpisanym w efekcie); darmowe Wzmocnienia z „możesz dodać” (Potężna Inwokacja) są zaznaczone, gracz może odznaczyć;
+  niższy poziom nie działa w Emanacjach i Pieśniach. Zmiana: `module/rules/magia-zdolnosci.mjs`.
+- **Przedmioty z poziomu** (Podstawowa Formuła, Podstawowa Inwokacja i inne) dodają się raz, gdy postać osiąga poziom,
+  i nie wracają po usunięciu; nie dublują przedmiotu o tej nazwie. Zmiana: `module/postac/rozwoj.mjs`.
+- **Obszar zaklęcia** trwa jedną turę; gracz przedłuża go w panelu „Obszary na mapie”. Gusła, Piętno i Łaska zostają
+  ramką z opisem (Gusła i Piętno: +1 i +2 w polu „Ile razy”). Zmiana: `module/walka/obszary.mjs`, treść zdolności.
 - **Premia Instrumentu do Koncentracji** (Bard): tylko u postaci z Muzyką Duszy, sama; liczy się najlepszy noszony
   przedmiot z kośćmi do Występów albo atut Pieśniarz, bez sumowania; Muzyk nie jest Instrumentem. Kości Instrumentu
   są też w oknie Pieśni do zaznaczenia. Zmiana: `premiaInstrumentu` w `module/rules/bard.mjs`, `inkantujPiesn`

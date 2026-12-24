@@ -6,7 +6,7 @@
  * Efekt: { rodzaj, cel, wartosc, naPoziom, typ, zawsze, nazwa, opis, atrybut, atak, zaKazde, coIle }
  * (rodzaje w config.EFEKTY_ATUTOW, sprawdzanie plików treści w tools/pola.mjs → sprawdzEfekty).
  */
-import { ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, RODZAJE_STALE, CELE_OBRONY_PULI, LICZNIKI_ZDARZEN } from "../config.mjs";
+import { ATRYBUTY, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, RODZAJE_STALE, CELE_OBRONY_PULI, LICZNIKI_ZDARZEN, efektStaly } from "../config.mjs";
 import { akcjaZAtakiem as akcjaBestiiZAtakiem } from "./zdolnosci.mjs";
 
 const n = v => Number(v) || 0;
@@ -74,7 +74,7 @@ export const wlaczWarunki = (efekty = [], spelnione = {}) =>
  * z `zawsze: false`. Atut z samymi pozycjami do zaznaczenia w oknie rzutu go nie ma, żeby nie zaśmiecać karty.
  */
 export const maSytuacje = c => !!c.system?.warunek
-  || (c.system?.efekty ?? []).some(e => e.zawsze === false && RODZAJE_STALE.includes(e.rodzaj));
+  || (c.system?.efekty ?? []).some(e => e.zawsze === false && efektStaly(e));
 
 /**
  * Atuty z zaznaczonym polem przygotowania, których premia za pierwsze trafienie (efekt `pierwszeTrafienie` z `cel`)
@@ -308,7 +308,7 @@ export function pancerzZamiastZbroi(efekty, pule = {}) {
     .reduce((m, e) => Math.max(m, n(e.wartosc) * (e.naPoziom ? n(pule[e.naPoziom]) : 1)), 0);
 }
 
-/** Dodatkowe Akcje i Reakcje na turę oraz zmiana limitu Celowania na jednym przeciwniku. */
+/** Dodatkowe Akcje i Reakcje na turę oraz zmiana limitu Celowania na jednym przeciwniku (limit Rozładowania: rules/emocje.mjs). */
 export function premieLimitow(efekty) {
   const w = { akcje: 0, reakcje: 0, celowanie: 0 };
   for (const e of efekty) if (e.rodzaj === "limit" && e.cel in w && e.zawsze !== false) w[e.cel] += n(e.wartosc);

@@ -577,6 +577,14 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   mówi), a czat pokazuje kartę z przyciskiem „Nałóż”, gdy Pieśń daje efekt (np. Obrona sojuszników do końca tury).
   Nieudana nic nie skupia. Bard z Instrumentem (albo atutem Pieśniarz) ma premię Instrumentu w Koncentracji, a okno
   Pieśni dolicza Ciągłość i Mistrzostwo Pieśni.
+- **Zdolności magiczne.** Okno zaklęcia każdej formy pokazuje pozycje ze zdolności: bez utraty Koncentracji (Wolne
+  Słowa), darmowe Wzmocnienia doliczane do pola „Ile razy” bez podnoszenia Trudności (Telekineza, Potężna Inwokacja,
+  Głos Boga) i niższy poziom zaklęcia (Szkoła Iluzji). Ulubione Słowo to pozycja +2 kości do zaznaczenia. Mag dostaje
+  Podstawową Formułę, a Kapłan i Guślarz Podstawową Inwokację, gdy osiągną pierwszy poziom. Upust Emocji i Potężne
+  Rozładowanie podnoszą limit Rozładowania, a Rozładowanie, Oczyszczenie i Wywołanie z listy akcji działają od razu.
+- **Obszar zaklęcia.** Wiązka, Fala i Podstawowa Inwokacja mają na karcie czatu przycisk „Połóż obszar”. Obszar rośnie
+  z każdym Wzmocnieniem, a aura Inwokacji idzie razem z żetonem. W oknie przedmiotu zaklęcia można ustawić kształt
+  i rozmiar obszaru.
 - **Sprawdźcie szczególnie:** flankę i zasięg na siatce kwadratowej, na heksach i bez siatki, przy dużych żetonach
   i na scenie z innym rozmiarem pola niż 1 m; zdolności, które liczą metry ruchu w turze (np. Wojna Podjazdowa);
   flanki Władcy Bestii, gdy żeton towarzysza nie jest połączony z kartą; skutek Zerwania u gracza i MG; spadek
@@ -1081,6 +1089,18 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
       postaci jej nie ma.
 - [ ] Okno atutu albo zdolności: przy efektach Pula, Broń, Stan, Statystyka i Ochrona jest wybór „Działa u”
       (Właściciela albo Towarzysza).
+
+### Zdolności magiczne i obszar zaklęć (do sprawdzenia przy stole)
+
+- [ ] Wolny Mag na poziomie 2: Inkantacja Wolnego Słowa ma zaznaczoną pozycję „Wolne Słowa”, a po rzucie Koncentracja
+      nie spada. Przy przygotowanych Magicznych Gestach tej pozycji nie ma.
+- [ ] Granatowy Mag na poziomie 2: Intencja Kinetyczna ma pozycję „Telekineza”; przy „Ile razy” 1 karta czatu pokazuje
+      3 Wzmocnienia (w tym 2 darmowe), a Trudność rośnie tylko za jedno.
+- [ ] Szary Mag na poziomie 4: Słowo Iluzji poziomu 3 pokazuje w oknie „(dla ciebie poziom 2)”.
+- [ ] Nowy Mag dostaje Podstawową Formułę, a Kapłan i Guślarz Podstawową Inwokację; po usunięciu przedmiot nie wraca.
+- [ ] Czarownik na poziomie 4 Rozładowuje do 4 punktów Mocy, na poziomie 8 do 6.
+- [ ] Formuła z Wiązką: karta efektów ma „Połóż obszar” z linią 1 m + 1 m za Wzmocnienie; żetony w obszarze stają się
+      celami. Podstawowa Inwokacja kładzie aurę, która idzie z żetonem.
 
 ### Poprawki po testach automatem i cofanie prawym klikiem (sprawdzone automatem; sprawdźcie przy stole, czy w grze działa tak samo)
 

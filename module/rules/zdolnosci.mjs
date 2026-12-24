@@ -108,7 +108,10 @@ export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty
   // jeszcze raz (walka/obszary-okrzyki.mjs).
   "Pieśń": "piesn", "Obdarowanie": "obdarowanie",
   // Boom! (Saper, Opóźniony zapłon): wybór Miny postaci i karta wybuchu (walka/obszary-petardy.mjs → boom).
-  "Boom!": "boom" };
+  "Boom!": "boom",
+  // Rozładowanie i Oczyszczenie (Czarownik): wybór emocji i karta skutku (walka/emocje.mjs); Wywołanie (Guślarz):
+  // test zamykający Litanię (walka/wiara.mjs). Te same przyciski są w sekcji magii na karcie.
+  "Rozładowanie": "rozladowanie", "Oczyszczenie": "oczyszczenie", "Wywołanie": "wywolanie" };
 
 /**
  * Pozycja listy akcji z efektu „reakcja”: nazwa (z efektu albo atutu), koszt i wbudowane działanie.

@@ -405,8 +405,21 @@ export const OBSZARY = {
   // Zionięcie, Trujący Rzyg: długość równa sukcesom (podaje ją partia ze zdolnością), kąt nieznany ze strony.
   stozek:   { ksztalt: "stozek", metry: 3, kat: 90, tury: 1, kolor: "#e67e22", etykieta: "EL.Obszar.Stozek.nazwa", koniec: "EL.Obszar.Stozek.koniec" },
   // Język Płomieni: 1 m za każde 2 sukcesy, szerokość jednego pola.
-  linia:    { ksztalt: "linia", metry: 2, szerokosc: 1, tury: 1, kolor: "#d35400", etykieta: "EL.Obszar.Linia.nazwa", koniec: "EL.Obszar.Linia.koniec" }
+  linia:    { ksztalt: "linia", metry: 2, szerokosc: 1, tury: 1, kolor: "#d35400", etykieta: "EL.Obszar.Linia.nazwa", koniec: "EL.Obszar.Linia.koniec" },
+  // Obszary zaklęć (pole `obszar` słowa, modlitwy, Litanii, Emanacji, Pieśni i zaklęcia; KSZTALTY_ZAKLEC): rozmiar
+  // podaje zaklęcie, czas to jedna tura rzucającego (gracz zmienia go w okienku przed położeniem).
+  zaklecieKolo:   { ksztalt: "kolo", metry: 1, tury: 1, kolor: "#5b6fd6", etykieta: "EL.Obszar.Zaklecie.kolo", koniec: "EL.Obszar.Zaklecie.koniec" },
+  zaklecieAura:   { ksztalt: "emanacja", metry: 1, tury: 1, kolor: "#5b6fd6", etykieta: "EL.Obszar.Zaklecie.aura", koniec: "EL.Obszar.Zaklecie.koniec" },
+  zaklecieStozek: { ksztalt: "stozek", metry: 2, kat: 90, tury: 1, kolor: "#5b6fd6", etykieta: "EL.Obszar.Zaklecie.stozek", koniec: "EL.Obszar.Zaklecie.koniec" },
+  zaklecieLinia:  { ksztalt: "linia", metry: 1, szerokosc: 1, tury: 1, kolor: "#5b6fd6", etykieta: "EL.Obszar.Zaklecie.linia", koniec: "EL.Obszar.Zaklecie.koniec" }
 };
+
+/**
+ * Kształt obszaru zaklęcia (pole `obszar.ksztalt`) → rodzaj w OBSZARY. `kolo`: koło o promieniu `metry` (Sfera),
+ * `aura`: wokół żetonu rzucającego, `stozek`: stożek o długości `metry` (kąt 90°), `linia`: linia o długości `metry`
+ * i szerokości `szerokosc` (Wiązka, Fala).
+ */
+export const KSZTALTY_ZAKLEC = { kolo: "zaklecieKolo", aura: "zaklecieAura", stozek: "zaklecieStozek", linia: "zaklecieLinia" };
 
 /**
  * Cele efektu `statystyka`, które zmieniają obszary (OBSZARY: premiaRozmiaru, premiaStref, premiaCzasu). Działają tylko
@@ -625,8 +638,10 @@ export const EFEKTY_ATUTOW = {
     "splendor", "inicjatywa", "heroizmSesji", "brawura", "ciezarPancerza", "zasiegDystansowy", "zasiegWrecz", "koncentracja",
     // Obszary na mapie (OBSZARY): metry obszaru Pyłu i Oliwy, metry każdej strefy Petardy, tury Pyłu i Oliwy.
     ...CELE_OBSZAROW] },
-  // Limit na turę (Akcje, Reakcje) i limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3).
-  limit:      { cele: ["akcje", "reakcje", "celowanie"] },
+  // Limit na turę (Akcje, Reakcje), limit Celowania na jednym przeciwniku (Celność +1, Utrata Oka −1; zwykle 3)
+  // i `rozladowanie`: o tyle więcej punktów Mocy w jednym Rozładowaniu (Upust Emocji +2, Potężne Rozładowanie jeszcze
+  // +2; rules/emocje.mjs → limitRozladowania).
+  limit:      { cele: ["akcje", "reakcje", "celowanie", "rozladowanie"] },
   obrazenia:  { cele: ["bezBroni", "wrecz", "wszystkie"] },
   // Mniej (wartość ujemna: więcej) otrzymanych obrażeń danego typu; Krwawienie i Podpalenie: obrażenia na koniec tury
   // (walka/walka.mjs → stanyNaKoniecTury), np. Utrata Nerki: krwawienie −1.
@@ -709,8 +724,26 @@ export const EFEKTY_ATUTOW = {
   // Komenda Zwierzęcego Towarzysza (KOMENDY): przycisk na liście akcji właściciela, gdy ma towarzysza. Pola `nazwa`
   // (nazwa przycisku, domyślnie nazwa atutu albo zdolności), `koszt` (KOSZTY_KOMENDY) i `opis`. Ramka w opisie o tej
   // samej nazwie nie robi drugiej pozycji. Bez liczby.
-  komenda: { cele: Object.keys(KOMENDY) }
+  komenda: { cele: Object.keys(KOMENDY) },
+  // Inkantacja każdego zaklęcia (Arkana, Wiara, Dzika Magia, Pieśni, proste; rules/magia-zdolnosci.mjs):
+  // `bezKoncentracji` (bez liczby): pozycja „Zachowaj Koncentrację” w oknie zaklęcia (Wolne Słowa); `wzmocnienie`:
+  // tyle darmowych Wzmocnień, które nie podnoszą Trudności (Telekineza, Potężna Inwokacja); `poziom`: zaklęcie liczy
+  // się jako o `wartosc` poziomów niższe, najniżej 1 (Szkoła Iluzji; z `naPoziom` o tyle, ile ma atrybut). Zawężenie
+  // (ZAWEZENIA_ZAKLEC): `forma`, `grupa`, `rodzajZaklecia`, `zaklecie` (nazwa); kilka pól naraz musi pasować razem.
+  inkantacja: { cele: ["bezKoncentracji", "wzmocnienie", "poziom"] }
 };
+
+/**
+ * Pola zawężenia efektów zaklęć (`inkantacja`, `pula: magia`, `trudnosc: magia`; rules/magia-zdolnosci.mjs →
+ * pasujeZawezenie). `forma`: klucz FORMY_MAGII; `grupa`: jedna z GRUPY_ZAWEZENIA (grupa albo rodzaj Słowa, rodzaj
+ * modlitwy, Doksologia i rodzaj Litanii, Wywołanie, a w Dzikiej Magii Skupienie, Pieśń, Wyładowanie albo emocja);
+ * `rodzajZaklecia`: RODZAJE_ZAKLEC; `zaklecie`: nazwa słowa, modlitwy, Litanii, Emanacji, Pieśni albo zaklęcia.
+ */
+export const ZAWEZENIA_ZAKLEC = ["forma", "grupa", "rodzajZaklecia", "zaklecie"];
+
+/** Wartości pola `grupa` w zawężeniu efektów zaklęć (ZAWEZENIA_ZAKLEC). */
+export const GRUPY_ZAWEZENIA = [...Object.keys(GRUPY_SLOW), ...RODZAJE_SLOW, ...RODZAJE_MODLITW, "wezwanie", "doksologia", ...RODZAJE_LITANII,
+  "wywolanie", "skupienie", "piesn", "wyladowanie", ...Object.keys(EMOCJE)];
 
 /** Cele efektu „bron”, które mogą rosnąć z liczbą (pole `zaKazde`); poziomy stanu nie. */
 export const ZA_KAZDE_BRONI = ["obrazenia", "penetracja", "nadwyzka"];
@@ -736,7 +769,13 @@ export const CELOWANIE_W_ATAKU = ["oznaczenie", "obrazenia", "penetracja", "wyrw
 /** Rodzaje efektów ze stałą premią na karcie: przy `zawsze: false` działają tylko przy włączonej sytuacji atutu albo zdolności postaci. */
 export const RODZAJE_STALE = ["statystyka", "ochrona", "limit", "pierwszeTrafienie"];
 
-const RODZAJE_Z_ZAWSZE = ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci", "trudnosc", "ulga", ...RODZAJE_STALE];
+const RODZAJE_Z_ZAWSZE = ["pula", "obrazenia", "bron", "zamiana", "stan", "hartPrzeciwnika", "zamianaUmiejetnosci", "trudnosc", "ulga", "inkantacja", ...RODZAJE_STALE];
+
+/**
+ * Czy efekt działa jak stała premia: przy `zawsze: false` włącza go tylko przełącznik sytuacji na karcie. To RODZAJE_STALE
+ * i `inkantacja: poziom`, bo poziom zaklęcia system liczy przed otwarciem okna.
+ */
+export const efektStaly = e => RODZAJE_STALE.includes(e.rodzaj) || (e.rodzaj === "inkantacja" && e.cel === "poziom");
 
 /**
  * Czy efekt może mieć `zawsze: false` (pozycja do zaznaczenia w oknie rzutu). Stałe premie (RODZAJE_STALE) tylko
@@ -747,7 +786,7 @@ const RODZAJE_Z_ZAWSZE = ["pula", "obrazenia", "bron", "zamiana", "stan", "hartP
 export const maZawsze = (e, { cecha = false } = {}) =>
   (RODZAJE_Z_ZAWSZE.includes(e.rodzaj) || (e.rodzaj === "celowanie" && !CELOWANIE_ZAWSZE.includes(e.cel)))
   && !(e.rodzaj === "zamiana" && e.cel === "szermiercza")
-  && (cecha || !RODZAJE_STALE.includes(e.rodzaj));
+  && (cecha || !efektStaly(e));
 
 /**
  * Automatyczny warunek efektu z `zawsze: false` (pole `gdy`, rules/atuty.mjs → wlaczWarunki): gdy jest spełniony, efekt
@@ -843,7 +882,12 @@ export const maGdyCelu = e => ["pula", "bron", "stan", "obrazenia", "celowanie"]
 export const maGdyPolozenia = e => ["pula", "bron", "stan", "obrazenia"].includes(e.rodzaj) || (e.rodzaj === "celowanie" && CELOWANIE_W_ATAKU.includes(e.cel));
 
 /** Czy efekt może mieć `naPoziom` (wartość razy atrybut albo poziom umiejętności). */
-export const maNaPoziom = e => ["statystyka", "pula", "zamiastZbroi"].includes(e.rodzaj) || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel));
+export const maNaPoziom = e => ["statystyka", "pula", "zamiastZbroi"].includes(e.rodzaj) || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel))
+  // Zaklęcia: Trudność albo poziom niższe o atrybut (Intuicyjna Przemiana), darmowe Wzmocnienia równe atrybutowi.
+  || (e.rodzaj === "trudnosc" && e.cel === "magia") || (e.rodzaj === "inkantacja" && e.cel !== "bezKoncentracji");
+
+/** Czy efekt może mieć zawężenie do zaklęć (ZAWEZENIA_ZAKLEC): `inkantacja`, `pula: magia` i `trudnosc: magia`. */
+export const maZawezenieZaklec = e => e.rodzaj === "inkantacja" || (["pula", "trudnosc"].includes(e.rodzaj) && e.cel === "magia");
 
 export const maZaKazde = e => ["pula", "statystyka"].includes(e.rodzaj) || (e.rodzaj === "bron" && ZA_KAZDE_BRONI.includes(e.cel));
 

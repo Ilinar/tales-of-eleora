@@ -1,6 +1,9 @@
 ---
 typ: archetyp
 nazwa: Guślarz
+przedmioty:
+  - przedmioty: [Podstawowa Inwokacja]
+    odPoziomu: 1
 ---
 Guślarze, tak jak Kapłani, posługują się Magią Wiary – ich umiejętnością magiczną są Obrządki.
 
@@ -8,6 +11,8 @@ Możesz uczyć się Wezwań i Litanii – twój poziom Charyzmy określa, jaki p
 
 > **Nieświęta Magia**
 > Guślarze wykorzystują Litanie w formach niezgodnych z naukami Kościoła – inkantując Litanie, nie musisz przestrzegać kolejności wypowiadanych Wezwań.
+
+*W Foundry: postać dostaje Podstawową Inwokację z kompendium, gdy osiągnie pierwszy poziom Guślarza.*
 
 ## Poziom 1 – Wywołanie
 

@@ -13,7 +13,8 @@
  */
 import { MAGIA, FORMY_MAGII, EMOCJE, EMOCJE_PODSTAWOWE, ZDOLNOSCI_EMOCJI, ZDOLNOSCI_BARDA, SYSTEM_ID } from "../config.mjs";
 import { przeprowadzTest } from "./testy.mjs";
-import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji } from "./magia.mjs";
+import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji, obszarNaKarte } from "./magia.mjs";
+import { darmoweZWierszy, zachowujeKoncentracje } from "../rules/magia-zdolnosci.mjs";
 import { poInkantacji } from "../rules/magia.mjs";
 import {
   mocEmocji, czySkupiona, skupienie, inneSkupione, poziomBazowy, poziomPrzypisany, poziomyPrzypisania, pasujeEmanacja,
@@ -96,9 +97,9 @@ export async function skupienieMocy(aktor, emocja, { szybki = false, koszt = "ak
   const wynik = await przeprowadzTest(aktor, {
     tytul: F("EL.Emocje.skupienieTytul", { emocja: nazwaEmocji(emocja) }),
     podtytul: L("EL.Emocje.skupienieOpis"), szybki, trudnosc: false,
-    wiersze: wierszeZaklecia(aktor, { system: {} }),
+    wiersze: wierszeZaklecia(aktor, { system: {} }, { kontekst: { forma: "emocje", nazwa: "", grupy: ["skupienie", emocja], rodzajZaklecia: "" } }),
     uwaga: uwagi.filter(Boolean).join(" "),
-    przedRzutem: wybor => { opcje.zachowaj = wybor.wiersze.some(w => w.zachowaj && w.aktywne); }
+    przedRzutem: wybor => { opcje.zachowaj = zachowujeKoncentracje(wybor.wiersze); }
   });
   if (!wynik) return null;
   await zaplac(aktor, { koszt, zachowaj: opcje.zachowaj, gesty, inne });
@@ -131,14 +132,15 @@ export async function inkantujPiesn(aktor, item, { szybki = false, koszt = "akcj
   const z = item.system;
   const inne = inneZaklecie(aktor);
   const ostatni = m.inkantacja?.forma === "emocje" ? m.inkantacja.kroki?.at(-1) : null;
-  const wiersze = wierszeZaklecia(aktor, item, { umiejetnosc: "wystepy" });
+  const wiersze = wierszeZaklecia(aktor, item, { umiejetnosc: "wystepy", kontekst: { forma: "emocje", nazwa: item.name, grupy: ["piesn"], rodzajZaklecia: "" } });
   // Ciągłość Pieśni (Bard 6): zaznaczona sama, gdy poprzednia Inkantacja była tą samą Pieśnią; poza tym do zaznaczenia.
   if (maZdolnosc(aktor, ZDOLNOSCI_BARDA.ciagloscPiesni)) {
     wiersze.push({ etykieta: ZDOLNOSCI_BARDA.ciagloscPiesni, wartosc: MAGIA.bard.ciagloscPiesni,
       aktywne: ostatni?.rodzaj === "piesn" && ostatni.przedmiot === item.id, opis: L("EL.Piesn.ciagloscOpis") });
   }
-  const darmowe = maZdolnosc(aktor, ZDOLNOSCI_BARDA.mistrzostwoPiesni) ? MAGIA.bard.mistrzostwoPiesni : 0;
-  const opcje = { zachowaj: false };
+  // Mistrzostwo Pieśni po nazwie zdolności; darmowe Wzmocnienia z efektów `inkantacja: wzmocnienie` dochodzą w oknie.
+  const mistrzostwo = maZdolnosc(aktor, ZDOLNOSCI_BARDA.mistrzostwoPiesni) ? MAGIA.bard.mistrzostwoPiesni : 0;
+  const opcje = { zachowaj: false, darmowe: 0 };
   const gesty = !!m.gestyGotowe;
   const opis = [await wzbogac(z.opis, item)];
   const adnotacje = m.adnotacje?.trim();
@@ -149,12 +151,13 @@ export async function inkantujPiesn(aktor, item, { szybki = false, koszt = "akcj
     wiersze,
     uwaga: inne ? F("EL.Magia.uwagaZerwanie", { nazwa: inne }) : "",
     domyslnaTrudnosc: z.trudnosc,
-    przedRzutem: wybor => { opcje.zachowaj = wybor.wiersze.some(w => w.zachowaj && w.aktywne); },
+    przedRzutem: wybor => { opcje.zachowaj = zachowujeKoncentracje(wybor.wiersze); opcje.darmowe = darmoweZWierszy(wybor.wiersze); },
     dodatki: { img: item.img, opis: opis.join("") }
   });
   if (!wynik) return null;
   await zaplac(aktor, { koszt, zachowaj: opcje.zachowaj, gesty, inne });
   const { sukcesy, trudnosc: wymagana } = wynik.ocena;
+  const darmowe = mistrzostwo + opcje.darmowe;
   const r = piesn(sukcesy, wymagana, z, { darmowe });
   const krok = { przedmiot: item.id, nazwa: item.name, rodzaj: "piesn", wzmocnienia: r.wzmocnienia, sukcesy, trudnosc: wymagana,
     udany: r.udana, wiadomosc: wynik.message?.id ?? "" };
@@ -170,10 +173,11 @@ export async function inkantujPiesn(aktor, item, { szybki = false, koszt = "akcj
   const dodane = emocjePiesni(z).filter(k => r.punkty[k] > 0)
     .map(k => F("EL.Piesn.emocjaRazem", { emocja: nazwaEmocji(k), ile: r.punkty[k], razem: emocje[k] })).join(", ");
   const tekst = [`<p>${esc(F("EL.Piesn.karta", { nazwa: aktor.name, piesn: item.name, wzmocnienia: r.wzmocnienia, moc: dodane }))}</p>`];
-  if (darmowe) tekst.push(`<p><em>${esc(F("EL.Piesn.mistrzostwo", { ile: darmowe }))}</em></p>`);
+  if (mistrzostwo) tekst.push(`<p><em>${esc(F("EL.Piesn.mistrzostwo", { ile: mistrzostwo }))}</em></p>`);
   const nakladanie = cosDoNalozenia(z.czasowy, r.wzmocnienia) ? daneNakladania(aktor, item, { razy: r.wzmocnienia }) : null;
+  const obszar = obszarNaKarte(aktor, item, r.wzmocnienia, nakladanie);
   // `uzycie`: przy ustawieniu „System nakłada sam” efekt trafia na zaznaczone cele bez klikania, jak przy Wyładowaniu.
-  await naCzat(tekst.join(""), { aktor, nakladanie: nakladanie ? [{ ...nakladanie, uzycie: true }] : null });
+  await naCzat(tekst.join(""), { aktor, nakladanie: nakladanie ? [{ ...nakladanie, uzycie: true }] : null, flagi: obszar ? { obszar } : {} });
   return wynik;
 }
 
@@ -217,18 +221,21 @@ export async function wyladowanieMocy(aktor, { szybki = false, koszt = "akcja" }
   const z = item.system;
   const trudnosc = trudnoscWyladowania(m.emocje, daneEmanacji(item));
   const inne = inneZaklecie(aktor);
-  const opcje = { zachowaj: false };
+  const opcje = { zachowaj: false, darmowe: 0 };
   const gesty = !!m.gestyGotowe;
   const opis = [await wzbogac(z.opis, item)];
   const adnotacje = m.adnotacje?.trim();
   if (adnotacje) opis.push(`<p><em>${esc(adnotacje)}</em></p>`);
+  // Zawężenie efektów: „wyladowanie”, emocja Emanacji i jej składniki (złożona), rodzaj zaklęcia, nazwa.
+  const kontekst = { forma: "emocje", nazwa: item.name, rodzajZaklecia: z.rodzajZaklecia ?? "",
+    grupy: ["wyladowanie", z.emocja, ...(EMOCJE[z.emocja]?.z ?? [])].filter(Boolean) };
   const wynik = await przeprowadzTest(aktor, {
     tytul: F("EL.Emocje.wyladowanieTytul", { nazwa: item.name }), szybki,
     podtytul: [nazwaEmocji(z.emocja), `${L("EL.Zaklecie.poziom")} ${poziomPrzypisany(z)}`].join(" · "),
-    wiersze: wierszeZaklecia(aktor, item),
+    wiersze: wierszeZaklecia(aktor, item, { kontekst }),
     uwaga: inne ? F("EL.Magia.uwagaZerwanie", { nazwa: inne }) : "",
     domyslnaTrudnosc: trudnosc,
-    przedRzutem: wybor => { opcje.zachowaj = wybor.wiersze.some(w => w.zachowaj && w.aktywne); },
+    przedRzutem: wybor => { opcje.zachowaj = zachowujeKoncentracje(wybor.wiersze); opcje.darmowe = darmoweZWierszy(wybor.wiersze); },
     dodatki: { img: item.img, opis: opis.join("") }
   });
   if (!wynik) return null;
@@ -240,6 +247,8 @@ export async function wyladowanieMocy(aktor, { szybki = false, koszt = "akcja" }
     return wynik;
   }
   const wz = wzmocnieniaEmanacji(z, r.przesycenia);
+  // Darmowe Wzmocnienia z atutów i zdolności (efekt `inkantacja: wzmocnienie`) dochodzą do Wzmocnień Emanacji.
+  wz.wzmocnienia += opcje.darmowe;
   const emocje = emocjePoWyladowaniu(aktor.system.magia.emocje, z);
   const krok = { przedmiot: item.id, nazwa: item.name, rodzaj: "wyladowanie", emocja: z.emocja, wzmocnienia: wz.wzmocnienia,
     sukcesy, trudnosc: wymagana, udany: true, wiadomosc: wynik.message?.id ?? "" };
@@ -251,8 +260,9 @@ export async function wyladowanieMocy(aktor, { szybki = false, koszt = "akcja" }
   }
   const nakladanie = daneNakladania(aktor, item, { razy: wz.wzmocnienia });
   if (!nakladanie) tekst.push(`<p><em>${esc(L("EL.Wiara.bezEfektu"))}</em></p>`);
+  const obszar = obszarNaKarte(aktor, item, wz.wzmocnienia, nakladanie);
   // `uzycie`: przy ustawieniu „System nakłada sam” efekt trafia na zaznaczone cele bez klikania, jak w Wierze.
-  await naCzat(tekst.join(""), { aktor, nakladanie: nakladanie ? [{ ...nakladanie, uzycie: true }] : null });
+  await naCzat(tekst.join(""), { aktor, nakladanie: nakladanie ? [{ ...nakladanie, uzycie: true }] : null, flagi: obszar ? { obszar } : {} });
   if (!czySkupiona(emocje)) await koniecZaklecia(aktor);
   return wynik;
 }
@@ -279,7 +289,7 @@ async function wybierzEmocje(aktor, { tytul, limit = 0 }) {
  * @param {Actor} aktor
  */
 export async function rozladowanieMocy(aktor) {
-  const limit = limitRozladowania(nazwyZdolnosci(aktor));
+  const limit = limitRozladowania(nazwyZdolnosci(aktor), aktor.system.atuty ?? []);
   const wybor = await wybierzEmocje(aktor, { tytul: L("EL.Emocje.rozladowanie"), limit });
   if (!wybor?.emocja) return null;
   const r = rozladuj(aktor.system.magia.emocje, wybor.emocja, wybor.ile, limit);
@@ -454,7 +464,7 @@ export function daneSekcjiEmocji(aktor) {
     skupiona: czySkupiona(m),
     pasujace: pasujaceEmanacje(m, emanacje.map(e => daneEmanacji(aktor.items.get(e.id)))).length,
     rozladowanie: maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.rozladowanie),
-    limitRozladowania: limitRozladowania(nazwyZdolnosci(aktor)),
+    limitRozladowania: limitRozladowania(nazwyZdolnosci(aktor), aktor.system.atuty ?? []),
     oczyszczenie: maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.oczyszczenie),
     poziomy,
     piesni,

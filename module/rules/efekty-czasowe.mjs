@@ -144,9 +144,9 @@ export function juzNalozono(nalozono = [], cel, nr = 0) {
 
 /** Rodzaje efektów bez liczby: nie mogą rosnąć, nawet gdy pole zostało zaznaczone przed zmianą rodzaju. */
 export const BEZ_LICZBY = ["reakcja", "obrazenia", "zamiana", "darmowe", "zamianaUmiejetnosci", "poteznyAtak", "komenda", "ulga"];
-/** Czy ten efekt nie ma liczby: rodzaj z BEZ_LICZBY albo cel bez liczby (Wieczna Precyzja, Polowanie, Nocny Łowca). */
+/** Czy ten efekt nie ma liczby: rodzaj z BEZ_LICZBY albo cel bez liczby (Wieczna Precyzja, Polowanie, Nocny Łowca, inkantacja bez Koncentracji). */
 export const bezLiczby = e => BEZ_LICZBY.includes(e.rodzaj) || (e.rodzaj === "celowanie" && CELOWANIE_BEZ_LICZBY.includes(e.cel))
-  || (e.rodzaj === "ciemnosc" && e.cel === "bezKary");
+  || (e.rodzaj === "ciemnosc" && e.cel === "bezKary") || (e.rodzaj === "inkantacja" && e.cel === "bezKoncentracji");
 const efektRosnie = e => !!e.rosnie && !BEZ_LICZBY.includes(e.rodzaj);
 
 /** Czy coś w efekcie rośnie z wynikiem. */

@@ -1055,3 +1055,24 @@ test("premie obszarów na mapie (Pył, Oliwa, strefy Petardy) wracają z Foundry
   assert.throws(() => dokument("atuty/x.md", { naglowek: { typ: "cecha", nazwa: "X", czasowy: { tury: 1, efekty: [{ statystyka: "czasOliwy" }] } }, opis: "" }),
     /kładzie obszar/);
 });
+
+test("magia: inkantacja z zawężeniem, przedmioty z poziomu i obszar zaklęcia wracają z Foundry bez zmian", () => {
+  const opis = "## Poziom 1 – Formuła\n\nA.\n\n## Poziom 2 – Wolne Słowa\n\nB.";
+  const d = dokument("archetypy/mag/x.md", { naglowek: { typ: "typ", nazwa: "X", archetyp: "Mag",
+    efekty: [{ inkantacja: "bezKoncentracji", forma: "arkana", grupa: "wolne", zawsze: false, odPoziomu: 2 },
+      { pula: "magia", wartosc: 2, zaklecie: "Wyłączenie", odPoziomu: 2 }],
+    przedmioty: [{ przedmioty: ["Podstawowa Formuła"], odPoziomu: 1 }] }, opis });
+  const p = przedmiotNaPlik(daneEksportu([d]).wpisy[0]);
+  assert.deepEqual(p.ostrzezenia, []);
+  assert.match(p.tresc, /przedmioty:\n {2}- przedmioty:\n {6}- Podstawowa Formuła\n {4}odPoziomu: 1\n/);
+  assert.match(p.tresc, /- inkantacja: bezKoncentracji\n\s+zawsze: false\n\s+forma: arkana\n\s+grupa: wolne/);
+  assert.deepEqual(doPorownania(dokument("archetypy/mag/x.md", rozbierz(p.tresc))), doPorownania(d));
+
+  const slowo = dokument("arkana/projekcje-formy/wiazka.md", { naglowek: { typ: "slowo", nazwa: "Wiązka", obszar: { ksztalt: "linia", metry: 1, zaWzmocnienie: 1 } }, opis: "" });
+  const ps = przedmiotNaPlik(daneEksportu([slowo]).wpisy[0]);
+  assert.match(ps.tresc, /obszar:\n {2}ksztalt: linia\n {2}metry: 1\n {2}zaWzmocnienie: 1\n/);
+  assert.deepEqual(doPorownania(dokument("arkana/projekcje-formy/wiazka.md", rozbierz(ps.tresc))), doPorownania(slowo));
+  // Bez kształtu pole „obszar” nie trafia do pliku.
+  const bez = dokument("arkana/projekcje-formy/x.md", { naglowek: { typ: "slowo", nazwa: "X" }, opis: "" });
+  assert.doesNotMatch(przedmiotNaPlik(daneEksportu([bez]).wpisy[0]).tresc, /obszar/);
+});

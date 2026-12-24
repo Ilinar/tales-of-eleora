@@ -15,7 +15,8 @@ import {
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
   LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY,
-  CELE_OBSZAROW, SILA_UNIERUCHOMIENIA, EMOCJE, EMOCJE_PODSTAWOWE, FOLDER_PIESNI, SYSTEM_ID
+  CELE_OBSZAROW, SILA_UNIERUCHOMIENIA, EMOCJE, EMOCJE_PODSTAWOWE, FOLDER_PIESNI, SYSTEM_ID,
+  FORMY_MAGII, GRUPY_ZAWEZENIA, ZAWEZENIA_ZAKLEC, maZawezenieZaklec, efektStaly, KSZTALTY_ZAKLEC
 } from "../module/config.mjs";
 import { parsujBudowe } from "../module/rules/arkana.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
@@ -47,15 +48,18 @@ export const POLA = {
   // lista nazw sytuacji (przełącznik na karcie przy zdolności), każdy wpis z „odPoziomu” (sprawdzCzasowePoziomow,
   // sprawdzWpisyPoziomow). W typie wpis z „droga” trafia do poziomu tej drogi. Efekty poziomów mogą mieć „zawsze: false”
   // przy stałej premii (cecha: true), bo zdolność ma przełącznik sytuacji jak atut.
+  // „przedmioty”: nazwy formuł, modlitw, słów, Emanacji, Pieśni albo zaklęć, które postać dostaje z kompendiów magii
+  // po osiągnięciu poziomu „odPoziomu” (Podstawowa Formuła Maga).
   archetyp: { wymagania: tekst, efekty: { typ: "efekty", poziomy: true, cecha: true }, czasowy: { typ: "czasowePoziomow" }, skrypty: { typ: "skryptyPoziomow" },
-    warunki: { typ: "warunkiPoziomow" } },
+    warunki: { typ: "warunkiPoziomow" }, przedmioty: { typ: "przedmiotyPoziomow" } },
   typ: { archetyp: { ...tekst, wymagane: true }, wymagania: tekst, efekty: { typ: "efekty", poziomy: true, cecha: true }, czasowy: { typ: "czasowePoziomow" },
-    skrypty: { typ: "skryptyPoziomow" }, warunki: { typ: "warunkiPoziomow" } },
+    skrypty: { typ: "skryptyPoziomow" }, warunki: { typ: "warunkiPoziomow" }, przedmioty: { typ: "przedmiotyPoziomow" } },
   plemie: { jezyki: tekst, umiejetnosci: { typ: "umiejetnosci" }, premie: { typ: "premie" }, efekty: { typ: "efekty", plemie: true },
     ekwipunek: { typ: "nazwy" }, wyborEkwipunku: { typ: "wyborEkwipunku" }, recepturyPoziom: liczba },
   stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" },
     umiejetnosci: { typ: "umiejetnosci" }, wyborPoziom: liczba, wyborUmiejetnosci: lista(UMIEJETNOSCI) },
-  zaklecie: { typMagii: tekst, poziom: liczba, trudnosc: liczba, wzmocnienia: liczba, mod: liczba, czasowy: { typ: "czasowy" } },
+  // „obszar” (słowo, modlitwa, Litania, Emanacja, Pieśń, zaklęcie): kształt i rozmiar obszaru na mapie (sprawdzObszar).
+  zaklecie: { typMagii: tekst, poziom: liczba, trudnosc: liczba, wzmocnienia: liczba, mod: liczba, czasowy: { typ: "czasowy" }, obszar: { typ: "obszar" } },
   // `wybuch`: liczby stref Petardy (rules/wybuch.mjs, sprawdzWybuch niżej).
   receptura: { rodzaj: wybor(RODZAJE_RECEPTUR), poziom: liczba, zatrucie: liczba, ilosc: liczba, odpoczynek: liczba, cena: tekst, czasowy: { typ: "czasowy" }, wybuch: { typ: "wybuch" } },
   okrzyk: {
@@ -70,7 +74,7 @@ export const POLA = {
   slowo: {
     rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, trudnosc: liczba,
     spor: { typ: "wybor", opcje: ["obrona"], pusty: true }, odchylenie: { typ: "tak/nie" }, pozaFormula: { typ: "tak/nie" },
-    wymagania: tekst, czasowy: { typ: "czasowy" }
+    wymagania: tekst, czasowy: { typ: "czasowy" }, obszar: { typ: "obszar" }
   },
   formula: {
     wymagania: tekst, budowa: { typ: "budowa", wymagane: true },
@@ -79,21 +83,21 @@ export const POLA = {
   // Wiara: plik leży w content/wiara/<folder>/ (FOLDERY_WIARY); rodzaj modlitwy i litanii bierze budowanie z folderu.
   modlitwa: {
     rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, trudnosc: liczba, wymagania: tekst,
-    czasowy: { typ: "czasowy", koniec: domyslnyKoniec("modlitwa") }
+    czasowy: { typ: "czasowy", koniec: domyslnyKoniec("modlitwa") }, obszar: { typ: "obszar" }
   },
-  litania: { poziom: liczba, wezwania: { typ: "nazwy", wymagane: true }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("litania") } },
+  litania: { poziom: liczba, wezwania: { typ: "nazwy", wymagane: true }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("litania") }, obszar: { typ: "obszar" } },
   // Dzika Magia: plik leży w content/dzika-magia/<emocja>/ (config.EMOCJE); emocję bierze budowanie z folderu.
   // `wymaganaMoc`: tylko przy emocji złożonej, punkty obu jej emocji, np. { smutek: 1, gniew: 1 }.
   emanacja: {
     rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, wymagania: tekst,
-    wymaganaMoc: { typ: "punktyEmocji" }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("emanacja") }
+    wymaganaMoc: { typ: "punktyEmocji" }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("emanacja") }, obszar: { typ: "obszar" }
   },
   // Pieśń Barda: plik leży w content/dzika-magia/piesni-barda/ (config.FOLDER_PIESNI). `skupia`: Moc emocji z udanej
   // Pieśni, np. { radosc: 2 }; `zaWzmocnienie`: Moc za każde Wzmocnienie, np. { gniew: 1 }. Bez `koniec` efekt trwa do
   // końca tury, w której Pieśń zaśpiewano.
   piesn: {
     trudnosc: liczba, skupia: { typ: "punktyEmocji", wymagane: true }, zaWzmocnienie: { typ: "punktyEmocji" }, wymagania: tekst,
-    czasowy: { typ: "czasowy", koniec: domyslnyKoniec("piesn") }
+    czasowy: { typ: "czasowy", koniec: domyslnyKoniec("piesn") }, obszar: { typ: "obszar" }
   },
   // Tabela losowania (RollTable, content/tabele/): wyniki to nagłówki „## 1 – Nazwa” z tekstem pod spodem.
   // `formula`: rzut („” = 1k<liczba wyników>); `emocja`: tabela Wybuchu Mocy tej emocji (rules/emocje.mjs).
@@ -179,6 +183,8 @@ function sprawdzPole(klucz, def, wartosc) {
     case "czasowePoziomow": return sprawdzCzasowePoziomow(wartosc);
     case "skryptyPoziomow": return sprawdzWpisyPoziomow(wartosc, WPISY_POZIOMOW.skrypty);
     case "warunkiPoziomow": return sprawdzWpisyPoziomow(wartosc, WPISY_POZIOMOW.warunki);
+    case "przedmiotyPoziomow": return sprawdzWpisyPoziomow(wartosc, WPISY_POZIOMOW.przedmioty);
+    case "obszar": return sprawdzObszar(klucz, wartosc);
     case "poczatek": return sprawdzPoczatek(wartosc);
     case "umiejetnosci": {
       // „umiejetnosci:” i pod spodem wcięte „  plywanie: 1” → [{ umiejetnosc, poziom }]
@@ -278,7 +284,7 @@ function sprawdzPole(klucz, def, wartosc) {
  */
 const POLA_EFEKTU = ["wartosc", "naPoziom", "typ", "zawsze", "nazwa", "opis", "atrybut", "atak", "zaKazde", "coIle",
   "prog", "rodzajBroni", "coIlePrzebic", "silaUnieruchomienia", "mnoznik", "odPoziomu", "rosnie",
-  "umiejetnosc", "nazwaBroni", "gdy", "zasob", "koszt", "towarzysz", "droga", "opcja", "okres"];
+  "umiejetnosc", "nazwaBroni", "gdy", "zasob", "koszt", "towarzysz", "droga", "opcja", "okres", ...ZAWEZENIA_ZAKLEC];
 function sprawdzEfekty(lista, def = {}) {
   if (!Array.isArray(lista)) throw new Error("pole „efekty” musi być listą: każda pozycja zaczyna się od „- ”, np. „- statystyka: pancerz”");
   return lista.map((e, i) => {
@@ -297,7 +303,7 @@ function sprawdzEfekty(lista, def = {}) {
       throw new Error(`${gdzie}: „darmowe” nie działa w plemieniu. Opisz darmowe działanie w treści ramką „> **Nazwa** (darmowa akcja)”`);
     }
     if (rodzaj === "komenda" && def.plemie) throw new Error(`${gdzie}: „komenda” nie działa w plemieniu (Komendy mają Władca Bestii i atuty)`);
-    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu", "komenda"].includes(rodzaj)) {
+    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu", "komenda", "inkantacja"].includes(rodzaj)) {
       throw new Error(`${gdzie}: „${rodzaj}” nie działa w efekcie nakładanym na cel (pole „czasowy”), tylko u tego, kto ma atut`);
     }
     const cele = EFEKTY_ATUTOW[rodzaj].cele;
@@ -369,6 +375,19 @@ function sprawdzEfekty(lista, def = {}) {
       if (e.wartosc === undefined) wynik.wartosc = 0;
     }
     if (rodzaj === "kosztRozwoju" && e.zawsze !== undefined) throw new Error(`${gdzie}: „kosztRozwoju” działa zawsze, usuń „zawsze”`);
+    if (rodzaj === "inkantacja" && wynik.cel === "bezKoncentracji" && e.wartosc !== undefined) throw new Error(`${gdzie}: „inkantacja: bezKoncentracji” nie ma liczby, usuń „wartosc”`);
+    // Zawężenie do zaklęć (rules/magia-zdolnosci.mjs → pasujeZawezenie): forma, grupa, rodzaj zaklęcia, nazwa.
+    const zawezenie = ZAWEZENIA_ZAKLEC.filter(k => e[k] !== undefined);
+    if (zawezenie.length && !maZawezenieZaklec(wynik)) {
+      throw new Error(`${gdzie}: „${zawezenie[0]}” działa tylko przy „inkantacja”, „pula: magia” i „trudnosc: magia”`);
+    }
+    if (e.forma !== undefined) wynik.forma = sprawdzPole(`${gdzie}: forma`, wybor(FORMY_MAGII), e.forma);
+    if (e.grupa !== undefined) wynik.grupa = sprawdzPole(`${gdzie}: grupa`, { typ: "wybor", opcje: GRUPY_ZAWEZENIA }, e.grupa);
+    if (e.rodzajZaklecia !== undefined) wynik.rodzajZaklecia = sprawdzPole(`${gdzie}: rodzajZaklecia`, { typ: "wybor", opcje: RODZAJE_ZAKLEC }, e.rodzajZaklecia);
+    if (e.zaklecie !== undefined) {
+      if (typeof e.zaklecie !== "string" || !e.zaklecie.trim()) throw new Error(`${gdzie}: „zaklecie” to nazwa słowa, modlitwy, Emanacji albo zaklęcia, np. „Wyłączenie”`);
+      wynik.zaklecie = e.zaklecie.trim();
+    }
     if (rodzaj === "celowanie" && CELOWANIE_BEZ_LICZBY.includes(wynik.cel)) {
       if (e.wartosc !== undefined) throw new Error(`${gdzie}: „celowanie: ${wynik.cel}” nie ma liczby, usuń „wartosc”`);
       if (e.zawsze !== undefined && !maZawsze(wynik, { cecha: true })) throw new Error(`${gdzie}: „celowanie: ${wynik.cel}” działa zawsze, usuń „zawsze”`);
@@ -377,7 +396,7 @@ function sprawdzEfekty(lista, def = {}) {
       // Premia równa atrybutowi (statystyka, pula, bron z liczbą), a przy „pula” także poziomowi umiejętności
       // (Specjalizacja w Broni: Uniwersalna: poziom Broni Ciężkiej do ataku Bronią Lekką).
       if (!maNaPoziom(wynik)) {
-        throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka”, „pula”, „zamiastZbroi” i „bron: ${ZA_KAZDE_BRONI.join("|")}”`);
+        throw new Error(`${gdzie}: „naPoziom” działa tylko przy „statystyka”, „pula”, „zamiastZbroi”, „bron: ${ZA_KAZDE_BRONI.join("|")}”, „trudnosc: magia” i „inkantacja: wzmocnienie|poziom”`);
       }
       // W efekcie nakładanym przy „statystyka” i „pula” także Parowanie albo Zasłona używającego (Obrona, Rozbicie).
       const uzywajacego = def.nakladany && ["statystyka", "pula"].includes(rodzaj) ? WARTOSCI_UZYWAJACEGO : {};
@@ -500,7 +519,7 @@ function sprawdzEfekty(lista, def = {}) {
     // Efekt opcji wyboru plemienia trafia do cechy na postaci, a ta ma przełącznik sytuacji jak atut.
     const jakCecha = def.cecha || (def.plemie && e.opcja !== undefined);
     if (wynik.zawsze === false && !maZawsze(wynik, { cecha: jakCecha })) {
-      throw new Error(RODZAJE_STALE.includes(rodzaj) && !jakCecha
+      throw new Error(efektStaly(wynik) && !jakCecha
         ? `${gdzie}: „zawsze: false” przy „${rodzaj}” działa tylko w atucie i w zdolności archetypu albo typu (przełącznik sytuacji na karcie postaci); tu usuń „zawsze”`
         : `${gdzie}: „${rodzaj}: ${wynik.cel}” działa zawsze, usuń „zawsze”`);
     }
@@ -701,8 +720,40 @@ const WPISY_POZIOMOW = {
     brak: () => `Dozwolone: ${Object.keys(SKRYPTY_ATUTOW).join(", ")}` },
   warunki: { lista: "warunki", pole: "warunek", wzor: "- warunek: pod działaniem maści", co: "warunek",
     sprawdz: (gdzie, v) => typeof v === "string" ? v.trim() : v === undefined ? "" : (() => { throw new Error(`${gdzie}: „warunek” to tekst, np. „pod działaniem maści”`); })(),
-    brak: () => "To nazwa sytuacji, np. „pod działaniem maści”" }
+    brak: () => "To nazwa sytuacji, np. „pod działaniem maści”" },
+  // Przedmioty z kompendiów magii po osiągnięciu poziomu: jedna nazwa albo lista nazw.
+  przedmioty: { lista: "przedmioty", pole: "przedmioty", wzor: "- przedmioty: [Podstawowa Formuła]", co: "listę przedmiotów",
+    sprawdz: (gdzie, v) => {
+      if (v === undefined) return "";
+      const nazwy = (Array.isArray(v) ? v : [v]).map(x => (typeof x === "string" ? x.trim() : x));
+      if (!nazwy.length || nazwy.some(x => typeof x !== "string" || !x)) throw new Error(`${gdzie}: „przedmioty” to nazwa albo lista nazw, np. „[Podstawowa Formuła]”`);
+      return nazwy;
+    },
+    brak: () => "To nazwy formuł, modlitw, słów, Emanacji, Pieśni albo zaklęć z kompendiów, np. „[Podstawowa Formuła]”" }
 };
+
+/** Pola obszaru zaklęcia (pole „obszar”, config.KSZTALTY_ZAKLEC). */
+const POLA_OBSZARU = ["ksztalt", "metry", "zaWzmocnienie", "szerokosc"];
+
+/**
+ * Obszar zaklęcia na mapie: „obszar: { ksztalt: linia, metry: 1, zaWzmocnienie: 1 }”. `ksztalt`: kolo, aura, stozek,
+ * linia; `metry`: promień albo długość bez Wzmocnień; `zaWzmocnienie`: metry więcej za każde Wzmocnienie;
+ * `szerokosc`: tylko linia (bez niej 1 m).
+ */
+function sprawdzObszar(klucz, wartosc) {
+  if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error(`pole „${klucz}” zapisz w nawiasach { }, np. { ksztalt: linia, metry: 1, zaWzmocnienie: 1 }`);
+  const zle = Object.keys(wartosc).find(k => !POLA_OBSZARU.includes(k));
+  if (zle) throw new Error(`${klucz}: nieznane pole „${zle}”. Dozwolone: ${POLA_OBSZARU.join(", ")}`);
+  const ksztalt = sprawdzPole(`${klucz}.ksztalt`, wybor(KSZTALTY_ZAKLEC), wartosc.ksztalt);
+  if (!ksztalt) throw new Error(`${klucz}: podaj „ksztalt”: ${Object.keys(KSZTALTY_ZAKLEC).join(", ")}`);
+  const metry = k => {
+    const v = wartosc[k] ?? 0;
+    if (typeof v !== "number" || !isFinite(v) || v < 0) throw new Error(`${klucz}.${k} musi być liczbą od 0 (jest: ${JSON.stringify(v)})`);
+    return v;
+  };
+  if (wartosc.szerokosc !== undefined && ksztalt !== "linia") throw new Error(`${klucz}: „szerokosc” działa tylko przy „ksztalt: linia”`);
+  return { ksztalt, metry: metry("metry"), zaWzmocnienie: metry("zaWzmocnienie"), szerokosc: metry("szerokosc") };
+}
 
 /**
  * Wpisy poziomów (WPISY_POZIOMOW): lista, każda pozycja to pole listy, „odPoziomu” (wymagane, 1–10) i w typie

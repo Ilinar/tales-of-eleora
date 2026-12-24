@@ -193,7 +193,8 @@ Pola słowa:
 - `wymagania`: tekst, np. `Typ – Granatowy Mag`;
 - `czasowy`: efekt słowa nakładany przyciskiem „Nałóż” (opis w części „Efekt nakładany na cel”). Część z `rosnie: true`
   rośnie za każde Wzmocnienie. Gdy słowo nie ma efektu, który system umie nałożyć, pomiń to pole i opisz działanie
-  w tekście.
+  w tekście;
+- `obszar`: kształt i rozmiar obszaru na mapie (Projekcje Formy; opis w części „Obszar zaklęcia na mapie”).
 
 ```markdown
 ---
@@ -364,6 +365,26 @@ Opowieść o…
 ```
 
 Szkielety ze strony zasad tworzy `npm run magia-ze-strony -- --forma piesni --lista` albo `--grupa piesni-barda`.
+
+### Obszar zaklęcia na mapie (`obszar`)
+Słowo Mocy, modlitwa, Litania, Emanacja, Pieśń i zwykłe zaklęcie mogą mieć pole `obszar`. Wtedy karta czatu
+zaklęcia (przy Arkanach karta efektów formuły albo karta testu słowa spoza formuły) ma przycisk „Połóż obszar”.
+Gracz kładzie obszar myszą, żetony w nim stają się celami, a efekty z przycisków „Nałóż” tej karty idą razem z obszarem.
+Obszar znika po jednej turze; gracz przedłuża go w panelu „Obszary na mapie”.
+
+Pola (w nawiasach `{ }` albo wcięte pod `obszar:`):
+- `ksztalt` (wymagany): `kolo` (koło o promieniu `metry`), `aura` (koło wokół żetonu rzucającego, idzie razem z nim),
+  `stozek` (stożek o długości `metry`, kąt 90°) albo `linia` (linia o długości `metry`);
+- `metry`: promień albo długość bez Wzmocnień (domyślnie 0);
+- `zaWzmocnienie`: o ile metrów obszar rośnie za każde Wzmocnienie, także darmowe;
+- `szerokosc`: tylko przy `linia`, szerokość w metrach (domyślnie 1).
+
+```yaml
+obszar: { ksztalt: linia, metry: 3, zaWzmocnienie: 3, szerokosc: 5 }   # Fala: pas 5 m na 3 m, +3 m za Wzmocnienie
+```
+
+Wzory: `arkana/projekcje-formy/wiazka.md`, `arkana/projekcje-formy/fala.md`, `wiara/inwokacje/podstawowa-inwokacja.md`.
+Gdy strona nie podaje rozmiaru bez Wzmocnień (Sfera, Stożek), pomiń pole i opisz obszar w tekście.
 
 ### Tabela losowania (`tabela`)
 Plik w `content/tabele/` staje się tabelą losowania w Foundry. Tekst przed pierwszym wynikiem to opis tabeli. Każdy
@@ -589,6 +610,18 @@ efekty:
 warunki:
   - warunek: po ruchu w tej turze
     odPoziomu: 6
+```
+
+- Przedmioty, które postać dostaje razem z poziomem (Podstawowa Formuła Maga, Podstawowa Inwokacja Kapłana, Formuła
+  bractwa, Inwokacja typu), zapisuje się jako listę `przedmioty`: każda pozycja ma listę nazw `przedmioty` i `odPoziomu`.
+  Poziom musi mieć nazwę w treści. Gdy postać osiągnie ten poziom (także w kreatorze), system szuka przedmiotów po nazwie
+  w kompendiach Arkana, Wiara, Dzika Magia i Zaklęcia i dodaje je na kartę raz. Usunięty przez gracza nie wraca, a gdy
+  postać już ma przedmiot o tej nazwie, drugiego nie dostaje. Wzory: `archetypy/mag/_archetyp.md`, `archetypy/kaplan/_archetyp.md`.
+
+```yaml
+przedmioty:
+  - przedmioty: [Podstawowa Formuła]   # Mag: formuła od pierwszego poziomu
+    odPoziomu: 1
 ```
 
 - Efekt, efekt nakładany na cel, skrypt i warunek zdolności z drogi (Mazari) mają dodatkowe pole `droga`: nazwę drogi z nagłówka
@@ -820,9 +853,10 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 
 | Rodzaj | Cel | Co robi | Pola dodatkowe |
 |---|---|---|---|
-| `pula` | `atak`, `obrona` (każda obrona), `unik`, `parowanie` (tylko ta reakcja), `test` (każdy test), `okrzyk` (rzut okrzyku), `magia` (test Magii: okno zaklęcia) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze`, `naPoziom`, `atak`, `prog`, `rodzajBroni`, `zaKazde`, `coIle` |
+| `pula` | `atak`, `obrona` (każda obrona), `unik`, `parowanie` (tylko ta reakcja), `test` (każdy test), `okrzyk` (rzut okrzyku), `magia` (test Magii: okno zaklęcia) albo atrybut lub umiejętność, np. `atletyka`, `sila` | ±kości do rzutu | `wartosc`, `zawsze`, `naPoziom`, `atak`, `prog`, `rodzajBroni`, `zaKazde`, `coIle`; przy `magia` także `forma`, `grupa`, `rodzajZaklecia`, `zaklecie` |
 | `statystyka` | `pancerz`, `odpornosc`, `obrona`, `zdrowie`, `zaslona`, `parowanie`, `unik`, `ruch`, `zatrucie`, `heroizm`, `ciezar`, `udzwig`, `hart`, `zwinnosc`, `odskok`, `splendor`, `inicjatywa`, `heroizmSesji`, `brawura`, `ciezarPancerza`, `zasiegDystansowy`, `zasiegWrecz`, `koncentracja`, `obszarPylu`, `obszarOliwy`, `strefyPetardy`, `czasPylu`, `czasOliwy` | stała premia na karcie (`zaKazde` tylko z nazwą licznika, patrz niżej; `ciezar` z wartością ujemną zmniejsza ciężar wyposażenia, `udzwig` podnosi limit ciężaru, `inicjatywa` dochodzi do wyniku rzutu Inicjatywy, `heroizmSesji`: tyle Kości Heroizmu na sesję poza limitem z Woli, osobne pole na karcie z przyciskiem „Nowa sesja”; `brawura`: ile Kości Brawury postać dostaje na tydzień i po Odpoczynku, licznik na zakładce Bitwa; `ciezarPancerza` z wartością ujemną zmniejsza ciężar każdego założonego pancerza, nie poniżej 0; `zasiegDystansowy`: metry zasięgu broni dystansowej i miotanej, o które później zaczyna się kara za odległość; `zasiegWrecz`: metry zasięgu broni białej, od których okno ataku ostrzega o celu poza zasięgiem, z `rodzajBroni` tylko dla broni tego rodzaju; `koncentracja`: Koncentracja maga, liczy się też do Mocy; `obszarPylu`, `obszarOliwy`: metry, o które rośnie obszar Pyłu i Oliwy kładziony na mapie; `strefyPetardy`: metry, o które rośnie każda strefa Petardy i Miny; `czasPylu`, `czasOliwy`: tury, o które dłużej trwa obszar Pyłu i Oliwy; te pięć działa tylko w atucie i zdolności, nie w polu `czasowy`) | `wartosc`, `naPoziom`, `zawsze`, `zaKazde`, `coIle` |
-| `limit` | `akcje`, `reakcje`, `celowanie` | więcej Akcji lub Reakcji na turę; `celowanie`: najwięcej poziomów Celowania na jednym przeciwniku (zwykle 3, wartość ujemna zmniejsza) | `wartosc`, `zawsze` |
+| `limit` | `akcje`, `reakcje`, `celowanie`, `rozladowanie` | więcej Akcji lub Reakcji na turę; `celowanie`: najwięcej poziomów Celowania na jednym przeciwniku (zwykle 3, wartość ujemna zmniejsza); `rozladowanie`: o tyle więcej punktów Mocy w jednym Rozładowaniu Czarownika (zwykle 2; Upust Emocji +2, Potężne Rozładowanie jeszcze +2) | `wartosc`, `zawsze` |
+| `inkantacja` | `bezKoncentracji`, `wzmocnienie`, `poziom` | okno zaklęcia każdej formy magii: `bezKoncentracji` (bez liczby) to pozycja, przy której inkantacja nie zmniejsza Koncentracji (Wolne Słowa); `wzmocnienie`: tyle darmowych Wzmocnień, które dochodzą do pola „Ile razy” i nie podnoszą Trudności (Telekineza, Potężna Inwokacja); `poziom`: zaklęcie ma dla postaci o tyle niższy Poziom, najniżej 1, a od niego liczy się Trudność z Poziomu i koszt Wzmocnień (Szkoła Iluzji; Arkana, Wiara i zwykłe zaklęcia, nie Emanacje i Pieśni). Nie działa w efekcie nakładanym (`czasowy`) | `wartosc`, `zawsze`, `naPoziom` (nie przy `bezKoncentracji`), `forma`, `grupa`, `rodzajZaklecia`, `zaklecie` |
 | `obrazenia` | `bezBroni`, `wrecz`, `wszystkie` | zmienia typ zadawanych obrażeń | `typ` (wymagany), `zawsze` |
 | `ochrona` | `fizyczne`, `obuchowe`, `zatrucie`, `krwawienie`, `podpalenie` | mniej otrzymanych obrażeń tego typu (wartość ujemna: więcej obrażeń); `krwawienie` i `podpalenie`: obrażenia ze stanu na koniec tury | `wartosc`, `zawsze` |
 | `bron` | `penetracja`, `krwawienie`, `oszolomienie`, `nadwyzka`, `obrazenia`, `zaciecie` | działanie broni przy ataku: więcej przebicia Pancerza, tyle poziomów Krwawienia/Oszołomienia z Siecznej/Obuchowej, obrażenia za przebicie ponad Pancerz, dodatkowe obrażenia; `zaciecie`: broń palna zacina się przy wyniku o tyle sukcesów niższym | `wartosc`, `zawsze`, `atak`, `rodzajBroni`, `naPoziom` (przy `penetracja`, `nadwyzka`, `obrazenia`), `zaKazde`, `coIle` |
@@ -835,7 +869,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `celowanie` | `oznaczenie`, `obrazenia`, `penetracja`, `wyrwanie`, `obrona`, `precyzja`, `wieleOznaczen`, `drugiCel`, `jedenZnacznik` | `oznaczenie`: tyle kości przy ataku na Oznaczony cel; `obrazenia` i `penetracja`: tyle obrażeń albo przebicia Pancerza za każdy poziom Celowania zużyty w ataku; `wyrwanie`: osobne obrażenia Fizyczne (tyle za każdy zużyty poziom Celowania), które Pancerz zmniejsza osobno od trafienia (Wyrwanie); `obrona`: tyle kości Obrony za każdy poziom Celowania na atakującym; `precyzja` (bez liczby): Celowanie działa jak Precyzja, gdy postać ma założoną broń z Precyzją; bez liczby i zawsze: `wieleOznaczen` (nowe Oznaczenie nie zdejmuje poprzednich, Polowanie), `drugiCel` (akcja Celowania kładzie znacznik na dwóch przeciwnikach, Podzielność Uwagi); `jedenZnacznik` (bez liczby): pozycja okna ataku, przy której atak zużywa tylko ostatni znacznik Celowania (Wybrana Ofiara, zwykle z `zawsze: false` i `gdy: celZaskoczony`) | `wartosc`, `zawsze`, `atak` |
 | `ciemnosc` | `bezKary`, `mniejszaKara` | kara za Ciemność w oknie ataku i w teście Percepcji: `bezKary` (bez liczby) zdejmuje ją całkiem (Nocny Łowca), `mniejszaKara` zmniejsza ją o `wartosc`, najwyżej do zera (Srebrnooki) | `wartosc` (tylko `mniejszaKara`) |
 | `hartPrzeciwnika` | umiejętność testującego, np. `perswazja`, albo `test` (każdy test) | w teście spornym, w którym przeciwnik odpowiada Hartem, przeciwnik rzuca o tyle kości mniej (pozycja w oknie testu, gdy zaznaczysz przeciwnika) | `wartosc`, `zawsze` |
-| `trudnosc` | umiejętność, np. `medycyna`, albo `test` (każdy test z karty), `okrzyk` albo `magia` (okno zaklęcia) | Trudność testu niższa o tyle, najmniej 1 (pozycja w oknie testu); wartość ujemna podnosi Trudność (Nieokiełznana Emocja); przy `okrzyk` wzmocnienie okrzyku wymaga o tyle mniej sukcesów, najmniej 1 | `wartosc`, `zawsze` |
+| `trudnosc` | umiejętność, np. `medycyna`, albo `test` (każdy test z karty), `okrzyk` albo `magia` (okno zaklęcia) | Trudność testu niższa o tyle, najmniej 1 (pozycja w oknie testu); wartość ujemna podnosi Trudność (Nieokiełznana Emocja); przy `okrzyk` wzmocnienie okrzyku wymaga o tyle mniej sukcesów, najmniej 1 | `wartosc`, `zawsze`; przy `magia` także `naPoziom`, `forma`, `grupa`, `rodzajZaklecia`, `zaklecie` |
 | `pierwszyStan` | `krwawienie`, `podpalenie` | pierwsze `wartosc` poziomów tego stanu, które postać dostanie w walce, przepada (tylko w walce prowadzonej w Foundry) | `wartosc` |
 | `pierwszeTrafienie` | `pancerz`, `obrazenia` | przy pierwszym trafieniu w walce: `pancerz` więcej Pancerza przy otrzymanym, `obrazenia` więcej obrażeń przy zadanym; zużywa się po kliknięciu „Zadaj obrażenia” | `wartosc`, `zawsze` |
 | `zamiastZbroi` | `pancerz` | Pancerz równy tej wartości zamiast Pancerza z założonych pancerzy, gdy jest wyższy (nie sumuje się); zwykle w efekcie nakładanym (`czasowy`) z `naPoziom` | `wartosc`, `naPoziom` |
@@ -874,6 +908,36 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   pas), `flankujesz` (postać flankuje któregoś przeciwnika; Wszystko pod kontrolą). Sojusznicy to żetony o tym samym
   nastawieniu (przyjazny, wrogi) co żeton postaci, przeciwnicy to żetony o przeciwnym.
   Wzory: `archetypy/herold/_archetyp.md`, `archetypy/wojownik/zbrojny.md`.
+- Zawężenie do zaklęć (tylko przy `inkantacja`, `pula: magia` i `trudnosc: magia`): bez tych pól efekt działa w oknie
+  każdego zaklęcia. Kilka pól musi pasować razem.
+  - `forma`: `arkana`, `wiara`, `emocje` (Dzika Magia: Skupienie, Wyładowanie, Emanacje, Pieśni) albo `proste` (zwykłe
+    zaklęcie z karty);
+  - `grupa`: folder Słowa Mocy (np. `intencje-kinetyczne`, `projekcje-iluzji`) albo jego rodzaj (`intencja`, `projekcja`,
+    `alokacja`, `wolne`); w Wierze rodzaj modlitwy (`inwokacja`, `blogoslawienstwo`, `przeklenstwo`), `wezwanie`,
+    `doksologia`, rodzaj Litanii (`uswiecenie`, `klatwa`) albo `wywolanie`; w Dzikiej Magii `skupienie`, `piesn`,
+    `wyladowanie` (Wyładowanie Mocy z Emanacją) albo emocja Skupienia lub Emanacji (`gniew`, `smutek`…; Emanacja
+    złożona pasuje też do swoich składników, np. Emanacja Zwątpienia do `zwatpienie`, `smutek` i `strach`);
+  - `rodzajZaklecia`: jak w Słowie Mocy, np. `iluzji`, `kinetyczne`;
+  - `zaklecie`: nazwa słowa, modlitwy, Litanii, Emanacji, Pieśni albo zaklęcia (wielkość liter nie ma znaczenia).
+  Gdy zdolność dotyczy słowa, które gracz wybiera sam (Ulubione Słowo), zostaw `zawsze: false` bez `zaklecie`: gracz
+  zaznacza pozycję w oknie albo sam wpisuje nazwę słowa w efekcie zdolności na karcie.
+
+```yaml
+efekty:
+  - inkantacja: bezKoncentracji   # Wolni Magowie, poziom 2: Wolne Słowa
+    forma: arkana
+    grupa: wolne
+    odPoziomu: 2
+  - inkantacja: wzmocnienie       # Granatowi Magowie, poziom 2: Telekineza
+    wartosc: 2
+    grupa: intencje-kinetyczne
+    odPoziomu: 2
+  - inkantacja: poziom            # Szarzy Magowie, poziom 4: Szkoła Iluzji
+    wartosc: 1
+    rodzajZaklecia: iluzji
+    odPoziomu: 4
+```
+
 - `naPoziom: krzepa`: wartość razy poziom atrybutu (np. 2 Zdrowia za każdy poziom Krzepy). Działa przy `statystyka`, `zamiastZbroi` (Postawa Róży),
   `pula` (Argument Siły: „dodaj Siłę do testów Zastraszania”) i `bron` z celem `penetracja`, `nadwyzka` albo `obrazenia`
   (Tatuaż Mazari: Czapla: przebicie równe Intelektowi). Przy `pula` może to być też umiejętność, np. `naPoziom: bronCiezka`

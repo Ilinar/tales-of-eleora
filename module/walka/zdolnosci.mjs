@@ -11,6 +11,8 @@ import { bronieDoAtaku, bronieZasiegu } from "../rules/bron.mjs";
 import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
 import { testStatystyki, testUmiejetnosci } from "./testy.mjs";
 import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji, ofiarowanie } from "./magia.mjs";
+import { rozladowanieMocy, oczyszczenie } from "./emocje.mjs";
+import { wywolanie } from "./wiara.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { uzyjPreparatu, uzyjReceptury, rzucPreparat } from "./preparaty.mjs";
 import { uzyjKomendy } from "./towarzysze.mjs";
@@ -112,7 +114,7 @@ export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopise
  * Wbudowane działania bez pytania o koszt z efektów „ulga”: płacą same (Unik i Parowanie: pozycje w oknie obrony),
  * nie mają kosztu albo nie są działaniem w turze.
  */
-const BEZ_ULG = ["unik", "parowanie", "odskok", "wyzwolenie", "bieg", "przygotowanie", "magiczneGesty"];
+const BEZ_ULG = ["unik", "parowanie", "odskok", "wyzwolenie", "bieg", "przygotowanie", "magiczneGesty", "rozladowanie", "oczyszczenie", "wywolanie"];
 
 const WLASNY_KOMUNIKAT = ["przygotowanie", "zaslona", "celowanie", "oznaczenie", "oznaczenieWszystkich", "magiczneGesty", "precyzja", "poteznyAtak", "zamach"];
 
@@ -249,6 +251,10 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     // Jeden zapis pamięci: „zaslona” razem z ulgami i użyciem pozycji.
     case "zaslona": return aktor.uzyjZaslony({ koszt: rodzaj, zdarzenia: [...zdarzeniaDzialania(co), zdarzenieUzycia(z.nazwa)] });
     case "magiczneGesty": return aktor.magiczneGesty();
+    // Magia: działania same płacą Reakcję albo Akcję i piszą w czacie.
+    case "rozladowanie": return rozladowanieMocy(aktor);
+    case "oczyszczenie": return oczyszczenie(aktor);
+    case "wywolanie": return wywolanie(aktor, { szybki, koszt: rodzaj === "reakcja" ? "reakcja" : "akcja" });
     case "poteznyAtak": return zapisz(await aktor.poteznyAtak({ koszt: rodzaj }));
     case "zamach": return zapisz(await aktor.zamach({ koszt: rodzaj }));
     case "pogon": return zapisz(await pogon(aktor, z, rodzaj, { szybki }));

@@ -2,6 +2,12 @@
 typ: typ
 nazwa: Granatowi Magowie
 archetyp: Mag
+efekty:
+  - inkantacja: wzmocnienie
+    wartosc: 2
+    forma: arkana
+    grupa: intencje-kinetyczne
+    odPoziomu: 2
 ---
 Bractwo Magów założone przez Arcymaga Bryzara ma swoją siedzibę w Beregu. Granatowi specjalizują się w kilkukrotnych alokacjach czarów.
 
@@ -18,6 +24,8 @@ Dłoń Bryzara to projekcja typowa dla Granatowych Magów. Jej nazwa pochodzi od
 ## Poziom 2 – Telekineza
 
 Twoje intencje Zaklęć Kinetycznych zawsze otrzymują 2 darmowe wzmocnienia.
+
+*W Foundry: przy Inkantacji Intencji Kinetycznej okno dolicza 2 darmowe Wzmocnienia do pola „Ile razy”. Nie podnoszą Trudności, a karta czatu pokazuje, ile z nich było darmowych.*
 
 ## Poziom 3 – Formuła Bryzara
 

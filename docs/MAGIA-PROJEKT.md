@@ -521,24 +521,28 @@ Trudność dla wszystkich Doksologii jest w `MAGIA`, bo strona podaje ją jako z
 
 ## 5. Zdolności archetypów magicznych i atuty magiczne
 
-Dziś Mag (110 zdolności z typami), Kapłan (40), Guślarz (40) i Czarownik (40) oraz 49 atutów z `rodzaj: magiczna` są
-opisem. W partii 5.5 dostają działanie według mechanizmu:
+Mag (110 zdolności z typami), Kapłan (40), Guślarz (40) i Czarownik (40) oraz 49 atutów z `rodzaj: magiczna` dostają
+działanie według mechanizmu. Kod mechanizmów jest gotowy (opis pól w `CONTRIBUTING.md`); wzory w treści: Ulubione
+Słowo i Podstawowa Formuła (`mag/_archetyp.md`), Wolne Słowa, Telekineza, Szkoła Iluzji, Potężna Inwokacja i Głos Boga,
+Podstawowa Inwokacja Kapłana i Guślarza, Upust Emocji i Potężne Rozładowanie, obszar Wiązki, Fali i Podstawowej
+Inwokacji. Resztę zdolności i atutów uzupełniają partie treści.
 
 | Mechanizm | Przykłady | Jak |
 |---|---|---|
-| Przyciski na liście akcji | Magiczne Gesty (już działa), Ofiarowanie, Rozładowanie, Oczyszczenie, Gusła, Piętno, Łaska, Wywołanie | ramka w treści już daje przycisk; nazwy z wbudowanym działaniem dopisać w `WYWOLANIA_ZDOLNOSCI` |
-| Premie w kościach | Ulubione Słowo, Specjalizacja Magiczna, Magia Eksperymentalna, Mieszanie Zaklęć, Mistrzostwo Przenoszenia, Siła Wspólnoty | `pula: magia`, z `zawsze: false` albo z `zaKazde` (np. za każde Wzmocnienie, za każdą Alokację w formule); liczby z okna, później z `inkantacja.kroki` |
-| Bez spadku Koncentracji | Wolne Słowa (Wolni 2), Ciągłość Inkantacji, Pełna Kontrola, Egzorta, Trans | nowy rodzaj efektu `inkantacja`, cel `bezKoncentracji`, z polem `grupa` (np. tylko Wolne Słowa); w oknie zaznacza „Zachowaj Koncentrację” |
-| Darmowe Wzmocnienia | Telekineza, Nierozerwalny Uścisk, Potężna Inwokacja, Głos Boga, Mistrzostwo Pieśni, Potęga Światła | `inkantacja`, cel `wzmocnienie`, z `grupa` albo `rodzajZaklecia`; dochodzą do „Ile razy”, nie do Trudności |
-| Niższy poziom słów | Szkoła Iluzji, Arcypętanie, Biała Magia, Ulubiony Kształt, Intuicyjna Przemiana | `inkantacja`, cel `poziom` (najmniej 1), z `grupa` albo nazwą słowa, `naPoziom` dla Intuicji |
-| Limity | Upust Emocji, Potężne Rozładowanie | nowy cel `rozladowanie` w rodzaju `limit` |
-| Przedmioty ze zdolności | Podstawowa Formuła i Podstawowa Inwokacja z archetypu, Formuły bractw, Przemiana, Nasycenie, Chwyt, Dłoń Bryzara, Inwokacje typów | nowe pole poziomu w archetypie i typie, `przedmioty: [nazwa]`; `module/postac/rozwoj.mjs` dodaje je z kompendiów, gdy postać osiąga poziom |
+| Przyciski na liście akcji | Magiczne Gesty, Ofiarowanie, Rozładowanie, Oczyszczenie, Wywołanie | ramka w treści daje przycisk z wbudowanym działaniem (`WYWOLANIA_ZDOLNOSCI`); Gusła, Piętno i Łaska zostają ramką z opisem: gracz dopisuje Wzmocnienia w polu „Ile razy” albo zmienia atrybut ręcznie |
+| Premie w kościach | Ulubione Słowo, Specjalizacja Magiczna, Magia Eksperymentalna, Mieszanie Zaklęć, Mistrzostwo Przenoszenia, Siła Wspólnoty | `pula: magia` z `zawsze: false` albo z `zaKazde`, zawężona polami `forma`, `grupa`, `rodzajZaklecia`, `zaklecie` |
+| Bez spadku Koncentracji | Wolne Słowa (Wolni 2), Ciągłość Inkantacji, Pełna Kontrola, Egzorta, Trans | `inkantacja: bezKoncentracji` z zawężeniem; pozycja okna zachowuje Koncentrację (bez pozycji, gdy Magiczne Gesty są przygotowane) |
+| Darmowe Wzmocnienia | Telekineza, Nierozerwalny Uścisk, Potężna Inwokacja, Głos Boga, Mistrzostwo Pieśni, Potęga Światła | `inkantacja: wzmocnienie` z zawężeniem; dochodzą do „Ile razy” i do rozmiaru obszaru, nie do Trudności; karta czatu pisze, ile było darmowych |
+| Niższy poziom zaklęcia | Szkoła Iluzji, Arcypętanie, Biała Magia, Ulubiony Kształt, Intuicyjna Przemiana | `inkantacja: poziom` (najniżej 1), z zawężeniem i `naPoziom`; działa w Arkanach, Wierze i zwykłych zaklęciach (Trudność z Poziomu, koszt Wzmocnienia, Wzmocnienia Wiary z sukcesów), nie w Emanacjach i Pieśniach |
+| Limity | Upust Emocji, Potężne Rozładowanie | `limit: rozladowanie`; bez takich efektów system bierze limit z nazw zdolności (starsze postacie) |
+| Przedmioty ze zdolności | Podstawowa Formuła i Podstawowa Inwokacja z archetypu, Formuły bractw, Przemiana, Nasycenie, Chwyt, Dłoń Bryzara, Inwokacje typów | pole poziomu `przedmioty`; `module/postac/rozwoj.mjs` dodaje je raz z kompendiów Arkana, Wiara, Dzika Magia i Zaklęcia, gdy postać osiąga poziom (flaga `przedmiotyPoziomow` pamięta dodane) |
+| Obszar zaklęcia | Projekcje Formy, Inwokacje (aura), Emanacje i Pieśni z obszarem | pole `obszar` (`ksztalt`, `metry`, `zaWzmocnienie`, `szerokosc`) przy każdej formie; karta czatu ma przycisk „Połóż obszar”, efekty z „Nałóż” idą z obszarem |
 | Inkantacja w reakcji, ruch przy Inkantacji, bez Ataku Okazyjnego | Szybki Prefiks, Kształt Wody, Świadoma Inkantacja, Taniec Barda | bez kodu: przycisk R jest zawsze, ruch robi gracz; dopisek „W Foundry” |
 | Wzrost Mocy | wszystkie archetypy | gracz podnosi umiejętność na karcie |
-| Opis | Iluzje, Konary, Szepty, Rozkazy, zdolności zależne od mapy | dopisek „W Foundry”; część dostanie obszar w partii 5.5 |
+| Opis | Iluzje, Konary, Szepty, Rozkazy, zdolności zależne od mapy | dopisek „W Foundry” |
 
 „Eksperyment” z karty Roll20 to Magia Eksperymentalna Wolnych Magów (poziom 3): `pula: magia` z `zaKazde` za
-Wzmocnienie. Po partii 5.5 trzeba poprawić poziom **M** w `docs/ATUTY-OCENA.md`.
+Wzmocnienie.
 
 ## 6. Partie etapu 5
 
@@ -592,10 +596,9 @@ Narzędzie zgłasza na stronie: Zawahanie i Fascynację bez wymagań (budowanie 
 powtórzone nazwy w jednej emocji (Poświęcenie w Oddaniu, Inspiracja w Radości), Poziom inny niż część strony albo
 inny niż suma wymagań przy kilkunastu Emanacjach (pełna lista: `--lista`) i 24 Emanacje bez „Wzmocnienie:”.
 
-**5.5 Zdolności i atuty**: a) Mag i typy; b) Kapłan, Guślarz i typy; c) Czarownik i typy; d) 49 atutów magicznych.
-Nowy rodzaj efektu `inkantacja` (cele `bezKoncentracji`, `wzmocnienie`, `poziom`), cel `rozladowanie` w `limit`,
-pole `przedmioty` w poziomach archetypu i typu. Testy każdego nowego celu w `test/rules.test.mjs` albo osobnym pliku
-i importu pól.
+**5.5 Zdolności i atuty**: kod gotowy (część 5; testy w `test/magia-zdolnosci.test.mjs` i `test/import-tresci.test.mjs`).
+Treść: a) Mag i typy; b) Kapłan, Guślarz i typy; c) Czarownik i typy; d) 49 atutów magicznych; e) obszary pozostałych
+zaklęć (Projekcje, Inwokacje typów, Emanacje i Pieśni z obszarem).
 
 Na koniec etapu: pełne bramki i jeden przegląd całego etapu z porównaniem co najmniej co dziesiątej pozycji ze stroną.
 
