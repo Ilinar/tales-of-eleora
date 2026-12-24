@@ -1047,6 +1047,7 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 203. **Stróżu Niebios, Niespodziewany**: czy premia do Sterowania działa na każdy test Sterowania? Przyjęte: tak.
 204. **Niepojęty Majestacie**: kiedy wraca utracona Koncentracja? Przyjęte: nie wraca sama.
 205. **Litania Pękniętej Ziemi**: jak długo trwa? Przyjęte: do następnej tury używającego.
+
 ## Liczenie: położenie, ciąg dalszy
 
 206. **Uderzenie Fali**: jak długi jest stożek? Przyjęte: zasięg broni.
