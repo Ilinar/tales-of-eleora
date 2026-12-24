@@ -34,14 +34,26 @@ export function wierszeKarBroniKrotkiej(cele, rodzajeAtakujacego = []) {
 }
 
 /**
- * Atuty obrońcy do nałożenia na atakującego po udanym Parowaniu (`poUdanymParowaniu`, Wybicie): tylko gdy obrońca
- * parował, a atak go nie trafił.
+ * Atuty obrońcy do nałożenia na atakującego po obronie: `poUdanymParowaniu` (Wybicie) tylko gdy obrońca parował, a atak
+ * go nie trafił; `poChybieniu` (Wyczucie Momentu) przy każdym ataku, który obrońcę chybił.
  * @param {object[]} skrypty  skrypty obrońcy (skryptyAtutow)
  * @param {{reakcja: string, trafienie: boolean}} wynik
  * @returns {object[]}  wpisy skryptów (z `id` atutu)
  */
-export const poUdanymParowaniu = (skrypty = [], { reakcja, trafienie }) =>
-  reakcja === "parowanie" && !trafienie ? skrypty.filter(s => s.skrypt === "poUdanymParowaniu") : [];
+export const poUdanymParowaniu = (skrypty = [], { reakcja, trafienie }) => trafienie ? []
+  : skrypty.filter(s => (s.skrypt === "poUdanymParowaniu" && reakcja === "parowanie") || s.skrypt === "poChybieniu");
+
+/**
+ * Skrypty atakującego, których efekt nakładany (pole `czasowy` cechy albo zdolności) trafia na kartę każdego jego
+ * ataku jako przycisk „Nałóż” na trafionego: `nalozPoZranieniu` (trafienie zadało co najmniej 1 Obrażenie Fizyczne,
+ * `fizyczne`), `nalozPoTrafieniuPreparatem` (tylko rzut preparatem).
+ * @param {object[]} skrypty
+ * @param {{rzut?: boolean}} [o]  atak to rzut preparatem
+ * @returns {{skrypt: string, zrodlo: string, id: string, fizyczne?: boolean}[]}
+ */
+export const nakladaniePoTrafieniu = (skrypty = [], { rzut = false } = {}) => skrypty
+  .filter(s => s.skrypt === "nalozPoZranieniu" || (s.skrypt === "nalozPoTrafieniuPreparatem" && rzut))
+  .map(s => (s.skrypt === "nalozPoZranieniu" ? { ...s, fizyczne: true } : s));
 
 /** Obrażenia Obuchowe przy pudle z Przytłaczającej Siły: połowa Siły, w górę. */
 export const obrazeniaPrzytlaczajacejSily = sila => Math.ceil(Math.max(0, Number(sila) || 0) / 2);
@@ -369,7 +381,7 @@ export function okazjeAtakujacego(skrypty = [], { aktor = "", akcjaAtaku = false
 export const DOBIJAJACY_STRZAL_METRY = 10;
 
 /** Skrypty postaci spoza ataku, które dają Atak Okazyjny z karty ataku (okazjeZeSceny). */
-export const SKRYPTY_OKAZJI_ZE_SCENY = ["zawiazanieWalka", "odpowiedzStrzalem", "dobijajacyStrzal"];
+export const SKRYPTY_OKAZJI_ZE_SCENY = ["zawiazanieWalka", "odpowiedzStrzalem", "dobijajacyStrzal", "szansa", "karniak"];
 
 /**
  * Czy postać ma przeładowaną broń: któraś założona broń dystansowa jest naładowana, a broń bez Przeładowania liczy się
@@ -386,14 +398,19 @@ export const bronPrzeladowana = (bronie = []) => bronie.some(b => !(Number(b.prz
  * - Odpowiedz strzałem! (Strzelec Wyborowy, `odpowiedzStrzalem`): każdy atak przeciwnika Oznaczonego przez postać, gdy
  *   ma przeładowaną broń, także gdy atakuje ją samą; na atakującego;
  * - Dobijający strzał (Zwiadowca, `dobijajacyStrzal`): cel stoi najwyżej DOBIJAJACY_STRZAL_METRY od postaci (z mapy),
- *   postać ma przeładowaną broń i nie jest tym celem; na trafionego (trafienie sprawdza atakiOkazyjne).
+ *   postać ma przeładowaną broń i nie jest tym celem; na trafionego (trafienie sprawdza atakiOkazyjne);
+ * - Szansa (Wichrzyciel, `szansa`): atakuje sojusznik postaci (nastawienie żetonów), a cel nie jest jej sojusznikiem;
+ *   na trafionego (trafienie sprawdza atakiOkazyjne);
+ * - Karniak (Prowokator, `karniak`): na atakującym działa efekt Okrzyku postaci (`okrzykNaAtakujacym`), a atakujący nie
+ *   jest jej sojusznikiem; na atakującego, gdy chybi (sprawdza atakiOkazyjne).
  * Zasięg broni dystansowej (`zasieg`, metry; null: bez liczby) sprawdza mapa: Odpowiedz strzałem! bez przycisku, gdy
  * atakujący stoi dalej (`metryDoAtakujacego`), Dobijający, gdy trafiony stoi dalej; bez mapy przycisk jest jak dotąd.
  * Zawiązanie i Dobijający dotyczą przeciwnika: sojusznik
  * atakującego (Zawiązanie) albo trafionego (Dobijający), czyli żeton o tym samym nastawieniu, przycisku nie daje.
  * @param {{kto: string, skrypty: object[], celem?: boolean[], obokAtakujacego?: boolean|null, zaslona?: boolean,
  *   oznaczylAtakujacego?: boolean, przeladowana?: boolean, metryDoCelow?: (number|null)[],
- *   sojusznikAtakujacego?: boolean, sojusznicyCelow?: boolean[], zasieg?: number|null, metryDoAtakujacego?: number|null}[]} postacie
+ *   sojusznikAtakujacego?: boolean, sojusznicyCelow?: boolean[], zasieg?: number|null, metryDoAtakujacego?: number|null,
+ *   okrzykNaAtakujacym?: boolean}[]} postacie
  *   `celem`: czy postać to dany cel ataku; `metryDoCelow`: metry do każdego celu (null bez mapy)
  * @param {{akcjaAtaku?: boolean, ileCelow?: number}} [o]
  * @returns {{skrypt: string, zrodlo: string, kto: string}[][]}  lista dla każdego celu
@@ -409,11 +426,15 @@ export function okazjeZeSceny(postacie = [], { akcjaAtaku = false, ileCelow = 0 
     const wZasiegu = m => m === null || m === undefined || !(Number(p.zasieg) > 0) || m <= Number(p.zasieg) + 1e-6;
     const odpowiedz = p.oznaczylAtakujacego && p.przeladowana && wZasiegu(p.metryDoAtakujacego) ? znajdz(p.skrypty, "odpowiedzStrzalem") : null;
     const dobijajacy = p.przeladowana ? znajdz(p.skrypty, "dobijajacyStrzal") : null;
+    const szansa = p.sojusznikAtakujacego ? znajdz(p.skrypty, "szansa") : null;
+    const karniak = p.okrzykNaAtakujacym && !p.sojusznikAtakujacego ? znajdz(p.skrypty, "karniak") : null;
     for (let i = 0; i < ileCelow; i++) {
       dodaj(i, zawiazanie);
       // Odpowiedz strzałem! także wtedy, gdy Oznaczony atakuje tę postać.
       dodaj(i, odpowiedz);
       const m = p.metryDoCelow?.[i];
+      if (szansa && !celem(i) && !p.sojusznicyCelow?.[i]) dodaj(i, szansa);
+      dodaj(i, karniak);
       if (dobijajacy && !celem(i) && !p.sojusznicyCelow?.[i] && m !== null && m !== undefined && m <= DOBIJAJACY_STRZAL_METRY && wZasiegu(m)) dodaj(i, dobijajacy);
     }
   }
@@ -430,7 +451,7 @@ export function okazjeZeSceny(postacie = [], { akcjaAtaku = false, ileCelow = 0 
  * - Wściekły Atak: zawsze; Finta: chybienie celu z co najmniej PROG_FINTY Celowania; Mistrz Wojny, Przygotowany Atak:
  *   trafienie (okazjeAtakujacego);
  * - postacie spoza ataku (`zeSceny`, okazjeZeSceny): Zawiązanie Walką i Odpowiedz strzałem! zawsze na atakującego,
- *   Dobijający strzał po trafieniu na trafionego.
+ *   Dobijający strzał i Szansa po trafieniu na trafionego, Karniak po chybieniu na atakującego.
  * Kilka źródeł przeciw tej samej postaci dla tego samego atakującego daje jedną pozycję z nazwami po przecinku.
  * System nie sprawdza zasięgu (śledzi, nie blokuje).
  * @param {{okazyjny?: boolean, wystawienie?: string, okazjeAtakujacego?: object[]}} efekty  efekty ataku z karty
@@ -464,10 +485,17 @@ export function atakiOkazyjne(efekty = {}, okazje = [], trafienie = false, { rea
   }
   for (const o of zeSceny ?? []) {
     if (o.skrypt === "zawiazanieWalka" || o.skrypt === "odpowiedzStrzalem") dodaj("atakujacy", o.zrodlo, o.kto);
-    else if (o.skrypt === "dobijajacyStrzal" && trafienie) dodaj("cel", o.zrodlo, o.kto);
+    else if ((o.skrypt === "dobijajacyStrzal" || o.skrypt === "szansa") && trafienie) dodaj("cel", o.zrodlo, o.kto);
+    else if (o.skrypt === "karniak" && !trafienie) dodaj("atakujacy", o.zrodlo, o.kto);
   }
   return [...zrodla.values()].map(({ przeciw, kto, obok, z }) => ({ przeciw, zrodlo: [...new Set(z)].join(", "), ...(kto ? { kto } : {}), ...(obok ? { obok } : {}) }));
 }
+
+/** Kietlicz: każde Przebicie to dodatkowy bijak za tyle obrażeń, najwyżej tyle bijaków (broń ma 4, jeden trafia zwykle). */
+export const KIETLICZ = { obrazenia: 2, bijaki: 3 };
+
+/** Obrażenia dodatkowych bijaków Kietlicza za Przebicia celu (0 bez Przebić). */
+export const obrazeniaKietlicza = przebicie => KIETLICZ.obrazenia * Math.min(KIETLICZ.bijaki, Math.max(0, Math.floor(Number(przebicie) || 0)));
 
 /** Dodatkowe obrażenia Rozerwania (Harcownik): drugie trafienie z broni palnej w tego samego przeciwnika w turze. */
 export const OBRAZENIA_ROZERWANIA = 2;

@@ -116,6 +116,13 @@ export async function polozeniePoRuchu(zeton, droga) {
       });
       if (tow) await naCzat(`<p>${e(F("EL.Polozenie.kontrola", { kto: zeton.name, straznik: g.name, towarzysz: tow.name, zrodlo: kontrola.zrodlo }))}</p>`, { aktor: g });
     }
+    // Pognębienie (Oprawca): Przerażony przeciwnik rusza się w zasięgu broni białej.
+    const pognebienie = skrypt(g, "pognebienie");
+    if (pognebienie && aktor.maStan?.("przerazenie")) {
+      const z = zasiegWrecz(g);
+      if (z !== null && ruchWZasiegu(zasiegi(z)))
+        await kartaOkazji(F("EL.Polozenie.pognebienie", { kto: zeton.name, straznik: g.name, zrodlo: pognebienie.zrodlo }), g, zeton);
+    }
     // Pogoń: wyjście z zasięgu broni białej.
     const pogon = skrypt(g, "pogon");
     if (pogon) {

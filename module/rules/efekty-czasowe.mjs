@@ -52,6 +52,29 @@ export function efektyRzucajacego(efekty = [], pule = {}) {
 }
 
 /**
+ * Obrażenia efektu nakładanego z `naPoziom`: wartość razy atrybut używającego w chwili użycia (Rozerwanie: Siła).
+ * @param {{wartosc: number, naPoziom?: string}[]} obrazenia
+ * @param {Record<string, number>} pule  pule atrybutów używającego
+ */
+export const obrazeniaRzucajacego = (obrazenia = [], pule = {}) => (obrazenia ?? [])
+  .map(({ naPoziom, ...o }) => naPoziom ? { ...o, wartosc: (Number(o.wartosc) || 0) * (Number(pule[naPoziom]) || 0) } : o);
+
+/**
+ * Obrażenia efektu nakładanego zależne od celu, z jego poziomów stanów sprzed nałożenia: `zaStanCelu` mnoży wartość przez
+ * poziom stanu (Litania Świętego Ognia: Podpalenie, Krwawe Gusła: Krwawienie, które jest już sumą poziomów, najwyżej 3),
+ * a `dodatek` (premia do obrażeń zaklęć) dochodzi tylko, gdy cel ten stan ma; `gdyStanCelu` z `gdyPoziomCelu` zostawia
+ * pozycję tylko przy celu z co najmniej tyloma poziomami (Rozszarpanie wilka: 3 poziomy Krwawienia). Wynik bez tych pól.
+ * @param {object[]} obrazenia
+ * @param {Record<string, number>} poziomy  stany celu (actor.stany)
+ */
+export function obrazeniaDlaCelu(obrazenia = [], poziomy = {}) {
+  const poziom = id => Number(poziomy?.[id]) || 0;
+  return (obrazenia ?? []).filter(o => !o.gdyStanCelu || poziom(o.gdyStanCelu) >= Math.max(1, Number(o.gdyPoziomCelu) || 0))
+    .map(({ zaStanCelu, gdyStanCelu, gdyPoziomCelu, dodatek, ...o }) => zaStanCelu
+      ? { ...o, wartosc: (Number(o.wartosc) || 0) * poziom(zaStanCelu) + (poziom(zaStanCelu) > 0 ? Number(dodatek) || 0 : 0) } : o);
+}
+
+/**
  * Wartości używającego dla `naPoziom` w efekcie nakładanym (config.WARTOSCI_UZYWAJACEGO): Parowanie, Zasłona
  * i połowa Zasłony w górę, z karty w chwili użycia. Dochodzą do pul atrybutów w efektyRzucajacego.
  * @param {{parowanie?: {wartosc: number}, zaslona?: {wartosc: number}}} system  dane używającego
@@ -384,6 +407,9 @@ export function stanyPoNalozeniu(nowe = [], stare = [], definicje = {}) {
   return nowe.map(s => sumuje(s.stan) && bylo[s.stan]
     ? { ...s, poziom: Math.min(definicje[s.stan].max, s.poziom + bylo[s.stan]) } : { ...s });
 }
+
+/** Czy zmiana efektu zbiła Zdrowie z dodatniego do 0 albo niżej (koniec efektu podnoszącego Krzepę). */
+export const zdrowieSpadloDoZera = (przed, po) => Number(przed) > 0 && Number.isFinite(Number(po)) && Number(po) <= 0;
 
 /** Lista stanów efektu po ustawieniu jednego z nich na podany poziom (0 = bez tego stanu). */
 export function zmienListeStanow(stany = [], stan, poziom) {

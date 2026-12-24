@@ -10,6 +10,7 @@ czasowy:
     nazwa: Obrona
     tury: 1
     koniec: turaBiezaca
+    wymagaCelu: bezReakcjiObronnej
     efekty:
       - pula: obrona
         wartosc: 1
@@ -69,7 +70,7 @@ efekty:
 > **Obrona** (reakcja Parowania)
 > Jeśli sojusznik znajdujący się na polu sąsiadującym z tobą zostaje zaatakowany, możesz w ramach reakcji wykonać Parowanie, aby dodać wynikający z niego bonus do Obrony sojusznika. Tej reakcji możesz użyć tylko wtedy, gdy broniona postać nie wykonała reakcji obronnej.
 
-*W Foundry: zaznacz bronionego sojusznika i kliknij „Obrona” na liście reakcji. Zużywa to Reakcję, a karta w czacie ma przycisk „Nałóż”: sojusznik dostaje w oknie obrony tyle kości, ile wynosi twoje Parowanie. Premia znika z końcem bieżącej tury. Gdy żetony stoją na mapie, system ostrzega, jeśli wskazany sojusznik nie stoi obok ciebie, ale niczego nie blokuje. Tego, czy sojusznik nie wykonał już reakcji obronnej, system nie sprawdza.*
+*W Foundry: zaznacz bronionego sojusznika i kliknij „Obrona” na liście reakcji. Zużywa to Reakcję, a karta w czacie ma przycisk „Nałóż”: sojusznik dostaje w oknie obrony tyle kości, ile wynosi twoje Parowanie. Premia znika z końcem bieżącej tury. Gdy żetony stoją na mapie, system ostrzega, jeśli wskazany sojusznik nie stoi obok ciebie, ale niczego nie blokuje. Gdy wskazany sojusznik wykonał już w tej turze Unik, Parowanie albo Zasłonę (pamięć walki), system też ostrzega.*
 
 ## Poziom 2 – Zatrzymanie
 

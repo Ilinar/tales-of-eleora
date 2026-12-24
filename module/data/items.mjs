@@ -97,11 +97,17 @@ const czasowy = (typ = "") => new f.SchemaField({
     // Przy Unieruchomieniu: skąd jego Siła (config.SILA_UNIERUCHOMIENIA, „” = Siła unieruchamiającego), Siła podana
     // liczbą (`sila`, 0 = nie podano), ile Siły więcej za każde Wzmocnienie (`silaRosnie`) i czy przy celu już
     // Unieruchomionym Siła rośnie zamiast nowego poziomu stanu (`silaDodaj`: Pętanie, Poprawa Chwytu).
-    silaUnieruchomienia: tekst(), sila: liczba(0, { min: 0 }), silaRosnie: liczba(0, { min: 0 }), silaDodaj: new f.BooleanField({ initial: false })
+    silaUnieruchomienia: tekst(), sila: liczba(0, { min: 0 }), silaRosnie: liczba(0, { min: 0 }), silaDodaj: new f.BooleanField({ initial: false }),
+    // Krwawienie: podnosi poziom Krwawienia, które cel już ma (do 3), zamiast nowego; przy 3 poziomach nic (Rozszarpanie wilka).
+    podnosi: new f.BooleanField({ initial: false })
   })),
   obrazenia: new f.ArrayField(new f.SchemaField({
     typ: tekst("fizyczne"), wartosc: liczba(1, { min: 0 }),
-    rosnie: new f.BooleanField({ initial: false }), nieuniknione: new f.BooleanField({ initial: false })
+    rosnie: new f.BooleanField({ initial: false }), nieuniknione: new f.BooleanField({ initial: false }),
+    // Wartość razy atrybut używającego (`naPoziom`, Rozerwanie: Siła) albo razy poziom stanu celu (`zaStanCelu`, Litania
+    // Świętego Ognia); `gdyStanCelu` + `gdyPoziomCelu`: pozycja liczy się tylko przy celu z tyloma poziomami stanu
+    // (Rozszarpanie wilka). Poziomy sprzed nałożenia (rules/efekty-czasowe.mjs → obrazeniaDlaCelu).
+    naPoziom: tekst(), zaStanCelu: tekst(), gdyStanCelu: tekst(), gdyPoziomCelu: liczba(0, { min: 0 })
   })),
   jednorazowy: new f.StringField({ required: true, blank: true, initial: "", choices: ["", ...JEDNORAZOWE] }),
   wielokrotny: new f.BooleanField({ initial: false }), znacznik: new f.BooleanField({ initial: false }),
@@ -113,7 +119,10 @@ const czasowy = (typ = "") => new f.SchemaField({
   podnies: new f.ArrayField(new f.SchemaField({
     stan: tekst("posiadane"), poziom: liczba(1, { min: 1 }), rosnie: new f.BooleanField({ initial: false })
   })),
-  trwaDo: trwaDo(), trwaZeStanem: tekst()
+  trwaDo: trwaDo(), trwaZeStanem: tekst(),
+  // Warunek celu przy użyciu (rules/wymagania-celu.mjs): stan z config.STANY (co najmniej `wymagaPoziomu` poziomów)
+  // albo klucz z config.WYMAGANIA_CELU; wskazany cel bez niego daje ostrzeżenie (śledzi, nie blokuje).
+  wymagaCelu: tekst(), wymagaPoziomu: liczba(0, { min: 0 })
 });
 
 /** Wspólne pola ekwipunku. */
@@ -142,6 +151,8 @@ export class BronData extends foundry.abstract.TypeDataModel {
       ksztaltAtaku: tekst(), metryKsztaltu: ulamek(0),
       // Atak obszarowy (Garłacz): cele nie Unikają ani nie Parują; karta ataku o tym pisze, a Unik i Parowanie tylko ostrzegają.
       obszarowy: new f.BooleanField({ initial: false }),
+      // `skrypt`: klucz z config.SKRYPTY_ATUTOW, działa tylko przy ataku tą bronią (Srebrny Księżyc, walka/atak.mjs).
+      skrypt: tekst(),
       amunicja: liczba(0, { min: 0 }),          // 0 = broń bez amunicji
       przeladowanie: liczba(0, { min: 0 }),     // ile akcji trwa Przeładowanie (0 = broń się nie ładuje)
       naladowanie: liczba(0, { min: 0 }),       // ile akcji ładowania już wykonano (nowa broń: 0, nienaładowana)

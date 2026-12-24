@@ -822,8 +822,17 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Koncentracja i inne:** Maści z Korzenia Życia i z Wszechleka podnoszą Koncentrację, Niepojęty Majestacie ją
   zabiera. Animusz dodaje obrażenia broni i zaklęć, Lojalność daje Pancerz i Odporność co najmniej równe liczbie,
   Zemsta i Litania Pękniętej Ziemi je zerują, a ataki z Litanią Niepowstrzymanego Gniewu pomijają Pancerz i Odporność.
-  Przeklinający Wrogów podnosi stany, które cel już ma. Wszystko cofa prawy klik na „Nałożono”.
-- **Sprawdźcie szczególnie:** czat odporności przy ataku z Krwawieniem; przyciski Wyzwolenia pod testem Zwinności
+  Przeklinający Wrogów podnosi stany, które cel już ma. Wszystko cofa prawy klik na „Nałożono”, także efekt, który
+  zniknął w całości (Bazyleum po Wyzwoleniu).
+- **Gdy efekt podnoszący Krzepę się skończy** i Zdrowie spadnie do 0 albo niżej, MG dostaje szeptem przypomnienie,
+  żeby rozstrzygnął przytomność.
+- **Ataki w kształcie z efektu:** z Uderzeniem Fali ataki idą stożkiem (długość to zasięg broni), a z Litanią Świętej
+  Włóczni obejmują też postacie między atakującym a celem. Okno ataku wypisuje, kogo jeszcze nie wskazano.
+- **Wyładowanie Barda i Mnicha:** z Dźwiękiem Emocji postać obok Barda dostaje efekt z jednym Wzmocnieniem więcej,
+  a z pozycją „Radosna Ofiara” efekt Wyładowania trafia tylko na sojuszników Mnicha.
+- **Sprawdźcie szczególnie:** czat odporności przy ataku z Krwawieniem; cofnięcie Wyzwolenia z Bazyleum (efekt wraca);
+  koniec Potu Jaryły przy niskim Zdrowiu (wiadomość dla MG); okno ataku z Uderzeniem Fali i z Litanią Świętej Włóczni;
+  „Nałóż” Wyładowania Barda na postać obok i dalej; Radosną Ofiarę na zaznaczonych sojusznikach i przeciwnikach; przyciski Wyzwolenia pod testem Zwinności
   i Siłę po nieudanym; Pętanie na już Unieruchomionym; strefy Petardy Uklejcowej; Koncentrację po cofnięciu
   Niepojętego; Pancerz i Odporność na karcie z Lojalnością i Zemstą; atak z Gniewem; cofnięcie Przeklinającego.
 
@@ -1489,6 +1498,41 @@ Bez tego te punkty zadziałają po staremu.
       i stan z tą samą umiejętnością (np. Atletyka). Kreator na kroku plemienia albo stanu pyta, co wziąć zamiast
       powtórzenia: inną umiejętność tego samego atrybutu na niższym z dwóch poziomów albo PD (PD widać w budżecie jako
       „Za powtórzoną umiejętność startową”). Usunięcie plemienia albo stanu cofa ten wybór.
+
+### System sam liczy stan celu (do sprawdzenia przy stole)
+
+Zmienione wpisy trzeba dodać do postaci na nowo z kompendium.
+
+- [ ] Atak z Zaskoczenia sam zaznacza się w oknie ataku, gdy: Nagły Atak przy Ataku Okazyjnym, Rozwiązanie na
+      Unieruchomionego, Taniec Śmierci po jego użyciu w tej walce, Sowia Pułapka po Zasłonie na wroga obok,
+      Srebrny Księżyc na cel z Zasłoną.
+- [ ] Gawędziarz przy pełnym Zatruciu, Łowca i Fechmistrz po trafieniu z 3 Celowaniami: pozycja w oknie testu
+      zaznacza się sama.
+- [ ] Litania Palącego Wrogów: po użyciu test liczy +1 obrażeń za każde Podpalenie na celu.
+- [ ] Hiena, Warg, Kokon, Obrona Obrońcy: z celem (klawisz T) bez wymaganego stanu albo z Reakcją obronną w tej turze
+      system pokazuje ostrzeżenie, ale pozwala użyć.
+- [ ] Oprawca z Pognębieniem: gdy Przerażony wróg rusza się w zasięgu broni białej, w czacie jest karta Ataku Okazyjnego.
+- **Sprawdźcie szczególnie:** czy zaznaczenia nie pojawiają się, gdy warunek nie jest spełniony (zwłaszcza Sowia
+  Pułapka i Taniec Śmierci w kolejnej turze), i czy gracz może je odznaczyć.
+
+### System sam liczy wynik ataku (do sprawdzenia przy stole)
+
+Zmienione wpisy trzeba dodać do postaci na nowo z kompendium, a bestie przeciągnąć jeszcze raz.
+
+- [ ] Kikimora i Dorosła Kikimora: trafienie, które zadało choć 1 Obrażenie Fizyczne, ma na karcie ataku „Nałóż”
+      z 2 Obrażeniami Fizycznymi; Królowa Kikimor daje 2 Zatrucia. Trafienie zatrzymane przez Pancerz: bez przycisku.
+- [ ] Grzmot, Płomienny Zamach (po „Nałóż na siebie”), Święty Młot i Litania Łamacza Światów (po „Nałóż”): okno ataku
+      ma zaznaczoną pozycję ze stanem, a po trafieniu karta ma „Nałóż: stan”. Płomienny Zamach z 2 Wzmocnieniami:
+      Podpalenie poziomu 3.
+- [ ] Kietlicz: karta ataku ma przy trafionym pozycję „Dodatkowe bijaki (Kietlicz)”: 2 obrażenia za Przebicie, najwyżej 6.
+- [ ] Zabójca (poziom 4): atak, który go chybi, daje w czacie „Nałóż” z Odsłonięciem na atakującego.
+- [ ] Wichrzyciel (poziom 3): trafienie przeciwnika przez sojusznika daje przycisk Ataku Okazyjnego Wichrzyciela.
+      Prowokator (poziom 3): chybienie przeciwnika z efektem jego Okrzyku daje przycisk jego Ataku Okazyjnego.
+- [ ] Asan (poziom 6): drugie trafienie towarzysza w tego samego przeciwnika w turze daje w czacie „Nałóż: Oszołomienie”.
+- [ ] Okrzyk Tam! bez żadnego sukcesu: „Nałóż” jest na karcie.
+- [ ] Bezpośrednie Trafienie: rzut preparatem w przeciwnika, który trafi, ma „Nałóż” z 1 obrażeniem Obuchowym.
+- **Sprawdźcie szczególnie:** czy przyciski znikają, gdy Kość Heroizmu odwróci wynik, i czy Wichrzyciel ani Prowokator
+  nie dostają przycisku przy ataku swojego sojusznika na sojusznika.
 
 ## Czego jeszcze nie ma
 

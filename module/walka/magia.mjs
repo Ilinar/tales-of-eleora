@@ -313,7 +313,9 @@ async function wykonajSkutek({ wiadomosc, co, ile = null }, nadawca) {
   await message.setFlag(SYSTEM_ID, "skutekZrobiony", [...zrobione, co]);
   const wartosc = Math.max(0, Math.floor(Number(ile ?? dane.obrazenia?.wartosc) || 0));
   const { zmiany } = await aktor.zapiszZmiany(async () => {
-    if (co === "stan") return aktor.zmienStan(dane.stan.stan, dane.stan.poziom);
+    // Zmęczenie z Zerwania to koszt własny maga: odporność na stan go nie zatrzymuje. Inny stan (np. Podpalenie
+    // z nieudanego słowa) przychodzi jak z zewnątrz, więc odporność działa.
+    if (co === "stan") return aktor.zmienStan(dane.stan.stan, dane.stan.poziom, { otrzymany: dane.stan.stan !== "zmeczenie" });
     if (wartosc) await zadajObrazeniaEfektu(aktor, { obrazenia: [{ ...dane.obrazenia, wartosc }], zrodlo: L("EL.Magia.nazwa") });
   });
   await zapiszZastosowanie(message, { klucz: `skutek:${co}`, rodzaj: "skutekMagii", kto: nadawca, aktor, zmiany, dane: { co },

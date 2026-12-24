@@ -327,6 +327,17 @@ czasowy:
       - typ: obuchowe
         wartosc: 1
         rosnie: true
+  # Rak, poziom 10 – Rozerwanie: „Nałóż” zadaje nieuniknione Obrażenia Fizyczne równe Sile, ostrzeżenie przy celu bez 2 poziomów Unieruchomienia.
+  - odPoziomu: 10
+    droga: Rak
+    nazwa: Rozerwanie
+    wymagaCelu: unieruchomienie
+    wymagaPoziomu: 2
+    obrazenia:
+      - typ: fizyczne
+        wartosc: 1
+        naPoziom: sila
+        nieuniknione: true
 ---
 ## Poziom 1 – Droga Mazari
 
@@ -517,7 +528,7 @@ Zawsze gdy wykonasz Akcję Ataku, możesz poruszyć się po polach sąsiadujący
 > **Rozerwanie **(reakcja)
 > Gdy przeciwnik ma dwa poziomy Unieruchomienia, możesz użyć tej reakcji na początku swojej tury. Rozrywasz przeciwnika, zadając mu nieuniknione Obrażenia Fizyczne równe swojej Sile.
 
-*W Foundry: przycisk „Rozerwanie” na liście reakcji zużywa Reakcję i pisze w czacie. Poziomów Unieruchomienia system nie sprawdza. Obrażenia równe Sile zadaj przeciwnikowi ręcznie, bez jego testu Obrony.*
+*W Foundry: zaznacz przeciwnika (klawisz T) i kliknij „Rozerwanie” na liście reakcji. System zużyje Reakcję, a karta w czacie ma przycisk „Nałóż”: przeciwnik dostaje nieuniknione Obrażenia Fizyczne równe twojej Sile, bez testu Obrony. Gdy wskazany przeciwnik nie ma 2 poziomów Unieruchomienia, system ostrzega, ale niczego nie blokuje. Tego, czy jest początek twojej tury, system nie sprawdza.*
 
 ## Droga – Salamandra
 

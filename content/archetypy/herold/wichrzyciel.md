@@ -35,6 +35,9 @@ efekty:
     odPoziomu: 7
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 3 – Szansa: trafienie przeciwnika przez sojusznika daje na karcie ataku przycisk twojego Ataku Okazyjnego.
+  - skrypt: szansa
+    odPoziomu: 3
   # Poziom 2 – Zamęt: pierwszy ruch żetonu po Zamęcie wypisuje w czacie mijane postacie.
   - skrypt: zamet
     odPoziomu: 2
@@ -65,7 +68,7 @@ W ramach reakcji możesz wykonać Okrzyk – dotknie on każdej postaci (wskazan
 
 Gdy przeciwnik zostaje trafiony przez twojego sojusznika, prowokuje twój Atak Okazyjny.
 
-*W Foundry: gdy sojusznik trafi przeciwnika, kliknij „Atak Okazyjny” na liście reakcji. System nie sprawdza, czy sojusznik trafił.*
+*W Foundry: gdy sojusznik (żeton o tym samym nastawieniu na mapie) trafi przeciwnika atakiem z karty, karta ataku ma po obronie przy trafionym przycisk „Atak Okazyjny” z nazwą tej zdolności. Zużywa to twoją Reakcję. Czy przeciwnik stoi w twoim zasięgu, system nie sprawdza. Bez żetonów na mapie kliknij „Atak Okazyjny” na liście reakcji.*
 
 ## Poziom 4 – Zagubienie
 

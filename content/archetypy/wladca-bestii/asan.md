@@ -38,9 +38,16 @@ efekty:
     koszt: reakcja
     opis: "Zawsze gdy w jednej turze ty i twój Towarzysz traficie tego samego przeciwnika, możesz w ramach reakcji wykonać akcję Ruszaj! bądź Tratowanie."
     odPoziomu: 10
+# Efekty nakładane poziomów.
+czasowy:
+  # Poziom 6 – Z dwóch nóg: Ogłuszenie (Oszołomienie) przeciwnika trafionego drugi raz w turze.
+  - odPoziomu: 6
+    nazwa: Z dwóch nóg
+    stany:
+      - stan: oszolomienie
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
-  # Poziom 6 – Z dwóch nóg: drugie trafienie towarzysza w tego samego przeciwnika w turze, wiadomość w czacie.
+  # Poziom 6 – Z dwóch nóg: drugie trafienie towarzysza w tego samego przeciwnika w turze, wiadomość w czacie z „Nałóż”.
   - skrypt: zDwochNog
     odPoziomu: 6
 ---
@@ -81,7 +88,7 @@ Zawsze gdy używasz Sterowania, możesz wykonać Atak swoim wierzchowcem.
 
 Zawsze gdy dwa Ataki twojego Zwierzęcego Towarzysza trafią w danej turze jednego przeciwnika, zostaje on Ogłuszony.
 
-*W Foundry: gdy twój Zwierzęcy Towarzysz drugi raz w turze trafi tego samego przeciwnika, czat o tym pisze. Stan nałóż ręcznie. Zasady nie mają stanu Ogłuszenie; pytanie do autora, czy chodzi o Oszołomienie. Trafienie liczy się po kliknięciu „Zadaj obrażenia” na karcie ataku.*
+*W Foundry: gdy twój Zwierzęcy Towarzysz drugi raz w turze trafi tego samego przeciwnika, czat o tym pisze i ma przycisk „Nałóż”: przeciwnik dostaje 1 poziom Oszołomienia do końca swojej tury (Ogłuszenie z opisu system traktuje jak Oszołomienie). Zasady nie mają stanu Ogłuszenie; pytanie do autora, czy chodzi o Oszołomienie. Trafienie liczy się po kliknięciu „Zadaj obrażenia” na karcie ataku.*
 
 ## Poziom 7 – Pęd
 

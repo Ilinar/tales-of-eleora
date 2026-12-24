@@ -211,7 +211,7 @@ test("efekt nakładany na cel na poziomie archetypu i typu: z pliku do zdolnośc
   assert.throws(() => plik([{ odPoziomu: 11, stany: [{ stan: "zmeczenie" }] }]), /od 1 do 10/);
   assert.throws(() => plik([{ odPoziomu: 1, stany: [{ stan: "zmeczenie" }] }, { odPoziomu: 1, efekty: [{ pula: "atak" }] }]), /pozycja 2: poziom 1 ma już/);
   assert.throws(() => plik([{ odPoziomu: 1, coIle: 2, stany: [{ stan: "zmeczenie" }] }]), /„coIle” działa tylko/);
-  assert.throws(() => plik([{ odPoziomu: 1, efekty: [{ stan: "zmeczenie" }] }]), /pozycja 1: czasowy: efekty, pozycja 1/);
+  assert.throws(() => plik([{ odPoziomu: 1, efekty: [{ hartPrzeciwnika: "test" }] }]), /pozycja 1: czasowy: efekty, pozycja 1/);
   assert.throws(() => plik([{ odPoziomu: 3, stany: [{ stan: "zmeczenie" }] }]), /efekt na poziomie 3, ale w treści nie ma zdolności/);
 });
 

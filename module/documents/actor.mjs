@@ -5,7 +5,7 @@ import { USTAWIENIA_TWORZENIA } from "../rules/tworzenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { byloFizyczne, najnizszeZdrowie } from "../rules/rany.mjs";
 import { utworzKarteRany } from "../czat/rana.mjs";
-import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudnoscTamowania } from "../rules/krwawienie.mjs";
+import { daneKrwawienia, moznaNalozyc, obrazeniaKrwawienia, odejmijPoziom, trudnoscTamowania, podniesienieKrwawienia } from "../rules/krwawienie.mjs";
 import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-czasowe.mjs";
 import { dodajCelowanie, dodajCelowanieWielu, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
 import { celowanieJakPrecyzja, celeZamachu, wieleOznaczen, celeAkcjiCelowania } from "../rules/atuty.mjs";
@@ -305,6 +305,13 @@ export class EleoraActor extends Actor {
       const poziom = await this.#pominPierwszyStan("krwawienie", daneKrwawienia(dane).poziom);
       if (!poziom) return true;
       dane = { ...dane, poziom };
+    }
+    // `podnosi` (Rozszarpanie wilka): rośnie Krwawienie, które postać już ma; przy 3 poziomach nic się nie zmienia.
+    const podniesienie = dane.podnosi ? podniesienieKrwawienia(this.krwawienia, daneKrwawienia(dane).poziom) : null;
+    if (podniesienie?.pelne) return true;
+    if (podniesienie) {
+      await this.zmienKrwawienie(podniesienie.id, { poziom: podniesienie.poziom });
+      return true;
     }
     if (!moznaNalozyc(this.krwawienia)) {
       await naCzat(game.i18n.format("EL.Krwawienie.zaDuzo", { nazwa: foundry.utils.escapeHTML(this.name) }), { aktor: this });

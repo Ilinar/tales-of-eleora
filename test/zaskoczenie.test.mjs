@@ -144,3 +144,24 @@ test("treść: skrypty 4.10j stoją na swoich poziomach i są znane", () => {
   assert.equal(SKRYPTY_ATUTOW.lotSmierci.zaskoczenie.pamiec.po, zdarzenieUzycia("Pikuj"));
   assert.equal(SKRYPTY_ATUTOW.skrycie.zaskoczenie.pamiec.po, zdarzenieUzycia("Broń się"));
 });
+
+test("Zaskoczenie z warunku celu: Nagły Atak, Rozwiązanie, Sowia Pułapka, Srebrny Księżyc", () => {
+  const s = (skrypt, zrodlo = skrypt) => ({ skrypt, zrodlo });
+  // Nagły Atak: tylko Atak Okazyjny.
+  assert.deepEqual(zrodlaZPrzebiegu([s("naglyAtak")]), []);
+  assert.deepEqual(zrodlaZPrzebiegu([s("naglyAtak")], { okazyjny: true }).map(z => z.cele), [[true]]);
+  // Rozwiązanie: cel Unieruchomiony; bez aktora „nie wiadomo”.
+  const cele = [{ aktor: "a", stany: { unieruchomienie: 1 } }, { aktor: "b", stany: {} }, { token: "t", stany: null }];
+  assert.deepEqual(zrodlaZPrzebiegu([s("rozwiazanie")], { cele })[0].cele, [true, false, null]);
+  // Sowia Pułapka: po Zasłonie w twojej ostatniej turze i cel obok; bez pamięci walki albo mapy „nie wiadomo”.
+  const obok = [{ aktor: "a", obok: true }, { aktor: "b", obok: false }, { aktor: "c", obok: null }];
+  assert.deepEqual(zrodlaZPrzebiegu([s("sowiaPulapka")], { warunek: () => true, cele: obok })[0].cele, [true, false, null]);
+  assert.deepEqual(zrodlaZPrzebiegu([s("sowiaPulapka")], { warunek: () => false, cele: obok })[0].cele, [false, false, false]);
+  assert.deepEqual(zrodlaZPrzebiegu([s("sowiaPulapka")], { cele: obok })[0].cele, [null, false, null]);
+  assert.equal(SKRYPTY_ATUTOW.sowiaPulapka.zaskoczenie.pamiec.okres, "wlasnaTura");
+  // Srebrny Księżyc (skrypt broni): cel użył Zasłony.
+  assert.deepEqual(zrodlaZPrzebiegu([s("srebrnyKsiezyc")], { cele: [{ aktor: "a", zaslania: true }, { aktor: "b", zaslania: false }] })[0].cele, [true, false]);
+  // Taniec Śmierci: pierwszy atak po tej akcji w walce.
+  assert.equal(SKRYPTY_ATUTOW.taniecSmierci.zaskoczenie.pamiec.po, zdarzenieUzycia("Taniec Śmierci"));
+  assert.equal(pozycjaZaskoczenia(zrodlaZPrzebiegu([s("rozwiazanie", "Rozwiązanie")], { cele })).aktywne, true);
+});

@@ -10,6 +10,7 @@
  * - Działania z listy: Mignięcie (jakby Unik), Dobycie (wybór rzeczy do ręki), Postawa Sowy (wybrany typ akcji).
  * Moduł zapisuje hooki sam przy imporcie (walka/walka.mjs).
  */
+import { warunkiCelowania } from "../rules/wymagania-celu.mjs";
 import { SYSTEM_ID, WARUNKI_GDY } from "../config.mjs";
 import { zdarzenieUzycia, zPamieci } from "../rules/pamiec.mjs";
 import { polaDrogi, prowokacjaRuchu, dodajMetry, przedmiotyDobycia, limitDobycia, ruchJakoDzialanie, DZIALANIE_RUCHU } from "../rules/zdarzenia-akcji.mjs";
@@ -40,13 +41,20 @@ export function warunekPozycjiListy(aktor) {
   // Warunki spoza pamięci: z metrów w tej turze (Z główki po Szarży) i z położenia żetonu (Prowokacja: przeciwnik obok).
   // Bez żetonu na mapie warunku położenia nie ma, więc pozycja wygląda jak dotąd.
   let inne = null;
-  const pozaPamiecia = () => inne ??= { ...warunkiWlasne(aktor).spelnione, ...warunkiZMetrow(aktor) };
+  // Celowanie postaci i wskazany cel (Ruchome Cienie, Wyrok, Znak Śmierci; rules/wymagania-celu.mjs).
+  const pozaPamiecia = () => inne ??= { ...warunkiWlasne(aktor).spelnione, ...warunkiZMetrow(aktor), ...warunkiWskazanego(aktor) };
   return z => {
     const d = WARUNKI_GDY[z?.gdy];
     if (!d) return null;
     if (!d.pamiec) return z.gdy in pozaPamiecia() ? !!pozaPamiecia()[z.gdy] : null;
     return !!warunek(d.pamiec, z.koszt?.rodzaj === "darmowa" ? [zdarzenieUzycia(z.nazwa)] : []);
   };
+}
+
+/** Warunki z Celowania postaci i pierwszego wskazanego celu (klawisz T), rules/wymagania-celu.mjs → warunkiCelowania. */
+function warunkiWskazanego(aktor) {
+  const t = [...(game.user?.targets ?? [])].find(x => x.actor && x.actor.uuid !== aktor.uuid);
+  return warunkiCelowania(aktor.system.walka?.cele ?? [], t ? { stany: t.actor.stany ?? {}, reakcje: t.actor.system?.reakcje?.wartosc ?? 0 } : null);
 }
 
 /** Warunki z metrów przebytych w tej turze (`poSzarzy`, `przebyteCzteryMetry`), jak przy karcie postaci (data/actor.mjs). */

@@ -35,7 +35,7 @@ Pozycje, przy których rodzaj pracy nie jest pewny:
 - [x] Etap 1.5: jednorazowe znaczniki, powtórne „Nałóż” i Moc po zdarzeniu (B)
 - [x] Etap 1.6: zapamiętane wybory (B)
 - [x] Przegląd etapu 1
-- [ ] Etap 2.1: położenie żetonów na mapie (A)
+- [x] Etap 2.1: położenie żetonów na mapie (A)
 - [ ] Etap 2.2: stan celu i własny stan (A)
 - [ ] Etap 2.3: wynik ataku: trafienie, chybienie, zranienie (A)
 - [ ] Etap 2.4: warunki i liczniki z zapisanych już zdarzeń (A, po etapie 1)
@@ -192,10 +192,8 @@ Narzędzia są w `module/rules/polozenie.mjs` (`sasiaduja`, `metryMiedzy`, `wZas
 - [x] Alchemik/Mazari, droga Sokół, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): gdy działa mikstura, nie dodawać kary za zasłoniętego przeciwnika w oknie ataku.
 - [x] Alchemik/Mazari, droga Sokół, poziom 5 – Pikujący Sokół (`content/archetypy/alchemik/mazari.md`): sprawdzić drugi atak dystansowy w turze (`atakTura`) i cel w zasięgu broni białej, potem podsunąć „Pikujący Sokół”.
 - [x] Czarownik/Mnich, poziom 7 – Duchowe wsparcie (`content/archetypy/czarownik/mnich.md`): sprawdzić zasięg 10 m Rozładowania (`metryMiedzy`) i ostrzec przy celu dalej.
-- [ ] Czarownik/Bard, poziom 9 – Dźwięk Emocji (`content/archetypy/czarownik/bard.md`): przy „Nałóż” z Wyładowania sama zwiększyć „Ile razy” o 1 dla postaci sąsiadujących z Bardem.
-- [ ] Czarownik/Mnich, poziom 3 – Radosna Ofiara (`content/archetypy/czarownik/mnich.md`): przy „Nałóż” z Wyładowania wybrać sama tylko sojuszników spośród celów i postaci w obszarze.
-- [ ] Guślarz/Szeptun, poziom 6 – Zdradzieckie Podszepty (`content/archetypy/guslarz/szeptun.md`): liczyć Flankę i Osaczenie także od postaci pod wpływem Szeptów, które stoją obok celu.
-- [ ] Herold/Dowódca, poziom 7 – Przegrupowanie (`content/archetypy/herold/dowodca.md`): podsunąć sojuszników w zasięgu Okrzyku jako cele Przegrupowania (`metryMiedzy`).
+- [x] Czarownik/Bard, poziom 9 – Dźwięk Emocji (`content/archetypy/czarownik/bard.md`): przy „Nałóż” z Wyładowania sama zwiększyć „Ile razy” o 1 dla postaci sąsiadujących z Bardem.
+- [x] Czarownik/Mnich, poziom 3 – Radosna Ofiara (`content/archetypy/czarownik/mnich.md`): przy „Nałóż” z Wyładowania wybrać sama tylko sojuszników spośród celów i postaci w obszarze.
 - [x] Herold/Prowokator, poziom 2 – Prowokacja (`content/archetypy/herold/prowokator.md`): sprawdzić, czy Prowokator skończył ruch obok przeciwnika (`sasiaduja`), i dopiero wtedy podsunąć Prowokację.
 - [x] Herold/Wichrzyciel, poziom 2 – Zamęt (`content/archetypy/herold/wichrzyciel.md`): z drogi żetonu w tej turze wybrać postacie mijane podczas Ruchu i zaznaczyć je jako cele Zamętu.
 - [x] Kawalerzysta/Turak, poziom 8 – Pogoń (Pogoń ) (`content/archetypy/kawalerzysta/turak.md`): sprawdzić po ruchu, czy przeciwnik jest w zasięgu broni, zanim system zapyta o Atak Okazyjny.
@@ -234,7 +232,6 @@ Narzędzia są w `module/rules/polozenie.mjs` (`sasiaduja`, `metryMiedzy`, `wZas
 - [x] Atut – Szkoła Dzika (`content/atuty/szkoly-fechtunku/szkola-dzika.md`): wpisać w pozycję „Szkoła Dzika” metry przebyte w tej turze (`metryTura`).
 - [x] Atut – Szkoła Łasicy (`content/atuty/szkoly-fechtunku/szkola-lasicy.md`): na końcu tury sprawdzić, czy obok nie ma przeciwnika, i zaznaczać „Szkołę Łasicy” w oknie obrony.
 - [x] Atut – Postawa Czapli (`content/atuty/szkoly-fechtunku/postawa-czapli.md`): po Przygotowaniu włączyć przełącznik sama i wyłączać go po Ruchu albo na początku następnej tury.
-- [ ] Atut – Sprawność Bojowa: Język Ognia (`content/atuty/sprawnosc-bojowa-jezyk-ognia.md`): wyznaczyć linię strzału (`celeNaLinii`) i dać przycisk obrażeń z Więcej Prochu dla postaci na niej.
 - [x] Atut – Dotknięty Mgłą: Rogi (`content/atuty/dotkniety-mgla-rogi.md`): wpisać przebyte metry w okno ataku Rogami i dać „Nałóż: Powalenie” po 4 metrach.
 - [x] Atut – Niespodziewany wypad (`content/atuty/niespodziewany-wypad.md`): sprawdzić z przebytych metrów (co najmniej 2) warunek i zaznaczyć Zaskoczenie w oknie ataku.
 - [x] Atut – Siła Mgły (`content/atuty/sila-mgly.md`): zaznaczać „Siłę Mgły”, gdy żeton stoi w obszarze Mgły na mapie.
@@ -243,10 +240,9 @@ Narzędzia są w `module/rules/polozenie.mjs` (`sasiaduja`, `metryMiedzy`, `wZas
 - [x] Broń – Garłacz (`content/bron/garlacz.md`): zaznaczyć jako cele postacie w stożku i nie dawać im Uniku ani Parowania.
 - [x] Broń – Błyskawica (`content/bron/artefakty/blyskawica.md`): wyznaczyć postacie na linii strzału (`celeNaLinii`) i dać przycisk „Zadaj” z 4 obrażeniami.
 - [x] Przedmiot – Trofeum z Dzika (`content/przedmioty/trofeum-z-dzika.md`): sprawdzić długość Szarży z przebytych metrów i obniżyć wymóg zgodnie z trofeum.
-- [ ] Dzika magia – Uderzenie Fali (`content/dzika-magia/strach/uderzenie-fali.md`): zaznaczyć postacie w stożku jako cele ataku.
-- [ ] Arkana – Jad Bazylisza (`content/arkana/projekcje-transformacji/jad-bazylisza.md`): zaznaczyć postacie w stożku Zionięcia jako cele i pilnować jednego użycia w turze.
+- [x] Dzika magia – Uderzenie Fali (`content/dzika-magia/strach/uderzenie-fali.md`): zaznaczyć postacie w stożku jako cele ataku.
 - [x] Dzika magia – Osamotnienie (`content/dzika-magia/smutek/osamotnienie.md`): w oknie ataku nie liczyć Flanki ani Osaczenia dla postaci w obszarze Emanacji.
-- [ ] Wiara – Litania Świętej Włóczni (`content/wiara/litanie-uswiecenia/litania-swietej-wloczni.md`): wybrać sama postacie na linii Włóczni jako cele.
+- [x] Wiara – Litania Świętej Włóczni (`content/wiara/litanie-uswiecenia/litania-swietej-wloczni.md`): wybrać sama postacie na linii Włóczni jako cele.
 - [x] Bestia – Damokosz, cecha Daleki Zasięg (`content/bestiariusz/gady/damokosz.md`): ostrzec w oknie ataku, gdy cel stoi poza Dalekim Zasięgiem bestii.
 - [x] Bestia – Kolczeń Leśny, cecha Daleki Zasięg (`content/bestiariusz/gady/kolczen-lesny.md`): ostrzec w oknie ataku, gdy cel stoi poza zasięgiem z cechy Zasięg.
 - [x] Bestia – Stalownik, cecha Daleki Zasięg (`content/bestiariusz/gady/stalownik.md`): ostrzec w oknie ataku, gdy cel stoi poza zasięgiem z cechy Zasięg.
@@ -270,36 +266,35 @@ Warunki ze stanów na żetonach i znaczników Celowania. Część jest już w `W
 - [ ] Alchemik/Mazari, droga Rak, poziom 10 – Rozerwanie (Rozerwanie ) (`content/archetypy/alchemik/mazari.md`): odczytać poziom Unieruchomienia celu i dać przycisk „Zadaj” z obrażeniami równymi Sile, gdy warunek jest spełniony.
 - [ ] Alchemik/Medyk Bojowy, poziom 7 – Analiza Bitewna (`content/archetypy/alchemik/medyk-bojowy.md`): zapamiętać, u kogo jest premia Analizy Bitewnej, i odznaczać ją u Medyka, dopóki sojusznik ją ma.
 - [ ] Guślarz/Szeptun, poziom 7 – Krwawe Gusła (`content/archetypy/guslarz/szeptun.md`): po Gusłach dać przycisk „Zadaj” krwawiącym przeciwnikom (`celKrwawi`) z obrażeniami ich Krwawienia.
-- [ ] Herold/Oprawca, poziom 3 – Pognębienie (`content/archetypy/herold/oprawca.md`): podsunąć Atak Okazyjny, gdy w zasięgu broni rusza się przeciwnik ze stanem Przerażenie.
-- [ ] Łotr/Zabójca, poziom 5 – Ruchome Cienie (`content/archetypy/lotr/zabojca.md`): sprawdzić trzeci znacznik Celowania na przeciwniku (`celCelowanie`) i dopiero wtedy podsunąć „Wyjście z cienia”.
+- [x] Herold/Oprawca, poziom 3 – Pognębienie (`content/archetypy/herold/oprawca.md`): podsunąć Atak Okazyjny, gdy w zasięgu broni rusza się przeciwnik ze stanem Przerażenie.
+- [x] Łotr/Zabójca, poziom 5 – Ruchome Cienie (`content/archetypy/lotr/zabojca.md`): sprawdzić trzeci znacznik Celowania na przeciwniku (`celCelowanie`) i dopiero wtedy podsunąć „Wyjście z cienia”.
 - [ ] Mag/Biali Magowie, poziom 9 – Zaczepienie w Znaku (`content/archetypy/mag/biali-magowie.md`): sprawdzić, czy oznaczony przeciwnik ma Świetlisty Znak, zanim „Nałóż” przeniesie na niego zaklęcie.
-- [ ] Mag/Róża Cieni, poziom 2 – Potęga Manipulacji (`content/archetypy/mag/roza-cieni.md`): przy próbie wyzwolenia spod Zaklęcia Umysłu Róży podnieść sama Trudność o 2.
-- [ ] Strzelec/Łowca, poziom 7 – Płynne ładowanie (`content/archetypy/strzelec/lowca.md`): sprawdzić liczbę znaczników Celowania na trafionym i dopiero wtedy pokazać „Płynne ładowanie”.
-- [ ] Strzelec/Snajper, poziom 2 – Znak Śmierci (`content/archetypy/strzelec/snajper.md`): sprawdzić, czy przeciwnik jest Zaskoczony albo bez Reakcji, zanim pokaże „Znak Śmierci”.
+- [x] Strzelec/Łowca, poziom 7 – Płynne ładowanie (`content/archetypy/strzelec/lowca.md`): sprawdzić liczbę znaczników Celowania na trafionym i dopiero wtedy pokazać „Płynne ładowanie”.
+- [x] Strzelec/Snajper, poziom 2 – Znak Śmierci (`content/archetypy/strzelec/snajper.md`): sprawdzić, czy przeciwnik jest Zaskoczony albo bez Reakcji, zanim pokaże „Znak Śmierci”.
 - [ ] Strzelec/Strzelec Wyborowy, poziom 6 – Widzę was (`content/archetypy/strzelec/strzelec-wyborowy.md`): po Zasłonie (`zaslonaWRundzie`) zaznaczyć sąsiadujących przeciwników jako cele „Widzę was”.
 - [ ] Strzelec/Strzelec Wyborowy, poziom 9 – Wybicie z rytmu (`content/archetypy/strzelec/strzelec-wyborowy.md`): gdy trafiony jest Oznaczony, dać na karcie ataku przycisk „Nałóż” z Wybiciem z rytmu.
-- [ ] Władca Bestii/Sokolnik, poziom 6 – Wyrok (`content/archetypy/wladca-bestii/sokolnik.md`): po Przygotowaniu sprawdzić przeciwników w zasięgu z 3 znacznikami Celowania i podsunąć Atak Okazyjny.
-- [ ] Władca Bestii/Żmijołap, poziom 10 – Pożarcie (`content/archetypy/wladca-bestii/zmijolap.md`): nie zdejmować Unieruchomienia po Kleszczach, gdy Żmijołap ma Pożarcie (klasa niepewna, może 2.4).
-- [ ] Wojownik/Fechmistrz, poziom 7 – Atak i Obrona (`content/archetypy/wojownik/fechmistrz.md`): sprawdzić liczbę poziomów Celowania na trafionym i dopiero wtedy pokazać „Atak i Obrona”.
-- [ ] Wojownik/Obrońca, poziom 1 – Obrona (`content/archetypy/wojownik/obronca.md`): sprawdzić, czy broniony sojusznik nie użył już reakcji obronnej w tej rundzie (pamięć walki sojusznika).
-- [ ] Arkana – Kokon (`content/arkana/slowa-kontroli/kokon.md`): sprawdzić, czy wybrana postać ma 3 poziomy Unieruchomienia, i ostrzec, gdy nie ma.
+- [x] Władca Bestii/Sokolnik, poziom 6 – Wyrok (`content/archetypy/wladca-bestii/sokolnik.md`): po Przygotowaniu sprawdzić przeciwników w zasięgu z 3 znacznikami Celowania i podsunąć Atak Okazyjny.
+- [x] Władca Bestii/Żmijołap, poziom 10 – Pożarcie (`content/archetypy/wladca-bestii/zmijolap.md`): nie zdejmować Unieruchomienia po Kleszczach, gdy Żmijołap ma Pożarcie (klasa niepewna, może 2.4).
+- [x] Wojownik/Fechmistrz, poziom 7 – Atak i Obrona (`content/archetypy/wojownik/fechmistrz.md`): sprawdzić liczbę poziomów Celowania na trafionym i dopiero wtedy pokazać „Atak i Obrona”.
+- [x] Wojownik/Obrońca, poziom 1 – Obrona (`content/archetypy/wojownik/obronca.md`): sprawdzić, czy broniony sojusznik nie użył już reakcji obronnej w tej rundzie (pamięć walki sojusznika).
+- [x] Arkana – Kokon (`content/arkana/slowa-kontroli/kokon.md`): sprawdzić, czy wybrana postać ma 3 poziomy Unieruchomienia, i ostrzec, gdy nie ma.
 - [ ] Wiara – Prowadzący do Celu (`content/wiara/blogoslawienstwa/prowadzacy-do-celu.md`): liczyć znaczniki Celowania z darmowego Celowania i pilnować limitu z Wzmocnień.
 - [ ] Wiara – Litania Świętego Ognia (`content/wiara/litanie-klatwy/litania-swietego-ognia.md`): dać przycisk „Zadaj” dotkniętym z obrażeniami równymi ich poziomowi Podpalenia.
-- [ ] Wiara – Litania Palącego Wrogów (`content/wiara/litanie-uswiecenia/litania-palacego-wrogow.md`): w oknie ataku dotkniętego doliczyć obrażenia równe poziomowi Podpalenia celu.
-- [ ] Bestia – Hiena, cecha Rozszarpanie (`content/bestiariusz/psowate/hiena.md`): wpisać w „Nałóż” poziom Krwawienia z opisu i sprawdzić warunek Rozszarpania na stanie celu.
-- [ ] Bestia – Warg, cecha Rozszarpanie (`content/bestiariusz/psowate/warg.md`): wpisać w „Nałóż” poziom Krwawienia z opisu i sprawdzić warunek Rozszarpania na stanie celu.
+- [x] Wiara – Litania Palącego Wrogów (`content/wiara/litanie-uswiecenia/litania-palacego-wrogow.md`): w oknie ataku dotkniętego doliczyć obrażenia równe poziomowi Podpalenia celu.
+- [x] Bestia – Hiena, cecha Rozszarpanie (`content/bestiariusz/psowate/hiena.md`): wpisać w „Nałóż” poziom Krwawienia z opisu i sprawdzić warunek Rozszarpania na stanie celu.
+- [x] Bestia – Warg, cecha Rozszarpanie (`content/bestiariusz/psowate/warg.md`): wpisać w „Nałóż” poziom Krwawienia z opisu i sprawdzić warunek Rozszarpania na stanie celu.
 - [ ] Bestia – Wilk Alfa, cecha Rozszarpanie (`content/bestiariusz/psowate/wilk-alfa.md`): przy ponownym Rozszarpaniu podnosić poziom Krwawienia celu (do 3) zamiast nakładać poziom 1.
 - [ ] Bestia – Wilk, cecha Rozszarpanie (`content/bestiariusz/wilk.md`): przy ponownym Rozszarpaniu podnosić poziom Krwawienia celu (do 3) zamiast nakładać poziom 1.
 - [ ] Bestia – Strzyga, cecha Trzecie Oko (`content/bestiariusz/ptaki/strzyga.md`): gdy atakujący nie ma Celowania na Strzydze, dać mu przycisk testu Hartu i odjąć Akcję przy porażce.
 - [ ] Przedmiot – Trofeum z Rysia (`content/przedmioty/trofeum-z-rysia.md`): liczyć znaczniki z Trofeum na początku walki i ukryć przycisk po trzecim.
-- [ ] Broń – Srebrny Księżyc (`content/bron/artefakty/srebrny-ksiezyc.md`): gdy cel się Zasłania (`zaslona` celu), zaznaczyć w oknie ataku obronę jak Zaskoczonego.
+- [x] Broń – Srebrny Księżyc (`content/bron/artefakty/srebrny-ksiezyc.md`): gdy cel się Zasłania (`zaslona` celu), zaznaczyć w oknie ataku obronę jak Zaskoczonego.
 - [ ] Atut – Bezpieczny Splot (`content/atuty/bezpieczny-splot.md`): sprawdzić, czy wybrana postać jest oplatana, zanim „Nałóż” doda jej premię.
 - [ ] Atut – Pomocne Przeczucie (`content/atuty/pomocne-przeczucie.md`): sprawdzić, czy sojusznik jest oplatany, zanim „Nałóż” doda mu kości.
-- [ ] Atut – Gawędziarz (`content/atuty/gawedziarz.md`): zaznaczać „Gawędziarza” w teście Blefu, gdy postać ma pełny poziom Zatrucia.
-- [ ] Atut – Nagły Atak (`content/atuty/szkoly-fechtunku/nagly-atak.md`): zaznaczyć Zaskoczenie w oknie Ataku Okazyjnego z tej techniki, bez nakładania stanu na żeton (klasa niepewna, może 2.4).
-- [ ] Atut – Rozwiązanie (`content/atuty/szkoly-fechtunku/rozwiazanie.md`): zaznaczyć Zaskoczenie w oknie ataku na Unieruchomionego przeciwnika (`celUnieruchomiony`).
-- [ ] Atut – Sowia Pułapka (`content/atuty/szkoly-fechtunku/sowia-pulapka.md`): zaznaczyć Zaskoczenie w oknie ataku, gdy warunek techniki jest spełniony (klasa niepewna, może 2.4).
-- [ ] Atut – Taniec Śmierci (`content/atuty/szkoly-fechtunku/taniec-smierci.md`): po „Tańcu Śmierci” zaznaczyć Zaskoczenie w oknie następnego ataku (klasa niepewna, może 2.4).
+- [x] Atut – Gawędziarz (`content/atuty/gawedziarz.md`): zaznaczać „Gawędziarza” w teście Blefu, gdy postać ma pełny poziom Zatrucia.
+- [x] Atut – Nagły Atak (`content/atuty/szkoly-fechtunku/nagly-atak.md`): zaznaczyć Zaskoczenie w oknie Ataku Okazyjnego z tej techniki, bez nakładania stanu na żeton (klasa niepewna, może 2.4).
+- [x] Atut – Rozwiązanie (`content/atuty/szkoly-fechtunku/rozwiazanie.md`): zaznaczyć Zaskoczenie w oknie ataku na Unieruchomionego przeciwnika (`celUnieruchomiony`).
+- [x] Atut – Sowia Pułapka (`content/atuty/szkoly-fechtunku/sowia-pulapka.md`): zaznaczyć Zaskoczenie w oknie ataku, gdy warunek techniki jest spełniony (klasa niepewna, może 2.4).
+- [x] Atut – Taniec Śmierci (`content/atuty/szkoly-fechtunku/taniec-smierci.md`): po „Tańcu Śmierci” zaznaczyć Zaskoczenie w oknie następnego ataku (klasa niepewna, może 2.4).
 #### 2.3 Wynik ataku: trafienie, chybienie, zranienie (A)
 
 Karta ataku zna wynik. Na niej system ma dać przycisk „Nałóż” albo „Zadaj” albo podsunąć reakcję.
@@ -307,36 +302,34 @@ Karta ataku zna wynik. Na niej system ma dać przycisk „Nałóż” albo „Za
 - [ ] Alchemik/Mazari, droga Żaba, poziom 7 – Żabie Wycofanie (`content/archetypy/alchemik/mazari.md`): gdy atak na Mazari po Żabim Skoku dotarł do obrony, pokazać na karcie ataku przycisk „Oplucie”.
 - [ ] Guślarz/Charakternik, poziom 1 – Przeklęty Dotyk (Przeklęty Dotyk ) (`content/archetypy/guslarz/charakternik.md`): na karcie ataku Przeklętego Dotyku dać przycisk „Nałóż” z efektem wybranego Wezwania i Wzmocnieniami z Przebić.
 - [ ] Herold/Oprawca, poziom 1 – Wyzwanie (`content/archetypy/herold/oprawca.md`): pokazać „Wyzwanie” na karcie ataku po trafieniu, zamiast zostawiać je na liście reakcji.
-- [ ] Herold/Prowokator, poziom 3 – Karniak (`content/archetypy/herold/prowokator.md`): gdy przeciwnik pod wpływem Okrzyku Prowokatora chybi, pokazać na karcie jego ataku przycisk Ataku Okazyjnego.
+- [x] Herold/Prowokator, poziom 3 – Karniak (`content/archetypy/herold/prowokator.md`): gdy przeciwnik pod wpływem Okrzyku Prowokatora chybi, pokazać na karcie jego ataku przycisk Ataku Okazyjnego.
 - [ ] Herold/Prowokator, poziom 10 – Drwina (`content/archetypy/herold/prowokator.md`): gdy atak na Prowokatora chybi, pokazać na karcie przycisk „Drwina”.
-- [ ] Herold/Wichrzyciel, poziom 3 – Szansa (`content/archetypy/herold/wichrzyciel.md`): gdy sojusznik trafi przeciwnika, pokazać na karcie jego ataku przycisk Ataku Okazyjnego Wichrzyciela.
+- [x] Herold/Wichrzyciel, poziom 3 – Szansa (`content/archetypy/herold/wichrzyciel.md`): gdy sojusznik trafi przeciwnika, pokazać na karcie jego ataku przycisk Ataku Okazyjnego Wichrzyciela.
 - [ ] Kapłan/Kapelan, poziom 5 – Nałożenie Dłoni (`content/archetypy/kaplan/kapelan.md`): wpisać „Ile razy” z sukcesów testu Magii (podzielonych przez 3) i liczyć Nałożenie Dłoni jako Inkantację dla Koncentracji.
 - [ ] Łotr/Rzezimieszek, poziom 3 – Okazja (`content/archetypy/lotr/rzezimieszek.md`): sprawdzić warunek Okazji na karcie ataku i pokazać tam przycisk Ataku Okazyjnego.
-- [ ] Łotr/Zabójca, poziom 4 – Wyczucie Momentu (`content/archetypy/lotr/zabojca.md`): gdy atak na Zabójcę chybi, dać na karcie ataku przycisk „Nałóż: Odsłonięcie” na atakującego.
+- [x] Łotr/Zabójca, poziom 4 – Wyczucie Momentu (`content/archetypy/lotr/zabojca.md`): gdy atak na Zabójcę chybi, dać na karcie ataku przycisk „Nałóż: Odsłonięcie” na atakującego.
 - [ ] Mag/Brązowi Magowie, poziom 9 – Powrót do zdrowia (`content/archetypy/mag/brazowi-magowie.md`): po Zamknięciu zliczyć Przebicia z karty testu i dać przycisk leczenia o tę liczbę.
-- [ ] Władca Bestii/Asan, poziom 1 – Tratowanie (`content/archetypy/wladca-bestii/asan.md`): przy Tratowaniu rzucić testy Obrony przeciwników i dać przycisk „Zadaj” z Przebiciami.
-- [ ] Władca Bestii/Asan, poziom 6 – Z dwóch nóg (`content/archetypy/wladca-bestii/asan.md`): przy drugim trafieniu tego samego przeciwnika w turze dać przycisk „Nałóż” ze stanem (czat już to wykrywa).
-- [ ] Władca Bestii/Asan, poziom 9 – Rozgniatanie (`content/archetypy/wladca-bestii/asan.md`): po trafieniu z Rozgniatania dać na karcie przycisk „Nałóż: Powalenie”.
+- [x] Władca Bestii/Asan, poziom 6 – Z dwóch nóg (`content/archetypy/wladca-bestii/asan.md`): przy drugim trafieniu tego samego przeciwnika w turze dać przycisk „Nałóż” ze stanem (czat już to wykrywa).
 - [ ] Władca Bestii/Pan Kotów, poziom 8 – Przygotowane Natarcie (`content/archetypy/wladca-bestii/pan-kotow.md`): sprawdzić, czy towarzysz trafił przeciwnika, zanim pokaże przycisk „Natarcie”.
 - [ ] Władca Bestii/Psubrat, poziom 5 – Rozszarpanie (`content/archetypy/wladca-bestii/psubrat.md`): po trafieniu z Rozszarpania dać na karcie przycisk „Nałóż: Krwawienie”.
 - [ ] Władca Bestii/Treser, poziom 4 – Okazja (Okazja!) (`content/archetypy/wladca-bestii/treser.md`): sprawdzić warunek „Okazji!” z wyniku ataku i podsunąć przycisk.
 - [ ] Władca Bestii/Żmijołap, poziom 5 – Duszenie / Ugryzienie (Ugryzienie) (`content/archetypy/wladca-bestii/zmijolap.md`): na karcie Duszenia i Ugryzienia dać przycisk „Zadaj” z obrażeniami.
-- [ ] Bestia – Kikimora, cecha Trucizna Kikimory (`content/bestiariusz/robactwo/kikimora.md`): gdy atak zranił cel, dać na karcie przycisk „Zadaj” z 2 Obrażeniami Fizycznymi.
-- [ ] Bestia – Dorosła Kikimora, cecha Trucizna Kikimory (`content/bestiariusz/robactwo/dorosla-kikimora.md`): gdy atak zranił cel, dać na karcie przycisk „Zadaj” z 2 Obrażeniami Fizycznymi.
-- [ ] Bestia – Królowa Kikimor, cecha Trucizna Kikimory (`content/bestiariusz/robactwo/krolowa-kikimor.md`): gdy atak zranił cel, dać na karcie przycisk „Nałóż” z 2 Zatruciami.
-- [ ] Dzika magia – Płomienny Zamach (`content/dzika-magia/gniew/plomienny-zamach.md`): po trafieniu Atakiem Okazyjnym z tym efektem dać przycisk „Nałóż: Podpalenie” z poziomem z Wzmocnień.
-- [ ] Dzika magia – Grzmot (`content/dzika-magia/smutek/grzmot.md`): gdy Atak Okazyjny z tym efektem zada co najmniej 5 obrażeń Ogłuszających, dać przycisk „Nałóż: Oszołomienie”.
-- [ ] Wiara – Święty Młot (`content/wiara/blogoslawienstwa/swiety-mlot.md`): gdy trafienie z tym efektem zada co najmniej 4 obrażenia, dać przycisk „Nałóż: Oszołomienie”.
-- [ ] Wiara – Litania Łamacza Światów (`content/wiara/litanie-uswiecenia/litania-lamacza-swiatow.md`): do końca rundy dawać na karcie trafienia dotkniętych przycisk „Nałóż: Powalenie”.
+- [x] Bestia – Kikimora, cecha Trucizna Kikimory (`content/bestiariusz/robactwo/kikimora.md`): gdy atak zranił cel, dać na karcie przycisk „Zadaj” z 2 Obrażeniami Fizycznymi.
+- [x] Bestia – Dorosła Kikimora, cecha Trucizna Kikimory (`content/bestiariusz/robactwo/dorosla-kikimora.md`): gdy atak zranił cel, dać na karcie przycisk „Zadaj” z 2 Obrażeniami Fizycznymi.
+- [x] Bestia – Królowa Kikimor, cecha Trucizna Kikimory (`content/bestiariusz/robactwo/krolowa-kikimor.md`): gdy atak zranił cel, dać na karcie przycisk „Nałóż” z 2 Zatruciami.
+- [x] Dzika magia – Płomienny Zamach (`content/dzika-magia/gniew/plomienny-zamach.md`): po trafieniu Atakiem Okazyjnym z tym efektem dać przycisk „Nałóż: Podpalenie” z poziomem z Wzmocnień.
+- [x] Dzika magia – Grzmot (`content/dzika-magia/smutek/grzmot.md`): gdy Atak Okazyjny z tym efektem zada co najmniej 5 obrażeń Ogłuszających, dać przycisk „Nałóż: Oszołomienie”.
+- [x] Wiara – Święty Młot (`content/wiara/blogoslawienstwa/swiety-mlot.md`): gdy trafienie z tym efektem zada co najmniej 4 obrażenia, dać przycisk „Nałóż: Oszołomienie”.
+- [x] Wiara – Litania Łamacza Światów (`content/wiara/litanie-uswiecenia/litania-lamacza-swiatow.md`): do końca rundy dawać na karcie trafienia dotkniętych przycisk „Nałóż: Powalenie”.
 - [ ] Wiara – Litania Nieuniknionego Ognia (`content/wiara/litanie-uswiecenia/litania-nieuniknionego-ognia.md`): po nietrafionym ataku dotkniętego dać przycisk „Nałóż: Podpalenie” do następnej rundy.
 - [ ] Wiara – Litania Walki z Olbrzymami (`content/wiara/litanie-uswiecenia/litania-walki-z-olbrzymami.md`): po chybionym ataku na dotkniętego pokazać na karcie przycisk jego darmowego Ataku Okazyjnego.
 - [ ] Wiara – Litania Nieudolnych (`content/wiara/litanie-klatwy/litania-nieudolnych.md`): po nietrafionym ataku dotkniętego pokazać na karcie przycisk Ataku Okazyjnego dla jego przeciwnika.
 - [ ] Wiara – Litania Wypalonej Ziemi (`content/wiara/litanie-klatwy/litania-wypalonej-ziemi.md`): po trafieniu dotkniętego Obrażeniami Fizycznymi dać przycisk „Nałóż” z punktami Zatrucia.
-- [ ] Broń – Kietlicz (`content/bron/artefakty/kietlicz.md`): doliczać sama 2 obrażenia za każde Przebicie przy ataku Kietliczem.
+- [x] Broń – Kietlicz (`content/bron/artefakty/kietlicz.md`): doliczać sama 2 obrażenia za każde Przebicie przy ataku Kietliczem.
 - [ ] Broń – Kopia (`content/bron/kopia.md`): po trafieniu kopią rzucić k6 i przy 1 albo 2 oznaczyć kopię jako złamaną.
 - [ ] Kawalerzysta/Elear, poziom 2 – Kopiejnik (`content/archetypy/kawalerzysta/elear.md`): po ataku kopią rzucić k6 i przy 1 albo 2 oznaczyć kopię jako złamaną.
-- [ ] Okrzyk – Tam! (`content/okrzyki/tam.md`): pozwolić „Nałóż” także przy zerze sukcesów, skoro zasady nie każą tu rzucać.
-- [ ] Atut – Bezpośrednie Trafienie (`content/atuty/bezposrednie-trafienie.md`): gdy preparat trafi cel, w który celowano, dać przycisk „Zadaj” z 1 obrażeniem Ogłuszającym.
+- [x] Okrzyk – Tam! (`content/okrzyki/tam.md`): pozwolić „Nałóż” także przy zerze sukcesów, skoro zasady nie każą tu rzucać.
+- [x] Atut – Bezpośrednie Trafienie (`content/atuty/bezposrednie-trafienie.md`): gdy preparat trafi cel, w który celowano, dać przycisk „Zadaj” z 1 obrażeniem Ogłuszającym.
 #### 2.4 Warunki i liczniki z zapisanych już zdarzeń (A)
 
 Pamięć walki już te zdarzenia zapisuje (`atak`, `przygotowanie`, `zaslona`, `uzycie:ruch`, `okrzyk`, `akcja:<nazwa>`), a brakuje tylko warunku w `WARUNKI_GDY` albo licznika w `LICZNIKI_ZDARZEN` i podpięcia go do zdolności.
@@ -653,11 +646,11 @@ Główna droga działa, a gracz zaznacza pozycję sam tylko w innej sytuacji.
 
 Cień: Ostrze Pyłu (5), Mazari: droga Czapla, Przyczajona Czapla (7), Minstrel: Przygotowanie Pieśni (7), Oprawca: Wyzywająca Postawa (7), Prowokator: Przygotowana Prowokacja (7), Archetyp Herold: Doniosły Głos (1), Turak: Wojna Podjazdowa (2), Turak: Błyskawiczne Natarcie (5), Rzezimieszek: Podstępny Atak (1), Rzezimieszek: Osaczenie (8), Rzezimieszek: Dziura w całym (10), Zabójca: Wybrana Ofiara (1), Zabójca: Głębokie Rany (6), Zabójca: Niewyczuwalna obecność (10), Archetyp Łotr: Cios w Plecy (1), Archetyp Łotr: Zaskakujący Atak (7), Archetyp Łotr: Cios znikąd (10), Snajper: Niespodziewany Strzał (10), Zwiadowca: Strzały z bliska (8), Archetyp Strzelec: Nogi za pas (4), Pan Kotów: Kocia Flanka (7), Psubrat: Osaczenie (7), Sokolnik: Lot śmierci (8), Treser: Odsłonienie (7), Żmijołap: Skrycie (4), Żmijołap: Wężowa Flanka (7), Archetyp Władca Bestii: Zwierzęca Flanka (7), Archetyp Władca Bestii: Wyostrzone Zmysły (8), Gwardzista: Druga linia (1), Gwardzista: Przyjęcie (4).
 
-### Gracz przesuwa żeton albo obszar (102)
+### Gracz przesuwa żeton albo obszar (104)
 
 Ruch, zamiana miejsc, odepchnięcie, Wymuszony Ruch. System nie przesuwa żetonów sam.
 
-Archetypy i typy (59): Cień: Niosący Pył (4) (system nie przesuwa obszaru Pyłu razem z żetonem), Cień: Zniknąć w Pyle (6), Mazari: droga Baran, Tatuaż (1), Mazari: droga Baran, Barania Szarża (3), Mazari: droga Motyl, Lot motyla (5), Mazari: droga Rak, Krok w Bok (7), Mazari: droga Tygrys, Krwawy Skok (5), Mazari: droga Żaba, Żabi Skok (5), Bard: Taniec Barda (7), Charakternik: Przeklęty Krok (2), Lirnik: Taniec Śmierci (3), Lirnik: Rozerwanie (7), Archetyp Guślarz: Guślarski Taniec (5), Chorąży: Do Sztandaru! (2), Dowódca: Natarcie (2), Dowódca: Odwrót (6), Oprawca: Raban (2), Oprawca: Pogoń (8), Wichrzyciel: Zawsze w Ruchu (9), Archetyp Herold: Przybycie (2), Kapelan: Przynoszący Słowo (2), Archetyp Kapłan: Niosący Światło (4), Elear: Niepowstrzymana Szarża (5), Elear: Wyparowanie (6), Harcownik: Ucieczka (6), Zabójca: Wyjście z cienia (2), Zawadiaka: Zamiana (1), Zawadiaka: Wymuszenie (2), Zawadiaka: Zawadiacki Przygotowanie (8), Zbir: Przepychanie (6), Archetyp Łotr: Przemykanie (2), Fioletowi Magowie: Inkantacja w Ruchu (2), Granatowi Magowie: Pchnięcie (4), Róża Cieni: Jak Cień (4), Wolni Magowie: Własna Droga (1), Zieloni Magowie: Jeździec Konarów (4), Snajper: Zmiana Pozycji (4), Stalomiot: Pozycjonowanie (3), Strzelec Wyborowy: Odrzucenie (4), Strzelec Wyborowy: Odrzucający Strzał (8), Zwiadowca: Przemieszczenie (7), Asan: Na grzbiet (4), Asan: Przygotowany Bieg (8), Mistrz Stada: Rozmieszczenie (2), Pan Kotów: Koci Skok (1), Pan Kotów: Odskok (2), Pan Kotów: Zespół (3), Psubrat: Podmiana (2), Psubrat: Goń! (3), Psubrat: Krwawa Pogoń (9), Sokolnik: Pikowanie (3), Sokolnik: Kleszcze z nieba (10), Berserker: Rozpęd (6), Gwardzista: Odepchnięcie (6), Gwardzista: Bezpieczny Dystans (7), Obrońca: Ruchoma twierdza (4), Zbrojny: Metoda (2), Zieloni Magowie: Drzewna Tarcza (5).
+Archetypy i typy (61): Cień: Niosący Pył (4) (system nie przesuwa obszaru Pyłu razem z żetonem), Cień: Zniknąć w Pyle (6), Mazari: droga Baran, Tatuaż (1), Mazari: droga Baran, Barania Szarża (3), Mazari: droga Motyl, Lot motyla (5), Mazari: droga Rak, Krok w Bok (7), Mazari: droga Tygrys, Krwawy Skok (5), Mazari: droga Żaba, Żabi Skok (5), Bard: Taniec Barda (7), Charakternik: Przeklęty Krok (2), Lirnik: Taniec Śmierci (3), Lirnik: Rozerwanie (7), Archetyp Guślarz: Guślarski Taniec (5), Chorąży: Do Sztandaru! (2), Dowódca: Natarcie (2), Dowódca: Odwrót (6), Oprawca: Raban (2), Oprawca: Pogoń (8), Wichrzyciel: Zawsze w Ruchu (9), Archetyp Herold: Przybycie (2), Kapelan: Przynoszący Słowo (2), Archetyp Kapłan: Niosący Światło (4), Elear: Niepowstrzymana Szarża (5), Elear: Wyparowanie (6), Harcownik: Ucieczka (6), Zabójca: Wyjście z cienia (2), Zawadiaka: Zamiana (1), Zawadiaka: Wymuszenie (2), Zawadiaka: Zawadiacki Przygotowanie (8), Zbir: Przepychanie (6), Archetyp Łotr: Przemykanie (2), Fioletowi Magowie: Inkantacja w Ruchu (2), Granatowi Magowie: Pchnięcie (4), Róża Cieni: Jak Cień (4), Wolni Magowie: Własna Droga (1), Zieloni Magowie: Jeździec Konarów (4), Snajper: Zmiana Pozycji (4), Stalomiot: Pozycjonowanie (3), Strzelec Wyborowy: Odrzucenie (4), Strzelec Wyborowy: Odrzucający Strzał (8), Zwiadowca: Przemieszczenie (7), Asan: Tratowanie (1) (przejście żetonu po polach przeciwników z testem Obrony każdego; karty ataku nie ma, więc nie ma gdzie dać przycisku), Asan: Rozgniatanie (9) (skutek Tratowania), Asan: Na grzbiet (4), Asan: Przygotowany Bieg (8), Mistrz Stada: Rozmieszczenie (2), Pan Kotów: Koci Skok (1), Pan Kotów: Odskok (2), Pan Kotów: Zespół (3), Psubrat: Podmiana (2), Psubrat: Goń! (3), Psubrat: Krwawa Pogoń (9), Sokolnik: Pikowanie (3), Sokolnik: Kleszcze z nieba (10), Berserker: Rozpęd (6), Gwardzista: Odepchnięcie (6), Gwardzista: Bezpieczny Dystans (7), Obrońca: Ruchoma twierdza (4), Zbrojny: Metoda (2), Zieloni Magowie: Drzewna Tarcza (5).
 
 Arkana (18): Kontrola, Przeniesienie, Skrzydła Kruka, Powietrze; Konary: Kolczasty Wzrost, Kolec, Konar, Las, Pień, Przyciśnięcie, Rozgałęzienie, Smagnięcie, Trzaśnięcie, Walec, Walnięcie, Żywe Drzewa; iluzje, które gracz stawia na mapie: Tłum, Postać.
 
@@ -711,9 +704,9 @@ Pyły, przy których strona nie mówi, czy działają na postać, która wejdzie
 
 Pył Alastrowy, Pył z Bielunia, Pył Pieprzowy, Pył z Dusiołka, Pył z Parzenicy, Pył z Sennika, Pył z Szałwii Wieszczej, Uśmiech Mory.
 
-### Poprawka ręczna i rzadkie przypadki (10)
+### Poprawka ręczna i rzadkie przypadki (15)
 
-Mazari: droga Motyl, Efekt Motyla (10) (drugie działanie Pyłu na tę samą postać: system nie powtarza efektu, który już na niej jest, a Pyły nie mają listy skutków do powtórzenia), Jady bestii Czad (Jad Czada), Turiańska Śmieszka (Jad Śmieszki) i Złocień Królewski (Jad Złocienia) (trafienie cechą bestii nie zostawia na ofierze efektu, który karta na początku tury mogłaby znaleźć), Mazari: droga Sokół, Skrzydła (10) (różne bronie w jednym teście), Róża Cieni: Dotyk Róży (3) (wynik Ataku Wręcz z Alokacji), Sokolnik: Oślepienie (5) (Przebicia jako obrażenia), Szeptun: Szepty (1) (przypadłość opisana jako zasada), Wiara: Boska Opatrzności, Wiara: Mocy Promieniejąca.
+Mazari: droga Motyl, Efekt Motyla (10) (drugie działanie Pyłu na tę samą postać: system nie powtarza efektu, który już na niej jest, a Pyły nie mają listy skutków do powtórzenia), Jady bestii Czad (Jad Czada), Turiańska Śmieszka (Jad Śmieszki) i Złocień Królewski (Jad Złocienia) (trafienie cechą bestii nie zostawia na ofierze efektu, który karta na początku tury mogłaby znaleźć), Mazari: droga Sokół, Skrzydła (10) (różne bronie w jednym teście), Róża Cieni: Dotyk Róży (3) (wynik Ataku Wręcz z Alokacji), Sokolnik: Oślepienie (5) (Przebicia jako obrażenia), Szeptun: Szepty (1) (przypadłość opisana jako zasada), Wiara: Boska Opatrzności, Wiara: Mocy Promieniejąca, Róża Cieni: Potęga Manipulacji (2) (system nie prowadzi testu wyzwolenia spod Zaklęć Umysłu), Sprawność Bojowa: Język Ognia (system nie liczy obrażeń z reakcji broni Więcej Prochu), Szeptun: Zdradzieckie Podszepty (6) (system nie zapisuje, kto jest pod wpływem Guseł w tej turze), Dowódca: Przegrupowanie (7) (system nie wie, który przeciwnik właśnie stracił przytomność obok Dowódcy), Arkana: Jad Bazylisza (Zionięcie dochodzi do Ataku Wręcz raz na turę, a stożek rośnie z sukcesami tego ataku).
 
 ### Gracz dodaje albo zakłada rzeczy na karcie (8)
 
@@ -735,9 +728,9 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 1.4 Tatuaże Mazari i trucizny | 13 | 13 |
 | 1.5 Znaczniki, powtórne „Nałóż”, Moc | 22 | 22 |
 | 1.6 Zapamiętane wybory | 6 | 6 |
-| 2.1 Położenie żetonów | 77 | 69 |
-| 2.2 Stan celu i własny stan | 33 | 0 |
-| 2.3 Wynik ataku | 33 | 0 |
+| 2.1 Położenie żetonów | 73 | 73 |
+| 2.2 Stan celu i własny stan | 32 | 18 |
+| 2.3 Wynik ataku | 31 | 14 |
 | 2.4 Zapisane zdarzenia | 45 | 0 |
 | 2.5 Ekwipunek, karta, pierwsza tura | 42 | 0 |
 | 2.6 Limity rozwoju | 25 | 25 |
@@ -750,5 +743,5 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 4.4 Siła Unieruchomienia | 11 | 11 |
 | 4.5 Koncentracja | 3 | 3 |
 | 4.6 Inne efekty | 9 | 9 |
-| **Razem do zrobienia (A, B, D, E)** | **482** | **320** |
-| Zostaje opisem (C) | 311 | |
+| **Razem do zrobienia (A, B, D, E)** | **475** | **356** |
+| Zostaje opisem (C) | 318 | |

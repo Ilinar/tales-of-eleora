@@ -190,6 +190,13 @@ export const zPamieci = (pamiec, klucz) => pamiec?.ostatnie?.[klucz];
 const norm = s => String(s ?? "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
 
 /** Zdarzenie użycia pozycji z listy akcji o tej nazwie (Ruch, Sterowanie, Rozbicie, Miraż): „uzycie:ruch”. */
+/**
+ * Trafienie przeciwnika, na którym atakujący miał przed atakiem co najmniej tyle Celowania (Płynne ładowanie, Atak
+ * i Obrona; walka/pamiec.mjs → poTrafieniu, warunek `poTrafieniuZCelowaniem`).
+ */
+export const PROG_TRAFIENIA_Z_CELOWANIEM = 3;
+export const ZDARZENIE_TRAFIENIA_Z_CELOWANIEM = "trafienie:celowanie3";
+
 export const zdarzenieUzycia = nazwa => `uzycie:${norm(nazwa)}`;
 
 /** Zdarzenie Okrzyku o tej nazwie (różne Okrzyki w turze, Zaplatanie Melodii): „okrzyk:do ataku!”. */

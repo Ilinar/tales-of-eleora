@@ -43,7 +43,7 @@ skrypty:
 
 Po użyciu akcji Ofiarowania możesz zdecydować, by twoje Wyładowanie dotyczyło tylko sojuszników.
 
-*W Foundry: system tego nie liczy. Przed kliknięciem „Nałóż” na karcie Wyładowania zaznacz tylko sojuszników, także gdy kładziesz obszar na mapie.*
+*W Foundry: po Ofiarowaniu zaznacz w oknie Wyładowania pozycję „Radosna Ofiara”. Wtedy „Nałóż” z karty Wyładowania (także z obszaru na mapie i przy samoczynnym nakładaniu) trafia tylko na ciebie i na postacie, których żeton ma to samo nastawienie co twój. Przeciwników i postacie bez żetonu system pominie. System nie sprawdza, czy Ofiarowanie było przed tym Wyładowaniem.*
 
 ## Poziom 4 – Oczyszczenie
 

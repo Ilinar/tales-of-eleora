@@ -936,7 +936,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static async #krwawienieDodaj() {
-    return this.document.nalozKrwawienie();
+    return this.document.nalozKrwawienie({ reczny: true });
   }
 
   /** Plus i minus przy poziomie albo czasie jednego Krwawienia (data-pole: poziom albo tury). */

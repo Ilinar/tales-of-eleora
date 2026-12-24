@@ -56,7 +56,7 @@ Poznajesz trzy kolejne Pieśni Barda.
 
 Gdy Wyzwalasz Emanację, sąsiadujące z tobą postacie są traktowane tak, jakby użyto na nich Emanacji z dodatkowym Wzmocnieniem.
 
-*W Foundry: system tego nie liczy. Na karcie Wyładowania nałóż efekt na sąsiadujące postacie osobno: zaznacz je, zwiększ pole „Ile razy” o 1 i kliknij „Nałóż”.*
+*W Foundry: przy „Nałóż” z karty Wyładowania postać, której żeton stoi obok twojego, dostaje efekt z jednym Wzmocnieniem więcej (system dolicza je sam do pola „Ile razy”). Bez mapy albo gdy żeton nie stoi obok, liczy się zwykła liczba Wzmocnień: popraw ją w polu „Ile razy” sam.*
 
 ## Poziom 10 – Mistrzostwo Pieśni
 

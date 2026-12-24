@@ -101,6 +101,13 @@ export const ZDEJMOWANIE = {
 export const STANY_POZYTYWNE = ["inspiracja"];
 
 /**
+ * Stany, których wybór negatywnej Przypadłości (`zdejmij: negatywny`) i podniesienie posiadanych (`podnies: posiadane`)
+ * nie biorą: Przypadłości pomocne, Szał (postać zwykle wybiera go sama i daje premię) oraz Flankowanie i Osaczenie
+ * (wynikają z ustawienia na mapie). Odporność „negatywne” liczy tylko STANY_POZYTYWNE.
+ */
+export const STANY_POZA_NEGATYWNYMI = [...STANY_POZYTYWNE, "szal", "flankowanie", "osaczenie"];
+
+/**
  * Jak długo trwa efekt nakładany oprócz tur (pole `trwaDo`; rules/efekty-rodzaje.mjs → trwanieEfektu): `zaklecie` do
  * końca zaklęcia tego, kto użył (zerwanie, Zamknięcie, Doksologia), `walka` do końca walki. Gdy w chwili „Nałóż”
  * zaklęcie albo walka nie trwa, efekt liczy zwykłe tury.
@@ -729,6 +736,8 @@ export const ZDOLNOSCI_EMOCJI = {
   oczyszczenie: "Oczyszczenie",
   kontrolowanyWybuch: "Kontrolowany Wybuch",
   dzikaEmanacja: "Dzika Emanacja",
+  // Mnich 3: pozycja okna Wyładowania „tylko sojusznicy” (walka/emocje.mjs, walka/efekty-czasowe.mjs → naloz).
+  radosnaOfiara: "Radosna Ofiara",
   limitRozladowania: { "Upust Emocji": 4, "Potężne Rozładowanie": 6 }
 };
 /** Podfolder content/dzika-magia z Pieśniami Barda (typ `piesn`) i nazwa jego folderu w kompendium „dzika-magia”. */
@@ -743,7 +752,9 @@ export const ZDOLNOSCI_BARDA = {
   muzykaDuszy: "Muzyka Duszy",
   glos: "Pieśniarz",
   ciagloscPiesni: "Ciągłość Pieśni",
-  mistrzostwoPiesni: "Mistrzostwo Pieśni"
+  mistrzostwoPiesni: "Mistrzostwo Pieśni",
+  // Bard 9: postacie obok Barda dostają z Wyładowania jedno Wzmocnienie więcej (walka/efekty-czasowe.mjs → przeliczDlaCelu).
+  dzwiekEmocji: "Dźwięk Emocji"
 };
 
 /**
@@ -859,6 +870,10 @@ export const EFEKTY_ATUTOW = {
   // Obrażenia zaklęć z przycisku „Nałóż” większe o `wartosc` (Animusz): dochodzą do pierwszej pozycji obrażeń zaklęcia
   // postaci, która ma efekt (walka/efekty-czasowe.mjs → daneNakladania).
   obrazeniaZaklec: { cele: ["wszystkie"] },
+  // Ataki postaci w kształcie (walka/atak.mjs → ksztaltAtaku): `stozek` o długości `wartosc` metrów (0: zasięg broni,
+  // Uderzenie Fali) albo `linia`: wszystkie postacie między atakującym a celem (Litania Świętej Włóczni). Okno ataku
+  // wypisuje, kto jeszcze stoi w kształcie, i nie ogranicza liczby celów.
+  atakWKsztalcie: { cele: ["stozek", "linia"] },
   // Trudność testu niższa o `wartosc` (rules/atuty.mjs → wierszeTrudnosciZAtutow): cel to umiejętność (Cyrulik: medycyna)
   // albo `test` (każdy test); `okrzyk`: wzmocnienie okrzyku („za każde N sukcesów”) wymaga o tyle sukcesów mniej,
   // najmniej 1 (Silny Krzyk); `magia`: Trudność w oknie zaklęcia (Uświęcony; ujemna `wartosc` podnosi Trudność).
@@ -1079,6 +1094,16 @@ export const WARUNKI_GDY = {
   // Postać skończyła swoją ostatnią turę bez przeciwnika na sąsiednim polu (zapis MG na końcu tury, walka/polozenie-tury.mjs;
   // Szkoła Łasicy). Trwa do początku jej następnej tury.
   koniecTuryBezPrzeciwnika: { etykieta: "EL.Atut.gdy.koniecTuryBezPrzeciwnika", postac: true },
+  // Celowanie postaci i wskazany cel (walka/zdarzenia-akcji.mjs → warunekPozycjiListy, rules/wymagania-celu.mjs): tylko
+  // pozycje listy akcji, w walce. Masz na którymś przeciwniku 3 znaczniki Celowania (Ruchome Cienie, Wyrok); wskazany cel
+  // jest Zaskoczony, Rozproszony albo bez Reakcji (Znak Śmierci).
+  przeciwnikZTrzemaCelowaniami: { etykieta: "EL.Atut.gdy.przeciwnikZTrzemaCelowaniami", postac: true },
+  wskazanyZaskoczonyLubBezReakcji: { etykieta: "EL.Atut.gdy.wskazanyZaskoczonyLubBezReakcji", postac: true },
+  // Zatrucie postaci sięga maksimum (walka/testy.mjs → wierszeTestu, rules/rany.mjs → pelneZatrucie; Gawędziarz).
+  pelneZatrucie: { etykieta: "EL.Atut.gdy.pelneZatrucie", postac: true },
+  // Trafienie przeciwnika z co najmniej 3 Celowania sprzed ataku w tej turze (zdarzenie „trafienie:celowanie3”, walka/pamiec.mjs;
+  // Płynne ładowanie, Atak i Obrona). Pozycja „darmowa” zużywa warunek: raz po każdym takim trafieniu.
+  poTrafieniuZCelowaniem: { etykieta: "EL.Atut.gdy.poTrafieniuZCelowaniem", pamiec: { po: "trafienie:celowanie3", okres: "tura" } },
   // Dwa ataki dystansowe w tej turze (zdarzenie „atak:dystans”, walka/atak.mjs; Pikujący Sokół).
   dwaAtakiDystansowe: { etykieta: "EL.Atut.gdy.dwaAtakiDystansowe", pamiec: { po: "atak:dystans", okres: "tura", min: 2 } },
   // Przygotowanie w twojej ostatniej turze i od niego bez Ruchu (akcja Ruchu albo przesunięty żeton; Postawa Czapli).
@@ -1131,7 +1156,17 @@ export const LICZNIKI_ZDARZEN = {
   // obrony z karty ataku na atakującym. `okrzyk`: inne postacie na scenie z twoim Okrzykiem o tej nazwie.
   twojeOkrzykiNaCelu: { etykieta: "EL.Atut.liczniki.twojeOkrzykiNaCelu", okno: true, cel: true },
   sojusznicyZOkrzykiemDoAtaku: { etykieta: "EL.Atut.liczniki.sojusznicyZOkrzykiemDoAtaku", okno: true, okrzyk: "Do Ataku" },
-  sojusznicyZOkrzykiemDoObrony: { etykieta: "EL.Atut.liczniki.sojusznicyZOkrzykiemDoObrony", okno: true, okrzyk: "Do Obrony" }
+  sojusznicyZOkrzykiemDoObrony: { etykieta: "EL.Atut.liczniki.sojusznicyZOkrzykiemDoObrony", okno: true, okrzyk: "Do Obrony" },
+  // Poziom Podpalenia pierwszego celu ataku (walka/atak.mjs; Litania Palącego Wrogów). Tylko okno ataku.
+  podpalenieCelu: { etykieta: "EL.Atut.liczniki.podpalenieCelu", okno: true, cel: true }
+};
+
+/**
+ * Warunki celu spoza stanów dla pola `czasowy.wymagaCelu` (rules/wymagania-celu.mjs): ostrzeżenie przy użyciu, gdy
+ * wskazany cel go nie spełnia. `bezReakcjiObronnej`: cel nie wykonał w tej turze Uniku, Parowania ani Zasłony (Obrona).
+ */
+export const WYMAGANIA_CELU = {
+  bezReakcjiObronnej: { etykieta: "EL.WymaganiaCelu.bezReakcjiObronnej" }
 };
 
 /** Okresy pamięci zdarzeń: tura, runda, ostatnia własna tura postaci (trwa w cudzych turach) i cała walka. */
@@ -1176,6 +1211,10 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   (Specjalizacja w Broni: Krótka);
  * - `poUdanymParowaniu`: po Parowaniu, po którym atak chybił, czat pokazuje przycisk „Nałóż” z efektem nakładanym
  *   atutu (pole `czasowy`) na atakującego (Wybicie);
+ * - `poChybieniu`: to samo po każdej obronie, po której atak chybił postać (Wyczucie Momentu);
+ * - `nalozPoZranieniu`: efekt nakładany cechy (pole `czasowy`) na karcie każdego ataku postaci, przycisk „Nałóż” na
+ *   trafionego, gdy trafienie zadało co najmniej 1 Obrażenie Fizyczne (Trucizna Kikimory);
+ * - `nalozPoTrafieniuPreparatem`: to samo przy rzucie preparatem, który trafił cel (Bezpośrednie Trafienie);
  * - `rozpruwanie`: po drugim trafieniu tego samego przeciwnika w jednej turze przeciwnik dostaje Krwawienie
  *   (poziom 1 na 3 tury); liczą się obrażenia zadane z karty ataku (walka/pamiec.mjs);
  * - `tysiacCiec`: atak z akcji tego atutu: +Intuicja do puli, obrażenia broni 0, +1 obrażenie za każde wcześniejsze
@@ -1247,6 +1286,10 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   jej Ataku Okazyjnego na atakującego (Obrońca);
  * - `odpowiedzStrzalem`: atak przeciwnika Oznaczonego przez postać z przeładowaną bronią daje przycisk jej Ataku
  *   Okazyjnego na atakującego (Strzelec Wyborowy);
+ * - `szansa`: sojusznik postaci trafia przeciwnika, a karta ataku ma przy trafionym przycisk jej Ataku Okazyjnego (Wichrzyciel);
+ * - `karniak`: przeciwnik z efektem Okrzyku postaci chybia, a karta ataku ma przycisk jej Ataku Okazyjnego na niego
+ *   (Prowokator);
+ * - `kietlicz` (broń): każde Przebicie celu to dodatkowy bijak za 2 obrażenia (najwyżej 3), osobna pozycja bez Pancerza;
  * - `dobijajacyStrzal`: trafienie przeciwnika do 10 m od postaci z przeładowaną bronią, przez kogoś innego, daje przycisk
  *   jej Ataku Okazyjnego na trafionego (Zwiadowca). Te trzy szukają postaci na żetonach bieżącej sceny.
  *   Przyciski pojawiają się po obronie, a zasięgu system nie sprawdza (rules/skrypty.mjs → atakiOkazyjne).
@@ -1358,6 +1401,9 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
 export const SKRYPTY_ATUTOW = {
   karaBroniKrotkiej: { etykieta: "EL.Atut.skrypty.karaBroniKrotkiej" },
   poUdanymParowaniu: { etykieta: "EL.Atut.skrypty.poUdanymParowaniu" },
+  poChybieniu: { etykieta: "EL.Atut.skrypty.poChybieniu" },
+  nalozPoZranieniu: { etykieta: "EL.Atut.skrypty.nalozPoZranieniu" },
+  nalozPoTrafieniuPreparatem: { etykieta: "EL.Atut.skrypty.nalozPoTrafieniuPreparatem" },
   rozpruwanie: { etykieta: "EL.Atut.skrypty.rozpruwanie" },
   tysiacCiec: { etykieta: "EL.Atut.skrypty.tysiacCiec" },
   przytlaczajacaSila: { etykieta: "EL.Atut.skrypty.przytlaczajacaSila" },
@@ -1405,6 +1451,9 @@ export const SKRYPTY_ATUTOW = {
   zawiazanieWalka: { etykieta: "EL.Atut.skrypty.zawiazanieWalka" },
   odpowiedzStrzalem: { etykieta: "EL.Atut.skrypty.odpowiedzStrzalem" },
   dobijajacyStrzal: { etykieta: "EL.Atut.skrypty.dobijajacyStrzal" },
+  szansa: { etykieta: "EL.Atut.skrypty.szansa" },
+  karniak: { etykieta: "EL.Atut.skrypty.karniak" },
+  kietlicz: { etykieta: "EL.Atut.skrypty.kietlicz" },
   ciosWPlecy: { etykieta: "EL.Atut.skrypty.ciosWPlecy" },
   przyczajonaCzapla: { etykieta: "EL.Atut.skrypty.przyczajonaCzapla" },
   dziuraWCalym: { etykieta: "EL.Atut.skrypty.dziuraWCalym" },
@@ -1434,6 +1483,9 @@ export const SKRYPTY_ATUTOW = {
   znienacka: { etykieta: "EL.Atut.skrypty.znienacka" },
   // Pogoń (Turak): przeciwnik, który wychodzi z zasięgu broni białej postaci, daje kartę z przypomnieniem o Pogoni.
   pogon: { etykieta: "EL.Atut.skrypty.pogon" },
+  // Pognębienie (Oprawca): Przerażony przeciwnik rusza się w zasięgu twojej broni białej, karta z Atakiem Okazyjnym
+  // (walka/polozenie-ruchu.mjs).
+  pognebienie: { etykieta: "EL.Atut.skrypty.pognebienie" },
   // Zamęt (Wichrzyciel): pierwszy ruch po reakcji Zamęt wypisuje w czacie postacie mijane po drodze.
   zamet: { etykieta: "EL.Atut.skrypty.zamet", pamiec: true },
   // Smycz (Róża Cieni): początek tury obok postaci pod twoim Zaklęciem Umysłu zapisuje Przygotowanie w pamięci walki.
@@ -1504,6 +1556,13 @@ export const SKRYPTY_ATUTOW = {
     zaskoczenie: { pamiec: { po: "uzycie:błyskawiczne natarcie", okres: "walka", przed: ["atak"] } } },
   lotSmierci: { etykieta: "EL.Atut.skrypty.lotSmierci", towarzysz: true, zaskoczenie: { pamiec: { po: "uzycie:pikuj", okres: "walka", przed: ["atak"] } } },
   skrycie: { etykieta: "EL.Atut.skrypty.skrycie", towarzysz: true, zaskoczenie: { pamiec: { po: "uzycie:broń się", okres: "tura", przed: ["atak"] } } },
+  // Warunki celu (rules/zaskoczenie.mjs): `okazyjny`: tylko Atak Okazyjny, `stanCelu`: cel ma ten stan, `obok`: cel stoi
+  // obok (z mapy), `celZaslona`: cel użył Zasłony (skrypt broni, pole `skrypt` broni: tylko atak tą bronią).
+  naglyAtak: { etykieta: "EL.Atut.skrypty.naglyAtak", zaskoczenie: { okazyjny: true } },
+  rozwiazanie: { etykieta: "EL.Atut.skrypty.rozwiazanie", zaskoczenie: { stanCelu: "unieruchomienie" } },
+  taniecSmierci: { etykieta: "EL.Atut.skrypty.taniecSmierci", pamiec: true, zaskoczenie: { pamiec: { po: "uzycie:taniec śmierci", okres: "walka", przed: ["atak"] } } },
+  sowiaPulapka: { etykieta: "EL.Atut.skrypty.sowiaPulapka", pamiec: true, zaskoczenie: { obok: true, pamiec: { po: "zaslona", okres: "wlasnaTura" } } },
+  srebrnyKsiezyc: { etykieta: "EL.Atut.skrypty.srebrnyKsiezyc", zaskoczenie: { celZaslona: true } },
   morderczeStrzaly: { etykieta: "EL.Atut.skrypty.morderczeStrzaly" },
   // „Jesteś traktowany tak, jakbyś wykonał Przygotowanie” (rules/pamiec.mjs → przygotowaniaZeSkryptow): pamięć dostaje
   // Przygotowanie bez zmiany Akcji i Reakcji, gdy zaszło `zdarzenie` (`nr`: tylko to które w `okres`; `jesli`: tylko gdy
@@ -1601,6 +1660,9 @@ export const SKRYPTY_ATUTOW = {
   // Wibrujące Echo dodaje temu Wezwaniu 1 Wzmocnienie.
   echo: { etykieta: "EL.Atut.skrypty.echo", pamiec: true },
   wibrujaceEcho: { etykieta: "EL.Atut.skrypty.wibrujaceEcho" },
+  // Krwawe Gusła (Szeptun): karta Guseł ma też przycisk „Nałóż” z efektem nakładanym tej zdolności (obrażenia od
+  // Krwawienia celu, walka/zdolnosci.mjs).
+  krwaweGusla: { etykieta: "EL.Atut.skrypty.krwaweGusla" },
   // Święty Ferwor (Paladyn): po drugim Wezwaniu w turze czat ma przycisk Ataku Okazyjnego.
   swietyFerwor: { etykieta: "EL.Atut.skrypty.swietyFerwor", pamiec: true },
   // Siła Pływu (Błękitne Czarodziejki): cel trafiony drugą Projekcją w turze dostaje kartę z „Nałóż: Powalenie”.

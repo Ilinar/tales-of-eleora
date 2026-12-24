@@ -60,6 +60,8 @@ test("zdejmowanie wybranej Przypadłości: ile wyborów i z których stanów", (
   assert.deepEqual(wyborStanow([{ stan: "negatywny", poziom: 1 }], stany), { ile: 1, dostepne: ["oszolomienie", "krwawienie"] });
   assert.deepEqual(wyborStanow([{ stan: "wybrany", poziom: 2 }], stany).dostepne, ["inspiracja", "oszolomienie", "krwawienie"]);
   assert.deepEqual(wyborStanow([{ stan: "zmeczenie" }], stany), { ile: 0, dostepne: [] });
+  // Szał, Flankowanie i Osaczenie nie są do wyboru negatywnej Przypadłości.
+  assert.deepEqual(wyborStanow([{ stan: "negatywny" }], { szal: 1, flankowanie: 1, osaczenie: 1, powalenie: 1 }).dostepne, ["powalenie"]);
   const plan = planZdejmowania([{ stan: "negatywny", poziom: 1 }], stany, ["oszolomienie", "krwawienie"]);
   assert.deepEqual(plan.stany, { oszolomienie: 0 }, "najwyżej tyle, ile wyborów");
 });
@@ -253,16 +255,99 @@ test("obrażenia zaklęć z premią, utrata Koncentracji i ramki Wyzwolenia", as
   assert.notEqual(udany.klucz, porazka.klucz);
 });
 
-test("cofanie utraty Koncentracji: zapis różnicy koncentracjaMod i powrót bez dolnej granicy 0", () => {
+test("cofanie utraty Koncentracji: wartość sprzed kliknięcia, tylko gdy nikt jej od tego czasu nie zmienił", () => {
   const przed = { koncentracjaMod: -2 }, po = { koncentracjaMod: -5 };
   const zapis = zapisZmian(przed, po);
-  assert.equal(zapis.koncentracja, -3);
+  assert.deepEqual(zapis.koncentracja, { przed: -2, po: -5 });
   assert.equal(odwrocenie(zapis, po).koncentracjaMod, -2);
+  // Drugie cofnięcie (albo cofnięcie po zmianie z innego źródła) nie oddaje drugi raz.
+  assert.equal("koncentracjaMod" in odwrocenie(zapis, { koncentracjaMod: -2 }), false);
   assert.equal("koncentracjaMod" in odwrocenie(zapisZmian(przed, przed), przed), false);
+  // Zapis sprzed tej zmiany (sama różnica) nadal się cofa.
+  assert.equal(odwrocenie({ koncentracja: -3 }, po).koncentracjaMod, -2);
+});
+
+test("cofanie zdjęcia: efekt usunięty w całości wraca, choć nie ma innych zdjętych stanów", () => {
+  const bazyleum = { _id: "b1", name: "Bazyleum", system: { stany: [{ stan: "unieruchomienie", poziom: 1, sila: 4 }] } };
+  const przed = { efekty: { b1: bazyleum } }, po = { efekty: {} };
+  const zapis = zapisZmian(przed, po, { zdjecie: true });
+  assert.ok(zapis.zdjete);
+  const o = odwrocenie(zapis, po);
+  assert.deepEqual(o.przywrocEfekty.map(e => e._id), ["b1"]);
+  assert.deepEqual(opisCofniecia(o, po, zapis).przywroconeEfekty, ["Bazyleum"]);
+  // Bez zdejmowania (efekt minął sam) nic nie wraca.
+  assert.deepEqual(odwrocenie(zapisZmian(przed, po), po).przywrocEfekty, []);
+});
+
+test("cofanie zdjęcia: efekt odzyskuje tylko to, co zmieniło to kliknięcie", () => {
+  const ef = stany => ({ _id: "e1", name: "Pęd", system: { stany } });
+  const przed = { efekty: { e1: ef([{ stan: "unieruchomienie", poziom: 1, sila: 5 }, { stan: "oslabienie", poziom: 2 }]) } };
+  const po = { efekty: { e1: ef([{ stan: "unieruchomienie", poziom: 1, sila: 2 }, { stan: "oslabienie", poziom: 2 }]) } };
+  const zapis = zapisZmian(przed, po, { zdjecie: true });
+  // Po kliknięciu ktoś zdjął Osłabienie i dodał Siłę z innego źródła: zostaje, wraca tylko 3 Siły.
+  const teraz = { efekty: { e1: ef([{ stan: "unieruchomienie", poziom: 1, sila: 3 }]) } };
+  assert.deepEqual(odwrocenie(zapis, teraz).zmienEfekty, [{ id: "e1", stany: [{ stan: "unieruchomienie", poziom: 1, sila: 6 }] }]);
+  // Siła dodana kliknięciem (silaDodaj) cofa się o tyle, ile dodano.
+  const dodana = zapisZmian(po, przed, { zdjecie: true });
+  assert.deepEqual(odwrocenie(dodana, teraz).zmienEfekty[0].stany, [{ stan: "unieruchomienie", poziom: 1, sila: 0 }]);
 });
 
 test("koniec Unieruchomienia: Siła zapisana w stanie ma pierwszeństwo przed źródłem", async () => {
   const { koniecStanu } = await import("../module/rules/koniec-stanu.mjs");
   assert.deepEqual(koniecStanu("unieruchomienie", { sila: 4, silaUnieruchomienia: "przebicia", przebicie: 2 }).sila, { skad: "liczba", wartosc: 4 });
   assert.deepEqual(koniecStanu("unieruchomienie", { sila: 0, silaUnieruchomienia: "przebicia", przebicie: 2 }).sila, { skad: "przebicia", wartosc: 2 });
+});
+
+test("Siła dodana do Unieruchomienia trafia do nowego wpisu, więc nie znika z krótszym źródłem", async () => {
+  const { dodanieSily, silaUnieruchomienia } = await import("../module/rules/efekty-rodzaje.mjs");
+  const nic = [{ stan: "unieruchomienie", poziom: 1, sila: 3, silaDodaj: true }];
+  const d = dodanieSily(nic, 4);
+  assert.deepEqual([d.przed, d.po], [4, 7]);
+  assert.equal(d.stan, nic[0]);
+  // Bazyleum (Siła 4, 3 tury) minęło: zostaje wpis Nici z całą Siłą.
+  assert.equal(silaUnieruchomienia([{ system: { stany: [{ stan: "unieruchomienie", poziom: 1, sila: d.po }] } }]), 7);
+  assert.equal(dodanieSily(nic, 0), null);
+  assert.equal(dodanieSily([{ stan: "unieruchomienie", poziom: 1, sila: 3 }], 4), null);
+});
+
+test("trwanie do końca zaklęcia: liczy się tylko zaklęcie, z którego jest efekt", async () => {
+  const { trwaToZaklecie } = await import("../module/rules/efekty-rodzaje.mjs");
+  const ink = { forma: "arkana", zrodlo: "F1", kroki: [{ przedmiot: "S1", wiadomosc: "M1" }] };
+  assert.equal(trwaToZaklecie(ink, { wiadomosc: "M1", klucz: "Actor.A.Item.X" }), true);
+  assert.equal(trwaToZaklecie(ink, { wiadomosc: "M9", klucz: "Actor.A.Item.S1" }), true);
+  assert.equal(trwaToZaklecie(ink, { wiadomosc: "M9", klucz: "Actor.A.Item.F1" }), true);
+  assert.equal(trwaToZaklecie(ink, { wiadomosc: "M9", klucz: "Actor.A.Item.Inne" }), false, "inne trwające zaklęcie");
+  assert.equal(trwaToZaklecie({ forma: "", kroki: [{ wiadomosc: "M1" }] }, { wiadomosc: "M1" }), false, "nic nie trwa");
+  assert.equal(trwaToZaklecie(null, { wiadomosc: "M1" }), false);
+});
+
+test("atak bez Pancerza i Odporności (Litania Niepowstrzymanego Gniewu) także na linii strzału", async () => {
+  const { wynikCelu } = await import("../module/czat/karty.mjs");
+  const przed = { nazwa: "P", linia: "przestrzal", obrona: { sukcesy: 0, pancerz: 5, odpornosc: 3 } };
+  const karta = bezOchrony => ({ atak: { bron: { obrazenia: 6, typ: "fizyczne", penetracja: 0, rodzaje: ["dystansowa"] },
+    efekty: { linia: { przestrzal: "NP", bazowe: 2 }, ...(bezOchrony ? { bezOchrony: true } : {}) }, cele: [{ nazwa: "G", obrona: null }, przed] } });
+  assert.equal(wynikCelu(karta(false), przed, { sukcesy: 1 }).obrazenia[0].wynik, 0, "Pancerz 5 zatrzymuje 2");
+  assert.equal(wynikCelu(karta(true), przed, { sukcesy: 1 }).obrazenia[0].wynik, 2);
+});
+
+test("Pancerz co najmniej: naPoziom w atucie mnoży przez pulę atrybutu postaci", async () => {
+  const { statystykiCoNajmniej } = await import("../module/rules/efekty-rodzaje.mjs");
+  const ef = [e("statystykaCoNajmniej", "pancerz", 1, { naPoziom: "krzepa" }), e("statystykaCoNajmniej", "odpornosc", 2)];
+  assert.deepEqual(statystykiCoNajmniej(ef, { krzepa: 3 }), { pancerz: 3, odpornosc: 2 });
+  assert.deepEqual(statystykiCoNajmniej(ef), { pancerz: 0, odpornosc: 2 });
+});
+
+test("Wyładowanie: Dźwięk Emocji daje Wzmocnienie sąsiadom, Radosna Ofiara przepuszcza tylko sojuszników", async () => {
+  const { premiaSasiadow, trafiaCelWyladowania } = await import("../module/rules/efekty-rodzaje.mjs");
+  const bard = { wzmocnienieSasiadow: "Dźwięk Emocji" };
+  assert.equal(premiaSasiadow(bard, true), 1);
+  assert.equal(premiaSasiadow(bard, false), 0);
+  assert.equal(premiaSasiadow(bard, null), 0, "bez mapy");
+  assert.equal(premiaSasiadow({}, true), 0);
+  const mnich = { tylkoSojusznicy: true };
+  assert.equal(trafiaCelWyladowania(mnich, "sojusznik"), true);
+  assert.equal(trafiaCelWyladowania(mnich, "przeciwnik"), false);
+  assert.equal(trafiaCelWyladowania(mnich, ""), false, "bez nastawienia żetonów");
+  assert.equal(trafiaCelWyladowania(mnich, "", true), true, "na siebie");
+  assert.equal(trafiaCelWyladowania({}, "przeciwnik"), true);
 });

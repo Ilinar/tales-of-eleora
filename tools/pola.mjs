@@ -12,7 +12,7 @@ import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY, maCzasowy } from "../module/
 import { JEDNORAZOWE, JEDNORAZOWE_BEZ_EFEKTOW } from "../module/rules/znaczniki.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
-  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
+  RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, WYMAGANIA_CELU, TRYBY_POCZATKU,
   SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, ZASOBY, CELE_OBRONY_PULI, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
   LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY,
@@ -41,6 +41,8 @@ export const POLA = {
     ksztaltAtaku: { typ: "wybor", opcje: ["stozek", "linia"], pusty: true }, metryKsztaltu: liczba,
     // „obszarowy: true”: atak obszarowy (Garłacz), cele bez Uniku i Parowania (karta ataku ostrzega).
     obszarowy: { typ: "tak/nie" },
+    // `skrypt`: klucz z SKRYPTY_ATUTOW, działa tylko przy ataku tą bronią (Srebrny Księżyc: `srebrnyKsiezyc`).
+    skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true },
     reakcje: tekst, cena: tekst, ciezar: liczba, improwizowana: { typ: "tak/nie" }, naturalna: { typ: "tak/nie" },
     // „laknienie: true”: Łaknienie Krwi (Krwiopijca, walka/znaczniki.mjs): premia na broni rośnie z trafieniami.
     laknienie: { typ: "tak/nie" },
@@ -322,7 +324,7 @@ function sprawdzEfekty(lista, def = {}) {
       throw new Error(`${gdzie}: „reakcja” nie działa w plemieniu. Opisz reakcję w treści ramką „> **Nazwa** (reakcja)”, a sama trafi na listę akcji`);
     }
     if (rodzaj === "komenda" && def.plemie) throw new Error(`${gdzie}: „komenda” nie działa w plemieniu (Komendy mają Władca Bestii i atuty)`);
-    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "komenda", "inkantacja", "okno"].includes(rodzaj)) {
+    if (def.nakladany && ["celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "komenda", "inkantacja", "okno"].includes(rodzaj)) {
       throw new Error(`${gdzie}: „${rodzaj}” nie działa w efekcie nakładanym na cel (pole „czasowy”), tylko u tego, kto ma atut`);
     }
     const cele = EFEKTY_ATUTOW[rodzaj].cele;
@@ -682,23 +684,25 @@ function sprawdzWybuch(wartosc) {
   return w;
 }
 
-const POLA_CZASOWEGO = ["nazwa", "tury", "koniec", "coIle", "efekty", "stany", "obrazenia", "jednorazowy", "wielokrotny", "znacznik", "zdejmij", "podnies", "trwaDo", "trwaZeStanem"];
+const POLA_CZASOWEGO = ["nazwa", "tury", "koniec", "coIle", "efekty", "stany", "obrazenia", "jednorazowy", "wielokrotny", "znacznik", "zdejmij", "podnies", "trwaDo", "trwaZeStanem", "wymagaCelu", "wymagaPoziomu"];
 const POLA_PODNIES = ["stan", "poziom", "rosnie"];
 const POLA_ZDEJMIJ = ["stan", "poziom", "rosnie"];
-const POLA_STANU = ["stan", "poziom", "tury", "rosnie", "silaUnieruchomienia", "sila", "silaRosnie", "silaDodaj"];
+const POLA_STANU = ["stan", "poziom", "tury", "rosnie", "silaUnieruchomienia", "sila", "silaRosnie", "silaDodaj", "podnosi"];
 
 /** Skąd Siła Unieruchomienia (config.SILA_UNIERUCHOMIENIA): pole tylko przy stanie Unieruchomienie. */
 function silaUnieruchomienia(gdzie, stan, wartosc) {
   if (stan !== "unieruchomienie") throw new Error(`${gdzie}: „silaUnieruchomienia” działa tylko przy stanie unieruchomienie`);
   return sprawdzPole(`${gdzie}: silaUnieruchomienia`, { typ: "wybor", opcje: SILA_UNIERUCHOMIENIA }, wartosc);
 }
-const POLA_OBRAZEN = ["typ", "wartosc", "rosnie", "nieuniknione"];
+const POLA_OBRAZEN = ["typ", "wartosc", "rosnie", "nieuniknione", "naPoziom", "zaStanCelu", "gdyStanCelu", "gdyPoziomCelu"];
 
 /**
  * Efekt nakładany na cel (pole „czasowy”): nazwa, liczba tur (0 = do usunięcia ręcznie), efekty jak w atucie i stany.
  * Efekt albo stan z „rosnie: true” mnoży się przez wynik; „coIle”: przy ataku za ile przebić liczy się raz.
  * „koniec”: czyja tura odlicza czas (rules/efekty-czasowe.mjs, KONIEC_EFEKTU); bez niego domyślny dla typu (`def.koniec`).
- * „obrazenia”: lista obrażeń albo leczenia przy nałożeniu: typ (TYPY_OBRAZEN_NAKLADANYCH), wartosc, rosnie, nieuniknione.
+ * „obrazenia”: lista obrażeń albo leczenia przy nałożeniu: typ (TYPY_OBRAZEN_NAKLADANYCH), wartosc, rosnie, nieuniknione,
+ * naPoziom (razy atrybut używającego), zaStanCelu (razy poziom stanu celu), gdyStanCelu + gdyPoziomCelu (tylko przy celu
+ * z tyloma poziomami stanu).
  * „jednorazowy” (rules/znaczniki.mjs, JEDNORAZOWE): efekt znika po użyciu swojej pozycji (uzycie), po następnym teście
  * (test) albo przy następnej obronie przed Atakiem (obrona); „test” i „obrona” działają bez efektów.
  * „wielokrotny: true”: „Nałóż” działa na ten sam cel wiele razy (kilka wybuchów, igieł, odbić).
@@ -708,7 +712,8 @@ const POLA_OBRAZEN = ["typ", "wartosc", "rosnie", "nieuniknione"];
  * „podnies”: lista stanów celu podnoszonych o poziom przy nałożeniu: stan (z STANY albo „posiadane”: każda Przypadłość
  * celu z poziomami), poziom, rosnie.
  * Przy stanie unieruchomienie: „sila” (Siła Unieruchomienia zapisana w stanie), „silaRosnie” (tyle Siły za każde „Ile
- * razy”) i „silaDodaj: true” (cel już Unieruchomiony: Siła rośnie zamiast nowego stanu).
+ * razy”) i „silaDodaj: true” (cel już Unieruchomiony: Siła rośnie zamiast nowego stanu). Przy krwawienie: „podnosi: true”
+ * (podnosi Krwawienie, które cel już ma, zamiast nowego).
  */
 function sprawdzCzasowy(wartosc, def = {}) {
   if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error("pole „czasowy” musi mieć pod sobą wcięte wiersze, np. „  tury: 2”");
@@ -739,8 +744,11 @@ function sprawdzCzasowy(wartosc, def = {}) {
     const silaLiczba = s.sila === undefined ? 0 : calkowita(`${gdzie}: „sila”`, s.sila, 0);
     const silaRosnie = s.silaRosnie === undefined ? 0 : calkowita(`${gdzie}: „silaRosnie”`, s.silaRosnie, 0);
     const silaDodaj = s.silaDodaj !== undefined && sprawdzPole(`${gdzie}: silaDodaj`, { typ: "tak/nie" }, s.silaDodaj);
+    // Podniesienie Krwawienia, które cel już ma, zamiast nowego (Rozszarpanie wilka).
+    if (s.podnosi !== undefined && s.stan !== "krwawienie") throw new Error(`${gdzie}: „podnosi” działa tylko przy stanie krwawienie`);
+    const podnosi = s.podnosi !== undefined && sprawdzPole(`${gdzie}: podnosi`, { typ: "tak/nie" }, s.podnosi);
     return { stan: s.stan, poziom, tury: calkowita(`${gdzie}: „tury”`, s.tury ?? TURY_KRWAWIENIA, 1), ...(rosnie && { rosnie }),
-      ...(sila && { silaUnieruchomienia: sila }), ...(silaLiczba && { sila: silaLiczba }), ...(silaRosnie && { silaRosnie }), ...(silaDodaj && { silaDodaj }) };
+      ...(sila && { silaUnieruchomienia: sila }), ...(silaLiczba && { sila: silaLiczba }), ...(silaRosnie && { silaRosnie }), ...(silaDodaj && { silaDodaj }), ...(podnosi && { podnosi }) };
   });
   if (!Array.isArray(wartosc.obrazenia ?? [])) throw new Error("czasowy: „obrazenia” muszą być listą: każda pozycja zaczyna się od „- typ: …”");
   const obrazenia = (wartosc.obrazenia ?? []).map((o, i) => {
@@ -752,7 +760,15 @@ function sprawdzCzasowy(wartosc, def = {}) {
     const rosnie = o.rosnie !== undefined && sprawdzPole(`${gdzie}: rosnie`, { typ: "tak/nie" }, o.rosnie);
     const nieuniknione = o.nieuniknione !== undefined && sprawdzPole(`${gdzie}: nieuniknione`, { typ: "tak/nie" }, o.nieuniknione);
     if (nieuniknione && (o.typ === "leczenie" || o.typ in LECZENIA)) throw new Error(`${gdzie}: „nieuniknione” działa tylko przy obrażeniach, nie przy leczeniu`);
-    return { typ: o.typ, wartosc: calkowita(`${gdzie}: „wartosc”`, o.wartosc ?? 1, 0), ...(rosnie && { rosnie }), ...(nieuniknione && { nieuniknione }) };
+    // Wartość razy atrybut używającego albo razy poziom stanu celu; pozycja tylko przy celu z tyloma poziomami stanu.
+    const naPoziom = o.naPoziom === undefined ? "" : sprawdzPole(`${gdzie}: naPoziom`, wybor(ATRYBUTY), o.naPoziom);
+    const zaStanCelu = o.zaStanCelu === undefined ? "" : sprawdzPole(`${gdzie}: zaStanCelu`, wybor(STANY), o.zaStanCelu);
+    if (naPoziom && zaStanCelu) throw new Error(`${gdzie}: podaj „naPoziom” albo „zaStanCelu”, nie oba`);
+    const gdyStanCelu = o.gdyStanCelu === undefined ? "" : sprawdzPole(`${gdzie}: gdyStanCelu`, wybor(STANY), o.gdyStanCelu);
+    if (o.gdyPoziomCelu !== undefined && !gdyStanCelu) throw new Error(`${gdzie}: „gdyPoziomCelu” działa tylko z „gdyStanCelu”`);
+    const gdyPoziomCelu = o.gdyPoziomCelu === undefined ? 0 : calkowita(`${gdzie}: „gdyPoziomCelu”`, o.gdyPoziomCelu, 1);
+    return { typ: o.typ, wartosc: calkowita(`${gdzie}: „wartosc”`, o.wartosc ?? 1, 0), ...(rosnie && { rosnie }), ...(nieuniknione && { nieuniknione }),
+      ...(naPoziom && { naPoziom }), ...(zaStanCelu && { zaStanCelu }), ...(gdyStanCelu && { gdyStanCelu }), ...(gdyPoziomCelu && { gdyPoziomCelu }) };
   });
   if (!Array.isArray(wartosc.zdejmij ?? [])) throw new Error("czasowy: „zdejmij” musi być listą: każda pozycja zaczyna się od „- stan: …”");
   const zdejmowalne = [...Object.keys(STANY), ...Object.keys(ZDEJMOWANIE)];
@@ -781,6 +797,9 @@ function sprawdzCzasowy(wartosc, def = {}) {
   });
   const trwaDo = wartosc.trwaDo === undefined ? "" : sprawdzPole("czasowy: trwaDo", { typ: "wybor", opcje: TRWANIE_EFEKTU.filter(Boolean) }, wartosc.trwaDo);
   const trwaZeStanem = wartosc.trwaZeStanem === undefined ? "" : sprawdzPole("czasowy: trwaZeStanem", { typ: "wybor", opcje: Object.keys(STANY) }, wartosc.trwaZeStanem);
+  // Warunek celu przy użyciu (rules/wymagania-celu.mjs): stan albo klucz z WYMAGANIA_CELU, przy stanie najmniejszy poziom.
+  const wymagaCelu = wartosc.wymagaCelu === undefined ? "" : sprawdzPole("czasowy: wymagaCelu", { typ: "wybor", opcje: [...Object.keys(STANY), ...Object.keys(WYMAGANIA_CELU)] }, wartosc.wymagaCelu);
+  const wymagaPoziomu = wartosc.wymagaPoziomu === undefined ? 0 : calkowita("czasowy: „wymagaPoziomu”", wartosc.wymagaPoziomu, 1);
   const jednorazowy = wartosc.jednorazowy === undefined ? "" : sprawdzPole("czasowy: jednorazowy", { typ: "wybor", opcje: JEDNORAZOWE }, wartosc.jednorazowy);
   const wielokrotny = wartosc.wielokrotny !== undefined && sprawdzPole("czasowy: wielokrotny", { typ: "tak/nie" }, wartosc.wielokrotny);
   const znacznik = wartosc.znacznik !== undefined && sprawdzPole("czasowy: znacznik", { typ: "tak/nie" }, wartosc.znacznik);
@@ -795,7 +814,8 @@ function sprawdzCzasowy(wartosc, def = {}) {
     nazwa: String(wartosc.nazwa ?? ""), tury: calkowita("czasowy: „tury”", wartosc.tury ?? 1, 0), koniec,
     ...(wartosc.coIle !== undefined && { coIle: calkowita("czasowy: „coIle”", wartosc.coIle, 1) }), efekty, stany,
     ...(obrazenia.length && { obrazenia }), ...(jednorazowy && { jednorazowy }), ...(wielokrotny && { wielokrotny }), ...(znacznik && { znacznik }),
-    ...(zdejmij.length && { zdejmij }), ...(podnies.length && { podnies }), ...(trwaDo && { trwaDo }), ...(trwaZeStanem && { trwaZeStanem })
+    ...(zdejmij.length && { zdejmij }), ...(podnies.length && { podnies }), ...(trwaDo && { trwaDo }), ...(trwaZeStanem && { trwaZeStanem }),
+    ...(wymagaCelu && { wymagaCelu }), ...(wymagaPoziomu && { wymagaPoziomu })
   };
 }
 

@@ -254,10 +254,15 @@ export async function wyladowanieMocy(aktor, { szybki = false, koszt = "akcja" }
   const wynik = await przeprowadzTest(aktor, {
     tytul: F("EL.Emocje.wyladowanieTytul", { nazwa: item.name }), szybki,
     podtytul: [nazwaEmocji(z.emocja), `${L("EL.Zaklecie.poziom")} ${poziomPrzypisany(z)}`].join(" · "),
-    wiersze: wierszeZaklecia(aktor, item, { kontekst }),
+    // Radosna Ofiara (Mnich): po Ofiarowaniu gracz może zaznaczyć, że Wyładowanie dotyczy tylko sojuszników.
+    wiersze: [...wierszeZaklecia(aktor, item, { kontekst }), ...(maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.radosnaOfiara)
+      ? [{ etykieta: ZDOLNOSCI_EMOCJI.radosnaOfiara, wartosc: 0, bezLiczby: true, aktywne: false, bezWarunku: true, tylkoSojusznicy: true, opis: L("EL.Emocje.radosnaOfiaraOpis") }] : [])],
     uwaga: inne ? F("EL.Magia.uwagaZerwanie", { nazwa: inne }) : "",
     domyslnaTrudnosc: trudnosc,
-    przedRzutem: wybor => { opcje.zachowaj = zachowujeKoncentracje(wybor.wiersze); opcje.darmowe = darmoweZWierszy(wybor.wiersze); },
+    przedRzutem: wybor => {
+      opcje.zachowaj = zachowujeKoncentracje(wybor.wiersze); opcje.darmowe = darmoweZWierszy(wybor.wiersze);
+      opcje.tylkoSojusznicy = wybor.wiersze.some(w => w.tylkoSojusznicy && w.aktywne);
+    },
     dodatki: { img: item.img, opis: opis.join("") }
   });
   if (!wynik) return null;
@@ -282,7 +287,11 @@ export async function wyladowanieMocy(aktor, { szybki = false, koszt = "akcja" }
     tekst.push(`<p><em>${esc(F("EL.Emocje.dzikaEmanacja", { co: MAGIA.emocje.przesyceniaNaWzmocnienie, ile: wz.mozliwe }))}</em></p>`);
   }
   // Rosnąca część efektu mnoży się przez Wzmocnienia, a przy `razyZ: przesycenia` przez Przesycenia (Żywa Woda).
-  const nakladanie = daneNakladania(aktor, item, { razy: z.razyZ === "przesycenia" ? r.przesycenia : wz.wzmocnienia });
+  const nakladanie0 = daneNakladania(aktor, item, { razy: z.razyZ === "przesycenia" ? r.przesycenia : wz.wzmocnienia });
+  // Dźwięk Emocji (Bard): cele obok Barda dostają jedno Wzmocnienie więcej; Radosna Ofiara: tylko sojusznicy.
+  const nakladanie = nakladanie0 ? { ...nakladanie0,
+    ...(maZdolnosc(aktor, ZDOLNOSCI_BARDA.dzwiekEmocji) ? { wzmocnienieSasiadow: ZDOLNOSCI_BARDA.dzwiekEmocji } : {}),
+    ...(opcje.tylkoSojusznicy ? { tylkoSojusznicy: true } : {}) } : null;
   if (!nakladanie) tekst.push(`<p><em>${esc(L("EL.Wiara.bezEfektu"))}</em></p>`);
   const obszar = obszarNaKarte(aktor, item, wz.wzmocnienia, nakladanie);
   // `uzycie`: przy ustawieniu „System nakłada sam” efekt trafia na zaznaczone cele bez klikania, jak w Wierze.

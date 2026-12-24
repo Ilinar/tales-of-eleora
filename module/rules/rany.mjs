@@ -39,3 +39,9 @@ export function maRany(system) {
 export function najnizszeZdrowie(dotychczas, teraz) {
   return Math.min(dotychczas ?? teraz, teraz);
 }
+
+/**
+ * Czy postać ma pełny poziom Zatrucia (warunek `pelneZatrucie`, Gawędziarz): punkty Zatrucia sięgają maksimum z karty.
+ * @param {{wartosc?: number, max?: number}} [zatrucie]  system.zatrucie postaci
+ */
+export const pelneZatrucie = zatrucie => (Number(zatrucie?.max) || 0) > 0 && (Number(zatrucie?.wartosc) || 0) >= Number(zatrucie.max);

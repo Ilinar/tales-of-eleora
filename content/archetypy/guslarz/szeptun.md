@@ -29,6 +29,20 @@ czasowy:
     nazwa: Wrzask do Ucha
     stany:
       - stan: krwawienie
+  # Poziom 7 – Krwawe Gusła: karta Guseł ma też „Nałóż”: dotknięty dostaje nieuniknione Obrażenia Fizyczne równe swojemu
+  # Krwawieniu (suma poziomów, najwyżej 3), jak na końcu tury.
+  - odPoziomu: 7
+    nazwa: Krwawe Gusła
+    obrazenia:
+      - typ: fizyczne
+        wartosc: 1
+        zaStanCelu: krwawienie
+        nieuniknione: true
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 7 – Krwawe Gusła: przycisk „Nałóż” tej zdolności na karcie Guseł.
+  - skrypt: krwaweGusla
+    odPoziomu: 7
 ---
 ## Poziom 1 – Szepty
 
@@ -79,7 +93,7 @@ Przeciwnicy dotknięci twoimi Gusłami do końca tury traktowani są tak, jakby 
 
 Zawsze gdy używasz Guseł, każdy dotknięty nimi przeciwnik natychmiast otrzymuje obrażenia od Krwawienia, jeśli krwawi.
 
-*W Foundry: po Gusłach zadaj sam krwawiącym przeciwnikom obrażenia od Krwawienia, tyle ile zadaje im Krwawienie na końcu tury.*
+*W Foundry: karta Guseł w czacie ma też przycisk „Nałóż” z Krwawymi Gusłami. Zaznacz dotkniętych przeciwników i kliknij go: każdy krwawiący dostaje nieuniknione Obrażenia Fizyczne, tyle ile zadaje mu Krwawienie na końcu tury (suma poziomów, najwyżej 3). Przeciwnik, który nie krwawi, nic nie dostaje. Czas Krwawienia się nie zmienia.*
 
 ## Poziom 8 – Zdrada
 

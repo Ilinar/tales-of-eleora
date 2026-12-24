@@ -122,7 +122,7 @@ export function policzPochodne(s, p = {}) {
   s.pancerz.wartosc = zbroja + n(s.pancerz.mod) + za("pancerz");
   s.odpornosc.wartosc = pancerze.reduce((a, x) => a + n(x.odpornosc), 0) + n(s.odpornosc.mod) + za("odpornosc");
   // Efekty: Pancerz i Odporność co najmniej tyle co rzucającego (Lojalność), a bez nich w ogóle (Zemsta; wygrywa).
-  const coNajmniej = statystykiCoNajmniej(p.atuty ?? []);
+  const coNajmniej = statystykiCoNajmniej(p.atuty ?? [], pule);
   const bez = bezPremii(p.atuty ?? []);
   for (const k of ["pancerz", "odpornosc"]) {
     if (k in coNajmniej) s[k].wartosc = Math.max(s[k].wartosc, coNajmniej[k]);

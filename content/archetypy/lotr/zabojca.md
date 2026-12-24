@@ -18,6 +18,12 @@ efekty:
   - darmowe: atak
     opis: Po Wyjściu z cienia, na przeciwnika w zasięgu twojej broni.
     odPoziomu: 5
+  # Poziom 5 – Ruchome Cienie: reakcja Wyjścia z cienia po położeniu trzeciego znacznika Celowania (przycisk podświetlony,
+  # gdy masz na którymś przeciwniku 3 znaczniki).
+  - reakcja: Wyjście z cienia (Ruchome Cienie)
+    opis: Gdy położysz trzeci znacznik Celowania na przeciwniku. Przesuń żeton sam.
+    gdy: przeciwnikZTrzemaCelowaniami
+    odPoziomu: 5
   # Poziom 6 – Głębokie Rany: Krwawienie po trafieniu atakiem z Zaskoczenia (zaznacza się samo przy Zaskoczonym celu).
   - stan: krwawienie
     zawsze: false
@@ -30,8 +36,19 @@ efekty:
   - celowanie: odpornosc
     wartosc: 1
     odPoziomu: 8
+# Efekty nakładane poziomów.
+czasowy:
+  # Poziom 4 – Wyczucie Momentu: znacznik Odsłonięcia na przeciwniku, który cię nie trafił.
+  - odPoziomu: 4
+    nazwa: Wyczucie Momentu
+    tury: 0
+    stany:
+      - stan: odsloniecie
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 4 – Wyczucie Momentu: atak, który cię chybił, daje w czacie przycisk „Nałóż” na atakującego.
+  - skrypt: poChybieniu
+    odPoziomu: 4
   # Poziom 10 – Niewyczuwalna obecność: przeciwnik bez Intuicji w Obronie przed twoim atakiem z Zaskoczenia.
   - skrypt: niewyczuwalnaObecnosc
     odPoziomu: 10
@@ -65,7 +82,7 @@ Zadajesz dodatkowy punkt obrażeń za każdy poziom Celowania na przeciwniku.
 
 Zawsze gdy przeciwnik cię nie trafi, możesz położyć na nim znacznik Odsłonięcia.
 
-*W Foundry: system tego nie liczy. Gdy atak na ciebie chybi, nałóż na atakującego stan Odsłonięcie (HUD żetonu).*
+*W Foundry: gdy atak z karty w czacie cię chybi, czat pokazuje wiadomość z przyciskiem „Nałóż”: atakujący dostaje stan Odsłonięcie, który zostaje, dopóki ktoś go nie zdejmie. Gdy Kość Heroizmu odwróci wynik na trafienie, przycisk znika.*
 
 ## Poziom 5 – Ruchome Cienie
 
@@ -73,7 +90,7 @@ Możesz wykonać darmowy Atak na przeciwnika w zasięgu twojej broni, zawsze po 
 
 Zawsze gdy położysz trzeci znacznik Celowania na przeciwniku, możesz wykonać reakcję Wyjścia z Cienia.
 
-*W Foundry: po Wyjściu z cienia użyj przycisku „Ruchome Cienie” wśród darmowych działań: otwiera okno ataku, które nie zużywa Akcji. Po trzecim znaczniku Celowania na przeciwniku użyj przycisku „Wyjście z cienia” na liście reakcji. System nie sprawdza żadnego z tych warunków.*
+*W Foundry: po Wyjściu z cienia użyj przycisku „Ruchome Cienie” wśród darmowych działań: otwiera okno ataku, które nie zużywa Akcji. Po trzecim znaczniku Celowania na przeciwniku użyj przycisku „Wyjście z cienia (Ruchome Cienie)” na liście reakcji: w walce jest podświetlony, gdy masz na którymś przeciwniku 3 znaczniki Celowania, a bez nich użycie tylko ostrzega. Tego, czy darmowy Atak idzie po Wyjściu z cienia, system nie sprawdza.*
 
 ## Poziom 6 – Głębokie Rany
 

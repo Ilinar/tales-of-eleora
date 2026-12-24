@@ -31,6 +31,20 @@ export const obrazeniaKrwawienia = (lista = []) => Math.min(MAX_OBRAZEN_KRWAWIEN
 /** Trudność testu tamowania: 2, +1 za każde kolejne Krwawienie. 0, gdy postać nie krwawi. */
 export const trudnoscTamowania = (lista = []) => lista.length ? TRUDNOSC_TAMOWANIA + lista.length - 1 : 0;
 
+/**
+ * Krwawienie podnoszone zamiast nowego (Rozszarpanie wilka, pole `podnosi`): to, które potrwa najdłużej spośród tych
+ * poniżej poziomu 3, rośnie o `poziom` (do 3). Gdy postać ma już 3 poziomy Krwawienia (suma), nic się nie zmienia
+ * (`pelne`); gdy nie krwawi, null: nakłada się nowe Krwawienie.
+ * @returns {{id: string, poziom: number}|{pelne: true}|null}
+ */
+export function podniesienieKrwawienia(lista = [], poziom = 1) {
+  if (!lista.length) return null;
+  if (lista.reduce((s, k) => s + k.poziom, 0) >= MAX_OBRAZEN_KRWAWIENIA) return { pelne: true };
+  const k = lista.filter(x => x.poziom < MAX_POZIOM_KRWAWIENIA).reduce((a, b) => (a && a.tury >= b.tury ? a : b), null);
+  if (!k) return { pelne: true };
+  return { id: k.id, poziom: Math.min(MAX_POZIOM_KRWAWIENIA, k.poziom + Math.max(1, calkowita(poziom, 1))) };
+}
+
 /** Krwawienie, które skończy się najwcześniej, po odjęciu poziomu ({ id, poziom }, 0 = do usunięcia) albo null. */
 export function odejmijPoziom(lista = []) {
   if (!lista.length) return null;

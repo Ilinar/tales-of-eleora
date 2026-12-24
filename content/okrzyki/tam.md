@@ -13,4 +13,4 @@ czasowy:
 ---
 Wybierz cel – możesz położyć na nim znacznik Odsłonięcia.
 
-*W Foundry: zasady nie każą tu rzucać, ale okrzyk otwiera okno testu Charyzmy. Po rzucie zaznacz cel i kliknij „Nałóż”. Gdy rzut nie da żadnego sukcesu, „Nałóż” się nie pojawi: połóż Odsłonięcie sam z menu żetonu.*
+*W Foundry: zasady nie każą tu rzucać, ale okrzyk otwiera okno testu Charyzmy. Po rzucie zaznacz cel i kliknij „Nałóż”. Przycisk jest także wtedy, gdy rzut nie da żadnego sukcesu.*

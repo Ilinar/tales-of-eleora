@@ -42,7 +42,14 @@ cechy:
     opis: |-
       Każdy Atak Kikimory, który zrani przeciwnika (zada co najmniej 1 punkt Obrażeń Fizycznych), zatruwa go – zadaje 2 punkty Obrażeń Fizycznych.
 
-      *W Foundry: system tego nie liczy; po ataku, który zranił cel, MG zadaje mu ręcznie 2 Obrażenia Fizyczne.*
+      *W Foundry: gdy atak Kikimory zada celowi co najmniej 1 Obrażenie Fizyczne, karta ataku ma przycisk „Nałóż” z trucizną: cel dostaje 2 Obrażenia Fizyczne bez Pancerza i Odporności. Liczą się obrażenia po Pancerzu ze wszystkich części ataku.*
+    skrypt: nalozPoZranieniu
+    czasowy:
+      nazwa: Trucizna Kikimory
+      obrazenia:
+        - typ: fizyczne
+          wartosc: 2
+          nieuniknione: true
   - nazwa: Szał Roju
     rodzaj: bojowa
     img: icons/svg/explosion.svg

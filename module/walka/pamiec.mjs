@@ -3,7 +3,8 @@
  * i zużycie premii za pierwsze trafienie po przygotowaniu (pole przy atucie się odznacza). Liczą się tylko obrażenia
  * zadane przyciskiem z karty ataku.
  */
-import { kluczTury, kluczRundy, zapiszTrafienie, trafiliWTurze, zaleznyOdPamieci, ROZPRUWANIE, zPamieci } from "../rules/pamiec.mjs";
+import { kluczTury, kluczRundy, zapiszTrafienie, trafiliWTurze, zaleznyOdPamieci, ROZPRUWANIE, zPamieci, PROG_TRAFIENIA_Z_CELOWANIEM,
+  ZDARZENIE_TRAFIENIA_Z_CELOWANIEM } from "../rules/pamiec.mjs";
 import { zdarzeniePowalenia, seriaPoPowaleniu } from "../rules/sprawcy.mjs";
 import { atutyPierwszegoTrafienia } from "../rules/atuty.mjs";
 import { wlascicieleTowarzysza, uuidSwiata } from "../rules/towarzysze.mjs";
@@ -34,7 +35,9 @@ export async function poTrafieniu(karta, cel, aktor, { nokaut = false } = {}) {
   const dystans = ["dystansowa", "miotana", "palna"].some(r => rodzaje.includes(r));
   if (atakujacy) {
     await wykonaj("zapiszZdarzenia", { aktor: karta.aktor, zdarzenia: ["trafienie", `trafienie@${aktor.uuid}`,
-      ...(dystans ? ["trafienie:dystans"] : []), ...(nokaut ? ["nokaut"] : [])] }, atakujacy.isOwner);
+      ...(dystans ? ["trafienie:dystans"] : []), ...(nokaut ? ["nokaut"] : []),
+      // Trafiony miał przed atakiem co najmniej 3 Celowania atakującego (Płynne ładowanie, Atak i Obrona).
+      ...((cel.celowaniePrzed ?? 0) >= PROG_TRAFIENIA_Z_CELOWANIEM ? [ZDARZENIE_TRAFIENIA_Z_CELOWANIEM] : [])] }, atakujacy.isOwner);
     if (nokaut) await poNokaucie(atakujacy, aktor);
     // Podtrzymanie (Wichrzyciel): efekty Okrzyków atakującego trwają o turę dłużej (walka/okrzyki.mjs).
     await podtrzymanieOkrzykow(atakujacy);
@@ -59,7 +62,8 @@ export async function poTrafieniu(karta, cel, aktor, { nokaut = false } = {}) {
 
 /**
  * Trafienia towarzysza i właściciela w tej turze (wpisy w czacie, skutek nakłada gracz):
- * - Z dwóch nóg (Asan): drugie trafienie towarzysza w tego samego przeciwnika w turze;
+ * - Z dwóch nóg (Asan): drugie trafienie towarzysza w tego samego przeciwnika w turze, z przyciskiem „Nałóż”, gdy poziom
+ *   ma efekt nakładany;
  * - Kleszcze (Pan Kotów): ty i towarzysz trafiliście tego samego przeciwnika w tej turze (darmowa reakcja Skoku);
  * - Gotowość! (Psubrat): to samo po akcji Kleszcze w tej turze; zdarzenie „kleszczeTrafione” daje Przygotowanie
  *   (skrypt `gotowosc`, rules/pamiec.mjs → przygotowaniaZeSkryptow).
@@ -78,7 +82,12 @@ async function poTrafieniuTowarzysza(atakujacy, trafiony, w, tura) {
   for (const wl of wlasciciele) {
     const zDwoch = skrypt(wl, "zDwochNog");
     if (zDwoch && w.wTurze === 2) {
-      await naCzat(game.i18n.format("EL.Pamiec.zDwochNog", { nazwa: e(trafiony.name), zrodlo: e(zDwoch.zrodlo) }), { aktor: wl });
+      // Przycisk „Nałóż” z efektem nakładanym tego poziomu (Oszołomienie) na trafionego.
+      const { daneNakladania } = await import("./efekty-czasowe.mjs");
+      const d = daneNakladania(wl, wl.items.get(zDwoch.id));
+      if (d) d.cele = [{ aktor: trafiony.uuid, nazwa: trafiony.name }];
+      await naCzat(game.i18n.format(d ? "EL.Pamiec.zDwochNogNaloz" : "EL.Pamiec.zDwochNog", { nazwa: e(trafiony.name), zrodlo: e(zDwoch.zrodlo) }),
+        { aktor: wl, nakladanie: d });
     }
     if (w.wTurze === 1 && trafiliWTurze(w.pamiec, tura, [wl.uuid])) await obaTrafili(wl);
   }

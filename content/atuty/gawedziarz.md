@@ -8,7 +8,8 @@ efekty:
   - pula: blef
     wartosc: 2
     zawsze: false
+    gdy: pelneZatrucie
 ---
 Gdy masz pełny poziom Zatrucia, dodaj 2 kostki do testów Blefu.
 
-*W Foundry: w oknie testu Blefu pojawia się pozycja „Gawędziarz” z 2 kośćmi. Zaznacz ją, gdy postać ma pełny poziom Zatrucia; system tego nie sprawdza.*
+*W Foundry: w oknie testu Blefu pojawia się pozycja „Gawędziarz” z 2 kośćmi. Gdy punkty Zatrucia na karcie sięgają maksimum, pozycja jest zaznaczona sama; gracz może ją odznaczyć.*

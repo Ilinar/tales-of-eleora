@@ -121,4 +121,4 @@ Gdy twój Wężowy Towarzysz Oplątuje przeciwnika, dodaj 2 kostki do jego Obron
 
 > Użycie akcji Kleszcze nie powoduje przerwania Oplątania.
 
-*W Foundry: system tego nie liczy. Nie zdejmuj Unieruchomienia po Kleszczach.*
+*W Foundry: system nie zdejmuje sam Unieruchomienia z Oplątania, także po Kleszczach, więc ta zasada działa bez twojego udziału.*

@@ -61,7 +61,13 @@ cechy:
     opis: |-
       Każdy Atak Kikimory, który zrani przeciwnika (zada co najmniej 1 punkt Obrażeń Fizycznych), zatruwa go – zadaje 2 Zatrucia.
 
-      *W Foundry: system tego nie liczy; po ataku, który zranił cel, MG dopisuje mu ręcznie 2 Zatrucia.*
+      *W Foundry: gdy atak Królowej zada celowi co najmniej 1 Obrażenie Fizyczne, karta ataku ma przycisk „Nałóż” z trucizną: cel dostaje 2 Zatrucia. Liczą się obrażenia po Pancerzu ze wszystkich części ataku.*
+    skrypt: nalozPoZranieniu
+    czasowy:
+      nazwa: Trucizna Kikimory
+      obrazenia:
+        - typ: zatrucie
+          wartosc: 2
   - nazwa: Wszechstronne Poruszanie
     rodzaj: bojowa
     img: icons/creatures/abilities/paw-print-orange.webp

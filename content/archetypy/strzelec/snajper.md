@@ -16,6 +16,7 @@ efekty:
   # Poziom 2 – Znak Śmierci: drugi znacznik Celowania przy Oznaczeniu Zaskoczonego przeciwnika albo bez reakcji.
   - darmowe: celowanie
     opis: Gdy Oznaczasz przeciwnika, który jest Zaskoczony albo wyczerpał reakcje w tej rundzie. Drugi znacznik Celowania.
+    gdy: wskazanyZaskoczonyLubBezReakcji
     odPoziomu: 2
   # Poziom 5 – Idealny Moment: darmowy Atak po położeniu trzeciego znacznika Celowania.
   - darmowe: atak
@@ -54,7 +55,7 @@ Zawsze gdy Przeładowujesz, możesz położyć jeden znacznik Celowania na wybra
 
 Gdy Oznaczasz przeciwnika, który jest Zaskoczony (bądź wyczerpał wszystkie reakcje w tej rundzie), możesz położyć na nim dwa znaczniki Celowania.
 
-*W Foundry: wśród darmowych działań jest przycisk „Znak Śmierci”. Po takim Oznaczeniu kliknij go przy tym samym przeciwniku: drugi znacznik Celowania bez zużycia Akcji. Czy przeciwnik jest Zaskoczony albo bez reakcji, sprawdzasz sam.*
+*W Foundry: wśród darmowych działań jest przycisk „Znak Śmierci”. Po takim Oznaczeniu kliknij go przy tym samym przeciwniku: drugi znacznik Celowania bez zużycia Akcji. W walce, gdy wskazujesz przeciwnika (klawisz T), przycisk jest podświetlony, jeśli ten przeciwnik jest Zaskoczony albo Rozproszony albo nie ma już Reakcji; inaczej użycie tylko ostrzega.*
 
 ## Poziom 3 – Seria
 

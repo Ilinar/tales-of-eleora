@@ -117,9 +117,10 @@ cechy:
     opis: |-
       **Akcja Interakcji.** Rozszarpujesz Schwytanego przez siebie przeciwnika, wywołując u niego Krwawienie.
 
-      *W Foundry: przycisk przy nazwie „Rozszarpanie” zużywa Akcję. Czat pokazuje przycisk „Nałóż”: zaznaczony przeciwnik dostaje Krwawienie (poziom 1, bo opis nie podaje poziomu). Czy przeciwnik jest Schwytany, pilnujesz sam.*
+      *W Foundry: przycisk przy nazwie „Rozszarpanie” zużywa Akcję. Czat pokazuje przycisk „Nałóż”: zaznaczony przeciwnik dostaje Krwawienie (poziom 1, bo opis nie podaje poziomu). Gdy przy użyciu wskazujesz przeciwnika (klawisz T), który nie ma stanu Unieruchomienie, system ostrzega, że nie jest Schwytany, ale niczego nie blokuje.*
     czasowy:
       nazwa: Rozszarpanie
+      wymagaCelu: unieruchomienie
       stany:
         - stan: krwawienie
   - nazwa: Współpraca

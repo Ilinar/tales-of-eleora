@@ -31,6 +31,7 @@ efekty:
   # Poziom 7 – Atak i Obrona: darmowa Zasłona po trafieniu przeciwnika z co najmniej 3 poziomami Celowania.
   - darmowe: zaslona
     opis: Po trafieniu przeciwnika, na którym miałeś co najmniej 3 poziomy Celowania.
+    gdy: poTrafieniuZCelowaniem
     odPoziomu: 7
   # Poziom 9 – Zakończenie: darmowe Celowanie, gdy trafiony przez ciebie przeciwnik traci przytomność.
   - darmowe: celowanie
@@ -91,7 +92,7 @@ Zawsze gdy używasz akcji Celowania, możesz położyć znacznik Celowania na dw
 
 Zawsze po trafieniu przeciwnika z co najmniej 3 poziomami Celowania jesteś traktowany tak, jakbyś wykonał Zasłonę.
 
-*W Foundry: wśród darmowych działań jest przycisk „Atak i Obrona”. Kliknij go po takim trafieniu: działa jak Zasłona i nie zużywa Akcji. Liczbę poziomów Celowania sprawdzasz sam.*
+*W Foundry: wśród darmowych działań jest przycisk „Atak i Obrona”. Kliknij go po takim trafieniu: działa jak Zasłona i nie zużywa Akcji. W walce przycisk jest podświetlony, gdy w tej turze zadałeś z karty ataku obrażenia przeciwnikowi, na którym przed atakiem miałeś co najmniej 3 poziomy Celowania; bez tego użycie tylko ostrzega. Każde takie trafienie pozwala użyć przycisku raz.*
 
 ## Poziom 8 – Pojedynek
 

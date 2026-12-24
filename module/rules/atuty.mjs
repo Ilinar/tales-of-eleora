@@ -378,13 +378,23 @@ export const pasujeNazwaBroni = (e, atak) => !e.nazwaBroni
  * @param {{bezBroni?:boolean, wrecz?:boolean, okazyjny?:boolean, rodzaje?:string[]}} [atak]  rodzaj ataku i rodzaje broni
  */
 export function wierszeStanowZAtutow(efekty, atak = {}) {
-  return efekty.filter(e => e.rodzaj === "stan" && e.cel)
+  const wiersze = efekty.filter(e => e.rodzaj === "stan" && e.cel)
     .filter(e => pasujeDoAtaku(e.atak, atak) && (!e.rodzajBroni || (atak.rodzaje ?? []).includes(e.rodzajBroni)) && pasujeNazwaBroni(e, atak))
     .map(e => ({
       etykieta: e.zrodlo, wartosc: 0, aktywne: e.zawsze !== false, atut: true,
       stanAtutu: { id: e.cel, poziom: Math.max(1, n(e.wartosc)), prog: n(e.prog), typ: e.typ ?? "", coIlePrzebic: n(e.coIlePrzebic),
         ...(e.cel === "unieruchomienie" && e.silaUnieruchomienia ? { silaUnieruchomienia: e.silaUnieruchomienia } : {}) }
     }));
+  // Ten sam stan z tego samego źródła to jedna pozycja z sumą poziomów: stała część i część rosnąca z Wzmocnień
+  // efektu nakładanego (Płomienny Zamach: Podpalenie 1 i 1 więcej za każde Wzmocnienie), także kilka nałożeń.
+  const wynik = [];
+  for (const w of wiersze) {
+    const jest = wynik.find(x => x.etykieta === w.etykieta && x.stanAtutu.id === w.stanAtutu.id && x.aktywne === w.aktywne
+      && x.stanAtutu.prog === w.stanAtutu.prog && x.stanAtutu.typ === w.stanAtutu.typ);
+    if (jest) jest.stanAtutu = { ...jest.stanAtutu, poziom: jest.stanAtutu.poziom + w.stanAtutu.poziom };
+    else wynik.push(w);
+  }
+  return wynik;
 }
 
 /**

@@ -5,7 +5,8 @@ img: icons/svg/combat.svg
 rodzaj: bojowa
 koszt: 30
 wymagania: Szkoła Proporca
+skrypt: rozwiazanie
 ---
 Ataki na Unieruchomionych przeciwników są Atakami z Zaskoczenia.
 
-*W Foundry: system nie wie, że atak jest z Zaskoczenia: przed atakiem na Unieruchomionego przeciwnika nałóż na niego stan Zaskoczenie (HUD żetonu), a po ataku go zdejmij. Cel nie może wtedy Unikać ani Parować i dostaje 1 obrażenie więcej.*
+*W Foundry: gdy cel ataku ma stan Unieruchomienie, okno ataku zaznacza samo pozycję „Atak z Zaskoczenia”: cel nie może Unikać ani Parować i dostaje 1 obrażenie więcej. Gracz może ją odznaczyć.*

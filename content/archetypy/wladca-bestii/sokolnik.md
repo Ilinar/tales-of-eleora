@@ -5,6 +5,13 @@ archetyp: Władca Bestii
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu). „towarzysz: rzut” = efekt w oknach rzutu
 # Zwierzęcego Towarzysza (bestii), nie w twoich.
 efekty:
+  # Poziom 6 – Wyrok: po Przygotowaniu Atak Okazyjny na przeciwnika w zasięgu z 3 znacznikami Celowania (przycisk
+  # podświetlony, gdy masz na którymś przeciwniku 3 znaczniki).
+  - reakcja: Wyrok
+    atak: okazyjny
+    opis: Po akcji Przygotowania, na przeciwnika w twoim zasięgu, który ma 3 znaczniki Celowania.
+    gdy: przeciwnikZTrzemaCelowaniami
+    odPoziomu: 6
   # Poziom 2 – W Niebo (reakcja): karta w czacie z opisem z ramki.
   - komenda: opis
     nazwa: W Niebo
@@ -89,7 +96,7 @@ Zawsze gdy Atak twojego Towarzysza trafi przeciwnika, otrzymuje on znacznik Ods�
 
 Gdy używasz akcji Przygotowania, a przeciwnik w twoim zasięgu ma na sobie 3 znaczniki Celowania, możesz natychmiast wykonać przeciw niemu Atak Okazyjny.
 
-*W Foundry: system tego nie liczy. Atak Okazyjny wykonaj zwykłym przyciskiem broni.*
+*W Foundry: na liście reakcji jest przycisk „Wyrok”, który otwiera okno Ataku Okazyjnego. W walce jest podświetlony, gdy masz na którymś przeciwniku 3 znaczniki Celowania; bez nich użycie tylko ostrzega. Tego, czy użyłeś Przygotowania i czy przeciwnik stoi w zasięgu, system nie sprawdza.*
 
 ## Poziom 7 – Przynęta
 

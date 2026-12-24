@@ -106,7 +106,7 @@ Jeśli jesteś pod wpływem Przemiany, możesz w ramach reakcji Inkantować jedn
 
 Za każde Wzmocnienie słowa Przemiana możesz na czas trwania przemiany podnieść o jeden poziom jeden ze swoich atrybutów fizycznych (Siła, Zręczność, Krzepa).
 
-*W Foundry: po Inkantacji Przemiany kliknij przy tej zdolności w zakładce Archetyp ikonę „Pokaż na czacie”, wpisz w czacie w polu „Ile razy” liczbę Wzmocnień Przemiany i kliknij „Nałóż na siebie”. W okienku rozdziel poziomy między Siłę, Zręczność i Krzepę: karta sama przeliczy to, co z nich wynika, a efekt zniknie, gdy zaklęcie się skończy albo zostanie zerwane.*
+*W Foundry: po Inkantacji Przemiany kliknij przy tej zdolności w zakładce Archetyp ikonę „Pokaż na czacie”, wpisz w czacie w polu „Ile razy” liczbę Wzmocnień Przemiany i kliknij „Nałóż na siebie”. W okienku rozdziel poziomy między Siłę, Zręczność i Krzepę: karta sama przeliczy to, co z nich wynika, a efekt zniknie, gdy zaklęcie się skończy albo zostanie zerwane. Gdy w chwili kliknięcia żadne twoje zaklęcie już nie trwa, efekt nie ma limitu tur: usuń go z karty sam.*
 
 ## Poziom 7 – Zwierzęca Gotowość
 

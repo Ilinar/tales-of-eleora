@@ -124,7 +124,10 @@ pierwszego celu, których gracz nie wskazał, i ostrzega o celach poza stożkiem
 `bron/niezwykla/kosa.md`). Przy linii pierwszy wskazany cel jest główny, a postacie wskazane na linii strzału między
 atakującym a nim dostają na karcie przycisk „Na linii” z podstawowymi obrażeniami broni, bez testu Obrony (wzór:
 `bron/artefakty/blyskawica.md`). `obszarowy` (true/false): atak obszarowy, którego nie da się Unikać ani Parować; karta
-ataku pisze to przy celach, a Unik i Parowanie tylko ostrzegają (wzór: `bron/garlacz.md`).
+ataku pisze to przy celach, a Unik i Parowanie tylko ostrzegają (wzór: `bron/garlacz.md`). `skrypt`: skrypt z listy
+skryptów atutów, który działa tylko przy ataku tą bronią; dziś mają sens `srebrnyKsiezyc` (strzał do przeciwnika, który użył
+Zasłony, to Atak z Zaskoczenia; wzór: `bron/artefakty/srebrny-ksiezyc.md`) i `kietlicz` (dodatkowe bijaki za Przebicia;
+wzór: `bron/artefakty/kietlicz.md`).
 
 Premie broni, które gracz włącza sam w oknie ataku (np. „+1 kość, gdy rzucasz”), zapisz w `modyfikatory`: każda pozycja
 ma `nazwa` (tak pozycja nazywa się w oknie ataku tą bronią) i `wartosc` (kości, domyślnie 1). Pozycja nie jest
@@ -524,7 +527,7 @@ wybuch:
 
 ### Okrzyk (`okrzyk`)
 `atrybut` (zwykle `charyzma`), `umiejetnosc` (np. `perswazja`, `blef`, `zastraszanie`), `wymagane` (efekt liczy się
-za każde tyle sukcesów, zwykle 3), `auto` (sukcesy automatyczne), `przeciw: hart`, gdy okrzyk jest testem spornym
+za każde tyle sukcesów, zwykle 3; `0`: zasady nie każą rzucać, więc „Nałóż” jest także bez sukcesu, wzór: `okrzyki/tam.md`), `auto` (sukcesy automatyczne), `przeciw: hart`, gdy okrzyk jest testem spornym
 przeciw Hartowi celu. `koszt: reakcja`, gdy to reakcja Okrzyku (Pomoc, Prowokacja); bez tego pola okrzyk zużywa Akcję.
 `przebicia: true` (razem z `przeciw: hart`), gdy zasada mówi „za każde przebicie” (Omamienie, Przerażenie): w teście spornym efekt liczy się
 z przebić każdego celu, czyli z tego, o ile sukcesów okrzyk pokonał jego Hart. Wtedy `wymagane` mówi, co ile przebić
@@ -598,16 +601,16 @@ premię z efektu `obrazeniaZaklec` tego, kto nakłada (Animusz).
 
 `zdejmij` zdejmuje stany zaraz po kliknięciu „Nałóż”: stan z listy stanów (np. `zmeczenie`, `krwawienie`,
 `podpalenie`), `wybrany` (gracz wybiera w okienku jeden stan celu i cel traci go w całości), `negatywny` (to samo,
-ale bez Inspiracji) albo `mikstury` (cel traci efekty mikstur, bez poziomu). Prawy klik na napisie „Nałożono” cofa
+ale bez Inspiracji, Szału, Flankowania i Osaczenia) albo `mikstury` (cel traci efekty mikstur, bez poziomu). Prawy klik na napisie „Nałożono” cofa
 nałożenie i przywraca zdjęte stany. Efekt może mieć samo `zdejmij`.
 
 `podnies` podnosi poziom stanu, który cel już ma, zaraz po kliknięciu „Nałóż”: `stan` to stan z listy albo `posiadane`
-(każdy stan z poziomami, który cel ma; Przeklinający Wrogów), `poziom` (bez tego pola: 1) i `rosnie` (+1 za każde
+(każdy stan z poziomami, który cel ma, poza Inspiracją, Szałem, Flankowaniem i Osaczeniem; Przeklinający Wrogów), `poziom` (bez tego pola: 1) i `rosnie` (+1 za każde
 Wzmocnienie). Stanu, którego cel nie ma, `podnies` nie dodaje. Efekt może mieć samo `podnies`.
 
 Siła Unieruchomienia (tylko w stanie `unieruchomienie`): `sila` to liczba zapisana w stanie (Bazyleum: 4), `silaRosnie`
 dodaje tyle za każde Wzmocnienie, a `silaDodaj: true` sprawia, że u celu, który już jest Unieruchomiony, Siła rośnie
-o tę liczbę zamiast nowego stanu (Pętanie, Poprawa Chwytu). Bez `sila` stan dostaje Siłę tego, kto nakłada; nie łącz
+o tę liczbę, a nowy efekt zapisuje całą Siłę (Pętanie, Poprawa Chwytu). Bez `sila` stan dostaje Siłę tego, kto nakłada; nie łącz
 `sila` z polem `silaUnieruchomienia`. Gdy postać ma Siłę Unieruchomienia, test Zwinności ma tę Trudność, a karta testu
 pokazuje przyciski „Wyzwolenie” (sukces: zdejmuje stan) i „Nieudane wyzwolenie” (Siła maleje o liczbę sukcesów, przy 0
 stan znika).
@@ -619,6 +622,12 @@ dalej, żeby MG mógł poprawić stan.
 `trwaDo` zastępuje tury: `zaklecie` (do końca albo zerwania zaklęcia tego, kto nałożył; gdy jego zaklęcie już się
 skończyło, liczą się `tury`), `walka` (do usunięcia walki z trackera). `trwaZeStanem` to stan z `stany` tego samego
 efektu: gdy jego poziom spadnie do 0 (gaszenie Podpalenia, zdjęcie ikony), znika cały efekt.
+
+`wymagaCelu` to warunek celu: stan z listy stanów (z `wymagaPoziomu`: co najmniej tyle poziomów) albo
+`bezReakcjiObronnej` (cel nie wykonał w tej turze Uniku, Parowania ani Zasłony). Gdy gracz używa zdolności z listy akcji
+albo Słowa Mocy i wskazuje cel klawiszem T, a cel warunku nie spełnia, system ostrzega, ale niczego nie blokuje. Wzory:
+`bestiariusz/psowate/hiena.md` (Rozszarpanie: Schwytany, czyli Unieruchomiony), `arkana/slowa-kontroli/kokon.md`
+(3 poziomy Unieruchomienia), `archetypy/wojownik/obronca.md` (Obrona).
 
 Efekt `poziomAtrybutu` (atrybut wyższy o tyle poziomów, karta przelicza z niego pule) działa też w `czasowy`. Zamiast
 atrybutu może mieć cel do wyboru przy kliknięciu: `wybrany` (dowolny atrybut), `wybranyFizyczny` (Siła, Zręczność albo
@@ -906,6 +915,9 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 |---|---|---|
 | `karaBroniKrotkiej` | gdy postać trzyma założoną broń Krótką, kto ją atakuje bronią inną niż Krótka (albo bez broni), ma 1 kość mniej | `specjalizacja-w-broni-krotka.md` |
 | `poUdanymParowaniu` | gdy postać sparuje atak z karty w czacie, a atak chybi, czat pokazuje przycisk „Nałóż” z efektem atutu (`czasowy`) na atakującego | `szkoly-fechtunku/wybicie.md` |
+| `poChybieniu` | to samo po każdej obronie (także bez rzutu), po której atak z karty chybi postać | `archetypy/lotr/zabojca.md` |
+| `nalozPoZranieniu` | karta każdego ataku postaci ma przycisk „Nałóż” z efektem cechy albo zdolności (`czasowy`) przy celu, któremu trafienie zadało co najmniej 1 Obrażenie Fizyczne (po Pancerzu, ze wszystkich części ataku) | `bestiariusz/robactwo/kikimora.md` |
+| `nalozPoTrafieniuPreparatem` | to samo przy rzucie preparatem, który trafił cel (każde trafienie) | `atuty/bezposrednie-trafienie.md` |
 | `rozpruwanie` | gdy postać w jednej turze drugi raz zada temu samemu przeciwnikowi obrażenia z karty ataku, przeciwnik dostaje Krwawienie (poziom 1 na 3 tury); tylko w walce prowadzonej w Foundry | `szkoly-fechtunku/rozpruwanie.md` |
 | `przytlaczajacaSila` | każdy atak postaci, który chybi, zadaje obrażenia Obuchowe równe połowie Siły (w górę); karta ataku ma przycisk „Zadaj obrażenia” | `szkoly-fechtunku/przytlaczajaca-sila.md` |
 | `dwaSztychy` | atak z ramki albo darmowego działania tego atutu: obrażenia broni 0, karta liczy obrażenia z samych Przebić; pozycja w oknie ataku ma nazwę atutu albo Akcji Dodatkowej bestii | `szkoly-fechtunku/dwa-sztychy.md`, `bestiariusz/psowate/pies.md` |
@@ -954,6 +966,8 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `zawiazanieWalka` | gdy postać z użytą Zasłoną stoi (na mapie) obok przeciwnika, który akcją Ataku atakuje kogoś innego, karta ataku ma po obronie przycisk jej Ataku Okazyjnego na atakującego | `archetypy/wojownik/obronca.md` |
 | `odpowiedzStrzalem` | gdy atakuje przeciwnik Oznaczony przez postać, a jej założona broń dystansowa jest naładowana, karta ataku ma po obronie przycisk jej Ataku Okazyjnego na atakującego | `archetypy/strzelec/strzelec-wyborowy.md` |
 | `dobijajacyStrzal` | gdy ktoś inny trafi przeciwnika do 10 m od postaci (z mapy), a jej założona broń dystansowa jest naładowana, karta ataku ma przy trafionym przycisk jej Ataku Okazyjnego | `archetypy/strzelec/zwiadowca.md` |
+| `szansa` | gdy sojusznik postaci (żeton o tym samym nastawieniu) trafi przeciwnika, karta ataku ma przy trafionym przycisk jej Ataku Okazyjnego (żeton postaci na mapie tej sceny) | `archetypy/herold/wichrzyciel.md` |
+| `karniak` | gdy chybi przeciwnik, na którym działa efekt Okrzyku postaci (z „Nałóż”), karta ataku ma przycisk jej Ataku Okazyjnego na niego (żeton postaci na mapie tej sceny) | `archetypy/herold/prowokator.md` |
 | `mistrzowskaSzermierka` | gdy MG rozpocznie walkę, każdy wrogi uczestnik (żeton o nastawieniu przeciwnym do żetonu postaci) dostaje na liście postaci 1 poziom Celowania | `archetypy/wojownik/fechmistrz.md` |
 | `postrachBitwy` | gdy przeciwnik straci przytomność od obrażeń z karty ataku postaci, system oddaje jej 1 Reakcję, a czat pokazuje przycisk „Atak Okazyjny” | `archetypy/wojownik/berserker.md` |
 | `zmyslZabojcy` | gdy przeciwnik straci przytomność od obrażeń z karty ataku postaci, czat pokazuje przycisk „Celowanie na wszystkich”: 1 znacznik na każdym wrogim żetonie sceny | `archetypy/lotr/zabojca.md` |
@@ -977,6 +991,12 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `blyskawiczneNatarcie` | pierwszy atak po akcji Błyskawiczne Natarcie to atak z Zaskoczenia | `archetypy/kawalerzysta/turak.md` |
 | `lotSmierci` | pierwszy atak Zwierzęcego Towarzysza po Komendzie Pikuj to atak z Zaskoczenia (towarzysz musi być na liście walki) | `archetypy/wladca-bestii/sokolnik.md` |
 | `skrycie` | pierwszy atak Zwierzęcego Towarzysza po Komendzie Broń się w tej samej turze to atak z Zaskoczenia (towarzysz musi być na liście walki) | `archetypy/wladca-bestii/zmijolap.md` |
+| `naglyAtak` | Atak Okazyjny postaci to atak z Zaskoczenia (pozycja zaznacza się sama) | `atuty/szkoly-fechtunku/nagly-atak.md` |
+| `rozwiazanie` | atak na cel ze stanem Unieruchomienie to atak z Zaskoczenia | `atuty/szkoly-fechtunku/rozwiazanie.md` |
+| `taniecSmierci` | pierwszy atak po akcji Taniec Śmierci w tej walce to atak z Zaskoczenia | `atuty/szkoly-fechtunku/taniec-smierci.md` |
+| `sowiaPulapka` | po Zasłonie, do początku następnej tury postaci, atak na przeciwnika, który według mapy stoi obok, to atak z Zaskoczenia | `atuty/szkoly-fechtunku/sowia-pulapka.md` |
+| `srebrnyKsiezyc` | (pole `skrypt` broni) strzał tą bronią do przeciwnika, który użył Zasłony, to atak z Zaskoczenia | `bron/artefakty/srebrny-ksiezyc.md` |
+| `kietlicz` | (pole `skrypt` broni) każde Przebicie celu to dodatkowy bijak za 2 obrażenia, najwyżej 3; osobna pozycja na karcie ataku bez Pancerza | `bron/artefakty/kietlicz.md` |
 | `morderczeStrzaly` | Krwawiący przeciwnik jest dla postaci Oznaczony: kości z atutów przy Oznaczonym celu, Po nogach, a po ataku zostaje mu 1 znacznik Celowania | `archetypy/strzelec/stalomiot.md` |
 | `dziuraWCalym` | przeciwnik obok postaci jest dla niej w Pełni Flankowany, także bez sojusznika (pozycja „Flanka” w oknie ataku) | `archetypy/lotr/rzezimieszek.md` |
 | `zwierzecaFlanka` | gdy żeton Zwierzęcego Towarzysza stoi obok celu, atak wręcz postaci jest jak z Pełnej Flanki | `archetypy/wladca-bestii/_archetyp.md` |
@@ -1009,6 +1029,7 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `kontrola` | po Przygotowaniu ruch przeciwnika w zasięgu ataku Zwierzęcego Towarzysza daje kartę z przypomnieniem o „Okazji!” | `archetypy/wladca-bestii/treser.md` |
 | `znienacka` | ruch zakończony na Pełnej Flance przeciwnika daje kartę z Atakiem Okazyjnym na niego | `archetypy/lotr/rzezimieszek.md` |
 | `pogon` | przeciwnik, który wychodzi z zasięgu broni białej postaci, daje kartę z przypomnieniem o Pogoni | `archetypy/kawalerzysta/turak.md` |
+| `pognebienie` | przeciwnik ze stanem Przerażenie, który rusza się w zasięgu broni białej postaci, daje kartę z przyciskiem Ataku Okazyjnego | `archetypy/herold/oprawca.md` |
 | `zamet` | pierwszy ruch po reakcji Zamęt wypisuje w czacie postacie mijane po drodze | `archetypy/herold/wichrzyciel.md` |
 | `smycz` | początek tury obok postaci pod Zaklęciem Umysłu postaci zapisuje Przygotowanie w pamięci walki | `archetypy/mag/roza-cieni.md` |
 | `niewinnosc` | okno ataku na postać ostrzega, gdy stoi ona obok postaci pod jej Zaklęciem Umysłu | `archetypy/mag/roza-cieni.md` |
@@ -1147,6 +1168,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `statystykaCoNajmniej` | `pancerz`, `odpornosc` | Pancerz albo Odporność co najmniej równe tej wartości (wyższa zostaje; Lojalność) | `wartosc`, `naPoziom` |
 | `bezPremii` | `pancerz`, `odpornosc`, `obronaPancerza` | Pancerz albo Odporność równe 0, `obronaPancerza`: Obrona bez premii z pancerza (Zemsta, Litania Pękniętej Ziemi) | |
 | `obrazeniaZaklec` | `wszystkie` | tyle więcej obrażeń z „Nałóż” zaklęć tej postaci (nie przy leczeniu; Animusz) | `wartosc` |
+| `atakWKsztalcie` | `stozek`, `linia` | ataki postaci w kształcie: `stozek` o długości `wartosc` metrów (0: zasięg broni; Uderzenie Fali), `linia`: także postacie między atakującym a celem, jako zwykłe cele (Litania Świętej Włóczni). Okno ataku wypisuje, kogo jeszcze nie wskazano, i nie ogranicza liczby celów; zwykle w `czasowy` | `wartosc` (tylko `stozek`) |
 | `zamiastZbroi` | `pancerz` | Pancerz równy tej wartości zamiast Pancerza z założonych pancerzy, gdy jest wyższy (nie sumuje się); zwykle w efekcie nakładanym (`czasowy`) z `naPoziom` | `wartosc`, `naPoziom` |
 | `kosztRozwoju` | atrybut, np. `krzepa`, `nowaUmiejetnosc` albo `darmowyPoziom` | zmienia koszt rozwoju w PD (karta i kreator postaci): przy atrybucie `wartosc` to PD więcej za każdy poziom, a `mnoznik` zastępuje zwykły koszt „10 × nowy poziom” (Wola 20); `nowaUmiejetnosc`: PD więcej za naukę umiejętności od zera; `darmowyPoziom` (tylko w poziomie archetypu i typu, bez liczby): jeden poziom umiejętności bez PD, `umiejetnosc` to grupa `bojowa` (Alchemia, Broń Ciężka, Broń Lekka, Walka Wręcz), `charyzma` (umiejętności Charyzmy bez Magii) albo jedna umiejętność; przy zdolności na karcie pojawia się przycisk „Podnieś” | `wartosc`, `mnoznik`, `umiejetnosc` |
 | `mutacja` | `poziom`, `bezKarZdrowia` | `poziom`: poziom mutacji Dotkniętego Mgłą w `wartosc`; karta odejmuje 2 Zdrowia za poziom i 1 Splendor za każde 2 poziomy wszystkich mutacji; `bezKarZdrowia` (Odmieniony): mutacje nie zabierają Zdrowia | `wartosc` (tylko `poziom`) |
@@ -1154,7 +1176,7 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
 | `atrybutRowny` | atrybut albo `fizyczneLiczby`; tylko w `czasowy` | atrybut równy liczbie wpisanej przy „Nałóż” (0: bez zmiany); poziomy z innych efektów dochodzą, Zdrowie zostaje z własnej Krzepy (Kształt Bestii) | |
 | `zamach` | `dodatkowyCel`, `drugiCel` | Zamach (reakcja broni Zamach albo darmowe działanie `zamach`) obejmuje 2 cele: `dodatkowyCel` dodaje tyle celów, ile `wartosc`; `drugiCel` dodaje `wartosc` obrażeń drugiemu celowi | `wartosc` |
 | `poteznyAtak` | `pelnaSila`, `naTure` | `pelnaSila`: premia z Potężnego Ataku równa całej Sile zamiast połowy; `naTure`: premia działa na wszystkie ataki do końca tury | `rodzajBroni` (tylko `pelnaSila`) |
-| `stan` | stan z karty postaci, np. `krwawienie`, `oszolomienie`, `powalenie`, `unieruchomienie`, `odsloniecie` | po trafieniu karta ataku pokazuje przycisk „Nałóż: stan” (gracz albo MG klika, system nie nakłada sam) | `wartosc` (poziom), `prog`, `typ`, `atak`, `rodzajBroni`, `nazwaBroni`, `coIlePrzebic`, `zawsze` |
+| `stan` | stan z karty postaci, np. `krwawienie`, `oszolomienie`, `powalenie`, `unieruchomienie`, `odsloniecie` | po trafieniu karta ataku pokazuje przycisk „Nałóż: stan” (gracz albo MG klika, system nie nakłada sam). Działa też w efekcie nakładanym (`czasowy`): postać, na której efekt działa, ma pozycję w oknie ataku (Święty Młot); z `rosnie: true` poziom rośnie z Wzmocnieniami, a ten sam stan z jednego źródła to jedna pozycja z sumą poziomów (Płomienny Zamach: `wartosc: 1` i drugi wpis z `rosnie: true`) | `wartosc` (poziom), `prog`, `typ`, `atak`, `rodzajBroni`, `nazwaBroni`, `coIlePrzebic`, `zawsze` |
 
 - `wartosc`: liczba (domyślnie 1). Może być ujemna, np. kara za cechę negatywną.
 - `zawsze: false`: efekt nie działa sam, tylko pojawia się w oknie rzutu do zaznaczenia (dla warunków typu „gdy
@@ -1200,7 +1222,13 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   (żeton przebył w tej turze co najmniej 5 m, z Trofeum z Dzika 3 m; linii prostej system nie sprawdza), `przebyteCzteryMetry`
   (co najmniej 4 m; Rogi), `koniecTuryBezPrzeciwnika` (postać skończyła ostatnią turę bez przeciwnika obok; Szkoła Łasicy).
   Z pamięci walki: `dwaAtakiDystansowe` (dwa ataki dystansowe w tej turze; Pikujący Sokół), `poPrzygotowaniuBezRuchu`
-  (Przygotowanie w ostatniej turze postaci i od niego bez Ruchu ani przesunięcia żetonu; Postawa Czapli).
+  (Przygotowanie w ostatniej turze postaci i od niego bez Ruchu ani przesunięcia żetonu; Postawa Czapli),
+  `poTrafieniuZCelowaniem` (w tej turze postać zadała z karty ataku obrażenia przeciwnikowi, na którym przed atakiem miała
+  co najmniej 3 Celowania; pozycja „darmowa” raz po każdym takim trafieniu; Płynne ładowanie, Atak i Obrona).
+  Ze stanu postaci w oknie testu: `pelneZatrucie` (punkty Zatrucia sięgają maksimum; Gawędziarz).
+  Tylko na liście akcji, w walce: `przeciwnikZTrzemaCelowaniami` (postać ma na którymś przeciwniku 3 znaczniki Celowania;
+  Ruchome Cienie, Wyrok) i `wskazanyZaskoczonyLubBezReakcji` (cel wskazany klawiszem T jest Zaskoczony, Rozproszony albo
+  nie ma już Reakcji; bez wskazanego celu przycisk wygląda jak zwykle; Znak Śmierci).
   Wzory: `archetypy/herold/_archetyp.md`, `archetypy/wojownik/zbrojny.md`.
 - Zawężenie do zaklęć (tylko przy `inkantacja`, `pula: magia` i `trudnosc: magia`): bez tych pól efekt działa w oknie
   każdego zaklęcia. Kilka pól musi pasować razem.
@@ -1286,7 +1314,8 @@ efekty:
   `flankowaniPrzeciwnicy` (W Ogniu Walki); bez żetonów na mapie gracz wpisuje liczbę sam. Z Okrzyków na postaciach (też tylko
   przy `pula` i `bron`): `twojeOkrzykiNaCelu` (twoje Okrzyki na atakowanym, a w oknie obrony z karty ataku na atakującym;
   Poskromienie, Rozegranie), `sojusznicyZOkrzykiemDoAtaku` i `sojusznicyZOkrzykiemDoObrony` (inne postacie na scenie z twoim
-  Okrzykiem o tej nazwie; Blask Odbity). Trafienia liczą się po kliknięciu „Zadaj obrażenia”
+  Okrzykiem o tej nazwie; Blask Odbity). `podpalenieCelu` (tylko okno ataku): poziom Podpalenia celu (Litania Palącego
+  Wrogów). Trafienia liczą się po kliknięciu „Zadaj obrażenia”
   na karcie ataku. Przy `statystyka` (stała premia na karcie) `zaKazde` przyjmuje tylko nazwę licznika, np. Zasłona ciałem:
   `statystyka: pancerz` z `zaKazde: atakWlasnaTura`.
 - `nazwa` (tylko przy `darmowe`): nazwa przycisku na karcie. Bez niej przycisk nazywa się tak jak atut. Gdy atut ma

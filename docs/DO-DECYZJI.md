@@ -1241,6 +1241,22 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   ruch żetonu po Skoku w tej turze. Zmiana: `ZNIKNIECIE_METRY` w `module/walka/polozenie-ruchu.mjs`.
 - **Rozładowanie Radości**: ostrzeżenie o zasięgu 3 m (z Duchowym wsparciem 10 m) dotyczy postaci wskazanych przed
   kliknięciem. Zmiana: `ZASIEG_RADOSCI` w `module/walka/emocje.mjs`.
+- **Uderzenie Fali: stożek ma długość zasięgu broni**, bo strona podaje tylko, że Przesycenie wydłuża go o 1 metr.
+  Metry z Przesyceń gracz dolicza sam. Inna możliwość: stała długość, np. 3 metry jak w Zionięciu. Zmiana: `wartosc`
+  efektu `atakWKsztalcie` w pliku Emanacji (0 = zasięg broni).
+- **Litania Świętej Włóczni: postacie między atakującym a celem to zwykłe cele tego samego ataku** (każda broni się
+  sama), a nie obrażenia „Na linii” jak przy Błyskawicy. Okno ataku je wypisuje i nie ogranicza liczby celów, a gracz
+  wskazuje je klawiszem T. Inna możliwość: wskazywać je samoczynnie. Zmiana: `ksztaltAtaku` w `module/walka/atak.mjs`.
+- **Dźwięk Emocji liczy sąsiedztwo z mapy przy kliknięciu „Nałóż”**: bez mapy albo gdy MG ogląda inną scenę niż ta
+  z żetonami, Wzmocnienia nie przybywa i gracz poprawia „Ile razy” sam. Dotyczy tylko efektów, które rosną ze
+  Wzmocnieniami. Zmiana: `sasiadUzywajacego` w `module/walka/efekty-czasowe.mjs`, `premiaSasiadow`
+  w `module/rules/efekty-rodzaje.mjs`.
+- **Radosna Ofiara to pozycja okna Wyładowania**, którą zaznacza gracz; system nie sprawdza, czy było przed nią
+  Ofiarowanie. „Sojusznik” to żeton z tym samym nastawieniem co żeton Mnicha; postać bez żetonu albo z nastawieniem
+  neutralnym odpada. Inna możliwość: pytać przy każdym celu. Zmiana: `trafiaCelWyladowania`
+  w `module/rules/efekty-rodzaje.mjs`, `naloz` w `module/walka/efekty-czasowe.mjs`.
+- **Jad Bazylisza zostaje opisem**: Zionięcie dochodzi raz na turę do zwykłego Ataku Wręcz, a długość stożka zależy od
+  sukcesów tego ataku. System nie łączy efektu słowa z testem ataku. Zmiana: dopisek w pliku słowa.
 
 ## Liczenie: atrybuty z efektu
 
@@ -1251,6 +1267,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   z poziomami z atutów i efektów (bez Moda, jak dotąd). Pot Jaryły (+2 Krzepy) przy Krzepie 2 podnosi Zdrowie o 12;
   po końcu efektu maksimum spada, a otrzymane obrażenia zostają. Inna możliwość: Zdrowie tylko z wartości Krzepy, bez
   efektów. Zmiana: `krzepa` w `policzPochodne`, `module/rules/pochodne.mjs`.
+- **Zdrowie 0 albo mniej po końcu takiego efektu: tylko przypomnienie dla MG.** Gdy zmiana albo koniec efektu zbije
+  Zdrowie z dodatniego do 0 lub niżej, MG dostaje szeptem wiadomość i sam rozstrzyga Nieprzytomność albo umieranie.
+  Inna możliwość: skutek jak przy obrażeniach (Nieprzytomność, umieranie z Krwawieniem). Zmiana: `poZmianieZdrowia`
+  w `module/walka/efekty-czasowe.mjs`.
 - **Atrybut wybiera klikający „Nałóż”**: cel `wybrany`, `wybranyFizyczny` i `fizyczneLiczby` (config.WYBORY_ATRYBUTU)
   otwierają okienko przed nałożeniem. Przy „Nałóż na zaznaczone” okienko pyta raz dla wszystkich celów. Samo nakładanie
   (ustawienie świata) i obszar takiego efektu nie nakładają, przycisk czeka na kliknięcie. Inna możliwość: wybór
@@ -1262,8 +1282,11 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **„Do końca zaklęcia” trzyma się Inkantacji rzucającego** (pole `trwaDo: zaklecie`): efekt znika przy końcu albo
   zerwaniu zaklęcia tego, kto go nałożył. W Arkanach zaklęcie trwa tylko w formule bez zamknięcia po jednym słowie
   (Formuła Welesa do słowa Zamknięcia); gdy w chwili kliknięcia zaklęcie już się skończyło, efekt dostaje zwykłe tury
-  z pola „tury” (u Gwałtownego Wzrostu i Kształtu Bestii 0, czyli bez limitu). Zmiana: `trwanieEfektu`
-  w `module/rules/efekty-rodzaje.mjs`, `koniecEfektowZaklecia` w `module/walka/efekty-czasowe.mjs`.
+  z pola „tury” (u Gwałtownego Wzrostu i Kształtu Bestii 0, czyli bez limitu). Efekt zaklęcia liczy tylko to zaklęcie,
+  z którego pochodzi (wiadomość jest jego krokiem albo przedmiot jest tym zaklęciem), a nie inne trwające zaklęcie
+  rzucającego. Efekt zdolności (Wzmocniona Przemiana) liczy każde trwające zaklęcie używającego. Zmiana:
+  `trwanieEfektu` i `trwaToZaklecie` w `module/rules/efekty-rodzaje.mjs`, `warunkiTrwania` i
+  `koniecEfektowZaklecia` w `module/walka/efekty-czasowe.mjs`.
 - **Pomazaniec Boży i Nieustająca Łaska to skrypty** (`pomazaniecBozy`, `nieustajacaLaska`): Łaska na sobie w walce
   trwa do usunięcia walki z trackera, a Łaska w czasie Litanii do jej końca. Poza walką i bez Litanii Łaska trwa zwykłą
   rundę. Zmiana: `przedluzenie` w `SKRYPTY_ATUTOW`, `module/config.mjs`.
@@ -1314,6 +1337,13 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   ręcznie (klik na karcie postaci, menu żetonu) wchodzi, bo to decyzja gracza albo MG. Inna możliwość: zdejmować przy
   nałożeniu odporności także stany, które postać już ma. Zmiana: `zmienStan` i `odpornyNa` w
   `module/documents/actor.mjs`, `nalozZmiany` w `module/walka/efekty-czasowe.mjs`.
+- **Koszt własny postaci nie jest stanem „otrzymanym”**: Zmęczenie z szybszej podróży i z Zerwania przechodzi przez
+  odporność. Inny stan ze skutku nieudanego zaklęcia (np. Podpalenie) odporność zatrzymuje. Zmiana: `zmeczenieZKarty`
+  w `module/czat/karty.mjs`, `wykonajSkutek` w `module/walka/magia.mjs`.
+- **Wybór „negatywnej” Przypadłości pomija Inspirację, Szał, Flankowanie i Osaczenie**: Szał postać zwykle wybiera
+  sama i daje premię, a Flankowanie i Osaczenie wynikają z ustawienia na mapie. To samo przy podnoszeniu posiadanych
+  stanów (Przeklinający Wrogów). Odporność „negatywne” (Lot Raroga) chroni dalej przed wszystkim poza Inspiracją.
+  Inna możliwość: pomijać tylko Inspirację. Zmiana: `STANY_POZA_NEGATYWNYMI` w `module/config.mjs`.
 - **Litania Lotu Raroga chroni przed stanami negatywnymi**, czyli każdym stanem poza Inspiracją (`negatywne`,
   config.STANY_POZYTYWNE). Kary z efektów, które nie są stanami (mniej kości, niższy atrybut), nadal działają. Inna
   możliwość: wyłączać też takie efekty. Zmiana: `odpornoscNaStan` w `module/rules/efekty-rodzaje.mjs`.
@@ -1337,9 +1367,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Siła 0 wyzwala postać**: gdy nieudane Wyzwolenia zbiją Siłę do 0, Unieruchomienie znika. Inna możliwość: Siła 0
   znaczy, że następny test Wyzwolenia ma Trudność 0. Zmiana: `zmienSileUnieruchomienia`
   w `module/documents/actor.mjs`.
-- **Spadek Siły obniża każde źródło ponad nową Siłę**, a wzrost (Pętanie, Poprawa Chwytu, Nić Zwątpienia) podnosi
-  najsilniejsze źródło. Gdy żaden efekt celu nie zna Siły (stan z menu żetonu), nowy efekt wchodzi jako osobny stan
-  z własną Siłą. Zmiana: `planZmianySily` w `module/rules/efekty-rodzaje.mjs`.
+- **Spadek Siły obniża każde źródło ponad nową Siłę.** Wzrost (Pętanie, Poprawa Chwytu, Nić Zwątpienia) zapisuje
+  całą Siłę (dotychczasową i dodaną) w nowym efekcie, więc gdy starsze, krótsze źródło minie (Bazyleum), dodana Siła
+  zostaje do końca efektu, który ją dodał. Gdy żaden efekt celu nie zna Siły (stan z menu żetonu), nowy efekt wchodzi
+  z własną Siłą. Zmiana: `planZmianySily` i `dodanieSily` w `module/rules/efekty-rodzaje.mjs`.
 - **Petarda Uklejcowa** zapisuje Siłę strefy przez pole `wybuch.razy` (6, 5, 4) i `silaRosnie: 1`. Zmiana: plik
   petardy.
 
@@ -1365,10 +1396,72 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   `bron: nieuniknione`); ochrona z atutów celu działa dalej. Inna możliwość: także bez ochrony z atutów. Zmiana:
   `wynikCelu` w `module/czat/karty.mjs`.
 - **Przeklinający Wrogów podnosi każdy stan z poziomami, który cel ma** (pole `podnies`, `posiadane`), poza
-  Inspiracją; Krwawienie dostaje nowe Krwawienie. Stany bez poziomów (np. Powalenie) się nie zmieniają. Zmiana:
+  Inspiracją, Szałem, Flankowaniem i Osaczeniem; Krwawienie dostaje nowe Krwawienie. Stany bez poziomów (np. Powalenie) się nie zmieniają. Zmiana:
   `planPodnoszenia` w `module/rules/efekty-rodzaje.mjs`.
 - **Gładzicielu Nierównych: atrybut wybiera klikający „Nałóż”**, osobno przy każdym kliknięciu (przy „na zaznaczone”
   raz dla wszystkich). Kara do obrony przy Zręczności i Intuicji zostaje do wpisania w oknie obrony. Zmiana: plik
   Wezwania.
 - **Stróżu Niebios i Niespodziewany działają na każdy test Sterowania w tym czasie**, bo system nie odróżnia testu
   w reakcji od innego. Inna możliwość: Sterowanie zostaje opisem. Zmiana: pliki Wezwań.
+
+## Liczenie: stan celu
+
+- **Sowia Pułapka działa od Zasłony do początku następnej tury postaci** i tylko na przeciwników, którzy w chwili ataku
+  stoją obok (z mapy), a nie na tych, którzy stali obok w chwili Zasłony. Strona mówi „twoich następnych ataków” bez
+  końca. Inna możliwość: do końca rundy albo tylko pierwszy atak. Zmiana: `sowiaPulapka` w `SKRYPTY_ATUTOW`
+  (`module/config.mjs`).
+- **Taniec Śmierci działa na pierwszy atak po tej akcji w całej walce**, także w następnej turze (jak Błyskawiczne
+  Natarcie). Inna możliwość: tylko w tej samej turze. Zmiana: `taniecSmierci` w `SKRYPTY_ATUTOW`.
+- **Srebrny Księżyc: „Zasłonięty przeciwnik” to postać, która użyła Zasłony** (do początku swojej następnej tury), a nie
+  cel za przeszkodą (Zasłonięty w oknie ataku). Inna możliwość: także cel za przeszkodą. Zmiana: `srebrnyKsiezyc`
+  w `SKRYPTY_ATUTOW` i `zaskoczenieZPrzebiegu` w `module/walka/atak.mjs`.
+- **Płynne ładowanie i Atak i Obrona liczą Celowanie sprzed ataku**, a trafienie dopiero po kliknięciu „Zadaj obrażenia”
+  na karcie ataku (wtedy system wie, że atak trafił). Każde takie trafienie daje jedno użycie przycisku. Zmiana:
+  `poTrafieniu` w `module/walka/pamiec.mjs`, warunek `poTrafieniuZCelowaniem`.
+- **Ruchome Cienie i Wyrok: warunek to „masz na którymś przeciwniku 3 znaczniki Celowania”**, a nie chwila położenia
+  trzeciego znacznika; Wyrok nie sprawdza Przygotowania ani zasięgu. Ruchome Cienie dostały osobny przycisk reakcji
+  „Wyjście z cienia (Ruchome Cienie)”, bo przycisk z ramki zdolności nie może mieć warunku. Inna możliwość: zapisywać
+  w pamięci walki chwilę położenia trzeciego znacznika (to zmiana w `module/documents/actor.mjs`). Zmiana: warunek
+  `przeciwnikZTrzemaCelowaniami` w `module/rules/wymagania-celu.mjs`.
+- **Znak Śmierci: „wyczerpał wszystkie reakcje” to licznik Reakcji wskazanego celu równy 0**, a Rozproszony liczy się
+  jak Zaskoczony. Zmiana: `warunkiCelowania` w `module/rules/wymagania-celu.mjs`.
+- **Obrona (Obrońca): broniony sojusznik nie wykonał reakcji obronnej w tej turze** (Unik, Parowanie, Zasłona), bo
+  atak, przed którym się broni, jest w tej turze. Inna możliwość: w całej rundzie. Zmiana: `REAKCJE_OBRONNE`
+  i `spelniaWymaganie` w `module/rules/wymagania-celu.mjs`.
+- **Schwytany (Rozszarpanie hieny i warga) to cel ze stanem Unieruchomienie**, bo Schwytanie nakłada Unieruchomienie.
+  Zmiana: pole `wymagaCelu` w plikach bestii.
+- **Gawędziarz: „pełny poziom Zatrucia” to punkty Zatrucia równe maksimum z karty.** Zmiana: `pelneZatrucie`
+  w `module/rules/rany.mjs`.
+- **Litania Palącego Wrogów działa na następny test dotkniętego**, z pozycją „Zużyj” zaznaczoną w oknie (jak Litania
+  Wiekuistej Obecności), i trwa do końca walki, jeśli dotknięty nie zaatakuje. Gdy następnym testem nie jest Atak,
+  gracz odznacza „Zużyj”. Inna możliwość: nowy rodzaj znacznika, który zużywa się tylko przy Ataku. Zmiana: plik Litanii.
+- **Pognębienie: „zasięg twojej broni” to zasięg broni białej**, jak przy Wojskowym Przygotowaniu. Zmiana:
+  `polozeniePoRuchu` w `module/walka/polozenie-ruchu.mjs`.
+
+## Liczenie: wynik ataku
+
+- **Grzmot: próg 5 obrażeń.** Wybrano: przycisk Oszołomienia pojawia się, gdy trafienie Atakiem Okazyjnym zada co
+  najmniej 5 obrażeń dowolnego typu, bo dodatkowe obrażenia Grzmotu system liczy w typie broni. Inna możliwość: tylko
+  obrażenia Obuchowe (pole `typ: obuchowe` przy stanie). Gdzie zmienić: `content/dzika-magia/smutek/grzmot.md`.
+- **Ogłuszenie to Oszołomienie** (Grzmot, Święty Młot, Z dwóch nóg). Zasady nie mają stanu Ogłuszenie. Gdzie zmienić:
+  pole `stan` w tych plikach.
+- **Trucizna Kikimory.** Wybrano: „zrani” znaczy co najmniej 1 Obrażenie Fizyczne po Pancerzu ze wszystkich części
+  ataku, a 2 Obrażenia Fizyczne trucizny omijają Pancerz i Odporność (`nieuniknione: true`). Inna możliwość: trucizna
+  przez Pancerz. Gdzie zmienić: `content/bestiariusz/robactwo/kikimora.md` i `dorosla-kikimora.md`.
+- **Kietlicz.** Wybrano: najwyżej 3 dodatkowe bijaki (broń ma 4, jeden trafia zwykłym atakiem), 2 obrażenia każdy,
+  w typie broni, bez Pancerza, przez Odporność. Inne możliwości: bez limitu albo każdy bijak przez Pancerz. Gdzie
+  zmienić: `KIETLICZ` w `module/rules/skrypty.mjs`, pozycja w `module/czat/karty.mjs` (wynikCelu).
+- **Wyczucie Momentu.** Wybrano: Odsłonięcie zostaje na atakującym, dopóki ktoś go nie zdejmie (`tury: 0`). Gdzie
+  zmienić: `content/archetypy/lotr/zabojca.md`.
+- **Litania Łamacza Światów: „do końca rundy”.** Wybrano jak w innych Litaniach: do początku następnej tury Kapłana.
+  Gdzie zmienić: `czasowy` w `content/wiara/litanie-uswiecenia/litania-lamacza-swiatow.md`.
+- **Szansa (Wichrzyciel).** Wybrano: sojusznik to żeton o tym samym nastawieniu; zasięgu Wichrzyciela system nie
+  sprawdza. Gdzie zmienić: `okazjeZeSceny` w `module/rules/skrypty.mjs`.
+- **Karniak (Prowokator).** Wybrano: „pod wpływem Okrzyku” znaczy, że na atakującym jest efekt Okrzyku Prowokatora
+  nałożony przyciskiem „Nałóż”. Okrzyk bez efektu na postaci się nie liczy. Liczy się chybienie każdego ataku tego
+  przeciwnika, nie tylko na Prowokatora. Gdzie zmienić: `okazjeZeScenyAtaku` w `module/walka/atak.mjs`.
+- **Tam!** Wybrano: „Nałóż” jest także bez sukcesu, bo zasady nie każą rzucać. Dotyczy każdego okrzyku z
+  `wymagane: 0`. Gdzie zmienić: `stanKarty` w `module/walka/efekty-czasowe.mjs`.
+- **Bezpośrednie Trafienie.** Wybrano: każde trafienie rzutem preparatu w przeciwnika (nie w miejsce) to trafienie
+  w cel, w który się celowało; 1 obrażenie Obuchowe przez Odporność. Gdzie zmienić:
+  `content/atuty/bezposrednie-trafienie.md`.

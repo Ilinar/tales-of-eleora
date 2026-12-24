@@ -38,6 +38,7 @@ efekty:
   # Poziom 7 – Płynne ładowanie: darmowe Przeładowanie po trafieniu przeciwnika z co najmniej 3 znacznikami Celowania.
   - darmowe: przeladowanie
     opis: Gdy trafisz przeciwnika, na którym masz co najmniej 3 znaczniki Celowania.
+    gdy: poTrafieniuZCelowaniem
     odPoziomu: 7
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
@@ -88,7 +89,7 @@ Gdy trafiasz przeciwnika z 3 znacznikami Celowania, Oszałamiasz go.
 
 Zawsze gdy trafiasz przeciwnika, na którym masz co najmniej 3 znaczniki Celowania, możesz natychmiast Przeładować broń.
 
-*W Foundry: wśród darmowych działań jest przycisk „Płynne ładowanie”. Kliknij go po takim trafieniu: Przeładowanie bez zużycia Akcji. Liczbę znaczników sprawdzasz sam.*
+*W Foundry: wśród darmowych działań jest przycisk „Płynne ładowanie”. Kliknij go po takim trafieniu: Przeładowanie bez zużycia Akcji. W walce przycisk jest podświetlony, gdy w tej turze zadałeś z karty ataku obrażenia przeciwnikowi, na którym przed atakiem miałeś co najmniej 3 znaczniki Celowania; bez tego użycie tylko ostrzega. Każde takie trafienie pozwala użyć przycisku raz.*
 
 ## Poziom 8 – Po nogach
 

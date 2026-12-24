@@ -3,6 +3,7 @@
  * Zasłona, rzut Obrony, okrzyk, zaklęcie…) uruchamia istniejący kod, który sam zużywa Akcję albo Reakcję.
  * Pozostałe zużywają koszt (śledzi, nie blokuje) i pokazują opis w czacie.
  */
+import { ostrzezenieWymaganiaCelu } from "./wymagania-celu.mjs";
 import { SYSTEM_ID, ZASOBY, LECZENIE_DZIALANIA, IKONY_PRZEDMIOTOW, ATRYBUTY } from "../config.mjs";
 import { WYCZERPANIE, wyczerpaniePoUzyciu } from "../rules/wyczerpanie.mjs";
 import { kompendium } from "../kompendia.mjs";
@@ -29,6 +30,7 @@ import { uzyjZdolnosciObszaru } from "./obszary-okrzyki.mjs";
 import { czyZdolnoscZObszarem, zdolnoscZObszarem, przedAtakiemZObszarem } from "./obszary-zdolnosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 import { zapiszGuslo, poWyzwoleniu, przedPowaleniem } from "./zdarzenia-magii.mjs";
+import { jestGuslem } from "../rules/zdarzenia-magii.mjs";
 import { ostrzezenieWarunku, jakUnik, dobycie, wyborPostawySowy } from "./zdarzenia-akcji.mjs";
 import { zdarzenieReakcji } from "../rules/zdarzenia-akcji.mjs";
 import { ostrzezenieUsciskuRaka } from "./sprawcy.mjs";
@@ -166,6 +168,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
 async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = {}) {
   // Pozycja z warunkiem z pamięci walki (Płynny Ruch po Dobyciu): bez warunku tylko ostrzeżenie.
   ostrzezenieWarunku(aktor, z);
+  // Wskazany cel bez stanu albo warunku z `czasowy.wymagaCelu` (Rozszarpanie hieny, Obrona): tylko ostrzeżenie.
+  ostrzezenieWymaganiaCelu(aktor, item);
   // Uścisk Raka: ile razy w turze, według nałożonych Unieruchomień (walka/sprawcy.mjs).
   if (item?.system?.skrypt === "usciskRaka") ostrzezenieUsciskuRaka(aktor, z);
   if (z.uzycie === "okrzyk") return item && rzutOkrzyku(aktor, item, { szybki });
@@ -384,7 +388,10 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
   // Dodatkowy Głos (Szeptun 2): przycisk „Nałóż” Szeptów na dodatkowy cel i lista postaci, które mają już Szepty.
   const glos = z.wywolanie === "dodatkowyGlos" ? dodatkowyGlos(aktor) : null;
   if (glos?.dopisek) dopisekMagii = [dopisekMagii, glos.dopisek].filter(Boolean).join(" ");
-  return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga, nakladanie: glos?.nakladanie ?? [],
+  // Krwawe Gusła (Szeptun 7): karta Guseł ma też „Nałóż” z efektem tej zdolności (obrażenia od Krwawienia celu).
+  const krwawe = jestGuslem(z) ? (aktor.system.skrypty ?? []).filter(x => x.skrypt === "krwaweGusla")
+    .map(x => daneNakladania(aktor, aktor.items.get(x.id))).filter(Boolean) : [];
+  return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga, nakladanie: [...(glos?.nakladanie ?? []), ...krwawe],
     dopisek: [zaslona ? game.i18n.format("EL.Atut.skrypty.zaslonaPrzyZdolnosci", { zrodlo: zaslona.zrodlo, wartosc: aktor.system.zaslona.ile > 1 ? aktor.system.zaslona.laczna : aktor.system.zaslona.wartosc }) : "", dopisekMagii]
       .filter(Boolean).join(" ") }));
 }

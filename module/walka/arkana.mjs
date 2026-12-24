@@ -11,6 +11,7 @@
  * formułę (i na jej końcu), czat dostaje kartę efektów: wszystkie słowa formuły, każde z ramką „Nałóż”, której pole
  * „Ile razy” ma Wzmocnienia tego słowa.
  */
+import { ostrzezenieWymaganiaCelu } from "./wymagania-celu.mjs";
 import { SYSTEM_ID, MAGIA, GRUPY_SLOW } from "../config.mjs";
 import { przeprowadzTest } from "./testy.mjs";
 import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji, kartaObrazenZaBrak, poziomDlaPostaci, obszarNaKarte } from "./magia.mjs";
@@ -148,6 +149,8 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
   const zp = { ...z, poziom: poziom.poziom };
   // Słowo poza formułą działa od razu: jego „Nałóż” i obszar są na karcie testu (obszar zmieniany w przedRzutem).
   const nakladanie = poza ? daneNakladania(aktor, item) : null;
+  // Wskazany cel bez stanu z `czasowy.wymagaCelu` (Kokon: 3 poziomy Unieruchomienia): tylko ostrzeżenie.
+  ostrzezenieWymaganiaCelu(aktor, item);
   const obszar = poza ? obszarNaKarte(aktor, item, 0, nakladanie) : null;
   // Zdarzenia magii (walka/zdarzenia-magii.mjs): Inkantacja za Reakcję ze zdolności z warunkiem, Wodne Oko, Bryzar.
   const rodzaj = ocena.rodzaj || z.rodzaj || "";

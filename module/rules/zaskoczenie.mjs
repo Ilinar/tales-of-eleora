@@ -13,6 +13,10 @@
  * - `zdolnosc`: tylko atak z ramki o tej nazwie (Zaskakujący Cios: Grad Ciosów); bez tej ramki skrypt nie daje pozycji;
  * - `improwizowana`: tylko atak Bronią Improwizowaną (Przewaga); inną bronią skrypt nie daje pozycji;
  * - `nowyCel`: cel, którego postać jeszcze nie atakowała w tej walce (Niespodziewany Strzał; zdarzenie `atak@<cel>`);
+ * - `okazyjny`: tylko Atak Okazyjny (Nagły Atak); innym atakiem skrypt nie daje pozycji;
+ * - `stanCelu`: cel ma ten stan (Rozwiązanie: Unieruchomiony); pole celu `stany`, bez aktora „nie wiadomo”;
+ * - `celZaslona`: cel użył Zasłony (Srebrny Księżyc, skrypt broni); pole celu `zaslania`;
+ * - `obok`: cel stoi obok atakującego według mapy (Sowia Pułapka, razem z `pamiec`); pole celu `obok`, bez mapy null;
  * - skrypt z `towarzysz` działa u właściciela, a warunek sprawdza pamięć jego Zwierzęcego Towarzysza (Lot śmierci,
  *   Skrycie): Komenda zapisuje zdarzenie w pamięci towarzysza.
  */
@@ -57,10 +61,12 @@ export function skryptyPrzebiegu(wlasne = [], wlasciciele = []) {
  * @param {((zdarzenie: string, okres: string) => number)|null} o.licznik  licznik zdarzeń atakującego; null poza walką
  * @param {string} [o.zdolnosc]  nazwa ramki, z której jest atak
  * @param {boolean} [o.improwizowana]  atak Bronią Improwizowaną
- * @param {{aktor?: string, token?: string}[]} [o.cele]
+ * @param {boolean} [o.okazyjny]  Atak Okazyjny
+ * @param {{aktor?: string, token?: string, stany?: object|null, zaslania?: boolean|null, obok?: boolean|null}[]} [o.cele]
+ *   `stany`: stany celu (null bez aktora), `zaslania`: cel użył Zasłony, `obok`: cel obok atakującego (null bez mapy)
  * @returns {{zrodlo: string, cele: (boolean|null)[]}[]}  ocena każdego celu (bez celów: jedna ocena)
  */
-export function zrodlaZPrzebiegu(skrypty = [], { warunek = null, licznik = null, zdolnosc = "", improwizowana = false, cele = [] } = {}) {
+export function zrodlaZPrzebiegu(skrypty = [], { warunek = null, licznik = null, zdolnosc = "", improwizowana = false, okazyjny = false, cele = [] } = {}) {
   const ile = Math.max(1, cele.length);
   const wynik = [];
   for (const s of skrypty) {
@@ -68,6 +74,7 @@ export function zrodlaZPrzebiegu(skrypty = [], { warunek = null, licznik = null,
     if (!d) continue;
     if (d.zdolnosc && norm(d.zdolnosc) !== norm(zdolnosc)) continue;
     if (d.improwizowana && !improwizowana) continue;
+    if (d.okazyjny && !okazyjny) continue;
     let oceny;
     if (d.nowyCel) {
       oceny = Array.from({ length: ile }, (_, i) => {
@@ -78,6 +85,12 @@ export function zrodlaZPrzebiegu(skrypty = [], { warunek = null, licznik = null,
       const tak = warunek ? !!warunek(d.pamiec) : null;
       oceny = Array(ile).fill(tak);
     } else oceny = Array(ile).fill(true);
+    // Warunki celu łączone z warunkiem pamięci: oba muszą być spełnione; „nie wiadomo” zostaje, gdy żaden nie mówi „nie”.
+    const celu = (i, f) => { const c = cele[i]; const v = c ? f(c) : null; return v === undefined ? null : v; };
+    const i2 = (a, b) => (a === false || b === false ? false : a === null || b === null ? null : true);
+    if (d.stanCelu) oceny = oceny.map((o, i) => i2(o, celu(i, c => (c.stany ? !!c.stany[d.stanCelu] : null))));
+    if (d.celZaslona) oceny = oceny.map((o, i) => i2(o, celu(i, c => (c.zaslania ?? null))));
+    if (d.obok) oceny = oceny.map((o, i) => i2(o, celu(i, c => (c.obok ?? null))));
     wynik.push({ zrodlo: s.zrodlo ?? "", cele: oceny });
   }
   return wynik;

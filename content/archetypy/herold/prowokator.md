@@ -52,6 +52,9 @@ efekty:
     odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 3 – Karniak: chybiony atak przeciwnika z efektem twojego Okrzyku daje na karcie przycisk twojego Ataku Okazyjnego.
+  - skrypt: karniak
+    odPoziomu: 3
   # Poziom 9 – Tu cię mam: okno Ataku Okazyjnego pisze, ile różnych Okrzyków działa na cel.
   - skrypt: tuCieMam
     odPoziomu: 9
@@ -72,7 +75,7 @@ Gdy kończysz ruch na polu sąsiadującym z przeciwnikiem, możesz wykonać na n
 
 Nietrafione Ataki przeciwników pod wpływem twoich Okrzyków prowokują twój Atak Okazyjny.
 
-*W Foundry: gdy przeciwnik pod wpływem twojego Okrzyku chybi, kliknij „Atak Okazyjny” na liście reakcji. System nie sprawdza, czy atak chybił.*
+*W Foundry: gdy przeciwnik z efektem twojego Okrzyku (nałożonym przyciskiem „Nałóż”) chybi atakiem z karty, karta ataku ma po obronie przycisk „Atak Okazyjny” z nazwą tej zdolności. Zużywa to twoją Reakcję. Twój żeton musi być na mapie tej sceny. Okrzyk bez efektu na postaci się nie liczy: wtedy kliknij „Atak Okazyjny” na liście reakcji.*
 
 ## Poziom 4 – Rozegranie
 

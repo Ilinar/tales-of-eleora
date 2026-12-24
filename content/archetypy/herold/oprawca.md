@@ -37,6 +37,9 @@ efekty:
     odPoziomu: 10
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 3 – Pognębienie: Przerażony przeciwnik rusza się w zasięgu twojej broni białej, karta z Atakiem Okazyjnym.
+  - skrypt: pognebienie
+    odPoziomu: 3
   # Poziom 9 – Dorżnięcie: po drugim różnym Okrzyku nałożonym w tej turze na tę samą postać wiadomość z darmowym atakiem (raz na turę).
   - skrypt: dorzniecie
     odPoziomu: 9
@@ -57,7 +60,7 @@ W ramach Okrzyku możesz wykonać Podstawowy Ruch.
 
 Każdy ruch Przerażonego przeciwnika w zasięgu twojej broni prowokuje Atak Okazyjny.
 
-*W Foundry: gdy Przerażony przeciwnik rusza się w zasięgu twojej broni, kliknij „Atak Okazyjny” na liście reakcji. Stanu Przerażenia ani ruchu system tu nie sprawdza.*
+*W Foundry: gdy na mapie przeciwnik ze stanem Przerażenie rusza się w zasięgu twojej broni białej, czat pokazuje kartę z przyciskiem Ataku Okazyjnego. Bez mapy albo przy ruchu, którego nie widać na mapie, kliknij „Atak Okazyjny” na liście reakcji sam.*
 
 ## Poziom 4 – Utrata Woli
 

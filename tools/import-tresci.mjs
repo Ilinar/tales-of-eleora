@@ -158,8 +158,11 @@ function czasowyDoPliku(c, domyslny = "turaCelu") {
     ...(s.stan === "unieruchomienie" && s.silaUnieruchomienia && { silaUnieruchomienia: s.silaUnieruchomienia }),
     // Siła Unieruchomienia zapisana w stanie: liczba, wzrost za „Ile razy” i dodawanie do istniejącego stanu.
     ...(s.stan === "unieruchomienie" && s.sila > 0 && { sila: s.sila }), ...(s.stan === "unieruchomienie" && s.silaRosnie > 0 && { silaRosnie: s.silaRosnie }),
-    ...(s.stan === "unieruchomienie" && s.silaDodaj && { silaDodaj: true }) }));
-  if (c.obrazenia?.length) w.obrazenia = c.obrazenia.map(o => ({ typ: o.typ, wartosc: o.wartosc, ...(o.rosnie && { rosnie: true }), ...(o.nieuniknione && { nieuniknione: true }) }));
+    ...(s.stan === "unieruchomienie" && s.silaDodaj && { silaDodaj: true }), ...(s.stan === "krwawienie" && s.podnosi && { podnosi: true }) }));
+  // Obrażenia razy atrybut używającego albo poziom stanu celu i pozycja tylko przy celu z tyloma poziomami stanu.
+  if (c.obrazenia?.length) w.obrazenia = c.obrazenia.map(o => ({ typ: o.typ, wartosc: o.wartosc, ...(o.rosnie && { rosnie: true }), ...(o.nieuniknione && { nieuniknione: true }),
+    ...(o.naPoziom && { naPoziom: o.naPoziom }), ...(o.zaStanCelu && { zaStanCelu: o.zaStanCelu }),
+    ...(o.gdyStanCelu && { gdyStanCelu: o.gdyStanCelu }), ...(o.gdyStanCelu && o.gdyPoziomCelu > 0 && { gdyPoziomCelu: o.gdyPoziomCelu }) }));
   // Jednorazowy znacznik, powtórne „Nałóż” i efekt bez liczb (rules/znaczniki.mjs).
   if (c.jednorazowy) w.jednorazowy = c.jednorazowy;
   if (c.wielokrotny) w.wielokrotny = true;
@@ -170,6 +173,9 @@ function czasowyDoPliku(c, domyslny = "turaCelu") {
   if (c.podnies?.length) w.podnies = c.podnies.map(z => ({ stan: z.stan, poziom: z.poziom, ...(z.rosnie && { rosnie: true }) }));
   if (c.trwaDo) w.trwaDo = c.trwaDo;
   if (c.trwaZeStanem) w.trwaZeStanem = c.trwaZeStanem;
+  // Warunek celu przy użyciu (rules/wymagania-celu.mjs).
+  if (c.wymagaCelu) w.wymagaCelu = c.wymagaCelu;
+  if (c.wymagaPoziomu) w.wymagaPoziomu = c.wymagaPoziomu;
   return w;
 }
 

@@ -45,7 +45,7 @@ Możesz używać Ukrytej Inkantacji również poza walką – w takiej sytuacji 
 
 Trudność Wyzwolenia się spod twoich Zaklęć Umysłu jest o 2 wyższa.
 
-*W Foundry: system tego nie liczy. Gdy postać próbuje się wyzwolić spod twojego Zaklęcia Umysłu, przypomnij MG o Trudności wyższej o 2.*
+*W Foundry: system nie prowadzi testu wyzwolenia spod Zaklęć Umysłu, więc tego nie liczy. Gdy postać próbuje się wyzwolić spod twojego Zaklęcia Umysłu, przypomnij MG o Trudności wyższej o 2.*
 
 ## Poziom 3 – Dotyk Róży
 

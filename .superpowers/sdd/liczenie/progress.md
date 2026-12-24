@@ -44,3 +44,22 @@ Plan: C:\Users\luczy\.claude\plans\co-jest-w-projekcie-radiant-pearl-of-c925c12a
 - Worker D: 2.1 +14 (58/77), Niosący Pył → opis, zaległa dokumentacja zrobiona; zostało 19 — wysłane temu samemu. Pada test premie-sojusznikow.test.mjs:57 (wartosciUzywajacego zwraca pancerz/odpornosc — zmiana workera C).
 - Worker C: 4.3–4.6 27/27 (+Nadzieja Żaka). 845 testów. Etap 4 gotowy, bez commita (czeka na D). Wysłany reviewer etapu 4.
 - Worker D: 2.1 69/77. Pytania D i C dopisane jako 184–205. Decyzja (moja): Język Ognia, Zdradzieckie Podszepty, Przegrupowanie → opis; Uderzenie Fali, Litania Świętej Włóczni, Jad Bazylisza (efekt „kształt ataku”), Dźwięk Emocji, Radosna Ofiara (inne Nałóż dla części celów) → razem z poprawkami etapu 4. Commit 2.1 reszta + 4.3–4.6.
+- Wysłany worker E: 2.2+2.3 (najpierw 3 pozycje 2.1 do opisu). Czeka: przegląd etapu 4 → poprawki + 5 pozycji 2.1 (kształt ataku z efektu, Nałóż dla części celów).
+- Przegląd etapu 4: 12 znalezisk (najpoważniejsze: cofnięcie nie przywraca efektu usuniętego w całości; Siła do wygasającego źródła; Koncentracja oddana podwójnie; Zdrowie ≤ 0 po końcu efektu bez skutku). Wysłane workerowi C razem z 5 pozycjami 2.1.
+- Worker E: 3 pozycje 2.1 → opis; 2.2 18/32 (Potęga Manipulacji → opis), 14 czeka na pliki efektów (po workerze C); 2.3 0/33 — wysłane temu samemu. 856 testów.
+- Pytania E do dopisania (sekcja „Liczenie: stan celu”):
+  1. Sowia Pułapka: jak długo po Zasłonie przysługuje Atak z Zaskoczenia? Przyjęte: do końca własnej tury.
+  2. Taniec Śmierci: Zaskoczenie w tej samej turze co użycie? Przyjęte: przez całą walkę, przed pierwszym atakiem.
+  3. Srebrny Księżyc: co znaczy „Zasłonięty” cel? Przyjęte: cel z aktywną Zasłoną.
+  4. Obrona (Obrońca): „nie użył Reakcji obronnej” w tej turze czy rundzie? Przyjęte: w turze.
+  5. Wyrok i Ruchome Cienie: kiedy liczy się warunek 3 Celowań? Przyjęte: gdy przeciwnik ma 3 Celowania.
+- Worker C: poprawki przeglądu etapu 4 1–12 zrobione; 2.1 zamknięta 73/73 (atakWKsztalcie: Uderzenie Fali, Włócznia; Dźwięk Emocji; Radosna Ofiara; Jad Bazylisza → opis). 857 testów. Wysłane: 14 pozycji 2.2 temu samemu.
+- Pytania C (2.1) do dopisania (sekcja „Liczenie: położenie”): Uderzenie Fali — długość stożka? Przyjęte: zasięg broni. Litania Świętej Włóczni — postaci na linii to zwykłe cele ataku? Przyjęte: tak. Radosna Ofiara — czy wymaga wcześniejszego Ofiarowania? Przyjęte: system nie sprawdza, pomija neutralnych.
+- Worker E: 2.3 14/31 (Asan Tratowanie, Rozgniatanie → opis); 862 testy. Zostało 17 (część wymaga skryptów w efekcie nakładanym; Rozszarpanie — Nałóż na karcie Komendy).
+- Pytania E (2.3) do dopisania (sekcja „Liczenie: wynik ataku”):
+  1. Grzmot: Ogłuszenie po 5 obrażeniach Ogłuszających czy dowolnych? Przyjęte: dowolnych.
+  2. Trucizna Kikimory: czy 2 Obrażenia Fizyczne trucizny zmniejsza Pancerz? Przyjęte: nie, omija Pancerz i Odporność.
+  3. Kietlicz: najwyżej 3 dodatkowe bijaki i czy Pancerz zmniejsza każdy? Przyjęte: najwyżej 3, bez Pancerza, z Odpornością.
+  4. Wyczucie Momentu: jak długo trwa Odsłonięcie? Przyjęte: do zdjęcia.
+  5. Karniak: chybienie każdego ataku przeciwnika pod Okrzykiem czy tylko na Prowokatora? Przyjęte: każdego.
+  6. Litania Łamacza Światów: „do końca rundy” to koniec rundy czy następna tura Kapłana? Przyjęte: do następnej tury Kapłana.

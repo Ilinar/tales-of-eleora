@@ -9,7 +9,7 @@ import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany, penetracjaZPrzebic } from "../rules/obrazenia.mjs";
 import { cechyBroni } from "../rules/bron.mjs";
-import { preparatyCelu, obrazeniaKontry, atakiOkazyjne, skutkiTrafien } from "../rules/skrypty.mjs";
+import { preparatyCelu, obrazeniaKontry, atakiOkazyjne, skutkiTrafien, obrazeniaKietlicza } from "../rules/skrypty.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { wydajHeroizm, wydajZasob } from "../rules/heroizm.mjs";
@@ -94,7 +94,7 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     const zObrony = { ...(kontra.length ? { kontra } : {}), ...(o.przekierowanie && o.reakcja === "unik" ? { przekierowanie: o.przekierowanie } : {}), ...zOkazji };
     // Przytłaczająca Siła: chybiony atak i tak zadaje obrażenia Obuchowe (połowa Siły), przez Odporność.
     if (!(e.pudlo > 0)) return { ...r, ...zObrony };
-    const pudlo = policzObrazenia({ typ: "obuchowe", bazowe: e.pudlo, odpornosc: o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona });
+    const pudlo = policzObrazenia({ typ: "obuchowe", bazowe: e.pudlo, odpornosc: e.bezOchrony ? 0 : o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona });
     return { ...r, obrazenia: [pudlo], stany: [], pudlo: true, ...zObrony };
   }
   // Rozpoznanie Gruntu: obrażenia broni 0 (zadają je tylko Przebicia i premie), a trafienie daje atakującemu Celowanie +1
@@ -145,6 +145,9 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   for (const x of skutki.obrazenia) {
     obrazenia.push({ ...policzObrazenia({ typ: typAtaku(karta), bazowe: x.bazowe, odpornosc: o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: x.zrodlo });
   }
+  // Kietlicz: dodatkowe bijaki za Przebicia, osobna pozycja bez Pancerza.
+  const bijaki = e.kietlicz ? obrazeniaKietlicza(r.przebicie) : 0;
+  if (bijaki > 0) obrazenia.push({ ...policzObrazenia({ typ: typAtaku(karta), bazowe: bijaki, odpornosc: o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: "kietlicz" });
   const stany = polaczStany(
     stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu, { wszystkie: b.poziomStanu ?? 0, ...(e.poziomyStanow ?? {}) }),
     stanyZAtutow(e.stanyAtutow, { zadane: glowne.wynik, typ: glowne.typDocelowy, przebicie: r.przebicie }), skutki.stany);
@@ -169,8 +172,9 @@ function wynikNaLinii(karta, cel, ocena) {
     surowePierwszego = obrazeniaAtakuNaWylot(w.obrazenia[0]);
   }
   const bazowe = obrazeniaNaLinii(cel.linia, e.linia, { oznaczony: !!cel.oznaczony, obrazeniaBroni: b.obrazenia + (e.premiaBroni ?? 0), surowePierwszego });
-  const obrazenia = [{ ...policzObrazenia({ typ: typAtaku(karta), bazowe, pancerz: o.pancerz + (o.pierwszePancerz ?? 0),
-    odpornosc: o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona, penetracja: (b.penetracja ?? 0) + (e.premiaPenetracji ?? 0) }),
+  // Atak bez Pancerza i Odporności celu (`bron: nieuniknione`) także na linii, jak w wynikCelu.
+  const obrazenia = [{ ...policzObrazenia({ typ: typAtaku(karta), bazowe, pancerz: e.bezOchrony ? 0 : o.pancerz + (o.pierwszePancerz ?? 0),
+    odpornosc: e.bezOchrony ? 0 : o.odpornosc, oszolomiony: o.oszolomiony, ochrona: o.ochrona, penetracja: (b.penetracja ?? 0) + (e.premiaPenetracji ?? 0) }),
     // Bez Na Przestrzał linię daje broń (Błyskawica): inny podpis obrażeń.
     zrodlo: cel.linia === "wylot" ? "naWylot" : e.linia?.zBroni ? "liniaBroni" : "naPrzestrzal" }];
   const stany = cel.linia === "przestrzal" ? skutkiTrafien({ krwaweDziury: e.krwaweDziury }, o, { przestrzal: true }).stany : [];
@@ -700,7 +704,8 @@ async function zmeczenieZKarty({ wiadomosc }, nadawca) {
   const ile = zmeczenieKarty(karta.podroz, ocenKarte(karta));
   if (!ile) return;
   await zmienKarte(message, { typ: "zmeczeniePrzyjete", ile });
-  const { zmiany } = await aktor.zapiszZmiany(() => aktor.zmienStan("zmeczenie", ile));
+  // Koszt własny postaci, nie stan od kogoś: odporność na Zmęczenie (Nadzieja Żaka, Lot Raroga) go nie zatrzymuje.
+  const { zmiany } = await aktor.zapiszZmiany(() => aktor.zmienStan("zmeczenie", ile, { otrzymany: false }));
   await zapiszZastosowanie(message, { klucz: "zmeczeniePodrozy", rodzaj: "zmeczeniePodrozy", kto: nadawca, aktor, zmiany,
     opis: game.i18n.format("EL.Podroz.przyjeto", { ile }) });
 }

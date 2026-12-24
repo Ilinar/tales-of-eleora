@@ -14,6 +14,7 @@ import { celeOkna, poOdpoczynku } from "../rules/okno.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { efektyRzutu } from "../rules/towarzysze.mjs";
 import { dodajLiczbyPolozenia } from "../rules/polozenie.mjs";
+import { pelneZatrucie } from "../rules/rany.mjs";
 import { warunkiWlasne, wskazaneDalejNiz } from "./polozenie.mjs";
 import { zasiegICeleOkrzyku, uwagiOkrzyku } from "../rules/okrzyki.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
@@ -66,7 +67,9 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
   // U bestii także efekty właścicieli dla Zwierzęcego Towarzysza (Wyczucie Sterowania: Sterowanie do Biegania).
   // Warunki z położenia żetonu (Nogi za pas: przeciwnik obok) zaznaczają pozycję same.
   const wlasne = warunkiWlasne(aktor);
-  wiersze.push(...wierszePuliZAtutow(dodajLiczbyPolozenia(wlaczWarunki(efektyRzutu(aktor, game.actors), wlasne.spelnione), wlasne.liczby),
+  // Pełny poziom Zatrucia (Gawędziarz): z karty postaci, także bez walki i mapy.
+  const spelnione = { ...wlasne.spelnione, pelneZatrucie: pelneZatrucie(s.zatrucie) };
+  wiersze.push(...wierszePuliZAtutow(dodajLiczbyPolozenia(wlaczWarunki(efektyRzutu(aktor, game.actors), spelnione), wlasne.liczby),
     ["test", atrybut, umiejetnosc, ...cele].filter(Boolean), puleIPoziomy(s)));
   if (umiejetnosc) {
     wiersze.push(...wierszeZamianyAtrybutu(s.atuty ?? [], { umiejetnosc, atrybut, pule }));

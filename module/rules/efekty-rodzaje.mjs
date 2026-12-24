@@ -4,7 +4,7 @@
  * który znika razem ze swoim stanem. Każdy rodzaj ma listę w config.mjs (WYBORY_ATRYBUTU, ZDEJMOWANIE, LECZENIA,
  * TRWANIE_EFEKTU), więc kolejny wariant dopisuje się tam. Czyste funkcje bez Foundry (testy w Node).
  */
-import { STANY, WYBORY_ATRYBUTU, RODZAJE_Z_WYBOREM, LECZENIA, ZDEJMOWANIE, STANY_POZYTYWNE, SKRYPTY_ATUTOW } from "../config.mjs";
+import { STANY, WYBORY_ATRYBUTU, RODZAJE_Z_WYBOREM, LECZENIA, ZDEJMOWANIE, STANY_POZYTYWNE, STANY_POZA_NEGATYWNYMI, SKRYPTY_ATUTOW } from "../config.mjs";
 
 const n = v => Number(v) || 0;
 
@@ -62,7 +62,7 @@ export function zastosujWyborAtrybutow(efekty = [], wybor = {}) {
 
 /**
  * Ile Przypadłości klikający wybiera przy „Nałóż” (pozycje z `wybor` w ZDEJMOWANIE) i z których stanów celu.
- * Wybór „negatywnych” pomija Przypadłości z STANY_POZYTYWNE; jedna pozycja „wybrany” pozwala wybrać każdą.
+ * Wybór „negatywnych” pomija stany z STANY_POZA_NEGATYWNYMI (Inspiracja, Szał, Flankowanie, Osaczenie); jedna pozycja „wybrany” pozwala wybrać każdą.
  * @param {{stan: string, poziom?: number}[]} zdejmij  pozycje po pomnożeniu
  * @param {Record<string, number>} stany  stany celu (id → poziom)
  * @returns {{ile: number, dostepne: string[]}}
@@ -75,7 +75,7 @@ export function wyborStanow(zdejmij = [], stany = {}) {
     ile += Math.max(1, n(z.poziom));
     if (def.wybor === "wszystkie") tylkoNegatywne = false;
   }
-  const dostepne = Object.keys(stany ?? {}).filter(id => id in STANY && n(stany[id]) > 0 && (!tylkoNegatywne || !STANY_POZYTYWNE.includes(id)));
+  const dostepne = Object.keys(stany ?? {}).filter(id => id in STANY && n(stany[id]) > 0 && (!tylkoNegatywne || !STANY_POZA_NEGATYWNYMI.includes(id)));
   return { ile, dostepne: ile ? dostepne : [] };
 }
 
@@ -170,6 +170,20 @@ export function trwanieEfektu(d = {}, { naSiebie = false, zaklecie = false, walk
 }
 
 /**
+ * Czy trwa zaklęcie, z którego pochodzi efekt (`trwaDo: zaklecie`): rzucający ma trwającą Inkantację, a wiadomość z „Nałóż”
+ * jest jednym z jej kroków albo efekt pochodzi z przedmiotu tej Inkantacji (zaklęcie, Słowo, formuła, Inwokacja).
+ * Inne trwające zaklęcie rzucającego się nie liczy.
+ * @param {{forma?: string, zrodlo?: string, kroki?: {przedmiot?: string, wiadomosc?: string}[]}|null} inkantacja
+ * @param {{wiadomosc?: string, klucz?: string}} skad  id wiadomości i uuid przedmiotu, który nakłada efekt
+ */
+export function trwaToZaklecie(inkantacja, { wiadomosc = "", klucz = "" } = {}) {
+  if (!inkantacja?.forma) return false;
+  const zPrzedmiotu = id => !!id && !!klucz && (klucz === id || klucz.endsWith(`.${id}`));
+  return zPrzedmiotu(inkantacja.zrodlo)
+    || (inkantacja.kroki ?? []).some(k => (!!wiadomosc && k?.wiadomosc === wiadomosc) || zPrzedmiotu(k?.przedmiot));
+}
+
+/**
  * Efekty postaci, które kończą się razem z zaklęciem albo walką: `trwaDo` się zgadza, a przy zaklęciu także ten, kto
  * użył (jego zaklęcie się skończyło).
  * @param {{id: string, system: {trwaDo?: string, uzywajacy?: string}}[]} efekty
@@ -249,14 +263,53 @@ export function planZmianySily(efekty = [], zmiana = 0) {
   return { przed, po, zmiany };
 }
 
+/**
+ * Siła dodana do istniejącego Unieruchomienia (stan z `silaDodaj`: Pętanie, Poprawa Chwytu, Nić Zwątpienia). Nowy wpis
+ * dostaje całą Siłę, dotychczasową i dodaną: Siła to najwyższa liczba ze źródeł, więc gdy starsze źródło minie (Bazyleum
+ * na 3 tury), dodana Siła zostaje z efektem, który ją dodał.
+ * @param {object[]} stany  stany nakładanego efektu
+ * @param {number} silaPrzed  Siła Unieruchomienia celu teraz (0: cel nie jest Unieruchomiony albo Siła nieznana)
+ * @param {(s: object) => number} sila  Siła nakładanego stanu
+ * @returns {{stan: object, przed: number, po: number}|null}  null: stan wchodzi zwykle, z własną Siłą
+ */
+export function dodanieSily(stany = [], silaPrzed = 0, sila = s => n(s?.sila)) {
+  if (!(n(silaPrzed) > 0)) return null;
+  const stan = (stany ?? []).find(s => s?.stan === "unieruchomienie" && s.silaDodaj && sila(s) > 0);
+  return stan ? { stan, przed: n(silaPrzed), po: n(silaPrzed) + sila(stan) } : null;
+}
+
+/* ---------- Wyładowanie Emanacji: Dźwięk Emocji i Radosna Ofiara ---------- */
+
+/**
+ * Dodatkowe Wzmocnienie dla celu (Bard, Dźwięk Emocji: `wzmocnienieSasiadow` w danych nakładania Wyładowania):
+ * 1, gdy cel sąsiaduje z rzucającym (sam rzucający się nie liczy), inaczej 0.
+ * @param {{wzmocnienieSasiadow?: string}} d  dane nakładania
+ * @param {boolean|null} sasiaduje  czy żeton celu stoi obok żetonu rzucającego (null: brak mapy)
+ */
+export const premiaSasiadow = (d = {}, sasiaduje = null) => (d?.wzmocnienieSasiadow && sasiaduje === true ? 1 : 0);
+
+/**
+ * Czy efekt Wyładowania trafia na cel (Mnich, Radosna Ofiara: `tylkoSojusznicy`): tylko sojusznik rzucającego albo on
+ * sam. Bez nastawienia żetonów (relacja „”) efekt nie trafia, żeby nie objąć przeciwnika przez pomyłkę.
+ * @param {{tylkoSojusznicy?: boolean}} d  dane nakładania
+ * @param {"sojusznik"|"przeciwnik"|""} relacja  kim jest cel dla rzucającego (rules/znaczniki.mjs → relacjaZetonow)
+ * @param {boolean} [naSiebie]
+ */
+export const trafiaCelWyladowania = (d = {}, relacja = "", naSiebie = false) => !d?.tylkoSojusznicy || naSiebie || relacja === "sojusznik";
+
 /* ---------- Pancerz i Odporność z efektów ---------- */
 
-/** Najniższe wartości Pancerza i Odporności z efektów `statystykaCoNajmniej` (Lojalność): { pancerz?, odpornosc? }. */
-export function statystykiCoNajmniej(efekty = []) {
+/**
+ * Najniższe wartości Pancerza i Odporności z efektów `statystykaCoNajmniej` (Lojalność): { pancerz?, odpornosc? }.
+ * `naPoziom` (w atucie albo zdolności) mnoży wartość przez pulę atrybutu postaci; w efekcie nakładanym jest już
+ * przeliczony z wartości rzucającego (rules/efekty-czasowe.mjs).
+ * @param {Record<string, number>} [pule]  pule atrybutów postaci
+ */
+export function statystykiCoNajmniej(efekty = [], pule = {}) {
   const w = {};
   for (const e of efekty ?? []) {
     if (e?.rodzaj !== "statystykaCoNajmniej" || e.zawsze === false) continue;
-    w[e.cel] = Math.max(w[e.cel] ?? -Infinity, n(e.wartosc));
+    w[e.cel] = Math.max(w[e.cel] ?? -Infinity, n(e.wartosc) * (e.naPoziom ? n(pule?.[e.naPoziom]) : 1));
   }
   return w;
 }
@@ -278,14 +331,15 @@ export function obrazeniaZPremia(obrazenia = [], premia = 0, leczenia = Object.k
   if (!n(premia)) return obrazenia;
   const i = (obrazenia ?? []).findIndex(o => o.typ !== "leczenie" && !leczenia.includes(o.typ) && (n(o.wartosc) > 0 || o.rosnie));
   if (i < 0) return obrazenia;
-  return obrazenia.map((o, k) => (k === i ? { ...o, wartosc: n(o.wartosc) + n(premia) } : o));
+  // Obrażenia razy poziom stanu celu (Litania Świętego Ognia): premia dochodzi raz, osobno (rules/efekty-czasowe.mjs → obrazeniaDlaCelu).
+  return obrazenia.map((o, k) => (k !== i ? o : o.zaStanCelu ? { ...o, dodatek: n(o.dodatek) + n(premia) } : { ...o, wartosc: n(o.wartosc) + n(premia) }));
 }
 
 /* ---------- Podnoszenie stanów ---------- */
 
 /**
  * Nowe poziomy stanów z pola `podnies` (Przeklinający Wrogów): `stan` z STANY albo `posiadane` (każda Przypadłość
- * z poziomami, którą cel ma, poza STANY_POZYTYWNE), o `poziom`. Krwawienie podaje się zmianą (nowe Krwawienie).
+ * z poziomami, którą cel ma, poza STANY_POZA_NEGATYWNYMI), o `poziom`. Krwawienie podaje się zmianą (nowe Krwawienie).
  * @param {{stan: string, poziom?: number}[]} podnies  pozycje po pomnożeniu
  * @param {Record<string, number>} stany  stany celu (id → poziom)
  * @returns {Record<string, number>}  id → o ile podnieść
@@ -296,7 +350,7 @@ export function planPodnoszenia(podnies = [], stany = {}) {
     const ile = Math.max(0, n(p?.poziom));
     if (!ile) continue;
     const ids = p.stan === "posiadane"
-      ? Object.keys(stany ?? {}).filter(id => STANY[id]?.max > 1 && n(stany[id]) > 0 && !STANY_POZYTYWNE.includes(id))
+      ? Object.keys(stany ?? {}).filter(id => STANY[id]?.max > 1 && n(stany[id]) > 0 && !STANY_POZA_NEGATYWNYMI.includes(id))
       : p.stan in STANY ? [p.stan] : [];
     for (const id of ids) w[id] = (w[id] ?? 0) + ile;
   }
