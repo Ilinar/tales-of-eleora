@@ -125,9 +125,10 @@ export function ruchWzgledemObszaru(typy = [], wSrodku = false) {
 }
 
 /**
- * Punkty na drodze żetonu co `krok` pikseli (z początkiem i końcem każdego odcinka): Mina sprawdza, czy żeton
- * przeszedł przez jej pole, także bez zatrzymania na nim.
- * @param {{x: number, y: number}[]} punkty  punkty drogi w pikselach
+ * Punkty na drodze żetonu co `krok` pikseli, z początkiem i końcem każdego odcinka. Pierwszy punkt to miejsce startu:
+ * służy tylko do porównania (Mina liczy wejście na pole, nie zejście z niego; wchodziNaPole). Odcinek, który kończy
+ * się punktem ze `skok: true` (teleport w Foundry), nie ma punktów pośrednich, a jego koniec też ma `skok: true`.
+ * @param {{x: number, y: number, skok?: boolean}[]} punkty  punkty drogi w pikselach
  * @param {number} krok  odstęp w pikselach (np. pół pola)
  */
 export function punktyNaDrodze(punkty = [], krok = 50) {
@@ -136,12 +137,51 @@ export function punktyNaDrodze(punkty = [], krok = 50) {
   for (let i = 0; i < punkty.length; i++) {
     const b = { x: n(punkty[i].x), y: n(punkty[i].y) };
     if (i === 0) { wynik.push(b); continue; }
+    if (punkty[i].skok) { wynik.push({ ...b, skok: true }); continue; }
     const a = { x: n(punkty[i - 1].x), y: n(punkty[i - 1].y) };
     const ile = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / k);
     for (let j = 1; j <= ile; j++) wynik.push({ x: Math.round(a.x + (b.x - a.x) * j / ile), y: Math.round(a.y + (b.y - a.y) * j / ile) });
     if (!ile) wynik.push(b);
   }
   return wynik;
+}
+
+/**
+ * Czy droga wchodzi na pole: któryś punkt (bez startu) leży na polu, a punkt przed nim nie. Start na polu i zejście
+ * z niego to nie wejście (Saper zostawia Minę pod sobą i odchodzi); zejście i powrót to wejście. Punkt ze `skok: true`
+ * (teleport) nie wchodzi na pole.
+ * @param {{x: number, y: number, skok?: boolean}[]} punkty  punkty drogi (punktyNaDrodze)
+ * @param {(p: {x: number, y: number}) => boolean} naPolu
+ */
+export function wchodziNaPole(punkty = [], naPolu = () => false) {
+  let byl = punkty.length ? naPolu(punkty[0]) : false;
+  for (let i = 1; i < punkty.length; i++) {
+    const jest = naPolu(punkty[i]);
+    if (jest && !byl && !punkty[i].skok) return true;
+    byl = jest;
+  }
+  return false;
+}
+
+/**
+ * Czy tura daje kartę skutków: nie, gdy Foundry ją przeskoczyło (`context.skipped`: pominięci pokonani, przeskok
+ * tur albo rund) i gdy uczestnik jest pokonany.
+ * @param {{skipped?: boolean}|undefined} context  kontekst Combat#_onStartTurn i _onEndTurn
+ * @param {boolean} pokonany  Combatant#isDefeated
+ */
+export const turaDajeKarte = (context, pokonany = false) => !context?.skipped && !pokonany;
+
+/**
+ * Co karta ma przy skutku „zdejmij”: przycisk, gdy postać ma efekt z tego obszaru (klucz z `klucze`) z tym stanem;
+ * uwagę, gdy ma ten stan tylko z innego źródła (zostaje, MG zdejmuje go ręcznie); nic, gdy stanu nie ma.
+ * @param {{stan: string, klucze?: string[]}} z  pozycja `zdejmij` z przyciskiSkutkow
+ * @param {{klucz: string, stany: string[]}[]} efekty  efekty czasowe postaci (klucz i id stanów)
+ * @param {boolean} maStan  czy postać ma ten stan z jakiegokolwiek źródła
+ * @returns {"przycisk"|"uwaga"|null}
+ */
+export function zdejmowanie(z, efekty = [], maStan = false) {
+  if ((efekty ?? []).some(e => (z?.klucze ?? []).includes(e.klucz) && (e.stany ?? []).includes(z.stan))) return "przycisk";
+  return maStan ? "uwaga" : null;
 }
 
 /* ---------- Zdolności właściciela obszaru ---------- */

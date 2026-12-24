@@ -25,4 +25,4 @@ Oliwa z Cykuty pali się równie mocno jak Ognista Oliwa – Podpalając z sił�
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: Oleum, 5x Łodyga Cykuty
 
-*W Foundry: dopóki postać ma ten efekt i się pali, na początku jej tury w walce czat pokazuje kartę z przyciskami „Nałóż” dla Unieruchomienia z Siłą 5 i 3 obrażeń od Zatrucia, także poza obszarem. Po ugaszeniu karta przestaje przychodzić.
+*W Foundry: dopóki postać ma ten efekt i się pali, na początku jej tury w walce czat pokazuje kartę z przyciskami „Nałóż” dla Unieruchomienia z Siłą 5 i 3 obrażeń od Zatrucia, także poza obszarem. Po ugaszeniu karta przestaje przychodzić.*

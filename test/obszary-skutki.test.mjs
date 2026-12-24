@@ -7,9 +7,11 @@ import { fileURLToPath } from "node:url";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 import {
   MOMENTY_SKUTKOW, rodzajSkutku, skutkiDoFlagi, maSkutki, skutkiZFlagi, maSkutkiRuchu, dotknieciPo, ruchWzgledemObszaru,
-  punktyNaDrodze, SKUTKI_ZDOLNOSCI, skutkiZdolnosci, rodzajTestu, przyciskiSkutkow, OBSZARY_ZAKLEC
+  punktyNaDrodze, wchodziNaPole, turaDajeKarte, zdejmowanie, SKUTKI_ZDOLNOSCI, skutkiZdolnosci, rodzajTestu, przyciskiSkutkow, OBSZARY_ZAKLEC
 } from "../module/rules/obszary-skutki.mjs";
 import { flagaObszaru } from "../module/rules/obszary.mjs";
+import { przywrocenieZdjetych } from "../module/rules/cofanie.mjs";
+import { przedmiotNaPlik } from "../tools/import-tresci.mjs";
 import { SKRYPTY_ATUTOW, OBSZARY, STANY } from "../module/config.mjs";
 import { TURY_KRWAWIENIA } from "../module/rules/krwawienie.mjs";
 
@@ -75,7 +77,7 @@ test("ruch względem obszaru: wejście, ruch w środku, wyjście, przejście i p
   assert.deepEqual(ruchWzgledemObszaru([], false), { wejscie: false, ruch: false, wyjscie: false });
 });
 
-test("punkty na drodze co krok, z końcami odcinków", () => {
+test("punkty na drodze co krok, z końcami odcinków (pierwszy to start, do porównania)", () => {
   assert.deepEqual(punktyNaDrodze([{ x: 0, y: 0 }, { x: 200, y: 0 }], 50).map(p => p.x), [0, 50, 100, 150, 200]);
   assert.deepEqual(punktyNaDrodze([{ x: 0, y: 0 }, { x: 0, y: 0 }], 50), [{ x: 0, y: 0 }, { x: 0, y: 0 }]);
   const p = punktyNaDrodze([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 75 }], 50);
@@ -171,4 +173,89 @@ test("pola treści: zły zapis skutków zatrzymuje budowę z czytelnym błędem"
   blad("skutkiObszaru:\n  potem:\n    - efekt: true", /nieznane pole „potem”/);
   blad("skutkiObszaru:\n  wejscie:\n    - test: nieMa", /atrybut albo umiejętność/);
   blad("skutkiObszaru:\n  raz: true", /choć jedną listę/);
+});
+
+test("punkty na drodze: start zostaje do porównania, skok (teleport) bez punktów pośrednich", () => {
+  assert.deepEqual(punktyNaDrodze([{ x: 0, y: 0 }, { x: 200, y: 0, skok: true }], 50), [{ x: 0, y: 0 }, { x: 200, y: 0, skok: true }]);
+  const p = punktyNaDrodze([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 300, y: 0, skok: true }, { x: 300, y: 100 }], 50);
+  assert.deepEqual(p.map(q => [q.x, q.y, !!q.skok]), [[0, 0, false], [50, 0, false], [100, 0, false], [300, 0, true], [300, 50, false], [300, 100, false]]);
+});
+
+test("Mina: liczy się wejście na pole, nie zejście z pola startu ani skok", () => {
+  // Pole Miny: x od 100 do 199 (żeton 1×1 zajmuje [x, x+100), środek Miny w 150).
+  const naPolu = p => p.x <= 150 && 150 < p.x + 100;
+  const droga = (...xs) => punktyNaDrodze(xs.map(x => (typeof x === "number" ? { x, y: 0 } : x)), 50);
+  assert.equal(wchodziNaPole(droga(100, 400), naPolu), false, "Saper zostawia Minę na swoim polu i odchodzi");
+  assert.equal(wchodziNaPole(droga(100, 300, 100), naPolu), true, "zejście i powrót na pole");
+  assert.equal(wchodziNaPole(droga(0, 400), naPolu), true, "przejście przez pole bez zatrzymania");
+  assert.equal(wchodziNaPole(droga(0, 100), naPolu), true, "zatrzymanie na polu");
+  assert.equal(wchodziNaPole(droga(300, 400), naPolu), false, "obok pola");
+  assert.equal(wchodziNaPole(droga(0, { x: 100, y: 0, skok: true }), naPolu), false, "teleport na pole");
+  assert.equal(wchodziNaPole(droga(-300, { x: 0, y: 0, skok: true }, 200), naPolu), true, "teleport, potem zwykły ruch przez pole");
+  assert.equal(wchodziNaPole([], naPolu), false);
+});
+
+test("tura bez karty: przeskoczona przez Foundry albo pokonany uczestnik", () => {
+  assert.equal(turaDajeKarte({ round: 2, turn: 0, skipped: false }, false), true);
+  assert.equal(turaDajeKarte(undefined, false), true);
+  assert.equal(turaDajeKarte({ skipped: true }, false), false);
+  assert.equal(turaDajeKarte({ skipped: false }, true), false);
+});
+
+test("„Zdejmij”: przycisk tylko przy efekcie z tego obszaru, uwaga przy stanie z innego źródła", () => {
+  const z = { stan: "oslepienie", klucze: ["Item.szamura"] };
+  assert.equal(zdejmowanie(z, [{ klucz: "Item.szamura", stany: ["oslepienie"] }], true), "przycisk");
+  assert.equal(zdejmowanie(z, [{ klucz: "Item.szamura", stany: ["podpalenie"] }, { klucz: "Item.inny", stany: ["oslepienie"] }], true), "uwaga");
+  assert.equal(zdejmowanie(z, [], true), "uwaga", "Oślepienie nałożone ręcznie zostaje");
+  assert.equal(zdejmowanie(z, [], false), null, "bez stanu nie ma czego zdejmować");
+  assert.equal(zdejmowanie({ stan: "oslepienie" }, [{ klucz: "Item.szamura", stany: ["oslepienie"] }], true), "uwaga", "obszar bez efektu");
+});
+
+test("cofnięcie „Zdejmij” przywraca dokładnie zdjęty stan", () => {
+  const efekt = (id, stany, klucz = "Item.szamura") => ({ _id: id, name: "Oliwa z Szamury", type: "efekt", system: { klucz, stany, efekty: [] } });
+  const osl = { stan: "oslepienie", poziom: 1, tury: 3 };
+  const pod = { stan: "podpalenie", poziom: 2, tury: 3 };
+  // Efekt zniknął cały (Oślepienie było jedynym stanem): wraca z tym samym id.
+  assert.deepEqual(przywrocenieZdjetych([efekt("e1", [osl])], "oslepienie", {}), { utworz: [efekt("e1", [osl])], zmien: [] });
+  // Efekt został z innym stanem: Oślepienie wraca do listy, Podpalenie zostaje takie, jakie jest teraz.
+  const teraz = { e1: { klucz: "Item.szamura", stany: [{ ...pod, poziom: 3 }] } };
+  assert.deepEqual(przywrocenieZdjetych([efekt("e1", [osl, pod])], "oslepienie", teraz),
+    { utworz: [], zmien: [{ id: "e1", stany: [{ ...pod, poziom: 3 }, osl] }] });
+  // Stan już wrócił inną drogą albo ten sam obszar nałożył efekt od nowa: nic do zrobienia.
+  assert.deepEqual(przywrocenieZdjetych([efekt("e1", [osl, pod])], "oslepienie", { e1: { klucz: "Item.szamura", stany: [osl, pod] } }), { utworz: [], zmien: [] });
+  assert.deepEqual(przywrocenieZdjetych([efekt("e1", [osl])], "oslepienie", { e2: { klucz: "Item.szamura", stany: [osl] } }), { utworz: [], zmien: [] });
+  // Zapis bez tego stanu (uszkodzony) niczego nie tworzy.
+  assert.deepEqual(przywrocenieZdjetych([efekt("e1", [pod])], "oslepienie", {}), { utworz: [], zmien: [] });
+});
+
+test("pola treści: jedna pozycja to jeden skutek, typ tylko z obrażeniami, efekt receptury wymaga czasowy", () => {
+  const blad = (yaml, wzor) => assert.throws(() => dokument("x.md", rozbierz(`---\ntyp: receptura\nnazwa: X\nrodzaj: pyl\n${yaml}\n---\n`)), wzor);
+  const czasowy = "czasowy:\n  stany:\n    - stan: oslepienie\n";
+  blad(`${czasowy}skutkiObszaru:\n  wejscie:\n    - efekt: true\n      stan: oslepienie`, /jeden skutek.*efekt, stan/);
+  blad(`${czasowy}skutkiObszaru:\n  wejscie:\n    - test: wola\n      obrazenia: 2\n      typ: zatrucie`, /jeden skutek.*obrazenia, test/);
+  blad(`${czasowy}skutkiObszaru:\n  wejscie:\n    - stan: oslepienie\n      typ: zatrucie`, /„typ” to typ obrażeń/);
+  blad("skutkiObszaru:\n  wejscie:\n    - efekt: true", /receptura go nie ma/);
+  // Opis przy stanie i teście to część skutku, nie drugi skutek; Zatrucie receptury też daje „Nałóż”.
+  assert.ok(dokument("x.md", rozbierz(`---\ntyp: receptura\nnazwa: X\nrodzaj: pyl\n${czasowy}skutkiObszaru:\n  wejscie:\n    - efekt: true\n    - test: wola\n      trudnosc: 3\n      opis: Przed ruchem\n---\n`)));
+  assert.ok(dokument("x.md", rozbierz("---\ntyp: receptura\nnazwa: X\nrodzaj: pyl\nzatrucie: 2\nskutkiObszaru:\n  wejscie:\n    - efekt: true\n---\n")));
+});
+
+test("skutki obszaru: wpis z Foundry → plik → wpis daje te same skutki", () => {
+  const pusty = { efekt: false, stan: "", poziom: 1, tury: 0, obrazenia: 0, typ: "", nieuniknione: false, test: "", trudnosc: 0, zdejmij: "", opis: "" };
+  const skutki = {
+    ...Object.fromEntries(MOMENTY_SKUTKOW.map(m => [m, []])), raz: true,
+    wejscie: [{ ...pusty, efekt: true }, pusty, { ...pusty, test: "wola", trudnosc: 3, opis: "Przed ruchem" }],
+    poczatekTury: [{ ...pusty, stan: "unieruchomienie", poziom: 2, opis: "Siła 5" }, { ...pusty, stan: "zmrozenie" }],
+    wyjscie: [{ ...pusty, zdejmij: "oslepienie" }],
+    poczatekTuryEfektu: [{ ...pusty, obrazenia: 3, typ: "zatrucie", nieuniknione: true }]
+  };
+  const d = dokument("receptury/pyly/x.md", rozbierz("---\ntyp: receptura\nnazwa: X\nrodzaj: pyl\nczasowy:\n  stany:\n    - stan: oslepienie\n---\nOpis.\n"));
+  const p = przedmiotNaPlik({ ...d, system: { ...d.system, skutkiObszaru: skutki } });
+  assert.match(p.tresc, /skutkiObszaru:/);
+  assert.doesNotMatch(p.tresc.split("skutkiObszaru:")[1], /koniecTury|ruch:|poziom: 1\b/, "puste listy i poziom 1 nie trafiają do pliku");
+  const po = dokument("receptury/pyly/x.md", rozbierz(p.tresc)).system.skutkiObszaru;
+  assert.deepEqual(skutkiDoFlagi(po), skutkiDoFlagi(skutki));
+  assert.deepEqual(skutkiDoFlagi(po).poczatekTury[0], { stan: "unieruchomienie", poziom: 2, opis: "Siła 5" });
+  const bez = przedmiotNaPlik({ ...d, system: { ...d.system, skutkiObszaru: { ...Object.fromEntries(MOMENTY_SKUTKOW.map(m => [m, [pusty]])), raz: true } } });
+  assert.doesNotMatch(bez.tresc, /skutkiObszaru/, "same puste skutki: bez pola");
 });

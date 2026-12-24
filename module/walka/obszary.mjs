@@ -390,7 +390,14 @@ export function daneObszarow(aktor) {
 /** Region obszaru z bieżącej sceny po id (przyciski panelu). */
 export const regionObszaru = id => canvas?.scene?.regions.get(id) ?? null;
 
-/** Okno wyboru rodzaju i kładzenie obszaru z karty postaci (bez efektu do nałożenia). */
+/** Rodzaje obszarów, które panel kładzie z receptury postaci (Pył, Oliwa): efekt i skutki jak z karty rzutu. */
+const Z_RECEPTURY = ["pyl", "oliwa"];
+
+/**
+ * Okno wyboru rodzaju i kładzenie obszaru z karty postaci. Przy Pyle i Oliwie drugie okno pyta o recepturę postaci
+ * tego rodzaju: obszar dostaje jej nazwę, przyciski „Nałóż” i skutki dla postaci w obszarze, tak jak z karty rzutu
+ * (walka/preparaty.mjs → nakladanieRzutu). „Bez receptury” kładzie pusty obszar.
+ */
 export async function polozZKarty(aktor) {
   const opcje = Object.entries(OBSZARY).map(([k, c]) => `<option value="${k}">${e(L(c.etykieta))}</option>`).join("");
   const rodzaj = await foundry.applications.api.DialogV2.wait(oknoDialogu({
@@ -400,7 +407,24 @@ export async function polozZKarty(aktor) {
     rejectClose: false
   }));
   if (!rodzaj) return null;
-  return polozObszar(aktor, { rodzaj, zrodlo: aktor?.name ?? "" });
+  const receptury = Z_RECEPTURY.includes(rodzaj)
+    ? (aktor?.items ?? []).filter(i => i.type === "receptura" && i.system.rodzaj === rodzaj).sort((a, b) => a.name.localeCompare(b.name, "pl")) : [];
+  if (!receptury.length) return polozObszar(aktor, { rodzaj, zrodlo: aktor?.name ?? "" });
+  const wybor = await foundry.applications.api.DialogV2.wait(oknoDialogu({
+    window: { title: L(OBSZARY[rodzaj].etykieta) },
+    content: `<div class="form-group"><label>${e(L("EL.Obszar.receptura"))}</label><select name="receptura">${
+      receptury.map(r => `<option value="${r.id}">${e(r.name)}</option>`).join("")}<option value="">${e(L("EL.Obszar.bezReceptury"))}</option></select></div>`,
+    buttons: [{ action: "ok", label: L("EL.Obszar.dalej"), default: true, callback: (ev, przycisk) => przycisk.form?.elements.receptura?.value ?? "" }],
+    rejectClose: false
+  }));
+  if (wybor === null || wybor === undefined) return null;
+  const receptura = wybor ? aktor.items.get(wybor) : null;
+  if (!receptura) return polozObszar(aktor, { rodzaj, zrodlo: aktor?.name ?? "" });
+  // Import w chwili użycia: preparaty.mjs sam importuje ten plik.
+  const { nakladanieRzutu } = await import("./preparaty.mjs");
+  const nakladanie = nakladanieRzutu(aktor, receptura).filter(Boolean).map(({ cele, ...d }) => ({ ...d, cele: [] }));
+  return polozObszar(aktor, { rodzaj, nazwa: receptura.name, zrodlo: `${aktor.name}: ${receptura.name}`, nakladanie,
+    skutki: receptura.system.skutkiObszaru ?? null });
 }
 
 /* ---------- Karta czatu: przycisk „Połóż obszar” ---------- */

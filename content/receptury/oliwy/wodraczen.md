@@ -23,4 +23,4 @@ Wodraczeń, czyli Oliwa z Jadu Wodraka, działa analogicznie do Oliwy Ognistej, 
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: Oleum, Torebka Jadowa Wodraka
 
-*W Foundry: dopóki postać ma ten efekt i się pali, na początku jej tury w walce czat pokazuje kartę z przyciskiem „Nałóż” dla 2 obrażeń od Zatrucia, także poza obszarem. Po ugaszeniu karta przestaje przychodzić.
+*W Foundry: dopóki postać ma ten efekt i się pali, na początku jej tury w walce czat pokazuje kartę z przyciskiem „Nałóż” dla 2 obrażeń od Zatrucia, także poza obszarem. Po ugaszeniu karta przestaje przychodzić.*

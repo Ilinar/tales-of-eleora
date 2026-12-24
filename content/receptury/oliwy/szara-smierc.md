@@ -22,4 +22,4 @@ Szara Śmierć to oliwa wydzielająca gęsty szary dym o działaniu osłabiając
 
 Narzędzia: Zestaw Alchemiczny<br>Reagenty: 5x Oleum, Esencja z Pomory
 
-*W Foundry: dopóki postać ma ten efekt i się pali, na początku jej tury w walce czat pokazuje kartę z przyciskiem „Nałóż” dla 1 punktu Zmęczenia, także poza obszarem. Po ugaszeniu karta przestaje przychodzić.
+*W Foundry: dopóki postać ma ten efekt i się pali, na początku jej tury w walce czat pokazuje kartę z przyciskiem „Nałóż” dla 1 punktu Zmęczenia, także poza obszarem. Po ugaszeniu karta przestaje przychodzić.*

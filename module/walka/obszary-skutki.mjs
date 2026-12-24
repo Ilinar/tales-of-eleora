@@ -7,16 +7,19 @@
  * Kartę wysyła tylko aktywny MG:
  * - na początku i na końcu tury uczestnika walki (walka/walka.mjs): obszary, w których stoi jego żeton, zdolności
  *   właścicieli obszarów (Dusząca Mieszanka, Topienie, Uchwyt Wody), Pył po wyjściu z Wysokim Stężeniem i efekty,
- *   które działają na początku tury (Oliwa z Cykuty). Druga tura bestii i powrót po oddaniu inicjatywy karty nie dają;
- * - po ruchu żetonu (hook moveToken): obszary, do których wszedł, w których się poruszał i z których wyszedł (droga
- *   z Foundry, więc przejście przez obszar też się liczy), oraz pole Miny na drodze.
+ *   które działają na początku tury (Oliwa z Cykuty; osobna karta). Druga tura bestii, powrót po oddaniu inicjatywy,
+ *   tura przeskoczona przez Foundry i tura pokonanego karty nie dają;
+ * - po ruchu żetonu (hook moveToken, bez cofnięcia ruchu Ctrl+Z): obszary, do których wszedł, w których się poruszał
+ *   i z których wyszedł (droga z Foundry, więc przejście przez obszar też się liczy), oraz wejście na pole Miny.
+ *   Ruchy idą po kolei przez jedną kolejkę, więc lista `dotknieci` (Żar) nie gubi zapisów przy kilku ruchach naraz.
  * Moduł zapisuje się sam przy imporcie (walka/walka.mjs): hooki, kolejka zastosowań i cofanie.
  */
 import { SYSTEM_ID, STANY, ATRYBUTY, UMIEJETNOSCI } from "../config.mjs";
 import {
-  skutkiDoFlagi, skutkiZFlagi, maSkutkiRuchu, dotknieciPo, ruchWzgledemObszaru, punktyNaDrodze, skutkiZdolnosci, przyciskiSkutkow, rodzajTestu,
-  kluczPrzycisku, SKUTKI_ZDOLNOSCI
+  skutkiDoFlagi, skutkiZFlagi, maSkutkiRuchu, dotknieciPo, ruchWzgledemObszaru, punktyNaDrodze, wchodziNaPole, turaDajeKarte, zdejmowanie,
+  skutkiZdolnosci, przyciskiSkutkow, rodzajTestu, kluczPrzycisku, SKUTKI_ZDOLNOSCI
 } from "../rules/obszary-skutki.mjs";
+import { przywrocenieZdjetych } from "../rules/cofanie.mjs";
 import { stronaNastawienia } from "../rules/polozenie.mjs";
 import { srodekKsztaltu } from "../rules/obszary.mjs";
 import { flagaRegionu, obszaryNaScenie, wObszarze } from "./obszary.mjs";
@@ -41,6 +44,10 @@ const WYSOKIE_STEZENIE = "wysokieStezenie";
 
 /** Skrypt postaci (pierwszy wpis) albo null. */
 const skryptPostaci = (aktor, nazwa) => (aktor?.system?.skrypty ?? []).find(s => s?.skrypt === nazwa) ?? null;
+
+/** Efekty czasowe postaci: klucz i id stanów (do „Zdejmij”). */
+const efektyPostaci = aktor => (aktor?.items ?? []).filter(i => i.type === "efekt")
+  .map(i => ({ klucz: i.system.klucz, stany: (i.system.stany ?? []).map(s => s.stan) }));
 
 /** Postać z uuid (null, gdy jej nie ma). */
 const aktorZUuid = uuid => (uuid && fromUuidSync(uuid, { strict: false })) || null;
@@ -125,17 +132,26 @@ async function wyslijKarte(zeton, aktor, naglowek, wpisy, { miny = [] } = {}) {
   const cel = { aktor: aktor.uuid, nazwa: zeton?.name ?? aktor.name };
   const nakladanie = [], testy = [], zdejmij = [];
   const czesci = [];
+  const efekty = efektyPostaci(aktor);
   for (const w of wpisy) {
     const p = przyciskiSkutkow(w.skutki, { cel, nazwa: w.tytul, aktor: w.aktor, klucz: w.klucz, nakladanie: w.nakladanie });
-    if (!p.nakladanie.length && !p.testy.length && !p.zdejmij.length && !p.opisy.length && !w.opis) continue;
+    // „Zdejmij” tylko przy efekcie z tego obszaru; stan z innego źródła zostaje, a karta to mówi.
+    const doZdjecia = [];
+    for (const z of p.zdejmij) {
+      const co = zdejmowanie(z, efekty, !!aktor.maStan?.(z.stan));
+      if (co === "przycisk") doZdjecia.push(z);
+      else if (co === "uwaga") p.opisy.push(F("EL.Obszar.Skutki.zdejmijInne", { stan: L(`EL.Stan.${z.stan}.nazwa`) }));
+    }
+    if (!p.nakladanie.length && !p.testy.length && !doZdjecia.length && !p.opisy.length && !w.opis) continue;
     nakladanie.push(...p.nakladanie);
     testy.push(...p.testy.map(t => ({ ...t, wlasciciel: w.aktor })));
-    zdejmij.push(...p.zdejmij.map(z => ({ ...z, wlasciciel: w.aktor })));
+    zdejmij.push(...doZdjecia.map(z => ({ ...z, wlasciciel: w.aktor })));
     const opisy = [w.opis, ...p.opisy].filter(Boolean);
-    czesci.push(`<p><strong>${e(w.tytul)}</strong>${opisy.length ? `: ${e(opisy.join(" "))}` : ""}</p>`);
+    // Sam „Nałóż”: ramka przycisku podaje nazwę obszaru, więc bez osobnego wiersza z tą samą nazwą.
+    if (opisy.length || p.testy.length || doZdjecia.length) czesci.push(`<p><strong>${e(w.tytul)}</strong>${opisy.length ? `: ${e(opisy.join(" "))}` : ""}</p>`);
   }
   for (const m of miny) czesci.push(`<p><strong>${e(m.nazwa)}</strong>: ${e(L("EL.Obszar.Skutki.minaOpis"))}</p>`);
-  if (!czesci.length) return null;
+  if (!czesci.length && !nakladanie.length) return null;
   const tresc = `<h3>${e(naglowek)}</h3>${czesci.join("")}<p><em>${e(L("EL.Obszar.Skutki.wskazowka"))}</em></p>`;
   const przyciski = testy.length || zdejmij.length || miny.length;
   return naCzat(tresc, {
@@ -150,15 +166,19 @@ async function wyslijKarte(zeton, aktor, naglowek, wpisy, { miny = [] } = {}) {
 /**
  * Początek albo koniec tury uczestnika walki (woła aktywny MG, walka/walka.mjs): karta skutków obszarów, w których stoi
  * jego żeton, zdolności właścicieli tych obszarów, a na początku tury także Pyłu po wyjściu (Wysokie Stężenie)
- * i efektów, które działają na początku tury. Druga tura bestii karty nie daje: obszar działa raz na jej rundę.
+ * i efektów, które działają na początku tury (osobna karta „zaczyna turę z efektem”, bo postać nie musi stać
+ * w obszarze). Druga tura bestii karty nie daje: obszar działa raz na jej rundę. Tura przeskoczona przez Foundry
+ * (`context.skipped`) i tura pokonanego też nie.
  * @param {Combatant} uczestnik
  * @param {"poczatekTury"|"koniecTury"} moment
+ * @param {{skipped?: boolean}} [context]  kontekst Combat#_onStartTurn i _onEndTurn
  */
-export async function skutkiTury(uczestnik, moment = "poczatekTury") {
-  if (!game.user.isActiveGM || pierwszaTuraId(uczestnik)) return null;
+export async function skutkiTury(uczestnik, moment = "poczatekTury", context = {}) {
+  if (!game.user.isActiveGM || pierwszaTuraId(uczestnik) || !turaDajeKarte(context, !!uczestnik.isDefeated)) return null;
   const aktor = uczestnik.actor;
   if (!aktor) return null;
   const zeton = uczestnik.token ?? null;
+  const nazwa = zeton?.name ?? aktor.name;
   const wpisy = [];
   if (zeton?.parent) {
     const regiony = obszaryZetonu(zeton);
@@ -169,13 +189,13 @@ export async function skutkiTury(uczestnik, moment = "poczatekTury") {
     }
     wpisy.push(...wpisyZdolnosci(zeton, regiony, moment));
   }
-  if (moment === "poczatekTury") {
-    wpisy.push(...wpisyEfektow(aktor));
-    if (zeton) wpisy.push(...await pylPoWyjsciu(zeton));
-  }
-  if (!wpisy.length) return null;
   const klucz = moment === "koniecTury" ? "EL.Obszar.Skutki.koniecTury" : "EL.Obszar.Skutki.poczatekTury";
-  return wyslijKarte(zeton, aktor, F(klucz, { nazwa: zeton?.name ?? aktor.name }), wpisy);
+  const karta = wpisy.length ? await wyslijKarte(zeton, aktor, F(klucz, { nazwa }), wpisy) : null;
+  if (moment !== "poczatekTury") return karta;
+  const zEfektu = [...wpisyEfektow(aktor), ...(zeton ? await pylPoWyjsciu(zeton) : [])];
+  if (!zEfektu.length) return karta;
+  const efekty = [...new Set(zEfektu.map(w => w.tytul))].join(", ");
+  return await wyslijKarte(zeton, aktor, F("EL.Obszar.Skutki.poczatekTuryEfekt", { nazwa, efekty }), zEfektu) ?? karta;
 }
 
 /** Wysokie Stężenie: Pyły, z których żeton wyszedł, działają raz na początku jego tury; zapis na żetonie znika. */
@@ -195,43 +215,55 @@ function odcinki(zeton, region, droga) {
 }
 
 /**
- * Czy droga żetonu przechodzi przez pole Miny (środek jej kształtu, samo pole wybuchu): punkty drogi co pół pola,
- * żeton zajmuje prostokąt od punktu (lewy górny róg) na swoją liczbę pól.
+ * Czy żeton wszedł na pole Miny (środek jej kształtu, samo pole wybuchu): punkty drogi co pół pola, żeton zajmuje
+ * prostokąt od punktu (lewy górny róg) na swoją liczbę pól. Zejście z pola Miny, na którym żeton zaczął ruch, i skok
+ * teleportem to nie wejście (rules/obszary-skutki.mjs → wchodziNaPole).
  */
-function przezPoleMiny(zeton, region, droga) {
+function wchodziNaMine(zeton, region, droga) {
   const ksztalt = region.shapes?.[0];
   if (!ksztalt) return false;
-  const r = canvas?.grid?.size ?? 100;
+  const r = zeton.parent?.grid?.size ?? canvas?.grid?.size ?? 100;
   const c = srodekKsztaltu(typeof ksztalt.toObject === "function" ? ksztalt.toObject() : ksztalt, r);
   const mx = (c.x + 0.5) * r, my = (c.y + 0.5) * r;
   const w = (Number(zeton.width) || 1) * r, h = (Number(zeton.height) || 1) * r;
-  return punktyNaDrodze(droga, r / 2).some(p => p.x <= mx && mx < p.x + w && p.y <= my && my < p.y + h);
+  return wchodziNaPole(punktyNaDrodze(droga, r / 2), p => p.x <= mx && mx < p.x + w && p.y <= my && my < p.y + h);
 }
 
+/** Czy żeton bierze udział w jakiejś walce (uczestnik z tym żetonem na jego scenie). */
+const wWalce = zeton => game.combats.some(c => c.combatants.some(k => k.tokenId === zeton.id && k.sceneId === zeton.parent?.id));
+
+/** Czy punkt drogi Foundry to skok (teleport, przesunięcie bez drogi). */
+const skok = punkt => !!CONFIG.Token?.movement?.actions?.[punkt?.action]?.teleport;
+
 /**
- * Po ruchu żetonu (hook moveToken, aktywny MG): karta skutków wejścia, ruchu i wyjścia, Miny na drodze i zapis Pyłu
- * do Wysokiego Stężenia. Obszar z `raz` zapamiętuje postać (`dotknieci`).
+ * Po ruchu żetonu (hook moveToken, aktywny MG, przez kolejkę ruchów): karta skutków wejścia, ruchu i wyjścia, wejście
+ * na pole Miny i zapis Pyłu do Wysokiego Stężenia (tylko żeton w walce). Obszar z `raz` zapamiętuje postać
+ * (`dotknieci`); flagę czyta dopiero tutaj, po zapisie poprzedniego ruchu. Petarda i Mina nie dają skutków ruchu
+ * z pola `skutkiObszaru` (Petardę rozlicza karta wybuchu, Minę przycisk „Wybuch”).
  * @param {TokenDocument} zeton
  * @param {object} ruch  dane ruchu Foundry (origin, passed.waypoints)
+ * @param {Set<string>} [wSrodku]  id obszarów, w których żeton stał zaraz po tym ruchu (kolejka może ruszyć później)
  */
-async function poRuchu(zeton, ruch) {
+async function poRuchu(zeton, ruch, wSrodku = null) {
   const aktor = zeton.actor;
   const scena = zeton.parent;
   if (!aktor || !scena || !ruch?.passed?.waypoints?.length) return;
   const droga = [ruch.origin, ...ruch.passed.waypoints].filter(Boolean);
+  const naMine = droga.map((p, i) => (i && skok(p) ? { x: p.x, y: p.y, skok: true } : p));
   const wejscia = [], wyjscia = [], miny = [], poWyjsciu = [];
   for (const r of obszaryNaScenie({}, scena)) {
     if (przypietyDo(r, zeton)) continue;
     const f = flagaRegionu(r);
     if (f.rodzaj === "mina") {
-      if (przezPoleMiny(zeton, r, droga)) miny.push({ scena: scena.id, region: r.id, nazwa: r.name, aktor: f.aktor });
+      if (wchodziNaMine(zeton, r, naMine)) miny.push({ scena: scena.id, region: r.id, nazwa: r.name, aktor: f.aktor });
       continue;
     }
+    if (f.rodzaj === "petarda") continue;
     const wysokie = f.rodzaj === "pyl" && skryptPostaci(aktorZUuid(f.aktor), WYSOKIE_STEZENIE);
     if (!maSkutkiRuchu(f) && !wysokie) continue;
     const typy = odcinki(zeton, r, droga);
     if (!typy.length) continue;
-    const co = ruchWzgledemObszaru(typy, wObszarze(zeton, r));
+    const co = ruchWzgledemObszaru(typy, wSrodku ? wSrodku.has(r.id) : wObszarze(zeton, r));
     const momenty = [];
     // Wejście i ruch w obszarze to jedna karta: przy `raz` (Żar) liczą się razem.
     const naWejscie = [...(co.wejscie ? skutkiZFlagi(f, "wejscie", aktor.uuid) : []), ...(co.ruch ? skutkiZFlagi(f, "ruch", aktor.uuid) : [])];
@@ -248,7 +280,8 @@ async function poRuchu(zeton, ruch) {
         nakladanie: f.nakladanie, zrodlo: wysokie.zrodlo || L(`EL.Atut.skrypty.${WYSOKIE_STEZENIE}`) });
     }
   }
-  if (poWyjsciu.length) {
+  // Wysokie Stężenie działa na początku tury, więc zapis tylko dla żetonu w walce (po walce znika: deleteCombat).
+  if (poWyjsciu.length && wWalce(zeton)) {
     const stare = (zeton.getFlag(SYSTEM_ID, PO_WYJSCIU) ?? []).filter(p => !poWyjsciu.some(x => x.klucz === p.klucz));
     await zeton.setFlag(SYSTEM_ID, PO_WYJSCIU, [...stare, ...poWyjsciu]);
   }
@@ -275,9 +308,14 @@ async function rzucTest(aktor, t) {
     wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc: t.test }), dodatki: { test: { atrybut, umiejetnosc: t.test } } });
 }
 
+/** Efekty postaci z tego obszaru (klucze z przycisku „Zdejmij”), które mają ten stan. */
+const efektyDoZdjecia = (aktor, z) => (aktor?.items ?? []).filter(i => i.type === "efekt" && (z.klucze ?? []).includes(i.system.klucz)
+  && (i.system.stany ?? []).some(x => x.stan === z.stan));
+
 /**
- * „Zdejmij” po wyjściu z obszaru (u aktywnego MG, kolejka zastosowań): stan znika z efektu tego obszaru, a bez takiego
- * efektu w całości. Zmiany idą do cofnięcia prawym klikiem (czat/cofanie.mjs).
+ * „Zdejmij” po wyjściu z obszaru (u aktywnego MG, kolejka zastosowań): stan znika z efektu tego obszaru (efekt bez
+ * innych stanów i efektów znika cały). Stanu z innego źródła nie dotyka. Dane efektów sprzed zdjęcia idą do zapisu,
+ * a prawy klik na napisie przywraca dokładnie zdjęty stan (rules/cofanie.mjs → przywrocenieZdjetych).
  */
 async function zdejmijStan({ wiadomosc, nr }, nadawca) {
   const message = game.messages.get(wiadomosc);
@@ -288,15 +326,30 @@ async function zdejmijStan({ wiadomosc, nr }, nadawca) {
   const zrobione = message.getFlag(SYSTEM_ID, ZROBIONE) ?? [];
   if (zrobione.includes(klucz) || !autorWiarygodny(message, z.wlasciciel, s.cel)) return;
   const aktor = await fromUuid(s.cel);
-  if (!aktor?.ustawStan || !uprawniony(nadawca, s.cel, z.wlasciciel) || !wykonawcaMoze(s.cel) || !wiadomoscDoZapisu(message)) return;
-  const { zmiany } = await aktor.zapiszZmiany(async () => {
-    const efekty = aktor.items.filter(i => i.type === "efekt" && z.klucze?.includes(i.system.klucz) && i.system.stany.some(x => x.stan === z.stan));
-    if (efekty.length) for (const i of efekty) await aktor.usunStanEfektu(i.id, z.stan);
-    else await aktor.ustawStan(z.stan, 0);
-  });
+  if (!aktor?.usunStanEfektu || !uprawniony(nadawca, s.cel, z.wlasciciel) || !wykonawcaMoze(s.cel) || !wiadomoscDoZapisu(message)) return;
+  const efekty = efektyDoZdjecia(aktor, z);
+  if (!efekty.length) return;
+  const zdjete = efekty.map(i => i.toObject());
+  for (const i of efekty) await aktor.usunStanEfektu(i.id, z.stan);
   await message.setFlag(SYSTEM_ID, ZROBIONE, [...zrobione, klucz]);
-  await zapiszZastosowanie(message, { klucz: `skutekObszaru:${klucz}`, rodzaj: "skutekObszaru", kto: nadawca, aktor, zmiany, dane: { klucz },
-    opis: F("EL.Obszar.Skutki.zdjeto", { stan: L(`EL.Stan.${z.stan}.nazwa`) }) });
+  await zapiszZastosowanie(message, { klucz: `skutekObszaru:${klucz}`, rodzaj: "skutekObszaru", kto: nadawca, aktor, zmiany: {},
+    dane: { klucz, stan: z.stan, zdjete }, opis: F("EL.Obszar.Skutki.zdjeto", { stan: L(`EL.Stan.${z.stan}.nazwa`) }) });
+}
+
+/**
+ * Cofnięcie „Zdejmij” prawym klikiem (czat/cofanie.mjs, u aktywnego MG): zdjęty stan wraca do efektu, a efekt, który
+ * po zdjęciu zniknął, wraca cały. Przycisk „Zdejmij” wraca na kartę.
+ * @returns {Promise<string>}  napis do wiadomości o cofnięciu
+ */
+async function cofnijZdjecie(message, { dane }, aktor) {
+  await message.setFlag(SYSTEM_ID, ZROBIONE, (message.getFlag(SYSTEM_ID, ZROBIONE) ?? []).filter(k => k !== dane?.klucz));
+  if (!aktor || !dane?.zdjete?.length || !(dane.stan in STANY)) return "";
+  const obecne = Object.fromEntries(aktor.items.filter(i => i.type === "efekt")
+    .map(i => [i.id, { klucz: i.system.klucz, stany: i.system.toObject().stany ?? [] }]));
+  const { utworz, zmien } = przywrocenieZdjetych(dane.zdjete, dane.stan, obecne);
+  if (utworz.length) await aktor.createEmbeddedDocuments("Item", utworz, { keepId: true });
+  for (const { id, stany } of zmien) await aktor.items.get(id)?.update({ "system.stany": stany });
+  return utworz.length || zmien.length ? F("EL.Obszar.Skutki.przywrocono", { stan: L(`EL.Stan.${dane.stan}.nazwa`) }) : "";
 }
 
 /** Przycisk karty skutków. */
@@ -339,7 +392,11 @@ export function podepnijSkutkiObszaru(message, html) {
     const klucz = kluczPrzycisku("zdejmij", nr);
     if (zrobione.includes(klucz)) return przyciski.append(utworzNapis(message, F("EL.Obszar.Skutki.zdjeto", { stan }), `skutekObszaru:${klucz}`));
     przyciski.append(przycisk(F("EL.Obszar.Skutki.zdejmij", { stan, nazwa: s.nazwa }), F("EL.Obszar.Skutki.zdejmijOpis", { zrodlo: z.zrodlo }),
-      () => wykonajUMG("zdejmijStanObszaru", { wiadomosc: message.id, nr })));
+      async () => {
+        // Efekt z tego obszaru już zniknął (ugaszony, zdjęty ręcznie): nie ma czego zdejmować.
+        if (!efektyDoZdjecia(aktorZUuid(s.cel), z).length) return ui.notifications.info(F("EL.Obszar.Skutki.zdejmijBrak", { stan }));
+        return wykonajUMG("zdejmijStanObszaru", { wiadomosc: message.id, nr });
+      }));
   });
   (s.miny ?? []).forEach(m => {
     if (!game.user.isGM && !aktorZUuid(m.aktor)?.isOwner) return;
@@ -359,10 +416,20 @@ export function podepnijSkutkiObszaru(message, html) {
 /* ---------- Rejestracja ---------- */
 
 zarejestrujWKolejce("zdejmijStanObszaru", zdejmijStan);
-// Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk „Zdejmij” wraca.
-zarejestrujRodzajCofania("skutekObszaru", (message, { dane }) =>
-  message.setFlag(SYSTEM_ID, ZROBIONE, (message.getFlag(SYSTEM_ID, ZROBIONE) ?? []).filter(k => k !== dane.klucz)));
+// Cofnięcie prawym klikiem (czat/cofanie.mjs): zdjęty stan i przycisk „Zdejmij” wracają.
+zarejestrujRodzajCofania("skutekObszaru", cofnijZdjecie);
 Hooks.on("renderChatMessageHTML", podepnijSkutkiObszaru);
+
+/** Ruchy żetonów po kolei: kilka żetonów naraz albo szybkie strzałki nie nadpiszą sobie flagi Regionu (Żar). */
+let kolejkaRuchow = Promise.resolve();
 Hooks.on("moveToken", (zeton, ruch) => {
-  if (game.user.isActiveGM) poRuchu(zeton, ruch).catch(err => console.error(`${SYSTEM_ID} | skutki obszarów po ruchu`, err));
+  // Cofnięcie ruchu (Ctrl+Z) nie daje kart drugi raz i nie zapisuje Wysokiego Stężenia.
+  if (!game.user.isActiveGM || ruch?.method === "undo") return;
+  const wSrodku = new Set(zeton.parent ? obszaryZetonu(zeton).map(r => r.id) : []);
+  kolejkaRuchow = kolejkaRuchow.then(() => poRuchu(zeton, ruch, wSrodku)).catch(err => console.error(`${SYSTEM_ID} | skutki obszarów po ruchu`, err));
+});
+// Wysokie Stężenie czeka na turę w tej walce: po jej usunięciu zapis na żetonach znika.
+Hooks.on("deleteCombat", walka => {
+  if (!game.user.isActiveGM) return;
+  for (const c of walka.combatants) if (c.token?.getFlag(SYSTEM_ID, PO_WYJSCIU)) c.token.unsetFlag(SYSTEM_ID, PO_WYJSCIU).catch(() => {});
 });

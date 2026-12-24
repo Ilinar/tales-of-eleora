@@ -134,6 +134,24 @@ export async function uzyjReceptury(aktor, z, { koszt = "reakcja", szybki = fals
   { aktor, ...(nakladanie ? { nakladanie: { ...nakladanie, uzycie: true } } : {}) });
 }
 
+/** Dane przycisku „Nałóż” ze zdolności przy rzucie recepturą (Piroman, Zmyłka): reszta pól z receptury i postaci. */
+const pelneNakladanie = (aktor, receptura, cele, x) => ({ img: receptura.img, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${x.nazwa}`,
+  liczy: aktor.uuid, coIle: 1, efekty: [], stany: [], cele, ...x });
+
+/**
+ * Przyciski „Nałóż” rzutu recepturą: efekt receptury (null, gdy go nie ma) i przy Oliwie zdolności Piromana. Te same
+ * dane trafiają do obszaru z karty rzutu i z panelu „Obszary na mapie” (walka/obszary.mjs → polozZKarty).
+ * @param {Actor} aktor
+ * @param {Item} receptura
+ * @param {{aktor: string, nazwa: string}[]} [cele]  cele przycisków Piromana (efekt receptury ma zaznaczone żetony)
+ * @returns {(object|null)[]}
+ */
+export function nakladanieRzutu(aktor, receptura, cele = []) {
+  const efekt = daneNakladania(aktor, receptura);
+  const piroman = receptura.system.rodzaj === "oliwa" ? nakladaniePiromana(efekt, aktor.system.skrypty ?? []) : [];
+  return [efekt, ...piroman.map(x => pelneNakladanie(aktor, receptura, cele, x))];
+}
+
 /** Przyciski „Nałóż” z efektem receptury (pole `czasowy`), jeśli go ma. `cele`: na kogo. */
 export function nakladanieReceptury(aktor, recepturaId, cele = null) {
   const d = daneNakladania(aktor, aktor.items.get(recepturaId));
@@ -231,10 +249,9 @@ export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z =
   const cele = [...game.user.targets].filter(t => t.actor && t.actor !== aktor);
 
   // Przyciski „Nałóż”: efekt receptury, zdolności Piromana przy Oliwie, Zaskoczenie ze Zmyłki.
-  const oliwa = daneNakladania(aktor, receptura);
-  const pelne = x => ({ img: receptura.img, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${x.nazwa}`, liczy: aktor.uuid, coIle: 1,
-    efekty: [], stany: [], cele: cele.map(t => ({ aktor: t.actor.uuid, nazwa: t.name })), ...x });
-  const nakladanie = [oliwa, ...(r === "oliwa" ? nakladaniePiromana(oliwa, skrypty).map(pelne) : [])];
+  const naCele = cele.map(t => ({ aktor: t.actor.uuid, nazwa: t.name }));
+  const pelne = x => pelneNakladanie(aktor, receptura, naCele, x);
+  const nakladanie = nakladanieRzutu(aktor, receptura, naCele);
   if (zmylka) nakladanie.push(pelne({ nazwa: z?.nazwa ?? "", klucz: `zmylka:${receptura.uuid}`, tury: 1, koniec: "turaUzywajacego",
     stany: [{ stan: "zaskoczenie", poziom: 1 }] }));
   const opisReceptury = samTekst(receptura.system.opis);

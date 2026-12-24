@@ -110,6 +110,33 @@ export function odwrocenie(zapis = {}, obecna = {}) {
 }
 
 /**
+ * Cofnięcie „Zdejmij” z karty skutków obszaru (walka/obszary-skutki.mjs): wraca dokładnie zdjęty stan z jego poziomem.
+ * Efekt, który po zdjęciu zniknął, wraca cały (ten sam id), chyba że postać ma już efekt o tym samym kluczu. Efekt,
+ * który został, dostaje zdjęty stan z powrotem, jeśli go nie ma.
+ * @param {object[]} zdjete  dane efektów sprzed zdjęcia (Item#toObject: _id, system.klucz, system.stany)
+ * @param {string} stan  id zdjętego stanu
+ * @param {Object<string, {klucz?: string, stany?: object[]}>} obecne  efekty postaci teraz: id → klucz i lista stanów
+ * @returns {{utworz: object[], zmien: {id: string, stany: object[]}[]}}
+ */
+export function przywrocenieZdjetych(zdjete = [], stan = "", obecne = {}) {
+  const wynik = { utworz: [], zmien: [] };
+  for (const przed of zdjete ?? []) {
+    const wpis = (przed?.system?.stany ?? []).find(s => s?.stan === stan);
+    if (!wpis || !przed._id) continue;
+    const teraz = obecne?.[przed._id];
+    if (teraz) {
+      const stany = teraz.stany ?? [];
+      if (!stany.some(s => s?.stan === stan)) wynik.zmien.push({ id: przed._id, stany: [...stany, { ...wpis }] });
+      continue;
+    }
+    const klucz = przed.system?.klucz;
+    if (klucz && Object.values(obecne ?? {}).some(e => e?.klucz === klucz)) continue;
+    wynik.utworz.push(przed);
+  }
+  return wynik;
+}
+
+/**
  * Celowanie z przycisku karty (Rozpoznanie Gruntu) cofnięte o tyle poziomów, ile dodało kliknięcie, na tym celu.
  * Wpis, któremu zostało 0 poziomów i nie jest Oznaczony, znika. Gdy wpisu już nie ma (atak zużył Celowanie), nic.
  * @returns {{lista: object[], cofniete: number}}
