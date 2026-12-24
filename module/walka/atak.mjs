@@ -439,12 +439,15 @@ function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null) {
   const polozenie = zPolozenia[0] ?? null;
   const uwagi = [];
   const L = (k, d) => game.i18n.format(k, d);
-  // Zasięg broni białej (zasiegWrecz, z Wypadem).
+  // Zasięg broni białej (zasiegWrecz, z Wypadem). Poza zasięgiem nie ma też flanki z mapy (flankuje się tylko z bliska).
   if (wrecz) {
     zPolozenia.forEach((p, i) => {
       if (!p) return;
       const zasieg = zasiegWrecz(aktor, item, bron, cele[i]);
-      if (!wZasiegu(p.A, p.C, zasieg, p.siatka)) uwagi.push(L("EL.Uwaga.pozaZasiegiem", { cel: cele[i].nazwa, zasieg, odleglosc: p.metry }));
+      if (wZasiegu(p.A, p.C, zasieg, p.siatka)) return;
+      uwagi.push(L("EL.Uwaga.pozaZasiegiem", { cel: cele[i].nazwa, zasieg, odleglosc: p.metry }));
+      p.flanka = null;
+      p.flankaOpis = "";
     });
     // Półmiecz: po Precyzji Mieczem Dwuręcznym atak tylko na przeciwnika obok (Precyzja zapisana na celu).
     const polmiecz = (bron.rodzaje ?? []).includes("dwureczna") ? (aktor.system.skrypty ?? []).find(x => x.skrypt === "polmiecz") : null;

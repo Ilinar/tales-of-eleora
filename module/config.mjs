@@ -1094,6 +1094,7 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * - `zwierzecaFlanka`: gdy Zwierzęcy Towarzysz stoi obok celu, atak postaci jest jak z Pełnej Flanki (Władca Bestii);
  * - `kociaFlanka`: gdy Zwierzęcy Towarzysz stoi obok właściciela, atak towarzysza jest jak z Pełnej Flanki (Pan Kotów);
  * - `polflankaJakPelna`: atak z Półflanki liczy się jak z Pełnej Flanki (Trofeum z Wilka, przedmiot);
+ * - `flankaBezBroni`: postać liczy się do flanki sojusznika także bez dobytej broni białej (Pięściarz);
  * - `osaczenieZFlanki`: przeciwnik, przy którym postać stoi na Pełnej Flance, jest Osaczony (Rzezimieszek);
  * - `osaczenieZTowarzyszem`: przeciwnik, przy którym postać i jej Zwierzęcy Towarzysz stoją na Pełnej Flance, jest
  *   Osaczony (Psubrat);
@@ -1228,6 +1229,7 @@ export const SKRYPTY_ATUTOW = {
   zwierzecaFlanka: { etykieta: "EL.Atut.skrypty.zwierzecaFlanka" },
   kociaFlanka: { etykieta: "EL.Atut.skrypty.kociaFlanka" },
   polflankaJakPelna: { etykieta: "EL.Atut.skrypty.polflankaJakPelna" },
+  flankaBezBroni: { etykieta: "EL.Atut.skrypty.flankaBezBroni" },
   osaczenieZFlanki: { etykieta: "EL.Atut.skrypty.osaczenieZFlanki" },
   osaczenieZTowarzyszem: { etykieta: "EL.Atut.skrypty.osaczenieZTowarzyszem" },
   nieuchwytny: { etykieta: "EL.Atut.skrypty.nieuchwytny" },

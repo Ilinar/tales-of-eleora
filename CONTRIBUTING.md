@@ -848,6 +848,7 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `podtrzymanie` | w walce po obrażeniach z karty ataku efekty twoich Okrzyków na wszystkich postaciach trwają o turę dłużej, raz na turę | `archetypy/herold/wichrzyciel.md` |
 | `wezowaFlanka` | gdy żeton Zwierzęcego Towarzysza stoi na polu właściciela (Oplecenie), atak towarzysza jest jak z Pełnej Flanki | `archetypy/wladca-bestii/zmijolap.md` |
 | `polflankaJakPelna` | atak z Półflanki liczy się jak z Pełnej Flanki | `przedmioty/trofeum-z-wilka.md` |
+| `flankaBezBroni` | postać liczy się do flanki sojusznika także bez broni | `atuty/piesciarz.md` |
 | `osaczenieZFlanki` | przeciwnik, przy którym postać stoi na Pełnej Flance, ma w oknie obrony karę Osaczenia | `archetypy/lotr/rzezimieszek.md` |
 | `osaczenieZTowarzyszem` | przeciwnik, przy którym postać i jej towarzysz stoją naprzeciw siebie (Pełna Flanka), ma w oknie obrony karę Osaczenia | `archetypy/wladca-bestii/psubrat.md` |
 | `nieuchwytny` | do Osaczenia postaci potrzeba 5 przeciwników obok zamiast 4 | `atuty/nieuchwytny.md` |

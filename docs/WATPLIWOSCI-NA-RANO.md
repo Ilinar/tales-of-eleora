@@ -114,10 +114,7 @@ to, które chciał (system wtedy ostrzega, że słowo nie pasuje). Inna możliwo
 Rzeczniaków, Barania Szarża, Trofeum z Jelenia, Trzecia Komenda, Rozdwojony Język, Przewaga, Błyskawiczne Natarcie,
 Lot śmierci, Skrycie i widok gracza (wszystko klikało konto MG).
 
-Do rozważenia: **Flanka przy ataku z daleka.** Okno ataku zaznacza Flankę, gdy sojusznik stoi po drugiej stronie celu,
-nawet jeśli atakujący stoi 7 pól dalej (okno wtedy ostrzega, że cel jest poza zasięgiem). Funkcja nie zna zasięgu
-broni (Długa sięga dalej), więc zostawiłem. Inna możliwość: Flanka tylko, gdy atakujący stoi obok celu albo w zasięgu
-broni. Zmiana: `polozenieWobecCelu` w `module/walka/polozenie.mjs`.
+**Flanka** liczy się już tylko w zasięgu broni białej, a sojusznik bez broni flankuje tylko z atutem Pięściarz.
 
 ## Przegląd etapu 4
 

@@ -57,11 +57,13 @@ export const przytomny = t => !t.actor?.maStan?.("nieprzytomnosc");
 
 /**
  * Czy postać ma dobytą broń białą (warunek liczenia do flanki): założona broń inna niż dystansowa, bez Pięści
- * i części ciała z mutacji. Bestia walczy kłami i pazurami, więc zawsze się liczy.
+ * i części ciała z mutacji. Bestia walczy kłami i pazurami, więc zawsze się liczy; Pięściarz (skrypt `flankaBezBroni`)
+ * flankuje bez broni.
  */
 export function uzbrojony(aktor) {
   if (!aktor) return false;
   if (aktor.type === "bestia") return true;
+  if ((aktor.system?.skrypty ?? []).some(x => x.skrypt === "flankaBezBroni")) return true;
   return aktor.items.some(i => i.type === "bron" && i.system.zalozona && !i.system.bezBroni && !i.system.naturalna
     && i.system.kategoria !== "dystansowa" && !(i.system.rodzaje ?? []).includes("dystansowa"));
 }

@@ -546,8 +546,9 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   ich odświeżeniu. Przeciągnij archetyp i typ z kompendium na kartę jeszcze raz i potwierdź zastąpienie. Plemię
   odświeża się tak samo; po zamianie sprawdź ekwipunek i umiejętności.
 - **Mapa.** Gdy postacie mają żetony na scenie, okna ataku i obrony same zaznaczają flankę (Pełną albo Półflankę),
-  sąsiedztwo, Osaczenie i inne warunki z położenia, a okno ataku ostrzega o celu poza zasięgiem broni białej. Każdą
-  pozycję można odznaczyć. Żetony ukryte przez MG się nie liczą. Bez żetonów na scenie pozycje zaznacza gracz.
+  sąsiedztwo, Osaczenie i inne warunki z położenia, a okno ataku ostrzega o celu poza zasięgiem broni białej. Przy celu poza
+  zasięgiem flanka się nie zaznacza. Do flanki liczy się sojusznik z dobytą bronią białą, a bez broni tylko z atutem
+  Pięściarz. Każdą pozycję można odznaczyć. Żetony ukryte przez MG się nie liczą. Bez żetonów na scenie pozycje zaznacza gracz.
 - **„Rzuć” przy preparatach.** W panelu Alchemii przy Oliwach, Pyłach i Petardach jest ikona bomby. Ze wskazanym
   przeciwnikiem otwiera okno ataku Alchemią; bez celu robi test z Trudnością 4, a czat podaje odchylenie.
 - **Ataki na kilka celów** (Młyniec, Szpica, Przeszywające Pchnięcie, Nacięcie, Na Przestrzał): okno ostrzega o celu,
