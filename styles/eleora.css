@@ -392,6 +392,7 @@
 .eleora-karta .przyciski.opieka .nazwa { flex: 1 1 100%; font-weight: bold; }
 /* Test ciągły: cofnięta próba jest przekreślona. */
 .eleora-karta p.ciagly.cofniety { text-decoration: line-through; opacity: 0.7; }
+.eleora.arkusz-postaci .testy-ciagle .info.osiagniety { color: var(--el-akcent); font-weight: bold; }
 .eleora-karta .obrazenia { margin: 0.2rem 0; padding-left: 1.2rem; }
 .eleora-karta .rozbicie { font-size: 0.8em; opacity: 0.75; }
 :is(.eleora-karta, .eleora-nakladanie) .zastosowano { font-size: 0.85em; color: #2f6b2f; font-style: italic; align-self: center; }

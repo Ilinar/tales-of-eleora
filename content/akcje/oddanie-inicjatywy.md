@@ -6,4 +6,4 @@ wywolanie: oddanieInicjatywy
 ---
 Po użyciu tej reakcji gracz może obniżyć swoją Inicjatywę do końca swojej Rundy. Jeśli ją wykonasz, przesuń pozostałą część swojej Tury za wybraną przez siebie postać.
 
-*W Foundry: kliknij tę akcję w swojej turze i wybierz postać, która w tej rundzie działa jeszcze po tobie. Akcja zużywa Reakcję. Tracker walki przestawia twoją postać zaraz za wybraną i zaczyna turę następnej postaci. Gdy znów przyjdzie kolej na ciebie, dokończ turę z tym, co ci zostało. W następnej rundzie postać wraca na swoje miejsce. MG może oddać inicjatywę za uczestnika przyciskiem przy nim w trackerze.*
+*W Foundry: kliknij tę akcję w swojej turze i wybierz postać, która w tej rundzie działa jeszcze po tobie. Akcja zużywa Reakcję. Tracker walki przestawia twoją postać zaraz za wybraną i zaczyna turę następnej postaci. Gdy znów przyjdzie kolej na ciebie, dokończ turę z tym, co ci zostało. W następnej rundzie postać wraca na swoje miejsce. MG może oddać inicjatywę za uczestnika przyciskiem przy nim w trackerze, a prawym kliknięciem klepsydry przy postaci cofnąć oddanie.*

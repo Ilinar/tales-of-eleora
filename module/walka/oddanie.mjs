@@ -7,8 +7,7 @@
  * Zmienia uczestnika jego właściciel albo MG. Bez aktywnego MG kolejka się przestawi, ale zdarzeń tur nie będzie.
  */
 import { SYSTEM_ID } from "../config.mjs";
-import { aktywneOddanie, celeOddania } from "../rules/inicjatywa.mjs";
-import { naCzat } from "../czat/wiadomosci.mjs";
+import { aktywneOddanie, celeOddania, mozeOddacZa, przedOddaniem, celOddania } from "../rules/inicjatywa.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -16,6 +15,13 @@ const esc = t => foundry.utils.escapeHTML(String(t ?? ""));
 
 /** Flaga oddania uczestnika, jeśli działa w bieżącej rundzie jego walki. */
 export const oddanieUczestnika = c => aktywneOddanie(c.getFlag(SYSTEM_ID, "oddanie"), c.parent?.round);
+
+/** Uczestnik, za którym naprawdę stoi oddający (wybrany albo, gdy go usunięto, ostatni przed nim); null bez oddania. */
+export function zaKimStoi(c) {
+  const walka = c.parent;
+  const id = walka && celOddania(oddanieUczestnika(c), new Set(walka.combatants.map(x => x.id)), c.id);
+  return id ? walka.combatants.get(id) ?? null : null;
+}
 
 /** Kolejka walki jako dane dla rules/inicjatywa.celeOddania (aktor: żeton, więc druga tura bestii to ten sam aktor). */
 const kolejkaWalki = walka => walka.turns.map(c => ({
@@ -34,11 +40,15 @@ export function celeWalki(walka) {
     .filter(c => c && (game.user.isGM || !c.hidden));
 }
 
+/** Czy `uczestnik` nadal ma turę i może oddać inicjatywę za `cel` (po zamknięciu okna MG mógł przesunąć turę). */
+const nadalMoze = (walka, uczestnik, cel) =>
+  walka.started && walka.combatant?.id === uczestnik.id && mozeOddacZa(kolejkaWalki(walka), walka.turn, cel.id);
+
 /**
  * Okno wyboru: za którego uczestnika oddać inicjatywę.
  * @returns {Promise<Combatant|null>}
  */
-export async function wybierzCel(walka, uczestnik) {
+async function wybierzCel(walka, uczestnik) {
   const cele = celeWalki(walka);
   if (!cele.length) {
     ui.notifications.warn(L("EL.Oddanie.brakCelow"));
@@ -57,23 +67,72 @@ export async function wybierzCel(walka, uczestnik) {
   return id ? walka.combatants.get(id) ?? null : null;
 }
 
+/** Otwarte okno oddania w tej przeglądarce: drugie kliknięcie nie otwiera drugiego okna. */
+let oknoOtwarte = false;
+
 /**
- * Zapis oddania: flaga uczestnika z numerem bieżącej tury w zapisie. Foundry przestawi kolejkę, bieżącą turę dostanie
- * następny uczestnik, a walka/walka.mjs pominie koniec tury oddającego.
+ * Oddanie inicjatywy bieżącego uczestnika: okno wyboru, po zatwierdzeniu ponowne sprawdzenie tury i celu, potem
+ * `zaplac(cel)` (koszt i karta) i zapis w walce. Gdy tura w międzyczasie przeszła na kogoś innego, tylko ostrzeżenie,
+ * bez kosztu.
+ * @param {Combat} walka
+ * @param {Combatant|null} uczestnik
+ * @param {(cel: Combatant) => Promise<any>} zaplac
+ * @returns {Promise<Combatant|null>}  wybrany uczestnik albo null (przerwane)
  */
-export async function oddaj(walka, uczestnik, cel) {
-  await uczestnik.update({ [`flags.${SYSTEM_ID}.oddanie`]: { za: cel.id, runda: walka.round, etap: "oddane" } }, { combatTurn: walka.turn });
+export async function oddajInicjatywe(walka, uczestnik, zaplac) {
+  if (!uczestnik) {
+    ui.notifications.warn(L("EL.Oddanie.tylkoWTurze"));
+    return null;
+  }
+  if (oknoOtwarte) return null;
+  oknoOtwarte = true;
+  let cel;
+  try {
+    cel = await wybierzCel(walka, uczestnik);
+  } finally {
+    oknoOtwarte = false;
+  }
+  if (!cel) return null;
+  if (!nadalMoze(walka, uczestnik, cel)) {
+    ui.notifications.warn(L("EL.Oddanie.tylkoWTurze"));
+    return null;
+  }
+  await zaplac(cel);
+  const kolejka = walka.turns.map(c => c.id);
+  await uczestnik.update({ [`flags.${SYSTEM_ID}.oddanie`]: {
+    za: cel.id, przed: przedOddaniem(kolejka, walka.turn, cel.id), runda: walka.round, etap: "oddane"
+  } }, { combatTurn: walka.turn });
+  return cel;
 }
 
 /**
- * Przycisk MG w trackerze przy bieżącym uczestniku: to samo co reakcja z listy akcji (Reakcja, wpis w czacie, oddanie).
+ * Przycisk MG w trackerze przy bieżącym uczestniku: ta sama reakcja z listy akcji tej postaci (koszt, ulgi, karta,
+ * pamięć działań), jakby kliknął ją gracz.
  */
 export async function oddanieZTrackera(walka, uczestnik) {
-  if (walka.combatant?.id !== uczestnik.id) return ui.notifications.warn(L("EL.Oddanie.tylkoBiezacy"));
-  const cel = await wybierzCel(walka, uczestnik);
-  if (!cel) return null;
+  if (walka.combatant?.id !== uczestnik.id || !uczestnik.actor) return ui.notifications.warn(L("EL.Oddanie.tylkoBiezacy"));
   const aktor = uczestnik.actor;
-  if (aktor?.system?.reakcje) await aktor.uzyjReakcji();
-  await naCzat(`<p>${esc(F("EL.Oddanie.czat", { nazwa: uczestnik.name, cel: cel.name }))}</p>`, { aktor });
-  return oddaj(walka, uczestnik, cel);
+  const { zdolnosciPostaci } = await import("../rules/zdolnosci.mjs");
+  const { uzyjZdolnosci, podstawoweAkcje } = await import("./zdolnosci.mjs");
+  const { archetypyPostaci } = await import("../postac/rozwoj.mjs");
+  const z = zdolnosciPostaci({ archetypy: archetypyPostaci(aktor), items: aktor.items.contents, podstawowe: podstawoweAkcje() })
+    .find(x => x.wywolanie === "oddanieInicjatywy");
+  if (!z) return ui.notifications.warn(L("EL.Oddanie.brakAkcji"));
+  return uzyjZdolnosci(aktor, z);
+}
+
+/**
+ * MG cofa oddanie (prawy klik na ikonie w trackerze): flaga znika, a oddający wraca na swoje miejsce. Gdy jego tura
+ * czeka albo właśnie trwa, turę dostaje z powrotem on; inaczej tura zostaje przy tym, kto ją ma. Zapis idzie bez
+ * zdarzeń tur: nikt nie dostaje końca ani początku tury (początek tury, który przy oddaniu dostał następny uczestnik,
+ * zostaje, więc cofaj zaraz po pomyłce).
+ */
+export async function cofnijOddanie(walka, uczestnik) {
+  const flaga = oddanieUczestnika(uczestnik);
+  if (!game.user.isGM || !flaga) return;
+  const naTurze = flaga.etap === "oddane" || walka.combatant?.id === uczestnik.id ? uczestnik.id : walka.combatant?.id;
+  const kopia = walka.clone();
+  kopia.combatants.get(uczestnik.id)?.updateSource({ [`flags.${SYSTEM_ID}.oddanie`]: null });
+  const tury = kopia.combatants.contents.sort(kopia._sortCombatants).map(c => c.id);
+  await uczestnik.update({ [`flags.${SYSTEM_ID}.oddanie`]: null }, { combatTurn: Math.max(0, tury.indexOf(naTurze ?? "")), turnEvents: false });
 }

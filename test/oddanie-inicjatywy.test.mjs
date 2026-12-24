@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { porownajInicjatywe, aktywneOddanie, turaCzeka, kolejnoscZOddaniem, celeOddania, mozeOddacZa } from "../module/rules/inicjatywa.mjs";
+import { porownajInicjatywe, aktywneOddanie, turaCzeka, kolejnoscZOddaniem, celeOddania, mozeOddacZa, celOddania, przedOddaniem } from "../module/rules/inicjatywa.mjs";
 import { WYWOLANIA } from "../module/config.mjs";
 
 const KORZEN = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -42,11 +42,25 @@ test("łańcuch oddań: A za B, potem B za C daje C, B, A; kilku za tym samym ce
   assert.deepEqual(kolejnoscZOddaniem([u("a", 20, { za: "d" }), u("b", 15, { za: "d" }), u("c", 10), u("d", 5)], podrecznik), ["c", "d", "a", "b"]);
 });
 
-test("pętla oddań i cel spoza walki nie psują kolejności", () => {
+test("pętla oddań nie psuje kolejności; oddanie za samego siebie nic nie zmienia", () => {
   // A za B i B za A: obaj zostają na miejscach; C za A działa.
   assert.deepEqual(kolejnoscZOddaniem([u("a", 20, { za: "b" }), u("b", 15, { za: "a" }), u("c", 30, { za: "a" })], podrecznik), ["a", "c", "b"]);
-  assert.deepEqual(kolejnoscZOddaniem([u("a", 20, { za: "nikt" }), u("b", 15)], podrecznik), ["a", "b"]);
   assert.deepEqual(kolejnoscZOddaniem([u("a", 20, { za: "a" }), u("b", 15)], podrecznik), ["a", "b"]);
+});
+
+test("wybranego usunięto z walki: oddający staje za ostatnim z tych, którzy byli przed nim, a nie przed bieżącą turą", () => {
+  // A(20), B(15), C(10), D(5); A oddał za C (przed: B, C). Kolejka B, C, A, D; trwa tura B i C znika.
+  const flaga = { za: "c", przed: ["b", "c"] };
+  assert.deepEqual(kolejnoscZOddaniem([u("a", 20, flaga), u("b", 15), u("c", 10), u("d", 5)], podrecznik), ["b", "c", "a", "d"]);
+  assert.deepEqual(kolejnoscZOddaniem([u("a", 20, flaga), u("b", 15), u("d", 5)], podrecznik), ["b", "a", "d"]);
+  // Nie ma ani B, ani C: zwykłe miejsce A to i tak tuż przed D.
+  assert.deepEqual(kolejnoscZOddaniem([u("a", 20, flaga), u("d", 5)], podrecznik), ["a", "d"]);
+  assert.equal(celOddania(flaga, new Set(["a", "b", "d"]), "a"), "b");
+  assert.equal(celOddania(flaga, new Set(["a", "c"]), "a"), "c");
+  assert.equal(celOddania({ za: "c" }, new Set(["a"]), "a"), null);
+  assert.equal(celOddania(null, new Set(["a"])), null);
+  assert.deepEqual(przedOddaniem(["a", "b", "c", "d"], 0, "c"), ["b", "c"]);
+  assert.deepEqual(przedOddaniem(["a", "b", "c", "d"], 0, "x"), ["x"]);
 });
 
 test("flaga działa tylko w swojej rundzie: w następnej postać wraca na miejsce według rzutu", () => {
@@ -81,6 +95,15 @@ test("cele oddania: tylko po bieżącym, przed jego drugą turą, bez pokonanych
   assert.equal(mozeOddacZa(poOddaniu, 0, "c"), true);
 });
 
+test("cele oddania: łańcuch nie przenosi bestii za jej drugą turę", () => {
+  // B1(20), X(15), B2(10), Y(3). B1 oddał za X: X, B1, B2, Y. Teraz tura X: za Y pociągnęłoby B1 za B2.
+  const kolejka = [{ id: "x", aktor: "tx" }, { id: "b1", aktor: "tb", oddanie: { za: "x" } }, { id: "b2", aktor: "tb" }, { id: "y", aktor: "ty" }];
+  assert.deepEqual(celeOddania(kolejka, 0), []);
+  assert.equal(mozeOddacZa(kolejka, 0, "y"), false);
+  // Bez łańcucha X może oddać za Y.
+  assert.deepEqual(celeOddania([{ id: "x", aktor: "tx" }, { id: "b2", aktor: "tb" }, { id: "y", aktor: "ty" }], 0), ["b2", "y"]);
+});
+
 /*
  * Przebieg tur jak w Foundry v14 (client/documents/combat.mjs): „następna tura” kończy bieżącą i zaczyna następną,
  * nowa runda zaczyna od numeru 0 po ponownym sortowaniu (walka.mjs → _onUpdate), a zmiana kolejności przy tym samym
@@ -88,6 +111,7 @@ test("cele oddania: tylko po bieżącym, przed jego drugą turą, bez pokonanych
  * Liczymy prawdziwe początki (odnowienie Akcji) i końce (Krwawienie) każdego uczestnika w rundzie.
  */
 function symulacja(lista, porownaj) {
+  lista = [...lista];
   const flagi = new Map();
   const st = { runda: 1, tura: 0, poczatki: {}, konce: {}, przebieg: [] };
   const kolejnosc = () => kolejnoscZOddaniem(lista.map(x => ({ ...x, oddanie: aktywneOddanie(flagi.get(x.id), st.runda) })), porownaj);
@@ -110,9 +134,27 @@ function symulacja(lista, porownaj) {
     oddaj(cel) {
       const id = tury[st.tura];
       assert.ok(mozeOddacZa(tury.map(t => ({ id: t, aktor: lista.find(x => x.id === t).aktor ?? t, oddanie: aktywneOddanie(flagi.get(t), st.runda) })), st.tura, cel), `${id} za ${cel}`);
-      flagi.set(id, { za: cel, runda: st.runda, etap: "oddane" });
+      flagi.set(id, { za: cel, przed: przedOddaniem(tury, st.tura, cel), runda: st.runda, etap: "oddane" });
       tury = kolejnosc();
       if (tury[st.tura] !== id) { koniec(id); poczatek(tury[st.tura]); }
+    },
+    // Usunięcie uczestnika jak w Foundry (Combatant._preDeleteOperation): bieżący zostaje bieżącym bez zdarzeń; gdy
+    // znika bieżący, turę dostaje następny, który przeżył (w starej kolejce), ze zdarzeniem początku tury.
+    usun(id) {
+      const stare = tury;
+      const biezacy = stare[st.tura];
+      lista = lista.filter(x => x.id !== id);
+      tury = kolejnosc();
+      if (biezacy !== id) { st.tura = tury.indexOf(biezacy); return; }
+      const nastepny = stare.slice(st.tura + 1).find(t => t !== id);
+      st.tura = Math.max(0, tury.indexOf(nastepny));
+      poczatek(tury[st.tura]);
+    },
+    // Nowa runda w środku rundy jak w EleoraCombat.nextRound: najpierw tura ostatniego (pominięci dostają zdarzenia),
+    // potem zmiana rundy w zwykłej kolejce.
+    nowaRunda() {
+      while (st.tura < tury.length - 1) { koniec(tury[st.tura]); st.tura++; poczatek(tury[st.tura]); }
+      this.dalej();
     },
     dalej() {
       koniec(tury[st.tura]);
@@ -158,6 +200,43 @@ test("przebieg tur: łańcuch oddań i druga tura bestii", () => {
   b.dalej(); b.dalej(); b.dalej();
   assert.deepEqual(b.st.poczatki, { b1: 1, x: 1, b2: 1, y: 1 });
   assert.deepEqual(b.st.konce, { b1: 1, x: 1, b2: 1 });
+});
+
+test("przebieg tur: usunięcie wybranego (także w jego turze) nie zabiera reszty tury oddającemu", () => {
+  // A(20), B(15), C(10), D(5); A za C. W turze B znika C: A zostaje za B i dokańcza turę.
+  const s = symulacja([u("a", 20), u("b", 15), u("c", 10), u("d", 5)], podrecznik);
+  s.oddaj("c");
+  assert.deepEqual(s.tury, ["b", "c", "a", "d"]);
+  s.usun("c");
+  assert.deepEqual(s.tury, ["b", "a", "d"]);
+  s.dalej(); s.dalej();
+  assert.deepEqual(s.st.poczatki, { a: 1, b: 1, d: 1 });
+  assert.deepEqual(s.st.konce, { a: 1, b: 1 });
+
+  // C znika we własnej turze: turę dostaje A (powrót), nikt nie ma drugiego początku.
+  const t = symulacja([u("a", 20), u("b", 15), u("c", 10), u("d", 5)], podrecznik);
+  t.oddaj("c");
+  t.dalej();
+  assert.equal(t.tury[t.st.tura], "c");
+  t.usun("c");
+  assert.equal(t.tury[t.st.tura], "a");
+  t.dalej();
+  assert.deepEqual(t.st.poczatki, { a: 1, b: 1, c: 1, d: 1 });
+  assert.deepEqual(t.st.konce, { a: 1, b: 1 });
+});
+
+test("przebieg tur: MG przechodzi do następnej rundy, gdy ktoś czeka po oddaniu", () => {
+  const s = symulacja([u("a", 20), u("b", 15), u("c", 10), u("d", 5)], podrecznik);
+  s.oddaj("c"); // B, C, A, D; trwa tura B
+  s.nowaRunda();
+  assert.equal(s.st.runda, 2);
+  assert.deepEqual(s.tury, ["a", "b", "c", "d"]);
+  // W rundzie 1 każdy miał jeden początek i jeden koniec (sprawdzone na przebiegu).
+  const r1 = s.st.przebieg.slice(0, s.st.przebieg.lastIndexOf("a:start"));
+  for (const id of ["a", "b", "c", "d"]) {
+    assert.equal(r1.filter(x => x === `${id}:start`).length, 1, `${id} początek`);
+    assert.equal(r1.filter(x => x === `${id}:koniec`).length, 1, `${id} koniec`);
+  }
 });
 
 test("lista akcji, tracker i treść: wywołanie, napisy i dopisek", () => {

@@ -546,6 +546,12 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   tury przy oddaniu i początek przy powrocie system pomija, więc Krwawienie i Akcje liczą się raz. Inna możliwość:
   dowolny cel po oddającym, przycisk MG tylko przestawia kolejkę. Zmiana: `module/rules/inicjatywa.mjs`,
   `module/walka/oddanie.mjs` i `EleoraCombat` w `module/walka/walka.mjs`.
+- **Cofnięcie oddania przez MG** (prawy klik na klepsydrze w trackerze): oddający wraca na swoje miejsce, a gdy jego
+  tura czekała, dostaje ją z powrotem; zapis bez zdarzeń tur, więc nikt nie dostaje dodatkowego Krwawienia. Uczestnik,
+  który przy oddaniu dostał początek tury, dostanie go jeszcze raz w swojej kolejce, dlatego cofać trzeba zaraz po
+  pomyłce. Inna możliwość: tura zostaje przy obecnym uczestniku. Zmiana: `cofnijOddanie` w `module/walka/oddanie.mjs`.
+- **Usunięty cel oddania**: oddający staje za ostatnią postacią, która stała przed wybraną i jest jeszcze w walce.
+  Inna możliwość: oddanie przepada i postać wraca na swoje miejsce. Zmiana: `celOddania` w `module/rules/inicjatywa.mjs`.
 - **Ciężar w podróży** (Zasada Alternatywna, włącza ją MG w ustawieniach świata): przy każdym naliczeniu (po 8
   godzinach, potem po każdych rozpoczętych 4) każdy rozpoczęty punkt Ciężaru ponad Udźwig daje 1 punkt Zmęczenia.
   Inna możliwość: zaokrąglać w dół, naliczać raz. Zmiana: `ciezarWPodrozy` i `PODROZ.ciezar`. Zwykłe przeciążenie

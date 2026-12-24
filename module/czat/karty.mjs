@@ -844,6 +844,7 @@ export function zarejestrujKarty() {
   zarejestrujWKolejce("sakiewka", sakiewkaZKarty);
   zarejestrujWKolejce("obrazeniaPracy", obrazeniaPracyZKarty);
   zarejestrujWKolejce("trening", treningZKarty);
+  zarejestrujWKolejce("ciagly", przelaczCiagly);
   // Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk karty wraca do użycia.
   zarejestrujRodzajCofania("atak", async (message, { dane }) => {
     zajete.delete(kluczZajecia(message, dane.cel, dane.klucz));
@@ -896,7 +897,10 @@ export function podepnijKarte(message, html) {
   html.querySelectorAll("[data-ciagly]").forEach(el => el.addEventListener("contextmenu", ev => {
     ev.preventDefault();
     ev.stopPropagation();
-    przelaczCiagly(message).catch(err => {
+    const c = kartaZWiadomosci(message)?.ciagly;
+    if (!c || c.odNowa) return;
+    // Kierunek z tego, co widzi klikający: dwa kliknięcia naraz (gracz i MG, podwójny prawy klik) zmieniają raz.
+    wykonajUMG("ciagly", { wiadomosc: message.id, cofnij: !c.cofniete }).catch(err => {
       console.error(err);
       ui.notifications.error(err.message);
     });
@@ -952,16 +956,17 @@ export async function uzyjHeroizmu(message, { brawura = false, lza = false } = {
 }
 
 /**
- * Prawy klik na wierszu próby testu ciągłego (właściciel postaci albo MG): cofa dopisane sukcesy i próbę albo dopisuje je
- * z powrotem według obecnych sukcesów karty.
+ * Prawy klik na wierszu próby testu ciągłego (właściciel postaci albo MG; kolejka zastosowań u aktywnego MG): cofa
+ * dopisane sukcesy i próbę (`cofnij`) albo dopisuje je z powrotem według obecnych sukcesów karty. Gdy karta jest już
+ * w żądanym stanie, nic nie robi.
  */
-async function przelaczCiagly(message) {
-  const karta = kartaZWiadomosci(message);
+async function przelaczCiagly({ wiadomosc, cofnij }, nadawca) {
+  const message = game.messages.get(wiadomosc);
+  const karta = message && kartaZWiadomosci(message);
   const c = karta?.ciagly;
-  if (!c || c.odNowa) return;
-  const aktor = await fromUuid(karta.aktor);
-  if (!aktor?.isOwner) return;
-  if (!c.cofniete) {
+  if (!c || c.odNowa || !!c.cofniete === !!cofnij) return;
+  if (!autorWiarygodny(message, karta.aktor) || !uprawniony(nadawca, karta.aktor) || !wiadomoscDoZapisu(message)) return;
+  if (cofnij) {
     await zmienKarte(message, { typ: "ciaglyCofniety", cofnij: true });
     return zmienSumeCiaglego(karta, -(Number(c.doliczone) || 0), { proby: -1 });
   }

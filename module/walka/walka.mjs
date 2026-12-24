@@ -38,7 +38,7 @@ import { odliczEfekty } from "./efekty-czasowe.mjs";
 import { odliczObszaryTury } from "./obszary.mjs";
 import { poczatekTuryMagii, koniecTuryMagii } from "./magia.mjs";
 import { poczatekTuryWiary } from "./wiara.mjs";
-import { oddanieUczestnika, oddanieZTrackera } from "./oddanie.mjs";
+import { oddanieUczestnika, oddanieZTrackera, zaKimStoi, cofnijOddanie } from "./oddanie.mjs";
 import { zarejestrujDrugaTure, uczestnicyInicjatywy, uczestnikZeZnacznikami, pierwszaTuraId } from "./druga-tura.mjs";
 
 /** Uczestnik jako dane do porównania kolejności. */
@@ -104,6 +104,45 @@ export class EleoraCombat extends Combat {
       if (this.turn !== null) this.turns.forEach((c, i) => { c.turnNumber = i; });
     }
     return super._onUpdate(changed, options, userId);
+  }
+
+  /** Zdarzenia tur uruchomione ostatnio w tej przeglądarce (Foundry ich nie czeka; nextRound czeka przy oddaniach). */
+  #zdarzeniaTur = null;
+
+  _manageTurnEvents() {
+    this.#zdarzeniaTur = super._manageTurnEvents();
+    return this.#zdarzeniaTur;
+  }
+
+  /**
+   * Następna runda, gdy w tej rundzie ktoś oddał inicjatywę. Foundry liczy numer pierwszej tury w kolejce z oddaniami,
+   * a zdarzenia pominiętych tur według numerów, które po zmianie rundy wskazują już zwykłą kolejkę (_onUpdate). Dlatego:
+   * najpierw tura przechodzi na ostatniego w kolejce z oddaniami (pominięci, także czekający po oddaniu, dostają swoje
+   * zdarzenia jak przy przeskoku w Foundry), a potem runda zmienia się z numerem tury policzonym w zwykłej kolejce
+   * (przy „pomijaj pokonanych” pierwszy niepokonany). Bez oddań działa zwykły nextRound z Foundry.
+   */
+  async nextRound() {
+    if (!this.started || !this.combatants.some(c => oddanieUczestnika(c))) return super.nextRound();
+    const ostatni = this.turns.length - 1;
+    if (this.turn !== null && this.turn < ostatni) {
+      this.#zdarzeniaTur = null;
+      await this.update({ round: this.round, turn: ostatni }, { direction: 1 });
+      await Promise.resolve(this.#zdarzeniaTur).catch(err => console.error(`${SYSTEM_ID} | zdarzenia tur przed nową rundą`, err));
+    }
+    let turn = this.turn === null || !this.turns.length ? null : 0;
+    if (this.settings.skipDefeated && turn !== null) {
+      turn = this.combatants.contents.sort(porownajBazowo).findIndex(t => !t.isDefeated);
+      if (turn === -1) {
+        ui.notifications.warn("COMBAT.NoneRemaining", { localize: true });
+        turn = 0;
+      }
+    }
+    const runda = this.round + 1;
+    const updateData = { round: runda, turn };
+    const updateOptions = { direction: 1, worldTime: { delta: this.getTimeDelta(this.round, this.turn, runda, turn) } };
+    Hooks.callAll("combatRound", this, updateData, updateOptions);
+    await this.update(updateData, updateOptions);
+    return this;
   }
 
   /** Początek rundy: aktywny MG zdejmuje flagi oddania z poprzednich rund (kolejność ich już nie liczy). */
@@ -324,12 +363,14 @@ export function licznikiWTrackerze(app, html) {
     }
     // Oddanie inicjatywy: ikona z celem (widzą wszyscy) i przycisk MG przy bieżącym uczestniku.
     li.querySelector(".eleora-oddanie")?.remove();
-    const oddanie = oddanieUczestnika(c);
-    const za = oddanie && walka.combatants.get(oddanie.za);
+    // MG: prawy klik na ikonie cofa oddanie (walka/oddanie.mjs → cofnijOddanie).
+    const za = zaKimStoi(c);
     if (za) {
       const ik = document.createElement("i");
       ik.className = "fa-solid fa-hourglass-half eleora-oddanie";
-      ik.dataset.tooltip = game.i18n.format("EL.Oddanie.ikona", { cel: za.hidden && !game.user.isGM ? "?" : za.name });
+      ik.dataset.tooltip = game.i18n.format("EL.Oddanie.ikona", { cel: za.hidden && !game.user.isGM ? "?" : za.name })
+        + (game.user.isGM ? ` ${game.i18n.localize("EL.Oddanie.cofnijMG")}` : "");
+      if (game.user.isGM) ik.addEventListener("contextmenu", ev => { ev.preventDefault(); ev.stopPropagation(); cofnijOddanie(walka, c); });
       (li.querySelector(".token-name") ?? li).append(ik);
     }
     if (game.user.isGM && walka.started && walka.combatant?.id === c.id) {

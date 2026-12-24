@@ -657,11 +657,12 @@
       "po": "Po kim",
       "ok": "Oddaj inicjatywę",
       "dopisek": "Reszta tury po: {cel}.",
-      "czat": "{nazwa} oddaje inicjatywę. Reszta tury po: {cel}.",
       "ikona": "Oddał inicjatywę: po {cel}",
       "przyciskMG": "Oddanie inicjatywy: reszta tury tego uczestnika po wybranej postaci (zużywa Reakcję)",
       "brakCelow": "W tej rundzie nikt już nie działa po tej postaci, więc nie ma komu oddać inicjatywy.",
-      "tylkoWTurze": "Inicjatywę oddajesz w swojej turze w trwającej walce.",
+      "tylkoWTurze": "Inicjatywę oddajesz w swojej turze w trwającej walce. Jeśli tura przeszła na kogoś innego w czasie wyboru, nic nie zostało zużyte.",
+      "brakAkcji": "Ta postać nie ma na liście akcji pozycji „Oddanie inicjatywy”.",
+      "cofnijMG": "Prawy klik cofa oddanie.",
       "tylkoBiezacy": "Inicjatywę może oddać tylko uczestnik, który ma teraz turę."
     },
     "Trening": {

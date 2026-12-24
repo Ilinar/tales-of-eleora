@@ -680,8 +680,12 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - Przy takiej postaci tracker pokazuje klepsydrę z podpowiedzią „Oddał inicjatywę: po …”. W następnej rundzie postać
   wraca na swoje miejsce według rzutu. Liczba inicjatywy się nie zmienia.
 - MG ma przy uczestniku, który ma teraz turę, przycisk ze strzałką: to samo oddanie inicjatywy za tego uczestnika.
+  Prawy klik MG na klepsydrze cofa oddanie: postać wraca na swoje miejsce, a gdy jej tura czekała, dostaje ją z powrotem.
+- Gdy wybraną postać usunięto z walki, oddający zostaje za tym, kto stał przed nią. Gdy MG w trakcie wyboru przesunie
+  turę, oddanie się nie udaje i Reakcja zostaje.
 - **Sprawdźcie szczególnie:** Krwawienie u postaci, która oddała inicjatywę (ma zadać obrażenia raz); Akcje po
-  powrocie; bestię z dwiema turami; oba tryby inicjatywy w ustawieniach; oddanie przez gracza i przez MG; nową rundę.
+  powrocie; bestię z dwiema turami; oba tryby inicjatywy w ustawieniach; oddanie przez gracza i przez MG; nową rundę, także „następną rundę” w środku
+  rundy i przy „pomijaj pokonanych”; usunięcie wybranej postaci z walki; cofnięcie oddania.
 
 ### Trening w Oknie (jeszcze niesprawdzony w Foundry)
 - **Przycisk „Trening”** w ramce „Czas wolny (Okno)” pyta, co postać trenuje. Lista pokazuje każdą umiejętność

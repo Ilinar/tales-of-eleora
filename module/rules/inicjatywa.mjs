@@ -110,8 +110,10 @@ export function idsDoRzutuInicjatywy(ids, uczestnicy) {
 /*
  * Oddanie inicjatywy (reakcja z listy akcji, content/akcje/oddanie-inicjatywy.md): postać w swojej turze przesuwa
  * resztę Tury zaraz za wybraną postać, do końca Rundy. W walce Foundry to flaga uczestnika `oddanie`:
- * { za: id wybranego uczestnika, runda, etap: "oddane" | "wrocil" }. Liczba inicjatywy się nie zmienia; kolejność
- * liczy kolejnoscZOddaniem. Flaga z innej rundy nic nie znaczy (postać wraca na miejsce według rzutu).
+ * { za: id wybranego uczestnika, przed: id uczestników od następnego po oddającym do wybranego włącznie, runda,
+ * etap: "oddane" | "wrocil" }. Liczba inicjatywy się nie zmienia; kolejność liczy kolejnoscZOddaniem. Flaga z innej
+ * rundy nic nie znaczy (postać wraca na miejsce według rzutu). Gdy wybranego usunięto z walki, oddający staje za
+ * ostatnim z `przed`, który jest jeszcze w walce (celOddania), więc nie wraca przed bieżącą turę.
  * Etap „oddane”: tura czeka (koniec tury przy oddaniu i początek przy powrocie się nie liczą); „wrocil”: postać
  * dokańcza turę, a jej koniec liczy się zwyczajnie (walka/walka.mjs).
  */
@@ -125,14 +127,31 @@ export function aktywneOddanie(flaga, runda) {
 export const turaCzeka = (flaga, runda) => aktywneOddanie(flaga, runda)?.etap === "oddane";
 
 /**
- * Oddania, które naprawdę przesuwają kolejność: cel jest w walce, nie jest samym oddającym, a łańcuch nie tworzy pętli
- * (uczestnicy pętli zostają na swoich miejscach).
- * @param {{id: string, oddanie?: {za: string}|null}[]} uczestnicy  `oddanie` tylko aktywne (aktywneOddanie)
- * @returns {Map<string, string>}  id oddającego → id celu
+ * Za kim naprawdę stoi oddający: wybrany, a gdy go już nie ma w walce, ostatni z `przed`, który jest; null, gdy nikt
+ * z nich (oddający stoi wtedy na swoim zwykłym miejscu, czyli tuż przed tymi, którzy byli po wybranym).
+ * @param {{za: string, przed?: string[]}|null} oddanie
+ * @param {Set<string>} ids  uczestnicy w walce
+ * @param {string} [ja]      id oddającego (nie może stać za sobą)
+ */
+export function celOddania(oddanie, ids, ja = "") {
+  if (!oddanie?.za) return null;
+  const lista = [...(Array.isArray(oddanie.przed) ? oddanie.przed : []), oddanie.za];
+  for (let i = lista.length - 1; i >= 0; i--) if (lista[i] !== ja && ids.has(lista[i])) return lista[i];
+  return null;
+}
+
+/**
+ * Oddania, które naprawdę przesuwają kolejność (celOddania), bez pętli (uczestnicy pętli zostają na swoich miejscach).
+ * @param {{id: string, oddanie?: {za: string, przed?: string[]}|null}[]} uczestnicy  `oddanie` tylko aktywne
+ * @returns {Map<string, string>}  id oddającego → id uczestnika, za którym stoi
  */
 function mapaOddan(uczestnicy) {
   const ids = new Set(uczestnicy.map(u => u.id));
-  const za = new Map(uczestnicy.filter(u => u.oddanie?.za && u.oddanie.za !== u.id && ids.has(u.oddanie.za)).map(u => [u.id, u.oddanie.za]));
+  const za = new Map();
+  for (const u of uczestnicy) {
+    const cel = celOddania(u.oddanie, ids, u.id);
+    if (cel) za.set(u.id, cel);
+  }
   for (const start of [...za.keys()]) {
     const droga = [];
     let x = start;
@@ -146,7 +165,7 @@ function mapaOddan(uczestnicy) {
  * Kolejność tur z oddaniami: najpierw zwykła kolejność (`porownaj`, w obu trybach inicjatywy), potem każdy oddający
  * staje zaraz za swoim celem. Łańcuch (A za B, B za C) daje C, B, A. Kilku oddających za tym samym celem zachowuje
  * między sobą zwykłą kolejność.
- * @param {{id: string, oddanie?: {za: string}|null}[]} uczestnicy  `oddanie` tylko aktywne (aktywneOddanie)
+ * @param {{id: string, oddanie?: {za: string, przed?: string[]}|null}[]} uczestnicy  `oddanie` tylko aktywne
  * @param {(a: object, b: object) => number} [porownaj]  zwykły komparator kolejności
  * @returns {string[]}  id uczestników w kolejności tur
  */
@@ -163,9 +182,9 @@ export function kolejnoscZOddaniem(uczestnicy, porownaj = () => 0) {
 }
 
 /**
- * Za kogo bieżący uczestnik może oddać inicjatywę: za tych, którzy w tej rundzie działają jeszcze po nim, ale przed
- * jego następną turą (druga tura bestii: ten sam aktor), bez pokonanych i bez tych, których łańcuch oddań prowadzi
- * z powrotem do niego (pętla).
+ * Za kogo bieżący uczestnik może oddać inicjatywę: za tych, którzy w tej rundzie działają jeszcze po nim, bez
+ * pokonanych. Razem z nim przesuwają się ci, którzy wcześniej oddali inicjatywę za niego (łańcuch), więc lista kończy
+ * się przed następną turą któregokolwiek z ich aktorów (druga tura bestii) i nie ma na niej nikogo z łańcucha (pętla).
  * @param {{id: string, aktor?: string, pokonany?: boolean, oddanie?: {za: string}|null}[]} kolejka  w kolejności tur
  * @param {number} biezacy  numer bieżącej tury w kolejce
  * @returns {string[]}  id uczestników
@@ -174,17 +193,24 @@ export function celeOddania(kolejka, biezacy) {
   const ja = kolejka[biezacy];
   if (!ja) return [];
   const za = mapaOddan(kolejka);
+  // Łańcuch: ja i każdy, czyje oddania prowadzą do mnie.
+  const prowadziDo = (id, cel) => { const droga = new Set(); let x = id; while (za.has(x) && !droga.has(x)) { droga.add(x); x = za.get(x); if (x === cel) return true; } return false; };
+  const lancuch = new Set([ja.id, ...kolejka.filter(u => prowadziDo(u.id, ja.id)).map(u => u.id)]);
+  const aktorzy = new Set(kolejka.filter(u => lancuch.has(u.id) && u.aktor).map(u => u.aktor));
   const wynik = [];
   for (const u of kolejka.slice(biezacy + 1)) {
-    if (ja.aktor && u.aktor === ja.aktor) break;
-    if (u.pokonany) continue;
-    let x = u.id, petla = false;
-    const droga = new Set();
-    while (za.has(x) && !droga.has(x)) { droga.add(x); x = za.get(x); if (x === ja.id) { petla = true; break; } }
-    if (!petla) wynik.push(u.id);
+    if (lancuch.has(u.id)) continue;
+    if (u.aktor && aktorzy.has(u.aktor)) break;
+    if (!u.pokonany) wynik.push(u.id);
   }
   return wynik;
 }
 
 /** Czy bieżący uczestnik może oddać inicjatywę za `cel` (celeOddania). */
 export const mozeOddacZa = (kolejka, biezacy, cel) => celeOddania(kolejka, biezacy).includes(cel);
+
+/** Zapis `przed` do flagi: id uczestników od następnego po bieżącym do wybranego włącznie (kolejka: id w kolejności tur). */
+export function przedOddaniem(kolejka, biezacy, cel) {
+  const i = kolejka.indexOf(cel);
+  return i > biezacy ? kolejka.slice(biezacy + 1, i + 1) : [cel];
+}

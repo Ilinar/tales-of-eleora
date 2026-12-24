@@ -14,7 +14,7 @@ import { testStatystyki, testUmiejetnosci, przeprowadzTest, wierszeTestu } from 
 import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji, ofiarowanie } from "./magia.mjs";
 import { rozladowanieMocy, oczyszczenie } from "./emocje.mjs";
 import { wywolanie } from "./wiara.mjs";
-import { biezacyUczestnik, wybierzCel, oddaj } from "./oddanie.mjs";
+import { biezacyUczestnik, oddajInicjatywe } from "./oddanie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { uzyjPreparatu, uzyjReceptury, rzucPreparat } from "./preparaty.mjs";
 import { uzyjKomendy } from "./towarzysze.mjs";
@@ -97,23 +97,19 @@ const nakladanieZdolnosci = (aktor, item) => item?.type === "bron" ? null : dane
  */
 /**
  * Oddanie inicjatywy (walka/oddanie.mjs): tylko w turze tej postaci w trwającej walce. Wybór uczestnika, który działa
- * jeszcze po niej, koszt (Reakcja), karta w czacie, a na końcu zapis w walce: tracker przestawia postać zaraz za
- * wybranym i zaczyna turę następnego. Poza swoją turą tylko ostrzeżenie, bez kosztu.
+ * jeszcze po niej, koszt (Reakcja) i karta w czacie dopiero po ponownym sprawdzeniu tury, a na końcu zapis w walce:
+ * tracker przestawia postać zaraz za wybranym i zaczyna turę następnego. Poza swoją turą tylko ostrzeżenie, bez kosztu.
+ * Tak samo działa przycisk MG w trackerze (oddanieZTrackera woła tę pozycję listy akcji).
  */
 async function oddanieInicjatywy(aktor, z, rodzaj, { ulga = "" } = {}) {
   const walka = game.combat;
-  const uczestnik = biezacyUczestnik(aktor, walka);
-  if (!uczestnik) {
-    ui.notifications.warn(game.i18n.localize("EL.Oddanie.tylkoWTurze"));
-    return null;
-  }
-  const cel = await wybierzCel(walka, uczestnik);
-  if (!cel) return null;
-  if (rodzaj === "akcja") await aktor.uzyjAkcji();
-  else if (rodzaj === "reakcja") await aktor.uzyjReakcji();
-  const karta = await kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: game.i18n.format("EL.Oddanie.dopisek", { cel: cel.name }) });
-  await oddaj(walka, uczestnik, cel);
-  return karta;
+  let karta = null;
+  const cel = await oddajInicjatywe(walka, biezacyUczestnik(aktor, walka), async wybrany => {
+    if (rodzaj === "akcja") await aktor.uzyjAkcji();
+    else if (rodzaj === "reakcja") await aktor.uzyjReakcji();
+    karta = await kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: game.i18n.format("EL.Oddanie.dopisek", { cel: wybrany.name }) });
+  });
+  return cel ? karta : null;
 }
 
 export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopisek = "", ulga = "", nakladanie: dodatkowe = [] } = {}) {
