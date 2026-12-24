@@ -127,7 +127,10 @@ atakującym a nim dostają na karcie przycisk „Na linii” z podstawowymi obra
 ataku pisze to przy celach, a Unik i Parowanie tylko ostrzegają (wzór: `bron/garlacz.md`). `skrypt`: skrypt z listy
 skryptów atutów, który działa tylko przy ataku tą bronią; dziś mają sens `srebrnyKsiezyc` (strzał do przeciwnika, który użył
 Zasłony, to Atak z Zaskoczenia; wzór: `bron/artefakty/srebrny-ksiezyc.md`) i `kietlicz` (dodatkowe bijaki za Przebicia;
-wzór: `bron/artefakty/kietlicz.md`).
+wzór: `bron/artefakty/kietlicz.md`). `wymaganaSila` (liczba): Siła potrzebna do tej broni; przy mniejszej puli Siły okno
+ataku tą bronią ostrzega (wzór: `bron/artefakty/bialy-luk.md`). `efekty`: stałe efekty jak w atucie (np. `pula: medycyna`,
+`statystyka: splendor`), działają, dopóki broń jest w Ekwipunku; z `efektyWRece: true` tylko, gdy broń jest założona
+(wzory: `bron/niezwykla/skalpel.md`, `bron/niezwykla/wasata.md`).
 
 Premie broni, które gracz włącza sam w oknie ataku (np. „+1 kość, gdy rzucasz”), zapisz w `modyfikatory`: każda pozycja
 ma `nazwa` (tak pozycja nazywa się w oknie ataku tą bronią) i `wartosc` (kości, domyślnie 1). Pozycja nie jest
@@ -1005,6 +1008,11 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `kopiejnik` | kopia łamie się tylko przy 1–2 | `archetypy/kawalerzysta/elear.md` |
 | `powrotDoZdrowia` | Zamknięcie Formuły Welesa daje kartę „Nałóż” z efektem czasowym tej zdolności na rzucającego, „Ile razy” = Przebicia | `archetypy/mag/brazowi-magowie.md` |
 | `nalozenieDloni` | pozycja listy robi test Magii jako Inkantację Wiary (Koncentracja, podtrzymanie Litanii) i daje „Nałóż” z efektem czasowym zdolności, „Ile razy” = sukcesy / 3 | `archetypy/kaplan/kapelan.md` |
+| `zaczepienieWSobie` | bez tej zdolności Inkantacja w reakcji przy słowie Na Siebie ostrzega | `archetypy/mag/biali-magowie.md` |
+| `nieustajacaPrzemiana` | bez tej zdolności Inkantacja w reakcji przy słowie Transformacji ostrzega | `archetypy/mag/brazowi-magowie.md` |
+| `szybkiPrefiks` | bez tej zdolności Inkantacja w reakcji przy Wolnym Słowie ostrzega | `archetypy/mag/_archetyp.md` |
+| `szkolaMlyna` | broń o nazwie „Puklerz” w drugiej ręce nie odbiera premii Szermierczej, a atak nią też ją dostaje | `szkoly-fechtunku/szkola-mlyna.md` |
+| `wiezStada`, `sfora` | ramka „Zwierzęcy Towarzysze” ostrzega, gdy towarzyszy jest więcej niż pula Intuicji; `sfora` też przy Trudności ponad 3 | `archetypy/wladca-bestii/mistrz-stada.md`, `sfora.md` |
 | `mistrzowskaSzermierka` | gdy MG rozpocznie walkę, każdy wrogi uczestnik (żeton o nastawieniu przeciwnym do żetonu postaci) dostaje na liście postaci 1 poziom Celowania | `archetypy/wojownik/fechmistrz.md` |
 | `postrachBitwy` | gdy przeciwnik straci przytomność od obrażeń z karty ataku postaci, system oddaje jej 1 Reakcję, a czat pokazuje przycisk „Atak Okazyjny” | `archetypy/wojownik/berserker.md` |
 | `zmyslZabojcy` | gdy przeciwnik straci przytomność od obrażeń z karty ataku postaci, czat pokazuje przycisk „Celowanie na wszystkich”: 1 znacznik na każdym wrogim żetonie sceny | `archetypy/lotr/zabojca.md` |
@@ -1016,7 +1024,9 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `rytm` | po Ataku Okazyjnym, gdy w tej samej turze był Unik, pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/lotr/zawadiaka.md` |
 | `blyskawiczneCiosy` | po drugim Ataku w rundzie pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/lotr/zbir.md` |
 | `przygotowanieDoStrzalu` | po drugim Przeładowaniu w turze pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/strzelec/strzelec-wyborowy.md` |
-| `chwilaNamyslu` | po Sterowaniu z listy reakcji pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/kawalerzysta/_archetyp.md` |
+| `chwilaNamyslu` | po Sterowaniu z listy reakcji (także po Szybkim sterowaniu) pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/kawalerzysta/_archetyp.md` |
+| `nieustajaceOmamy` | każda Inkantacja słowa Podtrzymanie liczy się jak Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat o tym pisze | `archetypy/mag/szarzy-magowie.md` |
+| `turackaZaslona` | po użyciu Turackiej Zasłony z listy akcji okno ataku do końca tury ostrzega, że atakować nie wolno (nie blokuje) | `archetypy/kawalerzysta/turak.md` |
 | `gotowosc` | gdy po akcji Kleszcze postać i jej towarzysz trafią w tej turze tego samego przeciwnika, pamięć walki dostaje Przygotowanie (zdolności „po Przygotowaniu” działają same), a czat pisze, że postać jest traktowana tak, jakby wykonała Przygotowanie | `archetypy/wladca-bestii/psubrat.md` |
 | `krwaweRany` | gdy postać trafi przeciwnika, którego trafiła już w tej rundzie, karta ataku ma przycisk „Nałóż: Krwawienie” (1 poziom); liczą się trafienia z obrażeniami zadanymi z karty ataku | `archetypy/strzelec/stalomiot.md` |
 | `ciosWPlecy` | atak wręcz z flanki (z mapy) to atak z Zaskoczenia: pozycja „Atak z Zaskoczenia” w oknie ataku, cel broni się jak Zaskoczony | `archetypy/lotr/_archetyp.md` |
@@ -1270,7 +1280,13 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   `poZaslonieDoAtaku` (Zasłona w tej turze przed atakiem; Kolczasta Ściana), `poSwietlistymZnaku` (Świetlisty Znak użyty
   w tej turze przed Inkantacją), `dwaZnacznikiCelowania` (postać dodała w tej turze co najmniej 2 znaczniki Celowania;
   liczą się tylko znaczniki z akcji Celowania i zdolności, które ją dają; Magiczne Celowanie),
-  `przygotowanieDoNastepnejTury` (Przygotowanie w tej albo poprzedniej własnej turze; Szermiercze).
+  `przygotowanieDoNastepnejTury` (Przygotowanie w tej albo poprzedniej własnej turze; Szermiercze),
+  `dwaKrwaweSkoki` (Krwawe Skoki na dwa różne cele w tej turze; przy uldze „za Reakcję” pozycja kosztu zaznacza się sama; Krwawy Zew),
+  `bezRuchuWPoprzedniejTurze` (w poprzedniej własnej turze nie było Ruchu z listy, a pozycja nieużyta w tej; Zasiek),
+  `poPreparacie` (preparat użyty w tej turze: rzut, natarcie, podanie, trucizna, Mina; Wycofanie), `innyOkrzyk` (był już
+  Okrzyk w tej walce; okno wyboru ostrzega, gdy wybrany Okrzyk jest taki sam jak poprzedni; Wolność Artystyczna).
+  Reakcja z `gdy: razNaTure` o nazwie ramki pilnuje „raz na turę” (Szybkie sterowanie), a `darmowe` w polu `czasowy` też może
+  mieć warunek (Pajęcze Odnóża).
   Z karty postaci w walce: `ruchWTurze` (w tej turze Ruch z listy albo przesunięty żeton; Bieg Medyka) i
   `bezRuchuWTurze` (żadnego z nich; Żółwie Tępo).
   Reakcja z `gdy`, która ma tę samą nazwę co ramka reakcji z treści tej samej zdolności, nie dodaje drugiej pozycji:
@@ -1282,6 +1298,12 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   nie ma już Reakcji; bez wskazanego celu przycisk wygląda jak zwykle; Znak Śmierci).
   Też w walce: `trofeumRysia` (Trofeum z Rysia użyte mniej niż 3 razy w tej walce) i `premiaNieOddana` (postać nie ma
   u żadnego sojusznika efektu, który sama nałożyła z tego wpisu; pole `zrodlo` efektu to nazwa wpisu; Analiza Bitewna).
+  Z założonej broni, tylko na liście akcji, w walce: `zSzabla` (Szabla, Wąsata albo Karabela; Potężne Cięcie), `walkaWrecz`
+  (założona broń biała albo żadna; Pazury Mazari), `dwurecznaBezPoteznego` (broń dwuręczna, która sama nie ma reakcji
+  Potężny Atak). Z walki, tylko na liście akcji: `pierwszaRunda` (Zawsze przygotowany), `turaSojusznika` (tura walczącego
+  z tym samym nastawieniem żetonu; Dowodzenie Polowe), `kolowrot` (atak Szablą i atak bronią „Puklerz” w tej rundzie).
+  Ze stanu postaci, też poza walką: `mascBezTarczy` (trwa efekt maści z „Nałóż”, postać nie używa tarczy; Tatuaż Raka),
+  `bezSkupionejEmocji` (żadna emocja nie ma Mocy; Czysty Umysł).
   Wzory: `archetypy/herold/_archetyp.md`, `archetypy/wojownik/zbrojny.md`.
 - Zawężenie do zaklęć (tylko przy `inkantacja`, `pula: magia` i `trudnosc: magia`): bez tych pól efekt działa w oknie
   każdego zaklęcia. Kilka pól musi pasować razem.
@@ -1360,8 +1382,11 @@ efekty:
   `tatuazeMazari` (Tatuaże Mazari na karcie: droga typu Mazari i atuty „Tatuaż Mazari: …”), `tatuazeAktywne` (te, które teraz działają: efekt preparatu, który je aktywował, albo trucizna w miejscu, które je aktywuje),
   `trafieniPrzeciwnicyTura` (różni przeciwnicy trafieni w tej turze), `trafienieDystansWalka` (trafienia atakiem dystansowym
   w tej walce), `sojusznicyOkrzykuTura` (sojusznicy, na których postać nałożyła swój Okrzyk w tej turze), `inneOkrzykiTura`
-  (różne Okrzyki w tej turze), `metryTura` (droga żetonu w tej turze), `metryRunda` (droga żetonu w tej rundzie, także w cudzych turach), `obrazeniaImprowizowanej` (podstawowe obrażenia
-  założonej broni improwizowanej, najwyższe przy kilku; zaznaczona pozycja przypomina po rzucie w czacie, że broń się rozpadła), `straconeZdrowie` (stracone punkty Zdrowia),
+  (różne Okrzyki w tej turze), `okrzykiDoPowtorzenia` (różne Okrzyki z wcześniejszych tur od ostatniego powtórzenia, bez tych z tej
+  tury; Improwizacja), `przygotowaniaPoAnalizie` (Przygotowania po pokazaniu Analizy w tej rundzie; Ofensywna Analiza), `metryTura` (droga żetonu w tej turze), `metryRunda` (droga żetonu w tej rundzie, także w cudzych turach), `obrazeniaImprowizowanej` (podstawowe obrażenia
+  założonej broni improwizowanej, najwyższe przy kilku; zaznaczona pozycja przypomina po rzucie w czacie, że broń się rozpadła), `straconeZdrowie` (stracone punkty Zdrowia), `tarczeZCiezarem` (używane tarcze z Ciężarem; Specjalizacja w Tarczy),
+  `koscPancerza` (2 przy założonym Średnim Pancerzu, 3 przy Ciężkim; Żelazne Skrzydła), `skupioneEmocje` (emocje z Mocą;
+  Przeładowanie Mocą),
   `przeciwnicyZCelowaniem` (przeciwnicy ze znacznikiem Celowania postaci). Z mapy (tylko przy `pula` i `bron`, nie przy
   `statystyka`): `metryDoCelu` (puste pola między postacią a celem ataku; Druga linia), `sojusznicyObok` (Ławica),
   `flankowaniPrzeciwnicy` (W Ogniu Walki); bez żetonów na mapie gracz wpisuje liczbę sam. Z Okrzyków na postaciach (też tylko

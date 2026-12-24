@@ -16,6 +16,7 @@ import { zdarzenieUzycia, zPamieci } from "../rules/pamiec.mjs";
 import { polaDrogi, prowokacjaRuchu, dodajMetry, przedmiotyDobycia, limitDobycia, ruchJakoDzialanie, DZIALANIE_RUCHU } from "../rules/zdarzenia-akcji.mjs";
 import { wZasiegu, zasiegBroni, zasiegZAtutow, metryZJednostekSceny, poSzarzy } from "../rules/polozenie.mjs";
 import { dzialaPrzedmiot } from "../rules/atuty.mjs";
+import { warunkiBroni } from "../rules/bron.mjs";
 import { punktyNaDrodze } from "../rules/obszary-skutki.mjs";
 import { siatkaSceny, prostokat, przytomny, wrogieNaScenie, warunkiWlasne } from "./polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -42,7 +43,10 @@ export function warunekPozycjiListy(aktor) {
   // Bez żetonu na mapie warunku położenia nie ma, więc pozycja wygląda jak dotąd.
   let inne = null;
   // Celowanie postaci i wskazany cel (Ruchome Cienie, Wyrok, Znak Śmierci; rules/wymagania-celu.mjs).
-  const pozaPamiecia = () => inne ??= { ...warunkiWlasne(aktor).spelnione, ...warunkiZMetrow(aktor), ...warunkiWskazanego(aktor) };
+  // Założona broń: Szabla, walka wręcz, dwuręczna bez własnego Potężnego Ataku (rules/bron.mjs → warunkiBroni).
+  const pozaPamiecia = () => inne ??= { ...warunkiWlasne(aktor).spelnione, ...warunkiZMetrow(aktor), ...warunkiWskazanego(aktor), ...warunkiBroni(aktor.items),
+    // Pierwsza runda walki, w której jest postać (walka z pamięci, nie `game.combat`; Zawsze przygotowany).
+    pierwszaRunda: game.combats?.get(aktor.pamiec.walka)?.round === 1, turaSojusznika: turaSojusznika(aktor) };
   return z => {
     const d = WARUNKI_GDY[z?.gdy];
     if (!d) return null;
@@ -107,6 +111,16 @@ export function dopisekWarunku(aktor, z) {
   if (z?.gdy !== "postawaSowy") return "";
   const typ = zPamieci(aktor?.pamiec, "postawaSowy");
   return typ ? F("EL.ZdarzeniaAkcji.postawaSowyTyp", { typ }) : "";
+}
+
+/**
+ * Czy trwa tura sojusznika (Dowodzenie Polowe): walczący w tej turze walki postaci to ktoś inny, a jego żeton ma to samo
+ * nastawienie co żeton postaci. Walkę bierzemy z pamięci postaci, nie z `game.combat`.
+ */
+function turaSojusznika(aktor) {
+  const k = game.combats?.get(aktor?.pamiec?.walka)?.combatant;
+  const moj = (aktor.token ?? aktor.getActiveTokens?.(false, true)?.[0])?.disposition;
+  return !!k && !aktor.jestWalczacym(k) && moj !== undefined && k.token?.disposition === moj;
 }
 
 /**

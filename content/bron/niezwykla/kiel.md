@@ -17,4 +17,4 @@ Kły to sztylety używane przez Mazari Domu Żmii, mające charakterystyczne bru
 - Kieł jest sztyletem ze wszystkimi jego zasadami.
 - Gdy nakładasz na Kieł truciznę, potraktuj to tak, jakbyś nałożył jedną dodatkową dawkę.
 
-*W Foundry: Kieł liczy się jak Sztylet. Dodatkowej dawki trucizny system nie liczy: przy nakładaniu trucizny dolicz ją sam.*
+*W Foundry: Kieł liczy się jak Sztylet. Gdy nakładasz truciznę na Kieł, system sam dodaje jedną dawkę więcej, a karta w czacie podaje liczbę dawek z tą dodatkową.*

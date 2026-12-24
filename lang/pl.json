@@ -247,6 +247,7 @@
     },
 
     "Atak": {
+      "zakazAtaku": "{zrodlo}: po tej zdolności do końca tury nie możesz atakować.",
       "tytul": "Atak",
       "okazyjny": "Atak Okazyjny",
       "akcjaOpis": "Atak: zużywa Akcję.",
@@ -1193,6 +1194,7 @@
       }
     },
     "Okrzyk": {
+      "takiSamJakPoprzedni": "{zrodlo}: {nazwa} to ten sam Okrzyk co poprzedni, a zdolność wymaga innego.",
       "zagubienie": "{zrodlo}: {nazwa} ma Osłabienie {poziom}.",
       "rozbrojenie": "{zrodlo}: na {nazwa} działają 4 różne Okrzyki, więc dostaje Oszołomienie.",
       "dorzniecie": "{zrodlo}: {nazwa} dotknął w tej turze postać {cel} dwoma różnymi Okrzykami i może ją zaatakować za darmo, raz na turę.",
@@ -1364,6 +1366,18 @@
       "okrzykOpis": "Nazwa okrzyku z kompendium Okrzyki. Gdy postać dostaje ten atut, okrzyk sam pojawia się na jej karcie, a znika razem z atutem.",
       "skryptOpis": "Gotowe działanie zapisane w kodzie systemu, dla atutu albo zdolności, których nie da się opisać efektami. Działa tak, jak opisuje lista; nie ma ustawień.",
       "gdy": {
+        "innyOkrzyk": "Po Okrzyku, gdy następny jest inny niż poprzedni",
+        "poPreparacie": "Po użyciu Preparatu w tej turze",
+        "bezRuchuWPoprzedniejTurze": "W poprzedniej turze nie było akcji Ruchu",
+        "dwaKrwaweSkoki": "Po dwóch Krwawych Skokach na różnych przeciwników w tej turze",
+        "bezSkupionejEmocji": "Gdy żadna emocja nie ma skupionej Mocy",
+        "mascBezTarczy": "Gdy na postaci trwa efekt maści, a postać nie używa tarczy",
+        "pierwszaRunda": "W pierwszej rundzie walki",
+        "kolowrot": "Po ataku Szablą i ataku Puklerzem w tej rundzie",
+        "turaSojusznika": "W turze sojusznika",
+        "dwurecznaBezPoteznego": "Gdy założona broń dwuręczna sama nie daje Potężnego Ataku",
+        "walkaWrecz": "Gdy postać walczy wręcz (założona broń biała albo żadna)",
+        "zSzabla": "Gdy postać ma założoną Szablę",
         "brak": "Bez warunku (zaznaczasz sam)",
         "opis": "Kiedy system sam zaznacza tę pozycję w oknie rzutu albo włącza premię. Bez spełnionego warunku zostaje do zaznaczenia.",
         "szal": "Gdy postać jest w Szale",
@@ -1436,6 +1450,11 @@
         "osmiuSojusznikowObok": "Co najmniej 8 sojuszników obok (z mapy)"
       },
       "liczniki": {
+        "przygotowaniaPoAnalizie": "Przygotowania po Analizie w tej rundzie",
+        "okrzykiDoPowtorzenia": "różne Okrzyki z wcześniejszych tur, aż do powtórzenia",
+        "skupioneEmocje": "emocje ze skupioną Mocą",
+        "koscPancerza": "kość z Pancerza (Średni 2, Ciężki 3)",
+        "tarczeZCiezarem": "używane tarcze z Ciężarem",
         "atakTura": "Ataki w tej turze",
         "atakRunda": "Ataki w tej rundzie",
         "atakWlasnaTura": "Ataki w twojej ostatniej turze",
@@ -1466,6 +1485,13 @@
         "podpalenieCelu": "poziom Podpalenia celu"
       },
       "skrypty": {
+        "turackaZaslona": "Turacka Zasłona: ostrzeżenie przy ataku w tej samej turze",
+        "wiezStada": "Więź Stada: ramka towarzyszy ostrzega, gdy jest ich więcej niż Intuicja",
+        "sfora": "Sfora: ramka towarzyszy ostrzega przy ich liczbie ponad Intuicję i Trudności ponad 3",
+        "szkolaMlyna": "Szkoła Młyna: premia Szermierczej z Puklerzem i przy ataku Puklerzem",
+        "szybkiPrefiks": "Szybki Prefiks: Wolne Słowo w reakcji",
+        "nieustajacaPrzemiana": "Nieustająca Przemiana: Słowo Transformacji w reakcji",
+        "zaczepienieWSobie": "Zaczepienie w sobie: Na Siebie w reakcji",
         "pomazaniecBozy": "Łaska nałożona na siebie trwa do końca walki",
         "nieustajacaLaska": "Łaska trwa do końca zaklęcia (do Doksologii albo zerwania)",
         "karaBroniKrotkiej": "Kara 1 kości dla atakującego bronią inną niż Krótka (gdy trzymasz Krótką)",
@@ -2143,6 +2169,7 @@
       }
     },
     "ZdarzeniaMagii": {
+      "reakcjaBezZdolnosci": "{nazwa} w reakcji wymaga zdolności {zdolnosc}, a postać jej nie ma.",
       "okazjaObok": "{nazwa} inkantuje obok uzbrojonych przeciwników: {przeciwnicy}.",
       "okazjaProwokuje": "Inkantacja prowokuje Atak Okazyjny. Przeciwnik może go wykonać przyciskiem poniżej (zużywa Reakcję).",
       "okazjaWykluczona": "Ta Inkantacja nie prowokuje Ataku Okazyjnego ({zrodlo}).",
@@ -2763,6 +2790,8 @@
       "poteznyZamach": "{zrodlo}: te same dodatkowe obrażenia dostają postacie wokół celu: {kto}."
     },
     "Towarzysz": {
+      "ponadLimit": "Towarzyszy na liście: {ile}, a limit z Intuicji to {limit}.",
+      "zaTrudne": "Towarzysze z Trudnością wyższą niż {trudnosc}: {ile} (Sfora pozwala najwyżej na {trudnosc}).",
       "lista": "Zwierzęcy Towarzysze",
       "ktory": "Towarzysz",
       "brak": "Ta postać nie ma Zwierzęcego Towarzysza. Przeciągnij bestię na ramkę „Zwierzęcy Towarzysze” w zakładce Archetyp.",

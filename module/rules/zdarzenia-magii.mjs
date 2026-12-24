@@ -91,6 +91,13 @@ export function warunkiZaklecia(kontekst = {}, { pierwszaEmocja = "" } = {}) {
   return { pierwszaEmocja: !!pierwszaEmocja && (kontekst.grupy ?? []).map(norm).includes(norm(pierwszaEmocja)) };
 }
 
+/** Słowa Arkanów, które w reakcji wolno inkantować tylko ze zdolnością o tym skrypcie (uwagiReakcjiInkantacji). */
+export const REAKCJE_SLOW = [
+  { nazwa: "Na Siebie", skrypt: "zaczepienieWSobie", zdolnosc: "Zaczepienie w sobie" },
+  { grupa: "projekcje-transformacji", skrypt: "nieustajacaPrzemiana", zdolnosc: "Nieustająca Przemiana" },
+  { rodzaj: "wolne", skrypt: "szybkiPrefiks", zdolnosc: "Szybki Prefiks" }
+];
+
 /**
  * Podpowiedzi w oknie Inkantacji za Reakcję ze zdolności, które na to pozwalają pod warunkiem (śledzi, nie blokuje):
  * Błyskawiczne Inkantacje (po dwóch Inkantacjach w turze), Namacalne Iluzje (Słowo Żywiołu w Pustej Formule), Ostatni
@@ -107,7 +114,7 @@ export function warunkiZaklecia(kontekst = {}, { pierwszaEmocja = "" } = {}) {
  * @param {string[]} [o.iluzje]  Iluzje do podtrzymania
  * @returns {{klucz: string, dane: object}[]}  klucze tłumaczeń z danymi
  */
-export function uwagiReakcjiInkantacji(skrypty = [], { koszt = "akcja", grupa = "", nazwa = "", formula = "", inkantacjeTura = 0, wyzwoleniaTura = 0, iluzje = [] } = {}) {
+export function uwagiReakcjiInkantacji(skrypty = [], { koszt = "akcja", grupa = "", nazwa = "", formula = "", inkantacjeTura = 0, wyzwoleniaTura = 0, iluzje = [], rodzaj = "" } = {}) {
   if (koszt !== "reakcja") return [];
   const w = [];
   const jest = k => skryptPostaci(skrypty, k);
@@ -120,6 +127,12 @@ export function uwagiReakcjiInkantacji(skrypty = [], { koszt = "akcja", grupa = 
   if (r && grupa === "slowa-rozkazu") dodaj(r, n(wyzwoleniaTura) > 0, "rozkaz");
   const p = jest("podtrzymanieZludzen");
   if (p && norm(nazwa) === norm(SLOWO_PODTRZYMANIA)) dodaj(p, iluzje.length > 0, "podtrzymanie", { iluzje: iluzje.join(", ") });
+  // Słowa, które w reakcji wolno inkantować tylko ze zdolnością (Zaczepienie w sobie, Nieustająca Przemiana, Szybki
+  // Prefiks): bez niej ostrzeżenie (śledzi, nie blokuje).
+  for (const r of REAKCJE_SLOW) {
+    const pasuje = (r.nazwa && norm(nazwa) === norm(r.nazwa)) || (r.grupa && grupa === r.grupa) || (r.rodzaj && rodzaj === r.rodzaj);
+    if (pasuje && !jest(r.skrypt)) w.push({ klucz: "EL.ZdarzeniaMagii.reakcjaBezZdolnosci", dane: { nazwa, zdolnosc: r.zdolnosc } });
+  }
   return w;
 }
 

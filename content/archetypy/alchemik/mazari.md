@@ -33,11 +33,13 @@ efekty:
   - statystyka: zaslona
     wartosc: 2
     zawsze: false
+    gdy: mascBezTarczy
     droga: Rak
     odPoziomu: 1
   - statystyka: parowanie
     wartosc: 2
     zawsze: false
+    gdy: mascBezTarczy
     droga: Rak
     odPoziomu: 1
   # Tygrys, poziom 1 – Tatuaż: Krwawienie po ataku bez broni za co najmniej 5 obrażeń, gdy działa maść.
@@ -178,11 +180,18 @@ efekty:
     opis: Przy Szarży, tylko Odepchnięcie.
     droga: Baran
     odPoziomu: 3
-  # Tygrys, poziom 7 – Krwawy Zew: Krwawy Skok za Reakcję zamiast Akcji (pozycja kosztu w oknie ataku).
+  # Tygrys, poziom 3 – Pazury: ramka Potężnego Ataku podświetlona tylko w walce wręcz (warunek dla ramki).
+  - reakcja: Potężny Atak
+    gdy: walkaWrecz
+    droga: Tygrys
+    odPoziomu: 3
+  # Tygrys, poziom 7 – Krwawy Zew: Krwawy Skok za Reakcję zamiast Akcji (pozycja kosztu w oknie ataku, zaznaczona sama
+  # po dwóch Krwawych Skokach na różnych przeciwników w tej turze).
   - ulga: zdolnosc
     nazwa: Krwawy Skok
     koszt: reakcja
     zawsze: false
+    gdy: dwaKrwaweSkoki
     opis: Po dwóch Krwawych Skokach na różnych przeciwników w tej turze.
     droga: Tygrys
     odPoziomu: 7
@@ -509,7 +518,7 @@ Gdy przeciwnik znajduje się pod wpływem Pyłu, efekt pyłu aktywuje się ponow
 
 Po każdym użyciu maści twoje przedramiona utwardzają się. Póki jej działanie trwa, mogą być twoją Tarczą – gdy używasz Zasłony lub Parowania bez tarczy, dodaj 2 punkty więcej do Obrony (podstawowy bonus wynosi 1, z tą zdolnością wynosi 3).
 
-*W Foundry: przy zdolności w zakładce Archetyp zaznacz „pod działaniem maści”, póki maść działa. Wtedy Zasłona i Parowanie dają po 2 punkty Obrony więcej. System nie sprawdza, czy używasz tarczy: gdy zasłaniasz się albo parujesz tarczą, odznacz pole.*
+*W Foundry: gdy na postaci trwa efekt maści nałożony przyciskiem „Nałóż” z receptury, bez używanej tarczy Zasłona i Parowanie same dają po 2 punkty Obrony więcej. Maść użytą bez przycisku zaznaczasz przy zdolności w zakładce Archetyp (pole „pod działaniem maści”). Przy używanej tarczy (zaznaczonej w Ekwipunku) premia sama się wyłącza.*
 
 ### Poziom 3 – Chwyt Raka
 
@@ -650,7 +659,7 @@ Gdy walczysz wręcz, możesz użyć reakcji Potężny Atak:
 > **Potężny Atak** (reakcja)
 > W ramach tej reakcji możesz przygotować potężny atak. Następny atak w tej turze zada dodatkowe obrażenia równe połowie poziomu twojej Siły (zaokrąglając w górę).
 
-*W Foundry: „Potężny Atak” na liście reakcji zużywa Reakcję. Następny atak w tej turze ma pozycję Potężnego Ataku: obrażenia rosną o połowę Siły. System nie sprawdza, czy walczysz wręcz.*
+*W Foundry: „Potężny Atak” na liście reakcji zużywa Reakcję. Następny atak w tej turze ma pozycję Potężnego Ataku: obrażenia rosną o połowę Siły. W walce pozycja jest podświetlona tylko wtedy, gdy masz założoną broń białą albo żadnej.*
 
 ### Poziom 5 – Krwawy Skok
 
@@ -663,7 +672,7 @@ Gdy walczysz wręcz, możesz użyć reakcji Potężny Atak:
 
 Gdy wykonasz dwa Krwawe Skoki (na różnych przeciwników) w ciągu jednej tury, możesz w ramach reakcji wykonać kolejny skok na kolejnego przeciwnika.
 
-*W Foundry: okno ataku Krwawego Skoku ma pozycję kosztu „Krwawy Zew (Tygrys)”. Zaznacz ją przy trzecim skoku, po dwóch Krwawych Skokach na różnych przeciwników w tej turze: skok zużyje Reakcję zamiast Akcji. Skoków system nie liczy.*
+*W Foundry: okno ataku Krwawego Skoku ma pozycję kosztu „Krwawy Zew (Tygrys)”. W walce po dwóch Krwawych Skokach na różnych przeciwników w tej turze pozycja zaznacza się sama, a skok zużywa Reakcję zamiast Akcji. Przeciwnika rozpoznaje cel ataku (klawisz T).*
 
 ### Poziom 10 – Tygrysia Skóra
 

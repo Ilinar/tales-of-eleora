@@ -12,7 +12,7 @@
  * z karty ataku, a on ma prawo zmieniać trafionego.
  */
 
-import { WARUNKI_GDY, LICZNIKI_ZDARZEN, SKRYPTY_ATUTOW } from "../config.mjs";
+import { WARUNKI_GDY, LICZNIKI_ZDARZEN, SKRYPTY_ATUTOW, ZDARZENIA_POCHODNE } from "../config.mjs";
 
 const n = v => Number(v) || 0;
 
@@ -55,8 +55,11 @@ export function zapiszZdarzenia(pamiec, zdarzenia, { tura, runda, wlasna = null 
     for (const z of zdarzenia) { ile[z] = n(ile[z]) + 1; kolejnosc[z] = ++nr; }
     return { ...(okres === "walka" ? {} : { klucz }), ile, kolejnosc, nr };
   };
+  // Poprzednia własna tura (Zasiek): wpis ostatniej własnej tury zostaje, gdy pierwsze zdarzenie zaczyna nową.
+  const stara = pamiec.zdarzenia?.wlasnaTura;
+  const poprzednia = wlasna && stara && stara.klucz !== wlasna ? stara : pamiec.zdarzenia?.poprzedniaWlasnaTura;
   return { ...pamiec, zdarzenia: { ...pamiec.zdarzenia, tura: dodaj("tura", tura), runda: dodaj("runda", runda),
-    wlasnaTura: dodaj("wlasnaTura", wlasna), walka: dodaj("walka") } };
+    wlasnaTura: dodaj("wlasnaTura", wlasna), walka: dodaj("walka"), ...(poprzednia ? { poprzedniaWlasnaTura: poprzednia } : {}) } };
 }
 
 /**
@@ -65,6 +68,13 @@ export function zapiszZdarzenia(pamiec, zdarzenia, { tura, runda, wlasna = null 
  * gdy zaczyna się następna tura postaci.
  */
 function wpisOkresu(pamiec, okres, klucze) {
+  // Poprzednia własna tura: w nowej własnej turze to ostatni wpis `wlasnaTura` (zanim zastąpi go pierwsze zdarzenie),
+  // a gdy nowa tura ma już zdarzenia, zapisany wpis `poprzedniaWlasnaTura`.
+  if (okres === "poprzedniaWlasnaTura") {
+    const w = pamiec?.zdarzenia?.wlasnaTura;
+    if (!klucze?.wlasna) return w ?? null;
+    return w && w.klucz !== klucze.wlasna ? w : pamiec?.zdarzenia?.poprzedniaWlasnaTura ?? null;
+  }
   const wpis = pamiec?.zdarzenia?.[okres];
   if (!wpis) return null;
   if (okres === "walka") return wpis;
@@ -86,14 +96,22 @@ export function ileZdarzen(pamiec, zdarzenie, okres, klucze) {
  * tyle razy (Postawa Róży użyta drugi raz). `powtorzenie`: któreś zdarzenie z tym początkiem zaszło co najmniej `min`
  * razy (dwie takie same reakcje w turze: „reakcja:”), a `przed` liczy się od ostatniego z nich. `max`: zaszło mniej niż
  * tyle razy, także wcale (Trofeum z Rysia: najwyżej 3 użycia w walce). `bez`: lista zdarzeń, z których żadne (ani samo użycie
- * pozycji „darmowe” z `dodatkowePrzed`) nie zaszło w okresie; pusta lista z samym użyciem to „raz na turę” (Atak Żmii).
- * @param {{po?: string|string[], okres: string, przed?: string[], wczesniej?: string, ile?: number, min?: number, max?: number, powtorzenie?: string, bez?: string[]}} w
+ * pozycji „darmowe” z `dodatkowePrzed`) nie zaszło w okresie; pusta lista z samym użyciem to „raz na turę” (Atak Żmii);
+ * `teraz`: okres, w którym liczy się samo użycie (Zasiek). `rozne`: co najmniej `min` różnych zdarzeń z tym początkiem.
+ * Okres `poprzedniaWlasnaTura`: zdarzenia z własnej tury przed obecną (albo z ostatniej, gdy trwa cudza tura).
+ * @param {{po?: string|string[], okres: string, przed?: string[], wczesniej?: string, ile?: number, min?: number, max?: number, powtorzenie?: string, bez?: string[], teraz?: string, rozne?: string}} w
  * @param {string[]} [dodatkowePrzed]  zdarzenia, które też kończą warunek (ulga: samo tańsze działanie)
  */
 export function warunekPamieci(pamiec, klucze, w, dodatkowePrzed = []) {
   const wpis = wpisOkresu(pamiec, w.okres, klucze);
   // `bez`: żadne z tych zdarzeń (ani `dodatkowePrzed`: samo użycie pozycji) nie zaszło w okresie (raz na turę).
-  if (w.bez) return !!pamiec && [...w.bez, ...dodatkowePrzed].every(z => !n(wpis?.ile?.[z]));
+  // `teraz`: samo użycie liczy się w innym okresie niż `bez` (Zasiek: bez Ruchu w poprzedniej turze, raz w tej).
+  if (w.bez) {
+    const wpisUzycia = w.teraz ? wpisOkresu(pamiec, w.teraz, klucze) : wpis;
+    return !!pamiec && w.bez.every(z => !n(wpis?.ile?.[z])) && dodatkowePrzed.every(z => !n(wpisUzycia?.ile?.[z]));
+  }
+  // `rozne`: tyle różnych zdarzeń z tym początkiem (Krwawy Zew: Krwawe Skoki na różnych przeciwników).
+  if (w.rozne) return Object.entries(wpis?.ile ?? {}).filter(([k, v]) => k.startsWith(w.rozne) && n(v) > 0).length >= Math.max(1, n(w.min));
   const lista = w.powtorzenie
     ? Object.keys(wpis?.ile ?? {}).filter(z => z.startsWith(w.powtorzenie) && n(wpis.ile[z]) >= Math.max(2, n(w.min)))
     : [w.po].flat().filter(Boolean);
@@ -118,6 +136,10 @@ export function liczbaZPamieci(pamiec, klucze, klucz, postac = {}) {
   // Liczby z położenia żetonów i z Okrzyków na postaciach wpisuje dopiero okno rzutu (rules/polozenie.mjs → dodajLiczbyPolozenia).
   if (d.polozenie || d.okno) return 0;
   if (d.postac) return Math.max(0, Math.floor(n(postac[d.postac])));
+  if (d.zaplatanie) {
+    const tura = wpisOkresu(pamiec, "tura", klucze)?.ile ?? {};
+    return (zPamieci(pamiec, "zaplatanie") ?? []).filter(k => !n(tura[`okrzyk:${k}`])).length;
+  }
   if (d.rozne) return Object.entries(wpisOkresu(pamiec, d.okres, klucze)?.ile ?? {}).filter(([k, v]) => k.startsWith(d.rozne) && n(v) > 0).length;
   const ile = d.zdarzenia.reduce((a, z) => a + ileZdarzen(pamiec, z, d.okres, klucze), 0);
   // Ruch: akcja Ruchu z listy albo przesunięty żeton (metry w tej turze), gdy gracz nie kliknął akcji.
@@ -202,7 +224,37 @@ const norm = s => String(s ?? "").replace(/\s+/g, " ").trim().toLocaleLowerCase(
 export const PROG_TRAFIENIA_Z_CELOWANIEM = 3;
 export const ZDARZENIE_TRAFIENIA_Z_CELOWANIEM = "trafienie:celowanie3";
 
+/** Zdarzenie: postać użyła preparatu alchemicznego (rzut, natarcie, podanie, trucizna, Mina; Wycofanie). */
+export const ZDARZENIE_PREPARATU = "preparat";
+
 export const zdarzenieUzycia = nazwa => `uzycie:${norm(nazwa)}`;
+
+/**
+ * Zdarzenia dopisywane do zapisu (config.ZDARZENIA_POCHODNE): `{przygotowanie: [{jesli, okres, zapisz}]}` dopisuje
+ * `zapisz`, gdy w okresie zaszło już `jesli` (Ofensywna Analiza: Przygotowanie po Analizie w tej rundzie); bez `jesli`
+ * zawsze (Szybkie sterowanie liczy się jak Sterowanie).
+ * @param {string[]} nowe  zapisywane zdarzenia
+ */
+export function zdarzeniaPochodne(nowe = [], pamiec = null, klucze = {}) {
+  return nowe.flatMap(z => (ZDARZENIA_POCHODNE[z] ?? []).filter(p => !p.jesli || ileZdarzen(pamiec, p.jesli, p.okres, klucze) > 0).map(p => p.zapisz));
+}
+
+/** Ostatnie zdarzenie z tym początkiem w okresie (Wolność Artystyczna: poprzedni Okrzyk); null, gdy go nie było. */
+export function ostatnieZdarzenie(pamiec, poczatek, okres = "walka", klucze = {}) {
+  const k = wpisOkresu(pamiec, okres, klucze)?.kolejnosc ?? {};
+  let wynik = null;
+  for (const [z, nr] of Object.entries(k)) if (z.startsWith(poczatek) && (!wynik || n(nr) > n(k[wynik]))) wynik = z;
+  return wynik;
+}
+
+/**
+ * Okrzyki od ostatniego powtórzenia (Improwizacja: Zaplatanie Melodii liczy się aż do powtórzenia Okrzyku): lista
+ * nazw w pamięci (`ostatnie.zaplatanie`) po tym Okrzyku. Powtórzony Okrzyk zaczyna listę od nowa.
+ */
+export function okrzykiDoPowtorzenia(lista = [], nazwa = "") {
+  const k = norm(nazwa);
+  return lista.includes(k) ? [k] : [...lista, k];
+}
 
 /** Zdarzenie Okrzyku o tej nazwie (różne Okrzyki w turze, Zaplatanie Melodii): „okrzyk:do ataku!”. */
 export const zdarzenieOkrzyku = nazwa => `okrzyk:${norm(nazwa)}`;

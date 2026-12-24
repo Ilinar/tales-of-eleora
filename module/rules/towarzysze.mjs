@@ -98,6 +98,21 @@ export function kosztWiezi(trudnosc, zwierzeta) {
 }
 
 /**
+ * Limit Zwierzęcych Towarzyszy z Intuicji (Więź Stada: skrypt `wiezStada`; Sfora: skrypt `sfora`, do tego Trudność
+ * najwyżej TRUDNOSC_SFORY): ostrzeżenia do ramki, nie blokada. Bez tych zdolności limitu nie liczymy.
+ * @param {{skrypty?: {skrypt: string}[], intuicja?: number, trudnosci?: number[]}} o  trudności towarzyszy na liście
+ * @returns {{limit: number|null, ponadLimit: boolean, zaTrudne: number}}  zaTrudne: ilu ma Trudność ponad limit Sfory
+ */
+export function limitTowarzyszy({ skrypty = [], intuicja = 0, trudnosci = [] } = {}) {
+  const ma = k => skrypty.some(x => x?.skrypt === k);
+  if (!ma("wiezStada") && !ma("sfora")) return { limit: null, ponadLimit: false, zaTrudne: 0 };
+  const limit = Math.max(0, Math.floor(Number(intuicja) || 0));
+  return { limit, ponadLimit: trudnosci.length > limit,
+    zaTrudne: ma("sfora") ? trudnosci.filter(t => (Number(t) || 0) > TRUDNOSC_SFORY).length : 0 };
+}
+export const TRUDNOSC_SFORY = 3;
+
+/**
  * Ataki towarzysza z Komend w jednej turze (Atakuj: jeden na turę). `chwila`: tura walki („walka:runda:tura”);
  * zapis z innej chwili się zeruje. Poza walką (`chwila` pusta) nic nie liczy.
  * @param {{chwila?: string, ataki?: Record<string, number>}|null} zapis  flaga towarzysza

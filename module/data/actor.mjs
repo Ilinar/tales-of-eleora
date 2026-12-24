@@ -223,6 +223,12 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       // Zawsze w ruchu: metry z całej rundy (zapis po każdym ruchu, walka/zdarzenia-akcji.mjs), co najmniej te z tej tury.
       metryRunda: Math.max(metryWRundzie(zPamieci(walka?.pamiec, "metryRundy"), walka?.klucze?.runda ?? null), walka?.metry ?? 0),
       straconeZdrowie: (Number(this.zdrowie?.fizyczne) || 0) + (Number(this.zdrowie?.obuchowe) || 0),
+      // Używane tarcze, które mają Ciężar (Specjalizacja w Tarczy: −1 Ciężaru za każdą).
+      tarczeZCiezarem: tarcze.filter(t => (Number(t.ciezar) || 0) > 0).length,
+      // Kości z założonego Pancerza (Żelazne Skrzydła): Średni 2, Ciężki 3, najcięższy z założonych.
+      koscPancerza: Math.max(0, ...pancerze.map(p => ({ sredni: 2, ciezki: 3 })[p.kategoria] ?? 0)),
+      // Emocje ze skupioną Mocą w sekcji Dzika Magia (Przeładowanie Mocą: +1 m Ruchu za każdą).
+      skupioneEmocje: Object.values(this.magia?.emocje ?? {}).filter(v => (Number(v) || 0) > 0).length,
       celowanie: (this.walka?.cele ?? []).filter(c => (Number(c.poziom) || 0) > 0).length,
       obrazeniaImprowizowanej: obrazeniaImprowizowanej(przedmioty),
       // Seria (Snajper): Powalenia z kolejnych ataków (rules/sprawcy.mjs).
@@ -235,10 +241,13 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     const krotka = przedmioty.some(i => i.type === "przedmiot" && i.system?.skrypt === "krotkaSzarza" && dzialaPrzedmiot(i.system));
     const zMetrow = walka ? { poSzarzy: poSzarzy(walka.metry, { krotka }), przebyteCzteryMetry: (Number(walka.metry) || 0) >= 4,
       koniecTuryBezPrzeciwnika: !!this.parent?.getFlag?.(SYSTEM_ID, "bezPrzeciwnikaNaKoniecTury") } : {};
+    // Na postaci trwa efekt maści (receptura rodzaju „masc” z „Nałóż”), a postać nie używa tarczy: Tatuaż Raka.
+    const mascBezTarczy = !tarcze.length && przedmioty.some(i => i.type === "efekt" && i.system?.aktywna !== false && i.flags?.[SYSTEM_ID]?.rodzajPreparatu === "masc");
     // Premia oddana innej postaci (Analiza Bitewna): dopóki tamta ma efekt, pozycja jest odznaczona.
     const premiaNieOddana = !Object.keys(this.parent?.getFlag?.(SYSTEM_ID, "oddanePremie") ?? {}).length;
     this.atuty = dodajLiczby(wlaczWarunki(efekty.filter(e => !dlaTowarzysza(e)),
-      { szal: !!this.parent?.stany?.szal, zaslona: liczbaZaslon(this.zaslona) > 0, premiaNieOddana, ...spelnione, ...zMetrow }), liczby);
+      { szal: !!this.parent?.stany?.szal, zaslona: liczbaZaslon(this.zaslona) > 0, premiaNieOddana, mascBezTarczy,
+        bezSkupionejEmocji: !Object.values(this.magia?.emocje ?? {}).some(v => (Number(v) || 0) > 0), ...spelnione, ...zMetrow }), liczby);
     // Skrypty atutów i zdolności z poziomów (rules/skrypty.mjs), które działają stale: Specjalizacja w Broni: Krótka, Wybicie…
     // Noszony przedmiot też może mieć skrypt (Trofeum z Wilka); „aktywna” przedmiotu to „noszony”, więc liczy dzialaPrzedmiot.
     // Efekt nałożony (pole `czasowy.skrypty` źródła, Litanie) daje swoje skrypty, dopóki trwa.

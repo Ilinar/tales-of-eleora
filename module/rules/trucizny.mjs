@@ -12,6 +12,11 @@
 /** Dawki w jednej buteleczce trucizny: tyle domyślnie trafia na broń. */
 export const DAWKI_BUTELKI = 3;
 
+/** Broń, na którą nałożenie trucizny daje jedną dawkę więcej (Kieł: bruzdy lepiej trzymają truciznę). */
+export const BRONIE_DODATKOWEJ_DAWKI = ["Kieł"];
+/** Dawki trucizny na broni po nałożeniu `dawki` dawek: Kieł +1. */
+export const dawkiNaBron = (nazwa, dawki) => dawki + (BRONIE_DODATKOWEJ_DAWKI.includes(String(nazwa ?? "").trim()) ? 1 : 0);
+
 /** Pusty stan (broń albo dłoń bez trucizny). */
 export const BEZ_TRUCIZNY = Object.freeze({ receptura: "", nazwa: "", dawki: 0 });
 

@@ -20,6 +20,7 @@ efekty:
   - darmowe: okrzykReakcja
     umiejetnosc: perswazja
     opis: W dowolnym momencie tur swoich sojuszników.
+    gdy: turaSojusznika
     odPoziomu: 3
   # Poziom 7 – Przegrupowanie: darmowy Okrzyk, gdy sąsiadujący przeciwnik straci przytomność.
   - darmowe: okrzyk
@@ -63,7 +64,7 @@ Jeśli nie wybierzesz konkretnej postaci, twoje Ponaglenie działa na wszystkich
 
 Możesz wykonywać Okrzyki oparte na Perswazji jako reakcje w dowolnym momencie tur swoich sojuszników.
 
-*W Foundry: na liście reakcji jest przycisk „Dowodzenie Polowe”. Wybierasz w nim Okrzyk oparty na Perswazji, a rzut zużywa Reakcję. System nie sprawdza, czy trwa tura sojusznika.*
+*W Foundry: na liście reakcji jest przycisk „Dowodzenie Polowe”. Wybierasz w nim Okrzyk oparty na Perswazji, a rzut zużywa Reakcję. W walce system sam podświetla tę pozycję w turze sojusznika (postaci, której żeton ma to samo nastawienie co twój).*
 
 ## Poziom 4 – Do Obrony!
 

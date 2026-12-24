@@ -7,11 +7,11 @@ import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonaj } from "../czat/socket.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import {
-  DAWKI_BUTELKI, nalozTrucizne, zuzyjDawki, dawkiAktywowane, zuzycieDawek, dawkaJadu, wstrzasTrucizn, zrodlaTrucizny,
+  DAWKI_BUTELKI, dawkiNaBron, nalozTrucizne, zuzyjDawki, dawkiAktywowane, zuzycieDawek, dawkaJadu, wstrzasTrucizn, zrodlaTrucizny,
   zdarzenieTrucizny, zdarzenieWstrzasu, ZDARZENIE_AKTYWACJI, OBRAZENIA_WSTRZASU, ZATRUCIE_DO_KRWIOBIEGU
 } from "../rules/trucizny.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
-import { zPamieci } from "../rules/pamiec.mjs";
+import { zPamieci, ZDARZENIE_PREPARATU } from "../rules/pamiec.mjs";
 import {
   tatuazePostaci, aktywowaneTatuaze, zdarzeniaTatuazy, wezDoUst, atakUstami, ugryzienieZmii, ZDARZENIE_NALOZENIA_TRUCIZNY
 } from "../rules/tatuaze.mjs";
@@ -63,7 +63,7 @@ export async function truciznaNaBron(aktor, receptura, { koszt = "akcja", szybki
     if (!wybor?.gdzie || !(wybor.dawki > 0)) return null;
   }
   const t = { receptura: receptura.id, nazwa: receptura.name };
-  const dawki = Math.max(1, Math.floor(wybor.dawki));
+  let dawki = Math.max(1, Math.floor(wybor.dawki));
   let gdzie;
   const miejsce = wybor.gdzie.startsWith("bron:") ? "bron" : wybor.gdzie;
   if (miejsce === "usta") {
@@ -72,6 +72,7 @@ export async function truciznaNaBron(aktor, receptura, { koszt = "akcja", szybki
   } else if (wybor.gdzie.startsWith("bron:")) {
     const bron = aktor.items.get(wybor.gdzie.slice(5));
     if (!bron) return null;
+    dawki = dawkiNaBron(bron.name, dawki);
     await bron.update({ "system.trucizna": nalozTrucizne(bron.system.trucizna, t, dawki) });
     gdzie = bron.name;
   } else {
@@ -86,7 +87,7 @@ export async function truciznaNaBron(aktor, receptura, { koszt = "akcja", szybki
   if (koszt === "akcja") await aktor.uzyjAkcji();
   else if (koszt === "reakcja") await aktor.uzyjReakcji();
   // Pamięć walki: nałożenie trucizny i ostatnia trucizna (Ugryzienie Żmii) oraz Tatuaże Mazari, które to miejsce aktywuje.
-  await aktor.zapiszZdarzenia([ZDARZENIE_NALOZENIA_TRUCIZNY, ...zdarzeniaTatuazy(aktywowaneTatuaze(drogi, { trucizna: miejsce }))],
+  await aktor.zapiszZdarzenia([ZDARZENIE_NALOZENIA_TRUCIZNY, ZDARZENIE_PREPARATU, ...zdarzeniaTatuazy(aktywowaneTatuaze(drogi, { trucizna: miejsce }))],
     { wszystkie: drogi.length > 0, ostatnie: drogi.length ? { trucizna: t } : null });
   // Sztuki przy sobie: 0 znaczy, że postać ich nie liczy (śledzi, nie blokuje).
   const ilosc = receptura.system.ilosc ?? 0;

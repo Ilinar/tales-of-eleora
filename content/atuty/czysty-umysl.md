@@ -12,14 +12,17 @@ efekty:
   - pula: obrona
     wartosc: 1
     zawsze: false
+    gdy: bezSkupionejEmocji
   - pula: atak
     wartosc: 1
     zawsze: false
+    gdy: bezSkupionejEmocji
   - pula: magia
     wartosc: 1
     zawsze: false
+    gdy: bezSkupionejEmocji
     grupa: skupienie
 ---
 Jeśli nie masz skupionej żadnej Emocji, otrzymujesz premię 1 kostki do testów Obrony, Ataku i Skupienia Mocy.
 
-*W Foundry: przy atucie na karcie postaci jest pole „bez skupionej Emocji”. Gdy je zaznaczysz, okna obrony, ataku i Skupienia Mocy same dodają 1 kość. Bez zaznaczenia pozycja „Czysty Umysł” czeka w tych oknach do zaznaczenia. System nie sprawdza sam, czy masz skupioną Emocję..*
+*W Foundry: gdy w sekcji Dzika Magia żadna emocja nie ma skupionej Mocy, okna obrony, ataku i Skupienia Mocy same dodają 1 kość. Gdy skupisz Moc w którejś emocji, premia sama się wyłącza.*

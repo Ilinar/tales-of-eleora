@@ -10,9 +10,11 @@ efekty:
   - statystyka: zaslona
     wartosc: 2
     zawsze: false
+    gdy: mascBezTarczy
   - statystyka: parowanie
     wartosc: 2
     zawsze: false
+    gdy: mascBezTarczy
 ---
 Tatuaże Mazari to alchemiczne tatuaże, które dzięki wstrzykiwanym pod skórę magicznym składnikom czynnym dają ich posiadaczom niezwykłe możliwości. Każdy z tatuaży reaguje na substancje czynne w preparatach alchemicznych i po ich użyciu się aktywuje.
 
@@ -24,4 +26,4 @@ Gdy wykupujesz tę Cechę, możesz wybrać jeden z poniższych tatuaży:
 
 Po każdym użyciu maści twoje przedramiona utwardzają się. Póki jej działanie trwa, mogą być twoją Tarczą – gdy używasz Zasłony lub Parowania bez tarczy, dodaj na czas tego ataku 2 punkty do Obrony.
 
-*W Foundry: przy atucie na karcie postaci zaznacz „pod działaniem maści”, póki maść działa. Wtedy Zasłona i Parowanie dają po 2 punkty Obrony więcej. System nie sprawdza, czy używasz tarczy: gdy zasłaniasz się albo parujesz tarczą, odznacz pole.*
+*W Foundry: gdy na postaci trwa efekt maści nałożony przyciskiem „Nałóż” z receptury, bez używanej tarczy Zasłona i Parowanie same dają po 2 punkty Obrony więcej. Maść użytą bez przycisku zaznaczasz przy atucie na karcie postaci (pole „pod działaniem maści”). Przy używanej tarczy (zaznaczonej w Ekwipunku) premia sama się wyłącza.*

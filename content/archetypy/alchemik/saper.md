@@ -54,7 +54,7 @@ Zawsze gdy dobywasz Petardy, możesz pozostawić ją na polu, na którym się zn
 > **Więcej Prochu** (reakcja Bojowa)
 > W ramach tej reakcji możesz dosypać dodatkową porcję prochu do Petardy bądź do Broni Palnej – do końca tury trafienie tą Petardą bądź bronią zada dodatkowe dwa punkty Obrażeń Fizycznych.
 
-*W Foundry: Więcej Prochu jest na liście reakcji. Gdy potem w tej turze rzucasz Petardą we wskazanego przeciwnika („Rzuć” w panelu Alchemii albo Zmyłka), okno ataku ma zaznaczoną pozycję „Więcej Prochu” (+2 obrażenia). Przy Broni Palnej dolicz te 2 obrażenia sam, np. pozycją w oknie ataku.*
+*W Foundry: Więcej Prochu jest na liście reakcji. Gdy potem w tej turze rzucasz Petardą we wskazanego przeciwnika („Rzuć” w panelu Alchemii albo Zmyłka), okno ataku ma zaznaczoną pozycję „Więcej Prochu” (+2 obrażenia). Okno ataku Bronią Palną ma tę samą pozycję, zaznaczoną po Więcej Prochu w tej turze.*
 
 ## Poziom 4 – Pełna Moc
 

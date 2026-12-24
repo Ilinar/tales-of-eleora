@@ -3,6 +3,11 @@ typ: archetyp
 nazwa: Kawalerzysta
 # Efekty zdolności (odPoziomu: poziom zdolności).
 efekty:
+  # Poziom 1 – Szybkie sterowanie: ramka reakcji podświetlona do pierwszego użycia w turze; użycie liczy się jak Sterowanie
+  # (config.ZDARZENIA_POCHODNE: Chwila namysłu, Wyczucie Sterowania).
+  - reakcja: Szybkie sterowanie
+    gdy: razNaTure
+    odPoziomu: 1
   # Poziom 8 – Impet: na Wierzchowcu 1 kość do Ataku za każde 3 metry przebyte w tej turze (do zaznaczenia).
   - pula: atak
     wartosc: 1
@@ -57,7 +62,7 @@ skrypty:
 > **Szybkie sterowanie** (reakcja)
 > Użycie tej reakcji jest traktowane jak użycie akcji Sterowania. Tej reakcji możesz użyć tylko raz na turę.
 
-*W Foundry: Sterowanie jest już na liście reakcji, więc klikaj „Sterowanie”: wtedy działają też zdolności „po Sterowaniu”, na przykład Chwila namysłu. Przycisk „Szybkie sterowanie” tylko pokazuje kartę w czacie i zużywa Reakcję. Limitu raz na turę system nie pilnuje.*
+*W Foundry: przycisk „Szybkie sterowanie” na liście reakcji pokazuje kartę w czacie i zużywa Reakcję, a system liczy go jak Sterowanie: działają też zdolności „po Sterowaniu”, na przykład Chwila namysłu. Przycisk jest podświetlony do pierwszego użycia w turze; drugie użycie tylko ostrzega.*
 
 ## Poziom 2 – Kawalerzysta
 

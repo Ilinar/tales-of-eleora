@@ -41,6 +41,7 @@ efekty:
   # Poziom 3 – Zasiek: darmowa Zasłona na początku tury, jeśli w poprzedniej turze nie było akcji Ruchu.
   - darmowe: zaslona
     opis: Na początku tury, jeśli w poprzedniej turze nie wykonałeś akcji Ruchu.
+    gdy: bezRuchuWPoprzedniejTurze
     odPoziomu: 3
   # Poziom 10 – Powalające strzały: Odrzucenie Powala (pozycja do zaznaczenia, daje przycisk „Nałóż: Powalenie”).
   - stan: powalenie
@@ -83,7 +84,7 @@ Zawsze gdy oznaczony przez ciebie przeciwnik wykonuje Atak, możesz wykonać prz
 
 Na początku tury możesz wykonać darmową akcję Zasłony, jeśli w poprzedniej turze nie wykonałeś akcji Ruchu.
 
-*W Foundry: wśród darmowych działań jest przycisk „Zasiek”. Kliknij go na początku tury: działa jak Zasłona i nie zużywa Akcji. Czy w poprzedniej turze nie wykonałeś akcji Ruchu, sprawdzasz sam.*
+*W Foundry: wśród darmowych działań jest przycisk „Zasiek”. Kliknij go na początku tury: działa jak Zasłona i nie zużywa Akcji. W walce przycisk jest podświetlony, gdy w twojej poprzedniej turze nie było akcji Ruchu z listy, aż go użyjesz; w innym wypadku użycie tylko ostrzega. Przesunięcia żetonu bez akcji Ruchu system nie liczy jako Ruchu. Tego, że to początek tury, pilnujesz sam.*
 
 ## Poziom 4 – Odrzucenie
 

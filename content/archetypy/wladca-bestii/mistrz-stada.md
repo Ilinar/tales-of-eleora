@@ -37,6 +37,9 @@ efekty:
     odPoziomu: 10
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 1 – Więź Stada: ramka „Zwierzęcy Towarzysze” ostrzega, gdy towarzyszy jest więcej niż Intuicja.
+  - skrypt: wiezStada
+    odPoziomu: 1
   # Poziom 4 – Taktyka Obronna: Broń się działa też na towarzyszy sąsiadujących z wybranym.
   - skrypt: taktykaObronna
     odPoziomu: 4
@@ -50,7 +53,7 @@ skrypty:
 
 Możesz mieć tylu Zwierzęcych Towarzyszy, ile wynosi twoja Intuicja. Ty i wszyscy twoi Zwierzęcy Towarzysze połączeni są Więzią Empatyczną – tworzą Stado.
 
-*W Foundry: ramka „Zwierzęcy Towarzysze” przyjmuje dowolnie wielu towarzyszy; limitu z Intuicji system nie pilnuje. Gdy ty dostaniesz obrażenia, wiadomość w czacie ma przycisk obrażenia z więzi dla każdego towarzysza w Stadzie. Gdy obrażenia dostanie towarzysz, przycisk jest tylko dla ciebie, a pozostali towarzysze nic nie czują. Obrażenie z więzi nie wywołuje kolejnego.*
+*W Foundry: ramka „Zwierzęcy Towarzysze” przyjmuje dowolnie wielu towarzyszy, ale gdy jest ich więcej niż twoja Intuicja, pod listą pojawia się ostrzeżenie. Gdy ty dostaniesz obrażenia, wiadomość w czacie ma przycisk obrażenia z więzi dla każdego towarzysza w Stadzie. Gdy obrażenia dostanie towarzysz, przycisk jest tylko dla ciebie, a pozostali towarzysze nic nie czują. Obrażenie z więzi nie wywołuje kolejnego.*
 
 ## Poziom 2 – Rozmieszczenie
 

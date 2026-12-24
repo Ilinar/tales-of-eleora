@@ -24,6 +24,7 @@ efekty:
   # Poziom 1 – Zawsze przygotowany: darmowe Dobycie w pierwszej turze walki albo w akcji Zaskoczenia (przycisk wśród darmowych działań).
   - darmowe: inne
     opis: Dobycie bez kosztu, w pierwszej turze walki albo w akcji Zaskoczenia.
+    gdy: pierwszaRunda
     odPoziomu: 1
   # Poziom 5 – Ulubiony Oręż: +1 obrażeń bronią wybranego rodzaju (pozycja do zaznaczenia w oknie ataku).
   - bron: obrazenia
@@ -55,7 +56,7 @@ skrypty:
 
 > W pierwszej turze walki, bądź w akcji Zaskoczenia, możesz wykonać darmową reakcję Dobycia.
 
-*W Foundry: wśród darmowych działań jest przycisk „Zawsze przygotowany”. Kliknij go zamiast Dobycia: nie zużywa Reakcji. Broń wyjmij na karcie jak zwykle. Czy to pierwsza tura walki albo akcja Zaskoczenia, sprawdzasz sam.*
+*W Foundry: wśród darmowych działań jest przycisk „Zawsze przygotowany”. Kliknij go zamiast Dobycia: nie zużywa Reakcji. Broń wyjmij na karcie jak zwykle. W pierwszej rundzie walki system sam podświetla tę pozycję. Przy akcji Zaskoczenia w późniejszej rundzie kliknij ją mimo braku podświetlenia.*
 
 ## Poziom 2 – Wojskowe Przygotowanie
 

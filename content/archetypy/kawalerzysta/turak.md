@@ -45,6 +45,9 @@ efekty:
     odPoziomu: 10
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 4 – Turacka Zasłona: po jej użyciu okno ataku do końca tury ostrzega, że atakować nie wolno.
+  - skrypt: turackaZaslona
+    odPoziomu: 4
   # Poziom 8 – Pogoń: przeciwnik wychodzi z zasięgu twojej broni białej, czat przypomina o reakcji.
   - skrypt: pogon
     odPoziomu: 8
@@ -77,7 +80,7 @@ Gdy używasz tej akcji Ruchu, możesz za darmo wykonać reakcję Pchnięcia bąd
 > Tej akcji Zasłony możesz użyć, aby schować się za wierzchowcem. Dodaj 4 kostki do Obrony – do końca tury nie możesz wykonywać Ataków ani Ataków Okazyjnych.
 > Tej akcji nie można wykonać w ciężkiej zbroi.
 
-*W Foundry: Turacka Zasłona jest na liście akcji w zakładce Bitwa i zużywa Akcję. Na karcie w czacie kliknij „Nałóż na siebie”: 4 kości do Obrony do początku twojej następnej tury, tak długo jak działa zwykła Zasłona. System nie liczy premii Zasłony z tarczy, nie zabrania Ataków do końca tury i nie sprawdza ciężkiej zbroi: pilnujesz tego sam.*
+*W Foundry: Turacka Zasłona jest na liście akcji w zakładce Bitwa i zużywa Akcję. Na karcie w czacie kliknij „Nałóż na siebie”: 4 kości do Obrony do początku twojej następnej tury, tak długo jak działa zwykła Zasłona. Gdy po niej zaatakujesz w tej samej turze (także Atakiem Okazyjnym), okno ataku ostrzega, ale pozwala rzucić. System nie liczy premii Zasłony z tarczy i nie sprawdza ciężkiej zbroi: pilnujesz tego sam.*
 
 ## Poziom 5 – Błyskawiczne Natarcie
 

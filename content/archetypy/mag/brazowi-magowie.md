@@ -60,6 +60,9 @@ czasowy:
         rosnie: true
 # Skrypty zdolności (odPoziomu: poziom zdolności).
 skrypty:
+  # Poziom 5 – Nieustająca Przemiana: Słowo Transformacji w reakcji bez ostrzeżenia (inaczej okno Inkantacji ostrzega).
+  - skrypt: nieustajacaPrzemiana
+    odPoziomu: 5
   # Poziom 9 – Powrót do zdrowia: Zamknięcie Formuły Welesa daje kartę „Nałóż” z leczeniem za Przebicia.
   - skrypt: powrotDoZdrowia
     odPoziomu: 9
@@ -113,7 +116,7 @@ Każdy Brązowy Mag prędzej czy później wybiera jedno słowo Transformacji (l
 
 Jeśli jesteś pod wpływem Przemiany, możesz w ramach reakcji Inkantować jedno ze słów Transformacji.
 
-*W Foundry: przy słowie Transformacji kliknij przycisk Inkantacji w reakcji (R). System nie sprawdza, czy masz tę zdolność.*
+*W Foundry: przy słowie Transformacji kliknij przycisk Inkantacji w reakcji (R). Postać bez tej zdolności dostaje w oknie Inkantacji ostrzeżenie. Tego, czy jesteś pod wpływem Przemiany, system nie sprawdza.*
 
 ## Poziom 6 – Wzmocniona Przemiany
 

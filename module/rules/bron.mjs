@@ -99,10 +99,36 @@ export function cechyBroni({ rodzaje = [], progStanu = 0, zaciecie = 0 } = {}) {
   });
 }
 
-/** Broń improwizowana rozpada się po 3 atakach. */
 /** Ile poziomów Siły brakuje do wymaganej przez broń (pole `wymaganaSila`, 0 = bez wymagania). */
 export const brakujacaSila = (wymagana = 0, sila = 0) => Math.max(0, (Number(wymagana) || 0) - (Number(sila) || 0));
 
+/** Szable dla warunku `zSzabla` (Potężne Cięcie): broń o nazwie z tej listy (Wąsata i Karabela liczą się jak Szabla). */
+export const SZABLE = ["Szabla", "Wąsata", "Karabela"];
+
+/** Zdarzenie ataku Szablą albo Puklerzem (po nazwie broni) do pamięci walki: Kołowrót (WARUNKI_GDY.kolowrot, `rozne`). */
+export function zdarzeniaMlyna(nazwa = "") {
+  const t = String(nazwa ?? "");
+  if (/puklerz/i.test(t)) return ["atak:mlyn:puklerz"];
+  return SZABLE.some(n => t.includes(n)) ? ["atak:mlyn:szabla"] : [];
+}
+
+/**
+ * Warunki pozycji listy akcji z założonej broni (WARUNKI_GDY z `postac`; walka/zdarzenia-akcji.mjs → warunekPozycjiListy):
+ * `zSzabla` (Potężne Cięcie), `walkaWrecz` (założona broń biała albo żadna; Pazury Mazari), `dwurecznaBezPoteznego`
+ * (założona broń dwuręczna i żadna założona broń nie daje sama reakcji Potężny Atak; Specjalizacja w Broni: Dwuręczna).
+ * @param {Iterable<{type: string, name: string, system: object}>} przedmioty
+ */
+export function warunkiBroni(przedmioty = []) {
+  const w = [...przedmioty].filter(i => i.type === "bron" && i.system?.zalozona !== false && !i.system?.bezBroni);
+  const potezny = w.some(i => /potężny atak/i.test(i.system?.reakcje ?? ""));
+  return {
+    zSzabla: w.some(i => SZABLE.some(n => String(i.name ?? "").includes(n))),
+    walkaWrecz: !w.length || w.some(i => i.system?.kategoria !== "dystansowa"),
+    dwurecznaBezPoteznego: !potezny && w.some(i => (i.system?.rodzaje ?? []).includes("dwureczna"))
+  };
+}
+
+/** Broń improwizowana rozpada się po 3 atakach. */
 export const ATAKI_IMPROWIZOWANEJ = 3;
 
 /**

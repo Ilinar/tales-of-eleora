@@ -45,6 +45,9 @@ przedmioty:
     odPoziomu: 1
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 5 – Szybki Prefiks: Wolne Słowo w reakcji bez ostrzeżenia (inaczej okno Inkantacji ostrzega).
+  - skrypt: szybkiPrefiks
+    odPoziomu: 5
   # Poziom 7 – Świadoma Inkantacja: karta Ataku Okazyjnego po Inkantacji pisze, że ta zdolność go wyklucza.
   - skrypt: swiadomaInkantacja
     odPoziomu: 7
@@ -86,7 +89,7 @@ Gdy Inkantujesz Słowo Mocy, dodaj premię 1 kostki do swojej Obrony do początk
 
 Możesz rzucać Wolne Słowa w reakcji.
 
-*W Foundry: przy Wolnym Słowie kliknij przycisk Inkantacji w reakcji (R). System nie sprawdza, czy masz tę zdolność.*
+*W Foundry: przy Wolnym Słowie kliknij przycisk Inkantacji w reakcji (R). Postać bez tej zdolności dostaje w oknie Inkantacji ostrzeżenie.*
 
 ## Poziom 6 – Wzrost Mocy
 

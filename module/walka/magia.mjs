@@ -14,7 +14,7 @@
  * Skutek dla rzucającego (obrażenia, Zmęczenie) nakłada przycisk na karcie czatu, więc MG może go pominąć.
  * Eksperyment z Roll20 wróci jako zdolność typu.
  */
-import { ATRYBUTY, UMIEJETNOSCI, MAGIA, SYSTEM_ID } from "../config.mjs";
+import { ATRYBUTY, UMIEJETNOSCI, MAGIA, SYSTEM_ID, WARUNKI_GDY } from "../config.mjs";
 import { warunkiWlasne } from "./polozenie.mjs";
 import { przeprowadzTest, wierszeStanow, wierszeTestu } from "./testy.mjs";
 import { wierszePuliZAtutow, puleAtrybutow, puleIPoziomy, wierszeTrudnosciZAtutow, wymaganePoAtutach, napisTrudnosci, wlaczWarunki } from "../rules/atuty.mjs";
@@ -28,7 +28,7 @@ import { wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawca
 import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../czat/cofanie.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
-import { zdarzenieOkrzyku, zdarzenieUzycia } from "../rules/pamiec.mjs";
+import { zdarzenieOkrzyku, zdarzenieUzycia, zPamieci, okrzykiDoPowtorzenia, ostatnieZdarzenie } from "../rules/pamiec.mjs";
 import { wierszeObszaruOkrzyku, obszarOkrzyku, zapamietajOkrzykSztandaru } from "./obszary-okrzyki.mjs";
 import { daneObszaruKarty } from "./obszary.mjs";
 import {
@@ -422,7 +422,9 @@ export async function rzutOkrzyku(aktor, item, { szybki = false, koszt = null, p
   if (zaplata === "akcja") await aktor.uzyjAkcji();
   else if (zaplata === "reakcja") await aktor.uzyjReakcji();
   // Okrzyk z pozycji listy akcji (Zamęt, Wybrany Okrzyk): także użycie tej pozycji.
-  await zapiszDzialanie(aktor, co, [zdarzenieOkrzyku(item.name), ...(pozycja ? [zdarzenieUzycia(pozycja)] : [])]);
+  // Okrzyki od ostatniego powtórzenia (Improwizacja: LICZNIKI_ZDARZEN.okrzykiDoPowtorzenia).
+  await zapiszDzialanie(aktor, co, [zdarzenieOkrzyku(item.name), ...(pozycja ? [zdarzenieUzycia(pozycja)] : [])],
+    { ostatnie: { zaplatanie: okrzykiDoPowtorzenia(zPamieci(aktor.pamiec, "zaplatanie") ?? [], item.name) } });
   return wynik;
 }
 
@@ -455,5 +457,11 @@ export async function okrzykZPozycji(aktor, z, { szybki = false, koszt = z.koszt
     item = aktor.items.get(id) ?? item;
   }
   if (aktor.system.wybory && item.id !== zapamietany) await aktor.update({ [`system.wybory.okrzyki.${klucz}`]: item.id });
+  // Okrzyk inny niż poprzedni (warunek z `okrzyk: "inny"`, Wolność Artystyczna): ten sam tylko ostrzega.
+  if (WARUNKI_GDY[z.gdy]?.okrzyk === "inny" && aktor.pamiec) {
+    const k = aktor._kluczeZdarzen(aktor.pamiec);
+    if (ostatnieZdarzenie(aktor.pamiec, "okrzyk:", "walka", k) === zdarzenieOkrzyku(item.name))
+      ui.notifications.warn(game.i18n.format("EL.Okrzyk.takiSamJakPoprzedni", { nazwa: item.name, zrodlo: z.nazwa ?? "" }));
+  }
   return rzutOkrzyku(aktor, item, { szybki, koszt, pozycja: z.nazwa ?? "", grupa: z.grupa ?? "" });
 }

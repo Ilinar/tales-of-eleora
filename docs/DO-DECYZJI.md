@@ -1504,6 +1504,32 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Inkantacji” bez ograniczenia. Inna możliwość: do końca walki. Zmiana: `poSwietlistymZnaku` (`okres`).
 - **Nieustające Omamy: każda Inkantacja słowa Podtrzymanie liczy się jak Przygotowanie**, także bez trwających Iluzji.
   Zmiana: `zapiszInkantacje` w `module/walka/zdarzenia-magii.mjs`.
+- **Zasiek: „poprzednia tura” to poprzednia własna tura postaci, a „akcja Ruchu” to tylko Ruch z listy akcji**, bez samego
+  przesunięcia żetonu. Gdy w poprzedniej własnej turze postać nie zrobiła nic, co zapisuje pamięć walki, system patrzy na
+  turę jeszcze wcześniejszą. Inna możliwość: liczyć też przesunięty żeton. Zmiana: `bezRuchuWPoprzedniejTurze`
+  w `module/config.mjs`.
+- **Krwawy Zew: przeciwnika rozpoznaje cel ataku (klawisz T)**, a pozycja kosztu „za Reakcję” zaznacza się sama po
+  dwóch skokach na różne cele. Zamiana na Reakcję ze spełnionym warunkiem zaznacza się sama także w innych zdolnościach.
+  Zmiana: `dwaKrwaweSkoki` w `module/config.mjs`, `warunkowa` w `module/rules/ulgi.mjs`.
+- **Wycofanie: „po Preparacie” to każdy preparat w tej turze**: rzut, natarcie (Tatuaże Mazari), podanie z listy,
+  trucizna na broń albo dłoń, Mina. Maści przy Odpoczynku się nie liczą. Inna możliwość: tylko rzut preparatem.
+  Zmiana: miejsca z `ZDARZENIE_PREPARATU`.
+- **Ofensywna Analiza: kości za Przygotowania liczą się od Analizy do końca rundy** i trafiają do pierwszego Ataku po
+  Analizie w tej turze (osobna pozycja w oknie). Inna możliwość: Przygotowania zbierane do ataku w następnej turze.
+  Zmiana: `ZDARZENIA_POCHODNE` i `przygotowaniaPoAnalizie` w `module/config.mjs`.
+- **Wolność Artystyczna: „poprzedni Okrzyk” to ostatni Okrzyk postaci w tej walce**, a ten sam Okrzyk tylko ostrzega.
+  Zmiana: `innyOkrzyk` w `module/config.mjs`.
+- **Improwizacja: osobna pozycja w oknie Okrzyku** liczy Okrzyki z wcześniejszych tur od ostatniego powtórzenia, a te
+  z tej tury liczy dalej Zaplatanie Melodii. Powtórzony Okrzyk zaczyna liczenie od nowa. Zmiana: `okrzykiDoPowtorzenia`.
+- **Szybkie sterowanie liczy się jak Sterowanie** (Chwila namysłu, warunki „po Sterowaniu”). Zmiana:
+  `ZDARZENIA_POCHODNE` w `module/config.mjs`.
+- **Turacka Zasłona: zakaz ataku do końca tej tury**, także Ataku Okazyjnego w tej turze; po końcu tury ostrzeżenia nie
+  ma. Zmiana: skrypt `turackaZaslona` (`zakazAtaku.okres`).
+- **Pajęcze Odnóża: podświetlenie do pierwszego ataku w turze**; dodatkowe ataki z Wzmocnień system tylko ostrzega,
+  bo nie zna liczby Wzmocnień na nałożonym efekcie. Zmiana: `gdy` w `content/arkana/projekcje-transformacji/pajecze-odnoza.md`.
+- **Litania Świętej Krucjaty: premia za całą drogę żetonu**: Atak za metry w tej turze, Obrona za metry w tej rundzie
+  (obrona jest zwykle w cudzej turze), 1 kość za każde 2 metry, do początku następnej tury rzucającego. Strona mówi
+  „w następnym ruchu” i nie podaje, czy chodzi o kości. Zmiana: `czasowy` w treści Litanii.
 
 ## Liczenie: wynik ataku
 
@@ -1570,3 +1596,46 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Nałożenie Dłoni (Kapelan).** Wybrano: test Magii o Trudności 0 jako Inkantacja Wiary (Koncentracja, Gesty,
   Świętokradztwo przy porażce, podtrzymanie trwającej Litanii); bez Litanii okno ostrzega. Gdzie zmienić:
   `nalozenieDloni` w `module/walka/wiara.mjs`, `NALOZENIE_DLONI_CO_ILE` w `module/rules/wiara.mjs`.
+
+## Liczenie: ekwipunek i karta
+
+- **Wymagana Siła artefaktów (Biała Harfa, Biały Łuk, Błyskawica, Klucznik, Srebrny Księżyc).** Wybrano: pole
+  `wymaganaSila` broni porównane z pulą Siły; przy za małej okno ataku tą bronią ostrzega. Inna możliwość: ostrzeżenie
+  już przy zakładaniu broni. Gdzie zmienić: `brakujacaSila` w `module/rules/bron.mjs`, `wymaganaSila` w plikach broni.
+- **Skalpel i Karabela działają, dopóki są w Ekwipunku, a Wąsata tylko założona.** Skalpel daje 1 kość do każdego
+  testu Medycyny (nie tylko przy użyciu Skalpela), Karabela 1 punkt Splendoru, Wąsata 1 kość do Parowania. Gdzie
+  zmienić: pola `efekty` i `efektyWRece` w `content/bron/niezwykla/`.
+- **Szabla to broń o nazwie z listy „Szabla”, „Wąsata”, „Karabela”** (Potężne Cięcie, Kołowrót), a Puklerz to broń
+  o nazwie zawierającej „Puklerz” (Szkoła Młyna, Kołowrót). Zasady nie mają rodzaju broni „szabla”. Gdzie zmienić:
+  `SZABLE` i `zdarzeniaMlyna` w `module/rules/bron.mjs`.
+- **Walka wręcz (Pazury Mazari) to założona broń biała albo brak broni.** Gdzie zmienić: `warunkiBroni` w
+  `module/rules/bron.mjs`.
+- **Pozycje listy akcji z warunkiem broni, pierwszej rundy i tury sojusznika tylko się podświetlają, i tylko w walce**
+  (Potężne Cięcie, Specjalizacja w Broni: Dwuręczna, Pazury, Zawsze przygotowany, Dowodzenie Polowe, Kołowrót). Kliknąć
+  można je zawsze. Gdzie zmienić: `warunekPozycjiListy` w `module/walka/zdarzenia-akcji.mjs`.
+- **Zawsze przygotowany: tylko pierwsza runda.** Akcji Zaskoczenia system nie rozpoznaje, więc pozycja nie podświetla
+  się przy Zaskoczeniu w późniejszej rundzie. Gdzie zmienić: `pierwszaRunda` w `module/walka/zdarzenia-akcji.mjs`.
+- **Tura sojusznika to tura walczącego, którego żeton ma to samo nastawienie** (przyjazny, neutralny, wrogi) co żeton
+  postaci. Gdzie zmienić: `turaSojusznika` w `module/walka/zdarzenia-akcji.mjs`.
+- **Inkantacja w reakcji przy Na Siebie, słowach Transformacji i Wolnym Słowie bez zdolności: ostrzeżenie, nie
+  ukrycie** (Zaczepienie w sobie, Nieustająca Przemiana, Szybki Prefiks). Wolne Słowo rozpoznajemy po rodzaju „wolne”
+  w ocenie formuły, słowa Transformacji po grupie `projekcje-transformacji`. Gdzie zmienić: `REAKCJE_SLOW` w
+  `module/rules/zdarzenia-magii.mjs`.
+- **Specjalizacja w Tarczy liczy używane tarcze, które mają Ciężar** (−1 Ciężaru za każdą). Tarcza tylko w Ekwipunku,
+  nieużywana, się nie liczy, bo jej Ciężaru karta i tak nie dolicza. Gdzie zmienić: licznik `tarczeZCiezarem`
+  w `module/data/actor.mjs`.
+- **Żelazne Skrzydła: kategoria najcięższego założonego Pancerza** (Średni 2 kości, Ciężki 3). Pancerz bez kategorii
+  nic nie daje. Gdzie zmienić: licznik `koscPancerza` w `module/data/actor.mjs`.
+- **Tatuaż Raka działa sam, gdy na postaci trwa efekt maści nałożony przyciskiem „Nałóż” i postać nie używa tarczy.**
+  Ręczny przełącznik „pod działaniem maści” zostaje dla maści bez przycisku. Gdzie zmienić: `mascBezTarczy`
+  w `module/data/actor.mjs`.
+- **Tylko Włócznia: +1 m zasięgu broni Drzewcowej po zaznaczeniu „włócznia w obu rękach” przy atucie.** System nie wie,
+  czy postać trzyma broń oburącz, a zasady nie odróżniają włóczni od innej broni Drzewcowej. Gdzie zmienić:
+  `content/atuty/szkoly-fechtunku/tylko-wlocznia.md`.
+- **Więź Stada i Sfora: ostrzeżenie pod ramką towarzyszy, nie blokada.** Limit to pula Intuicji; Sfora dodatkowo
+  ostrzega o Trudności wyższej niż 3. Gdzie zmienić: `limitTowarzyszy` i `TRUDNOSC_SFORY` w
+  `module/rules/towarzysze.mjs`.
+- **Kieł: dodatkowa dawka przy każdym nałożeniu trucizny na tę broń** (rozpoznanie po nazwie „Kieł”). Gdzie zmienić:
+  `BRONIE_DODATKOWEJ_DAWKI` w `module/rules/trucizny.mjs`.
+- **Więcej Prochu przy Broni Palnej: ta sama pozycja +2 obrażeń co przy Petardzie**, zaznaczona po reakcji w tej turze.
+  Gdzie zmienić: `wierszeAtaku` w `module/walka/atak.mjs`, `PREMIA_WIECEJ_PROCHU` w `module/rules/rzut.mjs`.

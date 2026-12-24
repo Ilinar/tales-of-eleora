@@ -7,10 +7,18 @@ efekty:
   - darmowe: preparatReakcja
     opis: Bez preparatów wymagających Ataku.
     odPoziomu: 2
-  # Poziom 8 – Ofensywna Analiza: Intelekt do pierwszego Ataku po Analizie (pokazanej na czacie) w tej turze.
+  # Poziom 8 – Ofensywna Analiza: Intelekt do pierwszego Ataku po Analizie (pokazanej na czacie) w tej turze
+  # i 1 kość za każde Przygotowanie po Analizie w tej rundzie.
   - pula: atak
     wartosc: 1
     naPoziom: intelekt
+    zawsze: false
+    gdy: pierwszyAtakPoAnalizie
+    odPoziomu: 8
+  - pula: atak
+    wartosc: 1
+    zaKazde: przygotowaniaPoAnalizie
+    nazwa: Ofensywna Analiza
     zawsze: false
     gdy: pierwszyAtakPoAnalizie
     odPoziomu: 8
@@ -26,6 +34,7 @@ efekty:
   # Poziom 7 – Wycofanie: przycisk darmowego ruchu o 2 metry po Preparacie.
   - darmowe: inne
     opis: Po użyciu Preparatu Alchemicznego ruch o 2 metry, bez Ataków Okazyjnych.
+    gdy: poPreparacie
     odPoziomu: 7
 ---
 ## Poziom 1 – Receptura testowa
@@ -68,13 +77,13 @@ Twoja Receptura Testowa może być Trzeciego Poziomu.
 
 Zawsze po użyciu Preparatu Alchemicznego możesz poruszyć się o 2 metry. Ten ruch nie prowokuje Ataków Okazyjnych.
 
-*W Foundry: wśród darmowych działań w zakładce Bitwa jest przycisk „Wycofanie”: nie zużywa Akcji i pisze w czacie. Użyj go po Preparacie i przesuń żeton o 2 metry sam. Za ten ruch nikt nie wykonuje Ataku Okazyjnego. System nie sprawdza, czy użyłeś Preparatu.*
+*W Foundry: wśród darmowych działań w zakładce Bitwa jest przycisk „Wycofanie”: nie zużywa Akcji i pisze w czacie. Użyj go po Preparacie i przesuń żeton o 2 metry sam. Za ten ruch nikt nie wykonuje Ataku Okazyjnego. W walce przycisk jest podświetlony po każdym Preparacie w tej turze (rzut, natarcie, podanie, trucizna, Mina), aż go użyjesz; bez Preparatu użycie tylko ostrzega.*
 
 ## Poziom 8 – Ofensywna Analiza
 
 Gdy używasz Analizy, dodaj swój Intelekt do następnego ataku w tej turze. Każde kolejne użycie Przygotowania doda 1 kość do tego Ataku do końca rundy.
 
-*W Foundry: pokaż Analizę na czacie (ikona przy zdolności w zakładce Archetyp). Pierwszy Atak po niej w tej turze ma zaznaczoną pozycję „Ofensywna Analiza” (tyle kości, ile masz Intelektu). Kości za kolejne Przygotowania dodaj w oknie ataku sam.*
+*W Foundry: pokaż Analizę na czacie (ikona przy zdolności w zakładce Archetyp). Pierwszy Atak po niej w tej turze ma zaznaczoną pozycję „Ofensywna Analiza” (tyle kości, ile masz Intelektu). Druga pozycja z dopiskiem „Ofensywna Analiza” daje 1 kość za każde Przygotowanie po Analizie w tej rundzie i też zaznacza się sama.*
 
 ## Poziom 9 – Eksperymentalna Receptura
 

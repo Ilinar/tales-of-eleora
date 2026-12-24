@@ -73,7 +73,7 @@ export function ulgiKosztu(efekty = [], co = [], koszt = "akcja", ile = () => 0,
     const spelniony = e.zawsze === false && !!wSprawdz && !!warunek(wSprawdz, [kluczEfektu(e, c)]);
     // Warunek z `pytaj` (po nokaucie): bez spełnionego warunku ulgi nie ma, a ze spełnionym działanie pyta o koszt.
     if (e.zawsze === false && wPamieci?.pytaj && !spelniony) continue;
-    wynik.push({ zrodlo: e.zrodlo ?? "", opis: e.opis ?? "", koszt: k.na, warunkowa: (e.zawsze === false && !spelniony) || k.na === "reakcja",
+    wynik.push({ zrodlo: e.zrodlo ?? "", opis: e.opis ?? "", koszt: k.na, warunkowa: (e.zawsze === false || k.na === "reakcja") && !spelniony,
       wykorzystana, ...(wykorzystana ? { okres: e.okres } : {}), auto: false, pytaj: !!(wPamieci?.pytaj && spelniony) });
   }
   wynik.sort((a, b) => (a.koszt === "darmowa" ? 0 : 1) - (b.koszt === "darmowa" ? 0 : 1));

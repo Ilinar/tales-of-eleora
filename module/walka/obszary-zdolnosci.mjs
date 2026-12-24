@@ -7,7 +7,7 @@
 import { UMIEJETNOSCI, RODZAJE_RECEPTUR } from "../config.mjs";
 import { ZDOLNOSCI_Z_OBSZAREM, metryZSukcesow, celeTanca } from "../rules/obszary-zdolnosci.mjs";
 import { preparatyPostaci } from "../rules/skrypty.mjs";
-import { zdarzenieUzycia } from "../rules/pamiec.mjs";
+import { zdarzenieUzycia, ZDARZENIE_PREPARATU } from "../rules/pamiec.mjs";
 import { pelneUsta, zuzyjZUst } from "../rules/tatuaze.mjs";
 import { zasiegBroni, zasiegZAtutow } from "../rules/polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -106,7 +106,7 @@ export async function zdolnoscZObszarem(aktor, z, skrypt, { szybki = false } = {
   else if (rodzaj === "reakcja") zmiany["system.reakcje.wartosc"] = aktor.system.reakcje.wartosc - 1;
   // Trujący Rzyg wypluwa całą truciznę z ust.
   if (usta && (Number(usta.dawki) || 0) > 0) zmiany["system.usta"] = zuzyjZUst(usta, usta.dawki);
-  await zapiszDzialanie(aktor, [], ["atak", zdarzenieUzycia(z.nazwa)], { zmiany });
+  await zapiszDzialanie(aktor, [], ["atak", zdarzenieUzycia(z.nazwa), ...(cfg.zuzywa && receptura ? [ZDARZENIE_PREPARATU] : [])], { zmiany });
   // Sztuki przy sobie: 0 znaczy, że postać ich nie liczy.
   const ilosc = receptura?.system.ilosc ?? 0;
   if (cfg.zuzywa && ilosc > 0) await receptura.update({ "system.ilosc": ilosc - 1 });

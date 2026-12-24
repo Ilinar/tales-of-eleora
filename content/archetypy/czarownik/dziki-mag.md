@@ -4,6 +4,11 @@ nazwa: Dziki Mag
 archetyp: Czarownik
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
+  # Poziom 2 – Przeładowanie Mocą: Ruch +1 m za każdą emocję ze skupioną Mocą.
+  - statystyka: ruch
+    wartosc: 1
+    zaKazde: skupioneEmocje
+    odPoziomu: 2
   # Poziom 1 – Pierwsza Emocja: +2 kości do Wyładowania wybranej emocji (pozycja w oknie Wyładowania zaznacza się sama
   # przy Emanacji emocji wybranej w sekcji Dzika Magia).
   - pula: magia
@@ -43,7 +48,7 @@ Każdy Dziki Mag pierwszy raz wyzwala Moc przy pomocy jednej z Emocji. To właś
 
 Za każdą Skupioną emocję twój Podstawowy Ruch wydłuża się o 1 metr.
 
-*W Foundry: system tego nie liczy. Policz sam emocje, które mają Moc w sekcji Dzika Magia, i przesuń żeton o tyle metrów dalej.*
+*W Foundry: Ruch na karcie rośnie sam o 1 m za każdą emocję, która ma Moc w sekcji Dzika Magia.*
 
 ## Poziom 3 – Dzika Emanacja
 

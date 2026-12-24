@@ -48,6 +48,9 @@ czasowy:
       - stan: zaskoczenie
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 2 – Zaczepienie w sobie: Na Siebie w reakcji bez ostrzeżenia (inaczej okno Inkantacji ostrzega).
+  - skrypt: zaczepienieWSobie
+    odPoziomu: 2
   # Poziom 9 – Zaczepienie w Znaku: wiadomość, gdy zaklęcie z Alokacją Na Siebie trafia na kogoś bez twojego Świetlistego Znaku.
   - skrypt: zaczepienieWZnaku
     odPoziomu: 9
@@ -70,7 +73,7 @@ Biali Magowie, nazywani też Białymi bądź Jasnymi, to magowie specjalizujący
 
 Możesz Inkantować Alokację Na Siebie w ramach reakcji.
 
-*W Foundry: przy słowie Na Siebie kliknij przycisk Inkantacji w reakcji (R). System nie sprawdza, czy masz tę zdolność.*
+*W Foundry: przy słowie Na Siebie kliknij przycisk Inkantacji w reakcji (R). Postać bez tej zdolności dostaje w oknie Inkantacji ostrzeżenie.*
 
 ## Poziom 3 – Formuła Rarogona
 

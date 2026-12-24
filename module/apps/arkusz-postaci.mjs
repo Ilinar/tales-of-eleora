@@ -31,7 +31,7 @@ import { moznaNalozyc, trudnoscTamowania } from "../rules/krwawienie.mjs";
 import { daneNakladania, opisEfektow, opisStanow, opisCzasuEfektu } from "../walka/efekty-czasowe.mjs";
 import { KreatorPostaci } from "./kreator-postaci.mjs";
 import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy, wybierzPrzedmiot } from "../postac/rozwoj.mjs";
-import { uuidSwiata, dodajTowarzysza, usunTowarzysza, bezWlasnosci, kosztWiezi } from "../rules/towarzysze.mjs";
+import { uuidSwiata, dodajTowarzysza, usunTowarzysza, bezWlasnosci, kosztWiezi, limitTowarzyszy, TRUDNOSC_SFORY } from "../rules/towarzysze.mjs";
 import { ARCHETYP_TOWARZYSZY, FORMY_MAGII, KOMPENDIA_DO_WYBORU, WARUNKI_GDY } from "../config.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { brakiPoziomow } from "../rules/tworzenie.mjs";
@@ -440,13 +440,18 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       const gracze = bezWlasnosci(aktor.ownership, b.ownership, game.users.contents, wlasciciel).map(id => game.users.get(id)?.name).filter(Boolean);
       const koszt = kosztWiezi(b.system.bestia?.trudnosc, zwierzeta);
       return {
-        uuid, nazwa: b.name, img: b.img, zdrowie: b.system.zdrowie?.value ?? 0, zdrowieMax: b.system.zdrowie?.max ?? 0,
+        uuid, nazwa: b.name, img: b.img, trudnosc: Number(b.system.bestia?.trudnosc) || 0, zdrowie: b.system.zdrowie?.value ?? 0, zdrowieMax: b.system.zdrowie?.max ?? 0,
         bezWlasnosci: gracze.join(", "),
         koszt: game.i18n.format("EL.Towarzysz.koszt", { trudnosc: b.system.bestia?.trudnosc ?? 0, pd: koszt.pd }),
         zaMaloZwierzat: koszt.zaMaloZwierzat ? game.i18n.format("EL.Towarzysz.zaMaloZwierzat", { trudnosc: b.system.bestia?.trudnosc ?? 0, poziom: zwierzeta }) : ""
       };
     });
-    return { lista };
+    // Limit z Intuicji (Więź Stada, Sfora): ostrzeżenie pod listą, nie blokada.
+    const lim = limitTowarzyszy({ skrypty: s.skrypty ?? [], intuicja: s.atrybuty?.intuicja?.pula,
+      trudnosci: lista.filter(b => !b.brak).map(b => b.trudnosc) });
+    const uwagi = [lim.ponadLimit ? game.i18n.format("EL.Towarzysz.ponadLimit", { ile: lista.filter(b => !b.brak).length, limit: lim.limit }) : "",
+      lim.zaTrudne ? game.i18n.format("EL.Towarzysz.zaTrudne", { ile: lim.zaTrudne, trudnosc: TRUDNOSC_SFORY }) : ""].filter(Boolean);
+    return { lista, uwagi };
   }
 
   /** Darmowe poziomy umiejętności przy zdolności (Trening Bojowy, Wzrost Mocy): przycisk „Podnieś” albo wybrana umiejętność. */

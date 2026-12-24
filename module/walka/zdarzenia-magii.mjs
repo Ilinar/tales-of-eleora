@@ -168,7 +168,7 @@ export function uwagiSlowa(aktor, item, { koszt = "akcja", formula = null, rodza
   const uwagi = uwagiReakcjiInkantacji(aktor.system.skrypty ?? [], {
     koszt, grupa: z.grupa, nazwa: item.name, formula: formula?.name ?? "",
     inkantacjeTura: licznik("inkantacja", "tura"), wyzwoleniaTura: licznik("wyzwolenieSpodZaklecia", "tura"),
-    iluzje: zPamieci(pamiec, "iluzjeDoPodtrzymania") ?? []
+    iluzje: zPamieci(pamiec, "iluzjeDoPodtrzymania") ?? [], rodzaj
   }).map(u => F(u.klucz, u.dane));
   if (z.poSlowach?.length && pamiec) {
     const o = zPamieci(pamiec, "slowo");

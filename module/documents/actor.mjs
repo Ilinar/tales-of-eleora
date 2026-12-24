@@ -10,7 +10,7 @@ import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-cza
 import { dodajCelowanie, dodajCelowanieWielu, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
 import { celowanieJakPrecyzja, celeZamachu, wieleOznaczen, celeAkcjiCelowania } from "../rules/atuty.mjs";
 import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapiszZdarzenia, ileZdarzen, zdarzeniaOkresu, potrzebujePamieci, warunekPamieci,
-  przygotowaniaZeSkryptow, ustawWPamieci } from "../rules/pamiec.mjs";
+  przygotowaniaZeSkryptow, ustawWPamieci, zdarzeniaPochodne } from "../rules/pamiec.mjs";
 import { partnerzyWiezi, wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
 import { pamiecTowarzysza } from "../rules/zaskoczenie.mjs";
 import { poZaslonie } from "../rules/skrypty.mjs";
@@ -886,12 +886,14 @@ export class EleoraActor extends Actor {
     const klucze = this._kluczeZdarzen(pamiec);
     // Nadpobudliwość: ostatnie działanie postaci (rules/zdarzenia-akcji.mjs → kluczDzialania).
     const dzialanie = (this.system.skrypty ?? []).some(s => s.skrypt === "nadpobudliwosc") ? kluczDzialania(zdarzenia ?? []) : null;
-    let nowa = ustawWPamieci(zapiszZdarzenia(pamiec, zdarzenia ?? [], klucze), { ...(ostatnie ?? {}), ...(dzialanie ? { dzialanie } : {}) });
+    // Zdarzenia pochodne (config.ZDARZENIA_POCHODNE): Przygotowanie po Analizie (Ofensywna Analiza).
+    const wszystkieZdarzenia = [...(zdarzenia ?? []), ...zdarzeniaPochodne(zdarzenia ?? [], pamiec, klucze)];
+    let nowa = ustawWPamieci(zapiszZdarzenia(pamiec, wszystkieZdarzenia, klucze), { ...(ostatnie ?? {}), ...(dzialanie ? { dzialanie } : {}) });
     // Poziomy archetypów (typ zapisuje archetyp i poziom): skrypty „jak Przygotowanie” od poziomu (Szkolenie Bojowe).
     const poziomy = {};
     for (const t of this.items) if (t.type === "typ" && t.system.archetyp) poziomy[t.system.archetyp] = Math.max(poziomy[t.system.archetyp] ?? 0, Number(t.system.poziom) || 0);
-    const jak = przygotowaniaZeSkryptow(this.system.skrypty ?? [], zdarzenia ?? [], nowa, klucze, poziomy);
-    if (jak.length) nowa = zapiszZdarzenia(nowa, ["przygotowanie"], klucze);
+    const jak = przygotowaniaZeSkryptow(this.system.skrypty ?? [], wszystkieZdarzenia, nowa, klucze, poziomy);
+    if (jak.length) nowa = zapiszZdarzenia(nowa, ["przygotowanie", ...zdarzeniaPochodne(["przygotowanie"], nowa, klucze)], klucze);
     // Pamięć jako tekst JSON, tak jak w zapiszPamiec.
     if (zmiany) await this.update({ ...zmiany, [`flags.${SYSTEM_ID}.pamiec`]: JSON.stringify(nowa) });
     else await this.zapiszPamiec(nowa);

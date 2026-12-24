@@ -14,7 +14,7 @@ import { atakuj } from "./atak.mjs";
 import { daneObszaruKarty } from "./obszary.mjs";
 import { zostawMine } from "./obszary-petardy.mjs";
 import { przeprowadzTest, wierszeTestu } from "./testy.mjs";
-import { zdarzenieUzycia } from "../rules/pamiec.mjs";
+import { zdarzenieUzycia, ZDARZENIE_PREPARATU } from "../rules/pamiec.mjs";
 import { recepturyPodReka } from "../rules/obszary-zdolnosci.mjs";
 import { obszarWybuchu } from "./obszary-zdolnosci.mjs";
 import { bronRzutu, nakladaniePiromana, odchyleniePreparatu, KIERUNKI_K8, TRUDNOSC_RZUTU, PREMIA_WIECEJ_PROCHU, OBRAZENIA_AKADEMII } from "../rules/rzut.mjs";
@@ -82,7 +82,8 @@ export async function uzyjPreparatu(aktor, atut, { koszt = "akcja", szybki = fal
   }]);
   // Tatuaż Mazari aktywowany tym preparatem (Salamandra, Ropucha): pamięć walki (Wyostrzone Zmysły, rules/tatuaze.mjs).
   const tatuaze = zdarzeniaTatuazy(aktywowaneTatuaze(tatuazePostaci(aktor.items), { preparat: atut.system.skrypt }));
-  if (tatuaze.length) await aktor.zapiszZdarzenia(tatuaze);
+  // Preparat użyty (Wycofanie: ruch po Preparacie).
+  await aktor.zapiszZdarzenia([...tatuaze, ZDARZENIE_PREPARATU]);
   const czas = cfg.tury > 0 ? F("EL.Efekt.ileTur", { ile: cfg.tury }) : L("EL.Efekt.bezLimitu");
   // Tatuaż Salamandry: przycisk „Nałóż” efektu oliwy na zaznaczonych (Marsz Ognia: przeciwnicy, obok których postać
   // przejdzie), a z Wybuchem przycisk „Połóż obszar” podstawowej Oliwy (walka/obszary-zdolnosci.mjs).
@@ -131,6 +132,7 @@ export async function uzyjReceptury(aktor, z, { koszt = "reakcja", szybki = fals
   // Sztuki przy sobie: 0 znaczy, że postać ich nie liczy (śledzi, nie blokuje), więc nic nie ubywa.
   const ilosc = receptura.system.ilosc ?? 0;
   if (ilosc > 0) await receptura.update({ "system.ilosc": ilosc - 1 });
+  await aktor.zapiszZdarzenia([ZDARZENIE_PREPARATU]);
   const nazwaKosztu = L(`EL.Zdolnosc.rodzaj.${koszt}`);
   const tekstKosztu = ulga ? F("EL.Ulga.wiersz", { zrodlo: ulga, koszt: nazwaKosztu }) : nazwaKosztu;
   const zostalo = ilosc > 0 ? F("EL.Preparat.zostalo", { ile: ilosc - 1 }) : "";
@@ -278,6 +280,7 @@ export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z =
   const zostalo = async () => {
     const ilosc = receptura.system.ilosc ?? 0;
     if (ilosc > 0) await receptura.update({ "system.ilosc": ilosc - 1 });
+    await aktor.zapiszZdarzenia([ZDARZENIE_PREPARATU]);
   };
 
   if (cele.length) {

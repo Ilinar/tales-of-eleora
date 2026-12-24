@@ -13,6 +13,7 @@ efekty:
   # Poziom 3 – Wolność Artystyczna: Okrzyk w ramach reakcji, jeśli jest inny niż poprzedni.
   - darmowe: okrzykReakcja
     opis: Tylko Okrzyk inny niż poprzedni.
+    gdy: innyOkrzyk
     odPoziomu: 3
   # Poziom 5 – Swobodna Melodia: co trzeci Okrzyk w turze darmowy (pozycja kosztu w oknie Okrzyku).
   - ulga: okrzyk
@@ -33,6 +34,12 @@ efekty:
     wartosc: 2
     zaKazde: inneOkrzykiTura
     odPoziomu: 6
+  # Poziom 9 – Improwizacja: Zaplatanie liczy też Okrzyki z wcześniejszych tur, aż do powtórzenia Okrzyku.
+  - pula: okrzyk
+    wartosc: 2
+    zaKazde: okrzykiDoPowtorzenia
+    nazwa: Improwizacja
+    odPoziomu: 9
   # Poziom 1 – Prawdziwy Muzyk: Występy zamiast Perswazji, Blefu i Zastraszania, tylko w oknie Okrzyku (pozycja do zaznaczenia).
   - zamianaUmiejetnosci: perswazja
     umiejetnosc: wystepy
@@ -72,7 +79,7 @@ Przy Okrzykach możesz korzystać z Występów zamiast odpowiedniej Umiejętnoś
 
 Możesz wykonać Okrzyk w ramach reakcji, jeśli jest inny niż poprzedni.
 
-*W Foundry: na liście reakcji jest przycisk „Wolność Artystyczna”. Wybierasz w nim Okrzyk, a rzut zużywa Reakcję. System nie sprawdza, czy Okrzyk jest inny niż poprzedni.*
+*W Foundry: na liście reakcji jest przycisk „Wolność Artystyczna”. Wybierasz w nim Okrzyk, a rzut zużywa Reakcję. W walce przycisk jest podświetlony po każdym twoim Okrzyku, aż go użyjesz, a gdy wybierzesz ten sam Okrzyk co poprzedni, system ostrzega, ale pozwala rzucić.*
 
 ## Poziom 4 – Współodczuwanie
 
@@ -108,7 +115,7 @@ Gdy używasz Pieśni, możesz wybrać cel jej działania – to od niego będzie
 
 Twoje Zaplatanie przestaje być limitowane do jednej tury – teraz podlicza się aż do momentu powtórzenia Okrzyku.
 
-*W Foundry: system liczy różne Okrzyki tylko w bieżącej turze. Z Improwizacją dopisz w oknie Okrzyku, przy pozycji „Zaplatanie Melodii”, Okrzyki z wcześniejszych tur aż do powtórzenia.*
+*W Foundry: okno Okrzyku ma drugą pozycję „Improwizacja”: 2 kości za każdy inny Okrzyk z wcześniejszych tur, od ostatniego powtórzenia Okrzyku. Okrzyki z tej tury liczy dalej Zaplatanie Melodii. Gdy powtórzysz Okrzyk, system zaczyna liczyć od nowa.*
 
 ## Poziom 10 – Czwarta Nuta
 

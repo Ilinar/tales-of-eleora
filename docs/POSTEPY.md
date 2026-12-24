@@ -1547,6 +1547,17 @@ i ostrzegają przed użyciem, niczego nie blokują.
       (Kolczasta Ściana) następny atak w tej turze liczy zasięg broni białej o 1 metr większy.
 - [ ] Ślizg: przycisk podświetlony po trzecim ataku w turze. Magiczne Celowanie: po dwóch znacznikach Celowania w turze
       pozycja w oknie Inkantacji zaznacza się sama.
+- [ ] Mazari, droga Tygrys (poziom 7): po dwóch Krwawych Skokach na różne cele (klawisz T) trzeci skok ma zaznaczony
+      koszt „za Reakcję”.
+- [ ] Strzelec Wyborowy: Zasiek podświetlony na początku tury, gdy w poprzedniej turze nie było Ruchu z listy.
+- [ ] Alchemik: Wycofanie podświetlone po Preparacie (rzut, natarcie, podanie, trucizna). Ofensywna Analiza: każde
+      Przygotowanie po Analizie w tej rundzie dodaje 1 kość do pierwszego Ataku po Analizie.
+- [ ] Minstrel: Wolność Artystyczna ostrzega przy tym samym Okrzyku co poprzedni; Improwizacja (poziom 9) liczy Okrzyki
+      z wcześniejszych tur, aż do powtórzenia.
+- [ ] Kawalerzysta: Szybkie sterowanie podświetlone raz na turę i działa jak Sterowanie (Chwila namysłu).
+- [ ] Turak: atak w tej samej turze po Turackiej Zasłonie pokazuje ostrzeżenie.
+- [ ] Pajęcze Odnóża: darmowy atak podświetlony do pierwszego użycia w turze. Litania Świętej Krucjaty: po „Nałóż”
+      dotknięty dostaje kości do Ataku i Obrony za przebyte metry.
 - **Sprawdźcie szczególnie:** czy podświetlenia znikają w następnej turze i czy liczą się tylko działania tej postaci.
 
 ### System sam liczy wynik ataku (do sprawdzenia przy stole)
@@ -1584,6 +1595,39 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium, a bestie przecią
 - [ ] Strzyga: atak bez Celowania na nią ma przycisk testu Hartu o Trudności 2; porażka zabiera Akcję.
 - **Sprawdźcie szczególnie:** czy przyciski znikają, gdy Kość Heroizmu odwróci wynik, i czy Wichrzyciel ani Prowokator
   nie dostają przycisku przy ataku swojego sojusznika na sojusznika.
+
+### System sam liczy ekwipunek i pierwszą turę (do sprawdzenia przy stole)
+
+Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i typy też).
+
+- [ ] Biała Harfa, Biały Łuk, Błyskawica, Klucznik, Srebrny Księżyc: przy puli Siły mniejszej niż 4 okno ataku tą
+      bronią ostrzega.
+- [ ] Skalpel w Ekwipunku: +1 kość do testu Medycyny. Karabela w Ekwipunku: +1 Splendoru. Wąsata założona: +1 kość
+      do Parowania (zdjęta nie daje nic).
+- [ ] Potężne Cięcie (z Szablą), Specjalizacja w Broni: Dwuręczna (broń dwuręczna bez własnego Potężnego Ataku), Pazury
+      Mazari z drogi Tygrysa (walka wręcz): w walce pozycja Potężnego Ataku podświetla się tylko przy tej broni.
+- [ ] Zawsze przygotowany (Wojownik): podświetlony w pierwszej rundzie walki. Dowodzenie Polowe (Dowódca): podświetlone
+      w turze postaci z tym samym nastawieniem żetonu. Kołowrót: podświetlony po ataku Szablą i ataku Puklerzem w tej
+      rundzie.
+- [ ] Szkoła Młyna: Puklerz (broń o nazwie „Puklerz”) w drugiej ręce nie odbiera premii Szermierczej, a atak Puklerzem
+      też ją dostaje.
+- [ ] Zaczepienie w sobie, Nieustająca Przemiana, Szybki Prefiks: bez tej zdolności Inkantacja w reakcji przy Na Siebie,
+      słowie Transformacji albo Wolnym Słowie pokazuje ostrzeżenie.
+- [ ] Specjalizacja w Tarczy: Ciężar na karcie mniejszy o 1 za każdą używaną tarczę z Ciężarem.
+- [ ] Żelazne Skrzydła: Parowanie z bronią Szermierczą dostaje 2 kości przy Średnim Pancerzu i 3 przy Ciężkim.
+- [ ] Tatuaż Raka (Mazari i atut): po „Nałóż” maści Zasłona i Parowanie dają 2 punkty Obrony więcej, ale nie z używaną
+      tarczą.
+- [ ] Czysty Umysł: bez Mocy w żadnej emocji Obrona, Atak i Skupienie Mocy mają 1 kość więcej; po skupieniu Mocy
+      premia znika.
+- [ ] Przeładowanie Mocą (Dziki Mag): Ruch na karcie rośnie o 1 m za każdą emocję z Mocą.
+- [ ] Tylko Włócznia: po zaznaczeniu „włócznia w obu rękach” okno ataku bronią Drzewcową nie ostrzega o celu 1 m dalej.
+- [ ] Wychowanek Akademii: Akademia Salamandry: obszar Oliwy na mapie trwa o 1 turę dłużej.
+- [ ] Więź Stada i Sfora: pod ramką towarzyszy ostrzeżenie, gdy jest ich więcej niż Intuicja (Sfora: też Trudność
+      ponad 3).
+- [ ] Kieł: trucizna nałożona na Kieł ma jedną dawkę więcej.
+- [ ] Więcej Prochu (Saper) przy Broni Palnej: okno ataku ma pozycję +2 obrażeń, zaznaczoną po reakcji w tej turze.
+- **Sprawdźcie szczególnie:** czy podświetlenie pozycji listy akcji znika po końcu pierwszej rundy i po zmianie tury,
+      i czy ostrzeżenie o towarzyszach odświeża się po zmianie Intuicji.
 
 ## Czego jeszcze nie ma
 

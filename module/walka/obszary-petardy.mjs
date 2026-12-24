@@ -18,6 +18,7 @@ import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../cz
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { pozycjeWybuchu, nakladanieStref, obrazeniaPozycji, kluczWybuchu, PREMIA_MINY, STREFA_PREMII_MINY } from "../rules/wybuch.mjs";
 import { PENETRACJA_PELNEJ_MOCY, OBRAZENIA_AKADEMII } from "../rules/rzut.mjs";
+import { ZDARZENIE_PREPARATU } from "../rules/pamiec.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 
 const L = k => game.i18n.localize(k);
@@ -191,6 +192,7 @@ export async function zostawMine(aktor, receptura, { zrodlo = "" } = {}) {
   if (!region) return null;
   const ilosc = receptura.system.ilosc ?? 0;
   if (ilosc > 0) await receptura.update({ "system.ilosc": ilosc - 1 });
+  await aktor.zapiszZdarzenia([ZDARZENIE_PREPARATU]);
   return region;
 }
 

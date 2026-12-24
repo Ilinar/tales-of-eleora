@@ -24,6 +24,7 @@
     <li class="wskazowka">{{localize "EL.Towarzysz.brakNaLiscie"}}</li>
     {{/each}}
   </ul>
+  {{#each towarzysze.uwagi}}<p class="uwaga">{{this}}</p>{{/each}}
   <p class="wskazowka">{{localize "EL.Towarzysz.wskazowka"}}</p>
 </section>
 {{/if}}

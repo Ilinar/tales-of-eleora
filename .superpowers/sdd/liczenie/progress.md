@@ -54,3 +54,11 @@ Plan: C:\Users\luczy\.claude\plans\co-jest-w-projekcie-radiant-pearl-of-c925c12a
 - Worker F: 2.3 30/30 (+Strzyga; Przeklęty Dotyk → czeka na autora, pytanie 76). Wybór do pokazania autorowi: Powrót do zdrowia leczy zwykłym leczeniem (inna możliwość typ: leczenie). Pada test plik→wpis→plik na prowadzacy-do-celu.md (rosnie przy darmowe — praca C). Wysłane: 2.5 workerowi F.
 - Worker C: 2.2 32/32 (Prowadzący do Celu: rosnie przy darmowym Celowaniu); 2.4 18/45, 27 zostało (brak zdarzeń w pamięci) — wysłane dalej temu samemu. 887 testów. Commit pośredni.
 - Pytania dopisane jako 206–230.
+- Worker C: 2.4 28/44 (Napędzony Szałem → czeka na autora; Zwierzęca Gotowość do opisu, jeszcze nie przeniesiona). 891 testów. Zostało 16 → nowy worker G (kontekst C za duży).
+- Pytania C (2.4, druga tura) do dopisania (sekcja „Liczenie: zapisane zdarzenia”):
+  1. Napędzony Szałem: czy Szał zmusza do ataku w każdej turze i co, gdy postać nie zaatakuje? Przyjęte: premia działa, ataku system nie sprawdza.
+  2. Zasiek: przesunięcie żetonu bez akcji Ruchu to też Ruch? Przyjęte: tylko Ruch z listy.
+  3. Litania Świętej Krucjaty: „Obronę i Atak o 1” to kości? „następny ruch” to cała tura? Przyjęte: kości, cała droga żetonu w turze.
+  4. Ofensywna Analiza: do którego ataku trafiają kości za Przygotowania? Przyjęte: do pierwszego Ataku po Analizie, Przygotowania do końca rundy.
+  5. Turacka Zasłona: zakaz obejmuje Ataki Okazyjne w cudzych turach? Przyjęte: tylko do końca tej tury.
+  6. Wycofanie: maść przy Odpoczynku to „Preparat Alchemiczny”? Przyjęte: nie.

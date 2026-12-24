@@ -337,30 +337,30 @@ Pamięć walki już te zdarzenia zapisuje (`atak`, `przygotowanie`, `zaslona`, `
 - [x] Władca Bestii/Mistrz Stada, poziom 8 – Kontratak (`content/archetypy/wladca-bestii/mistrz-stada.md`): pokazywać przycisk Kontrataku tylko po Przygotowaniu w tej rundzie (`przygotowanieWRundzie`).
 - [ ] Alchemik/Mazari, droga Salamandra, poziom 7 – Marsz Ognia (`content/archetypy/alchemik/mazari.md`): liczyć z drogi żetonu przeciwników, obok których Mazari przeszedł, i zaznaczyć ich jako cele natarcia Oliwą.
 - [x] Alchemik/Mazari, droga Sokół, poziom 3 – Szybowanie (`content/archetypy/alchemik/mazari.md`): pokazywać „Szybowanie” dopiero po drugim ataku dystansowym w turze (`atakTura`).
-- [ ] Alchemik/Mazari, droga Tygrys, poziom 7 – Krwawy Zew (`content/archetypy/alchemik/mazari.md`): liczyć Krwawe Skoki na różnych przeciwnikach w turze (`trafieniPrzeciwnicyTura`) i zaznaczać koszt przy trzecim.
+- [x] Alchemik/Mazari, droga Tygrys, poziom 7 – Krwawy Zew (`content/archetypy/alchemik/mazari.md`): liczyć Krwawe Skoki na różnych przeciwnikach w turze (`trafieniPrzeciwnicyTura`) i zaznaczać koszt przy trzecim.
 - [ ] Alchemik/Mazari, droga Żmija, poziom 5 – Moment Słabości (`content/archetypy/alchemik/mazari.md`): sprawdzać warunek „Momentu Słabości” z pamięci walki i pokazywać przycisk tylko wtedy.
 - [x] Alchemik/Mazari, droga Żółw, poziom 7 – Żółwie Tępo (`content/archetypy/alchemik/mazari.md`): pokazywać „Żółwie Tępo” tylko w turze bez akcji Ruchu (`ruchWlasnaTura` równe 0).
 - [x] Alchemik/Mazari, droga Żmija, poziom 3 – Atak Żmii (`content/archetypy/alchemik/mazari.md`): pokazywać „Atak Żmii” przy Ataku z Zaskoczenia i raz na turę z `zdarzenieUzycia`.
 - [ ] Alchemik/Mazari, droga Motyl, poziom 3 – Prószenie (Prószenie ) (`content/archetypy/alchemik/mazari.md`): liczyć Prószenia (`uzycie:proszenie`) i co czwarte odejmować sama Ilość Pyłu.
 - [x] Alchemik/Medyk Bojowy, poziom 2 – Bieg Medyka (`content/archetypy/alchemik/medyk-bojowy.md`): pokazywać „Bieg Medyka” tylko w turze z akcją Ruchu (`ruchTura`).
-- [ ] Archetyp Alchemik, poziom 7 – Wycofanie (`content/archetypy/alchemik/_archetyp.md`): pokazywać „Wycofanie” tylko po użyciu Preparatu w tej turze.
-- [ ] Archetyp Alchemik, poziom 8 – Ofensywna Analiza (`content/archetypy/alchemik/_archetyp.md`): dodawać kości „Ofensywnej Analizy” za każde Przygotowanie w tej turze, nie tylko za pierwsze.
-- [ ] Herold/Minstrel, poziom 3 – Wolność Artystyczna (`content/archetypy/herold/minstrel.md`): sprawdzać z pamięci walki, czy Okrzyk jest inny niż poprzedni (`okrzyk:<nazwa>`).
-- [ ] Herold/Minstrel, poziom 9 – Improwizacja (`content/archetypy/herold/minstrel.md`): liczyć różne Okrzyki od początku rundy, nie tylko w bieżącej turze (`inneOkrzykiTura` za rundę).
+- [x] Archetyp Alchemik, poziom 7 – Wycofanie (`content/archetypy/alchemik/_archetyp.md`): pokazywać „Wycofanie” tylko po użyciu Preparatu w tej turze.
+- [x] Archetyp Alchemik, poziom 8 – Ofensywna Analiza (`content/archetypy/alchemik/_archetyp.md`): dodawać kości „Ofensywnej Analizy” za każde Przygotowanie w tej turze, nie tylko za pierwsze.
+- [x] Herold/Minstrel, poziom 3 – Wolność Artystyczna (`content/archetypy/herold/minstrel.md`): sprawdzać z pamięci walki, czy Okrzyk jest inny niż poprzedni (`okrzyk:<nazwa>`).
+- [x] Herold/Minstrel, poziom 9 – Improwizacja (`content/archetypy/herold/minstrel.md`): liczyć różne Okrzyki od początku rundy, nie tylko w bieżącej turze (`inneOkrzykiTura` za rundę).
 - [ ] Herold/Prowokator, poziom 4 – Rozegranie (`content/archetypy/herold/prowokator.md`): wpisywać liczbę Okrzyków na atakującym (`twojeOkrzykiNaCelu`) we wszystkich oknach obrony, nie tylko z karty ataku.
 - [x] Herold/Prowokator, poziom 8 – Tu jestem (`content/archetypy/herold/prowokator.md`): sprawdzać, czy użyto już dwóch Okrzyków w turze, zanim pokaże „Tu jestem”.
 - [ ] Herold/Wichrzyciel, poziom 8 – Połączenie (`content/archetypy/herold/wichrzyciel.md`): sprawdzać z pamięci walki, czy Okrzyk dotknął co najmniej dwóch celów, i dać przycisk przeniesienia efektu.
-- [ ] Archetyp Kawalerzysta, poziom 1 – Szybkie sterowanie (`content/archetypy/kawalerzysta/_archetyp.md`): pilnować limitu „raz na turę” dla Szybkiego sterowania z `zdarzenieUzycia`.
+- [x] Archetyp Kawalerzysta, poziom 1 – Szybkie sterowanie (`content/archetypy/kawalerzysta/_archetyp.md`): pilnować limitu „raz na turę” dla Szybkiego sterowania z `zdarzenieUzycia`.
 - [ ] Łotr/Rzezimieszek, poziom 2 – Miraż (`content/archetypy/lotr/rzezimieszek.md`): pokazywać przycisk Mirażu na karcie po Przemknięciu (`akcja:przemkniecie`).
 - [x] Mag/Biali Magowie, poziom 6 – Świetlisty Znak (Świetlisty Znak ) (`content/archetypy/mag/biali-magowie.md`): po „Świetlistym Znaku” w tej turze zaznaczać pozycję w oknie następnej Inkantacji.
 - [ ] Mag/Brązowi Magowie, poziom 7 – Zwierzęca Gotowość (`content/archetypy/mag/brazowi-magowie.md`): zapisywać zdarzenie z tej zdolności jako `przygotowanie`.
 - [ ] Mag/Granatowi Magowie, poziom 7 – Odrzucenie (`content/archetypy/mag/granatowi-magowie.md`): po Przygotowaniu podsunąć Pchnięcie na wszystkie postacie wokół (`ileObok`).
 - [x] Mag/Szarzy Magowie, poziom 10 – Nieustające Omamy (`content/archetypy/mag/szarzy-magowie.md`): zapisywać zdarzenie z tej zdolności jako `przygotowanie`.
 - [x] Strzelec/Stalomiot, poziom 5 – Mordercze Tempo (`content/archetypy/strzelec/stalomiot.md`): pilnować warunku „Morderczego Tempa” z liczby ataków w turze (`atakTura`).
-- [ ] Strzelec/Strzelec Wyborowy, poziom 3 – Zasiek (`content/archetypy/strzelec/strzelec-wyborowy.md`): na początku tury sprawdzić, czy w poprzedniej turze nie było akcji Ruchu, i dopiero wtedy pokazać „Zasiek”.
+- [x] Strzelec/Strzelec Wyborowy, poziom 3 – Zasiek (`content/archetypy/strzelec/strzelec-wyborowy.md`): na początku tury sprawdzić, czy w poprzedniej turze nie było akcji Ruchu, i dopiero wtedy pokazać „Zasiek”.
 - [ ] Władca Bestii/Asan, poziom 3 – Wyczucie Sterowania (`content/archetypy/wladca-bestii/asan.md`): zaznaczać „Wyczucie Sterowania”, gdy w tej turze była reakcja Sterowania (`akcja:sterowanie`).
 - [x] Wojownik/Fechmistrz, poziom 2 – Szermiercze Skupienie (`content/archetypy/wojownik/fechmistrz.md`): pokazywać „Szermiercze Skupienie” tylko po Przygotowaniu (`poPrzygotowaniu`) przy prowokującym przeciwniku.
-- [ ] Kawalerzysta/Turak, poziom 4 – Turacka Zasłona (`content/archetypy/kawalerzysta/turak.md`): sprawdzać warunek Turackiej Zasłony z pamięci walki i zdejmować premię zgodnie z opisem.
+- [x] Kawalerzysta/Turak, poziom 4 – Turacka Zasłona (`content/archetypy/kawalerzysta/turak.md`): sprawdzać warunek Turackiej Zasłony z pamięci walki i zdejmować premię zgodnie z opisem.
 - [x] Atut – Czekota: Wymach (`content/atuty/czekota-wymach.md`): po Pchnięciu w tej turze (`akcja:pchniecie`) nie ostrzegać o celu najwyżej 1 m poza zasięgiem.
 - [x] Atut – Droga Łańcucha (`content/atuty/droga-lancucha.md`): po Pchnięciu w tej turze nie ostrzegać o celu najwyżej 1 m poza zasięgiem broni rzemieniowej.
 - [x] Atut – Halabardnicze Pchnięcie (`content/atuty/halabardnicze-pchniecie.md`): po Pchnięciu w tej turze nie ostrzegać o celu najwyżej 1 m poza zasięgiem.
@@ -368,10 +368,9 @@ Pamięć walki już te zdarzenia zapisuje (`atak`, `przygotowanie`, `zaslona`, `
 - [x] Atut – Sprawność Bojowa: Długie Pchnięcie (`content/atuty/sprawnosc-bojowa-dlugie-pchniecie.md`): po Pchnięciu w tej turze nie ostrzegać o celu najwyżej 1 m poza zasięgiem.
 - [x] Atut – Magiczne Celowanie (`content/atuty/magiczne-celowanie.md`): zaznaczać pozycję, gdy w tej turze położono dwa znaczniki Celowania (`akcja:celowanie` liczone w turze).
 - [x] Atut – Ślizg (`content/atuty/szkoly-fechtunku/slizg.md`): liczyć ataki w turze (`atakTura`) i pokazywać przycisk Ślizgu tylko przy spełnionym warunku.
-- [ ] Atut – Napędzony Szałem (`content/atuty/napedzony-szalem.md`): sprawdzać, czy w Szale postać zaatakowała w tej turze (`atakTura`), zanim zaznaczy pozycję.
 - [ ] Broń – Klucznik (`content/bron/artefakty/klucznik.md`): przy Potężnym Ataku Klucznikiem dodawać kość Celowania i obniżać Pancerz celu o 1.
-- [ ] Arkana – Pajęcze Odnóża (`content/arkana/projekcje-transformacji/pajecze-odnoza.md`): liczyć ataki z darmowego ataku w turze i pilnować limitu z Wzmocnień.
-- [ ] Wiara – Litania Świętej Krucjaty (`content/wiara/litanie-uswiecenia/litania-swietej-krucjaty.md`): liczyć przebyte metry w turze (`metryTura`) i wpisywać premię do Obrony i Ataku.
+- [x] Arkana – Pajęcze Odnóża (`content/arkana/projekcje-transformacji/pajecze-odnoza.md`): liczyć ataki z darmowego ataku w turze i pilnować limitu z Wzmocnień.
+- [x] Wiara – Litania Świętej Krucjaty (`content/wiara/litanie-uswiecenia/litania-swietej-krucjaty.md`): liczyć przebyte metry w turze (`metryTura`) i wpisywać premię do Obrony i Ataku.
 - [ ] Wiara – Litania Nadchodzącego Gniewu (`content/wiara/litanie-uswiecenia/litania-nadchodzacego-gniewu.md`): po Szarży w tej turze pokazać dotkniętym przycisk Ataku Okazyjnego.
 - [ ] Receptura – Redest (`content/receptury/mikstury/redest.md`): na końcu tury bez ruchu (`ruchWlasnaTura` równe 0) dać przycisk „Nałóż: Rozkojarzenie”.
 - [ ] Plemię – Beregowie, Gniew Morza (`content/plemiona/beregowie.md`): pokazywać „Gniew Morza” tylko w pierwszej turze walki, nakładać Szał sam i zdejmować go po rundzie bez ataku (`atakRunda`).
@@ -382,46 +381,43 @@ Pamięć walki już te zdarzenia zapisuje (`atak`, `przygotowanie`, `zaslona`, `
 
 Warunek wynika z założonej broni, rodzaju broni, posiadanych przedmiotów, Mocy na karcie albo numeru tury w walce.
 
-- [ ] Alchemik/Saper, poziom 3 – Więcej Prochu (`content/archetypy/alchemik/saper.md`): przy Broni Palnej po „Więcej Prochu” zaznaczać tę samą pozycję (+2 obrażenia) co przy Petardzie.
-- [ ] Alchemik/Piroman, poziom 2 – Podpalenie (`content/archetypy/alchemik/piroman.md`): sprawdzić, czy Oliwa jest w dłoni (założona w Ekwipunku), i ostrzec, gdy nie jest.
-- [ ] Alchemik/Mazari, droga Rak, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): zaznaczać „pod działaniem maści” samo, gdy na postaci trwa efekt maści.
-- [ ] Alchemik/Mazari, droga Tygrys, poziom 3 – Pazury (Potężny Atak) (`content/archetypy/alchemik/mazari.md`): pokazywać pozycję Potężnego Ataku z Pazurów tylko przy ataku wręcz.
-- [ ] Czarownik/Dziki Mag, poziom 2 – Przeładowanie Mocą (`content/archetypy/czarownik/dziki-mag.md`): policzyć emocje, które mają Moc, i dopisać tyle metrów do ruchu w czacie.
+- [x] Alchemik/Saper, poziom 3 – Więcej Prochu (`content/archetypy/alchemik/saper.md`): przy Broni Palnej po „Więcej Prochu” zaznaczać tę samą pozycję (+2 obrażenia) co przy Petardzie.
+- [x] Alchemik/Mazari, droga Rak, poziom 1 – Tatuaż (`content/archetypy/alchemik/mazari.md`): zaznaczać „pod działaniem maści” samo, gdy na postaci trwa efekt maści.
+- [x] Alchemik/Mazari, droga Tygrys, poziom 3 – Pazury (Potężny Atak) (`content/archetypy/alchemik/mazari.md`): pokazywać pozycję Potężnego Ataku z Pazurów tylko przy ataku wręcz.
+- [x] Czarownik/Dziki Mag, poziom 2 – Przeładowanie Mocą (`content/archetypy/czarownik/dziki-mag.md`): policzyć emocje, które mają Moc, i dopisać tyle metrów do ruchu w czacie.
 - [ ] Czarownik/Mnich, poziom 2 – Radosna Pomoc (`content/archetypy/czarownik/mnich.md`): przy Radosnej Pomocy odjąć sama 1 punkt Mocy Radości.
 - [ ] Czarownik/Mnich, poziom 4 – Oczyszczenie (Radosna Pomoc) (`content/archetypy/czarownik/mnich.md`): przy Oczyszczeniu odjąć sama 2 punkty Mocy Radości i dać przycisk zdjęcia przypadłości.
 - [ ] Czarownik/Mnich, poziom 6 – Uzdrowienie (Uzdrowienie ) (`content/archetypy/czarownik/mnich.md`): wpisać w „Ile razy” rozładowane punkty Radości i odjąć je z Mocy sama.
-- [ ] Herold/Dowódca, poziom 3 – Dowodzenie Polowe (`content/archetypy/herold/dowodca.md`): sprawdzić z trackera walki, czy trwa tura sojusznika, zanim pokaże „Dowodzenie Polowe”.
+- [x] Herold/Dowódca, poziom 3 – Dowodzenie Polowe (`content/archetypy/herold/dowodca.md`): sprawdzić z trackera walki, czy trwa tura sojusznika, zanim pokaże „Dowodzenie Polowe”.
 - [ ] Archetyp Herold, poziom 4 – Okrzyk Obronny (`content/archetypy/herold/_archetyp.md`): po drugim Okrzyku w turze podnieść Okrzyk Obronny do 2 sama, a przy Okrzyku w cudzej turze ustawić czas do końca następnej tury.
-- [ ] Mag/Biali Magowie, poziom 2 – Zaczepienie w sobie (`content/archetypy/mag/biali-magowie.md`): pokazywać Inkantację w reakcji przy słowie Na Siebie tylko postaci z tą zdolnością.
-- [ ] Mag/Brązowi Magowie, poziom 5 – Nieustająca Przemiana (`content/archetypy/mag/brazowi-magowie.md`): pokazywać Inkantację w reakcji przy słowie Transformacji tylko postaci z tą zdolnością.
-- [ ] Mag/Brązowi Magowie, poziom 8 – Znajomość Kształtów (`content/archetypy/mag/brazowi-magowie.md`): przy Kształcie Bestii porównać poziom bestii z poziomem zdolności i ostrzec.
-- [ ] Archetyp Mag, poziom 5 – Szybki Prefiks (`content/archetypy/mag/_archetyp.md`): pokazywać Inkantację w reakcji przy Wolnym Słowie tylko postaci z tą zdolnością.
-- [ ] Władca Bestii/Mistrz Stada, poziom 1 – Więź Stada (`content/archetypy/wladca-bestii/mistrz-stada.md`): sprawdzić liczbę towarzyszy w ramce z limitem z Intuicji i ostrzec przy przekroczeniu.
-- [ ] Archetyp Wojownik, poziom 1 – Zawsze przygotowany (`content/archetypy/wojownik/_archetyp.md`): pokazywać „Zawsze przygotowany” tylko w pierwszej turze walki albo przy akcji Zaskoczenia.
-- [ ] Atut – Sfora (`content/atuty/sfora.md`): sprawdzić liczbę i Trudność towarzyszy w ramce z limitem z Intuicji i ostrzec przy przekroczeniu.
-- [ ] Atut – Niekontrolowany Szał (`content/atuty/niekontrolowany-szal.md`): od trzeciej tury walki traktować Gniew Morza jak zwykły Szał bez ręcznej zmiany.
+- [x] Mag/Biali Magowie, poziom 2 – Zaczepienie w sobie (`content/archetypy/mag/biali-magowie.md`): pokazywać Inkantację w reakcji przy słowie Na Siebie tylko postaci z tą zdolnością.
+- [x] Mag/Brązowi Magowie, poziom 5 – Nieustająca Przemiana (`content/archetypy/mag/brazowi-magowie.md`): pokazywać Inkantację w reakcji przy słowie Transformacji tylko postaci z tą zdolnością.
+- [x] Archetyp Mag, poziom 5 – Szybki Prefiks (`content/archetypy/mag/_archetyp.md`): pokazywać Inkantację w reakcji przy Wolnym Słowie tylko postaci z tą zdolnością.
+- [x] Władca Bestii/Mistrz Stada, poziom 1 – Więź Stada (`content/archetypy/wladca-bestii/mistrz-stada.md`): sprawdzić liczbę towarzyszy w ramce z limitem z Intuicji i ostrzec przy przekroczeniu.
+- [x] Archetyp Wojownik, poziom 1 – Zawsze przygotowany (`content/archetypy/wojownik/_archetyp.md`): pokazywać „Zawsze przygotowany” tylko w pierwszej turze walki albo przy akcji Zaskoczenia.
+- [x] Atut – Sfora (`content/atuty/sfora.md`): sprawdzić liczbę i Trudność towarzyszy w ramce z limitem z Intuicji i ostrzec przy przekroczeniu.
 - [ ] Atut – Paraliż Bojowy (`content/atuty/paraliz-bojowy.md`): na początku walki nałożyć sama Unieruchomienie z Siłą 3.
-- [ ] Atut – Potężne Cięcie (`content/atuty/szkoly-fechtunku/potezne-ciecie.md`): pokazywać Potężny Atak z tej techniki tylko przy założonej Szabli.
-- [ ] Atut – Szkoła Młyna (`content/atuty/szkoly-fechtunku/szkola-mlyna.md`): dodać Puklerz jako broń do ataku i zostawić pozycję „Szermiercza” przy Puklerzu.
-- [ ] Atut – Tatuaż Mazari: Rak (`content/atuty/tatuaz-mazari-rak.md`): zaznaczać „pod działaniem maści” samo, gdy na postaci trwa efekt maści.
-- [ ] Atut – Kołowrót (`content/atuty/szkoly-fechtunku/kolowrot.md`): sprawdzić, czy w tej turze był atak Szablą i Puklerzem, zanim pokaże „Kołowrót”.
-- [ ] Atut – Żelazne Skrzydła (`content/atuty/szkoly-fechtunku/zelazne-skrzydla.md`): wpisywać 2 albo 3 kości z rodzaju założonego Pancerza (Średni albo Ciężki).
-- [ ] Atut – Tylko Włócznia (`content/atuty/szkoly-fechtunku/tylko-wlocznia.md`): po Pchnięciu z tej techniki nie ostrzegać o celu najwyżej 1 m poza zasięgiem włóczni.
-- [ ] Atut – Czysty Umysł (`content/atuty/czysty-umysl.md`): zaznaczać „bez skupionej Emocji” samo, gdy żadna emocja nie jest skupiona w sekcji Dzika Magia.
-- [ ] Atut – Wychowanek Akademii: Akademia Salamandry w Wyskrze (`content/atuty/wychowanek-akademii-akademia-salamandry-w-wyskrze.md`): dodawać 1 turę do czasu palenia oliw (`czasOliwy` w `CELE_OBSZAROW`).
-- [ ] Atut – Specjalizacja w Tarczy (`content/atuty/specjalizacja-w-tarczy.md`): odejmować Ciężar tarczy sama, gdy tarcza jest w Ekwipunku, także przy kilku tarczach.
-- [ ] Atut – Specjalizacja w Broni: Dwuręczna (`content/atuty/specjalizacja-w-broni-dwureczna.md`): pokazywać Potężny Atak tylko przy broni, która go sama nie daje.
-- [ ] Broń – Biała Harfa (`content/bron/artefakty/biala-harfa.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
-- [ ] Broń – Biały Łuk (`content/bron/artefakty/bialy-luk.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
-- [ ] Broń – Błyskawica (`content/bron/artefakty/blyskawica.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
+- [x] Atut – Potężne Cięcie (`content/atuty/szkoly-fechtunku/potezne-ciecie.md`): pokazywać Potężny Atak z tej techniki tylko przy założonej Szabli.
+- [x] Atut – Szkoła Młyna (`content/atuty/szkoly-fechtunku/szkola-mlyna.md`): dodać Puklerz jako broń do ataku i zostawić pozycję „Szermiercza” przy Puklerzu.
+- [x] Atut – Tatuaż Mazari: Rak (`content/atuty/tatuaz-mazari-rak.md`): zaznaczać „pod działaniem maści” samo, gdy na postaci trwa efekt maści.
+- [x] Atut – Kołowrót (`content/atuty/szkoly-fechtunku/kolowrot.md`): sprawdzić, czy w tej turze był atak Szablą i Puklerzem, zanim pokaże „Kołowrót”.
+- [x] Atut – Żelazne Skrzydła (`content/atuty/szkoly-fechtunku/zelazne-skrzydla.md`): wpisywać 2 albo 3 kości z rodzaju założonego Pancerza (Średni albo Ciężki).
+- [x] Atut – Tylko Włócznia (`content/atuty/szkoly-fechtunku/tylko-wlocznia.md`): po Pchnięciu z tej techniki nie ostrzegać o celu najwyżej 1 m poza zasięgiem włóczni.
+- [x] Atut – Czysty Umysł (`content/atuty/czysty-umysl.md`): zaznaczać „bez skupionej Emocji” samo, gdy żadna emocja nie jest skupiona w sekcji Dzika Magia.
+- [x] Atut – Wychowanek Akademii: Akademia Salamandry w Wyskrze (`content/atuty/wychowanek-akademii-akademia-salamandry-w-wyskrze.md`): dodawać 1 turę do czasu palenia oliw (`czasOliwy` w `CELE_OBSZAROW`).
+- [x] Atut – Specjalizacja w Tarczy (`content/atuty/specjalizacja-w-tarczy.md`): odejmować Ciężar tarczy sama, gdy tarcza jest w Ekwipunku, także przy kilku tarczach.
+- [x] Atut – Specjalizacja w Broni: Dwuręczna (`content/atuty/specjalizacja-w-broni-dwureczna.md`): pokazywać Potężny Atak tylko przy broni, która go sama nie daje.
+- [x] Broń – Biała Harfa (`content/bron/artefakty/biala-harfa.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
+- [x] Broń – Biały Łuk (`content/bron/artefakty/bialy-luk.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
+- [x] Broń – Błyskawica (`content/bron/artefakty/blyskawica.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
 - [ ] Broń – Dwugłos (`content/bron/artefakty/dwuglos.md`): liczyć podwójny strzał: dodatkowe Przeładowanie i drugie 4 obrażenia przy trafieniu.
-- [ ] Broń – Klucznik (`content/bron/artefakty/klucznik.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
-- [ ] Broń – Srebrny Księżyc (`content/bron/artefakty/srebrny-ksiezyc.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
+- [x] Broń – Klucznik (`content/bron/artefakty/klucznik.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
+- [x] Broń – Srebrny Księżyc (`content/bron/artefakty/srebrny-ksiezyc.md`): sprawdzać wymaganą Siłę 4 przy założeniu Białego Łuku i ostrzec, gdy jest za mała.
 - [ ] Broń – Stróżyciel (`content/bron/artefakty/strozyciel.md`): doliczać punkt Parowania, Obronę sojusznika i dłuższe działanie Parowania przy założonym Stróżycielu.
-- [ ] Broń – Kieł (`content/bron/niezwykla/kiel.md`): przy nakładaniu trucizny bronią Kieł doliczać sama dodatkową dawkę.
-- [ ] Broń – Skalpel (`content/bron/niezwykla/skalpel.md`): dodawać 1 kość do testu Medycyny, gdy Skalpel jest w Ekwipunku.
-- [ ] Broń – Wąsata (`content/bron/niezwykla/wasata.md`): dodawać 1 kość do Parowania przy założonej Wąsatej.
-- [ ] Broń – Karabela (`content/bron/niezwykla/karabela.md`): doliczać punkt Splendoru, dopóki Karabela jest w Ekwipunku.
+- [x] Broń – Kieł (`content/bron/niezwykla/kiel.md`): przy nakładaniu trucizny bronią Kieł doliczać sama dodatkową dawkę.
+- [x] Broń – Skalpel (`content/bron/niezwykla/skalpel.md`): dodawać 1 kość do testu Medycyny, gdy Skalpel jest w Ekwipunku.
+- [x] Broń – Wąsata (`content/bron/niezwykla/wasata.md`): dodawać 1 kość do Parowania przy założonej Wąsatej.
+- [x] Broń – Karabela (`content/bron/niezwykla/karabela.md`): doliczać punkt Splendoru, dopóki Karabela jest w Ekwipunku.
 - [ ] Wiara – Litania Słusznej Odpowiedzi (`content/wiara/litanie-uswiecenia/litania-slusznej-odpowiedzi.md`): wpisywać w okno ataku dotkniętych wartość Obrony z premią z Zasłony.
 - [ ] Wiara – Pierwszy i Ostatni (`content/wiara/przeklenstwa/pierwszy-i-ostatni.md`): obniżać wynik Inicjatywy celu w trackerze walki przyciskiem z karty Wezwania.
 
@@ -683,9 +679,9 @@ Atuty z kreatora (4): Dziecko Dziczy, Dziecko Ulicy, Licencjonowany Mag, Mieszan
 
 Bractwo Magiczne, List Gończy, Niezrzeszony, Plotkarz, Pokojowy, Skąpy, Zaściankowy, 10 Ślubów, Licencjonowany Bard.
 
-### Decyzja gracza albo MG (31)
+### Decyzja gracza albo MG (32)
 
-Archetypy i typy (17): Archetyp Alchemik: Zawsze pod ręką (2), Bard: Kakofonia (5), Dziki Mag: Pełne Wyładowanie (5), Mnich: Podwójne Rozładowanie (9), Archetyp Czarownik: Rozładowanie Mocy (1), Lirnik: Moc Guseł (10), Szeptun: Nieustające Szepty (10), Archetyp Guślarz: Gusła (2), Archetyp Guślarz: Piętno (4), Wichrzyciel: Przygotowanie do Ruchu (7), Zawadiaka: Moja Kolej (9), Fioletowi Magowie: Zaklęta Broń (5), Róża Cieni: Władczynie Marionetek (10), Wolni Magowie: Wolna Formuła (5), Zieloni Magowie: Nowa Gałąź (6), Zwiadowca: Strzał Otwierający (10), Oprawca: Rozjuszenie (6) (Szał nakłada gracz przy niskiej liczbie sukcesów).
+Archetypy i typy (18): Archetyp Alchemik: Zawsze pod ręką (2), Bard: Kakofonia (5), Dziki Mag: Pełne Wyładowanie (5), Mnich: Podwójne Rozładowanie (9), Archetyp Czarownik: Rozładowanie Mocy (1), Lirnik: Moc Guseł (10), Szeptun: Nieustające Szepty (10), Archetyp Guślarz: Gusła (2), Archetyp Guślarz: Piętno (4), Wichrzyciel: Przygotowanie do Ruchu (7), Zawadiaka: Moja Kolej (9), Fioletowi Magowie: Zaklęta Broń (5), Róża Cieni: Władczynie Marionetek (10), Wolni Magowie: Wolna Formuła (5), Zieloni Magowie: Nowa Gałąź (6), Zwiadowca: Strzał Otwierający (10), Oprawca: Rozjuszenie (6) (Szał nakłada gracz przy niskiej liczbie sukcesów), Brązowi Magowie: Znajomość Kształtów (8) (Kształt Bestii nie wybiera bestii z Bestiariusza, tylko przyjmuje wpisane atrybuty, więc system nie zna poziomu bestii; pilnuje MG).
 
 Arkana (3): Marionetka, Niechęć, Bliski. Dzika magia (4): Pociąg, Infamia, Wróg, Ohyda. Bestie (7): Wyssanie u Upiora i Wąpierza, Strzyga, Bazyliszek, Mgła Czada, Duszenie u Kolczenia i Salamandrzyna (rodzaj pracy niepewny).
 
@@ -697,7 +693,7 @@ Zasada projektu: system śledzi, nie blokuje gracza. Dzika magia (7): Hańba, Be
 
 Strona nie podaje liczby, rozmiaru albo Trudności. Broń: Lewa Łapka, Prawa Łapka. Wiara: Światłości Wiekuista, Rzucający Cień, Promienna Włócznio. Receptury: Oliwa z Uklejca (Trudny Teren), Srebrny Sen. Przedmioty: Zestaw Myśliwego, Zestaw Zielarza. Arkana: Ściana (Intencje Kinetyczne), Rozrost, Uchwyt, Nić. Kapelan: Leczące Dłonie (8). Archetyp Mag: Nieugięta Wola (10) (zasady nie opisują Zduszenia; pytanie 134 w `docs/PYTANIA-DO-AUTORA.md`). Atut: Pięść Bryzara (pula Uderzenia z atrybutu Własnej Dłoni, a słowa Własna Dłoń nie ma w kompendium, bo strona zasad oznacza je do usunięcia, i nie wiadomo, jaki ma atrybut).
 
-### Czeka na odpowiedź autora (9)
+### Czeka na odpowiedź autora (10)
 
 Pyły, przy których strona nie mówi, czy działają na postać, która wejdzie do obszaru później. Wybór w `docs/DO-DECYZJI.md` („Obszary: karty w czacie”): działają przy rzucie przyciskiem „Nałóż”. Gdy autor powie, że działają też przy wejściu, wystarczy dopisać pole `skutkiObszaru` w pliku Pyłu.
 
@@ -705,13 +701,15 @@ Pył Alastrowy, Pył z Bielunia, Pył Pieprzowy, Pył z Dusiołka, Pył z Parzen
 
 Charakternik: Przeklęty Dotyk (1): strona nie wyjaśnia, ile Przebić daje Wzmocnienie („liczba Przebić równa ilorazowi Poziomu Litanii”, pytanie 76 w `docs/PYTANIA-DO-AUTORA.md`), a bez tego karta nie policzy efektu Wezwania. Wezwanie i Wzmocnienia nakłada gracz.
 
-### Poprawka ręczna i rzadkie przypadki (15)
+Atut: Napędzony Szałem: zdanie „podczas Szału zamiast ataku możesz Rozładować bądź Wyzwolić Gniew” nie mówi, czy Szał zmusza do ataku w każdej turze, ani co się dzieje, gdy postać w Szale nie zaatakuje. Premia +2 kości w Szale już działa; ataku w Szale system nie sprawdza.
 
-Mazari: droga Motyl, Efekt Motyla (10) (drugie działanie Pyłu na tę samą postać: system nie powtarza efektu, który już na niej jest, a Pyły nie mają listy skutków do powtórzenia), Jady bestii Czad (Jad Czada), Turiańska Śmieszka (Jad Śmieszki) i Złocień Królewski (Jad Złocienia) (trafienie cechą bestii nie zostawia na ofierze efektu, który karta na początku tury mogłaby znaleźć), Mazari: droga Sokół, Skrzydła (10) (różne bronie w jednym teście), Róża Cieni: Dotyk Róży (3) (wynik Ataku Wręcz z Alokacji), Sokolnik: Oślepienie (5) (Przebicia jako obrażenia), Szeptun: Szepty (1) (przypadłość opisana jako zasada), Wiara: Boska Opatrzności, Wiara: Mocy Promieniejąca, Róża Cieni: Potęga Manipulacji (2) (system nie prowadzi testu wyzwolenia spod Zaklęć Umysłu), Sprawność Bojowa: Język Ognia (system nie liczy obrażeń z reakcji broni Więcej Prochu), Szeptun: Zdradzieckie Podszepty (6) (system nie zapisuje, kto jest pod wpływem Guseł w tej turze), Dowódca: Przegrupowanie (7) (system nie wie, który przeciwnik właśnie stracił przytomność obok Dowódcy), Arkana: Jad Bazylisza (Zionięcie dochodzi do Ataku Wręcz raz na turę, a stożek rośnie z sukcesami tego ataku).
+### Poprawka ręczna i rzadkie przypadki (16)
 
-### Gracz dodaje albo zakłada rzeczy na karcie (8)
+Mazari: droga Motyl, Efekt Motyla (10) (drugie działanie Pyłu na tę samą postać: system nie powtarza efektu, który już na niej jest, a Pyły nie mają listy skutków do powtórzenia), Jady bestii Czad (Jad Czada), Turiańska Śmieszka (Jad Śmieszki) i Złocień Królewski (Jad Złocienia) (trafienie cechą bestii nie zostawia na ofierze efektu, który karta na początku tury mogłaby znaleźć), Mazari: droga Sokół, Skrzydła (10) (różne bronie w jednym teście), Róża Cieni: Dotyk Róży (3) (wynik Ataku Wręcz z Alokacji), Sokolnik: Oślepienie (5) (Przebicia jako obrażenia), Szeptun: Szepty (1) (przypadłość opisana jako zasada), Wiara: Boska Opatrzności, Wiara: Mocy Promieniejąca, Róża Cieni: Potęga Manipulacji (2) (system nie prowadzi testu wyzwolenia spod Zaklęć Umysłu), Sprawność Bojowa: Język Ognia (system nie liczy obrażeń z reakcji broni Więcej Prochu), Szeptun: Zdradzieckie Podszepty (6) (system nie zapisuje, kto jest pod wpływem Guseł w tej turze), Dowódca: Przegrupowanie (7) (system nie wie, który przeciwnik właśnie stracił przytomność obok Dowódcy), Arkana: Jad Bazylisza (Zionięcie dochodzi do Ataku Wręcz raz na turę, a stożek rośnie z sukcesami tego ataku), Atut: Niekontrolowany Szał (system nie odróżnia Gniewu Morza od zwykłego Szału: oba to ten sam stan Szał, więc od trzeciej tury nic się na karcie nie zmienia).
 
-Dziki Mag: Płynne Przeniesienie (7), Awanturnik: Zgarnięcie (2), Awanturnik: Szybka Wymiana (9), Brązowi Magowie: Magia Przemiany (1), Fioletowi Magowie: Formuła Zaklinająca (1), Zieloni Magowie: Zielona Magia (1), Grimuar, Popisowy Numer.
+### Gracz dodaje albo zakłada rzeczy na karcie (9)
+
+Dziki Mag: Płynne Przeniesienie (7), Awanturnik: Zgarnięcie (2), Awanturnik: Szybka Wymiana (9), Brązowi Magowie: Magia Przemiany (1), Fioletowi Magowie: Formuła Zaklinająca (1), Zieloni Magowie: Zielona Magia (1), Grimuar, Popisowy Numer, Piroman: Podpalenie (2) (system nie wie, czy Oliwa jest w dłoni: preparaty to receptury z liczbą sztuk, bez miejsca w ręku).
 
 ### Dopiski, które nie są lukami
 
@@ -732,8 +730,8 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 2.1 Położenie żetonów | 73 | 73 |
 | 2.2 Stan celu i własny stan | 32 | 32 |
 | 2.3 Wynik ataku | 30 | 30 |
-| 2.4 Zapisane zdarzenia | 45 | 18 |
-| 2.5 Ekwipunek, karta, pierwsza tura | 42 | 0 |
+| 2.4 Zapisane zdarzenia | 44 | 28 |
+| 2.5 Ekwipunek, karta, pierwsza tura | 39 | 30 |
 | 2.6 Limity rozwoju | 25 | 25 |
 | 2.7 Formuły i emocje | 20 | 20 |
 | 3.1 Obszary na mapie | 30 | 29 |
@@ -744,5 +742,5 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 4.4 Siła Unieruchomienia | 11 | 11 |
 | 4.5 Koncentracja | 3 | 3 |
 | 4.6 Inne efekty | 9 | 9 |
-| **Razem do zrobienia (A, B, D, E)** | **474** | **404** |
-| Zostaje opisem (C) | 319 | |
+| **Razem do zrobienia (A, B, D, E)** | **470** | **444** |
+| Zostaje opisem (C) | 323 | |

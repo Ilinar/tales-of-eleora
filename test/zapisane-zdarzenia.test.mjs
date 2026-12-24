@@ -5,7 +5,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { zdolnosciPostaci } from "../module/rules/zdolnosci.mjs";
 import { oczekiwaneZdolnosci } from "../module/rules/rozwoj.mjs";
-import { warunekPamieci, zapiszZdarzenia, przygotowaniaZeSkryptow } from "../module/rules/pamiec.mjs";
+import { warunekPamieci, zapiszZdarzenia, przygotowaniaZeSkryptow, zdarzeniaPochodne, ostatnieZdarzenie, okrzykiDoPowtorzenia, liczbaZPamieci, ustawWPamieci } from "../module/rules/pamiec.mjs";
+import { ulgiKosztu } from "../module/rules/ulgi.mjs";
 import { WARUNKI_GDY } from "../module/config.mjs";
 import { dokument, rozbierz } from "../tools/pola.mjs";
 
@@ -93,4 +94,73 @@ test("atuty z Pchnięciem: zasięg broni białej +1 m tylko przy spełnionym war
     assert.equal(e.zawsze, false, plik);
   }
   assert.equal(tresc("atuty/droga-lancucha.md").system.efekty[0].rodzajBroni, "rzemieniowa");
+});
+
+test("Zasiek: bez akcji Ruchu w poprzedniej własnej turze, raz w tej", () => {
+  const w = WARUNKI_GDY.bezRuchuWPoprzedniejTurze.pamiec;
+  const t1 = { tura: "w|1|0", runda: "w|1", wlasna: "w|1|0" };
+  const t2 = { tura: "w|2|0", runda: "w|2", wlasna: "w|2|0" };
+  const cudza = { tura: "w|1|1", runda: "w|1", wlasna: null };
+  const zRuchem = zapiszZdarzenia({ walka: "w" }, ["uzycie:ruch"], t1);
+  const bezRuchu = zapiszZdarzenia({ walka: "w" }, ["atak"], t1);
+  assert.equal(warunekPamieci(zRuchem, t2, w, ["uzycie:zasiek"]), false);
+  assert.equal(warunekPamieci(bezRuchu, t2, w, ["uzycie:zasiek"]), true);
+  // Cudza tura po drodze nie zmienia poprzedniej własnej tury.
+  const poCudzej = zapiszZdarzenia(zRuchem, ["zaslona"], cudza);
+  assert.equal(warunekPamieci(poCudzej, t2, w, ["uzycie:zasiek"]), false);
+  // Pierwsze zdarzenie nowej tury zachowuje poprzednią; użycie w tej turze kończy warunek.
+  const nowa = zapiszZdarzenia(bezRuchu, ["uzycie:ruch"], t2);
+  assert.equal(warunekPamieci(nowa, t2, w, ["uzycie:zasiek"]), true);
+  assert.equal(warunekPamieci(zapiszZdarzenia(nowa, ["uzycie:zasiek"], t2), t2, w, ["uzycie:zasiek"]), false);
+  const pozycja = listaTypu("archetypy/strzelec/strzelec-wyborowy.md", 3).find(z => z.opis.includes("akcji Ruchu"));
+  assert.equal(pozycja?.gdy, "bezRuchuWPoprzedniejTurze");
+});
+
+test("Krwawy Zew: dwa skoki na różnych przeciwników dają Reakcję zaznaczoną samą", () => {
+  const w = WARUNKI_GDY.dwaKrwaweSkoki.pamiec;
+  assert.equal(warunekPamieci(pamiecZ("uzycie:krwawy skok@A", "uzycie:krwawy skok@A"), klucze, w), false);
+  const dwa = pamiecZ("uzycie:krwawy skok@A", "uzycie:krwawy skok@B");
+  assert.equal(warunekPamieci(dwa, klucze, w), true);
+  const efekt = { rodzaj: "ulga", cel: "zdolnosc", nazwa: "Krwawy Skok", koszt: "reakcja", zawsze: false, gdy: "dwaKrwaweSkoki", zrodlo: "Mazari" };
+  const co = [{ cel: "zdolnosc", nazwa: "Krwawy Skok", grupa: "archetyp" }];
+  const [przed] = ulgiKosztu([efekt], co, "akcja", () => 0, () => false);
+  assert.equal(przed.auto, false);
+  const [po] = ulgiKosztu([efekt], co, "akcja", () => 0, (ww, p) => warunekPamieci(dwa, klucze, ww, p));
+  assert.equal(po.auto, true);
+  assert.equal(po.koszt, "reakcja");
+  const mazari = tresc("archetypy/alchemik/mazari.md");
+  assert.ok(mazari.system.poziomy.flatMap(p => p.efekty ?? []).concat(mazari.system.efekty ?? []).some(e => e.gdy === "dwaKrwaweSkoki") || JSON.stringify(mazari).includes("dwaKrwaweSkoki"));
+});
+
+test("Wycofanie po Preparacie, Szybkie sterowanie raz na turę jak Sterowanie", () => {
+  const w = WARUNKI_GDY.poPreparacie.pamiec;
+  assert.equal(warunekPamieci(pamiecZ("atak"), klucze, w, ["uzycie:wycofanie"]), false);
+  assert.equal(warunekPamieci(pamiecZ("preparat"), klucze, w, ["uzycie:wycofanie"]), true);
+  assert.equal(warunekPamieci(pamiecZ("preparat", "uzycie:wycofanie"), klucze, w, ["uzycie:wycofanie"]), false);
+  assert.ok(JSON.stringify(tresc("archetypy/alchemik/_archetyp.md")).includes("poPreparacie"));
+  assert.deepEqual(zdarzeniaPochodne(["uzycie:szybkie sterowanie"], { walka: "w" }, klucze), ["uzycie:sterowanie"]);
+  const jak = przygotowaniaZeSkryptow([{ skrypt: "chwilaNamyslu", zrodlo: "Kawalerzysta" }], ["uzycie:szybkie sterowanie", "uzycie:sterowanie"], pamiecZ("uzycie:sterowanie"), klucze);
+  assert.equal(jak.length, 1);
+  const kaw = listaTypu("archetypy/kawalerzysta/turak.md", 1, "archetypy/kawalerzysta/_archetyp.md").filter(z => z.nazwa === "Szybkie sterowanie");
+  assert.equal(kaw.length, 1);
+  assert.equal(kaw[0].gdy, "razNaTure");
+});
+
+test("Ofensywna Analiza: Przygotowania po Analizie w rundzie; Improwizacja i Wolność Artystyczna", () => {
+  assert.deepEqual(zdarzeniaPochodne(["przygotowanie"], pamiecZ("atak"), klucze), []);
+  const poAnalizie = pamiecZ("uzycie:analiza");
+  assert.deepEqual(zdarzeniaPochodne(["przygotowanie"], poAnalizie, klucze), ["przygotowaniePoAnalizie"]);
+  assert.equal(liczbaZPamieci(pamiecZ("uzycie:analiza", "przygotowaniePoAnalizie", "przygotowaniePoAnalizie"), klucze, "przygotowaniaPoAnalizie"), 2);
+  // Improwizacja: lista do powtórzenia, bez Okrzyków z tej tury.
+  let lista = [];
+  for (const o of ["A", "B", "C"]) lista = okrzykiDoPowtorzenia(lista, o);
+  assert.deepEqual(lista, ["a", "b", "c"]);
+  assert.deepEqual(okrzykiDoPowtorzenia(lista, "B"), ["b"]);
+  const p = ustawWPamieci(pamiecZ("okrzyk:c"), { zaplatanie: lista });
+  assert.equal(liczbaZPamieci(p, klucze, "okrzykiDoPowtorzenia"), 2);
+  // Wolność Artystyczna: poprzedni Okrzyk w walce.
+  assert.equal(ostatnieZdarzenie(pamiecZ("okrzyk:a", "okrzyk", "okrzyk:b", "okrzyk"), "okrzyk:", "walka", klucze), "okrzyk:b");
+  assert.equal(WARUNKI_GDY.innyOkrzyk.okrzyk, "inny");
+  const min = listaTypu("archetypy/herold/minstrel.md", 3).find(z => z.opis.includes("inny niż poprzedni"));
+  assert.equal(min?.gdy, "innyOkrzyk");
 });

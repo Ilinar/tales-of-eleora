@@ -2,7 +2,7 @@
  * Atak → obrona (wzór WFRP4e). Atakujący zaznacza cele i rzuca; karta ataku ma przy każdym celu przyciski reakcji
  * dla właściciela celu. Wynik obrony wraca na kartę ataku, która liczy trafienie, Przebicie i obrażenia.
  */
-import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY, LICZNIKI_ZDARZEN, TRUCIZNA_W_USTACH, KSZTALTY_ZDOLNOSCI } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY, LICZNIKI_ZDARZEN, TRUCIZNA_W_USTACH, KSZTALTY_ZDOLNOSCI, SKRYPTY_ATUTOW } from "../config.mjs";
 import { okrzykiNaPostaci, sojusznicyZOkrzykiem, TU_CIE_MAM_OKRZYKI } from "../rules/okrzyki.mjs";
 import { efektyOkrzykow, twojeOkrzyki } from "./okrzyki.mjs";
 import { sumaPuli } from "../rules/pule.mjs";
@@ -14,6 +14,7 @@ import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wiersze
   okazjeZeSceny, bronPrzeladowana, SKRYPTY_OKAZJI_ZE_SCENY, PROG_KOPII, PROG_KOPIEJNIKA } from "../rules/skrypty.mjs";
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { wierszeTrucizny, nakladanieTrucizny } from "./trucizny.mjs";
+import { PREMIA_WIECEJ_PROCHU } from "../rules/rzut.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec, trafieniaOd, kluczTury, kluczRundy, zdarzenieUzycia, zPamieci } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
   wierszeObronyZCelowania, puleAtrybutow, zamianyObrony, zamianyZaslony, puleIPoziomy, premiaSzermierczej, premiaPoteznegoAtaku,
@@ -31,7 +32,7 @@ import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, strozeObok, tarcza
   obokZetonu, podZaklecieUmyslu, wskazaneDalejNiz, siatkaSceny, prostokat } from "./polozenie.mjs";
 import { tatuazePostaci, liczbaAktywnychTatuazy } from "../rules/tatuaze.mjs";
 import { postacWPyle } from "./obszary-zdolnosci.mjs";
-import { zrodlaZPrzebiegu, skryptyPrzebiegu, pozycjaZaskoczenia, zdarzeniaAtakuNaCele, oznaczenieZKrwawienia } from "../rules/zaskoczenie.mjs";
+import { zrodlaZPrzebiegu, skryptyPrzebiegu, pozycjaZaskoczenia, zdarzeniaAtakuNaCele, oznaczenieZKrwawienia, kluczCelu } from "../rules/zaskoczenie.mjs";
 import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
 import { zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni } from "../rules/zdarzenia-akcji.mjs";
 import { bronPrzewagi, warunkiZMetrow } from "./zdarzenia-akcji.mjs";
@@ -40,7 +41,7 @@ import { atakUstami, zuzyjZUst } from "../rules/tatuaze.mjs";
 import { poUzyciuPreparatu, nakladaniePoTrafieniu } from "../rules/skrypty.mjs";
 import { znacznikObrony, mocPoAtaku, wierszLaknienia, laknieniePoObronie, zaznaczAnalize } from "./znaczniki.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
-import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach, brakujacaSila } from "../rules/bron.mjs";
+import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach, brakujacaSila, zdarzeniaMlyna } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
 const atakBestii = (aktor, item) => !item && aktor.type === "bestia";
@@ -283,12 +284,15 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     ...drugaBron
   );
   if (item?.system.improwizowana && !przedluzenie) w.push({ etykieta: "EL.Walka.improwizowana", wartosc: mody.improwizowana });
-  if (r.includes("szermiercza")) {
+  // Szkoła Młyna: Puklerz w ręku nie odbiera premii Szermierczej, a atak Puklerzem (broń o tej nazwie) też ją dostaje.
+  const mlyn = (s.skrypty ?? []).some(x => x.skrypt === "szkolaMlyna");
+  const puklerz = n => /puklerz/i.test(n ?? "");
+  if (r.includes("szermiercza") || (mlyn && puklerz(item?.name))) {
     // Atut może zastąpić premię Szermierczej atrybutem (Łabędzie Skrzydła: Intuicja).
     // Premia tylko bez innej broni i tarczy w ręku; inaczej pozycja odznaczona z listą, gracz może ją zaznaczyć
     // (szkoły fechtunku, które na to pozwalają).
     const z = premiaSzermierczej(s.atuty ?? [], puleAtrybutow(s));
-    const inne = inneWRekach(aktor.items.contents ?? [...aktor.items], item?.id ?? "");
+    const inne = inneWRekach(aktor.items.contents ?? [...aktor.items], item?.id ?? "").filter(nazwa => !(mlyn && puklerz(nazwa)));
     const masz = inne.length ? game.i18n.format("EL.Walka.szermierczaMasz", { co: inne.join(", ") }) : "";
     w.push(z ? { etykieta: "EL.Rodzaj.szermiercza", wartosc: z.wartosc, aktywne: !inne.length, opis: [`${L(ATRYBUTY[z.atrybut].etykieta)} (${z.zrodlo})`, masz].filter(Boolean).join(", ") }
       : { etykieta: "EL.Rodzaj.szermiercza", wartosc: mody.szermiercza, aktywne: !inne.length, opis: masz || L("EL.Walka.szermierczaOpis") });
@@ -302,6 +306,10 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
   if (zaskoczenie) w.push({ etykieta: "EL.Walka.zZaskoczenia", wartosc: 0, aktywne: !!zaskoczenie.aktywne, efekt: "zaskoczenie", atut: true,
     opis: [zaskoczenie.zrodlo, L("EL.Walka.zZaskoczeniaOpis")].join(": ") });
   if (r.includes("poltorareczna")) w.push({ etykieta: "EL.Walka.oburacz", wartosc: 0, aktywne: false, premiaBroni: mody.poltorareczna, opis: game.i18n.format("EL.Walka.oburaczOpis", { ile: zeZnakiem(mody.poltorareczna) }) });
+  // Więcej Prochu (Saper) przy Broni Palnej: ta sama pozycja +2 obrażeń co przy Petardzie, zaznaczona po tej reakcji w tej turze.
+  const prochu = r.includes("palna") ? (s.skrypty ?? []).find(x => x.skrypt === "wiecejProchu") : null;
+  if (prochu) w.push({ etykieta: prochu.zrodlo || "Więcej Prochu", wartosc: 0, premiaObrazen: PREMIA_WIECEJ_PROCHU,
+    aktywne: aktor.licznikZdarzen()(zdarzenieUzycia("Więcej Prochu"), "tura") > 0, opis: game.i18n.format("EL.Walka.opisObrazen", { ile: PREMIA_WIECEJ_PROCHU }) });
   if (aktor.maStan("uraza")) w.push({ etykieta: "EL.Walka.uraza", wartosc: mody.uraza, aktywne: false });
 
   // Atuty: kości do ataku (cel „atak”, umiejętność albo atrybut ataku), zamiana atrybutu umiejętności (Zręczny
@@ -835,6 +843,11 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const ksztalt = ksztaltAtaku(item, zdolnosc, aktor);
   const bron = ksztalt?.obrazenia !== undefined ? { ...daneBroni(item, aktor), obrazenia: ksztalt.obrazenia } : daneBroni(item, aktor);
   const cele = zaznaczoneCele(aktor);
+  // Zakaz ataku po zdolności w tej turze (Turacka Zasłona): śledzi, nie blokuje, więc samo ostrzeżenie.
+  for (const s of aktor.system.skrypty ?? []) {
+    const zakaz = SKRYPTY_ATUTOW[s.skrypt]?.zakazAtaku;
+    if (zakaz && aktor.pamiec && aktor.warunekZdarzen()(zakaz)) ui.notifications.warn(game.i18n.format("EL.Atak.zakazAtaku", { zrodlo: s.zrodlo }));
+  }
   // Oślepiony atakuje tylko sąsiednie cele (śledzi, nie blokuje: samo ostrzeżenie).
   // Wyczulone Zmysły: Oślepiony wyczuwa pola w odległości (w metrach) równej Intuicji, więc ostrzeżenie dotyczy dalszych celów.
   const wyczulone = (aktor.system.skrypty ?? []).find(x => x.skrypt === "wyczuloneZmysly");
@@ -905,11 +918,13 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   // i Brudna Sztuczka z okna ataku (Kombinacja).
   const zaznaczone = (wynik.wybor?.wiersze ?? []).filter(w => w.aktywne);
   // Atak dystansowy osobno (`atak:dystans`): Pikujący Sokół po dwóch takich atakach w turze (WARUNKI_GDY.dwaAtakiDystansowe).
-  await zapiszDzialanie(aktor, ulgi, ["atak", ...(atakWrecz(item, bron) ? [] : ["atak:dystans"]), ...(okazyjny ? ["atakOkazyjny", zdarzenieOkazjiBroni(item?.id)] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : []),
+  await zapiszDzialanie(aktor, ulgi, ["atak", ...(atakWrecz(item, bron) ? [] : ["atak:dystans"]), ...zdarzeniaMlyna(item?.name), ...(okazyjny ? ["atakOkazyjny", zdarzenieOkazjiBroni(item?.id)] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : []),
     ...(koszt === "reakcja" ? [zdarzenieReakcjiAtaku(okazyjny, zdolnosc?.nazwa)] : []),
     ...(zaznaczone.some(w => w.rozpadImprowizowanej) ? ["wDrzazgi"] : []),
     ...(zaznaczone.some(w => w.brudnaSztuczka) ? [zdarzenieUzycia("Brudne Sztuczki")] : []),
-    ...zdarzeniaAtakuNaCele(cele)], { zmiany, ostatnie: ostatniePoAtaku(aktor, pierwszy) });
+    ...zdarzeniaAtakuNaCele(cele),
+    // Zdolność na każdy cel (`uzycie:<zdolność>@<cel>`): Krwawy Zew liczy Krwawe Skoki na różnych przeciwników.
+    ...(zdolnosc?.nazwa ? [...new Set(cele.map(kluczCelu).filter(Boolean))].map(k => `${zdarzenieUzycia(zdolnosc.nazwa)}@${k}`) : [])], { zmiany, ostatnie: ostatniePoAtaku(aktor, pierwszy) });
   // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach (z pierwszego rzutu).
   const zmianyBroni = {};
   if (item && item.system.amunicja > 0) zmianyBroni["system.amunicja"] = item.system.amunicja - 1;

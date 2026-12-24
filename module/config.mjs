@@ -1048,10 +1048,19 @@ export const WARUNKI_GDY = {
   poZaslonieDoAtaku: { etykieta: "EL.Atut.gdy.poZaslonieDoAtaku", pamiec: { po: "zaslona", okres: "tura", przed: ["atak"] } },
   // Trzy Ataki w tej turze (Ślizg).
   trzyAtakiWTurze: { etykieta: "EL.Atut.gdy.trzyAtakiWTurze", pamiec: { po: "atak", okres: "tura", min: 3 } },
-  // Co najmniej dwa znaczniki Celowania położone w tej turze (documents/actor.mjs → celuj; Magiczne Celowanie).
   // Świetlisty Znak z listy akcji w tej turze, jeszcze bez Inkantacji po nim (Biali Magowie: +3 kości do następnej).
   poSwietlistymZnaku: { etykieta: "EL.Atut.gdy.poSwietlistymZnaku", pamiec: { po: "uzycie:świetlisty znak", okres: "tura", przed: ["inkantacja"] } },
+  // Co najmniej dwa znaczniki Celowania położone w tej turze (documents/actor.mjs → celuj; Magiczne Celowanie).
   dwaZnacznikiCelowania: { etykieta: "EL.Atut.gdy.dwaZnacznikiCelowania", pamiec: { po: "znacznikCelowania", okres: "tura", min: 2 } },
+  // Dwa Krwawe Skoki na różnych przeciwników w tej turze (walka/atak.mjs zapisuje „uzycie:<zdolność>@<cel>”; Krwawy Zew).
+  dwaKrwaweSkoki: { etykieta: "EL.Atut.gdy.dwaKrwaweSkoki", pamiec: { rozne: "uzycie:krwawy skok@", okres: "tura", min: 2 } },
+  // Bez akcji Ruchu z listy w poprzedniej własnej turze, pozycja jeszcze nieużyta w tej (Zasiek).
+  bezRuchuWPoprzedniejTurze: { etykieta: "EL.Atut.gdy.bezRuchuWPoprzedniejTurze", pamiec: { bez: ["uzycie:ruch"], okres: "poprzedniaWlasnaTura", teraz: "tura" } },
+  // Był już Okrzyk w tej walce, a od niego pozycja nieużyta; `okrzyk: "inny"`: okno wyboru ostrzega, gdy to ten sam Okrzyk
+  // co poprzedni (walka/magia.mjs → okrzykZPozycji; Wolność Artystyczna).
+  innyOkrzyk: { etykieta: "EL.Atut.gdy.innyOkrzyk", pamiec: { po: "okrzyk", okres: "walka" }, okrzyk: "inny" },
+  // Preparat użyty w tej turze (zdarzenie „preparat”: rzut, natarcie, podanie, trucizna, Mina; Wycofanie).
+  poPreparacie: { etykieta: "EL.Atut.gdy.poPreparacie", pamiec: { po: "preparat", okres: "tura" } },
   // Przygotowanie w ostatniej turze postaci, do początku następnej (Szermiercze Skupienie).
   przygotowanieDoNastepnejTury: { etykieta: "EL.Atut.gdy.przygotowanieDoNastepnejTury", pamiec: { po: "przygotowanie", okres: "wlasnaTura" } },
   // Przeciwnik stracił przytomność od ataku postaci w tej walce (zdarzenie „nokaut”, walka/pamiec.mjs → poTrafieniu). Przy
@@ -1127,10 +1136,25 @@ export const WARUNKI_GDY = {
   pelneZatrucie: { etykieta: "EL.Atut.gdy.pelneZatrucie", postac: true },
   // Premia nie jest teraz u innej postaci (Analiza Bitewna; flaga `oddanePremie`, walka/efekty-czasowe.mjs → zapiszOddanie).
   premiaNieOddana: { etykieta: "EL.Atut.gdy.premiaNieOddana", postac: true },
+  // Założona broń (rules/bron.mjs → warunkiBroni; tylko pozycje listy akcji, w walce): Szabla (Potężne Cięcie), broń biała
+  // albo żadna (Pazury Mazari), dwuręczna bez własnej reakcji Potężny Atak (Specjalizacja w Broni: Dwuręczna).
+  zSzabla: { etykieta: "EL.Atut.gdy.zSzabla", postac: true },
+  // Trwa efekt maści (receptura rodzaju „masc”), a postać nie używa tarczy (data/actor.mjs; Tatuaż Raka). Działa też poza walką.
+  mascBezTarczy: { etykieta: "EL.Atut.gdy.mascBezTarczy", postac: true },
+  // Żadna emocja nie ma skupionej Mocy w sekcji Dzika Magia (data/actor.mjs; Czysty Umysł). Działa też poza walką.
+  bezSkupionejEmocji: { etykieta: "EL.Atut.gdy.bezSkupionejEmocji", postac: true },
+  walkaWrecz: { etykieta: "EL.Atut.gdy.walkaWrecz", postac: true },
+  dwurecznaBezPoteznego: { etykieta: "EL.Atut.gdy.dwurecznaBezPoteznego", postac: true },
+  // Pierwsza runda walki postaci (walka/zdarzenia-akcji.mjs; tylko pozycje listy akcji; Zawsze przygotowany).
+  pierwszaRunda: { etykieta: "EL.Atut.gdy.pierwszaRunda", postac: true },
+  // Tura innego walczącego o tym samym nastawieniu żetonu (walka/zdarzenia-akcji.mjs; Dowodzenie Polowe).
+  turaSojusznika: { etykieta: "EL.Atut.gdy.turaSojusznika", postac: true },
   // Trafienie przeciwnika z co najmniej 3 Celowania sprzed ataku w tej turze (zdarzenie „trafienie:celowanie3”, walka/pamiec.mjs;
   // Płynne ładowanie, Atak i Obrona). Pozycja „darmowa” zużywa warunek: raz po każdym takim trafieniu.
   poTrafieniuZCelowaniem: { etykieta: "EL.Atut.gdy.poTrafieniuZCelowaniem", pamiec: { po: "trafienie:celowanie3", okres: "tura" } },
   // Dwa ataki dystansowe w tej turze (zdarzenie „atak:dystans”, walka/atak.mjs; Pikujący Sokół).
+  // Atak Szablą i atak Puklerzem w tej rundzie (zdarzenia „atak:mlyn:…”, rules/bron.mjs → zdarzeniaMlyna; Kołowrót).
+  kolowrot: { etykieta: "EL.Atut.gdy.kolowrot", pamiec: { rozne: "atak:mlyn:", min: 2, okres: "runda" } },
   dwaAtakiDystansowe: { etykieta: "EL.Atut.gdy.dwaAtakiDystansowe", pamiec: { po: "atak:dystans", okres: "tura", min: 2 } },
   // Przygotowanie w twojej ostatniej turze i od niego bez Ruchu (akcja Ruchu albo przesunięty żeton; Postawa Czapli).
   poPrzygotowaniuBezRuchu: { etykieta: "EL.Atut.gdy.poPrzygotowaniuBezRuchu", pamiec: { po: "przygotowanie", okres: "wlasnaTura", przed: ["uzycie:ruch", "ruchZetonu"] } }
@@ -1156,6 +1180,10 @@ export const LICZNIKI_ZDARZEN = {
   trafienieDystansWalka: { etykieta: "EL.Atut.liczniki.trafienieDystansWalka", zdarzenia: ["trafienie:dystans"], okres: "walka" },
   sojusznicyOkrzykuTura: { etykieta: "EL.Atut.liczniki.sojusznicyOkrzykuTura", zdarzenia: ["sojusznikOkrzyku"], okres: "tura" },
   inneOkrzykiTura: { etykieta: "EL.Atut.liczniki.inneOkrzykiTura", rozne: "okrzyk:", okres: "tura" },
+  // Okrzyki z wcześniejszych tur aż do powtórzenia, bez tych z tej tury (liczy je inneOkrzykiTura; Improwizacja).
+  okrzykiDoPowtorzenia: { etykieta: "EL.Atut.liczniki.okrzykiDoPowtorzenia", zaplatanie: true },
+  // Przygotowania po Analizie w tej rundzie (ZDARZENIA_POCHODNE; Ofensywna Analiza).
+  przygotowaniaPoAnalizie: { etykieta: "EL.Atut.liczniki.przygotowaniaPoAnalizie", zdarzenia: ["przygotowaniePoAnalizie"], okres: "runda" },
   metryTura: { etykieta: "EL.Atut.liczniki.metryTura", postac: "metry" },
   // Metry z całej rundy: ruchy żetonu zapisane w pamięci walki (walka/zdarzenia-akcji.mjs; Zawsze w ruchu).
   metryRunda: { etykieta: "EL.Atut.liczniki.metryRunda", postac: "metryRunda" },
@@ -1168,6 +1196,10 @@ export const LICZNIKI_ZDARZEN = {
   tatuazeMazari: { etykieta: "EL.Atut.liczniki.tatuazeMazari", postac: "tatuazeMazari" },
   tatuazeAktywne: { etykieta: "EL.Atut.liczniki.tatuazeAktywne", postac: "tatuazeAktywne" },
   straconeZdrowie: { etykieta: "EL.Atut.liczniki.straconeZdrowie", postac: "straconeZdrowie" },
+  // Używane tarcze z Ciężarem (data/actor.mjs): Specjalizacja w Tarczy zmniejsza Ciężar każdej o 1.
+  tarczeZCiezarem: { etykieta: "EL.Atut.liczniki.tarczeZCiezarem", postac: "tarczeZCiezarem" },
+  koscPancerza: { etykieta: "EL.Atut.liczniki.koscPancerza", postac: "koscPancerza" },
+  skupioneEmocje: { etykieta: "EL.Atut.liczniki.skupioneEmocje", postac: "skupioneEmocje" },
   przeciwnicyZCelowaniem: { etykieta: "EL.Atut.liczniki.przeciwnicyZCelowaniem", postac: "celowanie" },
   // Podstawowe obrażenia założonej broni improwizowanej (rules/bron.mjs → obrazeniaImprowizowanej). `rozpad`: zaznaczona
   // pozycja niszczy tę broń, więc po rzucie czat o tym przypomina (W drzazgi!).
@@ -1434,6 +1466,16 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * `zdolnosc`: skrypt zmienia zdolność o tej nazwie (pozycję z listy akcji albo efekt nakładany); `koniec`: nowy koniec
  * efektu nakładanego tej zdolności (KONIEC_EFEKTU).
  */
+/**
+ * Zdarzenia dopisywane przy zapisie (rules/pamiec.mjs → zdarzeniaPochodne): po zdarzeniu z klucza dopisuje `zapisz`,
+ * gdy w okresie zaszło już `jesli` (bez `jesli`: zawsze). Ofensywna Analiza: każde Przygotowanie po Analizie w tej rundzie;
+ * Szybkie sterowanie liczy się jak Sterowanie (Chwila namysłu, Wyczucie Sterowania).
+ */
+export const ZDARZENIA_POCHODNE = {
+  przygotowanie: [{ jesli: "uzycie:analiza", okres: "runda", zapisz: "przygotowaniePoAnalizie" }],
+  "uzycie:szybkie sterowanie": [{ zapisz: "uzycie:sterowanie" }]
+};
+
 export const SKRYPTY_ATUTOW = {
   karaBroniKrotkiej: { etykieta: "EL.Atut.skrypty.karaBroniKrotkiej" },
   poUdanymParowaniu: { etykieta: "EL.Atut.skrypty.poUdanymParowaniu" },
@@ -1515,6 +1557,16 @@ export const SKRYPTY_ATUTOW = {
   // Nałożenie Dłoni (Kapelan): pozycja listy robi test Magii jako Inkantację Wiary (Koncentracja, podtrzymanie Litanii)
   // i kartę „Nałóż” z leczeniem razy sukcesy / 3 (walka/wiara.mjs → nalozenieDloni).
   nalozenieDloni: { etykieta: "EL.Atut.skrypty.nalozenieDloni" },
+  // Zaczepienie w sobie, Nieustająca Przemiana, Szybki Prefiks: Na Siebie, Słowo Transformacji albo Wolne Słowo w reakcji
+  // bez ostrzeżenia w oknie Inkantacji (rules/zdarzenia-magii.mjs → REAKCJE_SLOW).
+  zaczepienieWSobie: { etykieta: "EL.Atut.skrypty.zaczepienieWSobie" },
+  nieustajacaPrzemiana: { etykieta: "EL.Atut.skrypty.nieustajacaPrzemiana" },
+  szybkiPrefiks: { etykieta: "EL.Atut.skrypty.szybkiPrefiks" },
+  // Więź Stada, Sfora: ramka towarzyszy ostrzega o limicie z Intuicji (rules/towarzysze.mjs → limitTowarzyszy).
+  wiezStada: { etykieta: "EL.Atut.skrypty.wiezStada" },
+  sfora: { etykieta: "EL.Atut.skrypty.sfora" },
+  // Szkoła Młyna: Puklerz w ręku nie odbiera premii Szermierczej, a atak bronią o nazwie „Puklerz” ją dostaje (walka/atak.mjs).
+  szkolaMlyna: { etykieta: "EL.Atut.skrypty.szkolaMlyna" },
   kietlicz: { etykieta: "EL.Atut.skrypty.kietlicz" },
   ciosWPlecy: { etykieta: "EL.Atut.skrypty.ciosWPlecy" },
   przyczajonaCzapla: { etykieta: "EL.Atut.skrypty.przyczajonaCzapla" },
@@ -1638,6 +1690,9 @@ export const SKRYPTY_ATUTOW = {
   przygotowanieDoStrzalu: { etykieta: "EL.Atut.skrypty.przygotowanieDoStrzalu", przygotowanie: { zdarzenie: "przeladowanie", okres: "tura", nr: 2 } },
   chwilaNamyslu: { etykieta: "EL.Atut.skrypty.chwilaNamyslu", przygotowanie: { zdarzenie: "uzycie:sterowanie" } },
   // Nieustające Omamy (Szarzy Magowie): po Inkantacji słowa Podtrzymanie (walka/zdarzenia-magii.mjs → zapiszInkantacje).
+  // Turacka Zasłona (Turak, poziom 4): po jej użyciu w tej turze okno ataku ostrzega, że do końca tury nie wolno atakować
+  // (walka/atak.mjs → atakuj; pole `zakazAtaku`: warunek pamięci).
+  turackaZaslona: { etykieta: "EL.Atut.skrypty.turackaZaslona", pamiec: true, zakazAtaku: { po: "uzycie:turacka zasłona", okres: "tura" } },
   nieustajaceOmamy: { etykieta: "EL.Atut.skrypty.nieustajaceOmamy", przygotowanie: { zdarzenie: "podtrzymanie" } },
   // Gotowość! (Psubrat): po akcji Kleszcze ty i towarzysz trafiliście tego samego przeciwnika (walka/pamiec.mjs).
   gotowosc: { etykieta: "EL.Atut.skrypty.gotowosc", przygotowanie: { zdarzenie: "kleszczeTrafione", okres: "tura", nr: 1, jesli: "uzycie:kleszcze" } },
