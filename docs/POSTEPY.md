@@ -650,14 +650,13 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Cechy plemion:** Współpraca (Leorianie), Niespokojna dusza (Turianie) i A co u ciebie? (Rzeczniacy) to pozycje do
   zaznaczenia w oknie testu.
 - **Sprawdźcie szczególnie:** Opiekę Medyczną z pacjentem innego gracza (z MG i bez MG); cofanie punktu; Odpoczynek
-  postaci leczonej magicznie; ostrzeżenie ponad limit; wygląd ramki na karcie i karty Opieki w ciemnym motywie.
+  postaci leczonej magicznie; ostrzeżenie ponad limit; wygląd ramki na karcie i karty Opieki w ciemnym motywie; pozycje Współpraca (Leorianie) i Niespokojna dusza (Turianie) w testach Pracy i Treningu.
 
 ### Praca w Oknie (jeszcze niesprawdzona w Foundry)
 - **Przycisk „Praca”** w ramce „Czas wolny (Okno)” pyta o rodzaj: Praca Zarobkowa, Walki, Kradzież albo Alchemia,
   potem o umiejętność, a przy Kradzieży o miejsce. Praca liczy się jako akcja Okna.
 - **Praca Zarobkowa:** umiejętność niebojowa, 5 groszy za sukces. Gdy postać ma Rzemiosło z tą umiejętnością, okno
-  testu ma zaznaczoną pozycję „zarobek ×2”. Przycisk „Dodaj do sakiewki” na karcie w czacie dopisuje zarobek, a grosze
-  ponad 100 zamieniają się w Gryfy.
+  testu ma zaznaczoną pozycję z nazwą tego Rzemiosła, np. „Rzemiosło: Cieśla: zarobek ×2”. Przycisk „Dodaj do sakiewki” na karcie w czacie dopisuje zarobek, a każde 100 groszy zamienia się w 1 Gryfa.
 - **Walki:** 10 groszy za sukces i 1 obrażenie Fizyczne za każdą kość bez sukcesu. Przycisk „Przyjmij obrażenia
   Fizyczne” zadaje je bez Pancerza i Odporności.
 - **Kradzież:** Trudność z tabeli jest już wpisana. Udana daje nagrodę za każdy sukces, a nieudana karę: Chłostę
@@ -669,7 +668,7 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   Arcyalchemia Alchemika ma przypomnienie na karcie Alchemii.
 - Prawy klik na napisie po kliknięciu przycisku cofa zmianę sakiewki albo obrażenia.
 - **Sprawdźcie szczególnie:** zarobek po Kości Heroizmu wydanej po rzucie; cofanie sakiewki; Chłostę u postaci
-  z Pancerzem; Krąg Walki (dwa okna testu po kolei); wygląd karty Pracy w ciemnym motywie.
+  z Pancerzem; Krąg Walki (dwa okna testu po kolei); wygląd karty Pracy w ciemnym motywie; pozycje Współpraca (Leorianie) i Niespokojna dusza (Turianie) w testach Pracy i Treningu.
 
 ### Oddanie inicjatywy (jeszcze niesprawdzone w Foundry)
 - **Reakcja „Oddanie inicjatywy”** na liście akcji działa w turze postaci. Okno pokazuje uczestników, którzy w tej
@@ -695,14 +694,14 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   Koszt nie spada poniżej połowy, więc przy 15 PD zniżka wynosi najwyżej 7.
 - **„Zapisz zniżkę”** na karcie zapisuje ją na postaci. Koszt na zakładce Doświadczenie maleje dopiero wtedy, gdy
   postać ma ten poziom, a pozycja pokazuje „zniżka z Treningu”. Trening przed zdobyciem PD po prostu czeka.
-- Gdy postać dostanie ten sam poziom za darmo (Trening Bojowy, Wzrost Mocy), zniżka z Treningu przepada: poziom
-  i tak nic nie kosztuje.
+- Gdy postać dostanie ten sam poziom za darmo (Trening Bojowy, Wzrost Mocy), zniżka z Treningu nie działa (poziom
+  i tak nic nie kosztuje), a wraca, gdy cofniecie darmowy poziom.
 - **Nauka** nowej zdolności, zaklęcia albo receptury: wpisz nazwę, a karta w czacie przypomni, żeby dodać ją na
   karcie postaci. Bez testu.
 - Prawy klik na napisie „Zapisano zniżkę” cofa zniżkę. Cofnięcie „Dodaj do sakiewki” przy Pracy zabiera grosze
   z sakiewki.
 - **Sprawdźcie szczególnie:** zniżkę po Kości Heroizmu wydanej po rzucie; dwa treningi tego samego poziomu; podniesienie
-  umiejętności i koszt na zakładce Doświadczenie; trening Woli (20 PD za poziom); cofanie zniżki i sakiewki.
+  umiejętności i koszt na zakładce Doświadczenie; trening Woli (20 PD × nowy poziom); cofanie zniżki i sakiewki.
 
 ### Test ciągły (jeszcze niesprawdzony w Foundry)
 - **Ramka „Testy ciągłe”** na zakładce Postać. Przycisk „+” dodaje nowy test ciągły. W jego oknie wpisz nazwę, wybierz

@@ -8,7 +8,7 @@ Zwykle w każdym tygodniu Okna postać wykonuje jeden darmowy odpoczynek, a pona
 
 Jeśli wasza kampania dzieje się szybko, Mistrz Gry może zdecydować, że podczas każdego dłuższego odpoczynku (nocleg, obozowanie) gracze mogą podjąć jedną akcję (z wyjątkiem pracy).
 
-*W Foundry: na zakładce Postać jest ramka „Czas wolny (Okno)”. Licznik pokazuje akcje Okna w tym tygodniu, a obok jest znacznik Odpoczynku w tym tygodniu i lista akcji w tym Oknie. Ile akcji przypada na tydzień, MG ustawia w ustawieniach systemu („Akcje Okna w tygodniu”). Licznik niczego nie blokuje: akcja ponad limit tylko ostrzega w czacie. Przycisk „Nowy tydzień” zeruje licznik i znacznik Odpoczynku oraz odnawia Kości Brawury, a „Nowe Okno” dodatkowo czyści listę akcji. Gdy MG pozwoli na akcję poza limitem, odznacz w jej oknie „Licz jako akcję Okna”.*
+*W Foundry: na zakładce Postać jest ramka „Czas wolny (Okno)”. Licznik pokazuje akcje Okna w tym tygodniu, a obok jest znacznik Odpoczynku w tym tygodniu i lista akcji w tym Oknie. Ile akcji przypada na tydzień, MG ustawia w ustawieniach świata („Akcje Okna w tygodniu”). Licznik niczego nie blokuje: akcja ponad limit tylko ostrzega w czacie. Przycisk „Nowy tydzień” zeruje licznik i znacznik Odpoczynku oraz odnawia Kości Brawury, a „Nowe Okno” dodatkowo czyści listę akcji. Gdy MG pozwoli na akcję poza limitem, odznacz w jej oknie „Licz jako akcję Okna”.*
 
 Oto akcje, które postacie graczy mogą wykonać w wolnym czasie:
 
@@ -26,7 +26,7 @@ Magiczne leczenie niemal natychmiast zasklepia rany i odbudowuje tkankę, ale tk
 
 *Ze strony zasad, rozdział „I – Zasady”, część „Obrona i Życie”.*
 
-*W Foundry: przycisk „Odpoczynek” jest w ramce „Zdrowie” na zakładce Bitwa i w ramce „Czas wolny (Okno)” na zakładce Postać. Kasuje obrażenia Ogłuszające i rzuca test Krzepy. Przycisk „Wylecz” na karcie testu w czacie leczy tyle obrażeń Fizycznych i punktów Zatrucia, ile jest sukcesów. Okno Magicznego Leczenia to pole „Wyleczone magicznie” w ramce „Zdrowie”: leczenie najpierw zmniejsza to pole, a dopiero reszta zmniejsza obrażenia Fizyczne. Prawy klik na napisie po leczeniu cofa leczenie. Odpoczynek zaznacza „Odpoczynek w tym tygodniu”, a drugi Odpoczynek w tym samym tygodniu przypomina w czacie, że nie jest darmowy.*
+*W Foundry: przycisk „Odpoczynek” jest w ramce „Zdrowie” na zakładce Bitwa i w ramce „Czas wolny (Okno)” na zakładce Postać. Kasuje obrażenia Ogłuszające (pole „Obuchowe”) i rzuca test Krzepy. Przycisk „Wylecz” na karcie testu w czacie leczy tyle obrażeń Fizycznych i punktów Zatrucia, ile jest sukcesów. Okno Magicznego Leczenia to pole „Wyleczone magicznie” w ramce „Zdrowie” (po rozwinięciu „Szczegóły”): leczenie najpierw zmniejsza to pole, a dopiero reszta zmniejsza obrażenia Fizyczne. Prawy klik na napisie po leczeniu cofa leczenie. Odpoczynek zaznacza „Odpoczynek w tym tygodniu”, a drugi Odpoczynek w tym samym tygodniu przypomina w czacie, że nie jest darmowy.*
 
 ### Trening
 
@@ -36,7 +36,7 @@ Dzięki jednej akcji treningu możesz nauczyć się dowolnej zdolności, zaklęc
 
 Gdy rozwijasz Umiejętność bądź Atrybut, możesz wykonać akcje treningu, by zmniejszyć jego koszt. Wykonaj test rozwijanej umiejętności bądź atrybutu – za każdy sukces zmniejsz koszt rozwoju o 1 punkt doświadczenia – gdy wyrzucisz 0 sukcesów, trening się nie udaje. Koszt nie może spaść poniżej połowy podstawowego kosztu danej umiejętności. Taki trening można rozpocząć przed zdobyciem wymaganych punktów doświadczenia, lecz podczas ostatniej akcji treningu gracz musi już mieć ich odpowiednią liczbę. Trening nie musi być ciągły.
 
-*W Foundry: kliknij „Trening” w ramce „Czas wolny (Okno)” na zakładce Postać i wybierz umiejętność albo atrybut. Okno pokazuje koszt następnego poziomu i zebraną już zniżkę. Po teście kliknij na karcie w czacie „Zapisz zniżkę”. Zniżka obniża koszt poziomu na zakładce Doświadczenie, gdy postać go zdobędzie. Gdy postać dostanie ten poziom za darmo, np. z Treningu Bojowego, zniżka przepada. Przy nauce nowej zdolności, zaklęcia lub receptury wpisz jej nazwę, a potem dodaj ją na karcie postaci. Każdy trening zwiększa licznik akcji Okna. Czy postać ma już PD na poziom, sprawdzasz sam.*
+*W Foundry: kliknij „Trening” w ramce „Czas wolny (Okno)” na zakładce Postać i wybierz umiejętność albo atrybut. Okno pokazuje koszt następnego poziomu i zebraną już zniżkę. Po teście kliknij na karcie w czacie „Zapisz zniżkę”. Zniżka obniża koszt poziomu na zakładce Doświadczenie, gdy postać go zdobędzie. Gdy postać dostanie ten poziom za darmo, np. z Treningu Bojowego, zniżka nie działa, a wraca, gdy cofniesz darmowy poziom. Przy nauce nowej zdolności, zaklęcia lub receptury wpisz jej nazwę, a potem dodaj ją na karcie postaci. Każdy trening zwiększa licznik akcji Okna. Sam sprawdź, czy postać ma już PD na ten poziom.*
 
 ### Relacje
 
@@ -84,8 +84,6 @@ Podobnie jak Medycyna, Alchemia może być używana zarówno do zarabiania pieni
 
 > *Na przykład gdy wyrzucisz 4 sukcesy w teście Alchemii możesz wykonać 4 substancje 1 poziomu, dwie 2 poziomu lub jedną 4 poziomu.*
 
-Narzędzia Alchemiczne dają premię do tego testu:
-
 > **Zestaw Alchemiczny**: Gdy tworzysz preparaty podczas Okien, korzystając z Zestawu Alchemicznego, otrzymujesz premię 2 kostek do testów Alchemii
 > **Pracownia Alchemiczna**: Gdy tworzysz preparaty podczas Okien, korzystając z Pracowni Alchemicznej, otrzymujesz premię 5 kostek do testów Alchemii.
 
@@ -107,7 +105,7 @@ Twoja postać może zdecydować się na udział w nielegalnych walkach bądź tu
 
 *W Foundry (Praca): przycisk „Praca” w ramce „Czas wolny (Okno)” na zakładce Postać pyta o rodzaj pracy, a potem o umiejętność i przy Kradzieży o miejsce. Praca liczy się jako akcja Okna.*
 
-*Praca Zarobkowa: wybierz umiejętność niebojową. Gdy postać ma Rzemiosło z tą umiejętnością, okno testu ma zaznaczoną pozycję „Rzemiosło: zarobek ×2”. Karta w czacie liczy zarobek, np. „Zarobek: 5 sukcesów × 5 groszy = 25 groszy”, a przycisk „Dodaj do sakiewki” dopisuje go na zakładce Ekwipunek. Grosze ponad 100 zamieniają się w Gryfy.*
+*Praca Zarobkowa: wybierz umiejętność niebojową. Gdy postać ma Rzemiosło z tą umiejętnością, okno testu ma zaznaczoną pozycję z nazwą tego Rzemiosła, np. „Rzemiosło: Cieśla: zarobek ×2”. Karta w czacie liczy zarobek, np. „Zarobek: 5 sukcesów × 5 groszy = 25 groszy”, a przycisk „Dodaj do sakiewki” dopisuje go na zakładce Ekwipunek. Każde 100 groszy zamienia się w 1 Gryfa.*
 
 *Alchemia: okno testu ma zaznaczone pozycje Zestawu Alchemicznego (+2) i Pracowni Alchemicznej (+5), gdy postać ma taki przedmiot, także w schowku. Karta podaje łączny poziom substancji, które możesz wykonać. Preparaty dopisz sam w panelu Alchemii na zakładce Bitwa, a reagenty odejmij w ekwipunku.*
 
@@ -121,4 +119,4 @@ Twoja postać może zdecydować się na udział w nielegalnych walkach bądź tu
 
 Prócz używania Medycyny do Pracy Zarobkowej możesz jej używać do opieki nad rannymi towarzyszami. Wykonaj test Medycyny – za każdy sukces możesz uleczyć jeden punkt życia jednej postaci; sukcesy możesz dowolnie rozdzielić między pacjentów, którymi się opiekujesz.
 
-*W Foundry: przycisk „Opieka Medyczna” w ramce „Czas wolny (Okno)” na zakładce Postać pyta o pacjentów (postacie wskazane klawiszem T są już zaznaczone) i rzuca test Medycyny. Na karcie testu w czacie każdy pacjent ma przycisk „Wylecz 1”, który leczy mu 1 obrażenie Fizyczne, dopóki starcza sukcesów. Prawy klik na napisie „−1” cofa ten punkt. Na liście akcji w tym Oknie Opieka liczy się jako Praca. Że pacjent w tym tygodniu odpoczywa, system nie sprawdza.*
+*W Foundry: przycisk „Opieka Medyczna” w ramce „Czas wolny (Okno)” na zakładce Postać pyta o pacjentów (postacie wskazane klawiszem T są już zaznaczone) i rzuca test Medycyny. Na karcie testu w czacie każdy pacjent ma przycisk „Wylecz 1”, który leczy mu 1 obrażenie Fizyczne, dopóki starcza sukcesów. Prawy klik na napisie „−1” cofa ten punkt. Na liście akcji w tym Oknie Opieka liczy się jako Praca. System nie sprawdza, czy pacjent w tym tygodniu odpoczywa.*

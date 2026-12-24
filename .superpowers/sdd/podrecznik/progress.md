@@ -146,3 +146,5 @@
 - Przegląd kodu etapu 6: 3 poważne + 3 średnie (głównie 6.7: usunięcie celu oddania, okno otwarte przy zmianie tury, pomijaj pokonanych, następna runda w środku, łańcuch a druga tura; test ciągły prawy klik poza kolejką) + drobne → worker etapu 6 poprawia.
 - Testy e2e 6.3–6.6 (4b040ac): 128/128, konsola czysta. Uwagi: okno Opieki pokazuje wszystkie postacie graczy (89 w świecie testowym); POSTEPY „trening Woli (20 PD za poziom)” do doprecyzowania (20 × nowy poziom).
 - Przegląd treści etapu 6 (170f669): tekst ze strony zgodny słowo w słowo; 2 średnie (dopiski Leorian i Turian nieaktualne po 6.5–6.6: Praca i Trening same dodają kość), 17 drobnych (odmiana „tego wierzchowca”, dopiski czas-wolny/podroz/oddanie/test-ciagly, lang Panorianie, DO-DECYZJI 514/516/525/535, POSTEPY). Do zlecenia workerowi po poprawkach kodu.
+- 66e056e: poprawki po przeglądzie kodu etapu 6 (punkty 1–9), 730 testów. Wysłane: testy e2e 6.7 z czystej kopii 66e056e (kroki w scratchpad/kroki-6.7.md) i poprawki treści 1–19 (worker-sonnet).
+- Poprawki treści etapu 6 (1–19) zrobione, 730 testów; dodatkowo POSTEPY: nazwa pozycji Rzemiosła.

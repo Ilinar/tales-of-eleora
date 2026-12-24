@@ -511,18 +511,19 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   pacjent odpoczywa, system tylko przypomina. Zmiana: `opiekaZKarty` w `module/czat/karty.mjs`.
 - **Cechy plemion w Oknie** (Współpraca, Niespokojna dusza, A co u ciebie?) to pozycje do zaznaczenia w oknie testu;
   Niespokojna dusza pokazuje się tylko, gdy żadna akcja w tym Oknie się nie powtarza. Zmiana: nagłówki YAML plemion
-  i `celeOkna` w `module/walka/okno.mjs`.
+  i `celeOkna` w `module/rules/okno.mjs`. Pozycje cech pojawiają się w testach Poszukiwań, Pracy, Opieki Medycznej
+  i Treningu, a Odpoczynek ma własny cel.
 - **Test ciągły**: przedmiot postaci (ramka „Testy ciągłe” na zakładce Postać), a nie treść podręcznika: nie ma
   kompendium, a import go pomija. Czas próby to zwykły tekst. Pole „Dolicz do testu ciągłego” jest w teście
-  umiejętności, atrybutu, statystyki i w Poszukiwaniach; dolicza wszystkie sukcesy, a Wsparcie i Kość Heroizmu po
+  umiejętności, atrybutu, statystyki, w Poszukiwaniach i w Treningu; dolicza wszystkie sukcesy, a Wsparcie i Kość Heroizmu po
   rzucie dopisują różnicę. Prawy klik na wierszu w czacie cofa i przywraca próbę. Po Krytycznej porażce MG ma przycisk
   „Zacznij od nowa” (zeruje sumę, liczba prób zostaje). Test po osiągnięciu celu nie znika sam. Inna możliwość:
   kompendium gotowych testów, czas jako liczba, doliczanie tylko sukcesów ponad Trudność. Zmiana:
   `module/rules/ciagly.mjs`, `przeprowadzTest` w `module/walka/testy.mjs`, `module/czat/karty.mjs`.
 - **Praca w Oknie**: przycisk „Praca” w ramce Czas wolny (Praca Zarobkowa, Walki, Kradzież, Alchemia); zarobek trafia
-  do sakiewki przyciskiem, liczony w chwili kliknięcia (Kość Heroizmu wydana później nie dopisuje różnicy), grosze
-  ponad 100 zamieniają się w Gryfy. Rzemiosło (atut z tą umiejętnością startową) podwaja zarobek w Pracy Zarobkowej
-  i Polowaniu. Walki ranią tylko za kości postaci, bez Pancerza. Kradzież: nagroda za każdy sukces, Chłosta to połowa
+  do sakiewki przyciskiem, liczony w chwili kliknięcia (Kość Heroizmu wydana później nie dopisuje różnicy), każde
+  100 groszy zamienia się w 1 Gryfa. Rzemiosło (atut z tą umiejętnością startową) podwaja zarobek w Pracy Zarobkowej
+  i Polowaniu. Walki ranią tylko za kości postaci, bez Pancerza i Odporności. Kradzież: nagroda za każdy sukces, Chłosta to połowa
   Zdrowia maksymalnego w dół. Alchemia tylko podaje łączny poziom substancji, nie tworzy preparatów; Zestaw
   i Pracownia liczą się także ze schowka. Inna możliwość: dopisywanie różnicy jak w teście ciągłym. Zmiana:
   `module/rules/okno.mjs`, `praca()` w `module/walka/okno.mjs`, `kontekstPracy` w `module/czat/karty.mjs`.

@@ -63,7 +63,7 @@ Zaczynasz grę z umiejętnością Ukrywanie na 1 poziomie. Otrzymujesz premię 1
 
 Jeśli żadna z twoich akcji okien się nie powtarza, otrzymujesz premię 1 kostki do ostatniej z nich.
 
-*W Foundry: ramka „Czas wolny (Okno)” na zakładce Postać zapisuje akcje w tym Oknie. Gdy żadna z nich się nie powtarza, test Poszukiwań i Opieki Medycznej pokazuje pozycję „Turianie: Niespokojna dusza”: zaznacz ją w teście ostatniej akcji. W innym teście ostatniej akcji wpisz 1 w polu „Dodatkowe kości”.*
+*W Foundry: ramka „Czas wolny (Okno)” na zakładce Postać zapisuje akcje w tym Oknie. Gdy żadna z nich się nie powtarza, test Poszukiwań, Pracy, Opieki Medycznej i Treningu pokazuje pozycję „Turianie: Niespokojna dusza”: zaznacz ją w teście ostatniej akcji. Gdy ostatnią akcję rzucasz z karty postaci, wpisz 1 w polu „Dodatkowe kości”.*
 
 ## Cecha – Dziki Ruch
 

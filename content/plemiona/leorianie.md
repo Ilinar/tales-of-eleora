@@ -56,7 +56,7 @@ Zaczynasz grę z umiejętnościami Blef i Etykieta na 1 poziomie oraz z ręcznie
 
 Zawsze gdy wykonujesz tę samą akcję Okien (za wyjątkiem Odpoczynku) co twój sojusznik bądź sojusznicy, otrzymujesz premię 1 kostki.
 
-*W Foundry: gdy wykonujesz tę samą akcję Okien co sojusznik, zaznacz w oknie testu pozycję „Leorianie: Współpraca”. Pozycja jest w testach Poszukiwań i Opieki Medycznej z ramki „Czas wolny (Okno)” na zakładce Postać. W innym teście akcji Okna wpisz 1 w polu „Dodatkowe kości”.*
+*W Foundry: gdy wykonujesz tę samą akcję Okien co sojusznik, zaznacz w oknie testu pozycję „Leorianie: Współpraca”. Pozycja jest w testach Poszukiwań, Pracy, Opieki Medycznej i Treningu z ramki „Czas wolny (Okno)” na zakładce Postać. Gdy test akcji Okna rzucasz z karty postaci, wpisz 1 w polu „Dodatkowe kości”.*
 
 ## Cecha – Lwia Brawura
 
