@@ -1,6 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 24 grudnia 2026 · wersja 0.11.1: poprawki cofania prawym klikiem; w 0.11.0 zdolności typów, mapa i obszary, Bestiariusz, Zwierzęcy Towarzysze,
+Ostatnia aktualizacja: 24 grudnia 2026 · wersja 0.12.0: cała magia ze strony zasad, czas wolny (Okna), podróż, test ciągły,
+oddanie inicjatywy, kolejne zdolności typów; w 0.11.1 poprawki cofania prawym klikiem; w 0.11.0 zdolności typów, mapa i obszary, Bestiariusz, Zwierzęcy Towarzysze,
 Arkana i Wiara, cofanie prawym klikiem, poprawki zasad według podręcznika; w 0.10.1 okrzyk trwa do początku następnej tury krzyczącego, wybór, czyja tura liczy czas efektu;
 w 0.10.0 efekt nakładany na cel rośnie z wynikiem, Kość Heroizmu w menu rzutu;
 w 0.9.0 lista z kompendium po kliknięciu „+”, atuty zmieniające początek gry;
@@ -67,6 +68,13 @@ Automat nie sprawdza prawdziwego przeciągania myszą, odczuć z gry ani zdolno�
 **Wersja 0.11.1: po wydaniu 0.11.0 automat sprawdził cofanie prawym klikiem i ostatnie poprawki zasad (24 grudnia 2026).** Znalazł
 dwa błędy cofania i oba są poprawione. Cofnięcie trafienia, po którym postać umierała, zdejmowało też Krwawienie z broni
 i rzucało na tabelę ran. Bez MG w grze gracz mógł zadać obrażenia z karty MG, ale przycisk zostawał do kliknięcia.
+
+**Wersja 0.12.0, sprawdzona automatem w Foundry 24 grudnia 2026:** cała magia (Arkana, Wiara, Dzika Magia z Emanacjami,
+Pieśni Barda, obszary zaklęć), zdolności archetypów magicznych i atuty magiczne, kolejne zdolności typów, Władca
+Bestii według obecnej strony, czas wolny (Okna), podróż, test ciągły i oddanie inicjatywy, a także poprawki po uwagach testerów i zmiany według
+odpowiedzi doświadczonych graczy. Błędy znalezione przez automat są poprawione. Automat nie sprawdził jeszcze flanki
+tylko w zasięgu broni, flankowania z atutem Pięściarz, Ciężaru w podróży, podróży woźnicy ani listy pacjentów Opieki
+Medycznej z bieżącej sceny.
 
 ## Instalacja
 
@@ -497,10 +505,10 @@ Turiański, Orzeł, Orzeł Biały – Srebrzyc, Kruk, Krugar, Bazyliszek, Strzyg
   Reakcję; Teraz otwiera okno Ataku Okazyjnego bestii, a Przeczucie dodaje w oknie obrony bestii pozycję z Intuicją
   właściciela do zaznaczenia. Przy kilku towarzyszach okienko pyta, którego dotyczy Komenda.
 - Więź Empatyczna: gdy jedna strona dostanie obrażenia przyciskiem „Zadaj obrażenia”, wiadomość w czacie ma przycisk
-  „Zadaj 1 obrażenie Ogłuszające (więź)” dla drugiej strony. Gdy jedna strona zginie, czat pokazuje drugiej stronie
-  przyciski 5 nieuniknionych obrażeń Ogłuszających i testu Woli o trudności 3. Przy kilku towarzyszach (Więź Stada)
+  „Zadaj 1 obrażenie Ogłuszające (więź)” dla drugiej strony. Gdy zginie Zwierzęcy Towarzysz, czat pokazuje
+  właścicielowi przycisk „Dodaj cechę Osowiały” (Intuicja niższa o 1 poziom). Śmierć właściciela nie daje wiadomości. Przy kilku towarzyszach (Więź Stada)
   obrażenia właściciela bolą każdego towarzysza, a obrażenia towarzysza tylko właściciela; ból nie odbija się z powrotem.
-  Odsłonienie Tresera: każdy kolejny atak obniża Obronę o następny 1. Po porażce gracz sam obniża Intuicję o 1.
+  Odsłonienie Tresera: każdy kolejny atak obniża Obronę o następny 1.
 - Zdolności z poziomów Władcy Bestii i jego typów (Asan, Mistrz Stada, Pan Kotów, Psubrat, Sokolnik, Treser,
   Żmijołap) działają w Foundry tam, gdzie się da. Komendy i reakcje z ramek (np. Skok, Przytrzymanie, Oślepienie,
   Okazja!, Oplecenie) są przyciskami na liście akcji; te z Atakiem otwierają okno ataku towarzysza. Premie dla
@@ -529,9 +537,9 @@ Turiański, Orzeł, Orzeł Biały – Srebrzyc, Kruk, Krugar, Bazyliszek, Strzyg
 - Archetypy i Typy: 11 archetypów, 56 typów. Plemiona i Stany: 9 plemion, 3 stany.
 - Atuty: 484 pozycje. Bestiariusz: 43 bestie z Księgi Bestii.
 - Broń: 65 pozycji, w tym Niezwykła Broń i Artefakty. Pancerze i tarcze: 14.
-- Przedmioty: 76, w tym trofea, wierzchowce i pojazdy. Receptury alchemiczne: 108. Okrzyki: 20.
-- Arkana: 69 pozycji, czyli 10 Formuł i 59 Słów Mocy w folderach grup. Wiara: na razie 4 wzory (Podstawowa Inwokacja, Bieżący Wśród Błękitu, Płynący
-  Powoli, Litania Niepowstrzymanego Wędrowca). Dzika Magia: na razie 3 wzory Emanacji (Ogień, Lanca Gniewu, Izolacja). Pieśni Barda: 12. Tabele losowania: 4 tabele Wybuchu Mocy. Zaklęcia: puste.
+- Przedmioty: 78, w tym trofea, wierzchowce i pojazdy. Receptury alchemiczne: 108. Okrzyki: 20.
+- Arkana: 168 pozycji, czyli 10 Formuł i 158 Słów Mocy w folderach grup. Wiara: 125 wzorów (5 Inwokacji, 60 Wezwań
+  i 60 Litanii). Dzika Magia: 131 Emanacji. Pieśni Barda: 12. Tabele losowania: 4 tabele Wybuchu Mocy. Zaklęcia: puste.
 - Akcje (lista akcji i reakcji) i Zasady (stany, rodzaje broni, utrata przytomności i tabela ran).
 
 Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony zasad.
@@ -583,7 +591,7 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   Głos Boga) i niższy poziom zaklęcia (Szkoła Iluzji). Ulubione Słowo to pozycja +2 kości do zaznaczenia. Mag dostaje
   Podstawową Formułę, a Kapłan i Guślarz Podstawową Inwokację, gdy osiągną pierwszy poziom. Upust Emocji i Potężne
   Rozładowanie podnoszą limit Rozładowania, a Rozładowanie, Oczyszczenie i Wywołanie z listy akcji działają od razu.
-- **Obszar zaklęcia.** Wiązka, Fala i Podstawowa Inwokacja mają na karcie czatu przycisk „Połóż obszar”. Obszar rośnie
+- **Obszar zaklęcia.** 33 zaklęcia i 3 Inwokacje mają na karcie czatu przycisk „Połóż obszar”. Obszar rośnie
   z każdym Wzmocnieniem, a aura Inwokacji idzie razem z żetonem. W oknie przedmiotu zaklęcia można ustawić kształt
   i rozmiar obszaru.
 - **Sprawdźcie szczególnie:** flankę i zasięg na siatce kwadratowej, na heksach i bez siatki, przy dużych żetonach
@@ -681,7 +689,7 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   wraca na swoje miejsce według rzutu. Liczba inicjatywy się nie zmienia.
 - MG ma przy uczestniku, który ma teraz turę, przycisk ze strzałką: to samo oddanie inicjatywy za tego uczestnika.
 - Gdy wybraną postać usunięto z walki, oddający zostaje za tym, kto stał przed nią. Gdy MG w trakcie wyboru przesunie
-  turę, oddanie się nie udaje i Reakcja zostaje.
+  turę, oddanie się nie udaje i Reakcja zostaje. Oddania nie da się cofnąć: po pomyłce MG ustawia kolejność ręcznie.
 - **Sprawdźcie szczególnie:** Krwawienie u postaci, która oddała inicjatywę (ma zadać obrażenia raz); Akcje po
   powrocie; bestię z dwiema turami; oba tryby inicjatywy w ustawieniach; oddanie przez gracza i przez MG; nową rundę, także „następną rundę” w środku
   rundy i przy „pomijaj pokonanych”; usunięcie wybranej postaci z walki.
@@ -1013,7 +1021,7 @@ zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, kt�
 - [ ] Kreator, zakończenie: niewydane PD trafiają do „Ręcznych poprawek”. „Wróć do tworzenia” w kreatorze (zakładka
       Doświadczenie) oddaje te PD.
 
-Ostrzeżenia w kreatorze i na karcie po waszych uwagach (automat ich jeszcze nie sprawdzał):
+Ostrzeżenia w kreatorze i na karcie po waszych uwagach (sprawdzone automatem w Foundry):
 
 - [ ] Kreator, krok 1: nowe pola „Najwyższy poziom atrybutu” (3), „Najwyższy poziom typu” (1) i „Najwięcej archetypów” (2).
       Te same wartości dla nowych postaci MG ustawia w ustawieniach gry. Trzeci archetyp daje uwagę w podsumowaniu.
@@ -1028,7 +1036,7 @@ Ostrzeżenia w kreatorze i na karcie po waszych uwagach (automat ich jeszcze nie
       insygniami i wierzchowcami. Na liście przedmiotów są też Magiczna Księga i Modlitewnik: po dodaniu kreator
       prosi o wpisanie ceny, a okno zaklęcia ma pozycję +2 kości do zaznaczenia przy znanym zaklęciu.
 
-Poprawki walki po waszych uwagach (automat ich jeszcze nie sprawdzał):
+Poprawki walki po waszych uwagach (sprawdzone automatem w Foundry):
 
 - [ ] Zasłona dwa razy w turze: na karcie zamiast kratki jest liczba użyć, nagłówek pokazuje np. „+2 Zasłona (2×)”.
       Z tarczą premia tarczy liczy się tylko przy pierwszej Zasłonie, każda następna daje 1 i premie z atutów
@@ -1255,7 +1263,7 @@ rozmiary z podręcznika.
 - [ ] Przyszpilenie albo Owinięcie: po „Nałóż: Unieruchomienie” napis podaje „do Wyzwolenia” i Siłę Unieruchomienia
       (przy Przyszpileniu Przebicia, przy Owinięciu Siłę atakującego). Pętla po „Nałóż” pisze w czacie to samo.
 
-### Zmiany według odpowiedzi doświadczonych graczy (sprawdzone testami zasad; sprawdźcie w Foundry)
+### Zmiany według odpowiedzi doświadczonych graczy (sprawdzone automatem w Foundry)
 
 Plan testów krok po kroku, z postaciami do przygotowania: `docs/PLAN-TESTOW-ODPOWIEDZI-GRACZY.md`.
 
@@ -1281,16 +1289,11 @@ Bez tego te punkty zadziałają po staremu.
 
 ## Czego jeszcze nie ma
 
-- Atutów, których nie da się opisać dostępnymi efektami (znaczniki na celach, efekty na początek
-  lub koniec tury). Na razie są opisem. Dotyczy to też większości atutów magicznych: system nie liczy Mocy emocji,
-  Słów, Intencji, Projekcji ani obrażeń zaklęć. Opisy atutów magicznych pochodzą sprzed przebudowy magii przez autora.
-- Dzikiej Magii i Emanacji oraz części Słów Mocy Arkanów i wzorów Wiary. Zaklęcia można już wpisywać i rzucać jak
-  na Roll20.
+- Ziół: strona zasad ich jeszcze nie opisuje.
+- Części zdolności i atutów system nie liczy sam. Dopisek „W Foundry: …” przy każdej z nich mówi, co zrobić przy stole.
 - Skryptów z Roll20 (np. portretu na żeton). Pasek Zdrowia tokena bierze dane z karty.
 
 ## Plan
 
-- **Teraz:** testy wersji 0.11.1 na prawdziwej sesji i potwierdzenie zasad z autorem. Okrzyki i alchemia (dawny etap 3) weszły razem
-  z resztą starej karty, a etapem 3 jest teraz lista akcji i reakcji.
-- **Etapy 4 i 5:** reszta Słów Mocy Arkanów i wzorów Wiary, potem Dzika Magia i Emanacje.
-- **Etap 7:** działające zdolności typów i archetypów razem z atutami (m.in. Eksperyment w magii).
+- **Teraz:** testy wersji 0.12.0 na prawdziwej sesji i potwierdzenie zasad z autorem.
+- **Potem:** zioła, gdy autor je opisze, i poprawki po sesjach.
