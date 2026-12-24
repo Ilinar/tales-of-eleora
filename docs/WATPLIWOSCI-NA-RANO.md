@@ -131,3 +131,10 @@ Komendy na poziomie 1, Trening Obronny na 2, nowa Wyraźna Komenda na 4, a po ś
 Osowiały (Intuicja −1, 2 tygodnie bez nowego towarzysza) zamiast 5 obrażeń i testu Woli. Przepisane według strony,
 razem z kodem więzi. Wygląda na to, że autor odpowiedział na pytanie o śmierć drugiej strony więzi zmianą strony.
 Sprawdź, czy tak to rozumiesz.
+
+## Testy partii 4.10k–r, Władcy Bestii i podróży w Foundry
+
+108 ze 110 sprawdzeń. Jedyny błąd (Zawiązanie Walką i Dobijający strzał dawały Atak Okazyjny także przeciw
+sojusznikowi) jest poprawiony: postać o tym samym nastawieniu żetonu co atakujący albo trafiony nie dostaje przycisku.
+Nie sprawdzone w Foundry: Żądło, Jad, Nacięcie, Ciężar w podróży, woźnica, Trafna Obelga z poziomu, klikanie trucizn
+kontem gracza, zasięg Okrzyków. Godziny na kartach czatu są po angielsku („21 s ago”), bo tak pisze samo Foundry.

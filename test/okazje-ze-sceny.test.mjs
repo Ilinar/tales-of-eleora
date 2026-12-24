@@ -61,3 +61,13 @@ test("Skrypty są w konfiguracji i w treści na właściwych poziomach", () => {
   assert.equal(tresc("archetypy/strzelec/strzelec-wyborowy.md").system.poziomy[1].skrypt, "odpowiedzStrzalem");
   assert.equal(tresc("archetypy/strzelec/zwiadowca.md").system.poziomy[2].skrypt, "dobijajacyStrzal");
 });
+
+test("Zawiązanie i Dobijający nie dają przycisku przeciw sojusznikowi", () => {
+  const skrypty = [{ skrypt: "zawiazanieWalka", zrodlo: "Zawiązanie Walką" }, { skrypt: "dobijajacyStrzal", zrodlo: "Dobijający strzał" }];
+  const p = { kto: "Actor.o", skrypty, celem: [false], obokAtakujacego: true, zaslona: true, przeladowana: true, metryDoCelow: [5] };
+  assert.equal(okazjeZeSceny([p], { akcjaAtaku: true, ileCelow: 1 })[0].length, 2, "przeciwnik atakuje przeciwnika");
+  assert.deepEqual(okazjeZeSceny([{ ...p, sojusznikAtakujacego: true }], { akcjaAtaku: true, ileCelow: 1 })[0].map(x => x.skrypt),
+    ["dobijajacyStrzal"], "atakuje sojusznik: bez Zawiązania");
+  assert.deepEqual(okazjeZeSceny([{ ...p, sojusznicyCelow: [true] }], { akcjaAtaku: true, ileCelow: 1 })[0].map(x => x.skrypt),
+    ["zawiazanieWalka"], "trafiony sojusznik: bez Dobijającego");
+});

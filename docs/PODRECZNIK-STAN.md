@@ -20,7 +20,7 @@ etapu 5 całą magię.
 - [x] Przegląd etapu 3
 - [x] Etap 4: zdolności bez nowego kodu (partia na archetyp)
 - [ ] Etap 4.10: dodatki w kodzie dla zdolności, które w etapie 4 zostały opisem (część „Kandydaci do nowego kodu z etapu 4”)
-- [ ] Przegląd etapu 4
+- [x] Przegląd etapu 4
 - [x] Etap 5.1: wspólne zasady magii
 - [x] Etap 5.2a: Arkana: kod (typy Słowo Mocy i Formuła, sekcja Arkana na karcie, narzędzie `magia-ze-strony`)
 - [x] Etap 5.2b: Arkana: 10 Formuł, Słowa Alokacji i Słowa Formuły

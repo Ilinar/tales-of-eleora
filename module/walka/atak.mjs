@@ -26,7 +26,7 @@ import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji, kosciCelowaniaPuli, wierszeDlaCelu } from "../rules/celowanie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
-import { widoczneZetony, zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku, metryZJednostekSceny } from "../rules/polozenie.mjs";
+import { widoczneZetony, zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku, metryZJednostekSceny, stronaNastawienia } from "../rules/polozenie.mjs";
 import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, sasiadujaZetony, zetonyWokol } from "./polozenie.mjs";
 import { postacWPyle } from "./obszary-zdolnosci.mjs";
 import { zrodlaZPrzebiegu, skryptyPrzebiegu, pozycjaZaskoczenia, zdarzeniaAtakuNaCele, oznaczenieZKrwawienia } from "../rules/zaskoczenie.mjs";
@@ -998,6 +998,10 @@ function okazjeZeScenyAtaku(aktor, cele, { koszt, okazyjny }) {
   if (!zetony.length) return;
   const moj = aktor.getActiveTokens?.(true).find(t => t.scene === canvas.scene) ?? null;
   const dystansowa = i => i.system.kategoria === "dystansowa" || (i.system.rodzaje ?? []).includes("dystansowa");
+  // Ta sama strona według nastawienia żetonów (neutralny nie jest niczyim sojusznikiem).
+  const strona = doc => stronaNastawienia(doc?.disposition);
+  const sojusz = (a, b) => !!a && !!b && strona(a) !== 0 && strona(a) === strona(b);
+  const celeDoc = cele.map(c => (c.token ? fromUuidSync(c.token, { strict: false }) : null));
   const widziani = new Set();
   const postacie = [];
   for (const t of zetony) {
@@ -1013,7 +1017,9 @@ function okazjeZeScenyAtaku(aktor, cele, { koszt, okazyjny }) {
       oznaczylAtakujacego: wpisy.some(w => w.oznaczenie && ((!!moj && w.token === moj.document.uuid) || (!!w.aktor && w.aktor === aktor.uuid))),
       przeladowana: bronPrzeladowana(a.items.filter(i => i.type === "bron" && i.system.zalozona && dystansowa(i))
         .map(i => ({ przeladowanie: i.system.przeladowanie, naladowana: i.system.ladowanie?.naladowana }))),
-      metryDoCelow: cele.map(c => polozenieWobecCelu(a, c, { wrecz: false })?.metry ?? null)
+      metryDoCelow: cele.map(c => polozenieWobecCelu(a, c, { wrecz: false })?.metry ?? null),
+      sojusznikAtakujacego: sojusz(t.document, moj?.document),
+      sojusznicyCelow: celeDoc.map(d => sojusz(t.document, d))
     });
   }
   okazjeZeSceny(postacie, { akcjaAtaku: koszt === "akcja" && !okazyjny, ileCelow: cele.length })

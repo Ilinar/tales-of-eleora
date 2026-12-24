@@ -365,9 +365,11 @@ export const bronPrzeladowana = (bronie = []) => bronie.some(b => !(Number(b.prz
  *   ma przeładowaną broń, także gdy atakuje ją samą; na atakującego;
  * - Dobijający strzał (Zwiadowca, `dobijajacyStrzal`): cel stoi najwyżej DOBIJAJACY_STRZAL_METRY od postaci (z mapy),
  *   postać ma przeładowaną broń i nie jest tym celem; na trafionego (trafienie sprawdza atakiOkazyjne).
- * Zasięgu broni system nie sprawdza (śledzi, nie blokuje).
+ * Zasięgu broni system nie sprawdza (śledzi, nie blokuje). Zawiązanie i Dobijający dotyczą przeciwnika: sojusznik
+ * atakującego (Zawiązanie) albo trafionego (Dobijający), czyli żeton o tym samym nastawieniu, przycisku nie daje.
  * @param {{kto: string, skrypty: object[], celem?: boolean[], obokAtakujacego?: boolean|null, zaslona?: boolean,
- *   oznaczylAtakujacego?: boolean, przeladowana?: boolean, metryDoCelow?: (number|null)[]}[]} postacie
+ *   oznaczylAtakujacego?: boolean, przeladowana?: boolean, metryDoCelow?: (number|null)[],
+ *   sojusznikAtakujacego?: boolean, sojusznicyCelow?: boolean[]}[]} postacie
  *   `celem`: czy postać to dany cel ataku; `metryDoCelow`: metry do każdego celu (null bez mapy)
  * @param {{akcjaAtaku?: boolean, ileCelow?: number}} [o]
  * @returns {{skrypt: string, zrodlo: string, kto: string}[][]}  lista dla każdego celu
@@ -378,7 +380,7 @@ export function okazjeZeSceny(postacie = [], { akcjaAtaku = false, ileCelow = 0 
     if (!p.kto) continue;
     const dodaj = (i, s) => { if (s) wynik[i].push({ skrypt: s.skrypt, zrodlo: s.zrodlo, kto: p.kto }); };
     const celem = i => !!p.celem?.[i];
-    const zawiazanie = akcjaAtaku && p.obokAtakujacego === true && p.zaslona && !(p.celem ?? []).some(Boolean)
+    const zawiazanie = akcjaAtaku && p.obokAtakujacego === true && p.zaslona && !(p.celem ?? []).some(Boolean) && !p.sojusznikAtakujacego
       ? znajdz(p.skrypty, "zawiazanieWalka") : null;
     const odpowiedz = p.oznaczylAtakujacego && p.przeladowana ? znajdz(p.skrypty, "odpowiedzStrzalem") : null;
     const dobijajacy = p.przeladowana ? znajdz(p.skrypty, "dobijajacyStrzal") : null;
@@ -387,7 +389,7 @@ export function okazjeZeSceny(postacie = [], { akcjaAtaku = false, ileCelow = 0 
       // Odpowiedz strzałem! także wtedy, gdy Oznaczony atakuje tę postać.
       dodaj(i, odpowiedz);
       const m = p.metryDoCelow?.[i];
-      if (dobijajacy && !celem(i) && m !== null && m !== undefined && m <= DOBIJAJACY_STRZAL_METRY) dodaj(i, dobijajacy);
+      if (dobijajacy && !celem(i) && !p.sojusznicyCelow?.[i] && m !== null && m !== undefined && m <= DOBIJAJACY_STRZAL_METRY) dodaj(i, dobijajacy);
     }
   }
   return wynik;
