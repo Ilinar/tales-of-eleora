@@ -40,7 +40,7 @@ skrypty:
   # Poziom 4 – Taktyka Obronna: Broń się działa też na towarzyszy sąsiadujących z wybranym.
   - skrypt: taktykaObronna
     odPoziomu: 4
-  # Poziom 8 – Kontratak: atak na członka Stada daje innym przycisk Ataku Okazyjnego na atakującego.
+  # Poziom 8 – Kontratak: po Przygotowaniu (do następnej tury) atak na członka Stada daje innym przycisk Ataku Okazyjnego.
   - skrypt: kontratak
     odPoziomu: 8
 ---
@@ -93,7 +93,7 @@ Gdy twoi Zwierzęcy Towarzysze flankują przeciwnika (znajdują się na Pełnej 
 
 Po użyciu Przygotowania członkowie Stada przygotowują się do Kontrataku. Zawsze gdy przeciwnik zaatakuje jednego z członków Stada, wszyscy inni mogą wykonać Atak Okazyjny przeciw niemu.
 
-*W Foundry: gdy przeciwnik zaatakuje ciebie albo twojego Zwierzęcego Towarzysza, karta ataku po obronie ma przycisk „Atak Okazyjny” z imieniem atakującego. Przycisk widzą wszyscy gracze: kliknij go, mając zaznaczony swój żeton (albo bez zaznaczenia, wtedy działa twoja postać), a otworzy się okno Ataku Okazyjnego na tego przeciwnika, które zużywa Reakcję. Tego, czy wcześniej użyłeś Przygotowania, system nie sprawdza.*
+*W Foundry: gdy przeciwnik zaatakuje ciebie albo twojego Zwierzęcego Towarzysza, karta ataku po obronie ma przycisk „Atak Okazyjny” z imieniem atakującego. Przycisk widzą wszyscy gracze: kliknij go, mając zaznaczony swój żeton (albo bez zaznaczenia, wtedy działa twoja postać), a otworzy się okno Ataku Okazyjnego na tego przeciwnika, które zużywa Reakcję. W walce przycisk jest tylko wtedy, gdy w swojej ostatniej turze użyłeś Przygotowania (działa do początku twojej następnej tury); poza walką jest zawsze.*
 
 ## Poziom 9 – Trening Stada
 

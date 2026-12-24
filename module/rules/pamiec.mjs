@@ -84,17 +84,22 @@ export function ileZdarzen(pamiec, zdarzenie, okres, klucze) {
  * Czy warunek pamięci jest spełniony (config.WARUNKI_GDY, pole `pamiec`).
  * `po` to jedno zdarzenie albo lista (dowolne z nich; przy `ile` i `min` liczą się razem). `min`: zaszło co najmniej
  * tyle razy (Postawa Róży użyta drugi raz). `powtorzenie`: któreś zdarzenie z tym początkiem zaszło co najmniej `min`
- * razy (dwie takie same reakcje w turze: „reakcja:”), a `przed` liczy się od ostatniego z nich.
- * @param {{po?: string|string[], okres: string, przed?: string[], wczesniej?: string, ile?: number, min?: number, powtorzenie?: string}} w
+ * razy (dwie takie same reakcje w turze: „reakcja:”), a `przed` liczy się od ostatniego z nich. `max`: zaszło mniej niż
+ * tyle razy, także wcale (Trofeum z Rysia: najwyżej 3 użycia w walce). `bez`: lista zdarzeń, z których żadne (ani samo użycie
+ * pozycji „darmowe” z `dodatkowePrzed`) nie zaszło w okresie; pusta lista z samym użyciem to „raz na turę” (Atak Żmii).
+ * @param {{po?: string|string[], okres: string, przed?: string[], wczesniej?: string, ile?: number, min?: number, max?: number, powtorzenie?: string, bez?: string[]}} w
  * @param {string[]} [dodatkowePrzed]  zdarzenia, które też kończą warunek (ulga: samo tańsze działanie)
  */
 export function warunekPamieci(pamiec, klucze, w, dodatkowePrzed = []) {
   const wpis = wpisOkresu(pamiec, w.okres, klucze);
+  // `bez`: żadne z tych zdarzeń (ani `dodatkowePrzed`: samo użycie pozycji) nie zaszło w okresie (raz na turę).
+  if (w.bez) return !!pamiec && [...w.bez, ...dodatkowePrzed].every(z => !n(wpis?.ile?.[z]));
   const lista = w.powtorzenie
     ? Object.keys(wpis?.ile ?? {}).filter(z => z.startsWith(w.powtorzenie) && n(wpis.ile[z]) >= Math.max(2, n(w.min)))
     : [w.po].flat().filter(Boolean);
   const suma = lista.reduce((a, z) => a + n(wpis?.ile?.[z]), 0);
   if (w.ile !== undefined) return suma === n(w.ile);
+  if (w.max !== undefined) return suma < n(w.max);
   if (w.min !== undefined && !w.powtorzenie && suma < n(w.min)) return false;
   const k = wpis?.kolejnosc ?? {};
   const po = Math.max(0, ...lista.map(z => n(k[z])));

@@ -33,6 +33,11 @@ export function wzmocnieniaWiary(sukcesy, poziom) {
   return Math.max(0, Math.floor(Math.max(0, n(sukcesy)) / p) - 1);
 }
 
+/** Nałożenie Dłoni (Kapelan): 1 punkt leczenia za każde tyle sukcesów testu Magii. */
+export const NALOZENIE_DLONI_CO_ILE = 3;
+/** Ile punktów leczy Nałożenie Dłoni przy `sukcesy` sukcesach testu Magii (w dół). */
+export const razyNalozeniaDloni = sukcesy => Math.floor(Math.max(0, n(sukcesy)) / NALOZENIE_DLONI_CO_ILE);
+
 /** Trudność Inwokacji albo Wezwania: Trudność z pliku, a bez niej (0) równa Poziomowi (pytanie 2 do autora). */
 export const trudnoscModlitwy = ({ trudnosc = 0, poziom = 0 } = {}) => n(trudnosc) || n(poziom);
 

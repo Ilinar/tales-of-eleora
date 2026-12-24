@@ -107,7 +107,10 @@ const czasowy = (typ = "") => new f.SchemaField({
     // Wartość razy atrybut używającego (`naPoziom`, Rozerwanie: Siła) albo razy poziom stanu celu (`zaStanCelu`, Litania
     // Świętego Ognia); `gdyStanCelu` + `gdyPoziomCelu`: pozycja liczy się tylko przy celu z tyloma poziomami stanu
     // (Rozszarpanie wilka). Poziomy sprzed nałożenia (rules/efekty-czasowe.mjs → obrazeniaDlaCelu).
-    naPoziom: tekst(), zaStanCelu: tekst(), gdyStanCelu: tekst(), gdyPoziomCelu: liczba(0, { min: 0 })
+    naPoziom: tekst(), zaStanCelu: tekst(), gdyStanCelu: tekst(), gdyPoziomCelu: liczba(0, { min: 0 }),
+    // Pozycja listy akcji, przy której ta pozycja się liczy („” = przy każdej; Duszenie i Ugryzienie na jednym poziomie;
+    // walka/zdolnosci.mjs → kartaZdolnosci).
+    pozycja: tekst()
   })),
   jednorazowy: new f.StringField({ required: true, blank: true, initial: "", choices: ["", ...JEDNORAZOWE] }),
   wielokrotny: new f.BooleanField({ initial: false }), znacznik: new f.BooleanField({ initial: false }),
@@ -120,6 +123,9 @@ const czasowy = (typ = "") => new f.SchemaField({
     stan: tekst("posiadane"), poziom: liczba(1, { min: 1 }), rosnie: new f.BooleanField({ initial: false })
   })),
   trwaDo: trwaDo(), trwaZeStanem: tekst(),
+  // Skrypty (config.SKRYPTY_ATUTOW), które działają u celu, dopóki trwa efekt (data/actor.mjs; Litanie Nieudolnych,
+  // Walki z Olbrzymami, Nieuniknionego Ognia, Wypalonej Ziemi).
+  skrypty: new f.ArrayField(tekst()),
   // Warunek celu przy użyciu (rules/wymagania-celu.mjs): stan z config.STANY (co najmniej `wymagaPoziomu` poziomów)
   // albo klucz z config.WYMAGANIA_CELU; wskazany cel bez niego daje ostrzeżenie (śledzi, nie blokuje).
   wymagaCelu: tekst(), wymagaPoziomu: liczba(0, { min: 0 })
@@ -153,6 +159,11 @@ export class BronData extends foundry.abstract.TypeDataModel {
       obszarowy: new f.BooleanField({ initial: false }),
       // `skrypt`: klucz z config.SKRYPTY_ATUTOW, działa tylko przy ataku tą bronią (Srebrny Księżyc, walka/atak.mjs).
       skrypt: tekst(),
+      // Wymagana Siła (Białe Łuki: 4): okno ataku ostrzega, gdy Siła postaci jest niższa (0 = bez wymagania).
+      wymaganaSila: liczba(0, { min: 0 }),
+      // Efekty broni (rules/atuty.mjs): działają, dopóki broń jest w Ekwipunku (Skalpel, Karabela), a z `efektyWRece`
+      // tylko założona (Wąsata).
+      efekty: efekty(), efektyWRece: new f.BooleanField({ initial: false }),
       amunicja: liczba(0, { min: 0 }),          // 0 = broń bez amunicji
       przeladowanie: liczba(0, { min: 0 }),     // ile akcji trwa Przeładowanie (0 = broń się nie ładuje)
       naladowanie: liczba(0, { min: 0 }),       // ile akcji ładowania już wykonano (nowa broń: 0, nienaładowana)
@@ -515,7 +526,9 @@ export class EfektData extends foundry.abstract.TypeDataModel {
       jednorazowy: tekst(),
       // Preparat alchemiczny nałożony atutem (config.PREPARATY_ATUTOW, walka/preparaty.mjs): skrypt atutu, nazwa
       // i opis receptury (sam tekst) oraz id receptury na postaci (jej efekt nakładany).
-      preparat: new f.SchemaField({ skrypt: tekst(), zrodlo: tekst(), nazwa: tekst(), opis: tekst(), receptura: tekst() })
+      preparat: new f.SchemaField({ skrypt: tekst(), zrodlo: tekst(), nazwa: tekst(), opis: tekst(), receptura: tekst() }),
+      // Skrypty z pola `czasowy.skrypty` źródła (config.SKRYPTY_ATUTOW): działają jak skrypty atutu, dopóki trwa efekt.
+      skrypty: new f.ArrayField(tekst())
     };
   }
 }

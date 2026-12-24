@@ -16,6 +16,12 @@ czasowy:
       - typ: leczenie
         wartosc: 1
         rosnie: true
+# Skrypty zdolności (odPoziomu: poziom zdolności).
+skrypty:
+  # Poziom 5 – Nałożenie Dłoni: pozycja listy robi test Magii jako Inkantację (Koncentracja, podtrzymanie Litanii)
+  # i wpisuje „Ile razy” z sukcesów.
+  - skrypt: nalozenieDloni
+    odPoziomu: 5
 ---
 ## Poziom 1 – Inwokacja Obronna
 
@@ -58,7 +64,7 @@ Podczas trwania Inwokacji Obronnej Łaska rzucona na siebie działa na wszystkic
 
 W ramach Nałożenia Dłoni możesz wykonać test Magii – za każde 3 sukcesy w tym teście możesz wyleczyć 1 punkt obrażeń jednej z sąsiadujących z tobą postaci. Wyleczone w ten sposób życie jest traktowane jako Wyleczone Magią.
 
-*W Foundry: kliknij „Nałożenie Dłoni” na liście akcji. System zużyje Akcję, a karta w czacie ma przycisk „Nałóż”. Test Magii wykonaj sam, w polu „Ile razy” wpisz liczbę sukcesów podzieloną przez 3 (w dół), zaznacz sąsiadującą postać i kliknij „Nałóż”: leczenie liczy się do jej Magicznego Leczenia. System nie liczy Nałożenia Dłoni jako Inkantacji, więc zmniejszenie Koncentracji wpisz sam w polu modyfikatora Koncentracji w zakładce Bitwa.*
+*W Foundry: kliknij „Nałożenie Dłoni” na liście akcji. System zrobi test Magii jako Inkantację: zużyje Akcję, zmniejszy Koncentrację i podtrzyma trwającą Litanię (bez Litanii okno ostrzega, ale rzut działa). Po udanym teście karta w czacie ma przycisk „Nałóż” z liczbą sukcesów podzieloną przez 3 w polu „Ile razy”. Zaznacz sąsiadującą postać i kliknij „Nałóż”: leczenie liczy się do jej Magicznego Leczenia. Tego, czy postać stoi obok, system nie sprawdza.*
 
 ## Poziom 6 – Święta Aura
 

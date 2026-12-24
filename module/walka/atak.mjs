@@ -11,7 +11,7 @@ import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wiers
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
 import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, obrazeniaRogow, atakBezCelowania, preparatyPostaci,
   wierszePreparatow, kontraObroncy, przekierowanieObroncy, celowanieOdInnych, wierszeObronyPrzeciw, okazjeObroncy, okazjeAtakujacego, efektyTrafien,
-  okazjeZeSceny, bronPrzeladowana, SKRYPTY_OKAZJI_ZE_SCENY } from "../rules/skrypty.mjs";
+  okazjeZeSceny, bronPrzeladowana, SKRYPTY_OKAZJI_ZE_SCENY, PROG_KOPII, PROG_KOPIEJNIKA } from "../rules/skrypty.mjs";
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { wierszeTrucizny, nakladanieTrucizny } from "./trucizny.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec, trafieniaOd, kluczTury, kluczRundy, zdarzenieUzycia, zPamieci } from "../rules/pamiec.mjs";
@@ -26,7 +26,7 @@ import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji, kosciCelowaniaPuli, wierszeDlaCelu } from "../rules/celowanie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
-import { widoczneZetony, zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, sasiaduja, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku, metryZJednostekSceny, stronaNastawienia } from "../rules/polozenie.mjs";
+import { widoczneZetony, zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, sasiaduja, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku, flanka, metryZJednostekSceny, stronaNastawienia } from "../rules/polozenie.mjs";
 import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, strozeObok, tarczaNieOsaczona, sasiadujaZetony, zetonyWokol, zaslonieciaCelu, zetonyWKsztalcie, miedzyZetonami,
   obokZetonu, podZaklecieUmyslu, wskazaneDalejNiz, siatkaSceny, prostokat } from "./polozenie.mjs";
 import { tatuazePostaci, liczbaAktywnychTatuazy } from "../rules/tatuaze.mjs";
@@ -40,7 +40,7 @@ import { atakUstami, zuzyjZUst } from "../rules/tatuaze.mjs";
 import { poUzyciuPreparatu, nakladaniePoTrafieniu } from "../rules/skrypty.mjs";
 import { znacznikObrony, mocPoAtaku, wierszLaknienia, laknieniePoObronie, zaznaczAnalize } from "./znaczniki.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
-import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach } from "../rules/bron.mjs";
+import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach, brakujacaSila } from "../rules/bron.mjs";
 
 /** Czy to naturalny atak bestii (bestia bez wybranej broni). */
 const atakBestii = (aktor, item) => !item && aktor.type === "bestia";
@@ -807,12 +807,13 @@ function dodajOdslonienie(aktor, nakladanie) {
 /**
  * Efekt nakładany cechy albo zdolności atakującego na karcie każdego jego ataku (rules/skrypty.mjs →
  * nakladaniePoTrafieniu): przycisk „Nałóż” na trafionego. `nalozPoZranieniu`: trafienie zadało co najmniej 1 Obrażenie
- * Fizyczne (Trucizna Kikimory); `nalozPoTrafieniuPreparatem`: rzut preparatem trafił cel (Bezpośrednie Trafienie).
+ * Fizyczne (Trucizna Kikimory); `nalozPoTrafieniuPreparatem`: rzut preparatem trafił cel (Bezpośrednie Trafienie);
+ * `nalozNaOznaczonym`: trafiony jest Oznaczony przez atakującego (Wybicie z rytmu), „Ile razy” 1 do poprawienia, nie z przebić.
  */
 function dodajNakladaniePoTrafieniu(aktor, nakladanie, { rzut = false } = {}) {
   for (const s of nakladaniePoTrafieniu(aktor.system?.skrypty ?? [], { rzut })) {
     const d = daneNakladania(aktor, aktor.items.get(s.id));
-    if (d && !nakladanie.some(x => x.klucz === d.klucz)) nakladanie.push({ ...d, bron: true, prog: 0, ...(s.fizyczne ? { fizyczne: true } : {}) });
+    if (d && !nakladanie.some(x => x.klucz === d.klucz)) nakladanie.push({ ...d, bron: true, prog: 0, ...(s.fizyczne ? { fizyczne: true } : {}), ...(s.oznaczony ? { oznaczony: true, razy: 1 } : {}) });
   }
 }
 
@@ -857,6 +858,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const uwaga = [!cele.length ? game.i18n.localize("EL.Atak.bezCeluUwaga")
     : cele.length > limitCelow ? game.i18n.format("EL.Atak.zaDuzoCelow", { ile: cele.length, limit: limitCelow }) : "",
   osobno ? game.i18n.format("EL.Atak.osobneTesty", { zrodlo: zdolnosc.nazwa, ile: cele.length }) : "", ...uwagi,
+  // Wymagana Siła broni (Białe Łuki): ostrzeżenie, gdy Siła postaci jest za niska (śledzi, nie blokuje).
+  brakujacaSila(item?.system?.wymaganaSila, aktor.system.atrybuty?.sila?.pula) ? game.i18n.format("EL.Uwaga.wymaganaSila", { bron: item.name, sila: item.system.wymaganaSila }) : "",
   ...(okazyjny ? uwagiTuCieMam(aktor, cele) : []), okazyjny ? uwagaDrugiejOkazji(aktor, item) : "", uwagaIdealnegoMomentu(aktor, zdolnosc, cele), ...uwagiWNiebo(cele, atakWrecz(item, bron))].filter(Boolean).join(" ");
   const wspolne = { aktor, item, bron, zdolnosc, okazyjny, koszt, ulgi, wiersze, zaskoczenie, wszystkieCele: cele };
 
@@ -976,7 +979,7 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
     if (wystawienie) efekty.wystawienie = wystawienie.zrodlo;
   }
   // Wściekły Atak, Finta, Mistrz Wojny, Przygotowany Atak: przyciski Ataku Okazyjnego na karcie (czat/karty.mjs).
-  const okazje = okazjeAtaku(aktor, cele, { koszt, okazyjny });
+  const okazje = okazjeAtaku(aktor, cele, { koszt, okazyjny, zdolnosc });
   if (okazje.length) efekty.okazjeAtakujacego = okazje;
   // Zawiązanie Walką, Odpowiedz strzałem!, Dobijający strzał: Ataki Okazyjne postaci spoza ataku (pole celu `okazjeZSceny`).
   okazjeZeScenyAtaku(aktor, cele, { koszt, okazyjny });
@@ -986,6 +989,8 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
   if (bron.rzut) efekty.rzut = bron.rzut;
   // Kietlicz: dodatkowe bijaki za Przebicia (rules/skrypty.mjs → obrazeniaKietlicza).
   if (item?.system?.skrypt === "kietlicz") efekty.kietlicz = item.name;
+  // Kopia: po trafieniu przycisk rzutu na złamanie; Kopiejnik (Elear) łamie ją tylko przy 1 i 2 (czat/karty.mjs → kopiaZKarty).
+  if (item?.system?.skrypt === "kopia") efekty.kopia = { nazwa: item.name, prog: skryptPostaci(aktor, "kopiejnik") ? PROG_KOPIEJNIKA : PROG_KOPII };
   // Na Przestrzał, Na Wylot: role celów na linii strzału i ich obrażenia (karty.mjs → wynikCelu, rules/linia.mjs).
   // Po nogach: Oznaczenie celu z listy Celowania atakującego.
   const wierszeLinii = [];
@@ -1238,8 +1243,16 @@ export function migawkaObrony(aktor, reakcja, niesasiedni = false, atak = true, 
     // Ataki Okazyjne innych na atakującego (Kontratak, Trening Towarzysza): skrypty obrońcy i właścicieli towarzysza.
     ...okazjeMigawki(aktor),
     // Wcześniejsze trafienia od tego atakującego i poziom Krwawienia (Krwawe Rany, W Punkt, Rozerwanie).
-    ...trafieniaMigawki(aktor, atakujacy)
+    ...trafieniaMigawki(aktor, atakujacy),
+    // Litania Wypalonej Ziemi (skrypt efektu na obrońcy): Zatrucie za każde otrzymane Obrażenie Fizyczne.
+    ...zatrucieMigawki(aktor)
   };
+}
+
+/** Skrypt `zatruciePoFizycznych` obrońcy (efekt Litanii): nazwa źródła w migawce, karta dolicza Zatrucie. */
+function zatrucieMigawki(aktor) {
+  const s = (aktor.system.skrypty ?? []).find(x => x.skrypt === "zatruciePoFizycznych");
+  return s ? { zatruciePoFizycznych: s.zrodlo } : {};
 }
 
 /** Przynęta: nazwa zdolności właściciela, który trafił Atakiem w tej turze (towarzysz atakuje jak z Pełnej Flanki); "" bez niej. */
@@ -1267,13 +1280,18 @@ export function trafieniaMigawki(aktor, atakujacy) {
  * Ataki Okazyjne po obronie (rules/skrypty.mjs → okazjeObroncy): Kontratak, Trening Towarzysza, Riposta, Odpowiedź
  * (Zasłona użyta w tej turze) i Karcenie (na towarzyszu działa Komenda Broń się właściciela, walka/towarzysze.mjs).
  */
+const PRZYGOTOWANIE_KONTRATAKU = { po: "przygotowanie", okres: "wlasnaTura" };
 function okazjeMigawki(aktor) {
   const wlasciciele = aktor.type === "bestia" && game.actors
     ? wlascicieleTowarzysza(uuidSwiata(aktorSwiata(aktor, game.actors)), game.actors.contents) : [];
   const zaslona = (aktor.system.zaslona?.ile ?? 0) > 0 || !!aktor.system.zaslona?.przeciw;
   const bronSie = wlasciciele.filter(w => aktor.items.some(i => i.type === "efekt" && i.system.aktywna !== false
     && i.system.klucz === `komenda:${w.uuid}:obrona`)).map(w => w.uuid);
-  const okazje = okazjeObroncy(aktor.system.skrypty ?? [], wlasciciele.map(w => w.system?.skrypty ?? []),
+  // Kontratak (Mistrz Stada) działa po Przygotowaniu właściciela skryptu w jego ostatniej turze (do początku następnej);
+  // poza walką bez sprawdzania.
+  const skryptyGotowe = a => (a.system?.skrypty ?? []).filter(x => x.skrypt !== "kontratak" || !a.pamiec
+    || a.warunekZdarzen()(PRZYGOTOWANIE_KONTRATAKU));
+  const okazje = okazjeObroncy(skryptyGotowe(aktor), wlasciciele.map(skryptyGotowe),
     { obronca: aktor.uuid, wlasciciele: wlasciciele.map(w => w.uuid), zaslona, bronSie });
   return okazje.length ? { okazje } : {};
 }
@@ -1283,16 +1301,26 @@ function okazjeMigawki(aktor) {
  * Wojny i Przygotowany Atak właściciela atakującego towarzysza (Przygotowanie w tej turze). Finta potrzebuje Celowania
  * sprzed ataku na każdym celu: pole celu `celowaniePrzed`.
  */
-function okazjeAtaku(aktor, cele, { koszt, okazyjny }) {
+function okazjeAtaku(aktor, cele, { koszt, okazyjny, zdolnosc = null }) {
   const wlasciciele = aktor.type === "bestia" && game.actors
     ? wlascicieleTowarzysza(uuidSwiata(aktorSwiata(aktor, game.actors)), game.actors.contents)
       .filter(wl => (wl.system?.skrypty ?? []).some(x => x.skrypt === "przygotowanyAtak"))
       .map(wl => ({ uuid: wl.uuid, skrypty: wl.system.skrypty, przygotowanie: wl.licznikZdarzen()("przygotowanie", "tura") > 0 }))
     : [];
-  const okazje = okazjeAtakujacego(aktor.system.skrypty ?? [], { aktor: aktor.uuid, akcjaAtaku: koszt === "akcja" && !okazyjny, wlasciciele });
+  const skrypty = aktor.system.skrypty ?? [];
+  // Przygotowane Natarcie (Pan Kotów): Natarcie także po chybieniu, gdy postać użyła w tej turze Przygotowania.
+  const przygotowanie = skrypty.some(x => x.skrypt === "przygotowaneNatarcie") && aktor.licznikZdarzen()("przygotowanie", "tura") > 0;
+  const okazje = okazjeAtakujacego(skrypty, { aktor: aktor.uuid, akcjaAtaku: koszt === "akcja" && !okazyjny, wlasciciele,
+    skryptZdolnosci: zdolnosc?.skrypt ?? "", przygotowanie });
   // Celowanie sprzed ataku na każdym celu: Finta, a po trafieniu zdarzenie „trafienie:celowanie3” (walka/pamiec.mjs →
   // poTrafieniu; Płynne ładowanie, Atak i Obrona).
-  for (const c of cele) c.celowaniePrzed = znajdzWpis(aktor.system.walka?.cele ?? [], c)?.poziom ?? 0;
+  for (const c of cele) {
+    c.celowaniePrzed = znajdzWpis(aktor.system.walka?.cele ?? [], c)?.poziom ?? 0;
+    // Trzecie Oko (Strzyga): bez Celowania na celu przycisk testu Hartu na karcie ataku (czat/karty.mjs → trzecieOkoZKarty).
+    const oko = c.celowaniePrzed > 0 || !c.aktor ? null
+      : (fromUuidSync(c.aktor, { strict: false })?.system?.skrypty ?? []).find(x => x.skrypt === "trzecieOko");
+    if (oko) c.trzecieOko = oko.zrodlo || oko.nazwa || "";
+  }
   return okazje;
 }
 
@@ -1312,6 +1340,7 @@ function okazjeZeScenyAtaku(aktor, cele, { koszt, okazyjny }) {
   const strona = doc => stronaNastawienia(doc?.disposition);
   const sojusz = (a, b) => !!a && !!b && strona(a) !== 0 && strona(a) === strona(b);
   const celeDoc = cele.map(c => (c.token ? fromUuidSync(c.token, { strict: false }) : null));
+  const siatka = siatkaSceny();
   // Efekty Okrzyków na atakującym: uuid postaci, która rzuciła Okrzyk (Karniak).
   const okrzykiNaAtakujacym = new Set(aktor.items.filter(i => i.type === "efekt").map(i => String(i.system.klucz ?? "").split("#")[0])
     .filter(k => k.includes(".Item.") && fromUuidSync(k, { strict: false })?.type === "okrzyk").map(k => k.replace(/\.Item\.[^.]+$/, "")));
@@ -1337,7 +1366,10 @@ function okazjeZeScenyAtaku(aktor, cele, { koszt, okazyjny }) {
       metryDoAtakujacego: moj ? polozenieWobecCelu(a, { token: moj.document.uuid }, { wrecz: false })?.metry ?? null : null,
       sojusznikAtakujacego: sojusz(t.document, moj?.document),
       sojusznicyCelow: celeDoc.map(d => sojusz(t.document, d)),
-      okrzykNaAtakujacym: okrzykiNaAtakujacym.has(a.uuid)
+      okrzykNaAtakujacym: okrzykiNaAtakujacym.has(a.uuid),
+      // Okazja (Rzezimieszek): postać stoi z atakującym we flance wobec celu (null bez żetonów na tej scenie).
+      flankaZAtakujacym: celeDoc.map(d => (siatka && moj && d?.object && d.parent === canvas.scene
+        ? !!flanka(prostokat(moj.document, siatka), prostokat(d, siatka), [prostokat(t.document, siatka)], siatka).rodzaj : null))
     });
   }
   okazjeZeSceny(postacie, { akcjaAtaku: koszt === "akcja" && !okazyjny, ileCelow: cele.length })

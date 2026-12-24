@@ -50,6 +50,19 @@ czasowy:
       - poziomAtrybutu: fizyczneLiczby
         wartosc: 1
         rosnie: true
+  # Poziom 9 – Powrót do zdrowia: 1 punkt życia za każde Przebicie testu Zamknięcia Formuły Welesa (liczba w polu „Ile razy”).
+  - odPoziomu: 9
+    nazwa: Powrót do zdrowia
+    obrazenia:
+      # Zwykłe leczenie: zasada nie mówi, że to Wyleczone Magią (docs/DO-DECYZJI.md, „Liczenie: wynik ataku”).
+      - typ: leczenieZwykle
+        wartosc: 1
+        rosnie: true
+# Skrypty zdolności (odPoziomu: poziom zdolności).
+skrypty:
+  # Poziom 9 – Powrót do zdrowia: Zamknięcie Formuły Welesa daje kartę „Nałóż” z leczeniem za Przebicia.
+  - skrypt: powrotDoZdrowia
+    odPoziomu: 9
 # Przedmioty z kompendium dodawane raz, gdy postać osiągnie poziom.
 przedmioty:
   # Poziom 1 – Magia Przemiany: Intencja Przemiana i Formuła Welesa z kompendium Arkana.
@@ -124,7 +137,7 @@ Możesz przemienić się w bestie o 2 poziomy wyższe, niż wskazuje twój Intel
 
 Gdy Zamykasz formułę Welesa, za każde przebicie w teście inkantacji odzyskujesz 1 punkt życia.
 
-*W Foundry: system tego nie liczy. Po Zamknięciu policz przebicia z karty testu w czacie i odejmij tyle obrażeń na karcie postaci.*
+*W Foundry: po udanym Zamknięciu Formuły Welesa z Przebiciami czat pokazuje kartę z przyciskiem „Nałóż” i liczbą Przebić w polu „Ile razy”. Kliknij „Nałóż”: system wyleczy ci tyle punktów życia.*
 
 ## Poziom 10 – Intuicyjna Przemiana
 

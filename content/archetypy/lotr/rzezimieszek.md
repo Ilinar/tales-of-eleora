@@ -36,6 +36,9 @@ efekty:
     odPoziomu: 1
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 3 – Okazja: sojusznik, z którym flankujesz przeciwnika, trafia go, a karta ataku ma przycisk twojego Ataku Okazyjnego.
+  - skrypt: okazjaFlanki
+    odPoziomu: 3
   # Poziom 5 – Znienacka: ruch zakończony na Pełnej Flance daje kartę z Atakiem Okazyjnym.
   - skrypt: znienacka
     odPoziomu: 5
@@ -68,7 +71,7 @@ Zawsze gdy Przemykasz przez pole zajmowane przez sojusznika, zarówno ty, jak i 
 
 Jeśli przeciwnik w twoim zasięgu został trafiony przez postać tworzącą z tobą flankę, możesz wykonać przeciw niemu Atak Okazyjny.
 
-*W Foundry: system tego nie sprawdza. Atak Okazyjny wykonaj przyciskiem „Atak Okazyjny” na liście reakcji.*
+*W Foundry: gdy sojusznik trafi przeciwnika, a według mapy twój żeton stoi z jego żetonem we flance wobec tego przeciwnika, karta ataku ma przycisk twojego Ataku Okazyjnego na trafionego. Bez żetonów na mapie użyj przycisku „Atak Okazyjny” na liście reakcji.*
 
 ## Poziom 4 – Czmychnięcie
 

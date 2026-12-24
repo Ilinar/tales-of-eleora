@@ -45,6 +45,7 @@ efekty:
   # Poziom 8 – Tu jestem: darmowy Ruch po każdych dwóch Okrzykach.
   - darmowe: inne
     opis: Ruch po każdych dwóch użytych Okrzykach. Przesuń żeton sam.
+    gdy: dwaOkrzykiWTurze
     odPoziomu: 8
   # Poziom 9 – Tu cię mam: pierwszy w turze Atak Okazyjny na przeciwnika pod co najmniej 3 różnymi Okrzykami jest darmowy.
   - darmowe: atakOkazyjny
@@ -55,6 +56,9 @@ skrypty:
   # Poziom 3 – Karniak: chybiony atak przeciwnika z efektem twojego Okrzyku daje na karcie przycisk twojego Ataku Okazyjnego.
   - skrypt: karniak
     odPoziomu: 3
+  # Poziom 10 – Drwina: chybiony atak na ciebie daje na karcie ataku przycisk „Drwina” na atakującego.
+  - skrypt: drwina
+    odPoziomu: 10
   # Poziom 9 – Tu cię mam: okno Ataku Okazyjnego pisze, ile różnych Okrzyków działa na cel.
   - skrypt: tuCieMam
     odPoziomu: 9
@@ -105,7 +109,7 @@ Po użyciu Przygotowania twoje Prowokacje są darmowe.
 
 Zawsze gdy użyjesz dwóch Okrzyków, możesz wykonać darmowy Ruch.
 
-*W Foundry: wśród darmowych działań jest przycisk „Tu jestem”, który pokazuje w czacie kartę zdolności i nie zużywa Akcji. Żeton przesuń sam. Czy użyłeś już dwóch Okrzyków, sprawdzasz sam.*
+*W Foundry: wśród darmowych działań jest przycisk „Tu jestem”, który pokazuje w czacie kartę zdolności i nie zużywa Akcji. Żeton przesuń sam. W walce przycisk jest podświetlony po drugim Okrzyku w tej turze, aż go użyjesz, a potem znowu po następnym Okrzyku; bez tego użycie tylko ostrzega.*
 
 ## Poziom 9 – Tu cię mam
 
@@ -117,4 +121,4 @@ Jeśli przeciwnik jest pod wpływem co najmniej 3 różnych Okrzyków, pierwszy 
 
 Zawsze gdy Atak przeciwnika na ciebie się nie powiedzie, możesz wykonać na niego darmowy Okrzyk.
 
-*W Foundry: wśród darmowych działań jest przycisk „Drwina”. Wybierasz w nim Okrzyk, a rzut nie zużywa Akcji. Użyj go, gdy atak na ciebie chybi; system tego nie sprawdza.*
+*W Foundry: gdy atak na ciebie chybi, karta ataku ma przycisk „Drwina”: wskazuje atakującego jako cel i otwiera wybór Okrzyku, a rzut nie zużywa Akcji. Ten sam przycisk jest wśród darmowych działań.*

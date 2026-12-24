@@ -17,7 +17,7 @@ import { darmoweZWierszy, zachowujeKoncentracje } from "../rules/magia-zdolnosci
 import { poInkantacji } from "../rules/magia.mjs";
 import {
   wzmocnieniaWiary, trudnoscModlitwy, trudnoscDoksologii, trudnoscWywolania, ocenModlitwe, pasujeLitania, wezwaniaLitanii,
-  wypowiedzianeWezwania, trzymaKolejnosc, wezwaniaDoPonowienia, czyWezwanie
+  wypowiedzianeWezwania, trzymaKolejnosc, wezwaniaDoPonowienia, czyWezwanie, razyNalozeniaDloni
 } from "../rules/wiara.mjs";
 import { normalizuj } from "../rules/arkana.mjs";
 import { archetypyPostaci } from "../postac/rozwoj.mjs";
@@ -248,6 +248,29 @@ export async function wywolanie(aktor, { szybki = false, koszt = "akcja" } = {})
     // Wezwania w podstawowej formie zastąpiłyby same mocniejsze efekty z Litanii, więc decyduje gracz.
     { samo: false });
   if (krokiLitanii(aktor).length) await koniecZaklecia(aktor);
+  return r.wynik;
+}
+
+/**
+ * Nałożenie Dłoni (Kapelan, skrypt zdolności `nalozenieDloni`): akcja Inkantacji z testem Magii. Odejmuje Koncentrację
+ * jak każda Inkantacja i podtrzymuje trwającą Litanię jak Wezwanie (bez Litanii okno ostrzega, ale rzut działa). Udany
+ * test daje kartę „Nałóż” z leczeniem zdolności, „Ile razy” = sukcesy podzielone przez NALOZENIE_DLONI_CO_ILE (w dół).
+ * @param {Actor} aktor
+ * @param {Item} item  zdolność Nałożenie Dłoni (efekt czasowy z leczeniem)
+ * @param {{szybki?: boolean, koszt?: string}} [o]
+ */
+export async function nalozenieDloni(aktor, item, { szybki = false, koszt = "akcja" } = {}) {
+  const trwa = aktor.system.magia?.inkantacja?.forma === "wiara";
+  const r = await inkantacjaWiary(aktor, {
+    item, tytul: item.name, podtytul: L("EL.Wiara.nalozenieDloniPodtytul"), szybki, koszt, trudnosc: 0,
+    uwagi: [trwa ? "" : L("EL.Wiara.nalozenieDloniBezLitanii")],
+    kontekst: { forma: "wiara", nazwa: item.name, grupy: ["nalozenieDloni"], rodzajZaklecia: "" }
+  });
+  if (!r) return null;
+  if (trwa) await aktor.update({ "system.magia.inkantacja.wTurze": true });
+  const razy = razyNalozeniaDloni(r.sukcesy);
+  await kartaWiary(aktor, F("EL.Wiara.kartaNalozeniaDloni", { nazwa: aktor.name, zdolnosc: item.name, sukcesy: r.sukcesy, ile: razy }),
+    [daneNakladania(aktor, item, { razy })], { samo: false });
   return r.wynik;
 }
 

@@ -25,6 +25,9 @@ skrypty:
   # Poziom 4 – Osłanianie: po Zasłonie przycisk „Nałóż” z efektem tego poziomu.
   - skrypt: poZaslonie
     odPoziomu: 4
+  # Poziom 2 – Kopiejnik: kopia łamie się tylko przy 1 i 2 na k6 (przycisk rzutu na karcie ataku kopią).
+  - skrypt: kopiejnik
+    odPoziomu: 2
 # Efekty zdolności (odPoziomu: poziom zdolności).
 efekty:
   # Poziom 10 – Ciężka Kawaleria: zasięg broni kawaleryjskiej +1 m, gdy dosiadasz Wierzchowca (przełącznik przy zdolności).
@@ -59,7 +62,7 @@ Gdy wykonujesz Sterowanie, możesz położyć znaczniki Celowania na wybranym wr
 
 Szansa na złamanie kopii spada – od tego momentu po ataku kopią rzuć kostką – tylko wyniki 1 i 2 powodują złamanie kopii.
 
-*W Foundry: system nie sprawdza, czy kopia się złamała. Po ataku kopią rzuć k6 sam: kopia łamie się tylko przy 1 albo 2. Złamaną kopię usuń z ekwipunku.*
+*W Foundry: po trafieniu kopią karta ataku ma przycisk rzutu k6; od tego poziomu kopia łamie się tylko przy 1 albo 2. Złamaną kopię usuń z ekwipunku.*
 
 ## Poziom 3 – Taranowanie
 

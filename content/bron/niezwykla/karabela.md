@@ -10,8 +10,11 @@ typObrazen: "fizyczne"
 rodzaje: ["sieczna", "szermiercza"]
 zasieg: "1"
 reakcje: "Precyzja: W ramach tej reakcji możesz przygotować zabójczy atak. Wybierz przeciwnika – następny atak, prócz bonusu z Celowania, będzie penetrował 1 punkt Pancerza."
+efekty:
+  - statystyka: splendor
+    wartosc: 1
 ---
 - Karabela jest szablą ze wszystkimi jej zasadami.
 - Mając przy sobie Karabelę, otrzymujesz 1 punkt Splendoru.
 
-*W Foundry: Karabela liczy się jak Szabla. Broń nie ma pola Splendoru, więc punkt Splendoru dopisz na karcie postaci sam, dopóki masz Karabelę.*
+*W Foundry: Karabela liczy się jak Szabla. Punkt Splendoru liczy się sam, dopóki Karabela jest w Ekwipunku.*

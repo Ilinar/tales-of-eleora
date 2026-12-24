@@ -1034,6 +1034,26 @@ export const WARUNKI_GDY = {
   brudneSztuczkiWRundzie: { etykieta: "EL.Atut.gdy.brudneSztuczkiWRundzie", pamiec: { po: ["uzycie:brudne sztuczki", "uzycie:z bara!"], okres: "runda" } },
   pierwszyAtakPoAnalizie: { etykieta: "EL.Atut.gdy.pierwszyAtakPoAnalizie", pamiec: { po: "uzycie:analiza", okres: "tura", przed: ["atak"] } },
   czwartyOkrzyk: { etykieta: "EL.Atut.gdy.czwartyOkrzyk", pamiec: { po: "okrzyk", okres: "tura", ile: 3 } },
+  // Trofeum z Rysia użyte w tej walce mniej niż 3 razy (`max`: także wcale).
+  trofeumRysia: { etykieta: "EL.Atut.gdy.trofeumRysia", pamiec: { po: "uzycie:trofeum z rysia", okres: "walka", max: 3 } },
+  // Pozycja „darmowe” nie była jeszcze użyta w tej turze (`bez` z samym użyciem; Atak Żmii, Szybkie sterowanie).
+  razNaTure: { etykieta: "EL.Atut.gdy.razNaTure", pamiec: { bez: [], okres: "tura" } },
+  // Co najmniej dwa Okrzyki (Tu jestem) albo dwa Ataki (Mordercze Tempo) w tej turze.
+  dwaOkrzykiWTurze: { etykieta: "EL.Atut.gdy.dwaOkrzykiWTurze", pamiec: { po: "okrzyk", okres: "tura", min: 2 } },
+  dwaAtakiWTurze: { etykieta: "EL.Atut.gdy.dwaAtakiWTurze", pamiec: { po: "atak", okres: "tura", min: 2 } },
+  // Pchnięcie z listy reakcji w tej turze: do następnego Ataku (zwykłe Pchnięcie) albo do końca tury (Długie Pchnięcie).
+  poPchnieciu: { etykieta: "EL.Atut.gdy.poPchnieciu", pamiec: { po: "uzycie:pchnięcie", okres: "tura", przed: ["atak"] } },
+  pchniecieWTurze: { etykieta: "EL.Atut.gdy.pchniecieWTurze", pamiec: { po: "uzycie:pchnięcie", okres: "tura" } },
+  // Zasłona w tej turze, jeszcze bez Ataku po niej (Kolczasta Ściana: następny atak jak po Pchnięciu).
+  poZaslonieDoAtaku: { etykieta: "EL.Atut.gdy.poZaslonieDoAtaku", pamiec: { po: "zaslona", okres: "tura", przed: ["atak"] } },
+  // Trzy Ataki w tej turze (Ślizg).
+  trzyAtakiWTurze: { etykieta: "EL.Atut.gdy.trzyAtakiWTurze", pamiec: { po: "atak", okres: "tura", min: 3 } },
+  // Co najmniej dwa znaczniki Celowania położone w tej turze (documents/actor.mjs → celuj; Magiczne Celowanie).
+  // Świetlisty Znak z listy akcji w tej turze, jeszcze bez Inkantacji po nim (Biali Magowie: +3 kości do następnej).
+  poSwietlistymZnaku: { etykieta: "EL.Atut.gdy.poSwietlistymZnaku", pamiec: { po: "uzycie:świetlisty znak", okres: "tura", przed: ["inkantacja"] } },
+  dwaZnacznikiCelowania: { etykieta: "EL.Atut.gdy.dwaZnacznikiCelowania", pamiec: { po: "znacznikCelowania", okres: "tura", min: 2 } },
+  // Przygotowanie w ostatniej turze postaci, do początku następnej (Szermiercze Skupienie).
+  przygotowanieDoNastepnejTury: { etykieta: "EL.Atut.gdy.przygotowanieDoNastepnejTury", pamiec: { po: "przygotowanie", okres: "wlasnaTura" } },
   // Przeciwnik stracił przytomność od ataku postaci w tej walce (zdarzenie „nokaut”, walka/pamiec.mjs → poTrafieniu). Przy
   // „ulga” działa raz po każdym takim nokaucie: do następnego tańszego działania (Napad, Odruch). `pytaj`: ulga z tym
   // warunkiem jest tylko wtedy, gdy warunek jest spełniony, a wtedy działanie pyta o koszt z nią zaznaczoną (zasada daje
@@ -1091,6 +1111,10 @@ export const WARUNKI_GDY = {
   // z Dzika 3 m) to Szarża, co najmniej 4 m to rozpęd Rogów. System nie sprawdza linii prostej ani tego, czy cel stoi obok.
   poSzarzy: { etykieta: "EL.Atut.gdy.poSzarzy", postac: true },
   przebyteCzteryMetry: { etykieta: "EL.Atut.gdy.przebyteCzteryMetry", postac: true },
+  // Tura bez akcji Ruchu i bez przesunięcia żetonu (Żółwie Tępo; tylko lista akcji, walka/zdarzenia-akcji.mjs → warunkiZMetrow).
+  bezRuchuWTurze: { etykieta: "EL.Atut.gdy.bezRuchuWTurze", postac: true },
+  // Akcja Ruchu albo przesunięty żeton w tej turze (Bieg Medyka; tylko lista akcji).
+  ruchWTurze: { etykieta: "EL.Atut.gdy.ruchWTurze", postac: true },
   // Postać skończyła swoją ostatnią turę bez przeciwnika na sąsiednim polu (zapis MG na końcu tury, walka/polozenie-tury.mjs;
   // Szkoła Łasicy). Trwa do początku jej następnej tury.
   koniecTuryBezPrzeciwnika: { etykieta: "EL.Atut.gdy.koniecTuryBezPrzeciwnika", postac: true },
@@ -1101,6 +1125,8 @@ export const WARUNKI_GDY = {
   wskazanyZaskoczonyLubBezReakcji: { etykieta: "EL.Atut.gdy.wskazanyZaskoczonyLubBezReakcji", postac: true },
   // Zatrucie postaci sięga maksimum (walka/testy.mjs → wierszeTestu, rules/rany.mjs → pelneZatrucie; Gawędziarz).
   pelneZatrucie: { etykieta: "EL.Atut.gdy.pelneZatrucie", postac: true },
+  // Premia nie jest teraz u innej postaci (Analiza Bitewna; flaga `oddanePremie`, walka/efekty-czasowe.mjs → zapiszOddanie).
+  premiaNieOddana: { etykieta: "EL.Atut.gdy.premiaNieOddana", postac: true },
   // Trafienie przeciwnika z co najmniej 3 Celowania sprzed ataku w tej turze (zdarzenie „trafienie:celowanie3”, walka/pamiec.mjs;
   // Płynne ładowanie, Atak i Obrona). Pozycja „darmowa” zużywa warunek: raz po każdym takim trafieniu.
   poTrafieniuZCelowaniem: { etykieta: "EL.Atut.gdy.poTrafieniuZCelowaniem", pamiec: { po: "trafienie:celowanie3", okres: "tura" } },
@@ -1215,6 +1241,7 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * - `nalozPoZranieniu`: efekt nakładany cechy (pole `czasowy`) na karcie każdego ataku postaci, przycisk „Nałóż” na
  *   trafionego, gdy trafienie zadało co najmniej 1 Obrażenie Fizyczne (Trucizna Kikimory);
  * - `nalozPoTrafieniuPreparatem`: to samo przy rzucie preparatem, który trafił cel (Bezpośrednie Trafienie);
+ * - `nalozNaOznaczonym`: to samo, gdy trafiony jest Oznaczony przez atakującego (Wybicie z rytmu);
  * - `rozpruwanie`: po drugim trafieniu tego samego przeciwnika w jednej turze przeciwnik dostaje Krwawienie
  *   (poziom 1 na 3 tury); liczą się obrażenia zadane z karty ataku (walka/pamiec.mjs);
  * - `tysiacCiec`: atak z akcji tego atutu: +Intuicja do puli, obrażenia broni 0, +1 obrażenie za każde wcześniejsze
@@ -1289,6 +1316,15 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * - `szansa`: sojusznik postaci trafia przeciwnika, a karta ataku ma przy trafionym przycisk jej Ataku Okazyjnego (Wichrzyciel);
  * - `karniak`: przeciwnik z efektem Okrzyku postaci chybia, a karta ataku ma przycisk jej Ataku Okazyjnego na niego
  *   (Prowokator);
+ * - `okazjaFlanki`: sojusznik, z którym postać flankuje cel (mapa), trafia go, a karta ma przycisk jej Ataku Okazyjnego
+ *   (Rzezimieszek);
+ * - przyciski pozycji z listy akcji (rules/skrypty.mjs → POZYCJE_Z_KARTY): `zabieWycofanie` (Oplucie po Żabim Skoku),
+ *   `wyzwanie` i `natarcie` (po trafieniu, na trafionego), `przygotowaneNatarcie` (Natarcie po Przygotowaniu także
+ *   przy chybieniu), `drwina` (chybiony atak na postać), `okazjaTresera` (chybiony atak na towarzysza z Komendą Broń się);
+ * - skrypty efektu nałożonego (`czasowy.skrypty`): `okazjaPoChybieniu` (darmowy Atak Okazyjny obrońcy na atakującego,
+ *   który go chybił), `chybienieProwokuje` (chybienie postaci daje Atak Okazyjny przeciwnikowi), `podpaleniePrzyPudle`
+ *   (chybiony atak postaci daje przycisk Podpalenia), `zatruciePoFizycznych` (postać dostaje punkt Zatrucia za każde
+ *   Obrażenie Fizyczne z karty ataku);
  * - `kietlicz` (broń): każde Przebicie celu to dodatkowy bijak za 2 obrażenia (najwyżej 3), osobna pozycja bez Pancerza;
  * - `dobijajacyStrzal`: trafienie przeciwnika do 10 m od postaci z przeładowaną bronią, przez kogoś innego, daje przycisk
  *   jej Ataku Okazyjnego na trafionego (Zwiadowca). Te trzy szukają postaci na żetonach bieżącej sceny.
@@ -1404,6 +1440,7 @@ export const SKRYPTY_ATUTOW = {
   poChybieniu: { etykieta: "EL.Atut.skrypty.poChybieniu" },
   nalozPoZranieniu: { etykieta: "EL.Atut.skrypty.nalozPoZranieniu" },
   nalozPoTrafieniuPreparatem: { etykieta: "EL.Atut.skrypty.nalozPoTrafieniuPreparatem" },
+  nalozNaOznaczonym: { etykieta: "EL.Atut.skrypty.nalozNaOznaczonym" },
   rozpruwanie: { etykieta: "EL.Atut.skrypty.rozpruwanie" },
   tysiacCiec: { etykieta: "EL.Atut.skrypty.tysiacCiec" },
   przytlaczajacaSila: { etykieta: "EL.Atut.skrypty.przytlaczajacaSila" },
@@ -1453,6 +1490,31 @@ export const SKRYPTY_ATUTOW = {
   dobijajacyStrzal: { etykieta: "EL.Atut.skrypty.dobijajacyStrzal" },
   szansa: { etykieta: "EL.Atut.skrypty.szansa" },
   karniak: { etykieta: "EL.Atut.skrypty.karniak" },
+  // Przyciski pozycji listy akcji z karty ataku (rules/skrypty.mjs → POZYCJE_Z_KARTY, atakiOkazyjne).
+  zabieWycofanie: { etykieta: "EL.Atut.skrypty.zabieWycofanie" },
+  wyzwanie: { etykieta: "EL.Atut.skrypty.wyzwanie" },
+  drwina: { etykieta: "EL.Atut.skrypty.drwina" },
+  natarcie: { etykieta: "EL.Atut.skrypty.natarcie" },
+  przygotowaneNatarcie: { etykieta: "EL.Atut.skrypty.przygotowaneNatarcie" },
+  okazjaTresera: { etykieta: "EL.Atut.skrypty.okazjaTresera" },
+  okazjaFlanki: { etykieta: "EL.Atut.skrypty.okazjaFlanki" },
+  // Skrypty efektu nałożonego (pole `czasowy.skrypty`, Litanie): działają u postaci, dopóki trwa efekt.
+  okazjaPoChybieniu: { etykieta: "EL.Atut.skrypty.okazjaPoChybieniu" },
+  chybienieProwokuje: { etykieta: "EL.Atut.skrypty.chybienieProwokuje" },
+  podpaleniePrzyPudle: { etykieta: "EL.Atut.skrypty.podpaleniePrzyPudle" },
+  zatruciePoFizycznych: { etykieta: "EL.Atut.skrypty.zatruciePoFizycznych" },
+  // Trzecie Oko (Strzyga): atakujący bez Celowania na tej postaci dostaje na karcie ataku przycisk testu Hartu (Trudność 2),
+  // a po porażce traci Akcję (walka/atak.mjs → okazjeAtaku, czat/karty.mjs → trzecieOkoZKarty).
+  trzecieOko: { etykieta: "EL.Atut.skrypty.trzecieOko" },
+  // Kopia (skrypt broni) i Kopiejnik (Elear): po trafieniu kopią przycisk rzutu k6 na złamanie, próg 3 albo 2
+  // (rules/skrypty.mjs → PROG_KOPII, czat/karty.mjs → kopiaZKarty).
+  kopia: { etykieta: "EL.Atut.skrypty.kopia" },
+  kopiejnik: { etykieta: "EL.Atut.skrypty.kopiejnik" },
+  // Powrót do zdrowia (Brązowi Magowie): Zamknięcie Formuły Welesa daje kartę „Nałóż” z leczeniem razy Przebicia (walka/arkana.mjs).
+  powrotDoZdrowia: { etykieta: "EL.Atut.skrypty.powrotDoZdrowia" },
+  // Nałożenie Dłoni (Kapelan): pozycja listy robi test Magii jako Inkantację Wiary (Koncentracja, podtrzymanie Litanii)
+  // i kartę „Nałóż” z leczeniem razy sukcesy / 3 (walka/wiara.mjs → nalozenieDloni).
+  nalozenieDloni: { etykieta: "EL.Atut.skrypty.nalozenieDloni" },
   kietlicz: { etykieta: "EL.Atut.skrypty.kietlicz" },
   ciosWPlecy: { etykieta: "EL.Atut.skrypty.ciosWPlecy" },
   przyczajonaCzapla: { etykieta: "EL.Atut.skrypty.przyczajonaCzapla" },
@@ -1575,6 +1637,8 @@ export const SKRYPTY_ATUTOW = {
   blyskawiczneCiosy: { etykieta: "EL.Atut.skrypty.blyskawiczneCiosy", przygotowanie: { zdarzenie: "atak", okres: "runda", nr: 2 } },
   przygotowanieDoStrzalu: { etykieta: "EL.Atut.skrypty.przygotowanieDoStrzalu", przygotowanie: { zdarzenie: "przeladowanie", okres: "tura", nr: 2 } },
   chwilaNamyslu: { etykieta: "EL.Atut.skrypty.chwilaNamyslu", przygotowanie: { zdarzenie: "uzycie:sterowanie" } },
+  // Nieustające Omamy (Szarzy Magowie): po Inkantacji słowa Podtrzymanie (walka/zdarzenia-magii.mjs → zapiszInkantacje).
+  nieustajaceOmamy: { etykieta: "EL.Atut.skrypty.nieustajaceOmamy", przygotowanie: { zdarzenie: "podtrzymanie" } },
   // Gotowość! (Psubrat): po akcji Kleszcze ty i towarzysz trafiliście tego samego przeciwnika (walka/pamiec.mjs).
   gotowosc: { etykieta: "EL.Atut.skrypty.gotowosc", przygotowanie: { zdarzenie: "kleszczeTrafione", okres: "tura", nr: 1, jesli: "uzycie:kleszcze" } },
   // Trafienia zapisane w pamięci trafionego (walka/pamiec.mjs, migawka obrony): skutek na karcie ataku albo w czacie.
@@ -1663,6 +1727,9 @@ export const SKRYPTY_ATUTOW = {
   // Krwawe Gusła (Szeptun): karta Guseł ma też przycisk „Nałóż” z efektem nakładanym tej zdolności (obrażenia od
   // Krwawienia celu, walka/zdolnosci.mjs).
   krwaweGusla: { etykieta: "EL.Atut.skrypty.krwaweGusla" },
+  // Zaczepienie w Znaku (Biali Magowie): „Nałóż” zaklęcia z Alokacją Na Siebie na postać bez Świetlistego Znaku rzucającego
+  // daje wiadomość (walka/efekty-czasowe.mjs → ostrzezenieZaczepienia).
+  zaczepienieWZnaku: { etykieta: "EL.Atut.skrypty.zaczepienieWZnaku" },
   // Święty Ferwor (Paladyn): po drugim Wezwaniu w turze czat ma przycisk Ataku Okazyjnego.
   swietyFerwor: { etykieta: "EL.Atut.skrypty.swietyFerwor", pamiec: true },
   // Siła Pływu (Błękitne Czarodziejki): cel trafiony drugą Projekcją w turze dostaje kartę z „Nałóż: Powalenie”.

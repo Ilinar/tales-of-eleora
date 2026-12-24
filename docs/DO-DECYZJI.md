@@ -1437,6 +1437,73 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   gracz odznacza „Zużyj”. Inna możliwość: nowy rodzaj znacznika, który zużywa się tylko przy Ataku. Zmiana: plik Litanii.
 - **Pognębienie: „zasięg twojej broni” to zasięg broni białej**, jak przy Wojskowym Przygotowaniu. Zmiana:
   `polozeniePoRuchu` w `module/walka/polozenie-ruchu.mjs`.
+- **Litania Świętego Ognia zadaje obrażenia Fizyczne nieuniknione**, jak samo Podpalenie, po jednym za każdy poziom
+  Podpalenia dotkniętego sprzed nałożenia. Strona nie podaje typu. Inna możliwość: Obrażenia od ognia z Pancerzem.
+  Zmiana: `czasowy.obrazenia` w pliku Litanii.
+- **Krwawe Gusła zadają tyle obrażeń Fizycznych nieuniknionych, ile poziomów Krwawienia ma cel (najwyżej 3)**, a czas
+  trwania Krwawienia się nie zmienia. Przycisk „Nałóż” dochodzi do karty każdych Guseł. Zmiana: `czasowy` poziomu 7
+  w `content/archetypy/guslarz/szeptun.md` i skrypt `krwaweGusla`.
+- **Rozszarpanie wilka i wilka alfy podnosi to Krwawienie celu, które ma najwięcej tur do końca** (z tych poniżej 3).
+  Cel z 3 poziomami dostaje 3 Obrażenia Fizyczne, z Pancerzem (strona nie pisze o nieuniknionych). Karta w czacie dalej
+  wymienia Krwawienie, nawet gdy nic się nie zmieniło. Zmiana: `podniesienieKrwawienia` w `module/rules/krwawienie.mjs`
+  i `czasowy` w plikach wilków.
+- **Rozerwanie (Mazari, droga Rak) bierze Siłę z puli atrybutu Mazari** i nie sprawdza „początku tury”; ostrzeżenie
+  o celu bez 2 poziomów Unieruchomienia pojawia się tylko przy celu wskazanym klawiszem T. Zmiana: `czasowy` poziomu 10
+  w `content/archetypy/alchemik/mazari.md`.
+- **Analiza Bitewna: każda premia oddana sojusznikowi odznacza pozycję u Medyka**, dopóki efekt jest u sojusznika.
+  Oddanie premii drugiemu sojusznikowi nie zdejmuje jej z pierwszego. Zmiana: `zapiszOddanie` w
+  `module/walka/efekty-czasowe.mjs` i warunek `premiaNieOddana`.
+- **Wybicie z rytmu sprawdza Oznaczenie w chwili kliknięcia** „Nałóż”, a „Ile razy” ma domyślnie 1. Zmiana: skrypt
+  `nalozNaOznaczonym` i `dodajNakladaniePoTrafieniu` w `module/walka/atak.mjs`.
+- **Widzę was: warunek to Zasłona w tej rundzie** (`zaslonaWRundzie`); użycie kończy warunek do następnej Zasłony.
+  Przycisk sam wskazuje przytomnych przeciwników obok. Zmiana: `gdy` w pliku Strzelca Wyborowego i
+  `wskazSasiednichPrzeciwnikow` w `module/walka/zdolnosci.mjs`.
+- **Trofeum z Rysia: mniej niż 3 użycia w tej walce.** Przycisk nie znika po trzecim, tylko przestaje być podświetlony
+  i ostrzega. System nie sprawdza, że użycie było na początku walki. Zmiana: `trofeumRysia` w `WARUNKI_GDY`.
+- **Zaczepienie w Znaku ostrzega tylko w Inkantacji z Alokacją „Na Siebie”**, gdy na celu nie ma efektu „Świetlisty
+  Znak” od tego maga. Nie blokuje. Zmiana: `zaczepienieBezZnaku` w `module/rules/efekty-rodzaje.mjs`.
+- **Oplatanie (Bezpieczny Splot, Pomocne Przeczucie) to żeton postaci na tym samym polu co Towarzysz**, jak przy Wężowej
+  Flance. System tylko ostrzega. Zmiana: `ostrzezenieOplatania` w `module/walka/towarzysze.mjs`.
+- **Prowadzący do Celu: wszystkie znaczniki (1 i 1 za każde Wzmocnienie) trafiają naraz na jedną wybraną postać**,
+  najwyżej do limitu Celowania tej, która je kładzie. Inna możliwość: rozdzielić znaczniki na kilka postaci (każde
+  użycie przycisku po jednym). Zmiana: `rosnie` przy `darmowe: celowanie` w pliku modlitwy.
+- **Trzecie Oko (Strzyga).** Wybrano: przycisk testu Hartu o Trudności 2 na karcie ataku, gdy atakujący przed atakiem
+  nie miał Celowania na Strzydze; porażka odejmuje Akcję. Przycisk nie znika po użyciu. Gdzie zmienić: `okazjeAtaku`
+  w `module/walka/atak.mjs`, `trzecieOkoZKarty` w `module/czat/karty.mjs`.
+
+## Liczenie: zapisane zdarzenia
+
+- **Warunek z pamięci walki tylko podświetla przycisk albo zaznacza pozycję; nie blokuje.** Przycisk bez spełnionego
+  warunku dalej działa, a system tylko ostrzega. Pozycja „darmowe” kończy swój warunek po użyciu (Szybowanie, Tu jestem,
+  Szermiercze Skupienie, Ślizg), więc drugie użycie po tym samym zdarzeniu ostrzega. Zmiana: `warunekPozycjiListy`
+  w `module/walka/zdarzenia-akcji.mjs`.
+- **Ramka reakcji z opisu dostaje warunek przez efekt `reakcja` o tej samej nazwie z polem `gdy`**, bez drugiego
+  przycisku (Grad Ciosów, Mordercze Tempo). Inna możliwość: nowe pole w nagłówku z listą ramek i warunków. Zmiana:
+  `zdolnosciPostaci` w `module/rules/zdolnosci.mjs`.
+- **Kontratak (Mistrz Stada) działa po Przygotowaniu w ostatniej turze Mistrza, do początku jego następnej tury.**
+  Poza walką przycisk jest zawsze. Inna możliwość: Przygotowanie w tej samej rundzie (`przygotowanieWRundzie`). Zmiana:
+  `PRZYGOTOWANIE_KONTRATAKU` w `module/walka/atak.mjs`.
+- **Mordercze Tempo liczy każdy Atak w turze, także Atak Okazyjny**, bo pamięć walki nie odróżnia akcji Ataku. Zmiana:
+  `dwaAtakiWTurze` w `WARUNKI_GDY`.
+- **Tu jestem: przycisk po każdych dwóch Okrzykach w turze**; po użyciu wraca już po następnym Okrzyku, a nie po dwóch.
+  Zmiana: `dwaOkrzykiWTurze` w `WARUNKI_GDY`.
+- **Żółwie Tępo i Bieg Medyka: „akcja Ruchu” to przycisk Ruchu z listy albo przesunięty żeton w tej turze.** Zmiana:
+  `warunkiZMetrow` w `module/walka/zdarzenia-akcji.mjs`.
+- **Atak Żmii: system pilnuje tylko „raz na turę”**; Ataku z Zaskoczenia nie sprawdza. Zmiana: `razNaTure`.
+- **Szermiercze Skupienie: po Przygotowaniu do początku następnej tury, jedno podświetlenie na jedno Przygotowanie.**
+  Tego, czy przeciwnik prowokuje Atak Okazyjny, system nie sprawdza. Zmiana: `przygotowanieDoNastepnejTury`.
+- **Pchnięcie z atutów (Czekota: Wymach, Halabardnicze Pchnięcie) daje +1 m zasięgu do następnego Ataku w tej turze**,
+  Długie Pchnięcie i Droga Łańcucha do końca tury. Kto ma Halabardnicze i Długie Pchnięcie naraz, dostaje +2 m przy
+  pierwszym ataku (obie pozycje zaznaczone; jedną odznacz). Pchnięcie z samej broni (bez atutu) nic nie dodaje, jak dotąd.
+  Zmiana: `poPchnieciu`, `pchniecieWTurze` i pola `efekty` atutów.
+- **Kolczasta Ściana: każda Zasłona w tej turze, do następnego Ataku**; Pawęży i Włóczni system nie sprawdza. Zmiana:
+  `poZaslonieDoAtaku` i plik atutu.
+- **Magiczne Celowanie liczy znaczniki położone akcją albo darmowym Celowaniem w tej turze** (Rozpoznanie Gruntu z karty
+  ataku się nie liczy). Zmiana: `celuj` w `module/documents/actor.mjs` (zdarzenie `znacznikCelowania`).
+- **Świetlisty Znak: +3 kości zaznaczają się tylko przy Inkantacji w tej samej turze.** Strona mówi „następna akcja
+  Inkantacji” bez ograniczenia. Inna możliwość: do końca walki. Zmiana: `poSwietlistymZnaku` (`okres`).
+- **Nieustające Omamy: każda Inkantacja słowa Podtrzymanie liczy się jak Przygotowanie**, także bez trwających Iluzji.
+  Zmiana: `zapiszInkantacje` w `module/walka/zdarzenia-magii.mjs`.
 
 ## Liczenie: wynik ataku
 
@@ -1465,3 +1532,41 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Bezpośrednie Trafienie.** Wybrano: każde trafienie rzutem preparatu w przeciwnika (nie w miejsce) to trafienie
   w cel, w który się celowało; 1 obrażenie Obuchowe przez Odporność. Gdzie zmienić:
   `content/atuty/bezposrednie-trafienie.md`.
+- **Żabie Wycofanie (Mazari).** Wybrano: przycisk „Oplucie” pojawia się na karcie każdego ataku Żabim Skokiem
+  i celuje w cel tego ataku; system nie sprawdza, czy Mazari stoi obok. Gdzie zmienić: `okazjeAtakujacego` w
+  `module/rules/skrypty.mjs`.
+- **Wyzwanie (Oprawca) i Natarcie (Pan Kotów, poziom 5).** Wybrano: przycisk pozycji z listy akcji po trafieniu, z jej
+  kosztem z listy; Natarcie od poziomu 5 też, bo ma ten sam warunek. Gdzie zmienić: `atakiOkazyjne` i
+  `POZYCJE_Z_KARTY` w `module/rules/skrypty.mjs`.
+- **Przygotowane Natarcie.** Wybrano: Natarcie także po chybieniu, gdy postać użyła Przygotowania w tej turze (pamięć
+  walki). Gdzie zmienić: `okazjeAtaku` w `module/walka/atak.mjs`.
+- **Okazja (Rzezimieszek).** Wybrano: atakujący sojusznik (to samo nastawienie żetonu) flankuje cel razem z
+  Rzezimieszkiem według mapy; przycisk Ataku Okazyjnego po trafieniu. Bez mapy przycisku nie ma. Gdzie zmienić:
+  `okazjeZeSceny` w `module/rules/skrypty.mjs`.
+- **Okazja! (Treser).** Wybrano: warunek to aktywny na Towarzyszu efekt Komendy „Broń się”; przycisk „Okazja!” po
+  chybieniu ataku na Towarzysza. Gdzie zmienić: `okazjeObroncy` w `module/rules/skrypty.mjs`.
+- **Drwina (Prowokator).** Wybrano: przycisk pozycji „Drwina” po każdym chybieniu ataku na Prowokatora. Gdzie zmienić:
+  `okazjeObroncy` w `module/rules/skrypty.mjs`.
+- **Duszenie i Ugryzienie (Żmijołap).** Wybrano: dwie pozycje w jednym efekcie Komendy (pole `pozycja` przy obrażeniach);
+  Ugryzienie omija Pancerz (`nieuniknione`), Duszenie idzie przez Odporność. Gdzie zmienić:
+  `content/archetypy/wladca-bestii/zmijolap.md`.
+- **Litanie: „do końca rundy”** (Nieuniknionego Ognia, Walki z Olbrzymami, Nieudolnych, Wypalonej Ziemi). Wybrano jak
+  w innych Litaniach: do początku następnej tury Kapłana. Gdzie zmienić: `czasowy` w plikach Litanii.
+- **Litania Nieuniknionego Ognia.** Wybrano: 1 poziom Podpalenia przy każdym chybieniu dotkniętego; system nie sprawdza,
+  czy to atak Ognistym Mieczem. Gdzie zmienić: `stanyPrzyPudle` w `module/rules/skrypty.mjs`.
+- **Litania Nieudolnych.** Wybrano: przycisk Ataku Okazyjnego za Reakcję dla tego, kto go kliknie (zaznaczony żeton),
+  bo strona nie mówi, który przeciwnik. **Litania Walki z Olbrzymami**: darmowy Atak Okazyjny dotkniętego. Gdzie
+  zmienić: `atakiOkazyjne` w `module/rules/skrypty.mjs`.
+- **Litania Wypalonej Ziemi.** Wybrano: punkty Zatrucia równe Obrażeniom Fizycznym po Pancerzu z karty ataku,
+  zadawane przyciskiem „Zadaj” razem z obrażeniami. Obrażenia spoza karty ataku się nie liczą. Gdzie zmienić:
+  `zatrucieZaFizyczne` w `module/rules/skrypty.mjs`.
+- **Kopia i Kopiejnik.** Wybrano: rzut k6 przyciskiem po trafieniu; 1–3 łamie kopię (porażka kości), z Kopiejnikiem
+  1–2. Kopiejnik też tylko po trafieniu. System nie usuwa kopii, robi to gracz. Gdzie zmienić: `PROG_KOPII` i
+  `PROG_KOPIEJNIKA` w `module/rules/skrypty.mjs`.
+- **Powrót do zdrowia (Brązowi Magowie).** Wybrano: zwykłe leczenie (nie Wyleczone Magią, bo zasada tego nie mówi),
+  tylko na rzucającego, liczba to Przebicia testu Słowa Zamknięcia. Inna możliwość: `typ: leczenie` (Magiczne
+  Leczenie). Gdzie zmienić: `content/archetypy/mag/brazowi-magowie.md`, `kartaPowrotuDoZdrowia` w
+  `module/walka/arkana.mjs`.
+- **Nałożenie Dłoni (Kapelan).** Wybrano: test Magii o Trudności 0 jako Inkantacja Wiary (Koncentracja, Gesty,
+  Świętokradztwo przy porażce, podtrzymanie trwającej Litanii); bez Litanii okno ostrzega. Gdzie zmienić:
+  `nalozenieDloni` w `module/walka/wiara.mjs`, `NALOZENIE_DLONI_CO_ILE` w `module/rules/wiara.mjs`.

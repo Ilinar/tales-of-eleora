@@ -4,6 +4,10 @@ nazwa: Stalomiot
 archetyp: Strzelec
 # Efekty poziomów (odPoziomu) i nazwy sytuacji, które włącza przełącznik przy zdolności na karcie.
 efekty:
+  # Poziom 5 – Mordercze Tempo: ramka reakcji podświetlona po dwóch Atakach w tej turze (warunek dla ramki).
+  - reakcja: Mordercze Tempo
+    gdy: dwaAtakiWTurze
+    odPoziomu: 5
   # Poziom 6 – Taniec Stalomiota: 1 punkt Obrony za każdy ruch w twojej ostatniej turze.
   - statystyka: obrona
     wartosc: 1
@@ -61,7 +65,7 @@ Zawsze gdy trafiasz przeciwnika, którego już trafiłeś w tej rundzie, zadaj m
 **Mordercze Tempo** (reakcja)
 Jeśli wykonałeś dwie akcje Ataku w tej turze, w ramach reakcji możesz wykonać kolejną Akcję Ataku.
 
-*W Foundry: kliknij „Mordercze Tempo” na liście reakcji: otwiera okno ataku i zużywa Reakcję, a nie Akcję. To nie jest Atak Okazyjny, więc atuty działające przy Ataku Okazyjnym go nie wzmacniają. Czy wykonałeś już dwie akcje Ataku w tej turze, sprawdzasz sam.*
+*W Foundry: kliknij „Mordercze Tempo” na liście reakcji: otwiera okno ataku i zużywa Reakcję, a nie Akcję. To nie jest Atak Okazyjny, więc atuty działające przy Ataku Okazyjnym go nie wzmacniają. W walce przycisk jest podświetlony po dwóch Atakach w tej turze, a bez nich użycie tylko ostrzega. System liczy każdy Atak, także Atak Okazyjny.*
 
 ## Poziom 6 – Taniec Stalomiota
 

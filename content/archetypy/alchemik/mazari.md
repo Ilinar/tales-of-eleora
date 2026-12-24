@@ -116,6 +116,7 @@ efekty:
   - darmowe: zaslona
     nazwa: Żółwie Tępo
     opis: Gdy w tej turze nie wykonałeś akcji Ruchu.
+    gdy: bezRuchuWTurze
     droga: Żółw
     odPoziomu: 7
   # Poziom 4 – Nowy Tatuaż: Wytrzymałość +2 za każdy Tatuaż Mazari na karcie (droga i atuty „Tatuaż Mazari: …”).
@@ -166,6 +167,7 @@ efekty:
   - darmowe: inne
     nazwa: Szybowanie
     opis: Po dwóch atakach dystansowych w tej turze Podstawowy Ruch.
+    gdy: dwaAtakiDystansowe
     droga: Sokół
     odPoziomu: 3
   # Baran, poziom 3 – Barania Szarża: przy Szarży Brudne Sztuczki bez Reakcji (pozycja do zaznaczenia w pytaniu o koszt).
@@ -194,6 +196,7 @@ efekty:
   - darmowe: inne
     nazwa: Atak Żmii
     opis: Raz na turę, przy Ataku z Zaskoczenia, Podstawowy Ruch.
+    gdy: razNaTure
     droga: Żmija
     odPoziomu: 3
   # Żmija, poziom 5 – Moment Słabości: przycisk Ataku Okazyjnego na liście reakcji (okno ataku, zużywa Reakcję).
@@ -254,6 +257,10 @@ skrypty:
   - skrypt: zabiSkok
     droga: Żaba
     odPoziomu: 5
+  # Żaba, poziom 7 – Żabie Wycofanie: karta ataku Żabiego Skoku ma przycisk „Oplucie” na cel.
+  - skrypt: zabieWycofanie
+    droga: Żaba
+    odPoziomu: 7
   # Sokół, poziom 10 – Skrzydła: kilka broni miotanych w jednym Ataku (pozycja okna ataku z liczbą broni).
   - skrypt: skrzydla
     droga: Sokół
@@ -608,7 +615,7 @@ Gdy jesteś pod wpływem mikstur, twój wzrok wyostrza się – nie otrzymujesz 
 
 Gdy wykonasz dwa ataki dystansowe w ciągu jednej tury, możesz wykonać Podstawowy Ruch.
 
-*W Foundry: wśród darmowych działań jest przycisk „Szybowanie”: nie zużywa Akcji i pisze w czacie. Użyj go po drugim ataku dystansowym w turze i przesuń żeton sam. Ataków system nie liczy.*
+*W Foundry: wśród darmowych działań jest przycisk „Szybowanie”: nie zużywa Akcji i pisze w czacie. W walce jest podświetlony po drugim ataku dystansowym w turze, aż go użyjesz; bez tego użycie tylko ostrzega. Żeton przesuń sam.*
 
 ### Poziom 5 – Pikujący Sokół
 
@@ -722,7 +729,7 @@ Zamiast nakładać truciznę, możesz wziąć ją do ust. Możesz wykonać truci
 
 Zawsze gdy używasz Żabiego Skoku, możesz wykonać reakcję Oplucia na sąsiadującego przeciwnika.
 
-*W Foundry: po Żabim Skoku użyj przycisku „Oplucie” na liście reakcji. System nie sprawdza, czy przeciwnik cię zaatakował.*
+*W Foundry: gdy cel Żabiego Skoku się obroni, karta ataku ma przycisk „Oplucie” na niego. Przycisk otwiera okno Oplucia i zużywa Reakcję, jak pozycja z listy reakcji. Czy cel stoi obok ciebie, system nie sprawdza; na innego przeciwnika użyj „Oplucia” z listy reakcji.*
 
 ### Poziom 10 – Trujący Rzyg
 
@@ -743,7 +750,7 @@ Zawsze gdy nakładasz Truciznę, możesz natychmiast wykonać Ugryzienie, czyli 
 
 Raz na turę, gdy Atakujesz z Zaskoczenia, możesz w ramach Ataku wykonać Podstawowy Ruch.
 
-*W Foundry: wśród darmowych działań jest przycisk „Atak Żmii”: nie zużywa Akcji i pisze w czacie. Użyj go przy Ataku z Zaskoczenia i przesuń żeton sam. Tego, że to raz na turę, system nie liczy.*
+*W Foundry: wśród darmowych działań jest przycisk „Atak Żmii”: nie zużywa Akcji i pisze w czacie. W walce jest podświetlony, dopóki nie użyjesz go w tej turze, a drugie użycie w turze tylko ostrzega. Użyj go przy Ataku z Zaskoczenia (tego system nie sprawdza) i przesuń żeton sam.*
 
 ### Poziom 5 – Moment Słabości
 
@@ -787,7 +794,7 @@ Twoje ataki Wręcz zadają jeden dodatkowy punkt obrażeń za każdy punkt Pance
 
 Jeśli nie wykonasz akcji Ruchu w trakcie tury, jesteś traktowany tak, jakbyś wykonał akcję Zasłony.
 
-*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Żółwie Tępo”: Zasłona, która nie zużywa Akcji. Użyj go w turze, w której nie wykonałeś akcji Ruchu; tego system nie sprawdza.*
+*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Żółwie Tępo”: Zasłona, która nie zużywa Akcji. W walce jest podświetlony w turze, w której nie użyłeś akcji Ruchu ani nie przesunąłeś żetonu; inaczej użycie tylko ostrzega.*
 
 ### Poziom 10 – Żółwia Przewaga
 

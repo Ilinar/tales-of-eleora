@@ -196,7 +196,11 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       if (["cecha", "zdolnosc", "plemie", "efekt"].includes(i.type)) zEfektami.push(i);
       else if (i.type === "pancerz") { if (s.zalozony) { pancerze.push(s); ciezar += s.ciezar; } }
       else if (i.type === "tarcza") { if (s.uzywana) { tarcze.push(s); ciezar += s.ciezar; } }
-      else if (i.type === "bron") ciezar += s.ciezar;
+      else if (i.type === "bron") {
+        ciezar += s.ciezar;
+        // Efekty broni: w Ekwipunku (Skalpel, Karabela), z `efektyWRece` tylko założonej (Wąsata).
+        if (s.efekty?.length && (!s.efektyWRece || s.zalozona)) zEfektami.push({ name: i.name, system: { efekty: s.efekty } });
+      }
       else if (i.type === "przedmiot") {
         if (s.miejsce !== "schowek") ciezar += s.ciezar * Math.max(1, s.ilosc);
         if ((s.miejsce === "ubior" || s.miejsce === "ozdoba") && dzialaPrzedmiot(s)) splendor += s.splendor;
@@ -231,12 +235,17 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     const krotka = przedmioty.some(i => i.type === "przedmiot" && i.system?.skrypt === "krotkaSzarza" && dzialaPrzedmiot(i.system));
     const zMetrow = walka ? { poSzarzy: poSzarzy(walka.metry, { krotka }), przebyteCzteryMetry: (Number(walka.metry) || 0) >= 4,
       koniecTuryBezPrzeciwnika: !!this.parent?.getFlag?.(SYSTEM_ID, "bezPrzeciwnikaNaKoniecTury") } : {};
+    // Premia oddana innej postaci (Analiza Bitewna): dopóki tamta ma efekt, pozycja jest odznaczona.
+    const premiaNieOddana = !Object.keys(this.parent?.getFlag?.(SYSTEM_ID, "oddanePremie") ?? {}).length;
     this.atuty = dodajLiczby(wlaczWarunki(efekty.filter(e => !dlaTowarzysza(e)),
-      { szal: !!this.parent?.stany?.szal, zaslona: liczbaZaslon(this.zaslona) > 0, ...spelnione, ...zMetrow }), liczby);
+      { szal: !!this.parent?.stany?.szal, zaslona: liczbaZaslon(this.zaslona) > 0, premiaNieOddana, ...spelnione, ...zMetrow }), liczby);
     // Skrypty atutów i zdolności z poziomów (rules/skrypty.mjs), które działają stale: Specjalizacja w Broni: Krótka, Wybicie…
     // Noszony przedmiot też może mieć skrypt (Trofeum z Wilka); „aktywna” przedmiotu to „noszony”, więc liczy dzialaPrzedmiot.
-    this.skrypty = skryptyAtutow(przedmioty.filter(i => i.type === "cecha" || i.type === "zdolnosc"
-      || (i.type === "przedmiot" && i.system.skrypt && dzialaPrzedmiot(i.system))).map(i => i.type === "przedmiot" ? { name: i.name, id: i.id, system: { skrypt: i.system.skrypt } } : i));
+    // Efekt nałożony (pole `czasowy.skrypty` źródła, Litanie) daje swoje skrypty, dopóki trwa.
+    this.skrypty = skryptyAtutow([...przedmioty.filter(i => i.type === "cecha" || i.type === "zdolnosc"
+      || (i.type === "przedmiot" && i.system.skrypt && dzialaPrzedmiot(i.system))).map(i => i.type === "przedmiot" ? { name: i.name, id: i.id, system: { skrypt: i.system.skrypt } } : i),
+    ...przedmioty.filter(i => i.type === "efekt" && i.system.aktywna !== false)
+      .flatMap(i => (i.system.skrypty ?? []).map(skrypt => ({ name: i.name, id: i.id, system: { skrypt } })))]);
     // Premia Instrumentu do Koncentracji Barda (Muzyka Duszy): najlepszy noszony Instrument albo głos z Pieśniarzem.
     this._policz({ pancerze, tarcze, ciezar, splendor, atuty: this.atuty, lzy: liczbaLez(przedmioty), instrument: premiaInstrumentu(przedmioty) });
   }

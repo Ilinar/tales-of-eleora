@@ -9,6 +9,7 @@ import {
   obrazeniaRzucajacego, obrazeniaDlaCelu
 } from "../rules/efekty-czasowe.mjs";
 import { policzObrazenia } from "../rules/obrazenia.mjs";
+import { znajdzWpis } from "../rules/celowanie.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { leczenieMagiczne } from "../rules/magia.mjs";
 import { koniecZeSkryptow } from "../rules/skrypty.mjs";
@@ -34,7 +35,7 @@ import { oknoDialogu } from "../wyglad.mjs";
 import { zetonAktora, sasiadujaZetony } from "./polozenie.mjs";
 import {
   wyboryEfektu, zastosujWyborAtrybutow, wyborStanow, planZdejmowania, zastosujLeczenie, przedluzeniaZeSkryptow, trwanieEfektu, efektyKonczace,
-  odpornoscNaStan, planPodnoszenia, premiaObrazenZaklec, obrazeniaZPremia, utrataKoncentracji, dodanieSily, trwaToZaklecie, premiaSasiadow, trafiaCelWyladowania
+  odpornoscNaStan, planPodnoszenia, premiaObrazenZaklec, obrazeniaZPremia, utrataKoncentracji, dodanieSily, trwaToZaklecie, premiaSasiadow, trafiaCelWyladowania, oddajePremie, zaczepienieBezZnaku, SWIETLISTY_ZNAK
 } from "../rules/efekty-rodzaje.mjs";
 
 const L = k => game.i18n.localize(k);
@@ -147,6 +148,8 @@ export function daneNakladania(aktor, item, { razy = null } = {}) {
     // Jednorazowy znacznik, powtórne „Nałóż” i efekt bez liczb (rules/znaczniki.mjs).
     ...(czasowy?.jednorazowy ? { jednorazowy: czasowy.jednorazowy } : {}), ...(czasowy?.wielokrotny ? { wielokrotny: true } : {}),
     ...(czasowy?.znacznik ? { znacznik: true } : {}),
+    // Skrypty efektu (Litanie: chybienie dotkniętego, atak na dotkniętego): działają u celu, dopóki trwa efekt.
+    ...(czasowy?.skrypty?.length ? { skrypty: [...czasowy.skrypty] } : {}),
     // Zdejmowanie stanów przy nałożeniu, trwanie do końca zaklęcia albo walki i efekt, który znika ze stanem
     // (rules/efekty-rodzaje.mjs). Skrypt postaci może przedłużyć efekt zdolności (Pomazaniec Boży, Nieustająca Łaska).
     ...(czasowy?.zdejmij?.length ? { zdejmij: foundry.utils.deepClone(czasowy.zdejmij) } : {}),
@@ -317,7 +320,8 @@ const pustyEfekt = d => {
     && !(d.podnies ?? []).some(x => x.poziom > 0) && !(Number(d.zmianaSily) || 0);
 };
 /** Efekt, który działa bez liczb: znacznik (Łaska, Szepty) albo jednorazowy znacznik testu lub obrony. */
-const bezEfektow = d => !!(d.znacznik || d.jednorazowy === "test" || d.jednorazowy === "obrona");
+// Skrypty efektu (`czasowy.skrypty`, Litanie) też zostawiają wpis na postaci: działają, dopóki trwa efekt.
+const bezEfektow = d => !!(d.znacznik || d.jednorazowy === "test" || d.jednorazowy === "obrona" || d.skrypty?.length);
 
 /**
  * Efekt dla jednego celu po przeliczeniu rosnącej części według aktualnej karty (Zaliczenia, Wzmocnienia, przebicia).
@@ -380,6 +384,23 @@ function zWyborem(p, { cel, wybor = null }) {
 async function brakWyboru(d, cel, nadawca) {
   const komu = [...new Set([nadawca, ...ChatMessage.implementation.getWhisperRecipients("GM").map(u => u.id)].filter(Boolean))];
   await naCzat(F("EL.Efekt.wyborBrak", { efekt: esc(d.nazwa), cel: esc(nazwaAktora(cel)) }), { whisper: komu });
+}
+
+/**
+ * Zaczepienie w Znaku (Biali Magowie 9): zaklęcie z Alokacją Na Siebie (słowo „Na Siebie” w trwającej Inkantacji
+ * rzucającego) nałożone na kogoś innego niż rzucający, kto nie ma jego Świetlistego Znaku: wiadomość dla klikającego
+ * i MG (śledzi, nie blokuje). Po końcu Inkantacji system nie zna już jej słów, więc nic nie pisze.
+ */
+async function ostrzezenieZaczepienia(d, celUuid, nadawca) {
+  if (!d.aktor || d.aktor === celUuid) return;
+  const rzucajacy = fromUuidSync(d.aktor, { strict: false });
+  if (!(rzucajacy?.system?.skrypty ?? []).some(x => x.skrypt === "zaczepienieWZnaku")) return;
+  const cel = fromUuidSync(celUuid, { strict: false });
+  const zeZnakiem = !!cel?.items?.some(i => i.type === "efekt" && normalizuj(i.name) === normalizuj(SWIETLISTY_ZNAK)
+    && fromUuidSync(i.system.klucz ?? "", { strict: false })?.parent?.uuid === d.aktor);
+  if (!zaczepienieBezZnaku(rzucajacy.system.magia?.inkantacja?.kroki ?? [], zeZnakiem)) return;
+  const komu = [...new Set([nadawca, ...ChatMessage.implementation.getWhisperRecipients("GM").map(u => u.id)].filter(Boolean))];
+  await naCzat(F("EL.Efekt.zaczepienieBezZnaku", { efekt: esc(d.nazwa), cel: esc(cel?.name ?? ""), znak: esc(SWIETLISTY_ZNAK) }), { whisper: komu });
 }
 
 /** O co trzeba zapytać przy nałożeniu na cel: wybory atrybutów i Przypadłości celu do wyboru (null: o nic). */
@@ -503,6 +524,7 @@ function naloz(dane, nadawca) {
     if (!uprawniony(nadawca, d.aktor, dane.cel) || !wykonawcaMoze(dane.cel)) return;
     if (await nalozNaAktora(message, { ...dane, nr }, p, !d.wielokrotny && juzNalozono(nalozono, dane.cel, nr), nadawca)) {
       wykonane.set(message.id, [...(wykonane.get(message.id) ?? []), p.klucz]);
+      if (!dane.samo) await ostrzezenieZaczepienia(d, dane.cel, nadawca);
     }
   });
   kolejka = praca.catch(() => {});
@@ -609,13 +631,14 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
       // zaklęcia pamięta rzucającego, bo kończy go jego zaklęcie.
       koniec: d.koniec ?? fromUuidSync(d.klucz, { strict: false })?.system?.czasowy?.koniec ?? "turaCelu",
       uzywajacy: (trwanie.trwaDo ? d.aktor : d.liczy || d.aktor) || "",
-      jednorazowy: d.jednorazowy ?? "", trwaDo: trwanie.trwaDo, trwaZeStanem: d.trwaZeStanem ?? ""
+      jednorazowy: d.jednorazowy ?? "", trwaDo: trwanie.trwaDo, trwaZeStanem: d.trwaZeStanem ?? "", skrypty: d.skrypty ?? []
     };
     const stare = stareEfekty.map(i => i.id);
     if (stare.length) await aktor.deleteEmbeddedDocuments("Item", stare);
     // Rodzaj receptury: Alchemiczna Skóra liczy tatuaże, które ten efekt aktywował (data/actor.mjs).
     await aktor.createEmbeddedDocuments("Item", [{ name: d.nazwa, type: "efekt", img: d.img || IKONY_PRZEDMIOTOW.efekt, system,
       ...(d.rodzajPreparatu ? { flags: { [SYSTEM_ID]: { rodzajPreparatu: d.rodzajPreparatu } } } : {}) }]);
+    await zapiszOddanie(aktor, d);
   }
   // Czwarte Krwawienie się nie nakłada, więc nie trafia do opisu; gdy nic nie weszło, przycisk zostaje.
   const krwawienia = [];
@@ -902,13 +925,17 @@ function stanKarty(message, d) {
   const spor = karta.spor?.cele.map(c => ({
     aktor: c.aktor, wygrany: !!c.odpowiedz && rozstrzygnijSpor({ inicjator: ocena.sukcesy, przeciwnik: c.odpowiedz.sukcesy }).wygrywa === "inicjator"
   }));
+  // Oznaczenie trafionego przez używającego (Wybicie z rytmu), z jego Celowania w chwili kliknięcia.
+  const celeUzywajacego = d.oznaczony ? fromUuidSync(d.aktor ?? "", { strict: false })?.system?.walka?.cele ?? [] : [];
   const atak = karta.atak?.cele.map(c => {
     const wynik = wynikCelu(karta, c, ocena);
     // `fizyczne`: Obrażenia Fizyczne po Pancerzu ze wszystkich części ataku (trucizna działa od 1).
     return { aktor: c.aktor, trafiony: !!wynik?.trafienie, obrazenia: wynik?.obrazenia?.[0]?.wynik ?? 0,
-      fizyczne: (wynik?.obrazenia ?? []).filter(o => o.typ === "fizyczne").reduce((s, o) => s + (Number(o.wynik) || 0), 0) };
+      fizyczne: (wynik?.obrazenia ?? []).filter(o => o.typ === "fizyczne").reduce((s, o) => s + (Number(o.wynik) || 0), 0),
+      ...(d.oznaczony ? { oznaczony: !!znajdzWpis(celeUzywajacego, c)?.oznaczenie } : {}) };
   });
-  return { zdany, cele: celeNakladania({ zdany, spor, sporZMenu: !!karta.spor?.zMenu, atak, prog: d.prog, kazdyCel: !!d.kazdyCel, fizyczne: !!d.fizyczne }, d.cele) };
+  return { zdany, cele: celeNakladania({ zdany, spor, sporZMenu: !!karta.spor?.zMenu, atak, prog: d.prog, kazdyCel: !!d.kazdyCel, fizyczne: !!d.fizyczne,
+    oznaczony: !!d.oznaczony }, d.cele) };
 }
 
 /* ---------- Samoczynne nakładanie (ustawienie świata „nakladanieEfektow”) ---------- */
@@ -970,7 +997,7 @@ export function zarejestrujHookiEfektow() {
   };
   Hooks.on("createItem", (item, opcje, userId) => ikony(item, userId));
   Hooks.on("updateItem", (item, zmiany, opcje, userId) => { ikony(item, userId); poZmianieZdrowia(item, userId); });
-  Hooks.on("deleteItem", (item, opcje, userId) => { ikony(item, userId); poZmianieZdrowia(item, userId); });
+  Hooks.on("deleteItem", (item, opcje, userId) => { ikony(item, userId); poZmianieZdrowia(item, userId); zwolnijOddanie(item, userId); });
   // Zdrowie sprzed zmiany efektu (koniec Potu Jaryły obniża Krzepę, a z nią Zdrowie maksymalne).
   const zapamietaj = item => { if (item.type === "efekt" && item.parent instanceof Actor) zdrowiePrzedZmiana.set(item.uuid, item.parent.system.zdrowie?.value); };
   Hooks.on("preUpdateItem", item => { zapamietaj(item); });
@@ -980,6 +1007,29 @@ export function zarejestrujHookiEfektow() {
     if (!itemId || opcje.eleoraWyrownanie || userId !== game.user.id || !(efekt.parent instanceof Actor)) return;
     for (const id of efekt.statuses) efekt.parent.usunStanEfektu(itemId, id);
   });
+}
+
+/**
+ * Premia oddana innej postaci (Analiza Bitewna): używający ma efekt z `gdy: premiaNieOddana` z tego samego przedmiotu,
+ * który nałożył efekt na kogoś innego. Flaga `oddanePremie` (id przedmiotu → uuid postaci z premią) odznacza jego
+ * pozycję w oknie obrony (data/actor.mjs), dopóki tamta postać ma efekt.
+ */
+async function zapiszOddanie(aktor, d) {
+  if (!d.aktor || d.aktor === aktor.uuid) return;
+  const zrodlo = fromUuidSync(d.klucz ?? "", { strict: false });
+  const uzywajacy = zrodlo?.parent;
+  if (!(uzywajacy instanceof Actor) || !oddajePremie(uzywajacy.system?.atuty ?? [], zrodlo.name)) return;
+  await uzywajacy.setFlag(SYSTEM_ID, "oddanePremie", { [zrodlo.id]: aktor.uuid });
+}
+
+/** Koniec efektu z oddaną premią: wraca do używającego (aktywny MG zdejmuje flagę, gdy wskazuje tę postać). */
+function zwolnijOddanie(item, userId) {
+  if (item.type !== "efekt" || !item.system?.klucz || !(item.parent instanceof Actor)) return;
+  if (!(game.users.activeGM?.isSelf ?? userId === game.user.id)) return;
+  const zrodlo = fromUuidSync(item.system.klucz, { strict: false });
+  const uzywajacy = zrodlo?.parent;
+  if (!(uzywajacy instanceof Actor) || uzywajacy.getFlag(SYSTEM_ID, "oddanePremie")?.[zrodlo.id] !== item.parent.uuid) return;
+  uzywajacy.unsetFlag(SYSTEM_ID, `oddanePremie.${zrodlo.id}`).catch(err => console.error(`${SYSTEM_ID} | Oddana premia`, err));
 }
 
 /** Zdrowie postaci sprzed zmiany albo usunięcia efektu: uuid przedmiotu → Zdrowie. */

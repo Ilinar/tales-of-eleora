@@ -50,6 +50,9 @@ skrypty:
   # Poziom 8 – Kontrola: po Przygotowaniu ruch przeciwnika w zasięgu towarzysza przypomina w czacie o Okazji!.
   - skrypt: kontrola
     odPoziomu: 8
+  # Poziom 4 – Okazja!: chybiony atak na towarzysza z twoją Komendą Broń się daje na karcie przycisk „Okazja!”.
+  - skrypt: okazjaTresera
+    odPoziomu: 4
   # Poziom 7 – Odsłonienie: atak towarzysza z flanki daje na karcie ataku przycisk „Nałóż” z efektem tego poziomu.
   - skrypt: odslonienieTowarzysza
     odPoziomu: 7
@@ -83,7 +86,7 @@ Gdy w ramach akcji Ruszaj wykonasz tylko Podstawowy Ruch swojego Zwierzęcego To
 > **Okazja!** (reakcja)
 > Tej reakcji możesz użyć tylko wtedy, gdy użyłeś w tej turze akcji Broń się!, a przeciwnik atakujący twojego Zwierzęcego Towarzysza nie trafił. Możesz natychmiast wykonać Atak swoim Zwierzęcym Towarzyszem.
 
-*W Foundry: na liście akcji jest przycisk „Okazja!” (reakcja Komendy): otwiera okno ataku towarzysza. Warunków system nie sprawdza.*
+*W Foundry: gdy atak na towarzysza, na którym działa twoja Komenda Broń się, chybi, karta ataku ma przycisk „Okazja!”: wskazuje atakującego jako cel i otwiera okno ataku towarzysza, a Komenda zużywa twoją Reakcję. Ten sam przycisk jest na liście akcji (reakcja Komendy); stamtąd warunków system nie sprawdza.*
 
 ## Poziom 5 – Prowokacja
 

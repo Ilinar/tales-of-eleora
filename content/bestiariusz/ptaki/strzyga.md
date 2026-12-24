@@ -92,7 +92,8 @@ cechy:
     opis: |-
       Każdy, kto cię atakuje, musi wykonać test Hartu o trudności 2 lub traci akcję. Aby uniknąć tego efektu, przeciwnik musi wykonać co najmniej jedną akcję Celowania.
 
-      *W Foundry: atakujący bez Celowania na Strzydze robi test Hartu ze swojej karty; jeśli go nie zda, odejmuje sobie Akcję. System tego nie pilnuje.*
+      *W Foundry: gdy atakujący nie ma Celowania na Strzydze, karta ataku daje mu przycisk testu Hartu o Trudności 2; jeśli go nie zda, system odejmuje mu Akcję.*
+    skrypt: trzecieOko
   - nazwa: Pikowanie
     rodzaj: akcja
     kosztAkcji: akcja Ruchu

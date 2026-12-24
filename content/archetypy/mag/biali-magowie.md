@@ -17,10 +17,11 @@ efekty:
     forma: arkana
     zaklecie: Wyłączenie
     odPoziomu: 5
-  # Poziom 6 – Świetlisty Znak: +3 kości do następnej Inkantacji po Świetlistym Znaku (pozycja do zaznaczenia w oknie).
+  # Poziom 6 – Świetlisty Znak: +3 kości do następnej Inkantacji po Świetlistym Znaku w tej turze (zaznacza się sama).
   - pula: magia
     wartosc: 3
     zawsze: false
+    gdy: poSwietlistymZnaku
     odPoziomu: 6
   # Poziom 7 – Poprawna Składania: +1 kość do Intencji za każdą wcześniejszą Intencję niższego poziomu w tej Formule.
   - pula: magia
@@ -45,6 +46,11 @@ czasowy:
     koniec: turaUzywajacego
     stany:
       - stan: zaskoczenie
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 9 – Zaczepienie w Znaku: wiadomość, gdy zaklęcie z Alokacją Na Siebie trafia na kogoś bez twojego Świetlistego Znaku.
+  - skrypt: zaczepienieWZnaku
+    odPoziomu: 9
 # Przedmioty z kompendium dodawane raz, gdy postać osiągnie poziom.
 przedmioty:
   # Poziom 3 – Formuła Rarogona z kompendium Arkana.
@@ -93,7 +99,7 @@ Dla ciebie słowo Wyłączenia jest słowem 1 poziomu.
 > **Świetlisty Znak **(akcja Inkantacji)
 > Ta akcja pozwala ci złożyć ofiarę Svarowi, aby oznaczyć przeciwnika – do końca tury jest on traktowany tak, jakby był Zaskoczony. Po użyciu tej akcji otrzymujesz premię 3 kostek do następnej akcji Inkantacji.
 
-*W Foundry: kliknij „Świetlisty Znak” na liście akcji, wskaż przeciwnika i kliknij w czacie „Nałóż”: przeciwnik dostaje stan Zaskoczenie do końca twojej tury. W oknie następnej Inkantacji zaznacz pozycję „Świetlisty Znak” (+3 kości); system nie pamięta, czy użyłeś Znaku.*
+*W Foundry: kliknij „Świetlisty Znak” na liście akcji, wskaż przeciwnika i kliknij w czacie „Nałóż”: przeciwnik dostaje stan Zaskoczenie do końca twojej tury. W walce okno następnej Inkantacji w tej turze ma zaznaczoną pozycję „Świetlisty Znak” (+3 kości). Gdy Inkantacja przypada w późniejszej turze, zaznacz ją sam.*
 
 ## Poziom 7 – Poprawna Składania
 
@@ -111,7 +117,7 @@ Możesz Inkantować słowo Światła w ramach reakcji.
 
 Używając alokacji Na Siebie, możesz zaczepić zaklęcie w przeciwniku, którego oznaczyłeś Świetlistym Znakiem.
 
-*W Foundry: zaklęcie z Alokacją Na Siebie nałóż przyciskiem „Nałóż” na oznaczonego przeciwnika zamiast na siebie. System nie sprawdza, czy ma on Świetlisty Znak.*
+*W Foundry: zaklęcie z Alokacją Na Siebie nałóż przyciskiem „Nałóż” na oznaczonego przeciwnika zamiast na siebie. Gdy ten przeciwnik nie ma twojego efektu „Świetlisty Znak” (z przycisku „Nałóż” przy Świetlistym Znaku), ty i MG dostajecie wiadomość, ale efekt i tak wchodzi. System sprawdza to tylko wtedy, gdy Inkantacja jeszcze trwa i padło w niej słowo Na Siebie.*
 
 ## Poziom 10 – Potęga Światła
 

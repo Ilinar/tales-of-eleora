@@ -46,14 +46,15 @@ export const poUdanymParowaniu = (skrypty = [], { reakcja, trafienie }) => trafi
 /**
  * Skrypty atakującego, których efekt nakładany (pole `czasowy` cechy albo zdolności) trafia na kartę każdego jego
  * ataku jako przycisk „Nałóż” na trafionego: `nalozPoZranieniu` (trafienie zadało co najmniej 1 Obrażenie Fizyczne,
- * `fizyczne`), `nalozPoTrafieniuPreparatem` (tylko rzut preparatem).
+ * `fizyczne`), `nalozPoTrafieniuPreparatem` (tylko rzut preparatem), `nalozNaOznaczonym` (trafiony jest Oznaczony
+ * przez atakującego, `oznaczony`; Wybicie z rytmu).
  * @param {object[]} skrypty
  * @param {{rzut?: boolean}} [o]  atak to rzut preparatem
- * @returns {{skrypt: string, zrodlo: string, id: string, fizyczne?: boolean}[]}
+ * @returns {{skrypt: string, zrodlo: string, id: string, fizyczne?: boolean, oznaczony?: boolean}[]}
  */
 export const nakladaniePoTrafieniu = (skrypty = [], { rzut = false } = {}) => skrypty
-  .filter(s => s.skrypt === "nalozPoZranieniu" || (s.skrypt === "nalozPoTrafieniuPreparatem" && rzut))
-  .map(s => (s.skrypt === "nalozPoZranieniu" ? { ...s, fizyczne: true } : s));
+  .filter(s => s.skrypt === "nalozPoZranieniu" || s.skrypt === "nalozNaOznaczonym" || (s.skrypt === "nalozPoTrafieniuPreparatem" && rzut))
+  .map(s => (s.skrypt === "nalozPoZranieniu" ? { ...s, fizyczne: true } : s.skrypt === "nalozNaOznaczonym" ? { ...s, oznaczony: true } : s));
 
 /** Obrażenia Obuchowe przy pudle z Przytłaczającej Siły: połowa Siły, w górę. */
 export const obrazeniaPrzytlaczajacejSily = sila => Math.ceil(Math.max(0, Number(sila) || 0) / 2);
@@ -341,12 +342,15 @@ export function okazjeObroncy(skryptyObroncy = [], skryptyWlascicieli = [], { ob
   if (obronca) {
     dodaj(znajdz(skryptyObroncy, "riposta"), obronca);
     if (zaslona) dodaj(znajdz(skryptyObroncy, "odpowiedz"), obronca);
+    dodaj(znajdz(skryptyObroncy, "drwina"), obronca);
+    dodaj(znajdz(skryptyObroncy, "okazjaPoChybieniu"), obronca);
   }
   skryptyWlascicieli.forEach((skrypty, i) => {
     dodaj(znajdz(skrypty, "kontratak"));
     dodaj(znajdz(skrypty, "treningTowarzysza"));
     const wl = wlasciciele[i];
     if (wl && bronSie.includes(wl)) dodaj(znajdz(skrypty, "karcenie"), wl);
+    if (wl && bronSie.includes(wl)) dodaj(znajdz(skrypty, "okazjaTresera"), wl);
   });
   return wynik;
 }
@@ -367,21 +371,41 @@ export const PROG_FINTY = 2;
  * @param {{aktor?: string, akcjaAtaku?: boolean, wlasciciele?: {uuid: string, skrypty: object[], przygotowanie: boolean}[]}} [o]
  * @returns {{skrypt: string, zrodlo: string, kto: string}[]}
  */
-export function okazjeAtakujacego(skrypty = [], { aktor = "", akcjaAtaku = false, wlasciciele = [] } = {}) {
+export function okazjeAtakujacego(skrypty = [], { aktor = "", akcjaAtaku = false, wlasciciele = [], skryptZdolnosci = "", przygotowanie = false } = {}) {
   const wynik = [];
-  const dodaj = (s, kto) => { if (s && kto) wynik.push({ skrypt: s.skrypt, zrodlo: s.zrodlo, kto }); };
+  const dodaj = (s, kto, reszta = {}) => { if (s && kto) wynik.push({ skrypt: s.skrypt, zrodlo: s.zrodlo, kto, ...reszta }); };
   if (akcjaAtaku) dodaj(znajdz(skrypty, "wscieklyAtak"), aktor);
   dodaj(znajdz(skrypty, "finta"), aktor);
   if (akcjaAtaku) dodaj(znajdz(skrypty, "mistrzWojny"), aktor);
   for (const wl of wlasciciele) if (wl.przygotowanie) dodaj(znajdz(wl.skrypty, "przygotowanyAtak"), wl.uuid);
+  // Pozycje listy akcji z karty ataku (POZYCJE_Z_KARTY): Żabie Wycofanie tylko po Żabim Skoku, Natarcie po
+  // Przygotowaniu w tej turze także przy chybieniu (Przygotowane Natarcie).
+  if (skryptZdolnosci === "zabiSkok") dodaj(znajdz(skrypty, "zabieWycofanie"), aktor);
+  dodaj(znajdz(skrypty, "wyzwanie"), aktor);
+  const natarcie = znajdz(skrypty, "natarcie");
+  const przygotowane = przygotowanie ? znajdz(skrypty, "przygotowaneNatarcie") : null;
+  if (przygotowane) dodaj(przygotowane, aktor);
+  else dodaj(natarcie, aktor);
+  // Litania Nieudolnych (efekt na atakującym): chybienie prowokuje Atak Okazyjny przeciwnika.
+  const nieudolny = znajdz(skrypty, "chybienieProwokuje");
+  if (nieudolny) wynik.push({ skrypt: nieudolny.skrypt, zrodlo: nieudolny.zrodlo, kto: "" });
   return wynik;
 }
+
+/**
+ * Skrypty, których przycisk na karcie ataku uruchamia pozycję z listy akcji postaci `kto` (nazwa pozycji), a nie
+ * zwykły Atak Okazyjny. Bez wpisu nazwą pozycji jest nazwa zdolności ze skryptem (`zrodlo`).
+ */
+export const POZYCJE_Z_KARTY = { zabieWycofanie: "Oplucie", wyzwanie: "", drwina: "", natarcie: "Natarcie", przygotowaneNatarcie: "Natarcie", okazjaTresera: "Okazja!" };
+
+/** Nazwa pozycji listy akcji dla przycisku skryptu (POZYCJE_Z_KARTY); null przy zwykłym Ataku Okazyjnym. */
+export const pozycjaZKarty = o => (o.skrypt in POZYCJE_Z_KARTY ? POZYCJE_Z_KARTY[o.skrypt] || o.zrodlo : null);
 
 /** Dobijający strzał (Zwiadowca): trafiony przeciwnik stoi najwyżej tyle metrów od postaci. */
 export const DOBIJAJACY_STRZAL_METRY = 10;
 
 /** Skrypty postaci spoza ataku, które dają Atak Okazyjny z karty ataku (okazjeZeSceny). */
-export const SKRYPTY_OKAZJI_ZE_SCENY = ["zawiazanieWalka", "odpowiedzStrzalem", "dobijajacyStrzal", "szansa", "karniak"];
+export const SKRYPTY_OKAZJI_ZE_SCENY = ["zawiazanieWalka", "odpowiedzStrzalem", "dobijajacyStrzal", "szansa", "karniak", "okazjaFlanki"];
 
 /**
  * Czy postać ma przeładowaną broń: któraś założona broń dystansowa jest naładowana, a broń bez Przeładowania liczy się
@@ -402,7 +426,9 @@ export const bronPrzeladowana = (bronie = []) => bronie.some(b => !(Number(b.prz
  * - Szansa (Wichrzyciel, `szansa`): atakuje sojusznik postaci (nastawienie żetonów), a cel nie jest jej sojusznikiem;
  *   na trafionego (trafienie sprawdza atakiOkazyjne);
  * - Karniak (Prowokator, `karniak`): na atakującym działa efekt Okrzyku postaci (`okrzykNaAtakujacym`), a atakujący nie
- *   jest jej sojusznikiem; na atakującego, gdy chybi (sprawdza atakiOkazyjne).
+ *   jest jej sojusznikiem; na atakującego, gdy chybi (sprawdza atakiOkazyjne);
+ * - Okazja (Rzezimieszek, `okazjaFlanki`): atakuje sojusznik postaci, a postać stoi z nim we flance wobec celu
+ *   (`flankaZAtakujacym`, z mapy; przy flance stoi obok celu, więc ma go w zasięgu); na trafionego.
  * Zasięg broni dystansowej (`zasieg`, metry; null: bez liczby) sprawdza mapa: Odpowiedz strzałem! bez przycisku, gdy
  * atakujący stoi dalej (`metryDoAtakujacego`), Dobijający, gdy trafiony stoi dalej; bez mapy przycisk jest jak dotąd.
  * Zawiązanie i Dobijający dotyczą przeciwnika: sojusznik
@@ -410,7 +436,7 @@ export const bronPrzeladowana = (bronie = []) => bronie.some(b => !(Number(b.prz
  * @param {{kto: string, skrypty: object[], celem?: boolean[], obokAtakujacego?: boolean|null, zaslona?: boolean,
  *   oznaczylAtakujacego?: boolean, przeladowana?: boolean, metryDoCelow?: (number|null)[],
  *   sojusznikAtakujacego?: boolean, sojusznicyCelow?: boolean[], zasieg?: number|null, metryDoAtakujacego?: number|null,
- *   okrzykNaAtakujacym?: boolean}[]} postacie
+ *   okrzykNaAtakujacym?: boolean, flankaZAtakujacym?: (boolean|null)[]}[]} postacie
  *   `celem`: czy postać to dany cel ataku; `metryDoCelow`: metry do każdego celu (null bez mapy)
  * @param {{akcjaAtaku?: boolean, ileCelow?: number}} [o]
  * @returns {{skrypt: string, zrodlo: string, kto: string}[][]}  lista dla każdego celu
@@ -428,6 +454,7 @@ export function okazjeZeSceny(postacie = [], { akcjaAtaku = false, ileCelow = 0 
     const dobijajacy = p.przeladowana ? znajdz(p.skrypty, "dobijajacyStrzal") : null;
     const szansa = p.sojusznikAtakujacego ? znajdz(p.skrypty, "szansa") : null;
     const karniak = p.okrzykNaAtakujacym && !p.sojusznikAtakujacego ? znajdz(p.skrypty, "karniak") : null;
+    const okazjaFlanki = p.sojusznikAtakujacego ? znajdz(p.skrypty, "okazjaFlanki") : null;
     for (let i = 0; i < ileCelow; i++) {
       dodaj(i, zawiazanie);
       // Odpowiedz strzałem! także wtedy, gdy Oznaczony atakuje tę postać.
@@ -435,6 +462,7 @@ export function okazjeZeSceny(postacie = [], { akcjaAtaku = false, ileCelow = 0 
       const m = p.metryDoCelow?.[i];
       if (szansa && !celem(i) && !p.sojusznicyCelow?.[i]) dodaj(i, szansa);
       dodaj(i, karniak);
+      if (okazjaFlanki && !celem(i) && p.flankaZAtakujacym?.[i] === true) dodaj(i, okazjaFlanki);
       if (dobijajacy && !celem(i) && !p.sojusznicyCelow?.[i] && m !== null && m !== undefined && m <= DOBIJAJACY_STRZAL_METRY && wZasiegu(m)) dodaj(i, dobijajacy);
     }
   }
@@ -451,7 +479,12 @@ export function okazjeZeSceny(postacie = [], { akcjaAtaku = false, ileCelow = 0 
  * - Wściekły Atak: zawsze; Finta: chybienie celu z co najmniej PROG_FINTY Celowania; Mistrz Wojny, Przygotowany Atak:
  *   trafienie (okazjeAtakujacego);
  * - postacie spoza ataku (`zeSceny`, okazjeZeSceny): Zawiązanie Walką i Odpowiedz strzałem! zawsze na atakującego,
- *   Dobijający strzał i Szansa po trafieniu na trafionego, Karniak po chybieniu na atakującego.
+ *   Dobijający strzał, Szansa i Okazja (Rzezimieszek) po trafieniu na trafionego, Karniak po chybieniu na atakującego;
+ * - pozycje listy akcji (`pozycja`, POZYCJE_Z_KARTY): Żabie Wycofanie (Oplucie) po Żabim Skoku i Przygotowane Natarcie
+ *   zawsze, Wyzwanie i Natarcie po trafieniu na trafionego, Drwina i Okazja! (Treser, po Broń się) po chybieniu na
+ *   atakującego;
+ * - Litania Nieudolnych (`chybienieProwokuje` na atakującym): chybienie daje Atak Okazyjny każdemu obok; Litania Walki
+ *   z Olbrzymami (`okazjaPoChybieniu` na obrońcy): chybienie daje obrońcy darmowy Atak Okazyjny (`darmowy`).
  * Kilka źródeł przeciw tej samej postaci dla tego samego atakującego daje jedną pozycję z nazwami po przecinku.
  * System nie sprawdza zasięgu (śledzi, nie blokuje).
  * @param {{okazyjny?: boolean, wystawienie?: string, okazjeAtakujacego?: object[]}} efekty  efekty ataku z karty
@@ -461,35 +494,65 @@ export function okazjeZeSceny(postacie = [], { akcjaAtaku = false, ileCelow = 0 
  *   na celu sprzed ataku i okazje postaci spoza ataku dla tego celu (okazjeZeSceny)
  * Wystawienie i Trening Towarzysza mają `obok`: atakuje postać, która stoi obok celu tej karty (trafionego albo
  * towarzysza); przycisk ostrzega, gdy według mapy nie stoi (czat/karty.mjs → atakOkazyjnyZKarty).
- * @returns {{przeciw: "cel"|"atakujacy"|"dowolny", zrodlo: string, kto?: string, obok?: boolean}[]}
+ * @returns {{przeciw: "cel"|"atakujacy"|"dowolny", zrodlo: string, kto?: string, obok?: boolean, pozycja?: string, darmowy?: boolean}[]}
  */
 export function atakiOkazyjne(efekty = {}, okazje = [], trafienie = false, { reakcja = "", celowaniePrzed = 0, zeSceny = [] } = {}) {
   const zrodla = new Map();
-  const dodaj = (przeciw, zrodlo, kto = "", obok = false) => {
-    const k = `${przeciw}|${kto}|${obok}`;
-    if (!zrodla.has(k)) zrodla.set(k, { przeciw, kto, obok, z: [] });
+  const dodaj = (przeciw, zrodlo, kto = "", obok = false, dodatki = {}) => {
+    const k = `${przeciw}|${kto}|${obok}|${dodatki.pozycja ?? ""}|${dodatki.darmowy ?? ""}`;
+    if (!zrodla.has(k)) zrodla.set(k, { przeciw, kto, obok, z: [], ...dodatki });
     zrodla.get(k).z.push(zrodlo);
   };
+  // Pozycja listy akcji zamiast Ataku Okazyjnego (POZYCJE_Z_KARTY).
+  const pozycja = o => ({ pozycja: pozycjaZKarty(o) });
   if (efekty.okazyjny && efekty.wystawienie && trafienie) dodaj("cel", efekty.wystawienie, "", true);
   for (const o of efekty.okazjeAtakujacego ?? []) {
     if (o.skrypt === "wscieklyAtak") dodaj("cel", o.zrodlo, o.kto);
     else if (o.skrypt === "finta" && !trafienie && celowaniePrzed >= PROG_FINTY) dodaj("cel", o.zrodlo, o.kto);
     else if (o.skrypt === "mistrzWojny" && trafienie) dodaj("dowolny", o.zrodlo, o.kto);
     else if (o.skrypt === "przygotowanyAtak" && trafienie) dodaj("cel", o.zrodlo, o.kto);
+    else if (o.skrypt === "zabieWycofanie" || o.skrypt === "przygotowaneNatarcie") dodaj("cel", o.zrodlo, o.kto, false, pozycja(o));
+    else if ((o.skrypt === "wyzwanie" || o.skrypt === "natarcie") && trafienie) dodaj("cel", o.zrodlo, o.kto, false, pozycja(o));
+    else if (o.skrypt === "chybienieProwokuje" && !trafienie) dodaj("atakujacy", o.zrodlo);
   }
   for (const o of okazje ?? []) {
     if (o.skrypt === "kontratak") dodaj("atakujacy", o.zrodlo);
     else if (o.skrypt === "treningTowarzysza" && efekty.okazyjny && !trafienie) dodaj("atakujacy", o.zrodlo, "", true);
     else if (o.skrypt === "riposta" && reakcja === "unik" && !trafienie) dodaj("atakujacy", o.zrodlo, o.kto);
     else if (o.skrypt === "odpowiedz" || o.skrypt === "karcenie") dodaj("atakujacy", o.zrodlo, o.kto);
+    else if ((o.skrypt === "drwina" || o.skrypt === "okazjaTresera") && !trafienie) dodaj("atakujacy", o.zrodlo, o.kto, false, pozycja(o));
+    // Litania Walki z Olbrzymami: darmowy Atak Okazyjny dotkniętego na atakującego, który go chybił.
+    else if (o.skrypt === "okazjaPoChybieniu" && !trafienie) dodaj("atakujacy", o.zrodlo, o.kto, false, { darmowy: true });
   }
   for (const o of zeSceny ?? []) {
     if (o.skrypt === "zawiazanieWalka" || o.skrypt === "odpowiedzStrzalem") dodaj("atakujacy", o.zrodlo, o.kto);
-    else if ((o.skrypt === "dobijajacyStrzal" || o.skrypt === "szansa") && trafienie) dodaj("cel", o.zrodlo, o.kto);
+    else if ((o.skrypt === "dobijajacyStrzal" || o.skrypt === "szansa" || o.skrypt === "okazjaFlanki") && trafienie) dodaj("cel", o.zrodlo, o.kto);
     else if (o.skrypt === "karniak" && !trafienie) dodaj("atakujacy", o.zrodlo, o.kto);
   }
-  return [...zrodla.values()].map(({ przeciw, kto, obok, z }) => ({ przeciw, zrodlo: [...new Set(z)].join(", "), ...(kto ? { kto } : {}), ...(obok ? { obok } : {}) }));
+  return [...zrodla.values()].map(({ przeciw, kto, obok, z, pozycja: poz, darmowy }) => ({ przeciw, zrodlo: [...new Set(z)].join(", "),
+    ...(kto ? { kto } : {}), ...(obok ? { obok } : {}), ...(poz ? { pozycja: poz } : {}), ...(darmowy ? { darmowy } : {}) }));
 }
+
+/** Kopia łamie się po trafieniu przy wyniku k6 do progu (porażka kości: 1–3); Kopiejnik (Elear) obniża próg do 2. */
+export const PROG_KOPII = 3;
+export const PROG_KOPIEJNIKA = 2;
+/** Czy kopia pękła przy wyniku k6 `wynik` (próg PROG_KOPII albo PROG_KOPIEJNIKA). */
+export const kopiaPeka = (wynik, prog = PROG_KOPII) => wynik <= prog;
+
+/**
+ * Stany na celu przy chybieniu (Litania Nieuniknionego Ognia, skrypt efektu `podpaleniePrzyPudle` na atakującym,
+ * zapisany w efektach ataku przez efektyTrafien): 1 poziom Podpalenia.
+ */
+export const stanyPrzyPudle = (efekty = {}) => (efekty.podpaleniePrzyPudle ? [{ id: "podpalenie", poziom: 1 }] : []);
+
+/**
+ * Litania Wypalonej Ziemi (skrypt efektu `zatruciePoFizycznych` na obrońcy, migawka obrony): tyle punktów Zatrucia, ile
+ * Obrażeń Fizycznych zadają wszystkie części ataku po Pancerzu (także Obuchowe Oszołomionego, które liczą się jak Fizyczne).
+ * @param {{zatruciePoFizycznych?: string}} obrona
+ * @param {{wynik: number, typDocelowy?: string, typ: string}[]} obrazenia
+ */
+export const zatrucieZaFizyczne = (obrona = {}, obrazenia = []) => (obrona?.zatruciePoFizycznych
+  ? obrazenia.filter(o => (o.typDocelowy ?? o.typ) === "fizyczne").reduce((s, o) => s + (Number(o.wynik) || 0), 0) : 0);
 
 /** Kietlicz: każde Przebicie to dodatkowy bijak za tyle obrażeń, najwyżej tyle bijaków (broń ma 4, jeden trafia zwykle). */
 export const KIETLICZ = { obrazenia: 2, bijaki: 3 };
@@ -506,7 +569,7 @@ export const OBRAZENIA_ROZERWANIA = 2;
  */
 export function efektyTrafien(skrypty = []) {
   const e = {};
-  for (const nazwa of ["krwaweRany", "wPunkt", "rozerwanie", "bombardowanie", "krwaweDziury"]) {
+  for (const nazwa of ["krwaweRany", "wPunkt", "rozerwanie", "bombardowanie", "krwaweDziury", "podpaleniePrzyPudle"]) {
     const s = znajdz(skrypty, nazwa);
     if (s) e[nazwa] = s.zrodlo;
   }

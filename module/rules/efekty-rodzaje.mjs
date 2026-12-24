@@ -335,6 +335,26 @@ export function obrazeniaZPremia(obrazenia = [], premia = 0, leczenia = Object.k
   return obrazenia.map((o, k) => (k !== i ? o : o.zaStanCelu ? { ...o, dodatek: n(o.dodatek) + n(premia) } : { ...o, wartosc: n(o.wartosc) + n(premia) }));
 }
 
+/**
+ * Czy efekt nakładany z przedmiotu o tej nazwie oddaje premię używającego (Analiza Bitewna): używający ma efekt
+ * z `gdy: premiaNieOddana` z tego przedmiotu, więc po nałożeniu na kogoś innego jego pozycja się odznacza.
+ * @param {{gdy?: string, zrodlo?: string}[]} atuty  efekty używającego (system.atuty)
+ * @param {string} nazwa  nazwa przedmiotu, który nakłada efekt
+ */
+export const oddajePremie = (atuty = [], nazwa = "") => !!nazwa && (atuty ?? []).some(e => e?.gdy === "premiaNieOddana" && e.zrodlo === nazwa);
+
+/** Nazwa efektu Świetlistego Znaku (Biali Magowie 6), którego szuka Zaczepienie w Znaku. */
+export const SWIETLISTY_ZNAK = "Świetlisty Znak";
+
+/**
+ * Zaczepienie w Znaku: czy ostrzec, że zaklęcie z Alokacją Na Siebie trafia na kogoś bez Świetlistego Znaku
+ * rzucającego. Alokację zna trwająca Inkantacja (słowo „Na Siebie” wśród jej kroków).
+ * @param {{nazwa?: string}[]} kroki  kroki trwającej Inkantacji rzucającego
+ * @param {boolean} zeZnakiem  cel ma Świetlisty Znak tego rzucającego
+ */
+export const zaczepienieBezZnaku = (kroki = [], zeZnakiem = false) => !zeZnakiem
+  && (kroki ?? []).some(k => String(k?.nazwa ?? "").trim().toLowerCase() === "na siebie");
+
 /* ---------- Podnoszenie stanów ---------- */
 
 /**

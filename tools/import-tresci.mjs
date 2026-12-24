@@ -141,7 +141,8 @@ function efektDoPliku(e, { cecha = false } = {}) {
     w.zaKazde = e.zaKazde;
     if (e.coIle > 1) w.coIle = e.coIle;
   }
-  if (e.rosnie && !BEZ_LICZBY.includes(rodzaj)) w.rosnie = true;
+  // Darmowe Celowanie may grow too (Prowadzący do Celu), like the check in pola.mjs.
+  if (e.rosnie && (!BEZ_LICZBY.includes(rodzaj) || (rodzaj === "darmowe" && e.cel === "celowanie"))) w.rosnie = true;
   return w;
 }
 
@@ -162,7 +163,8 @@ function czasowyDoPliku(c, domyslny = "turaCelu") {
   // Obrażenia razy atrybut używającego albo poziom stanu celu i pozycja tylko przy celu z tyloma poziomami stanu.
   if (c.obrazenia?.length) w.obrazenia = c.obrazenia.map(o => ({ typ: o.typ, wartosc: o.wartosc, ...(o.rosnie && { rosnie: true }), ...(o.nieuniknione && { nieuniknione: true }),
     ...(o.naPoziom && { naPoziom: o.naPoziom }), ...(o.zaStanCelu && { zaStanCelu: o.zaStanCelu }),
-    ...(o.gdyStanCelu && { gdyStanCelu: o.gdyStanCelu }), ...(o.gdyStanCelu && o.gdyPoziomCelu > 0 && { gdyPoziomCelu: o.gdyPoziomCelu }) }));
+    ...(o.gdyStanCelu && { gdyStanCelu: o.gdyStanCelu }), ...(o.gdyStanCelu && o.gdyPoziomCelu > 0 && { gdyPoziomCelu: o.gdyPoziomCelu }),
+    ...(o.pozycja && { pozycja: o.pozycja }) }));
   // Jednorazowy znacznik, powtórne „Nałóż” i efekt bez liczb (rules/znaczniki.mjs).
   if (c.jednorazowy) w.jednorazowy = c.jednorazowy;
   if (c.wielokrotny) w.wielokrotny = true;
@@ -176,6 +178,8 @@ function czasowyDoPliku(c, domyslny = "turaCelu") {
   // Warunek celu przy użyciu (rules/wymagania-celu.mjs).
   if (c.wymagaCelu) w.wymagaCelu = c.wymagaCelu;
   if (c.wymagaPoziomu) w.wymagaPoziomu = c.wymagaPoziomu;
+  // Skrypty działające u celu, dopóki trwa efekt (Litanie).
+  if (c.skrypty?.length) w.skrypty = [...c.skrypty];
   return w;
 }
 

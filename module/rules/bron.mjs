@@ -100,6 +100,9 @@ export function cechyBroni({ rodzaje = [], progStanu = 0, zaciecie = 0 } = {}) {
 }
 
 /** Broń improwizowana rozpada się po 3 atakach. */
+/** Ile poziomów Siły brakuje do wymaganej przez broń (pole `wymaganaSila`, 0 = bez wymagania). */
+export const brakujacaSila = (wymagana = 0, sila = 0) => Math.max(0, (Number(wymagana) || 0) - (Number(sila) || 0));
+
 export const ATAKI_IMPROWIZOWANEJ = 3;
 
 /**

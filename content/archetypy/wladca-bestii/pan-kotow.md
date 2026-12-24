@@ -45,6 +45,12 @@ skrypty:
   # Poziom 7 – Kocia Flanka: gdy towarzysz stoi obok ciebie, jego atak wręcz jest jak z Pełnej Flanki (z mapy).
   - skrypt: kociaFlanka
     odPoziomu: 7
+  # Poziom 5 – Natarcie: trafienie daje na karcie ataku przycisk „Natarcie” na trafionego.
+  - skrypt: natarcie
+    odPoziomu: 5
+  # Poziom 8 – Przygotowane Natarcie: po Przygotowaniu w tej turze przycisk „Natarcie” także po chybieniu.
+  - skrypt: przygotowaneNatarcie
+    odPoziomu: 8
   # Poziom 6 – Znikające: po nokaucie od twojego ataku albo ataku towarzysza czat przypomina o Skoku.
   - skrypt: znikajace
     odPoziomu: 6
@@ -84,7 +90,7 @@ Gdy używasz akcji Ruch, możesz wykonać Podstawowy Ruch również swoim Kocim 
 > **Natarcie** (reakcja)
 > Jeśli twój atak trafił przeciwnika, możesz poświęcić reakcję, by twój Koci Towarzysz natychmiast wykonał Atak na tego przeciwnika. Przeciwnik musi być w zasięgu twojego towarzysza.
 
-*W Foundry: na liście akcji jest przycisk „Natarcie” (reakcja Komendy): otwiera okno ataku towarzysza.*
+*W Foundry: gdy twój atak trafi, karta ataku ma przy trafionym przycisk „Natarcie”: wskazuje go jako cel i otwiera okno ataku towarzysza, a Komenda zużywa twoją Reakcję. Ten sam przycisk jest na liście akcji (reakcja Komendy). Zasięgu towarzysza system nie sprawdza.*
 
 ## Poziom 6 – Znikające
 
@@ -102,7 +108,7 @@ Jeśli Lwi Towarzysz znajduje się na polu sąsiadującym z tobą, jego ataki tr
 
 Zawsze po użyciu Przygotowania możesz wykonać Natarcie na dowolnego wroga w zasięgu Zwierzęcego Towarzysza.
 
-*W Foundry: użyj przycisku „Natarcie”. Warunku trafienia przeciwnika system nie sprawdza.*
+*W Foundry: gdy w tej turze użyłeś Przygotowania, karta każdego twojego ataku ma przycisk „Natarcie” także po chybieniu. Na innego wroga użyj „Natarcia” z listy akcji. Zasięgu towarzysza system nie sprawdza.*
 
 ## Poziom 9 – Koci Apetyt
 

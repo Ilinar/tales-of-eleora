@@ -9,7 +9,7 @@ import { efektOkrzyku } from "../rules/magia.mjs";
 import { rozstrzygnijAtak, rozstrzygnijSpor } from "../rules/starcie.mjs";
 import { policzObrazenia, stanyZBroni, stanyZAtutow, polaczStany, penetracjaZPrzebic } from "../rules/obrazenia.mjs";
 import { cechyBroni } from "../rules/bron.mjs";
-import { preparatyCelu, obrazeniaKontry, atakiOkazyjne, skutkiTrafien, obrazeniaKietlicza } from "../rules/skrypty.mjs";
+import { preparatyCelu, obrazeniaKontry, atakiOkazyjne, skutkiTrafien, obrazeniaKietlicza, stanyPrzyPudle, zatrucieZaFizyczne, kopiaPeka } from "../rules/skrypty.mjs";
 import { ochronaZAtutow } from "../rules/atuty.mjs";
 import { listaNakladania } from "../rules/efekty-czasowe.mjs";
 import { wydajHeroizm, wydajZasob } from "../rules/heroizm.mjs";
@@ -92,10 +92,12 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
     // ataku po Uniku (Przekierowanie).
     const kontra = obrazeniaKontry(o.kontra ?? [], { reakcja: o.reakcja, sukcesyAtaku: ocena.sukcesy, sukcesyObrony: o.sukcesy, trafienie: false });
     const zObrony = { ...(kontra.length ? { kontra } : {}), ...(o.przekierowanie && o.reakcja === "unik" ? { przekierowanie: o.przekierowanie } : {}), ...zOkazji };
+    // Litania Nieuniknionego Ognia (skrypt efektu na atakującym): chybiony atak i tak Podpala (przycisk na karcie).
+    const przyPudle = stanyPrzyPudle(e);
     // Przytłaczająca Siła: chybiony atak i tak zadaje obrażenia Obuchowe (połowa Siły), przez Odporność.
-    if (!(e.pudlo > 0)) return { ...r, ...zObrony };
+    if (!(e.pudlo > 0)) return { ...r, ...zObrony, ...(przyPudle.length ? { stany: przyPudle } : {}) };
     const pudlo = policzObrazenia({ typ: "obuchowe", bazowe: e.pudlo, odpornosc: e.bezOchrony ? 0 : o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona });
-    return { ...r, obrazenia: [pudlo], stany: [], pudlo: true, ...zObrony };
+    return { ...r, obrazenia: [pudlo], stany: przyPudle, pudlo: true, ...zObrony };
   }
   // Rozpoznanie Gruntu: obrażenia broni 0 (zadają je tylko Przebicia i premie), a trafienie daje atakującemu Celowanie +1
   // na trafionym (przycisk na karcie). `bezObrazen`: zapis z kart ataku sprzed tej zmiany, liczony tak samo.
@@ -148,6 +150,9 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   // Kietlicz: dodatkowe bijaki za Przebicia, osobna pozycja bez Pancerza.
   const bijaki = e.kietlicz ? obrazeniaKietlicza(r.przebicie) : 0;
   if (bijaki > 0) obrazenia.push({ ...policzObrazenia({ typ: typAtaku(karta), bazowe: bijaki, odpornosc: o.odpornosc, minusOdpornosci, oszolomiony: o.oszolomiony, ochrona: o.ochrona }), zrodlo: "kietlicz" });
+  // Litania Wypalonej Ziemi: tyle Zatrucia, ile Obrażeń Fizycznych zadają wszystkie części ataku (po Pancerzu).
+  const zatrucie = zatrucieZaFizyczne(o, obrazenia);
+  if (zatrucie > 0) obrazenia.push({ ...policzObrazenia({ typ: "zatrucie", bazowe: zatrucie, nieuniknione: true }), zrodlo: "wypalonaZiemia" });
   const stany = polaczStany(
     stanyZBroni(b.rodzaje, glowne.wynik, b.progStanu, { wszystkie: b.poziomStanu ?? 0, ...(e.poziomyStanow ?? {}) }),
     stanyZAtutow(e.stanyAtutow, { zadane: glowne.wynik, typ: glowne.typDocelowy, przebicie: r.przebicie }), skutki.stany);
@@ -363,13 +368,24 @@ function kontekst(karta) {
           odrzucenieOpis: wynik?.odrzucenie ? game.i18n.format(wynik.odrzucenieWlasne ? "EL.Karta.odrzucenieWlasne" : "EL.Karta.odrzucenie", { ile: wynik.odrzucenie }) : "",
           // Atak Okazyjny na trafionego (Wystawienie, Wściekły Atak…), na atakującego (Kontratak, Riposta…) albo na
           // wskazanego przeciwnika (Mistrz Wojny). Przycisk z `kto` widzi MG i właściciel tej postaci.
-          okazjeOpis: wynik?.okazje?.map(x => ({ ...x, kto: x.kto ?? "",
-            nazwa: x.przeciw === "cel" ? cel.nazwa : x.przeciw === "dowolny" ? game.i18n.localize("EL.Karta.okazyjnyDowolny")
-              : fromUuidSync(karta.aktor, { strict: false })?.name ?? "",
-            atakuje: x.kto ? fromUuidSync(x.kto, { strict: false })?.name ?? "" : "" }))
+          // Pozycja listy akcji z karty (`pozycja`: Oplucie, Wyzwanie, Natarcie…) i darmowy Atak Okazyjny (`darmowy`).
+          okazjeOpis: wynik?.okazje?.map(x => {
+            const nazwa = x.przeciw === "cel" ? cel.nazwa : x.przeciw === "dowolny" ? game.i18n.localize("EL.Karta.okazyjnyDowolny")
+              : fromUuidSync(karta.aktor, { strict: false })?.name ?? "";
+            const atakuje = x.kto ? fromUuidSync(x.kto, { strict: false })?.name ?? "" : "";
+            const d = { nazwa, zrodlo: x.zrodlo, atakuje, pozycja: x.pozycja ?? "" };
+            return { ...x, kto: x.kto ?? "", pozycja: x.pozycja ?? "", nazwa, atakuje,
+              etykieta: game.i18n.format(x.pozycja ? "EL.Karta.pozycjaZKarty" : x.darmowy ? "EL.Karta.okazyjnyDarmowy" : "EL.Karta.okazyjnyZrodlo", d),
+              podpowiedz: game.i18n.format(x.pozycja ? "EL.Karta.pozycjaZKartyOpis" : x.darmowy ? "EL.Karta.okazyjnyDarmowyOpis"
+                : x.kto ? "EL.Karta.okazyjnyKtoOpis" : "EL.Karta.okazyjnyOpis", d) };
+          })
         };
       })
     };
+    // Kopia (skrypt broni `kopia`): po trafieniu przycisk rzutu k6 na złamanie; Kopiejnik obniża próg (czat/karty.mjs → kopiaZKarty).
+    const kopia = karta.atak.efekty?.kopia;
+    if (kopia && ctx.atak.cele.some(c => c.wynik?.trafienie)) ctx.atak.kopiaOpis = { ...kopia,
+      podpowiedz: game.i18n.format("EL.Karta.kopiaOpis", { nazwa: kopia.nazwa, prog: kopia.prog }) };
   }
   return ctx;
 }
@@ -615,8 +631,8 @@ export async function zadajZKarty({ wiadomosc, cel, stan = null, samo = false },
   const aktor = await fromUuid(c0.aktor);
   if (!aktor) return;
   const wynik0 = wynikCelu(przed, c0);
-  // Obrażenia przy pudle (Przytłaczająca Siła) też zadaje się z karty.
-  if (!wynik0?.trafienie && !wynik0?.pudlo) return;
+  // Obrażenia przy pudle (Przytłaczająca Siła) i stan przy pudle (Litania Nieuniknionego Ognia) też idą z karty.
+  if (!wynik0?.trafienie && !wynik0?.pudlo && !(stan && wynik0?.stany?.some(s => s.id === stan))) return;
   // Bez MG w grze gracz nie oznaczy cudzej karty: przycisk zostałby i obrażenia weszłyby drugi raz.
   if (!uprawniony(nadawca, c0.aktor) || !wiadomoscDoZapisu(message)) return;
   // Najpierw oznaczenie karty, potem obrażenia: dwuklik nie zadaje ich dwa razy ani nie liczy podwójnie pamięci walki.
@@ -808,10 +824,10 @@ async function opiekaZKarty({ wiadomosc, cel }, nadawca) {
  * atakujący (`atakujacy`), którego żeton na bieżącej scenie zostaje wskazany; przy `dowolny` (Mistrz Wojny) cel
  * wskazuje gracz klawiszem T.
  */
-async function atakOkazyjnyZKarty(karta, i, przeciw, { szybki = false, kto = "", zrodlo = "" } = {}) {
+async function atakOkazyjnyZKarty(karta, i, przeciw, { szybki = false, kto = "", zrodlo = "", pozycja = "" } = {}) {
   const c = karta.atak?.cele[i];
   // Kilka przycisków przeciw temu samemu (Kontratak i Trening Towarzysza): wybór po źródle przycisku.
-  const pasuja = c ? (wynikCelu(karta, c)?.okazje ?? []).filter(x => x.przeciw === przeciw && (x.kto ?? "") === kto) : [];
+  const pasuja = c ? (wynikCelu(karta, c)?.okazje ?? []).filter(x => x.przeciw === przeciw && (x.kto ?? "") === kto && (x.pozycja ?? "") === pozycja) : [];
   const okazja = pasuja.find(x => zrodlo && x.zrodlo === zrodlo) ?? pasuja[0] ?? null;
   if (!okazja) return;
   const uuid = przeciw === "cel" ? c.aktor : przeciw === "atakujacy" ? karta.aktor : "";
@@ -831,8 +847,40 @@ async function atakOkazyjnyZKarty(karta, i, przeciw, { szybki = false, kto = "",
     if (zeton) zeton.setTarget(true, { releaseOthers: true, groupSelection: false });
     else ui.notifications.warn(game.i18n.localize("EL.Uwaga.okazyjnyBezZetonu"));
   }
-  const { atakOkazyjny } = await import("../walka/zdolnosci.mjs");
-  return atakOkazyjny(aktor, { szybki });
+  const { atakOkazyjny, uzyjPozycjiZNazwy } = await import("../walka/zdolnosci.mjs");
+  // Oplucie, Wyzwanie, Drwina, Natarcie, Okazja!: pozycja z listy akcji tej postaci, z jej kosztem i oknem.
+  if (okazja.pozycja) return uzyjPozycjiZNazwy(aktor, okazja.pozycja, { szybki });
+  return atakOkazyjny(aktor, { szybki, darmowy: !!okazja.darmowy });
+}
+
+/**
+ * Kopia: rzut k6 po trafieniu; wynik do progu (3, z Kopiejnikiem 2) łamie kopię. Karta w czacie podaje wynik; złamaną
+ * kopię gracz usuwa z ekwipunku sam (system jej nie kasuje).
+ */
+async function kopiaZKarty(message, karta) {
+  const kopia = karta.atak?.efekty?.kopia;
+  const aktor = kopia && await fromUuid(karta.aktor);
+  if (!aktor?.isOwner) return;
+  const rzut = await new Roll("1d6").evaluate();
+  const zlamana = kopiaPeka(rzut.total, kopia.prog);
+  await rzut.toMessage({ speaker: ChatMessage.implementation.getSpeaker({ actor: aktor }),
+    flavor: game.i18n.format(zlamana ? "EL.Karta.kopiaZlamana" : "EL.Karta.kopiaCala", { nazwa: kopia.nazwa, prog: kopia.prog }) });
+  return zlamana;
+}
+
+/**
+ * Trzecie Oko (Strzyga, skrypt `trzecieOko`): atakujący bez Celowania na celu robi test Hartu o Trudności 2, a po porażce
+ * traci Akcję (śledzi, nie blokuje: przycisk zostaje, a Akcję można przywrócić na karcie postaci).
+ */
+async function trzecieOkoZKarty(karta, i, { szybki = false } = {}) {
+  const c = karta.atak?.cele[i];
+  if (!c?.trzecieOko) return;
+  const aktor = await fromUuid(karta.aktor);
+  if (!aktor?.isOwner) return;
+  const { testStatystyki } = await import("../walka/testy.mjs");
+  const wynik = await testStatystyki(aktor, "hart", { szybki, reakcja: false, trudnosc: 2, podtytul: "EL.Karta.trzecieOkoPodtytul" });
+  if (wynik && !wynik.ocena?.zdany) await aktor.uzyjAkcji();
+  return wynik;
 }
 
 export async function zadajKontre({ wiadomosc, cel }, nadawca) {
@@ -1054,7 +1102,9 @@ async function obsluzAkcje(message, d, ev) {
       const { przekierujAtak } = await import("../walka/atak.mjs");
       return przekierujAtak(message, Number(d.cel));
     }
-    case "okazyjny": return atakOkazyjnyZKarty(karta, Number(d.cel), d.przeciw, { szybki: ev.shiftKey, kto: d.kto ?? "", zrodlo: d.zrodlo ?? "" });
+    case "kopia": return kopiaZKarty(message, karta);
+    case "trzecieOko": return trzecieOkoZKarty(karta, Number(d.cel), { szybki: ev.shiftKey });
+    case "okazyjny": return atakOkazyjnyZKarty(karta, Number(d.cel), d.przeciw, { szybki: ev.shiftKey, kto: d.kto ?? "", zrodlo: d.zrodlo ?? "", pozycja: d.pozycja ?? "" });
     case "celowanie": {
       // Rozpoznanie Gruntu: atakujący dostaje Celowanie +1 na trafionym przeciwniku.
       const c = karta.atak?.cele[Number(d.cel)];

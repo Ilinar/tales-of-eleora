@@ -2,6 +2,14 @@
 typ: typ
 nazwa: Psubrat
 archetyp: Władca Bestii
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 5 – Rozszarpanie: przeciwnik Unieruchomiony przez psa zaczyna Krwawić (przycisk na karcie Komendy).
+  - odPoziomu: 5
+    nazwa: Rozszarpanie
+    wymagaCelu: unieruchomienie
+    stany:
+      - stan: krwawienie
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu). „towarzysz: rzut” = efekt w oknach rzutu
 # Zwierzęcego Towarzysza (bestii), nie w twoich.
 efekty:
@@ -73,7 +81,7 @@ Po użyciu komendy Broń się przeciwnik, który atakuje twojego Psiego Towarzys
 > **Rozszarpanie** (reakcja)
 > Tej reakcji możesz użyć tylko na początku swojej tury, jeśli twój Psi Towarzysz unieruchamia przeciwnika za pomocą Przytrzymania – przeciwnik zaczyna Krwawić.
 
-*W Foundry: przycisk „Rozszarpanie” na liście akcji (reakcja Komendy) ogłasza je w czacie. Stan Krwawienie nałóż na przeciwnika ręcznie (HUD żetonu).*
+*W Foundry: wskaż przeciwnika (klawisz T) i kliknij „Rozszarpanie” na liście akcji (reakcja Komendy). Karta w czacie ma przycisk „Nałóż”, który daje mu 1 poziom Krwawienia. Gdy wskazany przeciwnik nie jest Unieruchomiony, system ostrzega (nie blokuje). Czy unieruchomił go właśnie twój pies Przytrzymaniem i czy to początek twojej tury, system nie sprawdza.*
 
 ## Poziom 6 – Wystawienie
 

@@ -228,8 +228,28 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
     await kartaEfektow(aktor, formula, karta);
     if (!ocena.koniec) await aktor.update({ "system.magia.inkantacja.karta": stan.kroki.length });
   }
+  // Powrót do zdrowia (Brązowi Magowie): Zamknięcie Formuły Welesa leczy 1 punkt życia za każde Przebicie tego testu.
+  if (ocena.koniec && formula.name === FORMULA_POWROTU_DO_ZDROWIA) await kartaPowrotuDoZdrowia(aktor, Math.max(0, sukcesy - trudnosc));
   if (ocena.koniec) await koniecZaklecia(aktor);
   return wynik;
+}
+
+/** Formuła, której Zamknięcie leczy ze zdolnością Powrót do zdrowia (skrypt `powrotDoZdrowia`). */
+const FORMULA_POWROTU_DO_ZDROWIA = "Formuła Welesa";
+
+/**
+ * Karta „Nałóż” z leczeniem Powrotu do zdrowia: efekt czasowy zdolności, „Ile razy” równe Przebiciom testu Zamknięcia.
+ * Leczenie idzie tylko na rzucającego.
+ */
+async function kartaPowrotuDoZdrowia(aktor, przebicia) {
+  const x = (aktor.system.skrypty ?? []).find(k => k.skrypt === "powrotDoZdrowia");
+  const item = x && aktor.items.get(x.id);
+  if (!item || przebicia <= 0) return;
+  const d0 = daneNakladania(aktor, item, { razy: przebicia });
+  if (!d0) return;
+  // Leczenie tylko na rzucającego, bez wyboru celu (jak Wezwanie Inwokacji na siebie, walka/wiara.mjs).
+  const d = { ...d0, cele: [{ aktor: aktor.uuid, nazwa: aktor.name }], tylkoCele: true };
+  await naCzat(`<p>${esc(F("EL.Arkana.powrotDoZdrowia", { zrodlo: item.name, ile: przebicia }))}</p>`, { aktor, nakladanie: [{ ...d, uzycie: true }] });
 }
 
 /** Karta odchylenia (Na Kogoś, Na Miejsce): metry i kierunek z 1k8. W sporze liczba zależy od wyniku Obrony celu. */

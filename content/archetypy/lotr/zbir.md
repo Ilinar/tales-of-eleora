@@ -9,6 +9,10 @@ efekty:
     nazwa: Brudne Sztuczki
     koszt: bezReakcji
     odPoziomu: 3
+  # Poziom 5 – Grad Ciosów: ramka reakcji podświetlona po Brudnych Sztuczkach w tej rundzie (warunek dla ramki).
+  - reakcja: Grad Ciosów
+    gdy: brudneSztuczkiWRundzie
+    odPoziomu: 5
   # Poziom 10 – Wir Pięści: pierwszy Grad Ciosów w turze bez Reakcji (pozycja kosztu w oknie ataku).
   - ulga: zdolnosc
     nazwa: Grad Ciosów
@@ -80,7 +84,7 @@ Nie musisz wykonywać reakcji, aby wykonać Brudne Sztuczki – zawsze gdy wykon
 **Grad Ciosów **(reakcja Ataku Okazyjnego)
 Wykonaj Atak Okazyjny. Tej reakcji możesz użyć zawsze, gdy użyjesz Brudnych Sztuczek.
 
-*W Foundry: przycisk „Grad Ciosów” na liście reakcji otwiera okno Ataku Okazyjnego i zużywa Reakcję. System nie sprawdza, czy użyłeś Brudnych Sztuczek.*
+*W Foundry: przycisk „Grad Ciosów” na liście reakcji otwiera okno Ataku Okazyjnego i zużywa Reakcję. W walce jest podświetlony po Brudnych Sztuczkach (także z okna ataku albo Z Bara!) w tej rundzie, a bez nich użycie tylko ostrzega.*
 
 ## Poziom 6 – Przepychanie
 

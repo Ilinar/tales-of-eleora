@@ -20,6 +20,8 @@ import { kartaZdolnosci } from "./zdolnosci.mjs";
 import { wybierzKoszt, zapiszDzialanie } from "./ulgi.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { prostokat, siatkaSceny } from "./polozenie.mjs";
+import { naTymPolu } from "../rules/polozenie.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -114,6 +116,7 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
     for (const t of [towarzysz, ...sasiedzi]) await t.zapiszZdarzenia(uzycie);
     // Bezpieczny Splot (Żmijołap): przycisk „Nałóż” z premią Broń się dla oplatanej postaci (wskazanej).
     const splot = skrypty.find(x => x.skrypt === "bezpiecznySplot");
+    if (splot) ostrzezenieOplatania(towarzysz, splot.zrodlo);
     await zaplac(aktor, rodzaj);
     await zapiszDzialanie(aktor, co, uzycie);
     const nalozone = [towarzysz, ...sasiedzi].map(t => t.name).join(", ");
@@ -131,7 +134,24 @@ export async function uzyjKomendy(aktor, z, { szybki = false } = {}) {
   // Pomocne Przeczucie (Żmijołap): efekt nakładany atutu (Intuicja do Obrony oplatanego sojusznika) z przyciskiem „Nałóż”.
   const pomocne = z.komenda === "przeczucie" ? (aktor.system.skrypty ?? []).filter(x => x.skrypt === "pomocnePrzeczucie")
     .map(x => daneNakladania(aktor, aktor.items.get(x.id))).filter(Boolean) : [];
+  if (pomocne.length) ostrzezenieOplatania(towarzysz, pomocne[0].nazwa);
   return kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: `${dopisek}${przeczucie}`, nakladanie: pomocne });
+}
+
+/**
+ * Bezpieczny Splot, Pomocne Przeczucie: ostrzeżenie, gdy wskazana postać (klawisz T, poza towarzyszem) nie stoi na polu
+ * żetonu towarzysza na bieżącej scenie, czyli towarzysz nie jest wokół niej Opleciony (jak przy Wężowej Flance). Bez
+ * żetonu towarzysza na tej scenie nic (śledzi, nie blokuje).
+ */
+function ostrzezenieOplatania(towarzysz, zrodlo) {
+  if (!canvas?.scene) return;
+  const siatka = siatkaSceny();
+  const zeton = towarzysz.getActiveTokens(true).find(t => t.scene === canvas.scene);
+  if (!zeton) return;
+  const pole = prostokat(zeton.document, siatka);
+  const nie = [...(game.user.targets ?? [])].filter(t => t.actor && t.actor.uuid !== towarzysz.uuid && t.scene === canvas.scene
+    && !naTymPolu(prostokat(t.document, siatka), pole, siatka)).map(t => t.name);
+  if (nie.length) ui.notifications.warn(F("EL.Towarzysz.nieOplatany", { zrodlo, towarzysz: towarzysz.name, cele: nie.join(", ") }));
 }
 
 /**

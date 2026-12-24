@@ -47,7 +47,8 @@ export function warunekPozycjiListy(aktor) {
     const d = WARUNKI_GDY[z?.gdy];
     if (!d) return null;
     if (!d.pamiec) return z.gdy in pozaPamiecia() ? !!pozaPamiecia()[z.gdy] : null;
-    return !!warunek(d.pamiec, z.koszt?.rodzaj === "darmowa" ? [zdarzenieUzycia(z.nazwa)] : []);
+    // Pozycja „darmowe” i warunek „raz na turę” (`bez`): samo użycie kończy warunek.
+    return !!warunek(d.pamiec, z.koszt?.rodzaj === "darmowa" || d.pamiec.bez ? [zdarzenieUzycia(z.nazwa)] : []);
   };
 }
 
@@ -57,11 +58,13 @@ function warunkiWskazanego(aktor) {
   return warunkiCelowania(aktor.system.walka?.cele ?? [], t ? { stany: t.actor.stany ?? {}, reakcje: t.actor.system?.reakcje?.wartosc ?? 0 } : null);
 }
 
-/** Warunki z metrów przebytych w tej turze (`poSzarzy`, `przebyteCzteryMetry`), jak przy karcie postaci (data/actor.mjs). */
+/** Warunki z metrów przebytych w tej turze (`poSzarzy`, `przebyteCzteryMetry`, `ruchWTurze`, `bezRuchuWTurze`), jak przy karcie postaci (data/actor.mjs). */
 export function warunkiZMetrow(aktor) {
   const metry = Number(aktor.metryWTurze) || 0;
   const krotka = aktor.items.some(i => i.type === "przedmiot" && i.system?.skrypt === "krotkaSzarza" && dzialaPrzedmiot(i.system));
-  return { poSzarzy: poSzarzy(metry, { krotka }), przebyteCzteryMetry: metry >= 4 };
+  // Akcja Ruchu albo przesunięty żeton w tej turze (Bieg Medyka) i tura bez nich (Żółwie Tępo); poza walką warunków nie ma.
+  const ruchWTurze = !!aktor.pamiec && (metry > 0 || aktor.licznikZdarzen()("uzycie:ruch", "tura") > 0);
+  return { poSzarzy: poSzarzy(metry, { krotka }), przebyteCzteryMetry: metry >= 4, ruchWTurze, bezRuchuWTurze: !!aktor.pamiec && !ruchWTurze };
 }
 
 /** Ostrzeżenie przy użyciu pozycji, której warunek nie jest spełniony (gracz i tak może jej użyć). */

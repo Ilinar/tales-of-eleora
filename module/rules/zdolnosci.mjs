@@ -170,7 +170,9 @@ export function pozycjaDarmowa(efekt, nazwaAtutu) {
   if (!d) return null;
   const zasob = ZASOBY[efekt.zasob] ? efekt.zasob : null;
   const umiejetnosc = d.wywolanie === "okrzyk" && UMIEJETNOSCI[efekt.umiejetnosc] ? { umiejetnosc: efekt.umiejetnosc } : {};
-  return { nazwa: efekt.nazwa || nazwaAtutu, koszt: parsujKoszt(d.koszt), wywolanie: d.wywolanie, zasob, ...umiejetnosc };
+  // Darmowe Celowanie z kilkoma znacznikami naraz (Prowadzący do Celu: 1 i 1 więcej za każde Wzmocnienie).
+  const ile = d.wywolanie === "celowanie" && Math.floor(Number(efekt.wartosc)) > 1 ? { ile: Math.floor(Number(efekt.wartosc)) } : {};
+  return { nazwa: efekt.nazwa || nazwaAtutu, koszt: parsujKoszt(d.koszt), wywolanie: d.wywolanie, zasob, ...umiejetnosc, ...ile };
 }
 
 /** Koszt Komendy z pola efektu: pusty albo nieznany = akcja. */
@@ -239,12 +241,16 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
     }
     for (const e of item.system?.efekty ?? []) {
       const opis = e.opis ? `<p>${escape(e.opis)}</p>` : "";
-      // Warunek z pamięci walki (Płynny Ruch po Dobyciu): lista podświetla przycisk, gdy warunek jest spełniony.
-      const gdy = WARUNKI_GDY[e.gdy]?.pamiec ? { gdy: e.gdy } : {};
+      // Warunek z pamięci walki albo ze stanu postaci (Ruchome Cienie, Żółwie Tępo; walka/zdarzenia-akcji.mjs → warunekPozycjiListy).
+      const gdy = WARUNKI_GDY[e.gdy]?.pamiec || WARUNKI_GDY[e.gdy]?.postac ? { gdy: e.gdy } : {};
       if (e.rodzaj === "reakcja") {
         // Atak Okazyjny (Kontra, Moment Słabości) albo atak za Reakcję (Pikujący Sokół): okno ataku, które zużywa
         // Reakcję, z osobnym kluczem jak przy „darmowe”. Bez „atak”: sama reakcja z opisem.
         const r = pozycjaReakcji(e, item.name);
+        // Reakcja z warunkiem o nazwie ramki z opisu tego wpisu (albo jego archetypu): warunek dostaje ramka, bez drugiego
+        // przycisku (Grad Ciosów po Brudnych Sztuczkach, Szybkie sterowanie raz na turę).
+        const ramka = gdy.gdy && lista.find(x => x.zrodlo === (opcje.zrodlo ?? item.name) && x.nazwa === r.nazwa && x.koszt?.rodzaj === "reakcja");
+        if (ramka) { ramka.gdy = gdy.gdy; continue; }
         dodaj({ nazwa: r.nazwa, koszt: r.koszt, opis },
           { zrodlo: item.name, grupa, itemId: item.id, ...opcje,
             ...(r.klucz ? { kluczId: `${opcje.kluczId ?? item.id}${r.klucz}`, wywolanie: r.wywolanie } : {}),
@@ -254,7 +260,7 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
         // Osobny klucz: ramka w opisie atutu może mieć tę samą nazwę (Postawa Sowy).
         if (z) dodaj({ nazwa: z.nazwa, koszt: z.koszt, opis },
           { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#darmowe`, wywolanie: z.wywolanie, zasob: z.zasob,
-            ...(z.umiejetnosc ? { umiejetnosc: z.umiejetnosc } : {}), ...gdy });
+            ...(z.umiejetnosc ? { umiejetnosc: z.umiejetnosc } : {}), ...(z.ile ? { ile: z.ile } : {}), ...gdy });
       }
     }
     // Preparat w walce (PREPARATY_ATUTOW): pozycja, która zakłada na postać efekt z wybraną recepturą.

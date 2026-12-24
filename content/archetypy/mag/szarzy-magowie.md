@@ -32,6 +32,9 @@ skrypty:
   # Poziom 2 – Podtrzymanie Złudzeń: lista Iluzji z Pustej Formuły i przypomnienie na początku tury.
   - skrypt: podtrzymanieZludzen
     odPoziomu: 2
+  # Poziom 10 – Nieustające Omamy: po słowie Podtrzymanie pamięć walki dostaje Przygotowanie.
+  - skrypt: nieustajaceOmamy
+    odPoziomu: 10
   # Poziom 6 – Namacalne Iluzje: okno Słowa Żywiołu za Reakcję pisze, czy trwa Pusta Formuła.
   - skrypt: namacalneIluzje
     odPoziomu: 6
@@ -106,4 +109,4 @@ Gdy używasz Przerażających Wizji, ich efekt wpływa na wszystkich przeciwnik�
 
 Po użyciu Podtrzymania Złudzeń jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
 
-*W Foundry: system tego nie liczy. Zdolności „po Przygotowaniu” stosuj wtedy tak, jakbyś je wykonał.*
+*W Foundry: w walce po Inkantacji słowa Podtrzymanie system liczy to tak, jakbyś wykonał Przygotowanie: zdolności „po Przygotowaniu” działają same. Akcji ani Reakcji to nie zmienia.*

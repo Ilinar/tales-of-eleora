@@ -38,7 +38,8 @@ export function zatrucieReceptury(system = {}, efekty = []) {
  * (Łaska, Szepty) i jednorazowy znacznik testu albo obrony (rules/znaczniki.mjs) też coś nakładają: samą nazwę na postaci.
  */
 export const maCzasowy = czasowy => !!(czasowy?.efekty?.length || czasowy?.stany?.length || czasowy?.obrazenia?.length
-  || czasowy?.zdejmij?.length || czasowy?.podnies?.length || czasowy?.znacznik || czasowy?.jednorazowy === "test" || czasowy?.jednorazowy === "obrona");
+  || czasowy?.zdejmij?.length || czasowy?.podnies?.length || czasowy?.znacznik || czasowy?.jednorazowy === "test" || czasowy?.jednorazowy === "obrona"
+  || czasowy?.skrypty?.length);
 
 /**
  * Efekty z mnożnikiem `naPoziom` przeliczone na stałą wartość: liczy się atrybut rzucającego, nie celu.
@@ -56,6 +57,17 @@ export function efektyRzucajacego(efekty = [], pule = {}) {
  * @param {{wartosc: number, naPoziom?: string}[]} obrazenia
  * @param {Record<string, number>} pule  pule atrybutów używającego
  */
+/**
+ * Efekt nakładany z karty pozycji listy akcji `nazwa`: obrażenia z polem `pozycja` zostają tylko przy tej pozycji (dwie
+ * Komendy jednego poziomu: Duszenie i Ugryzienie), a efekt dostaje nazwę pozycji. null, gdy nie zostaje nic do nałożenia.
+ */
+export function nakladanieDlaPozycji(d, nazwa = "") {
+  if (!d || !(d.obrazenia ?? []).some(o => o.pozycja)) return d;
+  const obrazenia = d.obrazenia.filter(o => !o.pozycja || o.pozycja === nazwa).map(({ pozycja, ...o }) => o);
+  if (!obrazenia.length && !d.efekty?.length && !d.stany?.length) return null;
+  return { ...d, obrazenia, nazwa: nazwa || d.nazwa };
+}
+
 export const obrazeniaRzucajacego = (obrazenia = [], pule = {}) => (obrazenia ?? [])
   .map(({ naPoziom, ...o }) => naPoziom ? { ...o, wartosc: (Number(o.wartosc) || 0) * (Number(pule[naPoziom]) || 0) } : o);
 
@@ -153,14 +165,15 @@ export function ktoOdlicza({ koniec = "turaCelu", uzywajacy = "" } = {}, uczestn
  * `sporZMenu`: spór dołączony po rzucie (czat/menu-sporu.mjs) dotyczy tylko tych, którzy odpowiedzieli.
  * `kazdyCel`: efekt działa na każdy cel ataku, także chybiony (preparat Salamandry).
  * `fizyczne`: atak musi zadać celowi co najmniej 1 Obrażenie Fizyczne (trucizna na broni, rules/trucizny.mjs).
+ * `oznaczony`: trafiony cel musi być Oznaczony przez atakującego (Wybicie z rytmu).
  * @param {{zdany: boolean, spor?: {aktor: string, wygrany: boolean}[]|null, sporZMenu?: boolean,
- *   atak?: {aktor: string, trafiony: boolean, obrazenia?: number, fizyczne?: number}[]|null, prog?: number, kazdyCel?: boolean,
- *   fizyczne?: boolean}} o
+ *   atak?: {aktor: string, trafiony: boolean, obrazenia?: number, fizyczne?: number, oznaczony?: boolean}[]|null, prog?: number,
+ *   kazdyCel?: boolean, fizyczne?: boolean, oznaczony?: boolean}} o
  * @param {{aktor: string, nazwa: string}[]} cele  cele zaznaczone przy użyciu
  */
-export function celeNakladania({ zdany, spor = null, sporZMenu = false, atak = null, prog = 0, kazdyCel = false, fizyczne = false }, cele = []) {
+export function celeNakladania({ zdany, spor = null, sporZMenu = false, atak = null, prog = 0, kazdyCel = false, fizyczne = false, oznaczony = false }, cele = []) {
   if (atak) return cele.filter(c => atak.some(a => a.aktor === c.aktor
-    && (kazdyCel || (a.trafiony && (a.obrazenia ?? 0) >= prog && (!fizyczne || (a.fizyczne ?? 0) >= 1)))));
+    && (kazdyCel || (a.trafiony && (a.obrazenia ?? 0) >= prog && (!fizyczne || (a.fizyczne ?? 0) >= 1) && (!oznaczony || !!a.oznaczony)))));
   if (spor) return cele.filter(c => spor.find(s => s.aktor === c.aktor)?.wygrany ?? (sporZMenu && zdany));
   return zdany ? cele : [];
 }
@@ -205,9 +218,11 @@ export const bezLiczby = e => BEZ_LICZBY.includes(e.rodzaj) || (e.rodzaj === "ce
   || (e.rodzaj === "ciemnosc" && e.cel === "bezKary") || (e.rodzaj === "inkantacja" && e.cel === "bezKoncentracji")
   || (e.rodzaj === "kosztRozwoju" && e.cel === "darmowyPoziom") || (e.rodzaj === "okno" && OKNO_BEZ_LICZBY.includes(e.cel));
 const efektRosnie = e => !!e.rosnie && !BEZ_LICZBY.includes(e.rodzaj);
+// Darmowe Celowanie z `rosnie`: 1 znacznik więcej za każdy raz (Prowadzący do Celu; pomnozEfekt dodaje, nie mnoży).
+const celowanieRosnie = e => !!e.rosnie && e.rodzaj === "darmowe" && e.cel === "celowanie";
 
 /** Czy coś w efekcie rośnie z wynikiem. */
-export const rosnie = d => !!(d?.efekty?.some(efektRosnie) || d?.stany?.some(s => s.rosnie || Number(s.silaRosnie) > 0)
+export const rosnie = d => !!(d?.efekty?.some(e => efektRosnie(e) || celowanieRosnie(e)) || d?.stany?.some(s => s.rosnie || Number(s.silaRosnie) > 0)
   || d?.obrazenia?.some(o => o.rosnie) || d?.zdejmij?.some(z => z.rosnie) || d?.podnies?.some(z => z.rosnie));
 
 /**
@@ -329,6 +344,8 @@ export function pomnozEfekt(d, razy, definicje = {}) {
   const efekty = (d.efekty ?? []).filter(e => !efektRosnie(e) || ile)
     .map(e => {
       const { rosnie, ...reszta } = e;
+      // Darmowe Celowanie: 1 znacznik więcej za każdy raz (Prowadzący do Celu), także przy 0 razy.
+      if (celowanieRosnie(e)) return { ...reszta, wartosc: (Number(e.wartosc) || 1) + ile };
       return efektRosnie(e) ? { ...reszta, wartosc: e.wartosc * ile } : reszta;
     });
   // Siła Unieruchomienia rośnie o `silaRosnie` za każdy raz (Pętanie, Łańcuch, strefy Petardy Uklejcowej).

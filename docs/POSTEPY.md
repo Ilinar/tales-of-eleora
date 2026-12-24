@@ -1512,8 +1512,42 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium.
 - [ ] Hiena, Warg, Kokon, Obrona Obrońcy: z celem (klawisz T) bez wymaganego stanu albo z Reakcją obronną w tej turze
       system pokazuje ostrzeżenie, ale pozwala użyć.
 - [ ] Oprawca z Pognębieniem: gdy Przerażony wróg rusza się w zasięgu broni białej, w czacie jest karta Ataku Okazyjnego.
+- [ ] Litania Świętego Ognia i Krwawe Gusła (Szeptun, poziom 7, przycisk na karcie każdych Guseł): „Nałóż” zadaje tyle
+      obrażeń, ile poziomów Podpalenia albo Krwawienia ma cel; cel bez tego stanu nic nie traci.
+- [ ] Wilk i Wilk Alfa: drugie Rozszarpanie podnosi poziom Krwawienia, które już jest, zamiast dodać nowe; przy
+      3 poziomach cel dostaje 3 Obrażenia Fizyczne.
+- [ ] Mazari, droga Rak (poziom 10): Rozerwanie zadaje obrażenia równe Sile Mazari, a przy celu bez 2 poziomów
+      Unieruchomienia ostrzega.
+- [ ] Medyk Bojowy: po nałożeniu Analizy Bitewnej na sojusznika premia do Obrony Medyka się odznacza i wraca, gdy
+      efekt zniknie u sojusznika.
+- [ ] Strzelec Wyborowy: Wybicie z rytmu ma „Nałóż” na karcie ataku tylko przy trafionym, którego strzelec Oznaczył;
+      „Widzę was” po Zasłonie w tej rundzie jest podświetlone i samo wskazuje przeciwników obok.
+- [ ] Trofeum z Rysia: po trzecim użyciu w walce przycisk przestaje być podświetlony i ostrzega.
+- [ ] Prowadzący do Celu z 2 Wzmocnieniami: darmowe Celowanie u dotkniętego kładzie naraz 3 znaczniki (najwyżej do limitu).
+- [ ] Biali Magowie (poziom 9), Bezpieczny Splot, Pomocne Przeczucie: ostrzeżenie, gdy cel nie ma Świetlistego Znaku
+      maga albo nie stoi na polu Towarzysza.
 - **Sprawdźcie szczególnie:** czy zaznaczenia nie pojawiają się, gdy warunek nie jest spełniony (zwłaszcza Sowia
   Pułapka i Taniec Śmierci w kolejnej turze), i czy gracz może je odznaczyć.
+
+### System pamięta, co postać zrobiła w turze (do sprawdzenia przy stole)
+
+Zmienione wpisy trzeba dodać do postaci na nowo z kompendium. Warunki tylko podświetlają przycisk albo pozycję
+i ostrzegają przed użyciem, niczego nie blokują.
+
+- [ ] Zbir (poziom 5): po Brudnej Sztuczce w tej rundzie reakcja Grad Ciosów na liście jest podświetlona; to ta sama
+      pozycja co z ramki, bez drugiej. Tak samo Mordercze Tempo Stalomiota po dwóch Atakach w turze.
+- [ ] Mistrz Stada: Kontratak w czacie po ataku na Mistrza pojawia się tylko wtedy, gdy Mistrz wykonał Przygotowanie
+      w swojej ostatniej turze.
+- [ ] Prowokator: Tu jestem podświetlone po dwóch Okrzykach w turze. Medyk Bojowy: Bieg Medyka po Ruchu albo
+      przesunięciu żetonu. Mazari: Żółwie Tępo, gdy postać się nie ruszała; Atak Żmii tylko raz w turze.
+- [ ] Fechmistrz: Szermiercze podświetlone po Przygotowaniu, także w następnej turze.
+- [ ] Szarzy Magowie (poziom 10): Podtrzymanie zaklęcia działa jak Przygotowanie (zdolności „po Przygotowaniu” działają).
+- [ ] Biali Magowie: po Świetlistym Znaku w tej turze okno zaklęcia ma zaznaczoną premię.
+- [ ] Po Pchnięciu (Czekota: Wymach, Halabardnicze Pchnięcie, Długie Pchnięcie, Droga Łańcucha) albo po Zasłonie
+      (Kolczasta Ściana) następny atak w tej turze liczy zasięg broni białej o 1 metr większy.
+- [ ] Ślizg: przycisk podświetlony po trzecim ataku w turze. Magiczne Celowanie: po dwóch znacznikach Celowania w turze
+      pozycja w oknie Inkantacji zaznacza się sama.
+- **Sprawdźcie szczególnie:** czy podświetlenia znikają w następnej turze i czy liczą się tylko działania tej postaci.
 
 ### System sam liczy wynik ataku (do sprawdzenia przy stole)
 
@@ -1531,6 +1565,23 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium, a bestie przecią
 - [ ] Asan (poziom 6): drugie trafienie towarzysza w tego samego przeciwnika w turze daje w czacie „Nałóż: Oszołomienie”.
 - [ ] Okrzyk Tam! bez żadnego sukcesu: „Nałóż” jest na karcie.
 - [ ] Bezpośrednie Trafienie: rzut preparatem w przeciwnika, który trafi, ma „Nałóż” z 1 obrażeniem Obuchowym.
+- [ ] Mazari (droga Żaba, poziom 7): atak Żabim Skokiem ma na karcie przycisk „Oplucie” na cel.
+- [ ] Oprawca (poziom 1) i Pan Kotów (poziom 5): trafienie daje przycisk „Wyzwanie” albo „Natarcie” z kosztem z listy
+      akcji. Pan Kotów (poziom 8) po Przygotowaniu w tej turze ma „Natarcie” także po chybieniu.
+- [ ] Prowokator (poziom 10): chybiony atak na niego daje przycisk „Drwina”. Treser (poziom 4): chybiony atak na
+      Towarzysza pod Komendą „Broń się” daje przycisk „Okazja!”.
+- [ ] Rzezimieszek (poziom 3): trafienie przez sojusznika, który flankuje cel razem z Rzezimieszkiem, daje mu przycisk
+      Ataku Okazyjnego.
+- [ ] Psubrat (poziom 5) i Żmijołap (poziom 5): karta Komendy ma „Nałóż” z Krwawieniem albo z obrażeniami Duszenia
+      i Ugryzienia (osobne przyciski).
+- [ ] Litanie: Nieuniknionego Ognia (chybienie dotkniętego: „Nałóż: Podpalenie”), Walki z Olbrzymami (chybienie
+      ataku na dotkniętego: jego darmowy Atak Okazyjny), Nieudolnych (chybienie dotkniętego: Atak Okazyjny dla
+      przeciwnika), Wypalonej Ziemi (trafienie dotkniętego: „Zadaj” dodaje Zatrucie za Obrażenia Fizyczne).
+- [ ] Kopia: trafienie ma przycisk rzutu k6; 1–3 łamie kopię, z Kopiejnikiem Eleara (poziom 2) tylko 1–2.
+- [ ] Brązowi Magowie (poziom 9): Zamknięcie Formuły Welesa z Przebiciami daje kartę „Nałóż” z leczeniem dla maga.
+- [ ] Kapelan (poziom 5): „Nałożenie Dłoni” robi test Magii, zmniejsza Koncentrację i daje „Nałóż” z leczeniem za
+      każde 3 sukcesy.
+- [ ] Strzyga: atak bez Celowania na nią ma przycisk testu Hartu o Trudności 2; porażka zabiera Akcję.
 - **Sprawdźcie szczególnie:** czy przyciski znikają, gdy Kość Heroizmu odwróci wynik, i czy Wichrzyciel ani Prowokator
   nie dostają przycisku przy ataku swojego sojusznika na sojusznika.
 

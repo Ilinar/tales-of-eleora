@@ -599,6 +599,19 @@ Kojący Zmierzch), `leczenieZwykle` (leczenie bez limitu Magicznego Leczenia, mi
 na napisie „Nałożono” ją oddaje. Obrażenia z efektu zaklęcia (Arkana, Wiara, Dzika Magia, zwykłe zaklęcia) dostają
 premię z efektu `obrazeniaZaklec` tego, kto nakłada (Animusz).
 
+Obrażenia zależne od postaci (pola pozycji w `obrazenia`):
+- `naPoziom: sila`: `wartosc` razy atrybut tego, kto nakłada (Rozerwanie: obrażenia równe Sile);
+- `zaStanCelu: podpalenie`: `wartosc` razy poziom tego stanu u celu sprzed nałożenia; cel bez stanu nic nie traci
+  (Litania Świętego Ognia, Krwawe Gusła). Premia z Animuszu dochodzi raz. Nie łączy się z `naPoziom`;
+- `gdyStanCelu: krwawienie` z `gdyPoziomCelu: 3`: pozycja liczy się tylko przy celu, który ma co najmniej tyle poziomów
+  tego stanu (Rozszarpanie wilka: 3 obrażenia przy 3 poziomach Krwawienia).
+
+Przy stanie `krwawienie` pole `podnosi: true` podnosi poziom Krwawienia, które cel już ma (to, które trwa najdłużej),
+zamiast dodać nowe; przy 3 poziomach nic się nie dzieje. Cel bez Krwawienia dostaje je zwyczajnie.
+
+W efektach nakładanych `darmowe: celowanie` z `rosnie: true` daje darmowe Celowanie, które kładzie naraz 1 znacznik
+i 1 więcej za każde Wzmocnienie (Prowadzący do Celu), najwyżej do limitu Celowania postaci.
+
 `zdejmij` zdejmuje stany zaraz po kliknięciu „Nałóż”: stan z listy stanów (np. `zmeczenie`, `krwawienie`,
 `podpalenie`), `wybrany` (gracz wybiera w okienku jeden stan celu i cel traci go w całości), `negatywny` (to samo,
 ale bez Inspiracji, Szału, Flankowania i Osaczenia) albo `mikstury` (cel traci efekty mikstur, bez poziomu). Prawy klik na napisie „Nałożono” cofa
@@ -622,6 +635,14 @@ dalej, żeby MG mógł poprawić stan.
 `trwaDo` zastępuje tury: `zaklecie` (do końca albo zerwania zaklęcia tego, kto nałożył; gdy jego zaklęcie już się
 skończyło, liczą się `tury`), `walka` (do usunięcia walki z trackera). `trwaZeStanem` to stan z `stany` tego samego
 efektu: gdy jego poziom spadnie do 0 (gaszenie Podpalenia, zdjęcie ikony), znika cały efekt.
+
+`skrypty` (lista kluczy z tabeli skryptów niżej) działają u celu, dopóki trwa efekt: Litania z `skrypty: [okazjaPoChybieniu]`
+daje dotkniętemu darmowy Atak Okazyjny po chybieniu (`wiara/litanie-uswiecenia/litania-walki-z-olbrzymami.md`). Efekt
+z samymi `skrypty`, bez `efekty` i `stany`, jest poprawny.
+
+Pozycja `obrazenia` może mieć `pozycja: Nazwa`: przycisk „Nałóż” z tymi obrażeniami pokazuje się osobno, pod tą nazwą,
+przy karcie pozycji listy akcji o tej nazwie (dwie Komendy jednego poziomu: Duszenie i Ugryzienie w
+`archetypy/wladca-bestii/zmijolap.md`).
 
 `wymagaCelu` to warunek celu: stan z listy stanów (z `wymagaPoziomu`: co najmniej tyle poziomów) albo
 `bezReakcjiObronnej` (cel nie wykonał w tej turze Uniku, Parowania ani Zasłony). Gdy gracz używa zdolności z listy akcji
@@ -918,6 +939,7 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `poChybieniu` | to samo po każdej obronie (także bez rzutu), po której atak z karty chybi postać | `archetypy/lotr/zabojca.md` |
 | `nalozPoZranieniu` | karta każdego ataku postaci ma przycisk „Nałóż” z efektem cechy albo zdolności (`czasowy`) przy celu, któremu trafienie zadało co najmniej 1 Obrażenie Fizyczne (po Pancerzu, ze wszystkich części ataku) | `bestiariusz/robactwo/kikimora.md` |
 | `nalozPoTrafieniuPreparatem` | to samo przy rzucie preparatem, który trafił cel (każde trafienie) | `atuty/bezposrednie-trafienie.md` |
+| `nalozNaOznaczonym` | to samo przy trafionym celu, którego postać Oznaczyła (Oznaczenie na liście Celowania); „Ile razy” ma domyślnie 1 | `archetypy/strzelec/strzelec-wyborowy.md` |
 | `rozpruwanie` | gdy postać w jednej turze drugi raz zada temu samemu przeciwnikowi obrażenia z karty ataku, przeciwnik dostaje Krwawienie (poziom 1 na 3 tury); tylko w walce prowadzonej w Foundry | `szkoly-fechtunku/rozpruwanie.md` |
 | `przytlaczajacaSila` | każdy atak postaci, który chybi, zadaje obrażenia Obuchowe równe połowie Siły (w górę); karta ataku ma przycisk „Zadaj obrażenia” | `szkoly-fechtunku/przytlaczajaca-sila.md` |
 | `dwaSztychy` | atak z ramki albo darmowego działania tego atutu: obrażenia broni 0, karta liczy obrażenia z samych Przebić; pozycja w oknie ataku ma nazwę atutu albo Akcji Dodatkowej bestii | `szkoly-fechtunku/dwa-sztychy.md`, `bestiariusz/psowate/pies.md` |
@@ -968,6 +990,21 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `dobijajacyStrzal` | gdy ktoś inny trafi przeciwnika do 10 m od postaci (z mapy), a jej założona broń dystansowa jest naładowana, karta ataku ma przy trafionym przycisk jej Ataku Okazyjnego | `archetypy/strzelec/zwiadowca.md` |
 | `szansa` | gdy sojusznik postaci (żeton o tym samym nastawieniu) trafi przeciwnika, karta ataku ma przy trafionym przycisk jej Ataku Okazyjnego (żeton postaci na mapie tej sceny) | `archetypy/herold/wichrzyciel.md` |
 | `karniak` | gdy chybi przeciwnik, na którym działa efekt Okrzyku postaci (z „Nałóż”), karta ataku ma przycisk jej Ataku Okazyjnego na niego (żeton postaci na mapie tej sceny) | `archetypy/herold/prowokator.md` |
+| `zabieWycofanie` | atak Żabim Skokiem (skrypt zdolności `zabiSkok`) ma na karcie przycisk pozycji „Oplucie” z listy akcji na cel ataku | `archetypy/alchemik/mazari.md` |
+| `wyzwanie`, `natarcie` | gdy atak postaci trafi, karta ma przycisk pozycji „Wyzwanie” albo „Natarcie” z jej listy akcji na trafionego | `archetypy/herold/oprawca.md`, `archetypy/wladca-bestii/pan-kotow.md` |
+| `przygotowaneNatarcie` | jak `natarcie`, ale po Przygotowaniu w tej turze przycisk „Natarcie” jest też po chybieniu | `archetypy/wladca-bestii/pan-kotow.md` |
+| `drwina` | gdy atak na postać chybi, karta ma przycisk pozycji „Drwina” z jej listy akcji na atakującego | `archetypy/herold/prowokator.md` |
+| `okazjaTresera` | gdy atak na towarzysza pod Komendą „Broń się” postaci chybi, karta ma przycisk pozycji „Okazja!” | `archetypy/wladca-bestii/treser.md` |
+| `okazjaFlanki` | gdy sojusznik (żeton o tym samym nastawieniu) trafi przeciwnika, którego flankuje razem z postacią (z mapy), karta ma przycisk jej Ataku Okazyjnego | `archetypy/lotr/rzezimieszek.md` |
+| `okazjaPoChybieniu` | (zwykle w `czasowy.skrypty`) gdy atak na postać chybi, karta ma przycisk jej darmowego Ataku Okazyjnego na atakującego | `wiara/litanie-uswiecenia/litania-walki-z-olbrzymami.md` |
+| `chybienieProwokuje` | (zwykle w `czasowy.skrypty`) gdy atak postaci chybi, karta ma przycisk Ataku Okazyjnego na nią dla tego, kto kliknie | `wiara/litanie-klatwy/litania-nieudolnych.md` |
+| `podpaleniePrzyPudle` | (zwykle w `czasowy.skrypty`) gdy atak postaci chybi, karta ma przy celu „Nałóż: Podpalenie” (1 poziom) | `wiara/litanie-uswiecenia/litania-nieuniknionego-ognia.md` |
+| `zatruciePoFizycznych` | (zwykle w `czasowy.skrypty`) trafienie postaci dodaje do „Zadaj” tyle Zatrucia, ile Obrażeń Fizycznych po Pancerzu | `wiara/litanie-klatwy/litania-wypalonej-ziemi.md` |
+| `trzecieOko` | (cecha bestii) atakujący bez Celowania na postaci ma na karcie ataku przycisk testu Hartu o Trudności 2; porażka odejmuje mu Akcję | `bestiariusz/ptaki/strzyga.md` |
+| `kopia` | (pole `skrypt` broni) trafienie tą bronią daje przycisk rzutu k6: 1–3 łamie broń (gracz ją usuwa) | `bron/kopia.md` |
+| `kopiejnik` | kopia łamie się tylko przy 1–2 | `archetypy/kawalerzysta/elear.md` |
+| `powrotDoZdrowia` | Zamknięcie Formuły Welesa daje kartę „Nałóż” z efektem czasowym tej zdolności na rzucającego, „Ile razy” = Przebicia | `archetypy/mag/brazowi-magowie.md` |
+| `nalozenieDloni` | pozycja listy robi test Magii jako Inkantację Wiary (Koncentracja, podtrzymanie Litanii) i daje „Nałóż” z efektem czasowym zdolności, „Ile razy” = sukcesy / 3 | `archetypy/kaplan/kapelan.md` |
 | `mistrzowskaSzermierka` | gdy MG rozpocznie walkę, każdy wrogi uczestnik (żeton o nastawieniu przeciwnym do żetonu postaci) dostaje na liście postaci 1 poziom Celowania | `archetypy/wojownik/fechmistrz.md` |
 | `postrachBitwy` | gdy przeciwnik straci przytomność od obrażeń z karty ataku postaci, system oddaje jej 1 Reakcję, a czat pokazuje przycisk „Atak Okazyjny” | `archetypy/wojownik/berserker.md` |
 | `zmyslZabojcy` | gdy przeciwnik straci przytomność od obrażeń z karty ataku postaci, czat pokazuje przycisk „Celowanie na wszystkich”: 1 znacznik na każdym wrogim żetonie sceny | `archetypy/lotr/zabojca.md` |
@@ -1108,6 +1145,8 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `domkniecie` | koniec albo Zerwanie formuły Arkanów to Przygotowanie | `archetypy/mag/wolni-magowie.md` |
 | `echo` | na początku tury karta z ostatnim udanym Wezwaniem i „Nałóż”, gdy od początku poprzedniej tury postać użyła z listy reakcji dwóch różnych Guseł | `archetypy/guslarz/lirnik.md` |
 | `wibrujaceEcho` | karta Echa ma 1 w polu „Ile razy” | `archetypy/guslarz/lirnik.md` |
+| `krwaweGusla` | karta każdych Guseł postaci ma przycisk „Nałóż” z efektem tej zdolności (`czasowy`) | `archetypy/guslarz/szeptun.md` |
+| `zaczepienieWZnaku` | „Nałóż” Inkantacji z Alokacją „Na Siebie” ostrzega, gdy cel nie ma efektu „Świetlisty Znak” od tego maga | `archetypy/mag/biali-magowie.md` |
 | `swietyFerwor` | po drugim Wezwaniu w turze karta w czacie z przyciskiem „Atak Okazyjny” | `archetypy/kaplan/paladyn.md` |
 | `silaPlywu` | postać wskazana przy karcie efektów z drugą Projekcją w tej turze dostaje kartę z „Nałóż” Powalenia | `archetypy/mag/blekitne-czarodziejki.md` |
 | `powalenieIntencji` | reakcja z tym skryptem wskazuje cele ostatniej Intencji w tej turze (gdy nikt nie jest wskazany) i ostrzega przy Intencji innej niż Odrzucenie, Przyciągnięcie, Przeniesienie | `archetypy/mag/granatowi-magowie.md` |
@@ -1224,11 +1263,25 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   Z pamięci walki: `dwaAtakiDystansowe` (dwa ataki dystansowe w tej turze; Pikujący Sokół), `poPrzygotowaniuBezRuchu`
   (Przygotowanie w ostatniej turze postaci i od niego bez Ruchu ani przesunięcia żetonu; Postawa Czapli),
   `poTrafieniuZCelowaniem` (w tej turze postać zadała z karty ataku obrażenia przeciwnikowi, na którym przed atakiem miała
-  co najmniej 3 Celowania; pozycja „darmowa” raz po każdym takim trafieniu; Płynne ładowanie, Atak i Obrona).
+  co najmniej 3 Celowania; pozycja „darmowa” raz po każdym takim trafieniu; Płynne ładowanie, Atak i Obrona),
+  `razNaTure` (zdolność nie była jeszcze użyta w tej turze; Atak Żmii), `dwaOkrzykiWTurze` (Tu jestem),
+  `dwaAtakiWTurze` (Mordercze Tempo, Szybowanie), `trzyAtakiWTurze` (Ślizg), `poPchnieciu` (Pchnięcie użyte w tej turze
+  przed atakiem; Czekota: Wymach, Halabardnicze Pchnięcie), `pchniecieWTurze` (Długie Pchnięcie, Droga Łańcucha),
+  `poZaslonieDoAtaku` (Zasłona w tej turze przed atakiem; Kolczasta Ściana), `poSwietlistymZnaku` (Świetlisty Znak użyty
+  w tej turze przed Inkantacją), `dwaZnacznikiCelowania` (postać dodała w tej turze co najmniej 2 znaczniki Celowania;
+  liczą się tylko znaczniki z akcji Celowania i zdolności, które ją dają; Magiczne Celowanie),
+  `przygotowanieDoNastepnejTury` (Przygotowanie w tej albo poprzedniej własnej turze; Szermiercze).
+  Z karty postaci w walce: `ruchWTurze` (w tej turze Ruch z listy albo przesunięty żeton; Bieg Medyka) i
+  `bezRuchuWTurze` (żadnego z nich; Żółwie Tępo).
+  Reakcja z `gdy`, która ma tę samą nazwę co ramka reakcji z treści tej samej zdolności, nie dodaje drugiej pozycji:
+  podświetla tę z ramki (wzór `archetypy/lotr/zbir.md`, Grad Ciosów z `gdy: brudneSztuczkiWRundzie`).
+  Warunek tylko podświetla przycisk i ostrzega przed użyciem, niczego nie blokuje.
   Ze stanu postaci w oknie testu: `pelneZatrucie` (punkty Zatrucia sięgają maksimum; Gawędziarz).
   Tylko na liście akcji, w walce: `przeciwnikZTrzemaCelowaniami` (postać ma na którymś przeciwniku 3 znaczniki Celowania;
   Ruchome Cienie, Wyrok) i `wskazanyZaskoczonyLubBezReakcji` (cel wskazany klawiszem T jest Zaskoczony, Rozproszony albo
   nie ma już Reakcji; bez wskazanego celu przycisk wygląda jak zwykle; Znak Śmierci).
+  Też w walce: `trofeumRysia` (Trofeum z Rysia użyte mniej niż 3 razy w tej walce) i `premiaNieOddana` (postać nie ma
+  u żadnego sojusznika efektu, który sama nałożyła z tego wpisu; pole `zrodlo` efektu to nazwa wpisu; Analiza Bitewna).
   Wzory: `archetypy/herold/_archetyp.md`, `archetypy/wojownik/zbrojny.md`.
 - Zawężenie do zaklęć (tylko przy `inkantacja`, `pula: magia` i `trudnosc: magia`): bez tych pól efekt działa w oknie
   każdego zaklęcia. Kilka pól musi pasować razem.

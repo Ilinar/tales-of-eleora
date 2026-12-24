@@ -29,6 +29,8 @@ const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
 const esc = t => foundry.utils.escapeHTML(String(t ?? ""));
 const norm = t => String(t ?? "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
+/** Zdarzenie pamięci walki po słowie Podtrzymanie (SKRYPTY_ATUTOW.nieustajaceOmamy). */
+const ZDARZENIE_PODTRZYMANIA = "podtrzymanie";
 const skrypt = (aktor, nazwa) => (aktor?.system?.skrypty ?? []).find(s => s.skrypt === nazwa);
 
 /** Klucz bieżącej tury walki postaci (rules/pamiec.mjs → kluczTury); null poza walką. */
@@ -72,6 +74,8 @@ export async function zapiszInkantacje(aktor, { forma, rodzaj = "", grupa = "", 
     const obok = uzbrojeniObok(aktor);
     const wszyscyObok = wrogieZetony(aktor)?.filter(t => sasiadujaZetony(aktor, t.document.uuid)) ?? [];
     const zdarzenia = zdarzeniaInkantacji({ forma, rodzaj, grupa, rodzajZaklecia, obokPrzeciwnika: wszyscyObok.length > 0 });
+    // Słowo Podtrzymanie (Nieustające Omamy: po nim postać jest traktowana, jakby wykonała Przygotowanie).
+    if (ostatnie?.slowo && norm(ostatnie.slowo.nazwa) === norm(SLOWO_PODTRZYMANIA)) zdarzenia.push(ZDARZENIE_PODTRZYMANIA);
     const licznik = aktor.licznikZdarzen();
     // Stan sprzed tej Inkantacji: Ukrycie bez Inkantacji po nim, pierwsze Słowo Kontroli w turze.
     const ukrycie = aktor.warunekZdarzen()(WARUNEK_UKRYCIA);

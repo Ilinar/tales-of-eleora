@@ -152,7 +152,7 @@ test("pole czasowy w pliku: błędy po polsku", () => {
   assert.throws(() => plik({ stany: [{ stan: "szal", tury: 2 }] }), /ma tylko krwawienie/);
   assert.throws(() => plik({ efekty: [{ pula: "ataki" }] }), /czasowy: efekty, pozycja 1/);
   assert.throws(() => plik({ tury: -1, stany: [{ stan: "szal" }] }), /tury/);
-  assert.throws(() => plik({ tury: 2 }), /podaj „efekty”, „stany”, „obrazenia”, „zdejmij” albo „podnies”/);
+  assert.throws(() => plik({ tury: 2 }), /podaj „efekty”, „stany”, „obrazenia”, „zdejmij”, „podnies” albo „skrypty”/);
   assert.throws(() => plik({ czas: 2 }), /nieznane pole „czas”/);
 });
 

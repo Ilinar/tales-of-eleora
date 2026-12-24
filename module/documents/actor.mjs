@@ -22,6 +22,9 @@ import { zapisZmian, odwrocenie, cofnijCelowanie, opisCofniecia } from "../rules
 import { oknoDialogu } from "../wyglad.mjs";
 import { konczySieZeStanem, odpornoscNaStan, silaUnieruchomienia, planZmianySily } from "../rules/efekty-rodzaje.mjs";
 
+/** Zdarzenie pamięci walki za każdy położony znacznik Celowania (WARUNKI_GDY.dwaZnacznikiCelowania). */
+const ZDARZENIE_ZNACZNIKA = "znacznikCelowania";
+
 export class EleoraActor extends Actor {
 
   /**
@@ -673,9 +676,13 @@ export class EleoraActor extends Actor {
     const wybrane = await this.wybierzCeleCelowania(wszystkie ? Infinity : ile === 1 ? celeAkcjiCelowania(atuty) : 1);
     if (!wybrane) return false;
     const precyzja = !wszystkie && celowanieJakPrecyzja(atuty) && this.#maBronZPrecyzja() ? 1 : 0;
-    const cele = dodajCelowanieWielu(this.system.walka.cele, wybrane,
+    const przed = this.system.walka.cele ?? [];
+    const cele = dodajCelowanieWielu(przed, wybrane,
       { ile: wszystkie ? 0 : ile, oznaczenie: oznaczenie || wszystkie, precyzja, wieleOznaczen: wieleOznaczen(atuty), limit: this.limitCelowania });
     await this.update({ "system.walka.cele": cele, ...this.#zuzycie(koszt) });
+    // Położone znaczniki Celowania w pamięci walki (Magiczne Celowanie: dwa znaczniki w turze).
+    const polozone = wszystkie ? 0 : wybrane.reduce((a, c) => a + Math.max(0, (znajdzWpis(cele, c)?.poziom ?? 0) - (znajdzWpis(przed, c)?.poziom ?? 0)), 0);
+    if (polozone) await this.zapiszZdarzenia(Array.from({ length: polozone }, () => ZDARZENIE_ZNACZNIKA));
     const zPoziomem = cel => game.i18n.format("EL.Czat.celZPoziomem", { cel: EleoraActor.nazwaCelu(cel), poziom: znajdzWpis(cele, cel).poziom });
     const opisCelu = cel => wszystkie ? EleoraActor.nazwaCelu(cel) : zPoziomem(cel);
     let tekst;

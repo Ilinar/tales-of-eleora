@@ -18,4 +18,4 @@ czasowy:
 ---
 Gdy twój Zwierzęcy Towarzysz jest Opleciony wokół sojusznika, możesz użyć reakcji Przeczucie, aby dodać wynikający z niej bonus do Obrony oplatanej postaci.
 
-*W Foundry: zaznacz oplatanego sojusznika i użyj przycisku „Przeczucie”. Karta w czacie ma przycisk „Nałóż”: sojusznik dostaje w oknie obrony tyle kości, ile wynosi twoja Intuicja, do końca bieżącej tury. Tego, czy towarzysz jest Opleciony, system nie sprawdza.*
+*W Foundry: zaznacz oplatanego sojusznika i użyj przycisku „Przeczucie”. Karta w czacie ma przycisk „Nałóż”: sojusznik dostaje w oknie obrony tyle kości, ile wynosi twoja Intuicja, do końca bieżącej tury. Gdy żetony stoją na mapie, a wskazany sojusznik nie stoi na tym samym polu co żeton towarzysza (towarzysz nie jest wokół niego Opleciony), system ostrzega, ale niczego nie blokuje.*

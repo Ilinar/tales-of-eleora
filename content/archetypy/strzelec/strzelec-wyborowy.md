@@ -29,12 +29,14 @@ efekty:
     nazwa: Walnięcie Kolbą
     opis: W ramach Przeładowania, na sąsiadującego przeciwnika.
     odPoziomu: 5
-  # Poziom 6 – Widzę was: bez limitu Oznaczeń; po Zasłonie Oznaczenie wszystkich sąsiadujących przeciwników.
+  # Poziom 6 – Widzę was: bez limitu Oznaczeń; po Zasłonie Oznaczenie wszystkich sąsiadujących przeciwników (z mapy
+  # wskazanych przez system; przycisk podświetlony po Zasłonie w tej rundzie, bez niej ostrzeżenie).
   - celowanie: wieleOznaczen
     odPoziomu: 6
   - darmowe: oznaczenieWszystkich
     nazwa: Widzę was
     opis: Po użyciu Zasłony, na wszystkich sąsiadujących przeciwników.
+    gdy: zaslonaWRundzie
     odPoziomu: 6
   # Poziom 3 – Zasiek: darmowa Zasłona na początku tury, jeśli w poprzedniej turze nie było akcji Ruchu.
   - darmowe: zaslona
@@ -59,6 +61,9 @@ skrypty:
   # Poziom 7 – Przygotowanie do Strzału: drugie Przeładowanie w turze liczy się jak Przygotowanie.
   - skrypt: przygotowanieDoStrzalu
     odPoziomu: 7
+  # Poziom 9 – Wybicie z rytmu: przycisk „Nałóż” tej zdolności na karcie ataku, gdy trafiony jest przez ciebie Oznaczony.
+  - skrypt: nalozNaOznaczonym
+    odPoziomu: 9
 ---
 ## Poziom 1 – Pewne Ładowanie
 
@@ -96,7 +101,7 @@ W ramach Przeładowania możesz wykonać Atak na sąsiadującego z tobą przeciw
 
 Zawsze gdy używasz Zasłony, możesz Oznaczyć wszystkich sąsiadujących z tobą przeciwników; od tej pory nie masz limitu oznaczeń.
 
-*W Foundry: nowe Oznaczenie nie zdejmuje poprzednich. Po Zasłonie zaznacz na mapie sąsiadujących przeciwników i w zakładce Bitwa kliknij wśród darmowych działań przycisk „Widzę was”: każdy z nich zostaje Oznaczony, bez znacznika Celowania. System nie sprawdza, czy użyłeś Zasłony ani czy przeciwnicy sąsiadują z tobą.*
+*W Foundry: nowe Oznaczenie nie zdejmuje poprzednich. Po Zasłonie w tej rundzie przycisk „Widzę was” wśród darmowych działań w zakładce Bitwa jest podświetlony. Kliknij go: gdy żetony stoją na mapie, system sam wskazuje przytomnych przeciwników, którzy sąsiadują z twoim żetonem, i każdy z nich zostaje Oznaczony, bez znacznika Celowania. Bez mapy albo bez przeciwnika obok Oznaczeni zostają ci, których wskazałeś (klawisz T). Użycie bez Zasłony w tej rundzie daje tylko ostrzeżenie.*
 
 ## Poziom 7 – Przygotowanie do Strzału
 
@@ -114,7 +119,7 @@ Twoje ataki Dystansowe Odrzucają pierwszego z przeciwników na linii strzału n
 
 Zawsze gdy trafiasz Oznaczonego przeciwnika, nakładasz na niego jeden punkt Zmęczenia do końca rundy.
 
-*W Foundry: po trafieniu Oznaczonego przeciwnika zaznacz go i kliknij przy Wybiciu z rytmu w zakładce Archetyp ikonę „Pokaż na czacie”. Przycisk „Nałóż” daje mu 1 punkt Zmęczenia do początku twojej następnej tury. Przy drugim trafieniu tego przeciwnika w tej rundzie wpisz 2 w polu „Ile razy”, bo nowy efekt zastępuje poprzedni. System nie sprawdza, czy przeciwnik jest Oznaczony.*
+*W Foundry: karta twojego ataku ma przycisk „Nałóż” z Wybiciem z rytmu, który działa tylko na trafionego przeciwnika, którego Oznaczyłeś: dostaje 1 punkt Zmęczenia do początku twojej następnej tury. Przy drugim trafieniu tego przeciwnika w tej rundzie wpisz 2 w polu „Ile razy”, bo nowy efekt zastępuje poprzedni. Oznaczenie system sprawdza w chwili kliknięcia „Nałóż”.*
 
 ## Poziom 10 – Powalające strzały
 

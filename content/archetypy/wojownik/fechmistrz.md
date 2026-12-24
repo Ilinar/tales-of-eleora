@@ -27,6 +27,7 @@ efekty:
   # Poziom 2 – Szermiercze Skupienie: darmowe Celowanie na przeciwniku, który prowokuje Atak Okazyjny (po Przygotowaniu).
   - darmowe: celowanie
     opis: Po Przygotowaniu, do początku twojej następnej tury, na przeciwnika, który prowokuje Atak Okazyjny.
+    gdy: przygotowanieDoNastepnejTury
     odPoziomu: 2
   # Poziom 7 – Atak i Obrona: darmowa Zasłona po trafieniu przeciwnika z co najmniej 3 poziomami Celowania.
   - darmowe: zaslona
@@ -62,7 +63,7 @@ Za każde dwa znaczniki Celowania na przeciwnikach otrzymujesz premię 1 kostki 
 
 Po użyciu akcji Przygotowanie, do początku twojej następnej tury, każdy przeciwnik, który prowokuje Atak Okazyjny, natychmiast otrzymuje 1 poziom Celowania.
 
-*W Foundry: wśród darmowych działań jest przycisk „Szermiercze Skupienie”. Gdy po twoim Przygotowaniu przeciwnik prowokuje Atak Okazyjny, zaznacz go klawiszem T i kliknij ten przycisk: dostaje twoje Celowanie, a przycisk nie zużywa Akcji. Kiedy wolno go użyć, sprawdzasz sam.*
+*W Foundry: wśród darmowych działań jest przycisk „Szermiercze Skupienie”. Gdy po twoim Przygotowaniu przeciwnik prowokuje Atak Okazyjny, zaznacz go klawiszem T i kliknij ten przycisk: dostaje twoje Celowanie, a przycisk nie zużywa Akcji. W walce przycisk jest podświetlony po twoim Przygotowaniu, do początku twojej następnej tury, aż go użyjesz; bez tego użycie tylko ostrzega. Czy przeciwnik prowokuje Atak Okazyjny, sprawdzasz sam.*
 
 ## Poziom 3 – Finta
 

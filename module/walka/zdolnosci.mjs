@@ -14,9 +14,10 @@ import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
 import { testStatystyki, testUmiejetnosci, przeprowadzTest, wierszeTestu } from "./testy.mjs";
 import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji, ofiarowanie, wierszeZaklecia } from "./magia.mjs";
 import { rozladowanieMocy, oczyszczenie } from "./emocje.mjs";
-import { wywolanie } from "./wiara.mjs";
+import { wywolanie, nalozenieDloni } from "./wiara.mjs";
 import { biezacyUczestnik, oddajInicjatywe } from "./oddanie.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
+import { nakladanieDlaPozycji } from "../rules/efekty-czasowe.mjs";
 import { uzyjPreparatu, uzyjReceptury, rzucPreparat } from "./preparaty.mjs";
 import { uzyjKomendy } from "./towarzysze.mjs";
 import { boom } from "./obszary-petardy.mjs";
@@ -25,7 +26,7 @@ import { wydajZasob, dodajBrawure } from "../rules/heroizm.mjs";
 import { zaslonaPrzyZdolnosci } from "../rules/skrypty.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { zdarzeniaDzialania } from "../rules/ulgi.mjs";
-import { wskazaneNieObok, przeciwnicyWIluzjach } from "./polozenie.mjs";
+import { wskazaneNieObok, przeciwnicyWIluzjach, wrogieZetony, sasiadujaZetony } from "./polozenie.mjs";
 import { uzyjZdolnosciObszaru } from "./obszary-okrzyki.mjs";
 import { czyZdolnoscZObszarem, zdolnoscZObszarem, przedAtakiemZObszarem } from "./obszary-zdolnosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
@@ -130,7 +131,8 @@ export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopise
     zasob: game.i18n.localize(ZASOBY[z.zasob].etykieta), zostalo: aktor.system.heroizm?.[ZASOBY[z.zasob].pole] ?? 0 });
   const info = [koszt, zasob, etykietaZrodla(z)].filter(Boolean).join(" · ");
   const opis = z.opis ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(z.opis, { relativeTo: aktor }) : "";
-  const nakladanie = [nakladanieZdolnosci(aktor, aktor.items.get(z.itemId)), ...dodatkowe].filter(Boolean).map(d => ({ ...d, uzycie: true }));
+  // Obrażenia z polem `pozycja` tylko na karcie tej pozycji (Duszenie i Ugryzienie: jeden poziom, dwie Komendy).
+  const nakladanie = [nakladanieDlaPozycji(nakladanieZdolnosci(aktor, aktor.items.get(z.itemId)), z.nazwa), ...dodatkowe].filter(Boolean).map(d => ({ ...d, uzycie: true }));
   // `uzycie`: to użycie zdolności, a nie sam opis wysłany na czat (liczy się przy samoczynnym nakładaniu).
   // Jeden efekt jako obiekt, jak w starszych wiadomościach; kilka jako lista.
   return naCzat(`<h3>${e(z.nazwa)}</h3><p><em>${e(info)}</em></p>${opis}${dopisek ? `<p>${e(dopisek)}</p>` : ""}`,
@@ -260,6 +262,8 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
     return wynik;
   };
 
+  // Nałożenie Dłoni (Kapelan): test Magii jako Inkantacja Wiary i karta leczenia za sukcesy (walka/wiara.mjs).
+  if (item?.system?.skrypt === "nalozenieDloni") return zapisz(await nalozenieDloni(aktor, item, { szybki, koszt: rodzaj === "reakcja" ? "reakcja" : "akcja" }));
   // Preparat w ramach reakcji (Zawsze pod ręką): wybór receptury, zużycie i karta z przyciskiem „Nałóż”.
   if (z.wywolanie === "uzyciePreparatu") return zapisz(await uzyjReceptury(aktor, z, { koszt: rodzaj, szybki, ulga }));
 
@@ -294,8 +298,10 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
   // Celowanie, Oznaczenie i Precyzja pytają o cel: zasób płaci się dopiero po wyborze (zamknięte okno nic nie zabiera).
   const poCelu = { celowanie: {}, oznaczenie: { oznaczenie: true }, oznaczenieWszystkich: { wszystkie: true } };
   if (z.wywolanie in poCelu || z.wywolanie === "precyzja") {
-    // Widzę was (oznaczenieWszystkich): Oznaczenie wszystkich wskazanych przeciwników, bez znacznika Celowania.
-    const ok = z.wywolanie === "precyzja" ? await aktor.precyzja({ koszt: rodzaj }) : await aktor.celuj({ ...poCelu[z.wywolanie], koszt: rodzaj });
+    // Widzę was (oznaczenieWszystkich): Oznaczenie wszystkich wskazanych przeciwników, bez znacznika Celowania. Z mapy
+    // system sam wskazuje przytomnych przeciwników, którzy sąsiadują z postacią; bez żetonów zostają wskazani przez gracza.
+    if (z.wywolanie === "oznaczenieWszystkich") wskazSasiednichPrzeciwnikow(aktor);
+    const ok = z.wywolanie === "precyzja" ? await aktor.precyzja({ koszt: rodzaj }) : await aktor.celuj({ ...poCelu[z.wywolanie], ...(z.ile > 1 ? { ile: z.ile } : {}), koszt: rodzaj });
     if (ok) await zaplacZDopiskiem();
     return zapisz(ok);
   }
@@ -394,6 +400,15 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
   return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga, nakladanie: [...(glos?.nakladanie ?? []), ...krwawe],
     dopisek: [zaslona ? game.i18n.format("EL.Atut.skrypty.zaslonaPrzyZdolnosci", { zrodlo: zaslona.zrodlo, wartosc: aktor.system.zaslona.ile > 1 ? aktor.system.zaslona.laczna : aktor.system.zaslona.wartosc }) : "", dopisekMagii]
       .filter(Boolean).join(" ") }));
+}
+
+/**
+ * Widzę was: wskazanie (klawisz T) przytomnych przeciwników, których żetony sąsiadują z żetonem postaci na bieżącej scenie.
+ * Bez żetonu postaci albo bez sąsiadującego przeciwnika wskazane zostają jak były (gracz wskazuje sam).
+ */
+function wskazSasiednichPrzeciwnikow(aktor) {
+  const obok = (wrogieZetony(aktor) ?? []).filter(t => sasiadujaZetony(aktor, t.document.uuid) === true);
+  if (obok.length) canvas.tokens.setTargets(obok.map(t => t.id));
 }
 
 /**
@@ -531,8 +546,22 @@ async function pogon(aktor, z, rodzaj, { szybki = false } = {}) {
  * Atak Okazyjny z przycisku na karcie ataku (Wystawienie, Kontratak, Trening Towarzysza): okno ataku, które zużywa
  * Reakcję, z wyborem broni jak przy zwykłym ataku. Cel wskazuje wołający.
  */
-export function atakOkazyjny(aktor, { szybki = false } = {}) {
+export function atakOkazyjny(aktor, { szybki = false, darmowy = false } = {}) {
   const nazwa = game.i18n.localize("EL.Atak.okazyjny");
-  return uzyjZdolnosci(aktor, { nazwa, koszt: { rodzaj: "reakcja", nazwa: "Ataku Okazyjnego", tekst: nazwa }, opis: "",
-    grupa: "podstawowe", wywolanie: "atak" }, { szybki });
+  // Darmowy Atak Okazyjny (Litania Walki z Olbrzymami): okno ataku bez kosztu Reakcji.
+  return uzyjZdolnosci(aktor, { nazwa, koszt: darmowy ? { rodzaj: "darmowa", nazwa: "", tekst: game.i18n.localize("EL.Karta.okazyjnyDarmowyKoszt") }
+    : { rodzaj: "reakcja", nazwa: "Ataku Okazyjnego", tekst: nazwa }, opis: "", grupa: "podstawowe", wywolanie: "atak" }, { szybki });
+}
+
+/**
+ * Pozycja z listy akcji postaci po nazwie (przycisk na karcie ataku: Oplucie, Wyzwanie, Drwina, Natarcie, Okazja!),
+ * z jej kosztem, oknem i kartą. Cel wskazuje wołający. Bez takiej pozycji tylko komunikat.
+ */
+export async function uzyjPozycjiZNazwy(aktor, nazwa, { szybki = false } = {}) {
+  const { zdolnosciPostaci } = await import("../rules/zdolnosci.mjs");
+  const { archetypyPostaci } = await import("../postac/rozwoj.mjs");
+  const z = zdolnosciPostaci({ archetypy: archetypyPostaci(aktor), items: aktor.items.contents, podstawowe: podstawoweAkcje(),
+    towarzysz: (aktor.system.towarzysze ?? []).length > 0 }).find(x => x.nazwa === nazwa);
+  if (!z) return ui.notifications.warn(game.i18n.format("EL.Karta.brakPozycji", { nazwa, kto: aktor.name }));
+  return uzyjZdolnosci(aktor, z, { szybki });
 }

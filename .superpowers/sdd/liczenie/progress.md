@@ -64,3 +64,18 @@ Plan: C:\Users\luczy\.claude\plans\co-jest-w-projekcie-radiant-pearl-of-c925c12a
   5. Karniak: chybienie każdego ataku przeciwnika pod Okrzykiem czy tylko na Prowokatora? Przyjęte: każdego.
   6. Litania Łamacza Światów: „do końca rundy” to koniec rundy czy następna tura Kapłana? Przyjęte: do następnej tury Kapłana.
 - 20506ca: commit pośredni (poprawki etapu 4, 2.1 koniec, 2.2 18, 2.3 14). Wysłany worker F: reszta 2.3 (17). Worker C: 14 pozycji 2.2 w toku.
+- Worker C: 2.2 30/32 (otwarte: Prowadzący do Celu → C razem z 2.4; Strzyga/Trzecie Oko → F, przycisk testu Hartu na karcie ataku). 870/871 (pada import-tresci.test.mjs:143 przez „skrypty” w POLA_CZASOWEGO od F). Wysłane: 2.4 workerowi C.
+- Pytania C (2.2) do dopisania (sekcja „Liczenie: stan celu”):
+  1. Litania Świętego Ognia: typ obrażeń? Przyjęte: Fizyczne nieuniknione.
+  2. Rozszarpanie wilka przy 3 poziomach Krwawienia: 3 obrażenia przez Pancerz? Przyjęte: tak.
+  3. Krwawe Gusła: obrażenia nieuniknione? Przyjęte: tak.
+  4. Trofeum z Rysia: trzeba użyć na początku walki? Przyjęte: system liczy tylko 3 użycia w walce.
+  5. Widzę was: tylko w rundzie Zasłony? Przyjęte: tak, użycie kończy warunek do następnej Zasłony.
+- Worker F: 2.3 30/30 (+Strzyga; Przeklęty Dotyk → czeka na autora, pytanie 76). Wybór do pokazania autorowi: Powrót do zdrowia leczy zwykłym leczeniem (inna możliwość typ: leczenie). Pada test plik→wpis→plik na prowadzacy-do-celu.md (rosnie przy darmowe — praca C). Wysłane: 2.5 workerowi F.
+- Worker C: 2.2 32/32 (Prowadzący do Celu: rosnie przy darmowym Celowaniu); 2.4 18/45, 27 zostało (brak zdarzeń w pamięci) — wysłane dalej temu samemu. 887 testów. Commit pośredni.
+- Pytania C (2.4) do dopisania (sekcja „Liczenie: zapisane zdarzenia”):
+  1. Świetlisty Znak: „następna Inkantacja” tylko w tej samej turze? Przyjęte: tak.
+  2. Kontratak Mistrza Stada: jak długo działa Przygotowanie? Przyjęte: do następnej tury Mistrza.
+  3. Mordercze Tempo: czy „akcje Ataku” to też Ataki Okazyjne? Przyjęte: tak, każdy Atak.
+  4. Tu jestem: znów dostępne po kolejnym Okrzyku? Przyjęte: tak.
+  5. Pchnięcie: dwa efekty wydłużają zasięg o 2? Przyjęte: tak.

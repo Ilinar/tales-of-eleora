@@ -108,6 +108,8 @@
       </div>
       {{#if przekierowanyOd}}<p class="bez-obrazen">{{localize "EL.Karta.przekierowanyOd" nazwa=przekierowanyOd}}</p>{{/if}}
       {{#if bezKosciCelowania}}<p class="bez-obrazen">{{bezKosciCelowania}}</p>{{/if}}
+      {{!-- Trzecie Oko (Strzyga): test Hartu atakującego bez Celowania na celu; porażka odbiera Akcję. --}}
+      {{#if trzecieOko}}<div class="przyciski" data-wlasciciel="{{@root.karta.aktor}}"><button type="button" data-akcja="trzecieOko" data-cel="{{i}}" data-tooltip="{{localize 'EL.Karta.trzecieOkoOpis' zrodlo=trzecieOko}}"><i class="fa-solid fa-eye"></i> {{localize "EL.Karta.trzecieOko" zrodlo=trzecieOko}}</button></div>{{/if}}
 
       {{#unless obrona}}
       <div class="przyciski" data-wlasciciel="{{aktor}}">
@@ -169,6 +171,15 @@
             {{else}}<button type="button" class="glowny" data-akcja="obrazenia" data-cel="{{i}}"><i class="fa-solid fa-heart-crack"></i> {{localize "EL.Karta.zadajObrazenia"}}</button>{{/if}}
           </div>
           {{/if}}
+          {{!-- Stan mimo chybienia (Litania Nieuniknionego Ognia: Podpalenie). --}}
+          {{#if stanyOpis.length}}
+          <div class="przyciski" data-wlasciciel="{{aktor}}">
+            {{#each stanyOpis}}
+              {{#if zastosowano}}<span class="zastosowano" data-cofnij="atak:{{../i}}:{{id}}">{{localize "EL.Karta.stanNalozony" stan=nazwa}}{{#if koniec}} ({{koniec}}){{/if}}</span>
+              {{else}}<button type="button" data-akcja="stan" data-cel="{{../i}}" data-stan="{{id}}"{{#if koniec}} data-tooltip="{{koniec}}"{{/if}}>{{localize "EL.Karta.nalozStan" stan=nazwa}}</button>{{/if}}
+            {{/each}}
+          </div>
+          {{/if}}
           {{#if kontraOpis}}
           <p class="bez-obrazen">{{localize "EL.Karta.kontra"}}</p>
           <ul class="obrazenia">
@@ -190,7 +201,7 @@
         {{/if}}
         {{#if okazjeOpis}}
         <div class="przyciski">
-          {{#each okazjeOpis}}{{#if kto}}<button type="button" data-akcja="okazyjny" data-cel="{{../i}}" data-przeciw="{{przeciw}}" data-zrodlo="{{zrodlo}}" data-kto="{{kto}}" data-wlasciciel="{{kto}}" data-tooltip="{{localize "EL.Karta.okazyjnyKtoOpis" zrodlo=zrodlo atakuje=atakuje}}"><i class="fa-solid fa-khanda"></i> {{localize "EL.Karta.okazyjnyZrodlo" nazwa=nazwa zrodlo=zrodlo}}</button>{{else}}<button type="button" data-akcja="okazyjny" data-cel="{{../i}}" data-przeciw="{{przeciw}}" data-zrodlo="{{zrodlo}}" data-tooltip="{{localize "EL.Karta.okazyjnyOpis" zrodlo=zrodlo}}"><i class="fa-solid fa-khanda"></i> {{localize "EL.Karta.okazyjnyZrodlo" nazwa=nazwa zrodlo=zrodlo}}</button>{{/if}}{{/each}}
+          {{#each okazjeOpis}}{{#if kto}}<button type="button" data-akcja="okazyjny" data-cel="{{../i}}" data-przeciw="{{przeciw}}" data-zrodlo="{{zrodlo}}" data-pozycja="{{pozycja}}" data-kto="{{kto}}" data-wlasciciel="{{kto}}" data-tooltip="{{podpowiedz}}"><i class="fa-solid fa-khanda"></i> {{etykieta}}</button>{{else}}<button type="button" data-akcja="okazyjny" data-cel="{{../i}}" data-przeciw="{{przeciw}}" data-zrodlo="{{zrodlo}}" data-pozycja="{{pozycja}}" data-tooltip="{{podpowiedz}}"><i class="fa-solid fa-khanda"></i> {{etykieta}}</button>{{/if}}{{/each}}
         </div>
         {{/if}}
         {{#each preparaty}}
@@ -202,6 +213,10 @@
     <li class="brak-celu">{{localize "EL.Karta.brakCelu"}}</li>
     {{/each}}
   </ol>
+  {{!-- Kopia: rzut k6 na złamanie po trafieniu (Kopiejnik obniża próg). --}}
+  {{#if atak.kopiaOpis}}
+  <div class="przyciski" data-wlasciciel="{{@root.karta.aktor}}"><button type="button" data-akcja="kopia" data-tooltip="{{atak.kopiaOpis.podpowiedz}}"><i class="fa-solid fa-dice-d6"></i> {{localize "EL.Karta.kopia" nazwa=atak.kopiaOpis.nazwa}}</button></div>
+  {{/if}}
   {{/if}}
 
   {{#if moznaWesprzec}}

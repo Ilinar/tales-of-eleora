@@ -10,10 +10,13 @@ efekty:
     koszt: darmowa
     okres: tura
     odPoziomu: 10
-  # Poziom 7 – Analiza Bitewna: Intelekt jako kości do Obrony (pozycja okna obrony, odznacz po przekazaniu premii).
+  # Poziom 7 – Analiza Bitewna: Intelekt jako kości do Obrony (pozycja okna obrony, zaznaczona sama, dopóki premii
+  # nie ma sojusznik, któremu nałożono ją przyciskiem „Nałóż”).
   - pula: obrona
     wartosc: 1
     naPoziom: intelekt
+    zawsze: false
+    gdy: premiaNieOddana
     odPoziomu: 7
   # Poziom 3 – Chirurgiczna Precyzja: sukcesy z testu Medycyny jako kości do Ataków na wybranego przeciwnika (liczbę wpisuje gracz).
   - pula: atak
@@ -27,6 +30,7 @@ efekty:
   # Poziom 2 – Bieg Medyka: Dobycie produktu alchemicznego bez Reakcji, razem z akcją Ruchu (przycisk wśród darmowych działań).
   - darmowe: inne
     opis: Dobycie produktu alchemicznego w ramach akcji Ruchu.
+    gdy: ruchWTurze
     odPoziomu: 2
 # Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
 czasowy:
@@ -60,7 +64,7 @@ Nie otrzymujesz kar wynikających z Interakcji, nawet gdy masz zajęte obie dło
 
 Możesz dobyć dowolnego produktu alchemicznego w ramach akcji Ruchu.
 
-*W Foundry: wśród darmowych działań w zakładce Bitwa jest przycisk „Bieg Medyka”: Dobycie, które nie zużywa Reakcji. Użyj go razem z akcją Ruchu; system tego nie sprawdza.*
+*W Foundry: wśród darmowych działań w zakładce Bitwa jest przycisk „Bieg Medyka”: Dobycie, które nie zużywa Reakcji. Użyj go razem z akcją Ruchu: w walce przycisk jest podświetlony, gdy w tej turze użyłeś Ruchu albo przesunąłeś żeton, a bez tego użycie tylko ostrzega.*
 
 ## Poziom 3 – Chirurgiczna Precyzja
 
@@ -93,7 +97,7 @@ Gdy używasz Interakcji, by komuś pomóc, możesz podzielić bonus z Analizy.
 
 Od tej pory bonus z Analizy traktuj jako pasywną premię do Obrony – ten bonus może zostać dodany tylko raz jednej postaci. Możesz przekazać go za pomocą Wsparcia.
 
-*W Foundry: twoje okno obrony ma zaznaczoną pozycję „Analiza Bitewna” z kośćmi równymi Intelektowi. Aby przekazać premię, zaznacz sojusznika, kliknij przy Analizie Bitewnej ikonę „Pokaż na czacie” i „Nałóż”. Wtedy odznaczaj tę pozycję u siebie, a gdy premia wraca do ciebie, usuń efekt z karty sojusznika. Tego, że premia działa tylko u jednej postaci, system nie pilnuje.*
+*W Foundry: twoje okno obrony ma zaznaczoną pozycję „Analiza Bitewna” z kośćmi równymi Intelektowi. Aby przekazać premię, zaznacz sojusznika, kliknij przy Analizie Bitewnej ikonę „Pokaż na czacie” i „Nałóż”. Dopóki sojusznik ma ten efekt, pozycja w twoim oknie obrony nie jest zaznaczona. Gdy premia ma wrócić do ciebie, usuń efekt z karty sojusznika, a pozycja znów będzie zaznaczona. Gdy przekażesz premię drugiemu sojusznikowi, usuń ją sam pierwszemu: system nie pilnuje, że premię ma tylko jedna postać.*
 
 ## Poziom 8 – Ocucenie
 

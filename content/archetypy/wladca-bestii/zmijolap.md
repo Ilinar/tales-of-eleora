@@ -2,6 +2,21 @@
 typ: typ
 nazwa: Żmijołap
 archetyp: Władca Bestii
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 5 – Duszenie i Ugryzienie: dwie Komendy jednego poziomu, więc każda pozycja obrażeń ma „pozycja”.
+  # Duszenie: 2 obrażenia Ogłuszające za każdy poziom Unieruchomienia celu; Ugryzienie: 1 Obrażenie Fizyczne bez Pancerza.
+  - odPoziomu: 5
+    wymagaCelu: unieruchomienie
+    obrazenia:
+      - typ: obuchowe
+        wartosc: 2
+        zaStanCelu: unieruchomienie
+        pozycja: Duszenie
+      - typ: fizyczne
+        wartosc: 1
+        nieuniknione: true
+        pozycja: Ugryzienie
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu). „towarzysz: rzut” = efekt w oknach rzutu
 # Zwierzęcego Towarzysza (bestii), nie w twoich.
 efekty:
@@ -91,7 +106,7 @@ Gdy twój Wężowy Towarzysz jest Opleciony wokół ciebie, możesz wykonać Prz
 > **Ugryzienie** (reakcja)
 > Tej reakcji możesz użyć tylko na początku swojej tury, jeśli twój Wężowy Towarzysz unieruchamia przeciwnika za pomocą Oplątania. Twój Wężowy Towarzysz zatapia kły w przeciwniku, zadając jeden punkt Obrażeń Fizycznych – te obrażenia omijają Pancerz przeciwnika.
 
-*W Foundry: przyciski „Duszenie” i „Ugryzienie” na liście akcji (reakcje Komendy) ogłaszają je w czacie. Obrażenia zadaj ręcznie na karcie przeciwnika.*
+*W Foundry: wskaż przeciwnika (klawisz T) i kliknij „Duszenie” albo „Ugryzienie” na liście akcji (reakcje Komendy). Karta w czacie ma przycisk „Nałóż”: Duszenie zadaje 2 obrażenia Ogłuszające za każdy poziom Unieruchomienia przeciwnika (przez Odporność), Ugryzienie 1 Obrażenie Fizyczne bez Pancerza. Gdy wskazany przeciwnik nie jest Unieruchomiony, system ostrzega (nie blokuje). Czy unieruchomił go Oplątaniem właśnie twój wąż i czy to początek twojej tury, system nie sprawdza.*
 
 ## Poziom 6 – Powrót
 

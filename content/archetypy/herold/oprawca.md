@@ -40,6 +40,9 @@ skrypty:
   # Poziom 3 – Pognębienie: Przerażony przeciwnik rusza się w zasięgu twojej broni białej, karta z Atakiem Okazyjnym.
   - skrypt: pognebienie
     odPoziomu: 3
+  # Poziom 1 – Wyzwanie: trafienie daje na karcie ataku przycisk „Wyzwanie” na trafionego.
+  - skrypt: wyzwanie
+    odPoziomu: 1
   # Poziom 9 – Dorżnięcie: po drugim różnym Okrzyku nałożonym w tej turze na tę samą postać wiadomość z darmowym atakiem (raz na turę).
   - skrypt: dorzniecie
     odPoziomu: 9
@@ -48,7 +51,7 @@ skrypty:
 
 Zawsze gdy trafiasz Atakiem, możesz w ramach reakcji wykonać Okrzyk Bojowy oparty na Zastraszaniu na trafionego przeciwnika (lub trafionych przeciwników), jeśli znajduje się w zasięgu Okrzyku.
 
-*W Foundry: na liście reakcji jest przycisk „Wyzwanie”. Wybierasz w nim Okrzyk oparty na Zastraszaniu, a rzut zużywa Reakcję. Użyj go po trafieniu; system nie sprawdza, czy atak trafił.*
+*W Foundry: gdy twój atak trafi, karta ataku ma przy trafionym przycisk „Wyzwanie”: wskazuje go jako cel i otwiera wybór Okrzyku opartego na Zastraszaniu, a rzut zużywa Reakcję. Ten sam przycisk jest na liście reakcji. Zasięgu Okrzyku system nie sprawdza.*
 
 ## Poziom 2 – Raban
 

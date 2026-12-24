@@ -292,9 +292,9 @@ export function wierszeStatystyki(aktor, klucz) {
  * Rzut statystyki z karty. Odskok zużywa Reakcję (śledzi, nie blokuje).
  * `reakcja` nadpisuje zużycie Reakcji (Wyzwolenie z listy), `podtytul` to klucz tłumaczenia. `ulgi`: czym jest
  * działanie dla efektów „ulga” (Odskok z listy akcji: `{cel: "akcja", nazwa}`); okno dostaje pozycje kosztu, a po rzucie
- * działanie trafia do pamięci walki (które to w walce).
+ * działanie trafia do pamięci walki (które to w walce). `trudnosc`: domyślna Trudność w oknie (Trzecie Oko: Hart 2).
  */
-export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = null, podtytul = "", ulgi = [], uwaga = "" } = {}) {
+export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = null, podtytul = "", ulgi = [], uwaga = "", trudnosc = 0 } = {}) {
   const def = STATYSTYKI_TESTU[klucz];
   if (!def) return null;
   const naReakcje = !!(reakcja ?? def.reakcja);
@@ -302,7 +302,7 @@ export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = n
   // Wyzwolenie z Unieruchomienia o znanej Sile (zapisanej w efekcie czasowym): Siła to Trudność, a pod wynikiem są
   // przyciski „Nałóż”: zdjęcie stanu po udanym teście albo obniżenie Siły o sukcesy po nieudanym.
   const sila = klucz === "zwinnosc" ? aktor.silaUnieruchomienia ?? 0 : 0;
-  const wyzwolenie = sila > 0 ? { domyslnaTrudnosc: sila } : {};
+  const wyzwolenie = sila > 0 ? { domyslnaTrudnosc: sila } : trudnosc > 0 ? { domyslnaTrudnosc: trudnosc } : {};
   const nakladanie = sila > 0 ? { nakladanie: ramkiWyzwolenia({ uuid: aktor.uuid, nazwa: aktor.name, img: aktor.img,
     tytul: game.i18n.localize("EL.Sila.wyzwolenie"), tytulPorazki: game.i18n.localize("EL.Sila.wyzwoleniePorazka") }) } : {};
   const wynik = await przeprowadzTest(aktor, {
