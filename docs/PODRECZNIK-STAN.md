@@ -3,7 +3,7 @@
 Plan i zasady pracy: `docs/PODRECZNIK-PLAN.md`. Po partii odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach
 treści działanie albo dopisek „W Foundry: …”.
 
-**Kolejność dalszej pracy.** Kod robi jeden agent naraz: 4.10b–r, potem 5.5, potem etap 6. Obok kodu idą partie samej treści, każda w swoim folderze, razem najwyżej trzech agentów. Przegląd etapu 4 obejmuje też 4.10, przegląd
+**Kolejność dalszej pracy.** Kod robi jeden agent naraz: przegląd etapu 5, potem 4.10b–r i przegląd etapu 4, potem etap 6 (porcje z przerwą na testy w Foundry). Obok kodu idą partie samej treści, każda w swoim folderze, razem najwyżej trzech agentów. Przegląd etapu 4 obejmuje też 4.10, przegląd
 etapu 5 całą magię.
 
 ## Etapy i partie
