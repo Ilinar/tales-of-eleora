@@ -6,6 +6,7 @@ rodzaj: magiczna
 koszt: 20
 wymagania: Typ – Paladyn
 efekty:
+  # Potępiony Cel: po Anatemie znacznik Celowania na przeciwniku (przycisk bez zużycia Akcji).
   - darmowe: celowanie
     opis: "Po użyciu Anatemy, na przeciwniku."
 ---

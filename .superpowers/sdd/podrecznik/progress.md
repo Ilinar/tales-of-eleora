@@ -95,3 +95,8 @@
 - 5ab21c7: 5.4b (131 Emanacji razem, 567 testów w czystej kopii). Czeka: 5.4d Bard, e2e Sowa. Potem: poprawka Wzmocnień Emanacji, 5.5a–d, przegląd etapu 5, e2e magii.
 - 764d52d 5.4d Bard, c83b4d0 poziom bazowy Emanacji (579 testów). Start worker 5.5-kod (inkantacja, rozladowanie, przedmioty, obszary zaklęć, wzory). Potem treść 5.5a–d (3 naraz), przegląd etapu 5, e2e magii.
 - e2e Sowa + 4.10a + regresje: 83/83 działa (zestaw 150-sowa.mjs). Drobne do zrobienia po 5.5-kod: ramka pola liczby w oknie testu w ciemnym motywie (styles/eleora.css, okno testu, zrzut out/150-13-okno-ciemne.png).
+- 3658275 kod 5.5 (589 testów), 0baa7a7 ramka pola liczby. Start: 5.5a1 (mag _archetyp+biali,blekitne,brazowi,fioletowi), 5.5a2 (granatowi,karmazynowi,roza,szarzy,wolni,zieloni), 5.5b (kaplan, guslarz). Brief: scratchpad/brief-55.md. Potem 5.5c Czarownik, 5.5d 49 atutów, 5.5e obszary zaklęć w treści, przegląd etapu 5, e2e magii.
+- 9c72201 5.5a1, ab298d2 5.5a2 (Mag komplet). Start 5.5c Czarownik, 5.5d atuty magiczne (50). Trwa 5.5b Kapłan+Guślarz. Potem 5.5e obszary zaklęć w treści.
+- 6a25c29 5.5b. Start 5.5e obszary w treści. Trwa 5.5c, 5.5d.
+- ea57ce6 5.5c Czarownik.
+- 00d57b8 5.5e obszary.

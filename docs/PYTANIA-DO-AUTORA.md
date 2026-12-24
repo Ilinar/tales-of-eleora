@@ -495,6 +495,11 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     Intuicji przy przypisaniu? Wulkan Emocji: czy Emanacja złożona to „więcej niż jedna Emocja”? Przeładowanie Mocą:
     za każdą emocję z Mocą czy za każdy punkt? Duchowe wsparcie: czy 10 m dotyczy też reakcji z Radością? Przyjęte:
     przycisk Oczyszczenie od Mnicha 4; ręcznie; nie; tak; za emocję; tak.
+78. **Atuty magiczne**: Kontrola Łańcucha: „Przyciąganie” to Pociągnięcie (Słowo Kontroli) czy Przyciągnięcie
+    (Intencja Kinetyczna)? Miotacz wymienia Intencję „Przesunięcie” i Projekcję „Płaszcz”, których na stronie nie ma.
+    Czy Prawdziwa Siła i Pięść Bryzara zostają, skoro Własna Dłoń jest w części do usunięcia? Czy darmowe Wzmocnienia
+    Bezpiecznej Opoki mają limit? Czy Pieśni Klingi to Pieśni Barda z Trudnością, czy zwykłe Ataki? Przyjęte: opis;
+    opis; zostają z dopiskiem; najwyżej 4; opis.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

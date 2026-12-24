@@ -70,3 +70,11 @@ w `docs/PYTANIA-DO-AUTORA.md`.
   `zaPrzesycenie`, kształt kwadratu i aura bez rzucającego (`module/walka/obszary.mjs`).
 - Najmniej pewny rozmiar: Rzeka Ognia („5 sąsiadujących pól”) zapisana jako pas 5 pól na 6 m.
 
+## Atuty magiczne (5.5d)
+
+- **Bezpieczna Opoka** ma w oknie Inwokacji Obronnej cztery jednakowe pozycje (po jednym darmowym Wzmocnieniu za
+  każdych dwóch sojuszników obok), bo efekt darmowych Wzmocnień nie przyjmuje liczby. Działa, ale wygląda niezgrabnie.
+  Lepiej: `zaKazde` przy `inkantacja: wzmocnienie` w kodzie (`module/rules/magia-zdolnosci.mjs`).
+- **Słowo Żywiołu jako Intencja** (Intencja Żywiołu): system uznaje Słowo Żywiołu zawsze za Wolne Słowo, więc w formule
+  zamiast Intencji zerwie zaklęcie. Wymaga kodu w `ocenSlowo` (`module/rules/arkana.mjs`).
+

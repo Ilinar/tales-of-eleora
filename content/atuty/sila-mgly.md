@@ -6,6 +6,7 @@ rodzaj: magiczna
 koszt: 10
 wymagania: "Typ: Szary Mag"
 efekty:
+  # Siła Mgły: +2 kości do testów Magii w obszarze Mgły (pozycja do zaznaczenia w oknie zaklęcia).
   - pula: magia
     wartosc: 2
     zawsze: false

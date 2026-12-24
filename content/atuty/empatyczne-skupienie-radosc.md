@@ -10,4 +10,4 @@ Tę zdolność możesz wykupić wiele razy, za każdym razem dla innej emocji.
 
 **Radość** – Skupiasz jeden punkt Radości zawsze gdy sąsiadujący z tobą sojusznik nie zostaje trafiony Atakiem.
 
-*W Foundry: system nie liczy Mocy emocji: punkty Mocy zapisuj sam. Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*
+*W Foundry: system tego nie liczy. Gdy to się stanie, wpisz o 1 więcej w polu Mocy tej emocji w sekcji Dzika Magia panelu Magia (zakładka Bitwa). Tekst atutu pochodzi sprzed przebudowy magii przez autora zasad.*

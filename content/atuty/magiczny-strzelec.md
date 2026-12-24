@@ -6,6 +6,7 @@ rodzaj: magiczna
 koszt: 30
 wymagania: Typ – Fioletowy Mag
 efekty:
+  # Magiczny Strzelec: przeładowanie broni w ramach akcji Inkantacji (przycisk bez zużycia Akcji).
   - darmowe: przeladowanie
     opis: "W ramach akcji Inkantacji."
 ---

@@ -33,7 +33,7 @@ etapu 5 całą magię.
 - [x] Etap 5.4a: Dzika Magia: kod (typ Emanacja, sekcja Dzika Magia na karcie, tabele Wybuchu Mocy)
 - [x] Etap 5.4b–c: Emanacje: treść (70 podstawowych, 61 złożonych)
 - [x] Etap 5.4d: Bard (Pieśni z Występami, premia Instrumentu do Koncentracji)
-- [ ] Etap 5.5: zdolności archetypów magicznych i atuty magiczne
+- [x] Etap 5.5: zdolności archetypów magicznych i atuty magiczne (kod, Mag, Kapłan, Guślarz, Czarownik, 50 atutów, obszary zaklęć)
 - [ ] Przegląd etapu 5
 - [ ] Etap 6: czas wolny, podróż, test ciągły, Oddanie inicjatywy
 - [ ] Przegląd etapu 6

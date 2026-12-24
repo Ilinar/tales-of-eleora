@@ -6,6 +6,7 @@ rodzaj: magiczna
 koszt: 30
 wymagania: Typ – Paladyn
 efekty:
+  # Charyzmatyczna Obrona: w Zasłonie Charyzma zamiast premii Tarczy (pozycja w oknie obrony).
   - zamiana: zaslona
     atrybut: charyzma
 ---
