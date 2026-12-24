@@ -59,3 +59,4 @@ Plan: C:\Users\luczy\.claude\plans\co-jest-w-projekcie-radiant-pearl-of-c925c12a
 - Pytania dopisane jako 231–240.
 - Worker H: 2.5 39/39. 897/907 — 10 testów pada przez `reakcja: Gniew Morza` w efektach plemion (rzeczniacy, smolycze, beregowie — praca G w toku). Commit po raporcie G.
 - Worker G: 2.4 43/43 (Zwierzęca Gotowość → opis). Etap 2 gotowy: 469 pozycji, 468 zrobione (otwarty tylko Deszcz w 3.1), 324 opisem. 916 testów, build OK. Pytania 241–249. Do przejrzenia: powód „Niekontrolowany Szał” w opisie nieaktualny (Gniew Morza to teraz osobny efekt). Dalej: przegląd etapu 2 (3 recenzentów równolegle) i e2e etapów 2+4.
+- Wysłani: 3 recenzenci etapu 2 (2.1 / 2.2–2.3 / 2.4–2.7, zakres a9ab954..HEAD) i worker e2e etapów 2+4 (zestawy od 240, z czystej kopii ce49bed).
