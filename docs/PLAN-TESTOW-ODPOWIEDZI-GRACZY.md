@@ -76,7 +76,7 @@ w `docs/POSTEPY.md` albo wyślijcie notatkę.
 ## 4. Łzy Svara
 
 1. Alchemik (Bereg) rzuca dowolny test. Na karcie testu w czacie kliknijcie prawym przyciskiem i wybierzcie „Wydaj Łzę Svara”.
-   **Oczekiwane:** test dostaje kość, a licznik Łez na zakładce Bitwa spada o 1. Bez Łez tej pozycji w menu nie ma.
+   **Oczekiwane:** test dostaje sukcesy równe Woli (jak Kość Heroizmu), a licznik Łez na zakładce Bitwa spada o 1. Bez Łez tej pozycji w menu nie ma.
 2. Alchemik otwiera test, atak i obronę.
    **Oczekiwane:** w każdym oknie jest pozycja „Łzy Svara: Łza Szczęścia”. Zaznaczona wydaje Łzę i dodaje sukcesy
    równe Woli + 1. Karta w czacie pisze „Łzy Svara: 1”.

@@ -22,3 +22,12 @@ w `docs/PYTANIA-DO-AUTORA.md`.
   stanu. Tak wynika z obu zasad naraz, ale może być za mocne. Prostsza możliwość: karta „Wezwania trwają” odnawia
   czas, a poziomu nie dodaje. Zmiana: `poczatekTuryWiary` w `module/walka/wiara.mjs` albo `stanyPoNalozeniu`.
 
+## Testy w Foundry: plan odpowiedzi graczy
+
+- Automat przeszedł wszystkie 25 punktów `docs/PLAN-TESTOW-ODPOWIEDZI-GRACZY.md`. Poprawiłem dwa błędy spoza planu
+  (drugi Władca Bestii zabierał towarzysza pierwszemu; błąd na początku tury przy żetonie niepowiązanym z aktorem).
+- **Śmierć towarzysza**: same obrażenia go nie zabijają. Przy −10 Zdrowia pies „krwawi i umiera”, a ginie dopiero po
+  karcie rany z wierszem 6 (po zatamowaniu albo końcu krwawienia). Dopiero wtedy przychodzi wiadomość o Więzi. Czy
+  tak ma być według odpowiedzi graczy („kto ma −6, umiera”)? Jeśli nie, zmiana jest w obsłudze ran.
+- W planie testów punkt 4.1 mówił „test dostaje kość”, a Łza daje sukcesy równe Woli; poprawiłem zdanie w planie.
+
