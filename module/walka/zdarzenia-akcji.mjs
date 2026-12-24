@@ -171,11 +171,11 @@ async function metryRundy(zeton, droga) {
  * Nadpobudliwość: przesunięcie żetonu we własnej turze zapisuje Ruch jako ostatnie działanie, tak jak przycisk „Ruch”
  * z listy akcji, więc atak, ruch, atak nie dostaje kary za dwa ataki z rzędu.
  */
-async function ruchNadpobudliwosci(zeton) {
+async function ruchNadpobudliwosci(zeton, walka) {
   const aktor = zeton.actor;
   const pamiec = aktor?.pamiec;
   if (!pamiec) return;
-  const k = game.combat?.combatant;
+  const k = walka?.combatant;
   const wlasnaTura = !!k && k.tokenId === zeton.id && k.sceneId === zeton.parent?.id;
   if (!ruchJakoDzialanie({ nadpobudliwosc: !!skrypt(aktor, "nadpobudliwosc"), wlasnaTura, ostatnie: zPamieci(pamiec, "dzialanie") })) return;
   await aktor.zapiszZdarzenia([], { wszystkie: true, ostatnie: { dzialanie: DZIALANIE_RUCHU } });
@@ -183,13 +183,23 @@ async function ruchNadpobudliwosci(zeton) {
 
 let kolejka = Promise.resolve();
 
+/**
+ * Trwająca walka żetonu: na jego scenie albo z nim wśród walczących (walka bez sceny), na końcu bieżąca. Samo
+ * game.combat to walka sceny, którą MG akurat ogląda, więc przy innej scenie nie wystarcza.
+ */
+const walkaZetonu = zeton => game.combats?.find(c => c.started && (c.scene?.id ?? c.scene) === zeton.parent?.id)
+  ?? game.combats?.find(c => c.started && c.combatants.some(k => k.tokenId === zeton.id && k.sceneId === zeton.parent?.id))
+  ?? (game.combat?.started ? game.combat : null);
+
 Hooks.on("moveToken", (zeton, ruch) => {
-  if (!game.user.isActiveGM || ruch?.method === "undo" || !game.combat?.started) return;
+  if (!game.user.isActiveGM || ruch?.method === "undo") return;
+  const walka = walkaZetonu(zeton);
+  if (!walka) return;
   if (!ruch?.passed?.waypoints?.length || !zeton.actor) return;
   const droga = [ruch.origin, ...ruch.passed.waypoints].filter(Boolean);
   kolejka = kolejka.then(async () => {
     await metryRundy(zeton, droga);
-    await ruchNadpobudliwosci(zeton);
+    await ruchNadpobudliwosci(zeton, walka);
     await prowokacjeRuchu(zeton, droga);
   }).catch(err => console.error(`${SYSTEM_ID} | akcje po ruchu`, err));
 });
