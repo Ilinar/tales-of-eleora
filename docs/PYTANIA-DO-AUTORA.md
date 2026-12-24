@@ -877,3 +877,21 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
   i jej Intelektu, do którego dana umiejętność jest przypisana”) i brak części o Woli.
 - **Puste strony**: Cechy Bestii, Spis Bestii i Przykładowi Przeciwnicy mają sam nagłówek, a na stronie Wierzchowce
   i Pojazdy kolumna Cena i trzy nagłówki są puste.
+
+## Obszary: karty w czacie
+
+127. **Pyły bez podanej chwili** (Pieprzowy, Alastrowy, z Bielunia, z Dusiołka, z Parzenicy, z Sennika, z Szałwii
+     Wieszczej, Uśmiech Mory): czy działają tylko w chwili rzutu, czy też na każdego, kto wejdzie do obszaru albo
+     zacznie w nim turę? Przyjęte: tylko w chwili rzutu.
+128. **Pył z Szamury**: czy Oślepienie znika po wyjściu z obszaru, tak jak przy Oliwie z Szamury („na czas znajdowania
+     się w niej”)? Przyjęte: tak.
+129. **Pył z Rusałki**: czy test Woli jest przed każdym ruchem, czy raz na turę? Co daje porażka: brak ruchu w tej
+     akcji, w całej turze? Przyjęte: przed każdym ruchem, porażka rozstrzyga MG.
+130. **Oliwy „analogicznie do Ognistej”**: czy każda Oliwa (oprócz Oleum) działa przy wejściu i na początku tury jak
+     Ognista Oliwa? Przyjęte: tak.
+131. **Żar**: jaki ma obszar bez Przesyceń? Czy każdy ruch w obszarze daje znowu 2 poziomy Podpalenia, czy raz na
+     postać? Przyjęte: koło o promieniu 1 m; karta raz na postać, kolejne ruchy rozlicza MG.
+132. **Dusząca Mieszanka**: „dwóch różnych rzuconych przez ciebie pyłów” to dwa różne rodzaje Pyłu czy dwa osobne
+     rzuty, także tym samym Pyłem? Przyjęte: dwa osobne rzuty.
+133. **Miękinog**: czy Powala każdego, kto wejdzie do obszaru i zacznie w nim turę, czy tylko w chwili rzutu?
+     Przyjęte: przy wejściu i na początku tury.

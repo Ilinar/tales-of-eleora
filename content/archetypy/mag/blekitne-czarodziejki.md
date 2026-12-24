@@ -21,6 +21,14 @@ przedmioty:
   # Poziom 3 – Formuła Mokoszy z kompendium Arkana.
   - przedmioty: [Formuła Mokoszy]
     odPoziomu: 3
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 4 – Topienie: karta z 2 obrażeniami Obuchowymi dla przeciwnika, który kończy turę w obszarze twojego zaklęcia.
+  - skrypt: topienie
+    odPoziomu: 4
+  # Poziom 9 – Uchwyt Wody: karta z Unieruchomieniem dla przeciwnika, który zaczyna turę w obszarze twojego zaklęcia.
+  - skrypt: uchwytWody
+    odPoziomu: 9
 ---
 ## Poziom 1 – Kształt Wody
 
@@ -50,7 +58,7 @@ Ta Formuła wymaga zamknięcia.
 
 Jeśli przeciwnik kończy swoją turę na obszarze twojej Projekcji wzmocnionej przez Żywioł Wody, otrzymuje 2 punkty obrażeń Ogłuszających.
 
-*W Foundry: system tego nie liczy. Na koniec tury przeciwnika w obszarze MG zadaje mu 2 obrażenia Ogłuszające ręcznie.*
+*W Foundry: gdy przeciwnik w walce kończy turę w obszarze twojego zaklęcia na mapie, czat pokazuje kartę z przyciskiem „Nałóż”, który zadaje mu 2 obrażenia Obuchowe (w systemie tak nazywają się obrażenia Ogłuszające). System nie wie, czy Projekcję wzmocnił Żywioł Wody, więc karta przychodzi przy każdym twoim obszarze zaklęcia. Kliknij tylko wtedy, gdy wzmocnił.*
 
 ## Poziom 5 – Wszystko Płynie
 
@@ -80,7 +88,7 @@ Przeciwnicy trafieni dwoma projekcjami w jednej turze zostają Powaleni.
 
 Przeciwnik znajdujący się na początku swojej tury na obszarze twojej Projekcji wzmocnionej Słowem Żywiołu – Woda zostaje Unieruchomiony z Siłą 1 – każde wzmocnienie Słowa Wody zwiększa Siłę Unieruchomienia o 1.
 
-*W Foundry: system tego nie liczy. Na początku tury przeciwnika w obszarze nałóż mu stan Unieruchomienie z Siłą 1 i 1 więcej za każde Wzmocnienie Słowa Woda.*
+*W Foundry: gdy przeciwnik w walce zaczyna turę w obszarze twojego zaklęcia na mapie, czat pokazuje kartę z przyciskiem „Nałóż”, który nakłada mu Unieruchomienie. Karta przypomina, że Siła Unieruchomienia to 1 i 1 więcej za każde Wzmocnienie Słowa Woda. System nie wie, czy Projekcję wzmocniło Słowo Woda, więc karta przychodzi przy każdym twoim obszarze zaklęcia. Kliknij tylko wtedy, gdy wzmocniło.*
 
 ## Poziom 10 – Potęga Wody
 

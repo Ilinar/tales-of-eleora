@@ -138,7 +138,7 @@ export async function przedAtakiemZObszarem(aktor, zdolnosc, bron, { szybki = fa
     // Efekt Pyłu tylko na trafionym (jak efekt broni), a obszar to pole, na którym stoi cel.
     if (pyl) zdolnosc.nakladanie = [zdolnosc.nakladanie, { ...pyl, bron: true, prog: 0 }].flat().filter(Boolean);
     zdolnosc.obszar = daneObszaruKarty(aktor, { rodzaj: "pyl", nazwa: receptura?.name ?? "", zrodlo: zdolnosc.nazwa,
-      nakladanie: pyl ? { ...pyl, cele: [] } : [], metry: 0 });
+      nakladanie: pyl ? { ...pyl, cele: [] } : [], metry: 0, skutki: receptura?.system.skutkiObszaru ?? null });
   }
   if (zdolnosc?.skrypt === "taniecMotyla") wskazCeleTanca(aktor, bron, zdolnosc.nazwa);
   return true;
@@ -176,5 +176,6 @@ export function obszarWybuchu(aktor, receptura) {
   const wybuch = skryptPostaci(aktor, "wybuchSalamandry");
   if (!wybuch) return null;
   const d = daneNakladania(aktor, receptura);
-  return daneObszaruKarty(aktor, { rodzaj: "oliwa", nazwa: receptura.name, zrodlo: wybuch.zrodlo, nakladanie: d ? { ...d, cele: [] } : [] });
+  return daneObszaruKarty(aktor, { rodzaj: "oliwa", nazwa: receptura.name, zrodlo: wybuch.zrodlo, nakladanie: d ? { ...d, cele: [] } : [],
+    skutki: receptura.system.skutkiObszaru ?? null });
 }

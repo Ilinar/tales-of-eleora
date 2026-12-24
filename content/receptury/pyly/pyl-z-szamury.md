@@ -10,6 +10,11 @@ czasowy:
   koniec: turaUzywajacego
   stany:
     - stan: oslepienie
+skutkiObszaru:
+  wejscie:
+    - efekt: true
+  wyjscie:
+    - zdejmij: oslepienie
 ---
 Pył z Szamury to swego rodzaju zasłona dymna – każdy w obszarze pyłu zostaje Oślepiony.
 

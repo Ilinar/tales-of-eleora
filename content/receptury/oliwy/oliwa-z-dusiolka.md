@@ -10,6 +10,11 @@ czasowy:
   stany:
     - stan: podpalenie
     - stan: rozkojarzenie
+skutkiObszaru:
+  wejscie:
+    - efekt: true
+  poczatekTury:
+    - efekt: true
 ---
 Ta Oliwa wydziela duszący dym – każdy w jego obszarze zostaje Podpalony. Podpaleni Oliwą z Dusiołka zostają również Rozkojarzeni.
 

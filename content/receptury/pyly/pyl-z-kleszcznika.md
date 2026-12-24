@@ -9,6 +9,9 @@ czasowy:
   tury: 0
   stany:
     - stan: krwawienie
+skutkiObszaru:
+  wejscie:
+    - efekt: true
 ---
 Każdy, kto znajdzie się w obszarze zaczyna Krwawić.
 

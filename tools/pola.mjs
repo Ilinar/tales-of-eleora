@@ -20,11 +20,13 @@ import {
 } from "../module/config.mjs";
 import { parsujBudowe } from "../module/rules/arkana.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
+import { MOMENTY_SKUTKOW, POLA_SKUTKU, rodzajSkutku, rodzajTestu } from "../module/rules/obszary-skutki.mjs";
 
 const liczba = { typ: "liczba" };
 const tekst = { typ: "tekst" };
 const wybor = opcje => ({ typ: "wybor", opcje: Object.keys(opcje) });
 const lista = opcje => ({ typ: "lista", opcje: Object.keys(opcje) });
+const SKUTKI = { typ: "skutkiObszaru" };
 
 /** Dozwolone pola nagłówka dla każdego typu (poza typ/nazwa/img). Klucz w YAML → pole w system. */
 export const POLA = {
@@ -59,9 +61,11 @@ export const POLA = {
   stan: { koszt: liczba, gryfy: liczba, grosze: liczba, limitGryfow: liczba, ekwipunek: { typ: "nazwy" },
     umiejetnosci: { typ: "umiejetnosci" }, wyborPoziom: liczba, wyborUmiejetnosci: lista(UMIEJETNOSCI) },
   // „obszar” (słowo, modlitwa, Litania, Emanacja, Pieśń, zaklęcie): kształt i rozmiar obszaru na mapie (sprawdzObszar).
-  zaklecie: { typMagii: tekst, poziom: liczba, trudnosc: liczba, wzmocnienia: liczba, mod: liczba, czasowy: { typ: "czasowy" }, obszar: { typ: "obszar" } },
+  // „skutkiObszaru” (te typy i receptura): karta w czacie dla postaci w obszarze (sprawdzSkutkiObszaru).
+  zaklecie: { typMagii: tekst, poziom: liczba, trudnosc: liczba, wzmocnienia: liczba, mod: liczba, czasowy: { typ: "czasowy" }, obszar: { typ: "obszar" }, skutkiObszaru: SKUTKI },
   // `wybuch`: liczby stref Petardy (rules/wybuch.mjs, sprawdzWybuch niżej).
-  receptura: { rodzaj: wybor(RODZAJE_RECEPTUR), poziom: liczba, zatrucie: liczba, ilosc: liczba, odpoczynek: liczba, cena: tekst, czasowy: { typ: "czasowy" }, wybuch: { typ: "wybuch" } },
+  receptura: { rodzaj: wybor(RODZAJE_RECEPTUR), poziom: liczba, zatrucie: liczba, ilosc: liczba, odpoczynek: liczba, cena: tekst, czasowy: { typ: "czasowy" }, wybuch: { typ: "wybuch" },
+    skutkiObszaru: SKUTKI },
   okrzyk: {
     atrybut: wybor(ATRYBUTY), umiejetnosc: { ...wybor(UMIEJETNOSCI), pusty: true },
     wymagane: liczba, auto: liczba, przeciw: { typ: "wybor", opcje: ["hart"], pusty: true },
@@ -74,7 +78,7 @@ export const POLA = {
   slowo: {
     rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, trudnosc: liczba,
     spor: { typ: "wybor", opcje: ["obrona"], pusty: true }, odchylenie: { typ: "tak/nie" }, pozaFormula: { typ: "tak/nie" },
-    wymagania: tekst, czasowy: { typ: "czasowy" }, obszar: { typ: "obszar" }
+    wymagania: tekst, czasowy: { typ: "czasowy" }, obszar: { typ: "obszar" }, skutkiObszaru: SKUTKI
   },
   formula: {
     wymagania: tekst, budowa: { typ: "budowa", wymagane: true },
@@ -83,21 +87,22 @@ export const POLA = {
   // Wiara: plik leży w content/wiara/<folder>/ (FOLDERY_WIARY); rodzaj modlitwy i litanii bierze budowanie z folderu.
   modlitwa: {
     rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, trudnosc: liczba, wymagania: tekst,
-    czasowy: { typ: "czasowy", koniec: domyslnyKoniec("modlitwa") }, obszar: { typ: "obszar" }
+    czasowy: { typ: "czasowy", koniec: domyslnyKoniec("modlitwa") }, obszar: { typ: "obszar" }, skutkiObszaru: SKUTKI
   },
-  litania: { poziom: liczba, wezwania: { typ: "nazwy", wymagane: true }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("litania") }, obszar: { typ: "obszar" } },
+  litania: { poziom: liczba, wezwania: { typ: "nazwy", wymagane: true }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("litania") }, obszar: { typ: "obszar" },
+    skutkiObszaru: SKUTKI },
   // Dzika Magia: plik leży w content/dzika-magia/<emocja>/ (config.EMOCJE); emocję bierze budowanie z folderu.
   // `wymaganaMoc`: tylko przy emocji złożonej, punkty obu jej emocji, np. { smutek: 1, gniew: 1 }.
   emanacja: {
     rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, wymagania: tekst,
-    wymaganaMoc: { typ: "punktyEmocji" }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("emanacja") }, obszar: { typ: "obszar" }
+    wymaganaMoc: { typ: "punktyEmocji" }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("emanacja") }, obszar: { typ: "obszar" }, skutkiObszaru: SKUTKI
   },
   // Pieśń Barda: plik leży w content/dzika-magia/piesni-barda/ (config.FOLDER_PIESNI). `skupia`: Moc emocji z udanej
   // Pieśni, np. { radosc: 2 }; `zaWzmocnienie`: Moc za każde Wzmocnienie, np. { gniew: 1 }. Bez `koniec` efekt trwa do
   // końca tury, w której Pieśń zaśpiewano.
   piesn: {
     trudnosc: liczba, skupia: { typ: "punktyEmocji", wymagane: true }, zaWzmocnienie: { typ: "punktyEmocji" }, wymagania: tekst,
-    czasowy: { typ: "czasowy", koniec: domyslnyKoniec("piesn") }, obszar: { typ: "obszar" }
+    czasowy: { typ: "czasowy", koniec: domyslnyKoniec("piesn") }, obszar: { typ: "obszar" }, skutkiObszaru: SKUTKI
   },
   // Tabela losowania (RollTable, content/tabele/): wyniki to nagłówki „## 1 – Nazwa” z tekstem pod spodem.
   // `formula`: rzut („” = 1k<liczba wyników>); `emocja`: tabela Wybuchu Mocy tej emocji (rules/emocje.mjs).
@@ -185,6 +190,7 @@ function sprawdzPole(klucz, def, wartosc) {
     case "warunkiPoziomow": return sprawdzWpisyPoziomow(wartosc, WPISY_POZIOMOW.warunki);
     case "przedmiotyPoziomow": return sprawdzWpisyPoziomow(wartosc, WPISY_POZIOMOW.przedmioty);
     case "obszar": return sprawdzObszar(klucz, wartosc);
+    case "skutkiObszaru": return sprawdzSkutkiObszaru(klucz, wartosc);
     case "poczatek": return sprawdzPoczatek(wartosc);
     case "umiejetnosci": {
       // „umiejetnosci:” i pod spodem wcięte „  plywanie: 1” → [{ umiejetnosc, poziom }]
@@ -783,6 +789,50 @@ function sprawdzObszar(klucz, wartosc) {
   };
   if (wartosc.szerokosc !== undefined && ksztalt !== "linia") throw new Error(`${klucz}: „szerokosc” działa tylko przy „ksztalt: linia”`);
   return { ksztalt, metry: metry("metry"), zaWzmocnienie: metry("zaWzmocnienie"), szerokosc: metry("szerokosc") };
+}
+
+/**
+ * Skutki obszaru (pole „skutkiObszaru”, rules/obszary-skutki.mjs): listy według chwili (MOMENTY_SKUTKOW) i „raz: true”.
+ * Każda pozycja to jeden skutek: „efekt: true”, „stan” (+ „poziom”, „tury”, „opis”), „obrazenia” + „typ”
+ * (+ „nieuniknione”), „test” + „trudnosc” (+ „opis”), „zdejmij” albo sam „opis”. Wynik ma wszystkie pola schematu.
+ */
+function sprawdzSkutkiObszaru(klucz, wartosc) {
+  if (typeof wartosc !== "object" || wartosc === null || Array.isArray(wartosc)) {
+    throw new Error(`pole „${klucz}” musi mieć pod sobą wcięte wiersze, np. „  wejscie:” i pod nim „    - efekt: true”`);
+  }
+  const zle = Object.keys(wartosc).find(k => k !== "raz" && !MOMENTY_SKUTKOW.includes(k));
+  if (zle) throw new Error(`${klucz}: nieznane pole „${zle}”. Dozwolone: ${[...MOMENTY_SKUTKOW, "raz"].join(", ")}`);
+  if (wartosc.raz !== undefined && typeof wartosc.raz !== "boolean") throw new Error(`${klucz}.raz musi mieć wartość true albo false`);
+  const w = { raz: !!wartosc.raz };
+  for (const m of MOMENTY_SKUTKOW) {
+    const lista = wartosc[m] ?? [];
+    if (!Array.isArray(lista)) throw new Error(`${klucz}.${m} musi być listą: każda pozycja zaczyna się od „- ”, np. „- efekt: true”`);
+    w[m] = lista.map((s, i) => {
+      const gdzie = `${klucz}.${m}, pozycja ${i + 1}`;
+      if (!s || typeof s !== "object" || Array.isArray(s)) throw new Error(`${gdzie}: zapis musi wyglądać np. tak: „- stan: oslepienie”`);
+      const obce = Object.keys(s).find(k => !POLA_SKUTKU.includes(k));
+      if (obce) throw new Error(`${gdzie}: nieznane pole „${obce}”. Dozwolone: ${POLA_SKUTKU.join(", ")}`);
+      const rodzaj = rodzajSkutku(s);
+      if (!rodzaj) throw new Error(`${gdzie}: podaj „efekt: true”, „stan”, „obrazenia”, „test”, „zdejmij” albo „opis”`);
+      if (s.efekt !== undefined && typeof s.efekt !== "boolean") throw new Error(`${gdzie}: „efekt” musi mieć wartość true albo false`);
+      if (s.stan && !STANY[s.stan]) throw new Error(`${gdzie}: nieznany stan „${s.stan}”. Dozwolone: ${Object.keys(STANY).join(", ")}`);
+      if (s.zdejmij && !STANY[s.zdejmij]) throw new Error(`${gdzie}: nieznany stan „${s.zdejmij}”. Dozwolone: ${Object.keys(STANY).join(", ")}`);
+      if (s.zdejmij && m !== "wyjscie") throw new Error(`${gdzie}: „zdejmij” działa tylko w liście „wyjscie”`);
+      if (s.typ && !TYPY_OBRAZEN[s.typ]) throw new Error(`${gdzie}: nieznany typ obrażeń „${s.typ}”. Dozwolone: ${Object.keys(TYPY_OBRAZEN).join(", ")}`);
+      if (s.test && !rodzajTestu(s.test)) throw new Error(`${gdzie}: „test” to atrybut albo umiejętność, np. wola, atletyka (jest: „${s.test}”)`);
+      for (const k of ["poziom", "tury", "obrazenia", "trudnosc"]) {
+        if (s[k] !== undefined && (!Number.isInteger(s[k]) || s[k] < 0)) throw new Error(`${gdzie}: „${k}” musi być liczbą całkowitą od 0 (jest: ${JSON.stringify(s[k])})`);
+      }
+      if (s.nieuniknione !== undefined && typeof s.nieuniknione !== "boolean") throw new Error(`${gdzie}: „nieuniknione” musi mieć wartość true albo false`);
+      return {
+        efekt: !!s.efekt, stan: s.stan ?? "", poziom: Math.max(1, s.poziom ?? 1), tury: s.tury ?? 0, obrazenia: s.obrazenia ?? 0,
+        typ: s.typ ?? "", nieuniknione: !!s.nieuniknione, test: s.test ?? "", trudnosc: s.trudnosc ?? 0, zdejmij: s.zdejmij ?? "",
+        opis: String(s.opis ?? "")
+      };
+    });
+  }
+  if (!MOMENTY_SKUTKOW.some(m => w[m].length)) throw new Error(`${klucz}: podaj choć jedną listę skutków (${MOMENTY_SKUTKOW.join(", ")})`);
+  return w;
 }
 
 /**

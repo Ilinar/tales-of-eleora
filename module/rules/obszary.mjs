@@ -11,6 +11,7 @@
 import { OBSZARY } from "../config.mjs";
 import { premieStatystyk } from "./atuty.mjs";
 import { odleglosc, SIATKA_KWADRATOWA } from "./polozenie.mjs";
+import { skutkiDoFlagi } from "./obszary-skutki.mjs";
 
 const n = v => Number(v) || 0;
 
@@ -161,15 +162,18 @@ export function srodekKsztaltu(ksztalt, rozmiar = 100) {
  * - `nakladanie`: lista danych przycisków „Nałóż” (walka/efekty-czasowe.mjs → daneNakladania) bez celów;
  * - `tury`: ile tur zostało (0 = bez czasu); `koniec`: KONIEC_OBSZARU;
  * - `strefy`: promienie stref w metrach (pusta lista bez stref); `metry`: rozmiar przy położeniu; `klucz`: losowy
- *   identyfikator, po którym prośba do MG odnajduje utworzony Region.
+ *   identyfikator, po którym prośba do MG odnajduje utworzony Region;
+ * - `skutki`: skutki dla postaci w obszarze (pole `skutkiObszaru` źródła, rules/obszary-skutki.mjs → skutkiDoFlagi);
+ *   obszar bez skutków nie ma tego pola.
  * @param {object} o
  */
 export function flagaObszaru({ aktor = "", nazwa = "", rodzaj = "", zrodlo = "", nakladanie = [], tury = 0, uzywajacy = "", strefy = [], metry = 0,
-  klucz = "", dodatki = {} } = {}) {
+  klucz = "", skutki = null, dodatki = {} } = {}) {
+  const s = skutkiDoFlagi(skutki);
   return {
     aktor, nazwa, rodzaj, zrodlo, tury: Math.max(0, Math.floor(n(tury))), koniec: KONIEC_OBSZARU, uzywajacy: uzywajacy || aktor,
     nakladanie: (Array.isArray(nakladanie) ? nakladanie : [nakladanie]).filter(Boolean).map(({ cele, ...d }) => ({ ...d, cele: [] })),
-    strefy: strefy.map(n), metry: n(metry), klucz, ...dodatki
+    strefy: strefy.map(n), metry: n(metry), klucz, ...(s ? { skutki: s } : {}), ...dodatki
   };
 }
 

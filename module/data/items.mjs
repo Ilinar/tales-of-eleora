@@ -56,6 +56,23 @@ const obszarZaklecia = () => new f.SchemaField({
 });
 
 /**
+ * Skutki obszaru dla postaci, która w nim stoi, wchodzi albo z niego wychodzi (rules/obszary-skutki.mjs; karta w czacie
+ * z przyciskami, walka/obszary-skutki.mjs). Listy według chwili (MOMENTY_SKUTKOW), w każdej pozycji jeden skutek:
+ * `efekt` (efekt z pola „czasowy”), `stan` + `poziom` (+ `tury`), `obrazenia` + `typ` (+ `nieuniknione`), `test` +
+ * `trudnosc`, `zdejmij` (stan) albo sam `opis`. `raz`: skutki wejścia i ruchu dostaje każda postać tylko raz.
+ */
+const skutekObszaru = () => new f.SchemaField({
+  efekt: new f.BooleanField({ initial: false }), stan: tekst(), poziom: liczba(1, { min: 1 }), tury: liczba(0, { min: 0 }),
+  obrazenia: liczba(0, { min: 0 }), typ: tekst(), nieuniknione: new f.BooleanField({ initial: false }),
+  test: tekst(), trudnosc: liczba(0, { min: 0 }), zdejmij: tekst(), opis: tekst()
+});
+const skutkiObszaru = () => new f.SchemaField({
+  wejscie: new f.ArrayField(skutekObszaru()), ruch: new f.ArrayField(skutekObszaru()), poczatekTury: new f.ArrayField(skutekObszaru()),
+  koniecTury: new f.ArrayField(skutekObszaru()), wyjscie: new f.ArrayField(skutekObszaru()), poczatekTuryEfektu: new f.ArrayField(skutekObszaru()),
+  raz: new f.BooleanField({ initial: false })
+});
+
+/**
  * Efekt czasowy, który przedmiot nakłada na cel przyciskiem w czacie (rules/efekty-czasowe.mjs): efekty na tyle tur
  * i stany. `tury: 0` = do usunięcia ręcznie, pusta nazwa = nazwa przedmiotu. Stany znikają razem z efektem;
  * tylko Krwawienie ma własny czas (`stany[].tury`). Efekt i stan z `rosnie` mnoży się przez wynik użycia;
@@ -229,7 +246,7 @@ export class ZaklecieData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), typMagii: tekst(),
       poziom: liczba(1, { min: 0 }), trudnosc: liczba(1, { min: 0 }),
-      wzmocnienia: liczba(0, { min: 0 }), mod: liczba(), czasowy: czasowy(), obszar: obszarZaklecia()
+      wzmocnienia: liczba(0, { min: 0 }), mod: liczba(), czasowy: czasowy(), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
   }
 }
@@ -248,7 +265,7 @@ export class SlowoData extends foundry.abstract.TypeDataModel {
       opis: html(), grupa: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
       poziom: liczba(1, { min: 0 }), trudnosc: liczba(0, { min: 0 }), spor: tekst(),
       odchylenie: new f.BooleanField({ initial: false }), pozaFormula: new f.BooleanField({ initial: false }),
-      czasowy: czasowy(), obszar: obszarZaklecia()
+      czasowy: czasowy(), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
   }
 
@@ -288,7 +305,7 @@ export class ModlitwaData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), rodzajModlitwy: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
       poziom: liczba(1, { min: 0 }), trudnosc: liczba(0, { min: 0 }),
-      czasowy: czasowy("modlitwa"), obszar: obszarZaklecia()
+      czasowy: czasowy("modlitwa"), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
   }
 }
@@ -303,7 +320,7 @@ export class LitaniaData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), rodzajLitanii: tekst(), poziom: liczba(1, { min: 0 }),
       wezwania: new f.ArrayField(new f.StringField({ required: true, blank: true })),
-      czasowy: czasowy("litania"), obszar: obszarZaklecia()
+      czasowy: czasowy("litania"), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
   }
 }
@@ -324,7 +341,7 @@ export class EmanacjaData extends foundry.abstract.TypeDataModel {
         strach: liczba(0, { min: 0 }), radosc: liczba(0, { min: 0 })
       }),
       poziom: liczba(1, { min: 0 }), przypisanyPoziom: liczba(0, { min: 0 }),
-      czasowy: czasowy("emanacja"), obszar: obszarZaklecia()
+      czasowy: czasowy("emanacja"), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
   }
 }
@@ -344,7 +361,7 @@ export class PiesnData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), wymagania: tekst(), trudnosc: liczba(1, { min: 0 }),
       skupia: punktyEmocji(), zaWzmocnienie: punktyEmocji(),
-      czasowy: czasowy("piesn"), obszar: obszarZaklecia()
+      czasowy: czasowy("piesn"), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
   }
 }
@@ -355,6 +372,8 @@ export class RecepturaData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), cena: tekst(), rodzaj: tekst("mikstura"),
       poziom: liczba(1, { min: 0 }), zatrucie: liczba(0, { min: 0 }), ilosc: liczba(0, { min: 0 }), czasowy: czasowy(),
+      // Skutki obszaru dla postaci, która w nim stoi, wchodzi albo z niego wychodzi (Pył, Oliwa).
+      skutkiObszaru: skutkiObszaru(),
       // Dodatkowe Zdrowie przy Odpoczynku (Maść z Zakrzypu): pozycja do zaznaczenia w oknie testu (rules/odpoczynek.mjs).
       odpoczynek: liczba(0, { min: 0 }),
       // Wybuch Petardy w strefach 1, 2, 3 (rules/wybuch.mjs): jedna liczba na listę działa w każdej strefie.

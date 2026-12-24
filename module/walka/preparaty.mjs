@@ -242,7 +242,7 @@ export async function rzucPreparat(aktor, { receptura = null, rodzaj = null, z =
   // trafia do obszaru. Petarda (i Mina) niesie liczby wybuchu receptury: po położeniu karta stref (walka/obszary-petardy.mjs).
   const obszar = OBSZAR_PREPARATU[r] ? daneObszaruKarty(aktor, { rodzaj: jakoMina ? "mina" : OBSZAR_PREPARATU[r],
     nazwa: jakoMina ? F("EL.Obszar.Mina.nazwaMiny", { nazwa: receptura.name }) : receptura.name, zrodlo: nazwa,
-    nakladanie: nakladanie.filter(d => d && !String(d.klucz ?? "").startsWith("zmylka:")) }) : null;
+    nakladanie: nakladanie.filter(d => d && !String(d.klucz ?? "").startsWith("zmylka:")), skutki: receptura.system.skutkiObszaru ?? null }) : null;
   if (obszar && r === "petarda") Object.assign(obszar, { wybuch: receptura.system.wybuch ?? null, receptura: receptura.uuid });
   // Obszar z rzutu preparatem: tylko po nim działa Akademia Wojenna w Żagwi (walka/obszary-petardy.mjs).
   if (obszar) obszar.rzut = true;

@@ -634,6 +634,25 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   (prośba idzie do MG); Sztandar jadący z żetonem i wbity; znikanie obszarów na początku tury rzucającego; kartę
   wybuchu Petardy i Minę; stożek i linię; wygląd przycisków i panelu w ciemnym motywie.
 
+### Obszary przypominają o skutkach
+- **Karta w czacie zamiast szukania efektu.** Gdy żeton wchodzi do obszaru (albo przez niego przechodzi), wychodzi
+  z niego albo w walce zaczyna lub kończy w nim turę, czat pokazuje kartę „Bandyta zaczyna turę w obszarze” z nazwą
+  obszaru i przyciskami. Nic nie nakłada się samo: kliknij przycisk, jeśli skutek działa.
+- **Przyciski na karcie:** „Nałóż na …” nakłada efekt obszaru, stan albo obrażenia na tę postać (prawy klik na
+  napisie po nałożeniu cofa). Przycisk testu (Pył z Rusałki: test Woli o Trudności 3) widzi gracz tej postaci i MG.
+  „Zdejmij Oślepienie” przychodzi po wyjściu z dymu Szamury. „Wybuch” przychodzi, gdy żeton przejdzie przez pole
+  Miny; widzą go MG i Saper.
+- **Gdzie to działa:** Pył Śnieżny (początek tury), Pyły z Kleszcznika, Lebiody i Bylicy, z Szamury (wejście),
+  Pył z Rusałki i Miękinog (wejście i początek tury), wszystkie Oliwy oprócz Oleum (wejście i początek tury),
+  Oliwa z Cykuty, z Kleszcznika, Szara Śmierć i Wodraczeń (początek każdej tury, dopóki postać się pali, także poza
+  obszarem), Żar (pierwszy ruch w obszarze, raz na postać), Mina. Do tego zdolności: Dusząca Mieszanka i Wysokie
+  Stężenie Cienia oraz Topienie i Uchwyt Wody Błękitnych Czarodziejek (karta pisze, kiedy działają).
+- **Czego nie ma:** karty nie dostaje żeton, pod który obszar położono albo przeciągnięto (efekt nałóż przyciskiem na
+  karcie rzutu albo w panelu „Obszary na mapie”). Druga tura bestii nie daje drugiej karty. Kartę ukrytego żetonu
+  widzi tylko MG.
+- **Sprawdźcie szczególnie:** przejście żetonu przez Pył i Oliwę (karta wejścia i wyjścia), początek tury w Oliwie,
+  Żar przy drugim ruchu (karta nie wraca), przejście przez pole Miny i obok niego, kartę u gracza i u MG.
+
 ### Podróż (sprawdzona automatem w Foundry poza Ciężarem w podróży i woźnicą)
 - **Przycisk „Podróż”** na zakładce Bitwa, w ramce Zdrowie obok „Odpoczynku”. Okno pyta o godziny w drodze, sposób
   (pieszo, cudzym koniem, pojazdem jako pasażer albo woźnica, a także wierzchowce i pojazdy z ekwipunku postaci pod

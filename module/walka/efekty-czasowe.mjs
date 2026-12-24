@@ -553,7 +553,8 @@ function ramkaNakladania(message, html, d, nr) {
   const cele = dozwolone.filter(c => !dlaCelu(c.aktor).pusty);
   // Przyciski bez celu z karty: widzą je tylko ci, którzy używają przedmiotu, ale opis widzą wszyscy.
   const bezCelu = zdany && !d.cele.length;
-  const naSiebieMozna = zdany && !d.bron && !dozwolone.some(c => c.aktor === d.aktor);
+  // `tylkoCele`: efekt z karty skutków obszaru (walka/obszary-skutki.mjs) działa tylko na postać z karty.
+  const naSiebieMozna = zdany && !d.bron && !d.tylkoCele && !dozwolone.some(c => c.aktor === d.aktor);
   const zaznaczone = uzywa && bezCelu;
   const naSiebie = uzywa && naSiebieMozna;
   // Opis ogólny: wynik spoza celów ataku (okrzyk, zaklęcie) albo liczba z pola.

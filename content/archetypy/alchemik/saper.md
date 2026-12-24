@@ -47,7 +47,7 @@ Nie musisz poświęcać akcji Pracy, aby wykonać Hukówkę – nie potrzebujesz
 
 Zawsze gdy dobywasz Petardy, możesz pozostawić ją na polu, na którym się znajdujesz. Każdy kto wejdzie na to pole aktywuje Petardę.
 
-*W Foundry: kliknij „Rzuć” przy Petardzie w panelu Alchemii i wybierz „Zostaw Minę na swoim polu”. Mina zostaje na mapie na polu twojego żetonu, widzą ją wszyscy i nie znika sama. Ubywa jedna sztuka Petardy; dobycie Petardy liczysz sam. Gdy ktoś wejdzie na to pole, kliknij „Wybuch” przy Minie w panelu „Obszary na mapie” (zakładka Bitwa): karta w czacie wypisze, kto stoi w której strefie, z przyciskami „Zadaj” i „Nałóż”, a Mina zniknie. System sam Miny nie odpala.*
+*W Foundry: kliknij „Rzuć” przy Petardzie w panelu Alchemii i wybierz „Zostaw Minę na swoim polu”. Mina zostaje na mapie na polu twojego żetonu, widzą ją wszyscy i nie znika sama. Ubywa jedna sztuka Petardy; dobycie Petardy liczysz sam. Gdy ktoś przesunie żeton przez to pole albo na nim stanie, czat pokazuje kartę z przyciskiem „Wybuch” (widzą go MG i ty). Ten sam przycisk jest przy Minie w panelu „Obszary na mapie” (zakładka Bitwa). Po kliknięciu karta w czacie wypisze, kto stoi w której strefie, z przyciskami „Zadaj” i „Nałóż”, a Mina zniknie. System sam Miny nie odpala.*
 
 ## Poziom 3 – Więcej Prochu
 

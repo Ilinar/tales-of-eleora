@@ -10,6 +10,8 @@
  * (walka/walka.mjs → odliczObszaryTury). Obszar bez czasu (Mina, Sztandar) zostaje, aż ktoś go usunie.
  *
  * Rodzaje dopisują swoje działanie hakami (walka/obszary-haki.mjs), a obliczenia są w rules/obszary.mjs.
+ * Skutki dla postaci w obszarze (pole `skutkiObszaru` źródła, we fladze Regionu `skutki`) wysyła kartą w czacie
+ * walka/obszary-skutki.mjs: przy wejściu, ruchu, wyjściu oraz na początku i końcu tury.
  */
 import { SYSTEM_ID, OBSZARY } from "../config.mjs";
 import { SIATKA_KWADRATOWA } from "../rules/polozenie.mjs";
@@ -18,6 +20,7 @@ import {
   srodekKsztaltu, strefaCelu, daneRegionuZProsby, turyPoPrzedluzeniu
 } from "../rules/obszary.mjs";
 import { puleAtrybutow } from "../rules/atuty.mjs";
+import { skutkiDoFlagi } from "../rules/obszary-skutki.mjs";
 import { siatkaSceny, prostokat } from "./polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonaj, zarejestruj, wykonajUMG } from "../czat/socket.mjs";
@@ -70,7 +73,7 @@ export function zetonyWObszarze(region, { widoczne = false } = {}) {
 }
 
 /** Czy żeton stoi w Regionie (błąd Foundry przy innej scenie znaczy „nie”). */
-function wObszarze(token, region) {
+export function wObszarze(token, region) {
   try { return token.parent === region.parent && token.testInsideRegion(region); } catch { return false; }
 }
 
@@ -179,11 +182,12 @@ async function oknoObszaru(dane) {
  * @param {number|null} [o.szerokosc]  szerokość linii w metrach zamiast domyślnej rodzaju (Fala: 5)
  * @param {boolean} [o.pytaj]  okienko rozmiaru przed kładzeniem
  * @param {string} [o.uzywajacy]  uuid postaci, której tura odlicza czas (domyślnie `aktor`)
+ * @param {object|null} [o.skutki]  skutki dla postaci w obszarze (pole `skutkiObszaru` źródła, rules/obszary-skutki.mjs)
  * @param {object} [o.dodatki]  dodatkowe pola flagi (np. `wiadomosc`: id karty czatu, z której położono obszar)
  * @returns {Promise<RegionDocument|null>}  null: anulowano albo MG nie utworzył obszaru
  */
 export async function polozObszar(aktor, { rodzaj, nazwa = "", zrodlo = "", nakladanie = [], metry = null, poziom = 0, tury = null, przypnij = null,
-  szerokosc = null, pytaj = true, uzywajacy = "", dodatki = {}, rotacja = 0 } = {}) {
+  szerokosc = null, pytaj = true, uzywajacy = "", skutki = null, dodatki = {}, rotacja = 0 } = {}) {
   const cfg = OBSZARY[rodzaj];
   if (!cfg) return null;
   if (!canvas?.ready || !canvas.scene) {
@@ -211,7 +215,7 @@ export async function polozObszar(aktor, { rodzaj, nazwa = "", zrodlo = "", nakl
   const zeton = dane.przypnij ? dokumentZetonu(dane.przypnij) : null;
   const flaga = flagaObszaru({
     aktor: aktor?.uuid ?? "", nazwa: dane.nazwa, rodzaj, zrodlo: dane.zrodlo, nakladanie: dane.nakladanie, tury: dane.tury,
-    uzywajacy: uzywajacy || aktor?.uuid || "", strefy: dane.strefy, metry: dane.metry, klucz: foundry.utils.randomID(), dodatki: dane.dodatki
+    uzywajacy: uzywajacy || aktor?.uuid || "", strefy: dane.strefy, metry: dane.metry, klucz: foundry.utils.randomID(), skutki, dodatki: dane.dodatki
   });
   const ksztalt = ksztaltObszaru({ ksztalt: zeton ? "emanacja" : cfg.ksztalt, metry: dane.metry, kat: cfg.kat, szerokosc: szerokosc ?? cfg.szerokosc, rotacja: dane.rotacja },
     siatka, zeton ? { zeton: zeton._source ?? zeton } : {});
@@ -407,11 +411,15 @@ export async function polozZKarty(aktor) {
  * obszar wokół żetonu postaci na scenie (aura zaklęcia), bez kładzenia myszą.
  * @param {Actor} aktor
  * @param {{rodzaj: string, nazwa?: string, zrodlo?: string, nakladanie?: object|object[], metry?: number|null, poziom?: number,
- *   szerokosc?: number|null, przypnij?: boolean}} o
+ *   szerokosc?: number|null, przypnij?: boolean, skutki?: object|null}} o  `skutki`: pole `skutkiObszaru` źródła (karta
+ *   w czacie dla postaci, która w obszarze stoi, wchodzi albo z niego wychodzi: walka/obszary-skutki.mjs)
  */
-export function daneObszaruKarty(aktor, { rodzaj, nazwa = "", zrodlo = "", nakladanie = [], metry = null, poziom = 0, szerokosc = null, przypnij = false } = {}) {
+export function daneObszaruKarty(aktor, { rodzaj, nazwa = "", zrodlo = "", nakladanie = [], metry = null, poziom = 0, szerokosc = null, przypnij = false,
+  skutki = null } = {}) {
   if (!OBSZARY[rodzaj]) return null;
+  const s = skutkiDoFlagi(skutki);
   return { aktor: aktor.uuid, rodzaj, nazwa, zrodlo, metry, poziom, ...(szerokosc ? { szerokosc } : {}), ...(przypnij ? { przypnij: true } : {}),
+    ...(s ? { skutki: s } : {}),
     nakladanie: [nakladanie].flat().filter(Boolean).map(({ cele, ...d }) => ({ ...d, cele: [] })) };
 }
 
@@ -469,7 +477,7 @@ export function podepnijObszar(message, html) {
       // Aura zaklęcia: wokół żetonu postaci na tej scenie (bez żetonu: kładzenie myszą).
       const zeton = o.przypnij ? aktor?.getActiveTokens?.(false, true)?.[0] ?? null : null;
       await polozObszar(aktor ?? null, { rodzaj: o.rodzaj, nazwa: o.nazwa, zrodlo: o.zrodlo, nakladanie: o.nakladanie ?? [], metry: o.metry ?? null,
-        poziom: o.poziom ?? 0, szerokosc: o.szerokosc ?? null, przypnij: zeton, dodatki: { wiadomosc: message.id } });
+        poziom: o.poziom ?? 0, szerokosc: o.szerokosc ?? null, przypnij: zeton, skutki: o.skutki ?? null, dodatki: { wiadomosc: message.id } });
     } catch (err) { console.error(err); ui.notifications.error(err.message); } finally { b.disabled = false; }
   });
   przyciski.append(b);

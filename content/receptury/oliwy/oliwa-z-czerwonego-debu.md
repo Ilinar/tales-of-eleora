@@ -10,6 +10,11 @@ czasowy:
   stany:
     - stan: podpalenie
       poziom: 4
+skutkiObszaru:
+  wejscie:
+    - efekt: true
+  poczatekTury:
+    - efekt: true
 ---
 Oliwa z Czerwonego Dębu pali się bardzo mocnym ogniem, Podpalając z siłą 4.
 

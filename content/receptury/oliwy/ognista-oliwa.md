@@ -10,6 +10,11 @@ czasowy:
   stany:
     - stan: podpalenie
       poziom: 2
+skutkiObszaru:
+  wejscie:
+    - efekt: true
+  poczatekTury:
+    - efekt: true
 ---
 Ognista Oliwa zadaje dwa poziomy Podpalenia, gdy postać wejdzie na jej obszar bądź znajduje się na nim na początku swojej tury.
 

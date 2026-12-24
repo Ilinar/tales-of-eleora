@@ -36,6 +36,7 @@ import { wrodzyUczestnicy } from "../rules/nokaut.mjs";
 import { przytomny } from "./polozenie.mjs";
 import { odliczEfekty } from "./efekty-czasowe.mjs";
 import { odliczObszaryTury } from "./obszary.mjs";
+import { skutkiTury } from "./obszary-skutki.mjs";
 import { poczatekTuryMagii, koniecTuryMagii } from "./magia.mjs";
 import { poczatekTuryWiary } from "./wiara.mjs";
 import { oddanieUczestnika, oddanieZTrackera, zaKimStoi } from "./oddanie.mjs";
@@ -205,6 +206,8 @@ export class EleoraCombat extends Combat {
     if (aktor) await odliczEfekty(this, aktor, "poczatek").catch(err => console.error(`${SYSTEM_ID} | efekty na początku tury`, err));
     // Obszary na mapie położone przez tę postać tracą turę, a skończone znikają (walka/obszary.mjs).
     if (aktor) await odliczObszaryTury(aktor).catch(err => console.error(`${SYSTEM_ID} | obszary na początku tury`, err));
+    // Postać w obszarze (Pył, Oliwa, Topienie): karta skutków z przyciskami (walka/obszary-skutki.mjs).
+    await skutkiTury(combatant, "poczatekTury").catch(err => console.error(`${SYSTEM_ID} | skutki obszarów na początku tury`, err));
     if (aktor) await poczatekTuryMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | magia na początku tury`, err));
     // Kapłan z trwającą Litanią: karta „Wezwania trwają” (efekty Wezwań od nowa, bez Wzmocnień).
     if (aktor) await poczatekTuryWiary(aktor).catch(err => console.error(`${SYSTEM_ID} | Wezwania na początku tury`, err));
@@ -236,6 +239,7 @@ export class EleoraCombat extends Combat {
     await odliczEfekty(this, aktor, "koniec");
     // Błąd przy magii nie może zatrzymać tury.
     await koniecTuryMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | magia na końcu tury`, err));
+    await skutkiTury(combatant, "koniecTury").catch(err => console.error(`${SYSTEM_ID} | skutki obszarów na końcu tury`, err));
   }
 }
 

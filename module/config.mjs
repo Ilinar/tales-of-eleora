@@ -1158,6 +1158,15 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  *   z przyciskiem „Nałóż” Oliwy z Tatuażu Salamandry (Mazari, Droga Salamandra);
  * - `wybuchSalamandry`: karta natarcia Oliwą (Tatuaż Salamandry) ma przycisk „Połóż obszar” Oliwy (Mazari, Droga
  *   Salamandra).
+ * Karty skutków obszarów (walka/obszary-skutki.mjs, rules/obszary-skutki.mjs → SKUTKI_ZDOLNOSCI; system nic nie nakłada
+ * sam, karta ma przyciski):
+ * - `duszacaMieszanka`: przeciwnik, który zaczyna turę w dwóch różnych Pyłach postaci, dostaje kartę z 3 obrażeniami
+ *   Obuchowymi (Cień);
+ * - `wysokieStezenie`: postać, która wyszła z Pyłu, dostaje jego efekt jeszcze raz na początku swojej tury (Cień);
+ * - `topienie`: przeciwnik, który kończy turę w obszarze zaklęcia postaci, dostaje kartę z 2 obrażeniami Obuchowymi
+ *   i uwagą o Żywiole Wody (Błękitne Czarodziejki);
+ * - `uchwytWody`: przeciwnik, który zaczyna turę w obszarze zaklęcia postaci, dostaje kartę z Unieruchomieniem
+ *   i uwagą o Słowie Woda (Błękitne Czarodziejki).
  * Dawki trucizny na broni i dłoniach (rules/trucizny.mjs, walka/trucizny.mjs; przycisk „Nałóż na broń” w panelu Alchemii):
  * - `truciznaNaDlonie`: „Nałóż na broń” pozwala wybrać też prawą albo lewą dłoń, a atak bez broni aktywuje truciznę
  *   z dłoni (Mazari, Tatuaż Skorpiona);
@@ -1331,6 +1340,10 @@ export const SKRYPTY_ATUTOW = {
   trujacyRzyg: { etykieta: "EL.Atut.skrypty.trujacyRzyg" },
   jezykPlomieni: { etykieta: "EL.Atut.skrypty.jezykPlomieni" },
   wybuchSalamandry: { etykieta: "EL.Atut.skrypty.wybuchSalamandry" },
+  duszacaMieszanka: { etykieta: "EL.Atut.skrypty.duszacaMieszanka" },
+  wysokieStezenie: { etykieta: "EL.Atut.skrypty.wysokieStezenie" },
+  topienie: { etykieta: "EL.Atut.skrypty.topienie" },
+  uchwytWody: { etykieta: "EL.Atut.skrypty.uchwytWody" },
   // Łza Szczęścia: pozycja w oknie każdego testu, która wydaje Łzę Svara i dodaje Wola + 1 sukcesów
   // (rules/heroizm.mjs → wierszLzySzczescia; odpowiedzi graczy, gracze 12 i 35, docs/ODPOWIEDZI-GRACZY.md).
   lzaSzczescia: { etykieta: "EL.Atut.skrypty.lzaSzczescia" }

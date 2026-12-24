@@ -20,6 +20,12 @@ skrypty:
   # Poziom 5 – Ostrze Pyłu: atak z obszaru Pyłu to atak z Zaskoczenia (pozycja okna ataku zaznaczona sama).
   - skrypt: ostrzePylu
     odPoziomu: 5
+  # Poziom 7 – Dusząca Mieszanka: karta z 3 obrażeniami Obuchowymi dla przeciwnika, który zaczyna turę w dwóch twoich Pyłach.
+  - skrypt: duszacaMieszanka
+    odPoziomu: 7
+  # Poziom 8 – Wysokie Stężenie: karta z efektem Pyłu na początku tury postaci, która z niego wyszła.
+  - skrypt: wysokieStezenie
+    odPoziomu: 8
 # Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
 czasowy:
   # Poziom 7 – Dusząca Mieszanka: 3 obrażenia Obuchowe dla przeciwnika w obszarze dwóch różnych twoich Pyłów.
@@ -72,13 +78,13 @@ Zawsze gdy rzucasz Pyłem, możesz wykonać darmową akcję Ruchu.
 
 Od tej pory wiesz, jak mieszać ze sobą różne rodzaje pyłów – gdy dwa twoje pyły zajmują ten sam obszar, nie wykluczają się; każdy przeciwnik, który na początku swojej tury znajduje się w obszarze dwóch różnych rzuconych przez ciebie pyłów, otrzymuje 3 punkty obrażeń Ogłuszających.
 
-*W Foundry: dwa twoje obszary Pyłu mogą leżeć na mapie jeden na drugim. Gdy przeciwnik zaczyna turę w obu, zaznacz jego żeton i kliknij przy Duszącej Mieszance w zakładce Archetyp ikonę „Pokaż na czacie”. Przycisk „Nałóż” zadaje mu 3 obrażenia Obuchowe (w systemie tak nazywają się obrażenia Ogłuszające). Efekty obu Pyłów nakładasz przyciskami „Nałóż na zaznaczone” w panelu „Obszary na mapie”.*
+*W Foundry: dwa twoje obszary Pyłu mogą leżeć na mapie jeden na drugim. Gdy przeciwnik w walce zaczyna turę w obu, czat pokazuje kartę z przyciskiem „Nałóż”, który zadaje mu 3 obrażenia Obuchowe (w systemie tak nazywają się obrażenia Ogłuszające). Na tej samej karcie są przyciski efektów obu Pyłów. System liczy dwa różne obszary Pyłu, nie sprawdza, czy to różne rodzaje Pyłu. Poza walką zaznacz żeton przeciwnika i kliknij przy Duszącej Mieszance w zakładce Archetyp ikonę „Pokaż na czacie”.*
 
 ## Poziom 8 – Wysokie Stężenie
 
 Po opuszczeniu obszaru Pyłu postać wyzwala na sobie efekt jego działania na początku swojej tury.
 
-*W Foundry: gdy postać wyjdzie z obszaru twojego Pyłu, na początku jej tury zaznacz jej żeton i kliknij „Nałóż na zaznaczone” przy tym Pyle w panelu „Obszary na mapie”. Gdy Pyłu nie ma już na mapie, kliknij „Nałóż” na karcie rzutu, z której pochodził. System nie śledzi, kto wyszedł z Pyłu.*
+*W Foundry: gdy żeton postaci wyjdzie z obszaru twojego Pyłu, system to zapamiętuje. Na początku jej tury w walce czat pokazuje kartę z przyciskiem „Nałóż” z efektem tego Pyłu, także gdy Pyłu nie ma już na mapie. Działa to tylko dla żetonów, które przesunięto po mapie. Gdy obszar przeciągnięto spod żetonu, nałóż efekt przyciskiem „Nałóż na zaznaczone” przy Pyle w panelu „Obszary na mapie”.*
 
 ## Poziom 9 – Rozmycie
 

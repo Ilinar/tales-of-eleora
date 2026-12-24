@@ -64,7 +64,7 @@ export function obszarNaKarte(aktor, item, wzmocnienia = 0, nakladanie = []) {
   const o = obszarZaklecia(item?.system?.obszar, wzmocnienia);
   if (!o) return null;
   return daneObszaruKarty(aktor, { rodzaj: o.rodzaj, nazwa: item.name, zrodlo: `${aktor.name}: ${item.name}`, nakladanie, metry: o.metry,
-    szerokosc: o.szerokosc, przypnij: o.przypnij });
+    szerokosc: o.szerokosc, przypnij: o.przypnij, skutki: item.system?.skutkiObszaru ?? null });
 }
 
 /**
