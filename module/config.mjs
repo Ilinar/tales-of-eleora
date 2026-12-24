@@ -535,6 +535,26 @@ export const MAGIA = {
 };
 
 /**
+ * Podróż (zasady, „Podróż”; rules/podroz.mjs, walka/podroz.mjs). `godzinNaPunkt`: za każde rozpoczęte tyle godzin
+ * 1 punkt Zmęczenia; `kmNaGodzine`: przybliżony dystans przy zwykłym tempie. `sposoby`: godziny bez Zmęczenia dla
+ * jazdy bez własnego przedmiotu (wierzchowiec i pojazd postaci mają je w polach `podroz` i `podrozWoznica`).
+ * `tempa`: Trudność testu Krzepy i mnożnik dystansu (Forsowny Marsz: odcinek czterogodzinny w 3 godziny).
+ * `ciezar`: zasada alternatywna, Ciężar liczy się po `poGodzinach` i potem po każdych rozpoczętych `coIle` godzinach.
+ */
+export const PODROZ = {
+  godzinNaPunkt: 4,
+  kmNaGodzine: 5,
+  sposoby: { pieszo: 0, wierzchem: 4, pasazer: 8, woznica: 4 },
+  tempa: {
+    zwykle: { trudnosc: 0, mnoznik: 1 },
+    forsowny: { trudnosc: 2, mnoznik: 4 / 3 },
+    trucht: { trudnosc: 3, mnoznik: 2 },
+    bieg: { trudnosc: 4, mnoznik: 4 }
+  },
+  ciezar: { poGodzinach: 8, coIle: 4 }
+};
+
+/**
  * Formy magii (docs/MAGIA-PROJEKT.md, część 2). `archetypy`: archetypy, które pokazują sekcję formy na karcie;
  * `typy`: typy przedmiotów tej formy (dochodzą w kolejnych partiach etapu 5); `slowa`: fragmenty pola „Typ magii”
  * prostego zaklęcia (`zaklecie`, małe litery), po których system rozpoznaje jego formę (skutek nieudanej Inkantacji

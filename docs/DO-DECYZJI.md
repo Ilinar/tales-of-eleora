@@ -481,6 +481,18 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Czas wolny i podróż
 
+- **Podróż**: okno liczy Zmęczenie dla jednej postaci z godzin w drodze wpisanych przez gracza albo MG; wierzchowiec
+  i pojazd z pól przedmiotu (`podroz`, `podrozWoznica`). Szybsze tempo (Forsowny Marsz, Trucht, Bieg) to jeden test
+  Krzepy na całą podróż, a jego brakujące sukcesy dochodzą do zwykłego Zmęczenia liczonego od rzeczywistych godzin;
+  tempo wolno wybrać przy każdym sposobie podróży. Dystans to godziny × 5 km × szybkość tempa z tabeli. Zmęczenia po
+  podróży system nie zdejmuje. Po podróży, przy więcej niż 2 punktach Zmęczenia, karta przypomina o teście Woli na
+  warcie. Inna możliwość: dystans zamiast godzin, test na każdy odcinek, podróż drużyny naraz, Odpoczynek zdejmuje
+  Zmęczenie, tempo tylko pieszo. Zmiana: `module/rules/podroz.mjs`, `module/walka/podroz.mjs` i `PODROZ`
+  w `module/config.mjs`.
+- **Ciężar w podróży** (Zasada Alternatywna, włącza ją MG w ustawieniach świata): przy każdym naliczeniu (po 8
+  godzinach, potem po każdych rozpoczętych 4) każdy rozpoczęty punkt Ciężaru ponad Udźwig daje 1 punkt Zmęczenia.
+  Inna możliwość: zaokrąglać w dół, naliczać raz. Zmiana: `ciezarWPodrozy` i `PODROZ.ciezar`. Zwykłe przeciążenie
+  poza podróżą nadal tylko podświetla Ciężar.
 - **Gdzie tekst zasad**: czas wolny, podróż i test ciągły to trzy dzienniki w kompendium „Zasady” systemu, po jednej
   stronie na temat. „Magiczne Leczenie” stoi pod Odpoczynkiem, a zdania o Zestawie i Pracowni Alchemicznej są cytatem
   pod Alchemią, z dopiskiem, skąd pochodzą. Przykłady z części „Okna” są cytatem kursywą. Inna możliwość: kompendium

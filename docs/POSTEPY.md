@@ -625,6 +625,18 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   (prośba idzie do MG); Sztandar jadący z żetonem i wbity; znikanie obszarów na początku tury rzucającego; kartę
   wybuchu Petardy i Minę; stożek i linię; wygląd przycisków i panelu w ciemnym motywie.
 
+### Podróż (jeszcze niesprawdzona w Foundry)
+- **Przycisk „Podróż”** na zakładce Bitwa, w ramce Zdrowie obok „Odpoczynku”. Okno pyta o godziny w drodze, sposób
+  (pieszo, cudzym koniem, pojazdem jako pasażer albo woźnica, a także wierzchowce i pojazdy z ekwipunku postaci pod
+  własną nazwą) i tempo. Od razu pokazuje, ile Zmęczenia wyjdzie i jaki to mniej więcej dystans.
+- **Zwykłe tempo:** karta w czacie z przyciskiem „Przyjmij Zmęczenie”. **Forsowny Marsz, Trucht i Bieg:** najpierw
+  test Krzepy z Trudnością 2, 3 albo 4, a karta testu dolicza brakujące sukcesy. Prawy klik na napisie po przyjęciu cofa
+  Zmęczenie. Zmęczenia po podróży system nie zdejmuje.
+- **Zasada alternatywna z Ciężarem** jest w ustawieniach świata, domyślnie wyłączona.
+- **Sprawdźcie szczególnie:** listę sposobów u postaci z koniem i wozem (wierzchowce i pojazdy trzeba przeciągnąć
+  z kompendium od nowa, bo stare kopie w świecie nie mają liczby godzin); przyjęcie Zmęczenia przez gracza i przez MG;
+  Kość Heroizmu po teście tempa; 5. punkt Zmęczenia razem z Wyczerpaniem (utrata przytomności); wygląd okna w ciemnym motywie.
+
 ## Jak przyjęliśmy niejasne zasady
 
 Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej, zgłoście to.

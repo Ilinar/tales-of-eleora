@@ -18,6 +18,7 @@ import { zapiszZastosowanie, zarejestrujRodzajCofania, podepnijNapisy, oznaczCof
 import { poTrafieniu } from "../walka/pamiec.mjs";
 import { obrazeniaNaLinii, obrazeniaAtakuNaWylot } from "../rules/linia.mjs";
 import { leczenieOdpoczynku } from "../rules/odpoczynek.mjs";
+import { zmeczenieKarty, zmeczenieZTempa } from "../rules/podroz.mjs";
 import { wynikiWobecCelu } from "../rules/celowanie.mjs";
 import { opisKoncaStanu, silaPostaci } from "./koniec-stanu.mjs";
 
@@ -46,7 +47,7 @@ export function ocenKarte(karta, nrCelu = 0) {
 
 /** Czy na kartę można jeszcze dać Wsparcie (zwykły test umiejętności lub atrybutu, limit pomocników). */
 export function moznaWesprzec(karta) {
-  return karta.rodzaj === "test" && !!karta.test && !karta.odpowiedz && !karta.wspiera && !karta.odpoczynek
+  return karta.rodzaj === "test" && !!karta.test && !karta.odpowiedz && !karta.wspiera && !karta.odpoczynek && !karta.podroz
     && (karta.wsparcie?.length ?? 0) < game.settings.get(SYSTEM_ID, "limitWsparcia");
 }
 
@@ -184,6 +185,18 @@ export const opisaneCechy = bron => cechyBroni(bron).map(c => ({
 
 const slowoSukces = ile => game.i18n.localize(`EL.Karta.sukces.${odmianaSukcesow(ile)}`);
 
+/** Napisy karty testu tempa podróży (walka/podroz.mjs): Zmęczenie z drogi, z testu i razem. */
+function kontekstPodrozy(podroz, ocena) {
+  const zTestu = zmeczenieZTempa(ocena.sukcesy, ocena.trudnosc);
+  const razem = zmeczenieKarty(podroz, ocena);
+  return {
+    razem,
+    linie: [podroz.opis, podroz.zDrogi, game.i18n.format("EL.Podroz.zTestu", { ile: zTestu }),
+      !razem && game.i18n.localize("EL.Podroz.bezZmeczenia"),
+      (Number(podroz.teraz) || 0) + razem > 2 && game.i18n.localize("EL.Podroz.warta")].filter(Boolean)
+  };
+}
+
 function kontekst(karta) {
   const ocena = ocenKarte(karta);
   const prog = karta.prog ?? 4;
@@ -201,7 +214,9 @@ function kontekst(karta) {
     rodzajObrona: karta.rodzaj === "obrona",
     trybProg: karta.trybProg,
     // Odpoczynek: sukcesy + premia z zaznaczonych receptur (Maść z Zakrzypu).
-    ...(karta.odpoczynek ? { leczenie: leczenieOdpoczynku(ocena.sukcesy, karta.odpoczynek) } : {})
+    ...(karta.odpoczynek ? { leczenie: leczenieOdpoczynku(ocena.sukcesy, karta.odpoczynek) } : {}),
+    // Podróż szybszym tempem: Zmęczenie z drogi i Ciężaru + brakujące sukcesy testu Krzepy (rules/podroz.mjs).
+    ...(karta.podroz ? { podroz: kontekstPodrozy(karta.podroz, ocena) } : {})
   };
   // Okrzyk „przebicia”: zamiast Zaliczeń z sukcesów karta pokazuje przebicia każdego celu sporu.
   if (karta.okrzyk?.przebicia) ctx.przebiciaOkrzyku = true;
@@ -358,6 +373,10 @@ const OPERACJE = {
   /** Odpoczynek: leczenie wykonane (`cofnij`: cofnięte prawym klikiem, przycisk wraca). */
   wyleczono(karta, { cofnij = false } = {}) {
     karta.wyleczono = !cofnij;
+  },
+  /** Podróż: Zmęczenie przyjęte (liczba na napisie; `cofnij`: przycisk wraca). */
+  zmeczeniePrzyjete(karta, { ile = 0, cofnij = false } = {}) {
+    karta.zmeczeniePrzyjete = cofnij ? 0 : Math.max(0, Number(ile) || 0);
   }
 };
 
@@ -523,6 +542,25 @@ async function wyleczZKarty({ wiadomosc }, nadawca) {
 }
 
 /**
+ * Podróż szybszym tempem: przycisk „Przyjmij Zmęczenie (N)”, N liczone przy kliknięciu (Heroizm po rzucie się liczy).
+ * Zmęczenie idzie zwykłym stanem (zmienStan), więc sumuje się z innymi źródłami, a 5. punkt daje utratę przytomności.
+ */
+async function zmeczenieZKarty({ wiadomosc }, nadawca) {
+  const message = game.messages.get(wiadomosc);
+  const karta = message && kartaZWiadomosci(message);
+  if (!karta?.podroz || karta.zmeczeniePrzyjete) return;
+  if (!autorWiarygodny(message, karta.aktor)) return;
+  const aktor = await fromUuid(karta.aktor);
+  if (!aktor || !uprawniony(nadawca, karta.aktor) || !wiadomoscDoZapisu(message)) return;
+  const ile = zmeczenieKarty(karta.podroz, ocenKarte(karta));
+  if (!ile) return;
+  await zmienKarte(message, { typ: "zmeczeniePrzyjete", ile });
+  const { zmiany } = await aktor.zapiszZmiany(() => aktor.zmienStan("zmeczenie", ile));
+  await zapiszZastosowanie(message, { klucz: "zmeczeniePodrozy", rodzaj: "zmeczeniePodrozy", kto: nadawca, aktor, zmiany,
+    opis: game.i18n.format("EL.Podroz.przyjeto", { ile }) });
+}
+
+/**
  * Obrażenia z obrony dla atakującego (Walnięcie Tarczą, Żółwia Przewaga): Pancerz, Odporność i atuty atakującego
  * z chwili kliknięcia (karta ataku nie zapisuje stanu atakującego).
  */
@@ -583,6 +621,7 @@ export function zarejestrujKarty() {
   zarejestrujWKolejce("kontra", zadajKontre);
   zarejestrujWKolejce("celowanie", celowanieZKarty);
   zarejestrujWKolejce("wylecz", wyleczZKarty);
+  zarejestrujWKolejce("zmeczeniePodrozy", zmeczenieZKarty);
   // Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk karty wraca do użycia.
   zarejestrujRodzajCofania("atak", async (message, { dane }) => {
     zajete.delete(kluczZajecia(message, dane.cel, dane.klucz));
@@ -592,6 +631,7 @@ export function zarejestrujKarty() {
     await zmienKarte(message, { typ: "zastosowano", cel: dane.cel, klucz: dane.klucz, cofnij: true });
   });
   zarejestrujRodzajCofania("wylecz", message => zmienKarte(message, { typ: "wyleczono", cofnij: true }));
+  zarejestrujRodzajCofania("zmeczeniePodrozy", message => zmienKarte(message, { typ: "zmeczeniePrzyjete", cofnij: true }));
 }
 
 /**
@@ -689,6 +729,10 @@ async function obsluzAkcje(message, d, ev) {
     case "wylecz": {
       if (karta.wyleczono) return;
       return wykonajUMG("wylecz", { wiadomosc: message.id });
+    }
+    case "zmeczeniePodrozy": {
+      if (karta.zmeczeniePrzyjete) return;
+      return wykonajUMG("zmeczeniePodrozy", { wiadomosc: message.id });
     }
     case "kontra": return wykonajUMG("kontra", { wiadomosc: message.id, cel: Number(d.cel) });
     case "przekieruj": {

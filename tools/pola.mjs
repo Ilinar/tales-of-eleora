@@ -42,7 +42,7 @@ export const POLA = {
   pancerz: { kategoria: { ...wybor(KATEGORIE_PANCERZA), pusty: true }, obrona: liczba, pancerz: liczba, odpornosc: liczba, ciezar: liczba, cena: tekst },
   tarcza: { zaslona: liczba, parowanie: liczba, ciezar: liczba, cena: tekst },
   przedmiot: { miejsce: wybor(MIEJSCA_PRZEDMIOTU), ilosc: liczba, splendor: liczba, ciezar: liczba, cena: tekst, efekty: { typ: "efekty" }, stale: { typ: "tak/nie" },
-    skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true } },
+    podroz: liczba, podrozWoznica: liczba, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true } },
   cecha: { rodzaj: wybor(RODZAJE_CECH), koszt: liczba, kosztAkcji: { typ: "koszt" }, wymagania: tekst, warunek: tekst, skrypt: { ...wybor(SKRYPTY_ATUTOW), pusty: true }, warianty: tekst, doNazwy: tekst, okrzyk: tekst, efekty: { typ: "efekty", cecha: true }, czasowy: { typ: "czasowy", coIle: true }, poczatek: { typ: "poczatek" } },
   // Archetyp i typ: „czasowy” to lista efektów nakładanych na cel, „skrypty” lista skryptów zdolności, a „warunki”
   // lista nazw sytuacji (przełącznik na karcie przy zdolności), każdy wpis z „odPoziomu” (sprawdzCzasowePoziomow,

@@ -163,7 +163,10 @@ export class PrzedmiotData extends foundry.abstract.TypeDataModel {
       efekty: efekty(),                         // działają, gdy przedmiot jest noszony (rules/atuty.mjs, dzialaPrzedmiot)
       skrypt: tekst(),                          // klucz z config.SKRYPTY_ATUTOW, gdy przedmiot jest noszony (Trofeum z Wilka)
       aktywna: new f.BooleanField({ initial: true }),  // noszony
-      stale: new f.BooleanField({ initial: false })    // działa zawsze, bez przełącznika (trofeum z narodzin)
+      stale: new f.BooleanField({ initial: false }),   // działa zawsze, bez przełącznika (trofeum z narodzin)
+      // Wierzchowiec albo pojazd: godziny podróży bez Zmęczenia (pojazd: pasażer) i dla woźnicy (rules/podroz.mjs).
+      podroz: liczba(0, { min: 0 }),
+      podrozWoznica: liczba(0, { min: 0 })
     };
   }
 }

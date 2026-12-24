@@ -148,6 +148,13 @@ nie (wzór: `przedmioty/trofeum-z-zubra.md`). Przy `stale: true` działają zaws
 który gracz wybrał w plemieniu, dostaje to sam. Przedmiot może mieć też `skrypt` z listy skryptów atutów (część „Atuty”),
 który działa, gdy postać go nosi (wzór: `przedmioty/trofeum-z-wilka.md`, `skrypt: polflankaJakPelna`).
 
+Wierzchowiec i pojazd mają `podroz`: ile pierwszych godzin podróży nie daje Zmęczenia (wierzchowiec 4, pojazd 8).
+Pojazd ma też `podrozWoznica`: te godziny dla woźnicy (4, jak na wierzchowcu). Przedmiot z `podroz` większym od 0
+pojawia się pod swoją nazwą na liście sposobów w oknie „Podróż” na karcie postaci, a pojazd z `podrozWoznica`
+dwa razy: dla pasażera i dla woźnicy (wzory: `przedmioty/wierzchowce/kon-panorski.md`, `przedmioty/pojazdy/kolaska.md`).
+Liczby wspólne dla wszystkich (4 godziny na punkt Zmęczenia, 5 km na godzinę, Trudność i szybkość tempa, godziny jazdy
+cudzym koniem albo wozem) są w `PODROZ` w `module/config.mjs`.
+
 ### Zaklęcie (`zaklecie`)
 `typMagii` (tekst, np. `Arkana` albo `Wiara`; grupuje zaklęcia na karcie), `poziom`, `trudnosc`, `wzmocnienia`
 (domyślna liczba Wzmocnień, zwykle 0), `mod` (dodatkowe kości przy tym zaklęciu). Trudność Inkantacji w grze to

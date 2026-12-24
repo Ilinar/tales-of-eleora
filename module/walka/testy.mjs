@@ -216,7 +216,7 @@ export async function testAtrybutu(aktor, atrybut, { szybki = false, dodatki = {
     tytul: game.i18n.localize(ATRYBUTY[atrybut].etykieta),
     podtytul: podtytul || game.i18n.localize("EL.Test.samAtrybut"), domyslnaTrudnosc,
     wiersze: [...wierszeTestu(aktor, { atrybut }), ...wiersze], przedRzutem,
-    szybki, spor: dodatki.odpoczynek ? null : kluczTestu({ atrybut }),
+    szybki, spor: dodatki.odpoczynek || dodatki.podroz ? null : kluczTestu({ atrybut }),
     dodatki: { test: { atrybut, umiejetnosc: null }, ...dodatki }
   });
 }

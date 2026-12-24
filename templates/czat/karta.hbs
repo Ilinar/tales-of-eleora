@@ -215,4 +215,14 @@
     {{else}}<button type="button" data-akcja="wylecz">{{localize "EL.Karta.wylecz" ile=leczenie}}</button>{{/if}}
   </div>
   {{/if}}
+
+  {{#if karta.podroz}}
+  {{#each podroz.linie}}<p class="podroz">{{this}}</p>{{/each}}
+  {{#if (or karta.zmeczeniePrzyjete podroz.razem)}}
+  <div class="przyciski stopka" data-wlasciciel="{{karta.aktor}}">
+    {{#if karta.zmeczeniePrzyjete}}<span class="zastosowano" data-cofnij="zmeczeniePodrozy">{{localize "EL.Podroz.przyjeto" ile=karta.zmeczeniePrzyjete}}</span>
+    {{else}}<button type="button" data-akcja="zmeczeniePodrozy">{{localize "EL.Podroz.przyjmij" ile=podroz.razem}}</button>{{/if}}
+  </div>
+  {{/if}}
+  {{/if}}
 </div>

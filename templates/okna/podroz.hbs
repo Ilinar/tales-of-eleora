@@ -1,0 +1,10 @@
+<div class="eleora-test eleora-podroz">
+  <div class="pola">
+    <label>{{localize "EL.Podroz.godziny"}} <input type="number" name="godziny" value="{{godziny}}" min="0" step="1" autofocus></label>
+    <label>{{localize "EL.Podroz.sposob"}} <select name="sposob">{{selectOptions sposoby}}</select></label>
+    <label>{{localize "EL.Podroz.tempo"}} <select name="tempo">{{selectOptions tempa}}</select></label>
+    {{#if ciezar}}<label data-tooltip="{{ciezar.opis}}">{{localize "EL.Podroz.ciezar"}} <input type="checkbox" name="ciezar" {{checked ciezar.zaznaczone}}></label>{{/if}}
+  </div>
+  <p class="uwaga" data-podsumowanie></p>
+  <p class="uwaga">{{teraz}}</p>
+</div>

@@ -561,6 +561,58 @@
       "mascOpis": "+{ile} Zdrowia przy leczeniu po teście. Gdy liczysz sztuki, ubywa jedna.",
       "zuzyte": "Odpoczynek: zużyto {nazwa}"
     },
+    "Podroz": {
+      "tytul": "Podróż",
+      "opis": "Okno podróży: wpisz godziny w drodze, wybierz sposób i tempo. System liczy Zmęczenie (1 punkt za każde rozpoczęte 4 godziny, wierzchowiec i pojazd zwalniają z pierwszych godzin), a przy szybszym tempie rzuca test Krzepy.",
+      "ok": "Ruszaj",
+      "godziny": "Godziny w drodze",
+      "sposob": "Sposób",
+      "tempo": "Tempo",
+      "ciezar": "Licz Ciężar (zasada alternatywna)",
+      "ciezarOpis": "Po 8 godzinach i po każdych kolejnych rozpoczętych 4 każdy punkt Ciężaru ponad Udźwig daje punkt Zmęczenia. Nadwyżka teraz: {ile}.",
+      "sposoby": {
+        "pieszo": "Pieszo",
+        "wierzchem": "Cudzym koniem",
+        "pasazer": "Pojazdem jako pasażer",
+        "woznica": "Pojazdem jako woźnica"
+      },
+      "sposobyCzat": {
+        "pieszo": "pieszo",
+        "wierzchem": "wierzchem",
+        "pasazer": "pojazdem jako pasażer",
+        "woznica": "pojazdem jako woźnica"
+      },
+      "sposobZBez": "{sposob} ({bez})",
+      "woznicaCzat": "{nazwa}, woźnica",
+      "przedmiot": "{nazwa} ({bez})",
+      "przedmiotWoznica": "{nazwa}, woźnica ({bez})",
+      "bezGodzin": "{ile} godz. bez Zmęczenia",
+      "tempa": {
+        "zwykle": "Zwykłe",
+        "forsowny": "Forsowny Marsz (test Krzepy, Trudność 2)",
+        "trucht": "Trucht (test Krzepy, Trudność 3)",
+        "bieg": "Bieg (test Krzepy, Trudność 4)"
+      },
+      "tempoNazwa": {
+        "zwykle": "zwykłe tempo",
+        "forsowny": "Forsowny Marsz",
+        "trucht": "Trucht",
+        "bieg": "Bieg"
+      },
+      "podsumowanie": "Zmęczenie: {zmeczenie} (droga {droga}{ciezar}). Dystans: około {km} km.",
+      "podsumowanieCiezar": ", Ciężar {ile}",
+      "podsumowanieTest": " Do tego test Krzepy z Trudnością {trudnosc}: każdy brakujący sukces to 1 punkt Zmęczenia więcej.",
+      "teraz": "Zmęczenie postaci teraz: {teraz}, razem z innymi źródłami (np. Wyczerpaniem). Przy 5 postać traci przytomność.",
+      "czat": "Podróż: {godziny} godz., {sposob}, {tempo}, około {km} km.",
+      "czatZmeczenie": "Zmęczenie z drogi: {droga}{ciezar}.",
+      "bezZmeczenia": "Podróż nie daje Zmęczenia.",
+      "testTytul": "Podróż: {tempo}",
+      "testPodtytul": "{godziny} godz., {sposob}",
+      "zTestu": "Brakujące sukcesy testu Krzepy: {ile}.",
+      "przyjmij": "Przyjmij Zmęczenie ({ile})",
+      "przyjeto": "Przyjęto Zmęczenie ({ile})",
+      "warta": "Postać ma więcej niż 2 punkty Zmęczenia: na warcie MG może kazać zdać test Woli, czy nie zaśnie."
+    },
     "Zatrucie": {
       "nazwa": "Zatrucie",
       "bonusy": "Bonusy do Wytrzymałości",
@@ -1009,7 +1061,11 @@
       "noszony": "Noszony",
       "noszonyOpis": "Zdjęty przedmiot nie daje Splendoru ani efektów. W schowku też nie działa.",
       "stale": "Działa zawsze",
-      "staleOpis": "Zaznacz przy przedmiocie, którego się nie zdejmuje, np. przy trofeum z narodzin Luborianina."
+      "staleOpis": "Zaznacz przy przedmiocie, którego się nie zdejmuje, np. przy trofeum z narodzin Luborianina.",
+      "podroz": "Podróż bez Zmęczenia (godziny)",
+      "podrozOpis": "Wierzchowiec albo pojazd: tyle pierwszych godzin podróży nie daje Zmęczenia (wierzchowiec 4, pojazd 8). Przedmiot z liczbą większą od 0 jest na liście w oknie „Podróż”.",
+      "podrozWoznica": "Podróż bez Zmęczenia dla woźnicy (godziny)",
+      "podrozWoznicaOpis": "Pojazd: tyle pierwszych godzin podróży nie daje Zmęczenia woźnicy (zwykle 4, jak na wierzchowcu). 0: pojazd nie ma osobnej pozycji dla woźnicy."
     },
     "Cecha": {
       "rodzaj": "Rodzaj",
@@ -2158,6 +2214,8 @@
       "krytycznySukcesOpis": "Opcjonalna zasada: sukces na wszystkich kościach jest krytycznym sukcesem.",
       "stanyNaKoniecTury": "Obrażenia ze stanów na koniec tury",
       "stanyNaKoniecTuryOpis": "Krwawienie i Podpalenie zadają obrażenia automatycznie na koniec tury uczestnika walki.",
+      "podrozCiezar": "Podróż: Ciężar po 8 godzinach (zasada alternatywna)",
+      "podrozCiezarOpis": "Okno „Podróż” ma pole „Licz Ciężar”: po 8 godzinach podróży i po każdych kolejnych rozpoczętych 4 każdy punkt Ciężaru ponad Udźwig daje punkt Zmęczenia.",
       "nakladanieEfektow": "Nakładanie efektów i stanów",
       "nakladanieEfektowOpis": "Dotyczy efektów z zaklęć, okrzyków, zdolności i broni oraz stanów z broni Siecznej i Obuchowej. Warunki są spełnione, gdy test się udał, test sporny jest wygrany albo atak trafił i zadał dość obrażeń. Gdy system nakłada sam, trzeba przed rzutem zaznaczyć cel; bez celu zostaje przycisk.",
       "nakladanieRecznie": "System podpowiada przyciskiem, nakłada gracz albo MG",

@@ -1194,11 +1194,11 @@ Pola, funkcje, pliki:
 - Dane: nowe pola przedmiotu mają wartość domyślną, więc bez migracji. Przedmioty już leżące w światach dostaną
   wartość dopiero po ponownym przeciągnięciu z kompendium; do tego czasu gracz wybiera sposób z listy bez przedmiotu.
 
-- [ ] Okno „Podróż” z wyliczeniem Zmęczenia i kartą czatu
-- [ ] Forsowny Marsz, Trucht i Bieg: test Krzepy, brakujące sukcesy do Zmęczenia
-- [ ] Pola `podroz` i `podrozWoznica` w 16 przedmiotach (`content/przedmioty/wierzchowce/`, `content/przedmioty/pojazdy/`)
-- [ ] Zasada alternatywna z Ciężarem (ustawienie świata)
-- [ ] Dopisek *W Foundry* w `content/zasady/podroz.md`
+- [x] Okno „Podróż” z wyliczeniem Zmęczenia i kartą czatu
+- [x] Forsowny Marsz, Trucht i Bieg: test Krzepy, brakujące sukcesy do Zmęczenia
+- [x] Pola `podroz` i `podrozWoznica` w 16 przedmiotach (`content/przedmioty/wierzchowce/`, `content/przedmioty/pojazdy/`)
+- [x] Zasada alternatywna z Ciężarem (ustawienie świata)
+- [x] Dopisek *W Foundry* w `content/zasady/podroz.md`
 
 **Wybory (6.2)**
 - **Godziny wpisuje gracz albo MG**, i są to godziny w drodze, a nie dystans. Inna możliwość: dystans w kilometrach

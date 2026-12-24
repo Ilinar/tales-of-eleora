@@ -15,6 +15,7 @@ import { inkantujSlowo, zacznijFormule, zakonczFormule, daneSekcjiArkanow } from
 import { inkantujModlitwe, doksologia, wywolanie, daneSekcjiWiary, maWiare } from "../walka/wiara.mjs";
 import { skupienieMocy, wyladowanieMocy, rozladowanieMocy, oczyszczenie, wybuchReczny, inkantujPiesn, daneSekcjiEmocji, maEmocje } from "../walka/emocje.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
+import { podroz } from "../walka/podroz.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
 import { PIESCI, bronieDoAtaku, poPrzeladowaniu } from "../rules/bron.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -992,6 +993,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "oznaczenie": return a.celuj({ oznaczenie: true });
       case "wyczyscCele": return a.wyczyscCele();
       case "odpoczynek": return odpoczynek(a);
+      case "podroz": return podroz(a);
       case "inicjatywa": return a.rollInitiative({ createCombatants: true });
       case "atakBezBroni": return atakuj(a, null, { szybki: ev.shiftKey, koszt: el.dataset.koszt ?? "akcja" });
       case "magiczneGesty": return a.magiczneGesty();

@@ -131,6 +131,11 @@ Hooks.once("init", () => {
     name: "EL.Ustawienia.stanyNaKoniecTury", hint: "EL.Ustawienia.stanyNaKoniecTuryOpis",
     scope: "world", config: true, type: Boolean, default: true
   });
+  // Zasada alternatywna z „Podróży”: Ciężar po 8 godzinach i po każdych kolejnych rozpoczętych 4 (walka/podroz.mjs).
+  game.settings.register(SYSTEM_ID, "podrozCiezar", {
+    name: "EL.Ustawienia.podrozCiezar", hint: "EL.Ustawienia.podrozCiezarOpis",
+    scope: "world", config: true, type: Boolean, default: false
+  });
 
   game.settings.register(SYSTEM_ID, "nakladanieEfektow", {
     name: "EL.Ustawienia.nakladanieEfektow", hint: "EL.Ustawienia.nakladanieEfektowOpis",
