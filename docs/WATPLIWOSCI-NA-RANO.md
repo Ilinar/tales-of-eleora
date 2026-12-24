@@ -107,3 +107,14 @@ Kapłana.
 
 Do rozważenia: słowo „Cięcie” jest w kompendium Arkana w dwóch grupach. Kto doda je po samej nazwie, może wziąć nie
 to, które chciał (system wtedy ostrzega, że słowo nie pasuje). Inna możliwość: nazwy z dopiskiem grupy.
+
+## Testy partii 4.10b–j w Foundry
+
+94 z 94 sprawdzeń przeszło, konsola bez błędów, kontrast w ciemnym motywie co najmniej 5,7. Nie sprawdzone: warianty
+Rzeczniaków, Barania Szarża, Trofeum z Jelenia, Trzecia Komenda, Rozdwojony Język, Przewaga, Błyskawiczne Natarcie,
+Lot śmierci, Skrycie i widok gracza (wszystko klikało konto MG).
+
+Do rozważenia: **Flanka przy ataku z daleka.** Okno ataku zaznacza Flankę, gdy sojusznik stoi po drugiej stronie celu,
+nawet jeśli atakujący stoi 7 pól dalej (okno wtedy ostrzega, że cel jest poza zasięgiem). Funkcja nie zna zasięgu
+broni (Długa sięga dalej), więc zostawiłem. Inna możliwość: Flanka tylko, gdy atakujący stoi obok celu albo w zasięgu
+broni. Zmiana: `polozenieWobecCelu` w `module/walka/polozenie.mjs`.
