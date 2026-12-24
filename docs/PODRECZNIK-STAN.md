@@ -3,7 +3,7 @@
 Plan i zasady pracy: `docs/PODRECZNIK-PLAN.md`. Po partii odhacz ją i jej pozycje. Pozycja odhaczona ma w plikach
 treści działanie albo dopisek „W Foundry: …”.
 
-**Kolejność dalszej pracy.** Kod robi jeden agent naraz: przegląd etapu 5, potem 4.10b–r i przegląd etapu 4, potem etap 6 (porcje z przerwą na testy w Foundry). Obok kodu idą partie samej treści, każda w swoim folderze, razem najwyżej trzech agentów. Przegląd etapu 4 obejmuje też 4.10, przegląd
+**Kolejność dalszej pracy.** Kod robi jeden agent naraz: reszta partii 4.10 i przegląd etapu 4, potem etap 6 (porcje z przerwą na testy w Foundry). Obok kodu idą partie samej treści, każda w swoim folderze, razem najwyżej trzech agentów. Przegląd etapu 4 obejmuje też 4.10, przegląd
 etapu 5 całą magię.
 
 ## Etapy i partie
@@ -34,7 +34,7 @@ etapu 5 całą magię.
 - [x] Etap 5.4b–c: Emanacje: treść (70 podstawowych, 61 złożonych)
 - [x] Etap 5.4d: Bard (Pieśni z Występami, premia Instrumentu do Koncentracji)
 - [x] Etap 5.5: zdolności archetypów magicznych i atuty magiczne (kod, Mag, Kapłan, Guślarz, Czarownik, 50 atutów, obszary zaklęć)
-- [ ] Przegląd etapu 5
+- [x] Przegląd etapu 5
 - [ ] Etap 6: czas wolny, podróż, test ciągły, Oddanie inicjatywy
 - [ ] Przegląd etapu 6
 - [x] Etap 7.1: broń i pancerze ze strony (opisy i reakcje broni słowo w słowo, opisy pancerzy i tarcz)

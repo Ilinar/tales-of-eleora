@@ -108,3 +108,5 @@
 - Worker 4.10: wysłane 4.10e i 4.10f.
 - Dopiski magii po przeglądzie treści: 35 plików + DO-DECYZJI, commit poniżej. Pnącza Krwawnicy zostały (format nie pozwala).
 - 4.10e (Okrzyk: zasięg, cele, wOkrzyku) i 4.10f (ulgi akcji podstawowych) gotowe, 610 testów, commit poniżej. Wpisy (4.10f) przeniesione do DO-DECYZJI.
+- Worker 4.10: wysłane 4.10h i 4.10i.
+- Testy e2e magii (c88a79d, ~190 sprawdzeń): 2 błędy, oba poprawione w 428cd30 i sprawdzone na 2b5d172. Przegląd etapu 5 odhaczony.

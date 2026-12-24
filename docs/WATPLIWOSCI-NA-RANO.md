@@ -95,3 +95,15 @@ Zostało do decyzji:
   stanu. Zdarza się rzadko, więc zostawiłem.
 - **Wybuch Mocy dwa razy.** Rzucony Wybuch zamienia się w napis, ale gdy MG i gracz klikną w tej samej chwili, powstaną
   dwa rzuty. Zostawiłem, bo to rzadkie, a usunięcie drugiego rzutu z czatu jest łatwe.
+
+## Testy magii w Foundry
+
+Około 190 sprawdzeń na kontach MG i Gracza: Arkana, Wiara, Dzika Magia, Bard, zdolności i atuty magiczne, stare
+światy bez modułu, ciemny motyw. Działa wszystko poza dwoma błędami (formuły i Inwokacje z poziomów typu, Wzmocnienia
+Emanacji złożonej na liście); oba poprawione i sprawdzone w Foundry po poprawce. Konsola bez błędów.
+
+Nie sprawdzone w Foundry: przeciąganie myszą z kompendium, Kontrolowany Wybuch, Mistrzostwo Pieśni, wysokie poziomy
+Kapłana.
+
+Do rozważenia: słowo „Cięcie” jest w kompendium Arkana w dwóch grupach. Kto doda je po samej nazwie, może wziąć nie
+to, które chciał (system wtedy ostrzega, że słowo nie pasuje). Inna możliwość: nazwy z dopiskiem grupy.
