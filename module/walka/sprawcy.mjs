@@ -9,7 +9,7 @@ import { wykonaj } from "../czat/socket.mjs";
 import { zdarzeniePowalonego, limitUsciskuRaka } from "../rules/sprawcy.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { uuidSwiata } from "../rules/towarzysze.mjs";
-import { wrogieZetony } from "./polozenie.mjs";
+import { wrogieZetony, wrogieNaScenie, zetonWWalce } from "./polozenie.mjs";
 
 const F = (k, d) => game.i18n.format(k, d);
 
@@ -17,7 +17,8 @@ const F = (k, d) => game.i18n.format(k, d);
 async function poPowaleniu(aktor) {
   if (!aktor?.idWalki) return;
   const ja = uuidSwiata(aktor);
-  for (const t of wrogieZetony(aktor) ?? []) {
+  // Żetony z dokumentu sceny walki, nie z planszy klienta (stan mógł nałożyć MG oglądający inną scenę).
+  for (const t of wrogieNaScenie(zetonWWalce(aktor))) {
     const g = t.actor;
     if (!g || !(g.system.atuty ?? []).some(e => e.zaKazde === "powaleniPrzeciwnicyRunda")) continue;
     await wykonaj("zapiszZdarzenia", { aktor: g.uuid, zdarzenia: [zdarzeniePowalonego(ja)] }, g.isOwner);

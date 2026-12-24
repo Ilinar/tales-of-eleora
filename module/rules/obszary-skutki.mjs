@@ -13,7 +13,7 @@
  * - `zdejmij` — stan do zdjęcia przyciskiem (tylko po wyjściu);
  * - sam `opis` — przypomnienie bez przycisku.
  * `sasiedzi: true` przy stanie albo obrażeniach (tylko `poczatekTuryEfektu`): przycisk „Nałóż” dla postaci obok tej,
- * która ma efekt, a nie dla niej (Nosiciel).
+ * która ma efekt, a nie dla niej (Nosiciel); przy samym opisie: przypomnienie tylko wtedy, gdy ktoś stoi obok.
  * `raz: true`: skutki wejścia i ruchu dostaje każda postać tylko raz (Żar); flaga Regionu pamięta ją w `dotknieci`.
  * `razWRundzie: true`: skutki wejścia i ruchu każda postać dostaje raz na rundę walki (Grzęzawisko Osłabienia: „po raz
  * pierwszy w rundzie wchodzi”); flaga Regionu pamięta „postać|walka:runda” w `dotknieciRunda`. Poza walką bez limitu.
@@ -76,7 +76,7 @@ function czystySkutek(s) {
     case "stan": return { stan: String(s.stan), poziom: Math.max(1, n(s.poziom) || 1), ...(n(s.tury) > 0 ? { tury: n(s.tury) } : {}), ...sasiedzi, ...(opis ? { opis } : {}) };
     case "obrazenia": return { obrazenia: n(s.obrazenia), typ: s.typ || "fizyczne", ...(s.nieuniknione ? { nieuniknione: true } : {}), ...sasiedzi };
     case "test": return { test: String(s.test), trudnosc: Math.max(0, n(s.trudnosc)), ...(opis ? { opis } : {}) };
-    case "opis": return { opis };
+    case "opis": return { opis, ...sasiedzi };
     default: return null;
   }
 }
@@ -313,8 +313,8 @@ export function przyciskiSkutkow(skutki = [], { cel, nazwa = "", aktor = "", klu
   // Efekt z obszaru: tylko na postać z karty, bez „Nałóż na siebie” (pole `tylkoCele`, walka/efekty-czasowe.mjs).
   const wpis = (d, naKogo = cele) => ({ nazwa, img: "", aktor, zrodlo: nazwa, tury: 0, koniec: "turaCelu", liczy: aktor, coIle: 1, efekty: [], stany: [], obrazenia: [], ...d,
     cele: naKogo, tylkoCele: true });
-  // Nosiciel: skutek dla postaci obok; gdy nikt nie stoi obok, nie ma przycisku ani opisu tego skutku.
-  const nikogoObok = !obok.length && skutki.some(s => s?.sasiedzi);
+  // Nosiciel: skutek z `sasiedzi` dla postaci obok; gdy nikt nie stoi obok, nie ma przycisku ani opisu tego skutku.
+  // Pozostałe skutki tego samego źródła zostają.
   skutki.forEach((s, i) => {
     const naKogo = s?.sasiedzi ? obok : cele;
     if (s?.sasiedzi && !obok.length) return;
@@ -341,7 +341,7 @@ export function przyciskiSkutkow(skutki = [], { cel, nazwa = "", aktor = "", klu
         if (s.zdejmij in STANY) w.zdejmij.push({ stan: s.zdejmij, klucze: (nakladanie ?? []).map(d => d?.klucz).filter(Boolean), zrodlo: nazwa });
         break;
       case "opis":
-        if (!nikogoObok) w.opisy.push(s.opis);
+        w.opisy.push(s.opis);
         break;
     }
   });

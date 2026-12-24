@@ -724,7 +724,7 @@ Zawsze gdy używasz Żabiego Skoku, możesz wykonać reakcję Oplucia na sąsiad
 
 Zawsze gdy nakładasz Truciznę, możesz natychmiast wykonać Ugryzienie, czyli darmowy Atak Wręcz zębami. Przebicia w tym ataku potraktuj jako Obrażenia Fizyczne; jeśli uda ci się zadać choć jeden punkt obrażeń, aktywujesz nakładaną Truciznę.
 
-*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Ugryzienie”: otwiera okno ataku, które nie zużywa Akcji. Okno ma pozycję „Ugryzienie”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Atakuj pięściami albo bronią „Kły” z kompendium Broń; typ obrażeń zostaje taki, jaki ma broń. Okno ma też pozycję ostatnio nałożonej trucizny, zaznaczoną, gdy w tej turze nałożyłeś truciznę przyciskiem „Nałóż na broń”; „Nałóż” trucizny na karcie ataku zatruwa trafionego jedną dawką i nie zużywa dawek z broni.*
+*W Foundry: na zakładce Bitwa, wśród darmowych działań, jest przycisk „Ugryzienie”: otwiera okno ataku, które nie zużywa Akcji. Okno ma pozycję „Ugryzienie”: obrażenia broni spadają do 0, więc karta ataku liczy obrażenia z samych Przebić. Atakuj pięściami albo bronią „Kły” z kompendium Broń; typ obrażeń zostaje taki, jaki ma broń. Okno ma też pozycję ostatnio nałożonej trucizny, zaznaczoną, gdy w tej turze nałożyłeś truciznę przyciskiem „Nałóż na broń” (inne trucizny są wtedy odznaczone); „Nałóż” trucizny na karcie ataku zatruwa trafionego jedną dawką i nie zużywa dawek z broni.*
 
 ### Poziom 3 – Atak Żmii
 

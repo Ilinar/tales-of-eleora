@@ -817,8 +817,8 @@ function sprawdzObszar(klucz, wartosc) {
 /**
  * Skutki obszaru (pole „skutkiObszaru”, rules/obszary-skutki.mjs): listy według chwili (MOMENTY_SKUTKOW), „raz: true”
  * i „razWRundzie: true”. Każda pozycja to jeden skutek: „efekt: true”, „stan” (+ „poziom”, „tury”, „opis”), „obrazenia”
- * + „typ” (+ „nieuniknione”), „test” + „trudnosc” (+ „opis”), „zdejmij” albo sam „opis”; „sasiedzi: true” przy stanie
- * albo obrażeniach w „poczatekTuryEfektu”. Wynik ma wszystkie pola schematu.
+ * + „typ” (+ „nieuniknione”), „test” + „trudnosc” (+ „opis”), „zdejmij” albo sam „opis”; „sasiedzi: true” przy stanie,
+ * obrażeniach albo samym opisie w „poczatekTuryEfektu”. Wynik ma wszystkie pola schematu.
  */
 function sprawdzSkutkiObszaru(klucz, wartosc) {
   if (typeof wartosc !== "object" || wartosc === null || Array.isArray(wartosc)) {
@@ -850,8 +850,8 @@ function sprawdzSkutkiObszaru(klucz, wartosc) {
       if (s.zdejmij && m !== "wyjscie") throw new Error(`${gdzie}: „zdejmij” działa tylko w liście „wyjscie”`);
       if (s.typ && !TYPY_SKUTKU.includes(s.typ)) throw new Error(`${gdzie}: nieznany typ obrażeń „${s.typ}”. Dozwolone: ${TYPY_SKUTKU.join(", ")}`);
       if (s.sasiedzi !== undefined && typeof s.sasiedzi !== "boolean") throw new Error(`${gdzie}: „sasiedzi” musi mieć wartość true albo false`);
-      if (s.sasiedzi && (m !== "poczatekTuryEfektu" || !["stan", "obrazenia"].includes(rodzaj))) {
-        throw new Error(`${gdzie}: „sasiedzi” działa tylko przy stanie albo obrażeniach w liście „poczatekTuryEfektu”`);
+      if (s.sasiedzi && (m !== "poczatekTuryEfektu" || !["stan", "obrazenia", "opis"].includes(rodzaj))) {
+        throw new Error(`${gdzie}: „sasiedzi” działa tylko przy stanie, obrażeniach albo samym opisie w liście „poczatekTuryEfektu”`);
       }
       if (s.test && !rodzajTestu(s.test)) throw new Error(`${gdzie}: „test” to atrybut albo umiejętność, np. wola, atletyka (jest: „${s.test}”)`);
       for (const k of ["poziom", "tury", "obrazenia", "trudnosc"]) {

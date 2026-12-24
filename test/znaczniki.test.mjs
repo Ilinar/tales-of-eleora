@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  JEDNORAZOWE, znacznikiJednorazowe, zdejmujePoUzyciu, kluczPowtorzenia, ilePowtorzen, emocjeEmpatyczne, emocjeZAtaku,
+  JEDNORAZOWE, znacznikiJednorazowe, wierszZnacznikaTestu, zuzywaZnacznikTestu, zdejmujePoUzyciu, kluczPowtorzenia, ilePowtorzen, emocjeEmpatyczne, emocjeZAtaku,
   mocNaKoniecTury, MOC_ZA_SPOKOJ, emocjaOdzyskana, relacjaZetonow, kluczOkrzyku, dodajAnalize, celAnalizy,
   laknieniePoAtaku, LAKNIENIE_MAX, maLaske
 } from "../module/rules/znaczniki.mjs";
@@ -156,4 +156,15 @@ test("treść: pola jednorazowy, wielokrotny i znacznik w „czasowy”", () => 
 test("treść: broń z Łaknieniem Krwi", () => {
   const d = dokument("bron/artefakty/proba.md", { naglowek: { typ: "bron", nazwa: "Próba", laknienie: true }, opis: "x" });
   assert.equal(d.system.laknienie, true);
+});
+
+test("znacznik testu: pozycja okna zaznaczona, odznaczona zostawia znacznik", () => {
+  assert.equal(wierszZnacznikaTestu([], { etykieta: "x" }), null, "bez znacznika nie ma pozycji");
+  const w = wierszZnacznikaTestu([{ name: "Gwarantowany sukces" }], { etykieta: "Zużyj", opis: "o" });
+  assert.equal(w.aktywne, true);
+  assert.equal(w.wartosc, 0, "pozycja nie zmienia puli");
+  assert.equal(w.bezWarunku, true, "nie trafia na kartę jako warunek");
+  assert.equal(zuzywaZnacznikTestu([{ wartosc: 3, aktywne: true }, w]), true);
+  assert.equal(zuzywaZnacznikTestu([{ ...w, aktywne: false }]), false, "gracz odznaczył");
+  assert.equal(zuzywaZnacznikTestu([{ wartosc: 3, aktywne: true }]), false, "rzut bez znacznika");
 });

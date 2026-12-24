@@ -131,7 +131,8 @@ export function wierszeTrucizny(aktor, item, { bezBroni = false, cel = {}, celow
       dodatkowa ? jad.zrodlo : "", mistrz ? mistrz.zrodlo : ""].filter(Boolean);
     return {
       etykieta: F("EL.Trucizna.wiersz", { nazwa: z.nazwa, gdzie: nazwaMiejsca(aktor, z.gdzie, z.bron) }), wartosc: 0, atut: true,
-      aktywne: z.gdzie === "zmija" ? z.aktywne : i === (zmija ? 1 : 0),
+      // Ugryzienie aktywuje tylko nakładaną truciznę (Żmija 1): przy zaznaczonej pozycji Żmii reszta zostaje odznaczona.
+      aktywne: z.gdzie === "zmija" ? z.aktywne : !zmija?.aktywne && i === (zmija ? 1 : 0),
       trucizna: { ...z, aktywowane, jad: dodatkowa, mistrz: !!mistrz, wstrzas: zWstrzasem ? wstrzas.zrodlo : "" },
       opis: [F("EL.Trucizna.opisWiersza", { ile: aktywowane + dodatkowa, jest: z.dawki }), ...skad,
         zWstrzasem ? F("EL.Trucizna.opisWstrzasu", { zrodlo: wstrzas.zrodlo, ile: OBRAZENIA_WSTRZASU }) : ""].filter(Boolean).join(", ")

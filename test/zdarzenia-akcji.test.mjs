@@ -3,9 +3,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, kluczDzialania, warunekWyboru, prowokacjaRuchu, polaDrogi,
-  metryWRundzie, dodajMetry, przedmiotyDobycia, limitDobycia
+  metryWRundzie, dodajMetry, przedmiotyDobycia, limitDobycia, ruchJakoDzialanie, DZIALANIE_RUCHU
 } from "../module/rules/zdarzenia-akcji.mjs";
-import { warunekPamieci, zapiszZdarzenia, stanPamieci, potrzebujePamieci } from "../module/rules/pamiec.mjs";
+import { warunekPamieci, zapiszZdarzenia, stanPamieci, potrzebujePamieci, zdarzenieUzycia } from "../module/rules/pamiec.mjs";
 import { ulgiKosztu } from "../module/rules/ulgi.mjs";
 import { wierszeWynikuAtaku } from "../module/rules/skrypty.mjs";
 import { zdolnosciPostaci } from "../module/rules/zdolnosci.mjs";
@@ -168,4 +168,14 @@ test("Akcja Dodatkowa bestii z atakiem: koszt reakcji to atak za Reakcję, obsza
   for (const k of ["rozmycie", "wojskowePrzygotowanie", "mamCie", "brudnaSztuczkaAtakiem", "zBara", "stadoHyzar", "postawaSowy",
     "nadpobudliwosc", "podwojneDobycie", "atakZAkcji", "atakObszarowyZAkcji"]) assert.ok(SKRYPTY_ATUTOW[k], k);
   assert.deepEqual(SKRYPTY_ATUTOW.rozmycie.przygotowanie, { zdarzenie: "uzycie:gra cieni" });
+});
+
+test("Nadpobudliwość: przesunięcie żetonu we własnej turze to Ruch i przerywa serię", () => {
+  assert.equal(DZIALANIE_RUCHU, zdarzenieUzycia("Ruch"), "ten sam zapis co przycisk Ruch");
+  assert.equal(kluczDzialania([DZIALANIE_RUCHU]), DZIALANIE_RUCHU);
+  assert.equal(ruchJakoDzialanie({ nadpobudliwosc: true, wlasnaTura: true, ostatnie: "atak" }), true, "atak, ruch: kolejny atak bez kary");
+  assert.equal(ruchJakoDzialanie({ nadpobudliwosc: true, wlasnaTura: false, ostatnie: "atak" }), false, "ruch w cudzej turze (Odrzucenie)");
+  assert.equal(ruchJakoDzialanie({ nadpobudliwosc: false, wlasnaTura: true, ostatnie: "atak" }), false, "bez atutu nic");
+  assert.equal(ruchJakoDzialanie({ nadpobudliwosc: true, wlasnaTura: true, ostatnie: DZIALANIE_RUCHU }), false, "już zapisany");
+  assert.equal(ruchJakoDzialanie({ nadpobudliwosc: true, wlasnaTura: true }), true, "pierwsze działanie w walce");
 });

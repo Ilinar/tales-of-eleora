@@ -1206,18 +1206,19 @@ export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, nie
   // Nieprzytomny się nie broni: każda reakcja działa jak „Bez obrony”.
   const nieprzytomny = aktor.maStan("nieprzytomnosc");
   if (nieprzytomny) reakcja = "brak";
-  // Jednorazowy znacznik obrony (Litania Uświęcenia 5): ten Atak chybia, znacznik znika (walka/znaczniki.mjs).
-  if (atak) await znacznikObrony(aktor);
   const migawka = migawkaObrony(aktor, reakcja, niesasiedni, atak, atakujacy?.aktor ?? "", zZaskoczenia);
   const zuzywaReakcje = reakcja === "unik" || reakcja === "parowanie";
   if (migawka.zaskoczony && zuzywaReakcje) {
     ui.notifications.warn(game.i18n.localize("EL.Uwaga.zaskoczonyBezReakcji"));
     return null;
   }
+  // Jednorazowy znacznik obrony (Litania Uświęcenia 5: ten Atak chybia) znika dopiero, gdy obrona się odbyła;
+  // zamknięte okno i niedozwolona reakcja (null) go zostawiają (walka/znaczniki.mjs).
   if (reakcja === "brak") {
     // „Trafia automatycznie” dotyczy tylko ataku; w teście spornym brak obrony to 0 sukcesów.
     const klucz = nieprzytomny && !odpowiedz.spor ? "EL.Czat.nieprzytomnyBezObrony" : "EL.Czat.bezObrony";
     await naCzat(game.i18n.format(klucz, { nazwa: aktor.name }), { aktor });
+    if (atak) await znacznikObrony(aktor);
     return { ...migawka, sukcesy: 0, automatyczne: true };
   }
 
@@ -1253,6 +1254,7 @@ export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, nie
   }
   if (zuzywaReakcje) await zaplacZaObrone(aktor, reakcja, wybraneWiersze);
   await przypomnijRozpad(aktor, wybraneWiersze);
+  if (atak) await znacznikObrony(aktor);
   return obrona;
 }
 

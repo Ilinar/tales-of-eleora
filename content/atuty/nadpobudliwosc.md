@@ -19,4 +19,4 @@ efekty:
 ---
 Gdy twoja postać wykonuje dwie takie same akcje bądź reakcje z rzędu, otrzymuje do drugiej z nich karę 2 kostek.
 
-*W Foundry: w walce system pamięta twoje ostatnie działanie. Gdy drugi raz z rzędu atakujesz, wykonujesz tę samą reakcję (na przykład Unik), inkantujesz albo używasz Okrzyku, okno rzutu ma już zaznaczoną „Nadpobudliwość” (−2 kości) i pisze dlaczego. Przy innych testach zaznacz ją sam.*
+*W Foundry: w walce system pamięta twoje ostatnie działanie. Gdy drugi raz z rzędu atakujesz, wykonujesz tę samą reakcję (na przykład Unik), inkantujesz albo używasz Okrzyku, okno rzutu ma już zaznaczoną „Nadpobudliwość” (−2 kości) i pisze dlaczego. Ruch przerywa serię: przesunięcie żetonu w twojej turze albo przycisk „Ruch” liczy się jak akcja Ruchu, więc atak, ruch i znowu atak nie dają kary. Przy innych testach zaznacz ją sam.*

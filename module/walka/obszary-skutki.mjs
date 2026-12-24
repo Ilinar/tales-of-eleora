@@ -100,10 +100,13 @@ function wpisyZdolnosci(zeton, regiony, moment) {
   });
 }
 
-/** Postacie, których żetony stoją obok żetonu (bez niego samego i bez żetonów bez postaci). */
+/**
+ * Postacie, których żetony stoją obok żetonu (bez niego samego i bez żetonów bez postaci). Liczy z dokumentów sceny
+ * żetonu, więc karta jest ta sama, gdy MG ogląda inną scenę.
+ */
 function sasiedziZetonu(zeton) {
-  if (!zeton?.parent || !canvas?.ready || canvas.scene?.id !== zeton.parent.id) return [];
-  const siatka = siatkaSceny();
+  if (!zeton?.parent) return [];
+  const siatka = siatkaSceny(zeton.parent);
   const A = prostokat(zeton, siatka);
   return zeton.parent.tokens.filter(t => t.id !== zeton.id && t.actor && sasiaduja(A, prostokat(t, siatka), siatka ?? {}))
     .map(t => ({ aktor: t.actor.uuid, nazwa: t.name }));

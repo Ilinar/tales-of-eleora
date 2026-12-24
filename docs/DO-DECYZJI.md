@@ -950,6 +950,12 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Liczenie: akcje i reakcje
 
+- **Nadpobudliwość i Ruch**: przesunięcie żetonu we własnej turze zapisuje Ruch jako ostatnie działanie (tak jak przycisk
+  „Ruch”), więc atak, ruch, atak nie daje kary. Zasada: „Gdy twoja postać wykonuje dwie takie same akcje bądź reakcje
+  z rzędu, otrzymuje do drugiej z nich karę 2 kostek” (talesofeleora.com/postac/atuty/cechy/), a Ruch to akcja („W ramach
+  jednej akcji Ruchu…”, talesofeleora.com/i-zasady/wyzwania/walka/). Przesunięcie w cudzej turze (Odrzucenie, ruch
+  wymuszony) się nie liczy. Inne możliwości: liczyć tylko przycisk „Ruch”, liczyć każde przesunięcie. Zmiana:
+  `ruchJakoDzialanie` w `module/rules/zdarzenia-akcji.mjs`, `ruchNadpobudliwosci` w `module/walka/zdarzenia-akcji.mjs`.
 - **Pozycje listy akcji z warunkiem** (pole `gdy` przy `darmowe` i `reakcja`: Płynny Ruch, Morderczy Taniec, Postawa
   Sowy, Sowia Strategia) są podświetlone, gdy warunek jest spełniony, a użyte bez niego tylko ostrzegają. Pozycja
   darmowa po użyciu gaśnie do następnego zdarzenia. Inne możliwości: ukrywanie przycisku bez warunku (sprzeczne
@@ -1048,7 +1054,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Ugryzienie Żmii** ma pozycję ostatnio nałożonej trucizny („Nałóż na broń”), jedna dawka na trafionym, bez
   zużycia dawek z broni. Zaznaczona sama po nałożeniu trucizny w tej turze albo z Gruczołami Jadowymi. Lista pozycji
   w planie mówiła o dawkach w ustach przy Ugryzieniu; zasady Żmii mówią o nakładanej truciźnie, więc przyjęliśmy to.
-  Zmiana: `UGRYZIENIE_ZMII` w `module/config.mjs`, `wierszeTrucizny` w `module/walka/trucizny.mjs`.
+  Gdy pozycja Żmii jest zaznaczona, pozostałe trucizny (broń, dłonie, usta Żaby) zostają odznaczone, bo Ugryzienie
+  „aktywuje nakładaną Truciznę”, a ataki z ust Żaby to osobne ataki trucizną. Bez zaznaczonej pozycji Żmii zaznaczona
+  jest pierwsza z pozostałych. Inne możliwości: zaznaczać obie. Zmiana: `UGRYZIENIE_ZMII` w `module/config.mjs`,
+  `wierszeTrucizny` w `module/walka/trucizny.mjs`.
 - **Podpalona Broń**: oliwa starcza na 3 ataki z zaznaczoną pozycją, potem efekt znika. System liczy ataki, nie nałożone
   Podpalenia. Zmiana: `uzycia` w `PREPARATY_ATUTOW`, `poUzyciuPreparatu` w `module/rules/skrypty.mjs`.
 
@@ -1058,11 +1067,14 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   znika po użyciu przycisku z listy akcji; nieużyty znika z czasem efektu (do początku następnej tury rzucającego).
   Zmiana: `JEDNORAZOWE` w `module/rules/znaczniki.mjs`, `uzyjZdolnosci` w `module/walka/zdolnosci.mjs`.
 - **Litania Uświęcenia, poziom 5** („automatycznie unikają następnego Ataku”): przy następnej obronie czat przypomina,
-  że Atak chybia, a znacznik znika. Obrona i wynik ataku idą zwykłym trybem, obrażeń nie zadaje się ręcznie. Inne
+  że Atak chybia, a znacznik znika. Zamknięte okno obrony albo reakcja niedozwolona w Zaskoczeniu znacznika nie zabiera. Obrona i wynik ataku idą zwykłym trybem, obrażeń nie zadaje się ręcznie. Inne
   możliwości: wymusić chybienie w karcie ataku (pytanie 160). Zmiana: `znacznikObrony` w `module/walka/znaczniki.mjs`.
-- **Litania Wiekuistej Obecności**: okno następnego testu przypomina o gwarantowanym sukcesie, a karta testu go wymienia.
-  System nie zmienia wyniku. Inne możliwości: wymusić sukces w ocenie testu. Zmiana: `przeprowadzTest`
-  w `module/walka/testy.mjs`.
+- **Litania Wiekuistej Obecności** („Następny test kończy się gwarantowanym sukcesem”): liczy się każdy rzut przez okno
+  testu, także Atak i Obrona, bo strona walki pisze „Atak jest testem spornym umiejętności bojowej i Obrony
+  przeciwnika” (talesofeleora.com/i-zasady/wyzwania/walka/). Okno ma pozycję „Zużyj: …”, zaznaczoną; gracz może ją
+  odznaczyć i zostawić znacznik na później. Karta testu wymienia zużyty znacznik. System nie zmienia wyniku. Inne
+  możliwości: liczyć tylko testy umiejętności i atrybutów (bez Ataku i Obrony), wymusić sukces w ocenie testu. Zmiana:
+  `wierszZnacznikaTestu` w `module/rules/znaczniki.mjs`, `przeprowadzTest` w `module/walka/testy.mjs`.
 - **Litania Natychmiastowej Odpowiedzi**: do końca bieżącej tury każdy Atak Okazyjny ma zaznaczoną pozycję „bez
   Reakcji”. System nie liczy, czy to pierwszy Atak Okazyjny przeciw danemu przeciwnikowi (pytanie 157). Zmiana: `ulga:
   akcja` w treści Litanii.

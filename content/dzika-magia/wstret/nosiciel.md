@@ -12,6 +12,7 @@ wymaganaMoc:
 skutkiObszaru:
   poczatekTuryEfektu:
     - opis: Zatrucie dostają postacie w sąsiedztwie Nosiciela. Każde Wzmocnienie dodaje 2 punkty Zatrucia.
+      sasiedzi: true
     - obrazenia: 4
       typ: zatrucie
       sasiedzi: true

@@ -3,18 +3,19 @@
  * z rules/zdarzenia-akcji.mjs.
  * - Pozycje listy akcji z warunkiem z pamięci (pole `gdy` przy efektach „darmowe” i „reakcja”): podświetlenie na liście
  *   i ostrzeżenie przy użyciu bez warunku (śledzi, nie blokuje).
- * - Po ruchu żetonu (hook moveToken, aktywny MG): metry z całej rundy (Zawsze w ruchu) i karta z przyciskiem Ataku
- *   Okazyjnego dla postaci po Wojskowym Przygotowaniu (Mam cię!: także wejście w zasięg).
+ * - Po ruchu żetonu (hook moveToken, aktywny MG): metry z całej rundy (Zawsze w ruchu), karta z przyciskiem Ataku
+ *   Okazyjnego dla postaci po Wojskowym Przygotowaniu (Mam cię!: także wejście w zasięg) i Ruch jako ostatnie
+ *   działanie we własnej turze (Nadpobudliwość).
  * - Broń wzięta do ręki po Zgarnięciu (Przewaga): zapis jej id w pamięci walki.
  * - Działania z listy: Mignięcie (jakby Unik), Dobycie (wybór rzeczy do ręki), Postawa Sowy (wybrany typ akcji).
  * Moduł zapisuje hooki sam przy imporcie (walka/walka.mjs).
  */
 import { SYSTEM_ID, WARUNKI_GDY } from "../config.mjs";
 import { zdarzenieUzycia, zPamieci } from "../rules/pamiec.mjs";
-import { polaDrogi, prowokacjaRuchu, dodajMetry, przedmiotyDobycia, limitDobycia } from "../rules/zdarzenia-akcji.mjs";
+import { polaDrogi, prowokacjaRuchu, dodajMetry, przedmiotyDobycia, limitDobycia, ruchJakoDzialanie, DZIALANIE_RUCHU } from "../rules/zdarzenia-akcji.mjs";
 import { wZasiegu, zasiegBroni, zasiegZAtutow, metryZJednostekSceny } from "../rules/polozenie.mjs";
 import { punktyNaDrodze } from "../rules/obszary-skutki.mjs";
-import { siatkaSceny, prostokat, przytomny, wrogieZetony } from "./polozenie.mjs";
+import { siatkaSceny, prostokat, przytomny, wrogieNaScenie } from "./polozenie.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 
@@ -127,20 +128,20 @@ function zasiegWrecz(aktor) {
  * wychodzi; z Mam cię! także wtedy, gdy wchodzi w zasięg. Tylko siatka kwadratowa i bez siatki (heksy jak dotąd).
  */
 async function prowokacjeRuchu(zeton, droga) {
-  const siatka = siatkaSceny();
-  const ruszajacy = zeton.object;
-  if (!siatka || siatka.typ === "heks" || !ruszajacy || zeton.parent !== canvas.scene) return;
-  const size = canvas.grid.size;
+  // Siatka i żetony z dokumentu sceny ruchu, nie z planszy MG (MG może oglądać inną scenę).
+  const siatka = zeton.parent ? siatkaSceny(zeton.parent) : null;
+  if (!siatka || siatka.typ === "heks") return;
+  const size = siatka.rozmiar;
   const pola = polaDrogi(punktyNaDrodze(droga, size / 2).map(p => ({ x: p.x / size, y: p.y / size })))
     .map(p => ({ x: p.x, y: p.y, w: Number(zeton.width) || 1, h: Number(zeton.height) || 1 }));
   if (pola.length < 2) return;
-  for (const t of wrogieZetony(zeton.actor) ?? []) {
+  for (const t of wrogieNaScenie(zeton)) {
     const g = t.actor;
     if (!g || g === zeton.actor || !przytomny(t) || !skrypt(g, "wojskowePrzygotowanie") || !g.pamiec) continue;
     if (!g.warunekZdarzen()({ po: "przygotowanie", okres: "wlasnaTura" })) continue;
     const zasieg = zasiegWrecz(g);
     if (zasieg === null) continue;
-    const G = prostokat(t.document, siatka);
+    const G = prostokat(t, siatka);
     const mamCie = skrypt(g, "mamCie");
     const powod = prowokacjaRuchu(pola.map(p => wZasiegu(p, G, zasieg, siatka)), { wejscie: !!mamCie });
     if (!powod) continue;
@@ -166,6 +167,20 @@ async function metryRundy(zeton, droga) {
   await aktor.zapiszZdarzenia([], { wszystkie: true, ostatnie: { metryRundy: dodajMetry(zPamieci(pamiec, "metryRundy"), runda, metry) } });
 }
 
+/**
+ * Nadpobudliwość: przesunięcie żetonu we własnej turze zapisuje Ruch jako ostatnie działanie, tak jak przycisk „Ruch”
+ * z listy akcji, więc atak, ruch, atak nie dostaje kary za dwa ataki z rzędu.
+ */
+async function ruchNadpobudliwosci(zeton) {
+  const aktor = zeton.actor;
+  const pamiec = aktor?.pamiec;
+  if (!pamiec) return;
+  const k = game.combat?.combatant;
+  const wlasnaTura = !!k && k.tokenId === zeton.id && k.sceneId === zeton.parent?.id;
+  if (!ruchJakoDzialanie({ nadpobudliwosc: !!skrypt(aktor, "nadpobudliwosc"), wlasnaTura, ostatnie: zPamieci(pamiec, "dzialanie") })) return;
+  await aktor.zapiszZdarzenia([], { wszystkie: true, ostatnie: { dzialanie: DZIALANIE_RUCHU } });
+}
+
 let kolejka = Promise.resolve();
 
 Hooks.on("moveToken", (zeton, ruch) => {
@@ -174,6 +189,7 @@ Hooks.on("moveToken", (zeton, ruch) => {
   const droga = [ruch.origin, ...ruch.passed.waypoints].filter(Boolean);
   kolejka = kolejka.then(async () => {
     await metryRundy(zeton, droga);
+    await ruchNadpobudliwosci(zeton);
     await prowokacjeRuchu(zeton, droga);
   }).catch(err => console.error(`${SYSTEM_ID} | akcje po ruchu`, err));
 });

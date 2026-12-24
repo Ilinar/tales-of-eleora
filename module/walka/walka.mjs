@@ -217,8 +217,9 @@ export class EleoraCombat extends Combat {
     if (aktor) await poczatekTuryMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | magia na początku tury`, err));
     // Kapłan z trwającą Litanią: karta „Wezwania trwają” (efekty Wezwań od nowa, bez Wzmocnień).
     if (aktor) await poczatekTuryWiary(aktor).catch(err => console.error(`${SYSTEM_ID} | Wezwania na początku tury`, err));
-    // Echo (Lirnik) i przypomnienie o Iluzjach (Szarzy Magowie): walka/zdarzenia-magii.mjs.
-    if (aktor) await poczatekTuryZdarzenMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | zdarzenia magii na początku tury`, err));
+    // Echo (Lirnik) i przypomnienie o Iluzjach (Szarzy Magowie): walka/zdarzenia-magii.mjs. Tylko w pierwszej turze
+    // postaci w rundzie (jak skutkiTury): druga tura bestii nie liczy Guseł od nowa i nie powtarza przypomnienia.
+    if (aktor && !pierwszaTuraId(combatant)) await poczatekTuryZdarzenMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | zdarzenia magii na początku tury`, err));
     if (!aktor?.system?.akcje) return;
     // Tura Zaskoczenia to runda 1 walki z włączoną flagą.
     if (this.getFlag(SYSTEM_ID, "turaZaskoczenia") && context?.round === 1) {

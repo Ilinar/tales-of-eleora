@@ -5,7 +5,8 @@
  *
  * Znacznik jednorazowy (pole `czasowy.jednorazowy`, potem `jednorazowy` efektu na postaci):
  * - `uzycie`: efekt daje pozycję na liście akcji (efekt „darmowe”) i znika po jej użyciu (Boska Moc, Wieczny Stróż);
- * - `test`: znika po następnym teście postaci, a okno testu o nim przypomina (Wiekuista Obecność);
+ * - `test`: znika po następnym teście postaci (także Ataku i Obronie), okno testu ma pozycję „zużyj”, którą gracz może
+ *   odznaczyć (Wiekuista Obecność);
  * - `obrona`: znika przy następnej obronie przed Atakiem, a czat o nim przypomina (Litania Uświęcenia 5).
  */
 import { EMOCJE_PODSTAWOWE } from "../config.mjs";
@@ -23,6 +24,24 @@ export const JEDNORAZOWE_BEZ_EFEKTOW = ["test", "obrona"];
  */
 export const znacznikiJednorazowe = (items = [], rodzaj) =>
   [...items].filter(i => i.type === "efekt" && i.system?.aktywna !== false && i.system?.jednorazowy === rodzaj);
+
+/**
+ * Pozycja okna testu „zużyj znacznik testu” (Wiekuista Obecność): zaznaczona, gracz może ją odznaczyć, gdy ten rzut
+ * nie ma zużyć znacznika. Działa w każdym rzucie przez okno testu, także w ataku i obronie (Atak to test sporny).
+ * @param {{name: string}[]} znaczniki  efekty z `znacznikiJednorazowe(…, "test")`
+ * @param {{etykieta: string, opis?: string}} napisy  przetłumaczone napisy pozycji
+ * @returns {object|null}
+ */
+export function wierszZnacznikaTestu(znaczniki = [], { etykieta, opis = "" } = {}) {
+  if (!znaczniki.length) return null;
+  return { etykieta, opis, wartosc: 0, aktywne: true, bezLiczby: true, bezWarunku: true, znacznikTestu: true };
+}
+
+/** Czy wybór z okna testu zużywa znacznik testu: tylko z zaznaczoną pozycją `wierszZnacznikaTestu`. */
+export const zuzywaZnacznikTestu = (wiersze = []) => {
+  const w = (wiersze ?? []).find(x => x.znacznikTestu);
+  return !!w && w.aktywne !== false;
+};
 
 /**
  * Czy użycie pozycji listy akcji zdejmuje jednorazowy znacznik: pozycja pochodzi z efektu z `jednorazowy: uzycie`,

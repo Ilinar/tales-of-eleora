@@ -288,12 +288,18 @@ test("efekt na postaci: znacznik, trwanie, źródło i sąsiedzi Nosiciela", () 
   assert.equal(przedmiotPostaci("Actor.hx.Item.s", "Actor.h"), false);
   assert.equal(przedmiotPostaci("", "Actor.h"), false);
   const cel = { aktor: "Actor.n", nazwa: "Nosiciel" };
-  const skutki = [{ opis: "Obok" }, { obrazenia: 4, typ: "zatrucie", sasiedzi: true }];
+  const skutki = [{ opis: "Obok", sasiedzi: true }, { obrazenia: 4, typ: "zatrucie", sasiedzi: true }];
   const p = przyciskiSkutkow(skutki, { cel, nazwa: "Nosiciel", klucz: "k", sasiedzi: [{ aktor: "Actor.x", nazwa: "X" }, { aktor: "Actor.y", nazwa: "Y" }] });
   assert.equal(p.nakladanie.length, 1);
   assert.deepEqual(p.nakladanie[0].cele, [{ aktor: "Actor.x", nazwa: "X" }, { aktor: "Actor.y", nazwa: "Y" }], "przycisk na sąsiadów, nie na Nosiciela");
   const pusto = przyciskiSkutkow(skutki, { cel, nazwa: "Nosiciel", klucz: "k" });
   assert.deepEqual([pusto.nakladanie, pusto.opisy], [[], []], "nikt nie stoi obok: karty nie ma");
+  assert.deepEqual(p.opisy, ["Obok"], "ktoś stoi obok: opis sąsiadów jest");
+  // Inne skutki tego samego źródła zostają, gdy nikt nie stoi obok (pomijane są tylko te z `sasiedzi`).
+  const mieszane = przyciskiSkutkow([{ opis: "Zawsze" }, ...skutki, { stan: "oslabienie", opis: "Słabnie" }], { cel, nazwa: "Nosiciel", klucz: "k" });
+  assert.deepEqual(mieszane.opisy, ["Zawsze", "Słabnie"]);
+  assert.equal(mieszane.nakladanie.length, 1, "stan bez `sasiedzi` dla postaci z karty");
+  assert.deepEqual(mieszane.nakladanie[0].cele, [cel]);
   const lecz = przyciskiSkutkow([{ obrazenia: 2, typ: "leczenie" }], { cel, nazwa: "Śluz", klucz: "k" });
   assert.deepEqual(lecz.nakladanie[0].obrazenia, [{ typ: "leczenie", wartosc: 2, nieuniknione: false, rosnie: false }]);
 });
@@ -333,7 +339,7 @@ test("treść: emanacje, iluzje, zaklęcia na postaci i bestie mają skutki", ()
 test("pola treści: sąsiedzi i raz w rundzie mają czytelne błędy", () => {
   const blad = (yaml, wzor) => assert.throws(() => dokument("x.md", rozbierz(`---\ntyp: receptura\nnazwa: X\nrodzaj: pyl\n${yaml}\n---\n`)), wzor);
   blad("skutkiObszaru:\n  poczatekTury:\n    - obrazenia: 2\n      typ: fizyczne\n      sasiedzi: true", /sasiedzi.*poczatekTuryEfektu/);
-  blad("skutkiObszaru:\n  poczatekTuryEfektu:\n    - opis: X\n      sasiedzi: true", /sasiedzi/);
+  blad("skutkiObszaru:\n  poczatekTuryEfektu:\n    - test: wola\n      trudnosc: 1\n      sasiedzi: true", /sasiedzi/);
   blad("skutkiObszaru:\n  razWRundzie: tak\n  wejscie:\n    - efekt: true", /razWRundzie musi mieć wartość true albo false/);
   blad("skutkiObszaru:\n  wejscie:\n    - obrazenia: 2\n      typ: nieMa", /nieznany typ obrażeń/);
 });

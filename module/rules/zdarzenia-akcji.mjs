@@ -34,6 +34,18 @@ export function kluczDzialania(zdarzenia = []) {
     ?? zdarzenia.find(z => z.startsWith("uzycie:")) ?? null;
 }
 
+/** Działanie Ruchu w pamięci walki: to samo, co zapisuje przycisk „Ruch” z listy akcji (rules/pamiec.mjs → zdarzenieUzycia). */
+export const DZIALANIE_RUCHU = "uzycie:ruch";
+
+/**
+ * Czy przesunięcie żetonu zapisać jako działanie Ruchu (Nadpobudliwość: „dwie takie same akcje bądź reakcje z rzędu”,
+ * a Ruch to akcja, więc atak, ruch, atak to nie dwa ataki z rzędu). Tylko we własnej turze postaci (przesunięcie
+ * w cudzej turze to zwykle Odrzucenie albo inny ruch wymuszony) i gdy ostatnie działanie nie jest już Ruchem.
+ * @param {{nadpobudliwosc: boolean, wlasnaTura: boolean, ostatnie?: string|null}} o
+ */
+export const ruchJakoDzialanie = ({ nadpobudliwosc, wlasnaTura, ostatnie = null }) =>
+  !!nadpobudliwosc && !!wlasnaTura && ostatnie !== DZIALANIE_RUCHU;
+
 /** Akcje do wyboru przy Komendach Bojowych (nazwa w nawiasie przy atucie) i ich zdarzenia w pamięci walki. */
 export const WYBRANE_AKCJE = {
   "przeładowanie": "przeladowanie", "inkantacja": "inkantacja", "celowanie": "uzycie:celowanie",

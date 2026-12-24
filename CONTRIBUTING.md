@@ -426,7 +426,8 @@ Pozycja listy to jeden skutek (dwa skutki w jednej pozycji zatrzymują budowę z
 - `stan` (+ `poziom`, `tury`): stan jako osobny efekt; przy `unieruchomienie` pole `opis` podaje Siłę (`opis: Siła 5`);
 - `obrazenia` + `typ` (`fizyczne`, `obuchowe`, `podpalenie`, `krwawienie`, `zatrucie`, `leczenie`) (+ `nieuniknione: true`);
   `leczenie` liczy się jak Magiczne Leczenie; `sasiedzi: true` (przy stanie albo obrażeniach w `poczatekTuryEfektu`)
-  daje przycisk postaciom obok postaci z efektem, a nie jej samej (Nosiciel);
+  daje przycisk postaciom obok postaci z efektem, a nie jej samej (Nosiciel); przy samym `opis` przypomnienie
+  pokazuje się tylko wtedy, gdy ktoś stoi obok;
 - `test` (atrybut albo umiejętność, np. `wola`) + `trudnosc` (+ `opis`): przycisk testu dla właściciela postaci;
 - `zdejmij` (nazwa stanu): przycisk „Zdejmij”, tylko w liście `wyjscie`;
 - sam `opis`: przypomnienie bez przycisku.
@@ -548,8 +549,8 @@ czasowy:
 `jednorazowy` (Litanie Uświęcenia):
 - `uzycie`: efekt znika, gdy postać użyje jego przycisku z listy akcji, więc efekt musi mieć `darmowe` albo `reakcja`
   (Litania Boskiej Mocy: `darmowe: dodatkowaAkcja`);
-- `test`: okno następnego testu postaci przypomina o efekcie, karta testu go wymienia, a po rzucie efekt znika
-  (Litania Wiekuistej Obecności); wyniku system nie zmienia;
+- `test`: okno następnego testu postaci (także Ataku i Obrony) ma zaznaczoną pozycję „Zużyj”; gdy gracz jej nie
+  odznaczy, karta testu wymienia efekt, a po rzucie efekt znika (Litania Wiekuistej Obecności); wyniku system nie zmienia;
 - `obrona`: przy następnej obronie przed Atakiem czat przypomina o efekcie, a efekt znika (Litania Uświęcenia,
   poziom 5: ten Atak chybia).
 

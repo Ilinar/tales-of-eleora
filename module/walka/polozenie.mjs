@@ -13,13 +13,19 @@ import { SIATKA_KWADRATOWA, sasiaduja, naTymPolu, odleglosc, metryMiedzy, naMetr
   PROG_OSACZENIA, metryNaPoleSceny, widoczneZetony, wZasiegu, stronaNastawienia } from "../rules/polozenie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
 
-/** Siatka bieżącej sceny: kwadratowa albo „brak” (bez siatki i heksy liczą się od środków żetonów). */
-export function siatkaSceny() {
-  const g = canvas?.grid;
+/**
+ * Siatka sceny: kwadratowa albo „brak” (bez siatki i heksy liczą się od środków żetonów). Bez argumentu bieżąca scena
+ * (plansza klienta); ze sceną jej siatka z dokumentu, więc liczy się też scena, której klient nie ogląda.
+ * `rozmiar`, `sizeX`, `sizeY`: piksele pola (prostokat).
+ * @param {Scene|null} [scena]
+ */
+export function siatkaSceny(scena = null) {
+  const g = scena ? scena.grid : canvas?.grid;
   if (!g) return null;
   const typ = g.type === CONST.GRID_TYPES.SQUARE ? SIATKA_KWADRATOWA : g.type === CONST.GRID_TYPES.GRIDLESS ? "brak" : "heks";
-  const metryNaPole = metryNaPoleSceny(g.distance ?? canvas.scene?.grid?.distance, g.units ?? canvas.scene?.grid?.units);
-  return { typ, metryNaPole, jednostka: jednostkaSiatki(g, typ) };
+  const zrodlo = scena ?? canvas?.scene;
+  const metryNaPole = metryNaPoleSceny(g.distance ?? zrodlo?.grid?.distance, g.units ?? zrodlo?.grid?.units);
+  return { typ, metryNaPole, jednostka: jednostkaSiatki(g, typ), rozmiar: g.size, sizeX: g.sizeX ?? g.size, sizeY: g.sizeY ?? g.size };
 }
 
 /** Piksele na jedno pole: na heksach odległość środków sąsiednich pól, gdzie indziej rozmiar pola. */
@@ -37,9 +43,9 @@ function jednostkaSiatki(g, typ) {
  * @param {{x: number, y: number, width: number, height: number}} d  dokument żetonu albo punkt drogi ruchu
  */
 export function prostokat(d, siatka = siatkaSceny()) {
-  const size = canvas.grid.size, w = Number(d.width) || 1, h = Number(d.height) || 1;
+  const size = siatka?.rozmiar ?? canvas.grid.size, w = Number(d.width) || 1, h = Number(d.height) || 1;
   if (siatka?.typ !== "heks") return { x: d.x / size, y: d.y / size, w, h };
-  const cx = d.x + w * (canvas.grid.sizeX ?? size) / 2, cy = d.y + h * (canvas.grid.sizeY ?? size) / 2;
+  const cx = d.x + w * (siatka.sizeX ?? size) / 2, cy = d.y + h * (siatka.sizeY ?? size) / 2;
   return { x: cx / siatka.jednostka - w / 2, y: cy / siatka.jednostka - h / 2, w, h };
 }
 
@@ -228,6 +234,32 @@ export function wskazaneDalejNiz(aktor, metry) {
   const A = prostokat(moj.document, siatka);
   return [...(game.user?.targets ?? [])].filter(t => t.actor !== aktor && t.scene === canvas.scene)
     .filter(t => !wZasiegu(A, prostokat(t.document, siatka), metry, siatka)).map(t => t.name);
+}
+
+/**
+ * Przytomni przeciwnicy żetonu na jego scenie według nastawienia, bez ukrytych przez MG. Liczy z dokumentów sceny,
+ * nie z planszy klienta, więc działa też wtedy, gdy MG ogląda inną scenę (prowokacje ruchu, Łowy). Puste bez żetonu.
+ * @param {TokenDocument|null} zeton
+ * @returns {TokenDocument[]}
+ */
+export function wrogieNaScenie(zeton) {
+  const s = stronaNastawienia(zeton?.disposition);
+  if (!s || !zeton.parent) return [];
+  return widoczneZetony([...zeton.parent.tokens])
+    .filter(t => t.id !== zeton.id && t.actor && przytomny(t) && stronaNastawienia(t.disposition) === -s);
+}
+
+/**
+ * Żeton postaci w jej trwającej walce (dokument), niezależnie od sceny oglądanej przez klienta: żeton niepołączony
+ * to sam aktor, połączony z walczącego tej walki, a bez walki żeton z bieżącej sceny.
+ * @returns {TokenDocument|null}
+ */
+export function zetonWWalce(aktor) {
+  if (!aktor) return null;
+  if (aktor.token) return aktor.token;
+  const walka = aktor.idWalki ? game.combats?.get(aktor.idWalki) : null;
+  const k = walka?.combatants.find(x => aktor.jestWalczacym?.(x));
+  return k?.token ?? zetonAktora(aktor)?.document ?? null;
 }
 
 /**
