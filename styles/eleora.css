@@ -341,7 +341,8 @@
 .eleora-okno-testu .zrodla td.wartosc input { width: 3.5em; text-align: center; }
 .eleora-okno-testu .zrodla .opis { font-size: 0.8em; opacity: 0.7; }
 /* Wiersz „za każde…”: liczba do wpisania w opisie, premia po prawej (kolory motywu, czytelne w ciemnym i jasnym). */
-.eleora-okno-testu .zrodla td.nazwa input.ile { width: 3em; height: 1.4em; padding: 0 0.1em; font-size: 0.85em; text-align: center; vertical-align: baseline; }
+.eleora-okno-testu .zrodla td.nazwa input.ile { width: 3em; height: 1.4em; padding: 0 0.1em; font-size: 0.85em; text-align: center; vertical-align: baseline;
+  border: 1px solid var(--color-border, #8d8478); border-radius: 3px; }
 .eleora-okno-testu .zrodla td.wynik { text-align: center; font-weight: bold; }
 .eleora-okno-testu .pola { display: flex; flex-direction: column; gap: 0.2rem; margin-top: 0.4rem; }
 .eleora-okno-testu .pola label { display: flex; justify-content: space-between; align-items: center; }
