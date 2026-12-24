@@ -38,7 +38,7 @@ skrypty:
 
 Nie musisz poświęcać akcji Pracy, aby wykonać Oleum – nie potrzebujesz odpowiednich reagentów, za to musisz zapłacić połowę jej wartości.
 
-*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Gdy przygotowujesz Oleum, odejmij połowę jego ceny z sakiewki i zwiększ jego Ilość w panelu Alchemii (zakładka Bitwa). Akcji Pracy ani reagentów nie potrzebujesz.*
+*W Foundry: gdy przygotowujesz Oleum, odejmij połowę jego ceny z sakiewki i zwiększ jego Ilość w panelu Alchemii (zakładka Bitwa). Akcji Pracy ani reagentów nie potrzebujesz.*
 
 ## Poziom 2 – Podpalenie
 

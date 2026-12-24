@@ -519,6 +519,18 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   „Zacznij od nowa” (zeruje sumę, liczba prób zostaje). Test po osiągnięciu celu nie znika sam. Inna możliwość:
   kompendium gotowych testów, czas jako liczba, doliczanie tylko sukcesów ponad Trudność. Zmiana:
   `module/rules/ciagly.mjs`, `przeprowadzTest` w `module/walka/testy.mjs`, `module/czat/karty.mjs`.
+- **Praca w Oknie**: przycisk „Praca” w ramce Czas wolny (Praca Zarobkowa, Walki, Kradzież, Alchemia); zarobek trafia
+  do sakiewki przyciskiem, liczony w chwili kliknięcia (Kość Heroizmu wydana później nie dopisuje różnicy), grosze
+  ponad 100 zamieniają się w Gryfy. Rzemiosło (atut z tą umiejętnością startową) podwaja zarobek w Pracy Zarobkowej
+  i Polowaniu. Walki ranią tylko za kości postaci, bez Pancerza. Kradzież: nagroda za każdy sukces, Chłosta to połowa
+  Zdrowia maksymalnego w dół. Alchemia tylko podaje łączny poziom substancji, nie tworzy preparatów; Zestaw
+  i Pracownia liczą się także ze schowka. Inna możliwość: dopisywanie różnicy jak w teście ciągłym. Zmiana:
+  `module/rules/okno.mjs`, `praca()` w `module/walka/okno.mjs`, `kontekstPracy` w `module/czat/karty.mjs`.
+- **Cechy do Okna** (Tołhaj, Polowanie, Trochę boli…, Krąg Walki, Bagienna Alchemia, Arcyalchemia) działają przez
+  efekt `okno` w nagłówku YAML. Polowanie: 5 groszy za sukces, bez akcji Okna, „raz w tygodniu poza miastem” system
+  nie sprawdza. Trochę boli… i Krąg Walki działają przy każdym rodzaju Pracy z okna Pracy, ale nie przy Opiece
+  Medycznej. Bagienna Alchemia tylko w Alchemii z okna Pracy. Zmiana: `EFEKTY_ATUTOW.okno` w `module/config.mjs`
+  i `praca()` w `module/walka/okno.mjs`.
 - **Ciężar w podróży** (Zasada Alternatywna, włącza ją MG w ustawieniach świata): przy każdym naliczeniu (po 8
   godzinach, potem po każdych rozpoczętych 4) każdy rozpoczęty punkt Ciężaru ponad Udźwig daje 1 punkt Zmęczenia.
   Inna możliwość: zaokrąglać w dół, naliczać raz. Zmiana: `ciezarWPodrozy` i `PODROZ.ciezar`. Zwykłe przeciążenie

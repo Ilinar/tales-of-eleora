@@ -10,4 +10,4 @@ Pracownia to w pełni wyposażony pokój pełen wszelkiego rodzaju przyrządów 
 
 Gdy tworzysz preparaty podczas Okien, korzystając z Pracowni Alchemicznej, otrzymujesz premię 5 kostek do testów Alchemii.
 
-*W Foundry: pracownia leży w schowku; premię 5 kostek dodaj w oknie testu Alchemii.*
+*W Foundry: pracownia leży w schowku. Gdy w oknie „Praca” (ramka „Czas wolny (Okno)” na zakładce Postać) wybierzesz Alchemię, okno testu ma zaznaczoną pozycję „Pracownia Alchemiczna” (+5 kości).*

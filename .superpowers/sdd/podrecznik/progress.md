@@ -134,3 +134,5 @@
 - 6.3 (Czas wolny, Odpoczynek według strony, Opieka, cechy plemion Okna; poprawka podwójnego Podnieś; teksty Panorian i Leorian) gotowe, 690 testów. Na 6.5: Tołhaj, Polowanie, Trochę boli, Krąg Walki, Bagienna Alchemia, receptury Alchemika, Hukówka.
 - Worker etapu 6: wysłane 6.4.
 - 6.4 (test ciągły) gotowe, 696 testów.
+- Worker etapu 6: wysłane 6.5.
+- 6.5 (Praca w Oknie + cechy plemion do Okna, Arcyalchemia) gotowe, 706 testów; Receptury Alchemika i Hukówka zostają opisem. Następne: 6.6, potem 6.7.

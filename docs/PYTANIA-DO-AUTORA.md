@@ -290,6 +290,12 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 123. **Niespokojna dusza** (Turianie): czy Odpoczynek liczy się jako „akcja okien”? Czy premia dotyczy ostatniej
      akcji tygodnia czy całego Okna? Przyjęte: Odpoczynek się nie liczy, premia przy każdej akcji, gdy żadna się nie
      powtórzyła.
+124. **Polowanie** (Luborianie): czy zarobek liczy się jak z Pracy Zarobkowej (5 groszy za sukces), czy Polowanie
+     daje coś innego, np. jedzenie albo skóry? Przyjęte: 5 groszy za sukces.
+125. **Trochę boli, ale dam radę… i Krąg Walki**: czy obejmują też Opiekę Medyczną, która w zasadach należy do
+     Pracy? Przyjęte: nie.
+126. **Tołhaj** (Kharowie): czy przy Kradzieży bojową umiejętnością albo Alchemią obowiązuje ta sama tabela nagród
+     i kar? Przyjęte: tak.
 120. **Mistrz Trucia** (Truciciel): czy przy jednej aktywowanej dawce broń naprawdę nic nie traci (wtedy trucizna
      starcza bez końca)? Przyjęte: tak, dosłownie.
 121. **Wstrząs** (Truciciel): czy Odporność zmniejsza jego obrażenia Ogłuszające? Przyjęte: tak, jak Obuchowe.

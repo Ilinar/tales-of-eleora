@@ -105,7 +105,17 @@ Twoja postać może zdecydować się na udział w nielegalnych walkach bądź tu
 
 > *Na przykład postać postanawia wziąć udział w nielegalnych walkach, wykonuje test Broni Ciężkiej na 8 kostkach. Udało jej się wyrzucić 4 sukcesy, więc na koniec tygodnia zarabia 40 groszy i otrzymuje 4 Obrażenia Fizyczne.*
 
-*W Foundry (Praca): gracz rzuca zwykły test z karty postaci, liczy zarobek sam i wpisuje go do sakiewki na zakładce Ekwipunek. Premię Narzędzi Alchemicznych wpisuje w oknie testu jako dodatkowe kości, a obrażenia z Walk zadaje sobie ręcznie. Licznik akcji Okna w ramce „Czas wolny (Okno)” na zakładce Postać zwiększ o 1.*
+*W Foundry (Praca): przycisk „Praca” w ramce „Czas wolny (Okno)” na zakładce Postać pyta o rodzaj pracy, a potem o umiejętność i przy Kradzieży o miejsce. Praca liczy się jako akcja Okna.*
+
+*Praca Zarobkowa: wybierz umiejętność niebojową. Gdy postać ma Rzemiosło z tą umiejętnością, okno testu ma zaznaczoną pozycję „Rzemiosło: zarobek ×2”. Karta w czacie liczy zarobek, np. „Zarobek: 5 sukcesów × 5 groszy = 25 groszy”, a przycisk „Dodaj do sakiewki” dopisuje go na zakładce Ekwipunek. Grosze ponad 100 zamieniają się w Gryfy.*
+
+*Alchemia: okno testu ma zaznaczone pozycje Zestawu Alchemicznego (+2) i Pracowni Alchemicznej (+5), gdy postać ma taki przedmiot, także w schowku. Karta podaje łączny poziom substancji, które możesz wykonać. Preparaty dopisz sam w panelu Alchemii na zakładce Bitwa, a reagenty odejmij w ekwipunku.*
+
+*Kradzież: Trudność z tabeli jest już wpisana w oknie testu. Po udanej kradzieży karta liczy nagrodę za każdy sukces i ma przycisk „Dodaj do sakiewki”. Po nieudanej podaje karę: przy Chłoście przycisk „Przyjmij obrażenia Fizyczne” (połowa maksymalnych punktów życia), przy Więzieniu liczbę Okien w więzieniu, a przy Obcięciu Ręki przypomina, że Kalectwo dodaje MG.*
+
+*Walki: wybierz Broń Ciężką, Broń Lekką albo Walkę Wręcz. Karta ma przyciski „Dodaj do sakiewki” i „Przyjmij obrażenia Fizyczne”, a obrażenia idą bez Pancerza i Odporności. Kości ze Wsparcia nie zadają obrażeń, a Kość Heroizmu zwiększa zarobek, ale obrażeń nie zmniejsza.*
+
+*Prawy klik na napisie po kliknięciu przycisku cofa zmianę.*
 
 #### Opieka Medyczna
 

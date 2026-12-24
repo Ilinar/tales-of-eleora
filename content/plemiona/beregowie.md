@@ -17,6 +17,9 @@ premie:
     nazwa: "Portowe życie: rozmowa z nieznajomym"
     wartosc: 1
 ekwipunek: ["Łza Svara"]
+efekty:
+  # Krąg Walki: w ramach Pracy także Plotkowanie, oba testy z karą 2 kości (pole w oknie Pracy).
+  - okno: plotkowanieWPracy
 ---
 Beregowie to plemię zamieszkujące wybrzeże Bladego Morza, okalającego Panleorię od północy. Ich ziemie graniczą od południa z Luborem, Panorią i Mazarem. Jako lud morza Beregowie są najlepszymi żeglarzami i pływakami w Panleorii.
 
@@ -48,7 +51,7 @@ Zaczynasz grę z umiejętnościami Handel i Perswazja na 1 poziomie. Otrzymujesz
 
 Gdy wykonujesz okno Pracy, możesz w jego ramach wykonać też Plotkowanie. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
 
-*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Okno Pracy i Plotkowanie rozegraj przy stole, a w obu testach wpisz −2 w polu „Dodatkowe kości”.*
+*W Foundry: w oknie „Praca” (ramka „Czas wolny (Okno)” na zakładce Postać) zaznacz „Także Plotkowanie”. Test Pracy dostanie karę 2 kości, a po nim system otworzy test Plotkowania, też z karą 2 kości. Plotkowanie nie zwiększa licznika akcji Okna.*
 
 ## Cecha – Gniew Morza
 

@@ -17,6 +17,12 @@ premie:
     nazwa: "Panorskie Zwyczaje: w Wysokim Panorskim"
     wartosc: 1
 efekty:
+  # Trochę boli, ale dam radę…: Praca w czasie Odpoczynku (pole w oknie Pracy) i kara 2 kości w teście Odpoczynku (do zaznaczenia).
+  - okno: pracaWOdpoczynku
+  - pula: odpoczynek
+    wartosc: -2
+    zawsze: false
+    nazwa: "Trochę boli, ale dam radę…"
   # Krwią i Blizną: +1 kość do Ataku i Obrony za każde stracone 4 punkty życia.
   - pula: atak
     zaKazde: straconeZdrowie
@@ -51,7 +57,7 @@ Idea Panów i szlachty, a wraz z nią cały wzorzec zachowania elit Panleorii, w
 
 Raz na okno w czasie Odpoczynku możesz wykonać okno Pracy. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
 
-*W Foundry: w teście Odpoczynku i w teście Pracy wpisz −2 w polu „Dodatkowe kości”. Pracę rzuć zwykłym testem z karty postaci i nie zwiększaj licznika akcji Okna.*
+*W Foundry: w oknie „Praca” (ramka „Czas wolny (Okno)” na zakładce Postać) zaznacz „W czasie Odpoczynku”. Test Pracy dostanie wtedy karę 2 kości i nie zwiększy licznika akcji Okna. W teście Odpoczynku zaznacz pozycję „Panorianie: Trochę boli, ale dam radę…” (−2 kości). Czy to pierwsza taka Praca w tym Oknie, system nie sprawdza.*
 
 ## Cecha – Krwią i Blizną
 

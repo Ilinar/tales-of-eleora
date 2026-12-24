@@ -41,7 +41,7 @@ efekty:
 
 Nie musisz poświęcać akcji Pracy, aby wykonać Hukówkę – nie potrzebujesz odpowiednich reagentów, za to musisz zapłacić połowę jej wartości.
 
-*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Gdy przygotowujesz Hukówkę, odejmij połowę jej ceny z sakiewki i zwiększ jej Ilość w panelu Alchemii (zakładka Bitwa). Akcji Pracy ani reagentów nie potrzebujesz.*
+*W Foundry: gdy przygotowujesz Hukówkę, odejmij połowę jej ceny z sakiewki i zwiększ jej Ilość w panelu Alchemii (zakładka Bitwa). Akcji Pracy ani reagentów nie potrzebujesz.*
 
 ## Poziom 2 – Mina
 

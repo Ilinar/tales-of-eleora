@@ -1067,24 +1067,25 @@ domyślną, więc bez migracji. Duży.
 
 ### Do etapu 6
 
-Zdolności okien czasu wolnego dostaną działanie razem z oknami w etapie 6.
+Zdolności okien czasu wolnego dostały działanie w partiach 6.3 i 6.5. Receptury Alchemika (poziomy 1–9) i Hukówka
+zostają opisem: to robienie preparatów w trakcie gry i poza Oknem, nie akcja Okna.
 
-- [ ] Plemię Kharowie – Tołhaj (`content/plemiona/kharowie.md`)
-- [ ] Plemię Luborianie – Polowanie (`content/plemiona/luborianie.md`)
+- [x] Plemię Kharowie – Tołhaj (`content/plemiona/kharowie.md`)
+- [x] Plemię Luborianie – Polowanie (`content/plemiona/luborianie.md`)
 - [x] Plemię Leorianie – Współpraca (`content/plemiona/leorianie.md`)
-- [ ] Plemię Panorianie – Trochę boli, ale dam radę… (`content/plemiona/panorianie.md`)
+- [x] Plemię Panorianie – Trochę boli, ale dam radę… (`content/plemiona/panorianie.md`)
 - [x] Plemię Rzeczniacy – A co u ciebie? (`content/plemiona/rzeczniacy.md`)
 - [x] Plemię Turianie – Niespokojna dusza (`content/plemiona/turianie.md`)
-- [ ] Plemię Beregowie – Krąg Walki (`content/plemiona/beregowie.md`)
-- [ ] Plemię Mazowie – Bagienna Alchemia (`content/plemiona/mazowie.md`)
-- [ ] Alchemik, poziom 1 – Receptura testowa (`content/archetypy/alchemik/_archetyp.md`)
-- [ ] Alchemik, poziom 3 – Czeladnicza Receptura (`content/archetypy/alchemik/_archetyp.md`)
-- [ ] Alchemik, poziom 5 – Druga Receptura (`content/archetypy/alchemik/_archetyp.md`)
-- [ ] Alchemik, poziom 6 – Mistrzowska Receptura (`content/archetypy/alchemik/_archetyp.md`)
-- [ ] Alchemik, poziom 9 – Eksperymentalna Receptura (`content/archetypy/alchemik/_archetyp.md`)
-- [ ] Alchemik, poziom 10 – Arcyalchemia (`content/archetypy/alchemik/_archetyp.md`)
+- [x] Plemię Beregowie – Krąg Walki (`content/plemiona/beregowie.md`)
+- [x] Plemię Mazowie – Bagienna Alchemia (`content/plemiona/mazowie.md`)
+- [x] Alchemik, poziom 1 – Receptura testowa (`content/archetypy/alchemik/_archetyp.md`)
+- [x] Alchemik, poziom 3 – Czeladnicza Receptura (`content/archetypy/alchemik/_archetyp.md`)
+- [x] Alchemik, poziom 5 – Druga Receptura (`content/archetypy/alchemik/_archetyp.md`)
+- [x] Alchemik, poziom 6 – Mistrzowska Receptura (`content/archetypy/alchemik/_archetyp.md`)
+- [x] Alchemik, poziom 9 – Eksperymentalna Receptura (`content/archetypy/alchemik/_archetyp.md`)
+- [x] Alchemik, poziom 10 – Arcyalchemia (`content/archetypy/alchemik/_archetyp.md`)
 - [x] Alchemik/Piroman, poziom 1 – Oleum (`content/archetypy/alchemik/piroman.md`)
-- [ ] Alchemik/Saper, poziom 1 – Hukówka (`content/archetypy/alchemik/saper.md`)
+- [x] Alchemik/Saper, poziom 1 – Hukówka (`content/archetypy/alchemik/saper.md`)
 
 ## Etap 6: partie
 
@@ -1357,11 +1358,11 @@ Pola, funkcje, pliki:
   okno pomija własną pozycję, gdy efekt już jest na liście.
 - Dane: bez nowych pól (sakiewka i Zdrowie już są), bez migracji.
 
-- [ ] Praca Zarobkowa z Rzemiosłem ×2
-- [ ] Walki: zarobek i obrażenia za kości bez sukcesu
-- [ ] Kradzież: tabela miejsc, zarobek albo kara
-- [ ] Alchemia: Zestaw i Pracownia w oknie, poziomy substancji na karcie
-- [ ] „Dodaj do sakiewki” z cofaniem
+- [x] Praca Zarobkowa z Rzemiosłem ×2
+- [x] Walki: zarobek i obrażenia za kości bez sukcesu
+- [x] Kradzież: tabela miejsc, zarobek albo kara
+- [x] Alchemia: Zestaw i Pracownia w oknie, poziomy substancji na karcie
+- [x] „Dodaj do sakiewki” z cofaniem
 
 **Wybory (6.5)**
 - **Grosze ponad 100 zamieniają się w Gryfy** przy dodawaniu do sakiewki. Inna możliwość: zarobek trafia tylko do

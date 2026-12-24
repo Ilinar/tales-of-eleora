@@ -786,8 +786,37 @@ export const EFEKTY_ATUTOW = {
   // tyle darmowych Wzmocnień, które nie podnoszą Trudności (Telekineza, Potężna Inwokacja); `poziom`: zaklęcie liczy
   // się jako o `wartosc` poziomów niższe, najniżej 1 (Szkoła Iluzji; z `naPoziom` o tyle, ile ma atrybut). Zawężenie
   // (ZAWEZENIA_ZAKLEC): `forma`, `grupa`, `rodzajZaklecia`, `zaklecie` (nazwa); kilka pól naraz musi pasować razem.
-  inkantacja: { cele: ["bezKoncentracji", "wzmocnienie", "poziom"] }
+  inkantacja: { cele: ["bezKoncentracji", "wzmocnienie", "poziom"] },
+  // Akcje Okna (walka/okno.mjs → praca; rules/okno.mjs → efektOkna). Bez liczby, poza `sukcesAlchemii`:
+  // `kradziezBojowa`: Kradzież testem Broni Ciężkiej, Broni Lekkiej, Walki Wręcz albo Alchemii (Tołhaj);
+  // `polowanie`: Polowanie wśród rodzajów Pracy, test Percepcji albo Zwierząt, nie zużywa akcji Okna (Luborianie);
+  // `pracaWOdpoczynku`: Praca w czasie Odpoczynku z karą 2 kości, nie zużywa akcji Okna (Panorianie);
+  // `plotkowanieWPracy`: w ramach Pracy także Plotkowanie, kara 2 kości do obu (Krąg Walki);
+  // `sukcesAlchemii`: tyle darmowych sukcesów w Alchemii w Oknie (Bagienna Alchemia);
+  // `arcyalchemia`: karta Alchemii w Oknie przypomina, że każdy preparat to dwie sztuki (Alchemik, poziom 10).
+  okno: { cele: ["kradziezBojowa", "polowanie", "pracaWOdpoczynku", "plotkowanieWPracy", "sukcesAlchemii", "arcyalchemia"] }
 };
+
+/** Cele efektu „okno” bez liczby (wszystkie poza darmowymi sukcesami w Alchemii). */
+export const OKNO_BEZ_LICZBY = ["kradziezBojowa", "polowanie", "pracaWOdpoczynku", "plotkowanieWPracy", "arcyalchemia"];
+
+/** Praca w Oknie (zasady, „Praca”): grosze za sukces w Pracy Zarobkowej i w Walkach. */
+export const ZAROBEK_OKNA = { praca: 5, walki: 10 };
+
+/**
+ * Kradzież w Oknie (zasady, tabela „Kradzież”): nagroda w groszach za sukces, Trudność i kara za niezdany test.
+ * Kary: `chlosta` (obrażenia Fizyczne: połowa Zdrowia maksymalnego w dół), `wiezienie` (`okien` Okien za każdy brakujący
+ * sukces), `reka` (Kalectwo „Utrata ręki”: dodaje MG).
+ */
+export const MIEJSCA_KRADZIEZY = {
+  wies: { nagroda: 5, trudnosc: 1, kara: "chlosta" },
+  miasteczko: { nagroda: 10, trudnosc: 2, kara: "wiezienie", okien: 1 },
+  miasto: { nagroda: 20, trudnosc: 3, kara: "wiezienie", okien: 2 },
+  dwor: { nagroda: 30, trudnosc: 4, kara: "reka" }
+};
+
+/** Narzędzia Alchemiczne (zasady, „Narzędzia Alchemiczne”): przedmiot o tej nazwie daje tyle kości do Alchemii w Oknie. */
+export const NARZEDZIA_ALCHEMII = [{ nazwa: "Zestaw Alchemiczny", kosci: 2 }, { nazwa: "Pracownia Alchemiczna", kosci: 5 }];
 
 /**
  * Pola zawężenia efektów zaklęć (`inkantacja`, `pula: magia`, `trudnosc: magia`; rules/magia-zdolnosci.mjs →

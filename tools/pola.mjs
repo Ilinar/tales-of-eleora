@@ -16,7 +16,7 @@ import {
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
   LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY,
   CELE_OBSZAROW, SILA_UNIERUCHOMIENIA, EMOCJE, EMOCJE_PODSTAWOWE, FOLDER_PIESNI, SYSTEM_ID,
-  FORMY_MAGII, GRUPY_ZAWEZENIA, ZAWEZENIA_ZAKLEC, maZawezenieZaklec, efektStaly, KSZTALTY_ZAKLEC, GRUPY_DARMOWEGO_POZIOMU
+  FORMY_MAGII, GRUPY_ZAWEZENIA, ZAWEZENIA_ZAKLEC, maZawezenieZaklec, efektStaly, KSZTALTY_ZAKLEC, GRUPY_DARMOWEGO_POZIOMU, OKNO_BEZ_LICZBY
 } from "../module/config.mjs";
 import { parsujBudowe } from "../module/rules/arkana.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
@@ -302,7 +302,7 @@ function sprawdzEfekty(lista, def = {}) {
       throw new Error(`${gdzie}: „reakcja” nie działa w plemieniu. Opisz reakcję w treści ramką „> **Nazwa** (reakcja)”, a sama trafi na listę akcji`);
     }
     if (rodzaj === "komenda" && def.plemie) throw new Error(`${gdzie}: „komenda” nie działa w plemieniu (Komendy mają Władca Bestii i atuty)`);
-    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu", "komenda", "inkantacja"].includes(rodzaj)) {
+    if (def.nakladany && ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu", "komenda", "inkantacja", "okno"].includes(rodzaj)) {
       throw new Error(`${gdzie}: „${rodzaj}” nie działa w efekcie nakładanym na cel (pole „czasowy”), tylko u tego, kto ma atut`);
     }
     const cele = EFEKTY_ATUTOW[rodzaj].cele;
@@ -457,6 +457,10 @@ function sprawdzEfekty(lista, def = {}) {
         if (rodzaj === "pula" && !maRodzajBroniPuli(wynik)) throw new Error(`${gdzie}: „rodzajBroni” nie działa przy „pula: ${wynik.cel}”: ten rzut nie jest atakiem ani obroną`);
         if (rodzaj !== "zamianaUmiejetnosci") wynik.rodzajBroni = sprawdzPole(`${gdzie}: rodzajBroni`, wybor(RODZAJE_BRONI), e.rodzajBroni);
       }
+    }
+    // Akcje Okna (walka/okno.mjs): liczbę ma tylko „okno: sukcesAlchemii” (ile darmowych sukcesów).
+    if (rodzaj === "okno" && OKNO_BEZ_LICZBY.includes(wynik.cel) && e.wartosc !== undefined) {
+      throw new Error(`${gdzie}: „okno: ${wynik.cel}” nie ma liczby, usuń „wartosc”`);
     }
     if (rodzaj === "ciemnosc" && wynik.cel === "bezKary" && e.wartosc !== undefined) {
       throw new Error(`${gdzie}: „ciemnosc: bezKary” nie ma liczby, usuń „wartosc” (mniejszą karę daje „ciemnosc: mniejszaKara” z „wartosc”)`);

@@ -18,7 +18,7 @@ import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczyn
 import { nazwaTestu } from "../walka/spor.mjs";
 import { stanKartyCiaglego } from "../rules/ciagly.mjs";
 import { podroz } from "../walka/podroz.mjs";
-import { relacje, poszukiwania, opieka, nowyTydzienOkna, noweOknoPostaci } from "../walka/okno.mjs";
+import { relacje, poszukiwania, opieka, praca, nowyTydzienOkna, noweOknoPostaci } from "../walka/okno.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
 import { PIESCI, bronieDoAtaku, poPrzeladowaniu } from "../rules/bron.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -1030,6 +1030,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "podroz": return podroz(a);
       case "relacje": return relacje(a);
       case "poszukiwania": return poszukiwania(a);
+      case "praca": return praca(a);
       case "opieka": return opieka(a);
       case "nowyTydzien": return nowyTydzienOkna(a);
       case "noweOkno": return noweOknoPostaci(a);

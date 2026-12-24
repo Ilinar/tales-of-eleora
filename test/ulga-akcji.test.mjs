@@ -31,7 +31,7 @@ test("podstawowa akcja to „akcja” o swojej nazwie: zapis w pamięci i dopaso
 });
 
 test("Napad: pierwszy Ruch w walce sam, potem po każdym nokaucie z pytaniem o koszt", () => {
-  const efekty = zZrodlem(tresc("plemiona/kharowie.md").system.efekty, "Kharowie");
+  const efekty = zZrodlem(tresc("plemiona/kharowie.md").system.efekty.filter(e => e.rodzaj === "ulga"), "Kharowie");
   assert.deepEqual(efekty.map(e => [e.cel, e.nazwa, e.koszt, e.okres ?? "", e.gdy ?? ""]),
     [["akcja", "Ruch", "bezAkcji", "walka", ""], ["akcja", "Ruch", "bezAkcji", "", "poNokaucie"]]);
   let p = { walka: "w" };
@@ -50,7 +50,7 @@ test("Napad: pierwszy Ruch w walce sam, potem po każdym nokaucie z pytaniem o k
 });
 
 test("Odruch, Napad i Odruch z pochodzenia Rzeczniaków: Interakcja i Ruch z opcją", () => {
-  assert.deepEqual(tresc("plemiona/mazowie.md").system.efekty.map(e => [e.nazwa, e.okres ?? "", e.gdy ?? ""]),
+  assert.deepEqual(tresc("plemiona/mazowie.md").system.efekty.filter(e => e.rodzaj === "ulga").map(e => [e.nazwa, e.okres ?? "", e.gdy ?? ""]),
     [["Interakcja", "walka", ""], ["Interakcja", "", "poNokaucie"]]);
   const opcje = tresc("plemiona/rzeczniacy.md").system.wybory[0].opcje;
   const ulgiOpcji = nazwa => opcje.find(o => o.nazwa === nazwa).efekty.filter(e => e.rodzaj === "ulga").map(e => [e.nazwa, e.okres ?? "", e.gdy ?? ""]);

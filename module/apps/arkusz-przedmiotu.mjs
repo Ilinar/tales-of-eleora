@@ -31,6 +31,7 @@ export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" || rodzaj ==
   : rodzaj === "komenda" ? `EL.Atut.celKomendy.${cel}`
   : rodzaj === "ulga" ? `EL.Atut.celUlgi.${cel}`
   : rodzaj === "inkantacja" ? `EL.Atut.celInkantacji.${cel}`
+  : rodzaj === "okno" ? `EL.Atut.celOkna.${cel}`
   : rodzaj === "darmowe" && cel === "okrzyk" ? "EL.Atut.cel.okrzykDarmowy"
   : rodzaj === "ochrona" ? `EL.Obrazenia.${cel}`
   : rodzaj === "trudnosc" && cel === "okrzyk" ? "EL.Atut.cel.okrzykWzmocnienie"
@@ -38,7 +39,7 @@ export const etykietaCelu = (cel, rodzaj = "") => rodzaj === "stan" || rodzaj ==
   : ATRYBUTY[cel]?.etykieta ?? UMIEJETNOSCI[cel]?.etykieta ?? `EL.Atut.cel.${cel}`;
 
 /** Rodzaje, które nie mają sensu w efekcie nakładanym na cel (stan po trafieniu i Celowanie działają u atakującego, koszt rozwoju na karcie). */
-const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu", "komenda", "inkantacja"];
+const NIE_NAKLADANE = ["stan", "celowanie", "kosztRozwoju", "hartPrzeciwnika", "poteznyAtak", "trudnosc", "pierwszyStan", "pierwszeTrafienie", "zamach", "mutacja", "poziomAtrybutu", "komenda", "inkantacja", "okno"];
 
 /**
  * Atut, cecha bestii i zdolność (także jej poziom w archetypie i typie) mają przełącznik sytuacji na karcie: tylko tam

@@ -19,6 +19,9 @@ premie:
   - umiejetnosc: handel
     nazwa: "W punkt: pierwsze zdanie w rozmowie"
     wartosc: 1
+efekty:
+  # Polowanie: darmowa Praca raz w tygodniu, test Percepcji albo Zwierząt (okno Pracy).
+  - okno: polowanie
 wyborEkwipunku:
   - nazwa: Łuk
     opcje: ["Łuk Krótki", "Łuk Długi"]
@@ -53,7 +56,7 @@ Luborianie znani są ze swych trafiających w punkt puent. Czasem wystarczy jedn
 
 Gdy znajdujesz się poza obszarami miejskimi, raz w tygodniu możesz wykonać darmową akcję Pracy – Polowanie, opartą na Percepcji lub Zwierzętach.
 
-*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Polowanie rozegraj przy stole, a test Percepcji albo Zwierząt rzuć z karty postaci.*
+*W Foundry: w ramce „Czas wolny (Okno)” na zakładce Postać kliknij „Praca” i wybierz Polowanie, a potem Percepcję albo Zwierzęta. Każdy sukces to 5 groszy, a przycisk na karcie w czacie dodaje je do sakiewki. Polowanie nie zwiększa licznika akcji Okna. Czy to pierwsze Polowanie w tygodniu i czy postać jest poza miastem, system nie sprawdza.*
 
 ## Cecha – Trofeum Przewodnika
 

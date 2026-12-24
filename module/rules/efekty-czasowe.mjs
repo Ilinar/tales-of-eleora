@@ -7,7 +7,7 @@
  */
 import { efektOkrzyku } from "./magia.mjs";
 import { rozstrzygnijSpor } from "./starcie.mjs";
-import { CELOWANIE_BEZ_LICZBY } from "../config.mjs";
+import { CELOWANIE_BEZ_LICZBY, OKNO_BEZ_LICZBY } from "../config.mjs";
 
 /** Rodzaje receptur, których Zatrucie zmniejsza `statystyka: zatrucieMikstur` (Perfekcyjne Podanie, Medycyna Węża). */
 export const RODZAJE_ZATRUCIA_MIKSTUR = ["mikstura", "masc"];
@@ -174,7 +174,7 @@ export const BEZ_LICZBY = ["reakcja", "obrazenia", "zamiana", "darmowe", "zamian
 /** Czy ten efekt nie ma liczby: rodzaj z BEZ_LICZBY albo cel bez liczby (Wieczna Precyzja, Polowanie, Nocny Łowca, inkantacja bez Koncentracji). */
 export const bezLiczby = e => BEZ_LICZBY.includes(e.rodzaj) || (e.rodzaj === "celowanie" && CELOWANIE_BEZ_LICZBY.includes(e.cel))
   || (e.rodzaj === "ciemnosc" && e.cel === "bezKary") || (e.rodzaj === "inkantacja" && e.cel === "bezKoncentracji")
-  || (e.rodzaj === "kosztRozwoju" && e.cel === "darmowyPoziom");
+  || (e.rodzaj === "kosztRozwoju" && e.cel === "darmowyPoziom") || (e.rodzaj === "okno" && OKNO_BEZ_LICZBY.includes(e.cel));
 const efektRosnie = e => !!e.rosnie && !BEZ_LICZBY.includes(e.rodzaj);
 
 /** Czy coś w efekcie rośnie z wynikiem. */

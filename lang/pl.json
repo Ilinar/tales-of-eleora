@@ -594,6 +594,62 @@
       "krytyczna": "Krytyczna porażka: zwykle przepada czas tej próby. MG może też kazać zacząć test od nowa.",
       "odNowa": "Zacznij od nowa"
     },
+    "Praca": {
+      "opis": "Tydzień pracy zarobkowej: Praca Zarobkowa, Walki, Kradzież albo Alchemia. Zarobek dodasz do sakiewki przyciskiem na karcie w czacie.",
+      "dalej": "Dalej",
+      "rodzaj": {
+        "zarobkowa": "Praca Zarobkowa",
+        "polowanie": "Polowanie",
+        "walki": "Walki",
+        "kradziez": "Kradzież",
+        "alchemia": "Alchemia"
+      },
+      "opisRodzaju": {
+        "zarobkowa": "Wybierz umiejętność niebojową. Każdy sukces to 5 groszy, a z Rzemiosłem w tej umiejętności 10 groszy. MG może podpowiedzieć, jaka praca jest w okolicy.",
+        "polowanie": "Polowanie poza obszarami miejskimi, raz w tygodniu. Nie zużywa akcji Okna. Każdy sukces to 5 groszy.",
+        "walki": "Nielegalne walki albo turniej. Każdy sukces to 10 groszy, a każda kość bez sukcesu to 1 obrażenie Fizyczne.",
+        "kradziez": "Wybierz miejsce. Zdany test daje nagrodę za każdy sukces, a niezdany oznacza, że postać złapano i dostaje karę."
+      },
+      "umiejetnosc": "Umiejętność",
+      "miejsce": "Miejsce",
+      "miejsceOpcja": "{nazwa} (nagroda {nagroda} groszy, Trudność {trudnosc})",
+      "miejsca": {
+        "wies": "Przedmieścia albo wieś",
+        "miasteczko": "Miasteczko",
+        "miasto": "Miasto",
+        "dwor": "Bogata dzielnica albo dwór"
+      },
+      "wOdpoczynku": "W czasie Odpoczynku (Trochę boli, ale dam radę…)",
+      "wOdpoczynkuOpis": "Raz na Okno możesz pracować w czasie Odpoczynku. Praca nie zużywa wtedy akcji Okna, a test Pracy i test Odpoczynku mają karę 2 kości.",
+      "wOdpoczynkuWiersz": "Trochę boli, ale dam radę…",
+      "wOdpoczynkuLinia": "Praca w czasie Odpoczynku. W teście Odpoczynku zaznacz pozycję „Trochę boli, ale dam radę…” (−2 kości).",
+      "zPlotkowaniem": "Także Plotkowanie (Krąg Walki)",
+      "zPlotkowaniemOpis": "Po teście Pracy rzucisz test Plotkowania. Oba testy mają karę 2 kości, a Plotkowanie nie zużywa osobnej akcji Okna.",
+      "zPlotkowaniemWiersz": "Krąg Walki",
+      "zPlotkowaniemLinia": "Plotkowanie w ramach Pracy (Krąg Walki).",
+      "polowanieLinia": "Polowanie: darmowa akcja Pracy raz w tygodniu, poza obszarami miejskimi.",
+      "rzemiosloWiersz": "{nazwa}: zarobek ×2",
+      "rzemiosloBrak": "Rzemiosło: zarobek ×2",
+      "rzemiosloOpis": "Zaznacz, gdy postać ma Rzemiosło w tej pracy. Kości nie dodaje, podwaja zarobek.",
+      "rzemiosloLinia": "{nazwa}: zarobek ×2.",
+      "sukcesyAlchemii": "Bagienna Alchemia: darmowe sukcesy +{ile}.",
+      "tytul": "Praca: {rodzaj}",
+      "uwagaKradziezy": "Trudność z tabeli Kradzieży: {trudnosc}.",
+      "zarobek": "Zarobek: {sukcesy} × {zaSukces} groszy = {grosze} groszy.",
+      "obrazeniaWalk": "Obrażenia Fizyczne za kości bez sukcesu: {ile}.",
+      "kradziezUdana": "Kradzież udana: {sukcesy}, zarobek {grosze} groszy.",
+      "kradziezNieudana": "Kradzież nieudana, postać złapano (brakujące sukcesy: {brakuje}).",
+      "chlosta": "Kara: Chłosta, czyli utrata połowy maksymalnych punktów życia. Obrażenia Fizyczne: {ile}.",
+      "wiezienie": "Kara: Więzienie. Okna w więzieniu: {okien}.",
+      "reka": "Kara: Obcięcie Ręki. MG dodaje postaci Kalectwo „Utrata ręki”.",
+      "alchemia": "Możesz wykonać substancje o łącznym poziomie {poziom} (np. 4 substancje 1 poziomu, dwie 2 poziomu albo jedną 4 poziomu). Preparaty dopisz w panelu Alchemii.",
+      "arcyalchemia": "Arcyalchemia: każdy preparat to dwie sztuki.",
+      "dodaj": "Dodaj do sakiewki ({grosze} groszy)",
+      "dodano": "Dodano do sakiewki: {grosze} groszy",
+      "przyjmij": "Przyjmij obrażenia Fizyczne: {ile}",
+      "przyjmijOpis": "Obrażenia idą bez Pancerza i Odporności.",
+      "przyjeto": "Przyjęto obrażenia Fizyczne: {ile}"
+    },
     "Okno": {
       "tytul": "Czas wolny (Okno)",
       "opis": "Okno to przerwa między przygodami. W każdym tygodniu postać ma darmowy Odpoczynek i jedną akcję Okna (więcej, jeśli MG tak ustali w ustawieniach). Licznik tylko przypomina, niczego nie blokuje.",
@@ -608,7 +664,7 @@
       "noweOkno": "Nowe Okno",
       "noweOknoOpis": "Jak nowy tydzień, a do tego czyści listę akcji w tym Oknie.",
       "noweOknoCzat": "Nowe Okno: licznik akcji od zera, Odpoczynek znów darmowy, lista akcji wyczyszczona.",
-      "wskazowka": "Praca i Trening: rzuć zwykły test z karty postaci i zwiększ licznik akcji o 1.",
+      "wskazowka": "Trening: rzuć zwykły test z karty postaci i zwiększ licznik akcji o 1.",
       "akcje": { "relacje": "Relacje", "poszukiwania": "Poszukiwania", "opieka": "Opieka Medyczna", "praca": "Praca", "trening": "Trening" },
       "licz": "Licz jako akcję Okna",
       "liczOpis": "Odznacz, gdy MG pozwolił na tę akcję poza limitem albo gdy pozwala na nią cecha (np. „A co u ciebie?”).",
@@ -1455,10 +1511,19 @@
         "ciemnosc": "Kara za Ciemność",
         "komenda": "Komenda Zwierzęcego Towarzysza",
         "ulga": "Inny koszt działania",
-        "inkantacja": "Inkantacja zaklęć"
+        "inkantacja": "Inkantacja zaklęć",
+        "okno": "Akcja Okna"
       },
       "celInkantacji": {
         "bezKoncentracji": "Bez Koncentracji", "wzmocnienie": "Darmowe Wzmocnienia", "poziom": "Niższy poziom zaklęcia"
+      },
+      "celOkna": {
+        "kradziezBojowa": "Kradzież umiejętnością bojową albo Alchemią",
+        "polowanie": "Polowanie (darmowa Praca raz w tygodniu)",
+        "pracaWOdpoczynku": "Praca w czasie Odpoczynku",
+        "plotkowanieWPracy": "Plotkowanie w ramach Pracy",
+        "sukcesAlchemii": "Darmowe sukcesy w Alchemii",
+        "arcyalchemia": "Dwie sztuki każdego preparatu"
       },
       "zawezenie": {
         "kazdaForma": "Każda forma magii", "kazdaGrupa": "Każda grupa", "kazdyRodzaj": "Każdy rodzaj zaklęcia",

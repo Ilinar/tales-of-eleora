@@ -40,7 +40,9 @@ się pod spodem.
    - okno zaklęcia: `module/walka/magia.mjs` (`wierszeZaklecia` z kontekstem zaklęcia: forma, nazwa, grupy, rodzaj);
      efekty magii zawężone do zaklęcia, `inkantacja` (bez Koncentracji, darmowe Wzmocnienia, niższy poziom) i obszar
      zaklęcia liczą czyste funkcje z `module/rules/magia-zdolnosci.mjs`;
-   - otrzymywane obrażenia: `module/rules/obrazenia.mjs` (`policzObrazenia`, pole `ochrona`).
+   - otrzymywane obrażenia: `module/rules/obrazenia.mjs` (`policzObrazenia`, pole `ochrona`);
+   - akcje Okna: `module/walka/okno.mjs` (`praca`) czyta efekty `okno` przez `maEfektOkna` i `sukcesyAlchemii`
+     z `module/rules/okno.mjs`.
 7. **Edycja w Foundry**: arkusz atutu (`module/apps/arkusz-przedmiotu.mjs`, `efektyDoEdycji`,
    szablon `templates/item/przedmiot.hbs`) pokazuje przy każdym rodzaju tylko pasujące pola. Arkusz archetypu,
    i typu ma je przy każdym poziomie. Arkusz plemienia efektów nie pokazuje: pochodzą tylko z plików w `content/`. Postać, która dostała

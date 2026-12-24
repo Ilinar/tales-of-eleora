@@ -4,9 +4,14 @@
  * sukcesy rozdziela opiekun przyciskami na karcie czatu: czat/karty.mjs → opiekaZKarty). Każda akcja zwiększa licznik
  * akcji Okna w tygodniu i trafia na listę akcji w tym Oknie, chyba że gracz odznaczy „Licz jako akcję Okna” (MG pozwolił
  * na wyjątek, Plotkowanie z „A co u ciebie?”). Licznik śledzi, nie blokuje: akcja ponad limit tylko ostrzega.
+ * Praca: Praca Zarobkowa, Walki, Kradzież i Alchemia (liczenie w rules/okno.mjs); zarobek trafia do sakiewki, a obrażenia
+ * na postać przyciskami na karcie czatu (czat/karty.mjs → sakiewkaZKarty, obrazeniaPracyZKarty).
  */
-import { SYSTEM_ID, UMIEJETNOSCI, ATRYBUTY } from "../config.mjs";
-import { POSZUKIWANIA, poAkcjiOkna, celeOkna, nowyTydzien, noweOkno } from "../rules/okno.mjs";
+import { SYSTEM_ID, UMIEJETNOSCI, ATRYBUTY, MIEJSCA_KRADZIEZY } from "../config.mjs";
+import {
+  POSZUKIWANIA, poAkcjiOkna, celeOkna, nowyTydzien, noweOkno, rodzajePracy, umiejetnosciPracy, rzemiosloDla, maEfektOkna,
+  narzedziaAlchemii, sukcesyAlchemii
+} from "../rules/okno.mjs";
 import { przeprowadzTest, wierszeTestu } from "./testy.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 
@@ -65,8 +70,13 @@ export async function poszukiwania(aktor) {
   const d = await oknoAkcji({ tytul: L("EL.Okno.akcje.poszukiwania"), opis: L("EL.Okno.poszukiwaniaOpis"), ok: L("EL.Okno.dalej"), ikona: "fa-solid fa-magnifying-glass",
     pola: `<label>${esc(L("EL.Okno.rodzaj"))} <select name="rodzaj">${opcje}</select></label>` });
   if (!d) return null;
-  const rodzaj = d.rodzaj in POSZUKIWANIA ? d.rodzaj : "szukanie";
-  const liczy = !!d.liczy;
+  return testPoszukiwan(aktor, d.rodzaj in POSZUKIWANIA ? d.rodzaj : "szukanie", { liczy: !!d.liczy });
+}
+
+/**
+ * Test Poszukiwań. Krąg Walki wywołuje Plotkowanie w ramach Pracy: `liczy: false`, `wiersze` z karą i `linie` z opisem.
+ */
+async function testPoszukiwan(aktor, rodzaj, { liczy = true, wiersze = [], linie: dopisek = [] } = {}) {
   const umiejetnosc = POSZUKIWANIA[rodzaj];
   const atrybut = UMIEJETNOSCI[umiejetnosc].atrybut;
   const cele = celeOkna(aktor.system.okno, "poszukiwania", { plotkowanie: rodzaj === "plotkowanie" });
@@ -74,12 +84,113 @@ export async function poszukiwania(aktor) {
   const wynik = await przeprowadzTest(aktor, {
     tytul: F("EL.Okno.poszukiwaniaTytul", { rodzaj: L(`EL.Okno.poszukiwania.${rodzaj}`) }),
     podtytul: `${L(UMIEJETNOSCI[umiejetnosc].etykieta)} · ${L(ATRYBUTY[atrybut].etykieta)}`,
-    wiersze: wierszeTestu(aktor, { atrybut, umiejetnosc, cele }),
+    wiersze: [...wierszeTestu(aktor, { atrybut, umiejetnosc, cele }), ...wiersze],
     uwaga: L(`EL.Okno.poszukiwaniaTrudnosc.${rodzaj}`),
     spor: null, umiejetnosc, doliczCiagly: true,
-    dodatki: { test: { atrybut, umiejetnosc }, okno: { linie } }
+    dodatki: { test: { atrybut, umiejetnosc }, okno: { linie: [...dopisek, ...linie] } }
   });
   if (wynik) await aktor.update({ "system.okno": okno });
+  return wynik;
+}
+
+/** Kara 2 kości z cech plemion (Trochę boli, ale dam radę…, Krąg Walki): zaznaczona pozycja okna testu. */
+const KARA_CECHY = -2;
+const wierszKary = etykieta => ({ etykieta, wartosc: KARA_CECHY, aktywne: true });
+
+/** Okno wyboru bez „Licz jako akcję Okna” (drugi krok Pracy). */
+async function oknoWyboru({ tytul, opis, pola, ok, ikona }) {
+  return foundry.applications.api.DialogV2.prompt({
+    window: { title: tytul },
+    classes: ["eleora", "eleora-okno-testu"],
+    position: { width: 420 },
+    content: `<div class="eleora-test eleora-okno-czasu">${opis ? `<p class="uwaga">${esc(opis)}</p>` : ""}<div class="pola">${pola}</div></div>`,
+    rejectClose: false,
+    ok: { label: ok, icon: ikona, callback: (ev, przycisk) => new foundry.applications.ux.FormDataExtended(przycisk.form).object }
+  });
+}
+
+const opcjeListy = (klucze, etykieta) => klucze.map(k => `<option value="${k}">${esc(etykieta(k))}</option>`).join("");
+
+/**
+ * Praca: wybór rodzaju (Praca Zarobkowa, Polowanie z cechą Luborian, Walki, Kradzież, Alchemia), potem umiejętności
+ * i miejsca Kradzieży, a na końcu zwykłe okno testu. Karta w czacie liczy zarobek, obrażenia albo karę i ma przyciski
+ * „Dodaj do sakiewki” i „Przyjmij obrażenia” (czat/karty.mjs). Polowanie i Praca w czasie Odpoczynku (Trochę boli,
+ * ale dam radę…) nie zużywają akcji Okna. Krąg Walki dorzuca po teście Pracy test Plotkowania, oba z karą 2 kości.
+ */
+export async function praca(aktor) {
+  const efekty = aktor.system.atuty ?? [];
+  const rodzaje = rodzajePracy(efekty);
+  const wOdpoczynku = maEfektOkna(efekty, "pracaWOdpoczynku");
+  const zPlotkowaniem = maEfektOkna(efekty, "plotkowanieWPracy");
+  const pola = [`<label>${esc(L("EL.Okno.rodzaj"))} <select name="rodzaj">${opcjeListy(rodzaje, k => L(`EL.Praca.rodzaj.${k}`))}</select></label>`,
+    wOdpoczynku && `<label data-tooltip="${esc(L("EL.Praca.wOdpoczynkuOpis"))}">${esc(L("EL.Praca.wOdpoczynku"))} <input type="checkbox" name="wOdpoczynku"></label>`,
+    zPlotkowaniem && `<label data-tooltip="${esc(L("EL.Praca.zPlotkowaniemOpis"))}">${esc(L("EL.Praca.zPlotkowaniem"))} <input type="checkbox" name="zPlotkowaniem"></label>`
+  ].filter(Boolean).join("");
+  const d = await oknoAkcji({ tytul: L("EL.Okno.akcje.praca"), opis: L("EL.Praca.opis"), pola, ok: L("EL.Praca.dalej"), ikona: "fa-solid fa-hammer" });
+  if (!d) return null;
+  const rodzaj = rodzaje.includes(d.rodzaj) ? d.rodzaj : "zarobkowa";
+  const odpoczynek = wOdpoczynku && !!d.wOdpoczynku;
+  const plotkowanie = zPlotkowaniem && !!d.zPlotkowaniem;
+
+  // Drugi krok: umiejętność (gdy jest wybór) i miejsce Kradzieży.
+  const umiejetnosci = umiejetnosciPracy(rodzaj, efekty);
+  let umiejetnosc = umiejetnosci[0];
+  let miejsce = null;
+  if (umiejetnosci.length > 1 || rodzaj === "kradziez") {
+    const krok = [
+      umiejetnosci.length > 1 && `<label>${esc(L("EL.Praca.umiejetnosc"))} <select name="umiejetnosc">${opcjeListy(umiejetnosci, k => L(UMIEJETNOSCI[k].etykieta))}</select></label>`,
+      rodzaj === "kradziez" && `<label>${esc(L("EL.Praca.miejsce"))} <select name="miejsce">${opcjeListy(Object.keys(MIEJSCA_KRADZIEZY),
+        k => F("EL.Praca.miejsceOpcja", { nazwa: L(`EL.Praca.miejsca.${k}`), nagroda: MIEJSCA_KRADZIEZY[k].nagroda, trudnosc: MIEJSCA_KRADZIEZY[k].trudnosc }))}</select></label>`
+    ].filter(Boolean).join("");
+    const w = await oknoWyboru({ tytul: L(`EL.Praca.rodzaj.${rodzaj}`), opis: L(`EL.Praca.opisRodzaju.${rodzaj}`), pola: krok, ok: L("EL.Praca.dalej"), ikona: "fa-solid fa-hammer" });
+    if (!w) return null;
+    if (umiejetnosci.includes(w.umiejetnosc)) umiejetnosc = w.umiejetnosc;
+    if (rodzaj === "kradziez") miejsce = w.miejsce in MIEJSCA_KRADZIEZY ? w.miejsce : "wies";
+  }
+
+  // Polowanie jest darmowe (raz w tygodniu), a Praca w czasie Odpoczynku nie zużywa akcji Okna.
+  const liczy = !!d.liczy && rodzaj !== "polowanie" && !odpoczynek;
+  const { okno, linie } = poAkcji(aktor, "praca", liczy);
+  const atrybut = UMIEJETNOSCI[umiejetnosc].atrybut;
+  let wiersze = wierszeTestu(aktor, { atrybut, umiejetnosc, cele: celeOkna(aktor.system.okno, "praca") });
+  const dopisek = [];
+  if (rodzaj === "polowanie") dopisek.push(L("EL.Praca.polowanieLinia"));
+  if (odpoczynek) { wiersze.push(wierszKary(L("EL.Praca.wOdpoczynkuWiersz"))); dopisek.push(L("EL.Praca.wOdpoczynkuLinia")); }
+  if (plotkowanie) wiersze.push(wierszKary(L("EL.Praca.zPlotkowaniemWiersz")));
+  // Rzemiosło z tą umiejętnością: pozycja bez kości, zaznaczona; zarobek razy dwa (Praca Zarobkowa i Polowanie).
+  const rzemioslo = ["zarobkowa", "polowanie"].includes(rodzaj) ? rzemiosloDla(umiejetnosc, aktor.items) : "";
+  if (["zarobkowa", "polowanie"].includes(rodzaj)) {
+    wiersze.push({ etykieta: rzemioslo ? F("EL.Praca.rzemiosloWiersz", { nazwa: rzemioslo }) : L("EL.Praca.rzemiosloBrak"),
+      wartosc: 0, bezLiczby: true, aktywne: !!rzemioslo, rzemioslo: true, opis: L("EL.Praca.rzemiosloOpis") });
+  }
+  // Alchemia: Zestaw i Pracownia (także ze schowka), darmowe sukcesy z Bagiennej Alchemii, przypomnienie o Arcyalchemii.
+  let auto = 0;
+  if (rodzaj === "alchemia") {
+    const n = narzedziaAlchemii(aktor.items.map(i => i.name), wiersze);
+    wiersze = [...n.wiersze, ...n.nowe];
+    auto = sukcesyAlchemii(efekty);
+    if (auto) dopisek.push(F("EL.Praca.sukcesyAlchemii", { ile: auto }));
+  }
+  const m = miejsce ? MIEJSCA_KRADZIEZY[miejsce] : null;
+  const naKarte = {
+    rodzaj, ...(miejsce ? { miejsce, zdrowieMax: aktor.system.zdrowie?.max ?? 0 } : {}),
+    ...(rodzaj === "alchemia" && maEfektOkna(efekty, "arcyalchemia") ? { arcyalchemia: true } : {}),
+    rzemioslo: "", dodano: 0, przyjete: 0
+  };
+  const wynik = await przeprowadzTest(aktor, {
+    tytul: F("EL.Praca.tytul", { rodzaj: L(`EL.Praca.rodzaj.${rodzaj}`) }),
+    podtytul: `${L(UMIEJETNOSCI[umiejetnosc].etykieta)} · ${L(ATRYBUTY[atrybut].etykieta)}`,
+    wiersze, spor: null, umiejetnosc,
+    trudnosc: rodzaj === "kradziez", domyslnaTrudnosc: m?.trudnosc ?? 0,
+    uwaga: m ? F("EL.Praca.uwagaKradziezy", { trudnosc: m.trudnosc }) : "",
+    przedRzutem: wybor => { naKarte.rzemioslo = wybor.wiersze.some(w => w.rzemioslo && w.aktywne) ? rzemioslo || L("EL.Praca.rzemiosloBrak") : ""; },
+    dodatki: { test: { atrybut, umiejetnosc }, praca: naKarte, ...(auto ? { auto } : {}), okno: { linie: [...dopisek, ...linie] } }
+  });
+  if (!wynik) return wynik;
+  await aktor.update({ "system.okno": okno });
+  // Krąg Walki: Plotkowanie w ramach tej Pracy, z karą 2 kości, bez osobnej akcji Okna.
+  if (plotkowanie) await testPoszukiwan(aktor, "plotkowanie", { liczy: false, wiersze: [wierszKary(L("EL.Praca.zPlotkowaniemWiersz"))],
+    linie: [L("EL.Praca.zPlotkowaniemLinia")] });
   return wynik;
 }
 

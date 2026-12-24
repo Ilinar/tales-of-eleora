@@ -20,6 +20,9 @@ efekty:
     naPoziom: intelekt
     zawsze: false
     odPoziomu: 4
+  # Poziom 10 – Arcyalchemia: karta Alchemii w Oknie przypomina, że każdy preparat to dwie sztuki.
+  - okno: arcyalchemia
+    odPoziomu: 10
   # Poziom 7 – Wycofanie: przycisk darmowego ruchu o 2 metry po Preparacie.
   - darmowe: inne
     opis: Po użyciu Preparatu Alchemicznego ruch o 2 metry, bez Ataków Okazyjnych.
@@ -29,7 +32,7 @@ efekty:
 
 Każdego dnia możesz z resztek przygotować jedną znaną sobie recepturę Pierwszego Poziomu – powstały w ten sposób przedmiot alchemiczny musi zostać użyty tego samego dnia. (Ta zdolność działa tylko w trakcie aktywnej gry – jeśli gracze mają przerwę między sesjami, postać może użyć jednej receptury raz na tydzień.)
 
-*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Raz dziennie zwiększ o 1 pole Ilość przy jednej znanej recepturze 1 poziomu w panelu Alchemii (zakładka Bitwa) i zużyj tę sztukę tego samego dnia. Terminu system nie pilnuje.*
+*W Foundry: raz dziennie zwiększ o 1 pole Ilość przy jednej znanej recepturze 1 poziomu w panelu Alchemii (zakładka Bitwa) i zużyj tę sztukę tego samego dnia. Terminu system nie pilnuje.*
 
 ## Poziom 2 – Zawsze pod ręką
 
@@ -83,4 +86,4 @@ Twoja Receptura Testowa może być Czwartego Poziomu.
 
 Zawsze gdy przygotowujesz preparat alchemiczny, zamiast jednej sztuki tworzysz dwie.
 
-*W Foundry: gdy przygotujesz preparat, zwiększ jego Ilość w panelu Alchemii (zakładka Bitwa) o 2 zamiast o 1.*
+*W Foundry: gdy przygotujesz preparat, zwiększ jego Ilość w panelu Alchemii (zakładka Bitwa) o 2 zamiast o 1. Karta Alchemii z okna „Praca” też o tym przypomina.*

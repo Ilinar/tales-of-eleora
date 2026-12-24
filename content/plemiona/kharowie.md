@@ -18,6 +18,8 @@ premie:
     wartosc: 2
 ekwipunek: ["Czekota"]
 efekty:
+  # Tołhaj: Kradzież w Oknie testem Broni Ciężkiej, Broni Lekkiej, Walki Wręcz albo Alchemii (okno Pracy).
+  - okno: kradziezBojowa
   # Napad: pierwszy Ruch w walce bez Akcji (sam, przy przycisku „Ruch” na liście akcji).
   - ulga: akcja
     nazwa: Ruch
@@ -60,7 +62,7 @@ Zaczynasz grę z umiejętnościami Zastraszanie i Blef na 1 poziomie. Otrzymujes
 
 Aby stać się dorosłym, Khar musi pójść na tołhaj – a więc sprawdzić się w boju, a przede wszystkim w czasie wszelkiego rodzaju napadów i zasadzek. Możesz używać umiejętności bojowej (Broń ciężka, Broń lekka, Walka wręcz lub Alchemia), aby wykonać okno Kradzieży.
 
-*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Okno Kradzieży rozegraj przy stole, a test wybranej umiejętności bojowej rzuć z karty postaci.*
+*W Foundry: w ramce „Czas wolny (Okno)” na zakładce Postać kliknij „Praca” i wybierz Kradzież. W następnym oknie, obok miejsca kradzieży, wybierz umiejętność: Kradzież, Broń Ciężką, Broń Lekką, Walkę Wręcz albo Alchemię.*
 
 ## Cecha – Napad
 

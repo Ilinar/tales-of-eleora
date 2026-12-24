@@ -57,6 +57,8 @@ function opisEfektu(e) {
     case "ciemnosc": return e.cel === "bezKary" ? cel : `${cel} ${Math.abs(e.wartosc)}`;
     // Inkantacja: „Bez Koncentracji”, „Darmowe Wzmocnienia 2”, „Niższy poziom zaklęcia 1”.
     case "inkantacja": return e.cel === "bezKoncentracji" ? cel : `${cel} ${Math.abs(e.wartosc)}${razy}`;
+    // Akcje Okna: „Okno: Polowanie”, „Okno: Darmowe sukcesy w Alchemii 1”.
+    case "okno": return `${L("EL.Atut.rodzaj.okno")}: ${cel}${e.cel === "sukcesAlchemii" ? ` ${Math.abs(e.wartosc)}` : ""}`;
     default: return `${L(`EL.Atut.rodzaj.${e.rodzaj}`)}: ${cel} ${ile}`;
   }
 }

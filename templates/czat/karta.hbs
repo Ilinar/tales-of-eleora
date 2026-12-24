@@ -255,4 +255,16 @@
   {{/each}}
   {{#unless opieka.cele.length}}<p class="okno-czasu">{{localize "EL.Okno.opiekaBezPacjentow"}}</p>{{/unless}}
   {{/if}}
+
+  {{#if praca}}
+  {{#each praca.linie}}<p class="okno-czasu">{{this}}</p>{{/each}}
+  {{#if (or (or praca.dodano praca.grosze) (or praca.przyjete praca.obrazenia))}}
+  <div class="przyciski stopka" data-wlasciciel="{{karta.aktor}}">
+    {{#if praca.dodano}}<span class="zastosowano" data-cofnij="sakiewka">{{localize "EL.Praca.dodano" grosze=praca.dodano}}</span>
+    {{else if praca.grosze}}<button type="button" data-akcja="sakiewka">{{localize "EL.Praca.dodaj" grosze=praca.grosze}}</button>{{/if}}
+    {{#if praca.przyjete}}<span class="zastosowano" data-cofnij="obrazeniaPracy">{{localize "EL.Praca.przyjeto" ile=praca.przyjete}}</span>
+    {{else if praca.obrazenia}}<button type="button" data-akcja="obrazeniaPracy" data-tooltip="EL.Praca.przyjmijOpis">{{localize "EL.Praca.przyjmij" ile=praca.obrazenia}}</button>{{/if}}
+  </div>
+  {{/if}}
+  {{/if}}
 </div>

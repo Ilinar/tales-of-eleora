@@ -19,7 +19,7 @@ import { poTrafieniu } from "../walka/pamiec.mjs";
 import { obrazeniaNaLinii, obrazeniaAtakuNaWylot } from "../rules/linia.mjs";
 import { leczenieOdpoczynku, skutekOdpoczynku } from "../rules/odpoczynek.mjs";
 import { zmeczenieKarty, zmeczenieZTempa } from "../rules/podroz.mjs";
-import { rozdzielLeczenie } from "../rules/okno.mjs";
+import { rozdzielLeczenie, zarobekPracy, walki, kradziez, dodajDoSakiewki } from "../rules/okno.mjs";
 import { doliczPoZmianie, stanKartyCiaglego } from "../rules/ciagly.mjs";
 import { wynikiWobecCelu } from "../rules/celowanie.mjs";
 import { opisKoncaStanu, silaPostaci } from "./koniec-stanu.mjs";
@@ -199,6 +199,44 @@ function kontekstPodrozy(podroz, ocena) {
   };
 }
 
+/**
+ * Praca w Oknie (rules/okno.mjs): napisy z zarobkiem, obrażeniami albo karą oraz kwoty przycisków. Liczy się z sukcesów
+ * w chwili wyświetlenia, więc Kość Heroizmu wydana po rzucie zwiększa zarobek (obrażeń z Walk nie zmniejsza).
+ * @returns {{linie: string[], grosze: number, obrazenia: number, dodano: number, przyjete: number}}
+ */
+export function kontekstPracy(karta, ocena = ocenKarte(karta)) {
+  const p = karta.praca;
+  const F = (k, d) => game.i18n.format(k, d), L = k => game.i18n.localize(k);
+  const sukcesy = Math.max(0, ocena.sukcesy);
+  const linie = [];
+  let grosze = 0, obrazenia = 0;
+  const ileSukcesow = s => `${s} ${slowoSukces(s)}`;
+  const zarobek = z => F("EL.Praca.zarobek", { sukcesy: ileSukcesow(z.sukcesy), zaSukces: z.zaSukces, grosze: z.grosze });
+  if (p.rodzaj === "zarobkowa" || p.rodzaj === "polowanie") {
+    const z = zarobekPracy(sukcesy, !!p.rzemioslo);
+    if (p.rzemioslo) linie.push(F("EL.Praca.rzemiosloLinia", { nazwa: p.rzemioslo }));
+    linie.push(zarobek(z));
+    grosze = z.grosze;
+  } else if (p.rodzaj === "walki") {
+    const w = walki(karta.wyniki, karta.prog ?? 4, sukcesy);
+    linie.push(zarobek(w), F("EL.Praca.obrazeniaWalk", { ile: w.obrazenia }));
+    grosze = w.grosze; obrazenia = w.obrazenia;
+  } else if (p.rodzaj === "kradziez") {
+    const k = kradziez(p.miejsce, sukcesy, { trudnosc: karta.trudnosc > 0 ? karta.trudnosc : undefined, zdrowieMax: p.zdrowieMax });
+    if (k.udana) { linie.push(F("EL.Praca.kradziezUdana", { sukcesy: ileSukcesow(sukcesy), grosze: k.grosze })); grosze = k.grosze; }
+    else {
+      linie.push(F("EL.Praca.kradziezNieudana", { brakuje: k.brakuje }));
+      if (k.kara === "chlosta") { linie.push(F("EL.Praca.chlosta", { ile: k.obrazenia })); obrazenia = k.obrazenia; }
+      else if (k.kara === "wiezienie") linie.push(F("EL.Praca.wiezienie", { okien: k.okien }));
+      else linie.push(L("EL.Praca.reka"));
+    }
+  } else if (p.rodzaj === "alchemia") {
+    linie.push(F("EL.Praca.alchemia", { poziom: sukcesy }));
+    if (p.arcyalchemia) linie.push(L("EL.Praca.arcyalchemia"));
+  }
+  return { linie, grosze, obrazenia, dodano: Number(p.dodano) || 0, przyjete: Number(p.przyjete) || 0 };
+}
+
 /** Opieka Medyczna: pula, ile zostało i pacjenci z kluczami wyleczonych punktów (każdy napis cofa jeden punkt). */
 function kontekstOpieki(opieka, ocena) {
   const cele = (opieka.cele ?? []).map((c, i) => ({ i, nazwa: c.nazwa, klucze: c.klucze ?? [] }));
@@ -228,6 +266,8 @@ function kontekst(karta) {
     ...(karta.podroz ? { podroz: kontekstPodrozy(karta.podroz, ocena) } : {}),
     // Opieka Medyczna: sukcesy testu Medycyny do rozdzielenia między pacjentów (rules/okno.mjs → rozdzielLeczenie).
     ...(karta.opieka ? { opieka: kontekstOpieki(karta.opieka, ocena) } : {}),
+    // Praca w Oknie: zarobek, obrażenia z Walk, kara za Kradzież, poziomy substancji z Alchemii (rules/okno.mjs).
+    ...(karta.praca ? { praca: kontekstPracy(karta, ocena) } : {}),
     // Próba testu ciągłego: dopisane sukcesy, suma i cel (rules/ciagly.mjs → stanKartyCiaglego).
     ...(karta.ciagly ? { ciagly: { ...karta.ciagly, ...stanKartyCiaglego(karta.ciagly), krytyczna: ocena.krytycznaPorazka } } : {})
   };
@@ -391,7 +431,6 @@ const OPERACJE = {
   zmeczeniePrzyjete(karta, { ile = 0, cofnij = false } = {}) {
     karta.zmeczeniePrzyjete = cofnij ? 0 : Math.max(0, Number(ile) || 0);
   },
-  /** Opieka Medyczna: punkt wyleczony u pacjenta `cel` (`klucz`: numer kliknięcia; `cofnij`: napis znika, punkt wraca do puli). */
   /** Test ciągły: próba cofnięta prawym klikiem (nic nie dopisuje) albo przywrócona z `doliczone` liczonym od nowa. */
   ciaglyCofniety(karta, { cofnij = true, doliczone = 0 } = {}) {
     if (!karta.ciagly) return;
@@ -402,6 +441,12 @@ const OPERACJE = {
   ciaglyOdNowa(karta) {
     if (karta.ciagly) karta.ciagly.odNowa = true;
   },
+  /** Praca w Oknie: grosze dodane do sakiewki (`pole: "dodano"`) albo przyjęte obrażenia (`pole: "przyjete"`); `cofnij`: przycisk wraca. */
+  praca(karta, { pole, ile = 0, cofnij = false } = {}) {
+    if (!karta.praca || !["dodano", "przyjete"].includes(pole)) return;
+    karta.praca[pole] = cofnij ? 0 : Math.max(0, Number(ile) || 0);
+  },
+  /** Opieka Medyczna: punkt wyleczony u pacjenta `cel` (`klucz`: numer kliknięcia; `cofnij`: napis znika, punkt wraca do puli). */
   opieka(karta, { cel, klucz, cofnij = false }) {
     const c = karta.opieka?.cele?.[cel];
     if (!c) return;
@@ -619,6 +664,45 @@ async function zmeczenieZKarty({ wiadomosc }, nadawca) {
 }
 
 /**
+ * Praca w Oknie: przycisk „Dodaj do sakiewki”. Kwota liczy się przy kliknięciu (Heroizm po rzucie się liczy); grosze
+ * ponad 100 zamieniają się w Gryfy (rules/okno.mjs → dodajDoSakiewki). Prawy klik na napisie cofa zmianę sakiewki.
+ */
+async function sakiewkaZKarty({ wiadomosc }, nadawca) {
+  const message = game.messages.get(wiadomosc);
+  const karta = message && kartaZWiadomosci(message);
+  if (!karta?.praca || karta.praca.dodano) return;
+  if (!autorWiarygodny(message, karta.aktor)) return;
+  const aktor = await fromUuid(karta.aktor);
+  if (!aktor?.system?.sakiewka || !uprawniony(nadawca, karta.aktor) || !wiadomoscDoZapisu(message)) return;
+  const { grosze } = kontekstPracy(karta);
+  if (!grosze) return;
+  await zmienKarte(message, { typ: "praca", pole: "dodano", ile: grosze });
+  const { zmiany } = await aktor.zapiszZmiany(() => aktor.update({ "system.sakiewka": dodajDoSakiewki(aktor.system.sakiewka, grosze) }));
+  await zapiszZastosowanie(message, { klucz: "sakiewka", rodzaj: "sakiewka", kto: nadawca, aktor, zmiany,
+    opis: game.i18n.format("EL.Praca.dodano", { grosze }) });
+}
+
+/**
+ * Praca w Oknie: przycisk „Przyjmij N obrażeń Fizycznych” (Walki, Chłosta za nieudaną Kradzież). Obrażenia idą bez
+ * Pancerza i Odporności.
+ */
+async function obrazeniaPracyZKarty({ wiadomosc }, nadawca) {
+  const message = game.messages.get(wiadomosc);
+  const karta = message && kartaZWiadomosci(message);
+  if (!karta?.praca || karta.praca.przyjete) return;
+  if (!autorWiarygodny(message, karta.aktor)) return;
+  const aktor = await fromUuid(karta.aktor);
+  if (!aktor?.system?.zdrowie || !uprawniony(nadawca, karta.aktor) || !wiadomoscDoZapisu(message)) return;
+  const { obrazenia } = kontekstPracy(karta);
+  if (!obrazenia) return;
+  await zmienKarte(message, { typ: "praca", pole: "przyjete", ile: obrazenia });
+  const zmiany = await aktor.zadajObrazenia([policzObrazenia({ typ: "fizyczne", bazowe: obrazenia, nieuniknione: true })],
+    { zrodlo: game.i18n.localize(`EL.Praca.rodzaj.${karta.praca.rodzaj}`) });
+  await zapiszZastosowanie(message, { klucz: "obrazeniaPracy", rodzaj: "obrazeniaPracy", kto: nadawca, aktor, zmiany,
+    opis: game.i18n.format("EL.Praca.przyjeto", { ile: obrazenia }) });
+}
+
+/**
  * Opieka Medyczna: przycisk „Wylecz 1” przy pacjencie leczy mu 1 obrażenie Fizyczne. Pula to sukcesy testu Medycyny
  * w chwili kliknięcia (Heroizm po rzucie się liczy); rozdziela ją opiekun (właściciel karty albo MG). Każde kliknięcie
  * ma własny napis, a prawy klik na nim cofa ten punkt. Że pacjent odpoczywa, system nie sprawdza.
@@ -705,6 +789,8 @@ export function zarejestrujKarty() {
   zarejestrujWKolejce("wylecz", wyleczZKarty);
   zarejestrujWKolejce("zmeczeniePodrozy", zmeczenieZKarty);
   zarejestrujWKolejce("opieka", opiekaZKarty);
+  zarejestrujWKolejce("sakiewka", sakiewkaZKarty);
+  zarejestrujWKolejce("obrazeniaPracy", obrazeniaPracyZKarty);
   // Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk karty wraca do użycia.
   zarejestrujRodzajCofania("atak", async (message, { dane }) => {
     zajete.delete(kluczZajecia(message, dane.cel, dane.klucz));
@@ -716,6 +802,8 @@ export function zarejestrujKarty() {
   zarejestrujRodzajCofania("wylecz", message => zmienKarte(message, { typ: "wyleczono", cofnij: true }));
   zarejestrujRodzajCofania("zmeczeniePodrozy", message => zmienKarte(message, { typ: "zmeczeniePrzyjete", cofnij: true }));
   zarejestrujRodzajCofania("opieka", (message, { dane }) => zmienKarte(message, { typ: "opieka", cel: dane.cel, klucz: dane.klucz, cofnij: true }));
+  zarejestrujRodzajCofania("sakiewka", message => zmienKarte(message, { typ: "praca", pole: "dodano", cofnij: true }));
+  zarejestrujRodzajCofania("obrazeniaPracy", message => zmienKarte(message, { typ: "praca", pole: "przyjete", cofnij: true }));
 }
 
 /**
@@ -859,6 +947,8 @@ async function obsluzAkcje(message, d, ev) {
     }
     case "opieka": return wykonajUMG("opieka", { wiadomosc: message.id, cel: Number(d.cel) });
     case "ciaglyOdNowa": return ciaglyOdNowa(message);
+    case "sakiewka": return karta.praca?.dodano ? undefined : wykonajUMG("sakiewka", { wiadomosc: message.id });
+    case "obrazeniaPracy": return karta.praca?.przyjete ? undefined : wykonajUMG("obrazeniaPracy", { wiadomosc: message.id });
     case "kontra": return wykonajUMG("kontra", { wiadomosc: message.id, cel: Number(d.cel) });
     case "przekieruj": {
       const { przekierujAtak } = await import("../walka/atak.mjs");

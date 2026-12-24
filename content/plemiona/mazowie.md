@@ -22,6 +22,9 @@ premie:
 # Bagienna Alchemia: znajomość wszystkich receptur 1 poziomu.
 recepturyPoziom: 1
 efekty:
+  # Bagienna Alchemia: 1 darmowy sukces w Alchemii w Oknie (okno Pracy).
+  - okno: sukcesAlchemii
+    wartosc: 1
   # Odruch: pierwsza Interakcja w walce bez Akcji (sama, przy przycisku „Interakcja” na liście akcji).
   - ulga: akcja
     nazwa: Interakcja
@@ -64,7 +67,7 @@ Znani z opryskliwości Mazowie już od dziecka ćwiczą język we wzajemnych doc
 
 Wieki pracy z ziołami i trującymi stworzeniami zamieszkującymi bagna Mazaru sprawiły, że Mazowie doskonale znają się na warzeniu wszelkiego rodzaju mikstur i trucizn. Zaczynasz grę ze znajomością wszystkich receptur 1 poziomu. Zawsze gdy wykonujesz okno Alchemii, otrzymujesz 1 darmowy sukces.
 
-*W Foundry: wszystkie receptury 1 poziomu postać dostaje razem z plemieniem, bez gotowych sztuk. Okien czasu wolnego system jeszcze nie prowadzi: w oknie Alchemii dolicz sobie 1 sukces sam.*
+*W Foundry: wszystkie receptury 1 poziomu postać dostaje razem z plemieniem, bez gotowych sztuk. Gdy w oknie „Praca” (ramka „Czas wolny (Okno)” na zakładce Postać) wybierzesz Alchemię, test dostanie 1 darmowy sukces.*
 
 ## Cecha – Odruch
 
