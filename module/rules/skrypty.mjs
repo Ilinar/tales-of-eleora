@@ -91,6 +91,15 @@ export function wierszeWynikuAtaku(skrypty = [], zdolnosc = null, { sila = 0, ob
   // Rozpoznanie Gruntu: bez obrażeń broni (jak Pochodnia), Przebicia zadają obrażenia; trafienie daje też Celowanie +1.
   if (zdolnosc?.skrypt === "rozpoznanieGruntu") w.push({ etykieta: "EL.Atut.skrypty.rozpoznanieGruntuWiersz", wartosc: 0, atut: true,
     premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true, celowaniePoTrafieniu: true });
+  // Z Bara! (Zbir): atak jako Brudna Sztuczka – Odepchnięcie: bez obrażeń, Przebicia to metry Odepchnięcia. Zaznaczone
+  // od razu; odznaczone dają zwykłe obrażenia.
+  if (zdolnosc?.skrypt === "zBara") w.push({ etykieta: zdolnosc.nazwa || "EL.Atut.skrypty.zBara", wartosc: 0, atut: true, aktywne: true,
+    premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true, odrzucenie: true, brudnaSztuczkaZBara: true });
+  // Brudne Sztuczki atakiem (Zbir, poziom 3): w ataku bez broni pozycja do zaznaczenia; atak bez obrażeń, Przebicia to
+  // metry przy Odepchnięciu, a zapis „uzycie:brudne sztuczki” zaznacza Kombinację.
+  const brudna = bezBroni && zdolnosc?.skrypt !== "zBara" && skrypty.find(s => s.skrypt === "brudnaSztuczkaAtakiem");
+  if (brudna) w.push({ etykieta: "EL.Atut.skrypty.brudnaSztuczkaWiersz", wartosc: 0, atut: true, aktywne: false,
+    premiaBroni: -(Number(obrazeniaBroni) || 0), zerujBron: true, odrzucenie: true, brudnaSztuczka: true, zrodlo: brudna.zrodlo });
   return w;
 }
 

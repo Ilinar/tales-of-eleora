@@ -29,6 +29,8 @@ import { uzyjZdolnosciObszaru } from "./obszary-okrzyki.mjs";
 import { czyZdolnoscZObszarem, zdolnoscZObszarem, przedAtakiemZObszarem } from "./obszary-zdolnosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 import { zapiszGuslo, poWyzwoleniu, przedPowaleniem } from "./zdarzenia-magii.mjs";
+import { ostrzezenieWarunku, jakUnik, dobycie, wyborPostawySowy } from "./zdarzenia-akcji.mjs";
+import { zdarzenieReakcji } from "../rules/zdarzenia-akcji.mjs";
 
 let podstawowe = [];
 
@@ -148,6 +150,8 @@ const WLASNY_KOMUNIKAT = ["przygotowanie", "zaslona", "zaslonaPrzeciw", "celowan
  */
 export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null } = {}) {
   const item = z.itemId ? aktor.items.get(z.itemId) : null;
+  // Pozycja z warunkiem z pamięci walki (Płynny Ruch po Dobyciu): bez warunku tylko ostrzeżenie.
+  ostrzezenieWarunku(aktor, z);
   if (z.uzycie === "okrzyk") return item && rzutOkrzyku(aktor, item, { szybki });
   if (z.uzycie === "zaklecie") return item && rzutZaklecia(aktor, item, { szybki });
   // Okrzyk z pozycji (Wybrany Okrzyk, Drwina, ramka Zamęt): wybór Okrzyku i rzut z kosztem pozycji.
@@ -225,7 +229,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   // Gusła zapamiętane dla Echa (Lirnik, walka/zdarzenia-magii.mjs).
   const zapisz = async wynik => {
     if (wynik !== null && wynik !== false) {
-      await zapiszDzialanie(aktor, co, [zdarzenieUzycia(z.nazwa)]);
+      // Reakcja po nazwie (Sowia Strategia: dwie takie same reakcje w turze; Nadpobudliwość).
+      await zapiszDzialanie(aktor, co, [zdarzenieUzycia(z.nazwa), ...(rodzaj === "reakcja" ? [zdarzenieReakcji(z.nazwa)] : [])]);
       await zapiszGuslo(aktor, z);
     }
     return wynik;
@@ -300,7 +305,16 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     case "boom": return zapisz(await boom(aktor, z, rodzaj, { szybki }));
     case "unik": case "parowanie": return rzutObrony(aktor, z.wywolanie, { szybki });
     // Odskok płaci Reakcję po rzucie; ulgi (Czmychnięcie, Trofeum z Jelenia) to pozycje kosztu w oknie rzutu.
-    case "odskok": return testStatystyki(aktor, "odskok", { szybki, ulgi: co.filter(c => c.cel === "akcja") });
+    case "odskok": return testStatystyki(aktor, "odskok", { szybki, ulgi: co.filter(c => c.cel === "akcja"), uwaga: uwagaOdskoku(aktor) });
+    // Mignięcie: jakby Unik (zdarzenie „unik” w pamięci walki), bez rzutu i bez Reakcji.
+    case "jakUnik": return jakUnik(aktor, z, dopisek => kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek }));
+    // Dobycie: wybór broni i tarcz do ręki (Podwójne Dobycie: dwie rzeczy).
+    case "dobycie": {
+      const opis = await dobycie(aktor, z, { szybki });
+      if (opis === null) return null;
+      dopisekMagii = opis;
+      break;
+    }
     // Preparat w walce (Podpalona Broń, Tatuaż Mazari): wybór receptury i efekt na postaci.
     case "preparat": return item && zapisz(await uzyjPreparatu(aktor, item, { koszt: rodzaj, szybki }));
     case "wyzwolenie":
@@ -319,6 +333,12 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     }
   }
 
+  // Postawa Sowy: wybór typu akcji, który prowokuje Atak Okazyjny (pamięć walki, do twojej następnej tury).
+  if (item?.system?.skrypt === "postawaSowy" && !z.wywolanie) {
+    const typ = await wyborPostawySowy(aktor, z, { szybki });
+    if (!typ) return null;
+    dopisekMagii = game.i18n.format("EL.ZdarzeniaAkcji.postawaSowyDopisek", { typ });
+  }
   // Zdolność na postać obok (skrypt `celObok`, Obrona): ostrzeżenie, gdy wskazana postać nie stoi obok (śledzi, nie blokuje).
   // Powalenie (Granatowi Magowie): cele ostatniej Intencji wskazane same, ostrzeżenie przy innej Intencji.
   if (item?.system?.skrypt === "powalenieIntencji") przedPowaleniem(aktor);
@@ -359,6 +379,16 @@ async function akcjaZaReakcje(aktor, z, rodzaj, { ulga = "" } = {}) {
     }]);
   }
   return kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: game.i18n.format("EL.Wyczerpanie.dopisek", { nazwa: aktor.name, poziom: dane.stany[0].poziom }) });
+}
+
+/**
+ * Stado Hyżar: okno Odskoku w twojej turze przypomina, że atut pozwala na Odskok w dowolnym momencie tury (Ucieczka
+ * ze strony to Odskok, docs/DO-DECYZJI.md).
+ */
+function uwagaOdskoku(aktor) {
+  const s = (aktor.system.skrypty ?? []).find(x => x.skrypt === "stadoHyzar");
+  const walczacy = game.combat?.started ? game.combat.combatant : null;
+  return s && walczacy && aktor.jestWalczacym?.(walczacy) ? game.i18n.format("EL.ZdarzeniaAkcji.stadoHyzar", { zrodlo: s.zrodlo }) : "";
 }
 
 /** Atrybut testu w ataku testem atrybutu (Uścisk raka: test Siły). */

@@ -29,7 +29,7 @@ Pozycje, przy których rodzaj pracy nie jest pewny:
 ## Etapy i partie
 
 - [x] Etap 1.1: Inkantacje i zaklęcia (B)
-- [ ] Etap 1.2: akcje i reakcje, których system nie zapisuje (B)
+- [x] Etap 1.2: akcje i reakcje, których system nie zapisuje (B)
 - [ ] Etap 1.3: kto powalił i kto unieruchomił (B)
 - [ ] Etap 1.4: Tatuaże Mazari i trucizny (B)
 - [ ] Etap 1.5: jednorazowe znaczniki, powtórne „Nałóż” i Moc po zdarzeniu (B)
@@ -94,26 +94,25 @@ Zdarzenia (`module/rules/zdarzenia-magii.mjs`, zapis i karty w `module/walka/zda
 
 #### 1.2 Akcje i reakcje, których system nie zapisuje (B)
 
-- [ ] Alchemik/Cień, poziom 9 – Rozmycie (`content/archetypy/alchemik/cien.md`): dodać reakcję Gra Cieni do listy reakcji i zapisywać ją jako `przygotowanie`.
-- [ ] Wojownik/Gwardzista, poziom 2 – Mam cię! (`content/archetypy/wojownik/gwardzista.md`): przy Wojskowym Przygotowaniu sprawdzić, czy cel wszedł w zasięg broni (`wZasiegu` w `module/rules/polozenie.mjs`), i liczyć Ataki Okazyjne z tej broni w rundzie.
-- [ ] Łotr/Awanturnik, poziom 6 – Mocne uderzenia (`content/archetypy/lotr/awanturnik.md`): zapisać Reakcję Bojową z tej zdolności jako zdarzenie i oddawać Reakcję sama.
-- [ ] Łotr/Awanturnik, poziom 8 – Przewaga (`content/archetypy/lotr/awanturnik.md`): zapamiętać broń ze „Zgarnięcia” i zaznaczać „Atak z Zaskoczenia” tylko przy ataku tą bronią.
-- [ ] Łotr/Zawadiaka, poziom 6 – Mignięcie (`content/archetypy/lotr/zawadiaka.md`): zapisać Unik z Mignięcia jako zdarzenie `unik`, żeby liczył się w oknie obrony i wywoływał Rytm.
-- [ ] Łotr/Awanturnik, poziom 10 – Płynny Ruch (`content/archetypy/lotr/awanturnik.md`): dodać zdarzenie Dobycia i podniesienia broni i pokazywać „Płynny Ruch” tylko po nim.
-- [ ] Łotr/Zbir, poziom 1 – Kombinacja (`content/archetypy/lotr/zbir.md`): zapisać Brudną Sztuczkę wykonaną atakiem jako zdarzenie, żeby `brudneSztuczkiWRundzie` zaznaczało „Kombinację” także wtedy.
-- [ ] Łotr/Zbir, poziom 2 – Z Bara! (`content/archetypy/lotr/zbir.md`): zapisać użycie „Z Bara!” i dać na karcie ataku wybór między obrażeniami a Odepchnięciem.
-- [ ] Strzelec/Zwiadowca, poziom 1 – Zawsze w ruchu (`content/archetypy/strzelec/zwiadowca.md`): zapisywać metry z wcześniejszych tur tej rundy (`metryTura` za rundę), żeby „Zawsze w ruchu” liczyło całą rundę.
-- [ ] Atut – Stado Hyżar (`content/atuty/stado-hyzar.md`): zapisywać, w której części tury użyto reakcji, i zaznaczać warunek atutu.
-- [ ] Atut – Komendy Bojowe (`content/atuty/komendy-bojowe.md`): zapisać wybraną akcję atutu i po jej wykonaniu zaznaczać sama koszt „Darmowa”.
-- [ ] Atut – Morderczy Taniec (`content/atuty/szkoly-fechtunku/morderczy-taniec.md`): zapisać użycie w pamięci walki i ukryć przycisk po pierwszym użyciu w rundzie.
-- [ ] Atut – Postawa Róży (`content/atuty/szkoly-fechtunku/postawa-rozy.md`): zapisać Postawę Róży w pamięci walki i sprawdzać jej warunek przy obronie.
-- [ ] Atut – Postawa Sowy (`content/atuty/szkoly-fechtunku/postawa-sowy.md`): zapisać Postawę Sowy i pokazywać jej Atak Okazyjny tylko wtedy, gdy postawa trwa.
-- [ ] Atut – Sowia Strategia (`content/atuty/szkoly-fechtunku/sowia-strategia.md`): zapisać, po czym przysługuje darmowy Ruch, i pokazywać przycisk tylko po tym zdarzeniu.
-- [ ] Atut – Nadpobudliwość (`content/atuty/nadpobudliwosc.md`): zapisywać ostatnią akcję i reakcję postaci i zaznaczać „Nadpobudliwość”, gdy następna jest taka sama.
-- [ ] Atut – Podwójne Dobycie (`content/atuty/podwojne-dobycie.md`): dodać zdarzenie Dobycia i przy nim zakładać obie rzeczy w Ekwipunku.
-- [ ] Atut – Alfa (`content/atuty/alfa.md`): zapisać zamianę miejsc i Wystawienie, żeby pozycja „Alfa” zaznaczała się sama u członków Sfory.
-- [ ] Bestia – Czart, cecha Bycza Szarża (`content/bestiariusz/hybrydy/czart.md`): atak z tej reakcji rzucać z karty reakcji, bez zużycia Akcji.
-- [ ] Bestia – Gryf, cecha Wzbicie (`content/bestiariusz/hybrydy/gryf.md`): atak ze Wzbicia rzucać z karty, bez drugiego zużycia Akcji.
+- [x] Alchemik/Cień, poziom 9 – Rozmycie (`content/archetypy/alchemik/cien.md`): dodać reakcję Gra Cieni do listy reakcji i zapisywać ją jako `przygotowanie`.
+- [x] Wojownik/Gwardzista, poziom 2 – Mam cię! (`content/archetypy/wojownik/gwardzista.md`): przy Wojskowym Przygotowaniu sprawdzić, czy cel wszedł w zasięg broni (`wZasiegu` w `module/rules/polozenie.mjs`), i liczyć Ataki Okazyjne z tej broni w rundzie.
+- [x] Łotr/Awanturnik, poziom 6 – Mocne uderzenia (`content/archetypy/lotr/awanturnik.md`): zapisać Reakcję Bojową z tej zdolności jako zdarzenie i oddawać Reakcję sama.
+- [x] Łotr/Awanturnik, poziom 8 – Przewaga (`content/archetypy/lotr/awanturnik.md`): zapamiętać broń ze „Zgarnięcia” i zaznaczać „Atak z Zaskoczenia” tylko przy ataku tą bronią.
+- [x] Łotr/Zawadiaka, poziom 6 – Mignięcie (`content/archetypy/lotr/zawadiaka.md`): zapisać Unik z Mignięcia jako zdarzenie `unik`, żeby liczył się w oknie obrony i wywoływał Rytm.
+- [x] Łotr/Awanturnik, poziom 10 – Płynny Ruch (`content/archetypy/lotr/awanturnik.md`): dodać zdarzenie Dobycia i podniesienia broni i pokazywać „Płynny Ruch” tylko po nim.
+- [x] Łotr/Zbir, poziom 1 – Kombinacja (`content/archetypy/lotr/zbir.md`): zapisać Brudną Sztuczkę wykonaną atakiem jako zdarzenie, żeby `brudneSztuczkiWRundzie` zaznaczało „Kombinację” także wtedy.
+- [x] Łotr/Zbir, poziom 2 – Z Bara! (`content/archetypy/lotr/zbir.md`): zapisać użycie „Z Bara!” i dać na karcie ataku wybór między obrażeniami a Odepchnięciem.
+- [x] Strzelec/Zwiadowca, poziom 1 – Zawsze w ruchu (`content/archetypy/strzelec/zwiadowca.md`): zapisywać metry z wcześniejszych tur tej rundy (`metryTura` za rundę), żeby „Zawsze w ruchu” liczyło całą rundę.
+- [x] Atut – Stado Hyżar (`content/atuty/stado-hyzar.md`): zapisywać, w której części tury użyto reakcji, i zaznaczać warunek atutu.
+- [x] Atut – Komendy Bojowe (`content/atuty/komendy-bojowe.md`): zapisać wybraną akcję atutu i po jej wykonaniu zaznaczać sama koszt „Darmowa”.
+- [x] Atut – Morderczy Taniec (`content/atuty/szkoly-fechtunku/morderczy-taniec.md`): zapisać użycie w pamięci walki i ukryć przycisk po pierwszym użyciu w rundzie.
+- [x] Atut – Postawa Róży (`content/atuty/szkoly-fechtunku/postawa-rozy.md`): zapisać Postawę Róży w pamięci walki i sprawdzać jej warunek przy obronie.
+- [x] Atut – Postawa Sowy (`content/atuty/szkoly-fechtunku/postawa-sowy.md`): zapisać Postawę Sowy i pokazywać jej Atak Okazyjny tylko wtedy, gdy postawa trwa.
+- [x] Atut – Sowia Strategia (`content/atuty/szkoly-fechtunku/sowia-strategia.md`): zapisać, po czym przysługuje darmowy Ruch, i pokazywać przycisk tylko po tym zdarzeniu.
+- [x] Atut – Nadpobudliwość (`content/atuty/nadpobudliwosc.md`): zapisywać ostatnią akcję i reakcję postaci i zaznaczać „Nadpobudliwość”, gdy następna jest taka sama.
+- [x] Atut – Podwójne Dobycie (`content/atuty/podwojne-dobycie.md`): dodać zdarzenie Dobycia i przy nim zakładać obie rzeczy w Ekwipunku.
+- [x] Bestia – Czart, cecha Bycza Szarża (`content/bestiariusz/hybrydy/czart.md`): atak z tej reakcji rzucać z karty reakcji, bez zużycia Akcji.
+- [x] Bestia – Gryf, cecha Wzbicie (`content/bestiariusz/hybrydy/gryf.md`): atak ze Wzbicia rzucać z karty, bez drugiego zużycia Akcji.
 
 #### 1.3 Kto powalił i kto unieruchomił (B)
 
@@ -227,7 +226,7 @@ Narzędzia są w `module/rules/polozenie.mjs` (`sasiaduja`, `metryMiedzy`, `wZas
 - [ ] Władca Bestii/Treser, poziom 9 – Trening Towarzysza (`content/archetypy/wladca-bestii/treser.md`): pokazać przycisk Ataku Okazyjnego tylko postaci, która stoi obok towarzysza.
 - [ ] Wojownik/Fechmistrz, poziom 5 – Wypad (`content/archetypy/wojownik/fechmistrz.md`): liczyć zasięg Wojskowego Przygotowania z broni i znaczników Celowania tak jak przy ataku.
 - [ ] Wojownik/Obrońca, poziom 8 – Bezpieczeństwo (`content/archetypy/wojownik/obronca.md`): na początku tury zdjąć efekt Zasłony sojusznikowi, który odszedł z sąsiedniego pola.
-- [ ] Archetyp Wojownik, poziom 2 – Wojskowe Przygotowanie (`content/archetypy/wojownik/_archetyp.md`): gdy po Przygotowaniu przeciwnik rusza się w zasięgu broni białej albo z niego wychodzi, podsunąć Atak Okazyjny.
+- [x] Archetyp Wojownik, poziom 2 – Wojskowe Przygotowanie (`content/archetypy/wojownik/_archetyp.md`): gdy po Przygotowaniu przeciwnik rusza się w zasięgu broni białej albo z niego wychodzi, podsunąć Atak Okazyjny.
 - [ ] Archetyp Wojownik, poziom 10 – Mistrz Wojny (`content/archetypy/wojownik/_archetyp.md`): sprawdzić, czy wskazany przeciwnik jest w zasięgu broni (`wZasiegu`), i ostrzec, gdy nie jest.
 - [ ] Strzelec/Łowca, poziom 3 – Postawa Strzelecka (`content/archetypy/strzelec/lowca.md`): gdy po Przygotowaniu Oznaczony przeciwnik rusza się w zasięgu przeładowanej broni, podsunąć Atak Okazyjny.
 - [ ] Atut – Bezpieczna Opoka (`content/atuty/bezpieczna-opoka.md`): zaznaczyć tyle pozycji „Bezpieczna Opoka”, ile jest par sojuszników sąsiadujących z rzucającym (`ileObok`).
@@ -668,7 +667,7 @@ Główna droga działa, a gracz zaznacza pozycję sam tylko w innej sytuacji.
 
 Cień: Ostrze Pyłu (5), Mazari: droga Czapla, Przyczajona Czapla (7), Minstrel: Przygotowanie Pieśni (7), Oprawca: Wyzywająca Postawa (7), Prowokator: Przygotowana Prowokacja (7), Archetyp Herold: Doniosły Głos (1), Turak: Wojna Podjazdowa (2), Turak: Błyskawiczne Natarcie (5), Rzezimieszek: Podstępny Atak (1), Rzezimieszek: Osaczenie (8), Rzezimieszek: Dziura w całym (10), Zabójca: Wybrana Ofiara (1), Zabójca: Głębokie Rany (6), Zabójca: Niewyczuwalna obecność (10), Archetyp Łotr: Cios w Plecy (1), Archetyp Łotr: Zaskakujący Atak (7), Archetyp Łotr: Cios znikąd (10), Snajper: Niespodziewany Strzał (10), Zwiadowca: Strzały z bliska (8), Archetyp Strzelec: Nogi za pas (4), Pan Kotów: Kocia Flanka (7), Psubrat: Osaczenie (7), Sokolnik: Lot śmierci (8), Treser: Odsłonienie (7), Żmijołap: Skrycie (4), Żmijołap: Wężowa Flanka (7), Archetyp Władca Bestii: Zwierzęca Flanka (7), Archetyp Władca Bestii: Wyostrzone Zmysły (8), Gwardzista: Druga linia (1), Gwardzista: Przyjęcie (4).
 
-### Gracz przesuwa żeton albo obszar (100)
+### Gracz przesuwa żeton albo obszar (101)
 
 Ruch, zamiana miejsc, odepchnięcie, Wymuszony Ruch. System nie przesuwa żetonów sam.
 
@@ -676,7 +675,7 @@ Archetypy i typy (58): Cień: Zniknąć w Pyle (6), Mazari: droga Baran, Tatuaż
 
 Arkana (18): Kontrola, Przeniesienie, Skrzydła Kruka, Powietrze; Konary: Kolczasty Wzrost, Kolec, Konar, Las, Pień, Przyciśnięcie, Rozgałęzienie, Smagnięcie, Trzaśnięcie, Walec, Walnięcie, Żywe Drzewa; iluzje, które gracz stawia na mapie: Tłum, Postać.
 
-Atuty (15): Akrobatyczne Podniesienie, Czekota: Hak, Gnany Radością, Lewitacja, Odciągnięcie, Pozycjonowanie, Przyjazny Splot, Ruchome Iluzje, Lot Koguta, Odlot, Skok Łasicy, Żelazna Defilada, Tatuaż Mazari: Baran, Tatuaż Mazari: Motyl, Sprawność Bojowa: Szybki Krok.
+Atuty (16): Alfa (zamiana miejsc członków Sfory; premia z Wystawienia zaznacza się sama przy Unieruchomionym celu, a kto go unieruchomił, sprawdzi partia 1.3), Akrobatyczne Podniesienie, Czekota: Hak, Gnany Radością, Lewitacja, Odciągnięcie, Pozycjonowanie, Przyjazny Splot, Ruchome Iluzje, Lot Koguta, Odlot, Skok Łasicy, Żelazna Defilada, Tatuaż Mazari: Baran, Tatuaż Mazari: Motyl, Sprawność Bojowa: Szybki Krok.
 
 Dzika magia (4): Lot, Uniesienie, Fala, Ślizg (Strach). Bestie (2): Upiór, Wąpierz. Inne (3): Okrzyk Do Sztandaru, Plemię Kharowie, Receptura Petarda Odpychająca.
 
@@ -745,12 +744,12 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | Partia | Pozycje | Zrobione |
 |---|---|---|
 | 1.1 Inkantacje i zaklęcia | 27 | 27 |
-| 1.2 Akcje i reakcje | 20 | 0 |
+| 1.2 Akcje i reakcje | 19 | 19 |
 | 1.3 Kto powalił i kto unieruchomił | 5 | 0 |
 | 1.4 Tatuaże Mazari i trucizny | 13 | 0 |
 | 1.5 Znaczniki, powtórne „Nałóż”, Moc | 24 | 0 |
 | 1.6 Zapamiętane wybory | 11 | 0 |
-| 2.1 Położenie żetonów | 78 | 0 |
+| 2.1 Położenie żetonów | 78 | 1 |
 | 2.2 Stan celu i własny stan | 33 | 0 |
 | 2.3 Wynik ataku | 33 | 0 |
 | 2.4 Zapisane zdarzenia | 45 | 0 |
@@ -765,5 +764,5 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 4.4 Siła Unieruchomienia | 10 | 0 |
 | 4.5 Koncentracja | 3 | 0 |
 | 4.6 Inne efekty | 9 | 0 |
-| **Razem do zrobienia (A, B, D, E)** | **498** | **45** |
-| Zostaje opisem (C) | 295 | |
+| **Razem do zrobienia (A, B, D, E)** | **497** | **65** |
+| Zostaje opisem (C) | 296 | |

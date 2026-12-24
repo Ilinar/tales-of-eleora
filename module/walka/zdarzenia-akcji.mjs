@@ -1,0 +1,227 @@
+/**
+ * Akcje i reakcje w pamięci walki (docs/LICZENIE-STAN.md, partia 1.2): klej Foundry do czystych reguł
+ * z rules/zdarzenia-akcji.mjs.
+ * - Pozycje listy akcji z warunkiem z pamięci (pole `gdy` przy efektach „darmowe” i „reakcja”): podświetlenie na liście
+ *   i ostrzeżenie przy użyciu bez warunku (śledzi, nie blokuje).
+ * - Po ruchu żetonu (hook moveToken, aktywny MG): metry z całej rundy (Zawsze w ruchu) i karta z przyciskiem Ataku
+ *   Okazyjnego dla postaci po Wojskowym Przygotowaniu (Mam cię!: także wejście w zasięg).
+ * - Broń wzięta do ręki po Zgarnięciu (Przewaga): zapis jej id w pamięci walki.
+ * - Działania z listy: Mignięcie (jakby Unik), Dobycie (wybór rzeczy do ręki), Postawa Sowy (wybrany typ akcji).
+ * Moduł zapisuje hooki sam przy imporcie (walka/walka.mjs).
+ */
+import { SYSTEM_ID, WARUNKI_GDY } from "../config.mjs";
+import { zdarzenieUzycia, zPamieci } from "../rules/pamiec.mjs";
+import { polaDrogi, prowokacjaRuchu, dodajMetry, przedmiotyDobycia, limitDobycia } from "../rules/zdarzenia-akcji.mjs";
+import { wZasiegu, zasiegBroni, zasiegZAtutow, metryZJednostekSceny } from "../rules/polozenie.mjs";
+import { punktyNaDrodze } from "../rules/obszary-skutki.mjs";
+import { siatkaSceny, prostokat, przytomny, wrogieZetony } from "./polozenie.mjs";
+import { naCzat } from "../czat/wiadomosci.mjs";
+import { oknoDialogu } from "../wyglad.mjs";
+
+const L = k => game.i18n.localize(k);
+const F = (k, d) => game.i18n.format(k, d);
+const e = s => foundry.utils.escapeHTML(String(s ?? ""));
+const skrypt = (aktor, klucz) => (aktor?.system?.skrypty ?? []).find(s => s.skrypt === klucz) ?? null;
+
+/* ---------- Lista akcji: warunek pozycji ---------- */
+
+/**
+ * Warunek pozycji listy akcji z pamięci walki (pole `gdy`): funkcja z => true | false | null. null: pozycja bez
+ * warunku albo postać poza walką (lista wygląda jak dotąd). Pozycja „darmowa” zużywa swój warunek: po jej użyciu
+ * warunek wraca dopiero z nowym zdarzeniem (Płynny Ruch raz po każdym Dobyciu).
+ */
+export function warunekPozycjiListy(aktor) {
+  if (!aktor?.pamiec) return () => null;
+  const warunek = aktor.warunekZdarzen();
+  return z => {
+    const w = WARUNKI_GDY[z?.gdy]?.pamiec;
+    if (!w) return null;
+    return !!warunek(w, z.koszt?.rodzaj === "darmowa" ? [zdarzenieUzycia(z.nazwa)] : []);
+  };
+}
+
+/** Ostrzeżenie przy użyciu pozycji, której warunek nie jest spełniony (gracz i tak może jej użyć). */
+export function ostrzezenieWarunku(aktor, z) {
+  if (warunekPozycjiListy(aktor)(z) !== false) return;
+  ui.notifications.warn(F("EL.ZdarzeniaAkcji.bezWarunku", { nazwa: z.nazwa, warunek: L(WARUNKI_GDY[z.gdy].etykieta) }));
+}
+
+/* ---------- Działania z listy ---------- */
+
+/**
+ * Mignięcie (Zawadiaka): postać jest traktowana tak, jakby wykonała Unik. Zdarzenie „unik” w pamięci walki bez rzutu
+ * i bez Reakcji: Gibkość liczy go w oknie obrony, a Rytm działa po nim jak po Uniku.
+ */
+export async function jakUnik(aktor, z, karta) {
+  await aktor.zapiszZdarzenia(["unik", zdarzenieUzycia(z.nazwa)], { wszystkie: true });
+  return karta(F("EL.ZdarzeniaAkcji.jakUnik", { nazwa: aktor.name }));
+}
+
+/** Typy akcji do wyboru przy Postawie Sowy (bez Ataku). */
+const TYPY_POSTAWY_SOWY = ["Ruch", "Interakcja", "Inkantacja", "Okrzyk", "Przeładowanie", "Celowanie", "Przygotowanie", "Zasłona", "Komenda", "Bieg"];
+
+/**
+ * Postawa Sowy: okno wyboru typu akcji, który prowokuje Atak Okazyjny. Wybór zostaje w pamięci walki do twojej następnej
+ * tury; podpowiedź przy reakcji „Postawa Sowy: Atak Okazyjny” go podaje. null: okno zamknięte.
+ */
+export async function wyborPostawySowy(aktor, z, { szybki = false } = {}) {
+  const typ = szybki ? TYPY_POSTAWY_SOWY[0] : await foundry.applications.api.DialogV2.wait(oknoDialogu({
+    window: { title: z.nazwa }, rejectClose: false,
+    content: `<p>${e(L("EL.ZdarzeniaAkcji.postawaSowyPytanie"))}</p><select name="typ">${TYPY_POSTAWY_SOWY.map(t => `<option>${e(t)}</option>`).join("")}</select>`,
+    buttons: [{ action: "ok", label: L("EL.Zdolnosc.uzyj"), default: true, callback: (ev, b) => b.form?.elements.typ?.value ?? TYPY_POSTAWY_SOWY[0] }]
+  }));
+  if (!typ) return null;
+  await aktor.zapiszZdarzenia([], { wszystkie: true, ostatnie: { postawaSowy: typ } });
+  return typ;
+}
+
+/** Dopisek warunku do podpowiedzi pozycji (Postawa Sowy: wybrany typ akcji). */
+export function dopisekWarunku(aktor, z) {
+  if (z?.gdy !== "postawaSowy") return "";
+  const typ = zPamieci(aktor?.pamiec, "postawaSowy");
+  return typ ? F("EL.ZdarzeniaAkcji.postawaSowyTyp", { typ }) : "";
+}
+
+/**
+ * Dobycie: okno z bronią i tarczami postaci; zaznaczone trafiają do ręki, odznaczone do plecaka (pole „w ręku”
+ * w Ekwipunku). Jedna reakcja dobywa jedną rzecz, z Podwójnym Dobyciem dwie; więcej tylko ostrzega. Shift: bez okna,
+ * nic się nie zmienia. Zwraca opis zmiany do karty albo null (okno zamknięte).
+ */
+export async function dobycie(aktor, z, { szybki = false } = {}) {
+  const lista = przedmiotyDobycia(aktor.items.contents ?? [...aktor.items]);
+  if (szybki || !lista.length) return "";
+  const podwojne = skrypt(aktor, "podwojneDobycie");
+  const limit = limitDobycia(!!podwojne);
+  const content = `<p>${e(F("EL.ZdarzeniaAkcji.dobyciePytanie", { ile: limit }))}</p>` + lista.map(p =>
+    `<label><input type="checkbox" name="p" value="${p.id}"${p.zalozona ? " checked" : ""}> ${e(p.nazwa)}</label>`).join("<br>");
+  const wybrane = await foundry.applications.api.DialogV2.wait(oknoDialogu({
+    window: { title: z.nazwa }, content, rejectClose: false,
+    buttons: [{ action: "ok", label: L("EL.Zdolnosc.uzyj"), default: true,
+      callback: (ev, b) => [...(b.form?.querySelectorAll("input[name=p]:checked") ?? [])].map(x => x.value) }]
+  }));
+  if (!wybrane) return null;
+  const zmiany = lista.filter(p => wybrane.includes(p.id) !== p.zalozona)
+    .map(p => ({ _id: p.id, [`system.${p.pole}`]: wybrane.includes(p.id) }));
+  const doReki = zmiany.filter(x => Object.values(x).includes(true)).length;
+  if (doReki > limit) ui.notifications.warn(F("EL.ZdarzeniaAkcji.dobycieLimit", { ile: doReki, limit }));
+  if (zmiany.length) await aktor.updateEmbeddedDocuments("Item", zmiany);
+  const nazwy = ok => lista.filter(p => zmiany.some(x => x._id === p.id) && wybrane.includes(p.id) === ok).map(p => p.nazwa).join(", ");
+  return [nazwy(true) && F("EL.ZdarzeniaAkcji.dobyte", { co: nazwy(true) }), nazwy(false) && F("EL.ZdarzeniaAkcji.schowane", { co: nazwy(false) }),
+    podwojne && doReki > 1 ? podwojne.zrodlo : ""].filter(Boolean).join(" ");
+}
+
+/* ---------- Ruch żetonów ---------- */
+
+/** Zasięg broni białej postaci w metrach (najdłuższa założona broń z premiami z atutów); null bez broni białej. */
+function zasiegWrecz(aktor) {
+  if (aktor.type === "bestia") return 1 + zasiegZAtutow(aktor.system.atuty ?? [], []);
+  const bronie = aktor.items.filter(i => i.type === "bron" && i.system.zalozona && !i.system.bezBroni
+    && i.system.kategoria !== "dystansowa" && !(i.system.rodzaje ?? []).includes("dystansowa"));
+  if (!bronie.length) return null;
+  return Math.max(...bronie.map(i => (zasiegBroni(i.system.zasieg) ?? 1) + zasiegZAtutow(aktor.system.atuty ?? [], i.system.rodzaje ?? [])));
+}
+
+/**
+ * Wojskowe Przygotowanie: przeciwnicy ruszającego się żetonu, którzy w swojej ostatniej turze wykonali Przygotowanie,
+ * dostają kartę z przyciskiem Ataku Okazyjnego, gdy droga prowadzi po polach w zasięgu ich broni białej albo z niego
+ * wychodzi; z Mam cię! także wtedy, gdy wchodzi w zasięg. Tylko siatka kwadratowa i bez siatki (heksy jak dotąd).
+ */
+async function prowokacjeRuchu(zeton, droga) {
+  const siatka = siatkaSceny();
+  const ruszajacy = zeton.object;
+  if (!siatka || siatka.typ === "heks" || !ruszajacy || zeton.parent !== canvas.scene) return;
+  const size = canvas.grid.size;
+  const pola = polaDrogi(punktyNaDrodze(droga, size / 2).map(p => ({ x: p.x / size, y: p.y / size })))
+    .map(p => ({ x: p.x, y: p.y, w: Number(zeton.width) || 1, h: Number(zeton.height) || 1 }));
+  if (pola.length < 2) return;
+  for (const t of wrogieZetony(zeton.actor) ?? []) {
+    const g = t.actor;
+    if (!g || g === zeton.actor || !przytomny(t) || !skrypt(g, "wojskowePrzygotowanie") || !g.pamiec) continue;
+    if (!g.warunekZdarzen()({ po: "przygotowanie", okres: "wlasnaTura" })) continue;
+    const zasieg = zasiegWrecz(g);
+    if (zasieg === null) continue;
+    const G = prostokat(t.document, siatka);
+    const mamCie = skrypt(g, "mamCie");
+    const powod = prowokacjaRuchu(pola.map(p => wZasiegu(p, G, zasieg, siatka)), { wejscie: !!mamCie });
+    if (!powod) continue;
+    const zrodlo = powod === "wejscie" ? mamCie.zrodlo : skrypt(g, "wojskowePrzygotowanie").zrodlo;
+    await naCzat(`<p>${e(F(`EL.ZdarzeniaAkcji.prowokacja.${powod}`, { kto: zeton.name, straznik: g.name, zrodlo }))}</p>`, {
+      aktor: g, flagi: { okazjeMagii: { przyciski: [{ kto: g.uuid, token: zeton.uuid, etykieta: L("EL.Atak.okazyjny") }] } } });
+  }
+}
+
+/** Zawsze w ruchu: metry tego ruchu dopisane do metrów rundy w pamięci walki (licznik `metryRunda`). */
+async function metryRundy(zeton, droga) {
+  const aktor = zeton.actor;
+  if (!aktor || !(aktor.system.atuty ?? []).some(x => x.zaKazde === "metryRunda")) return;
+  const pamiec = aktor.pamiec;
+  if (!pamiec) return;
+  let metry = 0;
+  try {
+    const g = zeton.parent?.grid ?? {};
+    metry = metryZJednostekSceny(Number(zeton.measureMovementPath(droga).distance) || 0, g.distance, g.units);
+  } catch { return; }
+  if (!metry) return;
+  const runda = aktor._kluczeZdarzen(pamiec).runda;
+  await aktor.zapiszZdarzenia([], { wszystkie: true, ostatnie: { metryRundy: dodajMetry(zPamieci(pamiec, "metryRundy"), runda, metry) } });
+}
+
+let kolejka = Promise.resolve();
+
+Hooks.on("moveToken", (zeton, ruch) => {
+  if (!game.user.isActiveGM || ruch?.method === "undo" || !game.combat?.started) return;
+  if (!ruch?.passed?.waypoints?.length || !zeton.actor) return;
+  const droga = [ruch.origin, ...ruch.passed.waypoints].filter(Boolean);
+  kolejka = kolejka.then(async () => {
+    await metryRundy(zeton, droga);
+    await prowokacjeRuchu(zeton, droga);
+  }).catch(err => console.error(`${SYSTEM_ID} | akcje po ruchu`, err));
+});
+
+/* ---------- Przewaga: broń wzięta po Zgarnięciu ---------- */
+
+/**
+ * Broń dodana albo wzięta do ręki w turze ze Zgarnięciem (Przewaga): id broni w pamięci walki (`zgarnieta`, z kluczem
+ * tury). Okno ataku zaznacza Atak z Zaskoczenia tylko przy tej broni (walka/atak.mjs). Zapisuje klient, który zmienił broń.
+ */
+async function poBroni(item, wReku, userId) {
+  if (userId !== game.user.id || item.type !== "bron" || !wReku) return;
+  const aktor = item.parent;
+  if (!(aktor instanceof Actor) || !skrypt(aktor, "przewaga")) return;
+  const pamiec = aktor.pamiec;
+  if (!pamiec || !aktor.warunekZdarzen()({ po: "uzycie:zgarnięcie", okres: "tura" })) return;
+  const tura = aktor._kluczeZdarzen(pamiec).tura;
+  const stary = zPamieci(pamiec, "zgarnieta");
+  const id = [...(stary?.tura === tura ? stary.id ?? [] : []), item.id];
+  await aktor.zapiszZdarzenia([], { wszystkie: true, ostatnie: { zgarnieta: { tura, id } } });
+}
+
+Hooks.on("createItem", (item, opcje, userId) => { poBroni(item, item.system?.zalozona !== false, userId).catch(() => {}); });
+Hooks.on("updateItem", (item, zmiany, opcje, userId) => {
+  if (foundry.utils.getProperty(zmiany, "system.zalozona") === true) poBroni(item, true, userId).catch(() => {});
+});
+
+/**
+ * Czy atak tą bronią może dostać Przewagę: bez zapisu z tej tury tak jak dotąd (każda Broń Improwizowana), z zapisem
+ * tylko broń wzięta po Zgarnięciu.
+ */
+export function bronPrzewagi(aktor, item) {
+  const pamiec = aktor?.pamiec;
+  const zapis = zPamieci(pamiec, "zgarnieta");
+  if (!zapis || zapis.tura !== aktor._kluczeZdarzen(pamiec).tura) return true;
+  return (zapis.id ?? []).includes(item?.id);
+}
+
+/* ---------- Nadpobudliwość ---------- */
+
+/**
+ * Nadpobudliwość: gdy działanie w oknie rzutu jest takie samo jak ostatnie działanie postaci (pamięć walki,
+ * rules/zdarzenia-akcji.mjs → kluczDzialania), pozycje kary z tego atutu są zaznaczone, a okno pisze dlaczego.
+ * @param {string|null} dzialanie  klucz działania tego rzutu („atak”, „reakcja:unik”, „inkantacja”…)
+ */
+export function nadpobudliwosc(aktor, wiersze, dzialanie) {
+  const s = skrypt(aktor, "nadpobudliwosc");
+  if (!s || !dzialanie || zPamieci(aktor.pamiec, "dzialanie") !== dzialanie) return { wiersze, uwaga: "" };
+  const zAtutu = w => w.etykieta === s.zrodlo || String(w.etykieta ?? "").startsWith(`${s.zrodlo}:`);
+  return { wiersze: wiersze.map(w => zAtutu(w) ? { ...w, aktywne: true } : w), uwaga: F("EL.ZdarzeniaAkcji.nadpobudliwosc", { zrodlo: s.zrodlo }) };
+}

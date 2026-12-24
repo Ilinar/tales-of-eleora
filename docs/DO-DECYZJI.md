@@ -908,3 +908,52 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   rzucającego; darmowe Wzmocnienia to liczba Wzmocnień Inwokacji (pytanie 137). Pola `wezwaniaNaSiebie`,
   `wezwaniaBezOkazji`, `wzmacniaWezwania` w pliku Inwokacji; zmiana w `inkantujModlitwe` w `module/walka/wiara.mjs`.
 - **Nieugięta Wola** zostaje opisem: zasady nie opisują Zduszenia (pytanie 134).
+
+## Liczenie: akcje i reakcje
+
+- **Pozycje listy akcji z warunkiem** (pole `gdy` przy `darmowe` i `reakcja`: Płynny Ruch, Morderczy Taniec, Postawa
+  Sowy, Sowia Strategia) są podświetlone, gdy warunek jest spełniony, a użyte bez niego tylko ostrzegają. Pozycja
+  darmowa po użyciu gaśnie do następnego zdarzenia. Inne możliwości: ukrywanie przycisku bez warunku (sprzeczne
+  z zasadą „śledzi, nie blokuje”). Zmiana: `warunekPozycjiListy` w `module/walka/zdarzenia-akcji.mjs`.
+- **Gra Cieni** (Rozmycie, Cień 9) nie ma opisu w zasadach (pytanie 142). Dodaliśmy ją jako reakcję z samym opisem,
+  która liczy się jak Przygotowanie. Zmiana: efekt `reakcja: Gra Cieni` i skrypt `rozmycie` w `content/archetypy/alchemik/cien.md`.
+- **Wojskowe Przygotowanie i Mam cię!**: liczy się Przygotowanie z ostatniej tury postaci (działa do jej następnej tury).
+  Karta powstaje dla każdego ruchu żetonu w walce, także ruchu sojusznika przeciwnika, i nie sprawdza, czy strażnik ma
+  jeszcze Reakcję. Zasięg to najdłuższa założona broń biała z premiami `zasiegWrecz`; bestia ma 1 m. Mapa z heksami nie
+  daje kart. Inne możliwości: sprawdzać tylko pierwszy krok drogi albo pytać MG. Zmiana: `prowokacjeRuchu`
+  w `module/walka/zdarzenia-akcji.mjs`.
+- **Limit jednego Ataku Okazyjnego każdą bronią** liczy się w rundzie (pytanie 144) i tylko u postaci, które prowadzą
+  pamięć walki (mają atut albo zdolność, która jej używa). Ostrzega okno ataku; nic nie blokuje. Zmiana:
+  `uwagaDrugiejOkazji` w `module/walka/atak.mjs`.
+- **Mocne uderzenia**: darmowa Reakcja Bojowa to tylko Brudne Sztuczki z listy reakcji (raz po „W drzazgi!” w tej
+  turze). Reakcje broni (Precyzja, Potężny Atak, Zamach) nie są objęte, bo ulga „zdolnosc” działa tylko na zdolności
+  archetypów (pytanie 145). Zmiana: efekt `ulga: akcja` w `content/archetypy/lotr/awanturnik.md`.
+- **Przewaga**: broń „właśnie podniesiona” to broń dodana na kartę albo wzięta do ręki w Ekwipunku w turze ze Zgarnięciem.
+  Bez takiego zapisu w tej turze pozycja działa jak dotąd przy każdej Broni Improwizowanej. Zmiana: `bronPrzewagi`
+  w `module/walka/zdarzenia-akcji.mjs`.
+- **Mignięcie** to przycisk wśród darmowych działań, który zapisuje Unik bez rzutu. System nie wie, kiedy trwa
+  Wymuszenie, więc gracz klika sam (pytanie 146). Zmiana: `jakUnik` w `DARMOWE_DZIALANIA` i w `module/walka/zdarzenia-akcji.mjs`.
+- **Brudna Sztuczka atakiem i Z Bara!**: pozycja zeruje obrażenia, a karta pokazuje metry z Przebić jak przy
+  Odrzuceniu. Schwytanie, Powalenie i Oślepienie gracz nakłada sam. Z Bara! zawsze liczy się dla Kombinacji, także gdy
+  gracz odznaczy Odepchnięcie. Zmiana: `wierszeWynikuAtaku` w `module/rules/skrypty.mjs`.
+- **Zawsze w ruchu**: metry rundy to suma ruchów żetonu w walce zapisana po każdym ruchu, co najmniej droga z tej tury.
+  Cofnięcie ruchu (Ctrl+Z) metrów nie odejmuje. Zmiana: `metryRundy` w `module/walka/zdarzenia-akcji.mjs`, licznik
+  `metryRunda` w `module/config.mjs`.
+- **Stado Hyżar**: „reakcja Ucieczki” to Odskok (pytanie 143). Okno Odskoku w turze postaci tylko o tym przypomina.
+  Zmiana: `uwagaOdskoku` w `module/walka/zdolnosci.mjs`.
+- **Komendy Bojowe**: akcja z nawiasu w nazwie atutu; Przeładowanie, Inkantacja, Celowanie, Zasłona albo Interakcja
+  z karty. Inna nazwa zostawia pozycję do zaznaczenia. Zmiana: `WYBRANE_AKCJE` w `module/rules/zdarzenia-akcji.mjs`.
+- **Postawa Róży**: +1 Pancerza przy drugim użyciu w turze, do następnej tury postaci; trzecie użycie nie dodaje
+  kolejnego punktu (pytanie 147). Zmiana: efekt w `content/atuty/szkoly-fechtunku/postawa-rozy.md`.
+- **Postawa Sowy**: lista typów akcji do wyboru to Ruch, Interakcja, Inkantacja, Okrzyk, Przeładowanie, Celowanie,
+  Przygotowanie, Zasłona, Komenda, Bieg; postawa trwa do następnej tury postaci (pytanie 148). Zmiana:
+  `TYPY_POSTAWY_SOWY` w `module/walka/zdarzenia-akcji.mjs`.
+- **Sowia Strategia i Nadpobudliwość**: reakcje rozróżnia nazwa (Unik, Parowanie, Odskok, Atak Okazyjny, nazwa pozycji
+  z listy). Nadpobudliwość porównuje atak, reakcję, Inkantację i Okrzyk; inne testy gracz zaznacza sam. Zmiana:
+  `kluczDzialania` w `module/rules/zdarzenia-akcji.mjs`.
+- **Dobycie** dotyczy broni i tarcz; preparaty i przedmioty gracz zmienia sam. Więcej rzeczy niż limit tylko ostrzega.
+  Zmiana: `przedmiotyDobycia` w `module/rules/zdarzenia-akcji.mjs`.
+- **Alfa** zostaje opisem: zamiana miejsc to przesunięcie żetonów, a premia z Wystawienia już zaznacza się sama przy
+  Unieruchomionym celu. Kto unieruchomił cel, sprawdzi partia 1.3.
+- **Bycza Szarża i Wzbicie** otwierają okno ataku z kosztem akcji (skrypty `atakZAkcji`, `atakObszarowyZAkcji`).
+  Bycza Szarża jest atakiem za Reakcję, nie Atakiem Okazyjnym. Warunku 4 metrów w linii prostej system nie sprawdza.

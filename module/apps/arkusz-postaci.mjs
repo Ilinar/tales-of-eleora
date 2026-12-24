@@ -31,13 +31,14 @@ import { daneNakladania, opisEfektow, opisStanow, opisCzasuEfektu } from "../wal
 import { KreatorPostaci } from "./kreator-postaci.mjs";
 import { archetypyPostaci, wolnaNazwaArchetypu, wybierzZListy, wybierzPrzedmiot } from "../postac/rozwoj.mjs";
 import { uuidSwiata, dodajTowarzysza, usunTowarzysza, bezWlasnosci, kosztWiezi } from "../rules/towarzysze.mjs";
-import { ARCHETYP_TOWARZYSZY, FORMY_MAGII, KOMPENDIA_DO_WYBORU } from "../config.mjs";
+import { ARCHETYP_TOWARZYSZY, FORMY_MAGII, KOMPENDIA_DO_WYBORU, WARUNKI_GDY } from "../config.mjs";
 import { zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { brakiPoziomow } from "../rules/tworzenie.mjs";
 import { sprawdzaczWymagan, opisBrakuPoziomu } from "../postac/wymagania.mjs";
 import { PREPARATY_DO_RZUTU } from "../rules/rzut.mjs";
 import { daneObszarow, regionObszaru, zaznaczZetonyObszaru, nalozZObszaru, przedluzObszar, usunObszar, polozZKarty } from "../walka/obszary.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { warunekPozycjiListy, dopisekWarunku } from "../walka/zdarzenia-akcji.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -386,10 +387,12 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     this.#zdolnosci = lista;
     const filtr = this.filtrZdolnosci;
     const klucze = aktor.getFlag(SYSTEM_ID, "ulubione") ?? [];
+    const warunekPozycji = warunekPozycjiListy(aktor);
     const wszystkie = lista.map((z, indeks) => ({
       ...z, indeks, zrodloTekst: etykietaZrodla(z),
       ikona: { akcja: "A", reakcja: "R", darmowa: "◇", wybor: "A/R" }[z.koszt.rodzaj],
-      wlaczona: z.wywolanie === "magiczneGesty" && s.magia?.gestyGotowe,
+      wlaczona: (z.wywolanie === "magiczneGesty" && s.magia?.gestyGotowe) || warunekPozycji(z) === true,
+      ...(warunekPozycji(z) === true ? { opisTekst: `${game.i18n.format("EL.ZdarzeniaAkcji.warunekSpelniony", { warunek: L(WARUNKI_GDY[z.gdy].etykieta) })} ${dopisekWarunku(aktor, z)} ${z.opisTekst ?? ""}` } : {}),
       ulubiona: klucze.includes(z.klucz),
       // Wyzwolenie: osobne przyciski rzutu Hartu i Zwinności (zużywają Reakcję).
       warianty: z.wywolanie === "wyzwolenie"

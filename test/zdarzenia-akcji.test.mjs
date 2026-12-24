@@ -1,0 +1,171 @@
+// Akcje i reakcje w pamięci walki (partia 1.2): czyste reguły i nowe warunki pamięci.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, kluczDzialania, warunekWyboru, prowokacjaRuchu, polaDrogi,
+  metryWRundzie, dodajMetry, przedmiotyDobycia, limitDobycia
+} from "../module/rules/zdarzenia-akcji.mjs";
+import { warunekPamieci, zapiszZdarzenia, stanPamieci, potrzebujePamieci } from "../module/rules/pamiec.mjs";
+import { ulgiKosztu } from "../module/rules/ulgi.mjs";
+import { wierszeWynikuAtaku } from "../module/rules/skrypty.mjs";
+import { zdolnosciPostaci } from "../module/rules/zdolnosci.mjs";
+import { limitCelowAtaku } from "../module/rules/atuty.mjs";
+import { WARUNKI_GDY, LICZNIKI_ZDARZEN, SKRYPTY_ATUTOW, DARMOWE_DZIALANIA, WYWOLANIA } from "../module/config.mjs";
+
+const klucze = { tura: "t1", runda: "r1", wlasna: "t1" };
+const zapisz = (...listy) => listy.reduce((p, z) => zapiszZdarzenia(p, z, klucze), { walka: "w" });
+
+test("zdarzenia reakcji i Ataku Okazyjnego bronią", () => {
+  assert.equal(zdarzenieReakcji("  Unik "), "reakcja:unik");
+  assert.equal(zdarzenieReakcjiAtaku(true, "Kontra"), "reakcja:atak okazyjny");
+  assert.equal(zdarzenieReakcjiAtaku(false, "Bycza Szarża"), "reakcja:bycza szarża");
+  assert.equal(zdarzenieReakcjiAtaku(false, ""), "reakcja:atak");
+  assert.equal(zdarzenieOkazjiBroni("abc"), "atakOkazyjny@abc");
+  assert.equal(zdarzenieOkazjiBroni(""), "atakOkazyjny@bezBroni");
+});
+
+test("kluczDzialania: reakcja, potem działanie, potem użycie pozycji", () => {
+  assert.equal(kluczDzialania(["atak", "atakOkazyjny", "reakcja:atak okazyjny", "uzycie:kontra"]), "reakcja:atak okazyjny");
+  assert.equal(kluczDzialania(["atak", "uzycie:grad ciosów", "atak@x"]), "atak");
+  assert.equal(kluczDzialania(["zdolnosc:pomocna dłoń", "uzycie:interakcja"]), "uzycie:interakcja");
+  assert.equal(kluczDzialania(["trafienie@x"]), null);
+  assert.equal(kluczDzialania([]), null);
+});
+
+test("warunekWyboru: akcja z nazwy atutu (Komendy Bojowe)", () => {
+  const w = WARUNKI_GDY.poWybranejAkcji.pamiec;
+  assert.deepEqual(warunekWyboru(w, "Komendy Bojowe (Celowanie)"), { okres: "tura", po: "uzycie:celowanie" });
+  assert.deepEqual(warunekWyboru(w, "Komendy Bojowe (przeładowanie)"), { okres: "tura", po: "przeladowanie" });
+  assert.equal(warunekWyboru(w, "Komendy Bojowe"), null);
+  assert.equal(warunekWyboru(w, "Komendy Bojowe (Ruch)"), null);
+});
+
+test("ulga Komend Bojowych działa sama po wybranej akcji, raz", () => {
+  const efekty = [{ rodzaj: "ulga", cel: "komenda", koszt: "darmowa", okres: "tura", zawsze: false, gdy: "poWybranejAkcji", zrodlo: "Komendy Bojowe (Zasłona)" }];
+  const co = [{ cel: "komenda" }];
+  const war = pamiec => (w, przed) => warunekPamieci(pamiec, klucze, w, przed);
+  assert.equal(ulgiKosztu(efekty, co, "akcja", () => 0, war(zapisz(["uzycie:ruch"])))[0].auto, false);
+  assert.equal(ulgiKosztu(efekty, co, "akcja", () => 0, war(zapisz(["zaslona"])))[0].auto, true);
+  // Po Komendzie warunek się kończy, aż do następnej Zasłony.
+  assert.equal(ulgiKosztu(efekty, co, "akcja", () => 0, war(zapisz(["zaslona"], ["komenda"])))[0].auto, false);
+  // Bez akcji w nazwie: zawsze do zaznaczenia.
+  const bez = [{ ...efekty[0], zrodlo: "Komendy Bojowe" }];
+  assert.equal(ulgiKosztu(bez, co, "akcja", () => 0, war(zapisz(["zaslona"])))[0].warunkowa, true);
+});
+
+test("warunekPamieci: lista zdarzeń, min i powtórzenie", () => {
+  // Lista: dowolne z nich (Płynny Ruch po Dobyciu albo Zgarnięciu).
+  const poDobyciu = WARUNKI_GDY.poDobyciu.pamiec;
+  assert.equal(warunekPamieci(zapisz(["uzycie:zgarnięcie"]), klucze, poDobyciu), true);
+  assert.equal(warunekPamieci(zapisz(["uzycie:ruch"]), klucze, poDobyciu), false);
+  // Pozycja darmowa kończy warunek, nowe Dobycie go przywraca.
+  assert.equal(warunekPamieci(zapisz(["uzycie:dobycie"], ["uzycie:płynny ruch"]), klucze, poDobyciu, ["uzycie:płynny ruch"]), false);
+  assert.equal(warunekPamieci(zapisz(["uzycie:dobycie"], ["uzycie:płynny ruch"], ["uzycie:dobycie"]), klucze, poDobyciu, ["uzycie:płynny ruch"]), true);
+  // min: Postawa Róży drugi raz.
+  const roza = WARUNKI_GDY.drugaPostawaRozy.pamiec;
+  assert.equal(warunekPamieci(zapisz(["uzycie:postawa róży"]), klucze, roza), false);
+  assert.equal(warunekPamieci(zapisz(["uzycie:postawa róży"], ["uzycie:postawa róży"]), klucze, roza), true);
+  // Powtórzenie: dwie takie same reakcje (Sowia Strategia), a nie dwie różne.
+  const sowia = WARUNKI_GDY.dwieTakieSameReakcje.pamiec;
+  assert.equal(warunekPamieci(zapisz(["reakcja:unik"], ["reakcja:parowanie"]), klucze, sowia), false);
+  assert.equal(warunekPamieci(zapisz(["reakcja:unik"], ["reakcja:parowanie"], ["reakcja:unik"]), klucze, sowia), true);
+  const przed = ["uzycie:sowia strategia: podstawowy ruch"];
+  assert.equal(warunekPamieci(zapisz(["reakcja:unik"], ["reakcja:unik"], przed), klucze, sowia, przed), false);
+  // Przed: Morderczy Taniec do pierwszego Ataku Okazyjnego po Łabędzim Tańcu.
+  const taniec = WARUNKI_GDY.poLabedzimTancu.pamiec;
+  assert.equal(warunekPamieci(zapisz(["uzycie:łabędzi taniec"]), klucze, taniec), true);
+  assert.equal(warunekPamieci(zapisz(["uzycie:łabędzi taniec"], ["atak", "atakOkazyjny"]), klucze, taniec), false);
+  // Kombinacja liczy też Z Bara!
+  assert.equal(warunekPamieci(zapisz(["uzycie:z bara!"]), klucze, WARUNKI_GDY.brudneSztuczkiWRundzie.pamiec), true);
+  // Warunek z wyborem bez nazwy atutu nie jest spełniony sam (stan karty).
+  assert.equal(stanPamieci(zapisz(["zaslona"]), klucze).spelnione.poWybranejAkcji, false);
+});
+
+test("prowokacjaRuchu: ruch w zasięgu i wyjście, wejście tylko z Mam cię!", () => {
+  assert.equal(prowokacjaRuchu([true, true]), "ruch");
+  assert.equal(prowokacjaRuchu([true, false]), "wyjscie");
+  assert.equal(prowokacjaRuchu([false, true]), null);
+  assert.equal(prowokacjaRuchu([false, true], { wejscie: true }), "wejscie");
+  assert.equal(prowokacjaRuchu([false, false, false], { wejscie: true }), null);
+  // Wejście, a potem ruch w zasięgu: prowokuje już bez Mam cię!
+  assert.equal(prowokacjaRuchu([false, true, true]), "ruch");
+  assert.equal(prowokacjaRuchu([true]), null);
+});
+
+test("polaDrogi: kolejne różne pola", () => {
+  assert.deepEqual(polaDrogi([{ x: 0, y: 0 }, { x: 0.4, y: 0 }, { x: 0.6, y: 0 }, { x: 1, y: 0 }, { x: 2.2, y: 1 }]),
+    [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 1 }]);
+  assert.deepEqual(polaDrogi([]), []);
+});
+
+test("metry rundy: tylko ta sama runda, dodawanie", () => {
+  assert.equal(metryWRundzie({ runda: "r1", metry: 4 }, "r1"), 4);
+  assert.equal(metryWRundzie({ runda: "r0", metry: 4 }, "r1"), 0);
+  assert.equal(metryWRundzie(undefined, "r1"), 0);
+  assert.deepEqual(dodajMetry({ runda: "r1", metry: 4 }, "r1", 1.55), { runda: "r1", metry: 5.6 });
+  assert.deepEqual(dodajMetry({ runda: "r0", metry: 4 }, "r1", 3), { runda: "r1", metry: 3 });
+  assert.equal(LICZNIKI_ZDARZEN.metryRunda.postac, "metryRunda");
+});
+
+test("Dobycie: broń i tarcze, pole w ręku, limit", () => {
+  const items = [
+    { id: "a", name: "Miecz", type: "bron", system: { zalozona: true } },
+    { id: "b", name: "Pięści", type: "bron", system: { bezBroni: true } },
+    { id: "c", name: "Kły", type: "bron", system: { naturalna: true } },
+    { id: "d", name: "Puklerz", type: "tarcza", system: { uzywana: false } },
+    { id: "e", name: "Lina", type: "przedmiot", system: {} }
+  ];
+  assert.deepEqual(przedmiotyDobycia(items), [
+    { id: "a", nazwa: "Miecz", zalozona: true, pole: "zalozona" },
+    { id: "d", nazwa: "Puklerz", zalozona: false, pole: "uzywana" }
+  ]);
+  assert.equal(limitDobycia(false), 1);
+  assert.equal(limitDobycia(true), 2);
+});
+
+test("okno ataku: Z Bara! zaznaczone, Brudna Sztuczka w ataku bez broni", () => {
+  const zBara = wierszeWynikuAtaku([], { skrypt: "zBara", nazwa: "Z Bara!" }, { obrazeniaBroni: 1, bezBroni: true });
+  assert.equal(zBara.length, 1);
+  assert.equal(zBara[0].aktywne, true);
+  assert.equal(zBara[0].odrzucenie, true);
+  assert.equal(zBara[0].premiaBroni, -1);
+  const skrypty = [{ skrypt: "brudnaSztuczkaAtakiem", zrodlo: "Brudne Sztuczki" }];
+  const brudna = wierszeWynikuAtaku(skrypty, null, { obrazeniaBroni: 1, bezBroni: true });
+  assert.equal(brudna.length, 1);
+  assert.equal(brudna[0].aktywne, false);
+  assert.equal(brudna[0].brudnaSztuczka, true);
+  // Bronią nie ma tej pozycji, a w Z Bara! nie dubluje się.
+  assert.equal(wierszeWynikuAtaku(skrypty, null, { obrazeniaBroni: 3, bezBroni: false }).length, 0);
+  assert.equal(wierszeWynikuAtaku(skrypty, { skrypt: "zBara", nazwa: "Z Bara!" }, { bezBroni: true }).length, 1);
+});
+
+test("lista akcji: warunek pozycji „darmowe” i „reakcja”, Mignięcie, Dobycie", () => {
+  const item = { id: "i1", type: "cecha", name: "Morderczy Taniec", system: { opis: "", efekty: [
+    { rodzaj: "darmowe", cel: "atakOkazyjny", gdy: "poLabedzimTancu" },
+    { rodzaj: "reakcja", cel: "", nazwa: "Postawa Sowy: Atak Okazyjny", atak: "okazyjny", gdy: "postawaSowy" },
+    { rodzaj: "darmowe", cel: "jakUnik", nazwa: "Mignięcie" }
+  ] } };
+  const lista = zdolnosciPostaci({ items: [item] });
+  assert.equal(lista.find(z => z.nazwa === "Morderczy Taniec").gdy, "poLabedzimTancu");
+  assert.equal(lista.find(z => z.nazwa === "Postawa Sowy: Atak Okazyjny").gdy, "postawaSowy");
+  const mig = lista.find(z => z.nazwa === "Mignięcie");
+  assert.equal(mig.wywolanie, "jakUnik");
+  assert.equal(mig.koszt.rodzaj, "darmowa");
+  assert.equal(mig.gdy, undefined);
+  assert.equal(DARMOWE_DZIALANIA.jakUnik.wywolanie, "jakUnik");
+  assert.ok(WYWOLANIA.dobycie && WYWOLANIA.jakUnik);
+  // Pozycja z warunkiem wymaga zapisu pamięci.
+  assert.equal(potrzebujePamieci(item.system.efekty, []), true);
+});
+
+test("Akcja Dodatkowa bestii z atakiem: koszt reakcji to atak za Reakcję, obszar bez limitu celów", () => {
+  const bestia = (kosztAkcji, skrypt) => ({ id: "b1", type: "cecha", name: "Cecha", system: { rodzaj: "akcja", kosztAkcji, skrypt, opis: "", efekty: [] } });
+  const szarza = zdolnosciPostaci({ items: [bestia("reakcja", "atakZAkcji")] }).find(z => z.nazwa === "Cecha");
+  assert.equal(szarza.wywolanie, "atakZaReakcje");
+  const wzbicie = zdolnosciPostaci({ items: [bestia("akcja Ruchu", "atakObszarowyZAkcji")] }).find(z => z.nazwa === "Cecha");
+  assert.equal(wzbicie.wywolanie, "atak");
+  assert.equal(limitCelowAtaku({ zamach: false, efekty: [], skrypt: "atakObszarowyZAkcji" }), Infinity);
+  for (const k of ["rozmycie", "wojskowePrzygotowanie", "mamCie", "brudnaSztuczkaAtakiem", "zBara", "stadoHyzar", "postawaSowy",
+    "nadpobudliwosc", "podwojneDobycie", "atakZAkcji", "atakObszarowyZAkcji"]) assert.ok(SKRYPTY_ATUTOW[k], k);
+  assert.deepEqual(SKRYPTY_ATUTOW.rozmycie.przygotowanie, { zdarzenie: "uzycie:gra cieni" });
+});

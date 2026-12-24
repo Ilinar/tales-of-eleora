@@ -914,3 +914,17 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
      emocji? Przyjęte: tylko wybranej emocji (także złożonej, w której ona jest).
 141. **Atak Okazyjny za Inkantację**: czy prowokuje go przeciwnik z bronią o dłuższym zasięgu (Halabarda), który nie
      stoi na polu obok? Przyjęte: tylko przeciwnik na polu obok.
+
+## Liczenie: akcje i reakcje
+
+142. **Gra Cieni** (Cień, poziom 9 – Rozmycie): zasady nie opisują reakcji Gra Cieni. Czym jest i co robi?
+     Przyjęte: reakcja z samym opisem, która liczy się jak Przygotowanie; skutek rozstrzyga MG.
+143. **Ucieczka** (Stado Hyżar): zasady walki nie mają reakcji Ucieczki. Czy to Odskok? Przyjęte: tak.
+144. **Limit Ataków Okazyjnych jedną bronią**: w jakim okresie liczy się „jeden Atak Okazyjny każdą bronią”?
+     Przyjęte: w rundzie.
+145. **Mocne uderzenia** (Awanturnik 6): które reakcje to „Reakcje Bojowe”? Tylko Brudne Sztuczki czy też reakcje broni
+     (Precyzja, Potężny Atak, Zamach)? Przyjęte: system zwalnia z kosztu tylko Brudne Sztuczki.
+146. **Mignięcie** (Zawadiaka 6): „podczas Wymuszenia” to tylko Atak Okazyjny wymuszony przez Zawadiakę, czy każdy atak
+     w czasie tego ruchu? Przyjęte: gracz klika przycisk sam, kiedy uzna, że to Wymuszenie.
+147. **Postawa Róży**: czy każde kolejne użycie w tej samej turze dodaje następny punkt Pancerza? Przyjęte: tylko drugie.
+148. **Postawa Sowy**: jak długo trwa postawa? Przyjęte: do początku następnej tury postaci.

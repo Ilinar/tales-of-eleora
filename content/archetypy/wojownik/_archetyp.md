@@ -44,6 +44,9 @@ efekty:
     odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 2 – Wojskowe Przygotowanie: ruch przeciwnika w zasięgu broni białej po Przygotowaniu daje kartę z Atakiem Okazyjnym.
+  - skrypt: wojskowePrzygotowanie
+    odPoziomu: 2
   # Poziom 10 – Mistrz Wojny: trafienie akcją Ataku daje na karcie przycisk Ataku Okazyjnego na wskazanego przeciwnika.
   - skrypt: mistrzWojny
     odPoziomu: 10
@@ -58,7 +61,7 @@ skrypty:
 
 Jeśli użyłeś akcji Przygotowanie w czasie swojej tury, przeciwnicy poruszający się po polach w zasięgu twojej broni białej lub opuszczający je prowokują Atak Okazyjny. Nie dotyczy to przeciwników, którzy dopiero wchodzą na pola w twoim zasięgu.
 
-*W Foundry: gdy po twoim Przygotowaniu przeciwnik rusza się w zasięgu twojej broni białej albo z niego wychodzi, kliknij „Atak Okazyjny” na liście reakcji. Ruchu przeciwników system nie sprawdza.*
+*W Foundry: gdy po Przygotowaniu w twojej turze przeciwnik rusza się po polach w zasięgu twojej broni białej albo z niego wychodzi, czat pokazuje kartę z przyciskiem „Atak Okazyjny”. Przycisk wskazuje tego przeciwnika i otwiera okno ataku, które zużywa Reakcję. Okno Ataku Okazyjnego ostrzega, gdy ta broń wykonała już Atak Okazyjny w tej rundzie. System sprawdza drogę żetonu na mapie z kwadratami i bez siatki. Na mapie z heksami i bez żetonów kliknij „Atak Okazyjny” na liście reakcji sam.*
 
 ## Poziom 3 – Trening Bojowy
 

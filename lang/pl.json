@@ -1288,7 +1288,9 @@
         "atakZaReakcje": "Atak za Reakcję (nie jest Atakiem Okazyjnym)",
         "pogon": "Pogoń (test Sterowania, potem Atak Okazyjny bez drugiej Reakcji)",
         "akcjaZaReakcje": "Akcja w ramach reakcji (Reakcja → Akcja, poziom Wyczerpania)",
-        "oddanieInicjatywy": "Oddanie inicjatywy (przestawia kolejność w trackerze walki)"
+        "oddanieInicjatywy": "Oddanie inicjatywy (przestawia kolejność w trackerze walki)",
+        "dobycie": "Dobycie (okno wyboru broni i tarcz do ręki)",
+        "jakUnik": "Jakby Unik (zapis Uniku bez rzutu i bez Reakcji)"
       }
     },
     "Warianty": {
@@ -1335,6 +1337,13 @@
         "poPrzygotowaniu": "Po Przygotowaniu w tej turze",
         "poNokaucie": "Po przeciwniku, który stracił przytomność od twojego ataku",
         "drugaInkantacjaWRundzie": "Druga Inkantacja w tej rundzie",
+        "poDobyciu": "Po Dobyciu albo podniesieniu broni w tej turze",
+        "poLabedzimTancu": "Po Łabędzim Tańcu w tej rundzie, przed pierwszym Atakiem Okazyjnym",
+        "postawaSowy": "Trwa Postawa Sowy",
+        "dwieTakieSameReakcje": "Po dwóch takich samych reakcjach w tej turze",
+        "drugaPostawaRozy": "Postawa Róży użyta drugi raz w tej turze",
+        "poWDrzazgach": "Po ataku z „W drzazgi!” w tej turze",
+        "poWybranejAkcji": "Po akcji wybranej przy atucie w tej turze",
         "pierwszaEmocja": "Zaklęcie emocji wybranej jako Pierwsza Emocja",
         "przygotowanieWRundzie": "Po Przygotowaniu w tej rundzie",
         "pierwszyAtakPoPrzygotowaniu": "Pierwszy Atak po Przygotowaniu w tej turze",
@@ -1368,6 +1377,7 @@
         "sojusznicyOkrzykuTura": "sojusznicy dotknięci twoim Okrzykiem w tej turze",
         "inneOkrzykiTura": "różne Okrzyki w tej turze",
         "metryTura": "metry przebyte w tej turze",
+        "metryRunda": "metry przebyte w tej rundzie",
         "obrazeniaImprowizowanej": "podstawowe obrażenia założonej broni improwizowanej",
         "straconeZdrowie": "stracone punkty Zdrowia",
         "przeciwnicyZCelowaniem": "przeciwnicy z twoim znacznikiem Celowania",
@@ -1546,7 +1556,20 @@
         "swobodaDzialania": "Swoboda Działania: pierwsze Słowo Kontroli w turze oddaje Akcję",
         "podtrzymanieZludzen": "Podtrzymanie Złudzeń: lista Iluzji z Pustej Formuły i przypomnienie na początku tury",
         "namacalneIluzje": "Namacalne Iluzje: okno Słowa Żywiołu za Reakcję pisze, czy trwa Pusta Formuła",
-        "blyskawiczneInkantacje": "Błyskawiczne Inkantacje: okno Inkantacji za Reakcję pisze, ile Inkantacji było w tej turze"
+        "blyskawiczneInkantacje": "Błyskawiczne Inkantacje: okno Inkantacji za Reakcję pisze, ile Inkantacji było w tej turze",
+        "rozmycie": "Rozmycie: Gra Cieni liczy się jak Przygotowanie",
+        "wojskowePrzygotowanie": "Wojskowe Przygotowanie: po Przygotowaniu ruch przeciwnika w zasięgu broni białej daje kartę z Atakiem Okazyjnym",
+        "mamCie": "Mam cię!: przy Wojskowym Przygotowaniu także wejście w zasięg; bez limitu Ataków Okazyjnych jedną bronią",
+        "brudnaSztuczkaAtakiem": "Brudne Sztuczki atakiem: w ataku bez broni pozycja „Brudna Sztuczka” zamiast obrażeń",
+        "brudnaSztuczkaWiersz": "Brudna Sztuczka",
+        "brudnaSztuczkaOpis": "bez obrażeń; przy Odepchnięciu każde Przebicie to 1 metr",
+        "zBara": "Z Bara!: atak z tej pozycji ma zaznaczone Odepchnięcie zamiast obrażeń",
+        "stadoHyzar": "Stado Hyżar: okno Odskoku w twojej turze przypomina o atucie",
+        "postawaSowy": "Postawa Sowy: użycie pyta o typ akcji i zapamiętuje go do twojej następnej tury",
+        "nadpobudliwosc": "Nadpobudliwość: okno rzutu zaznacza karę, gdy powtarzasz ostatnie działanie",
+        "podwojneDobycie": "Podwójne Dobycie: Dobycie bierze do ręki dwie rzeczy",
+        "atakZAkcji": "Atak w ramach Akcji Dodatkowej: przycisk otwiera okno ataku, które zużywa koszt tej akcji",
+        "atakObszarowyZAkcji": "Atak obszarowy w ramach Akcji Dodatkowej: przycisk otwiera okno ataku na wszystkich wskazanych i zużywa koszt tej akcji"
       },
       "warunekOpis": "Kiedy działają efekty z odznaczonym „Działa zawsze”, np. „pod działaniem maści”. Na karcie postaci przy atucie albo zdolności pojawia się pole z tą nazwą do zaznaczenia.",
       "sytuacjaDomyslna": "warunek spełniony",
@@ -1903,6 +1926,26 @@
         "jedenCel": "Celowa Pieśń: wskaż klawiszem T jeden żeton, od którego rozejdzie się Okrzyk. Przy kilku wskazanych obszar rozejdzie się od ciebie.",
         "trwa": "Okrzyki postaci {nazwa} działają na polach do {metry} m od niej, do początku jej następnej tury.",
         "trwaOd": "Okrzyki postaci {nazwa} działają na polach do {metry} m od: {cel}, do początku jej następnej tury."
+      }
+    },
+    "ZdarzeniaAkcji": {
+      "warunekSpelniony": "Warunek spełniony: {warunek}.",
+      "bezWarunku": "{nazwa}: warunek nie jest spełniony ({warunek}). Możesz użyć tej pozycji, ale system tego nie zalicza.",
+      "jakUnik": "{nazwa} jest traktowany tak, jakby wykonał Unik.",
+      "postawaSowyPytanie": "Który typ akcji prowokuje twój Atak Okazyjny?",
+      "postawaSowyDopisek": "Atak Okazyjny prowokuje: {typ}.",
+      "postawaSowyTyp": "Prowokuje: {typ}.",
+      "dobyciePytanie": "Zaznacz, co trzymasz w ręku. Jedną reakcją dobywasz: {ile}.",
+      "dobycieLimit": "Do ręki trafia {ile} rzeczy, a jedna reakcja Dobycia pozwala na {limit}.",
+      "dobyte": "W ręku: {co}.",
+      "schowane": "Schowane: {co}.",
+      "drugaOkazja": "Ta broń ({bron}) wykonała już Atak Okazyjny w tej rundzie, a zasady pozwalają na jeden Atak Okazyjny każdą bronią.",
+      "nadpobudliwosc": "{zrodlo}: to samo działanie co ostatnio, kara jest zaznaczona.",
+      "stadoHyzar": "{zrodlo}: Odskok możesz wykonać w dowolnym momencie swojej tury.",
+      "prowokacja": {
+        "ruch": "{kto} rusza się w zasięgu broni postaci {straznik} ({zrodlo}) i prowokuje Atak Okazyjny.",
+        "wyjscie": "{kto} wychodzi z zasięgu broni postaci {straznik} ({zrodlo}) i prowokuje Atak Okazyjny.",
+        "wejscie": "{kto} wchodzi w zasięg broni postaci {straznik} ({zrodlo}) i prowokuje Atak Okazyjny."
       }
     },
     "ZdarzeniaMagii": {

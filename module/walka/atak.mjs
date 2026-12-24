@@ -31,6 +31,8 @@ import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, sasiadujaZetony, z
 import { postacWPyle } from "./obszary-zdolnosci.mjs";
 import { zrodlaZPrzebiegu, skryptyPrzebiegu, pozycjaZaskoczenia, zdarzeniaAtakuNaCele, oznaczenieZKrwawienia } from "../rules/zaskoczenie.mjs";
 import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
+import { zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni } from "../rules/zdarzenia-akcji.mjs";
+import { bronPrzewagi } from "./zdarzenia-akcji.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach } from "../rules/bron.mjs";
 
@@ -348,7 +350,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
       opis: x.rogi ? game.i18n.format("EL.Walka.opisRogow", { ile: obrazeniaRogow(s.atrybuty.sila?.pula ?? 0) })
       : x.pudlo ? game.i18n.format("EL.Walka.opisPudla", { ile: x.pudlo })
       : x.celowaniePoTrafieniu ? L("EL.Walka.opisCelowaniaPoTrafieniu") : x.podwojnePrzebicia ? L("EL.Walka.opisJednegoKlucia")
-      : x.zerujBron ? L("EL.Walka.opisZPrzebic") : x.odrzucenieWlasne ? L("EL.Walka.opisZabiSkok") : x.odrzucenie ? L("EL.Walka.opisOdrzucenia") : x.skrzydla ? L("EL.Walka.opisSkrzydel") : "" })));
+      : x.brudnaSztuczka || x.brudnaSztuczkaZBara ? L("EL.Atut.skrypty.brudnaSztuczkaOpis") : x.zerujBron ? L("EL.Walka.opisZPrzebic") : x.odrzucenieWlasne ? L("EL.Walka.opisZabiSkok") : x.odrzucenie ? L("EL.Walka.opisOdrzucenia") : x.skrzydla ? L("EL.Walka.opisSkrzydel") : "" })));
   // Preparaty nałożone atutem (Podpalona Broń, Salamandra): efekt receptury na celu ataku.
   w.push(...wierszePreparatow(preparatyPostaci(aktor.items.contents), atak)
     .map(x => ({ ...x, opis: game.i18n.format(x.preparat.zawsze ? "EL.Walka.opisPreparatuZawsze" : "EL.Walka.opisPreparatu", { zrodlo: x.preparat.zrodlo }) })));
@@ -503,6 +505,16 @@ function polozenieAtaku(aktor, item, bron, cele, zdolnosc = null) {
 }
 
 /**
+ * Limit jednego Ataku Okazyjnego każdą bronią w rundzie (zasady walki): ostrzeżenie, gdy ta broń już go wykonała
+ * (zapis w pamięci walki, tylko u postaci, które ją prowadzą). Mam cię! (Gwardzista) znosi limit.
+ */
+function uwagaDrugiejOkazji(aktor, item) {
+  if (!aktor.pamiec || (aktor.system.skrypty ?? []).some(x => x.skrypt === "mamCie")) return "";
+  return aktor.licznikZdarzen()(zdarzenieOkazjiBroni(item?.id), "runda") > 0
+    ? game.i18n.format("EL.ZdarzeniaAkcji.drugaOkazja", { bron: item?.name ?? game.i18n.localize("EL.Bron.bezBroni") }) : "";
+}
+
+/**
  * Atak z Zaskoczenia z przebiegu walki (skrypty z polem `zaskoczenie`, rules/zaskoczenie.mjs): Cios znikąd, Przewaga,
  * Zaskakujący Cios, Niespodziewany Strzał, Błyskawiczne Natarcie, a w ataku Zwierzęcego Towarzysza Lot śmierci i Skrycie
  * jego właściciela. Warunki z pamięci walki atakującego; poza walką „nie wiadomo” (pozycja do zaznaczenia).
@@ -515,7 +527,7 @@ function zaskoczenieZPrzebiegu(aktor, item, cele, zdolnosc) {
   if (!skrypty.length) return [];
   const wWalce = !!aktor.pamiec;
   return zrodlaZPrzebiegu(skrypty, { warunek: wWalce ? aktor.warunekZdarzen() : null, licznik: wWalce ? aktor.licznikZdarzen() : null,
-    zdolnosc: zdolnosc?.nazwa ?? "", improwizowana: !!item?.system?.improwizowana, cele });
+    zdolnosc: zdolnosc?.nazwa ?? "", improwizowana: !!item?.system?.improwizowana && bronPrzewagi(aktor, item), cele });
 }
 
 /**
@@ -609,7 +621,7 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const uwaga = [!cele.length ? game.i18n.localize("EL.Atak.bezCeluUwaga")
     : cele.length > limitCelow ? game.i18n.format("EL.Atak.zaDuzoCelow", { ile: cele.length, limit: limitCelow }) : "",
   osobno ? game.i18n.format("EL.Atak.osobneTesty", { zrodlo: zdolnosc.nazwa, ile: cele.length }) : "", ...uwagi,
-  ...(okazyjny ? uwagiTuCieMam(aktor, cele) : [])].filter(Boolean).join(" ");
+  ...(okazyjny ? uwagiTuCieMam(aktor, cele) : []), okazyjny ? uwagaDrugiejOkazji(aktor, item) : ""].filter(Boolean).join(" ");
   const wspolne = { aktor, item, bron, zdolnosc, okazyjny, koszt, ulgi, wiersze, zaskoczenie, wszystkieCele: cele };
 
   const pierwszy = await rzutAtaku(wspolne, osobno ? [cele[0]] : cele, {
@@ -648,7 +660,13 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   if (aktor.system.walka.zamach) zmiany["system.walka.zamach"] = false;
   // Pamięć walki: Atak (Rozpęd, Błyskawiczne Ciosy…) i ulgi kosztu tej zdolności; jeden zapis razem z kosztem.
   // Atak na każdy cel (`atak@<cel>`): Niespodziewany Strzał liczy cele, których postać jeszcze nie atakowała.
-  await zapiszDzialanie(aktor, ulgi, ["atak", ...(okazyjny ? ["atakOkazyjny"] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : []),
+  // Akcje i reakcje (walka/zdarzenia-akcji.mjs): Atak Okazyjny tą bronią, reakcja ataku, „W drzazgi!” (Mocne uderzenia)
+  // i Brudna Sztuczka z okna ataku (Kombinacja).
+  const zaznaczone = (wynik.wybor?.wiersze ?? []).filter(w => w.aktywne);
+  await zapiszDzialanie(aktor, ulgi, ["atak", ...(okazyjny ? ["atakOkazyjny", zdarzenieOkazjiBroni(item?.id)] : []), ...(zdolnosc?.nazwa ? [zdarzenieUzycia(zdolnosc.nazwa)] : []),
+    ...(koszt === "reakcja" ? [zdarzenieReakcjiAtaku(okazyjny, zdolnosc?.nazwa)] : []),
+    ...(zaznaczone.some(w => w.rozpadImprowizowanej) ? ["wDrzazgi"] : []),
+    ...(zaznaczone.some(w => w.brudnaSztuczka) ? [zdarzenieUzycia("Brudne Sztuczki")] : []),
     ...zdarzeniaAtakuNaCele(cele)], { zmiany });
   // Broń: amunicja −1; broń ładowana się rozładowuje, palna zacina się przy mniej niż 3 sukcesach (z pierwszego rzutu).
   const zmianyBroni = {};
@@ -724,6 +742,7 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
     wiersze: gotowyWybor ? gotowyWybor.wiersze
       : [...wierszeAtaku(aktor, item, bron, cele, { okazyjny, zdolnosc, polozenie, zaskoczenie }), ...wiersze, ...wierszeLinii, ...(ulgi.length ? wierszeUlg(aktor, ulgi, koszt) : [])],
     szybki, rodzaj: "atak", trudnosc: false, uwaga, gotowyWybor,
+    dzialanie: koszt === "reakcja" ? zdarzenieReakcjiAtaku(okazyjny, zdolnosc?.nazwa) : "atak",
     przedRzutem: wybor => {
       const trucizny = [];
       let doKrwiobiegu = 0;
@@ -1093,7 +1112,7 @@ export async function rzutObrony(aktor, reakcja = "obrona", { szybki = false } =
   }
   const wynik = await przeprowadzTest(aktor, {
     tytul: game.i18n.localize("EL.Reakcja." + reakcja), wiersze: [...wierszeObrony(aktor, reakcja), ...wierszeUlgObrony(aktor, reakcja)], szybki,
-    rodzaj: "obrona", trudnosc: false, minimum: minimumObrony(aktor),
+    rodzaj: "obrona", trudnosc: false, minimum: minimumObrony(aktor), dzialanie: reakcjaZuzywa ? zdarzenieReakcji(reakcja) : null,
     dodatki: { opis: opisObrony(aktor), reakcja, obronca: stanObroncy(aktor, reakcja) }
   });
   if (wynik && reakcjaZuzywa) await zaplacZaObrone(aktor, reakcja, wynik.wybor?.wiersze);
@@ -1111,7 +1130,8 @@ const wierszeUlgObrony = (aktor, reakcja) =>
 /** Reakcja za Unik albo Parowanie (nic, gdy w oknie zaznaczono ulgę) i zapis w pamięci walki. */
 async function zaplacZaObrone(aktor, reakcja, wiersze = []) {
   if (kosztZWierszy(wiersze, "reakcja").koszt === "reakcja") await aktor.uzyjReakcji();
-  await zapiszDzialanie(aktor, ulgiObrony(reakcja));
+  // „reakcja:unik” także przy darmowym Uniku z ulgi: to ta sama reakcja (Sowia Strategia, Nadpobudliwość).
+  await zapiszDzialanie(aktor, ulgiObrony(reakcja), [zdarzenieReakcji(reakcja)]);
 }
 
 /**
@@ -1168,7 +1188,7 @@ export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, nie
     }, { aktor });
   } else {
     const wynik = await przeprowadzTest(aktor, {
-      tytul, podtytul, wiersze, szybki, rodzaj: "obrona", trudnosc: false, minimum,
+      tytul, podtytul, wiersze, szybki, rodzaj: "obrona", trudnosc: false, minimum, dzialanie: zuzywaReakcje ? zdarzenieReakcji(reakcja) : null,
       dodatki: { odpowiedz, opis: opisObrony(aktor) }
     });
     if (!wynik) return null;

@@ -82,14 +82,22 @@ export function ileZdarzen(pamiec, zdarzenie, okres, klucze) {
 
 /**
  * Czy warunek pamięci jest spełniony (config.WARUNKI_GDY, pole `pamiec`).
- * @param {{po: string, okres: string, przed?: string[], wczesniej?: string, ile?: number}} w
+ * `po` to jedno zdarzenie albo lista (dowolne z nich; przy `ile` i `min` liczą się razem). `min`: zaszło co najmniej
+ * tyle razy (Postawa Róży użyta drugi raz). `powtorzenie`: któreś zdarzenie z tym początkiem zaszło co najmniej `min`
+ * razy (dwie takie same reakcje w turze: „reakcja:”), a `przed` liczy się od ostatniego z nich.
+ * @param {{po?: string|string[], okres: string, przed?: string[], wczesniej?: string, ile?: number, min?: number, powtorzenie?: string}} w
  * @param {string[]} [dodatkowePrzed]  zdarzenia, które też kończą warunek (ulga: samo tańsze działanie)
  */
 export function warunekPamieci(pamiec, klucze, w, dodatkowePrzed = []) {
   const wpis = wpisOkresu(pamiec, w.okres, klucze);
-  if (w.ile !== undefined) return n(wpis?.ile?.[w.po]) === n(w.ile);
+  const lista = w.powtorzenie
+    ? Object.keys(wpis?.ile ?? {}).filter(z => z.startsWith(w.powtorzenie) && n(wpis.ile[z]) >= Math.max(2, n(w.min)))
+    : [w.po].flat().filter(Boolean);
+  const suma = lista.reduce((a, z) => a + n(wpis?.ile?.[z]), 0);
+  if (w.ile !== undefined) return suma === n(w.ile);
+  if (w.min !== undefined && !w.powtorzenie && suma < n(w.min)) return false;
   const k = wpis?.kolejnosc ?? {};
-  const po = n(k[w.po]);
+  const po = Math.max(0, ...lista.map(z => n(k[z])));
   if (!po) return false;
   if (w.wczesniej && !(n(k[w.wczesniej]) > 0 && n(k[w.wczesniej]) < po)) return false;
   return [...(w.przed ?? []), ...dodatkowePrzed].every(z => n(k[z]) < po);

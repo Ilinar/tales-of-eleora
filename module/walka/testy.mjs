@@ -18,6 +18,8 @@ import { warunkiWlasne, wskazaneDalejNiz } from "./polozenie.mjs";
 import { zasiegICeleOkrzyku, uwagiOkrzyku } from "../rules/okrzyki.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
+import { zdarzenieReakcji } from "../rules/zdarzenia-akcji.mjs";
+import { nadpobudliwosc } from "./zdarzenia-akcji.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
 export function modGrupy(aktor, atrybut) {
@@ -127,7 +129,13 @@ export function wierszeZamianyAtrybutu(efekty, test) {
  */
 export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, szybki = false, rodzaj = "test", prog = 4,
   trudnosc = true, domyslnaTrudnosc = 0, wzmocnienia = null, minimum = 0, dodatki = {}, przedRzutem = null,
-  dodatkoweRzuty = [], uwaga = "", spor = null, umiejetnosc = null, gotowyWybor = null, ciagly = null, doliczCiagly = false }) {
+  dodatkoweRzuty = [], uwaga = "", spor = null, umiejetnosc = null, gotowyWybor = null, ciagly = null, doliczCiagly = false, dzialanie = null }) {
+  // Nadpobudliwość: to samo działanie co ostatnio zaznacza karę z atutu (walka/zdarzenia-akcji.mjs).
+  if (dzialanie && !gotowyWybor) {
+    const n = nadpobudliwosc(aktor, wiersze, dzialanie);
+    wiersze = n.wiersze;
+    uwaga = [uwaga, n.uwaga].filter(Boolean).join(" ");
+  }
   // Test ciągły (rules/ciagly.mjs): próba z ramki nie ma Trudności, a zwykły test może dopisać sukcesy do testu ciągłego.
   if (ciagly) { trudnosc = false; uwaga = [uwaga, napisCiaglego(ciagly)].filter(Boolean).join(" "); }
   // Test sporny: tylko z okna (Shift+klik rzuca zwykły test), gdy są zaznaczone cele inne niż testujący.
@@ -269,7 +277,7 @@ export function wierszeStatystyki(aktor, klucz) {
  * działanie dla efektów „ulga” (Odskok z listy akcji: `{cel: "akcja", nazwa}`); okno dostaje pozycje kosztu, a po rzucie
  * działanie trafia do pamięci walki (które to w walce).
  */
-export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = null, podtytul = "", ulgi = [] } = {}) {
+export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = null, podtytul = "", ulgi = [], uwaga = "" } = {}) {
   const def = STATYSTYKI_TESTU[klucz];
   if (!def) return null;
   const naReakcje = !!(reakcja ?? def.reakcja);
@@ -277,16 +285,20 @@ export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = n
   const wynik = await przeprowadzTest(aktor, {
     tytul: game.i18n.localize(def.etykieta), podtytul: podtytul ? game.i18n.localize(podtytul) : "",
     wiersze: [...wierszeStatystyki(aktor, klucz), ...(co.length ? wierszeUlg(aktor, co, "reakcja") : [])],
-    szybki, spor: kluczTestu({ statystyka: klucz }), doliczCiagly: true,
-    dodatki: { test: { statystyka: klucz } }
+    szybki, spor: kluczTestu({ statystyka: klucz }), doliczCiagly: true, uwaga,
+    dodatki: { test: { statystyka: klucz } }, dzialanie: naReakcje ? zdarzenieReakcji(reakcjaStatystyki(klucz)) : null
   });
   if (wynik && naReakcje) {
     const { koszt } = kosztZWierszy(wynik.wybor?.wiersze ?? [], "reakcja");
     if (koszt === "reakcja") await aktor.uzyjReakcji();
   }
-  if (wynik && co.length) await zapiszDzialanie(aktor, co);
+  // Reakcja w pamięci walki (Sowia Strategia, Nadpobudliwość): „reakcja:odskok”, „reakcja:wyzwolenie”.
+  if (wynik && (co.length || naReakcje)) await zapiszDzialanie(aktor, co, naReakcje ? [zdarzenieReakcji(reakcjaStatystyki(klucz))] : []);
   return wynik;
 }
+
+/** Nazwa reakcji testu statystyki w pamięci walki: Odskok albo Wyzwolenie (Hart, Zwinność). */
+const reakcjaStatystyki = klucz => klucz === "odskok" ? "odskok" : "wyzwolenie";
 
 /** „Test ciągły: 7 / 15 sukcesów, próba 4 (1 dzień).” pod listą w oknie próby. */
 function napisCiaglego(item) {

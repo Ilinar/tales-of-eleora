@@ -9,7 +9,7 @@
  * Bez globali Foundry (testy w Node).
  */
 import { dzialaPrzedmiot } from "./atuty.mjs";
-import { DARMOWE_DZIALANIA, PREPARATY_ATUTOW, ZASOBY, KOMENDY, KOSZTY_KOMENDY, UMIEJETNOSCI, SKRYPTY_ATUTOW } from "../config.mjs";
+import { DARMOWE_DZIALANIA, PREPARATY_ATUTOW, ZASOBY, KOMENDY, KOSZTY_KOMENDY, UMIEJETNOSCI, SKRYPTY_ATUTOW, WARUNKI_GDY } from "../config.mjs";
 
 /**
  * Koszt z nawiasu: „akcja Ruchu”, „reakcja”, „reakcja Ataku Okazyjnego”, „akcja lub reakcja Ataku”, „darmowa akcja”.
@@ -29,7 +29,7 @@ export function parsujKoszt(tekst) {
 }
 
 /** Skrypty Akcji Dodatkowej bestii, które robią z niej atak bez względu na koszt (Zamaszysty Atak Lwa ma koszt „akcja”). */
-const SKRYPTY_ATAKU = new Set(["zamaszystyAtakBestii"]);
+const SKRYPTY_ATAKU = new Set(["zamaszystyAtakBestii", "atakZAkcji", "atakObszarowyZAkcji"]);
 
 /**
  * Czy Akcja Dodatkowa bestii (`rodzaj: akcja`) otwiera okno ataku: koszt „akcja Ataku” albo skrypt ataku (SKRYPTY_ATAKU).
@@ -218,7 +218,8 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
     const kosztAkcji = item.system?.rodzaj === "akcja" ? parsujKoszt(item.system?.kosztAkcji) : null;
     if (kosztAkcji) dodaj({ nazwa: item.name, koszt: kosztAkcji, opis: item.system.opis ?? "" },
       { zrodlo: "", grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#akcja`,
-        ...(akcjaZAtakiem(item.system) ? { wywolanie: "atak" } : {}) });
+        // Atak w ramach Reakcji (Bycza Szarża) nie jest Atakiem Okazyjnym.
+        ...(akcjaZAtakiem(item.system) ? { wywolanie: kosztAkcji.rodzaj === "reakcja" ? "atakZaReakcje" : "atak" } : {}) });
     // Wyłączenie atutu wyłącza tylko jego opis i efekty, nie przycisk Akcji dodatkowej.
     if (item.system?.aktywna === false) return;
     const komendy = (item.system?.efekty ?? []).filter(e => e.rodzaj === "komenda")
@@ -233,6 +234,8 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
     }
     for (const e of item.system?.efekty ?? []) {
       const opis = e.opis ? `<p>${escape(e.opis)}</p>` : "";
+      // Warunek z pamięci walki (Płynny Ruch po Dobyciu): lista podświetla przycisk, gdy warunek jest spełniony.
+      const gdy = WARUNKI_GDY[e.gdy]?.pamiec ? { gdy: e.gdy } : {};
       if (e.rodzaj === "reakcja") {
         // Atak Okazyjny (Kontra, Moment Słabości) albo atak za Reakcję (Pikujący Sokół): okno ataku, które zużywa
         // Reakcję, z osobnym kluczem jak przy „darmowe”. Bez „atak”: sama reakcja z opisem.
@@ -240,13 +243,13 @@ export function zdolnosciPostaci({ archetypy = [], items = [], podstawowe = [], 
         dodaj({ nazwa: r.nazwa, koszt: r.koszt, opis },
           { zrodlo: item.name, grupa, itemId: item.id, ...opcje,
             ...(r.klucz ? { kluczId: `${opcje.kluczId ?? item.id}${r.klucz}`, wywolanie: r.wywolanie } : {}),
-            ...(r.zasieg ? { zasieg: r.zasieg } : {}) });
+            ...(r.zasieg ? { zasieg: r.zasieg } : {}), ...gdy });
       } else if (e.rodzaj === "darmowe") {
         const z = pozycjaDarmowa(e, item.name);
         // Osobny klucz: ramka w opisie atutu może mieć tę samą nazwę (Postawa Sowy).
         if (z) dodaj({ nazwa: z.nazwa, koszt: z.koszt, opis },
           { zrodlo: item.name, grupa, itemId: item.id, ...opcje, kluczId: `${opcje.kluczId ?? item.id}#darmowe`, wywolanie: z.wywolanie, zasob: z.zasob,
-            ...(z.umiejetnosc ? { umiejetnosc: z.umiejetnosc } : {}) });
+            ...(z.umiejetnosc ? { umiejetnosc: z.umiejetnosc } : {}), ...gdy });
       }
     }
     // Preparat w walce (PREPARATY_ATUTOW): pozycja, która zakłada na postać efekt z wybraną recepturą.

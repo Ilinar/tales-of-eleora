@@ -289,7 +289,10 @@ export const WYWOLANIA = {
   atakZaReakcje: "EL.Zdolnosc.wywolanie.atakZaReakcje",
   pogon: "EL.Zdolnosc.wywolanie.pogon",
   akcjaZaReakcje: "EL.Zdolnosc.wywolanie.akcjaZaReakcje",
-  oddanieInicjatywy: "EL.Zdolnosc.wywolanie.oddanieInicjatywy"
+  oddanieInicjatywy: "EL.Zdolnosc.wywolanie.oddanieInicjatywy",
+  // Dobycie: okno wyboru broni i tarcz do ręki (walka/zdarzenia-akcji.mjs).
+  dobycie: "EL.Zdolnosc.wywolanie.dobycie",
+  jakUnik: "EL.Zdolnosc.wywolanie.jakUnik"
 };
 
 /** Zdrowie odzyskiwane działaniem „leczenie” (Łza Życia). */
@@ -379,6 +382,9 @@ export const DARMOWE_DZIALANIA = {
   // Akcja w ramach reakcji (Dziki Ruch, plemię Turianie): −1 Reakcja, +1 Akcja i 1 poziom Zmęczenia w efekcie
   // „Wyczerpanie” do końca następnej tury postaci (rules/wyczerpanie.mjs).
   akcjaZaReakcje: { koszt: "reakcja", wywolanie: "akcjaZaReakcje" },
+  // Postać jest traktowana tak, jakby wykonała Unik (Mignięcie przy Wymuszonym Ruchu): zdarzenie „unik” w pamięci walki
+  // bez rzutu i bez Reakcji (Gibkość, Rytm).
+  jakUnik:       { koszt: "darmowy Unik", wywolanie: "jakUnik" },
   inne:          { koszt: "darmowe działanie", wywolanie: null }
 };
 
@@ -905,7 +911,8 @@ export const WARUNKI_GDY = {
   zaslonaWRundzie: { etykieta: "EL.Atut.gdy.zaslonaWRundzie", pamiec: { po: "zaslona", okres: "runda" } },
   // `wlasnaTura`: twoja ostatnia tura; trwa w cudzych turach, w których się bronisz (Zasłona działa do twojej następnej tury).
   zaslonaPoAtaku: { etykieta: "EL.Atut.gdy.zaslonaPoAtaku", pamiec: { po: "zaslona", okres: "wlasnaTura", wczesniej: "atak" } },
-  brudneSztuczkiWRundzie: { etykieta: "EL.Atut.gdy.brudneSztuczkiWRundzie", pamiec: { po: "uzycie:brudne sztuczki", okres: "runda" } },
+  // Brudna Sztuczka z listy reakcji, z okna ataku bez broni (Zbir, poziom 3) albo z Z Bara! (Kombinacja).
+  brudneSztuczkiWRundzie: { etykieta: "EL.Atut.gdy.brudneSztuczkiWRundzie", pamiec: { po: ["uzycie:brudne sztuczki", "uzycie:z bara!"], okres: "runda" } },
   pierwszyAtakPoAnalizie: { etykieta: "EL.Atut.gdy.pierwszyAtakPoAnalizie", pamiec: { po: "uzycie:analiza", okres: "tura", przed: ["atak"] } },
   czwartyOkrzyk: { etykieta: "EL.Atut.gdy.czwartyOkrzyk", pamiec: { po: "okrzyk", okres: "tura", ile: 3 } },
   // Przeciwnik stracił przytomność od ataku postaci w tej walce (zdarzenie „nokaut”, walka/pamiec.mjs → poTrafieniu). Przy
@@ -915,6 +922,23 @@ export const WARUNKI_GDY = {
   poNokaucie: { etykieta: "EL.Atut.gdy.poNokaucie", pamiec: { po: "nokaut", okres: "walka", pytaj: true } },
   // Inkantacje zapisane w pamięci walki (walka/zdarzenia-magii.mjs): ta Inkantacja jest drugą w rundzie (Ciągłość Inkantacji).
   drugaInkantacjaWRundzie: { etykieta: "EL.Atut.gdy.drugaInkantacjaWRundzie", pamiec: { po: "inkantacja", okres: "runda", ile: 1 } },
+  // Akcje i reakcje zapisane w pamięci walki (walka/zdarzenia-akcji.mjs). Przy efektach „darmowe” i „reakcja” warunek
+  // podświetla przycisk na liście akcji, a użycie bez niego tylko ostrzega; pozycja „darmowe” kończy swój warunek
+  // (Płynny Ruch raz po każdym Dobyciu).
+  // Dobycie, Zgarnięcie, Szybka Wymiana albo Zawsze przygotowany w tej turze (Płynny Ruch).
+  poDobyciu: { etykieta: "EL.Atut.gdy.poDobyciu", pamiec: { po: ["uzycie:dobycie", "uzycie:zgarnięcie", "uzycie:szybka wymiana", "uzycie:zawsze przygotowany"], okres: "tura" } },
+  // Łabędzi Taniec w tej rundzie i od niego jeszcze bez Ataku Okazyjnego (Morderczy Taniec).
+  poLabedzimTancu: { etykieta: "EL.Atut.gdy.poLabedzimTancu", pamiec: { po: "uzycie:łabędzi taniec", okres: "runda", przed: ["atakOkazyjny"] } },
+  // Postawa Sowy w twojej ostatniej turze (trwa do twojej następnej tury).
+  postawaSowy: { etykieta: "EL.Atut.gdy.postawaSowy", pamiec: { po: "uzycie:postawa sowy", okres: "wlasnaTura" } },
+  // Dwie takie same reakcje w tej turze (Sowia Strategia; zdarzenia „reakcja:<nazwa>”).
+  dwieTakieSameReakcje: { etykieta: "EL.Atut.gdy.dwieTakieSameReakcje", pamiec: { powtorzenie: "reakcja:", min: 2, okres: "tura" } },
+  // Postawa Róży użyta drugi raz w twojej turze (premia trwa do twojej następnej tury).
+  drugaPostawaRozy: { etykieta: "EL.Atut.gdy.drugaPostawaRozy", pamiec: { po: "uzycie:postawa róży", okres: "wlasnaTura", min: 2 } },
+  // Atak z zaznaczonym „W drzazgi!” w tej turze (Mocne uderzenia: darmowa Reakcja Bojowa).
+  poWDrzazgach: { etykieta: "EL.Atut.gdy.poWDrzazgach", pamiec: { po: "wDrzazgi", okres: "tura" } },
+  // Akcja wybrana przy atucie (nazwa w nawiasie, rules/zdarzenia-akcji.mjs → warunekWyboru) w tej turze (Komendy Bojowe).
+  poWybranejAkcji: { etykieta: "EL.Atut.gdy.poWybranejAkcji", pamiec: { wybor: true, okres: "tura" } },
   // Warunki okna zaklęcia (rules/zdarzenia-magii.mjs → warunkiZaklecia): sprawdza je okno Inkantacji z danych zaklęcia, więc
   // działają tylko przy efektach magii (maZawezenieZaklec). `pierwszaEmocja`: zaklęcie tej emocji, którą postać wybrała
   // jako Pierwszą Emocję (pole w sekcji Dzika Magia).
@@ -956,6 +980,8 @@ export const LICZNIKI_ZDARZEN = {
   sojusznicyOkrzykuTura: { etykieta: "EL.Atut.liczniki.sojusznicyOkrzykuTura", zdarzenia: ["sojusznikOkrzyku"], okres: "tura" },
   inneOkrzykiTura: { etykieta: "EL.Atut.liczniki.inneOkrzykiTura", rozne: "okrzyk:", okres: "tura" },
   metryTura: { etykieta: "EL.Atut.liczniki.metryTura", postac: "metry" },
+  // Metry z całej rundy: ruchy żetonu zapisane w pamięci walki (walka/zdarzenia-akcji.mjs; Zawsze w ruchu).
+  metryRunda: { etykieta: "EL.Atut.liczniki.metryRunda", postac: "metryRunda" },
   straconeZdrowie: { etykieta: "EL.Atut.liczniki.straconeZdrowie", postac: "straconeZdrowie" },
   przeciwnicyZCelowaniem: { etykieta: "EL.Atut.liczniki.przeciwnicyZCelowaniem", postac: "celowanie" },
   // Podstawowe obrażenia założonej broni improwizowanej (rules/bron.mjs → obrazeniaImprowizowanej). `rozpad`: zaznaczona
@@ -1390,7 +1416,32 @@ export const SKRYPTY_ATUTOW = {
   // czy trwa Pusta Formuła. Wolni Magowie: okno Inkantacji za Reakcję pisze, ile Inkantacji było w tej turze.
   podtrzymanieZludzen: { etykieta: "EL.Atut.skrypty.podtrzymanieZludzen", pamiec: true },
   namacalneIluzje: { etykieta: "EL.Atut.skrypty.namacalneIluzje" },
-  blyskawiczneInkantacje: { etykieta: "EL.Atut.skrypty.blyskawiczneInkantacje", pamiec: true }
+  blyskawiczneInkantacje: { etykieta: "EL.Atut.skrypty.blyskawiczneInkantacje", pamiec: true },
+  // Akcje i reakcje w pamięci walki (walka/zdarzenia-akcji.mjs, rules/zdarzenia-akcji.mjs).
+  // Rozmycie (Cień): reakcja Gra Cieni liczy się jak Przygotowanie.
+  rozmycie: { etykieta: "EL.Atut.skrypty.rozmycie", przygotowanie: { zdarzenie: "uzycie:gra cieni" } },
+  // Wojskowe Przygotowanie (Wojownik): po Przygotowaniu w twojej turze ruch przeciwnika w zasięgu twojej broni białej
+  // albo wyjście z niego daje kartę z przyciskiem Ataku Okazyjnego; Mam cię! (Gwardzista): także wejście w zasięg i bez
+  // ostrzeżenia o drugim Ataku Okazyjnym tą samą bronią w rundzie.
+  wojskowePrzygotowanie: { etykieta: "EL.Atut.skrypty.wojskowePrzygotowanie", pamiec: true },
+  mamCie: { etykieta: "EL.Atut.skrypty.mamCie" },
+  // Brudne Sztuczki atakiem (Zbir): pozycja okna ataku bez broni, która robi z ataku Brudną Sztuczkę.
+  brudnaSztuczkaAtakiem: { etykieta: "EL.Atut.skrypty.brudnaSztuczkaAtakiem", pamiec: true },
+  // Z Bara! (Zbir): okno ataku z tej pozycji ma zaznaczone Odepchnięcie zamiast obrażeń.
+  zBara: { etykieta: "EL.Atut.skrypty.zBara", pamiec: true },
+  // Stado Hyżar: okno Odskoku w twojej turze pisze, że atut na to pozwala.
+  stadoHyzar: { etykieta: "EL.Atut.skrypty.stadoHyzar" },
+  // Postawa Sowy: użycie pyta o typ akcji i zapamiętuje go w pamięci walki.
+  postawaSowy: { etykieta: "EL.Atut.skrypty.postawaSowy", pamiec: true },
+  // Nadpobudliwość: okno rzutu zaznacza karę, gdy to samo działanie co ostatnio (pamięć walki).
+  nadpobudliwosc: { etykieta: "EL.Atut.skrypty.nadpobudliwosc", pamiec: true },
+  // Podwójne Dobycie: Dobycie bierze do ręki dwie rzeczy.
+  podwojneDobycie: { etykieta: "EL.Atut.skrypty.podwojneDobycie" },
+  // Akcja Dodatkowa bestii z atakiem w ramach tej samej Akcji albo Reakcji (Bycza Szarża, Wzbicie): okno ataku
+  // zużywa koszt akcji, a efekt akcji ma przycisk „Nałóż” na karcie ataku.
+  atakZAkcji: { etykieta: "EL.Atut.skrypty.atakZAkcji" },
+  // To samo dla ataku obszarowego (Wzbicie): atak obejmuje wszystkich wskazanych.
+  atakObszarowyZAkcji: { etykieta: "EL.Atut.skrypty.atakObszarowyZAkcji" }
 };
 
 /**

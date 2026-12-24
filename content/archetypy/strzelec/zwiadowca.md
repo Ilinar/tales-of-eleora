@@ -46,11 +46,11 @@ skrypty:
     odPoziomu: 3
 # Efekty zdolności (odPoziomu: poziom zdolności).
 efekty:
-  # Poziom 1 – Zawsze w ruchu: 1 kość do ataku Dystansowego za każde 3 metry przebyte w tej turze.
+  # Poziom 1 – Zawsze w ruchu: 1 kość do ataku Dystansowego za każde 3 metry przebyte w tej rundzie.
   - pula: atak
     wartosc: 1
     atak: dystans
-    zaKazde: metryTura
+    zaKazde: metryRunda
     coIle: 3
     odPoziomu: 1
   # Poziom 5 – Przeładowanie w Biegu: darmowe Przeładowanie raz za każde 3 metry ruchu.
@@ -62,7 +62,7 @@ efekty:
 
 Za każde przebyte 3 metry otrzymujesz 1 kostkę do puli wszystkich następnych ataków Dystansowych w tej rundzie.
 
-*W Foundry: okno ataku dystansowego ma pozycję „Zawsze w ruchu” z metrami, które żeton przebył w tej turze, i dodaje 1 kość za każde pełne 3 metry. Foundry pamięta drogę żetonu tylko w bieżącej turze, więc ruch z wcześniejszych tur tej rundy dopisz w oknie sam.*
+*W Foundry: okno ataku dystansowego ma pozycję „Zawsze w ruchu” z metrami, które żeton przebył w tej rundzie, i dodaje 1 kość za każde pełne 3 metry. System dodaje metry po każdym ruchu żetonu w walce, także w cudzych turach. Ruchu cofniętego klawiszami Ctrl+Z nie odejmuje, więc wtedy popraw liczbę w oknie.*
 
 ## Poziom 2 – Wspólny Cel
 

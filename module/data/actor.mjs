@@ -8,7 +8,8 @@ import { efektyAtutow, dzialaPrzedmiot, wlaczWarunki } from "../rules/atuty.mjs"
 import { liczbaLez } from "../rules/heroizm.mjs";
 import { premiaInstrumentu } from "../rules/bard.mjs";
 import { skryptyAtutow } from "../rules/skrypty.mjs";
-import { stanPamieci, dodajLiczby } from "../rules/pamiec.mjs";
+import { stanPamieci, dodajLiczby, zPamieci } from "../rules/pamiec.mjs";
+import { metryWRundzie } from "../rules/zdarzenia-akcji.mjs";
 import { kosztPostaci, MNOZNIK_TYPU, FLAGA_TRENINGI } from "../rules/rozwoj.mjs";
 import { TWORZENIE_DOMYSLNE } from "../rules/tworzenie.mjs";
 import { migrujCelowanie } from "../rules/celowanie.mjs";
@@ -203,6 +204,8 @@ export class PostacData extends foundry.abstract.TypeDataModel {
     const walka = this.parent?.stanPamieciWalki?.() ?? null;
     const { spelnione, liczby } = stanPamieci(walka?.pamiec ?? null, walka?.klucze ?? {}, {
       metry: walka?.metry ?? 0,
+      // Zawsze w ruchu: metry z całej rundy (zapis po każdym ruchu, walka/zdarzenia-akcji.mjs), co najmniej te z tej tury.
+      metryRunda: Math.max(metryWRundzie(zPamieci(walka?.pamiec, "metryRundy"), walka?.klucze?.runda ?? null), walka?.metry ?? 0),
       straconeZdrowie: (Number(this.zdrowie?.fizyczne) || 0) + (Number(this.zdrowie?.obuchowe) || 0),
       celowanie: (this.walka?.cele ?? []).filter(c => (Number(c.poziom) || 0) > 0).length,
       obrazeniaImprowizowanej: obrazeniaImprowizowanej(przedmioty)

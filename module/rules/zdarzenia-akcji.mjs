@@ -1,0 +1,115 @@
+/**
+ * Akcje i reakcje zapisywane w pamięci walki (docs/LICZENIE-STAN.md, partia 1.2). Czyste reguły bez globali Foundry;
+ * zapis, karty w czacie i ruch żetonów są w walka/zdarzenia-akcji.mjs.
+ */
+
+const n = v => Number(v) || 0;
+const norm = s => String(s ?? "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
+
+/** Zdarzenie użytej reakcji o tej nazwie (dwie takie same reakcje w turze, Sowia Strategia): „reakcja:unik”. */
+export const zdarzenieReakcji = nazwa => `reakcja:${norm(nazwa)}`;
+
+/**
+ * Reakcja ataku za Reakcję: Atak Okazyjny albo atak z pozycji o tej nazwie (Pikujący Sokół, Bycza Szarża).
+ * @param {boolean} okazyjny
+ * @param {string} [nazwa]  nazwa zdolności, z której idzie atak
+ */
+export const zdarzenieReakcjiAtaku = (okazyjny, nazwa) => zdarzenieReakcji(okazyjny ? "atak okazyjny" : nazwa || "atak");
+
+/** Zdarzenie Ataku Okazyjnego tą bronią (limit jednego Ataku Okazyjnego każdą bronią, Mam cię!). */
+export const zdarzenieOkazjiBroni = id => `atakOkazyjny@${id || "bezBroni"}`;
+
+/** Zdarzenia działań, które Nadpobudliwość porównuje, gdy w zapisie nie ma reakcji (kolejność: ważniejsze najpierw). */
+const DZIALANIA = ["atak", "inkantacja", "okrzyk", "przygotowanie", "zaslona", "przeladowanie"];
+
+/**
+ * Jakim działaniem był zapis pamięci (Nadpobudliwość: dwie takie same akcje albo reakcje z rzędu): reakcja z nazwą,
+ * jedno z DZIALANIA albo użycie pozycji listy akcji („uzycie:interakcja”). null, gdy zapis nie jest działaniem
+ * (trafienie, nokaut, wyzwolenie formuły…).
+ * @param {string[]} zdarzenia
+ * @returns {string|null}
+ */
+export function kluczDzialania(zdarzenia = []) {
+  return zdarzenia.find(z => z.startsWith("reakcja:")) ?? DZIALANIA.find(d => zdarzenia.includes(d))
+    ?? zdarzenia.find(z => z.startsWith("uzycie:")) ?? null;
+}
+
+/** Akcje do wyboru przy Komendach Bojowych (nazwa w nawiasie przy atucie) i ich zdarzenia w pamięci walki. */
+export const WYBRANE_AKCJE = {
+  "przeładowanie": "przeladowanie", "inkantacja": "inkantacja", "celowanie": "uzycie:celowanie",
+  "zasłona": "zaslona", "interakcja": "uzycie:interakcja"
+};
+
+/**
+ * Warunek ulgi z akcją wybraną przy atucie (Komendy Bojowe: „Komendy Bojowe (Celowanie)”): warunek pamięci z `wybor`
+ * dostaje `po` z nazwy w nawiasie. null, gdy nazwa nie ma znanej akcji (pozycja zostaje do zaznaczenia).
+ * @param {{okres: string, wybor: true}} w
+ * @param {string} zrodlo  nazwa atutu na postaci
+ */
+export function warunekWyboru(w, zrodlo) {
+  const m = /\(([^)]+)\)\s*$/.exec(String(zrodlo ?? ""));
+  const po = m ? WYBRANE_AKCJE[norm(m[1])] : null;
+  return po ? { okres: w.okres, po } : null;
+}
+
+/**
+ * Czy ruch przeciwnika prowokuje Atak Okazyjny przy Wojskowym Przygotowaniu: kolejne pola drogi (pierwsze to start)
+ * w zasięgu broni białej albo poza nim. Ruch z pola w zasięgu na pole w zasięgu i wyjście z zasięgu prowokują; wejście
+ * w zasięg tylko z Mam cię! (`wejscie`).
+ * @param {boolean[]} wZasiegu  dla każdego pola drogi, czy jest w zasięgu
+ * @param {{wejscie?: boolean}} [o]
+ * @returns {"ruch"|"wyjscie"|"wejscie"|null}  pierwszy powód
+ */
+export function prowokacjaRuchu(wZasiegu = [], { wejscie = false } = {}) {
+  for (let i = 1; i < wZasiegu.length; i++) {
+    const przed = !!wZasiegu[i - 1], teraz = !!wZasiegu[i];
+    if (przed && teraz) return "ruch";
+    if (przed && !teraz) return "wyjscie";
+    if (!przed && teraz && wejscie) return "wejscie";
+  }
+  return null;
+}
+
+/**
+ * Pola drogi żetonu co jedno pole (w polach siatki, zaokrąglone): kolejne różne pola od startu. Punkty co pół pola dałyby
+ * „ruch w zasięgu” już przy wejściu na jedno pole.
+ * @param {{x: number, y: number}[]} punkty  punkty drogi w polach (lewy górny róg żetonu)
+ */
+export function polaDrogi(punkty = []) {
+  const wynik = [];
+  for (const p of punkty) {
+    const pole = { x: Math.round(n(p.x)), y: Math.round(n(p.y)) };
+    const ost = wynik.at(-1);
+    if (!ost || ost.x !== pole.x || ost.y !== pole.y) wynik.push(pole);
+  }
+  return wynik;
+}
+
+/**
+ * Metry przebyte w tej rundzie (Zawsze w ruchu): zapis z pamięci walki `{runda, metry}` liczy się tylko w tej samej rundzie.
+ * @param {{runda?: string, metry?: number}|undefined} zapis
+ * @param {string|null} runda  klucz rundy (rules/pamiec.mjs → kluczRundy)
+ */
+export const metryWRundzie = (zapis, runda) => runda && zapis?.runda === runda ? n(zapis.metry) : 0;
+
+/** Nowy zapis metrów rundy po ruchu żetonu (zaokrąglony do 0,1 m). */
+export const dodajMetry = (zapis, runda, metry) =>
+  ({ runda, metry: Math.round((metryWRundzie(zapis, runda) + Math.max(0, n(metry))) * 10) / 10 });
+
+/**
+ * Przedmioty do Dobycia: bronie (bez Pięści i części ciała) i tarcze, założone albo nie. Ile można dobyć jedną reakcją:
+ * 1, z Podwójnym Dobyciem 2 (więcej tylko ostrzega).
+ * @param {{id: string, name: string, type: string, system: object}[]} items
+ * `pole`: pole „w ręku” przedmiotu (broń: `zalozona`, tarcza: `uzywana`).
+ * @returns {{id: string, nazwa: string, zalozona: boolean, pole: string}[]}
+ */
+export function przedmiotyDobycia(items = []) {
+  return items.filter(i => (i.type === "bron" && !i.system?.bezBroni && !i.system?.naturalna) || i.type === "tarcza")
+    .map(i => {
+      const pole = i.type === "tarcza" ? "uzywana" : "zalozona";
+      return { id: i.id, nazwa: i.name, zalozona: i.system?.[pole] !== false, pole };
+    });
+}
+
+/** Ile rzeczy dobywa jedna reakcja Dobycia. */
+export const limitDobycia = podwojne => podwojne ? 2 : 1;

@@ -26,7 +26,16 @@ efekty:
   # Poziom 10 – Płynny Ruch: darmowy Atak Okazyjny bronią, którą właśnie dobywasz albo podnosisz.
   - darmowe: atakOkazyjny
     opis: Gdy dobywasz albo podnosisz broń, także Improwizowaną; tą bronią, na przeciwnika w jej zasięgu.
+    gdy: poDobyciu
     odPoziomu: 10
+  # Poziom 6 – Mocne uderzenia: po ataku z „W drzazgi!” w tej turze Brudne Sztuczki bez Reakcji (raz).
+  - ulga: akcja
+    nazwa: Brudne Sztuczki
+    koszt: darmowa
+    zawsze: false
+    gdy: poWDrzazgach
+    opis: Po Ataku z zaznaczonym „W drzazgi!” w tej turze.
+    odPoziomu: 6
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 1 – Przedłużenie Pięści: broń improwizowana bez kary, z pozycją testu Walki Wręcz w oknie ataku.
@@ -73,7 +82,7 @@ Zawsze gdy podnosisz Broń Improwizowaną, możesz wybrać jedną z Reakcji Bojo
 
 Gdy używasz W Drzazgi w czasie Ataku, możesz wykonać darmową Reakcję Bojową.
 
-*W Foundry: system tego nie liczy. Reakcję Bojową wykonaj przyciskiem z listy reakcji i oddaj Reakcję na karcie (pole Reakcje).*
+*W Foundry: gdy w oknie ataku zaznaczysz „W drzazgi!”, do końca tury przycisk „Brudne Sztuczki” na liście reakcji raz nie zużywa Reakcji (koszt „Mocne uderzenia: Darmowa”). Bez tego okno pyta o koszt, a ty wybierasz. Inną Reakcję Bojową wykonaj przyciskiem z listy reakcji i oddaj Reakcję na karcie (pole Reakcje).*
 
 ## Poziom 7 – Tym też potrafię!
 
@@ -85,7 +94,7 @@ Gdy podczas Zgarnięcia podniesiesz zwykłą broń, możesz potraktować ją jak
 
 Wszystkie twoje ataki właśnie podniesioną Bronią Improwizowaną są Atakami z Zaskoczenia.
 
-*W Foundry: gdy w tej turze użyjesz przycisku „Zgarnięcie”, okno ataku Bronią Improwizowaną ma zaznaczoną pozycję „Atak z Zaskoczenia”: cel broni się jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same. System nie sprawdza, czy atakujesz właśnie podniesioną bronią. Gdy postaci nie ma na liście walki, zaznacz tę pozycję sam.*
+*W Foundry: gdy w tej turze użyjesz przycisku „Zgarnięcie”, okno ataku Bronią Improwizowaną ma zaznaczoną pozycję „Atak z Zaskoczenia”: cel broni się jak Zaskoczony, a premie do ataków z Zaskoczenia zaznaczają się same. Gdy po Zgarnięciu dodasz broń na kartę albo weźmiesz ją do ręki w Ekwipunku, system ją zapamięta i zaznaczy pozycję tylko przy ataku tą bronią. Gdy postaci nie ma na liście walki, zaznacz tę pozycję sam.*
 
 ## Poziom 9 – Szybka Wymiana
 
@@ -97,4 +106,4 @@ Zawsze gdy stracisz broń, możesz natychmiast podnieść lub wyciągnąć inną
 
 Zawsze gdy dobywasz lub podnosisz broń (również Improwizowaną), możesz natychmiast wykonać nią darmowy Atak Okazyjny na przeciwnika w jej zasięgu.
 
-*W Foundry: wśród darmowych działań jest przycisk „Płynny Ruch”: otwiera okno Ataku Okazyjnego, które nie zużywa Reakcji. Wybierz w nim broń, którą właśnie dobyłeś albo podniosłeś. System nie sprawdza, czy to zrobiłeś.*
+*W Foundry: wśród darmowych działań jest przycisk „Płynny Ruch”: otwiera okno Ataku Okazyjnego, które nie zużywa Reakcji. Po Dobyciu, Zgarnięciu albo Szybkiej Wymianie w tej turze przycisk jest podświetlony, a po ataku gaśnie do następnego Dobycia. Użyty bez tego tylko ostrzega. Wybierz w oknie broń, którą właśnie dobyłeś albo podniosłeś.*

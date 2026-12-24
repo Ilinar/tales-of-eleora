@@ -681,6 +681,23 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** kartę Ataku Okazyjnego u gracza i u MG, Ciągłość przy drugiej Inkantacji, Echo
   po dwóch Gusłach, Wyzwolenie Formuły z Łańcuchem i oddaną Akcję przy Swobodzie.
 
+### System pamięta akcje i reakcje w walce
+- **Przyciski, które się podświetlają:** Płynny Ruch po Dobyciu albo Zgarnięciu, Morderczy Taniec po Łabędzim Tańcu,
+  „Postawa Sowy: Atak Okazyjny” po Postawie Sowy (podpowiedź podaje wybrany typ akcji) i Sowia Strategia po dwóch
+  takich samych reakcjach. Użyte bez warunku tylko ostrzegają.
+- **Atak Okazyjny po ruchu wroga:** Wojownik po Przygotowaniu dostaje kartę z przyciskiem, gdy wróg rusza się w zasięgu
+  jego broni albo z niego wychodzi; Gwardzista z Mam cię! także przy wejściu w zasięg. Okno Ataku Okazyjnego ostrzega
+  przed drugim takim atakiem tą samą bronią w rundzie.
+- **Dobycie** z listy reakcji otwiera okno z bronią i tarczami i przełącza je w Ekwipunku (z Podwójnym Dobyciem dwie).
+- **Same się liczą:** Kombinacja po Brudnej Sztuczce atakiem i po Z Bara!, Mocne uderzenia (darmowe Brudne Sztuczki po
+  „W drzazgi!”), Przewaga tylko bronią wziętą po Zgarnięciu, Mignięcie jako Unik, Zawsze w ruchu z całej rundy,
+  Komendy Bojowe po wybranej akcji, druga Postawa Róży (+1 Pancerza), Nadpobudliwość przy powtórzonym działaniu,
+  Rozmycie z nową reakcją Gra Cieni. Z Bara! i Brudna Sztuczka mają pozycję, która zamienia obrażenia na metry
+  Odepchnięcia.
+- **Bestie:** Bycza Szarża Czarta i Wzbicie Gryfa otwierają okno ataku i zużywają tylko koszt tej akcji.
+- **Sprawdźcie szczególnie:** kartę Ataku Okazyjnego po ruchu wroga (u MG i gracza), okno Dobycia, metry Zawsze w ruchu
+  po ruchach w kilku turach i podświetlenie przycisków na liście akcji.
+
 ### Podróż (sprawdzona automatem w Foundry poza Ciężarem w podróży i woźnicą)
 - **Przycisk „Podróż”** na zakładce Bitwa, w ramce Zdrowie obok „Odpoczynku”. Okno pyta o godziny w drodze, sposób
   (pieszo, cudzym koniem, pojazdem jako pasażer albo woźnica, a także wierzchowce i pojazdy z ekwipunku postaci pod

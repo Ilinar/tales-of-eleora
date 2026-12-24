@@ -95,10 +95,11 @@ cechy:
     rodzaj: akcja
     kosztAkcji: akcja Ruchu
     img: icons/svg/blind.svg
+    skrypt: atakObszarowyZAkcji
     opis: |-
       **Akcja Ruchu.** Wykonujesz Atak Obszarowy na wszystkie pola w zasięgu ataku – za każde 3 sukcesy w tym teście zwiększasz obszar ataku o 1 metr. Wszyscy trafieni Atakiem są Oślepieni do końca Rundy. Za każde przebicie Wymuś Ruch o 1 metr w kierunku przeciwnym od ciebie. Po wykonaniu tej akcji jesteś w Locie.
 
-      *W Foundry: przycisk zużywa Akcję i pokazuje opis z przyciskiem „Nałóż” z Oślepieniem do początku następnej tury Gryfa. Atak rzuć zwykłym przyciskiem ataku na karcie i popraw licznik Akcji ręcznie; obszar i Wymuszony Ruch rozlicza MG. Potem zaznacz pole „w locie” przy cesze Lot.*
+      *W Foundry: przycisk otwiera okno ataku, które zużywa tę jedną Akcję. Wskaż wszystkich w obszarze ataku przed otwarciem okna. Po trafieniu karta ataku ma przy każdym trafionym przycisk „Nałóż” z Oślepieniem do początku następnej tury Gryfa. Obszar i Wymuszony Ruch rozlicza MG. Potem zaznacz pole „w locie” przy cesze Lot.*
     czasowy:
       nazwa: Wzbicie
       tury: 1

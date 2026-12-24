@@ -65,10 +65,11 @@ cechy:
     rodzaj: akcja
     kosztAkcji: reakcja
     img: icons/commodities/bones/horn-curved-brown.webp
+    skrypt: atakZAkcji
     opis: |-
       **Reakcja.** Tej reakcji możesz użyć tylko, jeśli poruszyłeś się o 4 metry w linii prostej. Wykonaj Atak – jeśli się powiedzie, przeciwnik zostaje Powalony, a przebicia zostaną potraktowane jako obrażenia.
 
-      *W Foundry: przycisk zużywa Reakcję i pokazuje opis z przyciskiem „Nałóż” z Powaleniem. Atak rzuć zwykłym przyciskiem ataku na karcie i popraw licznik Akcji ręcznie.*
+      *W Foundry: przycisk otwiera okno ataku, które zużywa Reakcję, a nie Akcję; to nie jest Atak Okazyjny. Po trafieniu karta ataku ma przycisk „Nałóż” z Powaleniem. Czy bestia przebyła 4 metry w linii prostej, sprawdzasz sam.*
     czasowy:
       nazwa: Bycza Szarża
       tury: 0

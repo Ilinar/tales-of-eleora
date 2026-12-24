@@ -563,7 +563,11 @@ function sprawdzEfekty(lista, def = {}) {
     if (e.gdy !== undefined) {
       // Automatyczny warunek: zaznacza pozycję albo włącza premię, która bez niego jest do zaznaczenia.
       if (!WARUNKI_GDY[e.gdy]) throw new Error(`${gdzie}: „gdy: ${e.gdy}” – nieznany warunek. Dozwolone: ${Object.keys(WARUNKI_GDY).join(", ")}`);
-      if (wynik.zawsze !== false) throw new Error(`${gdzie}: „gdy” działa tylko razem z „zawsze: false”`);
+      // Pozycja listy akcji („darmowe”, „reakcja”) z warunkiem pamięci walki: lista podświetla przycisk, gdy warunek
+      // jest spełniony (walka/zdarzenia-akcji.mjs), więc „zawsze: false” nie jest potrzebne.
+      const pozycjaListy = ["darmowe", "reakcja"].includes(rodzaj);
+      if (pozycjaListy && !WARUNKI_GDY[e.gdy].pamiec) throw new Error(`${gdzie}: przy „${rodzaj}” działa tylko warunek pamięci walki (${Object.keys(WARUNKI_GDY).filter(k => WARUNKI_GDY[k].pamiec).join(", ")})`);
+      if (wynik.zawsze !== false && !pozycjaListy) throw new Error(`${gdzie}: „gdy” działa tylko razem z „zawsze: false”`);
       if (WARUNKI_GDY[e.gdy].cel && !maGdyCelu(wynik)) {
         throw new Error(`${gdzie}: „gdy: ${e.gdy}” sprawdza cel ataku, więc działa tylko przy efektach okna ataku (pula poza obroną, bron, stan, obrazenia, celowanie)`);
       }

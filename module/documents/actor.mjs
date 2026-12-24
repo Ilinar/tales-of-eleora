@@ -16,6 +16,7 @@ import { pamiecTowarzysza } from "../rules/zaskoczenie.mjs";
 import { poZaslonie } from "../rules/skrypty.mjs";
 import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
 import { metryZJednostekSceny } from "../rules/polozenie.mjs";
+import { kluczDzialania } from "../rules/zdarzenia-akcji.mjs";
 import { zapisZmian, odwrocenie, cofnijCelowanie, opisCofniecia } from "../rules/cofanie.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 
@@ -839,7 +840,9 @@ export class EleoraActor extends Actor {
       return;
     }
     const klucze = this._kluczeZdarzen(pamiec);
-    let nowa = ustawWPamieci(zapiszZdarzenia(pamiec, zdarzenia ?? [], klucze), ostatnie ?? {});
+    // Nadpobudliwość: ostatnie działanie postaci (rules/zdarzenia-akcji.mjs → kluczDzialania).
+    const dzialanie = (this.system.skrypty ?? []).some(s => s.skrypt === "nadpobudliwosc") ? kluczDzialania(zdarzenia ?? []) : null;
+    let nowa = ustawWPamieci(zapiszZdarzenia(pamiec, zdarzenia ?? [], klucze), { ...(ostatnie ?? {}), ...(dzialanie ? { dzialanie } : {}) });
     // Poziomy archetypów (typ zapisuje archetyp i poziom): skrypty „jak Przygotowanie” od poziomu (Szkolenie Bojowe).
     const poziomy = {};
     for (const t of this.items) if (t.type === "typ" && t.system.archetyp) poziomy[t.system.archetyp] = Math.max(poziomy[t.system.archetyp] ?? 0, Number(t.system.poziom) || 0);

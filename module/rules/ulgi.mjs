@@ -10,6 +10,7 @@
  * Bez globali Foundry.
  */
 import { KOSZTY_ULGI, OKRESY_ULGI, WARUNKI_GDY } from "../config.mjs";
+import { warunekWyboru } from "./zdarzenia-akcji.mjs";
 
 const n = v => Number(v) || 0;
 const norm = s => String(s ?? "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
@@ -66,8 +67,10 @@ export function ulgiKosztu(efekty = [], co = [], koszt = "akcja", ile = () => 0,
       const nr = n(ile(kluczEfektu(e, c), e.okres)) + 1;
       wykorzystana = n(e.coIle) > 1 ? nr % e.coIle !== 0 : nr > 1;
     }
+    // Warunek z akcją wybraną przy atucie (Komendy Bojowe): akcja z nazwy atutu; nieznana nazwa = gracz zaznacza sam.
     const wPamieci = WARUNKI_GDY[e.gdy]?.pamiec;
-    const spelniony = e.zawsze === false && !!wPamieci && !!warunek(wPamieci, [kluczEfektu(e, c)]);
+    const wSprawdz = wPamieci?.wybor ? warunekWyboru(wPamieci, e.zrodlo) : wPamieci;
+    const spelniony = e.zawsze === false && !!wSprawdz && !!warunek(wSprawdz, [kluczEfektu(e, c)]);
     // Warunek z `pytaj` (po nokaucie): bez spełnionego warunku ulgi nie ma, a ze spełnionym działanie pyta o koszt.
     if (e.zawsze === false && wPamieci?.pytaj && !spelniony) continue;
     wynik.push({ zrodlo: e.zrodlo ?? "", opis: e.opis ?? "", koszt: k.na, warunkowa: (e.zawsze === false && !spelniony) || k.na === "reakcja",

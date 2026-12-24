@@ -129,6 +129,8 @@ function efektDoPliku(e, { cecha = false } = {}) {
     // Automatyczny warunek tylko przy „zawsze: false”; warunek celu tylko przy efektach okna ataku.
     if (WARUNKI_GDY[e.gdy] && (!WARUNKI_GDY[e.gdy].cel || maGdyCelu(e)) && (rodzaj !== "ulga" || WARUNKI_GDY[e.gdy].pamiec)) w.gdy = e.gdy;
   }
+  // Pozycja listy akcji z warunkiem pamięci walki (lista podświetla przycisk); działa bez „zawsze: false”.
+  if (["darmowe", "reakcja"].includes(rodzaj) && WARUNKI_GDY[e.gdy]?.pamiec) w.gdy = e.gdy;
   // Zawężenie efektu magii do formy, grupy, rodzaju albo nazwy zaklęcia.
   if (maZawezenieZaklec(e)) for (const k of ZAWEZENIA_ZAKLEC) if (e[k]?.trim()) w[k] = e[k].trim();
   if (e.opis) w.opis = e.opis;

@@ -29,6 +29,9 @@ efekty:
     odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 2 – Mam cię!: przy Wojskowym Przygotowaniu także wejście w zasięg daje Atak Okazyjny; bez limitu na broń.
+  - skrypt: mamCie
+    odPoziomu: 2
   # Poziom 5 – Szpica: atak na wszystkich na linii od ciebie w zasięgu broni (podpowiedź z mapy).
   - skrypt: szpica
     odPoziomu: 5
@@ -43,7 +46,7 @@ Za każdy metr między tobą a twoim przeciwnikiem dodaj 1 do swojej puli Ataku.
 
 Podczas Wojskowego Przygotowania również przeciwnicy wchodzący w zasięg twojej broni prowokują Atak Okazyjny. Nie masz limitów Ataków Okazyjnych wykonanych jedną bronią.
 
-*W Foundry: gdy przeciwnik wchodzi w zasięg twojej broni podczas Wojskowego Przygotowania, kliknij „Atak Okazyjny” na liście reakcji. System nie liczy Ataków Okazyjnych z jednej broni, więc limitu i tak nie pilnuje.*
+*W Foundry: gdy w czasie Wojskowego Przygotowania przeciwnik wejdzie w zasięg twojej broni białej, czat pokazuje kartę z przyciskiem „Atak Okazyjny”. Przycisk wskazuje tego przeciwnika i otwiera okno ataku, które zużywa Reakcję. Okno Ataku Okazyjnego nie ostrzega przed drugim Atakiem Okazyjnym tą samą bronią w rundzie. Bez żetonów na mapie i na mapie z heksami kliknij „Atak Okazyjny” na liście reakcji sam.*
 
 ## Poziom 3 – Krok w tył
 

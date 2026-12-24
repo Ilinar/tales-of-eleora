@@ -4,6 +4,11 @@ nazwa: Zawadiaka
 archetyp: Łotr
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
+  # Poziom 6 – Mignięcie: przycisk wśród darmowych działań: jakby Unik (zdarzenie Uniku dla Gibkości i Rytmu).
+  - darmowe: jakUnik
+    nazwa: Mignięcie
+    opis: Podczas Wymuszenia jesteś traktowany tak, jakbyś wykonał Unik.
+    odPoziomu: 6
   # Poziom 10 – Odruch: jeden darmowy Unik w rundzie (pozycja kosztu w oknie Uniku).
   - ulga: unik
     koszt: darmowa
@@ -68,7 +73,7 @@ Zawsze gdy wykonasz Atak Okazyjny po Uniku, jesteś traktowany tak, jakbyś wyko
 
 Podczas Wymuszenia jesteś traktowany tak, jakbyś wykonał Unik.
 
-*W Foundry: system nie wie o tym Uniku. Przy Gibkości dodaj go do liczby Uników w oknie obrony. Rytmu po takim Uniku system nie wywoła sam, więc pozycje zdolności „po Przygotowaniu” zaznacz wtedy sam w oknach rzutu.*
+*W Foundry: podczas Wymuszenia kliknij przycisk „Mignięcie” wśród darmowych działań. System zapisze go jak Unik, bez rzutu i bez Reakcji: Gibkość doliczy go w oknie obrony, a Atak Okazyjny po nim w tej turze wywoła Rytm.*
 
 ## Poziom 7 – Rozproszenie
 

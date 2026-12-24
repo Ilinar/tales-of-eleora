@@ -12,8 +12,15 @@ efekty:
   - darmowe: inne
     opis: Po rzucie Pyłem darmowa akcja Ruchu.
     odPoziomu: 10
+  # Poziom 9 – Rozmycie: reakcja Gra Cieni na liście reakcji; liczy się jak Przygotowanie (skrypt rozmycie).
+  - reakcja: Gra Cieni
+    opis: Zasady nie opisują tej reakcji; jej skutek rozstrzyga MG.
+    odPoziomu: 9
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
+  # Poziom 9 – Rozmycie: Gra Cieni liczy się jak Przygotowanie.
+  - skrypt: rozmycie
+    odPoziomu: 9
   # Poziom 2 – Bomba Dymna: Pył do wyboru w reakcji Zawsze pod ręką, rzut Pyłem w ramach tej reakcji.
   - skrypt: bombaDymna
     odPoziomu: 2
@@ -90,7 +97,7 @@ Po opuszczeniu obszaru Pyłu postać wyzwala na sobie efekt jego działania na p
 
 Zawsze gdy używasz reakcji Gra Cieni, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
 
-*W Foundry: system tego nie liczy, bo nie ma reakcji Gra Cieni. Zdolności „po Przygotowaniu” stosuj wtedy tak, jakbyś je wykonał.*
+*W Foundry: od 9 poziomu na liście reakcji jest przycisk „Gra Cieni”. Zużywa Reakcję i pokazuje opis w czacie. System liczy ją jak Przygotowanie: czat to pisze, a zdolności „po Przygotowaniu” działają same. Zasady nie opisują samej Gry Cieni, więc jej skutek rozstrzyga MG.*
 
 ## Poziom 10 – Cień
 
