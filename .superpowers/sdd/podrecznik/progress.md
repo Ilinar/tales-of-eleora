@@ -142,3 +142,4 @@
 - Worker etapu 6: wysłane 6.7 (ostatnia). Potem: przegląd etapu 6 (kod + treść), poprawki, testy e2e 6.3–6.7 w Foundry.
 - Zlecone testy e2e 6.3–6.6 (kopia 4b040ac, zestaw 190-czas-wolny.mjs).
 - 6.7 (Oddanie inicjatywy) gotowe, 726 testów. Lista kroków do e2e: scratchpad/kroki-6.7.md. Wszystkie partie etapu 6 zrobione.
+- Uruchomione przeglądy etapu 6 (kod na 170f669, treść). Testy e2e 6.3–6.6 trwają; po nich e2e 6.7 według kroki-6.7.md.
