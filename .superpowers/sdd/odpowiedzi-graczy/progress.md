@@ -36,3 +36,5 @@ Plan: `C:\Users\luczy\.claude\plans\dla-autora-odpowiedzi-od-glistening-eclipse-
   Nacięcia, „zuzyjPierwsze” bez sprawdzenia nadawcy, brak liczby Przebić w opisie Unieruchomienia), 1 informacja (stare
   światy mają stare kopie Łzy Szczęścia, Stada Nastrok, Przyszpilenia i Gryfa). Wszystkie poprawione sam, 535 testów,
   notatka w POSTEPY. Zostaje: sprawdzenie w Foundry (punkty w POSTEPY), pytania 20, 30, 33 do autora.
+- Użytkownik: pytania do autora zapisać bez opisu, jak grają gracze; do testów w Foundry plan. Zrobione e88a02f
+  (docs/PLAN-TESTOW-ODPOWIEDZI-GRACZY.md; przy okazji Unieruchomienie Gryfa z reakcji podaje Siłę z pola „Ile razy”).
