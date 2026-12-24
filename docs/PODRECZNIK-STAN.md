@@ -1101,6 +1101,398 @@ po 4.10p wpis „Wzrost Mocy” (z Treningiem Bojowym), a po 4.10q popraw w czę
 - (4.10q) **Zatrucie z preparatów**: „Nałóż” każdej receptury z Zatruciem dolicza je celowi; przycisk dostaje też receptura bez innych efektów. Inna możliwość: karta tylko przypomina o Zatruciu. Zmiana: `daneNakladania` w `module/walka/efekty-czasowe.mjs`.
 - (4.10r) **Dawki trucizny** to największa partia i idzie na końcu; nawet po niej skutki wielu trucizn zadaje się ręcznie, bo receptury trucizn nie mają efektów do „Nałóż”. Inna możliwość: zostawić opis.
 
+## Etap 6: partie
+
+Partie 6.1, 6.2… idą po kolei, od najtańszej; każda partia kodu ma test czystej funkcji w `test/`. Po partii wybory
+z jej wpisu trafiają do `docs/DO-DECYZJI.md`, do części „Czas wolny i podróż”. Pytania do autora z tego projektu są
+w `docs/PYTANIA-DO-AUTORA.md`, część „Zasady ogólne, walka i magia”, numery 79–93.
+
+### Kolejność i rozmiar
+
+| Partia | Co | Rozmiar |
+|---|---|---|
+| 6.1 | Tekst ze strony: czas wolny, podróż, test ciągły, Oddanie inicjatywy | mały (sama treść) |
+| 6.2 | Podróż i Zmęczenie z wierzchowcem i pojazdem | mały do średniego |
+| 6.3 | Ramka „Czas wolny”: tydzień, Odpoczynek według strony, Relacje, Poszukiwania, Opieka Medyczna | mały do średniego |
+| 6.4 | Test ciągły w oknie testu | średni |
+| 6.5 | Praca: Praca Zarobkowa, Walki, Kradzież, Alchemia (zarobek do sakiewki) | średni |
+| 6.6 | Trening (zniżka PD) | średni |
+| 6.7 | Oddanie inicjatywy w trackerze walki | średni, największe ryzyko |
+
+6.7 idzie na końcu, choć nie jest największa: zmienia `module/walka/walka.mjs`, który zmieniają teraz partie 4.10,
+i jako jedyna wchodzi w przebieg tur Foundry. Po zamknięciu 4.10 i przeglądu etapu 4 może pójść wcześniej.
+Partię 6.1 może robić osobny agent obok kodu (inne pliki); partie kodu idą po kolei, bo 6.3–6.6 zmieniają te same
+pliki (`arkusz-postaci.mjs`, karta czatu, `lang/pl.json`).
+
+
+### 6.1 Tekst ze strony: czas wolny, podróż, test ciągły, Oddanie inicjatywy
+
+Sama treść, bez kodu. Trzy nowe dzienniki w kompendium `zasady` (system), słowo w słowo ze strony, tabele jako
+HTML `<table>`, przykłady ze strony kursywą jak na stronie. Na końcu każdej części, która dostanie działanie w etapie 6,
+dopisek *W Foundry: …*; dopóki partia kodu nie jest zrobiona, dopisek mówi, co robi gracz albo MG ręcznie,
+a partia kodu go potem poprawia. Etykieta kompendium w `system.json` zmienia się z „Zasady: stany i rodzaje broni”
+na „Zasady” (zmienia się tylko etykieta, `name: zasady` zostaje, więc powiązania w światach się nie zrywają).
+
+Pliki i fragmenty strony:
+- `content/zasady/czas-wolny.md`, `nazwa: Czas wolny (Okna)`: z `i-zasady` część „Okna” (3 akapity i zdanie „Oto
+  akcje…”), „Odpoczynek” (2 akapity), „Trening” (3 akapity), „Relacje” (2 akapity), „Poszukiwania” z podczęściami
+  „Szukanie przedmiotów”, „Szperanie w księgach”, „Plotkowanie”, „Praca” z podczęściami „Praca Zarobkowa” (z dwoma
+  przykładami), „Alchemia” (z przykładem), „Kradzież” (tabela Typ / Nagroda / Trudność / Kara i przykład), „Walki”
+  (z przykładem), „Opieka Medyczna”, a z „Obrona i Życie” akapit „Magiczne Leczenie” (Odpoczynek najpierw leczy
+  obrażenia zapisane jako wyleczone magicznie). Nagłówki: `###` dla akcji (Odpoczynek, Trening…), `####` dla
+  podczęści Poszukiwań i Pracy, tak jak h3 i h4 na stronie. Do tego z `postac` dwa zdania
+  o Oknach z „Narzędzia Alchemiczne” (premia Zestawu +2 i Pracowni +5 „gdy tworzysz preparaty podczas Okien”)
+  jako cytat z dopiskiem, skąd jest; inna możliwość: zostawić je tylko w opisach przedmiotów.
+- `content/zasady/podroz.md`, `nazwa: Podróż i obozowisko`: z `i-zasady` część „Podróż” w całości (akapit o trudach,
+  akapit o 8 godzinach, wierzchowcach i pojazdach, „Zasada Alternatywna”, akapit o Forsownym Marszu, tabela
+  Nazwa / Dystans 4 Godzinny / Dystans Godzinny / Trudność, akapit o przeprawach z listą trzech testów, akapit
+  o nagłych wydarzeniach) i „Obozowisko” (3 akapity i ostatni o pogodzie; jest tam test Woli przy więcej niż dwóch
+  punktach Zmęczenia). Bez „Eksploracji”, „Zwiadu” i „Zagadek”: nie mają zasad, które system mógłby liczyć.
+  Na koniec z `postac` zdanie z „Udźwig i Ciężar” („Postać może nosić tyle Ciężaru… tymczasowy punkt Zmęczenia”),
+  bo odsyła do niego Zasada Alternatywna; tabele wierzchowców i pojazdów zostają w przedmiotach.
+- `content/zasady/test-ciagly.md`, `nazwa: Test Ciągły`: z `i-zasady` część „Rodzaje Testów → Test Ciągły” (4 akapity,
+  trzeci to przykład kursywą). Inna możliwość: dziennik „Rodzaje testów” z całą częścią (Test Trudności z tabelą,
+  Test Sporny, Test Ciągły, Wspieranie); tabela trudności jest według odpowiedzi graczy przestarzała
+  (`docs/ZASADY-NOTATKI.md:11`), więc wtedy z dopiskiem.
+- `content/akcje/oddanie-inicjatywy.md`: opis zastępuje tekst ze strony, słowo w słowo: „Po użyciu tej reakcji gracz
+  może obniżyć swoją Inicjatywę do końca swojej Rundy. Jeśli ją wykonasz, przesuń pozostałą część swojej Tury za
+  wybraną przez siebie postać.” Dopisek *W Foundry* zostaje (MG przestawia ręcznie) do partii 6.7. Plik zostaje
+  w miejscu (identyfikator wpisu powstaje ze ścieżki).
+
+Czego nie robić: akcji Okna nie zapisywać jako `typ: akcja` w `content/akcje/`, bo to kompendium buduje listę akcji
+walki na zakładce Bitwa (koszt z nagłówka staje się przyciskiem).
+
+- [ ] Dziennik „Czas wolny (Okna)” (`content/zasady/czas-wolny.md`)
+- [ ] Dziennik „Podróż i obozowisko” (`content/zasady/podroz.md`)
+- [ ] Dziennik „Test Ciągły” (`content/zasady/test-ciagly.md`)
+- [ ] Tekst dosłowny Oddania inicjatywy (`content/akcje/oddanie-inicjatywy.md`)
+- [ ] Etykieta kompendium „Zasady” w `system.json`; w `docs/PLAN.md` odhaczyć „najpierw przeczytać jej tekst dosłownie”
+
+**Wybory (6.1)**
+- **Gdzie tekst**: trzy dzienniki w kompendium `zasady` systemu. Inna możliwość: kompendium w module `core/`
+  (tam leży reszta treści zasad), ale przeniesienie istniejącego kompendium zrywa powiązania, a nowe obok starego
+  rozbija zasady na dwa miejsca. Zmiana: `system.json`, `content/zasady/`.
+- **Jeden dziennik na temat, jedna strona**: tak buduje `tools/pola.mjs`. Inna możliwość: jeden dziennik „Czas wolny”
+  z osobną stroną na akcję, co wymaga zmiany `dziennik` w `tools/pola.mjs` (podział po nagłówkach jak w archetypach).
+
+
+### 6.2 Podróż i Zmęczenie z wierzchowcem i pojazdem
+
+Gracz albo MG klika na karcie postaci przycisk „Podróż” (ramka Zdrowie na zakładce Bitwa, obok „Odpoczynek”;
+po 6.3 także w ramce „Czas wolny”). Okno pyta o: liczbę godzin podróży, sposób (pieszo / wierzchem / pojazdem jako
+pasażer / pojazdem jako woźnica), tempo (zwykłe / Forsowny Marsz / Trucht / Bieg) i, gdy włączona zasada
+alternatywna, czy liczyć Ciężar. Wierzchowce i pojazdy postaci (przedmioty z nowym polem) są na liście sposobów pod
+własną nazwą, np. „Kolaska (8 godzin bez Zmęczenia)”, a pozycje bez przedmiotu zostają dla jazdy cudzym koniem.
+Okno pokazuje od razu, ile Zmęczenia wyjdzie, i przybliżony dystans (5 km na godzinę, przy szybszym tempie więcej).
+
+Po zatwierdzeniu: przy zwykłym tempie karta czatu „Podróż: 9 godzin pieszo, 3 punkty Zmęczenia” z przyciskiem
+„Przyjmij Zmęczenie” (tak jak przy Świętokradztwie Wiary; MG może go pominąć, prawy klik cofa). Przy Forsownym Marszu,
+Truchcie i Biegu najpierw zwykłe okno testu Krzepy z Trudnością 2, 3 albo 4, a karta dolicza brakujące sukcesy do
+Zmęczenia z podróży. Przyjęcie Zmęczenia idzie przez `zmienStan("zmeczenie", +n)`, więc 5. punkt sam daje utratę
+przytomności. System niczego nie blokuje.
+
+Pola, funkcje, pliki:
+- Nowe pole przedmiotu `przedmiot.podroz` (godziny bez Zmęczenia, domyślnie 0) i `podrozWoznica` (dla pojazdów: 4);
+  dopisane w `module/data/items.mjs`, `tools/pola.mjs`, `templates/item/przedmiot.hbs` (pole liczby), `lang/pl.json`,
+  `CONTRIBUTING.md` (część „Przedmiot”). W 8 plikach wierzchowców `podroz: 4`, w 8 plikach pojazdów `podroz: 8`
+  i `podrozWoznica: 4`; dopiski *W Foundry* dostają zdanie o oknie „Podróż”.
+- Czysta funkcja w nowym `module/rules/podroz.mjs` z testem `test/podroz.test.mjs`:
+  `zmeczeniePodrozy({ godziny, bezZmeczenia })` = 1 punkt za każde rozpoczęte 4 godziny ponad godziny bez Zmęczenia;
+  `trudnoscTempa(tempo)`; `dystans(godziny, tempo)`; `ciezarWPodrozy({ godziny, nadwyzka })` dla zasady
+  alternatywnej (nadwyżka Ciężaru po 8 godzinach i po każdych kolejnych rozpoczętych 4).
+  Liczby (4 godziny na punkt, 5 km na godzinę, tabela tempa) w jednym miejscu: `PODROZ` w `module/config.mjs`.
+- Przebieg w nowym `module/walka/podroz.mjs` (okno `templates/okna/podroz.hbs`, test Krzepy przez `testAtrybutu`
+  z `domyslnaTrudnosc`, karta z polem `podroz`), przycisk w `templates/actor/bitwa.hbs`, `case "podroz"`
+  w `module/apps/arkusz-postaci.mjs`, przycisk „Przyjmij Zmęczenie” w `module/czat/karty.mjs`
+  i `templates/czat/karta.hbs` (najpierw sprawdzić, czy da się użyć przycisku z `module/walka/magia.mjs:316`).
+- Ustawienie świata „Podróż: Ciężar po 8 godzinach (zasada alternatywna)”, domyślnie wyłączone.
+- Dane: nowe pola przedmiotu mają wartość domyślną, więc bez migracji. Przedmioty już leżące w światach dostaną
+  wartość dopiero po ponownym przeciągnięciu z kompendium; do tego czasu gracz wybiera sposób z listy bez przedmiotu.
+
+- [ ] Okno „Podróż” z wyliczeniem Zmęczenia i kartą czatu
+- [ ] Forsowny Marsz, Trucht i Bieg: test Krzepy, brakujące sukcesy do Zmęczenia
+- [ ] Pola `podroz` i `podrozWoznica` w 16 przedmiotach (`content/przedmioty/wierzchowce/`, `content/przedmioty/pojazdy/`)
+- [ ] Zasada alternatywna z Ciężarem (ustawienie świata)
+- [ ] Dopisek *W Foundry* w `content/zasady/podroz.md`
+
+**Wybory (6.2)**
+- **Godziny wpisuje gracz albo MG**, i są to godziny w drodze, a nie dystans. Inna możliwość: dystans w kilometrach
+  albo w „godzinach drogi”, z którego okno wylicza czas. Zmiana: `module/rules/podroz.mjs`.
+- **Wierzchowiec z pola przedmiotu** (`podroz`), a nie po nazwie czy folderze. Inna możliwość: osobny rodzaj
+  przedmiotu „wierzchowiec” z chodami i Wytrzymałością w polach (`docs/DO-DECYZJI.md`, część „Ekwipunek i zioła”,
+  wpis „Wierzchowce i pojazdy”); droższe, a podróż potrzebuje tylko liczby godzin. Zmiana: `module/data/items.mjs`.
+- **Forsowny Marsz: jeden test na całą podróż wpisaną w oknie**, a Zmęczenie z tempa dochodzi do zwykłego (1 punkt
+  za 4 godziny). Inna możliwość: test na każdy odcinek czterogodzinny albo tempo zamiast zwykłego Zmęczenia.
+  Zmiana: `module/walka/podroz.mjs`.
+- **Okno dla jednej postaci.** Inna możliwość: „Podróż drużyny” dla wszystkich zaznaczonych żetonów naraz (MG
+  wpisuje godziny raz, każda postać dostaje swoją kartę). Zmiana: `module/walka/podroz.mjs`.
+- **Zmęczenia po podróży system nie zdejmuje**; strona nie mówi, kiedy znika. Zdejmuje MG albo gracz (stan w HUD).
+  Inna możliwość: Odpoczynek albo nocleg zdejmuje Zmęczenie. Zmiana: `odpoczynek()` w `module/walka/testy.mjs`.
+
+
+### 6.3 Ramka „Czas wolny”: tydzień, Odpoczynek według strony, Relacje, Poszukiwania, Opieka Medyczna
+
+Na zakładce Postać (pod „Specjalnymi Rzutami”) nowa ramka „Czas wolny (Okno)”. Gracz widzi: licznik „Akcje Okna
+w tym tygodniu: 0 / 1”, znacznik „Odpoczynek w tym tygodniu: tak / nie”, przycisk „Nowy tydzień” i przyciski akcji:
+Odpoczynek, Relacje, Poszukiwania, Opieka Medyczna (Praca i Trening dochodzą w 6.5 i 6.6), a po 6.2 także Podróż.
+Każda akcja Okna podnosi licznik; gdy przekroczy limit, karta czatu pisze „to kolejna akcja Okna w tym tygodniu”,
+ale niczego nie blokuje. Limit akcji ustawia MG w ustawieniach świata (domyślnie 1, bo strona pozwala MG dać 2 albo
+więcej). Odpoczynek liczy się osobno: raz w tygodniu jest darmowy i nie zużywa akcji Okna.
+
+- **Nowy tydzień** zeruje oba liczniki i robi to, co dziś przycisk „Nowy tydzień” przy Kościach Brawury (Kości do
+  limitu). Stary przycisk przy Brawurze zostaje i robi to samo.
+- **Odpoczynek według strony**: ten sam przebieg co dziś, ale przycisk na karcie leczy też Zatrucie („Wylecz
+  N Fizycznych i N Zatrucia”), a opis w `lang/pl.json` traci „założenie do potwierdzenia”. Strona („Magiczne
+  Leczenie”) każe najpierw wyleczyć obrażenia zapisane w oknie Magicznego Leczenia; na karcie to pole
+  `system.zdrowie.magia` („Wyleczone magicznie”), którego dziś Odpoczynek nie rusza. Sukcesy najpierw zmniejszają to
+  pole, a reszta leczy obrażenia Fizyczne. Odpoczynek z ramki i z zakładki Bitwa ustawia znacznik tygodnia.
+- **Relacje**: bez testu. Karta czatu z opisem akcji i przyciskiem „Dodaj Kość Heroizmu” (prawy klik cofa). Ponad
+  limit Kości karta ostrzega, ale dodaje.
+- **Poszukiwania**: okno wyboru „Szukanie przedmiotów” (test Handlu), „Szperanie w księgach” (test Wiedzy; MG może
+  zmienić umiejętność w oknie testu) albo „Plotkowanie” (test Blefu); potem zwykłe okno testu z tytułem akcji.
+  Trudność wpisuje MG albo gracz. Nic więcej system nie liczy.
+- **Opieka Medyczna**: test Medycyny. Karta pisze, ile punktów można rozdzielić, i ma przycisk „Wylecz 1” przy każdym
+  celu wskazanym klawiszem T; każdy klik zmniejsza pulę do rozdania i leczy 1 obrażenie Fizyczne wskazanej postaci.
+
+Pola, funkcje, pliki:
+- Nowe pole aktora `system.okno` = `{ akcje: 0, odpoczynek: false }` w `module/data/actor.mjs` (postać i BN, bez
+  bestii). Ustawienie świata `akcjeOkna` (liczba, domyślnie 1) w `module/tales-of-eleora.mjs`.
+- Czyste funkcje w nowym `module/rules/okno.mjs` z testem `test/okno.test.mjs`: `poAkcjiOkna(okno, limit)` (nowy
+  licznik i czy przekroczony), `nowyTydzien(...)`, `rozdzielLeczenie(pula, kliknięte)`; `leczenieOdpoczynku`
+  w `module/rules/odpoczynek.mjs` zwraca też Zatrucie.
+- Przebiegi w nowym `module/walka/okno.mjs`; ramka w `templates/actor/postac.hbs` (kolory pergaminu tylko w arkuszu);
+  przyciski w `module/apps/arkusz-postaci.mjs`; przyciski kart w `module/czat/karty.mjs` i `templates/czat/karta.hbs`
+  z cofaniem przez `zapiszZmiany` i `zapiszZastosowanie` (jak „Wylecz”); `lang/pl.json` (`EL.Okno.*`).
+- Dane: nowe pole aktora z wartością domyślną, bez migracji.
+
+- [ ] Ramka „Czas wolny (Okno)”, licznik akcji, znacznik Odpoczynku, „Nowy tydzień”
+- [ ] Odpoczynek leczy też Zatrucie i najpierw zmniejsza „Wyleczone magicznie”; opis bez „założenia” (`lang/pl.json`)
+- [ ] Relacje (+1 Kość Heroizmu)
+- [ ] Poszukiwania (trzy skróty testów)
+- [ ] Opieka Medyczna (pula leczenia do rozdania)
+- [ ] Dopiski *W Foundry* w `content/zasady/czas-wolny.md`
+
+**Wybory (6.3)**
+- **Ramka na zakładce Postać.** Inna możliwość: zakładka Bitwa (tam są Odpoczynek i Kości Heroizmu) albo osobna
+  zakładka „Czas wolny”. Zmiana: `templates/actor/postac.hbs`.
+- **Limit akcji Okna w ustawieniach świata**, wspólny dla wszystkich postaci. Inna możliwość: pole na karcie każdej
+  postaci. Zmiana: `module/tales-of-eleora.mjs`.
+- **Odpoczynek nie zużywa akcji Okna**, choć strona wymienia go wśród akcji. Inna możliwość: Odpoczynek ponad
+  darmowy w tygodniu liczy się jako akcja Okna. Zmiana: `module/rules/okno.mjs`.
+- **Odpoczynek leczy tyle samo Fizycznych i Zatrucia** (każde po N). Inna możliwość: N do rozdzielenia między jedno
+  i drugie. Zmiana: `leczenieOdpoczynku` w `module/rules/odpoczynek.mjs`.
+- **Wariant szybkiej kampanii** (akcja przy każdym noclegu, bez Pracy) zostaje tekstem w dzienniku; MG naciska
+  „Nowy tydzień” albo poprawia licznik. Inna możliwość: ustawienie świata, które zamienia tydzień na nocleg.
+- **Opieka Medyczna leczy obrażenia Fizyczne** („jeden punkt życia”). Inna możliwość: gracz wybiera Fizyczne albo
+  Ogłuszające przy każdym kliknięciu.
+
+
+### 6.4 Test ciągły w oknie testu
+
+Wzór WFRP4e (tam „Extended Test” to przedmiot na karcie, który zbiera wyniki kolejnych rzutów). Nowy rodzaj
+przedmiotu „Test ciągły”: MG albo gracz dodaje go na kartę (ramka „Testy ciągłe” na zakładce Postać, przycisk „+”),
+wpisuje nazwę („Szukanie w bibliotece”), test (umiejętność albo atrybut), ile sukcesów trzeba („Cel”) i ile trwa
+jedna próba („1 dzień”). Ramka pokazuje postęp „7 / 15”, liczbę prób i przycisk kości.
+
+- Przycisk kości przy teście ciągłym otwiera zwykłe okno testu tej umiejętności z wszystkimi pozycjami puli. Pole
+  Trudności znika (Trudnością jest cel całego testu), a pod listą jest napis „Test ciągły: 7 / 15 sukcesów, próba 4
+  (1 dzień)”.
+- Zwykły test umiejętności albo atrybutu z karty, gdy postać ma test ciągły na tę umiejętność, ma w oknie pole
+  „Dolicz do testu ciągłego” z listą jej testów ciągłych (domyślnie „nie”). To jest „test ciągły w oknie testu”.
+- Karta czatu ma wiersz „Test ciągły „Szukanie w bibliotece”: +4, razem 11 / 15”, a po dojściu do celu „Cel
+  osiągnięty”. Sukcesy dopisują się do przedmiotu od razu przy rzucie. Kość Heroizmu wydana później na tej karcie
+  dopisuje różnicę (tak jak dziś zdejmuje zacięcie broni: `odblokujZaciecie` w `module/czat/karty.mjs:393`);
+  prawy klik na wierszu cofa dopisanie.
+- Krytyczna porażka (0 sukcesów): karta pisze „Krytyczna porażka: zwykle stracony okres próby; MG może kazać zacząć
+  od nowa” i ma przycisk „Zacznij od nowa” (widzi go MG), który zeruje sumę.
+- Test nie przerywa się sam i nie znika po dojściu do celu; usuwa go gracz albo MG.
+
+Pola, funkcje, pliki:
+- Nowy typ przedmiotu `ciagly`: pola `test` (klucz umiejętności albo atrybutu, jak w `kluczTestu`), `cel`, `suma`,
+  `proby`, `okres` (tekst), `opis`. `system.json` (`documentTypes.Item`), `module/data/items.mjs` (model),
+  rejestracja w `module/tales-of-eleora.mjs`, `tools/pola.mjs` (nowe pola), `templates/item/przedmiot.hbs` (część
+  dla tego typu), `module/config.mjs` (ikona typu), `lang/pl.json` (nazwa typu i pola), `CONTRIBUTING.md`.
+- Czyste funkcje w nowym `module/rules/ciagly.mjs` z testem `test/ciagly.test.mjs`: `postepCiaglego({ suma, cel },
+  sukcesy)` → nowa suma, czy osiągnięty; `doliczPoZmianie(sukcesyPrzed, sukcesyPo)`.
+- `module/walka/testy.mjs` (`przeprowadzTest`: dodatki `ciagly`, bez Trudności), `module/apps/okno-testu.mjs`
+  i `templates/okna/test.hbs` (pole wyboru testu ciągłego, sprawdzić czytelność w ciemnym motywie), `module/czat/karty.mjs`
+  i `templates/czat/karta.hbs` (wiersz i przycisk), ramka w `templates/actor/postac.hbs`, `module/apps/arkusz-postaci.mjs`.
+- Dane: nowy typ przedmiotu, istniejących danych nie zmienia, bez migracji. Bestie nie dostają ramki.
+
+- [ ] Typ przedmiotu „Test ciągły” i ramka „Testy ciągłe” na karcie
+- [ ] Rzut z ramki: okno testu bez Trudności, karta z postępem
+- [ ] Pole „Dolicz do testu ciągłego” w zwykłym oknie testu
+- [ ] Kość Heroizmu na karcie dopisuje różnicę; cofanie
+- [ ] Krytyczna porażka: napis i „Zacznij od nowa” dla MG
+- [ ] Dopisek *W Foundry* w `content/zasady/test-ciagly.md`
+
+**Wybory (6.4)**
+- **Test ciągły to przedmiot** (jak w WFRP4e). Inna możliwość: lista we fladze aktora z małym oknem do wpisania
+  nazwy i celu, bez nowego typu przedmiotu (taniej, ale MG nie przygotuje testu w kompendium ani nie przeciągnie go
+  na kartę). Zmiana: `module/data/items.mjs`, `system.json`.
+- **Trudność to łączna liczba sukcesów** (przykład ze strony: 15 sukcesów), a pojedyncza próba nie ma Trudności.
+  Inna możliwość: każda próba ma też własną Trudność i liczą się tylko Przebicia. Zmiana: `module/rules/ciagly.mjs`.
+- **Sukcesy dopisują się same przy rzucie.** Inna możliwość: przycisk „Dolicz” na karcie (MG decyduje, czy próba się
+  liczy). Zmiana: `module/czat/karty.mjs`.
+- **Po Krytycznej porażce suma zostaje**, a zerowanie to przycisk MG. Inna możliwość: pytanie przy każdej
+  Krytycznej porażce. Zmiana: `module/czat/karty.mjs`.
+
+
+### 6.5 Praca: Praca Zarobkowa, Walki, Kradzież, Alchemia
+
+W ramce „Czas wolny” przycisk „Praca” otwiera okno wyboru: Praca Zarobkowa, Walki, Kradzież, Alchemia (Opieka
+Medyczna jest już w 6.3). Każda liczy się jako akcja Okna.
+
+- **Praca Zarobkowa**: wybór umiejętności niebojowej (wszystkie poza Bronią Lekką, Bronią Ciężką i Walką Wręcz),
+  potem zwykłe okno testu z dodatkową pozycją „Rzemiosło: zarobek ×2” bez kości, zaznaczoną samą, gdy postać ma atut
+  Rzemiosło z tą umiejętnością w `poczatek.umiejetnosci`. Karta: „Zarobek: 5 sukcesów × 5 groszy = 25 groszy” i
+  przycisk „Dodaj do sakiewki”.
+- **Walki**: wybór umiejętności bojowej (Broń Ciężka, Broń Lekka, Walka Wręcz), test. Karta: zarobek 10 groszy
+  za sukces i obrażenia Fizyczne za każdą kość bez sukcesu; przyciski „Dodaj do sakiewki” i „Przyjmij N obrażeń
+  Fizycznych” (bez Pancerza i Odporności).
+- **Kradzież**: wybór miejsca z tabeli (Przedmieścia/Wieś, Miasteczko, Miasto, Bogata dzielnica/Dwór), test
+  Kradzieży z Trudnością z tabeli. Zdany: zarobek „nagroda × sukcesy” (jak w przykładzie: 4 sukcesy w miasteczku to
+  40 groszy) i „Dodaj do sakiewki”. Niezdany: karta podaje karę z tabeli: przy Chłoście przycisk „Przyjmij N obrażeń
+  Fizycznych” (połowa Zdrowia maksymalnego), przy Więzieniu liczbę Okien (1 albo 2 za brakujący sukces), przy
+  Obcięciu Ręki napis, że MG dodaje Kalectwo ręcznie.
+- **Alchemia**: test Alchemii. Okno ma pozycje „Zestaw Alchemiczny (+2)” i „Pracownia Alchemiczna (+5)”, gdy postać ma
+  przedmiot o tej nazwie gdziekolwiek, także w schowku (zaznaczone, gdy go ma). Karta: „Możesz wykonać substancje
+  o łącznym poziomie N (np. 4 substancje 1 poziomu albo jedną 4 poziomu)”; system nie tworzy preparatów ani nie
+  zabiera reagentów.
+
+Pola, funkcje, pliki:
+- Liczby w jednym miejscu w `module/config.mjs`: `ZAROBEK_OKNA = { praca: 5, walki: 10 }` (grosze za sukces),
+  `MIEJSCA_KRADZIEZY` (nagroda, Trudność, kara dla 4 miejsc), `NARZEDZIA_ALCHEMII` (nazwa i kości).
+- Czyste funkcje w `module/rules/okno.mjs` z testem: `zarobekPracy(sukcesy, rzemioslo)`, `walki(wyniki, prog)` →
+  zarobek i obrażenia, `kradziez(miejsce, sukcesy)` → udana, zarobek, kara, brakujące sukcesy,
+  `rzemiosloDla(umiejetnosc, atuty)`, `dodajDoSakiewki(sakiewka, grosze)`.
+- `module/walka/okno.mjs` (przebiegi), `module/czat/karty.mjs` i `templates/czat/karta.hbs` (przyciski z cofaniem),
+  `lang/pl.json`, `content/zasady/czas-wolny.md` (dopiski).
+- Pozycja Zestawu w oknie Alchemii nie może się dublować z jego efektem `pula: alchemia` (przedmiot podręczny):
+  okno pomija własną pozycję, gdy efekt już jest na liście.
+- Dane: bez nowych pól (sakiewka i Zdrowie już są), bez migracji.
+
+- [ ] Praca Zarobkowa z Rzemiosłem ×2
+- [ ] Walki: zarobek i obrażenia za kości bez sukcesu
+- [ ] Kradzież: tabela miejsc, zarobek albo kara
+- [ ] Alchemia: Zestaw i Pracownia w oknie, poziomy substancji na karcie
+- [ ] „Dodaj do sakiewki” z cofaniem
+
+**Wybory (6.5)**
+- **Grosze ponad 100 zamieniają się w Gryfy** przy dodawaniu do sakiewki. Inna możliwość: zarobek trafia tylko do
+  groszy, a zamienia gracz. Zmiana: `dodajDoSakiewki` w `module/rules/okno.mjs`.
+- **Rzemiosło rozpoznane po umiejętności z atutu** (`poczatek.umiejetnosci`). Inna możliwość: pozycja zawsze
+  odznaczona, gracz zaznacza sam. Zmiana: `rzemiosloDla`.
+- **Kość Heroizmu w Walkach nie zmniejsza obrażeń**: obrażenia liczą się z rzuconych kości bez sukcesu. Inna
+  możliwość: sukces z Kości Heroizmu odejmuje 1 obrażenie. Zmiana: `walki` w `module/rules/okno.mjs`.
+- **Kradzież: zarobek za każdy sukces**, nie za Przebicia (tak liczy przykład ze strony). Inna możliwość: sama nagroda
+  z tabeli raz. Zmiana: `kradziez`.
+- **Chłosta to obrażenia Fizyczne**, połowa Zdrowia maksymalnego w dół. Inna możliwość: Ogłuszające albo zaokrąglenie
+  w górę. Zmiana: `MIEJSCA_KRADZIEZY`.
+- **Alchemia nie tworzy preparatów.** Inna możliwość: przycisk „Wykonaj” z listą receptur postaci, który zwiększa ich
+  liczbę sztuk do łącznego poziomu N. Zmiana: `module/walka/okno.mjs`.
+
+
+### 6.6 Trening
+
+W ramce „Czas wolny” przycisk „Trening”. Okno pyta, co postać trenuje:
+- **umiejętność albo atrybut**: lista z obecnym poziomem, kosztem następnego poziomu i tym, ile zniżki już zebrano
+  (np. „Atletyka 3 → 4: 20 PD, zniżka 3 z najwyżej 10”). Potem zwykłe okno testu tej umiejętności albo atrybutu.
+  Karta: „Trening Atletyki: −4 PD, razem −7 z najwyżej −10”; przy 0 sukcesów „trening się nie udaje”. Zniżka trafia
+  do poprawek PD (`system.pd.rozchody`) jako jeden wpis na cel, np. „Trening: Atletyka 4” z wartością ujemną;
+  kolejny trening tego samego celu zwiększa ten wpis aż do limitu;
+- **nowa zdolność, zaklęcie albo receptura**: bez testu, karta czatu „Trening: nauka …” z nazwą wpisaną przez gracza.
+
+Każdy trening to akcja Okna (licznik z 6.3). System nie sprawdza, czy postać ma już PD na poziom ani czy podniosła go
+w Oknie; to tylko przypomina karta.
+
+Pola, funkcje, pliki:
+- Czysta funkcja w nowym `module/rules/trening.mjs` z testem `test/trening.test.mjs`: `znizkaTreningu({ koszt,
+  dotychczas, sukcesy })` → nowa zniżka, nie większa niż połowa kosztu poziomu. Koszt jednego poziomu z
+  `module/rules/rozwoj.mjs` (nowa funkcja `kosztNastepnegoPoziomu` z tymi samymi zmianami kosztu z atutów co
+  `kosztAtrybutu` i `kosztUmiejetnosci`).
+- `module/walka/okno.mjs` (okno i przebieg), `lang/pl.json`, `content/zasady/czas-wolny.md` (dopisek).
+- Dane: wpis w istniejącym polu `pd.rozchody`, bez nowych pól i bez migracji.
+
+- [ ] Trening umiejętności i atrybutu: zniżka PD z limitem połowy kosztu
+- [ ] Trening nowej zdolności, zaklęcia albo receptury: karta czatu
+- [ ] Dopisek *W Foundry* w `content/zasady/czas-wolny.md`
+
+**Wybory (6.6)**
+- **Zniżka od razu w poprawkach PD**, jeden wpis na umiejętność i poziom. Inna możliwość: zniżka czeka we fladze
+  postaci i przechodzi do PD dopiero po podniesieniu poziomu (dokładniej, ale więcej kodu). Zmiana:
+  `module/walka/okno.mjs`.
+- **Połowa kosztu w górę**: przy koszcie 15 PD najwyżej 7 zniżki. Inna możliwość: w dół (8 zniżki). Zmiana:
+  `znizkaTreningu`.
+- **Zniżka liczy się od kosztu następnego poziomu** w chwili treningu. Inna możliwość: gracz wybiera poziom,
+  na który trenuje (trening na zapas). Zmiana: `module/walka/okno.mjs`.
+
+
+### 6.7 Oddanie inicjatywy w trackerze walki
+
+W swojej turze gracz klika na liście akcji „Oddanie inicjatywy”. Okno pokazuje uczestników walki, którzy w tej rundzie
+działają jeszcze po nim; gracz wybiera jednego. System zużywa Reakcję, tracker przestawia postać zaraz za wybraną
+i od razu zaczyna turę następnego uczestnika. Gdy kolejka dojdzie do postaci, ta kończy swoją turę z tym, co jej
+zostało (Akcje nie wracają, efekty na początek tury nie liczą się drugi raz). W następnej rundzie postać wraca na swoje
+miejsce według rzutu. W trackerze przy takiej postaci jest ikona z podpowiedzią „Oddał inicjatywę: po …”. MG może
+zrobić to samo przyciskiem przy uczestniku w trackerze.
+
+Jak to działa w Foundry v14 (sprawdzone w kodzie Foundry w `C:\Program Files\Foundry Virtual Tabletop\resources\app\
+client\documents\combat.mjs`): `setupTurns` zachowuje numer tury, a nie uczestnika, więc gdy bieżący uczestnik zmieni
+miejsce w kolejce, na jego numer wchodzi następny i Foundry wywołuje `_onEndTurn` dla oddającego i `_onStartTurn`
+dla następnego (gałąź „turn order changed” w `#triggerTurnEvents`). Dlatego:
+- kolejność zmienia flaga uczestnika `oddanie: { za: <id uczestnika>, runda }`, a nie liczba inicjatywy:
+  `_sortCombatants` w `EleoraCombat` (w obu trybach inicjatywy) porównuje oddającego tak, jakby miał miejsce
+  wybranej postaci, i stawia go zaraz za nią. Liczba inicjatywy w trackerze się nie zmienia, a hook drugiej tury
+  bestii (`module/walka/druga-tura.mjs`, reaguje na zmianę `initiative`) nie przesuwa drugiej tury;
+- `_onEndTurn` przy oddaniu pomija koniec tury (Krwawienie, Podpalenie, efekty „do końca tury”, spadek Koncentracji
+  z `koniecTuryMagii`), bo tura jeszcze trwa; robi go dopiero po dokończonej turze;
+- `_onStartTurn` przy powrocie pomija `nowaTura` (Akcje i Reakcja) oraz efekty, obszary, magię i Wiarę z początku tury;
+- na początku nowej rundy aktywny MG zdejmuje flagi `oddanie`; usunięcie walki albo uczestnika też je czyści;
+- łańcuch (A za B, potem B za C) liczy się po kolei, z ochroną przed pętlą.
+
+Pola, funkcje, pliki:
+- Czyste funkcje w `module/rules/inicjatywa.mjs` z testem w `test/rules.test.mjs` (tam są testy inicjatywy):
+  `kolejnoscZOddaniem(uczestnicy)` albo `kluczPoOddaniu(c, uczestnicy)`, `mozeOddacZa(oddajacy, cel, kolejka)`.
+- `module/walka/walka.mjs`: `_sortCombatants`, `_onStartTurn`, `_onEndTurn`, początek rundy, ikona i przycisk
+  w `licznikiWTrackerze`.
+- Nowe wywołanie `oddanieInicjatywy` w `WYWOLANIA` (`module/config.mjs`) i w `module/walka/zdolnosci.mjs`;
+  `wywolanie: oddanieInicjatywy` i nowy dopisek *W Foundry* w `content/akcje/oddanie-inicjatywy.md`; `lang/pl.json`.
+- Dane: flaga uczestnika walki, bez zmian aktorów i przedmiotów, bez migracji.
+- Bez aktywnego MG kolejność w trackerze się zmieni, ale Foundry nie wywoła zdarzeń tur (tak jak przy całej
+  automatyce walki).
+
+- [ ] Wywołanie `oddanieInicjatywy`: wybór postaci, zużycie Reakcji, flaga uczestnika
+- [ ] Kolejność w trackerze z oddaniem (oba tryby inicjatywy, druga tura bestii, łańcuch)
+- [ ] Koniec i początek tury pominięte przy oddaniu i powrocie
+- [ ] Powrót na swoje miejsce w następnej rundzie; ikona w trackerze
+- [ ] Oddanie inicjatywy (`content/akcje/oddanie-inicjatywy.md`): działanie i dopisek
+
+**Wybory (6.7)**
+- **Flaga uczestnika zamiast zmiany liczby inicjatywy.** Inna możliwość: inicjatywa wybranej postaci minus 0,5
+  (widać w trackerze, ale zmiana uruchamia hook drugiej tury bestii, a starą wartość trzeba gdzieś zapamiętać).
+  Zmiana: `module/walka/walka.mjs`.
+- **Powrót na swoje miejsce w następnej rundzie** („do końca swojej Rundy”). Inna możliwość: postać zostaje na nowym
+  miejscu do końca walki. Zmiana: początek rundy w `module/walka/walka.mjs`.
+- **Wybór tylko spośród postaci, które w tej rundzie działają po oddającym.** Inna możliwość: także postacie, które
+  już działały (oddanie przechodzi wtedy na następną rundę). Zmiana: `mozeOddacZa`.
+- **Kolejność**: partia idzie po zamknięciu 4.10, bo obie zmieniają `walka.mjs`. Inna możliwość: wcześniej,
+  jeśli 4.10 skończy się przed 6.3.
+
+### Ryzyka etapu 6
+
+- **6.7 w przebiegu tur Foundry.** Zmiana kolejności bieżącego uczestnika wywołuje koniec i początek tur
+  w nieoczywistym miejscu; błąd w pominięciu końca tury da podwójne Krwawienie albo utracone Akcje. Partia wymaga
+  testu w Foundry (MG i gracz, druga tura bestii, oba tryby inicjatywy) i koliduje z trwającymi zmianami 4.10
+  w `module/walka/walka.mjs`.
+- **6.4 dodaje nowy typ przedmiotu**: dotyka `system.json`, modeli, okna przedmiotu i karty; trzeba sprawdzić listy
+  przedmiotów, które grupują po typie (zakładka „Wszystko”, kreator, eksport treści), żeby nowy typ nie wpadł tam,
+  gdzie nie powinien.
+- **Dużo pytań bez odpowiedzi** (Forsowny Marsz, Zmęczenie po podróży, Kradzież, Trening). Liczby trzymane
+  w `module/config.mjs` ograniczają koszt późniejszej zmiany.
+- **Przedmioty już w światach** (wierzchowce, pojazdy) nie dostaną pól `podroz` bez ponownego przeciągnięcia
+  z kompendium.
+
 ## Różnice ekwipunku ze stroną
 
 Wypełnia etap 7.

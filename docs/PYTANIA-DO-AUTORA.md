@@ -509,6 +509,52 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     Czy Prawdziwa Siła i Pięść Bryzara zostają, skoro Własna Dłoń jest w części do usunięcia? Czy darmowe Wzmocnienia
     Bezpiecznej Opoki mają limit? Czy Pieśni Klingi to Pieśni Barda z Trudnością, czy zwykłe Ataki? Przyjęte: opis;
     opis; zostają z dopiskiem; najwyżej 4; opis.
+79. **Akcje Okna**: czy Poszukiwania i Opieka Medyczna to też akcje Okna (jedna na tydzień)? Strona stawia Alchemię,
+    Kradzież, Walki i Opiekę Medyczną pod nagłówkiem „Praca”: czy to odmiany Pracy (wtedy wariant szybkiej kampanii
+    „z wyjątkiem pracy” wyklucza je wszystkie)? Przyjęte: każda z nich to jedna akcja Okna; wariant szybkiej kampanii
+    zostaje tekstem.
+80. **Odpoczynek**: „leczy tyle punktów Obrażeń Fizycznych i Zatrucia, ile wyrzuciła sukcesów”: tyle samo każdego czy
+    sukcesy do rozdzielenia? Czy darmowy Odpoczynek w tygodniu to ten sam Odpoczynek, który strona wymienia wśród akcji
+    Okna, i czy drugi Odpoczynek zużywa akcję Okna? Czy sukces, który „leczy” obrażenie z okna Magicznego Leczenia,
+    leczy też Zatrucie? Przyjęte: N Fizycznych (najpierw te z Magicznego Leczenia) i N Zatrucia; Odpoczynek nie
+    zużywa akcji.
+81. **Zmęczenie po podróży**: kiedy znika? Czy nocleg albo Odpoczynek je zdejmuje? Przyjęte: zdejmuje MG ręcznie.
+82. **Forsowny Marsz**: czy test Krzepy jest raz na dzień, raz na odcinek czterogodzinny czy raz na całą podróż? Czy
+    Zmęczenie z brakujących sukcesów dochodzi do zwykłego punktu za 4 godziny? Czy liczą się godziny w drodze (3 przy
+    Forsownym Marszu), czy odcinki dystansu (4-godzinne)? Tekst mówi o prędkości większej „o 1/4” i trudniejszym teście
+    „za każdą kolejną 1/4”, a tabela daje 3 godziny, 2 godziny i 1 godzinę na odcinek czterogodzinny (prędkość
+    większa o 1/3, 2 razy i 4 razy). Która liczba obowiązuje? Przyjęte: jeden test na podróż, Zmęczenie dochodzi do
+    zwykłego, godziny w drodze, Trudności z tabeli.
+83. **Zasada Alternatywna (Ciężar w podróży)**: czy nadwyżka Ciężaru po 8 godzinach daje trwałe punkty Zmęczenia, czy
+    tymczasowe jak w „Udźwigu i Ciężarze” („tymczasowy punkt Zmęczenia”)? Przyjęte: trwałe, przyjmowane przyciskiem.
+84. **Woźnica i wierzchowiec**: czy woźnica pojazdu, „traktowany jakby jechał na wierzchowcu”, może jechać 8 godzin,
+    gdy zmienia się z innym? Czy wierzchowiec sam się męczy (Wytrzymałość; zob. pytanie „Wytrzymałość wierzchowca”
+    w części „Ekwipunek ze strony”)? Przyjęte: woźnica 4 godziny bez Zmęczenia; wierzchowiec się nie męczy.
+85. **Test Ciągły**: czy Trudność to łączna liczba sukcesów (przykład: 15), a pojedyncza próba nie ma własnej
+    Trudności? Czy w każdej próbie można używać Kości Heroizmu i Wsparcia? Kto rozstrzyga, że Krytyczna Porażka
+    „zniweczy całe działanie”? Przyjęte: Trudność to suma; Kości Heroizmu i Wsparcie wolno; rozstrzyga MG.
+86. **Trening**: jak zaokrąglić „połowę podstawowego kosztu” przy koszcie nieparzystym? Czy każdy poziom umiejętności
+    albo atrybutu wymaga akcji Treningu („Dzięki jednej akcji treningu możesz… rozwinąć umiejętność lub atrybut o 1
+    poziom”), czy Trening jest tylko sposobem na zniżkę? Czy atuty („dowolnej zdolności”) też wymagają Treningu?
+    Przyjęte: połowa w górę; system nie wymaga Treningu do rozwoju.
+87. **Relacje**: czy Kość Heroizmu z Relacji może przekroczyć limit Kości postaci? Przyjęte: tak, z ostrzeżeniem.
+88. **Praca Zarobkowa**: czy Alchemia i Medycyna liczą się jako umiejętności niebojowe do Pracy Zarobkowej (strona:
+    „Prócz używania Medycyny do Pracy Zarobkowej…”)? Przykład kowala mówi o Atletyce, a na liście Rzemiosł nie ma
+    kowala (jest Miecznik i Płatnerz z Atletyką): czy Rzemiosło podwaja zarobek tylko z umiejętności tego Rzemiosła?
+    Przyjęte: tak i tak.
+89. **Walki**: czy Pancerz albo Odporność zmniejszają obrażenia? Czy kość dodana Kością Heroizmu liczy się do obrażeń?
+    Przyjęte: obrażenia bez Pancerza, liczą się tylko rzucone kości.
+90. **Kradzież**: czy nagroda z tabeli jest za każdy sukces (tak liczy przykład), czy raz? Tabela ma „Miasto 20” bez
+    „g”. Czy Chłosta („utrata połowy maksymalnych punktów życia”) to obrażenia Fizyczne i jak zaokrąglić? Co postać
+    traci, siedząc w Więzieniu przez Okno: akcję Okna, Odpoczynek, oba? Przyjęte: za każdy sukces, 20 groszy,
+    Fizyczne w dół, traci akcję Okna (MG pilnuje).
+91. **Alchemia w Oknie**: czy substancja 2 poziomu kosztuje 2 sukcesy, a 3 poziomu 3 (przykład pokazuje tylko 1, 2
+    i 4)? Przyjęte: poziom substancji to liczba sukcesów.
+92. **Oddanie inicjatywy**: po „do końca swojej Rundy” postać wraca na swoje miejsce w kolejce w następnej rundzie,
+    czy zostaje na nowym? Czy można wybrać postać, która w tej rundzie już działała? Czy można oddać inicjatywę
+    przed pierwszą akcją w turze? Przyjęte: wraca; tylko postacie po niej; tak.
+93. **Szybka kampania**: czy przy wariancie „akcja przy każdym dłuższym odpoczynku” postać ma też Odpoczynek z
+    leczeniem przy każdym noclegu? Przyjęte: tak jak dziś, Odpoczynek klika gracz, kiedy MG pozwoli.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.
