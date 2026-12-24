@@ -3,6 +3,7 @@ import { penetracjaBroni } from "../rules/obrazenia.mjs";
 import { stanLadowania } from "../rules/bron.mjs";
 import { TURY_KRWAWIENIA } from "../rules/krwawienie.mjs";
 import { KONIEC_EFEKTU, domyslnyKoniec } from "../rules/efekty-czasowe.mjs";
+import { JEDNORAZOWE } from "../rules/znaczniki.mjs";
 import { RODZAJE_BRONI } from "../config.mjs";
 import { migrujTarcze } from "../rules/pochodne.mjs";
 import { parsujBudowe, rodzajSlowa } from "../rules/arkana.mjs";
@@ -79,6 +80,8 @@ const skutkiObszaru = () => new f.SchemaField({
  * przy ataku `coIle` mówi, za ile przebić liczy się jeden raz. `koniec`: czyja tura odlicza czas (rules/efekty-czasowe.mjs).
  * `obrazenia`: obrażenia albo leczenie zadawane od razu przy nałożeniu (`typ` z config.TYPY_OBRAZEN_NAKLADANYCH,
  * `nieuniknione`: bez Pancerza i Odporności, `rosnie`: mnoży się przez wynik jak efekt).
+ * `jednorazowy` (rules/znaczniki.mjs): efekt znika po użyciu swojej pozycji, po teście albo przy obronie;
+ * `wielokrotny`: „Nałóż” działa na ten sam cel wiele razy; `znacznik`: efekt bez liczb, sama nazwa na postaci.
  */
 const koniec = (initial = "turaCelu") => new f.StringField({ required: true, blank: false, initial, choices: KONIEC_EFEKTU });
 const czasowy = (typ = "") => new f.SchemaField({
@@ -91,7 +94,9 @@ const czasowy = (typ = "") => new f.SchemaField({
   obrazenia: new f.ArrayField(new f.SchemaField({
     typ: tekst("fizyczne"), wartosc: liczba(1, { min: 0 }),
     rosnie: new f.BooleanField({ initial: false }), nieuniknione: new f.BooleanField({ initial: false })
-  }))
+  })),
+  jednorazowy: new f.StringField({ required: true, blank: true, initial: "", choices: ["", ...JEDNORAZOWE] }),
+  wielokrotny: new f.BooleanField({ initial: false }), znacznik: new f.BooleanField({ initial: false })
 });
 
 /** Wspólne pola ekwipunku. */
@@ -127,6 +132,8 @@ export class BronData extends foundry.abstract.TypeDataModel {
       ataki: liczba(0, { min: 0 }),             // ataki bronią improwizowaną (rozpada się po 3)
       zalozona: new f.BooleanField({ initial: true }),  // w ręku: tylko taką broń atakuje się z karty i listy akcji
       bezBroni: new f.BooleanField({ initial: false }), // atak bez broni (Pięści, kopniak): działa jak atak bez broni z zasad
+      // Łaknienie Krwi (Krwiopijca, walka/znaczniki.mjs): premia rośnie z trafieniami, zapis we fladze broni.
+      laknienie: new f.BooleanField({ initial: false }),
       naturalna: new f.BooleanField({ initial: false }), // część ciała z mutacji (Kły, Szczypce, Niedźwiedzia Łapa): atak bez broni białej
       czasowy: czasowy(),                       // efekt nakładany na trafiony cel
       progEfektu: liczba(0, { min: 0 }),        // od ilu zadanych obrażeń (0 = po każdym trafieniu)
@@ -452,6 +459,8 @@ export class EfektData extends foundry.abstract.TypeDataModel {
       stany: new f.ArrayField(new f.SchemaField({ stan: tekst("oszolomienie"), poziom: liczba(1, { min: 1 }) })),
       tury: liczba(1, { min: 0 }), swiezy: new f.BooleanField({ initial: false }), zrodlo: tekst(), klucz: tekst(),
       koniec: koniec(), uzywajacy: tekst(),
+      // Jednorazowy znacznik (rules/znaczniki.mjs): „uzycie”, „test” albo „obrona”; „” = zwykły efekt.
+      jednorazowy: tekst(),
       // Preparat alchemiczny nałożony atutem (config.PREPARATY_ATUTOW, walka/preparaty.mjs): skrypt atutu, nazwa
       // i opis receptury (sam tekst) oraz id receptury na postaci (jej efekt nakładany).
       preparat: new f.SchemaField({ skrypt: tekst(), zrodlo: tekst(), nazwa: tekst(), opis: tekst(), receptura: tekst() })
@@ -483,7 +492,7 @@ const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czaso
   przedmioty: new f.ArrayField(new f.StringField({ required: true, blank: false })) });
 
 const poziomy = () => new f.ArrayField(new f.SchemaField(zdolnosc()), {
-  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [], obrazenia: [] }, skrypt: "", warunek: "", przedmioty: [] }))
+  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [], obrazenia: [], jednorazowy: "", wielokrotny: false, znacznik: false }, skrypt: "", warunek: "", przedmioty: [] }))
 });
 
 /**

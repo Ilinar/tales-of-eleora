@@ -88,4 +88,4 @@ Od tej pory każde Wzmocnienie Inwokacji Obronnej zwiększa Obronę sojuszników
 
 Gdy inkantujesz Wezwanie, każdy sojusznik objęty efektem twojej Łaski otrzymuje darmowe Wzmocnienie.
 
-*W Foundry: na karcie Wezwania nałóż efekt na sojuszników z Łaską osobno, z polem „Ile razy” większym o 1. System nie wie, kto ma Łaskę.*
+*W Foundry: gdy klikasz „Nałóż” przy twoim Wezwaniu, postać z efektem „Łaska” nałożonym przez ciebie dostaje efekt z „Ile razy” większym o 1. Łaskę daje przycisk „Nałóż” przy zdolności Łaska (Kapłan, poziom 2). Czy postać z Łaską jest twoim sojusznikiem, system nie sprawdza.*

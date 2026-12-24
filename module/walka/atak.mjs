@@ -36,6 +36,7 @@ import { bronPrzewagi } from "./zdarzenia-akcji.mjs";
 import { nalozylKtos, seriaPoAtaku } from "../rules/sprawcy.mjs";
 import { atakUstami, zuzyjZUst } from "../rules/tatuaze.mjs";
 import { poUzyciuPreparatu } from "../rules/skrypty.mjs";
+import { znacznikObrony, mocPoAtaku, wierszLaknienia, laknieniePoObronie, zaznaczAnalize } from "./znaczniki.mjs";
 import { NA_WYLOT_METRY, STRZALY_Z_BLISKA_METRY, OBRAZENIA_STRZALOW_Z_BLISKA, efektyLinii, roleNaLinii, reakcjaNaLinii, strzalPrzezLinie, zuzywaRozproszenie } from "../rules/linia.mjs";
 import { PIESCI, karaDrugiejBroni, karaDystansu, zamianyUmiejetnosci, ATAKI_IMPROWIZOWANEJ, poStrzale, poPrzeladowaniu, inneWRekach } from "../rules/bron.mjs";
 
@@ -216,6 +217,8 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
 
   // Modyfikatory warunkowe broni i nazwane bonusy umiejętności.
   for (const m of item?.system.modyfikatory ?? []) if (m.nazwa || m.wartosc) w.push({ etykieta: m.nazwa, wartosc: m.wartosc, aktywne: false });
+  // Łaknienie Krwi (Krwiopijca): premia zapisana na broni, zaznaczona sama (walka/znaczniki.mjs).
+  w.push(...wierszLaknienia(item));
   for (const b of (um ? s.umiejetnosci[um].bonusy : [])) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa, wartosc: b.wartosc, aktywne: false });
   // Specjalne właściwości ataku z karty (dla każdej broni), do zaznaczenia.
   for (const b of s.walka.wlasciwosci ?? []) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa, wartosc: b.wartosc, aktywne: false });
@@ -781,7 +784,7 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
   const nakladanie = [zdolnosc?.nakladanie, item?.uuid ? daneNakladania(aktor, item) : null].flat().filter(Boolean);
   // Wybrana Ofiara: zaznaczona pozycja sprawia, że atak zużywa tylko ostatni znacznik Celowania.
   let jedenZnacznik = false;
-  const atak = { bron, efekty, cele, miejsce: miejsce.total,
+  const atak = { bron, efekty, cele, miejsce: miejsce.total, itemId: item?.id ?? "",
     amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null,
     nienaladowana: !!bron.sledziLadowanie && !item.system.ladowanie.naladowana };
 
@@ -945,6 +948,8 @@ function wierszeObrony(aktor, reakcja, atakujacy = null, { zaskoczony = false } 
       .map(x => ({ ...x, opis: x.pojedynek ? game.i18n.format("EL.Walka.opisPojedynku", { ile: x.pojedynek })
         : game.i18n.localize("EL.Walka.opisBezIntuicji") })));
   }
+  // Analiza (Alchemik 4): pozycja zaznacza się sama przy ataku zapamiętanego przeciwnika (walka/znaczniki.mjs).
+  if (atakujacy) w.splice(0, w.length, ...zaznaczAnalize(aktor, w, atakujacy.aktor));
   // Obrona warunkowa z karty (np. „przeciw strzałom +2”), do zaznaczenia.
   for (const b of s.obrona.warunkowe ?? []) if (b.nazwa || b.wartosc) w.push({ etykieta: b.nazwa, wartosc: b.wartosc, aktywne: false });
   // Przeczucie (Szybka Komenda właściciela towarzysza): + Intuicja właściciela, do zaznaczenia po wydaniu jego Reakcji.
@@ -1201,6 +1206,8 @@ export async function odpowiedzObrona(aktor, reakcja, { podtytul, odpowiedz, nie
   // Nieprzytomny się nie broni: każda reakcja działa jak „Bez obrony”.
   const nieprzytomny = aktor.maStan("nieprzytomnosc");
   if (nieprzytomny) reakcja = "brak";
+  // Jednorazowy znacznik obrony (Litania Uświęcenia 5): ten Atak chybia, znacznik znika (walka/znaczniki.mjs).
+  if (atak) await znacznikObrony(aktor);
   const migawka = migawkaObrony(aktor, reakcja, niesasiedni, atak, atakujacy?.aktor ?? "", zZaskoczenia);
   const zuzywaReakcje = reakcja === "unik" || reakcja === "parowanie";
   if (migawka.zaskoczony && zuzywaReakcje) {
@@ -1306,6 +1313,11 @@ async function poObronie(aktor, karta, cel, reakcja, odnosnik, { poZmianie = fal
   }
   // Preparaty obrońcy działające na atakującego (Tatuaż Mazari: Salamandra, Ropucha).
   await preparatyPoObronie(aktor, atakujacy, { trafienie: !!wynik.trafienie, odnosnik, poZmianie });
+  // Empatyczne Skupienie (Moc po Ataku) i Łaknienie Krwi liczą się raz, przy pierwszym wyniku (walka/znaczniki.mjs).
+  if (!poZmianie) {
+    await mocPoAtaku(aktor, !!wynik.trafienie);
+    if (karta.atak?.itemId) await laknieniePoObronie(atakujacy, karta.atak.itemId, !!wynik.trafienie);
+  }
 }
 
 /**

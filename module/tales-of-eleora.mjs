@@ -34,6 +34,7 @@ import { podepnijOkazjeMagii } from "./walka/zdarzenia-magii.mjs";
 import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi, odnowWiez } from "./walka/towarzysze.mjs";
 import { zarejestrujMagie, podepnijSkutekMagii } from "./walka/magia.mjs";
 import { podepnijWybuchMocy, zarejestrujEmocje } from "./walka/emocje.mjs";
+import { zarejestrujZnaczniki } from "./walka/znaczniki.mjs";
 import { TWORZENIE_DOMYSLNE } from "./rules/tworzenie.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
@@ -185,6 +186,7 @@ Hooks.once("init", () => {
   zarejestrujTowarzyszy();
   zarejestrujMagie();
   zarejestrujEmocje();
+  zarejestrujZnaczniki();
   zarejestrujNowaPostac();
   zarejestrujEksport();
 

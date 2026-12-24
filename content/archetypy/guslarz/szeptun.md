@@ -49,7 +49,7 @@ Wzmocnienie: Każde wzmocnienie tej Inwokacji zwiększa trudność testu o 3.
 > **Dodatkowy Głos **(reakcja Guseł)
 > Ta forma guseł nie dodaje Wzmocnień, za to pozwala dodać do Szeptów dodatkowy cel.
 
-*W Foundry: kliknij „Dodatkowy Głos” na liście reakcji. System zużyje Reakcję i pokaże opis w czacie. Kto jest pod wpływem Szeptów, zapamiętuje gracz albo MG.*
+*W Foundry: kliknij „Dodatkowy Głos” na liście reakcji. System zużyje Reakcję, a karta w czacie wymienia postacie na scenie, które mają już efekt „Szepty” od ciebie, i ma przycisk „Nałóż” Szeptów: zaznacz dodatkowy cel i kliknij go. Bez Inwokacji Szepty na karcie przycisku nie ma. Wyzwolenie z Szeptów i odległość 10 metrów pilnuje MG: zdejmij wtedy efekt z karty postaci.*
 
 ## Poziom 3 – Zbiorowe Mamienie
 

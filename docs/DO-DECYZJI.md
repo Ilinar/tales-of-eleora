@@ -1012,3 +1012,66 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Zmiana: `UGRYZIENIE_ZMII` w `module/config.mjs`, `wierszeTrucizny` w `module/walka/trucizny.mjs`.
 - **Podpalona Broń**: oliwa starcza na 3 ataki z zaznaczoną pozycją, potem efekt znika. System liczy ataki, nie nałożone
   Podpalenia. Zmiana: `uzycia` w `PREPARATY_ATUTOW`, `poUzyciuPreparatu` w `module/rules/skrypty.mjs`.
+
+## Liczenie: znaczniki i Moc
+
+- **Jednorazowe znaczniki Litanii**: pole `jednorazowy` w `czasowy` (`uzycie`, `test`, `obrona`). Znacznik „uzycie”
+  znika po użyciu przycisku z listy akcji; nieużyty znika z czasem efektu (do początku następnej tury rzucającego).
+  Zmiana: `JEDNORAZOWE` w `module/rules/znaczniki.mjs`, `uzyjZdolnosci` w `module/walka/zdolnosci.mjs`.
+- **Litania Uświęcenia, poziom 5** („automatycznie unikają następnego Ataku”): przy następnej obronie czat przypomina,
+  że Atak chybia, a znacznik znika. Obrona i wynik ataku idą zwykłym trybem, obrażeń nie zadaje się ręcznie. Inne
+  możliwości: wymusić chybienie w karcie ataku (pytanie 160). Zmiana: `znacznikObrony` w `module/walka/znaczniki.mjs`.
+- **Litania Wiekuistej Obecności**: okno następnego testu przypomina o gwarantowanym sukcesie, a karta testu go wymienia.
+  System nie zmienia wyniku. Inne możliwości: wymusić sukces w ocenie testu. Zmiana: `przeprowadzTest`
+  w `module/walka/testy.mjs`.
+- **Litania Natychmiastowej Odpowiedzi**: do końca bieżącej tury każdy Atak Okazyjny ma zaznaczoną pozycję „bez
+  Reakcji”. System nie liczy, czy to pierwszy Atak Okazyjny przeciw danemu przeciwnikowi (pytanie 157). Zmiana: `ulga:
+  akcja` w treści Litanii.
+- **Litania Boskiej Mocy**: „darmowa akcja” to przycisk, który dodaje jedną Akcję (pytanie 158). Inne możliwości:
+  pozycja „darmowa” przy każdym działaniu do końca tury. Zmiana: `darmowe: dodatkowaAkcja` w treści.
+- **Litania Zagrzewającego do Boju**: reakcje bojowe broni bez Reakcji do początku następnej tury rzucającego. System
+  nie sprawdza, czy reakcja jest przed atakiem. Zmiana: `ulga: reakcjaBojowa` w treści.
+- **Litania Zrzucenia Kajdan**: Atak Okazyjny na liście reakcji z ostrzeżeniem, gdy w tej rundzie nie było Zasłony,
+  i pozycja kosztu Reakcji przy Zasłonie; warunku Ataku system nie sprawdza, bo pozycja kosztu Reakcji jest zawsze do
+  wyboru gracza. Pozycja na liście kontrolnej mówiła o dodatkowej Akcji; zasada mówi o Ataku Okazyjnym i Zasłonie, więc
+  przyjęliśmy zasadę. Zmiana: `reakcja` i `ulga: akcja` w treści.
+- **Powtórne „Nałóż”**: pole `wielokrotny: true` (Wybuch, Drzazga Wściekłości, Igły Zgorszenia, Odpady, Błyskawica).
+  Przycisk zostaje, napis liczy nałożenia, prawy klik cofa ostatnie. Samoczynne nałożenie działa tylko raz na cel.
+  Deszcz przeszedł do partii 3.1 (liczenie pól to obszary), Nić Zwątpienia do 4.4 (potrzebna Siła w stanie). Zmiana:
+  `kluczPowtorzenia` w `module/rules/znaczniki.mjs`, `naloz` w `module/walka/efekty-czasowe.mjs`.
+- **Empatyczne Skupienie**: liczą się tylko Ataki rozstrzygnięte w oknie obrony. „Obok” z mapy, a sojusznik
+  i przeciwnik z nastawienia żetonów (neutralny się nie liczy). Wynik zmieniony Heroizmem po rzucie nie poprawia Mocy.
+  Zmiana: `emocjeZAtaku` w `module/rules/znaczniki.mjs`, `mocPoAtaku` w `module/walka/znaczniki.mjs`.
+- **Spokojne Skupienie i Wolność od Emocji**: system sam dopisuje 2 punkty Mocy emocji wybranej na karcie (pole
+  „Emocja na koniec tury”); bez wyboru tylko przypomina w czacie. Wolność wyklucza Wyładowanie (strona mówi
+  „Wyzwolenie”, w systemie to Wyładowanie). Inne możliwości: pytać o emocję na końcu każdej tury. Zmiana:
+  `MOC_NA_KONIEC_TURY` w `module/rules/znaczniki.mjs`.
+- **Nieustająca Radość** (Mnich 10): Moc wraca, gdy „Nałóż” z Emanacji trafi inną postać o tym samym nastawieniu żetonu.
+  Przy Emanacji złożonej Moc wraca do pierwszej emocji składowej. Zmiana: `nieustajacaRadosc`
+  w `module/walka/efekty-czasowe.mjs`, `emocjaOdzyskana` w `module/rules/znaczniki.mjs`.
+- **Wyłączenie**: przycisk działa jak Rozładowanie (wybór emocji i punktów, Reakcja), a czat podaje liczbę postaci do
+  wyłączenia zamiast skutku Rozładowania. System nie zdejmuje celów z karty Wyładowania: gracz nie klika „Nałóż” przy
+  wyłączonych (pytanie 156). Zmiana: `rozladowanieMocy` w `module/walka/emocje.mjs`.
+
+## Liczenie: zapamiętane wybory
+
+- **Wybrany Okrzyk** (Chorąży 3): okno wyboru Okrzyku pamięta ostatni wybór dla każdej pozycji listy akcji osobno
+  i podsuwa go, także przy Shift. Zmiana: `okrzykZPozycji` w `module/walka/magia.mjs`, pole `wybory.okrzyki` postaci.
+- **Łaska** (Kapłan 2): przycisk „Nałóż” daje celowi efekt „Łaska” do początku następnej tury Kapłana. Podniesienie
+  atrybutu o 2 czeka na efekty atrybutów (partia 4.1). Zmiana: `czasowy` w `content/archetypy/kaplan/_archetyp.md`.
+- **Święty Pasterz i Podwójnie Błogosławiony**: „Ile razy” +1 dla celu Wezwania z Łaską tego samego Kapłana. System nie
+  sprawdza sojusznika (Kapelan) ani zasięgu Inwokacji i Poświęconej Ziemi (Żerca). Zmiana: `daneLaski` w
+  `module/walka/efekty-czasowe.mjs`.
+- **Szepty i Dodatkowy Głos** (Szeptun 2): Szepty to efekt-znacznik bez czasu; Dodatkowy Głos wymienia postacie na
+  scenie z Szeptami tego Szeptuna i daje przycisk „Nałóż” Szeptów. Wyzwolenie i odległość 10 m pilnuje MG. Zmiana:
+  `czasowy` w `content/wiara/inwokacje/szepty.md`, `dodatkowyGlos` w `module/walka/zdolnosci.mjs`.
+- **Analiza** (Alchemik 4): pokazanie Analizy na czacie zapamiętuje przeciwnika wskazanego klawiszem T do końca walki.
+  Okno obrony zaznacza pozycję przy ataku ostatniego wybranego. Powtórny wybór tylko ostrzega. System nie sprawdza,
+  czy przed Analizą było Przygotowanie. Zmiana: `zapiszAnalize`, `zaznaczAnalize` w `module/walka/znaczniki.mjs`.
+- **Krwiopijca**: premia Łaknienia Krwi zapisana na broni, +1 po trafieniu (do 10), 0 po chybieniu, przy chybieniu
+  z premią od 5 czat ogłasza atak sztyletu na właściciela. System liczy każde trafienie, także takie, któremu Pancerz
+  zabrał całe obrażenia (pytanie 159); atak na kilka celów liczy się przy każdym celu. Zmiana: pole `laknienie` broni,
+  `laknieniePoAtaku` w `module/rules/znaczniki.mjs`.
+- **Zostały opisem**: Harcownik, Zasłona za towarzyszem (system nie zna jeźdźca; zapis jeźdźca to osobna funkcja
+  wierzchowców) oraz Trening Towarzysza i Wspólny Trening (atrybuty towarzysza wpisuje się raz przy awansie, a karta
+  towarzysza jest zapisem wyboru). Inne możliwości: pole jeźdźca na karcie wierzchowca, lista podniesionych atrybutów.

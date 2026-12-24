@@ -82,4 +82,4 @@ Gdy rozładowujesz Radość, możesz wybrać dodatkowy cel, na który również 
 
 Zawsze gdy twoja Emanacja wpłynie na twojego sojusznika, odzyskujesz 2 punkty Wyładowanej Mocy.
 
-*W Foundry: system tego nie liczy. Gdy efekt twojej Emanacji trafi sojusznika, dopisz 2 punkty Mocy wyładowanej emocji w sekcji Dzika Magia.*
+*W Foundry: gdy klikniesz „Nałóż” przy twojej Emanacji na innej postaci, której żeton ma to samo nastawienie co twój (sojusznik), system sam dopisze ci 2 punkty Mocy emocji tej Emanacji i napisze o tym w czacie. Przy Emanacji złożonej punkty dochodzą do pierwszej emocji składowej; jeśli wyładowałeś inną, popraw Moc sam. Emanacja bez przycisku „Nałóż” nie dodaje Mocy: dopisz ją sam.*

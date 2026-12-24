@@ -154,6 +154,10 @@ function czasowyDoPliku(c, domyslny = "turaCelu") {
   if (c.stany?.length) w.stany = c.stany.map(s => ({ stan: s.stan, poziom: s.poziom, ...(s.stan === "krwawienie" && { tury: s.tury }), ...(s.rosnie && { rosnie: true }),
     ...(s.stan === "unieruchomienie" && s.silaUnieruchomienia && { silaUnieruchomienia: s.silaUnieruchomienia }) }));
   if (c.obrazenia?.length) w.obrazenia = c.obrazenia.map(o => ({ typ: o.typ, wartosc: o.wartosc, ...(o.rosnie && { rosnie: true }), ...(o.nieuniknione && { nieuniknione: true }) }));
+  // Jednorazowy znacznik, powtórne „Nałóż” i efekt bez liczb (rules/znaczniki.mjs).
+  if (c.jednorazowy) w.jednorazowy = c.jednorazowy;
+  if (c.wielokrotny) w.wielokrotny = true;
+  if (c.znacznik) w.znacznik = true;
   return w;
 }
 

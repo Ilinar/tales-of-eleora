@@ -24,6 +24,10 @@ import { opisKoncaStanu, silaPostaci } from "../czat/koniec-stanu.mjs";
 import { kartaZWiadomosci, ocenKarte, wynikCelu, zadajZKarty } from "../czat/karty.mjs";
 import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, wKolejceZastosowan, uprawniony, autorWiarygodny, wykonawcaMoze } from "../czat/socket.mjs";
 import { zapiszZastosowanie, zarejestrujRodzajCofania, wpisyZastosowan, utworzNapis, oznaczCofnieteSamo, cofnietoSamo } from "../czat/cofanie.mjs";
+import { kluczPowtorzenia, ilePowtorzen, maLaske, emocjaOdzyskana, relacjaZetonow, MOC_NIEUSTAJACEJ_RADOSCI } from "../rules/znaczniki.mjs";
+import { czyWezwanie } from "../rules/wiara.mjs";
+import { normalizuj } from "../rules/arkana.mjs";
+import { EMOCJE } from "../config.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -119,9 +123,33 @@ export function daneNakladania(aktor, item, { razy = null } = {}) {
     // Receptura: rodzaj (Alchemiczna Skóra liczy efekty, które aktywowały tatuaż) i Tatuaże Mazari używającego (aktywacja
     // przy nałożeniu, Nowy Tatuaż: mniej Zatrucia na sobie; rules/tatuaze.mjs).
     ...(item.type === "receptura" ? daneTatuazy(aktor, item) : {}),
+    // Jednorazowy znacznik, powtórne „Nałóż” i efekt bez liczb (rules/znaczniki.mjs).
+    ...(czasowy?.jednorazowy ? { jednorazowy: czasowy.jednorazowy } : {}), ...(czasowy?.wielokrotny ? { wielokrotny: true } : {}),
+    ...(czasowy?.znacznik ? { znacznik: true } : {}),
+    // Wezwanie rzucającego ze Świętym Pasterzem albo Podwójnym Błogosławieństwem: postać z jego Łaską ma „Ile razy” + 1.
+    ...daneLaski(aktor, item),
     cele: [...game.user.targets].filter(t => t.actor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }))
   };
 }
+
+/** Zdolności, które dają postaci z Łaską rzucającego darmowe Wzmocnienie Wezwania (Kapelan 10, Żerca 6). */
+const ZDOLNOSCI_LASKI = ["Święty Pasterz", "Podwójnie Błogosławiony"].map(normalizuj);
+const NAZWA_LASKI = normalizuj("Łaska");
+
+/**
+ * Łaska przy Wezwaniu: uuid przedmiotów „Łaska” rzucającego (klucz efektu Łaski na celu), gdy ma Świętego Pasterza
+ * albo Podwójne Błogosławieństwo i Wezwanie rośnie z Wzmocnieniami. Puste, gdy to nie ten przypadek.
+ */
+function daneLaski(aktor, item) {
+  if (item?.type !== "modlitwa" || !czyWezwanie(item.system?.rodzajModlitwy)) return {};
+  const items = [...(aktor.items ?? [])];
+  if (!items.some(i => ["zdolnosc", "cecha"].includes(i.type) && ZDOLNOSCI_LASKI.includes(normalizuj(i.name)))) return {};
+  const laski = items.filter(i => i.type === "zdolnosc" && normalizuj(i.name) === NAZWA_LASKI).map(i => i.uuid);
+  return laski.length ? { laska: laski } : {};
+}
+
+/** Czy cel ma Łaskę rzucającego (efekt nałożony z jego zdolności „Łaska”). */
+const celZLaska = (d, cel) => !!(d.laska?.length && cel && maLaske(d.laska, fromUuidSync(cel, { strict: false })?.items ?? []));
 
 /** Rodzaj receptury i Tatuaże Mazari używającego dla „Nałóż” (puste, gdy postać tatuaży nie ma). */
 function daneTatuazy(aktor, item) {
@@ -199,7 +227,10 @@ const daneZWiadomosci = message =>
   listaNakladania(message?.getFlag(SYSTEM_ID, "karta")?.nakladanie ?? message?.getFlag(SYSTEM_ID, "nakladanie"));
 
 /** Czy po przeliczeniu nie zostało nic do nałożenia (efekty, stany, obrażenia i leczenie). */
-const pustyEfekt = d => !d.efekty?.length && !d.stany?.length && !obrazeniaNakladane(d.obrazenia).obrazenia.length && !obrazeniaNakladane(d.obrazenia).leczenie;
+const pustyEfekt = d => !d.efekty?.length && !d.stany?.length && !obrazeniaNakladane(d.obrazenia).obrazenia.length && !obrazeniaNakladane(d.obrazenia).leczenie
+  && !bezEfektow(d);
+/** Efekt, który działa bez liczb: znacznik (Łaska, Szepty) albo jednorazowy znacznik testu lub obrony. */
+const bezEfektow = d => !!(d.znacznik || d.jednorazowy === "test" || d.jednorazowy === "obrona");
 
 /**
  * Efekt dla jednego celu po przeliczeniu rosnącej części według aktualnej karty (Zaliczenia, Wzmocnienia, przebicia).
@@ -227,7 +258,9 @@ function przeliczDlaCelu(message, d, nr, cel, reczne = null) {
   if (karta?.okrzyk?.przebicia) przebicie = przebicieSporuOkrzyku(karta, cel, ocena?.sukcesy ?? 0);
   const zKarty = ileRazy(karta, { sukcesy: ocena?.sukcesy ?? 0, przebicie, coIle: d.coIle }, d);
   // Liczba zapisana w ramce (`razy`) wypełnia pole „Ile razy”, ale człowiek może ją poprawić.
-  const { razy, reczny } = razyDlaCelu({ zKarty, ramka: d, reczne });
+  const { razy: razyBez, reczny } = razyDlaCelu({ zKarty, ramka: d, reczne });
+  // Łaska rzucającego na celu: jedno darmowe Wzmocnienie Wezwania (Święty Pasterz, Podwójnie Błogosławiony).
+  const razy = celZLaska(d, cel) ? razyBez + 1 : razyBez;
   const pomnozony = pomnozEfekt(d, razy, STANY);
   // Bez karty ataku (reakcja Unieruchomienie, np. Gryfa) liczba wpisana w polu „Ile razy” to Przebicia.
   const dane = silaZPrzebic ? { ...pomnozony, przebicie: przebicie ?? razy } : pomnozony;
@@ -267,12 +300,16 @@ function naloz(dane, nadawca) {
     if (dane.samo && cofnietoSamo(message, kluczNalozenia(dane.cel, nr))) return;
     // Dane efektu są we flagach wiadomości: liczą się tylko wiadomości MG albo właściciela używającego (albo celu).
     if (!autorWiarygodny(message, d.aktor, dane.cel)) return;
-    const p = przeliczDlaCelu(message, d, nr, dane.cel, dane.razy);
+    const p0 = przeliczDlaCelu(message, d, nr, dane.cel, dane.razy);
     const nalozono = [...(message.getFlag(SYSTEM_ID, "nalozono") ?? []), ...(wykonane.get(message.id) ?? [])];
-    if (p.pusty || zrobioneNa(nalozono, p, dane.cel, nr)) return;
+    // Efekt wielokrotny (Wybuch, Igły, odbicia Błyskawicy): każde kliknięcie to kolejne nałożenie z własnym zapisem.
+    const p = d.wielokrotny ? { ...p0, klucz: kluczPowtorzenia(nalozono, kluczNalozenia(dane.cel, nr)) } : p0;
+    if (p.pusty || (!d.wielokrotny && zrobioneNa(nalozono, p, dane.cel, nr))) return;
+    // Samoczynnie efekt wielokrotny nakłada się tylko pierwszy raz; kolejne nałożenia to kliknięcia.
+    if (d.wielokrotny && dane.samo && ilePowtorzen(nalozono, kluczNalozenia(dane.cel, nr))) return;
     // Bez MG w grze gracz nakłada u siebie i nie zmieni cudzego celu: przycisk zostaje.
     if (!uprawniony(nadawca, d.aktor, dane.cel) || !wykonawcaMoze(dane.cel)) return;
-    if (await nalozNaAktora(message, { ...dane, nr }, p, juzNalozono(nalozono, dane.cel, nr), nadawca)) {
+    if (await nalozNaAktora(message, { ...dane, nr }, p, !d.wielokrotny && juzNalozono(nalozono, dane.cel, nr), nadawca)) {
       wykonane.set(message.id, [...(wykonane.get(message.id) ?? []), p.klucz]);
     }
   });
@@ -300,6 +337,8 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: 
   await zapiszZastosowanie(message, { klucz: `efekt:${kluczWiadomosci}`, rodzaj: "efekt", kto: nadawca, aktor, zmiany,
     dane: { cel, nr, klucz: kluczWiadomosci }, opis: F("EL.Karta.stanNalozony", { stan: d.nazwa }) });
   await wykonaj("nalozono", { wiadomosc: message.id, klucz: kluczWiadomosci }, message.isOwner);
+  // Nieustająca Radość (Mnich 10): Emanacja wpłynęła na sojusznika, więc rzucający odzyskuje 2 punkty Mocy.
+  if (!ponownie) await nieustajacaRadosc(d, aktor);
   // Trucizna z broni (walka/trucizny.mjs): dawki ubywają raz, przy pierwszym nałożeniu na ten cel z tej karty.
   if ((d.trucizna || d.wstrzas) && !ponownie) await poNalozeniuTrucizny(d, aktor, razy);
   // Aktywacja tatuażu w pamięci walki używającego (Wyostrzone Zmysły: jak Przygotowanie).
@@ -310,6 +349,31 @@ async function nalozNaAktora(message, { cel, nr, samo = false }, { dane, klucz: 
   return true;
 }
 
+const NIEUSTAJACA_RADOSC = normalizuj("Nieustająca Radość");
+
+/** Nastawienie żetonu aktora na bieżącej scenie (albo z prototypu). */
+function nastawienie(aktor) {
+  const zeton = aktor?.getActiveTokens?.()?.[0]?.document ?? aktor?.token ?? null;
+  return zeton?.disposition ?? aktor?.prototypeToken?.disposition ?? null;
+}
+
+/**
+ * Nieustająca Radość: efekt Emanacji rzucającego z tą zdolnością trafił innego sojusznika (to samo nastawienie żetonu),
+ * więc wraca mu 2 punkty Mocy emocji tej Emanacji (przy złożonej pierwszego składnika). Prośba idzie do właściciela
+ * rzucającego albo MG (walka/emocje.mjs → dodajMocZdarzenia).
+ */
+async function nieustajacaRadosc(d, cel) {
+  if (!d.aktor || d.aktor === cel.uuid) return;
+  const item = fromUuidSync(d.klucz, { strict: false });
+  if (item?.type !== "emanacja") return;
+  const rzucajacy = fromUuidSync(d.aktor, { strict: false });
+  if (!rzucajacy?.items?.some(i => ["zdolnosc", "cecha"].includes(i.type) && normalizuj(i.name) === NIEUSTAJACA_RADOSC)) return;
+  if (relacjaZetonow(nastawienie(rzucajacy), nastawienie(cel)) !== "sojusznik") return;
+  const emocja = emocjaOdzyskana(item.system.emocja, EMOCJE[item.system.emocja]?.z ?? []);
+  if (!emocja) return;
+  await wykonaj("dodajMoc", { aktor: d.aktor, emocja, ile: MOC_NIEUSTAJACEJ_RADOSCI, zrodlo: L("EL.Znacznik.nieustajacaRadosc") }, rzucajacy.isOwner);
+}
+
 /** Zmiany na celu przy nałożeniu efektu. Zwraca, czy coś nałożono (Krwawienie ponad limit się nie liczy). */
 async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
   // Ten sam efekt drugi raz (z innej wiadomości): liczy się od nowa, a stany z poziomami, które znikają same
@@ -318,7 +382,7 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
   const stareEfekty = aktor.items.filter(i => i.type === "efekt" && i.system.klucz === d.klucz);
   const stany = stanyPoNalozeniu(stanyZEfektem(d).map(({ stan, poziom }) => ({ stan, poziom })),
     ponownie ? [] : stareEfekty.map(i => i.system), STANY);
-  const maWpis = d.efekty.length > 0 || stany.length > 0;
+  const maWpis = d.efekty.length > 0 || stany.length > 0 || bezEfektow(d);
   if (maWpis) {
     // Nałożony w turze tego aktora: ta tura się nie liczy (gdy liczy cel).
     const swiezy = d.tury > 0 && game.combats.some(c => c.started && c.combatant?.actor?.uuid === aktor.uuid);
@@ -326,7 +390,8 @@ async function nalozZmiany(message, aktor, d, { samo, ponownie }) {
       efekty: d.efekty, stany, tury: d.tury, swiezy, zrodlo: d.zrodlo, klucz: d.klucz, aktywna: true,
       // Wiadomość sprzed pola „koniec”: wartość z przedmiotu, który nakłada efekt.
       // `liczy`: postać, której tura odlicza efekt (reakcja w cudzej turze: ta, która miała turę).
-      koniec: d.koniec ?? fromUuidSync(d.klucz, { strict: false })?.system?.czasowy?.koniec ?? "turaCelu", uzywajacy: d.liczy || d.aktor || ""
+      koniec: d.koniec ?? fromUuidSync(d.klucz, { strict: false })?.system?.czasowy?.koniec ?? "turaCelu", uzywajacy: d.liczy || d.aktor || "",
+      jednorazowy: d.jednorazowy ?? ""
     };
     const stare = stareEfekty.map(i => i.id);
     if (stare.length) await aktor.deleteEmbeddedDocuments("Item", stare);
@@ -578,7 +643,8 @@ function ramkaNakladania(message, html, d, nr) {
   const bezCelu = zdany && !d.cele.length;
   // `tylkoCele`: efekt z karty skutków obszaru (walka/obszary-skutki.mjs) działa tylko na postać z karty.
   const naSiebieMozna = zdany && !d.bron && !d.tylkoCele && !dozwolone.some(c => c.aktor === d.aktor);
-  const zaznaczone = uzywa && bezCelu;
+  // Efekt wielokrotny (odbicia Błyskawicy, kolejne drzazgi): „Nałóż na zaznaczone” także przy celach z rzutu.
+  const zaznaczone = uzywa && (bezCelu || (zdany && !!d.wielokrotny && !naAtak && !d.tylkoCele));
   const naSiebie = uzywa && naSiebieMozna;
   // Opis ogólny: wynik spoza celów ataku (okrzyk, zaklęcie) albo liczba z pola.
   const ogolny = dlaCelu("");
@@ -637,7 +703,10 @@ function ramkaNakladania(message, html, d, nr) {
       const z = zrobione();
       b.disabled = z;
       b.style.display = z ? "none" : "";
-      if (napis) napis.style.display = z ? "" : "none";
+      // Efekt wielokrotny: przycisk zostaje, a napis (prawy klik cofa ostatnie) pokazuje liczbę nałożeń.
+      const ile = d.wielokrotny && uuid ? ilePowtorzen(nalozono, kluczNalozenia(uuid, nr)) : 0;
+      if (napis && ile) napis.textContent = `${napisTekst} (×${ile})`;
+      if (napis) napis.style.display = z || ile ? "" : "none";
     };
     pokaz();
     odswiez.push(pokaz);

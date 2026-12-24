@@ -33,8 +33,12 @@ export function zatrucieReceptury(system = {}, efekty = []) {
   return Math.max(0, zatrucie - mniej);
 }
 
-/** Czy przedmiot ma co nałożyć na cel (efekty, stany albo obrażenia i leczenie). */
-export const maCzasowy = czasowy => !!(czasowy?.efekty?.length || czasowy?.stany?.length || czasowy?.obrazenia?.length);
+/**
+ * Czy przedmiot ma co nałożyć na cel (efekty, stany albo obrażenia i leczenie). Znacznik bez liczb (Łaska, Szepty)
+ * i jednorazowy znacznik testu albo obrony (rules/znaczniki.mjs) też coś nakładają: samą nazwę na postaci.
+ */
+export const maCzasowy = czasowy => !!(czasowy?.efekty?.length || czasowy?.stany?.length || czasowy?.obrazenia?.length
+  || czasowy?.znacznik || czasowy?.jednorazowy === "test" || czasowy?.jednorazowy === "obrona");
 
 /**
  * Efekty z mnożnikiem `naPoziom` przeliczone na stałą wartość: liczy się atrybut rzucającego, nie celu.

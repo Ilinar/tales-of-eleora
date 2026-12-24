@@ -573,13 +573,13 @@ export class EleoraActor extends Actor {
     await naCzat(game.i18n.format(gotowe ? "EL.Magia.gestyCzat" : "EL.Magia.gestyCofniete", { nazwa: this.name }), { aktor: this });
   }
 
-  /** Przygotowanie: zamienia Akcję na Reakcję. */
-  async przygotowanie() {
+  /** Przygotowanie: zamienia Akcję na Reakcję; `akcja: false` (darmowe Przygotowanie z Litanii) tylko dodaje Reakcję. */
+  async przygotowanie({ akcja = true } = {}) {
     await this.update({
-      "system.akcje.wartosc": this.system.akcje.wartosc - 1,
+      ...(akcja ? { "system.akcje.wartosc": this.system.akcje.wartosc - 1 } : {}),
       "system.reakcje.wartosc": this.system.reakcje.wartosc + 1
     });
-    await naCzat(game.i18n.format("EL.Czat.przygotowanie", { nazwa: this.name }), { aktor: this });
+    await naCzat(game.i18n.format(akcja ? "EL.Czat.przygotowanie" : "EL.Czat.przygotowanieDarmowe", { nazwa: this.name }), { aktor: this });
     await this.zapiszZdarzenia(["przygotowanie"]);
   }
 

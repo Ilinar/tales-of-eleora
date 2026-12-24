@@ -24,6 +24,7 @@ import {
 } from "../rules/emocje.mjs";
 import { normalizuj } from "../rules/arkana.mjs";
 import { piesn, dodajMoc, emocjePiesni, cosDoNalozenia } from "../rules/bard.mjs";
+import { mocNaKoniecTury, MOC_NA_KONIEC_TURY } from "../rules/znaczniki.mjs";
 import { archetypyPostaci } from "../postac/rozwoj.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -306,15 +307,18 @@ async function wybierzEmocje(aktor, { tytul, limit = 0 }) {
  * (Gniew obrażenia Ogłuszające, Strach kości Obrony, Radość ruch, Smutek Unieruchomienie). Efekt stosuje gracz.
  * @param {Actor} aktor
  */
-export async function rozladowanieMocy(aktor) {
+export async function rozladowanieMocy(aktor, { wylaczenie = "" } = {}) {
   const limit = limitRozladowania(nazwyZdolnosci(aktor), aktor.system.atuty ?? []);
   const wybor = await wybierzEmocje(aktor, { tytul: L("EL.Emocje.rozladowanie"), limit });
   if (!wybor?.emocja) return null;
   const r = rozladuj(aktor.system.magia.emocje, wybor.emocja, wybor.ile, limit);
   if (!r.zdjete) return null;
   await aktor.update({ "system.magia.emocje": r.emocje, ...kosztInkantacji(aktor.system, "reakcja") });
+  // Wyłączenie (atut): za każdy rozładowany punkt jedna postać wyłączona z Wyładowania zamiast skutku Rozładowania.
+  const skutek = wylaczenie ? F("EL.Znacznik.wylaczenie", { zrodlo: wylaczenie, ile: r.zdjete })
+    : F(`EL.Emocje.skutekRozladowania.${wybor.emocja}`, { ile: r.zdjete, obrazenia: 2 * r.zdjete });
   await naCzat(`<p>${esc(F("EL.Emocje.kartaRozladowania", { nazwa: aktor.name, emocja: nazwaEmocji(wybor.emocja), ile: r.zdjete }))}</p>`
-    + `<p>${esc(F(`EL.Emocje.skutekRozladowania.${wybor.emocja}`, { ile: r.zdjete, obrazenia: 2 * r.zdjete }))}</p>`, { aktor });
+    + `<p>${esc(skutek)}</p>`, { aktor });
   if (!czySkupiona(r.emocje) && aktor.system.magia.inkantacja?.forma === "emocje") await koniecZaklecia(aktor);
   return r;
 }
@@ -388,8 +392,55 @@ export async function wybuchReczny(aktor) {
   return rzutWybuchu(aktor, wybor.emocja, wybor.moc);
 }
 
-/** Prośba do MG: zapisz na karcie Zerwania, że ten Wybuch już rzucono (przycisk zamienia się w napis). */
+/**
+ * Moc dopisana po zdarzeniu (Empatyczne Skupienie, Spokojne Skupienie, Wolność od Emocji, Nieustająca Radość):
+ * `ile` punktów emocji `emocja` i wiersz w czacie. Gdy zaklęcie Dzikiej Magii nie trwało, zaczyna się, tak jak po
+ * Skupieniu. Bez Mieszanki Emocji czat ostrzega, gdy inna emocja ma już Moc (śledzi, nie blokuje).
+ * @param {Actor} aktor
+ * @param {string} emocja  emocja podstawowa
+ * @param {number} ile
+ * @param {string} zrodlo  nazwa atutu albo zdolności
+ */
+export async function dodajMocZdarzenia(aktor, emocja, ile, zrodlo) {
+  if (!EMOCJE_PODSTAWOWE.includes(emocja) || !(ile > 0) || !aktor?.system?.magia?.emocje) return;
+  const m = aktor.system.magia;
+  const pozostale = inneSkupione(m.emocje, emocja);
+  const r = skupienie(m.emocje, emocja, ile);
+  const krok = { nazwa: zrodlo, rodzaj: "skupienie", emocja, sukcesy: r.dodane, udany: r.dodane > 0, wiadomosc: "" };
+  await aktor.update({ "system.magia.emocje": r.emocje, "system.magia.inkantacja": inkantacjaPoKroku(aktor, krok) });
+  const uwaga = pozostale.length && !maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.mieszanka)
+    ? ` ${F("EL.Emocje.uwagaMieszanka", { emocje: pozostale.map(nazwaEmocji).join(", ") })}` : "";
+  await naCzat(`<p>${esc(F("EL.Znacznik.mocCzat", { nazwa: aktor.name, zrodlo, emocja: nazwaEmocji(emocja), ile: r.dodane, razem: r.razem }) + uwaga)}</p>`, { aktor });
+}
+
+/** Nazwy atutów i zdolności postaci (Empatyczne Skupienie, Spokojne Skupienie…). */
+export const nazwyAtutow = aktor => [...(aktor?.items ?? [])].filter(i => ["zdolnosc", "cecha"].includes(i.type)).map(i => i.name);
+
+/**
+ * Koniec tury (walka/walka.mjs): Spokojne Skupienie albo Wolność od Emocji dopisują 2 punkty Mocy emocji wybranej
+ * w sekcji Dzika Magia (pole `wybory.emocjaSpokoju`), gdy postać nie ma skupionej emocji i w tej turze nie wykonała
+ * Skupienia (Wolność: Wyładowania). Bez wyboru czat przypomina, żeby emocję wybrać na karcie.
+ */
+export async function mocNaKoniecTuryPostaci(aktor) {
+  const m = aktor.system?.magia;
+  if (!m?.emocje || !aktor.licznikZdarzen) return;
+  const atuty = nazwyAtutow(aktor).filter(n => MOC_NA_KONIEC_TURY[n]);
+  if (!atuty.length) return;
+  const licznik = aktor.licznikZdarzen();
+  const w = mocNaKoniecTury({ atuty, skupiona: czySkupiona(m.emocje), licznik: z => licznik(z, "tura"), wybor: aktor.system.wybory?.emocjaSpokoju ?? "" });
+  if (!w) return;
+  if (!w.emocja) return naCzat(`<p>${esc(F("EL.Znacznik.mocBezWyboru", { nazwa: aktor.name, zrodlo: w.zrodlo, ile: w.ile }))}</p>`, { aktor });
+  await dodajMocZdarzenia(aktor, w.emocja, w.ile, w.zrodlo);
+}
+
 export function zarejestrujEmocje() {
+  // Moc po zdarzeniu u innej postaci (Empatyczne Skupienie obserwatora, Nieustająca Radość rzucającego): wykonuje
+  // właściciel albo MG.
+  zarejestruj("dodajMoc", async ({ aktor: uuid, emocja, ile, zrodlo }) => {
+    const aktor = await fromUuid(uuid);
+    if (aktor) await dodajMocZdarzenia(aktor, emocja, ile, zrodlo);
+  });
+  // Prośba do MG: zapisz na karcie Zerwania, że ten Wybuch już rzucono (przycisk zamienia się w napis).
   zarejestruj("wybuchRzucony", async ({ wiadomosc, numer }, nadawca) => {
     const message = game.messages.get(wiadomosc);
     const dane = message?.getFlag(SYSTEM_ID, "wybuchMocy");
@@ -493,6 +544,10 @@ export function daneSekcjiEmocji(aktor) {
     // Pierwsza Emocja (Dziki Mag 1, skrypt `pierwszaEmocja`): wybór emocji na karcie (rules/zdarzenia-magii.mjs).
     pierwszaEmocja: (aktor.system.skrypty ?? []).some(x => x.skrypt === "pierwszaEmocja")
       ? EMOCJE_PODSTAWOWE.map(k => ({ klucz: k, etykieta: `EL.Emocje.${k}`, wybrane: aktor.system.magia?.pierwszaEmocja === k }))
+      : null,
+    // Spokojne Skupienie, Wolność od Emocji: emocja, której 2 punkty Mocy dochodzą na końcu tury (mocNaKoniecTuryPostaci).
+    emocjaSpokoju: nazwyAtutow(aktor).some(n => MOC_NA_KONIEC_TURY[n])
+      ? EMOCJE_PODSTAWOWE.map(k => ({ klucz: k, etykieta: `EL.Emocje.${k}`, wybrane: aktor.system.wybory?.emocjaSpokoju === k }))
       : null
   };
 }

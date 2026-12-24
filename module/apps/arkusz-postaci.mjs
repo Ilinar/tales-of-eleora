@@ -24,6 +24,7 @@ import { PIESCI, bronieDoAtaku, poPrzeladowaniu } from "../rules/bron.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { opisaneCechy } from "../czat/karty.mjs";
 import { zdolnosciPostaci, grupujZdolnosci, rozdzielUlubione, WYWOLANIA_ZDOLNOSCI } from "../rules/zdolnosci.mjs";
+import { zapiszAnalize } from "../walka/znaczniki.mjs";
 import { uzyjZdolnosci, podstawoweAkcje, etykietaZrodla } from "../walka/zdolnosci.mjs";
 import { poziomyTypu, stanPoziomu, maZdolnosc, darmowePoziomy, efektyDarmowegoPoziomu, podniesDarmowy, cofnijDarmowy } from "../rules/rozwoj.mjs";
 import { moznaNalozyc, trudnoscTamowania } from "../rules/krwawienie.mjs";
@@ -862,6 +863,8 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     await naCzat(`<h3>${tytul}</h3>${opis}`, { aktor: this.document, nakladanie: daneNakladania(this.document, zdolnosc) });
     // Zdolność bez ramki (Miraż, Analiza) gracz „używa”, pokazując ją na czacie: pamięć walki zapisuje to użycie.
     await this.document.zapiszZdarzenia?.([zdarzenieUzycia(p.nazwa)]);
+    // Analiza (Alchemik 4): wskazany przeciwnik zostaje zapamiętany dla okna obrony (walka/znaczniki.mjs).
+    await zapiszAnalize(this.document, p.nazwa);
   }
 
   /**

@@ -716,6 +716,21 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** Wytrzymałość i Pancerz Mazari po dodaniu atutu tatuażu, dawki w ustach w ramce Ataki,
   zasięg Kłów z trucizną i zniknięcie Podpalonej Broni po trzech atakach.
 
+### Litanie, powtórne „Nałóż” i Moc po zdarzeniu
+- **Litanie Uświęcenia:** „Nałóż” po Doksologii daje przyciski, które znikają po użyciu: darmowa Akcja (Boska Moc),
+  Ruch (Niesiony na Skrzydłach), Przygotowanie bez Akcji (Wieczny Stróż), Wyzwolenie bez Reakcji (Zrzucenie Kajdanów).
+  Wiekuista Obecność przypomina o sukcesie w następnym teście, a Litania z poziomu 5 przy następnej obronie mówi, że
+  Atak chybia. Natychmiastowa Odpowiedź i Zagrzewający do Boju zwalniają z Reakcji, Zrzucenie Kajdan daje Atak Okazyjny.
+- **Kilka trafień w ten sam cel:** przy Wybuchu, Drzazdze, Igłach, Odpadach i Błyskawicy przycisk „Nałóż” zostaje
+  po kliknięciu, a napis liczy nałożenia.
+- **Moc sama rośnie:** Empatyczne Skupienie po obronie przed Atakiem, Spokojne Skupienie i Wolność od Emocji na końcu
+  tury (emocję wybierasz w sekcji Dzika Magia), Nieustająca Radość po „Nałóż” Emanacji na sojusznika. Wyłączenie
+  odejmuje rozładowane punkty.
+- **System pamięta wybory:** Wybrany Okrzyk, Łaskę Kapłana (darmowe Wzmocnienie Wezwania dla Kapelana i Żercy),
+  Szepty (Dodatkowy Głos pokazuje, kto je ma), przeciwnika Analizy i premię Łaknienia Krwi Krwiopijcy.
+- **Sprawdźcie szczególnie:** znikanie przycisków Litanii po użyciu, liczbę Akcji i Reakcji po nich, Moc po obronie
+  z żetonami obok i bez nich, Łaskę przy Wezwaniu i Łaknienie po trafieniu i pudle.
+
 ### Podróż (sprawdzona automatem w Foundry poza Ciężarem w podróży i woźnicą)
 - **Przycisk „Podróż”** na zakładce Bitwa, w ramce Zdrowie obok „Odpoczynku”. Okno pyta o godziny w drodze, sposób
   (pieszo, cudzym koniem, pojazdem jako pasażer albo woźnica, a także wierzchowce i pojazdy z ekwipunku postaci pod

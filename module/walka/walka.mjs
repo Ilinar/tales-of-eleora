@@ -41,6 +41,7 @@ import { skutkiTury } from "./obszary-skutki.mjs";
 import "./zdarzenia-akcji.mjs";
 import "./sprawcy.mjs";
 import { poczatekTuryMagii, koniecTuryMagii } from "./magia.mjs";
+import { mocNaKoniecTuryPostaci } from "./emocje.mjs";
 import { poczatekTuryWiary } from "./wiara.mjs";
 import { poczatekTuryZdarzenMagii } from "./zdarzenia-magii.mjs";
 import { oddanieUczestnika, oddanieZTrackera, zaKimStoi } from "./oddanie.mjs";
@@ -246,6 +247,8 @@ export class EleoraCombat extends Combat {
     await odliczEfekty(this, aktor, "koniec");
     // Błąd przy magii nie może zatrzymać tury.
     await koniecTuryMagii(aktor).catch(err => console.error(`${SYSTEM_ID} | magia na końcu tury`, err));
+    // Spokojne Skupienie, Wolność od Emocji: 2 punkty Mocy wybranej emocji (walka/emocje.mjs).
+    await mocNaKoniecTuryPostaci(aktor).catch(err => console.error(`${SYSTEM_ID} | Moc na końcu tury`, err));
     await skutkiTury(combatant, "koniecTury", context).catch(err => console.error(`${SYSTEM_ID} | skutki obszarów na końcu tury`, err));
   }
 }
@@ -271,6 +274,8 @@ export function zarejestrujHookiWalki() {
       // Celowanie i Oznaczenie trwają do końca walki, tak samo pamięć walki (atuty „pierwszy raz w walce”).
       c.actor?.wyczyscCele?.();
       c.actor?.wyczyscPamiec?.();
+      // Analiza (Alchemik 4): wybrani przeciwnicy liczą się do końca walki.
+      if (c.actor?.system?.wybory?.analiza?.length) c.actor.update({ "system.wybory.analiza": [] });
     }
   });
   // Usunięty żeton znika z list Celowania (aktorzy ze świata i niepowiązane żetony na scenach)

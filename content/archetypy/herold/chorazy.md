@@ -44,7 +44,7 @@ Do Sztandaru – Wykonaj test Perswazji o trudności 3 – jeśli się powiedzie
 
 Wybierz jeden okrzyk – możesz go używać w ramach reakcji. Zawsze gdy zdobywasz poziom w tym typie, możesz zmienić wybrany Okrzyk.
 
-*W Foundry: na liście reakcji jest przycisk „Wybrany Okrzyk”. Wybierasz w nim Okrzyk z karty, a rzut zużywa Reakcję zamiast Akcji. System nie pamięta, który Okrzyk wybrałeś: wybieraj zawsze ten sam.*
+*W Foundry: na liście reakcji jest przycisk „Wybrany Okrzyk”. Wybierasz w nim Okrzyk z karty, a rzut zużywa Reakcję zamiast Akcji. Okno pamięta ostatni wybór i podsuwa go następnym razem; zmień go, gdy zdobędziesz poziom w tym typie.*
 
 ## Poziom 4 – Zasłona Sztandarem
 

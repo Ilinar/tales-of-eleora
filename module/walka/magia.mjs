@@ -36,6 +36,7 @@ import {
 import { oknoDialogu } from "../wyglad.mjs";
 import { warunkiZaklecia } from "../rules/zdarzenia-magii.mjs";
 import { zapiszInkantacje, zapiszKoniecFormuly } from "./zdarzenia-magii.mjs";
+import { kluczOkrzyku } from "../rules/znaczniki.mjs";
 
 const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
 
@@ -426,10 +427,14 @@ export async function okrzykZPozycji(aktor, z, { szybki = false, koszt = z.koszt
   if (!wszystkie.length) { ui.notifications.warn(game.i18n.localize("EL.Okrzyk.brakNaKarcie")); return null; }
   const pasujace = z.umiejetnosc ? wszystkie.filter(i => i.system.umiejetnosc === z.umiejetnosc) : wszystkie;
   const lista = pasujace.length ? pasujace : wszystkie;
-  let item = lista[0];
+  // Wybrany Okrzyk (Chorąży 3) i inne pozycje z wyborem Okrzyku: okno podsuwa Okrzyk wybrany ostatnio przy tej pozycji
+  // (pole `wybory.okrzyki`, rules/znaczniki.mjs), a Shift rzuca nim bez okna.
+  const klucz = kluczOkrzyku(z.nazwa);
+  const zapamietany = aktor.system.wybory?.okrzyki?.[klucz] ?? "";
+  let item = lista.find(i => i.id === zapamietany) ?? lista[0];
   if (!szybki && lista.length > 1) {
     const e = foundry.utils.escapeHTML;
-    const opcje = lista.map(i => `<option value="${i.id}">${e(i.name)}</option>`).join("");
+    const opcje = lista.map(i => `<option value="${i.id}"${i.id === item.id ? " selected" : ""}>${e(i.name)}</option>`).join("");
     const id = await foundry.applications.api.DialogV2.wait(oknoDialogu({
       window: { title: z.nazwa || game.i18n.localize("TYPES.Item.okrzyk") },
       content: `<label>${game.i18n.localize("EL.Okrzyk.wybierz")} <select name="okrzyk">${opcje}</select></label>`,
@@ -440,5 +445,6 @@ export async function okrzykZPozycji(aktor, z, { szybki = false, koszt = z.koszt
     if (!id) return null;
     item = aktor.items.get(id) ?? item;
   }
+  if (aktor.system.wybory && item.id !== zapamietany) await aktor.update({ [`system.wybory.okrzyki.${klucz}`]: item.id });
   return rzutOkrzyku(aktor, item, { szybki, koszt, pozycja: z.nazwa ?? "", grupa: z.grupa ?? "" });
 }

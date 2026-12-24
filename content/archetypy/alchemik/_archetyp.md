@@ -50,7 +50,7 @@ Twoja Receptura Testowa może być Drugiego Poziomu.
 
 Po wykonaniu Przygotowania możesz wybrać jednego przeciwnika – dodaj Intelekt do testów Obrony przeciwko niemu. Nie możesz wybrać dwukrotnie tego samego przeciwnika.
 
-*W Foundry: po Przygotowaniu wybierz przeciwnika i pokaż Analizę na czacie (ikona przy zdolności w zakładce Archetyp). Gdy ten przeciwnik cię atakuje, zaznacz w oknie obrony pozycję „Analiza” (tyle kości, ile masz Intelektu). System nie pamięta, którego przeciwnika wybrałeś, i nie pilnuje, żeby nie wybrać go drugi raz.*
+*W Foundry: po Przygotowaniu wybierz przeciwnika i pokaż Analizę na czacie (ikona przy zdolności w zakładce Archetyp). Okno obrony ma pozycję „Analiza” (tyle kości, ile masz Intelektu). Jeśli przed pokazaniem wskażesz przeciwnika klawiszem T, system go zapamięta do końca walki: gdy ten przeciwnik cię zaatakuje, okno obrony samo zaznaczy pozycję „Analiza”, a wybór tego samego przeciwnika drugi raz wywoła ostrzeżenie. Liczy się ostatni wybrany przeciwnik.*
 
 ## Poziom 5 – Druga Receptura
 

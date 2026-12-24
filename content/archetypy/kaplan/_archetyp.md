@@ -43,6 +43,15 @@ przedmioty:
   # Poziom 1 – Ofiarowanie: archetyp daje Podstawową Inwokację od pierwszego poziomu.
   - przedmioty: [Podstawowa Inwokacja]
     odPoziomu: 1
+# Efekty nakładane przyciskiem „Nałóż” z karty zdolności w czacie (czasowy, odPoziomu: poziom zdolności).
+czasowy:
+  # Poziom 2 – Łaska: znacznik „Łaska” na postaci do początku następnej tury Kapłana (Święty Pasterz, Podwójnie
+  # Błogosławiony: darmowe Wzmocnienie Wezwań dla postaci z Łaską). Atrybut podnosi gracz.
+  - odPoziomu: 2
+    nazwa: Łaska
+    tury: 1
+    koniec: nastepnaTuraUzywajacego
+    znacznik: true
 # Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
 skrypty:
   # Poziom 7 – Świadoma Inkantacja: karta Ataku Okazyjnego po Inkantacji pisze, że ta zdolność go wyklucza.
@@ -70,7 +79,7 @@ Możesz uczyć się Wezwań i Litanii – twój poziom Charyzmy określa, jaki p
 > **Łaska** (reakcja)
 > Możesz wykonać tę reakcję, aby na jedną rundę podnieść o 2 poziomy jeden dowolny atrybut jednej postaci.
 
-*W Foundry: kliknij „Łaska” na liście reakcji. System zużyje Reakcję i pokaże opis w czacie. Atrybut wybranej postaci podnieś o 2 na jej karcie, a po rundzie przywróć poprzednią wartość.*
+*W Foundry: wskaż postać klawiszem T i kliknij „Łaska” na liście reakcji. System zużyje Reakcję, a karta w czacie ma przycisk „Nałóż”, który daje tej postaci efekt „Łaska” do początku twojej następnej tury. Z tego efektu korzystają Święty Pasterz (Kapelan) i Podwójnie Błogosławiony (Żerca). Atrybut wybranej postaci podnieś o 2 na jej karcie, a po rundzie przywróć poprzednią wartość.*
 
 ## Poziom 3 – Wzrost Mocy
 

@@ -32,8 +32,8 @@ Pozycje, przy których rodzaj pracy nie jest pewny:
 - [x] Etap 1.2: akcje i reakcje, których system nie zapisuje (B)
 - [x] Etap 1.3: kto powalił i kto unieruchomił (B)
 - [x] Etap 1.4: Tatuaże Mazari i trucizny (B)
-- [ ] Etap 1.5: jednorazowe znaczniki, powtórne „Nałóż” i Moc po zdarzeniu (B)
-- [ ] Etap 1.6: zapamiętane wybory (B)
+- [x] Etap 1.5: jednorazowe znaczniki, powtórne „Nałóż” i Moc po zdarzeniu (B)
+- [x] Etap 1.6: zapamiętane wybory (B)
 - [ ] Przegląd etapu 1
 - [ ] Etap 2.1: położenie żetonów na mapie (A)
 - [ ] Etap 2.2: stan celu i własny stan (A)
@@ -145,46 +145,39 @@ Nowe zdarzenia: `tatuaz` i `tatuaz:<droga>` (aktywacja tatuażu), `nalozenieTruc
 
 Litanie dają dotkniętym jednorazowy znacznik (darmowa akcja, chybiony atak), który znika po użyciu. Wyładowania trafiające kilka razy ten sam cel potrzebują, żeby „Nałóż” działało na cel więcej niż raz. Atuty dodające Moc potrzebują zdarzenia, po którym system sam dopisze punkty.
 
-- [ ] Wiara – Litania (Uświęcenie, poziom 5) (`content/wiara/litanie-uswiecenia/litania-uswiecenie-poziom-5.md`): nałożyć dotkniętym znacznik „następny Atak chybia”, który okno ataku na nich zaznacza i zdejmuje po ataku.
-- [ ] Wiara – Litania Wiekuistej Obecności (`content/wiara/litanie-uswiecenia/litania-wiekuistej-obecnosci.md`): nałożyć dotkniętym jednorazowy znacznik i zdejmować go po pierwszym teście, którego dotyczy.
-- [ ] Wiara – Litania Natychmiastowej Odpowiedzi (`content/wiara/litanie-uswiecenia/litania-natychmiastowej-odpowiedzi.md`): nałożyć dotkniętym znacznik pierwszego Ataku i zdejmować go po tym ataku.
-- [ ] Wiara – Litania Boskiej Mocy (`content/wiara/litanie-uswiecenia/litania-boskiej-mocy.md`): dać dotkniętym znacznik darmowej akcji z przyciskiem, który nie zużywa Akcji i znika po użyciu.
-- [ ] Wiara – Litania Niesionego na Skrzydłach (`content/wiara/litanie-uswiecenia/litania-niesionego-na-skrzydlach.md`): dać dotkniętym znacznik darmowej akcji z przyciskiem, który nie zużywa Akcji i znika po użyciu.
-- [ ] Wiara – Litania Wiecznego Stróża (`content/wiara/litanie-uswiecenia/litania-wiecznego-stroza.md`): dać dotkniętym znacznik darmowego Przygotowania, który zapisuje zdarzenie `przygotowanie` i znika po użyciu.
-- [ ] Wiara – Litania Zagrzewającego do Boju (`content/wiara/litanie-uswiecenia/litania-zagrzewajacego-do-boju.md`): dać dotkniętym znacznik darmowej reakcji, który nie zużywa Reakcji i znika po użyciu.
-- [ ] Wiara – Litania Zrzucenia Kajdan (`content/wiara/litanie-uswiecenia/litania-zrzucenia-kajdan.md`): dać dotkniętym znacznik dodatkowej Akcji i dodać ją na karcie.
-- [ ] Wiara – Litania Zrzucenia Kajdanów (`content/wiara/litanie-uswiecenia/litania-zrzucenia-kajdanow.md`): dać dotkniętym znacznik darmowego Wyzwolenia z przyciskiem, który nie zużywa Akcji.
-- [ ] Arkana – Wybuch (`content/arkana/intencje-destrukcji/wybuch.md`): pozwolić, żeby „Nałóż” trafiało ten sam cel kilka razy, zgodnie z liczbą wybuchów w jego obszarze.
-- [ ] Arkana – Deszcz (`content/arkana/projekcje-formy/deszcz.md`): liczyć pola Deszczu, które trafiły każdy żeton, i nakładać obrażenia tyle razy.
-- [ ] Dzika magia – Drzazga Wściekłości (`content/dzika-magia/gniew/drzazga-wscieklosci.md`): pozwolić „Nałóż” na kolejny skok Drzazgi w ten sam cel przy Przesyceniach.
-- [ ] Dzika magia – Igły Zgorszenia (`content/dzika-magia/wstret/igly-zgorszenia.md`): pozwolić „Nałóż” kilka razy na ten sam cel, gdy dostaje kilka Igieł.
-- [ ] Dzika magia – Odpady (`content/dzika-magia/wstret/odpady.md`): pozwolić „Nałóż” kilka razy na ten sam cel, po 4 punkty Zatrucia za każdy odłamek.
-- [ ] Dzika magia – Błyskawica (`content/dzika-magia/entuzjazm/blyskawica.md`): pozwolić „Nałóż” na odbicia Błyskawicy, także w cel trafiony wcześniej.
-- [ ] Dzika magia – Nić Zwątpienia (`content/dzika-magia/zwatpienie/nic-zwatpienia.md`): przy powtórnym „Nałóż” na tę samą postać dodawać Siłę Unieruchomienia zamiast odrzucać efekt.
-- [ ] Atut – Empatyczne Skupienie: Gniew (`content/atuty/empatyczne-skupienie-gniew.md`): po zdarzeniu z atutu (zapisanym w pamięci walki) dopisać sama 1 punkt Mocy Gniewu.
-- [ ] Atut – Empatyczne Skupienie: Radość (`content/atuty/empatyczne-skupienie-radosc.md`): po zdarzeniu z atutu dopisać sama 1 punkt Mocy Radości.
-- [ ] Atut – Empatyczne Skupienie: Smutek (`content/atuty/empatyczne-skupienie-smutek.md`): po zdarzeniu z atutu dopisać sama 1 punkt Mocy Smutku.
-- [ ] Atut – Empatyczne Skupienie: Strach (`content/atuty/empatyczne-skupienie-strach.md`): po zdarzeniu z atutu dopisać sama 1 punkt Mocy Strachu.
-- [ ] Atut – Spokojne Skupienie (`content/atuty/spokojne-skupienie.md`): na końcu tury dopisać sama 2 punkty Mocy wybranej emocji (wybór zapamiętany na karcie).
-- [ ] Atut – Wolność od Emocji (`content/atuty/wolnosc-od-emocji.md`): na końcu tury dopisać sama 2 punkty Mocy wybranej emocji, gdy postać nie ma skupionej Emocji.
-- [ ] Czarownik/Mnich, poziom 10 – Nieustająca Radość (`content/archetypy/czarownik/mnich.md`): gdy „Nałóż” z Emanacji trafi sojusznika, dopisać sama 2 punkty Mocy wyładowanej emocji.
-- [ ] Atut – Wyłączenie (`content/atuty/wylaczenie.md`): odjąć sama rozładowane punkty Mocy i zdjąć wyłączone postacie z listy celów Wyładowania.
+- [x] Wiara – Litania (Uświęcenie, poziom 5) (`content/wiara/litanie-uswiecenia/litania-uswiecenie-poziom-5.md`): nałożyć dotkniętym znacznik „następny Atak chybia”, który okno ataku na nich zaznacza i zdejmuje po ataku.
+- [x] Wiara – Litania Wiekuistej Obecności (`content/wiara/litanie-uswiecenia/litania-wiekuistej-obecnosci.md`): nałożyć dotkniętym jednorazowy znacznik i zdejmować go po pierwszym teście, którego dotyczy.
+- [x] Wiara – Litania Natychmiastowej Odpowiedzi (`content/wiara/litanie-uswiecenia/litania-natychmiastowej-odpowiedzi.md`): nałożyć dotkniętym znacznik pierwszego Ataku i zdejmować go po tym ataku.
+- [x] Wiara – Litania Boskiej Mocy (`content/wiara/litanie-uswiecenia/litania-boskiej-mocy.md`): dać dotkniętym znacznik darmowej akcji z przyciskiem, który nie zużywa Akcji i znika po użyciu.
+- [x] Wiara – Litania Niesionego na Skrzydłach (`content/wiara/litanie-uswiecenia/litania-niesionego-na-skrzydlach.md`): dać dotkniętym znacznik darmowej akcji z przyciskiem, który nie zużywa Akcji i znika po użyciu.
+- [x] Wiara – Litania Wiecznego Stróża (`content/wiara/litanie-uswiecenia/litania-wiecznego-stroza.md`): dać dotkniętym znacznik darmowego Przygotowania, który zapisuje zdarzenie `przygotowanie` i znika po użyciu.
+- [x] Wiara – Litania Zagrzewającego do Boju (`content/wiara/litanie-uswiecenia/litania-zagrzewajacego-do-boju.md`): dać dotkniętym znacznik darmowej reakcji, który nie zużywa Reakcji i znika po użyciu.
+- [x] Wiara – Litania Zrzucenia Kajdan (`content/wiara/litanie-uswiecenia/litania-zrzucenia-kajdan.md`): do końca rundy dać dotkniętym Atak Okazyjny na liście reakcji po Zasłonie i Zasłonę za Reakcję (na stronie: „Atak Okazyjny, jeśli wykona Zasłonę, lub Zasłona w ramach reakcji, jeśli wykonał Atak”).
+- [x] Wiara – Litania Zrzucenia Kajdanów (`content/wiara/litanie-uswiecenia/litania-zrzucenia-kajdanow.md`): dać dotkniętym znacznik darmowego Wyzwolenia z przyciskiem, który nie zużywa Akcji.
+- [x] Arkana – Wybuch (`content/arkana/intencje-destrukcji/wybuch.md`): pozwolić, żeby „Nałóż” trafiało ten sam cel kilka razy, zgodnie z liczbą wybuchów w jego obszarze.
+- [x] Dzika magia – Drzazga Wściekłości (`content/dzika-magia/gniew/drzazga-wscieklosci.md`): pozwolić „Nałóż” na kolejny skok Drzazgi w ten sam cel przy Przesyceniach.
+- [x] Dzika magia – Igły Zgorszenia (`content/dzika-magia/wstret/igly-zgorszenia.md`): pozwolić „Nałóż” kilka razy na ten sam cel, gdy dostaje kilka Igieł.
+- [x] Dzika magia – Odpady (`content/dzika-magia/wstret/odpady.md`): pozwolić „Nałóż” kilka razy na ten sam cel, po 4 punkty Zatrucia za każdy odłamek.
+- [x] Dzika magia – Błyskawica (`content/dzika-magia/entuzjazm/blyskawica.md`): pozwolić „Nałóż” na odbicia Błyskawicy, także w cel trafiony wcześniej.
+- [x] Atut – Empatyczne Skupienie: Gniew (`content/atuty/empatyczne-skupienie-gniew.md`): po zdarzeniu z atutu (zapisanym w pamięci walki) dopisać sama 1 punkt Mocy Gniewu.
+- [x] Atut – Empatyczne Skupienie: Radość (`content/atuty/empatyczne-skupienie-radosc.md`): po zdarzeniu z atutu dopisać sama 1 punkt Mocy Radości.
+- [x] Atut – Empatyczne Skupienie: Smutek (`content/atuty/empatyczne-skupienie-smutek.md`): po zdarzeniu z atutu dopisać sama 1 punkt Mocy Smutku.
+- [x] Atut – Empatyczne Skupienie: Strach (`content/atuty/empatyczne-skupienie-strach.md`): po zdarzeniu z atutu dopisać sama 1 punkt Mocy Strachu.
+- [x] Atut – Spokojne Skupienie (`content/atuty/spokojne-skupienie.md`): na końcu tury dopisać sama 2 punkty Mocy wybranej emocji (wybór zapamiętany na karcie).
+- [x] Atut – Wolność od Emocji (`content/atuty/wolnosc-od-emocji.md`): na końcu tury dopisać sama 2 punkty Mocy wybranej emocji, gdy postać nie ma skupionej Emocji.
+- [x] Czarownik/Mnich, poziom 10 – Nieustająca Radość (`content/archetypy/czarownik/mnich.md`): gdy „Nałóż” z Emanacji trafi sojusznika, dopisać sama 2 punkty Mocy wyładowanej emocji.
+- [x] Atut – Wyłączenie (`content/atuty/wylaczenie.md`): odjąć sama rozładowane punkty Mocy i zdjąć wyłączone postacie z listy celów Wyładowania.
 
 #### 1.6 Zapamiętane wybory (B)
 
 Wybór gracza zapisany na karcie albo w efekcie, żeby system mógł z niego korzystać później.
 
-- [ ] Herold/Chorąży, poziom 3 – Wybrany Okrzyk (`content/archetypy/herold/chorazy.md`): zapamiętać na karcie Wybrany Okrzyk i podsuwać go w oknie reakcji.
-- [ ] Kapłan/Kapelan, poziom 10 – Święty Pasterz (`content/archetypy/kaplan/kapelan.md`): zapisać Łaskę jako efekt na postaci i przy „Nałóż” z Wezwania zwiększać „Ile razy” o 1 dla postaci z Łaską.
-- [ ] Kapłan/Żerca, poziom 6 – Podwójnie Błogosławiony (`content/archetypy/kaplan/zerca.md`): zapisać Łaskę jako efekt na postaci i przy „Nałóż” z Wezwania zwiększać „Ile razy” o 1 dla postaci z Łaską.
-- [ ] Kawalerzysta/Harcownik, poziom 4 – Zasłona za towarzyszem (`content/archetypy/kawalerzysta/harcownik.md`): zapisać na karcie Wierzchowca, kto go dosiada, i nie liczyć go jako sojusznika w „Zasłonie za towarzyszem”.
-- [ ] Władca Bestii/Mistrz Stada, poziom 6 – Wspólny Trening (`content/archetypy/wladca-bestii/mistrz-stada.md`): zapisać, które atrybuty towarzysza podniesiono, i podnosić je przyciskiem na karcie towarzysza.
-- [ ] Archetyp Władca Bestii, poziom 3 – Trening Towarzysza (`content/archetypy/wladca-bestii/_archetyp.md`): zapisać, które atrybuty towarzysza podniesiono, i podnosić je przyciskiem na karcie towarzysza.
-- [ ] Archetyp Władca Bestii, poziom 6 – Trening Towarzysza (`content/archetypy/wladca-bestii/_archetyp.md`): to samo co na poziomie 3: zapis podniesionych atrybutów towarzysza.
-- [ ] Archetyp Władca Bestii, poziom 9 – Trening Towarzysza (`content/archetypy/wladca-bestii/_archetyp.md`): to samo co na poziomie 3: zapis podniesionych atrybutów towarzysza.
-- [ ] Guślarz/Szeptun, poziom 2 – Dodatkowy Głos (Dodatkowy Głos ) (`content/archetypy/guslarz/szeptun.md`): zapisać efekt „pod wpływem Szeptów” na postaciach i sprawdzać go przy Dodatkowym Głosie.
-- [ ] Archetyp Alchemik, poziom 4 – Analiza (`content/archetypy/alchemik/_archetyp.md`): zapisać cel Analizy na karcie i zaznaczać pozycję w oknie obrony, gdy ten przeciwnik atakuje.
-- [ ] Broń – Krwiopijca (`content/bron/artefakty/krwiopijca.md`): prowadzić premię Łaknienia Krwi jako licznik na broni (do 10) i wpisywać ją w okno ataku.
+- [x] Herold/Chorąży, poziom 3 – Wybrany Okrzyk (`content/archetypy/herold/chorazy.md`): zapamiętać na karcie Wybrany Okrzyk i podsuwać go w oknie reakcji.
+- [x] Kapłan/Kapelan, poziom 10 – Święty Pasterz (`content/archetypy/kaplan/kapelan.md`): zapisać Łaskę jako efekt na postaci i przy „Nałóż” z Wezwania zwiększać „Ile razy” o 1 dla postaci z Łaską.
+- [x] Kapłan/Żerca, poziom 6 – Podwójnie Błogosławiony (`content/archetypy/kaplan/zerca.md`): zapisać Łaskę jako efekt na postaci i przy „Nałóż” z Wezwania zwiększać „Ile razy” o 1 dla postaci z Łaską.
+- [x] Guślarz/Szeptun, poziom 2 – Dodatkowy Głos (Dodatkowy Głos ) (`content/archetypy/guslarz/szeptun.md`): zapisać efekt „pod wpływem Szeptów” na postaciach i sprawdzać go przy Dodatkowym Głosie.
+- [x] Archetyp Alchemik, poziom 4 – Analiza (`content/archetypy/alchemik/_archetyp.md`): zapisać cel Analizy na karcie i zaznaczać pozycję w oknie obrony, gdy ten przeciwnik atakuje.
+- [x] Broń – Krwiopijca (`content/bron/artefakty/krwiopijca.md`): prowadzić premię Łaknienia Krwi jako licznik na broni (do 10) i wpisywać ją w okno ataku.
 ### Etap 2: system sprawdza warunek z danych, które już ma (A)
 
 Zasada dla całego etapu: system sprawdza warunek i proponuje przycisk albo zaznacza pozycję w oknie rzutu, a gracz może ją odznaczyć. Bez mapy przycisk zostaje taki jak dziś.
@@ -534,6 +527,7 @@ Gdy postać zaczyna albo kończy turę w obszarze na mapie, wchodzi do niego alb
 - [ ] Dzika magia – Gorączka (`content/dzika-magia/wstret/goraczka.md`): początek tury postaci w aurze: karta z „Zadaj” (2 obrażenia Ogłuszające).
 - [ ] Dzika magia – Mdłości (`content/dzika-magia/wstret/mdlosci.md`): pierwszy początek tury postaci pod wpływem zaklęcia: karta z „Nałóż” (3 punkty Zatrucia).
 - [ ] Dzika magia – Przygniatający Presja (`content/dzika-magia/smutek/przygniatajacy-presja.md`): początek tury postaci w obszarze: karta z „Nałóż” (1 punkt Zmęczenia).
+- [ ] Arkana – Deszcz (`content/arkana/projekcje-formy/deszcz.md`): liczyć pola Deszczu (projekcje 1×1 m), które trafiły każdy żeton, i nakładać efekt projekcji tyle razy. Przeniesione z partii 1.5: liczenie pól to praca obszarów na mapie; powtórne „Nałóż” (pole `wielokrotny`) już działa.
 
 #### 3.2 Skutki na początku tury z efektu na postaci, bez obszaru (D)
 
@@ -637,6 +631,7 @@ Dziś Siłę (Trudność Wyzwolenia) pamięta MG. Stan Unieruchomienie ma ją pr
 - [ ] Arkana – Łańcuch (`content/arkana/projekcje-petajace/lancuch.md`): Siła projekcji (3 i 3 za Wzmocnienie) zapisana w stanie.
 - [ ] Arkana – Pole Łańcuchów (`content/arkana/projekcje-petajace/pole-lancuchow.md`): Siła projekcji zapisana w stanie każdego celu w obszarze.
 - [ ] Arkana – Żywe Łańcuchy (`content/arkana/projekcje-petajace/zywe-lancuchy.md`): Siła projekcji (6 i 6 za Wzmocnienie) zapisana w stanie każdego celu.
+- [ ] Dzika magia – Nić Zwątpienia (`content/dzika-magia/zwatpienie/nic-zwatpienia.md`): przy powtórnym „Nałóż” na tę samą postać dodawać Siłę Unieruchomienia zamiast odrzucać efekt. Przeniesione z partii 1.5: wymaga Siły zapisanej w stanie.
 
 #### 4.5 Koncentracja jako efekt (E)
 
@@ -683,9 +678,9 @@ Dzika magia (4): Lot, Uniesienie, Fala, Ślizg (Strach). Bestie (2): Upiór, Wą
 
 System nie zna wysokości żetonu: Krugar, Kruk, Orzeł Biały – Srebrzyc, Orzeł, Puchacz, Puszczyk, Sokół Turiański, Dotknięty Mgłą: Skrzydła.
 
-### Pojazdy i wierzchowce (16)
+### Pojazdy i wierzchowce (17)
 
-Bryczka, Dyliżans, Fura, Karawan, Karoca, Kolaska, Tabor Cyntiański, Wóz Taborowy i 8 koni z ekwipunku.
+Bryczka, Dyliżans, Fura, Karawan, Karoca, Kolaska, Tabor Cyntiański, Wóz Taborowy i 8 koni z ekwipunku. Harcownik: Zasłona za towarzyszem (4): system nie wie, kto dosiada Wierzchowca, a zapis jeźdźca na karcie wierzchowca to osobna funkcja wierzchowców; okno obrony liczy sojuszników obok, a gracz poprawia liczbę.
 
 ### Obszar albo pola zaznacza gracz, bo system nie ma ich danych (9)
 
@@ -695,9 +690,9 @@ Saper: Potężny Wybuch (8), Bard: Brzmienie Magii (3), Kapelan: Święta Aura (
 
 Medyk Bojowy: Wsparcie (4), Wichrzyciel: Podtrzymanie (5).
 
-### Poza walką, w kreatorze albo w czasie fabularnym (30)
+### Poza walką, w kreatorze albo w czasie fabularnym (34)
 
-Archetypy i typy (6): Archetyp Alchemik: Receptura testowa (1), Lirnik: Muzyka Liry (1), Minstrel: Pieśń (2), Karmazynowi Magowie: Projekcje Pętające (1), Wolni Magowie: Nowe Słowo (4), Wolni Magowie: Wyzwolona Magia (6).
+Archetypy i typy (10): Archetyp Władca Bestii: Trening Towarzysza (3, 6 i 9), Mistrz Stada: Wspólny Trening (6) (atrybuty towarzysza podnosi się raz, przy awansie: gracz wpisuje je na karcie towarzysza, a karta sama jest zapisem wyboru), Archetyp Alchemik: Receptura testowa (1), Lirnik: Muzyka Liry (1), Minstrel: Pieśń (2), Karmazynowi Magowie: Projekcje Pętające (1), Wolni Magowie: Nowe Słowo (4), Wolni Magowie: Wyzwolona Magia (6).
 
 Atuty z kreatora (4): Dziecko Dziczy, Dziecko Ulicy, Licencjonowany Mag, Mieszaniec. Rzemiosło (4): Aptekarz, Ślusarz, Zielarz, Skryba. Inne atuty (10): Forma Podróżna, Bezsenność, Jak na psie…, Medyk z powołania, Młodość, Nałóg, Zaszczytne Blizny: Pręgi po Batogu, Mentor, Osowiały, Czekota: Bruzda. Plemiona (2): Luborianie, Panorianie. Przedmioty (2): Magiczna Księga, Modlitewnik. Zasady (2): Czas wolny, Opieka Medyczna.
 
@@ -747,8 +742,8 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 1.2 Akcje i reakcje | 19 | 19 |
 | 1.3 Kto powalił i kto unieruchomił | 5 | 5 |
 | 1.4 Tatuaże Mazari i trucizny | 13 | 13 |
-| 1.5 Znaczniki, powtórne „Nałóż”, Moc | 24 | 0 |
-| 1.6 Zapamiętane wybory | 11 | 0 |
+| 1.5 Znaczniki, powtórne „Nałóż”, Moc | 22 | 22 |
+| 1.6 Zapamiętane wybory | 6 | 6 |
 | 2.1 Położenie żetonów | 78 | 1 |
 | 2.2 Stan celu i własny stan | 33 | 0 |
 | 2.3 Wynik ataku | 33 | 0 |
@@ -756,13 +751,13 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 2.5 Ekwipunek, karta, pierwsza tura | 42 | 0 |
 | 2.6 Limity rozwoju | 25 | 0 |
 | 2.7 Formuły i emocje | 21 | 0 |
-| 3.1 Obszary na mapie | 32 | 14 |
+| 3.1 Obszary na mapie | 33 | 14 |
 | 3.2 Początek tury z efektu na postaci | 16 | 4 |
 | 4.1 Atrybuty | 25 | 0 |
 | 4.2 Zdejmowanie stanu i leczenie | 22 | 0 |
 | 4.3 Odporność | 4 | 0 |
-| 4.4 Siła Unieruchomienia | 10 | 0 |
+| 4.4 Siła Unieruchomienia | 11 | 0 |
 | 4.5 Koncentracja | 3 | 0 |
 | 4.6 Inne efekty | 9 | 0 |
-| **Razem do zrobienia (A, B, D, E)** | **497** | **83** |
-| Zostaje opisem (C) | 296 | |
+| **Razem do zrobienia (A, B, D, E)** | **492** | **111** |
+| Zostaje opisem (C) | 301 | |

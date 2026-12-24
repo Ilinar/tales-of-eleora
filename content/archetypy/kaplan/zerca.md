@@ -59,7 +59,7 @@ Gdy użyjesz w jednej turze zarówno Błogosławieństwa, jak i Przekleństwa, p
 
 Jeśli postać obdarzona Łaską znajduje się w zasięgu Inwokacji (bądź na Poświęconej Ziemi), podczas Wezwań otrzymuje jedno darmowe Wzmocnienie.
 
-*W Foundry: na karcie Wezwania nałóż efekt na postać z Łaską osobno, z polem „Ile razy” większym o 1. System nie wie, kto ma Łaskę.*
+*W Foundry: gdy klikasz „Nałóż” przy twoim Wezwaniu, postać z efektem „Łaska” nałożonym przez ciebie dostaje efekt z „Ile razy” większym o 1. Łaskę daje przycisk „Nałóż” przy zdolności Łaska (Kapłan, poziom 2). Czy postać jest w zasięgu Inwokacji albo na Poświęconej Ziemi, sprawdzasz sam.*
 
 ## Poziom 7 – Krzewiciel
 

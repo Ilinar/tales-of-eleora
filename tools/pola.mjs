@@ -9,6 +9,7 @@ import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { efektyAtutow } from "../module/rules/atuty.mjs";
 import { TURY_KRWAWIENIA } from "../module/rules/krwawienie.mjs";
 import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY, maCzasowy } from "../module/rules/efekty-czasowe.mjs";
+import { JEDNORAZOWE, JEDNORAZOWE_BEZ_EFEKTOW } from "../module/rules/znaczniki.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
@@ -37,6 +38,8 @@ export const POLA = {
     drugiTyp: { ...wybor(TYPY_OBRAZEN), pusty: true }, drugieObrazenia: liczba,
     rodzaje: lista(RODZAJE_BRONI), progStanu: liczba, poziomStanu: liczba, penetracjaMod: liczba, nadwyzkaPenetracji: liczba, zasieg: tekst, amunicja: liczba, przeladowanie: liczba, progZaciecia: liczba, modStaly: liczba,
     reakcje: tekst, cena: tekst, ciezar: liczba, improwizowana: { typ: "tak/nie" }, naturalna: { typ: "tak/nie" },
+    // „laknienie: true”: Łaknienie Krwi (Krwiopijca, walka/znaczniki.mjs): premia na broni rośnie z trafieniami.
+    laknienie: { typ: "tak/nie" },
     progEfektu: liczba, czasowy: { typ: "czasowy", coIle: true },
     // Premie do zaznaczenia w oknie ataku tą bronią (walka/atak.mjs): lista { nazwa, wartosc } (kości).
     modyfikatory: { typ: "modyfikatory" }
@@ -658,7 +661,7 @@ function sprawdzWybuch(wartosc) {
   return w;
 }
 
-const POLA_CZASOWEGO = ["nazwa", "tury", "koniec", "coIle", "efekty", "stany", "obrazenia"];
+const POLA_CZASOWEGO = ["nazwa", "tury", "koniec", "coIle", "efekty", "stany", "obrazenia", "jednorazowy", "wielokrotny", "znacznik"];
 const POLA_STANU = ["stan", "poziom", "tury", "rosnie", "silaUnieruchomienia"];
 
 /** Skąd Siła Unieruchomienia (config.SILA_UNIERUCHOMIENIA): pole tylko przy stanie Unieruchomienie. */
@@ -673,6 +676,10 @@ const POLA_OBRAZEN = ["typ", "wartosc", "rosnie", "nieuniknione"];
  * Efekt albo stan z „rosnie: true” mnoży się przez wynik; „coIle”: przy ataku za ile przebić liczy się raz.
  * „koniec”: czyja tura odlicza czas (rules/efekty-czasowe.mjs, KONIEC_EFEKTU); bez niego domyślny dla typu (`def.koniec`).
  * „obrazenia”: lista obrażeń albo leczenia przy nałożeniu: typ (TYPY_OBRAZEN_NAKLADANYCH), wartosc, rosnie, nieuniknione.
+ * „jednorazowy” (rules/znaczniki.mjs, JEDNORAZOWE): efekt znika po użyciu swojej pozycji (uzycie), po następnym teście
+ * (test) albo przy następnej obronie przed Atakiem (obrona); „test” i „obrona” działają bez efektów.
+ * „wielokrotny: true”: „Nałóż” działa na ten sam cel wiele razy (kilka wybuchów, igieł, odbić).
+ * „znacznik: true”: efekt bez liczb, sama nazwa na postaci (Łaska, Szepty), więc działa bez efektów i stanów.
  */
 function sprawdzCzasowy(wartosc, def = {}) {
   if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error("pole „czasowy” musi mieć pod sobą wcięte wiersze, np. „  tury: 2”");
@@ -712,13 +719,20 @@ function sprawdzCzasowy(wartosc, def = {}) {
     if (nieuniknione && o.typ === "leczenie") throw new Error(`${gdzie}: „nieuniknione” działa tylko przy obrażeniach, nie przy leczeniu`);
     return { typ: o.typ, wartosc: calkowita(`${gdzie}: „wartosc”`, o.wartosc ?? 1, 0), ...(rosnie && { rosnie }), ...(nieuniknione && { nieuniknione }) };
   });
-  if (!efekty.length && !stany.length && !obrazenia.length) throw new Error("czasowy: podaj „efekty”, „stany” albo „obrazenia”, bo bez nich nie ma czego nałożyć na cel");
+  const jednorazowy = wartosc.jednorazowy === undefined ? "" : sprawdzPole("czasowy: jednorazowy", { typ: "wybor", opcje: JEDNORAZOWE }, wartosc.jednorazowy);
+  const wielokrotny = wartosc.wielokrotny !== undefined && sprawdzPole("czasowy: wielokrotny", { typ: "tak/nie" }, wartosc.wielokrotny);
+  const znacznik = wartosc.znacznik !== undefined && sprawdzPole("czasowy: znacznik", { typ: "tak/nie" }, wartosc.znacznik);
+  if (jednorazowy === "uzycie" && !efekty.some(e => e.rodzaj === "darmowe" || e.rodzaj === "reakcja")) {
+    throw new Error("czasowy: „jednorazowy: uzycie” znika po użyciu pozycji listy akcji, więc efekt musi mieć „darmowe” albo „reakcja”");
+  }
+  const bezEfektow = znacznik || JEDNORAZOWE_BEZ_EFEKTOW.includes(jednorazowy);
+  if (!efekty.length && !stany.length && !obrazenia.length && !bezEfektow) throw new Error("czasowy: podaj „efekty”, „stany” albo „obrazenia”, bo bez nich nie ma czego nałożyć na cel");
   const koniec = wartosc.koniec ?? def.koniec ?? "turaCelu";
   if (!KONIEC_EFEKTU.includes(koniec)) throw new Error(`czasowy: nieznana wartość „koniec: ${koniec}”. Dozwolone: ${KONIEC_EFEKTU.join(", ")}`);
   return {
     nazwa: String(wartosc.nazwa ?? ""), tury: calkowita("czasowy: „tury”", wartosc.tury ?? 1, 0), koniec,
     ...(wartosc.coIle !== undefined && { coIle: calkowita("czasowy: „coIle”", wartosc.coIle, 1) }), efekty, stany,
-    ...(obrazenia.length && { obrazenia })
+    ...(obrazenia.length && { obrazenia }), ...(jednorazowy && { jednorazowy }), ...(wielokrotny && { wielokrotny }), ...(znacznik && { znacznik })
   };
 }
 

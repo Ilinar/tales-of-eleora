@@ -292,7 +292,9 @@ export const WYWOLANIA = {
   oddanieInicjatywy: "EL.Zdolnosc.wywolanie.oddanieInicjatywy",
   // Dobycie: okno wyboru broni i tarcz do ręki (walka/zdarzenia-akcji.mjs).
   dobycie: "EL.Zdolnosc.wywolanie.dobycie",
-  jakUnik: "EL.Zdolnosc.wywolanie.jakUnik"
+  jakUnik: "EL.Zdolnosc.wywolanie.jakUnik",
+  // +1 Akcja (darmowa akcja z Litanii Boskiej Mocy, walka/zdolnosci.mjs).
+  dodatkowaAkcja: "EL.Zdolnosc.wywolanie.dodatkowaAkcja"
 };
 
 /** Zdrowie odzyskiwane działaniem „leczenie” (Łza Życia). */
@@ -387,6 +389,11 @@ export const DARMOWE_DZIALANIA = {
   jakUnik:       { koszt: "darmowy Unik", wywolanie: "jakUnik" },
   // Preparat z panelu Alchemii bez zużycia akcji (Szkolenie Mazari: po Dobyciu preparatu).
   preparat:      { koszt: "darmowe działanie", wywolanie: "uzyciePreparatu" },
+  // Jednorazowe znaczniki z Litanii (pole czasowy.jednorazowy: uzycie): +1 Akcja (Boska Moc), Przygotowanie bez Akcji
+  // (Wieczny Stróż), Wyzwolenie bez Reakcji (Zrzucenie Kajdanów).
+  dodatkowaAkcja: { koszt: "darmowe działanie", wywolanie: "dodatkowaAkcja" },
+  przygotowanie: { koszt: "darmowe Przygotowanie", wywolanie: "przygotowanie" },
+  wyzwolenie:    { koszt: "darmowe Wyzwolenie", wywolanie: "wyzwolenie" },
   inne:          { koszt: "darmowe działanie", wywolanie: null }
 };
 

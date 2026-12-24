@@ -9,4 +9,4 @@ wymagania: "Archetyp: Czarownik"
 > **Wyłączenie** (reakcja Rozładowania)
 > Tej reakcji możesz użyć w odpowiedzi na akcję Wyładowania Mocy, aby za każdy punkt Rozładowanej Mocy wyłączyć z działania zaklęcia jedną postać.
 
-*W Foundry: „Wyłączenie” na liście reakcji zużywa Reakcję i pisze w czacie. Rozładowane punkty odejmij sam w polu Mocy tej emocji w sekcji Dzika Magia panelu Magia. Wyłączonym postaciom zdejmij wskazanie jako cel, zanim klikniesz „Nałóż” przy Wyładowaniu..*
+*W Foundry: „Wyłączenie” na liście reakcji otwiera wybór emocji i liczby punktów jak Rozładowanie, zużywa Reakcję i sam odejmuje rozładowane punkty Mocy. Czat podaje, ile postaci możesz wyłączyć z Wyładowania. Przy wyłączonych postaciach nie klikaj „Nałóż” na karcie Wyładowania.*

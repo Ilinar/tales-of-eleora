@@ -20,6 +20,7 @@ import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { zdarzenieReakcji } from "../rules/zdarzenia-akcji.mjs";
 import { nadpobudliwosc } from "./zdarzenia-akcji.mjs";
+import { znacznikiJednorazowe } from "../rules/znaczniki.mjs";
 
 /** Modyfikator grupy atrybutu (Fizyczny/Psychiczny). */
 export function modGrupy(aktor, atrybut) {
@@ -136,6 +137,9 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
     wiersze = n.wiersze;
     uwaga = [uwaga, n.uwaga].filter(Boolean).join(" ");
   }
+  // Jednorazowy znacznik testu (Litania Wiekuistej Obecności, rules/znaczniki.mjs): okno przypomina, a po rzucie znika.
+  const znaczniki = gotowyWybor ? [] : znacznikiJednorazowe(aktor.items ?? [], "test");
+  if (znaczniki.length) uwaga = [uwaga, game.i18n.format("EL.Znacznik.uwagaTest", { nazwy: znaczniki.map(i => i.name).join(", ") })].filter(Boolean).join(" ");
   // Test ciągły (rules/ciagly.mjs): próba z ramki nie ma Trudności, a zwykły test może dopisać sukcesy do testu ciągłego.
   if (ciagly) { trudnosc = false; uwaga = [uwaga, napisCiaglego(ciagly)].filter(Boolean).join(" "); }
   // Test sporny: tylko z okna (Shift+klik rzuca zwykły test), gdy są zaznaczone cele inne niż testujący.
@@ -196,6 +200,7 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
     zuzyte, zuzyteNazwy: zuzyte.map(id => game.i18n.localize(`EL.Stan.${id}.nazwa`)).join(", "),
     ...dodatki
   };
+  if (znaczniki.length) karta.warunki = [...(karta.warunki ?? []), ...znaczniki.map(i => game.i18n.format("EL.Znacznik.naKarcie", { nazwa: i.name }))];
   if (minimum > wybor.kosci) karta.wiersze.push({ nazwa: game.i18n.localize("EL.Test.minimum"), wartosc: minimum - wybor.kosci });
   // Próba testu ciągłego: karta pamięta sumę sprzed próby i ile dopisała (Heroizm po rzucie dopisze różnicę: czat/karty.mjs).
   if (testCiagly) {
@@ -205,6 +210,8 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   }
   const message = await utworzKarte(karta, { aktor, rolls: [roll, ...dodatkoweRzuty] });
   if (testCiagly) await testCiagly.update({ "system.suma": karta.ciagly.sumaPrzed + karta.ciagly.doliczone, "system.proby": karta.ciagly.proba });
+  const zostale = znaczniki.filter(i => aktor.items.get(i.id)).map(i => i.id);
+  if (zostale.length) await aktor.deleteEmbeddedDocuments("Item", zostale);
   return { message, karta, ocena: ocenKarte(karta), wybor };
 }
 

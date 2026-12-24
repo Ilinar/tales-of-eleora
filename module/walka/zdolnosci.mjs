@@ -32,6 +32,8 @@ import { zapiszGuslo, poWyzwoleniu, przedPowaleniem } from "./zdarzenia-magii.mj
 import { ostrzezenieWarunku, jakUnik, dobycie, wyborPostawySowy } from "./zdarzenia-akcji.mjs";
 import { zdarzenieReakcji } from "../rules/zdarzenia-akcji.mjs";
 import { ostrzezenieUsciskuRaka } from "./sprawcy.mjs";
+import { zdejmujePoUzyciu } from "../rules/znaczniki.mjs";
+import { normalizuj } from "../rules/arkana.mjs";
 
 let podstawowe = [];
 
@@ -138,7 +140,7 @@ export async function kartaZdolnosci(aktor, z, rodzaj = z.koszt.rodzaj, { dopise
  * Wbudowane działania bez pytania o koszt z efektów „ulga”: płacą same (Unik i Parowanie: pozycje w oknie obrony),
  * nie mają kosztu albo nie są działaniem w turze.
  */
-const BEZ_ULG = ["unik", "parowanie", "odskok", "wyzwolenie", "bieg", "przygotowanie", "magiczneGesty", "rozladowanie", "oczyszczenie", "wywolanie"];
+const BEZ_ULG = ["unik", "parowanie", "odskok", "wyzwolenie", "bieg", "przygotowanie", "magiczneGesty", "rozladowanie", "oczyszczenie", "wywolanie", "wylaczenie"];
 
 const WLASNY_KOMUNIKAT = ["przygotowanie", "zaslona", "zaslonaPrzeciw", "celowanie", "oznaczenie", "oznaczenieWszystkich", "magiczneGesty", "precyzja", "poteznyAtak", "zamach"];
 
@@ -151,6 +153,17 @@ const WLASNY_KOMUNIKAT = ["przygotowanie", "zaslona", "zaslonaPrzeciw", "celowan
  */
 export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null } = {}) {
   const item = z.itemId ? aktor.items.get(z.itemId) : null;
+  const wynik = await uzyjPozycji(aktor, z, item, { szybki, wariant });
+  // Jednorazowy znacznik z Litanii (Boska Moc, Wieczny Stróż…): efekt znika po użyciu swojej pozycji (rules/znaczniki.mjs).
+  if (zdejmujePoUzyciu(item, wynik, { wywolanie: z.wywolanie, wariant }) && aktor.items.get(item.id)) {
+    await item.delete();
+    await naCzat(`<p>${foundry.utils.escapeHTML(game.i18n.format("EL.Znacznik.zdjety", { nazwa: aktor.name, efekt: item.name }))}</p>`, { aktor });
+  }
+  return wynik;
+}
+
+/** Użycie pozycji listy akcji (uzyjZdolnosci bez zdejmowania jednorazowego znacznika). */
+async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = {}) {
   // Pozycja z warunkiem z pamięci walki (Płynny Ruch po Dobyciu): bez warunku tylko ostrzeżenie.
   ostrzezenieWarunku(aktor, z);
   // Uścisk Raka: ile razy w turze, według nałożonych Unieruchomień (walka/sprawcy.mjs).
@@ -210,7 +223,9 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     // atak za Reakcję (Mordercze Tempo, Pikujący Sokół) nim nie jest.
     const okazyjny = atakOkazyjnyZdolnosci(z, rodzaj);
     // Zdolność z listy (Grad Ciosów): ulgi kosztu tej zdolności jako pozycje w oknie ataku (Wir Pięści).
-    const ulgi = zdolnosc ? [{ cel: "zdolnosc", nazwa: z.nazwa, grupa: z.grupa }] : [];
+    // Podstawowy Atak i Atak Okazyjny to „akcja” o swojej nazwie (Litania Natychmiastowej Odpowiedzi: Atak Okazyjny
+    // bez Reakcji).
+    const ulgi = zdolnosc ? [{ cel: "zdolnosc", nazwa: z.nazwa, grupa: z.grupa }] : z.grupa === "podstawowe" ? [{ cel: "akcja", nazwa: z.nazwa }] : [];
     const wynik = await atakuj(aktor, bron, { szybki, koszt: rodzaj, zdolnosc, okazyjny, ulgi });
     if (wynik) await zaplac();
     return wynik;
@@ -289,7 +304,14 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   let dopisekMagii = "";
   switch (z.wywolanie) {
     case "ofiarowanie": dopisekMagii = await ofiarowanie(aktor); break;
-    case "przygotowanie": return aktor.przygotowanie();
+    // Darmowe Przygotowanie (Litania Wiecznego Stróża): +1 Reakcja bez Akcji.
+    case "przygotowanie": await aktor.przygotowanie({ akcja: rodzaj !== "darmowa" }); return true;
+    // Darmowa akcja (Litania Boskiej Mocy): +1 Akcja.
+    case "dodatkowaAkcja":
+      await aktor.update({ "system.akcje.wartosc": aktor.system.akcje.wartosc + 1 });
+      return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga, dopisek: game.i18n.format("EL.Znacznik.dodatkowaAkcja", { nazwa: aktor.name }) }));
+    // Wyłączenie (atut): Rozładowanie, a karta mówi, ile postaci wyłączyć z Wyładowania zamiast skutku Rozładowania.
+    case "wylaczenie": return zapisz(await rozladowanieMocy(aktor, { wylaczenie: z.nazwa }));
     // Jeden zapis pamięci: „zaslona” razem z ulgami i użyciem pozycji.
     case "zaslona": return aktor.uzyjZaslony({ koszt: rodzaj, zdarzenia: [...zdarzeniaDzialania(co), zdarzenieUzycia(z.nazwa)] });
     case "zaslonaPrzeciw": return aktor.uzyjZaslonyPrzeciw({ koszt: rodzaj, cel: celZaslony, zdarzenia: [...zdarzeniaDzialania(co), zdarzenieUzycia(z.nazwa)] });
@@ -326,7 +348,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
       // Przyciski Hart / Zwinność; klik w samą nazwę (np. Iluzja, test Percepcji) tylko pokazuje opis.
       // Wyzwolenie spod Łańcucha albo Zaklęcia Umysłu maga: Zaciskające się więzy, Ostatni Rozkaz (walka/zdarzenia-magii.mjs).
       if (["hart", "zwinnosc"].includes(wariant)) {
-        const wynik = await testStatystyki(aktor, wariant, { szybki, reakcja: true, podtytul: "EL.Hart.wyzwolenie" });
+        // Darmowe Wyzwolenie (Litania Zrzucenia Kajdanów) nie zużywa Reakcji.
+        const wynik = await testStatystyki(aktor, wariant, { szybki, reakcja: rodzaj !== "darmowa", podtytul: "EL.Hart.wyzwolenie" });
         await poWyzwoleniu(aktor, wynik);
         return wynik;
       }
@@ -355,9 +378,27 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   // Bezpieczne Rozbicie: Rozbicie liczy się jak użycie Zasłony (premia w oknie obrony do następnej tury; kolejna się dodaje).
   const zaslona = zaslonaPrzyZdolnosci(aktor.system.skrypty ?? [], z.nazwa);
   if (zaslona) await aktor.update({ "system.zaslona.ile": (aktor.system.zaslona.ile ?? 0) + 1 });
-  return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga,
+  // Dodatkowy Głos (Szeptun 2): przycisk „Nałóż” Szeptów na dodatkowy cel i lista postaci, które mają już Szepty.
+  const glos = z.wywolanie === "dodatkowyGlos" ? dodatkowyGlos(aktor) : null;
+  if (glos?.dopisek) dopisekMagii = [dopisekMagii, glos.dopisek].filter(Boolean).join(" ");
+  return zapisz(await kartaZdolnosci(aktor, z, rodzaj, { ulga, nakladanie: glos?.nakladanie ?? [],
     dopisek: [zaslona ? game.i18n.format("EL.Atut.skrypty.zaslonaPrzyZdolnosci", { zrodlo: zaslona.zrodlo, wartosc: aktor.system.zaslona.ile > 1 ? aktor.system.zaslona.laczna : aktor.system.zaslona.wartosc }) : "", dopisekMagii]
       .filter(Boolean).join(" ") }));
+}
+
+/**
+ * Dodatkowy Głos: efekt Szeptów rzucającego (modlitwa „Szepty”, znacznik na celu) do nałożenia na dodatkowy cel
+ * i postacie, które mają już jego Szepty (efekt o kluczu tej modlitwy). Bez Szeptów na karcie: tylko dopisek.
+ * @returns {{nakladanie: object[], dopisek: string}}
+ */
+function dodatkowyGlos(aktor) {
+  const szepty = aktor.items.find(i => i.type === "modlitwa" && normalizuj(i.name) === normalizuj("Szepty"));
+  if (!szepty) return { nakladanie: [], dopisek: game.i18n.localize("EL.Znacznik.brakSzeptow") };
+  const d = daneNakladania(aktor, szepty);
+  const pod = (canvas?.tokens?.placeables ?? []).map(t => t.actor).filter(a => a?.items?.some(i => i.type === "efekt" && i.system.klucz === szepty.uuid));
+  const nazwy = [...new Set(pod.map(a => a.name))];
+  return { nakladanie: d ? [d] : [],
+    dopisek: nazwy.length ? game.i18n.format("EL.Znacznik.podSzeptami", { nazwy: nazwy.join(", ") }) : game.i18n.localize("EL.Znacznik.niktPodSzeptami") };
 }
 
 /**

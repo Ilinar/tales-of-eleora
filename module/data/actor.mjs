@@ -166,6 +166,13 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       // Zwierzęcy Towarzysze: uuid aktorów świata (rules/towarzysze.mjs). Bestia nie ma tego pola.
       towarzysze: new f.ArrayField(new f.StringField({ required: true, blank: false })),
 
+      // Zapamiętane wybory gracza (rules/znaczniki.mjs): Okrzyk pozycji listy akcji (Wybrany Okrzyk; klucz to nazwa
+      // pozycji, wartość to id Okrzyku), przeciwnicy Analizy (Alchemik 4, działa ostatni) i emocja, której Moc dopisują
+      // na końcu tury Spokojne Skupienie i Wolność od Emocji.
+      wybory: new f.SchemaField({
+        okrzyki: new f.ObjectField(), analiza: new f.ArrayField(new f.StringField({ required: true, blank: false })),
+        emocjaSpokoju: tekst("")
+      }),
       sakiewka: new f.SchemaField({ gryfy: liczba(), grosze: liczba() }),
       notatki: new f.SchemaField({ ekwipunek: tekst(), schowek: tekst(), bn: tekst() })
     };

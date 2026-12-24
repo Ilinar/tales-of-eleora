@@ -7,9 +7,17 @@ wezwania:
   - Wschodzące Słońce
   - Nieustające Natchnienie
   - Bieżący Wśród Błękitu
+# Litania Niesionego na Skrzydłach: przycisk darmowego Ruchu na liście akcji; znika po użyciu.
+czasowy:
+  tury: 1
+  jednorazowy: uzycie
+  efekty:
+    - darmowe: inne
+      nazwa: Ruch (Litania Niesionego na Skrzydłach)
+      opis: Darmowa akcja Ruchu.
 ---
 Dotknięci Doksologią mogą wykonać darmową akcje Ruchu.
 
-*W Foundry: przycisk „Doksologia” przy tej Litanii zaczyna test o Trudności 3. Okno testu ostrzega, gdy trzy ostatnie Wezwania nie składają się na tę Litanię. Darmową akcję Ruchu dotknięci wykonują bez odejmowania Akcji; system jej nie liczy.*
+*W Foundry: przycisk „Doksologia” przy tej Litanii zaczyna test o Trudności 3. Okno testu ostrzega, gdy trzy ostatnie Wezwania nie składają się na tę Litanię. Po udanej Doksologii zaznacz postacie w obszarze Inwokacji i kliknij „Nałóż” na karcie Doksologii: dostają na liście akcji przycisk darmowego Ruchu. Kliknięcie nie odejmuje Akcji i usuwa przycisk; żeton przesuwasz sam. Nieużyty przycisk znika na początku następnej tury rzucającego.*
 
 Źródło: Postać, część „Magia Wiary”.

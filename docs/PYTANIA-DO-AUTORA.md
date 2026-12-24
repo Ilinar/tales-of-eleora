@@ -947,3 +947,16 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 154. **Nowy Tatuaż** (Mazari 8): „o 1 mniej zatrucia od trucizn”, gdy tatuaż aktywuje trucizna: chodzi o trucizny, którymi
      ktoś zatruwa postać, czy o truciznę, którą postać nakłada sama? Przyjęte: system tego zdania nie liczy.
 155. **Trujący Rzyg** (Mazari, Żaba 10): czy atak zużywa całą truciznę z ust, czy jedną dawkę? Przyjęte: całą.
+
+## Liczenie: znaczniki, Moc i zapamiętane wybory
+
+156. **Wyłączenie**: Rozładowanie po Wyładowaniu zwykle nie ma już czego rozładować, bo Wyładowanie zeruje Moc. Skąd
+     biorą się punkty do Rozładowania w odpowiedzi na Wyładowanie? Przyjęte: Rozładowanie z Mocy, która została.
+157. **Litania Natychmiastowej Odpowiedzi**: „pierwszy sprowokowany Atak Okazyjny przez każdego przeciwnika”: czy chodzi
+     o pierwszy Atak Okazyjny przeciw każdemu przeciwnikowi? Przyjęte: tak; system zwalnia z Reakcji każdy, a gracz
+     odznacza pozycję przy drugim przeciw temu samemu.
+158. **Litania Boskiej Mocy**: „darmowa akcja” to jedna dodatkowa Akcja do wykorzystania od razu? Przyjęte: tak.
+159. **Krwiopijca**: czy trafienie, któremu Pancerz zabrał wszystkie obrażenia, podnosi premię Łaknienia Krwi? Przyjęte:
+     system liczy każde trafienie, a gracz poprawia premię sam.
+160. **Litania Uświęcenia, poziom 5**: „automatycznie unikają następnego Ataku”: czy postać w ogóle się nie broni (nie
+     zużywa Reakcji), czy Atak po prostu chybia bez względu na obronę? Przyjęte: obrona idzie zwykłym trybem, a Atak chybia.

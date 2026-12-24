@@ -114,7 +114,10 @@ export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty
   "Rozładowanie": "rozladowanie", "Oczyszczenie": "oczyszczenie", "Wywołanie": "wywolanie",
   // Uścisk raka (Mazari, Droga Rak): zamiast okna ataku test Siły, a „Nałóż” zadaje zaznaczonemu celowi obrażenia
   // z pola `czasowy` zdolności tyle razy, ile sukcesów (walka/zdolnosci.mjs → atakAtrybutem).
-  "Uścisk raka": "atakAtrybutem" };
+  "Uścisk raka": "atakAtrybutem",
+  // Wyłączenie (atut): Rozładowanie, a karta mówi, ile postaci wyłączyć z Wyładowania (walka/emocje.mjs); Dodatkowy Głos
+  // (Szeptun 2): „Nałóż” Szeptów na dodatkowy cel (walka/zdolnosci.mjs → dodatkowyGlos).
+  "Wyłączenie": "wylaczenie", "Dodatkowy Głos": "dodatkowyGlos" };
 
 /**
  * Pozycja listy akcji z efektu „reakcja”: nazwa (z efektu albo atutu), koszt i wbudowane działanie.

@@ -9,6 +9,7 @@ wymaganaMoc:
   gniew: 2
 # Błyskawica: 4 obrażenia Ogłuszające (w systemie typ obuchowe) i 3 więcej za każde Wzmocnienie.
 czasowy:
+  wielokrotny: true
   obrazenia:
     - typ: obuchowe
       wartosc: 4
@@ -22,6 +23,6 @@ Wystrzeliwujesz przed siebie wiązkę energii elektrycznej zadający 4 obrażeni
 
 **Przesycenie:** Każde Przesycenie powoduje że Błyskawica odbija się do kolejnej najbliższej postaci w odległości do 3 metrów.
 
-*W Foundry: „Nałóż” na karcie Wyładowania zadaje obrażenia pierwszej trafionej postaci, a pole „Ile razy” ma liczbę Wzmocnień. Za każde Przesycenie Błyskawica odbija się do kolejnej najbliższej postaci w odległości do 3 metrów: zaznacz ją i kliknij „Nałóż na zaznaczone”. Ten przycisk jest na karcie tylko wtedy, gdy przy rzucie nikt nie był zaznaczony; inaczej obrażenia odbicia MG zadaje nowej postaci ręcznie. Odbicie w postać, którą Błyskawica już trafiła, też rozlicza MG, bo przycisk działa na każdy cel raz.*
+*W Foundry: „Nałóż” na karcie Wyładowania zadaje obrażenia pierwszej trafionej postaci, a pole „Ile razy” ma liczbę Wzmocnień. Za każde Przesycenie Błyskawica odbija się do kolejnej najbliższej postaci w odległości do 3 metrów: zaznacz ją i kliknij „Nałóż na zaznaczone”. Odbicie w postać, którą Błyskawica już trafiła, to kolejne kliknięcie jej przycisku. Każde kliknięcie przy tej samej postaci nakłada efekt jeszcze raz, a napis przy przycisku pokazuje, ile razy już trafił (prawy klik na napisie cofa ostatnie nałożenie).*
 
 Źródło: Postać, część „Emanacje”.
