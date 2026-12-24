@@ -28,6 +28,7 @@ import { wskazaneNieObok } from "./polozenie.mjs";
 import { uzyjZdolnosciObszaru } from "./obszary-okrzyki.mjs";
 import { czyZdolnoscZObszarem, zdolnoscZObszarem, przedAtakiemZObszarem } from "./obszary-zdolnosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { zapiszGuslo, poWyzwoleniu, przedPowaleniem } from "./zdarzenia-magii.mjs";
 
 let podstawowe = [];
 
@@ -221,7 +222,14 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   // Zapis w pamięci walki po działaniu (która to Pomocna Dłoń w turze), tylko dla postaci z efektem „ulga”.
   // null albo false: działanie przerwane (zamknięte okno), więc się nie liczy.
   // Do tego użycie pozycji po nazwie („uzycie:ruch”: Ruch, Sterowanie, Rozbicie dla pamięci zdarzeń).
-  const zapisz = async wynik => { if (wynik !== null && wynik !== false) await zapiszDzialanie(aktor, co, [zdarzenieUzycia(z.nazwa)]); return wynik; };
+  // Gusła zapamiętane dla Echa (Lirnik, walka/zdarzenia-magii.mjs).
+  const zapisz = async wynik => {
+    if (wynik !== null && wynik !== false) {
+      await zapiszDzialanie(aktor, co, [zdarzenieUzycia(z.nazwa)]);
+      await zapiszGuslo(aktor, z);
+    }
+    return wynik;
+  };
 
   // Preparat w ramach reakcji (Zawsze pod ręką): wybór receptury, zużycie i karta z przyciskiem „Nałóż”.
   if (z.wywolanie === "uzyciePreparatu") return zapisz(await uzyjReceptury(aktor, z, { koszt: rodzaj, szybki, ulga }));
@@ -297,7 +305,12 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
     case "preparat": return item && zapisz(await uzyjPreparatu(aktor, item, { koszt: rodzaj, szybki }));
     case "wyzwolenie":
       // Przyciski Hart / Zwinność; klik w samą nazwę (np. Iluzja, test Percepcji) tylko pokazuje opis.
-      if (["hart", "zwinnosc"].includes(wariant)) return testStatystyki(aktor, wariant, { szybki, reakcja: true, podtytul: "EL.Hart.wyzwolenie" });
+      // Wyzwolenie spod Łańcucha albo Zaklęcia Umysłu maga: Zaciskające się więzy, Ostatni Rozkaz (walka/zdarzenia-magii.mjs).
+      if (["hart", "zwinnosc"].includes(wariant)) {
+        const wynik = await testStatystyki(aktor, wariant, { szybki, reakcja: true, podtytul: "EL.Hart.wyzwolenie" });
+        await poWyzwoleniu(aktor, wynik);
+        return wynik;
+      }
       break;
     case "bieg": {
       const wynik = await testStatystyki(aktor, "bieg", { szybki });
@@ -307,6 +320,8 @@ export async function uzyjZdolnosci(aktor, z, { szybki = false, wariant = null }
   }
 
   // Zdolność na postać obok (skrypt `celObok`, Obrona): ostrzeżenie, gdy wskazana postać nie stoi obok (śledzi, nie blokuje).
+  // Powalenie (Granatowi Magowie): cele ostatniej Intencji wskazane same, ostrzeżenie przy innej Intencji.
+  if (item?.system?.skrypt === "powalenieIntencji") przedPowaleniem(aktor);
   if (item?.system?.skrypt === "celObok") {
     for (const cel of wskazaneNieObok(aktor)) ui.notifications.warn(game.i18n.format("EL.Uwaga.celNieObok", { zrodlo: z.nazwa, cel }));
   }

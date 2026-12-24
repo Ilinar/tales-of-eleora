@@ -10,9 +10,11 @@ efekty:
     zawsze: false
     forma: arkana
     odPoziomu: 2
-  # Poziom 8 – Ciągłość Inkantacji: druga Inkantacja w rundzie nie zużywa Koncentracji (pozycja do zaznaczenia w oknie).
+  # Poziom 8 – Ciągłość Inkantacji: druga Inkantacja w rundzie nie zużywa Koncentracji (pozycja w oknie zaznacza się sama
+  # przy drugiej Inkantacji w rundzie).
   - inkantacja: bezKoncentracji
     zawsze: false
+    gdy: drugaInkantacjaWRundzie
     odPoziomu: 8
   # Poziom 3 – Wzrost Mocy: Arkana o 1 poziom bez PD (przycisk „Podnieś” przy zdolności).
   - kosztRozwoju: darmowyPoziom
@@ -41,6 +43,11 @@ przedmioty:
   # Poziom 1: Podstawowa Formuła z kompendium Arkana.
   - przedmioty: [Podstawowa Formuła]
     odPoziomu: 1
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 7 – Świadoma Inkantacja: karta Ataku Okazyjnego po Inkantacji pisze, że ta zdolność go wyklucza.
+  - skrypt: swiadomaInkantacja
+    odPoziomu: 7
 ---
 Wykupując archetyp Maga dostajesz dostęp do Magii Arkanów – twoją umiejętnością magiczną są Arkana. Od tego momentu postać może korzystać z Języka Magii, uczyć się Słów Mocy (twój poziom Intelektu określa, jaki poziom Słów Mocy możesz poznać) i otrzymuje dostęp do Podstawowej Formuły zaklęcia:
 
@@ -91,13 +98,13 @@ Podnieś poziom umiejętności Arkana o jeden Poziom.
 
 Gdy wykonujesz akcję Inkantacji, nie prowokujesz Ataku Okazyjnego.
 
-*W Foundry: system nie pilnuje Ataków Okazyjnych. Przypomnij o tej zdolności MG, gdy przeciwnik chce cię tak zaatakować w czasie Inkantacji.*
+*W Foundry: w walce, gdy inkantujesz obok uzbrojonego przeciwnika, czat pokazuje kartę z jego imieniem i z tym, że ta zdolność wyklucza Atak Okazyjny, więc na karcie nie ma przycisku ataku. Bez żetonów na mapie karty nie ma: przypomnij wtedy o zdolności MG.*
 
 ## Poziom 8 – Ciągłość Inkantacji
 
 Twoja druga akcja Inkantacji w rundzie, która powinna zużyć Koncentrację, nie zużywa jej.
 
-*W Foundry: okno Inkantacji ma pozycję „Ciągłość Inkantacji”, która zachowuje Koncentrację. Zaznacz ją przy drugiej Inkantacji w rundzie; system nie liczy, która to Inkantacja.*
+*W Foundry: w walce system liczy twoje Inkantacje w rundzie. Przy drugiej okno Inkantacji ma już zaznaczoną pozycję „Ciągłość Inkantacji”, która zachowuje Koncentrację. Poza walką albo gdy liczenie się pomyli, zaznacz albo odznacz ją sam.*
 
 ## Poziom 9 – Wzrost Mocy
 

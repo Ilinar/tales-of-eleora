@@ -11,6 +11,6 @@ Nie da się Alokować jednego zaklęcia na ten sam obszar dwa razy w ciągu tej 
 
 Formułę kończy słowo Zamknięcia bądź Zerwanie zaklęcia.
 
-*W Foundry: kliknij „Zacznij” przy formule. Po każdej Alokacji czat pokaże kartę efektów słów, które doszły od poprzedniej karty. Formuła trwa do Zamknięcia albo Zerwania. To, że zaklęcie działa na danym obszarze tylko raz w turze, pilnuje gracz z MG.*
+*W Foundry: kliknij „Zacznij” przy formule. Po każdej Alokacji czat pokaże kartę efektów słów, które doszły od poprzedniej karty. Formuła trwa do Zamknięcia albo Zerwania. W walce system zapamiętuje postacie wskazane klawiszem T przy każdej Alokacji. Gdy kolejna Alokacja w tej samej turze trafia którąś z nich, okno Inkantacji ostrzega: zaklęcie działa na nią tylko raz. Obszaru bez postaci system nie porównuje.*
 
 Źródło: Postać, typ Granatowi Magowie.

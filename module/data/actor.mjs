@@ -149,7 +149,10 @@ export class PostacData extends foundry.abstract.TypeDataModel {
           karta: liczba(0, { min: 0 })
         }),
         // Skupiona Moc Dzikiej Magii w każdej emocji (config.EMOCJE_PODSTAWOWE).
-        emocje: new f.SchemaField(Object.fromEntries(EMOCJE_PODSTAWOWE.map(k => [k, liczba(0, { min: 0 })])))
+        emocje: new f.SchemaField(Object.fromEntries(EMOCJE_PODSTAWOWE.map(k => [k, liczba(0, { min: 0 })]))),
+        // Pierwsza Emocja Dzikiego Maga (skrypt `pierwszaEmocja`): klucz z config.EMOCJE_PODSTAWOWE albo „”. Okno
+        // Wyładowania zaznacza wtedy samo pozycję tej zdolności, a karta Ataku Okazyjnego pomija Inkantacje tej emocji.
+        pierwszaEmocja: tekst("")
       }),
       alchemia: new f.SchemaField({ mod: liczba() }),
       // Trucizna na gołych dłoniach (Mazari, Tatuaż Skorpiona): receptura, nazwa i dawki każdej dłoni (rules/trucizny.mjs).

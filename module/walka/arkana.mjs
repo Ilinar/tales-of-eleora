@@ -23,6 +23,7 @@ import {
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { zapiszInkantacje, uwagiSlowa, ostatnieSlowa, poKarcieEfektow } from "./zdarzenia-magii.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -128,12 +129,15 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
   // Słowo poza formułą działa od razu: jego „Nałóż” i obszar są na karcie testu (obszar zmieniany w przedRzutem).
   const nakladanie = poza ? daneNakladania(aktor, item) : null;
   const obszar = poza ? obszarNaKarte(aktor, item, 0, nakladanie) : null;
+  // Zdarzenia magii (walka/zdarzenia-magii.mjs): Inkantacja za Reakcję ze zdolności z warunkiem, Wodne Oko, Bryzar.
+  const rodzaj = ocena.rodzaj || z.rodzaj || "";
+  const uwagi = uwagiSlowa(aktor, item, { koszt, formula, rodzaj });
 
   const wynik = await przeprowadzTest(aktor, {
     tytul: item.name,
     podtytul: [formula?.name, miejsceSlownie(ocena, miejsca), poziom.napis].filter(Boolean).join(" · "),
     wiersze: wierszeZaklecia(aktor, item, { kontekst }), szybki,
-    uwaga: uwagaPrzedRzutem(ocena, formula, miejsca, kroki, inne),
+    uwaga: [uwagaPrzedRzutem(ocena, formula, miejsca, kroki, inne), ...uwagi].filter(Boolean).join(" "),
     // Na Kogoś: test sporny przeciw Obronie celu (cel odpowiada przyciskiem obrony na karcie), więc bez Trudności.
     domyslnaTrudnosc: spor ? 0 : trudnoscSlowa(zp, 0),
     wzmocnienia: { wartosc: 0, poziom: zp.poziom, trudnosc: spor ? 0 : trudnoscPodstawowa(zp) },
@@ -154,6 +158,7 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
   if (!wynik) return null;
 
   const { sukcesy, trudnosc, zdany } = wynik.ocena;
+  const ostatnie = ostatnieSlowa(aktor, item, { rodzaj, formula });
   const krok = { przedmiot: item.id, nazwa: item.name, rodzaj: ocena.rodzaj, miejsce: ocena.miejsce, wzmocnienia: info.wzmocnienia,
     sukcesy, trudnosc, udany: zdany, wiadomosc: wynik.message?.id ?? "" };
 
@@ -176,6 +181,10 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
     zmiany[`flags.${SYSTEM_ID}.${FLAGA_FORMULY}`] = formula.id;
   }
   await aktor.update(zmiany);
+  // Pamięć walki: Inkantacja słowa (Nowa Forma, Ciągłość…), zapamiętane wartości i karta Ataku Okazyjnego.
+  await zapiszInkantacje(aktor, { forma: "arkana", rodzaj, grupa: z.grupa, rodzajZaklecia: z.rodzajZaklecia ?? "", koszt, ostatnie });
+  // Słowo poza formułą działa od razu, więc to wyzwolenie zaklęcia (Taktyka Magiczna).
+  if (poza) await poKarcieEfektow(aktor, null, [{ nazwa: item.name, rodzaj }]);
 
   // Nieudane słowo i tak działa; rzucający dostaje obrażenia za brakujące sukcesy (w sporze: do wyniku Obrony).
   if (!spor && !zdany) await kartaObrazenZaBrak(aktor, item.name, obrazeniaZaPorazke(sukcesy, trudnosc));
@@ -233,7 +242,10 @@ export async function kartaEfektow(aktor, formula, { slowa, nowe }) {
   const nowePrzedmioty = slowa.slice(nowe).map(k => ({ k, item: aktor.items.get(k.przedmiot) })).filter(x => x.item);
   const zObszarem = nowePrzedmioty.findLast(x => obszarNaKarte(aktor, x.item));
   const obszar = zObszarem ? obszarNaKarte(aktor, zObszarem.item, zObszarem.k.wzmocnienia, nakladanie.filter(d => d.uzycie).map(({ uzycie, ...d }) => d)) : null;
-  return naCzat(tekst, { aktor, nakladanie: nakladanie.length ? nakladanie : null, flagi: obszar ? { obszar } : {} });
+  const wiadomosc = await naCzat(tekst, { aktor, nakladanie: nakladanie.length ? nakladanie : null, flagi: obszar ? { obszar } : {} });
+  // Wyzwolenie formuły, trafienia Projekcją i Iluzje w pamięci walki (walka/zdarzenia-magii.mjs).
+  await poKarcieEfektow(aktor, formula, slowa.slice(nowe));
+  return wiadomosc;
 }
 
 /**

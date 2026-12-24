@@ -913,6 +913,12 @@ export const WARUNKI_GDY = {
   // warunkiem jest tylko wtedy, gdy warunek jest spełniony, a wtedy działanie pyta o koszt z nią zaznaczoną (zasada daje
   // ją raz na walkę, więc przy kolejnym nokaucie gracz wybiera zwykły koszt; rules/ulgi.mjs → ulgiKosztu).
   poNokaucie: { etykieta: "EL.Atut.gdy.poNokaucie", pamiec: { po: "nokaut", okres: "walka", pytaj: true } },
+  // Inkantacje zapisane w pamięci walki (walka/zdarzenia-magii.mjs): ta Inkantacja jest drugą w rundzie (Ciągłość Inkantacji).
+  drugaInkantacjaWRundzie: { etykieta: "EL.Atut.gdy.drugaInkantacjaWRundzie", pamiec: { po: "inkantacja", okres: "runda", ile: 1 } },
+  // Warunki okna zaklęcia (rules/zdarzenia-magii.mjs → warunkiZaklecia): sprawdza je okno Inkantacji z danych zaklęcia, więc
+  // działają tylko przy efektach magii (maZawezenieZaklec). `pierwszaEmocja`: zaklęcie tej emocji, którą postać wybrała
+  // jako Pierwszą Emocję (pole w sekcji Dzika Magia).
+  pierwszaEmocja: { etykieta: "EL.Atut.gdy.pierwszaEmocja", zaklecie: true },
   // Położenie żetonów na mapie (rules/polozenie.mjs, walka/polozenie.mjs): okno rzutu sprawdza je samo, gdy postać
   // (i cel) mają żetony na bieżącej scenie; bez mapy pozycja zostaje do zaznaczenia. Działa tylko przy efektach okna
   // rzutu (maGdyPolozenia). `cel`: położenie wobec pierwszego celu ataku (tylko okno ataku).
@@ -1346,8 +1352,55 @@ export const SKRYPTY_ATUTOW = {
   uchwytWody: { etykieta: "EL.Atut.skrypty.uchwytWody" },
   // Łza Szczęścia: pozycja w oknie każdego testu, która wydaje Łzę Svara i dodaje Wola + 1 sukcesów
   // (rules/heroizm.mjs → wierszLzySzczescia; odpowiedzi graczy, gracze 12 i 35, docs/ODPOWIEDZI-GRACZY.md).
-  lzaSzczescia: { etykieta: "EL.Atut.skrypty.lzaSzczescia" }
+  lzaSzczescia: { etykieta: "EL.Atut.skrypty.lzaSzczescia" },
+  // Zdarzenia magii (walka/zdarzenia-magii.mjs, rules/zdarzenia-magii.mjs). Po Inkantacji obok uzbrojonego przeciwnika
+  // czat pokazuje kartę Ataku Okazyjnego; te skrypty mówią, że Inkantacja go nie prowokuje (`bezOkazji`: zawsze,
+  // `pierwszaEmocja`: Skupienie i Wyładowanie wybranej emocji, `ukrycie`: po akcji Ukrycie w tej turze) albo że jest
+  // rozpatrywana przed nim (`przedOkazja`).
+  swiadomaInkantacja: { etykieta: "EL.Atut.skrypty.swiadomaInkantacja" },
+  szkolenieBojowe: { etykieta: "EL.Atut.skrypty.szkolenieBojowe",
+    przygotowanie: { zdarzenie: "inkantacjaObokPrzeciwnika", okres: "tura", nr: 2, archetyp: { nazwa: "Mag", poziom: 7 } } },
+  szybkieCzarowanie: { etykieta: "EL.Atut.skrypty.szybkieCzarowanie" },
+  ukrytaInkantacja: { etykieta: "EL.Atut.skrypty.ukrytaInkantacja", pamiec: true },
+  pierwszaEmocja: { etykieta: "EL.Atut.skrypty.pierwszaEmocja" },
+  // Inkantacje liczone w pamięci walki: „jak Przygotowanie” po drugiej Projekcji w turze, drugim wyzwoleniu formuły
+  // w turze, drugim słowie Wzrostu w turze i po końcu formuły.
+  nowaForma: { etykieta: "EL.Atut.skrypty.nowaForma", przygotowanie: { zdarzenie: "slowo:projekcja", okres: "tura", nr: 2 } },
+  taktykaMagiczna: { etykieta: "EL.Atut.skrypty.taktykaMagiczna", przygotowanie: { zdarzenie: "wyzwolenieFormuly", okres: "tura", nr: 2 } },
+  spokojLasu: { etykieta: "EL.Atut.skrypty.spokojLasu", przygotowanie: { zdarzenie: "zaklecie:wzrostu", okres: "tura", nr: 2 } },
+  domkniecie: { etykieta: "EL.Atut.skrypty.domkniecie", przygotowanie: { zdarzenie: "koniecFormuly" } },
+  // Echo (Lirnik): na początku tury karta z ostatnim Wezwaniem, gdy od początku poprzedniej tury padły dwa różne Gusła;
+  // Wibrujące Echo dodaje temu Wezwaniu 1 Wzmocnienie.
+  echo: { etykieta: "EL.Atut.skrypty.echo", pamiec: true },
+  wibrujaceEcho: { etykieta: "EL.Atut.skrypty.wibrujaceEcho" },
+  // Święty Ferwor (Paladyn): po drugim Wezwaniu w turze czat ma przycisk Ataku Okazyjnego.
+  swietyFerwor: { etykieta: "EL.Atut.skrypty.swietyFerwor", pamiec: true },
+  // Siła Pływu (Błękitne Czarodziejki): cel trafiony drugą Projekcją w turze dostaje kartę z „Nałóż: Powalenie”.
+  silaPlywu: { etykieta: "EL.Atut.skrypty.silaPlywu", pamiec: true },
+  // Powalenie (Granatowi Magowie): reakcja wskazuje sama cele ostatniej Intencji i ostrzega, gdy to nie była
+  // Intencja z INTENCJE_POWALENIA.
+  powalenieIntencji: { etykieta: "EL.Atut.skrypty.powalenieIntencji", pamiec: true },
+  // Karmazynowi Magowie: Wyzwolenie spod Łańcucha maga daje kartę z obrażeniami. Róża Cieni: Wyzwolenie spod Zaklęcia
+  // Umysłu daje magowi kartę z podpowiedzią o Słowie Rozkazu.
+  zaciskajaceWiezy: { etykieta: "EL.Atut.skrypty.zaciskajaceWiezy" },
+  ostatniRozkaz: { etykieta: "EL.Atut.skrypty.ostatniRozkaz", pamiec: true },
+  // Swoboda Działania (Karmazynowi Magowie): pierwsze Słowo Kontroli w turze oddaje Akcję.
+  swobodaDzialania: { etykieta: "EL.Atut.skrypty.swobodaDzialania", pamiec: true },
+  // Szarzy Magowie: lista Iluzji z Pustej Formuły i przypomnienie na początku tury; okno Słowa Żywiołu za Reakcję pisze,
+  // czy trwa Pusta Formuła. Wolni Magowie: okno Inkantacji za Reakcję pisze, ile Inkantacji było w tej turze.
+  podtrzymanieZludzen: { etykieta: "EL.Atut.skrypty.podtrzymanieZludzen", pamiec: true },
+  namacalneIluzje: { etykieta: "EL.Atut.skrypty.namacalneIluzje" },
+  blyskawiczneInkantacje: { etykieta: "EL.Atut.skrypty.blyskawiczneInkantacje", pamiec: true }
 };
+
+/**
+ * Nazwy z zasad, których szukają zdarzenia magii (walka/zdarzenia-magii.mjs): Intencje, po których działa reakcja
+ * Powalenie, formuła Iluzji Szarych Magów, Wolne Słowo podtrzymujące Iluzje i Łańcuch Karmazynowych Magów.
+ */
+export const INTENCJE_POWALENIA = ["Odrzucenie", "Przyciągnięcie", "Przeniesienie"];
+export const FORMULA_ILUZJI = "Pusta Formuła";
+export const SLOWO_PODTRZYMANIA = "Podtrzymanie";
+export const SLOWO_LANCUCHA = "Łańcuch";
 
 /**
  * Preparat alchemiczny w walce (walka/preparaty.mjs): atut ze skryptem z tej listy ma pozycję na liście akcji.

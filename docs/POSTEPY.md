@@ -640,18 +640,46 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   obszaru i przyciskami. Nic nie nakłada się samo: kliknij przycisk, jeśli skutek działa.
 - **Przyciski na karcie:** „Nałóż na …” nakłada efekt obszaru, stan albo obrażenia na tę postać (prawy klik na
   napisie po nałożeniu cofa). Przycisk testu (Pył z Rusałki: test Woli o Trudności 3) widzi gracz tej postaci i MG.
-  „Zdejmij Oślepienie” przychodzi po wyjściu z dymu Szamury. „Wybuch” przychodzi, gdy żeton przejdzie przez pole
-  Miny; widzą go MG i Saper.
+  „Zdejmij Oślepienie” przychodzi po wyjściu z dymu Szamury i zdejmuje tylko Oślepienie z tego dymu; prawy klik na
+  napisie „Zdjęto” przywraca je. Oślepienie z innego źródła zostaje, a karta to pisze. „Wybuch” przychodzi, gdy żeton
+  wejdzie na pole Miny albo przez nie przejdzie (nie przy zejściu z pola, na którym stał); widzą go MG i Saper.
+- **Oliwa, która pali dalej** (Cykuta, Kleszcznik, Szara Śmierć, Wodraczeń): osobna karta „Bandyta zaczyna turę
+  z efektem: Oliwa z Cykuty”, także poza obszarem.
+- **Panel „Obszary na mapie”:** przy Pyle i Oliwie okno pyta o recepturę postaci, a obszar dostaje jej efekt
+  i skutki jak z karty rzutu.
+- **Stare wpisy na kartach:** receptury, Żar i zdolności Cienia i Błękitnych Czarodziejek dodane na karty postaci
+  przed tą wersją nie mają skutków obszaru. Usuńcie je z karty i przeciągnijcie jeszcze raz z kompendium.
 - **Gdzie to działa:** Pył Śnieżny (początek tury), Pyły z Kleszcznika, Lebiody i Bylicy, z Szamury (wejście),
   Pył z Rusałki i Miękinog (wejście i początek tury), wszystkie Oliwy oprócz Oleum (wejście i początek tury),
   Oliwa z Cykuty, z Kleszcznika, Szara Śmierć i Wodraczeń (początek każdej tury, dopóki postać się pali, także poza
   obszarem), Żar (pierwszy ruch w obszarze, raz na postać), Mina. Do tego zdolności: Dusząca Mieszanka i Wysokie
   Stężenie Cienia oraz Topienie i Uchwyt Wody Błękitnych Czarodziejek (karta pisze, kiedy działają).
 - **Czego nie ma:** karty nie dostaje żeton, pod który obszar położono albo przeciągnięto (efekt nałóż przyciskiem na
-  karcie rzutu albo w panelu „Obszary na mapie”). Druga tura bestii nie daje drugiej karty. Kartę ukrytego żetonu
-  widzi tylko MG.
+  karcie rzutu albo w panelu „Obszary na mapie”). Druga tura bestii, tura pominiętego pokonanego i cofnięcie ruchu
+  (Ctrl+Z) nie dają karty. Kartę ukrytego żetonu widzi tylko MG. Wysokie Stężenie zapamiętuje wyjście z Pyłu tylko
+  w walce. Żeton większy niż jedno pole wchodzi do obszaru i wychodzi z niego dopiero wtedy, gdy granicę przekroczy
+  jego środek (tak liczy Foundry).
 - **Sprawdźcie szczególnie:** przejście żetonu przez Pył i Oliwę (karta wejścia i wyjścia), początek tury w Oliwie,
-  Żar przy drugim ruchu (karta nie wraca), przejście przez pole Miny i obok niego, kartę u gracza i u MG.
+  Żar przy drugim ruchu (karta nie wraca) i przy kilku żetonach przesuniętych naraz, przejście przez pole Miny i obok
+  niego, zejście Sapera z pola świeżo zostawionej Miny (karty nie ma), „Zdejmij” i jego cofnięcie prawym klikiem,
+  kartę u gracza i u MG.
+
+### System pamięta czary w walce
+- **Atak Okazyjny za Inkantację.** Gdy mag inkantuje (zaklęcie, Słowo, Formuła, modlitwa, Emocja) obok uzbrojonego
+  wroga, czat pokazuje kartę z przyciskiem „Atak Okazyjny” dla każdego takiego wroga. Przycisk widzą MG i gracz
+  tej postaci. Ze Świadomą Inkantacją karta nie przychodzi, z Ukrytą Inkantacją przychodzi tylko wtedy, gdy mag
+  jest widoczny. Bez żetonów na mapie karty nie ma.
+- **Zdolności, które same się zaznaczają:** Ciągłość (druga Inkantacja w rundzie), Pierwsza Emocja (wybierasz
+  ją na karcie w sekcji Emocji), Szkolenie Bojowe i Szybkie Czarowanie (zaliczają się jak Przygotowanie, czat to
+  pisze), Nowa Forma, Taktyka Magiczna, Spokój Lasu i Domknięcie. Odznaczysz je w oknie testu jak zwykle.
+- **Karty i ostrzeżenia:** Echo na początku tury po dwóch Gusłach, Święty Ferwor, Siła Pływu (przycisk powalenia
+  po kilku trafieniach Projekcją), Zaciskające Więzy i Ostatni Rozkaz po Wyzwoleniu Formuły, przypomnienie
+  o podtrzymaniu Iluzji. Okno testu ostrzega, gdy Słowo przyszło po złym Słowie (Wodne Oko), gdy Bryzar trafia
+  dwa razy ten sam cel albo gdy Powalenie nie ma pasującej Intencji. Swoboda Działania oddaje Akcję.
+- **Inwokacja Bojowa:** Wezwania tylko na siebie, bez Ataku Okazyjnego, a dodatkowe Wzmocnienia z Inwokacji
+  liczą się same.
+- **Sprawdźcie szczególnie:** kartę Ataku Okazyjnego u gracza i u MG, Ciągłość przy drugiej Inkantacji, Echo
+  po dwóch Gusłach, Wyzwolenie Formuły z Łańcuchem i oddaną Akcję przy Swobodzie.
 
 ### Podróż (sprawdzona automatem w Foundry poza Ciężarem w podróży i woźnicą)
 - **Przycisk „Podróż”** na zakładce Bitwa, w ramce Zdrowie obok „Odpoczynku”. Okno pyta o godziny w drodze, sposób

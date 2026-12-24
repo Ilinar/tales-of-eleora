@@ -24,6 +24,11 @@ przedmioty:
   # Poziom 1 – Zielona Magia: Formuła Dziewanny i Słowo Intencji Nasycenie.
   - przedmioty: [Formuła Dziewanny, Nasycenie]
     odPoziomu: 1
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 7 – Spokój Lasu: druga Inkantacja Wzrostu w turze to Przygotowanie (wpis w czacie).
+  - skrypt: spokojLasu
+    odPoziomu: 7
 ---
 https://i.imgur.com/PFRjdY4.jpg
 
@@ -85,7 +90,7 @@ Możesz Inkantować Alokację w ramach reakcji, gdy Alokujesz Formułę Dziewann
 
 Jeśli wykonałeś dwie Inkantacje Wzrostu w ciągu jednej tury, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
 
-*W Foundry: system tego nie liczy. Zdolności „po Przygotowaniu” stosuj wtedy tak, jakbyś je wykonał.*
+*W Foundry: w walce po drugiej Inkantacji zaklęcia Wzrostu w tej samej turze system zapisuje Przygotowanie i pisze o tym w czacie, więc zdolności „po Przygotowaniu” zaznaczą się same.*
 
 ## Poziom 8 – Potężne Uderzenie
 

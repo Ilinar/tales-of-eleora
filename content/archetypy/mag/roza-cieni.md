@@ -17,6 +17,14 @@ czasowy:
       - typ: obuchowe
         wartosc: 2
         nieuniknione: true
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 1 – Ukryta Inkantacja: po akcji Ukrycie w tej turze Inkantacja nie prowokuje Ataku Okazyjnego.
+  - skrypt: ukrytaInkantacja
+    odPoziomu: 1
+  # Poziom 5 – Ostatni Rozkaz: karta, gdy ktoś wyzwoli się spod twojego Zaklęcia Umysłu; okno Słowa Rozkazu za Reakcję to sprawdza.
+  - skrypt: ostatniRozkaz
+    odPoziomu: 5
 ---
 ## Poziom 1 – Ukryta Inkantacja
 
@@ -25,7 +33,7 @@ czasowy:
 
 Możesz używać Ukrytej Inkantacji również poza walką – w takiej sytuacji musisz wykonać test Ukrywania.
 
-*W Foundry: „Ukrycie” jest na liście akcji: zużywa Akcję i pisze w czacie. Ataków Okazyjnych system nie liczy. Poza walką rzuć test Ukrywania z karty postaci.*
+*W Foundry: „Ukrycie” jest na liście akcji: zużywa Akcję i pisze w czacie. Gdy po nim w tej samej turze inkantujesz obok uzbrojonego przeciwnika, karta w czacie pisze, że ta zdolność wyklucza Atak Okazyjny. Działa na pierwszą Inkantację po Ukryciu; przed następną użyj Ukrycia znowu. Poza walką rzuć test Ukrywania z karty postaci.*
 
 ## Poziom 2 – Potęga Manipulacji
 
@@ -51,7 +59,7 @@ Zawsze gdy wymuszasz ruch na postaci pod wpływem twojego Zaklęcia Umysłu, mo�
 
 Gdy postać Wyzwala się spod twojego Zaklęcia Umysłu, możesz w ramach reakcji inkantować na nią jedno ze Słów Rozkazu.
 
-*W Foundry: inkantuj Słowo Rozkazu przyciskiem R w sekcji Arkana. Tego, czy ktoś właśnie się wyzwolił, system nie sprawdza.*
+*W Foundry: gdy postać udanie wyzwoli się (Hart albo Zwinność przy Wyzwoleniu na liście reakcji) spod efektu twojego Zaklęcia Umysłu, czat pokazuje ci kartę z jej imieniem. Inkantuj wtedy Słowo Rozkazu przyciskiem R w sekcji Arkana: okno napisze, czy w tej turze ktoś wyzwolił się spod twojego zaklęcia. Wyzwolenie rozliczone bez tego przycisku system przeoczy.*
 
 ## Poziom 6 – Uścisk Umysłu
 

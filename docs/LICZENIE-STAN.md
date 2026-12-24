@@ -21,7 +21,6 @@ Księżyc w 2.2 i 2.5, Błyskawica w 2.1 i 2.5). Paraliż Bojowy z 2.5 czeka na 
 Pozycje, przy których rodzaj pracy nie jest pewny:
 
 - Władca Bestii/Żmijołap, poziom 10 – Pożarcie (`content/archetypy/wladca-bestii/zmijolap.md`): Kleszcze nie przerywają Oplątania; zapis zdarzenia (B) albo opis (C).
-- Archetyp Mag, poziom 10 – Nieugięta Wola (`content/archetypy/mag/_archetyp.md`): Zduszenie jako zdarzenie (B) albo nowy efekt (E).
 - Nagły Atak, Sowia Pułapka, Taniec Śmierci: warunek ze stanu celu (2.2) albo z zapisanych zdarzeń (2.4).
 - Duszenie u Kolczenia i Salamandrzyna: decyzja MG (C) albo nowy efekt.
 - Róża Cieni, Niewinność: ostrzeżenie z położenia (2.1) albo zakaz, który zostaje opisem.
@@ -29,7 +28,7 @@ Pozycje, przy których rodzaj pracy nie jest pewny:
 
 ## Etapy i partie
 
-- [ ] Etap 1.1: Inkantacje i zaklęcia (B)
+- [x] Etap 1.1: Inkantacje i zaklęcia (B)
 - [ ] Etap 1.2: akcje i reakcje, których system nie zapisuje (B)
 - [ ] Etap 1.3: kto powalił i kto unieruchomił (B)
 - [ ] Etap 1.4: Tatuaże Mazari i trucizny (B)
@@ -63,36 +62,35 @@ Nowe zdarzenia trafiają do pamięci walki (`module/rules/pamiec.mjs`, `module/w
 
 #### 1.1 Inkantacje i zaklęcia (B)
 
-Nowe zdarzenia: `inkantacja` (z rodzajem słowa albo Wezwania), `trafienieZakleciem@cel`, trwające Iluzje i Formuły. Atak Okazyjny za Inkantację to jedno zdarzenie dla kilku zdolności.
+Zdarzenia (`module/rules/zdarzenia-magii.mjs`, zapis i karty w `module/walka/zdarzenia-magii.mjs`): `inkantacja` z formą, rodzajem słowa, grupą, Wezwaniem i rodzajem zaklęcia, `inkantacjaObokPrzeciwnika`, `wyzwolenieFormuly`, `koniecFormuly`, `wyzwolenieSpodZaklecia`; do tego zapamiętane wartości w pamięci walki (ostatnie słowo i Wezwanie, cele Intencji, Alokacji i Projekcji, Gusła, Iluzje). Po Inkantacji obok uzbrojonego przeciwnika czat pokazuje kartę Ataku Okazyjnego z przyciskami albo z nazwą zdolności, która go wyklucza.
 
-- [ ] Czarownik/Dziki Mag, poziom 1 – Pierwsza Emocja (`content/archetypy/czarownik/dziki-mag.md`): zapisać wybraną Pierwszą Emocję na karcie (żeby pozycja w oknie Wyładowania zaznaczała się sama) i to samo zdarzenie Inkantacji przy Ataku Okazyjnym co u Czarownika.
-- [ ] Archetyp Czarownik, poziom 7 – Świadoma Inkantacja (`content/archetypy/czarownik/_archetyp.md`): zapisać Inkantację w pamięci walki i przy Ataku Okazyjnym na inkantującego (`atakiOkazyjne` w `module/rules/skrypty.mjs`) pokazać, że ta zdolność go wyklucza.
-- [ ] Archetyp Guślarz, poziom 7 – Świadoma Inkantacja (`content/archetypy/guslarz/_archetyp.md`): to samo zdarzenie Inkantacji i ta sama podpowiedź przy Ataku Okazyjnym co u Czarownika.
-- [ ] Archetyp Kapłan, poziom 7 – Świadoma Inkantacja (`content/archetypy/kaplan/_archetyp.md`): to samo zdarzenie Inkantacji i ta sama podpowiedź przy Ataku Okazyjnym co u Czarownika.
-- [ ] Archetyp Mag, poziom 7 – Świadoma Inkantacja (`content/archetypy/mag/_archetyp.md`): to samo zdarzenie Inkantacji i ta sama podpowiedź przy Ataku Okazyjnym co u Czarownika.
-- [ ] Mag/Róża Cieni, poziom 1 – Ukryta Inkantacja (Ukrycie ) (`content/archetypy/mag/roza-cieni.md`): przy Ataku Okazyjnym na Różę Cieni w Ukryciu pokazać z pamięci walki, że Inkantacja była ukryta.
-- [ ] Atut – Szkolenie Bojowe (`content/atuty/szkolenie-bojowe.md`): zdarzenie Inkantacji i Przygotowania z tej zdolności w pamięci walki, a przy Ataku Okazyjnym podpowiedź, że ich nie prowokują.
-- [ ] Atut – Szybkie Czarowanie (`content/atuty/szybkie-czarowanie.md`): zdarzenie Inkantacji w pamięci walki, żeby karta czatu mogła pokazać kolejność Inkantacji i ataku.
-- [ ] Guślarz/Lirnik, poziom 5 – Echo (`content/archetypy/guslarz/lirnik.md`): zapisać w pamięci walki ostatnie Wezwanie (nazwa i efekt) i na początku tury dać przycisk „Echo”, który nakłada je jeszcze raz.
-- [ ] Kapłan/Paladyn, poziom 7 – Święty Ferwor (`content/archetypy/kaplan/paladyn.md`): liczyć Wezwania w turze (nowy licznik `wezwaniaTura` w `LICZNIKI_ZDARZEN`) i zaznaczać „Święty Ferwor” przy dwóch.
-- [ ] Mag/Błękitne Czarodziejki, poziom 7 – Nowa Forma (`content/archetypy/mag/blekitne-czarodziejki.md`): zapisać drugą Projekcję w turze jako zdarzenie `przygotowanie`, żeby zadziałały zdolności „po Przygotowaniu”.
-- [ ] Mag/Błękitne Czarodziejki, poziom 8 – Siła Pływu (`content/archetypy/mag/blekitne-czarodziejki.md`): zapisać trafienie Projekcją (`trafienieZakleciem@cel`) i przy drugim w turze dać na karcie przycisk „Nałóż: Powalenie”.
-- [ ] Mag/Fioletowi Magowie, poziom 7 – Taktyka Magiczna (`content/archetypy/mag/fioletowi-magowie.md`): zapisać zdarzenie z tej zdolności jako `przygotowanie` w pamięci walki, żeby zadziałały zdolności „po Przygotowaniu”.
-- [ ] Mag/Granatowi Magowie, poziom 3 – Formuła Bryzara (Projekcja > Intencja > Alokacja (+) > Zamknięcie) (`content/archetypy/mag/granatowi-magowie.md`): zapisać obszar każdej Alokacji w trwającej formule i ostrzec, gdy druga pada na ten sam obszar.
-- [ ] Mag/Granatowi Magowie, poziom 6 – Powalenie (`content/archetypy/mag/granatowi-magowie.md`): zapisać w pamięci walki, kogo trafiła Intencja, żeby karta reakcji sama zaznaczyła trafione żetony.
-- [ ] Mag/Karmazynowi Magowie, poziom 6 – Zaciskające się więzy (`content/archetypy/mag/karmazynowi-magowie.md`): zapisać próbę wyzwolenia z Łańcucha jako zdarzenie i dać właścicielowi Łańcucha przycisk „Zadaj” z obrażeniami.
-- [ ] Mag/Karmazynowi Magowie, poziom 9 – Swoboda Działania (`content/archetypy/mag/karmazynowi-magowie.md`): liczyć Słowa Kontroli w turze i po pierwszym oddać Akcję sama.
-- [ ] Mag/Róża Cieni, poziom 5 – Ostatni Rozkaz (`content/archetypy/mag/roza-cieni.md`): zapisać zdarzenie „wyzwolił się” (zdjęcie Unieruchomienia lub Łańcucha) i zaznaczać warunek przy Słowie Rozkazu.
-- [ ] Mag/Szarzy Magowie, poziom 2 – Podtrzymanie Złudzeń (`content/archetypy/mag/szarzy-magowie.md`): prowadzić listę trwających Iluzji maga i na początku tury przypomnieć o Podtrzymaniu.
-- [ ] Mag/Szarzy Magowie, poziom 6 – Namacalne Iluzje (`content/archetypy/mag/szarzy-magowie.md`): zapisać trwającą Pustą Formułę w stanie formuły i sprawdzać ją przy Słowie Żywiołu.
-- [ ] Mag/Wolni Magowie, poziom 7 – Domknięcie (`content/archetypy/mag/wolni-magowie.md`): zapisać zdarzenie z tej zdolności jako `przygotowanie` w pamięci walki, żeby zadziałały zdolności „po Przygotowaniu”.
-- [ ] Mag/Wolni Magowie, poziom 9 – Błyskawiczne Inkantacje (`content/archetypy/mag/wolni-magowie.md`): liczyć Inkantacje w turze (`inkantacjaTura`) i sprawdzać limit dwóch.
-- [ ] Mag/Zieloni Magowie, poziom 7 – Spokój Lasu (`content/archetypy/mag/zieloni-magowie.md`): zapisać zdarzenie z tej zdolności jako `przygotowanie` w pamięci walki, żeby zadziałały zdolności „po Przygotowaniu”.
-- [ ] Archetyp Mag, poziom 8 – Ciągłość Inkantacji (`content/archetypy/mag/_archetyp.md`): liczyć Inkantacje w rundzie i zaznaczać „Ciągłość Inkantacji” przy drugiej.
-- [ ] Archetyp Mag, poziom 10 – Nieugięta Wola (`content/archetypy/mag/_archetyp.md`): wprowadzić Zduszenie jako pole w oknie obrażeń i odejmować poziom Woli bez testu (może też pasować do etapu 4).
-- [ ] Arkana – Formuła Bryzara (`content/arkana/formuly/formula-bryzara.md`): zapisać w formule obszar każdej Alokacji i ostrzec, gdy w turze druga Alokacja pada na ten sam obszar.
-- [ ] Arkana – Wodne Oko (`content/arkana/slowa-wizji/wodne-oko.md`): zapisać ostatnie słowo formuły i sprawdzić, czy Wolne Słowo pada zaraz po Spojrzeniu albo Wizji.
-- [ ] Wiara – Inwokacja Bojowa (`content/wiara/inwokacje/inwokacja-bojowa.md`): z trwającej Litanii w panelu Magia nakładać Wezwania tej Inwokacji tylko na rzucającego, bez wyboru celu.
+- [x] Czarownik/Dziki Mag, poziom 1 – Pierwsza Emocja (`content/archetypy/czarownik/dziki-mag.md`): zapisać wybraną Pierwszą Emocję na karcie (żeby pozycja w oknie Wyładowania zaznaczała się sama) i to samo zdarzenie Inkantacji przy Ataku Okazyjnym co u Czarownika.
+- [x] Archetyp Czarownik, poziom 7 – Świadoma Inkantacja (`content/archetypy/czarownik/_archetyp.md`): zapisać Inkantację w pamięci walki i przy Ataku Okazyjnym na inkantującego (`atakiOkazyjne` w `module/rules/skrypty.mjs`) pokazać, że ta zdolność go wyklucza.
+- [x] Archetyp Guślarz, poziom 7 – Świadoma Inkantacja (`content/archetypy/guslarz/_archetyp.md`): to samo zdarzenie Inkantacji i ta sama podpowiedź przy Ataku Okazyjnym co u Czarownika.
+- [x] Archetyp Kapłan, poziom 7 – Świadoma Inkantacja (`content/archetypy/kaplan/_archetyp.md`): to samo zdarzenie Inkantacji i ta sama podpowiedź przy Ataku Okazyjnym co u Czarownika.
+- [x] Archetyp Mag, poziom 7 – Świadoma Inkantacja (`content/archetypy/mag/_archetyp.md`): to samo zdarzenie Inkantacji i ta sama podpowiedź przy Ataku Okazyjnym co u Czarownika.
+- [x] Mag/Róża Cieni, poziom 1 – Ukryta Inkantacja (Ukrycie ) (`content/archetypy/mag/roza-cieni.md`): przy Ataku Okazyjnym na Różę Cieni w Ukryciu pokazać z pamięci walki, że Inkantacja była ukryta.
+- [x] Atut – Szkolenie Bojowe (`content/atuty/szkolenie-bojowe.md`): zdarzenie Inkantacji i Przygotowania z tej zdolności w pamięci walki, a przy Ataku Okazyjnym podpowiedź, że ich nie prowokują.
+- [x] Atut – Szybkie Czarowanie (`content/atuty/szybkie-czarowanie.md`): zdarzenie Inkantacji w pamięci walki, żeby karta czatu mogła pokazać kolejność Inkantacji i ataku.
+- [x] Guślarz/Lirnik, poziom 5 – Echo (`content/archetypy/guslarz/lirnik.md`): zapisać w pamięci walki ostatnie Wezwanie (nazwa i efekt) i na początku tury dać przycisk „Echo”, który nakłada je jeszcze raz.
+- [x] Kapłan/Paladyn, poziom 7 – Święty Ferwor (`content/archetypy/kaplan/paladyn.md`): liczyć Wezwania w turze (nowy licznik `wezwaniaTura` w `LICZNIKI_ZDARZEN`) i zaznaczać „Święty Ferwor” przy dwóch.
+- [x] Mag/Błękitne Czarodziejki, poziom 7 – Nowa Forma (`content/archetypy/mag/blekitne-czarodziejki.md`): zapisać drugą Projekcję w turze jako zdarzenie `przygotowanie`, żeby zadziałały zdolności „po Przygotowaniu”.
+- [x] Mag/Błękitne Czarodziejki, poziom 8 – Siła Pływu (`content/archetypy/mag/blekitne-czarodziejki.md`): zapisać trafienie Projekcją (`trafienieZakleciem@cel`) i przy drugim w turze dać na karcie przycisk „Nałóż: Powalenie”.
+- [x] Mag/Fioletowi Magowie, poziom 7 – Taktyka Magiczna (`content/archetypy/mag/fioletowi-magowie.md`): zapisać zdarzenie z tej zdolności jako `przygotowanie` w pamięci walki, żeby zadziałały zdolności „po Przygotowaniu”.
+- [x] Mag/Granatowi Magowie, poziom 3 – Formuła Bryzara (Projekcja > Intencja > Alokacja (+) > Zamknięcie) (`content/archetypy/mag/granatowi-magowie.md`): zapisać obszar każdej Alokacji w trwającej formule i ostrzec, gdy druga pada na ten sam obszar.
+- [x] Mag/Granatowi Magowie, poziom 6 – Powalenie (`content/archetypy/mag/granatowi-magowie.md`): zapisać w pamięci walki, kogo trafiła Intencja, żeby karta reakcji sama zaznaczyła trafione żetony.
+- [x] Mag/Karmazynowi Magowie, poziom 6 – Zaciskające się więzy (`content/archetypy/mag/karmazynowi-magowie.md`): zapisać próbę wyzwolenia z Łańcucha jako zdarzenie i dać właścicielowi Łańcucha przycisk „Zadaj” z obrażeniami.
+- [x] Mag/Karmazynowi Magowie, poziom 9 – Swoboda Działania (`content/archetypy/mag/karmazynowi-magowie.md`): liczyć Słowa Kontroli w turze i po pierwszym oddać Akcję sama.
+- [x] Mag/Róża Cieni, poziom 5 – Ostatni Rozkaz (`content/archetypy/mag/roza-cieni.md`): zapisać zdarzenie „wyzwolił się” (zdjęcie Unieruchomienia lub Łańcucha) i zaznaczać warunek przy Słowie Rozkazu.
+- [x] Mag/Szarzy Magowie, poziom 2 – Podtrzymanie Złudzeń (`content/archetypy/mag/szarzy-magowie.md`): prowadzić listę trwających Iluzji maga i na początku tury przypomnieć o Podtrzymaniu.
+- [x] Mag/Szarzy Magowie, poziom 6 – Namacalne Iluzje (`content/archetypy/mag/szarzy-magowie.md`): zapisać trwającą Pustą Formułę w stanie formuły i sprawdzać ją przy Słowie Żywiołu.
+- [x] Mag/Wolni Magowie, poziom 7 – Domknięcie (`content/archetypy/mag/wolni-magowie.md`): zapisać zdarzenie z tej zdolności jako `przygotowanie` w pamięci walki, żeby zadziałały zdolności „po Przygotowaniu”.
+- [x] Mag/Wolni Magowie, poziom 9 – Błyskawiczne Inkantacje (`content/archetypy/mag/wolni-magowie.md`): liczyć Inkantacje w turze (`inkantacjaTura`) i sprawdzać limit dwóch.
+- [x] Mag/Zieloni Magowie, poziom 7 – Spokój Lasu (`content/archetypy/mag/zieloni-magowie.md`): zapisać zdarzenie z tej zdolności jako `przygotowanie` w pamięci walki, żeby zadziałały zdolności „po Przygotowaniu”.
+- [x] Archetyp Mag, poziom 8 – Ciągłość Inkantacji (`content/archetypy/mag/_archetyp.md`): liczyć Inkantacje w rundzie i zaznaczać „Ciągłość Inkantacji” przy drugiej.
+- [x] Arkana – Formuła Bryzara (`content/arkana/formuly/formula-bryzara.md`): zapisać w formule obszar każdej Alokacji i ostrzec, gdy w turze druga Alokacja pada na ten sam obszar.
+- [x] Arkana – Wodne Oko (`content/arkana/slowa-wizji/wodne-oko.md`): zapisać ostatnie słowo formuły i sprawdzić, czy Wolne Słowo pada zaraz po Spojrzeniu albo Wizji.
+- [x] Wiara – Inwokacja Bojowa (`content/wiara/inwokacje/inwokacja-bojowa.md`): z trwającej Litanii w panelu Magia nakładać Wezwania tej Inwokacji tylko na rzucającego, bez wyboru celu.
 
 #### 1.2 Akcje i reakcje, których system nie zapisuje (B)
 
@@ -718,9 +716,9 @@ Arkana (3): Marionetka, Niechęć, Bliski. Dzika magia (4): Pociąg, Infamia, Wr
 
 Zasada projektu: system śledzi, nie blokuje gracza. Dzika magia (7): Hańba, Bezradność, Obojętność, Odrętwienie, Wątpliwości, Trema, Uziemienie. Okrzyk: Trafna Obelga. Wiara (2): Litania Przeklętych, Litania Altaru. Inne (4): Nogi Pumy, Trofeum z Jelenia, Sprawność Bojowa: Wyczekana Precyzja, Sprawność Bojowa: Wyczekane Ładowanie.
 
-### Brak danych w zasadach (14)
+### Brak danych w zasadach (15)
 
-Strona nie podaje liczby, rozmiaru albo Trudności. Broń: Lewa Łapka, Prawa Łapka. Wiara: Światłości Wiekuista, Rzucający Cień, Promienna Włócznio. Receptury: Oliwa z Uklejca (Trudny Teren), Srebrny Sen. Przedmioty: Zestaw Myśliwego, Zestaw Zielarza. Arkana: Ściana (Intencje Kinetyczne), Rozrost, Uchwyt, Nić. Kapelan: Leczące Dłonie (8).
+Strona nie podaje liczby, rozmiaru albo Trudności. Broń: Lewa Łapka, Prawa Łapka. Wiara: Światłości Wiekuista, Rzucający Cień, Promienna Włócznio. Receptury: Oliwa z Uklejca (Trudny Teren), Srebrny Sen. Przedmioty: Zestaw Myśliwego, Zestaw Zielarza. Arkana: Ściana (Intencje Kinetyczne), Rozrost, Uchwyt, Nić. Kapelan: Leczące Dłonie (8). Archetyp Mag: Nieugięta Wola (10) (zasady nie opisują Zduszenia; pytanie 134 w `docs/PYTANIA-DO-AUTORA.md`).
 
 ### Czeka na odpowiedź autora (8)
 
@@ -746,7 +744,7 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 
 | Partia | Pozycje | Zrobione |
 |---|---|---|
-| 1.1 Inkantacje i zaklęcia | 28 | 0 |
+| 1.1 Inkantacje i zaklęcia | 27 | 27 |
 | 1.2 Akcje i reakcje | 20 | 0 |
 | 1.3 Kto powalił i kto unieruchomił | 5 | 0 |
 | 1.4 Tatuaże Mazari i trucizny | 13 | 0 |
@@ -767,5 +765,5 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 4.4 Siła Unieruchomienia | 10 | 0 |
 | 4.5 Koncentracja | 3 | 0 |
 | 4.6 Inne efekty | 9 | 0 |
-| **Razem do zrobienia (A, B, D, E)** | **499** | **18** |
-| Zostaje opisem (C) | 294 | |
+| **Razem do zrobienia (A, B, D, E)** | **498** | **45** |
+| Zostaje opisem (C) | 295 | |

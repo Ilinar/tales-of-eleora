@@ -25,6 +25,14 @@ czasowy:
     stany:
       - stan: unieruchomienie
         silaUnieruchomienia: opis
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 5 – Echo: na początku tury karta z ostatnim Wezwaniem, gdy od poprzedniej tury padły dwa różne Gusła.
+  - skrypt: echo
+    odPoziomu: 5
+  # Poziom 8 – Wibrujące Echo: karta Echa ma 1 Wzmocnienie w polu „Ile razy”.
+  - skrypt: wibrujaceEcho
+    odPoziomu: 8
 ---
 ## Poziom 1 – Muzyka Liry
 
@@ -65,7 +73,7 @@ Ta inwokacja w swojej podstawowej wersji działa na polach sąsiadujących z ink
 
 Jeśli w poprzedniej turze wykonałeś dwa różne rodzaje Guseł, na początku swojej tury wywołujesz ostatnie Wezwanie.
 
-*W Foundry: na początku tury nałóż ostatnie Wezwanie jeszcze raz. Karta z poprzedniej tury drugi raz nie zadziała na postać, która już ma z niej efekt, więc pokaż Wezwanie na czacie ikoną „Pokaż na czacie” w sekcji Wiara w panelu Magia, zaznacz cele i kliknij „Nałóż” na nowej karcie. Możesz też poprosić MG, żeby rozliczył Wezwanie ręcznie. Czy padły dwa różne rodzaje Guseł, sprawdzasz sam.*
+*W Foundry: w walce system zapamiętuje twoje ostatnie udane Wezwanie i Gusła użyte z listy reakcji. Jeśli od początku twojej poprzedniej tury padły dwa różne Gusła, na początku twojej tury czat pokazuje kartę „Echo” z tym Wezwaniem: zaznacz cele i kliknij „Nałóż na zaznaczone”. Gusła rozliczone bez listy reakcji system przeoczy.*
 
 ## Poziom 6 – Celowy Fałsz
 
@@ -83,7 +91,7 @@ Gdy użyjesz akcji Tańca Śmierci na Unieruchomionych przeciwnikach, Wymuszony 
 
 Zawsze gdy twoje Echo zadziała, dodaj jedno wzmocnienie do wywołanego Wezwania.
 
-*W Foundry: przy Echu zwiększ o 1 pole „Ile razy” na nowej karcie Wezwania (opis przy Echu), zanim klikniesz „Nałóż”.*
+*W Foundry: karta Echa ma już 1 w polu „Ile razy”, więc Wezwanie ma to Wzmocnienie po kliknięciu „Nałóż”.*
 
 ## Poziom 9 – Niekończące się tany
 

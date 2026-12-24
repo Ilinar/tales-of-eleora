@@ -42,6 +42,14 @@ przedmioty:
   # Poziom 3 – Formuła Pętająca.
   - przedmioty: [Formuła Pętająca]
     odPoziomu: 3
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 6 – Zaciskające się więzy: Wyzwolenie spod twojego Łańcucha daje kartę z obrażeniami.
+  - skrypt: zaciskajaceWiezy
+    odPoziomu: 6
+  # Poziom 9 – Swoboda Działania: pierwsze Słowo Kontroli w turze za Akcję oddaje ją od razu.
+  - skrypt: swobodaDzialania
+    odPoziomu: 9
 ---
 Należący do prywatnej służby Casmira magowie ci specjalizują się w zaklęciach pętających.
 
@@ -87,7 +95,7 @@ Twoje Wolne Słowa Kontroli nie zmniejszają twojej Koncentracji.
 
 Każdy przeciwnik Unieruchomiony twoim Łańcuchem otrzymuje 1 punkt nieuniknionych obrażeń Ogłuszających za każdy poziom Unieruchomienia za każdym razem, gdy używa reakcji Wyzwolenia.
 
-*W Foundry: system tego nie liczy. Gdy przeciwnik spróbuje się wyzwolić z twojego Łańcucha, odejmij mu obrażenia sam (w systemie obrażenia Ogłuszające nazywają się Obuchowe).*
+*W Foundry: gdy przeciwnik spróbuje się wyzwolić (Hart albo Zwinność przy Wyzwoleniu na liście reakcji) i ma na sobie efekt twojego Łańcucha, czat pokazuje kartę z przyciskiem „Nałóż”, który zadaje mu tyle nieuniknionych obrażeń Obuchowych (tak system nazywa Ogłuszające), ile poziomów Unieruchomienia ma. Próbę rozliczoną bez tego przycisku system przeoczy.*
 
 ## Poziom 7 – Napięcie
 
@@ -105,7 +113,7 @@ Twoje inkantacje Na Kogoś są traktowane jako ataki z Zaskoczenia.
 
 Pierwsze Wolne Słowo Kontroli w turze możesz inkantować bez wykorzystywania akcji.
 
-*W Foundry: system tego nie liczy. Po pierwszym Słowie Kontroli w turze oddaj sobie Akcję na karcie (pole Akcje w zakładce Bitwa).*
+*W Foundry: w walce pierwsze Słowo Kontroli w turze inkantowane za Akcję oddaje ją od razu, a czat o tym pisze.*
 
 ## Poziom 10 – Arcypętanie
 

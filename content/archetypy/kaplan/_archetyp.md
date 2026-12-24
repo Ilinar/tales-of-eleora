@@ -43,6 +43,11 @@ przedmioty:
   # Poziom 1 – Ofiarowanie: archetyp daje Podstawową Inwokację od pierwszego poziomu.
   - przedmioty: [Podstawowa Inwokacja]
     odPoziomu: 1
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 7 – Świadoma Inkantacja: karta Ataku Okazyjnego po Inkantacji pisze, że ta zdolność go wyklucza.
+  - skrypt: swiadomaInkantacja
+    odPoziomu: 7
 ---
 Wykupując ten Archetyp możesz uczyć się Litanii i otrzymujesz dostęp do Świętej Magii – twoją umiejętnością magiczną są Obrządki.
 
@@ -95,7 +100,7 @@ Podnieś poziom umiejętności Perswazja o jeden Poziom.
 
 Gdy wykonujesz akcję Inkantacji, nie prowokujesz Ataku Okazyjnego.
 
-*W Foundry: system nie sprawdza Ataków Okazyjnych przy Inkantacji. Pilnuje tego MG: przeciwnik nie wykonuje wtedy na tobie Ataku Okazyjnego.*
+*W Foundry: w walce, gdy inkantujesz obok uzbrojonego przeciwnika, czat pokazuje kartę z jego imieniem i z tym, że ta zdolność wyklucza Atak Okazyjny, więc na karcie nie ma przycisku ataku. Bez żetonów na mapie karty nie ma: przypomnij wtedy o zdolności MG.*
 
 ## Poziom 8 – Potężna Inwokacja
 

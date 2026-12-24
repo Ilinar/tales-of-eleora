@@ -23,6 +23,8 @@ import { normalizuj } from "../rules/arkana.mjs";
 import { archetypyPostaci } from "../postac/rozwoj.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
+import { zapiszInkantacje } from "./zdarzenia-magii.mjs";
+import { wzmocnieniaZInwokacji } from "../rules/zdarzenia-magii.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -59,11 +61,12 @@ function krokiLitanii(aktor) {
  * @param {"nowe"|"inwokacja"|null} o.zerwij  powód Zerwania trwającego zaklęcia po rzucie
  * @param {boolean} [o.koncentracja=true]  czy Inkantacja odejmuje Koncentrację (bez trwającej Litanii Doksologia nie)
  * @param {object} [o.kontekst]  inkantowane zaklęcie dla efektów zawężonych (walka/magia.mjs → efektyDlaZaklecia)
+ * @param {string} [o.litaniaBezOkazji]  trwająca Inwokacja, której Wezwania nie prowokują Ataku Okazyjnego
  * @returns {Promise<{wynik: object, zdany: boolean, sukcesy: number, trudnosc: number, darmowe: number}|null>}  null: okno
  *   zamknięto albo Inkantacja się nie udała (Świętokradztwo już rozliczone); `darmowe`: darmowe Wzmocnienia z okna
  */
 async function inkantacjaWiary(aktor, { item, tytul, podtytul, trudnosc, uwagi = [], zerwij = null, koncentracja = true, szybki = false, koszt = "akcja",
-  kontekst = { forma: "wiara" } }) {
+  kontekst = { forma: "wiara" }, litaniaBezOkazji = "" }) {
   const m = aktor.system.magia;
   const gesty = !!m.gestyGotowe;
   const opcje = { zachowaj: false, darmowe: 0 };
@@ -88,6 +91,11 @@ async function inkantacjaWiary(aktor, { item, tytul, podtytul, trudnosc, uwagi =
   if (gesty) zmiany["system.magia.gestyGotowe"] = false;
   else if (!opcje.zachowaj && koncentracja) zmiany["system.magia.koncentracjaMod"] = s.magia.koncentracjaMod - MAGIA.spadekZaInkantacje;
   await aktor.update(zmiany);
+  // Pamięć walki (walka/zdarzenia-magii.mjs): Inkantacja, Wezwanie (Święty Ferwor), ostatnie udane Wezwanie (Echo)
+  // i karta Ataku Okazyjnego. Rodzaj to pierwsza grupa kontekstu: rodzaj modlitwy, „doksologia” albo „wywolanie”.
+  const rodzaj = kontekst.grupy?.[0] ?? "";
+  await zapiszInkantacje(aktor, { forma: "wiara", rodzaj, rodzajZaklecia: kontekst.rodzajZaklecia ?? "", koszt, litaniaBezOkazji,
+    ostatnie: zdany && item && czyWezwanie(rodzaj) ? { wezwanie: { przedmiot: item.id, nazwa: item.name } } : null });
   // Świętokradztwo: każda nieudana Inkantacja Wiary zrywa zaklęcie, a rzucający dostaje Zmęczenie (przycisk w czacie).
   if (!zdany) {
     await zerwijZaklecie(aktor, "swietokradztwo", { forma: "wiara" });
@@ -127,8 +135,12 @@ export async function inkantujModlitwe(aktor, item, { szybki = false, koszt = "a
   const kontekst = { forma: "wiara", nazwa: item.name, rodzajZaklecia: z.rodzajZaklecia ?? "",
     grupy: [z.rodzajModlitwy, czyWezwanie(z.rodzajModlitwy) ? "wezwanie" : ""].filter(Boolean) };
   const poziom = poziomDlaPostaci(aktor, z.poziom, kontekst);
+  // Inwokacja trwającej Litanii, która zmienia jej Wezwania (Inwokacja Bojowa: pola wezwaniaNaSiebie,
+  // wezwaniaBezOkazji, wzmacniaWezwania).
+  const inw = trwa && !inwokacja && !inne && czyWezwanie(z.rodzajModlitwy) ? aktor.items.get(ink.zrodlo) : null;
+  const zInwokacji = inw?.type === "modlitwa" ? inw : null;
   const r = await inkantacjaWiary(aktor, {
-    item, tytul: item.name, szybki, koszt, uwagi, kontekst,
+    item, tytul: item.name, szybki, koszt, uwagi, kontekst, litaniaBezOkazji: zInwokacji?.system.wezwaniaBezOkazji ? zInwokacji.name : "",
     podtytul: [rodzaj, poziom.napis].filter(Boolean).join(" · "),
     trudnosc: trudnoscModlitwy({ ...z, poziom: poziom.poziom }),
     zerwij: inne ? "nowe" : ocena.zrywa ? "inwokacja" : null
@@ -136,7 +148,8 @@ export async function inkantujModlitwe(aktor, item, { szybki = false, koszt = "a
   if (!r) return null;
 
   // Wzmocnienia z sukcesów (według poziomu dla tej postaci) i darmowe z atutów i zdolności.
-  const wzmocnienia = wzmocnieniaWiary(r.sukcesy, poziom.poziom) + r.darmowe;
+  const zLitanii = wzmocnieniaZInwokacji(zInwokacji ? aktor.system.magia.inkantacja : null, !!zInwokacji?.system.wzmacniaWezwania);
+  const wzmocnienia = wzmocnieniaWiary(r.sukcesy, poziom.poziom) + r.darmowe + zLitanii;
   const krok = { przedmiot: item.id, nazwa: item.name, rodzaj: z.rodzajModlitwy, miejsce: 0, wzmocnienia, sukcesy: r.sukcesy,
     trudnosc: r.trudnosc, udany: true, wiadomosc: r.wynik.message?.id ?? "" };
   // Inwokacja zaczyna nową Litanię; Wezwanie dopisuje się do trwającej (bez niej zaczyna Litanię bez Inwokacji).
@@ -150,8 +163,15 @@ export async function inkantujModlitwe(aktor, item, { szybki = false, koszt = "a
 
   const naglowek = inwokacja ? F("EL.Wiara.kartaInwokacji", { nazwa: aktor.name, inwokacja: item.name })
     : F("EL.Wiara.kartaWezwania", { nazwa: aktor.name, wezwanie: item.name });
-  const nakladanie = daneNakladania(aktor, item, { razy: wzmocnienia });
-  await kartaWiary(aktor, `${naglowek} ${F("EL.Wiara.wzmocnienia", { ile: wzmocnienia })}`,
+  let nakladanie = daneNakladania(aktor, item, { razy: wzmocnienia });
+  // Wezwanie w Litanii Inwokacji, która działa tylko na rzucającego: „Nałóż” tylko na niego, bez wyboru celu.
+  const naSiebie = !!zInwokacji?.system.wezwaniaNaSiebie;
+  if (nakladanie && naSiebie) nakladanie = { ...nakladanie, cele: [{ aktor: aktor.uuid, nazwa: aktor.name }], tylkoCele: true };
+  const dopiski = [
+    zLitanii ? F("EL.ZdarzeniaMagii.inwokacjaWzmacnia", { ile: zLitanii, inwokacja: zInwokacji.name }) : "",
+    naSiebie ? F("EL.ZdarzeniaMagii.inwokacjaNaSiebie", { inwokacja: zInwokacji.name }) : ""
+  ].filter(Boolean).join(" ");
+  await kartaWiary(aktor, [naglowek, F("EL.Wiara.wzmocnienia", { ile: wzmocnienia }), dopiski].filter(Boolean).join(" "),
     [nakladanie], { bezEfektuOpis: !inwokacja, obszar: obszarNaKarte(aktor, item, wzmocnienia, nakladanie) });
   return r.wynik;
 }

@@ -4,10 +4,12 @@ nazwa: Dziki Mag
 archetyp: Czarownik
 # Efekty poziomów: działają od osiągniętego poziomu (odPoziomu).
 efekty:
-  # Poziom 1 – Pierwsza Emocja: +2 kości do Wyładowania wybranej emocji (pozycja do zaznaczenia w oknie Wyładowania).
+  # Poziom 1 – Pierwsza Emocja: +2 kości do Wyładowania wybranej emocji (pozycja w oknie Wyładowania zaznacza się sama
+  # przy Emanacji emocji wybranej w sekcji Dzika Magia).
   - pula: magia
     wartosc: 2
     zawsze: false
+    gdy: pierwszaEmocja
     forma: emocje
     grupa: wyladowanie
     odPoziomu: 1
@@ -25,12 +27,17 @@ efekty:
     forma: emocje
     grupa: wyladowanie
     odPoziomu: 10
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 1 – Pierwsza Emocja: wybór emocji w sekcji Dzika Magia; Skupienie i Wyładowanie tej emocji nie prowokują Ataku Okazyjnego.
+  - skrypt: pierwszaEmocja
+    odPoziomu: 1
 ---
 ## Poziom 1 – Pierwsza Emocja
 
 Każdy Dziki Mag pierwszy raz wyzwala Moc przy pomocy jednej z Emocji. To właśnie na niej buduje dalej zrozumienie swojej mocy. Wybierz jedną z Emocji – otrzymujesz premię 2 kostek do testów Wyładowania Mocy. Skupienia i Wyładowania tej Emocji przychodzą ci naturalnie – nie prowokują Ataków Okazyjnych.
 
-*W Foundry: wybraną emocję zapisz w opisie zdolności. W oknie Wyładowania jest pozycja „Pierwsza Emocja” (+2 kości): zaznacz ją, gdy wyładowujesz Emanację tej emocji. System nie liczy Ataków Okazyjnych za Inkantację, więc przypomnij o tej zdolności MG.*
+*W Foundry: wybierz emocję w polu „Pierwsza Emocja” w sekcji Dzika Magia panelu Magia. Okno Wyładowania Emanacji tej emocji (także złożonej, w której ta emocja jest składnikiem) ma już zaznaczoną pozycję „Pierwsza Emocja” (+2 kości); przy innej Emanacji zaznacz ją sam, jeśli MG uzna premię za ogólną. Gdy w walce skupiasz albo wyładowujesz tę emocję obok uzbrojonego przeciwnika, karta w czacie pisze, że ta zdolność wyklucza Atak Okazyjny.*
 
 ## Poziom 2 – Przeładowanie Mocą
 

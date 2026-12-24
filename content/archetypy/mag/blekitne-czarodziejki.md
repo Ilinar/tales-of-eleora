@@ -29,6 +29,12 @@ skrypty:
   # Poziom 9 – Uchwyt Wody: karta z Unieruchomieniem dla przeciwnika, który zaczyna turę w obszarze twojego zaklęcia.
   - skrypt: uchwytWody
     odPoziomu: 9
+  # Poziom 7 – Nowa Forma: druga Projekcja w turze to Przygotowanie (wpis w czacie).
+  - skrypt: nowaForma
+    odPoziomu: 7
+  # Poziom 8 – Siła Pływu: cel trafiony drugą Projekcją w turze dostaje kartę z „Nałóż: Powalenie”.
+  - skrypt: silaPlywu
+    odPoziomu: 8
 ---
 ## Poziom 1 – Kształt Wody
 
@@ -76,13 +82,13 @@ Jeśli inkantujesz słowo Projekcji, dodaj 1 kostkę do testu Inkantacji za każ
 
 Jeśli w jednej turze inkantujesz 2 Słowa Projekcji, jesteś traktowana tak, jakbyś wykonała akcję Przygotowania.
 
-*W Foundry: system tego nie liczy. Zdolności „po Przygotowaniu” stosuj wtedy tak, jakbyś je wykonała.*
+*W Foundry: w walce po drugim Słowie Projekcji w tej samej turze system zapisuje Przygotowanie i pisze o tym w czacie, więc zdolności „po Przygotowaniu” zaznaczą się same.*
 
 ## Poziom 8 – Siła Pływu
 
 Przeciwnicy trafieni dwoma projekcjami w jednej turze zostają Powaleni.
 
-*W Foundry: system nie liczy trafień zaklęciem. Przeciwnikowi trafionemu drugą Projekcją w tej turze nałóż stan Powalenie na jego karcie albo w HUD żetonu.*
+*W Foundry: w walce system liczy, kogo trafiły twoje Projekcje w tej turze: trafieni to postacie wskazane klawiszem T, gdy czat pokazuje kartę efektów formuły. Przy drugim trafieniu tej samej postaci czat pokazuje kartę z przyciskiem „Nałóż” stanu Powalenie. Gdy wskazałeś inne cele, nałóż Powalenie sam w HUD żetonu.*
 
 ## Poziom 9 – Uchwyt Wody
 

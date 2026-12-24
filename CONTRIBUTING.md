@@ -197,6 +197,8 @@ Pola słowa:
 - `spor: obrona`: test sporny przeciw Obronie celu (Na Kogoś);
 - `odchylenie: tak`: przy porażce zaklęcie zbacza o 1 m za każdy brakujący sukces (Na Kogoś, Na Miejsce);
 - `pozaFormula: tak`: słowo działa samo, bez formuły (Słowa Rozkazu);
+- `poSlowach`: lista nazw słów, po których to słowo może paść, np. `[Spojrzenie, Wizja]` (Wodne Oko). W walce okno
+  Inkantacji ostrzega, gdy w tej turze tuż przed nim padło inne słowo;
 - `wymagania`: tekst, np. `Typ – Granatowy Mag`;
 - `czasowy`: efekt słowa nakładany przyciskiem „Nałóż” (opis w części „Efekt nakładany na cel”). Część z `rosnie: true`
   rośnie za każde Wzmocnienie. Gdy słowo nie ma efektu, który system umie nałożyć, pomiń to pole i opisz działanie
@@ -265,6 +267,10 @@ Pola modlitwy:
 - `czasowy`: efekt Wezwania nakładany przyciskiem „Nałóż”. Wezwanie działa jedną rundę, więc wpisz `tury: 1`
   i `koniec: nastepnaTuraUzywajacego`. Część z `rosnie: true` rośnie za każde Wzmocnienie. Inwokacja zwykle nie ma
   efektu: pomiń wtedy to pole.
+- Tylko Inwokacja, która zmienia Wezwania w swojej Litanii (wzór: `wiara/inwokacje/inwokacja-bojowa.md`):
+  `wezwaniaNaSiebie: tak` (karta Wezwania ma „Nałóż” tylko na rzucającego), `wezwaniaBezOkazji: tak` (Wezwanie
+  obok przeciwnika nie prowokuje Ataku Okazyjnego), `wzmacniaWezwania: tak` (każde Wzmocnienie Inwokacji daje
+  Wezwaniom darmowe Wzmocnienie w polu „Ile razy”).
 
 Pola Litanii:
 - `poziom`: Poziom ze strony;
@@ -406,8 +412,9 @@ Listy według chwili (każda opcjonalna, co najmniej jedna):
 - `poczatekTuryEfektu`: początek tury postaci, która ma efekt tego źródła, także poza obszarem (Oliwa z Cykuty:
   „do momentu ugaszenia na początku każdej tury”); karta przychodzi, dopóki postać ma któryś stan z tego efektu.
 
-Pozycja listy to jeden skutek:
-- `efekt: true`: efekt z pola `czasowy` (przycisk „Nałóż”);
+Pozycja listy to jeden skutek (dwa skutki w jednej pozycji zatrzymują budowę z błędem; każdy zapisz od nowego „- ”):
+- `efekt: true`: efekt z pola `czasowy` (przycisk „Nałóż”); receptura bez pola `czasowy` i bez `zatrucie` nie może
+  go mieć;
 - `stan` (+ `poziom`, `tury`): stan jako osobny efekt; przy `unieruchomienie` pole `opis` podaje Siłę (`opis: Siła 5`);
 - `obrazenia` + `typ` (`fizyczne`, `obuchowe`, `podpalenie`, `krwawienie`, `zatrucie`) (+ `nieuniknione: true`);
 - `test` (atrybut albo umiejętność, np. `wola`) + `trudnosc` (+ `opis`): przycisk testu dla właściciela postaci;
@@ -415,6 +422,9 @@ Pozycja listy to jeden skutek:
 - sam `opis`: przypomnienie bez przycisku.
 
 `raz: true`: skutki `wejscie` i `ruch` każda postać dostaje tylko raz (Żar).
+
+Petarda i Mina nie dają kart przy ruchu (`wejscie`, `ruch`, `wyjscie`): Petardę rozlicza karta wybuchu, a Minę
+przycisk „Wybuch”, gdy żeton wejdzie na jej pole.
 
 ```yaml
 skutkiObszaru:
@@ -938,6 +948,26 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `wysokieStezenie` | żeton, który wyszedł z obszaru Pyłu postaci, dostaje na początku swojej tury kartę z „Nałóż” efektu tego Pyłu | `archetypy/alchemik/cien.md` |
 | `topienie` | przeciwnik, który w walce kończy turę w obszarze zaklęcia postaci, dostaje kartę z „Nałóż” 2 obrażeń Obuchowych i uwagą o Żywiole Wody | `archetypy/mag/blekitne-czarodziejki.md` |
 | `uchwytWody` | przeciwnik, który w walce zaczyna turę w obszarze zaklęcia postaci, dostaje kartę z „Nałóż” Unieruchomienia i uwagą o Słowie Woda | `archetypy/mag/blekitne-czarodziejki.md` |
+| `swiadomaInkantacja` | po Inkantacji w walce obok uzbrojonego przeciwnika karta w czacie pisze, że ta zdolność wyklucza Atak Okazyjny (bez niej karta ma przycisk „Atak Okazyjny” dla każdego takiego przeciwnika) | `archetypy/mag/_archetyp.md` |
+| `szkolenieBojowe` | to samo co `swiadomaInkantacja`, a od 7 poziomu Maga druga Inkantacja w turze obok przeciwnika to Przygotowanie (wpis w czacie) | `atuty/szkolenie-bojowe.md` |
+| `szybkieCzarowanie` | karta Ataku Okazyjnego po Inkantacji pisze, że Inkantację rozpatruje się przed atakiem | `atuty/szybkie-czarowanie.md` |
+| `ukrytaInkantacja` | po akcji „Ukrycie” w tej turze pierwsza Inkantacja nie prowokuje Ataku Okazyjnego | `archetypy/mag/roza-cieni.md` |
+| `pierwszaEmocja` | pole „Pierwsza Emocja” w sekcji Dzika Magia; Skupienie i Wyładowanie tej emocji nie prowokują Ataku Okazyjnego (premię w oknie daje efekt z `gdy: pierwszaEmocja`) | `archetypy/czarownik/dziki-mag.md` |
+| `nowaForma` | druga Projekcja w turze to Przygotowanie (wpis w czacie) | `archetypy/mag/blekitne-czarodziejki.md` |
+| `taktykaMagiczna` | drugie wyzwolenie zaklęcia w turze (karta efektów formuły albo słowo poza formułą) to Przygotowanie | `archetypy/mag/fioletowi-magowie.md` |
+| `spokojLasu` | druga Inkantacja zaklęcia Wzrostu (`rodzajZaklecia: wzrostu`) w turze to Przygotowanie | `archetypy/mag/zieloni-magowie.md` |
+| `domkniecie` | koniec albo Zerwanie formuły Arkanów to Przygotowanie | `archetypy/mag/wolni-magowie.md` |
+| `echo` | na początku tury karta z ostatnim udanym Wezwaniem i „Nałóż”, gdy od początku poprzedniej tury postać użyła z listy reakcji dwóch różnych Guseł | `archetypy/guslarz/lirnik.md` |
+| `wibrujaceEcho` | karta Echa ma 1 w polu „Ile razy” | `archetypy/guslarz/lirnik.md` |
+| `swietyFerwor` | po drugim Wezwaniu w turze karta w czacie z przyciskiem „Atak Okazyjny” | `archetypy/kaplan/paladyn.md` |
+| `silaPlywu` | postać wskazana przy karcie efektów z drugą Projekcją w tej turze dostaje kartę z „Nałóż” Powalenia | `archetypy/mag/blekitne-czarodziejki.md` |
+| `powalenieIntencji` | reakcja z tym skryptem wskazuje cele ostatniej Intencji w tej turze (gdy nikt nie jest wskazany) i ostrzega przy Intencji innej niż Odrzucenie, Przyciągnięcie, Przeniesienie | `archetypy/mag/granatowi-magowie.md` |
+| `zaciskajaceWiezy` | Wyzwolenie z listy reakcji spod efektu Łańcucha postaci daje kartę z „Nałóż” nieuniknionych obrażeń Obuchowych (tyle, ile poziomów Unieruchomienia) | `archetypy/mag/karmazynowi-magowie.md` |
+| `ostatniRozkaz` | udane Wyzwolenie spod efektu Zaklęcia Umysłu postaci daje jej kartę w czacie, a okno Słowa Rozkazu za Reakcję pisze, czy tak było w tej turze | `archetypy/mag/roza-cieni.md` |
+| `swobodaDzialania` | pierwsze Słowo Kontroli w turze inkantowane za Akcję oddaje ją (wpis w czacie) | `archetypy/mag/karmazynowi-magowie.md` |
+| `podtrzymanieZludzen` | słowa z kart efektów Pustej Formuły to Iluzje postaci; na początku tury czat je wypisuje, a bez Słowa Podtrzymanie w tej turze system o nich zapomina | `archetypy/mag/szarzy-magowie.md` |
+| `namacalneIluzje` | okno Słowa Żywiołu za Reakcję pisze, czy trwa Pusta Formuła | `archetypy/mag/szarzy-magowie.md` |
+| `blyskawiczneInkantacje` | okno Inkantacji za Reakcję pisze, ile Inkantacji było w tej turze (wystarczą dwie) | `archetypy/mag/wolni-magowie.md` |
 | `kleszcze` | gdy postać i jej towarzysz trafią w tej turze tego samego przeciwnika, czat pisze o darmowej reakcji Skoku | `archetypy/wladca-bestii/pan-kotow.md` |
 | `przyneta` | gdy postać trafi w tej turze przeciwnika, okno ataku jej towarzysza ma zaznaczoną pozycję „Flanka” | `archetypy/wladca-bestii/sokolnik.md` |
 
@@ -1000,7 +1030,10 @@ i jego cel, a pod spodem (wcięte dwiema spacjami więcej) dodatkowe pola.
   rundzie), `zaslonaPoAtaku` (w ostatniej turze postaci była Zasłona po Ataku; działa do jej następnej tury),
   `brudneSztuczkiWRundzie` (Brudne Sztuczki z listy reakcji w tej rundzie), `czwartyOkrzyk` (to czwarty Okrzyk w turze),
   `poNokaucie` (tylko przy `ulga`: przeciwnik stracił przytomność od ataku postaci, a od tej chwili nie było jeszcze tego
-  działania; bez nokautu ulgi nie ma, a po nim działanie pyta o koszt z ulgą zaznaczoną, bo zasada daje ją raz na walkę).
+  działania; bez nokautu ulgi nie ma, a po nim działanie pyta o koszt z ulgą zaznaczoną, bo zasada daje ją raz na walkę),
+  `drugaInkantacjaWRundzie` (w tej rundzie była już jedna Inkantacja; Ciągłość Inkantacji).
+  Warunek z inkantowanego zaklęcia (tylko przy `inkantacja`, `pula: magia` i `trudnosc: magia`): `pierwszaEmocja`
+  (zaklęcie emocji wybranej w polu „Pierwsza Emocja” w sekcji Dzika Magia; Dziki Mag).
   Warunki z położenia żetonów na mapie (działają, gdy żetony stoją na bieżącej scenie, i tylko przy efektach okna rzutu: `pula`,
   `bron`, `stan`, `obrazenia`, `celowanie`): wobec pierwszego celu ataku `flanka` (atak wręcz z Pełnej Flanki albo
   Półflanki), `pelnaFlanka`, `celObok`, `celNieObok`, `celNieObokNaPoczatku` (cel nie stał obok na początku tury

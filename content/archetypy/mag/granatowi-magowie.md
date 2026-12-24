@@ -32,6 +32,11 @@ przedmioty:
   # Poziom 5 – Chwyt: Słowo Intencji z kompendium Arkana.
   - przedmioty: [Chwyt]
     odPoziomu: 5
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 6 – Powalenie: reakcja wskazuje cele ostatniej Intencji i ostrzega przy innej Intencji niż Odrzucenie, Przyciągnięcie albo Przeniesienie.
+  - skrypt: powalenieIntencji
+    odPoziomu: 6
 ---
 Bractwo Magów założone przez Arcymaga Bryzara ma swoją siedzibę w Beregu. Granatowi specjalizują się w kilkukrotnych alokacjach czarów.
 
@@ -63,7 +68,7 @@ Formułę kończy słowo Zamknięcia bądź Zerwanie zaklęcia.
 
 > **Projekcja > Intencja > Alokacja (+) > Zamknięcie**
 
-*W Foundry: postać dostaje Formułę Bryzara z kompendium „Arkana”, gdy osiągnie ten poziom. Tego, czy dwie Alokacje padają na ten sam obszar, system nie sprawdza.*
+*W Foundry: postać dostaje Formułę Bryzara z kompendium „Arkana”, gdy osiągnie ten poziom. W walce system zapamiętuje postacie wskazane klawiszem T przy każdej Alokacji. Gdy kolejna Alokacja tej formuły w tej samej turze trafia którąś z nich, okno Inkantacji ostrzega: zaklęcie działa na nią tylko raz, więc nie nakładaj efektu drugi raz. Obszaru bez postaci system nie porównuje.*
 
 ## Poziom 4 – Pchnięcie
 
@@ -93,7 +98,7 @@ Postać, która wyrwie się z Unieruchomienia, przestaje podlegać efektowi zakl
 > **Powalenie** (Reakcja)
 > Tej reakcji możesz użyć tylko po Inkantacji jednej z następujących Intencji: Odrzucenie, Przyciągnięcie lub Przeniesienie. Gdy użyjesz tej reakcji, każdy trafiony zaklęciem zostanie również powalony.
 
-*W Foundry: „Powalenie” jest na liście reakcji: zużywa Reakcję i pisze w czacie. Zaznacz żetony trafionych i kliknij na tej karcie „Nałóż”, żeby położyć im stan Powalenie. Tego, którą Intencję inkantowałeś, system nie sprawdza.*
+*W Foundry: „Powalenie” jest na liście reakcji: zużywa Reakcję i pisze w czacie. Gdy nikogo nie wskazujesz, system wskazuje sam postacie, które były wskazane przy twojej ostatniej Intencji w tej turze, i ostrzega, jeśli to nie było Odrzucenie, Przyciągnięcie ani Przeniesienie. Kliknij na karcie „Nałóż”, żeby położyć im stan Powalenie.*
 
 ## Poziom 7 – Odrzucenie
 

@@ -10,6 +10,14 @@
     </div>
     {{/each}}
   </div>
+  {{#if emocje.pierwszaEmocja}}
+  <label class="pierwsza-emocja" data-tooltip="EL.ZdarzeniaMagii.pierwszaEmocjaOpis">{{localize "EL.ZdarzeniaMagii.pierwszaEmocja"}}
+    <select name="system.magia.pierwszaEmocja">
+      <option value="">{{localize "EL.ZdarzeniaMagii.pierwszaEmocjaBrak"}}</option>
+      {{#each emocje.pierwszaEmocja}}<option value="{{klucz}}" {{#if wybrane}}selected{{/if}}>{{localize etykieta}}</option>{{/each}}
+    </select>
+  </label>
+  {{/if}}
   <div class="przyciski-emocji">
     <span class="akcja-reakcja"><button type="button" class="wyladowanie" data-action="wyladowanie" data-koszt="akcja" data-tooltip="{{#if emocje.pasujace}}EL.Emocje.wyladowanieOpis{{else}}EL.Emocje.wyladowanieBezEmanacji{{/if}}" {{#unless emocje.skupiona}}disabled{{/unless}}><span class="koszt koszt-akcja">A</span> {{localize "EL.Emocje.wyladowanie"}}</button><button type="button" class="rzut" data-action="wyladowanie" data-koszt="reakcja" data-tooltip="EL.Emocje.wyladowanieReakcja" aria-label="{{localize 'EL.Emocje.wyladowanieReakcja'}}" {{#unless emocje.skupiona}}disabled{{/unless}}><span class="koszt koszt-reakcja">R</span></button></span>
     {{#if emocje.rozladowanie}}

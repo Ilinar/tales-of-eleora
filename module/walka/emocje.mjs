@@ -14,6 +14,7 @@
 import { MAGIA, FORMY_MAGII, EMOCJE, EMOCJE_PODSTAWOWE, ZDOLNOSCI_EMOCJI, ZDOLNOSCI_BARDA, SYSTEM_ID } from "../config.mjs";
 import { przeprowadzTest } from "./testy.mjs";
 import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji, obszarNaKarte } from "./magia.mjs";
+import { zapiszInkantacje } from "./zdarzenia-magii.mjs";
 import { darmoweZWierszy, zachowujeKoncentracje } from "../rules/magia-zdolnosci.mjs";
 import { poInkantacji } from "../rules/magia.mjs";
 import {
@@ -59,15 +60,17 @@ const daneEmanacji = i => ({
 
 /**
  * Koszt Inkantacji Dzikiej Magii po rzucie: Zerwanie innego zaklęcia (gdy trwało), −1 Akcji albo Reakcji i −1
- * Koncentracji (poza Magicznymi Gestami i „Zachowaj Koncentrację”).
+ * Koncentracji (poza Magicznymi Gestami i „Zachowaj Koncentrację”). Potem zapis Inkantacji w pamięci walki i karta
+ * Ataku Okazyjnego (walka/zdarzenia-magii.mjs); `opis`: rodzaj Inkantacji i grupy zaklęcia.
  */
-async function zaplac(aktor, { koszt, zachowaj = false, gesty = false, inne = "" }) {
+async function zaplac(aktor, { koszt, zachowaj = false, gesty = false, inne = "", opis = {} }) {
   if (inne) await zerwijZaklecie(aktor, "nowe");
   const s = aktor.system;
   const zmiany = { ...kosztInkantacji(s, koszt) };
   if (gesty) zmiany["system.magia.gestyGotowe"] = false;
   else if (!zachowaj) zmiany["system.magia.koncentracjaMod"] = s.magia.koncentracjaMod - MAGIA.spadekZaInkantacje;
   await aktor.update(zmiany);
+  await zapiszInkantacje(aktor, { forma: "emocje", koszt, ...opis });
 }
 
 /**
@@ -113,7 +116,7 @@ export async function skupienieMocy(aktor, emocja, { szybki = false, koszt = "ak
     przedRzutem: wybor => { opcje.zachowaj = zachowujeKoncentracje(wybor.wiersze); }
   });
   if (!wynik) return null;
-  await zaplac(aktor, { koszt, zachowaj: opcje.zachowaj, gesty, inne });
+  await zaplac(aktor, { koszt, zachowaj: opcje.zachowaj, gesty, inne, opis: { rodzaj: "skupienie", grupy: ["skupienie", emocja] } });
   const r = skupienie(aktor.system.magia.emocje, emocja, wynik.ocena.sukcesy);
   const krok = { nazwa: L("EL.Emocje.skupienie"), rodzaj: "skupienie", emocja, sukcesy: r.dodane, udany: r.dodane > 0,
     wiadomosc: wynik.message?.id ?? "" };
@@ -167,7 +170,7 @@ export async function inkantujPiesn(aktor, item, { szybki = false, koszt = "akcj
     dodatki: { img: item.img, opis: opis.join("") }
   });
   if (!wynik) return null;
-  await zaplac(aktor, { koszt, zachowaj: opcje.zachowaj, gesty, inne });
+  await zaplac(aktor, { koszt, zachowaj: opcje.zachowaj, gesty, inne, opis: { rodzaj: "piesn", grupy: ["piesn"] } });
   const { sukcesy, trudnosc: wymagana } = wynik.ocena;
   const darmowe = mistrzostwo + opcje.darmowe;
   const r = piesn(sukcesy, wymagana, z, { darmowe });
@@ -226,6 +229,7 @@ export async function wyladowanieMocy(aktor, { szybki = false, koszt = "akcja" }
     }));
     if (!ok) return null;
     await aktor.update(kosztInkantacji(aktor.system, koszt));
+    await zapiszInkantacje(aktor, { forma: "emocje", rodzaj: "wyladowanie", koszt });
     await zerwijZaklecie(aktor, "brakEmanacji", { forma: "emocje" });
     return null;
   }
@@ -252,7 +256,8 @@ export async function wyladowanieMocy(aktor, { szybki = false, koszt = "akcja" }
     dodatki: { img: item.img, opis: opis.join("") }
   });
   if (!wynik) return null;
-  await zaplac(aktor, { koszt, zachowaj: opcje.zachowaj, gesty, inne });
+  await zaplac(aktor, { koszt, zachowaj: opcje.zachowaj, gesty, inne,
+    opis: { rodzaj: "wyladowanie", grupy: kontekst.grupy, rodzajZaklecia: kontekst.rodzajZaklecia } });
   const { sukcesy, trudnosc: wymagana } = wynik.ocena;
   const r = wyladowanie({ sukcesy, trudnosc: wymagana, emanacja: item });
   if (!r.udane) {
@@ -484,7 +489,11 @@ export function daneSekcjiEmocji(aktor) {
     // Lista Pieśni widać u Barda (Muzyka Duszy) i u postaci, która ma choć jedną Pieśń.
     pokazPiesni: bard || piesni.length > 0,
     bard,
-    premiaInstrumentu: aktor.system.magia?.premiaInstrumentu ?? 0
+    premiaInstrumentu: aktor.system.magia?.premiaInstrumentu ?? 0,
+    // Pierwsza Emocja (Dziki Mag 1, skrypt `pierwszaEmocja`): wybór emocji na karcie (rules/zdarzenia-magii.mjs).
+    pierwszaEmocja: (aktor.system.skrypty ?? []).some(x => x.skrypt === "pierwszaEmocja")
+      ? EMOCJE_PODSTAWOWE.map(k => ({ klucz: k, etykieta: `EL.Emocje.${k}`, wybrane: aktor.system.magia?.pierwszaEmocja === k }))
+      : null
   };
 }
 

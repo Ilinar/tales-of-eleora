@@ -14,6 +14,11 @@ przedmioty:
   # Poziom 1 – Formuła Zaklinająca z kompendium Arkana.
   - przedmioty: [Formuła Zaklinająca]
     odPoziomu: 1
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 7 – Taktyka Magiczna: drugie wyzwolenie zaklęcia w turze to Przygotowanie (wpis w czacie).
+  - skrypt: taktykaMagiczna
+    odPoziomu: 7
 ---
 Fioletowi Magowie, zwani też zaklinaczami.
 
@@ -59,7 +64,7 @@ Możesz użyć Magicznych Gestów, gdy wykonujesz reakcję bojową swojej broni 
 
 Gdy twoje zaklęcie zostanie wyzwolone dwukrotnie w ciągu jednej tury, jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
 
-*W Foundry: system tego nie liczy. Zdolności „po Przygotowaniu” stosuj wtedy tak, jakbyś je wykonał.*
+*W Foundry: w walce system liczy karty efektów twoich formuł i słowa poza formułą. Po drugim wyzwoleniu w tej samej turze zapisuje Przygotowanie i pisze o tym w czacie, więc zdolności „po Przygotowaniu” zaznaczą się same.*
 
 ## Poziom 8 – Fala Uderzeniowa
 

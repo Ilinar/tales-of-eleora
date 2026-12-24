@@ -24,6 +24,14 @@ przedmioty:
   # Poziom 5 – Wolna Formuła.
   - przedmioty: [Wolna Formuła]
     odPoziomu: 5
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 7 – Domknięcie: koniec albo Zerwanie formuły to Przygotowanie (wpis w czacie).
+  - skrypt: domkniecie
+    odPoziomu: 7
+  # Poziom 9 – Błyskawiczne Inkantacje: okno Inkantacji za Reakcję pisze, ile Inkantacji było w tej turze.
+  - skrypt: blyskawiczneInkantacje
+    odPoziomu: 9
 ---
 ## Poziom 1 – Własna Droga
 
@@ -74,7 +82,7 @@ Na tym poziomie Wolny Mag może w swych badaniach odkryć jedną z tajemnic wiel
 
 Zawsze gdy kończysz Formułę (czy to przez alokację, słowo zamknięcia, czy po prostu zrywając zaklęcie), jesteś traktowany tak, jakbyś wykonał akcję Przygotowania.
 
-*W Foundry: system tego nie liczy. Zdolności „po Przygotowaniu” stosuj wtedy tak, jakbyś je wykonał.*
+*W Foundry: w walce, gdy formuła kończy się słowem, przyciskiem „Zakończ” albo Zerwaniem, system zapisuje Przygotowanie i pisze o tym w czacie, więc zdolności „po Przygotowaniu” zaznaczą się same.*
 
 ## Poziom 8 – Mieszanie Zaklęć
 
@@ -86,7 +94,7 @@ Za każdy inkantowany Rodzaj Zaklęcia otrzymujesz premię jednej kostki do wszy
 
 Jeśli wykonałeś dwie akcje inkantacji w ciągu tury, do jej końca możesz inkantować w ramach reakcji.
 
-*W Foundry: inkantuj słowo przyciskiem R w sekcji Arkana. Tego, czy wykonałeś już dwie Inkantacje, system nie sprawdza.*
+*W Foundry: inkantuj słowo przyciskiem R w sekcji Arkana. W walce okno Inkantacji pisze, ile Inkantacji było już w tej turze i czy to wystarcza na Inkantację w reakcji.*
 
 ## Poziom 10 – Poza Granice
 

@@ -14,6 +14,11 @@ efekty:
     atak: okazyjny
     opis: Po dwóch Wezwaniach w tej turze, Atak Okazyjny na przeciwnika w zasięgu twojej broni.
     odPoziomu: 7
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 7 – Święty Ferwor: po drugim Wezwaniu w turze karta z przyciskiem Ataku Okazyjnego.
+  - skrypt: swietyFerwor
+    odPoziomu: 7
 ---
 ## Poziom 1 – Inwokacja Bojowa
 
@@ -64,7 +69,7 @@ Zawsze gdy możesz wykonać Atak Okazyjny, zamiast niego możesz wykonać Anatem
 
 Gdy wykonasz dwa Wezwania w ciągu jednej tury, możesz wykonać Atak Okazyjny na przeciwnika w zasięgu twojej broni.
 
-*W Foundry: na liście reakcji jest przycisk „Święty Ferwor”. Otwiera okno Ataku Okazyjnego i zużywa Reakcję. Czy padły dwa Wezwania w tej turze, sprawdzasz sam.*
+*W Foundry: w walce po drugim Wezwaniu w tej samej turze czat pokazuje kartę „Święty Ferwor” z przyciskiem „Atak Okazyjny”: wskaż przeciwnika i kliknij, a okno ataku zużyje Reakcję. Przycisk „Święty Ferwor” na liście reakcji działa tak samo, gdy liczenie się pomyli.*
 
 ## Poziom 8 – Krucjata
 

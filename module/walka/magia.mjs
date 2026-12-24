@@ -16,7 +16,7 @@
  */
 import { ATRYBUTY, UMIEJETNOSCI, MAGIA, SYSTEM_ID } from "../config.mjs";
 import { przeprowadzTest, wierszeStanow, wierszeTestu } from "./testy.mjs";
-import { wierszePuliZAtutow, puleAtrybutow, puleIPoziomy, wierszeTrudnosciZAtutow, wymaganePoAtutach, napisTrudnosci } from "../rules/atuty.mjs";
+import { wierszePuliZAtutow, puleAtrybutow, puleIPoziomy, wierszeTrudnosciZAtutow, wymaganePoAtutach, napisTrudnosci, wlaczWarunki } from "../rules/atuty.mjs";
 import {
   trudnoscZaklecia, poTurzeMagii, poInkantacji, zmianyKoncaZaklecia, formaZTypuMagii, skutekZerwania, skutekNieudanej
 } from "../rules/magia.mjs";
@@ -34,6 +34,8 @@ import {
   efektyZaklecia, wierszeInkantacji, darmoweZWierszy, zachowujeKoncentracje, obnizkaPoziomu, poziomPoObnizce, obszarZaklecia
 } from "../rules/magia-zdolnosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { warunkiZaklecia } from "../rules/zdarzenia-magii.mjs";
+import { zapiszInkantacje, zapiszKoniecFormuly } from "./zdarzenia-magii.mjs";
 
 const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
 
@@ -76,7 +78,8 @@ export function obszarNaKarte(aktor, item, wzmocnienia = 0, nakladanie = []) {
  */
 export function wierszeZaklecia(aktor, item, { umiejetnosc = null, kontekst = {} } = {}) {
   const s = aktor.system;
-  const efekty = efektyDlaZaklecia(aktor, kontekst);
+  // Warunki z danych zaklęcia (`gdy` z `zaklecie`, rules/zdarzenia-magii.mjs): Pierwsza Emocja zaznacza się sama.
+  const efekty = wlaczWarunki(efektyDlaZaklecia(aktor, kontekst), warunkiZaklecia(kontekst, { pierwszaEmocja: s.magia?.pierwszaEmocja ?? "" }));
   const m = s.magia;
   const w = [];
   if (ATRYBUTY[m.atrybut]) w.push({ etykieta: ATRYBUTY[m.atrybut].etykieta, wartosc: s.atrybuty[m.atrybut].pula });
@@ -162,6 +165,8 @@ export async function rzutZaklecia(aktor, item, { szybki = false, koszt = "akcja
   if (gesty) zmiany["system.magia.gestyGotowe"] = false;
   else if (!opcje.zachowaj) zmiany["system.magia.koncentracjaMod"] = s.magia.koncentracjaMod - MAGIA.spadekZaInkantacje;
   await aktor.update(zmiany);
+  // Pamięć walki: Inkantacja (Ciągłość, Błyskawiczne Inkantacje…) i karta Ataku Okazyjnego (walka/zdarzenia-magii.mjs).
+  await zapiszInkantacje(aktor, { forma: "proste", rodzajZaklecia: z.rodzajZaklecia ?? "", koszt });
 
   if (!zdany) {
     const forma = formaZTypuMagii(z.typMagii);
@@ -213,6 +218,7 @@ export async function zerwijZaklecie(aktor, powod = "reczne", { forma = null, em
   // Moc emocji przed wyzerowaniem: Wybuch Mocy dla każdej skupionej emocji.
   const emocje = { ...(m.emocje ?? {}) };
   await aktor.update(zmianyKoncaZaklecia(ink.forma || doSkutku));
+  await zapiszKoniecFormuly(aktor, ink);
   const skutek = skutekZerwania(doSkutku);
   const nazwa = ink.nazwa || L("EL.Magia.zaklecie");
   const tekst = [`<p>${F("EL.Magia.zerwanieCzat", { nazwa: esc(aktor.name), zaklecie: esc(nazwa) })} ${esc(L(`EL.Magia.powod.${powod}`))}</p>`];
@@ -231,6 +237,7 @@ export async function zerwijZaklecie(aktor, powod = "reczne", { forma = null, em
 export async function koniecZaklecia(aktor) {
   const ink = aktor.system.magia?.inkantacja ?? {};
   await aktor.update(zmianyKoncaZaklecia(ink.forma));
+  await zapiszKoniecFormuly(aktor, ink);
   const tekst = ink.forma ? F("EL.Magia.koniecCzat", { nazwa: esc(aktor.name), zaklecie: esc(ink.nazwa || L("EL.Magia.zaklecie")) })
     : F("EL.Czat.resetKoncentracji", { nazwa: esc(aktor.name) });
   return naCzat(tekst, { aktor });

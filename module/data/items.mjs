@@ -265,6 +265,8 @@ export class SlowoData extends foundry.abstract.TypeDataModel {
       opis: html(), grupa: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
       poziom: liczba(1, { min: 0 }), trudnosc: liczba(0, { min: 0 }), spor: tekst(),
       odchylenie: new f.BooleanField({ initial: false }), pozaFormula: new f.BooleanField({ initial: false }),
+      // Słowo, które pada tylko zaraz po jednym z tych (Wodne Oko po Spojrzeniu albo Wizji): okno Inkantacji ostrzega.
+      poSlowach: new f.ArrayField(new f.StringField({ required: true, blank: true })),
       czasowy: czasowy(), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
   }
@@ -305,6 +307,10 @@ export class ModlitwaData extends foundry.abstract.TypeDataModel {
     return {
       opis: html(), rodzajModlitwy: tekst(), rodzajZaklecia: tekst(), wymagania: tekst(),
       poziom: liczba(1, { min: 0 }), trudnosc: liczba(0, { min: 0 }),
+      // Inwokacja, która zmienia Wezwania w swojej Litanii (Inwokacja Bojowa, walka/wiara.mjs): Wezwania działają tylko
+      // na rzucającego, nie prowokują Ataku Okazyjnego, a każde Wzmocnienie Inwokacji daje im darmowe Wzmocnienie.
+      wezwaniaNaSiebie: new f.BooleanField({ initial: false }), wezwaniaBezOkazji: new f.BooleanField({ initial: false }),
+      wzmacniaWezwania: new f.BooleanField({ initial: false }),
       czasowy: czasowy("modlitwa"), obszar: obszarZaklecia(), skutkiObszaru: skutkiObszaru()
     };
   }

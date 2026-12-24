@@ -6,7 +6,8 @@
  *
  * We fladze jako tekst JSON (zapis jednym update zastępuje całość, zamiast scalać ze starą pamięcią).
  * Kształt: { walka, stany: {krwawienie: 1}, tura: {klucz, od: {uuid: 2, "uuid:palna": 1}},
- *   runda: {klucz, od}, tysiacCiec: {uuid: 1}, zdarzenia: {tura: {klucz, ile, kolejnosc, nr}, runda: {…}, walka: {ile, kolejnosc, nr}} }
+ *   runda: {klucz, od}, tysiacCiec: {uuid: 1}, zdarzenia: {tura: {klucz, ile, kolejnosc, nr}, runda: {…}, walka: {ile, kolejnosc, nr}},
+ *   ostatnie: {klucz: wartość} }
  * Trafienia (`tura`, `tysiacCiec`) zapisuje trafiony, z uuid atakującego: zapisuje je ten, kto zadaje obrażenia
  * z karty ataku, a on ma prawo zmieniać trafionego.
  */
@@ -144,16 +145,39 @@ export const zaleznyOdPamieci = (efekty = []) =>
  * @param {object[]} skrypty
  * @param {string[]} nowe  właśnie zapisane zdarzenia
  * @param {object} pamiec  pamięć po zapisie
+ * @param {Record<string, number>} [poziomy]  poziomy archetypów postaci po nazwie (pole `archetyp` w `przygotowanie`)
  * @returns {{skrypt: string, zrodlo: string}[]}
  */
-export function przygotowaniaZeSkryptow(skrypty = [], nowe = [], pamiec = null, klucze = {}) {
+export function przygotowaniaZeSkryptow(skrypty = [], nowe = [], pamiec = null, klucze = {}, poziomy = {}) {
   return skrypty.filter(s => {
     const p = SKRYPTY_ATUTOW[s.skrypt]?.przygotowanie;
     if (!p || !nowe.includes(p.zdarzenie)) return false;
     if (p.nr && ileZdarzen(pamiec, p.zdarzenie, p.okres, klucze) !== p.nr) return false;
+    // `archetyp`: działa dopiero od tego poziomu archetypu (Szkolenie Bojowe: od 7 poziomu Maga).
+    if (p.archetyp && n(poziomy[p.archetyp.nazwa]) < n(p.archetyp.poziom)) return false;
     return !p.jesli || ileZdarzen(pamiec, p.jesli, "tura", klucze) > 0;
   }).map(s => ({ skrypt: s.skrypt, zrodlo: s.zrodlo }));
 }
+
+/**
+ * Zapamiętane wartości w pamięci walki (pole `ostatnie`): ostatnie Wezwanie (Echo), ostatnie słowo (Wodne Oko), cele
+ * ostatniej Intencji (Powalenie), trwające Iluzje (Podtrzymanie Złudzeń) i podobne. Wartość null usuwa klucz. Poza
+ * walką (bez pamięci) nic się nie zapisuje.
+ * @param {object|null} pamiec
+ * @param {Record<string, any>} zmiany
+ */
+export function ustawWPamieci(pamiec, zmiany = {}) {
+  if (!pamiec || !Object.keys(zmiany ?? {}).length) return pamiec;
+  const ostatnie = { ...pamiec.ostatnie };
+  for (const [k, v] of Object.entries(zmiany)) {
+    if (v === null || v === undefined) delete ostatnie[k];
+    else ostatnie[k] = v;
+  }
+  return { ...pamiec, ostatnie };
+}
+
+/** Zapamiętana wartość z pamięci walki (ustawWPamieci); undefined, gdy jej nie ma albo poza walką. */
+export const zPamieci = (pamiec, klucz) => pamiec?.ostatnie?.[klucz];
 
 const norm = s => String(s ?? "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
 

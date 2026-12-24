@@ -30,6 +30,7 @@ import "./walka/obszary-petardy.mjs";
 import { zarejestrujPamiec } from "./walka/pamiec.mjs";
 import { zarejestrujNokaut, podepnijPoNokaucie } from "./walka/nokaut.mjs";
 import { zarejestrujOkrzyki, podepnijDorzniecie } from "./walka/okrzyki.mjs";
+import { podepnijOkazjeMagii } from "./walka/zdarzenia-magii.mjs";
 import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi, odnowWiez } from "./walka/towarzysze.mjs";
 import { zarejestrujMagie, podepnijSkutekMagii } from "./walka/magia.mjs";
 import { podepnijWybuchMocy, zarejestrujEmocje } from "./walka/emocje.mjs";
@@ -224,6 +225,8 @@ Hooks.on("renderChatMessageHTML", podepnijWiez);
 Hooks.on("renderChatMessageHTML", podepnijPoNokaucie);
 // Przycisk darmowego ataku w wiadomości o Dorżnięciu (walka/okrzyki.mjs).
 Hooks.on("renderChatMessageHTML", podepnijDorzniecie);
+// Przyciski Ataku Okazyjnego po Inkantacji i przy Świętym Ferworze (walka/zdarzenia-magii.mjs).
+Hooks.on("renderChatMessageHTML", podepnijOkazjeMagii);
 // Przyciski skutku Zerwania zaklęcia i nieudanego słowa (walka/magia.mjs).
 Hooks.on("renderChatMessageHTML", podepnijSkutekMagii);
 // Przyciski „Rzuć na Wybuch Mocy” na karcie Zerwania Dzikiej Magii (walka/emocje.mjs).

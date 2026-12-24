@@ -23,6 +23,11 @@ efekty:
   - kosztRozwoju: darmowyPoziom
     umiejetnosc: empatia
     odPoziomu: 9
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 7 – Świadoma Inkantacja: karta Ataku Okazyjnego po Inkantacji pisze, że ta zdolność go wyklucza.
+  - skrypt: swiadomaInkantacja
+    odPoziomu: 7
 ---
 Twoją umiejętnością magiczną jest Empatia. Od tego momentu postać może uczyć się Emanacji Mocy (twój poziom Intuicji określa poziom Emanacji, których możesz się uczyć) i otrzymuje dostęp do akcji Skupienie i Wyzwolenie Mocy:
 
@@ -80,7 +85,7 @@ Podnieś poziom umiejętności Empatia o jeden Poziom.
 
 Gdy wykonujesz akcję Inkantacji, nie prowokujesz Ataku Okazyjnego.
 
-*W Foundry: system nie liczy Ataków Okazyjnych za Inkantację. Przypomnij o tej zdolności MG, gdy przeciwnik chce cię zaatakować w trakcie Inkantacji.*
+*W Foundry: w walce, gdy inkantujesz obok uzbrojonego przeciwnika, czat pokazuje kartę z jego imieniem i z tym, że ta zdolność wyklucza Atak Okazyjny, więc na karcie nie ma przycisku ataku. Bez żetonów na mapie karty nie ma: przypomnij wtedy o zdolności MG.*
 
 ## Poziom 8 – Potężne Rozładowanie
 

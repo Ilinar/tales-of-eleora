@@ -1269,8 +1269,9 @@ test("automatyczne warunki (pole „gdy”): Szał włącza premię, Unieruchomi
   assert.equal(maGdyCelu({ rodzaj: "pula", cel: "obrona" }), false);
   assert.equal(maGdyCelu({ rodzaj: "statystyka", cel: "pancerz" }), false);
   assert.deepEqual(Object.keys(WARUNKI_GDY).slice(0, 9), ["szal", "celPowalony", "celUnieruchomiony", "celKrwawi", "celZraniony", "celZaskoczony", "celBestia", "celCelowanie", "zaslona"]);
-  // Pozostałe warunki sprawdza pamięć walki (test/pamiec-zdarzen.test.mjs) albo położenie żetonów (test/polozenie.test.mjs).
-  assert.ok(Object.values(WARUNKI_GDY).slice(9).every(w => w.pamiec || w.polozenie));
+  // Pozostałe warunki sprawdza pamięć walki (test/pamiec-zdarzen.test.mjs) albo położenie żetonów (test/polozenie.test.mjs),
+  // a Pierwszą Emocję wybór gracza na karcie (test/zdarzenia-magii.test.mjs).
+  assert.ok(Object.values(WARUNKI_GDY).slice(9).every(w => w.pamiec || w.polozenie || w.zaklecie));
 });
 
 import { celeZamachu, premiaDrugiegoCelu, limitCelowAtaku } from "../module/rules/atuty.mjs";

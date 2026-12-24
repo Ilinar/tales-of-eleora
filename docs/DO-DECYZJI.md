@@ -660,11 +660,17 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   turę w walce, czat pokazuje kartę z przyciskami „Nałóż”, testem, „Zdejmij” albo „Wybuch”. System nic nie nakłada
   sam. Inna możliwość: nakładać od razu, a przycisk tylko cofa. Zmiana: `module/walka/obszary-skutki.mjs`.
 - **Kartę wysyła tylko aktywny MG** i tylko w walce (początek i koniec tury); poza walką liczy się tylko ruch żetonu.
-  Druga tura bestii i powrót po oddaniu inicjatywy karty nie dają. Ukryty żeton: karta tylko dla MG. Zmiana:
-  `skutkiTury` w `module/walka/obszary-skutki.mjs`, wywołania w `module/walka/walka.mjs`.
+  Druga tura bestii, powrót po oddaniu inicjatywy, tura przeskoczona (Foundry pomija pokonanych albo MG przeskakuje
+  tury) i tura pokonanego karty nie dają. Ukryty żeton: karta tylko dla MG. Zmiana: `skutkiTury` w
+  `module/walka/obszary-skutki.mjs` i `turaDajeKarte` w `module/rules/obszary-skutki.mjs`, wywołania w
+  `module/walka/walka.mjs`.
 - **Ruch liczy się tylko po przesunięciu żetonu.** Obszar położony albo przeciągnięty na stojący żeton nie daje karty
   wejścia ani wyjścia (efekt nakłada przycisk na karcie rzutu albo w panelu „Obszary na mapie”). Obszar przypięty do
-  żetonu (aura, Sztandar) nie działa na jego właściciela. Zmiana: `poRuchu` w `module/walka/obszary-skutki.mjs`.
+  żetonu (aura, Sztandar) nie działa na jego właściciela. Cofnięcie ruchu (Ctrl+Z) karty nie daje. Zmiana: `poRuchu`
+  i hook `moveToken` w `module/walka/obszary-skutki.mjs`.
+- **Żeton większy niż jedno pole**: wejście do obszaru i wyjście z niego liczy Foundry ze środka żetonu, więc żeton
+  2×2 wchodzi do obszaru dopiero wtedy, gdy jego środek przekroczy granicę. Inna możliwość: własne liczenie pól
+  żetonu. Zmiana: `odcinki` w `module/walka/obszary-skutki.mjs`.
 - **Wejście i ruch w obszarze to jedna karta**; przejście przez obszar daje kartę wejścia i kartę wyjścia. Inna
   możliwość: osobna karta na każdy obszar. Zmiana: `poRuchu`, `ruchWzgledemObszaru` w `module/rules/obszary-skutki.mjs`.
 - **Pyły bez podanej chwili** (Pieprzowy, Alastrowy, z Bielunia, z Dusiołka, z Parzenicy, z Sennika, z Szałwii
@@ -677,16 +683,20 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Wszystkie Oliwy oprócz Oleum** działają przy wejściu i na początku tury, jak Ognista Oliwa („analogicznie”).
   Oleum podpala tylko trafione pole. Zmiana: `content/receptury/oliwy/`.
 - **Oślepienie z Szamury** (Pył i Oliwa) znika po wyjściu z obszaru: karta ma przycisk „Zdejmij”. Przy Pyle strona
-  tego nie mówi wprost. Stan znika z efektu tego obszaru, a gdy postać go nie ma, w całości. Zmiana:
-  `content/receptury/pyly/pyl-z-szamury.md`, `zdejmijStan` w `module/walka/obszary-skutki.mjs`.
+  tego nie mówi wprost. Przycisk zdejmuje stan tylko z efektu tego obszaru (efekt bez innych stanów znika cały), a prawy
+  klik na napisie „Zdjęto” przywraca dokładnie zdjęty stan. Gdy postać ma Oślepienie tylko z innego źródła, karta
+  zamiast przycisku pisze, że stan zostaje, a MG zdejmuje go ręcznie. Inna możliwość: zdejmować stan ze wszystkich
+  źródeł. Zmiana: `content/receptury/pyly/pyl-z-szamury.md`, `zdejmijStan` i `wyslijKarte` w
+  `module/walka/obszary-skutki.mjs`, `zdejmowanie` w `module/rules/obszary-skutki.mjs`.
 - **„Do momentu ugaszenia na początku każdej tury”** (Oliwa z Cykuty, z Kleszcznika, Szara Śmierć, Wodraczeń): karta
   przychodzi na początku tury postaci, która ma efekt tej Oliwy i choć jeden jego stan (Podpalenie), także poza
-  obszarem. Zmiana: lista `poczatekTuryEfektu` i `wpisyEfektow` w `module/walka/obszary-skutki.mjs`.
+  obszarem. To osobna karta z nagłówkiem „… zaczyna turę z efektem: …”. Zmiana: lista `poczatekTuryEfektu`
+  i `wpisyEfektow` w `module/walka/obszary-skutki.mjs`.
 - **Pył z Rusałki**: test Woli o Trudności 3 przy wejściu i na początku tury; przy każdym kolejnym ruchu gracz klika
   przycisk testu jeszcze raz. Porażki system nie rozlicza. Zmiana: `content/receptury/pyly/pyl-z-rusalki.md`.
 - **Żar**: koło o promieniu 1 m (strona nie podaje rozmiaru), karta raz na postać przy pierwszym ruchu w obszarze;
-  kolejne ruchy rozlicza MG. Inna możliwość: karta przy każdym ruchu (usuń `raz: true`). Zmiana:
-  `content/dzika-magia/wstret/zar.md`.
+  kolejne ruchy rozlicza MG. Ruchy żetonów idą po kolei, więc kilka żetonów naraz dostaje po jednej karcie. Inna
+  możliwość: karta przy każdym ruchu (usuń `raz: true`). Zmiana: `content/dzika-magia/wstret/zar.md`.
 - **Dusząca Mieszanka** liczy dwa różne obszary Pyłu postaci, także z tej samej receptury. Inna możliwość: tylko
   dwa różne rodzaje Pyłu. Zmiana: `SKUTKI_ZDOLNOSCI` w `module/rules/obszary-skutki.mjs` i `skutkiZdolnosci`.
 - **Przeciwnik** to żeton o innym nastawieniu niż żeton właściciela obszaru (bez żetonu: nastawienie z prototypu).
@@ -695,9 +705,19 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   przy każdym obszarze zaklęcia Błękitnej Czarodziejki z uwagą o warunku. Siłę Uchwytu Wody liczy gracz. Inna
   możliwość: pole na karcie zaklęcia „wzmocnione Wodą”. Zmiana: `SKUTKI_ZDOLNOSCI`.
 - **Wysokie Stężenie**: żeton, który wyszedł z Pyłu Cienia, dostaje kartę z efektem tego Pyłu na początku swojej
-  najbliższej tury w walce, raz. Zmiana: `pylPoWyjsciu` w `module/walka/obszary-skutki.mjs`.
-- **Mina**: karta z przyciskiem „Wybuch” przychodzi, gdy droga żetonu przechodzi przez pole Miny (środek obszaru),
-  nie przez pola wokół. Zmiana: `przezPoleMiny` w `module/walka/obszary-skutki.mjs`.
+  najbliższej tury w walce, raz. System zapamiętuje wyjście tylko u żetonu, który jest w walce, a po usunięciu walki
+  zapis znika. Poza walką efekt nakłada się przyciskiem „Nałóż na zaznaczone” w panelu „Obszary na mapie”. Inna
+  możliwość: zapis także poza walką do najbliższej tury. Zmiana: `poRuchu` i `pylPoWyjsciu` w
+  `module/walka/obszary-skutki.mjs`.
+- **Mina**: karta z przyciskiem „Wybuch” przychodzi, gdy żeton wchodzi na pole Miny (środek obszaru) albo przez nie
+  przechodzi, nie przez pola wokół. Zejście z pola Miny, na którym żeton zaczął ruch (Saper po „Zostaw Minę na
+  swoim polu”), i teleportacja karty nie dają. Zmiana: `wchodziNaMine` w `module/walka/obszary-skutki.mjs`,
+  `wchodziNaPole` w `module/rules/obszary-skutki.mjs`.
+- **Petarda i Mina** nie dają kart ruchu z pola `skutkiObszaru`: Petardę rozlicza karta wybuchu, Minę przycisk
+  „Wybuch”. Zmiana: `poRuchu` w `module/walka/obszary-skutki.mjs`.
+- **Panel „Obszary na mapie”** przy Pyle i Oliwie pyta o recepturę postaci tego rodzaju: obszar dostaje jej efekt
+  i skutki jak z karty rzutu. „Bez receptury” kładzie pusty obszar. Petarda z panelu nie ma liczb wybuchu (kładzie
+  się ją z karty rzutu). Zmiana: `polozZKarty` w `module/walka/obszary.mjs`.
 - **Bez karty zostały**: Zionięcie i Trujący Rzyg (stożek bez skutków po położeniu), Ognista Ścieżka (nie ma obszaru
   na mapie), Nić Zwątpienia (nie dotyczy obszaru), Litanie Pękniętej, Wypalonej Ziemi i Świętego Ognia (Doksologia
   ma cele, nie obszar), Konary i Efekt Motyla (Mazari; system nie śledzi, kto działał w Pyle w poprzedniej turze).
@@ -835,3 +855,56 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   gracz. Inna możliwość: pusta cena, wtedy trafią do grupy „Bez ceny”. Zmiana: pliki w `content/przedmioty/`.
 - **Grupa „Bez ceny” w kreatorze** pomija broń naturalną z mutacji i Pięści. Zmiana: `GRUPY_EKWIPUNKU`
   w `module/apps/kreator-postaci.mjs`.
+
+## Liczenie: zdarzenia magii
+
+- **Karta Ataku Okazyjnego po Inkantacji** powstaje tylko w walce i tylko wtedy, gdy na polu obok żetonu
+  inkantującego stoi przeciwnik z dobytą bronią białą (bestia zawsze). Broń o dłuższym zasięgu się nie liczy, bo
+  system nie zna zasięgu Ataku Wręcz poza polem obok. Karta ma przycisk „Atak Okazyjny” dla każdego takiego
+  przeciwnika; widzi go MG i właściciel przeciwnika. Inkantacja nieudana też prowokuje. Inne możliwości: karta przy
+  każdej Inkantacji w walce bez sprawdzania mapy albo sam wpis bez przycisków. Zmiana: `zapiszInkantacje`
+  i `kartaOkazji` w `module/walka/zdarzenia-magii.mjs`.
+- **Pierwsza Emocja**: premia +2 do Wyładowania zaznacza się sama tylko przy Emanacji wybranej emocji, także złożonej,
+  w której ta emocja jest składnikiem; to samo wyklucza Atak Okazyjny przy Skupieniu i Wyładowaniu. Strona mówi
+  o premii „do testów Wyładowania Mocy” bez zawężenia (pytanie 140). Zmiana: `warunkiZaklecia` i `prowokacjaInkantacji`
+  w `module/rules/zdarzenia-magii.mjs`; premię dla każdego Wyładowania daje usunięcie `gdy: pierwszaEmocja`
+  w `content/archetypy/czarownik/dziki-mag.md` (wtedy pozycja wraca do ręcznego zaznaczania).
+- **Ukryta Inkantacja** działa na pierwszą Inkantację po akcji Ukrycie w tej samej turze. Inna możliwość: na wszystkie
+  Inkantacje do końca tury. Zmiana: `WARUNEK_UKRYCIA` w `module/rules/zdarzenia-magii.mjs`.
+- **Ciągłość Inkantacji** liczy każdą Inkantację w rundzie, także za Reakcję, nieudaną i taką, która nie zużywa
+  Koncentracji (Magiczne Gesty); pozycja zaznacza się przy drugiej (pytanie 138). Zmiana: `drugaInkantacjaWRundzie`
+  w `WARUNKI_GDY` w `module/config.mjs`.
+- **Szkolenie Bojowe**: „w sąsiedztwie przeciwnika” to dowolny przeciwnik na polu obok, także bez broni. Przygotowanie
+  dochodzi przy drugiej takiej Inkantacji w turze, od 7 poziomu Maga. Zmiana: `szkolenieBojowe` w `SKRYPTY_ATUTOW`.
+- **Echo**: okno to czas od początku poprzedniej tury Lirnika do początku bieżącej; liczą się Gusła użyte z listy
+  reakcji (reakcja „Gusła” i każda ramka z kosztem „reakcja Guseł” albo „akcja Guseł”), każda nazwa to inny rodzaj
+  (pytanie 136). Ostatnie Wezwanie to ostatnie udane. Karta ma „Nałóż” bez celów: gracz wskazuje je sam. Zmiana:
+  `poczatekTuryZdarzenMagii`, `zapiszGuslo` w `module/walka/zdarzenia-magii.mjs`, `jestGuslem` w rules.
+- **Święty Ferwor** dostał kartę z przyciskiem przy drugim Wezwaniu w turze zamiast licznika `wezwaniaTura` z planu:
+  przycisk od razu otwiera atak, a licznik i tak nic by nie zaznaczał. Liczą się też Wezwania nieudane. Zmiana:
+  `zapiszInkantacje` w `module/walka/zdarzenia-magii.mjs`.
+- **Siła Pływu i Formuła Bryzara**: trafieni to postacie wskazane klawiszem T w chwili karty efektów formuły (Siła
+  Pływu) albo okna Alokacji (Bryzar). Obszaru bez postaci system nie porównuje. Ostrzeżenie Bryzara działa przy każdej
+  formule, w której Alokacja pada drugi raz w turze. Zmiana: `poKarcieEfektow`, `uwagiSlowa`, `ostatnieSlowa`.
+- **Taktyka Magiczna**: „wyzwolenie zaklęcia” to karta efektów formuły (także przy „Zakończ”) i każde słowo poza
+  formułą. Zmiana: `poKarcieEfektow` w `module/walka/zdarzenia-magii.mjs`.
+- **Domknięcie**: liczy się koniec formuły słowem, przyciskiem „Zakończ” i każde Zerwanie formuły Arkanów (także przez
+  nowe zaklęcie). Zmiana: `zapiszKoniecFormuly`.
+- **Spokój Lasu**: „Inkantacja Wzrostu” to słowo z `rodzajZaklecia: wzrostu` (Słowa Wzrostu i Słowa Rozrostu). Zmiana:
+  `spokojLasu` w `SKRYPTY_ATUTOW`.
+- **Zaciskające się więzy**: „Łańcuch” to efekt ze słowa, którego nazwa zawiera „Łańcuch” (Łańcuch, Pole Łańcuchów,
+  Żywe Łańcuchy, Żywy Łańcuch). Obrażenia równe poziomowi stanu Unieruchomienie (co najmniej 1), przy każdej próbie
+  Wyzwolenia z listy reakcji. Zmiana: `poWyzwoleniu` i `SLOWO_LANCUCHA` w `module/config.mjs`.
+- **Ostatni Rozkaz**: liczy się udany rzut Wyzwolenia z listy reakcji, gdy na postaci jest efekt ze słowa
+  z `rodzajZaklecia: umyslu` nałożony przez maga. Okno Słowa Rozkazu za Reakcję sprawdza, czy stało się to w tej
+  turze. Zmiana: `poWyzwoleniu`.
+- **Swoboda Działania**: Akcja wraca tylko przy pierwszym Słowie Kontroli w turze inkantowanym za Akcję; gdy pierwsze
+  szło za Reakcję, drugie Akcji nie oddaje. Zmiana: `zapiszInkantacje`.
+- **Podtrzymanie Złudzeń**: Iluzje to słowa z kart efektów Pustej Formuły. Bez Podtrzymania w turze system o nich
+  zapomina (pytanie 135). Zmiana: `poczatekTuryZdarzenMagii`, `ostatnieSlowa`, `FORMULA_ILUZJI`.
+- **Błyskawiczne Inkantacje**: liczą się wszystkie Inkantacje w bieżącej turze walki, także za Reakcję (pytanie 139).
+  Zmiana: `uwagiReakcjiInkantacji`.
+- **Inwokacja Bojowa**: „działa tylko na inkantującego” dotyczy Wezwań w jej Litanii, więc ich „Nałóż” jest tylko na
+  rzucającego; darmowe Wzmocnienia to liczba Wzmocnień Inwokacji (pytanie 137). Pola `wezwaniaNaSiebie`,
+  `wezwaniaBezOkazji`, `wzmacniaWezwania` w pliku Inwokacji; zmiana w `inkantujModlitwe` w `module/walka/wiara.mjs`.
+- **Nieugięta Wola** zostaje opisem: zasady nie opisują Zduszenia (pytanie 134).

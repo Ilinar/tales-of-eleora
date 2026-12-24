@@ -10,7 +10,7 @@ import { stanyEfektu, zmienListeStanow, rozlozPoziom } from "../rules/efekty-cza
 import { dodajCelowanie, dodajCelowanieWielu, znajdzWpis, kosciPrecyzji, MAX_CELOWANIA } from "../rules/celowanie.mjs";
 import { celowanieJakPrecyzja, celeZamachu, wieleOznaczen, celeAkcjiCelowania } from "../rules/atuty.mjs";
 import { pamiecWalki, pierwszyStan, odczytajPamiec, kluczTury, kluczRundy, zapiszZdarzenia, ileZdarzen, zdarzeniaOkresu, potrzebujePamieci, warunekPamieci,
-  przygotowaniaZeSkryptow } from "../rules/pamiec.mjs";
+  przygotowaniaZeSkryptow, ustawWPamieci } from "../rules/pamiec.mjs";
 import { partnerzyWiezi, wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzysze.mjs";
 import { pamiecTowarzysza } from "../rules/zaskoczenie.mjs";
 import { poZaslonie } from "../rules/skrypty.mjs";
@@ -828,17 +828,22 @@ export class EleoraActor extends Actor {
    * nic. „Jesteś traktowany tak, jakbyś wykonał Przygotowanie” (Potrzask, Rozbrajacz…): po zdarzeniu pamięć dostaje też
    * Przygotowanie, z wpisem w czacie. `wszystkie`: zapis bez sprawdzania, czy postać korzysta (trafienia dla Przynęty).
    * `zmiany`: inne zmiany postaci (np. koszt ataku) zapisane jednym update razem z pamięcią; zapisują się też wtedy,
-   * gdy pamięci nie ma czego zapisać.
+   * gdy pamięci nie ma czego zapisać. `ostatnie`: zapamiętane wartości w tym samym zapisie (rules/pamiec.mjs →
+   * ustawWPamieci: ostatnie Wezwanie, cele Intencji, Iluzje).
    */
-  async zapiszZdarzenia(zdarzenia, { wszystkie = false, zmiany = null } = {}) {
+  async zapiszZdarzenia(zdarzenia, { wszystkie = false, zmiany = null, ostatnie = null } = {}) {
     const pamiec = this.pamiec;
-    if (!pamiec || !zdarzenia?.length || !(wszystkie || this.zapisujeZdarzenia)) {
+    const coZapisac = zdarzenia?.length || Object.keys(ostatnie ?? {}).length;
+    if (!pamiec || !coZapisac || !(wszystkie || this.zapisujeZdarzenia)) {
       if (zmiany) await this.update(zmiany);
       return;
     }
     const klucze = this._kluczeZdarzen(pamiec);
-    let nowa = zapiszZdarzenia(pamiec, zdarzenia, klucze);
-    const jak = przygotowaniaZeSkryptow(this.system.skrypty ?? [], zdarzenia, nowa, klucze);
+    let nowa = ustawWPamieci(zapiszZdarzenia(pamiec, zdarzenia ?? [], klucze), ostatnie ?? {});
+    // Poziomy archetypów (typ zapisuje archetyp i poziom): skrypty „jak Przygotowanie” od poziomu (Szkolenie Bojowe).
+    const poziomy = {};
+    for (const t of this.items) if (t.type === "typ" && t.system.archetyp) poziomy[t.system.archetyp] = Math.max(poziomy[t.system.archetyp] ?? 0, Number(t.system.poziom) || 0);
+    const jak = przygotowaniaZeSkryptow(this.system.skrypty ?? [], zdarzenia ?? [], nowa, klucze, poziomy);
     if (jak.length) nowa = zapiszZdarzenia(nowa, ["przygotowanie"], klucze);
     // Pamięć jako tekst JSON, tak jak w zapiszPamiec.
     if (zmiany) await this.update({ ...zmiany, [`flags.${SYSTEM_ID}.pamiec`]: JSON.stringify(nowa) });

@@ -895,3 +895,22 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
      rzuty, także tym samym Pyłem? Przyjęte: dwa osobne rzuty.
 133. **Miękinog**: czy Powala każdego, kto wejdzie do obszaru i zacznie w nim turę, czy tylko w chwili rzutu?
      Przyjęte: przy wejściu i na początku tury.
+
+## Liczenie: zdarzenia magii
+
+134. **Zduszenie** (Mag, poziom 10 – Nieugięta Wola): zasady nigdzie nie opisują Zduszenia ani jego testu. Jak działa
+     i kiedy się go używa? Przyjęte: zdolność zostaje opisem, gracz odejmuje obrażenia sam.
+135. **Iluzje z Pustej Formuły** (Szarzy Magowie, Podtrzymanie Złudzeń): jak długo trwa Iluzja bez Podtrzymania?
+     Przyjęte: do początku następnej tury maga; jeśli wtedy nie użyje Podtrzymania, Iluzje znikają.
+136. **Echo** (Lirnik): „w poprzedniej turze” to czas od twojej poprzedniej tury do bieżącej (Gusła to reakcje w cudzych
+     turach)? Czy sama reakcja Gusła to osobny rodzaj Guseł obok Piętna, Fałszywej Nuty i innych? Przyjęte: tak i tak.
+137. **Inwokacja Bojowa**: „działa tylko na inkantującego” dotyczy samej Inwokacji czy także Wezwań w jej Litanii?
+     Przyjęte: Wezwania w tej Litanii działają tylko na Kapłana.
+138. **Ciągłość Inkantacji** (Mag 8): czy liczy się też Inkantacja za Reakcję, nieudana i ta po Magicznych Gestach?
+     Przyjęte: tak, liczy się każda Inkantacja.
+139. **Błyskawiczne Inkantacje** (Wolni Magowie 9): czy „dwie akcje inkantacji” to tylko Inkantacje za Akcję, czy też
+     za Reakcję? Przyjęte: każde dwie Inkantacje w tej turze.
+140. **Pierwsza Emocja** (Dziki Mag 1): czy premia 2 kości dotyczy każdego Wyładowania, czy tylko Wyładowania wybranej
+     emocji? Przyjęte: tylko wybranej emocji (także złożonej, w której ona jest).
+141. **Atak Okazyjny za Inkantację**: czy prowokuje go przeciwnik z bronią o dłuższym zasięgu (Halabarda), który nie
+     stoi na polu obok? Przyjęte: tylko przeciwnik na polu obok.

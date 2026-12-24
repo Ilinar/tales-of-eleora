@@ -27,6 +27,14 @@ przedmioty:
   # Poziom 1 – Pusta Formuła.
   - przedmioty: [Pusta Formuła]
     odPoziomu: 1
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 2 – Podtrzymanie Złudzeń: lista Iluzji z Pustej Formuły i przypomnienie na początku tury.
+  - skrypt: podtrzymanieZludzen
+    odPoziomu: 2
+  # Poziom 6 – Namacalne Iluzje: okno Słowa Żywiołu za Reakcję pisze, czy trwa Pusta Formuła.
+  - skrypt: namacalneIluzje
+    odPoziomu: 6
 ---
 Magowie Mgły, zwani też Szalonymi, to niewielkie bractwo magów specjalizujących się w magii Iluzji; swoją siedzibę mają wysoko w górach Kharmoru.
 
@@ -42,7 +50,7 @@ Wśród Magów Mgły wciąż trwa debata, czy Pustą Formułę można nazwać Fo
 
 Możesz użyć Wolnego Słowa – Podtrzymanie w ramach reakcji na początku swojej tury, aby podtrzymać wszystkie swoje aktywne Iluzje rzucone w ramach Pustej Formuły.
 
-*W Foundry: na początku tury inkantuj Podtrzymanie przyciskiem R w sekcji Arkana. Które Iluzje trwają, system nie śledzi.*
+*W Foundry: w walce system zapamiętuje słowa z kart efektów Pustej Formuły jako twoje Iluzje. Na początku tury czat je wypisuje i przypomina o Podtrzymaniu: inkantuj je przyciskiem R w sekcji Arkana, a okno potwierdzi, że trwają Iluzje. Bez Podtrzymania w tej turze system przestaje je pamiętać. Kiedy Iluzja kończy się inaczej, mówi MG.*
 
 ## Poziom 3 – Przerażające Wizje
 
@@ -68,7 +76,7 @@ Zaklęcia Iluzji mają dla ciebie o 1 niższy Poziom.
 
 Gdy używasz Pustej Formuły, możesz Inkantować Słowo Żywiołu w ramach reakcji.
 
-*W Foundry: inkantuj Słowo Żywiołu przyciskiem R w sekcji Arkana. Tego, czy trwa Pusta Formuła, system nie sprawdza.*
+*W Foundry: inkantuj Słowo Żywiołu przyciskiem R w sekcji Arkana. Okno Inkantacji pisze, czy trwa Pusta Formuła, więc wiesz, czy wolno ci to zrobić w reakcji.*
 
 ## Poziom 7 – Natarcie Iluzji
 

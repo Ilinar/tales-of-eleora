@@ -8,7 +8,7 @@ import { markdown, podzielPoziomy, podzielPlemie } from "./markdown.mjs";
 import { policzPochodneBestii } from "../module/rules/pochodne.mjs";
 import { efektyAtutow } from "../module/rules/atuty.mjs";
 import { TURY_KRWAWIENIA } from "../module/rules/krwawienie.mjs";
-import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY } from "../module/rules/efekty-czasowe.mjs";
+import { KONIEC_EFEKTU, domyslnyKoniec, BEZ_LICZBY, maCzasowy } from "../module/rules/efekty-czasowe.mjs";
 import {
   ATRYBUTY, UMIEJETNOSCI, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW, IKONY_PRZEDMIOTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, RODZAJE_STALE, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU,
@@ -78,7 +78,7 @@ export const POLA = {
   slowo: {
     rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, trudnosc: liczba,
     spor: { typ: "wybor", opcje: ["obrona"], pusty: true }, odchylenie: { typ: "tak/nie" }, pozaFormula: { typ: "tak/nie" },
-    wymagania: tekst, czasowy: { typ: "czasowy" }, obszar: { typ: "obszar" }, skutkiObszaru: SKUTKI
+    poSlowach: { typ: "nazwy" }, wymagania: tekst, czasowy: { typ: "czasowy" }, obszar: { typ: "obszar" }, skutkiObszaru: SKUTKI
   },
   formula: {
     wymagania: tekst, budowa: { typ: "budowa", wymagane: true },
@@ -87,6 +87,7 @@ export const POLA = {
   // Wiara: plik leży w content/wiara/<folder>/ (FOLDERY_WIARY); rodzaj modlitwy i litanii bierze budowanie z folderu.
   modlitwa: {
     rodzajZaklecia: { typ: "wybor", opcje: RODZAJE_ZAKLEC, pusty: true }, poziom: liczba, trudnosc: liczba, wymagania: tekst,
+    wezwaniaNaSiebie: { typ: "tak/nie" }, wezwaniaBezOkazji: { typ: "tak/nie" }, wzmacniaWezwania: { typ: "tak/nie" },
     czasowy: { typ: "czasowy", koniec: domyslnyKoniec("modlitwa") }, obszar: { typ: "obszar" }, skutkiObszaru: SKUTKI
   },
   litania: { poziom: liczba, wezwania: { typ: "nazwy", wymagane: true }, czasowy: { typ: "czasowy", koniec: domyslnyKoniec("litania") }, obszar: { typ: "obszar" },
@@ -569,6 +570,9 @@ function sprawdzEfekty(lista, def = {}) {
       if (WARUNKI_GDY[e.gdy].polozenie && !maGdyPolozenia(wynik)) {
         throw new Error(`${gdzie}: „gdy: ${e.gdy}” sprawdza położenie żetonów w oknie rzutu, więc działa tylko przy „pula”, „bron”, „stan”, „obrazenia” i Celowaniu w ataku`);
       }
+      if (WARUNKI_GDY[e.gdy].zaklecie && !maZawezenieZaklec(wynik)) {
+        throw new Error(`${gdzie}: „gdy: ${e.gdy}” sprawdza inkantowane zaklęcie, więc działa tylko przy „inkantacja” i przy „pula” albo „trudnosc” z celem „magia”`);
+      }
       wynik.gdy = e.gdy;
     }
     if (e.odPoziomu !== undefined) {
@@ -815,6 +819,10 @@ function sprawdzSkutkiObszaru(klucz, wartosc) {
       const rodzaj = rodzajSkutku(s);
       if (!rodzaj) throw new Error(`${gdzie}: podaj „efekt: true”, „stan”, „obrazenia”, „test”, „zdejmij” albo „opis”`);
       if (s.efekt !== undefined && typeof s.efekt !== "boolean") throw new Error(`${gdzie}: „efekt” musi mieć wartość true albo false`);
+      // Jedna pozycja to jeden skutek: drugi system by po cichu pominął.
+      const rodzaje = [s.efekt && "efekt", s.zdejmij && "zdejmij", s.stan && "stan", s.obrazenia && "obrazenia", s.test && "test"].filter(Boolean);
+      if (rodzaje.length > 1) throw new Error(`${gdzie}: jedna pozycja to jeden skutek, a tu są: ${rodzaje.join(", ")}. Każdy zapisz jako osobną pozycję zaczynającą się od „- ”`);
+      if (s.typ && !s.obrazenia) throw new Error(`${gdzie}: „typ” to typ obrażeń, więc podaj też „obrazenia”, np. „obrazenia: 2”`);
       if (s.stan && !STANY[s.stan]) throw new Error(`${gdzie}: nieznany stan „${s.stan}”. Dozwolone: ${Object.keys(STANY).join(", ")}`);
       if (s.zdejmij && !STANY[s.zdejmij]) throw new Error(`${gdzie}: nieznany stan „${s.zdejmij}”. Dozwolone: ${Object.keys(STANY).join(", ")}`);
       if (s.zdejmij && m !== "wyjscie") throw new Error(`${gdzie}: „zdejmij” działa tylko w liście „wyjscie”`);
@@ -833,6 +841,16 @@ function sprawdzSkutkiObszaru(klucz, wartosc) {
   }
   if (!MOMENTY_SKUTKOW.some(m => w[m].length)) throw new Error(`${klucz}: podaj choć jedną listę skutków (${MOMENTY_SKUTKOW.join(", ")})`);
   return w;
+}
+
+/**
+ * Receptura: skutek „efekt: true” nakłada efekt z pola `czasowy` (albo Zatrucie receptury). Bez nich przycisku
+ * „Nałóż” nie byłoby, więc budowa staje z błędem.
+ */
+function sprawdzEfektSkutkow(system) {
+  if (maCzasowy(system.czasowy) || system.zatrucie > 0) return;
+  const m = MOMENTY_SKUTKOW.find(k => (system.skutkiObszaru?.[k] ?? []).some(s => s.efekt));
+  if (m) throw new Error(`skutkiObszaru.${m}: „efekt: true” nakłada efekt z pola „czasowy”, a ta receptura go nie ma. Dopisz „czasowy” albo zapisz skutek inaczej (np. „stan”)`);
 }
 
 /**
@@ -1174,6 +1192,7 @@ export function dokument(sciezka, { naglowek, opis }) {
   }
   if (typ === "litania" && !system.wezwania.filter(Boolean).length) throw new Error("pole „wezwania” nie może być puste: podaj nazwy Wezwań po kolei, np. [Ukazujący Prawdę, Pokonujący Przeszkody, Bieżący Wśród Błękitu]");
   if (typ === "emanacja") sprawdzWymaganaMoc(system);
+  if (typ === "receptura") sprawdzEfektSkutkow(system);
   if (typ === "piesn") sprawdzPiesn(system);
   if (typ === "archetyp" || typ === "typ") efektyDoPoziomow(system);
   if (typ === "plemie") efektyDoOpcji(system);
