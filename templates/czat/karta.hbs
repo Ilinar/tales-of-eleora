@@ -212,7 +212,7 @@
   {{#if karta.odpoczynek}}
   <div class="przyciski stopka" data-wlasciciel="{{karta.aktor}}">
     {{#if karta.wyleczono}}<span class="zastosowano" data-cofnij="wylecz">{{localize "EL.Karta.wyleczono"}}</span>
-    {{else}}<button type="button" data-akcja="wylecz">{{localize "EL.Karta.wylecz" ile=leczenie}}</button>{{/if}}
+    {{else}}<button type="button" data-akcja="wylecz" data-tooltip="EL.Karta.wyleczOpis">{{localize "EL.Karta.wylecz" ile=leczenie zatrucie=leczenieZatrucia}}</button>{{/if}}
   </div>
   {{/if}}
 
@@ -224,5 +224,21 @@
     {{else}}<button type="button" data-akcja="zmeczeniePodrozy">{{localize "EL.Podroz.przyjmij" ile=podroz.razem}}</button>{{/if}}
   </div>
   {{/if}}
+  {{/if}}
+
+  {{#if karta.okno}}
+  {{#each karta.okno.linie}}<p class="okno-czasu">{{this}}</p>{{/each}}
+  {{/if}}
+
+  {{#if opieka}}
+  <p class="okno-czasu">{{localize "EL.Okno.opiekaPula" zostalo=opieka.zostalo pula=opieka.pula}}</p>
+  {{#each opieka.cele}}
+  <div class="przyciski stopka opieka">
+    <span class="nazwa">{{nazwa}}</span>
+    {{#each klucze}}<span class="zastosowano" data-cofnij="opieka:{{this}}">{{localize "EL.Okno.opiekaWyleczono"}}</span>{{/each}}
+    {{#if ../opieka.zostalo}}<button type="button" data-akcja="opieka" data-cel="{{i}}" data-wlasciciel="{{../karta.aktor}}">{{localize "EL.Okno.opiekaWylecz"}}</button>{{/if}}
+  </div>
+  {{/each}}
+  {{#unless opieka.cele.length}}<p class="okno-czasu">{{localize "EL.Okno.opiekaBezPacjentow"}}</p>{{/unless}}
   {{/if}}
 </div>

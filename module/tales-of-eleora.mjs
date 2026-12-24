@@ -137,6 +137,12 @@ Hooks.once("init", () => {
     scope: "world", config: true, type: Boolean, default: false
   });
 
+  // Akcje Okna w tygodniu (zasady, „Okna”: zwykle jedna, w bardziej intensywnej kampanii MG daje więcej).
+  game.settings.register(SYSTEM_ID, "akcjeOkna", {
+    name: "EL.Ustawienia.akcjeOkna", hint: "EL.Ustawienia.akcjeOknaOpis",
+    scope: "world", config: true, type: Number, default: 1, range: { min: 1, max: 7, step: 1 }
+  });
+
   game.settings.register(SYSTEM_ID, "nakladanieEfektow", {
     name: "EL.Ustawienia.nakladanieEfektow", hint: "EL.Ustawienia.nakladanieEfektowOpis",
     scope: "world", config: true, type: String, default: "recznie",

@@ -9,6 +9,7 @@ import { wierszePuliZAtutow, zamianyAtrybutu, puleAtrybutow, puleIPoziomy, wiers
 import { celeSporu, kluczTestu, nazwaTestu, opcjeTestow } from "./spor.mjs";
 import { odnowPoOdpoczynku, wierszLzySzczescia, wydajZasob } from "../rules/heroizm.mjs";
 import { masciOdpoczynku, wybraneMasci } from "../rules/odpoczynek.mjs";
+import { celeOkna, poOdpoczynku } from "../rules/okno.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { efektyRzutu } from "../rules/towarzysze.mjs";
 import { dodajLiczbyPolozenia } from "../rules/polozenie.mjs";
@@ -39,7 +40,7 @@ function wierszeBonusow(aktor, umiejetnosc) {
  * Wiersze testu umiejętności, samego atrybutu albo statystyki (`{statystyka}`: Hart, Zwinność, Odskok, Bieg).
  * Ten sam opis testu trafia do Wsparcia i do odpowiedzi w teście spornym.
  */
-export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = null }) {
+export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = null, cele = [] }) {
   if (statystyka) return wierszeStatystyki(aktor, statystyka);
   const s = aktor.system;
   const wiersze = zrodlaTestu({
@@ -61,7 +62,7 @@ export function wierszeTestu(aktor, { atrybut, umiejetnosc = null, statystyka = 
   // Warunki z położenia żetonu (Nogi za pas: przeciwnik obok) zaznaczają pozycję same.
   const wlasne = warunkiWlasne(aktor);
   wiersze.push(...wierszePuliZAtutow(dodajLiczbyPolozenia(wlaczWarunki(efektyRzutu(aktor, game.actors), wlasne.spelnione), wlasne.liczby),
-    ["test", atrybut, umiejetnosc].filter(Boolean), puleIPoziomy(s)));
+    ["test", atrybut, umiejetnosc, ...cele].filter(Boolean), puleIPoziomy(s)));
   if (umiejetnosc) {
     wiersze.push(...wierszeZamianyAtrybutu(s.atuty ?? [], { umiejetnosc, atrybut, pule }));
     wiersze.push(...wierszeZamianyUmiejetnosci(aktor, { umiejetnosc, atrybut }));
@@ -210,12 +211,15 @@ export async function testUmiejetnosci(aktor, umiejetnosc, { szybki = false, spo
   });
 }
 
-/** Test atrybutu; `wiersze`: dodatkowe pozycje okna (Odpoczynek: receptury), `przedRzutem` jak w przeprowadzTest. */
-export async function testAtrybutu(aktor, atrybut, { szybki = false, dodatki = {}, domyslnaTrudnosc = 0, podtytul = "", wiersze = [], przedRzutem = null } = {}) {
+/**
+ * Test atrybutu; `wiersze`: dodatkowe pozycje okna (Odpoczynek: receptury), `przedRzutem` jak w przeprowadzTest,
+ * `cele`: dodatkowe cele efektów `pula` (akcje Okna, rules/okno.mjs → celeOkna).
+ */
+export async function testAtrybutu(aktor, atrybut, { szybki = false, dodatki = {}, domyslnaTrudnosc = 0, podtytul = "", wiersze = [], przedRzutem = null, cele = [] } = {}) {
   return przeprowadzTest(aktor, {
     tytul: game.i18n.localize(ATRYBUTY[atrybut].etykieta),
     podtytul: podtytul || game.i18n.localize("EL.Test.samAtrybut"), domyslnaTrudnosc,
-    wiersze: [...wierszeTestu(aktor, { atrybut }), ...wiersze], przedRzutem,
+    wiersze: [...wierszeTestu(aktor, { atrybut, cele }), ...wiersze], przedRzutem,
     szybki, spor: dodatki.odpoczynek || dodatki.podroz ? null : kluczTestu({ atrybut }),
     dodatki: { test: { atrybut, umiejetnosc: null }, ...dodatki }
   });
@@ -281,8 +285,9 @@ export async function testSpecjalny(aktor, indeks, { szybki = false } = {}) {
 }
 
 /**
- * Odpoczynek: kasuje Obuchowe, test Krzepy; karta pokazuje przycisk „Wylecz N Fizycznych” (N = sukcesy + premia receptur).
- * Założenie do potwierdzenia z autorem: każdy sukces leczy 1 obrażenie Fizyczne.
+ * Odpoczynek: kasuje Obuchowe, test Krzepy; karta pokazuje przycisk „Wylecz N Fizycznych i M Zatrucia” (N = sukcesy +
+ * premia receptur, najpierw zmniejsza „Wyleczone magicznie”; M = sukcesy; rules/odpoczynek.mjs → skutekOdpoczynku).
+ * Ustawia znacznik „Odpoczynek w tym tygodniu” (rules/okno.mjs).
  * Odnawia też Kości Brawury (do limitu) i co drugi Odpoczynek Łzy Svara (licznik we fladze `odpoczynkiLez`).
  * Receptury z polem `odpoczynek` (Maść z Zakrzypu) są pozycjami okna do zaznaczenia: leczenie jest większe o ich
  * premię (karta.odpoczynek.premia), a każdej zaznaczonej ubywa jedna sztuka po teście (rules/odpoczynek.mjs).
@@ -296,7 +301,7 @@ export async function odpoczynek(aktor) {
   // Premię zaznaczonych receptur karta dostaje w przedRzutem, zanim powstanie (pole `odpoczynek` jest obiektem).
   const naKarte = { premia: 0 };
   let wybrane = null;
-  const wynik = await testAtrybutu(aktor, "krzepa", { wiersze,
+  const wynik = await testAtrybutu(aktor, "krzepa", { wiersze, cele: celeOkna(aktor.system.okno, "odpoczynek"),
     przedRzutem: wybor => { wybrane = wybraneMasci(wybor.wiersze); naKarte.premia = wybrane.premia; },
     dodatki: { odpoczynek: naKarte, tytul: game.i18n.localize("EL.Odpoczynek.tytul") } });
   if (!wynik) return wynik;
@@ -307,7 +312,11 @@ export async function odpoczynek(aktor) {
       game.i18n.format("EL.Preparat.zostalo", { ile: z.ilosc })].join(" · "))}</p>`, { aktor });
   }
   const odnowa = odnowPoOdpoczynku(aktor.system.heroizm, aktor.getFlag(SYSTEM_ID, "odpoczynkiLez") ?? 0);
-  await aktor.update({ "system.zdrowie.obuchowe": 0, ...odnowa.zmiany, [`flags.${SYSTEM_ID}.odpoczynkiLez`]: odnowa.licznik });
+  // Znacznik „Odpoczynek w tym tygodniu” (rules/okno.mjs); drugi Odpoczynek w tygodniu tylko przypomina, że nie jest darmowy.
+  const okno = poOdpoczynku(aktor.system.okno);
+  await aktor.update({ "system.zdrowie.obuchowe": 0, ...odnowa.zmiany, [`flags.${SYSTEM_ID}.odpoczynkiLez`]: odnowa.licznik,
+    "system.okno": okno.okno });
+  if (okno.kolejny) await naCzat(`<p>${foundry.utils.escapeHTML(game.i18n.localize("EL.Okno.kolejnyOdpoczynek"))}</p>`, { aktor });
   const wrocilo = [odnowa.brawura && "EL.Zasob.odnowionaBrawura", odnowa.lzy && "EL.Zasob.odnowioneLzy"].filter(Boolean);
   if (wrocilo.length) await naCzat(wrocilo.map(k => `<p>${game.i18n.localize(k)}</p>`).join(""), { aktor });
   return wynik;

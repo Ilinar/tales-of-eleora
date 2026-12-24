@@ -69,7 +69,7 @@ function efektDoPliku(e, { cecha = false } = {}) {
     w.mnoznik = e.mnoznik;
   }
   else if (!bezLiczby(e)) w.wartosc = e.wartosc;
-  if (["darmowe", "komenda"].includes(rodzaj) && e.nazwa) w.nazwa = e.nazwa;
+  if (["darmowe", "komenda", "pula"].includes(rodzaj) && e.nazwa) w.nazwa = e.nazwa;
   // Inny koszt działania: nazwa zdolności albo Komendy, z czego na co, okres i co które działanie.
   if (rodzaj === "ulga") {
     if (["zdolnosc", "akcja", "komenda"].includes(e.cel) && e.nazwa) w.nazwa = e.nazwa;

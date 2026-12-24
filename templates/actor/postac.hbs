@@ -115,4 +115,25 @@
     </div>
     {{/each}}
   </section>
+
+  <section class="ramka okno-czasu">
+    <h3 data-tooltip="EL.Okno.opis">{{localize "EL.Okno.tytul"}}</h3>
+    <div class="stat {{#if oknoCzasu.przekroczone}}przekroczone{{/if}}"><label>{{localize "EL.Okno.akcjeTygodnia"}}</label>
+      <input type="number" name="system.okno.akcje" value="{{oknoCzasu.akcje}}" min="0"> <span class="wyliczone">/ {{oknoCzasu.limit}}</span></div>
+    <div class="stat" data-tooltip="EL.Okno.odpoczynekOpis"><label>{{localize "EL.Okno.odpoczynekTygodnia"}}</label>
+      <input type="checkbox" name="system.okno.odpoczynek" {{checked oknoCzasu.odpoczynek}}></div>
+    <p class="wskazowka">{{localize "EL.Okno.historia"}}: {{#if oknoCzasu.historia}}{{oknoCzasu.historia}}{{else}}{{localize "EL.Okno.historiaPusta"}}{{/if}}</p>
+    <div class="przyciski">
+      <button type="button" data-action="akcja" data-akcja="nowyTydzien" data-tooltip="EL.Okno.nowyTydzienOpis">{{localize "EL.Okno.nowyTydzien"}}</button>
+      <button type="button" data-action="akcja" data-akcja="noweOkno" data-tooltip="EL.Okno.noweOknoOpis">{{localize "EL.Okno.noweOkno"}}</button>
+    </div>
+    <div class="przyciski">
+      <button type="button" data-action="akcja" data-akcja="odpoczynek" data-tooltip="EL.Odpoczynek.opis">{{localize "EL.Odpoczynek.tytul"}}</button>
+      <button type="button" data-action="akcja" data-akcja="relacje" data-tooltip="EL.Okno.relacjeOpis">{{localize "EL.Okno.akcje.relacje"}}</button>
+      <button type="button" data-action="akcja" data-akcja="poszukiwania" data-tooltip="EL.Okno.poszukiwaniaOpis">{{localize "EL.Okno.akcje.poszukiwania"}}</button>
+      <button type="button" data-action="akcja" data-akcja="opieka" data-tooltip="EL.Okno.opiekaOpisOkna">{{localize "EL.Okno.akcje.opieka"}}</button>
+      <button type="button" data-action="akcja" data-akcja="podroz" data-tooltip="EL.Podroz.opis">{{localize "EL.Podroz.tytul"}}</button>
+    </div>
+    <p class="wskazowka">{{localize "EL.Okno.wskazowka"}}</p>
+  </section>
 </section>

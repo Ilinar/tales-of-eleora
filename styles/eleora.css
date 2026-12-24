@@ -387,6 +387,9 @@
 .eleora-karta .przyciski { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.3rem; }
 .eleora-karta .przyciski button { flex: 1 1 auto; width: auto; line-height: 1.5; padding: 0 0.4rem; font-size: 0.9em; }
 .eleora-karta .przyciski button.glowny { font-weight: bold; }
+/* Opieka Medyczna: wiersz pacjenta (nazwa, napisy wyleczonych punktów, przycisk). */
+.eleora-karta .przyciski.opieka { align-items: center; }
+.eleora-karta .przyciski.opieka .nazwa { flex: 1 1 100%; font-weight: bold; }
 .eleora-karta .obrazenia { margin: 0.2rem 0; padding-left: 1.2rem; }
 .eleora-karta .rozbicie { font-size: 0.8em; opacity: 0.75; }
 :is(.eleora-karta, .eleora-nakladanie) .zastosowano { font-size: 0.85em; color: #2f6b2f; font-style: italic; align-self: center; }

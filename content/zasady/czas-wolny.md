@@ -8,7 +8,7 @@ Zwykle w każdym tygodniu Okna postać wykonuje jeden darmowy odpoczynek, a pona
 
 Jeśli wasza kampania dzieje się szybko, Mistrz Gry może zdecydować, że podczas każdego dłuższego odpoczynku (nocleg, obozowanie) gracze mogą podjąć jedną akcję (z wyjątkiem pracy).
 
-*W Foundry: akcje Okna w tygodniu liczy MG albo gracz sam.*
+*W Foundry: na zakładce Postać jest ramka „Czas wolny (Okno)”. Licznik pokazuje akcje Okna w tym tygodniu, a obok jest znacznik Odpoczynku w tym tygodniu i lista akcji w tym Oknie. Ile akcji przypada na tydzień, MG ustawia w ustawieniach systemu („Akcje Okna w tygodniu”). Licznik niczego nie blokuje: akcja ponad limit tylko ostrzega w czacie. Przycisk „Nowy tydzień” zeruje licznik i znacznik Odpoczynku oraz odnawia Kości Brawury, a „Nowe Okno” dodatkowo czyści listę akcji. Gdy MG pozwoli na akcję poza limitem, odznacz w jej oknie „Licz jako akcję Okna”.*
 
 Oto akcje, które postacie graczy mogą wykonać w wolnym czasie:
 
@@ -26,7 +26,7 @@ Magiczne leczenie niemal natychmiast zasklepia rany i odbudowuje tkankę, ale tk
 
 *Ze strony zasad, rozdział „I – Zasady”, część „Obrona i Życie”.*
 
-*W Foundry: przycisk „Odpoczynek” w ramce „Zdrowie” na zakładce Bitwa kasuje obrażenia Ogłuszające i rzuca test Krzepy, a przycisk na karcie testu w czacie leczy obrażenia Fizyczne. Okno Magicznego Leczenia to pole „Wyleczone magicznie” w tej samej ramce: sukcesy najpierw zmniejszają to pole, więc gracz poprawia je i obrażenia Fizyczne ręcznie. Zatrucie gracz też zmniejsza sam.*
+*W Foundry: przycisk „Odpoczynek” jest w ramce „Zdrowie” na zakładce Bitwa i w ramce „Czas wolny (Okno)” na zakładce Postać. Kasuje obrażenia Ogłuszające i rzuca test Krzepy. Przycisk „Wylecz” na karcie testu w czacie leczy tyle obrażeń Fizycznych i punktów Zatrucia, ile jest sukcesów. Okno Magicznego Leczenia to pole „Wyleczone magicznie” w ramce „Zdrowie”: leczenie najpierw zmniejsza to pole, a dopiero reszta zmniejsza obrażenia Fizyczne. Prawy klik na napisie po leczeniu cofa leczenie. Odpoczynek zaznacza „Odpoczynek w tym tygodniu”, a drugi Odpoczynek w tym samym tygodniu przypomina w czacie, że nie jest darmowy.*
 
 ### Trening
 
@@ -36,7 +36,7 @@ Dzięki jednej akcji treningu możesz nauczyć się dowolnej zdolności, zaklęc
 
 Gdy rozwijasz Umiejętność bądź Atrybut, możesz wykonać akcje treningu, by zmniejszyć jego koszt. Wykonaj test rozwijanej umiejętności bądź atrybutu – za każdy sukces zmniejsz koszt rozwoju o 1 punkt doświadczenia – gdy wyrzucisz 0 sukcesów, trening się nie udaje. Koszt nie może spaść poniżej połowy podstawowego kosztu danej umiejętności. Taki trening można rozpocząć przed zdobyciem wymaganych punktów doświadczenia, lecz podczas ostatniej akcji treningu gracz musi już mieć ich odpowiednią liczbę. Trening nie musi być ciągły.
 
-*W Foundry: test rzuca się zwykłym testem z karty postaci. Karta liczy pełny koszt rozwoju, więc zniżkę gracz i MG uwzględniają sami, np. dopisując zaoszczędzone PD do zdobytego doświadczenia na zakładce Doświadczenie.*
+*W Foundry: test rzuca się zwykłym testem z karty postaci. Karta liczy pełny koszt rozwoju, więc zniżkę gracz i MG uwzględniają sami, np. dopisując zaoszczędzone PD do zdobytego doświadczenia na zakładce Doświadczenie. Licznik akcji Okna w ramce „Czas wolny (Okno)” na zakładce Postać zwiększ o 1.*
 
 ### Relacje
 
@@ -44,7 +44,7 @@ Możesz poświęcić tydzień na skupienie się na relacjach – na rodzinie, pa
 
 Każda akcja poświęcona relacjom pozwala uzyskać 1 Kość Heroizmu.
 
-*W Foundry: gracz dopisuje Kość Heroizmu w ramce „Heroizm” na zakładce Bitwa.*
+*W Foundry: przycisk „Relacje” w ramce „Czas wolny (Okno)” na zakładce Postać dodaje 1 Kość Heroizmu i liczy akcję Okna. Gdy Kości jest więcej niż limit z Woli, czat to zaznacza, a Kość zostaje dopisana.*
 
 ### Poszukiwania
 
@@ -62,7 +62,7 @@ Gdy szukasz jakiejś informacji, możesz zanurzyć się w księgach – czy to w
 
 Alternatywną formą poszukiwań jest Plotkowanie, czyli rozpytywanie ludzi i poruszanie siatki kontaktów. Gdy szukasz informacji w ten sposób, wykonaj test Blefu o ustalonej przez Mistrza Gry trudności.
 
-*W Foundry: gracz rzuca zwykły test tej umiejętności z karty postaci, a Trudność ustala MG.*
+*W Foundry: przycisk „Poszukiwania” w ramce „Czas wolny (Okno)” na zakładce Postać pyta o rodzaj (Szukanie przedmiotów, Szperanie w księgach albo Plotkowanie) i rzuca test Handlowania, Wiedzy albo Blefu. Trudność wpisz w oknie testu. Gdy MG wybierze inną umiejętność do szperania, rzuć zwykły test tej umiejętności z karty postaci i zwiększ licznik akcji Okna o 1.*
 
 ### Praca
 
@@ -105,10 +105,10 @@ Twoja postać może zdecydować się na udział w nielegalnych walkach bądź tu
 
 > *Na przykład postać postanawia wziąć udział w nielegalnych walkach, wykonuje test Broni Ciężkiej na 8 kostkach. Udało jej się wyrzucić 4 sukcesy, więc na koniec tygodnia zarabia 40 groszy i otrzymuje 4 Obrażenia Fizyczne.*
 
-*W Foundry (Praca): gracz rzuca zwykły test z karty postaci, liczy zarobek sam i wpisuje go do sakiewki na zakładce Ekwipunek. Premię Narzędzi Alchemicznych wpisuje w oknie testu jako dodatkowe kości, a obrażenia z Walk zadaje sobie ręcznie.*
+*W Foundry (Praca): gracz rzuca zwykły test z karty postaci, liczy zarobek sam i wpisuje go do sakiewki na zakładce Ekwipunek. Premię Narzędzi Alchemicznych wpisuje w oknie testu jako dodatkowe kości, a obrażenia z Walk zadaje sobie ręcznie. Licznik akcji Okna w ramce „Czas wolny (Okno)” na zakładce Postać zwiększ o 1.*
 
 #### Opieka Medyczna
 
 Prócz używania Medycyny do Pracy Zarobkowej możesz jej używać do opieki nad rannymi towarzyszami. Wykonaj test Medycyny – za każdy sukces możesz uleczyć jeden punkt życia jednej postaci; sukcesy możesz dowolnie rozdzielić między pacjentów, którymi się opiekujesz.
 
-*W Foundry: gracz rzuca test Medycyny z karty postaci, a wyleczone punkty gracze albo MG odejmują od obrażeń na kartach pacjentów ręcznie.*
+*W Foundry: przycisk „Opieka Medyczna” w ramce „Czas wolny (Okno)” na zakładce Postać pyta o pacjentów (postacie wskazane klawiszem T są już zaznaczone) i rzuca test Medycyny. Na karcie testu w czacie każdy pacjent ma przycisk „Wylecz 1”, który leczy mu 1 obrażenie Fizyczne, dopóki starcza sukcesów. Prawy klik na napisie „−1” cofa ten punkt. Na liście akcji w tym Oknie Opieka liczy się jako Praca. Że pacjent w tym tygodniu odpoczywa, system nie sprawdza.*

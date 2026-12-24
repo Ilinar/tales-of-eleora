@@ -287,6 +287,9 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
      przeciwnika? Przyjęte: tak.
 119. **Przewaga** (Awanturnik, poziom 8): czy „właśnie podniesiona” broń to tylko pierwszy atak po Zgarnięciu, czy
      wszystkie ataki tą bronią w tej turze? Przyjęte: każdy atak Bronią Improwizowaną w turze Zgarnięcia.
+123. **Niespokojna dusza** (Turianie): czy Odpoczynek liczy się jako „akcja okien”? Czy premia dotyczy ostatniej
+     akcji tygodnia czy całego Okna? Przyjęte: Odpoczynek się nie liczy, premia przy każdej akcji, gdy żadna się nie
+     powtórzyła.
 120. **Mistrz Trucia** (Truciciel): czy przy jednej aktywowanej dawce broń naprawdę nic nie traci (wtedy trucizna
      starcza bez końca)? Przyjęte: tak, dosłownie.
 121. **Wstrząs** (Truciciel): czy Odporność zmniejsza jego obrażenia Ogłuszające? Przyjęte: tak, jak Obuchowe.
@@ -563,6 +566,10 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     przed pierwszą akcją w turze? Przyjęte: wraca; tylko postacie po niej; tak.
 93. **Szybka kampania**: czy przy wariancie „akcja przy każdym dłuższym odpoczynku” postać ma też Odpoczynek z
     leczeniem przy każdym noclegu? Przyjęte: tak jak dziś, Odpoczynek klika gracz, kiedy MG pozwoli.
+94. **Odpoczynek i Magiczne Leczenie**: czy sukcesy zużyte na rany „wyleczone magicznie” już nie leczą obrażeń
+    Fizycznych, czy pole magii mówi tylko, które rany goją się pierwsze? Przyjęte: zużyte sukcesy nie leczą drugi raz.
+95. **Opieka Medyczna**: czy „punkt życia” to tylko obrażenia Fizyczne, czy też Zatrucie albo Obuchowe? Przyjęte:
+    tylko Fizyczne.
 51. **Wzmocnienia przy Na Kogoś**: Na Kogoś to test sporny przeciw Obronie celu, bez stałej Trudności. Ogólna zasada
     mówi, że każde Wzmocnienie podnosi Trudność inkantacji o Poziom zaklęcia. Czy w teście spornym Wzmocnienia też
     podnoszą Trudność, czy kosztują coś innego? Przyjęte: podnoszą, jak w każdym innym teście.

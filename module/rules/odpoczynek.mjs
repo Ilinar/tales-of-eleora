@@ -39,3 +39,21 @@ export function wybraneMasci(wiersze = []) {
 export function leczenieOdpoczynku(sukcesy, odpoczynek) {
   return Math.max(0, Number(sukcesy) || 0) + Math.max(0, Number(odpoczynek?.premia) || 0);
 }
+
+/**
+ * Skutek przycisku na karcie Odpoczynku (zasady, „Odpoczynek” i „Magiczne Leczenie”): pula leczenia (sukcesy + premia
+ * receptur) najpierw zmniejsza obrażenia zapisane jako wyleczone magicznie (`magia`), a reszta leczy obrażenia
+ * Fizyczne. Zatrucie spada o tyle, ile było sukcesów (premia receptur leczy tylko Zdrowie).
+ * @param {{fizyczne?: number, magia?: number, zatrucie?: number}} stan  obecne liczby postaci
+ * @param {{sukcesy: number, premia?: number}} wynik
+ * @returns {{fizyczne: number, magia: number, zatrucie: number, zMagii: number, zFizycznych: number, zZatrucia: number}}
+ *   nowe liczby i ile ubyło z każdej
+ */
+export function skutekOdpoczynku({ fizyczne = 0, magia = 0, zatrucie = 0 } = {}, { sukcesy = 0, premia = 0 } = {}) {
+  const n = v => Math.max(0, Math.floor(Number(v) || 0));
+  const pula = leczenieOdpoczynku(sukcesy, { premia });
+  const zMagii = Math.min(pula, n(magia));
+  const zFizycznych = Math.min(pula - zMagii, n(fizyczne));
+  const zZatrucia = Math.min(n(sukcesy), n(zatrucie));
+  return { fizyczne: n(fizyczne) - zFizycznych, magia: n(magia) - zMagii, zatrucie: n(zatrucie) - zZatrucia, zMagii, zFizycznych, zZatrucia };
+}

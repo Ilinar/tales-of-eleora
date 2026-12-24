@@ -497,6 +497,21 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   warcie. Inna możliwość: dystans zamiast godzin, test na każdy odcinek, podróż drużyny naraz, Odpoczynek zdejmuje
   Zmęczenie, tempo tylko pieszo. Zmiana: `module/rules/podroz.mjs`, `module/walka/podroz.mjs` i `PODROZ`
   w `module/config.mjs`.
+- **Czas wolny (Okno)**: ramka na zakładce Postać liczy akcje Okna w tygodniu (limit ustawia MG w ustawieniach świata,
+  domyślnie 1) i tylko ostrzega po przekroczeniu; każda akcja ma pole „Licz jako akcję Okna” na wyjątki. Lista akcji
+  zapisuje rodzaj, nie wariant (Poszukiwania to jedna akcja), a Opieka Medyczna liczy się jako Praca. „Nowy tydzień”
+  odnawia też Kości Brawury. Inna możliwość: limit na karcie postaci, osobne warianty Poszukiwań. Zmiana:
+  `module/walka/okno.mjs`, `module/rules/okno.mjs`, ustawienie `akcjeOkna` w `module/tales-of-eleora.mjs`.
+- **Odpoczynek według strony**: każdy sukces leczy 1 obrażenie Fizyczne i 1 punkt Zatrucia; najpierw zmniejsza pole
+  „Wyleczone magicznie”, a te sukcesy nie leczą już obrażeń Fizycznych; premia maści leczy tylko obrażenia. Odpoczynek
+  nie zużywa akcji Okna, drugi w tygodniu tylko przypomina, że nie jest darmowy. Inna możliwość: pole magii tylko
+  wskazuje kolejność, drugi Odpoczynek liczy akcję. Zmiana: `skutekOdpoczynku` w `module/rules/odpoczynek.mjs`
+  i `odpoczynek()` w `module/walka/testy.mjs`.
+- **Opieka Medyczna** leczy obrażenia Fizyczne pacjentów („punkt życia”), przyciskami „Wylecz 1” na karcie; to, że
+  pacjent odpoczywa, system tylko przypomina. Zmiana: `opiekaZKarty` w `module/czat/karty.mjs`.
+- **Cechy plemion w Oknie** (Współpraca, Niespokojna dusza, A co u ciebie?) to pozycje do zaznaczenia w oknie testu;
+  Niespokojna dusza pokazuje się tylko, gdy żadna akcja w tym Oknie się nie powtarza. Zmiana: nagłówki YAML plemion
+  i `celeOkna` w `module/walka/okno.mjs`.
 - **Ciężar w podróży** (Zasada Alternatywna, włącza ją MG w ustawieniach świata): przy każdym naliczeniu (po 8
   godzinach, potem po każdych rozpoczętych 4) każdy rozpoczęty punkt Ciężaru ponad Udźwig daje 1 punkt Zmęczenia.
   Inna możliwość: zaokrąglać w dół, naliczać raz. Zmiana: `ciezarWPodrozy` i `PODROZ.ciezar`. Zwykłe przeciążenie

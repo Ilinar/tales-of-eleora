@@ -16,6 +16,7 @@ import { inkantujModlitwe, doksologia, wywolanie, daneSekcjiWiary, maWiare } fro
 import { skupienieMocy, wyladowanieMocy, rozladowanieMocy, oczyszczenie, wybuchReczny, inkantujPiesn, daneSekcjiEmocji, maEmocje } from "../walka/emocje.mjs";
 import { testUmiejetnosci, testAtrybutu, testSpecjalny, testStatystyki, odpoczynek } from "../walka/testy.mjs";
 import { podroz } from "../walka/podroz.mjs";
+import { relacje, poszukiwania, opieka, nowyTydzienOkna, noweOknoPostaci } from "../walka/okno.mjs";
 import { atakuj, rzutObrony, przeladuj } from "../walka/atak.mjs";
 import { PIESCI, bronieDoAtaku, poPrzeladowaniu } from "../rules/bron.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -338,7 +339,14 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       opisHTML: await foundry.applications.ux.TextEditor.implementation.enrichHTML(s.opis.tekst, { relativeTo: aktor, secrets: aktor.isOwner }),
       akcjeKlasa: s.akcje.wartosc < 0 ? "przekroczone" : "",
       reakcjeKlasa: s.reakcje.wartosc < 0 ? "przekroczone" : "",
-      zdrowieKlasa: s.zdrowie.value <= 0 ? "krytyczne" : ""
+      zdrowieKlasa: s.zdrowie.value <= 0 ? "krytyczne" : "",
+      // Ramka „Czas wolny (Okno)” (walka/okno.mjs): licznik akcji w tygodniu wobec limitu z ustawień i akcje w tym Oknie.
+      oknoCzasu: {
+        akcje: s.okno?.akcje ?? 0, limit: game.settings.get(SYSTEM_ID, "akcjeOkna"),
+        przekroczone: (s.okno?.akcje ?? 0) > game.settings.get(SYSTEM_ID, "akcjeOkna"),
+        odpoczynek: !!s.okno?.odpoczynek,
+        historia: (s.okno?.historia ?? []).map(k => L(`EL.Okno.akcje.${k}`)).join(", ")
+      }
     });
   }
 
@@ -959,11 +967,25 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       });
       if (!umiejetnosc) return;
     }
-    const wynik = podniesDarmowy(item.system, nr, umiejetnosc, aktor.system.umiejetnosci[umiejetnosc]?.poziom);
-    if (!wynik) return;
-    await aktor.update({ [`system.umiejetnosci.${umiejetnosc}.poziom`]: wynik.poziom });
-    await item.update({ "system.wybor": wynik.wybor });
+    // Szybki podwójny klik: drugi czeka, aż skończy się pierwszy zapis, i nie podnosi drugi raz (zajęty poziom).
+    const klucz = `${item.uuid}:${nr}`;
+    if (ArkuszPostaci.#podnoszone.has(klucz)) return;
+    ArkuszPostaci.#podnoszone.add(klucz);
+    try {
+      // Po oknie wyboru stan mógł się zmienić: sprawdź jeszcze raz, czy poziom jest wolny.
+      if (darmowePoziomy(item.system)[nr]?.poziom > 0) return;
+      const wynik = podniesDarmowy(item.system, nr, umiejetnosc, aktor.system.umiejetnosci[umiejetnosc]?.poziom);
+      if (!wynik) return;
+      // Najpierw zapamiętaj wybór, potem podnieś umiejętność.
+      await item.update({ "system.wybor": wynik.wybor });
+      await aktor.update({ [`system.umiejetnosci.${umiejetnosc}.poziom`]: wynik.poziom });
+    } finally {
+      ArkuszPostaci.#podnoszone.delete(klucz);
+    }
   }
+
+  /** Darmowe poziomy, które właśnie się zapisują (`uuid zdolności:nr`). */
+  static #podnoszone = new Set();
 
   /** Cofnięcie darmowego poziomu: umiejętność traci ten poziom (jeśli wciąż go ma), a „Podnieś” wraca. */
   static async #darmowyCofnij(ev, el) {
@@ -994,6 +1016,11 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       case "wyczyscCele": return a.wyczyscCele();
       case "odpoczynek": return odpoczynek(a);
       case "podroz": return podroz(a);
+      case "relacje": return relacje(a);
+      case "poszukiwania": return poszukiwania(a);
+      case "opieka": return opieka(a);
+      case "nowyTydzien": return nowyTydzienOkna(a);
+      case "noweOkno": return noweOknoPostaci(a);
       case "inicjatywa": return a.rollInitiative({ createCombatants: true });
       case "atakBezBroni": return atakuj(a, null, { szybki: ev.shiftKey, koszt: el.dataset.koszt ?? "akcja" });
       case "magiczneGesty": return a.magiczneGesty();

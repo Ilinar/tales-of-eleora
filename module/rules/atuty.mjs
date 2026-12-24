@@ -148,6 +148,7 @@ export function policzWiersz(w, ile) {
  *   rodzaj ataku i broni; w obronie same `rodzaje` założonych broni. Efekt z `atak` albo `rodzajBroni` jest tylko
  *   przy pasującym ataku i broni (Orle Oko: `atak: celowanie` z `prog: 3`, Zaplanowana Reakcja: broń Szermiercza).
  * Wiersze o wartości 0 (np. Siła 0 przy `naPoziom`) są pomijane. `zaKazde`: premia zależna od liczby (wierszZaLiczbe).
+ * Etykieta to nazwa atutu, a z `nazwa` w efekcie „atut: nazwa” (cecha plemienia: „Leorianie: Współpraca”).
  */
 export function wierszePuliZAtutow(efekty, cele, pule = {}, atak = null) {
   return efekty.filter(e => e.rodzaj === "pula" && cele.includes(e.cel))
@@ -156,7 +157,7 @@ export function wierszePuliZAtutow(efekty, cele, pule = {}, atak = null) {
     .filter(e => !e.rodzajBroni || (atak?.rodzaje ?? []).includes(e.rodzajBroni))
     // `zCelowania`: kości zależne od Celowania na celu (Orle Oko, Perfekcyjna Celność); w ataku jednym testem na kilka
     // celów liczą się tylko wobec pierwszego (rules/celowanie.mjs → kosciCelowaniaPuli).
-    .map(e => wierszZaLiczbe({ etykieta: e.zrodlo, wartosc: n(e.wartosc) * (e.naPoziom ? n(pule[e.naPoziom]) : 1), aktywne: e.zawsze !== false, atut: true,
+    .map(e => wierszZaLiczbe({ etykieta: e.nazwa ? `${e.zrodlo}: ${e.nazwa}` : e.zrodlo, wartosc: n(e.wartosc) * (e.naPoziom ? n(pule[e.naPoziom]) : 1), aktywne: e.zawsze !== false, atut: true,
       ...(e.atak === "celowanie" || e.gdy === "celCelowanie" ? { zCelowania: true } : {}) }, e))
     .filter(w => w.wartosc || w.liczba);
 }

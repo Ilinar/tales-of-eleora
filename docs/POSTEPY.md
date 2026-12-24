@@ -637,10 +637,27 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   z kompendium od nowa, bo stare kopie w świecie nie mają liczby godzin); przyjęcie Zmęczenia przez gracza i przez MG;
   Kość Heroizmu po teście tempa; 5. punkt Zmęczenia razem z Wyczerpaniem (utrata przytomności); wygląd okna w ciemnym motywie.
 
+### Czas wolny (Okna) (jeszcze niesprawdzony w Foundry)
+- **Ramka „Czas wolny (Okno)”** na zakładce Postać: licznik akcji Okna w tym tygodniu (limit ustawia MG w ustawieniach
+  świata, domyślnie 1), znacznik Odpoczynku w tym tygodniu i lista akcji w tym Oknie. Licznik niczego nie blokuje:
+  akcja ponad limit tylko ostrzega w czacie. „Nowy tydzień” zeruje licznik i znacznik i odnawia Kości Brawury, a „Nowe
+  Okno” czyści też listę akcji. W ramce są też przyciski Odpoczynek i Podróż.
+- **Relacje** dodają 1 Kość Heroizmu. **Poszukiwania** pytają o rodzaj i rzucają test Handlowania, Wiedzy albo Blefu.
+  **Opieka Medyczna** pyta o pacjentów i rzuca test Medycyny, a na karcie w czacie każdy pacjent ma przycisk „Wylecz 1”,
+  dopóki starcza sukcesów; prawy klik na „−1” cofa punkt. W oknie każdej akcji jest pole „Licz jako akcję Okna”.
+- **Odpoczynek według strony:** każdy sukces leczy 1 obrażenie Fizyczne i 1 punkt Zatrucia, a leczenie najpierw
+  zmniejsza pole „Wyleczone magicznie”. Drugi Odpoczynek w tygodniu przypomina, że nie jest darmowy.
+- **Cechy plemion:** Współpraca (Leorianie), Niespokojna dusza (Turianie) i A co u ciebie? (Rzeczniacy) to pozycje do
+  zaznaczenia w oknie testu.
+- **Sprawdźcie szczególnie:** Opiekę Medyczną z pacjentem innego gracza (z MG i bez MG); cofanie punktu; Odpoczynek
+  postaci leczonej magicznie; ostrzeżenie ponad limit; wygląd ramki na karcie i karty Opieki w ciemnym motywie.
+
 ## Jak przyjęliśmy niejasne zasady
 
 Te rozstrzygnięcia są wpisane w system. Jeśli przy stole coś działa inaczej, zgłoście to.
-- Odpoczynek kasuje obrażenia Obuchowe. Potem jest test Krzepy, w którym każdy sukces leczy 1 obrażenie Fizyczne.
+- Odpoczynek kasuje obrażenia Obuchowe. Potem jest test Krzepy, w którym każdy sukces leczy 1 obrażenie Fizyczne
+  i 1 punkt Zatrucia. Leczenie najpierw zmniejsza pole „Wyleczone magicznie”, dopiero reszta zmniejsza obrażenia
+  Fizyczne. Premia Maści z Zakrzypu leczy tylko obrażenia, nie Zatrucie.
 - Postać może mieć najwyżej 3 Krwawienia, każde z własnym poziomem (1–3) i czasem. Na koniec tury zadają razem tyle
   obrażeń, ile wynosi suma poziomów, ale najwyżej 3. Czwarte Krwawienie się nie nakłada i nie odnawia czasu poprzednich.
 - Tamowanie Krwawienia: Trudność 2, +1 za każde kolejne Krwawienie. Jeden udany test tamuje wszystkie Krwawienia:

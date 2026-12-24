@@ -17,8 +17,9 @@ import { wykonaj, zarejestruj, wykonajUMG, zarejestrujWKolejce, uprawniony, auto
 import { zapiszZastosowanie, zarejestrujRodzajCofania, podepnijNapisy, oznaczCofnieteSamo, cofnietoSamo } from "./cofanie.mjs";
 import { poTrafieniu } from "../walka/pamiec.mjs";
 import { obrazeniaNaLinii, obrazeniaAtakuNaWylot } from "../rules/linia.mjs";
-import { leczenieOdpoczynku } from "../rules/odpoczynek.mjs";
+import { leczenieOdpoczynku, skutekOdpoczynku } from "../rules/odpoczynek.mjs";
 import { zmeczenieKarty, zmeczenieZTempa } from "../rules/podroz.mjs";
+import { rozdzielLeczenie } from "../rules/okno.mjs";
 import { wynikiWobecCelu } from "../rules/celowanie.mjs";
 import { opisKoncaStanu, silaPostaci } from "./koniec-stanu.mjs";
 
@@ -197,6 +198,13 @@ function kontekstPodrozy(podroz, ocena) {
   };
 }
 
+/** Opieka Medyczna: pula, ile zostało i pacjenci z kluczami wyleczonych punktów (każdy napis cofa jeden punkt). */
+function kontekstOpieki(opieka, ocena) {
+  const cele = (opieka.cele ?? []).map((c, i) => ({ i, nazwa: c.nazwa, klucze: c.klucze ?? [] }));
+  const pula = Math.max(0, ocena.sukcesy);
+  return { pula, zostalo: rozdzielLeczenie(pula, cele.map(c => c.klucze.length)).zostalo, cele };
+}
+
 function kontekst(karta) {
   const ocena = ocenKarte(karta);
   const prog = karta.prog ?? 4;
@@ -214,9 +222,11 @@ function kontekst(karta) {
     rodzajObrona: karta.rodzaj === "obrona",
     trybProg: karta.trybProg,
     // Odpoczynek: sukcesy + premia z zaznaczonych receptur (Maść z Zakrzypu).
-    ...(karta.odpoczynek ? { leczenie: leczenieOdpoczynku(ocena.sukcesy, karta.odpoczynek) } : {}),
+    ...(karta.odpoczynek ? { leczenie: leczenieOdpoczynku(ocena.sukcesy, karta.odpoczynek), leczenieZatrucia: Math.max(0, ocena.sukcesy) } : {}),
     // Podróż szybszym tempem: Zmęczenie z drogi i Ciężaru + brakujące sukcesy testu Krzepy (rules/podroz.mjs).
-    ...(karta.podroz ? { podroz: kontekstPodrozy(karta.podroz, ocena) } : {})
+    ...(karta.podroz ? { podroz: kontekstPodrozy(karta.podroz, ocena) } : {}),
+    // Opieka Medyczna: sukcesy testu Medycyny do rozdzielenia między pacjentów (rules/okno.mjs → rozdzielLeczenie).
+    ...(karta.opieka ? { opieka: kontekstOpieki(karta.opieka, ocena) } : {})
   };
   // Okrzyk „przebicia”: zamiast Zaliczeń z sukcesów karta pokazuje przebicia każdego celu sporu.
   if (karta.okrzyk?.przebicia) ctx.przebiciaOkrzyku = true;
@@ -377,6 +387,14 @@ const OPERACJE = {
   /** Podróż: Zmęczenie przyjęte (liczba na napisie; `cofnij`: przycisk wraca). */
   zmeczeniePrzyjete(karta, { ile = 0, cofnij = false } = {}) {
     karta.zmeczeniePrzyjete = cofnij ? 0 : Math.max(0, Number(ile) || 0);
+  },
+  /** Opieka Medyczna: punkt wyleczony u pacjenta `cel` (`klucz`: numer kliknięcia; `cofnij`: napis znika, punkt wraca do puli). */
+  opieka(karta, { cel, klucz, cofnij = false }) {
+    const c = karta.opieka?.cele?.[cel];
+    if (!c) return;
+    const klucze = (c.klucze ?? []).filter(k => k !== klucz);
+    c.klucze = cofnij ? klucze : [...klucze, klucz];
+    if (!cofnij) karta.opieka.nastepny = Math.max(Number(karta.opieka.nastepny) || 0, klucz) + 1;
   }
 };
 
@@ -525,7 +543,11 @@ async function celowanieZKarty({ wiadomosc, cel }, nadawca) {
     dane: { cel, klucz: "celowanie" }, opis: game.i18n.localize("EL.Karta.celowanieDodane") });
 }
 
-/** Odpoczynek: przycisk „Wylecz N Fizycznych” (aktywny MG albo, bez MG, właściciel postaci). Maść zużyta w teście nie wraca. */
+/**
+ * Odpoczynek: przycisk „Wylecz N Fizycznych i M Zatrucia” (aktywny MG albo, bez MG, właściciel postaci). Pula najpierw
+ * zmniejsza „Wyleczone magicznie”, reszta leczy Fizyczne (rules/odpoczynek.mjs → skutekOdpoczynku). Maść zużyta
+ * w teście nie wraca.
+ */
 async function wyleczZKarty({ wiadomosc }, nadawca) {
   const message = game.messages.get(wiadomosc);
   const karta = message && kartaZWiadomosci(message);
@@ -533,12 +555,13 @@ async function wyleczZKarty({ wiadomosc }, nadawca) {
   if (!autorWiarygodny(message, karta.aktor)) return;
   const aktor = await fromUuid(karta.aktor);
   if (!aktor || !uprawniony(nadawca, karta.aktor) || !wiadomoscDoZapisu(message)) return;
-  const ile = leczenieOdpoczynku(ocenKarte(karta).sukcesy, karta.odpoczynek);
+  const w = skutekOdpoczynku({ fizyczne: aktor.system.zdrowie.fizyczne, magia: aktor.system.zdrowie.magia, zatrucie: aktor.system.zatrucie?.wartosc },
+    { sukcesy: ocenKarte(karta).sukcesy, premia: karta.odpoczynek?.premia });
   await zmienKarte(message, { typ: "wyleczono" });
-  const { zmiany } = await aktor.zapiszZmiany(() =>
-    aktor.update({ "system.zdrowie.fizyczne": Math.max(0, aktor.system.zdrowie.fizyczne - ile) }));
+  const { zmiany } = await aktor.zapiszZmiany(() => aktor.update({
+    "system.zdrowie.fizyczne": w.fizyczne, "system.zdrowie.magia": w.magia, "system.zatrucie.wartosc": w.zatrucie }));
   await zapiszZastosowanie(message, { klucz: "wylecz", rodzaj: "wylecz", kto: nadawca, aktor, zmiany,
-    opis: game.i18n.format("EL.Karta.wyleczonoIle", { ile }) });
+    opis: game.i18n.format("EL.Karta.wyleczonoOdpoczynek", { fizyczne: w.zFizycznych, magia: w.zMagii, zatrucie: w.zZatrucia }) });
 }
 
 /**
@@ -558,6 +581,30 @@ async function zmeczenieZKarty({ wiadomosc }, nadawca) {
   const { zmiany } = await aktor.zapiszZmiany(() => aktor.zmienStan("zmeczenie", ile));
   await zapiszZastosowanie(message, { klucz: "zmeczeniePodrozy", rodzaj: "zmeczeniePodrozy", kto: nadawca, aktor, zmiany,
     opis: game.i18n.format("EL.Podroz.przyjeto", { ile }) });
+}
+
+/**
+ * Opieka Medyczna: przycisk „Wylecz 1” przy pacjencie leczy mu 1 obrażenie Fizyczne. Pula to sukcesy testu Medycyny
+ * w chwili kliknięcia (Heroizm po rzucie się liczy); rozdziela ją opiekun (właściciel karty albo MG). Każde kliknięcie
+ * ma własny napis, a prawy klik na nim cofa ten punkt. Że pacjent odpoczywa, system nie sprawdza.
+ */
+async function opiekaZKarty({ wiadomosc, cel }, nadawca) {
+  const message = game.messages.get(wiadomosc);
+  const karta = message && kartaZWiadomosci(message);
+  const c = karta?.opieka?.cele?.[cel];
+  if (!c) return;
+  if (!autorWiarygodny(message, karta.aktor)) return;
+  if (!uprawniony(nadawca, karta.aktor) || !wykonawcaMoze(c.aktor) || !wiadomoscDoZapisu(message)) return;
+  const pula = Math.max(0, ocenKarte(karta).sukcesy);
+  if (!rozdzielLeczenie(pula, karta.opieka.cele.map(x => (x.klucze ?? []).length)).zostalo) return;
+  const pacjent = await fromUuid(c.aktor);
+  if (!pacjent?.system?.zdrowie) return;
+  if (!(pacjent.system.zdrowie.fizyczne > 0)) return ui.notifications.warn(game.i18n.format("EL.Okno.opiekaZdrowy", { nazwa: pacjent.name }));
+  const klucz = Number(karta.opieka.nastepny) || 0;
+  await zmienKarte(message, { typ: "opieka", cel, klucz });
+  const { zmiany } = await pacjent.zapiszZmiany(() => pacjent.update({ "system.zdrowie.fizyczne": pacjent.system.zdrowie.fizyczne - 1 }));
+  await zapiszZastosowanie(message, { klucz: `opieka:${klucz}`, rodzaj: "opieka", kto: nadawca, aktor: pacjent, zmiany, dane: { cel, klucz },
+    opis: game.i18n.format("EL.Okno.opiekaOpis", { nazwa: pacjent.name }) });
 }
 
 /**
@@ -622,6 +669,7 @@ export function zarejestrujKarty() {
   zarejestrujWKolejce("celowanie", celowanieZKarty);
   zarejestrujWKolejce("wylecz", wyleczZKarty);
   zarejestrujWKolejce("zmeczeniePodrozy", zmeczenieZKarty);
+  zarejestrujWKolejce("opieka", opiekaZKarty);
   // Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk karty wraca do użycia.
   zarejestrujRodzajCofania("atak", async (message, { dane }) => {
     zajete.delete(kluczZajecia(message, dane.cel, dane.klucz));
@@ -632,6 +680,7 @@ export function zarejestrujKarty() {
   });
   zarejestrujRodzajCofania("wylecz", message => zmienKarte(message, { typ: "wyleczono", cofnij: true }));
   zarejestrujRodzajCofania("zmeczeniePodrozy", message => zmienKarte(message, { typ: "zmeczeniePrzyjete", cofnij: true }));
+  zarejestrujRodzajCofania("opieka", (message, { dane }) => zmienKarte(message, { typ: "opieka", cel: dane.cel, klucz: dane.klucz, cofnij: true }));
 }
 
 /**
@@ -734,6 +783,7 @@ async function obsluzAkcje(message, d, ev) {
       if (karta.zmeczeniePrzyjete) return;
       return wykonajUMG("zmeczeniePodrozy", { wiadomosc: message.id });
     }
+    case "opieka": return wykonajUMG("opieka", { wiadomosc: message.id, cel: Number(d.cel) });
     case "kontra": return wykonajUMG("kontra", { wiadomosc: message.id, cel: Number(d.cel) });
     case "przekieruj": {
       const { przekierujAtak } = await import("../walka/atak.mjs");

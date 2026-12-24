@@ -275,7 +275,7 @@ function sprawdzPole(klucz, def, wartosc) {
  * zawsze (true/false: false = do zaznaczenia w oknie rzutu), atrybut (nowy atrybut, tylko zamiana),
  * atak (rodzaj ataku: bron, stan, pula i celowanie w oknie ataku; przy reakcji „okazyjny”, „wrecz” albo „dystans”), odPoziomu (1–10, tylko archetyp i typ), droga (nazwa
  * drogi Mazari: efekt poziomu tej drogi, tylko typ), rosnie (true/false, tylko w „czasowy”:
- * mnoży się przez wynik użycia), nazwa (darmowe, komenda, ulga), okres (tylko ulga), zaKazde i coIle (premia zależna od liczby: pula i bron
+ * mnoży się przez wynik użycia), nazwa (darmowe, komenda, ulga; przy pula dopisek do etykiety wiersza: „Leorianie: Współpraca”), okres (tylko ulga), zaKazde i coIle (premia zależna od liczby: pula i bron
  * bez Krwawienia i Oszołomienia).
  * @param {object[]} lista
  * @param {{poziomy?: boolean, plemie?: boolean, nakladany?: boolean}} [def]  poziomy: archetyp albo typ (wolno „odPoziomu”);
@@ -330,7 +330,7 @@ function sprawdzEfekty(lista, def = {}) {
     if (e.opis !== undefined) wynik.opis = String(e.opis);
     const ulgaZNazwa = rodzaj === "ulga" && ["zdolnosc", "akcja", "komenda"].includes(wynik.cel);
     if (e.nazwa !== undefined) {
-      if (!["darmowe", "komenda"].includes(rodzaj) && !ulgaZNazwa) throw new Error(`${gdzie}: „nazwa” działa tylko przy „darmowe”, „komenda” i „ulga: zdolnosc|akcja|komenda” (w reakcji nazwa stoi po dwukropku: „- reakcja: Nazwa”)`);
+      if (!["darmowe", "komenda", "pula"].includes(rodzaj) && !ulgaZNazwa) throw new Error(`${gdzie}: „nazwa” działa tylko przy „darmowe”, „komenda”, „pula” i „ulga: zdolnosc|akcja|komenda” (w reakcji nazwa stoi po dwukropku: „- reakcja: Nazwa”)`);
       wynik.nazwa = String(e.nazwa);
     }
     if (["darmowe", "komenda", "ulga"].includes(rodzaj) && e.wartosc !== undefined) throw new Error(`${gdzie}: „${rodzaj}” nie ma liczby, usuń „wartosc”`);

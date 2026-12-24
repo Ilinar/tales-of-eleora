@@ -38,6 +38,15 @@ efekty:
     wartosc: -1
     zaKazde: "użycie Najwierniejszych w tej walce"
     opcja: "Najwierniejsi (Smołycz)"
+  # A co u ciebie?: Plotkowanie w czasie Odpoczynku, kara 2 kostek w obu testach (pozycje do zaznaczenia).
+  - pula: odpoczynek
+    wartosc: -2
+    zawsze: false
+    nazwa: A co u ciebie?
+  - pula: plotkowanie
+    wartosc: -2
+    zawsze: false
+    nazwa: A co u ciebie?
   # Napad (Khar): pierwszy Ruch w walce bez Akcji (sam, przy przycisku „Ruch” na liście akcji).
   - ulga: akcja
     nazwa: Ruch
@@ -107,7 +116,7 @@ Rzeczniacy są znani ze swojego zamiłowania do targowania, które można nazwa�
 
 Raz na okno w czasie Odpoczynku możesz wykonać Plotkowanie. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
 
-*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Plotkowanie rozegraj przy stole, a w jego teście wpisz −2 w polu „Dodatkowe kości”.*
+*W Foundry: w teście Odpoczynku zaznacz pozycję „Rzeczniacy: A co u ciebie?”. Potem w ramce „Czas wolny (Okno)” na zakładce Postać kliknij „Poszukiwania”, wybierz Plotkowanie, odznacz „Licz jako akcję Okna” i w teście zaznacz tę samą pozycję.*
 
 ## Wybór – Pochodzenie
 
@@ -134,7 +143,7 @@ Wiesz, kiedy wejść do Walki i kiedy z niej wyjść. Pierwsza akcja Ruchu w ka�
 
 Leorska pogoń za sławą pcha ich do brawurowych akcji. Rzeczniacy leorskiego pochodzenia rozpoczynają każdy tydzień z trzema Kośćmi Brawury, które działają tak jak Kości Heroizmu, z tym że niewykorzystane przepadają. Kości Brawury odnawiają się po każdej akcji Odpoczynku. Rzeczniak leorskiego pochodzenia otrzymuje dodatkową Kość Brawury zawsze, gdy broni swojego dobrego imienia. Zaczynasz grę z jednym darmowym Brawurowym Popisem – jego opis znajdziesz w Cechach.
 
-*W Foundry: po wybraniu tego pochodzenia postać ma w zakładce Bitwa licznik 3 Kości Brawury: przycisk „Nowy tydzień” odnawia je, a Odpoczynek odnawia je sam. Dodatkową Kość za obronę dobrego imienia dodaj przyciskiem „+1” przy liczniku. Kość Brawury wydaj z menu wyniku rzutu w czacie (prawy przycisk myszy), tak jak Kość Heroizmu. System zapyta też, który Brawurowy Popis postać dostaje za darmo. Trafia on na kartę z kosztem 0 PD. Kolejne Popisy przeciągnij z kompendium atutów (10 PD każdy).*
+*W Foundry: po wybraniu tego pochodzenia postać ma w zakładce Bitwa licznik 3 Kości Brawury: przycisk „Nowy tydzień” odnawia je, a Odpoczynek odnawia je sam. Dodatkową Kość za obronę dobrego imienia dodaj przyciskiem „+1” przy liczniku; licznik nie przekroczy 3. Kość Brawury wydaj z menu wyniku rzutu w czacie (prawy przycisk myszy), tak jak Kość Heroizmu. System zapyta też, który Brawurowy Popis postać dostaje za darmo. Trafia on na kartę z kosztem 0 PD. Kolejne Popisy przeciągnij z kompendium atutów (10 PD każdy).*
 
 ### Trofeum Przewodnika (Luborianin)
 

@@ -53,6 +53,11 @@ export class PostacData extends foundry.abstract.TypeDataModel {
       modyfikatory: new f.SchemaField({ fizyczny: liczba(), psychiczny: liczba(), globalny: liczba() }),
       modDomyslne: modDomyslne(),
       specjalneRzuty: new f.ArrayField(new f.SchemaField({ nazwa: tekst(), kosci: liczba(), prog: liczba(4, { min: 1, max: 6 }) })),
+      // Czas wolny (rules/okno.mjs): akcje Okna w tym tygodniu, czy był już Odpoczynek, akcje w tym Oknie (Niespokojna dusza).
+      okno: new f.SchemaField({
+        akcje: liczba(0, { min: 0 }), odpoczynek: new f.BooleanField({ initial: false }),
+        historia: new f.ArrayField(new f.StringField({ required: true, blank: false }))
+      }),
 
       // Plemię, Stan, Archetypy i Typy to przedmioty (Itemy) na aktorze, nie pola tekstowe.
       opis: new f.SchemaField({ tekst: new f.HTMLField({ required: true, blank: true, initial: "" }) }),

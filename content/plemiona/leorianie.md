@@ -17,6 +17,11 @@ efekty:
   # Lwia Brawura: 3 Kości Brawury na tydzień, wracają po każdym Odpoczynku (licznik w zakładce Bitwa).
   - statystyka: brawura
     wartosc: 3
+  # Współpraca: +1 kość w teście akcji Okna (poza Odpoczynkiem), gdy sojusznik wykonuje tę samą akcję (do zaznaczenia).
+  - pula: okno
+    wartosc: 1
+    zawsze: false
+    nazwa: Współpraca
 ekwipunek: ["Leorska Fajka"]
 # Lwia Brawura: pierwszy Brawurowy Popis jest darmowy (0 PD).
 wyborEkwipunku:
@@ -51,10 +56,10 @@ Zaczynasz grę z umiejętnościami Blef i Etykieta na 1 poziomie oraz z ręcznie
 
 Zawsze gdy wykonujesz tę samą akcję Okien (za wyjątkiem Odpoczynku) co twój sojusznik bądź sojusznicy, otrzymujesz premię 1 kostki.
 
-*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Gdy wykonujesz tę samą akcję Okien co sojusznik, wpisz 1 w polu „Dodatkowe kości”.*
+*W Foundry: gdy wykonujesz tę samą akcję Okien co sojusznik, zaznacz w oknie testu pozycję „Leorianie: Współpraca”. Pozycja jest w testach Poszukiwań i Opieki Medycznej z ramki „Czas wolny (Okno)” na zakładce Postać. W innym teście akcji Okna wpisz 1 w polu „Dodatkowe kości”.*
 
 ## Cecha – Lwia Brawura
 
-Leorska pogoń za sławą pcha ich do brawurowych czynów. Leorianie rozpoczynają każdy tydzień z trzema Kośćmi Brawury, które działają tak jak Kości Heroizmu, z tym że niewykorzystane przepadają. Kości Brawury odnawiają się po każdej akcji Odpoczynku. Leorianin otrzymuje dodatkową Kość Brawury zawsze, gdy broni swojego dobrego imienia. Zaczynasz grę z jednym darmowym Brawurowym Popisem – jego opis znajdziesz w Cechach.
+Leorska pogoń za sławą pcha ich do brawurowych czynów. Leorianie rozpoczynają każdy tydzień z trzema Kośćmi Brawury, które działają tak jak Kości Heroizmu, z tym że niewykorzystane przepadają. Postać może mieć maksymalnie trzy Kości Brawury, które odnawiają się po każdej akcji Odpoczynku. Leorianin otrzymuje dodatkową Kość Brawury zawsze, gdy broni swojego dobrego imienia. Zaczynasz grę z jednym darmowym Brawurowym Popisem – jego opis znajdziesz w Cechach.
 
-*W Foundry: postać ma w zakładce Bitwa licznik 3 Kości Brawury: przycisk „Nowy tydzień” odnawia je, a Odpoczynek odnawia je sam. Dodatkową Kość za obronę dobrego imienia dodaj przyciskiem „+1” przy liczniku. Kość Brawury wydaj z menu wyniku rzutu w czacie (prawy przycisk myszy), tak jak Kość Heroizmu. Po wybraniu plemienia system zapyta, który Brawurowy Popis postać dostaje za darmo. Trafia on na kartę z kosztem 0 PD. Kolejne Popisy przeciągnij z kompendium atutów (10 PD każdy).*
+*W Foundry: postać ma w zakładce Bitwa licznik 3 Kości Brawury: przycisk „Nowy tydzień” odnawia je, a Odpoczynek odnawia je sam. Dodatkową Kość za obronę dobrego imienia dodaj przyciskiem „+1” przy liczniku; licznik nie przekroczy 3. Kość Brawury wydaj z menu wyniku rzutu w czacie (prawy przycisk myszy), tak jak Kość Heroizmu. Po wybraniu plemienia system zapyta, który Brawurowy Popis postać dostaje za darmo. Trafia on na kartę z kosztem 0 PD. Kolejne Popisy przeciągnij z kompendium atutów (10 PD każdy).*

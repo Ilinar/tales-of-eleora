@@ -1071,10 +1071,10 @@ Zdolności okien czasu wolnego dostaną działanie razem z oknami w etapie 6.
 
 - [ ] Plemię Kharowie – Tołhaj (`content/plemiona/kharowie.md`)
 - [ ] Plemię Luborianie – Polowanie (`content/plemiona/luborianie.md`)
-- [ ] Plemię Leorianie – Współpraca (`content/plemiona/leorianie.md`)
+- [x] Plemię Leorianie – Współpraca (`content/plemiona/leorianie.md`)
 - [ ] Plemię Panorianie – Trochę boli, ale dam radę… (`content/plemiona/panorianie.md`)
-- [ ] Plemię Rzeczniacy – A co u ciebie? (`content/plemiona/rzeczniacy.md`)
-- [ ] Plemię Turianie – Niespokojna dusza (`content/plemiona/turianie.md`)
+- [x] Plemię Rzeczniacy – A co u ciebie? (`content/plemiona/rzeczniacy.md`)
+- [x] Plemię Turianie – Niespokojna dusza (`content/plemiona/turianie.md`)
 - [ ] Plemię Beregowie – Krąg Walki (`content/plemiona/beregowie.md`)
 - [ ] Plemię Mazowie – Bagienna Alchemia (`content/plemiona/mazowie.md`)
 - [ ] Alchemik, poziom 1 – Receptura testowa (`content/archetypy/alchemik/_archetyp.md`)
@@ -1250,12 +1250,12 @@ Pola, funkcje, pliki:
   z cofaniem przez `zapiszZmiany` i `zapiszZastosowanie` (jak „Wylecz”); `lang/pl.json` (`EL.Okno.*`).
 - Dane: nowe pole aktora z wartością domyślną, bez migracji.
 
-- [ ] Ramka „Czas wolny (Okno)”, licznik akcji, znacznik Odpoczynku, „Nowy tydzień”
-- [ ] Odpoczynek leczy też Zatrucie i najpierw zmniejsza „Wyleczone magicznie”; opis bez „założenia” (`lang/pl.json`)
-- [ ] Relacje (+1 Kość Heroizmu)
-- [ ] Poszukiwania (trzy skróty testów)
-- [ ] Opieka Medyczna (pula leczenia do rozdania)
-- [ ] Dopiski *W Foundry* w `content/zasady/czas-wolny.md`
+- [x] Ramka „Czas wolny (Okno)”, licznik akcji, znacznik Odpoczynku, „Nowy tydzień”
+- [x] Odpoczynek leczy też Zatrucie i najpierw zmniejsza „Wyleczone magicznie”; opis bez „założenia” (`lang/pl.json`)
+- [x] Relacje (+1 Kość Heroizmu)
+- [x] Poszukiwania (trzy skróty testów)
+- [x] Opieka Medyczna (pula leczenia do rozdania)
+- [x] Dopiski *W Foundry* w `content/zasady/czas-wolny.md`
 
 **Wybory (6.3)**
 - **Ramka na zakładce Postać.** Inna możliwość: zakładka Bitwa (tam są Odpoczynek i Kości Heroizmu) albo osobna

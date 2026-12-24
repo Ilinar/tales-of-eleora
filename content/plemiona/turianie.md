@@ -26,6 +26,12 @@ efekty:
   - darmowe: akcjaZaReakcje
     nazwa: Dziki Ruch
     opis: Raz podczas swojej tury. Każde użycie dodaje 1 poziom Wyczerpania do końca następnej tury.
+  # Niespokojna dusza: +1 kość w teście akcji Okna, gdy żadna akcja w tym Oknie się nie powtarza (rules/okno.mjs;
+  # pozycja do zaznaczenia, bo tylko gracz wie, czy to ostatnia akcja).
+  - pula: oknoBezPowtorzen
+    wartosc: 1
+    zawsze: false
+    nazwa: Niespokojna dusza
 ---
 Turianie to lud stepu, zamieszkujący wielki step na wschód od Mazaru i Leorii. Ich ziemie graniczą ze Skrajcem – dzikimi polami zamieszkanymi przez awanturników i renegatów, oddzielającymi Panleorię od Moskaru i stepów Ur. Ich miano pochodzi od turów, które hodują i z których żyją.
 
@@ -57,7 +63,7 @@ Zaczynasz grę z umiejętnością Ukrywanie na 1 poziomie. Otrzymujesz premię 1
 
 Jeśli żadna z twoich akcji okien się nie powtarza, otrzymujesz premię 1 kostki do ostatniej z nich.
 
-*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Gdy żadna z twoich akcji Okien się nie powtarza, w teście ostatniej z nich wpisz 1 w polu „Dodatkowe kości”.*
+*W Foundry: ramka „Czas wolny (Okno)” na zakładce Postać zapisuje akcje w tym Oknie. Gdy żadna z nich się nie powtarza, test Poszukiwań i Opieki Medycznej pokazuje pozycję „Turianie: Niespokojna dusza”: zaznacz ją w teście ostatniej akcji. W innym teście ostatniej akcji wpisz 1 w polu „Dodatkowe kości”.*
 
 ## Cecha – Dziki Ruch
 

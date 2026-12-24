@@ -430,7 +430,9 @@ test("atut z darmowym działaniem wraca z Foundry bez zmian; złe pola dają bł
   const plik = (e, typ = "cecha") => dokument(`x/${typ}.md`, { naglowek: { typ, nazwa: "X", efekty: [e] }, opis: "" });
   assert.throws(() => plik({ darmowe: "dobycie" }), /nieznany cel. Dozwolone: atak, atakOkazyjny/);
   assert.throws(() => plik({ darmowe: "inne", wartosc: 2 }), /„darmowe” nie ma liczby/);
-  assert.throws(() => plik({ pula: "atak", nazwa: "X" }), /„nazwa” działa tylko przy „darmowe”/);
+  assert.throws(() => plik({ stan: "krwawienie", nazwa: "X" }), /„nazwa” działa tylko przy „darmowe”/);
+  // Nazwa przy `pula` dopisuje się do etykiety wiersza (cecha plemienia: „Leorianie: Współpraca”) i wraca z Foundry.
+  assert.equal(plik({ pula: "okno", wartosc: 1, nazwa: "Współpraca" }, "plemie").system.efekty[0].nazwa, "Współpraca");
   // Darmowe działanie plemienia trafia na listę akcji (Dziki Ruch).
   assert.equal(plik({ darmowe: "akcjaZaReakcje", nazwa: "Dziki Ruch" }, "plemie").system.efekty[0].cel, "akcjaZaReakcje");
   assert.throws(() => plik({ pula: "atak", zasob: "brawura" }), /„zasob” działa tylko przy „darmowe”/);

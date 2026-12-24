@@ -49,9 +49,9 @@ Idea Panów i szlachty, a wraz z nią cały wzorzec zachowania elit Panleorii, w
 
 ## Cecha – Trochę boli, ale dam radę…
 
-Raz na okno w czasie Odpoczynku możesz wykonać Trening bądź Prace. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
+Raz na okno w czasie Odpoczynku możesz wykonać okno Pracy. Otrzymujesz wtedy karę 2 kostek do każdego z nich.
 
-*W Foundry: okien czasu wolnego system jeszcze nie prowadzi. Trening albo Pracę rozegraj przy stole, a w ich testach wpisz −2 w polu „Dodatkowe kości”.*
+*W Foundry: w teście Odpoczynku i w teście Pracy wpisz −2 w polu „Dodatkowe kości”. Pracę rzuć zwykłym testem z karty postaci i nie zwiększaj licznika akcji Okna.*
 
 ## Cecha – Krwią i Blizną
 

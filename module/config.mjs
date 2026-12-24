@@ -678,7 +678,7 @@ export const EFEKTY_ATUTOW = {
   // ataku i broni (w obronie: założonej), `prog` przy `atak: celowanie`: od ilu poziomów Celowania (Orle Oko).
   // Cele `hart`, `zwinnosc`, `odskok`: rzut tej statystyki (Hart i Zwinność także w Wyzwoleniu). Cel `magia`: test Magii,
   // czyli okno zaklęcia (walka/magia.mjs), np. Siła Mgły.
-  pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", "magia", "hart", "zwinnosc", "odskok", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
+  pula:       { cele: ["atak", "obrona", "unik", "parowanie", "test", "okrzyk", "magia", "hart", "zwinnosc", "odskok", "okno", "oknoBezPowtorzen", "odpoczynek", "plotkowanie", ...Object.keys(ATRYBUTY), ...Object.keys(UMIEJETNOSCI)] },
   statystyka: { cele: ["pancerz", "odpornosc", "obrona", "zdrowie", "zaslona", "parowanie", "unik", "ruch", "zatrucie", "heroizm", "ciezar", "udzwig", "hart", "zwinnosc", "odskok",
     "splendor", "inicjatywa", "heroizmSesji", "brawura", "ciezarPancerza", "zasiegDystansowy", "zasiegWrecz", "zasiegOkrzyku", "koncentracja",
     // `zatrucieMikstur`: o tyle mniej Zatrucia z mikstur i maści, które postać używa albo podaje (przy „Nałóż” receptury;
