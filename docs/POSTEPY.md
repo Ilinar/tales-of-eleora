@@ -644,7 +644,7 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   akcja ponad limit tylko ostrzega w czacie. „Nowy tydzień” zeruje licznik i znacznik i odnawia Kości Brawury, a „Nowe
   Okno” czyści też listę akcji. W ramce są też przyciski Odpoczynek i Podróż.
 - **Relacje** dodają 1 Kość Heroizmu. **Poszukiwania** pytają o rodzaj i rzucają test Handlowania, Wiedzy albo Blefu.
-  **Opieka Medyczna** pyta o pacjentów i rzuca test Medycyny, a na karcie w czacie każdy pacjent ma przycisk „Wylecz 1”,
+  **Opieka Medyczna** pyta o pacjentów (postacie z żetonem na oglądanej scenie i wskazane klawiszem T) i rzuca test Medycyny, a na karcie w czacie każdy pacjent ma przycisk „Wylecz 1”,
   dopóki starcza sukcesów; prawy klik na „−1” cofa punkt. W oknie każdej akcji jest pole „Licz jako akcję Okna”.
 - **Odpoczynek według strony:** każdy sukces leczy 1 obrażenie Fizyczne i 1 punkt Zatrucia, a leczenie najpierw
   zmniejsza pole „Wyleczone magicznie”. Drugi Odpoczynek w tygodniu przypomina, że nie jest darmowy.
@@ -680,12 +680,11 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - Przy takiej postaci tracker pokazuje klepsydrę z podpowiedzią „Oddał inicjatywę: po …”. W następnej rundzie postać
   wraca na swoje miejsce według rzutu. Liczba inicjatywy się nie zmienia.
 - MG ma przy uczestniku, który ma teraz turę, przycisk ze strzałką: to samo oddanie inicjatywy za tego uczestnika.
-  Prawy klik MG na klepsydrze cofa oddanie: postać wraca na swoje miejsce, a gdy jej tura czekała, dostaje ją z powrotem.
 - Gdy wybraną postać usunięto z walki, oddający zostaje za tym, kto stał przed nią. Gdy MG w trakcie wyboru przesunie
   turę, oddanie się nie udaje i Reakcja zostaje.
 - **Sprawdźcie szczególnie:** Krwawienie u postaci, która oddała inicjatywę (ma zadać obrażenia raz); Akcje po
   powrocie; bestię z dwiema turami; oba tryby inicjatywy w ustawieniach; oddanie przez gracza i przez MG; nową rundę, także „następną rundę” w środku
-  rundy i przy „pomijaj pokonanych”; usunięcie wybranej postaci z walki; cofnięcie oddania.
+  rundy i przy „pomijaj pokonanych”; usunięcie wybranej postaci z walki.
 
 ### Trening w Oknie (sprawdzony automatem w Foundry)
 - **Przycisk „Trening”** w ramce „Czas wolny (Okno)” pyta, co postać trenuje. Lista pokazuje każdą umiejętność

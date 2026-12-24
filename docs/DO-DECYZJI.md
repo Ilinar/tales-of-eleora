@@ -508,7 +508,8 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   wskazuje kolejność, drugi Odpoczynek liczy akcję. Zmiana: `skutekOdpoczynku` w `module/rules/odpoczynek.mjs`
   i `odpoczynek()` w `module/walka/testy.mjs`.
 - **Opieka Medyczna** leczy obrażenia Fizyczne pacjentów („punkt życia”), przyciskami „Wylecz 1” na karcie; to, że
-  pacjent odpoczywa, system tylko przypomina. Zmiana: `opiekaZKarty` w `module/czat/karty.mjs`.
+  pacjent odpoczywa, system tylko przypomina. Zmiana: `opiekaZKarty` w `module/czat/karty.mjs`. Lista pacjentów to
+  postacie z żetonem na oglądanej scenie i wskazane klawiszem T (`kandydaciOpieki` w `module/walka/okno.mjs`).
 - **Cechy plemion w Oknie** (Współpraca, Niespokojna dusza, A co u ciebie?) to pozycje do zaznaczenia w oknie testu;
   Niespokojna dusza pokazuje się tylko, gdy żadna akcja w tym Oknie się nie powtarza. Zmiana: nagłówki YAML plemion
   i `celeOkna` w `module/rules/okno.mjs`. Pozycje cech pojawiają się w testach Poszukiwań, Pracy, Opieki Medycznej
@@ -547,10 +548,6 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   tury przy oddaniu i początek przy powrocie system pomija, więc Krwawienie i Akcje liczą się raz. Inna możliwość:
   dowolny cel po oddającym, przycisk MG tylko przestawia kolejkę. Zmiana: `module/rules/inicjatywa.mjs`,
   `module/walka/oddanie.mjs` i `EleoraCombat` w `module/walka/walka.mjs`.
-- **Cofnięcie oddania przez MG** (prawy klik na klepsydrze w trackerze): oddający wraca na swoje miejsce, a gdy jego
-  tura czekała, dostaje ją z powrotem; zapis bez zdarzeń tur, więc nikt nie dostaje dodatkowego Krwawienia. Uczestnik,
-  który przy oddaniu dostał początek tury, dostanie go jeszcze raz w swojej kolejce, dlatego cofać trzeba zaraz po
-  pomyłce. Inna możliwość: tura zostaje przy obecnym uczestniku. Zmiana: `cofnijOddanie` w `module/walka/oddanie.mjs`.
 - **Usunięty cel oddania**: oddający staje za ostatnią postacią, która stała przed wybraną i jest jeszcze w walce.
   Inna możliwość: oddanie przepada i postać wraca na swoje miejsce. Zmiana: `celOddania` w `module/rules/inicjatywa.mjs`.
 - **Ciężar w podróży** (Zasada Alternatywna, włącza ją MG w ustawieniach świata): przy każdym naliczeniu (po 8

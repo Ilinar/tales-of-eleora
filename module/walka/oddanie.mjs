@@ -120,19 +120,3 @@ export async function oddanieZTrackera(walka, uczestnik) {
   if (!z) return ui.notifications.warn(L("EL.Oddanie.brakAkcji"));
   return uzyjZdolnosci(aktor, z);
 }
-
-/**
- * MG cofa oddanie (prawy klik na ikonie w trackerze): flaga znika, a oddający wraca na swoje miejsce. Gdy jego tura
- * czeka albo właśnie trwa, turę dostaje z powrotem on; inaczej tura zostaje przy tym, kto ją ma. Zapis idzie bez
- * zdarzeń tur: nikt nie dostaje końca ani początku tury (początek tury, który przy oddaniu dostał następny uczestnik,
- * zostaje, więc cofaj zaraz po pomyłce).
- */
-export async function cofnijOddanie(walka, uczestnik) {
-  const flaga = oddanieUczestnika(uczestnik);
-  if (!game.user.isGM || !flaga) return;
-  const naTurze = flaga.etap === "oddane" || walka.combatant?.id === uczestnik.id ? uczestnik.id : walka.combatant?.id;
-  const kopia = walka.clone();
-  kopia.combatants.get(uczestnik.id)?.updateSource({ [`flags.${SYSTEM_ID}.oddanie`]: null });
-  const tury = kopia.combatants.contents.sort(kopia._sortCombatants).map(c => c.id);
-  await uczestnik.update({ [`flags.${SYSTEM_ID}.oddanie`]: null }, { combatTurn: Math.max(0, tury.indexOf(naTurze ?? "")), turnEvents: false });
-}

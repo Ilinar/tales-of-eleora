@@ -199,12 +199,16 @@ export async function praca(aktor) {
 }
 
 /**
- * Pacjenci do wyboru: postacie graczy (i ta postać), a do tego wskazane klawiszem T. Wskazane są zaznaczone.
+ * Pacjenci do wyboru: ta postać, postacie z żetonem na oglądanej scenie (gracz nie widzi ukrytych przez MG) i wskazane
+ * klawiszem T. Wskazane są zaznaczone.
  * @returns {{aktor: Actor, wskazany: boolean}[]}
  */
 function kandydaciOpieki(aktor) {
   const wskazani = [...(game.user?.targets ?? [])].map(t => t.actor).filter(Boolean);
-  const lista = [...game.actors.filter(a => a.type === "postac" && (a.hasPlayerOwner || a === aktor)), ...wskazani];
+  // Postacie z żetonem na oglądanej scenie (bez mapy: żadne), sam opiekun i wskazani klawiszem T.
+  const scena = canvas?.scene ?? game.scenes?.viewed;
+  const naScenie = (scena?.tokens?.contents ?? []).filter(t => game.user?.isGM || !t.hidden).map(t => t.actor).filter(a => a?.type === "postac");
+  const lista = [aktor, ...naScenie, ...wskazani];
   const unikalne = [...new Map(lista.map(a => [a.uuid, a])).values()];
   return unikalne.map(a => ({ aktor: a, wskazany: wskazani.some(w => w.uuid === a.uuid) }));
 }

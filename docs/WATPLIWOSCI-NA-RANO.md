@@ -143,11 +143,6 @@ Zrobione wszystkie partie 6.1–6.7 i przegląd kodu i treści. Testy w Foundry:
 motywie. Wybory, które warto przejrzeć, są w `docs/DO-DECYZJI.md`, część „Czas wolny i podróż”.
 
 Do rozważenia:
-- **Okno Opieki Medycznej** pokazuje jako możliwych pacjentów wszystkie postacie graczy w świecie. Przy kilku
-  drużynach w jednym świecie lista robi się długa. Inna możliwość: tylko postacie z żetonem na bieżącej scenie.
-- **Cofnięcie oddania inicjatywy przez MG** (prawy klik na klepsydrze) nie cofa początku tury, który przy oddaniu
-  dostał następny uczestnik. Gdy ten uczestnik ma efekty „na początek tury”, policzą się dwa razy. Dlatego cofać
-  trzeba zaraz po pomyłce.
 - **Gracz z wyłączoną mapą** (ustawienie Foundry „wyłącz płótno”) nie widzi bieżącej walki, bo Foundry wiąże walkę
   ze sceną. Oddanie inicjatywy i inne akcje, które sprawdzają turę, tylko ostrzegają. To działanie Foundry; można
   dopisać uwagę dla testerów.

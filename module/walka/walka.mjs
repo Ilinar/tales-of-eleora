@@ -38,7 +38,7 @@ import { odliczEfekty } from "./efekty-czasowe.mjs";
 import { odliczObszaryTury } from "./obszary.mjs";
 import { poczatekTuryMagii, koniecTuryMagii } from "./magia.mjs";
 import { poczatekTuryWiary } from "./wiara.mjs";
-import { oddanieUczestnika, oddanieZTrackera, zaKimStoi, cofnijOddanie } from "./oddanie.mjs";
+import { oddanieUczestnika, oddanieZTrackera, zaKimStoi } from "./oddanie.mjs";
 import { zarejestrujDrugaTure, uczestnicyInicjatywy, uczestnikZeZnacznikami, pierwszaTuraId } from "./druga-tura.mjs";
 
 /** Uczestnik jako dane do porównania kolejności. */
@@ -363,14 +363,11 @@ export function licznikiWTrackerze(app, html) {
     }
     // Oddanie inicjatywy: ikona z celem (widzą wszyscy) i przycisk MG przy bieżącym uczestniku.
     li.querySelector(".eleora-oddanie")?.remove();
-    // MG: prawy klik na ikonie cofa oddanie (walka/oddanie.mjs → cofnijOddanie).
     const za = zaKimStoi(c);
     if (za) {
       const ik = document.createElement("i");
       ik.className = "fa-solid fa-hourglass-half eleora-oddanie";
-      ik.dataset.tooltip = game.i18n.format("EL.Oddanie.ikona", { cel: za.hidden && !game.user.isGM ? "?" : za.name })
-        + (game.user.isGM ? ` ${game.i18n.localize("EL.Oddanie.cofnijMG")}` : "");
-      if (game.user.isGM) ik.addEventListener("contextmenu", ev => { ev.preventDefault(); ev.stopPropagation(); cofnijOddanie(walka, c); });
+      ik.dataset.tooltip = game.i18n.format("EL.Oddanie.ikona", { cel: za.hidden && !game.user.isGM ? "?" : za.name });
       (li.querySelector(".token-name") ?? li).append(ik);
     }
     if (game.user.isGM && walka.started && walka.combatant?.id === c.id) {
