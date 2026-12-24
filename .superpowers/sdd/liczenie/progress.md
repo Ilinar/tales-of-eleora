@@ -63,3 +63,4 @@ Plan: C:\Users\luczy\.claude\plans\co-jest-w-projekcie-radiant-pearl-of-c925c12a
   4. Wyczucie Momentu: jak długo trwa Odsłonięcie? Przyjęte: do zdjęcia.
   5. Karniak: chybienie każdego ataku przeciwnika pod Okrzykiem czy tylko na Prowokatora? Przyjęte: każdego.
   6. Litania Łamacza Światów: „do końca rundy” to koniec rundy czy następna tura Kapłana? Przyjęte: do następnej tury Kapłana.
+- 20506ca: commit pośredni (poprawki etapu 4, 2.1 koniec, 2.2 18, 2.3 14). Wysłany worker F: reszta 2.3 (17). Worker C: 14 pozycji 2.2 w toku.
