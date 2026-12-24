@@ -117,3 +117,6 @@
 - Projekt etapu 6 wpisany do PODRECZNIK-STAN (## Etap 6: partie, 6.1–6.7), pytania 79–93 w części Zasady ogólne. 6.1 (sama treść) zlecam obok 4.10.
 - 6.1 gotowe (3 dzienniki zasad, tekst Oddania inicjatywy, etykieta „Zasady”), commit poniżej.
 - 4.10g (Dziki Ruch) i 4.10j (Zaskoczenie z przebiegu walki) gotowe, 631 testów; wpisy przeniesione, wpis o Zaskoczeniu z HUD-u usunięty; pytania 118–119.
+- Worker 4.10: wysłane 4.10k i 4.10l.
+- Zlecone testy e2e 4.10b–j w Foundry (general-purpose opus, kopia 5265361, zestaw 170-zdolnosci-410.mjs).
+- 4.10k (okazje ze sceny) i 4.10l (liczniki Okrzyków) gotowe, 642 testy.

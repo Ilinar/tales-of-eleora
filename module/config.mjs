@@ -895,7 +895,13 @@ export const LICZNIKI_ZDARZEN = {
   // broni, nie przy stałej premii na karcie.
   metryDoCelu: { etykieta: "EL.Atut.liczniki.metryDoCelu", polozenie: true },
   sojusznicyObok: { etykieta: "EL.Atut.liczniki.sojusznicyObok", polozenie: true },
-  flankowaniPrzeciwnicy: { etykieta: "EL.Atut.liczniki.flankowaniPrzeciwnicy", polozenie: true }
+  flankowaniPrzeciwnicy: { etykieta: "EL.Atut.liczniki.flankowaniPrzeciwnicy", polozenie: true },
+  // Z efektów Okrzyków na postaciach (rules/okrzyki.mjs → okrzykiNaPostaci, sojusznicyZOkrzykiem): okno rzutu wpisuje je
+  // samo (`okno`), także bez mapy; tylko przy kościach i działaniu broni. `cel`: twoje Okrzyki na celu ataku, a w oknie
+  // obrony z karty ataku na atakującym. `okrzyk`: inne postacie na scenie z twoim Okrzykiem o tej nazwie.
+  twojeOkrzykiNaCelu: { etykieta: "EL.Atut.liczniki.twojeOkrzykiNaCelu", okno: true, cel: true },
+  sojusznicyZOkrzykiemDoAtaku: { etykieta: "EL.Atut.liczniki.sojusznicyZOkrzykiemDoAtaku", okno: true, okrzyk: "Do Ataku" },
+  sojusznicyZOkrzykiemDoObrony: { etykieta: "EL.Atut.liczniki.sojusznicyZOkrzykiemDoObrony", okno: true, okrzyk: "Do Obrony" }
 };
 
 /** Okresy pamięci zdarzeń: tura, runda, ostatnia własna tura postaci (trwa w cudzych turach) i cała walka. */
@@ -999,7 +1005,13 @@ export const TRYBY_POCZATKU = ["dodaj", "ustaw"];
  * - `karcenie`: atak na Zwierzęcego Towarzysza z Komendą Broń się tej postaci daje przycisk jej Ataku Okazyjnego na
  *   atakującego (Psubrat);
  * - `przygotowanyAtak`: trafienie Zwierzęcego Towarzysza po Przygotowaniu postaci w tej turze daje przycisk jej Ataku
- *   Okazyjnego na trafionego (Psubrat).
+ *   Okazyjnego na trafionego (Psubrat);
+ * - `zawiazanieWalka`: akcja Ataku przeciwnika, przy którym stoi postać z użytą Zasłoną, na kogoś innego daje przycisk
+ *   jej Ataku Okazyjnego na atakującego (Obrońca);
+ * - `odpowiedzStrzalem`: atak przeciwnika Oznaczonego przez postać z przeładowaną bronią daje przycisk jej Ataku
+ *   Okazyjnego na atakującego (Strzelec Wyborowy);
+ * - `dobijajacyStrzal`: trafienie przeciwnika do 10 m od postaci z przeładowaną bronią, przez kogoś innego, daje przycisk
+ *   jej Ataku Okazyjnego na trafionego (Zwiadowca). Te trzy szukają postaci na żetonach bieżącej sceny.
  *   Przyciski pojawiają się po obronie, a zasięgu system nie sprawdza (rules/skrypty.mjs → atakiOkazyjne).
  * Celowanie na wszystkich przeciwnikach i wiadomość po nokaucie (rules/nokaut.mjs, walka/nokaut.mjs; przeciwnik to
  * wrogi żeton według nastawienia, zasięgu wzroku system nie sprawdza):
@@ -1126,6 +1138,9 @@ export const SKRYPTY_ATUTOW = {
   odpowiedz: { etykieta: "EL.Atut.skrypty.odpowiedz" },
   karcenie: { etykieta: "EL.Atut.skrypty.karcenie" },
   przygotowanyAtak: { etykieta: "EL.Atut.skrypty.przygotowanyAtak" },
+  zawiazanieWalka: { etykieta: "EL.Atut.skrypty.zawiazanieWalka" },
+  odpowiedzStrzalem: { etykieta: "EL.Atut.skrypty.odpowiedzStrzalem" },
+  dobijajacyStrzal: { etykieta: "EL.Atut.skrypty.dobijajacyStrzal" },
   ciosWPlecy: { etykieta: "EL.Atut.skrypty.ciosWPlecy" },
   przyczajonaCzapla: { etykieta: "EL.Atut.skrypty.przyczajonaCzapla" },
   dziuraWCalym: { etykieta: "EL.Atut.skrypty.dziuraWCalym" },
@@ -1139,6 +1154,8 @@ export const SKRYPTY_ATUTOW = {
   wypad: { etykieta: "EL.Atut.skrypty.wypad" },
   polmiecz: { etykieta: "EL.Atut.skrypty.polmiecz" },
   celObok: { etykieta: "EL.Atut.skrypty.celObok" },
+  // Tu cię mam (Prowokator): okno Ataku Okazyjnego pisze, ile różnych Okrzyków działa na cel (rules/okrzyki.mjs).
+  tuCieMam: { etykieta: "EL.Atut.skrypty.tuCieMam" },
   wezowaFlanka: { etykieta: "EL.Atut.skrypty.wezowaFlanka" },
   // Atak z Zaskoczenia z przebiegu walki (rules/zaskoczenie.mjs): `pamiec`: warunek pamięci walki (rules/pamiec.mjs →
   // warunekPamieci), `zdolnosc`: tylko atak z ramki o tej nazwie, `improwizowana`: tylko Bronią Improwizowaną,

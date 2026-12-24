@@ -26,15 +26,15 @@ efekty:
   - darmowe: okrzyk
     opis: Gdy Atak przeciwnika na ciebie się nie powiedzie; Okrzyk na tego przeciwnika.
     odPoziomu: 10
-  # Poziom 4 – Rozegranie: 1 kość Obrony za każdy twój Okrzyk na atakującym przeciwniku (liczbę wpisuje gracz).
+  # Poziom 4 – Rozegranie: 1 kość Obrony za każdy twój Okrzyk na atakującym przeciwniku (liczbę wpisuje okno obrony z karty ataku).
   - pula: obrona
     wartosc: 1
-    zaKazde: twój Okrzyk na atakującym przeciwniku
+    zaKazde: twojeOkrzykiNaCelu
     odPoziomu: 4
-  # Poziom 6 – Poskromienie: 2 kości do Ataku za każdy twój Okrzyk na atakowanym przeciwniku (liczbę wpisuje gracz).
+  # Poziom 6 – Poskromienie: 2 kości do Ataku za każdy twój Okrzyk na atakowanym przeciwniku (liczbę wpisuje okno ataku).
   - pula: atak
     wartosc: 2
-    zaKazde: twój Okrzyk na atakowanym przeciwniku
+    zaKazde: twojeOkrzykiNaCelu
     odPoziomu: 6
   # Poziom 8 – Tu jestem: darmowy Ruch po każdych dwóch Okrzykach.
   - darmowe: inne
@@ -43,6 +43,11 @@ efekty:
   # Poziom 9 – Tu cię mam: pierwszy w turze Atak Okazyjny na przeciwnika pod co najmniej 3 różnymi Okrzykami jest darmowy.
   - darmowe: atakOkazyjny
     opis: Pierwszy w turze Atak Okazyjny na przeciwnika, który jest pod wpływem co najmniej 3 różnych Okrzyków.
+    odPoziomu: 9
+# Skrypty zdolności (lista skryptów w CONTRIBUTING.md).
+skrypty:
+  # Poziom 9 – Tu cię mam: okno Ataku Okazyjnego pisze, ile różnych Okrzyków działa na cel.
+  - skrypt: tuCieMam
     odPoziomu: 9
 ---
 ## Poziom 1 – Trafna Obelga
@@ -67,7 +72,7 @@ Nietrafione Ataki przeciwników pod wpływem twoich Okrzyków prowokują twój A
 
 Otrzymujesz dodatkową kostkę Obrony za każdy twój Okrzyk na przeciwniku.
 
-*W Foundry: okno Uniku i Parowania ma pozycję „Rozegranie”. Wpisz w niej, ile twoich Okrzyków działa na atakującego. Każdy daje 1 kość.*
+*W Foundry: okno Uniku i Parowania ma pozycję „Rozegranie”, a każdy twój Okrzyk na atakującym daje w niej 1 kość. Gdy bronisz się z karty jego ataku, okno samo wpisuje, ile twoich Okrzyków na nim działa. W innym oknie obrony wpisz tę liczbę sam.*
 
 ## Poziom 5 – Gotowość
 
@@ -79,7 +84,7 @@ Możesz wykonać darmową Reakcję Obronną, gdy przeciwnik pod wpływem twojego
 
 Otrzymujesz premię 2 kostek do Ataku za każdy twój Okrzyk na atakowanym przeciwniku.
 
-*W Foundry: okno ataku ma pozycję „Poskromienie”. Wpisz w niej, ile twoich Okrzyków działa na atakowanego przeciwnika. Każdy daje 2 kości.*
+*W Foundry: okno ataku ma pozycję „Poskromienie”, a każdy twój Okrzyk na atakowanym przeciwniku daje w niej 2 kości. Okno samo wpisuje, ile twoich Okrzyków na nim działa. Liczą się Okrzyki nałożone przyciskiem „Nałóż”.*
 
 ## Poziom 7 – Przygotowana Prowokacja
 
@@ -97,7 +102,7 @@ Zawsze gdy użyjesz dwóch Okrzyków, możesz wykonać darmowy Ruch.
 
 Jeśli przeciwnik jest pod wpływem co najmniej 3 różnych Okrzyków, pierwszy Atak Okazyjny na niego w turze jest darmowy.
 
-*W Foundry: zamiast Ataku Okazyjnego z listy reakcji kliknij przycisk „Tu cię mam” wśród darmowych działań. Otwiera okno ataku i nie zużywa Reakcji. Liczbę Okrzyków na przeciwniku sprawdzasz sam.*
+*W Foundry: zamiast Ataku Okazyjnego z listy reakcji kliknij przycisk „Tu cię mam” wśród darmowych działań. Otwiera okno ataku i nie zużywa Reakcji. Okno ataku pisze, ile Okrzyków o różnych nazwach działa na przeciwnika. Liczą się Okrzyki nałożone przyciskiem „Nałóż”, także od innych Heroldów.*
 
 ## Poziom 10 – Drwina
 

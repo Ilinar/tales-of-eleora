@@ -35,6 +35,9 @@ skrypty:
   # Poziom 1 – Obrona: lista akcji ostrzega, gdy wskazany sojusznik nie stoi obok.
   - skrypt: celObok
     odPoziomu: 1
+  # Poziom 3 – Zawiązanie Walką: po twojej Zasłonie akcja Ataku przeciwnika obok ciebie na kogoś innego daje na karcie ataku przycisk twojego Ataku Okazyjnego.
+  - skrypt: zawiazanieWalka
+    odPoziomu: 3
   # Poziom 2 – Zatrzymanie: bez obrażeń broni, obrażenia z samych Przebić.
   - skrypt: dwaSztychy
     odPoziomu: 2
@@ -79,7 +82,7 @@ efekty:
 
 Gdy używasz akcji Zasłona, do początku twojej następnej tury każdy sąsiadujący przeciwnik, który wykonuje akcję Ataku na kogoś innego niż ty, prowokuje twój Atak Okazyjny. Ten Atak Okazyjny rozpatrz przed rozpatrzeniem Ataku przeciwnika.
 
-*W Foundry: gdy po twojej Zasłonie sąsiadujący przeciwnik atakuje kogoś innego niż ty, zaznacz go i kliknij „Atak Okazyjny” na liście reakcji, zanim atakowany się obroni. Zużywa to Reakcję. Kiedy wolno, sprawdzasz sam.*
+*W Foundry: gdy po twojej Zasłonie przeciwnik, przy którym stoisz na mapie, wykona akcję Ataku na kogoś innego, karta jego ataku ma po obronie przycisk twojego Ataku Okazyjnego. Kliknij go, zanim ktoś kliknie „Zadaj obrażenia”. Zużywa to Reakcję. Bez żetonów na mapie zaznacz przeciwnika i kliknij „Atak Okazyjny” na liście reakcji.*
 
 ## Poziom 4 – Ruchoma twierdza
 

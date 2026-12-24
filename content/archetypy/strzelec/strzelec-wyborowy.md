@@ -50,6 +50,9 @@ skrypty:
   # Poziom 4 – Odrzucenie: pozycja okna ataku, Przebicia przesuwają przeciwnika zamiast zwiększać obrażenia.
   - skrypt: odrzucenie
     odPoziomu: 4
+  # Poziom 2 – Odpowiedz strzałem!: atak przeciwnika Oznaczonego przez ciebie daje na karcie ataku przycisk twojego Ataku Okazyjnego (z przeładowaną bronią).
+  - skrypt: odpowiedzStrzalem
+    odPoziomu: 2
   # Poziom 5 – Walnięcie Kolbą: obrażenia z samych Przebić.
   - skrypt: dwaSztychy
     odPoziomu: 5
@@ -69,7 +72,7 @@ Możesz wykonywać Ataki Dystansowe na postacie sąsiadujące.
 
 Zawsze gdy oznaczony przez ciebie przeciwnik wykonuje Atak, możesz wykonać przeciw niemu Atak Okazyjny, jeśli znajduje się w twoim zasięgu, a twoja broń jest przeładowana.
 
-*W Foundry: gdy Oznaczony przez ciebie przeciwnik atakuje, a jest w twoim zasięgu i masz przeładowaną broń, zaznacz go i kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję. Warunki sprawdzasz sam.*
+*W Foundry: gdy Oznaczony przez ciebie przeciwnik atakuje, a twoja założona broń dystansowa jest naładowana, karta jego ataku ma po obronie przycisk twojego Ataku Okazyjnego. Zużywa on Reakcję. Twój żeton musi stać na bieżącej scenie. Czy przeciwnik jest w twoim zasięgu, sprawdzasz sam.*
 
 ## Poziom 3 – Zasiek
 

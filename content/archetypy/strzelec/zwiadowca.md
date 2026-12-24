@@ -41,6 +41,9 @@ skrypty:
   # Poziom 2 – Wspólny Cel: kto atakuje Oznaczony przez ciebie cel bez własnego Celowania, liczy 1 Celowanie.
   - skrypt: wspolneOznaczenie
     odPoziomu: 2
+  # Poziom 3 – Dobijający strzał: trafienie przeciwnika do 10 m od ciebie przez kogoś innego daje na karcie ataku przycisk twojego Ataku Okazyjnego (z przeładowaną bronią, z mapy).
+  - skrypt: dobijajacyStrzal
+    odPoziomu: 3
 # Efekty zdolności (odPoziomu: poziom zdolności).
 efekty:
   # Poziom 1 – Zawsze w ruchu: 1 kość do ataku Dystansowego za każde 3 metry przebyte w tej turze.
@@ -71,7 +74,7 @@ Twoje Oznaczenie działa również na twoich sojuszników – każdy z nich jest
 
 Gdy przeciwnik w odległości 10 metrów od ciebie zostanie trafiony przez inną postać, możesz wykonać Atak Okazyjny. Tej reakcji możesz użyć tylko wtedy, gdy twoja broń jest przeładowana, a przeciwnik znajduje się w twoim zasięgu.
 
-*W Foundry: gdy inna postać trafi przeciwnika do 10 metrów od ciebie, a jest on w twoim zasięgu i masz przeładowaną broń, zaznacz go i kliknij „Atak Okazyjny” na liście reakcji. Zużywa to Reakcję. Warunki sprawdzasz sam.*
+*W Foundry: gdy inna postać trafi przeciwnika, który na mapie stoi do 10 metrów od ciebie, a twoja założona broń dystansowa jest naładowana, karta jej ataku ma przy trafionym przycisk twojego Ataku Okazyjnego. Zużywa on Reakcję. Czy przeciwnik jest w twoim zasięgu, sprawdzasz sam. Bez żetonów na mapie zaznacz go i kliknij „Atak Okazyjny” na liście reakcji.*
 
 ## Poziom 4 – Szybki Odskok
 

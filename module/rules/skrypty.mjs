@@ -335,6 +335,56 @@ export function okazjeAtakujacego(skrypty = [], { aktor = "", akcjaAtaku = false
   return wynik;
 }
 
+/** Dobijający strzał (Zwiadowca): trafiony przeciwnik stoi najwyżej tyle metrów od postaci. */
+export const DOBIJAJACY_STRZAL_METRY = 10;
+
+/** Skrypty postaci spoza ataku, które dają Atak Okazyjny z karty ataku (okazjeZeSceny). */
+export const SKRYPTY_OKAZJI_ZE_SCENY = ["zawiazanieWalka", "odpowiedzStrzalem", "dobijajacyStrzal"];
+
+/**
+ * Czy postać ma przeładowaną broń: któraś założona broń dystansowa jest naładowana, a broń bez Przeładowania liczy się
+ * jako gotowa. Bez broni dystansowej: nie.
+ * @param {{przeladowanie?: number, naladowana?: boolean}[]} bronie  założone bronie dystansowe
+ */
+export const bronPrzeladowana = (bronie = []) => bronie.some(b => !(Number(b.przeladowanie) > 0) || !!b.naladowana);
+
+/**
+ * Ataki Okazyjne postaci, które nie biorą udziału w ataku (żetony na scenie), osobno dla każdego celu (pole celu
+ * `okazjeZSceny`, czyta je atakiOkazyjne):
+ * - Zawiązanie Walką (Obrońca, `zawiazanieWalka`): akcja Ataku, postać stoi obok atakującego (z mapy), ma użytą Zasłonę
+ *   i nie jest celem tego ataku; Atak Okazyjny na atakującego;
+ * - Odpowiedz strzałem! (Strzelec Wyborowy, `odpowiedzStrzalem`): każdy atak przeciwnika Oznaczonego przez postać, gdy
+ *   ma przeładowaną broń, także gdy atakuje ją samą; na atakującego;
+ * - Dobijający strzał (Zwiadowca, `dobijajacyStrzal`): cel stoi najwyżej DOBIJAJACY_STRZAL_METRY od postaci (z mapy),
+ *   postać ma przeładowaną broń i nie jest tym celem; na trafionego (trafienie sprawdza atakiOkazyjne).
+ * Zasięgu broni system nie sprawdza (śledzi, nie blokuje).
+ * @param {{kto: string, skrypty: object[], celem?: boolean[], obokAtakujacego?: boolean|null, zaslona?: boolean,
+ *   oznaczylAtakujacego?: boolean, przeladowana?: boolean, metryDoCelow?: (number|null)[]}[]} postacie
+ *   `celem`: czy postać to dany cel ataku; `metryDoCelow`: metry do każdego celu (null bez mapy)
+ * @param {{akcjaAtaku?: boolean, ileCelow?: number}} [o]
+ * @returns {{skrypt: string, zrodlo: string, kto: string}[][]}  lista dla każdego celu
+ */
+export function okazjeZeSceny(postacie = [], { akcjaAtaku = false, ileCelow = 0 } = {}) {
+  const wynik = Array.from({ length: ileCelow }, () => []);
+  for (const p of postacie) {
+    if (!p.kto) continue;
+    const dodaj = (i, s) => { if (s) wynik[i].push({ skrypt: s.skrypt, zrodlo: s.zrodlo, kto: p.kto }); };
+    const celem = i => !!p.celem?.[i];
+    const zawiazanie = akcjaAtaku && p.obokAtakujacego === true && p.zaslona && !(p.celem ?? []).some(Boolean)
+      ? znajdz(p.skrypty, "zawiazanieWalka") : null;
+    const odpowiedz = p.oznaczylAtakujacego && p.przeladowana ? znajdz(p.skrypty, "odpowiedzStrzalem") : null;
+    const dobijajacy = p.przeladowana ? znajdz(p.skrypty, "dobijajacyStrzal") : null;
+    for (let i = 0; i < ileCelow; i++) {
+      dodaj(i, zawiazanie);
+      // Odpowiedz strzałem! także wtedy, gdy Oznaczony atakuje tę postać.
+      dodaj(i, odpowiedz);
+      const m = p.metryDoCelow?.[i];
+      if (dobijajacy && !celem(i) && m !== null && m !== undefined && m <= DOBIJAJACY_STRZAL_METRY) dodaj(i, dobijajacy);
+    }
+  }
+  return wynik;
+}
+
 /**
  * Ataki Okazyjne po obronie (przyciski na karcie ataku). `przeciw`: na kogo („cel”, „atakujacy” albo „dowolny”:
  * przeciwnik wskazany klawiszem T); `kto`: uuid postaci, która atakuje (bez pola: każdy, kto stoi obok).
@@ -343,16 +393,19 @@ export function okazjeAtakujacego(skrypty = [], { aktor = "", akcjaAtaku = false
  * - Trening Towarzysza (obrońca): Atak Okazyjny chybił towarzysza;
  * - Riposta (obrońca): Unik się powiódł; Odpowiedź, Karcenie: zawsze (warunek sprawdza okazjeObroncy);
  * - Wściekły Atak: zawsze; Finta: chybienie celu z co najmniej PROG_FINTY Celowania; Mistrz Wojny, Przygotowany Atak:
- *   trafienie (okazjeAtakujacego).
+ *   trafienie (okazjeAtakujacego);
+ * - postacie spoza ataku (`zeSceny`, okazjeZeSceny): Zawiązanie Walką i Odpowiedz strzałem! zawsze na atakującego,
+ *   Dobijający strzał po trafieniu na trafionego.
  * Kilka źródeł przeciw tej samej postaci dla tego samego atakującego daje jedną pozycję z nazwami po przecinku.
  * System nie sprawdza zasięgu (śledzi, nie blokuje).
  * @param {{okazyjny?: boolean, wystawienie?: string, okazjeAtakujacego?: object[]}} efekty  efekty ataku z karty
  * @param {{skrypt: string, zrodlo: string, kto?: string}[]} okazje  okazjeObroncy z migawki obrony
  * @param {boolean} trafienie
- * @param {{reakcja?: string, celowaniePrzed?: number}} [o]  reakcja obrońcy i Celowanie atakującego na celu sprzed ataku
+ * @param {{reakcja?: string, celowaniePrzed?: number, zeSceny?: object[]}} [o]  reakcja obrońcy, Celowanie atakującego
+ *   na celu sprzed ataku i okazje postaci spoza ataku dla tego celu (okazjeZeSceny)
  * @returns {{przeciw: "cel"|"atakujacy"|"dowolny", zrodlo: string, kto?: string}[]}
  */
-export function atakiOkazyjne(efekty = {}, okazje = [], trafienie = false, { reakcja = "", celowaniePrzed = 0 } = {}) {
+export function atakiOkazyjne(efekty = {}, okazje = [], trafienie = false, { reakcja = "", celowaniePrzed = 0, zeSceny = [] } = {}) {
   const zrodla = new Map();
   const dodaj = (przeciw, zrodlo, kto = "") => {
     const k = `${przeciw}|${kto}`;
@@ -370,6 +423,10 @@ export function atakiOkazyjne(efekty = {}, okazje = [], trafienie = false, { rea
     if (o.skrypt === "kontratak" || (o.skrypt === "treningTowarzysza" && efekty.okazyjny && !trafienie)) dodaj("atakujacy", o.zrodlo);
     else if (o.skrypt === "riposta" && reakcja === "unik" && !trafienie) dodaj("atakujacy", o.zrodlo, o.kto);
     else if (o.skrypt === "odpowiedz" || o.skrypt === "karcenie") dodaj("atakujacy", o.zrodlo, o.kto);
+  }
+  for (const o of zeSceny ?? []) {
+    if (o.skrypt === "zawiazanieWalka" || o.skrypt === "odpowiedzStrzalem") dodaj("atakujacy", o.zrodlo, o.kto);
+    else if (o.skrypt === "dobijajacyStrzal" && trafienie) dodaj("cel", o.zrodlo, o.kto);
   }
   return [...zrodla.values()].map(({ przeciw, kto, z }) => ({ przeciw, zrodlo: [...new Set(z)].join(", "), ...(kto ? { kto } : {}) }));
 }

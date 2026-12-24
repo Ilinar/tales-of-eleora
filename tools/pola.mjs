@@ -518,8 +518,8 @@ function sprawdzEfekty(lista, def = {}) {
         throw new Error(`${gdzie}: „zaKazde” działa tylko przy „pula”, „statystyka” i przy „bron: ${ZA_KAZDE_BRONI.join("|")}”`);
       }
       // Stała premia nie ma okna do wpisania liczby: tylko liczba, którą system zna sam.
-      if (zaKazdeTylkoZPamieci(wynik) && (!LICZNIKI_ZDARZEN[e.zaKazde] || LICZNIKI_ZDARZEN[e.zaKazde].polozenie)) {
-        throw new Error(`${gdzie}: przy „statystyka” w „zaKazde” podaj liczbę, którą system liczy sam z karty: ${Object.keys(LICZNIKI_ZDARZEN).filter(k => !LICZNIKI_ZDARZEN[k].polozenie).join(", ")} (liczby z mapy działają tylko przy kościach i broni)`);
+      if (zaKazdeTylkoZPamieci(wynik) && (!LICZNIKI_ZDARZEN[e.zaKazde] || LICZNIKI_ZDARZEN[e.zaKazde].polozenie || LICZNIKI_ZDARZEN[e.zaKazde].okno)) {
+        throw new Error(`${gdzie}: przy „statystyka” w „zaKazde” podaj liczbę, którą system liczy sam z karty: ${Object.keys(LICZNIKI_ZDARZEN).filter(k => !LICZNIKI_ZDARZEN[k].polozenie && !LICZNIKI_ZDARZEN[k].okno).join(", ")} (liczby z mapy i z Okrzyków działają tylko przy kościach i broni)`);
       }
       if (!e.zaKazde) throw new Error(`${gdzie}: przy „coIle” podaj też „zaKazde”: co się liczy, np. „metry Szarży”`);
       if (e.naPoziom !== undefined) throw new Error(`${gdzie}: „zaKazde” i „naPoziom” nie działają razem`);

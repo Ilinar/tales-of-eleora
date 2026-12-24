@@ -2,13 +2,15 @@
  * Atak → obrona (wzór WFRP4e). Atakujący zaznacza cele i rzuca; karta ataku ma przy każdym celu przyciski reakcji
  * dla właściciela celu. Wynik obrony wraca na kartę ataku, która liczy trafienie, Przebicie i obrażenia.
  */
-import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY } from "../config.mjs";
+import { SYSTEM_ID, ATRYBUTY, UMIEJETNOSCI, RODZAJE_BRONI, MIN_KOSCI_OBRONY, LICZNIKI_ZDARZEN } from "../config.mjs";
+import { okrzykiNaPostaci, sojusznicyZOkrzykiem, TU_CIE_MAM_OKRZYKI } from "../rules/okrzyki.mjs";
 import { sumaPuli } from "../rules/pule.mjs";
 import { oknoTestu, bezOkna } from "../apps/okno-testu.mjs";
 import { przeprowadzTest, wierszeStanow, modGrupy, wierszeZamianyAtrybutu, wierszeZamianyUmiejetnosci } from "./testy.mjs";
 import { kartaZWiadomosci, zmienKarte, ocenKarte, wynikCelu } from "../czat/karty.mjs";
 import { wierszeKarBroniKrotkiej, poUdanymParowaniu, wierszeTysiacaCiec, wierszeWynikuAtaku, atakBezCelowania, preparatyPostaci,
-  wierszePreparatow, kontraObroncy, przekierowanieObroncy, celowanieOdInnych, wierszeObronyPrzeciw, okazjeObroncy, okazjeAtakujacego, efektyTrafien } from "../rules/skrypty.mjs";
+  wierszePreparatow, kontraObroncy, przekierowanieObroncy, celowanieOdInnych, wierszeObronyPrzeciw, okazjeObroncy, okazjeAtakujacego, efektyTrafien,
+  okazjeZeSceny, bronPrzeladowana, SKRYPTY_OKAZJI_ZE_SCENY } from "../rules/skrypty.mjs";
 import { nakladanieReceptury, preparatyPoObronie } from "./preparaty.mjs";
 import { premiaPierwszegoTrafienia, trafieniaTysiacaCiec, trafieniaOd, kluczTury, kluczRundy, zdarzenieUzycia } from "../rules/pamiec.mjs";
 import { wierszePuliZAtutow, celePuliAtaku, zmianyObrazen, ochronaZAtutow, wierszeBroniZAtutow, progZacieciaPoAtutach, wierszeStanowZAtutow, wierszeCelowaniaZAtutow,
@@ -22,7 +24,7 @@ import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji, kosciCelowaniaPuli, wierszeDlaCelu } from "../rules/celowanie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
-import { zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku, metryZJednostekSceny } from "../rules/polozenie.mjs";
+import { widoczneZetony, zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku, metryZJednostekSceny } from "../rules/polozenie.mjs";
 import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, sasiadujaZetony, zetonyWokol } from "./polozenie.mjs";
 import { postacWPyle } from "./obszary-zdolnosci.mjs";
 import { zrodlaZPrzebiegu, skryptyPrzebiegu, pozycjaZaskoczenia, zdarzeniaAtakuNaCele, oznaczenieZKrwawienia } from "../rules/zaskoczenie.mjs";
@@ -66,6 +68,53 @@ function daneBroni(item, aktor) {
     // Rzut preparatem (rules/rzut.mjs → bronRzutu): karta ataku liczy jego skutek (walka/preparaty.mjs).
     ...(s.rzut ? { rzut: s.rzut } : {})
   };
+}
+
+/** Wpisy efektów na postaci do liczenia Okrzyków (rules/okrzyki.mjs): klucz, nazwa przedmiotu, który go nałożył, i czy to Okrzyk. */
+function efektyOkrzykow(aktor) {
+  return (aktor?.items ?? []).filter(i => i.type === "efekt" && i.system.klucz).map(i => {
+    const zrodlo = fromUuidSync(i.system.klucz, { strict: false });
+    return { klucz: i.system.klucz, nazwa: zrodlo?.name ?? i.name, okrzyk: zrodlo?.type === "okrzyk", aktywna: i.system.aktywna };
+  });
+}
+
+/**
+ * Liczby z Okrzyków na postaciach dla `zaKazde` (LICZNIKI_ZDARZEN z polem `okno`): twoje Okrzyki na `uuidInnego` (cel ataku
+ * albo atakujący w oknie obrony) i inne postacie na bieżącej scenie z twoim Okrzykiem Do Ataku albo Do Obrony. Puste, gdy
+ * postać nie ma takich efektów.
+ */
+function liczbyOkrzykow(aktor, uuidInnego) {
+  const klucze = [...new Set((aktor.system.atuty ?? []).map(e => e.zaKazde).filter(k => LICZNIKI_ZDARZEN[k]?.okno))];
+  if (!klucze.length) return {};
+  const twoje = aktor.items.filter(i => i.type === "okrzyk").map(i => i.uuid);
+  const liczby = {};
+  if (klucze.includes("twojeOkrzykiNaCelu") && uuidInnego) {
+    const inny = fromUuidSync(uuidInnego, { strict: false });
+    if (inny) liczby.twojeOkrzykiNaCelu = okrzykiNaPostaci(efektyOkrzykow(inny), twoje).twoje;
+  }
+  const zOkrzykiem = klucze.filter(k => LICZNIKI_ZDARZEN[k].okrzyk);
+  if (zOkrzykiem.length && canvas?.ready) {
+    const widziani = new Set([aktor.uuid]);
+    const postacie = [];
+    for (const t of widoczneZetony(canvas.tokens?.placeables ?? [])) {
+      if (!t.actor || widziani.has(t.actor.uuid)) continue;
+      widziani.add(t.actor.uuid);
+      postacie.push({ efekty: efektyOkrzykow(t.actor) });
+    }
+    for (const k of zOkrzykiem) liczby[k] = sojusznicyZOkrzykiem(postacie, twoje, LICZNIKI_ZDARZEN[k].okrzyk);
+  }
+  return liczby;
+}
+
+/** Tu cię mam (Prowokator): uwaga okna Ataku Okazyjnego, ile różnych Okrzyków działa na każdy cel. */
+function uwagiTuCieMam(aktor, cele) {
+  const s = (aktor.system.skrypty ?? []).find(x => x.skrypt === "tuCieMam");
+  if (!s) return [];
+  return cele.map(c => {
+    const a = c.aktor ? fromUuidSync(c.aktor, { strict: false }) : null;
+    return a ? game.i18n.format("EL.Uwaga.tuCieMam", { zrodlo: s.zrodlo, cel: c.nazwa ?? a.name,
+      ile: okrzykiNaPostaci(efektyOkrzykow(a)).rozne, potrzeba: TU_CIE_MAM_OKRZYKI }) : "";
+  });
 }
 
 /** Mordercze strzały (Stalomiot): czy cel Krwawi, a postać ma ten skrypt; wtedy cel liczy się jako Oznaczony. */
@@ -263,7 +312,7 @@ function wierszeAtaku(aktor, item, bron, cele = [], { okazyjny = false, zdolnosc
     celKrwawi: !!celAktor?.maStan?.("krwawienie"), celZraniony: maRany(celAktor?.system),
     celZaskoczony: !!(celAktor?.maStan?.("zaskoczenie") || celAktor?.maStan?.("rozproszenie") || zaskoczenie?.aktywne),
     celBestia: celAktor?.type === "bestia", celCelowanie: (wpis?.poziom ?? 0) > 0, ...wlasne.spelnione, ...zPolozenia }),
-    { ...wlasne.liczby, ...(polozenie ? { metryDoCelu: polozenie.metryMiedzy } : {}) });
+    { ...wlasne.liczby, ...(polozenie ? { metryDoCelu: polozenie.metryMiedzy } : {}), ...liczbyOkrzykow(aktor, cel.aktor) });
   const pule = puleAtrybutow(s);
   const wrecz = atakWrecz(item, bron);
   // `naturalna`: część ciała z mutacji (Kły, Szczypce, Łapa), atak bez broni białej (Szpony).
@@ -555,7 +604,8 @@ export async function atakuj(aktor, item = null, { szybki = false, koszt = "akcj
   const limitCelow = linia?.some(Boolean) ? Infinity : limitCelowAtaku({ zamach: aktor.system.walka.zamach, efekty: aktor.system.atuty ?? [], skrypt: zdolnosc?.skrypt ?? "" });
   const uwaga = [!cele.length ? game.i18n.localize("EL.Atak.bezCeluUwaga")
     : cele.length > limitCelow ? game.i18n.format("EL.Atak.zaDuzoCelow", { ile: cele.length, limit: limitCelow }) : "",
-  osobno ? game.i18n.format("EL.Atak.osobneTesty", { zrodlo: zdolnosc.nazwa, ile: cele.length }) : "", ...uwagi].filter(Boolean).join(" ");
+  osobno ? game.i18n.format("EL.Atak.osobneTesty", { zrodlo: zdolnosc.nazwa, ile: cele.length }) : "", ...uwagi,
+  ...(okazyjny ? uwagiTuCieMam(aktor, cele) : [])].filter(Boolean).join(" ");
   const wspolne = { aktor, item, bron, zdolnosc, okazyjny, koszt, ulgi, wiersze, zaskoczenie, wszystkieCele: cele };
 
   const pierwszy = await rzutAtaku(wspolne, osobno ? [cele[0]] : cele, {
@@ -633,6 +683,8 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
   // Wściekły Atak, Finta, Mistrz Wojny, Przygotowany Atak: przyciski Ataku Okazyjnego na karcie (czat/karty.mjs).
   const okazje = okazjeAtaku(aktor, cele, { koszt, okazyjny });
   if (okazje.length) efekty.okazjeAtakujacego = okazje;
+  // Zawiązanie Walką, Odpowiedz strzałem!, Dobijający strzał: Ataki Okazyjne postaci spoza ataku (pole celu `okazjeZSceny`).
+  okazjeZeScenyAtaku(aktor, cele, { koszt, okazyjny });
   // Krwawe Rany, W Punkt, Rozerwanie: karta liczy skutek z trafień zapisanych u przeciwnika.
   Object.assign(efekty, efektyTrafien(aktor.system.skrypty ?? []));
   // Rzut preparatem: Przebicia bez obrażeń (poza Podpaleniem), Akademia w Żagwi (karty.mjs → wynikCelu).
@@ -794,7 +846,9 @@ function wierszeObrony(aktor, reakcja, atakujacy = null, { zaskoczony = false } 
   // Warunki i liczby z położenia postaci (Ławica, Zasłona za towarzyszem: sojusznicy obok).
   const rodzaje = aktor.items.filter(i => i.type === "bron" && i.system.zalozona).flatMap(i => i.system.rodzaje ?? []);
   const wlasne = warunkiWlasne(aktor);
-  w.push(...wierszePuliZAtutow(dodajLiczbyPolozenia(wlaczWarunki(efektyRzutu(aktor, game.actors), wlasne.spelnione), wlasne.liczby),
+  // Okrzyki na postaciach (Rozegranie: twoje Okrzyki na atakującym, Blask Odbity: sojusznicy z twoim Okrzykiem Do Obrony).
+  w.push(...wierszePuliZAtutow(dodajLiczbyPolozenia(wlaczWarunki(efektyRzutu(aktor, game.actors), wlasne.spelnione),
+    { ...wlasne.liczby, ...liczbyOkrzykow(aktor, atakujacy?.aktor) }),
     ["obrona", reakcja], puleIPoziomy(s), { rodzaje }));
   // Inny atrybut albo osobny test zamiast zwykłej premii Uniku lub Parowania (Zastawa, Wyślizg), do zaznaczenia.
   w.push(...zamianyObrony(s.atuty ?? [], { reakcja, pule: puleAtrybutow(s), atrybutUniku: s.unik?.atrybutRzutu ?? s.unik?.atrybut, parowanie: s.parowanie?.wartosc })
@@ -923,6 +977,40 @@ function okazjeAtaku(aktor, cele, { koszt, okazyjny }) {
     for (const c of cele) c.celowaniePrzed = znajdzWpis(aktor.system.walka.cele ?? [], c)?.poziom ?? 0;
   }
   return okazje;
+}
+
+/**
+ * Ataki Okazyjne postaci spoza ataku z żetonami na bieżącej scenie (rules/skrypty.mjs → okazjeZeSceny): Zawiązanie
+ * Walką, Odpowiedz strzałem! i Dobijający strzał. Wynik w polu celu `okazjeZSceny` (karta ataku robi z niego przyciski
+ * po obronie). Bez mapy tylko Odpowiedz strzałem!, bo nie zależy od położenia.
+ */
+function okazjeZeScenyAtaku(aktor, cele, { koszt, okazyjny }) {
+  if (!canvas?.ready || !cele.length) return;
+  const zetony = widoczneZetony(canvas.tokens?.placeables ?? []).filter(t => t.actor && !t.actor.maStan?.("nieprzytomnosc")
+    && (t.actor.system?.skrypty ?? []).some(s => SKRYPTY_OKAZJI_ZE_SCENY.includes(s.skrypt)));
+  if (!zetony.length) return;
+  const moj = aktor.getActiveTokens?.(true).find(t => t.scene === canvas.scene) ?? null;
+  const dystansowa = i => i.system.kategoria === "dystansowa" || (i.system.rodzaje ?? []).includes("dystansowa");
+  const widziani = new Set();
+  const postacie = [];
+  for (const t of zetony) {
+    const a = t.actor;
+    if (a.uuid === aktor.uuid || widziani.has(a.uuid)) continue;
+    widziani.add(a.uuid);
+    const wpisy = a.system.walka?.cele ?? [];
+    postacie.push({
+      kto: a.uuid, skrypty: a.system.skrypty ?? [],
+      celem: cele.map(c => c.aktor === a.uuid || c.token === t.document.uuid),
+      obokAtakujacego: moj ? polozenieWobecCelu(a, { token: moj.document.uuid }, { wrecz: false })?.obok ?? null : null,
+      zaslona: (a.system.zaslona?.ile ?? 0) > 0 || !!a.system.zaslona?.przeciw,
+      oznaczylAtakujacego: wpisy.some(w => w.oznaczenie && ((!!moj && w.token === moj.document.uuid) || (!!w.aktor && w.aktor === aktor.uuid))),
+      przeladowana: bronPrzeladowana(a.items.filter(i => i.type === "bron" && i.system.zalozona && dystansowa(i))
+        .map(i => ({ przeladowanie: i.system.przeladowanie, naladowana: i.system.ladowanie?.naladowana }))),
+      metryDoCelow: cele.map(c => polozenieWobecCelu(a, c, { wrecz: false })?.metry ?? null)
+    });
+  }
+  okazjeZeSceny(postacie, { akcjaAtaku: koszt === "akcja" && !okazyjny, ileCelow: cele.length })
+    .forEach((lista, i) => { if (lista.length) cele[i].okazjeZSceny = lista; });
 }
 
 function kontraMigawki(aktor) {

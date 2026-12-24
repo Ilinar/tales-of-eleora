@@ -28,15 +28,15 @@ efekty:
     wartosc: 2
     zaKazde: sojusznicyOkrzykuTura
     odPoziomu: 9
-  # Poziom 8 – Blask Odbity: 1 kość do Ataku za każdego sojusznika pod twoim Okrzykiem Do Ataku (liczbę wpisuje gracz).
+  # Poziom 8 – Blask Odbity: 1 kość do Ataku za każdego sojusznika pod twoim Okrzykiem Do Ataku (liczbę wpisuje okno).
   - pula: atak
     wartosc: 1
-    zaKazde: sojusznik pod twoim Okrzykiem Do Ataku
+    zaKazde: sojusznicyZOkrzykiemDoAtaku
     odPoziomu: 8
-  # Poziom 8 – Blask Odbity: 1 kość do Obrony za każdego sojusznika pod twoim Okrzykiem Do Obrony (liczbę wpisuje gracz).
+  # Poziom 8 – Blask Odbity: 1 kość do Obrony za każdego sojusznika pod twoim Okrzykiem Do Obrony (liczbę wpisuje okno).
   - pula: obrona
     wartosc: 1
-    zaKazde: sojusznik pod twoim Okrzykiem Do Obrony
+    zaKazde: sojusznicyZOkrzykiemDoObrony
     odPoziomu: 8
 ---
 ## Poziom 1 – Świeć Przykładem
@@ -89,7 +89,7 @@ Jeśli sąsiadujący z tobą przeciwnik straci przytomność, możesz wykonać d
 
 Otrzymujesz premię 1 kostki do Ataku za każdego sojusznika dotkniętego Okrzykiem Do Ataku i 1 kostki do Obrony za każdego sojusznika dotkniętego Okrzykiem Do Obrony.
 
-*W Foundry: okno ataku ma pozycję „Blask Odbity”, a okno Uniku i Parowania drugą taką pozycję. Wpisz w nich, ilu sojuszników ma na sobie twój Okrzyk Do Ataku albo Do Obrony. Każdy daje 1 kość.*
+*W Foundry: okno ataku ma pozycję „Blask Odbity”, a okno Uniku i Parowania drugą taką pozycję. Każdy sojusznik, który ma na sobie twój Okrzyk Do Ataku albo Do Obrony, daje w nich 1 kość. Okna same liczą postacie z żetonami na bieżącej scenie, na których działa taki Okrzyk nałożony przyciskiem „Nałóż”. Liczbę możesz poprawić.*
 
 ## Poziom 9 – Siła grupy
 

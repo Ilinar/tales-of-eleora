@@ -172,6 +172,18 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 ## Zdolności typów
 
+- **Atak Okazyjny postaci spoza ataku** (Zawiązanie Walką, Odpowiedz strzałem!, Dobijający strzał): przycisk pojawia
+  się na karcie ataku po obronie (kliknij go przed „Zadaj obrażenia”) i wymaga żetonów na scenie; bez mapy gracz
+  bierze Atak Okazyjny z listy reakcji. „Przeładowana broń” to założona broń dystansowa naładowana albo bez
+  Przeładowania. Zasięgu broni system nie sprawdza, promień Dobijającego strzału to 10 m. Inna możliwość: przycisk
+  przed obroną, tylko broń z Przeładowaniem. Zmiana: `okazjeZeScenyAtaku` w `module/walka/atak.mjs` i `bronPrzeladowana`
+  w `module/rules/skrypty.mjs`.
+- **Liczniki Okrzyków** (Poskromienie, Rozegranie, Blask Odbity, Tu cię mam): liczą się Okrzyki nałożone przyciskiem
+  „Nałóż”, a liczbę w oknie można poprawić. „Różne Okrzyki” w Tu cię mam i Rozbrojeniu to efekty Okrzyków o różnych
+  nazwach od każdego Herolda; Rozegranie i Poskromienie liczą tylko twoje Okrzyki; Blask Odbity liczy inne postacie
+  na scenie z twoim Do Ataku albo Do Obrony, bez sprawdzania strony. Tu cię mam tylko pokazuje liczbę w oknie Ataku
+  Okazyjnego. Inna możliwość: tylko postacie przyjazne, przycisk ukryty poniżej 3 Okrzyków. Zmiana:
+  `module/rules/okrzyki.mjs` i `liczbyOkrzykow`, `uwagiTuCieMam` w `module/walka/atak.mjs`.
 - **Dziki Ruch**: znacznik Wyczerpania to 1 poziom Zmęczenia w jednym efekcie; każde użycie dodaje poziom i odnawia
   czas do końca następnej tury postaci (użyte poza własną turą: do końca najbliższej własnej), a na końcu znikają
   wszystkie poziomy naraz; liczą się do omdlenia przy 5 Zmęczenia. Drugie użycie w tej samej turze tylko ostrzega.

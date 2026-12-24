@@ -794,6 +794,9 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `odpowiedz` | gdy ktoś atakuje postać, która użyła Zasłony, karta ataku po obronie ma przycisk jej Ataku Okazyjnego na atakującego | `archetypy/wojownik/zbrojny.md` |
 | `karcenie` | gdy ktoś atakuje towarzysza, na którym działa Komenda „Broń się” postaci, karta ataku po obronie ma przycisk jej Ataku Okazyjnego na atakującego | `archetypy/wladca-bestii/psubrat.md` |
 | `przygotowanyAtak` | gdy towarzysz trafi z karty ataku po Przygotowaniu postaci w tej turze, karta ma przy celu przycisk Ataku Okazyjnego postaci | `archetypy/wladca-bestii/psubrat.md` |
+| `zawiazanieWalka` | gdy postać z użytą Zasłoną stoi (na mapie) obok przeciwnika, który akcją Ataku atakuje kogoś innego, karta ataku ma po obronie przycisk jej Ataku Okazyjnego na atakującego | `archetypy/wojownik/obronca.md` |
+| `odpowiedzStrzalem` | gdy atakuje przeciwnik Oznaczony przez postać, a jej założona broń dystansowa jest naładowana, karta ataku ma po obronie przycisk jej Ataku Okazyjnego na atakującego | `archetypy/strzelec/strzelec-wyborowy.md` |
+| `dobijajacyStrzal` | gdy ktoś inny trafi przeciwnika do 10 m od postaci (z mapy), a jej założona broń dystansowa jest naładowana, karta ataku ma przy trafionym przycisk jej Ataku Okazyjnego | `archetypy/strzelec/zwiadowca.md` |
 | `mistrzowskaSzermierka` | gdy MG rozpocznie walkę, każdy wrogi uczestnik (żeton o nastawieniu przeciwnym do żetonu postaci) dostaje na liście postaci 1 poziom Celowania | `archetypy/wojownik/fechmistrz.md` |
 | `postrachBitwy` | gdy przeciwnik straci przytomność od obrażeń z karty ataku postaci, system oddaje jej 1 Reakcję, a czat pokazuje przycisk „Atak Okazyjny” | `archetypy/wojownik/berserker.md` |
 | `zmyslZabojcy` | gdy przeciwnik straci przytomność od obrażeń z karty ataku postaci, czat pokazuje przycisk „Celowanie na wszystkich”: 1 znacznik na każdym wrogim żetonie sceny | `archetypy/lotr/zabojca.md` |
@@ -821,6 +824,7 @@ Zdolność archetypu i typu ma skrypt z listy `skrypty` (część „Archetypy i
 | `dziuraWCalym` | przeciwnik obok postaci jest dla niej w Pełni Flankowany, także bez sojusznika (pozycja „Flanka” w oknie ataku) | `archetypy/lotr/rzezimieszek.md` |
 | `zwierzecaFlanka` | gdy żeton Zwierzęcego Towarzysza stoi obok celu, atak wręcz postaci jest jak z Pełnej Flanki | `archetypy/wladca-bestii/_archetyp.md` |
 | `kociaFlanka` | gdy żeton Zwierzęcego Towarzysza stoi obok właściciela, atak towarzysza jest jak z Pełnej Flanki | `archetypy/wladca-bestii/pan-kotow.md` |
+| `tuCieMam` | okno Ataku Okazyjnego pisze, ile Okrzyków o różnych nazwach działa na każdy cel (od 3 Atak Okazyjny jest darmowy) | `archetypy/herold/prowokator.md` |
 | `wezowaFlanka` | gdy żeton Zwierzęcego Towarzysza stoi na polu właściciela (Oplecenie), atak towarzysza jest jak z Pełnej Flanki | `archetypy/wladca-bestii/zmijolap.md` |
 | `polflankaJakPelna` | atak z Półflanki liczy się jak z Pełnej Flanki | `przedmioty/trofeum-z-wilka.md` |
 | `osaczenieZFlanki` | przeciwnik, przy którym postać stoi na Pełnej Flance, ma w oknie obrony karę Osaczenia | `archetypy/lotr/rzezimieszek.md` |
@@ -1011,7 +1015,10 @@ efekty:
   założonej broni improwizowanej, najwyższe przy kilku; zaznaczona pozycja przypomina po rzucie w czacie, że broń się rozpadła), `straconeZdrowie` (stracone punkty Zdrowia),
   `przeciwnicyZCelowaniem` (przeciwnicy ze znacznikiem Celowania postaci). Z mapy (tylko przy `pula` i `bron`, nie przy
   `statystyka`): `metryDoCelu` (puste pola między postacią a celem ataku; Druga linia), `sojusznicyObok` (Ławica),
-  `flankowaniPrzeciwnicy` (W Ogniu Walki); bez żetonów na mapie gracz wpisuje liczbę sam. Trafienia liczą się po kliknięciu „Zadaj obrażenia”
+  `flankowaniPrzeciwnicy` (W Ogniu Walki); bez żetonów na mapie gracz wpisuje liczbę sam. Z Okrzyków na postaciach (też tylko
+  przy `pula` i `bron`): `twojeOkrzykiNaCelu` (twoje Okrzyki na atakowanym, a w oknie obrony z karty ataku na atakującym;
+  Poskromienie, Rozegranie), `sojusznicyZOkrzykiemDoAtaku` i `sojusznicyZOkrzykiemDoObrony` (inne postacie na scenie z twoim
+  Okrzykiem o tej nazwie; Blask Odbity). Trafienia liczą się po kliknięciu „Zadaj obrażenia”
   na karcie ataku. Przy `statystyka` (stała premia na karcie) `zaKazde` przyjmuje tylko nazwę licznika, np. Zasłona ciałem:
   `statystyka: pancerz` z `zaKazde: atakWlasnaTura`.
 - `nazwa` (tylko przy `darmowe`): nazwa przycisku na karcie. Bez niej przycisk nazywa się tak jak atut. Gdy atut ma

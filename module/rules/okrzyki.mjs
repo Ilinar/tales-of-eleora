@@ -32,3 +32,39 @@ export function uwagiOkrzyku({ wskazane = 0, daleko = [], zasieg, cele }) {
   if (daleko.length) uwagi.push({ klucz: "EL.Okrzyk.pozaZasiegiem", dane: { cele: daleko.join(", "), zasieg } });
   return uwagi;
 }
+
+/* ---------- Okrzyki na postaciach (partia 4.10l) ---------- */
+
+/** Tu cię mam (Prowokator): tyle różnych Okrzyków musi działać na przeciwnika. */
+export const TU_CIE_MAM_OKRZYKI = 3;
+
+/** Nazwa Okrzyku do porównań: bez wykrzyknika, małe litery („Do Ataku!” = „do ataku”). */
+const nazwaOkrzyku = s => String(s ?? "").replace(/[!?.]/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pl");
+
+/**
+ * Okrzyki działające na postać. Wpis efektu: `klucz` (uuid przedmiotu, który go nałożył), `nazwa` (nazwa tego
+ * przedmiotu albo efektu) i `okrzyk` (przedmiot to Okrzyk); efekty wyłączone się nie liczą.
+ * - `twoje`: twoje Okrzyki (klucz z listy `twojeOkrzyki`: uuid Okrzyków z twojej karty), każdy raz;
+ * - `rozne`: Okrzyki o różnych nazwach od dowolnych Heroldów (Tu cię mam, Rozbrojenie).
+ * @param {{klucz: string, nazwa: string, okrzyk?: boolean, aktywna?: boolean}[]} efekty
+ * @param {string[]} [twojeOkrzyki]
+ * @returns {{twoje: number, rozne: number}}
+ */
+export function okrzykiNaPostaci(efekty = [], twojeOkrzyki = []) {
+  const aktywne = efekty.filter(e => e && e.aktywna !== false && e.klucz);
+  const twoje = new Set(aktywne.filter(e => twojeOkrzyki.includes(e.klucz)).map(e => e.klucz));
+  const rozne = new Set(aktywne.filter(e => e.okrzyk || twojeOkrzyki.includes(e.klucz)).map(e => nazwaOkrzyku(e.nazwa)).filter(Boolean));
+  return { twoje: twoje.size, rozne: rozne.size };
+}
+
+/**
+ * Ile innych postaci ma na sobie twój Okrzyk o tej nazwie (Blask Odbity: Do Ataku, Do Obrony).
+ * @param {{efekty: object[]}[]} postacie  inne postacie (bez ciebie), wpisy efektów jak w okrzykiNaPostaci
+ * @param {string[]} twojeOkrzyki  uuid Okrzyków z twojej karty
+ * @param {string} nazwa
+ */
+export function sojusznicyZOkrzykiem(postacie = [], twojeOkrzyki = [], nazwa = "") {
+  const szukana = nazwaOkrzyku(nazwa);
+  return postacie.filter(p => (p.efekty ?? []).some(e => e && e.aktywna !== false && twojeOkrzyki.includes(e.klucz)
+    && nazwaOkrzyku(e.nazwa) === szukana)).length;
+}

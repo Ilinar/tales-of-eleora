@@ -928,9 +928,9 @@ trafiony przez kogoś innego). Karta dostaje przycisk „Atak Okazyjny” z nazw
 zaznaczonym żetonem gracza, jak dziś (`atakOkazyjnyZKarty`). Naładowanie broni sprawdza z karty broni (`naladowanie`
 i `przeladowanie`), a zasięg tylko ostrzeżeniem okna ataku. Średni.
 
-- [ ] Wojownik/Obrońca, poziom 3 – Zawiązanie Walką (`content/archetypy/wojownik/obronca.md`)
-- [ ] Strzelec/Strzelec Wyborowy, poziom 2 – Odpowiedz strzałem! (`content/archetypy/strzelec/strzelec-wyborowy.md`)
-- [ ] Strzelec/Zwiadowca, poziom 3 – Dobijający strzał (`content/archetypy/strzelec/zwiadowca.md`)
+- [x] Wojownik/Obrońca, poziom 3 – Zawiązanie Walką (`content/archetypy/wojownik/obronca.md`)
+- [x] Strzelec/Strzelec Wyborowy, poziom 2 – Odpowiedz strzałem! (`content/archetypy/strzelec/strzelec-wyborowy.md`)
+- [x] Strzelec/Zwiadowca, poziom 3 – Dobijający strzał (`content/archetypy/strzelec/zwiadowca.md`)
 
 ### 4.10l Liczniki twoich Okrzyków na celu
 
@@ -941,10 +941,10 @@ a `sojusznicyZOkrzykiem` z polem `nazwa` liczy sojuszników na scenie z twoim Ok
 (Blask Odbity). Obecne pozycje z liczbą do wpisania wypełniają się same, a okno ataku z przycisku „Tu cię mam” pisze,
 ile różnych Okrzyków ma cel. Średni.
 
-- [ ] Herold/Prowokator, poziom 4 – Rozegranie (`content/archetypy/herold/prowokator.md`)
-- [ ] Herold/Prowokator, poziom 6 – Poskromienie (`content/archetypy/herold/prowokator.md`)
-- [ ] Herold/Dowódca, poziom 8 – Blask Odbity (`content/archetypy/herold/dowodca.md`)
-- [ ] Herold/Prowokator, poziom 9 – Tu cię mam (`content/archetypy/herold/prowokator.md`)
+- [x] Herold/Prowokator, poziom 4 – Rozegranie (`content/archetypy/herold/prowokator.md`)
+- [x] Herold/Prowokator, poziom 6 – Poskromienie (`content/archetypy/herold/prowokator.md`)
+- [x] Herold/Dowódca, poziom 8 – Blask Odbity (`content/archetypy/herold/dowodca.md`)
+- [x] Herold/Prowokator, poziom 9 – Tu cię mam (`content/archetypy/herold/prowokator.md`)
 
 ### 4.10m Skutki Okrzyków po nałożeniu i po trafieniu
 
@@ -1092,7 +1092,6 @@ wpis mówi. Po 4.10i usuń tam wpis „Karcenie (Psubrat) zostaje opisem”, po 
 po 4.10p wpis „Wzrost Mocy” (z Treningiem Bojowym), a po 4.10q popraw w części „Partie etapów 1–4” zdanie
 „Zatrucia z preparatu system nie nalicza sam”.
 
-- (4.10l) **„Różne Okrzyki”** w Tu cię mam i Rozbrojeniu to efekty Okrzyków o różnych nazwach od każdego Herolda; Rozegranie, Poskromienie i Zagubienie liczą tylko twoje Okrzyki; Blask Odbity liczy sojuszników na scenie z twoim Okrzykiem po nazwie (Do Ataku, Do Obrony). Inna możliwość: wszędzie tylko twoje Okrzyki. Zmiana: funkcja liczników Okrzyków.
 - (4.10n) **Okrzyki z poziomu** (Do Obrony!, Do Ataku!, Trafna Obelga) trafiają na kartę po osiągnięciu poziomu i znikają przy jego cofnięciu; postacie zrobione wcześniej dostaną je po ponownym przeciągnięciu typu. Inna możliwość: migracja, która doda je wszystkim. Zmiana: `uzgodnij` w `module/postac/rozwoj.mjs`.
 - (4.10p) **Darmowy poziom umiejętności** (Trening Bojowy, Wzrost Mocy): przycisk „Podnieś” przy zdolności podnosi umiejętność o 1, a koszt PD maleje o 5 razy poziom po podniesieniu; limitu z atrybutu system nie sprawdza. Inna możliwość: podnosić poziom startowy umiejętności, co daje mniejszy rabat. Zmiana: `kosztPostaci` w `module/rules/rozwoj.mjs`.
 - (4.10q) **Zatrucie z preparatów**: „Nałóż” każdej receptury z Zatruciem dolicza je celowi; przycisk dostaje też receptura bez innych efektów. Inna możliwość: karta tylko przypomina o Zatruciu. Zmiana: `daneNakladania` w `module/walka/efekty-czasowe.mjs`.

@@ -77,7 +77,7 @@ export function wynikCelu(karta, cel, ocena = ocenKarte(karta)) {
   const b = karta.atak.bron;
   const e = karta.atak.efekty ?? {};
   // Ataki Okazyjne z karty (Wystawienie, Kontratak, Trening Towarzysza, Riposta, Finta, Mistrz Wojny…): przyciski.
-  const okazje = atakiOkazyjne(e, o.okazje, r.trafienie, { reakcja: o.reakcja, celowaniePrzed: cel.celowaniePrzed ?? 0 });
+  const okazje = atakiOkazyjne(e, o.okazje, r.trafienie, { reakcja: o.reakcja, celowaniePrzed: cel.celowaniePrzed ?? 0, zeSceny: cel.okazjeZSceny });
   // Mordercza Celność: Odporność celu mniejsza za zużyte Celowanie (we wszystkich obrażeniach tego ataku).
   const minusOdpornosci = e.minusOdpornosci ?? 0;
   const zOkazji = okazje.length ? { okazje } : {};

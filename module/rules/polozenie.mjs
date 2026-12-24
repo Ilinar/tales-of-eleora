@@ -285,7 +285,7 @@ export const ileFlankowanych = (ja, przeciwnicy = [], sojusznicy = [], siatka = 
  * @param {Record<string, number>} liczby  np. { metryDoCelu: 2, sojusznicyObok: 1 }
  */
 export const dodajLiczbyPolozenia = (efekty = [], liczby = {}) =>
-  efekty.map(e => LICZNIKI_ZDARZEN[e.zaKazde]?.polozenie && Number.isFinite(liczby[e.zaKazde]) ? { ...e, ile: Math.max(0, Math.floor(liczby[e.zaKazde])) } : e);
+  efekty.map(e => (LICZNIKI_ZDARZEN[e.zaKazde]?.polozenie || LICZNIKI_ZDARZEN[e.zaKazde]?.okno) && Number.isFinite(liczby[e.zaKazde]) ? { ...e, ile: Math.max(0, Math.floor(liczby[e.zaKazde])) } : e);
 
 /**
  * Żeton `p` wobec linii od żetonu `a` przez żeton `c` (Szpica, Przeszywające Pchnięcie, Na Przestrzał, Na Wylot).

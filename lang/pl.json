@@ -1133,7 +1133,10 @@
         "przeciwnicyZCelowaniem": "przeciwnicy z twoim znacznikiem Celowania",
         "metryDoCelu": "metry między tobą a celem (z mapy)",
         "sojusznicyObok": "sojusznicy obok ciebie (z mapy)",
-        "flankowaniPrzeciwnicy": "przeciwnicy, których flankujesz (z mapy)"
+        "flankowaniPrzeciwnicy": "przeciwnicy, których flankujesz (z mapy)",
+        "twojeOkrzykiNaCelu": "twoje Okrzyki na przeciwniku",
+        "sojusznicyZOkrzykiemDoAtaku": "sojusznicy z twoim Okrzykiem Do Ataku",
+        "sojusznicyZOkrzykiemDoObrony": "sojusznicy z twoim Okrzykiem Do Obrony"
       },
       "skrypty": {
         "karaBroniKrotkiej": "Kara 1 kości dla atakującego bronią inną niż Krótka (gdy trzymasz Krótką)",
@@ -1187,6 +1190,9 @@
         "odpowiedz": "Odpowiedź: atak na ciebie po twojej Zasłonie daje przycisk twojego Ataku Okazyjnego na atakującego",
         "karcenie": "Karcenie: atak na towarzysza z twoją Komendą Broń się daje przycisk twojego Ataku Okazyjnego na atakującego",
         "przygotowanyAtak": "Przygotowany Atak: trafienie towarzysza po twoim Przygotowaniu w tej turze daje przycisk twojego Ataku Okazyjnego",
+        "zawiazanieWalka": "Zawiązanie Walką: po twojej Zasłonie atak przeciwnika obok ciebie na kogoś innego daje przycisk twojego Ataku Okazyjnego",
+        "odpowiedzStrzalem": "Odpowiedz strzałem!: atak przeciwnika Oznaczonego przez ciebie daje przycisk twojego Ataku Okazyjnego (z przeładowaną bronią)",
+        "dobijajacyStrzal": "Dobijający strzał: trafienie przeciwnika do 10 m od ciebie przez kogoś innego daje przycisk twojego Ataku Okazyjnego (z przeładowaną bronią)",
         "potrzask": "Potrzask: pierwsza Zasłona w turze liczy się jak Przygotowanie",
         "rozbrajacz": "Rozbrajacz: Rozbicie liczy się jak Przygotowanie",
         "chwilaWytchnienia": "Chwila wytchnienia: pierwszy Miraż w turze liczy się jak Przygotowanie",
@@ -1207,6 +1213,7 @@
         "polmiecz": "Półmiecz: po Precyzji atak bronią dwuręczną tylko na przeciwnika obok, okno ataku o tym przypomina",
         "celObok": "Zdolność na postać obok: lista akcji ostrzega, gdy wskazana postać nie stoi obok",
         "wezowaFlanka": "Wężowa Flanka: gdy towarzysz stoi na twoim polu, atakuje jak z Pełnej Flanki",
+        "tuCieMam": "Tu cię mam: okno Ataku Okazyjnego pisze, ile różnych Okrzyków działa na cel",
         "ciosZnikad": "Cios znikąd: pierwszy atak w turze to Atak z Zaskoczenia",
         "przewaga": "Przewaga: atak Bronią Improwizowaną po Zgarnięciu w tej turze to Atak z Zaskoczenia",
         "zaskakujacyCios": "Zaskakujący Cios: atak z Gradu Ciosów to Atak z Zaskoczenia",
@@ -2002,6 +2009,7 @@
       "przekierowanieBezCelu": "Najpierw wskaż przeciwnika (klawisz T nad żetonem), na którego chcesz przekierować atak.",
       "przekierowanieNieObok": "{cel} nie stoi obok ciebie na mapie. Przekierować można atak tylko na przeciwnika obok, sprawdź to.",
       "pozaZasiegiem": "{cel} stoi poza zasięgiem twojej broni (zasięg {zasieg} m, odległość {odleglosc} m).",
+      "tuCieMam": "{zrodlo}: na {cel} działa różnych Okrzyków: {ile} (darmowy Atak Okazyjny od {potrzeba}).",
       "dystansowyObok": "{cel} stoi obok ciebie, a ataku dystansowego nie wykonuje się na sąsiadującą postać.",
       "celNieObok": "{zrodlo}: {cel} nie stoi obok ciebie.",
       "celBezSasiada": "{zrodlo}: {cel} nie stoi obok żadnego innego celu.",
