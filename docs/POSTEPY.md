@@ -782,6 +782,13 @@ Pomysł kolegi: jak w WFRP4e, karta pokazuje, w kogo się celuje.
   okna kompendiów systemu, tabele losowania i cały pasek boczny (czat, tracker walki, katalogi, ustawienia). Działa tak samo przy jasnym i ciemnym motywie Foundry.
 - Karta rzutu w czacie nie ma już podwójnej ramki: burgundowy pas z tytułem biegnie przez całą wiadomość pod nazwą
   postaci. Szept ma niebieską ramkę, rzut „na ślepo” przerywaną.
+- Mniej czerwieni: części Foundry (pasek boczny, ustawienia, okno kompendium, podręcznik, tabele) mają jasne,
+  kremowe przyciski z burgundowym napisem, a ikony zakładek paska są kremowe; burgundowa jest tylko otwarta
+  zakładka. Czerwone przyciski zostały na kartach, w oknach systemu, w czacie i w trackerze walki.
+- Lista kompendiów nie ma już obrazków Foundry: każde kompendium to wiersz z ikoną i nazwą, a pod nią nazwa pakietu.
+  Okno kompendium ma u góry samą nazwę na pergaminie.
+- Foldery (w pasku bocznym i w oknie kompendium, np. „Entuzjazm” w Dzikiej Magii) mają ciemniejszy pergamin
+  i burgundowy napis. Folder z kolorem nadanym przez MG zostaje w tym kolorze z jasnym napisem.
 
 Sprawdźcie, czy wszystkie napisy da się wygodnie przeczytać, szczególnie w trackerze walki, w spisie stron
 podręcznika i w oknach z wieloma polami, przy jasnym i przy ciemnym motywie.

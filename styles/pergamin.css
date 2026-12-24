@@ -153,8 +153,21 @@
 }
 
 /* Foundry ustawia kolory przycisków na samym przycisku, więc zmienne trzeba podać przyciskom, nie oknu.
-   Przyciski z samą ikoną zostają bez tła, tylko z burgundową ikoną. */
-:is(.application:is(.eleora, .eleora-pergamin, .sidebar-popout:not(.compendium-directory:not(.eleora-pergamin))) .window-content, .combat-sidebar, #sidebar .sidebar-tab, .application.sidebar-popout:not(.compendium-directory:not(.eleora-pergamin)), .chat-message)
+   Części Foundry (pasek boczny, ustawienia, okno kompendium, dziennik, tabela losowania) mają jasne przyciski
+   jak nieaktywne zakładki karty: kremowe tło, burgundowy napis, złota ramka. */
+:is(.application:is(.eleora-pergamin, .sidebar-popout:not(.compendium-directory:not(.eleora-pergamin))) .window-content, .combat-sidebar, #sidebar .sidebar-tab, .application.sidebar-popout:not(.compendium-directory:not(.eleora-pergamin)))
+  :is(button, a.button):not(.inline-control, .icon, .ui-control, .header-control) {
+  --button-background-color: var(--el-pole);
+  --button-text-color: var(--el-akcent);
+  --button-border-color: var(--el-zloto);
+  --button-hover-background-color: var(--el-tlo-2);
+  --button-hover-text-color: var(--el-akcent);
+  --button-hover-border-color: var(--el-ramka);
+  --button-focus-outline-color: var(--el-zloto);
+}
+/* Pełny burgund zostaje tam, gdzie jest na karcie: nasze okna, wiadomości czatu i główne przyciski trackera.
+   „#sidebar .chat-message” podnosi wagę reguły, żeby wygrała z jasnymi przyciskami paska bocznego. */
+:is(.application.eleora .window-content, #sidebar .chat-message, .chat-message, .combat-sidebar .combat-controls)
   :is(button, a.button):not(.inline-control, .icon, .ui-control, .header-control) {
   --button-background-color: var(--el-akcent);
   --button-text-color: var(--el-na-akcencie);
@@ -164,6 +177,7 @@
   --button-hover-border-color: var(--el-zloto-jasne);
   --button-focus-outline-color: var(--el-zloto);
 }
+/* Przyciski z samą ikoną zostają bez tła, tylko z burgundową ikoną. */
 :is(.application:is(.eleora, .eleora-pergamin, .sidebar-popout:not(.compendium-directory:not(.eleora-pergamin))) .window-content, .combat-sidebar, #sidebar .sidebar-tab, .application.sidebar-popout:not(.compendium-directory:not(.eleora-pergamin)), .chat-message)
   :is(button, a.button):is(.inline-control, .icon, .ui-control) {
   --button-text-color: var(--el-akcent);
@@ -618,8 +632,23 @@
   & .directory-list .directory-item :is(.entry-name, .document-name) { font-family: var(--el-pismo); font-size: 15px; font-weight: 600; color: var(--el-tekst); }
   & .directory-list .directory-item :is(.entry-name, .document-name):is(:hover, :has(a:hover)) { color: var(--el-akcent); text-shadow: none; }
   & .directory-list .directory-item img { border: 1px solid var(--el-linia); border-radius: 3px; }
-  & .folder > .folder-header { font-family: var(--el-naglowki); color: var(--el-na-akcencie); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); }
-  & .folder > .folder-header:not([style*="background"]) { background: var(--el-guzik); border-color: var(--el-zloto); }
+  /* Nagłówek bez obrazka: nazwa kompendium na pergaminie ze złotą linią pod spodem (pod burgundowym paskiem okna). */
+  & .compendium-header { margin-top: 0; }
+  & .header-banner { height: auto; padding: 8px 8px 4px; color: var(--el-akcent); background: none; }
+  & .header-banner img { display: none; }
+  & .header-banner .compendium-name { position: static; }
+  & .header-banner .compendium-name strong {
+    padding: 0;
+    font-family: var(--el-naglowki);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: center;
+    color: var(--el-akcent);
+    background: none;
+    text-shadow: none;
+  }
+  & .header-banner .compendium-name strong::after { height: 1px; margin-top: 6px; background: linear-gradient(to right, transparent, var(--el-zloto), transparent); }
 }
 
 /* ---------- Tabela losowania ---------- */
@@ -720,20 +749,21 @@
 .chat-sidebar #chat-message menu { --button-text-color: var(--el-akcent); background: var(--el-tlo-2); border-color: var(--el-linia); }
 .chat-sidebar #chat-message menu :is(button, span, label, i) { color: var(--el-akcent); }
 
-/* Pasek ikon zakładek i przyciski sterowania w pasku (tryb rzutu w czacie). */
+/* Pasek ikon zakładek i przyciski sterowania w pasku (tryb rzutu w czacie): kremowe kwadraty z burgundową
+   ikoną i złotą ramką; burgundowe tło ma tylko otwarta zakładka. */
 #sidebar .ui-control {
-  --control-bg-color: var(--el-akcent);
+  --control-bg-color: var(--el-pole);
   --control-border-color: var(--el-zloto);
-  --control-icon-color: var(--el-na-akcencie);
-  --control-hover-bg-color: var(--el-akcent-jasny);
-  --control-hover-border-color: var(--el-zloto-jasne);
-  --control-hover-icon-color: #fff;
-  --control-active-bg-color: var(--el-akcent-jasny);
+  --control-icon-color: var(--el-akcent);
+  --control-hover-bg-color: var(--el-tlo-2);
+  --control-hover-border-color: var(--el-ramka);
+  --control-hover-icon-color: var(--el-akcent);
+  --control-active-bg-color: var(--el-akcent);
   --control-active-border-color: var(--el-zloto-jasne);
-  --control-active-icon-color: var(--el-zloto-jasne);
+  --control-active-icon-color: var(--el-na-akcencie);
   --control-button-border-color: var(--el-zloto);
-  --control-button-hover-bg-color: var(--el-akcent-jasny);
-  --control-button-hover-border-color: var(--el-zloto-jasne);
+  --control-button-hover-bg-color: var(--el-tlo-2);
+  --control-button-hover-border-color: var(--el-ramka);
 }
 
 /* Katalogi: nagłówek z wyszukiwarką, wpisy, foldery. */
@@ -746,10 +776,12 @@
   & .directory-item:is(.context, .active)::after { border-color: var(--el-akcent); }
   & .directory-item.folder,
   & .directory-item.folder .directory-item { border-color: var(--el-linia); }
-  & li.folder > .folder-header { font-family: var(--el-naglowki); font-weight: 700; letter-spacing: 0.02em; }
-  /* Folder bez własnego koloru: ciemniejszy pergamin z burgundowym napisem; z kolorem ustawionym przez MG zostaje jasny napis. */
-  & li.folder > .folder-header:not([style*="background"]) { color: var(--el-akcent); text-shadow: none; border-bottom: 1px solid var(--el-linia); }
-  & li.folder > .folder-header:not([style*="background"]) .create-button { --button-text-color: var(--el-akcent); }
+  & li.folder > .folder-header { font-family: var(--el-naglowki); font-weight: 700; letter-spacing: 0.02em; color: var(--el-na-akcencie); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+  /* Folder bez własnego koloru (pasek boczny i okno kompendium): ciemniejszy pergamin z burgundowym napisem;
+     z kolorem ustawionym przez MG zostaje jasny napis. */
+  & li.folder > .folder-header:not([style*="background"]) { color: var(--el-akcent); background: var(--el-tlo-2); text-shadow: none; border-bottom: 1px solid var(--el-linia); }
+  & li.folder > .folder-header .create-button { --button-text-color: var(--el-na-akcencie); --button-hover-text-color: #fff; }
+  & li.folder > .folder-header:not([style*="background"]) .create-button { --button-text-color: var(--el-akcent); --button-hover-text-color: var(--el-akcent-jasny); }
   & li.folder > .folder-header:not([style*="background"]) .create-button.icon-plus::after { background: var(--el-akcent); color: var(--el-na-akcencie); }
   & .directory-footer { border-top: 1px solid var(--el-linia); }
   &.directory :is(.directory-header, .directory-footer) :is(h2, h3, h4) { font-family: var(--el-naglowki); color: var(--el-akcent); }
@@ -763,3 +795,38 @@
 #sidebar .scenes-sidebar .scene .entry-name { font-family: var(--el-naglowki); font-weight: 700; color: var(--el-na-akcencie); text-shadow: 0 0 4px #000, 1px 1px 2px #000; }
 #sidebar .scenes-sidebar .scene:not(:has(> img)) .entry-name { color: var(--el-akcent); text-shadow: none; box-shadow: none; }
 #sidebar .scenes-sidebar .directory-item.entry:hover { background: var(--el-wiersz); }
+/* Lista kompendiów: bez obrazków Foundry; każdy pakiet to wiersz jak wpis aktora (ikona i nazwa, pod nią mały
+   napis z nazwą pakietu, kłódka po prawej). Pakiety spoza systemu też, żeby lista była jednolita. */
+.compendium-sidebar .compendium {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: auto;
+  min-height: 44px;
+  padding: 4px 30px 4px 8px;
+  color: var(--el-tekst);
+  border-top: none;
+  border-bottom: 1px solid var(--el-linia);
+}
+.compendium-sidebar .compendium::after,
+.compendium-sidebar .compendium .compendium-banner { display: none; }
+.compendium-sidebar .compendium:hover { background: var(--el-wiersz); }
+.compendium-sidebar .compendium .compendium-name { position: static; justify-content: flex-start; gap: 8px; padding: 0; color: var(--el-akcent); }
+.compendium-sidebar .compendium .compendium-name i { width: 16px; text-align: center; color: var(--el-akcent); }
+.compendium-sidebar .compendium .compendium-name strong {
+  font-family: var(--el-naglowki);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: left;
+  color: var(--el-akcent);
+  text-shadow: none;
+}
+.compendium-sidebar .compendium .compendium-footer {
+  position: static;
+  padding: 0 0 0 24px;
+  font-size: 12px;
+  color: var(--el-szary);
+  background: none;
+}
+.compendium-sidebar .compendium .status-icons { top: 50%; transform: translateY(-50%); padding: 0 8px; color: var(--el-akcent); text-shadow: none; }
