@@ -101,8 +101,8 @@ otwarte. „System już tak działa” znaczy, że kod się nie zmienił, a w ko
 - Gracze: to stare brzmienie. Łzy to Kości Heroizmu poza limitem, jak Brawura, coś obok. Łza użyta w alternatywny
   sposób zużywa tę Kość Heroizmu (zasób). Cecha pozwala zamiast Kości Heroizmu użyć Łzy w podany sposób, np. Łza
   Życia: +1 do rzutu albo odzyskanie 2 punktów Zdrowia za ładunek.
-- System: zmiana. Łzę można wydać jak Kość Heroizmu (poza limitem z Woli), z tego samego licznika co warianty;
-  w czacie jest osobny przycisk „Wydaj Łzę”.
+- System: zmiana. Łzę można wydać jak Kość Heroizmu (poza limitem z Woli), z tego samego licznika co warianty:
+  prawy klik na karcie testu w czacie, „Wydaj Łzę Svara”.
 - Robocza lista: Atuty 28.
 
 ### Gracze 13 · lista 14 · AR-7 · Ta sama umiejętność z plemienia i ze stanu
@@ -155,7 +155,8 @@ otwarte. „System już tak działa” znaczy, że kod się nie zmienił, a w ko
 ### Gracze 20 · lista 21 · ZT-3 · Mistrz Stada: ból z więzi między towarzyszami
 - Gracze: brzmienie mówi „każdy”, ale chodzi pewnie o właściciela; gdy obrażenie dostaje właściciel, ból czuje każdy
   towarzysz. Grane jest „ty i zwierzę”, ale trzeba dopytać autora.
-- System: zmiana. Obrażenie towarzysza daje ból tylko właścicielowi, a obrażenie właściciela każdemu towarzyszowi.
+- System: już tak działa. Obrażenie towarzysza daje ból tylko właścicielowi, a obrażenie właściciela każdemu
+  towarzyszowi.
 - Otwarte: zostaje dla autora.
 - Robocza lista: Zwierzęcy Towarzysze „Stado Mistrza Stada”.
 
@@ -191,7 +192,7 @@ otwarte. „System już tak działa” znaczy, że kod się nie zmienił, a w ko
 
 ### Gracze 27 · lista 28 · AT-39 · Cyrulik i Dorożkarz: Trudność niższa o 1
 - Gracze: spada o 1, więc 1 − 1 daje 0; przy Trudności 0 nie trzeba testować.
-- System: zmiana. Trudność może spaść do 0, a okno pisze, że test nie jest potrzebny.
+- System: zmiana. Trudność może spaść do 0, a okno pisze, że test nie jest potrzebny (rzucić dalej można).
 - Robocza lista: Atuty 12.
 
 ### Gracze 28 · lista 29 · AT-46 (a) · Garbarz, Płatnerz, Miecznik: które trafienie
@@ -201,7 +202,7 @@ otwarte. „System już tak działa” znaczy, że kod się nie zmienił, a w ko
 
 ### Gracze 29 · lista 30 · AT-46 (b) · Karacena
 - Gracze: i skórzana, i stalowa; Garbarz wzmacnia nie tylko skóry, ale też Karacenę.
-- System: zmiana. Karacena liczy się dla Garbarza i Płatnerza.
+- System: Karacena liczy się dla Garbarza i Płatnerza (opisy atutów i zbroi); z obu atutami premie się sumują.
 - Robocza lista: Atuty 18.
 
 ### Gracze 30 · lista 31 · AT-43 (a) · Szczęściarz: niewydana kość
@@ -215,7 +216,7 @@ otwarte. „System już tak działa” znaczy, że kod się nie zmienił, a w ko
 
 ### Gracze 32 · lista 33 · AT-59 · Akademia Wojenna w Żagwi
 - Gracze: każdy w obszarze.
-- System: zmiana (punkt dostaje każdy w obszarze wybuchu).
+- System: już tak działa (punkt dostaje każdy w obszarze wybuchu).
 - Robocza lista: Atuty 26.
 
 ### Gracze 33 · lista 34 · AT-79 · Zastępcze Zmysły
