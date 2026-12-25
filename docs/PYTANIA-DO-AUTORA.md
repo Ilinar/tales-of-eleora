@@ -912,8 +912,8 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
      za Reakcję? Przyjęte: każde dwie Inkantacje w tej turze.
 140. **Pierwsza Emocja** (Dziki Mag 1): czy premia 2 kości dotyczy każdego Wyładowania, czy tylko Wyładowania wybranej
      emocji? Przyjęte: tylko wybranej emocji (także złożonej, w której ona jest).
-141. **Atak Okazyjny za Inkantację i Przeładowanie**: czy może go wykonać przeciwnik z bronią o dłuższym zasięgu
-     (Halabarda), który nie stoi na polu obok? Przyjęte: tylko przeciwnik na polu obok.
+141. **Atak Okazyjny za Inkantację, Przeładowanie i krytyczną porażkę**: czy może go wykonać przeciwnik z bronią
+     o dłuższym zasięgu (Halabarda), który nie stoi na polu obok? Przyjęte: tylko przeciwnik na polu obok.
 
 ## Liczenie: akcje i reakcje
 
@@ -1150,8 +1150,10 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
      ponowienie co turę dokłada celowi kolejny poziom, czy tylko nakłada stan od nowa, gdy cel się go pozbył? Przyjęte:
      dokłada, najwyżej do 3.
 
-## Atak Okazyjny za Przeładowanie
+## Atak Okazyjny za Przeładowanie i krytyczną porażkę
 
 258. **Ładowanie** (Harcownik, poziomy 3 i 7: „W czasie tego ruchu możesz przeładować jedną z trzymanych broni”): czy
      Przeładowanie w ramach tej akcji Ruchu prowokuje Atak Okazyjny, a jeśli tak, to w którym miejscu ruchu? Przyjęte:
      rozstrzyga MG, system nic nie podpowiada.
+259. **Atak Okazyjny za krytyczną porażkę**: czy prowokuje go każdy rzut bez sukcesu, także obrona w cudzej turze i sam Atak
+     Okazyjny? Przyjęte: tak, każdy test w walce.

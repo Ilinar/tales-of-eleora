@@ -36,6 +36,12 @@
     {{/each}}
     {{#if kosciDodatkowe}}<div class="dodatkowe">{{localize "EL.Karta.heroizmUzyty" kosci=kosciDodatkowe sukcesy=karta.dodatkowe slowo=heroizmSlowo}}</div>{{/if}}
   </div>
+  {{#if okazjePorazki}}
+  <p class="okazja-porazki">{{localize "EL.Karta.okazjaPorazki" przeciwnicy=okazjePorazki.nazwy}}</p>
+  <div class="przyciski" data-wlasciciel="{{okazjePorazki.wlasciciele}}">
+    {{#each okazjePorazki.przyciski}}<button type="button" data-akcja="okazjaPorazki" data-nr="{{@index}}" data-wlasciciel="{{kto}}" data-tooltip="EL.Karta.okazjaPorazkiOpis">{{etykieta}}</button>{{/each}}
+  </div>
+  {{/if}}
 
   {{#if karta.okrzyk}}
   {{#if (ne zaliczenia undefined)}}<p class="okrzyk-info"><strong>{{localize "EL.Okrzyk.zaliczenia"}}: {{zaliczenia}}</strong></p>{{/if}}

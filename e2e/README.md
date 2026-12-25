@@ -107,6 +107,7 @@ go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyci
 | `246-wydanie` | rzeczy sprawdzone przed wydaniem 0.14.0, śmierć postaci, obszary Emanacji | MG, Gracz |
 | `250-lista`, `252-poprawki`, `253-heroizm` | Osaczenie, nastawienie żetonów, Kość Heroizmu po nieudanym czarze | MG, Gracz |
 | `260-odskok` | przycisk „Odskok” na kartach ataków obszarowych: Rozładowanie Gniewu na wilku, czar, Petarda, Zionięcie, Garłacz | MG, Gracz |
+| `270-okazje` | Atak Okazyjny za Przeładowanie i za krytyczną porażkę | MG, Gracz |
 
 Pomocniki: `lib.mjs` (logowanie, kości, czat), `pom.mjs` (menu prawego przycisku, czekanie na stan), `pomoc-*.mjs`
 i `160-przygotuj.mjs` (postacie i sceny kolejnych grup zestawów), `straznik.mjs`, `zwiad.mjs`.

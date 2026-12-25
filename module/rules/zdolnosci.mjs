@@ -166,11 +166,12 @@ export function pozycjaAtakuPogoni(z) {
  * Darmowy (bez Reakcji) ma w koszcie nazwę „Ataku Okazyjnego”, żeby `atakOkazyjnyZdolnosci` liczył go jako Atak
  * Okazyjny (zdarzenie, limit, Nagły Atak).
  * @param {string} nazwa  nazwa pozycji (EL.Atak.okazyjny)
- * @param {{darmowy?: boolean, tekstDarmowy?: string}} [opcje]
+ * @param {{darmowy?: boolean, tekstDarmowy?: string, zasieg?: ""|"wrecz"}} [opcje]  `zasieg` „wrecz”: do wyboru tylko broń
+ *   biała i atak bez broni (prowokacja „w zasięgu twojego Ataku Wręcz”)
  */
-export function pozycjaAtakuOkazyjnego(nazwa, { darmowy = false, tekstDarmowy = "" } = {}) {
+export function pozycjaAtakuOkazyjnego(nazwa, { darmowy = false, tekstDarmowy = "", zasieg = "" } = {}) {
   return { nazwa, koszt: darmowy ? { rodzaj: "darmowa", nazwa: "Ataku Okazyjnego", tekst: tekstDarmowy }
-    : { rodzaj: "reakcja", nazwa: "Ataku Okazyjnego", tekst: nazwa }, opis: "", grupa: "podstawowe", wywolanie: "atak" };
+    : { rodzaj: "reakcja", nazwa: "Ataku Okazyjnego", tekst: nazwa }, opis: "", grupa: "podstawowe", wywolanie: "atak", ...(zasieg ? { zasieg } : {}) };
 }
 
 /**

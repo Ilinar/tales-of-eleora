@@ -947,6 +947,18 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Ładowania (poziomy 3 i 7), więc tam Atak Okazyjny rozstrzyga MG (pytanie 258). Inne możliwości: tylko ostatnia akcja ładowania albo tylko Przeładowanie
   za Akcję. Zmiana: `okazjaPrzeladowania` w `module/walka/atak.mjs` i `prowokacjaPrzeladowania`
   w `module/rules/zdarzenia-akcji.mjs`.
+- **Atak Okazyjny za krytyczną porażkę** działa na tych samych warunkach (walka, uzbrojony przeciwnik na polu obok) przy
+  każdym rzucie bez żadnego sukcesu, który karta oznacza jako „Krytyczna porażka”: także przy ataku, obronie, Okrzyku
+  i Inkantacji (pytanie 259). Przyciski znikają, gdy Kość Heroizmu, Kość Brawury, Łza albo Wsparcie doda sukces. Nieudana Inkantacja bez sukcesu daje dwie podpowiedzi, za Inkantację i za porażkę; przeciwnik
+  i tak ma jeden Atak Okazyjny każdą bronią. Inne możliwości: tylko testy z własnej tury albo bez obrony. Zmiana:
+  `okazjePorazki` w `module/walka/testy.mjs`.
+- **Czego karty Ataku Okazyjnego nie zdradzają**: gdy MG ukrył żeton tego, kto prowokuje, podpowiedzi nie ma, a MG
+  rozstrzyga sam. Ukrytych przeciwników karta nie wymienia. Wymienia za to przeciwnika, którego gracz nie widzi z powodu
+  ciemności albo ściany, bo system nie sprawdza, co widzi postać. Inna możliwość: zdanie bez nazw. Zmiana: `uzbrojeniObok`
+  w `module/walka/polozenie.mjs`, zdania w `lang/pl.json` (`okazjaObok`, `okazjaPorazki`).
+- **Broń do Ataku Okazyjnego z tych przycisków** (Inkantacja, Przeładowanie, krytyczna porażka): tylko broń biała i atak bez
+  broni, bo zasada mówi o zasięgu „Ataku Wręcz”. Kto chce strzelić, bierze „Atak Okazyjny” z listy reakcji. Inna możliwość:
+  każda broń. Zmiana: pole `zasieg` w `przyciskiOkazji` w `module/walka/zdarzenia-magii.mjs`.
 - **Pierwsza Emocja**: premia +2 do Wyładowania zaznacza się sama tylko przy Emanacji wybranej emocji, także złożonej,
   w której ta emocja jest składnikiem; to samo wyklucza Atak Okazyjny przy Skupieniu i Wyładowaniu. Strona mówi
   o premii „do testów Wyładowania Mocy” bez zawężenia (pytanie 140). Zmiana: `warunkiZaklecia` i `prowokacjaInkantacji`

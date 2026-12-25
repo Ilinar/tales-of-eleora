@@ -123,4 +123,6 @@ test("darmowy Atak Okazyjny z karty (Litania Walki z Olbrzymami) liczy się jako
   const zwykly = pozycjaAtakuOkazyjnego("Atak Okazyjny");
   assert.equal(zwykly.koszt.rodzaj, "reakcja");
   assert.equal(atakOkazyjnyZdolnosci(zwykly, zwykly.koszt.rodzaj), true);
+  assert.equal(zwykly.zasieg, undefined);
+  assert.equal(pozycjaAtakuOkazyjnego("Atak Okazyjny", { zasieg: "wrecz" }).zasieg, "wrecz");
 });

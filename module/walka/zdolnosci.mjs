@@ -578,10 +578,10 @@ async function taranowanie(aktor, rodzaj, { szybki = false } = {}) {
  * Atak Okazyjny z przycisku na karcie ataku (Wystawienie, Kontratak, Trening Towarzysza): okno ataku, które zużywa
  * Reakcję, z wyborem broni jak przy zwykłym ataku. Cel wskazuje wołający.
  */
-export function atakOkazyjny(aktor, { szybki = false, darmowy = false } = {}) {
+export function atakOkazyjny(aktor, { szybki = false, darmowy = false, zasieg = "" } = {}) {
   const nazwa = game.i18n.localize("EL.Atak.okazyjny");
   // Darmowy Atak Okazyjny (Litania Walki z Olbrzymami): okno ataku bez kosztu Reakcji.
-  return uzyjZdolnosci(aktor, pozycjaAtakuOkazyjnego(nazwa, { darmowy, tekstDarmowy: game.i18n.localize("EL.Karta.okazyjnyDarmowyKoszt") }), { szybki });
+  return uzyjZdolnosci(aktor, pozycjaAtakuOkazyjnego(nazwa, { darmowy, zasieg, tekstDarmowy: game.i18n.localize("EL.Karta.okazyjnyDarmowyKoszt") }), { szybki });
 }
 
 /**

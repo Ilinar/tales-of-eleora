@@ -87,14 +87,15 @@ export async function zapiszInkantacje(aktor, { forma, rodzaj = "", grupa = "", 
 }
 
 /**
- * Przyciski Ataku Okazyjnego na postać, po jednym dla każdego przeciwnika obok (flaga `okazjeMagii`; Inkantacja
- * i Przeładowanie, walka/atak.mjs → przeladuj).
+ * Przyciski Ataku Okazyjnego na postać, po jednym dla każdego przeciwnika obok: flaga `okazjeMagii` (Inkantacja
+ * i Przeładowanie, walka/atak.mjs → przeladuj) albo karta testu (krytyczna porażka, walka/testy.mjs → okazjePorazki).
+ * Prowokuje postać „w zasięgu twojego Ataku Wręcz”, więc do wyboru jest tylko broń biała i atak bez broni (`zasieg`).
  * @param {Actor} aktor  kto prowokuje
  * @param {Token[]} obok  uzbrojeni przeciwnicy (polozenie.mjs → uzbrojeniObok)
  */
 export function przyciskiOkazji(aktor, obok) {
   const token = zetonAktora(aktor)?.document.uuid ?? "";
-  return obok.map(t => ({ kto: t.actor.uuid, token, etykieta: F("EL.ZdarzeniaMagii.okazjaPrzycisk", { nazwa: t.name }) }));
+  return obok.map(t => ({ kto: t.actor.uuid, token, zasieg: "wrecz", etykieta: F("EL.ZdarzeniaMagii.okazjaPrzycisk", { nazwa: t.name }) }));
 }
 
 /**
@@ -116,6 +117,21 @@ async function kartaOkazji(aktor, obok, { rodzaj, grupy, ukrycie, litaniaBezOkaz
 }
 
 /**
+ * Klik przycisku z przyciskiOkazji: wskazuje żeton tego, kto prowokuje, i otwiera okno Ataku Okazyjnego postaci `kto`.
+ * Przyciski z innych kart (Postawa Strzelecka) nie mają pola `zasieg`: tam można wybrać każdą broń.
+ * @param {{kto: string, token: string, zasieg?: "wrecz"}} p
+ */
+export async function wykonajOkazje(p, { szybki = false } = {}) {
+  const kto = fromUuidSync(p?.kto ?? "", { strict: false });
+  if (!kto?.isOwner) return ui.notifications.warn(L("EL.Uwaga.brakUprawnien"));
+  const zeton = p.token ? fromUuidSync(p.token, { strict: false })?.object : null;
+  if (zeton) zeton.setTarget(true, { releaseOthers: true, groupSelection: false });
+  else if (p.token) ui.notifications.warn(L("EL.Uwaga.okazyjnyBezZetonu"));
+  const { atakOkazyjny } = await import("./zdolnosci.mjs");
+  return atakOkazyjny(kto, { szybki, zasieg: p.zasieg ?? "" });
+}
+
+/**
  * Przyciski Ataku Okazyjnego na kartach zdarzeń magii, ruchu i Przeładowania (flaga `okazjeMagii`): widzi je MG
  * i właściciel atakującego. Klik wskazuje żeton tego, kto prowokuje (gdy jest) i otwiera okno Ataku Okazyjnego, które zużywa Reakcję.
  */
@@ -132,14 +148,9 @@ export function podepnijOkazjeMagii(message, html) {
     b.textContent = p.etykieta || L("EL.Atak.okazyjny");
     b.addEventListener("click", async ev => {
       ev.preventDefault();
-      if (!kto.isOwner) return ui.notifications.warn(L("EL.Uwaga.brakUprawnien"));
-      const zeton = p.token ? fromUuidSync(p.token, { strict: false })?.object : null;
-      if (zeton) zeton.setTarget(true, { releaseOthers: true, groupSelection: false });
       b.disabled = true;
-      try {
-        const { atakOkazyjny } = await import("./zdolnosci.mjs");
-        await atakOkazyjny(kto, { szybki: ev.shiftKey });
-      } finally { b.disabled = false; }
+      try { await wykonajOkazje(p, { szybki: ev.shiftKey }); }
+      finally { b.disabled = false; }
     });
     rzad.append(b);
   }

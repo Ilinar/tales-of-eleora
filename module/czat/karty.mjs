@@ -299,6 +299,9 @@ function kontekst(karta) {
     moznaWesprzec: moznaWesprzec(karta),
     pokazTrudnosc: karta.trudnosc > 0,
     rodzajObrona: karta.rodzaj === "obrona",
+    // Atak Okazyjny za krytyczną porażkę (walka/testy.mjs → okazjePorazki): znika, gdy test przestaje nią być.
+    ...(karta.okazjePorazki && ocena.krytycznaPorazka ? { okazjePorazki: { ...karta.okazjePorazki,
+      wlasciciele: karta.okazjePorazki.przyciski.map(p => p.kto).join(",") } } : {}),
     trybProg: karta.trybProg,
     // Odpoczynek: sukcesy + premia z zaznaczonych receptur (Maść z Zakrzypu).
     ...(karta.odpoczynek ? { leczenie: leczenieOdpoczynku(ocena.sukcesy, karta.odpoczynek), leczenieZatrucia: Math.max(0, ocena.sukcesy) } : {}),
@@ -1135,6 +1138,15 @@ async function obsluzAkcje(message, d, ev) {
     case "kopia": return kopiaZKarty(message, karta);
     case "trzecieOko": return trzecieOkoZKarty(message, karta, Number(d.cel), { szybki: ev.shiftKey });
     case "okazyjny": return atakOkazyjnyZKarty(karta, Number(d.cel), d.przeciw, { szybki: ev.shiftKey, kto: d.kto ?? "", zrodlo: d.zrodlo ?? "", pozycja: d.pozycja ?? "" });
+    case "okazjaPorazki": {
+      // Przycisk zablokowany od razu i do końca ataku: drugi klik zabrałby drugą Reakcję.
+      const przycisk = ev.currentTarget;
+      przycisk.disabled = true;
+      try {
+        const { wykonajOkazje } = await import("../walka/zdarzenia-magii.mjs");
+        return await wykonajOkazje(karta.okazjePorazki?.przyciski[Number(d.nr)], { szybki: ev.shiftKey });
+      } finally { przycisk.disabled = false; }
+    }
     case "celowanie": {
       // Rozpoznanie Gruntu: atakujący dostaje Celowanie +1 na trafionym przeciwniku.
       const c = karta.atak?.cele[Number(d.cel)];

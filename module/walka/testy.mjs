@@ -15,7 +15,8 @@ import { naCzat } from "../czat/wiadomosci.mjs";
 import { efektyRzutu } from "../rules/towarzysze.mjs";
 import { dodajLiczbyPolozenia } from "../rules/polozenie.mjs";
 import { pelneZatrucie } from "../rules/rany.mjs";
-import { warunkiWlasne, wskazaneDalejNiz } from "./polozenie.mjs";
+import { warunkiWlasne, wskazaneDalejNiz, uzbrojeniObok } from "./polozenie.mjs";
+import { przyciskiOkazji } from "./zdarzenia-magii.mjs";
 import { zasiegICeleOkrzyku, uwagiOkrzyku } from "../rules/okrzyki.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
@@ -218,11 +219,32 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
     karta.ciagly = { id: testCiagly.id, nazwa: testCiagly.name, cel: s.cel, sumaPrzed: s.suma, proba: s.proby + 1, okres: s.okres,
       doliczone: Math.max(0, ocenKarte(karta).sukcesy) };
   }
+  if (ocenKarte(karta).krytycznaPorazka) {
+    const okazje = okazjePorazki(aktor);
+    if (okazje) karta.okazjePorazki = okazje;
+  }
   const message = await utworzKarte(karta, { aktor, rolls: [roll, ...dodatkoweRzuty] });
   if (testCiagly) await testCiagly.update({ "system.suma": karta.ciagly.sumaPrzed + karta.ciagly.doliczone, "system.proby": karta.ciagly.proba });
   const zostale = zuzyteZnaczniki.filter(i => aktor.items.get(i.id)).map(i => i.id);
   if (zostale.length) await aktor.deleteEmbeddedDocuments("Item", zostale);
   return { message, karta, ocena: ocenKarte(karta), wybor };
+}
+
+/**
+ * Atak Okazyjny za krytyczną porażkę („Prowokują go … i krytyczna porażka postaci w zasięgu twojego Ataku Wręcz”)
+ * w walce obok uzbrojonych przeciwników: ich nazwy i przyciski na kartę testu. Karta pokazuje je, dopóki test jest
+ * krytyczną porażką (czat/karty.mjs → kontekst), więc po Kości Heroizmu albo Wsparciu z sukcesem znikają. null poza
+ * walką i bez takich przeciwników; błąd nie przerywa testu.
+ * @returns {{nazwy: string, przyciski: {kto: string, token: string, etykieta: string}[]}|null}
+ */
+function okazjePorazki(aktor) {
+  try {
+    const obok = aktor.pamiec ? uzbrojeniObok(aktor) : null;
+    return obok?.length ? { nazwy: obok.map(t => t.name).join(", "), przyciski: przyciskiOkazji(aktor, obok) } : null;
+  } catch (err) {
+    console.error(`${SYSTEM_ID} | Atak Okazyjny po krytycznej porażce`, err);
+    return null;
+  }
 }
 
 /**

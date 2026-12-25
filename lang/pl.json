@@ -130,6 +130,8 @@
       "zdany": "Zdany",
       "oblany": "Nieudany",
       "krytycznaPorazka": "Krytyczna porażka",
+      "okazjaPorazki": "Krytyczna porażka obok uzbrojonych przeciwników ({przeciwnicy}) prowokuje Atak Okazyjny.",
+      "okazjaPorazkiOpis": "Wskazuje postać, która testowała, i otwiera okno Ataku Okazyjnego tego przeciwnika (zużywa Reakcję).",
       "krytycznySukces": "Krytyczny sukces",
       "brakKosci": "Brak kości",
       "warunki": "Warunki",
