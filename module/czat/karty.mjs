@@ -888,11 +888,12 @@ async function trzecieOkoZKarty(message, karta, i, { szybki = false } = {}) {
   if (!c?.trzecieOko || c.zastosowano?.trzecieOko) return;
   const id = kluczZajecia(message, i, "trzecieOko");
   if (zajete.has(id)) return;
-  const aktor = await fromUuid(karta.aktor);
-  if (!aktor?.isOwner) return;
-  const { testStatystyki } = await import("../walka/testy.mjs");
+  // Zajęcie przed pierwszym await: dwuklik w tej samej chwili nie robi drugiego testu.
   zajete.add(id);
   try {
+    const aktor = await fromUuid(karta.aktor);
+    if (!aktor?.isOwner) return;
+    const { testStatystyki } = await import("../walka/testy.mjs");
     const wynik = await testStatystyki(aktor, "hart", { szybki, reakcja: false, trudnosc: 2, podtytul: "EL.Karta.trzecieOkoPodtytul" });
     if (!wynik) return null;
     await zmienKarte(message, { typ: "zastosowano", cel: i, klucz: "trzecieOko" });
