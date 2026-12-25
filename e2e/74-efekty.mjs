@@ -1,0 +1,46 @@
+import { przegladarka, zaloguj, Raport, kosci, arkusz, OUT, czekaj, az, eq, karta, kartaId, rzut, li, klik, cel, akt, T, MOD } from "./pom.mjs";
+const R = new Raport(), b = await przegladarka(), [mg, gr] = await Promise.all([zaloguj(b, "Gamemaster"), zaloguj(b, "Gracz")]);
+const krok = async (n, f) => { if (process.argv[2] && !new RegExp(process.argv[2]).test(n)) return; try { await f(); } catch (e) { R.ok(n, false, e.message.slice(0, 350)); await mg.screenshot({ path: OUT + `74-mg.png` }).catch(() => {}); await gr.screenshot({ path: OUT + `74-gr.png` }).catch(() => {}); } };
+const G = "T7 Gracz", W = "T7 Wróg"; for (const p of [mg, gr]) await p.waitForFunction(() => canvas.ready && canvas.tokens.placeables.length === 3);
+const czysc = () => mg.evaluate(async () => { for (const c of game.combats.contents) await c.delete(); for (const t of canvas.scene.tokens) { const a = t.actor; await a.deleteEmbeddedDocuments("Item", a.items.filter(i => i.type === "efekt").map(i => i.id)); for (let i = 0; i < 40 && a.effects.some(e => e.getFlag("tales-of-eleora", "efekt")); i++) await new Promise(r => setTimeout(r, 100)); await a.deleteEmbeddedDocuments("ActiveEffect", a.effects.map(e => e.id)); await a.update({ "system.reakcje.wartosc": 1, "system.akcje.wartosc": 2, "system.zdrowie.fizyczne": 0, "system.zdrowie.obuchowe": 0 }); } });
+const tryb = t => mg.evaluate(([T, t]) => game.settings.set(T, "nakladanieEfektow", t), [T, t]);
+await czysc(); await tryb("recznie");
+await mg.evaluate(async G => { const a = game.actors.getName(G); await a.deleteEmbeddedDocuments("Item", a.items.map(i => i.id)); await a.update({ "system.magia.atrybut": "wola", "system.walka.cele": [] });
+  const cz = (stan, poziom, tury) => ({ nazwa: "", tury, efekty: [], stany: [{ stan, poziom }] });
+  await a.createEmbeddedDocuments("Item", [{ name: "Młot T", type: "bron", system: { zalozona: true, umiejetnosc: "bronCiezka", atrybut: "sila", obrazenia: 1, typ: "fizyczne", progEfektu: 0, czasowy: cz("powalenie", 1, 2) } }, { name: "Groźba T", type: "okrzyk", system: { atrybut: "charyzma", umiejetnosc: "zastraszanie", przeciw: "hart", wymagane: 0, czasowy: cz("przerazenie", 1, 1) } }, { name: "Mróz T", type: "zaklecie", system: { poziom: 1, trudnosc: 1, czasowy: cz("zmrozenie", 2, 2) } }]); }, G);
+const atak = () => rzut(gr, G, () => gr.evaluate(G => { const a = game.actors.getName(G); game.eleora.atak.atakuj(a, a.items.getName("Młot T")); }, G));
+const magia = (f, n) => rzut(gr, G, () => gr.evaluate(async ([G, f, n, M]) => { const m = await import(M + "walka/magia.mjs"), a = game.actors.getName(G); m[f](a, a.items.getName(n)); }, [G, f, n, MOD]));
+const ramka = (p, id) => li(p, id).locator(".eleora-nakladanie button", { hasText: /Nałóż: / });
+const bezObrony = async id => { await li(mg, id).waitFor(); await klik(mg, id, "[data-akcja=obrona][data-reakcja=brak]"); await az(async () => (await kartaId(mg, id)).k.atak.cele[0].obrona); await czekaj(500); };
+await krok("efekt ze stanem z karty", async () => {
+  const k = await arkusz(gr, G); await k.locator("[data-action=zakladka][data-zakladka=bitwa]").click(); await k.locator(".efekty-czasowe [data-action=itemUtworz]").click();
+  const it = gr.locator(".arkusz-przedmiotu").last(); await it.waitFor(); await it.locator("[data-action=dodajWpis][data-sciezka='system.stany']").click(); const s = it.locator("select[name='system.stany.0.stan']"); await s.waitFor();
+  R.ok("na liście nie ma Krwawienia", !(await s.locator("option").allInnerTexts()).includes("Krwawienie")); await s.selectOption("oslepienie"); await czekaj(400); await it.locator("input[name='system.tury']").fill("2"); await it.locator("input[name='system.tury']").press("Tab");
+  let a = await az(async () => { const x = await akt(gr, G); return x.efekty[0]?.[1] === 2 && x.stany.oslepienie && x.ikony.includes("oslepienie") && x; }); R.ok("Oślepienie na karcie i ikona na żetonie", a?.ikony.filter(x => x === "oslepienie").length === 1, a ?? await akt(gr, G));
+  await it.screenshot({ path: OUT + "74-efekt.png" }).catch(() => {}); await it.locator("[data-action=close]").first().click();
+  const prz = k.locator(".efekty-czasowe [data-action=itemPrzelacz]"); await prz.click(); R.ok("wyłączenie zdejmuje stan", await az(async () => { const x = await akt(gr, G); return !x.stany.oslepienie && !x.ikony.length; })); await prz.click(); R.ok("włączenie przywraca", await az(async () => (await akt(gr, G)).ikony.includes("oslepienie")));
+  await mg.evaluate(async () => { const s = canvas.scene, c = await Combat.create({ scene: s.id, active: true }); await c.createEmbeddedDocuments("Combatant", s.tokens.map((t, i) => ({ tokenId: t.id, sceneId: s.id, actorId: t.actorId, initiative: 20 - i }))); await c.startCombat(); }); await czekaj(700);
+  const tura = async () => { await mg.evaluate(() => game.combat.nextTurn()); await czekaj(900); }; const slad = []; for (let i = 0; i < 4; i++) { await tura(); const x = await akt(mg, G); slad.push([x.efekty[0]?.[1] ?? 0, x.ikony.includes("oslepienie")]); }
+  R.ok("po dwóch turach postaci znika efekt i ikona", slad[0][1] && slad[2][1] && !slad[3][1] && slad[3][0] === 0, slad); await mg.evaluate(() => game.combat.delete());
+  await gr.evaluate(G => game.actors.getName(G).createEmbeddedDocuments("Item", [{ name: "E", type: "efekt", system: { tury: 0, stany: [{ stan: "powalenie", poziom: 1 }] } }]), G); await az(async () => (await akt(gr, G)).ikony.includes("powalenie")); await k.locator(".efekty-czasowe [data-action=itemUsun]").click(); await czekaj(500);
+  const dl = gr.locator(".application.dialog"); if (await dl.count()) await dl.last().locator("button[data-action=yes]").click(); R.ok("usunięcie efektu zdejmuje stan", await az(async () => { const x = await akt(gr, G); return !x.ikony.length && !x.stany.powalenie; }), await akt(gr, G)); await k.locator("[data-action=close]").first().click();
+});
+await krok("broń z efektem", async () => {
+  await czysc(); await cel(gr, W); await kosci(gr, [6, 5, 1]); let k = await atak(); R.ok("przed obroną brak przycisku", await ramka(gr, k.id).count() === 0); await bezObrony(k.id);
+  R.ok("próg 0: przycisk po trafieniu", await az(async () => await ramka(gr, k.id).count() === 1)); await ramka(gr, k.id).click(); R.ok("Powalenie na 2 tury", await az(async () => { const x = await akt(mg, W); return x.stany.powalenie && eq(x.efekty.map(e => e[1]), [2]) && x; }), await akt(mg, W));
+  await gr.evaluate(G => game.actors.getName(G).items.getName("Młot T").update({ "system.progEfektu": 4 }), G); await czysc(); k = await atak(); await bezObrony(k.id); const ob = (await kartaId(gr, k.id)).html; R.ok("próg 4 przy 3 obrażeniach: brak przycisku", /3 Fizyczne/.test(ob) && await ramka(gr, k.id).count() === 0, ob.slice(0, 260));
+  await kosci(gr, [6]); k = await atak(); await bezObrony(k.id); R.ok("próg 4 przy 4 obrażeniach: jest", await az(async () => await ramka(gr, k.id).count() === 1), (await kartaId(gr, k.id)).html.slice(0, 260));
+});
+await krok("okrzyk i zaklęcie", async () => {
+  await czysc(); await cel(gr, W); await kosci(gr, [6]); await kosci(mg, [1]); let k = await magia("rzutOkrzyku", "Groźba T"); await li(mg, k.id).waitFor(); const pr = (await li(mg, k.id).locator(".spor button").allInnerTexts()).map(x => x.trim()); R.ok("okrzyk: tylko „Odpowiedz”", pr.length === 1, pr);
+  R.ok("przed odpowiedzią brak „Nałóż”", await ramka(gr, k.id).count() === 0); await klik(mg, k.id, "[data-akcja=spor]"); await mg.locator(".eleora-okno-testu button[data-action=ok]").click(); await az(async () => await ramka(gr, k.id).count() === 1); await ramka(gr, k.id).click(); R.ok("Przerażenie na 1 turę", await az(async () => { const x = await akt(mg, W); return x.stany.przerazenie && x.efekty[0][1] === 1; }), await akt(mg, W));
+  k = await magia("rzutZaklecia", "Mróz T"); await az(async () => await ramka(gr, k.id).count() === 1); await ramka(gr, k.id).click(); R.ok("Zmrożenie 2", await az(async () => (await akt(mg, W)).stany.zmrozenie === 2), await akt(mg, W));
+});
+await krok("system nakłada sam", async () => {
+  await czysc(); await tryb("samo"); await cel(gr, W); await kosci(gr, [6]); await kosci(mg, [1]); await gr.evaluate(G => game.actors.getName(G).items.getName("Młot T").update({ "system.progEfektu": 0, "system.rodzaje": ["sieczna"] }), G);
+  let k = await atak(); await bezObrony(k.id); R.ok("broń: Powalenie i Krwawienie bez klikania", await az(async () => { const x = await akt(mg, W); return x.stany.powalenie && x.stany.krwawienie; }), await akt(mg, W)); await czekaj(400);
+  R.ok("przycisk wyszarzony z ✓", await ramka(gr, k.id).isDisabled() && /✓/.test(await ramka(gr, k.id).innerText())); await li(gr, k.id).screenshot({ path: OUT + "74-samo.png" }).catch(() => {});
+  k = await magia("rzutOkrzyku", "Groźba T"); await li(mg, k.id).waitFor(); await klik(mg, k.id, "[data-akcja=spor]"); await mg.locator(".eleora-okno-testu button[data-action=ok]").click(); R.ok("okrzyk: Przerażenie samo", await az(async () => (await akt(mg, W)).stany.przerazenie), await akt(mg, W));
+  const x = await akt(mg, W); R.ok("każdy efekt raz", x.efekty.length === 2 && x.stany.krwawienie === 1, x);
+});
+await tryb("recznie"); await czysc(); R.ok("bez błędów w konsoli", ![...mg.bledy, ...gr.bledy].length, [...mg.bledy, ...gr.bledy].slice(0, 5)); R.podsumuj(); await b.close(); process.exit(0);

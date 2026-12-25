@@ -1,0 +1,18 @@
+import { przegladarka, zaloguj, Raport, kosci, rzut, li, klik, cel, akt, az, czekaj, kartaId, T } from "./pom.mjs";
+const R = new Raport(), b = await przegladarka(), [mg, gr] = await Promise.all([zaloguj(b, "Gamemaster"), zaloguj(b, "Gracz")]), G = "T7 Gracz", W = "T7 Wróg", B = "T7 Wróg B";
+await mg.evaluate(async () => { const s = game.scenes.getName("Arena"); await s.activate(); await s.view(); await s.deleteEmbeddedDocuments("Token", s.tokens.map(t => t.id)); let x = 500; const l = []; for (const n of ["T7 Gracz", "T7 Wróg", "T7 Wróg B"]) { l.push({ ...(await game.actors.getName(n).getTokenDocument()).toObject(), name: n, x, y: 500 }); x += s.grid.size; } await s.createEmbeddedDocuments("Token", l); await game.actors.getName("T7 Gracz").update({ "system.walka.cele": [], "system.modDomyslne.precyzja": 1, "system.akcje.wartosc": 2 }); });
+for (const p of [mg, gr]) await p.waitForFunction(() => canvas.ready && canvas.scene.name === "Arena" && canvas.tokens.placeables.length === 3);
+const lista = () => mg.evaluate(G => game.actors.getName(G).system.walka.cele.map(c => [c.nazwa, c.poziom, c.oznaczenie]), G);
+let w; const at = () => rzut(gr, G, () => gr.evaluate(G => { game.eleora.atak.atakuj(game.actors.getName(G)); }, G), async o => { w = Object.fromEntries(await o.locator("tr").evaluateAll(l => l.filter(t => t.querySelector(".nazwa")).map(t => [t.querySelector(".nazwa").childNodes[0].textContent.trim() || t.querySelector(".nazwa").textContent.trim(), [Number(t.querySelector("[type=number]").value), t.querySelector("[type=checkbox]").checked]]))); });
+const cw = n => Object.entries(w).find(([k]) => k.startsWith(n))?.[1]?.[0] ?? 0; await kosci(gr, [6, 5, 1]);
+try {
+  await cel(gr, W); await gr.evaluate(G => game.actors.getName(G).celuj(), G); await gr.evaluate(G => game.actors.getName(G).celuj(), G); R.ok("dwa Celowania: poziom 2", (await lista())[0]?.[1] === 2, await lista());
+  await cel(gr, B); await at(); R.ok("atak na innego: bez Celowania, lista zostaje", cw("Celowanie") === 0 && (await lista())[0][1] === 2, [w, await lista()]);
+  await cel(gr, W); await at(); R.ok("atak na cel: +2, potem wpis się zużywa", cw("Celowanie") === 2 && await az(async () => !((await lista())[0]?.[1])), [w, await lista()]);
+  for (let i = 0; i < 3; i++) await gr.evaluate(G => game.actors.getName(G).celuj({ oznaczenie: true }), G); await at(); R.ok("Oznaczenie: +3, po ataku zostaje 1", cw("Celowanie") === 3 && await az(async () => (await lista())[0]?.[1] === 1), [w, await lista()]);
+  await mg.evaluate(W => canvas.tokens.placeables.find(t => t.name === W).actor.ustawStan("odsloniecie", 3), W); await az(async () => (await akt(gr, W)).stany.odsloniecie === 3); const k = await at(); R.ok("Odsłonięcie 3 + Celowanie 1: razem najwyżej +3", cw("Celowanie") + cw("Odsłonięcie") === 3, w);
+  await li(mg, k.id).waitFor(); await klik(mg, k.id, "[data-akcja=obrona][data-reakcja=brak]"); R.ok("obrona zużywa Odsłonięcie", await az(async () => !(await akt(mg, W)).stany.odsloniecie), await akt(mg, W));
+} catch (e) { R.ok("przebieg", false, e.message.slice(0, 400)); }
+R.ok("bez błędów w konsoli", ![...mg.bledy, ...gr.bledy].length, [...mg.bledy, ...gr.bledy].slice(0, 4));
+if (R.wyniki.every(x => x.ok)) console.log("sprzątanie:", await mg.evaluate(async () => { const s = canvas.scene; await s.deleteEmbeddedDocuments("Token", s.tokens.map(t => t.id)); for (const a of game.actors.filter(a => /^T7 /.test(a.name))) await a.delete(); return [game.actors.map(a => a.name), game.settings.get("tales-of-eleora", "nakladanieEfektow"), game.settings.get("tales-of-eleora", "trybObrony"), game.settings.get("tales-of-eleora", "pdStart"), game.settings.get("tales-of-eleora", "limitCech")]; }));
+R.podsumuj(); await b.close(); process.exit(0);

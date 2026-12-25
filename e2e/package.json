@@ -1,0 +1,11 @@
+{
+  "name": "tales-of-eleora-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Testy systemu Tales of Eleora w prawdziwym Foundry (przeglądarka sterowana przez Playwright)",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

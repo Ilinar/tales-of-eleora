@@ -4,3 +4,4 @@ __pycache__/
 build/
 packs/
 !.superpowers/
+e2e/out/

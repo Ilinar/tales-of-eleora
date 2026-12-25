@@ -1,0 +1,10 @@
+import { przegladarka, zaloguj, Raport, kosci, OUT, czekaj, rzut, zKompendium, motyw, karta } from "./pom.mjs";
+const R = new Raport(), b = await przegladarka(), p = await zaloguj(b, "Gracz2"), N = "T7 Broń"; await motyw(p, "dark");
+const s = () => p.evaluate(n => { const x = game.actors.getName(n).system; return { par: x.parowanie.wartosc, zas: x.zaslona.wartosc, obu: x.zdrowie.obuchowe, hp: x.zdrowie.max }; }, N);
+const dodaj = async (pack, n) => { const o = await zKompendium(p, pack, n); if (!o) return R.ok(`${n} w kompendium`, false); await p.evaluate(([N, o]) => game.actors.getName(N).createEmbeddedDocuments("Item", [o], { eleoraBezPytan: true }), [N, o]); await czekaj(500); };
+await dodaj("atuty", "Słaba głowa"); const och = await p.evaluate(async n => { const { migawkaObrony } = game.eleora.atak; return migawkaObrony(game.actors.getName(n), "brak").ochrona; }, N); R.ok("Słaba głowa: +1 Obuchowych w migawce obrony", JSON.stringify(och).includes("-1"), och);
+await dodaj("atuty", "Pięściarz"); await dodaj("atuty", "Nożownik"); await dodaj("atuty", "Zręczny Pięściarz"); await kosci(p, [6, 6, 1]);
+const k = await rzut(p, N, () => p.evaluate(n => { game.eleora.atak.atakuj(game.actors.getName(n)); }, N), async o => { await o.screenshot({ path: OUT + "77-okno-ciemne.png" }); const t = await o.innerText(); R.ok("„Zręczność zamiast Siły” po polsku", /Zręczność zamiast Siły/.test(t), t.match(/.{0,25}zamiast.{0,10}/)?.[0]); }); R.ok("Pięściarz: +1 obrażenie w ataku", k.k.atak.efekty.premiaObrazen + k.k.atak.efekty.premiaBroni >= 1, k.k.atak.efekty);
+const w0 = await s(); await p.evaluate(async n => game.actors.getName(n).deleteEmbeddedDocuments("Item", game.actors.getName(n).items.filter(i => i.type === "cecha").map(i => i.id)), N); await dodaj("atuty", "Wytrzymały"); R.info("Wytrzymały " + JSON.stringify([w0.hp, (await s()).hp]));
+const pl = await zKompendium(p, "plemiona", "Smołycze"); R.ok("Smołycze mają efekt Wytrzymałości", pl?.system.efekty?.length > 0, pl?.system.efekty);
+await motyw(p, ""); R.ok("bez błędów w konsoli", !p.bledy.length, p.bledy.slice(0, 4)); R.podsumuj(); await b.close(); process.exit(0);
