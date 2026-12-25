@@ -405,8 +405,8 @@ i.eleora-oddanie { margin-left: 0.3em; color: var(--el-uwaga); font-size: 0.85em
 .eleora.arkusz-bestii .atrybut-bestii.grupa-psychiczny { border-left-color: var(--el-psychiczny); }
 .eleora.arkusz-bestii .atrybut-bestii .rzut { font-weight: bold; }
 .eleora.arkusz-bestii .statystyki-bestii .szybkie { margin: 0 0 0.4rem; }
-.eleora.arkusz-bestii .statystyka .akcja-reakcja { display: flex; gap: 0.25rem; margin: 0.1rem 0; }
-.eleora.arkusz-bestii .statystyka .akcja-reakcja button { flex: 0 0 auto; width: auto; min-height: 20px; height: auto; line-height: 1.5; padding: 0 0.4rem; white-space: nowrap; }
+.eleora.arkusz-bestii .statystyka .akcja-reakcja { display: flex; flex-wrap: wrap; gap: 0.2rem; margin: 0.1rem 0; }
+.eleora.arkusz-bestii .statystyka .akcja-reakcja button { flex: 0 0 auto; width: auto; min-height: 20px; height: auto; line-height: 1.5; padding: 0 0.25rem; gap: 0.2rem; white-space: nowrap; }
 .eleora.arkusz-bestii .statystyka a.duza { color: var(--el-akcent); }
 .eleora.arkusz-bestii .statystyka .male input { width: 2.6em; height: 1.4em; }
 .eleora.arkusz-bestii .umiejetnosci-bestii { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.1rem 0.8rem; }

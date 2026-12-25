@@ -342,7 +342,11 @@ async function wycofajZerwanie({ test }, nadawca) {
     for (const w of wpisyZastosowan(zerwanie)) await cofnijZastosowanie({ wiadomosc: zerwanie.id, klucz: w.klucz }, w.kto);
     await zerwanie.unsetFlag(SYSTEM_ID, "skutekMagii");
   }
+  // Doksologia i Wywołanie po udanym teście same kończą zaklęcie, więc ich efekty nie wracają.
+  if (["doksologia", "wywolanie"].includes(p.dalej)) return;
   for (const { aktor, dane } of karta.getFlag(SYSTEM_ID, "zdjeteEfekty") ?? []) {
+    // Flagę karty gracz może zmienić: wraca tylko efekt „do końca zaklęcia” tej postaci.
+    if (dane?.type !== "efekt" || dane.system?.trwaDo !== "zaklecie" || dane.system.uzywajacy !== p.aktor) continue;
     const a = await fromUuid(aktor);
     if (a?.isOwner && !a.items.has(dane._id)) await a.createEmbeddedDocuments("Item", [dane], { keepId: true });
   }

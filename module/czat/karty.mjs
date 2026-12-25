@@ -1020,6 +1020,8 @@ export async function uzyjHeroizmu(message, { brawura = false, lza = false } = {
   const karta = kartaZWiadomosci(message);
   const aktor = await fromUuid(karta?.aktor);
   if (!aktor?.isOwner) return;
+  // Cudzą kartę zmienia MG: bez niego kość przepadłaby bez skutku.
+  if (!message.isOwner && !game.users.activeGM) return ui.notifications.warn(game.i18n.localize("EL.Uwaga.brakMG"));
   // Najpierw kość na sesję poza limitem (Szczęściarz), potem zwykła.
   const zasob = brawura ? "brawura" : lza ? "lza" : null;
   const wydatek = zasob ? wydajZasob(aktor.system.heroizm, zasob) : wydajHeroizm(aktor.system.heroizm);
