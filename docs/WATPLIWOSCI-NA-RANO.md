@@ -1,153 +1,82 @@
-# Wątpliwości z pracy nocnej (24.12.2026)
+# Wątpliwości do rozstrzygnięcia
 
-Sprawy, przy których wybrałem rozsądne rozwiązanie i poszedłem dalej. Każda ma: co wybrałem, co innego jest możliwe
-i czego potrzebuję od Ciebie. Wybory łatwe do zmiany są też w `docs/DO-DECYZJI.md`, pytania o zasady
-w `docs/PYTANIA-DO-AUTORA.md`.
+Tu są tylko sprawy, w których wybrałem jedno rozwiązanie, a sensowne jest też inne. System działa według opisu „Jak
+jest teraz”, dopóki nie zdecydujesz inaczej. Po decyzji wpis znika. Drobniejsze wybory są w `docs/DO-DECYZJI.md`,
+a rzeczy do sprawdzenia przy stole i znane ograniczenia w `docs/POSTEPY.md`.
 
-## Po przeglądzie poprawek Sowy
+## 1. Czy Przekleństwo Kapłana ma się wzmacniać co turę?
 
-- **Odczyt wymagań jest za luźny przy krótkich nazwach**: wymaganie „Szpon” (atut Wyrwanie) uznaje za spełnione też
-  przez atut Szpieg albo Szpetny, bo porównanie znosi odmianę („Mazar” i „Mazowie”). Skutek: czasem brak ikony, nigdy
-  fałszywa ikona. Zaostrzenie psuje rozpoznawanie odmian, więc zostawiłem. Poprawić można w `podobneSlowa`
-  (`module/rules/wymagania.mjs`) listą wyjątków.
-- **Mocniejszy wynik ze starej wiadomości** („Tam!” z wiadomości A po zsumowaniu z B) zastępuje zsumowany stan wynikiem
-  samego A. Tak było też przed zmianą; zostawiłem.
-- **Przyciski A/R przy okrzyku** zawsze biorą koszt z przycisku, także przy okrzykach, które według zasad są reakcją
-  (3 okrzyki). Śledzi, nie blokuje; tylko lista akcji bierze koszt z okrzyku.
+- **Jak jest teraz:** na początku każdej swojej tury Kapłan dostaje w czacie kartę z przyciskiem „Nałóż” przy każdym
+  wypowiedzianym Wezwaniu. Gdy kliknie go przy Przekleństwie „Mroźny Płomieniu” albo „Poskromicielu Silnych”, cel
+  dostaje kolejny poziom Zmrożenia albo Osłabienia, najwyżej do 3.
+- **Dlaczego tak:** strona mówi, że efekt Wezwania „jest ponawiany na początku każdej twojej tury”, a efektem jest
+  właśnie nałożenie jednego poziomu.
+- **Jak może być inaczej:** ponowienie nie podnosi poziomu, który cel już ma. Nakłada stan tylko wtedy, gdy cel
+  zdążył się go pozbyć.
+- **Co proponuję:** zostawić. To dosłowne brzmienie zasady, a cel może się bronić: jedna akcja Interakcji usuwa całe
+  Zmrożenie, a Osłabienie zużywa się w testach. Zmieniłbym to, jeśli przy stole okaże się za mocne.
+- Gdzie zmienić: `poczatekTuryWiary` w `module/walka/wiara.mjs`, `stanyPoNalozeniu` w `module/rules/efekty-czasowe.mjs`.
 
-## Wiara
+## 2. Czy postać albo towarzysz przy −6 Zdrowia ma ginąć od razu?
 
-- **Kapłan ponawia Przekleństwa ze stanem co turę**, a ponowne nałożenie stanu z poziomami dodaje poziom (poprawka po
-  uwagach Sowy). Zmrożenie albo Osłabienie z Przekleństwa urośnie więc o poziom w każdej turze Kapłana, do limitu
-  stanu. Tak wynika z obu zasad naraz, ale może być za mocne. Prostsza możliwość: karta „Wezwania trwają” odnawia
-  czas, a poziomu nie dodaje. Zmiana: `poczatekTuryWiary` w `module/walka/wiara.mjs` albo `stanyPoNalozeniu`.
+- **Jak jest teraz:** postać z −6 Zdrowia od obrażeń Fizycznych traci przytomność i krwawi. Tabelę ran system sprawdza
+  dopiero wtedy, gdy ktoś zatamuje krwawienie albo ją uleczy, i dopiero wtedy wychodzi wynik „Śmierć”. MG może sprawdzić
+  tabelę wcześniej przyciskiem „Tabela ran”. Wiadomość o śmierci towarzysza też przychodzi dopiero po wyniku.
+- **Dlaczego tak:** każda umierająca postać przechodzi tę samą drogę, niezależnie od tego, jak nisko spadło Zdrowie.
+- **Jak może być inaczej:** przy −6 i niżej postać ginie od razu, bez krwawienia i bez czekania na tabelę.
+- **Co proponuję:** zostawić i dopytać graczy. Odpowiedzieli „kto ma −6, umiera”, ale nie powiedzieli, czy
+  natychmiast. Dziś drużyna może tamować krwawienie komuś, kto i tak zginie.
+- Gdzie zmienić: `#umieraj` w `module/documents/actor.mjs`.
 
-## Testy w Foundry: plan odpowiedzi graczy
+## 3. Czy zły początek formuły ma ranić maga?
 
-- Automat przeszedł wszystkie 25 punktów `docs/PLAN-TESTOW-ODPOWIEDZI-GRACZY.md`. Poprawiłem dwa błędy spoza planu
-  (drugi Władca Bestii zabierał towarzysza pierwszemu; błąd na początku tury przy żetonie niepowiązanym z aktorem).
-- **Śmierć towarzysza**: same obrażenia go nie zabijają. Przy −10 Zdrowia pies „krwawi i umiera”, a ginie dopiero po
-  karcie rany z wierszem 6 (po zatamowaniu albo końcu krwawienia). Dopiero wtedy przychodzi wiadomość o Więzi. Czy
-  tak ma być według odpowiedzi graczy („kto ma −6, umiera”)? Jeśli nie, zmiana jest w obsłudze ran.
-- W planie testów punkt 4.1 mówił „test dostaje kość”, a Łza daje sukcesy równe Woli; poprawiłem zdanie w planie.
+- **Jak jest teraz:** mag nie rzuca żadnego zaklęcia i zaczyna formułę słowem, które powinno paść później. Okno ostrzega
+  go przed rzutem. Jeśli mimo to rzuci, zaklęcie się zrywa i czat pokazuje kartę z 3 obrażeniami, których nie da się
+  uniknąć.
+- **Dlaczego tak:** potraktowałem to jak każde słowo wypowiedziane w złej kolejności.
+- **Jak może być inaczej:** zostaje samo ostrzeżenie, a mag traci tylko Akcję.
+- **Co proponuję:** samo ostrzeżenie, bo nie ma jeszcze zaklęcia, które mogłoby się zerwać. Kara za złe słowo w środku
+  formuły zostaje.
+- Gdzie zmienić: koniec `inkantujSlowo` w `module/walka/arkana.mjs`.
 
-## Dzika Magia
+## 4. Czy obszar Emanacji ma sam rosnąć za Przesycenia?
 
-- **Emanacje z wymaganiami większymi niż poziom** (Igły Zgorszenia: poziom 2, wymagania razem 5; Wulkan 2 i 6; Wróg,
-  Zemsta, Ruchome Piaski, Bezradność, Grzęzawisko, Senność, Lojalność, Trans). Karta podpowiada Emanację dopiero po
-  przypisaniu do poziomu równego sumie wymagań, a różnica liczy się jako darmowe Wzmocnienia (Igły od razu +12
-  obrażeń). Zmieniłem to: najniższy poziom przypisania i darmowe Wzmocnienia liczą się od większej z dwóch liczb,
-  poziomu albo sumy wymagań (`poziomBazowy` w `module/rules/emocje.mjs`).
-  Pytanie 69 do autora mówi, który poziom obowiązuje.
+- **Jak jest teraz:** „Połóż obszar” kładzie obszar w podstawowym rozmiarze. Gdy strona powiększa go za Przesycenia
+  (np. Fala Mocy o 2 metry za każde), gracz sam zaznacza dalsze cele.
+- **Dlaczego tak:** system umie powiększać obszar tylko za Wzmocnienia. Przesyceń nie dopisałem.
+- **Jak może być inaczej:** system liczy Przesycenia z rzutu i od razu kładzie większy obszar.
+- **Co proponuję:** dopisać. Dotyczy to kilkunastu Emanacji, a gracz łatwo zapomni o większym zasięgu.
+- Gdzie zmienić: `obszarNaKarte` w `module/walka/magia.mjs` i pole `obszar` w plikach `content/dzika-magia/`.
 
-## Zdolności magiczne (kod 5.5)
+## 5. Czy dwa słowa „Cięcie” mają mieć różne nazwy?
 
-- Na liście zawężenia efektu w oknie przedmiotu grupy słów są pokazane kluczami (np. `intencje-kinetyczne`), bez
-  polskich nazw. To wygoda autora treści; poprawię przy okazji, jeśli zostanie czas.
+- **Jak jest teraz:** w Arkanach są dwa różne słowa o nazwie „Cięcie”: Intencja Destrukcji i Projekcja Formy. Na liście
+  rozróżnia je grupa podana obok nazwy. Kto wybierze złe, zobaczy przed rzutem ostrzeżenie, że słowo nie pasuje do
+  formuły.
+- **Dlaczego tak:** trzymam się nazw ze strony autora.
+- **Jak może być inaczej:** grupa w nazwie, np. „Cięcie (Projekcja Formy)”. To samo dotyczyłoby Trzaśnięcia, Wygaszenia
+  i Ściany.
+- **Co proponuję:** zostawić.
+- Gdzie zmienić: pliki w `content/arkana/`.
 
-## Zdolności Maga (5.5a)
+## 6. Czy system ma dokładniej rozróżniać podobne nazwy w wymaganiach atutów?
 
-- **Fala Uderzeniowa** (Fioletowi Magowie, poziom 8): Stożek w Formule Zaklinającej to dla systemu słowo spoza budowy,
-  więc system zrywa zaklęcie. Dopisek uprzedza gracza. Naprawa wymaga kodu, który pozwoli zdolności wpuścić jedną
-  Projekcję do formuły (`ocenSlowo` w `module/rules/arkana.mjs`); zostawiłem na później, bo pytanie 74 do autora
-  pyta, gdzie Stożek staje w budowie.
-- **Ulubiony Kształt i Intuicyjna Przemiana** obniżają Trudność, a nie poziom słowa (koszt Wzmocnienia bez zmian),
-  bo strona mówi o Trudności.
+- **Jak jest teraz:** atut Wyrwanie wymaga atutu Szpon. System uznaje to wymaganie za spełnione także wtedy, gdy postać
+  ma atut Szpieg albo Szpetny, więc nie ostrzega o braku.
+- **Dlaczego tak:** strona odmienia nazwy („Khar” i „Kharowie”), więc system porównuje głównie początki słów. Przy
+  krótkich nazwach to za mało.
+- **Jak może być inaczej:** lista wyjątków, czyli par nazw, których system nie może ze sobą mylić. Ostrzejsze
+  porównywanie wszystkich nazw odpada, bo system przestałby rozpoznawać odmianę.
+- **Co proponuję:** lista wyjątków.
+- Gdzie zmienić: `podobneSlowa` w `module/rules/wymagania.mjs`.
 
-## Czarownik (5.5c)
+## Czeka na autora zasad
 
-- Zdolność Mnicha z poziomu 4 nazywa się „Oczyszczenie”, więc system pokazuje Mnichowi przycisk Oczyszczenia
-  Czarownika już od poziomu 4. Nie wiem, czy to ta sama akcja (pytanie 77). Jeśli nie, trzeba zmienić rozpoznawanie
-  zdolności po nazwie w `module/walka/emocje.mjs`.
-- Ramka „Brzmienie Magii” (akcja Wyzwolenia) daje osobny przycisk, który zużywa Akcję; dopisek ostrzega, żeby nie
-  klikać go razem z Wyładowaniem.
+Tu nie musisz nic wybierać. Pytania są w `docs/PYTANIA-DO-AUTORA.md`, w części „Zasady ogólne, walka i magia”.
 
-## Obszary zaklęć (5.5e)
-
-- 33 zaklęcia mają przycisk „Połóż obszar”. Kwadrat zapisany jako linia o długości równej szerokości (rośnie tylko na
-  długość), więc Budowla i Sceneria zostały bez obszaru. Obszar Emanacji rośnie na stronie za Przesycenia, a system
-  liczy wzrost tylko za Wzmocnienia; dalszy zasięg zaznacza gracz. Do dopisania w kodzie, jeśli zechcesz: pole
-  `zaPrzesycenie`, kształt kwadratu i aura bez rzucającego (`module/walka/obszary.mjs`).
-- Najmniej pewny rozmiar: Rzeka Ognia („5 sąsiadujących pól”) zapisana jako pas 5 pól na 6 m.
-
-## Atuty magiczne (5.5d)
-
-- **Bezpieczna Opoka** ma w oknie Inwokacji Obronnej cztery jednakowe pozycje (po jednym darmowym Wzmocnieniu za
-  każdych dwóch sojuszników obok), bo efekt darmowych Wzmocnień nie przyjmuje liczby. Działa, ale wygląda niezgrabnie.
-  Lepiej: `zaKazde` przy `inkantacja: wzmocnienie` w kodzie (`module/rules/magia-zdolnosci.mjs`).
-- **Słowo Żywiołu jako Intencja** (Intencja Żywiołu): system uznaje Słowo Żywiołu zawsze za Wolne Słowo, więc w formule
-  zamiast Intencji zerwie zaklęcie. Wymaga kodu w `ocenSlowo` (`module/rules/arkana.mjs`).
-
-
-## Przegląd kodu etapu 5
-
-Poprawione: przedmioty z poziomów (formuły i Inwokacje) nie powstawały, gdy zdolność poziomu miała tę samą nazwę,
-np. „Formuła Bryzara”; postacie, którym przez to przepadły, dostaną je przy następnym uzgodnieniu archetypu.
-Koncentracja nie spada już na stałe po Słowie spoza formuły, Skupieniu bez sukcesu i nieudanej Pieśni, gdy nic nie
-trwa. Karta pokazuje te same Wzmocnienia Emanacji złożonej co rzut. Słowo, które zrywa inne zaklęcie, daje jedną
-kartę Zerwania, a nie dwie.
-
-Zostało do decyzji:
-- **Pierwsze słowo nie na swoim miejscu.** Gdy nic nie trwa, a gracz zaczyna formułę słowem z innego miejsca, system
-  daje kartę Zerwania z obrażeniami. Inna możliwość: samo ostrzeżenie. Zmiana: koniec `inkantujSlowo`,
-  `module/walka/arkana.mjs`.
-- **Okno testu otwarte długo.** Gdy w tym czasie MG skończy turę i zaklęcie się zerwie, rzut dopisze krok do starego
-  stanu. Zdarza się rzadko, więc zostawiłem.
-- **Wybuch Mocy dwa razy.** Rzucony Wybuch zamienia się w napis, ale gdy MG i gracz klikną w tej samej chwili, powstaną
-  dwa rzuty. Zostawiłem, bo to rzadkie, a usunięcie drugiego rzutu z czatu jest łatwe.
-
-## Testy magii w Foundry
-
-Około 190 sprawdzeń na kontach MG i Gracza: Arkana, Wiara, Dzika Magia, Bard, zdolności i atuty magiczne, stare
-światy bez modułu, ciemny motyw. Działa wszystko poza dwoma błędami (formuły i Inwokacje z poziomów typu, Wzmocnienia
-Emanacji złożonej na liście); oba poprawione i sprawdzone w Foundry po poprawce. Konsola bez błędów.
-
-Nie sprawdzone w Foundry: przeciąganie myszą z kompendium, Kontrolowany Wybuch, Mistrzostwo Pieśni, wysokie poziomy
-Kapłana.
-
-Do rozważenia: słowo „Cięcie” jest w kompendium Arkana w dwóch grupach. Kto doda je po samej nazwie, może wziąć nie
-to, które chciał (system wtedy ostrzega, że słowo nie pasuje). Inna możliwość: nazwy z dopiskiem grupy.
-
-## Testy partii 4.10b–j w Foundry
-
-94 z 94 sprawdzeń przeszło, konsola bez błędów, kontrast w ciemnym motywie co najmniej 5,7. Nie sprawdzone: warianty
-Rzeczniaków, Barania Szarża, Trofeum z Jelenia, Trzecia Komenda, Rozdwojony Język, Przewaga, Błyskawiczne Natarcie,
-Lot śmierci, Skrycie i widok gracza (wszystko klikało konto MG).
-
-**Flanka** liczy się już tylko w zasięgu broni białej, a sojusznik bez broni flankuje tylko z atutem Pięściarz.
-
-## Przegląd etapu 4
-
-Kod partii 4.10: bez poważnych błędów. Poprawiane: wielokrotne „Celowanie na wszystkich” po nokaucie, Celowanie
-Mistrzowskiej Szermierki na nieprzytomnych, podwójne kliknięcie „Podnieś”, trucizny bez efektu, które nie traciły
-dawek. Treść: wszystkie zdolności porównane ze stroną skryptem; tekst się zgadza poza Władcą Bestii i dwiema cechami
-plemion.
-
-**Władca Bestii według obecnej strony.** Kopia strony z 23.12 ma inny tekst niż plik zrobiony wcześniej: Szybkie
-Komendy na poziomie 1, Trening Obronny na 2, nowa Wyraźna Komenda na 4, a po śmierci towarzysza postać dostaje cechę
-Osowiały (Intuicja −1, 2 tygodnie bez nowego towarzysza) zamiast 5 obrażeń i testu Woli. Przepisane według strony,
-razem z kodem więzi. Wygląda na to, że autor odpowiedział na pytanie o śmierć drugiej strony więzi zmianą strony.
-Sprawdź, czy tak to rozumiesz.
-
-## Testy partii 4.10k–r, Władcy Bestii i podróży w Foundry
-
-108 ze 110 sprawdzeń. Jedyny błąd (Zawiązanie Walką i Dobijający strzał dawały Atak Okazyjny także przeciw
-sojusznikowi) jest poprawiony: postać o tym samym nastawieniu żetonu co atakujący albo trafiony nie dostaje przycisku.
-Nie sprawdzone w Foundry: Żądło, Jad, Nacięcie, Ciężar w podróży, woźnica, Trafna Obelga z poziomu, klikanie trucizn
-kontem gracza, zasięg Okrzyków. Godziny na kartach czatu są po angielsku („21 s ago”), bo tak pisze samo Foundry.
-
-## Etap 6: czas wolny, podróż, test ciągły, Oddanie inicjatywy
-
-Zrobione wszystkie partie 6.1–6.7 i przegląd kodu i treści. Testy w Foundry: czas wolny, test ciągły, Praca i Trening
-128 ze 128 sprawdzeń, Oddanie inicjatywy po poprawkach 102 ze 102; konsola bez błędów, okna czytelne w ciemnym
-motywie. Wybory, które warto przejrzeć, są w `docs/DO-DECYZJI.md`, część „Czas wolny i podróż”.
-
-Do rozważenia:
-- **Gracz z wyłączoną mapą** (ustawienie Foundry „wyłącz płótno”) nie widzi bieżącej walki, bo Foundry wiąże walkę
-  ze sceną. Oddanie inicjatywy i inne akcje, które sprawdzają turę, tylko ostrzegają. To działanie Foundry; można
-  dopisać uwagę dla testerów.
-- „Następna runda” kliknięta przez drugiego MG (nie aktywnego) przy oddanej inicjatywie może pomieszać kolejność
-  zdarzeń tur. Przy jednym MG to nie występuje.
-
-Nie sprawdzone w Foundry: oddanie bez aktywnego MG, Podpalenie i Koncentracja magii przy oddaniu, Ciężar w podróży
-i woźnica.
+- **Który poziom ma Emanacja, gdy jej wymagania są od niego większe?** Igły Zgorszenia mają poziom 2, a wymagają razem
+  5 punktów Mocy. Do czasu odpowiedzi system bierze większą z tych liczb, bo inaczej gracz dostawałby za różnicę
+  darmowe Wzmocnienia. Pytanie 69, „Emanacje bez wymagań i z powtórzonymi nazwami”.
+- **Gdzie w Formule Zaklinającej staje Stożek ze zdolności Fala Uderzeniowa (Fioletowi Magowie, poziom 8)?** Do czasu
+  odpowiedzi system go nie obsługuje: Stożek w tej formule zrywa zaklęcie, a opis zdolności każe rozliczyć go z MG.
+  Pytanie 74, „Zdolności Maga”.

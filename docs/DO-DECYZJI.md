@@ -17,6 +17,15 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Obszary zaklęć w treści**: „3 sąsiadujące pola” to pas szeroki na 3 pola przed postacią; kwadrat to linia o tej
   samej długości i szerokości; Emanacje mają rozmiar podstawowy (wzrost za Przesycenia zaznacza gracz). Zmiana: pole
   `obszar` w plikach zaklęć.
+- **Rzeka Ognia** („5 sąsiadujących pól”, zasięg 6 metrów): pas szeroki na 5 pól i długi na 6 metrów przed postacią, tak
+  jak przy „3 sąsiadujących polach”. Inna możliwość: pola wokół postaci, każde z własnym pasem. Zmiana: pole `obszar`
+  w `content/dzika-magia/gniew/rzeka-ognia.md`.
+- **Ulubiony Kształt i Intuicyjna Przemiana** (Brązowi Magowie) obniżają Trudność słowa, a nie jego poziom, bo strona
+  mówi o Trudności. Koszt Wzmocnienia zostaje więc bez zmian. Inna możliwość: niższy poziom słowa, czyli też tańsze
+  Wzmocnienia. Zmiana: `content/archetypy/mag/brazowi-magowie.md`.
+- **Brzmienie Magii** (Bard) ma na liście akcji przycisk, który tylko pokazuje opis i zużywa Akcję, bo każda ramka
+  akcji ze strony dostaje przycisk. Emanację gracz wyładowuje w sekcji Dzika Magia, a opis ostrzega, żeby nie klikać
+  obu. Inna możliwość: ramka bez przycisku. Zmiana: `content/archetypy/czarownik/bard.md`.
 - **Obszar zaklęcia** trwa jedną turę; gracz przedłuża go w panelu „Obszary na mapie”. Gusła, Piętno i Łaska zostają
   ramką z opisem (Gusła i Piętno: +1 i +2 w polu „Ile razy”). Zmiana: `module/walka/obszary.mjs`, treść zdolności.
 - **Premia Instrumentu do Koncentracji** (Bard): tylko u postaci z Muzyką Duszy, sama; liczy się najlepszy noszony
@@ -376,8 +385,8 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
     w `module/walka/polozenie.mjs`.
   - Strony według nastawienia żetonu: przyjazny i wrogi, ukryty liczy się jak wrogi, neutralny nie ma stron. Zmiana:
     `strona` i `strony` w `module/walka/polozenie.mjs`.
-  - Do flanki liczą się przytomni sojusznicy z dobytą bronią białą i bestie; postać z samymi pięściami (Pięściarz:
-    „możesz flankować bez broni”) się nie liczy. Zmiana: `uzbrojony` w `module/walka/polozenie.mjs`.
+  - Do flanki liczą się przytomni sojusznicy z dobytą bronią białą i bestie; postać bez broni liczy się tylko
+    z atutem Pięściarz („możesz flankować bez broni”). Zmiana: `uzbrojony` w `module/walka/polozenie.mjs`.
   - Okno ataku ostrzega o celu poza zasięgiem broni białej, ale nie zna premii do zasięgu z Pchnięcia (atuty
     z Pchnięciem), więc może ostrzec niepotrzebnie; ostrzeżenie niczego nie blokuje.
   - Bez żetonów na scenie wszystko działa jak dotąd: pozycje zaznacza gracz.

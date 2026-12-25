@@ -1656,6 +1656,31 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i t
 - **Sprawdźcie szczególnie:** czy podświetlenie pozycji listy akcji znika po końcu pierwszej rundy i po zmianie tury,
       i czy ostrzeżenie o towarzyszach odświeża się po zmianie Intuicji.
 
+### Czego automat nie sprawdził (do sprawdzenia przy stole)
+
+- [ ] Przeciąganie zaklęć i słów myszą z kompendium na kartę.
+- [ ] Magia: Kontrolowany Wybuch, Mistrzostwo Pieśni, wysokie poziomy Kapłana.
+- [ ] Zdolności Rzeczniaków, Barania Szarża, Trofeum z Jelenia, Trzecia Komenda, Rozdwojony Język, Przewaga,
+      Błyskawiczne Natarcie, Lot śmierci i Skrycie, także z konta gracza.
+- [ ] Żądło, Jad, Trafna Obelga z poziomu, zasięg Okrzyków; trucizny klikane przez gracza.
+- [ ] Podróż: zasada z Ciężarem i podróż jako woźnica.
+- [ ] Oddanie inicjatywy, gdy w grze nie ma MG, oraz przez postać, która jest Podpalona albo utrzymuje zaklęcie.
+
+## Znane ograniczenia
+
+- Gdy okno testu Inkantacji jest długo otwarte, a MG w tym czasie skończy turę i zaklęcie się zerwie, rzut dopisze słowo
+  do zerwanego zaklęcia. Zamykajcie okno przed zmianą tury.
+- Gdy MG i gracz klikną Wybuch Mocy w tej samej chwili, powstaną dwa rzuty. Drugi usuńcie z czatu.
+- Gdy dwa okrzyki „Tam!” zsumowały Odsłonięcie, a ktoś nałoży mocniejszy wynik ze starszej wiadomości, zostaje tylko
+  wynik z tej wiadomości. Poprawcie poziom ręcznie.
+- Przyciski A i R przy okrzyku zabierają Akcję albo Reakcję według przycisku, także gdy okrzyk jest z zasady reakcją.
+  Właściwy koszt bierze lista akcji.
+- Gracz, który wyłączył mapę w ustawieniach Foundry, nie widzi bieżącej walki. Oddanie inicjatywy i inne akcje, które
+  sprawdzają turę, tylko go ostrzegą.
+- Gdy inicjatywa jest oddana, „następną rundę” klika jeden, stały MG. Kliknięcie drugiego MG może pomieszać kolejność.
+- W oknie przedmiotu lista zawężenia efektu pokazuje grupy słów bez polskich nazw, np. „intencje-kinetyczne”.
+- Czas wiadomości na czacie jest po angielsku („21 s ago”), bo tak pisze samo Foundry.
+
 ## Czego jeszcze nie ma
 
 - Ziół: strona zasad ich jeszcze nie opisuje.
