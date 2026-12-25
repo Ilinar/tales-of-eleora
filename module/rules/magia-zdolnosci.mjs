@@ -76,20 +76,21 @@ export const poziomPoObnizce = (poziom, obnizka = 0) => (n(poziom) > 0 ? Math.ma
 
 /**
  * Obszar zaklęcia na mapie z pola `obszar` (config.KSZTALTY_ZAKLEC): rozmiar rośnie o `zaWzmocnienie` za każde
- * Wzmocnienie (także darmowe). Null: zaklęcie bez obszaru. `pola` (tylko gdy więcej niż 1): tyle osobnych obszarów
- * kładzie gracz z jednej karty, `pola` z treści i `polaZaWzmocnienie` więcej za każde Wzmocnienie (Deszcz: 10 pól
- * 1 × 1 m i 10 więcej za Wzmocnienie).
- * @param {{ksztalt?: string, metry?: number, zaWzmocnienie?: number, szerokosc?: number, pola?: number, polaZaWzmocnienie?: number}} obszar
+ * Wzmocnienie (także darmowe) i o `zaPrzesycenie` za każde Przesycenie (Emanacje). Null: zaklęcie bez obszaru.
+ * `pola` (tylko gdy więcej niż 1): tyle osobnych obszarów kładzie gracz z jednej karty, `pola` z treści
+ * i `polaZaWzmocnienie` więcej za każde Wzmocnienie (Deszcz: 10 pól 1 × 1 m i 10 więcej za Wzmocnienie).
+ * @param {{ksztalt?: string, metry?: number, zaWzmocnienie?: number, zaPrzesycenie?: number, szerokosc?: number, pola?: number, polaZaWzmocnienie?: number}} obszar
  * @param {number} [wzmocnienia]
+ * @param {number} [przesycenia]  Przesycenia z Wyładowania
  * @returns {{rodzaj: string, metry: number, szerokosc: number|null, przypnij: boolean, pola?: number}|null}
  */
-export function obszarZaklecia(obszar, wzmocnienia = 0) {
+export function obszarZaklecia(obszar, wzmocnienia = 0, przesycenia = 0) {
   const rodzaj = KSZTALTY_ZAKLEC[obszar?.ksztalt];
   if (!rodzaj) return null;
   const pola = Math.floor(n(obszar.pola) + n(obszar.polaZaWzmocnienie) * Math.max(0, n(wzmocnienia)));
   return {
     rodzaj,
-    metry: n(obszar.metry) + n(obszar.zaWzmocnienie) * Math.max(0, n(wzmocnienia)),
+    metry: n(obszar.metry) + n(obszar.zaWzmocnienie) * Math.max(0, n(wzmocnienia)) + n(obszar.zaPrzesycenie) * Math.max(0, n(przesycenia)),
     szerokosc: obszar.ksztalt === "linia" ? n(obszar.szerokosc) || 1 : null,
     przypnij: obszar.ksztalt === "aura",
     ...(pola > 1 ? { pola } : {})

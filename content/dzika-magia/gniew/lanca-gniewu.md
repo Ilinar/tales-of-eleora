@@ -11,7 +11,7 @@ czasowy:
     - typ: fizyczne
       wartosc: 3
       rosnie: true
-obszar: { ksztalt: linia, metry: 3 }   # linia prosta 3 m; rośnie o 2 m za Przesycenie, a tego pole nie liczy (liczy tylko Wzmocnienia)
+obszar: { ksztalt: linia, metry: 3, zaPrzesycenie: 2 }   # linia prosta 3 m; rośnie o 2 m za Przesycenie
 ---
 Lanca Gniewu zadaje 3 obrażenia wszystkim Postaciom w linii prostej w odległości 3 metrów. Obrażenia Lancy Gniewu rosną o 1 za każdą trafioną postać.
 
@@ -19,6 +19,6 @@ Lanca Gniewu zadaje 3 obrażenia wszystkim Postaciom w linii prostej w odległo�
 
 **Przesycenie:** Każde Przesycenie zwiększa zasięg Lancy Gniewu o 2 metr.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż linię długą na 3 metry, a postacie na niej staną się celami (dłuższy zasięg z Przesyceń zaznacza gracz). „Nałóż” na karcie Wyładowania zadaje obrażenia zaznaczonym celom, a pole „Ile razy” ma liczbę Wzmocnień. Strona nie podaje typu obrażeń, więc wpis zadaje Fizyczne. Dodatkowe obrażenia za każdą trafioną postać dolicza gracz.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż linię długą na 3 metry, a postacie na niej staną się celami (za każde Przesycenie system wydłuża ją o 2 metry). „Nałóż” na karcie Wyładowania zadaje obrażenia zaznaczonym celom, a pole „Ile razy” ma liczbę Wzmocnień. Strona nie podaje typu obrażeń, więc wpis zadaje Fizyczne. Dodatkowe obrażenia za każdą trafioną postać dolicza gracz.*
 
 Źródło: Postać, część „Emanacje”.

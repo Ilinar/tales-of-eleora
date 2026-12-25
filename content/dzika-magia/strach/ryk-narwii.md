@@ -12,7 +12,7 @@ czasowy:
       wartosc: -3
     - pula: percepcja
       wartosc: -3
-obszar: { ksztalt: stozek, metry: 3 }   # stożek 3 m; rośnie o 1 m za Przesycenie, a tego pole nie liczy (liczy tylko Wzmocnienia)
+obszar: { ksztalt: stozek, metry: 3, zaPrzesycenie: 1 }   # stożek 3 m; rośnie o 1 m za Przesycenie
 ---
 Wszystkie postacie w stożku o zasięgu 3 metrów słyszą Ryk spienionej rzeki Narwia otrzymują karę 3 kości do testów Magii i Percepcji.
 
@@ -20,6 +20,6 @@ Wszystkie postacie w stożku o zasięgu 3 metrów słyszą Ryk spienionej rzeki 
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa obszar zaklęcia o 1 metr.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 3 metry, a postacie w nim staną się celami (dłuższy stożek z Przesyceń zaznacza gracz). Potem kliknij „Nałóż” na karcie Wyładowania: mają karę do testów Magii (okno zaklęcia) i Percepcji. Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 4 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż stożek długi na 3 metry, a postacie w nim staną się celami (za każde Przesycenie system wydłuża stożek o 1 metr). Potem kliknij „Nałóż” na karcie Wyładowania: mają karę do testów Magii (okno zaklęcia) i Percepcji. Zaklęcie trwa, dopóki cel się nie wyzwoli: Trudność Wyzwolenia to 4 i 1 więcej za każde Wzmocnienie, a każdy sukces nieudanego testu obniża ją o 1. Cel rzuca Wyzwolenie z karty (Hart), a Trudności pilnuje MG. Po udanym Wyzwoleniu usuń efekt z karty celu. Strona nie podaje podstawowego czasu działania, więc efekt nie ma limitu tur, a wpis pomija dłuższy czas z Wzmocnień.*
 
 Źródło: Postać, część „Emanacje”.

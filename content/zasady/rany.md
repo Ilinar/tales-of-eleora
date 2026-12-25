@@ -6,7 +6,7 @@ nazwa: Utrata przytomności i tabela ran
 
 **Obrażenia Fizyczne**: postać traci przytomność, krwawi i umiera. W Foundry Krwawienie takiej postaci nie mija po 3 turach: trwa, dopóki ktoś go nie zatamuje (akcja Interakcji, test Medycyny o Trudności 2, +1 za każde kolejne nałożenie Krwawienia) albo nie uleczy postaci. Jeden udany test tamuje wszystkie Krwawienia naraz: na karcie postaci służy do tego przycisk „Zatamuj” w ramce „Efekty czasowe”.
 
-**Tabela ran**: sprawdza się ją dopiero po zatamowaniu albo uleczeniu. Część ciała to rzut k6 z karty ataku (1 głowa, 2 tułów, 3 prawa ręka, 4 lewa ręka, 5 prawa noga, 6 lewa noga). Wiersz zależy od tego, ile ujemnych punktów Zdrowia miała postać: −1 to wiersz 1, −2 to wiersz 2 i tak dalej, a −6 i niżej to wiersz 6 (Śmierć). Postać, której Zdrowie spadło do dokładnie 0, przeżywa bez rany z tabeli.
+**Tabela ran**: sprawdza się ją dopiero po zatamowaniu albo uleczeniu. Część ciała to rzut k6 z karty ataku (1 głowa, 2 tułów, 3 prawa ręka, 4 lewa ręka, 5 prawa noga, 6 lewa noga). Wiersz zależy od tego, ile ujemnych punktów Zdrowia miała postać: −1 to wiersz 1, −2 to wiersz 2 i tak dalej, a −6 i niżej to wiersz 6 (Śmierć). Postać, której Zdrowie spadło do dokładnie 0, przeżywa bez rany z tabeli. Zdrowie liczy się dalej także poniżej −6, a leczenie podnosi je od tej liczby. W Foundry karta rany tylko podaje wynik: postać jako martwą oznacza MG przyciskiem na tej karcie.
 
 #### Nogi
 1. Zwichnięcie: Podstawowy Ruch −2 do pełnego wyzdrowienia.

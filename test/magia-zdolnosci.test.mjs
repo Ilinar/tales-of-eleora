@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import {
   pasujeZawezenie, efektyZaklecia, wierszeInkantacji, darmoweZWierszy, zachowujeKoncentracje, obnizkaPoziomu, poziomPoObnizce, obszarZaklecia
 } from "../module/rules/magia-zdolnosci.mjs";
@@ -8,7 +9,7 @@ import { przedmiotyPoziomow, naprawDanePrzedmiotow } from "../module/rules/rozwo
 import { maZawsze, maNaPoziom, maZawezenieZaklec, efektStaly, MAGIA } from "../module/config.mjs";
 import { maSytuacje } from "../module/rules/atuty.mjs";
 import { bezLiczby } from "../module/rules/efekty-czasowe.mjs";
-import { dokument } from "../tools/pola.mjs";
+import { dokument, rozbierz } from "../tools/pola.mjs";
 
 const ink = (cel, e = {}) => ({ rodzaj: "inkantacja", cel, wartosc: 1, zawsze: true, zrodlo: "Atut", ...e });
 
@@ -69,6 +70,11 @@ test("obszar zaklęcia: rozmiar rośnie za Wzmocnienie, linia ma szerokość, au
   assert.deepEqual(obszarZaklecia({ ksztalt: "linia", metry: 3, zaWzmocnienie: 3, szerokosc: 5 }, 1), { rodzaj: "zaklecieLinia", metry: 6, szerokosc: 5, przypnij: false });
   assert.deepEqual(obszarZaklecia({ ksztalt: "aura", metry: 2 }, 2), { rodzaj: "zaklecieAura", metry: 2, szerokosc: null, przypnij: true });
   assert.equal(obszarZaklecia({ ksztalt: "stozek", metry: 0, zaWzmocnienie: 2 }, -1).metry, 0);
+  // Emanacja rośnie za Przesycenia, a Wzmocnienia jej nie powiększają; bez pola Przesycenia nic nie zmieniają.
+  assert.equal(obszarZaklecia({ ksztalt: "linia", metry: 4, zaPrzesycenie: 2, szerokosc: 3 }, 5, 3).metry, 10);
+  assert.equal(obszarZaklecia({ ksztalt: "linia", metry: 4, zaPrzesycenie: 2, szerokosc: 3 }, 5).metry, 4);
+  assert.equal(obszarZaklecia({ ksztalt: "aura", metry: 1, zaPrzesycenie: 1 }, 0, -2).metry, 1);
+  assert.equal(obszarZaklecia({ ksztalt: "aura", metry: 1 }, 0, 4).metry, 1);
   // Deszcz: 10 pól 1 × 1 m i 10 więcej za Wzmocnienie; jedno pole to zwykły obszar bez liczby pól.
   const deszcz = { ksztalt: "linia", metry: 1, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 };
   assert.deepEqual(obszarZaklecia(deszcz), { rodzaj: "zaklecieLinia", metry: 1, szerokosc: 1, przypnij: false, pola: 10 });
@@ -146,5 +152,23 @@ test("plik: inkantacja z zawężeniem, przedmioty z poziomu i obszar zaklęcia; 
   assert.deepEqual(slowo({ ksztalt: "linia", metry: 1, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 }).system.obszar,
     { ksztalt: "linia", metry: 1, zaWzmocnienie: 0, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 });
   assert.throws(() => slowo({ ksztalt: "linia", pola: 2.5 }), /pola musi być liczbą całkowitą/);
+  assert.deepEqual(slowo({ ksztalt: "stozek", metry: 3, zaPrzesycenie: 1 }).system.obszar, { ksztalt: "stozek", metry: 3, zaWzmocnienie: 0, szerokosc: 0, zaPrzesycenie: 1 });
+  assert.throws(() => slowo({ ksztalt: "stozek", zaPrzesycenie: -1 }), /zaPrzesycenie musi być liczbą/);
   assert.throws(() => slowo({ ksztalt: "linia", polaZaWzmocnienie: -1 }), /polaZaWzmocnienie musi być liczbą całkowitą/);
+});
+
+test("treść: Emanacja z obszarem, który według opisu rośnie za Przesycenie, ma zgodne pole zaPrzesycenie", () => {
+  const katalog = new URL("../content/dzika-magia/", import.meta.url);
+  const LICZBY = { jeden: 1, dwa: 2 };
+  let ile = 0;
+  for (const f of fs.readdirSync(katalog, { recursive: true }).filter(x => x.endsWith(".md"))) {
+    const { naglowek, opis } = rozbierz(fs.readFileSync(new URL(f.replaceAll("\\", "/"), katalog), "utf8"));
+    if (!naglowek.obszar) continue;
+    const zdanie = /^\*\*(?:Przesycenie|Podniesienie):\*\* (.*)$/m.exec(opis)?.[1] ?? "";
+    const m = /(?:obszar|zasięg).* o (\d+|jeden|dwa)(?: metr\S*)?\.$/.exec(zdanie.trim());
+    const metry = m ? LICZBY[m[1]] ?? Number(m[1]) : 0;
+    assert.equal(naglowek.obszar.zaPrzesycenie ?? 0, metry, `${f}: ${zdanie}`);
+    if (metry) ile++;
+  }
+  assert.equal(ile, 20);
 });

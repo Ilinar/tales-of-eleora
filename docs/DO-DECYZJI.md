@@ -15,8 +15,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Przedmioty z poziomu** (Podstawowa Formuła, Podstawowa Inwokacja i inne) dodają się raz, gdy postać osiąga poziom,
   i nie wracają po usunięciu; nie dublują przedmiotu o tej nazwie. Zmiana: `module/postac/rozwoj.mjs`.
 - **Obszary zaklęć w treści**: „3 sąsiadujące pola” to pas szeroki na 3 pola przed postacią; kwadrat to linia o tej
-  samej długości i szerokości; Emanacje mają rozmiar podstawowy (wzrost za Przesycenia zaznacza gracz). Zmiana: pole
-  `obszar` w plikach zaklęć.
+  samej długości i szerokości; obszar Emanacji rośnie sam za Przesycenia z rzutu. Gdy Dziki Mag wymienia
+  Przesycenia na Wzmocnienia (Dzika Emanacja), system dalej liczy obszar ze wszystkich Przesyceń, a gracz sam go
+  zmniejsza. Inna możliwość: pytanie o wymianę przed położeniem obszaru. Zmiana: pole `obszar` w plikach zaklęć,
+  `poWyladowaniu` w `module/walka/emocje.mjs`.
 - **Rzeka Ognia** („5 sąsiadujących pól”, zasięg 6 metrów): pas szeroki na 5 pól i długi na 6 metrów przed postacią, tak
   jak przy „3 sąsiadujących polach”. Inna możliwość: pola wokół postaci, każde z własnym pasem. Zmiana: pole `obszar`
   w `content/dzika-magia/gniew/rzeka-ognia.md`.
@@ -150,8 +152,6 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Kompendia**: wybrano trzy nowe kompendia treści (Arkana, Wiara, Dzika Magia) i jedno tabel, wszystkie w module
   `core/`. Inna możliwość: jedno kompendium „Magia” z folderami. Zmiana: `core/module.json` i `PAKIET_FOLDERU`
   w `tools/build-packs.mjs`. Zdecyduj przed najbliższym wydaniem: po nim zmiana zerwie powiązania w światach.
-- **Słowa o tej samej nazwie** (Cięcie, Trzaśnięcie, Wygaszenie, Ściana): wybrano nazwę ze strony bez zmian i grupę
-  obok nazwy na liście. Inna możliwość: grupa w nawiasie w nazwie. Zmiana: pliki w `content/arkana/`.
 - **Inkantacja w reakcji**: wybrano przyciski A i R przy każdej Inkantacji, bez sprawdzania, czy zdolność na to
   pozwala. Inna możliwość: przycisk R tylko przy zdolności, która pozwala. Zmiana: szablony sekcji.
 - **Forma prostego zaklęcia** (przedmiot `zaklecie`): system rozpoznaje ją po fragmentach pola „Typ magii”; przy
@@ -728,8 +728,8 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   i skutki jak z karty rzutu. „Bez receptury” kładzie pusty obszar. Petarda z panelu nie ma liczb wybuchu (kładzie
   się ją z karty rzutu). Zmiana: `polozZKarty` w `module/walka/obszary.mjs`.
 - **Rozmiar emanacji bez podanego obszaru** (Kurz / Piach w Oczy, Popiół, Grzęzawisko Osłabienia, Trujące Błota,
-  Wulkan, Przygniatający Presja): koło o promieniu 1 m, jak przy Żarze. Większy obszar z Przesyceń zaznacza gracz.
-  Inna możliwość: inny promień. Zmiana: pole `obszar` w plikach w `content/dzika-magia/` (pytanie do autora).
+  Wulkan, Przygniatający Presja): koło o promieniu 1 m, jak przy Żarze. Za Przesycenia koło rośnie samo (poza
+  Grzęzawiskiem, które nie ma Przesycenia). Inna możliwość: inny promień. Zmiana: pole `obszar` w plikach w `content/dzika-magia/` (pytanie do autora).
 - **Grzęzawisko Osłabienia i Trujące Błota**: karta przy wejściu raz na rundę walki na postać (`razWRundzie`), a na
   początku tury zawsze. Poza walką każde wejście daje kartę. Inna możliwość: wejście i początek tury liczone razem
   raz na rundę. Zmiana: `razWRundzie` w treści, `skutkiZFlagi` i `dotknieciRundaPo` w
@@ -903,8 +903,10 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Szermiercza przy innej broni albo tarczy w ręku**: pozycja odznaczona, gracz może ją zaznaczyć (szkoły
   fechtunku). Inna możliwość: zaznaczać samoczynnie przy atutach Szkoły Łabędzia i Żmii. Zmiana: `inneWRekach`
   w `module/rules/bron.mjs` i Szermiercza w `module/walka/atak.mjs`.
-- **Wymagania atutów czytane z tekstu pola „Wymagania”** (z odmianą nazw); nieznana nazwa albo niejasny zapis daje
-  brak ostrzeżenia. Nic nie blokuje (decyzja użytkownika). Inna możliwość: osobne pola wymagań. Zmiana:
+- **Wymagania atutów czytane z tekstu pola „Wymagania”**: nazwa, którą system zna dokładnie w tym brzmieniu, musi się
+  zgadzać („Szpon” to nie „Szpieg”), a odmianę („Khar” i „Kharowie”) system rozpoznaje tylko wtedy, gdy takiej nazwy
+  nie ma. Nieznana nazwa albo niejasny zapis nie daje ostrzeżenia. Nic nie blokuje (decyzja użytkownika). Gdy MG doda
+  w świecie własne plemię „Khar”, postać z plemieniem „Kharowie” dostanie zbędną ikonę ostrzeżenia. Inna możliwość: osobne pola wymagań. Zmiana:
   `module/rules/wymagania.mjs`.
 - **Ostrzeżenia poziomów na karcie tylko na postaci gracza**, nie na BN-ie. Zmiana: `module/apps/arkusz-postaci.mjs`.
 - **Magiczna Księga i Modlitewnik** są w zwykłej grupie Przedmioty z ceną „2 G za poziom zaklęcia”; kwotę wpisuje

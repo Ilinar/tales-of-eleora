@@ -16,7 +16,7 @@ czasowy:
     - typ: zatrucie
       wartosc: 2
       rosnie: true
-obszar: { ksztalt: kolo, metry: 1 }   # strona nie podaje rozmiaru: koło o promieniu 1 m (przyjęte); rośnie o 1 m za Przesycenie, a tego pole nie liczy
+obszar: { ksztalt: kolo, metry: 1, zaPrzesycenie: 1 }   # strona nie podaje rozmiaru: koło o promieniu 1 m (przyjęte); rośnie o 1 m za Przesycenie
 # Karta w czacie na początku tury na polu zaklęcia i przy wejściu na nie, raz na rundę walki.
 skutkiObszaru:
   razWRundzie: true
@@ -31,6 +31,6 @@ Zamieniasz wybrany teren w Trudny Teren – każdy kto zaczyna turę (lub po raz
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa obszar jego działania o jeden metr.
 
-*W Foundry: karta Wyładowania ma przycisk „Połóż obszar” (koło o promieniu 1 m, bo strona nie podaje rozmiaru). Gdy postać zaczyna turę w walce na polu zaklęcia albo pierwszy raz w tej rundzie na nie wchodzi, czat pokazuje kartę z przyciskiem „Nałóż”: dostaje 2 punkty Zatrucia i 2 więcej za każde Wzmocnienie, a pole „Ile razy” ma liczbę Wzmocnień. Kolejne wejście w tej samej rundzie karty nie daje. Trudny Teren zaznacza MG, a obszar z Przesyceń gracz. Strona nie podaje czasu działania.*
+*W Foundry: karta Wyładowania ma przycisk „Połóż obszar” (koło o promieniu 1 m, bo strona nie podaje rozmiaru). Gdy postać zaczyna turę w walce na polu zaklęcia albo pierwszy raz w tej rundzie na nie wchodzi, czat pokazuje kartę z przyciskiem „Nałóż”: dostaje 2 punkty Zatrucia i 2 więcej za każde Wzmocnienie, a pole „Ile razy” ma liczbę Wzmocnień. Kolejne wejście w tej samej rundzie karty nie daje. Trudny Teren zaznacza MG. Za każde Przesycenie system powiększa promień koła o 1 metr. Strona nie podaje czasu działania.*
 
 Źródło: Postać, część „Emanacje”.

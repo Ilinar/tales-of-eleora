@@ -471,7 +471,7 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
     emocji złożonych, ale nie podają wymagań: ile Mocy której emocji potrzebują? Są dwie różne Emanacje Poświęcenie
     (Oddanie, poziom 3 i 5) i dwie Inspiracje (Radość, poziom 1 i 3), a Trzask jest w Gniewie i w Entuzjazmie.
     Przy 12 Emanacjach poziom nie zgadza się z sumą wymagań (np. Igły Zgorszenia 5 zamiast 2, Wulkan 6 zamiast 2,
-    Odrętwienie 3 zamiast 5). Który obowiązuje? Przyjęte: poziom z opisu Emanacji.
+    Odrętwienie 3 zamiast 5). Który obowiązuje? Przyjęte: większa z dwóch liczb, poziom z opisu albo suma wymagań.
 70. **Emanacje złożone, przeklejone i niejasne opisy**: Grzęzawisko Osłabienia ma drugie „Wzmocnienie” z Ruchomych
     Piasków; Moczary mają Podniesienie z Nici Zwątpienia, a Obojętność i Odrętwienie Podniesienie o Sile
     Unieruchomienia, choć nikogo nie unieruchamiają; Popiół ma zamienione opisy Wzmocnienia i Podniesienia; opis
@@ -1142,3 +1142,10 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 255. **Zniknięcie (Wargin)**: czy „3 metry” to pełna odległość, czy tylko wolne pola między żetonami? Przyjęte: pełna
      odległość.
 256. **Taktyka Obronna**: czy premia znika, gdy towarzysz odejdzie od wybranego? Przyjęte: zostaje.
+
+## Magia: Wezwania Kapłana
+
+257. **Ponawiane Przekleństwa Kapłana** („ich efekt (w podstawowej formie – bez wzmocnień) jest ponawiany na początku
+     każdej twojej tury”): Mroźny Płomieniu nakłada poziom Zmrożenia, a Poskromicielu Silnych znacznik Osłabienia. Czy
+     ponowienie co turę dokłada celowi kolejny poziom, czy tylko nakłada stan od nowa, gdy cel się go pozbył? Przyjęte:
+     dokłada, najwyżej do 3.

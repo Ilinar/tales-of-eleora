@@ -420,6 +420,7 @@ Pola (w nawiasach `{ }` albo wcięte pod `obszar:`):
   `stozek` (stożek o długości `metry`, kąt 90°) albo `linia` (linia o długości `metry`);
 - `metry`: promień albo długość bez Wzmocnień (domyślnie 0);
 - `zaWzmocnienie`: o ile metrów obszar rośnie za każde Wzmocnienie, także darmowe;
+- `zaPrzesycenie`: tylko przy Emanacji, o ile metrów obszar rośnie za każde Przesycenie („Podniesienie” na stronie znaczy to samo);
 - `szerokosc`: tylko przy `linia`, szerokość w metrach (domyślnie 1);
 - `pola`: ile osobnych obszarów gracz kładzie z jednej karty, jeden po drugim (pomiń przy jednym obszarze). Przy
   formule Arkanów „Nałóż” nowych słów działa na każdą postać tyle razy, na ilu polach z tej karty stoi jej żeton;
@@ -427,6 +428,7 @@ Pola (w nawiasach `{ }` albo wcięte pod `obszar:`):
 
 ```yaml
 obszar: { ksztalt: linia, metry: 3, zaWzmocnienie: 3, szerokosc: 5 }   # Fala: pas 5 m na 3 m, +3 m za Wzmocnienie
+obszar: { ksztalt: stozek, metry: 3, zaPrzesycenie: 1 }   # Ryk Narwii: stożek 3 m, +1 m za Przesycenie
 obszar: { ksztalt: linia, metry: 1, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 }   # Deszcz: 10 pól 1 × 1 m, +10 za Wzmocnienie
 ```
 

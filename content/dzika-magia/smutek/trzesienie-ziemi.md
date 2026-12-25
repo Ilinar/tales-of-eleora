@@ -12,12 +12,12 @@ czasowy:
   obrazenia:
     - typ: obuchowe
       wartosc: 5
-obszar: { ksztalt: aura, metry: 2 }   # przestrzeń w zasięgu 2 m od ciebie: aura o promieniu 2 m; rośnie o 2 m za Przesycenie, a tego pole nie liczy (liczy tylko Wzmocnienia)
+obszar: { ksztalt: aura, metry: 2, zaPrzesycenie: 2 }   # przestrzeń w zasięgu 2 m od ciebie: aura o promieniu 2 m; rośnie o 2 m za Przesycenie
 ---
 Wybuch twojego strachu wywołuje trzęsienie ziemi – zmienia przestrzeń zasięgu 2 metrów od ciebie w Trudny Teren i Powala wszystkie znajdujące się na niej postacie zadając im 5 obrażeń Ogłuszających.
 
 **Przesycenie:** Każde Przesycenie zaklęcia zwiększa obszar jego działania o dwa metry.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania (aura o promieniu 2 metrów wokół ciebie), a postacie w niej staną się celami (większy obszar z Przesyceń zaznacza gracz). Odznacz siebie i kliknij „Nałóż” na karcie Wyładowania: dostają Powalenie i obrażenia Ogłuszające (na karcie: Obuchowe). Trudny Teren rysuje MG na mapie.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania (aura o promieniu 2 metrów wokół ciebie), a postacie w niej staną się celami (za każde Przesycenie system powiększa jej promień o 2 metry). Odznacz siebie i kliknij „Nałóż” na karcie Wyładowania: dostają Powalenie i obrażenia Ogłuszające (na karcie: Obuchowe). Trudny Teren rysuje MG na mapie.*
 
 Źródło: Postać, część „Emanacje”.

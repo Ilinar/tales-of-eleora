@@ -357,7 +357,14 @@ test("obrażenia: ochrona z atutu zmniejsza tylko swój typ, nieuniknione bez re
 });
 
 /* ---------- Rany ---------- */
-import { wierszRany, grupaCiala, byloFizyczne, najnizszeZdrowie, maRany } from "../module/rules/rany.mjs";
+import { wierszRany, grupaCiala, byloFizyczne, najnizszeZdrowie, maRany, przyciskSmierci } from "../module/rules/rany.mjs";
+
+test("karta rany: system nie oznacza śmierci, MG dostaje przycisk przy wierszu 6 albo u postaci już oznaczonej", () => {
+  assert.equal(przyciskSmierci({ wiersz: 6, martwy: false }), "oznacz");
+  assert.equal(przyciskSmierci({ wiersz: 5, martwy: false }), null);
+  assert.equal(przyciskSmierci({ wiersz: 6, martwy: true }), "zdejmij");
+  assert.equal(przyciskSmierci({ wiersz: 3, martwy: true }), "zdejmij");
+});
 
 // Przy dokładnie 0 Zdrowia bez rany z tabeli: odpowiedzi graczy, gracze 5 (docs/ODPOWIEDZI-GRACZY.md).
 test("rany: wiersz z ujemnego Zdrowia (0 → bez rany, −1 → 1, −6 i niżej → 6)", () => {

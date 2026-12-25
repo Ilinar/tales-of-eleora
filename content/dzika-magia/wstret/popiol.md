@@ -12,7 +12,7 @@ czasowy:
   obrazenia:
     - typ: obuchowe
       wartosc: 3
-obszar: { ksztalt: kolo, metry: 1 }   # strona nie podaje rozmiaru: koło o promieniu 1 m (przyjęte); rośnie o 2 m, a tego pole nie liczy
+obszar: { ksztalt: kolo, metry: 1, zaPrzesycenie: 2 }   # strona nie podaje rozmiaru: koło o promieniu 1 m (przyjęte); rośnie o 2 m za Przesycenie
 # Karta w czacie na początku tury postaci, która stoi w popiele.
 skutkiObszaru:
   poczatekTury:
@@ -24,6 +24,6 @@ Twoja Pogarda przybiera postać wybuchu gęstego popiołu który opada na wszyst
 
 **Podniesienie:** Każde wzmocnienie zwiększa zasięg zaklęcia o 2 metr.
 
-*W Foundry: karta Wyładowania ma przycisk „Połóż obszar” (koło o promieniu 1 m, bo strona nie podaje rozmiaru). Gdy postać zaczyna turę w walce w tym obszarze, czat pokazuje kartę z przyciskiem „Nałóż”: dostaje 3 obrażenia Ogłuszające. Karta przychodzi na początku każdej jej tury w popiele. Ciemność w obszarze zaznacza MG. Wyższy poziom Ciemności i większy zasięg zaklęcia stosuje MG; strona zamieniła w ich opisach słowa „wzmocnienie” i „podniesienie” (pytanie do autora).*
+*W Foundry: karta Wyładowania ma przycisk „Połóż obszar” (koło o promieniu 1 m, bo strona nie podaje rozmiaru). Gdy postać zaczyna turę w walce w tym obszarze, czat pokazuje kartę z przyciskiem „Nałóż”: dostaje 3 obrażenia Ogłuszające. Karta przychodzi na początku każdej jej tury w popiele. Ciemność w obszarze zaznacza MG. Za każde Przesycenie system powiększa promień koła o 2 metry. Wyższy poziom Ciemności stosuje MG. W opisach Ciemności i zasięgu strona zamieniła słowa „wzmocnienie” i „podniesienie” (pytanie do autora).*
 
 Źródło: Postać, część „Emanacje”.

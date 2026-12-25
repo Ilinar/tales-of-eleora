@@ -12,7 +12,7 @@ czasowy:
     - typ: obuchowe
       wartosc: 4
       rosnie: true
-obszar: { ksztalt: linia, metry: 4, szerokosc: 3 }   # od 3 sąsiadujących pól na 4 m: pas 3 m szeroki i 4 m długi; rośnie o 2 m za Przesycenie, a tego pole nie liczy (liczy tylko Wzmocnienia)
+obszar: { ksztalt: linia, metry: 4, szerokosc: 3, zaPrzesycenie: 2 }   # od 3 sąsiadujących pól na 4 m: pas 3 m szeroki i 4 m długi; rośnie o 2 m za Przesycenie
 ---
 Fala Mocy, zadaje 4 Obrażenia Ogłuszające wszystkim w zasięgu. Emanacja Fala Mocy rozpoczyna się na 3 sąsiadujących z postacią polach i ma zasięg 4 metrów.
 
@@ -20,6 +20,6 @@ Fala Mocy, zadaje 4 Obrażenia Ogłuszające wszystkim w zasięgu. Emanacja Fala
 
 **Przesycenie:** Każde przesycenie zwiększa zasięg Fali Mocy o 2 metry.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż pas szeroki na 3 pola i długi na 4 metry przed sobą, a postacie w nim staną się celami. Potem kliknij „Nałóż” na karcie Wyładowania: dostają obrażenia Ogłuszające (na karcie: Obuchowe), a pole „Ile razy” ma liczbę Wzmocnień. Zasięg z Przesyceń zaznacza gracz.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż pas szeroki na 3 pola i długi na 4 metry przed sobą, a postacie w nim staną się celami. Potem kliknij „Nałóż” na karcie Wyładowania: dostają obrażenia Ogłuszające (na karcie: Obuchowe), a pole „Ile razy” ma liczbę Wzmocnień. Za każde Przesycenie system wydłuża pas o 2 metry.*
 
 Źródło: Postać, część „Emanacje”.

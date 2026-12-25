@@ -19,7 +19,7 @@ czasowy:
     - typ: fizyczne
       wartosc: 4
       rosnie: true
-obszar: { ksztalt: linia, metry: 4 }   # droga szarży: linia prosta 4 m; rośnie o 2 m za Przesycenie, a tego pole nie liczy (liczy tylko Wzmocnienia)
+obszar: { ksztalt: linia, metry: 4, zaPrzesycenie: 2 }   # droga szarży: linia prosta 4 m; rośnie o 2 m za Przesycenie
 ---
 Natychmiast poruszasz się o 4 metry w linii prostej, zadając 3 Obrażenia Fizyczne i nakładając 2 poziomy Podpalenia wszystkim postacie na swojej drodze. Twój ruch musi skończyć się na pustym polu.
 
@@ -27,6 +27,6 @@ Natychmiast poruszasz się o 4 metry w linii prostej, zadając 3 Obrażenia Fizy
 
 **Przesycenie:** Każde przesycenie zwiększa zasięg Szarży o 2 metry.
 
-*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż linię długą na 4 metry wzdłuż swojej drogi, a postacie na niej staną się celami. Potem przesuń swój żeton na koniec linii i kliknij „Nałóż” na karcie Wyładowania: dostają obrażenia i Podpalenie, a pole „Ile razy” ma liczbę Wzmocnień. Zasięg z Przesyceń mierzy gracz.*
+*W Foundry: kliknij „Połóż obszar” na karcie Wyładowania i połóż linię długą na 4 metry wzdłuż swojej drogi, a postacie na niej staną się celami. Potem przesuń swój żeton na koniec linii i kliknij „Nałóż” na karcie Wyładowania: dostają obrażenia i Podpalenie, a pole „Ile razy” ma liczbę Wzmocnień. Za każde Przesycenie system wydłuża linię o 2 metry.*
 
 Źródło: Postać, część „Emanacje”.

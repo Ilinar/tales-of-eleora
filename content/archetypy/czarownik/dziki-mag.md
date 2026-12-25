@@ -54,7 +54,7 @@ Za każdą Skupioną emocję twój Podstawowy Ruch wydłuża się o 1 metr.
 
 Możesz poświęcić 3 Przesycenia, aby raz Wzmocnić wyzwalaną Emanację. Możesz to zrobić wielokrotnie dla jednego Wyzwolenia.
 
-*W Foundry: gdy Wyładowanie da co najmniej 3 Przesycenia, karta w czacie podpowiada, ile razy możesz Wzmocnić Emanację. Zwiększ wtedy pole „Ile razy” przy przycisku „Nałóż” o tyle Wzmocnień, ile chcesz kupić.*
+*W Foundry: gdy Wyładowanie da co najmniej 3 Przesycenia, karta w czacie podpowiada, ile razy możesz Wzmocnić Emanację. Zwiększ wtedy pole „Ile razy” przy przycisku „Nałóż” o tyle Wzmocnień, ile chcesz kupić. Wymienione Przesycenia nie powiększają już obszaru, a system liczy go ze wszystkich, więc zmniejsz rozmiar w okienku, które otwiera przycisk „Połóż obszar”.*
 
 ## Poziom 4 – Erupcja Mocy
 

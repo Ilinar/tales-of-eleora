@@ -1,15 +1,15 @@
 /**
  * Karta rany w czacie: trafiona część ciała, wiersz tabeli ran (z najniższego Zdrowia), nazwa i skutek.
- * MG może przesunąć wiersz strzałkami. Wiersz 6 to Śmierć: nakłada stan „Martwy”. Wiersz 0 (dokładnie 0 Zdrowia):
+ * MG może przesunąć wiersz strzałkami. Wiersz 6 to Śmierć, ale stan „Martwy” nakłada dopiero MG przyciskiem na
+ * karcie: system tylko liczy Zdrowie i podaje wynik. Wiersz 0 (dokładnie 0 Zdrowia):
  * postać przeżyła bez trwałej rany, karta nie podaje wyniku z tabeli (odpowiedzi graczy, gracze 5,
  * docs/ODPOWIEDZI-GRACZY.md).
  * Dane leżą we flagach wiadomości (`flags.tales-of-eleora.rana`).
  */
 import { SYSTEM_ID, CZESCI_CIALA } from "../config.mjs";
-import { wierszRany, grupaCiala } from "../rules/rany.mjs";
+import { wierszRany, grupaCiala, przyciskSmierci, SMIERC } from "../rules/rany.mjs";
 
 const SZABLON = `systems/${SYSTEM_ID}/templates/czat/rana.hbs`;
-const SMIERC = 6;
 const BEZ_RANY = 0;
 
 function kontekst(rana) {
@@ -32,7 +32,7 @@ function kontekst(rana) {
 
 const renderuj = rana => foundry.applications.handlebars.renderTemplate(SZABLON, kontekst(rana));
 
-/** Nałóż albo zdejmij „Martwy” zgodnie z wierszem. */
+/** Nałóż albo zdejmij „Martwy”. */
 async function ustawSmierc(aktor, smierc) {
   if (!aktor) return;
   const jest = aktor.statuses?.has("martwy");
@@ -64,11 +64,36 @@ export async function utworzKarteRany(aktor, { miejsce = null, najnizsze }) {
   };
   if (rolls.length) dane.sound = CONFIG.sounds.dice;
   const message = await ChatMessage.implementation.create(dane);
-  await ustawSmierc(aktor, rana.wiersz >= SMIERC);
   return message;
 }
 
-/** Hook renderChatMessageHTML: przyciski MG do zmiany wiersza (inni ich nie widzą). */
+/**
+ * Przycisk MG „Oznacz jako martwą” albo „Zdejmij oznaczenie śmierci”. Klik robi to, co mówi napis, także gdy stan
+ * zmienił się w międzyczasie (np. z HUD żetonu), a potem napis zgadza się ze stanem postaci.
+ */
+function dodajPrzyciskSmierci(rana, html) {
+  const miejsce = html.querySelector(".eleora-rana .przyciski");
+  const aktor = fromUuidSync(rana.aktor, { strict: false });
+  if (!miejsce || !aktor) return;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "oznacz-smierc";
+  const odswiez = () => {
+    const rodzaj = przyciskSmierci({ wiersz: rana.wiersz, martwy: !!aktor.statuses?.has("martwy") });
+    b.style.display = rodzaj ? "" : "none";
+    b.dataset.rodzaj = rodzaj ?? "";
+    if (rodzaj) b.textContent = game.i18n.localize(`EL.Rana.${rodzaj}Smierc`);
+  };
+  b.addEventListener("click", async ev => {
+    ev.preventDefault();
+    b.disabled = true;
+    try { await ustawSmierc(aktor, b.dataset.rodzaj === "oznacz"); } finally { b.disabled = false; odswiez(); }
+  });
+  odswiez();
+  miejsce.append(b);
+}
+
+/** Hook renderChatMessageHTML: przyciski MG do zmiany wiersza i oznaczenia śmierci (inni ich nie widzą). */
 export function podepnijRane(message, html) {
   const rana = message.getFlag(SYSTEM_ID, "rana");
   if (!rana) return;
@@ -76,6 +101,7 @@ export function podepnijRane(message, html) {
     html.querySelectorAll("[data-tylko-mg]").forEach(el => el.remove());
     return;
   }
+  dodajPrzyciskSmierci(rana, html);
   html.querySelectorAll("[data-zmiana-wiersza]").forEach(el => el.addEventListener("click", async ev => {
     ev.preventDefault();
     const nowa = { ...rana, wiersz: Math.min(SMIERC, Math.max(BEZ_RANY, rana.wiersz + Number(el.dataset.zmianaWiersza))) };
@@ -86,6 +112,5 @@ export function podepnijRane(message, html) {
       nowa.grupa = grupaCiala(nowa.miejsce);
     }
     await message.update({ content: await renderuj(nowa), [`flags.${SYSTEM_ID}.rana`]: nowa });
-    await ustawSmierc(await fromUuid(rana.aktor), nowa.wiersz >= SMIERC);
   }));
 }

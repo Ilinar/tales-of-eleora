@@ -297,10 +297,10 @@ export function podepnijWiez(message, html) {
 }
 
 /**
- * Śmierć Zwierzęcego Towarzysza (stan „martwy”: tabela ran, umieranie bez tabeli, HUD): wiadomość z przyciskiem
+ * Śmierć Zwierzęcego Towarzysza (stan „martwy”: przycisk MG na karcie rany, umieranie bez tabeli, HUD): wiadomość z przyciskiem
  * „Osowiały” dla żyjących właścicieli i przypomnieniem o 2 tygodniach bez nowego towarzysza. Śmierć właściciela nie
  * daje wiadomości. Pisze ją użytkownik, który oznaczył śmierć. Flaga „smiercWiezi” na zmarłym nie pozwala ogłosić tej
- * samej śmierci drugi raz (przełączanie wiersza karty rany); znika dopiero po uleczeniu (odnowWiez).
+ * samej śmierci drugi raz (zdjęcie i ponowne nałożenie stanu); znika dopiero po uleczeniu (odnowWiez).
  */
 export async function smiercWiezi(efekt, opcje, userId) {
   if (userId !== game.user.id || !efekt.statuses?.has("martwy")) return;

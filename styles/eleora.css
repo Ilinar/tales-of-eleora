@@ -438,8 +438,9 @@ i.eleora-oddanie { margin-left: 0.3em; color: var(--el-uwaga); font-size: 0.85em
 /* Tabela ran. */
 .eleora-rana .wynik-rany { font-size: 1.15em; margin: 0.3rem 0; }
 .eleora-rana.smierc .wynik-rany { color: var(--el-porazka); }
-.eleora-rana .przyciski { display: flex; gap: 0.3rem; align-items: center; }
+.eleora-rana .przyciski { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
 .eleora-rana .przyciski button { flex: 0 0 2rem; }
+.eleora-rana .przyciski .oznacz-smierc { flex: 1 0 100%; }
 .eleora .umierajacy { color: var(--el-porazka); font-weight: bold; }
 
 /* Test sporny. */

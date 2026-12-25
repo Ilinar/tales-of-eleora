@@ -1120,6 +1120,8 @@ test("magia: inkantacja z zawężeniem, przedmioty z poziomu i obszar zaklęcia 
   const ps = przedmiotNaPlik(daneEksportu([slowo]).wpisy[0]);
   assert.match(ps.tresc, /obszar:\n {2}ksztalt: linia\n {2}metry: 1\n {2}zaWzmocnienie: 1\n/);
   assert.deepEqual(doPorownania(dokument("arkana/projekcje-formy/wiazka.md", rozbierz(ps.tresc))), doPorownania(slowo));
+  const ryk = dokument("dzika-magia/strach/ryk-narwii.md", rozbierz(fs.readFileSync(new URL("../content/dzika-magia/strach/ryk-narwii.md", import.meta.url), "utf8")));
+  assert.match(przedmiotNaPlik(daneEksportu([ryk]).wpisy[0]).tresc, /obszar:\n {2}ksztalt: stozek\n {2}metry: 3\n {2}zaPrzesycenie: 1\n/);
   // Deszcz: liczby pól wracają z Foundry, a zero w polach nie trafia do pliku.
   const deszcz = dokument("arkana/projekcje-formy/deszcz.md", { naglowek: { typ: "slowo", nazwa: "Deszcz", obszar: { ksztalt: "linia", metry: 1, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 } }, opis: "" });
   const pd = przedmiotNaPlik(daneEksportu([deszcz]).wpisy[0]);

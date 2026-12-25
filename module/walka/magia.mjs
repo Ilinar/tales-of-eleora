@@ -67,8 +67,8 @@ export function poziomDlaPostaci(aktor, poziom, kontekst) {
  * obszaru. Rozmiar rośnie z Wzmocnieniami, a efekty z „Nałóż” idą razem z obszarem. `pola`: ile osobnych pól kładzie
  * gracz z karty (Deszcz).
  */
-export function obszarNaKarte(aktor, item, wzmocnienia = 0, nakladanie = []) {
-  const o = obszarZaklecia(item?.system?.obszar, wzmocnienia);
+export function obszarNaKarte(aktor, item, wzmocnienia = 0, nakladanie = [], przesycenia = 0) {
+  const o = obszarZaklecia(item?.system?.obszar, wzmocnienia, przesycenia);
   if (!o) return null;
   return daneObszaruKarty(aktor, { rodzaj: o.rodzaj, nazwa: item.name, zrodlo: `${aktor.name}: ${item.name}`, nakladanie, metry: o.metry,
     szerokosc: o.szerokosc, przypnij: o.przypnij, skutki: item.system?.skutkiObszaru ?? null, pola: o.pola ?? 0 });

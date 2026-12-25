@@ -443,7 +443,8 @@ poziom: 2
    jak wyżej.
 
 **System liczy**: Moc emocji, pasujące Emanacje, Trudność Wyładowania, Wzmocnienia i Przesycenia, losowanie Wybuchu,
-Koncentrację. **Gracz**: obszar i cele, efekty Przesycenia, skutki Wybuchu na mapie.
+Koncentrację, a przy Emanacji z polem `obszar` także większy obszar za Przesycenia (`zaPrzesycenie`). **Gracz**: miejsce
+obszaru i cele, inne efekty Przesycenia, skutki Wybuchu na mapie.
 
 ### Proste zaklęcie (`zaklecie`)
 
@@ -679,9 +680,9 @@ Każdy wybór działa do decyzji i jest łatwy do zmiany.
 2. **Zerwanie na końcu tury przy Koncentracji poniżej 0**: wybrano, że system sam kończy zaklęcie i pokazuje kartę
    Zerwania z przyciskiem skutku. Inna możliwość: tylko ostrzeżenie w czacie z przyciskiem „Zerwij”. Zmiana:
    `koniecTuryMagii` w `module/walka/magia.mjs`.
-3. **Słowo poza kolejnością formuły**: wybrano, że okno ostrzega, a po rzucie system zrywa zaklęcie (albo zaczyna nową
-   formułę, gdy słowo pasuje do jej początku), tak jak każe strona. Inne możliwości: nie pozwolić wybrać takiego
-   słowa; tylko ostrzec i nic nie zrywać. Zmiana: `ocenSlowo` w `module/rules/arkana.mjs`.
+3. **Słowo poza kolejnością formuły** (decyzja użytkownika): okno ostrzega, a po rzucie system zrywa zaklęcie (albo
+   zaczyna nową formułę, gdy słowo pasuje do jej początku), tak jak każe strona. Karta z 3 obrażeniami przychodzi też
+   wtedy, gdy nic nie trwa, a mag zaczyna formułę od złego słowa. Kod: `ocenSlowo` w `module/rules/arkana.mjs`.
 4. **Jak inkantować słowo**: wybrano przyciski A/R przy każdym słowie na liście i „Zacznij” przy formule, która
    pokazuje postęp. Inna możliwość: jeden przycisk „Następne słowo” przy formule z oknem wyboru słowa. Zmiana:
    `templates/actor/czesci/magia-arkana.hbs`.
@@ -707,7 +708,7 @@ Każdy wybór działa do decyzji i jest łatwy do zmiany.
 12. **Kompendia**: wybrano trzy nowe kompendia treści (Arkana, Wiara, Dzika Magia) i jedno tabel, wszystkie w module
     `core/`. Inna możliwość: jedno kompendium „Magia” z folderami. Zmiana: `core/module.json` i `PAKIET_FOLDERU`
     w `tools/build-packs.mjs`; po pierwszym wydaniu zmiana zerwie powiązania w światach.
-13. **Słowa o tej samej nazwie** (Cięcie, Trzaśnięcie, Wygaszenie, Ściana): wybrano nazwę ze strony bez zmian i grupę
-    obok nazwy na liście. Inna możliwość: grupa w nawiasie w nazwie. Zmiana: pliki w `content/arkana/`.
+13. **Słowa o tej samej nazwie** (Cięcie, Trzaśnięcie, Wygaszenie, Ściana; decyzja użytkownika): nazwa zostaje ze strony,
+    a na liście rozróżnia je grupa obok nazwy.
 14. **Inkantacja w reakcji**: wybrano przyciski A i R przy każdej Inkantacji, bez sprawdzania, czy zdolność na to
     pozwala. Inna możliwość: przycisk R tylko przy zdolności, która pozwala. Zmiana: szablony sekcji.

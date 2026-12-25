@@ -291,8 +291,10 @@ Odłożone, dopóki żaden atut tego nie potrzebuje: `poczatekTury` / `koniecTur
 Kompendium „Atuty”: 8 przykładów z /postac/ („Atuty”). Opisy Oburęczności i Szczęściarza są skrócone, do
 uzupełnienia przez autora.
 
-**Tabela ran** (`module/rules/rany.mjs`, `module/czat/rana.mjs`). Decyzje użytkownika (2026-12-16):
-- wiersz = ujemne Zdrowie (0 i −1 → 1 … ≤ −6 → 6 Śmierć), liczone z najniższego Zdrowia w czasie umierania;
+**Tabela ran** (`module/rules/rany.mjs`, `module/czat/rana.mjs`). Decyzje użytkownika:
+- wiersz = ujemne Zdrowie (0: bez rany, −1 → 1 … ≤ −6 → 6 Śmierć), liczone z najniższego Zdrowia w czasie umierania;
+- system sam nie oznacza postaci jako martwej: liczy Zdrowie bez dolnej granicy (leczenie też) i podaje wynik, a stan
+  „Martwy” nakłada MG przyciskiem na karcie rany;
 - 0 Zdrowia od Fizycznych: Nieprzytomność + Krwawienie, które nie wygasa po 3 turach (krwawi do zatamowania albo
   uleczenia); tabelę sprawdza się dopiero po zdjęciu Krwawienia albo uleczeniu powyżej 0;
 - same Obuchowe: tylko Nieprzytomność. Ustawienie „Tabela ran” wyłączone = postać od razu ginie.

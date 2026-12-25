@@ -8,18 +8,31 @@
  */
 import { GRUPY_CIALA } from "../config.mjs";
 
+/** Wiersz tabeli ran, który oznacza Śmierć. */
+export const SMIERC = 6;
+
 /**
  * Wiersz tabeli ran z ujemnego Zdrowia. Podręcznik: „sprawdź, ile ujemnych punktów życia ma postać”.
  * Przy dokładnie 0 Zdrowia postać przeżywa bez rany z tabeli (wiersz 0); −1 → 1, −2 → 2 … −6 i niżej → 6 (Śmierć).
  * Źródło: odpowiedzi graczy, gracze 5 (docs/ODPOWIEDZI-GRACZY.md).
  */
 export function wierszRany(zdrowie) {
-  return Math.min(6, Math.max(0, -Math.trunc(Number(zdrowie) || 0)));
+  return Math.min(SMIERC, Math.max(0, -Math.trunc(Number(zdrowie) || 0)));
 }
 
 /** Grupa tabeli (glowa / tulow / rece / nogi) dla wyniku k6 trafionej części ciała. */
 export function grupaCiala(miejsce) {
   return GRUPY_CIALA[miejsce] ?? "tulow";
+}
+
+/**
+ * Przycisk MG na karcie rany: system sam nie oznacza postaci jako martwej (decyzja użytkownika), robi to MG.
+ * @param {{wiersz: number, martwy: boolean}} o  wiersz tabeli ran z karty i czy postać ma stan „martwy”
+ * @returns {"oznacz"|"zdejmij"|null}  null: wynik to nie Śmierć i nie ma czego zdejmować
+ */
+export function przyciskSmierci({ wiersz, martwy }) {
+  if (martwy) return "zdejmij";
+  return wiersz >= SMIERC ? "oznacz" : null;
 }
 
 /** Czy wśród zadanych obrażeń były Fizyczne (po konwersji u Oszołomionego też). */

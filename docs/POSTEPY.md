@@ -169,7 +169,9 @@ Pozostałe zasady walki:
 - **Umieranie i tabela ran:** gdy do 0 Zdrowia doprowadziły obrażenia Fizyczne, postać krwawi i umiera. Takie Krwawienie
   nie mija po 3 turach: trwa, dopóki ktoś go nie zdejmie (np. po udanym teście Medycyny) albo nie uleczy postaci
   powyżej 0. Wtedy w czacie pojawia się **karta rany**: część ciała z rzutu przy ataku, wiersz tabeli z najniższego
-  Zdrowia, nazwa rany i skutek. MG może przesunąć wiersz strzałkami. Wiersz 6 to Śmierć (znacznik „Martwy”).
+  Zdrowia, nazwa rany i skutek. MG może przesunąć wiersz strzałkami. Wiersz 6 (−6 Zdrowia i niżej) to Śmierć, ale
+  przy włączonej tabeli ran system sam nikogo nie oznacza jako martwego: robi to MG przyciskiem „Oznacz jako martwą” na
+  karcie rany. Zdrowie liczy się dalej także poniżej −6, a leczenie podnosi je od tej liczby.
   MG ma też na zakładce Bitwa przycisk „Tabela ran”, który sprawdza ranę od razu.
 - Akcje (2) i Reakcja (1) są widoczne na karcie i w trackerze walki. Wracają same na początku tury. System tylko
   podświetla przekroczenie limitu, niczego nie blokuje.
@@ -506,7 +508,7 @@ Turiański, Orzeł, Orzeł Biały – Srebrzyc, Kruk, Krugar, Bazyliszek, Strzyg
   Reakcję; Teraz otwiera okno Ataku Okazyjnego bestii, a Przeczucie dodaje w oknie obrony bestii pozycję z Intuicją
   właściciela do zaznaczenia. Przy kilku towarzyszach okienko pyta, którego dotyczy Komenda.
 - Więź Empatyczna: gdy jedna strona dostanie obrażenia przyciskiem „Zadaj obrażenia”, wiadomość w czacie ma przycisk
-  „Zadaj 1 obrażenie Ogłuszające (więź)” dla drugiej strony. Gdy zginie Zwierzęcy Towarzysz, czat pokazuje
+  „Zadaj 1 obrażenie Ogłuszające (więź)” dla drugiej strony. Gdy MG oznaczy Zwierzęcego Towarzysza jako martwego, czat pokazuje
   właścicielowi przycisk „Dodaj cechę Osowiały” (Intuicja niższa o 1 poziom). Śmierć właściciela nie daje wiadomości. Przy kilku towarzyszach (Więź Stada)
   obrażenia właściciela bolą każdego towarzysza, a obrażenia towarzysza tylko właściciela; ból nie odbija się z powrotem.
   Odsłonienie Tresera: każdy kolejny atak obniża Obronę o następny 1.
@@ -1139,7 +1141,12 @@ zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, kt�
 - [ ] Dowódca: przycisk „Okrzyk jako reakcja” na zakładce Bitwa zabiera Reakcję i pisze w czacie.
 - [ ] Umieranie: atak Fizyczny do 0 Zdrowia → Nieprzytomność, Krwawienie i wpis „krwawi i umiera”. Krwawienie
       nie znika po 3 turach. Po zdjęciu Krwawienia (albo uleczeniu powyżej 0) pojawia się karta rany z częścią ciała
-      z ataku. MG zmienia wiersz strzałkami; wiersz 6 nakłada „Martwy”.
+      z ataku. MG zmienia wiersz strzałkami.
+- [ ] Śmierć oznacza MG: przy −6 Zdrowia i niżej karta rany pokazuje Śmierć, a postać nie dostaje stanu „Martwy”. MG
+      klika „Oznacz jako martwą” i dopiero wtedy żeton ma czaszkę, a przy towarzyszu przychodzi wiadomość o Osowiałym.
+      Przycisk zmienia się w „Zdejmij oznaczenie śmierci”. Gracz go nie widzi.
+- [ ] Postać z −10 Zdrowia uleczona o 5 ma −5 i dalej krwawi. Uleczona powyżej 0 przestaje krwawić, a karta rany bierze
+      najniższe Zdrowie (−10), więc pokazuje Śmierć. MG może zmienić wiersz strzałkami.
 - [ ] Same Obuchowe do 0 Zdrowia: tylko Nieprzytomność, bez krwawienia.
 - [ ] Obrona przed testem (nowe): zaznaczcie cel i rzućcie Alchemią. Cel wybiera Obronę, Unik, Parowanie albo „Bez
       obrony”, a karta pokazuje, czym się bronił i kto wygrał. Unik i Parowanie zabierają Reakcję, Zaskoczony nie może
@@ -1389,9 +1396,10 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Zadaj Psu obrażenia z karty ataku: wiadomość ma przycisk „Zadaj 1 obrażenie Ogłuszające (więź): [postać]”.
       Kliknięcie zadaje postaci 1 Ogłuszające i przycisk dostaje znaczek ✓. Tak samo w drugą stronę. Gracz, który nie
       jest MG, też może kliknąć przycisk swojej postaci.
-- [ ] Oznacz Psa jako martwego (HUD żetonu albo tabela ran): czat pokazuje właścicielowi przycisk „Dodaj cechę
+- [ ] Oznacz Psa jako martwego (HUD żetonu albo przycisk „Oznacz jako martwą” na karcie rany): czat pokazuje właścicielowi przycisk „Dodaj cechę
       Osowiały”. Kliknięcie dodaje cechę (Intuicja niższa o 1 poziom), a przycisk zmienia się w napis.
-- [ ] Zdejmij Psu stan „martwy” i nałóż go znowu (albo przełącz wiersz karty rany): nie ma drugiej wiadomości o śmierci.
+- [ ] Pies ma 0 Zdrowia albo mniej: zdejmij mu stan „martwy” i nałóż go znowu (HUD żetonu albo przycisk na karcie rany).
+      Nie ma drugiej wiadomości o śmierci.
       Po uleczeniu Psa powyżej 0 Zdrowia kolejna śmierć znowu ją pokazuje. Śmierć właściciela nie daje wiadomości
       towarzyszowi, a druga śmierć towarzysza nie dodaje drugiej cechy.
 - [ ] Szybkie podwójne kliknięcie przycisku więzi zadaje obrażenie tylko raz.
@@ -1681,6 +1689,16 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i t
 - [ ] **Karta bestii:** Atak Okazyjny (R przy Ataku), Przygotowanie i Zasłona.
 - [ ] **Kreator, krok „Atuty”:** „Ukryj niedostępne” chowa cechy i zdolności, których wymagań postać nie spełnia.
 - [ ] **Okno walki:** „Zakończ spotkanie” mieści się w jednej linijce.
+
+### Obszary Emanacji, wymagania i Kapłan (do sprawdzenia przy stole)
+
+- [ ] **Obszar Emanacji rośnie sam za Przesycenia.** Fala Mocy z 2 Przesyceniami: „Połóż obszar” daje pas długi na
+      8 metrów zamiast 4. To samo przy 20 Emanacjach z przyciskiem „Połóż obszar”, np. Ryk Narwii, Krąg Płomieni, Wulkan.
+      **Emanacje dodane do karty wcześniej usuńcie i przeciągnijcie jeszcze raz z kompendium,** bo stare nie rosną.
+- [ ] Atut Wyrwanie u postaci ze Szpiegiem albo Szpetnym, ale bez Szponu: jest ikona niespełnionych wymagań.
+- [ ] **Pytanie do Was: czy ponawiane Przekleństwa Kapłana nie są za mocne?** Na początku każdej tury Kapłana „Nałóż”
+      dokłada celowi poziom Zmrożenia (Mroźny Płomieniu) albo Osłabienia (Poskromicielu Silnych), najwyżej do 3.
+      Napiszcie, czy tak gracie, czy ponowienie ma tylko nakładać stan od nowa, gdy cel się go pozbył.
 
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 

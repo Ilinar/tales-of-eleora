@@ -21,7 +21,7 @@ export const kluczWiezi = (uuid, smierc) => `${uuid}:${smierc ? "smierc" : "wiez
 
 /**
  * Czy śmierć ogłoszona na aktorze (flaga) może zostać zapomniana: aktor żyje i ma Zdrowie powyżej 0. Samo zdjęcie
- * stanu „martwy” (przełączanie wiersza karty rany) nie wystarcza, żeby nie ogłaszać tej samej śmierci drugi raz.
+ * stanu „martwy” (przycisk na karcie rany, HUD) nie wystarcza, żeby nie ogłaszać tej samej śmierci drugi raz.
  * @param {{ogloszona: boolean, martwy: boolean, zdrowie: number}} o
  */
 export const odnowicSmierc = ({ ogloszona, martwy, zdrowie }) => !!ogloszona && !martwy && (Number(zdrowie) || 0) > 0;
