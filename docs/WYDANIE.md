@@ -1,43 +1,52 @@
 **Przed aktualizacją zrób kopię świata.**
 
-Poprawki wyglądu z wersji 0.13.0:
-- **Mniej czerwieni.** Części Foundry (pasek boczny, ustawienia, okno kompendium, podręcznik, tabele losowania) mają
-  jasne, kremowe przyciski z burgundowym napisem, a ikony zakładek paska są kremowe. Burgundowa jest tylko otwarta
-  zakładka. Czerwone przyciski zostały na kartach, w oknach systemu, w czacie i w trackerze walki.
-- **Czytelna lista kompendiów.** Nie ma już obrazków Foundry: każde kompendium to wiersz z ikoną i nazwą, a pod nią
-  nazwa pakietu. Okno kompendium ma u góry samą nazwę na pergaminie.
-- **Czytelne foldery** w pasku bocznym i w oknie kompendium: ciemniejszy pergamin i burgundowy napis. Folder z kolorem
-  nadanym przez MG zostaje w tym kolorze z jasnym napisem.
+W tej wersji system sam pilnuje dużo więcej: kto co zrobił w turze, gdzie stoją żetony i kto stoi w obszarze. Podpowiada
+w oknie testu, na karcie i w czacie, ale niczego nie blokuje.
 
-Wersja 0.13.0 dała jeden wygląd całemu systemowi: pergamin, burgundowe tytuły i ramki z karty postaci mają wszystkie
-okna systemu, wiadomości w czacie, podręcznik i pasek boczny, tak samo w jasnym i w ciemnym motywie Foundry.
+**Zmiany, które od razu zauważycie:**
+- **Śmierć oznacza MG.** Przy −6 Zdrowia i niżej karta rany pokazuje Śmierć, ale postać staje się martwa dopiero wtedy, gdy MG
+  kliknie na tej karcie „Oznacz jako martwą”. Zdrowie liczy się dalej także poniżej −6, a leczenie podnosi je od tej liczby.
+  Gdy tabela ran jest wyłączona w ustawieniach, postać ginie od razu, tak jak dotąd.
+- **Obszar Emanacji rośnie za Przesycenia.** „Połóż obszar” sam liczy większy rozmiar, np. przy Fali Mocy i Ryku Narwii.
+- **Osaczenie** pojawia się na żetonie i na karcie samo, gdy trwa walka, i samo znika. System rozpoznaje przeciwników po
+  nastawieniu żetonu, dlatego przy pierwszym uruchomieniu świata zmieni wrogie żetony postaci graczy i ich towarzyszy
+  na przyjazne i pokaże MG ich listę. Nastawienie BN-ów sprawdźcie sami w konfiguracji żetonu.
+- **Kość Heroizmu** odwraca też nieudaną Inkantację Wiary, Dziką Magię i Arkana: przywraca Litanię i Koncentrację albo Moc.
+- **Karta bestii** ma Atak Okazyjny (przycisk R przy Ataku), Przygotowanie i Zasłonę.
+- **Kreator:** w kroku „Atuty” można ukryć te, których wymagań postać nie spełnia.
 
-Sprawdźcie, czy wszystkie napisy da się wygodnie przeczytać, przy jasnym i przy ciemnym motywie. Co jest, co sprawdzić
-i jak zgłaszać błędy: [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
+**W walce i przy magii:**
+- **Obszary na mapie:** gdy żeton wchodzi do obszaru, wychodzi z niego albo zaczyna w nim turę, czat pokazuje kartę
+  z przyciskami. Dotyczy to m.in. Pyłów, Oliw, Min, Żaru, Wulkanu i Iluzji.
+- **Atak Okazyjny:** czat podpowiada go, gdy mag inkantuje obok uzbrojonego wroga albo gdy przeciwnik rusza się w zasięgu
+  broni postaci, która ma na to zdolność.
+- **Zdolności, atuty i broń** same zaznaczają się w oknie testu, gdy ich warunek jest spełniony, np. po Szarży, przy flance
+  albo na Unieruchomionego. Zaznaczenie zawsze można zdjąć.
+- **Efekty** podnoszą atrybuty na karcie, leczą, zdejmują stany i chronią przed nimi. Unieruchomienie zapamiętuje swoją Siłę.
+- **Formuły Arkanów:** okno ostrzega przed słowem, które łamie zasadę formuły, np. przed powtórzoną Intencją.
+- **Rozwój:** karta ostrzega, gdy umiejętność przekracza limit, a Trening pokazuje, ile PD brakuje.
 
-Zmiany z wersji 0.12.0 (cała magia, czas wolny, podróż, test ciągły, Oddanie inicjatywy) są opisane w jej
-wydaniu na GitHubie.
+**Co sprawdzić najpierw:** przycisk „Oznacz jako martwą” i większe obszary Emanacji, bo tych dwóch rzeczy nikt jeszcze nie
+sprawdził w Foundry. Potem Osaczenie i zaznaczenia w oknie testu: czy nie pojawiają się wtedy, gdy nie powinny.
+
+**Pytanie do Was:** na początku każdej tury Kapłana jego Przekleństwo może dołożyć celowi kolejny poziom Zmrożenia albo Osłabienia,
+najwyżej do 3. Czy tak gracie, czy to za mocne?
+
+Pełny opis, lista do odhaczania i sposób zgłaszania błędów:
+[docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).
 
 ## Aktualizacja
 1. Ekran startowy Foundry → **Systemy gry** → przy Tales of Eleora kliknij **Aktualizuj**.
 2. Na zakładce z modułami zaktualizuj też **Tales of Eleora: Podręcznik**. Jeśli go jeszcze nie masz (wersja 0.3.1
    i starsze), zainstaluj go i włącz w świecie (kroki 4 i 5 niżej).
-
-Jeśli aktualizujesz z wersji 0.11.1 albo starszej:
-- **Postacie:** przeciągnij archetyp, typ i plemię z kompendium na kartę jeszcze raz i potwierdź zastąpienie, bo
-  dopiero wtedy dostaną nowe zdolności. Po zamianie plemienia sprawdź ekwipunek i umiejętności.
-- **Wpisy z kompendium na kartach i scenach** zostają w starej wersji. Te wpisy usuń i przeciągnij jeszcze raz
-  z kompendium:
-  - atuty: wszystkie magiczne oraz Łzy Svara, Rzemiosła, Pięściarz, Przyszpilenie, Owinięcie, Pieśniarz, Stado Nastrok
-    i Tatuaż Skorpiona;
-  - preparaty: Głupik, Bazyleum, Kryształowy Sen, Petarda Uklejcowa i Trucizna z Jadu Bazyliszka;
-  - zaklęcia i modlitwy: Podstawowa Inwokacja, Chwyt, Na Dłoń, Bieżący Wśród Błękitu i Płynący Powoli;
-  - przedmioty: Trofeum z Jelenia, wszystkie wierzchowce i pojazdy;
-  - bestia Gryf. Gdy jest już czyimś towarzyszem, zostaw ją, bo usunięcie zrywa więź.
+3. **Odśwież postacie.** To, co już leży na kartach i scenach, zostaje w starej wersji i nie ma nowych podpowiedzi:
+   - archetyp, typ i plemię przeciągnij z kompendium na kartę jeszcze raz i potwierdź zastąpienie. Po zamianie plemienia
+     sprawdź ekwipunek i umiejętności;
+   - atuty, broń, preparaty, zaklęcia, słowa, Emanacje i modlitwy usuń i przeciągnij jeszcze raz z kompendium. Tak samo
+     Trofeum z Dzika, z Rysia i z Jelenia, Kaczątko, okrzyk Tam!, wierzchowce i pojazdy;
+   - bestie na scenach usuń i przeciągnij jeszcze raz. Bestii, która jest czyimś towarzyszem, nie usuwaj, bo zerwiesz więź.
 
 Jeśli aktualizujesz z wersji 0.10.1 albo starszej:
-- **Atuty, broń i bestie** na kartach i scenach usuń i przeciągnij jeszcze raz z kompendium, wszystkie, nie tylko
-  te z listy wyżej. Tarcze poprawiają się same.
 - **Atut z okrzykiem** (np. Pomoc): usuń atut i dodaj go jeszcze raz, żeby postać dostała okrzyk.
 
 Jeśli aktualizujesz z wersji 0.7.0 albo starszej: postać, która ma już plemię, nie dostanie sama cech i przedmiotów. Żeby je dodać, usuń plemię z karty i wybierz je jeszcze raz.

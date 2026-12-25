@@ -1,6 +1,7 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 24 grudnia 2026 · wersja 0.12.0: cała magia ze strony zasad, czas wolny (Okna), podróż, test ciągły,
+Ostatnia aktualizacja: 25 grudnia 2026 · wersja 0.14.0: śmierć oznacza MG, obszary Emanacji rosną za Przesycenia,
+Osaczenie samo na żetonie, karty przy obszarach, system pamięta akcje i czary w walce; w 0.13.0 jeden wygląd całego systemu; w 0.12.0 cała magia ze strony zasad, czas wolny (Okna), podróż, test ciągły,
 oddanie inicjatywy, kolejne zdolności typów; w 0.11.1 poprawki cofania prawym klikiem; w 0.11.0 zdolności typów, mapa i obszary, Bestiariusz, Zwierzęcy Towarzysze,
 Arkana i Wiara, cofanie prawym klikiem, poprawki zasad według podręcznika; w 0.10.1 okrzyk trwa do początku następnej tury krzyczącego, wybór, czyja tura liczy czas efektu;
 w 0.10.0 efekt nakładany na cel rośnie z wynikiem, Kość Heroizmu w menu rzutu;
@@ -1733,5 +1734,5 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i t
 
 ## Plan
 
-- **Teraz:** testy wersji 0.12.0 na prawdziwej sesji i potwierdzenie zasad z autorem.
+- **Teraz:** testy wersji 0.14.0 na prawdziwej sesji i potwierdzenie zasad z autorem.
 - **Potem:** zioła, gdy autor je opisze, i poprawki po sesjach.
