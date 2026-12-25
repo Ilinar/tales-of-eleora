@@ -1649,9 +1649,9 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i t
       8 metrów zamiast 4. To samo przy 20 Emanacjach z przyciskiem „Połóż obszar”, np. Ryk Narwii, Krąg Płomieni, Wulkan.
       **Emanacje dodane do karty wcześniej usuńcie i przeciągnijcie jeszcze raz z kompendium,** bo stare nie rosną.
 - [ ] Atut Wyrwanie u postaci ze Szpiegiem albo Szpetnym, ale bez Szponu: jest ikona niespełnionych wymagań.
-- [ ] **Pytanie do Was: czy ponawiane Przekleństwa Kapłana nie są za mocne?** Na początku każdej tury Kapłana „Nałóż”
-      dokłada celowi poziom Zmrożenia (Mroźny Płomieniu) albo Osłabienia (Poskromicielu Silnych), najwyżej do 3.
-      Napiszcie, czy tak gracie, czy ponowienie ma tylko nakładać stan od nowa, gdy cel się go pozbył.
+- [ ] **Kapłan na Przekleństwach:** na początku jego tury czat pokazuje kartę „Wezwania trwają”. Zaznaczcie postacie, które
+      stoją w obszarze Inwokacji, i kliknijcie „Nałóż”: Zmrożenie (Mroźny Płomieniu) albo Osłabienie (Poskromicielu Silnych)
+      rośnie o 1 poziom, najwyżej do 3. Napiszcie, czy to nie za mocne.
 
 ### Atak Okazyjny za Przeładowanie i krytyczną porażkę (nowe po wersji 0.14.0, do sprawdzenia przy stole)
 

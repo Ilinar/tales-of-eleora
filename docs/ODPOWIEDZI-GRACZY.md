@@ -2,7 +2,8 @@
 
 Gracze, którzy znają sposób prowadzenia sesji przez autora, odpowiedzieli na pytania 1–36 z listy dla autora.
 Traktujemy te odpowiedzi jak ustalone zasady. Tu jest pełny zapis: przy następnym przeglądzie podręcznika ten plik
-mówi, skąd się wzięła dana zasada w systemie.
+mówi, skąd się wzięła dana zasada w systemie. Pytania zadane w opisach wydań są spoza tej listy i mają osobną część
+„Pytania z wydań”.
 
 **Numery.** Gracze odpowiadali na wersję listy zapisaną w `docs/LISTA-DLA-AUTORA-GRACZE.md`. Każdy wpis ma trzy
 oznaczenia: numer graczy, numer w `docs/LISTA-DLA-AUTORA.md` (od 10 o 1 większy) i stały kod ze spisu
@@ -241,6 +242,17 @@ otwarte. „System już tak działa” znaczy, że kod się nie zmienił, a w ko
 - Gracze: do wszystkich testów w czasie tury Zaskoczenia. Ilinar: także do Obrony.
 - System: zmiana. Premia +2 kości jest też w oknie obrony.
 - Robocza lista: Atuty 36.
+
+## Pytania z wydań
+
+### Wydanie 0.14.0 · Ponawiane Przekleństwa Kapłana
+- Pytanie: czy na początku każdej tury Kapłana jego Przekleństwo dokłada celowi kolejny poziom Zmrożenia albo Osłabienia,
+  najwyżej do 3, i czy to nie za mocne?
+- Gracze: tak grają. Wezwania Kapłana w podstawowej formie działają ponownie na początku jego tury, w obszarze Inwokacji.
+  Czy to za mocne, nie wiedzą: od tej zmiany nikt nie grał Kapłanem, a na pewno nie na Przekleństwach.
+- System: już tak działa. Karta „Wezwania trwają” i opis Kapłana mówią teraz, że chodzi o postacie w obszarze Inwokacji.
+- Otwarte: siła Przekleństw do sprawdzenia przy stole.
+- Robocza lista: Magia 257.
 
 ## Zostaje dla autora
 - 30 Szczęściarz: czy niewydana kość przepada na początku następnej sesji.

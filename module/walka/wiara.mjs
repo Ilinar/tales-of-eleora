@@ -333,9 +333,10 @@ const PO_UDANEJ = { modlitwa: poModlitwie, doksologia: poDoksologii, wywolanie: 
 
 /**
  * Początek tury postaci (walka/walka.mjs): Kapłan z trwającą Litanią dostaje kartę „Wezwania trwają” z „Nałóż” przy
- * każdym wypowiedzianym Wezwaniu, w podstawowej formie (bez Wzmocnień). Ten sam efekt nałożony ponownie zastępuje
- * poprzedni, więc się nie sumuje. Celów nie ma (kartę tworzy MG na początku tury): gracz zaznacza żetony i klika
- * „Nałóż na zaznaczone”.
+ * każdym wypowiedzianym Wezwaniu, w podstawowej formie (bez Wzmocnień). Premie i kary z ponowionego efektu zastępują
+ * poprzednie, więc się nie sumują, ale poziom Zmrożenia i Osłabienia rośnie o 1, najwyżej do 3 (odpowiedzi graczy,
+ * pytanie 257 w docs/PYTANIA-DO-AUTORA.md). Celów nie ma (kartę tworzy MG na początku tury): gracz zaznacza postacie
+ * w obszarze Inwokacji i klika „Nałóż na zaznaczone”.
  */
 export async function poczatekTuryWiary(aktor) {
   const ink = aktor.system.magia?.inkantacja;

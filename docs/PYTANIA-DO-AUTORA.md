@@ -1145,10 +1145,9 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
 
 ## Magia: Wezwania Kapłana
 
-257. **Ponawiane Przekleństwa Kapłana** („ich efekt (w podstawowej formie – bez wzmocnień) jest ponawiany na początku
-     każdej twojej tury”): Mroźny Płomieniu nakłada poziom Zmrożenia, a Poskromicielu Silnych znacznik Osłabienia. Czy
-     ponowienie co turę dokłada celowi kolejny poziom, czy tylko nakłada stan od nowa, gdy cel się go pozbył? Przyjęte:
-     dokłada, najwyżej do 3.
+257. **Ponawiane Przekleństwa Kapłana**: Rozstrzygnięte (odpowiedzi graczy, pytanie z wydania 0.14.0): Wezwania w podstawowej
+     formie działają ponownie na początku każdej tury Kapłana na postacie w obszarze Inwokacji, a ponowione Przekleństwo
+     dokłada kolejny poziom Zmrożenia albo Osłabienia, najwyżej do 3.
 
 ## Atak Okazyjny za Przeładowanie i krytyczną porażkę
 

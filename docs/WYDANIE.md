@@ -28,8 +28,6 @@ w oknie testu, na karcie i w czacie, ale niczego nie blokuje.
 
 **Co sprawdzić najpierw:** Osaczenie i zaznaczenia w oknie testu: czy nie pojawiają się wtedy, gdy nie powinny.
 
-**Pytanie do Was:** na początku każdej tury Kapłana jego Przekleństwo może dołożyć celowi kolejny poziom Zmrożenia albo Osłabienia,
-najwyżej do 3. Czy tak gracie, czy to za mocne?
 
 Pełny opis, lista do odhaczania i sposób zgłaszania błędów:
 [docs/POSTEPY.md](https://github.com/Ilinar/tales-of-eleora/blob/main/docs/POSTEPY.md).

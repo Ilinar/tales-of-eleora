@@ -69,7 +69,7 @@ Możesz uczyć się Wezwań i Litanii – twój poziom Charyzmy określa, jaki p
 > **Święta Magia**
 > Gdy inkantujesz Wezwania, ich efekt (w podstawowej formie – bez wzmocnień) jest ponawiany na początku każdej twojej tury aż do zamknięcia zaklęcia. Kapłan nie może skończyć Inkantacji inaczej niż za pomocą Doksologii.
 
-*W Foundry: postać dostaje Podstawową Inwokację z kompendium, gdy osiągnie pierwszy poziom Kapłana. Gdy trwa Litania, na początku każdej twojej tury czat pokazuje kartę z przyciskiem „Nałóż” przy każdym wypowiedzianym Wezwaniu, bez Wzmocnień: zaznacz cele i nałóż Wezwania jeszcze raz. Okno Doksologii ostrzega, gdy Wezwania nie padły w kolejności Litanii.*
+*W Foundry: postać dostaje Podstawową Inwokację z kompendium, gdy osiągnie pierwszy poziom Kapłana. Gdy trwa Litania, na początku każdej twojej tury czat pokazuje kartę z przyciskiem „Nałóż” przy każdym wypowiedzianym Wezwaniu, bez Wzmocnień: zaznacz postacie, które stoją teraz w obszarze Inwokacji, i nałóż Wezwania jeszcze raz. Zmrożenie i Osłabienie rosną wtedy o 1 poziom, najwyżej do 3. Okno Doksologii ostrzega, gdy Wezwania nie padły w kolejności Litanii.*
 
 ## Poziom 1 – Ofiarowanie
 

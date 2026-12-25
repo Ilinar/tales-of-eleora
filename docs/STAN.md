@@ -8,7 +8,7 @@ Przed większą pracą dopisz tu wiersz, a po jej skończeniu usuń go. Inni zob
 
 | Kto | Co robi | Których plików to dotyczy |
 |---|---|---|
-| | | |
+| Ilinar (Claude) | okrzyki na karcie bestii, obszary Arkanów i Dzikiej Magii na mapie, wydanie 0.15.0; postęp w `.superpowers/sdd/wydanie-0-15/progress.md` | `module/`, `content/arkana/`, `content/dzika-magia/`, `lang/pl.json`, `docs/` |
 
 ## Co jest gotowe
 

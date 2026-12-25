@@ -1074,7 +1074,7 @@
       "kartaWezwania": "{nazwa} inkantuje Wezwanie „{wezwanie}”.",
       "kartaDoksologii": "{nazwa} zamyka Litanię Doksologią „{litania}”.",
       "kartaWywolania": "{nazwa} zamyka Litanię Wywołaniem i ponawia Wezwania bez Wzmocnień: {wezwania}.",
-      "kartaTrwaja": "{nazwa}: Wezwania Litanii trwają i działają ponownie w tej turze: {wezwania}.",
+      "kartaTrwaja": "{nazwa}: Wezwania Litanii trwają i działają ponownie w tej turze: {wezwania}. Zaznacz postacie w obszarze Inwokacji i nałóż Wezwania jeszcze raz.",
       "wzmocnienia": "Wzmocnienia: {ile}.",
       "bezEfektu": "Ten wpis nie ma efektów do nałożenia. Opis podaje, co się dzieje.",
       "grupa": {
