@@ -1,4 +1,4 @@
-// Praca w Oknie: Praca Zarobkowa, Walki, Kradzież, Alchemia i zdolności plemion do Okna (partia 6.5).
+// Praca w Oknie: Praca Zarobkowa, Walki, Kradzież, Alchemia i zdolności plemion do Okna.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

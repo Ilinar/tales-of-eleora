@@ -248,7 +248,7 @@ export function preparatyObroncy(preparaty = [], { trafienie = false, tylkoZalez
 /** Czy któryś preparat chroni przed obrażeniami z Podpalenia (Salamandra). */
 export const bezObrazenPodpalenia = (preparaty = []) => preparaty.some(p => PREPARATY_ATUTOW[p.skrypt]?.bezPodpalenia);
 
-/* ---------- Premie dla sojuszników i kary dla przeciwnika (etap 2.3–2.5) ---------- */
+/* ---------- Premie dla sojuszników i kary dla przeciwnika ---------- */
 
 /**
  * Nowy koniec efektu nakładanego zdolności o nazwie `nazwa` ze skryptu postaci (pole `koniec` w SKRYPTY_ATUTOW),

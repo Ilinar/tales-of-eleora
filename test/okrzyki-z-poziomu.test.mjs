@@ -1,4 +1,4 @@
-// Okrzyki dodawane z poziomem: Do Obrony!, Do Ataku!, Trafna Obelga (partia 4.10n w docs/PODRECZNIK-STAN.md).
+// Okrzyki dodawane z poziomem: Do Obrony!, Do Ataku!, Trafna Obelga.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

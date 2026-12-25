@@ -1,4 +1,4 @@
-// Oddanie inicjatywy w trackerze walki (partia 6.7 w docs/PODRECZNIK-STAN.md): kolejność, wybór celu i przebieg tur.
+// Oddanie inicjatywy w trackerze walki: kolejność, wybór celu i przebieg tur.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

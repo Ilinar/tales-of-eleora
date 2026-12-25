@@ -17,7 +17,7 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
   - Test Ciągły: sukcesy z kolejnych prób sumują się.
 - **Wspieranie** (zweryfikowane): najpierw testują wspierający; każdy sukces daje testującemu +1 kość. Krytyczna
   porażka któregoś wspierającego oznacza porażkę całego testu. Zwykle pomaga najwyżej jedna osoba (MG może pozwolić
-  na więcej). W Foundry pomocnik rzuca po teście głównym (decyzja użytkownika), rachunek ten sam.
+  na więcej). W Foundry pomocnik rzuca po teście głównym (decyzja Ilinara), rachunek ten sam.
 - **Test Sporny** (zweryfikowane): inicjatorowi wystarczy tyle samo sukcesów co przeciwnikowi.
 - **Kości Heroizmu**: można mieć maksymalnie tyle, ile wynosi Wola. Każda daje darmowe sukcesy równe Woli.
   Łzy Svara to Kości Heroizmu poza tym limitem; wariant Łzy zużywa tę kość (odpowiedzi graczy, gracze 12). Łza
@@ -52,7 +52,7 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 ## Statystyki wyprowadzone
 - Zdrowie = 9 + Krzepa² (zweryfikowane: Krzepa 2 daje 13, Krzepa 3 daje 18).
 - Obrona = Zręczność + Intuicja + premia z Pancerza. Atak chybia, jeśli atakujący nie ma więcej sukcesów niż kości Obrony.
-  **Decyzja użytkownika (16.12.2026, do potwierdzenia z autorem):** remis wygrywa atakujący, jak w teście spornym
+  **Decyzja Ilinara (do potwierdzenia z autorem):** remis wygrywa atakujący, jak w teście spornym
   (w obu trybach Obrony), ale 0 : 0 to chybienie. Pula Obrony przytomnej postaci to zawsze co najmniej 2 kości,
   niezależnie od modyfikatorów i stanów; nieprzytomny się nie broni (atak trafia automatycznie).
 - Koncentracja = Wola (zweryfikowane).
@@ -151,7 +151,7 @@ Rozstrzyga zawsze aktualny tekst na stronie. Ten plik służy tylko jako ściąg
 Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprzytomność, Przerażenie, Uraza.
 
 ## Alchemia i Zwierzęcy Towarzysze (ustalenia)
-- Obszary preparatów (podręcznik, Receptury alchemiczne, ustalił użytkownik): Oliwa 3 × 3 pola, Pył 5 × 5, Petarda
+- Obszary preparatów (podręcznik, Receptury alchemiczne, ustalił Ilinar): Oliwa 3 × 3 pola, Pył 5 × 5, Petarda
   5 × 5 w trzech strefach: pole wybuchu, pola o 1 kratkę dalej, pola o 2 kratki dalej. Zapis receptury
   „1 – 5, 2 – 4, 3 – 3” to obrażenia w strefach 1, 2 i 3. Rozlanie, Pożar i Potężny Wybuch: +1 m w każdą stronę
   (odpowiedzi graczy, gracze 14). Akademia Wojenna w Żagwi: punkt obrażeń dostaje każdy w obszarze (gracze 32).
@@ -172,7 +172,7 @@ Bez opisu w tym wyciągu: Wyczerpanie (działa jak Zmęczenie), Paraliż, Nieprz
 - **Podróż**: 1 Zmęczenie za każde rozpoczęte 4 godziny. Wierzchowiec: pierwsze 4 godziny bez Zmęczenia. Pojazd: pierwsze 8 godzin.
 
 ## Magia (formy)
-> **Przebudowa w toku (informacja od użytkownika, 2026-12-17):** autor zmienia magię. Zasady mają w większości
+> **Autor zapowiedział przebudowę magii.** Zasady mają w większości
 > zostać, ale Wzmocnienie ma podnosić Trudność o 2, liczby w zaklęciach się zmienią, a Koncentracja ma wpływać
 > na Moc tylko wtedy, gdy jest ujemna. Liczby poniżej pochodzą ze strony sprzed przebudowy.
 

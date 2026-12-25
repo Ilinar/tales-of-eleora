@@ -1,5 +1,5 @@
 /**
- * Zdarzenia magii w walce (docs/LICZENIE-STAN.md, partia 1.1). Czyste reguły są w rules/zdarzenia-magii.mjs, tu zapis
+ * Zdarzenia magii w walce. Czyste reguły są w rules/zdarzenia-magii.mjs, tu zapis
  * w pamięci walki i karty w czacie:
  * - po każdej Inkantacji (walka/magia.mjs, arkana.mjs, wiara.mjs, emocje.mjs → zapiszInkantacje): zdarzenia
  *   „inkantacja…”, zapamiętane wartości (ostatnie słowo, Wezwanie, cele Intencji…) i karta Ataku Okazyjnego, gdy obok

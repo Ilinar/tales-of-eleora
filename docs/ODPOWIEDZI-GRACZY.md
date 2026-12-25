@@ -47,7 +47,7 @@ otwarte. „System już tak działa” znaczy, że kod się nie zmienił, a w ko
 ### Gracze 5 · lista 5 · ZO-6 (a) · Tabela okaleczeń: skrajne wiersze
 - Pytanie: który wiersz przy dokładnie 0 Zdrowia, a który poniżej −6?
 - Gracze: kto jest na zero, ten jest na zero i nic się nie dzieje; kto ma −6, umiera.
-- Doprecyzowanie użytkownika: przy 0 postać dalej traci przytomność i krwawi, tylko nie dostaje rany z tabeli.
+- Doprecyzowanie Ilinara: przy 0 postać dalej traci przytomność i krwawi, tylko nie dostaje rany z tabeli.
 - System: zmiana. Wiersz to liczba punktów poniżej zera: 0 to brak rany, −1 wiersz 1, −6 i niżej wiersz 6 (Śmierć).
 - Robocza lista: Zasady 4.
 
@@ -65,7 +65,7 @@ otwarte. „System już tak działa” znaczy, że kod się nie zmienił, a w ko
 
 ### Gracze 8 · lista 8 · ZO-12 (b) · Obrażenia z kilku Krwawień
 - Pytanie: czy każde Krwawienie zadaje osobny punkt na turę?
-- Gracze (z poprawką użytkownika): każde Krwawienie liczy się osobno, z własnym czasem; tamuje się je razem.
+- Gracze (z poprawką Ilinara): każde Krwawienie liczy się osobno, z własnym czasem; tamuje się je razem.
 - System: już tak działa (osobne wpisy, razem najwyżej 3 obrażenia na turę).
 - Robocza lista: Zasady 8.
 
@@ -120,17 +120,17 @@ otwarte. „System już tak działa” znaczy, że kod się nie zmienił, a w ko
 - Robocza lista: Atuty 108, 109.
 
 ### Rozmiary obszarów (lista graczy 84, 85 · lista 85, 86 · P3-4)
-- Ustalił użytkownik z podręcznika (Receptury alchemiczne): Oliwa ma 3 × 3 pola, Pył 5 × 5. Petarda ma trzy strefy:
+- Ustalił Ilinar z podręcznika (Receptury alchemiczne): Oliwa ma 3 × 3 pola, Pył 5 × 5. Petarda ma trzy strefy:
   pierwsza to pole wybuchu, druga pola o 1 kratkę dalej, trzecia o 2 kratki dalej, razem 5 × 5. Zapis receptury
   „1 – 5, 2 – 4, 3 – 3” daje obrażenia w strefach 1, 2 i 3.
 - System: zmiana. Pył z 3 × 3 na 5 × 5, Petarda i Mina z 7 × 7 na 5 × 5 (strefa 1 to samo pole wybuchu).
-- Robocza lista: Atuty 33 (część o obszarach), `docs/ATUTY-PROJEKT-POZIOM-3.md` część B.
+- Robocza lista: Atuty 33 (część o obszarach).
 
 ### Gracze 15 · lista 16 · P3-3 · Czy ból z więzi wraca
 - Gracze: nie wraca, obrażenia są jednostronne; brzmienie na stronie trzeba zmienić i doprecyzować.
 - System: już tak działa.
 - Otwarte: zdanie o więzi do błędów strony.
-- Robocza lista: Atuty 33, `docs/ATUTY-PROJEKT-POZIOM-3.md` pytanie 3.
+- Robocza lista: Atuty 33 (Zwierzęcy Towarzysze).
 
 ### Gracze 16 · lista 17 · ZT-2 · Śmierć drugiej strony więzi
 - Gracze: obrażenia Ogłuszające (Obuchowe), nieuniknione.
@@ -140,12 +140,12 @@ otwarte. „System już tak działa” znaczy, że kod się nie zmienił, a w ko
 ### Gracze 17 · lista 18 · P3-1 · Własne akcje towarzysza
 - Gracze: tylko na Komendy.
 - System: już tak działa.
-- Robocza lista: `docs/ATUTY-PROJEKT-POZIOM-3.md` pytanie 1.
+- Robocza lista: Atuty 33 (Zwierzęcy Towarzysze).
 
 ### Gracze 18 · lista 19 · P3-2 · Komenda Atakuj przy kilku towarzyszach
 - Gracze: atakuje jeden z nich.
 - System: śledzi, nie blokuje: gracz atakuje jednym towarzyszem.
-- Robocza lista: `docs/ATUTY-PROJEKT-POZIOM-3.md` pytanie 2.
+- Robocza lista: Atuty 33 (Zwierzęcy Towarzysze).
 
 ### Gracze 19 · lista 20 · ZT-1 · Wierzchowiec Asana
 - Gracze: statystyk nie ma podanych.
@@ -233,12 +233,12 @@ otwarte. „System już tak działa” znaczy, że kod się nie zmienił, a w ko
 ### Gracze 35 · lista 36 · AT-64 · Łza Szczęścia
 - Gracze: tak (sukces liczy się jak wyrzucony). Zamiast dodatkowych sukcesów równych Woli dostajesz sukcesy równe
   Woli + 1.
-- Doprecyzowanie użytkownika: Łzę Szczęścia wydaje się przed testem zamiast zwykłej Kości Heroizmu.
+- Doprecyzowanie Ilinara: Łzę Szczęścia wydaje się przed testem zamiast zwykłej Kości Heroizmu.
 - System: zmiana. Pozycja w oknie testu wydaje Łzę i daje Wola + 1 sukcesów.
 - Robocza lista: Atuty 29.
 
 ### Gracze 36 · lista 37 · AT-83 · Stado Nastrok
-- Gracze: do wszystkich testów w czasie tury Zaskoczenia. Użytkownik: także do Obrony.
+- Gracze: do wszystkich testów w czasie tury Zaskoczenia. Ilinar: także do Obrony.
 - System: zmiana. Premia +2 kości jest też w oknie obrony.
 - Robocza lista: Atuty 36.
 

@@ -1,5 +1,5 @@
 /**
- * Położenie żetonów po ruchu (docs/LICZENIE-STAN.md, partia 2.1): karty w czacie, które zależą od drogi żetonu.
+ * Położenie żetonów po ruchu: karty w czacie, które zależą od drogi żetonu.
  * Woła je hook moveToken z walka/zdarzenia-akcji.mjs (tylko aktywny MG, w trwającej walce sceny żetonu). Liczy z
  * dokumentów sceny ruchu, nie z planszy MG. Na heksach nic nie robi (jak Wojskowe Przygotowanie).
  * - Postawa Czapli i Zasiek: ruch żetonu zapisuje w pamięci walki zdarzenie `ruchZetonu` (warunki `poPrzygotowaniuBezRuchu`

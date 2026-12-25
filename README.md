@@ -4,7 +4,8 @@ System dla [Foundry Virtual Tabletop](https://foundryvtt.com) do autorskiej gry 
 **Tales of Eleora** ([talesofeleora.com](https://talesofeleora.com)). Liczy za graczy pule kości, sukcesy i Przebicie,
 Obronę, pancerz, dwa rodzaje obrażeń, stany i akcje w turze. Do działania wystarczy samo Foundry, bez dodatkowych modułów.
 
-**Status: wersja grywalna do pierwszych testów (0.1.0, przed testami w Foundry).** Plan prac jest w [docs/PLAN.md](docs/PLAN.md), a wyciąg zasad w [docs/ZASADY-NOTATKI.md](docs/ZASADY-NOTATKI.md).
+System jest gotowy do gry i zawiera całą treść ze strony zasad poza ziołami, których strona jeszcze nie opisuje.
+Najnowsza wersja: [wydania](https://github.com/Ilinar/tales-of-eleora/releases/latest).
 
 ## Instalacja
 W Foundry v14: **Systemy gry** → **Zainstaluj system** → pole **Adres URL manifestu**:
@@ -26,10 +27,44 @@ i bestiariusz. Dzięki temu treść można kiedyś wydawać albo sprzedawać oso
 
 Co już działa i co sprawdzać podczas testów: [docs/POSTEPY.md](docs/POSTEPY.md).
 
+## Praca nad projektem
+
+Potrzebujesz:
+- [Git](https://git-scm.com) i [Node.js](https://nodejs.org) 24 albo nowszy;
+- prawa zapisu do repozytorium: nadaje je Ilinar (na GitHubie: Settings → Collaborators);
+- Foundry VTT v14 z własną licencją, jeśli chcesz oglądać zmiany w aplikacji. Do zmian w treści i testów zasad nie jest potrzebne.
+
+Pierwsze uruchomienie:
+
+```
+git clone https://github.com/Ilinar/tales-of-eleora.git
+cd tales-of-eleora
+git config user.name "TwojaNazwa"
+git config user.email "TwójAdres@users.noreply.github.com"
+npm ci
+npm test
+npm run build
+```
+
+- Adres `noreply` znajdziesz na GitHubie w Settings → Emails. Dzięki niemu Twój prywatny adres nie trafi do publicznej historii.
+- `npm run build` buduje kompendia z `content/` i kopiuje system oraz moduł do folderu danych Foundry. Wcześniej raz
+  uruchom Foundry, żeby utworzyło ten folder, i zamknij je. Bez Foundry użyj `npm run build-packs`.
+- Skrypt zna domyślne foldery Windows, macOS i Linuksa. Inny podaj w zmiennej `FOUNDRY_DATA` (folder `Data`).
+
+Co przeczytać:
+- [docs/STAN.md](docs/STAN.md): co jest gotowe, co zostało, kto nad czym pracuje i spis dokumentów. Zacznij od niego.
+- [CLAUDE.md](CLAUDE.md): zasady pracy, dla ludzi i dla Claude.
+- [CONTRIBUTING.md](CONTRIBUTING.md): jak zmieniać treść gry.
+- [e2e/README.md](e2e/README.md): testy w prawdziwym Foundry.
+
+W repozytorium nie ma zbudowanych kompendiów (`packs/`, `core/packs/`), zależności (`node_modules/`), świata testowego
+ani samego Foundry. Pierwsze trzy odtworzysz poleceniami z tej strony i z `e2e/README.md`.
+
 ## Wydanie nowej wersji
-Podnieś `version` w `system.json`, zrób commit i wypchnij tag `v<wersja>` (np. `v0.1.1`). GitHub Action sprawdzi
-testy, zbuduje kompendia z `content/` i opublikuje wydanie z systemem i modułem w tej samej wersji
-(moduł wymaga co najmniej tej wersji systemu).
+Wydaje Ilinar albo ktoś na jego prośbę, bo nowa wersja od razu trafia do graczy. Podnieś `version` w `system.json`, opisz
+zmiany w `docs/WYDANIE.md`, zapisz commit i wyślij `main` razem z tagiem `v<wersja>` (np. `v0.15.0`). GitHub Action
+sprawdzi testy, zbuduje kompendia z `content/` i opublikuje wydanie z systemem i modułem w tej samej wersji (moduł
+wymaga co najmniej tej wersji systemu).
 
 ## Licencja
 - Kod systemu: MIT, © Ilinar (patrz [LICENSE](LICENSE)).

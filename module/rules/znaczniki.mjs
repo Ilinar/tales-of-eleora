@@ -1,6 +1,6 @@
 /**
- * Jednorazowe znaczniki, powtórne „Nałóż”, Moc po zdarzeniu i zapamiętane wybory (docs/LICZENIE-STAN.md, partie 1.5
- * i 1.6). Bez globali Foundry: zapis robią walka/efekty-czasowe.mjs, walka/zdolnosci.mjs, walka/testy.mjs,
+ * Jednorazowe znaczniki, powtórne „Nałóż”, Moc po zdarzeniu i zapamiętane wybory.
+ * Bez globali Foundry: zapis robią walka/efekty-czasowe.mjs, walka/zdolnosci.mjs, walka/testy.mjs,
  * walka/atak.mjs, walka/emocje.mjs i walka/walka.mjs.
  *
  * Znacznik jednorazowy (pole `czasowy.jednorazowy`, potem `jednorazowy` efektu na postaci):

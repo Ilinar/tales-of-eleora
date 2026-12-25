@@ -1,4 +1,4 @@
-// Podróż i Zmęczenie z wierzchowcem i pojazdem (partia 6.2 w docs/PODRECZNIK-STAN.md).
+// Podróż i Zmęczenie z wierzchowcem i pojazdem.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

@@ -1,4 +1,4 @@
-// Zdolności archetypów i typów: po 1–2 przedstawicieli z partii 1.1–2.6, 3.2 i 4.10a planu podręcznika, Wściekły Atak
+// Zdolności archetypów i typów: po 1–2 przedstawicieli, Wściekły Atak
 // Berserkera, co najmniej jedna zdolność z każdego archetypu walczącego (Wojownik, Łotr, Strzelec, Kawalerzysta, Herold,
 // Alchemik, Władca Bestii), cechy plemion i odświeżenie archetypu z kompendium. Ataki specjalne (3.3) i „Rzuć” (3.2)
 // sprawdza 105-mapa.mjs. Konta: Gamemaster i Gracz. Własna scena „T8Z scena” (pokazywana tylko tej stronie), własne

@@ -1,5 +1,5 @@
 /**
- * Zdarzenia magii w pamięci walki (docs/LICZENIE-STAN.md, partia 1.1): jakie zdarzenia zapisuje Inkantacja, kto nie
+ * Zdarzenia magii w pamięci walki: jakie zdarzenia zapisuje Inkantacja, kto nie
  * prowokuje nią Ataku Okazyjnego, podpowiedzi w oknie Inkantacji za Reakcję, warunki okna zaklęcia (`gdy` z `zaklecie`)
  * i drobne liczenia ze zdolności Magów, Kapłanów, Guślarzy i Czarowników. Czyste funkcje bez globali Foundry (testy
  * w Node); zapis i karty w czacie robi walka/zdarzenia-magii.mjs.

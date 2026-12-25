@@ -1,4 +1,4 @@
-// Zatrucie z preparatów przy „Nałóż” (partia 4.10q w docs/PODRECZNIK-STAN.md).
+// Zatrucie z preparatów przy „Nałóż”.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

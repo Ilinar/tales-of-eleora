@@ -1,4 +1,4 @@
-// Suite 242: stage 2.5 and 2.7 of docs/LICZENIE-STAN.md: Zawsze przygotowany highlighted only in the first turn,
+// Suite 242: Zawsze przygotowany highlighted only in the first turn,
 // formula warnings in the Incantation window (repeated Intencja in Wolna Formuła, Przez Wodę without Spojrzenie,
 // Słowo Zaklinania outside Formuła Zaklinająca). MG + Gracz (the mage belongs to Gracz).
 // Run: node straznik.mjs "242::242-formuly.mjs [step regex]"

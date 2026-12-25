@@ -1,8 +1,8 @@
-# Do decyzji użytkownika
+# Do decyzji Ilinara
 
 Tu trafiają wybory wyglądu i działania, których nie rozstrzygają ani zasady, ani wcześniejsze decyzje. Praca nad
-nimi się nie zatrzymuje: system działa według wyboru opisanego niżej, a użytkownik może go zmienić. Po decyzji wpis
-znika, a decyzja trafia do planu albo dokumentu, którego dotyczy. Pytania o treść zasad są w
+nimi się nie zatrzymuje: system działa według wyboru opisanego niżej, a Ilinar może go zmienić. Po decyzji wpis
+znika, a decyzja trafia do `docs/DECYZJE.md`. Pytania o treść zasad są w
 `docs/PYTANIA-DO-AUTORA.md`.
 
 Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
@@ -358,8 +358,8 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Kości Brawury po zmianie atutu albo plemienia** przycinają się do limitu tylko wtedy, gdy limit spadł; kości
   zdobyte ponad limit przy niezmienionym limicie zostają. Zmiana: `brawuraPoZmianieLimitu` w `module/rules/heroizm.mjs`.
 - **Przycisk „Atak Okazyjny” na karcie ataku** (Kontratak, Wystawienie, Trening Towarzysza) widzi każdy gracz;
-  atakuje postać z jego zaznaczonego żetonu, a bez zaznaczenia jego postać z ustawień gracza. Sąsiedztwa system nie
-  sprawdza (przyjdzie z położeniem żetonów, etap 3.1). Inna możliwość: przycisk tylko dla sojuszników obok celu.
+  atakuje postać z jego zaznaczonego żetonu, a bez zaznaczenia jego postać z ustawień gracza. Gdy postać
+  nie stoi obok celu, system tylko ostrzega. Inna możliwość: przycisk tylko dla sojuszników obok celu.
   Zmiana: `atakOkazyjnyZKarty` w `module/czat/karty.mjs` i blok `okazjeOpis` w `templates/czat/karta.hbs`.
 - **Obrona i Pomocne Przeczucie** trwają do końca bieżącej tury (nowy koniec `turaBiezaca`). Inna możliwość: do
   końca tury używającego. Zmiana: pole `koniec` w treści.
@@ -378,7 +378,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   `module/rules/skrypty.mjs` i `wynikCelu` w `module/czat/karty.mjs`.
 - **Metry przebyte w turze** system bierze z drogi żetonu, którą Foundry czyści na początku każdej tury, więc
   metrów w rundzie nie zna (Zawsze w ruchu liczy tylko bieżącą turę).
-- **Położenie żetonów na mapie** (etap 3.1):
+- **Położenie żetonów na mapie**:
   - Półflanka to pola stykające się bokiem z polem Pełnej Flanki. Inna możliwość: także rogiem. Zmiana:
     `polaFlanki` w `module/rules/polozenie.mjs`.
   - Mapa z heksami liczy się jak mapa bez siatki: od środków żetonów. Zmiana: `siatkaSceny`
@@ -405,7 +405,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Pchnięciu okno może ostrzec o celu 1 m poza zasięgiem, a gracz pomija ostrzeżenie.
 - **Drogi Mazari w oknie typu** można tylko czytać. Zdolność drogi poprawia się na karcie postaci, a zmiana wraca
   do typu. Inna możliwość: edycja poziomów dróg w oknie typu. Zmiana: `templates/item/przedmiot.hbs`.
-- **„Rzuć” przy preparatach** (etap 3.2):
+- **„Rzuć” przy preparatach**:
   - Kierunek odchylenia z 1k8: 1 to północ, dalej zgodnie z ruchem wskazówek zegara. Zmiana: `KIERUNKI_K8`
     w `module/rules/rzut.mjs`.
   - Przycisk „Rzuć” mają Oliwy, Pyły i Petardy, a Race nie. Bombardowanie liczy więc tylko Petardy, Race liczy MG.
@@ -414,7 +414,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
     rzucie w miejsce czat tylko o nim przypomina (czeka na pytanie 26 do autora). Zmiana: `module/czat/karty.mjs`.
   - Rzut we wskazanego przeciwnika nie ostrzega o odległości ponad 10 m.
   - Bombardowanie i Krwawe Dziury liczą trafienie dopiero po kliknięciu „Zadaj obrażenia” na karcie ataku.
-- **Ataki specjalne** (etap 3.3):
+- **Ataki specjalne**:
   - Na Przestrzał: główny cel to pierwszy wskazany, a nie najdalszy. Postacie na linii strzału przed nim nie robią
     testu Obrony: na karcie mają tylko przycisk „Na linii strzału”, który działa jak „Bez obrony” i nie zabiera
     Reakcji. Zmiana: `module/rules/linia.mjs`.
@@ -586,9 +586,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   poprawia sam. Inna możliwość: dopuścić `poziomAtrybutu` w efekcie nakładanym (zmiana w `tools/pola.mjs`
   i `module/walka/efekty-czasowe.mjs`), wtedy przeliczą się też wartości z atrybutu.
 - **Reagenty** (27 pozycji ze Spisu Reagentów) nie są przedmiotami; receptura wymienia je w opisie. Inna możliwość:
-  przedmioty z nazwą, ceną i pochodzeniem, z liczbą sztuk. Strona nie opisuje ziół, więc etap 7.4 czeka na autora.
+  przedmioty z nazwą, ceną i pochodzeniem, z liczbą sztuk. Strona nie opisuje ziół, więc czekają na autora.
 - **Wierzchowce i pojazdy** to zwykłe przedmioty w schowku, a chody, Wytrzymałość i liczba koni są w opisie. Inna
-  możliwość: osobny rodzaj przedmiotu z polami chodów, który podróż (etap 6) liczy sama. Zmiana:
+  możliwość: osobny rodzaj przedmiotu z polami chodów, który podróż liczy sama. Zmiana:
   `module/data/items.mjs`, `tools/pola.mjs` i pliki `content/przedmioty/wierzchowce/` i `pojazdy/`.
 - **Dusiwo ze Stalowłosia** atakuje Walką Wręcz z Siłą („Wykonaj Atak Wręcz (Walka Wręcz)”). Inna możliwość: Broń
   Lekka ze Zręcznością jak Sztylet, a Walkę Wręcz gracz wybiera dzięki rodzajowi Krótka. Zmiana:
@@ -905,7 +905,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   w `module/rules/bron.mjs` i Szermiercza w `module/walka/atak.mjs`.
 - **Wymagania atutów czytane z tekstu pola „Wymagania”**: nazwa, którą system zna dokładnie w tym brzmieniu, musi się
   zgadzać („Szpon” to nie „Szpieg”), a odmianę („Khar” i „Kharowie”) system rozpoznaje tylko wtedy, gdy takiej nazwy
-  nie ma. Nieznana nazwa albo niejasny zapis nie daje ostrzeżenia. Nic nie blokuje (decyzja użytkownika). Gdy MG doda
+  nie ma. Nieznana nazwa albo niejasny zapis nie daje ostrzeżenia. Nic nie blokuje (decyzja Ilinara). Gdy MG doda
   w świecie własne plemię „Khar”, postać z plemieniem „Kharowie” dostanie zbędną ikonę ostrzeżenia. Inna możliwość: osobne pola wymagań. Zmiana:
   `module/rules/wymagania.mjs`.
 - **Ostrzeżenia poziomów na karcie tylko na postaci gracza**, nie na BN-ie. Zmiana: `module/apps/arkusz-postaci.mjs`.
@@ -1129,8 +1129,7 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   przyjęliśmy zasadę. Zmiana: `reakcja` i `ulga: akcja` w treści.
 - **Powtórne „Nałóż”**: pole `wielokrotny: true` (Wybuch, Drzazga Wściekłości, Igły Zgorszenia, Odpady, Błyskawica).
   Przycisk zostaje, napis liczy nałożenia, prawy klik cofa ostatnie. Samoczynne nałożenie działa tylko raz na cel.
-  Deszcz przeszedł do partii 3.1 (liczenie pól to obszary), Nić Zwątpienia do 4.4 (potrzebna Siła w stanie). Zmiana:
-  `kluczPowtorzenia` w `module/rules/znaczniki.mjs`, `naloz` w `module/walka/efekty-czasowe.mjs`.
+  Zmiana: `kluczPowtorzenia` w `module/rules/znaczniki.mjs`, `naloz` w `module/walka/efekty-czasowe.mjs`.
 - **Empatyczne Skupienie**: liczą się tylko Ataki rozstrzygnięte w oknie obrony. „Obok” z mapy, a sojusznik
   i przeciwnik z nastawienia żetonów (neutralny się nie liczy). Wynik zmieniony Heroizmem po rzucie nie poprawia Mocy.
   Zmiana: `emocjeZAtaku` w `module/rules/znaczniki.mjs`, `mocPoAtaku` w `module/walka/znaczniki.mjs`.
@@ -1149,8 +1148,8 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 
 - **Wybrany Okrzyk** (Chorąży 3): okno wyboru Okrzyku pamięta ostatni wybór dla każdej pozycji listy akcji osobno
   i podsuwa go, także przy Shift. Zmiana: `okrzykZPozycji` w `module/walka/magia.mjs`, pole `wybory.okrzyki` postaci.
-- **Łaska** (Kapłan 2): przycisk „Nałóż” daje celowi efekt „Łaska” do początku następnej tury Kapłana. Podniesienie
-  atrybutu o 2 czeka na efekty atrybutów (partia 4.1). Zmiana: `czasowy` w `content/archetypy/kaplan/_archetyp.md`.
+- **Łaska** (Kapłan 2): przycisk „Nałóż” daje celowi efekt „Łaska” do początku następnej tury Kapłana. Efekt
+  podnosi wybrany atrybut o 2 poziomy. Zmiana: `czasowy` w `content/archetypy/kaplan/_archetyp.md`.
 - **Święty Pasterz i Podwójnie Błogosławiony**: „Ile razy” +1 dla celu Wezwania z Łaską tego samego Kapłana. System nie
   sprawdza sojusznika (Kapelan) ani zasięgu Inwokacji i Poświęconej Ziemi (Żerca). Zmiana: `daneLaski` w
   `module/walka/efekty-czasowe.mjs`.

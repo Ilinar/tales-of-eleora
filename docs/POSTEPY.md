@@ -1,87 +1,16 @@
 # Tales of Eleora w Foundry: postępy dla testerów
 
-Ostatnia aktualizacja: 25 grudnia 2026 · wersja 0.14.0: śmierć oznacza MG, obszary Emanacji rosną za Przesycenia,
-Osaczenie samo na żetonie, karty przy obszarach, system pamięta akcje i czary w walce; w 0.13.0 jeden wygląd całego systemu; w 0.12.0 cała magia ze strony zasad, czas wolny (Okna), podróż, test ciągły,
-oddanie inicjatywy, kolejne zdolności typów; w 0.11.1 poprawki cofania prawym klikiem; w 0.11.0 zdolności typów, mapa i obszary, Bestiariusz, Zwierzęcy Towarzysze,
-Arkana i Wiara, cofanie prawym klikiem, poprawki zasad według podręcznika; w 0.10.1 okrzyk trwa do początku następnej tury krzyczącego, wybór, czyja tura liczy czas efektu;
-w 0.10.0 efekt nakładany na cel rośnie z wynikiem, Kość Heroizmu w menu rzutu;
-w 0.9.0 lista z kompendium po kliknięciu „+”, atuty zmieniające początek gry;
-w 0.8.0 cechy i przedmioty plemienia, krok „Ekwipunek” w kreatorze,
-przełącznik „Noszony”, zapis kompendium do pliku; w 0.7.0 przycisk „Stwórz postać” dla graczy, imię i portret w kreatorze;
-w 0.6.0 kreator postaci, nowy wygląd karty i czatu, efekty czasowe ze stanami,
-test sporny z dwóch gotowych rzutów, obrona przed testem umiejętności; w 0.5.0 PD liczone z karty, plemię i stan z listy, zdolności jako osobne
-przedmioty, efekty czasowe, Krwawienie z poziomem i czasem, przyciski A i R, Pięści do edycji; w 0.4.0 treść zasad
-w osobnym module, przeładowanie broni, nowe atuty i efekty archetypów; wcześniej: archetypy, typy, plemiona i stany, reszta starej karty
-z Roll20 (magia, alchemia, okrzyki, Hart, Zwinność, Odskok), lista akcji i reakcji, poprawki broni i Celowanie;
-w 0.3.1 stany na karcie i Wyzwolenie z rzutem Hartu albo Zwinności
-
 ## W skrócie
 
-Mamy pierwszą wersję systemu do gry w Foundry VTT. Zawiera kartę postaci przeniesioną z Roll20, rzuty z oknem
-modyfikatorów oraz walkę, w której obronę i obrażenia załatwia się przyciskami w czacie. Nie trzeba już liczyć
-pancerza ani Przebicia w pamięci.
+System do gry w Foundry VTT v14. Zawiera kartę postaci wzorowaną na Roll20, kreator postaci, rzuty z oknem modyfikatorów
+i walkę, w której obronę i obrażenia załatwia się przyciskami w czacie. Treść ze strony zasad (archetypy, atuty, magia,
+ekwipunek, bestie) jest w kompendiach.
 
-**Wersja 0.2.1 przeszła pierwsze testy w Foundry v14** (16 grudnia 2026): kartę, rzuty, walkę z obroną gracza
-i MG, tracker walki, tabelę ran, test sporny, Wspieranie, atuty, bestie i HUD tokena sprawdził automat sterujący
-przeglądarką jako MG i dwóch graczy. Znalezione błędy są poprawione. Nadal to wersja testowa: automat nie zastąpi
-prawdziwej sesji, więc zgłaszajcie wszystko, co działa inaczej niż przy stole.
+Co zmieniło się w kolejnych wersjach: https://github.com/Ilinar/tales-of-eleora/releases
 
-**Wersja 0.3.0: 17 grudnia 2026 automat sprawdził wszystko, co doszło po wersji 0.2.1:** archetypy, typy, plemiona i stany,
-koszt w PD, magię, alchemię, okrzyki, Hart, Zwinność, Odskok i Bieg, obronę warunkową i właściwości ataku, listę
-akcji i reakcji oraz poprawki broni (Precyzja, przebicie Kolnej, broń w ręku, druga broń, dystans, progi stanów).
-Przy okazji powtórzył testy z 16 grudnia. Wszystkie sprawdzenia przeszły i nie trzeba było niczego poprawiać.
-
-**Wersja 0.5.0, sprawdzone automatem w Foundry:** Krwawienie znikające po 3 turach z żetonu i karty,
-Zaskoczenie na starcie walki jako zasada domowa, bonusy i atrybuty do Obrony i Odskoku, Zatrucie ponad limit, typ pancerza.
-
-**Wersja 0.6.0, sprawdzona automatem w Foundry 19 grudnia 2026:** kreator postaci, nowy wygląd karty i czatu w jasnym
-i ciemnym motywie, efekty czasowe ze stanami, samoczynne nakładanie efektów, obrona przed testem umiejętności, test sporny
-z dwóch gotowych rzutów, kości z Precyzji, a także to, co w wersji 0.5.0 było niesprawdzone: Krwawienie z poziomem
-i czasem, wybór plemienia i stanu z listy, liczenie PD, przyciski A i R, Pięści, ładowanie i zacięcie broni, dymki cech.
-Przy okazji poprawione: pola atrybutów na karcie bestii nachodziły na siebie, rozwinięte okno zaklęcia wychodziło poza
-ekran, a w ciemnym motywie nie było widać części pustych kratek w oknie testu.
-
-**Wersja 0.7.0, sprawdzona automatem w Foundry 19 grudnia 2026:** przycisk „Stwórz postać” dla gracza i MG, imię i portret
-w kreatorze, krótkie opisy plemion i stanów, powrót do okna stanu oraz cały kreator od początku do końca.
-
-**Wersja 0.8.0, sprawdzona automatem w Foundry:** cechy i przedmioty od plemienia, wybór łuku, trofeum i pochodzenia,
-krok „Ekwipunek” z liczeniem zakupów, zmiana plemienia i stanu oraz przełącznik „Noszony”. Zapis kompendium do pliku
-automat sprawdził po wersji 0.10.1.
-
-**Wersja 0.9.0, sprawdzona automatem w Foundry:** lista z kompendium po kliknięciu „+” na karcie postaci oraz atuty, które dają
-albo zabierają rzeczy na początku gry. Listy na kartach BN-ów i bestii automat sprawdził
-po wersji 0.10.1.
-
-**Wersja 0.10.0, sprawdzona automatem w Foundry:** efekt nakładany na cel, który rośnie z wynikiem (Zaliczenia okrzyku,
-przebicia broni, liczba wpisana w polu „Ile razy”), oraz Kość Heroizmu w menu prawego przycisku na rzucie. Efekt
-rosnący ze Wzmocnieniami zaklęcia automat sprawdził po wersji 0.10.1.
-
-**Wersja 0.10.1, sprawdzona automatem w Foundry:** okrzyk trwa do początku następnej tury tego, kto krzyknął, a w każdym
-efekcie nakładanym da się wybrać, czyja tura liczy czas.
-
-**Wersja 0.11.0, sprawdzona automatem w Foundry 23 grudnia 2026:** atuty, poprawki zasad według podręcznika,
-cały Bestiariusz, Zwierzęcy Towarzysze, mapa (flanka, zasięg, heksy, scena bez siatki), zdolności typów, magia
-(Koncentracja, Zerwanie, Arkana, Wiara), kompendia i zapis do pliku dla Podręcznika. Automat znalazł jeden błąd:
-ramka „Zwierzęcy Towarzysze” nie odświeżała się po kliknięciu „Nadaj prawa właściciela”. Jest już poprawiony.
-Automat nie sprawdza prawdziwego przeciągania myszą, odczuć z gry ani zdolności opisanych tylko zdaniem
-„W Foundry: …”. Te punkty zostają na listach niżej do sprawdzenia przy stole.
-
-**Wersja 0.11.1: po wydaniu 0.11.0 automat sprawdził cofanie prawym klikiem i ostatnie poprawki zasad (24 grudnia 2026).** Znalazł
-dwa błędy cofania i oba są poprawione. Cofnięcie trafienia, po którym postać umierała, zdejmowało też Krwawienie z broni
-i rzucało na tabelę ran. Bez MG w grze gracz mógł zadać obrażenia z karty MG, ale przycisk zostawał do kliknięcia.
-
-**Wersja 0.12.0, sprawdzona automatem w Foundry 24 grudnia 2026:** cała magia (Arkana, Wiara, Dzika Magia z Emanacjami,
-Pieśni Barda, obszary zaklęć), zdolności archetypów magicznych i atuty magiczne, kolejne zdolności typów, Władca
-Bestii według obecnej strony, czas wolny (Okna), podróż, test ciągły i oddanie inicjatywy, a także poprawki po uwagach testerów i zmiany według
-odpowiedzi doświadczonych graczy. Błędy znalezione przez automat są poprawione. Automat nie sprawdził jeszcze flanki
-tylko w zasięgu broni, flankowania z atutem Pięściarz, Ciężaru w podróży, podróży woźnicy ani listy pacjentów Opieki
-Medycznej z bieżącej sceny.
-
-**Wersja 0.14.0: po wydaniu automat sprawdził w Foundry (25 grudnia 2026)** przycisk „Oznacz jako martwą”, obszar Fali Mocy
-rosnący za Przesycenia, Deszcz, Przez Wodę bez Spojrzenia, Poza Granice, Pewny Chwyt, Kontrczarowanie, Żywą Wodę,
-Nieustającą Łaskę Żercy, Radosną Ofiarę, Dźwięk Emocji Barda i Trening z wolnymi PD. Znalazł jeden błąd: pole Deszczu
-kładło się między kratkami i mogło trafić dwie sąsiednie postacie. Po poprawce pole zajmuje dokładnie tę kratkę, którą klikniecie.
-W wersji 0.14.0 tej poprawki jeszcze nie ma.
+„Sprawdzone automatem” znaczy, że program klikał to w prawdziwym Foundry jako MG i gracz. Automat nie zastąpi sesji:
+nie sprawdza przeciągania myszą, odczuć z gry ani zdolności opisanych tylko dopiskiem „W Foundry: …”. Zgłaszajcie
+wszystko, co działa inaczej niż przy stole. Czego automat jeszcze nie sprawdził, mówi osobna część przy końcu.
 
 ## Instalacja
 
@@ -209,7 +138,7 @@ Krytyczny sukces można włączyć lub wyłączyć, tak samo obrażenia ze stan�
 (domyślnie 1). „Tabela ran” (domyślnie włączona); wyłączona to wariant dla początkujących, w którym postać spadająca
 do 0 od obrażeń Fizycznych od razu ginie.
 
-### Archetypy, plemię i stan (etap 2, sprawdzone automatem)
+### Archetypy, plemię i stan (sprawdzone automatem)
 - Nowe kompendia **Archetypy i Typy** (11 archetypów, 56 typów, w folderach według archetypu) oraz **Plemiona i Stany**
   (9 plemion, Kmieć, Mieszczanin, Szlachta). Tekst pochodzi z aktualnej strony zasad.
 - Na kartę przeciąga się **typ**: jego archetyp dochodzi sam. Zakładka Archetyp pokazuje obok siebie poziomy archetypu
@@ -252,8 +181,8 @@ Przycisk **+** w ramce pozwala wybrać je z listy albo stworzyć własne.
   i 1 Koncentracji, a „Zamknięcie formuły” przywraca Koncentrację. **Magiczne Gesty** to reakcja na liście reakcji
   (zakładka Bitwa, widać ją u Maga od poziomu 1 albo gdy są ustawione Kości Gestów): kliknięta przed Inkantacją
   zabiera Reakcję, a najbliższa Inkantacja nie zmniejsza Koncentracji i dostaje Kości Gestów. Drugie kliknięcie
-  cofa reakcję. W oknie zostało pole **Zachowaj Koncentrację** do ręcznego pominięcia. Eksperymentu nie ma: wróci jako zdolność typu. Kompendium
-  „Zaklęcia” jest na razie puste.
+  cofa reakcję. W oknie zostało pole **Zachowaj Koncentrację** do ręcznego pominięcia. Eksperyment z Roll20 to zdolność
+  Magia Eksperymentalna Wolnych Magów (poziom 3). Kompendium „Zaklęcia” jest na razie puste.
 - **Alchemia:** Poziom Alchemii (Intelekt + Alchemia + modyfikator) i lista receptur według rodzaju, z polem Ilość.
   Kompendium „Receptury alchemiczne”: 108 receptur ze starej karty w folderach (Mikstury, Maści, Oliwy, Pyły,
   Trucizny, Petardy).
@@ -1496,8 +1425,6 @@ rozmiary z podręcznika.
 
 ### Zmiany według odpowiedzi doświadczonych graczy (sprawdzone automatem w Foundry)
 
-Plan testów krok po kroku, z postaciami do przygotowania: `docs/PLAN-TESTOW-ODPOWIEDZI-GRACZY.md`.
-
 W świecie założonym wcześniej postacie mają stare kopie zmienionych wpisów. Usuńcie z postaci i dodajcie na nowo
 z kompendium atuty Łza Szczęścia, Stado Nastrok i Przyszpilenie, a bestię Gryf przeciągnijcie z kompendium jeszcze raz.
 Bez tego te punkty zadziałają po staremu.
@@ -1715,10 +1642,14 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i t
       Błyskawiczne Natarcie, Lot śmierci i Skrycie, także z konta gracza.
 - [ ] Żądło, Jad, Trafna Obelga z poziomu, zasięg Okrzyków; trucizny klikane przez gracza.
 - [ ] Podróż: zasada z Ciężarem i podróż jako woźnica.
+- [ ] Flanka liczona tylko w zasięgu broni i flankowanie z atutem Pięściarz.
+- [ ] Opieka Medyczna: lista pacjentów z bieżącej sceny.
 - [ ] Oddanie inicjatywy, gdy w grze nie ma MG, oraz przez postać, która jest Podpalona albo utrzymuje zaklęcie.
 
 ## Znane ograniczenia
 
+- W wersji 0.14.0 pole Deszczu kładzie się między kratkami i może trafić dwie sąsiednie postacie. Poprawka będzie
+  w następnej wersji.
 - Gdy okno testu Inkantacji jest długo otwarte, a MG w tym czasie skończy turę i zaklęcie się zerwie, rzut dopisze słowo
   do zerwanego zaklęcia. Zamykajcie okno przed zmianą tury.
 - Gdy MG i gracz klikną Wybuch Mocy w tej samej chwili, powstaną dwa rzuty. Drugi usuńcie z czatu.
@@ -1737,8 +1668,3 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i t
 - Ziół: strona zasad ich jeszcze nie opisuje.
 - Części zdolności i atutów system nie liczy sam. Dopisek „W Foundry: …” przy każdej z nich mówi, co zrobić przy stole.
 - Skryptów z Roll20 (np. portretu na żeton). Pasek Zdrowia tokena bierze dane z karty.
-
-## Plan
-
-- **Teraz:** testy wersji 0.14.0 na prawdziwej sesji i potwierdzenie zasad z autorem.
-- **Potem:** zioła, gdy autor je opisze, i poprawki po sesjach.

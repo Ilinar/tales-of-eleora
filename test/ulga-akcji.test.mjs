@@ -1,4 +1,4 @@
-// Ulga dla akcji podstawowych (partia 4.10f w docs/PODRECZNIK-STAN.md): Napad, Odruch, Zawsze w Ruchu, Brudne Sztuczki,
+// Ulga dla akcji podstawowych: Napad, Odruch, Zawsze w Ruchu, Brudne Sztuczki,
 // Barania Szarża, Szybka Zasłona, Czmychnięcie i Trofeum z Jelenia.
 import { test } from "node:test";
 import assert from "node:assert/strict";

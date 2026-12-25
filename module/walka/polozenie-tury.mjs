@@ -1,5 +1,5 @@
 /**
- * Położenie żetonów na początku i na końcu tury (docs/LICZENIE-STAN.md, partia 2.1). Woła je EleoraCombat
+ * Położenie żetonów na początku i na końcu tury. Woła je EleoraCombat
  * (walka/walka.mjs) u aktywnego MG. Liczy z dokumentów sceny żetonu walczącego; bez żetonu albo na heksach nic nie
  * robi, więc gracz zaznacza pozycje sam jak dotąd.
  * - Szkoła Łasicy (warunek `koniecTuryBezPrzeciwnika`): koniec tury bez przeciwnika obok ustawia flagę aktora

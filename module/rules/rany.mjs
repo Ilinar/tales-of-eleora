@@ -3,7 +3,7 @@
  *
  * - Zdrowie ≤ 0 tylko od Obrażeń Obuchowych (Ogłuszających): utrata przytomności, nic więcej.
  * - Zdrowie ≤ 0, a wśród obrażeń były Fizyczne: postać krwawi i umiera. Krwawienie nie mija samo
- *   (decyzja użytkownika 2026-12-16): trwa, dopóki ktoś go nie zatamuje albo nie uleczy postaci.
+ *   (docs/DECYZJE.md): trwa, dopóki ktoś go nie zatamuje albo nie uleczy postaci.
  * - Dopiero po zatamowaniu albo uleczeniu sprawdza się tabelę ran dla trafionej części ciała.
  */
 import { GRUPY_CIALA } from "../config.mjs";
@@ -26,7 +26,7 @@ export function grupaCiala(miejsce) {
 }
 
 /**
- * Przycisk MG na karcie rany: system sam nie oznacza postaci jako martwej (decyzja użytkownika), robi to MG.
+ * Przycisk MG na karcie rany: system sam nie oznacza postaci jako martwej (docs/DECYZJE.md), robi to MG.
  * @param {{wiersz: number, martwy: boolean}} o  wiersz tabeli ran z karty i czy postać ma stan „martwy”
  * @returns {"oznacz"|"zdejmij"|null}  null: wynik to nie Śmierć i nie ma czego zdejmować
  */

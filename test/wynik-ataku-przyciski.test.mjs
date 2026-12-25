@@ -1,4 +1,4 @@
-// Przyciski na karcie ataku z partii 2.3 „Wynik ataku” (docs/LICZENIE-STAN.md): pozycje listy akcji z karty, Ataki
+// Przyciski na karcie ataku: pozycje listy akcji z karty, Ataki
 // Okazyjne z efektów Litanii, stany przy chybieniu, Zatrucie za Obrażenia Fizyczne, Kopia i Nałożenie Dłoni.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -102,7 +102,7 @@ test("Kopia łamie się przy 1–3, z Kopiejnikiem przy 1–2; Nałożenie Dłon
   assert.deepEqual([0, 2, 3, 5, 6, 8, 9].map(razyNalozeniaDloni), [0, 0, 1, 1, 2, 2, 3]);
 });
 
-test("skrypty partii 2.3 są w config i na właściwych poziomach treści", () => {
+test("skrypty są w config i na właściwych poziomach treści", () => {
   for (const s of ["zabieWycofanie", "wyzwanie", "drwina", "natarcie", "przygotowaneNatarcie", "okazjaTresera", "okazjaFlanki",
     "okazjaPoChybieniu", "chybienieProwokuje", "podpaleniePrzyPudle", "zatruciePoFizycznych", "trzecieOko", "kopia", "kopiejnik",
     "powrotDoZdrowia", "nalozenieDloni"]) assert.ok(SKRYPTY_ATUTOW[s]?.etykieta, s);

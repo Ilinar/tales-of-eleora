@@ -1,4 +1,4 @@
-// Helpers for suites 230+ (docs/LICZENIE-STAN.md, stages 1 and 3). Actors "T22 …", scene "T22 Liczenie".
+// Helpers for suites 230+. Actors "T22 …", scene "T22 Liczenie".
 // Reuses pomoc-160 (inkantuj, st, zeruj, ramki, wRamce, kontrast…) and adds: suite start, own scene and combat,
 // actors from compendia, token moves, action list clicks, chat reading.
 import fs from "node:fs";

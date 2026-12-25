@@ -96,7 +96,8 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 
 ## Zwierzęcy Towarzysze
 
-- Towarzysz działa tylko na Komendy. Są przyciskami na liście akcji właściciela.
+- Towarzysz nie ma własnego miejsca w inicjatywie. Działa tylko przez Komendy w turze właściciela, a Komendy są
+  przyciskami na liście akcji właściciela.
 - Żetonem bestii rusza i rzuca za nią gracz, który jest jej właścicielem.
 - Obrażenie z więzi zadaje przycisk „Zadaj”, nie system. Nie wraca ono do pierwszej strony.
 - Koszt więzi gracz wpisuje ręcznie w PD.

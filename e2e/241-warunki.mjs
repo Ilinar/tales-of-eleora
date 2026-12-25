@@ -1,4 +1,4 @@
-// Suite 241: stage 2 of docs/LICZENIE-STAN.md (system checks conditions from data it has): attack-card buttons
+// Suite 241: system checks conditions from data it has: attack-card buttons
 // (Wyczucie Momentu, Szansa), window rows (Rozwiązanie, Rogi with metres), shapes (Garłacz, Błyskawica), card after
 // movement with MG on another scene (Znienacka), Paraliż Bojowy at combat start, Pierwszy i Ostatni in the tracker,
 // Podnieś above the limit, weapon Siła warning. MG + Gracz.

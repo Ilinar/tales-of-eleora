@@ -102,7 +102,7 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 32. **Język Ognia**: czy trzy postacie na linii strzału bronią się przed tymi obrażeniami? Na razie tylko opis, obrażenia
     zadaje MG. (Że Pancerz je zmniejsza, rozstrzyga ogólna zasada.)
 33. **Zwierzęcy Towarzysze i obszary na mapie**: Rozstrzygnięte (odpowiedzi graczy, gracze 15, 17 i 18 · P3-1 do P3-4;
-    rozmiary obszarów ustalił użytkownik z podręcznika, Receptury alchemiczne): towarzysz działa tylko na Komendy,
+    rozmiary obszarów ustalił Ilinar z podręcznika, Receptury alchemiczne): towarzysz działa tylko na Komendy,
     Komenda Atakuj to atak jednym towarzyszem, ból z więzi nie wraca. Oliwa ma 3 × 3 pola, Pył 5 × 5, Petarda 5 × 5 w
     trzech strefach: pole wybuchu, pola o 1 kratkę dalej, pola o 2 kratki dalej.
 34. **Licencjonowany Mag**: Rozstrzygnięte (odpowiedzi graczy, gracze 26 · AT-76): chodzi o Arkana na 2 poziomie;
@@ -328,7 +328,7 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
    końca następnej tury” mają tylko okrzyki. Stan bez czasu trwa, dopóki postać go nie usunie.
 10. **Hart przy Wyzwoleniu z Przerażenia**: Statystyki: „Twój poziom Hartu jest równy sumie twojej Woli i Intelektu”,
     Spotkania: „W testach Hartu przeciw Wpływowi dodaj Splendor do puli kostek”. System dolicza Splendor do Hartu
-    zawsze (tak ustalił użytkownik). Czy Splendor liczy się też przy Wyzwoleniu z Przerażenia („po wykonaniu reakcji
+    zawsze (tak ustalił Ilinar). Czy Splendor liczy się też przy Wyzwoleniu z Przerażenia („po wykonaniu reakcji
     Wyzwolenia za pomocą Hartu o trudności 3”)? Przyjęte: tak.
 11. **Wzmocnienia Wiary z sukcesów** („automatycznie wzmocnione gdy czarujący wyrzuci ilość sukcesów będącą
     wielokrotnością poziomu zaklęcia”): ile Wzmocnień daje dwukrotność poziomu, jedno czy dwa? Przyjęte: Wzmocnienia =
@@ -645,7 +645,7 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 - **Trucizna z Sennika** („karę 1 kostki do testów Ataku do końca tury”): do końca której tury? Kara tylko w turze
   trującego prawie nic nie daje. Przyjęte: do końca następnej tury trutego.
 - **Trupi Dech**: strona podaje tylko opis fajki. Czy ma jakieś działanie? Przyjęte: sam opis.
-- **Magiczna Księga bądź Modlitewnik**: stoi w dziale Niezwykła Broń. Trafi do Foundry razem z magią (etap 5).
+- **Magiczna Księga bądź Modlitewnik**: stoi w dziale Niezwykła Broń. W Foundry to zwykłe przedmioty.
 
 ## Księga Bestii
 System liczy liczby z bloku bestii z jej atrybutów według wzorów ze strony Statystyki Bestii: Atak = Siła +
@@ -1130,7 +1130,7 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
      o tę akcję? Przyjęte: tak.
 249. **Prószenie**: czy Pył rzucony na puste pole też zużywa jedną z 4 dawek? Przyjęte: tak.
 
-## Liczenie: po przeglądzie etapu 2
+## Liczenie: warunki i formuły
 
 250. **Powrót do zdrowia w teście spornym**: czy wszystkie sukcesy liczą się jako Przebicia (Trudność 0)? Przyjęte: tak.
 251. **Gniew Morza użyty po własnej turze**: czy trwa co najmniej do następnej własnej tury? Przyjęte: tak, nie mija

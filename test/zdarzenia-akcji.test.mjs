@@ -1,4 +1,4 @@
-// Akcje i reakcje w pamięci walki (partia 1.2): czyste reguły i nowe warunki pamięci.
+// Akcje i reakcje w pamięci walki: czyste reguły i nowe warunki pamięci.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {

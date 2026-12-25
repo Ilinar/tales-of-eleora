@@ -1,4 +1,4 @@
-// Liczniki Okrzyków na postaciach: Rozegranie, Poskromienie, Blask Odbity, Tu cię mam (partia 4.10l w docs/PODRECZNIK-STAN.md).
+// Liczniki Okrzyków na postaciach: Rozegranie, Poskromienie, Blask Odbity, Tu cię mam.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

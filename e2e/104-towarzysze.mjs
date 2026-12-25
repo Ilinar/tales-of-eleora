@@ -1,6 +1,6 @@
 // Zwierzęcy Towarzysze (Władca Bestii): ramka na karcie, kopia bestii, prawa właściciela, Komendy, Więź Empatyczna,
 // śmierć jednej strony, zdolności typów (Psubrat, Sokolnik, Treser, Asan), Zasłona Towarzysza, okno atutu, ciemny motyw.
-// Źródło: docs/POSTEPY.md („Zwierzęcy Towarzysze”, obie części) i docs/BESTIE-STAN.md, etap B.
+// Źródło: docs/POSTEPY.md („Zwierzęcy Towarzysze”, obie części).
 // Uruchomienie: node 104-towarzysze.mjs [wzorzec nazwy kroku]. Konta: Gamemaster i Gracz. Własna scena „T8T Towarzysze”
 // (na końcu wraca poprzednio aktywna scena). Przedrostek aktorów: „T8T ”, kopie towarzyszy kończą się „(T8T …)”.
 import { przegladarka, zaloguj, Raport, kosci, arkusz, OUT, czekaj, az, eq, karta, kartaId, rzut, li, klik, cel, motyw, T, MOD } from "./pom.mjs";

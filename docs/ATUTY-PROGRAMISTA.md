@@ -175,5 +175,4 @@ Każde zadanie to: rodzaj albo cel w `config.mjs`, sprawdzanie, czysta funkcja z
    dolicza tylko różnicę pul, a modyfikator grupy (fizyczny/psychiczny) i kary ze stanów zostają ze starego
    atrybutu. Podpowiedź: w `zamianyAtrybutu` dolicz też różnicę modyfikatorów grup, z testem.
 
-Zanim dodasz kod, zajrzyj do `docs/PLAN.md` (etap 7). Większych mechanizmów (zwierzęcy towarzysze, obszary na mapie,
-nowe zasoby) nie zaczynaj bez ustaleń.
+Zanim dodasz kod, zajrzyj do `docs/STAN.md` i `docs/DECYZJE.md`. Większych mechanizmów (np. nowych zasobów) nie zaczynaj bez ustaleń.

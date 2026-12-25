@@ -1,5 +1,5 @@
 /**
- * Akcje i reakcje zapisywane w pamięci walki (docs/LICZENIE-STAN.md, partia 1.2). Czyste reguły bez globali Foundry;
+ * Akcje i reakcje zapisywane w pamięci walki. Czyste reguły bez globali Foundry;
  * zapis, karty w czacie i ruch żetonów są w walka/zdarzenia-akcji.mjs.
  */
 

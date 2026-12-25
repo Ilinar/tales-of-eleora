@@ -1,4 +1,4 @@
-// Premie dla sojuszników, kary u przeciwnika i Ataki Okazyjne innych postaci (partie 2.3–2.5 w docs/PODRECZNIK-STAN.md).
+// Premie dla sojuszników, kary u przeciwnika i Ataki Okazyjne innych postaci.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -17,7 +17,7 @@ const TRESC = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "con
 const tresc = sciezka => dokument(sciezka, rozbierz(fs.readFileSync(path.join(TRESC, sciezka), "utf8")));
 const skrypt = (s, zrodlo = s) => ({ skrypt: s, zrodlo, id: "" });
 
-test("skrypty i efekty nakładane z partii 2.3–2.5 są na właściwych poziomach treści", () => {
+test("skrypty i efekty nakładane są na właściwych poziomach treści", () => {
   const poziom = (plik, n) => tresc(plik).system.poziomy[n - 1];
   const obronca = n => poziom("archetypy/wojownik/obronca.md", n);
   assert.equal(obronca(1).czasowy.efekty[0].naPoziom, "parowanie");

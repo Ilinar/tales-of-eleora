@@ -1,15 +1,13 @@
-# Projekt: magia w obecnym kształcie ze strony
+# Jak działa magia w systemie
 
-Według tego projektu kolejni wykonawcy budują etap 5 z `docs/PODRECZNIK-PLAN.md`. Opisuje zasady ze strony
-https://talesofeleora.com/postac/ (rozdział „Magia” oraz archetypy Mag, Kapłan, Guślarz i Czarownik), przedmioty
-każdej formy magii, ich pliki w `content/`, sekcje na karcie postaci, przebieg rzucania, liczby do łatwej zmiany,
-podział pracy na partie, pytania do autora zasad i wybory do decyzji użytkownika.
+Opis zasad ze strony https://talesofeleora.com/postac/ (rozdział „Magia” oraz archetypy Mag, Kapłan, Guślarz
+i Czarownik) i tego, jak system je realizuje: przedmioty każdej formy magii, ich pliki w `content/`, sekcje na karcie
+postaci, przebieg rzucania, liczby do łatwej zmiany, pytania do autora zasad i dokonane wybory.
+Odsyłają tu komentarze w kodzie, więc nie zmieniaj numerów części.
 
-Decyzje użytkownika, na których stoi projekt, są w `docs/PODRECZNIK-PLAN.md` („Decyzje użytkownika”). Najważniejsze:
-magia według obecnej strony; zapowiedzianych zmian autora nie wprowadzamy, ale ich liczby są w jednym miejscu
-w `module/config.mjs`; każda forma magii to przedmioty, ale ma na karcie własną sekcję i własny przebieg; przedmiot
-`zaklecie` zostaje jako proste zaklęcie bez formuły; obszary zaklęć podpinamy w partii 5.5 do gotowego
-narzędzia obszarów (`module/walka/obszary.mjs`), a do tego czasu efekty nakłada się przyciskiem „Nałóż” na zaznaczone żetony; system śledzi, nie blokuje.
+Najważniejsze decyzje (`docs/DECYZJE.md`): magia działa według obecnej strony, a liczby, które autor zapowiedział
+zmienić, są w jednym miejscu w `module/config.mjs`; każda forma magii to przedmioty, ale ma na karcie własną sekcję
+i własny przebieg; przedmiot `zaklecie` zostaje jako proste zaklęcie bez formuły; system śledzi, nie blokuje.
 
 ## 1. Co mówi strona
 
@@ -179,7 +177,7 @@ Tabele Wybuchu Mocy: 4 emocje po 6 wyników.
     i można ją poprawić (darmowe Wzmocnienia). Dziś liczbę bierze `ileRazy` z całej karty
     (`module/rules/efekty-czasowe.mjs`), a jedna karta efektów formuły ma wiele słów z różnymi Wzmocnieniami.
 - **Cele**: jak dziś, żetony zaznaczone w chwili rzutu, a gdy ich nie było, przyciski „Nałóż na siebie” i „na
-  zaznaczone”. Obszary zaklęć: partia 5.5, przyciskiem „Połóż obszar” (`daneObszaruKarty` w `module/walka/obszary.mjs`).
+  zaznaczone”. Obszary zaklęć: przyciskiem „Połóż obszar” (`daneObszaruKarty` w `module/walka/obszary.mjs`).
 - **Karta efektów** (formuła Arkanów, Litania, Wywołanie, Wyładowanie) to osobna wiadomość bez rzutu, z kilkoma
   ramkami „Nałóż” (lista `nakladanie`), po jednej na słowo, Wezwanie albo Emanację.
 
@@ -526,7 +524,7 @@ Mag (110 zdolności z typami), Kapłan (40), Guślarz (40) i Czarownik (40) oraz
 działanie według mechanizmu. Kod mechanizmów jest gotowy (opis pól w `CONTRIBUTING.md`); wzory w treści: Ulubione
 Słowo i Podstawowa Formuła (`mag/_archetyp.md`), Wolne Słowa, Telekineza, Szkoła Iluzji, Potężna Inwokacja i Głos Boga,
 Podstawowa Inwokacja Kapłana i Guślarza, Upust Emocji i Potężne Rozładowanie, obszar Wiązki, Fali i Podstawowej
-Inwokacji. Resztę zdolności i atutów uzupełniają partie treści.
+Inwokacji.
 
 | Mechanizm | Przykłady | Jak |
 |---|---|---|
@@ -545,65 +543,7 @@ Inwokacji. Resztę zdolności i atutów uzupełniają partie treści.
 „Eksperyment” z karty Roll20 to Magia Eksperymentalna Wolnych Magów (poziom 3): `pula: magia` z `zaKazde` za
 Wzmocnienie.
 
-## 6. Partie etapu 5
-
-Partie z kodem idą po kolei. Partie samej treści mogą iść obok siebie (najwyżej trzy naraz), każda w swoim folderze,
-gdy kod ich typu jest już gotowy. Każda partia: `npm test`, dopiski „W Foundry”, pytania do autora w raporcie.
-
-**5.1 Wspólne zasady i „Nałóż”**
-- Pliki: `module/config.mjs` (`MAGIA`, `FORMY_MAGII`, cel `koncentracja`), `module/rules/magia.mjs`,
-  `module/data/actor.mjs` (`inkantacja`, `emocje`), `module/walka/magia.mjs` (stan, zerwanie, koniec, Ofiarowanie,
-  proste zaklęcie w śledzeniu), `module/walka/walka.mjs` (hooki), `module/data/items.mjs` i `tools/pola.mjs`
-  (`czasowy.obrazenia`), `module/rules/efekty-czasowe.mjs` i `module/walka/efekty-czasowe.mjs` (obrażenia, leczenie,
-  `razy` z danych ramki), `templates/actor/bitwa.hbs` (pasek „Trwa”, „Zerwij”), `lang/pl.json`, `CONTRIBUTING.md`.
-  Do tego: `module/rules/zdolnosci.mjs` i `module/walka/zdolnosci.mjs` (ramka „Ofiarowanie”), `module/tales-of-eleora.mjs`
-  (przyciski skutku Zerwania w czacie), `module/apps/arkusz-przedmiotu.mjs` i `templates/item/nakladany.hbs` (lista
-  obrażeń w efekcie nakładanym), `tools/import-tresci.mjs`. Emocje Dzikiej Magii w polu aktora wylicza
-  `EMOCJE_PODSTAWOWE`; `EMOCJE` z parami emocji złożonych dochodzi w 5.4a.
-- Testy czystych funkcji: `trudnoscZaklecia` w obu trybach, `koncentracjaDoMocy`, `poTurzeMagii` (bez zaklęcia, z
-  Inkantacją, bez Inkantacji przy Koncentracji 1 i 0), `skutekZerwania` dla każdej formy, `pomnozEfekt` z
-  `obrazenia`, `ileRazy` z `razy` w danych ramki. Plik `test/magia.test.mjs`, dopisy w `test/efekty-czasowe.test.mjs`.
-
-**5.2a Arkana: kod**
-- Typy `slowo` i `formula`: `system.json` (`documentTypes`), `module/tales-of-eleora.mjs`, `module/data/items.mjs`,
-  `tools/pola.mjs` (sprawdza `budowa` i folder grupy), `tools/import-tresci.mjs` (folder z grupy), `tools/build-packs.mjs`
-  (folder `arkana`, grupa z podfolderu), `core/module.json` (kompendium `arkana`), `KOMPENDIA_DO_WYBORU`,
-  `IKONY_PRZEDMIOTOW`, okno przedmiotu (`module/apps/arkusz-przedmiotu.mjs`, `templates/item/przedmiot.hbs`),
-  `templates/actor/czesci/magia-arkana.hbs`, `module/rules/arkana.mjs`, `module/walka/arkana.mjs`, `lang/pl.json`.
-- Narzędzie `npm run magia-ze-strony -- --forma arkana|wiara|emanacje|piesni` na wzór `bestie-ze-strony`: szkielety
-  plików ze strony, tekst słowo w słowo, poziom, grupa; istniejących nie nadpisuje. Bardzo skraca partie treści.
-- Kilka plików próbnych (Podstawowa Formuła, Uderzenie, Pocisk, Na Siebie, Zamknięcie) do testów.
-- Testy: `parsujBudowe` (wszystkie 10 zapisów ze strony), `nastepneMiejsca`, `ocenSlowo` (pasuje, poza kolejnością,
-  nowa formuła, Wolne Słowo, Zamknięcie), `czyKoniec`, `kartaWyzwolenia` (które słowa i które nowe), obrażenia za
-  porażkę, odchylenie z 1k8, import i budowanie nowych typów (`test/import-tresci.test.mjs`,
-  `test/kompendia.test.mjs`).
-
-**5.2b–f Arkana: treść** (`content/arkana/`, szkielety z narzędzia, efekty w nagłówku):
-b) 10 Formuł, Słowa Alokacji, Słowa Formuły (25); c) Intencje (43); d) Projekcje Formy, Iluzji i Pętające (36);
-e) Projekcje Transformacji, Słowa Wzrostu i Rozrostu (40); f) Słowa Żywiołów, Kontroli, Rozkazu, Zaklinania i Wizji
-(24).
-
-**5.3a Wiara: kod**
-- Typy `modlitwa` i `litania` (te same miejsca co w 5.2a), kompendium `wiara`, `templates/actor/czesci/magia-wiara.hbs`,
-  `module/rules/wiara.mjs`, `module/walka/wiara.mjs`, karta „Wezwania trwają” w `_onStartTurn`.
-- Testy: `wzmocnieniaWiary(sukcesy, poziom)`, `pasujaceLitanie` (Kapłan z kolejnością, Guślarz bez), powtórzone
-  Wezwanie, `trudnoscWywolania`, `poczatekTuryMagii` u Kapłana.
-
-**5.3b–c Wiara: treść**: b) 5 Inwokacji i 60 Wezwań; c) 60 Litanii.
-
-**5.4b–c Emanacje: treść**: b) podstawowe (70); c) złożone (61). Szkielety: `npm run magia-ze-strony -- --forma
-emanacje --grupa <emocja>`; wzory `dzika-magia/gniew/ogien.md`, `lanca-gniewu.md` i `wstret/izolacja.md` już są.
-Narzędzie zgłasza na stronie: Zawahanie i Fascynację bez wymagań (budowanie ich odrzuci, potrzebna decyzja autora),
-powtórzone nazwy w jednej emocji (Poświęcenie w Oddaniu, Inspiracja w Radości), Poziom inny niż część strony albo
-inny niż suma wymagań przy kilkunastu Emanacjach (pełna lista: `--lista`) i 24 Emanacje bez „Wzmocnienie:”.
-
-**5.5 Zdolności i atuty**: kod gotowy (część 5; testy w `test/magia-zdolnosci.test.mjs` i `test/import-tresci.test.mjs`).
-Treść: a) Mag i typy; b) Kapłan, Guślarz i typy; c) Czarownik i typy; d) 49 atutów magicznych; e) obszary pozostałych
-zaklęć (Projekcje, Inwokacje typów, Emanacje i Pieśni z obszarem).
-
-Na koniec etapu: pełne bramki i jeden przegląd całego etapu z porównaniem co najmniej co dziesiątej pozycji ze stroną.
-
-## 7. Pytania do autora zasad
+## 6. Pytania do autora zasad
 
 Do odpowiedzi system działa tak, jak opisuje „Przyjęte”.
 
@@ -669,7 +609,7 @@ Do odpowiedzi system działa tak, jak opisuje „Przyjęte”.
 
 Pytanie o przebicia w Arkanach jest już w `docs/PYTANIA-DO-AUTORA.md` („Zasady ogólne, walka i magia”, punkt 2).
 
-## 8. Wybory do decyzji użytkownika
+## 7. Wybory do decyzji Ilinara
 
 Każdy wybór działa do decyzji i jest łatwy do zmiany.
 
@@ -680,7 +620,7 @@ Każdy wybór działa do decyzji i jest łatwy do zmiany.
 2. **Zerwanie na końcu tury przy Koncentracji poniżej 0**: wybrano, że system sam kończy zaklęcie i pokazuje kartę
    Zerwania z przyciskiem skutku. Inna możliwość: tylko ostrzeżenie w czacie z przyciskiem „Zerwij”. Zmiana:
    `koniecTuryMagii` w `module/walka/magia.mjs`.
-3. **Słowo poza kolejnością formuły** (decyzja użytkownika): okno ostrzega, a po rzucie system zrywa zaklęcie (albo
+3. **Słowo poza kolejnością formuły** (decyzja Ilinara): okno ostrzega, a po rzucie system zrywa zaklęcie (albo
    zaczyna nową formułę, gdy słowo pasuje do jej początku), tak jak każe strona. Karta z 3 obrażeniami przychodzi też
    wtedy, gdy nic nie trwa, a mag zaczyna formułę od złego słowa. Kod: `ocenSlowo` w `module/rules/arkana.mjs`.
 4. **Jak inkantować słowo**: wybrano przyciski A/R przy każdym słowie na liście i „Zacznij” przy formule, która
@@ -708,7 +648,7 @@ Każdy wybór działa do decyzji i jest łatwy do zmiany.
 12. **Kompendia**: wybrano trzy nowe kompendia treści (Arkana, Wiara, Dzika Magia) i jedno tabel, wszystkie w module
     `core/`. Inna możliwość: jedno kompendium „Magia” z folderami. Zmiana: `core/module.json` i `PAKIET_FOLDERU`
     w `tools/build-packs.mjs`; po pierwszym wydaniu zmiana zerwie powiązania w światach.
-13. **Słowa o tej samej nazwie** (Cięcie, Trzaśnięcie, Wygaszenie, Ściana; decyzja użytkownika): nazwa zostaje ze strony,
+13. **Słowa o tej samej nazwie** (Cięcie, Trzaśnięcie, Wygaszenie, Ściana; decyzja Ilinara): nazwa zostaje ze strony,
     a na liście rozróżnia je grupa obok nazwy.
 14. **Inkantacja w reakcji**: wybrano przyciski A i R przy każdej Inkantacji, bez sprawdzania, czy zdolność na to
     pozwala. Inna możliwość: przycisk R tylko przy zdolności, która pozwala. Zmiana: szablony sekcji.

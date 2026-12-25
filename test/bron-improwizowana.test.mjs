@@ -1,4 +1,4 @@
-// Broń improwizowana (partia 4.10d w docs/PODRECZNIK-STAN.md): Przedłużenie Pięści i W drzazgi! Awanturnika.
+// Broń improwizowana: Przedłużenie Pięści i W drzazgi! Awanturnika.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

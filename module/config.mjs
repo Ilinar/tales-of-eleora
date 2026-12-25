@@ -650,7 +650,7 @@ export const PODROZ = {
 
 /**
  * Formy magii (docs/MAGIA-PROJEKT.md, część 2). `archetypy`: archetypy, które pokazują sekcję formy na karcie;
- * `typy`: typy przedmiotów tej formy (dochodzą w kolejnych partiach etapu 5); `slowa`: fragmenty pola „Typ magii”
+ * `typy`: typy przedmiotów tej formy; `slowa`: fragmenty pola „Typ magii”
  * prostego zaklęcia (`zaklecie`, małe litery), po których system rozpoznaje jego formę (skutek nieudanej Inkantacji
  * i Zerwania); `kolejnosc`: archetyp, który musi trzymać kolejność Wezwań w Litanii (Kapłan; Guślarz nie musi).
  * Forma „proste” to dotychczasowe zaklęcie bez formuły.
@@ -1597,7 +1597,7 @@ export const SKRYPTY_ATUTOW = {
   zwierzecaFlanka: { etykieta: "EL.Atut.skrypty.zwierzecaFlanka" },
   kociaFlanka: { etykieta: "EL.Atut.skrypty.kociaFlanka" },
   polflankaJakPelna: { etykieta: "EL.Atut.skrypty.polflankaJakPelna" },
-  // Położenie żetonów (partia 2.1, walka/polozenie.mjs, walka/polozenie-ruchu.mjs, walka/polozenie-tury.mjs):
+  // Położenie żetonów (walka/polozenie.mjs, walka/polozenie-ruchu.mjs, walka/polozenie-tury.mjs):
   // Trofeum z Dzika: Szarża wymaga 3 m zamiast 5 (warunek `poSzarzy`).
   krotkaSzarza: { etykieta: "EL.Atut.skrypty.krotkaSzarza" },
   // Kaczątko (tarcza w użyciu): użytkownik nie może zostać Osaczony (okno obrony nie daje kary Osaczenia), a jego użyta

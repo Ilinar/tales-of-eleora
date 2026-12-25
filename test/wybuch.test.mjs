@@ -1,4 +1,4 @@
-// Petardy i Miny na mapie (partia 8.2): strefy wybuchu, Pełna Moc, Opóźniony zapłon, Akademia w Żagwi, treść Sapera.
+// Petardy i Miny na mapie: strefy wybuchu, Pełna Moc, Opóźniony zapłon, Akademia w Żagwi, treść Sapera.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

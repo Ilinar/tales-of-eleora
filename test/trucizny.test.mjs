@@ -1,4 +1,4 @@
-// Dawki trucizny na broni i dłoniach (partia 4.10r w docs/PODRECZNIK-STAN.md).
+// Dawki trucizny na broni i dłoniach.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

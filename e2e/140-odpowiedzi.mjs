@@ -1,4 +1,4 @@
-// Plan testów docs/PLAN-TESTOW-ODPOWIEDZI-GRACZY.md (zmiany według odpowiedzi graczy), punkty 1.1–9.1.
+// Zmiany według odpowiedzi graczy (docs/ODPOWIEDZI-GRACZY.md).
 // Konta: Gamemaster i Gracz. Scena „T15 Odpowiedzi”, aktorzy z przedrostkiem „T15 ”. Ustawienia świata, które zmienia,
 // wracają na koniec. Uruchomienie: node 140-odpowiedzi.mjs [wyrażenie z nazwą kroku]; NOWE=1 tworzy postacie od nowa.
 import fs from "node:fs";

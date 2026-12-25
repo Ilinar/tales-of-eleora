@@ -1,4 +1,4 @@
-// Czas wolny (Okna): licznik akcji, Odpoczynek według strony, Opieka Medyczna i cechy plemion (partia 6.3).
+// Czas wolny (Okna): licznik akcji, Odpoczynek według strony, Opieka Medyczna i cechy plemion.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

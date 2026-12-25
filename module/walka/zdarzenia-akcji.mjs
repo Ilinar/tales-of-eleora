@@ -1,5 +1,5 @@
 /**
- * Akcje i reakcje w pamięci walki (docs/LICZENIE-STAN.md, partia 1.2): klej Foundry do czystych reguł
+ * Akcje i reakcje w pamięci walki: klej Foundry do czystych reguł
  * z rules/zdarzenia-akcji.mjs.
  * - Pozycje listy akcji z warunkiem z pamięci (pole `gdy` przy efektach „darmowe” i „reakcja”): podświetlenie na liście
  *   i ostrzeżenie przy użyciu bez warunku (śledzi, nie blokuje).
@@ -263,7 +263,7 @@ Hooks.on("moveToken", (zeton, ruch) => {
     await metryRundy(zeton, droga);
     await ruchNadpobudliwosci(zeton, walka);
     await prowokacjeRuchu(zeton, droga);
-    // Położenie po ruchu (partia 2.1): Postawa Czapli, Przyczajony w dymie, Postawa Strzelecka, Kontrola, Znienacka, Pogoń, Zamęt.
+    // Położenie po ruchu: Postawa Czapli, Przyczajony w dymie, Postawa Strzelecka, Kontrola, Znienacka, Pogoń, Zamęt.
     await polozeniePoRuchu(zeton, droga, walka);
   }).catch(err => console.error(`${SYSTEM_ID} | akcje po ruchu`, err));
 });

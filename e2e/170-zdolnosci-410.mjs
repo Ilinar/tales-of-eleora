@@ -1,4 +1,4 @@
-// Partie 4.10b–4.10j (zdolności typów: Pancerz i Przebicia, Przyjęcie, broń improwizowana, okno Okrzyku, ulgi, Dziki Ruch,
+// Zdolności typów, które potrzebowały własnego kodu (Pancerz i Przebicia, Przyjęcie, broń improwizowana, okno Okrzyku, ulgi, Dziki Ruch,
 // nokaut, Ataki Okazyjne z karty, Atak z Zaskoczenia z przebiegu walki). Samo konto MG z mapą.
 // Scena „T18 Zdolności”, postacie „T18 …” z prawdziwych wpisów kompendiów. Uruchomienie: node 170-zdolnosci-410.mjs [wyrażenie kroku]; NOWE=1 od nowa.
 import fs from "node:fs";

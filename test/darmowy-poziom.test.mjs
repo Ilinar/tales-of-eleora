@@ -1,4 +1,4 @@
-// Darmowy poziom umiejętności: Trening Bojowy i Wzrost Mocy (partia 4.10p w docs/PODRECZNIK-STAN.md).
+// Darmowy poziom umiejętności: Trening Bojowy i Wzrost Mocy.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

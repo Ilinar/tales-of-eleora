@@ -1,4 +1,4 @@
-// Pamięć zdarzeń w turze i rundzie (etap 2.6): zapis zdarzeń, warunki „po Przygotowaniu”, liczby dla „zaKazde”,
+// Pamięć zdarzeń w turze i rundzie: zapis zdarzeń, warunki „po Przygotowaniu”, liczby dla „zaKazde”,
 // „traktowany tak, jakbyś wykonał Przygotowanie” i skutki kolejnych trafień (Krwawe Rany, W Punkt, Rozerwanie).
 import { test } from "node:test";
 import assert from "node:assert/strict";

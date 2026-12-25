@@ -1,5 +1,5 @@
 /**
- * Zasięg i liczba celów Okrzyku (partia 4.10e): zwykle 3 m i 1 cel (config.OKRZYK), więcej z efektów
+ * Zasięg i liczba celów Okrzyku: zwykle 3 m i 1 cel (config.OKRZYK), więcej z efektów
  * `statystyka: zasiegOkrzyku` (Doniosły Głos) i `limit: celeOkrzyku` (Dwa Słowa, Trzecia Komenda). Okno Okrzyku tylko
  * ostrzega (walka/testy.mjs → przeprowadzTest); „Nałóż” dalej trafia w zaznaczone żetony (śledzi, nie blokuje).
  */
@@ -33,7 +33,7 @@ export function uwagiOkrzyku({ wskazane = 0, daleko = [], zasieg, cele }) {
   return uwagi;
 }
 
-/* ---------- Okrzyki na postaciach (partia 4.10l) ---------- */
+/* ---------- Okrzyki na postaciach ---------- */
 
 /** Tu cię mam (Prowokator): tyle różnych Okrzyków musi działać na przeciwnika. */
 export const TU_CIE_MAM_OKRZYKI = 3;
@@ -69,7 +69,7 @@ export function sojusznicyZOkrzykiem(postacie = [], twojeOkrzyki = [], nazwa = "
     && nazwaOkrzyku(e.nazwa) === szukana)).length;
 }
 
-/* ---------- Skutki Okrzyków po nałożeniu i po trafieniu (partia 4.10m) ---------- */
+/* ---------- Skutki Okrzyków po nałożeniu i po trafieniu ---------- */
 
 /** Zagubienie (Wichrzyciel): najwyżej tyle poziomów Osłabienia (limit stanu). */
 export const ZAGUBIENIE_MAX = 3;

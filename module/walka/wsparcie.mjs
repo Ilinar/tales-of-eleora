@@ -2,7 +2,7 @@
  * Wspieranie (podręcznik, „Wspieranie”): każdy sukces wspierającego daje testującemu 1 dodatkową kość, a krytyczna
  * porażka wspierającego oznacza porażkę całego testu. Zwykle pomaga najwyżej jedna osoba (limit w ustawieniach).
  *
- * W Foundry kolejność jest odwrotna niż w zasadach (decyzja użytkownika 2026-12-16): testujący rzuca, potem pomocnik
+ * W Foundry kolejność jest odwrotna niż w zasadach (docs/DECYZJE.md): testujący rzuca, potem pomocnik
  * klika „Wesprzyj” na jego karcie i rzuca tą samą umiejętnością, a dodatkowe kości dorzuca się do karty testu.
  * Rachunek wychodzi ten sam.
  */

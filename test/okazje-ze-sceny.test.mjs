@@ -1,4 +1,4 @@
-// Ataki Okazyjne postaci spoza ataku: Zawiązanie Walką, Odpowiedz strzałem!, Dobijający strzał (partia 4.10k w docs/PODRECZNIK-STAN.md).
+// Ataki Okazyjne postaci spoza ataku: Zawiązanie Walką, Odpowiedz strzałem!, Dobijający strzał.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

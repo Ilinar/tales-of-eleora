@@ -1,4 +1,4 @@
-// Darmowe działania z plemienia: Dziki Ruch (partia 4.10g w docs/PODRECZNIK-STAN.md).
+// Darmowe działania z plemienia: Dziki Ruch.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

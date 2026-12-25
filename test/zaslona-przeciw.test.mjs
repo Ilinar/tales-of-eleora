@@ -1,4 +1,4 @@
-// Zasłona przeciw jednej postaci (partia 4.10c w docs/PODRECZNIK-STAN.md): Przyjęcie Gwardzisty.
+// Zasłona przeciw jednej postaci: Przyjęcie Gwardzisty.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

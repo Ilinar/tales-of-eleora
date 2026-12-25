@@ -1,4 +1,4 @@
-// Atak Okazyjny z karty po ataku i obronie (partia 4.10i w docs/PODRECZNIK-STAN.md).
+// Atak Okazyjny z karty po ataku i obronie.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -71,7 +71,7 @@ test("karta ataku: Finta z Celowania zapisanego przy celu, Riposta z reakcji obr
   assert.deepEqual(wynikCelu({ atak }, { obrona: { ...obrona, reakcja: "obrona" } }, { sukcesy: 1 }).okazje, undefined);
 });
 
-test("skrypty partii 4.10i są w config i na właściwych poziomach treści", () => {
+test("skrypty są w config i na właściwych poziomach treści", () => {
   for (const s of ["wscieklyAtak", "finta", "mistrzWojny", "riposta", "odpowiedz", "karcenie", "przygotowanyAtak"]) assert.ok(SKRYPTY_ATUTOW[s]?.etykieta, s);
   assert.equal(poziom("archetypy/wojownik/berserker.md", 3).skrypt, "wscieklyAtak");
   assert.equal(poziom("archetypy/wojownik/fechmistrz.md", 3).skrypt, "finta");

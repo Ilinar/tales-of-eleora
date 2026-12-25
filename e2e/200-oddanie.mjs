@@ -1,4 +1,4 @@
-// Partia 6.7 „Oddanie inicjatywy” i poprawki etapu 6.
+// Oddanie inicjatywy i poprawki czasu wolnego.
 // MG i Gracz z mapą (scena „T21 Oddanie”, aktywowana na czas testu). Postacie i żetony „T21 …”.
 // Uruchomienie: node 200-oddanie.mjs [wyrażenie kroku, np. "^(02|06)"]; NOWE=1 tworzy postacie od nowa.
 import fs from "node:fs";

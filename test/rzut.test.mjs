@@ -1,4 +1,4 @@
-// Rzut preparatem (partia 3.2): odchylenie, „broń” rzutu, zdolności Piromana i Sapera, Akademia w Żagwi, Bombardowanie.
+// Rzut preparatem: odchylenie, „broń” rzutu, zdolności Piromana i Sapera, Akademia w Żagwi, Bombardowanie.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

@@ -4,6 +4,7 @@
   "type": "module",
   "description": "System Tales of Eleora dla Foundry VTT",
   "license": "MIT",
+  "engines": { "node": ">=24" },
   "scripts": {
     "test": "node --test \"test/**/*.test.mjs\"",
     "build-packs": "node tools/build-packs.mjs",

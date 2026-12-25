@@ -1,4 +1,4 @@
-// Suite 240: stage 4 of docs/LICZENIE-STAN.md (new effect kinds): attribute levels (pools, Health, drop after end with
+// Suite 240: new effect kinds: attribute levels (pools, Health, drop after end with
 // whisper), healing, removing states with right-click undo, duration to end of spell/combat/state, immunity (and manual
 // change by MG), Siła Unieruchomienia with Wyzwolenie, Koncentracja, Lojalność/Zemsta/Gniew, attack shapes, choice windows.
 // MG + Gracz. Run: node straznik.mjs "240::240-efekty.mjs [step regex]"

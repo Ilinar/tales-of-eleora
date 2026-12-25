@@ -1,4 +1,4 @@
-// Pancerz, Odporność i Przebicia w karcie ataku (partia 4.10b w docs/PODRECZNIK-STAN.md): przebicie Pancerza za
+// Pancerz, Odporność i Przebicia w karcie ataku: przebicie Pancerza za
 // Przebicia (Czyste Cięcia), mniejsza Odporność za Celowanie (Mordercza Celność) i Żabi Skok (Odrzucenie atakującego).
 import { test } from "node:test";
 import assert from "node:assert/strict";

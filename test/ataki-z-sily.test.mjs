@@ -1,4 +1,4 @@
-// Ataki z obrażeniami z Siły: Rogi i Uścisk raka (partia 4.10o w docs/PODRECZNIK-STAN.md).
+// Ataki z obrażeniami z Siły: Rogi i Uścisk raka.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

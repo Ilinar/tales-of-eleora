@@ -1,4 +1,4 @@
-// Bestiariusz (POSTEPY.md: „Bestie”, „Cały Bestiariusz”, „Bestiariusz (tego automat jeszcze nie sprawdzał)”, docs/BESTIE-STAN.md):
+// Bestiariusz (POSTEPY.md: „Bestie”, „Cały Bestiariusz”, „Bestiariusz (tego automat jeszcze nie sprawdzał)”):
 // przegląd całego kompendium (foldery, karty, ikony), przyciski akcji bestii z kosztem i „Nałóż”, dymek czatu,
 // premie z cech (Obrona, Zręczność, Percepcja), warunki celu (Krwawi, bestia, Celowanie), Ciemność, Atak Dziobem,
 // Zamaszysty Atak i Schwytanie z samych Przebić, premia Leśnego Kamuflażu.

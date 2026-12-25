@@ -1,4 +1,4 @@
-// Etap 8: obszary na mapie. Konto Gamemaster (+ Gracz przy kładzeniu bez MG-a). Postacie „T10 …”, scena „T10 kwadraty”.
+// Obszary na mapie. Konto Gamemaster (+ Gracz przy kładzeniu bez MG-a). Postacie „T10 …”, scena „T10 kwadraty”.
 // Uruchomienie: node 110-obszary.mjs [wyrażenie z nazwą kroku]
 import { przegladarka, zaloguj, Raport, kosci, OUT, czekaj, az, T, MOD, li, motyw } from "./pom.mjs";
 import { scena, pokaz, zetony, bezCelow, postac, zamknijOkna, zrzut, karta as kartaPostaci } from "./pomoc-105-106.mjs";

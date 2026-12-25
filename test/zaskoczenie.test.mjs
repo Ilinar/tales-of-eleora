@@ -1,4 +1,4 @@
-// Atak z Zaskoczenia, flanka i Oznaczenie z przebiegu walki (partia 4.10j w docs/PODRECZNIK-STAN.md).
+// Atak z Zaskoczenia, flanka i Oznaczenie z przebiegu walki.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

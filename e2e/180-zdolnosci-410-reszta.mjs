@@ -1,4 +1,4 @@
-// Partie 4.10k–4.10r, Władca Bestii po przepisaniu, poprawki z przeglądu etapu 4 i 6.2 Podróż.
+// Zdolności typów, które potrzebowały własnego kodu (dalsza część), Władca Bestii i Podróż.
 // MG z mapą (scena „T19 Zdolności”, postacie „T19 …” z prawdziwych wpisów kompendiów); krok „g” loguje też Gracza.
 // Uruchomienie: node 180-zdolnosci-410-reszta.mjs [wyrażenie kroku]; NOWE=1 tworzy postacie od nowa.
 import fs from "node:fs";

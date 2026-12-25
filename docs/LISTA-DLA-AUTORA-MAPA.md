@@ -173,5 +173,5 @@ Numery ze spisu pochodzą z `docs/LISTA-DLA-AUTORA-SPIS.md`. Litery (a), (b) ozn
 
 - Cała część „Do poprawki w systemie” w `docs/PYTANIA-DO-AUTORA.md`: dotyczy naszego programu, a nie zasad, więc z założenia zlecenia nie trafia do autora.
 - Archetypy, wpis o różnych zapisach nagłówków poziomów („Poziom 3 –”, „**Poziom 3** –” itp.): to tylko wygląd na stronie, a treść w repozytorium jest już ujednolicona, więc autor nie musi nic rozstrzygać.
-- Atuty, punkt 33 (odsyłacz do pytań z `docs/ATUTY-PROJEKT-POZIOM-3.md`): to sam odsyłacz, a jego treść weszła jako pytania 14, 15, 17, 18, 84 i 85.
+- Atuty, punkt 33 (odsyłacz do pytań o Zwierzęcych Towarzyszy i obszary na mapie): to sam odsyłacz, a jego treść weszła jako pytania 14, 15, 17, 18, 84 i 85.
 - Przesłuchania (Hart a Wola, zgłoszona przy sprawdzaniu strony): nie ma tej sprawy w `docs/`, więc zgodnie ze źródłami zlecenia jej nie dodałem.

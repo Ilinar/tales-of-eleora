@@ -1,4 +1,4 @@
-// Położenie żetonów (etap 3.1): sąsiedztwo, odległość, zasięg broni białej, flanka, Osaczenie, liczby z mapy
+// Położenie żetonów: sąsiedztwo, odległość, zasięg broni białej, flanka, Osaczenie, liczby z mapy
 // i treść zdolności, które z nich korzystają.
 import { test } from "node:test";
 import assert from "node:assert/strict";

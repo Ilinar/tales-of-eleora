@@ -1,4 +1,4 @@
-// Zdolności z obszarem na mapie (etap 8.3 i 8.5): Pył i Oliwy Cienia, Piromana i Mazari, stożki i linie.
+// Zdolności z obszarem na mapie: Pył i Oliwy Cienia, Piromana i Mazari, stożki i linie.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

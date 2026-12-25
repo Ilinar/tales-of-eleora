@@ -1,4 +1,4 @@
-// Liczenie przez system: stan celu i własny stan, wynik ataku (partie 2.2 i 2.3 w docs/LICZENIE-STAN.md).
+// Liczenie przez system: stan celu i własny stan, wynik ataku.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { WARUNKI_GDY } from "../module/config.mjs";
@@ -50,7 +50,7 @@ test("lista akcji: 3 znaczniki Celowania i wskazany Zaskoczony albo bez Reakcji"
   assert.equal(warunkiCelowania([], { stany: {}, reakcje: 1 }).wskazanyZaskoczonyLubBezReakcji, false);
 });
 
-// Partia 2.3: wynik ataku.
+// Wynik ataku.
 import { wierszeStanowZAtutow } from "../module/rules/atuty.mjs";
 import { poUdanymParowaniu, nakladaniePoTrafieniu, okazjeZeSceny, atakiOkazyjne, obrazeniaKietlicza } from "../module/rules/skrypty.mjs";
 

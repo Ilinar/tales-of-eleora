@@ -2,7 +2,7 @@
  * Inicjatywa (talesofeleora.com, „Statystyki” i „Walka / Rozpoczęcie Walki”): rzut tyloma k6, ile wynosi Intuicja,
  * wyniki się sumuje. Remis: wyższa Intuicja, potem Zręczność, potem los. Bez globali Foundry (testy w Node).
  *
- * Bonus (np. Mikstura z Szałwii Bojowej) dodajemy do wyniku, jak w karcie Roll20 (decyzja użytkownika).
+ * Bonus (np. Mikstura z Szałwii Bojowej) dodajemy do wyniku, jak w karcie Roll20 (docs/DECYZJE.md).
  * Podręcznik mówi o „liczbie kości z uwzględnieniem modyfikatorów”: do potwierdzenia z autorem.
  */
 

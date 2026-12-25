@@ -1,4 +1,4 @@
-// Celowanie na wszystkich przeciwnikach i wiadomość po nokaucie (partia 4.10h w docs/PODRECZNIK-STAN.md).
+// Celowanie na wszystkich przeciwnikach i wiadomość po nokaucie.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -53,7 +53,7 @@ test("działania po nokaucie: własny atak daje wszystkie, atak towarzysza tylko
   assert.deepEqual(dzialaniaPoNokaucie(undefined), []);
 });
 
-test("skrypty partii 4.10h są w config i na właściwych poziomach treści", () => {
+test("skrypty są w config i na właściwych poziomach treści", () => {
   for (const s of ["mistrzowskaSzermierka", "postrachBitwy", "zmyslZabojcy", "znikajace"]) assert.ok(SKRYPTY_ATUTOW[s]?.etykieta, s);
   assert.equal(poziom("archetypy/wojownik/fechmistrz.md", 10).skrypt, "mistrzowskaSzermierka");
   assert.equal(poziom("archetypy/wojownik/berserker.md", 10).skrypt, "postrachBitwy");

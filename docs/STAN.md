@@ -62,7 +62,7 @@ przejmie: `docs/LICZENIE-STAN.md`.
   Kruk, Krugar, Bazyliszek, Strzyga, Płanetnik.
 - Święty Młot i Grzmot pokazują w oknie ataku po trzy wiersze o wartości 0. Liczą dobrze, ale może to mylić. Trzeba
   zdecydować, czy łączyć je w jeden.
-- [przed przeniesieniem do `docs/`: sprawdzić w aktualnym `docs/PLAN.md`, części „Do zrobienia”, czy coś doszło]
+- Sprawdzenie przy stole: lista w `docs/POSTEPY.md`. Tam jest też to, czego nie sprawdził automat.
 
 ## Gdzie co jest
 

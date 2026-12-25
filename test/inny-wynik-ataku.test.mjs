@@ -1,4 +1,4 @@
-// Inny wynik ataku (partia 2.2 w docs/PODRECZNIK-STAN.md): obrażenia z obrony dla atakującego, przekierowanie,
+// Inny wynik ataku: obrażenia z obrony dla atakującego, przekierowanie,
 // Przebicia zamiast obrażeń, podwójne Przebicia i kilka broni miotanych.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -18,7 +18,7 @@ const skrypt = (s, zrodlo = s) => ({ skrypt: s, zrodlo, id: "" });
 const karta = (efekty = {}, bron = {}) => ({ atak: { bron: { obrazenia: 4, typ: "fizyczne", rodzaje: [], ...bron }, efekty, cele: [] } });
 const obrona = (o = {}) => ({ sukcesy: 1, pancerz: 2, odpornosc: 0, ochrona: {}, reakcja: "obrona", ...o });
 
-test("skrypty zdolności z partii 2.2 są na właściwych poziomach treści", () => {
+test("skrypty zdolności są na właściwych poziomach treści", () => {
   const poziom = (plik, n) => tresc(plik).system.poziomy[n - 1].skrypt;
   assert.equal(poziom("archetypy/wojownik/obronca.md", 5), "walniecieTarcza");
   assert.equal(poziom("archetypy/wojownik/obronca.md", 9), "potezneWalniecie");

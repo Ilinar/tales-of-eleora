@@ -1,4 +1,4 @@
-// Trening w Oknie: zniżka PD z testu i jej rozliczenie z darmowym poziomem (partia 6.6 w docs/PODRECZNIK-STAN.md).
+// Trening w Oknie: zniżka PD z testu i jej rozliczenie z darmowym poziomem.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

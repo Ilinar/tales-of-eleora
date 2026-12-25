@@ -1,4 +1,4 @@
-// Zdarzenia magii w pamięci walki (docs/LICZENIE-STAN.md, partia 1.1): zdarzenia Inkantacji, kto nie prowokuje nią
+// Zdarzenia magii w pamięci walki: zdarzenia Inkantacji, kto nie prowokuje nią
 // Ataku Okazyjnego, warunki okna zaklęcia, podpowiedzi przy Inkantacji za Reakcję i liczenia zdolności Magów,
 // Kapłanów, Guślarzy i Czarowników.
 import { test } from "node:test";

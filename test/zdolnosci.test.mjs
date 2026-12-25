@@ -90,7 +90,7 @@ test("lista postaci: poziomy do osiągniętego, droga Mazari, atuty, broń, okrz
   assert.equal(z["Okrzyk jako reakcja"].opis, "<p>Okrzyk &lt;w reakcji&gt;.</p>");
   assert.equal(z["Okrzyk Bojowy"].uzycie, "okrzyk");
   assert.equal(z.Przygotowanie.wywolanie, "przygotowanie");
-  // Uścisk raka (akcja Ataku) to test Siły, nie atak bronią (partia 4.10o).
+  // Uścisk raka (akcja Ataku) to test Siły, nie atak bronią.
   assert.equal(z["Uścisk raka"].wywolanie, "atakAtrybutem");
   assert.ok(!toAtak(z["Uścisk raka"]));
   assert.ok(!toAtak(z["Niosący Pył"]));

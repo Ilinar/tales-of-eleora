@@ -1,4 +1,4 @@
-// Test ciągły w oknie testu (partia 6.4 w docs/PODRECZNIK-STAN.md).
+// Test ciągły w oknie testu.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

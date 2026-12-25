@@ -1,6 +1,6 @@
 # Spis pytań do autora z numerami
 
-Źródło: `docs/PYTANIA-DO-AUTORA.md` i `docs/ATUTY-PROJEKT-POZIOM-3.md`. Numery są stałe; używa ich mapa `docs/LISTA-DLA-AUTORA-MAPA.md`.
+Źródło: `docs/PYTANIA-DO-AUTORA.md`. Numery są stałe; używa ich mapa `docs/LISTA-DLA-AUTORA-MAPA.md`.
 
 ## Atuty i zdolności
 
@@ -78,7 +78,7 @@
 - **AT-72**: **Dotknięty Mgłą: Olbrzym**: „Siła i Wytrzymałość rosną o 1 poziom”: Wytrzymałość to tu punkty Wytrzymałości (odporność na Zatrucie), czy Krzepa? Przyjęte: Siła +1 i 1 punkt Wytrzymałości.
 - **AT-73**: **Odmieniony**: „neguje kary do życia” znosi tylko utratę Zdrowia z mutacji, czy też utratę Splendoru? Przyjęte: tylko Zdrowia; Splendor z mutacji i kara 2 Splendoru z Odmienionego się sumują.
 - **AT-74**: **Dotknięty Mgłą: Kozie Nogi** i kalectwa nóg: czy „testy Biegania” to testy umiejętności Bieganie? Przyjęte: tak.
-- **AT-75**: **Zwierzęcy Towarzysze i obszary na mapie**: sześć pytań (własne akcje towarzysza, Komenda Atakuj przy kilku towarzyszach, obrażenie Ogłuszające z więzi, rozmiary obszarów Pyłu, Oliwy i Petardy, działanie na rzucającego, zasięg Sztandaru) jest w `docs/ATUTY-PROJEKT-POZIOM-3.md`, w częściach „Pytania do autora zasad”. Do odpowiedzi te atuty mają sam opis.
+- **AT-75**: **Zwierzęcy Towarzysze i obszary na mapie**: sześć pytań (własne akcje towarzysza, Komenda Atakuj przy kilku towarzyszach, obrażenie Ogłuszające z więzi, rozmiary obszarów Pyłu, Oliwy i Petardy, działanie na rzucającego, zasięg Sztandaru) jest niżej, w pytaniach P3-1…P3-6. Do odpowiedzi te atuty mają sam opis.
 - **AT-76**: **Licencjonowany Mag**: czy umiejętność „Magia” to Arkana? Przyjęte: tak, Arkana na 2 poziomie.
 - **AT-77**: **Trening Magiczny**: czy zastępuje tylko umiejętność bojową na 2 poziomie i Specjalizację w broni z Treningu Rycerskiego? Przyjęte: tak; resztę Treningu Rycerskiego postać zachowuje.
 - **AT-78**: **Oburęczność**: czy „walczysz wręcz” znaczy walkę bez broni? Przyjęte: tak.
@@ -208,7 +208,7 @@ Wstęp do tej części: System liczy liczby z bloku bestii z jej atrybutów: Ata
 - **ZT-7**: **Treser, Odsłonienie** („obniżają Obronę przeciwnika o 1”): czy każdy taki Atak obniża Obronę o kolejny punkt, czy obniżenie jest jedno? Przyjęte: system tego nie liczy, MG obniża Obronę ręcznie.
 - **ZT-8**: **Sokolnik, Oślepienie** („Przebicia w tym Ataku są Obrażeniami”): czy obrażenia to same Przebicia (bez obrażeń ataku ptaka), jak przy Schwytaniu Psa? Przyjęte: tak, różnicę MG poprawia ręcznie.
 
-## Zwierzęcy Towarzysze i obszary na mapie (`docs/ATUTY-PROJEKT-POZIOM-3.md`)
+## Zwierzęcy Towarzysze i obszary na mapie
 
 P3-1…P3-3 dotyczą Zwierzęcych Towarzyszy, P3-4…P3-6 obszarów na mapie (Pył, Oliwa, Petarda, Sztandar).
 

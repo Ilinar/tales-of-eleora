@@ -1,4 +1,4 @@
-// Liczenie przez system: ekwipunek, karta postaci i pierwsza tura walki (partia 2.5 w docs/LICZENIE-STAN.md).
+// Liczenie przez system: ekwipunek, karta postaci i pierwsza tura walki.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -102,7 +102,7 @@ test("Inkantacja w reakcji przy słowie bez zdolności: ostrzeżenie", () => {
     .some(u => u.klucz === "EL.ZdarzeniaMagii.reakcjaBezZdolnosci"), false);
 });
 
-// Dokończenie partii 2.5: Mnich, Okrzyk Obronny, Paraliż Bojowy, Dwugłos, Stróżyciel, Litania Słusznej Odpowiedzi,
+// Także: Mnich, Okrzyk Obronny, Paraliż Bojowy, Dwugłos, Stróżyciel, Litania Słusznej Odpowiedzi,
 // Pierwszy i Ostatni.
 import { rozladowaniePozycji, najwiecejZPozycji } from "../module/rules/emocje.mjs";
 import { razyOkrzykuObronnego } from "../module/rules/okrzyki.mjs";

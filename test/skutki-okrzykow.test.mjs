@@ -1,4 +1,4 @@
-// Skutki Okrzyków po nałożeniu i po trafieniu: Zagubienie, Rozbrojenie, Dorżnięcie, Podtrzymanie (partia 4.10m w docs/PODRECZNIK-STAN.md).
+// Skutki Okrzyków po nałożeniu i po trafieniu: Zagubienie, Rozbrojenie, Dorżnięcie, Podtrzymanie.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

@@ -1,4 +1,4 @@
-// Okno Okrzyku: zasięg, liczba celów i umiejętność (partia 4.10e w docs/PODRECZNIK-STAN.md).
+// Okno Okrzyku: zasięg, liczba celów i umiejętność.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

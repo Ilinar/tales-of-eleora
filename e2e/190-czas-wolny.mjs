@@ -1,4 +1,4 @@
-// Partie 6.3–6.6: Czas wolny (Okno), test ciągły, Praca i Trening.
+// Czas wolny (Okno), test ciągły, Praca i Trening.
 // MG + Gracz (każdy we własnej przeglądarce, bez mapy). Postacie „T20 …”. Krok „bez MG” wylogowuje MG i idzie ostatni.
 // Uruchomienie: node 190-czas-wolny.mjs [wyrażenie kroku]; NOWE=1 tworzy postacie od nowa.
 import fs from "node:fs";

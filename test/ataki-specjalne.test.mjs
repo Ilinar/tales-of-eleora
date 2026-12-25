@@ -1,4 +1,4 @@
-// Ataki specjalne (partia 3.3): linia od atakującego, Na Przestrzał i zdolności typów Strzelca, cele Młyńca i Szpicy.
+// Ataki specjalne: linia od atakującego, Na Przestrzał i zdolności typów Strzelca, cele Młyńca i Szpicy.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

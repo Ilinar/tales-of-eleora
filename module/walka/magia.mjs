@@ -12,7 +12,7 @@
  * spadek Koncentracji w turze bez Inkantacji i Zerwanie na końcu tury (koniecTuryMagii, woła walka/walka.mjs),
  * Zerwanie z kartą skutku według formy (zerwijZaklecie), koniec zaklęcia (koniecZaklecia) i Ofiarowanie.
  * Skutek dla rzucającego (obrażenia, Zmęczenie) nakłada przycisk na karcie czatu, więc MG może go pominąć.
- * Eksperyment z Roll20 wróci jako zdolność typu.
+ * Eksperyment z Roll20 to Magia Eksperymentalna Wolnych Magów (poziom 3).
  */
 import { ATRYBUTY, UMIEJETNOSCI, MAGIA, SYSTEM_ID, WARUNKI_GDY } from "../config.mjs";
 import { warunkiWlasne } from "./polozenie.mjs";

@@ -1,4 +1,4 @@
-// Poprawki po uwagach testerów (Sowa, 24.12.2026), partia 4.10a i regresja dcb14c8.
+// Poprawki po uwagach testerów (Sowa, 24.12.2026).
 // Samo konto MG z mapą. Scena „T16 Sowa”, aktorzy z przedrostkiem „T16 ”. Uruchomienie: node 150-sowa.mjs [wyrażenie kroku]; NOWE=1 od nowa.
 import fs from "node:fs";
 import { przegladarka, zaloguj, Raport, kosci, czekaj, az, li, T, MOD, motyw } from "./pom.mjs";
@@ -511,7 +511,7 @@ await krok("9 migracja: stare „uzyta: true” to 1 Zasłona", async () => {
   await zamknijOkna(mg);
 });
 
-// ---------- 10. Partia 4.10a ----------
+// ---------- 10. Zdolności typów ----------
 async function reakcjaAtak(n, nazwa, { bron = null, kosc = [6, 5, 5, 5, 5, 5, 5, 5, 5], R0 = 1 } = {}) {
   await reset([n]);
   await mg.evaluate(([n, R0]) => game.actors.getName(n).update({ "system.reakcje.wartosc": R0 }), [n, R0]);
