@@ -1,0 +1,114 @@
+# Obowiązujące decyzje
+
+Tu jest to, co Ilinar (właściciel projektu) postanowił o działaniu i wyglądzie systemu, i założenia, na których stoi
+kod. Bez zgody Ilinara tego nie zmieniamy. Sprawy, w których system działa według rozsądnego wyboru, ale decyzji
+jeszcze nie ma, są w `docs/DO-DECYZJI.md`. Pytania o zasady gry: `docs/PYTANIA-DO-AUTORA.md`, a odpowiedzi graczy:
+`docs/ODPOWIEDZI-GRACZY.md`.
+
+Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawiaj obok.
+
+## Cały system
+
+- To system Foundry, nie moduł. Działa na samym Foundry v14, bez żadnych dodatkowych modułów.
+- Obsługa jest wzorowana na systemie WFRP4e: okno testu z listą modyfikatorów, karta wyniku w czacie, test sporny
+  i obrażenia przyciskiem, stany z poziomami na żetonie. Wzorujemy się na działaniu, kodu nie kopiujemy.
+- **System śledzi, nie blokuje.** Przekroczone limity, brak Akcji albo niespełnione wymagania podświetla albo ostrzega
+  o nich, ale pozwala grać dalej.
+- **System nie nakłada efektów sam.** Pokazuje przycisk „Nałóż”, a klika gracz albo MG. Ustawienie świata „Nakładanie
+  efektów i stanów” może to zmienić.
+- Ruchu żetonów system nie wykonuje. Sąsiedztwo, flankę i zasięg broni białej sprawdza na mapie i zaznacza w oknie,
+  a gracz może to odznaczyć.
+- Teksty zasad ma móc zmieniać autor, który nie zna JavaScriptu ani Foundry. Dlatego treść jest w `content/`, a rodzaj
+  efektu, z którego korzysta wiele wpisów, da się dodać i zmienić także w oknie przedmiotu w Foundry.
+- Treść pochodzi ze strony https://talesofeleora.com, słowo w słowo. Karta z Roll20 jest wzorem układu i wyliczeń, nie treści.
+
+## Testy i walka
+
+- Obrona ma dwa tryby w ustawieniach świata: „Rzut sporny” (domyślny) i „Stały próg”. Remis wygrywa atakujący, a 0 : 0
+  to chybienie. Przytomna postać broni się zawsze co najmniej 2 kośćmi, nieprzytomna wcale. Obronę można rzucić z karty także bez ataku.
+- W trybie progu modyfikatory i stany zmieniają próg tak samo, jak w trybie spornym zmieniają liczbę kości.
+- Drugi rodzaj obrażeń nazywa się **Obuchowe**, choć strona pisze „Ogłuszające”.
+- Obuchowe zadane Oszołomionemu najpierw zmniejsza Odporność, a potem liczą się jako Fizyczne.
+- Zaskoczony cel dostaje +1 obrażenie; system nie sprawdza, czy miał wolną reakcję.
+- Broń bez podanego typu zadaje obrażenia Obuchowe, gdy jest Obuchowa i nie jest Sieczna ani Kolna. W innych
+  przypadkach Fizyczne.
+- Krwawienie nakłada się najwyżej 3 razy, każde z własnym poziomem i czasem. Razem zadają najwyżej 3 obrażenia na koniec tury.
+- Bonus do Inicjatywy dodaje się do wyniku, a nie do liczby kości. Remis rozstrzyga Intuicja, potem Zręczność, potem los.
+- Zaskoczenie wszystkich na początku walki to zasada domowa, domyślnie wyłączona.
+- **Rany:** wiersz tabeli zależy od tego, jak głęboko Zdrowie spadło poniżej 0. Postać na 0 od obrażeń Fizycznych krwawi do
+  zatamowania albo uleczenia i dopiero potem sprawdza się tabelę. Same Obuchowe dają tylko Nieprzytomność.
+  Śmierć oznacza MG przyciskiem na karcie rany; system tylko podaje wynik.
+- **Test sporny poza walką:** dwa gotowe rzuty łączy menu prawego przycisku na czacie, a wynik jest na karcie pierwszego.
+  Przed testem umiejętności na cel można się bronić tak jak przed atakiem.
+- **Wspieranie:** pomocnik rzuca po teście, przyciskiem „Wesprzyj”. Domyślnie pomaga jedna postać.
+- **Celowanie** jest osobno na każdego przeciwnika. Przepada tylko przy ataku na niego, a lista znika po walce.
+  Przeciwnik trafia na nią przez wskazanie żetonu i „Celuj” albo przeciągnięcie na kartę. Przy ataku na kilka celów
+  premię daje pierwszy z nich.
+- **Kości z Precyzji** ustawia się na karcie postaci. Pierwsza to zwykłe Celowanie w limicie 3, następne są ponad limit.
+- **Ładowanie broni:** nowa broń jest nienaładowana. Stan zmienia się klikiem na znaczku, bez kosztu. Zacięta broń wymaga
+  dwa razy tyle Przeładowania co zwykle; potem jest odblokowana i naładowana. Kość Heroizmu, która podniesie wynik strzału do progu, zdejmuje zacięcie.
+- Każda broń ma dwa przyciski: A zużywa Akcję, R Reakcję. R jest zawsze, bez sprawdzania uprawnień.
+- Odpoczynek: każdy sukces testu Krzepy leczy 1 obrażenie Fizyczne.
+
+## Karta i lista akcji
+
+- Zakładki jak na Roll20: Postać, Bitwa, Archetyp, Ekwipunek, Doświadczenie i „Wszystko”.
+- Umiejętności to stałe pola na karcie, a nie przedmioty.
+- **Lista akcji i reakcji** liczy się na bieżąco z tego, co postać ma na karcie. Niczego nie zapisuje. Kliknięcie wysyła
+  opis na czat i zużywa Akcję albo Reakcję. Podstawowe akcje są osobną grupą, którą autor zmienia w `content/akcje/`.
+- Receptur nie ma na liście akcji, bo to przepisy.
+- Zaklęcia, okrzyki i receptury to przedmioty przeciągane na kartę. Gracz może też utworzyć własny przyciskiem „+”.
+- Skrypty z Roll20 (pasek zdrowia, portret na żeton) celowo pominięte.
+
+## Tworzenie i rozwój postaci
+
+- Trzy limity PD: Cechy, Zdolności i wspólny. Każdy na start 50. PD na start (200) i limity ustawia MG dla świata,
+  a w kreatorze może je zmienić dla jednej postaci i gracz, i MG.
+- „Stwórz postać” na liście aktorów tworzy własną postać i otwiera kreator. Za gracza bez uprawnienia tworzy ją MG, który
+  jest w grze. Zwykłe „Utwórz aktora” otwiera kartę bez kreatora.
+- Każdy wybór w kreatorze od razu zapisuje się na karcie. Niewydane PD przepadają po zakończeniu; można to odznaczyć.
+- Plemię daje cechy i przedmioty bez kosztu PD. Trofeum z narodzin działa zawsze i nie liczy się do trzech noszonych.
+- Zakupy liczą się do limitu ze stanu, także rzeczy dodane ręcznie. Sakiewka jest osobno.
+- Atut może na początku gry dać albo zabrać pieniądze, rzeczy i umiejętności. U gotowej postaci system najpierw pyta.
+- Poziom typu kosztuje 10 × nowy poziom, z opcją 5 × w ustawieniach. Archetyp ma poziom swojego typu. Zmiana typu w tym
+  samym archetypie zachowuje poziom.
+
+## Atuty
+
+- W kompendium są wszystkie atuty ze strony. Czego system nie liczy, mówi dopisek „W Foundry: …”.
+- Atut o rozbudowanym, jednorazowym działaniu ma własny kod (pole `skrypt`). Okno atutu pokazuje tylko, który.
+- Każdy wariant to osobny atut, np. „Tatuaż Mazari: Żaba”. Grupa wariantów poza Szkołami Fechtunku ma też pusty atut,
+  który po dodaniu pyta o wariant.
+- Tatuaż Skorpiona zostaje pod nazwą ze strony, więc pusty atut „Tatuaż Mazari” go nie pokazuje.
+- Premia zależna od sytuacji to pozycja do zaznaczenia w oknie rzutu. Sam zaznacza się tylko warunek, który system zna.
+
+## Magia
+
+- Magia działa według obecnej strony. Autor zapowiedział zmiany (każde Wzmocnienie podnosi Trudność o 2, Koncentracja
+  zmniejsza Moc tylko wtedy, gdy jest ujemna, inne liczby w zaklęciach). Nie wprowadzamy ich, ale te liczby są w jednym
+  miejscu w `module/config.mjs`, a liczby zaklęć w plikach treści.
+- Każda forma magii ma na karcie własną sekcję i własny przebieg. **Arkana:** każde Słowo Mocy to osobny przedmiot, formuła
+  też, a po całej formule karta w czacie ma efekty wszystkich słów. **Wiara** działa już w trakcie wypowiadania.
+- Zwykłe zaklęcie bez formuły zostaje, bo mają je starsze światy.
+- Magiczne Gesty to reakcja na liście. Kliknięte przed Inkantacją chronią Koncentrację i dodają Kości Gestów; przepadają
+  z nową turą.
+- „Eksperyment” z karty Roll20 to zdolność Magia Eksperymentalna Wolnych Magów (poziom 3). Osobnego przycisku nie ma.
+
+## Zwierzęcy Towarzysze
+
+- Towarzysz działa tylko na Komendy. Są przyciskami na liście akcji właściciela.
+- Żetonem bestii rusza i rzuca za nią gracz, który jest jej właścicielem.
+- Obrażenie z więzi zadaje przycisk „Zadaj”, nie system. Nie wraca ono do pierwszej strony.
+- Koszt więzi gracz wpisuje ręcznie w PD.
+
+## Obszary na mapie
+
+- Obszar kładzie na mapie gracz, przyciskiem z karty czatu albo z karty postaci. Żetony w środku stają się celami.
+- Efekt nakłada się przyciskiem „Nałóż”, także gdy ktoś wejdzie w obszar później. System liczy czas obszaru i sam go usuwa.
+- Minę widzą wszyscy.
+- Rozmiary: Oliwa 3 × 3 pola, Pył 5 × 5, Petarda 5 × 5 w trzech strefach.
+
+## Bestie
+
+- Gdy liczby bestii na stronie nie zgadzają się z zasadami, nie poprawiamy ich sami. Pytanie idzie do autora.
+- Limity Akcji i Reakcji bestii wpisuje MG. Pomysł, żeby rosły z Intuicją, czeka, aż autor opisze to w podręczniku.

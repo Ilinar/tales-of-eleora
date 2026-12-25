@@ -14,3 +14,11 @@
 3. [ ] `CLAUDE.md` wystarczający bez prywatnych zasad.
 4. [ ] `README.md`, `package.json`, `tools/deploy-local.mjs`.
 5. [ ] Pamięć Claude, przegląd, próba nowej osoby, próba w Foundry.
+
+## Szkice do kroku 2
+- `DECYZJE.szkic.md` i `STAN.szkic.md` w tym folderze: do `docs/` trafią razem z usunięciem starych planów. Porównane z kodem;
+  zdania bez potwierdzenia w kodzie ani w dokumentach usunięte.
+- Przed przeniesieniem przeczytać od nowa `docs/PLAN.md` („Do zrobienia”), `docs/DO-DECYZJI.md` i `docs/WATPLIWOSCI-NA-RANO.md`,
+  bo inne sesje mogły je zmienić.
+- Do poprawienia przy okazji: `docs/POSTEPY.md` pisze, że Eksperyment „wróci jako zdolność typu” (już jest: Magia
+  Eksperymentalna), to samo komentarz na początku `module/walka/magia.mjs`.
