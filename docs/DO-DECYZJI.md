@@ -768,8 +768,8 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   polach stoi jej żeton, z położenia zapisanego w scenie. Nałożenia, które już są (także samoczynne przed położeniem
   pól), się wlicza; gdy jest ich tyle co pól, każde kliknięcie dodaje jedno. Promienia zaczepienia (10 m i 5 m więcej
   za Wzmocnienie) system nie sprawdza, a pola mogą na siebie zachodzić. Kolejność rozliczania pól to kolejność
-  nałożeń. Inne możliwości: jedno kliknięcie zawsze jedno nałożenie (liczy gracz) albo kładzenie kwadratu siatki
-  kliknięciem zamiast podglądu linii. Zmiana: pole `obszar.pola` w `content/arkana/projekcje-formy/deszcz.md`,
+  nałożeń. Na siatce kwadratowej pole to dokładnie kliknięta kratka (`ksztaltObszaru` w `module/rules/obszary.mjs`).
+  Inna możliwość: jedno kliknięcie zawsze jedno nałożenie (liczy gracz). Zmiana: pole `obszar.pola` w `content/arkana/projekcje-formy/deszcz.md`,
   `polozPola` w `module/walka/obszary.mjs`, `nalozeniaZPol` w `module/rules/obszary.mjs`.
 - **Bez karty zostały**: Zionięcie i Trujący Rzyg (stożek bez skutków po położeniu), Ognista Ścieżka (podpalone pola
   nie są obszarem na mapie), Bomba Odłamkowa (strona nie mówi, gdzie są rogi zasięgu), Nić Zwątpienia (nie dotyczy

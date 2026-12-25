@@ -426,6 +426,8 @@ Pola (w nawiasach `{ }` albo wcięte pod `obszar:`):
   formule Arkanów „Nałóż” nowych słów działa na każdą postać tyle razy, na ilu polach z tej karty stoi jej żeton;
 - `polaZaWzmocnienie`: ile pól więcej za każde Wzmocnienie.
 
+Linia nie dłuższa i nie szersza niż jedno pole kładzie się na siatce kwadratowej jako jedna cała kratka.
+
 ```yaml
 obszar: { ksztalt: linia, metry: 3, zaWzmocnienie: 3, szerokosc: 5 }   # Fala: pas 5 m na 3 m, +3 m za Wzmocnienie
 obszar: { ksztalt: stozek, metry: 3, zaPrzesycenie: 1 }   # Ryk Narwii: stożek 3 m, +1 m za Przesycenie

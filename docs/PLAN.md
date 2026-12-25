@@ -75,10 +75,7 @@ Najdziwniejsze atuty dostają krótki skrypt.
 
 1. **Zioła** (etap 7.4 w `docs/PODRECZNIK-STAN.md`): strona zasad ich nie opisuje, czekają na autora.
 2. **Poprawki i życzenia z testów** (`docs/UWAGI-Z-TESTOW.md`).
-3. **Sprawdzić w grze to, czego automat nie kliknął** po pracy nad liczeniem warunków: Przez Wodę bez Spojrzenia
-   w formule z Intencją, Poza Granice, Pewny Chwyt, Kontrczarowanie, Żywa Woda, Nieustająca Łaska Żercy, Radosna
-   Ofiara, Wyładowanie Barda z Dźwiękiem Emocji, Trening w Oknie z wolnymi PD, Deszcz (kładzenie pól i nałożenia).
-   Okno ataku pokazuje przy Świętym Młocie i Grzmocie po trzy wiersze o wartości 0 (po jednym na część efektu):
+3. **Święty Młot i Grzmot w oknie ataku** pokazują po trzy wiersze o wartości 0 (po jednym na część efektu):
    działa, ale może mylić; do decyzji, czy łączyć je w jeden.
 
 Kolejność ustalona z użytkownikiem 2026-12-16:

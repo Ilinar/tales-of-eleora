@@ -26,8 +26,7 @@ w oknie testu, na karcie i w czacie, ale niczego nie blokuje.
 - **Formuły Arkanów:** okno ostrzega przed słowem, które łamie zasadę formuły, np. przed powtórzoną Intencją.
 - **Rozwój:** karta ostrzega, gdy umiejętność przekracza limit, a Trening pokazuje, ile PD brakuje.
 
-**Co sprawdzić najpierw:** przycisk „Oznacz jako martwą” i większe obszary Emanacji, bo tych dwóch rzeczy nikt jeszcze nie
-sprawdził w Foundry. Potem Osaczenie i zaznaczenia w oknie testu: czy nie pojawiają się wtedy, gdy nie powinny.
+**Co sprawdzić najpierw:** Osaczenie i zaznaczenia w oknie testu: czy nie pojawiają się wtedy, gdy nie powinny.
 
 **Pytanie do Was:** na początku każdej tury Kapłana jego Przekleństwo może dołożyć celowi kolejny poziom Zmrożenia albo Osłabienia,
 najwyżej do 3. Czy tak gracie, czy to za mocne?

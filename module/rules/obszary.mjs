@@ -83,7 +83,8 @@ export const naPiksele = (metry, siatka = {}) => n(metry) / (n(siatka.metryNaPol
  * - `kolo`: emanacja wokół jednego pola o środku (x, y), promień w metrach;
  * - `emanacja`: wokół żetonu `zeton` ({x, y, width, height, shape} w pikselach i polach, jak dokument żetonu);
  * - `stozek`: od punktu (x, y) w kierunku `rotacja` (stopnie, 0 = w prawo), długość w metrach, kąt `kat`;
- * - `linia`: od punktu (x, y), długość w metrach, szerokość `szerokosc` w metrach.
+ * - `linia`: od punktu (x, y), długość w metrach, szerokość `szerokosc` w metrach. Linia mieszcząca się w jednym polu
+ *   kratki (Deszcz: 1 × 1 m) to samo to pole: początek linii Foundry przyciąga co pół pola, więc leżałaby między polami.
  * @param {{ksztalt: string, metry: number, kat?: number, szerokosc?: number, rotacja?: number}} o
  * @param {{rozmiar?: number, metryNaPole?: number, ksztaltPola?: number}} siatka
  * @param {{x?: number, y?: number, zeton?: object|null}} [miejsce]  środek w pikselach albo żeton
@@ -100,6 +101,10 @@ export function ksztaltObszaru({ ksztalt, metry, kat = 90, szerokosc = 1, rotacj
     case "stozek":
       return { type: "cone", x, y, radius: Math.max(1, promien), angle: Math.min(360, Math.max(1, n(kat))), rotation: n(rotacja), curvature: "round", gridBased: true };
     case "linia":
+      if (siatka.typ === SIATKA_KWADRATOWA && promien <= rozmiar && naPiksele(szerokosc, siatka) <= rozmiar) {
+        return { type: "emanation", base: { type: "token", x: Math.round(x - rozmiar / 2), y: Math.round(y - rozmiar / 2), width: 1, height: 1,
+          shape: n(siatka.ksztaltPola) }, radius: 0, gridBased: true };
+      }
       return { type: "line", x, y, length: Math.max(1, promien), width: Math.max(1, naPiksele(szerokosc, siatka)), rotation: n(rotacja), gridBased: true };
     default:
       // Koło: emanacja wokół jednego pola, żeby środkiem było pole, a nie róg kratki.

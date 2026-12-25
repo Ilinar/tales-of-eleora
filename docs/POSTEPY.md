@@ -77,6 +77,12 @@ odpowiedzi doświadczonych graczy. Błędy znalezione przez automat są poprawio
 tylko w zasięgu broni, flankowania z atutem Pięściarz, Ciężaru w podróży, podróży woźnicy ani listy pacjentów Opieki
 Medycznej z bieżącej sceny.
 
+**Wersja 0.14.0: po wydaniu automat sprawdził w Foundry (25 grudnia 2026)** przycisk „Oznacz jako martwą”, obszar Fali Mocy
+rosnący za Przesycenia, Deszcz, Przez Wodę bez Spojrzenia, Poza Granice, Pewny Chwyt, Kontrczarowanie, Żywą Wodę,
+Nieustającą Łaskę Żercy, Radosną Ofiarę, Dźwięk Emocji Barda i Trening z wolnymi PD. Znalazł jeden błąd: pole Deszczu
+kładło się między kratkami i mogło trafić dwie sąsiednie postacie. Po poprawce pole zajmuje dokładnie tę kratkę, którą klikniecie.
+W wersji 0.14.0 tej poprawki jeszcze nie ma.
+
 ## Instalacja
 
 Instaluje tylko MG, w Foundry v14 (v13 obsługiwała tylko wersja 0.2.1):

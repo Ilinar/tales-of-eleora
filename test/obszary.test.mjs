@@ -98,6 +98,13 @@ test("kształt stożka i linii: długość z metrów, kąt, szerokość, kierune
     { type: "cone", x: 10, y: 20, radius: 300, angle: 90, rotation: 45, curvature: "round", gridBased: true });
   assert.deepEqual(ksztaltObszaru({ ksztalt: "linia", metry: 4, szerokosc: 1 }, kratka, { x: 0, y: 0 }),
     { type: "line", x: 0, y: 0, length: 400, width: 100, rotation: 0, gridBased: true });
+  // Linia w jednym polu kratki (Deszcz) to samo pole pod kursorem; dłuższa, szersza albo bez siatki zostaje linią.
+  const pole = ksztaltObszaru({ ksztalt: "linia", metry: 1, szerokosc: 1 }, kratka, { x: 850, y: 550 });
+  assert.deepEqual(pole, { type: "emanation", base: { type: "token", x: 800, y: 500, width: 1, height: 1, shape: 4 }, radius: 0, gridBased: true });
+  assert.equal(ksztaltZProsby(pole).radius, 0);
+  for (const [o, s] of [[{ metry: 2, szerokosc: 1 }, kratka], [{ metry: 1, szerokosc: 3 }, kratka], [{ metry: 1, szerokosc: 1 }, bezSiatki]]) {
+    assert.equal(ksztaltObszaru({ ksztalt: "linia", ...o }, s).type, "line");
+  }
   // Zerowa długość nie daje pustego kształtu.
   assert.equal(ksztaltObszaru({ ksztalt: "stozek", metry: 0 }, kratka).radius, 1);
 });
