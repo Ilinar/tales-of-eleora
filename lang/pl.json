@@ -1017,6 +1017,8 @@
       "wymaganaMocOpis": "Ile punktów Mocy tej emocji trzeba skupić, żeby wyładować Emanację"
     },
     "Wiara": {
+      "heroizmUdana": "{nazwa}: dodatkowe sukcesy zmieniają nieudaną Inkantację w udaną. Świętokradztwa nie było, a zaklęcie trwa dalej.",
+      "heroizmInneZaklecie": "{nazwa} ma już inne trwające zaklęcie, więc Inkantacja nie zostanie dokończona.",
       "nalozenieDloniPodtytul": "Test Magii: 1 punkt leczenia za każde 3 sukcesy",
       "nalozenieDloniBezLitanii": "Nie trwa Litania: Nałożenia Dłoni używasz po Inwokacji.",
       "kartaNalozeniaDloni": "{nazwa}, {zdolnosc}: {sukcesy} sukcesów leczy {ile} pkt. Zaznacz sąsiadującą postać i kliknij „Nałóż”.",

@@ -899,24 +899,33 @@ export function zarejestrujEfektyCzasowe() {
  * Zaklęcie: efekty, które nałożył ten rzucający (`uzywajacy`), u wszystkich postaci. Walka: efekty uczestników
  * (`aktorzy`: uuid) i efekty, które nałożył któryś z nich. Wykonuje aktywny MG; zdjęte trafiają do czatu.
  */
-async function zdejmijTrwajace({ trwaDo, uzywajacy = "", aktorzy = [] }, nadawca = game.user.id) {
+async function zdejmijTrwajace({ trwaDo, uzywajacy = "", aktorzy = [], zwrot = "" }, nadawca = game.user.id) {
   if (trwaDo === "zaklecie" && !uprawniony(nadawca, uzywajacy)) return;
   if (trwaDo === "walka" && !game.users.get(nadawca)?.isGM) return;
   const uczestnicy = new Set(aktorzy);
+  const zdjete = [];
   for (const a of wszyscyAktorzy()) {
     const efekty = a.items.filter(i => i.type === "efekt");
     const ids = trwaDo === "zaklecie" ? efektyKonczace(efekty, { trwaDo, uzywajacy })
       : efektyKonczace(efekty, { trwaDo }).filter(id => uczestnicy.has(a.uuid) || uczestnicy.has(a.items.get(id)?.system.uzywajacy));
     if (!ids.length) continue;
     const nazwy = ids.map(id => a.items.get(id)?.name).filter(Boolean).join(", ");
+    if (zwrot) zdjete.push(...ids.map(id => ({ aktor: a.uuid, dane: a.items.get(id).toObject() })));
     await a.deleteEmbeddedDocuments("Item", ids);
     const e = foundry.utils.escapeHTML;
     await naCzat(F("EL.Efekt.minal", { nazwa: e(a.name), efekty: e(nazwy) }), { aktor: a });
   }
+  // Kość Heroizmu może jeszcze odwrócić nieudany test Wiary (walka/wiara.mjs → dokonczWiare): efekty czekają na karcie testu.
+  const karta = zdjete.length ? game.messages.get(zwrot) : null;
+  if (karta?.isOwner) await karta.setFlag(SYSTEM_ID, "zdjeteEfekty", zdjete);
 }
 
-/** Koniec zaklęcia postaci (walka/magia.mjs): jej efekty „do końca zaklęcia” znikają (u aktywnego MG). */
-export const koniecEfektowZaklecia = aktor => wykonajUMG("zdejmijTrwajace", { trwaDo: "zaklecie", uzywajacy: aktor.uuid });
+/**
+ * Koniec zaklęcia postaci (walka/magia.mjs): jej efekty „do końca zaklęcia” znikają (u aktywnego MG). `zwrot`: id karty
+ * nieudanego testu, na której zostaje ich zapis do przywrócenia.
+ */
+export const koniecEfektowZaklecia = (aktor, zwrot = "") =>
+  wykonajUMG("zdejmijTrwajace", { trwaDo: "zaklecie", uzywajacy: aktor.uuid, zwrot });
 
 /** Koniec walki (walka/walka.mjs, u aktywnego MG): efekty „do końca walki” jej uczestników znikają. */
 export const koniecEfektowWalki = walka => zdejmijTrwajace({ trwaDo: "walka", aktorzy: uczestnicyWalki(walka) });

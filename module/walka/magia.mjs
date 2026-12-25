@@ -25,7 +25,7 @@ import { wybuchyPoZerwaniu } from "../rules/emocje.mjs";
 import { daneNakladania, zadajObrazeniaEfektu, koniecEfektowZaklecia } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "../czat/socket.mjs";
-import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis } from "../czat/cofanie.mjs";
+import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis, wpisyZastosowan, cofnijZastosowanie } from "../czat/cofanie.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
 import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { razyOkrzykuObronnego } from "../rules/okrzyki.mjs";
@@ -217,9 +217,10 @@ function formaSkutku(aktor, inkantacja) {
  * wybuchyPoZerwaniu).
  * @param {"reczne"|"koncentracja"|"nowe"|"nieudana"|"kolejnosc"|"brakEmanacji"} powod
  * @param {{forma?: string, emanacja?: {emocja: string}|null}} [o]  forma skutku, gdy nie wynika ze stanu (nieudana
- *   Inkantacja bez trwającego zaklęcia); emanacja: Emanacja z nieudanego Wyładowania
+ *   Inkantacja bez trwającego zaklęcia); emanacja: Emanacja z nieudanego Wyładowania; zwrot: id karty testu, który Kość
+ *   Heroizmu może odwrócić (walka/efekty-czasowe.mjs → koniecEfektowZaklecia)
  */
-export async function zerwijZaklecie(aktor, powod = "reczne", { forma = null, emanacja = null } = {}) {
+export async function zerwijZaklecie(aktor, powod = "reczne", { forma = null, emanacja = null, zwrot = "" } = {}) {
   const m = aktor.system.magia;
   if (!m) return null;
   const ink = m.inkantacja ?? {};
@@ -229,7 +230,7 @@ export async function zerwijZaklecie(aktor, powod = "reczne", { forma = null, em
   await aktor.update(zmianyKoncaZaklecia(ink.forma || doSkutku));
   await zapiszKoniecFormuly(aktor, ink);
   // Efekty „do końca zaklęcia” (Gwałtowny Wzrost, Kształt Bestii) znikają razem z zaklęciem.
-  if (ink.forma) await koniecEfektowZaklecia(aktor);
+  if (ink.forma) await koniecEfektowZaklecia(aktor, zwrot);
   const skutek = skutekZerwania(doSkutku);
   const nazwa = ink.nazwa || L("EL.Magia.zaklecie");
   const tekst = [`<p>${F("EL.Magia.zerwanieCzat", { nazwa: esc(aktor.name), zaklecie: esc(nazwa) })} ${esc(L(`EL.Magia.powod.${powod}`))}</p>`];
@@ -326,7 +327,29 @@ async function wykonajSkutek({ wiadomosc, co, ile = null }, nadawca) {
     opis: napisSkutku(dane, co) });
 }
 
+/**
+ * Kość Heroizmu odwróciła nieudany test Wiary (walka/wiara.mjs → dokonczWiare), więc Zerwania nie było: przycisk skutku
+ * znika z karty Zerwania, przyjęty skutek (Zmęczenie) jest cofany, a zdjęte efekty „do końca zaklęcia” wracają.
+ * Wykonuje aktywny MG: Zmęczenie mógł przyjąć kto inny niż ten, kto wydał Kość.
+ * @param {{test: string}} o  id karty testu z flagą `wiaraPorazka`
+ */
+async function wycofajZerwanie({ test }, nadawca) {
+  const karta = game.messages.get(test);
+  const p = karta?.getFlag(SYSTEM_ID, "wiaraPorazka");
+  if (!p || !autorWiarygodny(karta, p.aktor) || !uprawniony(nadawca, p.aktor) || !wykonawcaMoze(p.aktor)) return;
+  const zerwanie = game.messages.get(p.zerwanie);
+  if (zerwanie?.getFlag(SYSTEM_ID, "skutekMagii")?.aktor === p.aktor && wiadomoscDoZapisu(zerwanie)) {
+    for (const w of wpisyZastosowan(zerwanie)) await cofnijZastosowanie({ wiadomosc: zerwanie.id, klucz: w.klucz }, w.kto);
+    await zerwanie.unsetFlag(SYSTEM_ID, "skutekMagii");
+  }
+  for (const { aktor, dane } of karta.getFlag(SYSTEM_ID, "zdjeteEfekty") ?? []) {
+    const a = await fromUuid(aktor);
+    if (a?.isOwner && !a.items.has(dane._id)) await a.createEmbeddedDocuments("Item", [dane], { keepId: true });
+  }
+}
+
 export function zarejestrujMagie() {
+  zarejestrujWKolejce("wycofajZerwanie", wycofajZerwanie);
   zarejestrujWKolejce("skutekMagii", wykonajSkutek);
   // Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk skutku wraca.
   zarejestrujRodzajCofania("skutekMagii", (message, { dane }) =>

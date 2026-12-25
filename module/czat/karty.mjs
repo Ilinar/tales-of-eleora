@@ -1038,6 +1038,16 @@ export async function uzyjHeroizmu(message, { brawura = false, lza = false } = {
   }
   const przed = atakMsg && kartaZWiadomosci(atakMsg);
   await zmienKarte(message, { typ: "heroizm", sukcesy, brawura, lza });
+  // Nieudana Inkantacja Wiary, którą ta kość zmieniła w udaną: Litania wraca i Inkantacja się kończy (walka/wiara.mjs).
+  if (message.getFlag(SYSTEM_ID, "wiaraPorazka") && !ocenKarte(karta).zdany) {
+    const po = foundry.utils.deepClone(karta);
+    OPERACJE.heroizm(po, { sukcesy, brawura, lza });
+    const ocena = ocenKarte(po);
+    if (ocena.zdany) {
+      const { dokonczWiare } = await import("../walka/wiara.mjs");
+      await dokonczWiare(message, ocena);
+    }
+  }
   // Heroizm na karcie obrony podnosi też obronę na karcie ataku.
   if (karta.odpowiedz) {
     const atak = game.messages.get(karta.odpowiedz.wiadomosc);

@@ -146,7 +146,7 @@ async function brakPostaci(uzytkownik, znacznik) {
  * musi pasować wiadomość i przycisk, a cofa MG albo ten, kto kliknął. Najpierw usuwa zapis i znacznik, potem odwraca
  * zmiany: cofnięcie przerwane w połowie nie odejmie pul drugi raz. Kroki, które się nie udały, dostaje MG szeptem.
  */
-async function cofnij({ wiadomosc, klucz }, nadawca) {
+export async function cofnijZastosowanie({ wiadomosc, klucz }, nadawca) {
   const message = game.messages.get(wiadomosc);
   const uzytkownik = game.users.get(nadawca);
   const znacznik = wpisZastosowania(wpisyZastosowan(message), klucz);
@@ -179,5 +179,5 @@ async function cofnij({ wiadomosc, klucz }, nadawca) {
 }
 
 export function zarejestrujCofanie() {
-  zarejestrujWKolejce("cofnij", cofnij);
+  zarejestrujWKolejce("cofnij", cofnijZastosowanie);
 }
