@@ -14,6 +14,6 @@ Każdy Brakujący sukces w teście spornym (przeciw Obronie) powoduje zniesienie
 
 **Wzmocnienie:** Każde Wzmocnienie pozwala Wzmocnić (raz) wszystkie wypowiedziane w tej formule słowa Intencji.
 
-*W Foundry: test idzie jako test sporny z zaznaczonym celem: cel rzuca Obronę jak przy ataku. Przy porażce karta podaje, o ile metrów i w którą stronę zaklęcie zboczyło. Premie i kary Ataku Dystansowego oraz reakcje Ucieczki osób w obszarze rozlicza gracz z MG. Darmowe Wzmocnienia Intencji dopisz w polu „Ile razy” przy każdej Intencji na karcie efektów.*
+*W Foundry: test idzie jako test sporny z zaznaczonym celem: cel rzuca Obronę jak przy ataku. Przy porażce karta podaje, o ile metrów i w którą stronę zaklęcie zboczyło. Premie i kary Ataku Dystansowego rozlicza gracz z MG. Reakcja Ucieczki to Odskok: gdy zaklęcie zadaje obrażenia, postacie w położonym obszarze mają na karcie efektów przycisk „Odskok”. Wybrana postać też może go mieć, ale nie klikaj go przy niej, bo broniła się już Obroną. Przy innych zaklęciach użyj Odskoku z listy reakcji. Darmowe Wzmocnienia Intencji dopisz w polu „Ile razy” przy każdej Intencji na karcie efektów.*
 
 Źródło: Postać, część „Magia Arkanów”.

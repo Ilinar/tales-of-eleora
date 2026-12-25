@@ -60,7 +60,7 @@ Możesz poświęcić 3 Przesycenia, aby raz Wzmocnić wyzwalaną Emanację. Moż
 
 Gdy wykonujesz Rozładowanie, możesz zdecydować się wykonać Erupcję Mocy – gdy Rozładowujesz Moc w ten sposób, efekt Rozładowania dotyka wszystkich postaci w odległości metra od ciebie.
 
-*W Foundry: kliknij „Rozładowanie” jak zwykle. Karta w czacie poda skutek dla jednej postaci, a ty zastosuj go do każdej postaci w odległości metra od ciebie.*
+*W Foundry: kliknij „Rozładowanie” jak zwykle. Przed kliknięciem wskaż klawiszem T wszystkie postacie w odległości metra od ciebie: karta w czacie będzie miała przycisk „Nałóż” dla każdej z nich. Przy Gniewie „Połóż obszar” zaznacza jedno pole, więc do Erupcji wpisz w okienku promień 1 m i połóż obszar na swoim polu. Przy Radości przesuńcie żetony sami.*
 
 ## Poziom 5 – Pełne Wyładowanie
 
@@ -86,7 +86,7 @@ Doskonale panujesz nad swoimi emocjami. Gdy Wyładowujesz tylko jedną Podstawow
 
 Od tej pory możesz wykonać Potężną Erupcję emocji, która wyzwala efekt wyładowanej Emocji na wszystkich polach w odległości 2 metrów od Ciebie.
 
-*W Foundry: kliknij „Rozładowanie” jak zwykle. Karta w czacie poda skutek dla jednej postaci, a ty zastosuj go do każdej postaci w odległości 2 metrów od ciebie.*
+*W Foundry: kliknij „Rozładowanie” jak zwykle. Przed kliknięciem wskaż klawiszem T wszystkie postacie w odległości 2 metrów od ciebie: karta w czacie będzie miała przycisk „Nałóż” dla każdej z nich. Przy Gniewie „Połóż obszar” zaznacza jedno pole, więc do Potężnej Erupcji wpisz w okienku promień 2 m i połóż obszar na swoim polu. Przy Radości przesuńcie żetony sami.*
 
 ## Poziom 9 – Szybkie Oczyszczenie
 

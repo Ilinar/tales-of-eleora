@@ -609,6 +609,9 @@ export function zarejestrujObszary() {
   };
   Hooks.on("createRegion", region => {
     poZmianie(region);
+    // Karta, z której położono obszar, rysuje się od nowa: przyciski „Odskok” dla postaci w środku (walka/odskok.mjs).
+    const karta = game.messages.get(flagaRegionu(region)?.wiadomosc ?? "");
+    if (karta) ui.chat?.updateMessage?.(karta);
     // Prośba do MG: Region z kluczem, na który czeka ten użytkownik.
     const klucz = flagaRegionu(region)?.klucz;
     const czeka = klucz && czekajace.get(klucz);

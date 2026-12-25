@@ -1061,7 +1061,9 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
   let jedenZnacznik = false;
   const atak = { bron, efekty, cele, miejsce: miejsce.total, itemId: item?.id ?? "",
     amunicja: item?.system.amunicja > 0 ? String(item.system.amunicja - 1) : null,
-    nienaladowana: !!bron.sledziLadowanie && !item.system.ladowanie.naladowana };
+    nienaladowana: !!bron.sledziLadowanie && !item.system.ladowanie.naladowana,
+    // Wzbicie: atak obszarowy zdolnością, a nie bronią (przycisk „Odskok”, rules/odskok.mjs).
+    ...(zdolnosc?.skrypt === "atakObszarowyZAkcji" ? { obszarowy: true } : {}) };
 
   const wynik = await przeprowadzTest(aktor, {
     tytul: `${zdolnosc?.nazwa ?? game.i18n.localize(koszt === "reakcja" ? "EL.Atak.okazyjny" : "EL.Atak.tytul")}: ${bron.nazwa}`,

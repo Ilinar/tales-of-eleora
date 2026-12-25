@@ -1290,6 +1290,23 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Przeszkoda przy ataku w kształcie** (Błyskawica, Garłacz, Kosa): wskazane cele tego samego ataku nie zasłaniają się
   nawzajem, więc „Przeszkoda” nie zaznacza się sama, gdy na linii stoi tylko inny cel; Garłacz nie ostrzega o celu obok.
   Inna możliwość: liczyć każdy cel bliżej jako Zasłonięcie. Zmiana: `wierszeZaslony` i `polozenieAtaku` w `module/walka/atak.mjs`.
+- **Rozładowanie Gniewu czeka na „Nałóż”**, także przy ustawieniu „System nakłada sam”, żeby cel zdążył odskoczyć. Strach
+  i Smutek nakładają się wtedy same. Inna możliwość: Gniew też od razu, a po udanym Odskoku cofnięcie prawym klikiem.
+  Zmiana: `przyciskiRozladowania` w `module/walka/emocje.mjs`.
+- **Drugie Rozładowanie tej samej emocji na tę samą postać zastępuje poprzednie**, a nie dodaje się do niego (Smutek:
+  Siła Unieruchomienia, Strach: kości Obrony). Tak samo działa ponowne nałożenie innych efektów. Inna możliwość:
+  sumować. Zmiana: `klucz` w `przyciskiRozladowania` (`module/walka/emocje.mjs`).
+- **Odskok przy ataku obszarowym tylko pokazuje metry.** System nie przesuwa żetonu i nie usuwa postaci z karty: MG widzi,
+  kto wyszedł z obszaru, i nie klika przy nim „Nałóż” ani „Zadaj”. Inna możliwość: udany Odskok sam zabiera postaci te
+  przyciski. Zmiana: `module/walka/odskok.mjs`.
+- **Które ataki są obszarowe**: Rozładowanie Gniewu, czary z obszarem, które od razu zadają obrażenia, wybuch Petardy
+  i Miny, Zionięcie, Trujący Rzyg, Język Płomieni, rzut Pyłem i Oliwą, Wybuch z Tatuażu Salamandry, Garłacz i Wzbicie
+  Gryfa. Bez przycisku: Pieśni, aury i czary bez obrażeń oraz Prószenie. Strona nazywa tak wprost tylko część z nich.
+  Zmiana: `atakObszarowy` w `module/rules/odskok.mjs`.
+- **Czary przy ustawieniu „System nakłada sam” zadają obrażenia od razu**, przed Odskokiem. Po udanym Odskoku cofa je prawy
+  klik. Inna możliwość: czary z obszarem też czekają na kliknięcie. Zmiana: `nalozSamo` w `module/walka/efekty-czasowe.mjs`.
+- **Kość Heroizmu wydana na rzut Odskoku** nie zmienia liczby metrów na karcie ataku; nową liczbę pokazuje karta testu.
+  Zmiana: `zapiszOdskok` w `module/walka/odskok.mjs`.
 - **Rozładowanie Radości**: ostrzeżenie o zasięgu 3 m (z Duchowym wsparciem 10 m) dotyczy postaci wskazanych przed
   kliknięciem. Zmiana: `ZASIEG_RADOSCI` w `module/walka/emocje.mjs`.
 - **Uderzenie Fali: stożek ma długość zasięgu broni**, bo strona podaje tylko, że Przesycenie wydłuża go o 1 metr.

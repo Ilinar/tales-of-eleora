@@ -294,8 +294,9 @@ export function wierszeStatystyki(aktor, klucz) {
  * `reakcja` nadpisuje zużycie Reakcji (Wyzwolenie z listy), `podtytul` to klucz tłumaczenia. `ulgi`: czym jest
  * działanie dla efektów „ulga” (Odskok z listy akcji: `{cel: "akcja", nazwa}`); okno dostaje pozycje kosztu, a po rzucie
  * działanie trafia do pamięci walki (które to w walce). `trudnosc`: domyślna Trudność w oknie (Trzecie Oko: Hart 2).
+ * `spor: false`: zwykły test także przy wskazanych celach (Odskok z karty ataku obszarowego).
  */
-export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = null, podtytul = "", ulgi = [], uwaga = "", trudnosc = 0 } = {}) {
+export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = null, podtytul = "", ulgi = [], uwaga = "", trudnosc = 0, spor = true } = {}) {
   const def = STATYSTYKI_TESTU[klucz];
   if (!def) return null;
   const naReakcje = !!(reakcja ?? def.reakcja);
@@ -309,7 +310,7 @@ export async function testStatystyki(aktor, klucz, { szybki = false, reakcja = n
   const wynik = await przeprowadzTest(aktor, {
     tytul: game.i18n.localize(def.etykieta), podtytul: podtytul ? game.i18n.localize(podtytul) : "",
     wiersze: [...wierszeStatystyki(aktor, klucz), ...(co.length ? wierszeUlg(aktor, co, "reakcja") : [])],
-    szybki, spor: kluczTestu({ statystyka: klucz }), doliczCiagly: true, uwaga,
+    szybki, spor: spor ? kluczTestu({ statystyka: klucz }) : null, doliczCiagly: true, uwaga,
     ...wyzwolenie, dodatki: { test: { statystyka: klucz }, ...nakladanie }, dzialanie: naReakcje ? zdarzenieReakcji(reakcjaStatystyki(klucz)) : null
   });
   if (wynik && naReakcje) {

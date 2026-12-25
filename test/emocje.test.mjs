@@ -4,7 +4,7 @@ import fs from "node:fs";
 import {
   skladniki, czyZlozona, czySkupiona, skupienie, inneSkupione, poziomPrzypisany, poziomyPrzypisania, mocEmanacji,
   pasujeEmanacja, pasujaceEmanacje, trudnoscWyladowania, wyladowanie, wzmocnieniaEmanacji, emocjePoWyladowaniu,
-  wybuchyPoZerwaniu, limitRozladowania, rozladuj
+  wybuchyPoZerwaniu, limitRozladowania, rozladuj, skutekRozladowania
 } from "../module/rules/emocje.mjs";
 import { MAGIA, EMOCJE, EMOCJE_ZLOZONE } from "../module/config.mjs";
 import { domyslnyKoniec } from "../module/rules/efekty-czasowe.mjs";
@@ -161,6 +161,21 @@ test("pola: tabela z nagłówków „## N – Nazwa” daje RollTable", () => {
   assert.throws(zla("## Nagłówek\n\nx"), /to nie wynik tabeli/);
   assert.throws(zla("## 1 – A", { emocja: "wstret" }), /emocja/);
   assert.throws(zla("## 1 – A", { inne: 1 }), /nieznane pole/);
+});
+
+test("Rozładowanie: skutek emocji do przycisku „Nałóż”", () => {
+  const gniew = skutekRozladowania("gniew", 1);
+  assert.deepEqual(gniew.obrazenia, [{ typ: "obuchowe", wartosc: 2, nieuniknione: false, rosnie: false }]);
+  assert.equal(skutekRozladowania("gniew", 4).obrazenia[0].wartosc, 8);
+  assert.deepEqual([gniew.efekty, gniew.stany], [[], []]);
+  const smutek = skutekRozladowania("smutek", 2);
+  assert.deepEqual(smutek.stany, [{ stan: "unieruchomienie", poziom: 1, sila: 2 }]);
+  assert.equal(smutek.tury, 0);
+  const strach = skutekRozladowania("strach", 3);
+  assert.deepEqual(strach.efekty, [{ rodzaj: "pula", cel: "obrona", wartosc: 3, zawsze: true }]);
+  assert.deepEqual([strach.tury, strach.koniec], [1, "turaBiezaca"]);
+  assert.equal(skutekRozladowania("radosc", 2), null);
+  assert.equal(skutekRozladowania("gniew", 0), null);
 });
 
 test("treść: cztery tabele Wybuchu Mocy po 6 wyników i wzorcowe Emanacje", () => {

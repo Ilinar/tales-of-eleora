@@ -156,7 +156,7 @@
       "czekaNaObrone": "Czeka na reakcję obrońcy…",
       "naLinii": "Na linii strzału",
       "naLiniiOpis": "Ta postać stoi na linii strzału, więc nie broni się i nie traci Reakcji. Kliknij, żeby policzyć jej obrażenia.",
-      "obszarowy": "Atak obszarowy: tego ataku nie da się Unikać ani Parować. Można się bronić albo Uciec z obszaru.",
+      "obszarowy": "Atak obszarowy: tego ataku nie da się Unikać ani Parować. Można się bronić albo użyć Odskoku, żeby wyjść z obszaru (przycisk na dole karty).",
       "trafienie": "Trafienie",
       "chybienie": "Chybienie",
       "przyPudle": "obrażenia przy chybieniu",
@@ -864,7 +864,12 @@
     },
     "Odskok": {
       "nazwa": "Odskok",
-      "opis": "Odskok = Zwinność + modyfikator. Reakcja: rzut zużywa Reakcję. Shift: bez okna."
+      "opis": "Odskok = Zwinność + modyfikator. Reakcja: rzut zużywa Reakcję. Shift: bez okna.",
+      "zObszaru": "postać, która stoi w obszarze ataku, może spróbować z niego wyjść.",
+      "przycisk": "Odskok: {nazwa}",
+      "przyciskOpis": "Rzut Odskoku tej postaci. Zużywa Reakcję, a każdy sukces to 1 m ruchu. Po rzucie przesuń żeton. Jeśli postać wyszła z obszaru, ten atak jej nie dotyczy. Shift: bez okna.",
+      "wynik": "{nazwa}: Odskok, {metry} m ruchu",
+      "nieudany": "{nazwa}: Odskok nieudany"
     },
     "Magia": {
       "nazwa": "Magia",
@@ -1000,6 +1005,10 @@
         "smutek": "Smutek: jedna postać w zasięgu 3 metrów zostaje Unieruchomiona z Siłą {ile}."
       },
       "radoscPozaZasiegiem": "Rozładowanie Radości sięga {zasieg} m, a dalej stoją: {cele}.",
+      "nazwaRozladowania": "Rozładowanie: {emocja}",
+      "gniewNieObok": "Rozładowanie Gniewu uderza w sąsiednie pole, a obok ciebie nie stoją: {cele}.",
+      "gniewPozaErupcja": "Potężna Erupcja sięga {zasieg} m, a dalej stoją: {cele}.",
+      "smutekPozaZasiegiem": "Rozładowanie Smutku sięga {zasieg} m, a dalej stoją: {cele}.",
       "duchoweWsparcie": "{zrodlo}: zasięg Rozładowań Radości to {zasieg} m.",
       "oczyszczenie": "Oczyszczenie",
       "oczyszczenieOpis": "Reakcja: cała Moc wybranej emocji znika, bez Wybuchu Mocy",

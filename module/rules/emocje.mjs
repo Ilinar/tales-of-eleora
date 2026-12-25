@@ -203,6 +203,26 @@ export function rozladuj(emocje, emocja, ile, limit = MAGIA.emocje.rozladowanie)
 }
 
 /**
+ * Skutek Rozładowania do przycisku „Nałóż” (zdolność Rozładowanie Mocy). Gniew: 2 obrażenia Ogłuszające (w systemie typ
+ * `obuchowe`) za punkt. Smutek: Unieruchomienie z Siłą równą punktom, do Wyzwolenia. Strach: kość Obrony za punkt do
+ * końca tury, która właśnie trwa. Radość: null, ruch wykonuje gracz.
+ * @param {string} emocja
+ * @param {number} ile  rozładowane punkty Mocy
+ * @returns {{tury: number, koniec: string, efekty: object[], stany: object[], obrazenia: object[]}|null}
+ */
+export function skutekRozladowania(emocja, ile) {
+  const punkty = n(ile);
+  if (!punkty) return null;
+  const pusty = { tury: 0, koniec: "turaCelu", efekty: [], stany: [], obrazenia: [] };
+  switch (emocja) {
+    case "gniew": return { ...pusty, obrazenia: [{ typ: "obuchowe", wartosc: 2 * punkty, nieuniknione: false, rosnie: false }] };
+    case "smutek": return { ...pusty, stany: [{ stan: "unieruchomienie", poziom: 1, sila: punkty }] };
+    case "strach": return { ...pusty, tury: 1, koniec: "turaBiezaca", efekty: [{ rodzaj: "pula", cel: "obrona", wartosc: punkty, zawsze: true }] };
+    default: return null;
+  }
+}
+
+/**
  * Rozładowanie z pozycji listy akcji (skrypt z polem `rozladowanie`, config.SKRYPTY_ATUTOW: Radosna Pomoc, Oczyszczenie
  * i Uzdrowienie Mnicha). Stała liczba punktów (`ile` > 0) zdejmuje tyle, ile jest, a `brakuje` mówi, ilu zabrakło
  * (śledzi, nie blokuje). `ile: 0`: liczba wybrana przez gracza (`wybrane`), najwyżej limit Rozładowania i Moc emocji.

@@ -747,6 +747,9 @@ export const ZDOLNOSCI_EMOCJI = {
   dzikaEmanacja: "Dzika Emanacja",
   // Mnich 3: pozycja okna Wyładowania „tylko sojusznicy” (walka/emocje.mjs, walka/efekty-czasowe.mjs → naloz).
   radosnaOfiara: "Radosna Ofiara",
+  // Dziki Mag 4 i 8: Rozładowanie na wszystkich w odległości 1 m albo 2 m (walka/emocje.mjs → przyciskiRozladowania).
+  erupcja: "Erupcja Mocy",
+  poteznaErupcja: "Potężna Erupcja",
   limitRozladowania: { "Upust Emocji": 4, "Potężne Rozładowanie": 6 }
 };
 /** Podfolder content/dzika-magia z Pieśniami Barda (typ `piesn`) i nazwa jego folderu w kompendium „dzika-magia”. */

@@ -27,6 +27,7 @@ import { wczytajPodstawoweAkcje } from "./walka/zdolnosci.mjs";
 import { zarejestrujEfektyCzasowe, podepnijNakladanie, zarejestrujHookiEfektow } from "./walka/efekty-czasowe.mjs";
 import { zarejestrujObszary, podepnijObszar } from "./walka/obszary.mjs";
 import "./walka/obszary-petardy.mjs";
+import { zarejestrujOdskok, podepnijOdskok } from "./walka/odskok.mjs";
 import { zarejestrujPamiec } from "./walka/pamiec.mjs";
 import { zarejestrujNokaut, podepnijPoNokaucie } from "./walka/nokaut.mjs";
 import { zarejestrujOkrzyki, podepnijDorzniecie } from "./walka/okrzyki.mjs";
@@ -183,6 +184,7 @@ Hooks.once("init", () => {
   zarejestrujRozwoj();
   zarejestrujEfektyCzasowe();
   zarejestrujObszary();
+  zarejestrujOdskok();
   zarejestrujPamiec();
   zarejestrujNokaut();
   zarejestrujOkrzyki();
@@ -223,6 +225,8 @@ function ustawInicjatywe(tryb) {
 
 Hooks.on("renderChatMessageHTML", podepnijKarte);
 Hooks.on("renderChatMessageHTML", podepnijRane);
+// Przyciski „Odskok” na kartach ataków obszarowych, nad „Nałóż” (walka/odskok.mjs).
+Hooks.on("renderChatMessageHTML", podepnijOdskok);
 Hooks.on("renderChatMessageHTML", podepnijNakladanie);
 // Przycisk „Połóż obszar” na karcie rzutu preparatem i innych kartach z obszarem (walka/obszary.mjs).
 Hooks.on("renderChatMessageHTML", podepnijObszar);

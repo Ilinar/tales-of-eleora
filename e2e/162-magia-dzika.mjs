@@ -134,6 +134,48 @@ await krok("3.4 Oczyszczenie i Rozładowanie z listy akcji", async () => {
   await zeruj(mg, CZA);
 });
 
+await krok("3.4b Rozładowanie: „Nałóż”, „Odskok” i obszar", async () => {
+  // The target stands next to Czarownik (4, 6).
+  await mg.evaluate(async n => { await canvas.scene.tokens.find(t => t.name === n).update({ x: 500, y: 600 }, { animate: false }); await game.actors.getName(n).update({ "system.reakcje.wartosc": 1 }); }, W);
+  const rozladuj = async (emocja, moc, ile_, ...cele) => {
+    await zeruj(mg, CZA); await cel(gr);
+    await inkantuj(gr, CZA, null, { sel: SKUPIENIE(emocja), k: ile(moc) });
+    await cel(gr, ...cele);
+    const od = await znacznik(gr);
+    await zListy(gr, CZA, "^Rozładowanie"); await oknoEmocji(gr, emocja, ile_);
+    return czekajNa(gr, od, /rozładowuje Moc/);
+  };
+  const zdrowie = () => mg.evaluate(n => canvas.scene.tokens.find(t => t.name === n).actor.system.zdrowie.obuchowe, W);
+  const m = await rozladuj("gniew", 3, 1, W);
+  const uMG = await az(async () => { const r = await ramki(mg, m.id); return r.some(x => x.nazwa === "Odskok") ? r : null; });
+  const uGracza = await ramki(gr, m.id);
+  const ma = (r, t) => !!r?.some(x => x.przyciski.some(p => p.t.startsWith(t)));
+  R.ok("Gniew: MG ma „Odskok”, „Nałóż” i „Połóż obszar”", ma(uMG, `Odskok: ${W}`) && ma(uMG, `Nałóż: ${W}`) && ma(uMG, "Połóż obszar"), uMG);
+  R.ok("Gniew: gracz nie ma „Odskoku” cudzej postaci, ma „Nałóż”", !ma(uGracza, "Odskok") && ma(uGracza, `Nałóż: ${W}`), uGracza);
+  await kosci(mg, ile(2));
+  await wRamce(mg, m.id, "Odskok", `Odskok: ${W}`);
+  const okno = mg.locator(".eleora-okno-testu").last(); await okno.waitFor({ timeout: 6000 });
+  await okno.locator("button[data-action=ok]").click();
+  const wynik = await az(async () => (await ramki(gr, m.id)).find(x => x.napisy.some(t => t.includes("Odskok, 2 m"))));
+  const reakcje = await mg.evaluate(n => canvas.scene.tokens.find(t => t.name === n).actor.system.reakcje.wartosc, W);
+  R.ok("Odskok: karta pokazuje 2 m także graczowi, Reakcja −1", !!wynik && reakcje === 0, { r: await ramki(gr, m.id), reakcje });
+  const przed = await zdrowie();
+  await wRamce(gr, m.id, "Rozładowanie: Gniew", `Nałóż: ${W}`);
+  R.ok("„Nałóż” zadaje 2 obrażenia Ogłuszające (cel bez Odporności)", await az(async () => (await zdrowie()) === przed + 2), [przed, await zdrowie()]);
+  await li(mg, m.id).screenshot({ path: OUT + "162-rozladowanie-gniew.png" }).catch(() => {});
+  await li(mg, m.id).locator(".zastosowano.cofalny").first().click({ button: "right" });
+  R.ok("prawy klik cofa obrażenia", await az(async () => (await zdrowie()) === przed), await zdrowie());
+
+  const s = await rozladuj("smutek", 3, 2, W);
+  await wRamce(gr, s.id, "Rozładowanie: Smutek", `Nałóż: ${W}`);
+  R.ok("Smutek: Unieruchomienie z Siłą 2", await az(() => mg.evaluate(n => canvas.scene.tokens.find(t => t.name === n).actor.silaUnieruchomienia === 2, W)), await ramki(gr, s.id));
+  const t = await rozladuj("strach", 3, 2);
+  await wRamce(gr, t.id, "Rozładowanie: Strach", "Nałóż");
+  R.ok("Strach: +2 kości Obrony na Czarowniku", await az(() => mg.evaluate(n => game.actors.getName(n).items.some(i => i.type === "efekt" && i.system.efekty.some(e => e.cel === "obrona" && e.wartosc === 2)), CZA)), await ramki(gr, t.id));
+  await cel(gr); await zeruj(mg, CZA, W);
+  await mg.evaluate(async ([a, b]) => { for (const x of [game.actors.getName(a), canvas.scene.tokens.find(t => t.name === b).actor]) await x.deleteEmbeddedDocuments("Item", x.items.filter(i => i.type === "efekt").map(i => i.id)); }, [CZA, W]);
+});
+
 await krok("3.5 Wyładowanie nieudane: Zerwanie i Wybuch Mocy z tabeli", async () => {
   await zeruj(mg, CZA);
   await inkantuj(gr, CZA, null, { sel: SKUPIENIE("gniew"), k: ile(1) });

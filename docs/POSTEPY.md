@@ -519,7 +519,9 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   według poziomów Mocy. Każdą Emanację z kompendium Dzika Magia przypisuje się do poziomu (od jej poziomu do Intuicji),
   a te, które pasują do skupionej Mocy, są wyróżnione. Udane Wyładowanie daje kartę z liczbą Wzmocnień i przyciskiem
   „Nałóż”. Nieudane albo bez pasującej Emanacji zrywa zaklęcie, a karta ma przyciski „Rzuć na Wybuch Mocy” dla każdej
-  skupionej emocji. Postać ze zdolnościami Rozładowanie Mocy i Oczyszczenie ma ich przyciski.
+  skupionej emocji. Postać ze zdolnościami Rozładowanie Mocy i Oczyszczenie ma ich przyciski. Karta Rozładowania ma
+  „Nałóż”: Gniew zadaje obrażenia, Smutek Unieruchamia, a Strach dodaje kości do Obrony. Przy Gniewie są też „Połóż
+  obszar” i „Odskok”.
 - **Pieśni Barda.** Bard ma pod Listą Emanacji listę Pieśni z przyciskami A i R. Pieśń to test Magii z Występami
   zamiast umiejętności magii, przeciw Trudności Pieśni. Udana sama dodaje Moc emocji (z Wzmocnieniami, gdy Pieśń tak
   mówi), a czat pokazuje kartę z przyciskiem „Nałóż”, gdy Pieśń daje efekt (np. Obrona sojuszników do końca tury).
@@ -575,6 +577,21 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Sprawdźcie szczególnie:** kładzenie obszaru przez gracza i przez MG; obszar u gracza bez prawa tworzenia obszarów
   (prośba idzie do MG); Sztandar jadący z żetonem i wbity; znikanie obszarów na początku tury rzucającego; kartę
   wybuchu Petardy i Minę; stożek i linię; wygląd przycisków i panelu w ciemnym motywie.
+
+### Odskok przed atakiem obszarowym (do sprawdzenia przy stole)
+
+Karta ataku obszarowego ma przycisk „Odskok” dla każdej wskazanej postaci, a po położeniu obszaru dla każdej, która w nim
+stoi. Widzą go MG i właściciel postaci. Rzut zużywa Reakcję, a karta pokazuje, o ile metrów postać może się ruszyć. Żeton
+przesuwacie sami. Dopiero potem kliknijcie „Nałóż” albo „Zadaj” przy tych, którzy zostali w obszarze.
+
+- [ ] Rozładowanie Gniewu: wskażcie wilka, rozładujcie 1 punkt, kliknijcie „Odskok”, a po rzucie „Nałóż”. Wilk traci
+      2 Zdrowia minus Odporność.
+- [ ] To samo bez wskazanego celu: po „Połóż obszar” przycisk „Odskok” ma ten, kto stoi na tym polu.
+- [ ] Fala Mocy, Petarda, Zionięcie i Garłacz: każda postać w obszarze ma „Odskok”, także z konta gracza.
+- [ ] Pieśń i czar leczący z obszarem: przycisku „Odskok” nie ma.
+
+Automat sprawdził w Foundry pierwsze trzy punkty (na Wilku Alfa, Fali Mocy, Petardzie, Zionięciu i Garłaczu) i Pieśń.
+Nie sprawdził: czaru leczącego, Trującego Rzygu, Języka Płomieni, Oliwy, Pyłu, Miny i Wzbicia Gryfa.
 
 ### Obszary przypominają o skutkach
 - **Karta w czacie zamiast szukania efektu.** Gdy żeton wchodzi do obszaru (albo przez niego przechodzi), wychodzi

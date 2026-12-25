@@ -433,7 +433,8 @@ poziom: 2
    emocji, Skumulowana Moc w opisie); Moc tej emocji wraca do 0. Kontrolowany Wybuch (poziom 10): dwa losowania,
    gracz wybiera.
 4. Rozładowanie: wybór emocji i liczby punktów (do limitu ze zdolności), karta z efektem emocji (Gniew: „Nałóż”
-   obrażenia Ogłuszające, Strach: „Nałóż na siebie” Obronę, Smutek: „Nałóż” Unieruchomienie, Radość: opis ruchu).
+   obrażenia Ogłuszające, „Połóż obszar” i „Odskok”, Strach: „Nałóż” Obronę na siebie, Smutek: „Nałóż” Unieruchomienie,
+   Radość: opis ruchu).
    Oczyszczenie zeruje wybraną emocję.
 5. Inkantacja trwa, dopóki którakolwiek emocja ma Moc; Koncentracja wraca, gdy wszystkie są na 0.
 6. Pieśń Barda: test Magii z Występami zamiast umiejętności magii, przeciw Trudności Pieśni. Udana: Moc emocji rośnie

@@ -494,7 +494,7 @@ async function akcjaZaReakcje(aktor, z, rodzaj, { ulga = "" } = {}) {
  * Stado Hyżar: okno Odskoku w twojej turze przypomina, że atut pozwala na Odskok w dowolnym momencie tury (Ucieczka
  * ze strony to Odskok, docs/DO-DECYZJI.md).
  */
-function uwagaOdskoku(aktor) {
+export function uwagaOdskoku(aktor) {
   const s = (aktor.system.skrypty ?? []).find(x => x.skrypt === "stadoHyzar");
   const walczacy = game.combat?.started ? game.combat.combatant : null;
   return s && walczacy && aktor.jestWalczacym?.(walczacy) ? game.i18n.format("EL.ZdarzeniaAkcji.stadoHyzar", { zrodlo: s.zrodlo }) : "";

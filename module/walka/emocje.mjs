@@ -20,7 +20,7 @@ import { poInkantacji } from "../rules/magia.mjs";
 import {
   mocEmocji, czySkupiona, skupienie, inneSkupione, poziomBazowy, poziomPrzypisany, poziomyPrzypisania, pasujeEmanacja,
   pasujaceEmanacje, trudnoscWyladowania, wyladowanie, wzmocnieniaEmanacji, emocjePoWyladowaniu, limitRozladowania, rozladuj,
-  czyZlozona, przeciwnaSkupiona, rozladowaniePozycji, najwiecejZPozycji
+  czyZlozona, przeciwnaSkupiona, skutekRozladowania, rozladowaniePozycji, najwiecejZPozycji
 } from "../rules/emocje.mjs";
 import { normalizuj } from "../rules/arkana.mjs";
 import { piesn, dodajMoc, emocjePiesni, cosDoNalozenia } from "../rules/bard.mjs";
@@ -31,7 +31,8 @@ import { naCzat } from "../czat/wiadomosci.mjs";
 import { kompendium } from "../kompendia.mjs";
 import { wykonaj, zarejestruj, uprawniony } from "../czat/socket.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
-import { wskazaneDalejNiz } from "./polozenie.mjs";
+import { wskazaneDalejNiz, wskazaneNieObok } from "./polozenie.mjs";
+import { daneObszaruKarty } from "./obszary.mjs";
 import { zarejestrujPorazke, zapamietajPorazke, przywrocZaklecie, stanPrzedZerwaniem, ostatniKoniec, skonczyloSiePo } from "./heroizm-magii.mjs";
 
 const L = k => game.i18n.localize(k);
@@ -409,7 +410,8 @@ export const ZASIEG_RADOSCI = { zwykly: 3, wsparcie: 10 };
 
 /**
  * Rozładowanie (reakcja Czarownika 1): zdejmuje do limitu punktów Mocy jednej emocji, a karta podaje efekt tej emocji
- * (Gniew obrażenia Ogłuszające, Strach kości Obrony, Radość ruch, Smutek Unieruchomienie). Efekt stosuje gracz.
+ * (Gniew obrażenia Ogłuszające, Strach kości Obrony, Radość ruch, Smutek Unieruchomienie). Gniew, Strach i Smutek mają
+ * „Nałóż”, a Gniew, jako atak obszarowy, także „Połóż obszar” i „Odskok” (walka/odskok.mjs). Ruch Radości robi gracz.
  * @param {Actor} aktor
  */
 export async function rozladowanieMocy(aktor, { wylaczenie = "" } = {}) {
@@ -427,9 +429,39 @@ export async function rozladowanieMocy(aktor, { wylaczenie = "" } = {}) {
     : [F(`EL.Emocje.skutekRozladowania.${wybor.emocja}`, { ile: r.zdjete, obrazenia: 2 * r.zdjete }),
       wsparcie ? F("EL.Emocje.duchoweWsparcie", { zrodlo: wsparcie.zrodlo, zasieg: ZASIEG_RADOSCI.wsparcie }) : ""].filter(Boolean).join(" ");
   await naCzat(`<p>${esc(F("EL.Emocje.kartaRozladowania", { nazwa: aktor.name, emocja: nazwaEmocji(wybor.emocja), ile: r.zdjete }))}</p>`
-    + `<p>${esc(skutek)}</p>`, { aktor });
+    + `<p>${esc(skutek)}</p>`, { aktor, ...(wylaczenie ? {} : przyciskiRozladowania(aktor, wybor.emocja, r.zdjete)) });
   if (!czySkupiona(r.emocje) && aktor.system.magia.inkantacja?.forma === "emocje") await koniecZaklecia(aktor);
   return r;
+}
+
+/** Ikony efektów Rozładowania na karcie celu. */
+const IKONY_ROZLADOWANIA = { gniew: "icons/svg/daze.svg", smutek: "icons/svg/trap.svg", strach: "icons/svg/shield.svg" };
+/** Zasięg Rozładowania Smutku i Potężnej Erupcji (Dziki Mag 8) w metrach. */
+const ZASIEG_SMUTKU = 3, ZASIEG_POTEZNEJ_ERUPCJI = 2;
+
+/**
+ * „Nałóż” i obszar karty Rozładowania: Gniew i Smutek na wskazanych, Strach na samej postaci (z Erupcją Mocy także na
+ * wskazanych). Gniew nie ma znacznika `uzycie`: także przy ustawieniu „System nakłada sam” obrażenia czekają na
+ * kliknięcie, żeby cel zdążył odskoczyć. Cel poza zasięgiem dostaje samo ostrzeżenie (śledzi, nie blokuje).
+ */
+function przyciskiRozladowania(aktor, emocja, ile) {
+  const skutek = skutekRozladowania(emocja, ile);
+  if (!skutek) return {};
+  const wskazani = [...game.user.targets].filter(t => t.actor && t.actor !== aktor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name }));
+  const potezna = maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.poteznaErupcja), erupcja = potezna || maZdolnosc(aktor, ZDOLNOSCI_EMOCJI.erupcja);
+  const cele = emocja === "strach" ? [{ aktor: aktor.uuid, nazwa: aktor.name }, ...(erupcja ? wskazani : [])] : wskazani;
+  const nazwa = F("EL.Emocje.nazwaRozladowania", { emocja: nazwaEmocji(emocja) });
+  const d = { nazwa, img: IKONY_ROZLADOWANIA[emocja], klucz: `rozladowanie:${emocja}:${aktor.uuid}`, aktor: aktor.uuid, zrodlo: `${aktor.name}: ${nazwa}`,
+    liczy: skutek.koniec === "turaBiezaca" ? "" : aktor.uuid, coIle: 1, ...skutek, cele };
+  if (emocja !== "gniew") {
+    const dalej = emocja === "smutek" ? wskazaneDalejNiz(aktor, ZASIEG_SMUTKU) : [];
+    if (dalej.length) ui.notifications.warn(F("EL.Emocje.smutekPozaZasiegiem", { zasieg: ZASIEG_SMUTKU, cele: dalej.join(", ") }));
+    return { nakladanie: { ...d, uzycie: true } };
+  }
+  const dalej = potezna ? wskazaneDalejNiz(aktor, ZASIEG_POTEZNEJ_ERUPCJI) : wskazaneNieObok(aktor);
+  if (dalej.length) ui.notifications.warn(F(potezna ? "EL.Emocje.gniewPozaErupcja" : "EL.Emocje.gniewNieObok", { zasieg: ZASIEG_POTEZNEJ_ERUPCJI, cele: dalej.join(", ") }));
+  return { nakladanie: d, flagi: { odskok: { pomin: aktor.uuid, cele },
+    obszar: daneObszaruKarty(aktor, { rodzaj: "zaklecieKolo", nazwa, zrodlo: d.zrodlo, nakladanie: d, metry: 0 }) } };
 }
 
 /** Ostrzeżenie, gdy wskazana postać stoi poza zasięgiem Rozładowania Radości (3 m, z Duchowym wsparciem 10 m). */

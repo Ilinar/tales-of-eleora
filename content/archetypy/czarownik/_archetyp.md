@@ -48,7 +48,7 @@ Gdy używasz reakcji Rozładowanie, możesz wyzwolić efekt zależny od Rozłado
 
 - **Smutek**: Twój smutek udziela się jednej postaci w zasięgu 3 metrów – zostaje ona Unieruchomiona z Siłą 1 za każdy rozładowany punkt Mocy.
 
-*W Foundry: kliknij „Rozładowanie” na liście reakcji albo w sekcji Dzika Magia. Wybierz emocję i liczbę punktów: system zdejmie Moc, zużyje Reakcję, a karta w czacie poda skutek tej emocji. Skutek zastosuj sam (obrażenia, kości Obrony, ruch albo Unieruchomienie). Gdy żadna emocja nie ma już Mocy, zaklęcie się kończy.*
+*W Foundry: przy Gniewie i Smutku najpierw wskaż cel klawiszem T. Potem kliknij „Rozładowanie” na liście reakcji albo w sekcji Dzika Magia. Wybierz emocję i liczbę punktów: system zdejmie Moc, zużyje Reakcję, a w czacie pojawi się karta ze skutkiem tej emocji. Kliknij na niej „Nałóż”. Gniew zadaje obrażenia, które zmniejsza Odporność, a Smutek daje Unieruchomienie z Siłą równą liczbie rozładowanych punktów. Przy Strachu „Nałóż” dodaje ci kości do Obrony do końca tury. Przy Radości przesuń żeton sam. Gniew to atak obszarowy: „Połóż obszar” zaznacza pole na mapie, a postać, która na nim stoi, ma przycisk „Odskok”. Kliknij „Nałóż” dopiero po Odskoku i tylko przy postaciach, które zostały na polu. Gdy żadna emocja nie ma już Mocy, zaklęcie się kończy.*
 
 ## Poziom 2 – Mieszanka Emocji
 

@@ -70,7 +70,9 @@ export async function kartaWybuchu(region, { mina = false, tytul = "" } = {}) {
     + (wiersze.length ? `<ul class="strefy-wybuchu">${wiersze.join("")}</ul>` : `<p>${e(L("EL.Obszar.Petarda.nikogo"))}</p>`)
     + dopiski.map(d => `<p><em>${e(d)}</em></p>`).join("");
   return naCzat(tresc, { aktor: aktor ?? null, nakladanie: nakladanie.length ? nakladanie : null,
-    flagi: pozycje.length ? { wybuch: { aktor: f.aktor, zrodlo: region.name, akademia: akademia?.zrodlo ?? "", cele: pozycje } } : {} });
+    flagi: { ...(pozycje.length ? { wybuch: { aktor: f.aktor, zrodlo: region.name, akademia: akademia?.zrodlo ?? "", cele: pozycje } } : {}),
+      // Wybuch to atak obszarowy: każdy w strefach ma przycisk „Odskok” (walka/odskok.mjs).
+      ...(cele.length ? { odskok: { cele: cele.map(({ aktor: a, nazwa }) => ({ aktor: a, nazwa })) } } : {}) } });
 }
 
 /**
