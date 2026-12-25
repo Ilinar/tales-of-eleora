@@ -36,7 +36,11 @@
     <div class="szybkie">
       <div class="statystyka" data-tooltip="{{wzorAtaku}}">
         <label>{{localize "EL.Bestia.atak"}}</label>
-        <a class="duza rzut" data-action="atak" data-tooltip="EL.Bestia.atakOpis"><i class="fa-solid fa-dice-d6"></i> {{s.bestia.atak}}k</a>
+        <span class="duza" data-tooltip="EL.Bestia.atakOpis">{{s.bestia.atak}}k</span>
+        <span class="akcja-reakcja">
+          <button type="button" class="rzut" data-action="atak" data-koszt="akcja" data-tooltip="EL.Atak.akcjaOpis" aria-label="{{localize 'EL.Atak.akcjaOpis'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-akcja">A</span></button>
+          <button type="button" class="rzut" data-action="atak" data-koszt="reakcja" data-tooltip="EL.Atak.reakcjaOpis" aria-label="{{localize 'EL.Atak.reakcjaOpis'}}"><i class="fa-solid fa-dice-d6"></i> <span class="koszt koszt-reakcja">R</span></button>
+        </span>
         <span class="male"><input class="mod" type="number" name="system.bestia.modAtaku" value="{{s.bestia.modAtaku}}" data-tooltip="EL.Bestia.modAtaku"></span>
       </div>
       <div class="statystyka" data-tooltip="EL.Bestia.obrazeniaOpis">
@@ -48,6 +52,15 @@
         <label>{{localize "EL.Obrona.nazwa"}}</label>
         <a class="duza rzut" data-action="akcja" data-akcja="rzutObrony" data-reakcja="obrona" data-tooltip="EL.Obrona.rzut">{{s.obrona.wartosc}}</a>
         <span class="male"><input class="mod" type="number" name="system.obrona.mod" value="{{s.obrona.mod}}" data-tooltip="EL.Arkusz.mod"></span>
+      </div>
+      <div class="statystyka">
+        <label>{{localize "EL.Zaslona.nazwa"}}</label>
+        <span class="duza">{{s.zaslona.wartosc}}</span>
+        <span class="akcja-reakcja"><button type="button" data-action="akcja" data-akcja="zaslona" data-tooltip="EL.Zaslona.opis">{{localize "EL.Akcje.uzyj"}}</button></span>
+        <span class="male">
+          <input type="number" name="system.zaslona.ile" value="{{s.zaslona.ile}}" min="0" step="1" data-tooltip="EL.Zaslona.ile">
+          <input class="mod" type="number" name="system.zaslona.mod" value="{{s.zaslona.mod}}" data-tooltip="EL.Arkusz.mod">
+        </span>
       </div>
       <div class="statystyka">
         <label>{{localize "EL.Pancerz.nazwa"}} / {{localize "EL.Odpornosc"}}</label>
@@ -95,6 +108,7 @@
           <a data-action="akcja" data-akcja="nowaTura" data-tooltip="EL.Akcje.nowaTura"><i class="fa-solid fa-rotate"></i></a>
           <a data-action="akcja" data-akcja="inicjatywa" data-tooltip="EL.Inicjatywa.opis"><i class="fa-solid fa-flag-checkered"></i></a>
         </span>
+        <span class="akcja-reakcja"><button type="button" data-action="akcja" data-akcja="przygotowanie" data-tooltip="EL.Akcje.przygotowanieOpis">{{localize "EL.Akcje.przygotowanie"}}</button></span>
       </div>
       <div class="statystyka">
         <label>{{localize "EL.Bestia.limity"}}</label>
