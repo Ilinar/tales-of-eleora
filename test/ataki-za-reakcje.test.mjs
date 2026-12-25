@@ -84,6 +84,9 @@ test("Mordercze Tempo: atak za Reakcję, który nie jest Atakiem Okazyjnym; Pogo
 
   const pogon = lista("archetypy/kawalerzysta/turak.md", 8).find(z => z.nazwa === "Pogoń");
   assert.deepEqual([pogon.koszt.rodzaj, pogon.wywolanie], ["reakcja", "pogon"]);
+  const taran = lista("archetypy/kawalerzysta/elear.md", 3).find(z => z.nazwa === "Taranowanie");
+  assert.deepEqual([taran.koszt.rodzaj, taran.wywolanie], ["akcja", "taranowanie"]);
+  assert.ok(!toAtak(taran), "test Sterowania, nie okno ataku");
   assert.ok(!toAtak(pogon), "najpierw test Sterowania, nie okno ataku");
   const atak = pozycjaAtakuPogoni(pogon);
   assert.deepEqual([atak.nazwa, atak.koszt.rodzaj, atak.wywolanie, atak.itemId, atak.poziom], ["Pogoń", "darmowa", "atak", pogon.itemId, 8]);

@@ -25,6 +25,7 @@ import {
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { zapamietajPorazke } from "./heroizm-magii.mjs";
 import { zapiszInkantacje, uwagiSlowa, ostatnieSlowa, poKarcieEfektow } from "./zdarzenia-magii.mjs";
 
 const L = k => game.i18n.localize(k);
@@ -218,8 +219,11 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
   if (poza) await poKarcieEfektow(aktor, null, [{ nazwa: item.name, rodzaj }]);
 
   // Nieudane słowo i tak działa; rzucający dostaje obrażenia za brakujące sukcesy (w sporze: do wyniku Obrony).
-  if (!spor && !zdany) await kartaObrazenZaBrak(aktor, item.name, obrazeniaZaPorazke(sukcesy, trudnosc));
-  if (z.odchylenie) await kartaOdchylenia(aktor, item, { spor, sukcesy, trudnosc, k8: k8.total });
+  const kartaBraku = !spor && !zdany ? await kartaObrazenZaBrak(aktor, item.name, obrazeniaZaPorazke(sukcesy, trudnosc)) : null;
+  const odchylenie = z.odchylenie ? await kartaOdchylenia(aktor, item, { spor, sukcesy, trudnosc, k8: k8.total }) : null;
+  // Kość Heroizmu wydana na ten test zmniejszy obrażenia i odchylenie (walka/magia.mjs, rodzaj „brak”).
+  if (kartaBraku) await zapamietajPorazke(wynik.message, { rodzaj: "brak", aktor: aktor.uuid, nazwa: item.name, karta: kartaBraku.id,
+    ...(odchylenie ? { odchylenie: { wiadomosc: odchylenie.id, k8: k8.total } } : {}) });
   // Inne zaklęcie już zerwało to słowo (wyżej), więc druga karta Zerwania nie powstaje.
   if (ocena.wynik === "poza") return inne ? wynik : zerwijZaklecie(aktor, "kolejnosc", { forma: "arkana" }).then(() => wynik);
   if (poza || !stan) return wynik;
@@ -260,9 +264,14 @@ async function kartaOdchylenia(aktor, item, { spor, sukcesy, trudnosc, k8 }) {
     const k = odchylenieSlowa(0, 1, k8).kierunek;
     return naCzat(`<p><strong>${esc(item.name)}</strong>: ${esc(F("EL.Arkana.odchylenieSpor", { kierunek: kierunek(k), k8 }))}</p>`, { aktor });
   }
+  return naCzat(trescOdchylenia(item.name, { sukcesy, trudnosc, k8 }), { aktor });
+}
+
+/** Treść karty odchylenia poza sporem (Kość Heroizmu pisze ją jeszcze raz: walka/magia.mjs, rodzaj „brak”). */
+export function trescOdchylenia(nazwa, { sukcesy, trudnosc, k8 }) {
   const o = odchylenieSlowa(sukcesy, trudnosc, k8);
-  const tekst = o.kierunek ? F("EL.Arkana.odchylenie", { metry: o.metry, kierunek: kierunek(o.kierunek), k8 }) : L("EL.Arkana.celnie");
-  return naCzat(`<p><strong>${esc(item.name)}</strong>: ${esc(tekst)}</p>`, { aktor });
+  const tekst = o.kierunek ? F("EL.Arkana.odchylenie", { metry: o.metry, kierunek: L(`EL.Rzut.kierunek.${o.kierunek}`), k8 }) : L("EL.Arkana.celnie");
+  return `<p><strong>${esc(nazwa)}</strong>: ${esc(tekst)}</p>`;
 }
 
 /**

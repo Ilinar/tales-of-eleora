@@ -915,7 +915,7 @@ async function zdejmijTrwajace({ trwaDo, uzywajacy = "", aktorzy = [], zwrot = "
     const e = foundry.utils.escapeHTML;
     await naCzat(F("EL.Efekt.minal", { nazwa: e(a.name), efekty: e(nazwy) }), { aktor: a });
   }
-  // Kość Heroizmu może jeszcze odwrócić nieudany test Wiary (walka/wiara.mjs → dokonczWiare): efekty czekają na karcie testu.
+  // Kość Heroizmu może jeszcze odwrócić nieudany test (walka/heroizm-magii.mjs): efekty czekają na karcie testu.
   const karta = zdjete.length ? game.messages.get(zwrot) : null;
   if (karta?.isOwner) await karta.setFlag(SYSTEM_ID, "zdjeteEfekty", zdjete);
 }

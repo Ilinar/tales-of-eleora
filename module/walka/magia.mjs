@@ -23,7 +23,7 @@ import {
 } from "../rules/magia.mjs";
 import { wybuchyPoZerwaniu } from "../rules/emocje.mjs";
 import { daneNakladania, zadajObrazeniaEfektu, koniecEfektowZaklecia } from "./efekty-czasowe.mjs";
-import { naCzat } from "../czat/wiadomosci.mjs";
+import { naCzat, trescInfo } from "../czat/wiadomosci.mjs";
 import { wykonajUMG, zarejestrujWKolejce, uprawniony, autorWiarygodny, wykonawcaMoze, wiadomoscDoZapisu } from "../czat/socket.mjs";
 import { zapiszZastosowanie, zarejestrujRodzajCofania, utworzNapis, wpisyZastosowan, cofnijZastosowanie } from "../czat/cofanie.mjs";
 import { wierszeUlg, zapiszDzialanie } from "./ulgi.mjs";
@@ -39,6 +39,7 @@ import { oknoDialogu } from "../wyglad.mjs";
 import { warunkiZaklecia } from "../rules/zdarzenia-magii.mjs";
 import { zapiszInkantacje, zapiszKoniecFormuly } from "./zdarzenia-magii.mjs";
 import { kluczOkrzyku } from "../rules/znaczniki.mjs";
+import { zarejestrujPorazke, zapamietajPorazke, porazkaMagii, przywrocZaklecie, stanPrzedZerwaniem, FLAGA_KONCA } from "./heroizm-magii.mjs";
 
 const wzbogac = (html, item) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", { relativeTo: item });
 
@@ -178,11 +179,40 @@ export async function rzutZaklecia(aktor, item, { szybki = false, koszt = "akcja
   if (!zdany) {
     const forma = formaZTypuMagii(z.typMagii);
     const skutek = skutekNieudanej(forma, Math.max(0, trudnosc - sukcesy));
-    if (skutek.zerwanie) await zerwijZaklecie(aktor, "nieudana", { forma });
-    else if (skutek.obrazenia) await kartaObrazenZaBrak(aktor, item.name, skutek.obrazenia);
+    const message = wynik.message;
+    if (skutek.zerwanie) {
+      const przed = stanPrzedZerwaniem(aktor);
+      const zerwanie = await zerwijZaklecie(aktor, "nieudana", { forma, zwrot: message?.id ?? "" });
+      await zapamietajPorazke(message, { rodzaj: "proste", aktor: aktor.uuid, zerwanie: zerwanie?.id ?? "", ...przed });
+    } else if (skutek.obrazenia) {
+      const karta = await kartaObrazenZaBrak(aktor, item.name, skutek.obrazenia);
+      await zapamietajPorazke(message, { rodzaj: "brak", aktor: aktor.uuid, nazwa: item.name, karta: karta?.id ?? "" });
+    }
   }
   return wynik;
 }
+
+/** Krok Inkantacji z tej karty testu z nowym wynikiem (po Kości Heroizmu). */
+const krokPoKosci = (kroki, message, po) => (kroki ?? []).map(k => k.wiadomosc === message.id ? { ...k, sukcesy: po.sukcesy, udany: !!po.zdany } : k);
+
+/** Kość Heroizmu zmieniła nieudane proste zaklęcie Wiary albo Dzikiej Magii w udane: zaklęcie trwa dalej. */
+zarejestrujPorazke("proste", async (aktor, message, p, { przed, po }) => {
+  if (przed.zdany || !po.zdany) return null;
+  const inkantacja = { ...p.inkantacja, kroki: krokPoKosci(p.inkantacja.kroki, message, po) };
+  return przywrocZaklecie(aktor, message, { ...p, inkantacja }, "EL.Magia.heroizmUdana");
+});
+
+/**
+ * Kość Heroizmu po nieudanym słowie Arkanów (albo prostym zaklęciu Arkanów): zaklęcie i tak działało, więc zmieniają się
+ * tylko obrażenia za brakujące sukcesy, odchylenie i wynik słowa w trwającej formule. Kość, która nie wystarczyła
+ * do sukcesu, też zmniejsza obrażenia.
+ */
+zarejestrujPorazke("brak", async (aktor, message, p, { przed, po }) => {
+  if (przed.zdany || po.sukcesy === przed.sukcesy) return null;
+  const ink = aktor.system.magia.inkantacja;
+  if (ink?.kroki?.some(k => k.wiadomosc === message.id)) await aktor.update({ "system.magia.inkantacja.kroki": krokPoKosci(ink.kroki, message, po) });
+  return wykonajUMG("zmienBrak", { test: message.id, sukcesy: po.sukcesy, trudnosc: po.trudnosc });
+});
 
 /** Koszt Inkantacji: Akcja albo Reakcja (śledzi, nie blokuje). */
 export function kosztInkantacji(s, koszt) {
@@ -236,7 +266,7 @@ export async function zerwijZaklecie(aktor, powod = "reczne", { forma = null, em
   const tekst = [`<p>${F("EL.Magia.zerwanieCzat", { nazwa: esc(aktor.name), zaklecie: esc(nazwa) })} ${esc(L(`EL.Magia.powod.${powod}`))}</p>`];
   const wybuchy = skutek?.wybuch ? wybuchyPoZerwaniu(emocje, { emanacja }) : [];
   if (wybuchy.length) tekst.push(`<p>${esc(L("EL.Magia.skutekWybuch"))}</p>`);
-  const flagi = {};
+  const flagi = ink.forma ? { [FLAGA_KONCA]: aktor.uuid } : {};
   if (skutek && (skutek.obrazenia || skutek.stan)) flagi.skutekMagii = { aktor: aktor.uuid, obrazenia: skutek.obrazenia, stan: skutek.stan };
   if (wybuchy.length) flagi.wybuchMocy = { aktor: aktor.uuid, wybuchy };
   return naCzat(tekst.join(""), { aktor, flagi });
@@ -253,7 +283,7 @@ export async function koniecZaklecia(aktor) {
   if (ink.forma) await koniecEfektowZaklecia(aktor);
   const tekst = ink.forma ? F("EL.Magia.koniecCzat", { nazwa: esc(aktor.name), zaklecie: esc(ink.nazwa || L("EL.Magia.zaklecie")) })
     : F("EL.Czat.resetKoncentracji", { nazwa: esc(aktor.name) });
-  return naCzat(tekst, { aktor });
+  return naCzat(tekst, { aktor, flagi: ink.forma ? { [FLAGA_KONCA]: aktor.uuid } : {} });
 }
 
 /** Początek tury postaci (walka/walka.mjs): nowa tura, więc jeszcze bez Inkantacji. */
@@ -288,10 +318,14 @@ export async function ofiarowanie(aktor) {
   return F("EL.Magia.ofiarowanieDopisek", { ile: MAGIA.ofiarowanie, koncentracja: aktor.system.magia.koncentracja });
 }
 
+/** Treść karty z obrażeniami za brakujące sukcesy (`klucz`: inny napis, gdy Kość Heroizmu uzupełniła brak). */
+const trescBraku = (aktor, nazwa, ile, klucz = "EL.Magia.brakSukcesow") =>
+  `<p>${F(klucz, { nazwa: esc(aktor.name), zaklecie: esc(nazwa), ile })}</p>`;
+
 /** Karta „Brakuje N sukcesów” (Arkana): przycisk „Przyjmij obrażenia” z liczbą do poprawienia. */
 export async function kartaObrazenZaBrak(aktor, nazwa, ile) {
   const z = MAGIA.arkana.zerwanie;
-  return naCzat(`<p>${F("EL.Magia.brakSukcesow", { nazwa: esc(aktor.name), zaklecie: esc(nazwa), ile })}</p>`, { aktor,
+  return naCzat(trescBraku(aktor, nazwa, ile), { aktor,
     flagi: { skutekMagii: { aktor: aktor.uuid, obrazenia: { wartosc: ile, typ: z.typ ?? "fizyczne", nieuniknione: !!z.nieuniknione }, stan: null } } });
 }
 
@@ -328,22 +362,27 @@ async function wykonajSkutek({ wiadomosc, co, ile = null }, nadawca) {
 }
 
 /**
- * Kość Heroizmu odwróciła nieudany test Wiary (walka/wiara.mjs → dokonczWiare), więc Zerwania nie było: przycisk skutku
- * znika z karty Zerwania, przyjęty skutek (Zmęczenie) jest cofany, a zdjęte efekty „do końca zaklęcia” wracają.
+ * Kość Heroizmu odwróciła nieudany test (walka/heroizm-magii.mjs → przywrocZaklecie), więc Zerwania nie było: przyciski
+ * skutku i Wybuchu Mocy znikają z karty Zerwania, przyjęty skutek (Zmęczenie) jest cofany, a zdjęte efekty „do końca
+ * zaklęcia” wracają, chyba że udany test sam kończy zaklęcie (`konczy`).
  * Wykonuje aktywny MG: Zmęczenie mógł przyjąć kto inny niż ten, kto wydał Kość.
- * @param {{test: string}} o  id karty testu z flagą `wiaraPorazka`
+ * @param {{test: string}} o  id karty testu z flagą `porazkaMagii`
  */
 async function wycofajZerwanie({ test }, nadawca) {
   const karta = game.messages.get(test);
-  const p = karta?.getFlag(SYSTEM_ID, "wiaraPorazka");
+  const p = porazkaMagii(karta);
   if (!p || !autorWiarygodny(karta, p.aktor) || !uprawniony(nadawca, p.aktor) || !wykonawcaMoze(p.aktor)) return;
   const zerwanie = game.messages.get(p.zerwanie);
   if (zerwanie?.getFlag(SYSTEM_ID, "skutekMagii")?.aktor === p.aktor && wiadomoscDoZapisu(zerwanie)) {
     for (const w of wpisyZastosowan(zerwanie)) await cofnijZastosowanie({ wiadomosc: zerwanie.id, klucz: w.klucz }, w.kto);
     await zerwanie.unsetFlag(SYSTEM_ID, "skutekMagii");
   }
-  // Doksologia i Wywołanie po udanym teście same kończą zaklęcie, więc ich efekty nie wracają.
-  if (["doksologia", "wywolanie"].includes(p.dalej)) return;
+  const wybuch = zerwanie?.getFlag(SYSTEM_ID, "wybuchMocy");
+  if (wybuch?.aktor === p.aktor && wiadomoscDoZapisu(zerwanie)) {
+    // Bez tabel nie ma przycisku; napis o rzuconym już Wybuchu zostaje.
+    await zerwanie.setFlag(SYSTEM_ID, "wybuchMocy", { ...wybuch, wybuchy: wybuch.wybuchy.map(w => ({ ...w, tabele: [] })) });
+  }
+  if (p.konczy) return;
   for (const { aktor, dane } of karta.getFlag(SYSTEM_ID, "zdjeteEfekty") ?? []) {
     // Flagę karty gracz może zmienić: wraca tylko efekt „do końca zaklęcia” tej postaci.
     if (dane?.type !== "efekt" || dane.system?.trwaDo !== "zaklecie" || dane.system.uzywajacy !== p.aktor) continue;
@@ -352,7 +391,32 @@ async function wycofajZerwanie({ test }, nadawca) {
   }
 }
 
+/**
+ * Kość Heroizmu zmieniła liczbę brakujących sukcesów (rodzaj „brak” wyżej): karta obrażeń dostaje nową liczbę, a bez
+ * braku traci przycisk; karta odchylenia dostaje nowe metry. Przyjęte już obrażenia są cofane; nową liczbę przyjmuje się jeszcze raz.
+ */
+async function zmienBrak({ test, sukcesy, trudnosc }, nadawca) {
+  const karta = game.messages.get(test);
+  const p = porazkaMagii(karta);
+  if (!p || !autorWiarygodny(karta, p.aktor) || !uprawniony(nadawca, p.aktor) || !wykonawcaMoze(p.aktor)) return;
+  const message = game.messages.get(p.karta);
+  const dane = message?.getFlag(SYSTEM_ID, "skutekMagii");
+  const aktor = await fromUuid(p.aktor);
+  if (!aktor || dane?.aktor !== p.aktor || !dane.obrazenia || !wiadomoscDoZapisu(message)) return;
+  for (const w of wpisyZastosowan(message)) await cofnijZastosowanie({ wiadomosc: message.id, klucz: w.klucz }, w.kto);
+  const wynik = { sukcesy: Number(sukcesy) || 0, trudnosc: Number(trudnosc) || 0 };
+  const wartosc = skutekNieudanej("arkana", Math.max(0, wynik.trudnosc - wynik.sukcesy)).obrazenia ?? 0;
+  if (wartosc) await message.setFlag(SYSTEM_ID, "skutekMagii", { ...dane, obrazenia: { ...dane.obrazenia, wartosc } });
+  else await message.unsetFlag(SYSTEM_ID, "skutekMagii");
+  await message.update({ content: trescInfo(trescBraku(aktor, p.nazwa, wartosc, wartosc ? undefined : "EL.Magia.brakUzupelniony")) });
+  const odchylenie = game.messages.get(p.odchylenie?.wiadomosc);
+  if (!odchylenie || odchylenie.speaker?.actor !== aktor.id || !autorWiarygodny(odchylenie, p.aktor) || !wiadomoscDoZapisu(odchylenie)) return;
+  const { trescOdchylenia } = await import("./arkana.mjs");
+  await odchylenie.update({ content: trescInfo(trescOdchylenia(p.nazwa, { ...wynik, k8: p.odchylenie.k8 })) });
+}
+
 export function zarejestrujMagie() {
+  zarejestrujWKolejce("zmienBrak", zmienBrak);
   zarejestrujWKolejce("wycofajZerwanie", wycofajZerwanie);
   zarejestrujWKolejce("skutekMagii", wykonajSkutek);
   // Cofnięcie prawym klikiem (czat/cofanie.mjs): przycisk skutku wraca.

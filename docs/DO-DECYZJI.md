@@ -918,9 +918,12 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   przesunięciu żetonów. Poza walką karę w oknie obrony nadal liczy mapa. Stan nałożony przez system wraca przy
   następnym ruchu, gdy MG zdejmie go ręcznie, a żetony stoją tak samo. Inna możliwość: stan zawsze, także poza walką.
   Zmiana: `przelicz` w `module/walka/osaczenie.mjs`.
-- **Kość Heroizmu wydana na nieudaną Inkantację Wiary, gdy trwa już inne zaklęcie**, jest pobierana i poprawia wynik na
-  karcie, ale dawna Litania nie wraca. Inna możliwość: nie pozwolić wydać kości. Zmiana: `dokonczWiare`
-  w `module/walka/wiara.mjs`, `uzyjHeroizmu` w `module/czat/karty.mjs`.
+- **Kość Heroizmu wydana na nieudaną Inkantację, gdy trwa już inne zaklęcie**, jest pobierana i poprawia wynik na
+  karcie, ale dawne zaklęcie nie wraca. Inna możliwość: nie pozwolić wydać kości. Zmiana: `przywrocZaklecie`
+  w `module/walka/heroizm-magii.mjs`, `uzyjHeroizmu` w `module/czat/karty.mjs`.
+- **Kość Heroizmu na udanym Wyładowaniu, Pieśni albo modlitwie** podnosi tylko wynik na karcie: Wzmocnień i Przesyceń
+  nie dolicza, bo karta z „Nałóż” już powstała. Brakujące gracz wpisuje w polu „Ile razy”. Skupienie dolicza Moc zawsze.
+  Inna możliwość: nowa karta z większą liczbą. Zmiana: funkcje `zarejestrujPorazke` w `module/walka/wiara.mjs` i `emocje.mjs`.
 - **Wrogie żetony postaci graczy i ich towarzyszy raz zmieniają się na przyjazne** przy pierwszym uruchomieniu świata z tą wersją, bo
   Foundry tworzy każdy żeton jako wrogi i bez tego nikt nikogo nie osacza. Później MG może ustawić żeton dowolnie.
   Inna możliwość: sam komunikat, a żetony zmienia MG. Zmiana: `module/postac/nastawienie.mjs`.

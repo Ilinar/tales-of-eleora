@@ -104,6 +104,8 @@ export const WYWOLANIA_ZDOLNOSCI = { "Oznaczenie": "oznaczenie", "Magiczne Gesty
   "Mordercze Tempo": "atakZaReakcje",
   // Pogoń (Turak): test Sterowania, potem Atak Okazyjny w ramach tej samej Reakcji (walka/zdolnosci.mjs → pogon).
   "Pogoń": "pogon",
+  // Taranowanie (Elear): test sporny Sterowania przeciw Obronie wskazanego przeciwnika (walka/zdolnosci.mjs → taranowanie).
+  "Taranowanie": "taranowanie",
   // Pieśń (Minstrel): test Występów, potem Okrzyki działają na obszar; Obdarowanie (Chorąży): Okrzyki na Sztandar
   // jeszcze raz (walka/obszary-okrzyki.mjs).
   "Pieśń": "piesn", "Obdarowanie": "obdarowanie",

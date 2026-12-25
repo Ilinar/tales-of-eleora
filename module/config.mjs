@@ -350,6 +350,7 @@ export const WYWOLANIA = {
   ofiarowanie: "EL.Zdolnosc.wywolanie.ofiarowanie",
   atakZaReakcje: "EL.Zdolnosc.wywolanie.atakZaReakcje",
   pogon: "EL.Zdolnosc.wywolanie.pogon",
+  taranowanie: "EL.Zdolnosc.wywolanie.taranowanie",
   akcjaZaReakcje: "EL.Zdolnosc.wywolanie.akcjaZaReakcje",
   oddanieInicjatywy: "EL.Zdolnosc.wywolanie.oddanieInicjatywy",
   // Dobycie: okno wyboru broni i tarcz do ręki (walka/zdarzenia-akcji.mjs).

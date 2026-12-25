@@ -12,6 +12,7 @@ import { toAtak, atakOkazyjnyZdolnosci, pozycjaAtakuPogoni, pozycjaAtakuOkazyjne
 import { bronieDoAtaku, bronieZasiegu, bronStrozyciela } from "../rules/bron.mjs";
 import { atakuj, rzutObrony, przeladuj } from "./atak.mjs";
 import { testStatystyki, testUmiejetnosci, przeprowadzTest, wierszeTestu } from "./testy.mjs";
+import { KLUCZ_OBRONY } from "./spor.mjs";
 import { rzutZaklecia, rzutOkrzyku, okrzykZPozycji, ofiarowanie, wierszeZaklecia } from "./magia.mjs";
 import { rozladowanieMocy, oczyszczenie, rozladowanieZPozycji } from "./emocje.mjs";
 import { wywolanie, nalozenieDloni } from "./wiara.mjs";
@@ -341,6 +342,7 @@ async function uzyjPozycji(aktor, z, item, { szybki = false, wariant = null } = 
     case "poteznyAtak": return zapisz(await aktor.poteznyAtak({ koszt: rodzaj }));
     case "zamach": return zapisz(await aktor.zamach({ koszt: rodzaj }));
     case "pogon": return zapisz(await pogon(aktor, z, rodzaj, { szybki }));
+    case "taranowanie": return zapisz(await taranowanie(aktor, rodzaj, { szybki }));
     case "atakAtrybutem": return zapisz(await atakAtrybutem(aktor, z, item, rodzaj, { szybki }));
     case "kontrczarowanie": return zapisz(await kontrczarowanie(aktor, z, item, rodzaj, { szybki }));
     case "akcjaZaReakcje": return zapisz(await akcjaZaReakcje(aktor, z, rodzaj, { ulga }));
@@ -557,6 +559,18 @@ async function pogon(aktor, z, rodzaj, { szybki = false } = {}) {
   }));
   if (!atak) return test;
   return uzyjZdolnosci(aktor, pozycjaAtakuPogoni(z), { szybki });
+}
+
+/**
+ * Taranowanie (Elear): test Sterowania, sporny przeciw Obronie wskazanego przeciwnika, potem koszt pozycji. Bez
+ * wskazanego przeciwnika zwykły test. Powalenie i obrażenia z Przebić nakłada MG. Zamknięte okno nic nie zabiera.
+ */
+async function taranowanie(aktor, rodzaj, { szybki = false } = {}) {
+  const test = await testUmiejetnosci(aktor, "sterowanie", { szybki, spor: KLUCZ_OBRONY });
+  if (!test) return null;
+  if (rodzaj === "akcja") await aktor.uzyjAkcji();
+  else if (rodzaj === "reakcja") await aktor.uzyjReakcji();
+  return test;
 }
 
 /**

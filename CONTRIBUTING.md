@@ -747,7 +747,8 @@ Tekst zdolności.
   Archetyp ma poziom swojego typu. Reakcję z ramką w treści zapisuje sama ramka. Gdy tekst zdolności nie ma ramki,
   a daje atak za Reakcję, zapisz `reakcja` z `atak` (wzór: Moment Słabości i Pikujący Sokół w
   `archetypy/alchemik/mazari.md`). Ramki „Mordercze Tempo” (atak za Reakcję) i „Pogoń” (test Sterowania, potem Atak
-  Okazyjny bez drugiej Reakcji) mają działanie wpisane w kod po nazwie, więc nie zmieniaj ich nazw.
+  Okazyjny bez drugiej Reakcji) i „Taranowanie” (test Sterowania przeciw Obronie celu) mają działanie wpisane w kod
+  po nazwie, więc nie zmieniaj ich nazw.
 
 ```yaml
 efekty:

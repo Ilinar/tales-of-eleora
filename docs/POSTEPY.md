@@ -1669,6 +1669,12 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i t
 - [ ] **Kość Heroizmu po nieudanej Inkantacji Wiary:** gdy zmieni porażkę w sukces, Litania i Koncentracja wracają,
       Zmęczenie za Świętokradztwo znika, a na karcie pojawia się „Połóż obszar”. Akcja nie jest pobierana drugi raz.
       Jeśli postać zaczęła już inne zaklęcie, system niczego nie przywraca i pisze o tym.
+- [ ] **Kość Heroizmu po nieudanym czarze innym niż Wiara:** nieudane Wyładowanie wraca razem z Mocą i działa jak udane,
+      Skupienie dostaje punkt Mocy za każdy dodatkowy sukces, a Pieśń, która dzięki kości się udała, dodaje Moc. Przy Arkanach maleją
+      albo znikają obrażenia za brakujące sukcesy i odchylenie; przyjęte już obrażenia system cofa. Lista słów wysłana
+      wcześniej na czat się nie zmienia. Skutki rzuconego już Wybuchu Mocy cofnijcie ręcznie.
+- [ ] **Taranowanie (Elear):** wskażcie przeciwnika i kliknijcie pozycję na liście akcji. Otwiera się test Sterowania
+      z wybraną „Obroną celu”.
 - [ ] **„Na Kogoś” i inne słowa przeciw Obronie:** w oknie testu od razu jest wybrana „Obrona celu”, a cel broni się
       przyciskami w czacie.
 - [ ] **Wolne Słowa** mają przy nazwie liczbę Wzmocnień, np. „Ogień +2”.

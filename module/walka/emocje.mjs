@@ -32,6 +32,7 @@ import { kompendium } from "../kompendia.mjs";
 import { wykonaj, zarejestruj, uprawniony } from "../czat/socket.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 import { wskazaneDalejNiz } from "./polozenie.mjs";
+import { zarejestrujPorazke, zapamietajPorazke, przywrocZaklecie, stanPrzedZerwaniem, ostatniKoniec, skonczyloSiePo } from "./heroizm-magii.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -127,12 +128,52 @@ export async function skupienieMocy(aktor, emocja, { szybki = false, koszt = "ak
     wiadomosc: wynik.message?.id ?? "" };
   const zmiany = { "system.magia.emocje": r.emocje };
   // Bez sukcesów nic się nie skupia, więc zaklęcie się nie zaczyna (trwające dostaje krok, bo była Inkantacja).
-  if (czySkupiona(r.emocje)) zmiany["system.magia.inkantacja"] = inkantacjaPoKroku(aktor, krok);
-  else Object.assign(zmiany, oddajKoncentracje(aktor, { zachowaj: opcje.zachowaj, gesty }));
+  const nieZaczete = !czySkupiona(r.emocje);
+  if (!nieZaczete) zmiany["system.magia.inkantacja"] = inkantacjaPoKroku(aktor, krok);
+  const oddane = nieZaczete ? oddajKoncentracje(aktor, { zachowaj: opcje.zachowaj, gesty }) : {};
+  Object.assign(zmiany, oddane);
   await aktor.update(zmiany);
+  await zapamietajPorazke(wynik.message, { rodzaj: "skupienie", aktor: aktor.uuid, emocja, nieZaczete,
+      bezKosztu: foundry.utils.isEmpty(oddane), koniec: ostatniKoniec(aktor) });
   await naCzat(`<p>${esc(F("EL.Emocje.kartaSkupienia", { nazwa: aktor.name, emocja: nazwaEmocji(emocja), ile: r.dodane, razem: r.razem }))}</p>`, { aktor });
   return wynik;
 }
+
+/**
+ * Moc dopisana po Kości Heroizmu wydanej na Skupienie albo nieudaną Pieśń. Krok tej Inkantacji musi nadal trwać i być
+ * po ostatnim Wyładowaniu; gdy bez sukcesów zaklęcie się nie zaczęło (`nieZaczete`), zaczyna się teraz i kosztuje
+ * Koncentrację, jeśli wtedy ją oddano (`bezKosztu`: nie). Po końcu zaklęcia Moc nie rośnie, a gracz dostaje ostrzeżenie.
+ * @param {object} krok  krok z nowym wynikiem
+ * @returns {Promise<boolean>}
+ */
+async function mocPoKosci(aktor, message, p, emocje, krok) {
+  const m = aktor.system.magia;
+  const ink = m.inkantacja;
+  const kroki = ink?.forma === "emocje" ? ink.kroki ?? [] : [];
+  const nr = kroki.findIndex(k => k.wiadomosc === message.id);
+  if (nr >= 0 && !kroki.slice(nr + 1).some(k => k.rodzaj === "wyladowanie")) {
+    await aktor.update({ "system.magia.emocje": emocje, "system.magia.inkantacja.kroki": kroki.map((k, i) => i === nr ? { ...k, ...krok } : k) });
+    return true;
+  }
+  if (nr < 0 && p.nieZaczete && !skonczyloSiePo(aktor, message, p) && (!ink?.forma || ink.forma === "emocje")) {
+    await aktor.update({ "system.magia.emocje": emocje, "system.magia.inkantacja": inkantacjaPoKroku(aktor, krok),
+      ...(p.bezKosztu ? {} : { "system.magia.koncentracjaMod": m.koncentracjaMod - MAGIA.spadekZaInkantacje }) });
+    await zapamietajPorazke(message, { ...p, nieZaczete: false });
+    return true;
+  }
+  ui.notifications.warn(F("EL.Emocje.heroizmPoZakleciu", { nazwa: aktor.name }));
+  return false;
+}
+
+/** Kość Heroizmu na Skupieniu: każdy dodatkowy sukces to punkt Mocy, także gdy Skupienie się udało. */
+zarejestrujPorazke("skupienie", async (aktor, message, p, { przed, po }) => {
+  const ile = Math.max(0, po.sukcesy) - Math.max(0, przed.sukcesy);
+  if (ile <= 0) return null;
+  const r = skupienie(aktor.system.magia.emocje, p.emocja, ile);
+  const krok = { nazwa: L("EL.Emocje.skupienie"), rodzaj: "skupienie", emocja: p.emocja, sukcesy: po.sukcesy, udany: true, wiadomosc: message.id };
+  if (!(await mocPoKosci(aktor, message, p, r.emocje, krok))) return null;
+  return naCzat(`<p>${esc(F("EL.Emocje.kartaSkupienia", { nazwa: aktor.name, emocja: nazwaEmocji(p.emocja), ile: r.dodane, razem: r.razem }))}</p>`, { aktor });
+});
 
 /** „Radość 2 · Gniew 1”: punkty emocji (pola `skupia` i `zaWzmocnienie` Pieśni, Moc dodana przez Pieśń). */
 const napisPunktow = punkty => EMOCJE_PODSTAWOWE.filter(k => (punkty?.[k] ?? 0) > 0).map(k => `${nazwaEmocji(k)} ${punkty[k]}`).join(" · ");
@@ -184,13 +225,37 @@ export async function inkantujPiesn(aktor, item, { szybki = false, koszt = "akcj
   const emocje = dodajMoc(aktor.system.magia.emocje, r.punkty);
   const zmiany = { "system.magia.emocje": emocje };
   // Jak przy Skupieniu: nieudana Pieśń nie zaczyna zaklęcia, a trwające dostaje krok, bo była Inkantacja.
-  if (czySkupiona(emocje)) zmiany["system.magia.inkantacja"] = inkantacjaPoKroku(aktor, krok);
-  else Object.assign(zmiany, oddajKoncentracje(aktor, { zachowaj: opcje.zachowaj, gesty }));
+  const nieZaczete = !czySkupiona(emocje);
+  if (!nieZaczete) zmiany["system.magia.inkantacja"] = inkantacjaPoKroku(aktor, krok);
+  const oddane = nieZaczete ? oddajKoncentracje(aktor, { zachowaj: opcje.zachowaj, gesty }) : {};
+  Object.assign(zmiany, oddane);
   await aktor.update(zmiany);
   if (!r.udana) {
+    await zapamietajPorazke(wynik.message, { rodzaj: "piesn", aktor: aktor.uuid, przedmiot: item.id, darmowe, mistrzostwo, nieZaczete,
+      bezKosztu: foundry.utils.isEmpty(oddane), koniec: ostatniKoniec(aktor) });
     await naCzat(`<p>${esc(F("EL.Piesn.kartaNieudanej", { nazwa: aktor.name, piesn: item.name }))}</p>`, { aktor });
     return wynik;
   }
+  await poPiesni(aktor, item, r, emocje, mistrzostwo);
+  return wynik;
+}
+
+/** Kość Heroizmu zmieniła nieudaną Pieśń w udaną: Moc i karta jak po udanym teście. */
+zarejestrujPorazke("piesn", async (aktor, message, p, { przed, po }) => {
+  const item = aktor.items.get(p.przedmiot);
+  if (!item) return null;
+  const wynik = o => piesn(o.sukcesy, o.trudnosc, item.system, { darmowe: p.darmowe });
+  const r = wynik(po);
+  if (wynik(przed).udana || !r.udana) return null;
+  const emocje = dodajMoc(aktor.system.magia.emocje, r.punkty);
+  const krok = { przedmiot: item.id, nazwa: item.name, rodzaj: "piesn", wzmocnienia: r.wzmocnienia, sukcesy: po.sukcesy, trudnosc: po.trudnosc,
+    udany: true, wiadomosc: message.id };
+  return await mocPoKosci(aktor, message, p, emocje, krok) ? poPiesni(aktor, item, r, emocje, p.mistrzostwo) : null;
+});
+
+/** Po udanej Pieśni: karta z Mocą, „Nałóż” i obszarem. */
+async function poPiesni(aktor, item, r, emocje, mistrzostwo) {
+  const z = item.system;
   const dodane = emocjePiesni(z).filter(k => r.punkty[k] > 0)
     .map(k => F("EL.Piesn.emocjaRazem", { emocja: nazwaEmocji(k), ile: r.punkty[k], razem: emocje[k] })).join(", ");
   const tekst = [`<p>${esc(F("EL.Piesn.karta", { nazwa: aktor.name, piesn: item.name, wzmocnienia: r.wzmocnienia, moc: dodane }))}</p>`];
@@ -198,8 +263,7 @@ export async function inkantujPiesn(aktor, item, { szybki = false, koszt = "akcj
   const nakladanie = cosDoNalozenia(z.czasowy, r.wzmocnienia) ? daneNakladania(aktor, item, { razy: r.wzmocnienia }) : null;
   const obszar = obszarNaKarte(aktor, item, r.wzmocnienia, nakladanie);
   // `uzycie`: przy ustawieniu „System nakłada sam” efekt trafia na zaznaczone cele bez klikania, jak przy Wyładowaniu.
-  await naCzat(tekst.join(""), { aktor, nakladanie: nakladanie ? [{ ...nakladanie, uzycie: true }] : null, flagi: obszar ? { obszar } : {} });
-  return wynik;
+  return naCzat(tekst.join(""), { aktor, nakladanie: nakladanie ? [{ ...nakladanie, uzycie: true }] : null, flagi: obszar ? { obszar } : {} });
 }
 
 /** Okno wyboru Emanacji, gdy pasuje kilka. */
@@ -271,15 +335,39 @@ export async function wyladowanieMocy(aktor, { szybki = false, koszt = "akcja" }
   const { sukcesy, trudnosc: wymagana } = wynik.ocena;
   const r = wyladowanie({ sukcesy, trudnosc: wymagana, emanacja: item });
   if (!r.udane) {
-    await zerwijZaklecie(aktor, "nieudana", { forma: "emocje", emanacja: { emocja: z.emocja } });
+    const przed = { ...stanPrzedZerwaniem(aktor), emocje: { ...mocEmocji(aktor.system.magia.emocje) } };
+    const zerwanie = await zerwijZaklecie(aktor, "nieudana", { forma: "emocje", emanacja: { emocja: z.emocja }, zwrot: wynik.message?.id ?? "" });
+    await zapamietajPorazke(wynik.message, { rodzaj: "wyladowanie", aktor: aktor.uuid, przedmiot: item.id, darmowe: opcje.darmowe,
+      tylkoSojusznicy: !!opcje.tylkoSojusznicy, zerwanie: zerwanie?.id ?? "", konczy: !czySkupiona(emocjePoWyladowaniu(przed.emocje, z)), ...przed });
     return wynik;
   }
+  await poWyladowaniu(aktor, item, r, { ...opcje, sukcesy, trudnosc: wymagana, wiadomosc: wynik.message?.id ?? "" });
+  return wynik;
+}
+
+/** Kość Heroizmu zmieniła nieudane Wyładowanie w udane: zaklęcie i Moc wracają, a Emanacja działa jak po udanym teście. */
+zarejestrujPorazke("wyladowanie", async (aktor, message, p, { przed, po }) => {
+  const item = aktor.items.get(p.przedmiot);
+  if (!item) return null;
+  const wynik = o => wyladowanie({ sukcesy: o.sukcesy, trudnosc: o.trudnosc, emanacja: item });
+  const r = wynik(po);
+  if (wynik(przed).udane || !r.udane) return null;
+  if (!(await przywrocZaklecie(aktor, message, p, "EL.Magia.heroizmUdana"))) return null;
+  return poWyladowaniu(aktor, item, r, { darmowe: p.darmowe, tylkoSojusznicy: p.tylkoSojusznicy, sukcesy: po.sukcesy, trudnosc: po.trudnosc, wiadomosc: message.id });
+});
+
+/**
+ * Po udanym Wyładowaniu: wyładowane emocje do 0, karta z „Nałóż” i obszarem, a bez Mocy koniec zaklęcia.
+ * @param {{udane: boolean, przesycenia: number}} r
+ */
+async function poWyladowaniu(aktor, item, r, { darmowe, tylkoSojusznicy, sukcesy, trudnosc, wiadomosc }) {
+  const z = item.system;
   const wz = wzmocnieniaEmanacji(z, r.przesycenia);
   // Darmowe Wzmocnienia z atutów i zdolności (efekt `inkantacja: wzmocnienie`) dochodzą do Wzmocnień Emanacji.
-  wz.wzmocnienia += opcje.darmowe;
+  wz.wzmocnienia += darmowe;
   const emocje = emocjePoWyladowaniu(aktor.system.magia.emocje, z);
   const krok = { przedmiot: item.id, nazwa: item.name, rodzaj: "wyladowanie", emocja: z.emocja, wzmocnienia: wz.wzmocnienia,
-    sukcesy, trudnosc: wymagana, udany: true, wiadomosc: wynik.message?.id ?? "" };
+    sukcesy, trudnosc, udany: true, wiadomosc };
   await aktor.update({ "system.magia.emocje": emocje, "system.magia.inkantacja": inkantacjaPoKroku(aktor, krok) });
 
   const tekst = [`<p>${esc(F("EL.Emocje.kartaWyladowania", { nazwa: aktor.name, emanacja: item.name, wzmocnienia: wz.wzmocnienia, przesycenia: r.przesycenia }))}</p>`];
@@ -292,13 +380,12 @@ export async function wyladowanieMocy(aktor, { szybki = false, koszt = "akcja" }
   // rośnie z Przesyceń (Żywa Woda), od Wzmocnienia nie rośnie, więc bez tej premii.
   const nakladanie = nakladanie0 ? { ...nakladanie0,
     ...(maZdolnosc(aktor, ZDOLNOSCI_BARDA.dzwiekEmocji) && z.razyZ !== "przesycenia" ? { wzmocnienieSasiadow: ZDOLNOSCI_BARDA.dzwiekEmocji } : {}),
-    ...(opcje.tylkoSojusznicy ? { tylkoSojusznicy: true } : {}) } : null;
+    ...(tylkoSojusznicy ? { tylkoSojusznicy: true } : {}) } : null;
   if (!nakladanie) tekst.push(`<p><em>${esc(L("EL.Wiara.bezEfektu"))}</em></p>`);
   const obszar = obszarNaKarte(aktor, item, wz.wzmocnienia, nakladanie);
   // `uzycie`: przy ustawieniu „System nakłada sam” efekt trafia na zaznaczone cele bez klikania, jak w Wierze.
   await naCzat(tekst.join(""), { aktor, nakladanie: nakladanie ? [{ ...nakladanie, uzycie: true }] : null, flagi: obszar ? { obszar } : {} });
   if (!czySkupiona(emocje)) await koniecZaklecia(aktor);
-  return wynik;
 }
 
 /** Okno wyboru emocji ze skupioną Mocą i (przy Rozładowaniu) liczby punktów. */

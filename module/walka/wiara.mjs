@@ -10,6 +10,7 @@
  * −1 Koncentracji, krok zapisany w `system.magia.inkantacja`. Udana Inkantacja daje kartę z „Nałóż” (pole „Ile razy”
  * ma Wzmocnienia z sukcesów); nieudana to Świętokradztwo: Zerwanie i przycisk „Przyjmij Zmęczenie”.
  */
+import { zarejestrujPorazke, zapamietajPorazke, przywrocZaklecie, stanPrzedZerwaniem } from "./heroizm-magii.mjs";
 import { SYSTEM_ID, MAGIA, FORMY_MAGII, RODZAJE_MODLITW } from "../config.mjs";
 import { przeprowadzTest } from "./testy.mjs";
 import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji, poziomDlaPostaci, obszarNaKarte } from "./magia.mjs";
@@ -23,7 +24,6 @@ import { normalizuj } from "../rules/arkana.mjs";
 import { archetypyPostaci } from "../postac/rozwoj.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
-import { wykonajUMG } from "../czat/socket.mjs";
 import { zapiszInkantacje } from "./zdarzenia-magii.mjs";
 import { wzmocnieniaZInwokacji } from "../rules/zdarzenia-magii.mjs";
 
@@ -102,43 +102,33 @@ async function inkantacjaWiary(aktor, { item, tytul, podtytul, trudnosc, uwagi =
   // Świętokradztwo: każda nieudana Inkantacja Wiary zrywa zaklęcie, a rzucający dostaje Zmęczenie (przycisk w czacie).
   if (!zdany) {
     // Stan sprzed Zerwania: Kość Heroizmu wydana na ten test może jeszcze zmienić wynik (dokonczWiare).
-    const { inkantacja, koncentracjaMod } = aktor.system.magia;
-    const przed = { inkantacja: foundry.utils.deepClone(inkantacja), koncentracjaMod };
+    const przed = stanPrzedZerwaniem(aktor);
     const zwrot = wynik.message?.id ?? "";
     const zerwanie = await zerwijZaklecie(aktor, "swietokradztwo", { forma: "wiara", zwrot });
-    if (wynik.message?.isOwner) await wynik.message.setFlag(SYSTEM_ID, "wiaraPorazka", { aktor: aktor.uuid, dalej, przedmiot: item?.id ?? "",
-      poziom, darmowe: opcje.darmowe, zerwanie: zerwanie?.id ?? "", ...przed });
+    // Doksologia i Wywołanie po udanym teście same kończą zaklęcie, więc jego efekty nie wracają.
+    await zapamietajPorazke(wynik.message, { rodzaj: "wiara", aktor: aktor.uuid, dalej, przedmiot: item?.id ?? "",
+      poziom, darmowe: opcje.darmowe, zerwanie: zerwanie?.id ?? "", konczy: ["doksologia", "wywolanie"].includes(dalej), ...przed });
     return null;
   }
   return { sukcesy, trudnosc: wymagana, darmowe: opcje.darmowe, poziom, wiadomosc: wynik.message?.id ?? "", wynik };
 }
 
 /**
- * Kość Heroizmu (albo Brawury, albo Łza Svara) zmieniła nieudaną Inkantację Wiary w udaną (czat/karty.mjs → uzyjHeroizmu):
- * Litania i Koncentracja wracają do stanu sprzed Zerwania, Świętokradztwo znika, a Inkantacja kończy się tak, jak po
- * udanym teście. Akcja i Koncentracja za test są już zapłacone. Gdy postać zaczęła inne zaklęcie, zostaje ono.
- * @param {ChatMessage} message  karta testu z flagą `wiaraPorazka`
- * @param {{sukcesy: number, trudnosc: number}} ocena  wynik po wydaniu kości
+ * Kość Heroizmu zmieniła nieudaną Inkantację Wiary w udaną (walka/heroizm-magii.mjs): Litania i Koncentracja wracają do
+ * stanu sprzed Zerwania, Świętokradztwo znika, a Inkantacja kończy się tak, jak po udanym teście.
  */
-export async function dokonczWiare(message, { sukcesy, trudnosc }) {
-  const p = message.getFlag(SYSTEM_ID, "wiaraPorazka");
-  const aktor = await fromUuid(p?.aktor ?? "");
-  const po = PO_UDANEJ[p?.dalej];
-  if (!aktor?.isOwner || !po) return null;
+async function dokonczWiare(aktor, message, p, { przed, po }) {
+  const dalej = PO_UDANEJ[p.dalej];
+  if (przed.zdany || !po.zdany || !dalej) return null;
   const item = p.przedmiot ? aktor.items.get(p.przedmiot) : null;
   if (p.przedmiot && !item) return null;
-  if (aktor.system.magia.inkantacja?.forma) {
-    ui.notifications.warn(F("EL.Wiara.heroizmInneZaklecie", { nazwa: aktor.name }));
-    return null;
-  }
-  await aktor.update({ "system.magia.inkantacja": p.inkantacja, "system.magia.koncentracjaMod": p.koncentracjaMod });
-  await wykonajUMG("wycofajZerwanie", { test: message.id });
-  await naCzat(`<p>${esc(F("EL.Wiara.heroizmUdana", { nazwa: aktor.name }))}</p>`, { aktor });
+  if (!(await przywrocZaklecie(aktor, message, p, "EL.Wiara.heroizmUdana"))) return null;
   if (item && czyWezwanie(item.system.rodzajModlitwy)) {
     await aktor.zapiszZdarzenia([], { wszystkie: true, ostatnie: { wezwanie: { przedmiot: item.id, nazwa: item.name } } });
   }
-  return po(aktor, item, { sukcesy, trudnosc, darmowe: p.darmowe, poziom: p.poziom, wiadomosc: message.id });
+  return dalej(aktor, item, { sukcesy: po.sukcesy, trudnosc: po.trudnosc, darmowe: p.darmowe, poziom: p.poziom, wiadomosc: message.id });
 }
+zarejestrujPorazke("wiara", dokonczWiare);
 
 /** Ostrzeżenie o innym trwającym zaklęciu (proste, Arkana…), które ta Inkantacja zerwie. */
 function inneZaklecie(aktor) {

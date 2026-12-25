@@ -69,7 +69,7 @@ Szansa na złamanie kopii spada – od tego momentu po ataku kopią rzuć kostk�
 > **Taranowanie** (akcja Ruchu)
 > Używając tej akcji ruchu, wjeżdżasz w pierwszego napotkanego przeciwnika. Porusz się o Podstawowy Ruch Wierzchowca i wykonaj test sporny Sterowania przeciw Obronie przeciwnika, obok którego zakończyłeś ruch. Jeśli test się powiedzie, przeciwnik zostanie powalony, a twoje Przebicia będą obrażeniami Ogłuszającymi.
 
-*W Foundry: kliknij „Taranowanie” na liście akcji: zużywa to Akcję. Przesuń żeton o Podstawowy Ruch Wierzchowca i rzuć test Sterowania, a MG porówna wynik z Obroną przeciwnika. Gdy wygrasz, nałóż przeciwnikowi Powalenie z HUD-u żetonu, a Przebicia MG zapisuje mu jako obrażenia Ogłuszające.*
+*W Foundry: przesuń żeton o Podstawowy Ruch Wierzchowca, wskaż przeciwnika obok (klawisz T) i kliknij „Taranowanie” na liście akcji. Otworzy się okno testu Sterowania z wybraną „Obroną celu”, a rzut zużyje Akcję. Przeciwnik broni się przyciskami na karcie w czacie. Gdy wygrasz, nałóż przeciwnikowi Powalenie z HUD-u żetonu, a Przebicia MG zapisuje mu jako obrażenia Ogłuszające.*
 
 ## Poziom 4 – Osłanianie
 
