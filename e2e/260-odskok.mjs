@@ -10,14 +10,14 @@ const przyciski = async (p, id) => (await ramki(p, id)).filter(r => r.nazwa === 
 const ostatnia = (p, od, f) => az(async () => (await nowe(p, od)).findLast(f) ?? null, 15000);
 
 /** Karta zaklęcia z obszarem i ramką „Nałóż”, jak z rzutu (walka/magia.mjs → obszarNaKarte). */
-const kartaCzaru = (nazwa, cele = []) => mg.evaluate(async ([n, nazwa, cele, MOD]) => {
+const kartaCzaru = (nazwa, cele = [], { uzycie = false, bezObszaru = false } = {}) => mg.evaluate(async ([n, nazwa, cele, MOD, uzycie, bezObszaru]) => {
   const a = game.actors.getName(n), pk = game.packs.get("tales-of-eleora-core.dzika-magia");
   const item = await pk.getDocument((await pk.getIndex()).find(x => x.name === nazwa)._id);
   const { obszarNaKarte } = await import(MOD + "walka/magia.mjs"), { daneNakladania } = await import(MOD + "walka/efekty-czasowe.mjs"), { naCzat } = await import(MOD + "czat/wiadomosci.mjs");
   const uuidy = cele.map(c => ({ aktor: canvas.scene.tokens.find(t => t.name === c).actor.uuid, nazwa: c }));
   const d = { ...daneNakladania(a, item, { razy: 0 }), cele: uuidy };
-  return (await naCzat(`<p>${nazwa}</p>`, { aktor: a, nakladanie: d, flagi: { obszar: obszarNaKarte(a, item, 0, d) } })).id;
-}, [AT, nazwa, cele, MOD]);
+  return (await naCzat(`<p>${nazwa}</p>`, { aktor: a, nakladanie: uzycie ? { ...d, uzycie } : d, flagi: bezObszaru ? {} : { obszar: obszarNaKarte(a, item, 0, d) } })).id;
+}, [AT, nazwa, cele, MOD, uzycie, bezObszaru]);
 
 await krok("przygotuj", async () => {
   await postac(mg, AT, { bronie: ["Garłacz"], receptury: [{ n: "Petarda Wybuchowa", ilosc: 3 }] });
@@ -89,7 +89,7 @@ await krok("czar z obrażeniami: Odskok z celów, u gracza tylko jego postać", 
   await kosci(gr, ile(0));
   await wRamce(gr, id, "Odskok", `Odskok: ${MOJ}`);
   await gr.locator(".eleora-okno-testu button[data-action=ok]").last().click();
-  R.ok("nieudany Odskok gracza widać na karcie u MG", await az(async () => (await ramki(mg, id)).some(r => r.napisy.some(t => t.includes("Odskok nieudany")))), await ramki(mg, id));
+  R.ok("Odskok gracza bez sukcesów: karta u MG pokazuje 0 m", await az(async () => (await ramki(mg, id)).some(r => r.napisy.some(t => t.includes("Odskok, 0 m")))), await ramki(mg, id));
   await motyw(mg, "dark"); await czekaj(500);
   await li(mg, id).screenshot({ path: OUT + "260-ciemny.png" }).catch(() => {});
   // Zmiana motywu rysuje mapę od nowa, a obszar można położyć dopiero na gotowej.
@@ -105,6 +105,25 @@ await krok("czar bez celów: Odskok po położeniu obszaru", async () => {
     await polozObszar(game.actors.getName(n), { rodzaj: "zaklecieAura", metry: 1, pytaj: false, przypnij: canvas.scene.tokens.find(t => t.name === "T31 Wróg"), dodatki: { wiadomosc: id } });
   }, [AT, id, MOD]);
   R.ok("po położeniu „Odskok” mają postacie w obszarze", await az(async () => (await przyciski(mg, id)).length === 2), await przyciski(mg, id));
+});
+
+await krok("System nakłada sam: czar obszarowy czeka na „Nałóż”, zwykły nie", async () => {
+  const ustaw = v => mg.evaluate(v => game.settings.set("tales-of-eleora", "nakladanieEfektow", v), v);
+  const przedtem = await mg.evaluate(() => game.settings.get("tales-of-eleora", "nakladanieEfektow"));
+  const obuchowe = () => mg.evaluate(n => game.actors.getName(n).system.zdrowie.obuchowe, BN);
+  await ustaw("samo");
+  try {
+    const p0 = await obuchowe();
+    // Ten sam czar bez obszaru nakłada się sam: dowód, że ustawienie działa.
+    await kartaCzaru("Fala Mocy", [BN], { uzycie: true, bezObszaru: true });
+    R.ok("bez obszaru: obrażenia od razu", await az(async () => (await obuchowe()) > p0), [p0, await obuchowe()]);
+    const p1 = await obuchowe();
+    const id = await kartaCzaru("Fala Mocy", [BN], { uzycie: true });
+    await az(async () => (await przyciski(mg, id)).length); await czekaj(2500);
+    R.ok("z obszarem: przed kliknięciem bez obrażeń", (await obuchowe()) === p1, [p1, await obuchowe()]);
+    await wRamce(mg, id, "Fala Mocy", `Nałóż: ${BN}`);
+    R.ok("po „Nałóż” obrażenia są", await az(async () => (await obuchowe()) > p1), [p1, await obuchowe()]);
+  } finally { await ustaw(przedtem); }
 });
 
 await krok("Pieśń z obszarem: bez Odskoku", async () => {

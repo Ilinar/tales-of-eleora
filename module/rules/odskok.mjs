@@ -59,5 +59,18 @@ export function postacieOdskoku(atak, wObszarze = [], odskoki = []) {
   return [...wynik.values()].filter(c => c.metry !== null || c.aktor !== atak.pomin);
 }
 
+/**
+ * Czy skutek z karty czeka na kliknięcie także przy ustawieniu „System nakłada sam”: postać może najpierw odskoczyć,
+ * a czy wyszła z obszaru, widać dopiero po przesunięciu żetonu.
+ * @param {{cele: object[], pomin: string}|null} atak  wynik atakObszarowy
+ * @param {string} cel  uuid postaci
+ * @param {{ramka?: object|null, obszar?: object|null}} [o]  ramka „Nałóż” i dane przycisku „Połóż obszar” tej karty:
+ *   preparat rzucony w przeciwnika ma na karcie i w obszarze ten sam efekt (Zaskoczenie ze Zmyłki jest tylko na karcie)
+ */
+export function czekaNaOdskok(atak, cel, { ramka = null, obszar = null } = {}) {
+  if (atak && cel !== atak.pomin && atak.cele.some(c => c.aktor === cel)) return true;
+  return !!(obszar?.rzut && ramka?.klucz && (obszar.nakladanie ?? []).some(d => d?.klucz === ramka.klucz));
+}
+
 /** Metry Odskoku z testu: 1 m za każdy sukces. */
 export const metryOdskoku = sukcesy => Math.min(99, Math.max(0, Math.trunc(Number(sukcesy) || 0)));

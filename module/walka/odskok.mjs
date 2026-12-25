@@ -5,8 +5,8 @@
  * nie przesuwa i nie zdejmuje postaci z karty (śledzi, nie blokuje). Zasady: rules/odskok.mjs.
  */
 import { SYSTEM_ID } from "../config.mjs";
-import { atakObszarowy, postacieOdskoku, metryOdskoku } from "../rules/odskok.mjs";
-import { ocenKarte } from "../czat/karty.mjs";
+import { postacieOdskoku, metryOdskoku } from "../rules/odskok.mjs";
+import { atakZWiadomosci } from "./atak-obszarowy.mjs";
 import { wykonajUMG, zarejestrujWKolejce, uprawniony, wiadomoscDoZapisu } from "../czat/socket.mjs";
 import { obszaryKarty, zetonyWObszarze } from "./obszary.mjs";
 import { testStatystyki } from "./testy.mjs";
@@ -17,15 +17,6 @@ const F = (k, d) => game.i18n.format(k, d);
 
 /** Flaga wiadomości: wyniki Odskoku z tej karty, `[{aktor, nazwa, metry, ukryty?}]`. */
 const FLAGA = "odskoki";
-
-/** Atak obszarowy z wiadomości (rules/odskok.mjs → atakObszarowy) albo null. */
-function atakZWiadomosci(message) {
-  const flaga = k => message.getFlag(SYSTEM_ID, k) ?? null;
-  const karta = flaga("karta");
-  const nakladanie = [karta?.nakladanie ?? flaga("nakladanie")].flat().filter(Boolean);
-  return atakObszarowy({ odskok: flaga("odskok"), atak: karta?.atak ?? null, obszar: karta?.obszar ?? flaga("obszar"), nakladanie,
-    udany: !karta || !!karta.atak || nakladanie.some(d => d.mimoPorazki) || ocenKarte(karta).zdany });
-}
 
 /** Postacie z przyciskiem albo wynikiem Odskoku na tej karcie. */
 function postacie(message) {
@@ -83,7 +74,8 @@ export function podepnijOdskok(message, html) {
       if (ukryte.has(c.aktor) && !moja) continue;
       const napis = document.createElement("span");
       napis.className = "zastosowano";
-      napis.textContent = F(c.metry > 0 ? "EL.Odskok.wynik" : "EL.Odskok.nieudany", { nazwa: c.nazwa, metry: c.metry });
+      // Same metry: czy postać wyszła z obszaru, widać dopiero po przesunięciu żetonu.
+      napis.textContent = F("EL.Odskok.wynik", { nazwa: c.nazwa, metry: c.metry });
       przyciski.append(napis);
       continue;
     }

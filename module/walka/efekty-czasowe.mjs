@@ -35,6 +35,8 @@ import { inicjatywaPoObnizeniu } from "../rules/inicjatywa.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 import { nalozeniaZPol } from "../rules/obszary.mjs";
 import { polaPostaciZKarty } from "./obszary.mjs";
+import { czekaNaOdskok } from "../rules/odskok.mjs";
+import { atakZWiadomosci, obszarZWiadomosci } from "./atak-obszarowy.mjs";
 import { zetonWWalce, siatkaSceny, prostokat } from "./polozenie.mjs";
 import { sasiaduja } from "../rules/polozenie.mjs";
 import {
@@ -988,14 +990,19 @@ function pierwszaProba(klucz) {
   return true;
 }
 
-/** Warunki na karcie spełnione: nałóż efekty i stany z broni na zaznaczone cele. Wykonuje tylko aktywny MG. */
+/**
+ * Warunki na karcie spełnione: nałóż efekty i stany z broni na zaznaczone cele. Wykonuje tylko aktywny MG. Atak obszarowy
+ * czeka na kliknięcie, bo postać może najpierw odskoczyć (rules/odskok.mjs → czekaNaOdskok).
+ */
 async function nalozSamo(message) {
   if (!game.user.isActiveGM || game.settings.get(SYSTEM_ID, "nakladanieEfektow") !== "samo") return;
   const karta = message.getFlag(SYSTEM_ID, "karta") ? kartaZWiadomosci(message) : null;
+  const obszarowy = atakZWiadomosci(message), obszar = obszarZWiadomosci(message);
   for (const [nr, d] of daneZWiadomosci(message).entries()) {
     // Sam opis wysłany na czat to jeszcze nie użycie (karty Arkanów i Wiary mają znacznik `uzycie`).
     if (!karta && !d.uzycie) continue;
     for (const c of stanKarty(message, d).cele) {
+      if (czekaNaOdskok(obszarowy, c.aktor, { ramka: d, obszar })) continue;
       // Ile razy wie tylko człowiek: efekt czeka na kliknięcie z wpisaną liczbą. Liczba zapisana przy rzucie
       // (Wzmocnienia słowa, Wiary) wystarcza (rules/efekty-czasowe.mjs → nakladaSamo).
       const p = przeliczDlaCelu(message, d, nr, c.aktor);
@@ -1008,6 +1015,7 @@ async function nalozSamo(message) {
     }
   }
   for (const [cel, c] of (karta?.atak?.cele ?? []).entries()) {
+    if (czekaNaOdskok(obszarowy, c.aktor)) continue;
     for (const { id } of wynikCelu(karta, c)?.stany ?? []) {
       if (c.zastosowano?.[id] || cofnietoSamo(message, `bron|${cel}|${id}`)) continue;
       if (pierwszaProba(`${message.id}|bron|${cel}|${id}`)) {

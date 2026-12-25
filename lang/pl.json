@@ -868,8 +868,7 @@
       "zObszaru": "postać, która stoi w obszarze ataku, może spróbować z niego wyjść.",
       "przycisk": "Odskok: {nazwa}",
       "przyciskOpis": "Rzut Odskoku tej postaci. Zużywa Reakcję, a każdy sukces to 1 m ruchu. Po rzucie przesuń żeton. Jeśli postać wyszła z obszaru, ten atak jej nie dotyczy. Shift: bez okna.",
-      "wynik": "{nazwa}: Odskok, {metry} m ruchu",
-      "nieudany": "{nazwa}: Odskok nieudany"
+      "wynik": "{nazwa}: Odskok, {metry} m ruchu"
     },
     "Magia": {
       "nazwa": "Magia",
@@ -2958,7 +2957,7 @@
       "akcjeOknaOpis": "Ile akcji Okna postać ma w każdym tygodniu Okna (zwykle jedną). Karta postaci ostrzega, gdy akcji jest więcej.",
       "podrozCiezarOpis": "Okno „Podróż” ma pole „Licz Ciężar”: po 8 godzinach podróży i po każdych kolejnych rozpoczętych 4 każdy punkt Ciężaru ponad Udźwig daje punkt Zmęczenia.",
       "nakladanieEfektow": "Nakładanie efektów i stanów",
-      "nakladanieEfektowOpis": "Dotyczy efektów z zaklęć, okrzyków, zdolności i broni oraz stanów z broni Siecznej i Obuchowej. Warunki są spełnione, gdy test się udał, test sporny jest wygrany albo atak trafił i zadał dość obrażeń. Gdy system nakłada sam, trzeba przed rzutem zaznaczyć cel; bez celu zostaje przycisk.",
+      "nakladanieEfektowOpis": "Dotyczy efektów z zaklęć, okrzyków, zdolności i broni oraz stanów z broni Siecznej i Obuchowej. Warunki są spełnione, gdy test się udał, test sporny jest wygrany albo atak trafił i zadał dość obrażeń. Gdy system nakłada sam, trzeba przed rzutem zaznaczyć cel; bez celu zostaje przycisk. Atak obszarowy zawsze czeka na kliknięcie, żeby postać zdążyła użyć Odskoku.",
       "nakladanieRecznie": "System podpowiada przyciskiem, nakłada gracz albo MG",
       "nakladanieSamo": "System nakłada sam, gdy warunki są spełnione",
       "limitWsparcia": "Limit wspierających",

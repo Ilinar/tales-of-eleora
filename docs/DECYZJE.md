@@ -40,6 +40,9 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
   zatamowania albo uleczenia i dopiero potem sprawdza się tabelę. Same Obuchowe dają tylko Nieprzytomność.
   Śmierć oznacza MG przyciskiem na karcie rany; system tylko podaje wynik. Gdy ustawienie „Tabela ran” jest
   wyłączone, system od razu oznacza postać jako martwą.
+- **Atak obszarowy i Odskok:** atak obszarowy nie nakłada obrażeń ani stanów, zanim postać zdąży odskoczyć. Także przy
+  ustawieniu „System nakłada sam” czeka na kliknięcie „Nałóż”. Karta pokazuje tylko, o ile metrów postać może się
+  ruszyć. O tym, czy wyszła z obszaru, decyduje miejsce żetonu po przesunięciu, więc ocenia to MG, a nie system.
 - **Test sporny poza walką:** dwa gotowe rzuty łączy menu prawego przycisku na czacie, a wynik jest na karcie pierwszego.
   Przed testem umiejętności na cel można się bronić tak jak przed atakiem.
 - **Wspieranie:** pomocnik rzuca po teście, przyciskiem „Wesprzyj”. Domyślnie pomaga jedna postać.

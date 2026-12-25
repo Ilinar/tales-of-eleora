@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atakObszarowy, postacieOdskoku, metryOdskoku, zadajeObrazenia } from "../module/rules/odskok.mjs";
+import { atakObszarowy, postacieOdskoku, metryOdskoku, zadajeObrazenia, czekaNaOdskok } from "../module/rules/odskok.mjs";
 
 const wilk = { aktor: "Actor.wilk", nazwa: "Wilk" }, dzik = { aktor: "Actor.dzik", nazwa: "Dzik" }, mag = { aktor: "Actor.mag", nazwa: "Mag" };
 const rani = (cele = []) => ({ obrazenia: [{ typ: "obuchowe", wartosc: 4 }], cele });
@@ -48,6 +48,24 @@ test("Odskok: preparat rzucony w przeciwnika — cel ma Obronę, Odskok mają st
   const a = atakObszarowy({ atak: { bron: {}, cele: [wilk] }, obszar: { rodzaj: "oliwa", rzut: true, nakladanie: [rani()] }, nakladanie: [rani([wilk])] });
   assert.deepEqual(a.cele, []);
   assert.deepEqual(nazwy(postacieOdskoku(a, [dzik])), ["Dzik"]);
+});
+
+test("System nakłada sam: atak obszarowy czeka na kliknięcie, żeby postać zdążyła odskoczyć", () => {
+  const czar = atakObszarowy({ obszar: { rodzaj: "zaklecieAura", aktor: mag.aktor, przypnij: true, nakladanie: [rani()] }, nakladanie: [rani([wilk, mag])] });
+  assert.equal(czekaNaOdskok(czar, wilk.aktor), true);
+  assert.equal(czekaNaOdskok(czar, mag.aktor), false, "rzucającego aura nie obejmuje");
+  assert.equal(czekaNaOdskok(czar, dzik.aktor), false, "postać spoza ataku, np. wzmocniony sojusznik");
+  assert.equal(czekaNaOdskok(null, wilk.aktor), false, "zwykły czar albo Pieśń");
+  assert.equal(czekaNaOdskok(atakObszarowy({ atak: { bron: { obszarowy: true }, cele: [wilk] } }), wilk.aktor), true, "Garłacz");
+});
+
+test("System nakłada sam: preparat rzucony w przeciwnika czeka, a Zaskoczenie ze Zmyłki nie", () => {
+  for (const rodzaj of ["oliwa", "petarda"]) {
+    const obszar = { rodzaj, rzut: true, nakladanie: [{ ...rani(), klucz: "receptura" }] };
+    const atak = atakObszarowy({ atak: { bron: {}, cele: [wilk] }, obszar });
+    assert.equal(czekaNaOdskok(atak, wilk.aktor, { obszar, ramka: { klucz: "receptura" } }), true, rodzaj);
+    assert.equal(czekaNaOdskok(atak, wilk.aktor, { obszar, ramka: { klucz: "zmylka:receptura" } }), false, rodzaj);
+  }
 });
 
 test("Odskok: aura pomija rzucającego, bez powtórzeń, wynik zostaje po wyjściu z obszaru", () => {

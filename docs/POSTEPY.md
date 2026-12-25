@@ -589,9 +589,10 @@ przesuwacie sami. Dopiero potem kliknijcie „Nałóż” albo „Zadaj” przy 
 - [ ] To samo bez wskazanego celu: po „Połóż obszar” przycisk „Odskok” ma ten, kto stoi na tym polu.
 - [ ] Fala Mocy, Petarda, Zionięcie i Garłacz: każda postać w obszarze ma „Odskok”, także z konta gracza.
 - [ ] Pieśń i czar leczący z obszarem: przycisku „Odskok” nie ma.
+- [ ] Ustawienie „System nakłada sam”: Rozładowanie Gniewu, Fala Mocy i Garłacz niczego nie nakładają, dopóki nie klikniecie.
 
 Automat sprawdził w Foundry pierwsze trzy punkty (na Wilku Alfa, Fali Mocy, Petardzie, Zionięciu i Garłaczu) i Pieśń.
-Nie sprawdził: czaru leczącego, Trującego Rzygu, Języka Płomieni, Oliwy, Pyłu, Miny i Wzbicia Gryfa.
+Nie sprawdził: ustawienia „System nakłada sam”, czaru leczącego, Trującego Rzygu, Języka Płomieni, Oliwy, Pyłu, Miny i Wzbicia Gryfa.
 
 ### Obszary przypominają o skutkach
 - **Karta w czacie zamiast szukania efektu.** Gdy żeton wchodzi do obszaru (albo przez niego przechodzi), wychodzi
