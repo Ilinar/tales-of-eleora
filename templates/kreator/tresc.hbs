@@ -72,6 +72,9 @@
     {{/each}}
   {{/if}}
 
+  {{#if grupyAtutow}}
+  <label class="ukryj-niedostepne" data-tooltip="EL.Kreator.ukryjNiedostepneOpis"><input type="checkbox" {{checked ukryjNiedostepne}}> {{localize "EL.Kreator.ukryjNiedostepne"}}</label>
+  {{/if}}
   {{#each grupyAtutow}}
   <section class="grupa-atutow" data-grupa="{{klucz}}">
     <h4>{{nazwa}} <a class="dodaj" data-action="wlasnyAtut" data-grupa="{{klucz}}" data-tooltip="EL.Kreator.wlasnyAtut"><i class="fa-solid fa-plus"></i></a></h4>

@@ -496,6 +496,7 @@
       "hartOpis": "Hart przeciwnika −{ile}, gdy odpowiada Hartem",
       "hartKara": "atut postaci {nazwa}",
       "tytul": "Test sporny",
+      "obronaCelu": "Obrona celu",
       "z": "Test sporny z",
       "przeciwnikRzuca": "Przeciwnik rzuca:",
       "odpowiedz": "Odpowiedz",
@@ -2654,6 +2655,8 @@
       "zamien": "Zamień",
       "dodajZa": "Dodaj za {koszt} PD",
       "wymaga": "Wymaga",
+      "ukryjNiedostepne": "Ukryj niedostępne",
+      "ukryjNiedostepneOpis": "Ukrywa cechy i zdolności, których wymagań postać nie spełnia. Te, które już ma, zostają widoczne.",
       "daje": {
         "wybor": "jedna umiejętność do wyboru na poziomie {poziom}",
         "zakupy": "zakupy do {gryfy} Złotych Gryfów",

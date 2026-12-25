@@ -14,12 +14,13 @@
 import { ostrzezenieWymaganiaCelu } from "./wymagania-celu.mjs";
 import { SYSTEM_ID, MAGIA, GRUPY_SLOW } from "../config.mjs";
 import { przeprowadzTest } from "./testy.mjs";
+import { KLUCZ_OBRONY } from "./spor.mjs";
 import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji, kartaObrazenZaBrak, poziomDlaPostaci, obszarNaKarte } from "./magia.mjs";
 import { darmoweZWierszy, zachowujeKoncentracje } from "../rules/magia-zdolnosci.mjs";
 import { poInkantacji } from "../rules/magia.mjs";
 import {
   ocenSlowo, kartaWyzwolenia, trudnoscSlowa, trudnoscPodstawowa, obrazeniaZaPorazke, odchylenieSlowa, nastepneMiejsca, nazwaMiejsca,
-  moznaZakonczyc, parsujBudowe, uwagiFormuly
+  moznaZakonczyc, parsujBudowe, uwagiFormuly, opisWolnychSlow
 } from "../rules/arkana.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -171,7 +172,7 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
     domyslnaTrudnosc: spor ? 0 : trudnoscSlowa(zp, 0),
     wzmocnienia: { wartosc: 0, poziom: zp.poziom, trudnosc: spor ? 0 : trudnoscPodstawowa(zp),
       ...(pozaGranice ? { pozaGranice, zPoziomu: !(Number(zp.trudnosc) > 0) } : {}) },
-    spor: spor ? "s:zwinnosc" : null,
+    spor: spor ? KLUCZ_OBRONY : null,
     przedRzutem: wybor => {
       opcje.zachowaj = zachowujeKoncentracje(wybor.wiersze);
       // Darmowe Wzmocnienia (Telekineza…) dochodzą do wpisanych, ale nie podnoszą Trudności.
@@ -337,7 +338,7 @@ export function daneSekcjiArkanow(aktor) {
         nazwa: nazwaMiejsca(mm), wiele: mm.wiele, nastepne: (tej || wybrana?.id === f.id) && nastepne.includes(i + 1),
         slowa: tej ? kroki.filter(k => k.miejsce === i + 1).map(k => ({ nazwa: k.nazwa, wzmocnienia: k.wzmocnienia, udany: k.udany })) : []
       })),
-      wolne: tej ? kroki.filter(k => !k.miejsce).map(k => k.nazwa).join(", ") : ""
+      wolne: tej ? opisWolnychSlow(kroki) : ""
     };
   });
   const miejsca = wybrana ? miejscaFormuly(wybrana) : null;

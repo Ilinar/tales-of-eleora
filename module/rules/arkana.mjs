@@ -21,6 +21,10 @@ export const ZAMKNIECIE = "Zamknięcie";
 export const czyZamkniecie = nazwa => normalizuj(nazwa) === normalizuj(ZAMKNIECIE);
 
 /** Rodzaje słów, które zajmują miejsce w budowie formuły. */
+/** Wolne Słowa trwającej formuły (kroki bez miejsca) z liczbą Wzmocnień: „Ogień +2, Wiatr”. */
+export const opisWolnychSlow = (kroki = []) => kroki.filter(k => !k.miejsce)
+  .map(k => (k.wzmocnienia ? `${k.nazwa} +${k.wzmocnienia}` : k.nazwa)).join(", ");
+
 export const RODZAJE_MIEJSC = ["intencja", "projekcja", "alokacja"];
 
 /** Grupa Słów Żywiołów (GRUPY_SLOW): Intencja Żywiołu, Mieszanie Żywiołów. */

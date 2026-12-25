@@ -70,7 +70,7 @@
           {{else}}<span>{{localize "EL.Spor.przewaga"}}: {{wynik.przewaga}}</span>{{/if}}
         {{else}}
         <div class="przyciski" data-wlasciciel="{{aktor}}">
-          <button type="button" data-akcja="spor" data-cel="{{i}}">{{localize "EL.Spor.odpowiedz"}}</button>
+          {{#unless @root.spor.tylkoObrona}}<button type="button" data-akcja="spor" data-cel="{{i}}">{{localize "EL.Spor.odpowiedz"}}</button>{{/unless}}
           {{#unless @root.karta.okrzyk}}
           <button type="button" data-akcja="sporObrona" data-cel="{{i}}" data-reakcja="obrona" data-tooltip="EL.Reakcja.obronaOpis">{{localize "EL.Reakcja.obrona"}}</button>
           <button type="button" data-akcja="sporObrona" data-cel="{{i}}" data-reakcja="unik" data-tooltip="EL.Reakcja.unikOpis">{{localize "EL.Reakcja.unik"}}</button>

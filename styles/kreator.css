@@ -38,6 +38,7 @@
 .eleora.kreator-postaci .wiersz-poziomu .poziom { text-align: center; }
 .eleora.kreator-postaci .wiersz-poziomu > .info { text-align: right; white-space: nowrap; }
 
+.eleora.kreator-postaci .ukryj-niedostepne { display: flex; gap: 0.4rem; align-items: center; width: fit-content; margin-bottom: 0.4rem; cursor: pointer; }
 .eleora.kreator-postaci .niewydane { display: flex; gap: 0.4rem; align-items: center; }
 .eleora.kreator-postaci .kreator-stopka { display: flex; gap: 0.5rem; border-top: 1px solid var(--el-ramka); padding-top: 0.4rem; }
 .eleora.kreator-postaci .kreator-stopka .odstep { flex: 1; }

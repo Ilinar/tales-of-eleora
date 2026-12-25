@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   parsujBudowe, nastepneMiejsca, czyKoniec, moznaZakonczyc, ocenSlowo, kartaWyzwolenia, wyzwalaZBudowy,
-  trudnoscSlowa, obrazeniaZaPorazke, odchylenieSlowa, pasuje, rodzajSlowa
+  trudnoscSlowa, obrazeniaZaPorazke, odchylenieSlowa, pasuje, rodzajSlowa, opisWolnychSlow
 } from "../module/rules/arkana.mjs";
 
 const M = (rodzaj, o = {}) => ({ rodzaj, grupa: "", slowo: "", wiele: false, ...o });
@@ -174,4 +174,10 @@ test("odchylenieSlowa: metr za brakujący sukces, kierunek z 1k8 (1 = północ)"
   assert.deepEqual(odchylenieSlowa(2, 4, 3), { brak: 2, metry: 2, kierunek: "e" });
   assert.deepEqual(odchylenieSlowa(2, 4, 8), { brak: 2, metry: 2, kierunek: "nw" });
   assert.deepEqual(odchylenieSlowa(4, 4, 5), { brak: 0, metry: 0, kierunek: null });
+});
+
+test("Wolne Słowa trwającej formuły mają liczbę Wzmocnień", () => {
+  const kroki = [{ nazwa: "Pocisk", miejsce: 1, wzmocnienia: 3 }, { nazwa: "Ogień", miejsce: 0, wzmocnienia: 2 }, { nazwa: "Wiatr", miejsce: 0, wzmocnienia: 0 }];
+  assert.equal(opisWolnychSlow(kroki), "Ogień +2, Wiatr");
+  assert.equal(opisWolnychSlow([]), "");
 });

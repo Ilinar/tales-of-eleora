@@ -79,6 +79,9 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
   /** Pole „Niewydane PD przepadają”; null = jeszcze nieruszone (domyślnie tak, gdy postać nie zdobyła PD na sesjach). */
   #przepadaja = null;
 
+  /** Przełącznik „Ukryj niedostępne” w kroku „Atuty”; trwa do zamknięcia okna. */
+  #ukryjNiedostepne = false;
+
   /** Zmiany idą po kolei: szybkie kliknięcia nie czytają poziomu sprzed poprzedniego zapisu. */
   #kolejka = Promise.resolve();
 
@@ -237,11 +240,13 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
       .map(x => czyPusty(x) ? { ...x, kosztTekst: kosztGrupy(wariantyPustego(lista, x)) } : x);
     const porownaj = (a, b) => a.nazwa.localeCompare(b.nazwa, "pl");
     return {
+      ukryjNiedostepne: this.#ukryjNiedostepne,
       grupyAtutow: Object.keys(GRUPY_ATUTOW).map(klucz => ({
         klucz, nazwa: L(`EL.Kreator.atuty.${klucz}`), negatywne: klucz === "negatywne",
         posiadane: posiadane.filter(i => grupaCechy(i.system.rodzaj) === klucz)
           .map(i => opisz(i.system, { id: i.id, nazwa: i.name, img: i.img })).sort(porownaj),
-        lista: wolne.filter(x => grupaCechy(x.system.rodzaj) === klucz).map(x => opisz(x.system, x)).sort(porownaj)
+        lista: wolne.filter(x => grupaCechy(x.system.rodzaj) === klucz).map(x => opisz(x.system, x))
+          .filter(x => !this.#ukryjNiedostepne || !x.niespelnione).sort(porownaj)
       }))
     };
   }
@@ -361,7 +366,12 @@ export class KreatorPostaci extends HandlebarsApplicationMixin(DocumentSheetV2) 
     imie?.addEventListener("change", () => { if (!imie.value.trim()) imie.value = this.document.name; });
     // Wybór przy powtórzonej umiejętności zapisuje dopiero przycisk, nie formularz postaci.
     for (const el of this.element.querySelectorAll("select[data-powtorzona]")) el.addEventListener("change", ev => ev.stopPropagation());
-    // To pole należy do okna, nie do postaci.
+    // Te pola należą do okna, nie do postaci.
+    this.element.querySelector(".ukryj-niedostepne input")?.addEventListener("change", ev => {
+      ev.stopPropagation();
+      this.#ukryjNiedostepne = ev.target.checked;
+      this.render({ parts: ["tresc"] });
+    });
     this.element.querySelector(".przepadaja")?.addEventListener("change", ev => {
       ev.stopPropagation();
       this.#przepadaja = ev.target.checked;

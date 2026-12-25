@@ -319,6 +319,8 @@ function kontekst(karta) {
   if (karta.spor) {
     ctx.spor = {
       ...karta.spor,
+      // „Obrona celu”: cel tylko się broni (walka/spor.mjs → KLUCZ_OBRONY), bez przycisku „Odpowiedz”.
+      tylkoObrona: karta.spor.test === "obrona",
       cele: karta.spor.cele.map((cel, i) => {
         const wynik = cel.odpowiedz ? rozstrzygnijSpor({ inicjator: ocena.sukcesy, przeciwnik: cel.odpowiedz.sukcesy }) : null;
         return { ...cel, i, wynik, wygralInicjator: wynik?.wygrywa === "inicjator" };

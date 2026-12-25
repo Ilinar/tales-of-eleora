@@ -6,6 +6,9 @@
 import { ATRYBUTY, UMIEJETNOSCI, STATYSTYKI_TESTU } from "../config.mjs";
 import { kartaZWiadomosci, zmienKarte } from "../czat/karty.mjs";
 
+/** Klucz odpowiedzi „Obrona celu”: cel broni się jak przed atakiem (Obrona, Unik, Parowanie), a nie testem. */
+export const KLUCZ_OBRONY = "obrona";
+
 /** Klucz testu: „u:<umiejętność>”, „a:<atrybut>” (sam atrybut) albo „s:<statystyka>” (Hart, Zwinność…). */
 export const kluczTestu = ({ atrybut, umiejetnosc, statystyka }) =>
   (statystyka ? `s:${statystyka}` : umiejetnosc ? `u:${umiejetnosc}` : `a:${atrybut}`);
@@ -21,6 +24,7 @@ export function testZKlucza(klucz = "") {
 
 /** Nazwa testu do wyświetlenia, np. „Atletyka” albo „Siła (sam atrybut)”. */
 export function nazwaTestu(klucz) {
+  if (klucz === KLUCZ_OBRONY) return game.i18n.localize("EL.Spor.obronaCelu");
   const t = testZKlucza(klucz);
   if (!t) return "";
   const L = k => game.i18n.localize(k);
@@ -28,9 +32,12 @@ export function nazwaTestu(klucz) {
   return t.umiejetnosc ? L(UMIEJETNOSCI[t.umiejetnosc].etykieta) : `${L(ATRYBUTY[t.atrybut].etykieta)} (${L("EL.Test.samAtrybut")})`;
 }
 
-/** Opcje wyboru testu przeciwnika: umiejętności, potem same atrybuty. */
-export function opcjeTestow() {
-  const o = {};
+/**
+ * Opcje wyboru testu: umiejętności, same atrybuty, statystyki. `obrona`: na początku „Obrona celu”, tylko jako odpowiedź
+ * przeciwnika (test ciągły bierze tę samą listę, a Obrony nie da się w nim rzucić).
+ */
+export function opcjeTestow({ obrona = false } = {}) {
+  const o = obrona ? { [KLUCZ_OBRONY]: nazwaTestu(KLUCZ_OBRONY) } : {};
   for (const k of Object.keys(UMIEJETNOSCI)) o[`u:${k}`] = nazwaTestu(`u:${k}`);
   for (const k of Object.keys(ATRYBUTY)) o[`a:${k}`] = nazwaTestu(`a:${k}`);
   for (const k of Object.keys(STATYSTYKI_TESTU)) o[`s:${k}`] = nazwaTestu(`s:${k}`);

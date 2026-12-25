@@ -164,7 +164,7 @@ export async function przeprowadzTest(aktor, { tytul, podtytul = "", wiersze, sz
   // Łza Szczęścia: przed każdym testem (także atakiem i obroną) wydaje Łzę i dodaje Wola + 1 sukcesów.
   const lza = wierszLzySzczescia(aktor.system.skrypty, aktor.system.heroizm, aktor.system.atrybuty?.wola?.pula);
   if (lza) wiersze = [...wiersze, { ...lza, opis: game.i18n.format("EL.Test.lzaSzczesciaOpis", { ile: lza.lzaSzczescia, zostalo: aktor.system.heroizm.lzy }) }];
-  const opcjeSporu = cele.length ? { cele: cele.map(c => c.nazwa).join(", "), opcje: opcjeTestow(), domyslny: spor } : null;
+  const opcjeSporu = cele.length ? { cele: cele.map(c => c.nazwa).join(", "), opcje: opcjeTestow({ obrona: !dodatki.okrzyk }), domyslny: spor } : null;
   const ciagle = !ciagly && doliczCiagly && dodatki.test && !gotowyWybor ? testyCiagleNa(aktor.items, kluczTestu(dodatki.test)) : [];
   const opcjeCiaglych = ciagle.length ? { "": game.i18n.localize("EL.Ciagly.nieDoliczaj"),
     ...Object.fromEntries(ciagle.map(i => [i.id, game.i18n.format("EL.Ciagly.opcja", { nazwa: i.name, suma: i.system.suma, cel: i.system.cel })])) } : null;
