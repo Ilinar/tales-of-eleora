@@ -465,7 +465,8 @@ Na karcie są też rzuty Hartu, Zwinności, Odskoku (zabiera Reakcję) i Biegu (
 widać zawsze; bestia, która ich nie ma, ma tam 0.
 
 MG może poprawić Atak i Obrażenia małymi polami pod wartościami, gdy chce bestię silniejszą albo słabszą od typowej.
-Atak działa tak samo jak u postaci: zaznaczacie cel i klikacie wartość Ataku, a obrońca dostaje przyciski obrony.
+Atak działa tak samo jak u postaci: zaznaczacie cel i klikacie A albo R przy Ataku, a obrońca dostaje przyciski obrony.
+Przycisk R to Atak Okazyjny za Reakcję. Obok są też Zasłona i Przygotowanie, które działają tak jak na karcie postaci.
 Na karcie jest linijka „Dostępne działania”, która przypomina, co bestia potrafi przy swoim Intelekcie. Nic nie jest
 blokowane.
 
@@ -1655,6 +1656,25 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i t
 - [ ] Pierwszy i Ostatni: „Nałóż” obniża Inicjatywę celu w trackerze o 1 (i o 1 za każde Wzmocnienie).
 - **Sprawdźcie szczególnie:** czy podświetlenie pozycji listy akcji znika po końcu pierwszej rundy i po zmianie tury,
       i czy ostrzeżenie o towarzyszach odświeża się po zmianie Intuicji.
+
+### Poprawki z listy „Foundry do poprawy” (sprawdzone automatem w Foundry; sprawdźcie przy stole)
+
+- [ ] **Osaczenie:** gdy w trwającej walce postać zostaje Osaczona, na żetonie sama pojawia się ikona, a na karcie stan;
+      oba znikają, gdy przeciwnik odejdzie, straci przytomność albo walka się skończy. W oknie obrony jest jedna kara −2.
+      Osaczenie włączone ręcznie zostaje, dopóki ktoś go nie wyłączy.
+- [ ] **Nastawienie żetonów:** system liczy przeciwników po nastawieniu żetonu. Nowe postacie mają żeton przyjazny,
+      a przy pierwszym uruchomieniu świata wrogie żetony postaci graczy i ich towarzyszy zmieniają się na przyjazne
+      i MG widzi ich listę. BN-y i postacie, które nie mają jeszcze gracza, zostają bez zmian: ich nastawienie MG ustawia
+      w konfiguracji żetonu. Nowy towarzysz dostaje takie nastawienie jak jego właściciel.
+- [ ] **Kość Heroizmu po nieudanej Inkantacji Wiary:** gdy zmieni porażkę w sukces, Litania i Koncentracja wracają,
+      Zmęczenie za Świętokradztwo znika, a na karcie pojawia się „Połóż obszar”. Akcja nie jest pobierana drugi raz.
+      Jeśli postać zaczęła już inne zaklęcie, system niczego nie przywraca i pisze o tym.
+- [ ] **„Na Kogoś” i inne słowa przeciw Obronie:** w oknie testu od razu jest wybrana „Obrona celu”, a cel broni się
+      przyciskami w czacie.
+- [ ] **Wolne Słowa** mają przy nazwie liczbę Wzmocnień, np. „Ogień +2”.
+- [ ] **Karta bestii:** Atak Okazyjny (R przy Ataku), Przygotowanie i Zasłona.
+- [ ] **Kreator, krok „Atuty”:** „Ukryj niedostępne” chowa cechy i zdolności, których wymagań postać nie spełnia.
+- [ ] **Okno walki:** „Zakończ spotkanie” mieści się w jednej linijce.
 
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 

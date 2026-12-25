@@ -37,6 +37,8 @@ export class EleoraActor extends Actor {
     if (this.type !== "bestia") this.#ustawTworzenie(data);
     if (this.type === "postac") {
       if (data.prototypeToken?.actorLink === undefined) this.updateSource({ "prototypeToken.actorLink": true });
+      // Foundry tworzy wrogie żetony; postać gracza stoi po przeciwnej stronie niż bestie (flanka, Osaczenie, Okrzyki).
+      if (data.prototypeToken?.disposition === undefined) this.updateSource({ "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY });
       return;
     }
     const zmiany = {};

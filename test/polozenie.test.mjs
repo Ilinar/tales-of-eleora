@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { odleglosc, sasiaduja, metryMiedzy, naMetry, zasiegBroni, wZasiegu, zasiegZAtutow, polaFlanki, flanka, lepszaFlanka,
   osaczenie, ileObok, ileFlankowanych, dodajLiczbyPolozenia, celeBezSasiada, PROG_OSACZENIA, metryNaPoleSceny, widoczneZetony, flankaAtaku,
-  naLinii, metryZJednostekSceny, flankaZBliska, zbierzPolaObok, straznikKart, wStozku, pasujeWybor } from "../module/rules/polozenie.mjs";
+  naLinii, metryZJednostekSceny, flankaZBliska, zbierzPolaObok, straznikKart, wStozku, pasujeWybor, zmianyOsaczenia, stronaGraczy } from "../module/rules/polozenie.mjs";
 import { karaDystansu } from "../module/rules/bron.mjs";
 
 test("odległość do kary za dystans w metrach: scena w stopach liczy pola, scena w metrach swoją skalę", () => {
@@ -284,4 +284,19 @@ test("Lęk przed bronią: słowo „broń” w wyborze się pomija", () => {
   assert.equal(pasujeWybor("Topory", ["Topór"]), true);
   assert.equal(pasujeWybor("Broń palna", ["Miecz", "Biała"]), false);
   assert.equal(pasujeWybor("Broń", ["Palna"]), false);
+});
+
+test("Osaczenie w walce: nakłada brakujące, zdejmuje tylko własne", () => {
+  const p = (kto, osaczony, maStan, auto) => ({ kto, osaczony, maStan, auto });
+  assert.deepEqual(zmianyOsaczenia([
+    p("nowy", true, false, false), p("trwa", true, true, true), p("wolny", false, true, true),
+    p("reczny", false, true, false), p("nic", false, false, false)
+  ]), { naloz: ["nowy"], zdejmij: ["wolny"] });
+});
+
+test("przyjazne żetony dostają postacie z graczem i ich towarzysze", () => {
+  const a = [{ uuid: "Actor.ala", type: "postac", hasPlayerOwner: true, system: { towarzysze: ["Actor.pies"] } },
+    { uuid: "Actor.bezGracza", type: "postac", hasPlayerOwner: false, system: { towarzysze: ["Actor.wilk"] } },
+    { uuid: "Actor.pies", type: "bestia", hasPlayerOwner: false }, { uuid: "Actor.wilk", type: "bestia", hasPlayerOwner: true }];
+  assert.deepEqual(stronaGraczy(a), [a[0], a[2]]);
 });

@@ -15,6 +15,7 @@ import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata } from "../rules/towarzy
 import { WARUNKI_GDY } from "../config.mjs";
 import { obszaryNaScenie, flagaRegionu, wObszarze, zetonyWObszarze } from "./obszary.mjs";
 import { zPamieci } from "../rules/pamiec.mjs";
+import { odpornoscNaStan } from "../rules/efekty-rodzaje.mjs";
 
 /* ---------- Obszary o nazwie (Mgła, Pyły, Osamotnienie) ---------- */
 
@@ -239,31 +240,48 @@ export function warunkiWlasne(aktor) {
  * @returns {null|{osaczony: boolean, ile: number, prog: number, zrodlo: string}}
  */
 export function osaczenieObroncy(aktor) {
-  const siatka = siatkaSceny();
-  const moj = zetonAktora(aktor);
-  if (!siatka || !moj) return null;
-  const D = prostokat(moj.document, siatka);
-  const { przeciwnicy } = strony(moj);
+  return osaczenieZetonu(zetonAktora(aktor)?.document ?? null);
+}
+
+/**
+ * Osaczenie żetonu liczone z dokumentów jego sceny, nie z planszy klienta: MG może oglądać inną scenę
+ * (walka/osaczenie.mjs). Zasady i wynik jak w osaczenieObroncy.
+ * @param {TokenDocument|null} zeton
+ */
+export function osaczenieZetonu(zeton) {
+  const aktor = zeton?.actor;
+  const siatka = zeton?.parent ? siatkaSceny(zeton.parent) : null;
+  if (!siatka || !aktor) return null;
+  const D = prostokat(zeton, siatka);
+  // Żeton na innym poziomie sceny (piętro) nie stoi obok, choć ma sąsiednie pole.
+  const przeciwnicy = wrogieNaScenie(zeton).filter(t => t.level === zeton.level);
   const prog = PROG_OSACZENIA + (skrypt(aktor, "nieuchwytny") ? 1 : 0);
   // Kaczątko (tarcza w ręku, skrypt `nieOsaczony`): użytkownik nie może zostać Osaczony.
   const kaczatko = tarczaNieOsaczona(aktor);
-  if (kaczatko) return { osaczony: false, ile: ileObok(D, przeciwnicy.map(t => prostokat(t.document, siatka)), siatka), prog, zrodlo: kaczatko };
+  if (kaczatko) return { osaczony: false, ile: ileObok(D, przeciwnicy.map(t => prostokat(t, siatka)), siatka), prog, zrodlo: kaczatko };
+  // Odporność na Osaczenie (efekt `odpornoscNaStan`): ani stanu, ani kary z mapy.
+  const odpornosc = odpornoscNaStan(aktor.system.atuty ?? [], "osaczenie");
+  if (odpornosc) return { osaczony: false, ile: ileObok(D, przeciwnicy.map(t => prostokat(t, siatka)), siatka), prog, zrodlo: odpornosc.join(", ") };
   // Osamotnienie: przeciwnik w obszarze tej Emanacji nie osacza.
   const osaczajacy = przeciwnicy.filter(t => !osamotniony(t));
-  const o = osaczenie(D, osaczajacy.map(t => prostokat(t.document, siatka)), siatka, prog);
+  const o = osaczenie(D, osaczajacy.map(t => prostokat(t, siatka)), siatka, prog);
   if (o.osaczony) return { ...o, prog, zrodlo: "" };
+  // Żetony sceny z aktorem, bez ukrytych przez MG: sojusznicy flankującego i Zwierzęcy Towarzysze.
+  const inni = widoczneZetony([...zeton.parent.tokens]).filter(t => t.id !== zeton.id && t.level === zeton.level && t.actor && przytomny(t));
   for (const p of osaczajacy) {
-    const P = prostokat(p.document, siatka);
+    const P = prostokat(p, siatka);
     if (!sasiaduja(P, D, siatka)) continue;
     const zFlanki = skrypt(p.actor, "osaczenieZFlanki");
     if (zFlanki) {
-      const jegoSojusznicy = strony(p, [moj]).sojusznicy.filter(t => uzbrojony(t.actor)).map(t => prostokat(t.document, siatka));
+      const jegoSojusznicy = inni.filter(t => t.id !== p.id && stronaNastawienia(t.disposition) === stronaNastawienia(p.disposition)
+        && uzbrojony(t.actor)).map(t => prostokat(t, siatka));
       const f = lepszaFlanka(flanka(P, D, jegoSojusznicy, siatka).rodzaj, skrypt(p.actor, "dziuraWCalym") ? "pelna" : null);
       if (f === "pelna") return { ...o, osaczony: true, prog, zrodlo: `${zFlanki.zrodlo} (${p.name})` };
     }
     const zTowarzyszem = skrypt(p.actor, "osaczenieZTowarzyszem");
     if (zTowarzyszem) {
-      const psy = zetonyTowarzyszy(p.actor).filter(t => t !== moj && przytomny(t)).map(t => prostokat(t.document, siatka));
+      const towarzysze = p.actor.system?.towarzysze ?? [];
+      const psy = inni.filter(t => towarzysze.includes(uuidSwiata(aktorSwiata(t.actor, game.actors)))).map(t => prostokat(t, siatka));
       if (flanka(P, D, psy, siatka).rodzaj === "pelna") return { ...o, osaczony: true, prog, zrodlo: `${zTowarzyszem.zrodlo} (${p.name})` };
     }
   }

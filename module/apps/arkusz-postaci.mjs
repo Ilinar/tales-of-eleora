@@ -1193,12 +1193,15 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!actor.pack && !actor.isToken && (postac.system.towarzysze ?? []).includes(uuidSwiata(actor))) return null;
     if (!game.user.can("ACTOR_CREATE")) return ui.notifications.warn(L("EL.Towarzysz.brakImportu"));
     const nazwa = game.i18n.format("EL.Towarzysz.nazwaKopii", { bestia: actor.isToken ? actor.token.name : actor.name, postac: postac.name });
+    // Towarzysz stoi po stronie właściciela (flanka, Osaczenie), a bestia ma zwykle żeton wrogi.
+    const { disposition } = postac.prototypeToken;
     let bestia;
     if (actor.pack) {
       // keepId: false, bo Foundry domyślnie zostawia id z kompendium i drugi import podmieniłby towarzysza innej postaci.
       bestia = await game.actors.importFromCompendium(game.packs.get(actor.pack), actor.id, {}, { keepId: false });
       if (!bestia) return null;
-      await bestia.update({ name: nazwa, "prototypeToken.name": nazwa, "prototypeToken.actorLink": true, "prototypeToken.appendNumber": false });
+      await bestia.update({ name: nazwa, "prototypeToken.name": nazwa, "prototypeToken.actorLink": true, "prototypeToken.appendNumber": false,
+        "prototypeToken.disposition": disposition });
     } else {
       // Żeton niepowiązany: kopia jego stanu (Zdrowie, efekty); toObject daje dane aktora żetonu.
       const dane = actor.toObject();
@@ -1206,7 +1209,7 @@ export class ArkuszPostaci extends HandlebarsApplicationMixin(ActorSheetV2) {
       // Liczniki Komend i ogłoszona śmierć więzi dotyczą oryginału, nie nowego towarzysza.
       for (const f of ["atakiKomend", "smiercWiezi"]) delete dane.flags?.[SYSTEM_ID]?.[f];
       Object.assign(dane, { name: nazwa, folder: game.actors.get(actor.id)?.folder?.id ?? null });
-      dane.prototypeToken = { ...(dane.prototypeToken ?? {}), name: nazwa, actorLink: true, appendNumber: false };
+      dane.prototypeToken = { ...(dane.prototypeToken ?? {}), name: nazwa, actorLink: true, appendNumber: false, disposition };
       bestia = await Actor.implementation.create(dane);
       if (!bestia) return null;
     }

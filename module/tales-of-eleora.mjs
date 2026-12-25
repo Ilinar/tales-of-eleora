@@ -35,6 +35,8 @@ import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi, odnowWiez } from "./w
 import { zarejestrujMagie, podepnijSkutekMagii } from "./walka/magia.mjs";
 import { podepnijWybuchMocy, zarejestrujEmocje } from "./walka/emocje.mjs";
 import { zarejestrujZnaczniki } from "./walka/znaczniki.mjs";
+import { zarejestrujOsaczenie } from "./walka/osaczenie.mjs";
+import { zarejestrujNastawienie, poprawNastawienie } from "./postac/nastawienie.mjs";
 import { TWORZENIE_DOMYSLNE } from "./rules/tworzenie.mjs";
 import * as testy from "./walka/testy.mjs";
 import * as atak from "./walka/atak.mjs";
@@ -73,6 +75,7 @@ Hooks.once("init", () => {
   DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, ArkuszBestii, { types: ["bestia"], makeDefault: true, label: "EL.Arkusz.bestia" });
   DocumentSheetConfig.registerSheet(Item, SYSTEM_ID, ArkuszPrzedmiotu, { makeDefault: true, label: "EL.Arkusz.przedmiot" });
 
+  zarejestrujNastawienie();
   game.settings.register(SYSTEM_ID, "trybObrony", {
     name: "EL.Ustawienia.trybObrony", hint: "EL.Ustawienia.trybObronyOpis",
     scope: "world", config: true, type: String, default: "sporny",
@@ -206,6 +209,7 @@ Hooks.once("ready", async () => {
   }
   // Postacie, których archetypy nie mają jeszcze zdolności jako osobnych przedmiotów.
   if (game.users.activeGM?.isSelf) for (const a of game.actors) uzgodnijZdolnosci(a);
+  await poprawNastawienie().catch(err => console.error(`${SYSTEM_ID} | nastawienie żetonów`, err));
   // Podstawowe akcje do listy akcji i reakcji na karcie; otwarte karty dostają je po odświeżeniu.
   await wczytajPodstawoweAkcje();
   for (const app of foundry.applications.instances.values()) if (app instanceof ArkuszPostaci && app.rendered) app.render();
@@ -268,6 +272,7 @@ Hooks.on("updateActor", (aktor, zmiany, opcje, userId) => {
 });
 Hooks.on("renderCombatTracker", licznikiWTrackerze);
 zarejestrujHookiWalki();
+zarejestrujOsaczenie();
 zarejestrujHookiEfektow();
 
 /** Odśwież tracker, gdy zmieniają się liczniki akcji aktora w walce. */

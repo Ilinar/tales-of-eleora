@@ -912,6 +912,25 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Grupa „Bez ceny” w kreatorze** pomija broń naturalną z mutacji i Pięści. Zmiana: `GRUPY_EKWIPUNKU`
   w `module/apps/kreator-postaci.mjs`.
 
+## Lista „Foundry do poprawy”
+
+- **Osaczenie samo pojawia się tylko w trwającej walce**, u uczestników walki, bo poza nią ikony migałyby przy każdym
+  przesunięciu żetonów. Poza walką karę w oknie obrony nadal liczy mapa. Stan nałożony przez system wraca przy
+  następnym ruchu, gdy MG zdejmie go ręcznie, a żetony stoją tak samo. Inna możliwość: stan zawsze, także poza walką.
+  Zmiana: `przelicz` w `module/walka/osaczenie.mjs`.
+- **Kość Heroizmu wydana na nieudaną Inkantację Wiary, gdy trwa już inne zaklęcie**, jest pobierana i poprawia wynik na
+  karcie, ale dawna Litania nie wraca. Inna możliwość: nie pozwolić wydać kości. Zmiana: `dokonczWiare`
+  w `module/walka/wiara.mjs`, `uzyjHeroizmu` w `module/czat/karty.mjs`.
+- **Wrogie żetony postaci graczy i ich towarzyszy raz zmieniają się na przyjazne** przy pierwszym uruchomieniu świata z tą wersją, bo
+  Foundry tworzy każdy żeton jako wrogi i bez tego nikt nikogo nie osacza. Później MG może ustawić żeton dowolnie.
+  Inna możliwość: sam komunikat, a żetony zmienia MG. Zmiana: `module/postac/nastawienie.mjs`.
+- **„Ukryj niedostępne” w kreatorze jest na początku odznaczone** i pamięta wybór do zamknięcia okna, żeby nowy gracz
+  widział wszystkie atuty. Inna możliwość: od razu zaznaczone. Zmiana: `#ukryjNiedostepne`
+  w `module/apps/kreator-postaci.mjs`.
+- **Atak Okazyjny, Przygotowanie i Zasłona są na karcie każdej bestii**, także przy Intelekcie, który ich nie daje;
+  mówi o tym linijka „Dostępne działania”, a system nie blokuje. Inna możliwość: ukryć przyciski przy niskim
+  Intelekcie. Zmiana: `templates/actor/bestia.hbs`.
+
 ## Liczenie: zdarzenia magii
 
 - **Karta Ataku Okazyjnego po Inkantacji** powstaje tylko w walce i tylko wtedy, gdy na polu obok żetonu

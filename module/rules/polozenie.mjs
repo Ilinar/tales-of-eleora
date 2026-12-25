@@ -279,6 +279,30 @@ export function osaczenie(cel, przeciwnicy = [], siatka = {}, prog = PROG_OSACZE
 }
 
 /**
+ * Komu walka nakłada stan Osaczenie i komu go zdejmuje (walka/osaczenie.mjs). Zdejmuje tylko stan, który sama nałożyła
+ * (`auto`); nałożony ręcznie zostaje.
+ * @template T
+ * @param {{kto: T, osaczony: boolean, maStan: boolean, auto: boolean}[]} postacie
+ * @returns {{naloz: T[], zdejmij: T[]}}
+ */
+export function zmianyOsaczenia(postacie = []) {
+  return {
+    naloz: postacie.filter(p => p.osaczony && !p.maStan).map(p => p.kto),
+    zdejmij: postacie.filter(p => p.auto && !p.osaczony).map(p => p.kto)
+  };
+}
+
+/**
+ * Aktorzy do jednorazowej zmiany nastawienia z wrogiego na przyjazne: postacie, które mają gracza, i ich Zwierzęcy
+ * Towarzysze, bo wrogi towarzysz osaczałby własnego pana.
+ */
+export function stronaGraczy(aktorzy = []) {
+  const postacie = aktorzy.filter(a => a.type === "postac" && a.hasPlayerOwner);
+  const towarzysze = new Set(postacie.flatMap(a => a.system?.towarzysze ?? []));
+  return aktorzy.filter(a => postacie.includes(a) || towarzysze.has(a.uuid));
+}
+
+/**
  * Ilu przeciwników postać flankuje: stoi przy przeciwniku, a któryś z jej sojuszników jest na Pełnej Flance albo
  * Półflance (W Ogniu Walki, Wszystko pod kontrolą).
  */
