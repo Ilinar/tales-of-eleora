@@ -591,8 +591,9 @@ przesuwacie sami. Dopiero potem kliknijcie „Nałóż” albo „Zadaj” przy 
 - [ ] Pieśń i czar leczący z obszarem: przycisku „Odskok” nie ma.
 - [ ] Ustawienie „System nakłada sam”: Rozładowanie Gniewu, Fala Mocy i Garłacz niczego nie nakładają, dopóki nie klikniecie.
 
-Automat sprawdził w Foundry pierwsze trzy punkty (na Wilku Alfa, Fali Mocy, Petardzie, Zionięciu i Garłaczu) i Pieśń.
-Nie sprawdził: ustawienia „System nakłada sam”, czaru leczącego, Trującego Rzygu, Języka Płomieni, Oliwy, Pyłu, Miny i Wzbicia Gryfa.
+Automat sprawdził w Foundry pierwsze trzy punkty (na Wilku Alfa, Fali Mocy, Petardzie, Zionięciu i Garłaczu), Pieśń
+i ustawienie „System nakłada sam” na Fali Mocy. Nie sprawdził: tego ustawienia przy Rozładowaniu Gniewu i Garłaczu, czaru
+leczącego, Trującego Rzygu, Języka Płomieni, Oliwy, Pyłu, Miny i Wzbicia Gryfa.
 
 ### Obszary przypominają o skutkach
 - **Karta w czacie zamiast szukania efektu.** Gdy żeton wchodzi do obszaru (albo przez niego przechodzi), wychodzi

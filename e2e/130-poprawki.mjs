@@ -60,7 +60,9 @@ await krok("przygotuj", async () => {
   const brak = await mg.evaluate(async ([KAP, MAG]) => {
     const brak = [];
     const z = async (pack, nazwa) => {
-      const p = game.packs.get(`tales-of-eleora-core.${pack}`); const i = (await p.getIndex()).find(x => x.name === nazwa);
+      const p = game.packs.get(`tales-of-eleora-core.${pack}`);
+      // „Cięcie” to i Intencja, i Projekcja: bierzemy Intencję.
+      const i = (await p.getIndex({ fields: ["system.grupa"] })).filter(x => x.name === nazwa).sort((a, b) => Number(/^intencje/.test(b.system?.grupa ?? "")) - Number(/^intencje/.test(a.system?.grupa ?? "")))[0];
       if (!i) { brak.push(`${pack}: ${nazwa}`); return null; }
       return (await p.getDocument(i._id)).toObject();
     };

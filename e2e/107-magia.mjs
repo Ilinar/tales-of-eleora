@@ -297,7 +297,9 @@ await krok("przygotuj", async () => {
     const brak = [];
     const z = async (pack, nazwa, typ = null) => {
       const p = game.packs.get(`${CORE}.${pack}`);
-      const i = (await p.getIndex()).find(x => x.name === nazwa && (!typ || x.type === typ));
+      // „Cięcie” to i Intencja, i Projekcja: bierzemy Intencję.
+      const intencja = x => Number(/^intencje/.test(x.system?.grupa ?? ""));
+      const i = (await p.getIndex({ fields: ["system.grupa"] })).filter(x => x.name === nazwa && (!typ || x.type === typ)).sort((a, b) => intencja(b) - intencja(a))[0];
       if (!i) { brak.push(`${pack}: ${nazwa}`); return null; }
       return (await p.getDocument(i._id)).toObject();
     };

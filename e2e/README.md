@@ -89,7 +89,7 @@ go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyci
 | `103-bestie`, `104-towarzysze` | Bestiariusz, Zwierzęcy Towarzysze | MG, Gracz |
 | `105-mapa`, `110-obszary` | flanka, zasięg, różne siatki mapy, obszary | MG, Gracz |
 | `106-zdolnosci` | zdolności archetypów i typów | MG, Gracz |
-| `107-magia` | wspólne zasady magii; nowsze sprawdzenia są w 160–163 | MG, Gracz |
+| `107-magia` | wspólne zasady magii; nowsze sprawdzenia są w 160–163, a kroki, które klikają słowa Arkanów, szukają przycisków ze starego układu karty i nie przechodzą | MG, Gracz |
 | `108-kompendia` | wczytanie kompendiów, „Zapisz do pliku dla Podręcznika” | MG, Gracz |
 | `110-warianty` | atut, który pyta o wariant; najszybszy zestaw, około 20 sekund | MG |
 | `120-okrzyki` | okrzyki i stan Flankowanie | MG |
