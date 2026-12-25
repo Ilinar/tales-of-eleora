@@ -182,8 +182,12 @@ function spelnia(w, postac, znane) {
   if (w.rodzaj === "umiejetnosc") return (postac.umiejetnosci[kluczNazwy(w.nazwa, znane.umiejetnosci)] ?? 0) >= (w.poziom ?? 1);
   if (w.rodzaj === "atrybut") return (postac.atrybuty[kluczNazwy(w.nazwa, znane.atrybuty)] ?? 0) >= (w.poziom ?? 1);
   const lista = w.rodzaj === "archetyp" ? [...postac.archetyp, ...postac.typ] : postac[w.rodzaj] ?? [];
+  // Nazwa, którą system zna (kompendia i świat) dokładnie w tym brzmieniu, nie jest odmianą innej: „Szpon” to nie „Szpieg” ani „Szpetny”.
+  // Odmianę („Khar” i „Kharowie”) porównujemy dopiero wtedy, gdy takiej nazwy nie ma.
+  const nazwa = normalizuj(w.nazwa), dokladna = dokladne(znane?.[w.rodzaj] ?? []).has(nazwa);
   // Atut z wariantami („Specjalizacja w Broni”) spełnia każdy jego wariant („Specjalizacja w Broni: Sieczna”).
-  const pasuje = x => podobneNazwy(x.nazwa, w.nazwa)
+  const pasuje = x => dokladna ? normalizuj(x.nazwa) === nazwa || (w.rodzaj === "atut" && normalizuj(x.nazwa).startsWith(`${nazwa} `))
+    : podobneNazwy(x.nazwa, w.nazwa)
     || (w.rodzaj === "atut" && podobneNazwy(normalizuj(x.nazwa).split(" ").slice(0, normalizuj(w.nazwa).split(" ").length).join(" "), w.nazwa));
   return lista.some(x => pasuje(x) && (w.poziom === undefined || (x.poziom ?? 0) >= w.poziom));
 }

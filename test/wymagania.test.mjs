@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { rozbierz } from "../tools/pola.mjs";
-import { odczytajWymagania, sprawdzWymagania, postacDoWymagan, znaneNazwy, podobneNazwy } from "../module/rules/wymagania.mjs";
+import { odczytajWymagania, sprawdzWymagania, postacDoWymagan, znaneNazwy, podobneNazwy, normalizuj } from "../module/rules/wymagania.mjs";
 import { UMIEJETNOSCI, ATRYBUTY } from "../module/config.mjs";
 
 const TRESC = new URL("../content/", import.meta.url);
@@ -45,7 +45,7 @@ test("wymagania z content/atuty: system rozumie prawie wszystkie, a reszta nie d
 test("wymagania z content/atuty: postać, która ma wszystko, spełnia każde rozpoznane wymaganie", () => {
   // Każdy warunek z treści dostaje pasujący przedmiot postaci o nazwie z kompendium.
   const przedmioty = [], atrybuty = {}, umiejetnosci = {};
-  const wKompendium = (rodzaj, nazwa) => znane[rodzaj].find(n => podobneNazwy(n, nazwa));
+  const wKompendium = (rodzaj, nazwa) => znane[rodzaj].find(n => normalizuj(n) === normalizuj(nazwa)) ?? znane[rodzaj].find(n => podobneNazwy(n, nazwa));
   for (const t of teksty) {
     for (const g of odczytajWymagania(t) ?? []) {
       for (const w of g.warunki) {
@@ -107,6 +107,14 @@ test("sprawdzenie: spełnione, niespełnione z powodem, nieznane i brak wymagań
   assert.equal(wynik("Atrybut – Siła na 5 poziomie", khar).wynik, "niespelnione");
   assert.equal(wynik("Akcja – Wypad", khar).wynik, "nieznane");
   assert.equal(wynik("", khar).wynik, "brak");
+});
+
+test("nazwa z kompendium musi się zgadzać dokładnie, odmiana tylko przy nazwie, której w kompendium nie ma", () => {
+  const z = (...nazwy) => postac(nazwy.map(n => item("cecha", n)));
+  assert.equal(wynik("Zdolność – Szpon", z("Szpieg", "Szpetny", "Szpica")).wynik, "niespelnione");
+  assert.equal(wynik("Zdolność – Szpon", z("Szpon")).wynik, "spelnione");
+  assert.equal(wynik("Specjalizacja w broni Miotanej", z("Specjalizacja w Broni: Miotana")).wynik, "spelnione");
+  assert.equal(wynik("Zdolności – Specjalizacja w Broni", z("Specjalizacja w Broni: Sieczna")).wynik, "spelnione");
 });
 
 test("zdolności z osiągniętych poziomów typu i archetypu spełniają wymaganie", () => {
