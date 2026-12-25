@@ -43,7 +43,7 @@ Gdy używasz Sterowania, jesteś traktowany tak, jakbyś wykonał akcję Przeła
 **Ładowanie **(akcja Ruchu)
 Aby użyć tej akcji, musisz dosiadać Wierzchowca. W ramach tej akcji Ruchu możesz wykonać tylko Podstawowy Ruch swojego wierzchowca. W czasie tego ruchu możesz przeładować jedną z trzymanych broni.
 
-*W Foundry: kliknij „Ładowanie” na liście akcji: zużywa to Akcję. Przesuń żeton o Podstawowy Ruch Wierzchowca, a jedną broń przeładuj, klikając jej licznik ładowania w zakładce Bitwa.*
+*W Foundry: kliknij „Ładowanie” na liście akcji: zużywa to Akcję. Przesuń żeton o Podstawowy Ruch Wierzchowca, a jedną broń przeładuj, klikając jej licznik ładowania w zakładce Bitwa. Licznik nie podpowiada przeciwnikom Ataku Okazyjnego za Przeładowanie: rozstrzygnij to z MG.*
 
 ## Poziom 4 – Zasłona za towarzyszem
 
@@ -68,7 +68,7 @@ Zawsze gdy twoje Parowanie lub Unik się powiodą, możesz wykonać Podstawowy R
 
 Po użyciu akcji Przygotowanie twoje następne Ładowanie pozwoli ci przeładować obie trzymane w dłoniach bronie.
 
-*W Foundry: przy pierwszym Ładowaniu po Przygotowaniu przeładuj obie bronie, klikając ich liczniki ładowania w zakładce Bitwa.*
+*W Foundry: przy pierwszym Ładowaniu po Przygotowaniu przeładuj obie bronie, klikając ich liczniki ładowania w zakładce Bitwa. Ataki Okazyjne za Przeładowanie rozstrzygnij z MG.*
 
 ## Poziom 8 – Ognia
 

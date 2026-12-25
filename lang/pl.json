@@ -413,7 +413,11 @@
       "przeladowanieKarta": "Przeładowanie: {bron}",
       "postepLadowania": "Naładowanie {ile}/{potrzeba}",
       "gotowa": "Broń naładowana.",
-      "oczyszczona": "Broń oczyszczona z zacięcia i naładowana."
+      "oczyszczona": "Broń oczyszczona z zacięcia i naładowana.",
+      "okazjaObok": "{nazwa} przeładowuje obok uzbrojonych przeciwników: {przeciwnicy}.",
+      "okazjaObokStartu": "{nazwa} przeładowuje w biegu. Obok pola, z którego postać ruszyła w tej turze, stoją uzbrojeni przeciwnicy: {przeciwnicy}. Atak rozliczcie z tego pola: odległość i flankę w oknie ataku system liczy od obecnego miejsca postaci.",
+      "okazjaProwokuje": "Przeładowanie prowokuje Atak Okazyjny. Przeciwnik może go wykonać przyciskiem poniżej (zużywa Reakcję).",
+      "okazjaWykluczona": "To Przeładowanie nie prowokuje Ataku Okazyjnego ({zrodlo})."
     },
     "Rodzaj": {
       "drzewcowa": "Drzewcowa", "dwureczna": "Dwuręczna", "dystansowa": "Dystansowa", "kawaleryjska": "Kawaleryjska",
@@ -1736,6 +1740,8 @@
         "rogi": "Rogi: w ataku bez broni pozycja z obrażeniami równymi podwojonej Sile",
         "jezykPlomieni": "Język Płomieni: test Walki Wręcz, linia 1 m za każde 2 sukcesy z Oliwą z tatuażu",
         "wybuchSalamandry": "Wybuch (Salamandra): po natarciu Oliwą obszar Oliwy do położenia",
+        "bezpieczneLadowanie": "Bezpieczne Ładowanie: Przeładowanie nie prowokuje Ataku Okazyjnego (karta w czacie to pisze)",
+        "przeladowanieWBiegu": "Przeładowanie w Biegu: Atak Okazyjny za to Przeładowanie mają przeciwnicy obok pola, na którym zaczął się ruch",
         "przygotowanieDoStrzalu": "Przygotowanie do Strzału: drugie Przeładowanie w turze liczy się jak Przygotowanie",
         "chwilaNamyslu": "Chwila namysłu: Sterowanie liczy się jak Przygotowanie",
         "nieustajaceOmamy": "Nieustające Omamy: słowo Podtrzymanie liczy się jak Przygotowanie",

@@ -96,7 +96,8 @@ async function przeladujZListy(aktor, z, item, { szybki }) {
     rodzaj = odp.rodzaj;
     if (odp.bronId) bron = aktor.items.get(odp.bronId) ?? bron;
   }
-  return przeladuj(aktor, bron, { koszt: rodzaj });
+  // Przeładowanie w Biegu (Zwiadowca): Ataki Okazyjne z pola, na którym zaczął się ruch.
+  return przeladuj(aktor, bron, { koszt: rodzaj, odStartu: item?.system?.skrypt === "przeladowanieWBiegu" });
 }
 
 /** Efekt nakładany przez zdolność. Efekt broni dokłada sam atak, więc tu go nie ma. */

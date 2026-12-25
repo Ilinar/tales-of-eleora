@@ -938,6 +938,15 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   przeciwnika; widzi go MG i właściciel przeciwnika. Inkantacja nieudana też prowokuje. Inne możliwości: karta przy
   każdej Inkantacji w walce bez sprawdzania mapy albo sam wpis bez przycisków. Zmiana: `zapiszInkantacje`
   i `kartaOkazji` w `module/walka/zdarzenia-magii.mjs`.
+- **Atak Okazyjny za Przeładowanie** działa na tych samych warunkach, a przyciski są na karcie Przeładowania. Prowokuje
+  każda akcja ładowania osobno (muszkiet dwa razy), także w reakcji i darmowa ze zdolności. Stalomiot, który ładuje dwie
+  bronie jedną akcją, klika Przeładowanie dwa razy, więc dostaje przyciski dwa razy; drugie trzeba pominąć. Przeładowanie
+  w Biegu (Zwiadowca): „miejsce rozpoczęcia ruchu” to pole żetonu na początku tury, także po dwóch osobnych ruchach,
+  a przeciwnik liczy się tam, gdzie stoi teraz. Okno ataku mierzy odległość do obecnego miejsca Zwiadowcy, więc może
+  ostrzec o zasięgu. Licznik ładowania na karcie nie prowokuje, bo służy do poprawek; Harcownik ładuje nim w ramach
+  Ładowania (poziomy 3 i 7), więc tam Atak Okazyjny rozstrzyga MG (pytanie 258). Inne możliwości: tylko ostatnia akcja ładowania albo tylko Przeładowanie
+  za Akcję. Zmiana: `okazjaPrzeladowania` w `module/walka/atak.mjs` i `prowokacjaPrzeladowania`
+  w `module/rules/zdarzenia-akcji.mjs`.
 - **Pierwsza Emocja**: premia +2 do Wyładowania zaznacza się sama tylko przy Emanacji wybranej emocji, także złożonej,
   w której ta emocja jest składnikiem; to samo wyklucza Atak Okazyjny przy Skupieniu i Wyładowaniu. Strona mówi
   o premii „do testów Wyładowania Mocy” bez zawężenia (pytanie 140). Zmiana: `warunkiZaklecia` i `prowokacjaInkantacji`

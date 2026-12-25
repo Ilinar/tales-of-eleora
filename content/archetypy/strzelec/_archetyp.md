@@ -35,6 +35,9 @@ skrypty:
   # Poziom 8 – Na Przestrzał: 1 obrażenie dla postaci na linii strzału przed głównym celem.
   - skrypt: naPrzestrzal
     odPoziomu: 8
+  # Poziom 7 – Bezpieczne Ładowanie: Przeładowanie obok uzbrojonego przeciwnika nie prowokuje Ataku Okazyjnego.
+  - skrypt: bezpieczneLadowanie
+    odPoziomu: 7
 ---
 ## Poziom 1 – Oznaczenie
 
@@ -77,7 +80,7 @@ Podnieś jedną umiejętność bojową (Alchemia, Broń Ciężka, Broń Lekka lu
 
 Twoje akcje Przeładowania nie prowokują Ataków Okazyjnych.
 
-*W Foundry: system nie podsuwa przeciwnikom Ataków Okazyjnych za Przeładowanie. Przypomnij MG, że twoje Przeładowanie ich nie prowokuje.*
+*W Foundry: gdy w walce przeładowujesz obok uzbrojonego przeciwnika, karta Przeładowania w czacie nie ma przycisku Ataku Okazyjnego i pisze, że to Przeładowanie go nie prowokuje.*
 
 ## Poziom 8 – Na Przestrzał
 

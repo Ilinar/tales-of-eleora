@@ -19,7 +19,7 @@ import {
 } from "../rules/zdarzenia-magii.mjs";
 import { kluczTury, zPamieci } from "../rules/pamiec.mjs";
 import { przyciskiSkutkow } from "../rules/obszary-skutki.mjs";
-import { wrogieZetony, sasiadujaZetony, uzbrojony, zetonAktora } from "./polozenie.mjs";
+import { wrogieZetony, sasiadujaZetony, uzbrojeniObok, zetonAktora } from "./polozenie.mjs";
 import { przypomnijLek } from "./polozenie-tury.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
@@ -38,16 +38,6 @@ const turaAktora = aktor => kluczTury(game.combats?.get(aktor.pamiec?.walka ?? "
 
 /** Cele wskazane klawiszem T: [{aktor, nazwa, token}]. */
 const wskazaneCele = () => [...(game.user?.targets ?? [])].filter(t => t.actor).map(t => ({ aktor: t.actor.uuid, nazwa: t.name, token: t.document.uuid }));
-
-/**
- * Uzbrojeni przeciwnicy na polach obok postaci (żetony bieżącej sceny); null bez żetonu postaci. Zasięg broni dłuższej
- * niż pole obok nie jest liczony (docs/DO-DECYZJI.md, „Liczenie: zdarzenia magii”).
- */
-function uzbrojeniObok(aktor) {
-  const wrogowie = wrogieZetony(aktor);
-  if (!wrogowie) return null;
-  return wrogowie.filter(t => sasiadujaZetony(aktor, t.document.uuid) && uzbrojony(t.actor));
-}
 
 /** Lęk przed Magią: nazwy rodzaju Magii dla formy Inkantacji (zwykłe zaklęcie z karty nie ma rodzaju, więc go pomija). */
 const LEK_MAGII = { arkana: ["Magia Arkaniczna", "Arkana"], wiara: ["Magia Święta", "Wiara"], emocje: ["Magia Dzika", "Emocje"] };
@@ -97,6 +87,17 @@ export async function zapiszInkantacje(aktor, { forma, rodzaj = "", grupa = "", 
 }
 
 /**
+ * Przyciski Ataku Okazyjnego na postać, po jednym dla każdego przeciwnika obok (flaga `okazjeMagii`; Inkantacja
+ * i Przeładowanie, walka/atak.mjs → przeladuj).
+ * @param {Actor} aktor  kto prowokuje
+ * @param {Token[]} obok  uzbrojeni przeciwnicy (polozenie.mjs → uzbrojeniObok)
+ */
+export function przyciskiOkazji(aktor, obok) {
+  const token = zetonAktora(aktor)?.document.uuid ?? "";
+  return obok.map(t => ({ kto: t.actor.uuid, token, etykieta: F("EL.ZdarzeniaMagii.okazjaPrzycisk", { nazwa: t.name }) }));
+}
+
+/**
  * Karta Ataku Okazyjnego po Inkantacji obok uzbrojonych przeciwników: przy każdym przycisk „Atak Okazyjny”, który
  * wskazuje inkantującego i otwiera okno ataku przeciwnika; gdy Inkantacja nie prowokuje, sama informacja dlaczego.
  */
@@ -111,14 +112,12 @@ async function kartaOkazji(aktor, obok, { rodzaj, grupy, ukrycie, litaniaBezOkaz
   }
   tekst.push(`<p>${esc(L("EL.ZdarzeniaMagii.okazjaProwokuje"))}</p>`);
   if (p.przedOkazja) tekst.push(`<p><em>${esc(F("EL.ZdarzeniaMagii.okazjaPo", { zrodlo: p.przedOkazja }))}</em></p>`);
-  const token = zetonAktora(aktor)?.document.uuid ?? "";
-  const przyciski = obok.map(t => ({ kto: t.actor.uuid, token, etykieta: F("EL.ZdarzeniaMagii.okazjaPrzycisk", { nazwa: t.name }) }));
-  return naCzat(tekst.join(""), { aktor, flagi: { okazjeMagii: { przyciski } } });
+  return naCzat(tekst.join(""), { aktor, flagi: { okazjeMagii: { przyciski: przyciskiOkazji(aktor, obok) } } });
 }
 
 /**
- * Przyciski Ataku Okazyjnego na kartach zdarzeń magii (flaga `okazjeMagii`): widzi je MG i właściciel atakującego.
- * Klik wskazuje żeton inkantującego (gdy jest) i otwiera okno Ataku Okazyjnego, które zużywa Reakcję.
+ * Przyciski Ataku Okazyjnego na kartach zdarzeń magii, ruchu i Przeładowania (flaga `okazjeMagii`): widzi je MG
+ * i właściciel atakującego. Klik wskazuje żeton tego, kto prowokuje (gdy jest) i otwiera okno Ataku Okazyjnego, które zużywa Reakcję.
  */
 export function podepnijOkazjeMagii(message, html) {
   const dane = message.getFlag(SYSTEM_ID, "okazjeMagii");

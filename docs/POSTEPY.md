@@ -1653,6 +1653,19 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i t
       dokłada celowi poziom Zmrożenia (Mroźny Płomieniu) albo Osłabienia (Poskromicielu Silnych), najwyżej do 3.
       Napiszcie, czy tak gracie, czy ponowienie ma tylko nakładać stan od nowa, gdy cel się go pozbył.
 
+### Atak Okazyjny za Przeładowanie (nowe po wersji 0.14.0, do sprawdzenia przy stole)
+
+Gdy w walce ktoś przeładowuje obok wroga z bronią białą w ręku (bestia liczy się zawsze), karta Przeładowania w czacie ma
+przycisk „Atak Okazyjny” dla każdego takiego wroga. Przycisk widzą MG i gracz, do którego należy atakujący. Klik zabiera
+Reakcję. **Strzelcowi przeciągnijcie z kompendium jeszcze raz archetyp i typ
+i potwierdźcie zastąpienie,** bo zapisane na karcie nie znają tej zmiany.
+
+- [ ] Kusza obok uzbrojonego wroga: przycisk jest po każdej akcji ładowania, z przycisków A i R przy broni i z listy akcji.
+- [ ] Wróg stoi dwa pola dalej, nie ma broni w ręku albo nie trwa walka: przycisku nie ma.
+- [ ] Strzelec od 7 poziomu: zamiast przycisku karta pisze, że Przeładowanie nie prowokuje Ataku Okazyjnego.
+- [ ] Zwiadowca, „Przeładowanie w Biegu”: liczą się wrogowie obok pola, z którego żeton ruszył w tej turze.
+      Okno ataku może ostrzec o zasięgu, bo mierzy odległość do obecnego miejsca Zwiadowcy. To ostrzeżenie pomińcie.
+
 ### Czego automat nie sprawdził (do sprawdzenia przy stole)
 
 - [ ] Przeciąganie zaklęć i słów myszą z kompendium na kartę.

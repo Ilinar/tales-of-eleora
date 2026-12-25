@@ -64,6 +64,20 @@ export function warunekWyboru(w, zrodlo) {
   return po ? { okres: w.okres, po } : null;
 }
 
+/** Skrypty, z którymi Przeładowanie nie prowokuje Ataku Okazyjnego (Bezpieczne Ładowanie, Strzelec 7). */
+const PRZELADOWANIE_BEZ_OKAZJI = ["bezpieczneLadowanie"];
+
+/**
+ * Czy Przeładowanie prowokuje Atak Okazyjny („Prowokują go Inkantacja, Przeładowanie…”): każda akcja ładowania, także
+ * w reakcji i darmowa. Dla Inkantacji: rules/zdarzenia-magii.mjs → prowokacjaInkantacji.
+ * @param {{skrypt: string, zrodlo?: string}[]} skrypty  skrypty postaci (system.skrypty)
+ * @returns {{prowokuje: boolean, zrodla: string[]}}  `zrodla`: zdolności, które wykluczają Atak Okazyjny
+ */
+export function prowokacjaPrzeladowania(skrypty = []) {
+  const wykluczaja = (skrypty ?? []).filter(s => PRZELADOWANIE_BEZ_OKAZJI.includes(s.skrypt));
+  return { prowokuje: !wykluczaja.length, zrodla: [...new Set(wykluczaja.map(s => s.zrodlo).filter(Boolean))] };
+}
+
 /**
  * Czy ruch przeciwnika prowokuje Atak Okazyjny przy Wojskowym Przygotowaniu: kolejne pola drogi (pierwsze to start)
  * w zasięgu broni białej albo poza nim. Ruch z pola w zasięgu na pole w zasięgu i wyjście z zasięgu prowokują; wejście

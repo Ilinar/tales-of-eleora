@@ -1,8 +1,10 @@
 // Akcje i reakcje w pamięci walki: czyste reguły i nowe warunki pamięci.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import { dokument, rozbierz } from "../tools/pola.mjs";
 import {
-  zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, kluczDzialania, warunekWyboru, prowokacjaRuchu, polaDrogi,
+  zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, kluczDzialania, warunekWyboru, prowokacjaRuchu, prowokacjaPrzeladowania, polaDrogi,
   metryWRundzie, dodajMetry, przedmiotyDobycia, limitDobycia, ruchJakoDzialanie, DZIALANIE_RUCHU
 } from "../module/rules/zdarzenia-akcji.mjs";
 import { warunekPamieci, zapiszZdarzenia, stanPamieci, potrzebujePamieci, zdarzenieUzycia } from "../module/rules/pamiec.mjs";
@@ -90,6 +92,29 @@ test("prowokacjaRuchu: ruch w zasięgu i wyjście, wejście tylko z Mam cię!", 
   // Wejście, a potem ruch w zasięgu: prowokuje już bez Mam cię!
   assert.equal(prowokacjaRuchu([false, true, true]), "ruch");
   assert.equal(prowokacjaRuchu([true]), null);
+});
+
+test("prowokacjaPrzeladowania: prowokuje, chyba że postać ma Bezpieczne Ładowanie", () => {
+  assert.deepEqual(prowokacjaPrzeladowania([]), { prowokuje: true, zrodla: [] });
+  assert.deepEqual(prowokacjaPrzeladowania([{ skrypt: "bezpieczneLadowanie", zrodlo: "Bezpieczne Ładowanie" }]),
+    { prowokuje: false, zrodla: ["Bezpieczne Ładowanie"] });
+  // Zdolności Inkantacji i nieznane skrypty nic nie zmieniają.
+  assert.equal(prowokacjaPrzeladowania([{ skrypt: "swiadomaInkantacja", zrodlo: "x" }, { skrypt: "nieznany" }]).prowokuje, true);
+});
+
+test("Przeładowanie: skrypty na swoich poziomach i teksty karty", () => {
+  const wczytaj = p => fs.readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+  const poziom = (p, nr) => dokument(p, rozbierz(wczytaj(`content/${p}`))).system.poziomy[nr - 1];
+  assert.equal(poziom("archetypy/strzelec/_archetyp.md", 7).skrypt, "bezpieczneLadowanie");
+  assert.equal(poziom("archetypy/strzelec/_archetyp.md", 8).skrypt, "naPrzestrzal");
+  assert.equal(poziom("archetypy/strzelec/zwiadowca.md", 5).skrypt, "przeladowanieWBiegu");
+  assert.equal(poziom("archetypy/strzelec/zwiadowca.md", 5).efekty[0].cel, "przeladowanie");
+  const { EL } = JSON.parse(wczytaj("lang/pl.json"));
+  for (const k of ["okazjaObok", "okazjaObokStartu", "okazjaProwokuje", "okazjaWykluczona"]) assert.ok(EL.Bron[k], k);
+  for (const k of ["bezpieczneLadowanie", "przeladowanieWBiegu"]) {
+    assert.ok(SKRYPTY_ATUTOW[k], k);
+    assert.ok(EL.Atut.skrypty[k], k);
+  }
 });
 
 test("polaDrogi: kolejne różne pola", () => {

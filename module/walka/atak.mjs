@@ -28,13 +28,14 @@ import { kosztZWierszy } from "../rules/ulgi.mjs";
 import { znajdzWpis, premiaAtaku, poAtaku, kosciPrecyzji, kosciCelowaniaPuli, wierszeDlaCelu } from "../rules/celowanie.mjs";
 import { wlascicieleTowarzysza, uuidSwiata, aktorSwiata, pozycjePrzeczucia, efektyRzutu } from "../rules/towarzysze.mjs";
 import { widoczneZetony, zasiegBroni, zasiegZAtutow, wZasiegu, dodajLiczbyPolozenia, sasiaduja, celeBezSasiada, naLinii, celeNaLinii, flankaAtaku, flankaZBliska, metryZJednostekSceny, stronaNastawienia } from "../rules/polozenie.mjs";
-import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, strozeObok, tarczaNieOsaczona, sasiadujaZetony, zetonyWokol, zaslonieciaCelu, zetonyWKsztalcie, miedzyZetonami,
+import { polozenieWobecCelu, warunkiWlasne, osaczenieObroncy, uzbrojeniObok, strozeObok, tarczaNieOsaczona, sasiadujaZetony, zetonyWokol, zaslonieciaCelu, zetonyWKsztalcie, miedzyZetonami,
   obokZetonu, podZaklecieUmyslu, wskazaneDalejNiz, siatkaSceny, prostokat } from "./polozenie.mjs";
 import { tatuazePostaci, liczbaAktywnychTatuazy } from "../rules/tatuaze.mjs";
 import { postacWPyle } from "./obszary-zdolnosci.mjs";
 import { zrodlaZPrzebiegu, skryptyPrzebiegu, pozycjaZaskoczenia, zdarzeniaAtakuNaCele, oznaczenieZKrwawienia, kluczCelu } from "../rules/zaskoczenie.mjs";
 import { zaslonaPrzeciwWObronie } from "../rules/pochodne.mjs";
-import { zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni } from "../rules/zdarzenia-akcji.mjs";
+import { zdarzenieReakcji, zdarzenieReakcjiAtaku, zdarzenieOkazjiBroni, prowokacjaPrzeladowania } from "../rules/zdarzenia-akcji.mjs";
+import { przyciskiOkazji } from "./zdarzenia-magii.mjs";
 import { bronPrzewagi, warunkiZMetrow } from "./zdarzenia-akcji.mjs";
 import { nalozylKtos, seriaPoAtaku } from "../rules/sprawcy.mjs";
 import { atakUstami, zuzyjZUst } from "../rules/tatuaze.mjs";
@@ -1155,8 +1156,9 @@ async function rzutAtaku(wspolne, cele, { szybki = false, polozenie = null, lini
  * @param {Item} item                     broń z `przeladowanie` > 0
  * @param {object} [o]
  * @param {"akcja"|"reakcja"|"darmowa"} [o.koszt]  co zużywa (np. Szybkie Przeładowanie łuków: reakcja)
+ * @param {boolean} [o.odStartu]  Atak Okazyjny z pola, na którym zaczął się ruch (Przeładowanie w Biegu)
  */
-export async function przeladuj(aktor, item, { koszt = "akcja" } = {}) {
+export async function przeladuj(aktor, item, { koszt = "akcja", odStartu = false } = {}) {
   const przed = item.system.ladowanie;
   const zmiana = poPrzeladowaniu(item.system, 1);
   await item.update({ "system.naladowanie": zmiana.naladowanie, "system.zacieta": zmiana.zacieta });
@@ -1168,8 +1170,31 @@ export async function przeladuj(aktor, item, { koszt = "akcja" } = {}) {
   const stan = !po.naladowana ? game.i18n.format("EL.Bron.postepLadowania", { ile: po.ile, potrzeba: po.potrzeba })
     : L(przed.zacieta ? "EL.Bron.oczyszczona" : "EL.Bron.gotowa");
   const e = foundry.utils.escapeHTML;
+  const okazja = okazjaPrzeladowania(aktor, { odStartu });
   return naCzat(`<h3>${e(game.i18n.format("EL.Bron.przeladowanieKarta", { bron: item.name }))}</h3>`
-    + `<p><em>${L(`EL.Zdolnosc.rodzaj.${koszt}`)}</em></p><p>${e(stan)}</p>`, { aktor });
+    + `<p><em>${L(`EL.Zdolnosc.rodzaj.${koszt}`)}</em></p><p>${e(stan)}</p>${okazja.tekst}`, { aktor, flagi: okazja.flagi });
+}
+
+/**
+ * Atak Okazyjny za Przeładowanie w walce obok uzbrojonych przeciwników: dopisek do karty i przycisk dla każdego z nich
+ * (jak po Inkantacji, zdarzenia-magii.mjs → podepnijOkazjeMagii); z Bezpiecznym Ładowaniem samo zdanie dlaczego nie.
+ * Poza walką i bez żetonów na mapie nic. Błąd nie przerywa Przeładowania, bo koszt jest już zapłacony.
+ * @returns {{tekst: string, flagi: object}}
+ */
+function okazjaPrzeladowania(aktor, { odStartu = false } = {}) {
+  const nic = { tekst: "", flagi: {} };
+  try {
+    const obok = aktor.pamiec ? uzbrojeniObok(aktor, { odStartu }) : null;
+    if (!obok?.length) return nic;
+    const akapit = (klucz, dane = {}) => `<p>${foundry.utils.escapeHTML(game.i18n.format(`EL.Bron.${klucz}`, dane))}</p>`;
+    const tekst = akapit(odStartu ? "okazjaObokStartu" : "okazjaObok", { nazwa: aktor.name, przeciwnicy: obok.map(t => t.name).join(", ") });
+    const p = prowokacjaPrzeladowania(aktor.system.skrypty ?? []);
+    if (!p.prowokuje) return { tekst: tekst + akapit("okazjaWykluczona", { zrodlo: p.zrodla.join(", ") }), flagi: {} };
+    return { tekst: tekst + akapit("okazjaProwokuje"), flagi: { okazjeMagii: { przyciski: przyciskiOkazji(aktor, obok) } } };
+  } catch (err) {
+    console.error(`${SYSTEM_ID} | Atak Okazyjny po Przeładowaniu`, err);
+    return nic;
+  }
 }
 
 /* ---------- Obrona ---------- */

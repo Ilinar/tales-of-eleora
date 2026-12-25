@@ -44,6 +44,9 @@ skrypty:
   # Poziom 3 – Dobijający strzał: trafienie przeciwnika do 10 m od ciebie przez kogoś innego daje na karcie ataku przycisk twojego Ataku Okazyjnego (z przeładowaną bronią, z mapy).
   - skrypt: dobijajacyStrzal
     odPoziomu: 3
+  # Poziom 5 – Przeładowanie w Biegu: Ataki Okazyjne za to Przeładowanie z pola, na którym zaczął się ruch.
+  - skrypt: przeladowanieWBiegu
+    odPoziomu: 5
 # Efekty zdolności (odPoziomu: poziom zdolności).
 efekty:
   # Poziom 1 – Zawsze w ruchu: 1 kość do ataku Dystansowego za każde 3 metry przebyte w tej rundzie.
@@ -86,7 +89,7 @@ Możesz wykonać Odskok zawsze, gdy przeciwnik wchodzi na sąsiadujące z tobą 
 
 Za każde 3 metry, które przebędziesz, możesz raz Przeładować broń. Ataki Okazyjne wynikające z Przeładowania rozlicz w miejscu rozpoczęcia ruchu.
 
-*W Foundry: wśród darmowych działań jest przycisk „Przeładowanie w Biegu”. Podczas ruchu kliknij go raz za każde przebyte 3 metry: Przeładowanie bez zużycia Akcji. Ataki Okazyjne za Przeładowanie rozliczasz z MG w miejscu, z którego ruszyłeś.*
+*W Foundry: wśród darmowych działań jest przycisk „Przeładowanie w Biegu”. Podczas ruchu kliknij go raz za każde przebyte 3 metry: Przeładowanie bez zużycia Akcji. W walce karta w czacie ma przycisk Ataku Okazyjnego dla każdego uzbrojonego przeciwnika, który stoi obok pola, na którym zacząłeś ruch w tej turze. Okno tego ataku liczy odległość i flankę od twojego obecnego miejsca, więc ostrzeżenie o zasięgu pomińcie. Gdy przeciwnik już stamtąd odszedł albo żetonów nie ma na mapie, rozstrzygnij to z MG.*
 
 ## Poziom 6 – Rozproszenie
 

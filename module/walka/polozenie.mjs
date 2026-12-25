@@ -352,6 +352,24 @@ export function sasiadujaZetony(aktor, tokenUuid) {
 }
 
 /**
+ * Uzbrojeni przeciwnicy na polach obok postaci (żetony bieżącej sceny), którzy mogą wykonać Atak Okazyjny za Inkantację
+ * albo Przeładowanie; null bez żetonu postaci. Zasięg broni dłuższej niż pole obok nie jest liczony (docs/DO-DECYZJI.md,
+ * „Liczenie: zdarzenia magii”).
+ * @param {Actor} aktor
+ * @param {{odStartu?: boolean}} [o]  `odStartu`: obok pola, na którym żeton zaczął ruch w tej turze (Przeładowanie
+ *   w Biegu), a bez ruchu obok obecnego
+ * @returns {null|Token[]}
+ */
+export function uzbrojeniObok(aktor, { odStartu = false } = {}) {
+  const siatka = siatkaSceny();
+  const moj = zetonAktora(aktor);
+  const wrogowie = wrogieZetony(aktor);
+  if (!siatka || !moj || !wrogowie) return null;
+  const pole = (odStartu ? polePoczatkuTury(moj, siatka) : null) ?? prostokat(moj.document, siatka);
+  return wrogowie.filter(t => sasiaduja(pole, prostokat(t.document, siatka), siatka) && uzbrojony(t.actor));
+}
+
+/**
  * Inne przytomne żetony bieżącej sceny z prostokątami (podpowiedź celów: Młyniec, Szpica, Na Przestrzał). null bez
  * żetonu postaci.
  * @returns {null|{siatka: object, A: object, zetony: {token: string, nazwa: string, P: object}[]}}

@@ -1745,6 +1745,10 @@ export const SKRYPTY_ATUTOW = {
   rytm: { etykieta: "EL.Atut.skrypty.rytm", przygotowanie: { zdarzenie: "atakOkazyjny", jesli: "unik" } },
   blyskawiczneCiosy: { etykieta: "EL.Atut.skrypty.blyskawiczneCiosy", przygotowanie: { zdarzenie: "atak", okres: "runda", nr: 2 } },
   przygotowanieDoStrzalu: { etykieta: "EL.Atut.skrypty.przygotowanieDoStrzalu", przygotowanie: { zdarzenie: "przeladowanie", okres: "tura", nr: 2 } },
+  // Atak Okazyjny za Przeładowanie obok uzbrojonego przeciwnika (walka/atak.mjs → okazjaPrzeladowania): Bezpieczne
+  // Ładowanie go wyklucza, a przy Przeładowaniu w Biegu liczą się przeciwnicy obok pola, na którym zaczął się ruch.
+  bezpieczneLadowanie: { etykieta: "EL.Atut.skrypty.bezpieczneLadowanie" },
+  przeladowanieWBiegu: { etykieta: "EL.Atut.skrypty.przeladowanieWBiegu" },
   chwilaNamyslu: { etykieta: "EL.Atut.skrypty.chwilaNamyslu", przygotowanie: { zdarzenie: "uzycie:sterowanie" } },
   // Nieustające Omamy (Szarzy Magowie): po Inkantacji słowa Podtrzymanie (walka/zdarzenia-magii.mjs → zapiszInkantacje).
   // Turacka Zasłona (Turak, poziom 4): po jej użyciu w tej turze okno ataku ostrzega, że do końca tury nie wolno atakować
