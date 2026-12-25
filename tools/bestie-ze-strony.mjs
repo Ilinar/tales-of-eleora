@@ -26,7 +26,7 @@ const ADRES = "https://talesofeleora.com/x-ksiega-bestii-i-ziol/";
 /** Bestie, które są już w treści pod inną ścieżką niż <grupa>/<bestia>.md (ścieżka daje identyfikator w świecie). */
 export const INNE_SCIEZKI = { "Wilk": "wilk.md" };
 
-/** Ikony szkieletów (używane już w treści). Portret bestii zostaje domyślny, wybiera go partia treści. */
+/** Ikony szkieletów (używane już w treści). Portret bestii zostaje domyślny, wybiera go autor wpisu. */
 const IKONA_CECHY = "icons/svg/combat.svg";
 const IKONA_AKCJI = "icons/creatures/abilities/fangs-teeth-bite.webp";
 

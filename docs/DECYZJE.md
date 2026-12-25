@@ -15,7 +15,8 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 - **System śledzi, nie blokuje.** Przekroczone limity, brak Akcji albo niespełnione wymagania podświetla albo ostrzega
   o nich, ale pozwala grać dalej.
 - **System nie nakłada efektów sam.** Pokazuje przycisk „Nałóż”, a klika gracz albo MG. Ustawienie świata „Nakładanie
-  efektów i stanów” może to zmienić.
+  efektów i stanów” może to zmienić. Wyjątki, które system nakłada sam: Osaczenie w trwającej walce, Krwawienie postaci,
+  która spadła do 0 Zdrowia, i Paraliż Bojowy na początku walki.
 - Ruchu żetonów system nie wykonuje. Sąsiedztwo, flankę i zasięg broni białej sprawdza na mapie i zaznacza w oknie,
   a gracz może to odznaczyć.
 - Teksty zasad ma móc zmieniać autor, który nie zna JavaScriptu ani Foundry. Dlatego treść jest w `content/`, a rodzaj
@@ -37,18 +38,21 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 - Zaskoczenie wszystkich na początku walki to zasada domowa, domyślnie wyłączona.
 - **Rany:** wiersz tabeli zależy od tego, jak głęboko Zdrowie spadło poniżej 0. Postać na 0 od obrażeń Fizycznych krwawi do
   zatamowania albo uleczenia i dopiero potem sprawdza się tabelę. Same Obuchowe dają tylko Nieprzytomność.
-  Śmierć oznacza MG przyciskiem na karcie rany; system tylko podaje wynik.
+  Śmierć oznacza MG przyciskiem na karcie rany; system tylko podaje wynik. Gdy ustawienie „Tabela ran” jest
+  wyłączone, system od razu oznacza postać jako martwą.
 - **Test sporny poza walką:** dwa gotowe rzuty łączy menu prawego przycisku na czacie, a wynik jest na karcie pierwszego.
   Przed testem umiejętności na cel można się bronić tak jak przed atakiem.
 - **Wspieranie:** pomocnik rzuca po teście, przyciskiem „Wesprzyj”. Domyślnie pomaga jedna postać.
 - **Celowanie** jest osobno na każdego przeciwnika. Przepada tylko przy ataku na niego, a lista znika po walce.
-  Przeciwnik trafia na nią przez wskazanie żetonu i „Celuj” albo przeciągnięcie na kartę. Przy ataku na kilka celów
-  premię daje pierwszy z nich.
+  Przeciwnik trafia na nią przez wskazanie żetonu i „Celuj” albo przeciągnięcie na kartę. Przy ataku jednym rzutem na
+  kilka celów kości z Celowania liczą się tylko wobec pierwszego. Nacięcie rzuca osobno na każdy cel, z jego własnym
+  Celowaniem.
 - **Kości z Precyzji** ustawia się na karcie postaci. Pierwsza to zwykłe Celowanie w limicie 3, następne są ponad limit.
 - **Ładowanie broni:** nowa broń jest nienaładowana. Stan zmienia się klikiem na znaczku, bez kosztu. Zacięta broń wymaga
   dwa razy tyle Przeładowania co zwykle; potem jest odblokowana i naładowana. Kość Heroizmu, która podniesie wynik strzału do progu, zdejmuje zacięcie.
 - Każda broń ma dwa przyciski: A zużywa Akcję, R Reakcję. R jest zawsze, bez sprawdzania uprawnień.
-- Odpoczynek: każdy sukces testu Krzepy leczy 1 obrażenie Fizyczne.
+- Odpoczynek: każdy sukces testu Krzepy zdejmuje 1 punkt Zatrucia i leczy 1 obrażenie Fizyczne. Sukcesy najpierw
+  zmniejszają pole „Wyleczone magicznie”, a te nie leczą już obrażeń Fizycznych.
 
 ## Karta i lista akcji
 
@@ -89,6 +93,10 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
   miejscu w `module/config.mjs`, a liczby zaklęć w plikach treści.
 - Każda forma magii ma na karcie własną sekcję i własny przebieg. **Arkana:** każde Słowo Mocy to osobny przedmiot, formuła
   też, a po całej formule karta w czacie ma efekty wszystkich słów. **Wiara** działa już w trakcie wypowiadania.
+- **Słowo poza kolejnością formuły:** okno ostrzega, a po rzucie system zrywa zaklęcie albo zaczyna nową formułę, gdy
+  słowo pasuje do jej początku. Tak każe strona.
+- Słowa o tej samej nazwie (Cięcie, Trzaśnięcie, Wygaszenie, Ściana) zostają pod nazwą ze strony, a na liście rozróżnia je
+  grupa obok nazwy.
 - Zwykłe zaklęcie bez formuły zostaje, bo mają je starsze światy.
 - Magiczne Gesty to reakcja na liście. Kliknięte przed Inkantacją chronią Koncentrację i dodają Kości Gestów; przepadają
   z nową turą.
@@ -106,6 +114,7 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 
 - Obszar kładzie na mapie gracz, przyciskiem z karty czatu albo z karty postaci. Żetony w środku stają się celami.
 - Efekt nakłada się przyciskiem „Nałóż”, także gdy ktoś wejdzie w obszar później. System liczy czas obszaru i sam go usuwa.
+  Mina i Sztandar nie mają limitu czasu.
 - Minę widzą wszyscy.
 - Rozmiary: Oliwa 3 × 3 pola, Pył 5 × 5, Petarda 5 × 5 w trzech strefach.
 

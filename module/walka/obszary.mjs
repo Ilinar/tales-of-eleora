@@ -34,7 +34,7 @@ const e = s => foundry.utils.escapeHTML(String(s ?? ""));
 /** Ścieżka liczby tur we flagach Regionu (zmiana bez nadpisywania reszty flagi). */
 const POLE_TUR = `flags.${SYSTEM_ID}.${FLAGA_OBSZARU}.tury`;
 
-/* ---------- Odczyt: obszary, żetony, strefy (dla innych partii) ---------- */
+/* ---------- Odczyt: obszary, żetony, strefy (dla innych plików) ---------- */
 
 /** Flaga obszaru z Regionu (null: Region bez obszaru systemu). */
 export const flagaRegionu = region => region?.getFlag?.(SYSTEM_ID, FLAGA_OBSZARU) ?? region?.flags?.[SYSTEM_ID]?.[FLAGA_OBSZARU] ?? null;

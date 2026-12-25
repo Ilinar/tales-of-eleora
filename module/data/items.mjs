@@ -563,9 +563,11 @@ export class CiaglyData extends foundry.abstract.TypeDataModel {
 const zdolnosc = () => ({ nazwa: tekst(), opis: tekst(), efekty: efekty(), czasowy: czasowy(), skrypt: tekst(), warunek: tekst(),
   przedmioty: new f.ArrayField(new f.StringField({ required: true, blank: false })) });
 
-const poziomy = () => new f.ArrayField(new f.SchemaField(zdolnosc()), {
-  initial: () => Array.from({ length: 10 }, () => ({ nazwa: "", opis: "", efekty: [], czasowy: { nazwa: "", tury: 1, koniec: "turaCelu", coIle: 1, efekty: [], stany: [], obrazenia: [], jednorazowy: "", wielokrotny: false, znacznik: false, zdejmij: [], podnies: [], trwaDo: "", trwaZeStanem: "" }, skrypt: "", warunek: "", przedmioty: [] }))
-});
+// Puste poziomy bierze ze schematu: ręczna lista pól psuła własny archetyp i typ po dodaniu pola do `czasowy`.
+const poziomy = () => {
+  const poziom = new f.SchemaField(zdolnosc());
+  return new f.ArrayField(poziom, { initial: () => Array.from({ length: 10 }, () => poziom.getInitialValue({})) });
+};
 
 /**
  * Archetyp (Alchemik, Mag…): 10 poziomów, w każdym zdolność. Poziom na aktorze bierze się z typu tego archetypu.

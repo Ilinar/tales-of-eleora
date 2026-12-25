@@ -1,12 +1,13 @@
 // Czas wolny (Okno), test ciągły, Praca i Trening.
 // MG + Gracz (każdy we własnej przeglądarce, bez mapy). Postacie „T20 …”. Krok „bez MG” wylogowuje MG i idzie ostatni.
 // Uruchomienie: node 190-czas-wolny.mjs [wyrażenie kroku]; NOWE=1 tworzy postacie od nowa.
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import { przegladarka, zaloguj, Raport, kosci, czekaj, az, li, T, MOD, motyw } from "./pom.mjs";
 import { lapPowiadomienia, powiadomienia, kliknij, prawyKlik } from "./pomoc-131.mjs";
 import { kontrast, ile } from "./pomoc-160.mjs";
 
-const OUT = new URL("./out/", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
+const OUT = fileURLToPath(new URL("./out/", import.meta.url));
 fs.mkdirSync(OUT, { recursive: true });
 class R190 extends Raport {
   ok(nazwa, warunek, szczegoly = "") {
@@ -699,7 +700,7 @@ await krok("j Trening reszta", async () => {
   const w = await az(async () => (await ostatnieTeksty(mg, n0)).find(x => /nauka/.test(x)), 6000);
   const s = await stan(MED);
   R.ok("j1 nauka: karta „Trening: nauka „Trening Bojowy”…”, bez testu, licznik +1", /nauka „Trening Bojowy”\. Dodaj ją na karcie postaci/.test(w ?? "") && s.okno.akcje === 1 && s.okno.historia.includes("trening") && !(await oknoTestu(mg).count()), [w, s.okno]);
-  // Wola: 20 PD za poziom według opisu partii.
+  // Wola: 20 PD za poziom według zasad.
   await ramka(mg, MED, "trening");
   const i = await wybierz(mg, {}, { zatwierdz: false });
   const wola = (i.opcje.cel ?? []).find(x => x.startsWith("atrybut:wola="));

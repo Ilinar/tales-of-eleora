@@ -2,7 +2,7 @@
 
 Opis zasad ze strony https://talesofeleora.com/postac/ (rozdział „Magia” oraz archetypy Mag, Kapłan, Guślarz
 i Czarownik) i tego, jak system je realizuje: przedmioty każdej formy magii, ich pliki w `content/`, sekcje na karcie
-postaci, przebieg rzucania, liczby do łatwej zmiany, pytania do autora zasad i dokonane wybory.
+postaci, przebieg rzucania, liczby do łatwej zmiany i pytania do autora zasad.
 Odsyłają tu komentarze w kodzie, więc nie zmieniaj numerów części.
 
 Najważniejsze decyzje (`docs/DECYZJE.md`): magia działa według obecnej strony, a liczby, które autor zapowiedział
@@ -609,46 +609,4 @@ Do odpowiedzi system działa tak, jak opisuje „Przyjęte”.
 
 Pytanie o przebicia w Arkanach jest już w `docs/PYTANIA-DO-AUTORA.md` („Zasady ogólne, walka i magia”, punkt 2).
 
-## 7. Wybory do decyzji Ilinara
-
-Każdy wybór działa do decyzji i jest łatwy do zmiany.
-
-1. **Skutki porażki i Zerwania dla rzucającego** (obrażenia za nieudane słowo, 3 obrażenia Zerwania, Zmęczenie
-   Świętokradztwa, Wybuch Mocy): wybrano przycisk na karcie czatu („Przyjmij obrażenia”, „Przyjmij Zmęczenie”, „Rzuć
-   na Wybuch Mocy”), więc MG może go pominąć. Inna możliwość: system nakłada je sam. Zmiana: `module/walka/magia.mjs`
-   (`zerwijZaklecie`) i karty form.
-2. **Zerwanie na końcu tury przy Koncentracji poniżej 0**: wybrano, że system sam kończy zaklęcie i pokazuje kartę
-   Zerwania z przyciskiem skutku. Inna możliwość: tylko ostrzeżenie w czacie z przyciskiem „Zerwij”. Zmiana:
-   `koniecTuryMagii` w `module/walka/magia.mjs`.
-3. **Słowo poza kolejnością formuły** (decyzja Ilinara): okno ostrzega, a po rzucie system zrywa zaklęcie (albo
-   zaczyna nową formułę, gdy słowo pasuje do jej początku), tak jak każe strona. Karta z 3 obrażeniami przychodzi też
-   wtedy, gdy nic nie trwa, a mag zaczyna formułę od złego słowa. Kod: `ocenSlowo` w `module/rules/arkana.mjs`.
-4. **Jak inkantować słowo**: wybrano przyciski A/R przy każdym słowie na liście i „Zacznij” przy formule, która
-   pokazuje postęp. Inna możliwość: jeden przycisk „Następne słowo” przy formule z oknem wyboru słowa. Zmiana:
-   `templates/actor/czesci/magia-arkana.hbs`.
-5. **Karta efektów formuły z wieloma Alokacjami albo Projekcjami**: wybrano, że każda karta pokazuje wszystkie słowa
-   formuły dotąd, a nowe są wyróżnione. Inna możliwość: tylko słowa nowe od poprzedniej karty. Zmiana:
-   `kartaWyzwolenia` w `module/rules/arkana.mjs`.
-6. **Darmowe Wzmocnienia z innych słów** (Alokacje, Wolne Słowo Wzmocnienie, Powtórzenie, Rozszarpanie): wybrano,
-   że gracz dopisuje je w polu „Ile razy” przy słowie na karcie efektów. Inna możliwość: system liczy je sam według
-   słów w formule. Zmiana: `kartaWyzwolenia`.
-7. **Ponowienie Wezwań Kapłana**: wybrano kartę „Wezwania trwają” na początku tury Kapłana z „Nałóż” przy każdym
-   Wezwaniu. Inna możliwość: system sam odnawia efekty na postaciach, które dostały je wcześniej. Zmiana:
-   `poczatekTuryMagii`.
-8. **Kapłan czy Guślarz**: wybrano rozpoznanie po archetypie na karcie (`FORMY_MAGII.wiara.kolejnosc`). Inna
-   możliwość: przełącznik w ustawieniach magii postaci. Zmiana: `module/config.mjs`.
-9. **Układ panelu Magia**: wybrano sekcje form jedna pod drugą w panelu Magia, widoczne, gdy postać ma archetyp albo
-   przedmiot tej formy. Inna możliwość: osobne zakładki panelu dla każdej formy obok Ataków, Alchemii i Okrzyków.
-   Zmiana: `templates/actor/bitwa.hbs` i `module/apps/arkusz-postaci.mjs`.
-10. **Proste zaklęcie (`zaklecie`) a Koncentracja**: wybrano, że rzut zaczyna śledzenie Koncentracji (spadek w turze
-    bez Inkantacji, zerwanie), a „Reset Koncentracji” kończy zaklęcie. Inna możliwość: bez śledzenia, jak dotąd.
-    Zmiana: `rzutZaklecia` w `module/walka/magia.mjs`.
-11. **Wybuch Mocy**: wybrano tabele losowania Foundry w nowym kompendium `tabele`, budowane z plików treści. Inna
-    możliwość: wyniki w kodzie i sam rzut k6 na karcie. Zmiana: `tools/build-packs.mjs`, `module/walka/emocje.mjs`.
-12. **Kompendia**: wybrano trzy nowe kompendia treści (Arkana, Wiara, Dzika Magia) i jedno tabel, wszystkie w module
-    `core/`. Inna możliwość: jedno kompendium „Magia” z folderami. Zmiana: `core/module.json` i `PAKIET_FOLDERU`
-    w `tools/build-packs.mjs`; po pierwszym wydaniu zmiana zerwie powiązania w światach.
-13. **Słowa o tej samej nazwie** (Cięcie, Trzaśnięcie, Wygaszenie, Ściana; decyzja Ilinara): nazwa zostaje ze strony,
-    a na liście rozróżnia je grupa obok nazwy.
-14. **Inkantacja w reakcji**: wybrano przyciski A i R przy każdej Inkantacji, bez sprawdzania, czy zdolność na to
-    pozwala. Inna możliwość: przycisk R tylko przy zdolności, która pozwala. Zmiana: szablony sekcji.
+Wybory, które Ilinar może zmienić, są w `docs/DO-DECYZJI.md` („Magia”).

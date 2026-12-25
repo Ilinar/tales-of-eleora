@@ -51,7 +51,7 @@ Zmienne:
 | `FOUNDRY_URL` | adres serwera, domyślnie `http://localhost:30001` |
 | `PRZEGLADARKA` | `msedge` (domyślnie), `chrome` albo `chromium` |
 | `NOWE=1` | tworzy postacie i scenę od nowa (zestawy 140–200 i te, które korzystają z `160-przygotuj.mjs`) |
-| `BEZMAPY=1` | przeglądarka bez mapy, szybciej; nie dla zestawów, które używają żetonów |
+| `BEZMAPY=1` | przeglądarka bez mapy, szybciej; nie dla zestawów, które używają żetonów. Zestawy bez mapy (60, 90, 190) uruchamiaj z nią, bo przeglądarki padają przy rysowaniu mapy |
 | `GL` | opcje przeglądarki; bez mapy najszybciej działa `--disable-gpu --mute-audio` |
 
 Zasady:
@@ -65,6 +65,10 @@ Zasady:
 
 Zestawy od 110 w dół powstały na starszych wersjach systemu. Gdy taki zestaw zgłosi błąd, najpierw sprawdź, czy nie
 zmieniło się działanie, którego oczekuje.
+
+Po przeniesieniu do tego folderu uruchomiono na świeżym świecie: `00`, `40`, `60`, `90`, `91`, `110-warianty`,
+`250` i `253`. W `190` krok „a” (Opieka Medyczna) trzeba przerobić: pacjent musi mieć żeton na oglądanej scenie, a zestaw
+go nie stawia. Pozostałe mogą wymagać drobnych poprawek przy pierwszym użyciu. Gdy uruchomisz kolejny, dopisz go tutaj.
 
 | Zestaw | Co sprawdza | Konta |
 |---|---|---|
@@ -139,5 +143,5 @@ przedrostek, np. „T30 ”, żeby zestawy sobie nie przeszkadzały.
 - Kontrast mierz na `.message-content`, nie na całej wiadomości, i czytaj też kolory gradientów. Bez tego wychodzą
   fałszywie niskie wyniki. Nagłówek wiadomości ma niski kontrast z winy samego Foundry.
 
-**Błędy w konsoli, które robi samo Foundry:** `CombatTracker._onRender … 'turn' in undefined`, `createScrollingText`,
+**Błędy w konsoli, które robi samo Foundry** (zestaw liczy je jako niezaliczone sprawdzenie konsoli)**:** `CombatTracker._onRender … 'turn' in undefined`, `createScrollingText`,
 `PreciseText.destroy`.

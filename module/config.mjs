@@ -512,7 +512,7 @@ export const OBSZARY = {
   sztandar: { ksztalt: "emanacja", metry: 1, metryNaPoziom: [[10, 3], [6, 2], [1, 1]], tury: 0, kolor: "#2f6fbf",
     etykieta: "EL.Obszar.Sztandar.nazwa", koniec: "EL.Obszar.Sztandar.koniec" },
   piesn:    { ksztalt: "emanacja", metry: 1, tury: 1, kolor: "#8e44ad", etykieta: "EL.Obszar.Piesn.nazwa", koniec: "EL.Obszar.Piesn.koniec" },
-  // Zionięcie, Trujący Rzyg: długość równa sukcesom (podaje ją partia ze zdolnością), kąt nieznany ze strony.
+  // Zionięcie, Trujący Rzyg: długość równa sukcesom (podaje ją zdolność), kąt nieznany ze strony.
   stozek:   { ksztalt: "stozek", metry: 3, kat: 90, tury: 1, kolor: "#e67e22", etykieta: "EL.Obszar.Stozek.nazwa", koniec: "EL.Obszar.Stozek.koniec" },
   // Język Płomieni: 1 m za każde 2 sukcesy, szerokość jednego pola.
   linia:    { ksztalt: "linia", metry: 2, szerokosc: 1, tury: 1, kolor: "#d35400", etykieta: "EL.Obszar.Linia.nazwa", koniec: "EL.Obszar.Linia.koniec" },

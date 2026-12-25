@@ -1,11 +1,12 @@
 // Poprawki po uwagach testerów (Sowa, 24.12.2026).
 // Samo konto MG z mapą. Scena „T16 Sowa”, aktorzy z przedrostkiem „T16 ”. Uruchomienie: node 150-sowa.mjs [wyrażenie kroku]; NOWE=1 od nowa.
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import { przegladarka, zaloguj, Raport, kosci, czekaj, az, li, T, MOD, motyw } from "./pom.mjs";
 import { esc, pokazScene, lapPowiadomienia, ileWiadomosci, wiadomosciOd, kliknij } from "./pomoc-131.mjs";
 import { zamknijTesty, zamknijOkna, wynikKarty } from "./t8-pomoc.mjs";
 
-const OUT = new URL("./out/", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
+const OUT = fileURLToPath(new URL("./out/", import.meta.url));
 fs.mkdirSync(OUT, { recursive: true });
 class R150 extends Raport {
   ok(nazwa, warunek, szczegoly = "") {

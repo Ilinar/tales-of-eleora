@@ -49,6 +49,7 @@ npm run build
 - Adres `noreply` znajdziesz na GitHubie w Settings → Emails. Dzięki niemu Twój prywatny adres nie trafi do publicznej historii.
 - `npm run build` buduje kompendia z `content/` i kopiuje system oraz moduł do folderu danych Foundry. Wcześniej raz
   uruchom Foundry, żeby utworzyło ten folder, i zamknij je. Bez Foundry użyj `npm run build-packs`.
+- Ostrzeżenie `install-scripts` przy `npm ci` można pominąć.
 - Skrypt zna domyślne foldery Windows, macOS i Linuksa. Inny podaj w zmiennej `FOUNDRY_DATA` (folder `Data`).
 
 Co przeczytać:

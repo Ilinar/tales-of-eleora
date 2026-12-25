@@ -57,7 +57,7 @@ R.ok("usunięcie typu z archetypem", await zostalo() === 270 && (await items("ar
 await krok("atuty");
 const atut = async (g, n) => { const d = grupa(`atuty-${g}`); if (!await d.evaluate(e => e.open)) await d.locator("summary").click(); await d.locator("li", { hasText: n }).locator("button").dblclick(); await czek(900); };
 await atut("cechy", "Gruba Skóra"); await atut("cechy", "Wytrzymały"); await atut("zdolnosci", "Dowódca"); await atut("zdolnosci", "Żołnierski Krok"); await atut("negatywne", "Strachliwy");
-R.ok("dwuklik nie dubluje", (await items("cecha")).length === 5, await items("cecha"));
+R.ok("dwuklik nie dubluje", await items("cecha").then(c => ["Gruba Skóra", "Wytrzymały", "Dowódca", "Żołnierski Krok", "Strachliwy"].every(n => c.filter(x => x === n).length === 1)), await items("cecha"));
 const czerwone = await kr.locator(".kreator-budzet .przekroczone").allInnerTexts();
 R.ok("trzy limity czerwone (50/30, 60/50, 110/50)", czerwone.length === 3 && /50 \/ 30/.test(czerwone[0]) && /60 \/ 50/.test(czerwone[1]) && /110 \/ 50/.test(czerwone[2]), czerwone);
 R.ok("zostało 270+20−110", await zostalo() === 180, await zostalo());

@@ -158,10 +158,10 @@ nowy cel.
 
 ## Komendy
 
-- `npm install`: raz, po pobraniu repozytorium.
+- `npm ci`: raz, po pobraniu repozytorium.
 - `npm test`: testy zasad (`test/*.test.mjs`), kilka sekund, bez Foundry.
 - `npm run build-packs`: sprawdza całą treść i buduje kompendia.
-- `npm run deploy`: kopiuje system i moduł do lokalnego Foundry (`%LOCALAPPDATA%\FoundryVTT\Data`). Potem w Foundry
+- `npm run deploy`: kopiuje system i moduł do Foundry na tym komputerze. Potem w Foundry
   odśwież świat (F5), przeciągnij atut na postać i otwórz test albo atak. Inną ścieżkę danych podaje się zmienną
   `FOUNDRY_DATA`.
 
@@ -169,10 +169,10 @@ nowy cel.
 
 Każde zadanie to: rodzaj albo cel w `config.mjs`, sprawdzanie, czysta funkcja z testem, użycie i przykład w treści.
 
-1. **Pechowiec** („o jedną kostkę Heroizmu mniej”): na rozgrzewkę, sam YAML. Cel `statystyka: heroizm` już istnieje
-   (`pochodne.mjs` liczy z niego limit Heroizmu). Zrób plik `content/atuty/pechowiec.md` z wartością −1.
-2. **Zamiana atrybutu z innej grupy** (np. Charyzma → Siła): dziś `build-packs` jej nie przepuszcza, bo okno rzutu
-   dolicza tylko różnicę pul, a modyfikator grupy (fizyczny/psychiczny) i kary ze stanów zostają ze starego
-   atrybutu. Podpowiedź: w `zamianyAtrybutu` dolicz też różnicę modyfikatorów grup, z testem.
+Wzór samego YAML: `content/atuty/pechowiec.md`.
+
+- **Zamiana atrybutu z innej grupy** (np. Charyzma → Siła): dziś `build-packs` jej nie przepuszcza, bo okno rzutu
+  dolicza tylko różnicę pul, a modyfikator grupy (fizyczny/psychiczny) i kary ze stanów zostają ze starego
+  atrybutu. Podpowiedź: w `zamianyAtrybutu` dolicz też różnicę modyfikatorów grup, z testem.
 
 Zanim dodasz kod, zajrzyj do `docs/STAN.md` i `docs/DECYZJE.md`. Większych mechanizmów (np. nowych zasobów) nie zaczynaj bez ustaleń.

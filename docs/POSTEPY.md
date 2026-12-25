@@ -1003,7 +1003,7 @@ podręcznika i w oknach z wieloma polami, przy jasnym i przy ciemnym motywie.
 ## Co sprawdzić na pierwszej sesji
 
 Automat przeszedł całą tę listę w Foundry v14. Na sesji sprawdźcie, czy działa to tak samo u was i czy wyniki
-zgadzają się z tym, jak gracie przy stole. Wyjątkiem jest pierwszy punkt, którego automat jeszcze nie sprawdzał.
+zgadzają się z tym, jak gracie przy stole.
 
 - [ ] Wpisy dla Podręcznika: okrzyk z karty gracza przeciągnijcie do kompendium świata, kliknijcie kompendium prawym
       przyciskiem i wybierzcie „Zapisz do pliku dla Podręcznika”. Powinien pobrać się plik. Gracz nie ma tego polecenia.
@@ -1648,6 +1648,8 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i t
 
 ## Znane ograniczenia
 
+- W wersji 0.14.0 nie da się utworzyć własnego archetypu ani typu („Stwórz własny wpis”): Foundry odrzuca wpis. Poprawka
+  będzie w następnej wersji.
 - W wersji 0.14.0 pole Deszczu kładzie się między kratkami i może trafić dwie sąsiednie postacie. Poprawka będzie
   w następnej wersji.
 - Gdy okno testu Inkantacji jest długo otwarte, a MG w tym czasie skończy turę i zaklęcie się zerwie, rzut dopisze słowo

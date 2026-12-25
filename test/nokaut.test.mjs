@@ -53,7 +53,7 @@ test("działania po nokaucie: własny atak daje wszystkie, atak towarzysza tylko
   assert.deepEqual(dzialaniaPoNokaucie(undefined), []);
 });
 
-test("skrypty są w config i na właściwych poziomach treści", () => {
+test("skrypty nokautu są w config i na właściwych poziomach treści", () => {
   for (const s of ["mistrzowskaSzermierka", "postrachBitwy", "zmyslZabojcy", "znikajace"]) assert.ok(SKRYPTY_ATUTOW[s]?.etykieta, s);
   assert.equal(poziom("archetypy/wojownik/fechmistrz.md", 10).skrypt, "mistrzowskaSzermierka");
   assert.equal(poziom("archetypy/wojownik/berserker.md", 10).skrypt, "postrachBitwy");

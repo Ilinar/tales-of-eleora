@@ -1,12 +1,13 @@
 // Zdolności typów, które potrzebowały własnego kodu (dalsza część), Władca Bestii i Podróż.
 // MG z mapą (scena „T19 Zdolności”, postacie „T19 …” z prawdziwych wpisów kompendiów); krok „g” loguje też Gracza.
 // Uruchomienie: node 180-zdolnosci-410-reszta.mjs [wyrażenie kroku]; NOWE=1 tworzy postacie od nowa.
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import { przegladarka, zaloguj, Raport, kosci, czekaj, az, li, T, MOD, motyw } from "./pom.mjs";
 import { lapPowiadomienia, ileWiadomosci, wiadomosciOd, kliknij } from "./pomoc-131.mjs";
 import { kontrast } from "./pomoc-160.mjs";
 
-const OUT = new URL("./out/", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
+const OUT = fileURLToPath(new URL("./out/", import.meta.url));
 fs.mkdirSync(OUT, { recursive: true });
 class R180 extends Raport {
   ok(nazwa, warunek, szczegoly = "") {

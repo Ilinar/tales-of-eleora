@@ -12,7 +12,7 @@ const war = s => p.evaluate(([n, s]) => foundry.utils.getProperty(game.actors.ge
 const wpisz = async (s, v, cel = Number(v) || 0) => { await pole(s).fill(v); await pole(s).press("Tab");
   await p.waitForFunction(([n, s, c]) => foundry.utils.getProperty(game.actors.getName(n).system, s) === c, [N, s, cel], { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(200); R.ok(`zapis ${s} = „${v}”`, await war(s) === cel, String(await war(s))); };
 await pole("modDomyslne.ciemnosc").waitFor();
-R.ok("pól jest 29, zaznaczonych zmian brak", await k.locator(".siatka-ustawien input").count() === 14 + 4 + 11 && await k.locator(".siatka-ustawien .zmienione").count() === 0, String(await k.locator(".siatka-ustawien input").count()));
+R.ok("pól jest 30, zaznaczonych zmian brak", await k.locator(".siatka-ustawien input").count() === 15 + 4 + 11 && await k.locator(".siatka-ustawien .zmienione").count() === 0, String(await k.locator(".siatka-ustawien input").count()));
 await k.screenshot({ path: OUT + "zasady.png" });
 await wpisz("modDomyslne.przeszkoda", "-1"); await wpisz("modDomyslne.ciemnosc", ""); await wpisz("modDomyslne.stany.zmeczenie.wszystkie", "-2");
 await wpisz("modDomyslne.poltorareczna", "-1"); await wpisz("modDomyslne.drugaBronCiezka", "-4"); await wpisz("walka.flankaAtak", "3"); await wpisz("modDomyslne.stany.powalenie.obrona", "-5");

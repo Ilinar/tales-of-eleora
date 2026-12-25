@@ -1,12 +1,13 @@
 // Zdolności typów, które potrzebowały własnego kodu (Pancerz i Przebicia, Przyjęcie, broń improwizowana, okno Okrzyku, ulgi, Dziki Ruch,
 // nokaut, Ataki Okazyjne z karty, Atak z Zaskoczenia z przebiegu walki). Samo konto MG z mapą.
 // Scena „T18 Zdolności”, postacie „T18 …” z prawdziwych wpisów kompendiów. Uruchomienie: node 170-zdolnosci-410.mjs [wyrażenie kroku]; NOWE=1 od nowa.
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import { przegladarka, zaloguj, Raport, kosci, czekaj, az, li, T, MOD, motyw } from "./pom.mjs";
 import { lapPowiadomienia, powiadomienia, ileWiadomosci, wiadomosciOd, kliknij } from "./pomoc-131.mjs";
 import { kontrast } from "./pomoc-160.mjs";
 
-const OUT = new URL("./out/", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
+const OUT = fileURLToPath(new URL("./out/", import.meta.url));
 fs.mkdirSync(OUT, { recursive: true });
 class R170 extends Raport {
   ok(nazwa, warunek, szczegoly = "") {

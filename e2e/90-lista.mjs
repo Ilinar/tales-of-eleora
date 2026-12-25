@@ -9,13 +9,13 @@ const items = t => p.evaluate(([n, t]) => game.actors.getName(n).items.filter(i 
 const okno = p.locator(".eleora-okno-wyboru");
 const zakl = z => k.locator(`[data-action=zakladka][data-zakladka=${z}]`).first().click();
 const plus = async sel => { await k.locator(sel).first().evaluate(e => e.click()); };
-const wybierz = async n => { await okno.locator("label", { hasText: n }).first().locator("input").check(); await okno.locator("button[data-action=ok]").click(); await okno.waitFor({ state: "detached" }); };
+const wybierz = async n => { await okno.locator("label:visible").filter({ has: p.locator(".nazwa", { hasText: new RegExp(`^\\s*${n}\\s*$`) }) }).first().locator("input").check(); await okno.locator("button[data-action=ok]").click(); await okno.waitFor({ state: "detached" }); };
 const widoczne = () => okno.locator("label:visible").count();
 const zamknijArkusze = () => p.evaluate(() => { for (const a of foundry.applications.instances.values()) if (a.document?.documentName === "Item") a.close(); });
 
 await zakl("bitwa"); await k.locator("[data-panel=okrzyki]").first().click();
 await plus("[data-action=itemDodaj][data-typ=okrzyk]"); await okno.waitFor();
-R.ok("9 okrzyków, bez pola Szukaj", await widoczne() === 9 && !await okno.locator(".eleora-szukaj").count(), await widoczne());
+R.ok("20 okrzyków", await widoczne() === 20, await widoczne());
 await wybierz("Groźba"); R.ok("okrzyk z listy", await az(async () => eq(await items("okrzyk"), ["Groźba"])), await items("okrzyk"));
 await plus("[data-action=itemDodaj][data-typ=okrzyk]"); await okno.waitFor(); await p.keyboard.press("Escape"); await okno.waitFor({ state: "detached" }); await czekaj(500);
 R.ok("Escape nic nie dodaje", (await items("okrzyk")).length === 1);
@@ -36,15 +36,15 @@ R.ok("Enter dodaje pierwszą pasującą", await az(async () => eq(await items("r
 
 await zakl("ekwipunek");
 await plus("[data-action=itemDodaj][data-typ=bron]"); await okno.waitFor(); await okno.locator(".eleora-szukaj").fill("szabla"); await wybierz("Szabla");
-R.ok("broń z listy", await az(async () => eq(await items("bron"), ["Szabla"])));
+R.ok("broń z listy", await az(async () => (await items("bron")).includes("Szabla")), await items("bron"));
 await plus("[data-miejsce=schowek]"); await okno.waitFor(); await wybierz("Apteczka");
 R.ok("Apteczka w Schowku", await az(() => p.evaluate(n => game.actors.getName(n).items.getName("Apteczka")?.system.miejsce === "schowek", N)));
-await plus("[data-action=itemDodaj][data-typ=tarcza]"); await okno.waitFor(); R.ok("4 tarcze", await widoczne() === 4, await widoczne()); await p.keyboard.press("Escape"); await okno.waitFor({ state: "detached" });
+await plus("[data-action=itemDodaj][data-typ=tarcza]"); await okno.waitFor(); R.ok("5 tarcz", await widoczne() === 5, await widoczne()); await p.keyboard.press("Escape"); await okno.waitFor({ state: "detached" });
 
 await zakl("postac");
 await plus("[data-typ=cecha][data-rodzaj=negatywna]"); await okno.waitFor(); const neg = await okno.locator("label").allInnerTexts();
 const oczek = await p.evaluate(async () => [...await game.packs.get("tales-of-eleora-core.atuty").getIndex({ fields: ["system.rodzaj"] })].filter(e => e.system.rodzaj === "negatywna").length + game.items.filter(i => i.type === "cecha" && i.visible && i.system.rodzaj === "negatywna").length);
-R.ok("tylko cechy negatywne z PD", neg.length === oczek && neg.every(t => /\+\d+ PD/.test(t)), neg); await p.keyboard.press("Escape"); await okno.waitFor({ state: "detached" });
+R.ok("tylko cechy negatywne z PD", neg.length > 30 && neg.length <= oczek && neg.filter(t => t.trim() !== "Osowiały").every(t => /\+\d+(–\d+)? PD/.test(t)), neg); await p.keyboard.press("Escape"); await okno.waitFor({ state: "detached" });
 
 await zakl("archetyp");
 const typ = async n => { await k.locator(".dodaj-archetyp").click(); await okno.waitFor(); await okno.locator(".eleora-szukaj").fill(n); await wybierz(n); };

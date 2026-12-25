@@ -42,7 +42,8 @@ receptury, bestie, archetypy, typy, plemiona i stany.
    npm run import-tresci -- "C:\ścieżka\do\pliku.json"
    ```
 
-5. **Ta sama osoba** przegląda nowe pliki, sprawdza je poleceniem `npm run build-packs` i wydaje kolejną wersję.
+5. **Ta sama osoba** przegląda nowe pliki, sprawdza je poleceniem `npm run build-packs` i zapisuje zmianę. Nową wersję
+   wydaje Ilinar.
    Po aktualizacji wpisy są w Podręczniku u wszystkich.
 
 Na co uważać:
@@ -94,6 +95,8 @@ Otrzymujesz 1 punkt Pancerza.
 | `zaklecia/` | `zaklecie` | zaklęcia (folder na razie pusty) |
 | `receptury/<rodzaj>/` | `receptura` | receptury alchemiczne, podfolder na rodzaj (`mikstury`, `masci`, `oliwy`, `trucizny`, `pyly`, `petardy`, `zastrzyki`, `race`, `inne`) |
 | `okrzyki/` | `okrzyk` | okrzyki |
+| `arkana/<grupa>/` | `slowo` albo `formula` | Słowa Mocy i Formuły Arkanów, podfolder na grupę |
+| `wiara/<grupa>/` | `modlitwa` albo `litania` | Inwokacje, Wezwania i Litanie, podfolder na grupę |
 | `dzika-magia/<emocja>/` | `emanacja` | Emanacje Dzikiej Magii, podfolder na emocję (`gniew`, `smutek`, `strach`, `radosc`, `wstret`, `zwatpienie`, `oddanie`, `entuzjazm`) |
 | `dzika-magia/piesni-barda/` | `piesn` | Pieśni Barda |
 | `tabele/` | `tabela` | tabele losowania, np. Wybuch Mocy (kompendium „Tabele losowania”) |
@@ -103,8 +106,8 @@ Otrzymujesz 1 punkt Pancerza.
 
 Podfolder broni albo przedmiotu daje folder w kompendium. Wpis zapisany w Foundry trafia przy imporcie do istniejącego
 pliku o tej samej nazwie, także w podfolderze, a nowy wpis do folderu głównego: przenieś go do podfolderu przed
-wydaniem. Pliku, który był już w wydaniu, nie przenoś: identyfikator wpisu w kompendium powstaje ze ścieżki pliku,
-więc przeniesienie zerwie powiązania w światach.
+wydaniem. Pliku, który był już w wydaniu, nie przenoś i nie zmieniaj mu nazwy: identyfikator wpisu w kompendium powstaje ze ścieżki pliku,
+więc taka zmiana zerwie powiązania w światach.
 
 Najprościej skopiować podobny istniejący plik i zmienić wartości.
 
@@ -1752,5 +1755,5 @@ systemie. Czcionki to `--el-naglowki` (tytuły) i `--el-pismo` (tekst).
 
 ## Sprawdzenie u siebie (opcjonalnie)
 
-Kto ma Node.js, może w folderze projektu uruchomić `npm install`, a potem `npm run build-packs`. Komunikaty błędów
+Kto ma Node.js, może w folderze projektu uruchomić `npm ci`, a potem `npm run build-packs`. Komunikaty błędów
 są takie same jak na GitHubie.

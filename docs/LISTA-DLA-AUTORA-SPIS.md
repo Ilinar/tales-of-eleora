@@ -78,7 +78,7 @@
 - **AT-72**: **Dotknięty Mgłą: Olbrzym**: „Siła i Wytrzymałość rosną o 1 poziom”: Wytrzymałość to tu punkty Wytrzymałości (odporność na Zatrucie), czy Krzepa? Przyjęte: Siła +1 i 1 punkt Wytrzymałości.
 - **AT-73**: **Odmieniony**: „neguje kary do życia” znosi tylko utratę Zdrowia z mutacji, czy też utratę Splendoru? Przyjęte: tylko Zdrowia; Splendor z mutacji i kara 2 Splendoru z Odmienionego się sumują.
 - **AT-74**: **Dotknięty Mgłą: Kozie Nogi** i kalectwa nóg: czy „testy Biegania” to testy umiejętności Bieganie? Przyjęte: tak.
-- **AT-75**: **Zwierzęcy Towarzysze i obszary na mapie**: sześć pytań (własne akcje towarzysza, Komenda Atakuj przy kilku towarzyszach, obrażenie Ogłuszające z więzi, rozmiary obszarów Pyłu, Oliwy i Petardy, działanie na rzucającego, zasięg Sztandaru) jest niżej, w pytaniach P3-1…P3-6. Do odpowiedzi te atuty mają sam opis.
+- **AT-75**: **Zwierzęcy Towarzysze i obszary na mapie**: sześć pytań (własne akcje towarzysza, Komenda Atakuj przy kilku towarzyszach, obrażenie Ogłuszające z więzi, rozmiary obszarów Pyłu, Oliwy i Petardy, działanie na rzucającego, zasięg Sztandaru) jest niżej, w pytaniach P3-1…P3-6.
 - **AT-76**: **Licencjonowany Mag**: czy umiejętność „Magia” to Arkana? Przyjęte: tak, Arkana na 2 poziomie.
 - **AT-77**: **Trening Magiczny**: czy zastępuje tylko umiejętność bojową na 2 poziomie i Specjalizację w broni z Treningu Rycerskiego? Przyjęte: tak; resztę Treningu Rycerskiego postać zachowuje.
 - **AT-78**: **Oburęczność**: czy „walczysz wręcz” znaczy walkę bez broni? Przyjęte: tak.

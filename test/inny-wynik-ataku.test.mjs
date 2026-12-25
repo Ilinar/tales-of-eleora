@@ -18,7 +18,7 @@ const skrypt = (s, zrodlo = s) => ({ skrypt: s, zrodlo, id: "" });
 const karta = (efekty = {}, bron = {}) => ({ atak: { bron: { obrazenia: 4, typ: "fizyczne", rodzaje: [], ...bron }, efekty, cele: [] } });
 const obrona = (o = {}) => ({ sukcesy: 1, pancerz: 2, odpornosc: 0, ochrona: {}, reakcja: "obrona", ...o });
 
-test("skrypty zdolności są na właściwych poziomach treści", () => {
+test("skrypty innego wyniku ataku są na właściwych poziomach treści", () => {
   const poziom = (plik, n) => tresc(plik).system.poziomy[n - 1].skrypt;
   assert.equal(poziom("archetypy/wojownik/obronca.md", 5), "walniecieTarcza");
   assert.equal(poziom("archetypy/wojownik/obronca.md", 9), "potezneWalniecie");

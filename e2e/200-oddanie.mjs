@@ -1,12 +1,13 @@
 // Oddanie inicjatywy i poprawki czasu wolnego.
 // MG i Gracz z mapą (scena „T21 Oddanie”, aktywowana na czas testu). Postacie i żetony „T21 …”.
 // Uruchomienie: node 200-oddanie.mjs [wyrażenie kroku, np. "^(02|06)"]; NOWE=1 tworzy postacie od nowa.
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import { przegladarka, zaloguj, Raport, kosci, czekaj, az, li, T, motyw } from "./pom.mjs";
 import { lapPowiadomienia, powiadomienia, prawyKlik } from "./pomoc-131.mjs";
 import { kontrast, ile } from "./pomoc-160.mjs";
 
-const OUT = new URL("./out/", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
+const OUT = fileURLToPath(new URL("./out/", import.meta.url));
 fs.mkdirSync(OUT, { recursive: true });
 class R200 extends Raport {
   ok(nazwa, warunek, szczegoly = "") {

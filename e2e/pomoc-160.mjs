@@ -1,9 +1,10 @@
 // Helpers for the magic suites 160–163 (stage 5: Arkana, Wiara, Dzika Magia, Bard, abilities, old data, dark theme).
 // Everything works on actors with the "T17 " prefix and the scene "T17 Magia". Accounts: Gamemaster and Gracz.
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import { przegladarka, zaloguj, Raport, kosci, arkusz, czekaj, az, eq, karta as kartaPostaci, li, motyw, T, MOD } from "./pom.mjs";
 
-export const OUT = new URL("./out/", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
+export const OUT = fileURLToPath(new URL("./out/", import.meta.url));
 fs.mkdirSync(OUT, { recursive: true });
 export const CORE = "tales-of-eleora-core";
 export const P = "T17 ", SCENA = "T17 Magia";

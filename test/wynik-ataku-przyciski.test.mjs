@@ -102,7 +102,7 @@ test("Kopia łamie się przy 1–3, z Kopiejnikiem przy 1–2; Nałożenie Dłon
   assert.deepEqual([0, 2, 3, 5, 6, 8, 9].map(razyNalozeniaDloni), [0, 0, 1, 1, 2, 2, 3]);
 });
 
-test("skrypty są w config i na właściwych poziomach treści", () => {
+test("skrypty przycisków na karcie ataku są w config i na właściwych poziomach treści", () => {
   for (const s of ["zabieWycofanie", "wyzwanie", "drwina", "natarcie", "przygotowaneNatarcie", "okazjaTresera", "okazjaFlanki",
     "okazjaPoChybieniu", "chybienieProwokuje", "podpaleniePrzyPudle", "zatruciePoFizycznych", "trzecieOko", "kopia", "kopiejnik",
     "powrotDoZdrowia", "nalozenieDloni"]) assert.ok(SKRYPTY_ATUTOW[s]?.etykieta, s);

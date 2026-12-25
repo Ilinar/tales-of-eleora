@@ -65,7 +65,10 @@ test("broń i przedmiot z podfolderu: import poprawia plik w jego podfolderze, a
 
 test("POLA_ZAWSZE zgadza się z wartościami domyślnymi modeli danych", async () => {
   class Pole { constructor(a = {}) { this.o = a; } }
-  class Schemat { constructor(pola) { this.pola = pola; } }
+  class Schemat {
+    constructor(pola) { this.pola = pola; }
+    getInitialValue() { return Object.fromEntries(Object.entries(this.pola).map(([k, p]) => [k, p.getInitialValue?.() ?? null])); }
+  }
   class Lista { constructor(_, o = {}) { this.o = o; } }
   globalThis.foundry = {
     abstract: { TypeDataModel: class {} },
@@ -78,6 +81,13 @@ test("POLA_ZAWSZE zgadza się z wartościami domyślnymi modeli danych", async (
     slowo: m.SlowoData, formula: m.FormulaData, modlitwa: m.ModlitwaData, litania: m.LitaniaData,
     emanacja: m.EmanacjaData, piesn: m.PiesnData
   };
+  // Własny archetyp i typ: każdy z 10 pustych poziomów ma wszystkie pola efektu, inaczej Foundry odrzuca wpis.
+  const polaEfektu = Object.keys(m.OkrzykData.defineSchema().czasowy.pola).sort();
+  for (const M of [m.ArchetypData, m.TypData]) {
+    const puste = M.defineSchema().poziomy.o.initial();
+    assert.equal(puste.length, 10);
+    for (const p of puste) assert.deepEqual(Object.keys(p.czasowy).sort(), polaEfektu);
+  }
   for (const [typ, M] of Object.entries(modele)) {
     const schemat = M.defineSchema();
     const niepuste = Object.entries(POLA[typ]).filter(([k, def]) => schemat[def.pole ?? k]?.o?.initial).map(([k]) => k);

@@ -1,12 +1,13 @@
 // Zmiany według odpowiedzi graczy (docs/ODPOWIEDZI-GRACZY.md).
 // Konta: Gamemaster i Gracz. Scena „T15 Odpowiedzi”, aktorzy z przedrostkiem „T15 ”. Ustawienia świata, które zmienia,
 // wracają na koniec. Uruchomienie: node 140-odpowiedzi.mjs [wyrażenie z nazwą kroku]; NOWE=1 tworzy postacie od nowa.
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import { przegladarka, zaloguj, Raport, kosci, czekaj, az, li, klik, T, MOD, motyw } from "./pom.mjs";
 import { esc, pokazScene, ustawMaxZdrowie, lapPowiadomienia, powiadomienia, ileWiadomosci, wiadomosciOd, kliknij, prawyKlik } from "./pomoc-131.mjs";
 import { wynikKarty, odczytOkna, wiersz, zaznacz, zamknijTesty, zamknijOkna } from "./t8-pomoc.mjs";
 
-const OUT = new URL("./out/", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
+const OUT = fileURLToPath(new URL("./out/", import.meta.url));
 fs.mkdirSync(OUT, { recursive: true });
 
 class R140 extends Raport {

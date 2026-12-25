@@ -49,15 +49,17 @@ przejmie: `docs/LICZENIE-STAN.md`.
 **Czeka na autora zasad**
 - Zioła: strona ich nie opisuje.
 - Odpowiedzi na pytania z `docs/LISTA-DLA-AUTORA.md`.
+- Zapowiedziana przebudowa magii: po niej trzeba przejrzeć zaklęcia, liczby w `MAGIA` i atuty magiczne.
 - Limity Akcji i Reakcji bestii rosnące z Intuicją.
 - Dosłowne teksty podstawowych akcji: w `content/akcje/` są streszczenia.
-- Imię albo nick do pola `authors` i potwierdzenie zgody na publiczne repozytorium z treścią zasad.
+- Login na GitHubie (dostęp do repozytorium), imię albo nick do pola `authors` i potwierdzenie zgody na publiczne repozytorium z treścią zasad.
 
 **Czeka na Ilinara**
 - Wybory z `docs/DO-DECYZJI.md`.
 - Kto stawia serwer Foundry dla grupy.
 
 **Do zrobienia**
+- Wydanie: na następną wersję czekają poprawki pola Deszczu i własnego archetypu. Po wydaniu usuń je ze „Znanych ograniczeń” w `docs/POSTEPY.md`.
 - Własne ikony bestii, które mają domyślny portret: Puchacz, Puszczyk, Sokół Turiański, Orzeł, Orzeł Biały – Srebrzyc,
   Kruk, Krugar, Bazyliszek, Strzyga, Płanetnik.
 - Święty Młot i Grzmot pokazują w oknie ataku po trzy wiersze o wartości 0. Liczą dobrze, ale może to mylić. Trzeba

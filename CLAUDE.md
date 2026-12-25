@@ -20,7 +20,8 @@ Przed zmianą działania sprawdź `docs/DECYZJE.md` i `docs/DO-DECYZJI.md`. Pola
 
 ## Praca kilku osób
 - Zmiany idą prosto na `main`. Przed większą pracą dopisz w `docs/STAN.md` („Kto nad czym pracuje”), kto i co robi,
-  a po skończeniu usuń wpis.
+  a po skończeniu usuń wpis. Zapisz go od razu w osobnym commicie i zapytaj, czy go wysłać: bez wysłania inni go nie zobaczą.
+- Gdy GitHub odrzuci wysyłkę, bo ktoś był szybszy: `git pull --rebase`, `npm test` i wyślij jeszcze raz.
 - Zapisz commit po każdej skończonej zmianie, po `npm test`, bez pytania. Opis po polsku. Dodawaj pliki po nazwie, nigdy
   `git add -A` ani `git add .`: w folderze może leżeć niezapisana praca innej osoby albo sesji. Jej nie zapisuj bez pytania.
 - **Wysyłka na GitHub (`git push`) tylko na prośbę.** Na koniec sesji powiedz, ile zmian czeka na wysłanie, i przypomnij,
@@ -58,6 +59,8 @@ Przed zmianą działania sprawdź `docs/DECYZJE.md` i `docs/DO-DECYZJI.md`. Pola
   `module/kompendia.mjs`, nigdy po samym `SYSTEM_ID`. Nie przenoś kompendium między pakietami: zmienia się jego adres
   i zrywają się powiązania w światach graczy.
 - `packs/` i `core/packs/` nie są w repozytorium: buduje je `npm run build-packs`, a przy wydaniu GitHub.
+- Pliku w `content/`, który był już w wydaniu, nie przenoś i nie zmieniaj mu nazwy: ze ścieżki powstaje adres wpisu
+  w światach graczy.
 - Nowe pole w `module/data/items.mjs` dopisz też w `tools/pola.mjs`.
 
 ## Polecenia
@@ -70,9 +73,10 @@ Przed zmianą działania sprawdź `docs/DECYZJE.md` i `docs/DO-DECYZJI.md`. Pola
 | `npm run import-tresci -- <plik.json> [--nadpisz]` | wpisy zapisane w Foundry → `content/`; potem przejrzyj zmiany |
 | `npm run atuty-ze-strony -- --lista` | co ze strony już jest; `--kategoria <k>` albo `--nazwy "A,B"` tworzy brakujące szkielety |
 | `npm run bestie-ze-strony -- --lista` | to samo dla bestii; `--grupa <g>` albo `--nazwy "A,B"` |
-| `npm run magia-ze-strony -- --forma arkana --lista` | to samo dla magii; `--grupa <g>`, `--nazwy "A,B"`, `--plik` czyta zapisaną stronę |
+| `npm run magia-ze-strony -- --forma arkana --lista` | to samo dla magii; `--grupa <g>` albo `--nazwy "A,B"` |
 
-Skrypty `…-ze-strony` nie nadpisują istniejących plików.
+Skrypty `…-ze-strony` nie nadpisują istniejących plików. Strona zasad odrzuca zbyt częste zapytania: zapisz ją raz
+i podawaj plik przez `--plik`. Nie uruchamiaj dwóch `build-packs` naraz, bo popsują `packs/`.
 
 ## Wygląd
 - Cały system ma wygląd karty postaci. Kolory, czcionki i wspólne elementy są w `styles/pergamin.css` (kolory tylko ze

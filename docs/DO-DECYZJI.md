@@ -124,9 +124,6 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Zerwanie na końcu tury przy Koncentracji poniżej 0**: wybrano, że system sam kończy zaklęcie i pokazuje kartę
   Zerwania z przyciskiem skutku. Inna możliwość: tylko ostrzeżenie w czacie z przyciskiem „Zerwij”. Zmiana:
   `koniecTuryMagii` w `module/walka/magia.mjs`.
-- **Słowo poza kolejnością formuły**: wybrano, że okno ostrzega, a po rzucie system zrywa zaklęcie (albo zaczyna nową
-  formułę, gdy słowo pasuje do jej początku), tak jak każe strona. Inne możliwości: nie pozwolić wybrać takiego
-  słowa; tylko ostrzec i nic nie zrywać. Zmiana: `ocenSlowo` w `module/rules/arkana.mjs`.
 - **Jak inkantować słowo**: wybrano przyciski A/R przy każdym słowie na liście i „Zacznij” przy formule, która
   pokazuje postęp. Inna możliwość: jeden przycisk „Następne słowo” przy formule z oknem wyboru słowa. Zmiana:
   `templates/actor/czesci/magia-arkana.hbs`.
@@ -149,9 +146,6 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   Zmiana: `rzutZaklecia` w `module/walka/magia.mjs`.
 - **Wybuch Mocy**: wybrano tabele losowania Foundry w nowym kompendium `tabele`, budowane z plików treści. Inna
   możliwość: wyniki w kodzie i sam rzut k6 na karcie. Zmiana: `tools/build-packs.mjs`, `module/walka/emocje.mjs`.
-- **Kompendia**: wybrano trzy nowe kompendia treści (Arkana, Wiara, Dzika Magia) i jedno tabel, wszystkie w module
-  `core/`. Inna możliwość: jedno kompendium „Magia” z folderami. Zmiana: `core/module.json` i `PAKIET_FOLDERU`
-  w `tools/build-packs.mjs`. Zdecyduj przed najbliższym wydaniem: po nim zmiana zerwie powiązania w światach.
 - **Inkantacja w reakcji**: wybrano przyciski A i R przy każdej Inkantacji, bez sprawdzania, czy zdolność na to
   pozwala. Inna możliwość: przycisk R tylko przy zdolności, która pozwala. Zmiana: szablony sekcji.
 - **Forma prostego zaklęcia** (przedmiot `zaklecie`): system rozpoznaje ją po fragmentach pola „Typ magii”; przy
