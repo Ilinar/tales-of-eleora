@@ -693,6 +693,8 @@
   & .combat-tracker .token-initiative button:hover { filter: drop-shadow(0 0 3px var(--el-akcent)); }
   & .combat-tracker .token-effect[src$=".svg"] { filter: brightness(0) opacity(0.75); }
   & .combat-controls button:not(.icon) { font-family: var(--el-naglowki); font-weight: 700; letter-spacing: 0.03em; }
+  /* Polskie napisy („Zakończ spotkanie”) są dłuższe od angielskich: jedna linijka w wąskim pasku bocznym. */
+  & .combat-controls button.combat-control-lg { min-width: 0; padding: 0 4px; gap: 4px; font-size: 12px; letter-spacing: 0; white-space: nowrap; }
   & .combat-controls button {
     color: var(--el-na-akcencie);
     background: var(--el-guzik);
