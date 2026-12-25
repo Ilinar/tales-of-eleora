@@ -63,13 +63,14 @@ export function poziomDlaPostaci(aktor, poziom, kontekst) {
 
 /**
  * Dane przycisku „Połóż obszar” zaklęcia z polem `obszar` (rules/magia-zdolnosci.mjs → obszarZaklecia); null bez
- * obszaru. Rozmiar rośnie z Wzmocnieniami, a efekty z „Nałóż” idą razem z obszarem.
+ * obszaru. Rozmiar rośnie z Wzmocnieniami, a efekty z „Nałóż” idą razem z obszarem. `pola`: ile osobnych pól kładzie
+ * gracz z karty (Deszcz).
  */
 export function obszarNaKarte(aktor, item, wzmocnienia = 0, nakladanie = []) {
   const o = obszarZaklecia(item?.system?.obszar, wzmocnienia);
   if (!o) return null;
   return daneObszaruKarty(aktor, { rodzaj: o.rodzaj, nazwa: item.name, zrodlo: `${aktor.name}: ${item.name}`, nakladanie, metry: o.metry,
-    szerokosc: o.szerokosc, przypnij: o.przypnij, skutki: item.system?.skutkiObszaru ?? null });
+    szerokosc: o.szerokosc, przypnij: o.przypnij, skutki: item.system?.skutkiObszaru ?? null, pola: o.pola ?? 0 });
 }
 
 /**

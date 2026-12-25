@@ -33,6 +33,8 @@ import { normalizuj } from "../rules/arkana.mjs";
 import { EMOCJE, MAGIA, LECZENIA, ZDEJMOWANIE, SKRYPTY_ATUTOW } from "../config.mjs";
 import { inicjatywaPoObnizeniu } from "../rules/inicjatywa.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { nalozeniaZPol } from "../rules/obszary.mjs";
+import { polaPostaciZKarty } from "./obszary.mjs";
 import { zetonWWalce, siatkaSceny, prostokat } from "./polozenie.mjs";
 import { sasiaduja } from "../rules/polozenie.mjs";
 import {
@@ -1171,10 +1173,13 @@ function ramkaNakladania(message, html, d, nr) {
 
   // Efekt z wyborem (atrybut, Przypadłości do zdjęcia): okno przed nałożeniem; `pamiec` trzyma wybór atrybutów dla
   // kolejnych celów „na zaznaczone”.
+  // Efekt z kilku pól (Deszcz, `zPol`): jedno kliknięcie nakłada efekt tyle razy, ile pól z tej karty stoi na żetonie
+  // celu, licząc nałożenia, które już są (rules/obszary.mjs → nalozeniaZPol).
   const naCel = async (uuid, pamiec = {}) => {
     const wybor = await wyborPrzyNalozeniu(dlaCelu(uuid).dane, uuid, pamiec);
     if (wybor === null) return;
-    return nalozZCzatu({ wiadomosc: message.id, cel: uuid, nr, razy: razyZPola(), ...(wybor ? { wybor } : {}) });
+    const ile = d.zPol ? nalozeniaZPol(polaPostaciZKarty(message.id, uuid), ilePowtorzen(nalozono, kluczNalozenia(uuid, nr))) : 1;
+    for (let i = 0; i < ile; i++) await nalozZCzatu({ wiadomosc: message.id, cel: uuid, nr, razy: razyZPola(), ...(wybor ? { wybor } : {}) });
   };
   // Wpisy zastosowań tego efektu (czat/cofanie.mjs): po nałożeniu przycisk zmienia się w napis, a prawy klik go cofa.
   const wpisy = wpisyZastosowan(message).filter(w => w.rodzaj === "efekt" && (w.dane?.nr ?? 0) === nr);

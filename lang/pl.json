@@ -2016,7 +2016,9 @@
         "ksztalt": "Obszar", "ksztaltOpis": "Kształt obszaru zaklęcia. Karta czatu dostaje przycisk „Połóż obszar”. Aura idzie razem z żetonem rzucającego.",
         "metry": "Rozmiar (m)", "metryOpis": "Promień koła i aury albo długość stożka i linii, w metrach, bez Wzmocnień.",
         "zaWzmocnienie": "Za Wzmocnienie (m)", "zaWzmocnienieOpis": "O ile metrów rośnie obszar za każde Wzmocnienie.",
-        "szerokosc": "Szerokość (m)", "szerokoscOpis": "Szerokość linii w metrach (puste: 1 m)."
+        "szerokosc": "Szerokość (m)", "szerokoscOpis": "Szerokość linii w metrach (puste: 1 m).",
+        "pola": "Pola", "polaOpis": "Ile osobnych obszarów gracz kładzie z jednej karty, jeden po drugim (Deszcz: 10). Przy „Nałóż” każda postać dostaje efekt tyle razy, na ilu polach stoi. 0 albo 1: jeden obszar.",
+        "polaZaWzmocnienie": "Pola za Wzmocnienie", "polaZaWzmocnienieOpis": "Ile pól więcej za każde Wzmocnienie."
       },
       "brak": "Ta postać nie ma obszarów na tej scenie.",
       "nowy": "Połóż obszar na mapie",
@@ -2028,6 +2030,9 @@
       "polozPrzycisk": "Połóż obszar",
       "polozOpis": "Kładziesz obszar na mapie. Żetony w środku stają się celami, a obszar zostaje na mapie.",
       "polozonoOpis": "Obszar z tej karty już położono.",
+      "polozPola": "Połóż pola",
+      "polaOpis": "Kładziesz na mapie {ile} pól, jedno po drugim. Prawy przycisk przerywa kładzenie, a następne kliknięcie kładzie brakujące pola. Przy „Nałóż” każda postać dostaje efekt tyle razy, na ilu polach z tej karty stoi jej żeton.",
+      "poleZ": "Pole {nr} z {ile}.",
       "ponownieTytul": "Obszar już leży na mapie",
       "ponownieTresc": "Obszar z tej karty już położono. Położyć drugi? Przy Petardzie powstanie druga karta wybuchu.",
       "jakKlasc": "Przesuń obszar myszą i kliknij lewym przyciskiem, żeby go położyć. Prawy przycisk anuluje, a kółko obraca stożek i linię.",

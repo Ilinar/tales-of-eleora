@@ -754,6 +754,14 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
   ostrzega. Zmiana: `reakcjaObdarowania` i `uzyjReakcji` w `module/walka/obszary-skutki.mjs`.
 - **Rozproszenie (słowo)**: kara 2 kości do Percepcji jest do zaznaczenia w oknie testu (poza walką), a w walce
   przychodzi karta ze znacznikiem Rozproszenia. Zmiana: `content/arkana/intencje-umyslu/rozproszenie.md`.
+- **Deszcz**: każda projekcja to osobne pole 1 na 1 metr, które gracz kładzie z karty efektów formuły przyciskiem
+  „Połóż pola” (10 i 10 więcej za Wzmocnienie). „Nałóż” Intencji z tej karty nakłada efekt na postać tyle razy, na ilu
+  polach stoi jej żeton, z położenia zapisanego w scenie. Nałożenia, które już są (także samoczynne przed położeniem
+  pól), się wlicza; gdy jest ich tyle co pól, każde kliknięcie dodaje jedno. Promienia zaczepienia (10 m i 5 m więcej
+  za Wzmocnienie) system nie sprawdza, a pola mogą na siebie zachodzić. Kolejność rozliczania pól to kolejność
+  nałożeń. Inne możliwości: jedno kliknięcie zawsze jedno nałożenie (liczy gracz) albo kładzenie kwadratu siatki
+  kliknięciem zamiast podglądu linii. Zmiana: pole `obszar.pola` w `content/arkana/projekcje-formy/deszcz.md`,
+  `polozPola` w `module/walka/obszary.mjs`, `nalozeniaZPol` w `module/rules/obszary.mjs`.
 - **Bez karty zostały**: Zionięcie i Trujący Rzyg (stożek bez skutków po położeniu), Ognista Ścieżka (podpalone pola
   nie są obszarem na mapie), Bomba Odłamkowa (strona nie mówi, gdzie są rogi zasięgu), Nić Zwątpienia (nie dotyczy
   obszaru), Litanie Pękniętej, Wypalonej Ziemi i Świętego Ognia (Doksologia ma cele, nie obszar), Konary i Efekt

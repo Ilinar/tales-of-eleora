@@ -1120,6 +1120,12 @@ test("magia: inkantacja z zawężeniem, przedmioty z poziomu i obszar zaklęcia 
   const ps = przedmiotNaPlik(daneEksportu([slowo]).wpisy[0]);
   assert.match(ps.tresc, /obszar:\n {2}ksztalt: linia\n {2}metry: 1\n {2}zaWzmocnienie: 1\n/);
   assert.deepEqual(doPorownania(dokument("arkana/projekcje-formy/wiazka.md", rozbierz(ps.tresc))), doPorownania(slowo));
+  // Deszcz: liczby pól wracają z Foundry, a zero w polach nie trafia do pliku.
+  const deszcz = dokument("arkana/projekcje-formy/deszcz.md", { naglowek: { typ: "slowo", nazwa: "Deszcz", obszar: { ksztalt: "linia", metry: 1, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 } }, opis: "" });
+  const pd = przedmiotNaPlik(daneEksportu([deszcz]).wpisy[0]);
+  assert.match(pd.tresc, /obszar:\n {2}ksztalt: linia\n {2}metry: 1\n {2}szerokosc: 1\n {2}pola: 10\n {2}polaZaWzmocnienie: 10\n/);
+  assert.deepEqual(doPorownania(dokument("arkana/projekcje-formy/deszcz.md", rozbierz(pd.tresc))), doPorownania(deszcz));
+  assert.doesNotMatch(ps.tresc, /pola/);
   // Bez kształtu pole „obszar” nie trafia do pliku.
   const bez = dokument("arkana/projekcje-formy/x.md", { naglowek: { typ: "slowo", nazwa: "X" }, opis: "" });
   assert.doesNotMatch(przedmiotNaPlik(daneEksportu([bez]).wpisy[0]).tresc, /obszar/);

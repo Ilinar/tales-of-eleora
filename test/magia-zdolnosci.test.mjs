@@ -69,6 +69,12 @@ test("obszar zaklęcia: rozmiar rośnie za Wzmocnienie, linia ma szerokość, au
   assert.deepEqual(obszarZaklecia({ ksztalt: "linia", metry: 3, zaWzmocnienie: 3, szerokosc: 5 }, 1), { rodzaj: "zaklecieLinia", metry: 6, szerokosc: 5, przypnij: false });
   assert.deepEqual(obszarZaklecia({ ksztalt: "aura", metry: 2 }, 2), { rodzaj: "zaklecieAura", metry: 2, szerokosc: null, przypnij: true });
   assert.equal(obszarZaklecia({ ksztalt: "stozek", metry: 0, zaWzmocnienie: 2 }, -1).metry, 0);
+  // Deszcz: 10 pól 1 × 1 m i 10 więcej za Wzmocnienie; jedno pole to zwykły obszar bez liczby pól.
+  const deszcz = { ksztalt: "linia", metry: 1, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 };
+  assert.deepEqual(obszarZaklecia(deszcz), { rodzaj: "zaklecieLinia", metry: 1, szerokosc: 1, przypnij: false, pola: 10 });
+  assert.equal(obszarZaklecia(deszcz, 2).pola, 30);
+  assert.equal(obszarZaklecia({ ...deszcz, pola: 1, polaZaWzmocnienie: 0 }, 3).pola, undefined);
+  assert.equal(obszarZaklecia({ ...deszcz, pola: 0 }, -2).pola, undefined);
 });
 
 test("limit Rozładowań z efektów „limit: rozladowanie” zastępuje tabelę nazw; zawsze: false nie liczy się bez sytuacji", () => {
@@ -137,4 +143,8 @@ test("plik: inkantacja z zawężeniem, przedmioty z poziomu i obszar zaklęcia; 
   assert.throws(() => slowo({ ksztalt: "kolo", szerokosc: 2 }), /„szerokosc” działa tylko przy „ksztalt: linia”/);
   assert.throws(() => slowo({ ksztalt: "kwadrat" }), /ksztalt/);
   assert.throws(() => slowo({ ksztalt: "kolo", promien: 2 }), /nieznane pole „promien”/);
+  assert.deepEqual(slowo({ ksztalt: "linia", metry: 1, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 }).system.obszar,
+    { ksztalt: "linia", metry: 1, zaWzmocnienie: 0, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 });
+  assert.throws(() => slowo({ ksztalt: "linia", pola: 2.5 }), /pola musi być liczbą całkowitą/);
+  assert.throws(() => slowo({ ksztalt: "linia", polaZaWzmocnienie: -1 }), /polaZaWzmocnienie musi być liczbą całkowitą/);
 });

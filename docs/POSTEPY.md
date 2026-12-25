@@ -594,6 +594,9 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 - **Obszar zaklęcia.** 33 zaklęcia i 3 Inwokacje mają na karcie czatu przycisk „Połóż obszar”. Obszar rośnie
   z każdym Wzmocnieniem, a aura Inwokacji idzie razem z żetonem. W oknie przedmiotu zaklęcia można ustawić kształt
   i rozmiar obszaru.
+- **Deszcz.** Karta efektów formuły z Deszczem ma przycisk „Połóż pola”: kładziesz nim po kolei 10 pól metr na metr
+  (10 więcej za każde Wzmocnienie). Prawy przycisk przerywa, a następne kliknięcie kładzie brakujące pola. „Nałóż”
+  Intencji nakłada efekt na postać tyle razy, na ilu polach stoi jej żeton; kolejne kliknięcie dodaje jedno nałożenie.
 - **Sprawdźcie szczególnie:** flankę i zasięg na siatce kwadratowej, na heksach i bez siatki, przy dużych żetonach
   i na scenie z innym rozmiarem pola niż 1 m; zdolności, które liczą metry ruchu w turze (np. Wojna Podjazdowa);
   flanki Władcy Bestii, gdy żeton towarzysza nie jest połączony z kartą; skutek Zerwania u gracza i MG; spadek

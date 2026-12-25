@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { OBSZARY, CELE_OBSZAROW, EFEKTY_ATUTOW } from "../module/config.mjs";
 import {
   metryNaPoziom, rozmiarObszaru, strefyObszaru, czasObszaru, naPiksele, ksztaltObszaru, ksztaltyStref, strefaCelu, srodekKsztaltu,
-  flagaObszaru, poTurzeObszaru, odliczObszary, KONIEC_OBSZARU, turyPoPrzedluzeniu, daneRegionuZProsby, ksztaltZProsby
+  flagaObszaru, poTurzeObszaru, odliczObszary, KONIEC_OBSZARU, turyPoPrzedluzeniu, daneRegionuZProsby, ksztaltZProsby,
+  polaCelu, nalozeniaZPol, polaDoPolozenia
 } from "../module/rules/obszary.mjs";
 
 const premia = (cel, wartosc = 1, o = {}) => ({ rodzaj: "statystyka", cel, wartosc, zawsze: true, ...o });
@@ -238,4 +239,30 @@ test("prośba gracza do MG: Region złożony od nowa z białej listy, bez zachow
   assert.equal(daneRegionuZProsby({ ...dane, shapes: [{ type: "polygon" }] }, o), null, "bez kształtu systemu");
   assert.equal(ksztaltZProsby({ type: "line", x: "1", y: 2, length: 300, width: 100, rotation: 0, cos: 1 }).x, 1);
   assert.equal(ksztaltZProsby({ type: "emanation", base: { type: "point" } }), null);
+});
+
+test("Deszcz: pola z jednej karty na celu, nałożenia z „Nałóż” i ile pól położyć", () => {
+  const pola = [
+    { wiadomosc: "m1", aktorzy: ["A.a", "A.b"] }, { wiadomosc: "m1", aktorzy: ["A.a"] }, { wiadomosc: "m1", aktorzy: [] },
+    { wiadomosc: "m2", aktorzy: ["A.a"] }
+  ];
+  assert.equal(polaCelu(pola, "m1", "A.a"), 2, "tylko pola z tej karty");
+  assert.equal(polaCelu(pola, "m1", "A.b"), 1);
+  assert.equal(polaCelu(pola, "m1", "A.c"), 0);
+  assert.equal(polaCelu(pola, "", "A.a"), 0, "bez karty nic");
+  assert.equal(polaCelu(pola, "m1", ""), 0, "bez celu nic");
+  assert.equal(polaCelu([{ wiadomosc: "m1" }, null], "m1", "A.a"), 0, "pole bez żetonów");
+
+  assert.equal(nalozeniaZPol(3, 0), 3, "pierwsze kliknięcie: tyle, ile pól");
+  assert.equal(nalozeniaZPol(3, 1), 2, "efekt nałożony sam: dokłada brakujące");
+  assert.equal(nalozeniaZPol(3, 3), 1, "wszystkie są: poprawka gracza, jedno więcej");
+  assert.equal(nalozeniaZPol(3, 5), 1);
+  assert.equal(nalozeniaZPol(0, 0), 1, "cel zaznaczony poza polami: raz");
+  assert.equal(nalozeniaZPol(2.7, "x"), 2);
+
+  assert.equal(polaDoPolozenia(10, 0), 10);
+  assert.equal(polaDoPolozenia(10, 4), 6, "przerwane kładzenie: brakujące");
+  assert.equal(polaDoPolozenia(10, 10), 10, "wszystkie leżą: zestaw od nowa");
+  assert.equal(polaDoPolozenia(10, 12), 10);
+  assert.equal(polaDoPolozenia(0, 0), 1, "bez liczby pól jedno");
 });

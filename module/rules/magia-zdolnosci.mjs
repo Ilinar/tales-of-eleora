@@ -76,18 +76,22 @@ export const poziomPoObnizce = (poziom, obnizka = 0) => (n(poziom) > 0 ? Math.ma
 
 /**
  * Obszar zaklęcia na mapie z pola `obszar` (config.KSZTALTY_ZAKLEC): rozmiar rośnie o `zaWzmocnienie` za każde
- * Wzmocnienie (także darmowe). Null: zaklęcie bez obszaru.
- * @param {{ksztalt?: string, metry?: number, zaWzmocnienie?: number, szerokosc?: number}} obszar
+ * Wzmocnienie (także darmowe). Null: zaklęcie bez obszaru. `pola` (tylko gdy więcej niż 1): tyle osobnych obszarów
+ * kładzie gracz z jednej karty, `pola` z treści i `polaZaWzmocnienie` więcej za każde Wzmocnienie (Deszcz: 10 pól
+ * 1 × 1 m i 10 więcej za Wzmocnienie).
+ * @param {{ksztalt?: string, metry?: number, zaWzmocnienie?: number, szerokosc?: number, pola?: number, polaZaWzmocnienie?: number}} obszar
  * @param {number} [wzmocnienia]
- * @returns {{rodzaj: string, metry: number, szerokosc: number|null, przypnij: boolean}|null}
+ * @returns {{rodzaj: string, metry: number, szerokosc: number|null, przypnij: boolean, pola?: number}|null}
  */
 export function obszarZaklecia(obszar, wzmocnienia = 0) {
   const rodzaj = KSZTALTY_ZAKLEC[obszar?.ksztalt];
   if (!rodzaj) return null;
+  const pola = Math.floor(n(obszar.pola) + n(obszar.polaZaWzmocnienie) * Math.max(0, n(wzmocnienia)));
   return {
     rodzaj,
     metry: n(obszar.metry) + n(obszar.zaWzmocnienie) * Math.max(0, n(wzmocnienia)),
     szerokosc: obszar.ksztalt === "linia" ? n(obszar.szerokosc) || 1 : null,
-    przypnij: obszar.ksztalt === "aura"
+    przypnij: obszar.ksztalt === "aura",
+    ...(pola > 1 ? { pola } : {})
   };
 }

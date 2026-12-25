@@ -268,7 +268,7 @@ async function kartaOdchylenia(aktor, item, { spor, sukcesy, trudnosc, k8 }) {
  * Karta efektów formuły: lista słów (nowe od poprzedniej karty pogrubione) i ramka „Nałóż” przy każdym słowie, które
  * ma efekt; pole „Ile razy” ma Wzmocnienia słowa razem z darmowymi z atutów i zdolności (darmowe Wzmocnienia z innych
  * słów gracz dopisuje w tym polu). Ostatnie nowe słowo z obszarem (Projekcja Formy: pole `obszar`) daje przycisk
- * „Połóż obszar” z efektami nowych słów.
+ * „Połóż obszar” z efektami nowych słów; przy kilku polach (Deszcz) „Nałóż” nowych słów liczy pola na każdym celu.
  */
 export async function kartaEfektow(aktor, formula, { slowa, nowe }) {
   const wiersze = slowa.map((k, i) => {
@@ -282,15 +282,19 @@ export async function kartaEfektow(aktor, formula, { slowa, nowe }) {
   // efekty trafiają na cele bez klikania (walka/efekty-czasowe.mjs → nalozSamo). Nieudane słowo też działa.
   // Tylko słowa nowe od poprzedniej karty: starsze już nałożyła tamta karta, a ponowne nałożenie liczyłoby czas
   // efektu od nowa i zadało obrażenia drugi raz. Ich „Nałóż” zostaje do kliknięcia.
-  const nakladanie = slowa.map((k, i) => {
+  const nakladanieSlow = slowa.map((k, i) => {
     const item = aktor.items.get(k.przedmiot);
     const d = item ? daneNakladania(aktor, item, { razy: k.wzmocnienia }) : null;
     return d ? (i >= nowe ? { ...d, uzycie: true } : d) : null;
   }).filter(Boolean);
-  const tekst = `<p>${esc(F("EL.Arkana.kartaEfektow", { nazwa: aktor.name, formula: formula.name }))}</p><ul>${wiersze.join("")}</ul>`
-    + (nakladanie.length ? "" : `<p><em>${esc(L("EL.Arkana.bezEfektow"))}</em></p>`);
   const nowePrzedmioty = slowa.slice(nowe).map(k => ({ k, item: aktor.items.get(k.przedmiot) })).filter(x => x.item);
   const zObszarem = nowePrzedmioty.findLast(x => obszarNaKarte(aktor, x.item));
+  // Kilka pól z jednej karty (Deszcz: pole `obszar.pola`): efekt nowych słów trafia cel tyle razy, ile pól na nim stoi,
+  // więc ich „Nałóż” działa wiele razy i liczy pola z tej karty (walka/efekty-czasowe.mjs → ramkaNakladania).
+  const wielePol = (zObszarem ? obszarNaKarte(aktor, zObszarem.item, zObszarem.k.wzmocnienia)?.pola ?? 0 : 0) > 1;
+  const nakladanie = wielePol ? nakladanieSlow.map(d => d.uzycie ? { ...d, wielokrotny: true, zPol: true } : d) : nakladanieSlow;
+  const tekst = `<p>${esc(F("EL.Arkana.kartaEfektow", { nazwa: aktor.name, formula: formula.name }))}</p><ul>${wiersze.join("")}</ul>`
+    + (nakladanie.length ? "" : `<p><em>${esc(L("EL.Arkana.bezEfektow"))}</em></p>`);
   const obszar = zObszarem ? obszarNaKarte(aktor, zObszarem.item, zObszarem.k.wzmocnienia, nakladanie.filter(d => d.uzycie).map(({ uzycie, ...d }) => d)) : null;
   const wiadomosc = await naCzat(tekst, { aktor, nakladanie: nakladanie.length ? nakladanie : null, flagi: obszar ? { obszar } : {} });
   // Wyzwolenie formuły, trafienia Projekcją i Iluzje w pamięci walki (walka/zdarzenia-magii.mjs).

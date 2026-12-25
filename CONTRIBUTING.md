@@ -420,13 +420,17 @@ Pola (w nawiasach `{ }` albo wcięte pod `obszar:`):
   `stozek` (stożek o długości `metry`, kąt 90°) albo `linia` (linia o długości `metry`);
 - `metry`: promień albo długość bez Wzmocnień (domyślnie 0);
 - `zaWzmocnienie`: o ile metrów obszar rośnie za każde Wzmocnienie, także darmowe;
-- `szerokosc`: tylko przy `linia`, szerokość w metrach (domyślnie 1).
+- `szerokosc`: tylko przy `linia`, szerokość w metrach (domyślnie 1);
+- `pola`: ile osobnych obszarów gracz kładzie z jednej karty, jeden po drugim (pomiń przy jednym obszarze). Przy
+  formule Arkanów „Nałóż” nowych słów działa na każdą postać tyle razy, na ilu polach z tej karty stoi jej żeton;
+- `polaZaWzmocnienie`: ile pól więcej za każde Wzmocnienie.
 
 ```yaml
 obszar: { ksztalt: linia, metry: 3, zaWzmocnienie: 3, szerokosc: 5 }   # Fala: pas 5 m na 3 m, +3 m za Wzmocnienie
+obszar: { ksztalt: linia, metry: 1, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 }   # Deszcz: 10 pól 1 × 1 m, +10 za Wzmocnienie
 ```
 
-Wzory: `arkana/projekcje-formy/wiazka.md`, `arkana/projekcje-formy/fala.md`, `wiara/inwokacje/podstawowa-inwokacja.md`.
+Wzory: `arkana/projekcje-formy/wiazka.md`, `arkana/projekcje-formy/fala.md`, `arkana/projekcje-formy/deszcz.md`, `wiara/inwokacje/podstawowa-inwokacja.md`.
 Gdy strona nie podaje rozmiaru bez Wzmocnień (Sfera, Stożek), pomiń pole i opisz obszar w tekście.
 
 ### Skutki obszaru w czacie (`skutkiObszaru`)

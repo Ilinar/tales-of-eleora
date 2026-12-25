@@ -50,10 +50,12 @@ const efekty = () => new f.ArrayField(new f.SchemaField({
 /**
  * Obszar zaklęcia na mapie (przycisk „Połóż obszar” na karcie czatu; config.KSZTALTY_ZAKLEC): `ksztalt` („” = bez
  * obszaru), `metry` (promień albo długość bez Wzmocnień), `zaWzmocnienie` (metry więcej za każde Wzmocnienie),
- * `szerokosc` (tylko linia, 0 = 1 m).
+ * `szerokosc` (tylko linia, 0 = 1 m), `pola` (ile osobnych obszarów kładzie gracz z jednej karty, 0 albo 1 = jeden;
+ * Deszcz: 10 pól 1 × 1 m) i `polaZaWzmocnienie` (pola więcej za każde Wzmocnienie).
  */
 const obszarZaklecia = () => new f.SchemaField({
-  ksztalt: tekst(), metry: ulamek(0), zaWzmocnienie: ulamek(0), szerokosc: ulamek(0)
+  ksztalt: tekst(), metry: ulamek(0), zaWzmocnienie: ulamek(0), szerokosc: ulamek(0),
+  pola: liczba(0, { min: 0 }), polaZaWzmocnienie: liczba(0, { min: 0 })
 });
 
 /**

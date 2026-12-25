@@ -888,12 +888,13 @@ const WPISY_POZIOMOW = {
 };
 
 /** Pola obszaru zaklęcia (pole „obszar”, config.KSZTALTY_ZAKLEC). */
-const POLA_OBSZARU = ["ksztalt", "metry", "zaWzmocnienie", "szerokosc"];
+const POLA_OBSZARU = ["ksztalt", "metry", "zaWzmocnienie", "szerokosc", "pola", "polaZaWzmocnienie"];
 
 /**
  * Obszar zaklęcia na mapie: „obszar: { ksztalt: linia, metry: 1, zaWzmocnienie: 1 }”. `ksztalt`: kolo, aura, stozek,
  * linia; `metry`: promień albo długość bez Wzmocnień; `zaWzmocnienie`: metry więcej za każde Wzmocnienie;
- * `szerokosc`: tylko linia (bez niej 1 m).
+ * `szerokosc`: tylko linia (bez niej 1 m); `pola`: ile osobnych obszarów kładzie gracz z jednej karty (Deszcz: 10),
+ * `polaZaWzmocnienie`: pola więcej za każde Wzmocnienie. Liczby pól są w pliku tylko wtedy, gdy je podano.
  */
 function sprawdzObszar(klucz, wartosc) {
   if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error(`pole „${klucz}” zapisz w nawiasach { }, np. { ksztalt: linia, metry: 1, zaWzmocnienie: 1 }`);
@@ -907,7 +908,13 @@ function sprawdzObszar(klucz, wartosc) {
     return v;
   };
   if (wartosc.szerokosc !== undefined && ksztalt !== "linia") throw new Error(`${klucz}: „szerokosc” działa tylko przy „ksztalt: linia”`);
-  return { ksztalt, metry: metry("metry"), zaWzmocnienie: metry("zaWzmocnienie"), szerokosc: metry("szerokosc") };
+  const pola = k => {
+    if (wartosc[k] === undefined) return {};
+    const v = wartosc[k];
+    if (!Number.isInteger(v) || v < 0) throw new Error(`${klucz}.${k} musi być liczbą całkowitą od 0 (jest: ${JSON.stringify(v)})`);
+    return { [k]: v };
+  };
+  return { ksztalt, metry: metry("metry"), zaWzmocnienie: metry("zaWzmocnienie"), szerokosc: metry("szerokosc"), ...pola("pola"), ...pola("polaZaWzmocnienie") };
 }
 
 /**

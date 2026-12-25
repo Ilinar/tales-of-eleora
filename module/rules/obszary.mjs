@@ -209,6 +209,39 @@ export function odliczObszary(obszary = [], uuid = "") {
   return { zmiany, koniec };
 }
 
+/* ---------- Kilka pól z jednej karty (Deszcz) ---------- */
+
+/**
+ * Ile pól z jednej karty czatu trafiło postać (Deszcz: osobne obszary 1 × 1 m położone z tej samej karty). Tyle razy
+ * działa na nią efekt z tej karty.
+ * @param {{wiadomosc?: string, aktorzy?: string[]}[]} pola  obszary: id karty z flagi i uuid postaci żetonów w środku
+ * @param {string} wiadomosc  id karty czatu
+ * @param {string} cel  uuid postaci
+ */
+export const polaCelu = (pola = [], wiadomosc = "", cel = "") => (!wiadomosc || !cel ? 0
+  : pola.filter(p => p?.wiadomosc === wiadomosc && (p.aktorzy ?? []).includes(cel)).length);
+
+/**
+ * Ile razy nakłada efekt jedno kliknięcie „Nałóż” przy efekcie z pól (Deszcz): tyle, ile brakuje do liczby pól na
+ * celu (efekt mógł już trafić cel sam albo wcześniejszym kliknięciem), a co najmniej raz, bo cel mógł zaznaczyć gracz
+ * poza polami. Gdy nałożeń jest już tyle, ile pól, kliknięcie dokłada jedno (poprawka gracza; prawy klik na napisie
+ * cofa ostatnie).
+ * @param {number} ile  pola na celu (polaCelu)
+ * @param {number} juz  nałożenia tego efektu na ten cel z tej karty
+ */
+export const nalozeniaZPol = (ile = 0, juz = 0) => Math.max(1, Math.floor(n(ile)) - Math.floor(n(juz)));
+
+/**
+ * Ile pól kładzie przycisk „Połóż obszar”: brakujące do `pola`, a gdy wszystkie już leżą, cały zestaw od nowa.
+ * @param {number} pola  pola z karty (obszarZaklecia)
+ * @param {number} polozone  pola z tej karty, które leżą na mapie
+ */
+export function polaDoPolozenia(pola = 0, polozone = 0) {
+  const wszystkie = Math.max(1, Math.floor(n(pola)));
+  const reszta = wszystkie - Math.floor(n(polozone));
+  return reszta > 0 ? reszta : wszystkie;
+}
+
 /* ---------- Prośba gracza do MG: dane Regionu z białej listy ---------- */
 
 /** Rodzaje kształtów, które kładzie system (ksztaltObszaru), i dozwolone zakończenia stożka. */

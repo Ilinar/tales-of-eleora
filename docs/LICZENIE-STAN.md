@@ -510,7 +510,7 @@ Gdy postać zaczyna albo kończy turę w obszarze na mapie, wchodzi do niego alb
 - [x] Dzika magia – Gorączka (`content/dzika-magia/wstret/goraczka.md`): początek tury postaci w aurze: karta z „Zadaj” (2 obrażenia Ogłuszające). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
 - [x] Dzika magia – Mdłości (`content/dzika-magia/wstret/mdlosci.md`): pierwszy początek tury postaci pod wpływem zaklęcia: karta z „Nałóż” (3 punkty Zatrucia). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
 - [x] Dzika magia – Przygniatający Presja (`content/dzika-magia/smutek/przygniatajacy-presja.md`): początek tury postaci w obszarze: karta z „Nałóż” (1 punkt Zmęczenia). Zrobione: pole `skutkiObszaru` w treści i nowa notatka „W Foundry”.
-- [ ] Arkana – Deszcz (`content/arkana/projekcje-formy/deszcz.md`): liczyć pola Deszczu (projekcje 1×1 m), które trafiły każdy żeton, i nakładać efekt projekcji tyle razy. Przeniesione z partii 1.5: liczenie pól to praca obszarów na mapie; powtórne „Nałóż” (pole `wielokrotny`) już działa.
+- [x] Arkana – Deszcz (`content/arkana/projekcje-formy/deszcz.md`): liczyć pola Deszczu (projekcje 1×1 m), które trafiły każdy żeton, i nakładać efekt projekcji tyle razy. Zrobione: pole `obszar` z liczbą pól w treści, przycisk „Połóż pola” na karcie efektów formuły, „Nałóż” liczy pola na celu, nowa notatka „W Foundry”.
 
 #### 3.2 Skutki na początku tury z efektu na postaci, bez obszaru (D)
 
@@ -733,7 +733,7 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 2.5 Ekwipunek, karta, pierwsza tura | 39 | 39 |
 | 2.6 Limity rozwoju | 25 | 25 |
 | 2.7 Formuły i emocje | 20 | 20 |
-| 3.1 Obszary na mapie | 30 | 29 |
+| 3.1 Obszary na mapie | 30 | 30 |
 | 3.2 Początek tury z efektu na postaci | 12 | 12 |
 | 4.1 Atrybuty | 25 | 25 |
 | 4.2 Zdejmowanie stanu i leczenie | 21 | 21 |
@@ -741,5 +741,5 @@ kartę, tabele zasad). Przy przeglądzie odrzuciliśmy około 45 takich dopiskó
 | 4.4 Siła Unieruchomienia | 11 | 11 |
 | 4.5 Koncentracja | 3 | 3 |
 | 4.6 Inne efekty | 9 | 9 |
-| **Razem do zrobienia (A, B, D, E)** | **469** | **468** |
+| **Razem do zrobienia (A, B, D, E)** | **469** | **469** |
 | Zostaje opisem (C) | 324 | |

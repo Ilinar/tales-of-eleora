@@ -17,7 +17,7 @@ import { SYSTEM_ID, OBSZARY } from "../config.mjs";
 import { SIATKA_KWADRATOWA } from "../rules/polozenie.mjs";
 import {
   FLAGA_OBSZARU, rozmiarObszaru, strefyObszaru, czasObszaru, ksztaltObszaru, ksztaltyStref, flagaObszaru, odliczObszary,
-  srodekKsztaltu, strefaCelu, daneRegionuZProsby, turyPoPrzedluzeniu
+  srodekKsztaltu, strefaCelu, daneRegionuZProsby, turyPoPrzedluzeniu, polaCelu, polaDoPolozenia
 } from "../rules/obszary.mjs";
 import { puleAtrybutow } from "../rules/atuty.mjs";
 import { skutkiDoFlagi } from "../rules/obszary-skutki.mjs";
@@ -127,6 +127,30 @@ export function zetonyWStrefach(region, o = {}) {
 export function zaznaczZetonyObszaru(region) {
   if (!canvas?.ready || region?.parent !== canvas.scene) return [];
   const ids = canvas.tokens.placeables.filter(t => t.visible && wObszarze(t.document, region)).map(t => t.id);
+  canvas.tokens.setTargets(ids);
+  return ids;
+}
+
+/** Obszary położone z danej karty czatu (flaga `wiadomosc`), ze wszystkich scen. */
+export const obszaryKarty = wiadomosc => !wiadomosc ? []
+  : (game.scenes?.contents ?? []).flatMap(s => obszaryNaScenie({}, s)).filter(r => flagaRegionu(r)?.wiadomosc === wiadomosc);
+
+/**
+ * Na ilu polach z danej karty stoi żeton postaci (Deszcz: osobne pola 1 × 1 m z jednej karty efektów formuły).
+ * Położenie bierze z dokumentów scen (żetony i Regiony), nie z planszy klienta.
+ * @param {string} wiadomosc  id karty czatu, z której położono pola
+ * @param {string} cel  uuid postaci
+ */
+export function polaPostaciZKarty(wiadomosc, cel) {
+  const pola = obszaryKarty(wiadomosc).map(r => ({ wiadomosc, aktorzy: zetonyWObszarze(r).map(t => t.actor?.uuid).filter(Boolean) }));
+  return polaCelu(pola, wiadomosc, cel);
+}
+
+/** Zaznacz jako cele żetony ze wszystkich pól tej karty na bieżącej scenie (po kładzeniu kilku pól). */
+function zaznaczZetonyPol(wiadomosc) {
+  if (!canvas?.ready) return [];
+  const regiony = obszaryKarty(wiadomosc).filter(r => r.parent === canvas.scene);
+  const ids = canvas.tokens.placeables.filter(t => t.visible && regiony.some(r => wObszarze(t.document, r))).map(t => t.id);
   canvas.tokens.setTargets(ids);
   return ids;
 }
@@ -435,14 +459,16 @@ export async function polozZKarty(aktor) {
  * obszar wokół żetonu postaci na scenie (aura zaklęcia), bez kładzenia myszą.
  * @param {Actor} aktor
  * @param {{rodzaj: string, nazwa?: string, zrodlo?: string, nakladanie?: object|object[], metry?: number|null, poziom?: number,
- *   szerokosc?: number|null, przypnij?: boolean, skutki?: object|null}} o  `skutki`: pole `skutkiObszaru` źródła (karta
- *   w czacie dla postaci, która w obszarze stoi, wchodzi albo z niego wychodzi: walka/obszary-skutki.mjs)
+ *   szerokosc?: number|null, przypnij?: boolean, skutki?: object|null, pola?: number}} o  `skutki`: pole `skutkiObszaru` źródła (karta
+ *   w czacie dla postaci, która w obszarze stoi, wchodzi albo z niego wychodzi: walka/obszary-skutki.mjs); `pola`: ile
+ *   osobnych obszarów kładzie przycisk po kolei (Deszcz), gdy więcej niż 1
  */
 export function daneObszaruKarty(aktor, { rodzaj, nazwa = "", zrodlo = "", nakladanie = [], metry = null, poziom = 0, szerokosc = null, przypnij = false,
-  skutki = null } = {}) {
+  skutki = null, pola = 0 } = {}) {
   if (!OBSZARY[rodzaj]) return null;
   const s = skutkiDoFlagi(skutki);
   return { aktor: aktor.uuid, rodzaj, nazwa, zrodlo, metry, poziom, ...(szerokosc ? { szerokosc } : {}), ...(przypnij ? { przypnij: true } : {}),
+    ...(pola > 1 ? { pola } : {}),
     ...(s ? { skutki: s } : {}),
     nakladanie: [nakladanie].flat().filter(Boolean).map(({ cele, ...d }) => ({ ...d, cele: [] })) };
 }
@@ -486,11 +512,15 @@ export function podepnijObszar(message, html) {
   const b = document.createElement("button");
   b.type = "button";
   const polozono = !!message.getFlag(SYSTEM_ID, FLAGA_POLOZONO);
-  b.textContent = `${L("EL.Obszar.polozPrzycisk")}${polozono ? " ✓" : ""}`;
-  b.dataset.tooltip = polozono ? `${L("EL.Obszar.polozOpis")} ${L("EL.Obszar.polozonoOpis")}` : L("EL.Obszar.polozOpis");
+  const wielePol = o.pola > 1;
+  b.textContent = `${L(wielePol ? "EL.Obszar.polozPola" : "EL.Obszar.polozPrzycisk")}${polozono ? " ✓" : ""}`;
+  const opis = wielePol ? F("EL.Obszar.polaOpis", { ile: o.pola }) : L("EL.Obszar.polozOpis");
+  b.dataset.tooltip = polozono ? `${opis} ${L("EL.Obszar.polozonoOpis")}` : opis;
   b.addEventListener("click", async ev => {
     ev.preventDefault();
-    if (message.getFlag(SYSTEM_ID, FLAGA_POLOZONO)) {
+    // Kilka pól (Deszcz): bez pytania, dopóki brakuje pól z tej karty (kładzenie przerwane prawym przyciskiem).
+    const brakujePol = wielePol && obszaryKarty(message.id).length < o.pola;
+    if (message.getFlag(SYSTEM_ID, FLAGA_POLOZONO) && !brakujePol) {
       const dalej = await foundry.applications.api.DialogV2.confirm(oknoDialogu({
         window: { title: L("EL.Obszar.ponownieTytul") }, content: `<p>${e(L("EL.Obszar.ponownieTresc"))}</p>`, rejectClose: false
       }));
@@ -500,6 +530,7 @@ export function podepnijObszar(message, html) {
     try {
       // Aura zaklęcia: wokół żetonu postaci na tej scenie (bez żetonu: kładzenie myszą).
       const zeton = o.przypnij ? aktor?.getActiveTokens?.(false, true)?.[0] ?? null : null;
+      if (wielePol) return await polozPola(aktor ?? null, o, message);
       await polozObszar(aktor ?? null, { rodzaj: o.rodzaj, nazwa: o.nazwa, zrodlo: o.zrodlo, nakladanie: o.nakladanie ?? [], metry: o.metry ?? null,
         poziom: o.poziom ?? 0, szerokosc: o.szerokosc ?? null, przypnij: zeton, skutki: o.skutki ?? null, dodatki: { wiadomosc: message.id } });
     } catch (err) { console.error(err); ui.notifications.error(err.message); } finally { b.disabled = false; }
@@ -507,6 +538,28 @@ export function podepnijObszar(message, html) {
   przyciski.append(b);
   div.append(przyciski);
   (html.querySelector(".message-content") ?? html).append(div);
+}
+
+/**
+ * Kładzenie kilku pól z jednej karty (Deszcz): każde pole to osobny obszar, kładziony myszą po kolei. Okienko rozmiaru
+ * i czasu tylko przy pierwszym, następne biorą jego rozmiar i czas. Prawy przycisk kończy kładzenie; kolejne
+ * kliknięcie „Połóż pola” kładzie brakujące, a gdy leżą już wszystkie, cały zestaw od nowa. Na koniec celami są żetony
+ * ze wszystkich pól tej karty.
+ */
+async function polozPola(aktor, o, message) {
+  const lezace = obszaryKarty(message.id);
+  const ile = polaDoPolozenia(o.pola, lezace.length);
+  const dokladanie = ile < o.pola;
+  let wzor = dokladanie ? flagaRegionu(lezace[0]) : null;
+  for (let i = 0; i < ile; i++) {
+    ui.notifications.info(F("EL.Obszar.poleZ", { nr: (dokladanie ? lezace.length : 0) + i + 1, ile: o.pola }));
+    const region = await polozObszar(aktor, { rodzaj: o.rodzaj, nazwa: o.nazwa, zrodlo: o.zrodlo, nakladanie: o.nakladanie ?? [],
+      metry: wzor?.metry ?? o.metry ?? null, tury: wzor?.tury ?? null, poziom: o.poziom ?? 0, szerokosc: o.szerokosc ?? null,
+      skutki: o.skutki ?? null, pytaj: !wzor, dodatki: { wiadomosc: message.id } });
+    if (!region) break;
+    wzor ??= flagaRegionu(region);
+  }
+  zaznaczZetonyPol(message.id);
 }
 
 /* ---------- Czas ---------- */
