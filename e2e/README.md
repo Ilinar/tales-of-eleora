@@ -52,7 +52,8 @@ Zmienne:
 | `PRZEGLADARKA` | `msedge` (domyślnie), `chrome` albo `chromium` |
 | `NOWE=1` | tworzy postacie i scenę od nowa (zestawy 140–200 i te, które korzystają z `160-przygotuj.mjs`) |
 | `BEZMAPY=1` | przeglądarka bez mapy, szybciej; nie dla zestawów, które używają żetonów. Zestawy bez mapy (60, 90, 190) uruchamiaj z nią, bo przeglądarki padają przy rysowaniu mapy |
-| `GL` | opcje przeglądarki; bez mapy najszybciej działa `--disable-gpu --mute-audio` |
+| `KLATKI` | ile razy na sekundę rysowana jest mapa, od 10 (domyślnie) do 60. Podnieś np. do filmu albo gdy test zależy od płynnej animacji |
+| `GL` | opcje przeglądarki; bez mapy najszybciej działa `--disable-gpu --mute-audio`. Na Windowsie mapę rysuje karta graficzna. Komputer bez niej: `--use-angle=swiftshader --enable-unsafe-swiftshader --mute-audio`, ale wtedy testy zajmują cały procesor |
 
 Zasady:
 

@@ -6,14 +6,22 @@ import { fileURLToPath } from "node:url";
 export const ADRES = process.env.FOUNDRY_URL ?? "http://localhost:30001";
 /** Przeglądarka dla Playwrighta: msedge, chrome albo chromium. */
 const PRZEGLADARKA = process.env.PRZEGLADARKA ?? "msedge";
+/** Ile razy na sekundę przeglądarka rysuje mapę (Foundry pozwala na 10–60). Testom wystarcza mało. */
+const KLATKI = Number(process.env.KLATKI) || 10;
+/**
+ * Czym przeglądarka rysuje mapę. Na Windowsie kartą graficzną: rysowanie procesorem (swiftshader) zajmuje cały komputer.
+ * `GL` podaje własne opcje przeglądarki.
+ */
+const RYSOWANIE = process.platform === "win32" ? "--use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist" : "--use-angle=swiftshader --enable-unsafe-swiftshader";
+const OPCJE = (process.env.GL ?? `${RYSOWANIE} --mute-audio --disable-renderer-backgrounding --disable-background-timer-throttling`).split(" ");
 /** Zrzuty i logi (poza gitem). */
 export const OUT = fileURLToPath(new URL("./out/", import.meta.url));
 fs.mkdirSync(OUT, { recursive: true });
 
 export async function przegladarka() {
-  // Każdy użytkownik we własnej przeglądarce: wspólny proces GPU (swiftshader) padał przy 3 kontekstach.
+  // Każdy użytkownik we własnej przeglądarce: wspólny proces rysujący mapę padał przy 3 kontekstach.
   const lista = [];
-  const uruchom = () => chromium.launch({ channel: PRZEGLADARKA, args: (process.env.GL ?? "--use-angle=swiftshader --enable-unsafe-swiftshader --mute-audio --disable-renderer-backgrounding --disable-background-timer-throttling").split(" ") });
+  const uruchom = () => chromium.launch({ channel: PRZEGLADARKA, args: OPCJE });
   return {
     async newContext(o) { const br = await uruchom(); lista.push(br); return br.newContext(o); },
     async close() { for (const br of lista) await br.close().catch(() => {}); }
@@ -24,6 +32,10 @@ export async function przegladarka() {
 export async function zaloguj(browser, nazwa, haslo = "") {
   const ctx = await browser.newContext({ viewport: { width: 1700, height: 1000 } });
   await ctx.addInitScript(() => { try { localStorage.setItem("core.language", JSON.stringify("pl")); } catch {} });
+  // Ustawienia tylko tej przeglądarki: rzadsze rysowanie mapy i niska jakość (bez wygładzania krawędzi).
+  await ctx.addInitScript(klatki => { try {
+    localStorage.setItem("core.maxFPS", JSON.stringify(klatki)); localStorage.setItem("core.performanceMode", "0");
+  } catch {} }, KLATKI);
   if (process.env.BEZMAPY) await ctx.addInitScript(() => { try { localStorage.setItem("core.noCanvas", "true"); } catch {} });
   const page = await ctx.newPage();
   page.setDefaultTimeout(10000); page.setDefaultNavigationTimeout(60000);
