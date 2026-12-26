@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
-  pasujeZawezenie, efektyZaklecia, wierszeInkantacji, darmoweZWierszy, zachowujeKoncentracje, obnizkaPoziomu, poziomPoObnizce, obszarZaklecia
+  pasujeZawezenie, efektyZaklecia, wierszeInkantacji, darmoweZWierszy, zachowujeKoncentracje, obnizkaPoziomu, poziomPoObnizce, obszarZaklecia, obszarZKopii, kluczObszaru
 } from "../module/rules/magia-zdolnosci.mjs";
 import { limitRozladowania } from "../module/rules/emocje.mjs";
 import { przedmiotyPoziomow, naprawDanePrzedmiotow } from "../module/rules/rozwoj.mjs";
@@ -128,6 +128,55 @@ test("naprawa flagi: zdejmuje klucz przedmiotu, który zastąpiła zdolność o 
   assert.deepEqual(naprawDanePrzedmiotow(dane, przedmioty), ["Mag:1:Podstawowa Formuła", "Mag:3:Usunięta"]);
 });
 
+test("części jednego obszaru: Szlak rośnie o 5, Błyskawica się rozdwaja, granica 63; wybór i „dla” przechodzą dalej", () => {
+  const szlak = { ksztalt: "kwadrat", metry: 1, czesci: 5, czesciZaWzmocnienie: 5 };
+  assert.deepEqual([0, 1, 2].map(w => obszarZaklecia(szlak, w).czesci), [5, 10, 15]);
+  const blyskawica = { ksztalt: "linia", metry: 3, czesci: 3, czesciPodwaja: true };
+  assert.deepEqual([0, 1, 2, 3, 9].map(w => obszarZaklecia(blyskawica, w).czesci), [3, 7, 15, 31, 63]);
+  assert.equal(obszarZaklecia(szlak, 40).czesci, 63);
+  assert.equal(obszarZaklecia(blyskawica, 1).metry, 3);
+  assert.equal(obszarZaklecia({ ksztalt: "kolo", metry: 1, czesci: 1 }).czesci, undefined);
+  const o = obszarZaklecia({ ksztalt: "kolo", metry: 1, zaWzmocnienie: 2, wybor: true, dla: "inni" }, 1);
+  assert.deepEqual([o.metry, o.wybor, o.dla], [3, true, "inni"]);
+  assert.equal(obszarZaklecia({ ksztalt: "kolo", dla: "nieznane" }).dla, undefined);
+});
+
+test("stara kopia słowa na karcie postaci: obszar z kompendium po wpisie, potem po nazwie i grupie", () => {
+  const sfera = { ksztalt: "kolo", metry: 1 }, ciecie = { ksztalt: "ciecie", metry: 1 }, aura = { ksztalt: "aura", metry: 1, dla: "sojusznicy" };
+  const spis = new Map([["Compendium.x.arkana.Item.s", sfera], [kluczObszaru("Sfera", "projekcje-formy"), sfera],
+    [kluczObszaru("Cięcie", "projekcje-formy"), ciecie], [kluczObszaru("Inwokacja Obronna"), aura]]);
+  const item = (name, grupa, o = {}) => ({ name, type: "slowo", system: { grupa, obszar: { ksztalt: "" } }, ...o });
+  assert.equal(obszarZKopii(item("Moja Sfera", "", { _stats: { compendiumSource: "Compendium.x.arkana.Item.s" } }), spis), sfera, "zmieniona nazwa");
+  assert.equal(obszarZKopii(item(" sfera ", "projekcje-formy"), spis), sfera);
+  assert.equal(obszarZKopii(item("Cięcie", "projekcje-formy"), spis), ciecie);
+  assert.equal(obszarZKopii(item("Cięcie", "intencje-destrukcji"), spis).ksztalt, "", "drugie „Cięcie” to Intencja bez obszaru");
+  const wlasny = { ksztalt: "linia", metry: 9 };
+  assert.deepEqual(obszarZKopii(item("Sfera", "projekcje-formy", { system: { grupa: "projekcje-formy", obszar: wlasny } }), spis), wlasny, "własny kształt zostaje");
+  const inwokacja = { name: "Inwokacja Obronna", type: "modlitwa", system: { obszar: { ksztalt: "aura", metry: 4, dla: "" } } };
+  assert.deepEqual(obszarZKopii(inwokacja, spis), { ksztalt: "aura", metry: 4, dla: "sojusznicy" }, "z kompendium tylko „dla”");
+  assert.equal(obszarZKopii({ ...inwokacja, system: { obszar: { ksztalt: "" } } }, spis).ksztalt, "", "tylko Słowa Mocy biorą kształt");
+  assert.equal(obszarZKopii(null, spis), undefined);
+});
+
+test("treść: obszary Projekcji ze strony i z obrazków", () => {
+  const obszar = (plik, w = 0) => {
+    const { naglowek } = rozbierz(fs.readFileSync(new URL(`../content/arkana/${plik}.md`, import.meta.url), "utf8"));
+    return obszarZaklecia(naglowek.obszar, w);
+  };
+  const F = "projekcje-formy/", I = "projekcje-iluzji/";
+  const oczekiwane = { [`${F}sfera`]: ["zaklecieKolo", 1, 2], [`${F}kontrolowana-sfera`]: ["zaklecieKolo", 1, 3], [`${F}stozek`]: ["zaklecieStozek", 2, 4],
+    [`${F}ciecie`]: ["zaklecieCiecie", 1, 2], [`${F}dlon-bryzara`]: ["zaklecieKwadrat", 1, 2], [`${F}trojzab`]: ["zaklecieTrojzab", 3, 6],
+    [`${F}gwiazda`]: ["zaklecieGwiazda", 3, 6], [`${I}baldachim-cieni`]: ["zaklecieKwadrat", 3, 6], [`${I}sceneria`]: ["zaklecieKwadrat", 3, 6],
+    [`${I}budowla`]: ["zaklecieKwadrat", 5, 10], [`${I}tlum`]: ["zaklecieKolo", 3, 3], [`${I}niebezpieczenstwo`]: ["zaklecieKolo", 1, 1] };
+  for (const [plik, [rodzaj, bez, zJednym]] of Object.entries(oczekiwane)) {
+    assert.deepEqual([obszar(plik).rodzaj, obszar(plik).metry, obszar(plik, 1).metry], [rodzaj, bez, zJednym], plik);
+  }
+  assert.deepEqual([obszar(`${F}szlak`).czesci, obszar(`${F}szlak`, 1).czesci], [5, 10]);
+  assert.deepEqual([obszar(`${F}blyskawica`).czesci, obszar(`${F}blyskawica`, 2).czesci], [3, 15]);
+  assert.ok(obszar(`${F}kontrolowana-sfera`).wybor && obszar("projekcje-petajace/zywe-lancuchy").wybor);
+  assert.equal(obszar(`${F}sfera`).wybor, undefined);
+});
+
 test("plik: inkantacja z zawężeniem, przedmioty z poziomu i obszar zaklęcia; złe pola dają błąd po polsku", () => {
   const opis = "## Poziom 1 – Formuła\n\nA.\n\n## Poziom 2 – Wolne Słowa\n\nB.";
   const plik = naglowek => dokument("archetypy/mag/x.md", { naglowek: { typ: "typ", nazwa: "X", archetyp: "Mag", ...naglowek }, opis });
@@ -147,7 +196,17 @@ test("plik: inkantacja z zawężeniem, przedmioty z poziomu i obszar zaklęcia; 
   const slowo = o => dokument("arkana/projekcje-formy/x.md", { naglowek: { typ: "slowo", nazwa: "X", obszar: o }, opis: "" });
   assert.deepEqual(slowo({ ksztalt: "linia", metry: 3, zaWzmocnienie: 3, szerokosc: 5 }).system.obszar, { ksztalt: "linia", metry: 3, zaWzmocnienie: 3, szerokosc: 5 });
   assert.throws(() => slowo({ ksztalt: "kolo", szerokosc: 2 }), /„szerokosc” działa tylko przy „ksztalt: linia”/);
-  assert.throws(() => slowo({ ksztalt: "kwadrat" }), /ksztalt/);
+  assert.throws(() => slowo({ ksztalt: "trojkat" }), /ksztalt/);
+  assert.deepEqual(slowo({ ksztalt: "kwadrat", metry: 1, czesci: 5, czesciZaWzmocnienie: 5 }).system.obszar,
+    { ksztalt: "kwadrat", metry: 1, zaWzmocnienie: 0, szerokosc: 0, czesci: 5, czesciZaWzmocnienie: 5 });
+  assert.deepEqual(slowo({ ksztalt: "linia", metry: 3, czesci: 3, czesciPodwaja: true, wybor: true, dla: "sojusznicy" }).system.obszar,
+    { ksztalt: "linia", metry: 3, zaWzmocnienie: 0, szerokosc: 0, czesci: 3, czesciPodwaja: true, wybor: true, dla: "sojusznicy" });
+  assert.throws(() => slowo({ ksztalt: "kolo", czesci: 1.5 }), /czesci musi być liczbą całkowitą/);
+  assert.throws(() => slowo({ ksztalt: "aura", czesci: 3 }), /aura leży wokół rzucającego/);
+  assert.throws(() => slowo({ ksztalt: "linia", pola: 10, czesci: 3 }), /nie oba/);
+  assert.throws(() => slowo({ ksztalt: "linia", czesci: 3, czesciPodwaja: true, czesciZaWzmocnienie: 1 }), /nie podawaj „czesciZaWzmocnienie”/);
+  assert.throws(() => slowo({ ksztalt: "kolo", wybor: "tak" }), /wybor to „true” albo „false”/);
+  assert.throws(() => slowo({ ksztalt: "kolo", dla: "wrogowie" }), /dla: „wrogowie”/);
   assert.throws(() => slowo({ ksztalt: "kolo", promien: 2 }), /nieznane pole „promien”/);
   assert.deepEqual(slowo({ ksztalt: "linia", metry: 1, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 }).system.obszar,
     { ksztalt: "linia", metry: 1, zaWzmocnienie: 0, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 });

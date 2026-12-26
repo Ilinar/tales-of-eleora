@@ -1138,6 +1138,12 @@ test("magia: inkantacja z zawężeniem, przedmioty z poziomu i obszar zaklęcia 
   assert.match(pd.tresc, /obszar:\n {2}ksztalt: linia\n {2}metry: 1\n {2}szerokosc: 1\n {2}pola: 10\n {2}polaZaWzmocnienie: 10\n/);
   assert.deepEqual(doPorownania(dokument("arkana/projekcje-formy/deszcz.md", rozbierz(pd.tresc))), doPorownania(deszcz));
   assert.doesNotMatch(ps.tresc, /pola/);
+  // Części jednego obszaru, wybór i „dla”: wracają, gdy są ustawione.
+  const blyskawica = dokument("arkana/projekcje-formy/blyskawica.md", { naglowek: { typ: "slowo", nazwa: "Błyskawica", obszar: { ksztalt: "linia", metry: 3, czesci: 3, czesciPodwaja: true, wybor: true, dla: "inni" } }, opis: "" });
+  const pb = przedmiotNaPlik(daneEksportu([blyskawica]).wpisy[0]);
+  assert.match(pb.tresc, /obszar:\n {2}ksztalt: linia\n {2}metry: 3\n {2}czesci: 3\n {2}czesciPodwaja: true\n {2}wybor: true\n {2}dla: inni\n/);
+  assert.deepEqual(doPorownania(dokument("arkana/projekcje-formy/blyskawica.md", rozbierz(pb.tresc))), doPorownania(blyskawica));
+  assert.doesNotMatch(ps.tresc, /czesci|wybor|dla:/);
   // Bez kształtu pole „obszar” nie trafia do pliku.
   const bez = dokument("arkana/projekcje-formy/x.md", { naglowek: { typ: "slowo", nazwa: "X" }, opis: "" });
   assert.doesNotMatch(przedmiotNaPlik(daneEksportu([bez]).wpisy[0]).tresc, /obszar/);

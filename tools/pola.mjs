@@ -17,7 +17,7 @@ import {
   CELOWANIE_BEZ_LICZBY, CELOWANIE_W_ATAKU, KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO,
   LICZNIKI_ZDARZEN, zaKazdeTylkoZPamieci, maGdyPolozenia, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, FOLDER_FORMUL, RODZAJE_ZAKLEC, FOLDERY_WIARY,
   CELE_OBSZAROW, SILA_UNIERUCHOMIENIA, EMOCJE, EMOCJE_PODSTAWOWE, FOLDER_PIESNI, SYSTEM_ID, LECZENIA, ZDEJMOWANIE, TRWANIE_EFEKTU, WYBORY_ATRYBUTU, RODZAJE_Z_WYBOREM,
-  FORMY_MAGII, GRUPY_ZAWEZENIA, ZAWEZENIA_ZAKLEC, maZawezenieZaklec, efektStaly, KSZTALTY_ZAKLEC, GRUPY_DARMOWEGO_POZIOMU, OKNO_BEZ_LICZBY, CELE_ULGI_Z_NAZWA
+  FORMY_MAGII, GRUPY_ZAWEZENIA, ZAWEZENIA_ZAKLEC, maZawezenieZaklec, efektStaly, KSZTALTY_ZAKLEC, DLA_KOGO_OBSZAR, GRUPY_DARMOWEGO_POZIOMU, OKNO_BEZ_LICZBY, CELE_ULGI_Z_NAZWA
 } from "../module/config.mjs";
 import { parsujBudowe } from "../module/rules/arkana.mjs";
 import { parsujKoszt } from "../module/rules/zdolnosci.mjs";
@@ -888,14 +888,18 @@ const WPISY_POZIOMOW = {
 };
 
 /** Pola obszaru zaklęcia (pole „obszar”, config.KSZTALTY_ZAKLEC). */
-const POLA_OBSZARU = ["ksztalt", "metry", "zaWzmocnienie", "zaPrzesycenie", "szerokosc", "pola", "polaZaWzmocnienie"];
+const POLA_OBSZARU = ["ksztalt", "metry", "zaWzmocnienie", "zaPrzesycenie", "szerokosc", "pola", "polaZaWzmocnienie",
+  "czesci", "czesciZaWzmocnienie", "czesciPodwaja", "wybor", "dla"];
 
 /**
  * Obszar zaklęcia na mapie: „obszar: { ksztalt: linia, metry: 1, zaWzmocnienie: 1 }”. `ksztalt`: kolo, aura, stozek,
- * linia; `metry`: promień albo długość bez Wzmocnień; `zaWzmocnienie`: metry więcej za każde Wzmocnienie;
+ * linia, ciecie, kwadrat, trojzab, gwiazda; `metry`: promień, długość albo bok bez Wzmocnień; `zaWzmocnienie`: metry więcej za każde Wzmocnienie;
  * `zaPrzesycenie`: metry więcej za każde Przesycenie (tylko Emanacja; w pliku tylko wtedy, gdy je podano);
  * `szerokosc`: tylko linia (bez niej 1 m); `pola`: ile osobnych obszarów kładzie gracz z jednej karty (Deszcz: 10),
- * `polaZaWzmocnienie`: pola więcej za każde Wzmocnienie. Liczby pól są w pliku tylko wtedy, gdy je podano.
+ * `polaZaWzmocnienie`: pola więcej za każde Wzmocnienie; `czesci`: z ilu kształtów składa się jeden obszar (Szlak: 5),
+ * `czesciZaWzmocnienie`: części więcej za Wzmocnienie, `czesciPodwaja: true`: każde Wzmocnienie rozdwaja końcowe części
+ * (Błyskawica: 3, 7, 15); `wybor: true`: po położeniu mag wskazuje, na kogo zaklęcie działa; `dla`: sojusznicy,
+ * przeciwnicy albo inni (bez rzucającego). Pola od „pola” w dół są w pliku tylko wtedy, gdy je podano.
  */
 function sprawdzObszar(klucz, wartosc) {
   if (typeof wartosc !== "object" || Array.isArray(wartosc)) throw new Error(`pole „${klucz}” zapisz w nawiasach { }, np. { ksztalt: linia, metry: 1, zaWzmocnienie: 1 }`);
@@ -915,8 +919,20 @@ function sprawdzObszar(klucz, wartosc) {
     if (!Number.isInteger(v) || v < 0) throw new Error(`${klucz}.${k} musi być liczbą całkowitą od 0 (jest: ${JSON.stringify(v)})`);
     return { [k]: v };
   };
+  const tak = k => {
+    if (wartosc[k] === undefined) return {};
+    if (typeof wartosc[k] !== "boolean") throw new Error(`${klucz}.${k} to „true” albo „false” (jest: ${JSON.stringify(wartosc[k])})`);
+    return { [k]: wartosc[k] };
+  };
+  if (wartosc.dla !== undefined && !DLA_KOGO_OBSZAR.includes(wartosc.dla)) throw new Error(`${klucz}.dla: „${wartosc.dla}”. Dozwolone: ${DLA_KOGO_OBSZAR.join(", ")}`);
+  const wieleCzesci = wartosc.czesci !== undefined || wartosc.czesciZaWzmocnienie !== undefined || wartosc.czesciPodwaja;
+  if (wieleCzesci && ksztalt === "aura") throw new Error(`${klucz}: aura leży wokół rzucającego, więc nie ma części („czesci”)`);
+  if (wieleCzesci && (wartosc.pola ?? 0) > 1) throw new Error(`${klucz}: podaj „pola” (osobne obszary) albo „czesci” (jeden obszar z kilku kształtów), nie oba`);
+  if (wartosc.czesciPodwaja && wartosc.czesciZaWzmocnienie) throw new Error(`${klucz}: przy „czesciPodwaja” nie podawaj „czesciZaWzmocnienie”`);
   return { ksztalt, metry: metry("metry"), zaWzmocnienie: metry("zaWzmocnienie"), szerokosc: metry("szerokosc"),
-    ...(wartosc.zaPrzesycenie === undefined ? {} : { zaPrzesycenie: metry("zaPrzesycenie") }), ...pola("pola"), ...pola("polaZaWzmocnienie") };
+    ...(wartosc.zaPrzesycenie === undefined ? {} : { zaPrzesycenie: metry("zaPrzesycenie") }), ...pola("pola"), ...pola("polaZaWzmocnienie"),
+    ...pola("czesci"), ...pola("czesciZaWzmocnienie"), ...tak("czesciPodwaja"), ...tak("wybor"),
+    ...(wartosc.dla === undefined ? {} : { dla: wartosc.dla }) };
 }
 
 /**

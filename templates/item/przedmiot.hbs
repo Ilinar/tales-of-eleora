@@ -207,6 +207,11 @@
       {{#if (eq s.obszar.ksztalt "linia")}}<label data-tooltip="EL.Obszar.Zaklecie.szerokoscOpis">{{localize "EL.Obszar.Zaklecie.szerokosc"}} <input type="number" name="system.obszar.szerokosc" value="{{s.obszar.szerokosc}}" min="0" step="any"></label>{{/if}}
       <label data-tooltip="EL.Obszar.Zaklecie.polaOpis">{{localize "EL.Obszar.Zaklecie.pola"}} <input type="number" name="system.obszar.pola" value="{{s.obszar.pola}}" min="0" step="1"></label>
       <label data-tooltip="EL.Obszar.Zaklecie.polaZaWzmocnienieOpis">{{localize "EL.Obszar.Zaklecie.polaZaWzmocnienie"}} <input type="number" name="system.obszar.polaZaWzmocnienie" value="{{s.obszar.polaZaWzmocnienie}}" min="0" step="1"></label>
+      <label data-tooltip="EL.Obszar.Zaklecie.czesciOpis">{{localize "EL.Obszar.Zaklecie.czesci"}} <input type="number" name="system.obszar.czesci" value="{{s.obszar.czesci}}" min="0" step="1"></label>
+      <label data-tooltip="EL.Obszar.Zaklecie.czesciZaWzmocnienieOpis">{{localize "EL.Obszar.Zaklecie.czesciZaWzmocnienie"}} <input type="number" name="system.obszar.czesciZaWzmocnienie" value="{{s.obszar.czesciZaWzmocnienie}}" min="0" step="1"></label>
+      <label data-tooltip="EL.Obszar.Zaklecie.dlaOpis">{{localize "EL.Obszar.Zaklecie.dla"}} <select name="system.obszar.dla">{{selectOptions opcjeDlaKogoObszar selected=s.obszar.dla}}</select></label>
+      <label data-tooltip="EL.Obszar.Zaklecie.czesciPodwajaOpis"><input type="checkbox" name="system.obszar.czesciPodwaja" {{checked s.obszar.czesciPodwaja}}> {{localize "EL.Obszar.Zaklecie.czesciPodwaja"}}</label>
+      <label data-tooltip="EL.Obszar.Zaklecie.wyborOpis"><input type="checkbox" name="system.obszar.wybor" {{checked s.obszar.wybor}}> {{localize "EL.Obszar.Zaklecie.wybor"}}</label>
       {{/if}}
     </div>
     {{/if}}

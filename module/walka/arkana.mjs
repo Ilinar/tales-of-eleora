@@ -12,7 +12,7 @@
  * „Ile razy” ma Wzmocnienia tego słowa.
  */
 import { ostrzezenieWymaganiaCelu } from "./wymagania-celu.mjs";
-import { SYSTEM_ID, MAGIA, GRUPY_SLOW } from "../config.mjs";
+import { SYSTEM_ID, MAGIA, GRUPY_SLOW, SLOWO_WYLACZENIA } from "../config.mjs";
 import { przeprowadzTest } from "./testy.mjs";
 import { KLUCZ_OBRONY } from "./spor.mjs";
 import { wierszeZaklecia, zerwijZaklecie, koniecZaklecia, kosztInkantacji, kartaObrazenZaBrak, poziomDlaPostaci, obszarNaKarte } from "./magia.mjs";
@@ -20,13 +20,13 @@ import { darmoweZWierszy, zachowujeKoncentracje } from "../rules/magia-zdolnosci
 import { poInkantacji } from "../rules/magia.mjs";
 import {
   ocenSlowo, kartaWyzwolenia, trudnoscSlowa, trudnoscPodstawowa, obrazeniaZaPorazke, odchylenieSlowa, nastepneMiejsca, nazwaMiejsca,
-  moznaZakonczyc, parsujBudowe, uwagiFormuly, opisWolnychSlow
+  moznaZakonczyc, parsujBudowe, uwagiFormuly, opisWolnychSlow, obszarKarty, normalizuj
 } from "../rules/arkana.mjs";
 import { daneNakladania } from "./efekty-czasowe.mjs";
 import { naCzat } from "../czat/wiadomosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
 import { zapamietajPorazke } from "./heroizm-magii.mjs";
-import { zapiszInkantacje, uwagiSlowa, ostatnieSlowa, poKarcieEfektow } from "./zdarzenia-magii.mjs";
+import { zapiszInkantacje, uwagiSlowa, ostatnieSlowa, poKarcieEfektow, trafieniaKarty } from "./zdarzenia-magii.mjs";
 
 const L = k => game.i18n.localize(k);
 const F = (k, d) => game.i18n.format(k, d);
@@ -190,7 +190,10 @@ export async function inkantujSlowo(aktor, item, { szybki = false, koszt = "akcj
   if (!wynik) return null;
 
   const { sukcesy, trudnosc, zdany } = wynik.ocena;
-  const ostatnie = ostatnieSlowa(aktor, item, { rodzaj, formula });
+  // Formuła z obszarem trafia tych, którzy staną w położonym obszarze, więc wskazani klawiszem T jeszcze się nie liczą.
+  const wczesniejsze = !trwa || inne || ocena.wynik === "nowa" ? [] : kroki.map(k => aktor.items.get(k.przedmiot));
+  const zObszarem = !!formula && [...wczesniejsze, item].some(i => i && obszarNaKarte(aktor, i));
+  const ostatnie = ostatnieSlowa(aktor, item, { rodzaj, formula, obszar: zObszarem });
   const krok = { przedmiot: item.id, nazwa: item.name, rodzaj: ocena.rodzaj, miejsce: ocena.miejsce, wzmocnienia: info.wzmocnienia,
     sukcesy, trudnosc, udany: zdany, wiadomosc: wynik.message?.id ?? "" };
 
@@ -277,8 +280,9 @@ export function trescOdchylenia(nazwa, { sukcesy, trudnosc, k8 }) {
 /**
  * Karta efektów formuły: lista słów (nowe od poprzedniej karty pogrubione) i ramka „Nałóż” przy każdym słowie, które
  * ma efekt; pole „Ile razy” ma Wzmocnienia słowa razem z darmowymi z atutów i zdolności (darmowe Wzmocnienia z innych
- * słów gracz dopisuje w tym polu). Ostatnie nowe słowo z obszarem (Projekcja Formy: pole `obszar`) daje przycisk
- * „Połóż obszar” z efektami nowych słów; przy kilku polach (Deszcz) „Nałóż” nowych słów liczy pola na każdym celu.
+ * słów gracz dopisuje w tym polu). Słowo z obszarem (Projekcja Formy: pole `obszar`) daje przycisk „Połóż obszar”
+ * z efektami, które w ten obszar trafiają (rules/arkana.mjs → obszarKarty); kolejna Alokacja bierze kształt ostatniej
+ * Projekcji formuły. Przy kilku polach (Deszcz) „Nałóż” tych efektów liczy pola na każdym celu.
  */
 export async function kartaEfektow(aktor, formula, { slowa, nowe }) {
   const wiersze = slowa.map((k, i) => {
@@ -291,24 +295,36 @@ export async function kartaEfektow(aktor, formula, { slowa, nowe }) {
   // `uzycie`: karta efektów to użycie słów (wiadomość bez karty testu), więc przy ustawieniu „System nakłada sam”
   // efekty trafiają na cele bez klikania (walka/efekty-czasowe.mjs → nalozSamo). Nieudane słowo też działa.
   // Tylko słowa nowe od poprzedniej karty: starsze już nałożyła tamta karta, a ponowne nałożenie liczyłoby czas
-  // efektu od nowa i zadało obrażenia drugi raz. Ich „Nałóż” zostaje do kliknięcia.
-  const nakladanieSlow = slowa.map((k, i) => {
-    const item = aktor.items.get(k.przedmiot);
-    const d = item ? daneNakladania(aktor, item, { razy: k.wzmocnienia }) : null;
-    return d ? (i >= nowe ? { ...d, uzycie: true } : d) : null;
+  // efektu od nowa i zadało obrażenia drugi raz. Ich „Nałóż” zostaje do kliknięcia. Wyjątek: starsze słowa, które ta
+  // karta niesie w nowy obszar (kolejna Alokacja albo Projekcja): one działają na postacie w tym obszarze.
+  const przedmioty = slowa.map(k => aktor.items.get(k.przedmiot) ?? null);
+  const uklad = obszarKarty(slowa.map((k, i) => ({ rodzaj: k.rodzaj, grupa: przedmioty[i]?.system.grupa ?? "",
+    maObszar: !!przedmioty[i] && !!obszarNaKarte(aktor, przedmioty[i]) })), nowe);
+  const projekcja = uklad.zrodlo < 0 ? null : przedmioty[uklad.zrodlo];
+  const ksztalt = projekcja ? obszarNaKarte(aktor, projekcja, slowa[uklad.zrodlo].wzmocnienia) : null;
+  // Kilka pól z jednej karty (Deszcz: pole `obszar.pola`): efekt trafia cel tyle razy, ile pól na nim stoi, więc jego
+  // „Nałóż” działa wiele razy i liczy pola z tej karty (walka/efekty-czasowe.mjs → ramkaNakladania).
+  const zPol = (ksztalt?.pola ?? 0) > 1 ? { wielokrotny: true, zPol: true } : {};
+  const ramki = slowa.map((k, i) => {
+    const d = przedmioty[i] ? daneNakladania(aktor, przedmioty[i], { razy: k.wzmocnienia }) : null;
+    if (!d) return null;
+    const wObszarze = uklad.wObszarze.includes(i);
+    return { wObszarze, d: { ...d, ...(i >= nowe || wObszarze ? { uzycie: true } : {}), ...(wObszarze ? zPol : {}) } };
   }).filter(Boolean);
-  const nowePrzedmioty = slowa.slice(nowe).map(k => ({ k, item: aktor.items.get(k.przedmiot) })).filter(x => x.item);
-  const zObszarem = nowePrzedmioty.findLast(x => obszarNaKarte(aktor, x.item));
-  // Kilka pól z jednej karty (Deszcz: pole `obszar.pola`): efekt nowych słów trafia cel tyle razy, ile pól na nim stoi,
-  // więc ich „Nałóż” działa wiele razy i liczy pola z tej karty (walka/efekty-czasowe.mjs → ramkaNakladania).
-  const wielePol = (zObszarem ? obszarNaKarte(aktor, zObszarem.item, zObszarem.k.wzmocnienia)?.pola ?? 0 : 0) > 1;
-  const nakladanie = wielePol ? nakladanieSlow.map(d => d.uzycie ? { ...d, wielokrotny: true, zPol: true } : d) : nakladanieSlow;
+  const nakladanie = ramki.map(r => r.d);
   const tekst = `<p>${esc(F("EL.Arkana.kartaEfektow", { nazwa: aktor.name, formula: formula.name }))}</p><ul>${wiersze.join("")}</ul>`
     + (nakladanie.length ? "" : `<p><em>${esc(L("EL.Arkana.bezEfektow"))}</em></p>`);
-  const obszar = zObszarem ? obszarNaKarte(aktor, zObszarem.item, zObszarem.k.wzmocnienia, nakladanie.filter(d => d.uzycie).map(({ uzycie, ...d }) => d)) : null;
+  const obszar = projekcja ? obszarNaKarte(aktor, projekcja, slowa[uklad.zrodlo].wzmocnienia, ramki.filter(r => r.wObszarze).map(({ d: { uzycie, ...d } }) => d)) : null;
+  if (obszar) {
+    // Słowo Wyłączenie: mag wskazuje w oknie po położeniu, na kogo zaklęcie działa.
+    if (slowa.some(k => normalizuj(k.nazwa) === normalizuj(SLOWO_WYLACZENIA))) obszar.wybor = true;
+    // Kogo ta formuła trafiła wcześniej w tej turze i co dopisać po położeniu (walka/zdarzenia-magii.mjs).
+    const trafienia = trafieniaKarty(aktor, formula, slowa.slice(nowe), { pierwszaKarta: !nowe });
+    if (trafienia) obszar.trafienia = trafienia;
+  }
   const wiadomosc = await naCzat(tekst, { aktor, nakladanie: nakladanie.length ? nakladanie : null, flagi: obszar ? { obszar } : {} });
   // Wyzwolenie formuły, trafienia Projekcją i Iluzje w pamięci walki (walka/zdarzenia-magii.mjs).
-  await poKarcieEfektow(aktor, formula, slowa.slice(nowe));
+  await poKarcieEfektow(aktor, formula, slowa.slice(nowe), { obszar: !!obszar });
   return wiadomosc;
 }
 

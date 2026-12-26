@@ -253,6 +253,29 @@ export function kartaWyzwolenia({ wyzwala = "", miejsca = [] } = {}, kroki = [],
 }
 
 /**
+ * Obszar na karcie efektów: które słowo daje przycisk „Połóż obszar” i czyje efekty trafiają w obszar.
+ * - Obszar daje ostatnie nowe słowo, które go ma. Gdy doszła Alokacja bez nowej Projekcji (Bryzara, Wolna), kształt daje
+ *   ostatnia Projekcja formuły, o ile ma obszar.
+ * - W obszar trafiają nowe słowa oraz wszystkie Intencje i Słowa Żywiołów formuły: to nowe trafienie całym zaklęciem.
+ *   Efekt Alokacji (Na Dłoń) dotyczy rzucającego, więc nie czeka na obszar.
+ * @param {{rodzaj: string, grupa?: string, maObszar?: boolean}[]} slowa  słowa formuły po kolei
+ * @param {number} nowe  od którego indeksu słowa są nowe (kartaWyzwolenia)
+ * @returns {{zrodlo: number, wObszarze: number[]}}  `zrodlo`: indeks słowa z obszarem albo −1
+ */
+export function obszarKarty(slowa = [], nowe = 0) {
+  const doszlo = rodzaj => slowa.some((k, i) => i >= nowe && k.rodzaj === rodzaj);
+  let zrodlo = slowa.findLastIndex((k, i) => i >= nowe && k.maObszar);
+  if (zrodlo < 0 && doszlo("alokacja") && !doszlo("projekcja")) {
+    zrodlo = slowa.findLastIndex(k => k.rodzaj === "projekcja");
+    if (!slowa[zrodlo]?.maObszar) zrodlo = -1;
+  }
+  if (zrodlo < 0) return { zrodlo: -1, wObszarze: [] };
+  const wObszarze = slowa.map((k, i) => i).filter(i => slowa[i].rodzaj !== "alokacja"
+    && (i >= nowe || i === zrodlo || slowa[i].rodzaj === "intencja" || slowa[i].grupa === "slowa-zywiolow"));
+  return { zrodlo, wObszarze };
+}
+
+/**
  * Trudność Inkantacji słowa: Trudność słowa (0 = równa Poziomowi) + dodatek za każde Wzmocnienie
  * (rules/magia.mjs → trudnoscZaklecia, tryb z MAGIA.wzmocnienie).
  */

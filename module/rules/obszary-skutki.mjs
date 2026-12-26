@@ -18,7 +18,7 @@
  * `razWRundzie: true`: skutki wejścia i ruchu każda postać dostaje raz na rundę walki (Grzęzawisko Osłabienia: „po raz
  * pierwszy w rundzie wchodzi”); flaga Regionu pamięta „postać|walka:runda” w `dotknieciRunda`. Poza walką bez limitu.
  */
-import { ATRYBUTY, UMIEJETNOSCI, STANY, TYPY_OBRAZEN_NAKLADANYCH } from "../config.mjs";
+import { ATRYBUTY, UMIEJETNOSCI, STANY, TYPY_OBRAZEN_NAKLADANYCH, KSZTALTY_ZAKLEC } from "../config.mjs";
 import { TURY_KRWAWIENIA } from "./krwawienie.mjs";
 
 const n = v => Number(v) || 0;
@@ -237,8 +237,8 @@ export function zdejmowanie(z, efekty = [], maStan = false) {
 
 /* ---------- Zdolności właściciela obszaru ---------- */
 
-/** Rodzaje obszarów zaklęć (config.OBSZARY: zaklecieKolo, zaklecieAura, zaklecieStozek, zaklecieLinia). */
-export const OBSZARY_ZAKLEC = ["zaklecieKolo", "zaklecieAura", "zaklecieStozek", "zaklecieLinia"];
+/** Rodzaje obszarów zaklęć w config.OBSZARY (zaklecieKolo, zaklecieStozek, zaklecieCiecie…). */
+export const OBSZARY_ZAKLEC = Object.values(KSZTALTY_ZAKLEC);
 
 /**
  * Zdolności, które dokładają skutek obszarom swojego właściciela (skrypt postaci, config.SKRYPTY_ATUTOW):

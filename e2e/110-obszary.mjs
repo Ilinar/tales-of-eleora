@@ -172,7 +172,8 @@ await krok("stożek: kształt i cele", async () => {
   const id = await poloz({ rodzaj: "stozek", metry: 4 }, [5, 6]);
   const r = (await regiony(mg)).find(x => x.id === id);
   const typ = await mg.evaluate(id => canvas.scene.regions.get(id)?.shapes[0]?.type, id);
-  R.ok("położono stożek", typ === "cone", typ);
+  // Na kratce kwadratowej stożek to lista pól (rules/obszary.mjs → polaKsztaltu).
+  R.ok("położono stożek", typ === "grid", typ);
   R.ok("stożek obejmuje Wroga 1", r?.tokeny.includes(W1), r?.tokeny);
   await mg.evaluate(id => canvas.scene.regions.get(id)?.delete(), id);
 });

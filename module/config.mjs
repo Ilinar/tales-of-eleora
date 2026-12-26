@@ -486,7 +486,9 @@ export const PREPARATY_RZUCANE = ["pyl", "petarda", "raca"];
  * Część czasów to wybór (wpis w docs/DO-DECYZJI.md); liczby są tu, w jednym miejscu, a gracz zmienia rozmiar przy kładzeniu.
  * - `ksztalt`: `kolo` (pole i pola w promieniu `metry`, na kratce kwadrat 3 × 3 przy 1 m), `emanacja` (wokół żetonu
  *   postaci, jedzie razem z nim), `stozek` (od punktu, długość `metry`, kąt `kat`), `linia` (długość `metry`,
- *   szerokość `szerokosc`);
+ *   szerokość `szerokosc`), `ciecie` (punkt i `metry` po obu jego stronach), `kwadrat` (bok `metry` od punktu w rogu),
+ *   `trojzab` i `gwiazda` (3 albo 8 promieni o długości `metry`); na kratce kwadratowej stożek i te cztery to pola
+ *   z rules/obszary.mjs → polaKsztaltu;
  * - `metry`: promień albo długość w metrach; `metryNaPoziom`: promień według poziomu zdolności (od najwyższego progu);
  * - `strefy`: promienie stref w metrach od środka (Petarda: strefa 1 to samo pole wybuchu, promień 0); obszar ma promień
  *   największej strefy;
@@ -521,15 +523,28 @@ export const OBSZARY = {
   zaklecieKolo:   { ksztalt: "kolo", metry: 1, tury: 1, kolor: "#5b6fd6", etykieta: "EL.Obszar.Zaklecie.kolo", koniec: "EL.Obszar.Zaklecie.koniec" },
   zaklecieAura:   { ksztalt: "emanacja", metry: 1, tury: 1, kolor: "#5b6fd6", etykieta: "EL.Obszar.Zaklecie.aura", koniec: "EL.Obszar.Zaklecie.koniec" },
   zaklecieStozek: { ksztalt: "stozek", metry: 2, kat: 90, tury: 1, kolor: "#5b6fd6", etykieta: "EL.Obszar.Zaklecie.stozek", koniec: "EL.Obszar.Zaklecie.koniec" },
-  zaklecieLinia:  { ksztalt: "linia", metry: 1, szerokosc: 1, tury: 1, kolor: "#5b6fd6", etykieta: "EL.Obszar.Zaklecie.linia", koniec: "EL.Obszar.Zaklecie.koniec" }
+  zaklecieLinia:  { ksztalt: "linia", metry: 1, szerokosc: 1, tury: 1, kolor: "#5b6fd6", etykieta: "EL.Obszar.Zaklecie.linia", koniec: "EL.Obszar.Zaklecie.koniec" },
+  zaklecieCiecie:  { ksztalt: "ciecie", metry: 1, tury: 1, kolor: "#5b6fd6", etykieta: "EL.Obszar.Zaklecie.ciecie", koniec: "EL.Obszar.Zaklecie.koniec" },
+  zaklecieKwadrat: { ksztalt: "kwadrat", metry: 3, tury: 1, kolor: "#5b6fd6", etykieta: "EL.Obszar.Zaklecie.kwadrat", koniec: "EL.Obszar.Zaklecie.koniec" },
+  zaklecieTrojzab: { ksztalt: "trojzab", metry: 3, tury: 1, kolor: "#5b6fd6", etykieta: "EL.Obszar.Zaklecie.trojzab", koniec: "EL.Obszar.Zaklecie.koniec" },
+  zaklecieGwiazda: { ksztalt: "gwiazda", metry: 3, tury: 1, kolor: "#5b6fd6", etykieta: "EL.Obszar.Zaklecie.gwiazda", koniec: "EL.Obszar.Zaklecie.koniec" }
 };
 
 /**
  * Kształt obszaru zaklęcia (pole `obszar.ksztalt`) → rodzaj w OBSZARY. `kolo`: koło o promieniu `metry` (Sfera),
  * `aura`: wokół żetonu rzucającego, `stozek`: stożek o długości `metry` (kąt 90°), `linia`: linia o długości `metry`
- * i szerokości `szerokosc` (Wiązka, Fala).
+ * i szerokości `szerokosc` (Wiązka, Fala), `ciecie`: punkt i `metry` po obu jego stronach, `kwadrat`: bok `metry`,
+ * `trojzab` i `gwiazda`: promienie o długości `metry`.
  */
-export const KSZTALTY_ZAKLEC = { kolo: "zaklecieKolo", aura: "zaklecieAura", stozek: "zaklecieStozek", linia: "zaklecieLinia" };
+export const KSZTALTY_ZAKLEC = { kolo: "zaklecieKolo", aura: "zaklecieAura", stozek: "zaklecieStozek", linia: "zaklecieLinia",
+  ciecie: "zaklecieCiecie", kwadrat: "zaklecieKwadrat", trojzab: "zaklecieTrojzab", gwiazda: "zaklecieGwiazda" };
+
+/**
+ * Kogo dotyczy obszar zaklęcia (pole `obszar.dla`): puste: wszystkich, którzy w nim stoją; `sojusznicy`: rzucającego
+ * i postaci z tym samym nastawieniem żetonu; `przeciwnicy`: postaci z innym nastawieniem; `inni`: wszystkich oprócz
+ * rzucającego.
+ */
+export const DLA_KOGO_OBSZAR = ["sojusznicy", "przeciwnicy", "inni"];
 
 /**
  * Cele efektu `statystyka`, które zmieniają obszary (OBSZARY: premiaRozmiaru, premiaStref, premiaCzasu). Działają tylko
@@ -1947,6 +1962,8 @@ export const UGRYZIENIE_ZMII = ["Ugryzienie", "Żmija: ukąszenie"];
 export const INTENCJE_POWALENIA = ["Odrzucenie", "Przyciągnięcie", "Przeniesienie"];
 export const FORMULA_ILUZJI = "Pusta Formuła";
 export const SLOWO_PODTRZYMANIA = "Podtrzymanie";
+/** Słowo Formuły, po którym mag wybiera, na kogo z obszaru zaklęcie działa (walka/arkana.mjs → kartaEfektow). */
+export const SLOWO_WYLACZENIA = "Wyłączenie";
 export const SLOWO_LANCUCHA = "Łańcuch";
 
 /**

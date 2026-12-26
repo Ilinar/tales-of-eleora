@@ -33,10 +33,12 @@ import { normalizuj } from "../rules/arkana.mjs";
 import { EMOCJE, MAGIA, LECZENIA, ZDEJMOWANIE, SKRYPTY_ATUTOW } from "../config.mjs";
 import { inicjatywaPoObnizeniu } from "../rules/inicjatywa.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
-import { nalozeniaZPol } from "../rules/obszary.mjs";
-import { polaPostaciZKarty } from "./obszary.mjs";
+import { nalozeniaZPol, efektObszaru } from "../rules/obszary.mjs";
+import { polaPostaciZKarty, obszaryKarty, postacieWObszarze, polozonoObszar, flagaRegionu } from "./obszary.mjs";
+import { OBSZARY_ZAKLEC } from "../rules/obszary-skutki.mjs";
 import { czekaNaOdskok } from "../rules/odskok.mjs";
 import { atakZWiadomosci, obszarZWiadomosci } from "./atak-obszarowy.mjs";
+import { zapiszTrafieniaObszaru } from "./zdarzenia-magii.mjs";
 import { zetonWWalce, siatkaSceny, prostokat } from "./polozenie.mjs";
 import { sasiaduja } from "../rules/polozenie.mjs";
 import {
@@ -527,8 +529,9 @@ function naloz(dane, nadawca) {
     // Efekt wielokrotny (Wybuch, Igły, odbicia Błyskawicy): każde kliknięcie to kolejne nałożenie z własnym zapisem.
     const p = d.wielokrotny ? { ...p0, klucz: kluczPowtorzenia(nalozono, kluczNalozenia(dane.cel, nr)) } : p0;
     if (p.pusty || (!d.wielokrotny && zrobioneNa(nalozono, p, dane.cel, nr))) return;
-    // Samoczynnie efekt wielokrotny nakłada się tylko pierwszy raz; kolejne nałożenia to kliknięcia.
-    if (d.wielokrotny && dane.samo && ilePowtorzen(nalozono, kluczNalozenia(dane.cel, nr))) return;
+    // Samoczynnie efekt wielokrotny nakłada się tylko pierwszy raz; kolejne nałożenia to kliknięcia. Z pól Deszczu tyle
+    // razy, na ilu polach z tej karty stoi cel (liczy MG).
+    if (d.wielokrotny && dane.samo && ilePowtorzen(nalozono, kluczNalozenia(dane.cel, nr)) >= (d.zPol ? polaPostaciZKarty(message.id, dane.cel) : 1)) return;
     // Bez MG w grze gracz nakłada u siebie i nie zmieni cudzego celu: przycisk zostaje.
     if (!uprawniony(nadawca, d.aktor, dane.cel) || !wykonawcaMoze(dane.cel)) return;
     if (await nalozNaAktora(message, { ...dane, nr }, p, !d.wielokrotny && juzNalozono(nalozono, dane.cel, nr), nadawca)) {
@@ -990,9 +993,13 @@ function pierwszaProba(klucz) {
   return true;
 }
 
+/** Czy efekt zaklęcia czeka na położenie obszaru: na kogo działa, wiadomo dopiero z miejsca obszaru na mapie. */
+const czekaNaObszar = (d, obszar) => OBSZARY_ZAKLEC.includes(obszar?.rodzaj) && efektObszaru(d, obszar);
+
 /**
  * Warunki na karcie spełnione: nałóż efekty i stany z broni na zaznaczone cele. Wykonuje tylko aktywny MG. Atak obszarowy
- * czeka na kliknięcie, bo postać może najpierw odskoczyć (rules/odskok.mjs → czekaNaOdskok).
+ * czeka na kliknięcie, bo postać może najpierw odskoczyć (rules/odskok.mjs → czekaNaOdskok), a efekt zaklęcia z obszarem
+ * na położenie obszaru (nalozPoObszarze).
  */
 async function nalozSamo(message) {
   if (!game.user.isActiveGM || game.settings.get(SYSTEM_ID, "nakladanieEfektow") !== "samo") return;
@@ -1001,6 +1008,7 @@ async function nalozSamo(message) {
   for (const [nr, d] of daneZWiadomosci(message).entries()) {
     // Sam opis wysłany na czat to jeszcze nie użycie (karty Arkanów i Wiary mają znacznik `uzycie`).
     if (!karta && !d.uzycie) continue;
+    if (czekaNaObszar(d, obszar)) continue;
     for (const c of stanKarty(message, d).cele) {
       if (czekaNaOdskok(obszarowy, c.aktor, { ramka: d, obszar })) continue;
       // Ile razy wie tylko człowiek: efekt czeka na kliknięcie z wpisaną liczbą. Liczba zapisana przy rzucie
@@ -1025,7 +1033,48 @@ async function nalozSamo(message) {
   }
 }
 
+/**
+ * Obszar zaklęcia położony na mapie (hook createRegion, u aktywnego MG, raz na Region, także spóźniony). Przy ustawieniu
+ * „System nakłada sam” efekty karty trafiają na postacie w środku. Zaklęcie z obrażeniami to atak obszarowy: jego karta
+ * czeka na kliknięcie „Nałóż”, żeby postacie zdążyły odskoczyć. Później przesunięty obszar niczego nie nakłada.
+ *
+ * Region mógł utworzyć gracz, więc MG niczego z niego nie bierze poza miejscem i zawężeniem postaci: efekty są z karty
+ * czatu, postacie liczy sam (bez ukrytych żetonów), a twórca Regionu musi mieć postać z karty.
+ * @param {RegionDocument} region
+ * @param {string} tworca  id użytkownika, który utworzył Region
+ */
+async function nalozPoObszarze(region, tworca) {
+  if (!game.user.isActiveGM) return;
+  const f = flagaRegionu(region);
+  const message = game.messages.get(f?.wiadomosc ?? "");
+  const obszar = message ? obszarZWiadomosci(message) : null;
+  if (!OBSZARY_ZAKLEC.includes(obszar?.rodzaj) || f.rodzaj !== obszar.rodzaj || f.aktor !== obszar.aktor) return;
+  if (!uprawniony(tworca, obszar.aktor) || !autorWiarygodny(message, obszar.aktor)) return;
+  const cele = postacieWObszarze(region, { widoczne: true });
+  await zapiszTrafieniaObszaru(message, obszar, cele);
+  if (game.settings.get(SYSTEM_ID, "nakladanieEfektow") !== "samo" || atakZWiadomosci(message)) return;
+  // Drugi zestaw pól tej samej karty (wszystkie leżały, a gracz kładzie od nowa): liczbę nałożeń zna tylko człowiek.
+  if (obszar.pola > 1 && obszaryKarty(message.id).length > obszar.pola) return;
+  const karta = message.getFlag(SYSTEM_ID, "karta") ? kartaZWiadomosci(message) : null;
+  const trafieni = new Set(obszar.trafienia?.wczesniej ?? []);
+  for (const [nr, d] of daneZWiadomosci(message).entries()) {
+    if ((!karta && !d.uzycie) || !efektObszaru(d, obszar) || !stanKarty(message, d).zdany) continue;
+    for (const c of cele) {
+      // Formuła, która działa na postać raz na turę (Bryzara, Mokoszy): kto dostał już jej efekt, zostaje bez drugiego.
+      if (trafieni.has(c.aktor)) continue;
+      const p = przeliczDlaCelu(message, d, nr, c.aktor);
+      if (!nakladaSamo(d, p, { karta: !!karta }) || cofnietoSamo(message, kluczNalozenia(c.aktor, nr))) continue;
+      if (pierwszaProba(`${message.id}|${region.id}|${kluczNalozenia(c.aktor, nr)}`)) {
+        await wKolejceZastosowan(() => naloz({ wiadomosc: message.id, cel: c.aktor, nr, samo: true }, game.user.id));
+      }
+    }
+  }
+}
+
 export function zarejestrujHookiEfektow() {
+  Hooks.on("createRegion", (region, opcje, tworca) => {
+    nalozPoObszarze(region, tworca).catch(err => console.error(`${SYSTEM_ID} | nakładanie po położeniu obszaru`, err));
+  });
   const samo = message => nalozSamo(message).catch(err => console.error(`${SYSTEM_ID} | samoczynne nakładanie`, err));
   Hooks.on("createChatMessage", samo);
   Hooks.on("updateChatMessage", (message, zmiany) => {
@@ -1112,11 +1161,29 @@ export function podepnijNakladanie(message, html) {
 }
 
 /**
+ * Postacie w obszarze położonym z tej karty, na które działa ten efekt (gracz nie widzi żetonów ukrytych przez MG).
+ * Aura, która jest atakiem, omija rzucającego. Karta ataku ma cele trafienia, więc obszar ich nie zmienia (Prószenie).
+ * @returns {{aktor: string, nazwa: string}[]|null}  null: efekt bez obszaru albo obszaru jeszcze nie położono
+ */
+function celeZObszaru(message, d) {
+  const obszar = obszarZWiadomosci(message);
+  if (!efektObszaru(d, obszar) || message.getFlag(SYSTEM_ID, "karta")?.atak) return null;
+  const regiony = obszaryKarty(message.id);
+  if (!regiony.length && !polozonoObszar(message)) return null;
+  const pomin = atakZWiadomosci(message)?.pomin;
+  return postacieWObszarze(regiony, { widoczne: !game.user.isGM }).filter(c => c.aktor !== pomin);
+}
+
+/**
  * Ramka jednego efektu: opis i przyciski. Efekt rosnący z wynikiem ma opis już przeliczony; przy ataku każdy cel ma
  * swój (inne przebicia). Gdy wynik nie mówi, ile razy, jest pole „Ile razy”, a opis zmienia się razem z nim.
  */
 function ramkaNakladania(message, html, d, nr) {
-  const { zdany, cele: dozwolone } = stanKarty(message, d);
+  const stan = stanKarty(message, d), zdany = stan.zdany;
+  // Obszar z tej karty już położono: „Nałóż” dotyczy tych, którzy w nim stoją, a nie zaznaczonych przed rzutem. Gdy
+  // obszar zniknął z mapy, zostaje „Nałóż na zaznaczone”.
+  const wObszarze = zdany ? celeZObszaru(message, d) : null;
+  const dozwolone = wObszarze ?? stan.cele;
   // Efekt broni: dopiero gdy któryś cel spełnia warunek (trafienie, próg obrażeń) albo gdy celu nie zaznaczono.
   if (!dozwolone.length && (!zdany || (d.bron && d.cele.length))) return;
   const wlasciciel = uuid => !!fromUuidSync(uuid, { strict: false })?.isOwner;
@@ -1141,7 +1208,7 @@ function ramkaNakladania(message, html, d, nr) {
   // Cele z niepustym efektem (0 przebić albo 0 Zaliczeń może nie zostawić nic).
   const cele = dozwolone.filter(c => !dlaCelu(c.aktor).pusty);
   // Przyciski bez celu z karty: widzą je tylko ci, którzy używają przedmiotu, ale opis widzą wszyscy.
-  const bezCelu = zdany && !d.cele.length;
+  const bezCelu = zdany && (!!wObszarze || !d.cele.length);
   // `tylkoCele`: efekt z karty skutków obszaru (walka/obszary-skutki.mjs) działa tylko na postać z karty.
   const naSiebieMozna = zdany && !d.bron && !d.tylkoCele && !dozwolone.some(c => c.aktor === d.aktor);
   // Efekt wielokrotny (odbicia Błyskawicy, kolejne drzazgi): „Nałóż na zaznaczone” także przy celach z rzutu.

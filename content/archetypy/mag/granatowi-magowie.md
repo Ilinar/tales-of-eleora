@@ -71,7 +71,7 @@ Formułę kończy słowo Zamknięcia bądź Zerwanie zaklęcia.
 
 > **Projekcja > Intencja > Alokacja (+) > Zamknięcie**
 
-*W Foundry: postać dostaje Formułę Bryzara z kompendium „Arkana”, gdy osiągnie ten poziom. W walce system zapamiętuje postacie wskazane klawiszem T przy każdej Alokacji. Gdy kolejna Alokacja tej formuły w tej samej turze trafia którąś z nich, okno Inkantacji ostrzega: zaklęcie działa na nią tylko raz, więc nie nakładaj efektu drugi raz. Obszaru bez postaci system nie porównuje.*
+*W Foundry: postać dostaje Formułę Bryzara z kompendium „Arkana”, gdy osiągnie ten poziom. W walce system zapamiętuje, na kogo padła każda Alokacja: postacie w położonym obszarze, a przy Projekcji bez obszaru wskazane klawiszem T. Gdy kolejna Alokacja tej formuły w tej samej turze trafia którąś z nich, zaklęcie działa na nią tylko raz, więc nie nakładaj efektu drugi raz. Okno Inkantacji ostrzega o tym, gdy ta postać jest wskazana. Obszaru bez postaci system nie porównuje.*
 
 ## Poziom 4 – Pchnięcie
 

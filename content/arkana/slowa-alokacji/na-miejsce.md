@@ -13,6 +13,6 @@ Każdy Brakujący sukces w teście Magii powoduje zniesienie zaklęcia o 1 metr.
 
 **Wzmocnienie:** Każde Wzmocnienie pozwala Wzmocnić (raz) pierwsze wypowiedziane w tej formule słowo Projekcji.
 
-*W Foundry: przy porażce karta podaje, o ile metrów i w którą stronę zaklęcie zboczyło. Premie i kary Ataku Dystansowego rozlicza gracz z MG. Reakcja Ucieczki to Odskok: gdy zaklęcie zadaje obrażenia, postacie w położonym obszarze mają na karcie efektów przycisk „Odskok”. Przy innych zaklęciach użyj Odskoku z listy reakcji. Darmowe Wzmocnienie pierwszej Projekcji dopisz w polu „Ile razy” przy tej Projekcji na karcie efektów.*
+*W Foundry: przy porażce karta podaje, o ile metrów i w którą stronę zaklęcie zboczyło. Premie i kary Ataku Dystansowego rozlicza gracz z MG. Reakcja Ucieczki to Odskok: gdy zaklęcie zadaje obrażenia, postacie w położonym obszarze mają na karcie efektów przycisk „Odskok”. Przy innych zaklęciach użyj Odskoku z listy reakcji. Darmowe Wzmocnienie pierwszej Projekcji dopisz w polu „Ile razy” przy tej Projekcji na karcie efektów. Gdy Projekcja ma obszar, wpisz większy rozmiar w okienku przed położeniem.*
 
 Źródło: Postać, część „Magia Arkanów”.

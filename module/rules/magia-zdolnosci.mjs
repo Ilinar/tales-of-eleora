@@ -4,7 +4,7 @@
  * zaklęcia, nazwa) i obszar zaklęcia na mapie. Czyste funkcje: okna i karty składa walka/magia.mjs i formy magii.
  * Plik nie korzysta z globali Foundry, więc testują go testy w Node.
  */
-import { ZAWEZENIA_ZAKLEC, KSZTALTY_ZAKLEC } from "../config.mjs";
+import { ZAWEZENIA_ZAKLEC, KSZTALTY_ZAKLEC, DLA_KOGO_OBSZAR } from "../config.mjs";
 
 const n = v => Number(v) || 0;
 const norm = t => String(t ?? "").trim().toLocaleLowerCase("pl");
@@ -74,25 +74,56 @@ export const obnizkaPoziomu = (efekty = []) => efekty
 /** Poziom zaklęcia po obniżce, najniżej 1 (zaklęcie bez poziomu zostaje bez niego). */
 export const poziomPoObnizce = (poziom, obnizka = 0) => (n(poziom) > 0 ? Math.max(1, n(poziom) - n(obnizka)) : n(poziom));
 
+/** Klucz zaklęcia w spisie obszarów z kompendiów: nazwa i grupa słowa, bo są dwa słowa „Cięcie”. */
+export const kluczObszaru = (nazwa, grupa = "") => `${String(nazwa ?? "").trim().toLocaleLowerCase("pl")}|${grupa ?? ""}`;
+
+/**
+ * Pole `obszar` zaklęcia z karty postaci. Postać ma kopię zaklęcia, więc kopia sprzed dodania obszaru go nie ma:
+ * Słowo Mocy bez kształtu bierze cały obszar z kompendium (po wpisie, z którego powstało, a gdy go nie ma, po nazwie
+ * i grupie). Zaklęcie z kształtem, ale bez pola `dla`, bierze z kompendium samo to pole.
+ * @param {{name: string, type: string, system: object, _stats?: {compendiumSource?: string|null}}|null} item
+ * @param {Map<string, object>} spis  uuid wpisu i kluczObszaru → obszar
+ */
+export function obszarZKopii(item, spis = new Map()) {
+  const swoj = item?.system?.obszar;
+  if (!swoj || (swoj.ksztalt && swoj.dla)) return swoj;
+  const zKompendium = spis.get(item._stats?.compendiumSource) ?? spis.get(kluczObszaru(item.name, item.system.grupa));
+  if (swoj.ksztalt) return zKompendium?.dla ? { ...swoj, dla: zKompendium.dla } : swoj;
+  return item.type === "slowo" ? zKompendium ?? swoj : swoj;
+}
+
+/** Najwięcej części jednego obszaru (rules/obszary.mjs → MAKS_KSZTALTOW to granica dla kształtów Regionu). */
+const MAKS_CZESCI = 63;
+
 /**
  * Obszar zaklęcia na mapie z pola `obszar` (config.KSZTALTY_ZAKLEC): rozmiar rośnie o `zaWzmocnienie` za każde
  * Wzmocnienie (także darmowe) i o `zaPrzesycenie` za każde Przesycenie (Emanacje). Null: zaklęcie bez obszaru.
  * `pola` (tylko gdy więcej niż 1): tyle osobnych obszarów kładzie gracz z jednej karty, `pola` z treści
  * i `polaZaWzmocnienie` więcej za każde Wzmocnienie (Deszcz: 10 pól 1 × 1 m i 10 więcej za Wzmocnienie).
- * @param {{ksztalt?: string, metry?: number, zaWzmocnienie?: number, zaPrzesycenie?: number, szerokosc?: number, pola?: number, polaZaWzmocnienie?: number}} obszar
+ * `czesci` (tylko gdy więcej niż 1): z ilu kształtów składa się jeden obszar, w którym postać liczy się raz. Za każde
+ * Wzmocnienie dochodzi `czesciZaWzmocnienie` (Szlak: 5 i 5 więcej), a z `czesciPodwaja` każda końcowa część rozdwaja
+ * się (Błyskawica: 3, 7, 15…). Najwyżej MAKS_CZESCI.
+ * `wybor`: po położeniu mag wskazuje, na kogo z obszaru zaklęcie działa; `dla`: DLA_KOGO_OBSZAR.
+ * @param {{ksztalt?: string, metry?: number, zaWzmocnienie?: number, zaPrzesycenie?: number, szerokosc?: number, pola?: number,
+ *   polaZaWzmocnienie?: number, czesci?: number, czesciZaWzmocnienie?: number, czesciPodwaja?: boolean, wybor?: boolean, dla?: string}} obszar
  * @param {number} [wzmocnienia]
  * @param {number} [przesycenia]  Przesycenia z Wyładowania
- * @returns {{rodzaj: string, metry: number, szerokosc: number|null, przypnij: boolean, pola?: number}|null}
+ * @returns {{rodzaj: string, metry: number, szerokosc: number|null, przypnij: boolean, pola?: number, czesci?: number,
+ *   wybor?: boolean, dla?: string}|null}
  */
 export function obszarZaklecia(obszar, wzmocnienia = 0, przesycenia = 0) {
   const rodzaj = KSZTALTY_ZAKLEC[obszar?.ksztalt];
   if (!rodzaj) return null;
-  const pola = Math.floor(n(obszar.pola) + n(obszar.polaZaWzmocnienie) * Math.max(0, n(wzmocnienia)));
+  const w = Math.max(0, n(wzmocnienia));
+  const pola = Math.floor(n(obszar.pola) + n(obszar.polaZaWzmocnienie) * w);
+  const podstawa = Math.max(1, Math.floor(n(obszar.czesci)));
+  const czesci = Math.min(MAKS_CZESCI, obszar.czesciPodwaja ? (podstawa + 1) * 2 ** w - 1 : Math.floor(podstawa + n(obszar.czesciZaWzmocnienie) * w));
   return {
     rodzaj,
-    metry: n(obszar.metry) + n(obszar.zaWzmocnienie) * Math.max(0, n(wzmocnienia)) + n(obszar.zaPrzesycenie) * Math.max(0, n(przesycenia)),
+    metry: n(obszar.metry) + n(obszar.zaWzmocnienie) * w + n(obszar.zaPrzesycenie) * Math.max(0, n(przesycenia)),
     szerokosc: obszar.ksztalt === "linia" ? n(obszar.szerokosc) || 1 : null,
     przypnij: obszar.ksztalt === "aura",
-    ...(pola > 1 ? { pola } : {})
+    ...(pola > 1 ? { pola } : {}), ...(czesci > 1 ? { czesci } : {}),
+    ...(obszar.wybor ? { wybor: true } : {}), ...(DLA_KOGO_OBSZAR.includes(obszar.dla) ? { dla: obszar.dla } : {})
   };
 }

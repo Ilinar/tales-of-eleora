@@ -198,16 +198,17 @@ export function uwagiSlowa(aktor, item, { koszt = "akcja", formula = null, rodza
 
 /**
  * Wartości do zapamiętania po słowie: ostatnie słowo w turze (Wodne Oko), cele Alokacji formuły w tej turze (Formuła
- * Bryzara), Intencja z celami (Powalenie) i Iluzje znowu trwające po Podtrzymaniu (Podtrzymanie Złudzeń).
+ * Bryzara), Intencja z celami (Powalenie) i Iluzje znowu trwające po Podtrzymaniu (Podtrzymanie Złudzeń). Formuła
+ * z obszarem (`obszar`) zapisuje cele dopiero po położeniu, z postaci w obszarze (zapiszTrafieniaObszaru).
  */
-export function ostatnieSlowa(aktor, item, { rodzaj = "", formula = null } = {}) {
+export function ostatnieSlowa(aktor, item, { rodzaj = "", formula = null, obszar = false } = {}) {
   const pamiec = aktor.pamiec;
   if (!pamiec) return null;
   const tura = turaAktora(aktor);
   const cele = wskazaneCele();
   const o = { slowo: { nazwa: item.name, tura } };
-  if (rodzaj === "alokacja" && formula) o.alokacje = dopiszAlokacje(zPamieci(pamiec, "alokacje"), { tura, formula: formula.id, cele });
-  if (rodzaj && formula && formula.system?.celRazNaTure === rodzaj) {
+  if (rodzaj === "alokacja" && formula && !obszar) o.alokacje = dopiszAlokacje(zPamieci(pamiec, "alokacje"), { tura, formula: formula.id, cele });
+  if (rodzaj && formula && !obszar && formula.system?.celRazNaTure === rodzaj) {
     o.celeRazNaTure = dopiszAlokacje(zPamieci(pamiec, "celeRazNaTure"), { tura, formula: formula.id, cele });
   }
   if (rodzaj === "intencja") o.intencja = { nazwa: item.name, cele: cele.map(c => c.token), tura };
@@ -222,12 +223,76 @@ export function ostatnieSlowa(aktor, item, { rodzaj = "", formula = null } = {})
 }
 
 /**
- * Po karcie efektów formuły (albo słowie poza formułą): zdarzenie „wyzwolenieFormuly” (Taktyka Magiczna), trafienia
- * nowymi Projekcjami (Siła Pływu: drugi raz w turze → karta z „Nałóż: Powalenie”) i Iluzje Pustej Formuły (Podtrzymanie
- * Złudzeń). Cele to żetony wskazane w chwili karty, tak jak przy „Nałóż”.
+ * Zapis na karcie efektów z obszarem (`obszar.trafienia`): które pamięci uzupełnić, gdy obszar już leży, i kogo formuła
+ * trafiła w tej turze poprzednimi kartami (`wczesniej`; na pierwszej karcie formuły nikogo). Null poza walką.
  * @param {{nazwa: string, rodzaj?: string}[]} nowe  słowa nowe od poprzedniej karty
  */
-export async function poKarcieEfektow(aktor, formula, nowe = []) {
+export function trafieniaKarty(aktor, formula, nowe = [], { pierwszaKarta = false } = {}) {
+  const pamiec = aktor.pamiec, tura = turaAktora(aktor);
+  if (!pamiec || !tura) return null;
+  const pamieci = [nowe.some(k => k.rodzaj === "alokacja") ? "alokacje" : "",
+    formula.system?.celRazNaTure && nowe.some(k => k.rodzaj === formula.system.celRazNaTure) ? "celeRazNaTure" : ""].filter(Boolean);
+  const wczesniej = pierwszaKarta ? [] : pamieci.flatMap(p => trafieniAlokacja(zPamieci(pamiec, p), { tura, formula: formula.id }));
+  return { tura, formula: formula.id, pamieci, projekcje: nowe.filter(k => k.rodzaj === "projekcja").length, wczesniej: [...new Set(wczesniej)] };
+}
+
+/** Siła Pływu: postacie policzone już z tej karty („wiadomość|postać”), żeby pola Deszczu nie liczyły się jak kolejne Projekcje. */
+const policzone = new Set();
+
+/**
+ * Obszar zaklęcia położony (walka/efekty-czasowe.mjs → nalozPoObszarze, u aktywnego MG): postacie w środku trafiają do
+ * pamięci „raz na turę” formuły i do trafień Projekcją. Położony w innej turze niż karta nic nie zapisuje.
+ * @param {ChatMessage} message  karta efektów
+ * @param {object} obszar  dane przycisku „Połóż obszar” z tej karty
+ * @param {{aktor: string, nazwa: string}[]} cele
+ */
+export async function zapiszTrafieniaObszaru(message, obszar, cele) {
+  const t = obszar?.trafienia;
+  const aktor = t ? fromUuidSync(obszar.aktor, { strict: false }) : null;
+  const pamiec = aktor?.pamiec;
+  if (!pamiec || !cele.length || turaAktora(aktor) !== t.tura) return;
+  try {
+    const ostatnie = Object.fromEntries((t.pamieci ?? []).map(p => [p, dopiszAlokacje(zPamieci(pamiec, p), { tura: t.tura, formula: t.formula, cele })]));
+    const plyw = skrypt(aktor, "silaPlywu");
+    const nowi = cele.filter(c => !policzone.has(`${message.id}|${c.aktor}`));
+    for (const c of nowi) policzone.add(`${message.id}|${c.aktor}`);
+    const r = plyw && t.projekcje ? trafieniaPlywu(pamiec, t.tura, nowi, t.projekcje) : null;
+    if (r) ostatnie.projekcje = r.zapis;
+    if (Object.keys(ostatnie).length) await aktor.zapiszZdarzenia([], { wszystkie: true, ostatnie });
+    if (r) await kartyPlywu(aktor, plyw, r.drugie);
+  } catch (err) {
+    console.error(`${SYSTEM_ID} | trafienia z obszaru`, err);
+  }
+}
+
+/** Siła Pływu: zapis trafień Projekcją i cele trafione drugi raz w turze. */
+function trafieniaPlywu(pamiec, tura, cele, projekcje) {
+  let zapis = zPamieci(pamiec, "projekcje");
+  const drugie = [];
+  for (let i = 0; i < projekcje; i++) {
+    const r = trafieniaProjekcja(zapis, { tura, cele });
+    zapis = r.zapis;
+    drugie.push(...r.drugie);
+  }
+  return { zapis, drugie };
+}
+
+/** Siła Pływu: karta z „Nałóż: Powalenie” dla każdego trafionego drugi raz. */
+async function kartyPlywu(aktor, plyw, cele) {
+  for (const c of cele) {
+    const p = przyciskiSkutkow([{ stan: "powalenie" }], { cel: c, nazwa: plyw.zrodlo, aktor: aktor.uuid, klucz: `${aktor.uuid}:silaPlywu` });
+    await naCzat(`<p>${esc(F("EL.ZdarzeniaMagii.silaPlywu", { cel: c.nazwa, zrodlo: plyw.zrodlo }))}</p>`, { aktor, nakladanie: p.nakladanie });
+  }
+}
+
+/**
+ * Po karcie efektów formuły (albo słowie poza formułą): zdarzenie „wyzwolenieFormuly” (Taktyka Magiczna), trafienia
+ * nowymi Projekcjami (Siła Pływu: drugi raz w turze → karta z „Nałóż: Powalenie”) i Iluzje Pustej Formuły (Podtrzymanie
+ * Złudzeń). Cele to żetony wskazane w chwili karty, tak jak przy „Nałóż”; karta z obszarem (`obszar`) liczy trafienia
+ * dopiero po położeniu (zapiszTrafieniaObszaru).
+ * @param {{nazwa: string, rodzaj?: string}[]} nowe  słowa nowe od poprzedniej karty
+ */
+export async function poKarcieEfektow(aktor, formula, nowe = [], { obszar = false } = {}) {
   try {
     const pamiec = aktor?.pamiec;
     if (!pamiec) return;
@@ -236,24 +301,16 @@ export async function poKarcieEfektow(aktor, formula, nowe = []) {
     const plyw = skrypt(aktor, "silaPlywu");
     const projekcje = nowe.filter(k => k.rodzaj === "projekcja").length;
     let drugie = [];
-    if (plyw && projekcje) {
-      let zapis = zPamieci(pamiec, "projekcje");
-      const cele = wskazaneCele();
-      for (let i = 0; i < projekcje; i++) {
-        const r = trafieniaProjekcja(zapis, { tura, cele });
-        zapis = r.zapis;
-        drugie.push(...r.drugie);
-      }
-      ostatnie.projekcje = zapis;
+    if (plyw && projekcje && !obszar) {
+      const r = trafieniaPlywu(pamiec, tura, wskazaneCele(), projekcje);
+      ostatnie.projekcje = r.zapis;
+      drugie = r.drugie;
     }
     if (formula && norm(formula.name) === norm(FORMULA_ILUZJI) && skrypt(aktor, "podtrzymanieZludzen") && nowe.length) {
       ostatnie.iluzje = [...new Set([...(zPamieci(pamiec, "iluzje") ?? []), ...nowe.map(k => k.nazwa)])];
     }
     await aktor.zapiszZdarzenia(["wyzwolenieFormuly"], { wszystkie: true, ostatnie });
-    for (const c of drugie) {
-      const p = przyciskiSkutkow([{ stan: "powalenie" }], { cel: c, nazwa: plyw.zrodlo, aktor: aktor.uuid, klucz: `${aktor.uuid}:silaPlywu` });
-      await naCzat(`<p>${esc(F("EL.ZdarzeniaMagii.silaPlywu", { cel: c.nazwa, zrodlo: plyw.zrodlo }))}</p>`, { aktor, nakladanie: p.nakladanie });
-    }
+    await kartyPlywu(aktor, plyw, drugie);
   } catch (err) {
     console.error(`${SYSTEM_ID} | zdarzenia magii po karcie efektów`, err);
   }

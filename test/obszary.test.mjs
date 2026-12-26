@@ -4,7 +4,8 @@ import { OBSZARY, CELE_OBSZAROW, EFEKTY_ATUTOW } from "../module/config.mjs";
 import {
   metryNaPoziom, rozmiarObszaru, strefyObszaru, czasObszaru, naPiksele, ksztaltObszaru, ksztaltyStref, strefaCelu, srodekKsztaltu,
   flagaObszaru, poTurzeObszaru, odliczObszary, KONIEC_OBSZARU, turyPoPrzedluzeniu, daneRegionuZProsby, ksztaltZProsby,
-  polaCelu, nalozeniaZPol, polaDoPolozenia
+  polaCelu, nalozeniaZPol, polaDoPolozenia, polaKsztaltu, polaNaScenie, kierunekZObrotu, krokObrotu, promienieZLinii, obszarDotyczy, efektObszaru,
+  MAKS_POL, MAKS_KSZTALTOW
 } from "../module/rules/obszary.mjs";
 
 const premia = (cel, wartosc = 1, o = {}) => ({ rodzaj: "statystyka", cel, wartosc, zawsze: true, ...o });
@@ -13,7 +14,7 @@ const bezSiatki = { typ: "brak", metryNaPole: 1, rozmiar: 100, ksztaltPola: 0 };
 
 test("rodzaje obszarów: każdy ma kształt, rozmiar albo strefy, czas i kolor; premie to cele efektu „statystyka”", () => {
   for (const [k, r] of Object.entries(OBSZARY)) {
-    assert.ok(["kolo", "emanacja", "stozek", "linia"].includes(r.ksztalt), k);
+    assert.ok(["kolo", "emanacja", "stozek", "linia", "ciecie", "kwadrat", "trojzab", "gwiazda"].includes(r.ksztalt), k);
     assert.ok(r.metry > 0 || r.strefy?.length, k);
     assert.ok(Number.isInteger(r.tury) && r.tury >= 0, k);
     assert.match(r.kolor, /^#[0-9a-f]{6}$/, k);
@@ -94,7 +95,7 @@ test("kształt emanacji wokół żetonu: podstawa z położenia i rozmiaru żeto
 });
 
 test("kształt stożka i linii: długość z metrów, kąt, szerokość, kierunek", () => {
-  assert.deepEqual(ksztaltObszaru({ ksztalt: "stozek", metry: 3, kat: 90, rotacja: 45 }, kratka, { x: 10, y: 20 }),
+  assert.deepEqual(ksztaltObszaru({ ksztalt: "stozek", metry: 3, kat: 90, rotacja: 45 }, bezSiatki, { x: 10, y: 20 }),
     { type: "cone", x: 10, y: 20, radius: 300, angle: 90, rotation: 45, curvature: "round", gridBased: true });
   assert.deepEqual(ksztaltObszaru({ ksztalt: "linia", metry: 4, szerokosc: 1 }, kratka, { x: 0, y: 0 }),
     { type: "line", x: 0, y: 0, length: 400, width: 100, rotation: 0, gridBased: true });
@@ -106,7 +107,121 @@ test("kształt stożka i linii: długość z metrów, kąt, szerokość, kierune
     assert.equal(ksztaltObszaru({ ksztalt: "linia", ...o }, s).type, "line");
   }
   // Zerowa długość nie daje pustego kształtu.
-  assert.equal(ksztaltObszaru({ ksztalt: "stozek", metry: 0 }, kratka).radius, 1);
+  assert.equal(ksztaltObszaru({ ksztalt: "stozek", metry: 0 }, bezSiatki).radius, 1);
+  assert.equal(ksztaltObszaru({ ksztalt: "stozek", metry: 0 }, kratka).offsets.length, 1);
+});
+
+/* ---------- Kształty z pól ---------- */
+
+/** Rysunek pól: „P” punkt zaczepienia poza obszarem, „O” punkt w obszarze, „#” pole obszaru, „.” puste. */
+function rysunek(o) {
+  const pola = polaKsztaltu(o);
+  const klucze = new Set(pola.map(p => `${p.i}.${p.j}`));
+  assert.equal(klucze.size, pola.length, "pola bez powtórzeń");
+  const i = [0, ...pola.map(p => p.i)], j = [0, ...pola.map(p => p.j)];
+  const wiersze = [];
+  for (let a = Math.min(...i); a <= Math.max(...i); a++) {
+    let w = "";
+    for (let b = Math.min(...j); b <= Math.max(...j); b++) {
+      const jest = klucze.has(`${a}.${b}`);
+      w += !a && !b ? (jest ? "O" : "P") : jest ? "#" : ".";
+    }
+    wiersze.push(w);
+  }
+  return wiersze;
+}
+
+test("pola Stożka: prosto rzędy 1, 3, 5…, na ukos kwadrat od rogu; bez punktu zaczepienia", () => {
+  const s = (pola, kierunek) => rysunek({ ksztalt: "stozek", pola, kierunek });
+  assert.deepEqual(s(2, 0), ["..#", "P##", "..#"], "w prawo");
+  assert.deepEqual(s(2, 1), ["P..", ".##", ".##"], "w prawo w dół");
+  assert.deepEqual(s(2, 2), [".P.", ".#.", "###"], "w dół");
+  assert.deepEqual(s(2, 3), ["..P", "##.", "##."]);
+  assert.deepEqual(s(2, 4), ["#..", "##P", "#.."]);
+  assert.deepEqual(s(2, 5), ["##.", "##.", "..P"]);
+  assert.deepEqual(s(2, 6), ["###", ".#.", ".P."]);
+  assert.deepEqual(s(2, 7), [".##", ".##", "P.."]);
+  assert.deepEqual(s(3, 6), ["#####", ".###.", "..#..", "..P.."], "trzeci rząd ma 5 pól");
+  // Prosto i na ukos tyle samo pól.
+  for (const pola of [1, 2, 4, 6]) for (let k = 0; k < 8; k++) assert.equal(polaKsztaltu({ ksztalt: "stozek", pola, kierunek: k }).length, pola * pola);
+});
+
+test("pola Cięcia: punkt i N pól po obu stronach, prosto i na ukos", () => {
+  const c = (pola, kierunek) => rysunek({ ksztalt: "ciecie", pola, kierunek });
+  assert.deepEqual(c(1, 0), ["#O#"]);
+  assert.deepEqual(c(2, 2), ["#", "#", "O", "#", "#"]);
+  assert.deepEqual(c(1, 1), ["#..", ".O.", "..#"]);
+  assert.deepEqual(c(1, 3), ["..#", ".O.", "#.."]);
+  // Przeciwne kierunki dają to samo cięcie.
+  for (let k = 0; k < 4; k++) assert.deepEqual(c(2, k), c(2, k + 4));
+  assert.deepEqual(c(0, 0), ["O"]);
+});
+
+test("pola kwadratu (Dłoń Bryzara W0–W3): punkt zaczepienia w rogu, 4 ułożenia", () => {
+  const d = (pola, kierunek) => rysunek({ ksztalt: "kwadrat", pola, kierunek });
+  assert.deepEqual(d(1, 0), ["O"]);
+  assert.deepEqual(d(2, 0), ["O#", "##"]);
+  assert.deepEqual(d(3, 0), ["O##", "###", "###"]);
+  assert.deepEqual(d(4, 0), ["O###", "####", "####", "####"]);
+  assert.deepEqual(d(2, 2), ["#O", "##"]);
+  assert.deepEqual(d(2, 4), ["##", "#O"]);
+  assert.deepEqual(d(2, 6), ["##", "O#"]);
+  assert.deepEqual(d(2, 1), d(2, 0), "na ukos w prawo w dół to ten sam kwadrat");
+  assert.equal(krokObrotu("kwadrat"), 2);
+});
+
+test("pola Trójzęba i Gwiazdy: promienie bez punktu zaczepienia", () => {
+  assert.deepEqual(rysunek({ ksztalt: "trojzab", pola: 2, kierunek: 0 }), ["..#", ".#.", "P##", ".#.", "..#"]);
+  assert.deepEqual(rysunek({ ksztalt: "trojzab", pola: 2, kierunek: 7 }), ["#.#", "##.", "P##"]);
+  assert.deepEqual(rysunek({ ksztalt: "gwiazda", pola: 2 }), ["#.#.#", ".###.", "##P##", ".###.", "#.#.#"]);
+  for (let k = 0; k < 8; k++) assert.equal(polaKsztaltu({ ksztalt: "trojzab", pola: 3, kierunek: k }).length, 9);
+  assert.equal(krokObrotu("gwiazda"), 0, "Gwiazda nie ma kierunku");
+  assert.deepEqual(polaKsztaltu({ ksztalt: "kolo", pola: 2 }), []);
+});
+
+test("kształt z pól na scenie: kształt Foundry „grid” z punktem w środku pola, metry na pole, obrót i granica rozmiaru", () => {
+  assert.deepEqual(ksztaltObszaru({ ksztalt: "ciecie", metry: 1 }, kratka, { x: 250, y: 330 }),
+    { type: "grid", offsets: [{ i: 3, j: 1 }, { i: 3, j: 2 }, { i: 3, j: 3 }], origin: { x: 250, y: 350 } });
+  assert.deepEqual(ksztaltObszaru({ ksztalt: "stozek", metry: 1, rotacja: 90 }, kratka).offsets, [{ i: 1, j: 0 }]);
+  // Pole sceny ma 2 m: stożek 4 m to dwa rzędy.
+  assert.equal(ksztaltObszaru({ ksztalt: "stozek", metry: 4 }, { ...kratka, metryNaPole: 2 }).offsets.length, 4);
+  assert.deepEqual([0, 45, 90, 360, -45].map(kierunekZObrotu), [0, 1, 2, 0, 7]);
+  assert.deepEqual(polaNaScenie({ ksztalt: "kwadrat", pola: 1 }, { i: 4, j: 7 }), [{ i: 4, j: 7 }]);
+  assert.equal(polaKsztaltu({ ksztalt: "stozek", pola: 1000 }).length, MAKS_POL);
+  assert.deepEqual(srodekKsztaltu(ksztaltObszaru({ ksztalt: "gwiazda", metry: 3 }, kratka, { x: 250, y: 350 }), 100), { x: 2, y: 3 });
+});
+
+test("kształty bez kratki kwadratowej: prostokąt i linie Foundry; Trójząb i Gwiazda z jednej położonej linii", () => {
+  const k = (ksztalt, metry) => ksztaltObszaru({ ksztalt, metry }, bezSiatki, { x: 10, y: 20 });
+  assert.deepEqual([k("kwadrat", 3).type, k("kwadrat", 3).width, k("kwadrat", 3).height], ["rectangle", 300, 300]);
+  assert.deepEqual([k("ciecie", 1).type, k("ciecie", 1).length], ["line", 300]);
+  const linia = { ...k("trojzab", 3), rotation: 10 };
+  assert.deepEqual(promienieZLinii("trojzab", linia).map(l => l.rotation), [325, 10, 55]);
+  assert.equal(promienieZLinii("gwiazda", linia).length, 8);
+  assert.ok(promienieZLinii("gwiazda", linia).every(l => l.x === 10 && l.y === 20 && l.length === 300));
+  assert.deepEqual(promienieZLinii("linia", linia), [linia]);
+  const pola = ksztaltObszaru({ ksztalt: "gwiazda", metry: 1 }, kratka);
+  assert.deepEqual(promienieZLinii("gwiazda", pola), [pola], "na kratce Gwiazda jest już cała");
+});
+
+test("kogo dotyczy obszar: wybrani w oknie, sojusznicy, przeciwnicy, wszyscy oprócz rzucającego", () => {
+  assert.equal(obszarDotyczy({ aktor: "mag" }, "x"), true);
+  assert.equal(obszarDotyczy({ aktor: "mag", wybrani: ["x"] }, "x"), true);
+  assert.equal(obszarDotyczy({ aktor: "mag", wybrani: ["x"] }, "y"), false);
+  assert.equal(obszarDotyczy({ aktor: "mag", wybrani: [] }, "x"), false, "wszyscy odznaczeni");
+  const dla = (kto, uuid, relacja) => obszarDotyczy({ aktor: "mag", dla: kto }, uuid, relacja);
+  assert.deepEqual([dla("sojusznicy", "mag"), dla("sojusznicy", "x", "sojusznik"), dla("sojusznicy", "x", "przeciwnik"), dla("sojusznicy", "x")], [true, true, false, false]);
+  assert.deepEqual([dla("przeciwnicy", "mag", "sojusznik"), dla("przeciwnicy", "x", "przeciwnik"), dla("przeciwnicy", "x", "sojusznik")], [false, true, false]);
+  assert.deepEqual([dla("inni", "mag"), dla("inni", "x")], [false, true]);
+});
+
+test("efekt obszaru: ramka „Nałóż”, której klucz niesie obszar; bez efektu na jedną postać", () => {
+  const obszar = { nakladanie: [{ klucz: "Item.uderzenie" }] };
+  assert.equal(efektObszaru({ klucz: "Item.uderzenie" }, obszar), true);
+  assert.equal(efektObszaru({ klucz: "Item.naDlon" }, obszar), false);
+  assert.equal(efektObszaru({ klucz: "Item.uderzenie", tylkoCele: true }, obszar), false);
+  assert.equal(efektObszaru({ klucz: "Item.uderzenie" }, null), false);
+  assert.equal(efektObszaru({}, { nakladanie: [{}] }), false, "bez klucza");
 });
 
 test("strefy jako osobne koła wokół tej samej podstawy, od największej", () => {
@@ -246,6 +361,25 @@ test("prośba gracza do MG: Region złożony od nowa z białej listy, bez zachow
   assert.equal(daneRegionuZProsby({ ...dane, shapes: [{ type: "polygon" }] }, o), null, "bez kształtu systemu");
   assert.equal(ksztaltZProsby({ type: "line", x: "1", y: 2, length: 300, width: 100, rotation: 0, cos: 1 }).x, 1);
   assert.equal(ksztaltZProsby({ type: "emanation", base: { type: "point" } }), null);
+});
+
+test("prośba gracza: kształt z pól ma same liczby całkowite, bez powtórzeń i cudzych pól, a pól i kształtów jest skończona liczba", () => {
+  const pola = ksztaltObszaru({ ksztalt: "stozek", metry: 2 }, kratka, { x: 550, y: 550 });
+  assert.deepEqual(ksztaltZProsby(JSON.parse(JSON.stringify(pola))), pola);
+  assert.deepEqual(ksztaltZProsby({ type: "grid", hole: true, zly: 1, offsets: [{ i: 1, j: 2, k: 3 }, { i: 1, j: 2 }], origin: { x: "50", y: null, z: 1 } }),
+    { type: "grid", offsets: [{ i: 1, j: 2 }], origin: { x: 50, y: 0 } });
+  for (const offsets of [undefined, [], "x", [{ i: 1.5, j: 0 }], [{ i: "1", j: 0 }], [null], [{ i: Infinity, j: 0 }], Array.from({ length: MAKS_POL + 1 }, (_, i) => ({ i, j: 0 }))]) {
+    assert.equal(ksztaltZProsby({ type: "grid", offsets }), null, JSON.stringify(offsets)?.slice(0, 40));
+  }
+  assert.deepEqual(ksztaltZProsby({ type: "rectangle", x: 1, y: 2, width: 0, height: "300", anchorX: 9, rotation: 45 }),
+    { type: "rectangle", x: 1, y: 2, width: 1, height: 300, anchorX: 0, anchorY: 0, rotation: 45, gridBased: true });
+  const region = shapes => daneRegionuZProsby({ shapes, flags: { sys: { obszar: { rodzaj: "zaklecieKwadrat" } } } }, { system: "sys", widocznosci: [2] });
+  const jedno = { type: "grid", offsets: [{ i: 0, j: 0 }], origin: { x: 50, y: 50 } };
+  assert.equal(region(Array(5).fill(jedno)).shapes.length, 5, "części Szlaku zostają");
+  assert.equal(region(Array(MAKS_KSZTALTOW + 1).fill(jedno)), null, "za dużo kształtów");
+  const duzo = { type: "grid", offsets: Array.from({ length: MAKS_POL / 2 + 1 }, (_, i) => ({ i, j: 0 })) };
+  assert.ok(region([duzo]));
+  assert.equal(region([duzo, duzo]), null, "za dużo pól razem");
 });
 
 test("Deszcz: pola z jednej karty na celu, nałożenia z „Nałóż” i ile pól położyć", () => {

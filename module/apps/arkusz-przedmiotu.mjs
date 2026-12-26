@@ -3,7 +3,7 @@ import {
   SYSTEM_ID, ATRYBUTY, SILA_UNIERUCHOMIENIA, UMIEJETNOSCI, UMIEJETNOSCI_BOJOWE, TYPY_OBRAZEN, RODZAJE_BRONI, RODZAJE_CECH, MIEJSCA_PRZEDMIOTU, EFEKTY_ATUTOW,
   RODZAJE_RECEPTUR, WYWOLANIA, WARUNKI_ATAKU, ATAKI_REAKCJI, maZaKazde, maZawsze, maWarunekAtaku, maNaPoziom, ZA_KAZDE_BRONI, KATEGORIE_PANCERZA, STANY, TRYBY_POCZATKU, SKRYPTY_ATUTOW, WARUNKI_GDY, maGdyCelu, maGdyPolozenia, ZASOBY, maRodzajBroniPuli, KOSZTY_KOMENDY, TOWARZYSZ_EFEKTU,
   KOSZTY_ULGI, OKRESY_ULGI, DARMOWE_DZIALANIA, WARTOSCI_UZYWAJACEGO, TYPY_OBRAZEN_NAKLADANYCH, GRUPY_SLOW, RODZAJE_ZAKLEC, RODZAJE_MODLITW, RODZAJE_LITANII, EMOCJE, EMOCJE_PODSTAWOWE,
-  FORMY_MAGII, GRUPY_ZAWEZENIA, maZawezenieZaklec, KSZTALTY_ZAKLEC, OBSZARY, GRUPY_DARMOWEGO_POZIOMU, CELE_ULGI_Z_NAZWA
+  FORMY_MAGII, GRUPY_ZAWEZENIA, maZawezenieZaklec, KSZTALTY_ZAKLEC, DLA_KOGO_OBSZAR, OBSZARY, GRUPY_DARMOWEGO_POZIOMU, CELE_ULGI_Z_NAZWA
 } from "../config.mjs";
 import { ZDEJMOWANIE, TRWANIE_EFEKTU } from "../config.mjs";
 import { nazwaMiejsca } from "../rules/arkana.mjs";
@@ -247,6 +247,7 @@ export class ArkuszPrzedmiotu extends HandlebarsApplicationMixin(ItemSheetV2) {
       // Obszar zaklęcia: kształt, rozmiar i przyrost za Wzmocnienie (przycisk „Połóż obszar” na karcie czatu).
       maObszarZaklecia: ["zaklecie", "slowo", "modlitwa", "litania", "emanacja", "piesn"].includes(item.type),
       opcjeKsztaltuZaklecia: { "": game.i18n.localize("EL.Brak"), ...Object.fromEntries(Object.entries(KSZTALTY_ZAKLEC).map(([k, o]) => [k, game.i18n.localize(OBSZARY[o].etykieta)])) },
+      opcjeDlaKogoObszar: Object.fromEntries(["", ...DLA_KOGO_OBSZAR].map(k => [k, game.i18n.localize(`EL.Obszar.Zaklecie.dlaKogo.${k || "wszyscy"}`)])),
       wezwaniaLitanii: item.type === "litania" ? (item.system.wezwania ?? []).join(", ") : "",
       opcjeSporuSlowa: { "": game.i18n.localize("EL.Arkana.sporBrak"), obrona: game.i18n.localize("EL.Arkana.przeciwObronie") },
       opcjeWyzwala: { "": game.i18n.localize("EL.Arkana.wyzwalaZBudowy"), ...Object.fromEntries(["alokacja", "projekcja", "intencja"].map(k => [k, game.i18n.localize(`EL.Arkana.rodzaj.${k}`)])) },

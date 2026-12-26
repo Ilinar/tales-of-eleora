@@ -429,7 +429,9 @@ Strona odpowiada wprost albo przez jednoznaczny podobny przypadek. Cytaty pochod
 54. **Magiczna Księga i Modlitewnik**: czy oba działają tak samo, także w walce („musisz mieć ją dobytą”)? Przyjęte:
     tak, +2 kości do zaznaczenia w oknie Inkantacji.
 55. **Rozmiary Projekcji Formy**: jaki jest podstawowy rozmiar Sfery, Kontrolowanej Sfery i Stożka, a jaka długość
-    i szerokość Cięcia? Jak duży jest obszar Niebezpieczeństwa? Przyjęte: ustala MG.
+    i szerokość Cięcia? Jak duży jest obszar Niebezpieczeństwa? Przyjęte z obrazków pod opisami i z decyzji Ilinara: Sfera
+    i Kontrolowana Sfera 1 metr od środka (3 × 3 pola), Stożek 2 metry, Cięcie to punkt zaczepienia i jedno pole po obu
+    jego stronach. Niebezpieczeństwo nie ma obrazka, przyjęte: 1 metr od środka.
 56. **Gwiazda**: Wzmocnienie mówi „zasięg Fali”. Czy chodzi o ramiona Gwiazdy? Przyjęte: ramiona dłuższe o 3 m.
 57. **Baldachim Cieni**: obszar 3 × 3 m czy „metr na metr”? Wzmocnienie nie ma czasownika („Każde wzmocnienie obszar
     zaklęcia o 3 metry”). Przyjęte: 3 × 3 m, Wzmocnienie powiększa o 3 m.
@@ -1156,3 +1158,16 @@ Do zgłoszenia autorowi. Do poprawki na stronie system działa tak, jak opisano 
      rozstrzyga MG, system nic nie podpowiada.
 259. **Atak Okazyjny za krytyczną porażkę**: czy prowokuje go każdy rzut bez sukcesu, także obrona w cudzej turze i sam Atak
      Okazyjny? Przyjęte: tak, każdy test w walce.
+
+## Obszary Projekcji Formy
+
+261. **Stożek**: tekst mówi, że Wzmocnienie wydłuża Stożek o 2 metry, a na obrazku rośnie on o 1. Która wartość jest dobra?
+     Przyjęte: 2 metry, z tekstu.
+262. **Punkt zaczepienia Stożka, Trójzębu i Gwiazdy**: czy zaklęcie działa też na postać, która stoi dokładnie na nim?
+     Przyjęte: nie, obszar zaczyna się na polu obok.
+263. **Trójząb**: w których kierunkach idą trzy linie? Przyjęte: jedna w wybranym, a dwie na ukos obok niej.
+264. **Kolejna Alokacja i kolejna Projekcja** (Formuła Bryzara, Wolna, Mokoszy): czy w nowym miejscu działają wszystkie
+     Intencje, które padły w formule, czy tylko te od poprzedniego miejsca? Przyjęte: wszystkie, a na jedną postać raz na
+     turę, gdy formuła tak mówi.
+265. **Wyłączenie i Kontrolowana Sfera**: czy postać, która wejdzie w obszar później, jest pominięta tak jak wyłączona?
+     Przyjęte: zaklęcie na nią nie działa, chyba że gracz albo MG nałoży je sam.

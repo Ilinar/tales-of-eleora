@@ -415,19 +415,30 @@ Szkielety ze strony zasad tworzy `npm run magia-ze-strony -- --forma piesni --li
 ### Obszar zaklęcia na mapie (`obszar`)
 Słowo Mocy, modlitwa, Litania, Emanacja, Pieśń i zwykłe zaklęcie mogą mieć pole `obszar`. Wtedy karta czatu
 zaklęcia (przy Arkanach karta efektów formuły albo karta testu słowa spoza formuły) ma przycisk „Połóż obszar”.
-Gracz kładzie obszar myszą, żetony w nim stają się celami, a efekty z przycisków „Nałóż” tej karty idą razem z obszarem.
+Gracz kładzie obszar myszą, żetony w nim stają się celami, a przyciski „Nałóż” tej karty dotyczą postaci, które w nim stoją.
+Przy ustawieniu świata „System nakłada sam” efekt trafia na nie zaraz po położeniu, a zaklęcie z obrażeniami czeka na „Nałóż”.
 Obszar znika po jednej turze; gracz przedłuża go w panelu „Obszary na mapie”.
 
 Pola (w nawiasach `{ }` albo wcięte pod `obszar:`):
 - `ksztalt` (wymagany): `kolo` (koło o promieniu `metry`), `aura` (koło wokół żetonu rzucającego, idzie razem z nim),
-  `stozek` (stożek o długości `metry`, kąt 90°) albo `linia` (linia o długości `metry`);
-- `metry`: promień albo długość bez Wzmocnień (domyślnie 0);
+  `stozek` (stożek o długości `metry`), `linia` (linia o długości `metry`), `ciecie` (pole punktu zaczepienia i `metry`
+  z każdej jego strony), `kwadrat` (bok `metry`, punkt zaczepienia w rogu), `trojzab` (trzy promienie o długości `metry`)
+  albo `gwiazda` (osiem promieni o długości `metry`). Pole punktu zaczepienia nie należy do Stożka, Trójzęba i Gwiazdy;
+- `metry`: promień, długość albo bok bez Wzmocnień (domyślnie 0);
 - `zaWzmocnienie`: o ile metrów obszar rośnie za każde Wzmocnienie, także darmowe;
 - `zaPrzesycenie`: tylko przy Emanacji, o ile metrów obszar rośnie za każde Przesycenie („Podniesienie” na stronie znaczy to samo);
 - `szerokosc`: tylko przy `linia`, szerokość w metrach (domyślnie 1);
 - `pola`: ile osobnych obszarów gracz kładzie z jednej karty, jeden po drugim (pomiń przy jednym obszarze). Przy
   formule Arkanów „Nałóż” nowych słów działa na każdą postać tyle razy, na ilu polach z tej karty stoi jej żeton;
-- `polaZaWzmocnienie`: ile pól więcej za każde Wzmocnienie.
+- `polaZaWzmocnienie`: ile pól więcej za każde Wzmocnienie;
+- `czesci`: z ilu kształtów składa się jeden obszar. Gracz kładzie je po kolei, a postać, która stoi w kilku, dostaje efekt
+  raz. Tym różni się od `pola`;
+- `czesciZaWzmocnienie`: ile części więcej za każde Wzmocnienie;
+- `czesciPodwaja: true`: każde Wzmocnienie rozdwaja końcowe części (3, 7, 15);
+- `wybor: true`: po położeniu okno pokazuje postacie w środku i pyta, na które działa zaklęcie;
+- `dla`: na kogo w obszarze działa zaklęcie: `sojusznicy` (razem z rzucającym), `przeciwnicy` albo `inni` (wszyscy oprócz
+  rzucającego). Pomiń, gdy działa na wszystkich. Wpisz je zawsze, gdy zaklęcie pomaga albo szkodzi tylko części postaci,
+  bo inaczej „System nakłada sam” da efekt wszystkim. Kto jest sojusznikiem, mówi nastawienie żetonu.
 
 Linia nie dłuższa i nie szersza niż jedno pole kładzie się na siatce kwadratowej jako jedna cała kratka.
 
@@ -435,10 +446,13 @@ Linia nie dłuższa i nie szersza niż jedno pole kładzie się na siatce kwadra
 obszar: { ksztalt: linia, metry: 3, zaWzmocnienie: 3, szerokosc: 5 }   # Fala: pas 5 m na 3 m, +3 m za Wzmocnienie
 obszar: { ksztalt: stozek, metry: 3, zaPrzesycenie: 1 }   # Ryk Narwii: stożek 3 m, +1 m za Przesycenie
 obszar: { ksztalt: linia, metry: 1, szerokosc: 1, pola: 10, polaZaWzmocnienie: 10 }   # Deszcz: 10 pól 1 × 1 m, +10 za Wzmocnienie
+obszar: { ksztalt: kwadrat, metry: 1, czesci: 5, czesciZaWzmocnienie: 5 }   # Szlak: jeden obszar z 5 pól, +5 za Wzmocnienie
+obszar: { ksztalt: kolo, metry: 1, zaWzmocnienie: 2, wybor: true }   # Kontrolowana Sfera: mag wybiera, na kogo działa
 ```
 
 Wzory: `arkana/projekcje-formy/wiazka.md`, `arkana/projekcje-formy/fala.md`, `arkana/projekcje-formy/deszcz.md`, `wiara/inwokacje/podstawowa-inwokacja.md`.
-Gdy strona nie podaje rozmiaru bez Wzmocnień (Sfera, Stożek), pomiń pole i opisz obszar w tekście.
+Rozmiaru, którego nie ma w tekście strony, szukaj na obrazku pod opisem zaklęcia. Gdy nie ma go nigdzie, wpisz rozsądny
+i dopisz pytanie do `docs/PYTANIA-DO-AUTORA.md`.
 
 ### Skutki obszaru w czacie (`skutkiObszaru`)
 Receptura (Pył, Oliwa, Petarda, Maść), każde zaklęcie i cecha bestii mogą mieć pole `skutkiObszaru`. Gdy obszar leży

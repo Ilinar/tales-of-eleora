@@ -13,6 +13,6 @@ Cele nie mogą zostać dotknięte efektem tej samej Intencji dwa razy w jednej t
 
 Ta Formuła wymaga zamknięcia.
 
-*W Foundry: kliknij „Zacznij” przy formule. Po każdej Projekcji za Alokacją czat pokaże kartę efektów słów, które doszły od poprzedniej karty. Formuła trwa do Zamknięcia. Okno Inkantacji ostrzega, gdy Projekcja padła już w tej formule i gdy wskazany cel ta formuła trafiła już w tej turze. To tylko ostrzeżenie: słowo możesz inkantować.*
+*W Foundry: kliknij „Zacznij” przy formule. Po każdej Projekcji za Alokacją czat pokaże kartę efektów słów, które doszły od poprzedniej karty. Gdy Projekcja ma obszar, karta ma przycisk „Połóż obszar”, a „Nałóż” przy Intencji dotyczy postaci w nim. Formuła trwa do Zamknięcia. Okno Inkantacji ostrzega, gdy Projekcja padła już w tej formule i gdy wskazany cel ta formuła trafiła już w tej turze. To tylko ostrzeżenie: słowo możesz inkantować.*
 
 Źródło: Postać, typ Błękitne Czarodziejki.

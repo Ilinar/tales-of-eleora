@@ -88,7 +88,7 @@ Jeśli w jednej turze inkantujesz 2 Słowa Projekcji, jesteś traktowana tak, ja
 
 Przeciwnicy trafieni dwoma projekcjami w jednej turze zostają Powaleni.
 
-*W Foundry: w walce system liczy, kogo trafiły twoje Projekcje w tej turze: trafieni to postacie wskazane klawiszem T, gdy czat pokazuje kartę efektów formuły. Przy drugim trafieniu tej samej postaci czat pokazuje kartę z przyciskiem „Nałóż” stanu Powalenie. Gdy wskazałeś inne cele, nałóż Powalenie sam w HUD żetonu.*
+*W Foundry: w walce system liczy, kogo trafiły twoje Projekcje w tej turze: trafieni to postacie w położonym obszarze, a przy Projekcji bez obszaru wskazane klawiszem T, gdy czat pokazuje kartę efektów formuły. Przy drugim trafieniu tej samej postaci czat pokazuje kartę z przyciskiem „Nałóż” stanu Powalenie. Gdy wskazałeś inne cele, nałóż Powalenie sam w HUD żetonu.*
 
 ## Poziom 9 – Uchwyt Wody
 

@@ -273,12 +273,14 @@ function naglowekZPol(typ, s) {
       }).map(({ odPoziomu, droga, ...c }) => ({ odPoziomu, ...(droga && { droga }), ...c }));
     } else if (def.typ === "skryptyPoziomow") v = wpisyPoziomow(s, p => p.skrypt ? { skrypt: p.skrypt } : null);
     else if (def.typ === "przedmiotyPoziomow") v = wpisyPoziomow(s, p => lista(p.przedmioty).filter(Boolean).length ? { przedmioty: lista(p.przedmioty).filter(Boolean) } : null);
-    // Obszar zaklęcia: tylko z kształtem; szerokość tylko przy linii, liczby pól (Deszcz) tylko niezerowe.
+    // Obszar zaklęcia: tylko z kształtem; szerokość tylko przy linii, liczby pól i części oraz wybór tylko niepuste.
     else if (def.typ === "obszar") {
       if (!KSZTALTY_ZAKLEC[v?.ksztalt]) continue;
       v = { ksztalt: v.ksztalt, metry: v.metry ?? 0, ...(v.zaWzmocnienie && { zaWzmocnienie: v.zaWzmocnienie }),
         ...(v.zaPrzesycenie && { zaPrzesycenie: v.zaPrzesycenie }), ...(v.ksztalt === "linia" && v.szerokosc && { szerokosc: v.szerokosc }),
-        ...(v.pola && { pola: v.pola }), ...(v.polaZaWzmocnienie && { polaZaWzmocnienie: v.polaZaWzmocnienie }) };
+        ...(v.pola && { pola: v.pola }), ...(v.polaZaWzmocnienie && { polaZaWzmocnienie: v.polaZaWzmocnienie }),
+        ...(v.czesci && { czesci: v.czesci }), ...(v.czesciZaWzmocnienie && { czesciZaWzmocnienie: v.czesciZaWzmocnienie }),
+        ...(v.czesciPodwaja && { czesciPodwaja: true }), ...(v.wybor && { wybor: true }), ...(v.dla && { dla: v.dla }) };
     }
     else if (def.typ === "warunkiPoziomow") v = wpisyPoziomow(s, p => p.warunek?.trim() ? { warunek: p.warunek.trim() } : null);
     else if (def.typ === "poczatek") v = poczatekDoPliku(v);

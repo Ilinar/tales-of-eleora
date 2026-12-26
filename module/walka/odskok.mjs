@@ -6,9 +6,10 @@
  */
 import { SYSTEM_ID } from "../config.mjs";
 import { postacieOdskoku, metryOdskoku } from "../rules/odskok.mjs";
-import { atakZWiadomosci } from "./atak-obszarowy.mjs";
+import { OBSZARY_ZAKLEC } from "../rules/obszary-skutki.mjs";
+import { atakZWiadomosci, obszarZWiadomosci } from "./atak-obszarowy.mjs";
 import { wykonajUMG, zarejestrujWKolejce, uprawniony, wiadomoscDoZapisu } from "../czat/socket.mjs";
-import { obszaryKarty, zetonyWObszarze } from "./obszary.mjs";
+import { obszaryKarty, postacieWObszarze } from "./obszary.mjs";
 import { testStatystyki } from "./testy.mjs";
 import { uwagaOdskoku } from "./zdolnosci.mjs";
 
@@ -18,13 +19,16 @@ const F = (k, d) => game.i18n.format(k, d);
 /** Flaga wiadomości: wyniki Odskoku z tej karty, `[{aktor, nazwa, metry, ukryty?}]`. */
 const FLAGA = "odskoki";
 
-/** Postacie z przyciskiem albo wynikiem Odskoku na tej karcie. */
+/**
+ * Postacie z przyciskiem albo wynikiem Odskoku na tej karcie. Gdy obszar zaklęcia leży na mapie, liczą się tylko ci, którzy
+ * w nim stoją, a nie wskazani przed rzutem (tak jak przy „Nałóż”: walka/efekty-czasowe.mjs → celeZObszaru).
+ */
 function postacie(message) {
   const atak = atakZWiadomosci(message);
   if (!atak) return [];
-  const wObszarze = obszaryKarty(message.id).flatMap(r => zetonyWObszarze(r)).filter(t => t.actor)
-    .map(t => ({ aktor: t.actor.uuid, nazwa: t.name }));
-  return postacieOdskoku(atak, wObszarze, message.getFlag(SYSTEM_ID, FLAGA) ?? []);
+  const regiony = obszaryKarty(message.id);
+  const tylkoObszar = regiony.length && OBSZARY_ZAKLEC.includes(obszarZWiadomosci(message)?.rodzaj);
+  return postacieOdskoku(tylkoObszar ? { ...atak, cele: [] } : atak, postacieWObszarze(regiony), message.getFlag(SYSTEM_ID, FLAGA) ?? []);
 }
 
 /** Zapis wyniku na karcie (u aktywnego MG, przez kolejkę zastosowań). Pierwszy wynik postaci zostaje. */

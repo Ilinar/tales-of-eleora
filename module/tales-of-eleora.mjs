@@ -33,7 +33,7 @@ import { zarejestrujNokaut, podepnijPoNokaucie } from "./walka/nokaut.mjs";
 import { zarejestrujOkrzyki, podepnijDorzniecie } from "./walka/okrzyki.mjs";
 import { podepnijOkazjeMagii } from "./walka/zdarzenia-magii.mjs";
 import { zarejestrujTowarzyszy, podepnijWiez, smiercWiezi, odnowWiez } from "./walka/towarzysze.mjs";
-import { zarejestrujMagie, podepnijSkutekMagii } from "./walka/magia.mjs";
+import { zarejestrujMagie, podepnijSkutekMagii, wczytajObszaryKompendiow } from "./walka/magia.mjs";
 import { podepnijWybuchMocy, zarejestrujEmocje } from "./walka/emocje.mjs";
 import { zarejestrujZnaczniki } from "./walka/znaczniki.mjs";
 import { zarejestrujOsaczenie } from "./walka/osaczenie.mjs";
@@ -214,6 +214,8 @@ Hooks.once("ready", async () => {
   await poprawNastawienie().catch(err => console.error(`${SYSTEM_ID} | nastawienie żetonów`, err));
   // Podstawowe akcje do listy akcji i reakcji na karcie; otwarte karty dostają je po odświeżeniu.
   await wczytajPodstawoweAkcje();
+  // Obszary zaklęć z kompendiów dla starszych kopii zaklęć na kartach postaci.
+  await wczytajObszaryKompendiow().catch(err => console.error(`${SYSTEM_ID} | obszary zaklęć`, err));
   for (const app of foundry.applications.instances.values()) if (app instanceof ArkuszPostaci && app.rendered) app.render();
 });
 

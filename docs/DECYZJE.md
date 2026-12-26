@@ -41,8 +41,10 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
   Śmierć oznacza MG przyciskiem na karcie rany; system tylko podaje wynik. Gdy ustawienie „Tabela ran” jest
   wyłączone, system od razu oznacza postać jako martwą.
 - **Atak obszarowy i Odskok:** atak obszarowy nie nakłada obrażeń ani stanów, zanim postać zdąży odskoczyć. Także przy
-  ustawieniu „System nakłada sam” czeka na kliknięcie „Nałóż”. Karta pokazuje tylko, o ile metrów postać może się
-  ruszyć. O tym, czy wyszła z obszaru, decyduje miejsce żetonu po przesunięciu, więc ocenia to MG, a nie system.
+  ustawieniu „System nakłada sam” i po położeniu obszaru na mapie czeka na kliknięcie „Nałóż”. Zaklęcie jest atakiem
+  obszarowym, gdy ma obszar i zadaje obrażenia. Karta pokazuje tylko, o ile metrów postać może się ruszyć. O tym, czy
+  wyszła z obszaru, decyduje miejsce żetonu po przesunięciu. Ocenia to MG, a system tylko pokazuje „Nałóż” przy tych,
+  którzy stoją w obszarze.
 - **Test sporny poza walką:** dwa gotowe rzuty łączy menu prawego przycisku na czacie, a wynik jest na karcie pierwszego.
   Przed testem umiejętności na cel można się bronić tak jak przed atakiem.
 - **Wspieranie:** pomocnik rzuca po teście, przyciskiem „Wesprzyj”. Domyślnie pomaga jedna postać.
@@ -118,8 +120,14 @@ Gdy decyzja się zmienia, przepisz ją tutaj na nowo. Starej wersji nie zostawia
 - Obszar kładzie na mapie gracz, przyciskiem z karty czatu albo z karty postaci. Żetony w środku stają się celami.
 - Efekt nakłada się przyciskiem „Nałóż”, także gdy ktoś wejdzie w obszar później. System liczy czas obszaru i sam go usuwa.
   Mina i Sztandar nie mają limitu czasu.
+- Zaklęcie z obszarem działa na postacie w położonym obszarze, a nie na zaznaczone przed rzutem. Przy ustawieniu „System
+  nakłada sam” dostają efekt zaraz po położeniu, a prawy klik na karcie go cofa. Wyjątkiem są zaklęcia z obrażeniami:
+  zawsze czekają na „Nałóż”.
 - Minę widzą wszyscy.
 - Rozmiary: Oliwa 3 × 3 pola, Pył 5 × 5, Petarda 5 × 5 w trzech strefach.
+- Rozmiary Arkanów, których tekst strony nie podaje albo podaje inaczej niż obrazek: Sfera i Kontrolowana Sfera 1 metr od
+  środka (3 × 3 pola). Stożek 2 metry i 2 metry więcej za Wzmocnienie, z układem pól z obrazka. Cięcie to punkt zaczepienia
+  i jedno pole po obu jego stronach, a punktem nie musi być mag.
 
 ## Bestie
 

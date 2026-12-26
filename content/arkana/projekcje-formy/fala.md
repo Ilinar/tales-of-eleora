@@ -10,6 +10,6 @@ Słowo Magii Fala tworzy projekcje w formie fali o szerokości 5 metrów i dług
 
 **Wzmocnienie:** Każde wzmocnienie przedłuża zwiększa zasięg Fali o dodatkowe 3 metry.
 
-*W Foundry: karta czatu ma przycisk „Połóż obszar” z pasem szerokim na 5 metrów i długim na 3 metry, o 3 metry dłuższym za każde Wzmocnienie. Punkt zaczepienia leży przed początkiem fali, poza obszarem. Przesuń obszar w miejsce punktu zaczepienia, obróć go kółkiem myszy i kliknij. Żetony w obszarze staną się celami, a przy słowie Intencji z przyciskiem „Nałóż” jej efekt trafi do nich razem z obszarem.*
+*W Foundry: karta czatu ma przycisk „Połóż obszar” z pasem szerokim na 5 metrów i długim na 3 metry, o 3 metry dłuższym za każde Wzmocnienie. Punkt zaczepienia leży przed początkiem fali, poza obszarem. Przesuń obszar w miejsce punktu zaczepienia, obróć go kółkiem myszy z wciśniętym Ctrl i kliknij. Żetony w obszarze staną się celami, a przy słowie Intencji z przyciskiem „Nałóż” jej efekt trafi do nich razem z obszarem.*
 
 Źródło: Postać, część „Magia Arkanów”.

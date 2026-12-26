@@ -17,6 +17,6 @@ Projekcja tworzy Pole Łańcuchów o wielkości 5×5 metrów, które pętają ws
 
 **Wzmocnienie:** Każde wzmocnienie Łańcucha zwiększa jego Siłę o 5.
 
-*W Foundry: kliknij „Połóż obszar” na karcie efektów formuły i połóż kwadrat 5 na 5 metrów, a postacie w nim staną się celami. Potem kliknij „Nałóż” na tej karcie: dostają stan Unieruchomienia z Siłą 5 i 5 więcej za każde Wzmocnienie. Siła zapisuje się w stanie i widać ją w opisie efektu na karcie postaci. Test Zwinności Unieruchomionej postaci (Wyzwolenie) bierze ją jako Trudność, a pod wynikiem jest „Nałóż”: po udanym teście zdejmuje Unieruchomienie, po nieudanym obniża Siłę o liczbę sukcesów. Tyle samo punktów życia ma projekcja (ma też 5 punktów Pancerza); pilnuje ich MG. Gdy ktoś zniszczy projekcję, usuń efekt z karty celu.*
+*W Foundry: kliknij „Połóż obszar” na karcie efektów formuły i połóż kwadrat 5 na 5 metrów, a postacie w nim staną się celami. Potem kliknij „Nałóż” przy nich na tej karcie (przy ustawieniu świata „System nakłada sam” dzieje się to zaraz po położeniu): dostają stan Unieruchomienia z Siłą 5 i 5 więcej za każde Wzmocnienie. Siła zapisuje się w stanie i widać ją w opisie efektu na karcie postaci. Test Zwinności Unieruchomionej postaci (Wyzwolenie) bierze ją jako Trudność, a pod wynikiem jest „Nałóż”: po udanym teście zdejmuje Unieruchomienie, po nieudanym obniża Siłę o liczbę sukcesów. Tyle samo punktów życia ma projekcja (ma też 5 punktów Pancerza); pilnuje ich MG. Gdy ktoś zniszczy projekcję, usuń efekt z karty celu.*
 
 Źródło: Postać, część „Magia Arkanów”.

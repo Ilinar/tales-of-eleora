@@ -33,9 +33,10 @@ import { zdarzenieOkrzyku, zdarzenieUzycia, zPamieci, okrzykiDoPowtorzenia, osta
 import { wierszeObszaruOkrzyku, obszarOkrzyku, zapamietajOkrzykSztandaru } from "./obszary-okrzyki.mjs";
 import { daneObszaruKarty } from "./obszary.mjs";
 import {
-  efektyZaklecia, wierszeInkantacji, darmoweZWierszy, zachowujeKoncentracje, obnizkaPoziomu, poziomPoObnizce, obszarZaklecia
+  efektyZaklecia, wierszeInkantacji, darmoweZWierszy, zachowujeKoncentracje, obnizkaPoziomu, poziomPoObnizce, obszarZaklecia, obszarZKopii, kluczObszaru
 } from "../rules/magia-zdolnosci.mjs";
 import { oknoDialogu } from "../wyglad.mjs";
+import { kompendium } from "../kompendia.mjs";
 import { warunkiZaklecia } from "../rules/zdarzenia-magii.mjs";
 import { zapiszInkantacje, zapiszKoniecFormuly } from "./zdarzenia-magii.mjs";
 import { kluczOkrzyku } from "../rules/znaczniki.mjs";
@@ -62,16 +63,37 @@ export function poziomDlaPostaci(aktor, poziom, kontekst) {
   return { poziom: nowy, napis };
 }
 
+/** Pole `obszar` zaklęć z kompendiów: uuid wpisu i nazwa z grupą (kluczObszaru) → obszar (wczytajObszaryKompendiow). */
+const obszaryKompendiow = new Map();
+
+/**
+ * Przy starcie świata (tales-of-eleora.mjs → ready): obszary zaklęć z kompendiów. Postacie mają kopie zaklęć, więc kopia
+ * sprzed dodania obszaru nie ma go w danych; bierze go wtedy stąd, a danych świata system nie zmienia.
+ */
+export async function wczytajObszaryKompendiow() {
+  for (const nazwa of ["arkana", "wiara", "dzika-magia"]) {
+    const pack = kompendium(nazwa);
+    if (!pack) continue;
+    for (const wpis of await pack.getIndex({ fields: ["system.obszar", "system.grupa"] })) {
+      const obszar = wpis.system?.obszar;
+      if (!obszar?.ksztalt) continue;
+      obszaryKompendiow.set(wpis.uuid ?? pack.getUuid(wpis._id), obszar);
+      obszaryKompendiow.set(kluczObszaru(wpis.name, wpis.system.grupa), obszar);
+    }
+  }
+}
+
 /**
  * Dane przycisku „Połóż obszar” zaklęcia z polem `obszar` (rules/magia-zdolnosci.mjs → obszarZaklecia); null bez
  * obszaru. Rozmiar rośnie z Wzmocnieniami, a efekty z „Nałóż” idą razem z obszarem. `pola`: ile osobnych pól kładzie
  * gracz z karty (Deszcz).
  */
 export function obszarNaKarte(aktor, item, wzmocnienia = 0, nakladanie = [], przesycenia = 0) {
-  const o = obszarZaklecia(item?.system?.obszar, wzmocnienia, przesycenia);
+  const o = obszarZaklecia(obszarZKopii(item, obszaryKompendiow), wzmocnienia, przesycenia);
   if (!o) return null;
   return daneObszaruKarty(aktor, { rodzaj: o.rodzaj, nazwa: item.name, zrodlo: `${aktor.name}: ${item.name}`, nakladanie, metry: o.metry,
-    szerokosc: o.szerokosc, przypnij: o.przypnij, skutki: item.system?.skutkiObszaru ?? null, pola: o.pola ?? 0 });
+    szerokosc: o.szerokosc, przypnij: o.przypnij, skutki: item.system?.skutkiObszaru ?? null, pola: o.pola ?? 0,
+    czesci: o.czesci ?? 0, wybor: !!o.wybor, dla: o.dla ?? "" });
 }
 
 /**

@@ -532,9 +532,13 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
   Głos Boga) i niższy poziom zaklęcia (Szkoła Iluzji). Ulubione Słowo to pozycja +2 kości do zaznaczenia. Mag dostaje
   Podstawową Formułę, a Kapłan i Guślarz Podstawową Inwokację, gdy osiągną pierwszy poziom. Upust Emocji i Potężne
   Rozładowanie podnoszą limit Rozładowania, a Rozładowanie, Oczyszczenie i Wywołanie z listy akcji działają od razu.
-- **Obszar zaklęcia.** 33 zaklęcia i 3 Inwokacje mają na karcie czatu przycisk „Połóż obszar”. Obszar rośnie
+- **Obszar zaklęcia.** 58 zaklęć i 3 Inwokacje mają na karcie czatu przycisk „Połóż obszar”. Obszar rośnie
   z każdym Wzmocnieniem, a aura Inwokacji idzie razem z żetonem. W oknie przedmiotu zaklęcia można ustawić kształt
-  i rozmiar obszaru.
+  i rozmiar obszaru oraz to, na kogo działa.
+- **Sfera, Stożek, Cięcie i inne Projekcje** mają obszar takiego kształtu jak na obrazkach na stronie zasad. Kółko myszy
+  z wciśniętym Ctrl obraca go co 45 stopni. Po położeniu „Nałóż” pokazuje postacie, które stoją w obszarze, a nie zaznaczone przed rzutem.
+  Przy ustawieniu „System nakłada sam” dostają efekt od razu, ale zaklęcie z obrażeniami czeka na „Nałóż”, żeby postacie
+  zdążyły odskoczyć. Magowie, którzy mają te słowa na karcie, nie muszą ich dodawać jeszcze raz.
 - **Deszcz.** Karta efektów formuły z Deszczem ma przycisk „Połóż pola”: kładziesz nim po kolei 10 pól metr na metr
   (10 więcej za każde Wzmocnienie). Prawy przycisk przerywa, a następne kliknięcie kładzie brakujące pola. „Nałóż”
   Intencji nakłada efekt na postać tyle razy, na ilu polach stoi jej żeton; kolejne kliknięcie dodaje jedno nałożenie.
@@ -551,9 +555,10 @@ Treść archetypów, plemion, broni, pancerzy i przedmiotów pochodzi ze strony 
 
 ### Obszary na mapie (sprawdzone automatem w Foundry)
 - **Połóż obszar.** Po rzucie Pyłem, Oliwą albo Petardą karta w czacie ma przycisk „Połóż obszar”. Okienko pozwala
-  zmienić rozmiar, potem obszar idzie za myszą: lewy przycisk go kładzie, prawy anuluje, a kółko obraca stożek i linię.
-  Żetony w obszarze od razu stają się celami, a efekt nakładasz przyciskiem „Nałóż na zaznaczone”. System niczego nie
-  nakłada sam. Po rzucie w miejsce przycisk „Nałóż” jest także po nieudanym teście, bo preparat i tak spada, tylko
+  zmienić rozmiar, potem obszar idzie za myszą: lewy przycisk go kładzie, prawy anuluje, a kółko
+  myszy z wciśniętym Ctrl obraca stożek i linię.
+  Żetony w obszarze od razu stają się celami, a efekt nakładasz przyciskiem „Nałóż na zaznaczone”. Preparatów system
+  nie nakłada sam. Po rzucie w miejsce przycisk „Nałóż” jest także po nieudanym teście, bo preparat i tak spada, tylko
   dalej.
 - **Panel „Obszary na mapie”** w zakładce Bitwa pokazuje obszary postaci na bieżącej scenie: „+” kładzie nowy, a przy
   każdym obszarze są „Zaznacz żetony w obszarze” (gdy ktoś wszedł później), „Nałóż na zaznaczone”, „+1 runda” i „Usuń”.
@@ -589,6 +594,7 @@ przesuwacie sami. Dopiero potem kliknijcie „Nałóż” albo „Zadaj” przy 
 - [ ] To samo bez wskazanego celu: po „Połóż obszar” przycisk „Odskok” ma ten, kto stoi na tym polu.
 - [ ] Fala Mocy, Petarda, Zionięcie i Garłacz: każda postać w obszarze ma „Odskok”, także z konta gracza.
 - [ ] Pieśń i czar leczący z obszarem: przycisku „Odskok” nie ma.
+- [ ] Formuła z Uderzeniem i Sferą: postacie w położonej Sferze mają „Odskok”, a kto z niej wyjdzie, traci swój przycisk „Nałóż”.
 - [ ] Ustawienie „System nakłada sam”: Rozładowanie Gniewu, Fala Mocy i Garłacz niczego nie nakładają, dopóki nie klikniecie.
 
 Automat sprawdził w Foundry pierwsze trzy punkty (na Wilku Alfa, Fali Mocy, Petardzie, Zionięciu i Garłaczu), Pieśń
@@ -1383,6 +1389,16 @@ usuńcie je i przeciągnijcie jeszcze raz z kompendium. Wyjątkiem są tarcze: p
 - [ ] Czarownik na poziomie 4 Rozładowuje do 4 punktów Mocy, na poziomie 8 do 6.
 - [ ] Formuła z Wiązką: karta efektów ma „Połóż obszar” z linią 1 m + 1 m za Wzmocnienie; żetony w obszarze stają się
       celami. Podstawowa Inwokacja kładzie aurę, która idzie z żetonem.
+- [ ] Sfera obejmuje 3 × 3 pola, a z jednym Wzmocnieniem 5 × 5. Stożek i Cięcie dają się obrócić na ukos i wyglądają jak na
+      obrazkach na stronie.
+- [ ] Szlak kładziecie pole po polu (5 pól), Błyskawicę linia po linii (3 linie). Postać w dwóch częściach dostaje efekt raz.
+- [ ] Kontrolowana Sfera, Żywe Łańcuchy i każda formuła z Wyłączeniem: po położeniu okno pyta, na kogo działa zaklęcie.
+- [ ] Formuła Bryzara: po drugiej Alokacji nowa karta też ma „Połóż obszar”. To samo w Formule Mokoszy po drugiej Projekcji.
+- [ ] Ustawienie „System nakłada sam”: Niebezpieczeństwo i Pole Łańcuchów działają na wszystkich w obszarze zaraz po
+      położeniu, a prawy klik na karcie to cofa. Nikt zaznaczony przed rzutem, a stojący poza obszarem, nic nie dostaje.
+- [ ] Mag stworzony na starszej wersji: jego Sfera ma „Połóż obszar” bez dodawania słowa jeszcze raz.
+- [ ] Pieśni i Emanacje bez obrażeń przy „System nakłada sam” trafiają na wszystkich w obszarze, także na wrogów. Cofnijcie
+      zbędne prawym klikiem i napiszcie, przy których zaklęciach to przeszkadza.
 
 ### Poprawki po testach automatem i cofanie prawym klikiem (sprawdzone automatem; sprawdźcie przy stole, czy w grze działa tak samo)
 

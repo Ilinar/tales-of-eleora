@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   parsujBudowe, nastepneMiejsca, czyKoniec, moznaZakonczyc, ocenSlowo, kartaWyzwolenia, wyzwalaZBudowy,
-  trudnoscSlowa, obrazeniaZaPorazke, odchylenieSlowa, pasuje, rodzajSlowa, opisWolnychSlow
+  trudnoscSlowa, obrazeniaZaPorazke, odchylenieSlowa, pasuje, rodzajSlowa, opisWolnychSlow, obszarKarty
 } from "../module/rules/arkana.mjs";
 
 const M = (rodzaj, o = {}) => ({ rodzaj, grupa: "", slowo: "", wiele: false, ...o });
@@ -154,6 +154,27 @@ test("kartaWyzwolenia: które słowa i które nowe", () => {
   assert.equal(kartaWyzwolenia(p, [krok(S.uderzenie, 1), krok(S.zamkniecie, 0)], { koniec: true }), null);
   // Pole „wyzwala” formuły ma pierwszeństwo przed budową.
   assert.equal(kartaWyzwolenia({ ...m, wyzwala: "alokacja" }, k1)?.nowe, 0);
+});
+
+test("obszarKarty: kolejna Alokacja bierze kształt ostatniej Projekcji, kolejna Projekcja niesie wcześniejsze Intencje", () => {
+  const z = (slowo, maObszar = false) => ({ nazwa: slowo.nazwa, rodzaj: rodzajSlowa(slowo), grupa: slowo.grupa, maObszar });
+  const sfera = z({ nazwa: "Sfera", grupa: "projekcje-formy" }, true), wiazka = z({ nazwa: "Wiązka", grupa: "projekcje-formy" }, true);
+  const uderzenie = z(S.uderzenie), odrzucenie = z(S.odrzucenie), pocisk = z(S.pocisk), naSiebie = z(S.naSiebie), naDlon = z(S.naDlon), ogien = z(S.ogien);
+  // Podstawowa: Projekcja i Intencja trafiają w obszar, Alokacja (Na Dłoń działa na maga) nie.
+  assert.deepEqual(obszarKarty([uderzenie, sfera, naDlon], 0), { zrodlo: 1, wObszarze: [0, 1] });
+  assert.deepEqual(obszarKarty([uderzenie, pocisk, naSiebie], 0), { zrodlo: -1, wObszarze: [] }, "Pocisk nie ma obszaru");
+  // Bryzara: druga Alokacja.
+  const b = [sfera, uderzenie, naSiebie, naSiebie];
+  assert.deepEqual(obszarKarty(b, 0), { zrodlo: 0, wObszarze: [0, 1] });
+  assert.deepEqual(obszarKarty(b, 3), { zrodlo: 0, wObszarze: [0, 1] });
+  assert.deepEqual(obszarKarty([pocisk, uderzenie, naSiebie, naSiebie], 3).zrodlo, -1);
+  // Mokoszy: druga Projekcja niesie Intencję i Żywioł, ale nie efekt poprzedniej Projekcji.
+  assert.deepEqual(obszarKarty([uderzenie, naSiebie, sfera, ogien, wiazka], 3), { zrodlo: 4, wObszarze: [0, 3, 4] });
+  assert.deepEqual(obszarKarty([uderzenie, naSiebie, sfera, pocisk], 3), { zrodlo: -1, wObszarze: [] }, "nowa Projekcja bez obszaru");
+  assert.deepEqual(obszarKarty([ogien, uderzenie, naSiebie, sfera, wiazka], 4).wObszarze, [0, 1, 4]);
+  // Pętająca: sama nowa Intencja nie dostaje obszaru.
+  assert.equal(obszarKarty([sfera, naSiebie, uderzenie, odrzucenie], 3).zrodlo, -1);
+  assert.deepEqual(obszarKarty([], 0), { zrodlo: -1, wObszarze: [] });
 });
 
 test("trudnoscSlowa: Poziom, własna Trudność i Wzmocnienia", () => {

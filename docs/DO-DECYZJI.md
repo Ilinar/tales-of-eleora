@@ -61,10 +61,42 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Wezwania i Doksologie ze stanami** mają stan bez limitu tur (kończy się według zasad stanu); efekty premii trwają
   do następnej tury rzucającego. Nazwy robocze Litanii bez nazwy i z powtórzoną nazwą są w dopiskach „W Foundry”.
   Zmiana: pliki `content/wiara/`.
-- **Projekcje Formy i Iluzji bez przycisku „Połóż obszar”** (wszystkie poza Wiązką, Falą, Bliskim, Falującą
-  Ziemią, Labiryntem i Ścianą): gracz wyznacza obszar i zaznacza cele przed „Nałóż”. Obszar dopisuje się polem
-  `obszar:` w nagłówku pliku. Iluzje z obrażeniami na początku tury
-  przeciwnika (Zbrojny, Bestia, Oddział) i Bliski bez efektu w nagłówku, bo system zadałby je od razu; nakłada MG.
+- **Iluzje z obrażeniami na początku tury przeciwnika** (Zbrojny, Bestia, Oddział) i Bliski nie mają efektu w nagłówku, bo
+  system zadałby obrażenia od razu; nakłada MG. Zmiana: `content/arkana/projekcje-iluzji/`.
+- **Kształty Projekcji Formy na kratce kwadratowej.** Stożek położony na ukos to kwadrat, który dotyka punktu zaczepienia
+  rogiem. Pole punktu zaczepienia nie należy do Stożka, Trójzęba i Gwiazdy. Trójząb to linia w wybranym kierunku i dwie na
+  ukos obok niej. Kwadrat (Dłoń Bryzara, Baldachim Cieni, Sceneria, Budowla) ma punkt zaczepienia w rogu i cztery
+  ułożenia. Ten sam układ pól ma każdy stożek, także Zionięcie i Trujący Rzyg. Bok i promień kształtu mają najwyżej 50 pól.
+  Na heksach i bez siatki kształty są przybliżone liniami, stożkiem i kwadratem Foundry. Inna możliwość: węższy
+  Trójząb albo punkt zaczepienia w obszarze. Zmiana: `polaKsztaltu` w `module/rules/obszary.mjs`.
+- **Rozmiary przyjęte:** Niebezpieczeństwo to koło o promieniu 1 metra, a Baldachim Cieni kwadrat 3 na 3 metry. Zmiana: pole
+  `obszar` w `content/arkana/projekcje-iluzji/`.
+- **Szlak i Błyskawica** to jeden obszar z kilku części, więc postać, która stoi w dwóch, dostaje efekt raz. Tego, czy
+  część zaczyna się tam, gdzie skończyła się poprzednia, pilnuje gracz. Inna możliwość: ostrzeżenie. Zmiana: pole
+  `czesci` w pliku słowa, `polozObszar` w `module/walka/obszary.mjs`.
+- **Okno „na kogo działa”** (Kontrolowana Sfera, Żywe Łańcuchy i każda formuła ze słowem Wyłączenie) zapisuje wybrane
+  postacie. Kto wejdzie w obszar później, nie jest wybrany i zostaje mu „Nałóż na zaznaczone”. Zamknięcie okna anuluje
+  położenie. Przy Deszczu okno pyta o tę samą postać tylko raz. Liczby odznaczonych przy Wyłączeniu system nie sprawdza.
+  Inna możliwość: pytanie o każdego, kto wejdzie. Zmiana: `oknoWyboru` w `module/walka/obszary.mjs`.
+- **Na kogo działa obszar.** Pole `obszar.dla` mówi, czy zaklęcie działa na wszystkich w obszarze, na sojuszników,
+  na przeciwników czy na wszystkich oprócz rzucającego. Bez niego ustawienie „System nakłada sam” dawałoby premie Inwokacji
+  Obronnej także wrogom. Kto jest sojusznikiem, mówi nastawienie żetonu. Inna możliwość: efekt zawsze na wszystkich,
+  a gracz cofa zbędne. Zmiana: pole `dla` w pliku zaklęcia, `obszarDotyczy` w `module/rules/obszary.mjs`.
+- **„System nakłada sam” po położeniu obszaru.** Efekt dostają ci, którzy stoją w obszarze w chwili położenia. Kto wejdzie
+  później albo na kogo gracz przesunie obszar, ma na karcie przycisk „Nałóż”. Żetonów ukrytych przez MG system nie
+  obejmuje sam, a gracz nie widzi ich na przyciskach. Porażka odwrócona Kością Heroizmu już po położeniu obszaru niczego
+  sama nie nakłada. Inna możliwość: efekt także przy wejściu. Zmiana: `nalozPoObszarze` w `module/walka/efekty-czasowe.mjs`.
+- **Dopóki obszar nie leży na mapie,** karta ma przyciski „Nałóż” dla postaci wskazanych przed rzutem, a gdy nikogo nie
+  wskazano, „Nałóż na zaznaczone”. Efekt można więc nałożyć ręcznie także bez mapy. „System nakłada sam” czeka na
+  położenie obszaru i nie nakłada efektu na wskazanych przed rzutem. Zmiana: `czekaNaObszar`
+  w `module/walka/efekty-czasowe.mjs`.
+- **Kolejna Alokacja albo Projekcja w formule** (Bryzara, Wolna, Mokoszy) daje kartę z nowym przyciskiem „Połóż obszar”.
+  W nowym miejscu działają wszystkie Intencje i Słowa Żywiołów tej formuły. „System nakłada sam” pomija postać, którą ta
+  formuła trafiła już w tej turze. Nowa Intencja bez nowej Alokacji i Projekcji nie daje przycisku. Zmiana: `obszarKarty`
+  w `module/rules/arkana.mjs`.
+- **Zaklęcia dodane do karty postaci wcześniej** nie mają zapisanego obszaru, więc system bierze go z kompendium. Karty się
+  przy tym nie zmieniają. Kto celowo usunął obszar ze Słowa Mocy, zobaczy go znowu. Zmiana: `obszarZKopii`
+  w `module/rules/magia-zdolnosci.mjs`.
 - **Siła Projekcji Pętających** (Sznur, Łańcuch, Pole Łańcuchów, Żywe Łańcuchy) to Trudność Wyzwolenia i punkty życia
   projekcji, nie poziom stanu; Unieruchomienie do Wyzwolenia. Zmiana: pliki `content/arkana/projekcje-petajace/`.
 - **Projekcje Transformacji** działają bez limitu tur na celu Przemiany; gracz zdejmuje efekt po końcu zaklęcia.
@@ -978,8 +1010,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Święty Ferwor** dostał kartę z przyciskiem przy drugim Wezwaniu w turze zamiast licznika `wezwaniaTura` z planu:
   przycisk od razu otwiera atak, a licznik i tak nic by nie zaznaczał. Liczą się też Wezwania nieudane. Zmiana:
   `zapiszInkantacje` w `module/walka/zdarzenia-magii.mjs`.
-- **Siła Pływu i Formuła Bryzara**: trafieni to postacie wskazane klawiszem T w chwili karty efektów formuły (Siła
-  Pływu) albo okna Alokacji (Bryzar). Obszaru bez postaci system nie porównuje. Ostrzeżenie Bryzara działa przy każdej
+- **Siła Pływu i Formuła Bryzara**: trafieni to postacie w położonym obszarze, a przy Projekcji bez obszaru wskazane
+  klawiszem T w chwili karty efektów formuły (Siła Pływu) albo okna Alokacji (Bryzar). Dopóki gracz nie położy obszaru,
+  system nie wie, kogo trafiła formuła. Obszaru bez postaci system nie porównuje. Ostrzeżenie Bryzara działa przy każdej
   formule, w której Alokacja pada drugi raz w turze. Zmiana: `poKarcieEfektow`, `uwagiSlowa`, `ostatnieSlowa`.
 - **Taktyka Magiczna**: „wyzwolenie zaklęcia” to karta efektów formuły (także przy „Zakończ”) i każde słowo poza
   formułą. Zmiana: `poKarcieEfektow` w `module/walka/zdarzenia-magii.mjs`.
