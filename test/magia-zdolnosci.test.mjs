@@ -153,6 +153,16 @@ test("części jednego obszaru: Szlak rośnie o 5, Błyskawica się rozdwaja, gr
   assert.equal(obszarZaklecia({ ksztalt: "kolo", dla: "nieznane" }).dla, undefined);
 });
 
+test("zaklęcia, które działają dopiero przy ruchu, na początku tury albo po reakcji, nie nakładają się same po położeniu", () => {
+  const katalog = new URL("../content/dzika-magia/", import.meta.url);
+  const czekaja = fs.readdirSync(katalog, { recursive: true }).filter(f => f.endsWith(".md"))
+    .map(f => fs.readFileSync(new URL(String(f).replaceAll("\\", "/"), katalog), "utf8")).filter(t => /^obszar:.*\bczeka: true/m.test(t))
+    .map(t => /^nazwa: (.+?)\s*$/m.exec(t)[1]).sort((a, b) => a.localeCompare(b, "pl"));
+  assert.deepEqual(czekaja, ["Grzęzawisko Osłabienia", "Senność", "Żar"]);
+  assert.equal(obszarZaklecia({ ksztalt: "linia", metry: 2, czeka: true }).czeka, true);
+  assert.equal("czeka" in obszarZaklecia({ ksztalt: "linia", metry: 2 }), false);
+});
+
 test("stara kopia słowa na karcie postaci: obszar z kompendium po wpisie, potem po nazwie i grupie", () => {
   const sfera = { ksztalt: "kolo", metry: 1 }, ciecie = { ksztalt: "ciecie", metry: 1 }, aura = { ksztalt: "aura", metry: 1, dla: "sojusznicy" };
   const spis = new Map([["Compendium.x.arkana.Item.s", sfera], [kluczObszaru("Sfera", "projekcje-formy"), sfera],
@@ -168,6 +178,11 @@ test("stara kopia słowa na karcie postaci: obszar z kompendium po wpisie, potem
   assert.deepEqual(obszarZKopii(inwokacja, spis), { ksztalt: "aura", metry: 4, dla: "sojusznicy" }, "z kompendium tylko „dla”");
   assert.equal(obszarZKopii({ ...inwokacja, system: { obszar: { ksztalt: "" } } }, spis).ksztalt, "", "tylko Słowa Mocy biorą kształt");
   assert.equal(obszarZKopii(null, spis), undefined);
+  // Żar sprzed pola `czeka`: dawny rozmiar zostaje, a „działa później” przychodzi z kompendium.
+  const zar = { name: "Żar", type: "emanacja", system: { obszar: { ksztalt: "kolo", metry: 1, dla: "", czeka: false } } };
+  assert.deepEqual(obszarZKopii(zar, new Map([[kluczObszaru("Żar"), { ksztalt: "linia", metry: 2, dla: "", czeka: true }]])),
+    { ksztalt: "kolo", metry: 1, dla: "", czeka: true });
+  assert.equal(obszarZKopii(zar, new Map()), zar.system.obszar);
 });
 
 test("treść: obszary Projekcji ze strony i z obrazków", () => {

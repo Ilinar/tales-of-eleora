@@ -384,8 +384,9 @@ async function poWyladowaniu(aktor, item, r, { darmowe, tylkoSojusznicy, sukcesy
     ...(tylkoSojusznicy ? { tylkoSojusznicy: true } : {}) } : null;
   if (!nakladanie) tekst.push(`<p><em>${esc(L("EL.Wiara.bezEfektu"))}</em></p>`);
   const obszar = obszarNaKarte(aktor, item, wz.wzmocnienia, nakladanie, r.przesycenia);
-  // `uzycie`: przy ustawieniu „System nakłada sam” efekt trafia na zaznaczone cele bez klikania, jak w Wierze.
-  await naCzat(tekst.join(""), { aktor, nakladanie: nakladanie ? [{ ...nakladanie, uzycie: true }] : null, flagi: obszar ? { obszar } : {} });
+  // `uzycie`: przy ustawieniu „System nakłada sam” efekt trafia na zaznaczone cele bez klikania, jak w Wierze. Bez tego
+  // znacznika zostaje efekt, który działa dopiero później (`obszar.czeka`: Senność po reakcji postaci).
+  await naCzat(tekst.join(""), { aktor, nakladanie: nakladanie ? [{ ...nakladanie, ...(item.system.obszar?.czeka ? {} : { uzycie: true }) }] : null, flagi: obszar ? { obszar } : {} });
   if (!czySkupiona(emocje)) await koniecZaklecia(aktor);
 }
 

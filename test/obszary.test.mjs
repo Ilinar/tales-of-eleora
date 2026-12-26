@@ -373,7 +373,11 @@ test("prośba gracza: kształt z pól ma same liczby całkowite, bez powtórzeń
   }
   assert.deepEqual(ksztaltZProsby({ type: "rectangle", x: 1, y: 2, width: 0, height: "300", anchorX: 9, rotation: 45 }),
     { type: "rectangle", x: 1, y: 2, width: 1, height: 300, anchorX: 0, anchorY: 0, rotation: 45, gridBased: true });
-  const region = shapes => daneRegionuZProsby({ shapes, flags: { sys: { obszar: { rodzaj: "zaklecieKwadrat" } } } }, { system: "sys", widocznosci: [2] });
+  assert.equal(ksztaltZProsby({ type: "grid", offsets: [{ i: 9e15, j: 0 }] }), null, "pole daleko poza sceną");
+  assert.deepEqual(["cone", "line", "rectangle"].map(type => { const k = ksztaltZProsby({ type, radius: 1e9, length: 1e9, width: 1e9, height: 5 }, 4000); return [k.radius, k.length, k.width, k.height]; }),
+    [[4000, undefined, undefined, undefined], [undefined, 4000, 4000, undefined], [undefined, undefined, 4000, 5]], "rozmiar przycięty do granicy ze sceny");
+  const region = (shapes, o = {}) => daneRegionuZProsby({ shapes, flags: { sys: { obszar: { rodzaj: "zaklecieKwadrat" } } } }, { system: "sys", widocznosci: [2], ...o });
+  assert.equal(region([{ type: "rectangle", width: 1e9, height: 1 }], { granica: 3000 }).shapes[0].width, 3000);
   const jedno = { type: "grid", offsets: [{ i: 0, j: 0 }], origin: { x: 50, y: 50 } };
   assert.equal(region(Array(5).fill(jedno)).shapes.length, 5, "części Szlaku zostają");
   assert.equal(region(Array(MAKS_KSZTALTOW + 1).fill(jedno)), null, "za dużo kształtów");

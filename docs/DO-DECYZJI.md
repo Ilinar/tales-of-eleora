@@ -81,7 +81,9 @@ Każdy wpis mówi: co wybrano, jakie są inne możliwości i gdzie to zmienić.
 - **Emanacje w polach** (Mdłości, Nosiciel, Popiół, Wulkan, Żar, Grzęzawisko, Trujące Błota, Senność, Ukochani):
   „Nałóż” klika gracz albo MG przy każdym wejściu do pola lub początku tury w nim. Gorączka: „Nałóż” daje Osłabienie,
   2 obrażenia na początku tury zadaje MG. Zawahanie (1 Smutku i 1 Strachu) i Fascynacja (1 Strachu i 1 Radości) mają
-  wymagania przyjęte do odpowiedzi autora. Zmiana: pliki `content/dzika-magia/`.
+  wymagania przyjęte do odpowiedzi autora. Żar, Grzęzawisko i Senność działają dopiero przy ruchu, na początku tury albo po
+  reakcji, więc przy „System nakłada sam” też czekają na „Nałóż” (`czeka: true` w polu `obszar`). Zmiana: pliki
+  `content/dzika-magia/`.
 - **Emanacje z Atakiem Okazyjnym** (Płomienny Zamach, Grzmot, Cięcie Tafli, Wichrowa Włócznia, Uskrzydlona Szarża):
   gracz nakłada je na siebie do końca swojej tury; premia działa tylko przy Ataku Okazyjnym. Zaklęcia Umysłu trwają
   do Wyzwolenia; Emanacje bez czasu do końca rundy. Dwie Inspiracje mają pliki `inspiracja-poziom-1.md`

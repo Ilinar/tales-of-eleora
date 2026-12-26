@@ -426,7 +426,7 @@ jest bestią albo bestia ma na nim znacznik Celowania. Nocny Łowca zdejmuje kar
 istnieją w Foundry. Dziesięć bestii nie ma własnej ikony i pokazuje domyślny portret: Puchacz, Puszczyk, Sokół
 Turiański, Orzeł, Orzeł Biały – Srebrzyc, Kruk, Krugar, Bazyliszek, Strzyga i Płanetnik.
 
-**Okrzyki bestii** (nowe po wersji 0.14.0, sprawdzone automatem w Foundry). Karta bestii ma ramkę „Okrzyki”. Kliknijcie „+”,
+**Okrzyki bestii** (sprawdzone automatem w Foundry). Karta bestii ma ramkę „Okrzyki”. Kliknijcie „+”,
 wybierzcie okrzyk, zaznaczcie cel i kliknijcie A (za Akcję) albo R (za Reakcję). Bestia rzuca tyloma kośćmi, ile ma Ataku,
 a cel odpowiada Hartem. Obok „Przygotowania” jest przycisk „Brudne Sztuczki”: zabiera Reakcję i wysyła opis do czatu.
 **Gryfa, który jest już w waszym świecie, przeciągnijcie jeszcze raz z kompendium,** bo stary nie rzuca na Rozpraszający Krzyk.
@@ -1692,7 +1692,7 @@ Zmienione wpisy trzeba dodać do postaci na nowo z kompendium (bronie, atuty i t
       stoją w obszarze Inwokacji, i kliknijcie „Nałóż”: Zmrożenie (Mroźny Płomieniu) albo Osłabienie (Poskromicielu Silnych)
       rośnie o 1 poziom, najwyżej do 3. Napiszcie, czy to nie za mocne.
 
-### Atak Okazyjny za Przeładowanie i krytyczną porażkę (nowe po wersji 0.14.0, do sprawdzenia przy stole)
+### Atak Okazyjny za Przeładowanie i krytyczną porażkę (do sprawdzenia przy stole)
 
 Gdy w walce ktoś przeładowuje obok wroga z bronią białą w ręku (bestia liczy się zawsze), karta Przeładowania w czacie ma
 przycisk „Atak Okazyjny” dla każdego takiego wroga. Przycisk widzą MG i gracz, do którego należy atakujący. Klik zabiera
@@ -1728,12 +1728,10 @@ Tak samo działa krytyczna porażka w walce, czyli rzut bez żadnego sukcesu: pr
 
 ## Znane ograniczenia
 
-- W wersji 0.14.0 nie da się utworzyć własnego archetypu ani typu („Stwórz własny wpis”): Foundry odrzuca wpis. Poprawka
-  będzie w następnej wersji.
-- W wersji 0.14.0 pole Deszczu kładzie się między kratkami i może trafić dwie sąsiednie postacie. Poprawka będzie
-  w następnej wersji.
 - Gdy okno testu Inkantacji jest długo otwarte, a MG w tym czasie skończy turę i zaklęcie się zerwie, rzut dopisze słowo
   do zerwanego zaklęcia. Zamykajcie okno przed zmianą tury.
+- Formuły Bryzara i Mokoszy: połóżcie obszar pierwszego słowa, zanim padnie drugie. Gdy oba obszary położycie dopiero potem,
+  a trwa ustawienie „System nakłada sam”, postać stojąca w obu dostanie efekt dwa razy. Cofa to prawy klik.
 - Gdy MG i gracz klikną Wybuch Mocy w tej samej chwili, powstaną dwa rzuty. Drugi usuńcie z czatu.
 - Gdy dwa okrzyki „Tam!” zsumowały Odsłonięcie, a ktoś nałoży mocniejszy wynik ze starszej wiadomości, zostaje tylko
   wynik z tej wiadomości. Poprawcie poziom ręcznie.

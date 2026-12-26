@@ -13,7 +13,7 @@ czasowy:
   stany:
     - stan: podpalenie
       poziom: 2
-obszar: { ksztalt: linia, metry: 2, szerokosc: 3, zaPrzesycenie: 1, szerokoscZaPrzesycenie: 2 }   # pas 3 m szeroki i 2 m długi z obrazka na stronie; za Przesycenie 1 m dłuższy i o jedno pole szerszy z każdego boku
+obszar: { ksztalt: linia, metry: 2, szerokosc: 3, zaPrzesycenie: 1, szerokoscZaPrzesycenie: 2, czeka: true }   # pas 3 m szeroki i 2 m długi z obrazka na stronie; za Przesycenie 1 m dłuższy i o jedno pole szerszy z każdego boku
 # Karta w czacie, gdy żeton porusza się w obszarze: każda postać dostaje ją raz.
 skutkiObszaru:
   raz: true

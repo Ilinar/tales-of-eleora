@@ -93,7 +93,7 @@ export function obszarNaKarte(aktor, item, wzmocnienia = 0, nakladanie = [], prz
   if (!o) return null;
   return daneObszaruKarty(aktor, { rodzaj: o.rodzaj, nazwa: item.name, zrodlo: `${aktor.name}: ${item.name}`, nakladanie, metry: o.metry,
     szerokosc: o.szerokosc, przypnij: o.przypnij, skutki: item.system?.skutkiObszaru ?? null, pola: o.pola ?? 0,
-    czesci: o.czesci ?? 0, wybor: !!o.wybor, dla: o.dla ?? "" });
+    czesci: o.czesci ?? 0, wybor: !!o.wybor, czeka: !!o.czeka, dla: o.dla ?? "" });
 }
 
 /**

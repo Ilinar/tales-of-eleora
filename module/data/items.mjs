@@ -56,12 +56,13 @@ const efekty = () => new f.ArrayField(new f.SchemaField({
  * Deszcz: 10 pól 1 × 1 m) i `polaZaWzmocnienie` (pola więcej za każde Wzmocnienie), `czesci` (z ilu kształtów składa
  * się jeden obszar, 0 albo 1 = z jednego; Szlak: 5), `czesciZaWzmocnienie` (części więcej za każde Wzmocnienie),
  * `czesciPodwaja` (każde Wzmocnienie rozdwaja końcowe części: Błyskawica), `wybor` (po położeniu mag wskazuje, na kogo
- * z obszaru zaklęcie działa) i `dla` (config.DLA_KOGO_OBSZAR, „” = dla wszystkich w obszarze).
+ * z obszaru zaklęcie działa), `czeka` (efekt nie działa od razu po położeniu, tylko np. przy ruchu w obszarze, więc „System
+ * nakłada sam” go nie nakłada: Żar) i `dla` (config.DLA_KOGO_OBSZAR, „” = dla wszystkich w obszarze).
  */
 const obszarZaklecia = () => new f.SchemaField({
   ksztalt: tekst(), metry: ulamek(0), zaWzmocnienie: ulamek(0), zaPrzesycenie: ulamek(0), szerokosc: ulamek(0), szerokoscZaPrzesycenie: ulamek(0),
   pola: liczba(0, { min: 0 }), polaZaWzmocnienie: liczba(0, { min: 0 }),
-  czesci: liczba(0, { min: 0 }), czesciZaWzmocnienie: liczba(0, { min: 0 }), czesciPodwaja: new f.BooleanField(), wybor: new f.BooleanField(), dla: tekst()
+  czesci: liczba(0, { min: 0 }), czesciZaWzmocnienie: liczba(0, { min: 0 }), czesciPodwaja: new f.BooleanField(), wybor: new f.BooleanField(), czeka: new f.BooleanField(), dla: tekst()
 });
 
 /**

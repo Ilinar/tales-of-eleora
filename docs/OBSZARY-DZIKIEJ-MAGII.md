@@ -8,7 +8,8 @@ Jak kłaść:
 - **Aura** układa się sama wokół ciebie i idzie z twoim żetonem.
 - **Stożek**: ustaw kursor na swoim polu. Obszar zaczyna się na polu obok.
 - **Pas i linia**: ustaw kursor na krawędzi swojego pola, od której mają się zacząć.
-- Kółko myszy z wciśniętym Ctrl obraca stożek, pas, linię i rząd pól.
+- Kółko myszy z wciśniętym Ctrl obraca stożek, pas, linię i rząd pól. Pas i linię szybciej obrócisz z klawiszem Shift: na ukos
+  to trzy ruchy kółka.
 
 Rozmiary podajemy dla rzutu bez Przesyceń, a po przecinku to, o ile rosną za każde Przesycenie. „Szerszy” znaczy: o jedno pole
 z każdego boku.

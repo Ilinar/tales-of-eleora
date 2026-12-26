@@ -343,11 +343,10 @@ export async function polozObszar(aktor, { rodzaj, nazwa = "", zrodlo = "", nakl
   if (wybor) {
     const podglad = new CONFIG.Region.documentClass(foundry.utils.deepClone(dokument), { parent: canvas.scene });
     const wSrodku = postacieWObszarze(podglad, { widoczne: !game.user.isGM });
-    if (wSrodku.length) {
-      const wybrani = await oknoWyboru(dane.nazwa, wSrodku, odpowiedzi);
-      if (!wybrani) return null;
-      flaga.wybrani = wybrani;
-    }
+    // Bez postaci w środku nie ma o co pytać, a kto wejdzie później, też nie jest wybrany.
+    const wybrani = wSrodku.length ? await oknoWyboru(dane.nazwa, wSrodku, odpowiedzi) : [];
+    if (!wybrani) return null;
+    flaga.wybrani = wybrani;
   }
 
   // Po zapisie: cele, hak rodzaju i znak „położono” na karcie czatu. Region od MG po czasie prośby dostaje to samo.
@@ -419,6 +418,7 @@ async function utworzZProsby({ scena, dane }, nadawca) {
   const czyste = daneRegionuZProsby(dane, {
     system: SYSTEM_ID, widocznosci: Object.values(CONST.REGION_VISIBILITY), widocznosc: CONST.REGION_VISIBILITY.ALWAYS,
     ownership: wlasnoscObszaru(aktor, kto.id), token: przypnij?.id ?? null, hidden: !!przypnij?.hidden,
+    granica: 2 * Math.max(s.dimensions?.width ?? s.width, s.dimensions?.height ?? s.height) || undefined,
     poziomy: [...(s.levels?.keys?.() ?? [])]
   });
   if (czyste) await CONFIG.Region.documentClass.create(czyste, { parent: s });
@@ -547,14 +547,14 @@ export async function polozZKarty(aktor) {
  *   szerokosc?: number|null, przypnij?: boolean, skutki?: object|null, pola?: number, czesci?: number, wybor?: boolean, dla?: string}} o  `skutki`: pole `skutkiObszaru` źródła (karta
  *   w czacie dla postaci, która w obszarze stoi, wchodzi albo z niego wychodzi: walka/obszary-skutki.mjs); `pola`: ile
  *   osobnych obszarów kładzie przycisk po kolei (Deszcz), gdy więcej niż 1; `czesci`: z ilu kształtów składa się obszar
- *   (Szlak); `wybor`: mag wskazuje, na kogo działa; `dla`: config.DLA_KOGO_OBSZAR
+ *   (Szlak); `wybor`: mag wskazuje, na kogo działa; `czeka`: efektu nie nakłada się sam po położeniu; `dla`: config.DLA_KOGO_OBSZAR
  */
 export function daneObszaruKarty(aktor, { rodzaj, nazwa = "", zrodlo = "", nakladanie = [], metry = null, poziom = 0, szerokosc = null, przypnij = false,
-  skutki = null, pola = 0, czesci = 0, wybor = false, dla = "" } = {}) {
+  skutki = null, pola = 0, czesci = 0, wybor = false, czeka = false, dla = "" } = {}) {
   if (!OBSZARY[rodzaj]) return null;
   const s = skutkiDoFlagi(skutki);
   return { aktor: aktor.uuid, rodzaj, nazwa, zrodlo, metry, poziom, ...(szerokosc ? { szerokosc } : {}), ...(przypnij ? { przypnij: true } : {}),
-    ...(pola > 1 ? { pola } : {}), ...(czesci > 1 ? { czesci } : {}), ...(wybor ? { wybor: true } : {}), ...(dla ? { dla } : {}),
+    ...(pola > 1 ? { pola } : {}), ...(czesci > 1 ? { czesci } : {}), ...(wybor ? { wybor: true } : {}), ...(czeka ? { czeka: true } : {}), ...(dla ? { dla } : {}),
     ...(s ? { skutki: s } : {}),
     nakladanie: [nakladanie].flat().filter(Boolean).map(({ cele, ...d }) => ({ ...d, cele: [] })) };
 }
@@ -708,7 +708,10 @@ function odswiezKartyObszarow(scena) {
 }
 
 export function zarejestrujObszary() {
-  const poRuchu = foundry.utils.debounce(odswiezKartyObszarow, 250);
+  // Żetony mogą ruszyć się na kilku scenach naraz: karty każdej z nich rysują się od nowa.
+  const sceny = new Set();
+  const odswiezSceny = foundry.utils.debounce(() => { const lista = [...sceny]; sceny.clear(); lista.forEach(odswiezKartyObszarow); }, 250);
+  const poRuchu = scena => { if (scena) { sceny.add(scena); odswiezSceny(); } };
   zarejestruj("utworzObszar", utworzZProsby);
   zarejestruj("zmienObszar", zmienZProsby);
   zarejestruj("obszarPolozony", oznaczZProsby);

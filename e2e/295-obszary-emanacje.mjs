@@ -73,13 +73,13 @@ async function wyladuj(nazwa, emocje, przesycenia) {
   return m;
 }
 /** Klik na polu po obrocie kółkiem z wciśniętym Ctrl (`ruchy` × 45°). */
-async function klikObrocony(p, x, y, ruchy) {
+async function klikObrocony(p, x, y, ruchy, klawisz = "Control") {
   await p.evaluate(() => canvas.pan({ x: 800, y: 500, scale: 0.6 })); await czekaj(800);
   const xy = await p.evaluate(([x, y]) => canvas.clientCoordinatesFromCanvas(canvas.grid.getCenterPoint({ i: y, j: x })), [x, y]);
   await p.mouse.move(xy.x - 30, xy.y - 30); await p.mouse.move(xy.x, xy.y, { steps: 5 }); await czekaj(300);
-  await p.keyboard.down("Control");
+  await p.keyboard.down(klawisz);
   for (let i = 0; i < ruchy; i++) { await p.mouse.wheel(0, 100); await czekaj(200); }
-  await p.keyboard.up("Control"); await czekaj(200);
+  await p.keyboard.up(klawisz); await czekaj(200);
   await p.mouse.click(xy.x, xy.y); await czekaj(900);
 }
 /** „Połóż obszar” na karcie i okienko rozmiaru; `klik` kładzie obszar myszą (aura jej nie potrzebuje). */
@@ -102,7 +102,8 @@ await krok("przygotuj", async () => {
   for (const n of [SOJ, WROG, POZA]) await postac(mg, n, { gracz: "Gracz2" });
   // Najpierw aktywna scena i gotowa mapa, dopiero potem żetony: inaczej się nie rysują.
   await scena(mg, MAPA, { type: 1 });
-  await mg.evaluate(n => game.scenes.getName(n).activate(), MAPA);
+  // Gracz ma widzieć całą mapę: celami stają się tylko żetony, które widzi.
+  await mg.evaluate(async n => { const s = game.scenes.getName(n); await s.update({ tokenVision: false }); await s.activate(); }, MAPA);
   for (const p of [mg, gr]) await p.waitForFunction(n => canvas.ready && canvas.scene?.name === n, MAPA, { timeout: 40000 });
   await zetony(mg, Object.entries(MIEJSCA).map(([n, [c, r]]) => ({ n, r, c, d: n === WROG || n === POZA ? -1 : 1 })));
   await gr.waitForFunction(l => l.every(n => canvas.tokens.placeables.some(t => t.name === n)), WSZYSCY, { timeout: 15000 });
@@ -125,7 +126,7 @@ await krok("Żar z 1 Przesyceniem: pas 3 m długi i 5 m szeroki", async () => {
   await gr.screenshot({ path: OUT + "295-zar.png" }).catch(() => {});
   await czysc();
   const ukos = await wyladuj("Żar", { gniew: 1, smutek: 1 }, 0);
-  const u = await poloz(ukos.id, () => klikObrocony(gr, 4.5, 4.5, 3));
+  const u = await poloz(ukos.id, () => klikObrocony(gr, 4.5, 4.5, 3, "Shift"));
   R.info("Żar na ukos (kursor na rogu pola 5, 5): " + JSON.stringify(u?.pola));
   await gr.screenshot({ path: OUT + "295-zar-ukos.png" }).catch(() => {});
 });
@@ -181,6 +182,18 @@ await krok("Emanacja z obrażeniami przy „System nakłada sam” czeka na „N
   R.ok("po położeniu nadal bez obrażeń", await fiz(WROG) === 0, await fiz(WROG));
   await wRamce(gr, m.id, "Dzikie Cięcie", `Nałóż: ${WROG}`);
   R.ok("obrażenia są po kliknięciu", await az(async () => (await fiz(WROG)) > 0), await fiz(WROG));
+});
+
+await krok("Żar przy „System nakłada sam”: Podpalenie czeka na „Nałóż”, bo działa dopiero przy ruchu", async () => {
+  await odNowa("samo"); await cel(gr);
+  const pali = () => mg.evaluate(n => canvas.tokens.placeables.find(t => t.name === n).actor.stany?.podpalenie ?? 0, WROG);
+  const m = await wyladuj("Żar", { gniew: 1, smutek: 1 }, 0);
+  await poloz(m.id, () => klikPole(gr, 4.5, 5));
+  R.ok("postać na pasie ma „Nałóż”", await maPrzyciski(gr, m.id, "Nałóż", WROG), await ramki(gr, m.id));
+  await czekaj(2500);
+  R.ok("stojąca postać nie dostaje Podpalenia sama", await pali() === 0, await pali());
+  await wRamce(gr, m.id, "Żar", `Nałóż: ${WROG}`);
+  R.ok("Podpalenie jest po kliknięciu", await az(async () => (await pali()) === 2), await pali());
 });
 
 await krok("sprzątanie", async () => {

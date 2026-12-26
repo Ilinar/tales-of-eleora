@@ -889,7 +889,7 @@ const WPISY_POZIOMOW = {
 
 /** Pola obszaru zaklęcia (pole „obszar”, config.KSZTALTY_ZAKLEC). */
 const POLA_OBSZARU = ["ksztalt", "metry", "zaWzmocnienie", "zaPrzesycenie", "szerokosc", "szerokoscZaPrzesycenie", "pola", "polaZaWzmocnienie",
-  "czesci", "czesciZaWzmocnienie", "czesciPodwaja", "wybor", "dla"];
+  "czesci", "czesciZaWzmocnienie", "czesciPodwaja", "wybor", "czeka", "dla"];
 
 /**
  * Obszar zaklęcia na mapie: „obszar: { ksztalt: linia, metry: 1, zaWzmocnienie: 1 }”. `ksztalt`: kolo, aura, stozek,
@@ -899,7 +899,8 @@ const POLA_OBSZARU = ["ksztalt", "metry", "zaWzmocnienie", "zaPrzesycenie", "sze
  * Przesycenie, po połowie z każdego boku; `pola`: ile osobnych obszarów kładzie gracz z jednej karty (Deszcz: 10),
  * `polaZaWzmocnienie`: pola więcej za każde Wzmocnienie; `czesci`: z ilu kształtów składa się jeden obszar (Szlak: 5),
  * `czesciZaWzmocnienie`: części więcej za Wzmocnienie, `czesciPodwaja: true`: każde Wzmocnienie rozdwaja końcowe części
- * (Błyskawica: 3, 7, 15); `wybor: true`: po położeniu mag wskazuje, na kogo zaklęcie działa; `dla`: sojusznicy,
+ * (Błyskawica: 3, 7, 15); `wybor: true`: po położeniu mag wskazuje, na kogo zaklęcie działa; `czeka: true`: efektu nie
+ * nakłada się sam po położeniu, bo działa dopiero później (Żar); `dla`: sojusznicy,
  * przeciwnicy albo inni (bez rzucającego). Pola od „pola” w dół są w pliku tylko wtedy, gdy je podano.
  */
 function sprawdzObszar(klucz, wartosc) {
@@ -935,7 +936,7 @@ function sprawdzObszar(klucz, wartosc) {
   return { ksztalt, metry: metry("metry"), zaWzmocnienie: metry("zaWzmocnienie"), szerokosc: metry("szerokosc"),
     ...(wartosc.zaPrzesycenie === undefined ? {} : { zaPrzesycenie: metry("zaPrzesycenie") }),
     ...(wartosc.szerokoscZaPrzesycenie === undefined ? {} : { szerokoscZaPrzesycenie: metry("szerokoscZaPrzesycenie") }), ...pola("pola"), ...pola("polaZaWzmocnienie"),
-    ...pola("czesci"), ...pola("czesciZaWzmocnienie"), ...tak("czesciPodwaja"), ...tak("wybor"),
+    ...pola("czesci"), ...pola("czesciZaWzmocnienie"), ...tak("czesciPodwaja"), ...tak("wybor"), ...tak("czeka"),
     ...(wartosc.dla === undefined ? {} : { dla: wartosc.dla }) };
 }
 

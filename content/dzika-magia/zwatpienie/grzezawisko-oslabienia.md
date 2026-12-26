@@ -12,7 +12,7 @@ czasowy:
   tury: 0
   stany:
     - stan: oslabienie
-obszar: { ksztalt: linia, metry: 5, szerokosc: 5 }   # pas 5 m szeroki i 5 m długi z obrazka na stronie; bez wzrostu, bo opis nie ma Przesycenia
+obszar: { ksztalt: linia, metry: 5, szerokosc: 5, czeka: true }   # pas 5 m szeroki i 5 m długi z obrazka na stronie; bez wzrostu, bo opis nie ma Przesycenia
 # Karta w czacie na początku tury w Grzęzawisku i przy wejściu do niego, raz na rundę walki.
 skutkiObszaru:
   razWRundzie: true

@@ -325,7 +325,7 @@ await krok("Rozproszenie: następny atak bez Uniku, +1 obrażenie, znacznik znik
   await az(async () => await P.nakladanie(mg, id, ROZ).count() === 1); await P.nakladanie(mg, id, ROZ).click();
   R.ok("Nałóż daje Rozproszenie", await az(async () => (await P.stanAktora(mg, ROZ)).stany.rozproszenie > 0), await P.stanAktora(mg, ROZ));
   await kosci(mg, [6]);
-  const karta = await rzut(mg, GRYF, () => k.locator(".statystyki-bestii a[data-action=atak]").first().click());
+  const karta = await rzut(mg, GRYF, () => k.locator(".statystyki-bestii [data-action=atak][data-koszt=akcja]").first().click());
   await kosci(mg, []);
   await li(gr, karta.id).waitFor();
   await klik(gr, karta.id, "[data-akcja=obrona][data-cel='0'][data-reakcja=unik]"); await czekaj(600);

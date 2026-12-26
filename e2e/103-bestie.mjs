@@ -264,7 +264,7 @@ await krok("Atak Dziobem Gryfa: przycisk otwiera atak z przebiciem Pancerza +1, 
   const w = P.wiersz(r, "Atak Dziobem");
   R.ok("okno „Atak Dziobem: Atak naturalny”", r.tytul === "Atak Dziobem: Atak naturalny", r.tytul);
   R.ok("pozycja „Atak Dziobem” zaznaczona, opis „przebicie Pancerza +1”", zaznaczone(w) && /przebicie Pancerza \+1/.test(w.opis), w ?? r.wiersze);
-  await k.locator(".statystyki-bestii a[data-action=atak]").click();
+  await k.locator(".statystyki-bestii [data-action=atak][data-koszt=akcja]").click();
   const o2 = await P.oknoTestu(mg); const r2 = await P.odczytOkna(o2); await P.zamknijTesty(mg);
   R.ok("zwykły atak z bloku: okno „Atak: Atak naturalny” bez pozycji „Atak Dziobem”", r2.tytul === "Atak: Atak naturalny" && !P.wiersz(r2, "Atak Dziobem"), { tytul: r2.tytul, wiersze: r2.wiersze.map(x => x.nazwa) });
   await P.zamknijOkna(mg);

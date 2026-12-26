@@ -2057,7 +2057,8 @@
         "czesciZaWzmocnienie": "Części za Wzmocnienie", "czesciZaWzmocnienieOpis": "Ile części więcej za każde Wzmocnienie.",
         "czesciPodwaja": "Wzmocnienie rozdwaja końcowe części", "czesciPodwajaOpis": "Jak w Błyskawicy: 3 części, z jednym Wzmocnieniem 7, z dwoma 15.",
         "wybor": "Mag wybiera, na kogo działa", "wyborOpis": "Po położeniu obszaru okno pokazuje postacie w środku i pyta, na które z nich działa zaklęcie.",
-        "dla": "Na kogo działa", "dlaOpis": "Na kogo w obszarze działa zaklęcie. Od tego zależą przyciski „Nałóż” na karcie i to, na kogo system nakłada efekt sam.",
+        "czeka": "Efekt działa później", "czekaOpis": "Zaznacz, gdy zaklęcie nie działa od razu po położeniu obszaru, tylko np. przy ruchu w nim albo na początku tury. Przy ustawieniu „System nakłada sam” efekt czeka wtedy na „Nałóż”.",
+        "dla": "Na kogo działa", "dlaOpis": "Na kogo w obszarze działa zaklęcie. Od tego zależą przyciski „Nałóż” na karcie i to, na kogo system nakłada efekt sam. Sojusznika i przeciwnika system poznaje po nastawieniu żetonu, a neutralny żeton nie jest ani jednym, ani drugim.",
         "dlaKogo": { "wszyscy": "Wszyscy w obszarze", "sojusznicy": "Rzucający i sojusznicy", "przeciwnicy": "Przeciwnicy", "inni": "Wszyscy oprócz rzucającego" },
         "wyborTytul": "{nazwa}: na kogo działa", "wyborTresc": "Te postacie stoją w obszarze. Odznacz te, na które zaklęcie nie działa.",
         "ileCzesci": "Obszar ma {ile} części. Kładziesz je po kolei lewym przyciskiem. Prawy pomija jedną część, Escape przerywa kładzenie, a kółko myszy z wciśniętym Ctrl obraca część, która ma kierunek."
@@ -2077,7 +2078,7 @@
       "poleZ": "Pole {nr} z {ile}.",
       "ponownieTytul": "Obszar już leży na mapie",
       "ponownieTresc": "Obszar z tej karty już położono. Położyć drugi? Przy Petardzie powstanie druga karta wybuchu.",
-      "jakKlasc": "Przesuń obszar myszą i kliknij lewym przyciskiem, żeby go położyć. Prawy przycisk anuluje. Kółko myszy z wciśniętym Ctrl obraca stożek, linię i inne kształty, które mają kierunek.",
+      "jakKlasc": "Przesuń obszar myszą i kliknij lewym przyciskiem, żeby go położyć. Prawy przycisk anuluje. Kółko myszy z wciśniętym Ctrl obraca stożek, linię i inne kształty, które mają kierunek. Z klawiszem Shift linia i pas obracają się szybciej.",
       "bok": "Bok (m)",
       "ramie": "Długość po każdej stronie środkowego pola (m)",
       "promien": "Promień (m)",

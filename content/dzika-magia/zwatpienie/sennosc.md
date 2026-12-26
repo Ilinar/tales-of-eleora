@@ -12,7 +12,7 @@ czasowy:
   tury: 0
   stany:
     - stan: zmeczenie
-obszar: { ksztalt: kolo, metry: 0, zaPrzesycenie: 1 }   # bez Przesyceń jedna postać, więc bez obszaru; za każde Przesycenie 1 m wokół niej (obrazek na stronie)
+obszar: { ksztalt: kolo, metry: 0, zaPrzesycenie: 1, czeka: true }   # bez Przesyceń jedna postać, więc bez obszaru; za każde Przesycenie 1 m wokół niej (obrazek na stronie)
 ---
 Wybierz postać w zasięgu wzroku, na czas trwania zaklęcia, zawsze gdy wykonuje reakcje otrzymuje 1 punkt Zmęczenia.
 

@@ -1052,7 +1052,8 @@ async function nalozPoObszarze(region, tworca) {
   if (!uprawniony(tworca, obszar.aktor) || !autorWiarygodny(message, obszar.aktor)) return;
   const cele = postacieWObszarze(region, { widoczne: true });
   await zapiszTrafieniaObszaru(message, obszar, cele);
-  if (game.settings.get(SYSTEM_ID, "nakladanieEfektow") !== "samo" || atakZWiadomosci(message)) return;
+  // Efekt, który działa dopiero przy ruchu w obszarze, na początku tury albo po reakcji (Żar, Grzęzawisko, Senność), czeka na „Nałóż”.
+  if (game.settings.get(SYSTEM_ID, "nakladanieEfektow") !== "samo" || atakZWiadomosci(message) || obszar.czeka) return;
   // Drugi zestaw pól tej samej karty (wszystkie leżały, a gracz kładzie od nowa): liczbę nałożeń zna tylko człowiek.
   if (obszar.pola > 1 && obszaryKarty(message.id).length > obszar.pola) return;
   const karta = message.getFlag(SYSTEM_ID, "karta") ? kartaZWiadomosci(message) : null;
@@ -1160,6 +1161,9 @@ export function podepnijNakladanie(message, html) {
   daneZWiadomosci(message).forEach((d, nr) => ramkaNakladania(message, html, d, nr));
 }
 
+/** Liczby wpisane w polu „Ile razy” na kartach (tylko u tego użytkownika, do przeładowania strony). */
+const wpisaneRazy = new Map();
+
 /**
  * Postacie w obszarze położonym z tej karty, na które działa ten efekt (gracz nie widzi żetonów ukrytych przez MG).
  * Aura, która jest atakiem, omija rzucającego. Karta ataku ma cele trafienia, więc obszar ich nie zmienia (Prószenie).
@@ -1201,7 +1205,10 @@ function ramkaNakladania(message, html, d, nr) {
   pole.min = "0";
   pole.max = "99";
   // Liczba zapisana przy rzucie (Wzmocnienia słowa) wypełnia pole; człowiek dopisuje darmowe Wzmocnienia.
-  pole.value = String(Number.isInteger(d.razy) ? d.razy : 1);
+  // Karta rysuje się od nowa, gdy ktoś wejdzie w obszar albo z niego wyjdzie: liczba wpisana przez gracza zostaje.
+  const kluczPola = `${message.id}|${nr}|${d.razy ?? ""}`;
+  pole.value = wpisaneRazy.get(kluczPola) ?? String(Number.isInteger(d.razy) ? d.razy : 1);
+  pole.addEventListener("input", () => wpisaneRazy.set(kluczPola, pole.value));
   const razyZPola = () => liczbaRazy(pole.value);
   const dlaCelu = uuid => przeliczDlaCelu(message, d, nr, uuid, razyZPola());
 

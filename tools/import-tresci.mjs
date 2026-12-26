@@ -281,7 +281,7 @@ function naglowekZPol(typ, s) {
         ...(v.ksztalt === "linia" && v.szerokoscZaPrzesycenie && { szerokoscZaPrzesycenie: v.szerokoscZaPrzesycenie }),
         ...(v.pola && { pola: v.pola }), ...(v.polaZaWzmocnienie && { polaZaWzmocnienie: v.polaZaWzmocnienie }),
         ...(v.czesci && { czesci: v.czesci }), ...(v.czesciZaWzmocnienie && { czesciZaWzmocnienie: v.czesciZaWzmocnienie }),
-        ...(v.czesciPodwaja && { czesciPodwaja: true }), ...(v.wybor && { wybor: true }), ...(v.dla && { dla: v.dla }) };
+        ...(v.czesciPodwaja && { czesciPodwaja: true }), ...(v.wybor && { wybor: true }), ...(v.czeka && { czeka: true }), ...(v.dla && { dla: v.dla }) };
     }
     else if (def.typ === "warunkiPoziomow") v = wpisyPoziomow(s, p => p.warunek?.trim() ? { warunek: p.warunek.trim() } : null);
     else if (def.typ === "poczatek") v = poczatekDoPliku(v);

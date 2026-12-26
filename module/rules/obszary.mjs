@@ -383,31 +383,38 @@ function polaZProsby(offsets) {
   if (!Array.isArray(offsets) || !offsets.length || offsets.length > MAKS_POL) return null;
   const pola = new Map();
   for (const o of offsets) {
-    if (!Number.isSafeInteger(o?.i) || !Number.isSafeInteger(o?.j)) return null;
+    if (!Number.isSafeInteger(o?.i) || !Number.isSafeInteger(o?.j) || Math.max(Math.abs(o.i), Math.abs(o.j)) > MAKS_INDEKS_POLA) return null;
     pola.set(`${o.i}.${o.j}`, { i: o.i, j: o.j });
   }
   return [...pola.values()];
 }
 
-/** Jeden kształt z prośby: tylko pola kształtów systemu, liczby jako liczby; inny rodzaj to null. */
-export function ksztaltZProsby(k) {
+/** Najdalsze pole kratki z prośby gracza (wiersz albo kolumna): żadna scena nie ma tylu pól. */
+const MAKS_INDEKS_POLA = 10000;
+
+/**
+ * Jeden kształt z prośby: tylko pola kształtów systemu, liczby jako liczby; inny rodzaj to null. `granica`: największy
+ * promień, długość, szerokość i wysokość w pikselach (u MG z rozmiaru sceny), żeby prośba nie zakryła setek scen.
+ */
+export function ksztaltZProsby(k, granica = Infinity) {
   if (!k || typeof k !== "object") return null;
   const gridBased = k.gridBased !== false;
+  const rozmiar = (v, min = 1) => Math.min(granica, Math.max(min, liczba(v)));
   switch (k.type) {
     case "emanation": {
       const b = k.base ?? {};
       if (b.type !== "token") return null;
       return { type: "emanation", base: { type: "token", x: Math.round(liczba(b.x)), y: Math.round(liczba(b.y)), width: liczba(b.width) || 1,
-        height: liczba(b.height) || 1, shape: liczba(b.shape) }, radius: Math.max(0, liczba(k.radius)), gridBased };
+        height: liczba(b.height) || 1, shape: liczba(b.shape) }, radius: rozmiar(k.radius, 0), gridBased };
     }
     case "cone":
-      return { type: "cone", x: liczba(k.x), y: liczba(k.y), radius: Math.max(1, liczba(k.radius)), angle: Math.min(360, Math.max(1, liczba(k.angle))),
+      return { type: "cone", x: liczba(k.x), y: liczba(k.y), radius: rozmiar(k.radius), angle: Math.min(360, Math.max(1, liczba(k.angle))),
         rotation: liczba(k.rotation), curvature: ZAKONCZENIA_STOZKA.includes(k.curvature) ? k.curvature : "round", gridBased };
     case "line":
-      return { type: "line", x: liczba(k.x), y: liczba(k.y), length: Math.max(1, liczba(k.length)), width: Math.max(1, liczba(k.width)),
+      return { type: "line", x: liczba(k.x), y: liczba(k.y), length: rozmiar(k.length), width: rozmiar(k.width),
         rotation: liczba(k.rotation), gridBased };
     case "rectangle":
-      return { type: "rectangle", x: liczba(k.x), y: liczba(k.y), width: Math.max(1, liczba(k.width)), height: Math.max(1, liczba(k.height)),
+      return { type: "rectangle", x: liczba(k.x), y: liczba(k.y), width: rozmiar(k.width), height: rozmiar(k.height),
         anchorX: 0, anchorY: 0, rotation: liczba(k.rotation), gridBased };
     case "grid": {
       const offsets = polaZProsby(k.offsets);
@@ -431,14 +438,15 @@ export function ksztaltZProsby(k) {
  * @param {string|null} [o.token]  id żetonu do przypięcia (sprawdzony u MG) albo null
  * @param {boolean} [o.hidden]  ukryty jak przypięty żeton
  * @param {string[]} [o.poziomy]  id poziomów sceny, które istnieją (reszta z prośby odpada)
+ * @param {number} [o.granica]  największy rozmiar kształtu w pikselach (ksztaltZProsby)
  * @returns {object|null}  null: brak flagi obszaru znanego rodzaju, żadnego kształtu systemu, za dużo kształtów
  *   (MAKS_KSZTALTOW) albo pól (MAKS_POL)
  */
-export function daneRegionuZProsby(dane, { system, widocznosci = [], widocznosc = widocznosci.at(-1), ownership = {}, token = null, hidden = false, poziomy = [] } = {}) {
+export function daneRegionuZProsby(dane, { system, widocznosci = [], widocznosc = widocznosci.at(-1), ownership = {}, token = null, hidden = false, poziomy = [], granica = Infinity } = {}) {
   const f = dane?.flags?.[system]?.[FLAGA_OBSZARU];
   if (!f || typeof f !== "object" || !OBSZARY[f.rodzaj]) return null;
   if (!Array.isArray(dane.shapes) || dane.shapes.length > MAKS_KSZTALTOW) return null;
-  const shapes = dane.shapes.map(ksztaltZProsby).filter(Boolean);
+  const shapes = dane.shapes.map(k => ksztaltZProsby(k, granica)).filter(Boolean);
   if (!shapes.length || shapes.reduce((suma, k) => suma + (k.offsets?.length ?? 0), 0) > MAKS_POL) return null;
   const kolor = /^#[0-9a-f]{6}$/i.test(String(dane.color ?? "")) ? dane.color : (OBSZARY[f.rodzaj].kolor ?? "#ffffff");
   const levels = (Array.isArray(dane.levels) ? dane.levels : []).filter(id => typeof id === "string" && poziomy.includes(id));

@@ -80,15 +80,18 @@ export const kluczObszaru = (nazwa, grupa = "") => `${String(nazwa ?? "").trim()
 /**
  * Pole `obszar` zaklęcia z karty postaci. Postać ma kopię zaklęcia, więc kopia sprzed dodania obszaru go nie ma:
  * Słowo Mocy bez kształtu bierze cały obszar z kompendium (po wpisie, z którego powstało, a gdy go nie ma, po nazwie
- * i grupie). Zaklęcie z kształtem, ale bez pola `dla`, bierze z kompendium samo to pole.
+ * i grupie). Zaklęcie z kształtem, ale bez pól `dla` i `czeka`, bierze z kompendium same te pola.
  * @param {{name: string, type: string, system: object, _stats?: {compendiumSource?: string|null}}|null} item
  * @param {Map<string, object>} spis  uuid wpisu i kluczObszaru → obszar
  */
 export function obszarZKopii(item, spis = new Map()) {
   const swoj = item?.system?.obszar;
-  if (!swoj || (swoj.ksztalt && swoj.dla)) return swoj;
+  if (!swoj || (swoj.ksztalt && swoj.dla && swoj.czeka)) return swoj;
   const zKompendium = spis.get(item._stats?.compendiumSource) ?? spis.get(kluczObszaru(item.name, item.system.grupa));
-  if (swoj.ksztalt) return zKompendium?.dla ? { ...swoj, dla: zKompendium.dla } : swoj;
+  if (swoj.ksztalt) {
+    const dla = swoj.dla || zKompendium?.dla, czeka = swoj.czeka || zKompendium?.czeka;
+    return dla !== swoj.dla && dla || czeka && !swoj.czeka ? { ...swoj, ...(dla ? { dla } : {}), ...(czeka ? { czeka: true } : {}) } : swoj;
+  }
   return item.type === "slowo" ? zKompendium ?? swoj : swoj;
 }
 
@@ -105,14 +108,15 @@ const MAKS_CZESCI = 63;
  * `czesci` (tylko gdy więcej niż 1): z ilu kształtów składa się jeden obszar, w którym postać liczy się raz. Za każde
  * Wzmocnienie dochodzi `czesciZaWzmocnienie` (Szlak: 5 i 5 więcej), a z `czesciPodwaja` każda końcowa część rozdwaja
  * się (Błyskawica: 3, 7, 15…). Najwyżej MAKS_CZESCI.
- * `wybor`: po położeniu mag wskazuje, na kogo z obszaru zaklęcie działa; `dla`: DLA_KOGO_OBSZAR.
+ * `wybor`: po położeniu mag wskazuje, na kogo z obszaru zaklęcie działa; `dla`: DLA_KOGO_OBSZAR; `czeka`: efekt działa
+ * dopiero później (ruch w obszarze, początek tury), więc system nie nakłada go od razu po położeniu.
  * @param {{ksztalt?: string, metry?: number, zaWzmocnienie?: number, zaPrzesycenie?: number, szerokosc?: number,
  *   szerokoscZaPrzesycenie?: number, pola?: number,
- *   polaZaWzmocnienie?: number, czesci?: number, czesciZaWzmocnienie?: number, czesciPodwaja?: boolean, wybor?: boolean, dla?: string}} obszar
+ *   polaZaWzmocnienie?: number, czesci?: number, czesciZaWzmocnienie?: number, czesciPodwaja?: boolean, wybor?: boolean, czeka?: boolean, dla?: string}} obszar
  * @param {number} [wzmocnienia]
  * @param {number} [przesycenia]  Przesycenia z Wyładowania
  * @returns {{rodzaj: string, metry: number, szerokosc: number|null, przypnij: boolean, pola?: number, czesci?: number,
- *   wybor?: boolean, dla?: string}|null}
+ *   wybor?: boolean, czeka?: boolean, dla?: string}|null}
  */
 export function obszarZaklecia(obszar, wzmocnienia = 0, przesycenia = 0) {
   const rodzaj = KSZTALTY_ZAKLEC[obszar?.ksztalt];
@@ -129,6 +133,6 @@ export function obszarZaklecia(obszar, wzmocnienia = 0, przesycenia = 0) {
     szerokosc: obszar.ksztalt === "linia" ? (n(obszar.szerokosc) || 1) + n(obszar.szerokoscZaPrzesycenie) * p : null,
     przypnij: obszar.ksztalt === "aura",
     ...(pola > 1 ? { pola } : {}), ...(czesci > 1 ? { czesci } : {}),
-    ...(obszar.wybor ? { wybor: true } : {}), ...(DLA_KOGO_OBSZAR.includes(obszar.dla) ? { dla: obszar.dla } : {})
+    ...(obszar.wybor ? { wybor: true } : {}), ...(obszar.czeka ? { czeka: true } : {}), ...(DLA_KOGO_OBSZAR.includes(obszar.dla) ? { dla: obszar.dla } : {})
   };
 }

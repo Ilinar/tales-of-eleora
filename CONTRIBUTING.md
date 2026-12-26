@@ -439,6 +439,8 @@ Pola (w nawiasach `{ }` albo wcięte pod `obszar:`):
 - `czesciZaWzmocnienie`: ile części więcej za każde Wzmocnienie;
 - `czesciPodwaja: true`: każde Wzmocnienie rozdwaja końcowe części (3, 7, 15);
 - `wybor: true`: po położeniu okno pokazuje postacie w środku i pyta, na które działa zaklęcie;
+- `czeka: true`: zaklęcie nie działa od razu po położeniu, tylko np. przy ruchu w obszarze albo na początku tury (Żar), więc przy
+  „System nakłada sam” efekt czeka na „Nałóż”;
 - `dla`: na kogo w obszarze działa zaklęcie: `sojusznicy` (razem z rzucającym), `przeciwnicy` albo `inni` (wszyscy oprócz
   rzucającego). Pomiń, gdy działa na wszystkich. Wpisz je zawsze, gdy zaklęcie pomaga albo szkodzi tylko części postaci,
   bo inaczej „System nakłada sam” da efekt wszystkim. Kto jest sojusznikiem, mówi nastawienie żetonu.
