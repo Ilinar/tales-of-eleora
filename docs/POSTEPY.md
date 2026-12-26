@@ -1728,6 +1728,13 @@ Tak samo działa krytyczna porażka w walce, czyli rzut bez żadnego sukcesu: pr
 
 ## Znane ograniczenia
 
+- Kształty zaklęć na heksach i na mapie bez siatki są przybliżone:
+  - Cięcie zaczyna się pod kursorem i idzie w jedną stronę, zamiast mieć tam środek. Z Moczarów wychodzi więc narożnik,
+    a nie krzyż. Zacznijcie je pole wcześniej.
+  - Linia, Trójząb i Gwiazda obejmują też miejsce pod kursorem. Szpony Śmierci i Pęknięcie kładźcie o pole dalej od maga.
+  - Na heksach linie i Stożek sięgają zwykle o pole krócej, niż mówi opis. Rozmiar można zwiększyć w okienku przed położeniem.
+  - Na heksach ułożonych w kolumnach Stożek obejmuje też pole maga.
+  - Jeden ruch kółka z Ctrl obraca kształt o 5 stopni, a z Shift o 15, zamiast o 45.
 - Gdy okno testu Inkantacji jest długo otwarte, a MG w tym czasie skończy turę i zaklęcie się zerwie, rzut dopisze słowo
   do zerwanego zaklęcia. Zamykajcie okno przed zmianą tury.
 - Formuły Bryzara i Mokoszy: połóżcie obszar pierwszego słowa, zanim padnie drugie. Gdy oba obszary położycie dopiero potem,
